@@ -134,6 +134,7 @@ export function getLastRealPerf() {
 
 export async function runRealPerf({ durationMs = 10000, warmupMs = 1000, includeE = true, includeRevisit = true, onProgress = () => {} } = {}) {
   if (_running) throw new Error("Measurement already running");
+  if (window.PX2V?.toy?.on) return runPlayPerf({ durationMs, warmupMs });
   _running = true;
   const V = window.PX2V;
   const S = V.S;
@@ -301,6 +302,45 @@ export async function runRealPerf({ durationMs = 10000, warmupMs = 1000, include
   }
 }
 
+// TOY-PERF: in Play the Measure entry times a scripted Play session (toy/perf_play.js: pull, hold, release, snap-back)
+// on the page's real animation frames instead of the timeline scenarios.
+async function runPlayPerf({ durationMs = 10000, warmupMs = 1000 } = {}) {
+  _running = true;
+  try {
+    const V = window.PX2V;
+    const err0 = V.S.consoleErrors.length;
+    const { measurePlaySession } = await import("../../toy/perf_play.js");
+    const res = await measurePlaySession(V, { durationMs, warmupMs });
+    res.date = new Date().toISOString();
+    res.build = new URLSearchParams(location.search).get("build") || null;
+    res.software_renderer = isSoftwareRenderer(V.S.looks.renderer);
+    res.detail_level = V.S.feStress?.detailLevel ? V.S.feStress.detailLevel(V.S.looks.renderer) : null;
+    res.user_agent = navigator.userAgent;
+    res.console_errors = V.S.consoleErrors.slice(err0);
+    _lastResult = res;
+    return res;
+  } finally {
+    _running = false;
+  }
+}
+
+function renderPlayTable(el, res) {
+  const f = res.frame_interval, st = res.stages_median_ms_moving;
+  el.querySelector("#va-perf-meta").innerHTML =
+    `<div><b>GPU:</b> <span class="mono">${esc(res.gpu)}</span></div>` +
+    `<div><b>Play session:</b> <span class="mono">${esc(res.script)}</span> · <b>Buffer:</b> <span class="mono">${res.drawing_buffer.join("×")}</span> (DPR ${res.pixel_ratio}, MSAA ${res.msaa ? "on" : "off"})</div>`;
+  const row = (k, v) => `<tr><td>${esc(k)}</td><td class="mono">${v ?? "–"}</td></tr>`;
+  el.querySelector("#va-perf-table").innerHTML =
+    `<table class="va-perf-tbl"><thead><tr><th>Play, ${res.frames} frames</th><th>ms</th></tr></thead><tbody>` +
+    row("frame interval, median", f.median_ms) + row("frame interval, 95th percentile", f.p95_ms) +
+    row("share of frames over 20 ms", `${(100 * res.over_20ms_share).toFixed(1)} %`) +
+    Object.entries(st).map(([k, v]) => row(`${k} (median, moving frames)`, v)).join("") +
+    row("draw calls", res.draw_calls_median) + `</tbody></table>`;
+  el.querySelector("#va-perf-json").value = JSON.stringify(res, null, 2);
+  el.querySelector("#va-perf-copy").disabled = false;
+  el.querySelector("#va-perf-raw").hidden = false;
+}
+
 function ensureModal() {
   let el = document.getElementById("va-perf-modal");
   if (el) return el;
@@ -417,7 +457,8 @@ export async function openPerfMeasureModal(opts = {}) {
       onProgress: (msg) => { statusEl.textContent = msg; },
     });
     statusEl.textContent = `Measured (${res.console_errors.length} console errors).`;
-    renderResultTable(el, res);
+    if (res.kind === "play_session") renderPlayTable(el, res);
+    else renderResultTable(el, res);
     return res;
   } catch (err) {
     statusEl.textContent = `Error: ${err && err.message ? err.message : err}`;

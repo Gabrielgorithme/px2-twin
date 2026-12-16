@@ -182,7 +182,10 @@ new ResizeObserver(resize).observe(host);
 
 // One render per animation frame at most: an orbit drag fires many pointer moves per frame.
 let drawQueued = false;
+let drawRaf = 0;
 function drawNow() {
+  // TOY-PERF: a render called directly (PX2V.frameTime, Play's own frame) takes the place of one already queued
+  if (drawQueued) cancelAnimationFrame(drawRaf);
   drawQueued = false;
   // PERF-3: detect geometry swaps (e.g. FE-DMESH in fe_stress.js) without editing fe_stress.js.
   let geomChanged = false;
@@ -207,7 +210,7 @@ function drawNow() {
 function draw() {
   if (drawQueued) return;
   drawQueued = true;
-  requestAnimationFrame(drawNow);
+  drawRaf = requestAnimationFrame(drawNow);
 }
 controls.addEventListener("change", draw);
 
@@ -1504,13 +1507,33 @@ function setU(u) {
 // (toy/live_sample.js) through applyLive, beside setU, which stays the timeline's path. The toy files are imported
 // only when Play is entered (?play=1, or the Play link in More > Modes); without it nothing below runs.
 function applyLive(payload) {
-  const frame = v1Frame(payload.samples[0], 0, 1, null);
-  if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame, k: 0, blend: null }, frame);
-  S.toyExtraForces = computeExtraForces(frame, payload.samples[0]); // the hand arrow, placed from the live sample
-  overlays.update({ ...overlayCtx(), frame, drawFrame: frame, extraForces: S.toyExtraForces });
+  const frame = perf.time("toy.parts", () => {
+    const f = v1Frame(payload.samples[0], 0, 1, null);
+    if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame: f, k: 0, blend: null }, f);
+    return f;
+  });
+  perf.time("toy.overlays", () => {
+    S.toyExtraForces = computeExtraForces(frame, payload.samples[0]); // the hand arrow, placed from the live sample
+    overlays.update({ ...overlayCtx(), frame, drawFrame: frame, extraForces: S.toyExtraForces });
+  });
   shadowDirty();
   draw();
   return frame;
+}
+// TOY-PERF: PX2V.frameTime(n, true) in Play: the moving frame is one 60 Hz frame of a scripted Play session (pull,
+// hold, release, snap-back: toy/perf_play.js), rendered and GPU-synced by the same measureFrameTime
+async function playFrameTime(n) {
+  const toy = window.PX2V.toy;
+  const { scriptFrame } = await import("./toy/perf_play.js");
+  toy.pause(true);
+  toy.reset("rest");
+  try {
+    const r = await measureFrameTime({ renderer, renderFrame: drawNow, n, frame: (i) => scriptFrame(toy, i / 60, 1 / 60) });
+    r.moving_frame = "Play: scripted pull, hold, release, snap-back (toy/perf_play.js), 1/60 s per frame";
+    return r;
+  } finally {
+    toy.pause(false);
+  }
 }
 async function enterPlay() {
   if (window.PX2V.toy?.on) return window.PX2V.toy;
@@ -3414,7 +3437,7 @@ async function boot() {
       },
       camPreset, cubeView, cube: () => S.cube, rig, CAM_PRESETS, pickForceAt, boltPoint, stage: { shadows: stage.shadows }, shadowDirty, setPartVisible, loadMs: loadCard.ms, loadSteps: loadCard.steps.map((x) => x.text), small: SMALL,
       // moving: the cursor steps through the cycle, one sample per frame (every part re-placed); false: camera still
-      frameTime: (n = 120, moving = true) => measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} }),
+      frameTime: (n = 120, moving = true) => (window.PX2V.toy?.on && moving ? playFrameTime(n) : measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} })),
       plainError: (m) => plainError(new Error(m)),
       // TWIN-UI4-C: what the trigger and the HandleSwivel do at the cursor
       motion: () => motionState(),

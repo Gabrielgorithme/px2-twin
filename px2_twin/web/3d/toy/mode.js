@@ -17,6 +17,7 @@ import { makeLinkage } from "./linkage.js";
 import { LiveSample } from "./live_sample.js";
 import { wireGrab } from "./input.js";
 import { Gauge } from "./gauge.js";
+import { perf } from "../perf.js";
 
 export const LEVER_H_S = 50e-6; // the lever's fixed substep (TOY_PLAN section 5; the lever pack's constants.h_s)
 export const MAX_SUBSTEPS_PER_FRAME = 2000; // 0.1 s of toy time per frame; past it the clock slows (chip shows it)
@@ -147,26 +148,31 @@ export async function enterPlay(api) {
     const sig = `${theta}|${p.held}|${p.tau}`;
     if (!force && sig === drawn) return;
     drawn = sig;
-    pl = linkage.place(theta);
-    live.set(pl);
+    // TOY-PERF: the frame's stages are timed (perf.time: nothing but one boolean check unless ?perf=1)
     const onHooks = theta >= linkage.catchDeg;
-    if (onHooks) {
-      sampleRow(hooksT, pl.xR, row);
-      live.setBow(row);
-    } else live.setBow(null);
-    const F = p.tau / P.grip_m; // the hand now (the state, not interpolated: a force has no in-between)
-    gaugeV.F = F;
-    gaugeV.onHooks = onHooks;
-    gaugeV.qsPull = onHooks ? row[hooksT.cols.pull_hand_N.off] : 0;
-    gaugeV.qsReturn = onHooks ? row[hooksT.cols.return_hand_N.off] : 0;
-    live.setHand({ F, gripMm, qsPull: gaugeV.qsPull, qsReturn: gaugeV.qsReturn, qsSrc, onHooks });
+    perf.time("toy.live", () => {
+      pl = linkage.place(theta);
+      live.set(pl);
+      if (onHooks) {
+        sampleRow(hooksT, pl.xR, row);
+        live.setBow(row);
+      } else live.setBow(null);
+      const F = p.tau / P.grip_m; // the hand now (the state, not interpolated: a force has no in-between)
+      gaugeV.F = F;
+      gaugeV.onHooks = onHooks;
+      gaugeV.qsPull = onHooks ? row[hooksT.cols.pull_hand_N.off] : 0;
+      gaugeV.qsReturn = onHooks ? row[hooksT.cols.return_hand_N.off] : 0;
+      live.setHand({ F, gripMm, qsPull: gaugeV.qsPull, qsReturn: gaugeV.qsReturn, qsSrc, onHooks });
+    });
     api.applyLive(live.payload);
-    gauge.place(gripScreen());
-    if (gauge.update(gaugeV, now, force)) {
-      $("toy-chip-lever").textContent = `lever ${theta.toFixed(1)}° · ${p.held ? "hand" : "free"}`;
-      $("toy-chip-holder").textContent = `string: ${onHooks ? "hooks" : "brace"}`;
-      $("toy-chip-bow").textContent = `string ${live.sample.scalars.string_force_N.value.toFixed(1)} N`;
-    }
+    perf.time("toy.hud", () => {
+      gauge.place(gripScreen());
+      if (gauge.update(gaugeV, now, force)) {
+        $("toy-chip-lever").textContent = `lever ${theta.toFixed(1)}° · ${p.held ? "hand" : "free"}`;
+        $("toy-chip-holder").textContent = `string: ${onHooks ? "hooks" : "brace"}`;
+        $("toy-chip-bow").textContent = `string ${live.sample.scalars.string_force_N.value.toFixed(1)} N`;
+      }
+    });
   }
 
   const reassert = () => {
@@ -206,7 +212,7 @@ export async function enterPlay(api) {
   }
   function doFrame(dt, now) {
     const t0 = performance.now();
-    const r = loop.frame(dt);
+    const r = perf.time("toy.physics", () => loop.frame(dt));
     const ms = performance.now() - t0;
     track();
     if (r.n > 0) {
