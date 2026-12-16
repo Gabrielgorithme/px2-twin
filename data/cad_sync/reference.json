@@ -9665,7 +9665,7 @@
      1.0
     ]
    ],
-   "read_s": 7.29,
+   "read_s": 1.52,
    "instances": [
     {
      "name": "A. Handles-1/BoltHoldBracket-1",
@@ -9685,19 +9685,19 @@
      ]
     }
    ],
-   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
+   "source": "2026-12-16 pinssimple2 read, accepted by PINS-SIMPLE"
   },
   "BoltHoldArm": {
    "file": "Components/BoltHoldArm.SLDPRT",
    "config": "Default",
    "material": "7075-T6, Plate (SS)",
-   "mass_g": 1.786134,
-   "volume_mm3": 635.6349,
+   "mass_g": 1.788849,
+   "volume_mm3": 636.6009,
    "density_g_cm3": 2.81,
    "com_mm": [
-    27.54318,
+    27.50138,
     -0.0,
-    -1.43153
+    -1.42936
    ],
    "box_mm": [
     [
@@ -9713,7 +9713,7 @@
    ],
    "cylinders": [
     [
-     1.05,
+     1.0,
      0.0,
      0.0,
      -0.0,
@@ -9722,7 +9722,7 @@
      0.0
     ]
    ],
-   "read_s": 21.25,
+   "read_s": 2.36,
    "instances": [
     {
      "name": "A. Handles-1/BoltHoldArm-1",
@@ -9738,11 +9738,11 @@
       1.0,
       -206.00007,
       -0.05,
-      35.50012
+      35.50013
      ]
     }
    ],
-   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
+   "source": "2026-12-16 pinssimple2 read, accepted by PINS-SIMPLE"
   },
   "2x10 Dowel": {
    "file": "Fasteners/M2/2x10 Dowel.SLDPRT",
@@ -9779,7 +9779,7 @@
      0.0
     ]
    ],
-   "read_s": 0.78,
+   "read_s": 0.62,
    "instances": [
     {
      "name": "A. Handles-1/2x10 Dowel-2",
@@ -9799,7 +9799,7 @@
      ]
     }
    ],
-   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
+   "source": "2026-12-16 pinssimple2 read, accepted by PINS-SIMPLE"
   },
   "BoltHoldSpring": {
    "file": "Components/BoltHoldSpring.SLDPRT",
@@ -9826,7 +9826,7 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 1.41,
+   "read_s": 1.83,
    "instances": [
     {
      "name": "A. Handles-1/BoltHoldSpring-1",
@@ -9840,13 +9840,13 @@
       -1.74e-06,
       -0.0,
       1.0,
-      -206.00007,
+      -206.00006,
       -2.35,
-      35.50012
+      35.50013
      ]
     }
    ],
-   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
+   "source": "2026-12-16 pinssimple2 read, accepted by PINS-SIMPLE"
   },
   "Bolt_B250@B250": {
    "file": "Components/Bolt_B250.SLDPRT",
@@ -10355,5 +10355,5 @@
    "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: BOW-CAD's bearing, checked by BOW-CAD's tip-mass row)"
   }
  },
- "updated": "2026-12-15"
+ "updated": "2026-12-16"
 }
