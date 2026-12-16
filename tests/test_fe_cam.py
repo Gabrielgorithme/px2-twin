@@ -13,6 +13,7 @@ from tools.fe import twin
 
 REPO = Path(__file__).resolve().parents[1]
 RESULTS_PATH = REPO / "docs" / "fe" / "cam" / "results.json"
+CAM_TWIN_FIELDS_PATH = REPO / "docs" / "fe" / "fe1212" / "cam_twin_fields.json"
 MANIFEST_D_PATH = REPO / "data" / "fe_fields" / "manifest.d" / "FE-CAM.json"
 FE_FIELDS_DIR = REPO / "data" / "fe_fields"
 
@@ -203,9 +204,12 @@ def test_fe_fields_manifest_and_mirror_files():
     cam_entries = {e["load_case"]: e for e in man["entries"] if e["part"] == "LeftCam#1"}
     # registered once, in manifest.d (Run 3), and seen by the exporter
     assert {e["load_case"] for e in twin.manifest_entries() if e["part"] == "LeftCam#1"} == set(cam_entries)
-    res = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    # TWIN-REVIEW-FIX: the twin's cam fields are FE-1212's solves of FE-CAM's three cases on Gabriel's edited LeftCam
+    # (12-13, trial 13 STEP); FE-CAM's own results.json keeps the pre-edit cam's solves as history
+    res = json.loads(CAM_TWIN_FIELDS_PATH.read_text(encoding="utf-8"))
     for e in cam_entries.values():
         assert e["fe_key"] == res["cases"][e["load_case"]]["fe_key"]
+        assert "accuracy" not in e and "trial 13" in e["source"]
     assert set(cam_entries) == {c for c, _, _ in CAM_FIELD_CASES}
 
     for load_case, case_group, scaling_mode in CAM_FIELD_CASES:
@@ -235,7 +239,7 @@ def test_fe_fields_manifest_and_mirror_files():
             assert meta["scaling"]["mode"] == scaling_mode
             assert len(meta["not_converged"]) >= 1
             nc = meta["not_converged"][0]
-            assert "z=0 R11 hub step" in nc["where"]
+            assert "edge 211" in nc["where"]   # TWIN-REVIEW-FIX: the edited cam's sharp edge (its hub step is R0.5 now)
             assert len(nc["vertices"]) > 0
             assert nc["values_MPa"][0] < nc["values_MPa"][1] < nc["values_MPa"][2]
 

@@ -10,7 +10,7 @@
   "mid_dist_p95_mm": 0.25,
   "mid_dist_max_mm": 1.0
  },
- "total_bytes": 13502048,
+ "total_bytes": 14097968,
  "meshes": {
   "00fc41ee4cd9": {
    "id": "00fc41ee4cd9",
@@ -32,31 +32,6 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)"
-  },
-  "078816df5ad5": {
-   "id": "078816df5ad5",
-   "pos": "fmesh_078816df5ad5.pos.f32",
-   "edge": "fmesh_078816df5ad5.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 7222,
-   "n_edges": 21696,
-   "n_faces": 14464,
-   "bytes": 173448,
-   "n_border_edges": 0,
-   "edges_expected": 21696,
-   "fe_key": "13c2067c4c68972d",
-   "body": 0,
-   "mirror_y": true,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": [
-    -0.004616,
-    -0.050211,
-    0.083077
-   ],
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_shot_154gr_E35_p2_sized)"
   },
   "083993711238": {
    "id": "083993711238",
@@ -105,31 +80,6 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)"
-  },
-  "0ff8da8a5f32": {
-   "id": "0ff8da8a5f32",
-   "pos": "fmesh_0ff8da8a5f32.pos.f32",
-   "edge": "fmesh_0ff8da8a5f32.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 6607,
-   "n_edges": 19851,
-   "n_faces": 13234,
-   "bytes": 158688,
-   "n_border_edges": 0,
-   "edges_expected": 19851,
-   "fe_key": "582bda7d381ec243",
-   "body": 0,
-   "mirror_y": true,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": [
-    -0.004616,
-    -0.050211,
-    0.083077
-   ],
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_dry_EA300_b_plastic)"
   },
   "11629e3151d3": {
    "id": "11629e3151d3",
@@ -376,6 +326,31 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-1212: FE-TRIG's 3D trigger service sub-model with the block cut from the 12-12 STEP (docs/fe/fe1212/trig_block_ball.py, fe1212_trig_600_service_b14_block_hole); same balls plus one r 0.35 ball at the hole edge, holds, peak_in; two-density 173.2 -> 179.4 MPa (+3.46 %) against h 0.28 (45c37b05ec1afc56)"
   },
+  "3457de7033b6": {
+   "id": "3457de7033b6",
+   "pos": "fmesh_3457de7033b6.pos.f32",
+   "edge": "fmesh_3457de7033b6.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 17759,
+   "n_edges": 53307,
+   "n_faces": 35538,
+   "bytes": 426336,
+   "n_border_edges": 0,
+   "edges_expected": 53307,
+   "fe_key": "134aaa058208425e",
+   "body": 0,
+   "mirror_y": true,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": [
+    -0.004616,
+    -0.050211,
+    0.083077
+   ],
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "FE-1212 on Gabriel's edited LeftCam (12-13 17:02 = trial 13 STEP docs/fe/inputs/LeftCam_2026-12-12_trial13.step), FE-CAM's latched case (docs/fe/fe1212/cam_twin_fields.py, fe1212_cam13_latched_E35_p1); two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)"
+  },
   "355df55a9c09": {
    "id": "355df55a9c09",
    "pos": "fmesh_355df55a9c09.pos.f32",
@@ -448,31 +423,6 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-COCK (docs/fe/cocking/fe_cock.py), outplate_v2_glb_rear_stop_e40"
-  },
-  "3e3b471c0502": {
-   "id": "3e3b471c0502",
-   "pos": "fmesh_3e3b471c0502.pos.f32",
-   "edge": "fmesh_3e3b471c0502.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 7234,
-   "n_edges": 21732,
-   "n_faces": 14488,
-   "bytes": 173736,
-   "n_border_edges": 0,
-   "edges_expected": 21732,
-   "fe_key": "f42e0dc239896c8a",
-   "body": 0,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": [
-    -0.004616,
-    -0.049784,
-    0.083079
-   ],
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_latched_E35_p2_sized)"
   },
   "425995cb5442": {
    "id": "425995cb5442",
@@ -697,6 +647,56 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-KNOB (docs/fe/knob/fe_knob.py), knobtwin_brace_2"
+  },
+  "76856158e515": {
+   "id": "76856158e515",
+   "pos": "fmesh_76856158e515.pos.f32",
+   "edge": "fmesh_76856158e515.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 15724,
+   "n_edges": 47202,
+   "n_faces": 31468,
+   "bytes": 377496,
+   "n_border_edges": 0,
+   "edges_expected": 47202,
+   "fe_key": "35d7c685ab2bace8",
+   "body": 0,
+   "mirror_y": true,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": [
+    -0.004616,
+    -0.050211,
+    0.083077
+   ],
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "FE-1212 on Gabriel's edited LeftCam (12-13 17:02 = trial 13 STEP docs/fe/inputs/LeftCam_2026-12-12_trial13.step), FE-CAM's dry fire case (docs/fe/fe1212/cam_twin_fields.py, fe1212_cam13_dry_EA300_b_plastic_p0); two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)"
+  },
+  "78af536c9695": {
+   "id": "78af536c9695",
+   "pos": "fmesh_78af536c9695.pos.f32",
+   "edge": "fmesh_78af536c9695.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 17759,
+   "n_edges": 53307,
+   "n_faces": 35538,
+   "bytes": 426336,
+   "n_border_edges": 0,
+   "edges_expected": 53307,
+   "fe_key": "134aaa058208425e",
+   "body": 0,
+   "mirror_y": false,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": [
+    -0.004616,
+    -0.049784,
+    0.083079
+   ],
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "FE-1212 on Gabriel's edited LeftCam (12-13 17:02 = trial 13 STEP docs/fe/inputs/LeftCam_2026-12-12_trial13.step), FE-CAM's latched case (docs/fe/fe1212/cam_twin_fields.py, fe1212_cam13_latched_E35_p1); two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)"
   },
   "79b5791d0e53": {
    "id": "79b5791d0e53",
@@ -944,31 +944,6 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)"
   },
-  "948a16379a3c": {
-   "id": "948a16379a3c",
-   "pos": "fmesh_948a16379a3c.pos.f32",
-   "edge": "fmesh_948a16379a3c.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 6607,
-   "n_edges": 19851,
-   "n_faces": 13234,
-   "bytes": 158688,
-   "n_border_edges": 0,
-   "edges_expected": 19851,
-   "fe_key": "582bda7d381ec243",
-   "body": 0,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": [
-    -0.004616,
-    -0.049784,
-    0.083079
-   ],
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_dry_EA300_b_plastic)"
-  },
   "a0d215990c93": {
    "id": "a0d215990c93",
    "pos": "fmesh_a0d215990c93.pos.f32",
@@ -1032,18 +1007,18 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-EXPORT: MID-BR's pick case on the final CAD plates (docs/fe/crosscheck/mid_br.py pick_final, midbr_pick_final_fronty; d1c49d1a973acd20's drawn-groove plate sits up to 1.31 mm off the CAD's); FE-MOVE2: the same case with h 0.5 balls at the front slot's rear end (-181, 15.5) and the rear hole (-186, 16) and h 0.25 r 2.0 balls on both front screw hole axes at the plate faces y 3.5 and 7.5 (docs/fe/fe_move/move2.py station_case), moving-load stations on its mesh (docs/fe/fe_move/stations_midplate.py --move2)"
   },
-  "b008f69d4045": {
-   "id": "b008f69d4045",
-   "pos": "fmesh_b008f69d4045.pos.f32",
-   "edge": "fmesh_b008f69d4045.edge.u16",
+  "ba6a9e1dd7bf": {
+   "id": "ba6a9e1dd7bf",
+   "pos": "fmesh_ba6a9e1dd7bf.pos.f32",
+   "edge": "fmesh_ba6a9e1dd7bf.edge.u16",
    "edge_dtype": "u16",
-   "n_nodes": 7222,
-   "n_edges": 21696,
-   "n_faces": 14464,
-   "bytes": 173448,
+   "n_nodes": 15724,
+   "n_edges": 47202,
+   "n_faces": 31468,
+   "bytes": 377496,
    "n_border_edges": 0,
-   "edges_expected": 21696,
-   "fe_key": "13c2067c4c68972d",
+   "edges_expected": 47202,
+   "fe_key": "35d7c685ab2bace8",
    "body": 0,
    "mirror_y": false,
    "mirror_y0": 0.0,
@@ -1055,7 +1030,7 @@
    ],
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
-   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_shot_154gr_E35_p2_sized)"
+   "source": "FE-1212 on Gabriel's edited LeftCam (12-13 17:02 = trial 13 STEP docs/fe/inputs/LeftCam_2026-12-12_trial13.step), FE-CAM's dry fire case (docs/fe/fe1212/cam_twin_fields.py, fe1212_cam13_dry_EA300_b_plastic_p0); two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)"
   },
   "bac312f04082": {
    "id": "bac312f04082",
@@ -1279,31 +1254,6 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER2 (docs/fe/riser/run_fe_riser.py riser_right_case, dry_fire_EA300_E40)"
   },
-  "f0647ea9f066": {
-   "id": "f0647ea9f066",
-   "pos": "fmesh_f0647ea9f066.pos.f32",
-   "edge": "fmesh_f0647ea9f066.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 7234,
-   "n_edges": 21732,
-   "n_faces": 14488,
-   "bytes": 173736,
-   "n_border_edges": 0,
-   "edges_expected": 21732,
-   "fe_key": "f42e0dc239896c8a",
-   "body": 0,
-   "mirror_y": true,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": [
-    -0.004616,
-    -0.050211,
-    0.083077
-   ],
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_latched_E35_p2_sized)"
-  },
   "f13225a4270f": {
    "id": "f13225a4270f",
    "pos": "fmesh_f13225a4270f.pos.f32",
@@ -1367,9 +1317,9 @@
    "shot_154gr_E40": "a815bfe9f3c0"
   },
   "LeftCam#1": {
-   "dry_fire_EA300_b_plastic": "948a16379a3c",
-   "latched_E35_p2_sized": "3e3b471c0502",
-   "shot_154gr_E35_p2_sized": "b008f69d4045"
+   "dry_fire_EA300_b_plastic": "ba6a9e1dd7bf",
+   "latched_E35_p2_sized": "78af536c9695",
+   "shot_154gr_E35_p2_sized": "78af536c9695"
   },
   "LimbClamp#1": {
    "shot_peak_154gr_E40_c_assembly": "2d64ae13c951"
@@ -1378,9 +1328,9 @@
    "shot_peak_154gr_E40_c_assembly": "8b19f07863a0"
   },
   "MirrorLeftCam#1": {
-   "dry_fire_EA300_b_plastic": "0ff8da8a5f32",
-   "latched_E35_p2_sized": "f0647ea9f066",
-   "shot_154gr_E35_p2_sized": "078816df5ad5"
+   "dry_fire_EA300_b_plastic": "76856158e515",
+   "latched_E35_p2_sized": "3457de7033b6",
+   "shot_154gr_E35_p2_sized": "3457de7033b6"
   },
   "MirrorLimbClamp#1": {
    "shot_peak_154gr_E40_c_assembly": "375468c93bef"
@@ -1647,43 +1597,30 @@
   ],
   "LeftCam#1": [
    {
-    "mesh": "3e3b471c0502",
-    "n_edges": 21732,
-    "n_edges_read_back_unique": 21732,
-    "edges_expected": 21732,
+    "mesh": "78af536c9695",
+    "n_edges": 53307,
+    "n_edges_read_back_unique": 53307,
+    "edges_expected": 53307,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0205,
-    "mid_dist_p95_mm": 0.4399,
-    "mid_dist_max_mm": 3.2347,
-    "position_ok": false
+    "mid_dist_p50_mm": 0.0019,
+    "mid_dist_p95_mm": 0.0496,
+    "mid_dist_max_mm": 0.445,
+    "position_ok": true
    },
    {
-    "mesh": "948a16379a3c",
-    "n_edges": 19851,
-    "n_edges_read_back_unique": 19851,
-    "edges_expected": 19851,
+    "mesh": "ba6a9e1dd7bf",
+    "n_edges": 47202,
+    "n_edges_read_back_unique": 47202,
+    "edges_expected": 47202,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0175,
-    "mid_dist_p95_mm": 0.5,
-    "mid_dist_max_mm": 3.2347,
-    "position_ok": false
-   },
-   {
-    "mesh": "b008f69d4045",
-    "n_edges": 21696,
-    "n_edges_read_back_unique": 21696,
-    "edges_expected": 21696,
-    "n_border_edges": 0,
-    "clipped": false,
-    "count_ok": true,
-    "mid_dist_p50_mm": 0.0203,
-    "mid_dist_p95_mm": 0.4394,
-    "mid_dist_max_mm": 3.2347,
-    "position_ok": false
+    "mid_dist_p50_mm": 0.0019,
+    "mid_dist_p95_mm": 0.0554,
+    "mid_dist_max_mm": 0.4406,
+    "position_ok": true
    }
   ],
   "LimbClamp#1": [
@@ -1718,43 +1655,30 @@
   ],
   "MirrorLeftCam#1": [
    {
-    "mesh": "078816df5ad5",
-    "n_edges": 21696,
-    "n_edges_read_back_unique": 21696,
-    "edges_expected": 21696,
+    "mesh": "3457de7033b6",
+    "n_edges": 53307,
+    "n_edges_read_back_unique": 53307,
+    "edges_expected": 53307,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0207,
-    "mid_dist_p95_mm": 0.4394,
-    "mid_dist_max_mm": 3.2347,
-    "position_ok": false
+    "mid_dist_p50_mm": 0.0019,
+    "mid_dist_p95_mm": 0.0411,
+    "mid_dist_max_mm": 0.4395,
+    "position_ok": true
    },
    {
-    "mesh": "0ff8da8a5f32",
-    "n_edges": 19851,
-    "n_edges_read_back_unique": 19851,
-    "edges_expected": 19851,
+    "mesh": "76856158e515",
+    "n_edges": 47202,
+    "n_edges_read_back_unique": 47202,
+    "edges_expected": 47202,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0178,
-    "mid_dist_p95_mm": 0.5,
-    "mid_dist_max_mm": 3.2347,
-    "position_ok": false
-   },
-   {
-    "mesh": "f0647ea9f066",
-    "n_edges": 21732,
-    "n_edges_read_back_unique": 21732,
-    "edges_expected": 21732,
-    "n_border_edges": 0,
-    "clipped": false,
-    "count_ok": true,
-    "mid_dist_p50_mm": 0.021,
-    "mid_dist_p95_mm": 0.4399,
-    "mid_dist_max_mm": 3.2347,
-    "position_ok": false
+    "mid_dist_p50_mm": 0.0019,
+    "mid_dist_p95_mm": 0.0466,
+    "mid_dist_max_mm": 0.4435,
+    "position_ok": true
    }
   ],
   "MirrorLimbClamp#1": [

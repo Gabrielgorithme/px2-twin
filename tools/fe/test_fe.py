@@ -201,13 +201,8 @@ def test_fe_field_demo_export():
     # DESIGN_LOCK 3 (Gabriel 12-08): a field that fails an accuracy check goes into the twin only by Gabriel's decision
     # for that field, tagged "accuracy": {"level": "approximate", "note": ...} in its registry entry; the check and its
     # limit stay. Only such a tagged field may show fewer than 20 coinciding points (recorded in its check, not hidden).
-    # TEMPORARY (Gabriel 12-16, "A but it must be fixed eventually"; TWIN-MESH): the tag also covers the mirrored copies
-    # of a tagged entry (mirror_parts), as px2_twin/twin/fe_fields.py registry_accuracy shows it. It exists for the
-    # MirrorLeftCam#1 copy of FE-CAM's pre-edit cam fields. REMOVE IN TWIN-REVIEW-FIX, together with both FE-CAM
-    # "approximate" marks, once the edited-cam solves are registered (back to the entry's own "part" only).
-    approx = {(p.get("part") if isinstance(p, dict) else p, e.get("load_case")) for e in twin.manifest_entries()
-              if (e.get("accuracy") or {}).get("level") == "approximate" and (e.get("accuracy") or {}).get("note")
-              for p in [e.get("part"), *(e.get("mirror_parts") or [])]}
+    approx = {(e.get("part"), e.get("load_case")) for e in twin.manifest_entries()
+              if (e.get("accuracy") or {}).get("level") == "approximate" and (e.get("accuracy") or {}).get("note")}
     for mp in metas:
         m = json.loads(mp.read_text(encoding="utf-8"))
         if m.get("format") in ("px2.fe_field2d", "px2.limb_root_twin"):

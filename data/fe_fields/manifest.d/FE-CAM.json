@@ -13,22 +13,22 @@
      ]
     }
    ],
-   "fe_key": "f42e0dc239896c8a",
+   "fe_key": "134aaa058208425e",
    "body": 0,
    "load_case": "latched_E35_p2_sized",
    "case_group": "latched",
-   "load": "simulated (p2_sized draw_force nut seat, E 35 GPa): Tp 170.6 N wrapped primary track + post, Ts 490.0 N wrapped R11 cable groove + H1 boss, axle 659.6 N; frictionless radial pin on the bore",
+   "load": "simulated (p2_sized draw_force nut seat, E 35 GPa): Tp 196.5 N wrapped primary track + post, Ts 564.9 N wrapped R11 cable groove + H1 boss, axle 761.3 N; frictionless radial pin on the bore",
    "allowable_MPa": 503.0,
    "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
-   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_latched_E35_p2_sized)",
+   "source": "FE-1212 on Gabriel's edited LeftCam (12-13 17:02 = trial 13 STEP docs/fe/inputs/LeftCam_2026-12-12_trial13.step), FE-CAM's latched case (docs/fe/fe1212/cam_twin_fields.py, fe1212_cam13_latched_E35_p1); two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
-    "ref_load_N": 490.01177269329844,
+    "ref_load_N": 564.9272859347225,
     "ref_source": "simulated (p2_sized draw_force nut seat, E 35 GPa)",
     "ratio_check": {
      "other_channel": "Tp_N",
-     "ref_ratio": 0.3482550956955919,
+     "ref_ratio": 0.34783281385643433,
      "tol": 0.15
     },
     "valid_u_max": 1.0,
@@ -36,19 +36,64 @@
    },
    "not_converged": [
     {
-     "where": "z=0 R11 hub step sharp inside corner",
+     "where": "edge 211 sharp inside edge (1/4)",
      "at_B": [
-      -63.009,
-      74.118,
+      -64.883,
+      69.043,
       23.317
      ],
-     "radius_mm": 1.0,
+     "radius_mm": 0.3,
      "values_MPa": [
-      325.47,
-      428.8,
-      570.49
+      271.0,
+      287.5,
+      443.9
      ],
-     "note": "sharp inside corner at the z=0 R11 hub step (no CAD fillet): grows with refinement (h 0.5 -> 0.25 -> 0.125 mm); never quoted as a stress"
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
+    },
+    {
+     "where": "edge 211 sharp inside edge (2/4)",
+     "at_B": [
+      -65.063,
+      68.692,
+      23.317
+     ],
+     "radius_mm": 0.3,
+     "values_MPa": [
+      271.0,
+      287.5,
+      443.9
+     ],
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
+    },
+    {
+     "where": "edge 211 sharp inside edge (3/4)",
+     "at_B": [
+      -65.236,
+      68.355,
+      23.317
+     ],
+     "radius_mm": 0.3,
+     "values_MPa": [
+      271.0,
+      287.5,
+      443.9
+     ],
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
+    },
+    {
+     "where": "edge 211 sharp inside edge (4/4)",
+     "at_B": [
+      -65.416,
+      68.004,
+      23.317
+     ],
+     "radius_mm": 0.3,
+     "values_MPa": [
+      271.0,
+      287.5,
+      443.9
+     ],
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
     }
    ],
    "display_mesh": false,
@@ -59,12 +104,7 @@
     0.083079
    ],
    "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
-   "accuracy": {
-    "level": "approximate",
-    "note": "stress model from before your 12-14 edit; re-solve queued",
-    "remove_in": "TWIN-REVIEW-FIX",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; level approximate by Gabriel 12-16 (\"A\"): the field shows fewer than 20 FE nodes on twin vertices on the 12-14 mesh (14 latched, 11 shot; 28 on 12-12), check and limit unchanged; take this block out in TWIN-REVIEW-FIX"
-   }
+   "cam": "Gabriel's edited LeftCam, 12-13 17:02 (FE-1212 trial 13); trial 18's step 10 not applied"
   },
   {
    "part": "LeftCam#1",
@@ -79,22 +119,22 @@
      ]
     }
    ],
-   "fe_key": "13c2067c4c68972d",
+   "fe_key": "7d722f28235479d0",
    "body": 0,
    "load_case": "shot_154gr_E35_p2_sized",
    "case_group": "shot_peak",
-   "load": "simulated (STR-MODEL p2_sized 154 gr peak, E 35 GPa, EA 222.5 kN): Tp 617.0 N wrapped primary track + post, Ts 1245.0 N wrapped R11 cable groove + H1 boss, axle 1633.0 N; frictionless radial pin on the bore, D'Alembert spin-up torque",
+   "load": "simulated (p2_sized 154 gr shot peak, limb E35, run_build shot_dynamics on main after TWIN-FIX4): Tp 652.0 N wrapped primary track + post, Ts 1404.0 N wrapped R11 cable groove + H1 boss, axle 1798.5 N; frictionless radial pin on the bore, D'Alembert spin-up torque",
    "allowable_MPa": 503.0,
    "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
-   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_shot_154gr_E35_p2_sized)",
+   "source": "FE-1212 on Gabriel's edited LeftCam (12-13 17:02 = trial 13 STEP docs/fe/inputs/LeftCam_2026-12-12_trial13.step), FE-CAM's 154 gr shot peak case (docs/fe/fe1212/cam_twin_fields.py, fe1212_cam1212_154gr_E35_p1); two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)",
    "scaling": {
     "mode": "linear",
     "channel": "Ts_N",
-    "ref_load_N": 1245.0,
-    "ref_source": "simulated (STR-MODEL p2_sized 154 gr peak, E 35 GPa, EA 222.5 kN)",
+    "ref_load_N": 1403.9984819227923,
+    "ref_source": "simulated (p2_sized 154 gr shot peak, limb E35, run_build shot_dynamics on main after TWIN-FIX4)",
     "ratio_check": {
      "other_channel": "Tp_N",
-     "ref_ratio": 0.4955823293172691,
+     "ref_ratio": 0.4643887742256682,
      "tol": 0.15
     },
     "valid_u_max": 1.0,
@@ -102,19 +142,64 @@
    },
    "not_converged": [
     {
-     "where": "z=0 R11 hub step sharp inside corner",
+     "where": "edge 211 sharp inside edge (1/4)",
      "at_B": [
-      -63.009,
-      74.118,
+      -64.883,
+      69.043,
       23.317
      ],
-     "radius_mm": 1.0,
+     "radius_mm": 0.3,
      "values_MPa": [
-      325.47,
-      428.8,
-      570.49
+      271.0,
+      287.5,
+      443.9
      ],
-     "note": "sharp inside corner at the z=0 R11 hub step (no CAD fillet): grows with refinement (h 0.5 -> 0.25 -> 0.125 mm); never quoted as a stress"
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
+    },
+    {
+     "where": "edge 211 sharp inside edge (2/4)",
+     "at_B": [
+      -65.063,
+      68.692,
+      23.317
+     ],
+     "radius_mm": 0.3,
+     "values_MPa": [
+      271.0,
+      287.5,
+      443.9
+     ],
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
+    },
+    {
+     "where": "edge 211 sharp inside edge (3/4)",
+     "at_B": [
+      -65.236,
+      68.355,
+      23.317
+     ],
+     "radius_mm": 0.3,
+     "values_MPa": [
+      271.0,
+      287.5,
+      443.9
+     ],
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
+    },
+    {
+     "where": "edge 211 sharp inside edge (4/4)",
+     "at_B": [
+      -65.416,
+      68.004,
+      23.317
+     ],
+     "radius_mm": 0.3,
+     "values_MPa": [
+      271.0,
+      287.5,
+      443.9
+     ],
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
     }
    ],
    "display_mesh": false,
@@ -125,12 +210,7 @@
     0.083079
    ],
    "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
-   "accuracy": {
-    "level": "approximate",
-    "note": "stress model from before your 12-14 edit; re-solve queued",
-    "remove_in": "TWIN-REVIEW-FIX",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; level approximate by Gabriel 12-16 (\"A\"): the field shows fewer than 20 FE nodes on twin vertices on the 12-14 mesh (14 latched, 11 shot; 28 on 12-12), check and limit unchanged; take this block out in TWIN-REVIEW-FIX"
-   }
+   "cam": "Gabriel's edited LeftCam, 12-13 17:02 (FE-1212 trial 13); trial 18's step 10 not applied"
   },
   {
    "part": "LeftCam#1",
@@ -145,35 +225,81 @@
      ]
     }
    ],
-   "fe_key": "582bda7d381ec243",
+   "fe_key": "35d7c685ab2bace8",
    "body": 0,
    "load_case": "dry_fire_EA300_b_plastic",
    "case_group": "dry_fire",
    "load": "simulated (DRY-PAST case b EA 300 kN, E 35 GPa): Tp 1756.7 N wrapped primary track + post, Ts 3442.8 N wrapped R11 cable groove + H1 boss, axle 4504.8 N; frictionless radial pin on the bore, D'Alembert spin-up torque",
    "allowable_MPa": 503.0,
    "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
-   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_dry_EA300_b_plastic)",
+   "source": "FE-1212 on Gabriel's edited LeftCam (12-13 17:02 = trial 13 STEP docs/fe/inputs/LeftCam_2026-12-12_trial13.step), FE-CAM's dry fire case (docs/fe/fe1212/cam_twin_fields.py, fe1212_cam13_dry_EA300_b_plastic_p0); two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)",
    "scaling": {
     "mode": "none",
     "channel": "Ts_N",
     "ref_load_N": 3442.7968748487046,
-    "note": "elastic-plastic 7075-T6 dry fire (DRY-PAST b, EA 300 kN), baked at the reference load"
+    "note": "elastic-plastic 7075-T6 dry fire (DRY-PAST b, EA 300 kN), baked at the reference load",
+    "ref_source": "simulated (DRY-PAST case b EA 300 kN, E 35 GPa)"
    },
    "not_converged": [
     {
-     "where": "z=0 R11 hub step sharp inside corner",
+     "where": "edge 211 sharp inside edge (1/4)",
      "at_B": [
-      -63.009,
-      74.118,
+      -64.883,
+      69.043,
       23.317
      ],
-     "radius_mm": 1.0,
+     "radius_mm": 0.3,
      "values_MPa": [
-      325.47,
-      428.8,
-      570.49
+      271.0,
+      287.5,
+      443.9
      ],
-     "note": "sharp inside corner at the z=0 R11 hub step (no CAD fillet): grows with refinement (h 0.5 -> 0.25 -> 0.125 mm); never quoted as a stress"
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
+    },
+    {
+     "where": "edge 211 sharp inside edge (2/4)",
+     "at_B": [
+      -65.063,
+      68.692,
+      23.317
+     ],
+     "radius_mm": 0.3,
+     "values_MPa": [
+      271.0,
+      287.5,
+      443.9
+     ],
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
+    },
+    {
+     "where": "edge 211 sharp inside edge (3/4)",
+     "at_B": [
+      -65.236,
+      68.355,
+      23.317
+     ],
+     "radius_mm": 0.3,
+     "values_MPa": [
+      271.0,
+      287.5,
+      443.9
+     ],
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
+    },
+    {
+     "where": "edge 211 sharp inside edge (4/4)",
+     "at_B": [
+      -65.416,
+      68.004,
+      23.317
+     ],
+     "radius_mm": 0.3,
+     "values_MPa": [
+      271.0,
+      287.5,
+      443.9
+     ],
+     "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa"
     }
    ],
    "display_mesh": false,
@@ -184,12 +310,7 @@
     0.083079
    ],
    "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
-   "accuracy": {
-    "level": "caveat",
-    "note": "stress model from before your 12-14 edit; re-solve queued",
-    "remove_in": "TWIN-REVIEW-FIX",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in TWIN-REVIEW-FIX"
-   }
+   "cam": "Gabriel's edited LeftCam, 12-13 17:02 (FE-1212 trial 13); trial 18's step 10 not applied"
   }
  ]
 }
