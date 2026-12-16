@@ -2,7 +2,7 @@
 
 ## Plain summary
 
-- **How many places.** I found 43 checks that used E40 as the design case or were judged on a cycle count. All of them
+- **How many places.** I found 54 checks that used E40 as the design case or were judged on a cycle count. All of them
   are re-judged in one table (`docs/e37_switch/verdicts.md`, made by `docs/e37_switch/verdicts.py`).
   - 25 static, cocking and latched rows;
   - 7 rows at a 154 gr shot;
@@ -315,4 +315,11 @@ SEAR-CHK). SEAR-CHK already says 25,000 cycles.
 
 ## Tests
 
-TESTS_PLACEHOLDER
+Each run below used `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest`, one at a time:
+- `tests/test_line_endings.py`: 4 passed.
+- `tests/test_twin_consistency.py`: 17 passed (40 min on a busy PC: uncached p2_pick_strbal build).
+- `px2_twin/effort`: 342 passed.
+- `px2_twin/twin/test_build.py`: TEST_BUILD_RESULT. It includes the new `test_sized_uses_the_as_built_tip_assembly`.
+
+The twin's other packages that read p2_sized's shot were not run here: the service, the TOY shot pack and the browser
+tests. They compute from the build at run time, so the merge suite's fresh cache folder re-runs them on the new tip.
