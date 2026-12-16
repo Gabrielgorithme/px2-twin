@@ -1,0 +1,563 @@
+{
+ "_labels": "CAD geometry measured (read-only, Sear.SLDPRT 2026-12-16 09:33, SEAR-BUSH session 2); sleeve law, energies and pressures simulated (TRIG-STOPS2's 2D ring law on the CAD outline); material data, S-N line, fits assumed; 'hand' = hand estimate",
+ "cad_version": "Sear.SLDPRT as saved by SEAR-BUSH session 2 (2026-12-16 09:33; branch run2/SEAR-BUSH 035a951e, not merged; STOPS-CAD 465a3957 underneath); STEP OneDrive/PX2/STEP/Sear.step 10:22",
+ "walls_all_holes": {
+  "centre": [
+   {
+    "hole_B": [
+     -195.4327,
+     9.5901
+    ],
+    "d_mm": 2.999,
+    "wall_to_outline_mm": 1.549,
+    "wall_to_other_holes_mm": 2.0505,
+    "nearest_outline_point_B": [
+     -193.6533,
+     12.066
+    ],
+    "R11_1.5": "pass"
+   },
+   {
+    "hole_B": [
+     -199.4734,
+     11.0608
+    ],
+    "d_mm": 1.499,
+    "wall_to_outline_mm": 0.1209,
+    "wall_to_other_holes_mm": 2.0505,
+    "nearest_outline_point_B": [
+     -200.075,
+     11.6906
+    ],
+    "R11_1.5": "FAIL"
+   }
+  ],
+  "cheek_m": [
+   {
+    "hole_B": [
+     -199.4734,
+     11.0608
+    ],
+    "d_mm": 1.499,
+    "wall_to_outline_mm": 0.1209,
+    "wall_to_other_holes_mm": 2.0505,
+    "nearest_outline_point_B": [
+     -200.075,
+     11.6906
+    ],
+    "R11_1.5": "FAIL"
+   },
+   {
+    "hole_B": [
+     -195.4327,
+     9.5901
+    ],
+    "d_mm": 2.999,
+    "wall_to_outline_mm": 1.5492,
+    "wall_to_other_holes_mm": 2.0505,
+    "nearest_outline_point_B": [
+     -193.0043,
+     7.7462
+    ],
+    "R11_1.5": "pass"
+   },
+   {
+    "hole_B": [
+     -192.1337,
+     15.1907
+    ],
+    "d_mm": 2.999,
+    "wall_to_outline_mm": 1.799,
+    "wall_to_other_holes_mm": 3.5008,
+    "nearest_outline_point_B": [
+     -188.9733,
+     16.1369
+    ],
+    "R11_1.5": "pass"
+   },
+   {
+    "hole_B": [
+     -201.8449,
+     0.6459
+    ],
+    "d_mm": 1.999,
+    "wall_to_outline_mm": 0.999,
+    "wall_to_other_holes_mm": 8.5056,
+    "nearest_outline_point_B": [
+     -203.0944,
+     -0.9145
+    ],
+    "R11_1.5": "FAIL"
+   }
+  ],
+  "cheek_p": [
+   {
+    "hole_B": [
+     -199.4734,
+     11.0608
+    ],
+    "d_mm": 1.499,
+    "wall_to_outline_mm": 1.549,
+    "wall_to_other_holes_mm": 2.0505,
+    "nearest_outline_point_B": [
+     -201.582,
+     10.1448
+    ],
+    "R11_1.5": "pass"
+   },
+   {
+    "hole_B": [
+     -195.4327,
+     9.5901
+    ],
+    "d_mm": 2.999,
+    "wall_to_outline_mm": 1.5492,
+    "wall_to_other_holes_mm": 2.0505,
+    "nearest_outline_point_B": [
+     -193.0043,
+     7.7462
+    ],
+    "R11_1.5": "pass"
+   },
+   {
+    "hole_B": [
+     -192.1337,
+     15.1907
+    ],
+    "d_mm": 2.999,
+    "wall_to_outline_mm": 1.799,
+    "wall_to_other_holes_mm": 3.5008,
+    "nearest_outline_point_B": [
+     -188.9733,
+     16.1369
+    ],
+    "R11_1.5": "pass"
+   },
+   {
+    "hole_B": [
+     -201.8449,
+     0.6459
+    ],
+    "d_mm": 1.999,
+    "wall_to_outline_mm": 0.999,
+    "wall_to_other_holes_mm": 8.5056,
+    "nearest_outline_point_B": [
+     -203.0944,
+     -0.9145
+    ],
+    "R11_1.5": "FAIL"
+   }
+  ]
+ },
+ "lock_pin_wall": {
+  "centre": {
+   "shapely_mm": 0.1209,
+   "solidworks_mm": 0.12,
+   "direction_from_pin_deg_B": 133.7
+  },
+  "cheek_m": {
+   "shapely_mm": 0.1209,
+   "solidworks_mm": 0.12,
+   "direction_from_pin_deg_B": 133.7
+  },
+  "cheek_p": {
+   "shapely_mm": 1.549,
+   "solidworks_mm": 1.55,
+   "direction_from_pin_deg_B": -156.5
+  }
+ },
+ "tooth_sections": {
+  "old_TRIG-STOPS2": {
+   "governing_cut_z16.5_m20deg_mm": 1.811,
+   "hollow_ligament_min_mm": 0.028,
+   "hollow_ligament_at_deg": 206.0,
+   "hollow_ligament_<1.6mm_span_deg": [
+    136.0,
+    249.0
+   ]
+  },
+  "CAD": {
+   "governing_cut_z16.5_m20deg_mm": 1.782,
+   "hollow_ligament_min_mm": 0.041,
+   "hollow_ligament_at_deg": 206.0,
+   "hollow_ligament_<1.6mm_span_deg": [
+    136.0,
+    247.0
+   ]
+  },
+  "added_area_mm2": {
+   "old": 23.332,
+   "CAD (STOPS-CAD log)": 14.22
+  }
+ },
+ "tooth_cutline": {
+  "408N_floor_54.3": {
+   "deepest_deg": -39.32,
+   "TRIG-STOPS2_F_N": 691.0,
+   "old": {
+    "cutline": {
+     "sigma_MPa": 264.2,
+     "cut_z": 16.5,
+     "cut_deg": -20,
+     "section_mm": 1.811,
+     "M_Nmm": -948.2
+    },
+    "F_centre_N": 551.4,
+    "F_centre_B": [
+     549.9,
+     -40.7
+    ],
+    "T_centre_Nmm": -4375.8
+   },
+   "CAD": {
+    "cutline": {
+     "sigma_MPa": 285.7,
+     "cut_z": 15.0,
+     "cut_deg": -40,
+     "section_mm": 2.347,
+     "M_Nmm": -1707.6
+    },
+    "F_centre_N": 551.1,
+    "F_centre_B": [
+     549.5,
+     -42.4
+    ],
+    "T_centre_Nmm": -4368.9,
+    "F_cheek_m_N": 149.1,
+    "T_cheek_m_Nmm": -1183.5,
+    "share_centre": 0.787
+   }
+  },
+  "600N_floor_54.3": {
+   "deepest_deg": -40.93,
+   "TRIG-STOPS2_F_N": 910.5,
+   "old": {
+    "cutline": {
+     "sigma_MPa": 326.0,
+     "cut_z": 15.5,
+     "cut_deg": -40,
+     "section_mm": 2.372,
+     "M_Nmm": -1979.1
+    },
+    "F_centre_N": 717.7,
+    "F_centre_B": [
+     711.5,
+     -94.7
+    ],
+    "T_centre_Nmm": -5633.7
+   },
+   "CAD": {
+    "cutline": {
+     "sigma_MPa": 358.9,
+     "cut_z": 14.25,
+     "cut_deg": -30,
+     "section_mm": 2.469,
+     "M_Nmm": -2442.8
+    },
+    "F_centre_N": 712.7,
+    "F_centre_B": [
+     705.6,
+     -100.5
+    ],
+    "T_centre_Nmm": -5574.7,
+    "F_cheek_m_N": 193.5,
+    "T_cheek_m_Nmm": -1516.3,
+    "share_centre": 0.786
+   }
+  },
+  "408N_stiff_143.5": {
+   "deepest_deg": -37.43,
+   "TRIG-STOPS2_F_N": 1061.3,
+   "old": {
+    "cutline": {
+     "sigma_MPa": 425.0,
+     "cut_z": 16.5,
+     "cut_deg": -20,
+     "section_mm": 1.811,
+     "M_Nmm": -1522.9
+    },
+    "F_centre_N": 895.5,
+    "F_centre_B": [
+     894.3,
+     -45.8
+    ],
+    "T_centre_Nmm": -7081.0
+   },
+   "CAD": {
+    "cutline": {
+     "sigma_MPa": 463.5,
+     "cut_z": 15.0,
+     "cut_deg": -40,
+     "section_mm": 2.347,
+     "M_Nmm": -2762.8
+    },
+    "F_centre_N": 900.0,
+    "F_centre_B": [
+     898.7,
+     -47.6
+    ],
+    "T_centre_Nmm": -7112.2,
+    "F_cheek_m_N": 241.3,
+    "T_cheek_m_Nmm": -1910.2,
+    "share_centre": 0.788
+   }
+  },
+  "600N_stiff_143.5": {
+   "deepest_deg": -38.47,
+   "TRIG-STOPS2_F_N": 1421.2,
+   "old": {
+    "cutline": {
+     "sigma_MPa": 575.3,
+     "cut_z": 16.5,
+     "cut_deg": -20,
+     "section_mm": 1.811,
+     "M_Nmm": -2063.2
+    },
+    "F_centre_N": 1201.0,
+    "F_centre_B": [
+     1198.7,
+     -74.4
+    ],
+    "T_centre_Nmm": -9521.9
+   },
+   "CAD": {
+    "cutline": {
+     "sigma_MPa": 621.7,
+     "cut_z": 15.0,
+     "cut_deg": -40,
+     "section_mm": 2.347,
+     "M_Nmm": -3711.3
+    },
+    "F_centre_N": 1201.5,
+    "F_centre_B": [
+     1199.0,
+     -77.9
+    ],
+    "T_centre_Nmm": -9516.3,
+    "F_cheek_m_N": 324.2,
+    "T_cheek_m_Nmm": -2571.9,
+    "share_centre": 0.787
+   }
+  }
+ },
+ "inertia": {
+  "plates_kg_m2": {
+   "centre": 8.659e-08,
+   "cheek_m": 6.328e-08,
+   "cheek_p": 6.501e-08
+  },
+  "stock_kg_m2": {
+   "nose dowel 3x10": 2.407e-08,
+   "lock pin 1.5x10": 2.604e-09,
+   "roller DIN 179 4x7x6 (SEAR-BUSH)": 1.471e-07,
+   "needles 9 x 1x5.8": 3.898e-08,
+   "axle 2x10.3": 3.089e-08,
+   "washers 2 x M2": 9.032e-09
+  },
+  "I_centre": 8.658657188236434e-08,
+  "I_total": 4.6751283267151855e-07,
+  "I_cheek_side": 3.8092626078915423e-07,
+  "roller_assembly_old_kg_m2": 1.2783839591251324e-07,
+  "roller_assembly_new_kg_m2": 2.2595856452890458e-07,
+  "I_trig_stops2_kg_m2": 3.2442878341445156e-07
+ },
+ "energy_factor_roller": {
+  "dI_over_I": 0.3024,
+  "energy_factor": 1.0769,
+  "basis": "TRIG-STOPS2: the tooth's +23.6 % inertia added 6 % energy at 600 N (assumed linear)"
+ },
+ "stop_law_CAD": {
+  "408N_floor_54.3": {
+   "TRIG-STOPS2": {
+    "deepest_deg": -39.32,
+    "strain": 0.358,
+    "F_N": 691.0,
+    "arm_mm": 8.057
+   },
+   "CAD_outline": {
+    "deepest_deg": -39.39,
+    "strain": 0.368,
+    "F_N": 684.2,
+    "dowel_MPa": 513.0,
+    "arm_mm": 7.943,
+    "margin_to_reach_deg": 9.11
+   },
+   "CAD_outline_x_energy_factor": {
+    "deepest_deg": -39.59,
+    "strain": 0.382,
+    "F_N": 711.3,
+    "dowel_MPa": 533.3,
+    "arm_mm": 7.943,
+    "margin_to_reach_deg": 8.91
+   }
+  },
+  "600N_floor_54.3": {
+   "TRIG-STOPS2": {
+    "deepest_deg": -40.93,
+    "strain": 0.463,
+    "F_N": 910.5,
+    "arm_mm": 8.028
+   },
+   "CAD_outline": {
+    "deepest_deg": -41.04,
+    "strain": 0.477,
+    "F_N": 890.7,
+    "dowel_MPa": 667.9,
+    "arm_mm": 7.852,
+    "margin_to_reach_deg": 7.46
+   },
+   "CAD_outline_x_energy_factor": {
+    "deepest_deg": -41.31,
+    "strain": 0.495,
+    "F_N": 916.7,
+    "dowel_MPa": 687.4,
+    "arm_mm": 7.811,
+    "margin_to_reach_deg": 7.19
+   }
+  },
+  "408N_stiff_143.5": {
+   "TRIG-STOPS2": {
+    "deepest_deg": -37.43,
+    "strain": 0.222,
+    "F_N": 1061.3,
+    "arm_mm": 8.04
+   },
+   "CAD_outline": {
+    "deepest_deg": -37.46,
+    "strain": 0.23,
+    "F_N": 1050.7,
+    "dowel_MPa": 787.8,
+    "arm_mm": 7.932,
+    "margin_to_reach_deg": 11.04
+   },
+   "CAD_outline_x_energy_factor": {
+    "deepest_deg": -37.58,
+    "strain": 0.238,
+    "F_N": 1092.7,
+    "dowel_MPa": 819.3,
+    "arm_mm": 7.935,
+    "margin_to_reach_deg": 10.92
+   }
+  },
+  "600N_stiff_143.5": {
+   "TRIG-STOPS2": {
+    "deepest_deg": -38.47,
+    "strain": 0.288,
+    "F_N": 1421.2,
+    "arm_mm": 8.064
+   },
+   "CAD_outline": {
+    "deepest_deg": -38.52,
+    "strain": 0.297,
+    "F_N": 1408.5,
+    "dowel_MPa": 1056.1,
+    "arm_mm": 7.958,
+    "margin_to_reach_deg": 9.98
+   },
+   "CAD_outline_x_energy_factor": {
+    "deepest_deg": -38.68,
+    "strain": 0.308,
+    "F_N": 1463.2,
+    "dowel_MPa": 1097.1,
+    "arm_mm": 7.959,
+    "margin_to_reach_deg": 9.82
+   }
+  }
+ },
+ "lock_pin_load": {
+  "408N_floor_54.3": {
+   "F_sleeve_N": 711.3,
+   "T_sleeve_Nmm": 5649.9,
+   "share_centre": 0.787,
+   "T_into_centre_Nmm": 4446.4,
+   "T_centre_own_inertia_Nmm": 1046.4,
+   "T_through_lock_pin_Nmm": 3400.0,
+   "F_lock_pin_tangential_N": 790.7,
+   "F_lock_pin_bound_N (+ half the centre plate's net force)": 838.8,
+   "tangential": {
+    "bearing_centre_MPa": 75.3,
+    "bearing_cheek_MPa": 150.6,
+    "pin_double_shear_MPa": 223.7
+   },
+   "bound": {
+    "bearing_centre_MPa": 79.9,
+    "bearing_cheek_MPa": 159.8,
+    "pin_double_shear_MPa": 237.3
+   }
+  },
+  "600N_floor_54.3": {
+   "F_sleeve_N": 916.7,
+   "T_sleeve_Nmm": 7160.3,
+   "share_centre": 0.786,
+   "T_into_centre_Nmm": 5628.0,
+   "T_centre_own_inertia_Nmm": 1326.1,
+   "T_through_lock_pin_Nmm": 4301.9,
+   "F_lock_pin_tangential_N": 1000.4,
+   "F_lock_pin_bound_N (+ half the centre plate's net force)": 1063.3,
+   "tangential": {
+    "bearing_centre_MPa": 95.3,
+    "bearing_cheek_MPa": 190.6,
+    "pin_double_shear_MPa": 283.1
+   },
+   "bound": {
+    "bearing_centre_MPa": 101.3,
+    "bearing_cheek_MPa": 202.5,
+    "pin_double_shear_MPa": 300.9
+   }
+  },
+  "408N_stiff_143.5": {
+   "F_sleeve_N": 1092.7,
+   "T_sleeve_Nmm": 8670.6,
+   "share_centre": 0.788,
+   "T_into_centre_Nmm": 6832.4,
+   "T_centre_own_inertia_Nmm": 1605.8,
+   "T_through_lock_pin_Nmm": 5226.6,
+   "F_lock_pin_tangential_N": 1215.5,
+   "F_lock_pin_bound_N (+ half the centre plate's net force)": 1289.5,
+   "tangential": {
+    "bearing_centre_MPa": 115.8,
+    "bearing_cheek_MPa": 231.5,
+    "pin_double_shear_MPa": 343.9
+   },
+   "bound": {
+    "bearing_centre_MPa": 122.8,
+    "bearing_cheek_MPa": 245.6,
+    "pin_double_shear_MPa": 364.8
+   }
+  },
+  "600N_stiff_143.5": {
+   "F_sleeve_N": 1463.2,
+   "T_sleeve_Nmm": 11645.6,
+   "share_centre": 0.787,
+   "T_into_centre_Nmm": 9165.1,
+   "T_centre_own_inertia_Nmm": 2156.8,
+   "T_through_lock_pin_Nmm": 7008.2,
+   "F_lock_pin_tangential_N": 1629.8,
+   "F_lock_pin_bound_N (+ half the centre plate's net force)": 1728.5,
+   "tangential": {
+    "bearing_centre_MPa": 155.2,
+    "bearing_cheek_MPa": 310.4,
+    "pin_double_shear_MPa": 461.1
+   },
+   "bound": {
+    "bearing_centre_MPa": 164.6,
+    "bearing_cheek_MPa": 329.2,
+    "pin_double_shear_MPa": 489.1
+   }
+  },
+  "latch_517_600N": "after SEAR-BUSH the nose dowel and the roller axle are both in the cheeks: the latch torque closes inside the cheeks and the centre plate carries no latch load (no axle hole, no nose dowel: CAD cylinders). TRIG-CHK2's 812 N (cheek torque handed to the centre plate's roller fork) no longer applies; the release kick is bounded by I_centre/I_total x the nut torque, below the stop impact",
+  "release_kick_600N_bound_N": 154.3
+ },
+ "lock_pin_press_fit_hand": {
+  "fit": "ISO 8734 m6 (+0.002/+0.008) in H7 (0/+0.010): -0.008 .. +0.008 mm",
+  "hoop_strain_thin_ligament_at_0.008": 0.0053,
+  "sigma_if_elastic_MPa": 1120.0,
+  "Sy": 655.0,
+  "note": "a 0.12 mm ligament cannot hold the hole round against the pin: it follows the pin's expansion (hand)"
+ },
+ "allowables": {
+  "Sy_4140": 655.0,
+  "Su_4140": 1000.0,
+  "fatigue_25k_R0_4140": 734.454
+ }
+}
