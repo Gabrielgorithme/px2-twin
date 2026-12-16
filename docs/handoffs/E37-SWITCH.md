@@ -329,5 +329,8 @@ Each run below used `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest
 - `px2_twin/effort`: 342 passed.
 - `px2_twin/twin/test_build.py`: 12 passed, 4 skipped (35 min: uncached builds). It includes the new `test_sized_uses_the_as_built_tip_assembly`.
 
-The twin's other packages that read p2_sized's shot were not run here: the service, the TOY shot pack and the browser
+- Round 2 (after the ring-down fix): `px2_twin/twin/test_toy_shot_pack.py` + `px2_twin/sims/shot_dynamics/test_ringdown.py`
+  `-m "not slow"`: 7 passed; `tests/test_line_endings.py`: 4 passed; `tests/test_twin_consistency.py`: passed (exit 0).
+
+In round 1, the twin's other packages that read p2_sized's shot were not run here: the service, the TOY shot pack and the browser
 tests. They compute from the build at run time, so the merge suite's fresh cache folder re-runs them on the new tip.
