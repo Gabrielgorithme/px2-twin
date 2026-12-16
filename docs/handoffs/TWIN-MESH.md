@@ -330,6 +330,11 @@ conflict. Three of the four failures were references pinned to the 12-12 set, re
 | `px2_twin/web/3d/test_motion.py::test_swivel_rule_is_a_stated_display_rule`: no `swivel_rule_px2_2026-12-14.json` (main's index puts p2_pick on 12-14 through this branch) | `checks/swivel_clearance.py --payload <p2_pick timeline, 250 gr, 300 kN> --mesh px2_2026-12-14`: rear stop −87.0° against TopHandle, forward 43.5°, clash onset −138.55°, margin lost below −137.5°; 266 lever angles, **all equal to the 12-12 table** (max difference 0.0°) | from CAD (mesh) |
 | `tests/test_fe_limb.py::test_fields_on_all_four_limbs` ×4 | still red at line 145 (Decision 14): raw 12-14 CAD limb vertices 5.95 mm from FE-LIMB's simulated full-draw beam line, bound 3.5 mm | simulated vs CAD |
 
+Tests (session 9, after `git merge main`): `tests/test_line_endings.py tests/test_cad_sync.py` 27 passed;
+`tests/test_twin_consistency.py` 17 passed; `tests/test_fe_cam.py` + `test_motion.py::test_swivel_rule_is_a_stated_display_rule`
+7 passed; `px2_twin/web/3d/test_view_mesh.py -m "not slow"`: 1 failed (`test_fe_mesh_counts_and_positions`, the cam
+overlay), the index test passes; `tests/test_fe_limb.py tests/test_fe_export.py`: 4 failed (line 145, Decision 14).
+
 ### Downstream change found this session (acceptance line 1)
 The twin's cam stress colours (FE-CAM's three fields) are still solved on the cam before the 12-13 edit. They pass the
 field checks on the new mesh (91 of 91), but the FE mesh overlay shows the old solid 3.2 mm off the new one at the
