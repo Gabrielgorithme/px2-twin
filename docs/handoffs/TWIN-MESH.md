@@ -451,11 +451,29 @@ the 12-13 edit, and the edited post-root fillets no longer carry the FE nodes (m
    into this task, which changes three frozen `tests/test_fe_cam.py` lines (FE-1212 Decision 68) and also clears the
    overlay exemption.
 
+## Session 11 (12-16, 09:02): Gabriel's "A" applied, stopped again on the mirrored cam
+Gabriel 12-16, to "Are you okay for marking the cam's two stress results approximate ... (a)": "A".
+
+| Step | Result | Label |
+|---|---|---|
+| `data/fe_fields/manifest.d/FE-CAM.json`: `"level": "approximate"` on `latched_E35_p2_sized` and `shot_154gr_E35_p2_sized` (dry_fire stays `caveat`); note unchanged, `remove_in` TWIN-REVIEW-FIX | the page shows "approximate: stress model from before your 12-14 edit; re-solve queued" on click (`fe_accuracy.js` puts the level before the note, so the note itself is not prefixed) | |
+| `tools/fe/test_fe.py::test_fe_field_demo_export` (unchanged) | still fails: **MirrorLeftCam#1** latched 14 < 20, shot 11 < 20. LeftCam#1's two fields now pass as tagged | measured (field check metas) |
+
+Why: the test builds its "tagged" list from each registry entry's own `part` only (`test_fe.py:205`); the mirrored cam
+is a `mirror_parts` item of the LeftCam entry, so it is not in the list, although the twin's own reader
+(`px2_twin/twin/fe_fields.py registry_accuracy`) gives it the tag and shows the mark on it. A separate MirrorLeftCam entry
+is ruled out: `tests/test_fe_cam.py:214` (frozen) requires `mirror_parts == ["MirrorLeftCam#1"]` on the FE-CAM entry.
+
+### Decisions (session 11)
+31. **Stopped rather than editing the test.** The only route left is to let `test_fe.py:205` also read the tagged entry's
+   mirror parts (the 20-node minimum and the rest of the check unchanged). Gabriel's "A" said the check "stays exactly
+   as it is" and "if a fourth check fails, stop again"; this is the same check, but a code change to it is his word.
+
 ## Next steps
-Waiting for Gabriel on the third red check (Decision 30). With (a): add `"level": "approximate"` to the accuracy blocks of
-the two failing FE-CAM entries in `data/fe_fields/manifest.d/FE-CAM.json` (the third stays `caveat`), then run
-`tools/fe/test_fe.py::test_fe_field_demo_export` and `px2_twin/web/3d/ws_v/a/test_va_black.py`. With (b): register the three
-FE-1212 keys in FE-CAM.json, change the three `tests/test_fe_cam.py` lines, `python -m tools.fe.twin export-all`,
-`python -m tools.fe.mesh_edges`, then remove `FE_BODY_BEFORE_CAD_EDIT` and the FE-CAM accuracy blocks.
+Waiting for Gabriel (session 11). If he allows it: in `tools/fe/test_fe.py` line 205, build `approx` from the entry's
+`part` and its `mirror_parts` (dict items by `["part"]`), as `registry_accuracy` does; then run
+`tools/fe/test_fe.py::test_fe_field_demo_export`, `px2_twin/web/3d/ws_v/a/test_va_black.py` and the targeted list.
+Otherwise (b): register FE-1212's edited-cam solves (keys 7d722f28235479d0, 134aaa058208425e, 35d7c685ab2bace8),
+which is TWIN-REVIEW-FIX's work (see session 10's Next steps for the steps).
 Later tasks: `LIMB-RESHAPE-CHK` reverts the `test_fe_limb.py` lines and the FE-LIMB `accuracy` blocks; `TWIN-REVIEW-FIX`
-removes `FE_BODY_BEFORE_CAD_EDIT` and the FE-CAM `accuracy` blocks (unless (b) is chosen here).
+removes `FE_BODY_BEFORE_CAD_EDIT` and the FE-CAM `accuracy` blocks (both levels).
