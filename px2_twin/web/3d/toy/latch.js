@@ -265,7 +265,7 @@ export function switchLever(Pnew, p) {
 export function latchModel(LP, { lever, latchedP, catchRad, stowRad, rearRad }) {
   const xRof = makeXR(lever);
   const initial = () => ({
-    t: FAR, tLast: FAR, tMin: FAR, dir: "pull_away", searIn: false, latch: "open", holder: "brace", trig: null,
+    th: -1, t: FAR, tLast: FAR, tMin: FAR, dir: "pull_away", searIn: false, latch: "open", holder: "brace", trig: null,
     blocked: false, cocked: false, reappr: false, kNut: null, saidBlocked: false,
   });
   const say = (core, step, kind, p, extra = null) => core.happened.push({ kind, step, part: "latch", t_mm: p.t, ...(extra || {}) });
@@ -292,7 +292,8 @@ export function latchModel(LP, { lever, latchedP, catchRad, stowRad, rearRad }) 
     },
     advance(core, p, h, step) {
       const lv = core.state.parts.lever;
-      const t = model.travel(lv.th);
+      const t = lv.th === p.th ? p.t : model.travel(lv.th); // a still lever: no closure to evaluate
+      p.th = lv.th;
       const prev = p.t;
       p.tLast = prev;
       p.t = t;

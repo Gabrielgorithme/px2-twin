@@ -1,0 +1,143 @@
+# TOY-LATCH: Play mode, the end of the cocking stroke (pull, catch, hand-over, stow)
+
+## In plain words
+
+In Play, pulling the lever all the way back now cocks the bow. As the carriage gets within 5.6 mm of the rear stop
+the nut starts to close and the strip's latch chip goes from "open" to "closing". About a third of a millimetre from
+the stop the sear drops in front of the nut and the chip says "latched". Nut, sear and trigger move exactly as the
+latch sim moves them at that carriage position.
+
+Now let the lever come back. For the first 3 mm the carriage hooks still hold the string, so the lever still pushes
+back hard. Then the nut takes the string over: the holder chip goes "hooks", then "hooks + nut", then "nut", at the
+travels the hand-over model gives (3.02 and 8.75 mm). The force on the carriage falls to zero and the force on the nut
+rises to the latched 363.4 N. Once the nut has it all, the gauge reads "no load", with a quiet "no model here" button
+explaining that nothing models the hand load of the empty lever. The bow stays at the build's latched state (string
+force 361.5 N, the same number the timeline shows). Push the lever down to the stowed position and the carriage tilts
+under the string, as the stow sim gives it. The chip then says "cocked". The new "Cocked" button gives the same state
+directly: same lever, same latch, same sample, field by field.
+
+Let go of the lever at the rear stop once the sear is in, and the string's push during the hand-over throws the lever
+forward. It reaches the stowed position after 74 ms of toy time (in slow motion) and hits it with 1.17 J (simulated,
+reduced model). TOY-STOP estimated 1.25 J for this kick by a different reduction; the 0.07 J between the two is the
+bow's own motion, which this model leaves ringing on the nut.
+
+Let go before the sear is in, and the lever snaps back exactly as before. The nut reopens by the rule the latch sim
+established. Where that rule cannot say where the sear and trigger are (to within half a degree), a quiet "≈" marker in
+the strip explains why. Holding the trigger at 5.375° or more while cocking keeps the sear out: nothing catches, the
+"≈" marker explains the geometric rule, and the lever snaps back when released. At 5.3125° it still catches.
+
+Without `?play=1` nothing changed: the default page loads no toy file, and `test_perf.py` runs with its limits
+untouched.
+
+## What was built
+
+| File | What |
+|---|---|
+| `px2_twin/web/3d/toy/latch.js` (new) | The latch sub-model (`latchModel`, registered in the core after the lever): travel and direction from the lever angle every substep (closed-form closure, no allocation), holder `brace`/`hooks`/`hooks+nut`/`nut`, latch `open`/`closing`/`latched`, `cocked`; events with their step number in `core.happened` (`latch_closing`, `latch_catch`, `no_catch_trigger`, `handover_start`, `handover_end`, `handover_reverse`, `cocked`). `latchState` is a port of `toy_latch.latch_state` (same branches, same order); `latchView` picks the rule for the stroke the state is on and lists the no-model columns and markers. `latchedLeverTables` builds the lever's tables with the sear in; `switchLever` changes the lever's table set and rebases its energy. No trigger logic (TOY-TRIG adds `toy/trigger.js` and `released`). |
+| `px2_twin/toy/latch_lever.py` (new) | Python reference of `latchedLeverTables`, the same arithmetic: the test runs `lever_model.lever_step` on it against the page. |
+| `toy/lever.js` | `leverDynModel` takes table `sets` (`free` = the lever pack's, unchanged; `latched`); the part's `set` picks the one the step reads. `leverStep` itself is unchanged. |
+| `toy/live_sample.js` | `setLatch` (nut, sear and trigger poses as the timeline writes them; `string_on_carriage_N`, `string_on_nut_N`, `string_handover_phase`, `latch_t_mm`; holder; missing entry for the latch contacts) and `setBowHeld` (the bow held at a timeline sample). |
+| `toy/mode.js` | Loads `part=latch`, builds the latched tables, registers the latch, preset `cocked` and its button, the latch chip and its "≈" marker with click-to-explain notes, holder chip, gauge's unloaded state, `PX2V.toy.trigger(deg)`, `latch()`, `latchView()`, `happened()`. |
+| `toy/gauge.js` | The no-load row takes a reason and a note (the unloaded-lever note `NOTE_NUT`). |
+| `px2_twin/web/3d/test_toy_latch.py` (new) | The acceptance tests. |
+| `px2_twin/web/3d/test_toy_shell.py` | One assertion: the strip read "latch: not in this build yet"; it now reads "latch: open" (Decision 9). |
+
+## Agreement table (p2_sized; `audit_out/toy_latch_report.json`)
+
+Every reference is computed in the test from the packs the page loads. All values are simulated.
+
+| check | Play | reference | difference / bound |
+|---|---|---|---|
+| nut, sear, trigger at 20 closing travels (7.9 to 0.05 mm) | page sample | `latch_state(t, close)` at the page's own travel | 0 (worst fraction of T-grid 0.0) |
+| nut, sear, trigger at 20 pull-away travels (0.15 to 11.5 mm), sear in | page sample | `latch_state(t, pull_away, True, t_turn)` | 0 |
+| catch (sear in) | step 155 934, travel 0.32497 mm | point of no return 0.325 mm | first substep at or under it (lever moves < 0.01 mm per substep) |
+| latch chip | open → closing → latched | — | as required |
+| hand-over starts / ends (holder chip changes) | 3.01603 / 8.74603 mm | STR-HAND 3.01597 / 8.74600 mm | first substep past each |
+| force on carriage / on nut at the 20 pull-away travels | e.g. 215.34 / 157.89 N at 3.858 mm | `latch_state` forces | 0 |
+| gauge after the teeth release | no load, hand force 0 held still | — | — |
+| kick: lever let go at the rear stop with the sear in, every substep (1 474) | page lever | `lever_model.lever_step` on `latch_lever.latched_tables` | worst relative 2.0e-16 (T-port 1e-9); same events |
+| kick: energy into the stow stop | 1.16576 J | 1.16576 J (Python) | 0 |
+| latched tables (I, Qc, Qf, U, both tables) | JS | Python | ≤ 1e-12 relative |
+| reversal (turned at 1.0 mm, let go), 50 states in flight | nut, sear, trigger, no-model columns | `latch_state(t, pull_away, False, t_turn)` | ≤ 2.7e-12 of T-grid; no-model columns identical |
+| stow tilt at 6 lever angles (30 to 8°) | carriage pose | cocking pack's stow table (stow_kinematics) | 0 |
+| cocked by hand vs `reset('cocked')` | lever, latch, sample | — | identical, field by field |
+
+**T-state, cocked against the timeline** (latch parts and bow: the timeline's last stow sample, which holds the latched
+state; lever and carriage: its first trigger_pull sample, the stowed geometry):
+
+| quantity | Play | timeline | bound |
+|---|---|---|---|
+| string force (N) | 361.541 | 361.541 | 0.40 (identical: Play holds the bow at that same sample, see Decision 4) |
+| force on the nut (N) | 363.379 | 363.379 | 0.40 (from the latch pack's manifest, an independent source) |
+| nut / sear / trigger (deg) | 0.002 / 0 / 0 | 0.002 / 0 / 0 | 0.046 / 0.031 / 0.02 |
+| carriage tilt (deg), carriage x (mm), lever (deg) | -55.109, -19.178, 7.0026 | same | 0.055, 0.2, 0.14 |
+
+**Kick, for comparison (simulated, reduced model):** potential stored at the rear stop on the latched tables 1.724 J
+(the pack's hand-over work 1.714 J; the 0.6 % is the seam between the cocking pack's hooks force and STR-HAND's force on
+the carriage over the first 3 mm, Decision 3). Slot friction takes 0.480 J. The bow's kinetic energy, 0.071 J, is
+dropped at the teeth release after 13.1 ms. 1.166 J reaches the stow stop after 73.7 ms. TOY-STOP gave 1.25 J at mu 0.2
+(hand-over work less the hooks table's friction share, bow not dropped); 1.166 + 0.071 = 1.237 J.
+
+**Seams shown, not hidden:**
+- At the teeth release the bow steps from the hand-over's state (draw_force at the hand-over's string tension,
+  string force 364.80 N) to the build's latched state, 361.54 N: 3.26 N, 0.9 %. Two models meet here: STR-HAND's Tp
+  against latch_contact/draw_force's latched nut seat.
+- At the catch angle (lever going below 32°), the latched nut steps from the pull-away table's end (0.050°) to the
+  build's latched pose (0.002°): TOY-LATCH-TAB's 0.048° seam.
+
+## Assumed in this task
+
+- The bow stays lumped on the carriage (its inertia in the lever's) while the teeth carry any of the string. At the
+  teeth release its kinetic energy is booked as left with the bow (ledger `E_bow`); its ringing on the nut is not
+  modelled.
+- The unloaded lever chain (after the hand-over) has no load and no friction, as on the stow range (the lever pack's
+  rule; the chain's weight and unloaded slot friction are not in the sims). The gauge says so with its "no model" marker.
+- A trigger held by the user is a fixed angle (`PX2V.toy.trigger(deg)`, no UI yet); between 5.3125° and 5.375° (the
+  pack's bracket) Play does not catch.
+
+## Decisions
+
+1. **The hand-over reaches the lever through its tables; the step is unchanged.** With the sear in, the lever runs
+   `leverStep` on a second table set. Qc and Qf are the lever pack's, scaled by the share of the string's force the
+   carriage carries (STR-HAND F_carriage / the hooks force the lever table was solved with). The carriage statics are
+   linear in the load, the same assumption TOY-STOP used for its kick. Past the teeth release the chain is unloaded.
+   The step's own catch event then fires at the teeth release, and its pick-up event fires where the hooks take the
+   string back. Alternatives rejected: a new step with a hand-over term (a second copy of the scheme to keep
+   bit-identical), or the kick as a scripted impulse (not "through the lever model"). The latched tables are refined
+   4x (the hand-over's kinks fall between the lever pack's 0.105° nodes); they are built in the page and in
+   `px2_twin/toy/latch_lever.py` with the same arithmetic (no pack re-bake: TOY-LATCH-TAB's pack is unchanged).
+2. **The table switch rebases the ledger.** At the catch the lever keeps angle and speed (same inertia in both sets).
+   The stored energy is rebased to the new tables' potential, and the ledger's start moves by the same amount
+   (`E_rebase`), so the residual is continuous.
+3. **Before the nut touches the string, the lever and gauge keep the cocking model.** Until then the string is on the
+   hooks alone and the cocking pack is the model that brought the lever there. STR-HAND's carriage force differs from it
+   by 0.72 N at the stop (TOY-LATCH-TAB's seam); scaling by it would make the force jump at the catch. It is shown as
+   its own scalar (`string_on_carriage_N`), and the share applies from the nut's touch on.
+4. **The bow during and after the hand-over.** Hooks alone: the cocking table at the carriage, as before.
+   Hooks + nut: the cocking table at the draw where draw_force's Tp equals the hand-over's Tp (limbs and cams follow
+   the tension; the string's own path at the nut and teeth is not drawn separately). Nut: the bow held at the build's
+   latched state, copied from the timeline's last stow sample (the timeline holds that state through its stow
+   segment). So its string force equals the timeline's by construction. The nut force and the latch poses come from
+   the latch pack, independently. Alternative rejected: Tp-matching after the teeth release too, which would differ
+   from the timeline's latched state by the 0.9 % seam above.
+5. **The catch is the point of no return** (0.325 mm, `reversal.no_return.last_catch_turn_mm`), not the sear reaching
+   its stop (0.225 mm): from there a turn-back still catches (latch_contact runs), which is what "the sear is in" means
+   for the play. It is logged as `latch_catch` with its step.
+6. **Cocked and stowed latch poses** use the build's latched pose (latch_contact's last pull_away frame, what the
+   timeline shows). Within 8 mm of the stop they use the pull-away table (what `latch_state` gives). The 0.048° seam is
+   TOY-LATCH-TAB's.
+7. **Going back towards the stop after a turn-back** (no latch_contact run covers it): the parts keep what the
+   reversal rule left them at until the closing table's nut reaches that angle again, with the "≈" marker. Going back
+   with the sear in: the pull-away table, read backwards, also marked.
+8. **Latch contacts and bushing outlines** are not in the latch pack (it carries poses and the closer bushing's nearest
+   point). Play lists them under `missing` and draws none, rather than inventing geometry.
+9. **`test_toy_shell.py`:** its assertion "latch: not in this build yet" is made false by this task's acceptance (the
+   chip goes open, closing, latched). It now reads "latch: open" at rest, with no other change. This is the same kind
+   of edit as TOY-LEVER's Decision 6.
+10. **"closing" chip:** closing while the carriage is inside the closer's reach (5.6 mm) on a stroke that got there.
+    A first version flipped it on every small reversal of the hand (seen as repeated `latch_closing` events).
+11. **Events are cleared on Reset** (the latch's, like the lever's already were).
+
+## Test record
+
+See the final run below (one pytest at a time).
