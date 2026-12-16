@@ -61,7 +61,7 @@ sold to private buyers). So the fork changes, not the parts.
 | Other parts touched | **both trigger halves**: the 8.0 bush overhangs the 7.0 block by up to 0.85 a side, 0.15 from the trigger cheeks: they need a relief | none |
 | Contact on the block | **ends on the block's face edges** (the bush is wider than the block): an edge load on 7075 that TRIG-NOBLOCK's model does not cover; 746 / 1139 MPa in that model | ends on the bush's broken edges, as today: 833 / 1146 MPa |
 | Your steps on hardened parts | none | one cut of one part (DESIGN_LOCK garage list) |
-| Cost | bush 2 (1 spare not needed), needles 12 | the same; washers from your kits |
+| Cost | 1 bush (norelem.fr, price not read) + 12 needles Ø1 x 7.8 | 2 bushes (1 spare for the cut, price not read) + 12 needles Ø1 x 5.8 (13.08 €, P23) + 2 washers from your kits |
 | Needle s0 / axle u at 600 N | 4.57 / 0.65 | 3.33 / 0.69 |
 | Latch gates | same 2D geometry as L2, compliance +0.012° on the break | as the table above |
 
@@ -80,7 +80,11 @@ Frame B, sear at its latch pose (as `data/cad_snapshots/2026-12-15_STOPS-CAD.jso
 | Lobe trim (close stop) | sleeve swept to 0.0°: meets the sleeve at +1.915°, 3.326 mm², 1.328 deep | swept to +2.8°: meets it at **+4.768°**, 3.752 mm², 1.429 deep, 0.50 from the head (`stop_trim.json`) |
 | Trigger rest | −0.33° (bushes 12° down) | **−0.80°** (30.3° down; TRIG-HW allows 39°) |
 | Sear spring | 0.71-0.80 kg at 198.6° (closing 38.2-43.1 N·mm at the latch) | unchanged; closing at the new latch 24.2-29.1 N·mm |
-| Latched poses (517 N) | sear −0.05° (b2) / nut +0.32° | sear +2.8° / nut −1.34° |
+| Latched poses (517 N, twin) | sear −0.05° / nut +0.32° (B2's rows give the same) | sear +2.8° / nut −1.34° |
+
+**Unchanged:** the frozen steel nut and the release block, outlines and faces. Only the place where they touch moves
+(R3 0.935 → 0.889). Also unchanged: the trigger outline (only its rest angle changes), the frame plates, pins C and
+D, the STOPS-CAD nut stop and the sear spring.
 
 ## 3. Latch rows, row by row (simulated)
 `docs/sear_bush/bush_twin.py` → `bush_twin.json` (raw rows in `audit_out/`, git-ignored). Spec: TRIG-NUT's steel nut,
