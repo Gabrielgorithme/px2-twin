@@ -124,6 +124,14 @@ Fatigue rows (F1-F5, F10) are each judged on their original S-N source:
 - The verdict also checks the project's 7075 model at 25 000 cycles (358.9 MPa Goodman), and uses the lower of the two
   margins.
 
+Fatigue margins in the table are load margins (allowed smax / smax), the form PLATE-FIX and BOW-CAD use. On AS-SIZE's
+own amplitude form (S / equivalent reversed stress) the same rows read as the sources quote them:
+- F1 0.94 -> 0.95;
+- F3 0.81 -> 0.81;
+- F4 0.91 -> 0.92;
+- F5 1.28 -> 1.32;
+- F10 2.37 -> 2.49.
+
 F1, F3 and F4 fail on both models:
 - F1: 0.97 / 0.90;
 - F3: 0.88 / 0.81;

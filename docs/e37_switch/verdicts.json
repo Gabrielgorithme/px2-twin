@@ -824,7 +824,7 @@
    "new_class": "FAIL",
    "changed": false,
    "basis": "E35 old tip -> E37 + 73.08 g: x1.1326 on Ts",
-   "note": "part max used as smax, as the readiness review did. AS-SIZE extended 0.969 / project 7075 0.898 (lower used)."
+   "note": "part max used as smax, as the readiness review did. AS-SIZE extended 0.969 / project 7075 0.898 (lower used). Margins here are on load (smax allowed / smax); on AS-SIZE's own amplitude form (S / equivalent reversed) they read 0.94 -> 0.95."
   },
   {
    "id": "F2",
@@ -845,7 +845,7 @@
    "new_class": "PASS",
    "changed": false,
    "basis": "Ts(250 gr) / Ts(154 gr, E35 old tip): old x0.7016, new x0.8226",
-   "note": "AS-SIZE extended 1.334 / project 7075 1.236 (lower used)."
+   "note": "AS-SIZE extended 1.334 / project 7075 1.236 (lower used). Margins here are on load (smax allowed / smax); on AS-SIZE's own amplitude form (S / equivalent reversed) they read 1.52 -> 1.50."
   },
   {
    "id": "F3",
@@ -866,7 +866,7 @@
    "new_class": "FAIL",
    "changed": false,
    "basis": "smax from TENS-ROOT2's own margin 0.81 (E35), x1.1326 on Ts",
-   "note": "T6's +2.5 mm wing (BOW-CAD) not re-solved at a shot: it lowers the wing peak, not the root. AS-SIZE extended 0.876 / project 7075 0.812 (lower used)."
+   "note": "T6's +2.5 mm wing (BOW-CAD) not re-solved at a shot: it lowers the wing peak, not the root. AS-SIZE extended 0.876 / project 7075 0.812 (lower used). Margins here are on load (smax allowed / smax); on AS-SIZE's own amplitude form (S / equivalent reversed) they read 0.81 -> 0.81."
   },
   {
    "id": "F4",
@@ -887,7 +887,7 @@
    "new_class": "FAIL",
    "changed": false,
    "basis": "smax from TENS-ROOT2's own margin 0.91 (E35), x1.1326 on Ts",
-   "note": "T6's +2.5 mm wing (BOW-CAD) not re-solved at a shot: it lowers the wing peak, not the root. AS-SIZE extended 0.947 / project 7075 0.878 (lower used)."
+   "note": "T6's +2.5 mm wing (BOW-CAD) not re-solved at a shot: it lowers the wing peak, not the root. AS-SIZE extended 0.947 / project 7075 0.878 (lower used). Margins here are on load (smax allowed / smax); on AS-SIZE's own amplitude form (S / equivalent reversed) they read 0.91 -> 0.92."
   },
   {
    "id": "F5",
@@ -908,7 +908,7 @@
    "new_class": "PASS",
    "changed": false,
    "basis": "smax from TENS-ROOT2's own margin 1.28 (E35), x1.1326 on Ts",
-   "note": "T6's +2.5 mm wing (BOW-CAD) not re-solved at a shot: it lowers the wing peak, not the root. AS-SIZE extended 1.210 / project 7075 1.122 (lower used)."
+   "note": "T6's +2.5 mm wing (BOW-CAD) not re-solved at a shot: it lowers the wing peak, not the root. AS-SIZE extended 1.210 / project 7075 1.122 (lower used). Margins here are on load (smax allowed / smax); on AS-SIZE's own amplitude form (S / equivalent reversed) they read 1.28 -> 1.32."
   },
   {
    "id": "F6",
@@ -1013,7 +1013,7 @@
    "new_class": "PASS",
    "changed": false,
    "basis": "x1.1326 on Ts (E35 old tip -> E37 + 73.08 g)",
-   "note": "AS-SIZE extended 1.985 / project 7075 1.840 (lower used)."
+   "note": "AS-SIZE extended 1.985 / project 7075 1.840 (lower used). Margins here are on load (smax allowed / smax); on AS-SIZE's own amplitude form (S / equivalent reversed) they read 2.37 -> 2.49."
   }
  ],
  "quoted": [

@@ -219,7 +219,10 @@ def fat(rid, part, check, source, s_old, n_old, s_new, basis, old_model, note=""
         m_old = (assize_smax(n_old)) / s_old
         m_new_a, m_new_p = A25 / s_new, P25["goodman"] / s_new
         lim_o, lim_n = round(assize_smax(n_old), 1), round(min(A25, P25["goodman"]), 1)
-        note = (note + f" AS-SIZE extended {m_new_a:.3f} / project 7075 {m_new_p:.3f} (lower used).").strip()
+        amp = lambda sm, n: (240.0 * (n / 1e5) ** B_SLOPE) / ((sm / 2.0) / (1.0 - sm / (2.0 * SU_7075)))
+        note = (note + f" AS-SIZE extended {m_new_a:.3f} / project 7075 {m_new_p:.3f} (lower used). Margins here are on "
+                f"load (smax allowed / smax); on AS-SIZE's own amplitude form (S / equivalent reversed) they read "
+                f"{amp(s_old, n_old):.2f} -> {amp(s_new, 25000):.2f}.").strip()
         m_new = min(m_new_a, m_new_p)
     else:
         key = old_model  # 'goodman' or 'swt' of the project model
