@@ -356,13 +356,13 @@ same models at the twin's 375.9 N, so they sit about 1 % under TRIG-NOBLOCK's, w
     - The CAD's slot, bolt and trigger nose therefore sit about 0.03 mm off the formula's geometry.
     - The eccentric bush is the bench adjustment, so the CAD shows a nominal setting. The bench sets the rest from the
       trigger, not from a mark (Next steps).
-14. **cad_sync (the twin re-read) was not run.**
+14. **cad_sync (the twin re-read) was not run in session 2** (done in session 3, §9).
     - It refuses to run while SolidWorks has unsaved documents. After PX2's rebuild, 13 documents of parts this task
       never edited were flagged modified (rebuild re-solves: fastener spins, mirror and arm parts, the Sear after a no-op
       define).
     - Discarding them (`--discard-open`) was refused by this session's permissions. Saving files this task did not
       change is outside its scope. So the re-read goes to the next session.
-15. **Until the re-read, the sims' input is `docs/sear_bush/searbush_asbuilt_spec.json`.**
+15. **Until the re-read, the sims' input is `docs/sear_bush/searbush_asbuilt_spec.json`** (session 3: the re-read confirms it, §9).
     - It holds the rigid spec of the chosen design (`bush_twin.spec_path(..., rigid=True)`).
     - It adds rest −0.80°, the sear close stop at 4.83° and the spring 14 N·mm lower at the latch.
     - The CAD pocket matches its trigger outline within 0.0099 mm.
