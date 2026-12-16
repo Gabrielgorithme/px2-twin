@@ -66,6 +66,7 @@
 | `tools/fe/test_fe.py::test_fe_field_demo_export` | approximate tag also read on `mirror_parts` | back to the entry's own part | acceptance |
 | `px2_twin/web/3d/ws_v/a/acc_check.js` | steps past a tagged part | back to sample 100, unchanged | acceptance |
 | `px2_twin/web/3d/ws_v/a/acc_check.js` (session 2) | every real mark must carry an FE field's note | also accepts the two shot marks (bolt speed, bolt energy: `data-level="upper estimate"`, outside the FE hosts, note from `shotEstimateNote`); FE marks unchanged; `shot_marks`/`bad_real` reported | the new markers this task adds are real marks with no FE field; the check failed only on them (36 real marks, 2 shot, 0 bad) |
+| `tests/test_twin_consistency.py::test_a_every_sim_value_equals_its_sim_output` (session 2) | `draw_mm_overtravel`, `string_force_overtravel_N`, `carriage_hand_overtravel_N` (new on this branch) fell to "no sim output placed" | each checked against its sim's own table: draw_force `overtravel_points` (draw_mm, hook_N) and carriage_statics `overtravel_points` (hand_N), exact at a native point, linear between | new sim values must be placed, not exempted |
 | `tests/test_fe_cam.py::test_fe_fields_manifest_and_mirror_files` | fe_key from FE-CAM's `results.json`; not-converged "z=0 R11 hub step" | fe_key from FE-1212's `cam_twin_fields.json`, no accuracy tag, "trial 13" in the source; not-converged "edge 211" | the pre-edit cam's solves and its hub-step corner (R0.5 on your cam) |
 | `px2_twin/effort/test_effort.py::test_cad_a_r02_cam_roots` → `test_cam_roots_on_the_edited_cam` | CAD-A R0.2 figures 410 / 1.23, 388 / 1.30, 518 / 0.97 | 340 / 1.48, 312 / 1.61, 430 / 1.17 on the same hand-check loads, plus the FE spot values | rows re-derived on the edited cam |
 | `px2_twin/effort/test_effort.py::test_utilisation_governing_and_reference_rows` | cams u 517.7/503 at dry fire EA 300 | 429.9/503 | same |
@@ -149,17 +150,14 @@ Session 1 (12-16 14:16-16:46), each alone:
 - `test_accuracy_tag` rerun at 16:24 (beside the strbal warm-up): killed by my 960 s time limit before it reported;
   inconclusive
 
+Session 2 (12-16, final code, builds warm):
+- `px2_twin/web/3d/ws_v/a/test_va_black.py::test_accuracy_tag` alone: first FAILED (real_ok false: the two new bolt
+  speed/energy marks carry no FE field's note); after the check learned the shot marks: **passed** on MirrorLeftCam#1
+  at sample 100 (36 real marks, 2 shot marks, 0 unexplained; 7 test marks where expected)
+- `tests/test_line_endings.py` 4 passed; `px2_twin/twin/test_twinchk.py` 8 passed, 2 skipped
+- `tests/test_twin_consistency.py`: first 4 FAILED (the three new over-travel scalars unplaced); after placing them:
+  17 passed
+- `tests/test_twin_ui.py` 5 passed; `px2_twin/web/3d/test_viewer3d.py` 15 passed; `px2_twin/web/3d/test_perf.py` 5 passed
+
 ## Next steps
-Done: everything in the acceptance list is implemented and committed. Left: the targeted test run.
-1. Check the build cache is warm on the final code: `python scratch/trf/warm.py p2_pick_strbal` (prints in seconds when
-   cached; ~16 min cold). p2_sized and p2_pick were warm at 16:13 on commit after "one floor check on run_build's path".
-   Any edit to a `.py` under `px2_twin/{core,twin,sims,effort}` invalidates all three.
-2. Rerun alone: `px2_twin/web/3d/ws_v/a/test_va_black.py::test_accuracy_tag` (acceptance: runs on the cam at sample 100).
-3. Then one at a time: `tests/test_twin_consistency.py`, `tests/test_twin_ui.py`, `px2_twin/web/3d/test_viewer3d.py`,
-   `px2_twin/web/3d/test_perf.py`, plus `px2_twin/twin/test_twinchk.py` (edited) and `tests/test_line_endings.py`.
-   What could move: `test_twin_consistency` (cam figures edited; the over-travel scalars are new sample fields, the
-   one-floor-check list), `test_twin_ui`/`test_viewer3d` (More has no Preset group; Inspect hides three overlay rows on
-   the va page; `?preset=` pages still have their own picker), `test_perf` (no new mesh, no new draw call expected).
-4. Numbers check on the page (no screenshot): headline bolt speed `.hl:nth-child(2) .acc-mark` present with
-   `data-level="upper estimate"`; energy panel `#ws-bolt-energy .acc-mark`; curve channel `strain` max over the
-   samples = 0.777 % on p2_sized (`readChannels`), draw channel max = the rear-stop draw.
+None: the acceptance list is done and the targeted tests pass on the final code.
