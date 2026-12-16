@@ -1,22 +1,27 @@
-// TOY-SHELL (Play mode, step 2, Gabriel 12-14): entering and leaving Play, the state strip, the frame loop.
+// TOY-SHELL / TOY-LEVER (Play mode, Gabriel 12-14): entering and leaving Play, the state strip, the frame loop.
 // Loaded by dynamic import() only when Play is entered (?play=1 or the Play link in More > Modes).
 //
-// What runs: the toy core (core.js) at a fixed substep, the lever as geometry only (it follows the hand directly
-// between the stow stop and the rear stop), lever / midarm / carriage placed by the linkage (linkage.js) into one
-// live sample in the contract's format (live_sample.js), handed to the viewer's Animator and overlays through
-// api.applyLive. The bow (limbs, string, cams, latch) does not move yet and the strip says so.
-// Extension points for the next tasks (named, not built): TOY-LEVER swaps core.followHand for the hand model and adds
-// the lever's torque tables; TOY-TRIG registers a "trigger" sub-model and a trigger grab in input.js; TOY-SHOT
-// replays the baked shot after the break; the strip's chips "latch", "bolt" and "time" are already there.
+// What runs (TOY-LEVER, step 3): the toy core (core.js) at the lever pack's fixed substep, the lever as a live
+// 1-DOF model (lever.js: THE_SCHEME, a port of lever_model.py) on the lever pack's tables, driven by a virtual hand
+// (the pointer gives a target angle, never the angle). Lever, midarm and carriage are placed by the linkage
+// (linkage.js); limbs, cams, string and cables come from the cocking pack's table at the rear-pin x (tables.js), all
+// into one live sample in the contract's format (live_sample.js) handed to the viewer's Animator and overlays. The
+// frame loop (core.js FrameLoop) runs real time while the hand holds the lever and slow motion (default 1/20) after
+// it lets go. A gauge at the grip (gauge.js) shows the hand force now, the sims' quasi-static value and the limit.
+// Not live yet: nut, sear, trigger (at the rear stop the lever simply stops; TOY-LATCH adds the catch), the shot.
 
-import { ToyCore, leverModel, firstDifference, clone } from "./core.js";
+import { ToyCore, FrameLoop, firstDifference, clone } from "./core.js";
+import { leverTables, cockingTable, newRow, sampleRow } from "./tables.js";
+import { leverDynModel, ledgerResidual, newState as newLeverState, DEG } from "./lever.js";
 import { makeLinkage } from "./linkage.js";
 import { LiveSample } from "./live_sample.js";
 import { wireGrab } from "./input.js";
+import { Gauge } from "./gauge.js";
 
-export const LEVER_H_S = 50e-6; // the lever's fixed substep (TOY_PLAN section 5: lever 50 microseconds)
+export const LEVER_H_S = 50e-6; // the lever's fixed substep (TOY_PLAN section 5; the lever pack's constants.h_s)
 export const MAX_SUBSTEPS_PER_FRAME = 2000; // 0.1 s of toy time per frame; past it the clock slows (chip shows it)
 export const MAX_FRAME_S = 0.1; // a frame longer than this (tab in the background) counts as 0.1 s
+export const SLOW_FACTORS = [1 / 20, 1 / 10, 1 / 5, 1 / 2, 1];
 
 function el(tag, attrs = {}, html = "") {
   const e = document.createElement(tag);
@@ -25,112 +30,215 @@ function el(tag, attrs = {}, html = "") {
   return e;
 }
 
-// api: { S, host, canvas, camera, controls, pickAt, draw, setU, applyLive, endLive, build }
+const fmtScale = (f) => (f >= 1 ? "1×" : `1/${Math.round(1 / f)}×`);
+
+const NOTE_WHY = `Play, step 3: drag the lever and let go. The lever is a live model (one coordinate, fixed 50 µs steps)
+  on tables baked from the sims: inertia of lever, midarm, carriage and the bow referred to the hooks; the string's
+  torque from draw_force and carriage_statics, slot friction (mu 0.2, assumed) in both senses. Limbs, cams and string
+  follow from the cocking table at the carriage's position. Letting go starts slow motion (the chip "time" changes it).
+  Not live yet: the latch (at the rear stop the lever simply stops), the trigger and the shot.`;
+const NOTE_STOP = `The stop itself is not modelled: the lever arrives at the stow stop and is clamped there (angle at the
+  stop, speed set to zero). The energy it arrives with is shown; where it goes (the stop's give, a rebound, the load on
+  the parts) is not computed here. TOY-STOP studies that load separately.`;
+
+async function getJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.json();
+}
+
+// api: { S, host, canvas, camera, controls, pickAt, draw, setU, applyLive, useLive, endLive, build }
 export async function enterPlay(api) {
   const { S } = api;
   if (S.contract?.kind !== "v1" || !S.payload?.samples?.length) throw new Error("Play needs the build's contract v1 timeline");
-  const res = await fetch(`/api/twin/toy_pack?build=${encodeURIComponent(api.build || "")}&part=cocking`);
-  if (!res.ok) throw new Error(`toy pack: HTTP ${res.status}`);
-  const pack = await res.json();
+  const b = encodeURIComponent(api.build || "");
+  const [pack, lpack] = await Promise.all([getJson(`/api/twin/toy_pack?build=${b}&part=cocking`), getJson(`/api/twin/toy_pack?build=${b}&part=lever`)]);
   const lever = pack.manifest.lever;
   const linkage = makeLinkage(lever, pack.tables.stow);
-  // the rest sample: the timeline's first sample (return.rest: lever stowed, string at brace)
-  const base = S.payload.samples[0];
+  const P = leverTables(lpack);
+  if (Math.abs(P.h - LEVER_H_S) > 1e-15) throw new Error(`lever pack substep ${P.h} s, Play runs ${LEVER_H_S} s`);
+  const hooksT = cockingTable(pack.tables.hooks);
+  const row = newRow(hooksT);
+  const qsSrc = hooksT.cols.pull_hand_N.source;
+  const gripMm = lever.grip_radius_mm;
+  // half draw: the lever angle at half the full draw's rear-pin travel (bisection on the linkage, straight slots)
+  const xHalf = lever.catch_xR_B + 0.5 * (lever.full_draw_xR_B - lever.catch_xR_B);
+  let lo = lever.catch_deg, hi = lever.full_draw_deg;
+  for (let k = 0; k < 80; k++) {
+    const m = 0.5 * (lo + hi);
+    if (linkage.place(m).xR > xHalf) lo = m;
+    else hi = m;
+  }
+  const halfDeg = 0.5 * (lo + hi);
+  const presets = { rest: { th: P.th_stow, held: false }, half_draw: { th: halfDeg * DEG, held: true } };
+  const base = S.payload.samples[0]; // the timeline's rest sample (lever stowed, string at brace)
   const live = new LiveSample(base);
-  const models = () => [leverModel({ lo: linkage.lo, hi: linkage.hi, x0: linkage.lo })];
+  live.initBow(hooksT, `${pack.manifest.sim_versions?.draw_force ? `draw_force ${pack.manifest.sim_versions.draw_force}` : "draw_force"}; carriage_statics`);
+  const models = () => [leverDynModel(P, { lo: linkage.lo, hi: linkage.hi, presets })];
   const core = new ToyCore({ h: LEVER_H_S, models: models() });
+  const lm = () => core.model("lever");
+  const loop = new FrameLoop(core, { maxSubsteps: MAX_SUBSTEPS_PER_FRAME, maxFrame_s: MAX_FRAME_S, slow: SLOW_FACTORS[0] });
   const u0 = S.u;
-  const timeScale = 1;
 
   // ---------------------------------------------------------------- strip (replaces the timeline bar, same height)
   const foot = document.querySelector("footer.timeline");
-  const row = foot?.querySelector(".ws-tl-row");
+  const tlrow = foot?.querySelector(".ws-tl-row");
   const tray = foot?.querySelector("#va-tray");
-  const rowH = row ? row.getBoundingClientRect().height : 52;
+  const rowH = tlrow ? tlrow.getBoundingClientRect().height : 52;
   const css = el("link", { rel: "stylesheet", href: "/web/3d/toy/toy.css", id: "toy-css" });
   document.head.append(css);
   const strip = el("div", { id: "toy-strip", class: "toy-strip", role: "group", "aria-label": "Play state" });
   strip.style.height = `${rowH}px`;
   strip.innerHTML = `<b class="toy-name">Play</b>
-    <span class="badge" id="toy-chip-holder" title="who holds the lever">holder: none</span>
-    <span class="badge" id="toy-chip-lever" title="the lever angle (0 deg = crank along +X; stow stop to rear stop)">lever: geometry only</span>
-    <span class="badge assumed" id="toy-chip-bow" title="limbs, string, cams and latch">bow: not moving yet</span>
-    <span class="badge" id="toy-chip-latch" title="latch state">latch: not live yet</span>
-    <span class="badge" id="toy-chip-time" title="toy time scale">time 1×</span>
+    <span class="badge" id="toy-chip-holder" title="who holds the string: brace below the catch angle, the carriage hooks above it">string: brace</span>
+    <span class="badge" id="toy-chip-lever" title="the lever angle (0 deg = crank along +X; stow stop to rear stop) and who holds it">lever</span>
+    <span class="badge" id="toy-chip-bow" title="string force (draw_force on the hooks, toy pack)">string 0 N</span>
+    <span class="badge assumed" id="toy-chip-latch" title="latch state">latch: not in this build yet</span>
+    <button type="button" class="badge" id="toy-chip-time" title="toy time scale while the lever flies free (click: change it)">time 1×</button>
+    <span class="badge" id="toy-chip-stop" hidden title="energy the lever arrived with at the stow stop (simulated, reduced model)"></span>
+    <button type="button" class="toy-why toy-mark" id="toy-stop-mark" hidden aria-expanded="false" title="the stop is not modelled">!</button>
+    <span class="badge" id="toy-chip-phys" title="physics time per frame (measured on this machine, mean over the last second)">phys –</span>
     <span class="badge" id="toy-chip-bolt" title="bolt on the rail">bolt: none</span>
     <button type="button" class="toy-why" id="toy-why" aria-expanded="false" title="what is live in Play">?</button>
     <span class="toy-sp"></span>
     <button type="button" class="va-ib" id="toy-reset" title="back to rest (stowed): a teleport, not a motion">Reset</button>
+    <button type="button" class="va-ib" id="toy-half" title="the lever held at half draw by the hand: a teleport, not a motion">Half draw</button>
     <button type="button" class="va-ib" id="toy-leave" title="back to the timeline">Timeline</button>
-    <div class="toy-note" id="toy-note" hidden>Play, step 2: drag the lever. Lever, midarm and carriage follow it by the
-    linkage (straight slots: closed form of the design's crank and midarm; stow range: stow_kinematics' table). The bow
-    does not move yet: limbs, string, cams and latch stay at rest, and no force is live yet, so the hand feels nothing.
-    Forces, snap-back and the trigger come in the next steps.</div>`;
-  if (row) row.style.display = "none"; // the page CSS sets display on it: [hidden] would not hide it
+    <div class="toy-note" id="toy-note" hidden></div>`;
+  if (tlrow) tlrow.style.display = "none"; // the page CSS sets display on it: [hidden] would not hide it
   if (tray) tray.style.display = "none";
   (foot || document.body).append(strip);
   const $ = (id) => strip.querySelector(`#${id}`);
-  $("toy-why").addEventListener("click", () => {
-    const n = $("toy-note");
-    n.hidden = !n.hidden;
-    $("toy-why").setAttribute("aria-expanded", String(!n.hidden));
+  const note = $("toy-note");
+  const toggleNote = (what, html, btn) => {
+    const open = note.hidden || note.dataset.what !== what;
+    note.innerHTML = html;
+    note.dataset.what = what;
+    note.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  $("toy-why").addEventListener("click", () => toggleNote("why", NOTE_WHY, $("toy-why")));
+  $("toy-stop-mark").addEventListener("click", () => toggleNote("stop", NOTE_STOP, $("toy-stop-mark")));
+  $("toy-chip-time").addEventListener("click", () => {
+    const i = SLOW_FACTORS.indexOf(loop.slow);
+    loop.setSlow(SLOW_FACTORS[(i + 1) % SLOW_FACTORS.length]);
+    shownTime = null;
   });
+
+  const gauge = new Gauge(api.host, { limitN: P.tau_max / P.grip_m, handK_N_per_mm: lpack.manifest.constants.hand_K_N_per_mm, qsSrc });
 
   // ---------------------------------------------------------------- the live sample into the Animator
   api.useLive(live.payload);
   let pl = null;
   let drawn = null; // what is on screen: nothing is re-placed or redrawn while the lever stands still
-  function render(alpha = 1, force = true) {
+  const gaugeV = { F: 0, onHooks: false, qsPull: 0, qsReturn: 0 };
+  const gripScreen = () => {
+    const node = S.anim?.rigid?.lever?.nodes?.[0]?.mesh;
+    if (!node || !pl) return null;
+    const a = -pl.theta * DEG;
+    const v = node.position.clone().set(linkage.pivot[0] + gripMm * Math.cos(a), 0, linkage.pivot[1] + gripMm * Math.sin(a)).project(api.camera);
+    if (v.z > 1) return null;
+    const r = api.canvas.getBoundingClientRect(), hr = api.host.getBoundingClientRect();
+    return [r.left - hr.left + ((v.x + 1) / 2) * r.width, r.top - hr.top + ((1 - v.y) / 2) * r.height];
+  };
+  function render(alpha = 1, force = true, now = 0) {
     const p = core.state.parts.lever, q = core.prev.parts.lever;
     const theta = q.x + (p.x - q.x) * alpha; // drawn: between the last two states
-    const sig = `${theta}|${p.held}`;
+    const sig = `${theta}|${p.held}|${p.tau}`;
     if (!force && sig === drawn) return;
     drawn = sig;
     pl = linkage.place(theta);
     live.set(pl);
+    const onHooks = theta >= linkage.catchDeg;
+    if (onHooks) {
+      sampleRow(hooksT, pl.xR, row);
+      live.setBow(row);
+    } else live.setBow(null);
+    const F = p.tau / P.grip_m; // the hand now (the state, not interpolated: a force has no in-between)
+    gaugeV.F = F;
+    gaugeV.onHooks = onHooks;
+    gaugeV.qsPull = onHooks ? row[hooksT.cols.pull_hand_N.off] : 0;
+    gaugeV.qsReturn = onHooks ? row[hooksT.cols.return_hand_N.off] : 0;
+    live.setHand({ F, gripMm, qsPull: gaugeV.qsPull, qsReturn: gaugeV.qsReturn, qsSrc, onHooks });
     api.applyLive(live.payload);
-    $("toy-chip-lever").textContent = `lever: ${theta.toFixed(1)}° · geometry only`;
-    $("toy-chip-holder").textContent = `holder: ${p.held ? "hand" : "none"}`;
+    gauge.place(gripScreen());
+    if (gauge.update(gaugeV, now, force)) {
+      $("toy-chip-lever").textContent = `lever ${theta.toFixed(1)}° · ${p.held ? "hand" : "free"}`;
+      $("toy-chip-holder").textContent = `string: ${onHooks ? "hooks" : "brace"}`;
+      $("toy-chip-bow").textContent = `string ${live.sample.scalars.string_force_N.value.toFixed(1)} N`;
+    }
   }
 
-  // a timeline call while Play is on (a key that steps the timeline) re-placed the parts from the timeline: draw the
-  // live sample again at the next frame
   const reassert = () => {
     drawn = null;
   };
   S.hooks.frame.push(reassert);
 
   // ---------------------------------------------------------------- frame loop (only while Play is on)
-  let acc = 0;
   let lastT = null;
   let raf = 0;
-  let pendingTarget = null;
-  let slowed = false;
+  let paused = false; // tests drive frames with their own clock (toy.frame(dt))
+  let testNow = 0;
   let shownTime = "time 1×";
+  let evSeen = 0;
+  const perf = { sum: 0, n: 0, max: 0, shownAt: 0, last: 0, meanMs: null, substeps: 0 };
+  // how far the lever went since the last grab (for the tests: a released lever flies on, so its angle after a
+  // gesture no longer says where the hand took it)
+  const reach = { start: null, min: null, max: null };
+  const track = () => {
+    if (reach.start === null) return;
+    const x = core.state.parts.lever.x;
+    if (x < reach.min) reach.min = x;
+    if (x > reach.max) reach.max = x;
+  };
+  function showEvents() {
+    const ev = lm().ev;
+    for (; evSeen < ev.length; evSeen++) {
+      const e = ev[evSeen];
+      if (e[0] === "stow_stop" && e[2] > 0) {
+        const c = $("toy-chip-stop");
+        c.textContent = `stow stop: arrived with ${e[2] >= 0.01 ? e[2].toFixed(2) : e[2].toExponential(1)} J`;
+        c.hidden = false;
+        c.dataset.J = String(e[2]);
+        $("toy-stop-mark").hidden = false;
+      }
+    }
+  }
+  function doFrame(dt, now) {
+    const t0 = performance.now();
+    const r = loop.frame(dt);
+    const ms = performance.now() - t0;
+    track();
+    if (r.n > 0) {
+      perf.sum += ms;
+      perf.n += 1;
+      perf.substeps += r.n;
+      perf.max = Math.max(perf.max, ms);
+      perf.last = ms;
+    }
+    if (now - perf.shownAt >= 1000 && perf.n >= 10) {
+      // mean over the last second's frames (the page's timer can be as coarse as 0.1 ms: one frame alone is not read)
+      perf.meanMs = perf.sum / perf.n;
+      $("toy-chip-phys").textContent = `phys ${perf.meanMs.toFixed(2)} ms/frame`;
+      $("toy-chip-phys").dataset.ms = String(perf.meanMs);
+      $("toy-chip-phys").dataset.substeps = String(perf.substeps / perf.n);
+      perf.sum = perf.n = perf.substeps = 0;
+      perf.shownAt = now;
+    }
+    const p = core.state.parts.lever;
+    const sc = p.held || loop.sleeping ? loop.scale : loop.slow;
+    const tt = `time ${fmtScale(loop.capped ? loop.realScale : sc)}${loop.capped ? " (slowed: frame cap)" : sc < 1 ? " · slow motion" : ""}`;
+    if (tt !== shownTime) $("toy-chip-time").textContent = shownTime = tt;
+    showEvents();
+    render(r.alpha, false, now);
+    return r;
+  }
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    const dt = lastT === null ? 0 : Math.min(MAX_FRAME_S, (now - lastT) / 1000);
+    if (paused) return;
+    const dt = lastT === null ? 0 : (now - lastT) / 1000;
     lastT = now;
-    acc += dt * timeScale;
-    let n = Math.floor(acc / core.h);
-    if (n > MAX_SUBSTEPS_PER_FRAME) {
-      n = MAX_SUBSTEPS_PER_FRAME;
-      acc = n * core.h; // the clock slows; no physics step is dropped
-      slowed = true;
-    } else slowed = false;
-    if (n <= 0 && pendingTarget === null && drawn !== null) return;
-    const lv = core.state.parts.lever;
-    if (pendingTarget !== null && lv.held) {
-      core.push({ kind: "ramp", part: "lever", from: lv.target, to: pendingTarget, n: Math.max(1, n) });
-      pendingTarget = null;
-    }
-    if (n > 0) {
-      core.step(n);
-      acc -= n * core.h;
-    }
-    const tt = slowed ? "time 1× (slowed: frame cap)" : "time 1×";
-    if (tt !== shownTime) $("toy-chip-time").textContent = shownTime = tt;
-    render(Math.min(1, acc / core.h), false);
+    doFrame(dt, now);
   }
 
   // ---------------------------------------------------------------- input
@@ -140,26 +248,25 @@ export async function enterPlay(api) {
     host: api.host, canvas: api.canvas, camera: api.camera, controls: api.controls, pickAt: api.pickAt, leverNodes, linkage,
     onGrab: () => {
       core.push({ kind: "grab", part: "lever" });
+      reach.start = reach.min = reach.max = core.state.parts.lever.x;
       return core.state.parts.lever.x;
     },
-    onTarget: (t) => (pendingTarget = t),
+    onTarget: (t) => (loop.pending = t),
     onRelease: () => {
-      // The hand lets go where it last was: its final target (a move not yet taken by a frame, else the end of the
-      // ramp in flight) is set and one substep is run while still held, then the release. Without that step a drag
-      // that starts and ends between two frames (slow frames, a quick flick) or a release mid-ramp left the lever
-      // short of the hand. One substep of toy time; step-stamped, so a replay does the same.
-      // A gesture that ends before any frame has stepped its grab (frames of 200-400 ms on a loaded PC) has the grab
-      // still queued: the target goes in behind it at the same step, so that substep takes the grab, then the hand.
+      // The hand lets go where it last was: a move not yet taken by a frame becomes the target of one last held
+      // substep (also when the grab itself is still queued: the gesture ended before any frame ran), then the
+      // release. Step-stamped, so a replay does the same. Released, the lever flies on its own equations.
       const lv = core.state.parts.lever;
       const grabQueued = core.queue.some((e) => e.part === "lever" && e.kind === "grab");
-      const fin = pendingTarget !== null ? pendingTarget : !lv.held ? lv.x : lv.ramp ? lv.ramp.to : lv.target;
-      pendingTarget = null;
-      if (lv.held || grabQueued) {
-        core.push({ kind: "target", part: "lever", value: fin });
+      if (loop.pending !== null && (lv.held || grabQueued)) {
+        core.push({ kind: "target", part: "lever", value: loop.pending });
         core.step(1);
-        acc -= core.h; // the frame clock counts that substep
+        loop.acc -= core.h; // the frame clock counts that substep
+        track();
       }
+      loop.pending = null;
       core.push({ kind: "release", part: "lever" });
+      loop.released();
     },
     onHover: (on) => (api.canvas.style.cursor = on ? "grab" : ""),
   });
@@ -171,8 +278,9 @@ export async function enterPlay(api) {
     if (hi >= 0) S.hooks.frame.splice(hi, 1);
     api.canvas.style.cursor = "";
     strip.remove();
+    gauge.remove();
     css.remove();
-    if (row) row.style.display = "";
+    if (tlrow) tlrow.style.display = "";
     if (tray) tray.style.display = "";
     api.endLive();
     api.setU(u0); // the timeline at the u it had
@@ -184,30 +292,42 @@ export async function enterPlay(api) {
     }
     toy.on = false;
   }
-  $("toy-leave").addEventListener("click", () => leave());
-  $("toy-reset").addEventListener("click", () => {
-    core.push({ kind: "reset", name: "rest" });
+  const doReset = (name) => {
+    core.push({ kind: "reset", name });
     core.step(1);
+    lm().ev.length = 0; // the events shown are those since the reset
+    evSeen = 0;
+    loop.acc = 0;
+    loop.scale = 1;
+    $("toy-chip-stop").hidden = true;
+    $("toy-stop-mark").hidden = true;
     render();
-  });
+  };
+  $("toy-leave").addEventListener("click", () => leave());
+  $("toy-reset").addEventListener("click", () => doReset("rest"));
+  $("toy-half").addEventListener("click", () => doReset("half_draw"));
 
-  // ---------------------------------------------------------------- PX2V.toy (tests drive step(n) directly)
+  // ---------------------------------------------------------------- PX2V.toy (tests drive step(n) / frame(dt) directly)
   const toy = {
     on: true,
     h: core.h,
     linkage,
     live,
     core,
+    loop,
+    P,
+    halfDeg,
     state: () => clone(core.state),
     // step(n): n substeps; the parts are drawn at the new state
     step(n = 1) {
       core.step(n);
       render();
+      showEvents();
       return clone(core.state);
     },
-    events: () => ({ log: clone(core.log), happened: clone(core.happened) }),
+    events: () => ({ log: clone(core.log), happened: clone(core.happened), lever: clone(lm().ev) }),
     grab(part, angle) {
-      if (part !== "lever") throw new Error(`Play step 2: only the lever can be grabbed (${part})`);
+      if (part !== "lever") throw new Error(`Play step 3: only the lever can be grabbed (${part})`);
       core.push({ kind: "grab", part, value: angle });
       return core.state.step;
     },
@@ -216,12 +336,37 @@ export async function enterPlay(api) {
     },
     release(part) {
       core.push({ kind: "release", part });
+      loop.released();
     },
-    reset(name = "rest") {
-      core.push({ kind: "reset", name });
-      core.step(1);
+    reset: (name = "rest") => doReset(name),
+    // the test clock: pause the page's own rAF clock, then drive frames of dt seconds through the same frame loop
+    pause(on = true) {
+      paused = on;
+      lastT = null;
+    },
+    frame: (dt, pointerDeg = null) => {
+      if (pointerDeg !== null) loop.pending = pointerDeg;
+      testNow += dt * 1000;
+      return doFrame(dt, testNow);
+    },
+    // a pose for the tests and the agreement table: the lever teleported to theta (deg), held there by the hand
+    // (target = theta), drawn without a step
+    pose(thetaDeg) {
+      const p = core.state.parts.lever;
+      const th = thetaDeg * DEG;
+      Object.assign(p, newLeverState(P, th), { x: thetaDeg, v: 0, held: true, target: lm().holdTarget(th), ramp: null });
+      core.prev = clone(core.state);
       render();
+      return clone(live.sample);
     },
+    ledger: () => {
+      const p = core.state.parts.lever;
+      return { residual_J: ledgerResidual(p), created_J: p.E_created, E: p.E, E0: p.E0, W_hand: p.W_hand, E_fric: p.E_fric, E_stop: p.E_stop, E_bow: p.E_bow, E_pick: p.E_pick, E_num: p.E_num };
+    },
+    perf: () => ({ meanMs: perf.meanMs, lastMs: perf.last, maxMs: perf.max }),
+    reach: () => ({ ...reach }),
+    gauge: () => ({ ...gauge.shown, text: gauge.el.textContent, visible: gauge.el.style.visibility !== "hidden" }),
+    strip: () => strip.textContent.replace(/\s+/g, " "),
     // replay the recorded event list on a fresh core to the same step; null when bit-identical, else the first difference
     replayCheck() {
       const c = ToyCore.replay({ h: core.h, models: models(), events: core.log, steps: core.state.step });

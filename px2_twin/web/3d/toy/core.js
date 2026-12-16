@@ -181,3 +181,84 @@ export function leverModel({ lo, hi, x0 = lo, hand = followHand }) {
     },
   };
 }
+
+// TOY-LEVER: the frame loop, the trick's other half (TOY_PLAN section 0). No wall clock: frame(dt) is given the
+// frame's duration (requestAnimationFrame's in the page, a test clock in the tests).
+//   - one clock: toy time advances by frame time x time scale; the scale is 1 while a part is held, drops to the
+//     free-flight factor (default 1/20) when the hand lets go, and eases back to 1 over `easeUp_s` of wall time when
+//     the hand grabs again (and once the released part has come to rest);
+//   - whole substeps only; the hand's target (the pointer, read once per frame) is ramped linearly across the frame's
+//     substeps; the drawn state is the interpolation of the last two states by the accumulator's remainder (alpha);
+//   - substeps per frame are capped: when the cap bites the clock slows (`capped`, the real factor in `realScale`),
+//     no physics step is ever skipped;
+//   - a sleeping part (released, at rest, held by friction or pressed into its stop: a step would change nothing)
+//     costs nothing: no substep runs and the toy clock waits.
+export class FrameLoop {
+  constructor(core, { part = "lever", maxSubsteps = 2000, maxFrame_s = 0.1, slow = 1 / 20, easeUp_s = 0.25 } = {}) {
+    this.core = core;
+    this.part = part;
+    this.maxSubsteps = maxSubsteps;
+    this.maxFrame_s = maxFrame_s;
+    this.slow = slow;
+    this.easeUp_s = easeUp_s;
+    this.scale = 1;
+    this.acc = 0;
+    this.pending = null; // the pointer's target for the next frame (deg), or null
+    this.lastN = 0;
+    this.capped = false;
+    this.realScale = 1;
+    this.sleeping = false;
+  }
+
+  model() {
+    return this.core.model(this.part);
+  }
+
+  // the hand let go: free flight in slow motion from the next substep
+  released() {
+    this.scale = this.slow;
+  }
+
+  setSlow(f) {
+    this.slow = f;
+    const p = this.core.state.parts[this.part];
+    if (p && !p.held && !this.sleeping) this.scale = f;
+  }
+
+  // one frame of dt seconds (wall). Returns { n, alpha }.
+  frame(dt) {
+    const core = this.core;
+    dt = Math.min(this.maxFrame_s, Math.max(0, dt));
+    const p = core.state.parts[this.part];
+    const m = this.model();
+    const queued = core.queue.length > 0;
+    this.sleeping = !queued && this.pending === null && !!(m && m.asleep && m.asleep(p));
+    if ((p.held || this.sleeping) && this.scale < 1) this.scale = Math.min(1, this.scale + (dt * (1 - this.slow)) / this.easeUp_s);
+    if (this.sleeping) {
+      this.acc = 0;
+      this.lastN = 0;
+      this.capped = false;
+      this.realScale = this.scale;
+      return { n: 0, alpha: 1 };
+    }
+    this.acc += dt * this.scale;
+    let n = Math.floor(this.acc / core.h);
+    if (n > this.maxSubsteps) {
+      n = this.maxSubsteps;
+      this.acc = n * core.h;
+      this.capped = true;
+    } else this.capped = false;
+    this.realScale = dt > 0 ? (n * core.h) / dt : this.scale;
+    if (this.pending !== null && (p.held || core.queue.some((e) => e.part === this.part && e.kind === "grab"))) {
+      const from = p.held ? (p.ramp ? p.ramp.to : p.target / (Math.PI / 180)) : p.x;
+      core.push({ kind: "ramp", part: this.part, from, to: this.pending, n: Math.max(1, n) });
+    }
+    this.pending = null;
+    if (n > 0) {
+      core.step(n);
+      this.acc -= n * core.h;
+    }
+    this.lastN = n;
+    return { n, alpha: Math.min(1, this.acc / core.h) };
+  }
+}

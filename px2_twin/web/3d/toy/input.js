@@ -39,6 +39,7 @@ export function wireGrab({ host, canvas, camera, controls, pickAt, leverNodes, l
 
   function onDown(e) {
     if (e.button !== undefined && e.button !== 0) return;
+    if (e.target && e.target.closest && e.target.closest(".toy-gauge")) return; // TOY-LEVER: a press on the gauge is not a grab
     const node = pickAt(e.clientX, e.clientY);
     if (!isLever(node)) return;
     const rc = toNdc(e);

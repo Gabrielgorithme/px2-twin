@@ -1052,8 +1052,8 @@ function fingerPointCad(pivotCad, r) {
   return fingerCad;
 }
 
-function computeExtraForces() {
-  const fr = S.cur?.frame;
+function computeExtraForces(frLive = null, sampleLive = null) {
+  const fr = frLive || S.cur?.frame; // TOY-LEVER: Play passes its live frame and sample (applyLive)
   if (!fr || S.contract?.kind !== "v1") return [];
   const out = [];
   for (const c of fr.contacts || []) {
@@ -1061,7 +1061,7 @@ function computeExtraForces() {
     out.push({ key: c.key, family: "latch", on: c.on, at_B: c.at_B, dir_B: c.normal_B, N: c.N, prov: c.prov, basis: c.basis,
       label: `${c.key} <span class="muted">normal on ${c.on || "?"}</span>: ${c.N.toFixed(1)} N ${provChip(c.prov)}${c.basis && c.basis !== "sim" ? ` <span class="muted">${c.basis}</span>` : ""}` });
   }
-  const P = S.payload?.samples?.[fr.idx];
+  const P = sampleLive || S.payload?.samples?.[fr.idx];
   const anim = S.anim;
   for (const f of fr.valueOnly || []) {
     if (!(f.N > 0) || !P?.poses) continue;
@@ -1506,7 +1506,8 @@ function setU(u) {
 function applyLive(payload) {
   const frame = v1Frame(payload.samples[0], 0, 1, null);
   if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame, k: 0, blend: null }, frame);
-  overlays.update({ ...overlayCtx(), frame, drawFrame: frame, extraForces: [] });
+  S.toyExtraForces = computeExtraForces(frame, payload.samples[0]); // the hand arrow, placed from the live sample
+  overlays.update({ ...overlayCtx(), frame, drawFrame: frame, extraForces: S.toyExtraForces });
   shadowDirty();
   draw();
   return frame;
