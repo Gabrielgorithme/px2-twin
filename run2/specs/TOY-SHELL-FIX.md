@@ -14,3 +14,9 @@ Fix (TOY-SHELL's contract stays: Play only adds `toy` and `applyLive`):
 2. Update TOY-PERF's own callers (test_toy_perf.py `V.renderNow()` / `V.animFullUpdate()`, ~lines 79, 107, 119, 177,
    179, 239, and any JS caller) to `V.toy.…`. Same calls, same numbers; no threshold or assertion changes.
 3. test_toy_shell.py is not edited.
+
+## Added 14:20: two more files red on main
+At 14:15 (TWIN-MESH's merge) the run also found `test_toy_lever.py` and `test_toy_perf.py` failing on main itself.
+Run each alone on main first. Say whether each failure is a real break (which commit, why) or load: a wait that
+passes when run alone on a quieter PC, with timings. Fix real breaks in this task, the same way: code, not tests.
+Do not change any threshold, budget or wait; a load-only failure is reported with its numbers, not edited.
