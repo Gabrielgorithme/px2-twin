@@ -258,14 +258,15 @@ export function switchLever(Pnew, p) {
 }
 
 // ---------------------------------------------------------------------------------------------- the sub-model
-// Registered after the lever in the core: each substep it reads the lever's new angle. Inputs (part "latch"):
+// Registered after the lever in the core (its part, presets and inputs) and stepped by the lever model right after
+// the lever, in the same substep, whenever the lever's angle changed (no advance() of its own). Inputs (part "latch"):
 // { kind: "trigger", value: deg | null } (the trigger held by the user at that angle, or let go: no trigger
 // dynamics here). Events go to core.happened with their step number: latch_closing, latch_catch, no_catch_trigger,
 // handover_start, handover_end, cocked.
 export function latchModel(LP, { lever, latchedP, catchRad, stowRad, rearRad }) {
   const xRof = makeXR(lever);
   const initial = () => ({
-    th: -1, t: FAR, tLast: FAR, tMin: FAR, dir: "pull_away", searIn: false, latch: "open", holder: "brace", trig: null,
+    th: -1, t: FAR, tMin: FAR, dir: "pull_away", searIn: false, latch: "open", holder: "brace", trig: null,
     blocked: false, cocked: false, reappr: false, kNut: null, saidBlocked: false,
   });
   const say = (core, step, kind, p, extra = null) => core.happened.push({ kind, step, part: "latch", t_mm: p.t, ...(extra || {}) });
@@ -282,6 +283,7 @@ export function latchModel(LP, { lever, latchedP, catchRad, stowRad, rearRad }) 
       }
     },
     input(p, e) {
+      p.th = -1; // the next substep runs in full (see advance)
       if (e.kind === "trigger") {
         p.trig = e.value === null || e.value === undefined ? null : e.value;
         p.blocked = p.trig !== null && p.trig > LP.catchesUpTo;
@@ -290,12 +292,17 @@ export function latchModel(LP, { lever, latchedP, catchRad, stowRad, rearRad }) 
     travel(th) {
       return th >= catchRad ? xRof(th) - LP.rs : FAR;
     },
-    advance(core, p, h, step) {
+    // stepped by the lever model (lever.js `follower`), right after the lever's own step
+    follow(core, p, h, step) {
       const lv = core.state.parts.lever;
-      const t = lv.th === p.th ? p.t : model.travel(lv.th); // a still lever: no closure to evaluate
+      // A still lever: nothing to do. The rest of this function depends only on the lever's angle, the latch's own
+      // record and its inputs, and run twice at the same angle the second run changes nothing (no field, no event).
+      // So it is skipped while the angle equals the one it last ran at; preset() and input() set th = -1 (no lever
+      // angle) so the next substep runs in full. (TOY-LATCH: keeps the held frame inside test_toy_lever's 0.2 ms.)
+      if (lv.th === p.th) return;
+      const t = model.travel(lv.th);
       p.th = lv.th;
       const prev = p.t;
-      p.tLast = prev;
       p.t = t;
       if (t < prev) p.dir = "close";
       else if (t > prev) p.dir = "pull_away";

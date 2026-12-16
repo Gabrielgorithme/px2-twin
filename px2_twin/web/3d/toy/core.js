@@ -10,6 +10,9 @@
 //   - advance() moves that one part through one substep (TOY-SHELL: the lever follows its target, geometry only;
 //     TOY-LEVER replaces the lever's advance with the hand model of docs/twin/TOY_PLAN.md section 0);
 //   - events() compares the part before and after the substep (catch, hand-over, break) and returns event records.
+//   A sub-model with no advance() is moved by another one, inside that one's advance (TOY-LATCH: the latch follows
+//   the lever's angle and is stepped by the lever model, so the core's loop calls nothing for it while the lever is
+//   still). It still has its part, its presets and its inputs here.
 // Extension points left for later tasks (named, not built): sub-models "trigger" (TOY-TRIG) and the baked shot
 // replay (TOY-SHOT) register here the same way; the energy ledger is state.ledger.
 
@@ -21,6 +24,7 @@ export class ToyCore {
     if (!(h > 0)) throw new Error("ToyCore: the substep h must be > 0");
     this.h = h;
     this.models = models;
+    this.stepping = models.filter((m) => typeof m.advance === "function"); // the ones the substep loop calls
     this.queue = []; // pending events, sorted by step (stable: pushed order inside a step)
     this.log = []; // every event pushed, in order (a recording)
     this.happened = []; // events the sub-models reported (catch, hand-over, break...)
@@ -68,7 +72,7 @@ export class ToyCore {
       const s = this.state;
       while (this.queue.length && this.queue[0].step <= s.step) this.apply(this.queue.shift());
       if (k === n - 1) this.prev = clone(s);
-      for (const m of this.models) {
+      for (const m of this.stepping) {
         const p = s.parts[m.name];
         const before = m.events ? { ...p } : null;
         m.advance(this, p, this.h, s.step);

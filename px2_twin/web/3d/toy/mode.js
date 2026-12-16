@@ -108,8 +108,10 @@ export async function enterPlay(api) {
   const base = S.payload.samples[0]; // the timeline's rest sample (lever stowed, string at brace)
   const live = new LiveSample(base);
   live.initBow(hooksT, `${pack.manifest.sim_versions?.draw_force ? `draw_force ${pack.manifest.sim_versions.draw_force}` : "draw_force"}; carriage_statics`);
-  const models = () => [leverDynModel(P, { lo: linkage.lo, hi: linkage.hi, presets, sets: { latched: PL } }),
-    latchModel(LP, { lever, latchedP: PL, catchRad: P.th_catch, stowRad: P.th_stow, rearRad: P.th_rear })];
+  const models = () => {
+    const la = latchModel(LP, { lever, latchedP: PL, catchRad: P.th_catch, stowRad: P.th_stow, rearRad: P.th_rear });
+    return [leverDynModel(P, { lo: linkage.lo, hi: linkage.hi, presets, sets: { latched: PL }, follower: la }), la];
+  };
   const core = new ToyCore({ h: LEVER_H_S, models: models() });
   const lm = () => core.model("lever");
   const loop = new FrameLoop(core, { maxSubsteps: MAX_SUBSTEPS_PER_FRAME, maxFrame_s: MAX_FRAME_S, slow: SLOW_FACTORS[0] });

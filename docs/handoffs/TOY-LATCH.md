@@ -35,7 +35,8 @@ untouched.
 |---|---|
 | `px2_twin/web/3d/toy/latch.js` (new) | The latch sub-model (`latchModel`, registered in the core after the lever): travel and direction from the lever angle every substep (closed-form closure, no allocation), holder `brace`/`hooks`/`hooks+nut`/`nut`, latch `open`/`closing`/`latched`, `cocked`; events with their step number in `core.happened` (`latch_closing`, `latch_catch`, `no_catch_trigger`, `handover_start`, `handover_end`, `handover_reverse`, `cocked`). `latchState` is a port of `toy_latch.latch_state` (same branches, same order); `latchView` picks the rule for the stroke the state is on and lists the no-model columns and markers. `latchedLeverTables` builds the lever's tables with the sear in; `switchLever` changes the lever's table set and rebases its energy. No trigger logic (TOY-TRIG adds `toy/trigger.js` and `released`). |
 | `px2_twin/toy/latch_lever.py` (new) | Python reference of `latchedLeverTables`, the same arithmetic: the test runs `lever_model.lever_step` on it against the page. |
-| `toy/lever.js` | `leverDynModel` takes table `sets` (`free` = the lever pack's, unchanged; `latched`); the part's `set` picks the one the step reads. `leverStep` itself is unchanged. |
+| `toy/lever.js` | `leverDynModel` takes table `sets` (`free` = the lever pack's, unchanged; `latched`); the part's `set` picks the one the step reads. `follower`: the latch, stepped right after the lever when its angle changed (Decision 13). `leverStep` itself is unchanged. |
+| `toy/core.js` | The substep loop calls only sub-models with an `advance()` (`stepping`); one without is moved by another (Decision 13). |
 | `toy/live_sample.js` | `setLatch` (nut, sear and trigger poses as the timeline writes them; `string_on_carriage_N`, `string_on_nut_N`, `string_handover_phase`, `latch_t_mm`; holder; missing entry for the latch contacts) and `setBowHeld` (the bow held at a timeline sample). |
 | `toy/mode.js` | Loads `part=latch`, builds the latched tables, registers the latch, preset `cocked` and its button, the latch chip and its "≈" marker with click-to-explain notes, holder chip, gauge's unloaded state, `PX2V.toy.trigger(deg)`, `latch()`, `latchView()`, `happened()`. |
 | `toy/gauge.js` | The no-load row takes a reason and a note (the unloaded-lever note `NOTE_NUT`). |
@@ -145,13 +146,35 @@ dropped at the teeth release after 13.1 ms. 1.166 J reaches the stow stop after 
     the events (stow-stop chip) before its forced render, so the tick that render forces writes them. Before, they
     waited for the next frame, and test_toy_latch's kick read an empty stow-stop chip.
 
+13. **The latch is stepped by the lever, not by the core (12-16, after the orchestrator measured 0.212 ms > 0.2 ms
+    in test_toy_lever).** `core.js` loops only over sub-models that have an `advance()` (`stepping`); the latch has
+    none and is the lever model's `follower`: the lever calls `follow()` after its own step when its angle differs
+    from the one the latch last ran at. Inputs and presets set the latch's stored angle to -1, so the next substep
+    runs it in full. This is exact: `follow()` depends only on the lever angle, the latch record and its inputs, and a
+    second run at the same angle changes no field and emits no event (checked branch by branch; the unused `tLast`
+    field, which would have differed, is removed). Same order as before (lever, then latch, same step number).
+    Alternatives rejected: a tighter core loop (measured, no gain: 0.106-0.113 ms against 0.109-0.164), or raising
+    the 0.2 ms target (a threshold, not mine).
+
 ## Physics cost
 
-The latch runs every substep next to the lever, after a closed-form travel read that is skipped while the lever is
-still. test_toy_lever's held-frame timing on this branch was 0.156 ms per 60 Hz frame (333 substeps, 469 ns each, best
-of 0.172 / 0.156 / 0.161 ms; measured, SwiftShader Edge, busy PC). Its target is 0.2 ms; TOY-LEVER measured 0.082 ms
-without the latch. The margin is thin on a loaded PC. The first run of that test in my final sequence failed (summary
-cut); the run alone, after the still-lever guard, passed.
+The latch is stepped by the lever model, right after the lever's own step in the same substep, and only when the
+lever's angle changed since the latch last ran (Decision 13). A still lever (the held frame test_toy_lever times, w = 0)
+therefore costs nothing for the latch.
+
+Measured 12-16 (SwiftShader Edge, best of 5 batches of 600 frames of 333 substeps, the half-draw hold, same page,
+configurations interleaved, PC shared):
+
+| configuration | ms per 60 Hz frame (three interleaved repeats) |
+|---|---|
+| latch as its own core model (the code the orchestrator failed: 0.212 ms) | 0.164 / 0.109 / 0.113 |
+| no latch model at all (TOY-LEVER's cost) | 0.089 / 0.088 / 0.090 |
+| an empty stand-in model in the latch's place | 0.147 / 0.104 (separate run) |
+
+The empty stand-in cost as much as the latch: the extra time was the core's call to a second model every substep,
+not the latch's arithmetic. Hence Decision 13. test_toy_lever after it (18:10, PC heavily loaded: its first batch took 0.433 ms): 3 passed, held frame 0.196 ms
+(best of 0.433 / 0.255 / 0.196). With the latch out of the loop this is the lever's own cost under that load; the 0.2 ms
+target stays load-sensitive on a busy PC (quiet: 0.09-0.11 ms above).
 
 ## Test record
 

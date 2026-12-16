@@ -242,8 +242,10 @@ export function simulateLever(P, events, dt, nSteps, th0, scheme = null, recordE
 export const DEG = Math.PI / 180;
 
 // TOY-LATCH: `sets` names the table sets the lever can run on ({ free: P } by default; latch.js adds `latched`, the
-// hand-over's tables); the part's `set` says which one the step reads. A preset may name its set.
-export function leverDynModel(P, { lo, hi, presets = {}, sets = null }) {
+// hand-over's tables); the part's `set` says which one the step reads. A preset may name its set. `follower`: a
+// sub-model moved by the lever's angle (the latch), stepped right after the lever in the same substep, only when the
+// angle differs from the one it last ran at (it has no advance() of its own in the core).
+export function leverDynModel(P, { lo, hi, presets = {}, sets = null, follower = null }) {
   const model = {
     name: "lever",
     P,
@@ -294,6 +296,10 @@ export function leverDynModel(P, { lo, hi, presets = {}, sets = null }) {
       for (let i = n0; i < model.ev.length; i++) model.ev[i].push(step);
       p.x = p.th / DEG;
       p.v = p.w / DEG;
+      if (follower) {
+        const fp = core.state.parts[follower.name];
+        if (fp.th !== p.th) follower.follow(core, fp, h, step);
+      }
     },
     asleep: (p) => !p.held && asleep(model.sets[p.set], p),
     holdTarget: (th, set = "free") => th - lookup(model.sets[set], th).Qc / P.K,
