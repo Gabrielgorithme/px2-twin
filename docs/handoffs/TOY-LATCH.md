@@ -176,4 +176,7 @@ Merge with main (12-16; TOY-PERF in `toy/mode.js`), one pytest at a time on a PC
   shell timeout (browser lock waits), so it has no verdict this session.
 - `px2_twin/web/3d/test_perf.py`: 4 passed. `test_perf_harness_desktop_and_phone` failed on
   `ratio_fe_on_vs_off_max` 1.1505 > 1.15 (timing, busy PC; 1.0791 alone before the merge). The default page loads
-  no toy file. The rerun alone is recorded below if it finished in the session.
+  no toy file. The rerun alone (238 s lock wait) passed that ratio but failed another gate:
+  `phone_375 fe_stress contour_legend_mutations_per_step` 3.7 > 3. `git diff main` touches only `toy/*.js`, which load
+  only in Play, and tests. The page the harness measures is main's code. Two runs failed two different load-dependent
+  gates. No threshold or test was changed.
