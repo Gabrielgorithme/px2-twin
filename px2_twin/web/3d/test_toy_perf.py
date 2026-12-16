@@ -76,7 +76,7 @@ JS_COUNT = r"""(async () => {
   });
   // warm-up: one whole period of the script (shader compiles, first uploads, every geometry the session needs)
   let t = 0;
-  for (let k = 0; t < PERIOD_S - 1e-9; k++) { scriptFrame(toy, t, DT); t += DT; V.renderNow(); look(); }
+  for (let k = 0; t < PERIOD_S - 1e-9; k++) { scriptFrame(toy, t, DT); t += DT; V.toy.renderNow(); look(); }
   // which buffers may change: the limb meshes and every string / cable tube, wrap, end (their geometries' attributes)
   const allowedGeo = () => {
     const A = S.anim, g = new Set();
@@ -104,7 +104,7 @@ JS_COUNT = r"""(async () => {
   const nFrames = Math.round(PERIOD_S / DT);
   t = 0;
   toy.reset('rest');
-  V.renderNow();
+  V.toy.renderNow();
   perf.reset();
   perf.domCounts();
   for (let k = 0; k < nFrames; k++) {
@@ -116,7 +116,7 @@ JS_COUNT = r"""(async () => {
     const poses0 = S.anim.poseSigs();
     scriptFrame(toy, t, DT);
     t += DT;
-    V.renderNow();
+    V.toy.renderNow();
     const c = perf.report().counts;
     const dom = perf.domCounts();
     const after = attrs();
@@ -174,9 +174,9 @@ JS_PICTURE = r"""(async () => {
   const res = [];
   for (const th of angles) {
     toy.pose(th);            // Play's frame: the optimised path
-    V.renderNow();
+    V.toy.renderNow();
     const fast = grab();
-    V.animFullUpdate();      // the Animator's own full update (the timeline's code path) on the same live sample
+    V.toy.animFullUpdate();      // the Animator's own full update (the timeline's code path) on the same live sample
     const full = grab();
     let dp = 0, dn = 0, keys = 0, mismatch = [];
     for (const k of Object.keys(full)) {
@@ -236,7 +236,7 @@ def test_play_frame_counters(twin_server):
         phone = c.js("""(async () => {
             const V = PX2V, toy = V.toy, R = V.S.looks.renderer;
             toy.pause(true);
-            toy.pose(95); V.renderNow();
+            toy.pose(95); V.toy.renderNow();
             const calls = R.info.render.calls, tris = R.info.render.triangles;
             // what the draws are: visible meshes and lines by kind (one draw each, the shadow pass apart)
             const split = {};
