@@ -55,10 +55,16 @@ export async function runAccCheck() {
   const original = fe.catalog;
   // the real tags on main: every real mark must carry the note of a field that has "accuracy" in the real catalog
   const realTips = new Set((original.fields || []).filter((f) => f.accuracy).map((f) => `${f.accuracy.level}${f.accuracy.note ? `: ${f.accuracy.note}` : ""}`));
-  const realOk = () => allMarks().filter((m) => !isTest(m)).every((m) => realTips.has(m.title));
+  // TWIN-REVIEW-FIX: the shot model's "upper estimate" marks (bolt speed, bolt energy; ws/panels.js shotEstimateNote)
+  // are real marks too, outside the FE hosts; every other real mark must carry a real field's note
+  const shotMark = (m) => m.dataset.level === "upper estimate" && !m.closest(HOSTS) && m.title.startsWith("upper estimate: the shot model");
+  const badReal = () => allMarks().filter((m) => !isTest(m) && !shotMark(m) && !realTips.has(m.title));
+  const realOk = () => badReal().length === 0;
   res.real_tagged_fields = (original.fields || []).filter((f) => f.accuracy).map((f) => f.id);
   if ((original.fields || []).some((f) => f.part === res.part && f.accuracy)) return { pass: false, error: "the active part is already tagged on main", ...res };
   res.base = { marks: marks().length, real_marks: allMarks().length, real_ok: realOk(), elements: count() };
+  res.base.shot_marks = allMarks().filter(shotMark).length;
+  res.base.bad_real = badReal().slice(0, 5).map((m) => m.title.slice(0, 80));
 
   // tagged
   const tagged = JSON.parse(JSON.stringify(original));
