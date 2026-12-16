@@ -203,3 +203,21 @@ Merge with main (12-16; TOY-PERF in `toy/mode.js`), one pytest at a time on a PC
   `phone_375 fe_stress contour_legend_mutations_per_step` 3.7 > 3. `git diff main` touches only `toy/*.js`, which load
   only in Play, and tests. The page the harness measures is main's code. Two runs failed two different load-dependent
   gates. No threshold or test was changed.
+
+Rework session (12-16, 17:16-18:50), after the orchestrator sent the task back on `test_play_lever` (0.212 ms > 0.2)
+and test_perf's phone contour gate (3.7 > 3). One pytest at a time, PC heavily loaded (other agents' browser tests):
+- Fix for the timing: Decision 13 (measurements in "Physics cost").
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_toy_latch.py`: 2 passed (after Decision 13; agreement table unchanged, same report).
+- `px2_twin/web/3d/test_toy_lever.py`: 3 passed (held frame 0.196 ms, best of 0.433 / 0.255 / 0.196, loaded PC).
+- `px2_twin/web/3d/test_toy_shell.py` (core.js changed; not in the targeted list): 3 passed,
+  `test_default_unchanged_and_play_mode` timed out in its 300 s wait for the default page (`vaReady`, no Play
+  involved, loaded PC). That test is also on main's red list (run2_state/MAIN_RED.md, TOY-SHELL-FIX).
+- `px2_twin/web/3d/test_perf.py`: 4 passed; `test_perf_harness_desktop_and_phone` failed on
+  `phone_375 fe_stress contour_legend_mutations_per_step` 3.7 > 3, the third time with exactly 3.7 (so it looks
+  deterministic, not load). It is main's page: `git diff --name-only main HEAD -- px2_twin/` lists only `toy/*.js`
+  (loaded only with `?play=1`), `toy/latch_lever.py` and two toy tests; `test_default_page_still_names_no_toy_file`
+  passes. This branch passed test_perf (5 passed) before its merge with main; the merge brought TWIN-MESH's
+  2026-12-14 meshes and its `viewer.js` / `looks.js` changes, which is where the phone legend count most likely moved
+  (PERF-5 saw the same gate at 3.6 once before and fixed it in `ws/workstation.js`). Not fixed here (outside this task;
+  no threshold or test changed). Worth a main-side check: run `test_perf.py` on main alone.
