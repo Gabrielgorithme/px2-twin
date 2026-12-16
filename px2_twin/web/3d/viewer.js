@@ -24,6 +24,7 @@ import { hudData, renderHud, shotPoint, HUD_ROWS, DISPLAY, fmtHud } from "./hud.
 import { ViewCube } from "./viewcube.js"; // TWIN-CLEAN-UI
 import { CameraRig, MOVE_MS, CAM_PRESETS, cutawayNodes, stageLights, LoadCard, plainError, wirePanels, measureFrameTime, isSmallScreen, isSoftwareRenderer, PIXEL_RATIO_CAP } from "./polish.js";
 import { perf } from "./perf.js";
+import { outlineGroups } from "./outline_merge.js"; // TOY-OUTLINE
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -148,6 +149,14 @@ function shadowDirty() {
 const pmrem = new THREE.PMREMGenerator(renderer);
 const looks = new LookManager(scene, renderer);
 looks.setOutlines(params.get("outlines") !== "0"); // TWIN-EDGE
+looks.setOutlineMerge(params.get("outlines") !== "parts"); // TOY-OUTLINE: ?outlines=parts draws one outline per part
+// TOY-OUTLINE: the parts static over this payload (computed, outline_merge.js) get their outlines from one merged draw,
+// each moving rigid body's parts from one draw per body (?outlines=static: the static merge only)
+function mergeOutlines() {
+  const g = outlineGroups(S.parts, S.anim, params.get("outlines") !== "static");
+  looks.mergeOutlines(S.parts, g);
+  S.outlineMerge = { static: g.static.size, bodies: g.bodies.map((b) => ({ key: b.key, n: b.nodes.size })), moving: g.moving, samples: g.samples };
+}
 looks.setEnvironment(pmrem.fromScene(new RoomEnvironment(), 0.04).texture);
 S.looks = looks; // TWIN-UI: the workstation page sets its own viewport background through LookManager.bg
 
@@ -365,6 +374,7 @@ async function loadGeometry() {
   S.feStress.weakExtra = (node, payload) => (!S.feStress.byPart[node]?.some((f) => f.load_case === "brace_E35" || f.load_case === "latched_E35") ? 0
     : S.limbRoot?.data ? S.limbRoot.cycleMaxU(node, payload, S.feStress) : null);
   await loadPartMap(id);
+  mergeOutlines(); // TOY-OUTLINE: no part map: every part is static; with one, nothing until a payload
   shadowDirty();
   $("geom-badge").textContent = `CAD: ${S.manifest.source.file} (${S.manifest.source.step_header_time?.slice(0, 10) ?? "?"}) · ${S.parts.length} parts · frame ${S.manifest.frame} ${S.manifest.frame_check.status}`;
   $("geom-badge").className = `badge ${S.manifest.frame_check.status === "PASS" ? "ok" : "fail"}`;
@@ -1711,6 +1721,7 @@ function applyPayload(p) {
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
   if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request, p.fe_scales);
   if (S.anim) S.anim.usePayload(p);
+  mergeOutlines(); // TOY-OUTLINE
   loadWrapGeometry(p);
   shadowDirty();
   runHooks("payload", p);
@@ -1783,6 +1794,7 @@ async function loadPresetRun() {
   S.bands = buildTimeline(S.contract);
   if (S.anim && S.contract.kind === "v1" && S.payload) {
     S.anim.usePayload(S.payload);
+    mergeOutlines(); // TOY-OUTLINE
     loadWrapGeometry(S.payload);
   }
   fillBuildSelect(null);

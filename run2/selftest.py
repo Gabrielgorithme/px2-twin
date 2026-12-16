@@ -79,6 +79,8 @@ if step.get("spawn_child"):
     c = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%d)" % step["spawn_child"]])
     open(os.environ["FAKE_PIDS"], "a").write(str(c.pid) + "\n")
 time.sleep(step.get("sleep", 0))
+while step.get("until") and not os.path.exists(step["until"]):     # a session that ends when the test says so
+    time.sleep(0.2)
 if step.get("rc"):
     print(step.get("stderr", "usage limit reached"), file=sys.stderr); sys.exit(step["rc"])
 if role == "builder":
@@ -1928,6 +1930,145 @@ def T78_a_single_task_merge_does_not_run_its_own_test_files_twice():
         ran = test_runs(c)
         assert ran.count("px2_twin/sims/bolt/test_rail.py") == want, (name, ran, out[-1200:])
         assert ran.count("px2_twin/sims/bolt/test_other.py") == 1, (name, ran)
+
+
+@test
+def T79_workers_live_raises_and_lowers_the_worker_count_without_a_restart():
+    gate = lambda k: os.path.join(BASE, "t79", f"go_{k}")
+    tasks = [task(k, 1, tests="") for k in "ABCDEF"]
+    plan = {f"{k}.builder": [dict(W(f"{k.lower()}.txt"), until=gate(k))] for k in "ABCD"}
+    plan.update({f"{k}.builder": [W(f"{k.lower()}.txt")] for k in "EF"})
+    c = Ctx("t79", tasks, plan, workers_live=3, task_timeout_s=600)
+    out_path = os.path.join(c.root, "run_out.txt")
+    out_f = open(out_path, "w")
+    p = subprocess.Popen([PY, "-B", os.path.join(c.main, "run2", "run2.py"), "run", "--workers", "1", "--skip-preflight"],
+                         cwd=c.main, env=c.env(), stdin=subprocess.DEVNULL, stdout=out_f, stderr=subprocess.STDOUT)
+    out = lambda: open(out_path, encoding="utf-8", errors="replace").read()
+    running = lambda: sorted(c.live().get("active", {}))
+    worst: list[int] = []       # how many ran each time E or F was seen running, once the count was lowered
+
+    def watch(cond):
+        def f():
+            r = running()
+            if set(r) & {"E", "F"}:
+                worst.append(len(r))
+            return cond()
+        return f
+    try:
+        assert wait_for(lambda: len(c.calls(role="builder")) >= 3, 60), c.calls()
+        time.sleep(4)
+        assert {x["task"] for x in c.calls(role="builder")} == {"A", "B", "C"}, ("workers_live 3 beats --workers 1", c.calls())
+        assert c.live().get("workers") == 3, c.live()
+        c.settings["workers_live"] = 4          # raise while A, B, C run: D starts in wt2\w4, no restart
+        c.set_queue(tasks)
+        assert wait_for(lambda: c.calls("D", "builder"), 60), out()[-1500:]
+        assert wait_for(lambda: c.live().get("workers") == 4, 20), c.live()
+        assert "workers now 4 (was 3)" in out() and c.live()["active"]["D"]["wt"] == "w4", (out()[-800:], c.live())
+        assert not c.calls("E") and not c.calls("F"), "more than 4 sessions"
+        c.settings["workers_live"] = 2          # lower while 4 run: none is stopped, nothing new until fewer than 2 run
+        c.set_queue(tasks)
+        assert wait_for(lambda: "workers now 2 (was 4)" in out(), 60), out()[-800:]
+        assert wait_for(lambda: c.live().get("workers") == 2, 20), c.live()
+        for k in "AB":
+            open(gate(k), "w").close()
+            assert wait_for(watch(lambda: k not in running() and c.st()[k] == "done"), 120), (k, c.live(), out()[-1500:])
+        time.sleep(20)          # C and D still run: two sessions, two slots, nothing new
+        assert running() == ["C", "D"] and not c.calls("E") and not c.calls("F"), (running(), c.calls())
+        open(gate("C"), "w").close()        # one left: one slot is free again
+        assert wait_for(watch(lambda: c.calls("E", "builder")), 120), out()[-1500:]
+        open(gate("D"), "w").close()
+        p.wait(timeout=300)
+        assert c.st() == {k: "done" for k in "ABCDEF"}, (c.st(), out()[-1500:])
+        assert all(len(c.calls(k, "builder")) == 1 for k in "ABCDEF"), ("no session was stopped or run twice", c.calls())
+        assert worst and max(worst) <= 2, ("never more than 2 sessions once lowered to 2", worst)
+        assert os.path.isdir(os.path.join(c.root, "wt2", "w4")), "the 4th slot made its worktree like the others"
+    finally:
+        for k in "ABCD":
+            open(gate(k), "w").close()
+        if p.poll() is None:
+            p.wait(timeout=300)
+        out_f.close()
+
+
+PT_TESTS = {
+    # burns CPU for 9 s, silent: past a 4-5 s deadline only the CPU says it is working
+    "test_busy.py": "import time\ndef test_busy():\n    t = time.time()\n    while time.time() - t < 9:\n"
+                    "        sum(range(20000))\n",
+    "test_spin.py": "def test_spin():\n    while True:\n        sum(range(20000))\n",
+    "test_hang.py": "import time\ndef test_hang():\n    time.sleep(120)\n",
+}
+
+
+def pt_unit(name: str, test_file: str, **settings):
+    """run_targeted on one stand-in test with deadlines of seconds; returns (result, wall s, tail, log, records)."""
+    r2, d = fast_unit(name)
+    wt = os.path.join(d, "w1")
+    os.makedirs(os.path.join(wt, "tests"))
+    open(os.path.join(wt, "tests", test_file), "w", newline="\n").write(PT_TESTS[test_file])
+    s = dict(r2.DEFAULTS, python=PY, omp_threads=1, suite_shards=1, **settings)
+    import contextlib, io
+    out = io.StringIO()
+    t0 = time.time()
+    with contextlib.redirect_stdout(out):
+        res, _, tail = r2.run_targeted(s, wt, f"tests/{test_file}", 4)
+    wall = time.time() - t0
+    path = os.path.join(r2.STATE, "load_sensitive.jsonl")
+    recs = [json.loads(l) for l in open(path)] if os.path.exists(path) else []
+    return res, wall, tail, out.getvalue(), recs
+
+
+PT_ON = dict(progress_timeout=True, progress_timeout_slice_s=3, progress_timeout_idle_s=4, progress_timeout_cpu_s=0.5)
+
+
+@test
+def T80_a_test_still_burning_cpu_at_the_deadline_is_extended_and_finishes():
+    # idle 30 s here: with Defender busy, pytest's start-up can wait tens of seconds on file scans with no CPU of
+    # its own (measured 12-15: 74 s, 0.9 s CPU). The window must outlast that for the burner to be seen.
+    res, wall, tail, log, recs = pt_unit("t80", "test_busy.py", **dict(PT_ON, progress_timeout_max_factor=20,
+                                                                       progress_timeout_idle_s=30))
+    assert res == "pass", (res, tail[-600:], log)
+    assert wall > 4 and re.search(r"timeout extended: targeted tests in w1 still progressing \(cpu \+[\d.]+ s, "
+                                  r"output \+\d+ B\), now \d+ s of 80", log), (wall, log)
+    assert "finished" in log and "thanks to the extension" in log, log
+    assert len(recs) == 1 and recs[0]["where"] == "w1" and recs[0]["first"] == "timeout", recs
+    assert recs[0]["tests"] == ["tests/test_busy.py"] and recs[0]["extended_s"] > 0 and recs[0]["rc"] == 0, recs
+
+
+@test
+def T81_a_test_silent_past_the_deadline_is_killed_after_the_idle_window_as_a_real_timeout():
+    res, wall, tail, log, recs = pt_unit("t81", "test_hang.py", progress_timeout_max_factor=20, **PT_ON)
+    assert res == "timeout", (res, log)
+    assert re.search(r"targeted tests in w1 hung: no CPU or output for \d+ s", log), log
+    assert "hung: no CPU or output" in tail, ("the verdict says why", tail[-400:])
+    assert wall < 60 and not recs, (wall, recs)
+
+
+@test
+def T82_a_test_progressing_forever_is_killed_at_the_cap():
+    # run_proc itself with a plain `python -c` spinner (starts in a second, unlike pytest on a busy PC)
+    r2, d = fast_unit("t82")
+    s = dict(r2.DEFAULTS, **dict(PT_ON, progress_timeout_max_factor=3, progress_timeout_idle_s=10))
+    import contextlib, io
+    out = io.StringIO()
+    t0 = time.time()
+    with contextlib.redirect_stdout(out):
+        rc, _, err, flag = r2.run_proc([PY, "-c", "while True: sum(range(20000))"], d, 4,
+                                       extend=r2.progress_watch(s, "targeted tests in t82", d, ["tests/test_spin.py"]))
+    wall, log = time.time() - t0, out.getvalue()
+    assert flag == "timeout" and rc == 124, (flag, rc, log)
+    assert "timeout extended:" in log and re.search(r"timeout at the cap: targeted tests in t82 still progressing at "
+                                                    r"\d+ s of 12 s \(3 x 4 s\), killed", log), log
+    assert "timeout at the cap" in err, "the verdict says why"
+    assert 12 <= wall < 60 and not os.path.exists(os.path.join(r2.STATE, "load_sensitive.jsonl")), wall
+
+
+@test
+def T83_without_the_setting_a_test_is_killed_at_the_deadline():
+    res, wall, tail, log, recs = pt_unit("t83", "test_spin.py")
+    assert res == "timeout" and wall < 30, (res, wall, log)     # 4 s, plus taskkill on a busy PC
+    assert "extended" not in log and "hung" not in log and "cap" not in log and not recs, (log, recs)
+    r2, _ = fast_unit("t83b")
+    assert r2.progress_watch(dict(r2.DEFAULTS), "x", "w1") is None, "off by default"
 
 
 def main() -> int:

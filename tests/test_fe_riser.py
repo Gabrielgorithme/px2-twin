@@ -198,7 +198,21 @@ def test_manifest_and_exported_fields_v11():
         assert e["fe_key"] in cases, e["part"]
         assert e["case_group"] in ("latched", "shot_peak", "dry_fire")
         sc = e["scaling"]
-        assert sc["mode"] in ("linear", "none") and sc["channel"]
+        assert sc["mode"] in ("linear", "none", "superposition")
+        if sc["mode"] == "superposition":
+            # TWIN-FE-TIME: the shot fields of the riser and rear holders, superposed exactly from this part's own
+            # latched and shot solves (bending pair on limb_strain_pct, butt push on clamp_N); the baked picture
+            # (reference weights) is the entry's own solve, so the format stays what FE-RISER registered.
+            basis = sc["basis"]
+            assert len(basis) == 2 and sc["valid_u_max"] > 0
+            assert {b["channel"] for b in basis} == {"limb_strain_pct", "clamp_N"}
+            for b in basis:
+                assert b["fe_key"] in cases and b["ref_load_N"] > 0
+            own = [b for b in basis if b["fe_key"] == e["fe_key"]]
+            assert len(own) == 1 and own[0]["ref_weight"] == 1.0
+            assert all(b["ref_weight"] == 0.0 for b in basis if b is not own[0])
+        else:
+            assert sc["channel"]
         if sc["mode"] == "linear":
             assert sc["channel"] == "limb_strain_pct" and sc["ref_load_N"] > 0
         for part in [e["part"], *e["mirror_parts"]]:

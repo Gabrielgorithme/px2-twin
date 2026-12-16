@@ -115,7 +115,9 @@
   "targeted_retry_alone": true,
   "merge_quick_budget_s": 1500,
   "merge_frees_worker": true,
-  "merge_skip_rerun_targeted": true
+  "merge_skip_rerun_targeted": true,
+  "workers_live": 3,
+  "progress_timeout": true
  },
  "tasks": [
   {
@@ -3634,7 +3636,8 @@
     "PLATE-FIX",
     "SAFE-GLUE",
     "HW-LIST4",
-    "E37-SWITCH"
+    "E37-SWITCH",
+    "SEAR-CHK"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
@@ -4069,6 +4072,25 @@
     "If the result supports it, a stop model with its bound for Play to use in place of the `not modelled` marker, as an addition to the lever pack; otherwise the marker stays and the handoff says why.",
     "docs/handoffs/TOY-STOP.md with a plain summary first and ## Decisions."
    ]
+  },
+  {
+   "id": "SEAR-CHK",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "STOPS-CAD"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Check the sear as STOPS-CAD drew it: the 0.22 mm wall between the lobe step and the lock-pin hole, and the drawn tooth (smaller than the one TRIG-STOPS2 checked); study only",
+   "spec": "run2/specs/SEAR-CHK.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Minimum wall lobe step to lock-pin hole measured in the CAD on all three plates, and the drawn tooth's sections, old (rebuild) vs CAD.",
+    "Lock-pin wall and drawn tooth checked at 408 N, at 600 N and at 25,000 cycles with today's material (4140 Q&T), every number labelled; no limit changed.",
+    "If anything fails or is marginal: options with numbers written for Gabriel, CAD unchanged.",
+    "A scaling table for 7075-T6 and a machinable steel, labelled as scaling."
+   ],
+   "effort": "high"
   }
  ]
 }

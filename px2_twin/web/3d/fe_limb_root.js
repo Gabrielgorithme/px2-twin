@@ -329,6 +329,7 @@ export class LimbRootView {
       r.shownState = states[0];
       r.indexKey = null;
       r.serial = -1;
+      r.lineSerial = -1;
       r.normals = false;
     }
   }
@@ -490,17 +491,22 @@ export class LimbRootView {
     }
   }
 
-  _pose(anim, r) {
+  _pose(anim, r, withLines) {
     const lb = r.lb;
+    // TWIN-FE-TIME: the mesh-view lines (most of a rig's posed points) are posed only while the mesh view draws them,
+    // on their own serial, so FE colours alone no longer pose ~4 x 40 k points a step for lines nobody sees
+    if (withLines && r.lineSerial !== lb.poseSerial) {
+      const la = r.lines.line.geometry.attributes.position;
+      anim.poseLimbPoints(lb, r.lines.P0, r.lines.st, r.lines.off, la.array);
+      la.needsUpdate = true;
+      r.lineSerial = lb.poseSerial;
+    }
     if (r.serial === lb.poseSerial && (!this.smooth || r.normals)) return false;
     for (const p of Object.values(r.patches)) anim.poseLimbPoints(lb, p.P0, p.st, p.off, p.positions());
     r.patches.root.pos.needsUpdate = true; // the limb's own position buffer (FIX-PERF2): one upload with the limb's
     // flat shading (the FE view's choice when its parts draw flat) takes its normals from the screen: none to compute;
     // smooth: this rig's patch normals in sync (_normals), after it is posed
     r.normals = this.smooth;
-    const la = r.lines.line.geometry.attributes.position;
-    anim.poseLimbPoints(lb, r.lines.P0, r.lines.st, r.lines.off, la.array);
-    la.needsUpdate = true;
     r.serial = lb.poseSerial;
     return true;
   }
@@ -554,7 +560,7 @@ export class LimbRootView {
       if (show) this._showState(r, stn);
       r.lines.line.visible = !!mesh && vis;
       if (mesh && r.lines.line.material !== mesh) r.lines.line.material = mesh;
-      const rPosed = show || (mesh && vis) ? this._pose(anim, r) : false;
+      const rPosed = show || (mesh && vis) ? this._pose(anim, r, !!mesh && vis) : false;
       posed = rPosed || posed;
       const reindexed = this._setIndex(r);
       r.patchMesh.visible = show;

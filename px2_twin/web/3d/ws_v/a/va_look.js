@@ -118,7 +118,10 @@ export function setMesh(v, remember = false) {
   look.mesh = v === "off" || v === "0" ? "off" : v === "on" || v === "1" || v === "black" || v === "white" || v === "auto" ? "on" : "off";
   markMesh();
   const V = window.PX2V;
-  if (V?.overlays?.state?.fe_mesh) V.overlays.setEnabled("fe_mesh", look.mesh === "on");
+  // TWIN-FE-TIME: only a change is passed on. applyAll() re-applies the same state at each readiness step, and an
+  // unchanged setEnabled would end an overlays.holdOff (the perf / FE self-checks' mesh hold) that nobody toggled.
+  const st = V?.overlays?.state?.fe_mesh;
+  if (st && st.enabled !== (look.mesh === "on")) V.overlays.setEnabled("fe_mesh", look.mesh === "on");
 }
 
 // TWIN-GAB4 (Gabriel 12-11): the mesh edge colour. Auto = light edges on Dark / Black, dark edges on Light.
