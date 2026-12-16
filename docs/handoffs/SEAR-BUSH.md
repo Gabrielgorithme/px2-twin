@@ -337,6 +337,11 @@ part was saved. Every dimension and number: `docs/cad/SEAR-BUSH.md`, session 4.
 | 40° | TRIG-HW's cap (39°, rest −1.0°) | 0.507 | 0 | 0.014 |
 | **Clear range** | | −4° … +6° (touches at −5° and 6.2°) | **−4° … +45°** (touches at −5° and 46°) | on the bolt at every angle |
 
+- **In rest terms** (TRIG-HW's formula, rest −1.585 sin β): the new clear range −4° … +45° is a rest of +0.11° … −1.12°,
+  so Gabriel's rest 0 … −1.0° is covered with room at both ends; the old one (−4° … +6°) stopped at −0.17°. The CAD's
+  own rest/turn relation is steeper (measured −0.78 … −0.91° at 21.9 … 26.2°), which puts its −0.80° at 22.8°, well
+  inside.
+
 - **The wire on the bolt** is set by the bush turn, not by the notch: the bolt sits in the bush's bore, 0.20 off its
   axis, so its V-groove moves 0.20 sin β away from the wire. The CAD's straight wire sits 0.204 − 0.20 sin β mm into
   the groove (0.20 at 0°, 0.13 at 22.8°, 0.075 at 40°): it still bears on the bolt everywhere. The designed 0.10 mm³ is
