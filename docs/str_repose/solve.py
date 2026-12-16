@@ -9,7 +9,8 @@ Root models
 -----------
 * rigid: the twin's own clamp (what the twin and CAD-A2 used).
 * crown: RootOption on LIMB-CROWN2's f_R300e (docs/fe/limb_crown/twin_compare.ProfileGeometry), CAD tip grip, no
-  cushion (the coordinator's 12-16 string audit ran this one).
+  cushion (the coordinator's 12-16 string audit ran this one, with the root segment ending at s 22: the audit_* cases).
+  Here the root segment runs to s 28, past the crown's end (s 27.49), so the full-draw contact can sit where it falls.
 * crown_tpu: the same plus the LimbCushion as a preloaded Winkler foundation: flat at n +2.000 (CAD, LIMB-ROOT read;
   the limb's tension face sits at n +2.85 over the crown apex, so 0.85 mm squeeze at rest), 7.5 mm thick, 5.0 mm
   wide, E 30 MPa (TPU 95A, assumed), exactly LIMB-CROWN section 4's model (141 N per limb at full draw there).
@@ -40,6 +41,9 @@ import numpy as np  # noqa: E402
 
 TIP_AS_BUILT_G = 73.08  # BOW-CAD / E37-SWITCH (A. Cam with HK0608 72.89 g + 0.19 g POM spacers), assumed
 T_TODAY = 0.715
+# root segment end: past f_R300e's crown end s 27.49 (RootOption's default 22.0 was set for the R 100 crown, which
+# ended at 20.91); the free elastica starts here and runs to the CAD tip grip (free length 212 from s 0)
+S_JUNCTION = 28.0
 DLS_TODAY = -3.30
 
 
@@ -53,8 +57,13 @@ CASES = {
     "sized_rigid_E37_t0.71": ("p2_sized", "rigid", 37.0, 0.715, {}),
     "sized_rigid_E37_t1.2": ("p2_sized", "rigid", 37.0, 1.2, {}),
     "sized_rigid_E37_t1.64": ("p2_sized", "rigid", 37.0, 1.64, {}),
+    # the coordinator's 12-16 audit model (root segment ends at s 22: f_R300e reaches s 27.49, so the full-draw contact
+    # is pinned at the junction there; kept only as the reproduction of the audit's row)
+    "audit_crown_sj22_E37_t0.71": ("p2_sized", "crown", 37.0, 0.715, {"sj": 22.0}),
+    "audit_crowntpu_sj22_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 22.0}),
+    # this task's model: junction past the crown's end (s 27.49)
     "sized_crown_E37_t0.71": ("p2_sized", "crown", 37.0, 0.715, {}),
-    "sized_crowntpu_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"record": True}),
+    "sized_crowntpu_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {}),
     "sized_crowntpu_E37_t1.2": ("p2_sized", "crown_tpu", 37.0, 1.2, {}),
     "sized_crowntpu_E37_t1.64": ("p2_sized", "crown_tpu", 37.0, 1.64, {}),
     # sensitivity (rule 2), today's take-up
@@ -62,6 +71,11 @@ CASES = {
     "sens_crowntpu60_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"tpu_E": 60.0}),
     "sens_crowntpu_sq110_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"cushion_n": 1.75}),
     "sens_crowntpu_refine2_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"refine": 2}),
+    "sens_crowntpu_sj32_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 32.0}),
+    "probe_sj24": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 24.0}),
+    "probe_sj25": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 25.0}),
+    "probe_sj26": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 26.0}),
+    "probe_sj27": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 27.0}),
     # shots (rigid twin build, as-built tip)
     "shot_E35_t0.71": ("p2_sized", "shot", 35.0, 0.715, {}),
     "shot_E35_t1.2": ("p2_sized", "shot", 35.0, 1.2, {}),
@@ -145,7 +159,8 @@ def run_pose(name, build, root_kind, E, t, extra):
         gkw = dict(prof="f_R300e", crown_edge_s=tuple(p.crown_edge_s))
         if "cushion_n" in extra:
             gkw["cushion_flat_n"] = extra["cushion_n"]
-        okw = dict(geometry=tc.ProfileGeometry(**gkw), record_profile=True, refine=extra.get("refine", 1))
+        okw = dict(geometry=tc.ProfileGeometry(**gkw), record_profile=True, refine=extra.get("refine", 1),
+                   s_junction=extra.get("sj", S_JUNCTION))
         if root_kind == "crown_tpu":
             okw["tpu_E_MPa"] = extra.get("tpu_E", 30.0)
         root = RootOption(**okw)
