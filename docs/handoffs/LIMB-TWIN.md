@@ -219,11 +219,16 @@
     - Cost: the FE fields are mapped on one mesh, now 12-17, so p2_pick's view shows them as stale. Alternative: put
       every build on 12-17 (TWIN-MESH's way) and redefine the tip pose for the rigid builds; rejected, it breaks the
       contract rule above for the comparison builds.
-16. **Root table stored on disk** (`data/twin/root_table/<key>.json`, `root_table.store`): the grid points a p2_sized
-    build solves, read when the table is first made in a process. The stored values are the exact solves (JSON floats
-    round-trip), so a build gives the same numbers with or without the file. Session 2's "3 680 of 7 963 lookups fall
-    back to the exact root" was the grid before it ran past zero: today 0 of 7 428 fall back (one draw_force solve, 113 s
-    on a busy PC: 1 381 grid fills + 565 diagnostic solves).
+16. **Root table stored on disk, but the build is still 56 min: the speed is not settled.** `data/twin/root_table/<key>.json`
+    (`root_table.store`, 1 416 grid points, 100 kB) is read when the table is first made in a process; the stored values
+    are the exact solves (JSON floats round-trip), so the numbers do not depend on it. Session 2's "3 680 of 7 963
+    lookups fall back" was the grid before it ran past zero: today 0 fall back. **Measured on today's full build
+    (3 383 s on the shared PC; latch hand-over 2 503 s, draw_force 296 s, shot 264 s, hooks 85 s): 38 776 exact root
+    solves, of which only 1 416 fill the grid; 37 360 are the one-per-solved-state diagnostics** (root energy, root
+    strain, contact forces), mostly from the hand-over's many draw_force solves. Storing the grid therefore saves
+    about 4 %. The fix is to tabulate the diagnostics the build reads (U_root, root strain) on the same grid and keep
+    the exact diagnostics for the main draw_force call only (Next steps 4). Kept: the store is harmless and saves the
+    grid fills.
 17. **The six FE studies the 12-17 CAD moved off their parts are not relabelled and their tests are not touched** (card
     `docs/cards/LIMB-TWIN_fields.png`). `allow_cad_mismatch` would show them with a note, but
     `tests/test_fe_export.py` pins that the LimbClamp field sits on the final CAD and that the midplate field has its
@@ -323,6 +328,10 @@ limb check back to its first form and passing, FE-LIMB caveat removed, root tabl
 2. **Swivel rule and viewer check on px2_2026-12-17** (need a cached p2_sized build): `python -m
    px2_twin.web.3d.checks.swivel_clearance --mesh px2_2026-12-17 --build p2_sized`, then the viewer's anim self-test
    (`tools/cad_sync.viewer_check("px2_2026-12-17")`, build p2_sized).
+4. **Build speed (decision 16):** tabulate `U_root_J` and the root strain (and the contact forces if a check reads them)
+   on `root_table`'s grid; use the exact `_root_diag` only in the build's main draw_force call. Check a whole p2_sized
+   solve against the exact one as session 2 did (`scratch/limb_twin/val_full.py`), then time one build alone (target:
+   within about 2x the rigid 13.7 min).
 3. **Tests whose pinned p2_sized numbers move with the root:** `px2_twin/twin/test_build.py`, `test_twin1b.py`,
    `test_twinchk.py`, `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`,
    `tests/test_twin_api.py`. A failure that only pins the rigid p2_sized number is updated old → new with this handoff
