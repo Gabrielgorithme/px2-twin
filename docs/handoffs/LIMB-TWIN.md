@@ -174,7 +174,7 @@
    also holds the root segment's nodes. `twin_limb_root.json` was rebuilt; only its station list changed.
 8. **The new mesh set was not committed or made the default** (option (a), session 2: after the part-map fix, Next steps 2-3). It is in `scratch/limb_twin/meshset_px2_2026-12-17/`
    and can be rebuilt with one command (Next steps).
-9. **FE-LIMB's caveat re-worded, still temporary.** It now says the stress model is crown + TPU on the 12-14 limb shape.
+9. **FE-LIMB's caveat re-worded, still temporary (session 1; removed in session 3 with the mesh switch).** It now says the stress model is crown + TPU on the 12-14 limb shape.
    It goes when the twin shows LIMB-PATH's limb.
 
 10. **Only p2_sized goes on the crown + TPU root; p2_pick and p2_pick_strbal stay rigid.**
@@ -237,7 +237,10 @@
 
 ## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
 
-Both builds from today's code, run side by side (`scratch/limb_twin/p2_sized_rigid.json`, `scratch/limb_twin/cache_new/p2_sized_d3fd79d1d931139b4dbabafa.json`). Checks 55 → 55: PASS 48 → 49, WARN 6 → 6, FAIL 1 → 0 (the old FAIL is the latch's step-halving check R14, 1 mismatch on the rigid build; converged on the new one).
+Session 3, both builds from the same code (this branch with main merged 12-17 23:27; `scratch/limb_twin/p2_sized_rigid.json`,
+`scratch/limb_twin/p2_sized_new.json`; compare: `scratch/limb_twin/compare_builds.py`). Checks 52 → 52: PASS 47 → 49,
+WARN 4 → 3, FAIL 1 → 0 (the old FAIL is the latch's step-halving check R14, 1 mismatch on the rigid build; converged on
+the new one). Build time 442 s rigid, 3 383 s crown + TPU on the shared PC (decision 16).
 
 | quantity | rigid (old) | crown + TPU (new) | change |
 |---|---|---|---|
@@ -277,20 +280,26 @@ Both builds from today's code, run side by side (`scratch/limb_twin/p2_sized_rig
 | Rear pin bending, x and z planes, stiff plate support, brace to rear stop | 87.6 / 500.0 / PASS | 88.6 / 500.0 / PASS |
 | Rear pin bending, x and z planes, loose plate support, brace to rear stop | 195.1 / 500.0 / PASS | 197.4 / 500.0 / PASS |
 | Nut/sear Hertzian contact stress | 1475.6 / 3000.0 / PASS | 1486.6 / 3000.0 / PASS |
-| Peak trigger pull force | 12.3 / 45.0 / PASS | 12.4 / 45.0 / PASS |
+| Peak trigger pull force | 12.3 / 45.0 / WARN | 12.4 / 45.0 / WARN |
 | Contact distance to nearest convex corner (nominal) | 0.565 / 0.3 / PASS | 0.567 / 0.3 / PASS |
 | Latch results at solver step vs half step (R14) | 1 mismatch(es) / converged / FAIL | converged / converged / PASS |
-| Bolt energy at the North Star's assumed 65 % efficiency against the 11 J floor | 9.79 / 11.0 / WARN | 9.97 / 11.0 / WARN |
 | String clears the shaft's rear end, latch to brace | 5.591 / 0.0 / PASS | 5.6499 / 0.0 / PASS |
-| Energy conserved over every shot (kinetic + potential + losses against the start) | 0.0005 / 0.01515 / PASS | 0.0001 / 0.01545 / PASS |
-| Bolt speed against BAL-02 (shot_energy) at the same bolt | -3.65 / 5.0 / PASS | -4.36 / 5.0 / PASS |
+| Energy conserved over every shot (kinetic + potential + losses against the start) | 0.0005 / 0.01515 / PASS | 0.0005 / 0.01545 / PASS |
+| Bolt speed against BAL-02 (shot_energy) at the same bolt | -3.65 / 5.0 / PASS | -3.61 / 5.0 / PASS |
 | Max lever hand force vs design target | 85.417 / 120.0 / PASS | 85.3811 / 120.0 / PASS |
 | Peak limb surface strain vs design target | 0.7492 / 0.77 / PASS | 0.7296 / 0.77 / PASS |
-| Bolt energy (shot_dynamics, least of the 154 / 250 / 400 gr shots) vs the 11 J floor | 11.7001 / 11.0 / PASS | 10.9218 / 11.0 / WARN |
+| Bolt energy at 154 gr, best-estimate efficiency, vs the 11 J floor | 11.2143 / 11.0 / PASS | 11.4299 / 11.0 / PASS |
 
-unchanged checks: 25 of 55
+unchanged checks: 23 of 52
 
-Shot rows (bolt gr: rigid → crown + TPU): 154 gr KE 11.70 → 10.92 J, efficiency 0.772 → 0.707, Ts peak at launch 1364 → 1623 N, axle 1748 → 2075 N; 250 gr KE 13.17 → 12.64 J, Ts 1029 → 1335 N; 400 gr KE 14.08 → 13.88 J, Ts 683 → 968 N. **Not trusted yet** (session 2 above).
+| shot | bolt energy J | efficiency | cable Ts at launch N | axle at launch N | string Tp at launch N | clamp at launch N |
+|---|---|---|---|---|---|---|
+| 154 gr | 11.70 → 11.94 | 0.772 → 0.773 | 1364 → 1374 | 1748 → 1760 | 619 → 624 | 1480 → 1487 |
+| 250 gr | 13.17 → 13.43 | 0.869 → 0.869 | 1029 → 1040 | 1318 → 1332 | 466 → 472 | 1118 → 1128 |
+| 400 gr | 14.08 → 14.36 | 0.929 → 0.929 | 683 → 689 | 874 → 882 | 307 → 311 | 772 → 764 |
+| dry fire | nock 115.1 → 116.4 m/s | | 1458 → 1466 | 1854 → 1864 | 664 → 670 | 1568 → 1573 |
+
+Session 2's shot rows (−6.7 % energy, +19 % loads) are superseded: they had the tip bodies 30 mm out (decision 13).
 
 ## Old → new (FE-LIMB twin limb fields; simulated, E35 rigid p2_pick 12-09 → E37 crown + TPU p2_sized)
 
@@ -328,11 +337,11 @@ limb check back to its first form and passing, FE-LIMB caveat removed, root tabl
 2. **Swivel rule and viewer check on px2_2026-12-17** (need a cached p2_sized build): `python -m
    px2_twin.web.3d.checks.swivel_clearance --mesh px2_2026-12-17 --build p2_sized`, then the viewer's anim self-test
    (`tools/cad_sync.viewer_check("px2_2026-12-17")`, build p2_sized).
-4. **Build speed (decision 16):** tabulate `U_root_J` and the root strain (and the contact forces if a check reads them)
+3. **Build speed (decision 16):** tabulate `U_root_J` and the root strain (and the contact forces if a check reads them)
    on `root_table`'s grid; use the exact `_root_diag` only in the build's main draw_force call. Check a whole p2_sized
    solve against the exact one as session 2 did (`scratch/limb_twin/val_full.py`), then time one build alone (target:
    within about 2x the rigid 13.7 min).
-3. **Tests whose pinned p2_sized numbers move with the root:** `px2_twin/twin/test_build.py`, `test_twin1b.py`,
+4. **Tests whose pinned p2_sized numbers move with the root:** `px2_twin/twin/test_build.py`, `test_twin1b.py`,
    `test_twinchk.py`, `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`,
    `tests/test_twin_api.py`. A failure that only pins the rigid p2_sized number is updated old → new with this handoff
    as the source; any other is a finding.
