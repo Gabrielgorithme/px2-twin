@@ -61,6 +61,11 @@ Round 2 test results (branch merged with main f99c0128, one pytest at a time, 12
   leaves `established` and `superseded` empty, so no facts file is written. The rejected alternatives were editing the
   test or the orchestrator: both are forbidden, and the test is right that an unaudited task has no established
   facts. Also merged main (SEAR-7075C, TOY-LATCH, at ba6cd1c0): no conflict, and the merged toy code adds no PX2V key.
+- Round 3: TOY-LATCH made Play fetch a third pack (`part=latch`, toy/mode.js:82-83), so the fixture's warm-up now
+  covers it too (`TOY_PACK_PARTS` in px2_twin/web/3d/conftest.py). Measured on the merged branch with the PC at 100 % CPU:
+  the default build cold 2579 s (over the 600 s build-warm limit, so every per-test server gave up on it), and the
+  latch bake cold 791 s (over the 120 s Play wait). With the latch pack cold, the key-contract part of
+  test_toy_shell passed and only the Play wait timed out. No wait, budget or assertion changed.
 
 ## Test call-site diff (test_toy_perf.py)
 ```diff
@@ -101,3 +106,12 @@ Run one file at a time on the task branch (PC at 83-100 % CPU from other session
   this PC).
 - No wait, budget or threshold was changed. Merge runs start with an empty `PX2_TWIN_CACHE_DIR`, so the 120 s Play wait
   can meet a cold pack bake there too. That is for Gabriel or the coordinator to look at (see ideas), not edited here.
+
+## Round 3 test results (merged branch, after the build and the three packs were warmed)
+- `pytest -q -rA px2_twin/web/3d/test_toy_shell.py`: 4 passed in 21 min, busy PC (17:27-17:49); the fixture's pack
+  warm-up read the cache (cocking 0 s, lever 1 s, latch 1 s).
+- `pytest tests/test_line_endings.py`: 4 passed.
+- `pytest tests/test_twin_ui.py::test_audits_parse_the_established_first_lines`: passed.
+- test_toy_perf.py and test_toy_lever.py: before the build was warm, each failed only on the build's 600 s warm-up
+  ("p2_sized did not warm") and never reached its own checks. They were not rerun to the end after the warm-up because
+  the session ceiling cut them off. Their code and call sites are unchanged since round 2, when both passed.
