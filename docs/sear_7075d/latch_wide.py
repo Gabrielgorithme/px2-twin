@@ -131,9 +131,48 @@ def rows():
     return out
 
 
+def table():
+    """docs/sear_7075d/latch_rows.json: per design, rest and band (nom / wide / d12): creep = largest break angle on the
+    mu 0.30 loads, floor = smallest lower pull at 517 N mu 0.05, R3 range, draws, fails; with the margins to 4.0 deg,
+    15 N and 0.8..1.0 mm."""
+    import re
+    groups = {}
+    for s in rows():
+        m = re.match(r"(l2cad_v[-0-9.]+_c[-0-9.]+_s[-0-9.]+)_(d\d+_mu\d+)_rest([-0-9.]+)(?:_mc(f\d+))?", s["case_band"])
+        if not m:
+            continue
+        d, load, rest, mc = m.groups()
+        band = "nom" if mc is None else s.get("band", "d12")
+        g = groups.setdefault(f"{d}|rest{rest}|{band}", {"creep": [], "floor": [], "R3": [], "fails": set(), "draws": set()})
+        if mc:
+            g["draws"].add(mc)
+        if "mu030" in load and s.get("R7_break_deg") is not None:
+            g["creep"].append(s["R7_break_deg"])
+        if load == "d517_mu005" and s.get("R8_lower_N") is not None:
+            g["floor"].append(s["R8_lower_N"])
+        if s.get("R3_mm") is not None:
+            g["R3"].append(s["R3_mm"])
+        g["fails"].update(s.get("fails") or [])
+    out = {"_labels": "simulated (latch twin of SEAR-BUSH, 7075 compliance d2_7075); Wide = TRIG-CHK1 Wide bands, "
+                      "D12 = SEAR-BUSH's basis; 12-draw samples, not bounds", "groups": {}}
+    for k, g in sorted(groups.items()):
+        if not (g["creep"] and g["floor"] and g["R3"]):
+            continue
+        c, f, r = max(g["creep"]), min(g["floor"]), (min(g["R3"]), max(g["R3"]))
+        out["groups"][k] = {"draws": len(g["draws"]), "creep_max_deg": c, "creep_margin_deg": round(4.0 - c, 3),
+                            "floor_min_N": f, "floor_margin_N": round(f - 15.0, 2), "R3_range_mm": list(r),
+                            "R3_margin_mm": round(min(r[0] - 0.8, 1.0 - r[1]), 4), "fails": sorted(g["fails"]),
+                            "passes": c <= 4.0 and f >= 15.0 and r[0] >= 0.8 and r[1] <= 1.0 and not g["fails"]}
+    (HERE / "latch_rows.json").write_text(json.dumps(out, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
+    for k, v in out["groups"].items():
+        print(k, v)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         run(sys.argv[2], *(sys.argv[3:4] or ["4"]))
+    elif sys.argv[1] == "table":
+        table()
     elif sys.argv[1] == "rows":
         for s in rows():
             print(json.dumps(s))

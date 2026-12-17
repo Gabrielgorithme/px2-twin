@@ -1,0 +1,113 @@
+{
+ "_labels": "geometry simulated (CAD-D3 outline + this design); loads simulated (stop_dyn); stresses simulated (CalculiX 2D).",
+ "F_cases_N": {
+  "600_stiff": 907.0,
+  "408_stiff": 677.0
+ },
+ "psi_deg": {
+  "start_th2": -18.2,
+  "deep_th5": -13.5
+ },
+ "runs": {
+  "s7075d_hookfe3_hb90_start_th2_h140": {
+   "key": "f237a9283d683f73",
+   "peak_vm_at_1000N": 540.652424248659,
+   "peak_at": [
+    -190.95548232856183,
+    -7.4958829653358805,
+    0.0
+   ],
+   "equilibrium_ok": true,
+   "stabilizer_N": {
+    "FIX1": 0.0001993771
+   },
+   "spots": {
+    "hook_and_belly": {
+     "vm_MPa_at_1000N": 540.65,
+     "at": [
+      -190.955,
+      -7.496
+     ]
+    },
+    "arm_behind_belly": {
+     "vm_MPa_at_1000N": 105.75,
+     "at": [
+      -203.474,
+      -2.23
+     ]
+    },
+    "neck_2p94": {
+     "vm_MPa_at_1000N": 90.78,
+     "at": [
+      -200.819,
+      -3.089
+     ]
+    },
+    "pivot_bore": {
+     "vm_MPa_at_1000N": 46.26,
+     "at": [
+      -214.515,
+      5.4
+     ]
+    },
+    "global": {
+     "vm_MPa_at_1000N": 540.65,
+     "at": [
+      -190.955,
+      -7.496
+     ]
+    }
+   }
+  },
+  "s7075d_hookfe3_hb90_deep_th5_h140": {
+   "key": "6ff91b023dba7645",
+   "peak_vm_at_1000N": 698.5823472686125,
+   "peak_at": [
+    -190.75832678078868,
+    -7.4920758161411305,
+    0.04
+   ],
+   "equilibrium_ok": true,
+   "stabilizer_N": {
+    "FIX1": 0.01218943
+   },
+   "spots": {
+    "hook_and_belly": {
+     "vm_MPa_at_1000N": 698.58,
+     "at": [
+      -190.758,
+      -7.492
+     ]
+    },
+    "arm_behind_belly": {
+     "vm_MPa_at_1000N": 122.36,
+     "at": [
+      -200.309,
+      -11.215
+     ]
+    },
+    "neck_2p94": {
+     "vm_MPa_at_1000N": 103.47,
+     "at": [
+      -200.84,
+      -3.08
+     ]
+    },
+    "pivot_bore": {
+     "vm_MPa_at_1000N": 47.08,
+     "at": [
+      -214.515,
+      5.4
+     ]
+    },
+    "global": {
+     "vm_MPa_at_1000N": 698.58,
+     "at": [
+      -190.758,
+      -7.492
+     ]
+    }
+   }
+  }
+ }
+}

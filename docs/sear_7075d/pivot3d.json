@@ -33,6 +33,15 @@
     ],
     "p1_MPa": 291.3
    },
+   "S12_boss_interior": {
+    "vm_MPa": 515.8,
+    "at_B": [
+     -194.124,
+     5.142,
+     8.856
+    ],
+    "p1_MPa": 285.5
+   },
    "S12_centre_interior": {
     "vm_MPa": 43.2,
     "at_B": [
@@ -144,6 +153,15 @@
      9.013
     ],
     "p1_MPa": 259.3
+   },
+   "S12_boss_interior": {
+    "vm_MPa": 583.4,
+    "at_B": [
+     -194.047,
+     5.05,
+     9.016
+    ],
+    "p1_MPa": 171.6
    },
    "S12_centre_interior": null,
    "ring_vm_max_by_y": {
@@ -448,6 +466,128 @@
    },
    "warnings": [
     "peak_in blind spot on body 0: unmasked interior peak 602.1 MPa at (-199.15, 3.50, 10.39) mm (dist clamp 3.12 mm, contact 2.30 mm) EXCEEDS peak_in 350.6 MPa \u2014 check peak_in selector bounds"
+   ],
+   "cpress_max_cheek_p_MPa": 0.0,
+   "cpress_max_centre_MPa": 0.0,
+   "cpress_max_cheek_m_MPa": null
+  },
+  "todayboss_half_h240_p120_y55": {
+   "key": "2a07ceb715c63708",
+   "n_nodes": 63877,
+   "S12_cheek_interior": {
+    "vm_MPa": 395.8,
+    "at_B": [
+     -194.074,
+     5.05,
+     8.955
+    ],
+    "p1_MPa": 271.3
+   },
+   "S12_cheek_interior_0p4": {
+    "vm_MPa": 379.1,
+    "at_B": [
+     -194.051,
+     4.849,
+     9.006
+    ],
+    "p1_MPa": 267.3
+   },
+   "S12_boss_interior": {
+    "vm_MPa": 412.1,
+    "at_B": [
+     -194.038,
+     5.188,
+     9.038
+    ],
+    "p1_MPa": 280.5
+   },
+   "S12_centre_interior": {
+    "vm_MPa": 41.9,
+    "at_B": [
+     -195.551,
+     3.295,
+     8.095
+    ],
+    "p1_MPa": 20.5
+   },
+   "ring_vm_max_by_y": {
+    "3.0": 37.4,
+    "3.1": 39.6,
+    "3.2": 41.9,
+    "3.3": 46.9,
+    "3.4": 52.6,
+    "3.5": 336.9,
+    "3.6": 332.7,
+    "3.7": 333.3,
+    "3.8": 333.0,
+    "3.9": 340.2,
+    "4.0": 344.0,
+    "4.1": 345.7,
+    "4.2": 353.2,
+    "4.3": 356.3,
+    "4.4": 360.6,
+    "4.5": 364.7,
+    "4.6": 369.9,
+    "4.7": 375.8,
+    "4.8": 382.4,
+    "4.9": 390.3,
+    "5.0": 401.1,
+    "5.1": 412.1,
+    "5.2": 433.3,
+    "5.3": 493.4
+   },
+   "bore_cheek_face_edges": {
+    "vm_MPa": 493.4,
+    "at_B": [
+     -194.045,
+     5.4,
+     9.022
+    ],
+    "p1_MPa": 273.4
+   },
+   "bore_centre_face_edges": {
+    "vm_MPa": 52.6,
+    "at_B": [
+     -195.433,
+     3.5,
+     8.09
+    ],
+    "p1_MPa": 21.0
+   },
+   "sear_max": {
+    "vm_MPa": 529.1,
+    "at_B": [
+     -199.473,
+     3.505,
+     11.811
+    ],
+    "p1_MPa": 266.9
+   },
+   "pin_max_mid": {
+    "vm_MPa": 231.4,
+    "at_B": [
+     -194.476,
+     4.997,
+     8.84
+    ],
+    "p1_MPa": 88.7
+   },
+   "pin_defl_mid_minus_sup_um": [
+    -2.03,
+    -0.07,
+    2.92
+   ],
+   "reaction_audit": {
+    "applied_mag_N": 637.032759838607,
+    "total_reaction_mag_N": 633.1109476661495,
+    "equilibrium_ok": true,
+    "equilibrium_error_pct": 0.9071691647302332
+   },
+   "stabilizers_N": {
+    "FIX2": 5.06
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 529.1 MPa at (-199.47, 3.50, 11.81) mm (dist clamp 3.75 mm, contact 3.11 mm) EXCEEDS peak_in 349.6 MPa \u2014 check peak_in selector bounds"
    ],
    "cpress_max_cheek_p_MPa": 0.0,
    "cpress_max_centre_MPa": 0.0,

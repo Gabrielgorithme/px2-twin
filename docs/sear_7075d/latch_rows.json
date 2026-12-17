@@ -1,0 +1,203 @@
+{
+ "_labels": "simulated (latch twin of SEAR-BUSH, 7075 compliance d2_7075); Wide = TRIG-CHK1 Wide bands, D12 = SEAR-BUSH's basis; 12-draw samples, not bounds",
+ "groups": {
+  "l2cad_v-0.52_c2.8_s-14.0|rest-0.80|nom": {
+   "draws": 0,
+   "creep_max_deg": 3.411,
+   "creep_margin_deg": 0.589,
+   "floor_min_N": 17.1,
+   "floor_margin_N": 2.1,
+   "R3_range_mm": [
+    0.8917,
+    0.8933
+   ],
+   "R3_margin_mm": 0.0917,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-0.52_c2.8_s-14.0|rest-0.80|wide": {
+   "draws": 12,
+   "creep_max_deg": 3.973,
+   "creep_margin_deg": 0.027,
+   "floor_min_N": 14.89,
+   "floor_margin_N": -0.11,
+   "R3_range_mm": [
+    0.8252,
+    0.9328
+   ],
+   "R3_margin_mm": 0.0252,
+   "fails": [],
+   "passes": false
+  },
+  "l2cad_v-0.52_c2.8_s-14.0|rest-1.10|nom": {
+   "draws": 0,
+   "creep_max_deg": 3.711,
+   "creep_margin_deg": 0.289,
+   "floor_min_N": 18.94,
+   "floor_margin_N": 3.94,
+   "R3_range_mm": [
+    0.9348,
+    0.9365
+   ],
+   "R3_margin_mm": 0.0635,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-0.70_c3.81_s-20.5|rest-0.80|nom": {
+   "draws": 0,
+   "creep_max_deg": 3.086,
+   "creep_margin_deg": 0.914,
+   "floor_min_N": 16.09,
+   "floor_margin_N": 1.09,
+   "R3_range_mm": [
+    0.8497,
+    0.8514
+   ],
+   "R3_margin_mm": 0.0497,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-0.70_c3.81_s-20.5|rest-1.10|nom": {
+   "draws": 0,
+   "creep_max_deg": 3.386,
+   "creep_margin_deg": 0.614,
+   "floor_min_N": 17.99,
+   "floor_margin_N": 2.99,
+   "R3_range_mm": [
+    0.8994,
+    0.901
+   ],
+   "R3_margin_mm": 0.099,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-0.70_c3.81_s-20.5|rest-1.10|wide": {
+   "draws": 12,
+   "creep_max_deg": 3.886,
+   "creep_margin_deg": 0.114,
+   "floor_min_N": 15.63,
+   "floor_margin_N": 0.63,
+   "R3_range_mm": [
+    0.8328,
+    0.9373
+   ],
+   "R3_margin_mm": 0.0328,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-0.85_c4.65_s-25.8|rest-0.80|nom": {
+   "draws": 0,
+   "creep_max_deg": 2.783,
+   "creep_margin_deg": 1.217,
+   "floor_min_N": 15.46,
+   "floor_margin_N": 0.46,
+   "R3_range_mm": [
+    0.8162,
+    0.8178
+   ],
+   "R3_margin_mm": 0.0162,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-0.85_c4.65_s-25.8|rest-1.10|nom": {
+   "draws": 0,
+   "creep_max_deg": 3.083,
+   "creep_margin_deg": 0.917,
+   "floor_min_N": 17.18,
+   "floor_margin_N": 2.18,
+   "R3_range_mm": [
+    0.8657,
+    0.8673
+   ],
+   "R3_margin_mm": 0.0657,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-1.00_c5.49_s-31.2|rest-0.80|nom": {
+   "draws": 0,
+   "creep_max_deg": 2.544,
+   "creep_margin_deg": 1.456,
+   "floor_min_N": 14.69,
+   "floor_margin_N": -0.31,
+   "R3_range_mm": [
+    0.784,
+    0.7856
+   ],
+   "R3_margin_mm": -0.016,
+   "fails": [
+    "R3"
+   ],
+   "passes": false
+  },
+  "l2cad_v-1.00_c5.49_s-31.2|rest-1.10|nom": {
+   "draws": 0,
+   "creep_max_deg": 2.844,
+   "creep_margin_deg": 1.156,
+   "floor_min_N": 16.77,
+   "floor_margin_N": 1.77,
+   "R3_range_mm": [
+    0.8333,
+    0.8349
+   ],
+   "R3_margin_mm": 0.0333,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-1.00_c5.49_s-31.2|rest-1.40|nom": {
+   "draws": 0,
+   "creep_max_deg": 3.144,
+   "creep_margin_deg": 0.856,
+   "floor_min_N": 18.89,
+   "floor_margin_N": 3.89,
+   "R3_range_mm": [
+    0.883,
+    0.8846
+   ],
+   "R3_margin_mm": 0.083,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-1.00_c5.49_s-31.2|rest-1.40|wide": {
+   "draws": 12,
+   "creep_max_deg": 3.637,
+   "creep_margin_deg": 0.363,
+   "floor_min_N": 16.29,
+   "floor_margin_N": 1.29,
+   "R3_range_mm": [
+    0.8163,
+    0.9327
+   ],
+   "R3_margin_mm": 0.0163,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-1.00_c5.49_s-31.2|rest-1.55|nom": {
+   "draws": 0,
+   "creep_max_deg": 3.293,
+   "creep_margin_deg": 0.707,
+   "floor_min_N": 19.96,
+   "floor_margin_N": 4.96,
+   "R3_range_mm": [
+    0.9079,
+    0.9095
+   ],
+   "R3_margin_mm": 0.0905,
+   "fails": [],
+   "passes": true
+  },
+  "l2cad_v-1.00_c5.49_s-31.2|rest-1.55|wide": {
+   "draws": 12,
+   "creep_max_deg": 3.788,
+   "creep_margin_deg": 0.212,
+   "floor_min_N": 17.36,
+   "floor_margin_N": 2.36,
+   "R3_range_mm": [
+    0.841,
+    0.9379
+   ],
+   "R3_margin_mm": 0.041,
+   "fails": [],
+   "passes": true
+  }
+ }
+}

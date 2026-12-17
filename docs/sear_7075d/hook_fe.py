@@ -135,7 +135,7 @@ def main():
     ck = json.loads(CKPT.read_text()) if CKPT.exists() else {}
     out = {"_labels": __doc__.split("Labels:")[1].strip(), "F_cases_N": F_CASES, "psi_deg": PSI, "runs": {}}
     for pos in PSI:
-        for h in (0.15, 0.075):
+        for h in ((0.14,) if "--coarse" in sys.argv else (0.15, 0.075)):
             c = case(pos, h)
             if c["name"] in ck:
                 out["runs"][c["name"]] = ck[c["name"]]
@@ -152,6 +152,9 @@ def main():
             print(c["name"], json.dumps(res["spots"]), flush=True)
             del r
             gc.collect()
+    if "--coarse" in sys.argv:
+        (HERE / "hook_fe_coarse.json").write_text(json.dumps(out, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
+        return
     rows = {}
     hb = int(round(10 * json.loads((HERE / "hook.json").read_text())["h_backing_mm"]))
     for pos in PSI:
