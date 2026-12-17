@@ -123,6 +123,7 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
   thanks to an extension is added to `run2_state\load_sensitive.jsonl` (`first: "timeout"`, `extended_s`, `rc`); its
   verdict is its own. Tests' own waits, `merge_quick_budget_s` and the slow lists are untouched. Sessions keep their
   own `task_ceiling_s` / `stall_s`. Selftests T80 to T83.
+- **Leftover processes are killed after a clean exit too (12-17, T92; was known gap 2).** While a process the run starts (sessions, test runs, pre-warms: `run_proc`) is running, the run notes its descendants by parent links, as `taskkill /T` finds them (0.5 s and 3 s after the start, then every 15 s; psutil). When it ends, normally or not, what is still alive of that tree (a process seen in it, same pid and start time, or a child of the root or of one of those, alive or exited, never a reused pid) is killed, each process alone after checking its pid and start time (`taskkill /T` took 37 s a call on the busy PC), and logged `... killed what was left of its tree: msedge.exe 1234, ...`. Only that tree: nothing outside it, and never SolidWorks (`SLDWORKS.exe`) or anything below it. Limit: a process started through a parent that lived less than about half a second and was never seen is not found (a Windows job object was tried: the venv's `python.exe` launcher takes its children out of it). Needs psutil (the px2-twin venv has it); without it nothing changes. Timeouts and stops still kill the tree with `taskkill /T /F` first, as before.
 - **FE studies in `data/fe_fields/manifest.d/<TASK>.json`** so parallel FE tasks never edit one manifest
   (`tools.fe.manifest_entries`; a part and load case registered twice is refused).
 
@@ -170,8 +171,7 @@ T01 merge · T02 rejected work never reaches `main` · T03 a task starts from it
 ## Remaining known gaps
 
 1. **No real `claude` or SolidWorks MCP session has run under v2 yet:** Step 2 of `..\RUN2_SETUP_BRIEF.md` (the 2-task rehearsal + read-only SolidWorks MCP ping) tests live `claude.exe` and SolidWorks MCP before starting the full run.
-2. **A session that ends normally but leaves a detached grandchild behind:** `taskkill /T /F` runs on timeout/stop, not after a clean exit.
-3. **Twin's validation registry (`data/validation.json`)** is not updated automatically at merge; run `python -m px2_twin.core.validation record` afterwards (all `ops/audits/<ID>.<n>.md` files are committed cleanly).
-4. **Push failure is only logged:** work stays safe locally until the next successful push.
-5. **Two strict acceptance checks in `QUEUE.json`** (`TRIG-CHK1` R8 trigger pull `15–30 N` vs `36–39 N` pre-check; `TRIG-22` new iglidur cushion / `1.43 mm` wall) are intentionally kept strict per Gabriel and will park for his sign-off when reached.
-6. **Independence of audits** is bounded (same model family, same repo); independent checks are the pytest suite, hand estimates, and physical measurements.
+2. **Twin's validation registry (`data/validation.json`)** is not updated automatically at merge; run `python -m px2_twin.core.validation record` afterwards (all `ops/audits/<ID>.<n>.md` files are committed cleanly).
+3. **Push failure is only logged:** work stays safe locally until the next successful push.
+4. **Two strict acceptance checks in `QUEUE.json`** (`TRIG-CHK1` R8 trigger pull `15–30 N` vs `36–39 N` pre-check; `TRIG-22` new iglidur cushion / `1.43 mm` wall) are intentionally kept strict per Gabriel and will park for his sign-off when reached.
+5. **Independence of audits** is bounded (same model family, same repo); independent checks are the pytest suite, hand estimates, and physical measurements.

@@ -2313,6 +2313,35 @@ def T91_cad_lock_files_skip_archive_folders():
     assert locks == ["Assemblies/~$A.SLDASM", "Parts/x_archive/~$D.SLDPRT"], locks
 
 
+@test
+def T92_a_process_left_behind_by_a_clean_exit_is_killed_only_in_its_own_tree():
+    outsider = subprocess.Popen([PY, "-c", "import time; time.sleep(600)"])      # not in any tree of the run
+    try:
+        c = Ctx("t92", [task("A", tests="")], {"A.builder": [dict(W("a.txt"), spawn_child=600, sleep=4)]})
+        rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+        assert c.st() == {"A": "done"}, (c.st(), out[-900:])
+        left = [int(x) for x in open(c.pids).read().split()]
+        assert left and not any(alive(x) for x in left), ("the builder's child outlived its clean exit", left)
+        assert "killed what was left of its tree: python" in out.lower(), out[-1500:]
+        # a grandchild whose parent died before the root exited is found through the parent seen while it ran
+        r2, d = fast_unit("t92u")
+        pidf = os.path.join(d, "grandchild.pid")
+        child = ("import os, subprocess, sys, time\np = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(300)'])\n"
+                 "open(sys.argv[1] + '.tmp', 'w').write(str(p.pid))\nos.replace(sys.argv[1] + '.tmp', sys.argv[1])\ntime.sleep(3)\n")
+        root = (f"import os, subprocess, sys, time\nsubprocess.Popen([sys.executable, '-c', {child!r}, sys.argv[1]])\n"
+                "end = time.time() + 120\nwhile not os.path.exists(sys.argv[1]) and time.time() < end:\n    time.sleep(0.2)\n"
+                "time.sleep(6)\n")
+        import contextlib, io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc2, _, _, flag = r2.run_proc([PY, "-c", root, pidf], d, 200)
+        g = int(open(pidf).read())
+        assert flag == "ok" and rc2 == 0 and not alive(g), (flag, rc2, alive(g), buf.getvalue())
+        assert alive(outsider.pid), "a process outside the trees was killed"
+    finally:
+        outsider.kill()
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []

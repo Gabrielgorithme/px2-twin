@@ -317,6 +317,94 @@ def kill_tree(p: subprocess.Popen) -> None:
         pass
 
 
+SWEEP_SPARE = ("sldworks.exe", "sldworks_fs.exe", "swshellfilelauncher.exe")   # SolidWorks outlives any session
+
+
+def tree_seen(pid: int, seen: dict[int, float]) -> None:
+    """Add the live descendants of `pid` to `seen` ({pid: creation time}), found by parent links like
+    `taskkill /T` (psutil; nothing when it is missing). run_proc calls it while the tree runs (0.5 s and 3 s after
+    the start, then every 15 s: one snapshot costs up to 2 s of CPU on a busy PC), so what is left once the root has
+    exited can still be found through a parent that has exited (README gap 2, 12-17). The venv's python.exe is a
+    launcher whose child, the real interpreter, lives as long as it: any snapshot sees that child."""
+    try:
+        import psutil
+        kids = psutil.Process(pid).children(recursive=True)
+    except Exception:
+        return
+    for ch in kids:
+        try:
+            seen.setdefault(ch.pid, ch.create_time())
+        except Exception:
+            pass
+
+
+def sweep_leftovers(root: int, root_t: float, seen: dict[int, float]) -> list[str]:
+    """After the root of a tree has exited: kill what is left of its tree, as `taskkill /PID <x> /T /F` would have
+    found it with the root alive. A leftover is a live process seen in the tree while it ran (same pid and creation
+    time), or a live process whose parent is the root or one of them (dead or alive, never a reused pid: a child is
+    never older than its parent). SolidWorks (SWEEP_SPARE) is
+    never killed, nor anything below it. Returns "name pid" of each process killed."""
+    try:
+        import psutil
+        # one snapshot of parent links (what children() uses); per-process calls only for this tree's candidates:
+        # process_iter with create_time and name took 45 s to minutes on this PC (12-17)
+        pmap = psutil._ppid_map() if hasattr(psutil, "_ppid_map") else {q.pid: q.ppid() for q in psutil.process_iter()}
+    except Exception:
+        return []
+    cts: dict[int, float] = {}
+
+    def ct(pid: int) -> float:
+        if pid not in cts:
+            try:
+                cts[pid] = psutil.Process(pid).create_time()
+            except Exception:
+                cts[pid] = 0.0
+        return cts[pid]
+
+    def name(pid: int) -> str:
+        try:
+            return psutil.Process(pid).name().lower()
+        except Exception:
+            return ""
+    known = {**seen, root: root_t} if root_t else dict(seen)
+    same = lambda pid: pid in pmap and abs(ct(pid) - known[pid]) < 0.5
+    tree = {k for k in known if k != root and same(k)}       # still running, and the very process seen
+    born = {**known}
+    grew = True
+    while grew:
+        grew = False
+        for pid, ppid in pmap.items():
+            if pid in tree or pid == root or ppid not in born:
+                continue
+            if ppid in pmap and ppid not in tree and not same(ppid):
+                continue        # the parent's pid is now another process: not ours
+            if ct(pid) and ct(pid) + 0.5 >= born[ppid]:
+                tree.add(pid)
+                born[pid] = ct(pid)
+                grew = True
+    names = {pid: name(pid) for pid in tree}
+    below = {pid for pid in tree if names[pid] in SWEEP_SPARE}
+    grew = True
+    while grew:
+        grew = False
+        for pid in tree - below:
+            if pmap.get(pid) in below:
+                below.add(pid)
+                grew = True
+    killed = []
+    # each process alone, by pid and start time (psutil: TerminateProcess / SIGKILL): `taskkill /T` took 37 s a call
+    # on the busy PC (12-17), and SolidWorks below a leftover must not be reached
+    for pid in sorted(tree - below, key=lambda k: born.get(k, 0.0)):
+        try:
+            pr = psutil.Process(pid)
+            if abs(pr.create_time() - ct(pid)) < 0.5:
+                pr.kill()
+                killed.append(f"{names[pid] or '?'} {pid}")
+        except Exception:       # gone already
+            pass
+    return killed
+
+
 def tree_cpu(pid: int) -> dict[int, float] | None:
     """CPU seconds (user + system) of process `pid` and of each of its descendants, by pid (a venv python.exe and
     headless browsers are children of the test process). psutil when the run's Python has it (the px2-twin venv
@@ -395,6 +483,13 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
     with tempfile.TemporaryFile() as fo, tempfile.TemporaryFile() as fe:
         p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=fo, stderr=fe, env=env, **kw)
         t0, flag, last, checked = time.time(), "ok", time.time(), 0.0
+        seen: dict[int, float] = {}     # the tree's processes while it runs: what is left at the end is killed
+        snap_at = t0 + 0.5
+        try:
+            import psutil
+            root_t = psutil.Process(p.pid).create_time()
+        except Exception:
+            root_t = 0.0
         check_every = min(60.0, max(stall_s / 4, 1.0)) if stall_s else 0.0
         limit, cap, watch, note = timeout_s, timeout_s * (extend["factor"] if extend else 1.0), None, ""
         spared = False      # the tree outlived its limit because it was watched or extended
@@ -437,9 +532,12 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
 
         while True:
             try:
-                p.wait(timeout=2)
+                p.wait(timeout=max(min(2.0, snap_at - time.time()), 0.05))
                 break
             except subprocess.TimeoutExpired:
+                if time.time() >= snap_at:
+                    tree_seen(p.pid, seen)
+                    snap_at = time.time() + (2.5 if time.time() - t0 < 3 else 15.0)
                 now = time.time()
                 if stall_s and progress and now - checked >= check_every:
                     checked = now
@@ -457,6 +555,13 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
                     continue
                 kill_tree(p)
                 break
+        try:
+            left = sweep_leftovers(p.pid, root_t, seen)
+        except Exception:      # best effort: never fails a run
+            left = []
+        if left:
+            say(f"{os.path.basename(str(cmd[0]))} in {os.path.basename(os.path.normpath(cwd))} ended ({flag}); "
+                f"killed what was left of its tree: {', '.join(left[:8])}{' ...' if len(left) > 8 else ''}")
         fo.seek(0)
         fe.seek(0)
         out, err = fo.read().decode("utf-8", "replace"), fe.read().decode("utf-8", "replace")
