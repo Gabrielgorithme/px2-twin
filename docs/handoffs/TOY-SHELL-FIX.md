@@ -10,10 +10,37 @@
   caller of either hook exists outside the two files above: `git grep renderNow animFullUpdate`).
 - The 120 s Play wait in `test_toy_shell.py` is untouched.
 
+## Round 2 (12-17): the merge's red was the cold lever-pack bake, now warmed before the Play waits
+The orchestrator's targeted run after merging main failed all three Play waits (toy_shell 120 s, toy_perf and
+toy_lever READY 300 s), alone too. Cause, measured on the branch merged with main (`scratch/tsf/bake_time.py`):
+- Play (`toy/mode.js` enterPlay) fetches the cocking and lever packs. Cold, in a fresh cache folder:
+  build from its file 8.9 s, **cocking pack 21.6 s, lever pack 394.7 s** (measured). The lever packs found in the
+  worktrees' caches record `bake_s` 337 to 2419 s (measured, loaded PC). Any Play wait under that fails on a cold cache.
+- The merge suite gives every run an empty `PX2_TWIN_CACHE_DIR`. In the full suite
+  `sims/toy_dynamics/test_lever_model.py` bakes the lever pack into that folder before the web tests run; a targeted
+  run of the three toy browser files has nothing before it, so Play meets the bake. Not a code break of this task.
+- Profiled (cProfile, ~2x overhead, 708 s total): held_check 302 s, invariance 215 s, elastic_check 135 s, tables
+  120 s, hold_at 77 s, tstep_sweep 70 s; the hot spot is draw_force's `_tangent_from_point_cam` (1.23 M calls). No
+  single cheap fix: the time is TOY-LEVER-REF's audited analyses, spread over many independent sims.
+
+Fix (code and fixture, no test file edited, no wait changed):
+- `px2_twin/web/3d/conftest.py`: autouse fixture `_toy_packs_warm`, active only for `test_toy_*` tests that use
+  `twin_server`: once per session it asks the server for both packs (in parallel) before the first such test, as
+  `wait_build` already does for the builds and `warm_run` for a solve (TWIN-11 precedent). Prints `toy packs warm:`
+  with the seconds each took. Its 3600 s socket timeout is a warm-up limit, not a test budget.
+- `px2_twin/twin/toy_pack.py` `get_pack`: one bake per pack file at a time (per-path lock); a request during an
+  in-flight bake waits and reads the file instead of baking a second copy (checked: 4 concurrent requests, 1 bake).
+
 ## Decisions
 - Hooks assigned onto the `toy` object in `viewer.js` (where `drawNow`/`applyLive` are in scope), not added inside
   `toy/mode.js`: `mode.js` has no `drawNow`; passing it in would widen `enter()`'s argument list for a test-only hook.
   Alternative rejected: a separate `PX2V.toyPerf` key (would break the same contract).
+- Round 2: warm the toy packs in the browser fixture before the Play waits, rather than (a) raise the waits (Gabriel's
+  threshold, and the waits would then time a bake, not Play), (b) speed up the lever bake below ~60 s (rewrites
+  TOY-LEVER-REF's audited analyses; 395 s spread over six analyses), (c) bake packs in the server's background
+  warm-up only (a 1 to 2 min head start on a 395 s bake still misses the 120 s wait), or (d) make the build's warm
+  include the packs (all browser tests would wait for it, and build + lever cold overruns the 600 s warm limit). The
+  warm-up runs only for test_toy_* files, so other browser tests pay nothing.
 
 ## Test call-site diff (test_toy_perf.py)
 ```diff
