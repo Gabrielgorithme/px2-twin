@@ -185,7 +185,16 @@ Session 3 (12-16 19:49-21:07, auditor note: dry-fire figure's load basis; text o
 
 Session 4 (12-17, after `git merge main`; fix for the merge-train failure):
 - `px2_twin/web/3d/ws_v/a/test_ws_v_a.py px2_twin/web/3d/ws_v/b/test_ws_v_b.py -m "not slow"`: 6 passed
-- targeted list: see the result block of session 4
+- targeted list, one file at a time (PC at 100 % CPU throughout: another agent's suite and the coordinator):
+  `tests/test_line_endings.py` 4 passed; `tests/test_twin_consistency.py` 17 passed (builds re-warmed after the
+  merge); `tests/test_twin_ui.py` 5 passed; `px2_twin/web/3d/test_viewer3d.py` 14 passed + 1 fixture time-out
+  ("p2_sized did not warm") on `test_viewer_selftest_in_headless_browser`, **passed when rerun alone**;
+  `px2_twin/web/3d/test_perf.py` 4 passed, `test_perf_harness_desktop_and_phone` **failed** on
+  `ratio_fe_on_vs_off` 1.1604, then alone 1.152 and 1.1784 (limit 1.15, not changed), CPU at 100 % each time.
+  The same FE code passed this test in sessions 2 and 3 and in the merge-train shards (only `test_ws_v_a` failed
+  there). The ratio is FE-on vs FE-off step time; the FE-on side does per-vertex colour work on the CPU, so CPU
+  contention inflates it. Not a finding yet: the orchestrator reruns it on a quieter PC. If it fails there too,
+  the suspect is the edited cam's finer field mesh (fmesh files about 2.5x larger than the old cam's).
 
 ## Next steps
 None: the acceptance list is done and the targeted tests pass on the final code.
