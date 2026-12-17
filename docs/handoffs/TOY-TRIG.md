@@ -148,6 +148,26 @@ target about 2.0°, trigger at 1.79-1.99° (the finger then is the string's stat
 9. **The test page waits up to 600 s for Play** (TOY-LATCH's tests use 300 s). The first run timed out at 300 s with
    the PC at 97 % CPU; Play entered without error in a separate probe. This is a wait, not a check.
 
+## test_perf at merge (attempt 2, 12-17)
+
+The merge test failed on `test_perf_harness_desktop_and_phone`: desktop `ratio_fe_on_vs_off_max` 1.1937 > 1.15.
+This branch does not cause it. All values below were measured with SwiftShader on this PC.
+
+| Tree | b (FE off) median ms | c (FE on) median ms | ratio (gate 1.15) |
+|---|---|---|---|
+| main 8351da63 alone (detached checkout, 12-17 22:38) | 228.9 | 271.3 | **1.1852** (fails) |
+| this branch merged with main 0bb92366 (12-17 22:30) | 226.2 | 274.0 | 1.2113 (fails) |
+
+- The timed scenario runs the default view, and the code it runs is byte-identical to main's. The toy files load only
+  through `viewer.js`'s dynamic `import("./toy/mode.js")` when Play starts. The only other change outside `toy/` is one
+  import line inside the `toy_pack` endpoint.
+- The orchestrator logs show the same gate failing on 15 merge test runs since 06:41 on 12-17 (1.150 to 1.233), across
+  several tasks.
+- Nothing was changed for it. The gate and its threshold are left as they are (rule 6). The fix belongs to main.
+- A second problem appeared after the merge with main: build `p2_pick` takes 615 s to build cold with the PC busy. That
+  is over the 600 s `WARM_TIMEOUT_S` in `checks/headless_dump.py`, so the first two perf runs errored with "p2_pick did
+  not warm" until the cache held it.
+
 ## Not done here
 - The shot (TOY-SHOT): the string is not released.
 - The trigger held by the sear roller after a shot, and the safety (TOY-SAFE).
