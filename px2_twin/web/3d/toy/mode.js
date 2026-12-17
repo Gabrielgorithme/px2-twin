@@ -662,8 +662,16 @@ export async function enterPlay(api) {
     tloop.pending = null;
     fired = null;
     trigSynced = 0;
+    pending.delete("toy-chip-shot");
     $("toy-chip-shot").hidden = true;
+    $("toy-chip-shot").textContent = "break";
     $("toy-shot-mark").hidden = true;
+    $("toy-shot-mark").setAttribute("aria-expanded", "false");
+    if (note.dataset.what === "shot") {
+      note.hidden = true;
+      note.innerHTML = "";
+      note.dataset.what = "";
+    }
     lm().ev.length = 0; // the events shown are those since the reset
     core.happened.length = 0; // the latch's events too
     evSeen = 0;
