@@ -139,6 +139,8 @@ Round 2 (main merged in, 12-17/18, CPU 97-100 % from other sessions during most 
 - `tests/test_twin_api.py`: 17 passed. In the first run at 100 % CPU, `test_cache_memory_disk_and_timings` failed
   on its wall-clock guard (cached hit 2.3 s against 1 s); run alone: passed (0.251 s), then the whole file passed.
 - `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest` (FE self-check page, since `fe_stress.js` changed): passed.
+
 Round 1, all with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest`, one at a time, CPU 80-100 % from other agents:
 - `tests/test_twin_api.py`: 16 passed, 1 failed under load (`test_cache_memory_disk_and_timings`, cached hit 1.079 s
   vs 1.0 s); rerun alone: passed (0.868 s). This task does not change the timeline route (its kept gzip bytes pass
