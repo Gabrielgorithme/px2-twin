@@ -142,6 +142,42 @@
     0.729 % at E37 full draw instead of the rigid 0.749 % (STR-REPOSE, simulated). The rule and the limit are
     unchanged. The rigid number stays in DESIGN_LOCK's Tensioner line and STR-REPOSE as the conservative bound;
     flagged for the auditor, because it is 0.02 points less conservative.
+13. **The shot's moving bodies are placed in the limb frame draw_force solves (`limb_frame_cad`), not the snapshot's.**
+    - Found (session 3): on `crown_tpu` the family's free-length end is at s 212 (TipGrip), but shot_energy, bolt and
+      shot_dynamics measured the tip-rest CoM and the rigid limb tip from the snapshot's s 182 end (axle 40 mm). So
+      43.9 g of tip rest and the 27.5 g rigid tip sat 30 mm too far out, the bow's referred mass grew about 18 % (dry
+      fire 115.1 → 106.8 m/s while the stored energy rose 1.9 %), and that gave the −6.7 % bolt energy and +19 % loads.
+    - Fix: one function, `draw_force.sim.limb_frame_cad(design, cad)`, returns the snapshot with TipGrip's free
+      length 212 and axle (10, 7.76) when `root_model` is 'crown_tpu' (the snapshot otherwise, so every rigid build is
+      bit-identical). The mass model then gives tip-rest CoM (10.0, 2.58) from the s 212 end (same point relative to
+      the axle as before: (40.0, 2.58) − 30), rigid tip 20 mm / 11.0 g, free limb 212 mm / 116.5 g: total limb mass per
+      side unchanged at 127.5 g. Used by shot_energy, bolt, shot_dynamics (`solve_family`), the twin's past-brace tip
+      pose (`cycle_adapters`) and the part map's reference.
+    - Alternative: keep the snapshot's frame and only move `tip_rest_com_local` by an override. Rejected: the rigid
+      tip length and the free limb mass would stay wrong, and every caller would need the same override.
+14. **The CAD tip straight is found from 1.2 limb thicknesses, not 10 mm.** LIMB-PATH's limb is held straight over its
+    last 8.4 mm only (mid-height section of the 12-17 mesh; axle 10.0 mm past the straight's start, as TipGrip says).
+    The 10 mm floor skipped it and took the root's straight 240 mm away. 6 mm keeps the 5 mm end face out. There is no
+    split by the pin hole at mid-height: the hole is its own inner loop. Result: limb tips placed at 0.06 mm, animated.
+15. **Only p2_sized is drawn on the new mesh set px2_2026-12-17; p2_pick and p2_pick_strbal stay on px2_2026-12-14,
+    and the FE fields follow p2_sized's set** (`tools/fe/twin.mesh_set_info`, `cad_sync.TWIN_BUILD`).
+    - A part map has one limb-tip frame. On the new CAD it is TipGrip's (axle 10 mm from the s 212 end), which is
+      p2_sized's limb model. p2_pick (rigid, axle 40 mm from s 182) drawn on it would carry the tip clamps and the axle
+      pin 30 mm away from its cam (`test_cycle_contract`'s rule: the tip pose origin is the sim's limb end). On 12-14
+      its own limb and tip frame match, as before.
+    - Cost: the FE fields are mapped on one mesh, now 12-17, so p2_pick's view shows them as stale. Alternative: put
+      every build on 12-17 (TWIN-MESH's way) and redefine the tip pose for the rigid builds; rejected, it breaks the
+      contract rule above for the comparison builds.
+16. **Root table stored on disk** (`data/twin/root_table/<key>.json`, `root_table.store`): the grid points a p2_sized
+    build solves, read when the table is first made in a process. The stored values are the exact solves (JSON floats
+    round-trip), so a build gives the same numbers with or without the file. Session 2's "3 680 of 7 963 lookups fall
+    back to the exact root" was the grid before it ran past zero: today 0 of 7 428 fall back (one draw_force solve, 113 s
+    on a busy PC: 1 381 grid fills + 565 diagnostic solves).
+17. **The six FE studies the 12-17 CAD moved off their parts are not relabelled and their tests are not touched** (card
+    `docs/cards/LIMB-TWIN_fields.png`). `allow_cad_mismatch` would show them with a note, but
+    `tests/test_fe_export.py` pins that the LimbClamp field sits on the final CAD and that the midplate field has its
+    display mesh; relaxing those is not in this task's acceptance. The flags are kept ready as
+    `scratch/limb_twin/mismatch_flags_option.diff` (not committed). Coordinator's choice: card below.
 
 ## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
 
