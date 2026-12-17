@@ -157,6 +157,24 @@
    ]
   },
   {
+   "id": "LIMB-TWIN",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "LIMB-PATH"
+   ],
+   "tests": "tests/test_fe_limb.py tests/test_cad_sync.py",
+   "title": "Twin limbs follow LIMB-PATH's shape: register the other tasks' CAD parts, refresh the limb mesh, re-solve FE-LIMB on the crown + TPU root, remove the temporary limb check (bound stays 3.5 mm)",
+   "spec": "run2/specs/LIMB-TWIN.md; docs/handoffs/LIMB-PATH.md; docs/handoffs/STR-REPOSE.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Limb position check back to its pre-TWIN-MESH form, passing at 3.5 mm on the new fields; no TEMPORARY limb exemption left.",
+    "FE-LIMB re-solved (converged) on the crown + TPU root at STR-REPOSE's poses, E37; twin strain shown and every affected row listed old to new.",
+    "cad_sync reference holds every part of the newest read, each accepted part citing its task's handoff; NutV2 geometry confirmed unchanged or parked.",
+    "No CAD edit, no limit or bound changed; handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "SEAR-7075C",
    "tier": 1,
    "mode": "auto",
@@ -3727,7 +3745,8 @@
     "HW-LIST4",
     "E37-SWITCH",
     "SEAR-CHK",
-    "LIMB-PATH"
+    "LIMB-PATH",
+    "LIMB-TWIN"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
