@@ -26,6 +26,10 @@ bush) lets an all-7075 sear pass, on paper. Open:
 - docs/sear_ideas/GEMINI_CARBON_IDEAS_2026-12-16.md (first pass), SEAR-7075, SEAR-7075B, SEAR-CHK, SEAR-BUSH, TRIG-HOLD,
   TRIG-CHK1, TRIG-STOPS2 handoffs; run2/DESIGN_LOCK.md (nut frozen, hobby hardware, Gabriel's shop and machining rules,
   the 12-17 all-7075 sear bullet).
+- docs/handoffs/TRIG-STOCK.md (12-16, kept by Gabriel 12-17 "Yes, keep B"): what the trigger hook must now package
+  around. The stop bolt is a stock Ø4 × 24 dowel (or cut Ø4 drill shank) held by Loctite 641, TriggerRight has the same
+  4.4 slot as TriggerLeft, the spring channel is 4.3 wide, and the eccentric bushes are Ø6.0 (was 6.5, 45° cap removed),
+  locked with thin CA. Any idea that cites the old Ø6.5 bush or its 45° notch is out of date.
 
 ## Goal
 Find and prove the best design of an all-7075-T6 sear machined by Gabriel (multi-setup 3D parts are acceptable: say
@@ -50,6 +54,8 @@ hardened parts get garage work only), that passes **every row with real margin**
 Study only: no CAD edit, no SolidWorks. Nut untouched (it enters only through its fixed loads and its stop). No limit
 lowered, no check redefined (allowables, Kt and fretting rule, TPU limits, creep window, pull floor and cap, 0.2 mm
 clearance, the accepted reel band as SEAR-7075C used them). Label simulated / hand / estimate / assumed.
+No steel sear fallback (Gabriel 12-17, DESIGN_LOCK): do not propose or prepare a steel sear. Keep working the 7075 route
+until it passes; if a row still fails, bring the options that would make it pass in 7075.
 
 ## Handoff
 docs/handoffs/SEAR-7075D.md, files under docs/sear_7075d/. Plain yes/no first ("the all-7075 sear passes with design X,

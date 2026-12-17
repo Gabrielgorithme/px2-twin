@@ -202,7 +202,7 @@
    ],
    "tests": "tests/test_line_endings.py",
    "title": "Make the all-7075-T6 home-machined sear pass 100 % (Gabriel 12-17 priority): R3 + Gemini Carbon's second-pass ideas, 3D pivot-bore FE, trigger hook designed + FE'd, finger drag pulse, tolerance stack; study, no CAD",
-   "spec": "run2/specs/SEAR-7075D.md; docs/handoffs/SEAR-7075C.md; docs/sear_ideas/GEMINI_CARBON_IDEAS_2026-12-17.md; run2/DESIGN_LOCK.md; docs/handoffs/SEAR-BUSH.md; docs/handoffs/TRIG-CHK1.md",
+   "spec": "run2/specs/SEAR-7075D.md; docs/handoffs/SEAR-7075C.md; docs/sear_ideas/GEMINI_CARBON_IDEAS_2026-12-17.md; run2/DESIGN_LOCK.md; docs/handoffs/SEAR-BUSH.md; docs/handoffs/TRIG-CHK1.md; docs/handoffs/TRIG-STOCK.md",
    "acceptance": [
     "Plain yes/no: does an all-7075-T6 sear (Gabriel-machined, multi-setup allowed, stock steel pins/dowels/needles/bush/axle) pass every row with margin; the converged design named; if not, the closest and exactly which row and why.",
     "Every SEAR-7075C row re-run on the design, plus a converged 3D CalculiX FE of the pivot bore (S12) on today's sear and on the design, the trigger hook drawn (frame B outline, setups), packaged (0.2 mm against trigger, plates, sweeps) and FE'd, and the finger drag pulse simulated and compared with the trigger feel numbers.",
