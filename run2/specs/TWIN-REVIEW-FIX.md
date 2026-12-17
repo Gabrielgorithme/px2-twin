@@ -67,4 +67,4 @@ swapping in FE-1212's stress solved on the edited cam:
 2. The 'approximate' tags on FE-CAM latched_E35_p2_sized and shot_154gr_E35_p2_sized removed, and their caveat marker.
 3. The one line in tools/fe/test_fe.py (~205) that reads the 'approximate' mark on mirrored copies removed.
 All three checks must then pass unchanged (minimum 20 matching nodes, p50 0.01 mm). Old vs new in the handoff. The limb
-exemption is LIMB-PATH's to remove (it replaced LIMB-RESHAPE-CHK, 12-16).
+exemption is LIMB-TWIN's to remove (coordinator 12-17; LIMB-PATH replaced LIMB-RESHAPE-CHK 12-16).
