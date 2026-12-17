@@ -1,0 +1,93 @@
+{
+ "task": "BOLT-190",
+ "provenance": "simulated (twin shot_dynamics, p2_sized, E 37 GPa, tip_assembly_total 73.08 g, EA 222.5 kN)",
+ "script": "docs/bolt/bolt_190/twin_runs.py",
+ "E_GPa": 37.0,
+ "tip_assembly_total_g": 73.08,
+ "ea_kN": 222.5,
+ "E_shot_J": 16.020449396785875,
+ "shots": {
+  "154": {
+   "v_bolt_mps": 49.54941571732968,
+   "KE_bolt_J": 12.249983425539225,
+   "efficiency": 0.7646466788876032,
+   "Ts_peak_N": 1590.7853872938763,
+   "Tp_peak_N": 724.035621407682,
+   "axle_peak_N": 2038.7451600785307,
+   "clamp_peak_N": 1721.82438469828
+  },
+  "180": {
+   "v_bolt_mps": 46.871428429697026,
+   "KE_bolt_J": 12.812284924418732,
+   "efficiency": 0.7997456630017642,
+   "Ts_peak_N": 1453.0633293596077,
+   "Tp_peak_N": 661.2825208323819,
+   "axle_peak_N": 1862.100440915331,
+   "clamp_peak_N": 1573.1572976515106
+  },
+  "185": {
+   "v_bolt_mps": 46.40302330680498,
+   "KE_bolt_J": 12.906306888158575,
+   "efficiency": 0.8056145348049925,
+   "Ts_peak_N": 1428.3822984599408,
+   "Tp_peak_N": 650.0259244393818,
+   "axle_peak_N": 1830.4442436022787,
+   "clamp_peak_N": 1546.5202941436626
+  },
+  "190": {
+   "v_bolt_mps": 45.94777912572588,
+   "KE_bolt_J": 12.996318776351437,
+   "efficiency": 0.8112330968043158,
+   "Ts_peak_N": 1404.3104451057413,
+   "Tp_peak_N": 639.0438077732667,
+   "axle_peak_N": 1799.5695372713867,
+   "clamp_peak_N": 1520.5425650736076
+  },
+  "200": {
+   "v_bolt_mps": 45.07414720669092,
+   "KE_bolt_J": 13.16505682375631,
+   "efficiency": 0.8217657631001017,
+   "Ts_peak_N": 1357.840637324791,
+   "Tp_peak_N": 617.8343844740748,
+   "axle_peak_N": 1739.967499755944,
+   "clamp_peak_N": 1470.3990400668492
+  },
+  "250": {
+   "v_bolt_mps": 41.319600016274244,
+   "KE_bolt_J": 13.828973077691288,
+   "efficiency": 0.8632075627332741,
+   "Ts_peak_N": 1155.3406218485104,
+   "Tp_peak_N": 525.2840555516506,
+   "axle_peak_N": 1480.255003677649,
+   "clamp_peak_N": 1251.9585704543545
+  },
+  "400": {
+   "v_bolt_mps": 33.84165013541024,
+   "KE_bolt_J": 14.842284733094269,
+   "efficiency": 0.9264587007198452,
+   "Ts_peak_N": 752.839247941043,
+   "Tp_peak_N": 340.7528290067909,
+   "axle_peak_N": 964.1362654505815,
+   "clamp_peak_N": 818.1596530280999
+  }
+ },
+ "dry_fire": {
+  "v_bolt_mps": 117.2920796259103,
+  "KE_bolt_J": 0.0,
+  "efficiency": 0.0,
+  "Ts_peak_N": 1488.71761223292,
+  "Tp_peak_N": 678.027693594604,
+  "axle_peak_N": 1891.938745053516,
+  "clamp_peak_N": 1600.4805414345553
+ },
+ "checks": [
+  {
+   "name": "Energy conserved over every shot (kinetic + potential + losses against the start)",
+   "status": "PASS"
+  },
+  {
+   "name": "Bolt speed against BAL-02 (shot_energy) at the same bolt",
+   "status": "PASS"
+  }
+ ]
+}
