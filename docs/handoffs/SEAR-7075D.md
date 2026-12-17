@@ -14,13 +14,13 @@ the close stop; both now pass:
 1. **Pivot bore (S12): a Ø6.0 × 0.15 mm boss on the outer face of each cheek, round the pivot bore.** Converged 3D
    CalculiX: today's sear **471 MPa** (fails, u 1.02), with the bosses **396 MPa** (u 0.86); boss at its lower limit
    0.12 mm: **407 MPa** (u 0.88); frame-plate hold starting 0.5 mm further out (chamfered or crushed plate-hole edge):
-   **Y60_VAL**.
+   **405 MPa** (u 0.88).
 2. **Latch at your tolerance (Wide bands): axle moved 1.00 mm along the force line (v −1.00) and the trigger rest moved to
    −1.55°.** 12 full Wide draws in the latch twin: creep worst 3.79° (limit 4.0), pull floor worst 17.4 N (limit 15),
    R3 engagement 0.841-0.938 mm (0.8-1.0). Today's v −0.52 / rest −0.80 fails at Wide (floor 14.9 N).
 3. **Trigger hook: 9.0 mm backing, channel ends full-round (Ø4 end mill, R2.0) and the belly's bottom edge lowered
    2.0 mm at the hook's outer corner.** 2D CalculiX at 600 N (912 N stop, both contact positions, converged):
-   **HOOK_SUMMARY**. The full-round end alone took the deep case from 634 to 475 MPa (still u 1.03); the deeper belly
+   channel end **271 MPa at contact start, 335 MPa at the deepest contact** (u 0.73; 408 N reel 250 MPa, u 0.68 against 369.8 at 25k). The full-round end alone took the deep case from 634 to 475 MPa (still u 1.03); the deeper belly
    under the channel end does the rest. The hook's outer band (the lips and the backing in |y| 3.5..5.25) stops below
    z_B −0.3, so only the 7.0 mm centre band (between the frame's mid plates) reaches up there.
 4. **Close stop: the trigger.** No dowel near the lobe works: the spring leg bears exactly where a stop ear on the lobe
@@ -59,7 +59,7 @@ tolerance, ±0.1 mm on garage-cut hardened lengths and the printed liner; D12 = 
 | R3 engagement | 0.8-1.0 mm | 0.908 | **0.841-0.938** | 0.865-0.936 | pass, 0.041 mm | simulated |
 | S12 pivot bore, 600 N (with bosses) | 460 MPa | **396** (404 coarse) | ≈ 435 with hole/outline tolerance (+≈10 %, estimate) | ← | pass, u 0.86 (0.95 stacked) | simulated (CalculiX 3D, contact) |
 | S12 with the boss at its lower limit 0.12 | 460 MPa | **407** (refined) | — | — | pass, u 0.88 | simulated (CalculiX 3D) |
-| S12, bosses 0.15, frame hold 0.5 mm further out | 460 MPa | **Y60_VAL** | — | — | Y60_VERDICT | simulated (CalculiX 3D) |
+| S12, bosses 0.15, frame hold 0.5 mm further out | 460 MPa | **405.1** | — | — | pass, u 0.88 | simulated (CalculiX 3D) |
 | S12 today's sear (no boss) | 460 MPa | **471** (493 coarse) | — | — | fails, u 1.02 | simulated |
 | S9 upper cheek / F3 nose hole, 600 N | 460 / 369.8 (25k) | 374 / 313 (SEAR-7075C 2D) | +≈5 % (estimate) | ← | pass, u 0.81 / 0.85 | SEAR-7075C, carried |
 | TPU strain 408 N floor reel (stiff) | ≤ 0.40 | 0.339 (0.231) | 0.344 at t 3.9 | ← | pass, 14 % | simulated (time sim, Winkler law) |
@@ -72,7 +72,11 @@ tolerance, ±0.1 mm on garage-cut hardened lengths and the printed liner; D12 = 
 | Lock-pin hole edge, 25k | 369.8 MPa | 63 | ← | ← | pass, u 0.17 | hand |
 | Trigger pivot pin bending, 600 stiff | 1300 MPa | 551 | ← | ← | pass, u 0.42 | hand |
 | Trigger pivot plate hole bearing (t 2.0 assumed) | — | 76 MPa | ← | ← | pass | hand, assumed plate t |
-HOOK_ROWS
+| Hook channel end, 600 N, start / deep (9.0 mm backing, full-round ends, belly −2.0) | 460 MPa | **271 / 335** | — | — | pass, u 0.73 | simulated (CalculiX 2D, converged +2.1/+2.5 %) |
+| Hook channel end, 408 N stiff reel, 25k | 369.8 MPa | 202 / 250 | — | — | pass, u 0.68 | simulated |
+| Hook, same with the belly not lowered (full round only) | 460 MPa | 376 / 475 | — | — | fails deep, u 1.03 | simulated (superseded) |
+| Hook above the cheek-band cut (centre band only, 2D ×1.5) | 460 MPa | 20 / 21 | — | — | pass | simulated + hand factor |
+| Hook: trigger pivot bore, 2.94 neck (latch) | 460 | 42-43 / 100-114 | — | — | pass | simulated (2D) |
 | Hook clearances: sear plates S3, bush S2, open rest | ≥ 0.2 mm | 0.84 / 0.61 / 0.54 | 0.56 / 0.33 / 0.26 | ← | pass | simulated sweeps + linear stack 0.276 (hand) |
 | Hook clearances: nut sweep, coil, leg, tensioner, pin C | ≥ 0.2 | 2.38 / 16.0 / 10.5 / 17.8 / 23.7 | − 0.28 | ← | pass | simulated |
 | Hook cheek band vs frame mid plates (y 3.5..7.5, from z_B 0) | ≥ 0.2 | cheek band ends at z_B −0.3 (trigger at −1.55°, its highest) | — | — | pass by drawing rule; CAD check of the centre band | simulated (2D) |
@@ -177,7 +181,12 @@ mill cannot leave and a notch where the belly met the real arm edge; both are no
 FE, continuation 1 (`hook_fe.py --coarse`, tools/fe's adaptive refinement at the peak, two densities inside each solve,
 `hook_fe_c1.json`; per 1000 N reference → ×0.907 at 600 N):
 
-HOOK_FE_TABLE
+| Run (9.0 mm backing, full-round ends) | belly drop | contact | channel end /1000 N | at 600 N | 2.94 neck at 600 N | conv. |
+|---|---|---|---|---|---|---|
+| v4 d0 | 0 | start ψ −18.2 | 415.0 | 376 (u 0.82) | 108 | +2.7 % |
+| v4 d0 | 0 | deep ψ −13.5 | 523.3 | 475 (u 1.03) | 124 | +3.1 % |
+| **v4 d20** | **2.0 mm** | start | 298.3 | **271 (u 0.59)** | 100 | +2.1 % |
+| **v4 d20** | **2.0 mm** | deep | 369.7 | **335 (u 0.73)** | 114 | +2.5 % |
 
 The R1.0 channel end was the governing notch; a full round (Ø4) takes the deep case from 699 to 523 MPa per 1000 N
 (475 MPa at 600 N, still u 1.03). The rest is a section effect: the hook bends as a whole about the belly under the
@@ -283,20 +292,21 @@ Continuation 1 (`close_ear.py -1.00` → `close_ear.json`; v −1.00: latch 5.49
 
 ## Next steps
 
-1. Hook: 9 mm backing with full-round channel ends (Ø4 end mill, R2.0) in `hook.py`/`hook_fe.py` (two densities, both
-   contact positions; the coarse option is `--coarse`), or root the hook's upper end on the trigger too; then 3D.
-   Check the frame plates: the 11-30 trigger-zone envelope shows SliderBody_MidPlateV2 material at |y| 3.5..5.5 above
-   z 0 across the trigger box, and the hook's upper end reaches z +4.3..4.6: compare with today's frame CAD.
-2. Close stop: draw a radial ear on the lobe for a Ø3 dowel (§5), scan it with `close_stop.py` (for v −1.00 the
-   target is 7.39-8.09°, the latch 5.49°; opening clear to −44.3°).
-3. S12: a run with the boss at 0.12 mm (the lower limit if drawn 0.15 −0.03) and with the pin's frame-plate hold made
-   compliant (plate hole clearance), and a 3D run with the bore at its Wide limits instead of the +10 % estimate
-   (the boss face tolerance: 0.15 −0.03 leaves ≥ 0.02 mm to the frame plate at Wide faces).
-4. Then the full SEAR-7075C row table again on the final hook and close stop.
+The study is complete (continuation 1 closed the hook, the close stop and the S12 tolerance cases). For the CAD task
+that draws it (not this task's work):
+1. Draw the hook from §3 (`hook.json`, `python docs/sear_7075d/hook.py 4.0 9.0 2.0 2.0`) and check the frame mid plates
+   against the hook's centre band above z_B 0 in today's assembly (the 11-30 envelope cannot decide it).
+2. Draw the 0.30 mm close-stop pad on each trigger half (`close_ear.json` → `trigger_pad.pad_outline_trigger_rest_frame_B`,
+   face conforming to the cheek's edge at B(−205.10, 2.49)), the Ø6.0 × 0.15 (−0.03) pivot bosses, the axle at v −1.00
+   with the lobe trim c 5.49°, and the trigger rest at −1.55°; then re-run the latch twin on the CAD read-back.
+3. FE caches to reuse: hook v4 runs in `scratch/sear7075d_hookfe_ckpt.json` (keys `s7075d_hookfe4_hb90_e20_d0_*`,
+   `..._d20_*`), S12 runs in `scratch/sear7075d_pivot3d_ckpt.json` (tags `todayboss12_half_h240_p120_y55`,
+   `todayboss_half_h240_p120_y60`).
 
 ## Files
 
 `docs/sear_7075d/`: `pivot3d.py/.json` (3D S12), `latch_wide.py` (latch twin wrapper: Wide/D12 Monte Carlo; rows in
 `audit_out/sear_7075d/`), `stop_dyn.py/.json` (stop and drag time simulation), `hook.py/.json` (hook outline,
 packaging), `hook_fe.py` (hook FE; checkpoint in `scratch/`), `hand_rows.py/.json` (hand rows and the clearance stack),
-`close_stop.py/.json`, `outlines.py/.png`.
+`close_stop.py/.json`, `outlines.py/.png`; continuation 1: `close_ear.py/.json` (radial ear, collar trim, trigger
+pad), `hook_fe_c1.json` (v4 hook FE rows, `hook_fe.py summary`).
