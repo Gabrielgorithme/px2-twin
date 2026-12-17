@@ -88,7 +88,8 @@ if role == "builder":
         text = "working without closing block"
     else:
         blk = {"status": step.get("status", "ready"), "summary": "x", "reason": step.get("reason"), "decision_card": step.get("card"), "ideas": [],
-               "established": step.get("established", []), "superseded": step.get("superseded", []), "next": step.get("next")}
+               "established": step.get("established", []), "superseded": step.get("superseded", []), "next": step.get("next"),
+               "picture": step.get("picture")}
         text = "done\n```run2_result\n" + json.dumps(blk) + "\n```"
 else:
     v = step.get("verdict", "PASS")
@@ -2069,6 +2070,28 @@ def T83_without_the_setting_a_test_is_killed_at_the_deadline():
     assert "extended" not in log and "hung" not in log and "cap" not in log and not recs, (log, recs)
     r2, _ = fast_unit("t83b")
     assert r2.progress_watch(dict(r2.DEFAULTS), "x", "w1") is None, "off by default"
+
+
+@test
+def T84_a_question_to_gabriel_carries_its_picture_kept_outside_the_worktree():
+    pic = lambda t: f"docs/cards/{t}_spot.png"
+    c = Ctx("t84", [task("P"), task("N"), task("M"), task("X")],
+            {"P.builder": [dict(W(pic("P")), status="needs_human", card={"plain": "p", "question": "q", "picture": pic("P")})],
+             "N.builder": [dict(W("docs/cards/spot.png"), status="not_needed", reason="done on main", picture="docs/cards/spot.png")],
+             "M.builder": [{"status": "needs_human", "card": {"question": "q", "picture_missing": "no CAD open"}}],
+             "X.builder": [dict(W("notes2.txt"), status="needs_human", card={"question": "q", "picture": "../notes.txt"})]})
+    c.run("run", "--workers", "2")
+    s = c.state()
+    assert c.st() == {"P": "needs_human", "N": "needs_human", "M": "needs_human", "X": "needs_human"}, c.st()
+    cards = os.path.join(c.root, "run2_state", "cards")
+    p, n = s["P"]["decision_card"], s["N"]["decision_card"]
+    assert p["picture"] == os.path.join(cards, "P_spot.png") and open(p["picture"]).read() == "P work\n", p
+    assert p["plain"] == "p" and "picture_missing" not in p, p
+    assert n["picture"] == os.path.join(cards, "N_spot.png") and "no longer needed" in n["question"], n   # ID prefixed
+    assert "run2.py done N" in " ".join(n["options"]) and n["recommendation"] == "done on main", n
+    assert s["M"]["decision_card"]["picture_missing"] == "no CAD open" and "picture" not in s["M"]["decision_card"]
+    assert "refused" in s["X"]["decision_card"]["picture_missing"] and "picture" not in s["X"]["decision_card"]
+    assert "P_spot.png" in c.text("NEEDS_GABRIEL.md"), c.text("NEEDS_GABRIEL.md")[:400]
 
 
 def main() -> int:

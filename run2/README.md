@@ -156,6 +156,7 @@ No restart is needed to change the queue or to take a task by hand:
 ## Who decides what
 
 - **Scope:** only Gabriel adds or drops a task. A builder that finds its task no longer needed reports `not_needed` and the task parks.
+- **A picture with every builder question (Gabriel 12-17).** A `needs_human` or `not_needed` builder commits one simple PNG of the issue, `docs/cards/<ID>_<short>.png` (screenshot with an arrow, FE plot crop with the limit, outline overlay, or value-vs-limit chart), and names it in `"picture"`, or says why not in `"picture_missing"`. At park, `run2.py` copies it to `run2_state\cards\` and the card's `"picture"` becomes that copy's path (it survives the worktree moving on), so the coordinator can send it to Gabriel. Cards the orchestrator makes itself (merge failures, caps, outages) have no picture.
 - **Rules:** a branch that changes `run2/`, `CLAUDE.md`, `.gitattributes`, or `ops/` is not merged. One test edit is authorised, in `DESIGN_LOCK.md` section 5.
 - **Models:** default is `settings.model` (`claude-opus-5-5`). A task may name a cheaper `model` / `audit_model` (e.g. `claude-sonnet-5-5`) for its first build and first audit; any rework or round 2 runs on the default. On `agent_backend: "agy"` these names are mapped by `agy_cli_models` (Gabriel 12-06: Opus -> `gemini-pro-orchestrator-neon`, Sonnet -> `gemini-4-hydrogen-high`); the names in the queue stay, so switching back is one setting.
 - **Unused setting:** `handoff_dir` is read by nothing (handoffs are always `docs/handoffs/<ID>.md`).

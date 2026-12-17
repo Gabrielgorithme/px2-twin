@@ -639,6 +639,33 @@ def park(st: dict, tid: str, question: str, detail: str = "", options: list[str]
     notify_user(f"PX2 Run2: {tid} needs you", str(card.get("question", tid)))
 
 
+def card_picture(card: dict, wt: str, tid: str, src: dict | None = None) -> dict:
+    """A builder's question to Gabriel comes with one picture (Gabriel 12-17), `docs/cards/<ID>_<short>.png` committed on
+    its branch, or says why not in "picture_missing". The PNG is copied to run2_state/cards/ and "picture" becomes that
+    copy's path, so it can still be opened after the worktree moves on to another task. `src` holds the builder's
+    fields when they are not in the card (`not_needed`). Cards made by the orchestrator itself never come here."""
+    card, src = dict(card), src if src is not None else card
+    pic = str(src.get("picture") or "").strip().replace("\\", "/")
+    why = str(src.get("picture_missing") or "").strip()
+    card.pop("picture", None)
+    card.pop("picture_missing", None)
+    path = os.path.join(wt, *pic.split("/")) if pic else ""
+    if not pic:
+        card["picture_missing"] = why or "the builder gave no picture and no reason"
+    elif not re.fullmatch(r"docs/cards/[A-Za-z0-9][A-Za-z0-9_.-]*\.png", pic, re.I):
+        card["picture_missing"] = f"picture refused: {pic[:200]} is not docs/cards/<ID>_<short>.png"
+    elif not os.path.isfile(path) or os.path.getsize(path) > 8 << 20:
+        card["picture_missing"] = f"picture {pic} not found in the worktree (or over 8 MB)"
+    else:
+        name = os.path.basename(pic)
+        name = name if name.upper().startswith(tid.upper() + "_") else f"{tid}_{name}"
+        os.makedirs(os.path.join(STATE, "cards"), exist_ok=True)
+        dest = os.path.join(STATE, "cards", name)
+        shutil.copyfile(path, dest)
+        card["picture"] = dest
+    return card
+
+
 def try_lock():
     """Exclusive OS lock held by the one live `run`. Returns the open file, or None when a run is alive."""
     f = open(os.path.join(STATE, "run.lock"), "a+")
@@ -3224,12 +3251,16 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
                            rework_notes="Your session ended without the required ```run2_result``` JSON block. Emit the exact closing JSON block after verifying your work.")
     if res.get("status") == "needs_human":
         update_task(st, tid, summary=summary)
-        return park(st, tid, "", card=res.get("decision_card") or {"question": f"{tid}: builder asked for you", "options": [], "recommendation": text[-600:]}, park_from=prev)
+        card = res.get("decision_card") or {}
+        if not isinstance(card, dict) or not card:
+            card = {"question": f"{tid}: builder asked for you", "options": [], "recommendation": str(card or text[-600:])[-900:]}
+        return park(st, tid, "", card=card_picture(card, wt, tid), park_from=prev)
     if res.get("status") == "not_needed":     # only Gabriel drops a task: the builder says why, he closes it or sends it back
         update_task(st, tid, summary=summary)
-        return park(st, tid, f"{tid}: the builder says this task is no longer needed",
-                    str(res.get("reason") or res.get("summary") or text[-600:]),
-                    [f"Agree: run2.py done {tid}", f'Disagree: run2.py unblock {tid} --note "why it is still needed"'], park_from=prev)
+        card = {"question": f"{tid}: the builder says this task is no longer needed",
+                "options": [f"Agree: run2.py done {tid}", f'Disagree: run2.py unblock {tid} --note "why it is still needed"'],
+                "recommendation": str(res.get("reason") or res.get("summary") or text[-600:])[-900:]}
+        return park(st, tid, "", card=card_picture(card, wt, tid, res), park_from=prev)
     if git_out(MAIN, "rev-list", "--count", f"main..{ts['branch']}")[1].strip() == "0":
         return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes="The session ended with no commit ahead of main. Do the task and commit it.")
     if task.get("seed") and ts["attempts"] == 1 and after_tip == before_tip:
