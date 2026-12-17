@@ -8,6 +8,7 @@ One process, N builder worktrees plus one merge worktree, state outside git.
                    briefed); the task shows as `hand` and is never dispatched while it is built there
     submit <ID>    the work on that branch is finished: audit it and merge it like any other task
     hold <ID> [--note WHY] | release <ID>   keep a task from being dispatched, without stopping the run
+    escalate <ID> --note QUESTION   hand a parked task's card to Gabriel (until then a card is the coordinator's)
 
 The live run re-reads QUEUE.json when it changes (new tasks, edited tasks that are not running); an invalid file is
 logged and ignored. Commands for a task the run does not know yet, or for a running task, wait in the inbox.
@@ -60,7 +61,10 @@ HAND = "hand"           # status of a task built outside the run, in wt2\hand_<I
 RUNNING = ("doing", "auditing")
 SW_PHASES = ("todo", "rework", "doing", "needs_audit", "auditing")    # a needs_sw task uses SolidWorks only to build and audit
 IMMEDIATE = ("hold", "release")     # inbox commands that never touch a session, so they apply to a running task too
-TASK_CMDS = ("done", "unblock", "hand", "submit", "reopen", "hold", "release")
+TASK_CMDS = ("done", "unblock", "hand", "submit", "reopen", "hold", "release", "escalate")
+# A needs_human card is the coordinator's until `escalate` marks it for Gabriel (12-17: "If it's not relevant I
+# shouldn't see it"). Only the coordinator sets these keys: a card a builder or a test failure writes has them removed.
+ESCALATION_KEYS = ("for", "gabriel_question", "escalated_at")
 
 STATE_LOCK = threading.Lock()
 MERGE_LOCK = threading.Lock()
@@ -797,9 +801,15 @@ def park(st: dict, tid: str, question: str, detail: str = "", options: list[str]
     if card is None and TEST_OUTPUT_RX.search(detail or ""):
         card = test_card(tid, question, detail, options, park_from or st["tasks"][tid]["status"])
     card = card or {"question": question, "options": options or [], "recommendation": detail[-900:]}
+    card = {k: v for k, v in card.items() if k not in ESCALATION_KEYS}     # the coordinator's until it escalates it
     cur_status = st["tasks"][tid]["status"]
     update_task(st, tid, status="needs_human", decision_card=card, park_from=park_from or cur_status)
-    notify_user(f"PX2 Run2: {tid} needs you", str(card.get("question", tid)))
+    # no notification here: Gabriel is told when the coordinator escalates the card (`escalate`)
+
+
+def for_gabriel(ts: dict) -> bool:
+    """A parked task whose card the coordinator has escalated to Gabriel."""
+    return ts.get("status") == "needs_human" and (ts.get("decision_card") or {}).get("for") == "gabriel"
 
 
 def card_picture(card: dict, wt: str, tid: str, src: dict | None = None) -> dict:
@@ -929,6 +939,14 @@ def apply_inbox(st: dict, known: set | None = None, loaded_ts: float = 0.0) -> l
             update_task(st, tid, held=True, hold_note=note or "held", held_at=now_iso())
         elif cmd == "release":
             update_task(st, tid, held=False, hold_note="")
+        elif cmd == "escalate":
+            if cur["status"] != "needs_human":
+                seen.append(drop_order(path, name, f"{tid} is {cur['status']}, not parked: nothing to escalate"))
+                continue
+            card = dict(cur.get("decision_card") or {}, **{"for": "gabriel", "escalated_at": now_iso()})
+            card["gabriel_question"] = note or str(card.get("question") or tid)
+            update_task(st, tid, decision_card=card)
+            notify_user(f"PX2: {tid} needs you", card["gabriel_question"])
         elif cmd == "hand" and cur["status"] != "done":
             update_task(st, tid, status=HAND, hand_note=note or "by hand", decision_card=None, park_from="",
                         hand_wt=str(c.get("wt") or os.path.join(WT_DIR, f"hand_{tid}")), hand_since=now_iso())
@@ -3733,7 +3751,9 @@ def write_reports(tasks: list[dict], st: dict, live: bool, cad: bool = True, not
         ts = st["tasks"][t["id"]]
         deps_done = all(st["tasks"][d]["status"] == "done" for d in t["deps"])
         if ts["status"] == "needs_human":
-            needs.append(f"## {t['id']} — needs you\n{json.dumps(ts.get('decision_card') or {}, indent=2)}\n")
+            whose = ("needs you (escalated by the coordinator)" if for_gabriel(ts) else
+                     f"with the coordinator (not escalated: `run2.py escalate {t['id']} --note \"question\"`)")
+            needs.append(f"## {t['id']} — {whose}\n{json.dumps(ts.get('decision_card') or {}, indent=2)}\n")
         elif ts.get("held"):        # held by the coordinator: not an ask (STATUS.md lists it)
             continue
         elif t["mode"] != "auto" and ts["status"] in ("todo", "rework") and deps_done:
@@ -4220,6 +4240,9 @@ def main() -> int:
         p.add_argument("task_id")
         p.add_argument("--note", default="")
     args = ap.parse_args()
+    if args.cmd == "escalate" and not args.note.strip():
+        print('escalate needs the plain question for Gabriel: run2.py escalate <ID> --note "..."')
+        return 2
     if not os.path.isdir(os.path.join(MAIN, ".git")) and not os.path.isfile(os.path.join(MAIN, ".git")):
         print(f"{MAIN} is not a git clone. Set PX2_ROOT, or check the folder.")
         return 3
