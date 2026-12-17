@@ -2971,6 +2971,7 @@ def _corner_check(sim_name: str, corner: dict[str, Any], corner_all: dict[str, A
 # latch_nut_sear_stress default limit: a 7075-T6 nut (the value every preset ran with). A build with another nut
 # passes its own (run(..., nut_sear_contact_limit=)), TWIN-1B.
 NUT_SEAR_LIMIT_7075_MPA = 450.0
+TRIGGER_PULL_FLOOR_N = 15.0  # DESIGN_LOCK 3: trigger pull window 15-45 N; "the 15 N floor stays" (Gabriel 12-14)
 
 CONV_TOL = {
     "thLatched": 0.02,          # deg
@@ -3236,7 +3237,10 @@ class LatchContactSim(SimModule):
         nut_z = design.latch.nut_pivot_B[1]
         cad_nut_z = cad.latch.nut_pivot_cad_B[1]
         f_trig = out.peak_trigger_pull_N
-        trig_status = "PASS" if 5.0 <= f_trig <= 45.0 else ("FAIL" if f_trig > 70.0 or f_trig <= 0.0 else "WARN")
+        # TWIN-REVIEW-FIX: both bounds of the established pull window 15-45 N (DESIGN_LOCK 3, 12-03; "the 15 N floor
+        # stays", Gabriel 12-14; TRIG-HW). The lower end was 5 N, a pre-lock placeholder. FAIL limits unchanged.
+        trig_status = ("PASS" if TRIGGER_PULL_FLOOR_N <= f_trig <= 45.0
+                       else ("FAIL" if f_trig > 70.0 or f_trig <= 0.0 else "WARN"))
         stress_status = "PASS" if hertz_mpa <= ns_lim else "WARN"
         self_hold_status = (
             "FAIL"
@@ -3316,11 +3320,14 @@ class LatchContactSim(SimModule):
                 value=round(f_trig, 1),
                 limit=45.0,
                 unit="N",
-                margin=round(45.0 - f_trig, 1),
+                margin=round(min(45.0 - f_trig, f_trig - TRIGGER_PULL_FLOOR_N), 1),
                 status=trig_status,
                 validation_level="simulated",
                 fix_id="#31",
-                note=(f"N_st={n_st:.0f} N (envelope), mu={design.latch.mu}, r_finger={design.latch.trigger_finger_radius_mm} mm. "
+                note=(f"Window {TRIGGER_PULL_FLOOR_N:.0f}-45 N (DESIGN_LOCK 3; WARN outside, FAIL above 70 N); "
+                      f"string force held by the nut {f_string:.0f} N (this build's; TRIG-HW's 15.6-29.0 N were at 517 / 600 N). "
+                      f"N_st={n_st:.0f} N (envelope), mu={design.latch.mu}, r_finger={design.latch.trigger_finger_radius_mm} mm, "
+                      f"springs trigger {design.latch.trigger_spring_torque_Nmm} / sear {design.latch.sear_spring_torque_Nmm} N.mm. "
                       f"Pull model {out.pull_model_governing} (TRIG-12: the largest pull of every model while the "
                       f"simulated string seat is not the CAD's: contact arm {out.string_arm_mm.get('contact')} vs CAD "
                       f"{out.string_arm_mm.get('cad_seat')} +- {SEAT_MATCH_TOL_MM} mm and string off the floor, TRIG-14; seat is CAD: "

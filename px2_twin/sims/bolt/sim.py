@@ -445,11 +445,11 @@ class BoltSim(SimModule):
                                f"(body lift a 5 deg {r.static_margin_body5_cal:.2f} / {r.static_margin_body5_pct_L:.1f} %)"
                                for r in rows)
                    + f"; least % L {sm_min_pct:.1f}. Flight is Gabriel's paper-tune / 10 m group", warn_only=True),
-            _check("bolt_spring_reaches_bolt", "BoltSpring on the bolt (lowest underside over the bolt)", spring_gap, 0.0,
-                   "mm", spring_gap <= 0.0,
-                   "assumed", findings[0] if spring_gap > 0 else "", warn_only=True),
-            _check("bolt_string_clears_guide", "String clear of the BoltGuide walls", -g_over[1], 0.0, "mm", g_over[1] <= 0.0,
-                   "simulated", "the string rides on the guide walls" if g_over[1] > 0 else "", warn_only=True),
+            # TWIN-REVIEW-FIX: bolt_spring_reaches_bolt and bolt_string_clears_guide are no longer checks. Both read the
+            # CAD-01 export (11-30): BoltSpring left the CAD on 12-06 (BOLT-G, audited: the BoltHold arm holds the bolt,
+            # foot 1.54 N; the 12-14 CAD has BoltHoldArm / BoltHoldSpring and no BoltSpring), and BOLT-G's guide (zone A
+            # lid 0.15 mm) gives the string +0.29 mm (audited, docs/ballistics/bolt_guide_g.txt). The numbers stay in
+            # the output (spring_gap_mm, guide_over_string_mm, findings) as the old CAD's record.
         ]
         return out, checks
 
