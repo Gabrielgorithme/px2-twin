@@ -259,7 +259,7 @@ def main():
     for variant in ("d2", "bush", "bush_m", "deep"):
         a, b = out["runs"][f"s7075c_cheek_{variant}_h100"]["spots"], out["runs"][f"s7075c_cheek_{variant}_h050"]["spots"]
         conv[variant] = {k: round(100.0 * (b[k]["vm_MPa"] - a[k]["vm_MPa"]) / a[k]["vm_MPa"], 2)
-                         for k in a if isinstance(a[k], dict) and k in b}
+                         for k in a if isinstance(a[k], dict) and "vm_MPa" in a[k] and k in b}
     out["convergence_pct_h100_to_h050"] = conv
     (HERE / "cheek_fe.json").write_text(json.dumps(out, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
 

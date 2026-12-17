@@ -1249,5 +1249,77 @@
    0.24,
    0.2
   ]
+ },
+ "hybrid_fallback": {
+  "I_hybrid_kg_m2": 4.1196191082802546e-07,
+  "energy_factor_vs_trig_stops2": 1.0685,
+  "lock_pin_force_per_N_stop": 1.4527,
+  "rows": [
+   {
+    "E_c": 54.3,
+    "u_T1_7075_600": 0.943,
+    "u_T1_7075_408": 0.914,
+    "lock_hole_centre_7075_408_u": 0.545,
+    "lock_hole_steel_cheek_408_u": 0.549
+   },
+   {
+    "E_c": 60.0,
+    "u_T1_7075_600": 1.002,
+    "u_T1_7075_408": 0.958,
+    "lock_hole_centre_7075_408_u": 0.571,
+    "lock_hole_steel_cheek_408_u": 0.575
+   },
+   {
+    "E_c": 65.0,
+    "u_T1_7075_600": 1.049,
+    "u_T1_7075_408": 0.993,
+    "lock_hole_centre_7075_408_u": 0.592,
+    "lock_hole_steel_cheek_408_u": 0.596
+   },
+   {
+    "E_c": 70.0,
+    "u_T1_7075_600": 1.091,
+    "u_T1_7075_408": 1.027,
+    "lock_hole_centre_7075_408_u": 0.613,
+    "lock_hole_steel_cheek_408_u": 0.617
+   },
+   {
+    "E_c": 75.0,
+    "u_T1_7075_600": 1.128,
+    "u_T1_7075_408": 1.059,
+    "lock_hole_centre_7075_408_u": 0.632,
+    "lock_hole_steel_cheek_408_u": 0.636
+   },
+   {
+    "E_c": 80.0,
+    "u_T1_7075_600": 1.164,
+    "u_T1_7075_408": 1.09,
+    "lock_hole_centre_7075_408_u": 0.65,
+    "lock_hole_steel_cheek_408_u": 0.654
+   },
+   {
+    "E_c": 90.7,
+    "u_T1_7075_600": 1.236,
+    "u_T1_7075_408": 1.153,
+    "lock_hole_centre_7075_408_u": 0.687,
+    "lock_hole_steel_cheek_408_u": 0.692
+   },
+   {
+    "E_c": 110.0,
+    "u_T1_7075_600": 1.346,
+    "u_T1_7075_408": 1.253,
+    "lock_hole_centre_7075_408_u": 0.747,
+    "lock_hole_steel_cheek_408_u": 0.752
+   },
+   {
+    "E_c": 143.5,
+    "u_T1_7075_600": 1.513,
+    "u_T1_7075_408": 1.406,
+    "lock_hole_centre_7075_408_u": 0.838,
+    "lock_hole_steel_cheek_408_u": 0.844
+   }
+  ],
+  "reel_cap_MPa": 59.8,
+  "mass_saved_g": 2.45
  }
 }

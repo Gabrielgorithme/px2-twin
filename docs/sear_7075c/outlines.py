@@ -3,7 +3,7 @@
 Today's sear = SEAR-CHK's read-back of Sear.SLDPRT (SEAR-BUSH save): centre plate (grey) and the two cheeks.
   R1: today's plates without the tooth + the pad/cap pocket (schematic, sized in routes.json R1) + the bare Ø3 dowel;
   R2: centre plate with SEAR-CHK's T1 full tooth, lock pin moved to option A, TRIG-STOPS2's eccentric sleeve;
-  R3: no tooth, no lobe step, cheeks with the head grown 1.0 mm (cheek_fe "deep"); the trigger hook and TPU liner
+  R3: no tooth, no lobe step, today's cheeks; the trigger hook and TPU liner
       (routes.json R3) shown in frame B with the sear at first contact (-34 deg) and latched (ghost);
   R4: today's tooth with the 0.6 mm skin (OD 4.2) on the dowel and the TPU grommet bore (OD from routes.json R4)
       the frame plates would need.
@@ -71,8 +71,12 @@ def main():
     a_c = -40.0                                 # bare dowel in the sear frame near its contact (schematic)
     d = affinity.rotate(Point(-202.50, 14.18), a_c, origin=PS)
     dowel = Point(d.x, d.y).buffer(1.5, 64)
-    pad = Point(d.x, d.y).buffer(1.6 + 1.4 + R["R1"]["pad"]["t_pad_mm"], 64).difference(Point(d.x, d.y).buffer(1.6, 64))
-    pad = pad.intersection(Point(PS).buffer(12, 64)).difference(Point(PS).buffer(6.0, 64))
+    import math
+    ang = math.atan2(PS[1] - d.y, PS[0] - d.x)
+    r_out = 1.6 + 1.4 + R["R1"]["pad"]["t_pad_mm"]
+    wedge = Polygon([(d.x, d.y)] + [(d.x + 9 * math.cos(ang + math.radians(t)), d.y + 9 * math.sin(ang + math.radians(t)))
+                                    for t in range(-55, 56, 5)])
+    pad = Point(d.x, d.y).buffer(r_out, 64).difference(Point(d.x, d.y).buffer(1.6, 64)).intersection(wedge)
     draw(ax, pad, color="C3", lw=1.0, fill="C3")
     draw(ax, dowel, color="k", lw=1.0)
     ax.set_title("R1 inverted stop: cap + TPU pad (red, schematic) in the centre band, bare Ø3 dowel\n"
@@ -84,19 +88,13 @@ def main():
     draw(ax, full, color="C1", lw=1.3)
     draw(ax, P["cheek_m"], color="C1", lw=1.0)
     draw(ax, Point(-197.939, 6.613).buffer(0.75, 32), color="C1", lw=1.3)
-    sl = affinity.rotate(Point(-202.50, 14.18).buffer(3.25, 64), -33.6, origin=PS)
-    draw(ax, affinity.rotate(Point(-202.50, 14.18).buffer(3.25, 64), 33.6, origin=PS), color="C3", lw=0.8)
+    draw(ax, affinity.rotate(Point(-202.50, 14.18).buffer(3.25, 64), -33.6, origin=PS), color="C3", lw=0.8)
     ax.set_title("R2 refinement suite: T1 full tooth, lock pin at option A (B(-197.94, 6.61)),\n"
                  "TRIG-STOPS2 sleeve (red, sear frame at first contact)", fontsize=9)
     # R3 (frame B)
     ax = axs[1, 0]
     import hw_geom as H
-    deep = None
-    try:
-        from docs.sear_7075c import cheek_fe as CF
-        deep = CF.profile("deep")
-    except Exception as e:  # noqa: BLE001
-        print("deep profile not drawn:", e)
+    deep = P["cheek_p"]                         # today's cheek (the grown head was not kept: cheek_fe "deep" corner)
     for a, ls, col in ((0.0, "--", "0.6"), (-34.0, "-", "C2")):
         g_c = affinity.rotate(P["centre"].difference(tooth_c), -a, origin=PS)
         draw(ax, g_c, color=col, lw=1.0, ls=ls)
@@ -113,7 +111,7 @@ def main():
     draw(ax, H.place(H.trigger_B(), "trigger", 3.2), color="0.75", lw=0.6)
     ax.plot(*PT, "k+")
     ax.set_title("R3 trigger-pocket stop (frame B): bush caught by a TPU liner (red) on a trigger hook,\n"
-                 "concentric with the trigger pivot; trigger at 3.2 deg (red) and 19.9 deg (grey); head grown 1.0", fontsize=9)
+                 "trigger 3.2 deg (red), 19.9 deg (grey); sear at -34 deg (green), latched (dashed)", fontsize=9)
     ax.set_xlim(-206, -182)
     ax.set_ylim(-9, 21)
     # R4
@@ -122,11 +120,11 @@ def main():
     draw(ax, P["centre"], color="C4", lw=1.3)
     draw(ax, P["cheek_m"], color="C4", lw=1.0)
     od = R["R4"]["grommet_OD_mm"]
-    c4 = affinity.rotate(Point(-202.50, 14.18), 33.6, origin=PS)
+    c4 = affinity.rotate(Point(-202.50, 14.18), -33.6, origin=PS)
     draw(ax, Point(c4.x, c4.y).buffer(2.1, 64), color="C3", lw=1.0, fill="C3")
     draw(ax, Point(c4.x, c4.y).buffer(1.5, 64), color="k", lw=1.0)
     draw(ax, Point(c4.x, c4.y).buffer(od / 2, 64), color="C3", lw=0.8, ls=":")
-    ax.set_title(f"R4 thin sleeve: 0.6 mm skin (OD 4.2) on the dowel, grommet bore OD {od:.1f} needed\n"
+    ax.set_title(f"R4 thin sleeve: 0.6 mm skin (OD 4.2), grommet bore OD {od:.1f} needed\n"
                  "in the frame plates (dotted; plate edge 3.42 from the dowel)", fontsize=9)
     for ax in axs.ravel():
         ax.set_aspect("equal")

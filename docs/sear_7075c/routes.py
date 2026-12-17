@@ -378,6 +378,40 @@ def route4(I, U, r2):
             "today_od65_sleeve_clearance_to_tensioner_coil_mm": [0.24, 0.20]}
 
 
+def hybrid(I, r2):
+    """Fallback: today's stop (TRIG-STOPS2 sleeve, T1 full tooth, lock pin at option A) with steel cheeks (Gabriel's
+    plate, 4140-like: Sy 655, 25k R0 734.5, SEAR-CHK) and a 7075 centre plate. Inertia: cheeks steel, centre 7075."""
+    S = jl("docs/sear_chk/sear_chk.json")["inertia"]
+    k = RHO_AL / RHO_ST
+    I_c = S["plates_kg_m2"]["centre"] * k
+    I_h = I_c + S["plates_kg_m2"]["cheek_m"] + S["plates_kg_m2"]["cheek_p"] + sum(S["stock_kg_m2"].values())
+    I0 = I["I_trig_stops2_kg_m2"]
+    slope = 0.112 / (I["I_4140_today_kg_m2"] / I0 - 1.0)
+    f_e = 1.0 + slope * (I_h / I0 - 1.0)
+    fF = (f_e / 1.0040437560960789) ** r2["energy_exponent_F_vs_U"]      # forces relative to the all-7075 rows
+    share_c = jl("docs/sear_chk/sear_chk.json")["lock_pin_load"]["408N_stiff_143.5"]["share_centre"]
+    arm = jl("docs/sear_chk/sear_chk.json")["stop_law_CAD"]["408N_stiff_143.5"]["CAD_outline"]["arm_mm"]
+    R_A = math.hypot(LOCK_A[0] - PS[0], LOCK_A[1] - PS[1])
+    k_pin = (share_c - I_c / I_h) * arm / R_A
+    rows = []
+    for r in r2["reel_sweep_T1_7075"]:
+        F408, F600 = r["F408_N"] * fF, r["F600_N"] * fF
+        per = r2["stress_per_N_of_stop_force"]["T1_full_tooth"]
+        Fp = k_pin * F408
+        rows.append({"E_c": r["E_c"], "u_T1_7075_600": round(per * F600 / AL["Sy_min"], 3),
+                     "u_T1_7075_408": round(per * F408 / AL["fat25k_R0"], 3),
+                     "lock_hole_centre_7075_408_u": round(Fp / (2 * 1.64 * 7.0) * KT_PIN * FRET / AL["fat25k_R0"], 3),
+                     "lock_hole_steel_cheek_408_u": round(Fp / 2 / (2 * 1.64 * 1.75) * KT_PIN * FRET / 734.454, 3)})
+    cap = None
+    for a, b in zip(rows, rows[1:]):
+        ua, ub = max(a["u_T1_7075_600"], a["u_T1_7075_408"]), max(b["u_T1_7075_600"], b["u_T1_7075_408"])
+        if ua <= 1.0 < ub:
+            cap = a["E_c"] + (b["E_c"] - a["E_c"]) * (1.0 - ua) / (ub - ua)
+    m_saved = jl("docs/sear_chk/cad_profiles.json")["plates"]["centre"]["mass_g_steel_7850"] * (1 - k)
+    return {"I_hybrid_kg_m2": I_h, "energy_factor_vs_trig_stops2": round(f_e, 4), "lock_pin_force_per_N_stop": round(k_pin, 4),
+            "rows": rows, "reel_cap_MPa": round(cap, 1) if cap else None, "mass_saved_g": round(m_saved, 2)}
+
+
 def main():
     I = inertia()
     U = energies(I)
@@ -386,10 +420,10 @@ def main():
            "allowables_assumed": {"7075": AL, "Kt_pin": KT_PIN, "fretting": FRET, "dowel3": DOWEL3, "axle2": AXLE2,
                                   "7075_fatigue_50k_R0": round(al_fatigue(50000), 1)},
            "linear_law_note": "for any stop with stiffness ~ E_c/t: F_stiff x eps_floor = 2 U sqrt(143.5/54.3) / t",
-           "R1": route1(I, U), "R2": r2, "R3": route3(I, U), "R4": route4(I, U, r2)}
+           "R1": route1(I, U), "R2": r2, "R3": route3(I, U), "R4": route4(I, U, r2), "hybrid_fallback": hybrid(I, r2)}
     (HERE / "routes.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: out[k] for k in ("inertia", "design_energy_Nmm")}, indent=1, default=float))
-    for r in ("R1", "R2", "R3", "R4"):
+    for r in ("R1", "R2", "R3", "R4", "hybrid_fallback"):
         print(r, json.dumps(out[r], default=float)[:2500])
 
 
