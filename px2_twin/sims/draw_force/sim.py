@@ -1070,6 +1070,20 @@ def twin_root_option() -> RootOption:
     return RootOption(geometry=CrownR300e(), tpu_E_MPa=30.0)
 
 
+def limb_frame_cad(design: DesignSpec, cad: CadSnapshot) -> CadSnapshot:
+    """LIMB-TWIN: the snapshot in the limb frame draw_force solves for this design, for the mass models placed on
+    draw_force's poses (shot_energy, bolt, shot_dynamics). With limbs_strings.root_model 'crown_tpu' draw_force runs on
+    the CAD tip grip (TipGrip: free 212, axle (10, 7.76)), so its free-length end, from which the tip-rest CoM and the
+    rigid limb tip are measured, is 30 mm further along the limb than the snapshot's (free 182, axle (40, 7.76)): the
+    same parts, the same axle, measured from the end draw_force really has. 'rigid': the snapshot unchanged."""
+    if getattr(design.limbs_strings, "root_model", "rigid") != "crown_tpu":
+        return cad
+    tip = TipGrip()
+    limb = cad.limb.model_copy(update={"free_length_mm": float(tip.free_length_mm),
+                                       "axle_offset_local": tuple(float(v) for v in tip.axle_offset_local)})
+    return cad.model_copy(update={"limb": limb})
+
+
 def _root_diag(root_m: RootModel, rs: dict, s_arr, m_arr, ei: float, ea: float, e_mpa: float, t: float, nl: int,
                clamp: np.ndarray, th0: float) -> dict:
     """STR-10: diagnostics of the root segment for one solved state. 'per limb' values are for one of the

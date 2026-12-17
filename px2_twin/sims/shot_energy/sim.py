@@ -93,8 +93,11 @@ class ShotEnergySim(SimModule):
 
     def run(self, design: DesignSpec, cad: CadSnapshot, upstream: dict) -> tuple[ShotEnergyOutput, list[CheckResult]]:
         df = upstream["draw_force"]
-        mm = load_mass_model(design, cad)
-        vm = virtual_mass(df, mm, design.limbs_strings.secondary_post_B, cad.limb.free_length_mm, cad.hook_pin_y_B)
+        from px2_twin.sims.draw_force.sim import limb_frame_cad
+
+        cad_m = limb_frame_cad(design, cad)  # LIMB-TWIN: masses in draw_force's limb frame
+        mm = load_mass_model(design, cad_m)
+        vm = virtual_mass(df, mm, design.limbs_strings.secondary_post_B, cad_m.limb.free_length_mm, cad.hook_pin_y_B)
         path = ShotPath(df, vm)
         x_l, src = latched_x(path, upstream)
         s_l = path.s_at_x(x_l)
