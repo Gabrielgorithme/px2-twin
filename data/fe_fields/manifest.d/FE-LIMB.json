@@ -49,9 +49,9 @@
    ],
    "accuracy": {
     "level": "caveat",
-    "note": "stress model with a rigid root clamp; the drawn limb follows the crown + TPU model (LIMB-PATH)",
-    "remove_in": "a FE-LIMB re-solve on the crown + TPU root",
-    "why": "TEMPORARY (TWIN-MESH, re-worded in LIMB-PATH 12-17): the limb is drawn from STR-REPOSE's crown + TPU root (peak 0.729 % at E37) but this field is FE-LIMB's rigid-clamp beam field (latched 0.764 % at E35); take this block out when the field is re-solved on the crown + TPU root"
+    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "remove_in": "LIMB-RESHAPE-CHK",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-RESHAPE-CHK"
    }
   },
   {
@@ -103,9 +103,9 @@
    ],
    "accuracy": {
     "level": "caveat",
-    "note": "stress model with a rigid root clamp; the drawn limb follows the crown + TPU model (LIMB-PATH)",
-    "remove_in": "a FE-LIMB re-solve on the crown + TPU root",
-    "why": "TEMPORARY (TWIN-MESH, re-worded in LIMB-PATH 12-17): the limb is drawn from STR-REPOSE's crown + TPU root (peak 0.729 % at E37) but this field is FE-LIMB's rigid-clamp beam field (latched 0.764 % at E35); take this block out when the field is re-solved on the crown + TPU root"
+    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "remove_in": "LIMB-RESHAPE-CHK",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-RESHAPE-CHK"
    }
   },
   {
@@ -157,9 +157,9 @@
    ],
    "accuracy": {
     "level": "caveat",
-    "note": "stress model with a rigid root clamp; the drawn limb follows the crown + TPU model (LIMB-PATH)",
-    "remove_in": "a FE-LIMB re-solve on the crown + TPU root",
-    "why": "TEMPORARY (TWIN-MESH, re-worded in LIMB-PATH 12-17): the limb is drawn from STR-REPOSE's crown + TPU root (peak 0.729 % at E37) but this field is FE-LIMB's rigid-clamp beam field (latched 0.764 % at E35); take this block out when the field is re-solved on the crown + TPU root"
+    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "remove_in": "LIMB-RESHAPE-CHK",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-RESHAPE-CHK"
    }
   },
   {
@@ -211,9 +211,9 @@
    ],
    "accuracy": {
     "level": "caveat",
-    "note": "stress model with a rigid root clamp; the drawn limb follows the crown + TPU model (LIMB-PATH)",
-    "remove_in": "a FE-LIMB re-solve on the crown + TPU root",
-    "why": "TEMPORARY (TWIN-MESH, re-worded in LIMB-PATH 12-17): the limb is drawn from STR-REPOSE's crown + TPU root (peak 0.729 % at E37) but this field is FE-LIMB's rigid-clamp beam field (latched 0.764 % at E35); take this block out when the field is re-solved on the crown + TPU root"
+    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "remove_in": "LIMB-RESHAPE-CHK",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-RESHAPE-CHK"
    }
   },
   {
@@ -265,9 +265,9 @@
    ],
    "accuracy": {
     "level": "caveat",
-    "note": "stress model with a rigid root clamp; the drawn limb follows the crown + TPU model (LIMB-PATH)",
-    "remove_in": "a FE-LIMB re-solve on the crown + TPU root",
-    "why": "TEMPORARY (TWIN-MESH, re-worded in LIMB-PATH 12-17): the limb is drawn from STR-REPOSE's crown + TPU root (peak 0.729 % at E37) but this field is FE-LIMB's rigid-clamp beam field (latched 0.764 % at E35); take this block out when the field is re-solved on the crown + TPU root"
+    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "remove_in": "LIMB-RESHAPE-CHK",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-RESHAPE-CHK"
    }
   }
  ]

@@ -63,9 +63,9 @@ def recentre_on_part(xy: np.ndarray, cl, c_sec: float, s_v: np.ndarray | None = 
                      eta_v: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """The beam centreline shifted along its normal onto the twin part's own mid-surface (see map_beam_to_twin).
 
-    Returns (shifted centreline, s, eta of every point on it, total shift per centreline point in mm). Used by
-    map_beam_to_twin to map the field. (TWIN-MESH's test exemption that measured the limb position from this shifted
-    line was removed in LIMB-PATH: tests/test_fe_limb.py measures from the raw line again.)"""
+    Returns (shifted centreline, s, eta of every point on it, total shift per centreline point in mm). Shared by
+    map_beam_to_twin and tests/test_fe_limb.py (TWIN-MESH, Gabriel 12-16 option (a): the limb position check measures
+    from this shifted line until LIMB-RESHAPE-CHK re-solves the limb on the 12-14 CAD shape)."""
     cl_a = np.asarray(cl, float)
     if s_v is None or eta_v is None:
         s_v, eta_v = place_on_centreline(xy, cl_a)
