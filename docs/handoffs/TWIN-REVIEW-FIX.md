@@ -123,6 +123,13 @@
    edited cam yields (559.8 MPa, PEEQ 1.2 %, the field the twin shows). Alternative: drop the figure; rejected, the
    twin prints it, so it is better explained where it is printed.
 
+12. **Preset list also removed from the classic workstation `ws.html`** (session 4, merge train). With only the main
+   page's list gone, `ws_v/a/test_ws_v_a.py::test_page_keeps_every_control_of_the_workstation` failed at merge
+   (`preset-3d` in ws.html, not in the main page). Alternatives: a hidden `preset-3d` on the main page (a dead control
+   kept only for a test) or editing the test (not authorised). Removing it from ws.html too matches Gabriel's
+   request on both layouts; viewer.js already skips a page without the picker; presets still open by `?preset=` and
+   `/api/presets`.
+
 ## latch_convergence, with the unrounded numbers
 Read from the p2_sized build (`scratch/trf/warm.py`, which records what `_convergence_report` is given):
 - full step (trigger 0.0625°): sear break **3.551025390625°** = 14 545 × 2⁻¹²; peak pull 12.27079154875976 N
@@ -175,6 +182,10 @@ Session 3 (12-16 19:49-21:07, auditor note: dry-fire figure's load basis; text o
 - `tests/test_line_endings.py` 4 passed; `tests/test_twin_consistency.py` 17 passed; `tests/test_twin_ui.py` 5 passed
 - `px2_twin/web/3d/test_viewer3d.py` 15 passed (first run cut at 13/15 by my own 20 min shell limit, rerun alone);
   `px2_twin/web/3d/test_perf.py` 5 passed
+
+Session 4 (12-17, after `git merge main`; fix for the merge-train failure):
+- `px2_twin/web/3d/ws_v/a/test_ws_v_a.py px2_twin/web/3d/ws_v/b/test_ws_v_b.py -m "not slow"`: 6 passed
+- targeted list: see the result block of session 4
 
 ## Next steps
 None: the acceptance list is done and the targeted tests pass on the final code.
