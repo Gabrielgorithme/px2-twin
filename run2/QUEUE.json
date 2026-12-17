@@ -157,7 +157,7 @@
    ]
   },
   {
-   "id": "SEAR-7075",
+   "id": "SEAR-7075C",
    "tier": 1,
    "mode": "auto",
    "needs_sw": false,
@@ -166,11 +166,12 @@
    ],
    "tests": "tests/test_line_endings.py",
    "title": "Can the sear be all 7075-T6? (Gabriel 12-16 main priority) Numbers check of Gemini Carbon's top 3 (inverted stop, refinement suite, trigger-pocket stop) + Gabriel's thin-sleeve route; FE, no CAD",
-   "spec": "run2/specs/SEAR-7075.md; docs/sear_ideas/GEMINI_CARBON_IDEAS_2026-12-16.md; run2/DESIGN_LOCK.md",
+   "spec": "run2/specs/SEAR-7075C.md; docs/sear_ideas/GEMINI_CARBON_IDEAS_2026-12-16.md; run2/DESIGN_LOCK.md; docs/handoffs/SEAR-7075.md; docs/handoffs/SEAR-7075B.md; docs/handoffs/SEAR-CHK.md",
    "acceptance": [
     "Plain answer: which route(s) let an all-7075-T6 sear pass the 600 N check, 25k cycles at 408 N, pull floor, creep, fretting, wear and clearances, with margins; if none, the closest and the lightest fallback.",
     "Per route: clearance sweep, stop energy, TPU strain vs 0.40/0.60, stop force, converged FE of the 7075 sear, pins/dowels, and new loads on other parts (labelled).",
-    "Comparison table and outline pictures vs today's sear. No CAD edit, nut untouched, no limit changed."
+    "Comparison table and outline pictures vs today's sear. No CAD edit, nut untouched, no limit changed.",
+    "Builds on SEAR-7075 and SEAR-7075B (12-14): says per route how each of their failed rows and SEAR-CHK's rows is fixed; their files untouched."
    ]
   },
   {

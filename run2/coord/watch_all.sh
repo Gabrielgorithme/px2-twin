@@ -14,7 +14,7 @@ MS="$1"
 ( bad=0; while true; do
     r=$(powershell -NoProfile -Command "\$p=Get-Process SLDWORKS -ErrorAction SilentlyContinue; if(\$p){\$p[0].Responding}else{'none'}" | tr -d '\r')
     if [ "$r" = "False" ]; then bad=$((bad+1)); else bad=0; fi
-    [ "$bad" = "3" ] && echo "SW $(date +%H:%M) SW_HUNG not responding for about 90 s"
+    [ "$bad" = "20" ] && echo "SW $(date +%H:%M) SW_HUNG not responding for about 10 min"
     [ "$r" = "none" ] && echo "SW $(date +%H:%M) SW_GONE no SolidWorks process" && sleep 600
     sleep 30; done ) &
 wait

@@ -222,11 +222,25 @@ function renderContour(i) {
     }
     const entry = fe.activeEntry(i, W.P);
     const sum = entry?.summary;
-    const structSig = `fe|${W.payloadGen}|${fe.caseOverride}|${fe.scaleMode}|${!!fe.scales}|${fe.data?.size ?? 0}|${sum?.id || ""}|${!!sum?.stale}|${BANDS}`;
+    const frameSig = `fe|${W.payloadGen}|${fe.caseOverride}|${fe.scaleMode}|${!!fe.scales}|${fe.data?.size ?? 0}|${BANDS}`;
+    const structSig = `${frameSig}|${sum?.id || ""}|${!!sum?.stale}`;
     if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "fe") {
+      const fieldOnly = W._contourRefs?.mode === "fe" && W.lastContourFrameSig === frameSig;
       W.lastContourStructSig = structSig;
-      el.innerHTML = fe.contourHtml(i, W.P);
-      decorateLegend(el, fe, fe.activeEntry(i, W.P)); // VIEW-BLACK: "≈" after the title of an approximate field
+      W.lastContourFrameSig = frameSig;
+      // TOY-LATCH (12-16): when only the active field changes (a sample step that crosses from the latched field to
+      // the shot field), the new legend is built detached and only its top-level blocks that differ are swapped, one
+      // mutation record each, instead of a full innerHTML rebuild (phone perf gate: at most 3 records per step).
+      const tmp = document.createElement("div");
+      tmp.innerHTML = fe.contourHtml(i, W.P);
+      decorateLegend(tmp, fe, entry); // VIEW-BLACK: "≈" after the title of an approximate field
+      const oldKids = Array.from(el.children);
+      const newKids = Array.from(tmp.children);
+      if (fieldOnly && oldKids.length === newKids.length && el.childNodes.length === oldKids.length && tmp.childNodes.length === newKids.length) {
+        newKids.forEach((nk, k) => { if (oldKids[k].outerHTML !== nk.outerHTML) oldKids[k].replaceWith(nk); });
+      } else {
+        el.replaceChildren(...tmp.childNodes);
+      }
       const cmax = el.querySelector(".fe-cmax");
       const br = cmax?.querySelector("br");
       W._contourRefs = {

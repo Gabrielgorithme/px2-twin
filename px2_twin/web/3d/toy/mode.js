@@ -8,7 +8,10 @@
 // into one live sample in the contract's format (live_sample.js) handed to the viewer's Animator and overlays. The
 // frame loop (core.js FrameLoop) runs real time while the hand holds the lever and slow motion (default 1/20) after
 // it lets go. A gauge at the grip (gauge.js) shows the hand force now, the sims' quasi-static value and the limit.
-// Not live yet: nut, sear, trigger (at the rear stop the lever simply stops; TOY-LATCH adds the catch), the shot.
+// TOY-LATCH: the latch (latch.js) is a second sub-model on the carriage's travel: the nut closes and the sear drops in
+// as the toy pack part=latch gives it; with the sear in, the lever runs on the hand-over's tables (the string handed
+// from the hooks to the nut), the bow is held at the build's latched state once the nut holds the string, and pushing
+// the lever to the stow stop gives the state `cocked`. Not live yet: the trigger's dynamics and the shot.
 
 import { ToyCore, FrameLoop, firstDifference, clone } from "./core.js";
 import { leverTables, cockingTable, newRow, sampleRow } from "./tables.js";
@@ -16,7 +19,8 @@ import { leverDynModel, ledgerResidual, newState as newLeverState, DEG } from ".
 import { makeLinkage } from "./linkage.js";
 import { LiveSample } from "./live_sample.js";
 import { wireGrab } from "./input.js";
-import { Gauge } from "./gauge.js";
+import { Gauge, NOTE_NUT } from "./gauge.js";
+import { latchTables, latchedLeverTables, latchModel, latchView, makeXR, handover } from "./latch.js";
 import { perf as prof } from "../perf.js";
 import { scriptFrame } from "./perf_play.js";
 
@@ -38,7 +42,28 @@ const NOTE_WHY = `Play, step 3: drag the lever and let go. The lever is a live m
   on tables baked from the sims: inertia of lever, midarm, carriage and the bow referred to the hooks; the string's
   torque from draw_force and carriage_statics, slot friction (mu 0.2, assumed) in both senses. Limbs, cams and string
   follow from the cocking table at the carriage's position. Letting go starts slow motion (the chip "time" changes it).
-  Not live yet: the latch (at the rear stop the lever simply stops), the trigger and the shot.`;
+  The latch is live too: pulled to the rear stop the nut closes and the sear drops in (toy pack part=latch, latch_contact);
+  let back, the string is handed from the hooks to the nut (STR-HAND's split) and the lever then runs unloaded; push it
+  to the stow stop and the bow is cocked. Not live yet: the trigger and the shot.`;
+const LATCH_NOTES = {
+  sweep: `Turned back before the sear got in front of the nut: the string, coming back with the carriage, pushes the nut
+    open again (the toy pack's reversal rule, from runs of latch_contact). While the nut sweeps the sear (and the
+    trigger, if the closing had moved the sear) back to rest, latch_contact moves them in 0.25° spring steps whose
+    phase depends on the history: their angles are known only to within 0.5° here (no model). The nut is the sim's.`,
+  reapproach: `Going back towards the rear stop after turning back: no run of the latch sim covers this stroke. The parts
+    are kept where the last stroke left them until the closing table's nut reaches their angle again (no model).`,
+  trigger_blocks: (L, d) => `Trigger held at ${d.toFixed(2)}°: from ${L.noCatchFrom}° on, the sear is kept out of the
+    nut's path and cannot get in front of it (latch_contact's kinematic engagement: it still gets in at ${L.catchesUpTo}°,
+    not at ${L.noCatchFrom}°). Nothing catches; let go of the lever and it snaps back. A geometric rule, not a force
+    result. The trigger is where your hand holds it (assumed); the sear's pose with the trigger held is not in the pack
+    (no model).`,
+  trigger_held: (L, d) => `Trigger held at ${d.toFixed(2)}°: below ${L.catchesUpTo}° the sear still gets in front of the
+    nut (latch_contact's geometry). Whether it would then hold the load is the trigger's break, not modelled here. The
+    sear's pose with the trigger held is not in the pack (no model).`,
+};
+function latchNote(marks, lt, L) {
+  return marks.map((m) => (typeof LATCH_NOTES[m] === "function" ? LATCH_NOTES[m](L, lt.trig ?? 0) : LATCH_NOTES[m])).filter(Boolean).join("<br>");
+}
 const NOTE_STOP = `The stop itself is not modelled: the lever arrives at the stow stop and is clamped there (angle at the
   stop, speed set to zero). The energy it arrives with is shown; where it goes (the stop's give, a rebound, the load on
   the parts) is not computed here. TOY-STOP studies that load separately.`;
@@ -54,7 +79,8 @@ export async function enterPlay(api) {
   const { S } = api;
   if (S.contract?.kind !== "v1" || !S.payload?.samples?.length) throw new Error("Play needs the build's contract v1 timeline");
   const b = encodeURIComponent(api.build || "");
-  const [pack, lpack] = await Promise.all([getJson(`/api/twin/toy_pack?build=${b}&part=cocking`), getJson(`/api/twin/toy_pack?build=${b}&part=lever`)]);
+  const [pack, lpack, latchPack] = await Promise.all([getJson(`/api/twin/toy_pack?build=${b}&part=cocking`), getJson(`/api/twin/toy_pack?build=${b}&part=lever`),
+    getJson(`/api/twin/toy_pack?build=${b}&part=latch`)]);
   const lever = pack.manifest.lever;
   const linkage = makeLinkage(lever, pack.tables.stow);
   const P = leverTables(lpack);
@@ -72,11 +98,20 @@ export async function enterPlay(api) {
     else hi = m;
   }
   const halfDeg = 0.5 * (lo + hi);
-  const presets = { rest: { th: P.th_stow, held: false }, half_draw: { th: halfDeg * DEG, held: true } };
+  const LP = latchTables(latchPack);
+  const xRof = makeXR(lever);
+  const PL = latchedLeverTables(P, lpack, LP, xRof);
+  const presets = { rest: { th: P.th_stow, held: false }, half_draw: { th: halfDeg * DEG, held: true }, cocked: { th: P.th_stow, held: false, set: "latched" } };
+  // the build's latched state as the timeline holds it through its stow segment (the nut holds the string; the bow
+  // and the latch parts are held there, only the carriage tilts)
+  const latchedTs = S.payload.samples.filter((q) => q.phase === "stow").at(-1);
   const base = S.payload.samples[0]; // the timeline's rest sample (lever stowed, string at brace)
   const live = new LiveSample(base);
   live.initBow(hooksT, `${pack.manifest.sim_versions?.draw_force ? `draw_force ${pack.manifest.sim_versions.draw_force}` : "draw_force"}; carriage_statics`);
-  const models = () => [leverDynModel(P, { lo: linkage.lo, hi: linkage.hi, presets })];
+  const models = () => {
+    const la = latchModel(LP, { lever, latchedP: PL, catchRad: P.th_catch, stowRad: P.th_stow, rearRad: P.th_rear });
+    return [leverDynModel(P, { lo: linkage.lo, hi: linkage.hi, presets, sets: { latched: PL }, follower: la }), la];
+  };
   const core = new ToyCore({ h: LEVER_H_S, models: models() });
   const lm = () => core.model("lever");
   const loop = new FrameLoop(core, { maxSubsteps: MAX_SUBSTEPS_PER_FRAME, maxFrame_s: MAX_FRAME_S, slow: SLOW_FACTORS[0] });
@@ -95,7 +130,8 @@ export async function enterPlay(api) {
     <span class="badge" id="toy-chip-holder" title="who holds the string: brace below the catch angle, the carriage hooks above it">string: brace</span>
     <span class="badge" id="toy-chip-lever" title="the lever angle (0 deg = crank along +X; stow stop to rear stop) and who holds it">lever</span>
     <span class="badge" id="toy-chip-bow" title="string force (draw_force on the hooks, toy pack)">string 0 N</span>
-    <span class="badge assumed" id="toy-chip-latch" title="latch state">latch: not in this build yet</span>
+    <span class="badge" id="toy-chip-latch" title="latch state (toy pack part=latch: latch_contact on carriage travel)">latch: open</span>
+    <button type="button" class="toy-why toy-mark" id="toy-latch-mark" hidden aria-expanded="false" title="no model here: why">≈</button>
     <button type="button" class="badge" id="toy-chip-time" title="toy time scale while the lever flies free (click: change it)">time 1×</button>
     <span class="badge" id="toy-chip-stop" hidden title="energy the lever arrived with at the stow stop (simulated, reduced model)"></span>
     <button type="button" class="toy-why toy-mark" id="toy-stop-mark" hidden aria-expanded="false" title="the stop is not modelled">!</button>
@@ -106,6 +142,7 @@ export async function enterPlay(api) {
     <span class="toy-sp"></span>
     <button type="button" class="va-ib" id="toy-reset" title="back to rest (stowed): a teleport, not a motion">Reset</button>
     <button type="button" class="va-ib" id="toy-half" title="the lever held at half draw by the hand: a teleport, not a motion">Half draw</button>
+    <button type="button" class="va-ib" id="toy-cocked" title="cocked: latched, the nut holds the string, lever stowed (a teleport, not a motion)">Cocked</button>
     <button type="button" class="va-ib" id="toy-leave" title="back to the timeline">Timeline</button>
     <div class="toy-note" id="toy-note" hidden></div>`;
   if (tlrow) tlrow.style.display = "none"; // the page CSS sets display on it: [hidden] would not hide it
@@ -122,6 +159,8 @@ export async function enterPlay(api) {
   };
   $("toy-why").addEventListener("click", () => toggleNote("why", NOTE_WHY, $("toy-why")));
   $("toy-stop-mark").addEventListener("click", () => toggleNote("stop", NOTE_STOP, $("toy-stop-mark")));
+  let latchMarks = [];
+  $("toy-latch-mark").addEventListener("click", () => toggleNote("latch", latchNote(latchMarks, core.state.parts.latch, LP), $("toy-latch-mark")));
   $("toy-chip-time").addEventListener("click", () => {
     const i = SLOW_FACTORS.indexOf(loop.slow);
     loop.setSlow(SLOW_FACTORS[(i + 1) % SLOW_FACTORS.length]);
@@ -134,7 +173,25 @@ export async function enterPlay(api) {
   api.useLive(live.payload);
   let pl = null;
   let drawn = null; // what is on screen: nothing is re-placed or redrawn while the lever stands still
-  const gaugeV = { F: 0, onHooks: false, qsPull: 0, qsReturn: 0 };
+  const gaugeV = { F: 0, onHooks: false, qsPull: 0, qsReturn: 0, why: null, note: null };
+  const row2 = newRow(hooksT);
+  let lastView = null;
+  // rear-pin x where the cocking table's Tp equals v (Tp falls monotonically along x on the hooks: checked here)
+  const tpOff = hooksT.cols.Tp_N.off;
+  for (let i = 1; i < hooksT.n; i++) if (!(hooksT.data[i * hooksT.width + tpOff] < hooksT.data[(i - 1) * hooksT.width + tpOff])) throw new Error("cocking table Tp not monotone");
+  const xAtTp = (v) => {
+    const d = hooksT.data, w = hooksT.width;
+    let i = 0, j = hooksT.n - 1;
+    if (v >= d[tpOff]) return hooksT.x0;
+    if (v <= d[j * w + tpOff]) return hooksT.x1;
+    while (j - i > 1) {
+      const m = (i + j) >> 1;
+      if (d[m * w + tpOff] >= v) i = m;
+      else j = m;
+    }
+    const a = d[i * w + tpOff], b = d[j * w + tpOff];
+    return hooksT.x0 + (i + (a - v) / (a - b)) / hooksT.inv;
+  };
   const gripScreen = () => {
     const node = S.anim?.rigid?.lever?.nodes?.[0]?.mesh;
     if (!node || !pl) return null;
@@ -156,7 +213,7 @@ export async function enterPlay(api) {
     shownText[id] = t;
     $(id).textContent = t;
   };
-  let hud = null; // what the last drawn frame has to show: { theta, held, onHooks }
+  let hud = null; // what the last drawn frame has to show: { theta, held, holder, latch, marks }
   function hudTick(now, force) {
     if (!force && now - lastTick < 100) return false;
     if (!force && !pending.size && !hud) return false;
@@ -166,7 +223,11 @@ export async function enterPlay(api) {
       gauge.place(gripScreen());
       gauge.update(gaugeV, now, true);
       setText("toy-chip-lever", `lever ${hud.theta.toFixed(1)}° · ${hud.held ? "hand" : "free"}`);
-      setText("toy-chip-holder", `string: ${hud.onHooks ? "hooks" : "brace"}`);
+      setText("toy-chip-holder", `string: ${hud.holder === "hooks+nut" ? "hooks + nut" : hud.holder}`);
+      setText("toy-chip-latch", `latch: ${hud.latch}`);
+      $("toy-chip-latch").dataset.state = hud.latch;
+      latchMarks = hud.marks;
+      $("toy-latch-mark").hidden = hud.marks.length === 0;
       setText("toy-chip-bow", `string ${live.sample.scalars.string_force_N.value.toFixed(1)} N`);
       hud = null;
     }
@@ -178,32 +239,49 @@ export async function enterPlay(api) {
   function render(alpha = 1, force = true, now = 0, inFrame = false) {
     const p = core.state.parts.lever, q = core.prev.parts.lever;
     const theta = q.x + (p.x - q.x) * alpha; // drawn: between the last two states
-    const sig = `${theta}|${p.held}|${p.tau}`;
+    const lq = core.state.parts.latch;
+    const sig = `${theta}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}`;
     lastDrew = false;
     if (!force && sig === drawn) return;
     drawn = sig;
     lastDrew = true;
     // TOY-PERF: the frame's stages are timed (perf.time: nothing but one boolean check unless ?perf=1)
-    const onHooks = theta >= linkage.catchDeg;
+    const lt = lq;
+    const holder = lt.holder;
+    const onHooks = holder === "hooks" || holder === "hooks+nut";
+    let view = null;
     prof.time("toy.live", () => {
       pl = linkage.place(theta);
       live.set(pl);
-      if (onHooks) {
+      view = latchView(LP, lt); // the latch at the state (a pose has no in-between either: drawn at the last step)
+      let share = 1; // the carriage's share of the string's force (the hand-over), scales the quasi-static hand values
+      gaugeV.why = gaugeV.note = null;
+      if (holder === "nut") {
+        live.setBowHeld(latchedTs, "the nut holds the string: the build's latched state, as the timeline's stow segment holds it");
+        gaugeV.why = "string on the nut";
+        gaugeV.note = NOTE_NUT;
+      } else if (onHooks) {
         sampleRow(hooksT, pl.xR, row);
-        live.setBow(row);
+        if (holder === "hooks+nut") share = (view.F_carriage_N ?? 0) / row[hooksT.cols.string_force_N.off];
+        if (holder === "hooks+nut") {
+          // shared by the teeth and the nut: the bow at the draw where draw_force's Tp equals the hand-over's Tp
+          live.setBow(sampleRow(hooksT, xAtTp(handover(LP, lt.t).Tp), row2));
+        } else live.setBow(row);
       } else live.setBow(null);
       const F = p.tau / P.grip_m; // the hand now (the state, not interpolated: a force has no in-between)
       gaugeV.F = F;
       gaugeV.onHooks = onHooks;
-      gaugeV.qsPull = onHooks ? row[hooksT.cols.pull_hand_N.off] : 0;
-      gaugeV.qsReturn = onHooks ? row[hooksT.cols.return_hand_N.off] : 0;
-      live.setHand({ F, gripMm, qsPull: gaugeV.qsPull, qsReturn: gaugeV.qsReturn, qsSrc, onHooks });
+      gaugeV.qsPull = onHooks ? row[hooksT.cols.pull_hand_N.off] * share : 0;
+      gaugeV.qsReturn = onHooks ? row[hooksT.cols.return_hand_N.off] * share : 0;
+      live.setHand({ F, gripMm, qsPull: gaugeV.qsPull, qsReturn: gaugeV.qsReturn, qsSrc: share === 1 ? qsSrc : `${qsSrc} x the hand-over's carriage share (statics linear in the load)`, onHooks });
+      live.setLatch(view, { holder: holder === "nut" ? "nut" : holder === "brace" ? "brace" : "carriage", hoPhase: lt.searIn ? (holder === "hooks" ? "carriage" : holder === "hooks+nut" ? "carriage+nut" : "nut") : null, tmm: lt.t });
     });
+    lastView = view;
     // TOY-PERF: the fast path (only what moved is placed, the bow only when it changed) and, in the frame loop, the
     // render in this same frame; a forced redraw after something else changed the scene takes the full update
     api.applyLive(live.payload, fullNext ? null : { fast: true, now: inFrame });
     fullNext = false;
-    hud = { theta, held: p.held, onHooks };
+    hud = { theta, held: p.held, holder, latch: lt.cocked ? "cocked" : lt.latch, marks: view.marks };
     prof.time("toy.hud", () => hudTick(now, force));
   }
 
@@ -377,16 +455,19 @@ export async function enterPlay(api) {
     core.push({ kind: "reset", name });
     core.step(1);
     lm().ev.length = 0; // the events shown are those since the reset
+    core.happened.length = 0; // the latch's events too
     evSeen = 0;
     loop.acc = 0;
     loop.scale = 1;
     $("toy-chip-stop").hidden = true;
     $("toy-stop-mark").hidden = true;
+    $("toy-latch-mark").hidden = true;
     render();
   };
   $("toy-leave").addEventListener("click", () => leave());
   $("toy-reset").addEventListener("click", () => doReset("rest"));
   $("toy-half").addEventListener("click", () => doReset("half_draw"));
+  $("toy-cocked").addEventListener("click", () => doReset("cocked"));
 
   // ---------------------------------------------------------------- PX2V.toy (tests drive step(n) / frame(dt) directly)
   const toy = {
@@ -402,8 +483,8 @@ export async function enterPlay(api) {
     // step(n): n substeps; the parts are drawn at the new state
     step(n = 1) {
       core.step(n);
+      showEvents(); // queued first: the forced render's read-out tick writes them (a test step is a forced tick)
       render();
-      showEvents();
       return clone(core.state);
     },
     events: () => ({ log: clone(core.log), happened: clone(core.happened), lever: clone(lm().ev) }),
@@ -420,6 +501,16 @@ export async function enterPlay(api) {
       loop.released();
     },
     reset: (name = "rest") => doReset(name),
+    // TOY-LATCH: the trigger held by the user at deg (null: let go). No trigger dynamics: it only decides the catch
+    trigger(deg) {
+      core.push({ kind: "trigger", part: "latch", value: deg });
+    },
+    LP,
+    PL,
+    xRof,
+    latch: () => clone(core.state.parts.latch),
+    latchView: () => clone(lastView),
+    happened: () => clone(core.happened),
     // the test clock: pause the page's own rAF clock, then drive frames of dt seconds through the same frame loop
     pause(on = true) {
       paused = on;
@@ -435,7 +526,7 @@ export async function enterPlay(api) {
     pose(thetaDeg) {
       const p = core.state.parts.lever;
       const th = thetaDeg * DEG;
-      Object.assign(p, newLeverState(P, th), { x: thetaDeg, v: 0, held: true, target: lm().holdTarget(th), ramp: null });
+      Object.assign(p, newLeverState(lm().sets[p.set], th), { x: thetaDeg, v: 0, held: true, target: lm().holdTarget(th, p.set), ramp: null });
       core.prev = clone(core.state);
       render();
       return clone(live.sample);

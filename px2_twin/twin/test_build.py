@@ -245,3 +245,24 @@ def test_pick_differs_from_strbal_only_in_the_shot(pick, res):
     assert sp["dry_fire"]["v_bolt_mps"] != ss["dry_fire"]["v_bolt_mps"]
     for k in ("stored_energy_J", "peak_full_nut_kink_N", "latched", "hooks", "rear_stop_N"):
         assert pick.summary["build"][k] == res.summary["build"][k], k
+
+
+def test_sized_uses_the_as_built_tip_assembly():
+    """E37-SWITCH: p2_sized's shot takes BOW-CAD's tip assembly (73.08 g per side) through tip_assembly_mass; the cam keeps
+    its record, and p2_pick (the comparison row) keeps the CAD-01 rest + cam."""
+    from px2_twin.core.cad_import import load_snapshot
+
+    snap = json.loads((REPO / "data" / "cad_snapshots" / "2026-12-14_BOW-CAD.json").read_text(encoding="utf-8"))
+    as_built = snap["tip_assembly_g_per_side"]["with_pom_spacers"]
+    out = {}
+    for name in ("p2_sized", "p2_pick"):
+        defn = B.load_definition(name)
+        design = B.build_design(defn)
+        out[name] = B.cam_mass_overrides(defn, design, load_snapshot(B._v(defn, "cad_snapshot")))
+    assert B.load_definition("p2_sized")["tip_assembly_mass"]["value"] == as_built == 73.08
+    assert out["p2_sized"]["tip_assembly_total"]["value"] == as_built
+    assert out["p2_sized"]["tip_assembly_total"]["provenance"] == "assumed"
+    for k in ("cam_mass", "cam_I_axle", "cam_com_local"):
+        assert out["p2_sized"][k] == out["p2_pick"][k], k
+    rec = json.loads(CAM_REC_1213.read_text(encoding="utf-8"))["components"]["A. Cam-1/LeftCam-1"]
+    assert abs(out["p2_pick"]["tip_assembly_total"]["value"] - (63.060808 - 19.167941 + rec["mass_g"])) < 1e-6
