@@ -101,6 +101,17 @@ Rework run (12-16 23:28-23:42, after the TOY-SHELL-FIX cherry-pick and the lever
 time: `tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_toy_lever.py` 3 passed;
 `px2_twin/web/3d/test_toy_shell.py` 7 passed (test_default_unchanged_and_play_mode included).
 
+Rework 12-17, rehearsal of the orchestrator's merge state (scratch worktree = this branch merged with main, its
+cache = main's p2_sized / p2_pick builds copied from the merge tree, no lever pack): both builds warm from disk in
+about 90 s (the step that failed twice); the server's warm-up bake started at 04:15:02 and wrote
+`p2_sized_559229…_toy_lever` in 1066 s (below-normal priority, PC at 90-100 % CPU; measured), the fixture's
+`wait_toy_pack` then let the tests run: `test_toy_shell.py` all passed except `test_toy_warm_starts_the_lever_bake_once`
+(its 60 s window held the new 15 s quiet start: the quiet start now applies only to a service that reports warm
+threads, as the real one does; it passed alone, and with the fix) - Play's first-use test: preparing at the click,
+Play on after 44.7 s (fake bake 25 s), 1 bake for 2 clicks + 1 request, mechanism_geometry 33.43 s during the bake
+vs 34.98 s before, latch_geometry 0.05 / 0.02 s; `test_toy_lever.py` 3 passed. A second race found under load (the
+lock outliving the pack by up to the 1 s pause poll) is closed: a ready pack drops its bake's lock at once.
+
 ## Next steps
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 

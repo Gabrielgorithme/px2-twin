@@ -58,12 +58,24 @@ def _tree(pid: int) -> list[Any]:
         return []
 
 
-def _suspend(pid: int, on: bool) -> None:
-    for p in _tree(pid):
+def _suspend(pid: int, on: bool, done: dict[int, Any] | None = None) -> None:
+    """Suspend (or resume) the process tree. With ``done`` (pid -> process, kept by the caller), a suspend skips
+    the processes already suspended and records the new ones (the venv launcher may start its interpreter between
+    two calls), and a resume also resumes every recorded one, then forgets them."""
+    procs = _tree(pid)
+    if not on and done:
+        procs = list({q.pid: q for q in [*done.values(), *procs]}.values())
+    for q in procs:
+        if on and done is not None and q.pid in done:
+            continue
         try:
-            p.suspend() if on else p.resume()
+            q.suspend() if on else q.resume()
+            if on and done is not None:
+                done[q.pid] = q
         except Exception:  # noqa: BLE001  (ended meanwhile)
             pass
+    if not on and done is not None:
+        done.clear()
 
 
 def warming_builds(service: Any) -> list[str]:
@@ -186,6 +198,7 @@ class ToyBaker:
     def _reap(self, job: dict[str, Any], poll_s: float = 1.0) -> None:
         """Wait for the bake; meanwhile suspend it while the twin service warms a build, resume it after."""
         proc = job["proc"]
+        held: dict[int, Any] = {}  # the processes of the tree this pause suspended
         while True:
             try:
                 proc.wait(poll_s)
@@ -193,13 +206,14 @@ class ToyBaker:
             except subprocess.TimeoutExpired:
                 pass
             busy = warming_builds(self.service) if self.service is not None else []
-            if busy and not job.get("paused"):
-                job["paused"] = busy[0]
-                self.pauses += 1
-                _suspend(proc.pid, True)
-            elif not busy and job.get("paused"):
+            if busy:
+                if not job.get("paused"):
+                    job["paused"] = busy[0]
+                    self.pauses += 1
+                _suspend(proc.pid, True, held)  # every poll: a process that appeared since is suspended too
+            elif job.get("paused"):
                 job["paused"] = None
-                _suspend(proc.pid, False)
+                _suspend(proc.pid, False, held)
         _drop_lock(job)
 
     def warm_after(self, service: Any, build: str, poll_s: float = 2.0, give_up_s: float = 3600.0,
