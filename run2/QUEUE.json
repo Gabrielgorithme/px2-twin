@@ -212,6 +212,22 @@
    ]
   },
   {
+   "id": "TWIN-SPEED",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_twin_api.py px2_twin/web/3d/test_perf.py tests/test_line_endings.py",
+   "title": "Twin speed (coordinator 12-17, measured): no on-the-fly gzip of binaries (px2.glb pre-compressed once), /api/fe_fields cached on its file signature, FE stress colours close to the materials view's cost",
+   "spec": "run2/specs/TWIN-SPEED.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Server: binaries are not gzipped on the fly (binary types excluded, JSON at about level 5), px2.glb and the other large static binaries are served pre-compressed from a cache keyed on mtime and size with correct headers, and /api/fe_fields is served from a cache keyed by _fe_files_signature() and its query; the answers' content is unchanged and a test shows a changed FE file changes the answer.",
+    "FE colours: the cause of the extra triangles and per-step uploads in FE lite / FE full is found with numbers and cut; px2_twin/web/3d/test_perf.py passes with every bound unchanged (ratio_fe_on_vs_off <= 1.15, fe_uploads_per_step_vs_off); no bound loosened.",
+    "Twin look unchanged (locked since 12-09): any visual change only as an off-by-default option.",
+    "docs/handoffs/TWIN-SPEED.md: plain summary first, a measured before/after table (load times cold and warm; frame ms and triangles for materials / FE lite / FE full; uploads per sample), the cause found, and ## Decisions."
+   ]
+  },
+  {
    "id": "TOY-SHELL-FIX",
    "tier": 1,
    "mode": "auto",
