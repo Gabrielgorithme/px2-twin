@@ -68,6 +68,46 @@
    `OUTLINE_READ_POSE` (CAD-A2's Load pose). Checked: with the old poses the output equals the committed JSON exactly.
    Alternative: keep the bug and re-read the outline from the CAD in the new pose (more work, same result).
 
+9. **`LIMB_CROWN_OFFSET` kept** (`px2_twin/web/3d/animate.js`, session 3). The twin animates the limb from its own
+   draw-force states (rigid root clamp, `p2_sized` / `p2_pick`), which never see the crown; without the offset the
+   drawn free length still goes 0.43–0.93 mm into the crown (CAD-TOUCH's measurement). The redrawn CAD limb does not
+   change the animated one. It goes when the twin's draw force uses the crown + TPU root (a twin model change, not this
+   task). Alternative: remove it now (the twin would show the limb through the crown again).
+10. **FE-LIMB's caveat block on the limb fields kept, re-worded.** The field is FE-LIMB's rigid-clamp beam field
+   (latched 0.764 %, E35); the drawn limb now follows the crown + TPU model (0.729 % at E37). The old reason ("solved
+   before your 12-14 edit") no longer holds, but the field still comes from a different root model than the drawn
+   shape, so the marker stays with that reason. Alternative: drop it (would present the field as made for this shape).
+
+## Old vs new limb results (session 3)
+
+"Old" is what the twin and the limb checks use today: the rigid root clamp (`p2_sized`, take-up 0.71 mm, E37), and for
+the CAD the 12-14 CAD-TOUCH limb. "New" is the model the redrawn limb follows: STR-REPOSE's crown f_R300e + TPU pad
+(`docs/str_repose/summary.json`, simulated), and the CAD as now drawn (measured, `docs/cad/LIMB-PATH.md`). The CAD
+path itself feeds no simulation: every changed number below comes from the change of root model (rigid clamp to crown
++ TPU) that the drawn shape now shows, and from the re-posed cams. Changes over 1 % in **bold**.
+
+| Result | Old | New | Change | What it touches |
+|---|---|---|---|---|
+| peak limb strain, full draw (rigid clamp is the 0.77 % rule's basis), % | 0.7492 (rigid, margin 1.028) | 0.7291 at s 22.0 (crown + TPU, margin 1.056) | **−2.7 %** | none: the rule stays on the rigid 0.7492 (conservative); the twin's FE-LIMB field (latched 0.764 %, E35, rigid) is kept and keeps its caveat |
+| rear-stop strain, % (0.81 accepted) | 0.7766 | 0.7578 | **−2.4 %** | none (same rule basis) |
+| TPU pad contact, full draw | twin 0 N; CAD-TOUCH CAD 1.32 mm press | 221.5 N/limb, s 5.1–18.9, press 1.11 mm (sim); CAD 1.08 mm, s 5.2–18.1 (measured) | **new contact** | the pad now carries load as designed (CAD-TOUCH's 1.32 mm came from the S-bend, not from a simulation) |
+| TPU pad contact, brace | twin 0 N; CAD-TOUCH CAD 1.32 mm | 186.4 N/limb, press 0.874 mm (sim); CAD 0.876 mm (measured) | **new contact** | as above |
+| crown contact, full draw / brace | twin: crown not modelled; CAD-TOUCH CAD 0 mm³ (limb bent away) | 742.4 N at s 22.0 / 330.8 N at s 15.4 (sim); CAD touch 0.68 / 0.023 mm³, ≤ 0.007 mm deep | **crown force +34 % vs crown-only beam (552.3 N)** | crown FE below |
+| crown FE, limb compression face under f_R300e, full draw, % | −0.694 (LIMB-CROWN2 nominal, margin 1.110) | −0.695 (LIMB-CROWN2's own preloaded-cushion case, 2D FE) to **−0.711 (estimate from the nominal row: bending −0.668 × 0.7291/0.7207 = −0.676, contact −0.026 × 742.4/552.3 = −0.035)** | +0.1 % to **+2.4 %** | still under 0.77 (margin 1.083–1.108); the upper estimate is past LIMB-CROWN2's 0.70 design target (not a limit). Not re-solved here: idea below |
+| draw force: peak / latched hook, N (E37) | 387.8 / 384.1 | 393.3 / 389.7 | **+1.4 % / +1.5 %** | latch, hand force, rear stop (next rows) |
+| rear stop, string on the hook seat, N | 422.0 | 426.6 | **+1.1 %** | rear stop on the holders ≈ 466.9 N vs 600 N, margin 1.285 (was 1.299), scaled, estimate |
+| worst hand force, N (120 N limit) | 93.5 | ≈ 94.8 (scaled with the latched load, estimate) | **+1.4 %** | margin 1.266 (was 1.284) |
+| stored energy, J (E37) | 16.217 | 16.521 | **+1.9 %** | bolt energy up by about the same share (not re-run); the 11 J floor reading improves slightly |
+| full-draw string Tp / cable Ts, N | 209.4 / 601.7 | 212.7 / 610.9 | **+1.6 % / +1.5 %** | static only; the shot peaks (cam H1 fatigue 0.900, already a FAIL on its own task) come from shot_dynamics on the twin build and were not re-run |
+| cam axle, full draw, B mm | twin (−65.096, 85.373); CAD-A2 (−65.087, 84.963) | sim (−65.305, 85.833); CAD (−65.3115, 85.7683) | 0.90 mm from CAD-A2 | strings and cables re-posed (done, session 2) |
+| cam axle, brace, B mm | twin (−71.163, 128.011); CAD-A2 (−70.505, 125.428) | sim (−71.148, 128.000); CAD (−71.1482, 127.9893) | 2.65 mm from CAD-A2 | as above (Gabriel 12-16 yes) |
+| cam angle mates Load / Preload, ° | 41.979 / 130.588 (CAD-A2) | 42.751 / 124.788 | **+0.77° / −5.80°** | CAD only |
+| cable wrap on the cam, brace / full, mm | 18.039 / 33.382 | 18.034 / 33.416 | +0.1 % | none |
+
+Sensitivity of the new pose (STR-REPOSE, checked): E 35 vs 37, TPU overlap 1.10 vs 0.85 mm, root mesh ×2 move the
+axles ≤ 0.007 mm and the full-draw strain ≤ 0.0024 points (negligible, checked); the root segment end at s 24 moves the
+Load axle 0.204 mm (the largest input; CAD measured 0.065 mm from the nominal).
+
 ## Next steps (for the next session)
 
 Done and saved in sessions 1–2: both limb parts, A. Riser and PX2 mates, the cam angles (both sides), the six string
