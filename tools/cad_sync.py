@@ -127,7 +127,11 @@ def _cyl_match(a: list[float], b: list[float], len_tol: float, size_tol: float) 
     """Same cylinder: radius within size_tol, axis parallel, axis lines within len_tol of each other."""
     if abs(a[0] - b[0]) > max(size_tol, 1e-3):
         return False
-    da, db = a[4:7], b[4:7]
+    # LIMB-TWIN: the record rounds the axis to 5 decimals, so normalise it (a tilted axis such as the limb's tip pin,
+    # (-0.35461, 0.93501, 0), has |d|^2 = 0.999992 and did not match itself before)
+    na = math.sqrt(sum(x * x for x in a[4:7])) or 1.0
+    nb = math.sqrt(sum(x * x for x in b[4:7])) or 1.0
+    da, db = [x / na for x in a[4:7]], [x / nb for x in b[4:7]]
     dot = abs(sum(x * y for x, y in zip(da, db)))
     if dot < 1 - 1e-6:
         return False
@@ -591,6 +595,10 @@ def accept_parts(ref: dict, rec: dict, names: list[str], by: str, reg: dict) -> 
         if k in names or k.split("@")[0] in names or (n is not None and n in names):
             ref["parts"][k] = dict(v, source=f"{rec['date']} {rec['tag']} read, accepted by {by}")
             done.append(k)
+    # LIMB-TWIN: a part named here that the read no longer holds (deleted in the CAD by that task) leaves the reference
+    for k in [k for k in ref["parts"] if k not in rec["parts"] and (k in names or k.split("@")[0] in names)]:
+        del ref["parts"][k]
+        done.append(f"{k} (removed)")
     ref["updated"] = _dt.date.today().isoformat()
     return done
 
