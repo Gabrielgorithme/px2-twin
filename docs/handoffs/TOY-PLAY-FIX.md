@@ -112,6 +112,16 @@ Play on after 44.7 s (fake bake 25 s), 1 bake for 2 clicks + 1 request, mechanis
 vs 34.98 s before, latch_geometry 0.05 / 0.02 s; `test_toy_lever.py` 3 passed. A second race found under load (the
 lock outliving the pack by up to the 1 s pause poll) is closed: a ready pack drops its bake's lock at once.
 
+Final targeted run, rework 12-17 (this worktree, one pytest at a time, 05:04-05:36, PC loaded):
+`tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_toy_lever.py` 3 passed; `px2_twin/web/3d/test_toy_shell.py`
+8 passed, 2 failed under load, then both passed alone: `test_play_first_use_from_empty_toy_cache` (in the loaded run
+mechanism_geometry took 51.8 s, longer than the 25 s fake bake, so the check found the bake over; alone: Play on
+after 48.6 s, 1 bake, mechanism_geometry 36.44 s during vs 35.61 s before, latch_geometry 0.04 / 0.03 s) and
+`test_bake_yields_to_twin_warm_ups` (alone: passed; hardened anyway: the pause now also suspends a process of the tree
+that appears during it, the venv launcher's interpreter, and resumes every one it held; the three bake unit tests
+pass after it). The rehearsal worktree `C:/PX2work/scratch/tpf_merge` (detached, ~30 MB cache) is left for the
+coordinator to remove.
+
 ## Next steps
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
