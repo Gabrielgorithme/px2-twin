@@ -5,6 +5,7 @@
 // is fetched once). The lines are WebGL 1-pixel lines (crisp at any zoom), posed like the outlines of looks.js:
 // their matrix is the part mesh's matrix, copied before every render, so they follow the part through the cycle.
 import * as THREE from "three";
+import { LIMB_CROWN_OFFSET } from "./animate.js";
 
 const PULL = 0.9985; // view-space pull toward the eye (0.15 % of the distance): no fighting with the part's own faces
 export const FE_MESH_COLOURS = {
@@ -17,11 +18,86 @@ export const FE_MESH_COLOURS = {
 // dark and black themes and dark edges on the light theme (VIEW-MESH's pick); "white" / "black" force one colour.
 export const FE_MESH_EDGES = ["auto", "white", "black"];
 
-function meshMaterial({ color, opacity }) {
+// TWIN-SPEED: the limbs' root / tip mesh lines (fe_limb_root.js) are posed here, on the graphics card, by the limb's
+// own rule (Animator.poseLimbPoints, the same steps in the same order): each line vertex carries its CAD-pose point
+// (position), its station on the CAD centreline (lrSt) and its offset from it (lrOff); per step only uniforms change
+// (the posed centreline, its cumulative lengths and node tangents, the tip matrix). Before, the CPU posed 4 x 39 540
+// points and uploaded 4 x 474 kB a step (1.9 MB of the 2.1 MB FE-on step upload, measured 12-17). Every FE mesh line
+// material carries this code with uLrOn = 0 (one program, "px2-femesh", for the parts' lines and the limbs' lines).
+export const LR_NMAX = 128; // centreline points held in uniforms (vec4 x LR_NMAX + vec4 x LR_NMAX / 4)
+const fl = (x) => (Number.isInteger(x) ? `${x}.0` : `${x}`);
+const crownGlsl = (o) => `
+float lrCrownOffset(float s) {
+  float up = clamp((s - ${fl(o.s_start)}) / (${fl(o.s_full)} - ${fl(o.s_start)}), 0.0, 1.0);
+  float dn = clamp((${fl(o.s_end)} - s) / (${fl(o.s_end)} - ${fl(o.s_hold)}), 0.0, 1.0);
+  return ${fl(o.amp_mm)} * min(0.5 - 0.5 * cos(3.141592653589793 * up), 0.5 - 0.5 * cos(3.141592653589793 * dn));
+}`;
+export const LR_VERT_PARS = `
+uniform float uLrOn;                 // 0: the line's own position (parts' FE mesh); 1: posed as the limb
+uniform vec4 uLrC[${LR_NMAX}];       // posed centreline: x, y, then the node tangent tx, ty
+uniform vec4 uLrL[${LR_NMAX / 4}];   // cumulative lengths along it, four per vec4
+uniform int uLrN;                    // points in use (below 2: the limb is not posed, the CAD pose is drawn)
+uniform vec4 uLrPar;                 // s0, sT, k (= Lsim / Lcad), Lsim
+uniform float uLrCrown;              // crownSign
+uniform float uLrHasTip;
+uniform mat4 uLrTip;                 // limb-tip pose (lb.tip.M)
+attribute float lrSt;
+attribute float lrOff;
+float lrL(int i) { return uLrL[i >> 2][i & 3]; }
+${crownGlsl(LIMB_CROWN_OFFSET)}
+vec3 lrPose(vec3 p0) {
+  if (uLrOn < 0.5 || uLrN < 2) return p0;
+  float s = lrSt;
+  if (s <= uLrPar.x) return p0;
+  if (s >= uLrPar.y && uLrHasTip > 0.5) return (uLrTip * vec4(p0, 1.0)).xyz;
+  float sd = min(uLrPar.w, (s - uLrPar.x) * uLrPar.z);
+  int n = uLrN;
+  int i = n - 2;
+  if (sd < lrL(n - 1)) {
+    int lo = 0, hi = n - 2;
+    for (int it = 0; it < 8; it++) {   // 2^8 > LR_NMAX: animate.js along()'s binary search
+      if (lo >= hi) break;
+      int mid = (lo + hi) >> 1;
+      if (lrL(mid + 1) < sd) lo = mid + 1; else hi = mid;
+    }
+    i = lo;
+  }
+  float l = lrL(i + 1) - lrL(i);
+  if (l == 0.0) l = 1.0;
+  float t = (sd - lrL(i)) / l;
+  vec4 a = uLrC[i], b = uLrC[i + 1];
+  vec2 q = a.xy + (b.xy - a.xy) * t;
+  float tc = clamp(t, 0.0, 1.0);
+  vec2 tg = a.zw + (b.zw - a.zw) * tc;
+  float tl = length(tg);
+  if (tl == 0.0) tl = 1.0;
+  tg /= tl;
+  float nn = lrOff + (uLrCrown != 0.0 ? uLrCrown * lrCrownOffset(sd) : 0.0);
+  return vec3(q.x - nn * tg.y, q.y + nn * tg.x, p0.z);
+}
+`;
+
+// One set of pose uniforms (one per limb; the parts' lines share one set with uLrOn = 0).
+export function limbPoseUniforms() {
+  return {
+    uLrOn: { value: 0 }, uLrC: { value: new Float32Array(4 * LR_NMAX) }, uLrL: { value: new Float32Array(LR_NMAX) },
+    uLrN: { value: 0 }, uLrPar: { value: new THREE.Vector4() }, uLrCrown: { value: 0 }, uLrHasTip: { value: 0 },
+    uLrTip: { value: new THREE.Matrix4() },
+  };
+}
+
+// The FE mesh line material; `pose` is the uniform set (limbPoseUniforms) of the limb whose lines it draws.
+export function meshMaterial({ color, opacity }, pose = limbPoseUniforms()) {
   const m = new THREE.LineBasicMaterial({ color, opacity, transparent: true, depthWrite: false, toneMapped: false });
+  m.userData.lrPose = pose;
+  m.userData.lrSrc = { color, opacity };
   m.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader.replace("#include <project_vertex>",
-      `#include <project_vertex>\n  mvPosition.xyz *= ${PULL};\n  gl_Position = projectionMatrix * mvPosition;`);
+    Object.assign(sh.uniforms, pose);
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", `#include <common>\n${LR_VERT_PARS}`)
+      .replace("#include <begin_vertex>", "vec3 transformed = lrPose(vec3(position));")
+      .replace("#include <project_vertex>",
+        `#include <project_vertex>\n  mvPosition.xyz *= ${PULL};\n  gl_Position = projectionMatrix * mvPosition;`);
   };
   m.customProgramCacheKey = () => "px2-femesh";
   return m;

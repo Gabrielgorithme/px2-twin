@@ -18,6 +18,7 @@
 // length as section rings.
 import * as THREE from "three";
 import { limbRootStateAt } from "./limb_load.js";
+import { LR_NMAX, limbPoseUniforms, meshMaterial } from "./fe_mesh.js";
 
 const HW = 12.5; // half-width of the 25 mm flat
 const RR = 2.5; // edge round radius (= half the thickness)
@@ -413,13 +414,18 @@ export class LimbRootView {
     const pts = this._points(anim, lb, sign, segs);
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(pts.P0), 3));
+    // TWIN-SPEED: station and offset per point, for the pose on the graphics card (fe_mesh.js lrPose)
+    g.setAttribute("lrSt", new THREE.BufferAttribute(Float32Array.from(pts.st), 1));
+    g.setAttribute("lrOff", new THREE.BufferAttribute(Float32Array.from(pts.off), 1));
     const line = new THREE.LineSegments(g, null);
     line.name = `limbroot-mesh:${lb.node}`;
     line.matrixAutoUpdate = false;
     line.raycast = noRaycast;
     line.frustumCulled = false;
     this.meshGroup.add(line);
-    return { line, ...pts, nSegments: segs.length / 2 };
+    const pose = limbPoseUniforms();
+    pose.uLrOn.value = 1;
+    return { line, ...pts, nSegments: segs.length / 2, pose, mats: new Map(), cpuPosed: false };
   }
 
   _attach(anim) {
@@ -443,6 +449,44 @@ export class LimbRootView {
   _dispose(r) {
     this.meshGroup.remove(r.lines.line);
     r.lines.line.geometry.dispose();
+    for (const m of r.lines.mats.values()) m.dispose();
+  }
+
+  // TWIN-SPEED: the rig's own copy of the FE mesh line material `mesh` (same colour and opacity, same program), whose
+  // pose uniforms are this limb's; null when `mesh` is not an FE mesh material (then the lines take it as before).
+  _lineMat(r, mesh) {
+    const src = mesh?.userData?.lrSrc;
+    if (!src) return null;
+    let m = r.lines.mats.get(mesh);
+    if (!m) {
+      m = meshMaterial(src, r.lines.pose);
+      r.lines.mats.set(mesh, m);
+    }
+    return m;
+  }
+
+  // TWIN-SPEED: the limb's current pose into the rig's line uniforms (no upload: uniforms only). False when the posed
+  // centreline has more points than the uniforms hold (then the CPU poses the lines, as before).
+  _poseUniforms(lb, U) {
+    const ps = lb.posed;
+    if (!ps) {
+      U.uLrN.value = 0; // the CAD pose, as poseLimbPoints without a pose
+      return true;
+    }
+    const n = ps.C.length;
+    if (n > LR_NMAX || n < 2) return false;
+    const C = U.uLrC.value, L = U.uLrL.value;
+    for (let i = 0; i < n; i++) {
+      C[4 * i] = ps.C[i][0]; C[4 * i + 1] = ps.C[i][1]; C[4 * i + 2] = ps.T[i][0]; C[4 * i + 3] = ps.T[i][1];
+      L[i] = ps.LS[i];
+    }
+    U.uLrN.value = n;
+    U.uLrPar.value.set(lb.s0, lb.sT, ps.k, lb.Lsim);
+    U.uLrCrown.value = ps.crownSign || 0;
+    const Mt = lb.tip?.M;
+    U.uLrHasTip.value = Mt ? 1 : 0;
+    if (Mt) U.uLrTip.value.copy(Mt);
+    return true;
   }
 
   // ---------------------------------------------------------------- painting
@@ -497,8 +541,19 @@ export class LimbRootView {
     // on their own serial, so FE colours alone no longer pose ~4 x 40 k points a step for lines nobody sees
     if (withLines && r.lineSerial !== lb.poseSerial) {
       const la = r.lines.line.geometry.attributes.position;
-      anim.poseLimbPoints(lb, r.lines.P0, r.lines.st, r.lines.off, la.array);
-      la.needsUpdate = true;
+      // TWIN-SPEED: posed on the graphics card from uniforms when its material can (fe_mesh.js lrPose); the CPU path
+      // (4 x 474 kB uploaded a step) only for a centreline longer than the uniforms or a foreign line material
+      const gpu = r.lines.line.material?.userData?.lrPose === r.lines.pose && this._poseUniforms(lb, r.lines.pose);
+      r.lines.pose.uLrOn.value = gpu ? 1 : 0;
+      if (!gpu) {
+        anim.poseLimbPoints(lb, r.lines.P0, r.lines.st, r.lines.off, la.array);
+        la.needsUpdate = true;
+        r.lines.cpuPosed = true;
+      } else if (r.lines.cpuPosed) {
+        la.array.set(r.lines.P0); // back to the CAD-pose points the shader poses
+        la.needsUpdate = true;
+        r.lines.cpuPosed = false;
+      }
       r.lineSerial = lb.poseSerial;
     }
     if (r.serial === lb.poseSerial && (!this.smooth || r.normals)) return false;
@@ -559,7 +614,11 @@ export class LimbRootView {
       for (const p of Object.values(r.patches)) p.visible = show;
       if (show) this._showState(r, stn);
       r.lines.line.visible = !!mesh && vis;
-      if (mesh && r.lines.line.material !== mesh) r.lines.line.material = mesh;
+      const lm = mesh ? this._lineMat(r, mesh) || mesh : null;
+      if (lm && r.lines.line.material !== lm) {
+        r.lines.line.material = lm;
+        r.lineSerial = -1; // the new material's pose uniforms (or the CPU path) are filled at this pose
+      }
       const rPosed = show || (mesh && vis) ? this._pose(anim, r, !!mesh && vis) : false;
       posed = rPosed || posed;
       const reindexed = this._setIndex(r);
