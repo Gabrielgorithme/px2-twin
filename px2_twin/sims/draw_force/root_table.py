@@ -14,6 +14,12 @@ The grid is filled on demand, one exact solve per grid point the first time a st
 process: the queries follow the draw path, so a few hundred to a few thousand grid points are solved, not the whole
 box (a full 21 450-point box took more than 20 min on the shared PC, 12-17).
 
+The grid points solved by a p2_sized build are stored in ``data/twin/root_table/<key>.json`` (``fill_store``) and read
+when the table is first made in a process, so a build with an empty cache (the merge suite) does not solve them again;
+a grid point the file does not hold is still solved on demand. The stored values are the exact solves themselves
+(JSON floats round-trip exactly), so a stored and a fresh grid give the same numbers. The key holds the root option,
+EI, thickness and the axes: another option or grid gets its own file (or none).
+
 Only the shooting iterations use the table. At each solved state, draw_force still calls the exact RootModel once for
 the diagnostics (contact forces, root strain, root energy). Accuracy: test_root_table.py, and LIMB-TWIN's handoff
 (table against exact on a whole p2_sized solve).
@@ -22,14 +28,17 @@ the diagnostics (contact forces, root strain, root energy). Accuracy: test_root_
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 from dataclasses import asdict
+from pathlib import Path
 
 import numpy as np
 
 from px2_twin.sims.draw_force.root import RootModel, RootOption
 
 TABLE_VERSION = "1"
+STORE = Path(__file__).resolve().parents[3] / "data" / "twin" / "root_table"
 # grid: covers the p2_sized / p2_pick solves at E35-E40 with margin (one p2_sized crown + TPU solve at E37 spans
 # m -104 416 .. -9 188 N mm, v -216 .. +88 N, p 38 .. 1 590 N, both limbs). The stencil needs one grid line beyond each
 # query, so the axes run past zero (a first grid from p 0 sent every brace query, p < 200 N, to the exact solve).
@@ -113,4 +122,28 @@ def get_table(opt: RootOption, ei: float, t: float) -> RootTable:
     tab = _MEM.get(key)
     if tab is None:
         tab = _MEM[key] = RootTable(opt, ei, t, key)
+        f = STORE / f"{key}.json"
+        if f.is_file():
+            d = json.loads(f.read_text(encoding="utf-8"))
+            if d.get("key") == key:
+                for i, j, k, *r in d["points"]:
+                    tab.vals[(int(i), int(j), int(k))] = None if r[0] is None else (float(r[0]), float(r[1]), float(r[2]))
     return tab
+
+
+def store(tab: RootTable, note: str = "") -> Path:
+    """Write the table's solved grid points (merged with the stored ones) to data/twin/root_table/<key>.json."""
+    f = STORE / f"{tab.key}.json"
+    pts = dict(tab.vals)
+    if f.is_file():
+        for i, j, k, *r in json.loads(f.read_text(encoding="utf-8"))["points"]:
+            pts.setdefault((int(i), int(j), int(k)), None if r[0] is None else tuple(r))
+    rows = [[i, j, k, *(v if v is not None else (None, None, None))] for (i, j, k), v in sorted(pts.items())]
+    STORE.mkdir(parents=True, exist_ok=True)
+    doc = {"format": "px2.draw_force.root_table", "key": tab.key, "table_version": TABLE_VERSION,
+           "provenance": "simulated: exact RootModel solves at the grid points (shorten mm, w mm, th rad at s_j)",
+           "axes": {"m_Nmm": [float(M_AX[0]), float(M_AX[-1]), len(M_AX)], "v_N": [float(V_AX[0]), float(V_AX[-1]), len(V_AX)],
+                    "p_N": [float(P_AX[0]), float(P_AX[-1]), len(P_AX)]},
+           "note": note, "n_points": len(rows), "points": rows}
+    f.write_text(json.dumps(doc, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    return f

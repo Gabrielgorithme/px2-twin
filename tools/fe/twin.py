@@ -51,9 +51,10 @@ def manifest_entries(manifest_path: Path | None = None) -> list[dict]:
 
 
 def mesh_set_info(mesh_set: str | None = None) -> dict:
-    """The twin mesh set (default: the build p2_pick's set in meshes/index.json): id, folder, glb path and hash."""
+    """The twin mesh set (default: the design build p2_sized's set in meshes/index.json, LIMB-TWIN; p2_pick's before):
+    id, folder, glb path and hash."""
     idx = json.loads((WEB3D / "meshes" / "index.json").read_text(encoding="utf-8"))
-    ms = mesh_set or idx.get("builds", {}).get("p2_pick") or idx["default"]
+    ms = mesh_set or idx.get("builds", {}).get("p2_sized") or idx.get("builds", {}).get("p2_pick") or idx["default"]
     d = WEB3D / "meshes" / ms
     if not (d / "px2.glb").exists():
         raise FEError(f"twin mesh set '{ms}' not found under {WEB3D / 'meshes'} (known: {', '.join(idx['ids'])})")

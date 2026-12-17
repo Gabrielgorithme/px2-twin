@@ -416,13 +416,7 @@ NC = [
      "note": "CAD tip grip in draw_force (TipGrip): the load transfer from the LimbClamp is not modelled; masked",
      "beam_region": "tip"},
 ]
-ACCURACY = {"level": "caveat",
-            "note": "crown + TPU stress model on the 12-14 limb shape; the redrawn limb is not in the twin yet",
-            "remove_in": "LIMB-TWIN",
-            "why": ("TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH; re-worded by LIMB-TWIN 12-17): the field is the "
-                    "crown f_R300e + TPU root beam (STR-REPOSE's model, the one LIMB-PATH drew the CAD limb from), "
-                    "shown on the 12-14 limb mesh because the twin's limb tip model (free length 182, 11-29 snapshot) "
-                    "cannot place LIMB-PATH's limb (grip at s 212); take this block out when the twin shows that limb")}
+
 
 
 def register():
@@ -458,7 +452,6 @@ def register():
             scaling={"mode": "none", "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between "
                      "brace and latched; strain not linear in the end force): baked per state"},
             not_converged=[dict(n) for n in NC],
-            accuracy=dict(ACCURACY),
         ))
     MANIFEST_D.write_text(json.dumps({"entries": entries}, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {MANIFEST_D} ({len(entries)} entries)")
