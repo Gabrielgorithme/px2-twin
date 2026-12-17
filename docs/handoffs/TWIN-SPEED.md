@@ -133,7 +133,12 @@ wrapped and each upload matched by size to the scene's buffers (`scratch/fe_cost
    (`test_fe_display_meshes_drawn_in_vertex_cache_order`) keeps the call in place.
 
 ## Tests
-Round 2 (main merged in, 12-17): `px2_twin/web/3d/test_perf.py` and the other targeted files, see the closing block.
+Round 2 (main merged in, 12-17/18, CPU 97-100 % from other sessions during most runs):
+- `px2_twin/web/3d/test_perf.py`: 6 passed (harness `ratio_fe_on_vs_off` 1.046 at 97 % CPU; 0.9995 in an earlier run
+  of the harness alone); new static test `test_fe_display_meshes_drawn_in_vertex_cache_order`.
+- `tests/test_twin_api.py`: 17 passed. In the first run at 100 % CPU, `test_cache_memory_disk_and_timings` failed
+  on its wall-clock guard (cached hit 2.3 s against 1 s); run alone: passed (0.251 s), then the whole file passed.
+- `tests/test_line_endings.py`: 4 passed.
 Round 1, all with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest`, one at a time, CPU 80-100 % from other agents:
 - `tests/test_twin_api.py`: 16 passed, 1 failed under load (`test_cache_memory_disk_and_timings`, cached hit 1.079 s
   vs 1.0 s); rerun alone: passed (0.868 s). This task does not change the timeline route (its kept gzip bytes pass
