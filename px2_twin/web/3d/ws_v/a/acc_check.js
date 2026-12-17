@@ -27,7 +27,6 @@ export async function runAccCheck() {
   V.setSample(100);
   // the catalog is read once at boot (viewer.js loadCatalog), before the FE colours are shown: after a swap, show the
   // FE colours afresh (effort, then FE) and move the sample, as a fresh visit would draw them
-  let sample = 100;
   const settle = async () => {
     document.querySelector('#va-colour [data-colour="effort"]')?.click();
     await wait(200);
@@ -36,27 +35,12 @@ export async function runAccCheck() {
       await wait(50);
       if (Object.values(fe.state).some((x) => x.kind === "fe")) break;
     }
-    V.setSample(sample + 1); await wait(150); V.setSample(sample);
+    V.setSample(101); await wait(150); V.setSample(100);
     V.refreshEffort?.();
     await wait(400);
   };
   await settle();
-  let entry = fe.activeEntry(sample, S.payload);
-  // TEMPORARY (Gabriel 12-16: "Ok for temporary measures like this if you judge them useful and don't affect the final
-  // product"; TWIN-MESH): while the cam carries its real "approximate"/"caveat" mark (FE-CAM's pre-edit solves), the
-  // part active at sample 100 is already tagged; step along the animation to the next sample whose active FE part has
-  // no real mark and run every step below there, unchanged. REMOVE IN TWIN-REVIEW-FIX, together with the cam marks.
-  const realTagged = (part) => (fe.catalog?.fields || []).some((f) => f.part === part && f.accuracy);
-  const nFrames = S.contract?.frames?.length || 0;
-  for (let k = 101; k < nFrames - 1 && realTagged(entry?.summary?.part); k++) {
-    sample = k;
-    V.setSample(sample); await wait(60);
-    V.refreshEffort?.();
-    entry = fe.activeEntry(sample, S.payload);
-  }
-  if (sample !== 100) await settle();
-  entry = fe.activeEntry(sample, S.payload);
-  res.sample = sample;
+  const entry = fe.activeEntry(100, S.payload);
   res.part = entry?.summary?.part || null;
   res.entry_kind = entry?.kind || null;
   if (!res.part) return { pass: false, error: "no active FE entry", ...res };
@@ -71,10 +55,16 @@ export async function runAccCheck() {
   const original = fe.catalog;
   // the real tags on main: every real mark must carry the note of a field that has "accuracy" in the real catalog
   const realTips = new Set((original.fields || []).filter((f) => f.accuracy).map((f) => `${f.accuracy.level}${f.accuracy.note ? `: ${f.accuracy.note}` : ""}`));
-  const realOk = () => allMarks().filter((m) => !isTest(m)).every((m) => realTips.has(m.title));
+  // TWIN-REVIEW-FIX: the shot model's "upper estimate" marks (bolt speed, bolt energy; ws/panels.js shotEstimateNote)
+  // are real marks too, outside the FE hosts; every other real mark must carry a real field's note
+  const shotMark = (m) => m.dataset.level === "upper estimate" && !m.closest(HOSTS) && m.title.startsWith("upper estimate: the shot model");
+  const badReal = () => allMarks().filter((m) => !isTest(m) && !shotMark(m) && !realTips.has(m.title));
+  const realOk = () => badReal().length === 0;
   res.real_tagged_fields = (original.fields || []).filter((f) => f.accuracy).map((f) => f.id);
   if ((original.fields || []).some((f) => f.part === res.part && f.accuracy)) return { pass: false, error: "the active part is already tagged on main", ...res };
   res.base = { marks: marks().length, real_marks: allMarks().length, real_ok: realOk(), elements: count() };
+  res.base.shot_marks = allMarks().filter(shotMark).length;
+  res.base.bad_real = badReal().slice(0, 5).map((m) => m.title.slice(0, 80));
 
   // tagged
   const tagged = JSON.parse(JSON.stringify(original));

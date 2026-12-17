@@ -4,13 +4,16 @@
 // shot clock, s -> ms, and formatting), listed in the README.
 
 export const CHANNELS = {
-  // key: [where, field, unit, label]
-  F: ["scalar", "string_force_N", "N", "Draw force (string on the nut or hooks)"],
-  draw: ["scalar", "draw_mm", "mm", "Draw"],
-  hand: ["scalar", "carriage_hand_N", "N", "Hand force on the lever grip"],
+  // key: [where, field, unit, label, over-travel field]
+  // TWIN-REVIEW-FIX: past full draw, toward the rear stop (the cocking peak), the main field is absent and the sample
+  // carries the same quantity of draw_force's / carriage_statics' solved over-travel states under its own name; the
+  // curves read it there, so the stretch is drawn (it never replaces a value the main field has)
+  F: ["scalar", "string_force_N", "N", "Draw force (string on the nut or hooks)", "string_force_overtravel_N"],
+  draw: ["scalar", "draw_mm", "mm", "Draw", "draw_mm_overtravel"],
+  hand: ["scalar", "carriage_hand_N", "N", "Hand force on the lever grip", "carriage_hand_overtravel_N"],
   Tp: ["scalar", "Tp_N", "N", "String tension per half"],
   Ts: ["scalar", "Ts_N", "N", "Cable tension"],
-  strain: ["scalar", "limb_strain_pct", "%", "Limb surface strain"],
+  strain: ["scalar", "limb_strain_pct", "%", "Limb surface strain", "limb_strain_overtravel_pct"],
   E: ["scalar", "limb_energy_J", "J", "Energy stored in the limbs"],
   cam: ["scalar", "cam_phi_deg", "deg", "Cam angle"],
   t: ["scalar", "time_s", "s", "Time since release"],
@@ -25,9 +28,10 @@ export const CHANNELS = {
   clamp: ["force", "tip_on_limb_left", "N", "Limb-tip clamp load (left)"],
 };
 
-function pick(s, where, field) {
+function pick(s, where, field, alt = null) {
   if (where === "scalar") {
-    const v = s.scalars ? s.scalars[field] : null;
+    let v = s.scalars ? s.scalars[field] : null;
+    if ((!v || typeof v !== "object" || typeof v.value !== "number") && alt && s.scalars) v = s.scalars[alt];
     if (!v || typeof v !== "object" || typeof v.value !== "number") return null;
     return { value: v.value, basis: v.basis, provenance: v.provenance, source: v.source };
   }
@@ -45,10 +49,10 @@ function pick(s, where, field) {
 export function readChannels(payload) {
   const out = {};
   const S = payload.samples || [];
-  for (const [key, [where, field, unit, label]] of Object.entries(CHANNELS)) {
+  for (const [key, [where, field, unit, label, alt]] of Object.entries(CHANNELS)) {
     const ch = { key, field, unit, label, idx: [], u: [], y: [], basis: [], phase: [], prov: [] };
     S.forEach((s, i) => {
-      const r = pick(s, where, field);
+      const r = pick(s, where, field, alt);
       if (!r) return;
       ch.idx.push(i);
       ch.u.push(s.u);
@@ -64,9 +68,9 @@ export function readChannels(payload) {
 
 // The value of one payload sample (the one under the cursor), with its labels; null when the sample has none.
 export function sampleValue(payload, i, key) {
-  const [where, field] = CHANNELS[key];
+  const [where, field, , , alt] = CHANNELS[key];
   const s = payload.samples[i];
-  return s ? pick(s, where, field) : null;
+  return s ? pick(s, where, field, alt) : null;
 }
 
 // Pairs (x channel, y channel) over the samples that carry both, for the plots in physical axes.
