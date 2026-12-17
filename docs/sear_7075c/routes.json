@@ -1,0 +1,1253 @@
+{
+ "_labels": "geometry simulated (2D, frame B, from the twin's outlines); energies simulated (TRIG-STOPS2 release model) with\nan assumed inertia scaling; TPU law, its limits and every allowable assumed; forces from the laws are hand values on\nsimulated energies; FE values quoted from SEAR-CHK are simulated (linear, scaled by force).",
+ "inertia": {
+  "I_7075_kg_m2": 3.295948280254777e-07,
+  "I_4140_today_kg_m2": 4.6751283267151855e-07,
+  "I_trig_stops2_kg_m2": 3.2442878341445156e-07,
+  "I_centre_7075": 3.0995910828025474e-08,
+  "I_cheek_side_7075": 2.9859891719745225e-07,
+  "share_centre_7075": 0.09404246727327131,
+  "share_cheek_side_7075": 0.9059575327267286,
+  "share_steel_parts_7075": 0.7666261073140023,
+  "I_roller_needles": 1.8607999999999998e-07,
+  "I_roller_assy": 2.26002e-07,
+  "share_roller_needles": 0.5645719658732509,
+  "share_roller_assy": 0.6856964393340845,
+  "mass_plates_7075_g": 2.497
+ },
+ "design_energy_Nmm": {
+  "408": 246.9947639996354,
+  "600": 402.62154619452764,
+  "factor_vs_trig_stops2": 1.0040437560960789,
+  "slope_dE_per_dI": 0.25394880792852537
+ },
+ "allowables_assumed": {
+  "7075": {
+   "Sy_min": 460.0,
+   "Sy_typ": 503.0,
+   "fat25k_R0": 369.8,
+   "bearing": 250.0,
+   "b_basquin": -0.143
+  },
+  "Kt_pin": 3.0,
+  "fretting": 1.5,
+  "dowel3": {
+   "static": 1300.0,
+   "fat25k": 992.0
+  },
+  "axle2": {
+   "static": 1200.0,
+   "fat25k": 700.0
+  },
+  "7075_fatigue_50k_R0": 334.9
+ },
+ "linear_law_note": "for any stop with stiffness ~ E_c/t: F_stiff x eps_floor = 2 U sqrt(143.5/54.3) / t",
+ "R1": {
+  "pad": {
+   "A_mm2": 35.0,
+   "w_mm": 7.0,
+   "L_cap_mm": 5.0,
+   "t_pad_mm": 1.625
+  },
+  "rows": {
+   "408_floor": {
+    "strain": 0.4,
+    "stroke_mm": 0.65,
+    "F_N": 760.2,
+    "dowel_MPa": 570.0,
+    "cap_h_needed_mm": 1.05,
+    "cradle_bearing_MPa": 33.9,
+    "F_lock_pin_optionA_N": 1405.1,
+    "lock_hole_bearing_cheek_MPa": 267.6,
+    "lock_hole_edge_fatigue_MPa": 550.8
+   },
+   "408_stiff": {
+    "strain": 0.246,
+    "stroke_mm": 0.4,
+    "F_N": 1235.8,
+    "dowel_MPa": 926.6,
+    "cap_h_needed_mm": 1.34,
+    "cradle_bearing_MPa": 55.2,
+    "F_lock_pin_optionA_N": 2284.3,
+    "lock_hole_bearing_cheek_MPa": 435.1,
+    "lock_hole_edge_fatigue_MPa": 895.4
+   },
+   "600_floor": {
+    "strain": 0.511,
+    "stroke_mm": 0.83,
+    "F_N": 970.6,
+    "dowel_MPa": 727.7,
+    "cap_h_needed_mm": 1.06,
+    "cradle_bearing_MPa": 43.3,
+    "F_lock_pin_optionA_N": 1794.0,
+    "lock_hole_bearing_cheek_MPa": 341.7,
+    "lock_hole_edge_fatigue_MPa": 703.2
+   },
+   "600_stiff": {
+    "strain": 0.314,
+    "stroke_mm": 0.51,
+    "F_N": 1577.8,
+    "dowel_MPa": 1183.0,
+    "cap_h_needed_mm": 1.36,
+    "cradle_bearing_MPa": 70.4,
+    "F_lock_pin_optionA_N": 2916.4,
+    "lock_hole_bearing_cheek_MPa": 555.5,
+    "lock_hole_edge_fatigue_MPa": 1143.2
+   }
+  },
+  "radial_build_mm": 3.18,
+  "freed_radial_space_mm": 3.25,
+  "lock_pin_net_section_needed_per_cheek_mm2": 13.9,
+  "lock_pin_net_section_optionA_per_cheek_mm2": 5.74
+ },
+ "R2": {
+  "energy_exponent_F_vs_U": 0.519,
+  "stress_per_N_of_stop_force": {
+   "as_drawn": 0.5783,
+   "T1_full_tooth": 0.4775,
+   "T1_hollow_tension": 0.4327,
+   "cheek_m_tooth": 0.299
+  },
+  "tooth_7075": {
+   "408N_floor_54.3": {
+    "F_N": 685.6,
+    "as_drawn_MPa": 396.5,
+    "T1_full_tooth_MPa": 327.4,
+    "T1_hollow_tension_MPa": 296.7,
+    "cheek_m_tooth_MPa": 205.0,
+    "u_T1": 0.885,
+    "u_as_drawn": 1.072
+   },
+   "600N_floor_54.3": {
+    "F_N": 892.6,
+    "as_drawn_MPa": 516.2,
+    "T1_full_tooth_MPa": 426.2,
+    "T1_hollow_tension_MPa": 386.2,
+    "cheek_m_tooth_MPa": 266.8,
+    "u_T1": 0.927,
+    "u_as_drawn": 1.122
+   },
+   "408N_stiff_143.5": {
+    "F_N": 1052.9,
+    "as_drawn_MPa": 608.9,
+    "T1_full_tooth_MPa": 502.8,
+    "T1_hollow_tension_MPa": 455.6,
+    "cheek_m_tooth_MPa": 314.8,
+    "u_T1": 1.36,
+    "u_as_drawn": 1.647
+   },
+   "600N_stiff_143.5": {
+    "F_N": 1411.5,
+    "as_drawn_MPa": 816.2,
+    "T1_full_tooth_MPa": 674.0,
+    "T1_hollow_tension_MPa": 610.8,
+    "cheek_m_tooth_MPa": 422.0,
+    "u_T1": 1.465,
+    "u_as_drawn": 1.774
+   }
+  },
+  "reel_sweep_T1_7075": [
+   {
+    "E_c": 54.3,
+    "F600_N": 879.7,
+    "F408_N": 685.7,
+    "T1_600_MPa": 420.1,
+    "T1_408_MPa": 327.4,
+    "u_T1_600_vs_460": 0.913,
+    "u_T1_408_vs_25k": 0.885
+   },
+   {
+    "E_c": 60.0,
+    "F600_N": 934.4,
+    "F408_N": 718.2,
+    "T1_600_MPa": 446.2,
+    "T1_408_MPa": 343.0,
+    "u_T1_600_vs_460": 0.97,
+    "u_T1_408_vs_25k": 0.927
+   },
+   {
+    "E_c": 65.0,
+    "F600_N": 978.2,
+    "F408_N": 744.5,
+    "T1_600_MPa": 467.1,
+    "T1_408_MPa": 355.5,
+    "u_T1_600_vs_460": 1.016,
+    "u_T1_408_vs_25k": 0.961
+   },
+   {
+    "E_c": 70.0,
+    "F600_N": 1017.5,
+    "F408_N": 770.4,
+    "T1_600_MPa": 485.9,
+    "T1_408_MPa": 367.9,
+    "u_T1_600_vs_460": 1.056,
+    "u_T1_408_vs_25k": 0.995
+   },
+   {
+    "E_c": 75.0,
+    "F600_N": 1052.4,
+    "F408_N": 794.3,
+    "T1_600_MPa": 502.6,
+    "T1_408_MPa": 379.3,
+    "u_T1_600_vs_460": 1.093,
+    "u_T1_408_vs_25k": 1.026
+   },
+   {
+    "E_c": 80.0,
+    "F600_N": 1085.7,
+    "F408_N": 817.1,
+    "T1_600_MPa": 518.5,
+    "T1_408_MPa": 390.2,
+    "u_T1_600_vs_460": 1.127,
+    "u_T1_408_vs_25k": 1.055
+   },
+   {
+    "E_c": 90.7,
+    "F600_N": 1153.1,
+    "F408_N": 864.3,
+    "T1_600_MPa": 550.7,
+    "T1_408_MPa": 412.8,
+    "u_T1_600_vs_460": 1.197,
+    "u_T1_408_vs_25k": 1.116
+   },
+   {
+    "E_c": 110.0,
+    "F600_N": 1255.3,
+    "F408_N": 939.6,
+    "T1_600_MPa": 599.4,
+    "T1_408_MPa": 448.7,
+    "u_T1_600_vs_460": 1.303,
+    "u_T1_408_vs_25k": 1.213
+   },
+   {
+    "E_c": 143.5,
+    "F600_N": 1411.5,
+    "F408_N": 1053.9,
+    "T1_600_MPa": 674.0,
+    "T1_408_MPa": 503.3,
+    "u_T1_600_vs_460": 1.465,
+    "u_T1_408_vs_25k": 1.361
+   }
+  ],
+  "reel_cap_for_T1_MPa": 63.3,
+  "lock_pin_optionA_7075": {
+   "408N_floor_54.3": {
+    "F_stop_N": 685.6,
+    "F_lock_pin_N": 969.8,
+    "bearing_cheek_MPa": 184.7,
+    "hole_edge_net_x_Kt3_x_fret_MPa": 380.1,
+    "u": 1.028
+   },
+   "408N_stiff_143.5": {
+    "F_stop_N": 1052.9,
+    "F_lock_pin_N": 1489.2,
+    "bearing_cheek_MPa": 283.7,
+    "hole_edge_net_x_Kt3_x_fret_MPa": 583.8,
+    "u": 1.579
+   },
+   "600N_floor_54.3": {
+    "F_stop_N": 892.6,
+    "F_lock_pin_N": 1262.5,
+    "bearing_cheek_MPa": 240.5,
+    "hole_edge_net_x_Kt3_x_fret_MPa": 494.9,
+    "u": 0.962
+   },
+   "600N_stiff_143.5": {
+    "F_stop_N": 1411.5,
+    "F_lock_pin_N": 1996.4,
+    "bearing_cheek_MPa": 380.3,
+    "hole_edge_net_x_Kt3_x_fret_MPa": 782.6,
+    "u": 1.521
+   }
+  },
+  "lock_pin_force_per_N_stop": 1.4144,
+  "notes": "R2 keeps TRIG-STOPS2's sleeve, dowel and lobe step; the step's lock-pin wall is fixed by option A only."
+ },
+ "R3": {
+  "R_s_liner_mm": 24.963,
+  "t_liner_mm": 3.2,
+  "h_hook_mm": 3.0,
+  "R_eff_mm": 4.071,
+  "a_contact_deg": -34.0,
+  "roller_moves_away_from_trigger_pivot_monotonic": true,
+  "roller_path": [
+   {
+    "a_deg": 3.5,
+    "r_roller_from_trigger_pivot_mm": 14.388
+   },
+   {
+    "a_deg": 1.5,
+    "r_roller_from_trigger_pivot_mm": 14.754
+   },
+   {
+    "a_deg": -0.5,
+    "r_roller_from_trigger_pivot_mm": 15.124
+   },
+   {
+    "a_deg": -2.5,
+    "r_roller_from_trigger_pivot_mm": 15.498
+   },
+   {
+    "a_deg": -4.5,
+    "r_roller_from_trigger_pivot_mm": 15.876
+   },
+   {
+    "a_deg": -6.5,
+    "r_roller_from_trigger_pivot_mm": 16.256
+   },
+   {
+    "a_deg": -8.5,
+    "r_roller_from_trigger_pivot_mm": 16.637
+   },
+   {
+    "a_deg": -10.5,
+    "r_roller_from_trigger_pivot_mm": 17.021
+   },
+   {
+    "a_deg": -12.5,
+    "r_roller_from_trigger_pivot_mm": 17.404
+   },
+   {
+    "a_deg": -14.5,
+    "r_roller_from_trigger_pivot_mm": 17.789
+   },
+   {
+    "a_deg": -16.5,
+    "r_roller_from_trigger_pivot_mm": 18.172
+   },
+   {
+    "a_deg": -18.5,
+    "r_roller_from_trigger_pivot_mm": 18.556
+   },
+   {
+    "a_deg": -20.5,
+    "r_roller_from_trigger_pivot_mm": 18.938
+   },
+   {
+    "a_deg": -22.5,
+    "r_roller_from_trigger_pivot_mm": 19.319
+   },
+   {
+    "a_deg": -24.5,
+    "r_roller_from_trigger_pivot_mm": 19.698
+   },
+   {
+    "a_deg": -26.5,
+    "r_roller_from_trigger_pivot_mm": 20.075
+   },
+   {
+    "a_deg": -28.5,
+    "r_roller_from_trigger_pivot_mm": 20.449
+   },
+   {
+    "a_deg": -30.5,
+    "r_roller_from_trigger_pivot_mm": 20.82
+   },
+   {
+    "a_deg": -32.5,
+    "r_roller_from_trigger_pivot_mm": 21.189
+   },
+   {
+    "a_deg": -34.5,
+    "r_roller_from_trigger_pivot_mm": 21.554
+   },
+   {
+    "a_deg": -36.5,
+    "r_roller_from_trigger_pivot_mm": 21.915
+   },
+   {
+    "a_deg": -38.5,
+    "r_roller_from_trigger_pivot_mm": 22.273
+   },
+   {
+    "a_deg": -40.5,
+    "r_roller_from_trigger_pivot_mm": 22.626
+   },
+   {
+    "a_deg": -42.5,
+    "r_roller_from_trigger_pivot_mm": 22.975
+   },
+   {
+    "a_deg": -44.5,
+    "r_roller_from_trigger_pivot_mm": 23.32
+   },
+   {
+    "a_deg": -46.5,
+    "r_roller_from_trigger_pivot_mm": 23.659
+   },
+   {
+    "a_deg": -48.5,
+    "r_roller_from_trigger_pivot_mm": 23.994
+   }
+  ],
+  "rows": {
+   "408_floor": {
+    "deepest_deg": -40.94,
+    "penetration_mm": 1.24,
+    "strain": 0.388,
+    "F_N": 499.4,
+    "arm_mm": 10.035,
+    "T_stop_Nmm": 5011.9,
+    "margin_to_leg_reach_deg": 7.56
+   },
+   "408_stiff": {
+    "deepest_deg": -38.67,
+    "penetration_mm": 0.84,
+    "strain": 0.263,
+    "F_N": 735.6,
+    "arm_mm": 10.174,
+    "T_stop_Nmm": 7484.3,
+    "margin_to_leg_reach_deg": 9.83
+   },
+   "600_floor": {
+    "deepest_deg": -42.47,
+    "penetration_mm": 1.507,
+    "strain": 0.471,
+    "F_N": 668.9,
+    "arm_mm": 9.936,
+    "T_stop_Nmm": 6646.2,
+    "margin_to_leg_reach_deg": 6.03
+   },
+   "600_stiff": {
+    "deepest_deg": -39.7,
+    "penetration_mm": 1.022,
+    "strain": 0.32,
+    "F_N": 987.7,
+    "arm_mm": 10.112,
+    "T_stop_Nmm": 9987.6,
+    "margin_to_leg_reach_deg": 8.8
+   }
+  },
+  "loads": {
+   "408_floor": {
+    "needles_N": 276.5,
+    "needle_s0": 5.16,
+    "axle_N": 217.5,
+    "axle_MPa": 418.9,
+    "cheek_lug_N_each": 78.5,
+    "cheek_lug_net_x_Kt3_MPa": 67.3,
+    "cheek_lug_with_fretting_MPa": 100.9,
+    "lock_pin_today_N": 109.6,
+    "lock_hole_edge_fatigue_MPa": 45.5,
+    "trigger_pivot_radial_N": 499.4
+   },
+   "408_stiff": {
+    "needles_N": 407.3,
+    "needle_s0": 3.5,
+    "axle_N": 320.3,
+    "axle_MPa": 617.1,
+    "cheek_lug_N_each": 115.6,
+    "cheek_lug_net_x_Kt3_MPa": 99.1,
+    "cheek_lug_with_fretting_MPa": 148.6,
+    "lock_pin_today_N": 163.7,
+    "lock_hole_edge_fatigue_MPa": 67.9,
+    "trigger_pivot_radial_N": 735.6
+   },
+   "600_floor": {
+    "needles_N": 370.4,
+    "needle_s0": 3.85,
+    "axle_N": 291.3,
+    "axle_MPa": 561.1,
+    "cheek_lug_N_each": 105.1,
+    "cheek_lug_net_x_Kt3_MPa": 90.1,
+    "cheek_lug_with_fretting_MPa": 135.2,
+    "lock_pin_today_N": 145.4,
+    "lock_hole_edge_fatigue_MPa": 60.3,
+    "trigger_pivot_radial_N": 668.9
+   },
+   "600_stiff": {
+    "needles_N": 546.9,
+    "needle_s0": 2.61,
+    "axle_N": 430.1,
+    "axle_MPa": 828.6,
+    "cheek_lug_N_each": 155.2,
+    "cheek_lug_net_x_Kt3_MPa": 133.0,
+    "cheek_lug_with_fretting_MPa": 199.6,
+    "lock_pin_today_N": 218.4,
+    "lock_hole_edge_fatigue_MPa": 90.6,
+    "trigger_pivot_radial_N": 987.7
+   }
+  },
+  "clearance": {
+   "sear_body_vs_hook_min_mm": 0.205,
+   "roller_vs_hook_before_contact_min_mm": 0.091,
+   "roller_vs_hook_at_rim_rest_any_trigger_min_mm": 0.537,
+   "env_min_mm": {
+    "tensioner": 16.872,
+    "midarm": 0.0,
+    "pin_C": 25.053,
+    "nut_sweep": 2.123,
+    "spring_coil": 15.357,
+    "spring_leg_sweep": 9.857
+   },
+   "env_note": "'midarm' is not in the sear/trigger band: the sear's own roller and cheek lugs cross it on every shot (look at the open roller positions); listed for completeness"
+  },
+  "hook_trigger_frame_angles_deg": [
+   -27.04,
+   -0.53
+  ],
+  "hook_outline_trigger_rest_frame": [
+   [
+    -193.656,
+    -5.348
+   ],
+   [
+    -193.589,
+    -5.217
+   ],
+   [
+    -193.524,
+    -5.087
+   ],
+   [
+    -193.46,
+    -4.955
+   ],
+   [
+    -193.396,
+    -4.824
+   ],
+   [
+    -193.333,
+    -4.692
+   ],
+   [
+    -193.271,
+    -4.56
+   ],
+   [
+    -193.209,
+    -4.427
+   ],
+   [
+    -193.148,
+    -4.294
+   ],
+   [
+    -193.089,
+    -4.161
+   ],
+   [
+    -193.029,
+    -4.027
+   ],
+   [
+    -192.971,
+    -3.893
+   ],
+   [
+    -192.914,
+    -3.759
+   ],
+   [
+    -192.857,
+    -3.624
+   ],
+   [
+    -192.801,
+    -3.489
+   ],
+   [
+    -192.746,
+    -3.353
+   ],
+   [
+    -192.691,
+    -3.218
+   ],
+   [
+    -192.638,
+    -3.082
+   ],
+   [
+    -192.585,
+    -2.945
+   ],
+   [
+    -192.533,
+    -2.809
+   ],
+   [
+    -192.482,
+    -2.672
+   ],
+   [
+    -192.431,
+    -2.534
+   ],
+   [
+    -192.382,
+    -2.397
+   ],
+   [
+    -192.333,
+    -2.259
+   ],
+   [
+    -192.285,
+    -2.121
+   ],
+   [
+    -192.238,
+    -1.983
+   ],
+   [
+    -192.192,
+    -1.844
+   ],
+   [
+    -192.146,
+    -1.705
+   ],
+   [
+    -192.101,
+    -1.566
+   ],
+   [
+    -192.057,
+    -1.426
+   ],
+   [
+    -192.014,
+    -1.287
+   ],
+   [
+    -191.972,
+    -1.147
+   ],
+   [
+    -191.931,
+    -1.007
+   ],
+   [
+    -191.89,
+    -0.866
+   ],
+   [
+    -191.85,
+    -0.726
+   ],
+   [
+    -191.811,
+    -0.585
+   ],
+   [
+    -191.773,
+    -0.443
+   ],
+   [
+    -191.736,
+    -0.302
+   ],
+   [
+    -191.699,
+    -0.161
+   ],
+   [
+    -191.664,
+    -0.019
+   ],
+   [
+    -191.629,
+    0.123
+   ],
+   [
+    -191.595,
+    0.265
+   ],
+   [
+    -191.562,
+    0.408
+   ],
+   [
+    -191.529,
+    0.55
+   ],
+   [
+    -191.498,
+    0.693
+   ],
+   [
+    -191.467,
+    0.836
+   ],
+   [
+    -191.437,
+    0.979
+   ],
+   [
+    -191.408,
+    1.122
+   ],
+   [
+    -191.38,
+    1.266
+   ],
+   [
+    -191.353,
+    1.41
+   ],
+   [
+    -191.326,
+    1.553
+   ],
+   [
+    -191.301,
+    1.697
+   ],
+   [
+    -191.276,
+    1.841
+   ],
+   [
+    -191.252,
+    1.986
+   ],
+   [
+    -191.229,
+    2.13
+   ],
+   [
+    -191.207,
+    2.274
+   ],
+   [
+    -191.185,
+    2.419
+   ],
+   [
+    -191.165,
+    2.564
+   ],
+   [
+    -191.145,
+    2.709
+   ],
+   [
+    -191.126,
+    2.854
+   ],
+   [
+    -191.108,
+    2.999
+   ],
+   [
+    -191.091,
+    3.144
+   ],
+   [
+    -191.075,
+    3.289
+   ],
+   [
+    -191.059,
+    3.434
+   ],
+   [
+    -191.045,
+    3.58
+   ],
+   [
+    -191.031,
+    3.725
+   ],
+   [
+    -191.018,
+    3.871
+   ],
+   [
+    -191.006,
+    4.017
+   ],
+   [
+    -190.995,
+    4.163
+   ],
+   [
+    -190.985,
+    4.308
+   ],
+   [
+    -190.975,
+    4.454
+   ],
+   [
+    -190.966,
+    4.6
+   ],
+   [
+    -190.959,
+    4.746
+   ],
+   [
+    -190.952,
+    4.892
+   ],
+   [
+    -190.946,
+    5.038
+   ],
+   [
+    -190.94,
+    5.184
+   ],
+   [
+    -190.936,
+    5.331
+   ],
+   [
+    -190.933,
+    5.477
+   ],
+   [
+    -190.93,
+    5.623
+   ],
+   [
+    -190.928,
+    5.769
+   ],
+   [
+    -184.728,
+    5.712
+   ],
+   [
+    -184.731,
+    5.529
+   ],
+   [
+    -184.734,
+    5.347
+   ],
+   [
+    -184.738,
+    5.164
+   ],
+   [
+    -184.744,
+    4.982
+   ],
+   [
+    -184.75,
+    4.799
+   ],
+   [
+    -184.758,
+    4.617
+   ],
+   [
+    -184.766,
+    4.435
+   ],
+   [
+    -184.776,
+    4.253
+   ],
+   [
+    -184.787,
+    4.07
+   ],
+   [
+    -184.799,
+    3.888
+   ],
+   [
+    -184.812,
+    3.706
+   ],
+   [
+    -184.826,
+    3.524
+   ],
+   [
+    -184.841,
+    3.342
+   ],
+   [
+    -184.857,
+    3.161
+   ],
+   [
+    -184.874,
+    2.979
+   ],
+   [
+    -184.892,
+    2.797
+   ],
+   [
+    -184.911,
+    2.616
+   ],
+   [
+    -184.932,
+    2.434
+   ],
+   [
+    -184.953,
+    2.253
+   ],
+   [
+    -184.976,
+    2.072
+   ],
+   [
+    -184.999,
+    1.891
+   ],
+   [
+    -185.024,
+    1.71
+   ],
+   [
+    -185.049,
+    1.53
+   ],
+   [
+    -185.076,
+    1.349
+   ],
+   [
+    -185.104,
+    1.169
+   ],
+   [
+    -185.133,
+    0.988
+   ],
+   [
+    -185.163,
+    0.808
+   ],
+   [
+    -185.194,
+    0.629
+   ],
+   [
+    -185.226,
+    0.449
+   ],
+   [
+    -185.259,
+    0.269
+   ],
+   [
+    -185.293,
+    0.09
+   ],
+   [
+    -185.328,
+    -0.089
+   ],
+   [
+    -185.364,
+    -0.268
+   ],
+   [
+    -185.401,
+    -0.447
+   ],
+   [
+    -185.439,
+    -0.625
+   ],
+   [
+    -185.479,
+    -0.803
+   ],
+   [
+    -185.519,
+    -0.981
+   ],
+   [
+    -185.561,
+    -1.159
+   ],
+   [
+    -185.603,
+    -1.336
+   ],
+   [
+    -185.647,
+    -1.514
+   ],
+   [
+    -185.691,
+    -1.691
+   ],
+   [
+    -185.737,
+    -1.867
+   ],
+   [
+    -185.783,
+    -2.044
+   ],
+   [
+    -185.831,
+    -2.22
+   ],
+   [
+    -185.879,
+    -2.396
+   ],
+   [
+    -185.929,
+    -2.572
+   ],
+   [
+    -185.98,
+    -2.747
+   ],
+   [
+    -186.032,
+    -2.922
+   ],
+   [
+    -186.084,
+    -3.097
+   ],
+   [
+    -186.138,
+    -3.271
+   ],
+   [
+    -186.193,
+    -3.445
+   ],
+   [
+    -186.249,
+    -3.619
+   ],
+   [
+    -186.306,
+    -3.792
+   ],
+   [
+    -186.363,
+    -3.965
+   ],
+   [
+    -186.422,
+    -4.138
+   ],
+   [
+    -186.482,
+    -4.31
+   ],
+   [
+    -186.543,
+    -4.482
+   ],
+   [
+    -186.605,
+    -4.654
+   ],
+   [
+    -186.668,
+    -4.826
+   ],
+   [
+    -186.732,
+    -4.996
+   ],
+   [
+    -186.797,
+    -5.167
+   ],
+   [
+    -186.863,
+    -5.337
+   ],
+   [
+    -186.929,
+    -5.507
+   ],
+   [
+    -186.997,
+    -5.676
+   ],
+   [
+    -187.066,
+    -5.845
+   ],
+   [
+    -187.136,
+    -6.014
+   ],
+   [
+    -187.207,
+    -6.182
+   ],
+   [
+    -187.279,
+    -6.35
+   ],
+   [
+    -187.352,
+    -6.517
+   ],
+   [
+    -187.425,
+    -6.684
+   ],
+   [
+    -187.5,
+    -6.851
+   ],
+   [
+    -187.576,
+    -7.017
+   ],
+   [
+    -187.653,
+    -7.182
+   ],
+   [
+    -187.73,
+    -7.348
+   ],
+   [
+    -187.809,
+    -7.512
+   ],
+   [
+    -187.889,
+    -7.676
+   ],
+   [
+    -187.969,
+    -7.84
+   ],
+   [
+    -188.051,
+    -8.003
+   ],
+   [
+    -188.133,
+    -8.166
+   ],
+   [
+    -193.656,
+    -5.348
+   ]
+  ],
+  "close_stop_bare_dowel_at_design_S_hole_deg": null,
+  "bare_dowel_open_contact_deg": -53.006,
+  "close_stop_dowel_candidate": {
+   "c_B": [
+    -202.0,
+    14.0
+   ],
+   "close_contact_deg": 2.272,
+   "open_contact_deg": -49.401,
+   "clear_to_coil_leg_tensioner_mm": 1.476
+  },
+  "trigger_angle_range_at_impact_deg": [
+   3.2,
+   8.0
+  ],
+  "friction_estimate": {
+   "408_floor": {
+    "tangential_N": [
+     15.0,
+     30.0
+    ],
+    "torque_on_trigger_Nmm": [
+     374.0,
+     748.0
+    ],
+    "equivalent_finger_N_at_29mm": [
+     12.9,
+     25.7
+    ]
+   },
+   "408_stiff": {
+    "tangential_N": [
+     22.1,
+     44.1
+    ],
+    "torque_on_trigger_Nmm": [
+     551.0,
+     1102.0
+    ],
+    "equivalent_finger_N_at_29mm": [
+     18.9,
+     37.9
+    ]
+   },
+   "600_floor": {
+    "tangential_N": [
+     20.1,
+     40.1
+    ],
+    "torque_on_trigger_Nmm": [
+     501.0,
+     1002.0
+    ],
+    "equivalent_finger_N_at_29mm": [
+     17.2,
+     34.4
+    ]
+   },
+   "600_stiff": {
+    "tangential_N": [
+     29.6,
+     59.3
+    ],
+    "torque_on_trigger_Nmm": [
+     740.0,
+     1479.0
+    ],
+    "equivalent_finger_N_at_29mm": [
+     25.4,
+     50.8
+    ]
+   }
+  },
+  "hook_bending_assumed_section": {
+   "e_mm": 4.0,
+   "Z_mm3": 15.75,
+   "rows": {
+    "408_floor": {
+     "M_Nmm": 1998.0,
+     "sigma_MPa": 126.8,
+     "u": 0.343
+    },
+    "408_stiff": {
+     "M_Nmm": 2942.0,
+     "sigma_MPa": 186.8,
+     "u": 0.505
+    },
+    "600_floor": {
+     "M_Nmm": 2676.0,
+     "sigma_MPa": 169.9,
+     "u": 0.369
+    },
+    "600_stiff": {
+     "M_Nmm": 3951.0,
+     "sigma_MPa": 250.8,
+     "u": 0.545
+    }
+   }
+  }
+ },
+ "R4": {
+  "F_allow_408_stiff_N": {
+   "tooth_T1": 774.5,
+   "lock_pin_optionA": 667.0,
+   "governing": 667.0
+  },
+  "grommet_wall_needed_mm": 3.01,
+  "grommet_OD_mm": 9.02,
+  "plate_edge_distance_mm": 3.42,
+  "bore_breaks_plate_edge_by_mm": 1.09,
+  "boss_growth_for_1.5_wall_mm": 2.59,
+  "skin_strain_stiff": 0.154,
+  "skin_strain_floor": 0.25,
+  "today_od65_sleeve_clearance_to_tensioner_coil_mm": [
+   0.24,
+   0.2
+  ]
+ }
+}

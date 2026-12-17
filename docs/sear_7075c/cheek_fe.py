@@ -16,7 +16,7 @@ plane stress (Z held on one face). Loads: fe.bearing (cosine law) at the nose do
 pin (d2); pivot = rigid frictionless pin (radial hold) with one tangential stabilizer node off the bore (the loads are
 moment-balanced, so it carries ~0). Linear elastic, so the result is material-independent for these force loads:
 read against 7075-T6.
-Two densities per case (h_spot 0.08 and 0.04 at every read spot) -> convergence per spot.
+Two densities per case (h_spot 0.10 and 0.05 at every read spot) -> convergence per spot.
 
     python docs/sear_7075c/cheek_fe.py            -> docs/sear_7075c/cheek_fe.json
 Labels: geometry measured (CAD read-backs), loads simulated (latch twin / FE-TRIG), stresses simulated (FE).
@@ -36,7 +36,7 @@ for p in (ROOT, ROOT / "docs" / "trig_stops2", ROOT / "docs" / "trig_stops", ROO
         sys.path.insert(0, str(p))
 from tools import fe  # noqa: E402
 
-T_SLAB = 0.2
+T_SLAB = 0.08
 T_CHEEK = 1.75
 PS = (-195.4327, 9.5901)
 NOSE = (-192.1337, 15.1907)
@@ -114,18 +114,21 @@ def free_cheek_band():
     return _FREE
 
 
+HOLES = {"d2": ((PS, 1.5), (NOSE, 1.5), (LOCK, 0.75)),
+         "bush": ((PS, 1.5), (NOSE, 1.5), (LOCK, 0.75), (AXLE_BUSH, 1.0))}
+
+
 def slab(gmsh, variant="bush"):
-    g = profile(variant).simplify(0.0005, preserve_topology=True)
+    """The cheek's outer profile (simplified to 5 um: no sub-0.1 mm facets, which made the 0.2 mm slab mesh explode)
+    with its pin holes as true circles."""
+    from shapely.geometry import Polygon
+    g = Polygon(profile(variant).exterior.coords).simplify(0.005, preserve_topology=True)
     occ = gmsh.model.occ
-
-    def loop(coords):
-        pts = [occ.addPoint(x, y, 0.0) for x, y in coords[:-1]]
-        lines = [occ.addLine(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))]
-        return occ.addCurveLoop(lines)
-
-    outer = occ.addPlaneSurface([loop(list(g.exterior.coords))])
-    holes = [(2, occ.addPlaneSurface([loop(list(r.coords))])) for r in g.interiors]
-    cut, _ = occ.cut([(2, outer)], holes)
+    pts = [occ.addPoint(x, y, 0.0) for x, y in list(g.exterior.coords)[:-1]]
+    lines = [occ.addLine(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))]
+    outer = occ.addPlaneSurface([occ.addCurveLoop(lines)])
+    disks = [(2, occ.addDisk(c[0], c[1], 0.0, r, r)) for c, r in HOLES["d2" if variant == "d2" else "bush"]]
+    cut, _ = occ.cut([(2, outer)], disks)
     occ.extrude(cut, 0, 0, T_SLAB)
     occ.synchronize()
 
@@ -175,15 +178,15 @@ def case(variant, h_spot):
     fix = [fe.fix(fe.cyl([PS[0], PS[1], 0.0], [0, 0, 1], 1.5, tol=0.02), "x", cyl=[[PS[0], PS[1], 0.0], [0, 0, 1]]),
            fe.stabilize([PS[0] - 2.6, PS[1] - 0.6, T_SLAB / 2], "x", label="tangential stabilizer"),
            fe.fix(fe.plane("z", 0.0), "z")]
-    refine = [dict(at=[-197.1, 13.35, T_SLAB / 2], r=1.6, h=h_spot), dict(at=[PS[0], PS[1], T_SLAB / 2], r=2.1, h=h_spot),
-              dict(at=[NOSE[0], NOSE[1], T_SLAB / 2], r=2.1, h=h_spot)]
+    refine = [dict(at=[-197.1, 13.35, T_SLAB / 2], r=1.2, h=h_spot), dict(at=[PS[0], PS[1], T_SLAB / 2], r=1.9, h=h_spot),
+              dict(at=[NOSE[0], NOSE[1], T_SLAB / 2], r=1.9, h=h_spot)]
     if variant != "d2":
-        refine.append(dict(at=[ax[0], ax[1], T_SLAB / 2], r=1.6, h=h_spot))
+        refine.append(dict(at=[ax[0], ax[1], T_SLAB / 2], r=1.3, h=h_spot))
     else:
-        refine.append(dict(at=[LOCK[0], LOCK[1], T_SLAB / 2], r=1.3, h=h_spot))
+        refine.append(dict(at=[LOCK[0], LOCK[1], T_SLAB / 2], r=1.1, h=h_spot))
     return dict(name=f"s7075c_cheek_{variant}_h{int(round(h_spot * 1000)):03d}",
-                geometry={"py": "docs.sear_7075c.cheek_fe:slab", "args": {"variant": variant}, "cache_tag": "s7075c_v1"},
-                material={"E": 71700.0, "nu": 0.33, "Sy": 460.0}, h=0.25, refine=refine, fix=fix, loads=ld,
+                geometry={"py": "docs.sear_7075c.cheek_fe:slab", "args": {"variant": variant}, "cache_tag": "s7075c_v3"},
+                material={"E": 71700.0, "nu": 0.33, "Sy": 460.0}, h=0.30, refine=refine, fix=fix, loads=ld,
                 peak_in={"box": [[-198.4, 12.2, -1], [-195.8, 14.5, 1]]}, allowable=460.0)
 
 
@@ -210,6 +213,18 @@ def spots(r):
         out[name] = {"vm_MPa": round(float(vm[i]), 1), "at": [round(float(v), 3) for v in X[i]],
                      "principals_at_vm_peak_MPa": [round(float(ev[i, 2]), 1), round(float(ev[i, 0]), 1)],
                      "max_principal_MPa": round(float(ev[it, 2]), 1), "max_principal_at": [round(float(v), 3) for v in X[it]]}
+    U = np.asarray(f["disp"], float)
+
+    def rim_mean(c, R):
+        d = np.hypot(X[:, 0] - c[0], X[:, 1] - c[1])
+        m = np.abs(d - R) < 0.03
+        return U[m, :2].mean(axis=0)
+    un = rim_mean(NOSE, 1.5)
+    ua = rim_mean(AXLE_BUSH, 1.0) if np.any(np.abs(np.hypot(X[:, 0] - AXLE_BUSH[0], X[:, 1] - AXLE_BUSH[1]) - 1.0) < 0.03) else rim_mean(LOCK, 0.75)
+    up = rim_mean(PS, 1.5)
+    out["disp_um"] = {"nose_minus_pivot": [round(1000 * float(v), 2) for v in (un - up)],
+                      "nose_minus_axle_or_lock": [round(1000 * float(v), 2) for v in (un - ua)],
+                      "nose_minus_axle_or_lock_mag": round(1000 * float(np.hypot(*(un - ua))), 2)}
     out["body_max_vm_MPa"] = round(float(vm.max()), 1)
     out["body_max_at"] = [round(float(v), 3) for v in X[int(np.argmax(vm))]]
     del f, X, vm, St, M, ev
@@ -224,7 +239,7 @@ def main():
                       "simulated (CalculiX 2D plane-stress slab, tools/fe)", "slab_mm": T_SLAB, "deep_mm": DEEP,
            "loads_600N_mu030": {v: latch_loads(v) for v in ("d2", "bush")}, "runs": {}}
     for variant in ("d2", "bush", "bush_m", "deep"):
-        for h in (0.08, 0.04):
+        for h in (0.10, 0.05):
             c = case(variant, h)
             if c["name"] in ck:
                 out["runs"][c["name"]] = ck[c["name"]]
@@ -242,10 +257,10 @@ def main():
             gc.collect()
     conv = {}
     for variant in ("d2", "bush", "bush_m", "deep"):
-        a, b = out["runs"][f"s7075c_cheek_{variant}_h080"]["spots"], out["runs"][f"s7075c_cheek_{variant}_h040"]["spots"]
+        a, b = out["runs"][f"s7075c_cheek_{variant}_h100"]["spots"], out["runs"][f"s7075c_cheek_{variant}_h050"]["spots"]
         conv[variant] = {k: round(100.0 * (b[k]["vm_MPa"] - a[k]["vm_MPa"]) / a[k]["vm_MPa"], 2)
                          for k in a if isinstance(a[k], dict) and k in b}
-    out["convergence_pct_h080_to_h040"] = conv
+    out["convergence_pct_h100_to_h050"] = conv
     (HERE / "cheek_fe.json").write_text(json.dumps(out, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
 
 
