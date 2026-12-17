@@ -90,9 +90,19 @@ break on its 2^-12 lattice, as the model's break event uses.
 **Break** (from `reset('cocked')`, pulled at 4.2°/40 frames): a `break` record with phi, speed, finger force, string
 force, N_ns, N_st, nut, sear and trigger angles, holder, latch, cocked, lever, string force, the energy ledger and
 `blocked` (null when stowed; `carriage in the string path, no model` when the lever is not stowed, tested). Nut and
-sear against the pack's release replay interpolated at the page's replay time: worst 0 (≤ 1e-9°). Lever grab refused,
+sear against the pack's release replay interpolated at the page's replay time: worst 7.1e-15° (bound 1e-9°). The break
+fired at 3.55106° (the build's 3.551025°, first substep past it). Lever grab refused,
 lever target and latch trigger input ignored, latch and string force unchanged, holder `nut`. `reset('cocked')`
 restores the sample, the latch and the lever field by field.
+
+**Grab** (mouse and touch, default view and the Trigger close-up): pressed 12 px outside the drawn trigger (inside the
+enlarged area) and dragged 85 px along the projected pull direction: orbit off while held and back on after, finger
+target about 2.0°, trigger at 1.79-1.99° (the finger then is the string's statics). Release logged last.
+
+**Tests run** (12-17, this branch, PC at 82-97 % CPU from other agents): `tests/test_line_endings.py` 4 passed;
+`px2_twin/web/3d/test_toy_trigger.py` 3 passed (browser test 1033 s); `px2_twin/web/3d/test_toy_latch.py` passed
+(unchanged agreement: T-port 4.0e-16, every latch pose 0, T-state cocked identical); `px2_twin/web/3d/test_perf.py` exit 0
+(every test passed, no counter or limit changed; the default page loads no toy file).
 
 ## Assumed in this task
 
