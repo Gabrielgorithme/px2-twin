@@ -228,6 +228,37 @@
    ]
   },
   {
+   "id": "BOLT-190",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/sims/shot_dynamics/test_sim.py px2_twin/twin/test_build.py tests/test_twin_consistency.py tests/test_twin_api.py",
+   "title": "Lightest bolt 190 gr instead of 154 gr everywhere it is a design case (Gabriel 12-17): shot re-run at 190 gr, cam H1 root confirmed >= 1.0, every row old -> new",
+   "spec": "run2/specs/BOLT-190.md; run2/DESIGN_LOCK.md; docs/handoffs/E37-SWITCH.md; docs/bolt/bolt_190/CAM_ROOT_TENSIONER.md",
+   "acceptance": [
+    "Every place where 154 gr is a design case (twin builds/presets, shot rows, E37-SWITCH's verdict rows at 154 gr, bench sheet, shopping list if bolts are listed) switched to 190 gr; 250 and about 400 gr unchanged.",
+    "Shot model re-run at 190 gr on today's state; the cam H1 root factor at 190 gr computed as in E37-SWITCH F1 and shown >= 1.0, or the exact mass that gives 1.0 reported; no limit changed.",
+    "Tests that pin 154 gr results kept as regression rows with 190 gr rows added; no threshold or pinned number changed (wanted changes listed in the handoff).",
+    "docs/handoffs/BOLT-190.md: plain summary first, a table of every row old -> new with its file, and ## Decisions."
+   ]
+  },
+  {
+   "id": "CAM-H1-OVAL",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_cam.py",
+   "title": "Study an oval / slot-shaped H1 cable-hook boss on the cam (Gabriel 12-17): CAD trial on a copy, clearance through the full rotation, converged FE of the root at 154 gr and dry fire",
+   "spec": "run2/specs/CAM-H1-OVAL.md; run2/DESIGN_LOCK.md; docs/handoffs/DRY-LOADS.md; docs/handoffs/DRY-FIX.md; docs/handoffs/FE-1212.md; docs/handoffs/FE-CAM.md; docs/handoffs/E37-SWITCH.md",
+   "acceptance": [
+    "CAD trial on a COPY of the cam part only (Gabriel's files never saved), with his cutters; cable loop seat, string and cable paths and clearance checked through the full cam rotation.",
+    "Converged FE (two densities) of the H1 root for the round and the oval boss at the 154 gr shot and dry fire; the H1 factor at 154 and 190 gr for both; DRY-FIX's main-post problem (groove, outline +3.2 mm, longer eye) checked for H1.",
+    "docs/handoffs/CAM-H1-OVAL.md: plain recommendation first, the factors table, an outline picture old vs oval, what changes for the cable loop and the cutters, and ## Decisions; study only, no limit changed."
+   ]
+  },
+  {
    "id": "TOY-SHELL-FIX",
    "tier": 1,
    "mode": "auto",
