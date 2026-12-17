@@ -269,6 +269,7 @@ def twin_toy_pack(build: str = DEFAULT_BUILD, part: str = "cocking", bolt_gr: st
         return _toy_shot(build, bolt_gr, ea_kN)
     import px2_twin.toy.toy_latch  # noqa: F401  (TOY-LATCH-TAB: registers part=latch)
     import px2_twin.toy.toy_trigger  # noqa: F401  (TOY-TRIG-REF: registers part=trigger)
+    import px2_twin.toy.toy_trigger_loads  # noqa: F401  (TOY-TRIG: registers part=trigger_loads)
     from px2_twin.twin.toy_pack import ToyPackRefused, get_pack
 
     try:
