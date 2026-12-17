@@ -14,6 +14,12 @@
   TWIN-GAB4), 4 x 39 540 points re-posed on the CPU and re-uploaded every step (4 x 474 kB = 1.9 MB of the 2.1 MB).
   Those lines are now posed on the graphics card from a few uniforms per step, with the limb's own rule; the drawn
   points match the CPU rule to 4.7e-5 mm. FE-on uploads per step are now the materials view's.
+- **Round 2 (after the first merge attempt failed the FE on/off gate at 1.18 with main merged).** The FE view's
+  remaining extra cost over the materials view was the five display meshes' triangle *order*: they come in CalculiX
+  element order, which reuses almost no vertex the graphics card has just shaded (2.78 vertex shadings per triangle,
+  3.0 is none). They are now reordered at load (Tipsify) so each shaded vertex serves its neighbours: 0.61 per
+  triangle. Same triangles, same corners, same winding: the FE picture is pixel-identical (one pixel in 1.4 million
+  off by 2/255 on an edge tie). In the gate's software renderer the FE/effort step ratio went from 1.10-1.18 to 1.00.
 - Nothing the server answers changed in content, and the twin looks the same (no option added, default view unchanged).
 
 ## Measured before / after
@@ -53,6 +59,28 @@ state. setSample (CPU) is 14-17 ms in every mode on this loaded PC; the FE-only 
 fe_uploads_per_step_vs_off: 0 for every key (desktop and phone); fe_shader_programs 3 (limit 4); ratio_fe_on_vs_off
 1.110 (limit 1.15) on the run alone. The harness's FE scenario holds the mesh view off (perf_check.js 1062), so it
 never measured the lines this task fixed; the first run, with the PC at 100 % CPU, gave 1.172 and passed alone.
+
+### Round 2: display-mesh triangle order (measured, main merged in, 12-17 23:00-23:45)
+SwiftShader as in test_perf (`p2_pick`, 800 x 500, realistic look, mesh view held off), the same 30 steps
+interleaved over 3 rounds, file order and cache order swapped on the same geometries in the same run
+(`scratch/probe*.js`, not committed):
+
+| condition | triangles drawn | vertex shadings per display-mesh triangle | step ms (median) | render+read ms |
+|---|---|---|---|---|
+| effort (materials-like colours) | 317 521 | - | 199.3 | 177.4 |
+| FE lite, file order | 442 653 | 2.75-2.80 | 208.8 | 188.4 |
+| FE lite, cache order | 442 653 | 0.60-0.61 | 200.8 | 178.5 |
+| FE lite, display meshes hidden | 312 677 | - | 159.3 | 140.2 |
+| FE lite, display meshes with the effort material | 442 653 | 2.75-2.80 | 212.7 | 189.9 |
+
+The last row shows the FE shader itself costs nothing extra (the display meshes drawn with the effort material cost
+the same); the whole difference was vertex work on the display meshes, and the cache order removes it (FE 1.008 x
+effort in this run, 1.048 in file order).
+test_perf harness, merged state, run alone: `ratio_fe_on_vs_off` **1.104 before, 0.9995 after** (b 212.0 / c 211.9 ms;
+the orchestrator's two runs before: 1.182 and 1.18). RTX 3060, D3D11, default page `p2_sized` with `aa=0&shadows=0`,
+FE full (818 245 triangles), 40 steps: draw+finish 8.0 ms file order, 7.5 ms cache order, materials 6.1 ms; step
+24.0 / 23.6 / 21.9 ms (a real GPU has the vertex throughput to spare; the gate's software renderer does not).
+Pixel check, 1576 x 908, FE view with the mesh view on, 4 samples: 0, 0, 0 and 1 pixel differ (max 2/255).
 
 ## Cause found (FE lite / FE full)
 Measured in a headless Edge on this PC's RTX 3060 (D3D11), default page (`p2_sized`), 40 steps per mode, GL calls
@@ -97,8 +125,16 @@ wrapped and each upload matched by size to the scene's buffers (`scratch/fe_cost
    re-read at most every 10 s, so a changed FE file shows in the answer within 10 s (the FE scale cache uses the same
    signature and becomes stricter in the same way).
 
+6. **Reorder the display meshes' triangles at load in the browser** (`tri_order.js` `tipsify`, cache 24, called in
+   `fe_stress.js` `ensureDmeshGeometry`) rather than (a) rewriting the `dmesh_*.lite/full.u16` files (they belong to
+   the FE export, their keys and checks; a later re-export would bring the old order back) or (b) fewer triangles (a
+   look change, DESIGN_LOCK 1). It costs 2-60 ms once per mesh at load. Only whole triangles move; vertices and their
+   FE values keep their numbers, so every per-vertex array (`feU`, moving pins, basis) is untouched. A static test
+   (`test_fe_display_meshes_drawn_in_vertex_cache_order`) keeps the call in place.
+
 ## Tests
-All with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest`, one at a time, CPU 80-100 % from other agents:
+Round 2 (main merged in, 12-17): `px2_twin/web/3d/test_perf.py` and the other targeted files, see the closing block.
+Round 1, all with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest`, one at a time, CPU 80-100 % from other agents:
 - `tests/test_twin_api.py`: 16 passed, 1 failed under load (`test_cache_memory_disk_and_timings`, cached hit 1.079 s
   vs 1.0 s); rerun alone: passed (0.868 s). This task does not change the timeline route (its kept gzip bytes pass
   through the middleware as before). New here: `test_binaries_are_served_precompressed_from_a_cache` and
