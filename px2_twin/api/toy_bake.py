@@ -128,7 +128,9 @@ class ToyBaker:
         path, _ = pack_path(build, part)
         with self._lock:
             if _readable(path):
-                self._jobs.pop((build, part), None)
+                done = self._jobs.pop((build, part), None)
+                if done is not None:
+                    _drop_lock(done)  # the pack is there: no bake can start again, the lock has done its job
                 return {"status": "ready", "build": build, "part": part}
             job = self._jobs.get((build, part))
             if job is not None:
@@ -212,8 +214,8 @@ class ToyBaker:
                 time.sleep(poll_s)
             if service.state(build) != "ready":
                 return
-            t_quiet = time.time()
-            while time.time() < t_end and time.time() - t_quiet < quiet_s:
+            t_quiet = time.time()  # (a service that reports no warm threads has no warm-up to wait for)
+            while hasattr(service, "_threads") and time.time() < t_end and time.time() - t_quiet < quiet_s:
                 if warming_builds(service):
                     t_quiet = time.time()
                 time.sleep(min(poll_s, quiet_s))
