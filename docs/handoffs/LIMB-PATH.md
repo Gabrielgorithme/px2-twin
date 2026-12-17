@@ -1,4 +1,4 @@
-# LIMB-PATH: both limbs' sweep path redrawn from the beam simulation (sessions 1–2, 12-17)
+# LIMB-PATH: both limbs' sweep path redrawn from the beam simulation (sessions 1–4, 12-17)
 
 ## Plain summary
 
@@ -25,9 +25,10 @@
 - **Does any limb result move?** Yes, a little, because the drawn limb now shows the crown + TPU root model instead of
   the rigid clamp: draw force and latch load +1.4–1.5 %, stored energy +1.9 %, string/cable force +1.5 %, peak limb
   strain −2.7 %, crown FE −0.695 to −0.711 % (estimate) against the 0.77 % limit. All limits still hold. Table below.
-- **Not done (decision 11, next steps):** the twin limb mesh and the TWIN-MESH exemption (blocked by other tasks'
-  unaccepted CAD changes, and the position check would read 3.58 mm against 3.5 because two simulations disagree by
-  1.08 mm), and the SolidWorks screenshot (SolidWorks hung).
+- **Handed to LIMB-TWIN (decisions 11, 13):** the twin limb mesh and the TWIN-MESH exemption (blocked by other
+  tasks' unaccepted CAD changes, and the position check would read 3.58 mm against 3.5 because two simulations disagree
+  by 1.08 mm). The re-centred check stays: temporary, removed by LIMB-TWIN (coordinator 12-17). No SolidWorks
+  screenshot (decision 13); the plotted top view is the picture.
 
 ## Decisions
 
@@ -103,6 +104,15 @@
    3x10 dowels and M4x14 screws moved with the cam (0.83–0.93 mm, also this task's), but the same registry names also
    cover A. Slider instances changed by other tasks, so I did not accept them.
 
+13. **Twin part closed per the coordinator's 12-17 06:55 decision; no SolidWorks screenshot** (session 4). Gabriel's
+   answer to the card was "do both": (b) keep TWIN-MESH's re-centred limb check here, labelled temporary, bound
+   unchanged at 3.5 mm; (a) LIMB-TWIN (deps LIMB-PATH) registers the other tasks' parts in the cad_sync reference,
+   refreshes the limb mesh, re-solves FE-LIMB and removes the check. Only the test comment changed (it named
+   LIMB-RESHAPE-CHK; it now names LIMB-TWIN); the check itself is untouched. The top-view picture for Gabriel is the
+   plotted one, `docs/limb_path/limb_path_topview.png` (old / CAD-TOUCH / new at true scale, plotted from the same
+   coordinates the CAD sketch was drawn from). A SolidWorks screenshot was dropped: the last attempt hung SolidWorks
+   for 30 min, it would show the same shape, and CLAUDE.md asks for no pictures Gabriel can see himself.
+
 ## Old vs new limb results (session 3)
 
 "Old" is what the twin and the limb checks use today: the rigid root clamp (`p2_sized`, take-up 0.71 mm, E37), and for
@@ -133,25 +143,22 @@ Sensitivity of the new pose (STR-REPOSE, checked): E 35 vs 37, TPU overlap 1.10 
 axles ≤ 0.007 mm and the full-draw strain ≤ 0.0024 points (negligible, checked); the root segment end at s 24 moves the
 Load axle 0.204 mm (the largest input; CAD measured 0.065 mm from the nominal).
 
-## Next steps (for the next session)
+## Next steps (handed to LIMB-TWIN; this task is finished)
 
 Done in session 3: the old/new table (above), the CAD re-read (record `2026-12-17_limbpath`, assembly STEP
 `OneDrive\PX2\STEP\PX2_2026-12-17.STEP`), STEP copies of the two limb parts and six string parts
 (`OneDrive\PX2\STEP\LIMB-PATH_2026-12-17\`, sha256 in the snapshot), `data/cad_snapshots/2026-12-17_LIMB-PATH.json`
 (+ classification line), reference accepted for the limb and the axle dowels (decision 12).
 
-Not done:
-1. **Twin limb mesh + removing the exemption**: blocked (decision 11). Needs (a) the other tasks' CAD changes accepted
-   in `data/cad_sync/reference.json`, then `python -m tools.cad_sync cosmetic --record
-   docs/limb_path/cad_sync_2026-12-17_limbpath.json --date 2026-12-17` (no SolidWorks needed; the read took 48 min on a
-   busy PC), and (b) an answer on the limb position check (FE-LIMB re-solve on the crown + TPU root, or keep the
-   re-centred check). Then: `tests/test_fe_limb.py::test_fields_on_all_four_limbs` back to `place_on_centreline` on
-   `twin_pose_centreline` (the pre-TWIN-MESH form, blob 93c35d9c), FE-LIMB caveat re-worded (decision 10).
-2. **SolidWorks screenshot from Gabriel's top view**: not taken. A. Riser was opened read-only (Load) for it; the
-   `*Front` view is an end view, and after `*Top` the screenshot call hung SolidWorks (no answer for 30 min, 06:00–06:30).
-   SolidWorks was left running (not started by this session); only A. Riser (read-only) was open. The plotted picture
-   `docs/limb_path/limb_path_topview.png` is done.
-3. Small leftovers to state or fix (unchanged): butt corner ≈ 0.076 mm past the RearLimbHolder stop (0.37 mm³, Load);
+For LIMB-TWIN (decision 13):
+1. **Twin limb mesh + removing the exemption.** The re-centred limb check in
+   `tests/test_fe_limb.py::test_fields_on_all_four_limbs` is **temporary, removed by LIMB-TWIN** (3.5 mm bound
+   unchanged). Steps: accept the other tasks' parts in `data/cad_sync/reference.json`, then `python -m tools.cad_sync
+   cosmetic --record docs/limb_path/cad_sync_2026-12-17_limbpath.json --date 2026-12-17` (no SolidWorks needed; the
+   read took 48 min on a busy PC); re-solve FE-LIMB on the crown + TPU root; put the test back to
+   `place_on_centreline` on `twin_pose_centreline` (the pre-TWIN-MESH form, blob 93c35d9c); re-word FE-LIMB's caveat
+   (decision 10). Accept the A. Cam 3x10 dowels and M4x14 screws moved by this task (decision 12).
+2. Small leftovers to state or fix (unchanged): butt corner ≈ 0.076 mm past the RearLimbHolder stop (0.37 mm³, Load);
    LimbClamp 0.85 mm³ over s 206–222 (clamp 30 mm, sim grip 20 mm).
 
 ## Files
