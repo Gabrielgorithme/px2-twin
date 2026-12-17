@@ -54,6 +54,13 @@ Round 2 test results (branch merged with main f99c0128, one pytest at a time, 12
   warm-up only (a 1 to 2 min head start on a 395 s bake still misses the 120 s wait), or (d) make the build's warm
   include the packs (all browser tests would wait for it, and build + lever cold overruns the 600 s warm limit). The
   warm-up runs only for test_toy_* files, so other browser tests pay nothing.
+- Round 3: the merge train's red (`tests/test_twin_ui.py::test_audits_parse_the_established_first_lines`,
+  "TOY-SHELL-FIX: round 0") did not come from this branch's code. `run2/run2.py` writes `docs/established/<ID>.md` at
+  merge whenever the result block lists `established`/`superseded` facts, using the task's audit count as the round.
+  This is a Tier 1 task with no audit, so the file came out with round 0, which the test rejects. Fix: this session's result block
+  leaves `established` and `superseded` empty, so no facts file is written. The rejected alternatives were editing the
+  test or the orchestrator: both are forbidden, and the test is right that an unaudited task has no established
+  facts. Also merged main (SEAR-7075C, TOY-LATCH, at ba6cd1c0): no conflict, and the merged toy code adds no PX2V key.
 
 ## Test call-site diff (test_toy_perf.py)
 ```diff
