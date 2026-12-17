@@ -65,7 +65,7 @@ Every row that was a design case at 154 gr. The full table, with its basis per r
 | F10 | same | cam primary post root, fatigue, MPa | 195.0 | 172.2 | 358.9 | 1.840 -> 2.085 | PASS |
 | SL-P30 | docs/procurement/SHOPPING_LIST.md, shopping_list.csv | cam bearing HK0608 C0 / axle peak: Koyo / SKF / INA | 0.96 / 0.85 / 0.81 (on 2.04 kN) | 1.08 / 0.96 / 0.92 (on 1.80 kN) | 3 (Schaeffler) | kept under the inspection rule, as before | unchanged |
 | SL-F07 | same | CableKnob M6 at the band top 5.83 kN, arm 3.5, torsion kept: 10.9 / 12.9 / 7075 lip | 1.03 / 1.21 / 1.30 | 1.12 / 1.31 / 1.38 | 1 | the torque band (5.0-5.6 N·m) is unchanged: its top is set by the lip and its bottom by the dry fire | PASS |
-| floor | px2_twin/core/targets.py | bolt_energy_floor_target: least of Gabriel's bolts | 154 gr row | 190 gr row | 11 J | at E37 12.25 -> 13.00 J | PASS |
+| floor | px2_twin/core/targets.py | bolt_energy_floor_target: least of Gabriel's bolts, p2_sized build at nominal E35 | 11.70 J (154 gr) | 12.40 J (190 gr) | 11 J | +0.70 -> +1.40 J (at E37: 12.25 -> 13.00 J) | PASS |
 | build | data/twin/builds/p2_sized.json | bolts_gr | 154 / 250 / 400 | 154 (regression) / 190 / 250 / 400 | - | - | - |
 | UI | px2_twin/web/3d/shot.js | reference bolt buttons | 154 / 250 / 400 | 154 (regression) / 190 / 250 / 400 | - | - | - |
 
@@ -95,6 +95,28 @@ Each of these is a record or a Run 1 model, not the design case:
 - **Study scripts and reports of finished tasks:** history.
 
 ## Tests
+
+**The p2_sized build at nominal E35** (run_build, cached in scratch/twin_cache, `simulated`). The rows read, bolt gr:
+v m/s, KE J, Ts N:
+- 154: 48.42, 11.70, 1521.6. This equals E37-SWITCH's E35 row.
+- **190: 44.88, 12.40, 1337.2.**
+- 250: 40.32, 13.17, 1093.5.
+- 400: 32.96, 14.08, 714.1.
+
+The floor row reads "least of the 190 / 250 / 400 gr shots", 12.40 J, PASS.
+
+**Results of the targeted tests**, one pytest at a time:
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/sims/shot_dynamics/test_sim.py`: 12 passed.
+- `px2_twin/twin/test_build.py`: 14 passed, 4 skipped.
+- `tests/test_twin_consistency.py`: 17 passed.
+- `tests/test_twin_api.py`: all passed except `test_cache_memory_disk_and_timings`. That test failed twice (cache hit
+  1.9 / 2.3 s against 1.0 s) while p2_sized's new definition was uncached: the test client's server warms the
+  default build in the background, a 41 min build that loaded the CPU. Once p2_sized was built and cached, the test
+  passed alone. The merge suite skips this timing on its fresh cache (PX2_TWIN_CACHE_DIR), and the orchestrator's
+  post-merge pre-warm builds the new p2_sized.
+- Also run: `px2_twin/twin/test_twinchk.py -k item1`: 1 passed. This is p2_pick's floor row on the old set.
+
 
 - **Added, beside the 154 gr ones, which stay unchanged:**
   - `px2_twin/sims/shot_dynamics/test_sim.py`: `test_energy_conserved_190`, and in `test_limits_heavy_bolt_and_stiff_string`
