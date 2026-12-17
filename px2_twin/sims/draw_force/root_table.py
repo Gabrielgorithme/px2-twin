@@ -1,0 +1,115 @@
+"""LIMB-TWIN: tabulated root kinematics, so the twin's builds can run on the crown + TPU root at near the rigid model's speed.
+
+draw_force's two-support root (root.RootModel, STR-10) is a small contact FE that the shooting iterations call about
+8 200 times per draw_force solve (19 ms each: 157 of 209 s for one p2_sized solve, LIMB-TWIN 12-17). A build calls
+draw_force dozens of times (latch hand-over, shot dynamics, hooks), so the exact model cannot run in every build.
+
+The root only feeds the free elastica through three numbers at the junction s_j: the axial shortening, the deflection
+w(s_j) and the slope th(s_j). They are smooth functions of the three junction loads (moment m, shear v, axial
+compression p, both limbs). This module interpolates them on a regular (m, v, p) grid (tricubic Catmull-Rom, exact on
+quadratics). A query outside the grid, or whose stencil touches a grid point that does not solve, returns None and the
+caller uses the exact solve.
+
+The grid is filled on demand, one exact solve per grid point the first time a stencil needs it, and kept for the
+process: the queries follow the draw path, so a few hundred to a few thousand grid points are solved, not the whole
+box (a full 21 450-point box took more than 20 min on the shared PC, 12-17).
+
+Only the shooting iterations use the table. At each solved state, draw_force still calls the exact RootModel once for
+the diagnostics (contact forces, root strain, root energy). Accuracy: test_root_table.py, and LIMB-TWIN's handoff
+(table against exact on a whole p2_sized solve).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import math
+from dataclasses import asdict
+
+import numpy as np
+
+from px2_twin.sims.draw_force.root import RootModel, RootOption
+
+TABLE_VERSION = "1"
+# grid: covers the p2_sized / p2_pick solves at E35-E40 with margin (one p2_sized crown + TPU solve at E37 spans
+# m -104 416 .. -9 188 N mm, v -216 .. +88 N, p 38 .. 1 590 N, both limbs)
+M_AX = np.linspace(-130000.0, 0.0, 66)
+V_AX = np.linspace(-320.0, 160.0, 25)
+P_AX = np.linspace(0.0, 2400.0, 13)
+
+
+def _key(opt: RootOption, ei: float, t: float) -> str:
+    g = asdict(opt.geometry)
+    o = {k: v for k, v in asdict(opt).items() if k not in ("geometry", "record_profile")}
+    txt = repr((TABLE_VERSION, type(opt.geometry).__name__, sorted(g.items()), sorted(o.items()), round(float(ei), 6),
+                round(float(t), 9), M_AX.tolist(), V_AX.tolist(), P_AX.tolist()))
+    return hashlib.sha256(txt.encode("utf-8")).hexdigest()[:20]
+
+
+def _cr_weights(f: float) -> tuple[float, float, float, float]:
+    f2 = f * f
+    f3 = f2 * f
+    return (-0.5 * f3 + f2 - 0.5 * f, 1.5 * f3 - 2.5 * f2 + 1.0, -1.5 * f3 + 2.0 * f2 + 0.5 * f, 0.5 * f3 - 0.5 * f2)
+
+
+class RootTable:
+    """Grid values filled on demand: a grid point is solved (exact RootModel) the first time a stencil needs it."""
+
+    def __init__(self, opt: RootOption, ei: float, t: float, key: str = ""):
+        self.rm = RootModel(opt, ei, t)
+        self.key = key
+        self.vals: dict[tuple[int, int, int], tuple[float, float, float] | None] = {}
+        self.n_solved = 0
+        self.m0, self.dm, self.nm = float(M_AX[0]), float(M_AX[1] - M_AX[0]), len(M_AX)
+        self.v0, self.dv, self.nv = float(V_AX[0]), float(V_AX[1] - V_AX[0]), len(V_AX)
+        self.p0, self.dp, self.np_ = float(P_AX[0]), float(P_AX[1] - P_AX[0]), len(P_AX)
+
+    @staticmethod
+    def _cell(x, x0, dx, n):
+        u = (x - x0) / dx
+        i = int(math.floor(u))
+        if i < 1 or i > n - 3:  # a 4-point stencil needs i-1 .. i+2
+            return None
+        return i, u - i
+
+    def _at(self, i: int, j: int, k: int):
+        key = (i, j, k)
+        if key not in self.vals:
+            try:
+                rs = self.rm.solve(float(M_AX[i]), float(V_AX[j]), float(P_AX[k]))
+                self.vals[key] = (float(rs["shorten"]), float(rs["w"][-1]), float(rs["th"][-1]))
+            except ValueError:
+                self.vals[key] = None
+            self.n_solved += 1
+        return self.vals[key]
+
+    def eval(self, m: float, v: float, p: float):
+        """(shorten, w, th) at the junction, or None (outside the grid or next to a grid point that does not solve)."""
+        a = self._cell(m, self.m0, self.dm, self.nm)
+        b = self._cell(v, self.v0, self.dv, self.nv)
+        c = self._cell(p, self.p0, self.dp, self.np_)
+        if a is None or b is None or c is None:
+            return None
+        (i, fm), (j, fv), (k, fp) = a, b, c
+        blk = np.empty((4, 4, 4, 3))
+        for di in range(4):
+            for dj in range(4):
+                for dk in range(4):
+                    r = self._at(i - 1 + di, j - 1 + dj, k - 1 + dk)
+                    if r is None:
+                        return None
+                    blk[di, dj, dk] = r
+        w = np.einsum("a,b,c->abc", _cr_weights(fm), _cr_weights(fv), _cr_weights(fp))
+        r = np.tensordot(w, blk, axes=([0, 1, 2], [0, 1, 2]))
+        return float(r[0]), float(r[1]), float(r[2])
+
+
+_MEM: dict[str, RootTable] = {}
+
+
+def get_table(opt: RootOption, ei: float, t: float) -> RootTable:
+    """One table per (option, EI, thickness) per process; its grid fills as the solves visit it."""
+    key = _key(opt, ei, t)
+    tab = _MEM.get(key)
+    if tab is None:
+        tab = _MEM[key] = RootTable(opt, ei, t, key)
+    return tab

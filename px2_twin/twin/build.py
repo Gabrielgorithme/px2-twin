@@ -57,7 +57,7 @@ BUILDS_DIR = REPO / "data" / "twin" / "builds"
 CACHE_ENV = "PX2_TWIN_CACHE_DIR"
 from px2_twin.twin.defaults import DEFAULT_BUILD  # noqa: E402  TWIN-FIX3: p2_sized
 CACHE_DIR = Path(os.environ.get(CACHE_ENV) or REPO / "scratch" / "twin_cache")
-BUILD_VERSION = "1.6.0"  # STR-HAND: latch_contact frames carry the hand-over model (string_handover); 1.5.0 STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
+BUILD_VERSION = "1.7.0"  # LIMB-TWIN: limb_root (draw_force on the crown + TPU root and the CAD tip grip); 1.6.0 STR-HAND: latch_contact frames carry the hand-over model (string_handover); 1.5.0 STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile")  # data files next to the definitions, not builds
 
 
@@ -125,6 +125,9 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
     cl = (defn.get("cable_post_B") or {}).get("cable_length_change_mm")
     if cl is not None:  # TWIN-FIX4 item 3 (c): the cable re-sized for the CAD knob post (draw_force measures Ls from the snapshot post)
         out.limbs_strings.delta_Ls_mm = float(out.limbs_strings.delta_Ls_mm) + float(cl["value"])
+    lr = defn.get("limb_root")
+    if lr is not None:  # LIMB-TWIN: every draw_force call of the build (hand-over, shot, hooks too) on this limb root
+        out.limbs_strings.root_model = lr["value"]
     return out
 
 
@@ -424,7 +427,7 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         "sim_versions": {n: engine.sims[n].version for n in order},
         "inputs": {k: defn[k] for k in ("preset", "cad_snapshot", "cam", "length_kink_y", "nock_kink_y", "nut_kink_y",
                                          "latched_x_B", "hook_kink_y", "bolts_gr", "ea_kN", "rear_pin", "lever",
-                                         "cam_mass_properties", "string_seat", "string_model")
+                                         "cam_mass_properties", "string_seat", "string_model", "limb_root")
                    if k in defn},
         "latch": {k: v for k, v in (defn.get("latch") or {}).items()},
         "stored_energy_J": float(df.stored_energy_J),

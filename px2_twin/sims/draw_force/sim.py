@@ -355,6 +355,11 @@ class DrawForceSim(SimModule):
         ls = design.limbs_strings
         sv = design.solver
         limb_cad = cad.limb
+        root_tab = None
+        if root is None and tip is None and getattr(ls, "root_model", "rigid") == "crown_tpu":
+            # LIMB-TWIN: the build's limb model (crown + TPU root, CAD tip grip); the shooting runs on the tabulated
+            # root kinematics, the diagnostics of each solved state on the exact root (root_table.py)
+            root, tip, root_tab = twin_root_option(), TipGrip(), True
         if cam_polylines is None:
             (p1, s1, tau1), (p2, s2, tau2) = _build_cam_polylines(cad.cam, step=sv.cam_polyline_step_mm)
         else:  # STR-14: a proposed cam (pitch curves in the cam frame); never the baseline
@@ -433,6 +438,10 @@ class DrawForceSim(SimModule):
         root_m = None
         if root is not None:  # STR-10: two-support root; the free elastica starts at s_junction
             root_m = RootModel(root, ei, ls.limb_thickness_mm)
+            if root_tab is not None:
+                from px2_twin.sims.draw_force.root_table import get_table
+
+                root_tab = get_table(root, ei, ls.limb_thickness_mm)
             t0 = np.array([math.cos(th0), math.sin(th0)])
             n0 = np.array([-math.sin(th0), math.cos(th0)])
             s_j = float(root.s_junction)
@@ -444,14 +453,19 @@ class DrawForceSim(SimModule):
             def shoot_limb(m0: float, f_vec: np.ndarray, record: bool = False):  # noqa: F811
                 fx_v = float(f_vec[0])
                 fy_v = float(f_vec[1])
-                try:
-                    rs = root_m.solve(float(m0), float(f_vec @ n0), float(-(f_vec @ t0)))
-                except ValueError:
-                    if record:
-                        raise
-                    return np.array([1e6, 1e6]), 1e9, None  # no root solution for this trial: large residual
-                p0 = clamp + t0 * (s_j - rs["shorten"]) + n0 * float(rs["w"][-1])
-                x, y, th, m = float(p0[0]), float(p0[1]), th0 + float(rs["th"][-1]), float(m0)
+                v_j, p_j = float(f_vec @ n0), float(-(f_vec @ t0))
+                r_t = root_tab.eval(float(m0), v_j, p_j) if root_tab is not None else None
+                rs = None
+                if r_t is None or record:
+                    try:
+                        rs = root_m.solve(float(m0), v_j, p_j)
+                    except ValueError:
+                        if record:
+                            raise
+                        return np.array([1e6, 1e6]), 1e9, None  # no root solution for this trial: large residual
+                sh_j, w_j, th_j = r_t if r_t is not None else (rs["shorten"], float(rs["w"][-1]), float(rs["th"][-1]))
+                p0 = clamp + t0 * (s_j - sh_j) + n0 * float(w_j)
+                x, y, th, m = float(p0[0]), float(p0[1]), th0 + float(th_j), float(m0)
                 h = rk_hr
                 if record:
                     xs = np.empty(rk_n + 1, dtype=float)
@@ -1046,6 +1060,14 @@ class DrawForceSim(SimModule):
                 s_junction=float(root.s_junction),
             )
         return out, checks, probes, extras
+
+
+def twin_root_option() -> RootOption:
+    """LIMB-TWIN: the root of design.limbs_strings.root_model 'crown_tpu': STR-REPOSE's crown_tpu case (f_R300e crown,
+    pre-squeezed TPU pad E 30 MPa assumed, flat n +2.000, 7.5 thick, 5.0 wide; root segment to s 22)."""
+    from px2_twin.sims.draw_force.crown import CrownR300e
+
+    return RootOption(geometry=CrownR300e(), tpu_E_MPa=30.0)
 
 
 def _root_diag(root_m: RootModel, rs: dict, s_arr, m_arr, ei: float, ea: float, e_mpa: float, t: float, nl: int,

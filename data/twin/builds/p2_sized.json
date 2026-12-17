@@ -12,6 +12,11 @@
   "source": "the snapshot STR-03 (build_pick.py) and BAL-04 (after_shot_pick.py) solved on: load_snapshot() default",
   "provenance": "assumed"
  },
+ "limb_root": {
+  "value": "crown_tpu",
+  "provenance": "assumed",
+  "source": "LIMB-TWIN (coordinator 12-17, option a on LIMB-TWIN's card): draw_force on the limb root and tip the CAD has since LIMB-PATH: STR-10's two-support root on LIMB-CROWN2's f_R300e crown with the pre-squeezed TPU LimbCushion (flat n +2.000, 7.5 x 5.0, E 30 MPa assumed), root segment to s 22, and the CAD tip grip (free length 212, axle 10 mm along the grip) = STR-REPOSE's crown_tpu case; was the rigid clamp at B with the 11-29 snapshot's tip (free 182, axle 40 mm along). The 0.77 % limb rule is judged on this model's strain from now on (docs/handoffs/LIMB-TWIN.md)"
+ },
  "cam": {
   "value": "D",
   "builder": "px2_twin.sims.string_opt.build_pick.cam_polylines_d",
