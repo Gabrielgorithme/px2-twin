@@ -9,10 +9,10 @@
 //     each column (scalars and shapes) into one Float64Array; sampleRow() interpolates a whole row into a reusable
 //     record (no allocation per call).
 
-// One constructor for every lever table set and table (TOY-LATCH, 12-17): the free set here and the latched set of
-// latch.js latchedLeverTables are built by these two functions, so both have the same hidden classes and leverStep's
-// property reads stay monomorphic after a catch has run the latched set through it (two shapes made the held frame
-// test_toy_lever times slower for the rest of the page's life).
+// One shape for every lever table set and table (TOY-LATCH, 12-17): the free set here and the latched set of
+// latch.js latchedLeverTables are built with these two literals (latch.js repeats them: it imports only lever.js),
+// so both have the same hidden classes and leverStep's property reads stay monomorphic after a catch has run the
+// latched set through it (two shapes made the held frame test_toy_lever times slower for the rest of the page's life).
 export function leverSet(c) {
   return {
     th_catch: c.th_catch, th_stow: c.th_stow, th_rear: c.th_rear, grip_m: c.grip_m, K: c.K, tau_max: c.tau_max,

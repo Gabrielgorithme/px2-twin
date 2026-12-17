@@ -22,7 +22,6 @@
 // Trigger dynamics are not here (TOY-TRIG adds toy/trigger.js and the `released` state).
 
 import { inertiaAt, potential, DEG } from "./lever.js";
-import { leverSet, leverTable } from "./tables.js";
 
 export const LATCH_VERSION = "1.0.0";
 const FAR = 1e9; // travel stand-in on the stow range (the carriage is ~140 mm from the stop: every latch rule reads "far")
@@ -195,6 +194,20 @@ export function makeXR(lever) {
 //     table's I - I_bow beyond it, on the stow table's own spacing.
 // The step's catch event then fires at the teeth release (the bow keeps its kinetic energy: it rings at the nut,
 // not modelled) and its pick-up event when the hooks take the string back from the nut.
+// The same two literal shapes as tables.js leverSet() and leverTable() (same keys in the same order, so V8 gives them
+// the same maps; latch.js imports only lever.js). Keep them in step with tables.js: a second shape through leverStep
+// slowed test_toy_lever's held frame for the rest of the page's life (TOY-LATCH Decision 17).
+function leverSet(c) {
+  return {
+    th_catch: c.th_catch, th_stow: c.th_stow, th_rear: c.th_rear, grip_m: c.grip_m, K: c.K, tau_max: c.tau_max,
+    scheme: c.scheme, h: c.h, mu: c.mu, t: { hooks: null, stow: null },
+  };
+}
+
+function leverTable(x0, inv, n, h, I, Qc, Qf, U) {
+  return { x0, inv, n, h, I, Qc, Qf, U };
+}
+
 export function latchedLeverTables(P, lpack, LP, xRof, refine = 4) {
   const th0 = P.th_catch, th1 = P.th_rear;
   const H = P.t.hooks, S = P.t.stow;
@@ -241,7 +254,7 @@ export function latchedLeverTables(P, lpack, LP, xRof, refine = 4) {
     Is[k] = th <= th0 ? lin(S, S.I, th) : lin(H, H.I, th) - lin(H, Ib, th);
   }
   const x1s = S.x0 + (ns - 1) * hs;
-  // built by tables.js's constructors: the same hidden classes as the free set (one shape through leverStep)
+  // built like tables.js's leverSet / leverTable: the same hidden classes as the free set (one shape through leverStep)
   const PL = leverSet({ ...P, th_catch: thTeeth });
   PL.t.hooks = leverTable(th0, (n - 1) / (th1 - th0), n, hcell, I, Qc, Qf, U);
   PL.t.stow = leverTable(S.x0, (ns - 1) / (x1s - S.x0), ns, (x1s - S.x0) / (ns - 1), Is, new Float64Array(ns), new Float64Array(ns), new Float64Array(ns));
