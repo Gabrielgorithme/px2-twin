@@ -2215,6 +2215,35 @@ def T88_a_train_that_throws_a_car_out_retests_only_its_other_cars():
         p.wait(timeout=120)
 
 
+@test
+def T89_a_card_from_failing_tests_names_them_and_points_to_the_log():
+    c = Ctx("t89", [task("BAD", tests="")], {"BAD.builder": [W("bad.txt"), W("bad.txt", "b2.txt")]}, suite_shards=2)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=400)
+    assert c.st() == {"BAD": "needs_human"}, (c.st(), out[-900:])
+    card = c.state()["BAD"]["decision_card"]
+    assert card["failing_tests"] == ["tests/test_full_only.py::test_no_bad"], card
+    assert card["options"] == ["unblock (send back to merge)", "rework", "done as is"], card
+    assert card["cause"].startswith("AssertionError"), card
+    rec = card["recommendation"]
+    assert rec.startswith("Failing tests (1): tests/test_full_only.py::test_no_bad. Cause: AssertionError"), rec
+    assert "parallel shards" in rec and "short test summary" not in rec and "====" not in rec, ("no raw tail", rec)
+    log = open(card["log"], encoding="utf-8").read()
+    assert "short test summary" in log and "test_no_bad" in log, log[-600:]
+    # an orchestrator card that is not about tests keeps its text; a timeout says so in one line
+    r2, d = fast_unit("t89u")
+    os.environ["PX2_NO_NOTIFY"] = "1"
+    st = {"tasks": {k: dict(status="merge_queue") for k in ("G", "T")}}
+    r2.park(st, "G", "G passed its audit but its branch has no commit ahead of main", "Nothing was merged.", park_from="merge_queue")
+    assert st["tasks"]["G"]["decision_card"] == {"question": "G passed its audit but its branch has no commit ahead of main",
+                                                 "options": [], "recommendation": "Nothing was merged."}
+    r2.park(st, "T", "T: tests timed out 5 times at merge", "--- shard #1 (timeout; tests/test_x.py) ---\n..\n"
+            "[run2] timeout: suite shard 1/2 in merge hung: no CPU or output for 181 s\n"
+            "full suite in 2 parallel shards (1 BLAS thread(s) each): #1 timeout 900 s, #2 pass 30 s", park_from="merge_queue")
+    t = st["tasks"]["T"]["decision_card"]
+    assert t["cause"].startswith("timeout: suite shard 1/2 in merge hung") and t["failing_tests"] == [], t
+    assert "Run: full suite in 2 parallel shards" in t["recommendation"] and os.path.isfile(t["log"]), t
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []

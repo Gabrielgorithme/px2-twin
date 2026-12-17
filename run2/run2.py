@@ -632,8 +632,54 @@ def update_task(st: dict, tid: str, **fields) -> None:
         save_state_unlocked(st)
 
 
+TEST_OUTPUT_RX = re.compile(r"^(?:FAILED|ERROR) \S|^Full output: |^E  +\S|\b\d+ (?:passed|failed|errors?)\b|"
+                            r"parallel shards|^\[run2\] timeout|^(?:light|affected) merge of ", re.M)
+TEST_SUMMARY_RX = re.compile(r"^((?:full suite|affected suite|light merge of|affected merge of)\b.*)$", re.M)
+
+
+def test_card(tid: str, question: str, detail: str, options: list[str] | None, park_from: str) -> dict:
+    """A card for a park caused by tests (12-17: the raw 900-character tail was unreadable): the failing test ids
+    (pytest's FAILED / ERROR lines), a one-line cause when one is known, the run's summary line, and the path of the
+    whole output in "log". The raw output stays out of the recommendation."""
+    m = re.search(r"^Full output: (.+)$", detail, re.M)
+    log, full = (m.group(1).strip() if m else ""), detail
+    if log and os.path.isfile(log):
+        try:
+            with open(log, encoding="utf-8", errors="replace") as f:
+                full = f.read() + "\n" + detail
+        except OSError:
+            pass
+    else:
+        try:
+            log = os.path.join(STATE, "logs", f"card_{tid}_{time.strftime('%Y%m%d_%H%M%S')}.txt")
+            with open(log, "w", encoding="utf-8", newline="\n") as f:
+                f.write(detail)
+        except OSError:
+            log = "(could not be written)"
+    ids: list[str] = []
+    for nid in re.findall(r"^(?:FAILED|ERROR) (\S+)", full, re.M):
+        if nid not in ids:
+            ids.append(nid)
+    note = re.search(r"^\[run2\] (.+)$", full, re.M)
+    err = re.search(r"^E +(\S.*)$", full, re.M)
+    why = re.search(r"^(?:FAILED|ERROR) \S+ - (.+)$", full, re.M)
+    cause = (note.group(1) if note else err.group(1) if err else why.group(1) if why else
+             "timed out" if re.search(r"\btime(?:d)? ?out\b", detail) else "")
+    if detail.startswith("(Failed twice"):
+        cause = "failed twice, the second time run alone" + (f": {cause}" if cause else "")
+    runs = [x[:300] for x in TEST_SUMMARY_RX.findall(detail)][-2:]
+    rec = (f"Failing tests ({len(ids)}): {', '.join(ids[:8])}{' ...' if len(ids) > 8 else ''}." if ids
+           else "No failing test named in the output.")
+    rec += (f" Cause: {cause[:240]}." if cause else "") + (f" Run: {' | '.join(runs)}" if runs else "")
+    unblock = "unblock (send back to merge)" if park_from == "merge_queue" else "unblock (another builder attempt)"
+    return {"question": question, "options": options or [unblock, "rework", "done as is"],
+            "recommendation": rec[:900], "failing_tests": ids[:40], "cause": cause[:300], "log": log}
+
+
 def park(st: dict, tid: str, question: str, detail: str = "", options: list[str] | None = None,
          card: dict | None = None, park_from: str = "") -> None:
+    if card is None and TEST_OUTPUT_RX.search(detail or ""):
+        card = test_card(tid, question, detail, options, park_from or st["tasks"][tid]["status"])
     card = card or {"question": question, "options": options or [], "recommendation": detail[-900:]}
     cur_status = st["tasks"][tid]["status"]
     update_task(st, tid, status="needs_human", decision_card=card, park_from=park_from or cur_status)
@@ -1968,6 +2014,14 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
         parts.append(f"--- shard #{i + 1} ({results[i][0]}; {files}) ---\n" + results[i][2][-room:].rstrip())
     if retry_tail:
         parts.append(retry_tail)
+    if res not in ("pass", "stopped"):     # the whole output of the shards that did not pass, for the card's "log"
+        try:
+            path = os.path.join(STATE, "logs", f"suite_failed_{time.strftime('%Y%m%d_%H%M%S')}_{threading.get_ident()}.txt")
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write("\n".join(f"--- shard #{i + 1} ({results[i][0]}) ---\n{results[i][2]}" for i in bad) + f"\n{head}\n")
+            parts.insert(0, f"Full output: {path}")
+        except OSError:
+            pass
     return res, "\n".join(parts + [head])      # the summary goes last: readers keep the end of this text
 
 
