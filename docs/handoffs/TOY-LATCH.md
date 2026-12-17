@@ -194,6 +194,24 @@ dropped at the teeth release after 13.1 ms. 1.159 J reaches the stow stop after 
     rerun after this on the merged build: the kick numbers moved with main's E37 build (1.1658 J -> 1.1588 J at the
     stow stop, page = Python to 4e-16), and the rest is unchanged. Alternatives rejected: changing the test's drive
     (the jitter is the page's, and a user holding the lever still would see it too).
+17. **One object shape for the free and the latched lever tables (12-17, fourth rework).** The orchestrator sent the
+    task back on `test_play_lever`'s held frame: 0.315 ms (batches 0.315 / 0.326 / 0.385) with the PC busy, then
+    0.444 ms (1.196 / 0.444 / 0.548) alone, target 0.2 ms. Three steady batches at 0.31-0.38 ms do not look like
+    load alone. Cause found in the code, not measured in isolation (see below): before it times the held frame, the
+    test drags the lever to the rear stop, so the latch catches and `leverStep` runs on the latched table set
+    (`latchedLeverTables`). That object was `{ ...P, latched, r, t: {...} }`: two extra keys, and a `t` built as a
+    literal where the free set's `t` starts empty and is filled in. So V8 gave it different hidden classes, and every
+    property read in `leverStep`, `lookup`, `inertiaAt` and `potential` saw two shapes for the rest of the page's life,
+    including the free-set held frame measured afterwards. Fix: `tables.js` exports `leverSet()` and `leverTable()`,
+    and both `leverTables` and `latchedLeverTables` build their objects through them (same keys, same order, same
+    construction). `latched` and `r` were never read and are dropped. Every number is unchanged (same arrays, same
+    scalars; the agreement table's `PL` comparison reads the same fields). TOY-LEVER's own page (before this task)
+    never had a second shape, which is why its held frame was 0.09 ms quiet. Alternatives rejected: raising the 0.2 ms
+    target (a threshold, not mine); a fast path for a held lever (a held lever is not an exact fixed point, Decision 16,
+    so it would change the bit-exact replay).
+    Not measured in isolation: the probe that would have timed the held frame before and after a second shape went
+    through `leverStep` on one page never got a page. A cold latch pack baked for 25 min, then the shared browser
+    lock was held by other agents' toy tests (518 s). The evidence is `test_play_lever` itself (Test record).
 
 ## Physics cost
 
@@ -281,3 +299,17 @@ pytest at a time:
   (timing under load; the page it measures loads no toy file), `tests/test_line_endings.py` passed.
 - After Decision 16: `px2_twin/web/3d/test_toy_latch.py` 2 passed; `px2_twin/web/3d/test_toy_lever.py` 3 passed.
 - `px2_twin/web/3d/test_perf.py` run alone: 5 passed (the FE on/off ratio failure above was load; limits untouched).
+
+Fourth rework session (12-17, 07:24-), after the orchestrator sent the task back on `test_play_lever`'s held frame
+(0.315 ms busy, 0.444 ms alone; target 0.2) and test_perf's `ratio_fe_on_vs_off_max` (1.1587 busy, 1.1654 alone;
+limit 1.15). One pytest at a time:
+- Fix for the held frame: Decision 17 (one hidden class for both lever table sets).
+- `tests/test_line_endings.py` and the two static tests of `test_toy_lever.py`: 6 passed.
+- `px2_twin/web/3d/test_toy_lever.py` after Decision 17, CPU at 99 % (other agents: their toy tests held the browser
+  lock back to back from 07:56 on): 2 passed, `test_play_lever` failed on the held frame at 0.223 ms (batches
+  0.800 / 0.377 / 0.223, falling batch to batch: load and warm-up, not a steady cost).
+- `ratio_fe_on_vs_off_max` is not this branch: the same gate failed at 07:11 (1.1593) and 07:31 (1.1964) in the
+  orchestrator's runs for TOY-PLAY-FIX / LIMB-PATH (logs `tests_failed_20261217_071130.txt`, `..._073119.txt`).
+  Neither branch has this task's `workstation.js` change, and the default page this gate measures loads no toy file.
+  This task's only default-page change (Decision 14) runs only when the legend's structure key changes, not per
+  step. No threshold or test changed.
