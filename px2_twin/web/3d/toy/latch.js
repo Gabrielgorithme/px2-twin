@@ -25,6 +25,9 @@ import { inertiaAt, potential, DEG } from "./lever.js";
 
 export const LATCH_VERSION = "1.0.0";
 const FAR = 1e9; // travel stand-in on the stow range (the carriage is ~140 mm from the stop: every latch rule reads "far")
+// direction deadband (mm): a lever held still jitters by float rounding of the rear-pin x (<= 2e-13 mm measured 12-17
+// on the merged build), which must not turn the stroke round. 1e-9 mm: 1e4 x that noise, 1e7 x below T-grid (0.02 mm)
+const T_DIR_EPS = 1e-9;
 
 // ---------------------------------------------------------------------------------------------- the pack's tables
 function uni(tab) {
@@ -266,7 +269,7 @@ export function switchLever(Pnew, p) {
 export function latchModel(LP, { lever, latchedP, catchRad, stowRad, rearRad }) {
   const xRof = makeXR(lever);
   const initial = () => ({
-    th: -1, t: FAR, tMin: FAR, dir: "pull_away", searIn: false, latch: "open", holder: "brace", trig: null,
+    th: -1, t: FAR, tExt: FAR, tMin: FAR, dir: "pull_away", searIn: false, latch: "open", holder: "brace", trig: null,
     blocked: false, cocked: false, reappr: false, kNut: null, saidBlocked: false,
   });
   const say = (core, step, kind, p, extra = null) => core.happened.push({ kind, step, part: "latch", t_mm: p.t, ...(extra || {}) });
@@ -304,12 +307,15 @@ export function latchModel(LP, { lever, latchedP, catchRad, stowRad, rearRad }) 
       p.th = lv.th;
       const prev = p.t;
       p.t = t;
-      if (t < prev) p.dir = "close";
-      else if (t > prev) p.dir = "pull_away";
+      // the stroke turns round only once the travel has moved T_DIR_EPS past its extreme in the present direction
+      if (p.dir === "close") {
+        if (t > p.tExt + T_DIR_EPS) p.dir = "pull_away";
+      } else if (t < p.tExt - T_DIR_EPS) p.dir = "close";
+      if (p.dir === "close" ? t <= p.tExt || t > p.tExt + T_DIR_EPS : t >= p.tExt || t < p.tExt - T_DIR_EPS) p.tExt = t;
       if (!p.searIn) {
         if (p.dir === "close") {
-          if (t <= p.tMin) {
-            p.tMin = t; // a fresh closing stroke
+          if (t <= p.tMin + T_DIR_EPS) {
+            p.tMin = Math.min(p.tMin, t); // a fresh closing stroke (rounding jitter at its end is not a turn-back)
             p.reappr = false;
             p.kNut = null;
           } else if (!p.reappr) {
