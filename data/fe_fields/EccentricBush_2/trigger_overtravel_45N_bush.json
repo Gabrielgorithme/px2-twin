@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "EccentricBush#2",
- "mesh_set": "px2_2026-12-14",
- "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
- "n_vertices": 288,
+ "mesh_set": "px2_2026-12-17",
+ "glb_sha256": "2fccaca83cac10274a53206ab67f08e64b03195ce9355dc7a50387724a20d8ae",
+ "n_vertices": 292,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "b01461baef5c28eb09957fd8090c3e3fd7fdd5909bd6ce6043e61e9f8a157c2e",
+ "vertices_sha256": "e5b663064260f3b1531a5b21ea8c7dfc3a3e94ba077d91025bcfa1fe5eea4e82",
  "load_case": "trigger_overtravel_45N_bush",
  "case_group": "shot_peak",
  "load_applied": "safety-stop bolt on the bore at the 45 N trigger-pull cap: 200 N on the bolt, 100 N per bush (TRIG-HW s2), cosine bearing along z; outer surface held in the OutPlateV2 hole",
@@ -49,16 +49,18 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    91,
+    27,
+    216,
+    217,
+    218,
     219,
-    225,
-    226,
+    222,
     227,
-    236,
-    237,
-    255,
-    256,
-    257
+    242,
+    253,
+    260,
+    261,
+    262
    ]
   },
   {
@@ -76,16 +78,16 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    64,
-    65,
-    66,
-    225,
-    235,
-    236,
+    67,
+    216,
+    217,
+    222,
+    224,
+    227,
+    241,
     242,
-    243,
-    244,
-    255
+    260,
+    261
    ]
   },
   {
@@ -103,16 +105,14 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    60,
-    64,
-    65,
     66,
-    97,
-    234,
-    235,
-    242,
-    243,
-    244
+    67,
+    68,
+    135,
+    224,
+    225,
+    240,
+    241
    ]
   },
   {
@@ -130,16 +130,18 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    91,
-    92,
-    219,
-    220,
-    225,
+    136,
+    216,
+    217,
+    218,
+    222,
+    223,
     226,
-    236,
-    237,
-    255,
-    256
+    227,
+    242,
+    260,
+    261,
+    262
    ]
   },
   {
@@ -157,14 +159,13 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    91,
-    92,
-    219,
-    220,
-    225,
-    236,
-    237,
-    255
+    136,
+    217,
+    218,
+    223,
+    226,
+    261,
+    262
    ]
   },
   {
@@ -182,16 +183,16 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    60,
-    61,
-    64,
-    65,
-    97,
-    98,
-    234,
-    235,
-    242,
-    243
+    66,
+    67,
+    68,
+    70,
+    134,
+    135,
+    224,
+    225,
+    240,
+    241
    ]
   },
   {
@@ -209,16 +210,14 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    60,
-    61,
-    64,
-    65,
-    97,
-    98,
-    234,
-    235,
-    242,
-    243
+    67,
+    68,
+    70,
+    134,
+    135,
+    224,
+    225,
+    241
    ]
   },
   {
@@ -236,15 +235,15 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    89,
-    215,
-    216,
-    217,
-    218,
-    269,
-    270,
-    275,
-    278,
+    93,
+    94,
+    207,
+    210,
+    211,
+    213,
+    234,
+    257,
+    274,
     279
    ]
   },
@@ -263,16 +262,16 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    56,
-    57,
-    58,
-    217,
-    267,
-    270,
-    272,
-    273,
-    274,
-    275
+    62,
+    63,
+    64,
+    213,
+    233,
+    234,
+    236,
+    237,
+    238,
+    257
    ]
   },
   {
@@ -290,16 +289,10 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    56,
-    57,
-    58,
-    59,
-    90,
-    267,
-    268,
-    272,
-    273,
-    274
+    63,
+    64,
+    237,
+    238
    ]
   },
   {
@@ -317,16 +310,18 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    89,
-    96,
-    216,
-    217,
-    218,
-    224,
-    269,
-    270,
-    275,
-    279
+    92,
+    93,
+    94,
+    95,
+    209,
+    210,
+    211,
+    212,
+    213,
+    234,
+    235,
+    257
    ]
   },
   {
@@ -344,14 +339,18 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    89,
-    96,
-    217,
-    218,
-    224,
-    269,
-    270,
-    275
+    90,
+    92,
+    93,
+    94,
+    95,
+    208,
+    209,
+    210,
+    211,
+    212,
+    235,
+    273
    ]
   },
   {
@@ -369,16 +368,10 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    57,
-    58,
-    59,
     63,
-    90,
-    100,
-    267,
-    268,
-    273,
-    274
+    64,
+    237,
+    238
    ]
   },
   {
@@ -396,16 +389,8 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    57,
-    58,
-    59,
     63,
-    90,
-    100,
-    267,
-    268,
-    273,
-    274
+    237
    ]
   },
   {
@@ -423,16 +408,10 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    0,
-    1,
-    29,
-    30,
-    83,
-    240,
-    241,
-    250,
-    253,
-    254
+    5,
+    6,
+    87,
+    88
    ]
   },
   {
@@ -450,18 +429,11 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    0,
-    30,
-    107,
-    108,
-    109,
-    231,
-    241,
-    246,
-    247,
-    248,
-    250,
-    254
+    82,
+    105,
+    110,
+    228,
+    251
    ]
   },
   {
@@ -479,16 +451,11 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    103,
-    107,
-    108,
-    109,
-    138,
-    230,
-    231,
-    246,
-    247,
-    248
+    82,
+    105,
+    110,
+    228,
+    251
    ]
   },
   {
@@ -506,16 +473,12 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    0,
-    1,
+    5,
+    6,
     7,
-    30,
-    83,
+    87,
     88,
-    240,
-    241,
-    250,
-    254
+    89
    ]
   },
   {
@@ -533,14 +496,16 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    0,
-    1,
+    4,
+    5,
+    6,
     7,
-    83,
+    82,
+    86,
+    87,
     88,
-    240,
-    241,
-    250
+    89,
+    110
    ]
   },
   {
@@ -558,16 +523,14 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    103,
-    104,
-    107,
-    108,
-    138,
-    140,
-    230,
-    231,
-    246,
-    247
+    82,
+    83,
+    105,
+    106,
+    110,
+    228,
+    229,
+    251
    ]
   },
   {
@@ -585,16 +548,11 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    103,
-    104,
-    107,
-    108,
-    138,
-    140,
-    230,
-    231,
-    246,
-    247
+    82,
+    83,
+    106,
+    110,
+    229
    ]
   },
   {
@@ -612,16 +570,15 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    2,
-    8,
     9,
     10,
-    78,
-    265,
-    266,
+    11,
+    12,
+    203,
     280,
-    281,
-    282
+    285,
+    286,
+    287
    ]
   },
   {
@@ -639,18 +596,17 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    8,
     9,
-    117,
+    10,
+    11,
+    77,
+    114,
     118,
-    119,
-    261,
     265,
-    280,
-    281,
     285,
     286,
-    287
+    287,
+    291
    ]
   },
   {
@@ -668,128 +624,105 @@
    ],
    "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
    "vertices": [
-    69,
-    116,
-    117,
-    118,
-    119,
-    120,
-    261,
-    262,
-    264,
-    284,
-    285,
-    286,
-    287
-   ]
-  },
-  {
-   "where": "EccentricBush rim notch edge (sharp CAD corner)",
-   "at_B": [
-    -224.52,
-    -12.1,
-    7.919
-   ],
-   "radius_mm": 0.9,
-   "values_MPa": [
-    8.862410558229483,
-    12.4352461780859,
-    16.8903912781972
-   ],
-   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
-   "vertices": [
-    2,
-    3,
-    8,
-    9,
-    78,
-    84,
-    265,
-    266,
-    280,
-    281
-   ]
-  },
-  {
-   "where": "EccentricBush rim notch edge (sharp CAD corner)",
-   "at_B": [
-    -224.52,
-    -12.5,
-    7.919
-   ],
-   "radius_mm": 0.9,
-   "values_MPa": [
-    8.862410558229483,
-    12.4352461780859,
-    16.8903912781972
-   ],
-   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
-   "vertices": [
-    2,
-    3,
-    8,
-    78,
-    84,
-    265,
-    266,
-    280
-   ]
-  },
-  {
-   "where": "EccentricBush rim notch edge (sharp CAD corner)",
-   "at_B": [
-    -225.313,
-    -12.1,
-    8.673
-   ],
-   "radius_mm": 0.9,
-   "values_MPa": [
-    8.862410558229483,
-    12.4352461780859,
-    16.8903912781972
-   ],
-   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
-   "vertices": [
-    69,
-    117,
-    118,
-    119,
-    120,
-    261,
-    262,
-    285,
-    286,
-    287
-   ]
-  },
-  {
-   "where": "EccentricBush rim notch edge (sharp CAD corner)",
-   "at_B": [
-    -225.313,
-    -12.5,
-    8.673
-   ],
-   "radius_mm": 0.9,
-   "values_MPa": [
-    8.862410558229483,
-    12.4352461780859,
-    16.8903912781972
-   ],
-   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
-   "vertices": [
-    69,
     77,
-    112,
-    117,
+    114,
     118,
-    119,
-    120,
-    261,
-    262,
-    263,
+    265,
+    291
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -224.52,
+    -12.1,
+    7.919
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    9,
+    10,
+    11,
+    12,
+    203,
+    280,
     285,
     286,
     287
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -224.52,
+    -12.5,
+    7.919
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    10,
+    11,
+    77,
+    118,
+    286,
+    287
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -225.313,
+    -12.1,
+    8.673
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    76,
+    77,
+    117,
+    118
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -225.313,
+    -12.5,
+    8.673
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    72,
+    76,
+    77,
+    115,
+    117,
+    118,
+    266
    ]
   }
  ],
@@ -812,19 +745,19 @@
   "twin_vm_MPa": 6.08,
   "twin_u": 0.0121,
   "twin_at_B": [
-   -222.53,
+   -222.587,
    -11.7,
-   8.432
+   8.361
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 13.34,
+  "vm_MPa": 8.32,
   "at_B": [
-   -221.673,
-   -11.7,
-   5.109
+   -224.371,
+   -12.5,
+   4.894
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -834,7 +767,7 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.32,
+  "nearest_vertex_to_fe_peak_mm": 0.368,
   "peak_gap_mm": 0.0,
   "peak_surface_dist_mm": 0.0,
   "element_size_at_peak_mm": 0.26,
@@ -842,198 +775,20 @@
   "peak_value_diff_pct": 0.0,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": true,
-  "n_matching_points": 35,
-  "n_surface_points": 288,
-  "max_rel_diff_pct": 0.0,
-  "p95_rel_diff_pct": 0.0,
+  "n_matching_points": 0,
+  "n_surface_points": 225,
+  "max_rel_diff_pct": null,
+  "p95_rel_diff_pct": null,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.017
+  "max_vertex_to_fe_mm": 0.581
  },
- "bc_regions": [
-  {
-   "kind": "held",
-   "where": "held face FIX0",
-   "fix": "FIX0",
-   "dofs": "xyz",
-   "at_B": [
-    -222.908,
-    -8.97,
-    6.493
-   ],
-   "radius_mm": 4.807,
-   "n_fe_nodes": 12369,
-   "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
-   "vertices": [
-    31,
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
-    38,
-    39,
-    40,
-    41,
-    42,
-    43,
-    44,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    51,
-    52,
-    53,
-    54,
-    55,
-    56,
-    57,
-    58,
-    59,
-    60,
-    61,
-    62,
-    63,
-    64,
-    65,
-    66,
-    67,
-    68,
-    69,
-    70,
-    71,
-    72,
-    73,
-    74,
-    75,
-    76,
-    77,
-    79,
-    80,
-    81,
-    82,
-    90,
-    97,
-    98,
-    99,
-    100,
-    101,
-    102,
-    103,
-    104,
-    105,
-    106,
-    107,
-    108,
-    109,
-    110,
-    111,
-    112,
-    113,
-    114,
-    115,
-    116,
-    117,
-    118,
-    119,
-    120,
-    121,
-    122,
-    123,
-    124,
-    125,
-    126,
-    127,
-    128,
-    129,
-    130,
-    131,
-    132,
-    133,
-    134,
-    135,
-    136,
-    137,
-    138,
-    139,
-    140,
-    141,
-    142,
-    143,
-    144,
-    145,
-    146,
-    147,
-    148,
-    149,
-    150,
-    151,
-    152,
-    153,
-    154,
-    155,
-    156,
-    157,
-    158,
-    159,
-    160,
-    161,
-    162,
-    163,
-    164,
-    165,
-    166,
-    167,
-    168,
-    169,
-    170,
-    171,
-    172,
-    230,
-    231,
-    232,
-    233,
-    234,
-    235,
-    238,
-    239,
-    242,
-    243,
-    244,
-    245,
-    246,
-    247,
-    248,
-    249,
-    259,
-    260,
-    261,
-    262,
-    263,
-    264,
-    267,
-    268,
-    271,
-    272,
-    273,
-    274,
-    284,
-    285,
-    286,
-    287
-   ]
-  }
- ],
  "unmasked_part_max": {
   "vm_MPa": 6.08,
   "at_B": [
-   -222.53,
+   -222.587,
    -11.7,
-   8.432
+   8.361
   ],
-  "n_masked_vertices": 100
+  "n_masked_vertices": 85
  }
 }
