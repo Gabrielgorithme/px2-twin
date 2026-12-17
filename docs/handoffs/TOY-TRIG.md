@@ -168,6 +168,18 @@ This branch does not cause it. All values below were measured with SwiftShader o
   is over the 600 s `WARM_TIMEOUT_S` in `checks/headless_dump.py`, so the first two perf runs errored with "p2_pick did
   not warm" until the cache held it.
 
+## test_perf at merge (attempt 3, 12-17 23:05)
+
+Sent back again for the same gate (1.1937). Checked, nothing changed in code:
+- `run2_state/logs` has 15 targeted merge runs with this gate failing on 12-17 from 06:41 to 21:53, for several tasks.
+  The values run from 1.1503 to 1.2329.
+- The FE-on cost on main has an owner. TWIN-SPEED (state `doing`, attempt 2) has point 3 of its spec: "FE colours: find
+  the cause of the extra triangles and of the per-step upload, and cut it". It measured FE lite at 389k triangles and
+  21 ms against 264k and 9-11 ms for the materials view. PERF-FLAKE is `done`.
+- Fixing that here would edit the same FE colour code TWIN-SPEED is changing now in another worktree, outside this task.
+  This branch changes nothing that the timed default view runs. It should merge once TWIN-SPEED has landed, with no
+  rework.
+
 ## Not done here
 - The shot (TOY-SHOT): the string is not released.
 - The trigger held by the sear roller after a shot, and the safety (TOY-SAFE).
