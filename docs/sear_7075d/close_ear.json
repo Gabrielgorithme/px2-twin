@@ -1,0 +1,614 @@
+{
+ "_labels": "geometry simulated (2D, frame B, CAD read-backs), contact angles and clearances simulated (2D sweeps),\ntolerance swing hand, ear stress estimate.",
+ "v_mm": -1.0,
+ "latch_deg": 5.488,
+ "stop_target_deg": 7.738,
+ "dowel_B": [
+  -202.5,
+  14.18
+ ],
+ "candidates": [
+  {
+   "span_deg": 6.0,
+   "r_in_mm": 4.0,
+   "h_out_mm": 0.6,
+   "r_contact_mm": 8.292,
+   "close_deg": 7.748,
+   "open_deg": -48.612,
+   "latched_gap_mm": 0.324,
+   "ear_area_mm2": 1.95,
+   "clear_mm": {
+    "tensioner": 4.798,
+    "midarm": 4.71,
+    "pin_C": 10.989,
+    "spring_coil": 1.204,
+    "nut_sweep_uncoupled": 7.891,
+    "spring_leg_coupled": 0.0,
+    "trigger_S1": 3.879,
+    "trigger_S2": 0.0,
+    "trigger_S3": 0.0
+   },
+   "clear_min_mm": 0.0,
+   "ok": false
+  },
+  {
+   "span_deg": 6.0,
+   "r_in_mm": 4.0,
+   "h_out_mm": 1.0,
+   "r_contact_mm": 8.292,
+   "close_deg": 7.748,
+   "open_deg": -48.612,
+   "latched_gap_mm": 0.324,
+   "ear_area_mm2": 2.33,
+   "clear_mm": {
+    "tensioner": 4.64,
+    "midarm": 4.71,
+    "pin_C": 10.589,
+    "spring_coil": 0.804,
+    "nut_sweep_uncoupled": 7.891,
+    "spring_leg_coupled": 0.0,
+    "trigger_S1": 3.864,
+    "trigger_S2": 0.0,
+    "trigger_S3": 0.0
+   },
+   "clear_min_mm": 0.0,
+   "ok": false
+  },
+  {
+   "span_deg": 8.0,
+   "r_in_mm": 4.0,
+   "h_out_mm": 0.6,
+   "r_contact_mm": 8.292,
+   "close_deg": 7.748,
+   "open_deg": -48.612,
+   "latched_gap_mm": 0.324,
+   "ear_area_mm2": 2.63,
+   "clear_mm": {
+    "tensioner": 4.798,
+    "midarm": 4.48,
+    "pin_C": 10.989,
+    "spring_coil": 1.204,
+    "nut_sweep_uncoupled": 7.891,
+    "spring_leg_coupled": 0.0,
+    "trigger_S1": 3.569,
+    "trigger_S2": 0.0,
+    "trigger_S3": 0.0
+   },
+   "clear_min_mm": 0.0,
+   "ok": false
+  },
+  {
+   "span_deg": 8.0,
+   "r_in_mm": 4.0,
+   "h_out_mm": 1.0,
+   "r_contact_mm": 8.292,
+   "close_deg": 7.748,
+   "open_deg": -48.612,
+   "latched_gap_mm": 0.324,
+   "ear_area_mm2": 3.14,
+   "clear_mm": {
+    "tensioner": 4.64,
+    "midarm": 4.48,
+    "pin_C": 10.589,
+    "spring_coil": 0.804,
+    "nut_sweep_uncoupled": 7.891,
+    "spring_leg_coupled": 0.0,
+    "trigger_S1": 3.539,
+    "trigger_S2": 0.0,
+    "trigger_S3": 0.0
+   },
+   "clear_min_mm": 0.0,
+   "ok": false
+  },
+  {
+   "span_deg": 10.0,
+   "r_in_mm": 4.0,
+   "h_out_mm": 0.6,
+   "r_contact_mm": 8.292,
+   "close_deg": 7.748,
+   "open_deg": -48.612,
+   "latched_gap_mm": 0.324,
+   "ear_area_mm2": 3.33,
+   "clear_mm": {
+    "tensioner": 4.798,
+    "midarm": 4.242,
+    "pin_C": 10.989,
+    "spring_coil": 1.204,
+    "nut_sweep_uncoupled": 7.891,
+    "spring_leg_coupled": 0.0,
+    "trigger_S1": 3.261,
+    "trigger_S2": 0.0,
+    "trigger_S3": 0.0
+   },
+   "clear_min_mm": 0.0,
+   "ok": false
+  },
+  {
+   "span_deg": 10.0,
+   "r_in_mm": 4.0,
+   "h_out_mm": 1.0,
+   "r_contact_mm": 8.292,
+   "close_deg": 7.748,
+   "open_deg": -48.612,
+   "latched_gap_mm": 0.324,
+   "ear_area_mm2": 3.97,
+   "clear_mm": {
+    "tensioner": 4.64,
+    "midarm": 4.242,
+    "pin_C": 10.589,
+    "spring_coil": 0.804,
+    "nut_sweep_uncoupled": 7.891,
+    "spring_leg_coupled": 0.0,
+    "trigger_S1": 3.216,
+    "trigger_S2": 0.0,
+    "trigger_S3": 0.0
+   },
+   "clear_min_mm": 0.0,
+   "ok": false
+  },
+  {
+   "span_deg": 12.0,
+   "r_in_mm": 4.0,
+   "h_out_mm": 0.6,
+   "r_contact_mm": 8.292,
+   "close_deg": 7.748,
+   "open_deg": -48.612,
+   "latched_gap_mm": 0.324,
+   "ear_area_mm2": 4.06,
+   "clear_mm": {
+    "tensioner": 4.798,
+    "midarm": 3.994,
+    "pin_C": 10.989,
+    "spring_coil": 1.204,
+    "nut_sweep_uncoupled": 7.891,
+    "spring_leg_coupled": 0.0,
+    "trigger_S1": 2.954,
+    "trigger_S2": 0.0,
+    "trigger_S3": 0.0
+   },
+   "clear_min_mm": 0.0,
+   "ok": false
+  },
+  {
+   "span_deg": 12.0,
+   "r_in_mm": 4.0,
+   "h_out_mm": 1.0,
+   "r_contact_mm": 8.292,
+   "close_deg": 7.748,
+   "open_deg": -48.612,
+   "latched_gap_mm": 0.324,
+   "ear_area_mm2": 4.82,
+   "clear_mm": {
+    "tensioner": 4.64,
+    "midarm": 3.994,
+    "pin_C": 10.589,
+    "spring_coil": 0.804,
+    "nut_sweep_uncoupled": 7.891,
+    "spring_leg_coupled": 0.0,
+    "trigger_S1": 2.893,
+    "trigger_S2": 0.0,
+    "trigger_S3": 0.0
+   },
+   "clear_min_mm": 0.0,
+   "ok": false
+  }
+ ],
+ "chosen": null,
+ "collar_trim": [
+  {
+   "OD_mm": 3.4,
+   "close_deg": null,
+   "open_deg": -47.2,
+   "trim_mm2": 0.0,
+   "trim_depth_mm": 0.0,
+   "trim_to_leg_seat_mm": 0.169,
+   "latched_gap_mm": 0.202,
+   "min_wall_to_holes_mm": null,
+   "walls_mm": {},
+   "collar_clear_env_mm": {
+    "tensioner": 2.056,
+    "midarm": 9.152,
+    "trigger_sweep": 4.778,
+    "pin_C": 10.836,
+    "spring_coil": 1.516,
+    "spring_leg_sweep": 1.312
+   },
+   "collar_clear_nut_sweep_mm": 6.871
+  },
+  {
+   "OD_mm": 3.6,
+   "close_deg": null,
+   "open_deg": -46.6,
+   "trim_mm2": 0.0,
+   "trim_depth_mm": 0.0,
+   "trim_to_leg_seat_mm": 0.069,
+   "latched_gap_mm": 0.102,
+   "min_wall_to_holes_mm": null,
+   "walls_mm": {},
+   "collar_clear_env_mm": {
+    "tensioner": 1.956,
+    "midarm": 9.052,
+    "trigger_sweep": 4.678,
+    "pin_C": 10.736,
+    "spring_coil": 1.416,
+    "spring_leg_sweep": 1.212
+   },
+   "collar_clear_nut_sweep_mm": 6.771
+  },
+  {
+   "OD_mm": 3.8,
+   "close_deg": 6.808,
+   "open_deg": -45.9,
+   "trim_mm2": 0.013,
+   "trim_depth_mm": 0.035,
+   "trim_to_leg_seat_mm": 0.0,
+   "latched_gap_mm": 0.008,
+   "min_wall_to_holes_mm": null,
+   "walls_mm": {},
+   "collar_clear_env_mm": {
+    "tensioner": 1.856,
+    "midarm": 8.952,
+    "trigger_sweep": 4.578,
+    "pin_C": 10.636,
+    "spring_coil": 1.316,
+    "spring_leg_sweep": 1.112
+   },
+   "collar_clear_nut_sweep_mm": 6.671
+  },
+  {
+   "OD_mm": 4.0,
+   "close_deg": 4.488,
+   "open_deg": -45.2,
+   "trim_mm2": 0.103,
+   "trim_depth_mm": 0.135,
+   "trim_to_leg_seat_mm": 0.0,
+   "latched_gap_mm": 0.0,
+   "min_wall_to_holes_mm": null,
+   "walls_mm": {},
+   "collar_clear_env_mm": {
+    "tensioner": 1.756,
+    "midarm": 8.852,
+    "trigger_sweep": 4.478,
+    "pin_C": 10.536,
+    "spring_coil": 1.216,
+    "spring_leg_sweep": 1.012
+   },
+   "collar_clear_nut_sweep_mm": 6.571
+  },
+  {
+   "OD_mm": 4.5,
+   "close_deg": 4.488,
+   "open_deg": -43.5,
+   "trim_mm2": 0.537,
+   "trim_depth_mm": 0.385,
+   "trim_to_leg_seat_mm": 0.0,
+   "latched_gap_mm": 0.0,
+   "min_wall_to_holes_mm": null,
+   "walls_mm": {},
+   "collar_clear_env_mm": {
+    "tensioner": 1.506,
+    "midarm": 8.602,
+    "trigger_sweep": 4.228,
+    "pin_C": 10.286,
+    "spring_coil": 0.966,
+    "spring_leg_sweep": 0.762
+   },
+   "collar_clear_nut_sweep_mm": 6.321
+  },
+  {
+   "OD_mm": 5.0,
+   "close_deg": 4.488,
+   "open_deg": -41.8,
+   "trim_mm2": 1.17,
+   "trim_depth_mm": 0.635,
+   "trim_to_leg_seat_mm": 0.0,
+   "latched_gap_mm": 0.0,
+   "min_wall_to_holes_mm": null,
+   "walls_mm": {},
+   "collar_clear_env_mm": {
+    "tensioner": 1.256,
+    "midarm": 8.352,
+    "trigger_sweep": 3.978,
+    "pin_C": 10.036,
+    "spring_coil": 0.716,
+    "spring_leg_sweep": 0.512
+   },
+   "collar_clear_nut_sweep_mm": 6.071
+  }
+ ],
+ "trigger_pad": {
+  "trigger_rest_deg": -1.55,
+  "bare_close_deg": 9.428,
+  "contact_B": [
+   -205.101,
+   2.494
+  ],
+  "contact_r_from_PS_mm": 11.992,
+  "cos_normal_tangential": 0.828,
+  "pad_scan": [
+   [
+    0.2,
+    8.278
+   ],
+   [
+    0.225,
+    8.138
+   ],
+   [
+    0.25,
+    7.998
+   ],
+   [
+    0.275,
+    7.848
+   ],
+   [
+    0.3,
+    7.708
+   ],
+   [
+    0.325,
+    7.568
+   ],
+   [
+    0.35,
+    7.418
+   ],
+   [
+    0.375,
+    7.278
+   ],
+   [
+    0.4,
+    7.128
+   ],
+   [
+    0.425,
+    6.978
+   ],
+   [
+    0.45,
+    6.828
+   ]
+  ],
+  "pad_mm": 0.3,
+  "close_deg": 7.708,
+  "deg_per_0.05mm": 0.28,
+  "close_minus_latch_deg": 2.22,
+  "wide_swing_deg_linear": 1.053,
+  "wide_swing_deg_rss": 0.509,
+  "d12_swing_deg_linear": 0.493,
+  "latched_gap_mm_est": 0.385,
+  "pad_clear_to_sear_coupled_mm": {
+   "S1": 0.365,
+   "S2": 0.374,
+   "S3": 0.44
+  },
+  "pad_outline_trigger_rest_frame_B": [
+   [
+    -204.555,
+    3.344
+   ],
+   [
+    -204.629,
+    3.046
+   ],
+   [
+    -204.631,
+    3.038
+   ],
+   [
+    -204.71,
+    2.75
+   ],
+   [
+    -204.71,
+    2.75
+   ],
+   [
+    -204.714,
+    2.738
+   ],
+   [
+    -204.916,
+    2.112
+   ],
+   [
+    -204.923,
+    2.093
+   ],
+   [
+    -204.981,
+    1.948
+   ],
+   [
+    -205.029,
+    1.808
+   ],
+   [
+    -205.071,
+    1.665
+   ],
+   [
+    -205.105,
+    1.52
+   ],
+   [
+    -205.132,
+    1.374
+   ],
+   [
+    -205.152,
+    1.227
+   ],
+   [
+    -205.165,
+    1.079
+   ],
+   [
+    -205.171,
+    0.93
+   ],
+   [
+    -205.169,
+    0.782
+   ],
+   [
+    -205.164,
+    0.705
+   ],
+   [
+    -205.164,
+    0.705
+   ],
+   [
+    -205.201,
+    0.705
+   ],
+   [
+    -205.238,
+    0.705
+   ],
+   [
+    -205.275,
+    0.706
+   ],
+   [
+    -205.312,
+    0.709
+   ],
+   [
+    -205.348,
+    0.712
+   ],
+   [
+    -205.385,
+    0.716
+   ],
+   [
+    -205.421,
+    0.721
+   ],
+   [
+    -205.458,
+    0.727
+   ],
+   [
+    -205.466,
+    0.728
+   ],
+   [
+    -205.469,
+    0.771
+   ],
+   [
+    -205.471,
+    0.934
+   ],
+   [
+    -205.465,
+    1.097
+   ],
+   [
+    -205.451,
+    1.26
+   ],
+   [
+    -205.428,
+    1.422
+   ],
+   [
+    -205.398,
+    1.583
+   ],
+   [
+    -205.361,
+    1.742
+   ],
+   [
+    -205.315,
+    1.898
+   ],
+   [
+    -205.262,
+    2.053
+   ],
+   [
+    -205.201,
+    2.205
+   ],
+   [
+    -205.201,
+    2.205
+   ],
+   [
+    -204.999,
+    2.83
+   ],
+   [
+    -204.999,
+    2.83
+   ],
+   [
+    -204.92,
+    3.118
+   ],
+   [
+    -204.846,
+    3.416
+   ],
+   [
+    -204.795,
+    3.648
+   ],
+   [
+    -204.766,
+    3.64
+   ],
+   [
+    -204.731,
+    3.629
+   ],
+   [
+    -204.696,
+    3.617
+   ],
+   [
+    -204.661,
+    3.604
+   ],
+   [
+    -204.627,
+    3.59
+   ],
+   [
+    -204.593,
+    3.576
+   ],
+   [
+    -204.56,
+    3.561
+   ],
+   [
+    -204.527,
+    3.544
+   ],
+   [
+    -204.513,
+    3.537
+   ],
+   [
+    -204.553,
+    3.351
+   ],
+   [
+    -204.555,
+    3.344
+   ]
+  ],
+  "trigger_rest_sensitivity_deg": {
+   "-1.6500000000000001": 9.428,
+   "-1.45": 9.418
+  }
+ }
+}
