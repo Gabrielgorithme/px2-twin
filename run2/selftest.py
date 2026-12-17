@@ -2371,6 +2371,27 @@ def T93_a_card_reaches_gabriel_only_once_the_coordinator_escalates_it():
     assert len(c.calls("B", "builder")) == 2 and not c.calls("A"), c.calls()
 
 
+@test
+def T94_targeted_runs_share_the_prewarmed_build_cache_when_asked():
+    r2, d = fast_unit("t94")
+    wt = os.path.join(d, "w1")
+    os.makedirs(os.path.join(wt, "tests"))
+    seen = os.path.join(d, "seen.txt")
+    open(os.path.join(wt, "tests", "test_env.py"), "w", newline="\n").write(
+        "import os\ndef test_env():\n    open(%r, 'a').write(os.environ.get('PX2_TWIN_CACHE_DIR', '-') + '\\n')\n" % seen)
+    s = dict(r2.DEFAULTS, python=PY, omp_threads=1, suite_shards=1, suite_persist_builds=True, suite_fresh_builds=True,
+             suite_prewarm_builds=["b1"])
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        res = [r2.run_targeted(x, wt, "tests/test_env.py", 120)[0] for x in (
+            dict(s, targeted_shared_builds=True), s, dict(s, targeted_shared_builds=True, merge_prewarm=False))]
+    bdir = os.path.join(r2.STATE, "twin_build_cache")
+    got = open(seen).read().split()
+    assert res == ["pass"] * 3 and len(got) == 3, (res, got)
+    assert os.path.normcase(got[0]) == os.path.normcase(bdir) and os.path.isdir(bdir), (got, bdir)
+    assert got[1:] == ["-", "-"], ("shared without the setting, or without the pre-warm", got)
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []

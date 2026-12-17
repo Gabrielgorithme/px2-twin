@@ -91,7 +91,7 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "targeted_timeout_s": 900, "suite_timeout_s": 2400, "suite_shards": 4, "suite_shard_threads": 0,
             "suite_shards_max": 0, "suite_shard_commit_gb": 2.0, "suite_commit_reserve_gb": 6.0,
             "suite_shard_ram_gb": 1.0, "suite_ram_reserve_gb": 1.0, "merge_train_max": 4,
-            "suite_twin_cache": True, "suite_fresh_builds": True,
+            "suite_twin_cache": True, "suite_fresh_builds": True, "targeted_shared_builds": False,
             "full_suite_every": 1, "max_pre_audit_fails": 3,
             "max_audit_rounds": 2, "infra_retries": 6, "infra_retry_wait_s": 120, "rate_limit_max_wait_s": 18000,
             "merge_retries": 4, "merge_retry_wait_s": 600, "max_cost_usd": 0.0, "max_denials_abort": 3,
@@ -687,6 +687,22 @@ def compute_env(settings: dict) -> dict:
                OPENBLAS_NUM_THREADS=omp, MKL_NUM_THREADS=omp, NUMEXPR_NUM_THREADS=omp)
     if float(settings.get("merge_quick_budget_s") or 0) > 0 and os.path.isfile(SLOW_EXTRA):
         env["PX2_SLOW_EXTRA"] = SLOW_EXTRA
+    return env
+
+
+def shared_build_cache(settings: dict, env: dict) -> dict:
+    """With `targeted_shared_builds` and the post-merge pre-warm on (merge_prewarm_on), an unsharded pytest run
+    (a task's targeted tests, their retry alone, an unsharded merge suite) reads and fills run2_state/twin_build_cache,
+    the folder the pre-warm fills and the sharded merge suite already reads, instead of its worktree's own
+    scratch/twin_cache (often cold in wt2/merge). A branch that leaves build.py's key unchanged then finds main's
+    builds warm. Safe with readers at once: the key hashes the twin's code and inputs; build.py writes through a
+    per-process temp file and os.replace, and a claim file makes one process compute a key while the others wait.
+    Off by default: with PX2_TWIN_CACHE_DIR set, two timing asserts (tests/test_golden.py, tests/test_twin_api.py)
+    are skipped, as they already are in the merge suite."""
+    if settings.get("targeted_shared_builds") and merge_prewarm_on(settings):
+        bdir = os.path.join(STATE, "twin_build_cache")
+        os.makedirs(bdir, exist_ok=True)
+        env["PX2_TWIN_CACHE_DIR"] = bdir
     return env
 
 
@@ -1671,7 +1687,7 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
         what = (f"targeted tests in {os.path.basename(os.path.normpath(cwd))}" if only_files is None and tests
                 else f"test run in {os.path.basename(os.path.normpath(cwd))}")
         rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *mk, *cmd_files], cwd,
-                                      max(t1 + timeout_s - time.time(), 1), compute_env(settings),
+                                      max(t1 + timeout_s - time.time(), 1), shared_build_cache(settings, compute_env(settings)),
                                       extend=progress_watch(settings, what, cwd, cmd_files))
     res = flag if flag != "ok" else ("pass" if rc == 0 or (marker and rc == 5) else "fail")
     return res, round(time.time() - t0, 1), (out + err)[-1500:] if res == "pass" else _failed_tests_tail(out + err)
@@ -1702,7 +1718,7 @@ def run_targeted(settings: dict, cwd: str, tests: str, timeout_s: int) -> tuple[
     with _Wanted(TEST_LOCK):
         with TARGETED_LOCK:
             rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", "-p", "no:cacheprovider", *again],
-                                          cwd, timeout_s, compute_env(settings), extend=progress_watch(
+                                          cwd, timeout_s, shared_build_cache(settings, compute_env(settings)), extend=progress_watch(
                                               settings, f"targeted retry alone in {os.path.basename(os.path.normpath(cwd))}",
                                               cwd, again))
     res2 = flag if flag != "ok" else ("pass" if rc == 0 else "fail")
