@@ -31,6 +31,19 @@ Fix (code and fixture, no test file edited, no wait changed):
 - `px2_twin/twin/toy_pack.py` `get_pack`: one bake per pack file at a time (per-path lock); a request during an
   in-flight bake waits and reads the file instead of baking a second copy (checked: 4 concurrent requests, 1 bake).
 
+Round 2 test results (branch merged with main f99c0128, one pytest at a time, 12-17, measured):
+- `px2_twin/web/3d/test_toy_shell.py` alone in an **empty** `PX2_TWIN_CACHE_DIR` (the merge's condition): 4 passed,
+  exit 0. Fixture setup 1514 s (both builds cold, then `toy packs warm: cocking 49 s, lever 486 s`); the Play test
+  278.9 s, its 120 s Play wait met with the packs cached. File unedited.
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_toy_lever.py` (same, now warm, folder): 3 passed; Play test 413.7 s.
+- `px2_twin/web/3d/test_toy_perf.py` (same folder): 2 passed; frame-counter test 790.7 s.
+- `px2_twin/twin/test_toy_pack.py -m "not slow"` was started and stopped after 20 min (it bakes packs itself);
+  the lock was checked instead with a fake baker (`scratch/tsf/lock_check.py`: 4 threads, 1 bake; `use_cache=False`
+  still bakes).
+- Cold targeted run estimate: about 1514 + 279 + 414 + 791 s = 3000 s, over `targeted_timeout_s` 2700 but inside its
+  progress-aware extension (x2, CPU busy throughout). Most of it is the two builds' cold warm, not this task.
+
 ## Decisions
 - Hooks assigned onto the `toy` object in `viewer.js` (where `drawNow`/`applyLive` are in scope), not added inside
   `toy/mode.js`: `mode.js` has no `drawNow`; passing it in would widen `enter()`'s argument list for a test-only hook.
