@@ -113,6 +113,13 @@
    coordinates the CAD sketch was drawn from). A SolidWorks screenshot was dropped: the last attempt hung SolidWorks
    for 30 min, it would show the same shape, and CLAUDE.md asks for no pictures Gabriel can see himself.
 
+**Decision 14 (session 5, merge failure).** The merge train failed `tests/test_twin_ui.py::test_audits_parse_the_established_first_lines`
+with "LIMB-PATH round 0". Cause: LIMB-PATH is Tier 1 (no audit), and the orchestrator writes `docs/established/<ID>.md`
+at merge whenever the result block lists `established`/`superseded` lines, using the audit count (0) as the round.
+The branch itself has no `docs/established` file. Chosen: leave `established` and `superseded` empty in the result
+block (the facts stay in this handoff and `docs/cad/LIMB-PATH.md`). Alternatives: editing the test or `run2/`
+(both forbidden). Main merged into the branch first (SEAR-7075C, TOY-LATCH), no conflicts.
+
 ## Old vs new limb results (session 3)
 
 "Old" is what the twin and the limb checks use today: the rigid root clamp (`p2_sized`, take-up 0.71 mm, E37), and for
