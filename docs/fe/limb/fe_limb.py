@@ -18,6 +18,10 @@ CalculiX check (one case, latched): a straight 30 x 5 bar (E scaled so that EI e
 the end load applied as two parallel forces on the tip grip whose resultant passes through the axle, NLGEOM. Its
 free-end position/angle and surface strain are compared with the beam within 3 %.
 
+LIMB-TWIN (12-17): the committed 'states' are the crown f_R300e + TPU root solves (docs/fe/limb/fe_limb_crown.py,
+STR-REPOSE's poses, p2_sized E37); this script's rigid-clamp states of 12-09 are kept under 'rigid_12_09' (the
+CalculiX check below is on that rigid latched state). `states` here would overwrite the crown states: do not run it.
+
 Run: python docs/fe/limb/fe_limb.py states      (seconds, writes fe_limb_results.json 'states')
      python docs/fe/limb/fe_limb.py ccx         (Winder, cached by input hash)
 """
@@ -319,6 +323,7 @@ def ccx(where="winder", hs=(2.5, 1.5)):
     from tools import fe
 
     res = json.loads(OUT.read_text(encoding="utf-8"))
+    res = res.get("rigid_12_09", res)  # LIMB-TWIN: the check stays on FE-LIMB's rigid latched state
     st, mdl = res["states"]["latched"], res["model"]
     th0 = math.radians(mdl["clamp_angle_deg"])
     rinv = _rot(-th0)
@@ -393,6 +398,8 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------- twin fields (manifest.d/FE-LIMB.json, beam fields)
 MANIFEST_D = REPO / "data" / "fe_fields" / "manifest.d" / "FE-LIMB.json"
 Z_MID = 23.4  # mid-plane between the upper (z 30-60) and lower (z -13.2-16.8) limbs of the 12-04 mesh set
+# LIMB-TWIN: the load_case ids keep their 12-09 names (they name the field files and LIMB-ROOT-TWIN's case map);
+# the states behind them are the crown + TPU solves at E37 (docs/fe/limb/fe_limb_crown.py), the labels say so
 CASES = (  # state, load_case, case_group
     ("latched", "latched_E35", "latched"),
     ("latched_E40", "latched_E40", "latched"),
@@ -401,14 +408,21 @@ CASES = (  # state, load_case, case_group
     ("brace", "brace_E35", None),  # no twin phase group: shown on demand, never auto-picked over latched
 )
 NC = [
-    {"where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
-     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown "
-             "are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+    {"where": "root (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "LIMB-TWIN: the crown + TPU root is in the beam solve (fe_limb_results.json field_full, peak included); the "
+             "twin draws LIMB-ROOT's 2D crown field here (LIMB-ROOT-TWIN, s -58..30), so the beam field is masked",
      "beam_region": "root"},
-    {"where": "tip grip (s > free length, limb end inside the LimbClamp)",
-     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+    {"where": "tip grip (s > 212, limb end inside the LimbClamp)",
+     "note": "CAD tip grip in draw_force (TipGrip): the load transfer from the LimbClamp is not modelled; masked",
      "beam_region": "tip"},
 ]
+ACCURACY = {"level": "caveat",
+            "note": "crown + TPU stress model on the 12-14 limb shape; the redrawn limb is not in the twin yet",
+            "remove_in": "LIMB-TWIN",
+            "why": ("TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH; re-worded by LIMB-TWIN 12-17): the field is the "
+                    "crown f_R300e + TPU root beam (STR-REPOSE's model, the one LIMB-PATH drew the CAD limb from), "
+                    "shown on the 12-14 limb mesh because the twin's limb tip model (free length 182, 11-29 snapshot) "
+                    "cannot place LIMB-PATH's limb (grip at s 212); take this block out when the twin shows that limb")}
 
 
 def register():
@@ -417,11 +431,12 @@ def register():
     res = json.loads(OUT.read_text(encoding="utf-8"))
     cl = res["twin_pose_centreline"]["xy"]
     entries = []
+    e_gpa = res["model"]["E_MPa"] / 1e3
     for state, lc, grp in CASES:
         st = res["states"][state]
         e_mpa = st["field"]["E_MPa"]
         allow = round(LIFE_STRAIN_PCT / 100.0 * e_mpa, 3)
-        where = {"latched": "latched (nut-held, string x -183.135)", "latched_E40": "latched, E 40 GPa",
+        where = {"latched": f"latched (full draw, string on the nut seat), E {e_gpa:.0f} GPa", "latched_E40": "latched, E 40 GPa",
                  "shot_peak_154gr": "154 gr shot, clamp-load peak in the string stop",
                  "dry_fire": "dry fire EA 300 kN, DRY-PAST (a) peak", "brace": "brace (at rest, strung)"}[state]
         entries.append(dict(
@@ -435,13 +450,15 @@ def register():
                   f"({st['f_beam_N'][0]:.1f}, {st['f_beam_N'][1]:.1f}) N per cam, clamp moment {st['m0_Nmm'] / 2e3:.2f} N m "
                   f"per limb; {st['src']}"),
             allowable_MPa=allow,
-            allowable_name=f"life strain 0.77 % x limb E {e_mpa / 1e3:.0f} GPa (assumed) = {allow:.1f} MPa fibre stress "
+            allowable_name=f"life strain 0.77 % x limb E {e_mpa / 1e3:.0f} GPa (design case) = {allow:.1f} MPa fibre stress "
                            "(DESIGN_LOCK 2, rows.json limb_strain)",
-            source=("FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), "
-                    "checked against CalculiX NLGEOM at the latched case"),
+            source=("FE-LIMB beam field, re-solved by LIMB-TWIN on the crown f_R300e + TPU root (draw_force's root FE "
+                    "and elastica, docs/fe/limb/fe_limb_crown.py; STR-REPOSE's poses); free-span elastica checked "
+                    "against CalculiX NLGEOM (FE-LIMB 12-09)"),
             scaling={"mode": "none", "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between "
                      "brace and latched; strain not linear in the end force): baked per state"},
             not_converged=[dict(n) for n in NC],
+            accuracy=dict(ACCURACY),
         ))
     MANIFEST_D.write_text(json.dumps({"entries": entries}, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {MANIFEST_D} ({len(entries)} entries)")

@@ -22,7 +22,7 @@ States
 Two-density: root elements halved (RootOption refine 2) and RK4 steps doubled, same poses.
 
 Run (scratch/limb_twin/<case>.json, one process per case, at most 4 at once):
-    python docs/fe/limb/fe_limb_crown.py base | e40 | fine | past | past_fine
+    python docs/fe/limb/fe_limb_crown.py base | e40 | fine | past_shot | past_dry | past_shot_fine | past_dry_fine
     python docs/fe/limb/fe_limb_crown.py assemble      -> docs/fe/limb/fe_limb_results.json states + centreline
 """
 from __future__ import annotations
@@ -44,8 +44,11 @@ LIFE_STRAIN_PCT = 0.77
 T_TODAY = 0.715  # mm take-up (STR-REPOSE T_TODAY)
 DLS_TODAY = -3.30
 S_JUNCTION = 22.0
-BETA_SHOT = -2.660  # FE-LIMB's 154 gr shot re-run, bow beta at the clamp stop peak (fe_limb_results.json, 12-09)
+BETA_SHOT = -2.6600908886171135  # FE-LIMB's 154 gr shot re-run, bow beta at the clamp stop peak (fe_limb_results.json
+# states.shot_peak_154gr.shot_rerun.beta_mm, 12-09)
 BETA_DRY = -5.66  # DRY-PAST case (a) dry-fire peak
+SEED = {"shot_peak_154gr": (2.6393, 2.63942)}  # LIMB-TWIN first run: beta -2.6600 at dLp 2.63933
+DRAW_STEP_PAST = 8.0  # mm, draw walk of the past-brace solves (only their brace is used)
 
 _CAP: list = []
 
@@ -70,7 +73,7 @@ def _patch():
     S._root_diag = wrap
 
 
-def _setup(E, dlp=0.0, rk_mult=1):
+def _setup(E, dlp=0.0, rk_mult=1, draw_step=None):
     from px2_twin.core.cad_import import load_snapshot
     from px2_twin.twin import build as B
     defn = B.load_definition("p2_sized")
@@ -79,17 +82,19 @@ def _setup(E, dlp=0.0, rk_mult=1):
     design.limbs_strings.E_GPa = E
     design.limbs_strings.delta_Lp_mm = float(design.limbs_strings.delta_Lp_mm) + dlp
     design.solver.elastica_rk4_steps = int(design.solver.elastica_rk4_steps) * rk_mult
+    if draw_step is not None:  # past-brace poses use only the brace: a coarse draw walk (brace checked unchanged)
+        design.solver.draw_step_mm = draw_step
     cad = load_snapshot(B._v(defn, "cad_snapshot"))
     return B, defn, design, cad
 
 
-def solve(E=37.0, refine=1, rk_mult=1, dlp=0.0):
+def solve(E=37.0, refine=1, rk_mult=1, dlp=0.0, draw_step=None):
     """draw_force with STR-REPOSE's crown + TPU root; returns (out dict, extras)."""
     _patch()
     import twin_compare as tc
     from px2_twin.sims.draw_force.root import RootOption, TipGrip
     from px2_twin.sims.draw_force.sim import SIM
-    B, defn, design, cad = _setup(E, dlp, rk_mult)
+    B, defn, design, cad = _setup(E, dlp, rk_mult, draw_step)
     p = tc._profile("f_R300e")
     root = RootOption(geometry=tc.ProfileGeometry(prof="f_R300e", crown_edge_s=tuple(p.crown_edge_s)),
                       record_profile=True, refine=refine, s_junction=S_JUNCTION, tpu_E_MPa=30.0)
@@ -230,31 +235,33 @@ def run_case(case):
         res["summary"] = dict(U=d["stored_energy_J"], peak_strain=d["peak_strain_pct"], brace_axle=b["axle_xy"],
                               full_axle=d["points"][-1]["axle_xy"], full_phi=d["points"][-1]["phi_deg"],
                               brace_phi=b["phi_deg"], rk_n=rk_n, refine=refine)
-    elif case in ("past", "past_fine"):
-        refine, mult = (2, 2) if case == "past_fine" else (1, 1)
-        base = json.loads((SCR / ("fine.json" if case == "past_fine" else "base.json")).read_text(encoding="utf-8"))
+    elif case.startswith("past"):
+        refine, mult = (2, 2) if case.endswith("_fine") else (1, 1)
+        base = json.loads((SCR / "base.json").read_text(encoding="utf-8"))
         bb = base["base_brace"]
         cache = {}
 
         def beta_at(dlp):
             if dlp not in cache:
-                d, ex, ctx = solve(37.0, refine, mult, dlp)
+                d, ex, ctx = solve(37.0, refine, mult, dlp, draw_step=DRAW_STEP_PAST)
                 cache[dlp] = (beta_of(d, ctx, bb), d, ex, ctx)
                 print(f"  dLp {dlp:+.4f} beta {cache[dlp][0]:+.4f} ({time.time() - t0:.0f} s)", flush=True)
             return cache[dlp][0]
 
+        which = "shot" if "shot" in case else "dry"
         for name, target in (("shot_peak_154gr", BETA_SHOT), ("dry_fire", BETA_DRY)):
-            if case == "past_fine":  # same extra string length as the base case: the same pose definition
-                prev = json.loads((SCR / "past.json").read_text(encoding="utf-8"))
+            if not name.startswith(which):
+                continue
+            if case.endswith("_fine"):  # same extra string length as the base case: the same pose definition
+                prev = json.loads((SCR / f"past_{which}.json").read_text(encoding="utf-8"))
                 x1 = prev[name]["dLp_mm"]
             else:
-                x0, x1 = 0.0, -target  # beta ~ -dL to first order
+                x0, x1 = SEED.get(name, (0.0, -target))  # beta ~ -dL to first order
                 f0, f1 = beta_at(x0) - target, beta_at(x1) - target
                 for _ in range(8):
-                    if abs(f1) < 2e-4:
+                    if abs(f1) < 1e-10:
                         break
                     x0, x1, f0 = x1, x1 - f1 * (x1 - x0) / (f1 - f0), f1
-                    x1 = round(x1, 6)
                     f1 = beta_at(x1) - target
             beta_at(x1)
             beta, d, ex, ctx = cache[x1]
@@ -274,6 +281,105 @@ def run_case(case):
     print(f"{case} done in {res['secs']} s", flush=True)
 
 
+
+
+# ------------------------------------------------------------------------------------------- assemble (no solve)
+SRC = {
+    "brace": ("base", "brace", "draw_force brace, crown f_R300e + TPU root (STR-REPOSE Preload), p2_sized E37 t 0.715",
+              "latched"),
+    "latched": ("base", "full", "draw_force full draw, string on the nut seat (STR-REPOSE Load), crown f_R300e + TPU "
+                "root, p2_sized E37 t 0.715", "latched"),
+    "latched_E40": ("e40", "full", "as latched at E 40 GPa (pre-12-14 upper E, conservative)", "latched"),
+    "shot_peak_154gr": ("past_shot", "shot_peak_154gr", "past brace at the bow beta of the 154 gr clamp stop peak "
+                        "(FE-LIMB shot re-run), brace of a longer primary string, crown f_R300e + TPU root, E37",
+                        "shot_peak"),
+    "dry_fire": ("past_dry", "dry_fire", "past brace at DRY-PAST case (a)'s dry-fire peak beta, brace of a longer "
+                 "primary string, crown f_R300e + TPU root, E37", "dry_fire"),
+}
+FINE = {"base": "fine", "past_shot": "past_shot_fine", "past_dry": "past_dry_fine"}
+
+
+def assemble():
+    res = json.loads(OUT.read_text(encoding="utf-8"))
+    old = res.get("rigid_12_09") or dict(states=res["states"], model=res["model"],
+                                         twin_pose_centreline=res["twin_pose_centreline"],
+                                         dynamic_membrane_bound=res["dynamic_membrane_bound"])
+    runs = {}
+
+    def run(name):
+        if name not in runs:
+            runs[name] = json.loads((SCR / f"{name}.json").read_text(encoding="utf-8"))
+        return runs[name]
+
+    states = {}
+    for name, (case, key, src, grp) in SRC.items():
+        r = dict(run(case)[key])
+        cl = r.pop("centreline")
+        # the twin field starts at the clamp point (s 0), as FE-LIMB's: behind it the limb is inside the holders and the
+        # twin draws LIMB-ROOT's 2D crown field there (LIMB-ROOT-TWIN, s -58..30); the whole-limb profile, root segment
+        # included, is kept in 'field_full' and the peak above is the whole limb's
+        fs = np.array(r["field"]["s"])
+        keep = fs >= -1e-9
+        r["field_full"] = r["field"]
+        r["field"] = dict(r["field"], s=[v for v, k in zip(r["field"]["s"], keep) if k],
+                          kappa_per_mm=[v for v, k in zip(r["field"]["kappa_per_mm"], keep) if k],
+                          eps_m_pct=[v for v, k in zip(r["field"]["eps_m_pct"], keep) if k])
+        rec = dict(src=src, case_group=grp, converged=bool(r["axle_err_mm"] < 1e-6 and r["m_reshoot_err_Nmm"] < 1e-6),
+                   **{k: v for k, v in r.items() if k not in ("root_diag",)})
+        rec["root_contacts"] = {k: r["root_diag"].get(k) for k in ("crown_R_N_per_limb", "crown_s", "cushion_R_N_per_limb",
+                                                                     "rear_R_N_per_limb", "rear_s", "root_rotation_deg",
+                                                                     "peak_strain_where", "strain_total_root_pct",
+                                                                     "strain_free_max_pct")}
+        rec["f_sim"] = r["f_beam_N"]
+        rec["f_vs_sim_pct"] = 0.0  # the end force is the sim's own (captured), the re-shot axle checks it
+        if name == "latched_E40":
+            rec["E_GPa"] = 40.0
+        if name == "shot_peak_154gr":
+            rec["shot_rerun"] = old["states"]["shot_peak_154gr"]["shot_rerun"]
+            rec["clamp_peak_dynamic_N"] = old["states"]["shot_peak_154gr"].get("clamp_peak_dynamic_N")
+            rec["limb_end_peak_dynamic_N"] = old["states"]["shot_peak_154gr"].get("limb_end_peak_dynamic_N")
+        if name == "dry_fire":
+            rec["clamp_peak_dynamic_N_twin"] = old["states"]["dry_fire"].get("clamp_peak_dynamic_N_twin")
+        fn = FINE.get(case)
+        if fn and (SCR / f"{fn}.json").exists():
+            p2 = run(fn)[key]["peak_strain_pct"]
+            rec["two_density"] = dict(root_refine=[1, 2], rk_steps=[60, 120], peak_pct=[r["peak_strain_pct"], p2],
+                                      change_pct=(p2 - r["peak_strain_pct"]) / r["peak_strain_pct"] * 100.0)
+        states[name] = rec
+        if name == "latched":
+            centre = cl
+    # dynamic bound: the same loads as FE-LIMB (shot_dynamics clamp peaks, DRY-PAST tip loads) on EA at E37
+    ea2 = states["latched"]["field"]["E_MPa"] * (old["model"]["EA_two_limbs_N"] / old["model"]["E_MPa"])
+    dyn = []
+    for b in old["dynamic_membrane_bound"]:
+        add = b["load_N"] / ea2 * 100.0
+        tot = states[b["state"]]["peak_strain_pct"] + add
+        dyn.append(dict(state=b["state"], load_N=b["load_N"], source=b["source"], membrane_add_pct=add, bound_pct=tot,
+                        u_life=tot / LIFE_STRAIN_PCT))
+    s0 = centre["s"][0]
+    out = dict(res)
+    out["rigid_12_09"] = old
+    out["states"] = states
+    out["dynamic_membrane_bound"] = dyn
+    out["twin_pose_centreline"] = dict(
+        src="LIMB-TWIN: draw_force full draw (STR-REPOSE Load), crown f_R300e + TPU root, p2_sized E37 t 0.715: root "
+            "model nodes from the butt, then the free elastica to s 212 (the LimbClamp mouth); s from the clamp point",
+        s0_mm=s0, xy=centre["xy"])
+    out["model"] = dict(E_MPa=states["latched"]["field"]["E_MPa"], section="stadium 30 x 5", limbs_per_cam=2,
+                        clamp_B=old["model"]["clamp_B"], clamp_angle_deg=old["model"]["clamp_angle_deg"],
+                        root="RootOption crown f_R300e (LIMB-CROWN2) + TPU pad E 30 MPa (assumed), s_junction 22",
+                        free_span_start_mm=S_JUNCTION,
+                        free_length_mm=212.0, axle_offset_local=[10.0, 7.76], field_s_range_mm=[0.0, 212.0], field_full_s_range_mm=[s0, 212.0],
+                        EA_two_limbs_N=ea2, build="p2_sized", take_up_mm=T_TODAY)
+    out["ccx_check_note"] = ("CalculiX NLGEOM check of FE-LIMB's elastica (12-09, rigid latched state in rigid_12_09): "
+                             "it validates the free-span beam the crown + TPU solve shares (same RK4 elastica); the root "
+                             "segment's FE check is LIMB-CROWN2's 2D FE with the TPU (-0.695 % compression face)")
+    OUT.write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
+    for k, v in states.items():
+        print(f"{k:16s} peak {v['peak_strain_pct']:.4f} % at s {v['peak_s_mm']:.2f} u {v['u_life']:.3f} "
+              f"two-density {v.get('two_density', {}).get('change_pct')}")
+
+
 if __name__ == "__main__":
     for c in sys.argv[1:]:
-        run_case(c)
+        assemble() if c == "assemble" else run_case(c)

@@ -22,36 +22,36 @@
     "results": "docs/fe/limb/fe_limb_results.json",
     "state": "latched"
    },
-   "fe_key": "01135e8deccdfe97",
+   "fe_key": "ec2369d4c2ef4d0b",
    "body": 0,
    "load_case": "latched_E35",
    "case_group": "latched",
    "display_mesh": false,
-   "load": "latched (nut-held, string x -183.135): limb end force 335.7 N per limb (-593.9, -313.1) N per cam, clamp moment -30.87 N m per limb; draw_force probe at the latched string x -183.135 on the nut seat (twin build.py call)",
-   "allowable_MPa": 269.5,
-   "allowable_name": "life strain 0.77 % x limb E 35 GPa (assumed) = 269.5 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
-   "source": "FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), checked against CalculiX NLGEOM at the latched case",
+   "load": "latched (full draw, string on the nut seat), E 37 GPa: limb end force 411.7 N per limb (-749.1, -341.8) N per cam, clamp moment -31.41 N m per limb; draw_force full draw, string on the nut seat (STR-REPOSE Load), crown f_R300e + TPU root, p2_sized E37 t 0.715",
+   "allowable_MPa": 284.9,
+   "allowable_name": "life strain 0.77 % x limb E 37 GPa (design case) = 284.9 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
+   "source": "FE-LIMB beam field, re-solved by LIMB-TWIN on the crown f_R300e + TPU root (draw_force's root FE and elastica, docs/fe/limb/fe_limb_crown.py; STR-REPOSE's poses); free-span elastica checked against CalculiX NLGEOM (FE-LIMB 12-09)",
    "scaling": {
     "mode": "none",
     "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between brace and latched; strain not linear in the end force): baked per state"
    },
    "not_converged": [
     {
-     "where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
-     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+     "where": "root (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "LIMB-TWIN: the crown + TPU root is in the beam solve (fe_limb_results.json field_full, peak included); the twin draws LIMB-ROOT's 2D crown field here (LIMB-ROOT-TWIN, s -58..30), so the beam field is masked",
      "beam_region": "root"
     },
     {
-     "where": "tip grip (s > free length, limb end inside the LimbClamp)",
-     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+     "where": "tip grip (s > 212, limb end inside the LimbClamp)",
+     "note": "CAD tip grip in draw_force (TipGrip): the load transfer from the LimbClamp is not modelled; masked",
      "beam_region": "tip"
     }
    ],
    "accuracy": {
     "level": "caveat",
-    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "note": "crown + TPU stress model on the 12-14 limb shape; the redrawn limb is not in the twin yet",
     "remove_in": "LIMB-TWIN",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-TWIN"
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH; re-worded by LIMB-TWIN 12-17): the field is the crown f_R300e + TPU root beam (STR-REPOSE's model, the one LIMB-PATH drew the CAD limb from), shown on the 12-14 limb mesh because the twin's limb tip model (free length 182, 11-29 snapshot) cannot place LIMB-PATH's limb (grip at s 212); take this block out when the twin shows that limb"
    }
   },
   {
@@ -76,36 +76,36 @@
     "results": "docs/fe/limb/fe_limb_results.json",
     "state": "latched_E40"
    },
-   "fe_key": "853f550b9643035c",
+   "fe_key": "949a805066ebe338",
    "body": 0,
    "load_case": "latched_E40",
    "case_group": "latched",
    "display_mesh": false,
-   "load": "latched, E 40 GPa: limb end force 383.7 N per limb (-678.8, -357.8) N per cam, clamp moment -35.28 N m per limb; draw_force probe at the latched string x -183.135 on the nut seat, E 40 GPa",
+   "load": "latched, E 40 GPa: limb end force 444.7 N per limb (-809.1, -369.2) N per cam, clamp moment -33.93 N m per limb; as latched at E 40 GPa (pre-12-14 upper E, conservative)",
    "allowable_MPa": 308.0,
-   "allowable_name": "life strain 0.77 % x limb E 40 GPa (assumed) = 308.0 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
-   "source": "FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), checked against CalculiX NLGEOM at the latched case",
+   "allowable_name": "life strain 0.77 % x limb E 40 GPa (design case) = 308.0 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
+   "source": "FE-LIMB beam field, re-solved by LIMB-TWIN on the crown f_R300e + TPU root (draw_force's root FE and elastica, docs/fe/limb/fe_limb_crown.py; STR-REPOSE's poses); free-span elastica checked against CalculiX NLGEOM (FE-LIMB 12-09)",
    "scaling": {
     "mode": "none",
     "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between brace and latched; strain not linear in the end force): baked per state"
    },
    "not_converged": [
     {
-     "where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
-     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+     "where": "root (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "LIMB-TWIN: the crown + TPU root is in the beam solve (fe_limb_results.json field_full, peak included); the twin draws LIMB-ROOT's 2D crown field here (LIMB-ROOT-TWIN, s -58..30), so the beam field is masked",
      "beam_region": "root"
     },
     {
-     "where": "tip grip (s > free length, limb end inside the LimbClamp)",
-     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+     "where": "tip grip (s > 212, limb end inside the LimbClamp)",
+     "note": "CAD tip grip in draw_force (TipGrip): the load transfer from the LimbClamp is not modelled; masked",
      "beam_region": "tip"
     }
    ],
    "accuracy": {
     "level": "caveat",
-    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "note": "crown + TPU stress model on the 12-14 limb shape; the redrawn limb is not in the twin yet",
     "remove_in": "LIMB-TWIN",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-TWIN"
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH; re-worded by LIMB-TWIN 12-17): the field is the crown f_R300e + TPU root beam (STR-REPOSE's model, the one LIMB-PATH drew the CAD limb from), shown on the 12-14 limb mesh because the twin's limb tip model (free length 182, 11-29 snapshot) cannot place LIMB-PATH's limb (grip at s 212); take this block out when the twin shows that limb"
    }
   },
   {
@@ -130,36 +130,36 @@
     "results": "docs/fe/limb/fe_limb_results.json",
     "state": "shot_peak_154gr"
    },
-   "fe_key": "b92614e258ffe871",
+   "fe_key": "6a1dfa2950e8fee4",
    "body": 0,
    "load_case": "shot_peak_154gr_E35",
    "case_group": "shot_peak",
    "display_mesh": false,
-   "load": "154 gr shot, clamp-load peak in the string stop: limb end force 52.1 N per limb (-63.5, -82.6) N per cam, clamp moment -7.23 N m per limb; shot_dynamics 154 gr re-run (twin p2_pick family), bow beta -2.660 mm at the clamp stop peak t 7.641 ms, on DRY-PAST's solved past-brace poses (case a)",
-   "allowable_MPa": 269.5,
-   "allowable_name": "life strain 0.77 % x limb E 35 GPa (assumed) = 269.5 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
-   "source": "FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), checked against CalculiX NLGEOM at the latched case",
+   "load": "154 gr shot, clamp-load peak in the string stop: limb end force 48.3 N per limb (-56.5, -78.3) N per cam, clamp moment -6.16 N m per limb; past brace at the bow beta of the 154 gr clamp stop peak (FE-LIMB shot re-run), brace of a longer primary string, crown f_R300e + TPU root, E37",
+   "allowable_MPa": 284.9,
+   "allowable_name": "life strain 0.77 % x limb E 37 GPa (design case) = 284.9 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
+   "source": "FE-LIMB beam field, re-solved by LIMB-TWIN on the crown f_R300e + TPU root (draw_force's root FE and elastica, docs/fe/limb/fe_limb_crown.py; STR-REPOSE's poses); free-span elastica checked against CalculiX NLGEOM (FE-LIMB 12-09)",
    "scaling": {
     "mode": "none",
     "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between brace and latched; strain not linear in the end force): baked per state"
    },
    "not_converged": [
     {
-     "where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
-     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+     "where": "root (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "LIMB-TWIN: the crown + TPU root is in the beam solve (fe_limb_results.json field_full, peak included); the twin draws LIMB-ROOT's 2D crown field here (LIMB-ROOT-TWIN, s -58..30), so the beam field is masked",
      "beam_region": "root"
     },
     {
-     "where": "tip grip (s > free length, limb end inside the LimbClamp)",
-     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+     "where": "tip grip (s > 212, limb end inside the LimbClamp)",
+     "note": "CAD tip grip in draw_force (TipGrip): the load transfer from the LimbClamp is not modelled; masked",
      "beam_region": "tip"
     }
    ],
    "accuracy": {
     "level": "caveat",
-    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "note": "crown + TPU stress model on the 12-14 limb shape; the redrawn limb is not in the twin yet",
     "remove_in": "LIMB-TWIN",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-TWIN"
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH; re-worded by LIMB-TWIN 12-17): the field is the crown f_R300e + TPU root beam (STR-REPOSE's model, the one LIMB-PATH drew the CAD limb from), shown on the 12-14 limb mesh because the twin's limb tip model (free length 182, 11-29 snapshot) cannot place LIMB-PATH's limb (grip at s 212); take this block out when the twin shows that limb"
    }
   },
   {
@@ -184,36 +184,36 @@
     "results": "docs/fe/limb/fe_limb_results.json",
     "state": "dry_fire"
    },
-   "fe_key": "9eda061a6d222581",
+   "fe_key": "8b8dda7f22e4d84b",
    "body": 0,
    "load_case": "dry_fire_EA300_E35",
    "case_group": "dry_fire",
    "display_mesh": false,
-   "load": "dry fire EA 300 kN, DRY-PAST (a) peak: limb end force 46.7 N per limb (-57.4, -73.7) N per cam, clamp moment -6.39 N m per limb; DRY-PAST case (a) dry-fire peak, bow at beta -5.66 mm, solved past-brace pose",
-   "allowable_MPa": 269.5,
-   "allowable_name": "life strain 0.77 % x limb E 35 GPa (assumed) = 269.5 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
-   "source": "FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), checked against CalculiX NLGEOM at the latched case",
+   "load": "dry fire EA 300 kN, DRY-PAST (a) peak: limb end force 41.8 N per limb (-48.2, -68.3) N per cam, clamp moment -5.35 N m per limb; past brace at DRY-PAST case (a)'s dry-fire peak beta, brace of a longer primary string, crown f_R300e + TPU root, E37",
+   "allowable_MPa": 284.9,
+   "allowable_name": "life strain 0.77 % x limb E 37 GPa (design case) = 284.9 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
+   "source": "FE-LIMB beam field, re-solved by LIMB-TWIN on the crown f_R300e + TPU root (draw_force's root FE and elastica, docs/fe/limb/fe_limb_crown.py; STR-REPOSE's poses); free-span elastica checked against CalculiX NLGEOM (FE-LIMB 12-09)",
    "scaling": {
     "mode": "none",
     "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between brace and latched; strain not linear in the end force): baked per state"
    },
    "not_converged": [
     {
-     "where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
-     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+     "where": "root (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "LIMB-TWIN: the crown + TPU root is in the beam solve (fe_limb_results.json field_full, peak included); the twin draws LIMB-ROOT's 2D crown field here (LIMB-ROOT-TWIN, s -58..30), so the beam field is masked",
      "beam_region": "root"
     },
     {
-     "where": "tip grip (s > free length, limb end inside the LimbClamp)",
-     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+     "where": "tip grip (s > 212, limb end inside the LimbClamp)",
+     "note": "CAD tip grip in draw_force (TipGrip): the load transfer from the LimbClamp is not modelled; masked",
      "beam_region": "tip"
     }
    ],
    "accuracy": {
     "level": "caveat",
-    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "note": "crown + TPU stress model on the 12-14 limb shape; the redrawn limb is not in the twin yet",
     "remove_in": "LIMB-TWIN",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-TWIN"
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH; re-worded by LIMB-TWIN 12-17): the field is the crown f_R300e + TPU root beam (STR-REPOSE's model, the one LIMB-PATH drew the CAD limb from), shown on the 12-14 limb mesh because the twin's limb tip model (free length 182, 11-29 snapshot) cannot place LIMB-PATH's limb (grip at s 212); take this block out when the twin shows that limb"
    }
   },
   {
@@ -238,36 +238,36 @@
     "results": "docs/fe/limb/fe_limb_results.json",
     "state": "brace"
    },
-   "fe_key": "35ca6f130a61797a",
+   "fe_key": "79907078ce6dde2a",
    "body": 0,
    "load_case": "brace_E35",
    "case_group": null,
    "display_mesh": false,
-   "load": "brace (at rest, strung): limb end force 52.9 N per limb (-58.5, -88.2) N per cam, clamp moment -7.98 N m per limb; draw_force brace (twin p2_pick, run_build)",
-   "allowable_MPa": 269.5,
-   "allowable_name": "life strain 0.77 % x limb E 35 GPa (assumed) = 269.5 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
-   "source": "FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), checked against CalculiX NLGEOM at the latched case",
+   "load": "brace (at rest, strung): limb end force 54.0 N per limb (-64.0, -86.9) N per cam, clamp moment -6.86 N m per limb; draw_force brace, crown f_R300e + TPU root (STR-REPOSE Preload), p2_sized E37 t 0.715",
+   "allowable_MPa": 284.9,
+   "allowable_name": "life strain 0.77 % x limb E 37 GPa (design case) = 284.9 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
+   "source": "FE-LIMB beam field, re-solved by LIMB-TWIN on the crown f_R300e + TPU root (draw_force's root FE and elastica, docs/fe/limb/fe_limb_crown.py; STR-REPOSE's poses); free-span elastica checked against CalculiX NLGEOM (FE-LIMB 12-09)",
    "scaling": {
     "mode": "none",
     "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between brace and latched; strain not linear in the end force): baked per state"
    },
    "not_converged": [
     {
-     "where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
-     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+     "where": "root (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "LIMB-TWIN: the crown + TPU root is in the beam solve (fe_limb_results.json field_full, peak included); the twin draws LIMB-ROOT's 2D crown field here (LIMB-ROOT-TWIN, s -58..30), so the beam field is masked",
      "beam_region": "root"
     },
     {
-     "where": "tip grip (s > free length, limb end inside the LimbClamp)",
-     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+     "where": "tip grip (s > 212, limb end inside the LimbClamp)",
+     "note": "CAD tip grip in draw_force (TipGrip): the load transfer from the LimbClamp is not modelled; masked",
      "beam_region": "tip"
     }
    ],
    "accuracy": {
     "level": "caveat",
-    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "note": "crown + TPU stress model on the 12-14 limb shape; the redrawn limb is not in the twin yet",
     "remove_in": "LIMB-TWIN",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-TWIN"
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH; re-worded by LIMB-TWIN 12-17): the field is the crown f_R300e + TPU root beam (STR-REPOSE's model, the one LIMB-PATH drew the CAD limb from), shown on the 12-14 limb mesh because the twin's limb tip model (free length 182, 11-29 snapshot) cannot place LIMB-PATH's limb (grip at s 212); take this block out when the twin shows that limb"
    }
   }
  ]

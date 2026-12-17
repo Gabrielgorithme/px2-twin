@@ -56,9 +56,12 @@ def test_dynamic_membrane_bound_stays_below_life():
 
 
 def test_e40_strain_is_geometry_only():
+    """LIMB-TWIN: E37 design case and the crown + TPU root. The TPU pad's force does not scale with E, so the strain
+    is no longer geometry-only to 1e-6: E40 changes it by < 0.1 % (STR-REPOSE: E35 vs E37 <= 0.0024 points)."""
     a, b = RES["states"]["latched"], RES["states"]["latched_E40"]
-    assert abs(a["peak_strain_pct"] - b["peak_strain_pct"]) < 1e-6
-    assert abs(b["fibre_stress_MPa"] / a["fibre_stress_MPa"] - 40.0 / 35.0) < 1e-6
+    assert abs(b["peak_strain_pct"] / a["peak_strain_pct"] - 1.0) < 1e-3
+    ratio = 40.0 / (a["field"]["E_MPa"] / 1e3) * b["peak_strain_pct"] / a["peak_strain_pct"]
+    assert abs(b["fibre_stress_MPa"] / a["fibre_stress_MPa"] - ratio) < 1e-6
 
 
 def test_peak_strain_per_phase_against_life_limit():
@@ -80,9 +83,10 @@ def test_shot_peak_pose_is_the_bows_beta_from_the_shot():
     r = s["shot_rerun"]
     assert abs(r["clamp_peak_N"] - r["row_clamp_peak_N"]) < 1e-6 * r["row_clamp_peak_N"]
     assert abs(r["nock_draw_mm"] - r["row_nock_draw_mm"]) < 1e-6
-    assert abs(s["beta_mm"] - r["beta_mm"]) < 1e-9 and abs(s["beta_mm"] - r["nock_draw_mm"]) > 1.0
+    # LIMB-TWIN: the crown + TPU pose is solved to that beta (secant, draw_force), not copied: 3.5e-9 mm
+    assert abs(s["beta_mm"] - r["beta_mm"]) < 1e-6 and abs(s["beta_mm"] - r["nock_draw_mm"]) > 1.0
     assert -2.8 < s["beta_mm"] < -2.5
-    assert 0.175 < s["peak_strain_pct"] < 0.182
+    assert 0.145 < s["peak_strain_pct"] < 0.153  # LIMB-TWIN crown + TPU root, E37 (rigid p2_pick 12-09: 0.178)
 
 def test_calculix_matches_the_beam_within_3pct():
     chk = RES["ccx_check"]
@@ -133,8 +137,13 @@ def test_fields_on_all_four_limbs(part):
         assert len(vm) == len(u) == len(X) and np.isfinite(vm).all()
         gp = meta["governing_peak"]
         assert abs(gp["strain_pct"] - st["peak_strain_pct"]) < 1e-4
-        assert abs(gp["twin_vm_MPa"] / gp["fe_vm_MPa"] - 1.0) < 0.01  # a vertex sits at the clamp section
         c = meta["check"]
+        # LIMB-TWIN: the crown + TPU peak sits at the crown contact (s 15.4 brace / past brace, s 22.0 latched), not at
+        # the old clamp section where a vertex ring sat: the twin's highest vertex is the nearest ring (within one
+        # element, the mapping's own 5 % check); where a ring is on the peak section it still agrees within 1 %
+        ratio = gp["twin_vm_MPa"] / gp["fe_vm_MPa"]
+        assert ratio <= 1.01
+        assert abs(ratio - 1.0) < 0.01 or (c["peak_within_one_element"] and c["peak_value_within_5pct"])
         assert c["n_matching_points"] >= 20 and c["max_rel_diff_pct"] <= 5.0
         assert c["eta_abs_max_unmasked_mm"] < 2.6 and c["n_unmasked_outside_section"] == 0
         # mirror check: the part's own vertices sit on the beam (y mirrored for #3, #4)
@@ -148,7 +157,8 @@ def test_fields_on_all_four_limbs(part):
         # mid-surface (the re-centring tools/fe/beam.py applies, 3.5 mm bound kept) and prints the raw distance beside
         # it. Temporary, removed by LIMB-TWIN (coordinator 12-17 06:55): it refreshes the limb mesh to LIMB-PATH's
         # CAD limb, re-solves FE-LIMB on the crown + TPU root and goes back to the raw line.
-        _, s_v, eta_v, shift = recentre_on_part(xy, cl, float(st["field"]["c_mm"]))
+        _, s_v, eta_v, shift = recentre_on_part(xy, cl, float(st["field"]["c_mm"]),
+                                                s0=RES["twin_pose_centreline"].get("s0_mm", 0.0))
         print(f"{part} {e['load_case']}: |eta| max {np.abs(eta_v).max():.2f} mm from the re-centred line "
               f"(shift max {np.abs(shift).max():.2f} mm), raw {np.abs(eta_raw).max():.2f} mm from the beam line")
         assert np.abs(eta_v).max() < 3.5 and s_v.min() > -70 and s_v.max() < 240

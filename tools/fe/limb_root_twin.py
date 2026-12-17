@@ -186,7 +186,10 @@ def build():
             rec["grip"] = _grip(stn, exit_s, tip_a_min, [-2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5])
         states[stn] = rec
     res = json.loads((REPO / "docs" / "fe" / "limb" / "fe_limb_results.json").read_text(encoding="utf-8"))
-    s_b = [round(float(v), 4) for v in res["states"]["latched"]["field"]["s"]]
+    # LIMB-TWIN: the crown + TPU field also holds the root segment's nodes (s 0..22); the mesh columns are the free
+    # elastica's 60 elements, as before (free span from free_span_start_mm, 0 for the 12-09 rigid clamp)
+    s_free0 = float(res["model"].get("free_span_start_mm", 0.0))
+    s_b = [round(float(v), 4) for v in res["states"]["latched"]["field"]["s"] if v >= s_free0 - 1e-9]
     return dict(
         format="px2.limb_root_twin", version=1, source=("LIMB-ROOT (docs/handoffs/LIMB-ROOT.md, data/fe_fields/limb_root); root on LIMB-CROWN2's retainer "
                 "crown f_R300e (docs/handoffs/LIMB-CROWN2.md, docs/fe/limb_crown/results.json)"),
