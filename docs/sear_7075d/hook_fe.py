@@ -50,14 +50,22 @@ def profile():
     body = Polygon(hk["outline_body_B"])
     # lips out (keep backing + belly): remove the lip annulus R_lip..R_f
     import hook as HK
-    psi0, psi1 = hk["psi_deg"]
-    # the lip zone out; the pocket ends keep the Ø2 end mill's R1.0 (milled from the split face)
-    body = body.difference(HK.sector(hk["R_s_mm"] - 0.01, hk["R_f_mm"], psi0, psi1).buffer(-1.0, 64).buffer(1.0, 64))
+    psi0, psi1 = hk.get("psi_channel_deg", hk["psi_deg"])
+    # the lip zone out; the pocket ends keep the end mill's radius (R1.0 from a Ø2; full round R2.0 from a Ø4)
+    rc = min(hk.get("r_channel_end_mm", 1.0), 0.5 * (hk["R_f_mm"] - hk["R_s_mm"]) - 0.005)
+    body = body.difference(HK.sector(hk["R_s_mm"] - 0.01, hk["R_f_mm"], psi0, psi1).buffer(-rc, 64).buffer(rc, 64))
+    body = max(getattr(body, "geoms", [body]), key=lambda x: x.area)   # drops slivers the rounded cut leaves (< 0.1 mm2)
     g = unary_union([Polygon(T.exterior.coords), body]).buffer(0)
     # the belly's top edge meets the arm's real (CAD) lower edge in a notch: the drawing gives it R1.5 (fill the
     # re-entrant corners within 3 mm of the junction only)
     from shapely.geometry import Point
     jn = Point(hk["x_arm_join"], -6.0).buffer(2.0)          # 2.0: stays off the 2.94 mm neck (2.9 mm away)
+    if hk.get("ext_deg") or hk.get("belly_drop_mm"):
+        # v4 (full-round channel): every re-entrant corner of the belly gets the drawing's R1.5, also where the belly's
+        # top edge meets the trigger's own outline at B(-197.9, -6.0) (sharp in v3: 1097 MPa/1000 N, singular); the box
+        # stays 1.9 mm below and right of the 2.94 mm neck, so the neck's section is unchanged
+        from shapely.geometry import box as _box
+        jn = jn.union(_box(-199.5, -16.0, -180.0, -5.0))
     g = unary_union([g, g.buffer(1.5, 32).buffer(-1.5, 32).intersection(jn)]).buffer(0)
     g = Polygon(g.exterior.coords).simplify(0.005, preserve_topology=True)
     holes = [Polygon(i.coords) for i in T.interiors]
@@ -85,6 +93,13 @@ def slab(gmsh):
     occ.synchronize()
 
 
+def tag(hk):
+    t = f"hb{int(round(10 * hk['h_backing_mm']))}"
+    if hk.get("ext_deg") or hk.get("belly_drop_mm"):
+        t += f"_e{int(round(10 * hk['ext_deg']))}_d{int(round(10 * hk['belly_drop_mm']))}"
+    return t
+
+
 def case(pos, h_spot):
     _, holes, hk = profile()
     R_f = hk["R_f_mm"]
@@ -100,11 +115,14 @@ def case(pos, h_spot):
     refine = [dict(at=[xa, -6.0, T_SLAB / 2], r=1.6, h=h_spot), dict(at=[i0[0], i0[1], T_SLAB / 2], r=1.6, h=h_spot),
               dict(at=[NECK[0], NECK[1], T_SLAB / 2], r=1.4, h=h_spot), dict(at=[PT[0], PT[1], T_SLAB / 2], r=2.2, h=h_spot),
               dict(at=[c[0], c[1], T_SLAB / 2], r=2.5, h=2 * h_spot)]
+    pc = math.radians(hk.get("psi_channel_deg", hk["psi_deg"])[0])
+    rm = 0.5 * (hk["R_s_mm"] + hk["R_f_mm"])
+    refine.append(dict(at=[PT[0] + rm * math.cos(pc), PT[1] + rm * math.sin(pc), T_SLAB / 2], r=3.2, h=h_spot))  # channel's lower end
     fix = [fe.fix(fe.cyl([PT[0], PT[1], 0.0], [0, 0, 1], 1.5, tol=0.03), "x", cyl=[[PT[0], PT[1], 0.0], [0, 0, 1]]),
            fe.stabilize([-223.0, 2.0, T_SLAB / 2], "y", label="tangential stabilizer (stop slot side)"),
            fe.fix(fe.plane("z", 0.0), "z")]
-    return dict(name=f"s7075d_hookfe3_hb{int(round(10 * hk['h_backing_mm']))}_{pos}_h{int(round(h_spot * 1000)):03d}",
-                geometry={"py": "docs.sear_7075d.hook_fe:slab", "cache_tag": "s7075d_hook_v3_" + str(hk["area_body_mm2"])},
+    return dict(name=f"s7075d_hookfe{4 if (hk.get('ext_deg') or hk.get('belly_drop_mm')) else 3}_{tag(hk)}_{pos}_h{int(round(h_spot * 1000)):03d}",
+                geometry={"py": "docs.sear_7075d.hook_fe:slab", "cache_tag": ("s7075d_hook_v4_" if (hk.get("ext_deg") or hk.get("belly_drop_mm")) else "s7075d_hook_v3_") + str(hk["area_body_mm2"])},
                 material={"E": 71700.0, "nu": 0.33, "Sy": 460.0}, h=0.6, refine=refine, fix=fix,
                 loads=[fe.bearing(patch, [float(F[0]), float(F[1]), 0.0])],
                 peak_in={"box": [[-212.0, -16.0, -1], [-183.0, 4.0, 1]]}, allowable=460.0)
@@ -126,6 +144,9 @@ def spots(r):
            "arm_behind_belly": mx((X[:, 0] < xa - 0.3) & (X[:, 0] > -213.0) & (rp > 2.0)),
            "neck_2p94": mx(np.hypot(X[:, 0] - NECK[0], X[:, 1] - NECK[1]) < 1.0),
            "pivot_bore": mx(rp < 2.2), "global": mx(np.ones(len(X), bool))}
+    pc = math.radians(hk.get("psi_channel_deg", hk["psi_deg"])[0])
+    rm = 0.5 * (hk["R_s_mm"] + hk["R_f_mm"])
+    out["channel_low_end"] = mx(np.hypot(X[:, 0] - PT[0] - rm * math.cos(pc), X[:, 1] - PT[1] - rm * math.sin(pc)) < 2.6)
     del f, X, vm
     gc.collect()
     return out
@@ -156,10 +177,10 @@ def main():
         (HERE / "hook_fe_coarse.json").write_text(json.dumps(out, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
         return
     rows = {}
-    hb = int(round(10 * json.loads((HERE / "hook.json").read_text())["h_backing_mm"]))
+    hb = tag(json.loads((HERE / "hook.json").read_text()))
     for pos in PSI:
-        a = out["runs"][f"s7075d_hookfe3_hb{hb}_{pos}_h150"]["spots"]
-        b = out["runs"][f"s7075d_hookfe3_hb{hb}_{pos}_h075"]["spots"]
+        a = out["runs"][f"s7075d_hookfe4_{hb}_{pos}_h150"]["spots"]
+        b = out["runs"][f"s7075d_hookfe4_{hb}_{pos}_h075"]["spots"]
         for k in b:
             if not b[k]:
                 continue

@@ -132,10 +132,16 @@ def contact_window(R_s, t_l, delta_max):
     return min(phis) + TH_BREAK_LO - half, max(phis) + TH_IMP_HI + half, (min(phis), max(phis)), half
 
 
-def outline(R_s, t_l, h_b, psi0, psi1, belly_top_z=-6.0, r_fillet=1.5):
-    """Hook parts in the trigger rest frame (B coordinates at trigger angle 0)."""
+def outline(R_s, t_l, h_b, psi0, psi1, belly_top_z=-6.0, r_fillet=1.5, ext=0.0, drop=0.0):
+    """Hook parts in the trigger rest frame (B coordinates at trigger angle 0). ext (deg): the channel, lips and
+    backing extended at both ends so that a full-round channel end (R = t_l/2, one end mill the channel's width)
+    leaves the straight floor over the whole contact window; drop (mm): the belly's bottom edge lowered at the
+    hook's outer corner (deepens the belly under the channel's lower end, the hook's root)."""
+    psi0, psi1 = psi0 - ext, psi1 + ext
     R_f, R_o = R_s + t_l, R_s + t_l + h_b
     liner = sector(R_s, R_f, psi0, psi1)
+    if ext > 0:
+        liner = liner.buffer(-0.5 * t_l + 0.005, 64).buffer(0.5 * t_l - 0.005, 64)
     lips = sector(R_s + LIP_RECESS, R_f, psi0, psi1)
     back = sector(R_f, R_o, psi0, psi1)
     # belly: from the hook's lower end, under the bush's path (top edge at z = belly_top_z), into the arm's lower edge
@@ -145,12 +151,13 @@ def outline(R_s, t_l, h_b, psi0, psi1, belly_top_z=-6.0, r_fillet=1.5):
     inner0 = (PT[0] + R_s * math.cos(a0), PT[1] + R_s * math.sin(a0))
     outer0 = (PT[0] + R_o * math.cos(a0), PT[1] + R_o * math.sin(a0))
     x_arm = -208.0 + (belly_top_z + 10.8) / ((-2.5 + 10.8) / (-194.0 + 208.0))
-    bel = Polygon([(x_arm, belly_top_z), (inner0[0], belly_top_z), inner0, outer0, (-208.0, -10.8)]).buffer(0)
+    bel = Polygon([(x_arm, belly_top_z), (inner0[0], belly_top_z), inner0, outer0, (outer0[0], outer0[1] - drop),
+                   (-208.0, -10.8)]).buffer(0)
     body = unary_union([back, bel, lips]).buffer(0)
     # internal corners: close with the fillet radius (adds material only in re-entrant corners)
     body = body.buffer(r_fillet, 32).buffer(-r_fillet, 32).union(body)
     return {"liner": liner, "lips": lips, "backing": back, "belly": bel, "body": body,
-            "R_f": R_f, "R_o": R_o, "x_arm_join": x_arm, "inner0": inner0, "outer0": outer0}
+            "R_f": R_f, "R_o": R_o, "x_arm_join": x_arm, "inner0": inner0, "outer0": outer0, "psi_ch": (psi0, psi1)}
 
 
 def clearances(O, Fb):
@@ -179,6 +186,8 @@ def main():
     from stop_dyn import geometry
     t_l = float(sys.argv[1]) if len(sys.argv) > 1 else 4.0
     h_b = float(sys.argv[2]) if len(sys.argv) > 2 else 3.0
+    ext = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0       # 2.0 with the full-round (Ø t_l end mill) channel ends
+    drop = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0
     R_s = geometry(t_l * 1e-3)["R_s"] * 1e3
     dyn = json.loads((HERE / "stop_dyn.json").read_text())["cases"]
     d_max = max(v["strain"] for k, v in dyn.items() if k.startswith(f"t{t_l}_") and "static" in k) * t_l
@@ -190,13 +199,15 @@ def main():
     else:
         Fb = forbidden(environment((-202.0, 14.0)))
         cache.write_bytes(pickle.dumps({k: v.wkb for k, v in Fb.items()}))
-    O = outline(R_s, t_l, h_b, psi0, psi1)
+    O = outline(R_s, t_l, h_b, psi0, psi1, ext=ext, drop=drop)
     cl = clearances(O, Fb)
     res = {"_labels": __doc__.split("Labels:")[1].strip(), "t_liner_mm": t_l, "h_backing_mm": h_b,
            "R_s_mm": round(R_s, 3), "R_f_mm": round(O["R_f"], 3), "R_o_mm": round(O["R_o"], 3),
            "R_lip_mm": round(R_s + LIP_RECESS, 3), "delta_max_mm": round(d_max, 3),
            "contact_dir_deg_B": [round(v, 2) for v in phis], "half_width_plus_2_deg": round(half, 2),
-           "psi_deg": [round(psi0, 2), round(psi1, 2)], "states": states(), "clearance_mm": cl,
+           "psi_deg": [round(psi0, 2), round(psi1, 2)], "ext_deg": ext, "belly_drop_mm": drop,
+           "psi_channel_deg": [round(v, 2) for v in O["psi_ch"]],
+           "r_channel_end_mm": round(0.5 * t_l, 3) if ext > 0 else 1.0, "states": states(), "clearance_mm": cl,
            "min_clearance_mm": min(cl.values()), "x_arm_join": round(O["x_arm_join"], 3),
            "corners_B": {"liner_inner_low": [round(v, 3) for v in O["inner0"]],
                          "backing_outer_low": [round(v, 3) for v in O["outer0"]]},

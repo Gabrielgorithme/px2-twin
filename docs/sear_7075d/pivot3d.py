@@ -69,6 +69,9 @@ def geo(gmsh, variant="today", chamfer=0.0):
     def coords(g):
         g = max(getattr(g, "geoms", [g]), key=lambda q: q.area).simplify(0.005, preserve_topology=True)
         return list(g.exterior.coords)[:-1]
+    boss_h = 0.15
+    if variant.endswith("boss12"):               # the boss at its lower limit (drawn 0.15 -0.03)
+        boss_h, variant = 0.12, variant[:-2]
     boss = variant.endswith("boss")              # Ø6.0 x 0.15 boss on each outer cheek face round the bore
     if boss:
         variant = variant[:-4]
@@ -85,7 +88,7 @@ def geo(gmsh, variant="today", chamfer=0.0):
     centre = _plate(occ, coords(pc), 0.0, 3.5)
     cp = _plate(occ, coords(pk), 3.5 + gap, 1.75 - gap)
     lock = [(3, occ.addCylinder(LOCK[0], 0.0, LOCK[1], 0.0, 5.25, 0.0, 0.75))]
-    extra = [(3, occ.addCylinder(PS[0], 5.25 - 0.01, PS[1], 0.0, 0.16, 0.0, 3.0))] if boss else []
+    extra = [(3, occ.addCylinder(PS[0], 5.25 - 0.01, PS[1], 0.0, boss_h + 0.01, 0.0, 3.0))] if boss else []
     plates, _ = occ.fuse(centre, cp + lock + extra)
     cut = [(3, occ.addCylinder(PS[0], -1.0, PS[1], 0.0, 8.0, 0.0, 1.5)),
            (3, occ.addCylinder(NOSE[0], -1.0, NOSE[1], 0.0, 8.0, 0.0, 1.5)),
@@ -124,7 +127,7 @@ def case(variant, h_bore, y_sup=5.5, chamfer=0.0, h_peak=None):
         for nz in (-1.0, 1.0):
             ties.append(fe.tie({**cyl(c, r, 3.52, 5.25, b, 0.12), "normal": [0, 0, nz], "centroid": True},
                                {**cyl(c, r, 3.52, 5.25, 0, 0.12), "normal": [0, 0, nz], "centroid": True}))
-    contacts = [fe.contact(cyl(PS, 1.5, 0.0, 5.45 if variant.endswith("boss") else 5.3, 1), {**fe.cyl([sx, 0, sz], [0, 1, 0], 1.5, tol=0.05), "body": 0},
+    contacts = [fe.contact(cyl(PS, 1.5, 0.0, 5.45 if "boss" in variant else 5.3, 1), {**fe.cyl([sx, 0, sz], [0, 1, 0], 1.5, tol=0.05), "body": 0},
                            mu=0.0, k=3.0 * E_ST)]
     sup = [cyl(PS, 1.5, y_sup, y_sup + 2.0, 1)]
     fields = [f"Min(1.2, {h_bore} + 0.8*Max(0, Abs(Sqrt((x+{abs(sx):.4f})^2 + (z-{sz:.4f})^2) - 1.5) - 0.05"
@@ -204,10 +207,14 @@ def post(r):
 
 
 PEAK_AT = {"today": [-194.22, 5.04, 8.71], "mono": [-194.22, 5.04, 8.71], "monoboss": [-194.16, 5.04, 8.79],
-           "todayboss": [-194.16, 5.04, 8.79]}   # coarse S12 peaks (h 0.24 runs)
+           "todayboss": [-194.16, 5.04, 8.79], "todayboss12": [-194.16, 5.04, 8.79]}   # coarse S12 peaks (h 0.24 runs)
 JOBS = [("today", 0.24, 5.5, 0.0, None), ("mono", 0.24, 5.5, 0.2, None), ("today", 0.24, 5.5, 0.0, 0.12),
         ("mono", 0.24, 5.5, 0.2, 0.12), ("monoboss", 0.24, 5.5, 0.0, None), ("todayboss", 0.24, 5.5, 0.0, None),
-        ("todayboss", 0.24, 5.5, 0.0, 0.12), ("monoboss", 0.24, 5.5, 0.0, 0.12)]
+        ("todayboss", 0.24, 5.5, 0.0, 0.12), ("monoboss", 0.24, 5.5, 0.0, 0.12),
+        # continuation 1: the boss at its lower limit 0.12 (rigid hold from the plate face 5.5), and the 0.15 boss
+        # with the hold starting 0.5 mm further out (plate-hole edge chamfered / crushed, hole clearance: the
+        # compliant-hold proxy, as FE-TRIG's Y_SUP 6.0 sensitivity case)
+        ("todayboss12", 0.24, 5.5, 0.0, 0.12), ("todayboss", 0.24, 6.0, 0.0, 0.12)]
 
 
 def main():
