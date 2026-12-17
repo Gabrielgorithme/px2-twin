@@ -207,7 +207,7 @@ def test_play_trigger(twin_server):
         c.call("Runtime.enable")
         c.keep_visible()
         c.goto(f"{twin_server}{PAGE}")
-        c.wait(READY, 300)
+        c.wait(READY, 600)  # the page enters Play after the build and the five packs load; 300 s was too short on a busy PC (97 % CPU, 12-17)
         get = lambda part: json.loads(c.js(f"fetch('/api/twin/toy_pack?build={BUILD}&part={part}').then(r => r.text())"))  # noqa: E731
         tpack, lpack = get("trigger"), get("trigger_loads")
         m = tpack["manifest"]
@@ -362,7 +362,7 @@ def test_play_trigger(twin_server):
 
         # ---------------------------------------------------- 1b. grab with mouse and touch (enlarged area), close-up too
         def trig_rect():
-            return c.js("(() => { const r = PX2V.toy.trigRect(); return r && { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 }; })()")
+            return c.js("PX2V.toy.trigRect()")
 
         grabs = {}
         for view in ("default", "Trigger"):
@@ -374,23 +374,25 @@ def test_play_trigger(twin_server):
                 time.sleep(0.3)
                 rc = trig_rect()
                 assert rc, view
-                # pressed just outside the drawn trigger (inside the enlarged area), dragged down-right then back
+                # pressed just outside the drawn trigger (inside the enlarged area), dragged 85 px along the pull
+                # direction on screen (frame B -X at the trigger, projected: the grab's own precision-drag axis)
                 x, y = rc["x1"] + 12, (rc["y0"] + rc["y1"]) / 2
+                ux, uy = rc["u"]
                 if how == "mouse":
                     c.mouse("mouseMoved", x, y)
                     c.mouse("mousePressed", x, y, 1, "left")
                     held = c.js("({ orbit: PX2V.controls.enabled, held: PX2V.toy.trig().held || PX2V.toy.tcore.queue.some(e => e.kind === 'grab') })")
                     for k in range(1, 11):
-                        c.mouse("mouseMoved", x + 6 * k, y + 6 * k, 1, "left")
+                        c.mouse("mouseMoved", x + 8.5 * k * ux, y + 8.5 * k * uy, 1, "left")
                         time.sleep(0.04)
                     time.sleep(0.2)
                     mid = c.js("({ x: PX2V.toy.trig().x, target: PX2V.toy.trig().target, held: PX2V.toy.trig().held })")
-                    c.mouse("mouseReleased", x + 60, y + 60, 0, "left")
+                    c.mouse("mouseReleased", x + 85 * ux, y + 85 * uy, 0, "left")
                 else:
                     c.call("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": x, "y": y}])
                     held = c.js("({ orbit: PX2V.controls.enabled, held: PX2V.toy.trig().held || PX2V.toy.tcore.queue.some(e => e.kind === 'grab') })")
                     for k in range(1, 11):
-                        c.call("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": x + 6 * k, "y": y + 6 * k}])
+                        c.call("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": x + 8.5 * k * ux, "y": y + 8.5 * k * uy}])
                         time.sleep(0.04)
                     time.sleep(0.2)
                     mid = c.js("({ x: PX2V.toy.trig().x, target: PX2V.toy.trig().target, held: PX2V.toy.trig().held })")
@@ -400,7 +402,7 @@ def test_play_trigger(twin_server):
                 assert held["orbit"] is False and held["held"], (view, how, held)
                 assert mid["held"] and mid["x"] > 0.2, (view, how, mid)       # 85 px of drag: about 2 deg of target
                 assert after["orbit"] is True and after["log"][-1] == "release", (view, how, after)
-                grabs[f"{view}/{how}"] = {"press_px_outside": 12, "x_mid_deg": mid["x"]}
+                grabs[f"{view}/{how}"] = {"press_px_outside": 12, "x_mid_deg": mid["x"], "pull_dir_px": [ux, uy]}
         c.js("PX2V.toy.pause(true)")
         report["grab"] = grabs
 
@@ -441,6 +443,9 @@ def test_play_trigger(twin_server):
             sear_o = float(np.interp(q["tr"], rr[:, 0], rr[:, 3]))
             worst_rep = max(worst_rep, abs(q["nut"] - (lat["nut_deg"] + nut_o)), abs(q["sear"] - (lat["sear_deg"] - sear_o)))
             assert "release_model" in q["src"] and "SEPARATE" in q["src"]
+        # the trigger stays live against its spring: once it has settled on the finger (after the first frames, where
+        # the drawn angle is interpolated between two substeps) it is drawn at its own state
+        for q in brk_js["rows"][20:]:
             assert q["trig"] == pytest.approx(q["trigX"], abs=1e-9)
         assert worst_rep <= 1e-9, worst_rep
         assert brk_js["rows"][-1]["tr"] > brk_js["rows"][0]["tr"] > 0          # it plays, in slow motion

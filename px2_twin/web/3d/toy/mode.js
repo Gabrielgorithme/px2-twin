@@ -741,7 +741,10 @@ export async function enterPlay(api) {
     trigPose: (phiDeg) => trigPose(TT, phiDeg),
     fired: () => (fired ? clone({ step: fired.step, record: fired.record, latchAt: fired.latchAt, tReplay_ms: fired.tReplay_ms }) : null),
     tgauge: () => ({ ...tgauge.shown, text: tgauge.el.textContent, visible: tgauge.el.style.visibility !== "hidden" }),
-    trigRect: () => tgrab.rect(),
+    trigRect: () => {
+      const r = tgrab.rect();
+      return r && { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1, u: r.u };
+    },
     trigScreen: () => trigScreen(),
     trigReplayCheck() {
       const c = ToyCore.replay({ h: tcore.h, models: tmodels(), events: tcore.log, steps: tcore.state.step });

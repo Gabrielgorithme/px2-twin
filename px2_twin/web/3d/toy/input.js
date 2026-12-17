@@ -162,7 +162,12 @@ export function wireTriggerGrab({ host, canvas, camera, controls, pickAt, trigge
       const p = project(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z);
       x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]);
     }
-    return { x0, y0, x1, y1, c: box.getCenter(new THREE.Vector3()) };
+    const c = box.getCenter(new THREE.Vector3());
+    // the pull direction on screen: frame B -X (rearward) at the trigger's centre, unit, px
+    const a = project(c.x, c.y, c.z), b = project(c.x - 10, c.y, c.z);
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+    const u = L > 2 ? [dx / L, dy / L] : [Math.SQRT1_2, Math.SQRT1_2]; // end-on: down-right
+    return { x0, y0, x1, y1, c, u };
   }
   const inRect = (r, x, y) => !!r && x >= r.x0 - HIT_PAD_PX && x <= r.x1 + HIT_PAD_PX && y >= r.y0 - HIT_PAD_PX && y <= r.y1 + HIT_PAD_PX;
   function hit(e) {
@@ -184,13 +189,7 @@ export function wireTriggerGrab({ host, canvas, camera, controls, pickAt, trigge
     try {
       host.setPointerCapture(e.pointerId);
     } catch (_) { /* synthetic pointer: the drag works without capture */ }
-    // the pull direction on screen: frame B -X (rearward) at the trigger's centre, per px
-    let u = [1, 1];
-    if (r.c) {
-      const a = project(r.c.x, r.c.y, r.c.z), b = project(r.c.x - 10, r.c.y, r.c.z);
-      const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
-      u = L > 2 ? [dx / L, dy / L] : [Math.SQRT1_2, Math.SQRT1_2]; // end-on: down-right
-    }
+    const u = r.u || [Math.SQRT1_2, Math.SQRT1_2];
     const phi0 = onGrab(); // the finger's target at the grab (deg)
     drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, u, phi0 };
   }

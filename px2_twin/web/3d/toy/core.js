@@ -237,7 +237,10 @@ export class FrameLoop {
     const m = this.model();
     const queued = core.queue.length > 0;
     this.sleeping = !queued && this.pending === null && !!(m && m.asleep && m.asleep(p));
-    if ((p.held || this.sleeping) && this.scale < 1) this.scale = Math.min(1, this.scale + (dt * (1 - this.slow)) / this.easeUp_s);
+    // TOY-TRIG: a release still queued (taken at the next substep) is a hand that has let go: the clock does not ease
+    // back up in that frame (it cancelled most of the trigger's 1/253 slow motion)
+    const held = p.held && !(queued && core.queue.some((e) => e.part === this.part && e.kind === "release"));
+    if ((held || this.sleeping) && this.scale < 1) this.scale = Math.min(1, this.scale + (dt * (1 - this.slow)) / this.easeUp_s);
     if (this.sleeping) {
       this.acc = 0;
       this.lastN = 0;
