@@ -25,6 +25,7 @@ import os
 import re
 import struct
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -98,12 +99,39 @@ DRAG = r"""
 
 
 # ---------------------------------------------------------------------------------------------- the browser test
+PACK_BAKE_TIMEOUT_S = 1700  # a cold lever pack bakes in about 790 s and the latch pack in about 400 s (unloaded PC)
+
+
+def _bake_play_packs(base: str) -> dict[str, float]:
+    """Ask the server for Play's three packs once, before any page opens, and wait for them (in parallel: the latch
+    pack does not need the lever pack). Play enters only once all three are served, and on a cold cache (the merge
+    worktree after a build-key change) the lever and latch packs bake for longer than any page's ready wait (300 s);
+    two pages asking at once would also bake the same pack twice. The server caches them beside the build, so the
+    Play pages of this session (this test, then test_toy_lever, test_toy_perf, test_toy_shell in pytest's file order)
+    find them on disk. Seconds per part."""
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(part: str) -> float:
+        t0 = time.time()
+        with urllib.request.urlopen(f"{base}/api/twin/toy_pack?build={BUILD}&part={part}", timeout=PACK_BAKE_TIMEOUT_S) as r:
+            assert r.status == 200, (part, r.status)
+            r.read()
+        return round(time.time() - t0, 1)
+
+    with ThreadPoolExecutor(3) as ex:
+        secs = dict(zip(("cocking", "lever", "latch"), ex.map(one, ("cocking", "lever", "latch"))))
+    print(f"toy packs served (s): {secs}")
+    return secs
+
+
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
 def test_play_latch(twin_server):
     from px2_twin.sims.toy_dynamics import lever_model as Lm
     from px2_twin.toy.latch_lever import latched_tables
     from px2_twin.toy.toy_latch import latch_state
 
+    _bake_play_packs(twin_server)
     hb = Headless(BROWSER, 1600, 1000, GPU, QUIET_FLAGS, tag="px2toylt_")
     try:
         c = hb.page()
