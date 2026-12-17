@@ -3765,7 +3765,8 @@
     "E37-SWITCH",
     "SEAR-CHK",
     "LIMB-PATH",
-    "LIMB-TWIN"
+    "LIMB-TWIN",
+    "SEAR-7075D"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
@@ -4053,7 +4054,8 @@
    "needs_sw": false,
    "deps": [
     "TOY-LEVER",
-    "TWIN-REVIEW-FIX"
+    "TWIN-REVIEW-FIX",
+    "TOY-SHOT"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_loads.py px2_twin/web/3d/test_effort.py",
    "title": "Play mode, displays follow the live state (Gabriel 12-14): effort colours, effort rows and their markers evaluated live from the loads you hold",
@@ -4094,7 +4096,8 @@
    "needs_sw": false,
    "deps": [
     "TOY-SHOT",
-    "TOY-LOADS"
+    "TOY-LOADS",
+    "TOY-FE"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_accuracy.py tests/test_twin_consistency.py",
    "title": "Play mode, the accuracy readout on click and the proof that Play agrees with the timeline (Gabriel 12-14: preserving physical and scientific accuracy)",
