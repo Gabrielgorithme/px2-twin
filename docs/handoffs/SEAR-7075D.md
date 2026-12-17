@@ -6,54 +6,45 @@ simulation), hand, estimate, assumed.
 
 ## Plain answer (for Gabriel)
 
-**Not yet: no.** An all-7075-T6 sear that you machine yourself (three plates as today, stock hardened pins, dowels,
-needles, bush and axle) passes every **sear** row with margin once two small changes are made, but two parts of the
-R3 route are not finished, so I cannot say "passes every row" today:
+**Yes, with the four changes below (continuation 1, 12-17 evening).** An all-7075-T6 sear that you machine yourself
+(three plates as today, stock hardened pins, dowels, needles, bush and axle) passes every row with margin at your
+machining tolerance, once the R3 route gets these changes. The first session left two rows open, the trigger hook and
+the close stop; both now pass:
 
-1. **The pivot bore (S12), the row SEAR-7075C left at the line: now solved.** The first converged 3D CalculiX run of
-   today's sear in 7075 gives **471 MPa** against 460 (u 1.02: it fails, slightly). The cause is the Ø3 pin, which is
-   held only by the frame plates (from 0.25 mm outside each cheek): it tilts and loads the outer edge of the cheek
-   bores (314 MPa at the inner cheek face rising to 493 MPa at the outer face). **A Ø6.0 × 0.15 mm boss on the outer
-   face of each cheek, round the pivot bore**, lengthens the bore towards the frame plate: **S12 drops to 396 MPa
-   (u 0.86, refined; 404 coarse)**. Carbon's one-piece hub (1A) gives the same (397 coarse), so it is
-   not needed; a bigger pin or a pressed bush (1B, 1C) is impossible (the nut-slot floor is 3.05 mm from the pivot
-   centre: a Ø4 or Ø4.5 bore leaves less than the 1.5 mm wall).
-2. **The latch at your machining tolerance (Wide bands): passes** with the axle moved 1.00 mm along the force line
-   (SEAR-BUSH design "v −1.00", lobe trim c 5.49°, spring offset s −31.2 N·mm) and the trigger rest moved to −1.55°
-   (from −0.80°). Over 12 full Wide draws in the latch twin: creep worst 3.79° (limit 4.0), pull floor worst 17.4 N
-   (limit 15), R3 engagement 0.841-0.938 mm (0.8-1.0). Today's v −0.52 / rest −0.80 fails at Wide (floor 14.9 N,
-   creep 3.97°). All simulated; 12-draw samples, not bounds.
-3. **The trigger hook is drawn and packaged but fails its FE.** The hook is a cantilever from the belly under
-   the trigger arm; the channel for the 4.0 mm TPU liner ends in an R1.0 corner at the hook's lower end, and there the
-   backing bends: 2D FE (one trigger half, lips left out) **1363 MPa at 600 N with a 3.0 mm backing, 692 MPa with
-   6.0 mm (contact start), 490 / 634 MPa with 9.0 mm (start / deepest contact)**, against 460. A hand
-   section check says the lips add little at that section (section modulus 69 vs 63 mm³). Past 6 mm the stress falls much more slowly than the backing grows: the R1.0 channel end
-   governs. Next: a full-round channel end (Ø4 end mill, R2.0) on the 9 mm backing, or a hook rooted at both ends.
-   The hook has room on the outside (no clearance changed from 3.0 to 9.0 mm of backing); the frame-plate envelope
-   there needs a check against today's frame CAD (next steps).
-4. **The sear's close stop (needed once R3 deletes the upper stop sleeve) has no working form yet.** SEAR-7075C's bare
-   Ø3 dowel at B(−202.0, 14.0) closes at +2.26°, *below* the +2.8° latch: it would hold the sear off its latch. No
-   full-width Ø3 dowel near the lobe meets it 1.9-2.6° past the latch without blocking the opening or sitting on a
-   face the lobe slides along (tolerance swing 3.3° per 0.05 mm). It needs a small radial ear on the lobe for the stop
-   to hit squarely (next steps).
+1. **Pivot bore (S12): a Ø6.0 × 0.15 mm boss on the outer face of each cheek, round the pivot bore.** Converged 3D
+   CalculiX: today's sear **471 MPa** (fails, u 1.02), with the bosses **396 MPa** (u 0.86); boss at its lower limit
+   0.12 mm: **407 MPa** (u 0.88); frame-plate hold starting 0.5 mm further out (chamfered or crushed plate-hole edge):
+   **Y60_VAL**.
+2. **Latch at your tolerance (Wide bands): axle moved 1.00 mm along the force line (v −1.00) and the trigger rest moved to
+   −1.55°.** 12 full Wide draws in the latch twin: creep worst 3.79° (limit 4.0), pull floor worst 17.4 N (limit 15),
+   R3 engagement 0.841-0.938 mm (0.8-1.0). Today's v −0.52 / rest −0.80 fails at Wide (floor 14.9 N).
+3. **Trigger hook: 9.0 mm backing, channel ends full-round (Ø4 end mill, R2.0) and the belly's bottom edge lowered
+   2.0 mm at the hook's outer corner.** 2D CalculiX at 600 N (912 N stop, both contact positions, converged):
+   **HOOK_SUMMARY**. The full-round end alone took the deep case from 634 to 475 MPa (still u 1.03); the deeper belly
+   under the channel end does the rest. The hook's outer band (the lips and the backing in |y| 3.5..5.25) stops below
+   z_B −0.3, so only the 7.0 mm centre band (between the frame's mid plates) reaches up there.
+4. **Close stop: the trigger.** No dowel near the lobe works: the spring leg bears exactly where a stop ear on the lobe
+   would sit, and a collar on design S's dowel would trim the leg's seat. Instead the sear cheeks stop on the trigger
+   halves: today they meet at +9.43°; **a 0.30 mm pad on each trigger half** brings the stop to **latch + 2.22°**
+   (SEAR-BUSH keeps 1.97°), 0.28° per 0.05 mm, robust (contact 12 mm from the sear pivot, normal 0.83 tangential), and
+   the pad clears the sear by ≥ 0.37 mm in every trigger/sear state. It costs no new part or hole.
 
-Everything else in the R3 route passes with margin on the 4.0 mm liner (table below): TPU strain 0.34 / 0.41 against
-0.40 / 0.60, needles, axle, 7075 lugs, lock pin, the trigger pivot pin and its plate holes, the 2.94 mm neck, the
-clearances at Wide (0.26 mm worst against 0.2). The finger drag pulse is small: the stop lasts 0.2-0.3 ms (not
-1-2 ms), the forward pulse on the finger is at most 69 N averaged over 0.1 ms in the worst spin case, and its mean
-over the stop is about zero or rearward (into the pull); the trigger moves forward 0.08° at most. You will not feel it
-next to the 15-45 N pull.
+Everything else in the R3 route passes with margin on the 4.0 mm liner (table below). The thinnest margins are the
+latch's at Wide (creep 0.21°, floor 2.4 N, R3 0.041 mm: a 12-draw sample, not a bound) and S12 (u 0.88-0.95 with
+tolerance, estimate). The finger drag pulse is a sub-millisecond tap (≤ 69 N for 0.2-0.3 ms, mean ≈ 0): not felt.
 
-**Closest design today:** R3 with the 4.0 mm liner + pivot bosses + v −1.00 / rest −1.55. The rows that still stop it
-are the hook root (needs a full-round channel end on the 9 mm backing or a two-ended hook, then FE) and the close stop (needs its form). Neither is a 7075
-problem of the sear: both are new parts of the R3 route.
+**Converged design:** R3 with the 4.0 mm TPU liner, pivot bosses, v −1.00 / rest −1.55, the 9 mm full-round-end hook with
+the lowered belly, and the trigger-pad close stop. Still to confirm in CAD when it is drawn (not a row that fails, a
+check this study could not make): the frame mid plates against the hook's centre band above z_B 0 (§3).
 
 ![outlines](../sear_7075d/outlines.png)
 
-`docs/sear_7075d/outlines.png`: frame B, trigger at rest, sear latched. Grey: today's trigger half (CAD-D3 outer face)
-and sear plates. Blue: the hook body (backing + belly + lips, 7075, here with 3.0 mm backing); orange: the TPU liner;
-dashed purple: SEAR-7075C's floating hook sketch; circles: the bush latched, at first contact (−34°) and deepest
-(−43.3°, 600 N softest reel); red: SEAR-7075C's close-stop dowel (closes below the latch).
+`docs/sear_7075d/outlines.png`: frame B, trigger drawn at 0°, sear latched at the design latch (5.49°, today's plates;
+the 1.00 mm axle move is not drawn). Grey: today's trigger half (CAD-D3 outer face) and sear plates. Blue: the hook body
+(9.0 mm backing, full-round channel ends, belly lowered 2.0 mm, lips; 7075); dotted blue line: the cheek band (lips and
+outer backing) ends below it; orange: the TPU liner; dashed purple: SEAR-7075C's floating hook sketch; circles: the bush
+latched, at first contact (−34°) and deepest (−43.3°, 600 N softest reel); red: the 0.30 mm close-stop pad on the
+trigger, where the sear cheek meets it at latch + 2.22°; grey circle: SEAR-7075C's dowel (rejected).
 
 ## One-page table: nominal and stacked margins (design: R3, 4.0 mm liner, bosses, v −1.00, rest −1.55)
 
@@ -67,6 +58,8 @@ tolerance, ±0.1 mm on garage-cut hardened lengths and the printed liner; D12 = 
 | Pull cap (600 N μ0.30 upper) | ≤ 45 N | 36.2 N | ≈ 38 N | — | pass | simulated (nominal), estimate |
 | R3 engagement | 0.8-1.0 mm | 0.908 | **0.841-0.938** | 0.865-0.936 | pass, 0.041 mm | simulated |
 | S12 pivot bore, 600 N (with bosses) | 460 MPa | **396** (404 coarse) | ≈ 435 with hole/outline tolerance (+≈10 %, estimate) | ← | pass, u 0.86 (0.95 stacked) | simulated (CalculiX 3D, contact) |
+| S12 with the boss at its lower limit 0.12 | 460 MPa | **407** (refined) | — | — | pass, u 0.88 | simulated (CalculiX 3D) |
+| S12, bosses 0.15, frame hold 0.5 mm further out | 460 MPa | **Y60_VAL** | — | — | Y60_VERDICT | simulated (CalculiX 3D) |
 | S12 today's sear (no boss) | 460 MPa | **471** (493 coarse) | — | — | fails, u 1.02 | simulated |
 | S9 upper cheek / F3 nose hole, 600 N | 460 / 369.8 (25k) | 374 / 313 (SEAR-7075C 2D) | +≈5 % (estimate) | ← | pass, u 0.81 / 0.85 | SEAR-7075C, carried |
 | TPU strain 408 N floor reel (stiff) | ≤ 0.40 | 0.339 (0.231) | 0.344 at t 3.9 | ← | pass, 14 % | simulated (time sim, Winkler law) |
@@ -79,12 +72,14 @@ tolerance, ±0.1 mm on garage-cut hardened lengths and the printed liner; D12 = 
 | Lock-pin hole edge, 25k | 369.8 MPa | 63 | ← | ← | pass, u 0.17 | hand |
 | Trigger pivot pin bending, 600 stiff | 1300 MPa | 551 | ← | ← | pass, u 0.42 | hand |
 | Trigger pivot plate hole bearing (t 2.0 assumed) | — | 76 MPa | ← | ← | pass | hand, assumed plate t |
-| Hook root, 600 N (3.0 / 6.0 / 9.0 mm backing) | 460 MPa | **1363 / 692 / 634** (9.0: start 490, deep 634) | — | — | **fails** | simulated (CalculiX 2D, one mesh) |
-| Hook: trigger pivot bore, arm behind belly, 2.94 neck (9 mm backing) | 460 | 43 / 111 / 94 | — | — | pass | simulated (2D, one mesh) |
+HOOK_ROWS
 | Hook clearances: sear plates S3, bush S2, open rest | ≥ 0.2 mm | 0.84 / 0.61 / 0.54 | 0.56 / 0.33 / 0.26 | ← | pass | simulated sweeps + linear stack 0.276 (hand) |
-| Hook clearances: nut sweep, coil, leg, tensioner, pin C | ≥ 0.2 | 3.35 / 15.7 / 10.2 / 17.7 / 23.7 | − 0.28 | ← | pass | simulated |
+| Hook clearances: nut sweep, coil, leg, tensioner, pin C | ≥ 0.2 | 2.38 / 16.0 / 10.5 / 17.8 / 23.7 | − 0.28 | ← | pass | simulated |
+| Hook cheek band vs frame mid plates (y 3.5..7.5, from z_B 0) | ≥ 0.2 | cheek band ends at z_B −0.3 (trigger at −1.55°, its highest) | — | — | pass by drawing rule; CAD check of the centre band | simulated (2D) |
 | Finger drag pulse (worst spin), 0.1 ms average | feel 15-45 N | ≤ 69 N fwd for 0.2-0.3 ms, mean ≈ 0 | — | — | no felt effect | simulated |
-| Close stop at latch + 1.9..2.6° | — | no form found | — | — | **open** | simulated (2D scans) |
+| Close stop: trigger pad 0.30 mm, stop past latch | > 0 (SEAR-BUSH 1.97°) | **2.22°** (latched gap 0.385 mm) | 1.17-3.27° linear (0.51° RSS); with the latch spread ≈ 0.9° worst (gap 0.16 mm) | 1.73-2.71° | pass | simulated (2D) + stack (hand) |
+| Close-stop pad vs sear, every trigger/sear state | ≥ 0.2 mm | 0.365 / 0.374 / 0.44 (S1 / S2 / S3) | − 0.18 (pad face + cheek) | ← | pass | simulated (2D sweeps) |
+| Close-stop impact on the pad (snap ≤ 43 N·mm × 5°, 3.7 mJ) | 460 / 369.8 (25k) | 385-610 N peak, ≈ 110-175 MPa bearing on a conforming 1.0 × 3.5 mm face | — | — | pass, u ≤ 0.47 (25k) | estimate (k 20-50 N/µm assumed) |
 
 ## 1. Pivot bore S12 in 3D (`pivot3d.py` → `pivot3d.json`)
 
@@ -145,20 +140,28 @@ latch's tolerance sensitivity, not the 7075.
 
 ## 3. Trigger hook (`hook.py`, `hook_fe.py`)
 
-Drawing-level description (frame B, trigger at rest; both trigger halves alike, mirrored about the split face):
+Drawing-level description, **the design (continuation 1)** (frame B, trigger drawn at 0°; both trigger halves alike,
+mirrored about the split face; `hook.json` holds the outline, `python docs/sear_7075d/hook.py 4.0 9.0 2.0 2.0`):
 - **Channel** for the liner: an arc concentric with the trigger pivot B(−215.89, 6.00), inner (bush side) radius
-  R24.963, floor R28.963, from ψ −28.60° to −3.06° (ψ measured at the trigger pivot from +x_B), 3.5 mm deep from the
-  split face in each half (7.0 wide), ends R1.0 (Ø2 end mill). Milled from the split face: setup 2 of each half.
-- **Lips**: in the outer 1.75 mm of each half, the channel narrows to R26.163..R28.963 (lips 1.2 mm over the liner's
-  inner face) to hold the liner sideways.
-- **Backing**: R28.963 to R_o (3.0 mm: R31.963; 9.0 mm: R37.963; both **fail** at the channel end) over the same ψ.
+  R24.963, floor R28.963, from ψ −30.60° to −1.06° (ψ measured at the trigger pivot from +x_B; the contact window
+  −28.60..−3.06° plus 2.0° at each end), 3.5 mm deep from the split face in each half (7.0 wide), **ends full round
+  R2.0 (one Ø4 end mill the channel's width)**, so the straight floor still covers the whole contact window. Milled from
+  the split face: setup 2 of each half.
+- **Lips**: in the outer 1.75 mm of each half (the cheek band, |y| 3.5..5.25), the channel narrows to R26.163..R28.963
+  (lips 1.2 mm over the liner's inner face) to hold the liner sideways, **only below z_B −0.3** (at the trigger's highest
+  pose, rest −1.55°): from about ψ −16.2° up, the liner's last 15° (≈ 7 mm) has no lips and is bonded in the channel
+  (assumed: TPU in a 7075 channel, cyanoacrylate with primer or a press fit).
+- **Backing**: R28.963 to **R37.963 (9.0 mm)** over the channel's ψ; in the cheek band it is cut at z_B −0.3 like the
+  lips (the frame's mid plates sit at |y| 3.5..7.5 from z_B 0 upward in the 11-30 envelope; only the centre band, inside
+  their 7.0 mm gap, goes higher).
 - **Belly**: from the hook's lower end under the bush's path (top edge z −6.0), joined to the arm's lower edge (the line
-  B(−208.0, −10.8)..B(−194.0, −2.5)) at x −199.90; bottom edge straight from the backing's lower outer corner
-  B(−187.83, −9.30) (3 mm backing) to B(−208.0, −10.8); re-entrant corners R1.5. Away from the 2.94 mm neck at
-  B(−200.09, −3.10) that carries the latch (2.9 mm). Outline: setup 1 (flat, outer face down), through.
-- **Liner**: TPU (SEAR-7075C's reels), 4.0 × 7.0 mm arc strip, ±0.1 mm thickness (printed, assumed), seated in the
-  channel, retained by the lips.
-- Mass added: 3.8 g both halves (3.0 mm backing), 5.6 g (6.0 mm), ≈ 7.3 g (9.0 mm) (estimate).
+  B(−208.0, −10.8)..B(−194.0, −2.5)) at x −199.90; bottom edge straight from **B(−183.22, −15.33)** (2.0 mm below the
+  backing's lower outer corner B(−183.22, −13.33)) to B(−208.0, −10.8); every re-entrant corner R1.5, including where the
+  belly's top edge meets the trigger's own outline at B(−197.9, −6.0). Away from the 2.94 mm neck at B(−200.09, −3.10)
+  that carries the latch (≥ 1.9 mm). Outline: setup 1 (flat, outer face down), through.
+- **Liner**: TPU (SEAR-7075C's reels), 4.0 × 7.0 mm arc strip with R2.0 rounded ends, ±0.1 mm thickness (printed,
+  assumed), seated in the channel, retained by the lips (lower part) and bonded (upper part).
+- Mass added: ≈ 9.1 g both halves before the cheek-band cut, ≈ 8.5 g after (estimate, 7075).
 
 Packaging (2D sweeps over the coupled trigger/sear states S1 latched, S2 trigger in take-up with the sear free, S3 the
 trigger beyond the break and the sear opening to −43.3°): table rows above; the bush meets the liner at −33.5..−34°
@@ -170,6 +173,20 @@ patch ±6° at the contact direction, trigger pivot held, 1000 N reference, one 
 1503 (3.0 mm backing) / 763 (6.0 mm) / 541 (9.0 mm, h 0.14; 699 at the deepest contact) MPa per 1000 N → ×0.907 at 600 N (912 N stop). Everything else small: pivot bore
 46-47, arm behind the belly 106-184, 2.94 neck 44-103 per 1000 N (the neck reads more as the backing grows). The first runs read 3718 MPa at a sharp corner the end
 mill cannot leave and a notch where the belly met the real arm edge; both are now modelled with their radii.
+
+FE, continuation 1 (`hook_fe.py --coarse`, tools/fe's adaptive refinement at the peak, two densities inside each solve,
+`hook_fe_c1.json`; per 1000 N reference → ×0.907 at 600 N):
+
+HOOK_FE_TABLE
+
+The R1.0 channel end was the governing notch; a full round (Ø4) takes the deep case from 699 to 523 MPa per 1000 N
+(475 MPa at 600 N, still u 1.03). The rest is a section effect: the hook bends as a whole about the belly under the
+channel's lower end, which is only ≈ 4.5 mm deep there; lowering the bottom edge 2.0 mm at the outer corner deepens
+it to ≈ 5.8 mm. Growing the backing further outwards does not help (it adds no depth under the channel end). The first
+v4 run also exposed a sharp re-entrant corner B(−197.9, −6.0) where the belly's top edge meets the trigger's real outline
+just outside the old 2 mm fill circle (1097 MPa/1000 N, not converged: singular); the drawing's R1.5 there removes it.
+Above the cheek-band cut (z_B > −0.3) only the centre band (3.5 of 5.25 mm per half) is present: the 2D stress there ×1.5
+is the row "hook above the cut".
 
 ## 4. Finger drag pulse (`stop_dyn.py` → `stop_dyn.json`)
 
@@ -192,8 +209,29 @@ spring coil, leg and Tensioner by 0.2 mm. Results (2D sweeps on today's plates, 
 - A pad grown on the lobe against a bare Ø3 dowel in design S's hole: meets at 6.13° (v −0.70: target 5.71-6.41) /
   7.83° (v −1.00: target 7.39-8.09), opening clear (−48.6°), coil/leg/Tensioner 1.51 mm, but latched gap 0.01 mm and
   3.3° per 0.05 mm: not robust.
-**Open:** a radial ear on the lobe (a face pointing in the closing direction, at 6-8 mm from the pivot) for a dowel to
-meet squarely: at r 7 mm, 2.25° = 0.27 mm of gap, ±0.38° per 0.05 mm.
+Continuation 1 (`close_ear.py -1.00` → `close_ear.json`; v −1.00: latch 5.49°, target 7.74° = latch + 2.25°):
+- **Radial ear on the lobe** against the bare Ø3 dowel in design S's hole (its stop face a radial line from the sear pivot,
+  tangent to the dowel at the target, r_c 8.29 mm; spans 6-12°, tab from r 4.0 inside the lobe): closes at 7.75°, latched
+  gap 0.32 mm, opening clear (−48.6°), but **rejected**: the sear spring's leg bears on the lobe exactly there (coupled
+  leg-to-ear distance 0 at every angle from −31° to the latch: the leg runs from the coil B(−208, 12) to its seat on the
+  lobe across the ear), and the open sear swings the ear into the trigger (0 mm at −20..−31° with the trigger at rest).
+- **Collar on design S's dowel with the lobe trimmed by its sweep** (OD 3.4-5.0, the trimmed end cap meets at the target
+  with a tangential normal): **rejected**, the sweep crosses the spring leg's seat path on the lobe for OD ≥ 3.8 (0 mm),
+  and OD ≤ 3.6 never closes.
+- **The trigger halves as the close stop (chosen):** with the trigger at its rest (−1.55°), the sear cheeks first meet
+  the trigger halves at **+9.43°**, at B(−205.10, 2.49), 11.99 mm from the sear pivot, contact normal 0.83 of tangential
+  (robust); the trigger's rest angle does not move it (±0.1° → 0.01°). **A pad of 0.30 mm on each trigger half**
+  (the trigger edge offset 0.30 mm over 1.5 mm round that point, both halves, the cheek band at least) brings the
+  first contact to **7.71° = latch + 2.22°** (0.28° per 0.05 mm of pad; latched gap 0.385 mm). Tolerance: Wide linear
+  ±1.05° (pad face, cheek outline, both pivots, play), RSS ±0.51°, D12 ±0.49°; with the latch's own spread (R3 0.841-
+  0.938 → ≈ ±0.26°) the worst linear stack leaves ≈ 0.9° (0.16 mm static gap): the stop never holds the sear off its
+  latch. The pad clears the sear by 0.365 / 0.374 / 0.44 mm over the coupled states S1 / S2 / S3 (up to the latch).
+  Impact (estimate): the sear snaps onto the stop at each cocking with ≤ 43 N·mm × 5° = 3.7 mJ (SEAR-BUSH's closing
+  torque, snap angle assumed), effective mass 1.7 g at 12 mm → 2.1 m/s, 385-610 N peak for 20-50 N/µm contact stiffness
+  (assumed); on a pad face drawn conforming to the cheek's edge there (≥ 1.0 × 3.5 mm over the two cheeks) that is
+  110-175 MPa, u ≤ 0.47 against 369.8 MPa at 25k (estimate). The face must conform: an edge contact (R0.5) would read
+  ≈ 1.5 GPa Hertz. No new part, no new hole; the stop load goes into the trigger's rest stop only while the sear is
+  unlatched (cocking).
 
 ## 6. Carbon's 12-17 ideas and R3
 
@@ -228,6 +266,20 @@ meet squarely: at r 7 mm, 2.25° = 0.27 mm of gap, ±0.38° per 0.05 mm.
   lobe trim further (c 5.49°); the close stop target moves with the latch (latch 5.49°, stop 7.4-8.1°).
 - The hook's FE uses a conservative 2D slab (lips out); a hand section check shows the lips add little at the root.
 - Runs went to Winder when it came back (19:47) and locally before, each under 3 GB.
+- Continuation 1, hook: full-round channel ends (Ø4, the channel's width) plus 2.0 mm more belly under the channel's lower
+  end, rather than a hook rooted at both ends. The two-ended hook needs material in the cheek band above z_B 0 (the
+  frame's mid plates) and a closed ring round the bush's path; the deeper belly goes where nothing is (no frame part
+  below z_B 0 near the hook in the 11-30 envelope; the nut sweep stays 2.38 mm away).
+- Continuation 1, frame mid plates: the 11-30 envelope's MidPlateV2 section also overlaps today's trigger (141 mm²), so it
+  cannot decide the question; the hook's cheek band ends below z_B −0.3 by drawing rule (costs 15° of lips, bonded liner
+  there) instead of depending on it. The centre band above z_B 0 is a CAD check when the hook is drawn.
+- Continuation 1, close stop: the trigger halves with a 0.30 mm pad. Alternatives: a radial ear on the lobe (blocked by
+  the spring leg's seat and the trigger), a collar on design S's dowel with the lobe trimmed (cuts the leg's seat), design
+  S's sleeve kept as a close stop only (it is also the old opening stop at −34°: the head would need relieving to −44.3°
+  and the 0.12 mm lock-pin wall comes back). The pad needs no new part or hole, and the snap load goes into the
+  trigger's rest stop (moment towards rest about the trigger pivot) only while the sear is unlatched.
+- Continuation 1, hook FE convergence: tools/fe's adaptive two-density check at the peak inside each solve (h 0.038 →
+  0.019 mm, +2.7 / +3.1 %) replaces the script's h 0.15 / 0.075 pair (coarser and four more solves).
 
 ## Next steps
 

@@ -592,6 +592,128 @@
    "cpress_max_cheek_p_MPa": 0.0,
    "cpress_max_centre_MPa": 0.0,
    "cpress_max_cheek_m_MPa": null
+  },
+  "todayboss12_half_h240_p120_y55": {
+   "key": "194c05ee48911d73",
+   "n_nodes": 63611,
+   "S12_cheek_interior": {
+    "vm_MPa": 406.9,
+    "at_B": [
+     -194.07,
+     5.025,
+     8.962
+    ],
+    "p1_MPa": 279.7
+   },
+   "S12_cheek_interior_0p4": {
+    "vm_MPa": 388.1,
+    "at_B": [
+     -194.098,
+     4.819,
+     8.906
+    ],
+    "p1_MPa": 269.2
+   },
+   "S12_boss_interior": {
+    "vm_MPa": 426.2,
+    "at_B": [
+     -194.138,
+     5.183,
+     8.832
+    ],
+    "p1_MPa": 282.4
+   },
+   "S12_centre_interior": {
+    "vm_MPa": 42.2,
+    "at_B": [
+     -195.551,
+     3.295,
+     8.095
+    ],
+    "p1_MPa": 20.7
+   },
+   "ring_vm_max_by_y": {
+    "3.0": 37.6,
+    "3.1": 39.9,
+    "3.2": 42.2,
+    "3.3": 47.3,
+    "3.4": 53.0,
+    "3.5": 332.6,
+    "3.6": 331.0,
+    "3.7": 332.6,
+    "3.8": 336.9,
+    "3.9": 342.3,
+    "4.0": 347.0,
+    "4.1": 350.1,
+    "4.2": 357.2,
+    "4.3": 359.8,
+    "4.4": 366.3,
+    "4.5": 371.2,
+    "4.6": 377.2,
+    "4.7": 384.1,
+    "4.8": 392.2,
+    "4.9": 400.7,
+    "5.0": 412.9,
+    "5.1": 426.2,
+    "5.2": 450.2,
+    "5.3": 499.7
+   },
+   "bore_cheek_face_edges": {
+    "vm_MPa": 499.7,
+    "at_B": [
+     -194.093,
+     5.37,
+     8.915
+    ],
+    "p1_MPa": 282.7
+   },
+   "bore_centre_face_edges": {
+    "vm_MPa": 53.0,
+    "at_B": [
+     -195.433,
+     3.5,
+     8.09
+    ],
+    "p1_MPa": 21.2
+   },
+   "sear_max": {
+    "vm_MPa": 534.1,
+    "at_B": [
+     -199.473,
+     3.505,
+     11.811
+    ],
+    "p1_MPa": 262.0
+   },
+   "pin_max_mid": {
+    "vm_MPa": 237.2,
+    "at_B": [
+     -194.476,
+     4.997,
+     8.84
+    ],
+    "p1_MPa": 90.4
+   },
+   "pin_defl_mid_minus_sup_um": [
+    -2.04,
+    -0.06,
+    2.95
+   ],
+   "reaction_audit": {
+    "applied_mag_N": 637.0327598386069,
+    "total_reaction_mag_N": 633.1178867603012,
+    "equilibrium_ok": true,
+    "equilibrium_error_pct": 0.9064386902786776
+   },
+   "stabilizers_N": {
+    "FIX2": 5.05
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 534.1 MPa at (-199.47, 3.50, 11.81) mm (dist clamp 3.75 mm, contact 3.11 mm) EXCEEDS peak_in 353.7 MPa \u2014 check peak_in selector bounds"
+   ],
+   "cpress_max_cheek_p_MPa": 0.0,
+   "cpress_max_centre_MPa": 0.0,
+   "cpress_max_cheek_m_MPa": null
   }
  }
 }

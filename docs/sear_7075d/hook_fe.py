@@ -146,6 +146,13 @@ def spots(r):
            "pivot_bore": mx(rp < 2.2), "global": mx(np.ones(len(X), bool))}
     pc = math.radians(hk.get("psi_channel_deg", hk["psi_deg"])[0])
     rm = 0.5 * (hk["R_s_mm"] + hk["R_f_mm"])
+    # above the cheek-band cut (hook.json cheek_band_rule, z_B > -0.3 at the trigger's highest pose) only the centre
+    # band (3.5 of 5.25 mm per half) is there: the 2D value x 1.5 is the estimate (row "hook_above_cut_x1.5")
+    zc = hk.get("cheek_band_rule", {}).get("z_cheek_max_B", 99.0)
+    hb = mx((X[:, 1] > zc) & (rp > hk["R_s_mm"] - 0.01) & (X[:, 0] > -197.0))
+    if hb:
+        hb["vm_MPa_at_1000N"] = round(1.5 * hb["vm_MPa_at_1000N"], 2)
+    out["hook_above_cut_x1.5"] = hb
     out["channel_low_end"] = mx(np.hypot(X[:, 0] - PT[0] - rm * math.cos(pc), X[:, 1] - PT[1] - rm * math.sin(pc)) < 2.6)
     del f, X, vm
     gc.collect()
@@ -194,5 +201,27 @@ def main():
     print(json.dumps(rows, indent=1))
 
 
+def summary():
+    """Continuation 1: every v4 run (full-round channel ends) from the checkpoint -> hook_fe_c1.json, rows at 600 N
+    (x 0.907) against 460 MPa and at 408 N (x 0.677) against 369.8 MPa (25k)."""
+    ck = json.loads(CKPT.read_text())
+    out = {"_labels": __doc__.split("Labels:")[1].strip() + " Convergence: tools/fe adaptive refinement at the peak, "
+           "two densities inside each solve (h_peak 0.038 -> 0.019 mm).", "F_cases_N": F_CASES, "psi_deg": PSI,
+           "runs": {k: v for k, v in ck.items() if k.startswith("s7075d_hookfe4")}, "rows": {}}
+    for k, v in out["runs"].items():
+        for spot, d in v["spots"].items():
+            if not d or spot == "global":
+                continue
+            s1 = d["vm_MPa_at_1000N"]
+            out["rows"][f"{k}:{spot}"] = {"at": d["at"], "600N_MPa": round(s1 * 0.907, 1), "u_600": round(s1 * 0.907 / 460, 3),
+                                          "408N_MPa": round(s1 * 0.677, 1), "u_408_25k": round(s1 * 0.677 / 369.8, 3)}
+    (HERE / "hook_fe_c1.json").write_text(json.dumps(out, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
+    for k, r in out["rows"].items():
+        print(k, r)
+
+
 if __name__ == "__main__":
-    main()
+    if "summary" in sys.argv:
+        summary()
+    else:
+        main()

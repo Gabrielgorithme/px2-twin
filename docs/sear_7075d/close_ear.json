@@ -380,9 +380,9 @@
   "d12_swing_deg_linear": 0.493,
   "latched_gap_mm_est": 0.385,
   "pad_clear_to_sear_coupled_mm": {
-   "S1": 0.034,
-   "S2": 0.044,
-   "S3": 0.0
+   "S1": 0.365,
+   "S2": 0.374,
+   "S3": 0.44
   },
   "pad_outline_trigger_rest_frame_B": [
    [

@@ -215,6 +215,22 @@ def main():
            "outline_liner_B": [[round(x, 3), round(z, 3)] for x, z in O["liner"].exterior.coords],
            "area_body_mm2": round(O["body"].area, 2),
            "mass_added_g_both_halves_est": round(O["body"].area * 10.5 * 2.81e-3, 2)}
+    # continuation 1: the body mid plates (y 3.5..7.5, 11-30 trigger-zone envelope) start at z_B 0 near the hook; that
+    # envelope's section also overlaps today's trigger (141 mm2), so it cannot clear or condemn the hook. Design rule
+    # instead: the hook's cheek-band parts (lips, and the backing and belly at 3.5 < |y| <= 5.25) end at z_B <= Z_CHEEK
+    # with the trigger at its highest pose (rest -1.55 deg); above it only the centre band |y| <= 3.5 (inside the 7.0 mm
+    # gap between the mid plates) carries the channel and the backing. Reported: where the cut falls (psi), the liner
+    # length left without lips, and the centre band's share of the 2D section above the cut (3.5 of 5.25 mm per half).
+    Z_CHEEK, TH_HI = -0.3, -1.55
+    a_cut = None
+    for psi in np.arange(res["psi_channel_deg"][0], res["psi_channel_deg"][1] + 1e-6, 0.05):
+        z_hi = max(PT[1] + r * math.sin(math.radians(psi + (-TH_HI))) for r in (R_s, O["R_o"]))
+        if z_hi > Z_CHEEK:
+            a_cut = round(float(psi - 0.05), 2)
+            break
+    res["cheek_band_rule"] = {"z_cheek_max_B": Z_CHEEK, "trigger_highest_deg": TH_HI, "cheek_band_ends_at_psi_deg": a_cut,
+                              "liner_without_lips_deg": round(res["psi_channel_deg"][1] - a_cut, 2) if a_cut is not None else 0.0,
+                              "centre_band_section_share": round(3.5 / 5.25, 3)}
     (HERE / "hook.json").write_text(json.dumps(res, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
     print(json.dumps({k: v for k, v in res.items() if not k.startswith("outline")}, indent=1))
 
