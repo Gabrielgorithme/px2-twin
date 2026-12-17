@@ -31,10 +31,11 @@ from px2_twin.sims.draw_force.root import RootModel, RootOption
 
 TABLE_VERSION = "1"
 # grid: covers the p2_sized / p2_pick solves at E35-E40 with margin (one p2_sized crown + TPU solve at E37 spans
-# m -104 416 .. -9 188 N mm, v -216 .. +88 N, p 38 .. 1 590 N, both limbs)
-M_AX = np.linspace(-130000.0, 0.0, 66)
-V_AX = np.linspace(-320.0, 160.0, 25)
-P_AX = np.linspace(0.0, 2400.0, 13)
+# m -104 416 .. -9 188 N mm, v -216 .. +88 N, p 38 .. 1 590 N, both limbs). The stencil needs one grid line beyond each
+# query, so the axes run past zero (a first grid from p 0 sent every brace query, p < 200 N, to the exact solve).
+M_AX = np.linspace(-140000.0, 20000.0, 81)
+V_AX = np.linspace(-400.0, 240.0, 33)
+P_AX = np.linspace(-400.0, 2800.0, 17)
 
 
 def _key(opt: RootOption, ei: float, t: float) -> str:
