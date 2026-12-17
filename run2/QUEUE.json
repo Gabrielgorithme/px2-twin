@@ -3773,7 +3773,8 @@
    "spec": "run2/specs/CUT-READY.md",
    "acceptance": [
     "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff.",
-    "Shopping list totals reconciled to ONE grand total (coordinator 12-16: SHOPPING_LIST.md shows 'all orders 159.08 EUR' from PINS-SIMPLE, a 191.43 EUR table total, and HW-LIST4 reported 186.25 EUR): every line counted once, the CSV, xlsx and markdown agree, and lines still out of the totals are listed with why."
+    "Shopping list totals reconciled to ONE grand total (coordinator 12-16: SHOPPING_LIST.md shows 'all orders 159.08 EUR' from PINS-SIMPLE, a 191.43 EUR table total, and HW-LIST4 reported 186.25 EUR): every line counted once, the CSV, xlsx and markdown agree, and lines still out of the totals are listed with why.",
+    "Before-cutting checklist on the page, each item with its source and status (queue audit 12-17): PlateSliderV3_M's pocket floor cut with the r 0.75 corner-radius end mill (r 0.5 fails fatigue, 0.98); knob screws M6x16 in the CAD against M6x20 10.9 on the shopping list, reconciled; P29 listed as grade 8.8, not 'A2 or 8.8' (SAFE-GLUE found A2 marginal, 0.9-1.8)."
    ]
   },
   {
