@@ -31,54 +31,100 @@
  },
  "not_converged": [
   {
-   "where": "z=0 R11 hub step sharp inside corner",
+   "where": "edge 211 sharp inside edge (1/4)",
    "at_B": [
-    -63.014,
-    -74.168,
+    -64.888,
+    -69.093,
     23.4
    ],
-   "radius_mm": 1.0,
+   "radius_mm": 0.3,
    "values_MPa": [
-    325.47,
-    428.8,
-    570.49
+    271.0,
+    287.5,
+    443.9
    ],
-   "note": "sharp inside corner at the z=0 R11 hub step (no CAD fillet): grows with refinement (h 0.5 -> 0.25 -> 0.125 mm); never quoted as a stress",
+   "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa",
    "vertices": [
-    3543,
-    3544,
-    3555,
-    3556,
-    3876,
-    5318,
-    5319,
-    5384,
-    5389,
-    13028,
-    13089,
-    13090,
-    13091,
-    13092,
-    13093,
-    13094,
-    13096,
-    13097,
-    13099,
-    13199,
-    13200,
-    13219,
-    13236,
-    13237,
-    13245,
-    13246,
-    13258,
-    13259,
-    13260,
-    13261,
-    13262,
-    13263,
-    13264,
-    13265
+    3399,
+    4812,
+    12885,
+    12916
+   ]
+  },
+  {
+   "where": "edge 211 sharp inside edge (2/4)",
+   "at_B": [
+    -65.068,
+    -68.742,
+    23.4
+   ],
+   "radius_mm": 0.3,
+   "values_MPa": [
+    271.0,
+    287.5,
+    443.9
+   ],
+   "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa",
+   "vertices": [
+    3404,
+    3407,
+    3837,
+    3838,
+    3846,
+    4813,
+    12913,
+    12915
+   ]
+  },
+  {
+   "where": "edge 211 sharp inside edge (3/4)",
+   "at_B": [
+    -65.241,
+    -68.405,
+    23.4
+   ],
+   "radius_mm": 0.3,
+   "values_MPa": [
+    271.0,
+    287.5,
+    443.9
+   ],
+   "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa",
+   "vertices": [
+    3401,
+    3847,
+    3855,
+    4813,
+    12913
+   ]
+  },
+  {
+   "where": "edge 211 sharp inside edge (4/4)",
+   "at_B": [
+    -65.421,
+    -68.054,
+    23.4
+   ],
+   "radius_mm": 0.3,
+   "values_MPa": [
+    271.0,
+    287.5,
+    443.9
+   ],
+   "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa",
+   "vertices": [
+    3400,
+    3401,
+    3402,
+    3403,
+    3847,
+    3855,
+    3856,
+    3857,
+    3858,
+    4814,
+    4815,
+    12914
    ]
   }
  ],
@@ -92,51 +138,51 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 572.52,
+  "fe_vm_MPa": 559.76,
   "fe_at_B": [
-   -63.044,
-   -69.974,
-   23.323
+   -69.957,
+   -95.505,
+   23.45
   ],
-  "twin_vm_MPa": 572.52,
-  "twin_u": 1.1382,
+  "twin_vm_MPa": 573.31,
+  "twin_u": 1.1398,
   "twin_at_B": [
-   -62.788,
-   -70.21,
-   23.232
+   -69.926,
+   -95.59,
+   23.5
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 572.52,
+  "vm_MPa": 573.31,
   "at_B": [
-   -62.788,
-   -70.21,
-   23.232
+   -69.926,
+   -95.59,
+   23.5
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_dry_EA300_b_plastic)",
- "fe_case": "cam_dry_EA300_b_plastic",
- "fe_key": "582bda7d381ec243",
+ "source_study": "FE-1212 on Gabriel's edited LeftCam (12-13 17:02 = trial 13 STEP docs/fe/inputs/LeftCam_2026-12-12_trial13.step), FE-CAM's dry fire case (docs/fe/fe1212/cam_twin_fields.py, fe1212_cam13_dry_EA300_b_plastic_p0); two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)",
+ "fe_case": "fe1212_cam13_dry_EA300_b_plastic_p0",
+ "fe_key": "35d7c685ab2bace8",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.36,
+  "nearest_vertex_to_fe_peak_mm": 0.104,
   "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.1157,
-  "element_size_at_peak_mm": 0.358,
+  "peak_surface_dist_mm": 0.0,
+  "element_size_at_peak_mm": 0.6,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": 0.0,
+  "peak_value_diff_pct": 2.42,
   "peak_value_within_5pct": true,
-  "peak_projected_to_vertex": true,
-  "n_matching_points": 231,
-  "n_surface_points": 10371,
-  "max_rel_diff_pct": 0.09,
-  "p95_rel_diff_pct": 0.03,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 748,
+  "n_surface_points": 11161,
+  "max_rel_diff_pct": 0.39,
+  "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 3.075
+  "max_vertex_to_fe_mm": 0.633
  },
  "translate_B": [
   -0.004616,
@@ -150,12 +196,12 @@
    "fix": "FIX0",
    "dofs": "x (cylindrical)",
    "at_B": [
-    -65.074,
-    -85.012,
-    23.4
+    -65.09,
+    -85.015,
+    23.401
    ],
-   "radius_mm": 6.543,
-   "n_fe_nodes": 324,
+   "radius_mm": 6.532,
+   "n_fe_nodes": 300,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
     3106,
@@ -235,15 +281,61 @@
     4801,
     4803
    ]
+  },
+  {
+   "kind": "held",
+   "where": "pin FIX1",
+   "fix": "FIX1",
+   "dofs": "y (cylindrical)",
+   "at_B": [
+    -49.731,
+    -108.406,
+    23.764
+   ],
+   "radius_mm": 2.386,
+   "n_fe_nodes": 14,
+   "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
+   "vertices": [
+    3455,
+    3457,
+    3460,
+    7228,
+    7232,
+    7247,
+    8063,
+    8067,
+    8068,
+    8069,
+    8070,
+    8071,
+    8075,
+    8076,
+    8077,
+    8078,
+    8082,
+    8096,
+    8098,
+    8101,
+    8104,
+    8105,
+    8106,
+    8108,
+    8111,
+    8112,
+    8114,
+    8120,
+    8126,
+    8132
+   ]
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 572.52,
+  "vm_MPa": 573.31,
   "at_B": [
-   -62.788,
-   -70.21,
-   23.232
+   -69.926,
+   -95.59,
+   23.5
   ],
-  "n_masked_vertices": 34
+  "n_masked_vertices": 24
  }
 }

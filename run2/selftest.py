@@ -88,7 +88,8 @@ if role == "builder":
         text = "working without closing block"
     else:
         blk = {"status": step.get("status", "ready"), "summary": "x", "reason": step.get("reason"), "decision_card": step.get("card"), "ideas": [],
-               "established": step.get("established", []), "superseded": step.get("superseded", []), "next": step.get("next")}
+               "established": step.get("established", []), "superseded": step.get("superseded", []), "next": step.get("next"),
+               "picture": step.get("picture")}
         text = "done\n```run2_result\n" + json.dumps(blk) + "\n```"
 else:
     v = step.get("verdict", "PASS")
@@ -2069,6 +2070,326 @@ def T83_without_the_setting_a_test_is_killed_at_the_deadline():
     assert "extended" not in log and "hung" not in log and "cap" not in log and not recs, (log, recs)
     r2, _ = fast_unit("t83b")
     assert r2.progress_watch(dict(r2.DEFAULTS), "x", "w1") is None, "off by default"
+
+
+@test
+def T84_a_question_to_gabriel_carries_its_picture_kept_outside_the_worktree():
+    pic = lambda t: f"docs/cards/{t}_spot.png"
+    c = Ctx("t84", [task("P"), task("N"), task("M"), task("X")],
+            {"P.builder": [dict(W(pic("P")), status="needs_human", card={"plain": "p", "question": "q", "picture": pic("P")})],
+             "N.builder": [dict(W("docs/cards/spot.png"), status="not_needed", reason="done on main", picture="docs/cards/spot.png")],
+             "M.builder": [{"status": "needs_human", "card": {"question": "q", "picture_missing": "no CAD open"}}],
+             "X.builder": [dict(W("notes2.txt"), status="needs_human", card={"question": "q", "picture": "../notes.txt"})]})
+    c.run("run", "--workers", "2")
+    s = c.state()
+    assert c.st() == {"P": "needs_human", "N": "needs_human", "M": "needs_human", "X": "needs_human"}, c.st()
+    cards = os.path.join(c.root, "run2_state", "cards")
+    p, n = s["P"]["decision_card"], s["N"]["decision_card"]
+    assert p["picture"] == os.path.join(cards, "P_spot.png") and open(p["picture"]).read() == "P work\n", p
+    assert p["plain"] == "p" and "picture_missing" not in p, p
+    assert n["picture"] == os.path.join(cards, "N_spot.png") and "no longer needed" in n["question"], n   # ID prefixed
+    assert "run2.py done N" in " ".join(n["options"]) and n["recommendation"] == "done on main", n
+    assert s["M"]["decision_card"]["picture_missing"] == "no CAD open" and "picture" not in s["M"]["decision_card"]
+    assert "refused" in s["X"]["decision_card"]["picture_missing"] and "picture" not in s["X"]["decision_card"]
+    assert "P_spot.png" in c.text("NEEDS_GABRIEL.md"), c.text("NEEDS_GABRIEL.md")[:400]
+
+
+@test
+def T85_an_unaudited_task_files_no_established_facts_and_an_audited_one_still_does():
+    c = Ctx("t85", [task("U", 1), task("A", 3)], {
+        "U.builder": [dict(W("u.txt"), established=["a Tier 1 claim nobody audited"])],
+        "A.builder": [dict(W("a.txt"), established=["an audited claim, docs/a.md"])]},
+        facts_dir="docs/established")
+    c.run("run", "--workers", "2")
+    assert c.st() == {"U": "done", "A": "done"}, c.st()
+    assert "u.txt" in c.on_main() and "docs/established/U.md" not in c.on_main(), c.on_main()
+    assert "docs/established/A.md" in c.on_main(), c.on_main()
+    head = git(c.main, "show", "main:docs/established/A.md").splitlines()[0]
+    assert re.match(r"# A: established \(audit round [1-9]\d* passed, ", head), head
+
+
+def unit_repo(r2, d: str, files: dict[str, str]) -> str:
+    """A git repository at r2.MERGE_WT (under the test folder) with `files` committed on it; returns its sha."""
+    r2.MERGE_WT = os.path.join(d, "merge")
+    os.makedirs(r2.MERGE_WT, exist_ok=True)
+    if not os.path.isdir(os.path.join(r2.MERGE_WT, ".git")):
+        git(r2.MERGE_WT, "init", "-q", "-b", "main", ".")
+        git(r2.MERGE_WT, "config", "user.name", "selftest")
+        git(r2.MERGE_WT, "config", "user.email", "selftest@example.invalid")
+    for rel, text in files.items():
+        p = os.path.join(r2.MERGE_WT, *rel.split("/"))
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "w", newline="\n").write(text)
+    git(r2.MERGE_WT, "add", "-A")
+    git(r2.MERGE_WT, "commit", "-qm", "step")
+    return git(r2.MERGE_WT, "rev-parse", "HEAD")
+
+
+@test
+def T86_train_blame_needs_a_second_failure_run_alone():
+    r2, d = fast_unit("t86")
+    flag = os.path.join(d, "ran_once").replace("\\", "/")
+    # fails the first time it runs anywhere (a load-timed test), passes every time after
+    flaky = (f"import os\ndef test_timed():\n    first = not os.path.exists({flag!r})\n    open({flag!r}, 'w').write('x')\n"
+             "    assert not first, 'timed out with the PC busy'\n")
+    real = "import os\ndef test_no_bad():\n    assert not os.path.exists('bad.txt'), 'bad.txt breaks it'\n"
+    sha_a = unit_repo(r2, d, {"tests/test_flaky.py": flaky, "tests/test_real.py": real, "a.txt": "a\n"})
+    sha_b = unit_repo(r2, d, {"b.txt": "b\n"})
+    sha_bad = unit_repo(r2, d, {"bad.txt": "bad\n"})
+    s = dict(r2.DEFAULTS, python=PY, omp_threads=1, suite_shards=1, targeted_timeout_s=120)
+    import contextlib, io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        load = r2.train_culprit(s, [({"id": "A"}, sha_a), ({"id": "B"}, sha_b)], ["tests/test_flaky.py"])
+        bad = r2.train_culprit(s, [({"id": "A"}, sha_a), ({"id": "B"}, sha_b), ({"id": "BAD"}, sha_bad)],
+                               ["tests/test_real.py"])
+    assert load is None, ("A was blamed on one failing run of a load-timed test", load, out.getvalue())
+    assert "pass when run alone" in out.getvalue() and "load-sensitive" in out.getvalue(), out.getvalue()
+    recs = [json.loads(l) for l in open(os.path.join(r2.STATE, "load_sensitive.jsonl"))]
+    assert recs and recs[0]["tests"] == ["tests/test_flaky.py::test_timed"], recs
+    assert bad and bad["id"] == "BAD", ("a file red twice at BAD's step names BAD", bad, out.getvalue())
+
+
+@test
+def T87_put_off_tasks_go_first_and_docs_only_tasks_merge_alone_with_their_own_tests():
+    r2, d = fast_unit("t87")
+    assert r2.docs_only_paths(["docs/a.md", "README.md", "docs/cards/x.png", "px2_twin/notes.md"])
+    for bad in (["docs/a.md", "run2/README.md"], ["tests/notes.md"], ["docs/a.md", "a.py"], []):
+        assert not r2.docs_only_paths(bad), bad
+    T, ids = (lambda k: {"id": k}), (lambda tr: [t["id"] for t in tr])
+    w = [T("A"), T("B"), T("D"), T("C"), T("E")]
+    doc = lambda t: t["id"] == "D"
+    assert ids(r2.pick_train(w, [], 4, doc)) == ["A", "B", "C", "E"], "a docs-only task never rides with code tasks"
+    assert ids(r2.pick_train(w, ["C"], 4, doc)) == ["C", "A", "B", "E"], "a task put off goes first in the next train"
+    assert ids(r2.pick_train(w, ["E", "C"], 2, doc)) == ["E", "C"], "in the order they were put off"
+    assert ids(r2.pick_train(w, ["D"], 4, doc)) == ["D"] and ids(r2.pick_train([T("D"), T("A")], [], 4, doc)) == ["D"]
+    # end to end: README.md and a PNG under docs/ are no light_merge_paths, yet the task takes the light path alone
+    c = Ctx("t87e", [task("DOC")], {"DOC.builder": [W("README.md", "docs/cards/DOC_x.png")]})
+    slow_suite(c, 2)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"DOC": "done"}, (c.st(), out[-900:])
+    assert "light merge of DOC: docs only (2 file(s): README.md, docs/cards/DOC_x.png)" in out, out[-900:]
+    assert suite_runs(c) == 0, "the full suite ran for a docs-only task"
+
+
+@test
+def T88_a_train_that_throws_a_car_out_retests_only_its_other_cars():
+    c = Ctx("t88", [task(k, tests="") for k in ("A", "GOOD", "BAD", "LATE")], {}, task_timeout_s=900)
+    gate = os.path.join(c.root, "train_running")
+    json.dump({"A.builder": [W("a.txt")], "GOOD.builder": [dict(W("good.txt"), sleep=3)],
+               "BAD.builder": [dict(W("bad.txt"), sleep=3), {"sleep": 60}],      # bad.txt fails tests/test_full_only.py
+               "LATE.builder": [dict(W("late.txt"), until=gate)]}, open(c.plan, "w"))
+    # the suite in the merge worktree holds each merge until the next arrivals wait in merge_queue (state.json)
+    open(os.path.join(c.main, "tests", "test_slow_merge.py"), "w", newline="\n").write(
+        "import json, os, time\n"
+        "def wait_queued(root, names):\n"
+        "    end = time.time() + 300\n"
+        "    while time.time() < end:\n"
+        "        try:\n"
+        "            st = json.load(open(os.path.join(root, 'run2_state', 'state.json')))['tasks']\n"
+        "            if all(st[k]['status'] == 'merge_queue' for k in names):\n"
+        "                return\n"
+        "        except (OSError, ValueError, KeyError):\n"
+        "            pass\n"
+        "        time.sleep(0.5)\n"
+        "def test_gate():\n"
+        "    if os.path.basename(os.getcwd()) != 'merge':\n        return\n"
+        "    root = os.environ['PX2_ROOT']\n"
+        "    here = ','.join(f for f in ('good.txt', 'bad.txt', 'late.txt') if os.path.exists(f))\n"
+        "    open(os.path.join(root, 'suite_runs.txt'), 'a').write((here or 'a-only') + '\\n')\n"
+        "    if os.path.exists('good.txt') and os.path.exists('bad.txt'):\n"
+        "        open(os.path.join(root, 'train_running'), 'w').close()      # LATE arrives during this run\n"
+        "        wait_queued(root, ['LATE'])\n"
+        "    elif not here:\n"
+        "        wait_queued(root, ['GOOD', 'BAD'])       # A alone: GOOD and BAD pile up behind it\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a suite that lets LATE arrive during the GOOD+BAD train")
+    p = c.bg("run", "--workers", "4", "--skip-preflight")
+    try:
+        assert wait_for(lambda: c.st().get("LATE") == "done" and c.st().get("GOOD") == "done", 1200), c.st()
+        runs = open(os.path.join(c.root, "suite_runs.txt")).read().split()
+        assert runs[:2] == ["a-only", "good.txt,bad.txt"], runs
+        assert runs[2:] == ["good.txt", "good.txt,late.txt"], ("GOOD retested alone, LATE after it", runs)
+        assert c.state()["BAD"]["status"] in ("rework", "doing"), c.st()
+    finally:
+        c.run("stop", "--now")
+        p.wait(timeout=120)
+
+
+@test
+def T89_a_card_from_failing_tests_names_them_and_points_to_the_log():
+    c = Ctx("t89", [task("BAD", tests="")], {"BAD.builder": [W("bad.txt"), W("bad.txt", "b2.txt")]}, suite_shards=2)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=400)
+    assert c.st() == {"BAD": "needs_human"}, (c.st(), out[-900:])
+    card = c.state()["BAD"]["decision_card"]
+    assert card["failing_tests"] == ["tests/test_full_only.py::test_no_bad"], card
+    assert card["options"] == ["unblock (send back to merge)", "rework", "done as is"], card
+    assert card["cause"].startswith("AssertionError"), card
+    rec = card["recommendation"]
+    assert rec.startswith("Failing tests (1): tests/test_full_only.py::test_no_bad. Cause: AssertionError"), rec
+    assert "parallel shards" in rec and "short test summary" not in rec and "====" not in rec, ("no raw tail", rec)
+    log = open(card["log"], encoding="utf-8").read()
+    assert "short test summary" in log and "test_no_bad" in log, log[-600:]
+    # an orchestrator card that is not about tests keeps its text; a timeout says so in one line
+    r2, d = fast_unit("t89u")
+    os.environ["PX2_NO_NOTIFY"] = "1"
+    st = {"tasks": {k: dict(status="merge_queue") for k in ("G", "T")}}
+    r2.park(st, "G", "G passed its audit but its branch has no commit ahead of main", "Nothing was merged.", park_from="merge_queue")
+    assert st["tasks"]["G"]["decision_card"] == {"question": "G passed its audit but its branch has no commit ahead of main",
+                                                 "options": [], "recommendation": "Nothing was merged."}
+    r2.park(st, "T", "T: tests timed out 5 times at merge", "--- shard #1 (timeout; tests/test_x.py) ---\n..\n"
+            "[run2] timeout: suite shard 1/2 in merge hung: no CPU or output for 181 s\n"
+            "full suite in 2 parallel shards (1 BLAS thread(s) each): #1 timeout 900 s, #2 pass 30 s", park_from="merge_queue")
+    t = st["tasks"]["T"]["decision_card"]
+    assert t["cause"].startswith("timeout: suite shard 1/2 in merge hung") and t["failing_tests"] == [], t
+    assert "Run: full suite in 2 parallel shards" in t["recommendation"] and os.path.isfile(t["log"]), t
+
+
+STUB_SERVICE = r'''
+import json, os, subprocess, time
+class TwinService:
+    def warm(self, name):
+        root = os.environ["PX2_ROOT"]
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        try:
+            import psutil
+            low = psutil.Process().nice() == getattr(psutil, "BELOW_NORMAL_PRIORITY_CLASS", 10)
+        except Exception:
+            low = None
+        rec = {"sha": sha, "cwd": os.path.basename(os.getcwd()), "cache": os.environ["PX2_TWIN_CACHE_DIR"], "low": low,
+               "t0": time.time()}
+        if not os.path.exists(os.path.join(root, "first_prewarm")):
+            open(os.path.join(root, "first_prewarm"), "w").close()
+            end = time.time() + 300     # the first pre-warm lasts until B has merged: no merge may wait for it
+            while time.time() < end:
+                try:
+                    if json.load(open(os.path.join(root, "run2_state", "state.json")))["tasks"]["B"]["status"] == "done":
+                        break
+                except (OSError, ValueError, KeyError):
+                    pass
+                time.sleep(0.5)
+        rec["t1"] = time.time()
+        open(os.path.join(os.environ["PX2_TWIN_CACHE_DIR"], name + "_" + sha[:8] + ".json"), "w").write("{}")
+        open(os.path.join(root, "prewarm_runs.jsonl"), "a").write(json.dumps(rec) + "\n")
+'''
+
+
+@test
+def T90_after_a_merge_main_is_pre_warmed_in_the_background_one_at_a_time():
+    c = Ctx("t90", [task("A", tests=""), task("B", tests="", deps=("A",))], {"A.builder": [W("a.txt")], "B.builder": [W("b.txt")]},
+            suite_persist_builds=True, suite_fresh_builds=True, suite_prewarm_builds=["b1"], suite_shards=1)
+    os.makedirs(os.path.join(c.main, "px2_twin", "twin"))
+    for rel, text in (("px2_twin/__init__.py", ""), ("px2_twin/twin/__init__.py", ""), ("px2_twin/twin/service.py", STUB_SERVICE)):
+        open(os.path.join(c.main, *rel.split("/")), "w", newline="\n").write(text)
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a stand-in TwinService")
+    runs_f = os.path.join(c.root, "prewarm_runs.jsonl")
+    nruns = lambda: len(open(runs_f).read().split("\n")) - 1 if os.path.exists(runs_f) else 0
+    p = c.bg("run", "--workers", "1", "--skip-preflight", "--stay")
+    try:
+        assert wait_for(lambda: nruns() >= 2, 900), (c.st(), nruns())
+        time.sleep(3)
+        recs = [json.loads(l) for l in open(runs_f) if l.strip()]
+        merges = git(c.main, "log", "--merges", "--format=%H", "main").split()    # newest first: B, A
+        assert len(recs) == 2 and [r["sha"] for r in recs] == merges[::-1], (recs, merges)
+        assert recs[0]["t1"] - recs[0]["t0"] < 250, "B's merge waited for the pre-warm of A's main"
+        assert recs[1]["t0"] >= recs[0]["t1"], "two pre-warms at once"
+        bdir = os.path.join(c.root, "run2_state", "twin_build_cache")
+        assert all(r["cwd"] == "prewarm" and os.path.normcase(r["cache"]) == os.path.normcase(bdir) for r in recs), recs
+        assert os.name != "nt" or all(r["low"] is True for r in recs), ("not at BELOW_NORMAL priority", recs)
+        assert {f"b1_{m[:8]}.json" for m in merges} <= set(os.listdir(bdir)), os.listdir(bdir)
+    finally:
+        c.run("stop")
+        p.wait(timeout=300)
+
+
+@test
+def T91_cad_lock_files_skip_archive_folders():
+    r2, d = fast_unit("t91")
+    cad = os.path.join(d, "cad")
+    for rel in ("Assemblies/~$A.SLDASM", "_archive/old/~$B.SLDPRT", "_Archive_2026-12/~$C.SLDPRT", "Parts/x_archive/~$D.SLDPRT",
+                "Parts/_archive/~$E.SLDPRT", "Parts/plain.SLDPRT"):
+        os.makedirs(os.path.dirname(os.path.join(cad, *rel.split("/"))), exist_ok=True)
+        open(os.path.join(cad, *rel.split("/")), "w").close()
+    locks = sorted(os.path.relpath(x, cad).replace("\\", "/") for x in r2.cad_lock_files(cad))
+    assert locks == ["Assemblies/~$A.SLDASM", "Parts/x_archive/~$D.SLDPRT"], locks
+
+
+@test
+def T92_a_process_left_behind_by_a_clean_exit_is_killed_only_in_its_own_tree():
+    outsider = subprocess.Popen([PY, "-c", "import time; time.sleep(600)"])      # not in any tree of the run
+    try:
+        c = Ctx("t92", [task("A", tests="")], {"A.builder": [dict(W("a.txt"), spawn_child=600, sleep=4)]})
+        rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+        assert c.st() == {"A": "done"}, (c.st(), out[-900:])
+        left = [int(x) for x in open(c.pids).read().split()]
+        assert left and not any(alive(x) for x in left), ("the builder's child outlived its clean exit", left)
+        assert "killed what was left of its tree: python" in out.lower(), out[-1500:]
+        # a grandchild whose parent died before the root exited is found through the parent seen while it ran
+        r2, d = fast_unit("t92u")
+        pidf = os.path.join(d, "grandchild.pid")
+        child = ("import os, subprocess, sys, time\np = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(300)'])\n"
+                 "open(sys.argv[1] + '.tmp', 'w').write(str(p.pid))\nos.replace(sys.argv[1] + '.tmp', sys.argv[1])\ntime.sleep(3)\n")
+        root = (f"import os, subprocess, sys, time\nsubprocess.Popen([sys.executable, '-c', {child!r}, sys.argv[1]])\n"
+                "end = time.time() + 120\nwhile not os.path.exists(sys.argv[1]) and time.time() < end:\n    time.sleep(0.2)\n"
+                "time.sleep(6)\n")
+        import contextlib, io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc2, _, _, flag = r2.run_proc([PY, "-c", root, pidf], d, 200)
+        g = int(open(pidf).read())
+        assert flag == "ok" and rc2 == 0 and not alive(g), (flag, rc2, alive(g), buf.getvalue())
+        assert alive(outsider.pid), "a process outside the trees was killed"
+    finally:
+        outsider.kill()
+
+
+@test
+def T93_a_card_reaches_gabriel_only_once_the_coordinator_escalates_it():
+    card = {"question": "which bore?", "options": ["a", "b"], "for": "gabriel", "gabriel_question": "self-escalated"}
+    # no merge in this test (a loaded PC takes minutes per merge): A is Gabriel's manual task, never dispatched
+    c = Ctx("t93", [task("A", mode="manual"), task("B")], {"B.builder": [
+        {"status": "needs_human", "card": card}, {"status": "needs_human", "card": {"question": "again?"}}]})
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "todo", "B": "needs_human"}, c.st()
+    dc = c.state()["B"]["decision_card"]
+    assert dc.get("for") is None and "gabriel_question" not in dc, ("a builder escalated its own card", dc)
+    needs = c.text("NEEDS_GABRIEL.md")
+    assert "## B — with the coordinator" in needs and "needs you" not in needs, needs[:400]
+    rc, out = c.run("escalate", "B")
+    assert rc == 2 and c.state()["B"]["decision_card"].get("for") is None, ("escalate without a question", rc, out)
+    rc, out = c.run("escalate", "A", "--note", "not parked")
+    assert rc == 0 and "dropped" in out and "for" not in str(c.state()["A"].get("decision_card") or {}), out
+    rc, out = c.run("escalate", "B", "--note", "Bore 6 or 8 mm for the pin?")
+    dc = c.state()["B"]["decision_card"]
+    assert rc == 0 and dc.get("for") == "gabriel" and dc.get("gabriel_question") == "Bore 6 or 8 mm for the pin?", (out, dc)
+    assert dc.get("question") == "which bore?" and dc.get("escalated_at"), dc
+    needs = c.text("NEEDS_GABRIEL.md")
+    assert "## B — needs you (escalated by the coordinator)" in needs and "with the coordinator (not" not in needs, needs[:400]
+    c.run("unblock", "B", "--note", "6 mm")                 # the answer clears the card; a new park is not escalated
+    c.run("run", "--workers", "1")
+    dc = c.state()["B"]["decision_card"]
+    assert c.st()["B"] == "needs_human" and dc.get("question") == "again?" and dc.get("for") is None, c.state()["B"]
+    assert len(c.calls("B", "builder")) == 2 and not c.calls("A"), c.calls()
+
+
+@test
+def T94_targeted_runs_share_the_prewarmed_build_cache_when_asked():
+    r2, d = fast_unit("t94")
+    wt = os.path.join(d, "w1")
+    os.makedirs(os.path.join(wt, "tests"))
+    seen = os.path.join(d, "seen.txt")
+    open(os.path.join(wt, "tests", "test_env.py"), "w", newline="\n").write(
+        "import os\ndef test_env():\n    open(%r, 'a').write(os.environ.get('PX2_TWIN_CACHE_DIR', '-') + '\\n')\n" % seen)
+    s = dict(r2.DEFAULTS, python=PY, omp_threads=1, suite_shards=1, suite_persist_builds=True, suite_fresh_builds=True,
+             suite_prewarm_builds=["b1"])
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        res = [r2.run_targeted(x, wt, "tests/test_env.py", 120)[0] for x in (
+            dict(s, targeted_shared_builds=True), s, dict(s, targeted_shared_builds=True, merge_prewarm=False))]
+    bdir = os.path.join(r2.STATE, "twin_build_cache")
+    got = open(seen).read().split()
+    assert res == ["pass"] * 3 and len(got) == 3, (res, got)
+    assert os.path.normcase(got[0]) == os.path.normcase(bdir) and os.path.isdir(bdir), (got, bdir)
+    assert got[1:] == ["-", "-"], ("shared without the setting, or without the pre-warm", got)
 
 
 def main() -> int:

@@ -8,6 +8,7 @@ One process, N builder worktrees plus one merge worktree, state outside git.
                    briefed); the task shows as `hand` and is never dispatched while it is built there
     submit <ID>    the work on that branch is finished: audit it and merge it like any other task
     hold <ID> [--note WHY] | release <ID>   keep a task from being dispatched, without stopping the run
+    escalate <ID> --note QUESTION   hand a parked task's card to Gabriel (until then a card is the coordinator's)
 
 The live run re-reads QUEUE.json when it changes (new tasks, edited tasks that are not running); an invalid file is
 logged and ignored. Commands for a task the run does not know yet, or for a running task, wait in the inbox.
@@ -51,6 +52,7 @@ STATE = os.path.join(ROOT, "run2_state")
 WT_DIR = os.path.join(ROOT, "wt2")
 MERGE_WT = os.path.join(WT_DIR, "merge")
 FULL_WT = os.path.join(WT_DIR, "full")      # the background full suite's worktree, detached at main
+PREWARM_WT = os.path.join(WT_DIR, "prewarm")    # the post-merge twin pre-warm's worktree, detached at main's new tip
 STOP, STOP_NOW = os.path.join(STATE, "STOP"), os.path.join(STATE, "STOP_NOW")
 INBOX = os.path.join(STATE, "inbox")
 QUEUE_PATH = os.path.join(HERE, "QUEUE.json")
@@ -59,13 +61,20 @@ HAND = "hand"           # status of a task built outside the run, in wt2\hand_<I
 RUNNING = ("doing", "auditing")
 SW_PHASES = ("todo", "rework", "doing", "needs_audit", "auditing")    # a needs_sw task uses SolidWorks only to build and audit
 IMMEDIATE = ("hold", "release")     # inbox commands that never touch a session, so they apply to a running task too
-TASK_CMDS = ("done", "unblock", "hand", "submit", "reopen", "hold", "release")
+TASK_CMDS = ("done", "unblock", "hand", "submit", "reopen", "hold", "release", "escalate")
+# A needs_human card is the coordinator's until `escalate` marks it for Gabriel (12-17: "If it's not relevant I
+# shouldn't see it"). Only the coordinator sets these keys: a card a builder or a test failure writes has them removed.
+ESCALATION_KEYS = ("for", "gabriel_question", "escalated_at")
 
 STATE_LOCK = threading.Lock()
 MERGE_LOCK = threading.Lock()
 MERGE_WAIT: dict[str, dict] = {}    # audited tasks whose thread waits for the merge worktree, oldest first (merge train)
 MERGE_WAIT_LOCK = threading.Lock()
 MERGE_NOW: dict = {}                # the train in the merge worktree right now, for live.json
+MERGE_FRONT: list[str] = []         # tasks put off by a train ("waits for the next train"): first in the next one
+PREWARM: dict = {}                  # post-merge twin pre-warm: {"running": sha, "next": main's newest sha after it}
+PREWARM_LOCK = threading.Lock()
+PREWARM_STOP = threading.Event()    # set at the end of the run: a pre-warm under way is stopped
 TEST_LOCK = threading.Lock()
 TEST_WANT = [0]                     # test runs waiting for TEST_LOCK or TARGETED_LOCK: the background full suite yields to them
 TEST_WANT_LOCK = threading.Lock()
@@ -82,7 +91,7 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "targeted_timeout_s": 900, "suite_timeout_s": 2400, "suite_shards": 4, "suite_shard_threads": 0,
             "suite_shards_max": 0, "suite_shard_commit_gb": 2.0, "suite_commit_reserve_gb": 6.0,
             "suite_shard_ram_gb": 1.0, "suite_ram_reserve_gb": 1.0, "merge_train_max": 4,
-            "suite_twin_cache": True, "suite_fresh_builds": True,
+            "suite_twin_cache": True, "suite_fresh_builds": True, "targeted_shared_builds": False,
             "full_suite_every": 1, "max_pre_audit_fails": 3,
             "max_audit_rounds": 2, "infra_retries": 6, "infra_retry_wait_s": 120, "rate_limit_max_wait_s": 18000,
             "merge_retries": 4, "merge_retry_wait_s": 600, "max_cost_usd": 0.0, "max_denials_abort": 3,
@@ -312,6 +321,94 @@ def kill_tree(p: subprocess.Popen) -> None:
         pass
 
 
+SWEEP_SPARE = ("sldworks.exe", "sldworks_fs.exe", "swshellfilelauncher.exe")   # SolidWorks outlives any session
+
+
+def tree_seen(pid: int, seen: dict[int, float]) -> None:
+    """Add the live descendants of `pid` to `seen` ({pid: creation time}), found by parent links like
+    `taskkill /T` (psutil; nothing when it is missing). run_proc calls it while the tree runs (0.5 s and 3 s after
+    the start, then every 15 s: one snapshot costs up to 2 s of CPU on a busy PC), so what is left once the root has
+    exited can still be found through a parent that has exited (README gap 2, 12-17). The venv's python.exe is a
+    launcher whose child, the real interpreter, lives as long as it: any snapshot sees that child."""
+    try:
+        import psutil
+        kids = psutil.Process(pid).children(recursive=True)
+    except Exception:
+        return
+    for ch in kids:
+        try:
+            seen.setdefault(ch.pid, ch.create_time())
+        except Exception:
+            pass
+
+
+def sweep_leftovers(root: int, root_t: float, seen: dict[int, float]) -> list[str]:
+    """After the root of a tree has exited: kill what is left of its tree, as `taskkill /PID <x> /T /F` would have
+    found it with the root alive. A leftover is a live process seen in the tree while it ran (same pid and creation
+    time), or a live process whose parent is the root or one of them (dead or alive, never a reused pid: a child is
+    never older than its parent). SolidWorks (SWEEP_SPARE) is
+    never killed, nor anything below it. Returns "name pid" of each process killed."""
+    try:
+        import psutil
+        # one snapshot of parent links (what children() uses); per-process calls only for this tree's candidates:
+        # process_iter with create_time and name took 45 s to minutes on this PC (12-17)
+        pmap = psutil._ppid_map() if hasattr(psutil, "_ppid_map") else {q.pid: q.ppid() for q in psutil.process_iter()}
+    except Exception:
+        return []
+    cts: dict[int, float] = {}
+
+    def ct(pid: int) -> float:
+        if pid not in cts:
+            try:
+                cts[pid] = psutil.Process(pid).create_time()
+            except Exception:
+                cts[pid] = 0.0
+        return cts[pid]
+
+    def name(pid: int) -> str:
+        try:
+            return psutil.Process(pid).name().lower()
+        except Exception:
+            return ""
+    known = {**seen, root: root_t} if root_t else dict(seen)
+    same = lambda pid: pid in pmap and abs(ct(pid) - known[pid]) < 0.5
+    tree = {k for k in known if k != root and same(k)}       # still running, and the very process seen
+    born = {**known}
+    grew = True
+    while grew:
+        grew = False
+        for pid, ppid in pmap.items():
+            if pid in tree or pid == root or ppid not in born:
+                continue
+            if ppid in pmap and ppid not in tree and not same(ppid):
+                continue        # the parent's pid is now another process: not ours
+            if ct(pid) and ct(pid) + 0.5 >= born[ppid]:
+                tree.add(pid)
+                born[pid] = ct(pid)
+                grew = True
+    names = {pid: name(pid) for pid in tree}
+    below = {pid for pid in tree if names[pid] in SWEEP_SPARE}
+    grew = True
+    while grew:
+        grew = False
+        for pid in tree - below:
+            if pmap.get(pid) in below:
+                below.add(pid)
+                grew = True
+    killed = []
+    # each process alone, by pid and start time (psutil: TerminateProcess / SIGKILL): `taskkill /T` took 37 s a call
+    # on the busy PC (12-17), and SolidWorks below a leftover must not be reached
+    for pid in sorted(tree - below, key=lambda k: born.get(k, 0.0)):
+        try:
+            pr = psutil.Process(pid)
+            if abs(pr.create_time() - ct(pid)) < 0.5:
+                pr.kill()
+                killed.append(f"{names[pid] or '?'} {pid}")
+        except Exception:       # gone already
+            pass
+    return killed
+
+
 def tree_cpu(pid: int) -> dict[int, float] | None:
     """CPU seconds (user + system) of process `pid` and of each of its descendants, by pid (a venv python.exe and
     headless browsers are children of the test process). psutil when the run's Python has it (the px2-twin venv
@@ -371,18 +468,32 @@ def progress_watch(settings: dict, what: str, cwd: str, tests: list[str] | None 
 
 
 def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None,
-             progress=None, stall_s: float = 0, extend: dict | None = None) -> tuple[int, str, str, str]:
+             progress=None, stall_s: float = 0, extend: dict | None = None, low_priority: bool = False,
+             abort: threading.Event | None = None) -> tuple[int, str, str, str]:
     """Run to the end, to the time limit, to a stall or to STOP_NOW. Output goes to files, never to pipes, and the
     whole process tree is killed on the way out, so a grandchild can neither block us nor outlive the session.
     `progress()` returns the time of the last sign of life; with `stall_s`, a process silent that long is killed.
     `extend` (progress_watch): at the time limit the tree is watched instead of killed; CPU time up by extend["cpu"]
     s or more output moves the limit by extend["slice"] s (at most extend["factor"] x timeout_s in all); nothing
     for extend["idle"] s is a real timeout (hung). Returns (rc, stdout, stderr, flag) with flag in ok / timeout /
-    stalled / stopped."""
+    stalled / stopped. `low_priority`: the tree runs at BELOW_NORMAL priority (nice 10 elsewhere). `abort`: an
+    event that stops it like STOP_NOW."""
     kw = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+    if low_priority:
+        if os.name == "nt":
+            kw["creationflags"] |= subprocess.BELOW_NORMAL_PRIORITY_CLASS
+        else:
+            kw["preexec_fn"] = lambda: os.nice(10)
     with tempfile.TemporaryFile() as fo, tempfile.TemporaryFile() as fe:
         p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=fo, stderr=fe, env=env, **kw)
         t0, flag, last, checked = time.time(), "ok", time.time(), 0.0
+        seen: dict[int, float] = {}     # the tree's processes while it runs: what is left at the end is killed
+        snap_at = t0 + 0.5
+        try:
+            import psutil
+            root_t = psutil.Process(p.pid).create_time()
+        except Exception:
+            root_t = 0.0
         check_every = min(60.0, max(stall_s / 4, 1.0)) if stall_s else 0.0
         limit, cap, watch, note = timeout_s, timeout_s * (extend["factor"] if extend else 1.0), None, ""
         spared = False      # the tree outlived its limit because it was watched or extended
@@ -425,9 +536,12 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
 
         while True:
             try:
-                p.wait(timeout=2)
+                p.wait(timeout=max(min(2.0, snap_at - time.time()), 0.05))
                 break
             except subprocess.TimeoutExpired:
+                if time.time() >= snap_at:
+                    tree_seen(p.pid, seen)
+                    snap_at = time.time() + (2.5 if time.time() - t0 < 3 else 15.0)
                 now = time.time()
                 if stall_s and progress and now - checked >= check_every:
                     checked = now
@@ -439,12 +553,19 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
                     flag = "timeout"
                 elif stall_s and progress and now - last > stall_s:
                     flag = "stalled"
-                elif os.path.exists(STOP_NOW):
+                elif os.path.exists(STOP_NOW) or (abort is not None and abort.is_set()):
                     flag = "stopped"
                 else:
                     continue
                 kill_tree(p)
                 break
+        try:
+            left = sweep_leftovers(p.pid, root_t, seen)
+        except Exception:      # best effort: never fails a run
+            left = []
+        if left:
+            say(f"{os.path.basename(str(cmd[0]))} in {os.path.basename(os.path.normpath(cwd))} ended ({flag}); "
+                f"killed what was left of its tree: {', '.join(left[:8])}{' ...' if len(left) > 8 else ''}")
         fo.seek(0)
         fe.seek(0)
         out, err = fo.read().decode("utf-8", "replace"), fe.read().decode("utf-8", "replace")
@@ -569,6 +690,22 @@ def compute_env(settings: dict) -> dict:
     return env
 
 
+def shared_build_cache(settings: dict, env: dict) -> dict:
+    """With `targeted_shared_builds` and the post-merge pre-warm on (merge_prewarm_on), an unsharded pytest run
+    (a task's targeted tests, their retry alone, an unsharded merge suite) reads and fills run2_state/twin_build_cache,
+    the folder the pre-warm fills and the sharded merge suite already reads, instead of its worktree's own
+    scratch/twin_cache (often cold in wt2/merge). A branch that leaves build.py's key unchanged then finds main's
+    builds warm. Safe with readers at once: the key hashes the twin's code and inputs; build.py writes through a
+    per-process temp file and os.replace, and a claim file makes one process compute a key while the others wait.
+    Off by default: with PX2_TWIN_CACHE_DIR set, two timing asserts (tests/test_golden.py, tests/test_twin_api.py)
+    are skipped, as they already are in the merge suite."""
+    if settings.get("targeted_shared_builds") and merge_prewarm_on(settings):
+        bdir = os.path.join(STATE, "twin_build_cache")
+        os.makedirs(bdir, exist_ok=True)
+        env["PX2_TWIN_CACHE_DIR"] = bdir
+    return env
+
+
 def nap(seconds: float) -> bool:
     """Sleep in 1 s slices. False as soon as a stop is asked."""
     end = time.time() + seconds
@@ -631,12 +768,91 @@ def update_task(st: dict, tid: str, **fields) -> None:
         save_state_unlocked(st)
 
 
+TEST_OUTPUT_RX = re.compile(r"^(?:FAILED|ERROR) \S|^Full output: |^E  +\S|\b\d+ (?:passed|failed|errors?)\b|"
+                            r"parallel shards|^\[run2\] timeout|^(?:light|affected) merge of ", re.M)
+TEST_SUMMARY_RX = re.compile(r"^((?:full suite|affected suite|light merge of|affected merge of)\b.*)$", re.M)
+
+
+def test_card(tid: str, question: str, detail: str, options: list[str] | None, park_from: str) -> dict:
+    """A card for a park caused by tests (12-17: the raw 900-character tail was unreadable): the failing test ids
+    (pytest's FAILED / ERROR lines), a one-line cause when one is known, the run's summary line, and the path of the
+    whole output in "log". The raw output stays out of the recommendation."""
+    m = re.search(r"^Full output: (.+)$", detail, re.M)
+    log, full = (m.group(1).strip() if m else ""), detail
+    if log and os.path.isfile(log):
+        try:
+            with open(log, encoding="utf-8", errors="replace") as f:
+                full = f.read() + "\n" + detail
+        except OSError:
+            pass
+    else:
+        try:
+            log = os.path.join(STATE, "logs", f"card_{tid}_{time.strftime('%Y%m%d_%H%M%S')}.txt")
+            with open(log, "w", encoding="utf-8", newline="\n") as f:
+                f.write(detail)
+        except OSError:
+            log = "(could not be written)"
+    ids: list[str] = []
+    for nid in re.findall(r"^(?:FAILED|ERROR) (\S+)", full, re.M):
+        if nid not in ids:
+            ids.append(nid)
+    note = re.search(r"^\[run2\] (.+)$", full, re.M)
+    err = re.search(r"^E +(\S.*)$", full, re.M)
+    why = re.search(r"^(?:FAILED|ERROR) \S+ - (.+)$", full, re.M)
+    cause = (note.group(1) if note else err.group(1) if err else why.group(1) if why else
+             "timed out" if re.search(r"\btime(?:d)? ?out\b", detail) else "")
+    if detail.startswith("(Failed twice"):
+        cause = "failed twice, the second time run alone" + (f": {cause}" if cause else "")
+    runs = [x[:300] for x in TEST_SUMMARY_RX.findall(detail)][-2:]
+    rec = (f"Failing tests ({len(ids)}): {', '.join(ids[:8])}{' ...' if len(ids) > 8 else ''}." if ids
+           else "No failing test named in the output.")
+    rec += (f" Cause: {cause[:240]}." if cause else "") + (f" Run: {' | '.join(runs)}" if runs else "")
+    unblock = "unblock (send back to merge)" if park_from == "merge_queue" else "unblock (another builder attempt)"
+    return {"question": question, "options": options or [unblock, "rework", "done as is"],
+            "recommendation": rec[:900], "failing_tests": ids[:40], "cause": cause[:300], "log": log}
+
+
 def park(st: dict, tid: str, question: str, detail: str = "", options: list[str] | None = None,
          card: dict | None = None, park_from: str = "") -> None:
+    if card is None and TEST_OUTPUT_RX.search(detail or ""):
+        card = test_card(tid, question, detail, options, park_from or st["tasks"][tid]["status"])
     card = card or {"question": question, "options": options or [], "recommendation": detail[-900:]}
+    card = {k: v for k, v in card.items() if k not in ESCALATION_KEYS}     # the coordinator's until it escalates it
     cur_status = st["tasks"][tid]["status"]
     update_task(st, tid, status="needs_human", decision_card=card, park_from=park_from or cur_status)
-    notify_user(f"PX2 Run2: {tid} needs you", str(card.get("question", tid)))
+    # no notification here: Gabriel is told when the coordinator escalates the card (`escalate`)
+
+
+def for_gabriel(ts: dict) -> bool:
+    """A parked task whose card the coordinator has escalated to Gabriel."""
+    return ts.get("status") == "needs_human" and (ts.get("decision_card") or {}).get("for") == "gabriel"
+
+
+def card_picture(card: dict, wt: str, tid: str, src: dict | None = None) -> dict:
+    """A builder's question to Gabriel comes with one picture (Gabriel 12-17), `docs/cards/<ID>_<short>.png` committed on
+    its branch, or says why not in "picture_missing". The PNG is copied to run2_state/cards/ and "picture" becomes that
+    copy's path, so it can still be opened after the worktree moves on to another task. `src` holds the builder's
+    fields when they are not in the card (`not_needed`). Cards made by the orchestrator itself never come here."""
+    card, src = dict(card), src if src is not None else card
+    pic = str(src.get("picture") or "").strip().replace("\\", "/")
+    why = str(src.get("picture_missing") or "").strip()
+    card.pop("picture", None)
+    card.pop("picture_missing", None)
+    path = os.path.join(wt, *pic.split("/")) if pic else ""
+    if not pic:
+        card["picture_missing"] = why or "the builder gave no picture and no reason"
+    elif not re.fullmatch(r"docs/cards/[A-Za-z0-9][A-Za-z0-9_.-]*\.png", pic, re.I):
+        card["picture_missing"] = f"picture refused: {pic[:200]} is not docs/cards/<ID>_<short>.png"
+    elif not os.path.isfile(path) or os.path.getsize(path) > 8 << 20:
+        card["picture_missing"] = f"picture {pic} not found in the worktree (or over 8 MB)"
+    else:
+        name = os.path.basename(pic)
+        name = name if name.upper().startswith(tid.upper() + "_") else f"{tid}_{name}"
+        os.makedirs(os.path.join(STATE, "cards"), exist_ok=True)
+        dest = os.path.join(STATE, "cards", name)
+        shutil.copyfile(path, dest)
+        card["picture"] = dest
+    return card
 
 
 def try_lock():
@@ -739,6 +955,14 @@ def apply_inbox(st: dict, known: set | None = None, loaded_ts: float = 0.0) -> l
             update_task(st, tid, held=True, hold_note=note or "held", held_at=now_iso())
         elif cmd == "release":
             update_task(st, tid, held=False, hold_note="")
+        elif cmd == "escalate":
+            if cur["status"] != "needs_human":
+                seen.append(drop_order(path, name, f"{tid} is {cur['status']}, not parked: nothing to escalate"))
+                continue
+            card = dict(cur.get("decision_card") or {}, **{"for": "gabriel", "escalated_at": now_iso()})
+            card["gabriel_question"] = note or str(card.get("question") or tid)
+            update_task(st, tid, decision_card=card)
+            notify_user(f"PX2: {tid} needs you", card["gabriel_question"])
         elif cmd == "hand" and cur["status"] != "done":
             update_task(st, tid, status=HAND, hand_note=note or "by hand", decision_card=None, park_from="",
                         hand_wt=str(c.get("wt") or os.path.join(WT_DIR, f"hand_{tid}")), hand_since=now_iso())
@@ -1463,7 +1687,7 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
         what = (f"targeted tests in {os.path.basename(os.path.normpath(cwd))}" if only_files is None and tests
                 else f"test run in {os.path.basename(os.path.normpath(cwd))}")
         rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *mk, *cmd_files], cwd,
-                                      max(t1 + timeout_s - time.time(), 1), compute_env(settings),
+                                      max(t1 + timeout_s - time.time(), 1), shared_build_cache(settings, compute_env(settings)),
                                       extend=progress_watch(settings, what, cwd, cmd_files))
     res = flag if flag != "ok" else ("pass" if rc == 0 or (marker and rc == 5) else "fail")
     return res, round(time.time() - t0, 1), (out + err)[-1500:] if res == "pass" else _failed_tests_tail(out + err)
@@ -1494,7 +1718,7 @@ def run_targeted(settings: dict, cwd: str, tests: str, timeout_s: int) -> tuple[
     with _Wanted(TEST_LOCK):
         with TARGETED_LOCK:
             rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", "-p", "no:cacheprovider", *again],
-                                          cwd, timeout_s, compute_env(settings), extend=progress_watch(
+                                          cwd, timeout_s, shared_build_cache(settings, compute_env(settings)), extend=progress_watch(
                                               settings, f"targeted retry alone in {os.path.basename(os.path.normpath(cwd))}",
                                               cwd, again))
     res2 = flag if flag != "ok" else ("pass" if rc == 0 else "fail")
@@ -1769,7 +1993,8 @@ PREWARM_SCRIPT = ("import sys, time\n"
                   "    print(f'PREWARM {name} {time.time() - t:.1f}', flush=True)\n")
 
 
-def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float) -> tuple[str, float, str]:
+def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float, low_priority: bool = False,
+                   abort: threading.Event | None = None) -> tuple[str, float, str]:
     """Warm `suite_prewarm_builds` once, in order, into env's PX2_TWIN_CACHE_DIR (TwinService().warm in a subprocess
     in `cwd` with the shards' env), so the browser tests' app server finds them on disk instead of building them
     under its 600 s warm-up limit. At most `suite_prewarm_timeout_s` and never past `deadline` (the caller gives it
@@ -1782,7 +2007,8 @@ def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float) -> tupl
         return "skipped", 0.0, ""
     t0 = time.time()
     rc, out, err, flag = run_proc([settings["python"], "-c", PREWARM_SCRIPT, *builds], cwd, limit, env,
-                                  extend=progress_watch(settings, f"twin pre-warm ({', '.join(builds)})", cwd, record=False))
+                                  extend=progress_watch(settings, f"twin pre-warm ({', '.join(builds)})", cwd, record=False),
+                                  low_priority=low_priority, abort=abort)
     done = re.findall(r"^PREWARM (\S+) ([\d.]+)\r?$", out, re.M)
     warmed = ", ".join(f"{b} {s} s" for b, s in done) or "none"
     res = flag if flag != "ok" else ("ok" if rc == 0 and len(done) == len(builds) else "failed")
@@ -1799,6 +2025,70 @@ def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float) -> tupl
                 except OSError:
                     pass
     return res, round(time.time() - t0, 1), warmed
+
+
+def merge_prewarm_on(settings: dict) -> bool:
+    """The post-merge pre-warm runs when the suites read a persistent build cache (suite_persist_builds with
+    suite_fresh_builds: run2_state/twin_build_cache) and there are builds to warm. `merge_prewarm` false turns it off."""
+    return (bool(settings.get("merge_prewarm", True)) and bool(settings.get("suite_persist_builds"))
+            and bool(settings.get("suite_fresh_builds")) and bool(settings.get("suite_prewarm_builds")))
+
+
+def start_merge_prewarm(settings: dict, sha: str) -> None:
+    """After a merge to main: warm `suite_prewarm_builds` for main's new tip into run2_state/twin_build_cache, in the
+    background, at BELOW_NORMAL priority, so the next merges and the browser tests find main's builds on disk.
+    Returns at once (never holds the merge pool); at most one pre-warm at a time: a merge during one leaves only
+    main's newest tip to warm after it. Advisory only: the result is logged, nothing waits for it. build.py's key
+    (hash of the code and the build) decides what is reused; this only computes it ahead of time."""
+    if not merge_prewarm_on(settings) or PREWARM_STOP.is_set():
+        return
+    with PREWARM_LOCK:
+        if PREWARM.get("running"):
+            PREWARM["next"] = sha
+            return
+        PREWARM["running"] = sha
+    threading.Thread(target=merge_prewarm_loop, args=(settings, sha), daemon=True, name="merge-prewarm").start()
+
+
+def merge_prewarm_loop(settings: dict, sha: str) -> None:
+    while True:
+        try:
+            merge_prewarm_one(settings, sha)
+        except Exception as exc:        # advisory: never takes the run down
+            say(f"twin pre-warm of main {sha[:10]}: error {exc!r}")
+        with PREWARM_LOCK:
+            nxt = PREWARM.pop("next", "")
+            if not nxt or PREWARM_STOP.is_set():
+                PREWARM.pop("running", None)
+                return
+            PREWARM["running"] = sha = nxt
+
+
+def merge_prewarm_one(settings: dict, sha: str) -> None:
+    if not os.path.isdir(PREWARM_WT):
+        rc, out = git_out(MAIN, "worktree", "add", "--detach", PREWARM_WT, sha)
+        if rc != 0:
+            say(f"twin pre-warm: cannot make {PREWARM_WT}: {out[-300:]}")
+            return
+    rc, out = git_out(PREWARM_WT, "checkout", "-f", "--detach", sha)
+    if rc != 0:
+        say(f"twin pre-warm: cannot check out {sha[:10]}: {out[-300:]}")
+        return
+    env = compute_env(settings)
+    bdir = os.path.join(STATE, "twin_build_cache")
+    os.makedirs(bdir, exist_ok=True)
+    env["PX2_TWIN_CACHE_DIR"] = bdir
+    ndir = tempfile.mkdtemp(prefix="run2_prewarm_")     # engine nodes: its own, thrown away, like a suite's
+    env["PX2_TWIN_NODE_CACHE"] = ndir
+    say(f"twin pre-warm of main {sha[:10]} started (background, below normal priority)")
+    try:
+        res, secs, what = prewarm_builds(settings, PREWARM_WT, env,
+                                         time.time() + float(settings.get("suite_prewarm_timeout_s") or 2400),
+                                         low_priority=True, abort=PREWARM_STOP)
+    finally:
+        shutil.rmtree(ndir, ignore_errors=True)     # a temp folder this function made: nothing of the project
+    prune_build_cache(bdir, int(settings.get("suite_build_cache_max") or 20))
+    say(f"twin pre-warm of main {sha[:10]}: {res} in {secs:.0f} s ({what})")
 
 
 def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: list[str] | None = None,
@@ -1940,6 +2230,14 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
         parts.append(f"--- shard #{i + 1} ({results[i][0]}; {files}) ---\n" + results[i][2][-room:].rstrip())
     if retry_tail:
         parts.append(retry_tail)
+    if res not in ("pass", "stopped"):     # the whole output of the shards that did not pass, for the card's "log"
+        try:
+            path = os.path.join(STATE, "logs", f"suite_failed_{time.strftime('%Y%m%d_%H%M%S')}_{threading.get_ident()}.txt")
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write("\n".join(f"--- shard #{i + 1} ({results[i][0]}) ---\n{results[i][2]}" for i in bad) + f"\n{head}\n")
+            parts.insert(0, f"Full output: {path}")
+        except OSError:
+            pass
     return res, "\n".join(parts + [head])      # the summary goes last: readers keep the end of this text
 
 
@@ -2101,11 +2399,13 @@ def sw_private_mem_gb() -> float:
 
 
 def cad_lock_files(cad_dir: str) -> list[str]:
-    """Return up to 20 SolidWorks ~$* lock file paths under cad_dir."""
+    """Return up to 20 SolidWorks ~$* lock file paths under cad_dir, skipping anything under an `_archive` folder
+    (any folder whose name starts with `_archive`, any case): archived lock files are not a session's open file."""
     locks: list[str] = []
     if not cad_dir or not os.path.isdir(cad_dir):
         return locks
-    for root, _, files in os.walk(cad_dir):
+    for root, dirs, files in os.walk(cad_dir):
+        dirs[:] = [d for d in dirs if not d.lower().startswith("_archive")]
         for fn in files:
             if fn.startswith("~$"):
                 locks.append(os.path.join(root, fn))
@@ -2323,6 +2623,31 @@ def branch_changes(branch: str) -> list[tuple[str, str]]:
         if len(bits) >= 2:
             rows.append((bits[0][:1], bits[-1]))
     return rows
+
+
+def docs_only_paths(paths: list[str]) -> bool:
+    """True when every path is documentation: under docs/, or a .md file outside run2/ and tests/ (12-17: such a
+    task merges in its own train with only the tests its files trigger)."""
+    return bool(paths) and all(
+        p.startswith("docs/") or (p.lower().endswith(".md") and not p.startswith(("run2/", "tests/")))
+        for p in paths)
+
+
+def task_docs_only(st: dict, task: dict) -> bool:
+    return docs_only_paths([p for _, p in branch_changes(st["tasks"][task["id"]]["branch"])])
+
+
+def pick_train(waiting: list[dict], front: list[str], n: int, docs_only) -> list[dict]:
+    """The next train from the tasks waiting for the merge worktree (oldest first): the tasks a train put off go
+    first, in the order they were put off; a docs-only task (`docs_only(task)`) goes alone, and never rides in a
+    train of code tasks (it gets its own train when it is first); the rest fill up to `n`."""
+    if not waiting:
+        return []
+    ids = [t["id"] for t in waiting]
+    order = [waiting[ids.index(k)] for k in front if k in ids] + [t for t in waiting if t["id"] not in front]
+    if docs_only(order[0]):
+        return [order[0]]
+    return [order[0]] + [t for t in order[1:] if not docs_only(t)][:max(n, 1) - 1]
 
 
 def light_merge_decision(patterns: list[str], changes: dict[str, list[tuple[str, str]]]) -> tuple[bool, str]:
@@ -2590,7 +2915,9 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
                 with MERGE_WAIT_LOCK:
                     if tid not in MERGE_WAIT:       # settled by the thread that drove its train
                         return
-                    train = list(MERGE_WAIT.values())[:max(int(settings.get("merge_train_max") or 1), 1)]
+                    waiting, front = list(MERGE_WAIT.values()), list(MERGE_FRONT)
+                train = pick_train(waiting, front, int(settings.get("merge_train_max") or 1),
+                                   lambda t: task_docs_only(st, t))
                 try:
                     settled = merge_train(settings, st, train) or merge_train(settings, st, [task])
                 finally:
@@ -2598,11 +2925,15 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
                 with MERGE_WAIT_LOCK:
                     for k in settled:
                         MERGE_WAIT.pop(k, None)
+                        if k in MERGE_FRONT:
+                            MERGE_FRONT.remove(k)
                 if not settled:     # cannot happen (a task alone always gets a verdict); never spin on it
                     return
     finally:
         with MERGE_WAIT_LOCK:
             MERGE_WAIT.pop(tid, None)
+            if tid in MERGE_FRONT:
+                MERGE_FRONT.remove(tid)
 
 
 def merge_failed(st: dict, tid: str, what: str, tail: str, train_note: str = "") -> None:
@@ -2683,7 +3014,9 @@ def train_join(settings: dict, st: dict, task: dict, alone: bool) -> str:
             park(st, tid, f"{tid}: failed to commit audit file at merge", msg_a, park_from="merge_queue")
             git_out(MERGE_WT, "checkout", "-f", "--detach", before)
             return "settled"
-    if settings.get("facts_dir") and facts_text(ts.get("facts")) != "None.":
+    # Only after a passed audit: an unaudited task (Tier 1, audits == 0) would file "audit round 0 passed", a false
+    # claim that tests/test_twin_ui.py rejects (TOY-PLAY-FIX, LIMB-PATH, 12-17).
+    if settings.get("facts_dir") and ts.get("audits", 0) >= 1 and facts_text(ts.get("facts")) != "None.":
         ok_f, msg_f = write_facts_file(settings, MERGE_WT, tid, ts["audits"], ts["facts"])
         if not ok_f:
             park(st, tid, f"{tid}: failed to commit established facts at merge", msg_f, park_from="merge_queue")
@@ -2947,13 +3280,17 @@ def train_culprit(settings: dict, cars: list[tuple[dict, str]], failed_files: li
     """The suite failed on a train of several tasks: which one? The failing test files are run again on main plus
     the first task, then plus the second, and so on: the first step where they fail names the task. None when that
     does not answer (no failing file known, they pass at every step, a timeout): the caller then tests the tasks one
-    at a time, as before the train."""
+    at a time, as before the train.
+    A step that fails is run again alone (run_targeted's retry: both test locks held, only the failing tests), and
+    only a second failure names the task. A step that passes the second time was load-sensitive: it is logged in
+    run2_state/load_sensitive.jsonl like a targeted retry and the search goes on to the next task."""
     for task, sha in cars:
         git_out(MERGE_WT, "checkout", "-f", "--detach", sha)
         here = [f for f in failed_files if os.path.isfile(os.path.join(MERGE_WT, *f.split("/")))][:40]
         if not here:        # the failing files came with a later task
             continue
-        res, _, _ = run_tests(settings, MERGE_WT, " ".join(here), settings["targeted_timeout_s"])
+        res, _, _ = run_targeted(dict(settings, targeted_retry_alone=True), MERGE_WT, " ".join(here),
+                                 settings["targeted_timeout_s"])
         if res == "fail":
             return task
         if res != "pass":
@@ -2981,6 +3318,10 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         elif how == "in":
             cars.append((task, git_out(MERGE_WT, "rev-parse", "HEAD")[1]))
             MERGE_NOW["train"] = [t["id"] for t, _ in cars]
+        else:           # put off: it goes first in the next train (pick_train), judged against main
+            with MERGE_WAIT_LOCK:
+                if task["id"] not in MERGE_FRONT:
+                    MERGE_FRONT.append(task["id"])
         if os.path.exists(STOP_NOW):
             break
     if not cars:
@@ -3004,6 +3345,8 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         changes = {t["id"]: branch_changes(st["tasks"][t["id"]]["branch"]) for t, _ in cars}
         light, why = light_merge_decision(light_paths_setting(settings), changes)
         paths = sorted({p for rows in changes.values() for _, p in rows})
+        if not light and len(cars) == 1 and docs_only_paths(paths):
+            light, why = True, f"docs only ({len(paths)} file(s): {', '.join(paths[:4])}{' ...' if len(paths) > 4 else ''})"
         if light:
             tl = light_merge_tests(MERGE_WT, [t for t, _ in cars], paths)
             head = f"light merge of {', '.join(ids)}: {why}; {len(tl)} test file(s) instead of the full suite"
@@ -3067,13 +3410,17 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             say(f"merge train: the suite fails with {', '.join(ids)} together and no single task explains it; testing {ids[0]} alone")
             return settled + merge_train(settings, st, [cars[0][0]])
         ahead = ids[:ids.index(bad["id"])]
-        say(f"merge train: the suite fails because of {bad['id']}; it goes back to rework, the others are tested again without it")
+        rest = [t for t, _ in cars if t["id"] != bad["id"]]
+        say(f"merge train: the suite fails because of {bad['id']}; it goes back to rework, the others are tested again without it"
+            + (f" ({', '.join(t['id'] for t in rest)}, no new arrival)" if rest else ""))
         merge_failed(st, bad["id"], what, tail,
                      (f"(Merge train: the failing test files pass on main with {', '.join(ahead)} and fail once your branch "
                       f"is added. {', '.join(ahead)} went ahead of you and may be on main by now: run `git merge main` on "
                       "your branch first.)\n" if ahead else
                       "(Merge train: the failing test files were run again with only your branch on main, and fail there.)\n"))
-        return settled + [bad["id"]]
+        # Only the remaining cars of this train are tested again, now: a task that arrived meanwhile waits for the
+        # next train, so the innocent cars are not delayed again by a newcomer (12-17).
+        return settled + [bad["id"]] + (merge_train(settings, st, rest) if rest else [])
     if res != "pass":
         for k in ids:
             merge_not_judged(settings, st, k, res, tail)
@@ -3104,6 +3451,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())
         save_state_unlocked(st)
     git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
+    start_merge_prewarm(settings, sha)      # background, low priority, one at a time: never waits here
     push(settings, "main", *(st["tasks"][k]["branch"] for k in ids))
     for (t, car_sha) in cars:
         say(f"{t['id']} merged into main ({car_sha[:10]})")
@@ -3224,12 +3572,16 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
                            rework_notes="Your session ended without the required ```run2_result``` JSON block. Emit the exact closing JSON block after verifying your work.")
     if res.get("status") == "needs_human":
         update_task(st, tid, summary=summary)
-        return park(st, tid, "", card=res.get("decision_card") or {"question": f"{tid}: builder asked for you", "options": [], "recommendation": text[-600:]}, park_from=prev)
+        card = res.get("decision_card") or {}
+        if not isinstance(card, dict) or not card:
+            card = {"question": f"{tid}: builder asked for you", "options": [], "recommendation": str(card or text[-600:])[-900:]}
+        return park(st, tid, "", card=card_picture(card, wt, tid), park_from=prev)
     if res.get("status") == "not_needed":     # only Gabriel drops a task: the builder says why, he closes it or sends it back
         update_task(st, tid, summary=summary)
-        return park(st, tid, f"{tid}: the builder says this task is no longer needed",
-                    str(res.get("reason") or res.get("summary") or text[-600:]),
-                    [f"Agree: run2.py done {tid}", f'Disagree: run2.py unblock {tid} --note "why it is still needed"'], park_from=prev)
+        card = {"question": f"{tid}: the builder says this task is no longer needed",
+                "options": [f"Agree: run2.py done {tid}", f'Disagree: run2.py unblock {tid} --note "why it is still needed"'],
+                "recommendation": str(res.get("reason") or res.get("summary") or text[-600:])[-900:]}
+        return park(st, tid, "", card=card_picture(card, wt, tid, res), park_from=prev)
     if git_out(MAIN, "rev-list", "--count", f"main..{ts['branch']}")[1].strip() == "0":
         return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes="The session ended with no commit ahead of main. Do the task and commit it.")
     if task.get("seed") and ts["attempts"] == 1 and after_tip == before_tip:
@@ -3415,7 +3767,9 @@ def write_reports(tasks: list[dict], st: dict, live: bool, cad: bool = True, not
         ts = st["tasks"][t["id"]]
         deps_done = all(st["tasks"][d]["status"] == "done" for d in t["deps"])
         if ts["status"] == "needs_human":
-            needs.append(f"## {t['id']} — needs you\n{json.dumps(ts.get('decision_card') or {}, indent=2)}\n")
+            whose = ("needs you (escalated by the coordinator)" if for_gabriel(ts) else
+                     f"with the coordinator (not escalated: `run2.py escalate {t['id']} --note \"question\"`)")
+            needs.append(f"## {t['id']} — {whose}\n{json.dumps(ts.get('decision_card') or {}, indent=2)}\n")
         elif ts.get("held"):        # held by the coordinator: not an ask (STATUS.md lists it)
             continue
         elif t["mode"] != "auto" and ts["status"] in ("todo", "rework") and deps_done:
@@ -3793,6 +4147,10 @@ def run_loop(args: argparse.Namespace) -> int:
     bg_stop.set()
     if bg_thread:       # a chunk under way ends first (STOP_NOW kills it)
         bg_thread.join(timeout=float(settings["suite_timeout_s"]) * 2)
+    PREWARM_STOP.set()      # a post-merge pre-warm under way is advisory: stopped, not waited for
+    for th in threading.enumerate():
+        if th.name == "merge-prewarm":
+            th.join(timeout=60)
     for what in apply_inbox(st, set(Q["tmap"]), Q["loaded_ts"]):
         say(what)
     write_reports(Q["tasks"], st, False, args.cad, queue_notes(Q))
@@ -3898,6 +4256,9 @@ def main() -> int:
         p.add_argument("task_id")
         p.add_argument("--note", default="")
     args = ap.parse_args()
+    if args.cmd == "escalate" and not args.note.strip():
+        print('escalate needs the plain question for Gabriel: run2.py escalate <ID> --note "..."')
+        return 2
     if not os.path.isdir(os.path.join(MAIN, ".git")) and not os.path.isfile(os.path.join(MAIN, ".git")):
         print(f"{MAIN} is not a git clone. Set PX2_ROOT, or check the folder.")
         return 3

@@ -160,12 +160,28 @@ def _overtravel_track(df: dict[str, Any]) -> Track | None:
     pts = [p for p in df.get("overtravel_points") or [] if p.get("strain_pct") is not None]
     if len(pts) < 2:
         return None
-    rows = sorted(({"string_x_B": float(p["string_x_B"]), "strain_pct": float(p["strain_pct"])} for p in pts),
+    # TWIN-REVIEW-FIX: draw and hook force too, so the curves draw the stretch to the rear stop (cocking peak)
+    rows = sorted(({"string_x_B": float(p["string_x_B"]), "strain_pct": float(p["strain_pct"]),
+                    "draw_mm": float(p["draw_mm"]), "hook_N": float(p["hook_N"])} for p in pts),
                   key=lambda r: -r["string_x_B"])
     keys = [-r["string_x_B"] for r in rows]
     if any(b <= a for a, b in zip(keys, keys[1:])):
         return None
     return Track("draw_force overtravel", keys, rows)
+
+
+def _carriage_overtravel_track(cs: dict[str, Any]) -> Track | None:
+    """TWIN-REVIEW-FIX: carriage_statics' over-travel points (solved on draw_force's over-travel, string on the hook
+    plates), keyed by -string_x_B like the draw_force over-travel track; only the hand force is read from it."""
+    pts = cs.get("overtravel_points") or []
+    if len(pts) < 2:
+        return None
+    rows = sorted(({"string_x_B": float(p["string_x_B"]), "hand_N": float(p["hand_N"])} for p in pts),
+                  key=lambda r: -r["string_x_B"])
+    keys = [-r["string_x_B"] for r in rows]
+    if any(b <= a for a, b in zip(keys, keys[1:])):
+        return None
+    return Track("carriage_statics overtravel", keys, rows)
 
 
 def adapt_carriage_statics(cs: dict[str, Any]) -> Track:
@@ -578,6 +594,7 @@ class CycleModel:
         self.sim_versions = dict(sim_versions or {})
         self.df = adapt_draw_force(sims["draw_force"])
         self.cs = adapt_carriage_statics(sims["carriage_statics"])
+        self.cs_ot = _carriage_overtravel_track(sims["carriage_statics"])  # TWIN-REVIEW-FIX: hand force to the rear stop
         self.sk = adapt_stow_kinematics(sims["stow_kinematics"])
         _skd = sims["stow_kinematics"]  # TWIN-COCK: the front arc and the closer-rod path, for the cushions (smooth)
         self._sk_arc = (tuple(_skd["front_arc_center_B"]), float(_skd["front_arc_radius_mm"]))
@@ -1277,9 +1294,22 @@ class CycleModel:
                 # TWIN-GAB5: the limb strain of draw_force's solved over-travel state at this string x (the FE limb colours
                 # follow it to the rear stop); the drawn limbs and cams stay at full draw, as the missing item says. Its own
                 # name, not limb_strain_pct: the effort rows, their peaks and the HUD keep main's range-gap hold here.
-                S["limb_strain_overtravel_pct"] = Scalar(value=float(ot.at(-sx)["strain_pct"]), unit="%",
+                r_ot = ot.at(-sx)
+                S["limb_strain_overtravel_pct"] = Scalar(value=float(r_ot["strain_pct"]), unit="%",
                                               source="draw_force overtravel_points (string past full draw, toward the "
                                               "rear stop)", **_pv("sim"))
+                # TWIN-REVIEW-FIX: the draw, the string force on the hooks and the hand force of the same solved
+                # over-travel states, under their own names (as the strain), so the curves draw the cocking peak
+                S["draw_mm_overtravel"] = Scalar(value=float(r_ot["draw_mm"]), unit="mm",
+                                                 source="draw_force overtravel_points (draw_mm)", **_pv("sim"))
+                S["string_force_overtravel_N"] = Scalar(value=float(r_ot["hook_N"]), unit="N",
+                                                        source="draw_force overtravel_points (hook_N, string on the "
+                                                        "hook plates)", **_pv("sim"))
+                cot = getattr(self, "cs_ot", None)
+                if cot is not None and cot.in_range(-sx, tol=1e-6):
+                    S["carriage_hand_overtravel_N"] = Scalar(value=float(cot.at(-sx)["hand_N"]), unit="N",
+                                                             source="carriage_statics overtravel_points (hand_N)",
+                                                             **_pv("sim"))
             s.missing.append(Missing(
                 item="cams, limb tips, limbs, string legs, string force",
                 reason=f"string x {sx:.3f} outside draw_force range [{df.full_draw_string_x_B:.3f}, "

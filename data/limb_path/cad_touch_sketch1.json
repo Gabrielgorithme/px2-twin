@@ -1,0 +1,115 @@
+{
+ "task": "LIMB-PATH",
+ "what": "CAD-TOUCH (12-14) Sketch1 of 25mm Limb.SLDPRT (Load), read from the live part before the LIMB-PATH edit, Sketch1 mm (x = n, y = s + 58)",
+ "provenance": "measured CAD",
+ "segments": [
+  {
+   "type": "arc",
+   "name": "Arc7",
+   "start": [
+    -12.8761,
+    153.976
+   ],
+   "end": [
+    -27.5411,
+    202.9234
+   ],
+   "centre": [
+    -648.134,
+    -9.681
+   ],
+   "R_mm": 656.0,
+   "dir": "ccw"
+  },
+  {
+   "type": "arc",
+   "name": "Arc8",
+   "start": [
+    -27.5411,
+    202.9234
+   ],
+   "end": [
+    -38.8798,
+    234.764
+   ],
+   "centre": [
+    -1353.765,
+    -251.418
+   ],
+   "R_mm": 1401.89,
+   "dir": "ccw"
+  },
+  {
+   "type": "arc",
+   "name": "Arc10",
+   "start": [
+    0.0,
+    58.0
+   ],
+   "end": [
+    1.313,
+    82.0
+   ],
+   "centre": [
+    220.0,
+    58.0
+   ],
+   "R_mm": 220.0,
+   "dir": "cw"
+  },
+  {
+   "type": "arc",
+   "name": "Arc11",
+   "start": [
+    1.313,
+    82.0
+   ],
+   "end": [
+    -0.3606,
+    105.3954
+   ],
+   "centre": [
+    -63.544,
+    89.118
+   ],
+   "R_mm": 65.247,
+   "dir": "ccw"
+  },
+  {
+   "type": "line",
+   "name": "Line5",
+   "start": [
+    -38.8798,
+    234.764
+   ],
+   "end": [
+    -55.1796,
+    278.847
+   ]
+  },
+  {
+   "type": "line",
+   "name": "Line3",
+   "start": [
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    58.0
+   ]
+  },
+  {
+   "type": "line",
+   "name": "Line7",
+   "start": [
+    -0.3606,
+    105.3954
+   ],
+   "end": [
+    -12.8761,
+    153.976
+   ]
+  }
+ ]
+}

@@ -50,8 +50,8 @@
    "accuracy": {
     "level": "caveat",
     "note": "stress model from before your 12-14 edit; re-solve queued",
-    "remove_in": "LIMB-RESHAPE-CHK",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-RESHAPE-CHK"
+    "remove_in": "LIMB-TWIN",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-TWIN"
    }
   },
   {
@@ -104,8 +104,8 @@
    "accuracy": {
     "level": "caveat",
     "note": "stress model from before your 12-14 edit; re-solve queued",
-    "remove_in": "LIMB-RESHAPE-CHK",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-RESHAPE-CHK"
+    "remove_in": "LIMB-TWIN",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-TWIN"
    }
   },
   {
@@ -158,8 +158,8 @@
    "accuracy": {
     "level": "caveat",
     "note": "stress model from before your 12-14 edit; re-solve queued",
-    "remove_in": "LIMB-RESHAPE-CHK",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-RESHAPE-CHK"
+    "remove_in": "LIMB-TWIN",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-TWIN"
    }
   },
   {
@@ -212,8 +212,8 @@
    "accuracy": {
     "level": "caveat",
     "note": "stress model from before your 12-14 edit; re-solve queued",
-    "remove_in": "LIMB-RESHAPE-CHK",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-RESHAPE-CHK"
+    "remove_in": "LIMB-TWIN",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-TWIN"
    }
   },
   {
@@ -266,8 +266,8 @@
    "accuracy": {
     "level": "caveat",
     "note": "stress model from before your 12-14 edit; re-solve queued",
-    "remove_in": "LIMB-RESHAPE-CHK",
-    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-RESHAPE-CHK"
+    "remove_in": "LIMB-TWIN",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in LIMB-TWIN"
    }
   }
  ]
