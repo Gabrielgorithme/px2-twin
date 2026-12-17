@@ -2710,7 +2710,9 @@ def train_join(settings: dict, st: dict, task: dict, alone: bool) -> str:
             park(st, tid, f"{tid}: failed to commit audit file at merge", msg_a, park_from="merge_queue")
             git_out(MERGE_WT, "checkout", "-f", "--detach", before)
             return "settled"
-    if settings.get("facts_dir") and facts_text(ts.get("facts")) != "None.":
+    # Only after a passed audit: an unaudited task (Tier 1, audits == 0) would file "audit round 0 passed", a false
+    # claim that tests/test_twin_ui.py rejects (TOY-PLAY-FIX, LIMB-PATH, 12-17).
+    if settings.get("facts_dir") and ts.get("audits", 0) >= 1 and facts_text(ts.get("facts")) != "None.":
         ok_f, msg_f = write_facts_file(settings, MERGE_WT, tid, ts["audits"], ts["facts"])
         if not ok_f:
             park(st, tid, f"{tid}: failed to commit established facts at merge", msg_f, park_from="merge_queue")

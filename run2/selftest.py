@@ -2094,6 +2094,20 @@ def T84_a_question_to_gabriel_carries_its_picture_kept_outside_the_worktree():
     assert "P_spot.png" in c.text("NEEDS_GABRIEL.md"), c.text("NEEDS_GABRIEL.md")[:400]
 
 
+@test
+def T85_an_unaudited_task_files_no_established_facts_and_an_audited_one_still_does():
+    c = Ctx("t85", [task("U", 1), task("A", 3)], {
+        "U.builder": [dict(W("u.txt"), established=["a Tier 1 claim nobody audited"])],
+        "A.builder": [dict(W("a.txt"), established=["an audited claim, docs/a.md"])]},
+        facts_dir="docs/established")
+    c.run("run", "--workers", "2")
+    assert c.st() == {"U": "done", "A": "done"}, c.st()
+    assert "u.txt" in c.on_main() and "docs/established/U.md" not in c.on_main(), c.on_main()
+    assert "docs/established/A.md" in c.on_main(), c.on_main()
+    head = git(c.main, "show", "main:docs/established/A.md").splitlines()[0]
+    assert re.match(r"# A: established \(audit round [1-9]\d* passed, ", head), head
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
