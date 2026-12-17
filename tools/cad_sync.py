@@ -488,11 +488,17 @@ def classify(name: str, section: str, text: str) -> None:
         write_json(CLASSIFICATION, c)
 
 
+# LIMB-TWIN: the build a new mesh set is drawn for and checked with: p2_sized, the design build and the twin's default,
+# the one on the CAD's limb (crown + TPU root, CAD tip grip). p2_pick / p2_pick_strbal keep the rigid snapshot limb
+# (free 182, axle 40 mm) and stay on the mesh set whose limb that is (px2_2026-12-14).
+TWIN_BUILD = "p2_sized"
+
+
 def mesh_and_map(rec: dict, date: str, mesh_id: str, cam_faces: str) -> dict:
     from tools import mesh_pipeline, twin_partmap
     snap = write_export_snapshot(rec, date)
     rc = mesh_pipeline.main(["--step", rec["step"]["path"], "--id", mesh_id, "--snapshot", str(snap),
-                             "--build", "p2_pick"])
+                             "--build", TWIN_BUILD])
     man = read_json(REPO / "data" / "meshes" / mesh_id / "parts.json")
     out = dict(mesh_id=mesh_id, frame_check=man["frame_check"], n_parts=man["n_parts"],
                unassigned_material=[p["node"] for p in man["parts"] if p["material_class"] == "unassigned"])
@@ -500,7 +506,7 @@ def mesh_and_map(rec: dict, date: str, mesh_id: str, cam_faces: str) -> dict:
         out["stop"] = f"frame check {man['frame_check']['status']} ({man['frame_check'].get('distance_mm')} mm)"
         return out
     out["mirror_in_sync"] = mesh_pipeline.main(["--check-mirror"]) == 0
-    twin_partmap.main(["--mesh", mesh_id, "--build", "p2_pick", "--cam-faces", cam_faces])
+    twin_partmap.main(["--mesh", mesh_id, "--build", TWIN_BUILD, "--cam-faces", cam_faces])
     pm = read_json(twin_partmap.out_path(mesh_id, Path(twin_partmap.OUT_DIR)))
     out["partmap"] = {p: dict(residual_mm=pm["parts"][p]["residual_mm"], animated=pm["parts"][p]["animated"])
                       for p in twin_partmap.RIGID_PARTS}
@@ -530,14 +536,14 @@ def viewer_check(mesh_id: str, timeout: float = 600.0) -> dict:
     srv = subprocess.Popen([PY, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1", "--port", str(port)],
                            cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        wait_build(base, "p2_pick", timeout, srv)
+        wait_build(base, TWIN_BUILD, timeout, srv)
         (REPO / "scratch").mkdir(exist_ok=True)
         prof = tempfile.mkdtemp(prefix="px2sync_", dir=str(REPO / "scratch"))
         try:
             html = dump_dom([browser, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
                              "--disable-sync", "--disable-extensions", f"--user-data-dir={prof}",
                              "--window-size=1400,900", "--virtual-time-budget=60000", "--dump-dom",
-                             f"{base}/web/3d/index.html?build=p2_pick&mesh={mesh_id}&selftest=anim"], prof, timeout)
+                             f"{base}/web/3d/index.html?build={TWIN_BUILD}&mesh={mesh_id}&selftest=anim"], prof, timeout)
         finally:
             remove_profile(prof, prof, root=REPO / "scratch")
         m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', html, re.S)

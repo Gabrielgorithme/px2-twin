@@ -574,6 +574,11 @@ class CycleModel:
             raise ValueError(f"cycle timeline needs sims {missing}; run the full DAG")
         self.design = design
         self.cad = cad
+        from px2_twin.sims.draw_force.sim import limb_frame_cad  # noqa: PLC0415
+
+        # LIMB-TWIN: the limb frame draw_force solves (TipGrip on root_model 'crown_tpu': axle (10, 7.76) from the
+        # s 212 end); the snapshot's limb otherwise
+        self.limb_frame = limb_frame_cad(design, cad).limb
         self.preset_name = preset_name or design.name
         self.sim_versions = dict(sim_versions or {})
         self.df = adapt_draw_force(sims["draw_force"])
@@ -1757,10 +1762,10 @@ class CycleModel:
         tip = float(sh["tip_deg"])
         limb = sh["limb_xy_B"]
         if past:
-            ox, oy = cad.limb.axle_offset_local
+            ox, oy = self.limb_frame.axle_offset_local
             a = math.radians(tip)
             tx, ty = ax - (ox * math.cos(a) - oy * math.sin(a)), ay - (ox * math.sin(a) + oy * math.cos(a))
-            tsrc, tpv = src + " (origin from the axle and the tip angle, limb.axle_offset_local)", dpv
+            tsrc, tpv = src + " (origin from the axle and the tip angle, axle_offset_local of draw_force's limb frame)", dpv
         else:
             tx, ty = limb[-1]
             tsrc, tpv = src, pv
@@ -1858,14 +1863,14 @@ class CycleModel:
                      "draw_force tip_deg (direction of the limb tip in the XY plane, 0 = along +X). Everything "
                      "clamped on the limb tips rides this pose, not the cam pose: limb clamps, clamp spacers, "
                      "the 6X25 cam axle and their screws. The cam axle is at axle_offset_local in this frame",
-                     geometry_ref={"axle_offset_local": self.cad.limb.axle_offset_local},
+                     geometry_ref={"axle_offset_local": self.limb_frame.axle_offset_local},
                      cad_components=["A. Cam-1 (every component except LeftCam-1): LimbClamp-1/2, "
                                      "ExtLimbClamp-1/2, LimbClampSpacer-1/2, 6X25-1, screws, nuts, washers"],
                      source="draw_force"),
             PartInfo(id="limb_tip_right", label="Limb-tip clamp assembly, right (-Y)", kind="rigid_xy",
                      reference="mirror (y -> -y) of limb_tip_left; angle = -tip_deg",
-                     geometry_ref={"axle_offset_local": [self.cad.limb.axle_offset_local[0],
-                                                         -self.cad.limb.axle_offset_local[1]]},
+                     geometry_ref={"axle_offset_local": [self.limb_frame.axle_offset_local[0],
+                                                         -self.limb_frame.axle_offset_local[1]]},
                      cad_components=["MirrorA. Cam-3 (every component except MirrorLeftCam-1)"],
                      source="draw_force (mirrored)"),
             PartInfo(id="limbs", label="Limbs (4)", kind="flexible",
