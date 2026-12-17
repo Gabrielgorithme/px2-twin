@@ -2260,11 +2260,13 @@ def sw_private_mem_gb() -> float:
 
 
 def cad_lock_files(cad_dir: str) -> list[str]:
-    """Return up to 20 SolidWorks ~$* lock file paths under cad_dir."""
+    """Return up to 20 SolidWorks ~$* lock file paths under cad_dir, skipping anything under an `_archive` folder
+    (any folder whose name starts with `_archive`, any case): archived lock files are not a session's open file."""
     locks: list[str] = []
     if not cad_dir or not os.path.isdir(cad_dir):
         return locks
-    for root, _, files in os.walk(cad_dir):
+    for root, dirs, files in os.walk(cad_dir):
+        dirs[:] = [d for d in dirs if not d.lower().startswith("_archive")]
         for fn in files:
             if fn.startswith("~$"):
                 locks.append(os.path.join(root, fn))

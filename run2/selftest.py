@@ -2301,6 +2301,18 @@ def T90_after_a_merge_main_is_pre_warmed_in_the_background_one_at_a_time():
         p.wait(timeout=300)
 
 
+@test
+def T91_cad_lock_files_skip_archive_folders():
+    r2, d = fast_unit("t91")
+    cad = os.path.join(d, "cad")
+    for rel in ("Assemblies/~$A.SLDASM", "_archive/old/~$B.SLDPRT", "_Archive_2026-12/~$C.SLDPRT", "Parts/x_archive/~$D.SLDPRT",
+                "Parts/_archive/~$E.SLDPRT", "Parts/plain.SLDPRT"):
+        os.makedirs(os.path.dirname(os.path.join(cad, *rel.split("/"))), exist_ok=True)
+        open(os.path.join(cad, *rel.split("/")), "w").close()
+    locks = sorted(os.path.relpath(x, cad).replace("\\", "/") for x in r2.cad_lock_files(cad))
+    assert locks == ["Assemblies/~$A.SLDASM", "Parts/x_archive/~$D.SLDPRT"], locks
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
