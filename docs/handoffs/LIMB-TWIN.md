@@ -50,9 +50,19 @@
     stop 426.632 vs 426.632 N, strain 0.729123 vs 0.729119 %, full-draw axle 1.3e-5 mm apart, brace axle 1e-8 mm,
     crown force 742.415 vs 742.411 N per limb. Unit test: `test_root_table.py` (3 points, 1e-5 mm / 1e-7 rad).
   - **p2_pick and p2_pick_strbal stay on the rigid clamp** (decision 10).
-- **Twin numbers, p2_sized, rigid (old) → crown + TPU (new), E35 nominal:** see the table "Old → new (twin build)"
-  below (filled from `scratch/limb_twin/compare_builds.py` when the build finished; if the table is missing, the build
-  did not finish in this session: Next steps 1).
+- **Twin numbers, p2_sized, rigid (old) → crown + TPU (new), E35 nominal (simulated): table "Old → new (twin build)"
+  below.** The statics move as STR-REPOSE predicted: stored energy +1.9 %, nut force +1.4-1.5 %, full-draw strain
+  0.749 → 0.730 %, every static limit still holds.
+  - **The shot moves much more, and is not trusted yet:** 154 gr bolt energy 11.70 → 10.92 J (−6.7 %; the check goes
+    PASS → WARN under the 11 J floor), efficiency 0.772 → 0.707. Peak launch loads +19 % (cable Ts 1364 → 1623 N,
+    axle 1748 → 2075 N, string Tp 619 → 697 N).
+  - A +1.9 % stored energy cannot by itself give −6.7 % bolt energy and +19 % loads. So shot_dynamics' limb model on
+    the crown + TPU root and the tip grip must be examined before this merges (Next steps 1). Suspects: the limb's
+    moving mass and tip frame (free length 212 against 182, axle offset 10 against 40, used by the shot's tip-mass
+    model), and energy left in the pre-squeezed TPU pad and root at brace.
+  - Cam H1 root fatigue, already short at 154 gr, scales with these loads. **The branch must not merge on these shot
+    numbers.**
+
 - **Not done (Next steps): the mesh switch and the removal of the temporary limb check.** The part map places the cam /
   LimbClamp groups with the reference limb's `axle_offset_local` (the snapshot's 40 mm). It must use the tip grip's
   (10, 7.76) and find the CAD's 17 mm tip straight (split by the pin hole into edges < 10 mm). Then the mesh rebuild
@@ -133,6 +143,63 @@
     unchanged. The rigid number stays in DESIGN_LOCK's Tensioner line and STR-REPOSE as the conservative bound;
     flagged for the auditor, because it is 0.02 points less conservative.
 
+## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
+
+Both builds from today's code, run side by side (`scratch/limb_twin/p2_sized_rigid.json`, `scratch/limb_twin/cache_new/p2_sized_d3fd79d1d931139b4dbabafa.json`). Checks 55 → 55: PASS 48 → 49, WARN 6 → 6, FAIL 1 → 0 (the old FAIL is the latch's step-halving check R14, 1 mismatch on the rigid build; converged on the new one).
+
+| quantity | rigid (old) | crown + TPU (new) | change |
+|---|---|---|---|
+| stored_energy_J (STR-03 holders) | 15.4819 | 15.7776 | +1.91 % |
+| peak_full_nut_kink_N | 370.2953 | 375.6064 | +1.43 % |
+| rear_stop_N | 436.9432 | 440.5696 | +0.83 % |
+| latched_N | 366.7895 | 372.1768 | +1.47 % |
+| seat nut energy J | 15.34 | 15.634 | +1.92 % |
+| seat nut full N | 366.8502 | 372.2288 | +1.47 % |
+| seat latched N | 363.3807 | 368.8333 | +1.50 % |
+| slider rear stop N | 399.1738 | 403.8158 | +1.16 % |
+| slider peak N | 399.1738 | 403.8158 | +1.16 % |
+| rear stop strain % | 0.7766 | 0.7582 | -2.37 % |
+| hand peak N | 88.4088 | 88.3872 | -0.02 % |
+| df peak strain % | 0.7492 | 0.7296 | -2.62 % |
+| df stored J | 15.34 | 15.634 | +1.92 % |
+
+| check | old value / limit / status | new value / limit / status |
+|---|---|---|
+| Peak limb surface strain | 0.749 / 0.77 / PASS | 0.73 / 0.77 / PASS |
+| Brace primary tension (no slack) | 26.2 / 0.0 / PASS | 29.8 / 0.0 / PASS |
+| Brace secondary (cable) tension (no slack) | 70.7 / 0.0 / PASS | 80.2 / 0.0 / PASS |
+| Work-energy conservation |W_hook - dU| | 0.001 / 0.5 / PASS | 0.002 / 0.5 / PASS |
+| Max iglidur flank pressure (concept) | 12.09 / 60.0 / PASS | 12.26 / 60.0 / PASS |
+| Max dowel bending stress (concept) | 67.1 / 500.0 / PASS | 68.1 / 500.0 / PASS |
+| Max iglidur flank pressure, full draw to rear stop (concept) | 13.18 / 60.0 / PASS | 13.33 / 60.0 / PASS |
+| Max dowel bending stress, full draw to rear stop (concept) | 73.2 / 500.0 / PASS | 74.1 / 500.0 / PASS |
+| Max lever hand force, full draw to rear stop | 62.9 / 150.0 / PASS | 63.7 / 150.0 / PASS |
+| Peak limb surface strain, full draw to rear stop | 0.777 / 1.5 / WARN | 0.758 / 1.5 / PASS |
+| Min plate-to-string clearance on return | 7.61 / 0.0 / PASS | 7.6 / 0.0 / PASS |
+| Peak Winkler flank pressure (D1/D2) | 20.48 / 60.0 / PASS | 20.78 / 60.0 / PASS |
+| Peak dowel bending stress (Winkler) | 132.3 / 500.0 / PASS | 134.3 / 500.0 / PASS |
+| Peak Winkler flank pressure (D1/D2), max over points | 22.52 / 60.0 / PASS | 22.79 / 60.0 / PASS |
+| Peak dowel bending stress (Winkler), max over points | 136.9 / 500.0 / PASS | 139.1 / 500.0 / PASS |
+| Peak Winkler flank pressure (D1/D2), max over hooks_to_rear_stop | 23.34 / 60.0 / PASS | 23.64 / 60.0 / PASS |
+| Peak dowel bending stress (Winkler), max over hooks_to_rear_stop | 142.0 / 500.0 / PASS | 144.4 / 500.0 / PASS |
+| Rear pin bending, x and z planes, stiff plate support, brace to rear stop | 87.6 / 500.0 / PASS | 88.6 / 500.0 / PASS |
+| Rear pin bending, x and z planes, loose plate support, brace to rear stop | 195.1 / 500.0 / PASS | 197.4 / 500.0 / PASS |
+| Nut/sear Hertzian contact stress | 1475.6 / 3000.0 / PASS | 1486.6 / 3000.0 / PASS |
+| Peak trigger pull force | 12.3 / 45.0 / PASS | 12.4 / 45.0 / PASS |
+| Contact distance to nearest convex corner (nominal) | 0.565 / 0.3 / PASS | 0.567 / 0.3 / PASS |
+| Latch results at solver step vs half step (R14) | 1 mismatch(es) / converged / FAIL | converged / converged / PASS |
+| Bolt energy at the North Star's assumed 65 % efficiency against the 11 J floor | 9.79 / 11.0 / WARN | 9.97 / 11.0 / WARN |
+| String clears the shaft's rear end, latch to brace | 5.591 / 0.0 / PASS | 5.6499 / 0.0 / PASS |
+| Energy conserved over every shot (kinetic + potential + losses against the start) | 0.0005 / 0.01515 / PASS | 0.0001 / 0.01545 / PASS |
+| Bolt speed against BAL-02 (shot_energy) at the same bolt | -3.65 / 5.0 / PASS | -4.36 / 5.0 / PASS |
+| Max lever hand force vs design target | 85.417 / 120.0 / PASS | 85.3811 / 120.0 / PASS |
+| Peak limb surface strain vs design target | 0.7492 / 0.77 / PASS | 0.7296 / 0.77 / PASS |
+| Bolt energy (shot_dynamics, least of the 154 / 250 / 400 gr shots) vs the 11 J floor | 11.7001 / 11.0 / PASS | 10.9218 / 11.0 / WARN |
+
+unchanged checks: 25 of 55
+
+Shot rows (bolt gr: rigid → crown + TPU): 154 gr KE 11.70 → 10.92 J, efficiency 0.772 → 0.707, Ts peak at launch 1364 → 1623 N, axle 1748 → 2075 N; 250 gr KE 13.17 → 12.64 J, Ts 1029 → 1335 N; 400 gr KE 14.08 → 13.88 J, Ts 683 → 968 N. **Not trusted yet** (session 2 above).
+
 ## Old → new (FE-LIMB twin limb fields; simulated, E35 rigid p2_pick 12-09 → E37 crown + TPU p2_sized)
 
 | State (load case) | Old peak strain %, at s | New peak strain %, at s | New fibre stress MPa, u vs 0.77 % | Crown / pad N per limb |
@@ -157,12 +224,22 @@
 Done in this branch: cad_sync reference (session 1), FE-LIMB crown + TPU fields (session 1), draw_force `crown_tpu` +
 p2_sized on it (session 2). Left:
 
-1. **If the twin table "Old → new (twin build)" is missing:** `python -m px2_twin.twin.build p2_sized` (more than
-   35 min on the busy PC of 12-17; the rigid build took 13.7 min under the same load), then
-   `python scratch/limb_twin/compare_builds.py scratch/limb_twin/p2_sized_rigid.json <new cache json>` (the rigid
+1. **The twin build on the crown + TPU root: shot and speed.** Build: `python -m px2_twin.twin.build p2_sized`;
+   compare: `python scratch/limb_twin/compare_builds.py scratch/limb_twin/p2_sized_rigid.json <new cache json>` (the rigid
    reference is rebuilt by `scratch/limb_twin/build_rigid.py` if scratch was cleared). Put the table in this handoff,
-   compare the build's FAIL / WARN list with the old one, and time the build: if it is much slower than rigid,
-   profile the hand-over (`string_handover._df`), which calls draw_force per probe.
+   compare the build's FAIL / WARN list with the old one.
+   - **Shot first.** Explain the shot change above (−6.7 % bolt energy, +19 % launch loads) before anything else:
+     compare shot_dynamics' energy curve and moving masses on both roots (`sims.shot_dynamics.sim`, the nock-kink
+     draw_force call at line ~192), and run the exact root on one shot to rule out the table past brace.
+   - **Speed is not settled.** Session 2's p2_sized build on the crown + TPU root took about 56 min (draw_force 584 s,
+     latch hand-over 2 303 s, shot 119 s, hooks 52 s), against 13.7 min for the rigid build run beside it
+     (draw_force 167 s, latch hand-over 430 s, shot 35 s). One draw_force solve on the table took 459-487 s, against
+     225 s exact earlier on a quieter PC. The PC was heavily shared, so these times are not clean: profile one build
+     alone first (`cProfile` on `_run_uncached`, count `RootTable.eval` returning None and `RootModel.solve` calls as
+     `scratch/limb_twin/prof_full.py` does). Suspects: the exact root solve that every solved state still gets for its
+     diagnostics (hundreds of states per sweep, each 19 ms plus the record path), the stencil fill (64 grid points per
+     new cell), and the hand-over's many separate draw_force solves (`string_handover._df`). A build must stay within
+     about 2x the rigid time for the merge suite (empty cache).
 2. **Part map on the tip grip:** `tools/twin_partmap.pose_limb_tips` uses `ref["limb"]["axle_offset_local"]` (40 mm);
    with the build on `TipGrip` it must be (10.0, 7.76) and the segment start at s 212. `limb_tip_segment` needs edges
    of at least 10 mm, but the CAD's 17 mm tip straight is split by the pin hole: merge collinear edges across the hole
