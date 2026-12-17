@@ -1,4 +1,4 @@
-# LIMB-TWIN: cad_sync reference complete, FE-LIMB re-solved on the crown + TPU root, p2_sized's draw_force on the crown + TPU root (session 2); mesh switch and the removal of the temporary limb check left (continue)
+# LIMB-TWIN: cad_sync reference complete, FE-LIMB re-solved on the crown + TPU root, the twin's p2_sized on that root and on the 12-17 CAD, limb check back to its first form and passing (2.61 mm < 3.5); six other FE studies moved off their parts (needs the coordinator)
 
 ## Plain summary
 
@@ -15,18 +15,15 @@
   - **Strain shown in the twin at full draw: 0.7366 %** (simulated: bending 0.729 % plus membrane). It was 0.7640 % on
     the 12-09 rigid clamp. That is u 0.957 against the 0.77 % limit, margin 1.045. The fields are exported on all four
     limbs.
-- **Not done: the twin still shows the 12-14 limb mesh, so the temporary limb check stays.** I built the new mesh set
-  (`cad_sync cosmetic`: guard PASS, frame check 0.0002 mm). It cannot be the twin's mesh yet, for two reasons:
-  - **Limb tips.** The twin's limb model is the 11-29 snapshot's: rigid grip from s 182, axle 40 mm further.
-    LIMB-PATH's CAD limb is held straight from s 212, with the axle 10 mm further (STR-REPOSE's TipGrip). The part map
-    cannot place the cam / LimbClamp groups (residual 30 mm, or 240 mm with today's segment finder), so the cams would
-    freeze in the twin.
-  - **Sear.** The sear moved 0.73 mm (SEAR-BUSH), so it would not animate either.
-  - The fix is a twin model change, which LIMB-PATH decision 9 placed outside its task: the twin's draw_force on the
-    CAD tip grip and the crown + TPU root. It moves the twin's draw force by +1.4 % and stored energy by +1.9 %.
-    **Answered by the coordinator 12-17: option (a), session 2 below** (card: `docs/cards/LIMB-TWIN_tipgrip.png`).
-  - On today's 12-14 mesh, the raw limb distance is 5.07 mm against the new line (it was 5.95 against the rigid line).
-    The re-centred check passes at 2.64 mm (3.5 mm bound unchanged).
+- **Done (session 3): the twin's p2_sized shows LIMB-PATH's limb** (mesh set px2_2026-12-17), **and the limb position
+  check is back to its first form, passing at 2.61 mm against 3.5 mm** (raw distance to the crown + TPU line; 5.07 mm on
+  the 12-14 mesh). No TEMPORARY limb exemption is left. The session-2 shot drop was a frame error, fixed: 154 gr
+  11.70 → 11.94 J (rigid → crown + TPU, simulated), launch loads +0.7 %.
+- **Open: six FE studies of parts other tasks changed in the 12-17 CAD no longer map onto it** (clamp, cam, nut, sear,
+  two slider plates). Re-placing, re-solving or relabelling them is the coordinator's choice: card in session 3 below
+  (`docs/cards/LIMB-TWIN_fields.png`).
+  - Earlier (session 1) the obstacle was the limb tip model; it is solved (sessions 2-3: TipGrip in the twin's
+    draw_force and part map).
 - No CAD edit. No limit or bound changed.
 
 ## Session 2 (12-17 evening): the coordinator's answer, option (a)
@@ -68,6 +65,60 @@
   (10, 7.76) and find the CAD's 17 mm tip straight (split by the pin hole into edges < 10 mm). Then the mesh rebuild
   and the exports. That did not fit this session after the speed work.
 - No CAD edit. No limit or bound changed. The temporary limb check is still there, unchanged (3.5 mm).
+
+## Session 3 (12-17 night): shot explained and fixed, the twin on the 12-17 CAD, the limb check back to its first form
+
+- **The shot change on the crown + TPU root was a frame error, now fixed (decision 13).** The shot's tip bodies were
+  placed from the snapshot's s 182 end while the crown + TPU limb ends at s 212: 71 g per side sat 30 mm too far out.
+  With them in draw_force's own frame (simulated, p2_sized E35, same upstream as session 2's build):
+
+  | shot row | rigid (old) | crown + TPU, session 2 | crown + TPU, fixed |
+  |---|---|---|---|
+  | 154 gr bolt energy J | 11.70 | 10.92 | 11.94 |
+  | 154 gr efficiency | 0.772 | 0.707 | 0.773 |
+  | 154 gr cable Ts peak at launch N | 1364 | 1623 | 1374 |
+  | 154 gr axle peak at launch N | 1748 | 2075 | 1760 |
+  | 154 gr string Tp peak at launch N | 619 | 697 | 624 |
+  | 250 gr bolt energy J | 13.17 | 12.64 | 13.43 |
+  | 400 gr bolt energy J | 14.08 | 13.88 | 14.36 |
+  | dry fire nock speed m/s | 115.1 | 106.8 | 116.4 |
+
+  The shot now moves with the stored energy (+1.9 %): bolt energy +2.0 %, launch loads +0.7 %. Shot-only rerun:
+  `scratch/limb_twin/shot_only.py` (the build's own shot_dynamics call on a cached build's upstream).
+- **The twin is on LIMB-PATH's CAD for p2_sized: mesh set px2_2026-12-17** (decisions 14, 15). Part map: limb tips
+  0.06 mm (animated; 240 mm before), cams 0.0003 mm, lever / midarm / carriage / nut / cushions as on 12-14. The sear
+  (0.73 mm, SEAR-BUSH's new placement) and the trigger (1.72 mm, frozen on 12-14 too) do not animate; that is the
+  latch geometry's task, not this one.
+- **The limb position check is back to its pre-TWIN-MESH form** (`place_on_centreline` on `twin_pose_centreline`,
+  s from the butt, 3.5 mm) **and passes on the new fields: 2.51 mm (limbs #1, #2) and 2.61 mm (#3, #4)**, i.e. the CAD
+  limb's faces are within 0.11 mm of the simulated crown + TPU line plus half the 5 mm thickness. On the 12-14 mesh it
+  read 5.07 mm. FE-LIMB's TEMPORARY caveat is removed (`ACCURACY` gone from `docs/fe/limb/fe_limb.py`, manifest
+  re-registered); `grep -i temporary` finds no limb exemption.
+- **Not done: six FE studies of parts other tasks changed no longer map onto the 12-17 mesh** (16 targets; the other
+  91 fields were re-mapped and committed). `test_fe_export.py` and `test_fe_limb.py::test_export_all_idempotent_from_cache`
+  fail on them until they are re-placed, re-solved or relabelled. Coordinator's choice: card below.
+
+  | Study (owner) | Part | Why it no longer fits | Offset, allowed |
+  |---|---|---|---|
+  | FE-BOW shot_peak_154gr_E40_c_assembly (manifest.json) | 4 LimbClamps | clamp moved ~1 mm, turned 0.48°, reshaped (LIMB-PATH) | median 0.28 mm, 0.20 |
+  | FE-CAM latched_E35 / shot_154gr / dry_fire (TWIN-REVIEW-FIX) | LeftCam, MirrorLeftCam | cam at full draw moved 0.86 mm, turned 0.29° (LIMB-PATH's limb) | masked edge 0.46 mm, 0.30 |
+  | FE-TRIG L2_latched_600N_mu030_D2 | NutV2 | same nut (SHA-256 unchanged), turned 1.73° (SEAR-BUSH Angle3) | display mesh 0.34 mm, 0.10 |
+  | FE-TRIG L2_latched_600N_mu030_4140 | Sear | reshaped and moved (SEAR-BUSH) | masked corner 0.94 mm, 0.60 |
+  | FE-MOVE L1_cocking_MID_BR_pick_7075 | MidPlateV2 ×2 | plate reshaped | display mesh 1.17 mm, 0.10 |
+  | FE-MOVE3 moving_cocking_outplate_E40 | OutPlateV2 ×2 | plate reshaped | display mesh 1.36 mm, 0.10 |
+
+  **Card** (`docs/cards/LIMB-TWIN_fields.png`): the limbs now pass, but moving the twin to the 12-17 CAD leaves six
+  stress pictures drawn for parts that have since moved or changed. Options:
+  - (a) LIMB-TWIN re-places the three rigid moves (cam, nut, and the clamp if a rotation brings it under 0.5 mm) by
+    adding a rotation to the field placement (`translate_B` today), and re-solves the reshaped ones (sliders ×2, sear,
+    clamp) on the 12-17 parts: one or two more sessions plus Winder time; the sear is being redesigned (SEAR-7075D).
+  - (b) Show the six as "solved on the earlier part" (`allow_cad_mismatch` with a note each; the flags are in
+    `scratch/limb_twin/mismatch_flags_option.diff`) and relax `test_fe_export`'s two pins (LimbClamp on the final CAD,
+    midplate display mesh) until each owner re-solves: temporary test measures, the coordinator's call under Gabriel's
+    12-16 standing OK.
+  - (c) Keep the twin on 12-14 until those studies are redone: LIMB-TWIN cannot meet its first acceptance line.
+  - Recommendation: (a) for the cam and the nut (rigid moves of unchanged parts, no new solve) and (b) for the clamp,
+    sliders and sear until their owners re-solve on the 12-17 parts.
 
 ## Decisions
 
@@ -258,40 +309,24 @@ Shot rows (bolt gr: rigid → crown + TPU): 154 gr KE 11.70 → 10.92 J, efficie
 ## Next steps
 
 Done in this branch: cad_sync reference (session 1), FE-LIMB crown + TPU fields (session 1), draw_force `crown_tpu` +
-p2_sized on it (session 2). Left:
+p2_sized on it (session 2), shot masses in the limb frame, mesh set px2_2026-12-17 for p2_sized, 91 fields re-mapped,
+limb check back to its first form and passing, FE-LIMB caveat removed, root table stored (session 3). Left:
 
-1. **The twin build on the crown + TPU root: shot and speed.** Build: `python -m px2_twin.twin.build p2_sized`;
-   compare: `python scratch/limb_twin/compare_builds.py scratch/limb_twin/p2_sized_rigid.json <new cache json>` (the rigid
-   reference is rebuilt by `scratch/limb_twin/build_rigid.py` if scratch was cleared). Put the table in this handoff,
-   compare the build's FAIL / WARN list with the old one.
-   - **Shot first.** Explain the shot change above (−6.7 % bolt energy, +19 % launch loads) before anything else:
-     compare shot_dynamics' energy curve and moving masses on both roots (`sims.shot_dynamics.sim`, the nock-kink
-     draw_force call at line ~192), and run the exact root on one shot to rule out the table past brace.
-   - **Speed is not settled.** Session 2's p2_sized build on the crown + TPU root took about 56 min (draw_force 584 s,
-     latch hand-over 2 303 s, shot 119 s, hooks 52 s), against 13.7 min for the rigid build run beside it
-     (draw_force 167 s, latch hand-over 430 s, shot 35 s). One draw_force solve on the table took 459-487 s, against
-     225 s exact earlier on a quieter PC. The PC was heavily shared, so these times are not clean: profile one build
-     alone first (`cProfile` on `_run_uncached`, count `RootTable.eval` returning None and `RootModel.solve` calls as
-     `scratch/limb_twin/prof_full.py` does). Suspects: the exact root solve that every solved state still gets for its
-     diagnostics (hundreds of states per sweep, each 19 ms plus the record path), the stencil fill (64 grid points per
-     new cell), and the hand-over's many separate draw_force solves (`string_handover._df`). A build must stay within
-     about 2x the rigid time for the merge suite (empty cache).
-2. **Part map on the tip grip:** `tools/twin_partmap.pose_limb_tips` uses `ref["limb"]["axle_offset_local"]` (40 mm);
-   with the build on `TipGrip` it must be (10.0, 7.76) and the segment start at s 212. `limb_tip_segment` needs edges
-   of at least 10 mm, but the CAD's 17 mm tip straight is split by the pin hole: merge collinear edges across the hole
-   (same line, gap < hole diameter) before the length test.
-3. **Mesh:** `python -m tools.cad_sync cosmetic --record data/cad_sync/records/2026-12-17_limbpath.json --date 2026-12-17`
-   (session 1 built it once: guard PASS, frame 0.0002 mm), the builds that show it on `px2_2026-12-17` in
-   `meshes/index.json`, then `twin_cushions`, `checks.cam_outline`, `checks.slider_outlines`, `tools.fe.mesh_edges`,
-   `export_all` as TWIN-MESH did. Sear residual 0.73 mm (SEAR-BUSH's pose): the sear will not animate until the twin's
-   latch geometry follows SEAR-BUSH (record it; not this task's to fix).
-4. **Remove the temporary check:** `test_fields_on_all_four_limbs` back to `place_on_centreline` on
-   `twin_pose_centreline` + `s0_mm`, 3.5 mm (blob 93c35d9c form); drop `ACCURACY` in `docs/fe/limb/fe_limb.py`; re-word
-   FE-LIMB's caveat; `grep -i temporary` must find no limb exemption.
-5. **Tests whose pinned p2_sized numbers move with the root** (not run in session 2): `px2_twin/twin/test_build.py`,
-   `test_twin1b.py`, `test_twinchk.py`, `tests/test_twin_consistency.py`, `tests/test_string_model.py`,
-   `tests/test_twin_meas.py`, `tests/test_twin_api.py`. A failure that only pins the rigid p2_sized number is updated
-   old → new with this handoff as the source; any other is a finding.
+1. **The coordinator's answer on the card** (session 3 above). Then, for (a): add a rotation to the field placement in
+   `tools/fe/twin.map_to_twin` / `_is_up_to_date` / `export_all` (today `translate_B` only; nodes, peak and
+   not_converged `at_B` move with it), set it on FE-CAM's three cases (cam: rigid fit 0.295°, residual median
+   0.002 mm) and FE-TRIG's nut (1.73° about its pivot, residual 0.000 mm), then `twin.export_all()`. For (b): `git apply
+   scratch/limb_twin/mismatch_flags_option.diff` (or set `allow_cad_mismatch` + `cad_mismatch_note` on the six entries
+   by hand: manifest.json FE-BOW LimbClamp, FE-MOVE, FE-MOVE3, FE-TRIG ×2, FE-CAM ×3 with the masked edge radius) and
+   the two `test_fe_export` pins, then `twin.export_all()`. Survey without writing: `scratch/limb_twin/export_survey.py`
+   (catches each refusal; add `out_root=Path("scratch/...")` to keep data/ untouched).
+2. **Swivel rule and viewer check on px2_2026-12-17** (need a cached p2_sized build): `python -m
+   px2_twin.web.3d.checks.swivel_clearance --mesh px2_2026-12-17 --build p2_sized`, then the viewer's anim self-test
+   (`tools/cad_sync.viewer_check("px2_2026-12-17")`, build p2_sized).
+3. **Tests whose pinned p2_sized numbers move with the root:** `px2_twin/twin/test_build.py`, `test_twin1b.py`,
+   `test_twinchk.py`, `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`,
+   `tests/test_twin_api.py`. A failure that only pins the rigid p2_sized number is updated old → new with this handoff
+   as the source; any other is a finding.
 
 ## Files
 - `docs/fe/limb/fe_limb_crown.py`: the crown + TPU solve and `assemble`. `docs/fe/limb/fe_limb_results.json`: states,
@@ -300,4 +335,5 @@ p2_sized on it (session 2). Left:
 - `data/cad_sync/reference.json`, `data/cad_sync/records/2026-12-17_limbpath.json`, `tools/cad_sync.py`.
 - `tools/fe/beam.py` (field origin), `tools/fe/limb_root_twin.py` and `data/fe_fields/limb_root/twin_limb_root.json`.
 - `docs/limb_twin/plot_card.py` → `docs/cards/LIMB-TWIN_tipgrip.png`.
+- `px2_twin/sims/draw_force/sim.py` `limb_frame_cad` (session 3), `data/twin/root_table/` (stored grid), `docs/limb_twin/plot_card_fields.py` → `docs/cards/LIMB-TWIN_fields.png`.
 - `px2_twin/sims/draw_force/crown.py`, `root_table.py`, `test_root_table.py`, `sim.py` (`twin_root_option`, the table in the root shooting), `px2_twin/core/schema.py` (`root_model`), `px2_twin/twin/build.py` (`limb_root`, BUILD_VERSION 1.7.0), `data/twin/builds/p2_sized.json` (`limb_root`).
