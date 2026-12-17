@@ -62,10 +62,10 @@ tolerance, ±0.1 mm on garage-cut hardened lengths and the printed liner; D12 = 
 
 | Row | Limit | Nominal | Wide stacked | D12 stacked | Verdict | Label / source |
 |---|---|---|---|---|---|---|
-| Creep (break angle, 517 N μ0.30; 600 N lower) | ≤ 4.0° | 3.293° (600 N: 3.195°) | **3.788°** worst of 12 | D12_CREEP | pass, 0.21° | simulated, latch twin `latch_wide.py` |
-| Pull floor (517 N μ0.05) | ≥ 15 N | 19.96 N | **17.36 N** worst of 12 | D12_FLOOR | pass, 2.4 N | simulated |
+| Creep (break angle, 517 N μ0.30; 600 N lower) | ≤ 4.0° | 3.293° (600 N: 3.195°) | **3.788°** worst of 12 | 3.603° | pass, 0.21° | simulated, latch twin `latch_wide.py` |
+| Pull floor (517 N μ0.05) | ≥ 15 N | 19.96 N | **17.36 N** worst of 12 | 18.34 N | pass, 2.4 N | simulated |
 | Pull cap (600 N μ0.30 upper) | ≤ 45 N | 36.2 N | ≈ 38 N | — | pass | simulated (nominal), estimate |
-| R3 engagement | 0.8-1.0 mm | 0.908 | **0.841-0.938** | D12_R3 | pass, 0.041 mm | simulated |
+| R3 engagement | 0.8-1.0 mm | 0.908 | **0.841-0.938** | 0.865-0.936 | pass, 0.041 mm | simulated |
 | S12 pivot bore, 600 N (with bosses) | 460 MPa | **396** (404 coarse) | ≈ 435 with hole/outline tolerance (+≈10 %, estimate) | ← | pass, u 0.86 (0.95 stacked) | simulated (CalculiX 3D, contact) |
 | S12 today's sear (no boss) | 460 MPa | **471** (493 coarse) | — | — | fails, u 1.02 | simulated |
 | S9 upper cheek / F3 nose hole, 600 N | 460 / 369.8 (25k) | 374 / 313 (SEAR-7075C 2D) | +≈5 % (estimate) | ← | pass, u 0.81 / 0.85 | SEAR-7075C, carried |

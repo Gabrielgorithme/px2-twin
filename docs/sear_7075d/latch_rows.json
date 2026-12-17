@@ -171,6 +171,20 @@
    "fails": [],
    "passes": true
   },
+  "l2cad_v-1.00_c5.49_s-31.2|rest-1.55|d12": {
+   "draws": 12,
+   "creep_max_deg": 3.603,
+   "creep_margin_deg": 0.397,
+   "floor_min_N": 18.34,
+   "floor_margin_N": 3.34,
+   "R3_range_mm": [
+    0.8648,
+    0.9359
+   ],
+   "R3_margin_mm": 0.0641,
+   "fails": [],
+   "passes": true
+  },
   "l2cad_v-1.00_c5.49_s-31.2|rest-1.55|nom": {
    "draws": 0,
    "creep_max_deg": 3.293,
