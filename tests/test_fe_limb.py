@@ -146,7 +146,8 @@ def test_fields_on_all_four_limbs(part):
         # TEMPORARY (Gabriel 12-16, option (a); TWIN-MESH): the 12-14 CAD limb (CAD-TOUCH session 2) sits up to 5.95 mm
         # off FE-LIMB's simulated full-draw line, so the check measures from that line shifted onto the part's own
         # mid-surface (the re-centring tools/fe/beam.py applies, 3.5 mm bound kept) and prints the raw distance beside
-        # it. REMOVE IN LIMB-RESHAPE-CHK: once the limb is re-solved on the CAD shape, go back to the raw line.
+        # it. Temporary, removed by LIMB-TWIN (coordinator 12-17 06:55): it refreshes the limb mesh to LIMB-PATH's
+        # CAD limb, re-solves FE-LIMB on the crown + TPU root and goes back to the raw line.
         _, s_v, eta_v, shift = recentre_on_part(xy, cl, float(st["field"]["c_mm"]))
         print(f"{part} {e['load_case']}: |eta| max {np.abs(eta_v).max():.2f} mm from the re-centred line "
               f"(shift max {np.abs(shift).max():.2f} mm), raw {np.abs(eta_raw).max():.2f} mm from the beam line")
