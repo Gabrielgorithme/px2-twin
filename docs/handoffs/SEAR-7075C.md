@@ -103,7 +103,8 @@ cheek, two densities each, `cheek_fe.json`; `simulated`, calibrated on SEAR-7075
 - Why S9 dropped 23 %: SEAR-BUSH moved the axle into the cheeks, so the latch load now closes through the cheek between
   the nose dowel and the axle, not round the head.
 - A head grown 1.0 mm outward (variant "deep") was also run: its outline leaves a sharp re-entrant corner where the
-  grown band meets the old fillet (S9 921 → 1126 MPa, +22 % per halving, singular). Not judged; no route needs it
+  grown band meets the old fillet (raw S9 peak 921 → 1126 MPa, +22 % per halving, singular; 1171 MPa as the
+  scaled row in `latch_rows.json`). Not judged; no route needs it
   (`latch_rows.json` S9_note). It would add 0.026° to the creep margin.
 - S12 is the one latch row this study cannot close in 2D: the 3D bore peak comes from the pin's bending in the bore. A
   3D run of today's sear in 7075 is the next check (ideas).
