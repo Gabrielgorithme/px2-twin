@@ -98,7 +98,16 @@ wrapped and each upload matched by size to the scene's buffers (`scratch/fe_cost
    signature and becomes stricter in the same way).
 
 ## Tests
-TESTS_LINE
+All with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest`, one at a time, CPU 80-100 % from other agents:
+- `tests/test_twin_api.py`: 16 passed, 1 failed under load (`test_cache_memory_disk_and_timings`, cached hit 1.079 s
+  vs 1.0 s); rerun alone: passed (0.868 s). This task does not change the timeline route (its kept gzip bytes pass
+  through the middleware as before). New here: `test_binaries_are_served_precompressed_from_a_cache` and
+  `test_fe_fields_answer_is_cached_and_a_changed_file_changes_it` (a changed FE meta file changes the answer).
+- `px2_twin/web/3d/test_perf.py`: the browser harness failed once with the PC at 100 % CPU (ratio_fe_on_vs_off 1.172;
+  every counter at 0) and passed alone on the same code (1.110); the 4 other tests passed. An earlier harness run, on
+  the server change alone, stopped at its warm-up request with HTTP 500 (the same request answered 200 in-process); the
+  two later runs warmed fine.
+- `tests/test_line_endings.py`: 4 passed.
 
 ## Ideas (not done)
 - FE full's frame cost is mostly its 520k display-mesh triangles and the mode-3 moving-field loop per vertex; a
