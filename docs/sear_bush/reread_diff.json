@@ -1,0 +1,44 @@
+{
+ "old": "2026-12-16_searbush.json",
+ "new": "2026-12-16_searbush4.json",
+ "tolerances": {
+  "mass_g": 1e-05,
+  "volume_mm3": 0.001,
+  "com_mm": 0.0001,
+  "box_mm": 0.0001,
+  "cylinders": 1e-05,
+  "transform": 1e-05
+ },
+ "parts_old": 120,
+ "parts_new": 120,
+ "changed": {
+  "EccentricBush": {
+   "mass_g": [
+    0.388042,
+    0.378395
+   ],
+   "volume_mm3": [
+    138.0932,
+    134.6602
+   ],
+   "com_mm": [
+    [
+     3.36029,
+     0.12398,
+     0.0
+    ],
+    [
+     3.27769,
+     0.09693,
+     0.0344
+    ]
+   ]
+  }
+ },
+ "whats_wrong_new": [],
+ "step_new": {
+  "path": "C:\\Users\\gabri\\OneDrive\\PX2\\STEP\\PX2_2026-12-16_b.STEP",
+  "bytes": 17744175,
+  "sha256": "ea6df8a3f8b269daeb227bd4a5b1bb88ef69c8ef2e5da18f0ef3de33e653fedb"
+ }
+}

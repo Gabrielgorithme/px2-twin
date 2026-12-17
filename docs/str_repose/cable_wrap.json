@@ -1,0 +1,51 @@
+{
+ "source_cases": "sized_crowntpu_E37_t0.71",
+ "wrap_len_mm": {
+  "brace": 18.0335,
+  "full": 33.4158
+ },
+ "track_points": 1375,
+ "track_total_len_mm": 63.026268130284876,
+ "track_radius_mm": {
+  "min": 10.620999999999999,
+  "max": 10.621000000000002
+ },
+ "2026-12-12": {
+  "groove_cut_z_B": 21.28,
+  "rim_cut_z_B": 23.18
+ },
+ "2026-12-14": {
+  "groove_cut_z_B": 21.28,
+  "rim_cut_z_B": 23.38
+ },
+ "groove_floor_under_wrapped_arc": {
+  "track_radius_mm": 10.621,
+  "r_12_14": {
+   "min": 9.474473249296448,
+   "max": 9.50109569768574
+  },
+  "r_12_12_where_grooved": {
+   "min": 9.474473249296448,
+   "max": 9.500797393237999,
+   "s_from_mm": 3.8551238419670133
+  },
+  "r_12_12_before_groove": {
+   "s_range_mm": [
+    0.0,
+    3.8300905702659285
+   ],
+   "r_min": 10.980809235127373,
+   "angle_deg": [
+    140.66171505739365,
+    120.00000000000004
+   ]
+  },
+  "max_change_where_both_grooved_mm": 0.01516785963684697
+ },
+ "bound_12_12_vs_12_14_cable_mm": {
+  "arc_rad": 0.3606149568604076,
+  "rim_above_track_mm": 0.36650792626284634,
+  "length_if_cord_rode_the_12_12_rim_mm": 0.1321682400182738,
+  "note": "upper bound: the 12-12 CAD had the plain rim R10.99 over this arc (no groove at z 21.28); a cord riding it would sit (R10.99 - track R) further out over this angle. The twin's track never had it."
+ }
+}

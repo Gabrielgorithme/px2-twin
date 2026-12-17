@@ -602,7 +602,8 @@
    ],
    "used_by": [
     "latch_contact sear profile (TRIG-FIX spec) and TRIG-CHK1 contact stress",
-    "drift sear_pivot, sear_material, pack_sear_material"
+    "drift sear_pivot, sear_material, pack_sear_material",
+    "SEAR-BUSH latch twin for the as-built roller (docs/sear_bush/bush_twin.py design l2cad_v-0.52_c2.8_s-14.0, the cheek lug as built and the twin re-read of 12-16 (docs/sear_bush/reread_check.json): DIN 179 A 4 x 7 bush cut to 6.0 on 9 x Ø1 x 5.8 needles, Ø2 x 10.3 axle in the cheeks, rest -0.80 deg, close stop +4.83 deg, sear spring -14 N mm at the latch; rows docs/sear_bush/bush_twin.json)"
    ],
    "drift_keys": [
     "sear_pivot",
@@ -632,7 +633,8 @@
     "TRIG-CHK1 finger groove window",
     "SAFE-NEW safety tooth and keyhole",
     "drift trigger_pivot, trigger_blade_R_range",
-    "the twin's part map (trigger, static: 1.566 mm residual)"
+    "the twin's part map (trigger, static: 1.566 mm residual)",
+    "SEAR-BUSH roller pocket regenerated for the Ø7 bush (TRIG-FIX generator st_roller_clear, sear -42..2 x trigger 0..16 deg + 0.3; docs/cad/SEAR-BUSH.md)"
    ],
    "drift_keys": [
     "trigger_pivot",
@@ -838,6 +840,8 @@
    "LoadCableM_ext",
    "LoadCableP_ext",
    "LoadPrimaryString_ext",
+   "M2 Washer",
+   "M2x10",
    "M2x4 SetScrew",
    "M3 4mm Thick Spacer",
    "M3 Nut",
@@ -872,7 +876,8 @@
    "FrontSpacer, FrontLock": "TWIN-12: still grey in the effort view (no model)",
    "HandleStock": "excluded from the BOM (CAD-03)",
    "fasteners": "standard hardware with no sizing row (the sized ones, M6x16 Countersunk, M2.5x16, M4x14, are in 'parts')",
-   "DIN6799_EClip_2mm, M2x4 SetScrew": "CAD-E bolt-hold hardware (pivot pin clip, bracket set screw): standard parts with no sizing row; the BOLT-G retention reads the arm, pivot, bracket and spring (registry BoltHoldArm), not these (CAD-SYNC2)"
+   "DIN6799_EClip_2mm, M2x4 SetScrew": "CAD-E bolt-hold hardware (pivot pin clip, bracket set screw): standard parts with no sizing row; the BOLT-G retention reads the arm, pivot, bracket and spring (registry BoltHoldArm), not these (CAD-SYNC2)",
+   "M2x10": "PINS-SIMPLE bolt-hold pivot screw (M2 x 10 socket head, tapped into the BoltHoldBracket ear; replaces the 2x10 Dowel-1 pivot and the DIN 6799 e-clip). Standard part with no sizing row; the pivot position BOLT-G reads is unchanged (registry BoltHoldArm)"
   }
  }
 }

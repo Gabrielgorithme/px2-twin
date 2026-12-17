@@ -10,6 +10,7 @@ carriage_statics and latch_contact, E 35, simulated) for the cases table only; k
 lever pivot reaction ratio (from carriage_statics, stated per row).
 
     python docs/twin/hand_rows.py   -> docs/twin/hand_rows.json
+    python docs/twin/hand_rows.py --recorded   (E37-SWITCH: recompute the cases from the recorded E 35 loads, no build)
 
 Frame B, mm, N, MPa. Nothing here is measured or validated. Results, not redesign: a utilisation above 1 is reported.
 """
@@ -675,18 +676,27 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
     return R, geo
 
 
-def main() -> dict:
-    loads = build_loads()
-    rho = pivot_ratio(loads["points"], lever_geometry())
-    R, geo = rows(loads["K_uneven"], rho)
+def main(recorded: bool = False) -> dict:
+    """recorded (E37-SWITCH): keep the rows, geometry and E 35 load cases already in hand_rows.json and recompute only
+    the cases from them (no build re-run), so a change of the scaled design case moves nothing else."""
+    if recorded:
+        rec = json.loads(OUT.read_text(encoding="utf-8"))
+        loads = {"K_uneven": rec["K_uneven"], "source": rec["load_source"], "cases": rec["load_cases"]}
+        rho, geo = rec["lever_pivot_ratio"], rec["geometry"]
+        R = [dict(r) for r in rec["rows"]]  # key order kept; cases and worst_case are recomputed below
+    else:
+        loads = build_loads()
+        rho = pivot_ratio(loads["points"], lever_geometry())
+        R, geo = rows(loads["K_uneven"], rho)
     cases = loads["cases"]
-    static = ["full_draw_hooks_E35", "rear_stop_E35", "hand_peak_hooks_E35", "rear_stop_E40x", "hand_peak_hooks_E40x"]
+    static = ["full_draw_hooks_E35", "rear_stop_E35", "hand_peak_hooks_E35", "rear_stop_E37x", "hand_peak_hooks_E37x"]
     case_by_load = {"midarm_N": static, "hand_N": static, "slot_front_N": static, "slot_rear_N": static,
                     "nut_string_N": ["latched_build_E35", "latch_517N", "latch_600N"]}
-    e40 = 40.0 / 35.0
+    # E37-SWITCH (DESIGN_LOCK 2, Gabriel 12-14 "E37"; was E40 x 40/35): the design case is E 37, the E 35 loads x 37/35
+    e_design = 37.0 / 35.0
     extra = {"latch_517N": {"nut_string_N": 517.0}, "latch_600N": {"nut_string_N": 600.0},
-             "rear_stop_E40x": {k: v * e40 for k, v in cases["rear_stop_E35"].items() if k != "draw_mm"},
-             "hand_peak_hooks_E40x": {k: v * e40 for k, v in cases["hand_peak_hooks_E35"].items() if k != "draw_mm"}}
+             "rear_stop_E37x": {k: v * e_design for k, v in cases["rear_stop_E35"].items() if k != "draw_mm"},
+             "hand_peak_hooks_E37x": {k: v * e_design for k, v in cases["hand_peak_hooks_E35"].items() if k != "draw_mm"}}
     for r in R:
         r["k"] = float(r["k"])
         r["cases"] = {}
@@ -703,7 +713,7 @@ def main() -> dict:
                    "(picked build, E 35; latch cases at 517 / 600 N of string force scaled by the latched statics); "
                    "methods and allowables assumed (hand formulas, AS-SIZE material table and the handoffs named per row). "
                    "Nothing measured or validated.",
-        note="Cases *_E40x: the E 35 loads x 40/35 (assumed, as AS-SIZE and BAL-04 do). latch_517N / latch_600N are string forces "
+        note="Cases *_E37x: the E 35 loads x 37/35, the design case E 37 (DESIGN_LOCK 2, E37-SWITCH; was *_E40x x 40/35; linear scaling assumed, as AS-SIZE and BAL-04 do). latch_517N / latch_600N are string forces "
              "on the nut (DESIGN_LOCK 2 nominal and hard limit).",
         loads={
             "midarm_N": "carriage_statics C_N (contract force midarm_on_carriage)",
@@ -734,7 +744,7 @@ def main() -> dict:
 
 
 VALID = {
-    "midarm_N": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No "
+    "midarm_N": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No "
                 "shot load path: the carriage carries no string after the nut holds it",
     "hand_N": "cocking stroke on the hooks and the rear stop (carriage_statics); no shot load path",
     "slot_front_N": "cocking stroke and the rear stop (carriage_statics); no shot load path",
@@ -780,7 +790,7 @@ def effort_table(out: dict) -> dict:
 
 
 if __name__ == "__main__":
-    res = main()
+    res = main(recorded="--recorded" in sys.argv)
     for r in res["rows"]:
         c = r["cases"][r["worst_case"]]
         print(f"{r['id']:38s} k {r['k']:.6f}  {r['worst_case']:22s} L {c['load']:8.1f}  s {c['stress']:8.2f} / "
