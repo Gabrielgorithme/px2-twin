@@ -52,7 +52,7 @@ def twin_server():
         kill_tree(srv)
 
 
-TOY_PACK_PARTS = ("cocking", "lever")  # what toy/mode.js enterPlay() fetches
+TOY_PACK_PARTS = ("cocking", "lever", "latch")  # what toy/mode.js enterPlay() fetches (latch since TOY-LATCH)
 TOY_PACK_TIMEOUT_S = 3600.0  # a cold lever bake: 2419 s was the slowest seen on a loaded PC (a warm-up, not a budget)
 _toy_warm: dict[str, float] = {}
 
