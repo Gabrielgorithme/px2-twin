@@ -11,6 +11,10 @@ every Play click started another bake and the server stopped answering its other
   cache); when the child has written the pack, the request serves it from disk like any cached pack;
 - the server starts the default build's bake itself once its twin build is warm (``warm_after``, off with
   ``PX2_TWIN_WARM=0`` or ``PX2_TOY_WARM=0``), so the first Play click usually finds the pack ready;
+- the twin's own build warm-ups come first (rework 12-17: after a code change every build is cold, and the warm-up
+  bake started beside the p2_pick warm-up the test server asks for next, which then missed its 600 s): the warm-up
+  bake waits until no build has been warming for ``QUIET_S``, and while any build of the service warms, the bake
+  child is suspended and resumed after (reported as ``paused`` in the 202);
 - the child runs ``toy_pack.get_pack`` unchanged: the pack's bytes are those of the in-request bake.
 
 This module lives outside core/twin/sims/effort on purpose: it is not part of the build's code fingerprint, so it does
@@ -32,6 +36,8 @@ REPO = Path(__file__).resolve().parents[2]
 BACKGROUND_PARTS = ("lever",)  # measured 12-16: lever 827 s cold (pure Python); cocking 0.1 s, served in the request
 RETRY_AFTER_S = 2
 STALE_LOCK_S = 3 * 3600.0  # a lock file older than this, whose process is gone, is someone's crash: taken over
+QUIET_S = 15.0  # the warm-up bake starts once no twin build has warmed for this long (a page asks for its build
+                # within a second or two of the previous one being ready: the test server asks p2_pick right after)
 
 
 def child_command() -> list[str]:
@@ -39,6 +45,33 @@ def child_command() -> list[str]:
     replaces it in the tests only (px2_twin/web/3d/checks/fake_toy_bake.py: a CPU-bound stand-in of known length)."""
     env = os.environ.get("PX2_TOY_BAKE_CHILD")
     return list(json.loads(env)) if env else [sys.executable, "-m", "px2_twin.api.toy_bake"]
+
+
+def _tree(pid: int) -> list[Any]:
+    """The process and its children (the venv's python.exe is a launcher that starts the real interpreter)."""
+    try:
+        import psutil
+
+        p = psutil.Process(pid)
+        return [p, *p.children(recursive=True)]
+    except Exception:  # noqa: BLE001  (gone, or no psutil)
+        return []
+
+
+def _suspend(pid: int, on: bool) -> None:
+    for p in _tree(pid):
+        try:
+            p.suspend() if on else p.resume()
+        except Exception:  # noqa: BLE001  (ended meanwhile)
+            pass
+
+
+def warming_builds(service: Any) -> list[str]:
+    """The builds the twin service is warming right now (its warm threads), [] for a service without them."""
+    try:
+        return [n for n in list(getattr(service, "_threads", {})) if service.state(n) == "warming"]
+    except Exception:  # noqa: BLE001
+        return []
 
 
 def _pid_alive(pid: int) -> bool:
@@ -57,6 +90,8 @@ class ToyBaker:
         self._lock = threading.Lock()
         self._jobs: dict[tuple[str, str], dict[str, Any]] = {}
         self.started = 0  # bakes this process started (tests: a second request starts none)
+        self.service: Any = None  # the twin service whose build warm-ups pause the bakes (set by warm_after)
+        self.pauses = 0  # times a bake was suspended for a build warm-up (tests)
 
     # ------------------------------------------------------------------------------------------------ state
     def status(self, build: str, part: str) -> dict[str, Any]:
@@ -66,7 +101,7 @@ class ToyBaker:
         path, _ = pack_path(build, part)
         with self._lock:
             job = self._jobs.get((build, part))
-            if path.exists():
+            if _readable(path):
                 return {"status": "ready", "build": build, "part": part}
             if job is None:
                 return {"status": "cold", "build": build, "part": part}
@@ -79,6 +114,8 @@ class ToyBaker:
         out = {"status": "failed" if job.get("error") else "baking", "build": job["build"], "part": job["part"],
                "elapsed_s": round(time.time() - job["t0"], 1), "expected_s": job.get("expected_s"),
                "retry_after_s": RETRY_AFTER_S, "by": job["by"]}
+        if job.get("paused"):
+            out["paused"] = f"the twin is loading build {job['paused']} first"
         if job.get("error"):
             out["error"] = job["error"]
         return out
@@ -90,7 +127,7 @@ class ToyBaker:
 
         path, _ = pack_path(build, part)
         with self._lock:
-            if path.exists():
+            if _readable(path):
                 self._jobs.pop((build, part), None)
                 return {"status": "ready", "build": build, "part": part}
             job = self._jobs.get((build, part))
@@ -101,6 +138,7 @@ class ToyBaker:
                     self._jobs.pop((build, part), None)
                     _drop_lock(job)
                 elif job.get("proc") is not None and job["proc"].poll() == 0 and not path.exists():
+                    # (a pack that exists but is not readable yet, a virus scan holding the new file, waits a poll)
                     self._jobs.pop((build, part), None)
                     _drop_lock(job)
                     st = {**st, "status": "failed", "error": f"bake ended without writing {path.name}: "
@@ -143,13 +181,30 @@ class ToyBaker:
         threading.Thread(target=self._reap, args=(job,), name=f"toy-bake-{build}-{part}", daemon=True).start()
         return self._job_status(job)
 
-    def _reap(self, job: dict[str, Any]) -> None:
-        job["proc"].wait()
+    def _reap(self, job: dict[str, Any], poll_s: float = 1.0) -> None:
+        """Wait for the bake; meanwhile suspend it while the twin service warms a build, resume it after."""
+        proc = job["proc"]
+        while True:
+            try:
+                proc.wait(poll_s)
+                break
+            except subprocess.TimeoutExpired:
+                pass
+            busy = warming_builds(self.service) if self.service is not None else []
+            if busy and not job.get("paused"):
+                job["paused"] = busy[0]
+                self.pauses += 1
+                _suspend(proc.pid, True)
+            elif not busy and job.get("paused"):
+                job["paused"] = None
+                _suspend(proc.pid, False)
         _drop_lock(job)
 
-    def warm_after(self, service: Any, build: str, poll_s: float = 2.0, give_up_s: float = 3600.0) -> None:
-        """Start the build's background packs once the twin service has warmed the build (so the two do not fight for
-        the CPU at server start)."""
+    def warm_after(self, service: Any, build: str, poll_s: float = 2.0, give_up_s: float = 3600.0,
+                   quiet_s: float = QUIET_S) -> None:
+        """Start the build's background packs once the twin service has warmed the build and no other build has
+        warmed for ``quiet_s`` (so the bake does not fight a twin warm-up for the CPU)."""
+        self.service = service
 
         def go() -> None:
             t_end = time.time() + give_up_s
@@ -157,6 +212,11 @@ class ToyBaker:
                 time.sleep(poll_s)
             if service.state(build) != "ready":
                 return
+            t_quiet = time.time()
+            while time.time() < t_end and time.time() - t_quiet < quiet_s:
+                if warming_builds(service):
+                    t_quiet = time.time()
+                time.sleep(min(poll_s, quiet_s))
             for part in BACKGROUND_PARTS:
                 try:
                     self.ensure(build, part)
@@ -171,13 +231,27 @@ class ToyBaker:
             for job in self._jobs.values():
                 p = job.get("proc")
                 if p is not None and p.poll() is None:
-                    p.terminate()
+                    for q in reversed(_tree(p.pid)):  # the launcher's interpreter too, suspended or not
+                        try:
+                            q.kill()
+                        except Exception:  # noqa: BLE001
+                            pass
                     try:
                         p.wait(10)
                     except subprocess.TimeoutExpired:
                         p.kill()
                     _drop_lock(job)
             self._jobs.clear()
+
+
+def _readable(path: Path) -> bool:
+    """The pack is on disk and can be opened (just after the child's rename, Windows may hold it a moment: 12-17,
+    a PermissionError reading a pack the fake bake had just moved into place)."""
+    try:
+        with open(path, "rb"):
+            return True
+    except OSError:
+        return False
 
 
 def _read_lock(lockfile: Path) -> dict[str, Any]:
@@ -197,6 +271,8 @@ def _foreign_alive(lockfile: Path) -> bool:
     pid = info.get("pid")
     if pid is None:  # being written by its owner right now
         return time.time() - lockfile.stat().st_mtime < 30
+    if info.get("server_pid") and not _pid_alive(int(info["server_pid"])) and _pid_alive(int(pid)):
+        _suspend(int(pid), False)  # its server is gone: never leave its bake suspended, let it finish the pack
     return _pid_alive(int(pid))
 
 

@@ -20,13 +20,13 @@ from px2_twin.twin.defaults import DEFAULT_BUILD
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
-from headless_dump import WARM_TIMEOUT_S, kill_tree, wait_build  # noqa: E402
+from headless_dump import WARM_TIMEOUT_S, kill_tree, wait_build, wait_toy_pack  # noqa: E402
 
 
 @pytest.fixture(scope="session")
 def twin_server():
     """Base URL of a running app server whose default build (p2_sized since TWIN-FIX3) and p2_pick, which the tests
-    name, are warm."""
+    name, are warm, and the default build's lever pack (Play) is baked."""
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -36,6 +36,9 @@ def twin_server():
     try:
         wait_build(base, DEFAULT_BUILD, WARM_TIMEOUT_S, srv)  # the server warms its default in the background at start (TWIN-6)
         wait_build(base, "p2_pick", WARM_TIMEOUT_S, srv)  # the pages the tests open name p2_pick
+        # TOY-PLAY-FIX: Play needs the default build's lever pack, baked once per build by the server's warm-up (minutes
+        # after a code change); the Play tests' page limits are for the page, as warm_run does for a cold solve
+        wait_toy_pack(base, DEFAULT_BUILD, "lever", srv=srv)
         yield base
     finally:
         kill_tree(srv)

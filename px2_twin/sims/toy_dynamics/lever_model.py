@@ -661,24 +661,14 @@ def lever_context(name: str) -> dict[str, Any]:
 
 
 def _probe_string(ctx: dict[str, Any], xRs: list[float]) -> list[dict[str, float]]:
-    """draw_force solved with the string on the hooks at rear-pin x (TOY-TAB's call): string force and energy.
-
-    TOY-PLAY-FIX: each call runs draw_force's whole sweep (about a minute; cam_polylines turns its memo off), then
-    marches every probe on its own from the sweep's nearest solved point (draw_force _solve_raw step 5), so a probe's
-    result does not depend on the other probes of the call. The results are kept per rear-pin x in ctx
-    ("probe_memo"): an x asked again, or fetched before in a batch (prefetch_statics), costs no sweep and has the
-    same bits."""
+    """draw_force solved with the string on the hooks at rear-pin x (TOY-TAB's call): string force and energy."""
     from px2_twin.sims.draw_force.sim import DrawForceSim
     from px2_twin.twin.build import _v, cam_polylines
 
     raw, defn, design = ctx["raw"], ctx["defn"], ctx["design"]
-    memo = ctx.setdefault("probe_memo", {})
     hx = float(design.carriage.hx)
     xc = raw["x_catch"]
-    want = list(dict.fromkeys(x for x in xRs if x < xc - 1e-9 and x not in memo))
-    ub = float(raw["df"]["brace"]["U_J"])
-    if not want:
-        return [memo.get(x, {"F": 0.0, "U": ub}) for x in xRs]
+    want = [x for x in xRs if x < xc - 1e-9]
     sxs = [float(x + hx) for x in want]
     out, probes = DrawForceSim().solve_at_string_x(design, ctx["cad"], sxs,
                                                    length_kink_y=float(_v(defn, "length_kink_y")),
@@ -689,9 +679,8 @@ def _probe_string(ctx: dict[str, Any], xRs: list[float]) -> list[dict[str, float
         if p is None:
             raise RuntimeError(f"draw_force did not converge on the hooks at rear pin x {x:.4f}")
         got[x] = {"F": float(p.hook_N), "U": float(p.U_J)}
-    memo.update(got)
-    ctx["probe_sweeps"] = ctx.get("probe_sweeps", 0) + 1
-    return [memo.get(x, {"F": 0.0, "U": ub}) for x in xRs]
+    ub = float(raw["df"]["brace"]["U_J"])
+    return [got.get(x, {"F": 0.0, "U": ub}) for x in xRs]
 
 
 def _statics(design: Any, xR: float, F: float, mu: float) -> dict[str, float]:
@@ -909,25 +898,11 @@ def held_angles(P: Tables, n: int = 20) -> list[float]:
     return [float(v) for v in np.linspace(P.th_catch + math.radians(3.5), P.th_rear - math.radians(3.5), n)]
 
 
-def held_runs(P: Tables, scheme: str | None = None) -> dict[str, list[dict[str, float]]]:
-    """The held lever at held_angles, pulled up to them and let down to them (hold_at)."""
+def held_check(ctx: dict[str, Any], P: Tables, scheme: str | None = None) -> dict[str, Any]:
     angs = held_angles(P)
-    return {sense: [hold_at(P, a, sense, scheme=scheme) for a in angs] for sense in ("pull", "return")}
-
-
-def prefetch_statics(ctx: dict[str, Any], runs: list[dict[str, list[dict[str, float]]]]) -> None:
-    """TOY-PLAY-FIX: the string force at every angle of several held checks in ONE draw_force sweep (_probe_string's
-    memo); statics_at then finds them there. Same bits as one sweep per check (the probes are independent)."""
-    kin = ctx["kin"]
-    _probe_string(ctx, [kin.pose(float(r["th"]), "hooks")["xR"] for rr in runs for hs in rr.values() for r in hs])
-
-
-def held_check(ctx: dict[str, Any], P: Tables, scheme: str | None = None,
-               runs: dict[str, list[dict[str, float]]] | None = None) -> dict[str, Any]:
-    runs = held_runs(P, scheme) if runs is None else runs
     out = {}
     for sense in ("pull", "return"):
-        hs = runs[sense]
+        hs = [hold_at(P, a, sense, scheme=scheme) for a in angs]
         ref = statics_at(ctx, [r["th"] for r in hs])
         errs = [abs(r["hand_N"] - q[sense + "_hand"]) for r, q in zip(hs, ref)]
         out[sense] = {"max_err_N": max(errs), "at_deg": math.degrees(hs[int(np.argmax(errs))]["th"]),
@@ -1142,13 +1117,10 @@ def invariance(ctx: dict[str, Any], pack: dict[str, Any], scheme: str | None = N
     P0 = Tables(pack)
     out = {"variants": {}}
     base_ev = None
-    variants = {label: _scaled(P0, inertia_scale=isc, hand_scale=hsc)
-                for label, isc, hsc in (("nominal", 1.0, 1.0), ("inertia_x0.5", 0.5, 1.0), ("inertia_x2", 2.0, 1.0),
-                                        ("hand_x0.1", 1.0, 0.1), ("hand_x10", 1.0, 10.0))}
-    runs = {label: held_runs(P, scheme) for label, P in variants.items()}
-    prefetch_statics(ctx, list(runs.values()))  # TOY-PLAY-FIX: one draw_force sweep for the five variants
-    for label, P in variants.items():
-        hc = held_check(ctx, P, scheme, runs[label])
+    for label, isc, hsc in (("nominal", 1.0, 1.0), ("inertia_x0.5", 0.5, 1.0), ("inertia_x2", 2.0, 1.0),
+                            ("hand_x0.1", 1.0, 0.1), ("hand_x10", 1.0, 10.0)):
+        P = _scaled(P0, inertia_scale=isc, hand_scale=hsc)
+        hc = held_check(ctx, P, scheme)
         r = release(P, P.th_rear, H_STEP_S, scheme)
         ev = {e[0]: e for e in r["state"]["events"]}
         angles = {"catch_deg": math.degrees(P.th_catch), "stow_stop_deg": math.degrees(r["state"]["th"]),
@@ -1230,13 +1202,11 @@ def analyse(ctx: dict[str, Any], pack: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     sweeps = {sc: tstep_sweep(P, sc) for sc in SCHEMES}
     stab = {}
-    held_by_sc = {sc: held_runs(P, sc) for sc in SCHEMES}
-    prefetch_statics(ctx, list(held_by_sc.values()))  # TOY-PLAY-FIX: one draw_force sweep for both schemes
     for sc in SCHEMES:
         tor = [torture(P, sc, h, k) for h in (50e-6, 1e-3, 5e-3) for k in (1.0, 100.0)]
         fc = frame_check(P, sc)
         still = [hold_at(P, a, "pull", scheme=sc)["w"] for a in held_angles(P, 5)]
-        held = held_check(ctx, P, sc, held_by_sc[sc])
+        held = held_check(ctx, P, sc)
         ok = (all(t["finite"] and t["inside"] and t["max_ledger_J"] <= LEDGER_TOL_J for t in tor)
               and fc["max_rel_diff"] <= T_PORT_REL and all(w == 0.0 for w in still)
               and max(held["pull"]["max_err_N"], held["return"]["max_err_N"]) <= 0.1)

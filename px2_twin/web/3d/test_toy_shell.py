@@ -466,6 +466,58 @@ def test_toy_warm_starts_the_lever_bake_once(tmp_path, monkeypatch):
         baker.stop()
 
 
+def test_bake_yields_to_twin_warm_ups(tmp_path, monkeypatch):
+    """Rework 12-17: the twin's build warm-ups come first. The warm-up bake waits until no build has warmed for
+    quiet_s; a bake running when a build starts to warm is suspended (its whole process tree) and resumed after."""
+    from px2_twin.api import toy_bake
+    from px2_twin.twin import toy_pack
+
+    src = _real_lever_pack()
+    if src is None:
+        pytest.skip("no lever pack baked on this machine yet")
+    target = tmp_path / "p2_sized_pause_toy_lever_1.0.0.json"
+    monkeypatch.setattr(toy_pack, "pack_path", lambda n, p: (target, "test-key"))
+    for k, v in _fake_env(tmp_path, src, 6.0).items():
+        monkeypatch.setenv(k, v)
+
+    class Svc:  # p2_sized ready; p2_pick warming while ``busy`` is set
+        busy = True
+        _threads = {"p2_sized": None, "p2_pick": None}
+
+        def state(self, name):
+            return "warming" if (name == "p2_pick" and self.busy) else "ready"
+
+    svc = Svc()
+    baker = toy_bake.ToyBaker()
+    try:
+        baker.warm_after(svc, "p2_sized", poll_s=0.05, quiet_s=0.5)
+        time.sleep(2.0)
+        assert baker.started == 0, "no warm-up bake while a build warms"
+        svc.busy = False
+        t_end = time.time() + 30
+        while baker.started == 0 and time.time() < t_end:
+            time.sleep(0.05)
+        assert baker.started == 1
+        time.sleep(1.0)
+        svc.busy = True  # a page asks for another build while the bake runs
+        t_end = time.time() + 10
+        while not baker.ensure("p2_sized", "lever").get("paused") and time.time() < t_end:
+            time.sleep(0.1)
+        st = baker.ensure("p2_sized", "lever")
+        assert st["status"] == "baking" and "p2_pick" in st.get("paused", ""), st
+        assert toy_bake._tree(baker._jobs[("p2_sized", "lever")]["proc"].pid)  # (Windows reports a suspended
+        time.sleep(8.0)  # process as running: the proof is that in 8 s, longer than the 6 s bake, it writes nothing)
+        assert not target.exists()
+        svc.busy = False
+        t_end = time.time() + 60
+        while not target.exists() and time.time() < t_end:
+            time.sleep(0.2)
+        assert target.exists() and baker.started == 1 and baker.pauses == 1
+        print("TOY-PLAY-FIX bake paused once for a build warm-up, resumed, pack written")
+    finally:
+        baker.stop()
+
+
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
 def test_play_first_use_from_empty_toy_cache(twin_server, tmp_path):
     """The real first-use path: a server whose toy cache is empty (its build cache holds the build, no toy pack).
