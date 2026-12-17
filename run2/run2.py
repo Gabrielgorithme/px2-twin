@@ -51,6 +51,7 @@ STATE = os.path.join(ROOT, "run2_state")
 WT_DIR = os.path.join(ROOT, "wt2")
 MERGE_WT = os.path.join(WT_DIR, "merge")
 FULL_WT = os.path.join(WT_DIR, "full")      # the background full suite's worktree, detached at main
+PREWARM_WT = os.path.join(WT_DIR, "prewarm")    # the post-merge twin pre-warm's worktree, detached at main's new tip
 STOP, STOP_NOW = os.path.join(STATE, "STOP"), os.path.join(STATE, "STOP_NOW")
 INBOX = os.path.join(STATE, "inbox")
 QUEUE_PATH = os.path.join(HERE, "QUEUE.json")
@@ -67,6 +68,9 @@ MERGE_WAIT: dict[str, dict] = {}    # audited tasks whose thread waits for the m
 MERGE_WAIT_LOCK = threading.Lock()
 MERGE_NOW: dict = {}                # the train in the merge worktree right now, for live.json
 MERGE_FRONT: list[str] = []         # tasks put off by a train ("waits for the next train"): first in the next one
+PREWARM: dict = {}                  # post-merge twin pre-warm: {"running": sha, "next": main's newest sha after it}
+PREWARM_LOCK = threading.Lock()
+PREWARM_STOP = threading.Event()    # set at the end of the run: a pre-warm under way is stopped
 TEST_LOCK = threading.Lock()
 TEST_WANT = [0]                     # test runs waiting for TEST_LOCK or TARGETED_LOCK: the background full suite yields to them
 TEST_WANT_LOCK = threading.Lock()
@@ -372,15 +376,22 @@ def progress_watch(settings: dict, what: str, cwd: str, tests: list[str] | None 
 
 
 def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None,
-             progress=None, stall_s: float = 0, extend: dict | None = None) -> tuple[int, str, str, str]:
+             progress=None, stall_s: float = 0, extend: dict | None = None, low_priority: bool = False,
+             abort: threading.Event | None = None) -> tuple[int, str, str, str]:
     """Run to the end, to the time limit, to a stall or to STOP_NOW. Output goes to files, never to pipes, and the
     whole process tree is killed on the way out, so a grandchild can neither block us nor outlive the session.
     `progress()` returns the time of the last sign of life; with `stall_s`, a process silent that long is killed.
     `extend` (progress_watch): at the time limit the tree is watched instead of killed; CPU time up by extend["cpu"]
     s or more output moves the limit by extend["slice"] s (at most extend["factor"] x timeout_s in all); nothing
     for extend["idle"] s is a real timeout (hung). Returns (rc, stdout, stderr, flag) with flag in ok / timeout /
-    stalled / stopped."""
+    stalled / stopped. `low_priority`: the tree runs at BELOW_NORMAL priority (nice 10 elsewhere). `abort`: an
+    event that stops it like STOP_NOW."""
     kw = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+    if low_priority:
+        if os.name == "nt":
+            kw["creationflags"] |= subprocess.BELOW_NORMAL_PRIORITY_CLASS
+        else:
+            kw["preexec_fn"] = lambda: os.nice(10)
     with tempfile.TemporaryFile() as fo, tempfile.TemporaryFile() as fe:
         p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=fo, stderr=fe, env=env, **kw)
         t0, flag, last, checked = time.time(), "ok", time.time(), 0.0
@@ -440,7 +451,7 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
                     flag = "timeout"
                 elif stall_s and progress and now - last > stall_s:
                     flag = "stalled"
-                elif os.path.exists(STOP_NOW):
+                elif os.path.exists(STOP_NOW) or (abort is not None and abort.is_set()):
                     flag = "stopped"
                 else:
                     continue
@@ -1843,7 +1854,8 @@ PREWARM_SCRIPT = ("import sys, time\n"
                   "    print(f'PREWARM {name} {time.time() - t:.1f}', flush=True)\n")
 
 
-def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float) -> tuple[str, float, str]:
+def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float, low_priority: bool = False,
+                   abort: threading.Event | None = None) -> tuple[str, float, str]:
     """Warm `suite_prewarm_builds` once, in order, into env's PX2_TWIN_CACHE_DIR (TwinService().warm in a subprocess
     in `cwd` with the shards' env), so the browser tests' app server finds them on disk instead of building them
     under its 600 s warm-up limit. At most `suite_prewarm_timeout_s` and never past `deadline` (the caller gives it
@@ -1856,7 +1868,8 @@ def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float) -> tupl
         return "skipped", 0.0, ""
     t0 = time.time()
     rc, out, err, flag = run_proc([settings["python"], "-c", PREWARM_SCRIPT, *builds], cwd, limit, env,
-                                  extend=progress_watch(settings, f"twin pre-warm ({', '.join(builds)})", cwd, record=False))
+                                  extend=progress_watch(settings, f"twin pre-warm ({', '.join(builds)})", cwd, record=False),
+                                  low_priority=low_priority, abort=abort)
     done = re.findall(r"^PREWARM (\S+) ([\d.]+)\r?$", out, re.M)
     warmed = ", ".join(f"{b} {s} s" for b, s in done) or "none"
     res = flag if flag != "ok" else ("ok" if rc == 0 and len(done) == len(builds) else "failed")
@@ -1873,6 +1886,70 @@ def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float) -> tupl
                 except OSError:
                     pass
     return res, round(time.time() - t0, 1), warmed
+
+
+def merge_prewarm_on(settings: dict) -> bool:
+    """The post-merge pre-warm runs when the suites read a persistent build cache (suite_persist_builds with
+    suite_fresh_builds: run2_state/twin_build_cache) and there are builds to warm. `merge_prewarm` false turns it off."""
+    return (bool(settings.get("merge_prewarm", True)) and bool(settings.get("suite_persist_builds"))
+            and bool(settings.get("suite_fresh_builds")) and bool(settings.get("suite_prewarm_builds")))
+
+
+def start_merge_prewarm(settings: dict, sha: str) -> None:
+    """After a merge to main: warm `suite_prewarm_builds` for main's new tip into run2_state/twin_build_cache, in the
+    background, at BELOW_NORMAL priority, so the next merges and the browser tests find main's builds on disk.
+    Returns at once (never holds the merge pool); at most one pre-warm at a time: a merge during one leaves only
+    main's newest tip to warm after it. Advisory only: the result is logged, nothing waits for it. build.py's key
+    (hash of the code and the build) decides what is reused; this only computes it ahead of time."""
+    if not merge_prewarm_on(settings) or PREWARM_STOP.is_set():
+        return
+    with PREWARM_LOCK:
+        if PREWARM.get("running"):
+            PREWARM["next"] = sha
+            return
+        PREWARM["running"] = sha
+    threading.Thread(target=merge_prewarm_loop, args=(settings, sha), daemon=True, name="merge-prewarm").start()
+
+
+def merge_prewarm_loop(settings: dict, sha: str) -> None:
+    while True:
+        try:
+            merge_prewarm_one(settings, sha)
+        except Exception as exc:        # advisory: never takes the run down
+            say(f"twin pre-warm of main {sha[:10]}: error {exc!r}")
+        with PREWARM_LOCK:
+            nxt = PREWARM.pop("next", "")
+            if not nxt or PREWARM_STOP.is_set():
+                PREWARM.pop("running", None)
+                return
+            PREWARM["running"] = sha = nxt
+
+
+def merge_prewarm_one(settings: dict, sha: str) -> None:
+    if not os.path.isdir(PREWARM_WT):
+        rc, out = git_out(MAIN, "worktree", "add", "--detach", PREWARM_WT, sha)
+        if rc != 0:
+            say(f"twin pre-warm: cannot make {PREWARM_WT}: {out[-300:]}")
+            return
+    rc, out = git_out(PREWARM_WT, "checkout", "-f", "--detach", sha)
+    if rc != 0:
+        say(f"twin pre-warm: cannot check out {sha[:10]}: {out[-300:]}")
+        return
+    env = compute_env(settings)
+    bdir = os.path.join(STATE, "twin_build_cache")
+    os.makedirs(bdir, exist_ok=True)
+    env["PX2_TWIN_CACHE_DIR"] = bdir
+    ndir = tempfile.mkdtemp(prefix="run2_prewarm_")     # engine nodes: its own, thrown away, like a suite's
+    env["PX2_TWIN_NODE_CACHE"] = ndir
+    say(f"twin pre-warm of main {sha[:10]} started (background, below normal priority)")
+    try:
+        res, secs, what = prewarm_builds(settings, PREWARM_WT, env,
+                                         time.time() + float(settings.get("suite_prewarm_timeout_s") or 2400),
+                                         low_priority=True, abort=PREWARM_STOP)
+    finally:
+        shutil.rmtree(ndir, ignore_errors=True)     # a temp folder this function made: nothing of the project
+    prune_build_cache(bdir, int(settings.get("suite_build_cache_max") or 20))
+    say(f"twin pre-warm of main {sha[:10]}: {res} in {secs:.0f} s ({what})")
 
 
 def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: list[str] | None = None,
@@ -3233,6 +3310,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())
         save_state_unlocked(st)
     git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
+    start_merge_prewarm(settings, sha)      # background, low priority, one at a time: never waits here
     push(settings, "main", *(st["tasks"][k]["branch"] for k in ids))
     for (t, car_sha) in cars:
         say(f"{t['id']} merged into main ({car_sha[:10]})")
@@ -3926,6 +4004,10 @@ def run_loop(args: argparse.Namespace) -> int:
     bg_stop.set()
     if bg_thread:       # a chunk under way ends first (STOP_NOW kills it)
         bg_thread.join(timeout=float(settings["suite_timeout_s"]) * 2)
+    PREWARM_STOP.set()      # a post-merge pre-warm under way is advisory: stopped, not waited for
+    for th in threading.enumerate():
+        if th.name == "merge-prewarm":
+            th.join(timeout=60)
     for what in apply_inbox(st, set(Q["tmap"]), Q["loaded_ts"]):
         say(what)
     write_reports(Q["tasks"], st, False, args.cad, queue_notes(Q))

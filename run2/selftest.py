@@ -2244,6 +2244,63 @@ def T89_a_card_from_failing_tests_names_them_and_points_to_the_log():
     assert "Run: full suite in 2 parallel shards" in t["recommendation"] and os.path.isfile(t["log"]), t
 
 
+STUB_SERVICE = r'''
+import json, os, subprocess, time
+class TwinService:
+    def warm(self, name):
+        root = os.environ["PX2_ROOT"]
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        try:
+            import psutil
+            low = psutil.Process().nice() == getattr(psutil, "BELOW_NORMAL_PRIORITY_CLASS", 10)
+        except Exception:
+            low = None
+        rec = {"sha": sha, "cwd": os.path.basename(os.getcwd()), "cache": os.environ["PX2_TWIN_CACHE_DIR"], "low": low,
+               "t0": time.time()}
+        if not os.path.exists(os.path.join(root, "first_prewarm")):
+            open(os.path.join(root, "first_prewarm"), "w").close()
+            end = time.time() + 300     # the first pre-warm lasts until B has merged: no merge may wait for it
+            while time.time() < end:
+                try:
+                    if json.load(open(os.path.join(root, "run2_state", "state.json")))["tasks"]["B"]["status"] == "done":
+                        break
+                except (OSError, ValueError, KeyError):
+                    pass
+                time.sleep(0.5)
+        rec["t1"] = time.time()
+        open(os.path.join(os.environ["PX2_TWIN_CACHE_DIR"], name + "_" + sha[:8] + ".json"), "w").write("{}")
+        open(os.path.join(root, "prewarm_runs.jsonl"), "a").write(json.dumps(rec) + "\n")
+'''
+
+
+@test
+def T90_after_a_merge_main_is_pre_warmed_in_the_background_one_at_a_time():
+    c = Ctx("t90", [task("A", tests=""), task("B", tests="", deps=("A",))], {"A.builder": [W("a.txt")], "B.builder": [W("b.txt")]},
+            suite_persist_builds=True, suite_fresh_builds=True, suite_prewarm_builds=["b1"], suite_shards=1)
+    os.makedirs(os.path.join(c.main, "px2_twin", "twin"))
+    for rel, text in (("px2_twin/__init__.py", ""), ("px2_twin/twin/__init__.py", ""), ("px2_twin/twin/service.py", STUB_SERVICE)):
+        open(os.path.join(c.main, *rel.split("/")), "w", newline="\n").write(text)
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a stand-in TwinService")
+    runs_f = os.path.join(c.root, "prewarm_runs.jsonl")
+    nruns = lambda: len(open(runs_f).read().split("\n")) - 1 if os.path.exists(runs_f) else 0
+    p = c.bg("run", "--workers", "1", "--skip-preflight", "--stay")
+    try:
+        assert wait_for(lambda: nruns() >= 2, 900), (c.st(), nruns())
+        time.sleep(3)
+        recs = [json.loads(l) for l in open(runs_f) if l.strip()]
+        merges = git(c.main, "log", "--merges", "--format=%H", "main").split()    # newest first: B, A
+        assert len(recs) == 2 and [r["sha"] for r in recs] == merges[::-1], (recs, merges)
+        assert recs[0]["t1"] - recs[0]["t0"] < 250, "B's merge waited for the pre-warm of A's main"
+        assert recs[1]["t0"] >= recs[0]["t1"], "two pre-warms at once"
+        bdir = os.path.join(c.root, "run2_state", "twin_build_cache")
+        assert all(r["cwd"] == "prewarm" and os.path.normcase(r["cache"]) == os.path.normcase(bdir) for r in recs), recs
+        assert os.name != "nt" or all(r["low"] is True for r in recs), ("not at BELOW_NORMAL priority", recs)
+        assert {f"b1_{m[:8]}.json" for m in merges} <= set(os.listdir(bdir)), os.listdir(bdir)
+    finally:
+        c.run("stop")
+        p.wait(timeout=300)
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
