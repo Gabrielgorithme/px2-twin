@@ -6,8 +6,8 @@ calculation) inside the very request the page was waiting on, and every further 
 again, so the server stopped answering the rest of the page too. Now the server computes those tables once per build,
 in a separate low-priority process, starting by itself as soon as the twin has loaded; a click shows "Play:
 preparing…" at once (with how far the tables are), extra clicks join the same wait, the rest of the twin keeps
-answering, and Play opens when the tables are there. The calculation itself is now about 7.5 minutes instead of
-about 10-14, with the same numbers to the last bit. The Play link in More > Modes now reads "Play: drag the lever".
+answering, and Play opens when the tables are there. The calculation itself is the same as before (5.5 to 14 minutes depending on how busy
+the PC is); a faster version was tried and taken out again (see Decisions, rework 12-17). The Play link in More > Modes now reads "Play: drag the lever".
 
 ## What changed
 - `px2_twin/api/toy_bake.py` (new): `ToyBaker`. A request for `part=lever` whose pack is not on disk starts ONE
@@ -21,16 +21,19 @@ about 10-14, with the same numbers to the last bit. The Play link in More > Mode
   the build's code fingerprint.
 - `px2_twin/api/server.py`: `/api/twin/toy_pack?part=lever` goes through `BAKER.ensure` (other parts unchanged,
   still baked in the request: cocking 0.1 s); lifespan starts `warm_after` and stops the bakes.
-- `px2_twin/sims/toy_dynamics/lever_model.py`: the bake's held-force references are batched. Why it took ~14 min:
-  a cProfile of the old bake on this PC (cold build key, so it includes the build:
-  2419 s under the profiler) splits into the build `run_build` 899 s (once per code change; at the server it is
-  already warm), `elastic_check` 705 s (12 runs of shot_dynamics' `simulate`, 577 s), the 7 held checks 482 s
-  (14 draw_force sweeps for 20 points each, 393 s: every `solve_at_string_x` call re-runs the whole draw_force sweep,
-  its memo being off because `cam_polylines` is passed), the table rows 162 s (2 sweeps plus 3 mu x 3 senses of
-  carriage statics per row) and the lever simulations (sweeps, torture, release band). `_probe_string` now keeps its results per rear-pin x in the bake's ctx (`probe_memo`), and
-  `prefetch_statics` asks draw_force once for all angles of the 2 (stability) and 5 (invariance) held checks:
-  3 sweeps per bake instead of 15. draw_force marches each probe on its own from the sweep's nearest solved point
-  (`draw_force/sim.py` `_solve_raw` step 5), so a probe's bits do not depend on the batch: checked, see below.
+- Rework 12-17: the twin's own build warm-ups come first. `warm_after` starts the bake only once no build has
+  warmed for `QUIET_S` (15 s); while any build of the twin service warms, the bake's process tree is suspended
+  (psutil) and resumed after, and the 202 says `paused: the twin is loading build … first`. A bake whose server is
+  gone is resumed by the next server that finds its lock (never left suspended). `stop()` kills the whole tree (the
+  venv's python.exe is a launcher whose interpreter would otherwise outlive it). "Ready" now means the pack can be
+  opened (a just-renamed pack was once unreadable for a moment: PermissionError in a test).
+- Rework 12-17: `px2_twin/sims/toy_dynamics/lever_model.py` is back to main's version (the held-force batching
+  of the first attempt is out, see Decisions): this branch no longer changes anything under core/twin/sims/effort,
+  so it does not change any build key.
+- Rework 12-17: `px2_twin/web/3d/conftest.py` + `checks/headless_dump.py` `wait_toy_pack`: the shared test server
+  waits, after its builds, until it serves the default build's lever pack (202 while the warm-up bake runs; 1800 s
+  limit), as `warm_run` does for a cold solve, so the Play tests' page limits (120 s, 300 s, unchanged) cover the page
+  and not a bake. With a warm pack the wait is one request.
 - `px2_twin/web/3d/viewer.js`: `enterPlay` is single-flight (a second click while Play prepares joins the first) and
   shows `#toy-preparing` ("Play: preparing…", then the server's progress), removed when Play is on; a failure stays
   as "Play: could not start: …" until clicked. Nothing is shown before a click.
@@ -43,17 +46,16 @@ about 10-14, with the same numbers to the last bit. The Play link in More > Mode
 ## Numbers
 | | before | after | label |
 |---|---|---|---|
-| lever bake, build already warm | 827 s (Gabriel's server, 12-16); about 630 s on this PC (after + the 12 sweeps saved, 15 s each) | 452 s (this PC, loaded: a second bake running beside it) | measured / estimated / measured |
-| draw_force sweeps per bake | 16 (2 tables + 14 held) | 4 (2 tables + 1 stability + 1 invariance); probe time 98 s | measured (counted) |
-| pack values | `p2_sized_131f5760…_toy_lever` (old code) | `p2_sized_45e8e2aa…_toy_lever` (new code) | 0 differences outside `bake_s`, `build_hash`, `elastic_check.t_fields_s` (every table, constant and stored analysis, compared value by value: scratch script, `json` equality) |
+| lever bake, build already warm | 827 s per Play click, in the request, repeated per click (Gabriel's server, 12-16) | one bake per build, in the background from warm-up: same code, 337 s / 446 s / 594 s / 825 s recorded in packs' `bake_s` (merge and this worktree caches, 12-16, PC load varying); the first click waits only for what is left of it | measured |
+| draw_force sweeps per bake | 16 | 16 (the 12-16 batching to 4, bit-identical, 452 s, is reverted: it changed every build key) | measured (counted) |
+| pack values | in-request `get_pack` | the child runs the same `get_pack` with the same code (main's lever_model): the same pack; the reverted batching had also shown 0 differences outside `bake_s`, `build_hash`, `elastic_check.t_fields_s` | by construction / measured (12-16) |
 | first answer to `toy_pack?part=lever`, empty cache | the whole bake (827 s), one more bake per click | 202 in 169 ms, 1 bake for 7 requests (test) | measured |
 | other endpoints during a bake | mechanism_geometry pending 240 s+ (Gabriel's server) | run 1 of the first-use test (fake CPU-bound bake 25 s): latch_geometry 0.02 s; mechanism_geometry 41 s on its first call of that server (not compared with a pre-bake call; the test now times both once before the click) | measured |
+| cold p2_pick warm-up (shared test server), after a build-key change | - | 670 s wall (run_build from 52 s to 723 s), PC at 90-100 % CPU, lever bake beside it at below-normal priority (rework probe 12-17): over the fixture's 600 s, hence the revert and the pause | measured |
 
 Run 4 of the first-use test: mechanism_geometry 30.59 s before the bake, 24.97 s during it; latch_geometry 0.01 s / 0.16 s (measured).
 
-Remaining cost (not acted on, see ideas): `elastic_check`'s 12 shot simulations (~40 % of the bake) and the
-lever simulations are independent and could run on the 4 cores; that would cut the bake to about 3 min with the same
-bits, but it is a larger change to audited code than this task needs once the bake no longer blocks anything.
+Remaining cost (not acted on, see ideas): the bake itself (elastic_check's 12 shot simulations ~40 %, the 14 held draw_force sweeps ~25 %, measured by cProfile 12-16). Batching the sweeps (done and reverted, bit-identical) and running the shot simulations on 4 processes would bring it to about 3 min; both touch sims code and so belong in a task that changes the build key anyway.
 
 ## The one-off NaN lever (12-16, port 8799)
 Not reproduced (the report was one-off; the first-use test enters Play from an empty cache and steps the lever
@@ -72,7 +74,8 @@ after the fact.
 
 ## Tests
 - `tests/test_line_endings.py` + the static toy tests: pass.
-- `px2_twin/sims/toy_dynamics/test_lever_model.py` (package changed): 28 passed (on the new-code pack).
+- `px2_twin/sims/toy_dynamics/test_lever_model.py`: 28 passed on the batched code (12-16); since rework 12-17 the
+  package is main's again, nothing to rerun.
 - `px2_twin/web/3d/test_toy_lever.py`: 3 passed.
 - `px2_twin/web/3d/test_toy_shell.py`: `test_lever_pack_baked_once_in_background` and
   `test_toy_warm_starts_the_lever_bake_once` pass (202 in 69-169 ms, 1 bake for 7 requests).
@@ -102,7 +105,24 @@ time: `tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_toy_lever.py`
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
 ## Decisions
-- **Cold lever pack in the shared test server (rework 12-16 23:07).** The first rerun after the cherry-pick timed
+- **Rework 12-17: targeted tests failed after merging with main ('p2_pick did not warm', twice).** Cause, read
+  from the merge tree's cache and reproduced: main's own build keys (p2_sized `559229…`, p2_pick `53856c…`) were
+  cached there, but this branch's `lever_model.py` batching is under sims/, so the merged code had new keys
+  (`bc38d6…`, `fa0467…`): every build cold. The shared test server warmed p2_sized (written 03:30), its warm-up
+  started the lever bake at 03:33, and p2_pick's cold run_build did not finish in the fixture's 600 s (no p2_pick
+  file was written; the kill left a `.baking` lock whose processes were gone, taken over by design). Probe on the
+  same merged code: p2_pick's cold run_build 670 s wall with the PC at 90-100 % CPU (the progress text's "about
+  70 s cold" is old). Chosen: (1) revert `lever_model.py` to main's, so this branch changes no build key and the
+  merged tree finds main's cached builds; the bake is back to its old length (337-827 s), which no longer blocks
+  anything now that it runs once in the background; (2) the bake yields to twin warm-ups (quiet start, suspended
+  while a build warms) so it never competes with one; (3) the shared test server waits for the lever pack before
+  the tests (new `wait_toy_pack`, 1800 s), since on a fresh build key the Play tests' 120 s / 300 s page waits
+  could never cover a bake of minutes; those waits are unchanged. Alternatives: keep the batching and raise the
+  600 s warm limit (an existing limit: not mine to change); keep the batching and only pause the bake (the cold
+  p2_pick build alone is 670 s under load, still over 600 s); move the batching outside sims/ by monkeypatching the
+  bake child (fragile copy of audited code).
+- **Cold lever pack in the shared test server (rework 12-16 23:07; since rework 12-17 the shared server waits for
+  it itself, `wait_toy_pack`).** The first rerun after the cherry-pick timed
   out at test_toy_shell's 120 s Play wait (line 143): this worktree's cache had no `p2_sized_45e8e2aa…_toy_lever`
   pack, the server's warm-up started the bake at 23:03 and the click came during it (the page said 'preparing', as
   designed). The wait is not changed (Gabriel's). The pack was baked once with `python -m px2_twin.api.toy_bake
@@ -126,5 +146,5 @@ None for this task. Outside it (ideas only): find why `mechanism_geometry` takes
 - **Test stand-in for the bake** (`checks/fake_toy_bake.py`, via `PX2_TOY_BAKE_CHILD`): the real bake takes minutes;
   the stand-in keeps one core busy for a set time, as the real one does, and then writes a pack the real bake wrote.
   The first-use browser test runs its own server on a copy of the build cache with no toy pack in it.
-- **Batching kept bit-identical** rather than vectorising the lever simulations (that would move numbers within
+- **Batching kept bit-identical (12-16; reverted in rework 12-17, see above)** rather than vectorising the lever simulations (that would move numbers within
   TOY-LEVER-REF's tolerance and need a fresh audit of the stored analyses).
