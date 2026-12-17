@@ -22,6 +22,7 @@
 // Trigger dynamics are not here (TOY-TRIG adds toy/trigger.js and the `released` state).
 
 import { inertiaAt, potential, DEG } from "./lever.js";
+import { leverSet, leverTable } from "./tables.js";
 
 export const LATCH_VERSION = "1.0.0";
 const FAR = 1e9; // travel stand-in on the stow range (the carriage is ~140 mm from the stop: every latch rule reads "far")
@@ -240,13 +241,11 @@ export function latchedLeverTables(P, lpack, LP, xRof, refine = 4) {
     Is[k] = th <= th0 ? lin(S, S.I, th) : lin(H, H.I, th) - lin(H, Ib, th);
   }
   const x1s = S.x0 + (ns - 1) * hs;
-  return {
-    ...P, th_catch: thTeeth, latched: true, r,
-    t: {
-      hooks: { x0: th0, inv: (n - 1) / (th1 - th0), n, h: hcell, I, Qc, Qf, U },
-      stow: { x0: S.x0, inv: (ns - 1) / (x1s - S.x0), n: ns, h: (x1s - S.x0) / (ns - 1), I: Is, Qc: new Float64Array(ns), Qf: new Float64Array(ns), U: new Float64Array(ns) },
-    },
-  };
+  // built by tables.js's constructors: the same hidden classes as the free set (one shape through leverStep)
+  const PL = leverSet({ ...P, th_catch: thTeeth });
+  PL.t.hooks = leverTable(th0, (n - 1) / (th1 - th0), n, hcell, I, Qc, Qf, U);
+  PL.t.stow = leverTable(S.x0, (ns - 1) / (x1s - S.x0), ns, (x1s - S.x0) / (ns - 1), Is, new Float64Array(ns), new Float64Array(ns), new Float64Array(ns));
+  return PL;
 }
 
 // Change the lever's table set in place (the sear dropped in, or a reset): angle and speed kept (the same inertia

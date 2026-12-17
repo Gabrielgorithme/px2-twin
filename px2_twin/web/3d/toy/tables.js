@@ -9,13 +9,28 @@
 //     each column (scalars and shapes) into one Float64Array; sampleRow() interpolates a whole row into a reusable
 //     record (no allocation per call).
 
+// One constructor for every lever table set and table (TOY-LATCH, 12-17): the free set here and the latched set of
+// latch.js latchedLeverTables are built by these two functions, so both have the same hidden classes and leverStep's
+// property reads stay monomorphic after a catch has run the latched set through it (two shapes made the held frame
+// test_toy_lever times slower for the rest of the page's life).
+export function leverSet(c) {
+  return {
+    th_catch: c.th_catch, th_stow: c.th_stow, th_rear: c.th_rear, grip_m: c.grip_m, K: c.K, tau_max: c.tau_max,
+    scheme: c.scheme, h: c.h, mu: c.mu, t: { hooks: null, stow: null },
+  };
+}
+
+export function leverTable(x0, inv, n, h, I, Qc, Qf, U) {
+  return { x0, inv, n, h, I, Qc, Qf, U };
+}
+
 export function leverTables(pack, { inertiaScale = 1, handScale = 1 } = {}) {
   const c = pack.manifest.constants;
-  const P = {
+  const P = leverSet({
     th_catch: c.catch_rad, th_stow: c.stow_stop_rad, th_rear: c.rear_stop_rad,
     grip_m: c.grip_radius_m, K: c.hand_K_Nm_per_rad * handScale, tau_max: c.hand_limit_N * c.grip_radius_m,
-    scheme: c.scheme, h: c.h_s, mu: c.mu, t: {},
-  };
+    scheme: c.scheme, h: c.h_s, mu: c.mu,
+  });
   for (const name of ["hooks", "stow"]) {
     const tab = pack.tables[name];
     const xs = tab.x.values;
@@ -27,7 +42,7 @@ export function leverTables(pack, { inertiaScale = 1, handScale = 1 } = {}) {
     const u = new Float64Array(n); // potential of the interpolated Qc, same summation order as lever_model.Tables
     for (let i = 1; i < n; i++) u[i] = u[i - 1] - 0.5 * (qc[i - 1] + qc[i]) * hcell;
     const I = Float64Array.from(cols.I_kgm2.values, (v) => v * inertiaScale);
-    P.t[name] = { x0: xs[0], inv: (n - 1) / (xs[n - 1] - xs[0]), n, h: hcell, I, Qc: qc, Qf: qf, U: u };
+    P.t[name] = leverTable(xs[0], (n - 1) / (xs[n - 1] - xs[0]), n, hcell, I, qc, qf, u);
   }
   return P;
 }
