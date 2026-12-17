@@ -66,6 +66,7 @@ MERGE_LOCK = threading.Lock()
 MERGE_WAIT: dict[str, dict] = {}    # audited tasks whose thread waits for the merge worktree, oldest first (merge train)
 MERGE_WAIT_LOCK = threading.Lock()
 MERGE_NOW: dict = {}                # the train in the merge worktree right now, for live.json
+MERGE_FRONT: list[str] = []         # tasks put off by a train ("waits for the next train"): first in the next one
 TEST_LOCK = threading.Lock()
 TEST_WANT = [0]                     # test runs waiting for TEST_LOCK or TARGETED_LOCK: the background full suite yields to them
 TEST_WANT_LOCK = threading.Lock()
@@ -2352,6 +2353,31 @@ def branch_changes(branch: str) -> list[tuple[str, str]]:
     return rows
 
 
+def docs_only_paths(paths: list[str]) -> bool:
+    """True when every path is documentation: under docs/, or a .md file outside run2/ and tests/ (12-17: such a
+    task merges in its own train with only the tests its files trigger)."""
+    return bool(paths) and all(
+        p.startswith("docs/") or (p.lower().endswith(".md") and not p.startswith(("run2/", "tests/")))
+        for p in paths)
+
+
+def task_docs_only(st: dict, task: dict) -> bool:
+    return docs_only_paths([p for _, p in branch_changes(st["tasks"][task["id"]]["branch"])])
+
+
+def pick_train(waiting: list[dict], front: list[str], n: int, docs_only) -> list[dict]:
+    """The next train from the tasks waiting for the merge worktree (oldest first): the tasks a train put off go
+    first, in the order they were put off; a docs-only task (`docs_only(task)`) goes alone, and never rides in a
+    train of code tasks (it gets its own train when it is first); the rest fill up to `n`."""
+    if not waiting:
+        return []
+    ids = [t["id"] for t in waiting]
+    order = [waiting[ids.index(k)] for k in front if k in ids] + [t for t in waiting if t["id"] not in front]
+    if docs_only(order[0]):
+        return [order[0]]
+    return [order[0]] + [t for t in order[1:] if not docs_only(t)][:max(n, 1) - 1]
+
+
 def light_merge_decision(patterns: list[str], changes: dict[str, list[tuple[str, str]]]) -> tuple[bool, str]:
     """(light, why) for a train: {task id: its (status, path) changes}. Light only when the setting is on and every
     file of every task matches it; `why` names the first file that does not, for the log."""
@@ -2617,7 +2643,9 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
                 with MERGE_WAIT_LOCK:
                     if tid not in MERGE_WAIT:       # settled by the thread that drove its train
                         return
-                    train = list(MERGE_WAIT.values())[:max(int(settings.get("merge_train_max") or 1), 1)]
+                    waiting, front = list(MERGE_WAIT.values()), list(MERGE_FRONT)
+                train = pick_train(waiting, front, int(settings.get("merge_train_max") or 1),
+                                   lambda t: task_docs_only(st, t))
                 try:
                     settled = merge_train(settings, st, train) or merge_train(settings, st, [task])
                 finally:
@@ -2625,11 +2653,15 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
                 with MERGE_WAIT_LOCK:
                     for k in settled:
                         MERGE_WAIT.pop(k, None)
+                        if k in MERGE_FRONT:
+                            MERGE_FRONT.remove(k)
                 if not settled:     # cannot happen (a task alone always gets a verdict); never spin on it
                     return
     finally:
         with MERGE_WAIT_LOCK:
             MERGE_WAIT.pop(tid, None)
+            if tid in MERGE_FRONT:
+                MERGE_FRONT.remove(tid)
 
 
 def merge_failed(st: dict, tid: str, what: str, tail: str, train_note: str = "") -> None:
@@ -3014,6 +3046,10 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         elif how == "in":
             cars.append((task, git_out(MERGE_WT, "rev-parse", "HEAD")[1]))
             MERGE_NOW["train"] = [t["id"] for t, _ in cars]
+        else:           # put off: it goes first in the next train (pick_train), judged against main
+            with MERGE_WAIT_LOCK:
+                if task["id"] not in MERGE_FRONT:
+                    MERGE_FRONT.append(task["id"])
         if os.path.exists(STOP_NOW):
             break
     if not cars:
@@ -3037,6 +3073,8 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         changes = {t["id"]: branch_changes(st["tasks"][t["id"]]["branch"]) for t, _ in cars}
         light, why = light_merge_decision(light_paths_setting(settings), changes)
         paths = sorted({p for rows in changes.values() for _, p in rows})
+        if not light and len(cars) == 1 and docs_only_paths(paths):
+            light, why = True, f"docs only ({len(paths)} file(s): {', '.join(paths[:4])}{' ...' if len(paths) > 4 else ''})"
         if light:
             tl = light_merge_tests(MERGE_WT, [t for t, _ in cars], paths)
             head = f"light merge of {', '.join(ids)}: {why}; {len(tl)} test file(s) instead of the full suite"
@@ -3100,13 +3138,17 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             say(f"merge train: the suite fails with {', '.join(ids)} together and no single task explains it; testing {ids[0]} alone")
             return settled + merge_train(settings, st, [cars[0][0]])
         ahead = ids[:ids.index(bad["id"])]
-        say(f"merge train: the suite fails because of {bad['id']}; it goes back to rework, the others are tested again without it")
+        rest = [t for t, _ in cars if t["id"] != bad["id"]]
+        say(f"merge train: the suite fails because of {bad['id']}; it goes back to rework, the others are tested again without it"
+            + (f" ({', '.join(t['id'] for t in rest)}, no new arrival)" if rest else ""))
         merge_failed(st, bad["id"], what, tail,
                      (f"(Merge train: the failing test files pass on main with {', '.join(ahead)} and fail once your branch "
                       f"is added. {', '.join(ahead)} went ahead of you and may be on main by now: run `git merge main` on "
                       "your branch first.)\n" if ahead else
                       "(Merge train: the failing test files were run again with only your branch on main, and fail there.)\n"))
-        return settled + [bad["id"]]
+        # Only the remaining cars of this train are tested again, now: a task that arrived meanwhile waits for the
+        # next train, so the innocent cars are not delayed again by a newcomer (12-17).
+        return settled + [bad["id"]] + (merge_train(settings, st, rest) if rest else [])
     if res != "pass":
         for k in ids:
             merge_not_judged(settings, st, k, res, tail)

@@ -2150,6 +2150,71 @@ def T86_train_blame_needs_a_second_failure_run_alone():
     assert bad and bad["id"] == "BAD", ("a file red twice at BAD's step names BAD", bad, out.getvalue())
 
 
+@test
+def T87_put_off_tasks_go_first_and_docs_only_tasks_merge_alone_with_their_own_tests():
+    r2, d = fast_unit("t87")
+    assert r2.docs_only_paths(["docs/a.md", "README.md", "docs/cards/x.png", "px2_twin/notes.md"])
+    for bad in (["docs/a.md", "run2/README.md"], ["tests/notes.md"], ["docs/a.md", "a.py"], []):
+        assert not r2.docs_only_paths(bad), bad
+    T, ids = (lambda k: {"id": k}), (lambda tr: [t["id"] for t in tr])
+    w = [T("A"), T("B"), T("D"), T("C"), T("E")]
+    doc = lambda t: t["id"] == "D"
+    assert ids(r2.pick_train(w, [], 4, doc)) == ["A", "B", "C", "E"], "a docs-only task never rides with code tasks"
+    assert ids(r2.pick_train(w, ["C"], 4, doc)) == ["C", "A", "B", "E"], "a task put off goes first in the next train"
+    assert ids(r2.pick_train(w, ["E", "C"], 2, doc)) == ["E", "C"], "in the order they were put off"
+    assert ids(r2.pick_train(w, ["D"], 4, doc)) == ["D"] and ids(r2.pick_train([T("D"), T("A")], [], 4, doc)) == ["D"]
+    # end to end: README.md and a PNG under docs/ are no light_merge_paths, yet the task takes the light path alone
+    c = Ctx("t87e", [task("DOC")], {"DOC.builder": [W("README.md", "docs/cards/DOC_x.png")]})
+    slow_suite(c, 2)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"DOC": "done"}, (c.st(), out[-900:])
+    assert "light merge of DOC: docs only (2 file(s): README.md, docs/cards/DOC_x.png)" in out, out[-900:]
+    assert suite_runs(c) == 0, "the full suite ran for a docs-only task"
+
+
+@test
+def T88_a_train_that_throws_a_car_out_retests_only_its_other_cars():
+    c = Ctx("t88", [task(k, tests="") for k in ("A", "GOOD", "BAD", "LATE")], {}, task_timeout_s=900)
+    gate = os.path.join(c.root, "train_running")
+    json.dump({"A.builder": [W("a.txt")], "GOOD.builder": [dict(W("good.txt"), sleep=3)],
+               "BAD.builder": [dict(W("bad.txt"), sleep=3), {"sleep": 60}],      # bad.txt fails tests/test_full_only.py
+               "LATE.builder": [dict(W("late.txt"), until=gate)]}, open(c.plan, "w"))
+    # the suite in the merge worktree holds each merge until the next arrivals wait in merge_queue (state.json)
+    open(os.path.join(c.main, "tests", "test_slow_merge.py"), "w", newline="\n").write(
+        "import json, os, time\n"
+        "def wait_queued(root, names):\n"
+        "    end = time.time() + 300\n"
+        "    while time.time() < end:\n"
+        "        try:\n"
+        "            st = json.load(open(os.path.join(root, 'run2_state', 'state.json')))['tasks']\n"
+        "            if all(st[k]['status'] == 'merge_queue' for k in names):\n"
+        "                return\n"
+        "        except (OSError, ValueError, KeyError):\n"
+        "            pass\n"
+        "        time.sleep(0.5)\n"
+        "def test_gate():\n"
+        "    if os.path.basename(os.getcwd()) != 'merge':\n        return\n"
+        "    root = os.environ['PX2_ROOT']\n"
+        "    here = ','.join(f for f in ('good.txt', 'bad.txt', 'late.txt') if os.path.exists(f))\n"
+        "    open(os.path.join(root, 'suite_runs.txt'), 'a').write((here or 'a-only') + '\\n')\n"
+        "    if os.path.exists('good.txt') and os.path.exists('bad.txt'):\n"
+        "        open(os.path.join(root, 'train_running'), 'w').close()      # LATE arrives during this run\n"
+        "        wait_queued(root, ['LATE'])\n"
+        "    elif not here:\n"
+        "        wait_queued(root, ['GOOD', 'BAD'])       # A alone: GOOD and BAD pile up behind it\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a suite that lets LATE arrive during the GOOD+BAD train")
+    p = c.bg("run", "--workers", "4", "--skip-preflight")
+    try:
+        assert wait_for(lambda: c.st().get("LATE") == "done" and c.st().get("GOOD") == "done", 1200), c.st()
+        runs = open(os.path.join(c.root, "suite_runs.txt")).read().split()
+        assert runs[:2] == ["a-only", "good.txt,bad.txt"], runs
+        assert runs[2:] == ["good.txt", "good.txt,late.txt"], ("GOOD retested alone, LATE after it", runs)
+        assert c.state()["BAD"]["status"] in ("rework", "doing"), c.st()
+    finally:
+        c.run("stop", "--now")
+        p.wait(timeout=120)
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
