@@ -1,0 +1,322 @@
+{
+ "provenance": "hand calculations (assumed handbook data and limits); N_st from the latch twin (simulated)",
+ "N_st_N": {
+  "517": 368.8,
+  "600": 427.7,
+  "331": 236.2,
+  "408": 291.1
+ },
+ "N_st_today_600_N": 375.9,
+ "v_design_mm": -0.52,
+ "limits": {
+  "block_shakedown_MPa": 1162,
+  "block_first_yield_MPa": 840,
+  "needle_s0_today": 3.231,
+  "pin_static_MPa": 1200.0,
+  "pin_fatigue_MPa": 700.0,
+  "sear_Sy_4140_assumed_MPa": 655.0
+ },
+ "today_block_p0_600_MPa": {
+  "0.0mrad": 901,
+  "1.3mrad": 1180,
+  "2.0mrad": 1305
+ },
+ "today_axle_600": {
+  "sigma_MPa": 455,
+  "u_static_600": 0.379,
+  "defl_um": 8.3
+ },
+ "today_axle_408_sigma_MPa": 309,
+ "layouts": {
+  "L1": {
+   "name": "L1 as bought: 4x7x8 bush uncut, cheeks pocketed to 1.05",
+   "fit": {
+    "cheek_gap_mm": [
+     8.3,
+     8.5
+    ],
+    "bush_mm": [
+     7.9,
+     8.1
+    ],
+    "bush_end_play_mm": [
+     0.2,
+     0.6
+    ],
+    "needle_end_play_mm": [
+     0.5,
+     0.92
+    ],
+    "needle_end_play_today_mm": 0.4,
+    "axle_mm": [
+     10.0,
+     10.399999999999999
+    ],
+    "axle_inside_sear_faces": true,
+    "axle_support_per_cheek_min_mm": 0.75,
+    "bush_width_vs_block_7.0": "overhangs the block by up to 0.85 a side: trigger cheeks need a relief"
+   },
+   "needles": {
+    "Lwe_nominal_mm": 7.4,
+    "Lwe_tol_min_mm": 6.98,
+    "Lwe_today_mm": 4.6,
+    "C0_N": 1953.6,
+    "C0_today_N": 1214.4,
+    "s0_600": 4.568,
+    "s0_600_at_tol_min": 4.308,
+    "s0_600_today": 3.231,
+    "Q_max_600_N": 218.2,
+    "p0_needle_on_axle_600_MPa": 1802,
+    "p0_needle_on_axle_600_today_MPa": 2143,
+    "p0_needle_in_bore_600_MPa": 1274
+   },
+   "block": {
+    "contact_L_mm": 6.6,
+    "R_eff_mm": 2.2105,
+    "contact_ends_on": "block face edges (bush overhangs)",
+    "p0_MPa": {
+     "600": {
+      "0.0mrad": 746,
+      "1.3mrad": 1139,
+      "2.0mrad": 1268
+     },
+     "517": {
+      "0.0mrad": 693,
+      "1.3mrad": 1093,
+      "2.0mrad": 1217
+     },
+     "331": {
+      "0.0mrad": 554,
+      "1.3mrad": 966,
+      "2.0mrad": 1076
+     }
+    },
+    "hole_offset_0.02mm_tilt_mrad": 2.12
+   },
+   "axle": {
+    "span_mm": 9.45,
+    "load_length_mm": 7.4,
+    "by_case": {
+     "600": {
+      "M_Nmm": 614.8,
+      "sigma_MPa": 783,
+      "defl_mid_um": 34.3
+     },
+     "517": {
+      "M_Nmm": 530.2,
+      "sigma_MPa": 675,
+      "defl_mid_um": 29.6
+     },
+     "408": {
+      "M_Nmm": 418.5,
+      "sigma_MPa": 533,
+      "defl_mid_um": 23.4
+     }
+    },
+    "u_static_600": 0.652,
+    "u_fatigue_408": 0.761,
+    "model": "simply supported on the cheek mid-planes, load spread over the needle length (conservative: the axle is retained in reamed holes)"
+   },
+   "cheek_tails": {
+    "600": {
+     "F_per_cheek_N": 213.8,
+     "sections": {
+      "pocket_edge": {
+       "x_from_axle_mm": 3.8,
+       "t_mm": 1.05,
+       "h_mm": 5.38,
+       "sigma_MPa": 163.3,
+       "u_vs_Sy_4140": 0.249
+      },
+      "boss_edge": {
+       "x_from_axle_mm": 7.955,
+       "t_mm": 1.75,
+       "h_mm": 5.795,
+       "sigma_MPa": 169.7,
+       "u_vs_Sy_4140": 0.259
+      }
+     },
+     "lug_shear_out_MPa": 67.9,
+     "hole_bearing_MPa": 142.6
+    },
+    "517": {
+     "F_per_cheek_N": 184.4,
+     "sections": {
+      "pocket_edge": {
+       "x_from_axle_mm": 3.8,
+       "t_mm": 1.05,
+       "h_mm": 5.38,
+       "sigma_MPa": 140.8,
+       "u_vs_Sy_4140": 0.215
+      },
+      "boss_edge": {
+       "x_from_axle_mm": 7.955,
+       "t_mm": 1.75,
+       "h_mm": 5.795,
+       "sigma_MPa": 146.3,
+       "u_vs_Sy_4140": 0.223
+      }
+     },
+     "lug_shear_out_MPa": 58.5,
+     "hole_bearing_MPa": 122.9
+    }
+   },
+   "compliance_517": {
+    "axle_bending_extra_um": 21.49,
+    "vector_B_mm": [
+     -0.02556,
+     0.00883
+    ],
+    "along_force_line_um": 26.99,
+    "twin_used_um_along_force_line": 21.45,
+    "difference_um": 5.54,
+    "break_correction_deg": 0.0116
+   }
+  },
+  "L2": {
+   "name": "L2 one cut: bush cut to 6.0, M2 washers, full 1.75 cheeks",
+   "fit": {
+    "cheek_gap_mm": [
+     6.95,
+     7.05
+    ],
+    "bush_mm": [
+     5.9,
+     6.1
+    ],
+    "bush_end_play_mm": [
+     0.15,
+     0.65
+    ],
+    "needle_end_play_mm": [
+     0.45,
+     0.93
+    ],
+    "needle_end_play_today_mm": 0.4,
+    "axle_mm": [
+     10.200000000000001,
+     10.4
+    ],
+    "axle_inside_sear_faces": true,
+    "axle_support_per_cheek_min_mm": 1.575,
+    "bush_width_vs_block_7.0": "inside the block width"
+   },
+   "needles": {
+    "Lwe_nominal_mm": 5.4,
+    "Lwe_tol_min_mm": 4.97,
+    "Lwe_today_mm": 4.6,
+    "C0_N": 1425.6,
+    "C0_today_N": 1214.4,
+    "s0_600": 3.333,
+    "s0_600_at_tol_min": 3.068,
+    "s0_600_today": 3.231,
+    "Q_max_600_N": 218.2,
+    "p0_needle_on_axle_600_MPa": 2110,
+    "p0_needle_on_axle_600_today_MPa": 2143,
+    "p0_needle_in_bore_600_MPa": 1492
+   },
+   "block": {
+    "contact_L_mm": 5.3,
+    "R_eff_mm": 2.2105,
+    "contact_ends_on": "bush edges (as today)",
+    "p0_MPa": {
+     "600": {
+      "0.0mrad": 833,
+      "1.3mrad": 1146,
+      "2.0mrad": 1276
+     },
+     "517": {
+      "0.0mrad": 773,
+      "1.3mrad": 1099,
+      "2.0mrad": 1224
+     },
+     "331": {
+      "0.0mrad": 619,
+      "1.3mrad": 972,
+      "2.0mrad": 1082
+     }
+    },
+    "hole_offset_0.02mm_tilt_mrad": 2.29
+   },
+   "axle": {
+    "span_mm": 8.75,
+    "load_length_mm": 5.4,
+    "by_case": {
+     "600": {
+      "M_Nmm": 646.9,
+      "sigma_MPa": 824,
+      "defl_mid_um": 30.4
+     },
+     "517": {
+      "M_Nmm": 557.8,
+      "sigma_MPa": 710,
+      "defl_mid_um": 26.2
+     },
+     "408": {
+      "M_Nmm": 440.3,
+      "sigma_MPa": 561,
+      "defl_mid_um": 20.7
+     }
+    },
+    "u_static_600": 0.687,
+    "u_fatigue_408": 0.801,
+    "model": "simply supported on the cheek mid-planes, load spread over the needle length (conservative: the axle is retained in reamed holes)"
+   },
+   "cheek_tails": {
+    "600": {
+     "F_per_cheek_N": 213.8,
+     "sections": {
+      "pocket_edge": {
+       "x_from_axle_mm": 3.8,
+       "t_mm": 1.75,
+       "h_mm": 5.38,
+       "sigma_MPa": 98.0,
+       "u_vs_Sy_4140": 0.15
+      },
+      "boss_edge": {
+       "x_from_axle_mm": 7.955,
+       "t_mm": 1.75,
+       "h_mm": 5.795,
+       "sigma_MPa": 169.7,
+       "u_vs_Sy_4140": 0.259
+      }
+     },
+     "lug_shear_out_MPa": 40.7,
+     "hole_bearing_MPa": 67.9
+    },
+    "517": {
+     "F_per_cheek_N": 184.4,
+     "sections": {
+      "pocket_edge": {
+       "x_from_axle_mm": 3.8,
+       "t_mm": 1.75,
+       "h_mm": 5.38,
+       "sigma_MPa": 84.5,
+       "u_vs_Sy_4140": 0.129
+      },
+      "boss_edge": {
+       "x_from_axle_mm": 7.955,
+       "t_mm": 1.75,
+       "h_mm": 5.795,
+       "sigma_MPa": 146.3,
+       "u_vs_Sy_4140": 0.223
+      }
+     },
+     "lug_shear_out_MPa": 35.1,
+     "hole_bearing_MPa": 58.5
+    }
+   },
+   "compliance_517": {
+    "axle_bending_extra_um": 18.05,
+    "vector_B_mm": [
+     -0.02186,
+     0.00769
+    ],
+    "along_force_line_um": 23.12,
+    "twin_used_um_along_force_line": 21.45,
+    "difference_um": 1.67,
+    "break_correction_deg": 0.0035
+   }
+  }
+ }
+}

@@ -123,7 +123,8 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
     h = {k: np.asarray(v, float) for k, v in r.history.items()}
     t_s = h["t_s"]
     # BAL-03's audited end: its t_end (bolt) or the brace crossing (dry fire), as BAL-03's own row gives it
-    t_aud = float(row["t_exit_ms"] if dry else row["t_end_ms"]) * 1e-3
+    t_aud_ms = float(row["t_exit_ms"] if dry else row["t_end_ms"])  # carried as is: ms -> s -> ms is not exact
+    t_aud = t_aud_ms * 1e-3
     # seam: this run against BAL-03's timeline samples up to that end (same equations, other stretch table)
     seam = {"Tp_N": 0.0, "beta_mm": 0.0, "nock_x_mm": 0.0, "pin_N": 0.0, "n": 0}
     idx = {int(round(v * 1e5)): i for i, v in enumerate(t_s)}
@@ -163,11 +164,11 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
         "model": MODEL,
         "criterion": CRITERION,
         "settle_frac": SETTLE_FRAC, "settle_quiet_ms": SETTLE_QUIET_MS, "t_after_cap_ms": T_AFTER_MS,
-        "audited_end_ms": t_aud * 1e3,
+        "audited_end_ms": t_aud_ms,
         "audited_end_what": ("BAL-03's end of run t_end (its stop rule), the last value it reports" if not dry else
                              "the nock's brace crossing, where BAL-03 stops a dry fire"),
         "run_end_ms": t_end,
-        "window_ms": t_end - t_aud * 1e3,
+        "window_ms": t_end - t_aud_ms,
         "stop_reason": reason,
         "stop_reason_text": REASONS.get(reason, reason) + ("" if samples else NO_WINDOW),
         "settled": reason == "settled",

@@ -16,7 +16,7 @@ from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.paths import PRESETS_DIR
 from px2_twin.core.registry import SimModule, discover_sims, resolve_dag
 from px2_twin.core.schema import CadSnapshot, CalibrationData, CheckResult, DesignSpec, TwinResult
-from px2_twin.core.targets import target_checks
+from px2_twin.core.targets import one_floor_check, target_checks
 
 
 def _sha256_obj(obj: Any) -> str:
@@ -179,7 +179,9 @@ class TwinEngine:
             all_checks.extend(checks)
 
         # Core rows beside the sims' own checks: design targets and the lever at the rear stop (CORE-02).
-        all_checks.extend(target_checks(design, outputs))
+        tc = target_checks(design, outputs)
+        all_checks = one_floor_check(all_checks, tc)  # TWIN-REVIEW-FIX: one energy-floor check
+        all_checks.extend(tc)
 
         sims_dump = {name: outputs[name].model_dump() for name in order}
         summary = _build_summary(sims_dump, all_checks)

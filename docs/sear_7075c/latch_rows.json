@@ -1,0 +1,126 @@
+{
+ "_labels": "FE simulated; calibration, scalings and the linear twin shift assumed; limits assumed.",
+ "calibration_S9_3D_over_2D": 1.0096,
+ "ratios_to_CAD_D2_by_density": {
+  "h100": {
+   "bush": {
+    "S9_upper_cheek": 0.7677,
+    "S12_pivot_bore": 0.9631,
+    "F3_nose_hole": 1.0032
+   },
+   "bush_m": {
+    "S9_upper_cheek": 0.7371,
+    "S12_pivot_bore": 0.9777,
+    "F3_nose_hole": 1.002
+   },
+   "deep": {
+    "S9_upper_cheek": 2.0741,
+    "S12_pivot_bore": 0.8696,
+    "F3_nose_hole": 0.8232
+   }
+  },
+  "h050": {
+   "bush": {
+    "S9_upper_cheek": 0.7697,
+    "S12_pivot_bore": 0.9626,
+    "F3_nose_hole": 1.0035
+   },
+   "bush_m": {
+    "S9_upper_cheek": 0.7389,
+    "S12_pivot_bore": 0.9778,
+    "F3_nose_hole": 1.0037
+   },
+   "deep": {
+    "S9_upper_cheek": 2.4084,
+    "S12_pivot_bore": 0.8692,
+    "F3_nose_hole": 0.8237
+   }
+  }
+ },
+ "rows": {
+  "bush": {
+   "S9_600N_MPa": 374.4,
+   "S9_u_min": 0.814,
+   "S9_u_typ": 0.744,
+   "S12_600N_MPa": 455.8,
+   "S12_u_min": 0.991,
+   "F3_25k_MPa": 312.6,
+   "F3_u": 0.845,
+   "rel_rotation_nose_vs_axle_urad": 9505.87,
+   "compliance_vs_today_minus_y_cheek": 0.99,
+   "creep_deg": 3.929,
+   "floor_N": 14.77,
+   "rest_shift_for_floor_deg": 0.039,
+   "creep_after_shift_deg": 3.968,
+   "floor_after_shift_N": 15.0,
+   "window": "pass",
+   "creep_margin_deg": 0.032
+  },
+  "bush_m": {
+   "S9_600N_MPa": 359.4,
+   "S9_u_min": 0.781,
+   "S9_u_typ": 0.714,
+   "S12_600N_MPa": 463.0,
+   "S12_u_min": 1.006,
+   "F3_25k_MPa": 312.7,
+   "F3_u": 0.846,
+   "rel_rotation_nose_vs_axle_urad": 9597.6,
+   "compliance_vs_today_minus_y_cheek": 1.0,
+   "creep_deg": 3.93,
+   "floor_N": 14.77,
+   "rest_shift_for_floor_deg": 0.04,
+   "creep_after_shift_deg": 3.97,
+   "floor_after_shift_N": 15.0,
+   "window": "pass",
+   "creep_margin_deg": 0.03
+  },
+  "deep": {
+   "S9_600N_MPa": 1171.4,
+   "S9_u_min": 2.546,
+   "S9_u_typ": 2.329,
+   "S12_600N_MPa": 411.6,
+   "S12_u_min": 0.895,
+   "F3_25k_MPa": 256.6,
+   "F3_u": 0.694,
+   "rel_rotation_nose_vs_axle_urad": 8411.62,
+   "compliance_vs_today_minus_y_cheek": 0.876,
+   "creep_deg": 3.913,
+   "floor_N": 14.82,
+   "rest_shift_for_floor_deg": 0.03,
+   "creep_after_shift_deg": 3.944,
+   "floor_after_shift_N": 15.0,
+   "window": "pass",
+   "creep_margin_deg": 0.056,
+   "S9_note": "not judged: S9 peak on a sharp re-entrant corner of the grown outline (+22.3 % per mesh halving, singular); needs a blended outline"
+  }
+ },
+ "convergence_pct": {
+  "d2": {
+   "S9_upper_cheek": 5.29,
+   "S12_pivot_bore": 0.04,
+   "F3_nose_hole": 0.0,
+   "lock_hole": 0.51
+  },
+  "bush": {
+   "S9_upper_cheek": 5.57,
+   "S12_pivot_bore": 0.0,
+   "F3_nose_hole": 0.03,
+   "lug_axle_hole": -0.07,
+   "lock_hole": -1.26
+  },
+  "bush_m": {
+   "S9_upper_cheek": 5.56,
+   "S12_pivot_bore": 0.05,
+   "F3_nose_hole": 0.17,
+   "lug_axle_hole": -0.14,
+   "lock_hole": -2.11
+  },
+  "deep": {
+   "S9_upper_cheek": 22.26,
+   "S12_pivot_bore": 0.0,
+   "F3_nose_hole": 0.07,
+   "lug_axle_hole": 0.04,
+   "lock_hole": 1.39
+  }
+ }
+}

@@ -80,11 +80,14 @@ def test_item1_bolt_floor_reads_the_simulated_shot(pick):
     assert len(rows) == 3
     low = min(rows, key=lambda r: r["KE_bolt_J"])
     c = _check(res, "bolt_energy_floor_target")
-    assert c.value == round(low["KE_bolt_J"], 4) and c.limit == 11.0 and c.validation_level == "simulated"
-    assert c.status == ("PASS" if low["KE_bolt_J"] > 11.0 else "WARN")
-    assert f"{0.65 * sd['E_shot_J']:.2f} J" in c.note  # the assumed 65 % stays visible beside it
-    old = _check(res, "shot_energy_bolt_floor")  # BAL-02's audited row, unchanged
-    assert old.validation_level == "assumed" and old.value == round(0.65 * res.sims["shot_energy"]["E_shot_J"], 2)
+    # TWIN-REVIEW-FIX: one floor check, on SHOT-FLEX's audited best-estimate efficiency 0.74 (band 0.66-0.80) x the
+    # build's energy for the shot; the idealised shot and the North Star's 65 % are named in its note
+    ke = 0.74 * sd["E_shot_J"]
+    assert c.value == round(ke, 4) and c.limit == 11.0 and c.validation_level == "assumed"
+    assert c.status == ("PASS" if ke > 11.0 else "WARN")
+    assert f"{low['KE_bolt_J']:.2f} J" in c.note and "SHOT-FLEX" in c.note and f"{0.66 * sd['E_shot_J']:.2f}" in c.note
+    assert f"{0.65 * res.sims['shot_energy']['E_shot_J']:.2f} J" in c.note  # the assumed 65 % stays visible beside it
+    assert all(x.id != "shot_energy_bolt_floor" for x in res.checks)  # one floor check (BAL-02's row not listed)
 
 
 def test_item2_one_strain_limit_on_the_pick(pick):

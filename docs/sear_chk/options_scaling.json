@@ -1,0 +1,378 @@
+{
+ "_labels": "CAD geometry measured; loads simulated (sear_chk.py); FE stresses simulated (tooth_fe.py, scaled linearly with\nthe centre plate's sleeve force); hand = hand estimate; material data assumed; the material table is SCALING (the\n4140 stresses re-used against other allowables: force-loaded parts, stresses do not depend on E), not a simulation.",
+ "states": {
+  "408N_floor_54.3": {
+   "F_sleeve_N": 723.0,
+   "F_centre_N": 569.0,
+   "tooth_FE_plane_stress_MPa": 418.1,
+   "tooth_FE_plane_strain_MPa": 371.2,
+   "tooth_cutline_CAD_MPa (unscaled pressure, as TRIG-STOPS2)": 285.7,
+   "lock_pin_today_N": 803.6,
+   "lock_pin_optionA_N": 887.9,
+   "ligament_today_FE_vm_MPa": 496.9,
+   "today": {
+    "pin_double_shear_MPa": 227.4,
+    "bearing_cheek_MPa": 153.1,
+    "bearing_centre_MPa": 76.5
+   },
+   "optionA": {
+    "pin_double_shear_MPa": 251.2,
+    "bearing_cheek_MPa": 169.1,
+    "bearing_centre_MPa": 84.6
+   },
+   "tooth_FE_max_tension_MPa": 323.4,
+   "tooth_FE_min_principal_MPa": -425.8,
+   "optionT1_full_tooth_vm_MPa": 345.3,
+   "cheek_m_tooth_vm_MPa": 216.1,
+   "cheek_m_tooth_max_tension_MPa": 218.5,
+   "optionT1_full_tooth_max_tension_MPa": 312.9
+  },
+  "600N_floor_54.3": {
+   "F_sleeve_N": 927.6,
+   "F_centre_N": 729.1,
+   "tooth_FE_plane_stress_MPa": 535.7,
+   "tooth_FE_plane_strain_MPa": 475.6,
+   "tooth_cutline_CAD_MPa (unscaled pressure, as TRIG-STOPS2)": 358.9,
+   "lock_pin_today_N": 1009.7,
+   "lock_pin_optionA_N": 1115.7,
+   "ligament_today_FE_vm_MPa": 636.7,
+   "today": {
+    "pin_double_shear_MPa": 285.7,
+    "bearing_cheek_MPa": 192.3,
+    "bearing_centre_MPa": 96.2
+   },
+   "optionA": {
+    "pin_double_shear_MPa": 315.7,
+    "bearing_cheek_MPa": 212.5,
+    "bearing_centre_MPa": 106.3
+   },
+   "tooth_FE_max_tension_MPa": 414.4,
+   "tooth_FE_min_principal_MPa": -545.6,
+   "optionT1_full_tooth_vm_MPa": 442.4,
+   "cheek_m_tooth_vm_MPa": 277.0,
+   "cheek_m_tooth_max_tension_MPa": 280.0,
+   "optionT1_full_tooth_max_tension_MPa": 400.9
+  },
+  "408N_stiff_143.5": {
+   "F_sleeve_N": 1111.3,
+   "F_centre_N": 875.7,
+   "tooth_FE_plane_stress_MPa": 643.5,
+   "tooth_FE_plane_strain_MPa": 571.2,
+   "tooth_cutline_CAD_MPa (unscaled pressure, as TRIG-STOPS2)": 463.5,
+   "lock_pin_today_N": 1236.3,
+   "lock_pin_optionA_N": 1366.0,
+   "ligament_today_FE_vm_MPa": 764.8,
+   "today": {
+    "pin_double_shear_MPa": 349.8,
+    "bearing_cheek_MPa": 235.5,
+    "bearing_centre_MPa": 117.7
+   },
+   "optionA": {
+    "pin_double_shear_MPa": 386.5,
+    "bearing_cheek_MPa": 260.2,
+    "bearing_centre_MPa": 130.1
+   },
+   "tooth_FE_max_tension_MPa": 497.8,
+   "tooth_FE_min_principal_MPa": -655.3,
+   "optionT1_full_tooth_vm_MPa": 531.4,
+   "cheek_m_tooth_vm_MPa": 332.7,
+   "cheek_m_tooth_max_tension_MPa": 336.3,
+   "optionT1_full_tooth_max_tension_MPa": 481.5
+  },
+  "600N_stiff_143.5": {
+   "F_sleeve_N": 1488.3,
+   "F_centre_N": 1171.3,
+   "tooth_FE_plane_stress_MPa": 860.7,
+   "tooth_FE_plane_strain_MPa": 764.0,
+   "tooth_cutline_CAD_MPa (unscaled pressure, as TRIG-STOPS2)": 621.7,
+   "lock_pin_today_N": 1657.8,
+   "lock_pin_optionA_N": 1831.8,
+   "ligament_today_FE_vm_MPa": 1022.9,
+   "today": {
+    "pin_double_shear_MPa": 469.1,
+    "bearing_cheek_MPa": 315.8,
+    "bearing_centre_MPa": 157.9
+   },
+   "optionA": {
+    "pin_double_shear_MPa": 518.3,
+    "bearing_cheek_MPa": 348.9,
+    "bearing_centre_MPa": 174.5
+   },
+   "tooth_FE_max_tension_MPa": 665.8,
+   "tooth_FE_min_principal_MPa": -876.5,
+   "optionT1_full_tooth_vm_MPa": 710.7,
+   "cheek_m_tooth_vm_MPa": 444.9,
+   "cheek_m_tooth_max_tension_MPa": 449.8,
+   "optionT1_full_tooth_max_tension_MPa": 644.0
+  }
+ },
+ "optionT2_reel_sweep": {
+  "54.3": {
+   "F_600_N": 927.6,
+   "F_408_N": 723.0,
+   "tooth_vm_600_MPa": 536.4,
+   "tooth_vm_408_MPa": 418.1
+  },
+  "60.0": {
+   "F_600_N": 985.3,
+   "F_408_N": 757.3,
+   "tooth_vm_600_MPa": 569.8,
+   "tooth_vm_408_MPa": 437.9
+  },
+  "65.0": {
+   "F_600_N": 1031.5,
+   "F_408_N": 785.0,
+   "tooth_vm_600_MPa": 596.5,
+   "tooth_vm_408_MPa": 454.0
+  },
+  "70.0": {
+   "F_600_N": 1072.9,
+   "F_408_N": 812.3,
+   "tooth_vm_600_MPa": 620.5,
+   "tooth_vm_408_MPa": 469.7
+  },
+  "75.0": {
+   "F_600_N": 1109.7,
+   "F_408_N": 837.5,
+   "tooth_vm_600_MPa": 641.7,
+   "tooth_vm_408_MPa": 484.3
+  },
+  "80.0": {
+   "F_600_N": 1144.8,
+   "F_408_N": 861.6,
+   "tooth_vm_600_MPa": 662.0,
+   "tooth_vm_408_MPa": 498.3
+  },
+  "90.7": {
+   "F_600_N": 1215.9,
+   "F_408_N": 911.4,
+   "tooth_vm_600_MPa": 703.1,
+   "tooth_vm_408_MPa": 527.1
+  },
+  "110.0": {
+   "F_600_N": 1323.6,
+   "F_408_N": 990.8,
+   "tooth_vm_600_MPa": 765.4,
+   "tooth_vm_408_MPa": 573.0
+  },
+  "143.5": {
+   "F_600_N": 1488.3,
+   "F_408_N": 1111.3,
+   "tooth_vm_600_MPa": 860.7,
+   "tooth_vm_408_MPa": 642.7
+  }
+ },
+ "check_table_4140": [
+  {
+   "check": "lock-pin wall (centre plate, -y cheek), R11 >= 1.5 mm",
+   "value_MPa": "0.120 mm (measured)",
+   "allowable_MPa": "fail",
+   "u": "geometry rule"
+  },
+  {
+   "check": "lock-pin wall, ISO 8734 m6 press fit in H7 (hand)",
+   "value_MPa": "hoop strain up to 0.53 % vs yield 0.31 %",
+   "allowable_MPa": "fail",
+   "u": "assembly"
+  },
+  {
+   "check": "tooth, FE peak (plane stress), 408 N stiff reel, 25 000 cycles",
+   "value_MPa": 643.5,
+   "allowable_MPa": 734.454,
+   "u": 0.876
+  },
+  {
+   "check": "tooth, FE peak (plane stress), 600 N stiff reel, once",
+   "value_MPa": 860.7,
+   "allowable_MPa": 655.0,
+   "u": 1.314
+  },
+  {
+   "check": "tooth, FE peak (plane strain bracket), 600 N stiff reel, once",
+   "value_MPa": 764.0,
+   "allowable_MPa": 655.0,
+   "u": 1.166
+  },
+  {
+   "check": "tooth, FE largest tension (plane stress), 408 N stiff, 25 000 cycles",
+   "value_MPa": 497.8,
+   "allowable_MPa": 734.454,
+   "u": 0.678
+  },
+  {
+   "check": "tooth, FE largest tension (plane stress), 600 N stiff, once",
+   "value_MPa": 665.8,
+   "allowable_MPa": 655.0,
+   "u": 1.016
+  },
+  {
+   "check": "tooth, FE peak (plane stress), 600 N floor reel 54.3, once",
+   "value_MPa": 535.7,
+   "allowable_MPa": 655.0,
+   "u": 0.818
+  },
+  {
+   "check": "lock-pin ligament today, FE (plane stress), 408 N stiff impact (information)",
+   "value_MPa": 764.8,
+   "allowable_MPa": 734.454,
+   "u": 1.041
+  },
+  {
+   "check": "-y cheek tooth, FE peak (plane stress), 600 N stiff, once",
+   "value_MPa": 444.9,
+   "allowable_MPa": 655.0,
+   "u": 0.679
+  },
+  {
+   "check": "-y cheek tooth, FE peak, 408 N stiff, 25 000 cycles",
+   "value_MPa": 332.7,
+   "allowable_MPa": 734.454,
+   "u": 0.453
+  },
+  {
+   "check": "option T1 (full tooth), FE peak, 600 N stiff, once",
+   "value_MPa": 710.7,
+   "allowable_MPa": 655.0,
+   "u": 1.085
+  },
+  {
+   "check": "option T1 (full tooth), FE peak, 408 N stiff, 25 000 cycles",
+   "value_MPa": 531.4,
+   "allowable_MPa": 734.454,
+   "u": 0.724
+  },
+  {
+   "check": "lock pin, double shear, 408 N stiff, 25 000 cycles (today / option A)",
+   "value_MPa": "349.8 / 386.5",
+   "allowable_MPa": 572.4,
+   "u": 0.675
+  },
+  {
+   "check": "lock pin, double shear, 600 N stiff, once (today / option A)",
+   "value_MPa": "469.1 / 518.3",
+   "allowable_MPa": 780.0,
+   "u": 0.664
+  },
+  {
+   "check": "lock-pin hole bearing, each cheek, 408 N stiff, 25 000 cycles (option A)",
+   "value_MPa": 260.2,
+   "allowable_MPa": 734.454,
+   "u": 0.354
+  },
+  {
+   "check": "lock-pin hole bearing, each cheek, 600 N stiff, once (option A)",
+   "value_MPa": 348.9,
+   "allowable_MPa": 655.0,
+   "u": 0.533
+  },
+  {
+   "check": "roller-axle lug ring 1.0 mm in the cheeks (SEAR-BUSH), 600 N, net x Kt 3 (hand)",
+   "value_MPa": 183.3,
+   "allowable_MPa": 655.0,
+   "u": 0.28
+  },
+  {
+   "check": "roller-axle lug ring, 408 N, 25 000 cycles, net x Kt 3 (hand)",
+   "value_MPa": 124.8,
+   "allowable_MPa": 734.454,
+   "u": 0.17
+  }
+ ],
+ "options": {
+  "A_move_pin": {
+   "pin_B": [
+    -197.939,
+    6.613
+   ],
+   "r_from_pivot_mm": 3.892,
+   "walls_mm": {
+    "centre": 1.641,
+    "cheek_m": 1.641,
+    "cheek_p": 1.641
+   },
+   "move_mm": 4.71,
+   "lock_pin_408_600_stiff_N": [
+    1366.0,
+    1831.8
+   ]
+  },
+  "B_smaller_pin_same_place": {
+   "d1.0_wall_mm": 0.37,
+   "d1.2_wall_mm": 0.27,
+   "verdict": "fails R11 (1.5) whatever the size: the step's R3.45 arc passes 4.32 mm from the pin centre"
+  },
+  "C_shallower_step": {
+   "STOPS-CAD sweep (0 deg)": 0.22,
+   "SEAR-BUSH sweep (+2.8 deg)": 0.12,
+   "verdict": "no sweep reaches 1.5: the step's inner arc R4.951 about the pivot is 0.65 mm inside the hole's outer edge (r 5.05)"
+  },
+  "D_relax_R11_here": {
+   "verdict": "Gabriel only (lowers a rule); 0.12 mm also yields under the press fit and is not reliably millable"
+  }
+ },
+ "scaling_table": {
+  "note": "SCALING, not a simulation: the 4140 stresses (force-loaded, independent of E) against each material's allowables; 7075 plates also make the sear lighter (lower stop energy, not credited) and add fretting at pressed pins (SEAR-7075 F3/F4, not in this table)",
+  "rows": [
+   {
+    "material": "4140 Q&T (today, assumed)",
+    "Sy": 655.0,
+    "Su": 1000.0,
+    "fatigue_25k_R0": 734.5,
+    "tooth_408_25k_u": 0.876,
+    "tooth_600_once_u": 1.314,
+    "lockpin_bearing_cheek_optA_408_25k_u": 0.354,
+    "lockpin_bearing_cheek_optA_600_u": 0.533,
+    "lug_ring_408_25k_u": 0.17,
+    "lug_ring_600_u": 0.28
+   },
+   {
+    "material": "7075-T6 (scaling; Sy 503 typical, 460 guaranteed min; 25k R0 369.8 from SEAR-7075B)",
+    "Sy": 460.0,
+    "Su": 540.0,
+    "fatigue_25k_R0": 369.8,
+    "tooth_408_25k_u": 1.74,
+    "tooth_600_once_u": 1.871,
+    "lockpin_bearing_cheek_optA_408_25k_u": 0.704,
+    "lockpin_bearing_cheek_optA_600_u": 0.758,
+    "lug_ring_408_25k_u": 0.337,
+    "lug_ring_600_u": 0.398
+   },
+   {
+    "material": "C45+N normalised, as delivered <=16 mm (scaling; Re 340, Rm 620)",
+    "Sy": 340.0,
+    "Su": 620.0,
+    "fatigue_25k_R0": 455.4,
+    "tooth_408_25k_u": 1.413,
+    "tooth_600_once_u": 2.531,
+    "lockpin_bearing_cheek_optA_408_25k_u": 0.571,
+    "lockpin_bearing_cheek_optA_600_u": 1.026,
+    "lug_ring_408_25k_u": 0.274,
+    "lug_ring_600_u": 0.539
+   },
+   {
+    "material": "S355 as delivered (scaling; Re 355, Rm 470 min)",
+    "Sy": 355.0,
+    "Su": 470.0,
+    "fatigue_25k_R0": 345.2,
+    "tooth_408_25k_u": 1.864,
+    "tooth_600_once_u": 2.425,
+    "lockpin_bearing_cheek_optA_408_25k_u": 0.754,
+    "lockpin_bearing_cheek_optA_600_u": 0.983,
+    "lug_ring_408_25k_u": 0.362,
+    "lug_ring_600_u": 0.516
+   },
+   {
+    "material": "C45+QT (scaling; Re 490, Rm 700)",
+    "Sy": 490.0,
+    "Su": 700.0,
+    "fatigue_25k_R0": 514.1,
+    "tooth_408_25k_u": 1.252,
+    "tooth_600_once_u": 1.757,
+    "lockpin_bearing_cheek_optA_408_25k_u": 0.506,
+    "lockpin_bearing_cheek_optA_600_u": 0.712,
+    "lug_ring_408_25k_u": 0.243,
+    "lug_ring_600_u": 0.374
+   }
+  ]
+ }
+}

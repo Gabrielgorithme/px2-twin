@@ -151,7 +151,8 @@ def test_default_unchanged_and_play_mode(twin_server):
         assert on["strip"] and not on["rowShown"]
         assert abs(on["stripH"] - on["rowH"]) < 0.5 and on["rowH"] > 20, (on["stripH"], on["rowH"])
         # TOY-LEVER (step 3): the bow and the forces are live now; the strip names the string's holder and the latch
-        assert "string: brace" in on["text"] and "latch: not in this build yet" in on["text"]
+        # (TOY-LATCH: the latch is live, open at rest)
+        assert "string: brace" in on["text"] and "latch: open" in on["text"]
         assert [u for u in on["res"] if "/toy/mode.js" in u] and [u for u in on["res"] if "toy_pack" in u]
 
         # ------------------------------------------------------------ 3. drag the lever: mouse, then touch

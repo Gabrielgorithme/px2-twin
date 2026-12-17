@@ -1,0 +1,183 @@
+{
+ "task": "TRIG-STOCK",
+ "date": "2026-12-16",
+ "label": "measured from CAD (SolidWorks API) after the edits; design values from HW-SIMPLIFY I1/I6, HW-BUY S1, TRIG-REVIEW-CHK idea 5 (assumed, hand)",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-16_TRIG-STOCK_run2.zip",
+  "entries": 231,
+  "sha256": "115b770355c50279da25e1fbe6097c5bb94bd0dbc316ebb7154d5e5a95e73e27",
+  "testzip": "OK",
+  "holds": [
+   "Components/TriggerLeft.SLDPRT",
+   "Components/TriggerRight.SLDPRT",
+   "Components/SafetyStopBolt.SLDPRT",
+   "Components/TriggerPlunger.SLDPRT",
+   "Components/TriggerSpring.SLDPRT",
+   "Components/EccentricBush.SLDPRT",
+   "Components/SliderBody_OutPlateV2.SLDPRT",
+   "Components/SliderBody_MidPlate2.SLDPRT",
+   "Components/SliderBody_MidPlateV2.SLDPRT",
+   "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+   "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+   "Assemblies/A. Slider.SLDASM",
+   "Assemblies/PX2.SLDASM"
+  ],
+  "missing": []
+ },
+ "frames": {
+  "B": "x forward, y lateral, z up, mm",
+  "A. Slider": "x_A = x_B - 141.3626, y and z as B",
+  "trigger angle": "twin convention, + pull; CAD Angle4 = 1.5346 - theta (deg), rest -0.80 = Angle4 2.3346 (not flipped)"
+ },
+ "parts": {
+  "TriggerLeft": {
+   "edit": "ChannelSketch D2 7.17116->6.977739, D3 7.757592->7.834691, D4 1.691845->2.089927, D5 0.166316->0.205437, D6 2.9->3.1, D8 1.421068->1.327155, D13 0.230755->-0.173141 (flipped side), D14 2.687048->3.085131, D15 1.5->1.9; Spring channel depth 1.95->2.15; config RightBlank: 'TriggerLeft slot' unsuppressed",
+   "channel": {
+    "plunger_section_width": 3.1,
+    "spring_section_width": 4.3,
+    "depth_per_half": 2.15,
+    "seat_from_slot_end_t": 33.16,
+    "seat_flat": 1.9,
+    "tower_walls": {
+     "plunger": 1.1,
+     "spring": 1.0
+    }
+   },
+   "volume_mm3": [
+    3444.882,
+    3399.314
+   ],
+   "material": "7075-T6",
+   "flat_mill_z": "0 FAIL, 5 WARN (as before)",
+   "inventory_diff": "clean"
+  },
+  "TriggerRight": {
+   "edit": "KeyholeSketch and 'TriggerRight keyhole' cut deleted; the derived TriggerLeft RightBlank body now carries TriggerLeft's 4.4 slot (R4.9278-9.3278 about the pivot, caps R2.2)",
+   "volume_mm3": [
+    3352.645,
+    3286.654
+   ],
+   "volume_note": "3352.645 saved by SEAR-BUSH; 3284.724 after TriggerLeft's channel edit, before the keyhole delete",
+   "inventory_diff": "cylinder 57->54, plane 31->30, concave R2.080 2->0, concave R2.200 3->2 (keyhole gone; the two slot caps remain)",
+   "flat_mill_z": "0 FAIL, 5 WARN"
+  },
+  "SafetyStopBolt": {
+   "edit": "Sketch1 redrawn: plain D4 x 24, 0.5 x 45 chamfers, part Y 0.5..24.5 from the plate-face origin; 'Groove roots R0.3' fillet deleted; fully defined (D2 0.5 recess, D3 R2, D4 24, D5/D6 135 deg, D7 1.5, D8 23)",
+   "volume_mm3": [
+    267.05,
+    298.713
+   ],
+   "mass_g": [
+    2.056,
+    2.3
+   ],
+   "material": "Alloy Steel",
+   "ends_B_y": [
+    12.0,
+    -12.0
+   ],
+   "axis_B_xz": [
+    -223.0811,
+    6.4225
+   ],
+   "stock": "ISO 8734 4 m6 x 24 as bought, or D4 HSS drill shank cut to 24 +-0.1"
+  },
+  "TriggerPlunger": {
+   "edit": "Sketch1 D1 1.4->1.5, D7 1.3->1.4: D3.0 x 6.5",
+   "volume_mm3": [
+    39.938,
+    45.854
+   ],
+   "stock": "cut from P14 D3 x 40 dowel stock"
+  },
+  "TriggerSpring": {
+   "edit": "Sketch1 D1 1.2->1.3: tube De 4.0 / Di 2.6 x 24.66 (bought S1 spring)",
+   "volume_mm3": [
+    168.114,
+    178.96
+   ]
+  },
+  "EccentricBush": {
+   "edit": "Sketch1 D1 6.5->6.0; bore D4 offset 0.2 and the face slots (0.8 axial) unchanged",
+   "volume_mm3": [
+    134.66,
+    102.168
+   ],
+   "thin_wall_mm": 0.8
+  },
+  "SliderBody_OutPlateV2": {
+   "edit": "Sketch7 D1 bush hole 6.5->6.0; Detent anchor hole, DetentAnchorSketch, Detent groove, DetentGrooveSketch deleted",
+   "volume_mm3": [
+    7854.757,
+    7867.484
+   ],
+   "inventory_diff": "plane 28->22, cylinder 37->33, concave R0.4/R0.6 x2/R3.25 and convex R0.6 gone (detent features and the 6.5 hole)",
+   "flat_mill_z": "1 FAIL pre-existing (Boss-Extrude2/Cut-Extrude3, CAD-R), 2 WARN"
+  },
+  "SliderBody_MidPlate2": {
+   "edit": "Sketch10 D1 6.5->6.0",
+   "volume_mm3": [
+    8110.321,
+    8125.048
+   ],
+   "flat_mill_z": "clean"
+  },
+  "SliderBody_MidPlateV2": {
+   "edit": "Sketch19 D1 6.5->6.0",
+   "volume_mm3": [
+    12686.899,
+    12696.717
+   ],
+   "flat_mill_z": "1 FAIL pre-existing (Cut-Slots/Cut-StowGroove), 4 WARN"
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "edit": "follows (mirror)",
+   "volume_mm3_after": 7867.484
+  },
+  "MirrorSliderBody_MidPlateV2": {
+   "edit": "follows (mirror)",
+   "volume_mm3_after": 12696.717
+  },
+  "DetentWire": {
+   "edit": "instance DetentWire-1 and its mates Distance73-75 deleted from A. Slider; part file kept (never delete a file)"
+  }
+ },
+ "A. Slider": {
+  "mates": "Concentric71/Coincident139 (bolt) replaced by Concentric88 (bolt in EccentricBush-1 bore) and Coincident169 (bolt Right Plane = part Y 0, on OutPlateV2-1 outer face); Distance32/33 (plunger) replaced by Distance99 (plunger Top Plane 2.15 from the spring-section wall, centred) and Distance100 (plunger tip plane 31.16 from the spring seat); Distance38 1.95->2.15 (spring centred in 4.3); plunger turned 180 deg about y so it lies between the bolt and the spring (it pointed up through the bolt since CAD-D5: the 10.3-10.9 mm3 'plunger in the bolt')",
+  "whats_wrong": "empty",
+  "mate_errors": 0
+ },
+ "PX2": {
+  "Load": "rebuilt, What's Wrong empty; moved: SearNeedle x9 1.406 mm (free roll), plunger and spring 0.0016 mm, fastener spins, A. Arm < 0.5 um",
+  "Preload": "rebuilt, What's Wrong empty, nothing moved > 1 um",
+  "saved": "PX2.SLDASM only (verified by file times: no other file written by the save)"
+ },
+ "checks": {
+  "rest_first_contact_deg": {
+   "after": -0.805,
+   "before_SEAR-BUSH": -0.805,
+   "volumes_mm3_TL": {
+    "-0.800": 0,
+    "-0.805": 0,
+    "-0.810": 0.00039,
+    "-0.820": 0.00215,
+    "-0.830": 0.00467
+   },
+   "TriggerRight": "same volumes: both halves now stop on the bolt"
+  },
+  "overtravel_first_contact_deg": {
+   "after": 19.87,
+   "before_SEAR-BUSH": 19.86,
+   "volumes_mm3": {
+    "19.85": 0,
+    "19.88": 0.001,
+    "19.95": 0.02497,
+    "20.00": 0.05035
+   },
+   "before_20.00": 0.054
+  },
+  "interference_at_rest": "none involving the bolt, bushes, plunger, spring or trigger halves (pre-existing listed in the change log)",
+  "plunger_vs_bolt_in_pull": "16.2 mm3 at 19.85 deg: the plunger is a rigid solid fixed to the trigger in the CAD; in reality it slides back on the spring (designed, as CAD-D5's 10.9)"
+ },
+ "step": "OneDrive/PX2/STEP: TriggerLeft, TriggerRight, SafetyStopBolt, TriggerPlunger, TriggerSpring, EccentricBush, SliderBody_OutPlateV2, SliderBody_MidPlate2, SliderBody_MidPlateV2, MirrorSliderBody_OutPlateV2, MirrorSliderBody_MidPlateV2 (.step), after the last saves"
+}

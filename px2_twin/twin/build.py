@@ -47,7 +47,7 @@ from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, _build_summary, load_preset
 from px2_twin.core.paths import PRESETS_DIR
 from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec, TwinResult
-from px2_twin.core.targets import target_checks
+from px2_twin.core.targets import one_floor_check, target_checks
 
 REPO = Path(__file__).resolve().parents[2]
 BUILDS_DIR = REPO / "data" / "twin" / "builds"
@@ -216,7 +216,9 @@ def cam_mass_overrides(defn: dict[str, Any], design: DesignSpec, cad: CadSnapsho
     ``cam_mass``, ``cam_I_axle`` (about the part z axis = the axle bore) and ``cam_com_local`` (part frame xy = the
     model's cam frame, origin on the axle) come from the record; ``tip_assembly_total`` is the export's total with
     the export's cam replaced by this one, so ``tip_rest_mass`` (the rest of A. Cam) stays the export's. None when
-    the definition names no record (the frozen cam of the CAD-01 export, as STR-03 / BAL-04 used it)."""
+    the definition names no record (the frozen cam of the CAD-01 export, as STR-03 / BAL-04 used it).
+    E37-SWITCH: a definition with ``tip_assembly_mass`` (the whole A. Cam per side, e.g. BOW-CAD's CAD read with the
+    HK0608) sets ``tip_assembly_total`` to it; the cam keeps the record's mass, inertia and CoM."""
     sm_ov = None
     if "mass" in (string_model(defn) or {}).get("parts", ()):  # STR-MODEL: the sized cords' mass per length
         from px2_twin.core.string_model import mass_overrides
@@ -225,6 +227,7 @@ def cam_mass_overrides(defn: dict[str, Any], design: DesignSpec, cad: CadSnapsho
     c = defn.get("cam_mass_properties")
     if not c:
         return sm_ov
+    tip = defn.get("tip_assembly_mass")  # E37-SWITCH: the A. Cam total as drawn (BOW-CAD), in place of export rest + cam
     from px2_twin.sims.shot_energy.masses import load_mass_model
 
     rec = json.loads(_repo_path(c["file"]).read_text(encoding="utf-8"))
@@ -234,7 +237,7 @@ def cam_mass_overrides(defn: dict[str, Any], design: DesignSpec, cad: CadSnapsho
     rest = float(base.v("tip_rest_mass"))
     src = f"{c['file']} {c['component']} ({rec['components'][c['component']]['material']}): {c['source']}"
     prov = c.get("provenance", "assumed")
-    return {
+    out = {
         **(sm_ov or {}),
         "cam_mass": {"value": m, "provenance": prov, "source": src},
         "cam_I_axle": {"value": float(part["I_axle_gmm2"]), "provenance": prov,
@@ -245,6 +248,11 @@ def cam_mass_overrides(defn: dict[str, Any], design: DesignSpec, cad: CadSnapsho
                                "source": f"tip_rest_mass {rest:.6f} g of {base.cad_export} (A. Cam without its cam, "
                                          f"unchanged) + this cam {m:.6f} g"},
     }
+    if tip:  # the rest of A. Cam becomes tip - cam, its CoM and radius of gyration stay the export's (assumed)
+        out["tip_assembly_total"] = {"value": float(tip["value"]), "provenance": tip.get("provenance", "assumed"),
+                                     "source": f"{tip['source']} (rest of A. Cam {float(tip['value']) - m:.6f} g at the "
+                                               f"export's tip-rest CoM and radius of gyration, assumed)"}
+    return out
 
 
 def cam_polylines(defn: dict[str, Any], design: DesignSpec):
@@ -397,7 +405,9 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         timings_ms[sim_name] = round((time.perf_counter() - t0) * 1000.0, 2)
         outputs[sim_name] = out
         all_checks.extend(checks)
-    all_checks.extend(target_checks(design, outputs))
+    tc = target_checks(design, outputs)
+    all_checks = one_floor_check(all_checks, tc)  # TWIN-REVIEW-FIX: one energy-floor check
+    all_checks.extend(tc)
 
     t0 = time.perf_counter()
     from px2_twin.sims.string_opt.cam_variants import hand_on_hooks

@@ -19,3 +19,7 @@
 .toy-gauge [hidden], .toy-strip [hidden] { display: none; }
 /* TOY-PERF: the gauge is moved at the 10 Hz read-out tick and glides between tick positions (no DOM write per frame) */
 .toy-gauge { transition: transform 100ms linear; }
+/* TOY-TRIG: the finger-force gauge at the trigger (the lever gauge's panel), its limit marks and the held band */
+.toy-gauge .toy-g-lim { position: absolute; top: -1px; bottom: -1px; width: 1px; background: currentColor; opacity: .45; }
+.toy-gauge .toy-g-band { position: absolute; top: 0; bottom: 0; background: currentColor; opacity: .2; }
+.toy-tgauge { width: 250px; }

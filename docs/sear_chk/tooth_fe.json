@@ -1,0 +1,516 @@
+{
+ "variants": {
+  "cad": "as drawn",
+  "full_tooth": "option T1: CAD plate + TRIG-STOPS2's tooth outline, inside corners closed at R0.75 (area 72.576 mm2 vs 69.396)"
+ },
+ "_labels": "geometry measured (CAD profile); loads simulated (ring law, CAD outline) / assumed (split, cosine law); stresses simulated (CalculiX, tools/fe)",
+ "state": "600N_stiff_143.5",
+ "slab_mm": 0.2,
+ "loads": {
+  "F_N": 1488.3,
+  "share": 0.787,
+  "Fc_full_N": 1171.2921000000001,
+  "F_sleeve_slab": [
+   36.81432927737966,
+   -2.3918567562200796
+  ],
+  "T_sleeve_slab": -282.32326664251667,
+  "T_dAlembert_slab": 62.68000000000001,
+  "F_lock_slab": [
+   -17.470286451539753,
+   -47.999038869066695
+  ],
+  "T_lock_slab": 219.64326664251666,
+  "per_mm_factor": 5.0
+ },
+ "runs": {
+  "searchk_centre_pstress": {
+   "tooth_peak_vm_MPa": 860.67724609375,
+   "tooth_peak_vm_at": [
+    -194.34145,
+    13.31602,
+    0.13333333333333294
+   ],
+   "tooth_peak_principals_MPa": [
+    -4.752775706324489,
+    -871.9702254784154
+   ],
+   "tooth_max_tension_MPa": 665.7939402744345,
+   "tooth_max_tension_at": [
+    -195.69909,
+    15.56422,
+    0.14999999999999997
+   ],
+   "tooth_vm_at_max_tension_MPa": 678.3704223632812,
+   "tooth_min_principal_MPa": -876.4908916616421,
+   "tooth_min_principal_at": [
+    -194.32122,
+    13.4076,
+    0.0
+   ],
+   "ligament_max_principal_MPa": 1074.9135516186495,
+   "key": "2847a03a56b80427",
+   "peak_vm_MPa": 860.6772185568171,
+   "peak_at": [
+    -194.34145,
+    13.31602,
+    0.13333333333333294
+   ],
+   "converged": true,
+   "convergence": "+0.7 % from local h 0.0703 to 0.0352 mm -> converged",
+   "reaction_audit": {
+    "applied_N": [
+     19.344042825838695,
+     -50.39089562530821,
+     -8.624824347488031e-19
+    ],
+    "applied_mag_N": 53.976238797906134,
+    "ref_load_N": 53.976238797906134,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -19.126005261739824,
+     50.21182021104835,
+     -0.02934573
+    ],
+    "total_reaction_mag_N": 53.7311067013384,
+    "equilibrium_residual_N": [
+     0.21803756409887143,
+     -0.17907541425986295,
+     -0.02934573
+    ],
+    "equilibrium_error_N": 0.28367156223305834,
+    "equilibrium_error_pct": 0.5255489610811167,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "x",
+      "n_nodes": 860,
+      "stabilizer": false,
+      "force_N": [
+       -19.347599170825188,
+       50.21974057105569,
+       0.003593361
+      ],
+      "mag_N": 53.81776611502279,
+      "pct_of_applied": 99.70640287946576
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "tangential stabilizer",
+      "dofs": "x",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       -5.814322e-05,
+       0.0013169129584237394,
+       -3.582604e-05
+      ],
+      "mag_N": 0.0013186826302179063,
+      "pct_of_applied": 0.002443079880306631
+     },
+     "FIX2": {
+      "index": 2,
+      "label": null,
+      "dofs": "z",
+      "n_nodes": 29403,
+      "stabilizer": false,
+      "force_N": [
+       -1.4660380684984493,
+       4.221476935582039,
+       -0.02883361
+      ],
+      "mag_N": 4.4688887335671525,
+      "pct_of_applied": 8.279362980994724
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 1022.9 MPa at (-199.99, 11.60, 0.00) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 860.7 MPa \u2014 check peak_in selector bounds"
+   ],
+   "ligament_max_vm_MPa": 1022.9100341796875,
+   "ligament_at": [
+    -199.99118,
+    11.60336,
+    0.0
+   ],
+   "body_max_vm_MPa": 1022.9100341796875,
+   "body_max_at": [
+    -199.99118,
+    11.60336,
+    0.0
+   ]
+  },
+  "searchk_centre_pstrain": {
+   "tooth_peak_vm_MPa": 764.0194702148438,
+   "tooth_peak_vm_at": [
+    -194.34145,
+    13.31602,
+    0.0
+   ],
+   "tooth_peak_principals_MPa": [
+    -8.801479253486304,
+    -867.2630429616859
+   ],
+   "tooth_max_tension_MPa": 664.5651925127506,
+   "tooth_max_tension_at": [
+    -195.69909,
+    15.56422,
+    0.14999999999999997
+   ],
+   "tooth_vm_at_max_tension_MPa": 614.7203369140625,
+   "tooth_min_principal_MPa": -867.2630429616859,
+   "tooth_min_principal_at": [
+    -194.34145,
+    13.31602,
+    0.0
+   ],
+   "ligament_max_principal_MPa": 1065.8112045443954,
+   "key": "2bd13bfa3f9b4a59",
+   "peak_vm_MPa": 764.0194428819864,
+   "peak_at": [
+    -194.34145,
+    13.31602,
+    0.0
+   ],
+   "converged": true,
+   "convergence": "+0.5 % from local h 0.0704 to 0.0352 mm -> converged",
+   "reaction_audit": {
+    "applied_N": [
+     19.34404282583858,
+     -50.39089562530542,
+     -6.998907812222976e-18
+    ],
+    "applied_mag_N": 53.976238797903484,
+    "ref_load_N": 53.976238797903484,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -19.3136165073415,
+     50.28986124014345,
+     -0.02092129
+    ],
+    "total_reaction_mag_N": 53.871015990474056,
+    "equilibrium_residual_N": [
+     0.03042631849708144,
+     -0.10103438516196661,
+     -0.020921290000000006
+    ],
+    "equilibrium_error_N": 0.10757048023322457,
+    "equilibrium_error_pct": 0.19929228606681423,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "x",
+      "n_nodes": 860,
+      "stabilizer": false,
+      "force_N": [
+       -19.307548835934355,
+       50.31483961635269,
+       -0.005616947
+      ],
+      "mag_N": 53.89215675050849,
+      "pct_of_applied": 99.84422395989871
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "tangential stabilizer",
+      "dofs": "x",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       0.0001126051,
+       -0.0015633630338435225,
+       9.219739e-06
+      ],
+      "mag_N": 0.001567440234178535,
+      "pct_of_applied": 0.0029039449007317955
+     },
+     "FIX2": {
+      "index": 2,
+      "label": null,
+      "dofs": "z",
+      "n_nodes": 29407,
+      "stabilizer": false,
+      "force_N": [
+       -1.6405008756565025,
+       4.219403763492844,
+       -127.9685
+      ],
+      "mag_N": 128.04855174304944,
+      "pct_of_applied": 237.23133474061746
+     },
+     "FIX3": {
+      "index": 3,
+      "label": null,
+      "dofs": "z",
+      "n_nodes": 29251,
+      "stabilizer": false,
+      "force_N": [
+       -1.6553335469000932,
+       4.271423245088512,
+       127.9476
+      ],
+      "mag_N": 128.02958068919142,
+      "pct_of_applied": 237.19618769391593
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 938.4 MPa at (-199.99, 11.60, 0.20) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 764.0 MPa \u2014 check peak_in selector bounds"
+   ],
+   "ligament_max_vm_MPa": 938.39892578125,
+   "ligament_at": [
+    -199.99118,
+    11.60336,
+    0.2
+   ],
+   "body_max_vm_MPa": 938.39892578125,
+   "body_max_at": [
+    -199.99118,
+    11.60336,
+    0.2
+   ]
+  },
+  "searchk_centre_pstress_full_tooth": {
+   "tooth_peak_vm_MPa": 710.71630859375,
+   "tooth_peak_vm_at": [
+    -193.9659521273691,
+    13.693061587963095,
+    0.1
+   ],
+   "tooth_peak_principals_MPa": [
+    -6.121784737013727,
+    -722.472276519202
+   ],
+   "tooth_max_tension_MPa": 644.0110737028442,
+   "tooth_max_tension_at": [
+    -195.71385648159924,
+    15.546018365057922,
+    0.04999999999999996
+   ],
+   "tooth_vm_at_max_tension_MPa": 651.2928466796875,
+   "tooth_min_principal_MPa": -722.472276519202,
+   "tooth_min_principal_at": [
+    -193.9659521273691,
+    13.693061587963095,
+    0.1
+   ],
+   "ligament_max_principal_MPa": 1001.0376760830484,
+   "key": "a57d87784c0b9c85",
+   "peak_vm_MPa": 1417.875929225881,
+   "peak_at": [
+    -198.98453800704277,
+    10.493580462367321,
+    0.1678267002288396
+   ],
+   "converged": false,
+   "convergence": "+24.9 % from local h 0.0808 to 0.0404 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "reaction_audit": {
+    "applied_N": [
+     19.34404282583635,
+     -50.39089562532096,
+     2.2361897671943955e-17
+    ],
+    "applied_mag_N": 53.9762387979172,
+    "ref_load_N": 53.9762387979172,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -19.343593307733325,
+     50.39457950957791,
+     1.656756e-11
+    ],
+    "total_reaction_mag_N": 53.97951691153002,
+    "equilibrium_residual_N": [
+     0.00044951810302507056,
+     0.0036838842569508756,
+     1.6567582361897674e-11
+    ],
+    "equilibrium_error_N": 0.0037112086634353723,
+    "equilibrium_error_pct": 0.006875634068038432,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "x",
+      "n_nodes": 746,
+      "stabilizer": false,
+      "force_N": [
+       -19.3357958863029,
+       50.39457909300043,
+       0.330819
+      ],
+      "mag_N": 53.97773657470462,
+      "pct_of_applied": 100.00277488172719
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "tangential stabilizer",
+      "dofs": "x",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       -0.007798744,
+       3.781117996828898e-11,
+       -7.415849e-06
+      ],
+      "mag_N": 0.007798747525875702,
+      "pct_of_applied": 0.014448482701941498
+     },
+     "FIX2": {
+      "index": 2,
+      "label": null,
+      "dofs": "z",
+      "n_nodes": 31826,
+      "stabilizer": false,
+      "force_N": [
+       -1.474019983669894,
+       4.555831152703599,
+       1.665561e-11
+      ],
+      "mag_N": 4.78835383030565,
+      "pct_of_applied": 8.871225444649582
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [],
+   "ligament_max_vm_MPa": 971.9564819335938,
+   "ligament_at": [
+    -199.99118,
+    11.60336,
+    0.14000000000000015
+   ],
+   "body_max_vm_MPa": 1417.8759765625,
+   "body_max_at": [
+    -198.98453800704277,
+    10.493580462367321,
+    0.1678267002288396
+   ]
+  },
+  "searchk_centre_pstress_cheek_m": {
+   "tooth_peak_vm_MPa": 444.940673828125,
+   "tooth_peak_vm_at": [
+    -196.94111,
+    13.35613,
+    0.04999999999999996
+   ],
+   "tooth_peak_principals_MPa": [
+    449.81938750935257,
+    3.2750857986455912
+   ],
+   "tooth_max_tension_MPa": 449.81938750935257,
+   "tooth_max_tension_at": [
+    -196.94111,
+    13.35613,
+    0.04999999999999996
+   ],
+   "tooth_vm_at_max_tension_MPa": 444.940673828125,
+   "tooth_min_principal_MPa": -288.11764490883763,
+   "tooth_min_principal_at": [
+    -193.12514,
+    18.43989,
+    0.0
+   ],
+   "ligament_max_principal_MPa": 1176.2178373942108,
+   "key": "cad41d71d0d1d878",
+   "peak_vm_MPa": 579.4784119262688,
+   "peak_at": [
+    -199.18704,
+    10.3676,
+    0.049999999999999975
+   ],
+   "converged": true,
+   "convergence": "+4.8 % from local h 0.0773 to 0.0386 mm -> converged",
+   "reaction_audit": {
+    "applied_N": [
+     14.35625134941952,
+     -64.09468906976736,
+     -3.493607711052114e-14
+    ],
+    "applied_mag_N": 65.68280688093243,
+    "ref_load_N": 65.68280688093243,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -14.356253440241005,
+     64.09468864299544,
+     -7.078135e-13
+    ],
+    "total_reaction_mag_N": 65.68280692146888,
+    "equilibrium_residual_N": [
+     -2.090821485722927e-06,
+     -4.267719191375363e-07,
+     -7.427495771105211e-13
+    ],
+    "equilibrium_error_N": 2.133932697187405e-06,
+    "equilibrium_error_pct": 3.248845167435865e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "x",
+      "n_nodes": 860,
+      "stabilizer": false,
+      "force_N": [
+       -14.419,
+       64.09469,
+       -0.009509752
+      ],
+      "mag_N": 65.69655194628926,
+      "pct_of_applied": 100.02092642810126
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "tangential stabilizer",
+      "dofs": "x",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       0.06274409,
+       1.641076e-16,
+       -0.0001037776
+      ],
+      "mag_N": 0.06274417582308625,
+      "pct_of_applied": 0.0955260269811958
+     },
+     "FIX2": {
+      "index": 2,
+      "label": null,
+      "dofs": "z",
+      "n_nodes": 42016,
+      "stabilizer": false,
+      "force_N": [
+       -1.1996734402410048,
+       5.483340642995439,
+       -7.226176e-13
+      ],
+      "mag_N": 5.613042042453034,
+      "pct_of_applied": 8.5456793170063
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 1121.4 MPa at (-199.99, 11.60, 0.06) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 579.5 MPa \u2014 check peak_in selector bounds"
+   ],
+   "ligament_max_vm_MPa": 1121.369384765625,
+   "ligament_at": [
+    -199.99118,
+    11.60336,
+    0.060000000000000095
+   ],
+   "body_max_vm_MPa": 1121.369384765625,
+   "body_max_at": [
+    -199.99118,
+    11.60336,
+    0.060000000000000095
+   ]
+  }
+ }
+}

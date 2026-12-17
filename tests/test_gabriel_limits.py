@@ -76,7 +76,8 @@ def test_rows_under_gabriels_limits(runs):
     assert st.limit == 0.77 and st.status == "WARN"
     ra = _row(r, "lever_rear_stop_angle")
     assert ra.limit == 140.0 and math.isclose(ra.value, 139.69, abs_tol=0.01) and ra.status == "PASS"
-    assert "No WARN band" in ra.note and "OPEN INTERFERENCE" in ra.note and "39 mm3" in ra.note
+    # TWIN-REVIEW-FIX: the clash is closed in the CAD (CAD-GAB3, 12-11); the 11-29 measurement stays named as history
+    assert "No WARN band" in ra.note and "CAD-GAB3" in ra.note and "39 mm3" in ra.note and "OPEN INTERFERENCE" not in ra.note
     assert "135 deg max in CAD" not in ra.note  # the old wording would describe a band that is not there
     # Fail rows: same limits, same status as the base.
     for cid in ("carriage_hand_force", "draw_strain"):

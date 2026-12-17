@@ -37,7 +37,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='midarm_shank'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -66,7 +66,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='midarm_rear_eye_bearing'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -95,7 +95,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='midarm_rear_eye_net'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -124,7 +124,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='midarm_rear_eye_shear_out'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -153,7 +153,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='midarm_crank_eye_bearing'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -182,7 +182,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='midarm_crank_eye_net'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -211,7 +211,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='midarm_crank_eye_shear_out'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -241,7 +241,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='crank_pin_bending_alloy_steel'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": false,
    "derive": {
     "kind": "twin12_hand",
@@ -271,7 +271,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='crank_pin_bending_dowel'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -329,7 +329,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='lever_inboard_axial'] (k, cases)",
    "tag": "hand (assumed bound) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -358,7 +358,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='lever_crank_bore_bearing'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -387,7 +387,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='lever_pivot_bore_bearing'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -416,7 +416,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='lever_pivot_pin_bending_alloy_steel'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": false,
    "derive": {
     "kind": "twin12_hand",
@@ -445,7 +445,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='lever_pivot_pin_bending_dowel'] (k, cases)",
    "tag": "hand (assumed model) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",
@@ -472,7 +472,7 @@
    "source_file": "docs/twin/hand_rows.json",
    "source_key": "rows[id='body_plate_pivot_bore_bearing'] (k, cases)",
    "tag": "hand (assumed bound) on simulated loads",
-   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 40/35 at E 40, assumed). No shot load path: the carriage carries no string after the nut holds it",
+   "valid_for": "cocking stroke on the hooks and the rear stop (carriage_statics, E 35; x 37/35 at the design case E 37, assumed). No shot load path: the carriage carries no string after the nut holds it",
    "active": true,
    "derive": {
     "kind": "twin12_hand",

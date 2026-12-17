@@ -1,0 +1,255 @@
+{
+ "_labels": "geometry simulated (2D, frame B, CAD read-backs), contact angles simulated (2D sweeps).",
+ "v_mm": -1.0,
+ "latch_deg": 5.488,
+ "target_close_deg": [
+  7.39,
+  8.09
+ ],
+ "sear7075c_bare_dowel_-202.0_14.0": {
+  "close_deg": 2.26,
+  "open_deg": -47.6
+ },
+ "collars_at_design_S_hole": {
+  "OD3.0": {
+   "close_deg": null,
+   "open_deg": -48.6,
+   "clear_coil_leg_tensioner_mm": 1.512,
+   "rest_overlap": false
+  },
+  "OD4.0": {
+   "close_deg": 1.5,
+   "open_deg": -45.2,
+   "clear_coil_leg_tensioner_mm": 1.012,
+   "rest_overlap": false
+  },
+  "OD4.4": {
+   "close_deg": 0.0,
+   "open_deg": 0.0,
+   "clear_coil_leg_tensioner_mm": 0.812,
+   "rest_overlap": true
+  },
+  "OD5.0": {
+   "close_deg": 0.0,
+   "open_deg": 0.0,
+   "clear_coil_leg_tensioner_mm": 0.512,
+   "rest_overlap": true
+  },
+  "OD5.5": {
+   "close_deg": 0.0,
+   "open_deg": 0.0,
+   "clear_coil_leg_tensioner_mm": 0.262,
+   "rest_overlap": true
+  },
+  "OD6.0": {
+   "close_deg": 0.0,
+   "open_deg": 0.0,
+   "clear_coil_leg_tensioner_mm": 0.012,
+   "rest_overlap": true
+  },
+  "OD6.5": {
+   "close_deg": 0.0,
+   "open_deg": 0.0,
+   "clear_coil_leg_tensioner_mm": 0.0,
+   "rest_overlap": true
+  }
+ },
+ "bare_candidates": [],
+ "constructed": [
+  {
+   "c_B": [
+    -202.404,
+    13.694
+   ],
+   "close_deg": 7.768,
+   "open_deg": -51.312,
+   "latched_clearance_mm": 0.025,
+   "clear_coil_leg_tensioner_mm": 1.071,
+   "dist_to_design_S_hole_mm": 0.496
+  },
+  {
+   "c_B": [
+    -202.105,
+    14.085
+   ],
+   "close_deg": 7.748,
+   "open_deg": -47.712,
+   "latched_clearance_mm": 0.046,
+   "clear_coil_leg_tensioner_mm": 1.529,
+   "dist_to_design_S_hole_mm": 0.406
+  },
+  {
+   "c_B": [
+    -201.725,
+    14.463
+   ],
+   "close_deg": 7.728,
+   "open_deg": -43.912,
+   "latched_clearance_mm": 0.067,
+   "clear_coil_leg_tensioner_mm": 1.998,
+   "dist_to_design_S_hole_mm": 0.825
+  },
+  {
+   "c_B": [
+    -201.315,
+    14.773
+   ],
+   "close_deg": 7.728,
+   "open_deg": -40.112,
+   "latched_clearance_mm": 0.088,
+   "clear_coil_leg_tensioner_mm": 2.062,
+   "dist_to_design_S_hole_mm": 1.326
+  },
+  {
+   "c_B": [
+    -200.889,
+    15.014
+   ],
+   "close_deg": 7.748,
+   "open_deg": -36.312,
+   "latched_clearance_mm": 0.106,
+   "clear_coil_leg_tensioner_mm": 2.087,
+   "dist_to_design_S_hole_mm": 1.814
+  },
+  {
+   "c_B": [
+    -200.435,
+    15.197
+   ],
+   "close_deg": 7.748,
+   "open_deg": -32.312,
+   "latched_clearance_mm": 0.121,
+   "clear_coil_leg_tensioner_mm": 2.24,
+   "dist_to_design_S_hole_mm": 2.302
+  },
+  {
+   "c_B": [
+    -199.932,
+    15.326
+   ],
+   "close_deg": 7.728,
+   "open_deg": -27.912,
+   "latched_clearance_mm": 0.135,
+   "clear_coil_leg_tensioner_mm": 2.497,
+   "dist_to_design_S_hole_mm": 2.812
+  },
+  {
+   "c_B": [
+    -199.386,
+    15.388
+   ],
+   "close_deg": 7.748,
+   "open_deg": -22.312,
+   "latched_clearance_mm": 0.149,
+   "clear_coil_leg_tensioner_mm": 2.825,
+   "dist_to_design_S_hole_mm": 3.34
+  },
+  {
+   "c_B": [
+    -198.878,
+    15.373
+   ],
+   "close_deg": 7.748,
+   "open_deg": -15.312,
+   "latched_clearance_mm": 0.157,
+   "clear_coil_leg_tensioner_mm": 3.184,
+   "dist_to_design_S_hole_mm": 3.813
+  },
+  {
+   "c_B": [
+    -198.389,
+    15.294
+   ],
+   "close_deg": 7.748,
+   "open_deg": -7.912,
+   "latched_clearance_mm": 0.164,
+   "clear_coil_leg_tensioner_mm": 3.578,
+   "dist_to_design_S_hole_mm": 4.259
+  },
+  {
+   "c_B": [
+    -198.052,
+    15.201
+   ],
+   "close_deg": 7.748,
+   "open_deg": -2.312,
+   "latched_clearance_mm": 0.161,
+   "clear_coil_leg_tensioner_mm": 3.818,
+   "dist_to_design_S_hole_mm": 4.563
+  },
+  {
+   "c_B": [
+    -197.78,
+    15.116
+   ],
+   "close_deg": 7.728,
+   "open_deg": 2.488,
+   "latched_clearance_mm": 0.143,
+   "clear_coil_leg_tensioner_mm": 3.871,
+   "dist_to_design_S_hole_mm": 4.812
+  },
+  {
+   "c_B": [
+    -197.77,
+    15.114
+   ],
+   "close_deg": 7.748,
+   "open_deg": 2.688,
+   "latched_clearance_mm": 0.134,
+   "clear_coil_leg_tensioner_mm": 3.874,
+   "dist_to_design_S_hole_mm": 4.821
+  },
+  {
+   "c_B": [
+    -198.057,
+    15.202
+   ],
+   "close_deg": 7.748,
+   "open_deg": -2.512,
+   "latched_clearance_mm": 0.161,
+   "clear_coil_leg_tensioner_mm": 3.818,
+   "dist_to_design_S_hole_mm": 4.559
+  },
+  {
+   "c_B": [
+    -198.565,
+    15.33
+   ],
+   "close_deg": 7.748,
+   "open_deg": -10.312,
+   "latched_clearance_mm": 0.162,
+   "clear_coil_leg_tensioner_mm": 3.429,
+   "dist_to_design_S_hole_mm": 4.099
+  },
+  {
+   "c_B": [
+    -198.131,
+    15.225
+   ],
+   "close_deg": 7.728,
+   "open_deg": -3.712,
+   "latched_clearance_mm": 0.163,
+   "clear_coil_leg_tensioner_mm": 3.805,
+   "dist_to_design_S_hole_mm": 4.492
+  }
+ ],
+ "constructed_good": [],
+ "lobe_pad_on_design_S_dowel": {
+  "dowel_B": [
+   -202.5,
+   14.18
+  ],
+  "pad_height_mm": 0.365,
+  "pad_area_mm2": 0.722,
+  "pad_root_sear_frame_B": [
+   -201.45,
+   12.235
+  ],
+  "close_deg": 7.828,
+  "open_deg": -48.612,
+  "latched_gap_mm": 0.01,
+  "clear_coil_leg_tensioner_mm": 1.512,
+  "close_deg_per_0.05mm": 3.34
+ },
+ "chosen": null
+}

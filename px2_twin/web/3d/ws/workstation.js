@@ -7,7 +7,7 @@ import { readChannels, sampleValue, pairs, fmt, CHANNELS, measuredOf } from "./s
 import { Plot, C } from "./plot.js";
 import { TriggerSection, ARROW } from "./section.js";
 import { CarriageSection, PinSection, CamSection, LinkageSection, PlanAndPins } from "./mech.js";
-import { renderEnergy, renderMatrix } from "./panels.js";
+import { renderEnergy, renderMatrix, markShotEstimate } from "./panels.js";
 import { Record } from "./record.js";
 import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND, EFFORT_BANDS } from "../effort.js";
 import { stringRun } from "../animate.js";
@@ -222,11 +222,25 @@ function renderContour(i) {
     }
     const entry = fe.activeEntry(i, W.P);
     const sum = entry?.summary;
-    const structSig = `fe|${W.payloadGen}|${fe.caseOverride}|${fe.scaleMode}|${!!fe.scales}|${fe.data?.size ?? 0}|${sum?.id || ""}|${!!sum?.stale}|${BANDS}`;
+    const frameSig = `fe|${W.payloadGen}|${fe.caseOverride}|${fe.scaleMode}|${!!fe.scales}|${fe.data?.size ?? 0}|${BANDS}`;
+    const structSig = `${frameSig}|${sum?.id || ""}|${!!sum?.stale}`;
     if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "fe") {
+      const fieldOnly = W._contourRefs?.mode === "fe" && W.lastContourFrameSig === frameSig;
       W.lastContourStructSig = structSig;
-      el.innerHTML = fe.contourHtml(i, W.P);
-      decorateLegend(el, fe, fe.activeEntry(i, W.P)); // VIEW-BLACK: "≈" after the title of an approximate field
+      W.lastContourFrameSig = frameSig;
+      // TOY-LATCH (12-16): when only the active field changes (a sample step that crosses from the latched field to
+      // the shot field), the new legend is built detached and only its top-level blocks that differ are swapped, one
+      // mutation record each, instead of a full innerHTML rebuild (phone perf gate: at most 3 records per step).
+      const tmp = document.createElement("div");
+      tmp.innerHTML = fe.contourHtml(i, W.P);
+      decorateLegend(tmp, fe, entry); // VIEW-BLACK: "≈" after the title of an approximate field
+      const oldKids = Array.from(el.children);
+      const newKids = Array.from(tmp.children);
+      if (fieldOnly && oldKids.length === newKids.length && el.childNodes.length === oldKids.length && tmp.childNodes.length === newKids.length) {
+        newKids.forEach((nk, k) => { if (oldKids[k].outerHTML !== nk.outerHTML) oldKids[k].replaceWith(nk); });
+      } else {
+        el.replaceChildren(...tmp.childNodes);
+      }
       const cmax = el.querySelector(".fe-cmax");
       const br = cmax?.querySelector("br");
       W._contourRefs = {
@@ -413,6 +427,8 @@ function renderHead() {
    <div class="hl"><span class="k">checks passed</span><span class="v">${n("PASS")}<small>/${ch.length}</small></span><span class="u">${n("WARN")} warn · ${n("FAIL")} fail</span></div>
    <div class="hl"><span class="k">simulations</span><span class="v">${nSims}</span><span class="u">coupled</span></div>
    <div class="hl" title="${ms.tip}"><span class="k">measured</span><span class="v">${ms.n}</span><span class="u">${ms.n ? ms.names.join(", ") : "nothing measured yet"}</span></div>`;
+  // TWIN-REVIEW-FIX: the bolt speed is the shot model's upper estimate: the quiet "≈", its note on click (not in dry fire)
+  markShotEstimate(el.children[1]?.querySelector(".u"), W.P.shot?.mode === "dry_fire" ? null : row, ch);
 }
 
 function renderStatic() {

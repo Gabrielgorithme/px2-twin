@@ -3,7 +3,7 @@
  "format": "px2_hand_rows",
  "version": 1,
  "provenance": "geometry from CAD snapshots (file and key per input, outline scans recomputed here); loads simulated (picked build, E 35; latch cases at 517 / 600 N of string force scaled by the latched statics); methods and allowables assumed (hand formulas, AS-SIZE material table and the handoffs named per row). Nothing measured or validated.",
- "note": "Cases *_E40x: the E 35 loads x 40/35 (assumed, as AS-SIZE and BAL-04 do). latch_517N / latch_600N are string forces on the nut (DESIGN_LOCK 2 nominal and hard limit).",
+ "note": "Cases *_E37x: the E 35 loads x 37/35, the design case E 37 (DESIGN_LOCK 2, E37-SWITCH; was *_E40x x 40/35; linear scaling assumed, as AS-SIZE and BAL-04 do). latch_517N / latch_600N are string forces on the nut (DESIGN_LOCK 2 nominal and hard limit).",
  "loads": {
   "midarm_N": "carriage_statics C_N (contract force midarm_on_carriage)",
   "hand_N": "carriage_statics hand_N (contract force hand_on_lever)",
@@ -232,20 +232,20 @@
      "u": 0.063,
      "margin": 15.868
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 53.638,
-     "u": 0.1066,
-     "margin": 9.378
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 49.615,
+     "u": 0.0986,
+     "margin": 10.138
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 36.229,
-     "u": 0.072,
-     "margin": 13.884
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 33.511,
+     "u": 0.0666,
+     "margin": 15.01
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "midarm_rear_eye_bearing",
@@ -350,20 +350,20 @@
      "u": 0.0386,
      "margin": 25.902
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 32.859,
-     "u": 0.0653,
-     "margin": 15.308
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 30.394,
+     "u": 0.0604,
+     "margin": 16.549
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 22.194,
-     "u": 0.0441,
-     "margin": 22.664
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 20.529,
+     "u": 0.0408,
+     "margin": 24.502
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "midarm_rear_eye_net",
@@ -510,20 +510,20 @@
      "u": 0.0259,
      "margin": 38.585
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 22.058,
-     "u": 0.0439,
-     "margin": 22.804
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 20.403,
+     "u": 0.0406,
+     "margin": 24.653
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 14.898,
-     "u": 0.0296,
-     "margin": 33.762
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 13.781,
+     "u": 0.0274,
+     "margin": 36.5
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "midarm_rear_eye_shear_out",
@@ -626,20 +626,20 @@
      "u": 0.0597,
      "margin": 16.745
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 29.326,
-     "u": 0.101,
-     "margin": 9.897
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 27.127,
+     "u": 0.0935,
+     "margin": 10.699
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 19.808,
-     "u": 0.0682,
-     "margin": 14.652
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 18.322,
+     "u": 0.0631,
+     "margin": 15.84
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "midarm_crank_eye_bearing",
@@ -743,20 +743,20 @@
      "u": 0.0249,
      "margin": 40.096
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 21.227,
-     "u": 0.0422,
-     "margin": 23.697
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 19.635,
+     "u": 0.039,
+     "margin": 25.618
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 14.337,
-     "u": 0.0285,
-     "margin": 35.084
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 13.262,
+     "u": 0.0264,
+     "margin": 37.928
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "midarm_crank_eye_net",
@@ -821,20 +821,20 @@
      "u": 0.0152,
      "margin": 65.773
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 12.94,
-     "u": 0.0257,
-     "margin": 38.872
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 11.969,
+     "u": 0.0238,
+     "margin": 42.024
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 8.74,
-     "u": 0.0174,
-     "margin": 57.552
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 8.084,
+     "u": 0.0161,
+     "margin": 62.218
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "midarm_crank_eye_shear_out",
@@ -938,20 +938,20 @@
      "u": 0.0261,
      "margin": 38.294
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 12.824,
-     "u": 0.0442,
-     "margin": 22.632
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 11.862,
+     "u": 0.0409,
+     "margin": 24.467
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 8.662,
-     "u": 0.0298,
-     "margin": 33.507
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 8.012,
+     "u": 0.0276,
+     "margin": 36.224
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "crank_pin_bending_alloy_steel",
@@ -1074,20 +1074,20 @@
      "u": 0.5536,
      "margin": 1.806
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 581.115,
-     "u": 0.9367,
-     "margin": 1.068
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 537.531,
+     "u": 0.8664,
+     "margin": 1.154
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 392.502,
-     "u": 0.6327,
-     "margin": 1.581
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 363.064,
+     "u": 0.5852,
+     "margin": 1.709
     }
    },
-   "worst_case": "rear_stop_E40x",
+   "worst_case": "rear_stop_E37x",
    "active": false
   },
   {
@@ -1211,20 +1211,20 @@
      "u": 0.2642,
      "margin": 3.785
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 581.115,
-     "u": 0.447,
-     "margin": 2.237
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 537.531,
+     "u": 0.4135,
+     "margin": 2.418
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 392.502,
-     "u": 0.3019,
-     "margin": 3.312
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 363.064,
+     "u": 0.2793,
+     "margin": 3.581
     }
    },
-   "worst_case": "rear_stop_E40x",
+   "worst_case": "rear_stop_E37x",
    "active": true
   },
   {
@@ -1310,20 +1310,20 @@
      "u": 0.2911,
      "margin": 3.436
     },
-    "rear_stop_E40x": {
-     "load": 61.518,
-     "stress": 53.506,
-     "u": 0.1939,
-     "margin": 5.158
+    "rear_stop_E37x": {
+     "load": 56.904,
+     "stress": 49.493,
+     "u": 0.1793,
+     "margin": 5.577
     },
-    "hand_peak_hooks_E40x": {
-     "load": 105.554,
-     "stress": 91.806,
-     "u": 0.3326,
-     "margin": 3.006
+    "hand_peak_hooks_E37x": {
+     "load": 97.637,
+     "stress": 84.921,
+     "u": 0.3077,
+     "margin": 3.25
     }
    },
-   "worst_case": "hand_peak_hooks_E40x"
+   "worst_case": "hand_peak_hooks_E37x"
   },
   {
    "id": "lever_inboard_axial",
@@ -1379,20 +1379,20 @@
      "u": 0.0319,
      "margin": 31.381
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 14.882,
-     "u": 0.0539,
-     "margin": 18.546
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 13.766,
+     "u": 0.0499,
+     "margin": 20.05
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 10.052,
-     "u": 0.0364,
-     "margin": 27.458
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 9.298,
+     "u": 0.0337,
+     "margin": 29.685
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "lever_crank_bore_bearing",
@@ -1489,20 +1489,20 @@
      "u": 0.0419,
      "margin": 23.877
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 19.559,
-     "u": 0.0709,
-     "margin": 14.111
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 18.092,
+     "u": 0.0656,
+     "margin": 15.255
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 13.211,
-     "u": 0.0479,
-     "margin": 20.892
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 12.22,
+     "u": 0.0443,
+     "margin": 22.586
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "lever_pivot_bore_bearing",
@@ -1610,20 +1610,20 @@
      "u": 0.0664,
      "margin": 15.051
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 31.028,
-     "u": 0.1124,
-     "margin": 8.895
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 28.701,
+     "u": 0.104,
+     "margin": 9.616
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 20.957,
-     "u": 0.0759,
-     "margin": 13.17
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 19.385,
+     "u": 0.0702,
+     "margin": 14.237
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "lever_pivot_pin_bending_alloy_steel",
@@ -1741,20 +1741,20 @@
      "u": 0.3107,
      "margin": 3.219
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 326.14,
-     "u": 0.5257,
-     "margin": 1.902
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 301.68,
+     "u": 0.4863,
+     "margin": 2.056
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 220.284,
-     "u": 0.3551,
-     "margin": 2.816
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 203.763,
+     "u": 0.3284,
+     "margin": 3.045
     }
    },
-   "worst_case": "rear_stop_E40x",
+   "worst_case": "rear_stop_E37x",
    "active": false
   },
   {
@@ -1873,20 +1873,20 @@
      "u": 0.1483,
      "margin": 6.745
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 326.14,
-     "u": 0.2509,
-     "margin": 3.986
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 301.68,
+     "u": 0.2321,
+     "margin": 4.309
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 220.284,
-     "u": 0.1694,
-     "margin": 5.901
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 203.763,
+     "u": 0.1567,
+     "margin": 6.38
     }
    },
-   "worst_case": "rear_stop_E40x",
+   "worst_case": "rear_stop_E37x",
    "active": true
   },
   {
@@ -1988,20 +1988,20 @@
      "u": 0.1428,
      "margin": 7.0
     },
-    "rear_stop_E40x": {
-     "load": 645.182,
-     "stress": 66.71,
-     "u": 0.2417,
-     "margin": 4.137
+    "rear_stop_E37x": {
+     "load": 596.794,
+     "stress": 61.707,
+     "u": 0.2236,
+     "margin": 4.473
     },
-    "hand_peak_hooks_E40x": {
-     "load": 435.774,
-     "stress": 45.058,
-     "u": 0.1633,
-     "margin": 6.125
+    "hand_peak_hooks_E37x": {
+     "load": 403.091,
+     "stress": 41.679,
+     "u": 0.151,
+     "margin": 6.622
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "slot_flank_front",
@@ -2138,20 +2138,20 @@
      "u": 0.027,
      "margin": 37.039
     },
-    "rear_stop_E40x": {
-     "load": 479.019,
-     "stress": 14.637,
-     "u": 0.053,
-     "margin": 18.857
+    "rear_stop_E37x": {
+     "load": 443.092,
+     "stress": 13.539,
+     "u": 0.0491,
+     "margin": 20.386
     },
-    "hand_peak_hooks_E40x": {
-     "load": 278.713,
-     "stress": 8.516,
-     "u": 0.0309,
-     "margin": 32.409
+    "hand_peak_hooks_E37x": {
+     "load": 257.809,
+     "stress": 7.878,
+     "u": 0.0285,
+     "margin": 35.036
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "slot_flank_rear",
@@ -2299,20 +2299,20 @@
      "u": 0.0017,
      "margin": 602.391
     },
-    "rear_stop_E40x": {
-     "load": 191.435,
-     "stress": 5.849,
-     "u": 0.0212,
-     "margin": 47.184
+    "rear_stop_E37x": {
+     "load": 177.077,
+     "stress": 5.411,
+     "u": 0.0196,
+     "margin": 51.01
     },
-    "hand_peak_hooks_E40x": {
-     "load": 17.137,
-     "stress": 0.524,
-     "u": 0.0019,
-     "margin": 527.092
+    "hand_peak_hooks_E37x": {
+     "load": 15.852,
+     "stress": 0.484,
+     "u": 0.0018,
+     "margin": 569.829
     }
    },
-   "worst_case": "rear_stop_E40x"
+   "worst_case": "rear_stop_E37x"
   },
   {
    "id": "trigger_nut_pin_bending",

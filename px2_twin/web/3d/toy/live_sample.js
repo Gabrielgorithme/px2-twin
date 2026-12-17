@@ -133,7 +133,8 @@ LiveSample.prototype.setBow = function setBow(row) {
     this.bowOn = false;
     this.payload.bowSerial++;
     for (const id of ["cam_left", "cam_right", "limb_tip_left", "limb_tip_right"]) s.poses[id] = JSON.parse(JSON.stringify(b.poses[id]));
-    for (const k of Object.keys(s.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) s.shapes[k] = JSON.parse(JSON.stringify(b.shapes[k]));
+    for (const k of Object.keys(s.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) delete s.shapes[k];
+    for (const k of Object.keys(b.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) s.shapes[k] = JSON.parse(JSON.stringify(b.shapes[k]));
     for (const [k] of BOW_SCALARS) if (b.scalars[k]) s.scalars[k] = JSON.parse(JSON.stringify(b.scalars[k]));
     s.scalars.string_force_N = { value: 0, unit: "N", source: "string at brace, off the hooks (stow range)", provenance: "simulated", basis: "derived" };
     s.string_holder = "brace";
@@ -144,6 +145,7 @@ LiveSample.prototype.setBow = function setBow(row) {
   const L = { source: src, provenance: "simulated", basis: "derived" }, R = { source: mir, provenance: "simulated", basis: "mirrored" };
   const c = (k) => row[T.cols[k].off];
   if (this.bowOn !== true) {
+    if (this.bowOn === "held") for (const k of Object.keys(s.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) delete s.shapes[k];
     this.bowOn = true;
     for (const [k, unit] of BOW_SCALARS) s.scalars[k] = { value: 0, unit, ...L };
     for (const id of ["cam_left", "limb_tip_left"]) s.poses[id] = { origin_B: [0, 0, G.zAxle], axis_B: [0, 0, 1], angle_deg: 0, ...L };
@@ -219,4 +221,58 @@ LiveSample.prototype.setHand = function setHand({ F, gripMm, qsPull, qsReturn, q
     delete sc.hand_force_qs_pull_N;
     delete sc.hand_force_qs_return_N;
   }
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// TOY-LATCH: the latch in the live sample. Nut, sear and trigger poses as the timeline writes them (origin at the
+// pivot, axis [0, -1, 0], contract angle = - latch_contact angle), from latch.js latchView (the toy pack part=latch,
+// latch_contact's states); the hand-over forces as the timeline's scalars (string_on_carriage_N, string_on_nut_N,
+// string_handover_phase); the holder. The contact points (nut_sear, sear_trigger) and the bushing outlines are not in
+// the latch pack: listed as missing while the latch is live (no invented geometry).
+const LATCH_SRC = "toy pack part=latch (TOY-LATCH-TAB: latch_contact states on carriage travel; reversal rule)";
+const HO_SRC = "toy pack part=latch (STR-HAND hand-over split, px2_twin.core.string_handover)";
+
+LiveSample.prototype.setLatch = function setLatch(v, { holder, hoPhase, tmm, src = LATCH_SRC }) {
+  const s = this.sample;
+  for (const [part, key] of [["nut", "nut_deg"], ["sear", "sear_deg"], ["trigger", "trigger_deg"]]) {
+    const p = s.poses[part];
+    if (!p) continue;
+    p.angle_deg = -v[key];
+    const nm = v.no_model.includes(key);
+    const held = key === "trigger_deg" && v.marks.includes("trigger_held") || v.marks.includes("trigger_blocks") && key === "trigger_deg";
+    p.source = held ? "the user's hand (trigger held at this angle in Play)" : nm ? `${src}: no model here (reversal rule's reopening sweep or trigger held), the value shown is the table's` : src;
+    p.provenance = held ? "assumed" : "simulated";
+    p.basis = "derived";
+    if (nm) p.note = "no model: see the latch marker in the strip";
+    else delete p.note;
+  }
+  s.string_holder = holder;
+  const sc = s.scalars;
+  if (tmm !== null && tmm < 1e6) sc.latch_t_mm = { value: tmm, unit: "mm", source: src, provenance: "simulated", basis: "derived" };
+  else delete sc.latch_t_mm;
+  if (v.F_nut_N !== undefined && hoPhase) {
+    sc.string_handover_phase = { value: hoPhase, source: HO_SRC, provenance: "simulated", basis: "derived" };
+    sc.string_on_carriage_N = { value: v.F_carriage_N ?? 0, unit: "N", source: HO_SRC, provenance: "simulated", basis: "derived" };
+    sc.string_on_nut_N = { value: v.F_nut_N, unit: "N", source: HO_SRC, provenance: "simulated", basis: "derived" };
+  } else {
+    delete sc.string_handover_phase;
+    delete sc.string_on_carriage_N;
+    delete sc.string_on_nut_N;
+  }
+  if (!s.missing.some((m) => m.item === "latch contacts")) {
+    s.missing.push({ item: "latch contacts", reason: "nut_sear / sear_trigger contact points and the carriage bushing outlines are not in the toy pack part=latch (poses and the closer bushing's nearest point only); not drawn in Play", owner: "TOY-LATCH" });
+  }
+};
+
+// The bow held at a timeline sample's state (the build's latched state: the nut holds the string, the bow does not
+// move; the timeline holds the same state through its stow segment). Copies the bow's poses, shapes and scalars.
+LiveSample.prototype.setBowHeld = function setBowHeld(ts, why) {
+  const s = this.sample;
+  if (this.bowOn === "held") return;
+  this.bowOn = "held";
+  const tag = (o) => ({ ...JSON.parse(JSON.stringify(o)), basis: "held", source: `${o.source || "timeline"} (held: ${why})` });
+  for (const id of ["cam_left", "cam_right", "limb_tip_left", "limb_tip_right"]) if (ts.poses[id]) s.poses[id] = tag(ts.poses[id]);
+  for (const k of Object.keys(s.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) delete s.shapes[k];
+  for (const k of Object.keys(ts.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) s.shapes[k] = tag(ts.shapes[k]);
+  for (const [k] of BOW_SCALARS) if (ts.scalars[k]) s.scalars[k] = tag(ts.scalars[k]);
 };

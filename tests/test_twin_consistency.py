@@ -166,6 +166,7 @@ def _check_answer(p: dict, ref: dict) -> dict:
     t_ot = Track([r for r in df.get("overtravel_points") or [] if r.get("strain_pct") is not None],
                  lambda r: r["string_x_B"])
     t_cs = Track(cs["points"], lambda r: r["xR_B"])
+    t_cs_ot = Track(cs.get("overtravel_points") or [], lambda r: r["string_x_B"])
     t_sk = Track(res.sims["stow_kinematics"]["samples"], lambda r: r["progress"])
     tl = sd["dry_fire_timeline"] if ref["dry"] else sd["timeline"]
     t_sd = Track(tl, lambda r: r["time_s"])
@@ -203,6 +204,12 @@ def _check_answer(p: dict, ref: dict) -> dict:
             elif src.startswith("draw_force overtravel_points") and name == "limb_strain_overtravel_pct":
                 # TWIN-GAB5: over-travel limb strain on the rear-stop samples, checked against draw_force's overtravel table
                 check(w, v, t_ot, sx, lambda r: r["strain_pct"], "draw_force")
+            elif src.startswith("draw_force overtravel_points") and name in ("draw_mm_overtravel", "string_force_overtravel_N"):
+                # TWIN-REVIEW-FIX: the draw and the string force of the same over-travel states (the curves' cocking peak)
+                check(w, v, t_ot, sx, lambda r, k="draw_mm" if name == "draw_mm_overtravel" else "hook_N": r[k], "draw_force")
+            elif src.startswith("carriage_statics overtravel_points") and name == "carriage_hand_overtravel_N":
+                # TWIN-REVIEW-FIX: the hand force there, against carriage_statics' own over-travel table
+                check(w, v, t_cs_ot, sx, lambda r: r["hand_N"], "carriage_statics")
             elif src.startswith("draw_force") and name in ("string_x_B", "string_z_B", "string_holder"):
                 assert seg in ("rest", "unstow") and sc["source"] == "draw_force (brace)"
                 want = {"string_x_B": brace["x_B"], "string_z_B": float(res.design.carriage.zs), "string_holder": "brace"}
@@ -421,13 +428,15 @@ def test_bc_effort_at_the_shot_peak_is_as_size_table2(client, case):
         assert e["row"] == best["id"] and e["u"] == best["u"] and e["stress"] == best["stress"]
 
 
-def test_bc_cam_rows_as_drawn_are_cad_a_r02_figures(client):
-    """CAD-A section 2 (R0.2 as drawn): post root 410 / 1.23 and H1 boss root 388 / 1.30 at 154 gr; post root 518 MPa
-    (margin 0.97) in the EA 300 dry fire. These are the cams' colours at the peaks."""
-    want = {(154.0, 300.0): {"cam_post_root": ("410", "1.23"), "cam_h1_boss_root": ("388", "1.30")},
-            (250.0, 300.0): {"cam_post_root": (None, "1.87"), "cam_h1_boss_root": (None, "1.96")},
-            (400.0, 300.0): {"cam_post_root": (None, "3.09"), "cam_h1_boss_root": (None, "3.10")},
-            (None, 300.0): {"cam_post_root": ("518", "0.97")}}
+def test_bc_cam_rows_as_drawn_are_the_edited_cam_figures(client):
+    """TWIN-REVIEW-FIX (was CAD-A's R0.2 figures 410 / 1.23, 388 / 1.30, 518 / 0.97, the cam before Gabriel's 12-13 edit):
+    the rows come from the solve the twin's cam FE field shows (FE-1212 trial 13): post root 340 / 1.48 and H1 boss root
+    312 / 1.61 at 154 gr; post root 430 MPa (margin 1.17) at the nominal dry fire EA 300 (AS-SIZE hand-check Tp 858.4 N; at DRY-PAST (b)
+    Tp 1757 N the edited cam yields: FE-1212 plastic solve 35d7c685, post root 559.8 MPa, PEEQ 1.2 %). These are the cams' colours at the peaks."""
+    want = {(154.0, 300.0): {"cam_post_root": ("340", "1.48"), "cam_h1_boss_root": ("312", "1.61")},
+            (250.0, 300.0): {"cam_post_root": (None, "2.25"), "cam_h1_boss_root": (None, "2.43")},
+            (400.0, 300.0): {"cam_post_root": (None, "3.72"), "cam_h1_boss_root": (None, "3.86")},
+            (None, 300.0): {"cam_post_root": ("430", "1.17")}}
     for (gr, ea), rows in want.items():
         pt = _shot_point(_answer(client, "p2_pick_strbal", gr, ea, 241))
         by_id = {r["id"]: r for r in pt["rows"]}

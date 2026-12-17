@@ -54,11 +54,12 @@ CORD_D = {"primary_end": 2.673, "primary_bare": 1.895, "primary_centre": 2.673, 
           "cable_body": 2.243, "cable_eye_cam": 2.363, "cable_eye_knob": 2.957} if SIZED else None
 SERVING_MM = {"centre": 100.0, "end": 139.0}  # STR-SIZE build: centre +-50, each end 139 from the eye throat
 
-# poses read from the CAD after CAD-A2 (axle B x, y; cam x-axis angle phi deg; groove planes z)
+# poses read from the CAD after LIMB-PATH 12-17 (STR-REPOSE crown + TPU poses; CAD-A2's were Load (-65.0865, 84.9630)
+# phi 174.60854, Preload (-70.5048, 125.4277) phi 278.74137) (axle B x, y; cam x-axis angle phi deg; groove planes z)
 POSES = {
-    "Load": dict(axle=(-65.0865, 84.9630), phi=174.60854, z_primary=25.4172, z_cable=21.2172, z_knob=20.0,
+    "Load": dict(axle=(-65.3115, 85.7683), phi=174.90244, z_primary=25.4172, z_cable=21.2172, z_knob=20.0,
                  string_x=-183.643, kink_y=3.3125 + 1.5, bend_r=2.0),  # Ø3 nut corner (CAD-A3); SIZED: nut_seat()
-    "Preload": dict(axle=(-70.5048, 125.4277), phi=278.74137, z_primary=25.4499, z_cable=21.2499, z_knob=20.0),
+    "Preload": dict(axle=(-71.1480, 127.9890), phi=273.59710, z_primary=25.4499, z_cable=21.2499, z_knob=20.0),
 }
 KNOBS = {"a": ((-188.187, 27.677), (-188.187, -27.777)), "b": ((-190.496, 38.499), (-190.496, -38.599))}
 
@@ -87,7 +88,9 @@ def to_cam(p, pose):
     q = (p[0] - pose["axle"][0], p[1] - pose["axle"][1]); return rot(q, -pose["phi"])
 
 
-OUTLINE = [(k, r, c and to_cam(c, POSES["Load"]), s and to_cam(s, POSES["Load"]), e and to_cam(e, POSES["Load"]))
+# the outline above was read in CAD-A2's Load pose: convert it with that pose, not with the current POSES (LIMB-PATH 12-17)
+OUTLINE_READ_POSE = dict(axle=(-65.0865, 84.9630), phi=174.60854)
+OUTLINE = [(k, r, c and to_cam(c, OUTLINE_READ_POSE), s and to_cam(s, OUTLINE_READ_POSE), e and to_cam(e, OUTLINE_READ_POSE))
            for k, r, c, s, e in _LOAD_OUTLINE]
 ang = lambda c, p: math.atan2(p[1] - c[1], p[0] - c[0])
 

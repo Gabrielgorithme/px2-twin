@@ -1,0 +1,219 @@
+{
+ "record": "audit_out/sear_bush/2026-12-16_searbush.json",
+ "record_date": "2026-12-16",
+ "whats_wrong": [],
+ "checks": [
+  {
+   "check": "sear pivot B (x, z)",
+   "cad": [
+    -195.4327,
+    9.5901
+   ],
+   "expect": [
+    -195.43266,
+    9.59015
+   ],
+   "dev": 0.0001,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "sear pose in the saved CAD (deg from the reference pose)",
+   "cad": 2.7908,
+   "expect": 2.7908,
+   "dev": 0.0,
+   "ok": true,
+   "note": "sign follows the record's rotation about B y; |angle| compared"
+  },
+  {
+   "check": "sear axle hole 1 at the reference pose, B (x, z)",
+   "cad": [
+    -201.8449,
+    0.6459
+   ],
+   "expect": [
+    -201.8449,
+    0.6459
+   ],
+   "dev": 0.0001,
+   "ok": true,
+   "note": "y 5.25; at the saved pose B (-202.2728, 0.9687), session 2 gave (-202.2728, 0.9687)"
+  },
+  {
+   "check": "sear nose dowel hole at the reference pose, B (x, z)",
+   "cad": [
+    -192.1337,
+    15.1907
+   ],
+   "expect": "unchanged by this task (STOPS-CAD)",
+   "dev": null,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "sear material / volume mm3",
+   "cad": [
+    "1.7225 (42CrMo4)",
+    888.7757
+   ],
+   "expect": 888.776,
+   "dev": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "roller radii (bore, OD) mm",
+   "cad": [
+    2.0,
+    3.5
+   ],
+   "expect": [
+    2.0,
+    3.5
+   ],
+   "dev": null,
+   "ok": true,
+   "note": "DIN 179 A 4 x 7"
+  },
+  {
+   "check": "roller length mm (part z)",
+   "cad": 6.0,
+   "expect": 6.0,
+   "dev": 0.0,
+   "ok": true,
+   "note": "cut once to 6.0"
+  },
+  {
+   "check": "roller axis on the sear's axle hole (saved pose, mm off-axis)",
+   "cad": 1e-05,
+   "expect": 0.0,
+   "dev": null,
+   "ok": true,
+   "note": "roller centre B (-202.2728, 0.0, 0.9687)"
+  },
+  {
+   "check": "axle radius / length mm",
+   "cad": [
+    [
+     1.0
+    ],
+    10.3
+   ],
+   "expect": [
+    [
+     1.0
+    ],
+    10.3
+   ],
+   "dev": 0.0,
+   "ok": true,
+   "note": "rough cut from \u00d82 x 25 stock"
+  },
+  {
+   "check": "axle on the axle hole (mm off-axis)",
+   "cad": 1e-05,
+   "expect": 0.0,
+   "dev": null,
+   "ok": true,
+   "note": "axle mid-length y 0.0 (sear mid-plane y 0)"
+  },
+  {
+   "check": "needles: count / length mm",
+   "cad": [
+    9,
+    5.8
+   ],
+   "expect": [
+    9,
+    5.8
+   ],
+   "dev": 0.0,
+   "ok": true,
+   "note": "NRA 1 x 5.8 as bought"
+  },
+  {
+   "check": "M2 washers: count / volume mm3",
+   "cad": [
+    2,
+    4.7501
+   ],
+   "expect": [
+    2,
+    4.75
+   ],
+   "dev": null,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "SearRoller volume mm3",
+   "cad": 154.6756,
+   "expect": 154.676,
+   "dev": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "SearNeedle volume mm3",
+   "cad": 4.5553,
+   "expect": 4.555,
+   "dev": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "SearRollerAxle volume mm3",
+   "cad": 32.3584,
+   "expect": 32.358,
+   "dev": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "TriggerLeft volume mm3",
+   "cad": 3444.8824,
+   "expect": 3444.882,
+   "dev": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "TriggerRight volume mm3",
+   "cad": 3352.6452,
+   "expect": 3352.645,
+   "dev": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "trigger pivot B (x, z)",
+   "cad": [
+    -215.8867,
+    6.0
+   ],
+   "expect": [
+    -215.89,
+    6.0
+   ],
+   "dev": 0.0033,
+   "ok": true,
+   "note": "the part origin is on the pivot"
+  },
+  {
+   "check": "nut pivot B (x, z)",
+   "cad": [
+    -185.9867,
+    16.0
+   ],
+   "expect": [
+    -185.9867,
+    16.0
+   ],
+   "dev": 0.0,
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "trigger_x_axis_tilt_deg": 2.3346,
+ "all_ok": true
+}

@@ -1,0 +1,16 @@
+{
+ "what": "root segment end s_junction probe, crown f_R300e + TPU 30 MPa, E37, take-up 0.71 (docs/str_repose/junction_probe.py <sj> <noseat|seat>); simulated; optional third argument: TPU modulus MPa (default 30)",
+ "runs": [
+  "22.0 noseat OK (-65.30141448132042, 85.60317416799879) 174.42063080237298 0.7318983340171138 22.0 (-71.14754864902157, 128.00004948677758)",
+  "24.0 noseat OK (-65.30769327414936, 85.39917027762168) 173.92254361628198 0.7374953162339055 24.000000000000004 (-71.14754873718675, 128.00004955117132)",
+  "25.0 noseat FAIL draw_force: sweep produced 0 converged points",
+  "26.0 noseat FAIL draw_force: sweep produced 0 converged points",
+  "28.0 noseat FAIL draw_force: sweep produced 0 converged points",
+  "22.0 seat OK (-65.30502038846798, 85.83283305232673) 174.93088225985275 0.7291185818281173 22.0 (-71.14754864963531, 128.000049489182)",
+  "22.0 noseat ['0.001'] OK (-65.29200971246266, 85.58242652744639) 174.4189506676779 0.7234648789418 22.0 (-71.14970899628975, 128.00163897435246)",
+  "22.0 noseat ['20'] OK (-65.29828266730756, 85.59626616671918) 174.42007136625952 0.7291487244233575 22.0 (-71.1482588571712, 128.00057203033808)",
+  "22.0 noseat ['45'] OK (-65.30610122149494, 85.6135099682593) 174.42146790022966 0.7359125251946419 22.000000000000004 (-71.14650154783094, 127.99927906791419)",
+  "22.0 noseat ['60'] FAIL draw_force: sweep produced 0 converged points (and the seat case fails at the seat move)"
+ ],
+ "columns": "sj mode [tpu] OK full-draw axle_B, full-draw phi_deg, full-draw strain_pct, crown contact s, brace axle_B"
+}

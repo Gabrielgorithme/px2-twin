@@ -20,6 +20,10 @@ const NOTE_HAND = (K, lim) => `The lever is not glued to the cursor: a virtual h
 const NOTE_STOW = `From the stowed lever to the catch the string is off the hooks: the hand only moves the lever, the
   midarm and the carriage (their weight and slot friction are not in the sims). No model of the hand load exists
   there, so the gauge shows none.`;
+// TOY-LATCH: after the hand-over the nut holds the string and the lever chain runs unloaded
+export const NOTE_NUT = `The sear holds the nut and the nut holds the string: the carriage teeth have let go of it. The
+  hand only moves the lever, the midarm and the carriage (their weight and slot friction are not in the sims). No
+  model of the hand load exists for this unloaded lever, so the gauge shows none.`;
 
 export class Gauge {
   constructor(host, { limitN, handK_N_per_mm, qsSrc }) {
@@ -68,12 +72,12 @@ export class Gauge {
     this.lastT = now;
     const lim = this.limitN;
     if (!v.onHooks) {
-      this.$("toy-g-now").innerHTML = `hand now <b>no load</b> <span class="muted">string off the hooks</span>`;
+      this.$("toy-g-now").innerHTML = `hand now <b>no load</b> <span class="muted">${v.why || "string off the hooks"}</span>`;
       this.$("toy-g-qs").innerHTML = `sims here <b>none</b> <button type="button" class="toy-mark" id="toy-g-stow" title="why no value">no model here</button>`;
       this.$("toy-g-stow").addEventListener("click", (e) => {
         e.stopPropagation();
         const note = this.$("toy-g-note");
-        note.innerHTML = NOTE_STOW;
+        note.innerHTML = v.note || NOTE_STOW;
         note.dataset.what = "stow";
         note.hidden = false;
       });
