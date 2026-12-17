@@ -91,8 +91,10 @@ def test_rear_stop_angle_matches_cad_and_status_bands(runs):
     # The limit stays lever.max_cad_angle_deg 135; above it and up to the 140 cap the row is WARN.
     assert row.limit == 135.0 and math.isclose(row.margin, 135.0 - row.value, abs_tol=1e-9)
     assert row.status == "WARN"
-    # The open handle interference and both extra margins are in the note.
-    for text in ("39 mm3", "HandleLeft", "OPEN INTERFERENCE", "sec. 6", "Sec. 10", "sec. 1", "line 281",
+    # The handle interference (closed by CAD-GAB3 12-11, TWIN-REVIEW-FIX; the 11-29 measurement kept) and both extra
+    # margins are in the note.
+    assert "OPEN INTERFERENCE" not in row.note
+    for text in ("39 mm3", "HandleLeft", "CAD-GAB3", "sec. 6", "Sec. 10", "sec. 1", "line 281",
                  "Margin to the cap 0.31", "141.5 deg (assumed, sec. 1) 1.81"):
         assert text in row.note, text
     fr = _row(out["frozen_2026_11_29"], "lever_rear_stop_angle")

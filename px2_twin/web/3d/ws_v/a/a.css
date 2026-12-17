@@ -66,6 +66,11 @@ body.va .va-pg { display: grid; grid-template-columns: 110px 1fr; gap: 8px; alig
 body.va .va-pg:last-child { border-bottom: 0; }
 body.va .va-pk { color: var(--mut); }
 body.va .va-pop .psel { display: inline; }
+/* TWIN-REVIEW-FIX: one colour switch. More's Colour row (va_look.js) drives effort / FE stress / materials and More's Mesh
+   row the FE mesh; their Inspect overlay twins stay in the DOM (scripts and checks click them) but are not shown here */
+body.va #overlay-toggles label.ovt:has(> input[data-overlay="stress"]),
+body.va #overlay-toggles label.ovt:has(> input[data-overlay="fe_stress"]),
+body.va #overlay-toggles label.ovt:has(> input[data-overlay="fe_mesh"]) { display: none; }
 body.va .va-pop select { font: 13px "Segoe UI", system-ui, sans-serif; }
 body.va .va-badges { display: flex; flex-wrap: wrap; gap: 4px; overflow: visible; }
 body.va .va-badges .badge { font-size: 13px; max-width: 100%; white-space: normal; }

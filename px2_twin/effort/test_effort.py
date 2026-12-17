@@ -272,21 +272,29 @@ def test_as_size_hand_rows_json_precision():
         assert n == 5, row["id"]
 
 
-def test_cad_a_r02_cam_roots():
-    """CAD-A section 2 (as drawn, R0.2): post root 410 / 1.23 and H1 boss root 388 / 1.30 at 154 gr; 250 / 400 gr
-    margins 1.87 / 3.09 and 1.96 / 3.10; post root 518 MPa (margin 0.97) at the nominal dry fire EA 300."""
+def test_cam_roots_on_the_edited_cam():
+    """TWIN-REVIEW-FIX (replaces CAD-A's R0.2 figures 410 / 1.23 and 388 / 1.30, which were the cam before Gabriel's
+    12-13 edit): the two governing cam rows come from the solve the twin's cam FE field shows (FE-1212 trial 13, 154 gr
+    shot, pass 1): H1 root 334.34 MPa at Ts 1404.0 N, post root 326.5 MPa at Tp 652.0 N. On AS-SIZE's hand-check loads:
+    post root 340 / 1.48 and H1 boss root 312 / 1.61 at 154 gr, margins 2.25 / 3.72 and 2.43 / 3.86 at 250 / 400 gr,
+    post root 430 MPa (margin 1.17) at the nominal dry fire EA 300."""
+    src = _json("docs/twin_review/cam_effort_trial13.json")
+    assert src["cases"]["shot_154gr_E35_p2_sized"]["fe_key"] == _json("docs/fe/fe1212/cam_twin_fields.json")["cases"][
+        "shot_154gr_E35_p2_sized"]["fe_key"]
     hc = _json("docs/as_size/hand_checks.json")["loads"]
     post, boss = BY_ID["cam_post_root"], BY_ID["cam_h1_boss_root"]
+    assert _prints_as(row_value(boss, {"Ts_N": 1403.9984819227923})["stress"], "334.34", 1.5e-4)
+    assert _prints_as(row_value(post, {"Tp_N": 652.0011340348245})["stress"], "326.5", 1.5e-4)
     r = row_value(post, {"Tp_N": hc["154 gr"]["Tp"]})
-    assert _prints_as(r["stress"], "410", 0) and _prints_as(r["margin"], "1.23", 0)
-    assert _prints_as(row_value(post, {"Tp_N": hc["250 gr"]["Tp"]})["margin"], "1.87", 0)
-    assert _prints_as(row_value(post, {"Tp_N": hc["400 gr"]["Tp"]})["margin"], "3.09", 0)
+    assert _prints_as(r["stress"], "340", 0) and _prints_as(r["margin"], "1.48", 0)
+    assert _prints_as(row_value(post, {"Tp_N": hc["250 gr"]["Tp"]})["margin"], "2.25", 0)
+    assert _prints_as(row_value(post, {"Tp_N": hc["400 gr"]["Tp"]})["margin"], "3.72", 0)
     r = row_value(post, {"Tp_N": hc["dry fire EA 300"]["Tp"]})
-    assert _prints_as(r["stress"], "518", 0) and _prints_as(r["margin"], "0.97", 0)
+    assert _prints_as(r["stress"], "430", 0) and _prints_as(r["margin"], "1.17", 0)
     r = row_value(boss, {"Ts_N": hc["154 gr"]["Ts"]})
-    assert _prints_as(r["stress"], "388", 0) and _prints_as(r["margin"], "1.30", 0)
-    assert _prints_as(row_value(boss, {"Ts_N": hc["250 gr"]["Ts"]})["margin"], "1.96", 0)
-    assert _prints_as(row_value(boss, {"Ts_N": hc["400 gr"]["Ts"]})["margin"], "3.10", 0)
+    assert _prints_as(r["stress"], "312", 0) and _prints_as(r["margin"], "1.61", 0)
+    assert _prints_as(row_value(boss, {"Ts_N": hc["250 gr"]["Ts"]})["margin"], "2.43", 0)
+    assert _prints_as(row_value(boss, {"Ts_N": hc["400 gr"]["Ts"]})["margin"], "3.86", 0)
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -417,7 +425,7 @@ def test_utilisation_governing_and_reference_rows():
     hc = _json("docs/as_size/hand_checks.json")["loads"]["dry fire EA 300"]
     out = utilisation({"Tp_N": hc["Tp"], "Ts_N": hc["Ts"], "axle_N": hc["axle"], "clamp_N": hc["clamp"]})
     cams = out["cams"]
-    assert cams["governing_row"] == "cam_post_root" and cams["u"] == pytest.approx(517.7 / 503, abs=2e-3)
+    assert cams["governing_row"] == "cam_post_root" and cams["u"] == pytest.approx(429.9 / 503, abs=2e-3)  # TWIN-REVIEW-FIX: edited cam (was 517.7)
     # superseded AS-SIZE R0.25 rows are reported but never govern
     assert {r["id"] for r in cams["reference_rows"]} >= {"cam_post_root_r025", "cam_h1_boss_root_r025"}
     assert out["tensioner"]["u"] is None and len(out["tensioner"]["reference_rows"]) == 3
