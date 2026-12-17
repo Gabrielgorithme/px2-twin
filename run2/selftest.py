@@ -2342,6 +2342,56 @@ def T92_a_process_left_behind_by_a_clean_exit_is_killed_only_in_its_own_tree():
         outsider.kill()
 
 
+@test
+def T93_a_card_reaches_gabriel_only_once_the_coordinator_escalates_it():
+    card = {"question": "which bore?", "options": ["a", "b"], "for": "gabriel", "gabriel_question": "self-escalated"}
+    # no merge in this test (a loaded PC takes minutes per merge): A is Gabriel's manual task, never dispatched
+    c = Ctx("t93", [task("A", mode="manual"), task("B")], {"B.builder": [
+        {"status": "needs_human", "card": card}, {"status": "needs_human", "card": {"question": "again?"}}]})
+    c.run("run", "--workers", "1")
+    assert c.st() == {"A": "todo", "B": "needs_human"}, c.st()
+    dc = c.state()["B"]["decision_card"]
+    assert dc.get("for") is None and "gabriel_question" not in dc, ("a builder escalated its own card", dc)
+    needs = c.text("NEEDS_GABRIEL.md")
+    assert "## B — with the coordinator" in needs and "needs you" not in needs, needs[:400]
+    rc, out = c.run("escalate", "B")
+    assert rc == 2 and c.state()["B"]["decision_card"].get("for") is None, ("escalate without a question", rc, out)
+    rc, out = c.run("escalate", "A", "--note", "not parked")
+    assert rc == 0 and "dropped" in out and "for" not in str(c.state()["A"].get("decision_card") or {}), out
+    rc, out = c.run("escalate", "B", "--note", "Bore 6 or 8 mm for the pin?")
+    dc = c.state()["B"]["decision_card"]
+    assert rc == 0 and dc.get("for") == "gabriel" and dc.get("gabriel_question") == "Bore 6 or 8 mm for the pin?", (out, dc)
+    assert dc.get("question") == "which bore?" and dc.get("escalated_at"), dc
+    needs = c.text("NEEDS_GABRIEL.md")
+    assert "## B — needs you (escalated by the coordinator)" in needs and "with the coordinator (not" not in needs, needs[:400]
+    c.run("unblock", "B", "--note", "6 mm")                 # the answer clears the card; a new park is not escalated
+    c.run("run", "--workers", "1")
+    dc = c.state()["B"]["decision_card"]
+    assert c.st()["B"] == "needs_human" and dc.get("question") == "again?" and dc.get("for") is None, c.state()["B"]
+    assert len(c.calls("B", "builder")) == 2 and not c.calls("A"), c.calls()
+
+
+@test
+def T94_targeted_runs_share_the_prewarmed_build_cache_when_asked():
+    r2, d = fast_unit("t94")
+    wt = os.path.join(d, "w1")
+    os.makedirs(os.path.join(wt, "tests"))
+    seen = os.path.join(d, "seen.txt")
+    open(os.path.join(wt, "tests", "test_env.py"), "w", newline="\n").write(
+        "import os\ndef test_env():\n    open(%r, 'a').write(os.environ.get('PX2_TWIN_CACHE_DIR', '-') + '\\n')\n" % seen)
+    s = dict(r2.DEFAULTS, python=PY, omp_threads=1, suite_shards=1, suite_persist_builds=True, suite_fresh_builds=True,
+             suite_prewarm_builds=["b1"])
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        res = [r2.run_targeted(x, wt, "tests/test_env.py", 120)[0] for x in (
+            dict(s, targeted_shared_builds=True), s, dict(s, targeted_shared_builds=True, merge_prewarm=False))]
+    bdir = os.path.join(r2.STATE, "twin_build_cache")
+    got = open(seen).read().split()
+    assert res == ["pass"] * 3 and len(got) == 3, (res, got)
+    assert os.path.normcase(got[0]) == os.path.normcase(bdir) and os.path.isdir(bdir), (got, bdir)
+    assert got[1:] == ["-", "-"], ("shared without the setting, or without the pre-warm", got)
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
