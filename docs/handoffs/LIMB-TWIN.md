@@ -341,10 +341,19 @@ limb check back to its first form and passing, FE-LIMB caveat removed, root tabl
    on `root_table`'s grid; use the exact `_root_diag` only in the build's main draw_force call. Check a whole p2_sized
    solve against the exact one as session 2 did (`scratch/limb_twin/val_full.py`), then time one build alone (target:
    within about 2x the rigid 13.7 min).
-4. **Tests whose pinned p2_sized numbers move with the root:** `px2_twin/twin/test_build.py`, `test_twin1b.py`,
+4. **Tests whose pinned p2_sized numbers move with the root** (session 3: `px2_twin/twin/test_build.py` 12 passed, 4 skipped on the
+   crown + TPU build; not yet run:) `test_twin1b.py`,
    `test_twinchk.py`, `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`,
    `tests/test_twin_api.py`. A failure that only pins the rigid p2_sized number is updated old → new with this handoff
    as the source; any other is a finding.
+
+Tests run in session 3 (one pytest at a time): `tests/test_cad_sync.py` 23 passed; `tests/test_fe_limb.py` 13 passed,
+1 failed (`test_export_all_idempotent_from_cache`: the refused FE-BOW LimbClamp field, Next steps 1); `tests/test_drift.py
+tests/test_drift_classification.py` passed after `limbs_strings.root_model` was classified; `-m "not slow"` of
+draw_force `test_root_table.py`, `tests/test_twin_partmap.py`, shot_dynamics, shot_energy, bolt: passed;
+`px2_twin/twin/test_build.py` 12 passed, 4 skipped. `tests/test_fe_export.py` was not run: it fails on the 16 refused
+targets by construction until the card is answered. The p2_sized build is cached as
+`scratch/twin_cache/p2_sized_aac59e87bb906e269e9ece86.json` (copy of `scratch/limb_twin/p2_sized_new.json`).
 
 ## Files
 - `docs/fe/limb/fe_limb_crown.py`: the crown + TPU solve and `assemble`. `docs/fe/limb/fe_limb_results.json`: states,
