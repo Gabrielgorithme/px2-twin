@@ -313,3 +313,13 @@ limit 1.15). One pytest at a time:
   Neither branch has this task's `workstation.js` change, and the default page this gate measures loads no toy file.
   This task's only default-page change (Decision 14) runs only when the legend's structure key changes, not per
   step. No threshold or test changed.
+- Sequential pass (08:55-09:34, CPU near 100 %): `test_toy_lever.py` 3 passed, held frame 0.165 ms (batches
+  0.841 / 0.194 / 0.165). `test_toy_latch.py`: `test_play_latch` passed, `test_latch_file_is_pure` failed because the
+  first version of Decision 17 imported `tables.js` into `latch.js` (the test allows only `./lever.js`). Fixed:
+  `latch.js` repeats the two literals of `tables.js` with the same keys in the same order, so V8 gives them the same
+  maps; no new import, no test changed. `test_perf.py`: 4 passed, `test_perf_harness_desktop_and_phone` failed on
+  `ratio_fe_on_vs_off_max` 1.1888 > 1.15 (the same gate other branches failed this morning, see above).
+  `tests/test_line_endings.py`: 4 passed.
+- Final code (literals in `latch.js`), 09:34-10:01: `test_toy_latch.py` 2 passed; `test_toy_lever.py` 3 passed, held
+  frame 0.174 ms (batches 0.258 / 0.225 / 0.174, PC busy). Before Decision 17 the orchestrator measured 0.315 and
+  0.444 ms on the same test.
