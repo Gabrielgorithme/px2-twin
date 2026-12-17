@@ -2976,13 +2976,17 @@ def train_culprit(settings: dict, cars: list[tuple[dict, str]], failed_files: li
     """The suite failed on a train of several tasks: which one? The failing test files are run again on main plus
     the first task, then plus the second, and so on: the first step where they fail names the task. None when that
     does not answer (no failing file known, they pass at every step, a timeout): the caller then tests the tasks one
-    at a time, as before the train."""
+    at a time, as before the train.
+    A step that fails is run again alone (run_targeted's retry: both test locks held, only the failing tests), and
+    only a second failure names the task. A step that passes the second time was load-sensitive: it is logged in
+    run2_state/load_sensitive.jsonl like a targeted retry and the search goes on to the next task."""
     for task, sha in cars:
         git_out(MERGE_WT, "checkout", "-f", "--detach", sha)
         here = [f for f in failed_files if os.path.isfile(os.path.join(MERGE_WT, *f.split("/")))][:40]
         if not here:        # the failing files came with a later task
             continue
-        res, _, _ = run_tests(settings, MERGE_WT, " ".join(here), settings["targeted_timeout_s"])
+        res, _, _ = run_targeted(dict(settings, targeted_retry_alone=True), MERGE_WT, " ".join(here),
+                                 settings["targeted_timeout_s"])
         if res == "fail":
             return task
         if res != "pass":

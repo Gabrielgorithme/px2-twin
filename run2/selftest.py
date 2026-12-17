@@ -2108,6 +2108,48 @@ def T85_an_unaudited_task_files_no_established_facts_and_an_audited_one_still_do
     assert re.match(r"# A: established \(audit round [1-9]\d* passed, ", head), head
 
 
+def unit_repo(r2, d: str, files: dict[str, str]) -> str:
+    """A git repository at r2.MERGE_WT (under the test folder) with `files` committed on it; returns its sha."""
+    r2.MERGE_WT = os.path.join(d, "merge")
+    os.makedirs(r2.MERGE_WT, exist_ok=True)
+    if not os.path.isdir(os.path.join(r2.MERGE_WT, ".git")):
+        git(r2.MERGE_WT, "init", "-q", "-b", "main", ".")
+        git(r2.MERGE_WT, "config", "user.name", "selftest")
+        git(r2.MERGE_WT, "config", "user.email", "selftest@example.invalid")
+    for rel, text in files.items():
+        p = os.path.join(r2.MERGE_WT, *rel.split("/"))
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "w", newline="\n").write(text)
+    git(r2.MERGE_WT, "add", "-A")
+    git(r2.MERGE_WT, "commit", "-qm", "step")
+    return git(r2.MERGE_WT, "rev-parse", "HEAD")
+
+
+@test
+def T86_train_blame_needs_a_second_failure_run_alone():
+    r2, d = fast_unit("t86")
+    flag = os.path.join(d, "ran_once").replace("\\", "/")
+    # fails the first time it runs anywhere (a load-timed test), passes every time after
+    flaky = (f"import os\ndef test_timed():\n    first = not os.path.exists({flag!r})\n    open({flag!r}, 'w').write('x')\n"
+             "    assert not first, 'timed out with the PC busy'\n")
+    real = "import os\ndef test_no_bad():\n    assert not os.path.exists('bad.txt'), 'bad.txt breaks it'\n"
+    sha_a = unit_repo(r2, d, {"tests/test_flaky.py": flaky, "tests/test_real.py": real, "a.txt": "a\n"})
+    sha_b = unit_repo(r2, d, {"b.txt": "b\n"})
+    sha_bad = unit_repo(r2, d, {"bad.txt": "bad\n"})
+    s = dict(r2.DEFAULTS, python=PY, omp_threads=1, suite_shards=1, targeted_timeout_s=120)
+    import contextlib, io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        load = r2.train_culprit(s, [({"id": "A"}, sha_a), ({"id": "B"}, sha_b)], ["tests/test_flaky.py"])
+        bad = r2.train_culprit(s, [({"id": "A"}, sha_a), ({"id": "B"}, sha_b), ({"id": "BAD"}, sha_bad)],
+                               ["tests/test_real.py"])
+    assert load is None, ("A was blamed on one failing run of a load-timed test", load, out.getvalue())
+    assert "pass when run alone" in out.getvalue() and "load-sensitive" in out.getvalue(), out.getvalue()
+    recs = [json.loads(l) for l in open(os.path.join(r2.STATE, "load_sensitive.jsonl"))]
+    assert recs and recs[0]["tests"] == ["tests/test_flaky.py::test_timed"], recs
+    assert bad and bad["id"] == "BAD", ("a file red twice at BAD's step names BAD", bad, out.getvalue())
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
