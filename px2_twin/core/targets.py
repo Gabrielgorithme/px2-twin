@@ -5,8 +5,9 @@ angle at full draw). This module adds rows beside them:
 
 - `hand_force_target`   carriage_statics worst hand force against limits.hand_force_target (100 N).
 - `limb_strain_target`  draw_force peak strain against limits.limb_strain_target (1.0 %).
-- `bolt_energy_floor_target` (TWIN-CHK)  shot_dynamics' bolt energy, least of the 154 / 250 / 400 gr shots, against
-  the 11 J floor. shot_energy's own row `shot_energy_bolt_floor` (BAL-02, audited, unchanged) applies the North Star's
+- `bolt_energy_floor_target` (TWIN-CHK)  shot_dynamics' bolt energy, least of Gabriel's bolts, against the 11 J
+  floor: 190 / 250 / 400 gr (BOLT-190, Gabriel 12-17) when the build runs all three, else the 154 / 250 / 400 gr set
+  of the BAL-04 comparison builds (p2_pick, p2_pick_strbal), which do not run 190 gr. shot_energy's own row `shot_energy_bolt_floor` (BAL-02, audited, unchanged) applies the North Star's
   assumed 65 % to the energy for the shot; this row reads the simulated shot instead.
 - `lever_rear_stop_angle`  lever (crank) opening angle with the rear pin at carriage.rear_stop_x_B,
   against lever.max_cad_angle_deg (135 deg, not edited). The rear stop is the pose of largest
@@ -64,7 +65,15 @@ READS: dict[str, tuple[str, ...]] = {
 # on the shot as simulated (shot_dynamics, BAL-03: elastic string, rail friction, limb loss), at Gabriel's bolts.
 BOLT_FLOOR_J = 11.0
 BOLT_FLOOR_SOURCE = "run2/DESIGN_LOCK.md section 2 'more than 11 J at the bolt is the floor' (ops/NORTH_STAR.md section 3)"
-GABRIEL_BOLTS_GR = (154.0, 250.0, 400.0)  # DESIGN_LOCK section 2: 154, 250 and about 400 gr, side by side
+GABRIEL_BOLTS_GR = (190.0, 250.0, 400.0)  # DESIGN_LOCK section 2 (Gabriel 12-17, BOLT-190): 190, 250, about 400 gr
+LEGACY_BOLTS_GR = (154.0, 250.0, 400.0)   # the set before 12-17: BAL-04's comparison builds run only these
+
+
+def floor_bolts(rows: list) -> tuple[float, ...]:
+    """Gabriel's bolt set the floor is judged on: 190 / 250 / 400 gr when every one is a row, else the old set.
+    A build that also runs 154 gr (p2_sized keeps it as a regression row) is judged on 190, not on 154."""
+    have = {round(float(r.bolt_gr), 1) for r in rows if getattr(r, "KE_bolt_J", None) is not None}
+    return GABRIEL_BOLTS_GR if all(any(abs(h - g) < 0.5 for h in have) for g in GABRIEL_BOLTS_GR) else LEGACY_BOLTS_GR
 
 
 def lever_angle_deg(design: DesignSpec, x_rear_pin_B: float) -> float:
@@ -200,8 +209,9 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
         )
 
     sd: Any = outputs.get("shot_dynamics")
-    rows_sd = [r for r in (getattr(sd, "rows", None) or [])
-               if any(abs(float(r.bolt_gr) - g) < 0.5 for g in GABRIEL_BOLTS_GR) and r.KE_bolt_J is not None]
+    all_sd = list(getattr(sd, "rows", None) or [])
+    bolts = floor_bolts(all_sd)
+    rows_sd = [r for r in all_sd if any(abs(float(r.bolt_gr) - g) < 0.5 for g in bolts) and r.KE_bolt_J is not None]
     if rows_sd:
         low = min(rows_sd, key=lambda r: float(r.KE_bolt_J))
         ke, e_shot = float(low.KE_bolt_J), float(sd.E_shot_J)
@@ -211,7 +221,7 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
         rows.append(CheckResult(
             id="bolt_energy_floor_target",
             sim=SIM_NAME,
-            name="Bolt energy (shot_dynamics, least of the 154 / 250 / 400 gr shots) vs the 11 J floor",
+            name=f"Bolt energy (shot_dynamics, least of the {' / '.join(f'{g:g}' for g in bolts)} gr shots) vs the 11 J floor",
             value=round(ke, 4),
             limit=BOLT_FLOOR_J,
             unit="J",

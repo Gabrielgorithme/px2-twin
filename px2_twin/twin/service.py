@@ -142,7 +142,8 @@ class TwinService:
             "cad_version": b.res.cad_version, "cache_key": b.key,
             "checks": [c.model_dump(mode="json") for c in b.res.checks],
             "checks_basis": ("run_build's checks of this build: the loading sims and shot_dynamics at its reference "
-                             "bolts (154 / 250 / 400 gr) and dry fire, string EA of the build; a bolt mass, dry fire "
+                             "bolts (the build's bolts_gr: 190 / 250 / 400 gr since BOLT-190, 154 gr kept as a regression row; "
+                             "p2_pick 154 / 250 / 400) and dry fire, string EA of the build; a bolt mass, dry fire "
                              "or EA chosen in the viewer re-runs the shot only and does not re-evaluate these checks"),
             "design_limb_width_mm": b.res.design.limbs_strings.limb_width_mm,
             # STR-MODEL: the EA this build answers by default and the values it accepts (BAL-04's band + its own)

@@ -1,3 +1,5 @@
+**Design case since BOLT-190 (Gabriel 12-17): the lightest bolt is 190 gr, not 154 gr.** The rows below at a 154 gr shot (H1-H7, F1, F3-F6, F10) are kept as the regression record; each is re-judged at 190 gr, same method, in docs/bolt/bolt_190/rows.md (F1 cam H1 root: 0.898 at 154 gr -> 1.017 at 190 gr).
+
 | id | part | check | old case | old | new case | new | unit | limit old / new | margin old -> new | class | basis |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | S1 | nut / latch | peak string force at the rear stop, hard limit 600 N (STR-03 pick) | E40 | 443.5 | E37 | 410.24 | N | 600 / 600 | 1.353 -> 1.463 | PASS | x0.9250 (E37/E40, twin draw_force + carriage_statics, simulated) |
