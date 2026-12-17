@@ -2,7 +2,8 @@
 
 Model: plane-stress slab (T_SLAB thick, Z held on one face) of TriggerLeft's outer-face outline (hw_geom, CAD-D3 read-back,
 5.25 mm per half) united with this task's hook body (hook.json: backing R_f..R_o and the belly; the 1.75 mm lips are
-left out, so the channel floor carries the load alone: conservative). Each half takes half the bush force (the two
+left out, so the channel floor carries the load alone: conservative; the channel ends keep the R1.0 of the
+Ø2 end mill). Each half takes half the bush force (the two
 halves are joined by the release block, the pivot pin and the screws; symmetric). Load: the bush force through the
 liner onto the channel floor at R_f, as a bearing (cosine) patch +-6 deg about the contact direction, radial from the
 trigger pivot (the force passes through the pivot); two contact positions, the ends of the impact window:
@@ -50,8 +51,14 @@ def profile():
     # lips out (keep backing + belly): remove the lip annulus R_lip..R_f
     import hook as HK
     psi0, psi1 = hk["psi_deg"]
-    body = body.difference(HK.sector(hk["R_s_mm"] - 0.01, hk["R_f_mm"], psi0, psi1))   # the lip zone out
+    # the lip zone out; the pocket ends keep the Ø2 end mill's R1.0 (milled from the split face)
+    body = body.difference(HK.sector(hk["R_s_mm"] - 0.01, hk["R_f_mm"], psi0, psi1).buffer(-1.0, 64).buffer(1.0, 64))
     g = unary_union([Polygon(T.exterior.coords), body]).buffer(0)
+    # the belly's top edge meets the arm's real (CAD) lower edge in a notch: the drawing gives it R1.5 (fill the
+    # re-entrant corners within 3 mm of the junction only)
+    from shapely.geometry import Point
+    jn = Point(hk["x_arm_join"], -6.0).buffer(2.0)          # 2.0: stays off the 2.94 mm neck (2.9 mm away)
+    g = unary_union([g, g.buffer(1.5, 32).buffer(-1.5, 32).intersection(jn)]).buffer(0)
     g = Polygon(g.exterior.coords).simplify(0.005, preserve_topology=True)
     holes = [Polygon(i.coords) for i in T.interiors]
     return g, holes, hk
@@ -96,8 +103,8 @@ def case(pos, h_spot):
     fix = [fe.fix(fe.cyl([PT[0], PT[1], 0.0], [0, 0, 1], 1.5, tol=0.03), "x", cyl=[[PT[0], PT[1], 0.0], [0, 0, 1]]),
            fe.stabilize([-223.0, 2.0, T_SLAB / 2], "y", label="tangential stabilizer (stop slot side)"),
            fe.fix(fe.plane("z", 0.0), "z")]
-    return dict(name=f"s7075d_hookfe_{pos}_h{int(round(h_spot * 1000)):03d}",
-                geometry={"py": "docs.sear_7075d.hook_fe:slab", "cache_tag": "s7075d_hook_v1_" + str(hk["area_body_mm2"])},
+    return dict(name=f"s7075d_hookfe3_hb{int(round(10 * hk['h_backing_mm']))}_{pos}_h{int(round(h_spot * 1000)):03d}",
+                geometry={"py": "docs.sear_7075d.hook_fe:slab", "cache_tag": "s7075d_hook_v3_" + str(hk["area_body_mm2"])},
                 material={"E": 71700.0, "nu": 0.33, "Sy": 460.0}, h=0.6, refine=refine, fix=fix,
                 loads=[fe.bearing(patch, [float(F[0]), float(F[1]), 0.0])],
                 peak_in={"box": [[-212.0, -16.0, -1], [-183.0, 4.0, 1]]}, allowable=460.0)
@@ -146,9 +153,10 @@ def main():
             del r
             gc.collect()
     rows = {}
+    hb = int(round(10 * json.loads((HERE / "hook.json").read_text())["h_backing_mm"]))
     for pos in PSI:
-        a = out["runs"][f"s7075d_hookfe_{pos}_h150"]["spots"]
-        b = out["runs"][f"s7075d_hookfe_{pos}_h075"]["spots"]
+        a = out["runs"][f"s7075d_hookfe3_hb{hb}_{pos}_h150"]["spots"]
+        b = out["runs"][f"s7075d_hookfe3_hb{hb}_{pos}_h075"]["spots"]
         for k in b:
             if not b[k]:
                 continue

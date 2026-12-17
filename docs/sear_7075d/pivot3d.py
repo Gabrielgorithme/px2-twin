@@ -63,18 +63,35 @@ def geo(gmsh, variant="today", chamfer=0.0):
     occ = gmsh.model.occ
     prof = json.loads((ROOT / "docs" / "sear_chk" / "cad_profiles.json").read_text())["plates"]
 
-    def outline(k):
-        g = Polygon(prof[k]["exterior"]).simplify(0.005, preserve_topology=True)
+    def poly(k):
+        return Polygon(prof[k]["exterior"]).simplify(0.005, preserve_topology=True)
+
+    def coords(g):
+        g = max(getattr(g, "geoms", [g]), key=lambda q: q.area).simplify(0.005, preserve_topology=True)
         return list(g.exterior.coords)[:-1]
-    centre = _plate(occ, outline("centre"), 0.0, 3.5)
-    cp = _plate(occ, outline("cheek_p"), 3.5 + GAP, 1.75 - GAP)
+    boss = variant.endswith("boss")              # Ø6.0 x 0.15 boss on each outer cheek face round the bore
+    if boss:
+        variant = variant[:-4]
+    gap = 0.0 if variant == "mono" else GAP
+    pc, pk = poly("centre"), poly("cheek_p")
+    if variant == "mono":
+        # one block: the step between the two outlines keeps only the parts wider than 0.2 mm (the acute wedges
+        # where the outlines part, e.g. at the bush cut-out tip B(-198.2, 1.8), are dropped: a few hundredths of mm2
+        # far from the bore); the common part is shared exactly
+        com = pc.intersection(pk)
+        dc = pc.difference(pk).buffer(-0.1, 16).buffer(0.1, 16)
+        dk = pk.difference(pc).buffer(-0.1, 16).buffer(0.1, 16)
+        pc, pk = com.union(dc).buffer(0), com.union(dk).buffer(0)
+    centre = _plate(occ, coords(pc), 0.0, 3.5)
+    cp = _plate(occ, coords(pk), 3.5 + gap, 1.75 - gap)
     lock = [(3, occ.addCylinder(LOCK[0], 0.0, LOCK[1], 0.0, 5.25, 0.0, 0.75))]
-    plates, _ = occ.fuse(centre, cp + lock)
+    extra = [(3, occ.addCylinder(PS[0], 5.25 - 0.01, PS[1], 0.0, 0.16, 0.0, 3.0))] if boss else []
+    plates, _ = occ.fuse(centre, cp + lock + extra)
     cut = [(3, occ.addCylinder(PS[0], -1.0, PS[1], 0.0, 8.0, 0.0, 1.5)),
            (3, occ.addCylinder(NOSE[0], -1.0, NOSE[1], 0.0, 8.0, 0.0, 1.5)),
            (3, occ.addCylinder(AXLE[0], -1.0, AXLE[1], 0.0, 8.0, 0.0, 1.0))]
     if chamfer > 0:
-        for y0, s_ in ((3.5, -1), (3.5 + GAP, 1), (5.25, -1)):
+        for y0, s_ in (((5.25, -1),) if variant == "mono" else ((3.5, -1), (3.5 + GAP, 1), (5.25, -1))):
             cut.append((3, occ.addCone(PS[0], y0 - s_ * 0.001, PS[1], 0.0, s_ * (chamfer + 0.002), 0.0,
                                        1.5 + chamfer + 0.001, 1.5 - 0.001)))
     sear, _ = occ.cut(plates, cut)
@@ -107,14 +124,14 @@ def case(variant, h_bore, y_sup=5.5, chamfer=0.0, h_peak=None):
         for nz in (-1.0, 1.0):
             ties.append(fe.tie({**cyl(c, r, 3.52, 5.25, b, 0.12), "normal": [0, 0, nz], "centroid": True},
                                {**cyl(c, r, 3.52, 5.25, 0, 0.12), "normal": [0, 0, nz], "centroid": True}))
-    contacts = [fe.contact(cyl(PS, 1.5, 0.0, 5.3, 1), {**fe.cyl([sx, 0, sz], [0, 1, 0], 1.5, tol=0.05), "body": 0},
+    contacts = [fe.contact(cyl(PS, 1.5, 0.0, 5.45 if variant.endswith("boss") else 5.3, 1), {**fe.cyl([sx, 0, sz], [0, 1, 0], 1.5, tol=0.05), "body": 0},
                            mu=0.0, k=3.0 * E_ST)]
     sup = [cyl(PS, 1.5, y_sup, y_sup + 2.0, 1)]
     fields = [f"Min(1.2, {h_bore} + 0.8*Max(0, Abs(Sqrt((x+{abs(sx):.4f})^2 + (z-{sz:.4f})^2) - 1.5) - 0.05"
-              f" + Max(0, Abs(y)-5.6) + 0.6*Max(0, 3.3-Abs(y))))"]
+              f" + Max(0, Abs(y)-5.6) + {0.6 if variant == 'today' else 0.15}*Max(0, 3.3-Abs(y))))"]
     refine = []
     if h_peak:
-        refine.append(dict(at=PEAK_AT, r=0.6, h=h_peak))
+        refine.append(dict(at=PEAK_AT[variant], r=0.6, h=h_peak))
     tag = f"{variant}_half_h{int(round(h_bore * 1000)):03d}" + (f"_p{int(round(h_peak * 1000)):03d}" if h_peak else "") +         f"_y{int(round(y_sup * 10))}"
     return dict(
         name=f"s7075d_pivot3d_{tag}",
@@ -134,7 +151,6 @@ def case(variant, h_bore, y_sup=5.5, chamfer=0.0, h_peak=None):
         allowable=[460.0, 1200.0, 1200.0, 1000.0], converge=False), tag
 
 
-PEAK_AT = [-194.5, 4.8, 8.4]          # updated from the coarse run before the fine run
 
 
 def post(r):
@@ -157,7 +173,11 @@ def post(r):
     U = np.asarray(f["disp"], float)
     out = {"key": r["key"], "n_nodes": int(len(X)),
            "S12_cheek_interior": mx(ring & (ay >= 3.70) & (ay <= 5.05)),
+           "S12_cheek_interior_0p4": mx(ring & (ay >= 3.70) & (ay <= 4.85)),
+           "S12_boss_interior": mx(ring & (ay > 5.05) & (ay <= 5.20)),
            "S12_centre_interior": mx(ring & (ay <= 3.30)),
+           "ring_vm_max_by_y": {f"{y0:.1f}": round(float(vm[ring & (ay >= y0) & (ay < y0 + 0.1)].max()), 1)
+                                for y0 in np.arange(3.0, 5.45, 0.1) if (ring & (ay >= y0) & (ay < y0 + 0.1)).any()},
            "bore_cheek_face_edges": mx(ring & (((ay > 3.505) & (ay < 3.70)) | (ay > 5.05))),
            "bore_centre_face_edges": mx(ring & (ay > 3.30) & (ay <= 3.505)),
            "sear_max": mx(nb == 0), "pin_max_mid": mx((nb == 1) & (ay <= 5.0)),
@@ -183,7 +203,11 @@ def post(r):
     return out
 
 
-JOBS = [("today", 0.24, 5.5, 0.0, None)]
+PEAK_AT = {"today": [-194.22, 5.04, 8.71], "mono": [-194.22, 5.04, 8.71], "monoboss": [-194.16, 5.04, 8.79],
+           "todayboss": [-194.16, 5.04, 8.79]}   # coarse S12 peaks (h 0.24 runs)
+JOBS = [("today", 0.24, 5.5, 0.0, None), ("mono", 0.24, 5.5, 0.2, None), ("today", 0.24, 5.5, 0.0, 0.12),
+        ("mono", 0.24, 5.5, 0.2, 0.12), ("monoboss", 0.24, 5.5, 0.0, None), ("todayboss", 0.24, 5.5, 0.0, None),
+        ("todayboss", 0.24, 5.5, 0.0, 0.12), ("monoboss", 0.24, 5.5, 0.0, 0.12)]
 
 
 def main():
@@ -209,6 +233,20 @@ def main():
         OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
         del r
         gc.collect()
+
+
+def repost():
+    """Recompute post() for every run from the FE cache (no solve)."""
+    res = json.loads(OUT.read_text())
+    for tag, run in res["runs"].items():
+        r = fe.load(run["key"])
+        keep = {k: run[k] for k in ("u_rel_600_mm",) if k in run}
+        res["runs"][tag] = {**post(r), **keep}
+        print(tag, res["runs"][tag]["S12_cheek_interior"], res["runs"][tag]["S12_cheek_interior_0p4"],
+              res["runs"][tag]["ring_vm_max_by_y"], flush=True)
+        del r
+        gc.collect()
+    OUT.write_text(json.dumps(res, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
 
 
 def disp():
@@ -238,5 +276,7 @@ def disp():
 if __name__ == "__main__":
     if "disp" in sys.argv:
         disp()
+    elif "repost" in sys.argv:
+        repost()
     else:
         main()
