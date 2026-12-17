@@ -1,4 +1,4 @@
-# LIMB-PATH: both limbs' sweep path redrawn from the beam simulation (session 2, 12-17)
+# LIMB-PATH: both limbs' sweep path redrawn from the beam simulation (sessions 1–2, 12-17)
 
 ## Plain summary
 
@@ -16,8 +16,14 @@
 - **One length finding (decision 5):** CAD's limb is 287 mm long, the simulation's s runs −58…232 (290). Drawn at 290,
   the cam axle landed exactly 3.000 mm too far along the tip. The CAD limb is therefore kept at CAD-A2's 287 mm (tip
   straight 17 mm instead of 20); the cam axles then sit on STR-REPOSE's within 0.065 mm.
-- **Not done yet (next session, steps below):** strings and cables re-pose, twin limb mesh and the TWIN-MESH
-  exemption, the old/new table, the pictures, the STEP export and CAD snapshot.
+- **Strings and cables re-posed** to the new cam poses in both configurations (Gabriel's 12-16 yes for Preload; Load
+  moved 0.90 mm, over the 0.1 mm threshold, so it was re-posed too). On the way, a fault in the CAD-STR generator was
+  fixed: it moved the cam outline with every Load pose change (decision 8).
+- **Picture for Gabriel:** `docs/limb_path/limb_path_topview.png`: the three shapes at true scale (top) and how far
+  the old ones sit from the new line along the limb (bottom). CAD-TOUCH's bump: +2.6 mm (full draw) / +1.6 mm (brace)
+  toward the pad; the 12-12 shape: within 1.1 mm at full draw, 2.7 mm at the brace tip (the stale brace pose).
+- **Not done yet (next session, steps below):** twin limb mesh and the TWIN-MESH exemption, the old/new table, the
+  SolidWorks screenshot from Gabriel's top view, the STEP export and CAD snapshot.
 
 ## Decisions
 
@@ -56,37 +62,41 @@
    88.509° → 82.709° about its axle first, then `AnglePreloadRightCam` set to 235.2119°. Cam-to-clamp angle now
    −82.709° (right) vs 82.709° (left).
 
+8. **CAD-STR generator fix (`docs/cad/CAD-A3/string_paths.py`).** The cam outline is stored in B as read in CAD-A2's
+   Load pose and was converted to the cam frame with the current `POSES["Load"]`; changing the Load pose moved the
+   outline on the cam (Load primary 67.9 mm³ into LeftCam instead of 2.27). It now converts with a fixed
+   `OUTLINE_READ_POSE` (CAD-A2's Load pose). Checked: with the old poses the output equals the committed JSON exactly.
+   Alternative: keep the bug and re-read the outline from the CAD in the new pose (more work, same result).
+
 ## Next steps (for the next session)
 
-0. `sw_ping`, `dialogs()` empty. Open PX2 (about 3 min; a "file took N minutes to open" box appears: close it).
-   Nothing is left unsaved on purpose: every dirty document at the end of session 2 was dirty from rebuilds only.
-1. **Strings and cables** (`Components\Strings\{Load,Preload}{PrimaryString,CableP,CableM}_ext.SLDPRT` in A. Strings).
-   They did not change with the cams. Re-pose them to STR-REPOSE's `string_primary` / `cable` paths
-   (`data/limb_path/str_repose_poses.json`): Preload (Gabriel's 12-16 yes) and Load (moves 0.90 mm, over 0.1 mm: say so).
-   First find how they are built (in-context or plain sketches) before editing.
-2. **Remaining interference to look at:** the square butt end tilted with the root line pokes ≈0.076 mm past the
-   RearLimbHolder stop (0.37 mm³, Load). The LimbClamp overlaps the limb 0.85 mm³ over s 206–222 (the clamp is 30 mm,
-   the simulation holds 20 mm). Both are small; state them in the table, or move the butt mate by 0.076 mm if the
-   auditor wants 0.
-3. **Twin:** cad_sync export of both limbs, refresh the limb mesh, remove the TEMPORARY re-centring in
+Done and saved in sessions 1–2: both limb parts, A. Riser and PX2 mates, the cam angles (both sides), the six string
+and cable parts. All SolidWorks documents were closed at the end; nothing intended is unsaved.
+
+0. `sw_ping`, `dialogs()` empty. Opening PX2 takes about 3 min and shows a "file took N minutes to open" box (close it).
+   An empty `swBalloonTip` / `SysShadow` window may appear after opening or saving documents and makes `quiet()` refuse:
+   hide it (`win32gui.ShowWindow(h, SW_HIDE)`, only those two classes with an empty title).
+1. **Twin:** cad_sync export of both limbs (and the strings), refresh the limb mesh, remove the TEMPORARY re-centring in
    `tests/test_fe_limb.py::test_fields_on_all_four_limbs` (back to `place_on_centreline` on `twin_pose_centreline`), run
    it unchanged (3.5 mm bound). Session-1 warning still applies: STR-REPOSE's Load line sits up to 1.07 mm off
    FE-LIMB's rigid `twin_pose_centreline` at s 85–125, so |eta| may reach ≈3.57 mm: measure, and if it fails, it is a
    coordinator question (two different simulations), not a bound to loosen. Check `LIMB_CROWN_OFFSET`
    (`px2_twin/web/3d/animate.js:170`) and the 287 vs 290 mm length (decision 5).
-4. **Old vs new table** (root strain vs 0.77 %, pad contact, draw-force curve, crown FE, energy, cams, latch load):
-   STR-REPOSE `docs/str_repose/summary.json` has the crown + TPU numbers against the rigid twin; the CAD numbers above
-   (axles, angles, pad press) are the measured side.
-5. **Pictures:** top view old (12-12) / CAD-TOUCH (12-14) / new at one scale. Old parts are in the session-1 backup
-   zip (`PX2_backup_2026-12-17_LIMB-PATH_run2.zip`, `Components/25mm Limb*.SLDPRT`); CAD-TOUCH's Load Sketch1 points are
-   in `data/limb_path/cad_touch_sketch1.json`.
-6. STEP export of the two limb parts after the last save, a `data/cad_snapshots/` file (then `tests/test_drift.py
+2. **Old vs new table** (root strain vs 0.77 %, pad contact, draw-force curve, crown FE, energy, cams, latch load):
+   STR-REPOSE `docs/str_repose/summary.json` has the crown + TPU numbers against the rigid twin; the measured CAD side
+   is in `docs/cad/LIMB-PATH.md` (axles, angles, pad press, crown contact, string lengths).
+3. **SolidWorks screenshot** from the same top view as Gabriel's (one picture; the plot is already done).
+4. Small leftovers to state or fix: the butt corner ≈0.076 mm past the RearLimbHolder stop (0.37 mm³, Load); LimbClamp
+   0.85 mm³ over s 206–222 (clamp 30 mm, sim grip 20 mm).
+5. STEP export of the two limb parts and six string parts, a `data/cad_snapshots/` file (then `tests/test_drift.py
    tests/test_drift_classification.py`).
 
 ## Files
 - `docs/limb_path/fit_path.py`, `data/limb_path/sketch1_fit.json`: the fit (session 1).
 - `docs/limb_path/sw_draw_path.py`: draws the fit into Sketch1 (run inside `sw_run_script`).
-- `docs/cad/LIMB-PATH.md`: CAD change log with the measured axles and interference.
+- `docs/cad/LIMB-PATH.md`: CAD change log with the measured axles, interference and string lengths.
+- `docs/limb_path/plot_topview.py` → `docs/limb_path/limb_path_topview.png`: the picture.
+- `docs/cad/CAD-A3/string_paths.py`, `docs/cad/CAD-STR/string_geometry.json`: string poses and geometry.
 
 ## Tests
 `tests/test_line_endings.py`: see the result block. No package code changed.

@@ -11,6 +11,7 @@ Backup checked before the first edit: `C:\Users\gabri\OneDrive\PX2\_backups\PX2_
 | `Assemblies\A. Riser.SLDASM` | limb holder mates re-pointed (below); no component moved (57 components, both configurations, < 1e-9) |
 | `Assemblies\PX2.SLDASM` | 9 cam/clamp mates re-pointed to the new limb faces; `Angle1` 41.979387 → **42.751°**, `AngleRightCam` → 317.249°, `AnglePreloadCam` 130.588214 → **124.7881°**, `AnglePreloadRightCam` → 235.2119° (STR-REPOSE values) |
 | `Assemblies\MirrorA. Cam.SLDASM` | MirrorLeftCam-1 turned about its axle 88.509° → 82.709° (CAD-A2 decision 9: the right cam is rigid in Preload, its brace angle lives in this file) |
+| `Components\Strings\{Load,Preload}{PrimaryString,CableP,CableM}_ext.SLDPRT` | path sketches redrawn to the new cam poses (section "Strings and cables") |
 
 Not saved: everything else. After the rebuilds, ArmSpacer, PlateArm_ M, LimbClamp, MirrorLimbClamp(1), MirrorLimbClampSpacer,
 A. Arm, A. Slider, A. Handles, A. Cam and A. Strings were flagged dirty by the rebuild alone (no edit); they were closed without saving.
@@ -82,6 +83,35 @@ Both limbs stay exactly where they were (Transform2 equal to < 5e-14 in both con
 Same values on all four limbs (Load). The crown is touched, not cut: the overlap is the fit tolerance on the simulated
 contact (handoff decision 6).
 
+## Strings and cables (re-posed with the CAD-STR tool, `docs/cad/CAD-STR/HOWTO.md`)
+- `docs/cad/CAD-A3/string_paths.py` `POSES` set to the cam poses read from the CAD after the edit (LeftCam-1 transform):
+  Load axle (−65.3115, 85.7683), φ 174.90244° (was CAD-A2's (−65.0865, 84.9630), 174.60854°); Preload (−71.1480,
+  127.9890), φ 273.59710° (was (−70.5048, 125.4277), 278.74137°). Knobs (b), groove planes and the nut kink unchanged
+  (Tensioner at today's setting, Gabriel 12-16).
+- **Tool fix:** `string_paths.py` converted its B-frame cam outline (`_LOAD_OUTLINE`, read in CAD-A2's Load pose) into
+  the cam frame with the *current* `POSES["Load"]`. Any Load pose change therefore moved the outline on the cam: the
+  first regeneration put the Load primary 67.9 mm³ into LeftCam (baseline 2.27). It now uses `OUTLINE_READ_POSE`
+  (CAD-A2's Load pose). With the old poses the generator still reproduces the committed `string_geometry.json` exactly.
+- All six parts redrawn in place (`rebuild_string_part`, saved): every path length read back equals the JSON
+  (diff 0.0000 mm), clean, fully defined. The two primaries were redrawn twice (before and after the tool fix); the
+  cables were unaffected by the fix (identical JSON).
+- Lengths drawn (string_geometry.py, knobs b), CAD-A2 poses → new: Load primary half 229.648 → 229.901 mm; Preload
+  primary half 230.025 → 230.058; Preload cable knob centre to fixed point 154.870 → 156.997 (+2.13, the brace tip
+  moving with the re-solved pose); Load cable 156.894 → 156.977.
+- String / cable vs cam interference (mm³), new vs STR-MODEL-CAD's baseline (`docs/cad/STR-MODEL-CAD.md` section 4):
+
+| Config | Pair | new | baseline |
+|---|---|---|---|
+| Load | primary vs LeftCam | 1.77 / 0.015 | 2.27 / 0.21 / 0.02 |
+| Load | primary vs MirrorLeftCam | 7.67 / 0.03 | 3.66 / 0.02 |
+| Load | cable P vs LeftCam | 0.10 / 0.06 | 0.70 / 0.01 |
+| Load | cable M vs MirrorLeftCam | 1.57 / 0.35 / 0.11 / 0.08 | 0.65 / 0.18 / 0.04 |
+| Preload | primary vs LeftCam | 0.11 | 54.9 / 20.9 / 6.3 (config-switch drift then) |
+| Preload | primary vs MirrorLeftCam | 10.30 / 0.36 | 10.25 / 0.38 |
+| Preload | cable M vs MirrorLeftCam | 1.39 / 0.97 / 0.06 | 1.42 / 0.89 |
+
+  All at the cam seats (cord on its groove bottom, as before). The mirror side carries the CAD's existing ≈0.1 mm
+  left/right offset of MirrorA. Cam. NutV2 0.000.
+
 ## Not done in this session (next session)
-String and cable parts (`Components\Strings\*_ext.SLDPRT`) were not changed by the rebuild and are not re-posed yet.
 No STEP export, no `data/cad_snapshots/` file, no twin re-export yet.
