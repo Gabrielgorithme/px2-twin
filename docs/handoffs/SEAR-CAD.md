@@ -4,6 +4,58 @@ Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). 
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
 
+## Session 6 (2026-12-18, 12:22-): 217 Wide draws, 0 no-latch, a fail-to-release at μ 0.30 on 2 draws; Part B prepared, not drawn
+
+**Status: Gate A still open.** The latch batch at v −0.52 / rest −0.95 resumed (the previous session's ignored outputs
+were in worktree `wt2/w2`; rows, checkpoints and working copies copied here) and ran draws 107-216 (203 cases, ≈ 2 a
+minute on the shared PC) before it was stopped for the handover. **217 Wide draws: 0 no-latch**; with the rest set per
+build (3.7 ± 0.1° break) 0 creep / floor / R3 failures, floor ≥ 15.99 N, R3 0.813-0.939 mm (law), set rests
+−1.636..−0.456°. New: **draws 96 and 154 at 517 N μ 0.30 do not release** in the twin. No CAD drawn (acceptance: none
+before Gate A); the Part B geometry, SolidWorks script and the edits card are prepared.
+
+### Latch at v −0.52 / −0.95 (simulated, latch twin; `latch_rows.json`, `rest_per_draw.json`, rows in `audit_out/sear_cad/rows_d2_7075.jsonl`)
+
+| Row | Limit | Result (217 draws) | Old (114 draws, session 5) | Verdict |
+|---|---|---|---|---|
+| No-latch | 0 | **0** (bound 95 % ≈ 1.4 %) | 0 | pass so far; ≥ 300 draws not in |
+| Creep, fixed rest −0.95 | ≤ 4.0° | max 4.194° (draw 12), p99 4.143°, 12 draws over | same worst | fails at a fixed rest (as session 5) |
+| Floor, fixed rest | ≥ 15 N | min 14.83 N (draw 130), 2 draws under | same worst | fails at a fixed rest |
+| Per-build rest (3.7 ± 0.1° break) | creep ≤ 4.0, floor ≥ 15, R3 0.8-1.0 | 0 / 0 / 0 failures, floor ≥ 15.99 N (margin 0.99), R3 0.813-0.939 | 0 / 0 / 0, 16.03 N | pass (estimate on simulated rows) |
+| R12_interf (string squeezed between nut and slider, μ 0.30) | 0 | 10 draws: 33, 96, 98, 105, 111, 121, 125, 138, 170, 207 | 4 draws | the session-3 nut/slider signature (draw 96 has it at v −0.85 too); reported, not this task's geometry |
+| **Release (the nut lets the string go after the break), μ 0.30** | every draw | **fails on draws 96 and 154** (break 3.16 / 3.34°, pull 17.1 / 18.3 N) | draw 96 was counted under R12_interf only | **open: new finding** |
+| Corners (30) / cutter ±0.05 | rows above | pass (unchanged) | ← | pass |
+
+**Release diagnosis (simulated, `docs/sear_cad/diag_release.py`, logs `scratch/s5/diag96.log`, `diag154.log`):** both
+draws re-run with the twin's release step instrumented. After the sear breaks, the nut still holds the string
+(holder "nut", latched): the string stays at sx −4.07 / −4.01 mm against the brace at −40.57 mm, and 1600 more relax
+iterations move it by < 0.001 mm. So it is not the twin's relax budget running out: in the twin the nut does not
+turn free. The same two draws release at v −0.85 / −1.30 (rows of session 3/4), so the axle position matters. It is a
+fail-to-fire at high friction (the bow stays cocked and safe), not a no-latch, but it fails a Gate A row (the
+spec's "every row"). Not yet known: whether the sear clears the nut after the break (its angle after the break against
+the nut's path), whether the per-build heavier rest (draw 154's set rest) removes it, and whether it is a twin
+artefact of the break detection (a break found in the statics that the nut cannot follow at μ 0.30).
+
+### Part B prepared (no CAD)
+
+- `docs/sear_cad/partb_geom.py` → `partb_geom.json`: the hook body (centre band z −5.25..−1.75 and cheek band
+  z −1.75..0, cut at model angle 17.135°), the liner pocket (R24.963..R28.963 with R2.0 ends tangent to the channel
+  ends, centres at model (26.771, 3.215) / (23.833, 12.609), 3.5 deep from the split face), the R1.5 corners (vertical
+  edges at arm_top (15.659, 12.424), arm_low (7.437, 17.005), lip0 (22.155, 13.916), outer0 (32.147, 20.193)) and the
+  pad contact point (10.599, 4.037), as true lines and arcs in TriggerLeft model mm. Check against `hook.json`'s outline:
+  305.74 vs 307.18 mm² (the difference is hook.py's R1.5 corner at lip0, 1.40 mm², hand).
+- Read-back of the working copies (opened, read, closed unsaved): TriggerLeft split face z −5.25, outer z 0, volume
+  3399.314 mm³, Sketch1's sketch frame = model rotated 90° ((sx, sy) = (y_m, −x_m)); Sear's Ø1.5 lock-pin hole is
+  already through all three bodies at (4.041, −1.471) = B(−199.474, 11.061), pivot bore at the origin, material
+  42CrMo4. The sear edit is therefore split + combine + bosses + material only.
+- `docs/sear_cad/partb_sw.py`: the SolidWorks scripts for the working copies (trigger bands and pocket; sear split at
+  "Sear mid plane", each half combined with its cheek, 7075-T6 (SN)); drafted, not run.
+- `docs/cards/SEAR-CAD_edits.png` (`docs/sear_cad/edits_card.py`): draft card: the hook and pad on TriggerLeft's read-back
+  outline, three plates → two halves, and why the pad is 0.74 and not 0.25 (worst swing past the latch 6.07° at 0.25
+  against the 3.4° limit; 3.31° and worst gap 0.216 mm at 0.74). Plain words on it: his 0.25 was worked out at latch
+  5.5°; the sear now latches at 2.8° (his CAD's own axle), rests 2.7° further open, so the same stop needs a pad
+  0.49 mm thicker; same rule (cut with the bore, no filing). It is a change of the number he approved, so it goes to
+  him as a question with the CAD edits.
+
 ## Session 5 (2026-12-18, 08:50-): the axle stays where the CAD has it (v −0.52); rest set per build; pad 0.74
 
 **Status: design point moved back to Gabriel's CAD axle, v −0.52 (latch 2.8°, no lobe trim, no axle move), nominal
@@ -570,6 +622,15 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+Session 6:
+- **Gate A kept open on the release row** (draws 96 / 154 at μ 0.30 do not release in the twin) rather than filed with
+  R12_interf as twin noise: the instrumented re-run shows the nut holding with no drift, and the same draws release at
+  v −0.85, so it is tied to the design point. No check redefined; the next session diagnoses it before the last draws.
+- **Batch stopped at 217 draws for the handover** (≈ 2 cases a minute on the shared PC; 300 would have needed ≈ 1.5 h
+  more than the session had). Resumable, no case lost.
+- **No CAD on the working copies before Gate A** (acceptance, frozen), although the MCP answered: the time went into the
+  Part B geometry, the read-only frame check, the SolidWorks script draft and the card draft.
+
 Session 5:
 - **Design point back to v −0.52 / latch 2.8 (Gabriel's CAD axle and lobe as they are), nominal rest −0.95°, each
   build's rest set on the eccentric bushes to a break of 3.7 ± 0.1°.** Alternatives: v −0.85 / −1.30 (fixed rest
@@ -701,6 +762,28 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 6 (handover):
+
+0. **Release on draws 96 / 154 (μ 0.30) first** (new Gate A failure, see Session 6). In the latch twin at v −0.52:
+   (a) run both at their per-build set rest (`rest_per_draw.json`, per-draw rest): `python docs/sear_cad/latch_cad.py run
+   "wmc:l2cad_v-0.52_c2.8_s-14.0:<set rest>:154-155" 2`; (b) read the sear angle after the break and the nut's path
+   (instrument as `docs/sear_cad/diag_release.py` does; frames of the "fire" phase): does the sear clear the nut, or does
+   the nut not turn; (c) compare with v −0.85 / −1.30 (same draws release there). If it is real and the per-build rest
+   does not remove it, it reopens the design point (the trade is no-latch at v ≤ −0.70 against fail-to-release at
+   v −0.52: a v between, e.g. −0.60, with the rest set per build, screened on 208, 28, 96, 154 first), or it is a
+   question for Gabriel (a fail-to-fire is not a safety failure).
+1. **Latch ≥ 300 draws** (resume, done cases skipped): `python docs/sear_cad/latch_cad.py run
+   "wmc:l2cad_v-0.52_c2.8_s-14.0:-0.95:0-300+wmc:l2cad_v-0.52_c2.8_s-14.0:-1.43:89-90" 4` (Bash `run_in_background`;
+   ≈ 170 cases left, ≈ 1.5 h at ≈ 2 a minute); then `latch_cad.py table`, `python docs/sear_cad/rest_per_draw.py
+   l2cad_v-0.52_c2.8_s-14.0 -0.95 -1.25 3.7`, `hand_a7.py`. **The rows file is git-ignored: if the worktree changes,
+   copy `audit_out/sear_cad/*.jsonl` and `scratch/s5/` from the old worktree first** (session 6 found them in `wt2/w2`).
+2. **Part B** once Gate A closes: run `docs/sear_cad/partb_sw.py trigger` / `sear` through `sw_run_script` on
+   `scratch/s5/wc/` (check box z −5.25..0.822 after each band, flip the start offset if a band went to +z), then the R1.5
+   fillets, the pad, TriggerRight (read its sketch transform first), the bosses; zero rebuild errors; inventory compare
+   (`python scratch/s5/inv.py <out>` against `scratch/s5/inv_before.json`); re-render the card from the read-back;
+   needs_human for the exact edits (and the pad 0.74 vs 0.25).
+3. S12 second density when a Winder slot is free (local runs only under the 3 GB rule).
 
 Session 5 (handover):
 
