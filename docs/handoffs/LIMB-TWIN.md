@@ -33,7 +33,8 @@
     draw_force and part map).
 - **Session 5:** the coarse moving textures are split under 50 MB (test passes unchanged); FE-MOVE3's slow-slide
   check on the 12-17 plate is done (two far-field colour misses, both in its accuracy tag, peaks within 5 %);
-  the Tensioner (T6 wing) and EccentricBush (D6.0) re-solves are set up and queued on Winder, not finished.
+  FE-MOVE2's truth frame 83 is solved; the Tensioner (T6 wing) and EccentricBush (D6.0) re-solves are set up,
+  not finished (Winder queue).
 - No CAD edit. No limit or bound changed.
 
 ## Session 2 (12-17 evening): the coordinator's answer, option (a)
@@ -206,9 +207,9 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
 
   Accuracy tag and detail in `manifest.d/FE-MOVE3.json` replaced with these (decision 28); limit unchanged.
 - **Tensioner ×3 re-solve on the 12-17 part** (decision 27; `docs/fe/crosscheck/tens1217.py` cut the part from
-  PX2_2026-12-17.STEP: 19 772.8 mm³, twin 19 775.2, max node-to-twin 0.032 mm; `fe_bow1217.py`): set up and queued; case 1 pass A solved (d57d0e71…, 100.8 s), the rest waits behind FE-MOVE2's frame 83 on Winder (Next steps 2). Couple arms 11.389 → 11.121 mm (C+2), 9.431 → 9.505 mm (C).
+  PX2_2026-12-17.STEP: 19 772.8 mm³, twin 19 775.2, max node-to-twin 0.032 mm; `fe_bow1217.py`): set up; case 1 (C+2 shot) ran three passes on Winder (04:17 100.8 s, 05:38 73.6 s, 05:49 85.2 s; .inp in cache folder d57d0e713542cc66) without a recorded result: the client was stopped at 06:00 for the hand-over (Winder was shared with SEAR-CAD's solves). Cases 2-3 not started (Next steps 2). Couple arms 11.389 → 11.121 mm (C+2), 9.431 → 9.505 mm (C).
 - **EccentricBush re-solve on the 12-17 bush** (`docs/fe/knob/bush1217.py`; twin fit outer R 3.250 → 3.000, bore
-  R 2.000 centre (−223.096, 6.514) → (−223.081, 6.422), still 0.200 off-centre): set up and queued behind the Tensioner (case key 18938a2e48474e7b; Next steps 2).
+  R 2.000 centre (−223.096, 6.514) → (−223.081, 6.422), still 0.200 off-centre): set up (case key 18938a2e48474e7b); its client timed out in Winder's queue (Next steps 2).
 - FE-MOVE2 truth frame 83 (`scratch` client, slot `truth4_83` of `move2_1217`'s checkpoint): **solved**, key 98ea0f2826c0478d, 237 680 nodes, peak 111.38 MPa (simulated; 4 856 s and 17.2 GB on Winder; checkpoint `docs/fe/fe_move/move2_1217_ckpt.json`). Frame 107 and `move2.py check` left (Next steps 1).
 
 ## Decisions
@@ -490,7 +491,8 @@ input hash, so a rerun reuses every finished solve):
    for FE-MOVE3 (decision 28).
 2. **Tensioner ×3 and EccentricBush re-solves (set up and committed in session 5, waiting for Winder):**
    - `python docs/fe/crosscheck/fe_bow1217.py winder` → `docs/fe/crosscheck/fe_bow1217_tensioner.json` (checkpoint
-     `scratch/fe_bow1217_ckpt.json`; case 1 pass A cached, key d57d0e713542cc66). Then `python docs/fe/crosscheck/tens1217_register.py`
+     `scratch/fe_bow1217_ckpt.json`, not yet written; case 1's mesh key folder d57d0e713542cc66; the client waits up
+     to 7000 s per pass). Then `python docs/fe/crosscheck/tens1217_register.py`
      (session 5: swaps the three Tensioner `fe_key`s in `data/fe_fields/manifest.json`, asserts the old keys
      8ce0ce4f / e1b4d0d0 / 727a516f, rewrites source and display note),
      `twin.export_all()`, and `tests/test_fe_export.py` (its Tensioner pin should pass: max vertex-to-FE on the 12-17
