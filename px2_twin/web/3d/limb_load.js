@@ -14,12 +14,14 @@
 // The key is the bending fibre strain at the clamp (s = 0), the same quantity as the twin's scalar limb_strain_pct
 // (draw_force strain_pct and shot_dynamics limb_strain_pct are bending only; the membrane part, 0.4-0.9 % of it, is left
 // out on both sides so the ratio compares like with like).
-// FE-LIMB beam fields (p2_pick elastica): docs/fe/limb/fe_limb_results.json, states.<state>.peak_bending_pct (at s 0).
+// FE-LIMB beam fields: docs/fe/limb/fe_limb_results.json, states.<state>.peak_bending_pct. LIMB-TWIN (12-18): FE-LIMB is
+// re-solved on p2_sized's crown + TPU root, where draw_force's strain_pct is the largest bending strain over the free limb
+// and the root segment (s 0..22, sim.py eval_state); the key is that same peak (s 15.4 at brace, 22.0 at full draw).
 export const FE_LIMB_KEY_PCT = {
-  brace_E35: 0.19576954389142037,
-  latched_E35: 0.7574834334684524,
-  latched_E40: 0.7574834334684121,
-  shot_peak_154gr_E35: 0.1775195129839903,
+  brace_E35: 0.16526919828732475,
+  latched_E35: 0.7291185818281171,
+  latched_E40: 0.7285054501505422,
+  shot_peak_154gr_E35: 0.1484085426638127,
 };
 
 // LIMB-ROOT root / tip states (p2_sized): docs/fe/limb_root/loads.json, (|clamp.top_pct| + |clamp.bot_pct|) / 2 of each

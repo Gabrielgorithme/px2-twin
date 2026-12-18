@@ -168,7 +168,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
 
 
 def test_two_load_cases_share_one_dmesh_set(tmp_path):
-    r0 = fe_api.load("0be9d9e03202f3f8")
+    r0 = fe_api.load("37470a4bc8f237a4")
     out_dir = tmp_path / "SliderBody_MidPlateV2"
     m1 = twin.map_to_twin(
         r0, "SliderBody_MidPlateV2#1", load_case="case_a", load="load a",
@@ -195,7 +195,7 @@ def test_two_load_cases_share_one_dmesh_set(tmp_path):
 
 
 def test_export_self_checks_fail_loudly_and_u32_threshold():
-    r0 = fe_api.load("0be9d9e03202f3f8")
+    r0 = fe_api.load("37470a4bc8f237a4")
     f0 = r0.fields()
     nodes = f0["nodes"].copy()
     tets = f0["tets"][f0["body"] == 0]
