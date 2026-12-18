@@ -48,7 +48,11 @@ artefact of the break detection (a break found in the statics that the nut canno
   sear stops at **−13.53°** (open direction) with the trigger at full travel 19.50°; nothing moves in 1600 further
   relax iterations. At v −0.60 the sear opens to **−31.11°**, the nut turns to **32.97°** and the string reaches the
   brace. So at μ 0.30 the nut and the sear lock against each other part-way through the sear's opening swing at
-  v −0.52 (the sear is stopped at −13.5° by a contact the next session must name: trigger, close stop or roller). At μ
+  v −0.52. **Contacts at the stuck pose** (`diag_release.py`, shapely on the twin's three bodies, sim frame): the nut
+  touches the sear's nut-band geometry at (7.653, −2.642) and **the sear touches the trigger at (13.942, −21.045)**
+  (both gap 0.000 mm): a three-body jam, the nut pushing the sear open and the trigger at full travel (19.50°)
+  blocking it. At v −0.60 the trigger stops at 17.30° and the sear passes. Which trigger edge it is (sim frame → B
+  and the trigger outline) is the next step. At μ
   0.05 the same draws release. Whether a real part would jam (μ 0.30 is the twin's dry upper bound, the sear runs
   greased) or the twin's quasi-static relax sticks in a friction cone is open.
 
@@ -783,8 +787,10 @@ Part A did not wait for them: the close-stop row is worked both ways above.
 Session 6 (handover):
 
 0. **Release on draws 96 / 154 (μ 0.30) first** (new Gate A failure, see Session 6; done: set rest does not cure it,
-   v −0.60 releases, v −0.65 does not; the sear stops at −13.53° and the nut at 5.94° on draw 154). Left: name the
-   contact that stops the sear at −13.5° (log the active contact pairs in the fire phase, `diag_release.py`'s `snap`),
+   v −0.60 releases, v −0.65 does not; the sear stops at −13.53° and the nut at 5.94° on draw 154, jammed between the
+   nut and the trigger at full travel 19.50°, sear-trigger contact at sim (13.942, −21.045)). Left: map that point to
+   the trigger outline in frame B (which edge; is it the trigger's travel stop that should hold it at ≈ 17.3°, or the
+   blade/lobe the sear swings past) and whether the new hook or a trigger over-travel stop removes it,
    check whether the twin's quasi-static relax sticks (a small kick or μ 0.25 / 0.20 on the same draw), and count how
    many Wide draws do it (the 300-draw batch logs `release`). If it is real and the per-build rest
    does not remove it, it reopens the design point (the trade is no-latch at v ≤ −0.70 against fail-to-release at

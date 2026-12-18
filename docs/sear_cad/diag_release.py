@@ -26,6 +26,34 @@ def main():
               "held": str(getattr(self, "held", None)), "latched": str(getattr(self, "latched", None)),
               "nut_deg": float(self.nut.deg), "sear_deg": float(self.searB.deg) if self.searB else None,
               "trig_deg": float(self.trigB.deg) if self.trigB else None, "pull": float(getattr(self, "pull", 0.0))}
+        # which bodies touch the sear and the nut at the stuck pose (world polygons, shapely distances, mm)
+        from shapely.geometry import Polygon as _P
+        import math as _m
+
+        def world(b, ring):
+            c, s_ = _m.cos(b.deg * _m.pi / 180), _m.sin(b.deg * _m.pi / 180)
+            return _P([(b.px + c * x - s_ * y, b.py + s_ * x + c * y) for x, y in ring]).buffer(0)
+        bodies = {k: v for k, v in vars(self).items() if isinstance(v, S._Body)}
+        polys = {}
+        for k, b in bodies.items():
+            for i, ring in enumerate(b.g.rings):
+                polys[f"{k}[{i}]"] = world(b, ring)
+            for o, (g, _r) in b.alt.items():
+                for i, ring in enumerate(g.rings):
+                    polys[f"{k}~{o}[{i}]"] = world(b, ring)
+        near = {}
+        for a in polys:
+            for b_ in polys:
+                if a < b_ and a.split("[")[0].split("~")[0] != b_.split("[")[0].split("~")[0]:
+                    d = polys[a].distance(polys[b_])
+                    if d < 0.05:
+                        from shapely.ops import nearest_points
+                        ov = polys[a].intersection(polys[b_])
+                        pt = ov.centroid if not ov.is_empty else nearest_points(polys[a], polys[b_])[0]
+                        near[f"{a}|{b_}"] = {"d": round(d, 4), "overlap_mm2": round(ov.area, 4),
+                                             "at_sim_frame": [round(pt.x, 3), round(pt.y, 3)]}
+        st["bodies"] = list(bodies)
+        st["near_pairs_lt_0.05mm"] = near
         # extra relaxation: does the string reach the brace with more iterations?
         extra = []
         for k in range(40):
