@@ -658,6 +658,19 @@
    },
    "face_y": 5.4,
    "loads": "v -1.00 latch set (1319 N pivot reaction at 600 N mu 0.30), pivot3d.py"
+  },
+  "VOID_monoboss12_half_h240_p120_y60_c015_v85": {
+   "key": "2b91fbe3e0935bc0",
+   "void": "geometry bug: OCC fuse of face-touching plates dropped the centre plate (sear 216 mm3, not ~459); read 471.5 MPa, not a result",
+   "S12_face_mask": {
+    "vm_MPa": 471.5,
+    "at_B": [
+     -193.955,
+     5.141,
+     9.333
+    ],
+    "p1_MPa": 456.6
+   }
   }
  },
  "_labels": "geometry measured (SEAR-CHK CAD read-back of today's Sear.SLDPRT); loads simulated (600 N mu 0.30 latch set, SEAR-7075C); stresses simulated (CalculiX C3D10, frictionless pin contact, tools/fe); pin hold by the frame plates assumed rigid over 2 mm from Y_SUP",

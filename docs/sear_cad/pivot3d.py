@@ -93,7 +93,7 @@ def pin_centre(play):
     return (PS[0] - u[0] * play / 2, PS[1] - u[1] * play / 2)
 
 
-def geo(gmsh, variant="today", chamfer=0.0, play=0.0):
+def geo(gmsh, variant="today", chamfer=0.0, play=0.0, geo_rev=1):
     """Half model y >= 0 (symmetry plane y = 0): half the centre plate, the +y cheek, half of each pin."""
     from shapely.geometry import Polygon
     occ = gmsh.model.occ
@@ -124,7 +124,9 @@ def geo(gmsh, variant="today", chamfer=0.0, play=0.0):
         dk = pk.difference(pc).buffer(-0.1, 16).buffer(0.1, 16)
         pc, pk = com.union(dc).buffer(0), com.union(dk).buffer(0)
     centre = _plate(occ, coords(pc), 0.0, 3.5)
-    cp = _plate(occ, coords(pk), 3.5 + gap, 1.75 - gap)
+    # gap 0 (one piece): the cheek starts 0.01 inside the centre plate; with face-touching solids OCC's fuse dropped
+    # the centre plate (session 4: sear 216 mm3 instead of ~455, every mono run before this fix is void)
+    cp = _plate(occ, coords(pk), 3.5 + gap, 1.75 - gap) if gap else _plate(occ, coords(pk), 3.49, 1.76)
     lock = [(3, occ.addCylinder(LOCK[0], 0.0, LOCK[1], 0.0, 5.25, 0.0, 0.75))]
     extra = [(3, occ.addCylinder(PS[0], 5.25 - 0.01, PS[1], 0.0, boss_h + 0.01, 0.0, boss_r))] if boss else []
     plates, _ = occ.fuse(centre, cp + lock + extra)
@@ -176,10 +178,11 @@ def case(variant, h_bore, y_sup=5.5, chamfer=0.0, h_peak=None, play=0.0):
     refine = []
     if h_peak:
         refine.append(dict(at=PEAK_AT[variant], r=0.6, h=h_peak))
-    tag = f"{variant}_half_h{int(round(h_bore * 1000)):03d}" + (f"_p{int(round(h_peak * 1000)):03d}" if h_peak else "") +         f"_y{int(round(y_sup * 10))}" + (f"_c{int(round(play * 1000)):03d}" if play else "") + TAG_SFX
+    tag = f"{variant}_half_h{int(round(h_bore * 1000)):03d}" + (f"_p{int(round(h_peak * 1000)):03d}" if h_peak else "") +         f"_y{int(round(y_sup * 10))}" + (f"_c{int(round(play * 1000)):03d}" if play else "") + TAG_SFX +         ("_g2" if "mono" in variant else "")
     return dict(
         name=f"searcad_pivot3d_{tag}",
-        geometry={"py": "docs.sear_cad.pivot3d:geo", "args": {"variant": variant, "chamfer": chamfer, "play": play},
+        geometry={"py": "docs.sear_cad.pivot3d:geo", "args": {"variant": variant, "chamfer": chamfer, "play": play,
+                                                              **({"geo_rev": 2} if "mono" in variant else {})},
                   "cache_tag": CACHE_TAG},
         material=[{"name": "7075_T6", "E": E_AL, "nu": NU_AL, "Sy": 460.0},
                   {"name": "pin", "E": E_ST, "nu": NU_ST, "Sy": 1200.0},
