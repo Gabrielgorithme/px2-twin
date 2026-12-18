@@ -772,6 +772,7 @@ function panelSig(i) {
   const fe = S.feStress;
   return [
     i,
+    S.effort.liveSerial, // TOY-LOADS: Play's live block
     S.selected || "",
     S.effortOn && !!S.payload?.effort ? 1 : 0,
     S.effort.mode,
@@ -787,6 +788,10 @@ function panelSig(i) {
 function renderEffortPanel() {
   const el = $("effort-panel");
   if (!el) return;
+  if (!el._efmk) {
+    el._efmk = true;
+    el.addEventListener("click", onEffortMark); // TOY-LOADS: ≈ markers in the part panel
+  }
   syncMark(document.querySelector("#part-info .pi-name"), S.feStressOn && S.selected ? partAccuracy(S.feStress, S.selected) : null); // VIEW-BLACK
   if (S._legacyAppearance) {
     el.innerHTML = effortPanel();
@@ -872,6 +877,7 @@ function legendSig(i) {
   const fe = S.feStress;
   return [
     i,
+    S.effort.liveSerial, // TOY-LOADS: Play's live block
     S.effortOn && !!S.payload?.effort ? 1 : 0,
     S.effort.mode,
     effortBands(),
@@ -893,6 +899,27 @@ function ensureLegendDelegated(el) {
     else if (t.matches(".fe-case-select")) setFeCase(t.value);
     else if (t.matches(".fe-scale-mode")) setFeScaleMode(t.value);
   });
+  el.addEventListener("click", onEffortMark);
+}
+
+// TOY-LOADS: a click on a ≈ marker (legend or part panel) shows or hides its reason
+function onEffortMark(e) {
+  const m = e.target.closest?.(".ef-mk");
+  if (!m) return;
+  S.effort.toggleMark(m.dataset.key);
+  renderEffortLegend();
+  renderEffortPanel();
+}
+
+// TOY-LOADS (Play): Play's live effort block (the toy load module's liveBlock) drawn by the same EffortView code as the
+// timeline's: part colours, tree tags, legend list, part panel. null leaves Play's block (the timeline's again).
+function liveEffort(block) {
+  S.effort.setLive(block);
+  if (!S.effortOn || !S.payload?.effort) return;
+  const changed = S.effort.updateSample(S.cur?.frame ? S.cur.frameIndex : 0);
+  markEffortTree(changed);
+  renderEffortLegend();
+  renderEffortPanel(); // no render of its own: Play renders its moving frames, and the colours change only with motion
 }
 
 function renderEffortLegend() {
@@ -1596,6 +1623,7 @@ async function enterPlayOnce() {
   const { enterPlay: enter } = await import("./toy/mode.js");
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
     useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive(), setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
+    liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
     progress: (text) => playMessage(text) });
   // TOY-PERF hooks live under PX2V.toy (TOY-SHELL-FIX): Play adds only toy and applyLive to PX2V (test_toy_shell.py)
   Object.assign(toy, {
