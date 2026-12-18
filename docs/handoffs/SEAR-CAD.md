@@ -103,7 +103,11 @@ simulated rows).
 | Stop force (600 N stiff, 4.0 liner) | — | 876.0 N (408 N: 653.9) | — | +0.2-0.5 % | — | simulated |
 | Ø2 axle, needles, lug, lock pin, trigger pivot pin, plate bearing | as session 1 | stop force +0.5 % at most | ← | session 1 rows | pass (u ≤ 0.82 + 0.5 %) | hand on simulated force |
 | Ø2 axle, liner stiffer than the stiff reel, 408 N | 700 MPa | fails above ≈ 1.65× the stiff reel (unchanged) | — | same | bench test 1 bounds the liner | simulated + hand |
-| Hook channel end, 600 N stiff: start / deep (coarse h 0.15) | 460 MPa | HOOKFE_ROW | — | 275.2 / 344.7 | HOOKFE_VERDICT | simulated (CalculiX 2D, `hook_fe_coarse.json`) |
+| Hook channel end, 600 N stiff (912.4 N): start / deep / fast pull 2 ms | 460 MPa | **272.2 / 334.4 / 388.6** (298.4 / 366.5 / 425.9 per 1000 N at ψ −18.2 / −13.47 / −8.75) | — | 275.2 / 344.7 / 401.0 | pass, u 0.59 / 0.73 / 0.84 | simulated (CalculiX 2D, `hook_fe_coarse.json`, h 0.15, +2.0-2.7 % from h 0.046 to 0.023 at the peak) |
+| Hook channel end, 408 N stiff (680.6 N), 25k: deep / fast pull | 369.8 MPa | 249.4 / 289.9 | — | 257.1 / 299.1 | pass, u 0.67 / 0.78 | simulated |
+| Hook, liner 2× stiff: 600 N (1198 N) / 408 N (894 N), deep | 460 / 369.8 | 439.1 / 327.7 | — | 452.4 / 337.5 | pass, u 0.95 / 0.89 | simulated (forces as session 3, +0.5 % estimate) |
+| Hook, fast pull 2 ms with a stiffer liner | 460 MPa | passes up to a stop force of 1080 N (≈ 1.48× the stiff reel) | — | 1048 N | sensitivity | simulated + hand |
+| Hook above the cheek-band cut (×1.5) / neck / trigger pivot bore, 600 N | 460 MPa | 20-41 / 101-127 / 42-43 | — | 18-38 / 103-129 / 42-43 | pass, u ≤ 0.28 | simulated |
 | Hook clearances: centre plate S3 / cheeks S3 | ≥ 0.2 mm | 0.840 / 1.068 | 0.684 / 0.912 (0.156) ; 0.564 / 0.792 (0.276) | 1.085 / 1.308 | pass | simulated sweeps (`hook.py`) + stack |
 | Hook vs bush S2 / open rest | ≥ 0.2 mm | 0.607 / 0.537 | 0.331 / 0.261 (0.276) | 0.578 / 0.528 | pass, 0.061 mm | simulated + stack |
 | Hook: nut sweep, coil, leg, Tensioner, pin C | ≥ 0.2 mm | 2.311 / 15.93 / 10.43 / 17.77 / 23.66 | − 0.276 | 1.901 / 16.04 / … | pass | simulated |
