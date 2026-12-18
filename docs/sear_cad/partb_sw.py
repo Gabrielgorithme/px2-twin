@@ -10,7 +10,10 @@ Read-back facts used (session 6, working copies opened read-only and closed unsa
 - Sear: three bodies (centre plate z 1.75..8.75 485.650 mm3, cheek +Y z 0..1.75 204.850, cheek -Y z 8.75..10.5
   198.275), pivot bore r 1.5 at the part origin, lock pin hole r 0.75 at (4.041, -1.471) through all three (B(-199.474,
   11.061), pivot3d's LOCK), material 1.7225 (42CrMo4) -> 7075-T6 (SN). Ref plane "Sear mid plane" z 5.25.
-Status: drafted while Gate A's latch draws ran; not yet run (no CAD before Gate A). Each step checks its result
+Session 8: the TRIGGER part of this script is superseded (patch bands rejected by Gabriel; redraw in place, handoff Next
+steps 1); the sear steps were done by hand calls (Combine at mark 2, Split with plane mark 1 / body mark 2). Paths below point
+at worktree w1: change WC before use.
+Status (session 6): drafted while Gate A's latch draws ran; not yet run (no CAD before Gate A). Each step checks its result
 (volume, box, rebuild errors) and stops on a surprise; nothing is saved by these scripts.
 """
 import json

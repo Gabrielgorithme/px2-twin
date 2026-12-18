@@ -1,4 +1,4 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-5, 2026-12-18)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-8, 2026-12-18)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
@@ -32,9 +32,52 @@ handoff says so. **Gate A is closed**: every other row as session 7 / earlier se
 95 % upper bound 1.0 %; per-build rest rows 0 / 0 / 0; S12 two-half 275 MPa; hook, stop, close-stop on the bore-datum
 stack). Twin test fix L2 (sear step ≤ 0.02° through the dip) is not needed for the row (the exact dips replace it).
 
+### Close stop re-checked on the CAD read-back: the trigger pad touches nothing (simulated, 2D)
+
+TriggerLeft's outline was read back from the working copy (`docs/sear_cad/trigL_faces_rb_s8.json`, SolidWorks edge
+tessellation; face areas 920.09 / 684.59 mm² at z −5.25 / 0, matching the CAD faces). The twin's outline
+(`docs/cad/CAD-D3/trigL_faces_after.json`, used by `close_cad.py`, `close_ear.py` and SEAR-7075D) **predates
+SEAR-BUSH's regenerated roller pocket** (arc R10.771, SEAR-BUSH decision 9). At the pad's contact point B(−205.187, 2.248)
+Gabriel's trigger edge lies **1.006 mm inside** the twin's outline. Elsewhere the two agree within 0.05 mm, except
+TRIG-STOCK's slot, spring channel and keyhole on the far side.
+
+`docs/sear_cad/close_cad_rb.py` → `close_rb_check.json` (same method as close_cad.py, rest −0.95, latch 2.8):
+
+| Outline | First cheek-trigger contact, latch −1° to +14° | Gap at the latch |
+|---|---|---|
+| CAD read-back, z −5.25 / z 0 | **none / none** | 1.759 / 0.709 mm |
+| Twin (CAD-D3), z −5.25 / z 0 | 9.42° / 9.42° (session 5's `bare_close_deg`) | 1.065 / 0.708 mm |
+
+So on Gabriel's real trigger the sear cheeks never reach the trigger. A pad grown 0.25 or 0.74 mm from the twin's edge
+stops nothing. The sear's close stop at this design point is the **existing one, SEAR-BUSH's lobe step on the Ø3 + TPU
+sleeve, at 4.83° = latch + 2.03°**. That sits inside the twin's validated 0.8-3.2° band and under the +3.4° nut-sweep
+limit, and it is the stop all 300 latch draws used. **The A5 pad rows (0.74, gap 0.215, +3.31°) are superseded:**
+they rest on the stale outline. The 0.276 / 0.156 stack rows apply to a pad that is not needed.
+
+### Part B (session 8): sear drawn on a working copy; trigger NOT drawn (first attempt discarded)
+
+Working copies in `scratch/s8/wc/` (copied from `scratch/s5/wc/`; hashes equal to Gabriel's files at 19:0x).
+
+- **Sear (`scratch/s8/wc/Sear.SLDPRT`, saved, scratch only):** Combine plates (centre + two cheeks, 888.775 mm³ = the
+  sum, no overlap); "Split at sear mid plane" → **Sear half +Y 447.675 / Sear half −Y 441.100 mm³** (as predicted);
+  **Pivot boss ±Y** Ø6.0 × 0.18 annulus round the Ø3 bore on each outer face (+3.817 mm³ each = π(3² − 1.5²)·0.18):
+  451.492 / 444.917 mm³; material **7075-T6 (SN)** (was 42CrMo4); lock-pin hole, Ø2 axle hole, lug and lobe step
+  unchanged; **zero rebuild errors**; mass 2.519 g. Not drawn: edge break ≤ 0.1 (drawing note), the drawing notes.
+- **TriggerLeft, first attempt, discarded.** Built from `partb_geom.json` as separate features (hook centre band from
+  a plane at z −1.75, cheek band, liner pocket cut, a 0.114 mm³ sliver deleted at the pocket's high end, R1.5 corners).
+  Gabriel saw it in SolidWorks and called it "an abomination" (coordinator, 12-18). Its faults: patch features on top
+  of his outline instead of his sketches; the hook loop meets his outline with a Hausdorff of 1.14 mm (hook.py's
+  outline vs `partb_geom`), which leaves steps where the lip meets the old edge; two fillet faces at arm_low; a reference
+  plane and sketches named "Hook …". **Closed without saving**: the copy is byte-identical to Gabriel's file.
+- **Inventory of Gabriel's CAD (91 files):** unchanged before and after (`scratch/s5/inv.py`; sizes, mtimes, hashes).
+- API facts learned (for the redraw): in this part the sketch frame of Sketch1 is **Top Plane** (normal model z);
+  `FeatureExtrusion3`'s 3rd argument (`Dir`) reverses the direction, not the 2nd. The start-offset end condition was
+  refused, so use an offset plane. `PostSplitBody2` works only with the plane selected at mark 1 and the body at
+  mark 2. `InsertCombineFeature(15903, None, None)` works with all the bodies selected at mark 2.
+
 ## Session 7 (2026-12-18, 15:14-): the release jam is a real friction lock in the twin's physics; parked for Gabriel
 
-**Status: Gate A open on one row (release at μ 0.30), parked with a question (card `docs/cards/SEAR-CAD_jam.png`).**
+**Status (session 7, superseded by session 8: Gate A closed lubricated; see Session 8). Gate A open on one row (release at μ 0.30), parked with a question (card `docs/cards/SEAR-CAD_jam.png`).**
 No CAD (acceptance: none before Gate A). The latch batch was resumed to ≥ 300 draws to count the jam (table below).
 
 ### What holds the string on draws 96 / 154 (simulated, `docs/sear_cad/diag_jam.py`, results `scratch/s5/diag_jam_*.json`)
@@ -738,8 +781,16 @@ Session 8:
 - **Pivot-dry worst margin stated as +1.4° (recomputed with the judge's own `lock()`), not +1.1°** as quoted in the
   decision note: same draw (125), same sign; the 0.3° difference is noted, the recomputed number is the reproducible one.
 - **Session 7's dry-fire gate dropped** (shots test momentum, not the lock) and replaced by the slow-release check.
-- **Close-stop pad kept at 0.74** (session 5, `close_cad.json` at latch 2.8 on the bore-datum stack), not the judge's
-  "0.25" (the SEAR-7075D number the judge carried over). The edits card asks Gabriel for the 0.74 explicitly.
+- **No close-stop pad** (replaces this session's first note "pad kept at 0.74"). On the CAD read-back the cheeks never
+  meet the trigger, so the pad had nothing to stop. The existing SEAR-BUSH stop (4.83° = latch + 2.03°) governs.
+  Alternatives: draw the pad anyway (dead material, no function), or grow it 1.0 mm thicker to reach the real edge (a
+  new stop that duplicates one already working, plus a new Part A row). Confirmed by the coordinator 12-18.
+- **The first trigger attempt was discarded, not repaired.** It was built as patch features and did not blend into
+  his outline. Gabriel rejected its look. A clean in-place sketch edit is a redraw, not a fix-up (Next steps 1).
+- **Sear drawn as one combine + one split + two bosses on the copy**, not by re-sketching the plates. His sketches stay
+  as they are, and the halves' volumes check exactly against the plate volumes.
+- **Status `continue`, not `needs_human`.** The card needs the trigger, and a card showing only the sear would ask
+  Gabriel twice.
 
 Session 7:
 - **The release jam is treated as real, not as twin noise**: the stuck pose survives kicks, 4000 more iterations and a
@@ -905,6 +956,54 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 8 (handover; the coordinator confirmed decisions 1-3 on 12-18, under section 0 and Gabriel's 12-18 rules: solve
+in context, keep what is solved, hobby scale):
+
+**Decisions in force (coordinator 12-18, recorded here as asked):**
+1. **Design point stays Gabriel's own CAD axle, v −0.52**: nominal rest −0.95°, each build's rest set on the eccentric
+   bushes to a 3.7 ± 0.1° break. **Not v −1.00 and not rest −1.55°** (those are SEAR-7075D's numbers). All 300 latch
+   draws are valid here, and it changes the CAD least.
+2. **No close-stop pad.** The sear keeps its existing close stop (SEAR-BUSH's lobe step on the Ø3 + TPU sleeve, 4.83° =
+   latch + 2.03°). Evidence: `docs/sear_cad/close_rb_check.json` (no cheek-trigger contact up to +14° on the CAD
+   read-back). Cite it on the edits card. The 12-18 pad approval is withdrawn as moot (the coordinator tells Gabriel).
+3. **Trigger halves: the hook as ONE clean edit of his outline**: his sketch profile changed in place, or a single
+   boss/cut whose edges blend into his outline. No patch bands, no sliver deletes, no steps where it meets his old
+   outline, no leftover "Hook …" planes or sketches. If the hook is not needed at v −0.52, say so (fewer changes win).
+   It is needed: at v −0.52 the R3 route stops the open sear on its Ø7 bush in the TPU-lined channel (hook.py
+   R24.963 / R28.963 / R37.963, ψ −30.60..−1.06; hook FE 272/334/389 MPa at 600 N, session 5). Without it the sear
+   has no opening stop.
+
+**Steps:**
+0. Copy fresh working copies (`scratch/s5/wc/*.SLDPRT` are byte-identical to Gabriel's at 19:0x 12-18; check the hashes
+   with `python scratch/s5/inv.py` again first). The sear copy `scratch/s8/wc/Sear.SLDPRT` is done (see Part B
+   session 8). Copy it if the worktree changes, or redo it in about 6 calls (the API facts are listed there).
+1. **Trigger redraw, in place.** Sketch1 (Boss-Extrude1, Top Plane, fully defined, status 3) is the outline. Its
+   segments in the hook zone are in `docs/sear_cad/sketch1_hook_zone_s8.json` (model mm). The hook attaches along
+   his belly edge Line(5,7) (7.4375, 16.9953) → (17.9274, 11.5962) and the nose run beyond (17.93, 11.60) →
+   (21.60, 9.15). `partb_geom.json`'s arm_low (7.437, 17.005) is 0.01 mm off his vertex, and its arm_top
+   (15.659, 12.424) is 0.33 mm inside his line. **First re-derive the hook loop so that it starts and ends ON his
+   segments** (tangent where his edge is straight), then:
+   (a) edit Sketch1: replace the belly run between those two points with the hook's outer loop (belly bottom, drop
+       2.0, backing R37.963, radial end at ψ −1.06, lip R26.163, radial end at ψ0, belly top). This makes the whole
+       hook full thickness z −5.25..0. Then `sketch_define` (relations + intent dimensions, fully defined).
+   (b) one cut from the outer face z 0, 1.75 deep, over the hook sector ψ −15.6..−1.06 outside R26.163 (the cheek
+       band stops at ψ −15.60: the frame's mid plates pass there);
+   (c) one cut from the split face z −5.25, 3.5 deep: the liner channel R24.963..R28.963 with R2.0 full-round ends
+       (Ø4 end mill), the same sketch as `partb_geom.json` "pocket". Extend its high end clear of the lip end so it
+       leaves no sliver. R1.5 at the re-entrant corners as one fillet feature.
+   Check after each step: one body, box z −5.25..0.822, zero rebuild errors, volume change against the 2D area ×
+   thickness, the outline compared with `hook.json` (Hausdorff ≤ 0.05 mm). Then TriggerRight (read its sketch transform
+   first; its outline is derived/mirrored).
+2. **Card** `docs/cards/SEAR-CAD_edits.png`: each part before and after, side by side, same scale, same view as his
+   CAD (coordinator 12-18). Sear: three plates → two halves + bosses + 7075. Trigger: the hook. No pad, citing
+   `close_rb_check.json`. Then needs_human for the exact edits (questions 2 and 3; 1, 4 and 5 are answered).
+3. After the unblock: the same edits on Gabriel's files only, then Part C on the read-back (latch twin, hook_fe, S12,
+   stop_dyn, assembly clearances incl. the frame mid plates vs the hook above z_B 0, drop number) in a final table.
+4. S12 second density when a Winder slot is free (unchanged).
+5. Note for any later twin work: `docs/trigger_hw/hw_geom.trigger_faces()` reads CAD-D3's pre-SEAR-BUSH outline. Use
+   `docs/sear_cad/trigL_faces_rb_s8.json` (current CAD) for anything near the roller pocket.
+
 
 Session 7 (parked, needs_human on the release jam; card `docs/cards/SEAR-CAD_jam.png`):
 
