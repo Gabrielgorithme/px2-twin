@@ -527,7 +527,7 @@ export async function enterPlay(api) {
     if (fired) {
       const r = replayAt(RR, fired.tReplay_ms);
       setTriggerPoses(live, { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: fired.latchAt.sear_deg - r.sear_open, trigger_deg: phi }, "replay");
-    } else if (postShot) setTriggerPoses(live, { nut_deg: postShot.nut_deg, sear_deg: postShot.sear_deg, trigger_deg: phi }, "replay");
+    } else if (postShot && core.state.parts.latch.holder === "brace") setTriggerPoses(live, { nut_deg: postShot.nut_deg, sear_deg: postShot.sear_deg, trigger_deg: phi }, "replay");
     else if (lat && phi > 0) setTriggerPoses(live, trigPose(TT, phi), "creep");
     else if (!lat && phi > 0) setTriggerPoses(live, { trigger_deg: phi }, "spring");
     if (active) setFinger(live, { F: Fnow, rMm, qs: ld ? ld.finger_N : null, latched: lat, phiDeg: phi });
@@ -1043,6 +1043,7 @@ export async function enterPlay(api) {
       }
       if (part !== "lever") throw new Error(`Play: only the lever and the trigger can be grabbed (${part})`);
       if (fired) return null; // TOY-TRIG: after the break the lever does not respond
+      postShot = null; // TOY-SHOT: as the pointer's grab
       core.push({ kind: "grab", part, value: angle });
       return core.state.step;
     },

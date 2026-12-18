@@ -375,7 +375,9 @@ def test_play_shot(twin_server):
             const after = t.shot().chips.bolt; t.loadBolt(); t.frame(0); t.loadBolt(); t.frame(0.2);
             const again = t.shot(); return { during, after, againChip: again.chips.bolt, log: again.log.filter((r) => r.key.startsWith('203gr')), key: k }; })()""")
         assert "computing" in g203["during"] and "computing" not in g203["after"] and "computing" not in g203["againChip"], g203
-        assert len(g203["log"]) == 1 and g203["log"][0]["computing"] is True and g203["log"][0]["cache"] == "baked", g203["log"]
+        # computing: not on the server's grid (the server bakes it on request; on a PC that baked it before, its disk cache
+        # answers, still one fetch); asked once, then kept by the page
+        assert len(g203["log"]) == 1 and g203["log"][0]["computing"] is True and g203["log"][0]["cache"] in ("baked", "hit"), g203["log"]
         p203 = _port(c, base, 203, ea)
         assert p203["manifest_bolt_gr"] == 203.0 and p203["mode"] == "bolt"
         assert p203["series_worst_rel"] <= T_PORT and p203["bow_worst_rel"] <= T_PORT
@@ -391,11 +393,16 @@ def test_play_shot(twin_server):
                                                        "v_200_210": v, "t_port_worst": [p203["series_worst_rel"], p203["bow_worst_rel"]]}}
 
         # ---------------------------------------------------- 4. dry fire, rest, cocking again; blocked
-        dry = c.js(r"""(async () => {
+        # the dry pack's wait in its own bounded call (a hang reports the fetch log instead of stalling the CDP socket)
+        dw = c.js(r"""(async () => {
+            const t = PX2V.toy; t.reset('cocked'); t.frame(0); t.frame(1 / 60);
+            const key = 'dry@' + t.shot().sel.ea; const w = t.shotWait(key); let timedOut = false;
+            if (w) await Promise.race([w, new Promise((r) => setTimeout(() => { timedOut = true; r(); }, 240000))]);
+            return { key, timedOut, has: !!w, log: t.shot().log.filter((r) => r.key === key) }; })()""")
+        assert not dw["timedOut"] and dw["log"] and not dw["log"][-1]["error"], dw
+        dry = c.js(r"""(() => {
             const t = PX2V.toy, L = t.linkage, out = {};
             const goto = (deg, n = 40, settle = 3000) => { const st = t.state().parts.lever.x; for (let j = 1; j <= n; j++) { t.target('lever', st + (deg - st) * j / n); t.step(50); } t.step(settle); };
-            t.reset('cocked'); t.frame(0); t.frame(1 / 60);
-            const w = t.shotWait('dry@' + t.shot().sel.ea); if (w) await w;
             const logBefore = t.shot().log.length;
             t.grab('trigger'); for (let i = 1; i <= 40 && !t.fired(); i++) t.frame(1 / 60, null, 4.2 * i / 40); t.release('trigger');
             t.frame(0.2);
