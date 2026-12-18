@@ -31,7 +31,7 @@
  },
  "target_break_deg": 3.7,
  "bench_reading_deg": 0.1,
- "draws": 217,
+ "draws": 300,
  "fails": {
   "no_latch": [],
   "creep": [],
@@ -48,7 +48,11 @@
    "f138",
    "f154",
    "f170",
-   "f207"
+   "f207",
+   "f226",
+   "f240",
+   "f281",
+   "f287"
   ]
  },
  "floor_min_N": 15.99,
@@ -3101,6 +3105,1173 @@
    "fixed_rest": {
     "creep": 3.431,
     "floor": 17.73
+   },
+   "twin_other": []
+  },
+  "f217": {
+   "rest_set_deg": -1.302,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.61,
+   "R3_at_T_mm": [
+    0.874,
+    0.874
+   ],
+   "fixed_rest": {
+    "creep": 3.348,
+    "floor": 17.05
+   },
+   "twin_other": []
+  },
+  "f218": {
+   "rest_set_deg": -0.619,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.79,
+   "R3_at_T_mm": [
+    0.895,
+    0.895
+   ],
+   "fixed_rest": {
+    "creep": 4.031,
+    "floor": 20.46
+   },
+   "twin_other": []
+  },
+  "f219": {
+   "rest_set_deg": -0.916,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.81,
+   "R3_at_T_mm": [
+    0.931,
+    0.931
+   ],
+   "fixed_rest": {
+    "creep": 3.734,
+    "floor": 17.64
+   },
+   "twin_other": []
+  },
+  "f220": {
+   "rest_set_deg": -1.446,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.64,
+   "R3_at_T_mm": [
+    0.85,
+    0.85
+   ],
+   "fixed_rest": {
+    "creep": 3.204,
+    "floor": 16.18
+   },
+   "twin_other": []
+  },
+  "f221": {
+   "rest_set_deg": -1.102,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.79,
+   "R3_at_T_mm": [
+    0.916,
+    0.916
+   ],
+   "fixed_rest": {
+    "creep": 3.548,
+    "floor": 18.47
+   },
+   "twin_other": []
+  },
+  "f222": {
+   "rest_set_deg": -1.584,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.43,
+   "R3_at_T_mm": [
+    0.819,
+    0.819
+   ],
+   "fixed_rest": {
+    "creep": 3.066,
+    "floor": 15.12
+   },
+   "twin_other": []
+  },
+  "f223": {
+   "rest_set_deg": -1.049,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.17,
+   "R3_at_T_mm": [
+    0.912,
+    0.912
+   ],
+   "fixed_rest": {
+    "creep": 3.601,
+    "floor": 17.18
+   },
+   "twin_other": []
+  },
+  "f224": {
+   "rest_set_deg": -1.217,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.19,
+   "R3_at_T_mm": [
+    0.885,
+    0.885
+   ],
+   "fixed_rest": {
+    "creep": 3.433,
+    "floor": 17.15
+   },
+   "twin_other": []
+  },
+  "f225": {
+   "rest_set_deg": -1.169,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 19.11,
+   "R3_at_T_mm": [
+    0.908,
+    0.908
+   ],
+   "fixed_rest": {
+    "creep": 3.481,
+    "floor": 18.37
+   },
+   "twin_other": []
+  },
+  "f226": {
+   "rest_set_deg": -0.949,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.89,
+   "R3_at_T_mm": [
+    0.923,
+    0.923
+   ],
+   "fixed_rest": {
+    "creep": 3.701,
+    "floor": 17.52
+   },
+   "twin_other": [
+    "R12_interf"
+   ]
+  },
+  "f227": {
+   "rest_set_deg": -1.048,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.76,
+   "R3_at_T_mm": [
+    0.915,
+    0.915
+   ],
+   "fixed_rest": {
+    "creep": 3.602,
+    "floor": 17.77
+   },
+   "twin_other": []
+  },
+  "f228": {
+   "rest_set_deg": -1.128,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.14,
+   "R3_at_T_mm": [
+    0.896,
+    0.896
+   ],
+   "fixed_rest": {
+    "creep": 3.522,
+    "floor": 16.66
+   },
+   "twin_other": []
+  },
+  "f229": {
+   "rest_set_deg": -0.734,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.51,
+   "R3_at_T_mm": [
+    0.906,
+    0.906
+   ],
+   "fixed_rest": {
+    "creep": 3.916,
+    "floor": 20.47
+   },
+   "twin_other": []
+  },
+  "f230": {
+   "rest_set_deg": -0.771,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.55,
+   "R3_at_T_mm": [
+    0.928,
+    0.928
+   ],
+   "fixed_rest": {
+    "creep": 3.879,
+    "floor": 18.28
+   },
+   "twin_other": []
+  },
+  "f231": {
+   "rest_set_deg": -0.585,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.9,
+   "R3_at_T_mm": [
+    0.894,
+    0.894
+   ],
+   "fixed_rest": {
+    "creep": 4.065,
+    "floor": 19.78
+   },
+   "twin_other": []
+  },
+  "f232": {
+   "rest_set_deg": -1.354,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.92,
+   "R3_at_T_mm": [
+    0.871,
+    0.871
+   ],
+   "fixed_rest": {
+    "creep": 3.296,
+    "floor": 17.04
+   },
+   "twin_other": []
+  },
+  "f233": {
+   "rest_set_deg": -1.23,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.98,
+   "R3_at_T_mm": [
+    0.883,
+    0.883
+   ],
+   "fixed_rest": {
+    "creep": 3.42,
+    "floor": 16.86
+   },
+   "twin_other": []
+  },
+  "f234": {
+   "rest_set_deg": -1.14,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.8,
+   "R3_at_T_mm": [
+    0.899,
+    0.899
+   ],
+   "fixed_rest": {
+    "creep": 3.51,
+    "floor": 17.24
+   },
+   "twin_other": []
+  },
+  "f235": {
+   "rest_set_deg": -1.061,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.22,
+   "R3_at_T_mm": [
+    0.92,
+    0.92
+   ],
+   "fixed_rest": {
+    "creep": 3.589,
+    "floor": 18.15
+   },
+   "twin_other": []
+  },
+  "f236": {
+   "rest_set_deg": -0.944,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.52,
+   "R3_at_T_mm": [
+    0.922,
+    0.922
+   ],
+   "fixed_rest": {
+    "creep": 3.706,
+    "floor": 17.18
+   },
+   "twin_other": []
+  },
+  "f237": {
+   "rest_set_deg": -0.983,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.87,
+   "R3_at_T_mm": [
+    0.918,
+    0.918
+   ],
+   "fixed_rest": {
+    "creep": 3.667,
+    "floor": 17.29
+   },
+   "twin_other": []
+  },
+  "f238": {
+   "rest_set_deg": -0.888,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.93,
+   "R3_at_T_mm": [
+    0.939,
+    0.939
+   ],
+   "fixed_rest": {
+    "creep": 3.762,
+    "floor": 17.93
+   },
+   "twin_other": []
+  },
+  "f239": {
+   "rest_set_deg": -1.454,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.64,
+   "R3_at_T_mm": [
+    0.845,
+    0.845
+   ],
+   "fixed_rest": {
+    "creep": 3.196,
+    "floor": 16.14
+   },
+   "twin_other": []
+  },
+  "f240": {
+   "rest_set_deg": -1.422,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.7,
+   "R3_at_T_mm": [
+    0.856,
+    0.856
+   ],
+   "fixed_rest": {
+    "creep": 3.228,
+    "floor": 16.39
+   },
+   "twin_other": [
+    "R12_interf"
+   ]
+  },
+  "f241": {
+   "rest_set_deg": -0.854,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.76,
+   "R3_at_T_mm": [
+    0.93,
+    0.93
+   ],
+   "fixed_rest": {
+    "creep": 3.796,
+    "floor": 18.98
+   },
+   "twin_other": []
+  },
+  "f242": {
+   "rest_set_deg": -1.114,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.38,
+   "R3_at_T_mm": [
+    0.911,
+    0.911
+   ],
+   "fixed_rest": {
+    "creep": 3.536,
+    "floor": 17.98
+   },
+   "twin_other": []
+  },
+  "f243": {
+   "rest_set_deg": -0.773,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.55,
+   "R3_at_T_mm": [
+    0.931,
+    0.931
+   ],
+   "fixed_rest": {
+    "creep": 3.877,
+    "floor": 18.27
+   },
+   "twin_other": []
+  },
+  "f244": {
+   "rest_set_deg": -1.071,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.44,
+   "R3_at_T_mm": [
+    0.92,
+    0.92
+   ],
+   "fixed_rest": {
+    "creep": 3.579,
+    "floor": 18.31
+   },
+   "twin_other": []
+  },
+  "f245": {
+   "rest_set_deg": -1.134,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.91,
+   "R3_at_T_mm": [
+    0.891,
+    0.891
+   ],
+   "fixed_rest": {
+    "creep": 3.516,
+    "floor": 16.39
+   },
+   "twin_other": []
+  },
+  "f246": {
+   "rest_set_deg": -1.466,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.26,
+   "R3_at_T_mm": [
+    0.843,
+    0.843
+   ],
+   "fixed_rest": {
+    "creep": 3.184,
+    "floor": 15.68
+   },
+   "twin_other": []
+  },
+  "f247": {
+   "rest_set_deg": -1.532,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.28,
+   "R3_at_T_mm": null,
+   "fixed_rest": {
+    "creep": 3.118,
+    "floor": 15.29
+   },
+   "twin_other": []
+  },
+  "f248": {
+   "rest_set_deg": -0.939,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.14,
+   "R3_at_T_mm": [
+    0.918,
+    0.918
+   ],
+   "fixed_rest": {
+    "creep": 3.711,
+    "floor": 16.83
+   },
+   "twin_other": []
+  },
+  "f249": {
+   "rest_set_deg": -0.902,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.25,
+   "R3_at_T_mm": [
+    0.933,
+    0.933
+   ],
+   "fixed_rest": {
+    "creep": 3.748,
+    "floor": 19.17
+   },
+   "twin_other": []
+  },
+  "f250": {
+   "rest_set_deg": -1.052,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.43,
+   "R3_at_T_mm": [
+    0.922,
+    0.922
+   ],
+   "fixed_rest": {
+    "creep": 3.598,
+    "floor": 18.42
+   },
+   "twin_other": []
+  },
+  "f251": {
+   "rest_set_deg": -1.086,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.24,
+   "R3_at_T_mm": [
+    0.917,
+    0.917
+   ],
+   "fixed_rest": {
+    "creep": 3.564,
+    "floor": 18.02
+   },
+   "twin_other": []
+  },
+  "f252": {
+   "rest_set_deg": -0.827,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.67,
+   "R3_at_T_mm": [
+    0.916,
+    0.916
+   ],
+   "fixed_rest": {
+    "creep": 3.823,
+    "floor": 20.05
+   },
+   "twin_other": []
+  },
+  "f253": {
+   "rest_set_deg": -1.151,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.65,
+   "R3_at_T_mm": [
+    0.907,
+    0.907
+   ],
+   "fixed_rest": {
+    "creep": 3.499,
+    "floor": 18.02
+   },
+   "twin_other": []
+  },
+  "f254": {
+   "rest_set_deg": -1.365,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 19.06,
+   "R3_at_T_mm": [
+    0.871,
+    0.871
+   ],
+   "fixed_rest": {
+    "creep": 3.285,
+    "floor": 17.11
+   },
+   "twin_other": []
+  },
+  "f255": {
+   "rest_set_deg": -0.886,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.59,
+   "R3_at_T_mm": [
+    0.933,
+    0.933
+   ],
+   "fixed_rest": {
+    "creep": 3.764,
+    "floor": 17.61
+   },
+   "twin_other": []
+  },
+  "f256": {
+   "rest_set_deg": -0.814,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.92,
+   "R3_at_T_mm": [
+    0.918,
+    0.918
+   ],
+   "fixed_rest": {
+    "creep": 3.836,
+    "floor": 19.38
+   },
+   "twin_other": []
+  },
+  "f257": {
+   "rest_set_deg": -0.913,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 19.05,
+   "R3_at_T_mm": [
+    0.924,
+    0.924
+   ],
+   "fixed_rest": {
+    "creep": 3.737,
+    "floor": 19.9
+   },
+   "twin_other": []
+  },
+  "f258": {
+   "rest_set_deg": -0.842,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.25,
+   "R3_at_T_mm": [
+    0.923,
+    0.923
+   ],
+   "fixed_rest": {
+    "creep": 3.808,
+    "floor": 19.54
+   },
+   "twin_other": []
+  },
+  "f259": {
+   "rest_set_deg": -1.015,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.62,
+   "R3_at_T_mm": [
+    0.921,
+    0.921
+   ],
+   "fixed_rest": {
+    "creep": 3.635,
+    "floor": 17.84
+   },
+   "twin_other": []
+  },
+  "f260": {
+   "rest_set_deg": -1.061,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.81,
+   "R3_at_T_mm": [
+    0.903,
+    0.903
+   ],
+   "fixed_rest": {
+    "creep": 3.589,
+    "floor": 16.74
+   },
+   "twin_other": []
+  },
+  "f261": {
+   "rest_set_deg": -0.996,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.83,
+   "R3_at_T_mm": [
+    0.937,
+    0.937
+   ],
+   "fixed_rest": {
+    "creep": 3.654,
+    "floor": 19.16
+   },
+   "twin_other": []
+  },
+  "f262": {
+   "rest_set_deg": -0.962,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.8,
+   "R3_at_T_mm": [
+    0.922,
+    0.922
+   ],
+   "fixed_rest": {
+    "creep": 3.688,
+    "floor": 17.35
+   },
+   "twin_other": []
+  },
+  "f263": {
+   "rest_set_deg": -0.754,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.0,
+   "R3_at_T_mm": [
+    0.911,
+    0.911
+   ],
+   "fixed_rest": {
+    "creep": 3.896,
+    "floor": 19.84
+   },
+   "twin_other": []
+  },
+  "f264": {
+   "rest_set_deg": -0.976,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.91,
+   "R3_at_T_mm": [
+    0.929,
+    0.929
+   ],
+   "fixed_rest": {
+    "creep": 3.674,
+    "floor": 18.37
+   },
+   "twin_other": []
+  },
+  "f265": {
+   "rest_set_deg": -1.236,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.66,
+   "R3_at_T_mm": [
+    0.889,
+    0.889
+   ],
+   "fixed_rest": {
+    "creep": 3.414,
+    "floor": 17.51
+   },
+   "twin_other": []
+  },
+  "f266": {
+   "rest_set_deg": -1.469,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.72,
+   "R3_at_T_mm": [
+    0.846,
+    0.846
+   ],
+   "fixed_rest": {
+    "creep": 3.181,
+    "floor": 16.12
+   },
+   "twin_other": []
+  },
+  "f267": {
+   "rest_set_deg": -1.199,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.41,
+   "R3_at_T_mm": [
+    0.895,
+    0.895
+   ],
+   "fixed_rest": {
+    "creep": 3.451,
+    "floor": 17.49
+   },
+   "twin_other": []
+  },
+  "f268": {
+   "rest_set_deg": -1.377,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.37,
+   "R3_at_T_mm": [
+    0.858,
+    0.858
+   ],
+   "fixed_rest": {
+    "creep": 3.273,
+    "floor": 16.34
+   },
+   "twin_other": []
+  },
+  "f269": {
+   "rest_set_deg": -1.086,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.18,
+   "R3_at_T_mm": [
+    0.903,
+    0.903
+   ],
+   "fixed_rest": {
+    "creep": 3.564,
+    "floor": 16.96
+   },
+   "twin_other": []
+  },
+  "f270": {
+   "rest_set_deg": -1.113,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.72,
+   "R3_at_T_mm": [
+    0.901,
+    0.901
+   ],
+   "fixed_rest": {
+    "creep": 3.537,
+    "floor": 17.33
+   },
+   "twin_other": []
+  },
+  "f271": {
+   "rest_set_deg": -0.643,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.84,
+   "R3_at_T_mm": [
+    0.901,
+    0.901
+   ],
+   "fixed_rest": {
+    "creep": 4.007,
+    "floor": 20.36
+   },
+   "twin_other": []
+  },
+  "f272": {
+   "rest_set_deg": -1.604,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.45,
+   "R3_at_T_mm": [
+    0.815,
+    0.815
+   ],
+   "fixed_rest": {
+    "creep": 3.046,
+    "floor": 15.02
+   },
+   "twin_other": []
+  },
+  "f273": {
+   "rest_set_deg": -0.87,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.94,
+   "R3_at_T_mm": [
+    0.929,
+    0.929
+   ],
+   "fixed_rest": {
+    "creep": 3.78,
+    "floor": 19.06
+   },
+   "twin_other": []
+  },
+  "f274": {
+   "rest_set_deg": -1.102,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.93,
+   "R3_at_T_mm": [
+    0.897,
+    0.897
+   ],
+   "fixed_rest": {
+    "creep": 3.548,
+    "floor": 16.61
+   },
+   "twin_other": []
+  },
+  "f275": {
+   "rest_set_deg": -0.866,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.49,
+   "R3_at_T_mm": [
+    0.922,
+    0.922
+   ],
+   "fixed_rest": {
+    "creep": 3.784,
+    "floor": 19.63
+   },
+   "twin_other": []
+  },
+  "f276": {
+   "rest_set_deg": -1.451,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 19.14,
+   "R3_at_T_mm": [
+    0.852,
+    0.852
+   ],
+   "fixed_rest": {
+    "creep": 3.199,
+    "floor": 16.65
+   },
+   "twin_other": []
+  },
+  "f277": {
+   "rest_set_deg": -0.843,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.27,
+   "R3_at_T_mm": [
+    0.922,
+    0.922
+   ],
+   "fixed_rest": {
+    "creep": 3.807,
+    "floor": 19.55
+   },
+   "twin_other": []
+  },
+  "f278": {
+   "rest_set_deg": -1.054,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.47,
+   "R3_at_T_mm": [
+    0.902,
+    0.902
+   ],
+   "fixed_rest": {
+    "creep": 3.596,
+    "floor": 16.45
+   },
+   "twin_other": []
+  },
+  "f279": {
+   "rest_set_deg": -1.429,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.67,
+   "R3_at_T_mm": [
+    0.854,
+    0.854
+   ],
+   "fixed_rest": {
+    "creep": 3.221,
+    "floor": 16.32
+   },
+   "twin_other": []
+  },
+  "f280": {
+   "rest_set_deg": -0.946,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.16,
+   "R3_at_T_mm": [
+    0.937,
+    0.937
+   ],
+   "fixed_rest": {
+    "creep": 3.704,
+    "floor": 18.8
+   },
+   "twin_other": []
+  },
+  "f281": {
+   "rest_set_deg": -1.327,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.92,
+   "R3_at_T_mm": [
+    0.875,
+    0.875
+   ],
+   "fixed_rest": {
+    "creep": 3.323,
+    "floor": 17.2
+   },
+   "twin_other": [
+    "R12_interf"
+   ]
+  },
+  "f282": {
+   "rest_set_deg": -1.278,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.62,
+   "R3_at_T_mm": [
+    0.882,
+    0.882
+   ],
+   "fixed_rest": {
+    "creep": 3.372,
+    "floor": 17.21
+   },
+   "twin_other": []
+  },
+  "f283": {
+   "rest_set_deg": -1.239,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.14,
+   "R3_at_T_mm": [
+    0.885,
+    0.885
+   ],
+   "fixed_rest": {
+    "creep": 3.411,
+    "floor": 16.97
+   },
+   "twin_other": []
+  },
+  "f284": {
+   "rest_set_deg": -1.08,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.17,
+   "R3_at_T_mm": [
+    0.913,
+    0.913
+   ],
+   "fixed_rest": {
+    "creep": 3.57,
+    "floor": 17.98
+   },
+   "twin_other": []
+  },
+  "f285": {
+   "rest_set_deg": -1.187,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.75,
+   "R3_at_T_mm": [
+    0.898,
+    0.898
+   ],
+   "fixed_rest": {
+    "creep": 3.463,
+    "floor": 17.9
+   },
+   "twin_other": []
+  },
+  "f286": {
+   "rest_set_deg": -1.279,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 19.18,
+   "R3_at_T_mm": [
+    0.89,
+    0.89
+   ],
+   "fixed_rest": {
+    "creep": 3.371,
+    "floor": 17.76
+   },
+   "twin_other": []
+  },
+  "f287": {
+   "rest_set_deg": -1.213,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.64,
+   "R3_at_T_mm": [
+    0.894,
+    0.894
+   ],
+   "fixed_rest": {
+    "creep": 3.437,
+    "floor": 17.63
+   },
+   "twin_other": [
+    "R12_interf"
+   ]
+  },
+  "f288": {
+   "rest_set_deg": -1.288,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.96,
+   "R3_at_T_mm": [
+    0.869,
+    0.869
+   ],
+   "fixed_rest": {
+    "creep": 3.362,
+    "floor": 16.48
+   },
+   "twin_other": []
+  },
+  "f289": {
+   "rest_set_deg": -0.8,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 19.05,
+   "R3_at_T_mm": [
+    0.909,
+    0.909
+   ],
+   "fixed_rest": {
+    "creep": 3.85,
+    "floor": 20.6
+   },
+   "twin_other": []
+  },
+  "f290": {
+   "rest_set_deg": -0.649,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.03,
+   "R3_at_T_mm": [
+    0.898,
+    0.898
+   ],
+   "fixed_rest": {
+    "creep": 4.001,
+    "floor": 20.52
+   },
+   "twin_other": []
+  },
+  "f291": {
+   "rest_set_deg": -0.646,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.08,
+   "R3_at_T_mm": [
+    0.894,
+    0.894
+   ],
+   "fixed_rest": {
+    "creep": 4.004,
+    "floor": 20.58
+   },
+   "twin_other": []
+  },
+  "f292": {
+   "rest_set_deg": -1.289,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.66,
+   "R3_at_T_mm": [
+    0.88,
+    0.88
+   ],
+   "fixed_rest": {
+    "creep": 3.361,
+    "floor": 17.18
+   },
+   "twin_other": []
+  },
+  "f293": {
+   "rest_set_deg": -1.346,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.41,
+   "R3_at_T_mm": [
+    0.866,
+    0.866
+   ],
+   "fixed_rest": {
+    "creep": 3.304,
+    "floor": 16.57
+   },
+   "twin_other": []
+  },
+  "f294": {
+   "rest_set_deg": -0.882,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.09,
+   "R3_at_T_mm": [
+    0.927,
+    0.927
+   ],
+   "fixed_rest": {
+    "creep": 3.768,
+    "floor": 19.13
+   },
+   "twin_other": []
+  },
+  "f295": {
+   "rest_set_deg": -1.113,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.48,
+   "R3_at_T_mm": [
+    0.887,
+    0.887
+   ],
+   "fixed_rest": {
+    "creep": 3.537,
+    "floor": 16.09
+   },
+   "twin_other": []
+  },
+  "f296": {
+   "rest_set_deg": -0.755,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.79,
+   "R3_at_T_mm": [
+    0.903,
+    0.903
+   ],
+   "fixed_rest": {
+    "creep": 3.895,
+    "floor": 20.62
+   },
+   "twin_other": []
+  },
+  "f297": {
+   "rest_set_deg": -1.419,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.52,
+   "R3_at_T_mm": [
+    0.854,
+    0.854
+   ],
+   "fixed_rest": {
+    "creep": 3.231,
+    "floor": 16.23
+   },
+   "twin_other": []
+  },
+  "f298": {
+   "rest_set_deg": -1.094,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.09,
+   "R3_at_T_mm": [
+    0.9,
+    0.9
+   ],
+   "fixed_rest": {
+    "creep": 3.556,
+    "floor": 16.82
+   },
+   "twin_other": []
+  },
+  "f299": {
+   "rest_set_deg": -1.026,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.52,
+   "R3_at_T_mm": [
+    0.92,
+    0.92
+   ],
+   "fixed_rest": {
+    "creep": 3.624,
+    "floor": 17.67
    },
    "twin_other": []
   }

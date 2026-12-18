@@ -51,7 +51,17 @@ handled as "jammed". That makes it a question, not a footnote.
 
 ### Latch batch at ≥ 300 draws (simulated; rows `audit_out/sear_cad/rows_d2_7075.jsonl`)
 
-BATCH_TABLE
+Batch done 16:51 (draws 217-299 + draw 89 at its set rest −1.43; `latch_cad.py table` → `latch_rows.json`,
+`rest_per_draw.py` → `rest_per_draw.json`, `hand_a7.py` re-run).
+
+| Row (v −0.52, rest −0.95) | Limit | 300 Wide draws | Old (217, session 6) | Verdict |
+|---|---|---|---|---|
+| No-latch | 0 | **0** (95 % upper bound 1.0 %) | 0 | **pass** (≥ 300 draws) |
+| Release at μ 0.30 | every draw | **2 fail (96, 154): 0.67 %, 95 % upper bound ≈ 2.1 %** (Poisson); 0 at μ 0.05 | 2 of 217 | **fails dry; parked** (no new one in draws 217-299) |
+| Creep / floor / R3, fixed rest −0.95 | ≤ 4.0° / ≥ 15 N / 0.8-1.0 | 17 / 2 / 7 fail (R3: the 7 vertex-fallback draws 19, 22, 55, 89, 112, 127, 247) | 12 / 2 / – | fails at a fixed rest (as before) |
+| Per-build rest (3.7 ± 0.1° break) | same | **0 / 0 / 0**, floor ≥ 15.99 N (margin 0.99), R3 0.813-0.939 (margin 0.013), set rests −1.636..−0.456° | same on 217 | pass (estimate on simulated rows) |
+| Draw 89 at its set rest −1.43 (twin) | R3 0.8-1.0 | creep 3.70°, floor 22.99 N, R3 3.01 (the vertex-fallback value, as at the fixed rest) | – | the R3 vertex fallback is the session-3 artefact; per-build law value used |
+| R12_interf (nut/slider, not this task's geometry) | 0 | 14 draws (33, 96, 98, 105, 111, 121, 125, 138, 170, 207, 226, 240, 281, 287) | 10 | reported |
 
 ## Session 6 (2026-12-18, 12:22-): 217 Wide draws, 0 no-latch, a fail-to-release at μ 0.30 on 2 draws; Part B prepared, not drawn
 
@@ -853,7 +863,7 @@ Session 7 (parked, needs_human on the release jam; card `docs/cards/SEAR-CAD_jam
 
 0. **Gabriel's answer on the jam decides the path.** (a) keep the geometry, grease rule + dry-fire bench gate (Part D
    item 6): Gate A closes with the release row "fails dry on ≈ 1 % of builds, accepted by Gabriel, greased margin
-   ≥ 7.8°"; go to Part B. (b) axle to v −0.60: not recommended (v −0.65 jams again); would re-run the chain of
+   ≥ 7.8°"; go to Part B (the latch rows are in: 300 draws done this session). (b) axle to v −0.60: not recommended (v −0.65 jams again); would re-run the chain of
    session 4/5 (design_point, hook, stop_dyn, stop_ext, close_cad, hand_a7, hook_fe, 300 draws). (c) a shallower dip:
    the nut presses on the sear's cross dowel, so it means moving that dowel (it is the latch dowel too) or the nut face:
    a new Part A. (d) tighter pivot-hole positions (the jams sit at pivots ≈ 0.1 mm closer): estimate only, a new Wide
