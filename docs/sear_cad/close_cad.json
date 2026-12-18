@@ -1,0 +1,114 @@
+{
+ "_labels": "geometry simulated (2D, frame B, CAD read-backs), clearances simulated (2D sweeps), stack hand.",
+ "latch_deg": 5.49,
+ "rest_deg": -1.55,
+ "bare_close_deg": 9.43,
+ "contact_B": [
+  -205.201,
+  2.205
+ ],
+ "stack_linear_mm": 0.276,
+ "stack_rss_mm": 0.107,
+ "pads": {
+  "0.233": {
+   "close_deg": 8.09,
+   "close_minus_latch_deg": 2.6,
+   "latched_gap_mm": 0.432,
+   "clear_nominal_mm": {
+    "S1": 0.432,
+    "S2": 0.441,
+    "S3": 0.462
+   },
+   "clear_minus_0.276_mm": {
+    "S1": 0.156,
+    "S2": 0.165,
+    "S3": 0.186
+   },
+   "clear_minus_rss_mm": {
+    "S1": 0.325,
+    "S2": 0.334,
+    "S3": 0.355
+   },
+   "clear_minus_latched_gap_mm": {
+    "S1": 0.0,
+    "S2": 0.009,
+    "S3": 0.03
+   }
+  },
+  "0.300": {
+   "close_deg": 7.705,
+   "close_minus_latch_deg": 2.215,
+   "latched_gap_mm": 0.365,
+   "clear_nominal_mm": {
+    "S1": 0.365,
+    "S2": 0.374,
+    "S3": 0.395
+   },
+   "clear_minus_0.276_mm": {
+    "S1": 0.089,
+    "S2": 0.098,
+    "S3": 0.119
+   },
+   "clear_minus_rss_mm": {
+    "S1": 0.258,
+    "S2": 0.267,
+    "S3": 0.288
+   },
+   "clear_minus_latched_gap_mm": {
+    "S1": 0.0,
+    "S2": 0.009,
+    "S3": 0.03
+   }
+  },
+  "0.336": {
+   "close_deg": 7.5,
+   "close_minus_latch_deg": 2.01,
+   "latched_gap_mm": 0.329,
+   "clear_nominal_mm": {
+    "S1": 0.329,
+    "S2": 0.338,
+    "S3": 0.359
+   },
+   "clear_minus_0.276_mm": {
+    "S1": 0.053,
+    "S2": 0.062,
+    "S3": 0.083
+   },
+   "clear_minus_rss_mm": {
+    "S1": 0.222,
+    "S2": 0.231,
+    "S3": 0.252
+   },
+   "clear_minus_latched_gap_mm": {
+    "S1": 0.0,
+    "S2": 0.009,
+    "S3": 0.03
+   }
+  },
+  "0.400": {
+   "close_deg": 7.125,
+   "close_minus_latch_deg": 1.635,
+   "latched_gap_mm": 0.265,
+   "clear_nominal_mm": {
+    "S1": 0.265,
+    "S2": 0.274,
+    "S3": 0.295
+   },
+   "clear_minus_0.276_mm": {
+    "S1": -0.011,
+    "S2": -0.002,
+    "S3": 0.019
+   },
+   "clear_minus_rss_mm": {
+    "S1": 0.158,
+    "S2": 0.167,
+    "S3": 0.188
+   },
+   "clear_minus_latched_gap_mm": {
+    "S1": 0.0,
+    "S2": 0.009,
+    "S3": 0.03
+   }
+  }
+ }
+}

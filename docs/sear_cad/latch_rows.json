@@ -1,0 +1,123 @@
+{
+ "_labels": "simulated (latch twin of SEAR-BUSH); Wide = TRIG-CHK1 Wide bands; bound = exact binomial 95 % one-sided on the per-draw failure rate",
+ "files": {
+  "rows_d2_7075": {
+   "l2cad_v-1.00_c5.49_s-31.2|rest-1.55|corners": {
+    "draws": 16,
+    "creep_max_deg": 3.425,
+    "creep_margin_deg": 0.575,
+    "creep_p99_deg": 3.421,
+    "floor_min_N": 19.19,
+    "floor_margin_N": 4.19,
+    "floor_p01_N": 19.2,
+    "R3_range_mm": [
+     0.8844,
+     0.931
+    ],
+    "R3_margin_mm": 0.069,
+    "fails": {
+     "creep": 0,
+     "floor": 0,
+     "R3": 0,
+     "twin_other": 0,
+     "any": 0
+    },
+    "bound95_any": 0.1707,
+    "bound95_creep": 0.1707,
+    "bound95_floor": 0.1707,
+    "bound95_R3": 0.1707,
+    "worst": {
+     "creep": "corner:2",
+     "floor": "corner:3"
+    }
+   },
+   "l2cad_v-1.00_c5.49_s-31.2|rest-1.55|cut": {
+    "draws": 2,
+    "creep_max_deg": 3.293,
+    "creep_margin_deg": 0.707,
+    "creep_p99_deg": 3.293,
+    "floor_min_N": 19.96,
+    "floor_margin_N": 4.96,
+    "floor_p01_N": 19.96,
+    "R3_range_mm": [
+     0.9079,
+     0.9079
+    ],
+    "R3_margin_mm": 0.0921,
+    "fails": {
+     "creep": 0,
+     "floor": 0,
+     "R3": 0,
+     "twin_other": 0,
+     "any": 0
+    },
+    "bound95_any": 0.7764,
+    "bound95_creep": 0.7764,
+    "bound95_floor": 0.7764,
+    "bound95_R3": 0.7764,
+    "worst": {
+     "creep": "cut:-0.05",
+     "floor": "cut:-0.05"
+    }
+   },
+   "l2cad_v-1.00_c5.49_s-31.2|rest-1.55|nom": {
+    "draws": 1,
+    "creep_max_deg": 3.293,
+    "creep_margin_deg": 0.707,
+    "creep_p99_deg": 3.293,
+    "floor_min_N": 19.96,
+    "floor_margin_N": 4.96,
+    "floor_p01_N": 19.96,
+    "R3_range_mm": [
+     0.9079,
+     0.9095
+    ],
+    "R3_margin_mm": 0.0905,
+    "fails": {
+     "creep": 0,
+     "floor": 0,
+     "R3": 0,
+     "twin_other": 0,
+     "any": 0
+    },
+    "bound95_any": 0.95,
+    "bound95_creep": 0.95,
+    "bound95_floor": 0.95,
+    "bound95_R3": 0.95,
+    "worst": {
+     "creep": "nom",
+     "floor": "nom"
+    }
+   },
+   "l2cad_v-1.00_c5.49_s-31.2|rest-1.55|wide_mc": {
+    "draws": 12,
+    "creep_max_deg": 3.788,
+    "creep_margin_deg": 0.212,
+    "creep_p99_deg": 3.777,
+    "floor_min_N": 17.36,
+    "floor_margin_N": 2.36,
+    "floor_p01_N": 17.46,
+    "R3_range_mm": [
+     0.841,
+     0.9379
+    ],
+    "R3_margin_mm": 0.041,
+    "fails": {
+     "creep": 0,
+     "floor": 0,
+     "R3": 0,
+     "twin_other": 0,
+     "any": 0
+    },
+    "bound95_any": 0.2209,
+    "bound95_creep": 0.2209,
+    "bound95_floor": 0.2209,
+    "bound95_R3": 0.2209,
+    "worst": {
+     "creep": "f6",
+     "floor": "f10"
+    }
+   }
+  }
+ }
+}
