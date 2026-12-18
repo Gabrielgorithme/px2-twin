@@ -1,8 +1,89 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (session 1, 2026-12-18)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-3, 2026-12-18)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 3 (2026-12-18, 04:27-): Gate A re-run at v −0.85 / rest −1.30
+
+**Status: the latch passes 30 of 30 full Wide draws at the moved design point; the ≥ 300-draw run, S12 and Part B are
+not finished** (handover, `## Next steps`). The SolidWorks MCP did not connect again (CONNECT_TIMEOUT), so no CAD.
+
+What this session settled (labels in each row):
+1. **Draws 19 / 22's R3 2.9 mm is a twin measure artefact, confirmed.** On draw 19 (v −1.00) no held trigger-pull frame
+   carries the twin's exact sear-trigger contact (`corner_true_st_mm` None on every frame: the TRIG-20 exact contact
+   never comes within its 3 µm guard), so `sim.py:3148` falls back on the polygon contact and the vertex measure, which
+   reads a trigger vertex 2.9 mm away. Draw 0 carries the exact measure on every held frame (`face:p1`, 0.928 mm at 0°
+   falling 0.16 mm per degree to 0.37 mm at the break). The two draws are the two with the deepest sear-trigger face
+   cut (st face −0.070 / −0.076 of the ±0.075 band; draw 26 at −0.067 still has the exact contact). Their break angles
+   (3.31° / 3.26-3.98°) are ordinary: on the other 27-28 draws R3 = 0.644 + 0.0759 × break (μ0.30, residual ≤ 0.054 mm),
+   which gives 0.90 / 0.95 mm (estimate). Script `scratch/searcad3/r3diag.py` (not committed: scratch).
+   `latch_cad.py table` now lists them as `R3_vertex_fallback_draws` beside the R3 count (still counted as read).
+2. **Draw 28's no-latch is real and comes from the 1.00 mm axle move** (session 1). Screen of the critical draws
+   (28, 19, 22, 12, 6 creep / cap; 10, 13, 21 floor), twin simulated, 517 N:
+
+   | Point (v, lobe trim c, spring s, rest) | nominal creep / floor / cap 600 | worst creep (draw) | worst floor (draw) | draw 28 | verdict |
+   |---|---|---|---|---|---|
+   | v −1.00 c5.49 s−31.2, −1.55 (session 1) | 3.293 / 19.96 / 36.23 | 3.985 (22) | 17.35 (21) | **no latch** | fails |
+   | v −0.92 c5.04 s−28.3, −1.55 (c, s on SEAR-7075D's lines: c = 2.8 + 5.6(−0.52 − v), s ≈ 36 N·mm/mm) | 3.419 / 20.45 / 37.28 | **4.034 (19), 4.029 (12)** | 17.29 (21) | latches, 19.71 N | fails creep |
+   | v −0.85 c4.65 s−25.8, −1.40 | 3.383 / 19.16 / 35.19 | 3.995 (12) | 16.71 (21) | latches, 19.05 N | passes, creep margin 0.005° |
+   | **v −0.85 c4.65 s−25.8, −1.30 (chosen)** | **3.283 / 18.50 / 33.95** | **3.895 (12)** | **16.06 (21)** | latches, 18.36 N | **passes 30 of 30** |
+
+   The rest trades creep against floor at ≈ 7 N per degree (as SEAR-7075D); −1.30 puts the two worst draws at about
+   equal distance from their limits (0.105° ≈ 0.7 N of floor; floor margin 1.06 N).
+3. **Design point moved** (`docs/sear_cad/design_point.py`: V −0.85, TH_REST −1.30, A_LATCH 4.65, A_CLOSE 7.70 with
+   the 0.30 pad; the session-1 point kept as `*_G1`): axle B(−201.5269, 0.5578), 0.33 mm from the old axle along the
+   force line (session 1: 0.48). hook, stop_dyn, stop_ext, close_cad, hand_a7 and hook_fe re-run on it; S12 is kept at
+   v −1.00 as the bounding case (below).
+
+### Gate A (session 3): every SEAR-7075D row at v −0.85 / rest −1.30 / latch 4.65
+
+"Session 1" = the same row at v −1.00 / −1.55 (table further down, superseded); "7075D" = SEAR-7075D's value.
+Stacked = Wide linear 0.276 mm for every clearance between trigger and sear; Wide Monte Carlo for the latch rows.
+
+| Row | Limit | Nominal | Stacked / Wide | Session 1 / 7075D | Verdict, margin | Label / file |
+|---|---|---|---|---|---|---|
+| **Latch, full Wide draws** | every row | — | **30 of 30 latch, 0 creep, 0 floor fails**; R3 0.832-0.938 on 28 draws, draws 19 / 22 vertex fallback (2.94 / 2.89 read, ≈ 0.90 / 0.95 est.) | 3 of 30 fail / 0 of 12 | pass on 30; **the ≥ 300 draws are running** (bound with 30: 9.5 % creep / floor, 19.5 % on R3 as read) | simulated (twin), `latch_rows.json` |
+| Creep (517 N μ0.30) | ≤ 4.0° | 3.283° | 3.895° (draw 12), p99 3.876 | 3.293 / 3.985 ; 3.293 / 3.788 | pass, 0.105° | simulated |
+| Pull floor (517 N μ0.05) | ≥ 15 N | 18.50 N | 16.06 N (draw 21) | 19.96 / 17.36 (29 draws) | pass, 1.06 N | simulated |
+| Pull cap (600 N μ0.30, upper) | ≤ 45 N | 33.95 N | ≈ 40.2 (Wide 517 worst 35.52 × 600/517 nominal ratio 1.131) | 36.23 / ≈ 38 | pass, ≈ 4.8 N | simulated / estimate |
+| R3 engagement | 0.8-1.0 mm | 0.899 | 0.832-0.938 (28 draws) | 0.908; 0.841-0.938 | pass, 0.032 mm (19 / 22: artefact, item 1) | simulated |
+| Wide corners, common cutter offset ±0.05 | rows above | running (queued after the 30 draws) | — | pass at v −1.00 (corner) / no effect (cut) | open, expected unchanged | simulated |
+| Latch loads, 600 N μ0.30 | — | N_ns 1067.3, N_st 446.1 N; pivot reaction 1281 N | — | 1090.0 / 471.3, 1319 N; 1012.4 / 427.7, 1274 | −2.9 % on the pivot vs session 1 | simulated (twin) + hand (sum) |
+| S12 pivot bore, 600 N, boss 0.15 | 460 MPa | **bounded by the v −1.00 runs (pending on Winder)**; estimate ≤ 427 × 0.971 = 415 | pending: boss 0.12 + hold 6.0 + play | 412.1 (face mask, 7075D) | open | simulated (CalculiX 3D) / estimate |
+| S12 at 25k (517 N) | 369.8 MPa | estimate p1 ≈ 243, von Mises ≈ 357 (session 1 × 0.971) | pending | 250 / 368 | open | estimate |
+| S9 upper cheek, 600 N | 460 MPa | ≈ 384 (374.4 × 1.026, N_ns like for like) | +≈ 5 % | ≈ 392 / 374 | pass, u 0.83 | estimate |
+| F3 nose-dowel hole edge, 25k | 369.8 MPa | ≈ 321 (312.6 × 1.026) | — | ≈ 328 / 313 | pass, u 0.87 | estimate |
+| TPU strain 408 / 600 N floor reel; stiff reel | ≤ 0.40 / 0.60 | unchanged ≤ 0.1 % (0.339 / 0.412 static; dynamic rows as session 1) | as session 1 | 0.339 / 0.416 | pass, 14 % / 30 % | simulated (`stop_dyn.json`) |
+| Stop force max (600 N stiff) | — | 913.2 N (408 N: 681.2) | — | 913.7 / 912.4 | — | simulated |
+| Ø2 axle bending, needles, lug, lock pin, trigger pivot pin and plate bearing | as session 1 | unchanged (stop force −0.05 %) | ← | session 1 rows | pass (u ≤ 0.82) | hand on simulated force |
+| Ø2 axle, liner stiffer than the stiff reel, 408 N | 700 MPa | 1.5× 797 N, 1.67× 832 N, 2× 894 N stop force (unchanged): fails above ≈ 1.65× | — | same | bench test 1 bounds the liner | simulated + hand |
+| Hook channel end, 600 N stiff: start / deep / fast pull 2 ms | 460 MPa | **275.2 / 344.7 / 401.0** (301.3 / 377.5 / 439.1 per 1000 N) | — | 275.5 / 341.5 / 396 | pass, u 0.60 / 0.75 / 0.87 | simulated (CalculiX 2D, `hook_fe_coarse.json`, h 0.145; +2.8 % from h 0.040 to 0.020 at the peak) |
+| Hook channel end, 408 N stiff, 25k: deep / fast pull | 369.8 MPa | 257.1 / 299.1 | — | 254.8 / 295 | pass, u 0.70 / 0.81 | simulated |
+| Hook, liner 2× stiff: 600 N (1198 N) / 408 N (894 N), deep | 460 / 369.8 | 452.4 / 337.5 | — | 448 / 334 | pass, u 0.98 / 0.91 | simulated |
+| Hook, fast pull 2 ms with a stiffer liner | 460 MPa | passes up to a stop force of 1048 N (≈ 1.43× the stiff reel) | — | 1062 N (≈ 1.45×) | sensitivity: only the two assumed extremes together fail | simulated + hand |
+| Hook above the cheek-band cut (×1.5) / neck / trigger pivot bore, 600 N | 460 MPa | 18-38 / 103-129 / 42-43 | — | 18-42 / 105-130 / 42-43 | pass, u ≤ 0.28 | simulated |
+| Hook clearances: centre plate S3 / cheeks S3 | ≥ 0.2 mm | 1.085 / 1.308 | 0.809 / 1.032 | 1.205 / 1.427 | pass | simulated sweeps (`hook.py`) + stack |
+| Hook vs bush S2 / open rest | ≥ 0.2 mm | 0.578 / 0.528 | 0.302 / 0.252 | 0.575 / 0.525 | pass, 0.052 mm | simulated + stack |
+| Hook: nut sweep, coil, leg, Tensioner, pin C | ≥ 0.2 mm | 1.901 / 16.04 / 10.54 / 17.67 / 23.64 | − 0.276 | 1.671 / 16.08 / 10.58 / 17.60 / 23.63 | pass | simulated |
+| Channel window | covered | channel ψ −29.97..−0.57, **R25.221** inner / R29.221 floor / R38.221 backing; cheek band cut ψ −15.77 (15.2° without lips); 9.13 g | — | −29.68..−0.35, R25.339 / R29.339 / R38.339 | moved: drawn from `hook.json` | simulated |
+| Contact on the liner (trigger at impact) | straight floor ψ ≤ −2.57 | ψ −17.65..−16.55 at 2°; fast pull est. ≤ −13.6; 2 ms ≤ −8.19 | a trigger ≥ 15.4° at impact leaves the straight floor | ψ −17.41.. / ≤ −7.94 | pass | simulated (`stop_ext.json`) |
+| Sear rebound after the stop | — | 115-277 mJ at the open nut's flank (−31.07°), never reaches the pad | — | same | as session 1 | simulated, restitution assumed |
+| **Close-stop pad, calculated rule, every coupled state** | ≥ 0.2 mm | pad drawn 0.55 as cut: S1 0.259 / S2 0.290 / S3 0.324 | **−0.017 / 0.014 / 0.048** (0.276) | 0.089 / 0.098 / 0.119 (0.40 pad); 7075D "pass" on 0.188 (wrong stack) | **fails the calculated rule** | simulated (`close_cad.json`) + stack |
+| Close-stop pad, measured rule (question 1): filed to gap g 0.35-0.45 | ≥ 0.2 mm | S1 = g, S2 = g + 0.031, S3 = g + 0.065 → ≥ 0.35 (≥ 0.334 with the pivot play) | — | — | **open: waits for Gabriel's rule decision** (pass with his yes) | simulated + measured at assembly |
+| Close-stop contact angle | latch + 0.8..3.2° (twin S4 band) | filed 0.35-0.45: latch + 2.15..2.72° | as cut 0.259 nominal, linear −0.017..0.535 → filing always needed; worst unfiled 0.535 → ≈ + 3.2° | + 2.01..2.60 | pass by measurement | simulated (2D sweep) + stack |
+| Close-stop impact (snap) | 369.8 MPa (25k) | spring 10.7-18.9 N·mm at the latch (base 36.5-44.7 − 25.8), work ≤ 0.57 mJ over 2.72° → 43-68 MPa both halves, 60-96 one half | — | 0.32 mJ, 32-51 / 45-72 | pass, u ≤ 0.26 | hand, contact stiffness assumed |
+| Drop / jar-off, safety off | — (no limit) | 108 g with hook (156 today) | 93 g (135) at the Wide floor 16.06 N | 116 / 101 g | reported; the safety blocks the trigger | hand (`hand_a7.json`) |
+| Liner retention, glue zero | holds | press fit 14.7 N vs 4.6 N at 1000 g; top 7.2 mm cantilever 0.055 mm at 1000 g | — | 14 N / 0.06 mm | pass (estimate) | hand |
+| Side stack 10.5 + 2 × boss in 11.0 | > 0 | 0.20 | linear −0.07..0.53 | same | bosses drawn 0.18, faced at assembly | hand |
+| Cheek wall round the Ø2 axle hole | lug's 1.0 ring | 1.0 with the R2.0 lug outline moved with the hole (0.33 mm) | — | 1.0 (moved 0.48) | Part B moves the lug with the hole | geometry (hand) |
+
+**Close-stop pad note:** with the latch at 4.65 the bare cheek-to-trigger gap grew, so the 0.40 pad would leave a
+0.409 mm as-cut gap (inside the feeler window: filing then only ever *opens* it, and parts up to 0.685 mm could not be
+corrected). Drawn **0.55**, the pad is cut with the same 0.26 mm nominal gap SEAR-7075D's 0.30 → 0.40 change aimed at,
+so every part is filed into the 0.35-0.45 window. A pad thin enough to meet 0.2 mm by calculation (≤ 0.333, S1 ≥ 0.476
+nominal) puts the stop at latch + 2.85° nominal and up to ≈ + 4.4° at the linear stack, outside the twin's validated
+0.8-3.2° band; the measured gap stays the recommended rule (question 1).
 
 **Session 1 status: Gate A is not passed. The latch fails at the design point in 3 of 30 full Wide draws** (twin,
 simulated: draw 28 does not latch at 517 N μ0.05; draws 19 and 22 latch on a 2.9-3.0 mm engagement, R3 0.8-1.0).
@@ -13,6 +94,19 @@ stopped by itself at 03:39 with no error and was not restarted once the failures
 connect this session.
 
 ## Plain answer (for Gabriel)
+
+**Session 3:** the axle in the sear moves 0.85 mm instead of 1.00 mm along the latch force line, and the trigger rests
+0.25° less far forward (−1.30° instead of −1.55°). With that, all 30 simulated builds at your machining tolerance latch,
+hold below the 4° creep limit (worst 3.90°) and need at least 16.1 N to pull (limit 15 N). The 1.00 mm axle move was
+what stopped one build latching at low friction; the "wrong part of the face" on two other builds turned out to be the
+simulation measuring the wrong corner, not the parts. Everything else (hook, stop, clearances, hand checks) was re-run
+on the new numbers and moved by a few percent at most; the hook's liner channel comes 0.12 mm closer to the trigger
+pivot. The close-stop pad is drawn thicker (0.55 mm) so that every part is filed to the 0.35-0.45 mm feeler gap
+(question 1 still decides that rule). Still running: the 300 builds (to put a number on the failure rate), and the 3D
+check of the sear's pivot hole on the remote PC (done at the old, slightly heavier axle position, so it covers this
+one). The CAD edits wait for the SolidWorks link, which did not connect again.
+
+**Session 1 (superseded where session 3 differs):**
 
 The three scripts that were still on the old axle (hook, stop, pivot bore) now run on one shared set of design
 numbers. **Nothing fails at nominal that passed before, but the latch does not hold up to your machining tolerance at
@@ -37,7 +131,7 @@ Four things changed:
 4. **A hard knock with the safety off:** with the hook the trigger is heavier, and about 100 g of jolt (estimate, worst
    direction) can pull it through the break (146 g today). The safety button blocks this; no limit exists for it.
 
-## Gate A (session 1): every SEAR-7075D row at v −1.00 / rest −1.55 / latch 5.49 / close 7.71
+## Gate A (session 1, superseded design point): every SEAR-7075D row at v −1.00 / rest −1.55 / latch 5.49 / close 7.71
 
 Design point (A1): `docs/sear_cad/design_point.py`, read by every script here: axle B(−201.3823, 0.5178) = B2 + (−1.00)·D_LINE
 (0.48 mm from the old B(−201.8449, 0.6459)), trigger rest −1.55°, latch 5.49°, close stop 7.71°, stack 0.276 mm.
@@ -241,6 +335,25 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+Session 3:
+- **Design point v −0.85 / rest −1.30** (lobe trim c 4.65, spring offset s −25.8, SEAR-7075D's lines). Alternatives
+  screened on the 8 critical draws (table in "Session 3"): v −0.92 / −1.55 fails creep on draws 12 and 19 (4.03°);
+  v −0.85 / −1.40 passes with 0.005° of creep margin; v −1.00 loses draw 28. −1.30 balances the creep (0.105°) and floor
+  (1.06 N) margins at the twin's ≈ 7 N per degree trade. The spec allows Gate A to move v and rest (A Gate: "if v, rest …
+  changed, say so and update"); everything stays 7075 and stock.
+- **S12 not re-queued at v −0.85:** the pivot reaction falls from 1319 to 1281 N (−2.9 %, direction within 1.8°), so the
+  v −1.00 runs already in Winder's single queue bound the new point; `pivot3d.py` pins its axle to v −1.00 to keep their
+  cache keys. Alternative: four new solves at v −0.85 behind the same queue (hours), for a value ≈ 3 % lower.
+- **Close-stop pad drawn 0.55** (was 0.40): keeps SEAR-7075D's intent (as cut ≈ 0.26 nominal, always filed open into the
+  0.35-0.45 window); the 0.40 pad at latch 4.65 would be cut at 0.409 and could not be corrected when it comes out wide.
+- **R3 2.9 mm on draws 19 / 22 is reported as read and flagged** (`R3_vertex_fallback_draws`), with the break-based
+  estimate beside: no check redefined; the twin's fallback itself is an idea for the twin, not this task.
+- **hook_fe checkpoint names now carry the channel radius** (`_rs25221`): session 1's names did not, so a rerun would have
+  reused v −1.00 results on the moved channel.
+- **Background runs through the tool's managed background**, not `nohup … &`: the nohup'd latch screen died silently
+  after 21 rows (as session 1's did at 03:39).
+
+Session 1:
 - **One constants module** (`docs/sear_cad/design_point.py`): every copied script imports it; the latch twin keeps
   bush_twin's own design names (`l2cad_v-1.00_c5.49_s-31.2`), which give the same axle (B2 + v·D_LINE, checked: 0.48 mm
   from the old axle).
@@ -264,7 +377,7 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Questions for Gabriel
 
-Asked by the coordinator, pending (not answered when this session ended): 1 (close-stop pad by a measured 0.35-0.45 mm
+Asked by the coordinator, pending (not answered when session 3 handed over): 1 (close-stop pad by a measured 0.35-0.45 mm
 feeler gap instead of 0.2 mm by calculation), 4 (Ø3 H7 reamer, feeler gauges, marking blue, small pull gauge), 5 (sear
 left bare; anodise on the trigger halves?). Questions 2 and 3 (approval of the exact CAD edits) come with Part B's picture.
 Part A did not wait for them: the close-stop row is worked both ways above.
@@ -281,9 +394,40 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    faced to the measured slot (0.05-0.08 per side); 50 dry cycles on the latch, then look at the bore edge and the nose
    seats.
 4. **At assembly:** pad filed to the 0.35-0.45 feeler gap, blue on both halves; trigger rest set on the eccentric bushes
-   to the break angle (A6); grease on the pivot, boss faces and pad.
+   to −1.30° by the break angle (A6); grease on the pivot, boss faces and pad.
 
 ## Next steps
+
+Done in session 3: latch diagnosis, design point moved (v −0.85 / rest −1.30), 30 Wide draws pass, hook / stop_dyn /
+stop_ext / close_cad / hand_a7 / hook_fe re-run, Gate A (session 3) table. Left:
+
+1. **Latch ≥ 300 draws** at the design point (corners and cut first, then draws 30-300; done cases are skipped, rows in
+   `audit_out/sear_cad/rows_d2_7075.jsonl`):
+   `python docs/sear_cad/latch_cad.py run "corners:l2cad_v-0.85_c4.65_s-25.8:-1.30+cut:l2cad_v-0.85_c4.65_s-25.8:-1.30+wmc:l2cad_v-0.85_c4.65_s-25.8:-1.30:30-300" 4`
+   (Bash `run_in_background`, not nohup), then `latch_cad.py table` and `hand_a7.py` (drop row reads the Wide floor).
+   ≈ 30-110 s a case with 4 workers on a busy PC: ≈ 4 h for the 600 cases. Session 3 stopped it at the count in the
+   result block. Then the p3d nominal pair and the per-draw rest variant (A6).
+2. **S12:** `python docs/sear_cad/pivot3d.py` (checkpoint `scratch/searcad_pivot3d_ckpt.json`; the axle is pinned to
+   v −1.00 on purpose, see Decisions). In session 3 the first tag (`todayboss_half_h240_p120_y55`, fe key
+   b008f0d247b0b695) was solving on Winder from 04:34; its .frd from 03:51 has all four increments but no result.json.
+   Check `C:/PX2work/fe_cache/b008f0d247b0b695/progress.json` before relaunching anything. Then `pivot3d.py disp`.
+   If the stacked runs exceed 460: boss Ø7 × 0.18, then the two-half sear, then needs_human.
+3. **Part B** (needs the SolidWorks MCP, which timed out in sessions 1 and 3), the card `docs/cards/SEAR-CAD_edits.png`,
+   Part C, the final table.
+4. **Part B edit list as Gate A (session 3) leaves it** (frame B; convert to each part's sketch frame on the working copy; old → new):
+   - sear cheeks (both): Ø2 axle hole B(−201.8449, 0.6459) → **B(−201.5269, 0.5578)** and the R2.0 lug outline round it
+     moved with it (0.33 mm); lobe trim to **c 4.65° (latch 4.65°)**; Ø6.0 boss on each outer face round the pivot bore,
+     drawn 0.18 (faced at assembly to 0.05-0.08 per side, ≥ 0.12 left), edge break ≤ 0.1, no chamfer (Ø7 × 0.18 if S12's
+     stacked run fails); drawing notes: pivot bore line-reamed Ø3 H7 with the three plates pinned, sear bare (per answers 4, 5);
+   - trigger halves (both): the hook from `docs/sear_cad/hook.json` (`outline_body_B`, channel **R25.221 / floor R29.221 /
+     backing R38.221, ψ −29.97..−0.57** about B(−215.89, 6.00), 3.5 deep per half, full-round Ø4 ends, belly bottom edge
+     2.0 below the backing's outer corner B(−182.778, −13.091), R1.5 re-entrant corners, cheek band cut at z_B −0.3
+     (**ψ −15.77°**), lips 1.2); close-stop pad **drawn 0.55** conforming to the cheek edge at **B(−205.20, 2.21)** (the
+     trigger edge grown 0.55 within 1.5 mm of that point, as `close_cad.py` builds it), filed at assembly to the
+     0.35-0.45 feeler gap; trigger rest **−1.30°**;
+   - liner part: TPU 4.0 × 7.0 arc on **R25.221..R29.221, ψ −29.97..−0.57**, R2.0 ends.
+
+### Next steps as session 1 left them (superseded by the list above)
 
 0. **Latch first (Gate A fails at v −1.00).** Confirm the R3 artefact on draws 19 / 22 (twin R3 measure). Then find the
    v / rest pair that passes all 30 draws: v −0.85 at rest −1.40 (creep −0.15°, so draw 19's 4.03 → ≈ 3.9; floor −1 N)
