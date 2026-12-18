@@ -29,6 +29,7 @@ side (its centre moved c/2 against the pivot reaction).
 Labels: geometry measured (CAD read-back), loads simulated (latch twin), stresses simulated (CalculiX C3D10).
 """
 import gc
+import os
 import json
 import sys
 from pathlib import Path
@@ -58,10 +59,19 @@ def _to_part(v, deg=A_LATCHED_TWIN):
     return np.array([c * v[0] - s_ * v[1], s_ * v[0] + c * v[1]])
 
 
-N_NS_XZ = _to_part(np.array([-0.0904, 0.9959]) / np.hypot(-0.0904, 0.9959))
-T_NS_XZ = np.array([N_NS_XZ[1], -N_NS_XZ[0]])
-N_ST_XZ = _to_part(np.array([0.9718, -0.2358]) / np.hypot(0.9718, -0.2358))
+FN_NS, FN_ST = (-0.0904, 0.9959), (0.9718, -0.2358)
 N_NS_600, N_ST_600 = 1090.0, 471.3
+TAG_SFX, CACHE_TAG = "", "searcad_p3d_half_v100"
+if os.environ.get("SEARCAD_P3D_AT") == "dp":
+    # session 3: the design point itself (v -0.85 / rest -1.30), the twin's nominal 600 N mu 0.30 row there
+    # (latch_cad nom: N_ns 1067.3, N_st 446.1 N, latched sear 4.489 deg, normals of the latched frame)
+    AXLE, A_LATCHED_TWIN = DP.AXLE, 4.489
+    FN_NS, FN_ST = (-0.0801, 0.9968), (0.9704, -0.2415)
+    N_NS_600, N_ST_600 = 1067.3, 446.1
+    TAG_SFX, CACHE_TAG = "_v85", "searcad_p3d_half_v085"
+N_NS_XZ = _to_part(np.array(FN_NS) / np.hypot(*FN_NS), A_LATCHED_TWIN)
+T_NS_XZ = np.array([N_NS_XZ[1], -N_NS_XZ[0]])
+N_ST_XZ = _to_part(np.array(FN_ST) / np.hypot(*FN_ST), A_LATCHED_TWIN)
 GAP = 0.01
 E_AL, NU_AL = 71700.0, 0.33
 E_ST, NU_ST = 210000.0, 0.30
@@ -166,11 +176,11 @@ def case(variant, h_bore, y_sup=5.5, chamfer=0.0, h_peak=None, play=0.0):
     refine = []
     if h_peak:
         refine.append(dict(at=PEAK_AT[variant], r=0.6, h=h_peak))
-    tag = f"{variant}_half_h{int(round(h_bore * 1000)):03d}" + (f"_p{int(round(h_peak * 1000)):03d}" if h_peak else "") +         f"_y{int(round(y_sup * 10))}" + (f"_c{int(round(play * 1000)):03d}" if play else "")
+    tag = f"{variant}_half_h{int(round(h_bore * 1000)):03d}" + (f"_p{int(round(h_peak * 1000)):03d}" if h_peak else "") +         f"_y{int(round(y_sup * 10))}" + (f"_c{int(round(play * 1000)):03d}" if play else "") + TAG_SFX
     return dict(
         name=f"searcad_pivot3d_{tag}",
         geometry={"py": "docs.sear_cad.pivot3d:geo", "args": {"variant": variant, "chamfer": chamfer, "play": play},
-                  "cache_tag": "searcad_p3d_half_v100"},
+                  "cache_tag": CACHE_TAG},
         material=[{"name": "7075_T6", "E": E_AL, "nu": NU_AL, "Sy": 460.0},
                   {"name": "pin", "E": E_ST, "nu": NU_ST, "Sy": 1200.0},
                   {"name": "dowel", "E": E_ST, "nu": NU_ST, "Sy": 1200.0},
