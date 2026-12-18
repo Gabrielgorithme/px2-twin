@@ -615,6 +615,16 @@ Session 2's shot rows (−6.7 % energy, +19 % loads) are superseded: they had th
 
 ## Next steps
 
+**Session 10 (12-18):** the last merge failure closed, run alone. `px2_twin/web/3d/test_toy_loads.py`: **4 passed**
+(3 524 s). Its time was warm-up, not the test: setup 2 972 s (the conftest toy packs baked cold on this branch's build
+key: lever 2 837 s, latch 1 861 s, in parallel), call 552 s (164 s of that waiting for the shared browser lock).
+`p2_pick_strbal` was cold too (BUILD_VERSION 1.7.0); it took 951 s to warm (`TwinService().warm`,
+`scratch/lt10/prewarm_strbal.log`), over the test's 600 s `wait_build`, so it was pre-warmed beside the run. The
+code and the test were not changed. At merge every build key is new, so the orchestrator's pre-warm (p2_sized, p2_pick,
+2 400 s) leaves p2_pick_strbal and the toy packs cold: a warm-up budget for the coordinator, not a failure of this
+branch. Targeted tests then run one at a time: `tests/test_fe_limb.py` 14 passed, `tests/test_cad_sync.py` 23 passed.
+Logs: `scratch/lt10/`. Nothing is left for LIMB-TWIN's acceptance; the items below are optional follow-ups.
+
 **Session 9 (12-18):** decision 41 closed with Gabriel's option (a) (the trigger test compares held points only);
 run alone here: `test_trigger_model.py::test_inertia_scaled_by_half_and_two_moves_no_held_value` passed;
 `test_toy_pack.py::test_every_column_carries_unit_provenance_and_source_version` passed.
