@@ -7,6 +7,7 @@ other and against virtual work. No reference number is pinned."""
 from __future__ import annotations
 
 import math
+import time
 
 import numpy as np
 import pytest
@@ -15,6 +16,7 @@ from fastapi.testclient import TestClient
 from px2_twin.twin import toy_pack as T
 
 BUILDS = ("p2_sized", "p2_pick")
+PACK_BAKE_TIMEOUT_S = 1200  # a cold cocking pack bakes in about 118 s (unloaded PC); the merge suite runs loaded
 
 
 @pytest.fixture(scope="module")
@@ -74,6 +76,10 @@ def test_a_coarse_table_is_refused(raw, monkeypatch, tmp_path):
 
     monkeypatch.setitem(T.BAKERS, "cocking", lambda name: coarse)
     monkeypatch.setattr(T, "pack_path", lambda name, part: (tmp_path / f"{name}_{part}.json", "k"))
+    # TOY-PLAY-FIX bakes cocking in a child process (px2_twin.api.toy_bake), which the patches above do not reach;
+    # the child runs get_pack, which writes the baked pack before refusing it: do that bake here, then ask the endpoint
+    with pytest.raises(T.ToyPackRefused):
+        T.get_pack("p2_sized", "cocking")
     r = TestClient(app).get("/api/twin/toy_pack", params={"build": "p2_sized", "part": "cocking"})
     assert r.status_code == 409
     assert "string_force_N" in r.json()["detail"] and "bound" in r.json()["detail"]
@@ -168,7 +174,12 @@ def test_every_column_carries_unit_provenance_and_source_version(pack):
 def test_endpoint_serves_the_pack(build):
     from px2_twin.api.server import app
 
-    r = TestClient(app).get("/api/twin/toy_pack", params={"build": build, "part": "cocking"})
+    # TOY-PLAY-FIX: a cold cocking pack bakes in the background (202 while it bakes, ~2 min cold); wait for it
+    c, t0 = TestClient(app), time.time()
+    r = c.get("/api/twin/toy_pack", params={"build": build, "part": "cocking"})
+    while r.status_code == 202 and time.time() - t0 < PACK_BAKE_TIMEOUT_S:
+        time.sleep(r.json().get("retry_after_s") or 2)
+        r = c.get("/api/twin/toy_pack", params={"build": build, "part": "cocking"})
     assert r.status_code == 200, r.text
     j = r.json()
     m = j["manifest"]
