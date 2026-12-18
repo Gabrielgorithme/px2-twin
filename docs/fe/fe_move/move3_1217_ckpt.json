@@ -21,6 +21,26 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-18T02:24:32"
+  },
+  "truth_38": {
+   "slot": "truth_38",
+   "key": "bfbb24f6141e1fc8",
+   "name": "femove3_ss_s38",
+   "where": "winder",
+   "peak_vm": 2.394005619725801,
+   "peak_at": [
+    -35.825917963859325,
+    12.5,
+    15.618516040268744
+   ],
+   "u": 0.03990009366209668,
+   "allowable": 60.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.08275230650215942,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-18T02:36:29"
   }
  }
 }
