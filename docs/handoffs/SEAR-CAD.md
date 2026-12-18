@@ -42,6 +42,12 @@ What this session settled (labels in each row):
    target is a break of 3.4-3.6°, not the nominal. Bench quantity: the break angle on a dial at the trigger blade
    (29.1 mm from the pivot: 1° = 0.51 mm), read to ±0.1° (±0.05 mm). Linear in rest (hand on simulated pairs); the
    per-draw twin runs are not done.
+5. **Draw 33 fails R12_interf at 517 N μ0.30: "string squeezed between nut and slider", 2.331 mm** (twin, simulated;
+   μ0.05 clean; latch, creep 2.92°, floor and R3 0.830 pass). Re-run alone it is deterministic and **identical to
+   1e-12 mm at v −1.00 / −1.55** (`scratch/searcad3/f33.py`), so it does not come from this task's sear or trigger
+   change: it follows the draw's nut pivot offset (−0.052 mm in x) with the frozen nut, slider and string. It is
+   counted as a failure as read (`twin_other`); a 2.3 mm squeeze of the string is not a gap a pivot tolerance of
+   0.05 mm can make, so it is most likely a release-phase twin artefact, for the nut/slider owners (ideas).
 
 ### Gate A (session 3): every SEAR-7075D row at v −0.85 / rest −1.30 / latch 4.65
 
