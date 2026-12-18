@@ -49,6 +49,8 @@ beside where it matters), Wide Monte Carlo for the latch rows.
 | **Latch, 30 full Wide draws** | every row | — | **3 of 30 fail**: f28 no latch at 517 N μ0.05 (capture fails); f19 / f22 R3 2.957 / 2.897 mm (another latch mode); 95 % bound on the failure rate 23.9 % | 0 of 12 | **fails** | simulated (twin), `latch_rows.json` |
 | Creep (517 N μ0.30), 30 draws | ≤ 4.0° | 3.293° | 3.985° (f22) | 3.293 / 3.788 | 0.015° on the worst draw | simulated, `latch_cad.py` → `latch_rows.json` |
 | Pull floor (517 N μ0.05), 29 latching draws | ≥ 15 N | 19.96 N | 17.36 N (f28 has none) | 19.96 / 17.36 | pass on the draws that latch | simulated |
+| Draws 19 / 22 R3 at v −0.52 / −0.80 (today) | 0.8-1.0 mm | 2.954 / 2.894 | — | — | same at every v: likely a twin R3-measure artefact (latched contact as draw 0's) | simulated |
+| Candidate v −0.85 / rest −1.55 | rows | creep 3.533, floor 20.16, cap 37.05, R3 0.938 | f28 latches (3.39° / 22.86 N); f19 creep 4.033°, cap 50.7 N (fails) | — | not a fix as it stands | simulated |
 | Draw 28, other design points (μ0.05) | latches | v −0.52 / −0.80: floor 16.55; v −0.70 / −1.10: 17.39; v −0.85 c4.65 / −1.55: 20.10; v −0.70 c5.49 / −1.55: 20.39 | — | — | **v −1.00 fails with c 3.81 and 5.49, rest −1.55 / −1.85 / −2.15, spring s −14.0**: the axle move itself | simulated |
 | Wide corners (30, one at a time) | every row | creep ≤ 3.574, floor ≥ 17.77, R3 0.860-0.932 | — | not run | pass (a corner alone does not fail; the failures are combinations) | simulated |
 | Pull cap (600 N μ0.30 upper) | ≤ 45 N | 36.23 N | ≈ 38 N (estimate, as SEAR-7075D) | 36.2 / ≈ 38 | pass, 7 N | simulated (twin nominal row) |
@@ -198,8 +200,15 @@ nose dowel −0.019/−0.029, all three pivots 0.04-0.06 off, edge break 0.063: 
 finds no latch at 517 N μ0.05 (`captured False`), deterministic on a rerun; it latches at μ0.30. Re-setting its rest
 (−1.85, −2.15) or pre-winding the sear spring (s −14.0) does not help; the same draw latches at v −0.85 and v −0.70
 with either lobe trim, and fails at v −1.00 with c 3.81 or 5.49: the 1.00 mm axle move is the cause. Draws 19 and 22
-latch with R3 2.90-2.96 mm, i.e. on another part of the faces (not yet diagnosed: a real second latch mode or a twin
-artefact of the R3 measure). My first table dropped the no-latch draw silently (its rows are None); `table` now counts
+read R3 2.90-2.96 mm (R4 jumps by the same +2 mm), but their latched contact is where draw 0's is (draw 19:
+contact_st B(−198.767, 0.248), normal (0.977, −0.213); draw 0: B(−198.817, 0.210), (0.973, −0.229)), and they read the
+same at today's v −0.52 (2.954 / 2.894) and at v −0.85: **most likely an artefact of the twin's R3 measure** (it
+picks another edge), present in every design point, not caused by this one; to be confirmed in the twin. Their
+physical rows: draw 22's creep is 3.985° at v −1.00, 3.982 at v −0.85, 3.975 at v −0.52 (the Wide creep tail sits at
+the 4.0° limit whatever v); draw 19 at v −0.85: creep 4.033°, pull cap 50.7 N (fails there, passes at v −1.00).
+**Candidate v −0.85 (rest −1.55), session 1:** nominal creep 3.533° / floor 20.16 N / cap 37.05 N / R3 0.938; draw 28
+latches (creep 3.39°, floor 22.86); draw 19 fails creep and cap. So neither v −1.00 nor v −0.85 passes all 30 draws as
+they stand: v −1.00 loses draw 28 (no latch), v −0.85 loses draw 19 (creep, cap). My first table dropped the no-latch draw silently (its rows are None); `table` now counts
 it as a failure of every row.
 
 Interim surrogate (`latch_cad.py surrogate` → `latch_surrogate.json`, estimate; **superseded** by the three failures,
@@ -276,8 +285,10 @@ Part A did not wait for them: the close-stop row is worked both ways above.
 
 ## Next steps
 
-0. **Latch first (Gate A fails at v −1.00).** Run the same 30 Wide draws at v −0.85 / c 4.65 / s −25.8 / rest −1.55
-   (and −1.40 if creep is tight): `python docs/sear_cad/latch_cad.py run "wmc:l2cad_v-0.85_c4.65_s-25.8:-1.55:0-30" 4`,
+0. **Latch first (Gate A fails at v −1.00).** Confirm the R3 artefact on draws 19 / 22 (twin R3 measure). Then find the
+   v / rest pair that passes all 30 draws: v −0.85 at rest −1.40 (creep −0.15°, so draw 19's 4.03 → ≈ 3.9; floor −1 N)
+   and v −0.92 at −1.55 are the first candidates; run the same 30 Wide draws there
+   (and v −0.85 / −1.55's remaining 27): `python docs/sear_cad/latch_cad.py run "wmc:l2cad_v-0.85_c4.65_s-25.8:-1.55:0-30" 4`,
    draws 19, 22, 28 first (`:28-29`, ...). Diagnose R3 2.9 mm on draws 19 / 22 at v −1.00 (the twin's contact at latch:
    `latched_frame.contact_st_B`; compare with draw 0). If v −0.85 passes 30 draws, move the design point
    (`design_point.py` V, A_LATCH, A_CLOSE), re-run hook.py, stop_dyn, close_cad, pivot3d (cheap), and continue the 300
