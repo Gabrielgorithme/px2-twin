@@ -235,7 +235,16 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
   from its centre (old 146.67), still not converged (+8.8 %, was +7.0 %). Its values were re-derived from the new
   passes: 129.36 / 133.25 / 146.09 MPa. Fields re-exported on both plates. The twin's governing peak is **125.4 MPa
   on the front slot flank** (−166.42, 12.5, 15.49), u 0.454 against 276 MPa, twin = FE. The new boss corner is
-  decision 36. MidPlate2: Next steps 1.
+  decision 36.
+- **FE-HANDLE `SliderBody_MidPlate2#1` latched_517_mu030 registered on the 12-17 plate** (simulated, CalculiX on
+  Winder; same case, `fe_handle.midplate2_case`): 73f635ec9622edba → **39e2c89bbf349c6f** (172 720 nodes). The masked
+  nut-pin bore ball keeps its centre and radius. The new peak 151.97 MPa sits 1.74 mm from its centre (old 152.62),
+  still not converged (+10.7 %, was +10.9 %). The STEP solve with round bores, 130.9 MPa converged, stays the quoted
+  value. Passes: 130.03 / 135.72 / 151.97 MPa. Governing peak outside the ball: FE 102.2 MPa at (−226.51, 8.47,
+  13.03), u 0.37 (12-09 field: 112.75). The twin shows **95.6 MPa there (−6.4 %)** because its nearest vertex is
+  1.03 mm away, 0.03 mm past the 1.0 mm limit of the entry's `fe_node` carry rule. Next steps 1.
+  `fe_handle_results.json` keeps the 12-09 solve as `superseded_12_09`. `tests/test_fe_handle.py -m "not slow"`
+  13 passed, `tests/test_fe_export.py -m "not slow"` 97 passed.
 - **Solved-mesh overlay (`fe_mesh.json`)**: decisions 33-35, regenerated (Next steps).
 - Pinned-number tests `test_twin1b.py`, `test_twinchk.py`, `test_twin_consistency.py`: each ran past a 15-minute
   timeout on the busy PC (other agents' FE, browser and build jobs). No result either way: Next steps.
@@ -463,9 +472,14 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
     than the real screw). That is inside the case's `clamp_skip` 2.5 mm, the FE-COCK rule that keeps held-face
     stress out of the governing peak. So the export reports 125.4 MPa on the front flank, and the corner shows in
     the colours at u 0.52. The entry's `peak_note` says so. I queued one more solve with the flank ball masked
-    (`outplate_v2_glb_rear_stop_e40_1217_masked`) before I saw the skip zone. Its two-density check lands on the
-    front flank's 125.4 MPa, a check on that number. Alternative left for FE-COCK's owner: hold the moved hole by a
-    pin contact and refine the corner. The entry keeps the 6061-T6 allowable 276 MPa although the 12-17 plate is
+    (`outplate_v2_glb_rear_stop_e40_1217_masked`, 6b97cef978e51fc4, 58 070 nodes) before I saw the skip zone.
+    Its own peak is the pivot bore, 117.87 MPa at (−228.66, 12.09, 6.86) (12-09 field: 119.1), refined only nominally
+    (the tool's fake-convergence guard: refine h 0.45 is already finer than h_peak). It also reads the spots
+    independently on a finer local mesh. Front slot flank: 114.2 MPa (679 nodes within 1 mm), against 125.4 on the
+    registered field (150 nodes) and 109.8 on the 12-09 mesh. So the twin's 125.4 MPa governing value sits about
+    10 % high (conservative) and mesh-dependent at that slot end. Boss corner: 142.0 against 143.7 MPa (−1.2 %),
+    stable. The registered field stays aa3c84f4, which never under-reads. Alternative left for FE-COCK's owner:
+    hold the moved hole by a pin contact and refine the corner and the front slot end. The entry keeps the 6061-T6 allowable 276 MPa although the 12-17 plate is
     7075 (conservative; not mine to change).
 
 ## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
@@ -558,21 +572,11 @@ Session 2's shot rows (−6.7 % energy, +19 % loads) are superseded: they had th
 Done in this branch: everything in the plain summary (sessions 1-7). Left (commands from the worktree root;
 `tools/fe` caches by input hash, so a rerun reuses every finished solve):
 
-1. **FE-HANDLE MidPlate2 on the 12-17 plate** (session 7: queued on Winder from 09:33 behind another task's sear solve,
-   not started at the hand-over; the 12-09 solve took 130 s for its three passes). Run
-   `python docs/fe/cocking/plates1217.py` → `docs/fe/cocking/plates1217.json`. OutPlateV2 comes from the checkpoint
-   `plates1217_ckpt.json`. The script then solves MidPlate2 (`midplate2_latched_517_mu030_1217`, case key
-   39e2c89bbf349c6f) and `outplate_v2_glb_rear_stop_e40_1217_masked`, decision 36's two-density check of the front
-   flank's 125.4 MPa (the 12-09 mesh read 109.8 MPa there). Then:
-   - run `python docs/fe/cocking/plates1217_register.py`. It swaps MidPlate2's `fe_key` in `manifest.d/FE-HANDLE.json`
-     (73f635ec9622edba → new) and keeps the nut-bore ball, after asserting the new peak lies in it. OutPlateV2 is
-     already registered, and the script leaves it alone.
-   - record the solve in FE-HANDLE's results the way `record_cock()` does for FE-COCK, and update any pinned
-     number in `tests/test_fe_handle.py` old → new.
-   - export it (`python scratch/limb_twin/export_some.py "SliderBody_MidPlate2#1"`).
-   - regenerate the overlay (`python -m tools.fe.mesh_edges`, about 12 min).
-   - check `px2_twin/web/3d/test_view_mesh.py -k "not browser"` (4 passed in session 7).
-   - write the masked case's front-flank number into decision 36 and FE-COCK's `peak_note`.
+1. **Left from the plate re-solves (session 7):**
+   - (a) MidPlate2's twin governing peak reads 6.4 % low: 95.6 against 102.2 MPa FE, because its nearest twin
+     vertex is 1.03 mm away against the 1.0 mm limit of the `fe_node` carry rule in `tools/fe/twin.py`. Options:
+     a display mesh for this entry, or FE-HANDLE's owner states the 1.0 mm. The value is far under 276 MPa
+     (u 0.37), so no part check depends on it.
 2. **Pinned-number tests on the verified build** (the build is in `scratch/twin_cache/p2_sized_fa9bc780…json`):
    `px2_twin/twin/test_twin1b.py`, `px2_twin/twin/test_twinchk.py`, `tests/test_twin_consistency.py` ran past
    15 min each on the busy PC with no result. Run them alone. `tests/test_string_model.py` passed.
