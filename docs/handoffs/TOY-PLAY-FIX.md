@@ -20,7 +20,18 @@ the PC is); a faster version was tried and taken out again (see Decisions, rewor
   turn it off); the bake stops with the server. The module is outside core/twin/sims/effort on purpose: it is not in
   the build's code fingerprint.
 - `px2_twin/api/server.py`: `/api/twin/toy_pack?part=lever` goes through `BAKER.ensure` (other parts unchanged,
-  still baked in the request: cocking 0.1 s); lifespan starts `warm_after` and stops the bakes.
+  still baked in the request: cocking 0.1 s); lifespan starts `warm_after` and stops the bakes. **Superseded by
+  rework 12-18 below: every pack Play loads goes through `BAKER.ensure`.**
+- Rework 12-18 (merge with main, TOY-TRIG): Play now loads five packs (cocking, lever, latch, trigger,
+  trigger_loads). Their cold bakes, read from the packs' `manifest.bake_s` in the merge worktree cache (build
+  `62fa0bd8…`): cocking 118 s, lever 338 s, latch 755 s, trigger 230 s, trigger_loads 76 s (measured): in a request,
+  each would starve the server as the lever did. `BACKGROUND_PARTS` is all five; `DEPS` (latch→cocking,
+  trigger_loads→trigger): a dependent part's request ensures its dependency first and answers 202 with
+  `waiting_for`, so a pack is never baked twice at once by two children (at most 3 children run together:
+  cocking, lever, trigger; under the 4-process cap). The child registers trigger_loads too. `mode.js` resolves the
+  merge conflict keeping main's five fetches and TOY-TRIG's NOTE_SHOT, all through `getPack`; its 'preparing' line
+  names every pack still baking, with the longest elapsed and expected times. `_drop_lock` tolerates the reaper and a
+  request removing the lock at the same moment (a PermissionError seen once in the pause test).
 - Rework 12-17: the twin's own build warm-ups come first. `warm_after` starts the bake only once no build has
   warmed for `QUIET_S` (15 s); while any build of the twin service warms, the bake's process tree is suspended
   (psutil) and resumed after, and the 202 says `paused: the twin is loading build … first`. A bake whose server is
@@ -52,6 +63,10 @@ the PC is); a faster version was tried and taken out again (see Decisions, rewor
 | first answer to `toy_pack?part=lever`, empty cache | the whole bake (827 s), one more bake per click | 202 in 169 ms, 1 bake for 7 requests (test) | measured |
 | other endpoints during a bake | mechanism_geometry pending 240 s+ (Gabriel's server) | run 1 of the first-use test (fake CPU-bound bake 25 s): latch_geometry 0.02 s; mechanism_geometry 41 s on its first call of that server (not compared with a pre-bake call; the test now times both once before the click) | measured |
 | cold p2_pick warm-up (shared test server), after a build-key change | - | 670 s wall (run_build from 52 s to 723 s), PC at 90-100 % CPU, lever bake beside it at below-normal priority (rework probe 12-17): over the fixture's 600 s, hence the revert and the pause | measured |
+
+Rework 12-18, first-use test with all five packs baked by the fake (25 s each, two stages: cocking/lever/trigger,
+then latch/trigger_loads): Play on 54.1 s after the click, 5 bakes for 2 clicks + 1 request; mechanism_geometry
+23.43 s before the bake, 10.08 s during; latch_geometry 0.03 s / 0.01 s (measured).
 
 Run 4 of the first-use test: mechanism_geometry 30.59 s before the bake, 24.97 s during it; latch_geometry 0.01 s / 0.16 s (measured).
 
@@ -126,6 +141,19 @@ coordinator to remove.
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
 ## Decisions
+- **Rework 12-18: all of Play's packs in the background, with dependencies.** The merge with main brought
+  TOY-TRIG's three more packs fetched at Play entry; the first-use test then timed out at its 180 s Play wait
+  because latch/trigger/trigger_loads (and a cold cocking) baked inside requests. The earlier decision "only the
+  lever in the background, the others bake in under a second" is disproved by their recorded bake_s (76-755 s).
+  Chosen: the same baker for every part, a dependent part waiting for its dependency's single bake. Alternatives:
+  one child per build baking all parts in sequence (simpler locking, but 25 min instead of ~16 min and a new job
+  shape); letting the dependent child bake its dependency itself (two children baking cocking at once). Test
+  edits are to this task's own tests only: the first-use test now gives the fake a real pack per part and checks
+  one bake per pack; the two lever-only baker tests pin `BACKGROUND_PARTS` to the lever; a new test checks the
+  latch waits for cocking's single bake. No threshold or wait changed. The first targeted run after the merge
+  also failed with "p2_sized did not warm" (cold build key `62fa0bd8…` in this worktree's cache); main's builds for
+  the same key were copied from the merge worktree's cache (this branch changes no build key), as the orchestrator's
+  shared pre-warmed cache would.
 - **Rework 12-17: targeted tests failed after merging with main ('p2_pick did not warm', twice).** Cause, read
   from the merge tree's cache and reproduced: main's own build keys (p2_sized `559229…`, p2_pick `53856c…`) were
   cached there, but this branch's `lever_model.py` batching is under sims/, so the merged code had new keys
