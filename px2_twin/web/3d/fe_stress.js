@@ -1179,7 +1179,8 @@ export class FEStressView {
   }
 
   paint(parts, look, selected, sampleIdx, payload) {
-    if (this.live) [sampleIdx, payload] = [0, this.live.payload]; // TOY-FE: Play's one live sample
+    const live = this.live; // TOY-FE: read once, not per part (null outside Play)
+    if (live) [sampleIdx, payload] = [0, live.payload]; // TOY-FE: Play's one live sample
     const t0 = performance.now();
     this._state = {};
     this._feActive = true;
@@ -1374,7 +1375,7 @@ export class FEStressView {
         moving: !!pins,
         feMode: mode,
         weak: wm ? { max_u: wm.u, at_sample: wm.sample, case: wm.field, factor: wk } : null, // TWIN-GAB5
-        liveAccuracy: this.live?.accuracy ? this.live.accuracy(sum) : null, // TOY-FE: Play's quiet approximate marker
+        liveAccuracy: live?.accuracy ? live.accuracy(sum) : null, // TOY-FE: Play's quiet approximate marker
         notConverged: fd.notConverged || fd.meta.not_converged || [],
         bcRegions: (fd.bcRegions || []).filter((b) => (b.vertices || []).length > 0),
       };
