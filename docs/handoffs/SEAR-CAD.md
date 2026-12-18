@@ -35,6 +35,13 @@ What this session settled (labels in each row):
    the 0.30 pad; the session-1 point kept as `*_G1`): axle B(−201.5269, 0.5578), 0.33 mm from the old axle along the
    force line (session 1: 0.48). hook, stop_dyn, stop_ext, close_cad, hand_a7 and hook_fe re-run on it; S12 is kept at
    v −1.00 as the bounding case (below).
+4. **Per-draw rest variant (A6), estimate:** the twin's nominal pairs at this point give, per degree of rest further
+   forward, creep +1.00°, floor +6.6 N, R3 +0.166 mm (rest −1.30 / −1.40 / −1.55, simulated). Re-setting each of the
+   30 draws' rest on the eccentric bushes so its creep reads 3.5° (rest −1.93..−0.91°): floor ≥ 18.6 N, R3 0.826-0.942
+   (28 draws), creep 3.5 ± 0.1 with the bench reading. Aiming at 3.28° instead pushes R3 to 0.79 (fails): the reset
+   target is a break of 3.4-3.6°, not the nominal. Bench quantity: the break angle on a dial at the trigger blade
+   (29.1 mm from the pivot: 1° = 0.51 mm), read to ±0.1° (±0.05 mm). Linear in rest (hand on simulated pairs); the
+   per-draw twin runs are not done.
 
 ### Gate A (session 3): every SEAR-7075D row at v −0.85 / rest −1.30 / latch 4.65
 
