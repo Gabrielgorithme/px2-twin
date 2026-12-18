@@ -47,8 +47,11 @@ SPOTS = [dict(name="front_slot_rear_end", at=[-181.0, 5.5, 15.5], r=3.5),
          dict(name="rear_hole_186_16", at=[-186.0, 5.5, 16.0], r=4.5)]
 # The station study's own groove-edge ball (tools/fe convergence pass C of 051d2348: at pass A's peak, r 6 hp, h hp,
 # hp = pass-A edge / 4); the governing peak there is a singular corner (not converged), so the truth mesh copies it.
-GROOVE_BALL = dict(at=[2.341525784131383, 6.249681426126188, 10.765903340107807], r=0.6298534511404685,
-                   h=0.6298534511404685 / 6.0)
+GROOVE_BALL_FINAL = dict(at=[2.341525784131383, 6.249681426126188, 10.765903340107807], r=0.6298534511404685,
+                         h=0.6298534511404685 / 6.0)
+# LIMB-TWIN 12-18: the 12-17 station study 37470a4bc8f237a4's own ball (pass A's peak, hp = 0.0786 from its convergence
+# line "local h 0.157 to 0.0786 mm", r = 6 hp); its pass-A peak sits 0.073 mm from 051d2348's, so the old ball is not reused.
+GROOVE_BALL = dict(at=[2.2919912949903276, 6.199999809265137, 10.786355645586218], r=6.0 * 0.0786, h=0.0786)
 FRAMES = [38, 83, 107]                  # FE-MOVE step-6 samples (p2_pick, 250 gr, EA 300, n 241)
 # Option (b) (coordinator 12-10 01:45): frame 83's far-field fail sat on the front lower screw hole's wall where it meets
 # the plate face y 3.5 (singular: the hole carries the y hold and the tie). MID-BR's h 0.4 front-hole balls (r 2.0 at
