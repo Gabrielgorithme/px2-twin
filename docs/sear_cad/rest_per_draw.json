@@ -1,0 +1,215 @@
+{
+ "_labels": "rows simulated (latch twin); the linear rest law is hand on simulated pairs (estimate), checked by twin runs\nat the set rest on the extreme draws (listed in the json once run).",
+ "design": "l2cad_v-0.52_c2.8_s-14.0",
+ "fixed_rest_deg": -0.95,
+ "nominal_pair": {
+  "-0.95": {
+   "creep": 3.561,
+   "floor": 18.01,
+   "R3": [
+    0.9166,
+    0.9166,
+    0.9183
+   ],
+   "cap_600": 33.35
+  },
+  "-1.25": {
+   "creep": 3.861,
+   "floor": 19.87,
+   "R3": [
+    0.9114,
+    0.9114,
+    0.9097
+   ],
+   "cap_600": 36.85
+  }
+ },
+ "slopes_per_deg_rest": {
+  "creep": -1.0,
+  "floor": -6.2,
+  "R3": 0.023
+ },
+ "target_break_deg": 3.7,
+ "bench_reading_deg": 0.1,
+ "draws": 12,
+ "fails": {
+  "no_latch": [],
+  "creep": [],
+  "floor": [],
+  "R3": [],
+  "twin_other": []
+ },
+ "floor_min_N": 16.21,
+ "R3_range_mm": [
+  0.813,
+  0.934
+ ],
+ "rest_set_range_deg": [
+  -1.636,
+  -0.456
+ ],
+ "per_draw": {
+  "f12": {
+   "rest_set_deg": -0.456,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.21,
+   "R3_at_T_mm": [
+    0.886,
+    0.886
+   ],
+   "fixed_rest": {
+    "creep": 4.194,
+    "floor": 19.89
+   },
+   "twin_other": []
+  },
+  "f19": {
+   "rest_set_deg": -1.2,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 23.36,
+   "R3_at_T_mm": null,
+   "fixed_rest": {
+    "creep": 3.45,
+    "floor": 22.43
+   },
+   "twin_other": []
+  },
+  "f21": {
+   "rest_set_deg": -1.376,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.28,
+   "R3_at_T_mm": [
+    0.848,
+    0.848
+   ],
+   "fixed_rest": {
+    "creep": 3.274,
+    "floor": 15.26
+   },
+   "twin_other": []
+  },
+  "f22": {
+   "rest_set_deg": -0.525,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.04,
+   "R3_at_T_mm": null,
+   "fixed_rest": {
+    "creep": 4.125,
+    "floor": 21.29
+   },
+   "twin_other": []
+  },
+  "f28": {
+   "rest_set_deg": -1.247,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.69,
+   "R3_at_T_mm": [
+    0.887,
+    0.887
+   ],
+   "fixed_rest": {
+    "creep": 3.403,
+    "floor": 17.47
+   },
+   "twin_other": []
+  },
+  "f113": {
+   "rest_set_deg": -0.503,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.2,
+   "R3_at_T_mm": [
+    0.875,
+    0.875
+   ],
+   "fixed_rest": {
+    "creep": 4.147,
+    "floor": 21.59
+   },
+   "twin_other": []
+  },
+  "f115": {
+   "rest_set_deg": -1.636,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 18.64,
+   "R3_at_T_mm": [
+    0.813,
+    0.813
+   ],
+   "fixed_rest": {
+    "creep": 3.014,
+    "floor": 15.01
+   },
+   "twin_other": []
+  },
+  "f130": {
+   "rest_set_deg": -1.311,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.45,
+   "R3_at_T_mm": [
+    0.846,
+    0.846
+   ],
+   "fixed_rest": {
+    "creep": 3.339,
+    "floor": 14.83
+   },
+   "twin_other": []
+  },
+  "f153": {
+   "rest_set_deg": -1.29,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 16.38,
+   "R3_at_T_mm": [
+    0.85,
+    0.85
+   ],
+   "fixed_rest": {
+    "creep": 3.36,
+    "floor": 14.89
+   },
+   "twin_other": []
+  },
+  "f201": {
+   "rest_set_deg": -0.572,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.0,
+   "R3_at_T_mm": [
+    0.887,
+    0.887
+   ],
+   "fixed_rest": {
+    "creep": 4.078,
+    "floor": 19.96
+   },
+   "twin_other": []
+  },
+  "f204": {
+   "rest_set_deg": -0.477,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 17.25,
+   "R3_at_T_mm": [
+    0.876,
+    0.876
+   ],
+   "fixed_rest": {
+    "creep": 4.173,
+    "floor": 20.8
+   },
+   "twin_other": []
+  },
+  "f208": {
+   "rest_set_deg": -1.041,
+   "creep_at_T+0.1": 3.8,
+   "floor_at_T-0.1_N": 19.8,
+   "R3_at_T_mm": [
+    0.934,
+    0.934
+   ],
+   "fixed_rest": {
+    "creep": 3.609,
+    "floor": 19.86
+   },
+   "twin_other": []
+  }
+ }
+}
