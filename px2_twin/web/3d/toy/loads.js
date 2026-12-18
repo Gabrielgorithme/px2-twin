@@ -242,8 +242,10 @@ export const PLAY_LOADS = [
   ["shot running (replay of the shot sim)", "Tp_N, Ts_N, axle_N (pin_N), clamp_N, limb_strain_pct", "own", "the shot pack: shot_dynamics' own series (limb strain from the bow table on beta, held at brace past brace)"],
   ["shot running", "hook_N, nut_string_N, N_ns_N, N_st_N, midarm_N, hand_N, slot_front_N, slot_rear_N", "none", "the shot sim has no carriage or latch loads; the release replay (TRIG-STOPS) gives no contact loads"],
   ["shot run maxima (peak since reset)", "Tp_N, Ts_N, axle_N, clamp_N", "own", "the shot pack's headline ShotRow peaks, folded in once the replay passes their time (the server's point result)"],
+  ["after a shot's run (display blend to rest)", "Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct", "own", "the run's last record (the ring-down's end), as the replayed scalars stay; the blend moves the drawing only"],
   ["after a dry fire's run (display settle)", "all", "none", "the dry fire's model ends there: nothing is fed until the bow is at rest"],
-  ["break with the carriage in the string's path (blocked)", "all but the held latched bow", "none", "no model for that case"],
+  ["break with the carriage in the string's path (blocked)", "all", "none", "no model for that case"],
+  ["shot pack still computing after the break", "all", "none", "nothing runs yet (the latch rows apply, with no load)"],
 ];
 
 // A load vector built in place (one object per Play session, cleared every frame).

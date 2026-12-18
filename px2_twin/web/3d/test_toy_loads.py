@@ -234,7 +234,8 @@ def _play_state_check(c, name: str, rd: dict, rows: dict, colour_of) -> list[str
         want_tag = f"u {e['u']:.2f}" + (" ≈" if e.get("marked") else "")
         if st["kind"] != "value" or abs(st["u"] - e["u"]) > 1e-12 or st["tag"] != want_tag:
             errs.append(f"{name}: {node} state {st} != {p} {e['u']} {want_tag}")
-        if tr and (tr["text"] != want_tag or abs(tr["u"] - e["u"]) > 1e-12):
+        # the tag's text (its data-u is rewritten only when the text changes, as on the timeline: updateSample)
+        if tr and tr["text"] != want_tag:
             errs.append(f"{name}: tree {node} {tr} != {want_tag}")
         if rd["col"][node] != colour_of(uc):
             errs.append(f"{name}: colour {node} {rd['col'][node]} != {colour_of(uc)} (u {uc})")
@@ -264,7 +265,9 @@ def test_toy_loads(twin_server):
         # ---------------------------------------------------- 1 + 2. every timeline sample, two builds and a dry fire
         c.goto(f"{base}/web/3d/toy/core_test.html")
         c.wait("document.getElementById('result') !== null", 60)
-        for req in ({"build": BUILD}, {"build": "p2_pick_strbal"}, {"build": BUILD, "dry_fire": True}):
+        # the viewer's own request (cycle.js loadTwinTimeline + TWIN_RINGDOWN, as viewer.js asks)
+        for req in ({"build": BUILD, "ringdown": True}, {"build": "p2_pick_strbal", "ringdown": True},
+                    {"build": BUILD, "dry_fire": True, "ringdown": True}):
             g = _timeline_check(c, req)
             key = req["build"] + ("_dry" if req.get("dry_fire") else "")
             report[key] = {k: g[k] for k in ("n", "W", "worst", "nBad", "bad", "nRows", "nParts", "gate_bad", "spot_bad", "neverAnswered", "nNever", "nameMap")}
