@@ -203,8 +203,91 @@ def table():
             print(f, k, v)
 
 
+def surrogate(n=200000, seed=7):
+    """Interim (estimate): a piecewise-linear response built from the twin's one-at-a-time Wide corners (slope per
+    deviation and sign from each corner pair), checked against the full Wide draws already run, then sampled n times
+    with chk1.sample at the Wide bands (the edge break and the nut terms are not in the corners: their effect shows
+    in the check's residual). -> latch_surrogate.json"""
+    import bush_twin as B
+    import chk1
+    import hold_twin as H  # noqa: F401
+    rows = {}
+    for l in (RAW / f"rows_{COMP}.jsonl").read_text(encoding="utf-8").splitlines():
+        if l.strip():
+            r = json.loads(l)
+            rows[r["case_band"]] = B.summary(r)
+    base = f"{DESIGN}_%s_rest-1.55"
+
+    def resp(suffix):
+        a, b = rows.get(base % "d517_mu030" + suffix), rows.get(base % "d517_mu005" + suffix)
+        if not a or not b:
+            return None
+        return {"creep": a["R7_break_deg"], "floor": b["R8_lower_N"], "R3lo": min(a["R3_mm"], b["R3_mm"]),
+                "R3hi": max(a["R3_mm"], b["R3_mm"])}
+    y0 = resp("")
+    corners = corner_list()
+    terms = []
+    for i, (name, dev) in enumerate(corners):
+        y = resp(f"_mcf0_corner:{i}")
+        if y is None:
+            continue
+        terms.append((name, dev, y))
+
+    def flat(d):
+        s_ = zero_sample()
+        s_.update(d)
+        v = {"tol_st_face_mm": s_["tol_st_face_mm"], "tol_ns_face_mm": s_["tol_ns_face_mm"]}
+        for k in ("tol_nose_dowel_B", "tol_tail_dowel_B"):
+            v[k + "x"], v[k + "z"] = s_[k]
+        for part in ("nut", "sear", "trigger"):
+            v[f"piv_{part}x"], v[f"piv_{part}z"] = s_["_piv"][part]
+            v[f"off_{part}"] = s_["tol_offset_mm"][part]
+        return v
+    slopes = {}
+    for name, dev, y in terms:
+        f = flat(dev)
+        (k, val), = [(k, v) for k, v in f.items() if abs(v) > 1e-12]
+        for q in y0:
+            slopes.setdefault((k, q), {})["+" if val > 0 else "-"] = (y[q] - y0[q]) / val
+
+    def predict(smp):
+        f = flat(smp)
+        out = dict(y0)
+        for (k, q), sl in slopes.items():
+            v = f[k]
+            if v:
+                out[q] += v * sl.get("+" if v > 0 else "-", 0.0)
+        return out
+    rng = np.random.default_rng(H.MC_SEED)
+    draws = [chk1.sample(rng, chk1.BANDS["wide"]) for _ in range(N_MC)]
+    check = []
+    for i in range(N_MC):
+        y = resp(f"_mcf{i}_wide")
+        if y:
+            p_ = predict(draws[i])
+            check.append({q: round(p_[q] - y[q], 4) for q in y})
+    rng2 = np.random.default_rng(seed)
+    P = [predict(chk1.sample(rng2, chk1.BANDS["wide"])) for _ in range(n)]
+    res = {}
+    err = {q: max(abs(c[q]) for c in check) for q in y0} if check else {}
+    for q, lim, side in (("creep", 4.0, "hi"), ("floor", 15.0, "lo"), ("R3lo", 0.8, "lo"), ("R3hi", 1.0, "hi")):
+        v = np.array([p_[q] for p_ in P])
+        e = err.get(q, 0.0)
+        fails = int((v > lim - e).sum()) if side == "hi" else int((v < lim + e).sum())
+        res[q] = {"min": round(float(v.min()), 4), "max": round(float(v.max()), 4), "p0.1": round(float(np.percentile(v, 0.1)), 4),
+                  "p99.9": round(float(np.percentile(v, 99.9)), 4), "max_check_error": e,
+                  "fails_with_check_error_margin": fails, "of": n}
+    out = {"_labels": "estimate: linear surrogate of the latch twin (simulated corners), checked against full draws",
+           "corners_used": len(terms), "of_corners": len(corners), "full_draws_checked": len(check), "nominal": y0,
+           "check_errors": check, "rows": res}
+    (HERE / "latch_surrogate.json").write_text(json.dumps(out, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
+    print(json.dumps({k: v for k, v in out.items() if k != "check_errors"}, indent=1))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         run(sys.argv[2], *(sys.argv[3:4] or ["4"]))
     elif sys.argv[1] == "table":
         table()
+    elif sys.argv[1] == "surrogate":
+        surrogate()

@@ -1,0 +1,124 @@
+{
+ "_labels": "estimate: linear surrogate of the latch twin (simulated corners), checked against full draws",
+ "corners_used": 22,
+ "of_corners": 30,
+ "full_draws_checked": 12,
+ "nominal": {
+  "creep": 3.293,
+  "floor": 19.96,
+  "R3lo": 0.9079,
+  "R3hi": 0.9079
+ },
+ "check_errors": [
+  {
+   "creep": -0.144,
+   "floor": -0.8115,
+   "R3lo": -0.0111,
+   "R3hi": -0.0111
+  },
+  {
+   "creep": -0.3199,
+   "floor": -2.185,
+   "R3lo": -0.0527,
+   "R3hi": -0.0527
+  },
+  {
+   "creep": 0.0359,
+   "floor": 0.4234,
+   "R3lo": 0.001,
+   "R3hi": 0.001
+  },
+  {
+   "creep": 0.1609,
+   "floor": 0.8545,
+   "R3lo": 0.0231,
+   "R3hi": 0.0231
+  },
+  {
+   "creep": -0.1528,
+   "floor": -0.7466,
+   "R3lo": 0.0349,
+   "R3hi": 0.0349
+  },
+  {
+   "creep": -0.0525,
+   "floor": -0.2274,
+   "R3lo": 0.0059,
+   "R3hi": 0.0059
+  },
+  {
+   "creep": -0.2382,
+   "floor": -1.4767,
+   "R3lo": 0.0588,
+   "R3hi": 0.0588
+  },
+  {
+   "creep": 0.1031,
+   "floor": 0.7444,
+   "R3lo": 0.0169,
+   "R3hi": 0.0169
+  },
+  {
+   "creep": 0.1031,
+   "floor": 0.7997,
+   "R3lo": 0.0177,
+   "R3hi": 0.0177
+  },
+  {
+   "creep": -0.0622,
+   "floor": -0.2943,
+   "R3lo": -0.009,
+   "R3hi": -0.009
+  },
+  {
+   "creep": 0.2441,
+   "floor": 1.5973,
+   "R3lo": 0.0393,
+   "R3hi": 0.0393
+  },
+  {
+   "creep": 0.1078,
+   "floor": 0.7841,
+   "R3lo": 0.0179,
+   "R3hi": 0.0179
+  }
+ ],
+ "rows": {
+  "creep": {
+   "min": 2.7834,
+   "max": 3.8388,
+   "p0.1": 2.8743,
+   "p99.9": 3.7144,
+   "max_check_error": 0.3199,
+   "fails_with_check_error_margin": 576,
+   "of": 200000
+  },
+  "floor": {
+   "min": 17.2493,
+   "max": 22.721,
+   "p0.1": 17.7596,
+   "p99.9": 22.143,
+   "max_check_error": 2.185,
+   "fails_with_check_error_margin": 0,
+   "of": 200000
+  },
+  "R3lo": {
+   "min": 0.8306,
+   "max": 0.9799,
+   "p0.1": 0.8432,
+   "p99.9": 0.9639,
+   "max_check_error": 0.0588,
+   "fails_with_check_error_margin": 2969,
+   "of": 200000
+  },
+  "R3hi": {
+   "min": 0.8306,
+   "max": 0.9799,
+   "p0.1": 0.8432,
+   "p99.9": 0.9639,
+   "max_check_error": 0.0588,
+   "fails_with_check_error_margin": 9754,
+   "of": 200000
+  }
+ }
+}

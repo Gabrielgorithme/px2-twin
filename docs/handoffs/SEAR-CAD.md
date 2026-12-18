@@ -42,6 +42,7 @@ beside where it matters), Wide Monte Carlo for the latch rows.
 |---|---|---|---|---|---|---|
 | Creep (517 N μ0.30) | ≤ 4.0° | 3.293° | 3.788° (12 draws; 300 running) | 3.293 / 3.788 | pass, 0.21° (sample) | simulated, `latch_cad.py` → `latch_rows.json` |
 | Pull floor (517 N μ0.05) | ≥ 15 N | 19.96 N | 17.36 N (12 draws) | 19.96 / 17.36 | pass, 2.4 N (sample) | simulated |
+| Pull cap (600 N μ0.30 upper) | ≤ 45 N | 36.23 N | ≈ 38 N (estimate, as SEAR-7075D) | 36.2 / ≈ 38 | pass, 7 N | simulated (twin nominal row) |
 | R3 engagement | 0.8-1.0 mm | 0.908 | 0.841-0.938 (12 draws) | same | pass, 0.041 mm (sample) | simulated |
 | Latch failure bound | — | — | 0 of 12: < 22 % (95 %); 0 of 300 would give < 1 % | 12 draws, no bound | **open: MC running** | simulated, exact binomial |
 | Common cutter offset ±0.05 on sear and trigger | rows above | creep 3.293 / floor 19.97 / R3 0.9079 at both signs | — | not run | no effect (0.000°): the latch contacts are the steel nose dowel, the bush and the release block, which the 7075 outline offset does not move | simulated |
@@ -52,16 +53,19 @@ beside where it matters), Wide Monte Carlo for the latch rows.
 | F3 nose-dowel hole edge, 25k | 369.8 MPa | ≈ 328 (312.6 × 1.048) | — | 313 | pass, u 0.89 | estimate |
 | TPU strain 408 N floor reel | ≤ 0.40 | 0.339 | 0.344 (t 3.9) | 0.339 / 0.344 | pass, 14 % | simulated (`stop_dyn.py`, Winkler law) |
 | TPU strain 600 N floor reel | ≤ 0.60 | 0.416 | 0.422 | 0.415 / 0.421 | pass, 30 % | simulated |
+| TPU strain, stiff reel 408 / 600 N | ≤ 0.40 / 0.60 | 0.232 / 0.282 | 0.235 / 0.286 | 0.231 / 0.281 | pass, 41 % / 52 % | simulated |
 | Stop force max (600 N stiff) | — | 913.7 N | — | 912.4 | — | simulated |
 | Deepest sear angle vs leg reach −48.5° | ≥ 1° | −43.53° (4.97°) | 3.39° | −43.28 (5.22) / 3.64 | pass | simulated + stack (hand) |
 | Needles s0 (408 / 600 stiff) | ≥ 2 | 3.78 / 2.82 | ← | 3.78 / 2.83 | pass | hand on simulated force |
 | Ø2 axle bending (408 stiff / 600 stiff) | 700 / 1200 MPa | 571.8 / 766.5 | ← | 571 / 765 | pass, u 0.82 / 0.64 | hand |
 | Ø2 axle, liner 1.5× / 1.67× / 2× the stiff reel, 408 N | 700 MPa | 673 / 702 / 755 | — | not run | **fails above ≈ 1.65×**: bench test 1 bounds the liner | simulated force (`stop_ext.py`) + hand |
 | Needles / hook at 2× stiff | ≥ 2 / 460 | s0 2.88 (408) / 2.15 (600); hook see below | — | not run | pass | hand on simulated force |
+| Cheek wall round the Ø2 axle hole | lug row's 1.0 ring | 1.0 with the lug outline moved with the hole (R2.0 about the new axle) | — | 0.999 | **0.567 if only the hole moves**: Part B moves the lug outline with it | simulated (2D, CAD read-back outline) |
 | 7075 cheek lug (408 / 600) | 334 / 460 MPa | 137.7 / 184.6 | ← | 138 / 184 | pass, u 0.41 / 0.40 | hand |
 | Lock-pin hole edge, 25k | 369.8 MPa | 62.9 | ← | 63 | pass, u 0.17 | hand |
 | Trigger pivot pin bending, 600 stiff | 1300 MPa | 551.3 | ← | 551 | pass, u 0.42 | hand |
-| Hook channel end, 600 N start / deep | 460 MPa | **pending (local 2D FE running)** | — | 271 / 335 | open | simulated (CalculiX 2D) |
+| Trigger pivot plate-hole bearing (t 2.0 assumed), 600 stiff | — | 76.1 MPa | ← | 76 | pass | hand, assumed plate t |
+| Hook channel end, 600 N (913.7 N stop) start / deep | 460 MPa | **275.5** (301.6 /1000 N, conv. +3.2 %) / pending | — | 271 / 335 | start pass, u 0.60 | simulated (CalculiX 2D, `hook_fe.py --coarse`) |
 | Hook channel end, fast pull 2 ms (ψ −7.94) | 460 MPa | pending | — | not run | open | simulated |
 | Hook clearances: centre plate / cheeks S3 | ≥ 0.2 mm | 1.205 / 1.427 | 0.929 / 1.151 | 0.84 (S3) / 0.56 | pass | simulated sweeps (`hook.py`) + stack |
 | Hook vs bush S2 / open rest (any trigger) | ≥ 0.2 mm | 0.575 / 0.525 | 0.299 / 0.249 | 0.61 / 0.54 → 0.33 / 0.26 | pass, 0.05 mm | simulated + stack |
@@ -81,7 +85,9 @@ beside where it matters), Wide Monte Carlo for the latch rows.
 Design changes Gate A makes for Part B: **the channel** (R25.339 / R29.339 / R38.339, ψ −29.68..−0.35: take the
 outline from `docs/sear_cad/hook.json`, not SEAR-7075D's); **the close-stop pad drawn 0.40** (judged plan, filed at
 assembly); **the bosses drawn 0.18** and faced at assembly (A7 side stack; S12's stacked run keeps 0.12 as the lowest
-faced height). v, rest, liner thickness unchanged. S12 may still change the boss (Ø7 × 0.18) if the stacked run fails.
+faced height); **the cheeks' axle lug outline moves with the hole** (the R2.0 ring about the new axle, 0.48 mm along
+the force line: the hole alone in today's outline leaves a 0.567 mm wall instead of 1.0; the moved ring stays inside
+the bush's R3.5 envelope, so no clearance row changes). v, rest, liner thickness unchanged. S12 may still change the boss (Ø7 × 0.18) if the stacked run fails.
 
 ## A2. Hook packaging (`docs/sear_cad/hook.py 4.0 9.0 2.0 2.0` → `hook.json`)
 
