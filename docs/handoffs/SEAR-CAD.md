@@ -11,7 +11,20 @@ at the design-point loads (u 0.985); with 0.015 mm of play (a bore 0.007 mm over
 (476.3) and **passes on the two-half sear, the spec's next fallback: 275.4 MPa (u 0.60), Ø7 boss 276.4**. Decided: the
 sear becomes two halves (each one 7075 piece: half the centre plate and its cheek), as the spec's fallback order says. The SolidWorks MCP did not connect for the third session running
 (CONNECT_TIMEOUT; SLDWORKS.exe is running), so Part B, the card and Part C are not done: DESIGN_LOCK §6 says stop with
-needs_human when the MCP stops answering.** Picture: [docs/cards/SEAR-CAD_s12.png](../cards/SEAR-CAD_s12.png). Latch: LATCH_STATUS.
+needs_human when the MCP stops answering.** Picture: [docs/cards/SEAR-CAD_s12.png](../cards/SEAR-CAD_s12.png). **Latch: Gate A's latch row fails again at the design point: Wide draw 208
+does not latch at 517 N μ0.05 (1 of 249 draws, bound 1.9 %), the signature of session 1's draw 28.** It also fails
+at v −0.85 / rest −1.55 and at v −0.70 / −1.10, and latches at SEAR-7075D's v −0.52 / −0.80 (break 3.15°, floor 18.9 N):
+the next session's first job (Next steps 1). The background latch run stopped at its 2 h limit at 08:38 (draw ≈ 250).
+
+### Latch, session 4 (twin, simulated; `latch_cad.py table` → `latch_rows.json`)
+
+| Group at v −0.85 / rest −1.30 | draws | no latch | creep max (≤ 4.0°) | floor min (≥ 15 N) | R3 (0.8-1.0) | other twin flags | bound 95 % |
+|---|---|---|---|---|---|---|---|
+| Wide Monte Carlo (draws 0-250) | 249 | **1 (draw 208)** | 3.943° (draw 204), margin 0.057; p99 3.870 | 15.65 N p01 (draw 208 has none) | 0.830-0.938, plus 7 vertex-fallback draws (19, 22, 55, 89, 112, 127, 247: 2.80-2.94, artefact, session 3 item 1) | R12_interf string squeeze at μ0.30 on 12 draws (33, 96, 98, 105, 111, 121, 125, 138, 170, 207, 226, 240; session 3 item 5) | any 11.5 %; no-latch / floor 1.9 %, creep 1.2 % |
+| Wide corners (30) / cutter ±0.05 | 30 / 2 | 0 | 3.603 / 3.283 | 16.41 / 18.49 | pass | — | 9.5 % / — |
+
+Draw 208 screen (517 N μ0.05; μ0.30 latches in every case): v −0.85 / −1.30 no latch; v −0.85 / −1.55 no latch;
+v −0.70 / −1.10 no latch; **v −0.52 / −0.80 latches** (its sear pivot offset is the Wide extreme, +0.061 / −0.065 mm).
 
 ### A4, session 4: S12 at the design-point loads (v −0.85, 600 N μ0.30: pivot reaction 1281 N)
 
@@ -510,8 +523,17 @@ Part A did not wait for them: the close-stop row is worked both ways above.
 
 ## Next steps
 
-Session 4 (handover to the session after Gabriel's answer / the MCP fix):
+Session 4 (handover):
 
+0. **Latch first (Gate A open again): draw 208.** Find the axle move v between −0.52 (latches) and −0.70 (fails) and
+   the rest that keeps creep ≤ 4.0 on draws 12 / 204 and the floor ≥ 15 N on draw 21: screen draw 208 at v −0.60 and
+   −0.65 (c, s on SEAR-7075D's lines: c = 2.8 + 5.6(−0.52 − v), s ≈ 36 N·mm/mm, as session 3), e.g.
+   `python docs/sear_cad/latch_cad.py run "wmc:l2cad_v-0.60_c3.25_s-16.9:-1.00:208-209" 4` (check the name format
+   against bush_twin's design list first), then the critical set (12, 19, 21, 22, 28, 204, 208) and, at the chosen
+   point, the 300 draws. Moving v moves the axle hole, hook, close stop and the S12 loads again (session 3's chain:
+   design_point.py, hook, stop_dyn, stop_ext, close_cad, hand_a7, hook_fe; S12 at the new pivot reaction: the
+   two-half margin, 185 MPa, covers a few % of load). Why v −0.52 was left (SEAR-7075D / session 1) must be re-read
+   before choosing: the latch angle and the close stop follow v.
 1. **Part B** needs the SolidWorks MCP (timed out in sessions 1, 3 and 4). Working copy of the sear, the two trigger
    halves and the assembly; edit list below; then `docs/cards/SEAR-CAD_edits.png`, needs_human for the exact edits
    (with questions 1, 4, 5 if still open), Part C on the read-back.
@@ -522,9 +544,9 @@ Session 4 (handover to the session after Gabriel's answer / the MCP fix):
    (0.05-0.08 per side, ≥ 0.12 left), edge break ≤ 0.1; pivot bore line-reamed Ø3 H7 through both halves pinned.
    Trigger halves and liner: as session 3's list below (hook R25.221 / R29.221 / R38.221, ψ −29.97..−0.57; pad 0.55 at
    B(−205.20, 2.21); rest −1.30°).
-3. **Latch ≥ 300 draws:** resume with `python docs/sear_cad/latch_cad.py run "wmc:l2cad_v-0.85_c4.65_s-25.8:-1.30:LAT_NEXT-300" 4`
+3. **Latch ≥ 300 draws:** resume with `python docs/sear_cad/latch_cad.py run "wmc:l2cad_v-0.85_c4.65_s-25.8:-1.30:250-300" 4`
    (Bash `run_in_background`; done cases are skipped), then `latch_cad.py table` and `hand_a7.py`.
-4. **S12:** the two-half runs are in `pivot3d.json` (`*_g2`, `*_g3`); FINE_NEXT. After any `pivot3d.py` run, re-run
+4. **S12:** the two-half runs are in `pivot3d.json` (`*_g2`, `*_g3`); the second density (`monoboss12_half_h160_p060_y60_c015_v85_g3`, bore band 0.16, ball 0.06) was sent to Winder at 08:00 and had not landed at 08:45: re-ask it with `SEARCAD_P3D_AT=dp python docs/sear_cad/pivot3d.py monoboss12_half_h160_p060_y60_c015_v85_g3` (checkpoint, cached solve, never relaunched). After any `pivot3d.py` run, re-run
    `python docs/sear_cad/s12_frd_readback.py` (it adds the 03:51 nominal run back).
 5. Rows still to re-run on the two halves (estimates now): S9 upper cheek and F3 nose-dowel hole edge (more material
    at the cheek root, so lower or equal: estimate), the p3d compliance pair for the latch twin.
