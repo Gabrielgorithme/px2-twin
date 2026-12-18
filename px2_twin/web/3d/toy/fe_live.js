@@ -10,9 +10,10 @@
 //   2. which field group applies (latched / shot / dry fire, the limb state, the rear-stop state), from the CONTACT
 //      STATE (toy/loads.js stateOfSample / playState) and the bow's own scalars, never a phase name: feSample() builds
 //      the one-sample payload FEStressView's phase rules (targetGroup, pickSummary, limbFieldAt, atRearStop) read;
-//   3. the live peak u of the multi-load fields (superposed, moving) from the page's own 256-probe data (the basis
-//      record's probes, the moving record's outline lines): an estimate below the server's exact peak; the bound
-//      measured at the timeline samples is in docs/handoffs/TOY-FE.md.
+//   3. the live peak u of the multi-load fields from the data the page holds: superposed fields exact over the page's
+//      vertices (supPeak, the server's gram / peak_u), moving fields over a candidate set of vertices (mvPeak, an
+//      estimate below the server's exact peak; the bound measured at the timeline samples is in
+//      docs/handoffs/TOY-FE.md).
 // Linear fields' u is exact (u_ref x scale, the server's own expression).
 
 export const FE_LIVE_VERSION = "1.0.0";
@@ -368,38 +369,105 @@ export function liveScales(catalog, sample, loads, opts = {}) {
   return { live: true, fields };
 }
 
-// ---------------------------------------------------------------------------------------------- 3. live peaks (estimates)
+// ---------------------------------------------------------------------------------------------- 3. live peaks
 // von Mises of a 6-vector (xx yy zz xy yz zx), as fe_fields.vm_of
 const vm6 = (t) => {
   const d0 = t[0] - t[1], d1 = t[1] - t[2], d2 = t[2] - t[0];
   return Math.sqrt(0.5 * (d0 * d0 + d1 * d1 + d2 * d2) + 3 * (t[3] * t[3] + t[4] * t[4] + t[5] * t[5]));
 };
-// superposed field: the largest u over the basis record's probes (fe_stress.js _basisRec: up to 256 evenly spaced
-// vertices), probes on a flagged vertex (not converged, held) left out as the server's kept-vertex mask does
-export function supPeakProbes(basis, flags, weights) {
-  const P = basis?.probe;
-  if (!P) return null;
-  const K = basis.K, t = new Float64Array(6);
-  let best = 0;
-  for (let i = 0; i < P.idx.length; i++) {
-    if (flags && flags[P.idx[i]] !== 0) continue;
-    t.fill(0);
-    for (let k = 0; k < K; k++) for (let c = 0; c < 6; c++) t[c] += weights[k] * P.s[(i * K + k) * 6 + c];
-    const u = vm6(t) * basis.invAllow;
-    if (u > best) best = u;
+const half = (h) => {
+  const s = h & 0x8000 ? -1 : 1, e = (h & 0x7c00) >> 10, f = h & 0x03ff;
+  if (e === 0) return s * 6.103515625e-5 * (f / 1024);
+  if (e === 31) return f ? NaN : s * Infinity;
+  return s * 2 ** (e - 15) * (1 + f / 1024);
+};
+// <a, b>_M with vM^2(s) = s^T M s (fe_fields._M: 1 / -0.5 on the normal block, 3 on the shears)
+const dotM = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 0.5 * (a[0] * b[1] + a[1] * b[0] + a[1] * b[2] + a[2] * b[1] + a[0] * b[2] + a[2] * b[0])
+  + 3 * (a[3] * b[3] + a[4] * b[4] + a[5] * b[5]);
+
+// Superposed field, EXACT over the vertices the page holds (fe_fields.gram / peak_u): the K x K products <s_i, s_j>_M of
+// every kept vertex (finite, flag 0: not converged and held vertices out, as the server's kept-vertex mask) built once
+// per basis record from its half-float bits (fe_stress.js basisTextureFromBits layout), then per call one small sum
+// per vertex. Cached on the record.
+export function supGram(basis, flags) {
+  if (basis._gram) return basis._gram;
+  const K = basis.K, n = basis.n, d = basis.bits, P = (K * (K + 1)) / 2;
+  const G = new Float32Array(n * P), s = Array.from({ length: K }, () => new Float64Array(6));
+  let m = 0;
+  for (let v = 0; v < n; v++) {
+    if (flags && flags[v] !== 0) continue;
+    let ok = true;
+    for (let k = 0; k < K && ok; k++) {
+      const o = 4 * (v * 2 * K + 2 * k);
+      for (let c = 0; c < 3; c++) { s[k][c] = half(d[o + c]); s[k][3 + c] = half(d[o + 4 + c]); }
+      for (let c = 0; c < 6; c++) if (!Number.isFinite(s[k][c])) ok = false;
+    }
+    if (!ok) continue;
+    let p = 0;
+    for (let i = 0; i < K; i++) for (let j = i; j < K; j++) G[m * P + p++] = (i === j ? 1 : 2) * dotM(s[i], s[j]);
+    m++;
   }
-  return best;
+  basis._gram = { G, n: m, P, K };
+  return basis._gram;
 }
-// moving field: the largest of the moving record's outline-line u (fe_moving.js mvU over MV_OUTLINE_N vertices), the
-// lines on a flagged vertex left out. mvU is passed in (this file imports nothing).
-export function mvPeakProbes(mv, flags, pins, mvU) {
-  if (!mv?.lines) return null;
-  const u = mvU(mv.meta, mv.lines, pins, mv.invAllow);
+export function supPeak(basis, flags, weights) {
+  if (!basis?.bits) return null;
+  const g = supGram(basis, flags), { G, P, K } = g, phi = new Float64Array(P);
+  let p = 0;
+  for (let i = 0; i < K; i++) for (let j = i; j < K; j++) phi[p++] = weights[i] * weights[j];
   let best = 0;
-  for (let i = 0; i < u.length; i++) {
-    if (flags && flags[mv.lines[i].v] !== 0) continue;
-    if (u[i] > best) best = u[i];
+  for (let v = 0; v < g.n; v++) {
+    let u2 = 0;
+    for (let q = 0; q < P; q++) u2 += phi[q] * G[v * P + q];
+    if (u2 > best) best = u2;
   }
+  return Math.sqrt(best) * basis.invAllow;
+}
+
+// Moving field: the peak over a candidate set of vertices. Built once per moving record: every kept vertex is decoded
+// (fe_moving.js mvLines, in chunks) and evaluated for a unit pin at every `stride`-th station of every load path; the
+// `top` highest vertices of each such pin, and the record's outline lines, are the candidates. Per call: mvU over the
+// candidates with the live pins. An estimate (a pin set mixing several paths may peak elsewhere): its gap to the
+// server's exact peak is measured at the timeline samples (docs/handoffs/TOY-FE.md). mvLines and mvU are passed in.
+export function mvCandidates(mv, flags, scaling, mvLines, mvU, { stride = 2, top = 24, chunk = 2048 } = {}) {
+  if (mv._cand) return mv._cand;
+  const meta = mv.meta, n = meta.n_vertices, last = meta.n_fine - 1;
+  const cBuf = mv.tex.coarse.tex.image.data.buffer, fBuf = mv.tex.fine.tex.image.data.buffer, row = mv.attrRow.array;
+  const probes = [];
+  for (const ld of scaling.loads || []) {
+    const p = ld.path || {}, s0 = Number(p.station0 ?? 0), np = Math.max(1, Math.trunc(Number(p.n ?? 1)));
+    for (let i = 0; i < np; i += stride) probes.push([[Math.min(s0 + i, last), 1.0]]);
+    if ((np - 1) % stride) probes.push([[Math.min(s0 + np - 1, last), 1.0]]);
+  }
+  const best = probes.map(() => []); // per probe: [u, v] sorted descending, at most `top`
+  for (let a = 0; a < n; a += chunk) {
+    const verts = [];
+    for (let v = a; v < Math.min(n, a + chunk); v++) if (!flags || flags[v] === 0) verts.push(v);
+    if (!verts.length) continue;
+    const lines = mvLines(meta, cBuf, fBuf, row, verts);
+    probes.forEach((pins, k) => {
+      const u = mvU(meta, lines, pins, 1.0), b = best[k];
+      for (let i = 0; i < u.length; i++) {
+        if (b.length === top && u[i] <= b[top - 1][0]) continue;
+        let j = b.length < top ? b.length : top - 1;
+        if (b.length < top) b.push(null);
+        while (j > 0 && b[j - 1][0] < u[i]) { b[j] = b[j - 1]; j--; }
+        b[j] = [u[i], verts[i]];
+      }
+    });
+  }
+  const set = new Set(mv.lines.map((L) => L.v).filter((v) => !flags || flags[v] === 0));
+  for (const b of best) for (const [, v] of b) set.add(v);
+  const verts = [...set].sort((x, y) => x - y);
+  mv._cand = { lines: mvLines(meta, cBuf, fBuf, row, verts), n: verts.length, probes: probes.length };
+  return mv._cand;
+}
+export function mvPeak(mv, flags, scaling, pins, mvLines, mvU) {
+  if (!mv?.tex) return null;
+  const c = mvCandidates(mv, flags, scaling, mvLines, mvU);
+  const u = mvU(mv.meta, c.lines, pins, mv.invAllow);
+  let best = 0;
+  for (let i = 0; i < u.length; i++) if (u[i] > best) best = u[i];
   return best;
 }
 

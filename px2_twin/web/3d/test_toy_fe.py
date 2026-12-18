@@ -193,11 +193,12 @@ PEAK_JS = r"""(async (req) => {
     }
     if (!fd) { out[f.id] = { missing: true }; continue; }
     let worstAbs = 0, worstRel = 0, n = 0, above = 0, at = null;
+    const t0 = performance.now();
     for (let i = 0; i < p.samples.length; i++) {
       const e = sc.fields[f.id]?.samples?.[i];
       if (!e || typeof e.u_peak_live !== 'number' || !(e.status === 'scaled' || e.status === 'past_yield')) continue;
-      const u = f.scaling.mode === 'moving' ? (e.pins?.length ? F.mvPeakProbes(fd.moving, fd.flags, e.pins, MV.mvU) : null)
-        : F.supPeakProbes(fd.basis, fd.flags, e.weights);
+      const u = f.scaling.mode === 'moving' ? (e.pins?.length ? F.mvPeak(fd.moving, fd.flags, f.scaling, e.pins, MV.mvLines, MV.mvU) : null)
+        : F.supPeak(fd.basis, fd.flags, e.weights);
       if (u === null) continue;
       n++;
       const d = u - e.u_peak_live;
@@ -206,7 +207,7 @@ PEAK_JS = r"""(async (req) => {
       const r = e.u_peak_live > 0.02 ? Math.abs(d) / e.u_peak_live : 0;
       if (r > worstRel) worstRel = r;
     }
-    out[f.id] = { mode: f.scaling.mode, level: fd.level || null, n, worstAbs, worstRel, above, at };
+    out[f.id] = { mode: f.scaling.mode, level: fd.level || null, n, worstAbs, worstRel, above, at, cand: fd.moving?._cand?.n ?? null, nv: fd.u.length, ms: performance.now() - t0 };
   }
   return out;
 })(%REQ%)"""

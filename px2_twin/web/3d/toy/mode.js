@@ -43,8 +43,8 @@ import { scriptFrame } from "./perf_play.js";
 import { ShotPlay, shotConstants, shotHudData, keyOf, label as boltLabel, BLOCKED } from "./shot_play.js";
 import { SLOWMO, DEFAULT_SLOWMO, EA_KN } from "../shot.js";
 import { renderHud, checksSummary } from "../hud.js";
-import { liveScales, feSample, timelineHolder, noDataEntry, supPeakProbes, mvPeakProbes, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
-import { mvU } from "../fe_moving.js";
+import { liveScales, feSample, timelineHolder, noDataEntry, supPeak, mvPeak, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
+import { mvU, mvLines } from "../fe_moving.js";
 import { LoadVector, LivePeaks, latchWindow, BOW_LOADS, putBowRow, playState, rowsOn, evaluate, liveBlock, shotPointLoads, MARK_FLIGHT, MARK_HELD, MARK_STATIC_FRICTION } from "./loads.js";
 
 export const LEVER_H_S = 50e-6; // the lever's fixed substep (TOY_PLAN section 5; the lever pack's constants.h_s)
@@ -632,11 +632,11 @@ export async function enterPlay(api) {
   const feOpts = { dry: false, peakSup: null, peakMv: null };
   feOpts.peakSup = (sum, w) => {
     const fd = api.feView()?.shownData(sum);
-    return fd?.basis && fd.basis.K === w.length ? supPeakProbes(fd.basis, fd.flags, w) : null;
+    return fd?.basis && fd.basis.K === w.length ? supPeak(fd.basis, fd.flags, w) : null;
   };
   feOpts.peakMv = (sum, pins) => {
     const fd = api.feView()?.shownData(sum);
-    return fd?.moving ? mvPeakProbes(fd.moving, fd.flags, pins, mvU) : null;
+    return fd?.moving ? mvPeak(fd.moving, fd.flags, sum.scaling, pins, mvLines, mvU) : null;
   };
   const CHAIN_CH = ["hook_N", "midarm_N", "hand_N", "slot_front_N", "slot_rear_N"]; // fe_fields.CARRIAGE_CHANNELS
   const chainAcc = (sum) => (LEVER_CHAIN.includes(sum.part_dir) ? { level: "approximate", note: LEVER_CHAIN_NOTE } : null);
