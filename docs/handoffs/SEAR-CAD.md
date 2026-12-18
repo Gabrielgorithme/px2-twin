@@ -44,7 +44,8 @@ beside where it matters), Wide Monte Carlo for the latch rows.
 | Pull floor (517 N μ0.05) | ≥ 15 N | 19.96 N | 17.36 N (12 draws) | 19.96 / 17.36 | pass, 2.4 N (sample) | simulated |
 | Pull cap (600 N μ0.30 upper) | ≤ 45 N | 36.23 N | ≈ 38 N (estimate, as SEAR-7075D) | 36.2 / ≈ 38 | pass, 7 N | simulated (twin nominal row) |
 | R3 engagement | 0.8-1.0 mm | 0.908 | 0.841-0.938 (12 draws) | same | pass, 0.041 mm (sample) | simulated |
-| Latch failure bound | — | — | 0 of 12: < 22 % (95 %); 0 of 300 would give < 1 % | 12 draws, no bound | **open: MC running** | simulated, exact binomial |
+| Latch failure bound (full twin draws) | — | — | 0 fails so far (bound 1 − 0.05^(1/n): 0 of 300 → < 1.0 %) | 12 draws, < 22 % | **open: 300-draw MC running** (n in `latch_rows.json`) | simulated, exact binomial |
+| Latch failure rate, surrogate (interim) | — | — | creep or floor fails in 0.081 % of 200 000 Wide builds at a fixed rest (creep 0.065 %, floor 0.016 %); 0 % once the rest is set per build on the eccentric bushes | — | estimate; R3 not resolved by it (error 0.084 mm) | estimate: linear response from the twin's 30 Wide corners, checked on 19 full draws (creep ≤ 0.008°, floor ≤ 0.9 N) |
 | Common cutter offset ±0.05 on sear and trigger | rows above | creep 3.293 / floor 19.97 / R3 0.9079 at both signs | — | not run | no effect (0.000°): the latch contacts are the steel nose dowel, the bush and the release block, which the 7075 outline offset does not move | simulated |
 | S12 pivot bore, 600 N, boss 0.15, face-following mask | 460 MPa | **pending (Winder)**; estimate 427 (412.1 × pivot reaction 1319/1274) | pending: boss 0.12 + hold y 6.0 + play 0.008 / 0.015 | 412.1 (face mask) / 453-469 (×1.10 estimate) | open | simulated (CalculiX 3D), queued |
 | S12 at 25k (517 N), F3's measure | 369.8 MPa | pending; estimate p1 250 (u 0.68), von Mises 368 (u 0.99) | pending | not reported | open (see §A4) | estimate |
@@ -65,7 +66,9 @@ beside where it matters), Wide Monte Carlo for the latch rows.
 | Lock-pin hole edge, 25k | 369.8 MPa | 62.9 | ← | 63 | pass, u 0.17 | hand |
 | Trigger pivot pin bending, 600 stiff | 1300 MPa | 551.3 | ← | 551 | pass, u 0.42 | hand |
 | Trigger pivot plate-hole bearing (t 2.0 assumed), 600 stiff | — | 76.1 MPa | ← | 76 | pass | hand, assumed plate t |
-| Hook channel end, 600 N (913.7 N stop) start / deep | 460 MPa | **275.5** (301.6 /1000 N, conv. +3.2 %) / pending | — | 271 / 335 | start pass, u 0.60 | simulated (CalculiX 2D, `hook_fe.py --coarse`) |
+| Hook channel end, 600 N (913.7 N stop) start / deep | 460 MPa | **275.5 / 341.5** (301.6 / 373.8 per 1000 N, conv. +3.2 % each) | — | 271 / 335 | pass, u 0.60 / 0.74 | simulated (CalculiX 2D, `hook_fe.py --coarse`) |
+| Hook channel end, 408 N stiff, 25k (681.6 N), deep | 369.8 MPa | 254.8 | — | 250 | pass, u 0.69 | simulated |
+| Hook channel end, liner 2× stiff: 600 N (1199 N) / 408 N (894 N), deep | 460 / 369.8 MPa | 448 / 334 | — | not run | pass, u 0.97 / 0.90 | simulated (FE per 1000 N × stop force) |
 | Hook channel end, fast pull 2 ms (ψ −7.94) | 460 MPa | pending | — | not run | open | simulated |
 | Hook clearances: centre plate / cheeks S3 | ≥ 0.2 mm | 1.205 / 1.427 | 0.929 / 1.151 | 0.84 (S3) / 0.56 | pass | simulated sweeps (`hook.py`) + stack |
 | Hook vs bush S2 / open rest (any trigger) | ≥ 0.2 mm | 0.575 / 0.525 | 0.299 / 0.249 | 0.61 / 0.54 → 0.33 / 0.26 | pass, 0.05 mm | simulated + stack |
@@ -111,7 +114,7 @@ stop_dyn at the new axle and rest: strains and forces within 0.5 % of SEAR-7075D
 - **Liner 2× stiffer than the stiff reel:** 408 N 894 N (×1.32), 600 N 1199 N. Ø2 axle at 408 N (700 MPa at 25k): 673 at
   1.5×, 702 at 1.67×, 755 at 2× → **the liner must stay below ≈ 1.65× the stiff reel's modulus**; the dent of the
   1.65× liner at 408 N is ≈ 0.75 mm against 0.92 mm on the stiff reel (bench test 1). Needles pass (s0 2.88 / 2.15); hook
-  at 2× scales ×1.31 from its FE row (pending).
+  at 2× (deep contact): 448 MPa at 600 N (u 0.97), 334 at 408 N (u 0.90 at 25k).
 - **Trigger at impact 2.0..19.87°:** the first contact angle does not depend on the trigger (the liner is concentric with
   its pivot); the contact point moves with it: ψ = −17.8 + θ_trigger (±1°). Straight floor to ψ −2.35 (θ ≤ 15.5°),
   channel end at −0.35 (θ ≤ 17.5°). Reaching 15.5° at impact means pulling 13° past the break in ≈ 1 ms: not possible
@@ -179,7 +182,14 @@ R3 0.841-0.938); TRIG-CHK1's 30 one-at-a-time Wide corners; the common cutter of
 variable, written by `pivot3d.py disp` once a run is cached). Failure bound: exact binomial, one-sided 95 % (0 of n →
 1 − 0.05^(1/n): 0 of 300 < 1.0 %). Rows in `latch_rows.json` (`latch_cad.py table`).
 
-Second variant (rest set per draw on the existing eccentric bushes) and the p3d nominal pair are not run yet (Next steps).
+Interim surrogate (`latch_cad.py surrogate` → `latch_surrogate.json`, estimate): a piecewise-linear response from the
+30 one-at-a-time Wide corners (twin), checked against the full draws run so far (19: creep within 0.008°, floor within
+0.9 N, R3 within 0.084 mm, so R3 is not resolved by it), sampled 200 000 times: creep above 4.0° in 0.065 % of builds,
+floor below 15 N in 0.016 %, together 0.081 % at a fixed rest. Along the rest the floor moves 7.2 N per degree of creep
+(SEAR-7075D grid), so a build fails both only if floor − 7.2 creep < −13.8: none of the 200 000 does, i.e. **every
+failing build is fixed by re-setting its rest on the eccentric bushes** (variant 2, by surrogate). 300 full draws can
+only bound the rate below 1 %; the surrogate says the tail is ≈ 0.1 %. The full-twin per-draw-rest variant and the p3d
+nominal pair are not run yet (Next steps).
 The bench quantity for the per-draw rest: the creep is linear in the rest (SEAR-7075D: floor − 5.5 × creep constant;
 +0.3° rest → +0.30° creep, +2.1 N floor), so the rest is set by the measured break angle on the bench (dial on the
 trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).

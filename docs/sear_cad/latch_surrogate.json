@@ -1,8 +1,8 @@
 {
  "_labels": "estimate: linear surrogate of the latch twin (simulated corners), checked against full draws",
- "corners_used": 22,
+ "corners_used": 30,
  "of_corners": 30,
- "full_draws_checked": 12,
+ "full_draws_checked": 19,
  "nominal": {
   "creep": 3.293,
   "floor": 19.96,
@@ -11,114 +11,166 @@
  },
  "check_errors": [
   {
-   "creep": -0.144,
-   "floor": -0.8115,
-   "R3lo": -0.0111,
-   "R3hi": -0.0111
+   "creep": -0.0,
+   "floor": -0.0034,
+   "R3lo": -0.0119,
+   "R3hi": -0.0119
   },
   {
-   "creep": -0.3199,
-   "floor": -2.185,
-   "R3lo": -0.0527,
-   "R3hi": -0.0527
+   "creep": -0.0004,
+   "floor": -0.0184,
+   "R3lo": -0.0315,
+   "R3hi": -0.0315
   },
   {
-   "creep": 0.0359,
-   "floor": 0.4234,
-   "R3lo": 0.001,
-   "R3hi": 0.001
+   "creep": 0.0,
+   "floor": 0.0525,
+   "R3lo": -0.0102,
+   "R3hi": -0.0102
   },
   {
-   "creep": 0.1609,
-   "floor": 0.8545,
-   "R3lo": 0.0231,
-   "R3hi": 0.0231
+   "creep": 0.0004,
+   "floor": 0.0539,
+   "R3lo": -0.0186,
+   "R3hi": -0.0186
   },
   {
-   "creep": -0.1528,
-   "floor": -0.7466,
-   "R3lo": 0.0349,
-   "R3hi": 0.0349
+   "creep": 0.0027,
+   "floor": 0.0759,
+   "R3lo": 0.0421,
+   "R3hi": 0.0421
   },
   {
-   "creep": -0.0525,
-   "floor": -0.2274,
-   "R3lo": 0.0059,
-   "R3hi": 0.0059
+   "creep": 0.0025,
+   "floor": 0.0551,
+   "R3lo": 0.0014,
+   "R3hi": 0.0014
   },
   {
-   "creep": -0.2382,
-   "floor": -1.4767,
-   "R3lo": 0.0588,
-   "R3hi": 0.0588
+   "creep": 0.0017,
+   "floor": 0.1017,
+   "R3lo": 0.0728,
+   "R3hi": 0.0728
   },
   {
-   "creep": 0.1031,
-   "floor": 0.7444,
-   "R3lo": 0.0169,
-   "R3hi": 0.0169
+   "creep": -0.0003,
+   "floor": 0.0481,
+   "R3lo": 0.0,
+   "R3hi": 0.0
   },
   {
-   "creep": 0.1031,
-   "floor": 0.7997,
-   "R3lo": 0.0177,
-   "R3hi": 0.0177
+   "creep": 0.0025,
+   "floor": -0.0005,
+   "R3lo": -0.0001,
+   "R3hi": -0.0001
   },
   {
-   "creep": -0.0622,
-   "floor": -0.2943,
-   "R3lo": -0.009,
-   "R3hi": -0.009
+   "creep": 0.0045,
+   "floor": -0.0745,
+   "R3lo": -0.0067,
+   "R3hi": -0.0067
   },
   {
-   "creep": 0.2441,
-   "floor": 1.5973,
-   "R3lo": 0.0393,
-   "R3hi": 0.0393
+   "creep": 0.008,
+   "floor": -0.0664,
+   "R3lo": -0.0001,
+   "R3hi": -0.0001
   },
   {
-   "creep": 0.1078,
-   "floor": 0.7841,
-   "R3lo": 0.0179,
-   "R3hi": 0.0179
+   "creep": -0.0006,
+   "floor": 0.0358,
+   "R3lo": -0.0049,
+   "R3hi": -0.0049
+  },
+  {
+   "creep": 0.0022,
+   "floor": 0.8988,
+   "R3lo": 0.0841,
+   "R3hi": 0.0841
+  },
+  {
+   "creep": 0.0041,
+   "floor": -0.0191,
+   "R3lo": -0.0039,
+   "R3hi": -0.0039
+  },
+  {
+   "creep": -0.0028,
+   "floor": 0.7986,
+   "R3lo": 0.0002,
+   "R3hi": 0.0002
+  },
+  {
+   "creep": -0.0022,
+   "floor": 0.0508,
+   "R3lo": -0.0031,
+   "R3hi": -0.0031
+  },
+  {
+   "creep": -0.0018,
+   "floor": 0.0935,
+   "R3lo": 0.0118,
+   "R3hi": 0.0118
+  },
+  {
+   "creep": 0.0018,
+   "floor": 0.067,
+   "R3lo": -0.0333,
+   "R3hi": -0.0333
+  },
+  {
+   "creep": 0.003,
+   "floor": -0.0091,
+   "R3lo": -0.0261,
+   "R3hi": -0.0261
   }
  ],
  "rows": {
   "creep": {
-   "min": 2.7834,
-   "max": 3.8388,
-   "p0.1": 2.8743,
-   "p99.9": 3.7144,
-   "max_check_error": 0.3199,
-   "fails_with_check_error_margin": 576,
+   "min": 2.3403,
+   "max": 4.2418,
+   "p0.1": 2.6147,
+   "p99.9": 3.977,
+   "max_check_error": 0.008,
+   "fails_with_check_error_margin": 152,
    "of": 200000
   },
   "floor": {
-   "min": 17.2493,
-   "max": 22.721,
-   "p0.1": 17.7596,
-   "p99.9": 22.143,
-   "max_check_error": 2.185,
-   "fails_with_check_error_margin": 0,
+   "min": 13.9364,
+   "max": 26.236,
+   "p0.1": 15.6194,
+   "p99.9": 24.3418,
+   "max_check_error": 0.8988,
+   "fails_with_check_error_margin": 451,
    "of": 200000
   },
   "R3lo": {
-   "min": 0.8306,
-   "max": 0.9799,
-   "p0.1": 0.8432,
-   "p99.9": 0.9639,
-   "max_check_error": 0.0588,
-   "fails_with_check_error_margin": 2969,
+   "min": 0.7541,
+   "max": 0.9994,
+   "p0.1": 0.797,
+   "p99.9": 0.9755,
+   "max_check_error": 0.0841,
+   "fails_with_check_error_margin": 73621,
    "of": 200000
   },
   "R3hi": {
-   "min": 0.8306,
-   "max": 0.9799,
-   "p0.1": 0.8432,
-   "p99.9": 0.9639,
-   "max_check_error": 0.0588,
-   "fails_with_check_error_margin": 9754,
+   "min": 0.7541,
+   "max": 0.9994,
+   "p0.1": 0.797,
+   "p99.9": 0.9755,
+   "max_check_error": 0.0841,
+   "fails_with_check_error_margin": 47243,
    "of": 200000
+  },
+  "joint": {
+   "creep_or_floor_fails": 162,
+   "of": 200000,
+   "rate_pct": 0.081,
+   "rest_adjust_N_per_deg": 7.18,
+   "no_rest_fixes_it": 0,
+   "rest_shift_needed_deg_p99.9": 0.0,
+   "creep_fails_raw": 130,
+   "floor_fails_raw": 32
   }
  }
 }

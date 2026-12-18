@@ -277,6 +277,17 @@ def surrogate(n=200000, seed=7):
         res[q] = {"min": round(float(v.min()), 4), "max": round(float(v.max()), 4), "p0.1": round(float(np.percentile(v, 0.1)), 4),
                   "p99.9": round(float(np.percentile(v, 99.9)), 4), "max_check_error": e,
                   "fails_with_check_error_margin": fails, "of": n}
+    cr = np.array([p_["creep"] for p_ in P])
+    fl = np.array([p_["floor"] for p_ in P])
+    anyf = (cr > 4.0) | (fl < 15.0)
+    # variant 2, the rest re-set per build on the eccentric bushes: along the rest, floor moves 7.2 N per deg of creep
+    # (SEAR-7075D nominal grid, rest -1.40 -> -1.55: +0.149 deg, +1.07 N); a rest exists iff floor - 7.2 creep >= 15 - 28.8
+    k = 1.07 / 0.149
+    infeasible = (fl - k * cr) < (15.0 - k * 4.0)
+    res["joint"] = {"creep_or_floor_fails": int(anyf.sum()), "of": n, "rate_pct": round(100 * float(anyf.mean()), 3),
+                    "rest_adjust_N_per_deg": round(k, 2), "no_rest_fixes_it": int(infeasible.sum()),
+                    "rest_shift_needed_deg_p99.9": round(float(np.percentile(np.maximum(cr - 4.0, 0) / 1.0, 99.9)), 3),
+                    "creep_fails_raw": int((cr > 4.0).sum()), "floor_fails_raw": int((fl < 15.0).sum())}
     out = {"_labels": "estimate: linear surrogate of the latch twin (simulated corners), checked against full draws",
            "corners_used": len(terms), "of_corners": len(corners), "full_draws_checked": len(check), "nominal": y0,
            "check_errors": check, "rows": res}
