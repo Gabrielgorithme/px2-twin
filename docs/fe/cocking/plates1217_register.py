@@ -105,3 +105,30 @@ def record_cock() -> None:
         return
     d["solves"]["outplate_v2_glb_rear_stop_e40"] = results_entry(fe.load(RES["outplate_v2_glb_rear_stop_e40_1217"]["key"]), s)
     p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+
+def record_handle() -> None:
+    """docs/fe/handle/fe_handle_results.json: solves.midplate2_latched_517_mu030 becomes the 12-17 solve (the
+    registered field); its not_converged record (nut-pin bore) keeps centre and radius with the new passes' values."""
+    slot = "midplate2_latched_517_mu030_1217"
+    if slot not in RES:
+        print("MidPlate2 not solved yet: results not recorded", flush=True)
+        return
+    p = REPO / "docs" / "fe" / "handle" / "fe_handle_results.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    s = d["solves"]["midplate2_latched_517_mu030"]
+    if s["key"] == RES[slot]["key"]:
+        return
+    r = fe.load(RES[slot]["key"])
+    d["solves"]["midplate2_latched_517_mu030"] = results_entry(r, s)
+    for regs in d.get("not_converged", {}).values():
+        for nc in regs:
+            if nc.get("source_study") == "midplate2_latched_517_mu030":
+                nc["values_MPa"] = r["peaks_by_pass"]
+                nc["note"] = nc.get("note", "") + f" [12-17 re-solve {r['key']}: {r['change_pct']:+.1f} % on the last pass]"
+    p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__" and "--dry" not in sys.argv:
+    record_cock()
+    record_handle()
