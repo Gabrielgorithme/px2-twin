@@ -36,7 +36,9 @@ OLD = {"outplate_v2_glb_rear_stop_e40_1217": {"fe_key": "e6f80d901bc044cb", "pea
                                               "peak_at_B": [-185.054, 11.534, 8.994]},
        "midplate2_latched_517_mu030_1217": {"fe_key": "73f635ec9622edba", "peak_vm_MPa": 152.62,
                                             "peak_at_B": [-186.34, 8.84, 14.543], "converged": False,
-                                            "change_pct": 10.92}}
+                                            "change_pct": 10.92},
+       "outplate_v2_glb_rear_stop_e40_1217_masked": {"fe_key": "e6f80d901bc044cb", "peak_vm_MPa": 119.1,
+                                                     "note": "12-09 field's highest value outside the flank ball"}}
 
 
 def outplate_case_1217() -> dict:
@@ -63,6 +65,22 @@ def outplate_case_1217() -> dict:
     )
 
 
+# LIMB-TWIN session 7: on the 12-17 plate the rear slot flank (the 12-09 entry's not_converged ball, the load-patch
+# edge) is no longer the only hot spot: the boss STOPS-CAD added round the moved hole (-192.0, 22.4) meets the top edge
+# z 23.0 in a re-entrant corner at about (-188.7, 10.6, 23.1), 143.7 MPa on aa3c84f446506585 where no refinement or
+# two-density check reached. Same case with the flank ball masked, so the peak search and its two-density check
+# land on the next peak (the corner).
+FLANK_BALL = {"where": "rear slot flank load-patch edge (12-09 FE-COCK entry's ball)", "at_B": [-185.054, 11.534, 8.994],
+              "radius_mm": 1.47}
+
+
+def outplate_case_1217_masked() -> dict:
+    c = outplate_case_1217()
+    c["name"] = "outplate_v2_glb_rear_stop_e40_1217_masked"
+    c["not_converged"] = [dict(FLANK_BALL)]
+    return c
+
+
 def midplate2_case_1217() -> dict:
     c = H.midplate2_case("latched", H.latch_pin_forces("517_mu030"), H.hand_force())
     c["name"] = "midplate2_latched_517_mu030_1217"
@@ -73,7 +91,8 @@ def midplate2_case_1217() -> dict:
 def main(where: str = "winder") -> dict:
     out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"mesh_set": MESH_SET, "cases": {}}
     for slot, case in (("outplate_v2_glb_rear_stop_e40_1217", outplate_case_1217()),
-                       ("midplate2_latched_517_mu030_1217", midplate2_case_1217())):
+                       ("midplate2_latched_517_mu030_1217", midplate2_case_1217()),
+                       ("outplate_v2_glb_rear_stop_e40_1217_masked", outplate_case_1217_masked())):
         r = fe.checkpoint_solve(CKPT, slot, case, where=where, quiet=True, timeout_s=7000.0)
         out["cases"][slot] = dict(
             key=r["key"], n_nodes=r.get("n_nodes"), peak_vm_MPa=round(float(r["peak_vm"]), 2),

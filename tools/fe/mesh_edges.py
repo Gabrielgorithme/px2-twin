@@ -44,10 +44,16 @@ _FUSED_RISER = ("FE body is the riser fused with its two retainers and two limb 
 # Parts whose solved body is a fused assembly larger than the twin part: only the boundary faces with all three
 # corners within CLIP_MM of the twin part's surface are drawn ("where it applies"). Every other part is drawn whole,
 # so the position check still sees any pose or transform error on it.
+# LIMB-TWIN 12-18: the trigger's solved body is FE-TRIG's trigger before TRIG-STOCK cut the channel and keyhole
+# (-2.2 % volume; its field stays that solve, re-placed by rotate_B, LIMB-TWIN decision 20): the uncut solid is larger
+# than the 12-17 twin trigger, so only its faces on the twin trigger are drawn, as for the fused bodies.
+_PRECUT_TRIGGER = ("FE body is FE-TRIG's trigger before TRIG-STOCK cut the channel and keyhole (LIMB-TWIN decision 20): "
+                   "the faces off the 12-17 trigger are dropped")
 CLIP_TO_TWIN = {
     "RiserLeft#1": _FUSED_RISER, "RiserRight#1": _FUSED_RISER,
     "LimbClamp#1": _FUSED_CLAMP, "MirrorLimbClamp#1": _FUSED_CLAMP,
     "LimbClamp_Lower#1": _FUSED_CLAMP, "MirrorLimbClamp1_Lower#1": _FUSED_CLAMP,
+    "TriggerLeft#1": _PRECUT_TRIGGER, "TriggerRight#1": _PRECUT_TRIGGER,
 }
 
 
@@ -70,6 +76,17 @@ def border_edge_count(tri: np.ndarray) -> int:
     key = e[:, 0].astype(np.int64) * (int(e.max()) + 1) + e[:, 1]
     _, cnt = np.unique(key, return_counts=True)
     return int((cnt == 1).sum())
+
+
+def nonmanifold_excess(tri: np.ndarray) -> int:
+    """Sum of (k - 2) over the edges used by k > 2 faces. A half model mirrored about its symmetry plane is non-manifold
+    where the solid touches the plane along a line only (LIMB-TWIN 12-18: one such edge on the 12-17 Tensioner's
+    dry-fire mesh, used by 4 faces): each face-edge use beyond two is not a new edge, so the closed-surface count
+    (3F + B)/2 is lowered by half this excess."""
+    e = np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
+    key = e[:, 0].astype(np.int64) * (int(e.max()) + 1) + e[:, 1]
+    _, cnt = np.unique(key, return_counts=True)
+    return int(np.clip(cnt - 2, 0, None).sum())
 
 
 def clip_to_twin(s: dict, twin_mesh) -> dict:
@@ -185,7 +202,9 @@ def export_mesh_edges(manifest_path: Path | None = None, mesh_set: str | None = 
                 m = _write_mesh(root, s)
                 nb = border_edge_count(s["tri"])
                 m["n_border_edges"] = nb
-                m["edges_expected"] = (3 * s["n_faces"] + nb) // 2
+                nx = nonmanifold_excess(s["tri"])
+                m["n_nonmanifold_excess"] = nx
+                m["edges_expected"] = (3 * s["n_faces"] + nb - nx) // 2
                 if part in CLIP_TO_TWIN:
                     m["clipped_to_twin"] = dict(within_mm=CLIP_MM, faces_kept=int(s["n_faces"]),
                                                 faces_solved=s["n_faces_solved"], why=CLIP_TO_TWIN[part])
