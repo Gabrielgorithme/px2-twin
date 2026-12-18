@@ -220,3 +220,84 @@ def test_cache_memory_disk_and_timings(client, service, tmp_path):
         return
     assert t_new < 30.0 and t_hit < 1.0
 
+
+
+# ---- TWIN-SPEED: binaries pre-compressed once, /api/fe_fields kept by its file signature -----------------------------
+
+
+@pytest.fixture()
+def plain_client(monkeypatch, tmp_path):
+    monkeypatch.setenv("PX2_TWIN_WARM", "0")
+    monkeypatch.setenv("PX2_TWIN_GZ_CACHE", str(tmp_path / "gz"))
+    return TestClient(app)
+
+
+def test_binaries_are_served_precompressed_from_a_cache(plain_client, tmp_path):
+    """px2.glb: gzip bytes stored once (keyed on size and mtime), the same file bytes after decoding, raw to a client
+    that does not take gzip; small FE binaries are not gzipped on the fly; JSON still is."""
+    from px2_twin.twin.fe_fields import active_mesh_info
+
+    ms = active_mesh_info()["mesh_set"]
+    url = f"/web/3d/meshes/{ms}/px2.glb"
+    from px2_twin.core.paths import WEB_DIR
+
+    raw = (WEB_DIR / "3d" / "meshes" / ms / "px2.glb").read_bytes()
+    r1 = plain_client.get(url, headers={"Accept-Encoding": "gzip"})
+    assert r1.status_code == 200 and r1.headers["content-encoding"] == "gzip" and r1.content == raw
+    assert int(r1.headers["content-length"]) < 0.6 * len(raw)
+    assert "accept-encoding" in r1.headers["vary"].lower() and r1.headers["cache-control"] == "no-cache"
+    stored = list((tmp_path / "gz").glob("*.gz"))
+    assert len(stored) == 1
+    m0 = stored[0].stat().st_mtime_ns
+    r2 = plain_client.get(url, headers={"Accept-Encoding": "gzip"})
+    assert r2.content == raw and stored[0].stat().st_mtime_ns == m0 and len(list((tmp_path / "gz").glob("*"))) == 1
+    assert plain_client.get(url, headers={"Accept-Encoding": "gzip", "If-None-Match": r2.headers["etag"]}).status_code == 304
+    r3 = plain_client.get(url, headers={"Accept-Encoding": "identity"})
+    assert "content-encoding" not in r3.headers and r3.content == raw and r3.headers["etag"] != r2.headers["etag"]
+    # a small FE binary (application/octet-stream) goes raw: no on-the-fly gzip of binaries
+    fields = plain_client.get("/api/fe_fields").json()["fields"]
+    small = next(f["urls"]["vm"] for f in fields if f["part_dir"] == "25mm_Limb")
+    rs = plain_client.get(small, headers={"Accept-Encoding": "gzip"})
+    assert rs.status_code == 200 and "content-encoding" not in rs.headers
+    rj = plain_client.get("/web/3d/viewer.js", headers={"Accept-Encoding": "gzip"})  # text still gzipped (level 5)
+    assert rj.status_code == 200 and rj.headers["content-encoding"] == "gzip"
+
+
+def test_fe_fields_answer_is_cached_and_a_changed_file_changes_it(plain_client, monkeypatch, tmp_path):
+    """/api/fe_fields: the same JSON as discover_fe_fields, built once per (file signature, query); a changed FE meta
+    file changes the signature and so the answer."""
+    import shutil
+
+    from fastapi.encoders import jsonable_encoder
+
+    import px2_twin.api.server as server
+    from px2_twin.twin import fe_fields as fef
+
+    base = tmp_path / "fe_fields"
+    shutil.copytree(fef.FE_FIELDS_DIR / "25mm_Limb", base / "25mm_Limb")
+    monkeypatch.setattr(fef, "FE_FIELDS_DIR", base)
+    monkeypatch.setattr(server, "_FE_SIG", [0.0, None])
+    monkeypatch.setattr(server, "_FE_LIST_CACHE", {})
+    calls = []
+    real = fef.discover_fe_fields
+    monkeypatch.setattr(fef, "discover_fe_fields", lambda **kw: calls.append(kw) or real(**kw))
+
+    a = plain_client.get("/api/fe_fields", headers={"Accept-Encoding": "gzip"})
+    assert a.headers["content-encoding"] == "gzip"
+    assert a.json() == json.loads(json.dumps(jsonable_encoder(real())))
+    b = plain_client.get("/api/fe_fields", headers={"Accept-Encoding": "gzip"})
+    c = plain_client.get("/api/fe_fields", headers={"Accept-Encoding": "identity"})
+    assert len(calls) == 1 and b.content == a.content and c.json() == a.json() and "content-encoding" not in c.headers
+    plain_client.get("/api/fe_fields", params={"build": "p2_pick"})
+    assert len(calls) == 2  # the query is part of the key
+
+    meta = base / "25mm_Limb" / "brace_E35.json"
+    d = json.loads(meta.read_text(encoding="utf-8"))
+    d["label"] = "simulated (TWIN-SPEED test edit)"
+    meta.write_text(json.dumps(d), encoding="utf-8", newline="\n")
+    server._FE_SIG[0] = 0.0  # the signature's 10 s re-read window has passed
+    e = plain_client.get("/api/fe_fields").json()
+    assert len(calls) == 3
+    labels = {f["id"]: f["label"] for f in e["fields"]}
+    assert labels["25mm_Limb/brace_E35"] == "simulated (TWIN-SPEED test edit)"
+    assert e != a.json()

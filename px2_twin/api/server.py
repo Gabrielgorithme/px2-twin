@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import math
@@ -16,6 +17,10 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from starlette.datastructures import Headers
+from starlette.staticfiles import NotModifiedResponse
+
+from px2_twin.api import precompressed
 
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, apply_overrides, list_presets, load_preset
@@ -49,13 +54,33 @@ async def _lifespan(_app: FastAPI):
 
 app = FastAPI(title="PX2 Digital Twin", version="0.1.0", lifespan=_lifespan)
 ENGINE = TwinEngine()
-app.add_middleware(GZipMiddleware, minimum_size=1000)  # TWIN-6: the twin timeline is about 4.5 MB of JSON
+# TWIN-6: the twin timeline is about 4.5 MB of JSON. TWIN-SPEED: binaries are never gzipped on the fly (level 9 on
+# every request made px2.glb take 18-47 s on loopback); JSON and text at level 5; large binaries go pre-compressed.
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=precompressed.JSON_GZIP_LEVEL,
+                   exclude_content_types=precompressed.GZIP_EXCLUDED_TYPES)
+
 
 class _NoCacheStaticFiles(StaticFiles):
-    """Serve /web files with Cache-Control: no-cache so browsers revalidate ETag (304)."""
+    """Serve /web files with Cache-Control: no-cache so browsers revalidate ETag (304). TWIN-SPEED: px2.glb and the
+    other large binaries come from the pre-compressed cache (precompressed.py) to a client that accepts gzip."""
 
     async def get_response(self, path: str, scope) -> Response:
-        resp = await super().get_response(path, scope)
+        import anyio
+
+        resp = None
+        if scope["method"] in ("GET", "HEAD") and Path(path).suffix.lower() in precompressed.PRECOMPRESS_SUFFIXES:
+            try:
+                full_path, st = await anyio.to_thread.run_sync(self.lookup_path, path)
+            except (OSError, ValueError):
+                full_path, st = "", None
+            if st is not None and os.path.isfile(full_path):
+                req_headers = Headers(scope=scope)
+                resp = await anyio.to_thread.run_sync(
+                    lambda: precompressed.binary_response(full_path, req_headers, stat_result=st))
+                if self.is_not_modified(resp.headers, req_headers):
+                    resp = NotModifiedResponse(resp.headers)
+        if resp is None:
+            resp = await super().get_response(path, scope)
         resp.headers["Cache-Control"] = "no-cache"
         return resp
 
@@ -494,11 +519,30 @@ class FEScaleRequest(BaseModel):
 
 
 @app.get("/api/fe_fields")
-def fe_fields_list(mesh_set: str | None = None, build: str | None = None):
-    """Auto-discover all exported FE field cases under data/fe_fields/."""
+def fe_fields_list(request: Request, mesh_set: str | None = None, build: str | None = None):
+    """Auto-discover all exported FE field cases under data/fe_fields/. TWIN-SPEED: the answer (its JSON bytes and
+    their gzip) is kept by (_fe_files_signature(), mesh_set, build): rebuilding it took 10-30 s under load. The
+    signature covers every file the answer reads or stamps into a ?k= URL, so a changed FE file changes the answer
+    (within the signature's 10 s re-read)."""
+    from fastapi.encoders import jsonable_encoder
+
     from px2_twin.twin.fe_fields import discover_fe_fields
 
-    return discover_fe_fields(mesh_set=mesh_set, build=build)
+    key = (_fe_files_signature(), mesh_set, build)
+    hit = _FE_LIST_CACHE.get(key)
+    if hit is None:
+        body = JSONResponse(content=jsonable_encoder(discover_fe_fields(mesh_set=mesh_set, build=build))).body
+        hit = (body, gzip.compress(body, compresslevel=precompressed.JSON_GZIP_LEVEL, mtime=0))
+        while len(_FE_LIST_CACHE) >= 8:
+            _FE_LIST_CACHE.pop(next(iter(_FE_LIST_CACHE)))
+        _FE_LIST_CACHE[key] = hit
+    if "gzip" in request.headers.get("accept-encoding", "").lower():
+        return Response(content=hit[1], media_type="application/json",
+                        headers={"Content-Encoding": "gzip", "Vary": "Accept-Encoding"})
+    return Response(content=hit[0], media_type="application/json", headers={"Vary": "Accept-Encoding"})
+
+
+_FE_LIST_CACHE: dict[tuple, tuple[bytes, bytes]] = {}
 
 
 @app.post("/api/fe_fields/scale")
@@ -549,16 +593,19 @@ _FE_SIG: list = [0.0, None]
 
 
 def _fe_files_signature() -> tuple:
-    """Size and mtime of every field meta file and manifest (a re-exported field changes the key). Stat-ing the 320
-    files takes 0.3-0.4 s on a loaded PC, so the signature is re-read at most every 10 s."""
+    """Size and mtime of every field file, manifest and moving texture, and of the meshes' index (a re-exported field
+    changes the key; TWIN-SPEED: every file /api/fe_fields reads or stamps into a ?k= URL, .f32/.u16/.u32 and the
+    top-level moving textures included). Stat-ing the ~480 files takes 0.3-0.4 s on a loaded PC, so the signature is
+    re-read at most every 10 s."""
     import time
 
-    from px2_twin.twin.fe_fields import FE_FIELDS_DIR
+    from px2_twin.twin.fe_fields import FE_FIELDS_DIR, MESHES_DIR
 
     now = time.monotonic()
     if _FE_SIG[1] is None or now - _FE_SIG[0] > 10.0:
-        files = [*FE_FIELDS_DIR.glob("*/*.json"), *FE_FIELDS_DIR.glob("*/*.f16"), *FE_FIELDS_DIR.glob("manifest*.json"),
-                 *FE_FIELDS_DIR.glob("manifest.d/*.json")]
+        files = [f for f in (*FE_FIELDS_DIR.glob("*/*"), *FE_FIELDS_DIR.glob("*")) if f.is_file()]
+        if (MESHES_DIR / "index.json").is_file():
+            files.append(MESHES_DIR / "index.json")
         _FE_SIG[1] = tuple(sorted((f.name, f.parent.name, st.st_size, st.st_mtime_ns) for f in files for st in (f.stat(),)))
         _FE_SIG[0] = now
     return _FE_SIG[1]
@@ -598,4 +645,5 @@ def fe_field_file(rel_path: str, request: Request):
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     media = "application/json" if target.suffix.lower() == ".json" else "application/octet-stream"
     headers = {"Cache-Control": "public, max-age=31536000, immutable"} if "k" in request.query_params else None
-    return FileResponse(str(target), media_type=media, headers=headers)
+    # TWIN-SPEED: the large textures and arrays go from the pre-compressed cache (once per file version)
+    return precompressed.binary_response(target, request.headers, media_type=media, headers=headers)

@@ -36,6 +36,13 @@ def test_energy_conserved_154_and_dry_fire(ctx):
         assert math.isclose(total, 19.567, abs_tol=2e-3), (gr, total, part)
 
 
+def test_energy_conserved_190(ctx):
+    """BOLT-190: the same conservation check at the 190 gr design bolt (154 gr stays as the regression row above)."""
+    r = simulate(ctx["f"], 190.0 * GRAIN_G, 19.567, X_L)
+    assert r.energy_residual_max_J <= 1e-3 * 19.567, r.energy_residual_max_J
+    assert math.isclose(sum(r.exit_partition_J.values()), 19.567, abs_tol=2e-3), r.exit_partition_J
+
+
 def test_time_step_halved_twice(ctx):
     f = ctx["f"]
     out = [simulate(f, 250 * GRAIN_G, 19.567, X_L, dt_us=dt) for dt in (1.0, 0.5, 0.25)]
@@ -91,6 +98,9 @@ def test_limits_heavy_bolt_and_stiff_string(ctx):
     # efficiency rises with bolt mass
     effs = [simulate(f, gr * GRAIN_G, 19.567, X_L).efficiency for gr in (154, 250, 400)]
     assert effs[0] < effs[1] < effs[2], effs
+    # BOLT-190 (Gabriel 12-17): the 190 gr design bolt sits between the 154 gr regression row and 250 gr
+    e190 = simulate(f, 190 * GRAIN_G, 19.567, X_L).efficiency
+    assert effs[0] < e190 < effs[1], (effs, e190)
 
 
 def test_past_brace_table_is_bounded(ctx):

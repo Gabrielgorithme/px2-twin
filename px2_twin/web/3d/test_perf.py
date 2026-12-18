@@ -358,6 +358,7 @@ def test_perf_files_lf_and_no_external_urls():
         V3D / "looks.js",
         V3D / "effort.js",
         V3D / "overlays.js",
+        V3D / "tri_order.js",
         V3D / "ws" / "workstation.js",
         V3D / "ws_v" / "a" / "a.js",
         V3D / "ws_v" / "a" / "a.css",
@@ -372,6 +373,18 @@ def test_perf_files_lf_and_no_external_urls():
         assert b"\r\n" not in b, f"CRLF in {p}"
         if p.suffix in (".js", ".css", ".html"):
             assert not pat.search(b.decode("utf-8")), f"external URL in {p}"
+
+
+def test_fe_display_meshes_drawn_in_vertex_cache_order():
+    """TWIN-SPEED: the FE display meshes are loaded with their triangles in vertex-cache order (tri_order.js tipsify):
+    the same triangles with their own winding, only their order changes (checked in the browser on 12-17: 2.78 -> 0.61
+    vertex shadings per triangle, the FE view pixel-identical but one pixel at 2/255)."""
+    src = (V3D / "tri_order.js").read_text(encoding="utf-8")
+    assert "export function tipsify(idx, nVerts" in src and "new idx.constructor(idx.length)" in src
+    fe = (V3D / "fe_stress.js").read_text(encoding="utf-8")
+    assert 'import { tipsify } from "./tri_order.js";' in fe
+    assert "const idxArr = tipsify(fileIdx, nVerts);" in fe
+    assert "geom.setIndex(new THREE.BufferAttribute(idxArr, 1));" in fe
 
 
 def test_perf_baseline_limits_have_reasons():

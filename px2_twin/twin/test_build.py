@@ -266,3 +266,35 @@ def test_sized_uses_the_as_built_tip_assembly():
         assert out["p2_sized"][k] == out["p2_pick"][k], k
     rec = json.loads(CAM_REC_1213.read_text(encoding="utf-8"))["components"]["A. Cam-1/LeftCam-1"]
     assert abs(out["p2_pick"]["tip_assembly_total"]["value"] - (63.060808 - 19.167941 + rec["mass_g"])) < 1e-6
+
+
+def test_sized_runs_the_190_gr_design_bolt_and_keeps_154_as_regression():
+    """BOLT-190 (Gabriel 12-17): p2_sized runs 190 / 250 / 400 gr and keeps 154 gr as a regression row; the comparison
+    builds keep BAL-04's set; the 11 J floor row is judged on 190 / 250 / 400 when a build runs them, never on 154."""
+    from types import SimpleNamespace
+
+    from px2_twin.core.targets import GABRIEL_BOLTS_GR, LEGACY_BOLTS_GR, floor_bolts
+
+    assert B._v(B.load_definition("p2_sized"), "bolts_gr") == [154.0, 190.0, 250.0, 400.0]
+    for name in ("p2_pick", "p2_pick_strbal"):
+        assert B._v(B.load_definition(name), "bolts_gr") == [154.0, 250.0, 400.0], name
+    row = lambda g: SimpleNamespace(bolt_gr=g, KE_bolt_J=1.0)
+    assert GABRIEL_BOLTS_GR == (190.0, 250.0, 400.0)
+    assert floor_bolts([row(g) for g in (154.0, 190.0, 250.0, 400.0)]) == GABRIEL_BOLTS_GR
+    assert floor_bolts([row(g) for g in (154.0, 250.0, 400.0)]) == LEGACY_BOLTS_GR
+
+
+def test_bolt190_cam_h1_root_factor_recorded():
+    """BOLT-190: the recorded re-run (docs/bolt/bolt_190/twin_runs.json, twin p2_sized at E37 with the as-built tip)
+    gives E37-SWITCH's 154 gr shot exactly, and the cam H1 root fatigue factor at 190 gr, computed as E37-SWITCH F1
+    (352.9 MPa x Ts / 1404.6 N against 358.9 MPa at 25 000 cycles), is at least 1.0. Reads the files; no build."""
+    run = json.loads((REPO / "docs" / "bolt" / "bolt_190" / "twin_runs.json").read_text(encoding="utf-8"))
+    e37 = json.loads((REPO / "docs" / "e37_switch" / "twin_runs.json").read_text(encoding="utf-8"))["cases"]
+    assert run["shots"]["154"]["Ts_peak_N"] == e37["E37_tip73.08"]["shots"]["154"]["Ts_peak_N"]
+    ts35 = e37["E35_tipbase"]["shots"]["154"]["Ts_peak_N"]
+    rows = json.loads((REPO / "docs" / "bolt" / "bolt_190" / "rows.json").read_text(encoding="utf-8"))
+    allowed = rows["cam_h1"]["allowed_MPa"]
+    factor = allowed / (352.9 * run["shots"]["190"]["Ts_peak_N"] / ts35)
+    assert factor >= 1.0, factor
+    assert abs(factor - rows["cam_h1"]["by_bolt"]["190"]["factor"]) < 1e-3
+    assert abs(allowed / (352.9 * run["shots"]["154"]["Ts_peak_N"] / ts35) - 0.898) < 1e-3  # E37-SWITCH F1, unchanged
