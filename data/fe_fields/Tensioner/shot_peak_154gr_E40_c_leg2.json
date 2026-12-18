@@ -42,53 +42,51 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 435.98,
+  "fe_vm_MPa": 363.66,
   "fe_at_B": [
-   -217.393,
-   12.747,
-   17.859
+   -219.179,
+   11.359,
+   18.184
   ],
-  "twin_vm_MPa": 435.98,
-  "twin_u": 0.8668,
+  "twin_vm_MPa": 348.05,
+  "twin_u": 0.6919,
   "twin_at_B": [
-   -217.393,
-   12.746,
-   17.854
+   -219.284,
+   11.221,
+   17.9
   ],
-  "sampling": "surface_point",
-  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
-  "nearest_vertex_vm_MPa": 336.42,
-  "nearest_vertex_dist_mm": 1.265
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 408.43,
+  "vm_MPa": 348.05,
   "at_B": [
-   -219.043,
-   11.587,
+   -219.284,
+   11.221,
    17.9
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "FE-BOW Tensioner 3D STEP cross-check of TENS-ROOT2 (docs/fe/crosscheck/fe_bow.py, febow_tens_c_leg2_shot_E40)",
- "fe_case": "febow_tens_c_leg2_shot_E40",
- "fe_key": "8ce0ce4f3f2ee819",
+ "source_study": "FE-BOW Tensioner 3D STEP cross-check of TENS-ROOT2 (docs/fe/crosscheck/fe_bow.py, febow_tens_c_leg2_shot_E40) [LIMB-TWIN 12-18: re-solved on the 12-17 Tensioner (BOW-CAD T6 wing), docs/fe/crosscheck/fe_bow1217.py febow1217_tens_c_leg2_shot_E40, washer plane z 10.4; was 8ce0ce4f3f2ee819]",
+ "fe_case": "febow1217_tens_c_leg2_shot_E40",
+ "fe_key": "d57d0e713542cc66",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 1.265,
-  "peak_gap_mm": 0.006,
-  "peak_surface_dist_mm": 0.0056,
-  "element_size_at_peak_mm": 0.154,
+  "nearest_vertex_to_fe_peak_mm": 0.333,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0115,
+  "element_size_at_peak_mm": 0.158,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": -0.0,
+  "peak_value_diff_pct": -4.29,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 158,
-  "n_surface_points": 2318,
-  "max_rel_diff_pct": 0.04,
-  "p95_rel_diff_pct": 0.03,
-  "median_vertex_to_fe_mm": 0.0003,
-  "max_vertex_to_fe_mm": 2.707
+  "n_matching_points": 385,
+  "n_surface_points": 3636,
+  "max_rel_diff_pct": 0.34,
+  "p95_rel_diff_pct": 0.0,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.166
  },
  "bc_regions": [
   {
@@ -97,18 +95,16 @@
    "fix": "FIX1",
    "dofs": "xyz",
    "at_B": [
-    -237.383,
+    -237.711,
     10.5,
-    18.33
+    18.275
    ],
-   "radius_mm": 14.099,
-   "n_fe_nodes": 580,
+   "radius_mm": 13.809,
+   "n_fe_nodes": 558,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
     214,
     215,
-    219,
-    220,
     221,
     222,
     223,
@@ -125,8 +121,6 @@
     235,
     236,
     237,
-    238,
-    239,
     521,
     522,
     523,
@@ -160,8 +154,6 @@
     874,
     875,
     876,
-    882,
-    883,
     884,
     885,
     886,
@@ -191,8 +183,6 @@
     1473,
     1474,
     1475,
-    1476,
-    1477,
     1483,
     1484,
     1485,
