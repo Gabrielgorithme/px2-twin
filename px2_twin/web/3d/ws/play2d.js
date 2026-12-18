@@ -105,9 +105,11 @@ export class Play2D {
     if (ce) { this.contourVis = ce.style.visibility; }
     this.cmaxNode = null;
     // shot plots: axes only until a shot runs in Play (their timeline curves are the timeline's bolt)
+    this.shotO = {};
     for (const id of ["ws-p-shot", "ws-p-v"]) {
       const pl = W.plots[id];
       if (!pl) continue;
+      this.shotO[id] = { x: pl.o.x, y: pl.o.y };
       const d = pl.d;
       const keep = pl.series.map((s) => ({ x: [], y: [], color: s.color, label: s.label }));
       pl.setData({ series: keep, marks: [], x: d ? [d.x0, d.x1] : undefined, y: d ? [d.y0, d.y1] : undefined });
@@ -314,6 +316,8 @@ export class Play2D {
     const pl = W.plots["ws-p-latch"];
     if (pl && this.latchO) Object.assign(pl.o, this.latchO);
     this.latchO = null;
+    for (const [id, o] of Object.entries(this.shotO || {})) if (W.plots[id]) Object.assign(W.plots[id].o, o);
+    this.shotO = null;
     const ce = this.c.$("ws-contour");
     if (ce) ce.style.visibility = this.contourVis || "";
     this.c.fillPhys();
