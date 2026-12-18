@@ -597,6 +597,18 @@ Session 2's shot rows (−6.7 % energy, +19 % loads) are superseded: they had th
 
 ## Next steps
 
+**Session 8 (12-18, merge with main):** main merged into the branch; of the merge suite's 9 failures, fixed and passing
+here: `tests/test_gabriel_limits.py` + `tests/test_core_line_endings.py` (preset), `px2_twin/web/3d/test_limb_load.py`
+(keys, decision 37), `tests/test_fe_superposition.py::test_export_real_study_two_half_bases` (both) and
+`tests/test_fe_dmesh.py::test_two_load_cases_share_one_dmesh_set` (decision 39). Fixed, run pending:
+`px2_twin/twin/test_toy_pack.py::test_every_column_carries_unit_provenance_and_source_version` (decision 38; needs the
+p2_sized build, cold after the merge). Not yet understood:
+`px2_twin/sims/toy_dynamics/test_trigger_model.py::test_inertia_scaled_by_half_and_two_moves_no_held_value` (slow-pull
+finger force moves > 0.1 N when the trigger inertia is halved / doubled, on p2_sized's string force 368.8 N; main
+passes it on the rigid root) and `px2_twin/web/3d/test_toy_loads.py` (`p2_pick_strbal did not warm` within 600 s
+on the loaded merge PC: a warm-up timeout, to be rerun alone). Run each alone, one pytest at a time.
+
+
 Done in this branch: everything in the plain summary (sessions 1-7). Left (commands from the worktree root;
 `tools/fe` caches by input hash, so a rerun reuses every finished solve):
 
