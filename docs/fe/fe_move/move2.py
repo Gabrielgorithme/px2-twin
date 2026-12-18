@@ -35,7 +35,11 @@ from px2_twin.twin import fe_moving as MV  # noqa: E402
 from tools import fe  # noqa: E402
 from tools.fe.twin import interpolate  # noqa: E402
 
-CKPT = HERE / "move2_ckpt.json"
+# LIMB-TWIN (12-18, coordinator: re-solve FE-MOVE on the 12-17 parts): both plates from the twin mesh set px2_2026-12-17
+# (STOPS-CAD stop holes and boss, TRIG-STOCK bush hole on MidPlateV2; OutPlateV2 likewise), same loads, supports, ties,
+# refinement and materials as FE-MOVE2's final-CAD model; move2_ckpt.json keeps the px2_2026-12-07_final keys.
+MESH_SET = "px2_2026-12-17"
+CKPT = HERE / "move2_1217_ckpt.json"
 OUT = HERE / "move2.json"
 H_SPOT = 0.5
 # FE-MOVE step 6 worst points: front slot rear end (-180.9, 5.8, 15.3) and above the rear hole (-185.3, 7.5, 18.8)
@@ -56,10 +60,17 @@ H_FRONT = 0.25
 FRONT_BALLS = [dict(at=[cx, y, cz], r=2.0) for (cx, cz), _ in MB.FRONT_HOLES for y in (3.5, 7.5)]
 
 
+def _on_mesh_set(c: dict) -> dict:
+    """MID-BR's final-CAD pick case with both plates taken from MESH_SET (LIMB-TWIN 12-18)."""
+    g = dict(c["geometry"], mesh_set=MESH_SET)
+    g["also"] = [dict(a, mesh_set=MESH_SET) for a in g["also"]]
+    return dict(c, geometry=g)
+
+
 def station_case(h_spot: float = H_SPOT, h_front: float | None = H_FRONT) -> dict:
     """h_front None: the first FE-MOVE2 station study (051d2348, no front-hole balls)."""
-    c = MB.pick_case(True, final_cad=True)
-    c["name"] = f"midbr_pick_final_fronty_mv2_h{h_spot:g}".replace(".", "p")
+    c = _on_mesh_set(MB.pick_case(True, final_cad=True))
+    c["name"] = f"midbr_pick_1217_fronty_mv2_h{h_spot:g}".replace(".", "p")
     c["refine"] = c["refine"] + [dict(at=s["at"], r=s["r"], h=h_spot) for s in SPOTS]
     if h_front is not None:
         c["name"] += f"_fh{h_front:g}".replace(".", "p")
@@ -100,7 +111,7 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
     front rings held in y and tied (x, z), the station mesh's refinement (spots, front holes, bridge ball, and its
     groove-edge ball GROOVE_BALL), sliders as bodies 2 and 3."""
     c0, zr_con = S._slow_slide_case(tag, xF, n1, xR, n2, ux_slide)
-    pk = MB.pick_case(True, final_cad=True)
+    pk = _on_mesh_set(MB.pick_case(True, final_cad=True))
 
     def rebody(sel, b):
         return {**sel, "body": b} if isinstance(sel, dict) and "body" in sel else sel

@@ -29,8 +29,10 @@ from tools import fe  # noqa: E402
 # Decision 14 (session 6): the 12-12 shape, cut from PX2_2026-12-12_b.STEP (docs/fe/fe_move/geom1212.py), with the R1.5
 # outline corner the old part STEP (12-04 17:48, before the SLDPRT's 20:25 save) lacks. Its results go in their own
 # checkpoint; move3_ckpt.json keeps sessions 1-5's keys on the old STEP (docs/fe/inputs/SliderBody_OutPlateV2_frameB.step).
-CKPT = HERE / "move3_1212_ckpt.json"
-STEP = "docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1212.step"
+# LIMB-TWIN (12-18, coordinator: re-solve FE-MOVE3 on the 12-17 parts): the 12-17 shape (docs/fe/fe_move/geom1217.py,
+# rear bush hole and stop boss changed), same supports, loads, mesh and material; move3_1212_ckpt.json keeps the 12-12 keys.
+CKPT = HERE / "move3_1217_ckpt.json"
+STEP = "docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1217.step"
 PART = "SliderBody_OutPlateV2#1"
 MIRROR = "MirrorSliderBody_OutPlateV2#1"
 ALLOWABLE = 276.0
