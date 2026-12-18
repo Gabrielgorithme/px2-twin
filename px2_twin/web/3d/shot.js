@@ -16,7 +16,7 @@ import { provChip } from "./overlays.js";
 import { shotPoint } from "./hud.js";
 import { plainError } from "./polish.js";
 
-export const REF_BOLTS_GR = [154, 250, 400]; // DESIGN_LOCK section 2: always side by side
+export const REF_BOLTS_GR = [154, 190, 250, 400]; // DESIGN_LOCK section 2: 190, 250, about 400 gr side by side (Gabriel 12-17, BOLT-190); 154 kept as the regression row
 export const EA_KN = [75, 300, 1200]; // BAL-04's string EA band (assumed); a build's run_info may add its own (STR-MODEL)
 export const SLOWMO = [100, 200, 400, 1000, 2000]; // shown as 1/x
 export const DEFAULT_SLOWMO = 400;
@@ -315,7 +315,7 @@ export class ShotMode {
     });
     sl.addEventListener("change", () => this.setBolt(Number(sl.value)));
     $("bolt-marks").innerHTML = REF_BOLTS_GR.map((g) => `<option value="${g}" label="${g}"></option>`).join("");
-    $("bolt-refs").innerHTML = REF_BOLTS_GR.map((g) => `<button type="button" data-gr="${g}" title="reference bolt ${g} gr (DESIGN_LOCK: 154 / 250 / 400 gr side by side)">${g}</button>`).join("");
+    $("bolt-refs").innerHTML = REF_BOLTS_GR.map((g) => `<button type="button" data-gr="${g}" title="${g === 154 ? `regression bolt 154 gr (the lightest bolt until 12-17)` : `reference bolt ${g} gr (DESIGN_LOCK: 190 / 250 / 400 gr side by side)`}">${g}</button>`).join("");
     $("bolt-refs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
       sl.value = b.dataset.gr;
       sl.dispatchEvent(new Event("input", { bubbles: true }));
