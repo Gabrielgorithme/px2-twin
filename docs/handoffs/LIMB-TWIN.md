@@ -615,6 +615,21 @@ Session 2's shot rows (−6.7 % energy, +19 % loads) are superseded: they had th
 
 ## Next steps
 
+**Session 9 (12-18):** decision 41 closed with Gabriel's option (a) (the trigger test compares held points only);
+run alone here: `test_trigger_model.py::test_inertia_scaled_by_half_and_two_moves_no_held_value` passed;
+`test_toy_pack.py::test_every_column_carries_unit_provenance_and_source_version` passed.
+`px2_twin/web/3d/test_toy_loads.py` failed alone at the fixture (`p2_pick did not warm` in 600 s): p2_pick had no
+cache entry for this branch's build key (BUILD_VERSION 1.7.0 changes every key), and the app server builds it inside
+the 600 s wait. Measured here: a cold p2_sized (crown + TPU root) took 2 070 s (16:43 → 17:17, shared PC); the
+merge pre-warm builds p2_sized then p2_pick within `suite_prewarm_timeout_s` 2 400 s (run2.py), so p2_pick can be
+left cold at merge. Timed here with the pre-warm's own script (`TwinService().warm`, `scratch/lt9/prewarm.log`):
+p2_sized 292 s (already on disk), **p2_pick cold 934 s** (rigid root; over the 600 s wait by itself, on main too).
+Cold total ≈ 2 070 + 934 ≈ 3 000 s against the 2 400 s pre-warm limit: an orchestrator budget for the coordinator
+(`run2/` is read-only here), not a test to edit. With both warm, `test_toy_loads.py` was rerun alone and did not
+finish in 40 min (killed by the session's time limit, no failure printed, no process left): still open.
+Left for session 10, one pytest at a time: `px2_twin/web/3d/test_toy_loads.py` alone (both builds are now warm in
+`scratch/twin_cache/`; give it 60 min), then the targeted `tests/test_fe_limb.py` and `tests/test_cad_sync.py`.
+
 **Session 8 (12-18, merge with main):** main merged into the branch; of the merge suite's 9 failures, fixed and passing
 here: `tests/test_gabriel_limits.py` + `tests/test_core_line_endings.py` (preset), `px2_twin/web/3d/test_limb_load.py`
 (keys, decision 37), `tests/test_fe_superposition.py::test_export_real_study_two_half_bases` (both) and
