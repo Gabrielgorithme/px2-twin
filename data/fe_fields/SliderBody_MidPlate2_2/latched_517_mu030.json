@@ -48,34 +48,34 @@
    "radius_mm": 2.3,
    "values_MPa": [
     {
-     "vm": 131.75523164514277,
+     "vm": 130.02852018421032,
      "at": [
-      -186.6719979672307,
-      9.077292079278372,
-      14.667331292895891
+      -186.54251416634077,
+      9.511236000820265,
+      14.618223737452434
      ],
-     "nodes": 163075
+     "nodes": 160237
     },
     {
-     "vm": 135.9505088169962,
+     "vm": 135.7216613214648,
      "at": [
-      -186.64473067264692,
-      9.388799354874525,
-      14.65698999791255
+      -186.35355106839,
+      10.133721027948223,
+      14.546558280108682
      ],
-     "nodes": 164293
+     "nodes": 160986
     },
     {
-     "vm": 152.61762693676374,
+     "vm": 151.96893563974578,
      "at": [
-      -186.3398279083482,
-      8.840191248931003,
-      14.543151360970143
+      -186.68794120546957,
+      9.880510797291034,
+      14.675508974874097
      ],
-     "nodes": 173066
+     "nodes": 172720
     }
    ],
-   "note": "masked on the twin field only: the faceted bore does not converge (+10.9 %, peak at [-186.34, 8.84, 14.543]); the STEP solve midplate2_latched_517_mu030_step (9103446f747316f5, round bores) gives 130.9 MPa (-0.25 %, at [-186.528, 9.603, 14.601])",
+   "note": "masked on the twin field only: the faceted bore does not converge (+10.9 %, peak at [-186.34, 8.84, 14.543]); the STEP solve midplate2_latched_517_mu030_step (9103446f747316f5, round bores) gives 130.9 MPa (-0.25 %, at [-186.528, 9.603, 14.601]) [12-17 re-solve 39e2c89bbf349c6f: +10.7 % on the last pass, peak 1.74 mm from this ball's centre; highest value outside the ball 102.2 MPa]",
    "vertices": [
     350,
     351,
@@ -198,24 +198,24 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 112.75,
+  "fe_vm_MPa": 102.15,
   "fe_at_B": [
-   -226.235,
-   -7.773,
-   13.058
+   -226.505,
+   -8.47,
+   13.032
   ],
-  "twin_vm_MPa": 112.75,
-  "twin_u": 0.4085,
+  "twin_vm_MPa": 95.57,
+  "twin_u": 0.3463,
   "twin_at_B": [
-   -226.172,
-   -7.5,
-   13.064
+   -226.837,
+   -10.5,
+   13.0
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 121.17,
+  "vm_MPa": 135.73,
   "at_B": [
    -186.346,
    -10.5,
@@ -223,26 +223,26 @@
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "FE-HANDLE (docs/fe/handle/fe_handle.py), midplate2_latched_517_mu030",
- "fe_case": "midplate2_latched_517_mu030",
- "fe_key": "73f635ec9622edba",
+ "source_study": "FE-HANDLE (docs/fe/handle/fe_handle.py), midplate2_latched_517_mu030 [LIMB-TWIN 12-18: re-solved on the px2_2026-12-17 plate, docs/fe/cocking/plates1217.py slot midplate2_latched_517_mu030_1217; was 73f635ec9622edba]",
+ "fe_case": "midplate2_latched_517_mu030_1217",
+ "fe_key": "39e2c89bbf349c6f",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.281,
-  "peak_gap_mm": 0.0,
+  "nearest_vertex_to_fe_peak_mm": 1.026,
+  "peak_gap_mm": 1.031,
   "peak_surface_dist_mm": 0.0,
-  "element_size_at_peak_mm": 0.487,
+  "element_size_at_peak_mm": 1.604,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": 0.0,
-  "peak_value_within_5pct": true,
-  "peak_projected_to_vertex": true,
-  "n_matching_points": 108,
-  "n_surface_points": 1636,
-  "max_rel_diff_pct": 0.0,
+  "peak_value_diff_pct": -6.44,
+  "peak_value_within_5pct": false,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 180,
+  "n_surface_points": 1828,
+  "max_rel_diff_pct": 0.02,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 2.7,
+  "max_vertex_to_fe_mm": 0.375,
   "peak_projection_mode": "fe_node"
  },
  "bc_regions": [
@@ -252,12 +252,12 @@
    "fix": "FIX0",
    "dofs": "xyz",
    "at_B": [
-    -288.772,
-    -8.996,
-    7.543
+    -289.213,
+    -8.991,
+    7.805
    ],
-   "radius_mm": 19.964,
-   "n_fe_nodes": 3877,
+   "radius_mm": 19.682,
+   "n_fe_nodes": 3957,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
     182,
@@ -696,11 +696,11 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 112.75,
+  "vm_MPa": 95.57,
   "at_B": [
-   -226.172,
-   -7.5,
-   13.064
+   -226.837,
+   -10.5,
+   13.0
   ],
   "n_masked_vertices": 108
  }
