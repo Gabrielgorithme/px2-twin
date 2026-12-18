@@ -518,7 +518,11 @@ Done in this branch: everything in the plain summary (sessions 1-6). Left (comma
    and the swivel / viewer checks (`python -m px2_twin.web.3d.checks.swivel_clearance --mesh px2_2026-12-17 --build
    p2_sized`; `tools/cad_sync.viewer_check("px2_2026-12-17")`).
 2. **FE-COCK OutPlateV2 and FE-HANDLE MidPlate2 on the 12-17 plates:** `python docs/fe/cocking/plates1217.py` →
-   `docs/fe/cocking/plates1217.json` (checkpoint `docs/fe/cocking/plates1217_ckpt.json`). Then swap the `fe_key`s in
+   `docs/fe/cocking/plates1217.json` (checkpoint `docs/fe/cocking/plates1217_ckpt.json`). **OutPlateV2 is solved
+   (session 6, simulated): aa3c84f446506585, peak 146.67 → 146.09 MPa at (−185.021, 10.869, 9.006), the rear-stop flank
+   edge, not converged (+8.8 % from local h 0.5 to 0.25 mm): check how the 12-09 entry treated that edge before
+   registering (balls as decision 32 if it is the flank's sharp edge).** MidPlate2 was solving at the hand-over (its
+   client stopped; rerun the script, OutPlateV2 comes from the checkpoint). Then swap the `fe_key`s in
    `manifest.d/FE-COCK.json` (SliderBody_OutPlateV2#1 latched_rear_stop_E40_cock, e6f80d901bc044cb) and
    `manifest.d/FE-HANDLE.json` (SliderBody_MidPlate2#1 latched_517_mu030, 73f635ec9622edba; old not converged
    +10.9 %: re-derive its balls as decision 32 did), export (`python scratch/limb_twin/export_some.py <part>`), list

@@ -1,0 +1,26 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "outplate_v2_glb_rear_stop_e40_1217": {
+   "slot": "outplate_v2_glb_rear_stop_e40_1217",
+   "key": "aa3c84f446506585",
+   "name": "outplate_v2_glb_rear_stop_e40_1217",
+   "where": "winder",
+   "peak_vm": 146.08614118271893,
+   "peak_at": [
+    -185.02090715689548,
+    10.869483502554315,
+    9.006394895866208
+   ],
+   "u": 0.5292976129808658,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": 8.783330416132555,
+   "equilibrium_error_pct": 1.6712994575310535e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-18T08:15:05"
+  }
+ }
+}
