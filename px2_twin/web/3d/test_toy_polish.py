@@ -73,14 +73,14 @@ PAD_POINT_JS = """((x, y) => { const isLever = (n) => !!n && PX2V.anim.rigid.lev
   const view = document.getElementById("view");
   for (const r of [18, 15, 12, 20, 10]) for (let k = 0; k < 24; k++) { const a = 2 * Math.PI * k / 24, px = x + r * Math.cos(a), py = y + r * Math.sin(a);
     const el = document.elementFromPoint(px, py);
-    if (!isLever(PX2V.pickAt(px, py)) && PX2V.toy.hitTest(px, py) === 'lever' && el && view.contains(el)) return [px, py]; }
+    if (!isLever(PX2V.pickAt(px, py)) && PX2V.toy.hitTest(px, py) === 'lever' && el === PX2V.S.looks.renderer.domElement) return [px, py]; }
   return null; })"""
 
 # a point of the view on no part and on no grab area (one-finger orbit)
 EMPTY_JS = """(() => { const r = PX2V.S.looks.renderer.domElement.getBoundingClientRect(), view = document.getElementById("view");
   for (let fy = 0.15; fy < 0.9; fy += 0.07) for (let fx = 0.1; fx < 0.9; fx += 0.07) { const x = r.left + fx * r.width, y = r.top + fy * r.height;
     const el = document.elementFromPoint(x, y);
-    if (el && view.contains(el) && !PX2V.pickAt(x, y) && PX2V.toy.hitTest(x, y) === null && PX2V.toy.hitTest(x + 70, y) === null && x + 80 < r.right) return [x, y]; }
+    if (el === PX2V.S.looks.renderer.domElement && document.elementFromPoint(x + 70, y) === el && !PX2V.pickAt(x, y) && PX2V.toy.hitTest(x, y) === null && PX2V.toy.hitTest(x + 70, y) === null && x + 80 < r.right) return [x, y]; }
   return null; })()"""
 
 # a scripted session through the frame loop: pull the lever to the rear stop (the catch), back to the stow stop
@@ -252,7 +252,12 @@ def _play_selftest(base: str, size: tuple[int, int]) -> dict:
         _touch_drag(c, pp[0], pp[1], -150, 80)
         held = c.js("({ held: PX2V.toy.state().parts.lever.held, orbit: PX2V.controls.enabled, cursor: PX2V.S.looks.renderer.domElement.style.cursor })")
         _touch_end(c)
-        c.wait(f"PX2V.toy.state().parts.lever.held === false && PX2V.toy.reach().start === {th0} && PX2V.toy.reach().max - {th0} > 1", 30)
+        try:
+            c.wait(f"PX2V.toy.state().parts.lever.held === false && PX2V.toy.reach().start === {th0} && PX2V.toy.reach().max - {th0} > 1", 30)
+        except TimeoutError:
+            diag = c.js(f"({{ lever: PX2V.toy.state().parts.lever, reach: PX2V.toy.reach(), log: PX2V.toy.events().log.slice(-6), "
+                        f"at: (e => e && (e.id || e.tagName + '.' + e.className))(document.elementFromPoint({pp[0]}, {pp[1]})), hit: PX2V.toy.hitTest({pp[0]}, {pp[1]}) }})")
+            raise AssertionError(f"lever touch from {pp} (pixel {g}): {json.dumps(diag)[:1500]}; held during: {held}") from None
         after = c.js("({ orbit: PX2V.controls.enabled, cam: PX2V.camera.position.toArray(), hint: PX2V.toy.hint(), seen: localStorage.getItem('px2.toy.hintSeen'), reach: PX2V.toy.reach() })")
         out["lever_touch"] = {"held": held, "reach": after["reach"]}
         assert held["held"] is True and held["orbit"] is False, held
