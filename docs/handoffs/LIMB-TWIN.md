@@ -24,9 +24,11 @@
   (0.478°, decision 19: the clamp file is unchanged, so it is re-placed, not re-solved), TriggerLeft/Right and
   TriggerReleaseBlock (0.800°, missed by session 3). Peaks unchanged (simulated, the same solves). **The sear is shown as
   "made on the earlier sear"** (visible tag; TEMPORARY until SEAR-CAD).
-- **Open: the two slider-plate studies (FE-MOVE MidPlateV2, FE-MOVE3 OutPlateV2) still need their re-solve on the 12-17
-  plates**, and four more studies sit on parts other tasks reshaped (Tensioner, FE-COCK OutPlateV2, MidPlate2,
-  EccentricBush; session 4 below). Next steps.
+- **Done (session 4): the two slider-plate studies re-solved on the 12-17 plates** (FE-MOVE MidPlateV2, FE-MOVE3
+  OutPlateV2: station studies, stations, export on px2_2026-12-17). Governing peaks unchanged (simulated): OutPlateV2
+  cycle u 0.950 (12-12: 0.953). **Open:** their slow-slide truth frames (an hour each on Winder; 1 of 3 done per plate),
+  two new coarse textures over 50 MB kept out of git until split, and four more studies on parts other tasks reshaped
+  (Tensioner, FE-COCK OutPlateV2, MidPlate2, EccentricBush). Next steps.
   - Earlier (session 1) the obstacle was the limb tip model; it is solved (sessions 2-3: TipGrip in the twin's
     draw_force and part map).
 - No CAD edit. No limit or bound changed.
@@ -167,6 +169,22 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
   z 22 to 25.4); the cut-outs of the triggers lie 2.06 mm or more from their governing peak. These are reshaped parts,
   so by the coordinator's 12-18 rule they need a re-solve, not a relabel (Next steps 2); `test_fe_export`'s Tensioner
   pin fails until then.
+
+
+**Slider plates re-solved on the 12-17 shapes (coordinator 12-18; simulated, CalculiX on Winder + in-house stations):**
+
+| Study | 12-17 change | Station study old → new | Stations | Governing (cycle / field) old → new |
+|---|---|---|---|---|
+| FE-MOVE3 OutPlateV2 | STOPS-CAD: rear body holes R1 → R1.5, two moved; TRIG-STOCK bush hole R3.25 → R3.0 | 02c10a05 → **384dd522** (cut from PX2_2026-12-17.STEP, 7 867.48 mm³; supports on the new holes), converged +4.0 % | moving_outplate_v3, in-house vs CalculiX −0.34 % | cycle u 0.953 (263.0 MPa) → **0.950 (262.1 MPa)** at the front slot's rear end, sample 94; rear stop 137.9 → **149.4 MPa** (u 0.54), now beside the moved Ø3 stop hole (−192.0, 22.4), which the model holds |
+| FE-MOVE MidPlateV2 (+ OutPlateV2 tied) | same holes on both plates | b7aa265e → **37470a4b** (twin mesh px2_2026-12-17, 219 546 nodes) | moving_midplate_v6, in-house vs CalculiX +0.015 % | groove-edge corner (singular, not converged either time) 121.3 → 135.8 MPa FE; twin 101.5 MPa, the corner node 0.12 mm from the nearest twin vertex (was 0.05, so it was lifted onto it) |
+
+- Truth frames (slow slide with contact): OutPlateV2 frame 38 `bfbb24f6`, MidPlateV2 frame 38 `0c576a83` (3 678 s,
+  12.6 GB on Winder); frames 83 and 107 of both were not finished (clients stopped at the hand-over). The accuracy
+  notes say so and still quote the earlier shapes' checks.
+- `tests/test_fe_move.py::test_real_moving_files_under_50mb_and_fine2_served` fails: MidPlateV2's coarse texture is
+  50 143 200 bytes (61 450 surface vertices; was 48 011 808 at 58 838). OutPlateV2's new coarse is 64.2 MB (main
+  already holds its 12-12 one at 65.8 MB and FE-EXPORT's 55.4 MB fine: the rule was already broken there, unchecked).
+  Both new coarse files are on disk, not committed (decision 25).
 
 ## Decisions
 
@@ -310,6 +328,18 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
     MidPlate2, EccentricBush). The coordinator's rule is to re-solve reshaped parts and not relax tests for them;
     relabelling them `allow_cad_mismatch` would need a test relaxation (Tensioner pin) nobody authorised.
 
+23. **The plate re-solves keep each study's loads, material and allowable; only the shape and the supports it
+    carries change.** FE-MOVE3 holds the plate at its rear body holes, and STOPS-CAD moved two of them and made three
+    Ø3: the station model holds the 12-17 holes (`move3.BODY_HOLES`). OutPlateV2 stays 6061-T6 / 276 MPa in the
+    study although PLATE-FIX made it 7075: the stress is the same (linear, same ν), the u is conservative, and the
+    allowable is the material owner's call.
+24. **MidPlateV2's stations ran at 3.85-4.2 GB RSS** (`measured`; 219 546 nodes, PARDISO in core) against the ~3 GB
+    guide, as FE-MOVE2's 3.57 GB run; alone, with 20 GB commit free. Alternative: a coarser station mesh (changes the
+    study the coordinator asked to re-solve as it was).
+25. **The two new coarse moving textures over 50 MB are not committed** (DESIGN_LOCK: committed files under 50 MB);
+    they are regenerable (`twin.export_all` from the station caches). The fine texture already splits into fine/fine2;
+    the coarse one needs the same split (exporter + viewer + `test_fe_move`), Next steps 1.
+
 ## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
 
 Session 3, both builds from the same code (this branch with main merged 12-17 23:27; `scratch/limb_twin/p2_sized_rigid.json`,
@@ -403,21 +433,19 @@ its first form and passing, FE-LIMB caveat removed, root table stored (session 3
 fields re-placed (cams ×3, NutV2, LimbClamps ×4, trigger group), sear relabelled with its TEMPORARY test measure, FE-CAM
 geometry check on 12-17 (session 4). Left:
 
-1. **The two slider-plate re-solves (coordinator 12-18), started in session 4.**
-   - FE-MOVE3 OutPlateV2: 12-17 shape `docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1217.step` (`geom1217.py`),
-     supports on the 12-17 rear body holes (`move3.BODY_HOLES`), checkpoint `docs/fe/fe_move/move3_1217_ckpt.json`.
-     Order: `python docs/fe/fe_move/move3.py station` (Winder) → `python docs/fe/fe_move/stations_outplate.py`
-     (local, cache `moving_outplate_v3`, < 3 GB) → `move3.py truth` and `move3.py peak` (Winder) → `move3_cycle.py`
-     and `move3_check.py` → manifest.d/FE-MOVE3.json (fe_key, station_cache v3, source, governing_peak_note, accuracy
-     from the new check) → export the two targets → pins old → new.
-   - FE-MOVE MidPlateV2: both plates from the twin mesh set px2_2026-12-17 (`move2.MESH_SET`), checkpoint
-     `docs/fe/fe_move/move2_1217_ckpt.json`. Order: `python docs/fe/fe_move/move2.py solve stations` (Winder) →
-     `python docs/fe/fe_move/stations_midplate.py --final --move2` (check its CLI; cache `moving_midplate_v6`) →
-     `move2.py solve truth` (its groove ball stops if the station pass-A peak moved > 0.05 mm: re-derive) →
-     `move2.py check` → manifest.d/FE-MOVE.json → export → pins.
-   - Pins that move with them (update old → new, this handoff as source): `tests/test_fe_export.py`
-     (`b7aa265e1bdf282f`, `moving_midplate_v5`), `tests/test_fe_dmesh.py` (same key), `px2_twin/web/3d/test_fe_tex.py`
-     (FIX0 948 held nodes), `tests/test_fe_move.py` if it reads the summaries.
+1. **Finish the slider-plate re-solves (session 4 did the studies, stations and export).**
+   - **Split the coarse moving texture like the fine one** (`tools/fe/twin._export_moving_field` writes fine/fine2;
+     the viewer and `px2_twin/twin/fe_fields` serve `fine2`): MidPlateV2's coarse is 50.14 MB, OutPlateV2's 64.2 MB.
+     Then `twin.export_all()` and commit; `tests/test_fe_move.py::test_real_moving_files_under_50mb_and_fine2_served`
+     must pass unchanged. The untracked `data/fe_fields/mv_742eef507398.coarse.rgba16f` and
+     `mv_c1d51f686f5e.coarse.rgba16f` are the unsplit ones (regenerable).
+   - Truth frames: `python docs/fe/fe_move/move3.py truth` and `python docs/fe/fe_move/move2.py solve truth` (frame 38
+     cached; 83 and 107 were on Winder when the clients stopped: if Winder finished them, `move3.py finish truth_83` /
+     `move2.py finish truth4_83` read them back without a new solve). About an hour each. Then
+     `python docs/fe/fe_move/move3_check.py` and `move2.py check`, and replace the accuracy notes in
+     manifest.d/FE-MOVE.json and FE-MOVE3.json with the 12-17 results.
+   - Optional: `move3.py peak` (CalculiX at the cycle peak, sample 94) to replace the 12-12 reference in FE-MOVE3's
+     governing_peak_note.
 2. **Four more studies sit on parts other tasks reshaped** (session 4 table; same rule: re-solve, no relaxation):
    Tensioner ×3 (BOW-CAD wing; `test_fe_export::test_tensioner_and_limbclamp_sit_on_the_final_cad` fails on it today),
    FE-COCK OutPlateV2 rear stop (×2), MidPlate2 latched_517 (×2), EccentricBush (×2, TRIG-STOCK Ø6.0). The triggers
@@ -432,10 +460,11 @@ geometry check on 12-17 (session 4). Left:
 5. **Tests whose pinned p2_sized numbers move with the root**, not yet run: `test_twin1b.py`, `test_twinchk.py`,
    `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`, `tests/test_twin_api.py`.
 
-Tests run in session 4 (one pytest at a time): `tests/test_cad_sync.py` 23 passed; `tests/test_fe_limb.py -k "not
-idempotent"` 13 passed (the idempotence test needs the plate fields, step 1); `tests/test_fe_cam.py -m "not slow"` 6
-passed (after the geometry check re-run); `tests/test_fe_trig.py -m "not slow"` passed with the sear's TEMPORARY
-measure; `tests/test_fe_export.py` fails only on the 8 plate targets (step 1) and the Tensioner pin (step 2).
+Tests run in session 4 (one pytest at a time): `tests/test_fe_limb.py` 14 passed; `tests/test_cad_sync.py` 23 passed;
+`tests/test_fe_export.py` 97 passed, 1 failed (Tensioner pin, step 2); `tests/test_fe_trig.py -m "not slow"` 7 passed
+(sear TEMPORARY measure); `tests/test_fe_cam.py -m "not slow"` 6 passed; `tests/test_fe_dmesh.py -m "not slow"` 1
+passed; `px2_twin/web/3d/test_fe_tex.py::test_demo_field_bc_regions_are_its_held_node_set` updated (840 held nodes);
+`tests/test_fe_move.py -m "not slow"` 7 passed, 1 failed (coarse texture 50.14 MB, step 1).
 
 ## Files
 - `docs/fe/limb/fe_limb_crown.py`: the crown + TPU solve and `assemble`. `docs/fe/limb/fe_limb_results.json`: states,
