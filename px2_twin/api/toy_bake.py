@@ -15,6 +15,8 @@ every Play click started another bake and the server stopped answering its other
   bake started beside the p2_pick warm-up the test server asks for next, which then missed its 600 s): the warm-up
   bake waits until no build has been warming for ``QUIET_S``, and while any build of the service warms, the bake
   child is suspended and resumed after (reported as ``paused`` in the 202);
+- every pack Play loads is baked this way (``BACKGROUND_PARTS``); a pack whose bake reads another (``DEPS``) waits
+  for that one's bake instead of baking it a second time inside its own child;
 - the child runs ``toy_pack.get_pack`` unchanged: the pack's bytes are those of the in-request bake.
 
 This module lives outside core/twin/sims/effort on purpose: it is not part of the build's code fingerprint, so it does
@@ -33,7 +35,13 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
-BACKGROUND_PARTS = ("lever",)  # measured 12-16: lever 827 s cold (pure Python); cocking 0.1 s, served in the request
+# Play's packs, all baked in the background (merge with TOY-TRIG 12-18: Play also loads latch, trigger and
+# trigger_loads; their bakes, read from the packs' manifest.bake_s on this PC: cocking 118 s cold (draw_force), lever
+# 338-827 s, latch 755 s, trigger 230 s, trigger_loads 76 s; any of them in a request starves the server as the lever
+# did). DEPS: a part whose bake reads another part's pack waits for that pack's own (single) bake, so no pack is ever
+# baked twice at once by two children.
+BACKGROUND_PARTS = ("cocking", "lever", "latch", "trigger", "trigger_loads")
+DEPS = {"latch": ("cocking",), "trigger_loads": ("trigger",)}
 RETRY_AFTER_S = 2
 STALE_LOCK_S = 3 * 3600.0  # a lock file older than this, whose process is gone, is someone's crash: taken over
 QUIET_S = 15.0  # the warm-up bake starts once no twin build has warmed for this long (a page asks for its build
@@ -134,10 +142,19 @@ class ToyBaker:
 
     # ------------------------------------------------------------------------------------------------ bake
     def ensure(self, build: str, part: str) -> dict[str, Any]:
-        """The pack's status; starts the bake when the pack is neither on disk nor being baked."""
+        """The pack's status; starts the bake when the pack is neither on disk nor being baked. A part with
+        dependencies (DEPS) first ensures them and reports 'baking' (``waiting_for``) until they are ready."""
         from px2_twin.twin.toy_pack import pack_path
 
         path, _ = pack_path(build, part)
+        for dep in DEPS.get(part, ()):
+            d = self.ensure(build, dep)
+            if d["status"] == "failed":
+                return {**d, "part": part, "error": f"the {dep} pack it needs: {d.get('error')}"}
+            if d["status"] != "ready":
+                own = _expected_s(path, part)
+                exp = (d.get("expected_s") or 0.0) + (own or 0.0)
+                return {**d, "part": part, "waiting_for": dep, "expected_s": exp or None}
         with self._lock:
             if _readable(path):
                 done = self._jobs.pop((build, part), None)
@@ -297,7 +314,10 @@ def _drop_lock(job: dict[str, Any]) -> None:
         return  # another server's lock: not ours to remove
     info = _read_lock(job["lockfile"])
     if info.get("pid") == job["proc"].pid:
-        job["lockfile"].unlink(missing_ok=True)
+        try:
+            job["lockfile"].unlink(missing_ok=True)
+        except PermissionError:  # the reaper and a request drop it at the same moment: the other one removes it
+            pass
 
 
 def _tail(log: Path, n: int = 600) -> str:
@@ -329,6 +349,7 @@ def main(argv: list[str]) -> int:
     build, part = argv[0], argv[1]
     import px2_twin.toy.toy_latch  # noqa: F401  (registers part=latch, as the server does)
     import px2_twin.toy.toy_trigger  # noqa: F401  (registers part=trigger)
+    import px2_twin.toy.toy_trigger_loads  # noqa: F401  (registers part=trigger_loads)
     from px2_twin.twin.toy_pack import get_pack
 
     from px2_twin.twin.toy_pack import pack_path

@@ -32,7 +32,8 @@ async def _lifespan(_app: FastAPI):
 
         SERVICE.warm_in_background(DEFAULT_BUILD)
         if os.environ.get("PX2_TOY_WARM", "1") != "0":
-            # TOY-PLAY-FIX: the lever pack (~14 min cold) is baked once per build, in a child process, after the twin
+            # TOY-PLAY-FIX: Play's packs (lever ~14 min cold, latch ~13 min) are baked once per build, in child
+            # processes, after the twin
             from px2_twin.api.toy_bake import BAKER
 
             BAKER.warm_after(SERVICE, DEFAULT_BUILD)
