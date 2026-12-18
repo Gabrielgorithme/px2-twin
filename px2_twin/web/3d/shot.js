@@ -177,17 +177,16 @@ export class ShotMode {
 
   // ---------------------------------------------------------------- bolt
   // Nearest designed bolt (by target grains) to the bolt the shot ran; its outline from the design data.
-  boltDesign() {
+  boltDesign(gr = this.payload?.shot?.bolt_gr) {
     const rows = this.info?.bolt?.rows || [];
-    const gr = this.payload?.shot?.bolt_gr;
     if (!rows.length || typeof gr !== "number") return null;
     let best = rows[0];
     for (const r of rows) if (Math.abs(r.target_gr - gr) < Math.abs(best.target_gr - gr)) best = r;
     return best;
   }
 
-  buildBolt() {
-    const d = this.boltDesign();
+  buildBolt(gr) {
+    const d = this.boltDesign(gr);
     if (this.bolt && this.bolt.design?.id === d?.id) return;
     if (this.bolt) {
       this.scene.remove(this.bolt.group);
@@ -277,6 +276,12 @@ export class ShotMode {
       const pb = P[bl.b.idx].poses?.bolt;
       if (pa && pb) o = [0, 1, 2].map((k) => pa.origin_B[k] + (pb.origin_B[k] - pa.origin_B[k]) * bl.t);
     }
+    this.placeBolt(o, pose);
+  }
+
+  // The bolt group at origin o (the string centre, the payload's bolt origin) with the pose's axis and angle; the drawn
+  // meshes at BOLT-NOCK's display pose. TOY-SHOT: Play places the bolt through this too.
+  placeBolt(o, pose) {
     const rot = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...pose.axis_B).normalize(), THREE.MathUtils.degToRad(pose.angle_deg));
     const m = rot.clone().setPosition(o[0], o[1], o[2]); // the payload's bolt pose (group)
     // BOLT-NOCK: the payload's bolt origin is the string centre; the drawn bolt's origin is the tang's rear face on the
