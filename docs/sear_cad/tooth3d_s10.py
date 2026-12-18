@@ -52,8 +52,10 @@ F_TOTAL = 1411.5                                 # R2 law at the 7075 energy, 60
 ARM = 7.959                                      # sear_chk stop_law_CAD arm at that state (mm)
 SHARE_C, SHARE_K, W_C = 0.787, 0.213, 6.35
 STEEL_TO_AL = 2.81 / 7.85
-CKPT = ROOT / "scratch" / "searcad_tooth3d_s10_ckpt.json"
-OUT = HERE / "tooth3d_s10.json"
+import os  # noqa: E402
+_SFX = os.environ.get("SEARCAD_T3D_SFX", "")      # a second process (another variant at once) keeps its own files
+CKPT = ROOT / "scratch" / f"searcad_tooth3d_s10{_SFX}_ckpt.json"
+OUT = HERE / f"tooth3d_s10{_SFX}.json"
 
 
 def inertia():
@@ -65,23 +67,37 @@ def inertia():
     return I, tot
 
 
+TOOTH_BOX = (-200.0, 12.3, -191.0, 21.0)          # x0, z0, x1, z1 (B, part pose)
+
+
 def profiles(variant):
-    from shapely.geometry import Polygon
-    from shapely.ops import snap
+    """Centre-layer and cheek-layer outlines of the -y half, cleaned for one fused body.
+    In the tooth box the two layers get ONE contour on the inner (lobe-side) flank: the cheek layer takes the centre
+    plate's material where the centre stands proud of it (as drawn up to 0.19 mm at B(-198.75..-196.28, 13.1..14.9);
+    with T1 the T1 tooth): the edit list's "where the outlines coincide, one contour". Elsewhere the centre layer
+    follows the cheek's edge wherever it lies within 0.02 mm of it (no sliver faces at the layer joint), and keeps its
+    own edge where it is cut back (nose side, round the nut; the bush pocket). Centre-only material outside the tooth box
+    (thin wedges by the bush pocket) is dropped: far from the tooth (geo_rev 3 note in pivot3d.py)."""
+    from shapely.geometry import Polygon, box
     prof = json.loads((ROOT / "docs" / "sear_chk" / "cad_profiles.json").read_text())["plates"]
-    pk = Polygon(prof["cheek_m"]["exterior"]).simplify(0.005, preserve_topology=True)
+    pk = Polygon(prof["cheek_m"]["exterior"]).buffer(0)
     if variant == "T1":
         sys.path.insert(0, str(ROOT / "docs" / "sear_chk"))
         import tooth_fe as TF
         g = TF.profile("full_tooth")
-        pc = Polygon(max(getattr(g, "geoms", [g]), key=lambda q: q.area).exterior).simplify(0.003, preserve_topology=True)
+        pc = Polygon(max(getattr(g, "geoms", [g]), key=lambda q: q.area).exterior).buffer(0)
     else:
-        pc = Polygon(prof["centre"]["exterior"]).simplify(0.005, preserve_topology=True)
-    pc = snap(pc, pk, 0.01).buffer(0)
-    raw = pc.difference(pk)
-    pc = pc.difference(raw.difference(raw.buffer(-0.1, 16).buffer(0.1, 16)))
-    pc = max(getattr(pc, "geoms", [pc]), key=lambda q: q.area)
-    return pc, pk
+        pc = Polygon(prof["centre"]["exterior"]).buffer(0)
+    tb = box(*TOOTH_BOX)
+    pk = pk.union(pc.difference(pk).intersection(tb)).buffer(0)
+    pk = max(getattr(pk, "geoms", [pk]), key=lambda q: q.area).simplify(0.004, preserve_topology=True)
+    gap = pk.difference(pc)                              # where the centre layer is cut back from the cheek's outline
+    gap = gap.buffer(-0.02, 4).buffer(0.02, 4)          # keep only real cut-backs (> 0.04 mm wide)
+    pcl = pk.difference(gap).buffer(0)
+    pcl = max(getattr(pcl, "geoms", [pcl]), key=lambda q: q.area).simplify(0.004, preserve_topology=True)
+    pcl = pcl.intersection(pk).buffer(0)                 # exactly inside the cheek outline (shared edges identical)
+    pcl = max(getattr(pcl, "geoms", [pcl]), key=lambda q: q.area)
+    return pcl, pk
 
 
 def geo(gmsh, variant="cad"):
@@ -152,11 +168,11 @@ def case(variant, L=None):
     b = lambda F: [float(F[0]), 0.0, float(F[1])]
     return dict(
         name=f"searcad_tooth3d_s10_{variant}",
-        geometry={"py": "docs.sear_cad.tooth3d_s10:geo", "args": {"variant": variant}, "cache_tag": "s10_v1"},
+        geometry={"py": "docs.sear_cad.tooth3d_s10:geo", "args": {"variant": variant}, "cache_tag": "s10_v3"},
         material={"name": "7075_T6", "E": E_AL, "nu": NU_AL, "Sy": 460.0},
-        h=0.6, curvature=10,
-        refine=[dict(at=[HOLLOW_C[0] + 3.0, 2.6, HOLLOW_C[1] - 3.0], r=3.2, h=0.15),
-                dict(at=[HOLLOW_C[0], 2.6, HOLLOW_C[1]], r=4.2, h=0.2)],
+        h=0.8, curvature=6,
+        refine=[dict(at=[HOLLOW_C[0] + 3.0, 2.6, HOLLOW_C[1] - 3.0], r=2.5, h=0.2),
+                dict(at=[HOLLOW_C[0], 2.6, HOLLOW_C[1]], r=4.2, h=0.3)],
         fix=[fe.fix(cy(PS, 1.5, 0.0, 5.25), "x", cyl=[[PS[0], 0.0, PS[1]], [0, 1, 0]], label="pivot pin (radial)"),
              fe.fix(fe.plane("y", 0.0), "y", label="split face"),
              fe.stabilize([PS[0], 2.6, PS[1] + 1.5], "x", label="tangential stabilizer")],
