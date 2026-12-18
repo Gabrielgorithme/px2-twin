@@ -1,0 +1,266 @@
+{
+ "_labels": "trigger outline read from the CAD 12-18; kinematics simulated (2D rigid, quasi-static)",
+ "level": "TriggerLeft split face (y_B 0; the roller spans y -3..+3)",
+ "theta_clear_by_sear_angle": [
+  {
+   "sear_deg": 2.8,
+   "theta_clear_deg": -0.95
+  },
+  {
+   "sear_deg": 1.8,
+   "theta_clear_deg": -0.95
+  },
+  {
+   "sear_deg": 0.8,
+   "theta_clear_deg": -0.7
+  },
+  {
+   "sear_deg": -0.2,
+   "theta_clear_deg": -0.05
+  },
+  {
+   "sear_deg": -1.2,
+   "theta_clear_deg": 0.8
+  },
+  {
+   "sear_deg": -2.2,
+   "theta_clear_deg": 2.05
+  },
+  {
+   "sear_deg": -3.2,
+   "theta_clear_deg": 3.05
+  },
+  {
+   "sear_deg": -4.2,
+   "theta_clear_deg": 3.95
+  },
+  {
+   "sear_deg": -5.2,
+   "theta_clear_deg": 4.75
+  },
+  {
+   "sear_deg": -6.2,
+   "theta_clear_deg": 5.45
+  },
+  {
+   "sear_deg": -7.2,
+   "theta_clear_deg": 6.0
+  },
+  {
+   "sear_deg": -8.2,
+   "theta_clear_deg": 9.0
+  },
+  {
+   "sear_deg": -9.2,
+   "theta_clear_deg": 10.7
+  },
+  {
+   "sear_deg": -10.2,
+   "theta_clear_deg": 11.8
+  },
+  {
+   "sear_deg": -11.2,
+   "theta_clear_deg": 12.7
+  },
+  {
+   "sear_deg": -12.2,
+   "theta_clear_deg": 13.4
+  },
+  {
+   "sear_deg": -13.2,
+   "theta_clear_deg": 13.95
+  },
+  {
+   "sear_deg": -14.2,
+   "theta_clear_deg": 14.45
+  },
+  {
+   "sear_deg": -15.2,
+   "theta_clear_deg": 14.85
+  },
+  {
+   "sear_deg": -16.2,
+   "theta_clear_deg": 15.15
+  },
+  {
+   "sear_deg": -17.2,
+   "theta_clear_deg": 15.4
+  },
+  {
+   "sear_deg": -18.2,
+   "theta_clear_deg": 15.6
+  },
+  {
+   "sear_deg": -19.2,
+   "theta_clear_deg": 15.75
+  },
+  {
+   "sear_deg": -20.2,
+   "theta_clear_deg": 15.8
+  },
+  {
+   "sear_deg": -21.2,
+   "theta_clear_deg": 15.85
+  },
+  {
+   "sear_deg": -22.2,
+   "theta_clear_deg": 15.85
+  },
+  {
+   "sear_deg": -23.2,
+   "theta_clear_deg": 15.85
+  },
+  {
+   "sear_deg": -24.2,
+   "theta_clear_deg": 15.75
+  },
+  {
+   "sear_deg": -25.2,
+   "theta_clear_deg": 15.65
+  },
+  {
+   "sear_deg": -26.2,
+   "theta_clear_deg": 15.5
+  },
+  {
+   "sear_deg": -27.2,
+   "theta_clear_deg": 15.3
+  },
+  {
+   "sear_deg": -28.2,
+   "theta_clear_deg": 15.05
+  },
+  {
+   "sear_deg": -29.2,
+   "theta_clear_deg": 14.8
+  },
+  {
+   "sear_deg": -30.2,
+   "theta_clear_deg": 14.5
+  },
+  {
+   "sear_deg": -31.2,
+   "theta_clear_deg": 14.2
+  },
+  {
+   "sear_deg": -32.2,
+   "theta_clear_deg": 13.85
+  },
+  {
+   "sear_deg": -33.2,
+   "theta_clear_deg": 13.45
+  },
+  {
+   "sear_deg": -34.2,
+   "theta_clear_deg": 13.0
+  },
+  {
+   "sear_deg": -35.2,
+   "theta_clear_deg": 12.55
+  },
+  {
+   "sear_deg": -36.2,
+   "theta_clear_deg": 12.05
+  },
+  {
+   "sear_deg": -37.2,
+   "theta_clear_deg": 11.5
+  },
+  {
+   "sear_deg": -38.2,
+   "theta_clear_deg": 10.9
+  },
+  {
+   "sear_deg": -39.2,
+   "theta_clear_deg": 10.2
+  },
+  {
+   "sear_deg": -40.2,
+   "theta_clear_deg": 9.5
+  },
+  {
+   "sear_deg": -41.2,
+   "theta_clear_deg": 8.7
+  },
+  {
+   "sear_deg": -42.2,
+   "theta_clear_deg": 7.8
+  },
+  {
+   "sear_deg": -43.2,
+   "theta_clear_deg": 7.2
+  }
+ ],
+ "roller_push_on_trigger": [
+  {
+   "trigger_deg": -0.95,
+   "first_touch_sear_deg": 1.15,
+   "contact_B": [
+    -201.504,
+    -2.895
+   ],
+   "torque_mm_per_N": 12.62,
+   "sense": "pull"
+  },
+  {
+   "trigger_deg": 2.0,
+   "first_touch_sear_deg": -2.2,
+   "contact_B": [
+    -199.317,
+    -1.954
+   ],
+   "torque_mm_per_N": 9.06,
+   "sense": "pull"
+  },
+  {
+   "trigger_deg": 3.7,
+   "first_touch_sear_deg": -3.95,
+   "contact_B": [
+    -199.148,
+    -1.858
+   ],
+   "torque_mm_per_N": 10.69,
+   "sense": "pull"
+  },
+  {
+   "trigger_deg": 6.0,
+   "first_touch_sear_deg": -7.25,
+   "contact_B": [
+    -199.009,
+    -1.78
+   ],
+   "torque_mm_per_N": 13.56,
+   "sense": "pull"
+  },
+  {
+   "trigger_deg": 10.0,
+   "first_touch_sear_deg": -8.75,
+   "contact_B": [
+    -196.701,
+    0.562
+   ],
+   "torque_mm_per_N": 6.51,
+   "sense": "pull"
+  },
+  {
+   "trigger_deg": 14.0,
+   "first_touch_sear_deg": -13.35,
+   "contact_B": [
+    -196.701,
+    0.562
+   ],
+   "torque_mm_per_N": 13.64,
+   "sense": "pull"
+  }
+ ],
+ "theta_pass_deg": 15.85,
+ "impact_window_deg": [
+  15.85,
+  19.871
+ ],
+ "hook_py_window_deg": [
+  2.0,
+  5.0
+ ],
+ "reading": "after the break the roller pushes the trigger toward pull at every first touch: the opening sear cams the trigger forward and passes the nose only with the trigger at theta_pass or beyond, so the opening stop is hit with the trigger between theta_pass and its overtravel stop, not 2..5 deg"
+}

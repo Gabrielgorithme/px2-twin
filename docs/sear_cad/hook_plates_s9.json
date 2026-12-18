@@ -1,0 +1,141 @@
+{
+ "_labels": "plates and trigger read from Gabriel's CAD 12-18 (simulated sweep, 2D), hook outline simulated",
+ "hook_file": "partb_geom.json",
+ "trigger_range_deg": [
+  -0.95,
+  19.871
+ ],
+ "plate_y_ranges_B": {
+  "SliderBody_MidPlateV2-1": [
+   3.5,
+   7.5
+  ],
+  "MirrorSliderBody_MidPlateV2-2": [
+   -7.5,
+   -3.5
+  ],
+  "SliderBody_OutPlateV2-1": [
+   10.5,
+   12.5
+  ],
+  "MirrorSliderBody_OutPlateV2-2": [
+   -12.5,
+   -10.5
+  ],
+  "SliderBody_MidPlate2-1": [
+   7.5,
+   10.5
+  ]
+ },
+ "centre_band_y_B": [
+  0.0,
+  3.5
+ ],
+ "cheek_band_y_B": [
+  3.5,
+  5.25
+ ],
+ "rows": {
+  "Gabriel's TriggerLeft, band y_B 3.5..5.25 (faces z -1.75..0) vs MidPlateV2 now (band material)": {
+   "min_mm": 6.237,
+   "at_trigger_deg": -0.95
+  },
+  "hook cheek band (as drawn: psi -30.60..-15.60) vs MidPlateV2 now": {
+   "min_mm": 1.249,
+   "at_trigger_deg": -0.95
+  },
+  "hook cheek band vs MidPlateV2 11-30 snapshot (whole silhouette, as hw_geom used it)": {
+   "min_mm": 0.617,
+   "at_trigger_deg": -0.95
+  },
+  "hook centre loop if it were full thickness (no cheek-band cut) vs MidPlateV2 now": {
+   "min_mm": 0.0,
+   "at_trigger_deg": -0.95
+  }
+ },
+ "mid_plate_levels_in_band_y_B": [
+  3.5,
+  4.1
+ ],
+ "mid_plate_recess_floor_y_B": [
+  5.5
+ ],
+ "y_gap_trigger_face_to_recess_mm": 0.25,
+ "plate_change_vs_1130": {
+  "SliderBody_MidPlateV2-1": {
+   "old_area": 1298.69,
+   "added_mm2": 25.12,
+   "removed_mm2": 111.95,
+   "old_y_range": [
+    3.5,
+    7.5
+   ],
+   "added_bounds": [
+    -245.0,
+    -1.08,
+    -180.41,
+    25.4
+   ]
+  },
+  "MirrorSliderBody_MidPlateV2-2": {
+   "old_area": 1298.69,
+   "added_mm2": 25.12,
+   "removed_mm2": 111.95,
+   "old_y_range": [
+    -7.5,
+    -3.5
+   ],
+   "added_bounds": [
+    -245.0,
+    -1.08,
+    -180.41,
+    25.4
+   ]
+  },
+  "SliderBody_OutPlateV2-1": {
+   "old_area": 1327.2,
+   "added_mm2": 23.54,
+   "removed_mm2": 114.01,
+   "old_y_range": [
+    10.5,
+    12.5
+   ],
+   "added_bounds": [
+    -245.0,
+    -1.08,
+    -165.73,
+    25.38
+   ]
+  },
+  "MirrorSliderBody_OutPlateV2-2": {
+   "old_area": 1333.61,
+   "added_mm2": 21.41,
+   "removed_mm2": 118.28,
+   "old_y_range": [
+    -12.5,
+    -10.5
+   ],
+   "added_bounds": [
+    -245.0,
+    -1.08,
+    -165.73,
+    25.38
+   ]
+  },
+  "SliderBody_MidPlate2-1": {
+   "old_area": 938.0,
+   "added_mm2": 41.25,
+   "removed_mm2": 71.85,
+   "old_y_range": [
+    7.5,
+    10.5
+   ],
+   "added_bounds": [
+    -245.0,
+    -1.08,
+    -182.49,
+    25.38
+   ]
+  }
+ }
+}
