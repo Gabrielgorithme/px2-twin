@@ -1,0 +1,21 @@
+{
+ "source": "C:\\Users\\gabri\\OneDrive\\PX2\\STEP\\PX2_2026-12-17.STEP",
+ "mesh_set": "px2_2026-12-17",
+ "part": "Tensioner#1",
+ "file": "docs/fe/inputs/fe_bow1217/Tensioner_1217_frameB.step",
+ "step_volume_tag": 104,
+ "extract_box_err_mm": 0.0005,
+ "n_volumes": 1,
+ "volume_step_mm3": 19772.8,
+ "volume_twin_mm3": 19775.15,
+ "volume_diff_pct": -0.012,
+ "box_err_mm": 0.0,
+ "surface_nodes": 13113,
+ "max_node_to_twin_mm": 0.0321,
+ "at_B": [
+  -188.662,
+  -42.029,
+  17.736
+ ],
+ "sha256": "b45d1bd4ce62fe333e32cc031546dd4189b1241c492280e7ee9edff84f0d3b48"
+}
