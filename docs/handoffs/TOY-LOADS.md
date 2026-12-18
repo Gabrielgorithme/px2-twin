@@ -184,5 +184,5 @@ Free flight was read with the lever let go from half draw, at 68.6° moving at -
 
 `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest <file>`, one file at a time, 12-18:
 tests/test_line_endings.py 4 passed; px2_twin/web/3d/test_toy_loads.py 4 passed; px2_twin/web/3d/test_effort.py 6
-passed (timeline effort display untouched). Pre-existing, not touched: `/api/twin/timeline` with `dry_fire: true` and
+passed (timeline effort display untouched). Also, as mode.js changed: test_toy_perf.py 2 passed (no DOM mutation outside the read-out tick), test_toy_shell.py 4 passed, test_toy_lever.py 3 passed. Pre-existing, not touched: `/api/twin/timeline` with `dry_fire: true` and
 no `ringdown` answers 400 `'time_s'`; the viewer always asks with the ring-down, so the test uses the viewer's request.
