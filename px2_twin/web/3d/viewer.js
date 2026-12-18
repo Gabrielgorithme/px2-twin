@@ -1560,12 +1560,13 @@ async function enterPlay() {
   const { enterPlay: enter } = await import("./toy/mode.js");
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
     useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive(), setLiteRender, isSoftware: () => isSoftwareRenderer(renderer) });
-  Object.assign(window.PX2V, {
-    toy, applyLive,
+  // TOY-PERF hooks live under PX2V.toy (TOY-SHELL-FIX): Play adds only toy and applyLive to PX2V (test_toy_shell.py)
+  Object.assign(toy, {
     renderNow: drawNow, // TOY-PERF: a render now (tests, frameTime)
     // TOY-PERF (tests): the Animator's own full update of Play's live sample (the timeline's code path)
     animFullUpdate: () => { applyLive(toy.live.payload); drawNow(); },
   });
+  Object.assign(window.PX2V, { toy, applyLive });
   return toy;
 }
 
