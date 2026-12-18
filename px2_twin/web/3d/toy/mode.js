@@ -21,6 +21,10 @@
 // motion eased through the ring-down, then a marked display blend to rest; the state becomes `rest, uncocked` and the
 // lever can cock again. No bolt: the dry fire's run, then a display-only settle marked "not modelled". Lever not stowed
 // at the break: no shot, a marker (no model). "Load bolt" follows the timeline's rule (toy pack part=bolt_rail).
+// TOY-LOADS: with the effort colours on, every drawn frame builds the load vector the models give in the state you hold
+// (loads.js PLAY_LOADS: the model's own load, a marked quasi-static stand-in, or nothing), picks the rows by the contact
+// state (loads.js applies) and evaluates them (u = k |load|^n / allowable, the answer's rows); the peak since the reset
+// is kept every drawn frame; the viewer's EffortView draws the block at the read-out tick (10 Hz).
 
 import { ToyCore, FrameLoop, firstDifference, clone } from "./core.js";
 import { leverTables, cockingTable, newRow, sampleRow } from "./tables.js";
@@ -39,6 +43,7 @@ import { scriptFrame } from "./perf_play.js";
 import { ShotPlay, shotConstants, shotHudData, keyOf, label as boltLabel, BLOCKED } from "./shot_play.js";
 import { SLOWMO, DEFAULT_SLOWMO, EA_KN } from "../shot.js";
 import { renderHud, checksSummary } from "../hud.js";
+import { LoadVector, LivePeaks, latchWindow, BOW_LOADS, putBowRow, playState, rowsOn, evaluate, liveBlock, shotPointLoads, MARK_FLIGHT, MARK_HELD, MARK_STATIC_FRICTION } from "./loads.js";
 
 export const LEVER_H_S = 50e-6; // the lever's fixed substep (TOY_PLAN section 5; the lever pack's constants.h_s)
 export const MAX_SUBSTEPS_PER_FRAME = 2000; // 0.1 s of toy time per frame; past it the clock slows (chip shows it)
@@ -351,6 +356,8 @@ export async function enterPlay(api) {
 
   // ---------------------------------------------------------------- the live sample into the Animator
   api.useLive(live.payload);
+  // TOY-LOADS: Play's effort block from here on (empty until the first drawn frame evaluates it: grey, never the timeline's)
+  if (api.liveEffort) api.liveEffort({ live: true, samples: [{}], sample_rows: [{}], peaks: {}, peak_rows: {}, governing: null });
   let pl = null;
   let drawn = null; // what is on screen: nothing is re-placed or redrawn while the lever stands still
   const gaugeV = { F: 0, onHooks: false, qsPull: 0, qsReturn: 0, why: null, note: null };
@@ -504,6 +511,7 @@ export async function enterPlay(api) {
         shud = shotHudData(P, shotNow.r, shotNow.b, shotNow.t);
       }
       thud = trigLive(phi, tp, view);
+      if (api.liveEffort && api.effortOn()) liveLoads(p, lt, holder, onHooks, share, phi, tp, view);
     });
     lastView = view;
     placeBoltMesh();
@@ -538,6 +546,76 @@ export async function enterPlay(api) {
     return { show: active, g: { F: Fnow, latched: tp.latched, broken: tp.broken, qsPull: ld ? ld.finger_N : null, qsReturn: lr ? lr.finger_N : null, springN: TT.springN, x: phi, state } };
   }
   let lastTrig = null;
+
+  // ---------------------------------------------------------------- TOY-LOADS: the effort rows, live
+  const LV = new LoadVector();
+  const peaks = new LivePeaks();
+  const W = latchWindow(latchedTs) ?? LP.near; // latch_contact's travel window (loads.js latchWindow)
+  const onRow = (r) => r.point_result === "shot_dynamics";
+  let lastEff = null;
+  function liveLoads(p, lt, holder, onHooks, share, phi, tp, view) {
+    const E = S.payload.effort;
+    const V = LV.clear();
+    const sr = shot.run;
+    const blocked = !!fired?.record?.blocked;
+    const shotClock = !!fired && !blocked && !!sr && (sr.phase === "run" || sr.phase === "settle");
+    const leverFree = !p.held;
+    let regime;
+    if (fired) {
+      const Pk = shot.pack();
+      if (shotNow && Pk && (sr.phase === "run" || !Pk.dry)) {
+        regime = sr.phase === "run" ? "shot running" : "shot's last record (display settle to rest)";
+        const r = shotNow.r, b = shotNow.b, src = `toy pack part=shot (${Pk.src})`;
+        V.put("Tp_N", r.Tp_N, `${src}: Tp`).put("Ts_N", r.Ts_N, `${src}: Ts`);
+        V.put("axle_N", r.pin_N, `${src}: the cam on its axle pin (pin_N)`).put("clamp_N", r.clamp_N, `${src}: the tip on the limb (clamp_N)`);
+        V.put("limb_strain_pct", b.limb_strain_pct, `${src}: bow table on beta`, { basis: b.past_brace_held ? "held" : "derived" });
+      } else regime = blocked ? "break blocked: no model" : sr?.phase === "wait" ? "shot pack computing" : "dry fire's end: no model";
+    } else if (holder === "brace") {
+      regime = "string at brace";
+      V.fromSample(base, BOW_LOADS);
+    } else if (holder === "nut") {
+      regime = "nut holds the string";
+      V.fromSample(latchedTs, [...BOW_LOADS, "nut_string_N"]);
+      const lat = tp.latched && !tp.broken;
+      if (lat && phi === 0 && tp.w === 0 && !tp.held) V.fromSample(latchedTs, ["N_ns_N", "N_st_N"]); // at rest: latch_contact's own
+      else if (lat) {
+        const sense = tp.w > 0 ? "pull" : tp.w < 0 ? "return" : "pull";
+        const ld = trigLoads(TT, phi, Flat, sense);
+        const o = { mark: tp.w === 0 ? MARK_STATIC_FRICTION : null };
+        V.put("N_ns_N", ld.N_ns, `toy pack part=trigger_loads at ${phi.toFixed(3)} deg, ${sense} sense (latch_contact statics)`, o);
+        V.put("N_st_N", ld.N_st, `toy pack part=trigger at ${phi.toFixed(3)} deg, ${sense} sense (latch_contact statics)`, o);
+      }
+    } else if (onHooks) {
+      regime = `${holder === "hooks" ? "string on the hooks" : "hand-over (hooks + nut)"}, lever ${leverFree ? "free" : "held"}`;
+      const mark = leverFree ? MARK_FLIGHT : null;
+      putBowRow(V, hooksT, holder === "hooks+nut" ? row2 : row, `toy pack part=cocking at the ${holder === "hooks+nut" ? "hand-over's Tp" : "rear-pin x"}`, mark);
+      if (holder === "hooks") V.put("hook_N", row[hooksT.cols.string_force_N.off], "toy pack part=cocking: string on the hooks", { mark });
+      else {
+        V.put("hook_N", view.F_carriage_N, "toy pack part=latch: STR-HAND split, carriage share");
+        V.put("nut_string_N", view.F_nut_N, "toy pack part=latch: STR-HAND split, nut share");
+      }
+      if (!leverFree) {
+        V.put("hand_N", p.tau / P.grip_m, "toy lever model: hand torque / grip radius (the hand spring, live)");
+        const qp = row[hooksT.cols.pull_hand_N.off] * share, qr = row[hooksT.cols.return_hand_N.off] * share;
+        const F = p.tau / P.grip_m;
+        const sense = p.v > 0 ? "pull" : p.v < 0 ? "return" : F >= 0.5 * (qp + qr) ? "pull" : "return";
+        const c = (k) => row[hooksT.cols[`${sense}_${k}`].off] * share;
+        const src = `toy pack part=cocking: carriage_statics ${sense} sense${share !== 1 ? " x the carriage's share" : ""}`;
+        V.put("midarm_N", c("C_N"), src, { mark: MARK_HELD }).put("slot_front_N", c("N1_N"), src, { mark: MARK_HELD }).put("slot_rear_N", c("N2_N"), src, { mark: MARK_HELD });
+      }
+    } else regime = "no load";
+    const st = playState({ holder, t: lt.t, W, searIn: lt.searIn, fired: !!fired, blocked, shotRunning: shotClock, dry: sr?.dry, trigHeld: tp.held, trigDeg: phi });
+    const res = evaluate(E, V.L, rowsOn(st));
+    const what = `${regime}${fired && shotNow ? `, t ${(shotNow.t * 1e3).toFixed(3)} ms` : `, lever ${core.state.parts.lever.x.toFixed(2)} deg, trigger ${phi.toFixed(3)} deg`}`;
+    peaks.keep(res, { kind: "play", what });
+    if (shotClock && shot.pack()) {
+      const Pk = shot.pack();
+      const pt = shotPointLoads(Pk.pack.headline.row, shotNow ? shotNow.t * 1e3 : 0, `toy pack part=shot (${Pk.src})`);
+      if (Object.keys(pt).length) peaks.keep(evaluate(E, pt, onRow), { kind: "play", what: `shot_dynamics run maxima (${Pk.src})`, sim: "shot_dynamics" });
+    }
+    lastEff = { state: st, regime, loads: V.L, block: liveBlock(res, peaks, st) };
+    later("toy-effort", () => api.liveEffort(lastEff.block));
+  }
 
   const reassert = () => {
     drawn = null;
@@ -820,6 +898,7 @@ export async function enterPlay(api) {
     if (tlrow) tlrow.style.display = "";
     if (tray) tray.style.display = "";
     api.endLive();
+    if (api.liveEffort) api.liveEffort(null); // TOY-LOADS: the timeline's effort block again
     if (S.shot?.bolt) {
       S.shot.buildBolt(); // TOY-SHOT: the timeline's own bolt design again (Play may have drawn another)
       if (S.shot.bolt) S.shot.bolt.group.visible = false;
@@ -834,6 +913,7 @@ export async function enterPlay(api) {
     toy.on = false;
   }
   const doReset = (name) => {
+    peaks.reset(); // TOY-LOADS: the peak since reset
     const ready = name === "ready"; // TOY-SHOT: cocked, stowed, the chosen bolt loaded
     if (ready) name = "cocked";
     core.push({ kind: "reset", name });
@@ -1082,6 +1162,7 @@ export async function enterPlay(api) {
     },
     trig: () => clone(tcore.state.parts.trigger),
     trigRead: () => clone(lastTrig),
+    effort: () => (lastEff ? clone({ state: lastEff.state, regime: lastEff.regime, loads: lastEff.loads, now: lastEff.block.samples[0], rows: lastEff.block.sample_rows[0], peaks: lastEff.block.peaks, governing: lastEff.block.governing }) : null), // TOY-LOADS
     trigLoads: (phiDeg, sense = "pull") => trigLoads(TT, phiDeg, Flat, sense),
     trigPose: (phiDeg) => trigPose(TT, phiDeg),
     fired: () => (fired ? clone({ step: fired.step, record: fired.record, latchAt: fired.latchAt, tReplay_ms: fired.tReplay_ms }) : null),
