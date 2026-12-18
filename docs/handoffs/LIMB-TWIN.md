@@ -209,7 +209,7 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
   PX2_2026-12-17.STEP: 19 772.8 mm³, twin 19 775.2, max node-to-twin 0.032 mm; `fe_bow1217.py`): set up and queued; case 1 pass A solved (d57d0e71…, 100.8 s), the rest waits behind FE-MOVE2's frame 83 on Winder (Next steps 2). Couple arms 11.389 → 11.121 mm (C+2), 9.431 → 9.505 mm (C).
 - **EccentricBush re-solve on the 12-17 bush** (`docs/fe/knob/bush1217.py`; twin fit outer R 3.250 → 3.000, bore
   R 2.000 centre (−223.096, 6.514) → (−223.081, 6.422), still 0.200 off-centre): set up and queued behind the Tensioner (case key 18938a2e48474e7b; Next steps 2).
-- FE-MOVE2 truth frame 83 (`scratch` client, slot `truth4_83` of `move2_1217`'s checkpoint): queued at 04:17 on Winder (`femove2_ss4_s83_draw`, cache folder 98ea0f2826c0478d), still solving at 05:32 (frame 38 took 62 min); Next steps 1.
+- FE-MOVE2 truth frame 83 (`scratch` client, slot `truth4_83` of `move2_1217`'s checkpoint): **solved**, key 98ea0f2826c0478d, 237 680 nodes, peak 111.38 MPa (simulated; 4 856 s and 17.2 GB on Winder; checkpoint `docs/fe/fe_move/move2_1217_ckpt.json`). Frame 107 and `move2.py check` left (Next steps 1).
 
 ## Decisions
 
@@ -483,13 +483,11 @@ geometry check on 12-17, plate station studies (session 4); coarse texture split
 check on 12-17 with its accuracy note (session 5). Left (all commands from the worktree root; `tools/fe` caches by
 input hash, so a rerun reuses every finished solve):
 
-1. **FE-MOVE2 (MidPlateV2) truth frames 83 and 107**, about 1 h each on Winder.
-   session 5's one-slot client (`scratch/move2_t83.py`, not committed) was (same as `python docs/fe/fe_move/move2.py solve truth`
-   restricted to `truth4_83`); its solve started on Winder at 04:17 (cache folder `98ea0f2826c0478d`). If Winder
-   finished it after the client stopped: `python docs/fe/fe_move/move2.py finish truth4_83` (refuses if the re-mesh
-   differs; then re-solve). Then `move2.py solve truth` for 107, `python docs/fe/fe_move/move2.py check`, and replace
-   the accuracy note in `data/fe_fields/manifest.d/FE-MOVE.json` with the 12-17 results, as session 5 did for FE-MOVE3
-   (decision 28).
+1. **FE-MOVE2 (MidPlateV2) truth frame 107** (frame 83 solved in session 5: 98ea0f2826c0478d, 81 min on Winder).
+   `python docs/fe/fe_move/move2.py solve truth` (38 and 83 come from the cache; 107 about 1.5 h; give the client a
+   wait over 2 h: session 5's clients at 3720 s timed out in the queue), then `python docs/fe/fe_move/move2.py check`
+   and replace the accuracy note in `data/fe_fields/manifest.d/FE-MOVE.json` with the 12-17 results, as session 5 did
+   for FE-MOVE3 (decision 28).
 2. **Tensioner ×3 and EccentricBush re-solves (set up and committed in session 5, waiting for Winder):**
    - `python docs/fe/crosscheck/fe_bow1217.py winder` → `docs/fe/crosscheck/fe_bow1217_tensioner.json` (checkpoint
      `scratch/fe_bow1217_ckpt.json`; case 1 pass A cached, key d57d0e713542cc66). Then `python docs/fe/crosscheck/tens1217_register.py`
@@ -497,7 +495,8 @@ input hash, so a rerun reuses every finished solve):
      8ce0ce4f / e1b4d0d0 / 727a516f, rewrites source and display note),
      `twin.export_all()`, and `tests/test_fe_export.py` (its Tensioner pin should pass: max vertex-to-FE on the 12-17
      part). List the three peaks old → new in this handoff (old: 435.98 / 258.36 / 539.99 MPa).
-   - `python docs/fe/knob/bush1217.py winder` → `docs/fe/knob/bush1217.json`; then `fe_key` 3ff12e6ebd6de54e → the new
+   - `python docs/fe/knob/bush1217.py winder` → `docs/fe/knob/bush1217.json` (session 5's client timed out in the queue
+     before it was sent; nothing of it is cached); then `fe_key` 3ff12e6ebd6de54e → the new
      key in `manifest.d/FE-KNOB.json` (EccentricBush#1 entry), and its `not_converged` notch-edge balls re-derived on the
      12-17 bush (the old 28 balls sit on the D6.5 rim notch; check where the notch is on the D6.0 bush).
    - Still not set up: FE-COCK OutPlateV2 rear stop (×2) and MidPlate2 latched_517 (×2) on the 12-17 plates (the
