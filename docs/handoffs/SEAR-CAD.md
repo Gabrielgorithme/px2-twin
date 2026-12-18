@@ -1,8 +1,109 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-9, 2026-12-18)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-10, 2026-12-18)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 10 (2026-12-18, 20:51-): option zero answers it: Gabriel's existing sleeve stop holds the two-half 7075 sear, with a soft sleeve
+
+Coordinator 12-18: before choosing between (a) a reshaped hook and (c) a frame-fixed stop, ask whether the parts in his
+CAD today already stop the sear acceptably (option zero). They do, on one condition. **No trigger edit, no hook, no
+liner, no frame change.**
+
+**Why option zero was out, and why it is back.** His CAD stops the opening sear on the Ø3 dowel + TPU OD 6.5 sleeve at
+B(−202.50, 14.18) meeting the sear's tooth (R3.30 hollow) at −34° (TRIG-STOPS2 / STOPS-CAD; the same sleeve is the close
+stop decision 2 kept). SEAR-7075C rejected it in 7075 (its route R2) for two reasons. (1) The sleeve hits the centre
+plate, which carries 9 % of the inertia, so the Ø1.5 lock pin had to pass 0.69-0.91 of the stop torque to the cheeks:
+hole edge u 1.03-1.58. (2) The tooth (2D FE) failed on stiff sleeves. Since session 4 the sear is **two halves, each one
+7075 piece** (half the centre plate + its cheek): the hand-over in (1) is gone, and each half's centre-layer tooth is
+fused to its cheek layer. A 3D model measures (2).
+
+**3D tooth FE** (`docs/sear_cad/tooth3d_s10.py` → `tooth3d_s10.json`, CalculiX C3D10 on Winder, key `88ce90e30ad6935d`,
+**simulated**). The −y half (the loaded one: the 8.1 mm sleeve covers its whole 3.5 mm of centre plate and its cheek;
+0.647 of the stop force), part pose, pivot bore as a rigid pin; sleeve as cosine bearings with SEAR-CHK's split (centre
+0.787 / cheek 0.213); d'Alembert inertia of the 7075 sear (I 3.296e-7 kg·m², SEAR-7075C), the roller through the axle
+hole, half the nose dowel; the remainder through the lock pin. 600 N, stiffest sleeve (143.5 MPa), F 1411.5 N:
+
+| Variant | Tooth peak vM | Where | Max tension | Convergence | Per N of stop force |
+|---|---|---|---|---|---|
+| **As drawn (his tooth), fused halves** | **657.2 MPa** (compressive, p3 −697) | cheek layer's nose-side root fillet B(−193.16, 18.45), y 3.72 | 429.1 at the inner R1.1 fillet B(−197.26, 13.50), split face | **+0.7 %** (h 0.184 → 0.092): converged | **0.466** (2D centre plate alone: 0.578) |
+| T1 full buttress (SEAR-CHK option) | 770.0 | the layer step at y 3.5, nose side | 405.8 | +12.2 %: singular step, not converged | — (T1 does not help: the peak is on the nose side, which T1 does not touch) |
+
+Model choice: on the tooth's inner flank the centre plate stands 0.19 mm proud of the cheek over 0.56 mm²; the model
+gives both layers one contour there (cheek layer filled to the centre line), as the edit list's "where the outlines
+coincide, one contour". The working copy still has that step (Next steps 2).
+
+**Option-zero rows against the sleeve's measured modulus** (`docs/sear_cad/open_stop_zero_s10.py` → `.json`; stop
+force = SEAR-7075C's R2 ring law at the 7075 energy, **simulated**; stresses **hand** on FE rates; allowables
+**assumed**). u = load / limit, worst of 408 N (25k: 369.8 MPa, axle 700) and 600 N (static 460, axle 1200):
+
+| Sleeve E_c (test 0b) | Stop force 408 / 600 N | **Tooth 3D** | Ø2 axle (roller decel, new row) | Axle lugs | Needles s0 | Lock pin (upper bound) | Sear pivot hole under the stop (estimate) |
+|---|---|---|---|---|---|---|---|
+| 54.3 | 686 / 880 N | 0.86 / 0.89 | 0.77 / 0.58 | 0.65 / 0.61 | 5.1 / 4.0 | 0.21 | 0.72 / 0.68 |
+| 60 (TPU 95A as assumed) | 718 / 934 | 0.90 / 0.95 | 0.81 / 0.61 | 0.68 / 0.65 | 4.9 / 3.7 | 0.22 | 0.76 / 0.72 |
+| **65** | 745 / 978 | **0.94 / 0.99** | 0.84 / 0.64 | 0.71 / 0.68 | 4.7 / 3.6 | 0.23 | 0.79 / 0.75 |
+| 70 | 770 / 1018 | 0.97 / **1.03 fails** | 0.87 / 0.67 | 0.73 / 0.71 | 4.5 / 3.4 | 0.23 | 0.81 / 0.78 |
+| 90.7 | 864 / 1153 | 1.09 / 1.17 | 0.97 / 0.76 | 0.82 / 0.80 | 4.0 / 3.0 | 0.26 | 0.91 / 0.89 |
+| 143.5 (old top) | 1054 / 1412 | 1.33 / 1.43 | **1.19** / 0.93 | 1.00 / 0.98 | 3.3 / 2.5 | 0.32 | 1.11 / 1.08 |
+
+- **The tooth sets the window: the sear sleeve must measure 54.3-65 MPa** (interpolated cap ≈ 66). Bench test 0b's
+  accepted band was 54.3-143.5 (TRIG-STOPS2, set for the steel sear). TPU 95A as TRIG-STOPS assumed it (E_c 60) sits
+  inside. The axle alone would allow ≈ 94. No limit lowered: the band narrows, the limits stay.
+- Unchanged rows (TRIG-STOPS2, energy ×1.004 in 7075): TPU strain 0.358 / 0.463 on the 54.3 floor (limits 0.40 / 0.60);
+  deepest −40.9° at 600 N, 7.6° to the spring leg's reach; dowel ≤ 796 MPa (992 at 25k).
+- The axle row is new and holds for the steel sear too (the roller is 49 % of the steel sear's inertia, 56 % of the
+  7075 one). Axle with the latch cycle at 65 MPa: Miner ≈ 0.2 (steel slope 0.085, assumed).
+- Sear pivot hole under the stop: the −y half's pivot reaction is 1159 N at 1411.5 N (FE); scaled on the two-half S12 run
+  (275.4 MPa at ≈ 640 N a half at the latch), judged at 460 (600 N) and 334.9 (408 N: latch + stop = two pulses a shot).
+  **Estimate**, owed a 3D run with the stop loads (Next steps).
+- The trigger: the roller already cams it to ≥ 15.85° on every shot (session 9); with the sleeve stop the trigger carries
+  no stop load and is untouched. At the stop angles (−34..−43°) the roller clears his trigger for any trigger angle above
+  13.0° (`roller_nose_s9.json`). The roller-nose kick itself is the same as in his steel design (inertia within 2 %).
+
+**Part B, sear only, on a working copy** (`scratch/s10/wc/Sear.SLDPRT`, copied from session 8's copy in worktree w1,
+hash 924e8cb0…; MCP this session):
+- session 8's edits as they were: plates combined, split at the sear mid plane, Ø6.0 × 0.18 pivot bosses, 7075-T6 (SN);
+- **lock pin moved to SEAR-CHK's option A**: the Ø1.5 circles deleted from Sketch1 and CheekSketch (each half +9.278 mm³
+  = π·0.75²·5.25, exactly the old hole), new "LockPin optionA sketch" on Top Plane (Ø1.5 at 2.98 / 2.51 mm from the pivot,
+  fully defined by sketch_define) and "Cut-LockPin optionA" 11 mm one way through both halves: B(−197.94, 6.61), **wall
+  1.64 mm** in every plate (rule ≥ 1.5; today 0.12, which SEAR-CHK found fails the press fit and R11). Half volumes back to
+  **451.492 / 444.917 mm³** (session 8's values: the hole only moved); **zero rebuild errors**; saved to scratch only.
+- **Trigger halves: no edit.** Liner part: none. Frame: none.
+- **Inventory of Gabriel's 91 CAD files: identical before and after** (`scratch/s10/inv_before.json` / `inv_after.json`,
+  and equal to session 5's).
+
+**Card:** `docs/cards/SEAR-CAD_edits.png` (left: the sear edit, the sleeve he has, the lock pin old → new; right: each
+row's load / limit against the sleeve's measured stiffness, window 54-65 MPa shaded).
+
+### Gate A (session 10): the opening-stop rows re-stated for option zero (every other row as session 8 left it)
+
+The hook rows of session 5 (hook packaging, hook FE 272 / 334 / 389 MPa, liner strain on the 4.0 liner, channel window,
+hook clearances, liner retention, finger drag pulse) are **void** (session 9) and **replaced** by the rows below. Latch
+(0 of 300 no-latch, bound 1.0 %), creep / floor / cap per build, release (lubricated, Gabriel 12-18), S12 at the latch
+(275.4 MPa), S9, F3, close stop (no pad; SEAR-BUSH lobe step, no contact on the read-back), drop number: unchanged.
+
+| Row | Limit | Nominal (sleeve 60) | Window ends 54.3 / 65 | Old (session 5, hook) | Verdict | Label |
+|---|---|---|---|---|---|---|
+| Opening stop | a stop the sear meets at −34° | his sleeve, as in his CAD | — | trigger hook + liner (void: impact pose impossible) | **option zero, no new part** | geometry (CAD) |
+| Sear tooth, 3D two halves, 600 N | 460 MPa | 435 MPa | 410 / 456 | — | pass, u 0.95 (0.99 at 65) | simulated (CalculiX 3D, converged 0.7 %) |
+| Sear tooth, 408 N, 25k | 369.8 MPa | 334 | 319 / 347 | — | pass, u 0.90 (0.94) | simulated |
+| Ø2 roller axle, 408 N 25k / 600 N | 700 / 1200 | 566 / 736 | 540-586 / 693-771 | 617 / 829 (R3) | pass, u ≤ 0.84 | hand on simulated force |
+| Axle lugs (7075, net × Kt 3 × fretting) | 334.9 (50k) / 460 | 0.68 / 0.65 | ≤ 0.71 | 0.44 | pass | hand |
+| Needles s0 | ≥ 1 | 4.9 / 3.7 | ≥ 3.6 | 3.5 / 2.6 | pass | hand |
+| Lock pin (option A), hole edge | 369.8 | u 0.22 (upper bound) | ≤ 0.23 | 0.18 | pass; wall 1.64 ≥ 1.5 | hand on the FE remainder |
+| Sear pivot hole under the stop | 460 / 334.9 | 330 / 254 MPa | ≤ 345 / 263 | — (R3 put the stop on the trigger pivot) | pass, u ≤ 0.79 | **estimate** |
+| TPU strain (floor reel 54.3) | 0.40 / 0.60 | 0.358 / 0.463 | same | 0.403 / 0.274 (4.0 liner) | pass, 0.04 / 0.14 | simulated (TRIG-STOPS2) |
+| Deepest angle vs leg reach | ≥ 1° | 7.6° (600 N floor) | — | 6.0° | pass | simulated |
+| Sleeve acceptance, bench test 0b | measured E_c in the window | **54.3-65 MPa** (was 54.3-143.5) | — | 54.3-143.5 | **Gabriel to accept the narrower window** | assumed TPU law, measured at the bench |
+
+### Question for Gabriel (card `docs/cards/SEAR-CAD_edits.png`)
+
+Approve the exact sear edits (two 7075 halves split at the mid plane, Ø6 × 0.18 pivot bosses faced at assembly, lock pin
+moved to the 1.64 mm-wall spot) **and** the narrower sleeve window: the sear-stop sleeve is accepted only if it measures
+54-65 MPa in test 0b (print it in TPU 95A; if it reads stiffer, a softer TPU or a different print setting). The other
+way is the trigger hook: both trigger halves get a new TPU-lined hook, re-designed for the trigger angle the shot really
+has (15.9-19.9°), any sleeve stiffness; 2-3 more sessions and a bigger change to his trigger. Questions 1, 4, 5 are
+answered (12-18).
 
 ## Session 9 (2026-12-18, 19:55-): read-back of Gabriel's UNTOUCHED CAD first (incident fix); the hook's premise fails on it
 
@@ -869,6 +970,28 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+Session 10:
+- **Opening stop = option zero: Gabriel's existing Ø3 dowel + TPU sleeve, as in his CAD.** Alternatives: (a) the trigger
+  hook re-placed for the real 15.85-19.87° window (first look in session 9: it hits the latched cheeks, the nut sweep and
+  the mid plates; a redesign of both trigger halves, then FE); (c) a frame-fixed dowel (hit by a plate edge: the same
+  load path as option zero, plus new holes in his frame plates). Option zero changes no part but the sear, which is being
+  redrawn anyway, and keeps every checked stop row of TRIG-STOPS2 / STOPS-CAD. Its cost is a narrower sleeve window
+  (54.3-65 MPa): **parked for Gabriel** with the edits approval (it narrows his bench acceptance and may mean buying or
+  printing another TPU), with the hook as the alternative.
+- **Session 8's "the hook is needed: without it the sear has no opening stop" is withdrawn.** It assumed the sleeve
+  had to go (R3 deleted it); decision 2 already kept the sleeve as the close stop, and it was always the opening stop too.
+- **SEAR-7075C's lock-pin failure of R2 no longer applies**: with two one-piece halves no plate hands the stop torque to
+  another. The lock pin carries only the −y half's surplus (≤ 0.34 of F, upper bound from the 3D model).
+- **His tooth kept as drawn, T1 not used.** In 3D the peak sits on the nose-side root of the cheek layer, which T1 does
+  not touch; T1's run did not converge (a step corner). Fewer edits win.
+- **Lock pin moved to SEAR-CHK's option A** (B(−197.94, 6.61), wall 1.64): today's 0.12 mm wall to the lobe step fails
+  the press fit in steel already and would crack 7075. Alternatives: keep it (rejected: R11), drop it (the −y half's
+  surplus torque would go into the nose-dowel hole, whose F3 row is at u 0.87 at the latch).
+- **Tooth judged on von Mises against 460 / 369.8**, as SEAR-CHK and SEAR-7075C did, although the peak is compressive
+  (max tension 0.304 MPa/N would pass the whole old band). No check redefined.
+- **The axle row is new**: the roller decelerated through its Ø2 axle in a stop on the sear body. Kept as a row; it
+  holds to ≈ 94 MPa, so it does not set the window.
+
 Session 9:
 - **No drawing this session.** The coordinator's order (read back, re-check, then draw) found that the hook's impact
   pose (trigger 2-5°) is impossible on Gabriel's trigger: the roller passes his nose only beyond 15.85°. Alternatives:
@@ -1071,6 +1194,31 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 10 (parked: needs_human on the exact sear edits and the sleeve window, card `docs/cards/SEAR-CAD_edits.png`):
+
+0. **Gabriel's answer decides.** Yes (option zero + window 54-65 MPa): apply to his `Sear.SLDPRT` only the edits on
+   `scratch/s10/wc/Sear.SLDPRT` (combine, split at the sear mid plane, Ø6 × 0.18 bosses ±Y, material 7075-T6 (SN), the
+   two Ø1.5 circles deleted from Sketch1 / CheekSketch, "LockPin optionA sketch" + "Cut-LockPin optionA" 11 mm one way
+   from Top Plane, `Dir` = True). API facts: `FeatureCut4`'s first argument True = one direction; through-all failed, blind
+   11 mm works; `doc.Parameter("D2@LockPin optionA sketch")`. Backup first; inventory before / after
+   (`python scratch/s5/inv.py <out>` against `scratch/s10/inv_before.json`). TriggerLeft / TriggerRight untouched.
+   Then the build sheet / test 0b window 54.3-65 MPa for the sear sleeve (the nut sleeve keeps its own band), and Part C
+   on the read-back. No (hook): session 9's Next steps 0 (a), with Gabriel's CAD read-back.
+1. **Owed checks before Part C closes** (both on the two-half outlines):
+   - the tooth's inner flank: the halves still carry the centre plate's 0.19 mm step over the cheek (0.56 mm²); the FE
+     used one contour there. Either fill the cheek layer to the centre line (CheekSketch, about 3 entities) or run
+     `tooth3d_s10.py` with the step (`TOOTH_BOX` union off);
+   - the nose-side step between the centre layer and the cheek layer of each half is a sharp internal edge in the model
+     (580 MPa compressive on the first mesh, not the converged peak); on the drawing: corner radius of the cutter
+     ≥ R0.25 there, or re-run with that radius;
+   - S12 under the stop loads in 3D (`pivot3d.py` with the stop set instead of the latch set; estimate 330 MPa at 600 N);
+   - assembly interference of the edited sear over the swing (SolidWorks, read-only) and the drop number (unchanged:
+     the sear mass is session 8's, the lock pin moved).
+2. Re-ask a cached solve with `python docs/sear_cad/tooth3d_s10.py cad` (key 88ce90e30ad6935d) or
+   `SEARCAD_T3D_SFX=_T1 … T1` (7a6ab5d1364d3454); never relaunch. Meshing of a fused half takes ≈ 1 min once the two
+   outlines share their edges (`profiles()`); the first attempts with micro-segments meshed for 20 min.
+3. S12 second density when a Winder slot is free (unchanged).
 
 Session 9 (handover; read the Session 9 section first). **Do not draw the planned hook**: its impact pose is void.
 

@@ -31,6 +31,10 @@ ROOT = HERE.parents[1]
 ARM, R_AX = 7.959, 11.005
 AXLE_RATE, LUG_RATE, LOCK_RATE = 1.929, 1.285, 0.415
 C0 = 276.5 * 5.16
+# S12 (pivot bore) under the stop, estimate: the -y half's pivot reaction per N of stop force from tooth3d_s10 (1159 N
+# at F 1411.5), scaled on the two-half S12 run at the latch (275.4 MPa at 600 N, pivot reaction 1281 N for the whole
+# sear, i.e. ~640 N a half); judged at 460 (600 N) and at 334.9 (408 N: latch + stop = two pulses a shot, 50k)
+PIV_K, S12_LATCH, PIV_LATCH_HALF = 1159.1 / 1411.5, 275.4, 1281.0 / 2
 LIM = {"408": {"al": 369.8, "lug": 334.9, "axle": 700.0}, "600": {"al": 460.0, "lug": 460.0, "axle": 1200.0}}
 
 
@@ -46,7 +50,7 @@ def main():
     p3 = HERE / "tooth3d_s10.json"
     if p3.is_file():
         for v, run in json.loads(p3.read_text()).get("runs", {}).items():
-            if run.get("per_N_of_total_stop_force"):
+            if run.get("per_N_of_total_stop_force") and run.get("converged"):
                 t3[v] = run["per_N_of_total_stop_force"]["tooth_vm"]
                 lock_k = (run["loads"]["F_lock"][0] ** 2 + run["loads"]["F_lock"][1] ** 2) ** 0.5 / 1411.5
     lock_k = locals().get("lock_k", 0.27)
@@ -67,6 +71,9 @@ def main():
                          "needle_s0": round(C0 / F_ax, 2),
                          "lock_pin_N_upper": round(lock_k * F, 1), "lock_hole_MPa": round(lock_k * F * LOCK_RATE, 1),
                          "u_lock": round(lock_k * F * LOCK_RATE / L["al"], 3),
+                         "pivot_half_N": round(PIV_K * F, 1),
+                         "S12_stop_MPa_est": round(S12_LATCH * PIV_K * F / PIV_LATCH_HALF, 1),
+                         "u_S12_stop_est": round(S12_LATCH * PIV_K * F / PIV_LATCH_HALF / L["lug"], 3),
                          **{f"u_{n}": round(F * q / L["al"], 3) for n, q in rates.items()}}
         rows.append(row)
 
