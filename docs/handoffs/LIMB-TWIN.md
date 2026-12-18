@@ -221,6 +221,25 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
   R 2.000 centre (−223.096, 6.514) → (−223.081, 6.422), still 0.200 off-centre): set up (case key 18938a2e48474e7b); its client timed out in Winder's queue (Next steps 2).
 - FE-MOVE2 truth frame 83 (`scratch` client, slot `truth4_83` of `move2_1217`'s checkpoint): **solved**, key 98ea0f2826c0478d, 237 680 nodes, peak 111.38 MPa (simulated; 4 856 s and 17.2 GB on Winder; checkpoint `docs/fe/fe_move/move2_1217_ckpt.json`). Frame 107 and `move2.py check` left (Next steps 1).
 
+## Session 7 (12-18 morning): root-table build verified, FE-COCK OutPlateV2 registered on 12-17, solved-mesh overlay
+
+- **Whole p2_sized build on the committed root-table code** (no fill, decision 30): 49 PASS / 3 WARN / 0 FAIL,
+  **`latch_convergence` PASS** (simulated, E35; 2 466 s on the shared PC). Against the session-5 reference
+  `scratch/lt6/build_ref_v1.json` (`scratch/lt6/bcmp.py`): every force and pose matches to 1e-9 relative (latched
+  368.833 N, rear stop 403.8 N, hand 88.39 N). Only the per-state diagnostics move, as decision 30 expects: U_J at most
+  0.13 % (9.0929 → 9.0809 J at draw point 225), limb σ in the shot timeline at most 0.05 %. Stored energy is 15.634 J
+  and the 154 gr bolt 48.91 m/s, both unchanged.
+- **FE-COCK `SliderBody_OutPlateV2#1` latched_rear_stop_E40_cock registered on the 12-17 plate** (simulated, CalculiX on
+  Winder; `docs/fe/cocking/plates1217.py` → `plates1217_register.py`): e6f80d901bc044cb → **aa3c84f446506585**
+  (57 293 nodes). The masked rear-slot-flank ball keeps its centre and radius. The new peak 146.09 MPa sits 0.67 mm
+  from its centre (old 146.67), still not converged (+8.8 %, was +7.0 %). Its values were re-derived from the new
+  passes: 129.36 / 133.25 / 146.09 MPa. Fields re-exported on both plates. The twin's governing peak is **125.4 MPa
+  on the front slot flank** (−166.42, 12.5, 15.49), u 0.454 against 276 MPa, twin = FE. The new boss corner is
+  decision 36. MidPlate2: Next steps 1.
+- **Solved-mesh overlay (`fe_mesh.json`)**: decisions 33-35, regenerated (Next steps).
+- Pinned-number tests `test_twin1b.py`, `test_twinchk.py`, `test_twin_consistency.py`: each ran past a 15-minute
+  timeout on the busy PC (other agents' FE, browser and build jobs). No result either way: Next steps.
+
 ## Decisions
 
 1. **Each CAD change accepted against its own task's handoff, not against LIMB-PATH.** Sources: the subagent's search,
@@ -437,6 +456,17 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
     (`allow_cad_mismatch`, visible tag). `tests/test_fe_trig.py` already carries the same TEMPORARY skip. Its solved
     mesh cannot lie on the new sear: median 0.022 mm, p95 0.44 mm, even clipped. Edge counts stay asserted. It goes
     when SEAR-CAD removes `allow_cad_mismatch`.
+36. **The 12-17 OutPlateV2's boss corner is not treated as a new governing peak.** Outside the masked flank, the new
+    field's highest value is 143.7 MPa at (−188.70, 10.61, 23.09). That is the re-entrant corner where STOPS-CAD's
+    boss round the moved stop hole (−192.0, 22.4) meets the top edge z 23.0. FE-MOVE3's frame-107 check flagged the
+    same spot (decision 28). It lies 1.88 mm from the wall of that hole, which the solve holds rigid in xyz (stiffer
+    than the real screw). That is inside the case's `clamp_skip` 2.5 mm, the FE-COCK rule that keeps held-face
+    stress out of the governing peak. So the export reports 125.4 MPa on the front flank, and the corner shows in
+    the colours at u 0.52. The entry's `peak_note` says so. I queued one more solve with the flank ball masked
+    (`outplate_v2_glb_rear_stop_e40_1217_masked`) before I saw the skip zone. Its two-density check lands on the
+    front flank's 125.4 MPa, a check on that number. Alternative left for FE-COCK's owner: hold the moved hole by a
+    pin contact and refine the corner. The entry keeps the 6061-T6 allowable 276 MPa although the 12-17 plate is
+    7075 (conservative; not mine to change).
 
 ## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
 
