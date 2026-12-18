@@ -955,6 +955,7 @@ export async function enterPlay(api) {
   }
   const doReset = (name) => {
     peaks.reset(); // TOY-LOADS: the peak since reset
+    live.payload.resetGen = (live.payload.resetGen || 0) + 1; // TOY-2D: the 2D plots' trails start again
     const ready = name === "ready"; // TOY-SHOT: cocked, stowed, the chosen bolt loaded
     if (ready) name = "cocked";
     core.push({ kind: "reset", name });
