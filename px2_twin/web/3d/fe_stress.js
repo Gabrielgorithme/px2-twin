@@ -7,6 +7,7 @@ import { effortBands, fmtU } from "./effort.js";
 import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, SCALE_STOPS_255, scaleBandX, scaleColour } from "./colour_scale.js";
 import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
 import { FE_LIMB_KEY_PCT, limbFieldAt } from "./limb_load.js";
+import { tipsify } from "./tri_order.js";
 // TWIN-GAB5: a field that cannot follow the cycle's load says so plainly in the panel
 const FIXED_LOAD_NOTE = " · the colour is for this one fixed load: it does not follow the cycle";
 import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMoving, mvU, setPins } from "./fe_moving.js";
@@ -882,7 +883,10 @@ export class FEStressView {
         const elemBytes = isU32 ? 4 : 2;
         if (idxBuf.byteLength < nTris * 3 * elemBytes) return null;
         const pos = new Float32Array(posBuf, 0, nVerts * 3);
-        const idxArr = isU32 ? new Uint32Array(idxBuf, 0, nTris * 3) : new Uint16Array(idxBuf, 0, nTris * 3);
+        const fileIdx = isU32 ? new Uint32Array(idxBuf, 0, nTris * 3) : new Uint16Array(idxBuf, 0, nTris * 3);
+        // TWIN-SPEED: the same triangles in vertex-cache order (2.78 -> 0.61 vertex shadings per triangle, the FE
+        // frame's extra cost over the materials view from 10 to 1.5 ms in SwiftShader, 12-17); the picture is unchanged
+        const idxArr = tipsify(fileIdx, nVerts);
         const geom = new THREE.BufferGeometry();
         geom.setAttribute("position", new THREE.BufferAttribute(pos, 3));
         geom.setIndex(new THREE.BufferAttribute(idxArr, 1));

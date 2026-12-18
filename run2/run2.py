@@ -322,37 +322,127 @@ def kill_tree(p: subprocess.Popen) -> None:
 
 
 SWEEP_SPARE = ("sldworks.exe", "sldworks_fs.exe", "swshellfilelauncher.exe")   # SolidWorks outlives any session
+# never a session's leftover, whatever the parent links say (12-18: a PID-reuse match killed the coordinator's watch):
+# the coordinator's watch and toolkit, the dashboard, the Winder keeper / runner, SolidWorks, run2 itself
+SWEEP_SPARE_CMD = ("watch_once", "watch_all", "run2/coord/", "run2\\coord\\", "dashboard", "winder", "sldworks",
+                   "run2.py")
+SAME_S = 0.05       # one process read twice gives the same creation time (FILETIME); another one at that pid does not
 
 
-def tree_seen(pid: int, seen: dict[int, float]) -> None:
-    """Add the live descendants of `pid` to `seen` ({pid: creation time}), found by parent links like
-    `taskkill /T` (psutil; nothing when it is missing). run_proc calls it while the tree runs (0.5 s and 3 s after
-    the start, then every 15 s: one snapshot costs up to 2 s of CPU on a busy PC), so what is left once the root has
-    exited can still be found through a parent that has exited (README gap 2, 12-17). The venv's python.exe is a
-    launcher whose child, the real interpreter, lives as long as it: any snapshot sees that child."""
+def _ppid_map(psutil) -> dict[int, int]:
+    """{pid: parent pid} of every live process in one snapshot (what psutil's children() uses)."""
+    if hasattr(psutil, "_ppid_map"):
+        return psutil._ppid_map()
+    return {q.pid: q.ppid() for q in psutil.process_iter()}
+
+
+def tree_seen(pid: int, seen: dict[int, float], last: dict[int, float] | None = None) -> None:
+    """Add the live descendants of `pid` to `seen` ({pid: creation time}) and, in `last`, the time each was last seen
+    alive (psutil; nothing when it is missing). run_proc calls it while the tree runs (0.5 s and 3 s after the start,
+    then every 15 s: one snapshot costs up to 2 s of CPU on a busy PC), so what is left once the root has exited can
+    still be found (README gap 2, 12-17). Each parent link is checked on its own: a child is never older than its
+    parent, so a process older than the one now holding its parent's pid is an orphan of an earlier holder of that pid
+    (Windows reuses pids at once) and is not in the tree. psutil's children(recursive=True) only compares each
+    descendant with the root, which let an unrelated orphan born after the root in (12-18). The venv's python.exe is
+    a launcher whose child, the real interpreter, lives as long as it: any snapshot sees that child."""
     try:
         import psutil
-        kids = psutil.Process(pid).children(recursive=True)
+        t = time.time()         # before the snapshot: whatever it lists was alive at t
+        pmap = _ppid_map(psutil)
+        root_t = psutil.Process(pid).create_time()
     except Exception:
         return
-    for ch in kids:
-        try:
-            seen.setdefault(ch.pid, ch.create_time())
-        except Exception:
-            pass
+    kids: dict[int, list[int]] = {}
+    for c, q in pmap.items():
+        if c != q:
+            kids.setdefault(q, []).append(c)
+    todo, done = [(pid, root_t)], {pid}
+    while todo:
+        q, qt = todo.pop()
+        for c in kids.get(q, ()):
+            if c in done:
+                continue
+            try:
+                ctc = psutil.Process(c).create_time()
+            except Exception:
+                continue
+            if ctc < qt:
+                continue        # older than its parent: the parent's pid was reused, this one is not ours
+            done.add(c)
+            seen[c] = ctc       # a pid reused by a newer process of the tree replaces the one that died
+            if last is not None:
+                last[c] = t
+            todo.append((c, ctc))
 
 
-def sweep_leftovers(root: int, root_t: float, seen: dict[int, float]) -> list[str]:
-    """After the root of a tree has exited: kill what is left of its tree, as `taskkill /PID <x> /T /F` would have
-    found it with the root alive. A leftover is a live process seen in the tree while it ran (same pid and creation
-    time), or a live process whose parent is the root or one of them (dead or alive, never a reused pid: a child is
-    never older than its parent). SolidWorks (SWEEP_SPARE) is
-    never killed, nor anything below it. Returns "name pid" of each process killed."""
+def leftover_pids(root: int, root_t: float, seen: dict[int, float], last: dict[int, float], pmap: dict[int, int],
+                  ct, in_cwd) -> set[int]:
+    """The live processes left of a tree whose root has exited (pure: `pmap` {pid: ppid} of the live processes,
+    `ct(pid)` creation time or 0.0, `in_cwd(pid)` its working folder is under the session's). One is in it when
+      - it was seen in the tree while it ran and is that very process (same creation time), or
+      - its parent is the root (dead, but the Popen handle keeps its pid from being reused) and it is younger, or
+      - its parent is in the tree and alive and it is younger (the parent held that pid since it was born), or
+      - its parent was seen in the tree and is gone, it was born after that parent and either while that parent was
+        still seen alive or in the session's working folder. A child of a dead pid that is not known is never taken:
+        the pid may have been reused any number of times (12-18)."""
+    tree = {k for k in seen if k != root and k in pmap and abs(ct(k) - seen[k]) < SAME_S}
+    born = {k: seen[k] for k in tree}
+    if root_t:
+        born[root] = root_t
+    grew = True
+    while grew:
+        grew = False
+        for pid, ppid in pmap.items():
+            if pid in tree or pid == root or pid == ppid:
+                continue
+            # parent first: ct() is one call per process, and only this tree's candidates may pay it (12-17)
+            if ppid in born and (ppid == root or ppid in tree):
+                ok = ct(pid) >= born[ppid] > 0
+            elif ppid in seen and ppid not in pmap:
+                t = ct(pid)
+                ok = t >= seen[ppid] > 0 and (t <= last.get(ppid, 0.0) or in_cwd(pid))
+            else:
+                ok = False      # unknown, or the parent's pid now holds another process
+            if ok:
+                t = ct(pid)
+                tree.add(pid)
+                born[pid] = t
+                grew = True
+    return tree
+
+
+def sweep_spared(tree: set[int], pmap: dict[int, int], name, cmd, own: int) -> set[int]:
+    """The processes of `tree` never killed: SolidWorks (SWEEP_SPARE), any command line in SWEEP_SPARE_CMD or that
+    cannot be read (`cmd` returns None), run2 itself (`own`) and its ancestors, and everything below one of them."""
+    anc, p = set(), own
+    while p and p not in anc and len(anc) < 64:
+        anc.add(p)
+        p = pmap.get(p, 0)
+    keep = set()
+    for pid in tree:
+        c = cmd(pid)
+        if pid in anc or name(pid) in SWEEP_SPARE or c is None or any(k in c for k in SWEEP_SPARE_CMD):
+            keep.add(pid)
+    grew = True
+    while grew:
+        grew = False
+        for pid in tree - keep:
+            if pmap.get(pid) in keep:
+                keep.add(pid)
+                grew = True
+    return keep
+
+
+def sweep_leftovers(root: int, root_t: float, seen: dict[int, float], last: dict[int, float] | None = None,
+                    cwd: str = "") -> list[str]:
+    """After the root of a tree has exited: kill what is left of its tree (leftover_pids), as
+    `taskkill /PID <x> /T /F` would have found it with the root alive, never a process that only shares a reused pid
+    with it, nor what sweep_spared keeps. `cwd`: the session's working folder. Returns "name pid" of each killed."""
     try:
         import psutil
-        # one snapshot of parent links (what children() uses); per-process calls only for this tree's candidates:
+        # one snapshot of parent links; per-process calls only for this tree's candidates:
         # process_iter with create_time and name took 45 s to minutes on this PC (12-17)
-        pmap = psutil._ppid_map() if hasattr(psutil, "_ppid_map") else {q.pid: q.ppid() for q in psutil.process_iter()}
+        pmap = _ppid_map(psutil)
     except Exception:
         return []
     cts: dict[int, float] = {}
@@ -370,38 +460,34 @@ def sweep_leftovers(root: int, root_t: float, seen: dict[int, float]) -> list[st
             return psutil.Process(pid).name().lower()
         except Exception:
             return ""
-    known = {**seen, root: root_t} if root_t else dict(seen)
-    same = lambda pid: pid in pmap and abs(ct(pid) - known[pid]) < 0.5
-    tree = {k for k in known if k != root and same(k)}       # still running, and the very process seen
-    born = {**known}
-    grew = True
-    while grew:
-        grew = False
-        for pid, ppid in pmap.items():
-            if pid in tree or pid == root or ppid not in born:
-                continue
-            if ppid in pmap and ppid not in tree and not same(ppid):
-                continue        # the parent's pid is now another process: not ours
-            if ct(pid) and ct(pid) + 0.5 >= born[ppid]:
-                tree.add(pid)
-                born[pid] = ct(pid)
-                grew = True
-    names = {pid: name(pid) for pid in tree}
-    below = {pid for pid in tree if names[pid] in SWEEP_SPARE}
-    grew = True
-    while grew:
-        grew = False
-        for pid in tree - below:
-            if pmap.get(pid) in below:
-                below.add(pid)
-                grew = True
+
+    def cmd(pid: int) -> str | None:
+        try:
+            return " ".join(psutil.Process(pid).cmdline()).lower()
+        except psutil.NoSuchProcess:
+            return ""
+        except Exception:       # access denied: not one of the session's own
+            return None
+    base = os.path.normcase(os.path.abspath(cwd)) if cwd else ""
+
+    def in_cwd(pid: int) -> bool:
+        if not base:
+            return False
+        try:
+            here = os.path.normcase(os.path.abspath(psutil.Process(pid).cwd()))
+        except Exception:
+            return False
+        return here == base or here.startswith(base.rstrip("\\/") + os.sep)
+    tree = leftover_pids(root, root_t, seen, last or {}, pmap, ct, in_cwd)
+    keep = sweep_spared(tree, pmap, name, cmd, os.getpid())
+    names = {pid: name(pid) for pid in tree - keep}
     killed = []
     # each process alone, by pid and start time (psutil: TerminateProcess / SIGKILL): `taskkill /T` took 37 s a call
     # on the busy PC (12-17), and SolidWorks below a leftover must not be reached
-    for pid in sorted(tree - below, key=lambda k: born.get(k, 0.0)):
+    for pid in sorted(tree - keep, key=lambda k: ct(k)):
         try:
             pr = psutil.Process(pid)
-            if abs(pr.create_time() - ct(pid)) < 0.5:
+            if abs(pr.create_time() - ct(pid)) < SAME_S:
                 pr.kill()
                 killed.append(f"{names[pid] or '?'} {pid}")
         except Exception:       # gone already
@@ -488,6 +574,7 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
         p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=fo, stderr=fe, env=env, **kw)
         t0, flag, last, checked = time.time(), "ok", time.time(), 0.0
         seen: dict[int, float] = {}     # the tree's processes while it runs: what is left at the end is killed
+        last: dict[int, float] = {}     # when each of them was last seen alive
         snap_at = t0 + 0.5
         try:
             import psutil
@@ -540,7 +627,7 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
                 break
             except subprocess.TimeoutExpired:
                 if time.time() >= snap_at:
-                    tree_seen(p.pid, seen)
+                    tree_seen(p.pid, seen, last)
                     snap_at = time.time() + (2.5 if time.time() - t0 < 3 else 15.0)
                 now = time.time()
                 if stall_s and progress and now - checked >= check_every:
@@ -560,7 +647,7 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
                 kill_tree(p)
                 break
         try:
-            left = sweep_leftovers(p.pid, root_t, seen)
+            left = sweep_leftovers(p.pid, root_t, seen, last, cwd)
         except Exception:      # best effort: never fails a run
             left = []
         if left:

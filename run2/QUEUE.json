@@ -212,6 +212,25 @@
    ]
   },
   {
+   "id": "SEAR-CAD",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-7075D"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Apply the judged SEAR-7075D plan (Gabriel 12-17, approved in principle): re-solve hook, stop dynamics and S12 at v -1.00 / rest -1.55 behind Gate A, close-stop row corrected, then the sear cheeks and trigger halves drawn on a working copy and parked for his approval of the exact edits, read-back re-check, bench-test list",
+   "spec": "run2/specs/SEAR-CAD.md; docs/sear_cad/JUDGEMENT.md; docs/sear_cad/review_fable.md; docs/sear_cad/review_carbon.md; docs/handoffs/SEAR-7075D.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Part A first, no CAD before Gate A: hook, stop_dyn and pivot3d re-solved on one shared set of constants (v -1.00, rest -1.55, latch 5.49, close 7.71); Gate A table (nominal and stacked, old beside) in docs/handoffs/SEAR-CAD.md; every SEAR-7075D row re-stated with its label; Part A never waits on Gabriel's pending answers (questions 1, 4, 5).",
+    "Close-stop row corrected on the 0.276 stack (no longer pass on 0.185 mm); it reads pass only with Gabriel's yes to the measured 0.35-0.45 mm feeler gap; latch rows carry >= 300 draws and a failure bound.",
+    "Gabriel's CAD never saved without his approval of the specific edit: sear cheeks and trigger halves drawn on a working copy (zero rebuild errors, inventory of his files unchanged), then needs_human with docs/cards/SEAR-CAD_edits.png asking approval of the exact edits (and any of questions 1, 4, 5 still unanswered); after the unblock only the approved edits applied to his files.",
+    "Part C re-check on the CAD read-back (latch twin, hook_fe, S12, stop_dyn, assembly clearances, drop number) in a final table; Part D bench-test list and the five questions with any answers in the result block.",
+    "All 7075-T6, no limit lowered or check redefined, stock hardware only; SEAR-7075D's files under docs/sear_7075d/ untouched; numbers labelled simulated / hand / estimate / assumed."
+   ]
+  },
+  {
    "id": "TWIN-SPEED",
    "tier": 1,
    "mode": "auto",
@@ -3813,7 +3832,8 @@
     "SEAR-CHK",
     "LIMB-PATH",
     "LIMB-TWIN",
-    "SEAR-7075D"
+    "SEAR-7075D",
+    "SEAR-CAD"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",

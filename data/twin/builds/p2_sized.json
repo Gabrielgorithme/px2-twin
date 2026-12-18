@@ -106,10 +106,11 @@
  "bolts_gr": {
   "value": [
    154.0,
+   190.0,
    250.0,
    400.0
   ],
-  "source": "DESIGN_LOCK 2 (154, 250, about 400 gr side by side); BAL-04 BOLTS",
+  "source": "DESIGN_LOCK 2 (Gabriel 12-17, BOLT-190): the lightest bolt is 190 gr, not 154 gr; 190, 250 and about 400 gr side by side. 154 gr stays as a regression row (the comparison with the runs before 12-17 and the tests pinned on it), not a design case; BAL-04 BOLTS",
   "provenance": "assumed"
  },
  "ea_kN": {

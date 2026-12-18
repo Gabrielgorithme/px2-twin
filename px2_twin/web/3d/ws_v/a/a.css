@@ -57,6 +57,9 @@ body.va .va-head .hl .k { grid-column: 1 / -1; font-size: 13px; color: var(--mut
 body.va .va-head .hl .v { font: 600 26px/1.05 var(--mono); }
 body.va .va-head .hl .v small { font-size: 15px; color: var(--mut); font-weight: 400; }
 body.va .va-head .hl .u { font-size: 13px; color: var(--mut); white-space: nowrap; }
+/* main red 12-18: the shared quiet accuracy mark (viewer.css .acc-mark, .95em) came to 12.35 px in the 13 px headline
+   unit (TWIN-REVIEW-FIX's bolt-speed mark); this page's text is never under 13 px (test_ws_v_a min_text_px) */
+body.va .acc-mark { font-size: max(13px, .95em); }
 body.va .va-head .hl:hover .v { color: var(--acc); }
 
 /* More: a quiet popover */
