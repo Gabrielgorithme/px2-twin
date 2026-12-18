@@ -156,7 +156,9 @@ Rework 12-18 (third `git merge main`, 422cdfcd): one conflict in `toy/mode.js` `
 sixth pack, `part=bolt_rail`, fetched with the plain `getJson`; resolved by loading it through this branch's `pk()`
 (202 'preparing' wait and progress line) beside the other five. `bolt_rail` stays out of `BACKGROUND_PARTS`: its bake
 reads only the warm build's stow_kinematics, 0.018 s and 0.024 s (`manifest.bake_s` of the two packs in
-`scratch/twin_cache`, measured), so in the request it cannot starve the server. TARGETED_RESULTS_3
+`scratch/twin_cache`, measured), so in the request it cannot starve the server. Targeted list after the merge, one pytest at a time
+(09:05-09:33): `tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_toy_shell.py` 9 passed in 502 s;
+`px2_twin/web/3d/test_toy_lever.py` 3 passed in 1174 s.
 
 ## Next steps
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
