@@ -55,7 +55,33 @@ A link carries only the keys above plus `build` and `play=1` (`polish_play.js LI
 
 ## Test record
 
-See the final run at the end of this file.
+`python -m pytest px2_twin/web/3d/test_toy_polish.py -s -q`: 4 passed (12-18 19:22; the same self-test at 1600 x 1000
+and at 390 x 844 with render_checks.py's phone emulation, the haptic stub test, the two static tests). Numbers from that
+run (measured, headless SwiftShader Edge, busy PC), all computed in the test from the page's own state:
+
+| | desktop 1600 x 1000 | phone 390 x 844 |
+|---|---|---|
+| strip, page x (px) | 16 - 1584 of 1600 | 8 - 382 of 390 (scrolls sideways: 1610 px of content in 374 px) |
+| smallest strip control height (px) | 16 (desktop look unchanged) | 44 |
+| lever gauge, page x (px) | 68 - 298 | 4 - 222 |
+| hint centre to the grip (px) | 34.6 | 33.8 |
+| points of the 16 at 21.5 px around a lever / trigger pixel that do not grab it | 0 / 0 | 0 / 0 |
+| lever grabbed by one finger from a pad point off its pixels (px from the pixel) | 18.0 | 18.0 |
+| lever reach in that drag (deg, from 7.00) | 34.3 | 94.0 |
+| trigger angle while held by one finger (deg) | 1.28 | 1.28 |
+| camera moved by a one-finger drag off the parts (mm) / grabs made | 273 / 0 | 829 / 0 |
+| scripted session (pull to the catch, stow, trigger pull short of the break): steps lever / trigger | 176 365 / 185 386 | 179 615 / 178 564 |
+| replay of the saved JSON (31.7 kB) against its final state | identical (null, null) | identical (null, null) |
+| the same session with every ramp target +0.01 deg | differs (lever E0 at the last bits) | differs |
+| replay applied to the page, final state saved again | identical | identical |
+
+Haptic (stub test, desktop): `?haptic=1` -> one call of 12 ms at the catch, one at the break (`["catch", "break"]`);
+no call with `navigator.vibrate` absent, none with the option off; the self-test pages (no `?haptic`) with the stub
+installed: 0 calls although a catch happened.
+
+Run while iterating: the trigger touch step once timed out (run 6) after passing in runs 4 and 5 with the same page
+code; the test now picks a press point that reaches the canvas (not under a gauge) and waits 60 s, and passed in both
+sizes. The shared browser lock made runs wait 0-838 s.
 
 ## Decisions
 
