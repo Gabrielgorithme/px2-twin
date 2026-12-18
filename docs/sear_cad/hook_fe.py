@@ -18,6 +18,7 @@ Labels: geometry simulated (CAD-D3 outline + this design); loads simulated (stop
 """
 import gc
 import json
+import os
 import math
 import sys
 from pathlib import Path
@@ -165,7 +166,7 @@ def main():
     ck = json.loads(CKPT.read_text()) if CKPT.exists() else {}
     out = {"_labels": __doc__.split("Labels:")[1].strip(), "F_cases_N": F_CASES, "psi_deg": PSI, "runs": {}}
     for pos in PSI:
-        for h in ((0.145,) if "--coarse" in sys.argv else (0.15, 0.075)):   # SEAR-CAD: 0.14 left an inside-out element
+        for h in ((float(os.environ.get("SEARCAD_HOOKFE_H", "0.145")),) if "--coarse" in sys.argv else (0.15, 0.075)):   # SEAR-CAD: 0.14 (R25.221) and 0.145 (R24.963) left an inside-out element
             c = case(pos, h)
             if c["name"] in ck:
                 out["runs"][c["name"]] = ck[c["name"]]

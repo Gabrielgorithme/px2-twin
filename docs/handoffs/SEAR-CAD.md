@@ -1,8 +1,73 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-4, 2026-12-18)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-5, 2026-12-18)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 5 (2026-12-18, 08:50-): the axle stays where the CAD has it (v −0.52); rest set per build; pad 0.74
+
+**Status: design point moved back to Gabriel's CAD axle, v −0.52 (latch 2.8°, no lobe trim, no axle move), nominal
+rest −0.95°, each build's rest set on the existing eccentric bushes by its measured break angle (the spec's A6 second
+variant). Hook, stop dynamics, stop extensions and the close stop re-run there; the close-stop pad for Gabriel's 12-18
+bore-datum rule comes out 0.74 mm (not 0.25: his basis was at latch 5.49). The ≥ 300-draw latch run at this point is
+running (resumable); Gate A is not closed until it lands, so no CAD was drawn (the SolidWorks MCP answers again this
+session; the sear was opened read-only on a working copy and closed unsaved).**
+
+### Why v −0.52 (latch twin, simulated; rows in `audit_out/sear_cad/rows_d2_7075.jsonl`)
+
+| Test | Result | Reading |
+|---|---|---|
+| Draw 208 (no latch at v −0.85 / −1.30 and −1.55, v −0.70 / −1.10, session 4) at v −0.65 / −1.00 and v −0.60 / −0.95 | **latches** at both: break 3.106 / 3.136° (μ0.05), floor 20.1 / 19.42 N, R3 0.919 / 0.923 | the no-latch boundary for this build lies between v −0.65 and −0.70 |
+| Draw 208 at v −0.85 / −1.30 with the sear spring pre-wound to the v −0.52 torque (s −14.0 instead of −25.8) | **no latch** at 517 N μ0.05 | the axle move causes it, not the spring (as draw 28 in session 1) |
+| Critical draws at v −0.65 / −1.00 (12, 19, 21, 22, 28, 204) | 28 latches; creep 3.94° (12), **3.99° (204)**; floor 15.31 N (21); 19 / 22 R3 vertex fallback (artefact) | vs v −0.85 / −1.30: creep +0.05°, floor −0.75 N on the same draws |
+| Critical draws at **v −0.52 / −0.95** (208, 28, 12, 204, 19, 22, 21, 115, 130, 153, 113, 201) | **all latch** (208: break 3.295°, floor 19.86 N; 28: 3.064°, 17.47 N); fixed rest: creep up to **4.194° (12)**, floor down to **14.83 N (130)** | fixed rest fails both ways, as SEAR-7075D found (its reason to move the axle) |
+
+- **The trade.** Moving the axle back along the force line (v −0.52 → −1.00) widens the creep/floor window at a fixed
+  rest but grows a no-latch tail at low friction that no rest fixes: draw 28 fails at v −1.00, draw 208 at v −0.70 and
+  −0.85 (1 of 249). The rest moves creep and floor together (per degree: creep ≈ 1.0°, floor ≈ 6.6 N, session 3), so
+  a build's "floor − 6.6 × creep" is fixed by its parts; at v −0.65 that constant is ≈ 0.9 N worse than at v −0.85 and
+  a fixed rest cannot pass both limits on the Wide draws either (estimate from the critical draws above). Every axle
+  position that keeps the no-latch tail away therefore needs the rest set per build, and once it is, the creep/floor
+  window no longer needs the axle move.
+- **Per-build rest at v −0.52 (estimate on the 12 critical draws):** the worst constant is draw 12 (19.89 − 6.6 ×
+  4.194 = −7.79 N); set to a break of 3.7 ± 0.1°, its floor at 3.6° is ≈ 15.97 N (margin ≈ 1.0 N) and creep ≤ 3.8°
+  (margin 0.2°). Draw 115 (constant −4.88) needs the rest moved ≈ 0.69° heavier; R3 then ≈ 0.94 (≤ 1.0). The full
+  table comes from `docs/sear_cad/rest_per_draw.py` once the nominal pair (−0.95 / −1.25) and the 300 draws land.
+- **Bench quantity:** the break angle (dial on the trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1°; the
+  eccentric bushes give ±1.35-1.82° (HW-SIMPLIFY I8), against a set range of ≈ ±0.7° on the critical draws.
+
+### Close stop at the new point (`close_cad.py`, bore-datum stack, Gabriel 12-18)
+
+Rest −0.95, latch 2.8, stack 0.156 mm (pad face from the trigger bore and cheek face from the sear bore in one clamping
+each, both frame holes in one setup: 0.05 + 0.05 + 0.04 + 2 × 0.008, bands assumed). 2D sweeps, simulated; slope
+5.8° per mm of gap.
+
+| Pad drawn (mm) | stop past latch, nominal | latched gap S1 / S2 / S3 nominal | worst gap (− 0.156) | worst stop (+ 0.156 × 5.8) |
+|---|---|---|---|---|
+| 0.25 (Gabriel's number, derived at latch 5.49) | + 5.17° | 0.859 / 0.876 / 0.942 | 0.703 | + 6.07° (fails + 3.4) |
+| 0.70 | + 2.64° | 0.411 / 0.429 / 0.492 | 0.255 | + 3.54° (fails + 3.4) |
+| 0.725 | + 2.495° | 0.386 / 0.405 / 0.467 | 0.230 | + 3.40° (at the line) |
+| **0.74 (drawn)** | **≈ + 2.41°** | **≈ 0.371 / 0.390 / 0.452** | **≈ 0.215 (margin 0.015)** | **≈ + 3.31° (margin 0.09°)** |
+| 0.75 | + 2.35° | 0.362 / 0.380 / 0.442 | 0.206 | + 3.25° |
+
+- Gabriel's intent kept (bore-datum pad, no filing, worst gap ≥ 0.2, worst stop ≤ latch + 3.4°): only pads 0.725-0.755
+  meet both; 0.74 sits in the middle (0.74 interpolated between the 0.725 and 0.75 sweeps, hand). At latch 2.8 the
+  sear cheek sits ≈ 2.7° further open than at latch 5.49, which is why the pad is ≈ 0.49 mm thicker than his 0.25.
+- **Close stop at latch + 3.4° in the latch twin** (`c 4.17`, sear close stop 6.20° instead of 4.83°) on draws 208,
+  28, 12, 130, 204, 21: **every row identical** to the 4.83° runs (capture, break, pull, R3): the close stop does not
+  touch the latched state or the capture (negligible, checked). Stop below the twin's validated 0.8-3.2° band only at
+  the worst +3.31° (+0.11° past it; Gabriel's +3.4 rule governs).
+
+### Chain re-run at v −0.52 / −0.95 (old = session 3/4, v −0.85 / −1.30)
+
+- `hook.py 4.0 9.0 2.0 2.0`: channel back to SEAR-7075D's, **R24.963 / R28.963 / R37.963, ψ −30.60..−1.06**; cheek
+  band cut ψ −15.60; min clearance 0.148 mm (bush S3 before contact, old 0.125); hook vs nut sweep 2.311 (1.901);
+  centre plate S3 0.840 (1.085), cheeks S3 1.068 (1.308); 9.06 g (9.13). All ≥ 0.2 after the 0.276 stack except the
+  bush-before-contact row, which is not a trigger-sear clearance (as before).
+- `stop_dyn.py`, `stop_ext.py`: stop forces +0.2-0.5 %, TPU strain +0.001; negligible, checked.
+- S12: the two-half sear's 275.4 MPa at the v −0.85 loads (pivot reaction 1281 N) bounds v −0.52 (SEAR-7075D: 1274 N
+  at rest −0.81); the second density (`monoboss12_half_h160_p060_y60_c015_v85_g3`) did not land: **the Winder runner
+  stopped responding** (`FEError: no heartbeat in _winder_queue`, 09:2x); not relaunched.
 
 ## Session 4 (2026-12-18, 06:37-): S12's fallbacks at the design point, latch draws towards 300
 
@@ -440,6 +505,28 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
   side in the measured slot; at least 0.12 left after facing (the stacked S12 run's boss).
 
 ## Decisions
+
+Session 5:
+- **Design point back to v −0.52 / latch 2.8 (Gabriel's CAD axle and lobe as they are), nominal rest −0.95°, each
+  build's rest set on the eccentric bushes to a break of 3.7 ± 0.1°.** Alternatives: v −0.85 / −1.30 (fixed rest
+  passes creep and floor on 249 draws but draw 208 never latches at low friction: a no-latch is a safety failure, no
+  rest fixes it); v −0.65 (208 latches, ≈ 0.03 mm from its boundary, and a fixed rest still fails creep or floor:
+  draws 12 / 204 at 3.94 / 3.99°, 21 at 15.31 N, estimate ≈ 14.5 N on draw 115); v −0.60 (same, a little worse).
+  Why: the no-latch tail grows with the axle move and is the one failure a build cannot be adjusted out of; creep and
+  floor can, with the eccentric bushes that already exist (TRIG-STOCK, Gabriel 12-17) and the break-angle setting
+  Part D already lists. It also undoes the CAD edits the axle move needed (Ø2 hole, R2.0 lug, lobe trim): the sear edit
+  list shrinks to the split and the bosses. SEAR-7075D moved the axle only for the fixed-rest floor (its §2 table,
+  v −0.52 floor 14.89 N on 12 draws); this task's draws 28 and 208 are the evidence that changes that choice.
+  Gabriel approved v −1.00 "in principle" on 12-17 on the basis that it passed Wide: that basis is disproved
+  (DESIGN_LOCK §0, rethink).
+- **Close-stop pad drawn 0.74 mm on both trigger halves** (Gabriel's 12-18 bore-datum rule, re-derived at latch 2.8 as
+  his note asked): the only band meeting worst gap ≥ 0.2 and worst stop ≤ latch + 3.4° is 0.725-0.755; 0.74 centres it.
+  The edits card says in plain words that it is 0.74, not 0.25, and why.
+- **The latch rows at a fixed rest are reported as they read (they fail creep and floor at Wide); the Gate A latch row
+  is judged on the per-build rest** (spec A6 second variant), with the no-latch count from the fixed-rest draws (the
+  rest does not change capture: session 1 draw 28; this session the close stop does not either).
+- **hook_fe coarse mesh h 0.15** for the R24.963 channel (h 0.145 left an inside-out element: `SEARCAD_HOOKFE_H`).
+- **No CAD drawn before Gate A** although the MCP is back: the 300 draws at the new point are not in.
 
 Session 4:
 - **Sear split into two halves at y 0** (each half one 7075-T6 piece, 5.25 thick: half the centre plate's outline from
