@@ -38,7 +38,39 @@
      "radius_mm": 1.4,
      "reason": "Symmetric sharp 0.10 x 45 deg bevel crease elastic line-end singularity (sub_contact). Twin mesh note: the px2_2026-12-04 GLB has no vertex on the flat catch face; the nearest vertices (R0.15 tip corner, 1.35 mm away) are masked so the crease never sets the twin governing peak."
     }
-   ]
+   ],
+   "rotate_B": {
+    "R": [
+     [
+      0.999544031,
+      9e-09,
+      -0.030194861
+     ],
+     [
+      -9e-09,
+      1.0,
+      4e-09
+     ],
+     [
+      0.030194861,
+      -3e-09,
+      0.999544031
+     ]
+    ],
+    "about": [
+     -184.643935,
+     0.004558,
+     20.29898
+    ],
+    "deg": 1.7303,
+    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh: 1.730 deg, residual median 0.0000 mm, p99 0.000 mm (SEAR-BUSH Angle3 0.749 -> 2.4793 deg; NutV2.SLDPRT SHA-256 unchanged)"
+   },
+   "translate_B": [
+    -0.13042,
+    0.0,
+    0.038585
+   ],
+   "translate_note": "LIMB-TWIN 12-18 (coordinator decision (a)): in px2_2026-12-17 the part sits where it was turned rigidly, shape unchanged; the field is placed by rotate_B then translate_B (old translate_B composed in), not re-solved"
   },
   {
    "part": "Sear#1",
@@ -107,6 +139,43 @@
      "radius_mm": 0.6,
      "reason": "Sharp unrounded fork-slot floor corner (CAD-D2): region max 245.3 -> 259.2 -> 263.3 MPa across h_fork 0.44 -> 0.22 -> 0.11 mm (sear_results.json fork_corner_singularity_study); a sharp inside corner is singular in theory, so it is not quoted as a stress."
     }
+   ],
+   "allow_cad_mismatch": true,
+   "cad_mismatch_note": "made on the earlier sear: FE-TRIG solved the CAD-D2 3-plate sear; px2_2026-12-17 has SEAR-BUSH's reshaped, moved sear (rigid fit 2.78 deg, residual median 0.06 mm, up to 1.6 mm). TEMPORARY (LIMB-TWIN 12-18, coordinator (b) for the sear under Gabriel's 12-16 standing OK): SEAR-CAD re-solves it on the redesigned sear and removes this flag",
+   "accuracy": {
+    "level": "approximate",
+    "note": "made on the earlier sear (FE-TRIG's CAD-D2 sear, before SEAR-BUSH reshaped and moved it); TEMPORARY until SEAR-CAD re-solves it on the redesigned sear"
+   },
+   "rotate_B": {
+    "R": [
+     [
+      0.998828644,
+      -0.003777822,
+      0.048239686
+     ],
+     [
+      0.003922306,
+      0.9999881,
+      -0.002900817
+     ],
+     [
+      -0.048228153,
+      0.00308663,
+      0.998831576
+     ]
+    ],
+    "about": [
+     -197.301972,
+     -0.0,
+     9.359149
+    ],
+    "deg": 2.7788,
+    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh: 2.779 deg, residual median 0.0595 mm, p99 1.318 mm (best rigid fit only: SEAR-BUSH reshaped the sear, so the field stays 'made on the earlier sear')"
+   },
+   "translate_B": [
+    0.026357,
+    -0.0,
+    0.065445
    ]
   },
   {

@@ -30,7 +30,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .twin import FIELDS, _FACE, _point_to_mesh_distance, _safe, manifest_entries, mesh_set_info, part_mesh
+from .twin import (FIELDS, _FACE, _place, _point_to_mesh_distance, _rotation, _safe, manifest_entries, mesh_set_info,
+                   part_mesh, target_rotation)
 
 INDEX = "fe_mesh.json"
 P95_LIMIT_MM = 0.25
@@ -97,15 +98,14 @@ def target_list(entry: dict) -> list[tuple]:
 
 
 def surface_edges(nodes: np.ndarray, tets: np.ndarray, body_sel: np.ndarray, mirror_y: bool, mirror_z, mirror_y0: float,
-                  translate_B, sym_y) -> dict:
+                  translate_B, sym_y, rotate_B=None) -> dict:
     """The drawn surface of one target: positions (frame B), edges, face count."""
     nodes = np.array(nodes, dtype=float, copy=True)
     if mirror_y:
         nodes[:, 1] = 2.0 * float(mirror_y0) - nodes[:, 1]
     if mirror_z is not None:
         nodes[:, 2] = 2.0 * float(mirror_z) - nodes[:, 2]
-    if translate_B is not None:
-        nodes += np.asarray(translate_B, float).reshape(3)
+    nodes = _place(nodes, _rotation(rotate_B), translate_B)   # rotate_B (LIMB-TWIN 12-18) then translate_B, as twin
     tri = boundary_corner_faces(tets[body_sel])
     n_sym_faces = 0
     if sym_y is not None:
@@ -170,15 +170,16 @@ def export_mesh_edges(manifest_path: Path | None = None, mesh_set: str | None = 
                 continue
             key = entry["fe_key"]
             body = int(entry.get("body", 0))
+            rB = target_rotation(entry, part)
             tk = (key, body, my, mz, my0, None if tB is None else tuple(tB), entry.get("sym_y"),
-                  part if part in CLIP_TO_TWIN else None)
+                  part if part in CLIP_TO_TWIN else None, None if not rB else json.dumps(rB, sort_keys=True))
             if tk not in per_target:
                 if key not in loaded:
                     loaded.clear()  # one solve's arrays in memory at a time
                     f = api.load(key).fields()
                     loaded[key] = dict(nodes=f["nodes"], tets=f["tets"], body=f["body"])
                 L = loaded[key]
-                s = surface_edges(L["nodes"], L["tets"], L["body"] == body, my, mz, my0, tB, entry.get("sym_y"))
+                s = surface_edges(L["nodes"], L["tets"], L["body"] == body, my, mz, my0, tB, entry.get("sym_y"), rB)
                 if part in CLIP_TO_TWIN:
                     s = clip_to_twin(s, part_mesh(part, ms["id"], merged=False))
                 m = _write_mesh(root, s)
@@ -190,6 +191,7 @@ def export_mesh_edges(manifest_path: Path | None = None, mesh_set: str | None = 
                                                 faces_solved=s["n_faces_solved"], why=CLIP_TO_TWIN[part])
                 if m["id"] not in meshes:
                     m.update(fe_key=key, body=body, mirror_y=my, mirror_y0=my0, mirror_z=mz, translate_B=tB,
+                             **({"rotate_B": rB} if rB else {}),
                              sym_y=entry.get("sym_y"), n_sym_plane_faces_dropped=s["n_sym_faces"],
                              source=entry.get("source", ""))
                     meshes[m["id"]] = m
