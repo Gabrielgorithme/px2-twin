@@ -119,6 +119,11 @@ After merging main (TWIN-REVIEW-FIX), the floor row reads "Bolt energy at 190 gr
   passed alone. The merge suite skips this timing on its fresh cache (PX2_TWIN_CACHE_DIR), and the orchestrator's
   post-merge pre-warm builds the new p2_sized.
 - Also run: `px2_twin/twin/test_twinchk.py -k item1`: 1 passed. This is p2_pick's floor row on the old set.
+- **After merging main (12-18), rerun one at a time:** test_line_endings 4 passed; shot_dynamics/test_sim 12 passed;
+  tests/test_targets.py 14 passed; test_twinchk -k item1 1 passed; twin/test_build 14 passed, 4 skipped;
+  test_twin_consistency 17 passed; test_twin_api 15 passed (the timing test passed too, p2_sized now cached).
+  test_twinchk in full (engine hash on the Run 1 presets) did not finish within 15 min and was stopped; it is not in
+  the targeted list.
 
 
 - **Added, beside the 154 gr ones, which stay unchanged:**
