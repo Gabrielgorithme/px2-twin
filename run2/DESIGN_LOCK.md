@@ -18,6 +18,9 @@ plain words: he decides, and the formal rule does not win by default.
 - "Solve the problem in context, don't hyper focus on a specific detail"
 - "Keep what's already been solved as much as possible, preserve what can be preserved"
 - "keep in mind this is a *hobby* project not a nasa spacecraft that will carry thousands of people over years"
+- **CAD read-back first** (Gabriel 12-18, "Do what Fable said" on `docs/incident_stale_geom/REPORT.md`): before any
+  study, review or question to Gabriel on a geometry margin, the geometry used must be confirmed against his current CAD
+  (read-back by a needs_sw task, or a recorded CAD hash that still matches). Review packets carry the read-back.
 
 ## 0. How choices get made (Gabriel, 12-03)
 **Current goal (Gabriel, 12-03 20:15):** a 3D digital twin with plenty of important simulations, all correct, with components optimised and ready to manufacture. Things that don't matter for the twin's simulations are set aside for now (shop logistics, ordering, the low-load test trigger, bench paperwork beyond what calibrates the twin). When a task has a choice of where to spend effort, spend it on simulation correctness and component optimisation.
