@@ -117,3 +117,13 @@ sizes. The shared browser lock made runs wait 0-838 s.
    no third tick. The tick is called once per `latch_catch` event and once per break, never on a replay.
 10. **Hint text: "Drag the lever, then let go"**, one line under the grip, placed at the read-out tick (10 Hz) like
     the gauge, `pointer-events: none` so it never takes a press.
+11. **Merge rework (12-19): `PX2V.toy.shot()` writes its two deferred chips before it reads them.** After the merge
+    with main, `test_toy_shot.py::test_play_shot` read the slow-motion chip one read-out tick behind the factor
+    (`f = 1/20`, chip `1/21×` at t = 30.4 ms). The chips are written at the 10 Hz read-out tick (TOY-PERF: no DOM write
+    outside it during frames). On the test clock a tick falls every 6 or 7 frames of 1/60 s depending on how the
+    running sum rounds at exactly 100 ms, so any change in the frames run before (here main's new packs) moves which
+    frame gets the tick; the ease to 1/20 ends at BAL-03's end + 20 ms, close to the test's 30 ms row. Chosen: the test
+    hook `shot()` first does the waiting writes of `toy-chip-shot` and `toy-chip-stime` (the writes the next tick would
+    do, same text), so one snapshot's chips match its factor and run. Alternatives not taken: writing the chip every
+    frame (breaks TOY-PERF's 0-mutation rule), changing the tick threshold (only moves the phase), editing the test
+    (rule 6). The page's own frames and the 10 Hz tick are unchanged; no number changes.

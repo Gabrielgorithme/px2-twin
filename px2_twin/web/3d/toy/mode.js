@@ -1373,7 +1373,18 @@ export async function enterPlay(api) {
     fired: () => (fired ? clone({ step: fired.step, record: fired.record, latchAt: fired.latchAt, tReplay_ms: fired.tReplay_ms }) : null),
     // TOY-SHOT
     shotCtl: shot,
-    shot: () => clone({
+    // TOY-POLISH: the two chips it reports are written at the 10 Hz read-out tick (later()); a write still waiting is
+    // done here first, so the snapshot's chips go with its factor and run (on the test clock the tick falls every 6 or
+    // 7 frames depending on the clock's rounding: the chip could be a tick behind the factor it is read with)
+    shot: () => {
+      for (const id of ["toy-chip-shot", "toy-chip-stime"]) {
+        const fn = pending.get(id);
+        if (fn) {
+          pending.delete(id);
+          fn();
+        }
+      }
+      return clone({
       run: shot.run, loaded: shot.loaded, factor: shot.factor(), slow0: shot.slow0, sel, log: shot.log, grid: shot.grid,
       packs: [...shot.packs.keys()], fetching: [...shot.fetching.keys()], restDone, postShot, endMark: endMark && { dry: endMark.dry, key: endMark.key },
       last: shotNow && { t: shotNow.t, r: shotNow.r, g: shotNow.g, g0: shotNow.g0, blend: shotNow.blend }, hud: lastHud, boltShown,
@@ -1381,7 +1392,8 @@ export async function enterPlay(api) {
       chips: { bolt: $("toy-chip-bolt").textContent, shot: $("toy-chip-shot").textContent, shotHidden: $("toy-chip-shot").hidden, stime: $("toy-chip-stime").textContent,
         dry: !$("toy-chip-dry").hidden, dryText: $("toy-chip-dry").textContent, seamMark: !$("toy-seam-mark").hidden, endMark: !$("toy-end-mark").hidden,
         load: { disabled: $("toy-load").disabled, text: $("toy-load").textContent, markVisible: !$("toy-load-mark").hidden } },
-    }),
+      });
+    },
     loadRule: () => loadRule(),
     // the running shot drawn at toy time t (s) after the break (tests: Play against the timeline at the same shot time)
     shotAt(tS) {
