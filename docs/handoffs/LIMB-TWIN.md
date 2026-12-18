@@ -44,6 +44,11 @@
   build no longer calls the exact root for each solved state's energy / strain / root points (root table v2): build
   3 994 s → 691 s measured on the shared PC (decisions 30-31). FE-COCK OutPlateV2 and FE-HANDLE MidPlate2 cases on the
   12-17 plates are set up (`docs/fe/cocking/plates1217.py`), solving at the hand-over.
+- **Session 7 (simulated):** the root-table build is verified: 49 PASS / 0 FAIL, `latch_convergence` PASS, forces
+  equal to the reference. FE-COCK OutPlateV2 and FE-HANDLE MidPlate2 are re-solved on the 12-17 plates and
+  registered. OutPlateV2's masked flank peak is 146.67 → 146.09 MPa and MidPlate2's masked nut bore 152.62 →
+  151.97 MPa, both not converged as before. Their fields are exported. The solved-mesh overlay is regenerated and
+  passes (decisions 33-36).
 - No CAD edit. No limit or bound changed.
 
 ## Session 2 (12-17 evening): the coordinator's answer, option (a)
