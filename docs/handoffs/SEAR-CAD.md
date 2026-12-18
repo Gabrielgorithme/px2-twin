@@ -57,8 +57,9 @@ hook must not be drawn as planned. Everything else in Gate A is unaffected: latc
 twin's trigger profile differs from his TriggerLeft split-face outline at the roller's level. Within 6 mm of the nose:
 8.9 mm² more material in the twin, Hausdorff 1.99 mm. Within 5 mm of the roller at latch: 4.6 mm² symmetric
 difference. Best fit at 0° offset, so it is not a pose error. The twin spec says its pocket was fitted to the CAD to
-0.0099 mm (12-16). Possible cause: it was fitted at another level (the outer face z 0 differs from the split face near
-the nose, Hausdorff 1.21 mm to the twin). Session 6's "sear jammed between nut and trigger at full travel 19.5°"
+0.0099 mm (12-16). Likely cause: it follows another level. TriggerLeft's nose is stepped: its R1.35 / R1.1 / R5.85 walls run only
+z −1.75..0 (read from the part's non-planar faces), so the roller's level (y 0..3, z −5.25..−2.25) is the split-face
+outline, while the twin profile sits closer to the outer layer (Hausdorff 1.21 mm to the z 0 face). Session 6's "sear jammed between nut and trigger at full travel 19.5°"
 (draw 154) used this profile. On the read-back the nose clears the roller beyond 15.85°. The release-lock numbers
 Gabriel decided on (nut→sear dips) come from the nut-sear contact, not this profile (incident report §3). Whether a
 twin re-fit changes the latch rows needs checking (LIMB-TWIN / a CAD-RESYNC task).
