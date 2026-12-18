@@ -147,3 +147,18 @@ On the CAD as approved (his files after the approved edits; the working copy for
 - Working-copy CAD with zero rebuild errors; Gabriel's files unchanged before his approval (inventory diff), and after
   it only the approved edits applied.
 - The bench list and the five questions, with Gabriel's answers where given, in the result block.
+
+## Coordinator note (Gabriel 12-18)
+- **Close-stop pad**, replacing the judge's "draw 0.40, file to 0.35-0.45": draw the pad 0.25 mm on both trigger
+  halves. Cut each pad face in the same clamping as that half's pivot bore and dimension it from that bore. Cut both
+  frame pivot holes in one setup. For trigger-sear clearance rows, use the bore-datum stack of 0.156 mm instead of
+  0.276; its ±0.05 bore-to-face band is an assumption about one-clamping accuracy, not a measurement. Expected worst
+  gap 0.259 mm against the 0.2 rule, stop at latch +2.5° nominal. Assembly gets one feeler-gauge check, filing only if
+  it fails; the 0.40 filed pad is the fallback. Before CAD, check the worst-case stop at latch +3.4° against the nut
+  cocking sweep (step A5); if it fails, park. Basis: `docs/sear_cad/pad_alt/` (pad_options.py, pad_clear_vs_d.py,
+  pad_options.png). Gabriel's approval: "Yes" to "changing both trigger halves so the close-stop pad is drawn 0.25 mm
+  and its face is cut in the same clamping as the pivot bore and dimensioned from it, with one feeler-gauge check at
+  assembly, for keeping 0.2 mm clearance to the sear without filing".
+- **Fitting tools:** yes. The bench list may include a Ø3 H7 reamer, feeler gauges, marking blue and a pull gauge, if
+  he lacks them.
+- **No anodizing on any part.** The sear stays bare and greased.
