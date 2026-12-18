@@ -4273,6 +4273,22 @@
     "A scaling table for 7075-T6 and a machinable steel, labelled as scaling."
    ],
    "effort": "high"
+  },
+  {
+   "id": "PERF-LEVER",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_lever.py",
+   "title": "Toy lever frame-time check: make it reliable under the run's load, then remove its TEMPORARY exemption, keeping the 0.2 ms target",
+   "spec": "run2/specs/PERF-LEVER.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "msPerFrame distribution on main reported (>=5 runs) with the load at each run (other browsers, pre-warm or bake running), cause named; a real slowdown fixed with before/after numbers.",
+    "Measurement made steady without changing what it measures: >=10 runs under load all within the unchanged 0.2 ms, and an injected 25 % step slowdown (scratch copy) still fails.",
+    "TEMPORARY PERF-LEVER exemption removed: assert phys[\"msPerFrame\"] <= PHYS_MS_TARGET back, no TEMPORARY PERF-LEVER label left; handoff docs/handoffs/PERF-LEVER.md.",
+    "PHYS_MS_TARGET (0.2 ms) unchanged, test not skipped or marked flaky; if 0.2 ms cannot be met honestly under load: needs_human with the numbers, exemption left in place."
+   ]
   }
  ]
 }

@@ -82,6 +82,17 @@ export class Section2D {
   begin() {
     const g = themedContext(this.cv.getContext("2d"));
     if (!this.dpr) return null;
+    // TOY-2D: what this draw places the parts with (the poses it reads, copied as drawn) and a draw counter, read by
+    // the tests (Play: the section against the 3D view; no per-frame rebuild); nothing is drawn from them
+    this.draws = (this.draws || 0) + 1;
+    const sm = this.sample || this.s;
+    const ids = this.constructor.POSES || [];
+    const out = {};
+    for (const id of ids) {
+      const p = sm?.poses?.[id];
+      if (p && p.origin_B) out[id] = { origin_B: p.origin_B.slice(), axis_B: (p.axis_B || []).slice(), angle_deg: p.angle_deg };
+    }
+    this.drawn = out;
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     g.clearRect(0, 0, this.w, this.h);
     g.fillStyle = K.bg; g.fillRect(0, 0, this.w, this.h);

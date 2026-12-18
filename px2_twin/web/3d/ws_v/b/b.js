@@ -39,14 +39,20 @@ function setPage(t, k) {
   headline(t);
 }
 
+// TOY-2D: in Play the tiles show Play's live sample (index 0 of its one-sample payload), never the timeline's
+let LIVE = null;
+const valueAt = (P, i, key) => (LIVE ? window.PX2WS?.liveValue?.(LIVE.samples[0], key) ?? null : sampleValue(P, i, key));
 function cursorIndex() {
+  if (LIVE) return 0;
   try { return window.PX2V?.sampleIndex ? window.PX2V.sampleIndex() : null; } catch (e) { return null; }
 }
 
+// TOY-2D: text written only when it changes (Play writes every drawn frame; the timeline as before)
+function setText(e, v) { if (e.textContent !== v) e.textContent = v; }
 function show(t, val, unit, sub, cls) {
-  t.big.textContent = val;
-  t.unit.textContent = unit || "";
-  t.sub.textContent = sub || "";
+  setText(t.big, val);
+  setText(t.unit, unit || "");
+  setText(t.sub, sub || "");
   t.el.classList.toggle("nv", cls === "nv");
   t.el.classList.toggle("held", cls === "held");
 }
@@ -68,12 +74,12 @@ function headline(t) {
   }
   if (i === null) return show(t, "—", "", "no sample", "nv");
   if (p.key === "pos") { // where the cycle is: draw during cocking, time after release
-    const tt = sampleValue(P, i, "t");
+    const tt = valueAt(P, i, "t");
     if (tt) return show(t, fmt(tt.value * 1000, 2), "ms", "since release");
-    const d = sampleValue(P, i, "draw");
+    const d = valueAt(P, i, "draw");
     return d ? show(t, fmt(d.value, 1), "mm", "draw") : show(t, "—", "", "no draw value now", "nv");
   }
-  const r = sampleValue(P, i, p.key);
+  const r = valueAt(P, i, p.key);
   const unit = CHANNELS[p.key]?.[2] || "";
   if (!r) return show(t, "—", unit, `${p.sub} · no value now`, "nv");
   const held = r.basis !== "sim";
@@ -84,6 +90,13 @@ function phaseHead() {
   const P = window.PX2WS?.P;
   const i = cursorIndex();
   const s = P && i !== null ? P.samples?.[i] : null;
+  if (LIVE) { // TOY-2D: Play has contact states, not timeline phases
+    const h = LIVE.samples[0].string_holder;
+    setText($("vb-phase"), "Play");
+    setText($("vb-phase-sub"), `live · ${h && typeof h === "object" ? h.value : h ?? ""}`);
+    $("t-view").classList.remove("nv");
+    return;
+  }
   $("vb-phase").textContent = s ? PHASE_LABEL[s.phase] || s.phase : "—";
   $("vb-phase-sub").textContent = s ? (s.simulated ? "simulated" : "not simulated") : "";
   $("t-view").classList.toggle("nv", !!s && !s.simulated);
@@ -162,7 +175,11 @@ async function boot() {
     document.querySelector("#w-view .ws-view").append($("ws-readouts"));
     document.body.classList.add("vb-present");
   }
-  S.hooks.frame.push(() => onFrame(false));
+  S.hooks.frame.push(() => { if (!LIVE) onFrame(false); });
+  if (S.hooks.live) S.hooks.live.push((p) => { // TOY-2D: Play's live sample; null when Play ends
+    LIVE = p;
+    if (p) { lastI = -1; phaseHead(); tiles.forEach(headline); } else lastI = -1;
+  });
   S.hooks.payload.push(() => setTimeout(() => onFrame(true), 0));
   for (let k = 0; k < 1200 && !window.PX2WS.P; k++) await new Promise((r) => setTimeout(r, 50));
   tiles.forEach((t) => setPage(t, t.k)); // energy / matrix titles exist once the panels are rendered
