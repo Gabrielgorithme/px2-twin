@@ -46,9 +46,9 @@ def main():
     st["S1"][0] = [rest, st["S1"][0][1]]
     st["S2"][0] = [rest, st["S2"][0][1]]
     out = {"_labels": __doc__.split("Labels:")[1].strip(), "latch_deg": latch, "rest_deg": rest, "bare_close_deg": a_bare,
-           "contact_B": [round(cp.x, 3), round(cp.y, 3)], "stack_linear_mm": DP.STACK, "stack_rss_mm": round(RSS, 3),
+           "contact_B": [round(cp.x, 3), round(cp.y, 3)], "stack_linear_mm": DP.STACK, "stack_bore_datum_mm": DP.STACK_BD, "stack_rss_mm": round(RSS, 3),
            "pads": {}}
-    for d in (0.233, 0.30, 0.336, 0.40, 0.45, 0.50, 0.55, 0.60):
+    for d in (0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.55, 0.60, 0.65, 0.675, 0.70, 0.725, 0.75, 0.80):
         pad = Tt.buffer(d, 32).intersection(Point(cp.x, cp.y).buffer(1.5, 64)).difference(Tt)
         T2 = affinity.rotate(unary_union([Tt, pad]), -rest, origin=CE.PT)
         ac = CE.first_contact(C, T2, latch - 1.0, 14.0, 0.005)
@@ -64,6 +64,7 @@ def main():
         out["pads"][f"{d:.3f}"] = {"close_deg": ac, "close_minus_latch_deg": round(ac - latch, 3), "latched_gap_mm": round(gap, 3),
                                    "clear_nominal_mm": cl,
                                    "clear_minus_0.276_mm": {k: round(v - DP.STACK, 3) for k, v in cl.items()},
+                                   "clear_minus_0.156_bore_datum_mm": {k: round(v - DP.STACK_BD, 3) for k, v in cl.items()},
                                    "clear_minus_rss_mm": {k: round(v - RSS, 3) for k, v in cl.items()},
                                    "clear_minus_latched_gap_mm": {k: round(v - gap, 3) for k, v in cl.items()}}
         print(d, json.dumps(out["pads"][f"{d:.3f}"]), flush=True)

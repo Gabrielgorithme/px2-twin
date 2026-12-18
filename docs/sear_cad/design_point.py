@@ -18,19 +18,28 @@ D_LINE = D_LINE / np.linalg.norm(D_LINE)
 # Session 3 (Gate A): v -1.00 / rest -1.55 lost Wide draw 28 (no latch at 517 N mu 0.05); moved to v -0.85 / rest -1.30
 # (latch twin screen, docs/handoffs/SEAR-CAD.md A6). The session-1 point is kept as *_G1 for the "old" columns.
 V_G1, TH_REST_G1, A_LATCH_G1, A_CLOSE_G1 = -1.00, -1.55, 5.49, 7.71
-V = -0.85
-LATCH_DESIGN = "l2cad_v-0.85_c4.65_s-25.8"   # latch twin design name (bush_twin): c = latch 2.8 + 5.6 (-0.52 - v), s = spring
+# Session 5 (Gate A latch): v -0.85 lost Wide draw 208 (no latch at 517 N mu 0.05, 1 of 249), and v -0.70 too; v -1.00
+# lost draw 28. The no-latch tail grows with the axle move and no rest fixes it, so the axle stays where Gabriel's CAD has
+# it (v -0.52, latch 2.8, lobe trim c 2.8 = SEAR-BUSH's) and the creep / floor window is set per build on the existing
+# eccentric bushes by the measured break angle (spec A6 second variant; docs/handoffs/SEAR-CAD.md session 5).
+# The session-3/4 point is kept as *_S3 for the "old" columns.
+V_S3, TH_REST_S3, A_LATCH_S3, A_CLOSE_S3 = -0.85, -1.30, 4.65, 7.70
+V = -0.52
+LATCH_DESIGN = "l2cad_v-0.52_c2.8_s-14.0"    # latch twin design name (bush_twin): c = latch 2.8 + 5.6 (-0.52 - v), s = spring
 AXLE = tuple(float(c) for c in (B2 + V * D_LINE))
 V_OLD = -0.52
 AXLE_OLD = (-201.8449, 0.6459)
-TH_REST = -1.30
+TH_REST = -0.95      # nominal (drawn) rest; each build is re-set on the eccentric bushes to its break-angle target
 TH_REST_OLD = -0.8053
-A_LATCH = 4.65
+A_LATCH = 2.8
 A_LATCH_OLD = 2.8
-A_CLOSE = 7.70       # 0.30 pad (close_cad.py: latch + 3.05); the drawn 0.55 pad filed to a 0.35-0.45 gap closes at latch + 2.15..2.72
+A_CLOSE = 5.31       # Gabriel's 12-18 bore-datum pad 0.25 (scratch/pad_alt: latch + 2.51); close_cad.py re-derives it
 A_CLOSE_OLD = 4.8
 TH_OVER = 19.871
 A_OPEN_REST, A_CONTACT, A_LEG = -31.07, -34.0, -48.5
+# Gabriel 12-18: pad face cut with its pivot bore in one clamping, sear cheek face with its bore, both frame pivot holes
+# in one setup: bore-datum stack 0.05 + 0.05 + 0.04 + 2 x 0.008 = 0.156 for every trigger-sear clearance (bands assumed).
+STACK_BD = 0.156
 STACK = 0.276        # Wide linear stack between trigger and sear (outline 0.05+0.05, two pivots 2x(0.04+0.04), play 2x0.008)
 
 if __name__ == "__main__":
