@@ -28,7 +28,7 @@ Fix (code and fixture, no test file edited, no wait changed):
   `twin_server`: once per session it asks the server for both packs (in parallel) before the first such test, as
   `wait_build` already does for the builds and `warm_run` for a solve (TWIN-11 precedent). Prints `toy packs warm:`
   with the seconds each took. Its 3600 s socket timeout is a warm-up limit, not a test budget.
-- `px2_twin/twin/toy_pack.py` `get_pack`: one bake per pack file at a time (per-path lock); a request during an
+- (Removed in round 4, see below.) `px2_twin/twin/toy_pack.py` `get_pack`: one bake per pack file at a time (per-path lock); a request during an
   in-flight bake waits and reads the file instead of baking a second copy (checked: 4 concurrent requests, 1 bake).
 
 Round 2 test results (branch merged with main f99c0128, one pytest at a time, 12-17, measured):
@@ -43,6 +43,28 @@ Round 2 test results (branch merged with main f99c0128, one pytest at a time, 12
   still bakes).
 - Cold targeted run estimate: about 1514 + 279 + 414 + 791 s = 3000 s, over `targeted_timeout_s` 2700 but inside its
   progress-aware extension (x2, CPU busy throughout). Most of it is the two builds' cold warm, not this task.
+
+## Round 4 (12-18): the targeted gate's red was a cold build caused by this branch's own build key
+The gate failed all four browser tests in the shared server's build warm-up (`p2_pick did not warm`, 600 s), twice,
+before any toy code ran. Cause: round 2's bake lock edited `px2_twin/twin/toy_pack.py`, and `build.py`
+`_code_fingerprint()` hashes every `.py` under `px2_twin/{core,twin,sims,effort}` into every build's cache key. So on
+this branch no build or pack cached under main's key could be reused, and every run had to build `p2_pick` cold.
+- Fix: `toy_pack.py` restored to main's version (lock dropped) and main merged again (e9de24a2). The branch now
+  differs from main only in `viewer.js`, `test_toy_perf.py` (call sites), `px2_twin/web/3d/conftest.py` (pack
+  warm-up) and this handoff. None of these is in the fingerprint, so the branch keeps main's keys (p2_sized
+  `62fa0bd835dc60b5012901c9`, p2_pick `41379d7df337cd07046cbd9c`).
+- Checked: under these keys, `wt2/merge/scratch/twin_cache` (the gate's cache) and `run2_state/twin_build_cache` (the
+  pre-warm) already hold both builds and the cocking, lever and latch packs.
+- The lock is no longer needed. The fixture asks for each pack once, the three in parallel, and they are separate
+  files. Play's fetches come after that and read the cache. So the tests never bake the same pack twice at once.
+
+Round 4 test results (this worktree after merging main, cache holding main's keys, one pytest at a time, measured):
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_toy_shell.py`: 4 passed, unedited (3.5 min; `toy packs warm: cocking 0 s, lever 0 s, latch 0 s`).
+- `px2_twin/web/3d/test_toy_perf.py`: 2 passed (8.8 min).
+- `px2_twin/web/3d/test_toy_lever.py`: 2 passed, 1 failed in the full-file run. `test_play_lever` failed its timing
+  assert, `msPerFrame` 0.244 against `PHYS_MS_TARGET` 0.2, with the PC at 62 % CPU. Rerun alone it passed (3 min).
+  It calls neither hook, and this branch changes no lever code.
 
 ## Decisions
 - Hooks assigned onto the `toy` object in `viewer.js` (where `drawNow`/`applyLive` are in scope), not added inside
@@ -66,6 +88,10 @@ Round 2 test results (branch merged with main f99c0128, one pytest at a time, 12
   the default build cold 2579 s (over the 600 s build-warm limit, so every per-test server gave up on it), and the
   latch bake cold 791 s (over the 120 s Play wait). With the latch pack cold, the key-contract part of
   test_toy_shell passed and only the Play wait timed out. No wait, budget or assertion changed.
+- Round 4: I dropped the round-2 bake lock rather than keep it and raise the 600 s build warm-up limit, or wait for the
+  coordinator to turn on `targeted_shared_builds`. Any edit under `px2_twin/{core,twin,sims,effort}` changes every
+  build's cache key, so it costs a cold build of both twins in every gate and merge run (2579 s seen on a loaded PC).
+  The lock only guarded a race the fixture already avoids.
 
 ## Test call-site diff (test_toy_perf.py)
 ```diff
