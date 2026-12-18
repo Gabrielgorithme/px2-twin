@@ -1,4 +1,4 @@
-# LIMB-TWIN: cad_sync reference complete, FE-LIMB re-solved on the crown + TPU root, the twin's p2_sized on that root and on the 12-17 CAD, limb check back to its first form and passing (2.61 mm < 3.5); turned parts' FE fields re-placed (cams, nut, clamps, trigger group), sear shown as made on the earlier sear; slider plates re-solved (MidPlateV2 truth frames 83/107 left), Tensioner and EccentricBush re-solves set up, waiting for Winder
+# LIMB-TWIN: cad_sync reference complete, FE-LIMB re-solved on the crown + TPU root, the twin's p2_sized on that root and on the 12-17 CAD, limb check back to its first form and passing (2.61 mm < 3.5); turned parts' FE fields re-placed (cams, nut, clamps, trigger group), sear shown as made on the earlier sear; slider plates re-solved (MidPlateV2 truth frames 83/107 left), Tensioner and EccentricBush re-solved (session 6); FE-COCK / FE-HANDLE plates, the fe_mesh overlay and MidPlateV2 frame 107 left
 
 ## Plain summary
 
@@ -35,6 +35,15 @@
   check on the 12-17 plate is done (two far-field colour misses, both in its accuracy tag, peaks within 5 %);
   FE-MOVE2's truth frame 83 is solved; the Tensioner (T6 wing) and EccentricBush (D6.0) re-solves are set up,
   not finished (Winder queue).
+- **Session 6 (simulated, CalculiX on Winder):** Tensioner ×3 re-solved on the 12-17 part and registered: shot
+  435.98 → 363.66 MPa (d57d0e71, converged −0.03 %), latched 258.36 → 230.43 MPa (8c8c95f4, −0.48 %), dry fire
+  2 300 N elastic-plastic 539.99 → 470.06 MPa (e2fa1165, one mesh as FE-BOW's case; max PEEQ 0.626 → 0.808), fields
+  exported (twin peaks −3.8 to −4.3 % of FE); `tests/test_fe_export.py` passes again. EccentricBush re-solved on the
+  D6.0 bush: 16.89 → 15.67 MPa (18938a2e, u 0.031 against 503 MPa; not converged +19.4 % at the notch corner, as
+  before +26.4 %), its not-converged balls re-derived on the 12-17 notch edges, field exported. The twin's p2_sized
+  build no longer calls the exact root for each solved state's energy / strain / root points (root table v2): build
+  3 994 s → 691 s measured on the shared PC (decisions 30-31). FE-COCK OutPlateV2 and FE-HANDLE MidPlate2 cases on the
+  12-17 plates are set up (`docs/fe/cocking/plates1217.py`), solving at the hand-over.
 - No CAD edit. No limit or bound changed.
 
 ## Session 2 (12-17 evening): the coordinator's answer, option (a)
@@ -389,6 +398,27 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
     frame 38 took 62 min) and an orphaned client wastes Winder's hour (frame 83's read-back of session 4 was refused:
     the re-mesh differed by 2 lines in the .inp). Frame 107 is left for the next session.
 
+30. **The root table now also holds each state's root energy, root moment and root points; the one grid point where
+    the root does not solve stays empty** (session 6). Measured (one p2_sized draw_force solve, busy PC): 422 s, 3 316
+    exact root calls, of which 228 per-state diagnostics and about 3 090 fallbacks around the grid point (m −56 000,
+    v −120, p 1 000), where the root's contact iteration cycles (it fails at m ±1 and solves at ±10, 5e-6 mm apart).
+    Filling that point from m ±10 made the whole build 3 994 → 691 s, but it moves the main sweep by the table's
+    error (latched 368.8 → 368.9 N) and flips `latch_convergence` (R14: half-step break ≤ full-step break) by one
+    bisection tick, 3.529297 → 3.529053° (0.00024°). The check is not mine to change, so the fill is dropped: the
+    forces and poses are again exactly the exact-root fallback's, and only the per-state diagnostics come from the
+    table (agreement on one solve: stored energy 4.4794343 vs 4.4794340 J, peak strain 0.40242995 vs 0.40242998 %;
+    per point U_J within 0.13 % at draw 115 mm, the root energy's share). Alternative kept for the owner of R14: the
+    fill plus a check that allows one bisection tick. Near zero load (m −500 … +2 000 N mm) the root fails over a
+    whole region (a contact switch): those fsolve trials keep their exact fallback, nothing to tabulate there.
+31. **The build-time number for decision 30 is the first build (691 s, with the fill)**; the verification build of the
+    committed code (no fill) was still running at the hand-over (Next steps 1).
+32. **The 12-17 bush's not-converged balls follow its own notch edges** (measured on the px2_2026-12-17 twin mesh: the
+    floor faces at y 11.7 and their wall edges), by FE-KNOB's rule (R 0.9 at the bore end, middle and outer end on
+    the floor, and up the wall at y 12.1 / 12.5): the two rim notches (moved with the re-cut: the new peak sits on a
+    bore end, (−221.18, 5.81)) and the small V mark at the top, apex (−223.016, 8.945), a re-entrant corner the D6.5
+    balls did not have; 39 balls. `fe_knob_results.json` keeps the 12-09 solve as superseded (no field) and adds
+    `bush_pull45_1217`.
+
 ## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
 
 Session 3, both builds from the same code (this branch with main merged 12-17 23:27; `scratch/limb_twin/p2_sized_rigid.json`,
@@ -476,45 +506,38 @@ Session 2's shot rows (−6.7 % energy, +19 % loads) are superseded: they had th
 
 ## Next steps
 
-Done in this branch: cad_sync reference (session 1), FE-LIMB crown + TPU fields (session 1), draw_force `crown_tpu` +
-p2_sized on it (session 2), shot masses in the limb frame, mesh set px2_2026-12-17 for p2_sized, limb check back to
-its first form and passing, FE-LIMB caveat removed, root table stored (session 3); `rotate_B` and the turned parts'
-fields re-placed (cams ×3, NutV2, LimbClamps ×4, trigger group), sear relabelled with its TEMPORARY test measure, FE-CAM
-geometry check on 12-17, plate station studies (session 4); coarse texture split and re-export, FE-MOVE3 slow-slide
-check on 12-17 with its accuracy note (session 5). Left (all commands from the worktree root; `tools/fe` caches by
-input hash, so a rerun reuses every finished solve):
+Done in this branch: everything in the plain summary (sessions 1-6). Left (commands from the worktree root;
+`tools/fe` caches by input hash, so a rerun reuses every finished solve):
 
-1. **FE-MOVE2 (MidPlateV2) truth frame 107** (frame 83 solved in session 5: 98ea0f2826c0478d, 81 min on Winder).
-   `python docs/fe/fe_move/move2.py solve truth` (38 and 83 come from the cache; 107 about 1.5 h; give the client a
-   wait over 2 h: session 5's clients at 3720 s timed out in the queue), then `python docs/fe/fe_move/move2.py check`
-   and replace the accuracy note in `data/fe_fields/manifest.d/FE-MOVE.json` with the 12-17 results, as session 5 did
-   for FE-MOVE3 (decision 28).
-2. **Tensioner ×3 and EccentricBush re-solves (set up and committed in session 5, waiting for Winder):**
-   - `python docs/fe/crosscheck/fe_bow1217.py winder` → `docs/fe/crosscheck/fe_bow1217_tensioner.json` (checkpoint
-     `scratch/fe_bow1217_ckpt.json`, not yet written; case 1's mesh key folder d57d0e713542cc66; the client waits up
-     to 7000 s per pass). Then `python docs/fe/crosscheck/tens1217_register.py`
-     (session 5: swaps the three Tensioner `fe_key`s in `data/fe_fields/manifest.json`, asserts the old keys
-     8ce0ce4f / e1b4d0d0 / 727a516f, rewrites source and display note),
-     `twin.export_all()`, and `tests/test_fe_export.py` (its Tensioner pin should pass: max vertex-to-FE on the 12-17
-     part). List the three peaks old → new in this handoff (old: 435.98 / 258.36 / 539.99 MPa).
-   - `python docs/fe/knob/bush1217.py winder` → `docs/fe/knob/bush1217.json` (session 5's client timed out in the queue
-     before it was sent; nothing of it is cached); then `fe_key` 3ff12e6ebd6de54e → the new
-     key in `manifest.d/FE-KNOB.json` (EccentricBush#1 entry), and its `not_converged` notch-edge balls re-derived on the
-     12-17 bush (the old 28 balls sit on the D6.5 rim notch; check where the notch is on the D6.0 bush).
-   - Still not set up: FE-COCK OutPlateV2 rear stop (×2) and MidPlate2 latched_517 (×2) on the 12-17 plates (the
-     plates changed only at the rear bush hole and the stop boss; FE-MOVE3's geom1217 STEP and `move3.BODY_HOLES` hold
-     the 12-17 holes and can be reused).
-3. **Swivel rule and viewer check on px2_2026-12-17** (need a cached p2_sized build): `python -m
-   px2_twin.web.3d.checks.swivel_clearance --mesh px2_2026-12-17 --build p2_sized`, then the viewer's anim self-test
-   (`tools/cad_sync.viewer_check("px2_2026-12-17")`, build p2_sized).
-4. **Build speed (decision 16):** tabulate `U_root_J` and the root strain on `root_table`'s grid; use the exact
-   `_root_diag` only in the build's main draw_force call; check a whole p2_sized solve against the exact one, then time
-   one build alone (target: within about 2x the rigid 13.7 min).
-5. **Tests whose pinned p2_sized numbers move with the root**, not yet run: `test_twin1b.py`, `test_twinchk.py`,
-   `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`, `tests/test_twin_api.py`.
+1. **Verify the committed root-table code on a whole build** (`python -m px2_twin.twin.build p2_sized`, about 12-20
+   min on a busy PC) against the reference `scratch/lt6/build_ref_v1.json` (session 5 code, 3 994 s, 49 PASS / 3 WARN
+   / 0 FAIL) with `python scratch/lt6/bcmp.py scratch/lt6/build_ref_v1.json scratch/twin_cache/<new>.json`:
+   expect forces bit-identical, `latch_convergence` PASS, only U_J / strain at the 1e-3 level. Session 6's started
+   run logs to `scratch/lt6/build_new2.log`. Then run the pinned-number tests: `test_twin1b.py`, `test_twinchk.py`,
+   `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`, `tests/test_twin_api.py`,
+   and the swivel / viewer checks (`python -m px2_twin.web.3d.checks.swivel_clearance --mesh px2_2026-12-17 --build
+   p2_sized`; `tools/cad_sync.viewer_check("px2_2026-12-17")`).
+2. **FE-COCK OutPlateV2 and FE-HANDLE MidPlate2 on the 12-17 plates:** `python docs/fe/cocking/plates1217.py` →
+   `docs/fe/cocking/plates1217.json` (checkpoint `docs/fe/cocking/plates1217_ckpt.json`). Then swap the `fe_key`s in
+   `manifest.d/FE-COCK.json` (SliderBody_OutPlateV2#1 latched_rear_stop_E40_cock, e6f80d901bc044cb) and
+   `manifest.d/FE-HANDLE.json` (SliderBody_MidPlate2#1 latched_517_mu030, 73f635ec9622edba; old not converged
+   +10.9 %: re-derive its balls as decision 32 did), export (`python scratch/limb_twin/export_some.py <part>`), list
+   the peaks old → new (old 146.67 / 152.62 MPa).
+3. **`data/fe_fields/fe_mesh.json` (solved-mesh overlay) is stale since session 3's mesh switch**
+   (`px2_twin/web/3d/test_view_mesh.py` fails on its hash). Regenerate with `python -m tools.fe.mesh_edges` after step
+   2 (17 min). Session 6's regeneration still failed its own position check on the parts whose fields are not yet on
+   the 12-17 shapes: SliderBody_OutPlateV2 / Mirror and MidPlate2 ×2 (step 2), ArmSpacer#1 (p95 0.85 mm: check which
+   task reshaped it), Sear#1 (TEMPORARY until SEAR-CAD), TriggerLeft/Right (re-placed by `rotate_B`; mesh_edges may need
+   the same rotation as the field: compare `target_rotation` in both), and Tensioner#1 (edge count 28 757 vs 28 758
+   expected: one edge lost in the read-back of the new solve's mesh). Not committed: the index is only valid once those
+   pass.
+4. **FE-MOVE2 (MidPlateV2) truth frame 107** (about 1.5 h on Winder): `python docs/fe/fe_move/move2.py solve truth`,
+   then `move2.py check` and the accuracy note in `manifest.d/FE-MOVE.json` (as decision 28 for FE-MOVE3).
 
-Tests run in session 5 (one pytest at a time): `tests/test_cad_sync.py` 23 passed; `tests/test_fe_limb.py` 14 passed;
-`tests/test_fe_move.py -m "not slow"` 8 passed, then the new coarse-split test and the fine-split test 2 passed. `tests/test_fe_export.py` still fails its Tensioner pin until step 2.
+Tests run in session 6 (one pytest at a time): `tests/test_fe_limb.py` 14 passed; `tests/test_cad_sync.py` 23 passed;
+`tests/test_fe_export.py -m "not slow"` 97 passed (Tensioner pin passes); `tests/test_fe_knob.py -m "not slow"` 10
+passed; `px2_twin/sims/draw_force/test_root_table.py` 5 passed, `test_root.py` 6, `test_memo.py` + `test_sim.py` 2
+(not slow). `px2_twin/web/3d/test_view_mesh.py` fails (step 3, since session 3).
 
 ## Files
 - `docs/fe/limb/fe_limb_crown.py`: the crown + TPU solve and `assemble`. `docs/fe/limb/fe_limb_results.json`: states,
@@ -522,6 +545,8 @@ Tests run in session 5 (one pytest at a time): `tests/test_cad_sync.py` 23 passe
 - `data/fe_fields/manifest.d/FE-LIMB.json` and `data/fe_fields/25mm_Limb*/`: re-registered and exported fields.
 - `data/cad_sync/reference.json`, `data/cad_sync/records/2026-12-17_limbpath.json`, `tools/cad_sync.py`.
 - `tools/fe/beam.py` (field origin), `tools/fe/limb_root_twin.py` and `data/fe_fields/limb_root/twin_limb_root.json`.
+- Session 6: `docs/fe/crosscheck/fe_bow1217_tensioner.json`, `docs/fe/knob/bush1217.json` and `bush1217_register.py`,
+  `docs/fe/cocking/plates1217.py`, `data/twin/root_table/61ce6a39a4dbcbaed014.json` (table version 2), `scratch/lt6/` (logs, compare scripts).
 - `docs/limb_twin/plot_card.py` → `docs/cards/LIMB-TWIN_tipgrip.png`.
 - `px2_twin/sims/draw_force/sim.py` `limb_frame_cad` (session 3), `data/twin/root_table/` (stored grid), `docs/limb_twin/plot_card_fields.py` → `docs/cards/LIMB-TWIN_fields.png`.
 - `px2_twin/sims/draw_force/crown.py`, `root_table.py`, `test_root_table.py`, `sim.py` (`twin_root_option`, the table in the root shooting), `px2_twin/core/schema.py` (`root_model`), `px2_twin/twin/build.py` (`limb_root`, BUILD_VERSION 1.7.0), `data/twin/builds/p2_sized.json` (`limb_root`).
