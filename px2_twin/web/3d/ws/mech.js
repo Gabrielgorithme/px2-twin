@@ -120,6 +120,7 @@ export function drawSlots(sec, M, SO = null) {
 
 // ---------------------------------------------------------------- carriage in its slots (side section, XZ)
 export class CarriageSection extends Section2D {
+  static POSES = ["carriage", "cushion_rear", "cushion_front", "cushion_closer"]; // TOY-2D: the poses this view places parts with (Section2D.begin records them)
   constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.checks = []; this.SO = null; this.str = null; }
   setGeometry(M, SO = null, str = null) { this.M = M; this.SO = SO; this.str = str; this.layout(); }
   setChecks(checks) { this.checks = checks || []; this.invalidate(); this.draw(); }
@@ -262,6 +263,7 @@ export class CarriageSection extends Section2D {
 
 // ---------------------------------------------------------------- cross-section through the carriage pins (YZ)
 export class PinSection extends Section2D {
+  static POSES = ["carriage", "cushion_rear", "cushion_front", "cushion_closer"]; // TOY-2D: the poses this view places parts with (Section2D.begin records them)
   constructor(host) { super(host, { footer: 2 }); this.M = null; this.pr = null; }
   setGeometry(M) { this.M = M; this.layout(); }
   setPoint(pr) { this.pr = pr; this.invalidate(); this.draw(); }
@@ -369,6 +371,7 @@ export class PinSection extends Section2D {
 
 // ---------------------------------------------------------------- left cam and limb tip in plan (XY)
 export class CamSection extends Section2D {
+  static POSES = ["cam_left", "limb_tip_left"]; // TOY-2D: the poses this view places parts with (Section2D.begin records them)
   constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.str = null; this.CO = null; this.P = null; this.effAt = null; }
   setGeometry(M, SO = null, str = null, CO = null) { this.M = M; this.str = str; this.CO = CO; this.layout(); }
   setPayload(P, effAt) { this.P = P; this.effAt = effAt; this.invalidate(); }
@@ -457,6 +460,7 @@ export class CamSection extends Section2D {
 
 // ---------------------------------------------------------------- cocking linkage (side, XZ)
 export class LinkageSection extends Section2D {
+  static POSES = ["midarm", "carriage"]; // TOY-2D: the poses this view places parts with (Section2D.begin records them)
   constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.wbox = null; }
   setGeometry(M, P) {
     this.M = M;
@@ -560,6 +564,7 @@ function heldBadge(sec, j, what = "cams") {
 // pose), the string and the cable of each side (the payload's paths at the string spec's diameter), the carriage pins
 // across the rail. Fixed window over the whole cycle. Placement and drawing only.
 export class TopSection extends Section2D {
+  static POSES = ["cam_left", "cam_right", "limb_tip_left", "limb_tip_right", "carriage"]; // TOY-2D: the poses this view places parts with (Section2D.begin records them)
   constructor(host) { super(host, { footer: 2 }); this.M = null; this.CO = null; this.P = null; this.s = null; this.cur = null; this.held = null; this.wbox = null; }
   setGeometry(M, SO = null, str = null, CO = null) { this.M = M; this.str = str; this.CO = CO; this.layout(); }
   setPayload(P, effAt) {

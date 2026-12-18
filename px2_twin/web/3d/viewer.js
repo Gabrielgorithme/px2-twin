@@ -83,7 +83,8 @@ const S = {
   consoleErrors,
   // TWIN-UI: listeners of the workstation windows (ws/): payload(p) after a twin answer is applied, frame(S) after
   // every cursor move. They draw only; they never change S.
-  hooks: { payload: [], frame: [] },
+  // TOY-2D: live(payload) after every Play frame applyLive draws (Play's one-sample payload), live(null) when Play ends
+  hooks: { payload: [], frame: [], live: [] },
 };
 window.PX2V = { S, ready: false };
 const runHooks = (kind, arg) => {
@@ -915,6 +916,9 @@ function onEffortMark(e) {
 // timeline's: part colours, tree tags, legend list, part panel. null leaves Play's block (the timeline's again).
 function liveEffort(block) {
   S.effort.setLive(block);
+  // TOY-2D: the 2D windows colour with this block too: they follow it at once (Play writes it at its 10 Hz read-out tick)
+  const toy = window.PX2V.toy;
+  if (block && S.hooks.live.length && toy?.on && toy.live?.payload) runHooks("live", toy.live.payload);
   if (!S.effortOn || !S.payload?.effort) return;
   const changed = S.effort.updateSample(S.cur?.frame ? S.cur.frameIndex : 0);
   markEffortTree(changed);
@@ -1550,6 +1554,7 @@ function applyLive(payload, opts = null) {
   shadowDirty();
   if (fast && opts.now) drawNow();
   else draw();
+  if (S.hooks.live.length) perf.time("toy.ws2d", () => runHooks("live", payload)); // TOY-2D: the 2D windows follow
   return frame;
 }
 // TOY-PERF: Play's lite switch drives the two mechanisms that exist: the FE display's detail level (fe_stress.js
@@ -1586,7 +1591,7 @@ async function enterPlay() {
   if (playback.playing) playback.pause();
   const { enterPlay: enter } = await import("./toy/mode.js");
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
-    useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive(), setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
+    useLive: (p) => S.anim.useLive(p), endLive: () => { S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
     liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort) });
   // TOY-PERF hooks live under PX2V.toy (TOY-SHELL-FIX): Play adds only toy and applyLive to PX2V (test_toy_shell.py)
   Object.assign(toy, {
