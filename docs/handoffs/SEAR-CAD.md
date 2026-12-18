@@ -71,6 +71,19 @@ so a re-run reproduces the same rows. The floor margin (16.21 N against 15 N) is
 the twin does not see is the plunger tip radius on the bolt (+0.1 mm), which moves the return spring's line of action by
 less than 0.1 mm (estimate: under 1 % of the 30 N·mm).
 
+**First look at the routes for the opening stop (exploratory, simulated, files committed):**
+
+| Route | Result on the read-back | Label |
+|---|---|---|
+| (a) hook.py's hook re-placed for the real window (`hook_window_s9.py`) | channel ψ −16.75..+13.81; with the sear **latched and the trigger at rest** (its most common state) each cheek overlaps it by **0.82 mm²**; nut sweep 0.0; mid plate up to 89.7 mm² | simulated |
+| (c) a stop fixed in the frame (dowel ± TPU sleeve across the mid plates, `open_stop_map_s9.py`) | feasible centres exist (r 1.5-3.25: 35-40 grid points near B(−192..−190, 3.1..6.0); e.g. r 3.25 at B(−190.2, 3.1): trigger 2.81 mm over its travel, nut and springs 2.32 mm). **None catches the roller**: a sear plate edge hits first | simulated |
+| (b) a stop on the trigger at full pull | the trigger moves with any stop it carries; at rest such a stop sits where (a)'s does | reasoning |
+
+SEAR-7075C chose the roller catch (R3) because the roller carries 77 % of the sear's inertia, and a plate-edge stop
+overloaded the 7075 lock-pin hole in fatigue (three-plate sear). On the two-half sear (each half one 7075 piece with
+its cheek) the lock-pin transfer may disappear. The roller's inertia would then decelerate through the 7075 axle lugs.
+That load path is the next thing to size before choosing (c).
+
 Clearances of the hook joined at his vertices (`partb_geom_s9.json`, for the record; they apply to the old window). The
 direct inner edge to V2 reads 0.038 mm on hook.py's bush sweep, but those sweeps include sear/trigger pairs that put
 the roller up to 4.3 mm inside his trigger. Restricted to possible states, the hook clears the roller by ≥ 0.537 mm.
@@ -1065,10 +1078,13 @@ Session 9 (handover; read the Session 9 section first). **Do not draw the planne
    (`trigL_faces_rb_s9.json` split face, `plates_rb_s9.json` band material, the nut sweep). First filter hook.py's
    sear-plate sweeps (cheeks, centre plate S1-S3) to possible states as `partb_geom_s9.py` does for the bush: the 0.0
    rows of `hook_window_s9.json` (cheeks, nut sweep) may be partly impossible pairs. Then try, least change first:
-   (a) the hook on the trigger re-placed for the new window, centre band only where the mid plates and cheeks pass;
+   (a) the hook on the trigger re-placed for the new window (first look: cheeks overlap 0.82 mm² at latch / rest,
+   so it needs reshaping or it is out);
    (b) the overtravel bolt in the load path: the roller cams the trigger onto it before the sear reaches the liner,
    so the stop load may close through the bolt (TRIG-CHK1 sized it for the trigger stop load only); (c) an opening stop
-   fixed to the frame in the mid plates' 7.0 mm gap (independent of the trigger; new holes in his plates). Then
+   fixed to the frame (`open_stop_map_s9.json`: feasible near B(−192..−190, 3.1..6.0), hit by a plate edge, not the
+   roller; the grid stopped at z 6.0, so widen it). Size the two-half sear's load path for a plate-edge hit (axle
+   lugs, lock pin, the TPU thickness rule of SEAR-7075C: 2.6-3.0 mm) before choosing. Then
    stop_dyn, hook_fe on the read-back trigger, the hook rows of Gate A again, and only then Part B. If no route fits
    without lowering a margin, or two routes change his CAD differently with equal merit: needs_human with a picture.
 1. **Check the latch twin's trigger profile at the roller's level** against the CAD: 8.9 mm² more nose and 4.6 mm²
