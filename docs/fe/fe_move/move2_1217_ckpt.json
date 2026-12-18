@@ -23,6 +23,26 @@
     "peak_in blind spot on body 0: unmasked interior peak 197.7 MPa at (-180.41, 6.50, 15.06) mm (dist clamp 4.17 mm, contact n/a) EXCEEDS peak_in 135.8 MPa \u2014 check peak_in selector bounds"
    ],
    "updated_at": "2026-12-18T02:23:59"
+  },
+  "truth4_38": {
+   "slot": "truth4_38",
+   "key": "0c576a83ba8d9070",
+   "name": "femove2_ss4_s38_draw",
+   "where": "winder",
+   "peak_vm": 13.043028760437506,
+   "peak_at": [
+    2.2796529143561024,
+    6.199999809265137,
+    10.713811500254138
+   ],
+   "u": 0.028665997275686826,
+   "allowable": 455.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.09650616827082248,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-18T03:38:11"
   }
  }
 }
