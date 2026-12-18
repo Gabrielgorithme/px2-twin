@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "LimbClamp_Lower#1",
- "mesh_set": "px2_2026-12-14",
- "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
- "n_vertices": 1654,
+ "mesh_set": "px2_2026-12-17",
+ "glb_sha256": "2fccaca83cac10274a53206ab67f08e64b03195ce9355dc7a50387724a20d8ae",
+ "n_vertices": 1797,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "8850827a2ceae81f275bcf9732c6de05db64ea87b2b650c3a2c9a3e00207f5dd",
+ "vertices_sha256": "fe00b4361f46dbc2a968bf649c9444f80b5fb24733228ea8d3d1479540e1a9c4",
  "load_case": "shot_peak_154gr_E40_c_assembly",
  "case_group": "shot_peak",
  "load_applied": "clamp_N 1985.0 N total (992.5 N per clamp) at brace 154 gr E40 (c), self-equilibrating 3-body assembly: 6X25 steel pin contact + bolted ExtLimbClamp (two M3 ties) + split-face contact (100 % load through pin)",
@@ -33,8 +33,8 @@
   {
    "where": "blind-end pin bore corner (z_loc = -9.1 mm)",
    "at_B": [
-    -67.395,
-    82.95,
+    -67.631,
+    83.825,
     10.917
    ],
    "radius_mm": 1.8,
@@ -45,19 +45,81 @@
    ],
    "note": "sharp 90 deg CAD corner (628.5 -> 739.3 -> 818.3 MPa from h 0.25 -> 0.14 -> 0.09 mm): singular, masked #ff00ff and excluded from finite margins",
    "vertices": [
-    926,
-    927,
-    928,
-    929,
-    930,
-    931,
-    935,
-    936,
-    937,
-    938,
-    939,
-    940,
-    1305
+    992,
+    994,
+    995,
+    996,
+    997,
+    998,
+    999,
+    1000,
+    1001,
+    1002,
+    1376,
+    1377,
+    1378,
+    1379,
+    1380,
+    1381,
+    1382,
+    1383,
+    1384,
+    1385,
+    1386,
+    1736,
+    1737,
+    1738,
+    1739,
+    1740,
+    1741,
+    1742,
+    1743,
+    1744,
+    1745,
+    1746,
+    1747,
+    1748,
+    1749,
+    1750,
+    1751,
+    1752,
+    1753,
+    1754,
+    1762,
+    1763,
+    1764,
+    1765,
+    1766,
+    1767,
+    1768,
+    1769,
+    1770,
+    1771,
+    1772,
+    1773,
+    1774,
+    1775,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781,
+    1782,
+    1783,
+    1784,
+    1785,
+    1786,
+    1787,
+    1788,
+    1789,
+    1790,
+    1791,
+    1792,
+    1793,
+    1794,
+    1795,
+    1796
    ]
   }
  ],
@@ -73,15 +135,15 @@
  "governing_peak": {
   "fe_vm_MPa": 184.61,
   "fe_at_B": [
-   -69.391,
-   83.216,
+   -69.625,
+   84.107,
    8.806
   ],
   "twin_vm_MPa": 184.57,
   "twin_u": 0.3669,
   "twin_at_B": [
-   -69.39,
-   83.225,
+   -69.624,
+   84.116,
    8.802
   ],
   "sampling": "surface_point",
@@ -90,11 +152,11 @@
   "nearest_vertex_dist_mm": 2.769
  },
  "part_max": {
-  "vm_MPa": 332.79,
+  "vm_MPa": 572.64,
   "at_B": [
-   -62.258,
-   83.853,
-   18.8
+   -68.013,
+   84.681,
+   10.984
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -112,25 +174,51 @@
   "peak_value_diff_pct": -0.02,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 86,
-  "n_surface_points": 1633,
+  "n_matching_points": 83,
+  "n_surface_points": 1703,
   "max_rel_diff_pct": 0.04,
   "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.105
+  "max_vertex_to_fe_mm": 0.152
  },
  "translate_B": [
-  -0.004544,
-  -0.049785,
+  -0.278335,
+  0.81672,
   0.083077
  ],
- "unmasked_part_max": {
-  "vm_MPa": 332.79,
-  "at_B": [
-   -62.258,
-   83.853,
-   18.8
+ "rotate_B": {
+  "R": [
+   [
+    0.999965242,
+    0.008337612,
+    -2e-09
+   ],
+   [
+    -0.008337612,
+    0.999965242,
+    -9e-09
+   ],
+   [
+    2e-09,
+    9e-09,
+    1.0
+   ]
   ],
-  "n_masked_vertices": 13
+  "about": [
+   -66.429043,
+   78.547807,
+   -1.524292
+  ],
+  "deg": 0.4777,
+  "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (98 % of vertices): 0.478 deg, residual median 0.00000 mm (LIMB-PATH's cam-group re-pose)"
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 347.82,
+  "at_B": [
+   -65.614,
+   82.771,
+   11.189
+  ],
+  "n_masked_vertices": 75
  }
 }

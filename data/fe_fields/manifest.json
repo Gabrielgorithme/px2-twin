@@ -83,30 +83,108 @@
      "part": "MirrorLimbClamp#1",
      "mirror_y": true,
      "translate_B": [
-      -0.004614,
-      -0.05021,
+      -0.278461,
+      -0.916449,
       0.083074
-     ]
+     ],
+     "rotate_B": {
+      "R": [
+       [
+        0.999965241,
+        -0.008337663,
+        -5e-09
+       ],
+       [
+        0.008337663,
+        0.999965241,
+        1.2e-08
+       ],
+       [
+        5e-09,
+        -1.2e-08,
+        1.0
+       ]
+      ],
+      "about": [
+       -66.397125,
+       -78.541421,
+       48.227086
+      ],
+      "deg": 0.4777,
+      "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (98 % of vertices): 0.478 deg, residual median 0.00000 mm (LIMB-PATH's cam-group re-pose)"
+     }
     },
     {
      "part": "LimbClamp_Lower#1",
      "mirror_y": false,
      "mirror_z": 23.317206,
      "translate_B": [
-      -0.004544,
-      -0.049785,
+      -0.278335,
+      0.81672,
       0.083077
-     ]
+     ],
+     "rotate_B": {
+      "R": [
+       [
+        0.999965242,
+        0.008337612,
+        -2e-09
+       ],
+       [
+        -0.008337612,
+        0.999965242,
+        -9e-09
+       ],
+       [
+        2e-09,
+        9e-09,
+        1.0
+       ]
+      ],
+      "about": [
+       -66.429043,
+       78.547807,
+       -1.524292
+      ],
+      "deg": 0.4777,
+      "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (98 % of vertices): 0.478 deg, residual median 0.00000 mm (LIMB-PATH's cam-group re-pose)"
+     }
     },
     {
      "part": "MirrorLimbClamp1_Lower#1",
      "mirror_y": true,
      "mirror_z": 23.317206,
      "translate_B": [
-      -0.004545,
-      -0.05021,
+      -0.278347,
+      -0.916716,
       0.083081
-     ]
+     ],
+     "rotate_B": {
+      "R": [
+       [
+        0.999965241,
+        -0.008337668,
+        -5e-09
+       ],
+       [
+        0.008337668,
+        0.999965241,
+        1.8e-08
+       ],
+       [
+        5e-09,
+        -1.8e-08,
+        1.0
+       ]
+      ],
+      "about": [
+       -66.429161,
+       -78.54654,
+       -1.524296
+      ],
+      "deg": 0.4777,
+      "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (98 % of vertices): 0.478 deg, residual median 0.00000 mm (LIMB-PATH's cam-group re-pose)"
+     }
     }
    ],
    "fe_key": "7d844d7b306c3121",
@@ -141,11 +219,37 @@
     }
    ],
    "translate_B": [
-    -0.004614,
-    -0.049785,
+    -0.278445,
+    0.816452,
     0.083074
    ],
-   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved"
+   "translate_note": "LIMB-TWIN 12-18 (coordinator rule (a), rigid moves of unchanged parts): LIMB-PATH re-posed the cam group (cam 88.509 -> 82.709 deg about its axle), the clamp turned 0.478 deg with it; LimbClamp.SLDPRT is the same in the 12-16 and 12-17 CAD reads (volume 4474.2391 / 4474.3134 mm3, bores and box unchanged; 12-14 read 0.3 mm3 less, 0.007 %); the field is placed by rotate_B then translate_B (old translate_B composed in), not re-solved. Before: FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
+   "rotate_B": {
+    "R": [
+     [
+      0.999965242,
+      0.008337611,
+      -8e-09
+     ],
+     [
+      -0.008337611,
+      0.999965242,
+      -2.2e-08
+     ],
+     [
+      8e-09,
+      2.2e-08,
+      1.0
+     ]
+    ],
+    "about": [
+     -66.396953,
+     78.543273,
+     48.227346
+    ],
+    "deg": 0.4777,
+    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (98 % of vertices): 0.478 deg, residual median 0.00000 mm (LIMB-PATH's cam-group re-pose)"
+   }
   }
  ]
 }
