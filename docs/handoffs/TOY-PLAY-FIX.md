@@ -142,6 +142,16 @@ Rework 12-18 (after `git merge main`), complete targeted list, one pytest at a t
 `tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_toy_shell.py` 9 passed (new
 `test_dependent_pack_waits_for_its_dependency` included); `px2_twin/web/3d/test_toy_lever.py` 3 passed.
 
+Rework 12-18 (second `git merge main`, a3417c8b): one conflict in `viewer.js` `enterPlayOnce`, resolved keeping this
+branch's `progress` callback; main's TOY-SHELL-FIX move of `renderNow`/`animFullUpdate` under `PX2V.toy` is the same
+code this branch had cherry-picked. Main's `p2_sized.json` gained the 190 gr bolt (BOLT-190), so the default build's
+hash changed and the browser tests start from a cold build and a cold lever pack. Targeted list, one pytest at a time
+(05:05-06:54, PC at ~65 % CPU from other agents): `tests/test_line_endings.py` 4 passed;
+`px2_twin/web/3d/test_toy_shell.py` first run: the shared server's 600 s build warm-up ran out on the cold build
+(1 failed, 3 errors in setup); rerun alone 9 passed in 2693 s (most of it the cold build and lever bake);
+`px2_twin/web/3d/test_toy_lever.py` 2 passed, `test_play_lever` failed only on its batch timing (0.267 ms/frame vs
+the 0.2 ms target, PC loaded) and passed when rerun alone. This branch does not touch the lever physics code.
+
 ## Next steps
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
