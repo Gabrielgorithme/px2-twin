@@ -57,7 +57,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         ("SliderBody_MidPlateV2", "SliderBody_MidPlateV2#1", False),
         ("MirrorSliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2#1", True),
     ]
-    r_study = fe_api.load("b7aa265e1bdf282f")  # FE-MOVE2: the refined station study (front-hole face balls)
+    r_study = fe_api.load("37470a4bc8f237a4")  # FE-MOVE2's refined station study on the px2_2026-12-17 plates (LIMB-TWIN; b7aa265e before)
     f_study = r_study.fields()
     all_files_mtime: dict[Path, int] = {}
 
