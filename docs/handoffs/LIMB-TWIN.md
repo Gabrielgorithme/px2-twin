@@ -523,6 +523,10 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
     force runs out, and the +1.4 % string force of the crown root moved that edge into it.
     Options: (a) TOY-TRIG-REF's owner compares only held values (finger force above 2 × 0.1 N), which keeps 19 of 20
     points; (b) the last point moves to break − 0.1°; (c) leave the test and keep this branch off main. Recommended: (a).
+    **Resolved (session 9, 12-18): Gabriel approved (a)** ("Ok"). `px2_twin/toy/trigger_model_checks.py` now compares
+    only points where the base finger force is above 0.2 N (2 × TGRID_N) and asserts at least 19 of 20 are kept; the
+    0.1 N tolerance is unchanged; the comment in the test cites the cut-off and his approval. Nothing on the crossbow
+    changes.
 
 ## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
 
