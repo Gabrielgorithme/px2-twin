@@ -127,7 +127,11 @@ def _cyl_match(a: list[float], b: list[float], len_tol: float, size_tol: float) 
     """Same cylinder: radius within size_tol, axis parallel, axis lines within len_tol of each other."""
     if abs(a[0] - b[0]) > max(size_tol, 1e-3):
         return False
-    da, db = a[4:7], b[4:7]
+    # LIMB-TWIN: the record rounds the axis to 5 decimals, so normalise it (a tilted axis such as the limb's tip pin,
+    # (-0.35461, 0.93501, 0), has |d|^2 = 0.999992 and did not match itself before)
+    na = math.sqrt(sum(x * x for x in a[4:7])) or 1.0
+    nb = math.sqrt(sum(x * x for x in b[4:7])) or 1.0
+    da, db = [x / na for x in a[4:7]], [x / nb for x in b[4:7]]
     dot = abs(sum(x * y for x, y in zip(da, db)))
     if dot < 1 - 1e-6:
         return False
@@ -484,11 +488,17 @@ def classify(name: str, section: str, text: str) -> None:
         write_json(CLASSIFICATION, c)
 
 
+# LIMB-TWIN: the build a new mesh set is drawn for and checked with: p2_sized, the design build and the twin's default,
+# the one on the CAD's limb (crown + TPU root, CAD tip grip). p2_pick / p2_pick_strbal keep the rigid snapshot limb
+# (free 182, axle 40 mm) and stay on the mesh set whose limb that is (px2_2026-12-14).
+TWIN_BUILD = "p2_sized"
+
+
 def mesh_and_map(rec: dict, date: str, mesh_id: str, cam_faces: str) -> dict:
     from tools import mesh_pipeline, twin_partmap
     snap = write_export_snapshot(rec, date)
     rc = mesh_pipeline.main(["--step", rec["step"]["path"], "--id", mesh_id, "--snapshot", str(snap),
-                             "--build", "p2_pick"])
+                             "--build", TWIN_BUILD])
     man = read_json(REPO / "data" / "meshes" / mesh_id / "parts.json")
     out = dict(mesh_id=mesh_id, frame_check=man["frame_check"], n_parts=man["n_parts"],
                unassigned_material=[p["node"] for p in man["parts"] if p["material_class"] == "unassigned"])
@@ -496,7 +506,7 @@ def mesh_and_map(rec: dict, date: str, mesh_id: str, cam_faces: str) -> dict:
         out["stop"] = f"frame check {man['frame_check']['status']} ({man['frame_check'].get('distance_mm')} mm)"
         return out
     out["mirror_in_sync"] = mesh_pipeline.main(["--check-mirror"]) == 0
-    twin_partmap.main(["--mesh", mesh_id, "--build", "p2_pick", "--cam-faces", cam_faces])
+    twin_partmap.main(["--mesh", mesh_id, "--build", TWIN_BUILD, "--cam-faces", cam_faces])
     pm = read_json(twin_partmap.out_path(mesh_id, Path(twin_partmap.OUT_DIR)))
     out["partmap"] = {p: dict(residual_mm=pm["parts"][p]["residual_mm"], animated=pm["parts"][p]["animated"])
                       for p in twin_partmap.RIGID_PARTS}
@@ -526,14 +536,14 @@ def viewer_check(mesh_id: str, timeout: float = 600.0) -> dict:
     srv = subprocess.Popen([PY, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1", "--port", str(port)],
                            cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        wait_build(base, "p2_pick", timeout, srv)
+        wait_build(base, TWIN_BUILD, timeout, srv)
         (REPO / "scratch").mkdir(exist_ok=True)
         prof = tempfile.mkdtemp(prefix="px2sync_", dir=str(REPO / "scratch"))
         try:
             html = dump_dom([browser, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
                              "--disable-sync", "--disable-extensions", f"--user-data-dir={prof}",
                              "--window-size=1400,900", "--virtual-time-budget=60000", "--dump-dom",
-                             f"{base}/web/3d/index.html?build=p2_pick&mesh={mesh_id}&selftest=anim"], prof, timeout)
+                             f"{base}/web/3d/index.html?build={TWIN_BUILD}&mesh={mesh_id}&selftest=anim"], prof, timeout)
         finally:
             remove_profile(prof, prof, root=REPO / "scratch")
         m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', html, re.S)
@@ -591,6 +601,10 @@ def accept_parts(ref: dict, rec: dict, names: list[str], by: str, reg: dict) -> 
         if k in names or k.split("@")[0] in names or (n is not None and n in names):
             ref["parts"][k] = dict(v, source=f"{rec['date']} {rec['tag']} read, accepted by {by}")
             done.append(k)
+    # LIMB-TWIN: a part named here that the read no longer holds (deleted in the CAD by that task) leaves the reference
+    for k in [k for k in ref["parts"] if k not in rec["parts"] and (k in names or k.split("@")[0] in names)]:
+        del ref["parts"][k]
+        done.append(f"{k} (removed)")
     ref["updated"] = _dt.date.today().isoformat()
     return done
 

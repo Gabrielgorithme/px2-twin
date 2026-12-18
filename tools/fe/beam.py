@@ -9,7 +9,9 @@ top level, `twin_pose_centreline.xy`: the beam centreline in the twin's export p
 Each twin vertex is placed on the beam by its arc length s along that centreline and its signed offset eta along
 the left normal; its fibre strain is eps = -kappa(s) eta + eps_m(s) (%), and the field value is the fibre stress
 |eps| E / 100 (MPa, `vm` slot: uniaxial fibre stress, the beam's only stress). Vertices outside the beam's free
-length (s < 0: root clamp; s > L: tip grip) are listed in `not_converged` and masked. mirror_y parts are placed with
+length (s < s[0]: root clamp, s[0] = 0 for a rigid clamp; s > L: tip grip) are listed in `not_converged` and masked.
+A field may start before s 0 (LIMB-TWIN: the crown + TPU root modelled from the butt); s stays measured from the
+first `twin_pose_centreline.xy` point (the clamp station), the root part of the limb lying on its straight extension. mirror_y parts are placed with
 y -> -y; the field does not depend on z (mirror_z is recorded, not needed).
 """
 from __future__ import annotations
@@ -60,24 +62,26 @@ def place_on_centreline(xy: np.ndarray, centreline: np.ndarray, ext_mm: float = 
 
 
 def recentre_on_part(xy: np.ndarray, cl, c_sec: float, s_v: np.ndarray | None = None,
-                     eta_v: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+                     eta_v: np.ndarray | None = None, s0: float = 0.0) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """The beam centreline shifted along its normal onto the twin part's own mid-surface (see map_beam_to_twin).
 
-    Returns (shifted centreline, s, eta of every point on it, total shift per centreline point in mm). Shared by
-    map_beam_to_twin and tests/test_fe_limb.py (TWIN-MESH, Gabriel 12-16 option (a): the limb position check measures
-    from this shifted line until LIMB-TWIN re-solves the limb on the redrawn CAD shape; coordinator 12-17)."""
+    s0: arc length of the centreline's first point (s_v given and returned in that frame, s from the clamp point).
+    Returns (shifted centreline, s, eta of every point on it, total shift per centreline point in mm). Used by
+    map_beam_to_twin (the export pose is close to, not exactly, the beam's shape)."""
     cl_a = np.asarray(cl, float)
     if s_v is None or eta_v is None:
         s_v, eta_v = place_on_centreline(xy, cl_a)
+        s_v = s_v + s0
     total = np.zeros(len(cl_a))
     for _it in range(6):
         s_cl, _ = place_on_centreline(cl_a, cl_a)
+        s_cl = s_cl + s0
         stations = np.unique(np.round(s_v[(s_v > -60) & (s_v < 240)], 0))
         ds, dd = [], []
-        for s0 in stations:
-            m = np.abs(s_v - s0) < 1.0
+        for s_st in stations:
+            m = np.abs(s_v - s_st) < 1.0
             if m.sum() >= 4 and abs((eta_v[m].max() - eta_v[m].min()) - 2.0 * c_sec) <= 0.5:
-                ds.append(s0)
+                ds.append(s_st)
                 dd.append(0.5 * (eta_v[m].max() + eta_v[m].min()))
         if len(ds) < 3:
             break
@@ -88,6 +92,7 @@ def recentre_on_part(xy: np.ndarray, cl, c_sec: float, s_v: np.ndarray | None = 
         total += shift
         cl_a = cl_a + shift[:, None] * nrm
         s_v, eta_v = place_on_centreline(xy, cl_a)
+        s_v = s_v + s0
         if np.abs(shift).max() < 0.005:
             break
     return cl_a, s_v, eta_v, total
@@ -111,20 +116,23 @@ def map_beam_to_twin(entry: dict, part: str, ms: dict, out_dir: Path, name: str,
     epm = np.asarray(fld["eps_m_pct"], float)
     e_mpa, c_mm = float(fld["E_MPa"]), float(fld["c_mm"])
     L = float(s_b[-1])
+    s0 = float(s_b[0])  # 0 for a rigid-clamp field; LIMB-TWIN's crown + TPU field starts at the butt (s -58)
     X = np.asarray(part_mesh(part, ms["id"], merged=False).vertices, float)
     xy = X[:, :2].copy()
     if mirror_y:
         xy[:, 1] *= -1.0
+    s0_cl = float(res["twin_pose_centreline"].get("s0_mm", 0.0))  # LIMB-TWIN: the line starts at the butt
     s_v, eta_v = place_on_centreline(xy, np.asarray(cl, float))
+    s_v = s_v + s0_cl
     # re-centre on the twin part's own mid-surface: the export pose is close to, not exactly, the beam's shape
     # (0.1-0.2 mm); per station the mid-point of the outermost vertices on either face shifts the centreline along n
     # TWIN-MESH (12-14 CAD): a station counts when both faces are there (span within 0.5 mm of the section 2c), whatever
     # side of the beam line it sits on: CAD-TOUCH moved the drawn limb up to 3.39 mm off the beam line (more than c), so
     # the old test (vertices on both sides of the line) dropped those stations. Iterated until the shift settles.
     c_sec = float(st["field"]["c_mm"])
-    _cl_a, s_v, eta_v, total = recentre_on_part(xy, cl, c_sec, s_v, eta_v)
+    _cl_a, s_v, eta_v, total = recentre_on_part(xy, cl, c_sec, s_v, eta_v, s0=s0_cl)
     pose_offset_max = float(np.abs(total).max())
-    s_c = np.clip(s_v, 0.0, L)
+    s_c = np.clip(s_v, s0, L)
     eps = -np.interp(s_c, s_b, kap) * eta_v * 100.0 + np.interp(s_c, s_b, epm)  # %
     vm = np.abs(eps) / 100.0 * e_mpa
     al = float(entry["allowable_MPa"])
@@ -135,7 +143,7 @@ def map_beam_to_twin(entry: dict, part: str, ms: dict, out_dir: Path, name: str,
     # span: its value is the beam's own end value (s clipped to [0, L]), valid. Without the tolerance the ring at
     # s = L +/- 0.03 mm fell on either side by pose noise (left limbs unmasked, mirrored right limbs masked), and the
     # 38 mm triangle span to the next ring drew grey on the right limbs only (Gabriel 12-13: "a grey zone").
-    root = s_v < -BOUNDARY_TOL_MM
+    root = s_v < s0 - BOUNDARY_TOL_MM
     tip = s_v > L + BOUNDARY_TOL_MM
     masked = root | tip
     valid = ~masked
@@ -172,7 +180,7 @@ def map_beam_to_twin(entry: dict, part: str, ms: dict, out_dir: Path, name: str,
     # matching points: unmasked vertices on the top / bottom faces; their value against the beam's own outer fibre
     # at the same s (what is left of the pose mismatch after re-centring)
     face = valid & (np.abs(np.abs(eta_v) - c_mm) < 0.05)
-    s_f = np.clip(s_v[face], 0.0, L)
+    s_f = np.clip(s_v[face], s0, L)
     sig_f = np.where(eta_v[face] > 0, np.interp(s_f, s_b, top), np.interp(s_f, s_b, bot))
     ref = np.abs(sig_f)
     okr = ref > 0.05 * peak_eps

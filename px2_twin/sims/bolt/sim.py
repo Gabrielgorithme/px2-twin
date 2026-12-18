@@ -243,8 +243,11 @@ class BoltSim(SimModule):
         g_over = (guide["wall_top_min"] - (zs[1] - STRING_R), guide["wall_top_max"] - (zs[0] - STRING_R))
 
         # --- launch: energy balance (BAL-02)
-        mm = load_mass_model(design, cad)
-        vm = virtual_mass(df, mm, design.limbs_strings.secondary_post_B, cad.limb.free_length_mm, cad.hook_pin_y_B)
+        from px2_twin.sims.draw_force.sim import limb_frame_cad
+
+        cad_m = limb_frame_cad(design, cad)  # LIMB-TWIN: masses in draw_force's limb frame
+        mm = load_mass_model(design, cad_m)
+        vm = virtual_mass(df, mm, design.limbs_strings.secondary_post_B, cad_m.limb.free_length_mm, cad.hook_pin_y_B)
         path = ShotPath(df, vm)
         s_l = path.s_at_x(x_l)
         e_own = path.energy_above_brace(s_l)

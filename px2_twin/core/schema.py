@@ -116,6 +116,11 @@ class LimbsStringsSpec(BaseModel):
     delta_Lp_mm: float = 20.0
     delta_Ls_mm: float = 0.0
     secondary_post_B: tuple[float, float] = (-188.187, 27.677)
+    # LIMB-TWIN (coordinator 12-17, option a): the limb root draw_force runs on. 'rigid' = the clamp at B with the
+    # 11-29 snapshot's tip (the default, bit-identical to before); 'crown_tpu' = STR-10's two-support root on the
+    # f_R300e crown with the pre-squeezed TPU pad (E 30 MPa assumed) and the CAD tip grip (free 212, axle 10 mm), the
+    # model LIMB-PATH drew the limbs from (px2_twin/sims/draw_force/sim.py twin_root_option).
+    root_model: Literal["rigid", "crown_tpu"] = "rigid"
 
 
 class CarriageSpec(BaseModel):

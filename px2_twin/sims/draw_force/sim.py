@@ -355,6 +355,12 @@ class DrawForceSim(SimModule):
         ls = design.limbs_strings
         sv = design.solver
         limb_cad = cad.limb
+        root_tab = None
+        if root is None and tip is None and getattr(ls, "root_model", "rigid") == "crown_tpu":
+            # LIMB-TWIN: the build's limb model (crown + TPU root, CAD tip grip); the shooting runs on the tabulated
+            # root kinematics, and each solved state's root energy, strain and points come from the same table
+            # (exact root only where the table has no value; root_table.py)
+            root, tip, root_tab = twin_root_option(), TipGrip(), True
         if cam_polylines is None:
             (p1, s1, tau1), (p2, s2, tau2) = _build_cam_polylines(cad.cam, step=sv.cam_polyline_step_mm)
         else:  # STR-14: a proposed cam (pitch curves in the cam frame); never the baseline
@@ -433,6 +439,10 @@ class DrawForceSim(SimModule):
         root_m = None
         if root is not None:  # STR-10: two-support root; the free elastica starts at s_junction
             root_m = RootModel(root, ei, ls.limb_thickness_mm)
+            if root_tab is not None:
+                from px2_twin.sims.draw_force.root_table import get_table
+
+                root_tab = get_table(root, ei, ls.limb_thickness_mm)
             t0 = np.array([math.cos(th0), math.sin(th0)])
             n0 = np.array([-math.sin(th0), math.cos(th0)])
             s_j = float(root.s_junction)
@@ -444,14 +454,20 @@ class DrawForceSim(SimModule):
             def shoot_limb(m0: float, f_vec: np.ndarray, record: bool = False):  # noqa: F811
                 fx_v = float(f_vec[0])
                 fy_v = float(f_vec[1])
-                try:
-                    rs = root_m.solve(float(m0), float(f_vec @ n0), float(-(f_vec @ t0)))
-                except ValueError:
-                    if record:
-                        raise
-                    return np.array([1e6, 1e6]), 1e9, None  # no root solution for this trial: large residual
-                p0 = clamp + t0 * (s_j - rs["shorten"]) + n0 * float(rs["w"][-1])
-                x, y, th, m = float(p0[0]), float(p0[1]), th0 + float(rs["th"][-1]), float(m0)
+                v_j, p_j = float(f_vec @ n0), float(-(f_vec @ t0))
+                r_t = root_tab.eval(float(m0), v_j, p_j) if root_tab is not None else None
+                rs = None
+                d_t = root_tab.eval_diag(float(m0), v_j, p_j) if (record and r_t is not None) else None
+                if r_t is None or (record and d_t is None):
+                    try:
+                        rs = root_m.solve(float(m0), v_j, p_j)
+                    except ValueError:
+                        if record:
+                            raise
+                        return np.array([1e6, 1e6]), 1e9, None  # no root solution for this trial: large residual
+                sh_j, w_j, th_j = r_t if r_t is not None else (rs["shorten"], float(rs["w"][-1]), float(rs["th"][-1]))
+                p0 = clamp + t0 * (s_j - sh_j) + n0 * float(w_j)
+                x, y, th, m = float(p0[0]), float(p0[1]), th0 + float(th_j), float(m0)
                 h = rk_hr
                 if record:
                     xs = np.empty(rk_n + 1, dtype=float)
@@ -489,7 +505,7 @@ class DrawForceSim(SimModule):
                 m_res = m - (r[0] * fy_v - r[1] * fx_v)
                 if record:
                     s_arr = s_j + np.linspace(0.0, lfree_r, rk_n + 1)
-                    return axle, float(m_res), (s_arr, xs, ys, ths, ms, rs)
+                    return axle, float(m_res), (s_arr, xs, ys, ths, ms, rs if rs is not None else (d_t, p_j))
                 return axle, float(m_res), None
 
         load_axle = np.array(cad.load_pose.axle_B, dtype=float)
@@ -555,8 +571,12 @@ class DrawForceSim(SimModule):
             limb_xy = [[round(float(xs_arr[k]), 2), round(float(ys_arr[k]), 2)] for k in idx_samp]
             root_diag = None
             if root_m is not None:
-                root_diag = _root_diag(root_m, traj[5], s_arr, m_arr, ei, ea, e_mpa, ls.limb_thickness_mm, nl,
-                                       clamp, th0)
+                if isinstance(traj[5], tuple):  # LIMB-TWIN session 6: the build's states, from the root table
+                    root_diag = _root_diag_tab(traj[5][0], traj[5][1], s_arr, m_arr, ei, ea, ls.limb_thickness_mm,
+                                               nl, clamp, th0)
+                else:
+                    root_diag = _root_diag(root_m, traj[5], s_arr, m_arr, ei, ea, e_mpa, ls.limb_thickness_mm, nl,
+                                           clamp, th0)
                 u_j += root_diag["U_root_J"]
                 if root_diag["strain_root_pct"] > strain_pct:
                     strain_pct = root_diag["strain_root_pct"]
@@ -1046,6 +1066,58 @@ class DrawForceSim(SimModule):
                 s_junction=float(root.s_junction),
             )
         return out, checks, probes, extras
+
+
+def twin_root_option() -> RootOption:
+    """LIMB-TWIN: the root of design.limbs_strings.root_model 'crown_tpu': STR-REPOSE's crown_tpu case (f_R300e crown,
+    pre-squeezed TPU pad E 30 MPa assumed, flat n +2.000, 7.5 thick, 5.0 wide; root segment to s 22)."""
+    from px2_twin.sims.draw_force.crown import CrownR300e
+
+    return RootOption(geometry=CrownR300e(), tpu_E_MPa=30.0)
+
+
+def limb_frame_cad(design: DesignSpec, cad: CadSnapshot) -> CadSnapshot:
+    """LIMB-TWIN: the snapshot in the limb frame draw_force solves for this design, for the mass models placed on
+    draw_force's poses (shot_energy, bolt, shot_dynamics). With limbs_strings.root_model 'crown_tpu' draw_force runs on
+    the CAD tip grip (TipGrip: free 212, axle (10, 7.76)), so its free-length end, from which the tip-rest CoM and the
+    rigid limb tip are measured, is 30 mm further along the limb than the snapshot's (free 182, axle (40, 7.76)): the
+    same parts, the same axle, measured from the end draw_force really has. 'rigid': the snapshot unchanged."""
+    if getattr(design.limbs_strings, "root_model", "rigid") != "crown_tpu":
+        return cad
+    tip = TipGrip()
+    limb = cad.limb.model_copy(update={"free_length_mm": float(tip.free_length_mm),
+                                       "axle_offset_local": tuple(float(v) for v in tip.axle_offset_local)})
+    return cad.model_copy(update={"limb": limb})
+
+
+def _root_diag_tab(d_t: tuple, p_comp: float, s_arr, m_arr, ei: float, ea: float, t: float, nl: int,
+                   clamp: np.ndarray, th0: float) -> dict:
+    """LIMB-TWIN session 6: the part of _root_diag the builds read (root energy, root strain, root points), from the
+    root table's values at this state (root_table.RootTable.eval_diag); same formulas as _root_diag. The contact
+    forces and positions are not tabulated: the root studies (run_with(root=...)) keep the exact _root_diag."""
+    from px2_twin.sims.draw_force.root_table import DIAG_S
+
+    energy, m_root_max, w_q = d_t
+    strain_root = m_root_max * (t / 2.0) / ei * 100.0
+    am_f = np.abs(np.asarray(m_arr))
+    kf = int(np.argmax(am_f))
+    t0 = np.array([math.cos(th0), math.sin(th0)])
+    n0 = np.array([-math.sin(th0), math.cos(th0)])
+    limb_xy_root = []
+    for sq, wq in zip(DIAG_S, w_q):
+        p = clamp + t0 * sq + n0 * float(wq)
+        limb_xy_root.append([round(float(p[0]), 2), round(float(p[1]), 2)])
+    return dict(
+        diagnostics="tabulated (root_table)",
+        U_root_J=float(energy) * 2.0 / 1000.0,
+        strain_root_pct=strain_root,
+        strain_total_root_pct=(m_root_max * (t / 2.0) / ei + abs(p_comp) / ea) * 100.0,
+        moment_root_max_Nmm_per_limb=m_root_max / nl,
+        strain_free_max_pct=float(am_f[kf]) * (t / 2.0) / ei * 100.0,
+        s_free_max=float(s_arr[kf]),
+        axial_comp_N_per_limb=float(p_comp) / nl,
+        limb_xy_root=limb_xy_root,
+    )
 
 
 def _root_diag(root_m: RootModel, rs: dict, s_arr, m_arr, ei: float, ea: float, e_mpa: float, t: float, nl: int,

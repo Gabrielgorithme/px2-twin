@@ -179,3 +179,17 @@ On the CAD as approved (his files after the approved edits; the working copy for
   (de-cock only with the cocking aid; a bow that hangs is pointed downrange and the string put back on the cocking aid,
   never knocked); greasing the nose dowel and the sear pivot at assembly and at maintenance.
 - **Optional, separate:** an iglidur pivot bush study runs as its own task, outside SEAR-CAD; it does not block Gate A.
+
+## Coordinator note 3 (Gabriel 12-18, stale geometry)
+The 2D studies read a trigger outline frozen on 12-03 (`docs/cad/CAD-D3/trigL_faces_after.json` through
+`docs/trigger_hw/hw_geom.py`); SEAR-BUSH re-cut the roller pocket on 12-16, and the frame plates changed with STOPS-CAD.
+Basis: `docs/incident_stale_geom/` (REPORT.md, scale.png). Gabriel 12-18: "Do what Fable said". In this order:
+- **Read back** both trigger halves (TriggerLeft, TriggerRight) and the frame plates from Gabriel's **untouched current
+  CAD**, not the working copy with the hook attempt drawn. Record each file's hash and time with the read-back.
+- **Re-run the close stop** on that read-back and confirm "never touches" (-1° to +14°) on the untouched file. Re-run
+  the hook rows on it: `hook_fe.py` (FE), `partb_geom.py` (Part B geometry) and the hook centre band against the frame
+  plates, with the STOPS-CAD boss.
+- **Run TRIG-STOCK's latch follow-up**: latch twin and TRIG-CHK1 rows (pull floor, cap, creep) on the final springs,
+  plunger and stop bolt.
+- **Draw only after that.** No Part B drawing, and no card to Gabriel on a geometry margin, before these rows are on the
+  read-back (DESIGN_LOCK, "CAD read-back first").

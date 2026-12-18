@@ -1145,6 +1145,8 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
     "limbs_strings.E_provenance": NotCad("model", "provenance label of E, not a geometric value"),
     "limbs_strings.section_mode": NotCad("model", "choice of section formula; the CAD limb is a stadium (25x5 in the TRANSLATION_SHEET "
                                                    "and CAD-02, 30x5 since CAD-A2 12-03, CAD-Z 12-07)"),
+    "limbs_strings.root_model": NotCad("model", "LIMB-TWIN: which limb root draw_force solves ('rigid' clamp or 'crown_tpu': "
+                                                "f_R300e crown + TPU pad, CAD tip grip); a model choice, not a CAD reading"),
     "limbs_strings.delta_Lp_mm": Cad(["primary_delta"], _v("primary_delta")),
     "limbs_strings.delta_Ls_mm": Cad(["secondary_delta"], _v("secondary_delta")),
     "limbs_strings.secondary_post_B": Cad(["post_pos"], _v("post_pos")),

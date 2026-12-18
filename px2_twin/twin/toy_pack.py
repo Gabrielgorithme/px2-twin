@@ -202,7 +202,7 @@ def _bow_columns(df_src: str) -> dict[str, dict[str, Any]]:
         "limb_tip_deg": _col("deg", "pose", df_src, b),
         "axle_x_mm": _col("mm", "pose", df_src, b),
         "axle_y_mm": _col("mm", "pose", df_src, b),
-        "limb_left_xy": _col("mm", "shape", df_src, b + "; left limb centreline in plan, 31 points. The 4 limbs: "
+        "limb_left_xy": _col("mm", "shape", df_src, b + "; left limb centreline in plan, 31 points (36 on a crown root: its 5 root-segment points first). The 4 limbs: "
                              "this shape at each of cad.limb.z_centres_B, right side mirrored y -> -y (symmetry "
                              "assumed, as the timeline)", [31, 2]),
         "primary_tangent_xy": _col("mm", "shape", df_src, b, [1, 2]),
@@ -338,6 +338,8 @@ def make_table(x_name: str, xs: np.ndarray, cols: dict[str, dict[str, Any]], row
         got = interp_column(xs, v, check_x)
         e = _err(meta, got, ref)
         k = int(np.argmax(e)) if len(e) else 0
+        if "shape" in meta and v.ndim == 2:  # LIMB-TWIN: a crown root adds its 5 root points before the 31 free ones
+            meta = {**meta, "shape": [v.shape[1] // meta["shape"][1], meta["shape"][1]]}
         tab["columns"][name] = {**meta, "values": v.tolist()}
         tab["error"][name] = {"bound": bound_of(meta, v), "measured": float(e[k]) if len(e) else None,
                               "unit": meta["unit"], "at_x": float(check_x[k]) if len(e) else None,

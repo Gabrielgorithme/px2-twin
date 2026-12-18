@@ -231,6 +231,41 @@
    ]
   },
   {
+   "id": "CAD-STALE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Stale-geometry fix (b), Gabriel 12-18: every derived geometry file records its CAD source and hash, one read-only command lists stale sources, a cad_sync refusal becomes a visible pending resync (not parked in audit_out/), the 5 stale sources re-extracted",
+   "spec": "run2/specs/CAD-STALE.md; docs/incident_stale_geom/REPORT.md; docs/cad/CAD_SYNC.md; data/cad_sim_deps.json; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Manifest: every derived geometry file that studies or the twin load (outline JSONs, faces files, snapshots, STEP copies, meshes, parameter/spec files; starting from the report's 14 sources) names its source CAD file and that file's SHA-256/mtime at extraction, or 'unknown' with why; hw_geom loads through it and refuses a stale outline unless told.",
+    "One command (e.g. python -m px2_twin.cad_stale or a run2/coord script) lists stale sources against the current files in Gabriel's CAD folder, read-only, no SolidWorks, tested; today's list in the handoff.",
+    "A cad_sync refusal ends as a committed, visible pending list that CAD-RESYNC-AUTO can queue, not a record parked in the git-ignored audit_out/; guard not weakened; tests/test_cad_sync.py unchanged, or the task parks with needs_human and the proposed test change.",
+    "The 5 stale sources the command confirms re-extracted from Gabriel's untouched current CAD by a needs_sw read-back, with before/after numbers, or the follow-up named in a needs_human stop; reference.json not written; Gabriel's CAD unchanged (inventory diff).",
+    "docs/handoffs/CAD-STALE.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "CAD-RESYNC-AUTO",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-STALE"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_validation_run2.py",
+   "title": "Stale-geometry fix (c), Gabriel 12-18: after a merge that edits Gabriel's CAD, run2 queues a CAD-RESYNC task by itself; CUT-READY requires an empty stale list",
+   "spec": "run2/specs/CAD-RESYNC-AUTO.md; run2/specs/CAD-STALE.md; docs/incident_stale_geom/REPORT.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "When a task that wrote Gabriel's CAD merges, run2 adds one resync task from a fixed template (run2/specs/CAD-RESYNC.md) for the parts it touched, validated like a hot reload; a read-only needs_sw merge adds none; never two for one merge; tested.",
+    "The resync template: needs_sw, accept commands for the coordinator (reference.json stays a reviewer's file), derived files re-extracted, recipes re-run, ends with an empty stale list for those parts or needs_human.",
+    "No dashboard change and no card; the running run2 is not stopped or restarted; Gabriel's CAD untouched; no guard threshold or test changed.",
+    "CUT-READY's empty-stale-list acceptance checked runnable (command path, --json); docs/handoffs/CAD-RESYNC-AUTO.md with ## Decisions."
+   ]
+  },
+  {
    "id": "TWIN-SPEED",
    "tier": 1,
    "mode": "auto",
@@ -3833,7 +3868,9 @@
     "LIMB-PATH",
     "LIMB-TWIN",
     "SEAR-7075D",
-    "SEAR-CAD"
+    "SEAR-CAD",
+    "CAD-STALE",
+    "CAD-RESYNC-AUTO"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
@@ -3841,7 +3878,8 @@
    "acceptance": [
     "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff.",
     "Shopping list totals reconciled to ONE grand total (coordinator 12-16: SHOPPING_LIST.md shows 'all orders 159.08 EUR' from PINS-SIMPLE, a 191.43 EUR table total, and HW-LIST4 reported 186.25 EUR): every line counted once, the CSV, xlsx and markdown agree, and lines still out of the totals are listed with why.",
-    "Before-cutting checklist on the page, each item with its source and status (queue audit 12-17): PlateSliderV3_M's pocket floor cut with the r 0.75 corner-radius end mill (r 0.5 fails fatigue, 0.98); knob screws M6x16 in the CAD against M6x20 10.9 on the shopping list, reconciled; P29 listed as grade 8.8, not 'A2 or 8.8' (SAFE-GLUE found A2 marginal, 0.9-1.8)."
+    "Before-cutting checklist on the page, each item with its source and status (queue audit 12-17): PlateSliderV3_M's pocket floor cut with the r 0.75 corner-radius end mill (r 0.5 fails fatigue, 0.98); knob screws M6x16 in the CAD against M6x20 10.9 on the shopping list, reconciled; P29 listed as grade 8.8, not 'A2 or 8.8' (SAFE-GLUE found A2 marginal, 0.9-1.8).",
+    "Stale geometry (coordinator 12-18, docs/incident_stale_geom/): CAD-STALE's stale command run on the day; its list is empty, or each entry is explained on the page."
    ]
   },
   {

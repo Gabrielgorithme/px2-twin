@@ -211,19 +211,19 @@ def test_export_selfcheck_catches_grouping_and_partial_mirror(tmp_path):
 
 @pytest.mark.parametrize("display_mesh", [True, False])
 def test_export_real_study_two_half_bases(tmp_path, display_mesh):
-    """Exporter on a cached solve (MidPlateV2, key 0be9d9e03202f3f8): two basis entries pointing at the same study with
+    """Exporter on a cached solve (MidPlateV2, key 37470a4bc8f237a4): two basis entries pointing at the same study with
     ref_weight 0.5 each must reproduce the exported field (self-check passes, tensor metadata written), and the live
     peak at the reference weights equals the highest kept vertex of the exported u within float16 rounding."""
     from tools.fe import api as fe_api
 
     try:
-        r0 = fe_api.load("0be9d9e03202f3f8")
+        r0 = fe_api.load("37470a4bc8f237a4")
     except Exception as exc:  # pragma: no cover - cache missing on this PC
         pytest.skip(f"FE cache not available: {exc}")
     out_dir = tmp_path / "SliderBody_MidPlateV2"
     sc = {"mode": "superposition", "valid_u_max": 1.0, "basis": [
-        {"channel": "Tp_N", "ref_load_N": 100.0, "fe_key": "0be9d9e03202f3f8", "ref_weight": 0.5},
-        {"channel": "Ts_N", "ref_load_N": 100.0, "fe_key": "0be9d9e03202f3f8", "ref_weight": 0.5, "signed": True},
+        {"channel": "Tp_N", "ref_load_N": 100.0, "fe_key": "37470a4bc8f237a4", "ref_weight": 0.5},
+        {"channel": "Ts_N", "ref_load_N": 100.0, "fe_key": "37470a4bc8f237a4", "ref_weight": 0.5, "signed": True},
     ]}
     meta = T.map_to_twin(r0, "SliderBody_MidPlateV2#1", load_case="sup", load="synthetic two-basis check",
                          allowable=455.0, out_dir=out_dir, quiet=True, scaling=sc, display_mesh=display_mesh)

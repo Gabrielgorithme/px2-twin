@@ -40,7 +40,7 @@ A_G = math.atan2(*(G0 - P)[::-1]) - math.atan2(*(CP0 - P)[::-1])
 
 
 def load_stations():
-    cdir = settings()["cache"] / "moving_outplate_v2"   # the 12-12 STEP (decision 14)
+    cdir = settings()["cache"] / "moving_outplate_v3"   # the 12-17 STEP (LIMB-TWIN 12-18); v2 the 12-12 STEP (decision 14)
     meta = json.loads((cdir / "meta.json").read_text(encoding="utf-8"))
     z = np.load(cdir / "stations.npz")
     paths = [z[f"path_{i}"].astype(np.float64) for i in range(len(meta["paths"]))]
