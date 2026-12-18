@@ -531,6 +531,7 @@ async function onPayload(P) {
   fillStrip();
   fillPhys();
   renderStatic();
+  if (W.live) onLive(W.live); // TOY-2D: a new answer during Play: the windows show Play's state again at once
   const req = P.twin_request || {};
   const key = JSON.stringify([req.build, req.bolt_gr, req.dry_fire, req.ea_kN]);
   if (key !== W.denseKey && !params.has("nodense")) {
@@ -603,6 +604,7 @@ async function boot() {
   if (S.payload && W.P !== S.payload) await onPayload(S.payload);
   else { fillStrip(); fillPhys(); renderStatic(); }
   cursorAll();
+  if (W.live) onLive(W.live); // TOY-2D: Play started before the windows were ready: draw its state now
   // the strip lanes are a scrub surface too
   const strip = $("ws-strip");
   if (strip) {

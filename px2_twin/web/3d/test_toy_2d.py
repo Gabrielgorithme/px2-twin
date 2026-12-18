@@ -46,7 +46,7 @@ if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
 BUILD = "p2_sized"
 PAGE_A = f"/web/3d/ws_v/a/index.html?build={BUILD}&nodense=1&shadows=0&play=1"
 PAGE_B = f"/web/3d/ws_v/b/index.html?build={BUILD}&nodense=1&shadows=0&play=1"
-READY = "document.body && window.PX2V && PX2V.ready && PX2V.toy && PX2V.toy.on && window.PX2WS && PX2WS.play && PX2WS.play.on"
+READY = "document.body && document.body.dataset.wsReady === '1' && window.PX2V && PX2V.ready && PX2V.toy && PX2V.toy.on && window.PX2WS && PX2WS.play && PX2WS.play.on"
 TOL_MM = 0.01
 TOL_DEG = 0.01
 PACK_TIMEOUT_S = 1700
@@ -370,9 +370,23 @@ def test_toy_2d(twin_server):
             c.js("PX2V.toy.frame(0.05)")
             tiles[name] = c.js("""(() => { const s = PX2V.toy.sample(); const out = [];
               const map = { F: 'string_force_N', hand: 'hand_force_N', strain: 'limb_strain_pct', Tp: 'Tp_N', Ts: 'Ts_N', E: 'limb_energy_J', v: 'v_bolt_mps' };
-              for (const t of document.querySelectorAll('.tile .big, [data-k] .big')) out.push(t.textContent);
+              const pick = { F: 'string_force_N', hand: 'hand_force_N', strain: 'limb_strain_pct', Tp: 'Tp_N', Ts: 'Ts_N', E: 'limb_energy_J', v: 'v_bolt_mps', finger: 'trigger_finger_N' };
+              for (const el of document.querySelectorAll('.tile[data-pages]')) {
+                const key = el.dataset.pages.split('|')[0].split(':')[2];
+                const big = el.querySelector('.th-big b')?.textContent;
+                let want = null;
+                if (key === 'pos') want = s.scalars.time_s ? s.scalars.time_s.value * 1000 : s.scalars.draw_mm?.value ?? null;
+                else if (pick[key]) want = s.scalars[pick[key]]?.value ?? null;
+                else { out.push({ key, big, skip: true }); continue; }
+                const dec = big && big.includes('.') ? big.split('.')[1].length : 0;
+                const ok = want === null ? big === '—' : Math.abs(parseFloat(big) - want) <= 0.5 * 10 ** -dec + 1e-12;
+                out.push({ key, big, want, ok });
+              }
               return { phase: document.getElementById('vb-phase')?.textContent, sub: document.getElementById('vb-phase-sub')?.textContent, bigs: out,
                        F: s.scalars.string_force_N?.value ?? null, draw: s.scalars.draw_mm?.value ?? null }; })()""")
+            for t in tiles[name]["bigs"]:
+                if not t.get("skip") and not t["ok"]:
+                    errs.append(f"layout b {name}: tile {t['key']} shows {t['big']!r}, live sample {t['want']}")
             if tiles[name]["phase"] != "Play":
                 errs.append(f"layout b {name}: phase tile {tiles[name]['phase']!r} (timeline phase shown in Play)")
         report["layout_b"] = tiles
