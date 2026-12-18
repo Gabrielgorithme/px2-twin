@@ -39,7 +39,7 @@ def bush_case_1217(F: float = 100.0) -> dict:
 
 
 def main(where: str = "winder") -> dict:
-    r = fe.checkpoint_solve(CKPT, "bush_pull45_1217", bush_case_1217(), where=where, quiet=True, timeout_s=3600.0)
+    r = fe.checkpoint_solve(CKPT, "bush_pull45_1217", bush_case_1217(), where=where, quiet=True, timeout_s=7000.0)
     out = dict(key=r["key"], peak_vm_MPa=round(float(r["peak_vm"]), 3), peak_at_B=[round(float(v), 3) for v in r["peak_at"]],
                u_503=round(float(r["u"]), 5), converged=r.get("converged"), change_pct=r.get("change_pct"),
                convergence=r.get("convergence"), peaks_by_pass=r.get("peaks_by_pass"), n_nodes=r.get("n_nodes"),
