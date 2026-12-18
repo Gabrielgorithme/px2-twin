@@ -19,10 +19,22 @@
 export const FE_LIVE_VERSION = "1.0.0";
 
 const num = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
-// Python round(x, n) on the decimal digits (correctly rounded; ties differ from Python's half-even only on exact binary
-// ties, which the 1e-6 comparison absorbs)
-export const pyRound = (x, n) => Number(x.toFixed(n));
-const fmt = (x, n) => x.toFixed(n); // Python f"{x:.nf}"
+// Python round(x, n) and f"{x:.nf}": correctly rounded on the exact binary value, as toFixed is, except on an EXACT
+// binary tie (e.g. 212.8125 N to 3 decimals), where Python rounds half to even and toFixed rounds away from zero
+// (12-18 merge: three trigger fields' live_load_N read 212.813 vs the server's 212.812). toFixed(100) is the exact
+// decimal expansion of the double for every magnitude a tie at n <= 6 decimals can have.
+export function pyFixed(x, n) {
+  if (!Number.isFinite(x)) return String(x);
+  const s = x.toFixed(n);
+  const ex = Math.abs(x).toFixed(100), dot = ex.indexOf(".");
+  const tail = ex.slice(dot + 1 + n);
+  if (!/^50*$/.test(tail)) return s; // not an exact tie
+  const kept = ex.slice(0, dot + 1 + n).replace(/\.$/, "");
+  if (Number(kept.slice(-1)) % 2 === 1) return s; // odd: away from zero is the even neighbour
+  return (x < 0 || Object.is(x, -0) ? "-" : "") + kept; // even: truncate
+}
+export const pyRound = (x, n) => Number(pyFixed(x, n));
+const fmt = (x, n) => pyFixed(x, n); // Python f"{x:.nf}"
 
 // ---------------------------------------------------------------------------------------------- the FE loads
 // effort_timeline.NAME_MAP's loads of a sample (loads.js sampleLoads, passed in) plus fe_sample_loads' rule: on the

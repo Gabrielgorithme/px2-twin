@@ -193,6 +193,13 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    the browser: the session server was stopped before the `p2_pick` build left its cold cache (15 min on the loaded PC
    at 100 % CPU, the warm limit is 10 min); a server left running warmed it, then the test ran. The A/B against main was
    not needed once the branch passed. Alternative: lower the ratio limit's sensitivity; not allowed (rule 6), not needed.
+11. **Python's rounding on exact ties (rework after the 12-18 merge with main, LIMB-TWIN).** On main's new loads three
+   trigger fields at p2_sized sample 189 carry a live load of exactly 212.8125 N, an exact binary number: Python's
+   `round(x, 3)` gives 212.812 (half to even), JS `toFixed(3)` gave 212.813. `pyRound` and the f-string `fmt` now go
+   through `pyFixed`, which rounds as `toFixed` does (correctly on the exact binary value) except on an exact tie, where it
+   keeps the even digit, as Python does; checked against Python on 13 values (ties at 0, 2 and 3 decimals, negative
+   ties, non-tie 2.675). Alternative: widen the comparison to 1e-3 on rounded fields; not allowed (rule 6) and it would
+   hide a real rounding difference in the reasons' text (`f"{f:.2f}"` has the same tie rule).
 
 ## Tests
 
