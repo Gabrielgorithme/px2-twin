@@ -31,7 +31,8 @@ the PC is); a faster version was tried and taken out again (see Decisions, rewor
   cocking, lever, trigger; under the 4-process cap). The child registers trigger_loads too. `mode.js` resolves the
   merge conflict keeping main's five fetches and TOY-TRIG's NOTE_SHOT, all through `getPack`; its 'preparing' line
   names every pack still baking, with the longest elapsed and expected times. `_drop_lock` tolerates the reaper and a
-  request removing the lock at the same moment (a PermissionError seen once in the pause test).
+  request removing the lock at the same moment (a PermissionError seen once in the pause test). The shared test
+  server (`conftest.py`) now waits for every pack in `BACKGROUND_PARTS`, not only the lever's.
 - Rework 12-17: the twin's own build warm-ups come first. `warm_after` starts the bake only once no build has
   warmed for `QUIET_S` (15 s); while any build of the twin service warms, the bake's process tree is suspended
   (psutil) and resumed after, and the 202 says `paused: the twin is loading build … first`. A bake whose server is

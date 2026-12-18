@@ -36,9 +36,12 @@ def twin_server():
     try:
         wait_build(base, DEFAULT_BUILD, WARM_TIMEOUT_S, srv)  # the server warms its default in the background at start (TWIN-6)
         wait_build(base, "p2_pick", WARM_TIMEOUT_S, srv)  # the pages the tests open name p2_pick
-        # TOY-PLAY-FIX: Play needs the default build's lever pack, baked once per build by the server's warm-up (minutes
+        # TOY-PLAY-FIX: Play needs the default build's packs, baked once per build by the server's warm-up (minutes
         # after a code change); the Play tests' page limits are for the page, as warm_run does for a cold solve
-        wait_toy_pack(base, DEFAULT_BUILD, "lever", srv=srv)
+        from px2_twin.api.toy_bake import BACKGROUND_PARTS
+
+        for part in BACKGROUND_PARTS:  # (baked side by side: after the first, each wait is what is left of its bake)
+            wait_toy_pack(base, DEFAULT_BUILD, part, srv=srv)
         yield base
     finally:
         kill_tree(srv)
