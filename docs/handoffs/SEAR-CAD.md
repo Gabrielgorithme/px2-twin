@@ -4,6 +4,55 @@ Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). 
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
 
+## Session 7 (2026-12-18, 15:14-): the release jam is a real friction lock in the twin's physics; parked for Gabriel
+
+**Status: Gate A open on one row (release at μ 0.30), parked with a question (card `docs/cards/SEAR-CAD_jam.png`).**
+No CAD (acceptance: none before Gate A). The latch batch was resumed to ≥ 300 draws to count the jam (table below).
+
+### What holds the string on draws 96 / 154 (simulated, `docs/sear_cad/diag_jam.py`, results `scratch/s5/diag_jam_*.json`)
+
+At the stuck pose (draw 154: nut 5.94°, sear −13.53°, trigger 19.50°, string held by the nut) the re-run probes each
+contact and then tries to free the pose:
+
+| Test from the stuck pose | Draw 154 | Draw 96 |
+|---|---|---|
+| Nut → sear contact: angle between the push and the line to the sear pivot | **16.28-16.46°** (lock test: atan 0.30 = 16.70°) | 16.39° |
+| Hand Coulomb check, friction against the real slip (one edge of the cone, not the worst) | opening torque on the sear −0.022 N·mm per N of contact force (zero: locked) | −0.029 |
+| Same, μ 0.20 / 0.10 | +0.47 / +0.95 N·mm per N (opens) | similar |
+| Sear → trigger contact (B(−199.93, −4.05), trigger outline point 415 of 799) | push 65° from the trigger pivot, μ_st 0.005: **free, not the blocker** | same |
+| 4000 more relax iterations / sear kicked 1° open / nut kicked 1° open | stays stuck (same pose) | stays stuck |
+| Trigger re-held at 17.3 / 15 / 12° instead of where the sear pushed it | stays stuck (the sear pushes it back to 19.5°) | stays stuck |
+| Lock test at μ 0.25 / 0.20 / 0.15 / 0.10 on the nut-sear contact only | **releases** (nut 33.0°, sear −31.1°) | releases |
+
+So it is **not a relaxation artefact**: the pose is a fixed point that kicks do not leave. It is a **friction self-lock of
+the nut on the sear** half-way through the release swing. The nut contact (B(−193.68, 14.40), 5.09 mm from the sear
+pivot B(−195.41, 9.62)) pushes almost straight at the sear's pivot, and at μ 0.30 the friction cone (16.70°) contains
+the pivot line. The trigger plays no part (the sear-trigger contact runs at 65°, near-frictionless).
+
+**Release margin through the swing** (smallest push angle on the nut→sear contact after the break, the twin's lock
+test, simulated): the push falls from ≈ 44° at the break to a single dip at sear ≈ −12..−14° and then rises to ≈ 90°.
+
+| Build | Dip (min push) | Margin to the dry lock 16.70° | Margin to greased μ 0.15 (8.53°) |
+|---|---|---|---|
+| draw 0 (fires) | 20.93° | +4.23° | +12.4° |
+| draw 12 (fires) | 20.59° | +3.89° | +12.1° |
+| draw 154 (stuck) | 16.28° | **−0.42°** | +7.8° |
+| draw 154 at v −0.60 (fires) | 18.33° | +1.63° | +9.8° |
+
+Tolerance pattern (Wide draw z-scores, hand): draws 96 and 154 both have the nut pivot low/back (−0.6..−1.7 σ on both
+axes) and the sear pivot up (+0.8..+1.8 σ), sear outline thin (−1.2/−1.6 σ): the two pivots ≈ 0.1 mm closer together
+eats the ≈ 4° nominal margin. With grease (μ ≤ 0.15) every build has ≥ 7.8° margin; dry (μ 0.30, the twin's upper
+bound, which every Gate A row uses) about 1 % of builds lock.
+
+What the twin does not model (stated, not used to pass the row): the nut's momentum at the break (the string drives it
+fast; the dip is crossed in ≈ 2° of sear swing), and dynamic friction below static. Both help the real part, but the
+stuck state is a loaded bow held only by friction 0.4° inside the cone: a knock could let it go while it is being
+handled as "jammed". That makes it a question, not a footnote.
+
+### Latch batch at ≥ 300 draws (simulated; rows `audit_out/sear_cad/rows_d2_7075.jsonl`)
+
+BATCH_TABLE
+
 ## Session 6 (2026-12-18, 12:22-): 217 Wide draws, 0 no-latch, a fail-to-release at μ 0.30 on 2 draws; Part B prepared, not drawn
 
 **Status: Gate A still open.** The latch batch at v −0.52 / rest −0.95 resumed (the previous session's ignored outputs
@@ -643,6 +692,17 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+Session 7:
+- **The release jam is treated as real, not as twin noise**: the stuck pose survives kicks, 4000 more iterations and a
+  re-held trigger, and an independent hand Coulomb check (friction along the real slip) gives the same lock
+  (−0.02 N·mm/N). No check redefined; the release row stays "fails" at μ 0.30.
+- **Parked for Gabriel before Part B**, as the coordinator's note says for a real jam. Not decided by me because the
+  options differ in what Gabriel owns: accepting a dry-friction fail-to-fire on ≈ 1 % of builds (relying on grease) is
+  a safety/usage call; reshaping the sear's nose flank changes his part beyond the judged plan; moving the axle again
+  reopens the whole chain (and v −0.65 jams again, so it is not a robust fix).
+- **Batch resumed to ≥ 300 draws while parked**: it gives the jam count the decision needs, and the latch rows the
+  acceptance asks for, whatever he chooses (except option b, which re-runs them).
+
 Session 6:
 - **Gate A kept open on the release row** (draws 96 / 154 at μ 0.30 do not release in the twin) rather than filed with
   R12_interf as twin noise: the instrumented re-run shows the nut holding with no drift, and the same draws release at
@@ -778,11 +838,35 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    blade travel to the break, at full draw or on the 517 N bench hold), expected set rest −1.64..−0.46° (± 1.35° at
    least on the bushes); then check the pull (≥ 16 N, ≤ 45 N) with the pull gauge. Grease on the pivot, boss faces and
    pad; no anodising anywhere.
+6. **Dry-fire release gate (session 7, if Gabriel takes option a):** sear and nut degreased, bow at the 517 N bench
+   hold (or full draw with a target), fire 20 times; every shot must release cleanly. Then grease and fire 20 more.
+   A hang (string held after the trigger is fully pulled) means this build sits in the ≈ 1 % tail (simulated): do not
+   knock it; de-cock with the cocking aid; report it. Prediction (twin, simulated): typical build dip 20.6-20.9° against
+   the dry lock 16.7°, so it fires; greased margin ≥ 7.8° on every simulated build.
 5. **Five questions (spec):** 1 answered 12-18 (bore-datum pad, no filing plan; the pad is 0.74 at this latch);
    2 and 3 (approval of the exact CAD edits) go with Part B's card; 4 answered (reamer, feelers, blue, pull gauge: yes);
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 7 (parked, needs_human on the release jam; card `docs/cards/SEAR-CAD_jam.png`):
+
+0. **Gabriel's answer on the jam decides the path.** (a) keep the geometry, grease rule + dry-fire bench gate (Part D
+   item 6): Gate A closes with the release row "fails dry on ≈ 1 % of builds, accepted by Gabriel, greased margin
+   ≥ 7.8°"; go to Part B. (b) axle to v −0.60: not recommended (v −0.65 jams again); would re-run the chain of
+   session 4/5 (design_point, hook, stop_dyn, stop_ext, close_cad, hand_a7, hook_fe, 300 draws). (c) a shallower dip:
+   the nut presses on the sear's cross dowel, so it means moving that dowel (it is the latch dowel too) or the nut face:
+   a new Part A. (d) tighter pivot-hole positions (the jams sit at pivots ≈ 0.1 mm closer): estimate only, a new Wide
+   band and 300 draws to show it.
+1. **Part B** after (a): `docs/sear_cad/partb_sw.py trigger` / `sear` through `sw_run_script` on `scratch/s5/wc/`
+   (copy `scratch/s5/` and `audit_out/sear_cad/` from worktree `wt2/w3` if the worktree changes), check box z −5.25..0.822
+   after each band, then R1.5 fillets, the pad 0.74, TriggerRight (read its sketch transform first), the bosses; zero
+   rebuild errors; inventory compare (`python scratch/s5/inv.py <out>` against `scratch/s5/inv_before.json`); re-render
+   `docs/cards/SEAR-CAD_edits.png` from the read-back; needs_human for the exact edits (and pad 0.74 vs 0.25).
+2. To screen any geometry change for the jam: `python docs/sear_cad/diag_jam.py f154 <design> <rest>` (≈ 3.5 min a
+   draw; prints `release_margin`, the smallest nut→sear push angle after the break against 16.70°), on draws 154, 96,
+   0, 12 first.
+3. S12 second density when a Winder slot is free (unchanged from session 6).
 
 Session 6 (handover):
 
