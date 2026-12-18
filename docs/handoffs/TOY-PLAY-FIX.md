@@ -160,6 +160,12 @@ reads only the warm build's stow_kinematics, 0.018 s and 0.024 s (`manifest.bake
 (09:05-09:33): `tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_toy_shell.py` 9 passed in 502 s;
 `px2_twin/web/3d/test_toy_lever.py` 3 passed in 1174 s.
 
+Rework 12-18 (fourth `git merge main`, debaed8c): one conflict in `viewer.js` `enterPlayOnce`: main (TOY-LOADS) added
+`liveEffort` and `effortOn` to the `enter({...})` options, this branch added `progress`; resolved by passing all three
+(`toy/mode.js` merged cleanly and reads all three). Targeted list after the merge, one pytest at a time:
+`tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_toy_shell.py` 9 passed (10:56-11:26, 1780 s);
+`px2_twin/web/3d/test_toy_lever.py` 2 passed, `test_play_lever` failed only on its batch timing (best of three batches 0.250 ms/frame vs the 0.2 ms target, runs 0.58/0.28/0.25 ms) with the PC loaded; rerun alone it failed again by 0.8 % (0.2017 ms, runs 0.47/0.20/0.30, after waiting 444 s for the browser lock held by another agent); a second rerun alone (11:50-11:57, CPU ~35 %) passed. The timed loop is `t.core.step`; the merge changes no core or lever file (only `toy/loads.js` and `toy/mode.js` under toy/).
+
 ## Next steps
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
