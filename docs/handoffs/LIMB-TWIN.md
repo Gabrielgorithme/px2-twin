@@ -487,6 +487,29 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
     hold the moved hole by a pin contact and refine the corner and the front slot end. The entry keeps the 6061-T6 allowable 276 MPa although the 12-17 plate is
     7075 (conservative; not mine to change).
 
+37. **Session 8 (merge fixes, 12-18): the FE-LIMB limb-colour keys follow the crown re-solve.** TWIN-GAB5 (on main)
+    keys each FE-LIMB field by its bending strain "at the clamp, s 0", the twin's scalar on the rigid root. On p2_sized's
+    crown + TPU root draw_force's `strain_pct` is the peak over the clamp and the root segment (`sim.py` eval_state,
+    `strain_root_pct`), so the key is FE-LIMB's `peak_bending_pct` there (s 15.4 at brace, 22.0 at full draw).
+    Keys old → new (%, simulated): brace 0.19577 → 0.16527, latched 0.75748 → 0.72912, latched_E40 0.75748 →
+    0.72851, shot peak 0.17752 → 0.14841. Test `test_limb_load.py` old → new, flagged for the auditor:
+    - `peak_s_mm == 0.0` → `0 <= peak_s_mm <= 22.0` (the span where the twin's scalar is taken).
+    - FE-LIMB brace key = LIMB-ROOT brace key to 0.1 % → ratio 0.8442 ± 0.002. LIMB-ROOT's `loads.json` is still on the
+      rigid-clamp p2_sized; the TPU pad unloads the brace by 15.6 % (full draw −2.2 %, still inside the test's 3 %).
+      Pinning the measured gap keeps the test catching a stale key, which equality no longer can. Alternative:
+      re-load LIMB-ROOT on the crown (its own FE task, an idea). Until then LIMB-ROOT's root field at brace is drawn
+      scaled by eps / key ≈ 0.84.
+38. **The toy pack's shape columns take their point count from the data.** On the crown root draw_force's `limb_xy`
+    has the root segment's 5 points before the free limb's 31 (36). The column declared `shape [31, 2]`; the
+    viewer (`toy/live_sample.js`) already reads the width from the table. Alternative: drop the root points from the
+    pack (the toy would then draw a limb without its root). Rejected: less faithful, and the timeline draws them.
+39. **The MidPlateV2 export tests use the 12-17 solve `37470a4bc8f237a4`** (`test_fe_superposition.py`,
+    `test_fe_dmesh.py`), not `0be9d9e03202f3f8`: that solve is on the pre-12-17 plate and no longer maps on the twin
+    mesh px2_2026-12-17 (corner vertex 1.11 mm off, the exporter's 0.1 mm self-check). Same study, same part, re-solved
+    in session 4. 3 passed (self-check max error 0.000512 against 0.005).
+40. **The gabriel_limits preset is regenerated** (`docs/core/make_gabriel_limits_preset.py`): it now carries
+    `limbs_strings.root_model: "rigid"` (the schema default this branch added). Values unchanged.
+
 ## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
 
 Session 3, both builds from the same code (this branch with main merged 12-17 23:27; `scratch/limb_twin/p2_sized_rigid.json`,

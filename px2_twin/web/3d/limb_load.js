@@ -2,7 +2,8 @@
 // ramping up"): the limbs' colours follow the sample's own limb load.
 //
 // Rule: at each sample the twin carries the limb strain of its own solved limb shape (scalar limb_strain_pct: draw_force's
-// elastica while loading, shot_dynamics' while shooting; the largest fibre strain at the clamp, s = 0). Each solved limb
+// elastica while loading, shot_dynamics' while shooting; the largest fibre strain at the clamp, s = 0, on the rigid root;
+// on p2_sized's crown + TPU root, draw_force's peak over the clamp and the root segment, s 0..22: LIMB-TWIN). Each solved limb
 // state (FE-LIMB's beam fields, LIMB-ROOT's root and tip fields) has the same quantity from the same solver at its own
 // state (its KEY below). The limb shows the solved state whose key is nearest to the sample's strain, scaled by
 // strain / key (a uniform: no buffer upload, no new draw, no new shader program). At a solved state the scale is 1 and
