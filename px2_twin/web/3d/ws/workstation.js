@@ -192,6 +192,7 @@ function fillPhys() {
     pl.o.bands = bandsOf(W.P).filter((b) => b.x1 > x0 && b.x0 < x1);
     pl.setData({ x: [x0, x1], series: [seriesU(ch, "Nns", { label: "nut on sear" }), seriesU(ch, "Nst", { label: "sear on trigger" }), seriesU(ch, "finger", { label: "finger" })], limits: T.finger ? [{ ...T.finger, label: `trigger pull limit ${fmt(T.finger.y, 0)} N` }] : [] });
   }
+  if (W.play?.on) W.play.replot(); // TOY-2D: in Play the latch and shot plots keep Play's axes
 }
 
 // ------------------------------------------------------------------ contour legend (banded, as in an FE post-processor)

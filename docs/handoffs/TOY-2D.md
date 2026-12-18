@@ -18,7 +18,7 @@ In Play, the 2D windows of the workstation now follow what you do with the mouse
   timeline value while Play is on; things that have no live value say so ("—", or a short grey note on the plot).
 - Leaving Play gives the timeline's windows back exactly as before; with Play off nothing changes.
 
-Status: see the end of this file (tests).
+Status: done; the checks are in the tables below and in `px2_twin/web/3d/test_toy_2d.py` (report `audit_out/toy_2d_report.json`).
 
 ## What is drawn from where (Play only)
 
@@ -76,7 +76,28 @@ Status: see the end of this file (tests).
     for the time plots), every frame redraws only the cursor canvases.
 11. **Layout b** reads its tiles from the live sample in Play (same mapping as the read-outs, `PX2WS.liveValue`);
     layout c only stops following the timeline phase in Play (it shows no values of its own).
+12. **Play's windows survive the timeline's own refreshes.** A twin answer arriving during Play (choosing a bolt asks
+    one), or the workstation finishing its boot after Play started, refills the timeline's plots; the latch and shot
+    plots then get Play's axes back at once (`Play2D.replot`) and the live state is drawn again, instead of waiting
+    for the next moving frame. Found by the test (the latch plot was back on the timeline's axis after a bolt change).
+13. **Effort colours follow Play's block when it is written.** TOY-LOADS writes the live block at Play's 10 Hz read-out
+    tick, after the frame is drawn; the viewer now runs the live hook again when the block changes, so the sections'
+    fills and the contour max equal the block the 3D view shows (they lagged one frame before; found by the test).
 
 ## Assumed
 
 Nothing new. Every value drawn is a field of Play's live sample, of TOY-LOADS' live block or of a toy pack record.
+
+## Measured in the test (headless, p2_sized, layout a; `audit_out/toy_2d_report.json`)
+
+| Check | Result |
+|---|---|
+| Section poses vs 3D view, 11 states (rest, lever at 40 / 87 / 126 deg, half draw held, free flight, cocked, trigger at 2 deg, after a stray timeline frame-hook run, shot at 1.2 ms and 4 ms) | 16-17 part poses per state over 6 views (pins view off screen in layout a); worst 3.7e-14 mm, 0 deg (limit 0.01 mm, 0.01 deg). Skipped: the trigger section's carriage when it is outside that view on both sides (the section's PERF-W2D redraw skip: same picture) |
+| Snap-back (lever let go at half draw) | hand dot 0 N at 67.5 mm draw; the sims' pull curve there 37.8 N (simulated, reduced model vs carriage_statics) |
+| Shot, limb strain at the nock's draw | 0.7287 % at s = 138.6 mm vs 0.7315 % on the slow-pull curve; 0.5632 % at 115.1 mm vs 0.5672 % (simulated, shot_dynamics replayed vs draw_force) |
+| Tension / speed fill | 22 then 73 shot-pack records drawn, equal to the pack's records up to the replay clock (1.2 ms, 4 ms) |
+| Latch plot | x = trigger angle 0-3.84 deg; trigger pull limit 45 N; "held from" 2.98 deg, "break" 3.55 deg (toy pack part=trigger) |
+| 40 Play frames (lever pulled and let go) | 0 elements added, 0 plot base redraws, 315 cursor redraws, 166 section redraws |
+| Read-outs, contour max, layout b tiles | equal to the live sample / live block at every state; after leaving Play the timeline's read-outs, latch plot and strip cursors are back |
+
+Tests run: see the result block of the session.

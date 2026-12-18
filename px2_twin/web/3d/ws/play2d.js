@@ -116,6 +116,7 @@ export class Play2D {
     }
     this.shotKey = null;
     this.shotTr = null;
+    this.shotAxes = null;
     this.latchSet = false;
   }
 
@@ -124,7 +125,7 @@ export class Play2D {
     const pl = this.W.plots["ws-p-latch"];
     if (!pl || this.latchSet) return;
     this.latchSet = true;
-    this.latchO = { bands: pl.o.bands, xTicks: pl.o.xTicks, xLabel: pl.o.xLabel, pad: pl.o.pad, bandLabels: pl.o.bandLabels, x: pl.o.x, y: pl.o.y };
+    this.latchO ||= { bands: pl.o.bands, xTicks: pl.o.xTicks, xLabel: pl.o.xLabel, pad: pl.o.pad, bandLabels: pl.o.bandLabels, x: pl.o.x, y: pl.o.y };
     const bd = toy.TT.breakDeg;
     const n = 120;
     const xs = [], fp = [], fr = [], ns = [], st = [];
@@ -221,12 +222,15 @@ export class Play2D {
       const Tp = col("Tp_N"), Ts = col("Ts_N"), vb = P.dry ? null : col("v_bolt_mps");
       this.shotTr = { tms, Tp, Ts, vb, src: P.src, dry: !!P.dry, bolt: P.bolt };
       const xr = [0, tms[tms.length - 1]];
+      this.shotAxes = {};
       if (plT) {
         const a = mm(Tp), b = mm(Ts);
+        this.shotAxes["ws-p-shot"] = { x: xr, y: [Math.min(a[0], b[0]), Math.max(a[1], b[1]) * 1.05] };
         plT.setData({ series: [{ x: [], y: [], color: COL.Tp, label: "string Tp" }, { x: [], y: [], color: COL.Ts, label: "cable Ts" }], marks: [], x: xr, y: [Math.min(a[0], b[0]), Math.max(a[1], b[1]) * 1.05] });
       }
       if (plV) {
         const a = vb ? mm(vb) : [0, 1];
+        this.shotAxes["ws-p-v"] = { x: xr, y: [a[0], a[1] * 1.05] };
         plV.setData({ series: [{ x: [], y: [], color: COL.v }], marks: [], x: xr, y: [a[0], a[1] * 1.05] });
       }
     }
@@ -307,6 +311,20 @@ export class Play2D {
     if (!cm.firstChild) cm.appendChild(document.createTextNode(""));
     if (cm.firstChild.nodeValue !== want) cm.firstChild.nodeValue = want;
     shown.contour = { cmax: want };
+  }
+
+  // the timeline's fillPhys ran while Play is on (a new answer, a late boot): Play's latch and shot plots again
+  replot() {
+    const W = this.W;
+    if (this.latchO && W.plots["ws-p-latch"]) Object.assign(W.plots["ws-p-latch"].o, { bands: null, bandLabels: false });
+    this.latchSet = false;
+    const toy = this.toy(W.live);
+    if (toy) this.setLatchPlot(toy);
+    for (const id of ["ws-p-shot", "ws-p-v"]) {
+      const pl = W.plots[id];
+      if (pl) pl.setData({ series: pl.series.map((q) => ({ x: [], y: [], color: q.color, label: q.label })), marks: [], ...(this.shotAxes?.[id] || {}) });
+    }
+    if (W.live) this.frame(W.live);
   }
 
   // ------------------------------------------------------------------ leaving: the timeline's windows again
