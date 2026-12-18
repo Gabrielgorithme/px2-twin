@@ -75,6 +75,9 @@ run (measured, headless SwiftShader Edge, busy PC), all computed in the test fro
 | the same session with every ramp target +0.01 deg | differs (lever E0 at the last bits) | differs |
 | replay applied to the page, final state saved again | identical | identical |
 
+Final targeted run (12-18, one pytest at a time): `test_toy_polish.py` 4 passed, `test_toy_shot.py` 4 passed,
+`test_twin11.py` 12 passed, `tests/test_line_endings.py` 4 passed.
+
 Haptic (stub test, desktop): `?haptic=1` -> one call of 12 ms at the catch, one at the break (`["catch", "break"]`);
 no call with `navigator.vibrate` absent, none with the option off; the self-test pages (no `?haptic`) with the stub
 installed: 0 calls although a catch happened.
