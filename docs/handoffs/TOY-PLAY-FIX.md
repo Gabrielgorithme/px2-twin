@@ -138,6 +138,10 @@ that appears during it, the venv launcher's interpreter, and resumes every one i
 pass after it). The rehearsal worktree `C:/PX2work/scratch/tpf_merge` (detached, ~30 MB cache) is left for the
 coordinator to remove.
 
+Rework 12-18 (after `git merge main`), complete targeted list, one pytest at a time (01:38-02:08):
+`tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_toy_shell.py` 9 passed (new
+`test_dependent_pack_waits_for_its_dependency` included); `px2_twin/web/3d/test_toy_lever.py` 3 passed.
+
 ## Next steps
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
