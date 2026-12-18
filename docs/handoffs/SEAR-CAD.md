@@ -11,7 +11,7 @@ at the design-point loads (u 0.985); with 0.015 mm of play (a bore 0.007 mm over
 (476.3) and **passes on the two-half sear, the spec's next fallback: 275.4 MPa (u 0.60), Ø7 boss 276.4**. Decided: the
 sear becomes two halves (each one 7075 piece: half the centre plate and its cheek), as the spec's fallback order says. The SolidWorks MCP did not connect for the third session running
 (CONNECT_TIMEOUT; SLDWORKS.exe is running), so Part B, the card and Part C are not done: DESIGN_LOCK §6 says stop with
-needs_human when the MCP stops answering.** Latch: LATCH_STATUS.
+needs_human when the MCP stops answering.** Picture: [docs/cards/SEAR-CAD_s12.png](../cards/SEAR-CAD_s12.png). Latch: LATCH_STATUS.
 
 ### A4, session 4: S12 at the design-point loads (v −0.85, 600 N μ0.30: pivot reaction 1281 N)
 
@@ -23,7 +23,7 @@ plate is part of the same piece); limit 460 MPa at 600 N.
 |---|---|---|---|
 | 3 plates, boss Ø6 × 0.12, hold 6.0, **play 0.008** (`todayboss12_half_h240_p120_y60_c008_v85`) | **453.0 / 411.2** (cheek interior to face − 0.35: 439.7) | **pass, u 0.985, margin 7.0 MPa** | simulated |
 | 3 plates, same, play 0.015 (`..._c015_v85`, session 3) | 476.3 / 500.4 | fails, u 1.035 | simulated |
-| **2 halves** split at y 0, boss Ø6 × 0.12, hold 6.0, play 0.015 (`monoboss12_half_h240_p120_y60_c015_v85_g2`) | **275.4 / 260.9** (centre-plate ring 184.2) | **pass, u 0.60, margin 185 MPa** (G3_NOTE) | simulated |
+| **2 halves** split at y 0, boss Ø6 × 0.12, hold 6.0, play 0.015 (`monoboss12_half_h240_p120_y60_c015_v85_g2`) | **275.4 / 260.9** (centre-plate ring 184.2) | **pass, u 0.60, margin 185 MPa** (g3, outlines snapped: 275.1 / 259.7, centre 183.1) | simulated |
 | **2 halves**, boss **Ø7** × 0.12, hold 6.0, play 0.015 (`d7monoboss12_half_h240_p120_y60_c015_v85_g2`) | 276.4 / 276.5 (centre 178.0) | pass, u 0.60: the bigger boss buys nothing once the halves are one piece | simulated |
 | 3 plates, boss Ø7, play 0.015, at the v −1.00 loads (session 3) | 475.2 → ≈ 461 at v −0.85 (× 0.971) | fails (estimate) | simulated + estimate |
 
@@ -46,11 +46,13 @@ plate is part of the same piece); limit 460 MPa at 600 N.
   a 0.01 mm gap: its bore ring carries 33-36 MPa, i.e. nothing. The two cheeks' 1.75 mm carry the whole pivot reaction.
   As one piece, each half's bore is 5.25 mm long and the centre part carries load (184 MPa at y 3.3). SEAR-7075D's
   `mono` runs came from the geometry with the fuse fault (centre plate missing), which explains its small −7 %.
-- **Seam artefact in the g2 two-half runs:** one node row on y = 3.5 along the 19 mm where the centre and cheek outlines
-  coincide reads 500-1117 MPa (max at B(−200.40, 3.50, 7.11), 4.9 mm from the bore; 0.1-0.2 mm away it is 297 MPa).
-  The two simplified outlines differ there by 0.06-0.3 µm, so the mesh carries a near-coincident step on a wall that
-  the real half has flush (one contour); no duplicate nodes (not a crack). `geo_rev` 3 snaps the centre outline onto
-  the cheek's: G3_ROW. The bore's S12 is far from the seam.
+- **Sliver artefact in the two-half runs, not a hot spot:** the sear's unmasked maximum, 1117 MPa (g2) / 1058 MPa (g3)
+  at B(−200.40, 3.50, 7.11), 4.9 mm from the bore on the outer wall where the centre and cheek outlines coincide
+  (identical within 1 µm: no step), sits on one node that belongs to a single degenerate tet (volume 1.5e-5 mm³ with
+  0.23-1.19 mm edges, about 1e-4 of a regular tet) on the y 3.5 face-split edge of the coarse (≈ 1 mm) wall mesh. Its
+  neighbours read 114-299 MPa; the same spot reads 231 MPa on three plates. Snapping the outlines (`geo_rev` 3) left it
+  in place and moved S12 by 0.3 MPa (275.4 → 275.1), so it is a mesh sliver, not geometry. Checked numerically
+  (`scratch/searcad4`, not committed); the CAD read-back of the halves (Part C) re-checks the wall.
 - The joint at y 0 is modelled closed and frictionless (the half model's symmetry plane): the halves are held together
   by the lock pin, nose dowel and axle and kept from opening by the frame slot (side gap 0.05-0.08 per side after the
   bosses are faced). Assumed; a bench check (blue on the joint after the 50 dry cycles) is added to Part D.
