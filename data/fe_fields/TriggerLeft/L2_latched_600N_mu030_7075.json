@@ -35,14 +35,16 @@
   {
    "region": "+y \u00d81 dowel blind-hole flat bottom corner (backstop bound)",
    "at_B": [
-    -197.578,
+    -197.483,
     4.552,
-    -0.905
+    -0.649
    ],
    "radius_mm": 0.6,
    "reason": "Flat-bottomed \u00d81 blind hole corner (y=+4.70) in dowel-bound study; unrounded internal corner listed under not_converged.",
    "vertices": [
     151,
+    160,
+    161,
     162,
     163,
     1754,
@@ -51,16 +53,14 @@
     1757,
     1758,
     1759,
-    1760,
-    1761,
     1767,
     1768,
     1769,
     1770,
     1771,
     1772,
-    1773,
-    1774,
+    1789,
+    1790,
     1791,
     1792
    ]
@@ -68,9 +68,9 @@
   {
    "region": "+y pocket K-fillet at the end of the bonded block-seat patch",
    "at_B": [
-    -198.92,
+    -198.813,
     3.28,
-    -1.8
+    -1.562
    ],
    "radius_mm": 0.6,
    "reason": "The bonded seat patch ends at |y| = 3.25 mm on the R0.60 K-fillet: boundary-condition corner, 80.0 -> 92.2 MPa (h_pocket 0.56 -> 0.28 mm), not quoted.",
@@ -96,16 +96,16 @@
  "governing_peak": {
   "fe_vm_MPa": 200.04,
   "fe_at_B": [
-   -200.091,
+   -199.965,
    0.837,
-   -3.095
+   -2.873
   ],
   "twin_vm_MPa": 200.04,
   "twin_u": 0.3977,
   "twin_at_B": [
-   -200.127,
+   -199.904,
    -0.0,
-   -2.92
+   -2.848
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
@@ -113,9 +113,9 @@
  "part_max": {
   "vm_MPa": 200.04,
   "at_B": [
-   -200.127,
+   -199.904,
    -0.0,
-   -2.92
+   -2.848
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -125,27 +125,58 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.856,
+  "nearest_vertex_to_fe_peak_mm": 0.839,
   "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.1789,
+  "peak_surface_dist_mm": 0.0053,
   "element_size_at_peak_mm": 0.32,
   "peak_within_one_element": true,
   "peak_value_diff_pct": 0.0,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": true,
-  "n_matching_points": 0,
-  "n_surface_points": 1609,
-  "max_rel_diff_pct": null,
-  "p95_rel_diff_pct": null,
+  "n_matching_points": 28,
+  "n_surface_points": 2451,
+  "max_rel_diff_pct": 0.02,
+  "p95_rel_diff_pct": 0.02,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.869
+  "max_vertex_to_fe_mm": 1.157
+ },
+ "translate_B": [
+  0.239458,
+  0.0,
+  0.036648
+ ],
+ "rotate_B": {
+  "R": [
+   [
+    0.999902527,
+    1.55e-07,
+    -0.013961999
+   ],
+   [
+    -1.53e-07,
+    1.0,
+    1.25e-07
+   ],
+   [
+    0.013961999,
+    -1.23e-07,
+    0.999902527
+   ]
+  ],
+  "about": [
+   -213.384044,
+   2.726601,
+   -11.168194
+  ],
+  "deg": 0.8,
+  "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (79 % of vertices): 0.800 deg, residual median 0.00003 mm (SEAR-BUSH Angle4 turn of the trigger group; TRIG-STOCK reshaped the trigger (spring channel, keyhole slot): 18 % of its 12-17 vertices lie > 0.1 mm off the earlier trigger, the nearest 2.06 mm from the governing peak)"
  },
  "unmasked_part_max": {
   "vm_MPa": 200.04,
   "at_B": [
-   -200.127,
+   -199.904,
    -0.0,
-   -2.92
+   -2.848
   ],
   "n_masked_vertices": 27
  }

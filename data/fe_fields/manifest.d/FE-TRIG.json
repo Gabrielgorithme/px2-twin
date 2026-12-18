@@ -222,7 +222,39 @@
     }
    ],
    "peak_to_nearest_vertex": true,
-   "peak_projection_note": "Converged neck peak (200.0 MPa, -0.40 % two-density; 200-213 MPa with the seat-patch sensitivity, D16) lies 0.84 mm into a GLB face that has vertices only on its y = 0 edge; main's opt-in peak_to_nearest_vertex (FE-CAM) carries the FE peak onto that nearest vertex (conservative, check.peak_projected_to_vertex). FE-TRIG D19."
+   "peak_projection_note": "Converged neck peak (200.0 MPa, -0.40 % two-density; 200-213 MPa with the seat-patch sensitivity, D16) lies 0.84 mm into a GLB face that has vertices only on its y = 0 edge; main's opt-in peak_to_nearest_vertex (FE-CAM) carries the FE peak onto that nearest vertex (conservative, check.peak_projected_to_vertex). FE-TRIG D19.",
+   "rotate_B": {
+    "R": [
+     [
+      0.999902527,
+      1.55e-07,
+      -0.013961999
+     ],
+     [
+      -1.53e-07,
+      1.0,
+      1.25e-07
+     ],
+     [
+      0.013961999,
+      -1.23e-07,
+      0.999902527
+     ]
+    ],
+    "about": [
+     -213.384044,
+     2.726601,
+     -11.168194
+    ],
+    "deg": 0.8,
+    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (79 % of vertices): 0.800 deg, residual median 0.00003 mm (SEAR-BUSH Angle4 turn of the trigger group; TRIG-STOCK reshaped the trigger (spring channel, keyhole slot): 18 % of its 12-17 vertices lie > 0.1 mm off the earlier trigger, the nearest 2.06 mm from the governing peak)"
+   },
+   "translate_B": [
+    0.239458,
+    0.0,
+    0.036648
+   ],
+   "translate_note": "LIMB-TWIN 12-18 (coordinator decision (a), applied to the trigger group session 3 missed): in px2_2026-12-17 the part is turned rigidly; the field is placed by rotate_B then translate_B, not re-solved"
   },
   {
    "part": "TriggerRight#1",
@@ -270,7 +302,39 @@
      "radius_mm": 0.6,
      "reason": "The bonded seat patch ends at |y| = 3.25 mm on the R0.60 K-fillet: boundary-condition corner, 80.0 -> 92.2 MPa (h_pocket 0.56 -> 0.28 mm), not quoted."
     }
-   ]
+   ],
+   "rotate_B": {
+    "R": [
+     [
+      0.999902521,
+      3.83e-07,
+      -0.013962389
+     ],
+     [
+      -3.8e-07,
+      1.0,
+      2.46e-07
+     ],
+     [
+      0.013962389,
+      -2.41e-07,
+      0.999902521
+     ]
+    ],
+    "about": [
+     -213.230866,
+     -2.731033,
+     -14.035472
+    ],
+    "deg": 0.8,
+    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (72 % of vertices): 0.800 deg, residual median 0.00001 mm (SEAR-BUSH Angle4 turn of the trigger group; TRIG-STOCK reshaped the trigger (spring channel, keyhole slot): 23 % of its 12-17 vertices lie > 0.1 mm off the earlier trigger, the nearest 2.06 mm from the governing peak)"
+   },
+   "translate_B": [
+    0.279488,
+    0.0,
+    0.039038
+   ],
+   "translate_note": "LIMB-TWIN 12-18 (coordinator decision (a), applied to the trigger group session 3 missed): in px2_2026-12-17 the part is turned rigidly; the field is placed by rotate_B then translate_B, not re-solved"
   },
   {
    "part": "TriggerReleaseBlock#1",
@@ -297,7 +361,39 @@
    "accuracy": {
     "level": "approximate",
     "note": "coarse twin model (242 vertices): 6 of 20 check points coincide (exact, 0.0 %); peak 179 vs 179 MPa FE (-0.2 %); the colours under-show the small hole-edge hot spot (highest vertex 112 MPa, nearest vertex to the FE peak 1.8 mm away)"
-   }
+   },
+   "rotate_B": {
+    "R": [
+     [
+      0.999902511,
+      0.0,
+      -0.013963116
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.013963116,
+      0.0,
+      0.999902511
+     ]
+    ],
+    "about": [
+     -198.035355,
+     0.0,
+     -0.438771
+    ],
+    "deg": 0.8001,
+    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (100 % of vertices): 0.800 deg, residual median 0.00000 mm (SEAR-BUSH Angle4 turn of the trigger group)"
+   },
+   "translate_B": [
+    0.088161,
+    0.0,
+    0.249879
+   ],
+   "translate_note": "LIMB-TWIN 12-18 (coordinator decision (a), applied to the trigger group session 3 missed): in px2_2026-12-17 the part is turned rigidly; the field is placed by rotate_B then translate_B, not re-solved"
   }
  ]
 }

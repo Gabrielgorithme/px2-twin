@@ -44,28 +44,28 @@
  "governing_peak": {
   "fe_vm_MPa": 179.4,
   "fe_at_B": [
-   -197.96,
+   -197.874,
    -1.71,
-   -0.323
+   -0.072
   ],
-  "twin_vm_MPa": 64.54,
-  "twin_u": 0.1283,
+  "twin_vm_MPa": 179.05,
+  "twin_u": 0.356,
   "twin_at_B": [
-   -197.971,
+   -197.874,
    -1.71,
-   -0.06
+   -0.071
   ],
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
-  "nearest_vertex_vm_MPa": 18.16,
-  "nearest_vertex_dist_mm": 1.81
+  "nearest_vertex_vm_MPa": 18.88,
+  "nearest_vertex_dist_mm": 1.791
  },
  "part_max": {
-  "vm_MPa": 118.45,
+  "vm_MPa": 111.76,
   "at_B": [
-   -197.651,
+   -197.485,
    -3.5,
-   -1.046
+   -0.842
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -75,19 +75,50 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 1.81,
-  "peak_gap_mm": 0.263,
-  "peak_surface_dist_mm": 0.2633,
+  "nearest_vertex_to_fe_peak_mm": 1.791,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0005,
   "element_size_at_peak_mm": 0.277,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": -64.03,
-  "peak_value_within_5pct": false,
+  "peak_value_diff_pct": -0.2,
+  "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 0,
-  "n_surface_points": 138,
-  "max_rel_diff_pct": null,
-  "p95_rel_diff_pct": null,
+  "n_matching_points": 6,
+  "n_surface_points": 236,
+  "max_rel_diff_pct": 0.01,
+  "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.477
+  "max_vertex_to_fe_mm": 0.052
+ },
+ "translate_B": [
+  0.088161,
+  0.0,
+  0.249879
+ ],
+ "rotate_B": {
+  "R": [
+   [
+    0.999902511,
+    0.0,
+    -0.013963116
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.013963116,
+    0.0,
+    0.999902511
+   ]
+  ],
+  "about": [
+   -198.035355,
+   0.0,
+   -0.438771
+  ],
+  "deg": 0.8001,
+  "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (100 % of vertices): 0.800 deg, residual median 0.00000 mm (SEAR-BUSH Angle4 turn of the trigger group)"
  }
 }
