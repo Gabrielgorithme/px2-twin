@@ -95,7 +95,9 @@ def geo(gmsh, variant="today", chamfer=0.0, play=0.0):
     def coords(g):
         g = max(getattr(g, "geoms", [g]), key=lambda q: q.area).simplify(0.005, preserve_topology=True)
         return list(g.exterior.coords)[:-1]
-    boss_h = 0.15
+    boss_h, boss_r = 0.15, 3.0
+    if variant.startswith("d7"):                 # session 3: the spec's first S12 fallback, boss Ø7 (faced height as named)
+        boss_r, variant = 3.5, variant[2:]
     if variant.endswith("boss12"):               # the boss at its lower limit (drawn 0.15 -0.03)
         boss_h, variant = 0.12, variant[:-2]
     boss = variant.endswith("boss")              # Ø6.0 x 0.15 boss on each outer cheek face round the bore
@@ -114,7 +116,7 @@ def geo(gmsh, variant="today", chamfer=0.0, play=0.0):
     centre = _plate(occ, coords(pc), 0.0, 3.5)
     cp = _plate(occ, coords(pk), 3.5 + gap, 1.75 - gap)
     lock = [(3, occ.addCylinder(LOCK[0], 0.0, LOCK[1], 0.0, 5.25, 0.0, 0.75))]
-    extra = [(3, occ.addCylinder(PS[0], 5.25 - 0.01, PS[1], 0.0, boss_h + 0.01, 0.0, 3.0))] if boss else []
+    extra = [(3, occ.addCylinder(PS[0], 5.25 - 0.01, PS[1], 0.0, boss_h + 0.01, 0.0, boss_r))] if boss else []
     plates, _ = occ.fuse(centre, cp + lock + extra)
     cut = [(3, occ.addCylinder(PS[0], -1.0, PS[1], 0.0, 8.0, 0.0, 1.5)),
            (3, occ.addCylinder(NOSE[0], -1.0, NOSE[1], 0.0, 8.0, 0.0, 1.5)),
@@ -238,7 +240,8 @@ def post(r, face=5.25):
 
 
 PEAK_AT = {"today": [-194.22, 5.04, 8.71], "mono": [-194.22, 5.04, 8.71], "monoboss": [-194.16, 5.04, 8.79],
-           "todayboss": [-194.16, 5.04, 8.79], "todayboss12": [-194.16, 5.04, 8.79]}   # coarse S12 peaks (h 0.24 runs)
+           "todayboss": [-194.16, 5.04, 8.79], "todayboss12": [-194.16, 5.04, 8.79],
+           "d7todayboss12": [-194.16, 5.04, 8.79]}   # coarse S12 peaks (h 0.24 runs)
 JOBS_7075D = [("today", 0.24, 5.5, 0.0, None), ("mono", 0.24, 5.5, 0.2, None), ("today", 0.24, 5.5, 0.0, 0.12),
         ("mono", 0.24, 5.5, 0.2, 0.12), ("monoboss", 0.24, 5.5, 0.0, None), ("todayboss", 0.24, 5.5, 0.0, None),
         ("todayboss", 0.24, 5.5, 0.0, 0.12), ("monoboss", 0.24, 5.5, 0.0, 0.12),
@@ -249,7 +252,9 @@ JOBS_7075D = [("today", 0.24, 5.5, 0.0, None), ("mono", 0.24, 5.5, 0.2, None), (
 # SEAR-CAD A4 (v -1.00 loads): the design (boss 0.15), the stacked run (boss 0.12, hold from y 6.0, bore play 0.008 and
 # 0.015), the one-piece hub with bosses refined (comparison); (variant, h_bore, y_sup, chamfer, h_peak, play)
 JOBS = [("todayboss", 0.24, 5.5, 0.0, 0.12, 0.0), ("todayboss12", 0.24, 6.0, 0.0, 0.12, 0.008),
-        ("todayboss12", 0.24, 6.0, 0.0, 0.12, 0.015), ("monoboss", 0.24, 5.5, 0.0, 0.12, 0.0)]
+        ("todayboss12", 0.24, 6.0, 0.0, 0.12, 0.015), ("monoboss", 0.24, 5.5, 0.0, 0.12, 0.0),
+        # session 3: the stacked c008 run read 462.2 > 460 at the v -1.00 loads: the spec's first fallback, boss Ø7
+        ("d7todayboss12", 0.24, 6.0, 0.0, 0.12, 0.015)]
 
 
 def face_of(variant):
