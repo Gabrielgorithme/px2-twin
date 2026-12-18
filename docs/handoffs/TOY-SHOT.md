@@ -187,7 +187,7 @@ Times (ms): 0.662, 8.000, 20.393, 38.193, 52.593, 63.393, 78.594, 93.194, 112.80
 
 ## Tests run (this session)
 
-- `tests/test_line_endings.py`: see the closing run.
-- `px2_twin/web/3d/test_toy_shot.py`: 4 passed (test_play_shot alone after the fixes, then the file in the closing run).
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_toy_shot.py`: 4 passed in 205 s (closing run, the whole file).
 - `px2_twin/web/3d/test_toy_trigger.py`: 3 passed.
-- `px2_twin/web/3d/test_perf.py`: see the closing run.
+- `px2_twin/web/3d/test_perf.py`: 6 passed (exit 0).
