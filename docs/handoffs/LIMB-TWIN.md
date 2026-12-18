@@ -1,4 +1,4 @@
-# LIMB-TWIN: cad_sync reference complete, FE-LIMB re-solved on the crown + TPU root, the twin's p2_sized on that root and on the 12-17 CAD, limb check back to its first form and passing (2.61 mm < 3.5); turned parts' FE fields re-placed (cams, nut, clamps, trigger group), sear shown as made on the earlier sear; two slider-plate re-solves left
+# LIMB-TWIN: cad_sync reference complete, FE-LIMB re-solved on the crown + TPU root, the twin's p2_sized on that root and on the 12-17 CAD, limb check back to its first form and passing (2.61 mm < 3.5); turned parts' FE fields re-placed (cams, nut, clamps, trigger group), sear shown as made on the earlier sear; slider plates re-solved (MidPlateV2 truth frames 83/107 left), Tensioner and EccentricBush re-solves set up, waiting for Winder
 
 ## Plain summary
 
@@ -31,6 +31,9 @@
   (Tensioner, FE-COCK OutPlateV2, MidPlate2, EccentricBush). Next steps.
   - Earlier (session 1) the obstacle was the limb tip model; it is solved (sessions 2-3: TipGrip in the twin's
     draw_force and part map).
+- **Session 5:** the coarse moving textures are split under 50 MB (test passes unchanged); FE-MOVE3's slow-slide
+  check on the 12-17 plate is done (two far-field colour misses, both in its accuracy tag, peaks within 5 %);
+  the Tensioner (T6 wing) and EccentricBush (D6.0) re-solves are set up and queued on Winder, not finished.
 - No CAD edit. No limit or bound changed.
 
 ## Session 2 (12-17 evening): the coordinator's answer, option (a)
@@ -186,6 +189,28 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
   already holds its 12-12 one at 65.8 MB and FE-EXPORT's 55.4 MB fine: the rule was already broken there, unchecked).
   Both new coarse files are on disk, not committed (decision 25).
 
+## Session 5 (12-18 early morning): coarse texture split, FE-MOVE3 slow-slide check on 12-17, Tensioner and bush re-solves
+
+- **Coarse moving textures split** (decision 26; `fe_moving.pack_content`, `tools/fe/twin.py`, `fe_fields.py`,
+  `web/3d/fe_stress.js`, test `test_coarse_texture_split_round_trip`): MidPlateV2 50.14 MB → 2 × 25.07 MB,
+  OutPlateV2 64.20 MB → 2 × 32.10 MB, re-exported (fields unchanged: OutPlateV2 governing 150.3 MPa twin vs FE +0.0 %).
+  `tests/test_fe_move.py -m "not slow"` 8 passed (was 7 passed, 1 failed) plus the new split test.
+- **FE-MOVE3 slow-slide check on the 12-17 plate** (simulated; `move3_check.py` → `move3.json` slow_slide; truth frames
+  bfbb24f6 / 2c696b57 / 138ddd30, CalculiX with frictional slider contact on Winder):
+
+  | Frame | far field max \|du\| (limit 0.03) | where | far-field peak live / truth | governing peak |
+  |---|---|---|---|---|
+  | 38 draw | 0.0008 (12-12: 0.0007) | – | −2.2 % | −1.8 % |
+  | 83 draw | **0.0402** (12-12: 0.0330, same spot) | front slot's round rear end (−165.58, 11.06, 14.99) | −1.23 % | +0.13 % |
+  | 107 latch/close | **0.0558** (12-12: 0.0243) | 1.9 mm from the moved stop hole's edge (−188.67, 11.61, 23.08); live 0.428 > truth 0.372 | +4.76 % | +3.13 % |
+
+  Accuracy tag and detail in `manifest.d/FE-MOVE3.json` replaced with these (decision 28); limit unchanged.
+- **Tensioner ×3 re-solve on the 12-17 part** (decision 27; `docs/fe/crosscheck/tens1217.py` cut the part from
+  PX2_2026-12-17.STEP: 19 772.8 mm³, twin 19 775.2, max node-to-twin 0.032 mm; `fe_bow1217.py`): set up and queued; case 1 pass A solved (d57d0e71…, 100.8 s), the rest waits behind FE-MOVE2's frame 83 on Winder (Next steps 2). Couple arms 11.389 → 11.121 mm (C+2), 9.431 → 9.505 mm (C).
+- **EccentricBush re-solve on the 12-17 bush** (`docs/fe/knob/bush1217.py`; twin fit outer R 3.250 → 3.000, bore
+  R 2.000 centre (−223.096, 6.514) → (−223.081, 6.422), still 0.200 off-centre): set up and queued behind the Tensioner (case key 18938a2e48474e7b; Next steps 2).
+- FE-MOVE2 truth frame 83 (`scratch` client, slot `truth4_83` of `move2_1217`'s checkpoint): queued at 04:17 on Winder (`femove2_ss4_s83_draw`, cache folder 98ea0f2826c0478d), still solving at 05:32 (frame 38 took 62 min); Next steps 1.
+
 ## Decisions
 
 1. **Each CAD change accepted against its own task's handoff, not against LIMB-PATH.** Sources: the subagent's search,
@@ -340,6 +365,29 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
     they are regenerable (`twin.export_all` from the station caches). The fine texture already splits into fine/fine2;
     the coarse one needs the same split (exporter + viewer + `test_fe_move`), Next steps 1.
 
+26. **The coarse moving texture splits like the fine one** (session 5): over 45 MB it is written as `coarse` + `coarse2`
+    on a vertex boundary at ceil(n/2) (`fe_moving.pack_content`, the same `fine_split_rows` rule), the lite vertex
+    prefix stays in the first file (checked at export) so the viewer's lite Range read is unchanged, and the loader,
+    the catalogue and the viewer join the two. Alternatives: a coarser station ratio (changes the field), or a
+    test exemption (not authorised). `test_fe_move`'s 50 MB check passes unchanged. The orchestrator's auto-commit
+    e38224a4 had put the two unsplit files (50.1 and 64.2 MB) into history; it was the branch tip and held only those
+    two files, so it was undone (`git reset --soft`) rather than kept under a later delete.
+27. **The Tensioner re-solve changes only what the T6 wing moves** (FE-BOW's loads, knob points, cable directions,
+    clamp support, material and mesh rules kept): the 12-17 part cut from PX2_2026-12-17.STEP (pose unchanged: old
+    and new coincide within 0.1 mm outside the wing, x −219.8 … −183), the knob washer on the wing's new bottom face
+    z 12.9 → 10.4 (DRY-FIX 4.1: washer and nut move down with the face, M6x20), its couple arm measured on the new
+    patches (11.389 → 11.121 mm at C+2, 9.431 → 9.505 mm at C), the slot-wall bearing patch at the same height as
+    FE-BOW (cable at z 20; DRY-FIX made the same choice and calls it conservative), and the peak windows reaching the
+    new bottom (z ≥ 10.0). New modules (`bow_geom1217.py`, `fe_bow1217.py`) so the 12-04 solves keep their keys.
+28. **FE-MOVE3's slow-slide misses are reported in its accuracy tag, the limit stays 0.03** (as the coordinator's
+    12-13 decision (a) for the 12-12 miss). Frame 83: 0.040 at the front slot's rounded rear end (0.033 on 12-12, the
+    same spot, inside the tag's 2 mm region); frame 107: 0.056 beside the stop hole STOPS-CAD moved, the live field
+    the higher (conservative), peaks within 5 %. A re-run with the station mesh refined at that hole is an option
+    for FE-MOVE3's owner; the twin's numbers there over-read, never under-read.
+29. **Only FE-MOVE2's frame 83 was queued** (about 1 h on Winder); frame 107 would end past the session (FE-MOVE2's
+    frame 38 took 62 min) and an orphaned client wastes Winder's hour (frame 83's read-back of session 4 was refused:
+    the re-mesh differed by 2 lines in the .inp). Frame 107 is left for the next session.
+
 ## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
 
 Session 3, both builds from the same code (this branch with main merged 12-17 23:27; `scratch/limb_twin/p2_sized_rigid.json`,
@@ -431,26 +479,30 @@ Done in this branch: cad_sync reference (session 1), FE-LIMB crown + TPU fields 
 p2_sized on it (session 2), shot masses in the limb frame, mesh set px2_2026-12-17 for p2_sized, limb check back to
 its first form and passing, FE-LIMB caveat removed, root table stored (session 3); `rotate_B` and the turned parts'
 fields re-placed (cams ×3, NutV2, LimbClamps ×4, trigger group), sear relabelled with its TEMPORARY test measure, FE-CAM
-geometry check on 12-17 (session 4). Left:
+geometry check on 12-17, plate station studies (session 4); coarse texture split and re-export, FE-MOVE3 slow-slide
+check on 12-17 with its accuracy note (session 5). Left (all commands from the worktree root; `tools/fe` caches by
+input hash, so a rerun reuses every finished solve):
 
-1. **Finish the slider-plate re-solves (session 4 did the studies, stations and export).**
-   - **Split the coarse moving texture like the fine one** (`tools/fe/twin._export_moving_field` writes fine/fine2;
-     the viewer and `px2_twin/twin/fe_fields` serve `fine2`): MidPlateV2's coarse is 50.14 MB, OutPlateV2's 64.2 MB.
-     Then `twin.export_all()` and commit; `tests/test_fe_move.py::test_real_moving_files_under_50mb_and_fine2_served`
-     must pass unchanged. The untracked `data/fe_fields/mv_742eef507398.coarse.rgba16f` and
-     `mv_c1d51f686f5e.coarse.rgba16f` are the unsplit ones (regenerable).
-   - Truth frames: `python docs/fe/fe_move/move3.py truth` and `python docs/fe/fe_move/move2.py solve truth` (frame 38
-     cached; 83 and 107 were on Winder when the clients stopped: if Winder finished them, `move3.py finish truth_83` /
-     `move2.py finish truth4_83` read them back without a new solve). About an hour each. Then
-     `python docs/fe/fe_move/move3_check.py` and `move2.py check`, and replace the accuracy notes in
-     manifest.d/FE-MOVE.json and FE-MOVE3.json with the 12-17 results.
-   - Optional: `move3.py peak` (CalculiX at the cycle peak, sample 94) to replace the 12-12 reference in FE-MOVE3's
-     governing_peak_note.
-2. **Four more studies sit on parts other tasks reshaped** (session 4 table; same rule: re-solve, no relaxation):
-   Tensioner ×3 (BOW-CAD wing; `test_fe_export::test_tensioner_and_limbclamp_sit_on_the_final_cad` fails on it today),
-   FE-COCK OutPlateV2 rear stop (×2), MidPlate2 latched_517 (×2), EccentricBush (×2, TRIG-STOCK Ø6.0). The triggers
-   (TRIG-STOCK cut-outs, ≥ 2.06 mm from the peak) are exact elsewhere; re-solve them with SEAR-CAD's trigger hook.
-   These were not on the coordinator's card: if the queue would rather give them their own task, say so there.
+1. **FE-MOVE2 (MidPlateV2) truth frames 83 and 107**, about 1 h each on Winder.
+   session 5's one-slot client (`scratch/move2_t83.py`, not committed) was (same as `python docs/fe/fe_move/move2.py solve truth`
+   restricted to `truth4_83`); its solve started on Winder at 04:17 (cache folder `98ea0f2826c0478d`). If Winder
+   finished it after the client stopped: `python docs/fe/fe_move/move2.py finish truth4_83` (refuses if the re-mesh
+   differs; then re-solve). Then `move2.py solve truth` for 107, `python docs/fe/fe_move/move2.py check`, and replace
+   the accuracy note in `data/fe_fields/manifest.d/FE-MOVE.json` with the 12-17 results, as session 5 did for FE-MOVE3
+   (decision 28).
+2. **Tensioner ×3 and EccentricBush re-solves (set up and committed in session 5, waiting for Winder):**
+   - `python docs/fe/crosscheck/fe_bow1217.py winder` → `docs/fe/crosscheck/fe_bow1217_tensioner.json` (checkpoint
+     `scratch/fe_bow1217_ckpt.json`; case 1 pass A cached, key d57d0e713542cc66). Then `python docs/fe/crosscheck/tens1217_register.py`
+     (session 5: swaps the three Tensioner `fe_key`s in `data/fe_fields/manifest.json`, asserts the old keys
+     8ce0ce4f / e1b4d0d0 / 727a516f, rewrites source and display note),
+     `twin.export_all()`, and `tests/test_fe_export.py` (its Tensioner pin should pass: max vertex-to-FE on the 12-17
+     part). List the three peaks old → new in this handoff (old: 435.98 / 258.36 / 539.99 MPa).
+   - `python docs/fe/knob/bush1217.py winder` → `docs/fe/knob/bush1217.json`; then `fe_key` 3ff12e6ebd6de54e → the new
+     key in `manifest.d/FE-KNOB.json` (EccentricBush#1 entry), and its `not_converged` notch-edge balls re-derived on the
+     12-17 bush (the old 28 balls sit on the D6.5 rim notch; check where the notch is on the D6.0 bush).
+   - Still not set up: FE-COCK OutPlateV2 rear stop (×2) and MidPlate2 latched_517 (×2) on the 12-17 plates (the
+     plates changed only at the rear bush hole and the stop boss; FE-MOVE3's geom1217 STEP and `move3.BODY_HOLES` hold
+     the 12-17 holes and can be reused).
 3. **Swivel rule and viewer check on px2_2026-12-17** (need a cached p2_sized build): `python -m
    px2_twin.web.3d.checks.swivel_clearance --mesh px2_2026-12-17 --build p2_sized`, then the viewer's anim self-test
    (`tools/cad_sync.viewer_check("px2_2026-12-17")`, build p2_sized).
@@ -460,11 +512,8 @@ geometry check on 12-17 (session 4). Left:
 5. **Tests whose pinned p2_sized numbers move with the root**, not yet run: `test_twin1b.py`, `test_twinchk.py`,
    `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`, `tests/test_twin_api.py`.
 
-Tests run in session 4 (one pytest at a time): `tests/test_fe_limb.py` 14 passed; `tests/test_cad_sync.py` 23 passed;
-`tests/test_fe_export.py` 97 passed, 1 failed (Tensioner pin, step 2); `tests/test_fe_trig.py -m "not slow"` 7 passed
-(sear TEMPORARY measure); `tests/test_fe_cam.py -m "not slow"` 6 passed; `tests/test_fe_dmesh.py -m "not slow"` 1
-passed; `px2_twin/web/3d/test_fe_tex.py::test_demo_field_bc_regions_are_its_held_node_set` updated (840 held nodes);
-`tests/test_fe_move.py -m "not slow"` 7 passed, 1 failed (coarse texture 50.14 MB, step 1).
+Tests run in session 5 (one pytest at a time): `tests/test_cad_sync.py` 23 passed; `tests/test_fe_limb.py` 14 passed;
+`tests/test_fe_move.py -m "not slow"` 8 passed, then the new coarse-split test and the fine-split test 2 passed. `tests/test_fe_export.py` still fails its Tensioner pin until step 2.
 
 ## Files
 - `docs/fe/limb/fe_limb_crown.py`: the crown + TPU solve and `assemble`. `docs/fe/limb/fe_limb_results.json`: states,

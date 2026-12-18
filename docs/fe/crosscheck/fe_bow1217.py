@@ -95,7 +95,7 @@ def main(where="winder"):
         if plastic:
             c["refine"] = [{"at": [-217.39, 12.75, 17.86], "r": 1.2, "h": 0.45}]   # as fe_bow (root peak, unchanged)
         print(f"{slot}: Ts {load_N} N, couple arm {arm:.3f} mm", flush=True)
-        r = fe.checkpoint_solve(CKPT, slot, c, where=where, timeout_s=3600.0, quiet=True)
+        r = fe.checkpoint_solve(CKPT, slot, c, where=where, timeout_s=7000.0, quiet=True)
         app = np.array(r["applied"], float)
         reac = np.array(r["reaction"], float)
         o = old[slot]
