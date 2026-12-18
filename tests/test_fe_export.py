@@ -107,3 +107,41 @@ def test_tensioner_and_limbclamp_sit_on_the_final_cad():
                 meta = json.loads((twin.FIELDS / twin._safe(p) / f"{e['load_case']}.json").read_text(encoding="utf-8"))
                 assert meta["check"]["max_vertex_to_fe_mm"] <= 0.5
                 assert not meta["check"].get("cad_glb_mismatch")
+
+
+def test_rotate_B_placement_is_rigid_and_consistent():
+    """LIMB-TWIN 12-18 (coordinator (a)): rotate_B turns the (mirrored) FE nodes about 'about', then translate_B; the
+    not_converged balls given in the solve's frame land where the nodes they mask land, mirrored or not."""
+    th = np.radians(1.73)
+    rb = {"R": [[np.cos(th), 0.0, -np.sin(th)], [0.0, 1.0, 0.0], [np.sin(th), 0.0, np.cos(th)]], "about": [-184.6, 0.0, 20.3]}
+    rot, t = twin._rotation(rb), np.array([-0.13, 0.02, 0.04])
+    P = np.random.default_rng(0).normal(size=(50, 3)) * 10 + [-184.0, 1.0, 20.0]
+    Q = twin._place(P, rot, t)
+    assert np.allclose(twin._unplace(Q, rot, t), P, atol=1e-12)
+    assert np.allclose(np.linalg.norm(Q[1:] - Q[0], axis=1), np.linalg.norm(P[1:] - P[0], axis=1), atol=1e-12)
+    for my, mz, my0 in ((False, None, 0.0), (True, None, 0.0), (True, 23.4, 0.3)):
+        nc = [{"at_B": P[3].tolist(), "radius_mm": 0.5}]
+        moved = twin._nc_placed(nc, rot, t, my, mz, my0)[0]["at_B"]
+        expect = twin._place(np.asarray([twin._mirror_pt(P[3], my, mz, my0)]), rot, t)[0]
+        assert np.allclose(twin._mirror_pt(moved, my, mz, my0), expect, atol=1e-12)
+    with pytest.raises(twin.FEError):
+        twin._rotation({"R": [[1.0, 0.1, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], "about": [0, 0, 0]})
+
+
+def test_turned_parts_are_placed_not_resolved():
+    """LIMB-TWIN 12-18: the cams, NutV2 and the trigger group turned rigidly in px2_2026-12-17; their fields carry the
+    manifest's rotate_B and sit on the twin part again (coinciding FE nodes and twin vertices, peak on the nearest vertex)."""
+    want = {"LeftCam#1": 0.295, "MirrorLeftCam#1": 0.295, "NutV2#1": 1.730, "TriggerLeft#1": 0.800,
+            "TriggerRight#1": 0.800, "TriggerReleaseBlock#1": 0.800}
+    seen = set()
+    for e, part, name in _targets():
+        if part not in want:
+            continue
+        rb = twin.target_rotation(e, part)
+        assert rb and abs(rb["deg"] - want[part]) < 0.002, part
+        meta = json.loads((twin.FIELDS / twin._safe(part) / f"{name}.json").read_text(encoding="utf-8"))
+        assert meta["rotate_B"] == rb and meta["mesh_set"] == FINAL
+        c = meta["check"]
+        assert not c.get("cad_glb_mismatch") and c["n_matching_points"] >= 6 and c["peak_within_one_element"]
+        seen.add(part)
+    assert seen == set(want)
