@@ -403,7 +403,15 @@ def test_play_lever(twin_server):
     assert re.search(r"phys \d+\.\d+ ms/frame", a["chip"]), a["chip"]
     report["frames"] = {"stopJ_60": a["stopJ"], "stopJ_30": b["stopJ"], "catch_t_60": a["catchT"], "catch_t_30": b["catchT"],
                         "phys_ms_mean_60Hz_frames_timer_0.1ms": med60, "chip": a["chip"], "batch": phys}
-    assert phys["msPerFrame"] <= PHYS_MS_TARGET, phys
+    # TEMPORARY (coordinator-approved 2026-12-18 under Gabriel's 12-16 temporary-measures rule, run2/DESIGN_LOCK.md;
+    # owner task PERF-LEVER): this frame-time check failed ~21 merge/task logs at 0.21-0.44 ms while the shared PC was
+    # loaded, blocking TOY-PLAY-FIX, whose branch does not touch it. Until PERF-LEVER makes the measurement reliable
+    # under load, the value is still measured, printed and reported against the unchanged 0.2 ms target, but not
+    # asserted. REMOVE IN PERF-LEVER: put back `assert phys["msPerFrame"] <= PHYS_MS_TARGET, phys`.
+    report["frames"]["phys_ms_target"] = PHYS_MS_TARGET
+    report["frames"]["phys_ms_check"] = "TEMPORARY not asserted (PERF-LEVER)"
+    print(f"TOY-LEVER phys {phys['msPerFrame']:.4f} ms/frame (best of {phys['runs']}), target {PHYS_MS_TARGET} ms: "
+          f"{'within' if phys['msPerFrame'] <= PHYS_MS_TARGET else 'OVER'} (TEMPORARY not asserted, PERF-LEVER)")
     assert phys["w"] == 0.0, "the half-draw preset holds still"
     # ---- 5. 20 angles against the sims solved here
     hooks = cpack["tables"]["hooks"]
