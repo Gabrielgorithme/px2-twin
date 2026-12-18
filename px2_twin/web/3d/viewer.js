@@ -773,6 +773,7 @@ function panelSig(i) {
   return [
     i,
     S.effort.liveSerial, // TOY-LOADS: Play's live block
+    S.feStress?.liveSerial || 0, // TOY-FE: Play's live FE entry
     S.selected || "",
     S.effortOn && !!S.payload?.effort ? 1 : 0,
     S.effort.mode,
@@ -878,6 +879,7 @@ function legendSig(i) {
   return [
     i,
     S.effort.liveSerial, // TOY-LOADS: Play's live block
+    S.feStress?.liveSerial || 0, // TOY-FE: Play's live FE entry
     S.effortOn && !!S.payload?.effort ? 1 : 0,
     S.effort.mode,
     effortBands(),
@@ -920,6 +922,30 @@ function liveEffort(block) {
   markEffortTree(changed);
   renderEffortLegend();
   renderEffortPanel(); // no render of its own: Play renders its moving frames, and the colours change only with motion
+}
+
+// TOY-FE (Play): the FE colours from Play's live scales (toy/fe_live.js liveScales): the same FEStressView.paint, the
+// same materials and programs, uniforms only. paint is per drawn frame; the legend, panel and tree marks at Play's
+// read-out tick (panel = true). null leaves Play's entry (the timeline's scales again).
+function liveFe(block, panel = false) {
+  if (!S.feStress) return;
+  S.feStress.setLive(block);
+  if (!block) {
+    if (S.feStressOn) refreshEffort();
+    return;
+  }
+  if (!(S.feStressOn && S.feStress.hasFields())) return;
+  if (panel) {
+    S.feStress.liveSerial = (S.feStress.liveSerial || 0) + 1;
+    renderEffortLegend();
+    renderEffortPanel();
+    syncAccTree();
+    return;
+  }
+  perf.time("toy.fe", () => {
+    S.feStress.paint(S.parts, S.look, S.selected, 0, block.payload);
+    if (S.limbRoot?.rigs.size) syncLimbRoot();
+  });
 }
 
 function renderEffortLegend() {
@@ -1002,7 +1028,8 @@ function syncLimbRoot() {
   const i = S.cur?.frame ? S.cur.frameIndex : 0;
   const feOn = !!(S.feStressOn && S.feStress?.hasFields());
   const mesh = S.feMesh?.on ? S.feMesh.mat[S.feMesh.drawnAs] : null;
-  S.limbRoot.sync({ anim: S.anim, feOn, mesh, feStress: S.feStress, payload: S.payload, sampleIdx: i, look: S.look });
+  const lv = S.feStress?.live; // TOY-FE: Play's one live sample
+  S.limbRoot.sync({ anim: S.anim, feOn, mesh, feStress: S.feStress, payload: lv ? lv.payload : S.payload, sampleIdx: lv ? 0 : i, look: S.look });
 }
 
 function onFeMeshOverlay(on) {
@@ -1587,7 +1614,8 @@ async function enterPlay() {
   const { enterPlay: enter } = await import("./toy/mode.js");
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
     useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive(), setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
-    liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort) });
+    liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
+    liveFe, feOn: () => !!(S.feStressOn && S.feStress?.hasFields()), feView: () => S.feStress }); // TOY-FE
   // TOY-PERF hooks live under PX2V.toy (TOY-SHELL-FIX): Play adds only toy and applyLive to PX2V (test_toy_shell.py)
   Object.assign(toy, {
     renderNow: drawNow, // TOY-PERF: a render now (tests, frameTime)

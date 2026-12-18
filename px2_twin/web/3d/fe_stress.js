@@ -496,6 +496,9 @@ export class FEStressView {
     this._feActive = false;
     this.detailOverride = null; // null | "lite" | "full"
     this.scales = null; // POST /api/fe_fields/scale response
+    // TOY-FE (Play only): { payload, scales, accuracy(sum) } built by toy/fe_live.js from the loads Play holds; while set,
+    // the view reads its one-sample payload and scales instead of the timeline's. null (always outside Play): unchanged.
+    this.live = null;
     this.scaleReqKey = null;
     this.mats = new Map(); // `${node}|${look}|${mode}|${dmesh}` -> Material
     this.mvCache = new Map(); // `${coarse url}|${fine url}|${row url}|${level}` -> Promise<moving record | null> (plate + mirror share)
@@ -604,8 +607,8 @@ export class FEStressView {
   // data the page already has (the payload and /api/fe_fields/scale's samples): no request per frame.
   weakMax(node, payload) {
     const sig = `${payload?.build ?? ""}|${payload?.samples?.length ?? 0}|${this.scaleMode}|${this.caseOverride}`;
-    if (!this._weakMax || this._weakMax.sig !== sig || this._weakMax.payload !== payload || this._weakMax.scales !== this.scales) {
-      this._weakMax = { sig, payload, scales: this.scales, max: new Map() };
+    if (!this._weakMax || this._weakMax.sig !== sig || this._weakMax.payload !== payload || this._weakMax.scales !== (this.live ? this.live.scales : this.scales)) {
+      this._weakMax = { sig, payload, scales: this.live ? this.live.scales : this.scales, max: new Map() };
     }
     const memo = this._weakMax.max;
     if (memo.has(node)) return memo.get(node);
@@ -1090,7 +1093,20 @@ export class FEStressView {
     });
   }
 
+  // TOY-FE: Play's live entry hook (null gives the timeline's payload and scales back)
+  setLive(live) {
+    this.live = live || null;
+  }
+
+  // TOY-FE: the field record a part shows now (Play's live peaks read its probes); null until loaded
+  shownData(sum) {
+    if (!sum) return null;
+    if (sum.display_mesh) return this._dmeshData.get(`${sum.id}|${this.detailLevel()}`) || this.data.get(sum.id) || null;
+    return this.data.get(sum.id) || null;
+  }
+
   scaleFor(summary, sampleIdx) {
+    if (this.live) sampleIdx = 0; // TOY-FE: Play's one live sample
     if (this.scaleMode === "baked") {
       const ref = summary?.scaling?.ref_load_N ?? null;
       return {
@@ -1102,7 +1118,7 @@ export class FEStressView {
         reason: "baked reference (1.0x, scaling off)",
       };
     }
-    const entry = this.scales?.fields?.[summary.id];
+    const entry = (this.live ? this.live.scales : this.scales)?.fields?.[summary.id];
     const s = typeof sampleIdx === "number" ? entry?.samples?.[sampleIdx] : null;
     if (s) return s;
     if (entry?.peak) return entry.peak;
@@ -1163,6 +1179,7 @@ export class FEStressView {
   }
 
   paint(parts, look, selected, sampleIdx, payload) {
+    if (this.live) [sampleIdx, payload] = [0, this.live.payload]; // TOY-FE: Play's one live sample
     const t0 = performance.now();
     this._state = {};
     this._feActive = true;
@@ -1357,6 +1374,7 @@ export class FEStressView {
         moving: !!pins,
         feMode: mode,
         weak: wm ? { max_u: wm.u, at_sample: wm.sample, case: wm.field, factor: wk } : null, // TWIN-GAB5
+        liveAccuracy: this.live?.accuracy ? this.live.accuracy(sum) : null, // TOY-FE: Play's quiet approximate marker
         notConverged: fd.notConverged || fd.meta.not_converged || [],
         bcRegions: (fd.bcRegions || []).filter((b) => (b.vertices || []).length > 0),
       };
@@ -1375,6 +1393,7 @@ export class FEStressView {
   }
 
   activeEntry(sampleIdx, payload) {
+    if (this.live) [sampleIdx, payload] = [0, this.live.payload]; // TOY-FE
     const vals = Object.values(this.state);
     const fe = vals.find((x) => x.kind === "fe") || vals.find((x) => x.kind === "stale") || vals.find((x) => x.kind === "refused") || null;
     if (fe) return fe;
@@ -1442,6 +1461,7 @@ export class FEStressView {
 
   // Contour widget for #ws-contour on the workstation page (the FE scale's 12 bands, FE_STOPS).
   contourHtml(sampleIdx, payload) {
+    if (this.live) [sampleIdx, payload] = [0, this.live.payload]; // TOY-FE
     const bands = feBands() || FE_BANDS;
     const bandSwatches = Array.from({ length: bands }, (_, k) => `<i style="background:${feColour((k + 0.5) / bands, bands)}"></i>`).join("");
     // ticks on every third band edge (0, 0.25, 0.5, 0.75, 1.0): 13 labels do not fit beside 12 swatches
@@ -1473,6 +1493,7 @@ export class FEStressView {
 
   // Legend section for the right drawer (#effort-legend).
   legendHtml(sampleIdx, payload) {
+    if (this.live) [sampleIdx, payload] = [0, this.live.payload]; // TOY-FE
     // the bar is the picture: smooth between the stops, or the 12 hard bands when the scale is banded
     const nb = feBands();
     const grad = nb
@@ -1515,6 +1536,7 @@ export class FEStressView {
   }
 
   panelHtml(node, sampleIdx, payload) {
+    if (this.live) [sampleIdx, payload] = [0, this.live.payload]; // TOY-FE
     const st = this.state[node];
     if (!st) {
       return `<div class="fe-panel muted">No FE field exported for ${esc(node)} (keeping effort colour).</div>`;

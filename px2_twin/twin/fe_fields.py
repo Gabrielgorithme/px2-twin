@@ -241,6 +241,8 @@ def discover_fe_fields(
                     if isinstance(meta.get("allowable_MPa"), (int, float)) and meta["allowable_MPa"] > 0:
                         summary["superposition_inv_allow"] = 1.0 / float(meta["allowable_MPa"])
                     summary["tensor_order"] = meta.get("tensor_order", TENSOR_ORDER)
+                if meta.get("field_kind"):  # TOY-FE: the page's port of _approx_follow reads it (beam fields keep their rule)
+                    summary["field_kind"] = meta["field_kind"]
                 acc = meta.get("accuracy") or accuracy.get((meta["part"], meta.get("load_case", stem)))
                 if acc:  # VIEW-BLACK: only a field that carries it gets the key (others unchanged)
                     summary["accuracy"] = acc
