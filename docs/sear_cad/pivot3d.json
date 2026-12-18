@@ -1,0 +1,18 @@
+{
+ "runs": {
+  "s7075d_todayboss_half_h240_p120_y55": {
+   "key": "2a07ceb715c63708",
+   "source": "SEAR-7075D cache (v -0.52 axle, 1012.4 / 427.7 N)",
+   "u_rel_600_mm": {
+    "nose_dowel": [
+     -0.04844,
+     0.03977
+    ],
+    "axle": [
+     0.00113,
+     -0.00315
+    ]
+   }
+  }
+ }
+}

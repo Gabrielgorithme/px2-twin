@@ -4,16 +4,21 @@ Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). 
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
 
-**Session 1 status: Part A done except two long runs; Part B not started (no CAD before Gate A, and the SolidWorks
-MCP did not connect this session).** Still running or queued when this session ended (see Next steps):
-- S12 (A4): four CalculiX 3D solves queued on Winder behind two long FE-MOVE solves (Winder only: it is free, and
-  3D sear models are not run locally);
-- latch twin (A6): the 300-draw Wide Monte Carlo, resumable, about 45-260 s per case on the shared PC.
+**Session 1 status: Gate A is not passed. The latch fails at the design point in 3 of 30 full Wide draws** (twin,
+simulated: draw 28 does not latch at 517 N μ0.05; draws 19 and 22 latch on a 2.9-3.0 mm engagement, R3 0.8-1.0).
+SEAR-7075D's 12 draws missed it. Draw 28 latches at v −0.70 and v −0.85, so a 7075 fix (a smaller axle move) is on the
+table and is the next session's first job; Part B (CAD) waits. Also not done: S12 (A4), its four Winder solves never
+started (the runner gave up after 62 min behind two long FE-MOVE solves); the 300-draw Monte Carlo (30 done; the run
+stopped by itself at 03:39 with no error and was not restarted once the failures showed). The SolidWorks MCP did not
+connect this session.
 
 ## Plain answer (for Gabriel)
 
 The three scripts that were still on the old axle (hook, stop, pivot bore) now run on one shared set of design
-numbers. **Nothing fails at nominal that passed before.** The hook's liner channel moves by less than 1° and 0.4 mm
+numbers. **Nothing fails at nominal that passed before, but the latch does not hold up to your machining tolerance at
+the chosen axle position:** in 3 of 30 simulated builds the sear either does not latch at low friction or latches on the
+wrong part of its face. The same build latches with the axle moved 0.85 or 0.70 mm instead of 1.00 mm; the next session
+re-checks the tolerance builds there before any CAD. The hook's liner channel moves by less than 1° and 0.4 mm
 in radius, every clearance keeps more than 0.2 mm after the 0.276 mm stack, and every hand row moves by less than 1 %.
 Four things changed:
 
@@ -41,12 +46,14 @@ beside where it matters), Wide Monte Carlo for the latch rows.
 
 | Row | Limit | Nominal | Stacked | Old (nominal / stacked) | Verdict, margin | Label / file |
 |---|---|---|---|---|---|---|
-| Creep (517 N μ0.30) | ≤ 4.0° | 3.293° | 3.788° (12 draws; 300 running) | 3.293 / 3.788 | pass, 0.21° (sample) | simulated, `latch_cad.py` → `latch_rows.json` |
-| Pull floor (517 N μ0.05) | ≥ 15 N | 19.96 N | 17.36 N (12 draws) | 19.96 / 17.36 | pass, 2.4 N (sample) | simulated |
+| **Latch, 30 full Wide draws** | every row | — | **3 of 30 fail**: f28 no latch at 517 N μ0.05 (capture fails); f19 / f22 R3 2.957 / 2.897 mm (another latch mode); 95 % bound on the failure rate 23.9 % | 0 of 12 | **fails** | simulated (twin), `latch_rows.json` |
+| Creep (517 N μ0.30), 30 draws | ≤ 4.0° | 3.293° | 3.985° (f22) | 3.293 / 3.788 | 0.015° on the worst draw | simulated, `latch_cad.py` → `latch_rows.json` |
+| Pull floor (517 N μ0.05), 29 latching draws | ≥ 15 N | 19.96 N | 17.36 N (f28 has none) | 19.96 / 17.36 | pass on the draws that latch | simulated |
+| Draw 28, other design points (μ0.05) | latches | v −0.52 / −0.80: floor 16.55; v −0.70 / −1.10: 17.39; v −0.85 c4.65 / −1.55: 20.10; v −0.70 c5.49 / −1.55: 20.39 | — | — | **v −1.00 fails with c 3.81 and 5.49, rest −1.55 / −1.85 / −2.15, spring s −14.0**: the axle move itself | simulated |
+| Wide corners (30, one at a time) | every row | creep ≤ 3.574, floor ≥ 17.77, R3 0.860-0.932 | — | not run | pass (a corner alone does not fail; the failures are combinations) | simulated |
 | Pull cap (600 N μ0.30 upper) | ≤ 45 N | 36.23 N | ≈ 38 N (estimate, as SEAR-7075D) | 36.2 / ≈ 38 | pass, 7 N | simulated (twin nominal row) |
-| R3 engagement | 0.8-1.0 mm | 0.908 | 0.841-0.938 (12 draws) | same | pass, 0.041 mm (sample) | simulated |
-| Latch failure bound (full twin draws) | — | — | 0 fails so far (bound 1 − 0.05^(1/n): 0 of 300 → < 1.0 %) | 12 draws, < 22 % | **open: 300-draw MC running** (n in `latch_rows.json`) | simulated, exact binomial |
-| Latch failure rate, surrogate (interim) | — | — | creep or floor fails in 0.081 % of 200 000 Wide builds at a fixed rest (creep 0.065 %, floor 0.016 %); 0 % once the rest is set per build on the eccentric bushes | — | estimate; R3 not resolved by it (error 0.084 mm) | estimate: linear response from the twin's 30 Wide corners, checked on 19 full draws (creep ≤ 0.008°, floor ≤ 0.9 N) |
+| R3 engagement | 0.8-1.0 mm | 0.908 | 0.841-0.938 on 27 draws; 2.90-2.96 on f19 / f22 | 0.841-0.938 | **fails on 2 draws** | simulated |
+| Latch failure rate, surrogate | — | — | creep or floor in 0.081 % of 200 000 builds | — | **superseded by the full draws**: a linear response cannot see the no-latch / other-mode draws (the 3 failures) | estimate |
 | Common cutter offset ±0.05 on sear and trigger | rows above | creep 3.293 / floor 19.97 / R3 0.9079 at both signs | — | not run | no effect (0.000°): the latch contacts are the steel nose dowel, the bush and the release block, which the 7075 outline offset does not move | simulated |
 | S12 pivot bore, 600 N, boss 0.15, face-following mask | 460 MPa | **pending (Winder)**; estimate 427 (412.1 × pivot reaction 1319/1274) | pending: boss 0.12 + hold y 6.0 + play 0.008 / 0.015 | 412.1 (face mask) / 453-469 (×1.10 estimate) | open | simulated (CalculiX 3D), queued |
 | S12 at 25k (517 N), F3's measure | 369.8 MPa | pending; estimate p1 250 (u 0.68), von Mises 368 (u 0.99) | pending | not reported | open (see §A4) | estimate |
@@ -186,12 +193,22 @@ R3 0.841-0.938); TRIG-CHK1's 30 one-at-a-time Wide corners; the common cutter of
 variable, written by `pivot3d.py disp` once a run is cached). Failure bound: exact binomial, one-sided 95 % (0 of n →
 1 − 0.05^(1/n): 0 of 300 < 1.0 %). Rows in `latch_rows.json` (`latch_cad.py table`).
 
-Interim surrogate (`latch_cad.py surrogate` → `latch_surrogate.json`, estimate): a piecewise-linear response from the
+**Full draws (session 1): 30 of the 300 run, 3 fail** (table). Draw 28 (st face +0.075, tail dowel +0.028/−0.030,
+nose dowel −0.019/−0.029, all three pivots 0.04-0.06 off, edge break 0.063: a build near several Wide limits at once)
+finds no latch at 517 N μ0.05 (`captured False`), deterministic on a rerun; it latches at μ0.30. Re-setting its rest
+(−1.85, −2.15) or pre-winding the sear spring (s −14.0) does not help; the same draw latches at v −0.85 and v −0.70
+with either lobe trim, and fails at v −1.00 with c 3.81 or 5.49: the 1.00 mm axle move is the cause. Draws 19 and 22
+latch with R3 2.90-2.96 mm, i.e. on another part of the faces (not yet diagnosed: a real second latch mode or a twin
+artefact of the R3 measure). My first table dropped the no-latch draw silently (its rows are None); `table` now counts
+it as a failure of every row.
+
+Interim surrogate (`latch_cad.py surrogate` → `latch_surrogate.json`, estimate; **superseded** by the three failures,
+which a linear response cannot see): a piecewise-linear response from the
 30 one-at-a-time Wide corners (twin), checked against the full draws run so far (19: creep within 0.008°, floor within
 0.9 N, R3 within 0.084 mm, so R3 is not resolved by it), sampled 200 000 times: creep above 4.0° in 0.065 % of builds,
 floor below 15 N in 0.016 %, together 0.081 % at a fixed rest. Along the rest the floor moves 7.2 N per degree of creep
-(SEAR-7075D grid), so a build fails both only if floor − 7.2 creep < −13.8: none of the 200 000 does, i.e. **every
-failing build is fixed by re-setting its rest on the eccentric bushes** (variant 2, by surrogate). 300 full draws can
+(SEAR-7075D grid), so a build fails both only if floor − 7.2 creep < −13.8: none of the 200 000 does (by surrogate;
+the no-latch draw shows the rest cannot fix every build). 300 full draws can
 only bound the rate below 1 %; the surrogate says the tail is ≈ 0.1 %. The full-twin per-draw-rest variant and the p3d
 nominal pair are not run yet (Next steps).
 The bench quantity for the per-draw rest: the creep is linear in the rest (SEAR-7075D: floor − 5.5 × creep constant;
@@ -228,8 +245,11 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
   at the linear worst (3.12°); 0.45 would put more interference to file off in every build.
 - **Bosses drawn 0.18 and faced at assembly** (A7 side stack can bind at −0.07 mm). Alternative: 0.15 as the plan said
   (binds in the linear worst). It is the spec's own first fallback for S12 (Ø7 × 0.18), so it disturbs nothing.
-- **Latch draws:** the run continues in the background and resumes across sessions; the 12 draws reproduced bit for bit
-  show the copy is the same model.
+- **Latch draws:** 12 of SEAR-7075D's draws reproduced bit for bit (same model); 30 run. Stopped the Monte Carlo at the
+  first failures rather than running 270 more draws on a design point that already fails (3 of 30): the next draws go
+  to the candidate fix.
+- **Gate A failed, no needs_human:** a 7075 fix is on the table (axle at v −0.85: draw 28 latches with floor 20.1 N);
+  section 0 keeps this a choice for the builder, not for Gabriel.
 - **No local 3D FE:** Winder is free (its `winder_away.json` window starts 12:00 today), so the S12 solves wait in its
   queue rather than run on this PC.
 
@@ -256,8 +276,17 @@ Part A did not wait for them: the close-stop row is worked both ways above.
 
 ## Next steps
 
+0. **Latch first (Gate A fails at v −1.00).** Run the same 30 Wide draws at v −0.85 / c 4.65 / s −25.8 / rest −1.55
+   (and −1.40 if creep is tight): `python docs/sear_cad/latch_cad.py run "wmc:l2cad_v-0.85_c4.65_s-25.8:-1.55:0-30" 4`,
+   draws 19, 22, 28 first (`:28-29`, ...). Diagnose R3 2.9 mm on draws 19 / 22 at v −1.00 (the twin's contact at latch:
+   `latched_frame.contact_st_B`; compare with draw 0). If v −0.85 passes 30 draws, move the design point
+   (`design_point.py` V, A_LATCH, A_CLOSE), re-run hook.py, stop_dyn, close_cad, pivot3d (cheap), and continue the 300
+   draws there. If no v passes, needs_human with the options (all 7075).
 1. **S12:** let the four Winder solves finish (`python docs/sear_cad/pivot3d.py` re-reads the checkpoint
-   `scratch/searcad_pivot3d_ckpt.json`, never relaunch a cached tag); then `pivot3d.py disp` for the p3d compliance.
+   `scratch/searcad_pivot3d_ckpt.json`, never relaunch a cached tag; in session 1 none started: the client gave up
+   after 3720 s in the queue and withdrew its request); then `pivot3d.py disp` for the p3d compliance (session 1 stored
+   SEAR-7075D's cached boss run as `s7075d_todayboss_half_h240_p120_y55`: nose (−0.048, 0.040), axle (0.001, −0.003) mm
+   vs d2_7075's (−0.072, 0.067) / (−0.024, −0.004); nominal pair on it not run). Do it at the final v.
    If the stacked runs exceed 460: boss Ø7 × 0.18 (add a `todayboss7` variant), then the two-half sear, then needs_human.
 2. **Latch:** `python docs/sear_cad/latch_cad.py run "cut:l2cad_v-1.00_c5.49_s-31.2:-1.55+corners:l2cad_v-1.00_c5.49_s-31.2:-1.55+wmc:l2cad_v-1.00_c5.49_s-31.2:-1.55:12-300" 4`
    resumes (rows in `audit_out/sear_cad/rows_d2_7075.jsonl`, done cases skipped); then `table`. Then the p3d nominal

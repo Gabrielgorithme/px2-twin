@@ -320,8 +320,29 @@ def disp():
     OUT.write_text(json.dumps(res, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
 
 
+def disp_7075d(key="2a07ceb715c63708", tag="s7075d_todayboss_half_h240_p120_y55"):
+    """A6's p3d compliance before this task's own runs land: SEAR-7075D's cached design run (boss 0.15, refined; its
+    v -0.52 axle and its 1012.4 / 427.7 N load set) read from the FE cache (no solve), displacements as disp()."""
+    res = json.loads(OUT.read_text()) if OUT.is_file() else {"runs": {}}
+    r = fe.load(key)
+    f = r.fields()
+    X, U = np.asarray(f["nodes"]), np.asarray(f["disp"], float)
+    nb = np.zeros(len(X), int)
+    nb[f["tets"].ravel()] = np.repeat(f["body"], 10)
+    ay = np.abs(X[:, 1])
+    m = lambda b, lo, hi: U[(nb == b) & (ay >= lo) & (ay <= hi)][:, [0, 2]].mean(axis=0)
+    pin = m(1, 0.0, 5.25)
+    res.setdefault("runs", {})[tag] = {"key": key, "source": "SEAR-7075D cache (v -0.52 axle, 1012.4 / 427.7 N)",
+                                       "u_rel_600_mm": {"nose_dowel": [round(float(v), 5) for v in m(2, 3.6, 5.2) - pin],
+                                                        "axle": [round(float(v), 5) for v in m(3, 3.6, 5.2) - pin]}}
+    print(tag, res["runs"][tag])
+    OUT.write_text(json.dumps(res, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
+
+
 if __name__ == "__main__":
-    if "disp" in sys.argv:
+    if "disp_7075d" in sys.argv:
+        disp_7075d()
+    elif "disp" in sys.argv:
         disp()
     elif "repost" in sys.argv:
         repost()

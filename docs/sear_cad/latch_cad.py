@@ -164,6 +164,14 @@ def table():
             g = groups.setdefault(f"{d}|rest{rest}|{gk}", {})
             key = mc if gk == "wide_mc" else band
             dr = g.setdefault(key, {"creep": None, "floor": None, "R3": [], "fails": set()})
+            if not r.get("captured", True) or r.get("rules_error"):
+                # no latch found (the twin's capture fails): counted as a failure of every row, never dropped
+                dr["fails"].add("no_latch_" + load)
+                if "mu030" in load:
+                    dr["creep"] = 99.0
+                else:
+                    dr["floor"] = -1.0
+                dr["R3"].append(0.0)
             if "mu030" in load and s.get("R7_break_deg") is not None:
                 dr["creep"] = max(dr["creep"] or -9, s["R7_break_deg"])
             if load == "d517_mu005" and s.get("R8_lower_N") is not None:
