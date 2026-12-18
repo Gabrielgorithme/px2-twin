@@ -47,18 +47,20 @@ READY = "document.body && document.body.dataset.vaReady === '1' && window.PX2V &
 T_PORT = 1e-9
 LEDGER_J = 1e-6
 PHYS_MS_TARGET = 0.2
-# Physics time per held 60 Hz frame (PERF-LEVER, 12-18). The PC is shared: other processes, and this browser's own
-# SwiftShader GPU process (several cores while the twin renders), only ever add time to a batch, so the uncontended cost
-# is the fastest batch. Three batches of 600 frames (~0.1 s each) rarely found a quiet slice under load (0.18-0.67 ms
-# on main while the same code ran 0.03-0.08 ms quiet), and the first one also carried the re-optimisation after the
-# reset. Rule, fixed before measuring: PHYS_ROUNDS calls 1 s apart; each resets to the half-draw hold, steps one
-# untimed warm-up batch, then times PHYS_BATCHES batches of PHYS_FRAMES frames (7200 timed frames in all);
-# msPerFrame = (fastest batch + one tick of the page timer, 0.1 ms in a headless browser) / PHYS_FRAMES, so the
-# timer's coarsening can only read high. Same step, same frame, same target: only the batching changed.
-PHYS_ROUNDS, PHYS_GAP_S, PHYS_BATCHES, PHYS_FRAMES, PHYS_TICK_MS = 3, 1.0, 40, 60, 0.1
-PHYS_JS = """(() => { const t = PX2V.toy; t.pause(true); t.reset('half_draw');
-    const n = Math.round(1 / 60 / t.h), B = %B%, NB = %NB%, batches = [];
-    for (let k = 0; k < B; k++) t.core.step(n);
+# Physics time per held 60 Hz frame (PERF-LEVER, 12-18). The PC is shared: other processes only ever add time to a
+# batch, so the uncontended cost is the fastest batch. Three batches of 600 frames (~0.1 s each) timed right after the
+# reset rarely found a quiet slice under load (0.18-0.67 ms on main while the same code ran 0.06-0.08 ms quiet), and the
+# first one carried the reset's own aftermath (re-optimisation, the page redrawing the new pose: timing straight after
+# a reset read about 2x high even on a quiet PC). Rule, fixed before the final runs: PHYS_PREP pauses the page's clock,
+# resets to the half-draw hold and steps one untimed warm-up batch; after PHYS_SETTLE_S, PHYS_ROUNDS calls of PHYS_JS
+# each time PHYS_BATCHES batches of PHYS_FRAMES held frames (7200 timed frames, the lever still: every frame the same
+# work); msPerFrame = (fastest batch + one tick of the page timer, 0.1 ms in a headless browser) / PHYS_FRAMES, so the
+# timer's coarsening can only read high. Same step, same frame, same 0.2 ms target: only the batching changed.
+PHYS_SETTLE_S, PHYS_ROUNDS, PHYS_BATCHES, PHYS_FRAMES, PHYS_TICK_MS = 2.0, 3, 40, 60, 0.1
+PHYS_PREP = """(() => { const t = PX2V.toy; t.pause(true); t.reset('half_draw'); const n = Math.round(1 / 60 / t.h);
+    for (let k = 0; k < %B%; k++) t.core.step(n);
+    return n; })()""".replace("%B%", str(PHYS_FRAMES))
+PHYS_JS = """(() => { const t = PX2V.toy, n = Math.round(1 / 60 / t.h), B = %B%, NB = %NB%, batches = [];
     let t0 = performance.now();
     for (let b = 0; b < NB; b++) { for (let k = 0; k < B; k++) t.core.step(n); const t1 = performance.now(); batches.push(t1 - t0); t0 = t1; }
     return { batches, B, n, w: t.state().parts.lever.w }; })()""".replace("%B%", str(PHYS_FRAMES)).replace("%NB%", str(PHYS_BATCHES))
@@ -329,13 +331,10 @@ def test_play_lever(twin_server):
                                   camM: PX2V.anim.rigid.cam_left ? PX2V.anim.rigid.cam_left.M.elements.slice() : null } });
             }
             return out; })()""")
-        # physics time per frame, held (333 substeps = one 60 Hz frame): the core's own step, best batch (PHYS_JS)
-        phys_rounds = []
-        for r in range(PHYS_ROUNDS):
-            if r:
-                time.sleep(PHYS_GAP_S)
-            phys_rounds.append(c.js(PHYS_JS))
-        phys = _phys_ms(phys_rounds)
+        # physics time per frame, held (333 substeps = one 60 Hz frame): the core's own step, best batch (PHYS_PREP)
+        c.js(PHYS_PREP)
+        time.sleep(PHYS_SETTLE_S)
+        phys = _phys_ms([c.js(PHYS_JS) for _ in range(PHYS_ROUNDS)])
         stow_view = c.js("""(() => { const t = PX2V.toy; t.reset('rest'); t.grab('lever'); t.target('lever', 20); t.step(4000);
             return { gauge: t.gauge(), holder: t.sample().string_holder, strip: t.strip(), F: t.sample().scalars.string_force_N.value,
                      forces: t.sample().forces.length }; })()""")
