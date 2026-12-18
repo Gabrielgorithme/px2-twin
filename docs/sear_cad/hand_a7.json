@@ -6,38 +6,38 @@
   -13.05
  ],
  "trigger_cg_r_mm": 19.08,
- "hook_mass_g": 9.16,
+ "hook_mass_g": 9.13,
  "hook_cg_B": [
-  -188.34,
-  -5.32
+  -188.46,
+  -5.39
  ],
- "with_hook_mass_g": 27.64,
+ "with_hook_mass_g": 27.61,
  "with_hook_cg_r_mm": 18.48,
  "drop_jar_off_g": {
   "nominal": {
-   "floor_N": 19.96,
-   "floor_torque_Nmm": 580.8,
-   "g_today_trigger": 168.0,
-   "g_with_hook": 116.0
+   "floor_N": 18.5,
+   "floor_torque_Nmm": 538.4,
+   "g_today_trigger": 156.0,
+   "g_with_hook": 108.0
   },
   "wide_worst": {
-   "floor_N": 17.36,
-   "floor_torque_Nmm": 505.2,
-   "g_today_trigger": 146.0,
-   "g_with_hook": 101.0
+   "floor_N": 16.06,
+   "floor_torque_Nmm": 467.3,
+   "g_today_trigger": 135.0,
+   "g_with_hook": 93.0
   }
  },
  "liner_retention_glue_zero": {
-  "liner_length_mm": 13.99,
-  "top_without_lips_mm": 7.46,
-  "lipped_mm": 6.54,
-  "m_top_g": 0.251,
-  "m_liner_g": 0.47,
+  "liner_length_mm": 13.97,
+  "top_without_lips_mm": 7.22,
+  "lipped_mm": 6.75,
+  "m_top_g": 0.243,
+  "m_liner_g": 0.469,
   "sideways_top": "nothing in the top 15 deg: above z_B -0.3 only the centre band (|y| <= 3.5) exists, the liner fills its full width; the top is held sideways only as a cantilever of the strip from the lipped part (and by the bush, which presses it into the floor at every stop)",
-  "radial_top_deflection_at_1000g_mm": 0.0629,
-  "lipped_press_fit_hold_N": 14.2,
-  "liner_inertia_at_1000g_N": 4.61,
-  "F_top_at_jar_off_level_N": 0.285,
+  "radial_top_deflection_at_1000g_mm": 0.0553,
+  "lipped_press_fit_hold_N": 14.65,
+  "liner_inertia_at_1000g_N": 4.6,
+  "F_top_at_jar_off_level_N": 0.257,
   "stop_load_direction": "radial into the floor (compression) + traction along the arc into the channel's round end walls: the stop itself needs no retention"
  },
  "side_stack": {

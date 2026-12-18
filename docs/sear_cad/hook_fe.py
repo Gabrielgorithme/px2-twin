@@ -35,8 +35,8 @@ T_SLAB, T_HALF = 0.08, 5.25
 PT = (-215.89, 6.0)
 NECK = (-200.09, -3.10)
 F_REF = 1000.0
-F_CASES = {"600_stiff": 913.7, "408_stiff": 681.6}     # SEAR-CAD: stop_dyn dynamic maxima at v -1.00 (hand_rows.json)
-PSI = {"start_th2": -17.41, "deep_th5": -12.62, "fastpull2ms": -7.94}   # SEAR-CAD: contact dir -19.41 / -17.62 + trigger 2 / 5 deg (hook.json); fast pull, 2 ms (stop_ext.json)
+F_CASES = {"600_stiff": 913.2, "408_stiff": 681.2}     # SEAR-CAD session 3: stop_dyn dynamic maxima at v -0.85 / rest -1.30 (v -1.00: 913.7 / 681.6)
+PSI = {"start_th2": -17.65, "deep_th5": -12.88, "fastpull2ms": -8.19}   # SEAR-CAD session 3: contact dir -19.65 / -17.88 + trigger 2 / 5 deg (hook.json); fast pull, 2 ms (stop_ext.json); v -1.00: -17.41 / -12.62 / -7.94
 CKPT = ROOT / "scratch" / "searcad_hookfe_ckpt.json"
 
 
@@ -95,6 +95,8 @@ def slab(gmsh):
 
 def tag(hk):
     t = f"hb{int(round(10 * hk['h_backing_mm']))}"
+    if abs(hk["R_s_mm"] - 25.339) > 1e-6:          # session 3: the channel radius in the name (the checkpoint is keyed by name)
+        t += f"_rs{int(round(1000 * hk['R_s_mm']))}"
     if hk.get("ext_deg") or hk.get("belly_drop_mm"):
         t += f"_e{int(round(10 * hk['ext_deg']))}_d{int(round(10 * hk['belly_drop_mm']))}"
     return t
