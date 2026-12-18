@@ -152,10 +152,20 @@ hash changed and the browser tests start from a cold build and a cold lever pack
 `px2_twin/web/3d/test_toy_lever.py` 2 passed, `test_play_lever` failed only on its batch timing (0.267 ms/frame vs
 the 0.2 ms target, PC loaded) and passed when rerun alone. This branch does not touch the lever physics code.
 
+Rework 12-18 (third `git merge main`, 422cdfcd): one conflict in `toy/mode.js` `enterPlay`: main (TOY-SHOT) added a
+sixth pack, `part=bolt_rail`, fetched with the plain `getJson`; resolved by loading it through this branch's `pk()`
+(202 'preparing' wait and progress line) beside the other five. `bolt_rail` stays out of `BACKGROUND_PARTS`: its bake
+reads only the warm build's stow_kinematics, 0.018 s and 0.024 s (`manifest.bake_s` of the two packs in
+`scratch/twin_cache`, measured), so in the request it cannot starve the server. TARGETED_RESULTS_3
+
 ## Next steps
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
 ## Decisions
+- **Rework 12-18 (third merge): TOY-SHOT's `bolt_rail` pack goes through Play's waiting loader but bakes in the
+  request.** Alternative: add it to `BACKGROUND_PARTS` (a child process per bake, and the first-use test's fake bake
+  would need a sixth source). Not needed: its bake is 0.02 s on a warm build (measured), and Play only starts on a warm
+  build; routing it through `pk()` still shows 'preparing' and the error text if it ever answers 202 or 500.
 - **Rework 12-18: all of Play's packs in the background, with dependencies.** The merge with main brought
   TOY-TRIG's three more packs fetched at Play entry; the first-use test then timed out at its 180 s Play wait
   because latch/trigger/trigger_loads (and a cold cocking) baked inside requests. The earlier decision "only the
