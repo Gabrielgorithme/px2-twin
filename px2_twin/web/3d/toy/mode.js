@@ -131,10 +131,34 @@ const NOTE_LOAD = (L) => !L.latched
       bolt shaft's radius ${L.R} mm (stow_kinematics' clearance and cycle_smooth.BOLT_SHAFT_R_MM, the timeline's rule). Push
       the lever further toward the stow stop.`;
 
-async function getJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res.json();
+// TOY-PLAY-FIX: a pack the server bakes in the background answers 202 {status: "baking", elapsed_s, expected_s,
+// retry_after_s} until it is on disk: ask again, say how far it is (progress), and give up with a clear error after
+// PACK_WAIT_S (or twice the expected bake time, if longer). A failed bake answers 500 with its reason. onWait(what,
+// state) is told each 202 and onWait(what, null) when the pack has come (several packs may bake at once).
+export const PACK_WAIT_S = 1800;
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+async function getPack(url, what, onWait = () => {}) {
+  const t0 = performance.now();
+  for (;;) {
+    const res = await fetch(url);
+    if (res.status !== 202) {
+      if (!res.ok) {
+        let why = `HTTP ${res.status}`;
+        try {
+          why = (await res.json()).detail || why;
+        } catch (_) { /* not JSON */ }
+        throw new Error(`the ${what} tables: ${why}`);
+      }
+      onWait(what, null);
+      return res.json();
+    }
+    const st = await res.json();
+    const waited = (performance.now() - t0) / 1000;
+    const limit = Math.max(PACK_WAIT_S, 2 * (st.expected_s || 0));
+    if (waited > limit) throw new Error(`the ${what} tables were still being baked after ${mmss(waited)} (server: ${st.by || "?"})`);
+    onWait(what, { ...st, elapsed_s: st.elapsed_s ?? waited });
+    await new Promise((r) => setTimeout(r, 1000 * Math.min(10, Math.max(0.5, st.retry_after_s || 2))));
+  }
 }
 
 // api: { S, host, canvas, camera, controls, pickAt, draw, setU, applyLive, useLive, endLive, build }
@@ -142,9 +166,22 @@ export async function enterPlay(api) {
   const { S } = api;
   if (S.contract?.kind !== "v1" || !S.payload?.samples?.length) throw new Error("Play needs the build's contract v1 timeline");
   const b = encodeURIComponent(api.build || "");
-  const [pack, lpack, latchPack, tpack, tlpack, railPack] = await Promise.all([getJson(`/api/twin/toy_pack?build=${b}&part=cocking`), getJson(`/api/twin/toy_pack?build=${b}&part=lever`),
-    getJson(`/api/twin/toy_pack?build=${b}&part=latch`), getJson(`/api/twin/toy_pack?build=${b}&part=trigger`), getJson(`/api/twin/toy_pack?build=${b}&part=trigger_loads`),
-    getJson(`/api/twin/toy_pack?build=${b}&part=bolt_rail`)]);
+  const progress = api.progress || (() => {});
+  // one 'preparing' line for every pack still baking: their names, the longest elapsed and the longest expected time
+  const waiting = new Map();
+  const onWait = (what, st) => {
+    if (st) waiting.set(what, st);
+    else waiting.delete(what);
+    if (!waiting.size) return;
+    const names = [...waiting.keys()];
+    const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
+    const el = Math.max(...[...waiting.values()].map((q) => q.elapsed_s || 0));
+    const ex = Math.max(...[...waiting.values()].map((q) => q.expected_s || 0));
+    progress(`Play: preparing… baking the ${list} tables on the server (once per build): ${mmss(el)}${ex ? ` of about ${mmss(ex)}` : ""}`);
+  };
+  const pk = (part, what) => getPack(`/api/twin/toy_pack?build=${b}&part=${part}`, what, onWait);
+  const [pack, lpack, latchPack, tpack, tlpack, railPack] = await Promise.all([pk("cocking", "cocking"), pk("lever", "lever"),
+    pk("latch", "latch"), pk("trigger", "trigger"), pk("trigger_loads", "trigger load"), pk("bolt_rail", "bolt rail")]);
   const lever = pack.manifest.lever;
   const linkage = makeLinkage(lever, pack.tables.stow);
   const P = leverTables(lpack);
@@ -836,7 +873,11 @@ export async function enterPlay(api) {
       reach.start = reach.min = reach.max = core.state.parts.lever.x;
       return core.state.parts.lever.x;
     },
-    onTarget: (t) => (loop.pending = t),
+    // TOY-PLAY-FIX: a pointer target that is not a finite angle (a ray from a canvas of zero size, a degenerate camera)
+    // is dropped: it would make the hand torque, then the lever angle, NaN until a Reset
+    onTarget: (t) => {
+      if (Number.isFinite(t)) loop.pending = t;
+    },
     onRelease: () => {
       // The hand lets go where it last was: a move not yet taken by a frame becomes the target of one last held
       // substep (also when the grab itself is still queued: the gesture ended before any frame ran), then the
