@@ -78,3 +78,30 @@ def main(write: bool = True) -> dict:
 
 if __name__ == "__main__":
     main(write="--dry" not in sys.argv)
+
+
+def results_entry(r, old: dict) -> dict:
+    """A study-results record of a 12-17 re-solve (fe_cock_results.json / fe_handle results), the 12-09 one kept."""
+    ra = r.get("reaction_audit") or {}
+    return dict(name=r["name"], key=r["key"], where=r["where"], mesh_set="px2_2026-12-17", n_nodes=int(r["n_nodes"]),
+                n_elements=int(r["n_elements"]), h=r["h"], h_at_peak=round(float(r["h_at_peak"]), 4),
+                peak_vm_MPa=round(float(r["peak_vm"]), 2), peak_at_B=[round(float(v), 3) for v in r["peak_at"]],
+                allowable_MPa=float(r["allowable"]), u=round(float(r["u"]), 4),
+                margin_SF=round(float(r["allowable"]) / float(r["peak_vm"]), 3), converged=bool(r["converged"]),
+                change_pct=round(float(r["change_pct"]), 2), convergence=r.get("convergence"),
+                peaks_by_pass=r["peaks_by_pass"], eq_err_pct=round(float(ra.get("equilibrium_error_pct") or 0.0), 6),
+                max_disp_mm=round(float(r["max_disp"]), 5), linear=bool(r["linear"]),
+                solve_s=round(float(r["solve_s"]), 1), mem_GB=round(float(r["mem_GB"]), 3),
+                source="LIMB-TWIN 12-18: docs/fe/cocking/plates1217.py (same loads, supports, material, mesh rule)",
+                superseded_12_09={k: v for k, v in old.items() if k != "superseded_12_09"})
+
+
+def record_cock() -> None:
+    """fe_cock_results.json: solves.outplate_v2_glb_rear_stop_e40 becomes the 12-17 solve (the registered field)."""
+    p = HERE / "fe_cock_results.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    s = d["solves"]["outplate_v2_glb_rear_stop_e40"]
+    if s["key"] == RES["outplate_v2_glb_rear_stop_e40_1217"]["key"]:
+        return
+    d["solves"]["outplate_v2_glb_rear_stop_e40"] = results_entry(fe.load(RES["outplate_v2_glb_rear_stop_e40_1217"]["key"]), s)
+    p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
