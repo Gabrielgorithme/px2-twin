@@ -510,7 +510,7 @@ export async function enterPlay(api) {
     syncLoad();
     // TOY-PERF: the fast path (only what moved is placed, the bow only when it changed) and, in the frame loop, the
     // render in this same frame; a forced redraw after something else changed the scene takes the full update
-    api.applyLive(live.payload, fullNext ? null : { fast: true, now: inFrame });
+    api.applyLive(live.payload, fullNext ? null : { fast: true, now: inFrame && !queueDraw });
     fullNext = false;
     hud = { theta, held: p.held, holder, latch: lt.cocked ? "cocked" : lt.latch, marks: view.marks };
     prof.time("toy.hud", () => hudTick(now, force));
@@ -550,6 +550,12 @@ export async function enterPlay(api) {
   let raf = 0;
   let paused = false; // tests drive frames with their own clock (toy.frame(dt))
   let testNow = 0;
+  // TOY-SHOT: a test's scripted frames may queue the GPU draw (the page's coalesced draw: one render when the test's call
+  // returns) instead of rendering each frame in place. Measured 12-18 on the headless software renderer with the PC at
+  // 100 % CPU: single draws of an unchanged scene (273 calls, 267k triangles, the same 24 buffer updates every frame, no
+  // new program or texture) blocked 1 to 144 s inside drawElements, hundreds of scripted frames per call. Everything a
+  // test reads (sample, HUD, state, scene placement) is computed before the draw; the page's own clock never sets it.
+  let queueDraw = false;
   let shownTime = "time 1×";
   let shownTTime = null;
   let shownSTime = null;
@@ -1132,6 +1138,9 @@ export async function enterPlay(api) {
     pause(on = true) {
       paused = on;
       lastT = null;
+    },
+    queueDraw(on = true) {
+      queueDraw = !!on;
     },
     frame: (dt, pointerDeg = null, trigDeg = null) => {
       if (pointerDeg !== null) loop.pending = pointerDeg;

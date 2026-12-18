@@ -248,7 +248,9 @@ def test_play_shot(twin_server):
         c.keep_visible()
         c.goto(f"{base}{PAGE}")
         c.wait(READY, 600)
-        c.js("PX2V.toy.pause(true)")
+        # the test clock, and its scripted frames queue the GPU draw (one render per call; see mode.js queueDraw: single
+        # software-GL draws of an unchanged scene blocked up to 144 s on a busy PC); every value read is computed before it
+        c.js("PX2V.toy.pause(true); PX2V.toy.queueDraw(true)")
 
         # ---------------------------------------------------- 1. T-port: replay.js against toy_shot_pack.replay
         port = {}
