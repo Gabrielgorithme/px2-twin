@@ -8,7 +8,8 @@ copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation /
 
 **Status: S12 passes the stacked run with the play the drawing allows (H7 bore on the m6 dowel, ≤ 0.008 mm): 453.0 MPa
 at the design-point loads (u 0.985); with 0.015 mm of play (a bore 0.007 mm over H7) it fails on three plates
-(476.3) and on the two-half sear (TWOHALF_RESULT). The SolidWorks MCP did not connect for the third session running
+(476.3) and **passes on the two-half sear, the spec's next fallback: 275.4 MPa (u 0.60), Ø7 boss 276.4**. Decided: the
+sear becomes two halves (each one 7075 piece: half the centre plate and its cheek), as the spec's fallback order says. The SolidWorks MCP did not connect for the third session running
 (CONNECT_TIMEOUT; SLDWORKS.exe is running), so Part B, the card and Part C are not done: DESIGN_LOCK §6 says stop with
 needs_human when the MCP stops answering.** Latch: LATCH_STATUS.
 
@@ -22,8 +23,8 @@ plate is part of the same piece); limit 460 MPa at 600 N.
 |---|---|---|---|
 | 3 plates, boss Ø6 × 0.12, hold 6.0, **play 0.008** (`todayboss12_half_h240_p120_y60_c008_v85`) | **453.0 / 411.2** (cheek interior to face − 0.35: 439.7) | **pass, u 0.985, margin 7.0 MPa** | simulated |
 | 3 plates, same, play 0.015 (`..._c015_v85`, session 3) | 476.3 / 500.4 | fails, u 1.035 | simulated |
-| **2 halves** split at y 0, boss Ø6 × 0.12, hold 6.0, play 0.015 (`monoboss12_half_h240_p120_y60_c015_v85_g2`) | MONO6 | MONO6V | simulated |
-| **2 halves**, boss **Ø7** × 0.12, hold 6.0, play 0.015 (`d7monoboss12_half_h240_p120_y60_c015_v85_g2`) | MONO7 | MONO7V | simulated |
+| **2 halves** split at y 0, boss Ø6 × 0.12, hold 6.0, play 0.015 (`monoboss12_half_h240_p120_y60_c015_v85_g2`) | **275.4 / 260.9** (centre-plate ring 184.2) | **pass, u 0.60, margin 185 MPa** (G3_NOTE) | simulated |
+| **2 halves**, boss **Ø7** × 0.12, hold 6.0, play 0.015 (`d7monoboss12_half_h240_p120_y60_c015_v85_g2`) | 276.4 / 276.5 (centre 178.0) | pass, u 0.60: the bigger boss buys nothing once the halves are one piece | simulated |
 | 3 plates, boss Ø7, play 0.015, at the v −1.00 loads (session 3) | 475.2 → ≈ 461 at v −0.85 (× 0.971) | fails (estimate) | simulated + estimate |
 
 - **Which play is the stacked case.** The pivot pin is a hardened ISO 8734 dowel, m6 (DESIGN_LOCK, dowel pins line),
@@ -40,6 +41,21 @@ plate is part of the same piece); limit 460 MPa at 600 N.
   raw CAD outlines (they fuse: 458.6 mm³ vs 458.3 for three plates) with only the thin acute wedges of the centre-only
   area trimmed; new tags end `_g2` and carry `geo_rev` in the cache key. SEAR-7075D's own `mono` rows came from the
   same code and may carry the same fault (idea, not this task's file).
+- **Why two halves help so much (−42 %, where SEAR-7075D's one-piece hub showed −7 %):** in the three-plate sear the
+  nose dowel and axle load only the cheeks, and the 7 mm centre plate is joined to them only by the Ø1.5 lock pin across
+  a 0.01 mm gap: its bore ring carries 33-36 MPa, i.e. nothing. The two cheeks' 1.75 mm carry the whole pivot reaction.
+  As one piece, each half's bore is 5.25 mm long and the centre part carries load (184 MPa at y 3.3). SEAR-7075D's
+  `mono` runs came from the geometry with the fuse fault (centre plate missing), which explains its small −7 %.
+- **Seam artefact in the g2 two-half runs:** one node row on y = 3.5 along the 19 mm where the centre and cheek outlines
+  coincide reads 500-1117 MPa (max at B(−200.40, 3.50, 7.11), 4.9 mm from the bore; 0.1-0.2 mm away it is 297 MPa).
+  The two simplified outlines differ there by 0.06-0.3 µm, so the mesh carries a near-coincident step on a wall that
+  the real half has flush (one contour); no duplicate nodes (not a crack). `geo_rev` 3 snaps the centre outline onto
+  the cheek's: G3_ROW. The bore's S12 is far from the seam.
+- The joint at y 0 is modelled closed and frictionless (the half model's symmetry plane): the halves are held together
+  by the lock pin, nose dowel and axle and kept from opening by the frame slot (side gap 0.05-0.08 per side after the
+  bosses are faced). Assumed; a bench check (blue on the joint after the 50 dry cycles) is added to Part D.
+- 25k row on the two halves (×517/600, linear on a contact model, estimate): von Mises 237 MPa (u 0.64 of 369.8), p1
+  225 MPa (u 0.61).
 - The 680 / 573 MPa spot at the Ø1.5 lock pin where it crosses the 0.01 mm plate gap (fused-pin artefact, as SEAR-7075D
   reported) appears in the three-plate runs, not in the two-half runs (no gap).
 
@@ -410,6 +426,23 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+Session 4:
+- **Sear split into two halves at y 0** (each half one 7075-T6 piece, 5.25 thick: half the centre plate's outline from
+  y 0 to 3.5, the cheek's from 3.5 to 5.25; same outlines, holes, lock pin, bosses Ø6 drawn 0.18). The spec's order
+  for a failing stacked S12: Ø7 boss (fails: ≈ 461 at the design point, estimate from 475.2), then the two-half sear
+  (passes: 275.4 MPa at play 0.015, u 0.60), then needs_human. Alternative kept open for Gabriel: the three plates as
+  drawn pass at the play H7/m6 allows (453.0 MPa, u 0.985, play ≤ 0.008), but by 7 MPa on one mesh and only if every
+  bore is in tolerance; the halves pass with 185 MPa to spare at 0.015. Cost: two parts instead of three, each with a
+  1.75 mm step milled from the other side (2 setups each, as JUDGEMENT.md priced it).
+- **Boss stays Ø6** on the two halves (Ø7: 276.4 vs 275.4 MPa, no gain).
+- **Play 0.008 is the drawing's stacked value, 0.015 is reported beside it** (ISO 286: Ø3 H7 0/+10 µm, m6 +2/+8 µm).
+  Not used to pass anything: the two-half design passes both.
+- **`mono` geometry fixed (geo_rev 2, 3)**, old mono result voided in `pivot3d.json`, tags `_g2` / `_g3` and the cache key
+  carry the revision, so no stale cache can be read for the new geometry.
+- **Part B not started: the SolidWorks MCP timed out for the third session** (SLDWORKS.exe 9104 is running; the MCP
+  server, not SolidWorks, does not connect). DESIGN_LOCK §6: stop with needs_human; Gabriel or the coordinator restarts
+  the MCP server.
+
 Session 3:
 - **Design point v −0.85 / rest −1.30** (lobe trim c 4.65, spring offset s −25.8, SEAR-7075D's lines). Alternatives
   screened on the 8 critical draws (table in "Session 3"): v −0.92 / −1.55 fails creep on draws 12 and 19 (4.03°);
@@ -465,13 +498,36 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    stiff reel: the Ø2 axle row fails; use a softer filament.**
 2. **Liner pull test** in a scrap channel, no glue: the force to pull the strip out radially (≥ 5 N: the whole liner at
    1000 g, estimate) and to shift its top sideways.
-3. **First sear cut as a test piece:** plates pinned, pivot bore line-reamed Ø3 H7, the pivot dowel as go gauge; bosses
+3. **First sear cut as a test piece (session 4: two halves):** halves pinned together (lock pin), pivot bore line-reamed
+   Ø3 H7 through both, the pivot dowel as go gauge; after the 50 dry cycles, blue on the y 0 joint to see it stayed
+   closed; bosses
    faced to the measured slot (0.05-0.08 per side); 50 dry cycles on the latch, then look at the bore edge and the nose
    seats.
 4. **At assembly:** pad filed to the 0.35-0.45 feeler gap, blue on both halves; trigger rest set on the eccentric bushes
    to −1.30° by the break angle (A6); grease on the pivot, boss faces and pad.
 
 ## Next steps
+
+Session 4 (handover to the session after Gabriel's answer / the MCP fix):
+
+1. **Part B** needs the SolidWorks MCP (timed out in sessions 1, 3 and 4). Working copy of the sear, the two trigger
+   halves and the assembly; edit list below; then `docs/cards/SEAR-CAD_edits.png`, needs_human for the exact edits
+   (with questions 1, 4, 5 if still open), Part C on the read-back.
+2. **Edit list as session 4 leaves it** (frame B; old → new). Sear: **two halves instead of three plates**: each half
+   = the centre plate's outline from y 0 to 3.5 and the cheek's outline from 3.5 to 5.25, one piece (the outlines as
+   they are; where they coincide, one contour); lock pin Ø1.5 through both halves; Ø2 axle hole and its R2.0 lug moved
+   to **B(−201.5269, 0.5578)**; lobe trim **c 4.65°**; Ø6.0 boss on each outer face drawn 0.18, faced at assembly
+   (0.05-0.08 per side, ≥ 0.12 left), edge break ≤ 0.1; pivot bore line-reamed Ø3 H7 through both halves pinned.
+   Trigger halves and liner: as session 3's list below (hook R25.221 / R29.221 / R38.221, ψ −29.97..−0.57; pad 0.55 at
+   B(−205.20, 2.21); rest −1.30°).
+3. **Latch ≥ 300 draws:** resume with `python docs/sear_cad/latch_cad.py run "wmc:l2cad_v-0.85_c4.65_s-25.8:-1.30:LAT_NEXT-300" 4`
+   (Bash `run_in_background`; done cases are skipped), then `latch_cad.py table` and `hand_a7.py`.
+4. **S12:** the two-half runs are in `pivot3d.json` (`*_g2`, `*_g3`); FINE_NEXT. After any `pivot3d.py` run, re-run
+   `python docs/sear_cad/s12_frd_readback.py` (it adds the 03:51 nominal run back).
+5. Rows still to re-run on the two halves (estimates now): S9 upper cheek and F3 nose-dowel hole edge (more material
+   at the cheek root, so lower or equal: estimate), the p3d compliance pair for the latch twin.
+
+### Next steps as session 3 left them (partly superseded by session 4's list above)
 
 Done in session 3: latch diagnosis, design point moved (v −0.85 / rest −1.30), 30 Wide draws pass, hook / stop_dyn /
 stop_ext / close_cad / hand_a7 / hook_fe re-run, Gate A (session 3) table. Left:

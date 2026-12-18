@@ -292,7 +292,9 @@ JOBS = [("todayboss", 0.24, 5.5, 0.0, 0.12, 0.0), ("todayboss12", 0.24, 6.0, 0.0
         # plate and its cheek, 5.25 thick, no 0.01 plate gap), the halves meeting at y 0 (in this half model the y 0
         # symmetry plane is that joint: frictionless, assumed closed, the halves clamped by the pins and the frame slot);
         # Ø6 and Ø7 bosses, stacked (boss 0.12, hold from 6.0, play 0.015); run with SEARCAD_P3D_AT=dp
-        ("monoboss12", 0.24, 6.0, 0.0, 0.12, 0.015), ("d7monoboss12", 0.24, 6.0, 0.0, 0.12, 0.015)]
+        ("monoboss12", 0.24, 6.0, 0.0, 0.12, 0.015), ("d7monoboss12", 0.24, 6.0, 0.0, 0.12, 0.015),
+        # second density of the two-half stacked run (bore band 0.16, ball 0.06 at the peak)
+        ("monoboss12", 0.16, 6.0, 0.0, 0.06, 0.015)]
 
 
 GEO_REV_MONO = int(os.environ.get("SEARCAD_P3D_GEO", "3"))   # 2 reproduces the session-4 _g2 runs (seam artefact)
