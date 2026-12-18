@@ -110,7 +110,7 @@ const NOTE_SEAM = (s) => `The release seam, as on the timeline (TWIN-SMOOTH): tw
 const NOTE_END = (dry, P) => dry
   ? `Dry fire: the baked run ends at ${(P.tEnd_s * 1e3).toFixed(2)} ms, where the model stops being valid
   (${P.pack.headline.ring_summary?.stop_reason_text || "its stop rule"}). <b>The bow's motion after that point is not modelled</b>:
-  ${P.pack.manifest.not_modelled_after_end} What you see after it is a display-only blend to the rest state, not a result.`
+  ${String(P.pack.manifest.not_modelled_after_end).replace(/\s*Play holds the last state and marks it\.?/, "")} What you see after it is a display-only blend to the rest state, not a result.`
   : `The ring-down's run ends at ${(P.tEnd_s * 1e3).toFixed(1)} ms (${P.pack.headline.ring_summary?.stop_reason_text || "its stop rule"}). From
   there to the rest state the drawing is a display blend (not a sim), like the timeline's loop back. ${P.pack.manifest.settle_note}.`;
 const NOTE_EFF = (P) => `Efficiency per shot: the shot sim's own number. BAL-03 is lumped, an <b>upper estimate</b>
@@ -249,6 +249,10 @@ export async function enterPlay(api) {
     },
   });
   const SHOT_SLOWS = SLOWMO.map((x) => 1 / x);
+  shot.onArrive = () => {
+    loadShown = null; // the bolt chip and the Load control say it at the next draw
+    drawn = null;
+  };
   let postShot = null; // nut and sear where the release replay left them after a shot, until the lever is grabbed again
   let shotNow = null; // what the last drawn frame showed of the shot
   let endMark = null; // { dry, key }: the end marker of the last run (kept until Reset / Cocked / the next break)
@@ -911,6 +915,7 @@ export async function enterPlay(api) {
     $("toy-load-mark").hidden = loaded || !!fired || L.ok;
     const c = $("toy-chip-bolt");
     c.textContent = !loaded ? "bolt: none" : `bolt: ${shot.loaded.gr} gr${comp ? " · computing…" : ready ? "" : " · loading"}`;
+    c.dataset.state = !loaded ? "none" : comp ? "computing" : ready ? "ready" : "loading";
     c.classList.toggle("warn", comp);
     c.classList.toggle("computing", comp);
   }
@@ -1085,6 +1090,15 @@ export async function enterPlay(api) {
         load: { disabled: $("toy-load").disabled, text: $("toy-load").textContent, markVisible: !$("toy-load-mark").hidden } },
     }),
     loadRule: () => loadRule(),
+    // the running shot drawn at toy time t (s) after the break (tests: Play against the timeline at the same shot time)
+    shotAt(tS) {
+      if (!fired || !shot.run || !shot.pack()) return null;
+      shot.run.t = tS;
+      shot.run.phase = "run";
+      drawn = null;
+      render();
+      return clone(live.sample);
+    },
     loadBolt: () => toggleLoad(),
     selectBolt: (gr) => selectBolt(gr),
     setEa: (ea) => setEa(ea),

@@ -144,15 +144,20 @@ export class ShotPlay {
     const key = keyOf(gr, ea);
     if (this.packs.has(key)) return null;
     if (this.fetching.has(key)) return this.fetching.get(key).promise;
-    const rec = { key, computing: !this.onGrid(gr, ea), cache: null, error: null };
+    // computing: the server bakes it (not on its background grid); null while the grid is not known yet (no pack here)
+    const rec = { key, computing: this.grid ? !this.onGrid(gr, ea) : null, cache: null, error: null };
     const promise = this.fetchPack(gr, ea).then((pack) => {
       rec.cache = pack.cache || null;
+      if (rec.computing === null) rec.computing = rec.cache === "baked";
       if (pack.manifest?.grid?.bolts && pack.manifest.grid.ea_kN !== undefined) this.grid = { ea: pack.manifest.grid.ea_kN, bolts: pack.manifest.grid.bolts };
       if (Math.abs(pack.manifest.ea_kN - ea) > 1e-9 || (gr === null ? pack.manifest.mode === "bolt" : pack.manifest.bolt_gr !== gr)) throw new Error(`pack ${pack.manifest.bolt_gr} gr / EA ${pack.manifest.ea_kN} is not the one asked for (${label(gr)}, ${ea})`);
       this.packs.set(key, preparePack(pack, this.C));
     }).catch((e) => {
       rec.error = String(e.message || e);
-    }).finally(() => this.fetching.delete(key));
+    }).finally(() => {
+      this.fetching.delete(key);
+      if (this.onArrive) this.onArrive(key);
+    });
     this.fetching.set(key, { promise, computing: rec.computing });
     this.log.push(rec);
     return promise;
