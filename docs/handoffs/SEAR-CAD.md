@@ -72,6 +72,8 @@ beside where it matters), Wide Monte Carlo for the latch rows.
 | Hook channel end, liner 2× stiff: 600 N (1199 N) / 408 N (894 N), deep | 460 / 369.8 MPa | 448 / 334 | — | not run | pass, u 0.97 / 0.90 | simulated (FE per 1000 N × stop force) |
 | Hook channel end, fast pull 2 ms (ψ −7.94), 600 / 408 N stiff | 460 / 369.8 MPa | 396 / 295 (433.2 per 1000 N, conv. +3.2 %) | — | not run | pass, u 0.86 / 0.80 | simulated; the 2 ms is assumed (estimate 0.88-1.13 ms puts the contact inside the deep row) |
 | Hook, fast pull 2 ms with a stiffer liner | 460 MPa | passes up to a stop force of 1062 N, i.e. a liner ≈ 1.45× the stiff reel; at 1.65× 482 MPa | — | not run | sensitivity: only the two assumed extremes together fail | simulated + hand |
+| Hook above the cheek-band cut (centre band, 2D × 1.5), 600 N start / deep / fast pull | 460 MPa | 18 / 23 / 42 | — | 20 / 21 | pass | simulated + hand factor |
+| Hook: 2.94 neck / trigger pivot bore, 600 N (start..fast pull) | 460 MPa | 105-130 / 42-43 | — | 100-114 / 42-43 | pass, u ≤ 0.29 | simulated (2D) |
 | Hook clearances: centre plate / cheeks S3 | ≥ 0.2 mm | 1.205 / 1.427 | 0.929 / 1.151 | 0.84 (S3) / 0.56 | pass | simulated sweeps (`hook.py`) + stack |
 | Hook vs bush S2 / open rest (any trigger) | ≥ 0.2 mm | 0.575 / 0.525 | 0.299 / 0.249 | 0.61 / 0.54 → 0.33 / 0.26 | pass, 0.05 mm | simulated + stack |
 | Hook: nut sweep, coil, leg, Tensioner, pin C | ≥ 0.2 mm | 1.671 / 16.08 / 10.58 / 17.60 / 23.63 | − 0.276 | 2.38 / 16.0 / 10.5 / 17.8 / 23.7 | pass | simulated |
@@ -261,5 +263,16 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    resumes (rows in `audit_out/sear_cad/rows_d2_7075.jsonl`, done cases skipped); then `table`. Then the p3d nominal
    pair (`SEARCAD_COMP=p3d SEARCAD_P3D_RUN=<tag> ... run nom:...`) and the per-draw rest variant.
 3. **Hook FE:** `python docs/sear_cad/hook_fe.py --coarse` re-reads `scratch/searcad_hookfe_ckpt.json`.
-4. Fill the pending Gate A rows, then Part B (working copy, needs the SolidWorks MCP), the card
-   `docs/cards/SEAR-CAD_edits.png`, Part C, and the final table.
+4. Fill the pending Gate A rows, then Part B (working copy, needs the SolidWorks MCP: it did not connect in session 1),
+   the card `docs/cards/SEAR-CAD_edits.png`, Part C, and the final table.
+5. **Part B edit list as Gate A leaves it** (frame B; convert to each part's sketch frame on the working copy; old → new):
+   - sear cheeks (both): Ø2 axle hole B(−201.8449, 0.6459) → B(−201.3823, 0.5178) and the R2.0 lug outline round it
+     moved with it; lobe trim to c 5.49° (latch 5.49°); Ø6.0 boss on each outer face round the pivot bore, drawn 0.18
+     (faced at assembly to 0.05-0.08 per side, ≥ 0.12 left), edge break ≤ 0.1, no chamfer (Ø7 × 0.18 if S12's stacked
+     run fails); drawing notes: pivot bore line-reamed Ø3 H7 with the three plates pinned, sear bare (per answers 4, 5);
+   - trigger halves (both): the hook from `docs/sear_cad/hook.json` (`outline_body_B`, channel R25.339 / floor
+     R29.339 / backing R38.339, ψ −29.68..−0.35 about B(−215.89, 6.00), 3.5 deep per half, full-round Ø4 ends, belly
+     bottom edge from B(−182.58, −14.99) (2.0 below the backing's outer corner B(−182.581, −12.985)) to B(−208.0, −10.8),
+     R1.5 re-entrant corners, cheek band cut at z_B −0.3 (ψ −15.98°), lips 1.2); close-stop pad drawn 0.40 conforming
+     to the cheek edge at B(−205.10, 2.49) (the trigger edge grown 0.40 within 1.5 mm of that point, as `close_cad.py` builds it); trigger rest −1.55°;
+   - liner part: TPU 4.0 × 7.0 arc on R25.339..R29.339, ψ −29.68..−0.35, R2.0 ends.
