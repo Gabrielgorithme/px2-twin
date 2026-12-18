@@ -63,7 +63,7 @@ Stacked = Wide linear 0.276 mm for every clearance between trigger and sear; Wid
 | R3 engagement | 0.8-1.0 mm | 0.899 | 0.832-0.938 (28 draws) | 0.908; 0.841-0.938 | pass, 0.032 mm (19 / 22: artefact, item 1) | simulated |
 | Wide corners, common cutter offset ±0.05 | rows above | running (queued after the 30 draws) | — | pass at v −1.00 (corner) / no effect (cut) | open, expected unchanged | simulated |
 | Latch loads, 600 N μ0.30 | — | N_ns 1067.3, N_st 446.1 N; pivot reaction 1281 N | — | 1090.0 / 471.3, 1319 N; 1012.4 / 427.7, 1274 | −2.9 % on the pivot vs session 1 | simulated (twin) + hand (sum) |
-| S12 pivot bore, 600 N, boss 0.15, face-following mask (3.70 ≤ y ≤ 5.20 from the mid-plane) | 460 MPa | **437.4 at the v −1.00 loads** (bounding; at v −0.85 ≈ 425 by the pivot reaction ratio 0.971) | **boss 0.12 + hold 6.0 + play 0.008: 462.2 (p1 407.9) at the v −1.00 loads → fails by 2.2 MPa; ≈ 449 at v −0.85 (estimate, u 0.98)**; **play 0.015: 484.1 (p1 506.8) → fails by 24 MPa, ≈ 470 at v −0.85 (estimate, fails)**; the Ø7 boss (spec's first fallback) and the play-0.015 case at the v −0.85 loads queued | 412.1 (face mask, 7075D) / estimate 427 (session 1) | nominal pass, u 0.95 (0.92 at v −0.85); **stacked fails at the bounding loads**, open at v −0.85 | simulated (CalculiX 3D, Winder result of 03:51 read back from its .frd, `s12_frd_readback.py` → `pivot3d.json` runs[`..._frd0351`]; one density h 0.24 / ball 0.12; equilibrium x, z within 0.4 %) |
+| S12 pivot bore, 600 N, boss 0.15, face-following mask (3.70 ≤ y ≤ 5.20 from the mid-plane) | 460 MPa | **437.4 at the v −1.00 loads** (bounding; at v −0.85 ≈ 425 by the pivot reaction ratio 0.971) | **boss 0.12 + hold 6.0 + play 0.008: 462.2 (p1 407.9) at the v −1.00 loads → fails by 2.2 MPa; ≈ 449 at v −0.85 (estimate, u 0.98)**; **play 0.015: 484.1 (p1 506.8) → fails by 24 MPa, ≈ 470 at v −0.85 (estimate, fails)**; **boss Ø7 (spec's first fallback), play 0.015: 475.2 (−1.8 %) → fails, ≈ 461 at v −0.85 (estimate)**; the play-0.015 case at the v −0.85 loads: see A4 (session 3) | 412.1 (face mask, 7075D) / estimate 427 (session 1) | nominal pass, u 0.95 (0.92 at v −0.85); **stacked fails at the bounding loads**, open at v −0.85 | simulated (CalculiX 3D, Winder result of 03:51 read back from its .frd, `s12_frd_readback.py` → `pivot3d.json` runs[`..._frd0351`]; one density h 0.24 / ball 0.12; equilibrium x, z within 0.4 %) |
 | S12 at 25k (517 N), F3's measure | 369.8 MPa | p1 259.5 (u 0.70), von Mises 377.0 (u 1.02) at v −1.00; at v −0.85 ≈ 252 / 366 (u 0.68 / 0.99) | pending | estimate 250 / 368 | **pass on p1 (session-1 decision), at the line on von Mises** | simulated × 517/600 (linear), v −0.85 estimate |
 | S9 upper cheek, 600 N | 460 MPa | ≈ 384 (374.4 × 1.026, N_ns like for like) | +≈ 5 % | ≈ 392 / 374 | pass, u 0.83 | estimate |
 | F3 nose-dowel hole edge, 25k | 369.8 MPa | ≈ 321 (312.6 × 1.026) | — | ≈ 328 / 313 | pass, u 0.87 | estimate |
@@ -420,15 +420,18 @@ stop_ext / close_cad / hand_a7 / hook_fe re-run, Gate A (session 3) table. Left:
    (Bash `run_in_background`, not nohup), then `latch_cad.py table` and `hand_a7.py` (drop row reads the Wide floor).
    ≈ 30-110 s a case with 4 workers on a busy PC: ≈ 4 h for the 600 cases. Session 3 stopped it at the count in the
    result block. Then the p3d nominal pair and the per-draw rest variant (A6).
-2. **S12:** nominal done (437.4 MPa, read back from the finished 03:51 Winder result: tools/fe's own path could not
-   read it because the mesh is not deterministic, 63 982 vs 64 093 nodes on a re-mesh, so `s12_frd_readback.py` reads
-   the .frd's own nodes and elements). The stacked pair was queued at 05:40:
-   `python docs/sear_cad/pivot3d.py todayboss12_half_h240_p120_y60_c008 todayboss12_half_h240_p120_y60_c015`
-   (checkpoint `scratch/searcad_pivot3d_ckpt.json`; the axle is pinned to v −1.00 on purpose, see Decisions). **That
-   script rewrites `pivot3d.json` from what it read at its start: run `python docs/sear_cad/s12_frd_readback.py` again
-   after it.** Then `pivot3d.py disp`. If a stacked run exceeds 460 (7075D's ×1.10 says ≈ 467-481 at v −1.00, ≈ 467 at
-   v −0.85 by the reaction ratio): the boss Ø7 × 0.18 (add a `todayboss7` variant: the spec's first fallback), then the
-   two-half sear, then needs_human. A second density of the nominal run is still owed (two-density rule).
+2. **S12 (the open Gate A row).** Done: nominal 437.4 (pass); stacked at the v −1.00 loads: play 0.008 462.2, play 0.015
+   484.1, Ø7 boss play 0.015 475.2 MPa (all fail 460); the stacked Ø6 play-0.015 run at the v −0.85 loads
+   (`SEARCAD_P3D_AT=dp`, tag `todayboss12_half_h240_p120_y60_c015_v85`) — result in A4 (session 3) if it landed. Left,
+   in the spec's order: (a) the Ø7 boss at the v −0.85 loads (`SEARCAD_P3D_AT=dp python docs/sear_cad/pivot3d.py
+   d7todayboss12_half_h240_p120_y60_c015_v85`, add the job to JOBS first: the dp mode only renames tags); (b) the
+   two-half sear split at y 0 (a new `geo` variant: two half plates, each with its own cheek and half the centre plate,
+   joined only by the pins); (c) if both fail: needs_human with the options (all 7075), picture: S12 against 460.
+   Note the peak sits at y ≈ 5.15, 0.2 mm inside the cheek face, where the pin tilts between the cheeks' load and the
+   frame plate's hold: the play, not the boss diameter, drives it (+22 MPa from 0.008 to 0.015, −9 MPa for Ø6 → Ø7).
+   **`pivot3d.py` rewrites `pivot3d.json` from what it read at its start, so after any run: `python
+   docs/sear_cad/s12_frd_readback.py` again, and re-run `pivot3d.py <tags>` for every cached tag (checkpoint, no
+   solve) so all runs are in the file.** A second density of the nominal run is still owed.
 3. **Part B** (needs the SolidWorks MCP, which timed out in sessions 1 and 3), the card `docs/cards/SEAR-CAD_edits.png`,
    Part C, the final table.
 4. **Part B edit list as Gate A (session 3) leaves it** (frame B; convert to each part's sketch frame on the working copy; old → new):
