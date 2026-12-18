@@ -124,6 +124,28 @@ def test_fine_texture_split_round_trip_and_idempotent(tmp_path, monkeypatch):
     assert "fine2" not in names1 and (tmp_path / "one" / names1["fine"]).read_bytes() == fine.tobytes()
 
 
+def test_coarse_texture_split_round_trip(tmp_path, monkeypatch):
+    """LIMB-TWIN: a coarse texture over FINE_SPLIT_BYTES is written as coarse + coarse2 (vertices split at ceil(n/2)),
+    the lite vertex prefix stays in the first file, and the loader joins both (the 12-17 plates: 50.1 and 64.2 MB)."""
+    ratio = 8
+    pa, pb, pc = _make_synthetic_family(n_verts=80, ratio=ratio)
+    S_all, starts = MV.concat_paths([pa, pb, pc], ratio)
+    enc = MV.encode_two_level(S_all, ratio, eps=0.005 * 455.0 / (1.5 * 350.0), vm_check=True)
+    coarse = np.ascontiguousarray(enc["coarse"])
+    n_v, row_bytes = int(coarse.shape[0]), int(coarse[:1].nbytes)
+    monkeypatch.setattr(MV, "FINE_SPLIT_BYTES", coarse.nbytes - 1)
+    key, names = MV.pack_content(enc, tmp_path)
+    assert key == MV.moving_content_key(enc) and names["coarse2"] == f"mv_{key}.coarse2.rgba16f"
+    k_v = (n_v + 1) // 2
+    b1, b2 = (tmp_path / names["coarse"]).read_bytes(), (tmp_path / names["coarse2"]).read_bytes()
+    assert len(b1) == k_v * row_bytes and b1 + b2 == coarse.tobytes()
+    axis = {k: int(v) for k, v in enc["meta"].items() if k in ("n_coarse", "window", "n_rows", "ratio", "n_fine", "max_windows")}
+    back = MV.load_moving_encoded(tmp_path / names["coarse"], tmp_path / names["fine"], tmp_path / names["row"], axis)
+    assert np.array_equal(back["coarse"], coarse)
+    for q in (float(starts[0] + 2.5), float(starts[2] + 1)):
+        assert np.array_equal(MV.decode(back, q), MV.decode(enc, q))
+
+
 def test_real_moving_files_under_50mb_and_fine2_served():
     """DESIGN_LOCK: committed files stay under 50 MB; the MidPlate field's split fine texture is served whole."""
     client = TestClient(app)

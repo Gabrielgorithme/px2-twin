@@ -320,13 +320,19 @@ def test_inertia_scaled_by_half_and_two_moves_no_held_value(pack, tables, latche
     r1 = _slow_pull(tables, scheme)
     angles = np.linspace(0.1, m["build"]["sear_break_deg"] - 0.05, 20)
     f1 = _read(r1, angles)
+    # Compare only held values: points where the base hold (finger) force is above 0.2 N (2 x TGRID_N). Near the
+    # break the hold force runs out, and a half-inertia trigger may let go a hair earlier (within the break lattice),
+    # reading 0 against ~0.14 N. Gabriel approved this cut-off on 12-18 ("Ok" to option (a), LIMB-TWIN decision 41);
+    # the 0.1 N tolerance is unchanged. On p2_sized (crown + TPU root) it keeps 19 of the 20 points.
+    held = f1 > 2 * TGRID_N
+    assert int(held.sum()) >= 19, f1
     b1 = next(e for e in r1["events"] if e["event"] == "break")["x"]
     for k in (0.5, 2.0):
         Tk = replace(tables, I=tables.I * k)
         assert _limit(Tk, scheme, q) == base
         rk = _slow_pull(tables, scheme, I_scale=k)
         assert abs(next(e for e in rk["events"] if e["event"] == "break")["x"] - b1) / M.D2R <= q
-        assert float(np.max(np.abs(_read(rk, angles) - f1))) <= TGRID_N
+        assert float(np.max(np.abs(_read(rk, angles)[held] - f1[held]))) <= TGRID_N
     assert lim["break_lattice_deg"] == m["build"]["sear_break_deg"]
 
 

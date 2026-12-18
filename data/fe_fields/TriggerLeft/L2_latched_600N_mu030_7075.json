@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "TriggerLeft#1",
- "mesh_set": "px2_2026-12-14",
- "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
- "n_vertices": 2576,
+ "mesh_set": "px2_2026-12-17",
+ "glb_sha256": "2fccaca83cac10274a53206ab67f08e64b03195ce9355dc7a50387724a20d8ae",
+ "n_vertices": 2549,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "612be83c70ba55bc4d1f25df127f463f6f9548134b540a1b3c3e268f0d2bb3dc",
+ "vertices_sha256": "2ea238c3ec863bdf327d0bc0e54cc935f457ad9c40045bff3563ba5b145bdac3",
  "load_case": "L2_latched_600N_mu030_7075",
  "case_group": "latched",
  "load_applied": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
@@ -35,52 +35,52 @@
   {
    "region": "+y \u00d81 dowel blind-hole flat bottom corner (backstop bound)",
    "at_B": [
-    -197.578,
+    -197.483,
     4.552,
-    -0.905
+    -0.649
    ],
    "radius_mm": 0.6,
    "reason": "Flat-bottomed \u00d81 blind hole corner (y=+4.70) in dowel-bound study; unrounded internal corner listed under not_converged.",
    "vertices": [
-    141,
-    150,
     151,
-    152,
-    153,
-    1794,
-    1795,
-    1796,
-    1797,
-    1798,
-    1799,
-    1807,
-    1808,
-    1809,
-    1810,
-    1811,
-    1812,
-    1829,
-    1830,
-    1831,
-    1832
+    160,
+    161,
+    162,
+    163,
+    1754,
+    1755,
+    1756,
+    1757,
+    1758,
+    1759,
+    1767,
+    1768,
+    1769,
+    1770,
+    1771,
+    1772,
+    1789,
+    1790,
+    1791,
+    1792
    ]
   },
   {
    "region": "+y pocket K-fillet at the end of the bonded block-seat patch",
    "at_B": [
-    -198.92,
+    -198.813,
     3.28,
-    -1.8
+    -1.562
    ],
    "radius_mm": 0.6,
    "reason": "The bonded seat patch ends at |y| = 3.25 mm on the R0.60 K-fillet: boundary-condition corner, 80.0 -> 92.2 MPa (h_pocket 0.56 -> 0.28 mm), not quoted.",
    "vertices": [
-    1432,
-    1698,
-    1700,
-    1704,
-    1742,
-    1743
+    1416,
+    1658,
+    1660,
+    1664,
+    1702,
+    1703
    ]
   }
  ],
@@ -96,16 +96,16 @@
  "governing_peak": {
   "fe_vm_MPa": 200.04,
   "fe_at_B": [
-   -200.091,
+   -199.965,
    0.837,
-   -3.095
+   -2.873
   ],
   "twin_vm_MPa": 200.04,
   "twin_u": 0.3977,
   "twin_at_B": [
-   -200.029,
+   -199.904,
    -0.0,
-   -3.071
+   -2.848
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
@@ -113,9 +113,9 @@
  "part_max": {
   "vm_MPa": 200.04,
   "at_B": [
-   -200.029,
+   -199.904,
    -0.0,
-   -3.071
+   -2.848
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -133,19 +133,50 @@
   "peak_value_diff_pct": 0.0,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": true,
-  "n_matching_points": 34,
-  "n_surface_points": 2568,
+  "n_matching_points": 28,
+  "n_surface_points": 2451,
   "max_rel_diff_pct": 0.02,
   "p95_rel_diff_pct": 0.02,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.08
+  "max_vertex_to_fe_mm": 1.157
+ },
+ "translate_B": [
+  0.239458,
+  0.0,
+  0.036648
+ ],
+ "rotate_B": {
+  "R": [
+   [
+    0.999902527,
+    1.55e-07,
+    -0.013961999
+   ],
+   [
+    -1.53e-07,
+    1.0,
+    1.25e-07
+   ],
+   [
+    0.013961999,
+    -1.23e-07,
+    0.999902527
+   ]
+  ],
+  "about": [
+   -213.384044,
+   2.726601,
+   -11.168194
+  ],
+  "deg": 0.8,
+  "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (79 % of vertices): 0.800 deg, residual median 0.00003 mm (SEAR-BUSH Angle4 turn of the trigger group; TRIG-STOCK reshaped the trigger (spring channel, keyhole slot): 18 % of its 12-17 vertices lie > 0.1 mm off the earlier trigger, the nearest 2.06 mm from the governing peak)"
  },
  "unmasked_part_max": {
   "vm_MPa": 200.04,
   "at_B": [
-   -200.029,
+   -199.904,
    -0.0,
-   -3.071
+   -2.848
   ],
   "n_masked_vertices": 27
  }

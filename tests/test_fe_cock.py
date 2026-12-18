@@ -131,7 +131,10 @@ def test_outplate_governing_peak_is_the_converged_rear_flank():
     assert s["u"] == pytest.approx(0.50, abs=0.005)
     e = next(e for e in _entries() if e["part"] == "SliderBody_OutPlateV2#1")
     assert "137.86" in e["governing_peak_note"] and "rear slot flank" in e["governing_peak_note"]
-    assert e["peak_note"].startswith("pivot-bore peak 119.1")
+    # LIMB-TWIN 12-18 pin old -> new: the field is re-solved on the 12-17 plate (aa3c84f446506585); its highest value
+    # outside the masked flank is now the boss corner beside the held moved stop hole (inside clamp_skip), and its
+    # governing peak the front flank 125.4 MPa (was: "pivot-bore peak 119.1" on e6f80d901bc044cb)
+    assert e["peak_note"].startswith("12-17 plate (aa3c84f446506585)") and "125.4 MPa" in e["peak_note"]
     for nc in e["not_converged"]:
         assert "sharp CAD corner" not in nc["where"] and "rear slot flank" in nc["where"]
         assert "33468b247a7614d1" in nc["note"]

@@ -1,0 +1,26 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "bush_pull45_1217": {
+   "slot": "bush_pull45_1217",
+   "key": "18938a2e48474e7b",
+   "name": "bush_pull45_1217",
+   "where": "winder",
+   "peak_vm": 15.66757079986055,
+   "peak_at": [
+    -221.17111295906875,
+    11.700359814826058,
+    5.836856942151076
+   ],
+   "u": 0.031148252087197913,
+   "allowable": 503.0,
+   "converged": false,
+   "change_pct": 19.356076481812952,
+   "equilibrium_error_pct": 1.0927091046243056e-09,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-18T07:56:26"
+  }
+ }
+}

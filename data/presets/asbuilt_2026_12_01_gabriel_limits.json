@@ -13,7 +13,8 @@
     "secondary_post_B": [
       -188.187,
       27.677
-    ]
+    ],
+    "root_model": "rigid"
   },
   "carriage": {
     "zR": 6.0,

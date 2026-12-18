@@ -168,10 +168,21 @@ def build_leftcam_B(
 
 def _cam_group_shifts() -> tuple[np.ndarray, np.ndarray]:
     """translate_B of LeftCam#1 and MirrorLeftCam#1 from manifest.d/FE-CAM.json (first LeftCam entry)."""
+    ent, mir = _cam_group_entries()
+    return np.asarray(ent.get("translate_B", [0.0, 0.0, 0.0]), float), np.asarray(mir.get("translate_B", [0.0, 0.0, 0.0]), float)
+
+
+def _cam_group_entries() -> tuple[dict, dict]:
     man = json.loads((REPO / "data" / "fe_fields" / "manifest.d" / "FE-CAM.json").read_text(encoding="utf-8"))
     ent = next(e for e in man["entries"] if e["part"] == "LeftCam#1")
     mir = next((m for m in ent.get("mirror_parts", []) if isinstance(m, dict) and m["part"] == "MirrorLeftCam#1"), {})
-    return np.asarray(ent.get("translate_B", [0.0, 0.0, 0.0]), float), np.asarray(mir.get("translate_B", [0.0, 0.0, 0.0]), float)
+    return ent, mir
+
+
+def _off_placement(v: np.ndarray, target: dict) -> np.ndarray:
+    """Twin vertices with the target's field placement taken off (rotate_B, LIMB-TWIN 12-18, then translate_B)."""
+    from tools.fe import twin
+    return twin._unplace(v, twin._rotation(target.get("rotate_B")), target.get("translate_B"))
 
 
 def check_geometry_and_mirror() -> dict:
@@ -214,11 +225,14 @@ def check_geometry_and_mirror() -> dict:
     # FE-EXPORT Decision 4/13: on px2_2026-12-07_final the cam group sits rigidly shifted from px2_2026-12-04 (each side
     # by its own translate_B in manifest.d/FE-CAM.json, 0.05 mm in -y on both); the mirror relation is a property of the
     # shapes, so each side's recorded shift is taken off before comparing (zero when the manifest has none).
+    # LIMB-TWIN 12-18: on px2_2026-12-17 each side is also turned (rotate_B, LIMB-PATH's cam re-pose): the whole
+    # placement is taken off, so the bounds are those of the placed-back vertices.
     sh_left, sh_right = _cam_group_shifts()
-    v_left = np.asarray(m_left.vertices, dtype=float) - sh_left
-    v_right = np.asarray(m_right.vertices, dtype=float) - sh_right
-    lb = np.asarray(m_left.bounds, dtype=float) - sh_left
-    rb = np.asarray(m_right.bounds, dtype=float) - sh_right
+    ent_l, ent_r = _cam_group_entries()
+    v_left = _off_placement(np.asarray(m_left.vertices, dtype=float), ent_l)
+    v_right = _off_placement(np.asarray(m_right.vertices, dtype=float), ent_r)
+    lb = np.array([v_left.min(0), v_left.max(0)])
+    rb = np.array([v_right.min(0), v_right.max(0)])
     v_right_mir = v_right.copy()
     v_right_mir[:, 1] *= -1.0
     d_mir, _ = cKDTree(v_left).query(v_right_mir)

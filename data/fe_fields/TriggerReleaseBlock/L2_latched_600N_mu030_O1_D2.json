@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "TriggerReleaseBlock#1",
- "mesh_set": "px2_2026-12-14",
- "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
+ "mesh_set": "px2_2026-12-17",
+ "glb_sha256": "2fccaca83cac10274a53206ab67f08e64b03195ce9355dc7a50387724a20d8ae",
  "n_vertices": 242,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "33f6ac85e7c4247177e7e3eea3eaa35b84b5572882ca693d9c00c23a4f35d1ec",
+ "vertices_sha256": "f22b882a3e307372d14fc619ad9c91390997db2ce677dce8fb2192c380cba50d",
  "load_case": "L2_latched_600N_mu030_O1_D2",
  "case_group": "latched",
  "load_applied": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
@@ -44,16 +44,16 @@
  "governing_peak": {
   "fe_vm_MPa": 179.4,
   "fe_at_B": [
-   -197.96,
+   -197.874,
    -1.71,
-   -0.323
+   -0.072
   ],
   "twin_vm_MPa": 179.05,
   "twin_u": 0.356,
   "twin_at_B": [
-   -197.96,
+   -197.874,
    -1.71,
-   -0.322
+   -0.071
   ],
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
@@ -63,9 +63,9 @@
  "part_max": {
   "vm_MPa": 111.76,
   "at_B": [
-   -197.582,
+   -197.485,
    -3.5,
-   -1.098
+   -0.842
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -85,9 +85,40 @@
   "peak_projected_to_vertex": false,
   "n_matching_points": 6,
   "n_surface_points": 236,
-  "max_rel_diff_pct": 0.0,
-  "p95_rel_diff_pct": 0.0,
+  "max_rel_diff_pct": 0.01,
+  "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.052
+ },
+ "translate_B": [
+  0.088161,
+  0.0,
+  0.249879
+ ],
+ "rotate_B": {
+  "R": [
+   [
+    0.999902511,
+    0.0,
+    -0.013963116
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.013963116,
+    0.0,
+    0.999902511
+   ]
+  ],
+  "about": [
+   -198.035355,
+   0.0,
+   -0.438771
+  ],
+  "deg": 0.8001,
+  "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (100 % of vertices): 0.800 deg, residual median 0.00000 mm (SEAR-BUSH Angle4 turn of the trigger group)"
  }
 }

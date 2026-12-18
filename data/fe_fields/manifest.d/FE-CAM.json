@@ -7,10 +7,36 @@
      "part": "MirrorLeftCam#1",
      "mirror_y": true,
      "translate_B": [
-      -0.004616,
-      -0.050211,
-      0.083077
-     ]
+      -0.216299,
+      -0.932854,
+      0.083018
+     ],
+     "rotate_B": {
+      "R": [
+       [
+        0.999986764,
+        0.005145025,
+        -6.215e-06
+       ],
+       [
+        -0.005145025,
+        0.999986764,
+        2.923e-06
+       ],
+       [
+        6.23e-06,
+        -2.891e-06,
+        1.0
+       ]
+      ],
+      "about": [
+       -59.700519,
+       -83.386722,
+       24.238432
+      ],
+      "deg": 0.2948,
+      "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh: 0.295 deg, residual median 0.0007 mm, p99 0.001 mm (MirrorLeftCam at full draw on LIMB-PATH's limb)"
+     }
     }
    ],
    "fe_key": "134aaa058208425e",
@@ -99,12 +125,38 @@
    "display_mesh": false,
    "peak_to_nearest_vertex": true,
    "translate_B": [
-    -0.004616,
-    -0.049784,
-    0.083079
+    -0.214378,
+    0.834664,
+    0.082985
    ],
-   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
-   "cam": "Gabriel's edited LeftCam, 12-13 17:02 (FE-1212 trial 13); trial 18's step 10 not applied"
+   "translate_note": "LIMB-TWIN 12-18 (coordinator decision (a)): in px2_2026-12-17 the part sits where it was turned rigidly, shape unchanged; the field is placed by rotate_B then translate_B (old translate_B composed in), not re-solved. Before: FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
+   "cam": "Gabriel's edited LeftCam, 12-13 17:02 (FE-1212 trial 13); trial 18's step 10 not applied",
+   "rotate_B": {
+    "R": [
+     [
+      0.999986764,
+      -0.005145145,
+      -7.478e-06
+     ],
+     [
+      0.005145145,
+      0.999986764,
+      -4.68e-06
+     ],
+     [
+      7.502e-06,
+      4.642e-06,
+      1.0
+     ]
+    ],
+    "about": [
+     -59.365161,
+     83.023853,
+     24.212577
+    ],
+    "deg": 0.2948,
+    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh: 0.295 deg, residual median 0.0008 mm, p99 0.001 mm (LeftCam at full draw on LIMB-PATH's limb)"
+   }
   },
   {
    "part": "LeftCam#1",
@@ -113,10 +165,36 @@
      "part": "MirrorLeftCam#1",
      "mirror_y": true,
      "translate_B": [
-      -0.004616,
-      -0.050211,
-      0.083077
-     ]
+      -0.216299,
+      -0.932854,
+      0.083018
+     ],
+     "rotate_B": {
+      "R": [
+       [
+        0.999986764,
+        0.005145025,
+        -6.215e-06
+       ],
+       [
+        -0.005145025,
+        0.999986764,
+        2.923e-06
+       ],
+       [
+        6.23e-06,
+        -2.891e-06,
+        1.0
+       ]
+      ],
+      "about": [
+       -59.700519,
+       -83.386722,
+       24.238432
+      ],
+      "deg": 0.2948,
+      "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh: 0.295 deg, residual median 0.0007 mm, p99 0.001 mm (MirrorLeftCam at full draw on LIMB-PATH's limb)"
+     }
     }
    ],
    "fe_key": "7d722f28235479d0",
@@ -205,12 +283,38 @@
    "display_mesh": false,
    "peak_to_nearest_vertex": true,
    "translate_B": [
-    -0.004616,
-    -0.049784,
-    0.083079
+    -0.214378,
+    0.834664,
+    0.082985
    ],
-   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
-   "cam": "Gabriel's edited LeftCam, 12-13 17:02 (FE-1212 trial 13); trial 18's step 10 not applied"
+   "translate_note": "LIMB-TWIN 12-18 (coordinator decision (a)): in px2_2026-12-17 the part sits where it was turned rigidly, shape unchanged; the field is placed by rotate_B then translate_B (old translate_B composed in), not re-solved. Before: FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
+   "cam": "Gabriel's edited LeftCam, 12-13 17:02 (FE-1212 trial 13); trial 18's step 10 not applied",
+   "rotate_B": {
+    "R": [
+     [
+      0.999986764,
+      -0.005145145,
+      -7.478e-06
+     ],
+     [
+      0.005145145,
+      0.999986764,
+      -4.68e-06
+     ],
+     [
+      7.502e-06,
+      4.642e-06,
+      1.0
+     ]
+    ],
+    "about": [
+     -59.365161,
+     83.023853,
+     24.212577
+    ],
+    "deg": 0.2948,
+    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh: 0.295 deg, residual median 0.0008 mm, p99 0.001 mm (LeftCam at full draw on LIMB-PATH's limb)"
+   }
   },
   {
    "part": "LeftCam#1",
@@ -219,10 +323,36 @@
      "part": "MirrorLeftCam#1",
      "mirror_y": true,
      "translate_B": [
-      -0.004616,
-      -0.050211,
-      0.083077
-     ]
+      -0.216299,
+      -0.932854,
+      0.083018
+     ],
+     "rotate_B": {
+      "R": [
+       [
+        0.999986764,
+        0.005145025,
+        -6.215e-06
+       ],
+       [
+        -0.005145025,
+        0.999986764,
+        2.923e-06
+       ],
+       [
+        6.23e-06,
+        -2.891e-06,
+        1.0
+       ]
+      ],
+      "about": [
+       -59.700519,
+       -83.386722,
+       24.238432
+      ],
+      "deg": 0.2948,
+      "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh: 0.295 deg, residual median 0.0007 mm, p99 0.001 mm (MirrorLeftCam at full draw on LIMB-PATH's limb)"
+     }
     }
    ],
    "fe_key": "35d7c685ab2bace8",
@@ -305,12 +435,38 @@
    "display_mesh": false,
    "peak_to_nearest_vertex": true,
    "translate_B": [
-    -0.004616,
-    -0.049784,
-    0.083079
+    -0.214378,
+    0.834664,
+    0.082985
    ],
-   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
-   "cam": "Gabriel's edited LeftCam, 12-13 17:02 (FE-1212 trial 13); trial 18's step 10 not applied"
+   "translate_note": "LIMB-TWIN 12-18 (coordinator decision (a)): in px2_2026-12-17 the part sits where it was turned rigidly, shape unchanged; the field is placed by rotate_B then translate_B (old translate_B composed in), not re-solved. Before: FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
+   "cam": "Gabriel's edited LeftCam, 12-13 17:02 (FE-1212 trial 13); trial 18's step 10 not applied",
+   "rotate_B": {
+    "R": [
+     [
+      0.999986764,
+      -0.005145145,
+      -7.478e-06
+     ],
+     [
+      0.005145145,
+      0.999986764,
+      -4.68e-06
+     ],
+     [
+      7.502e-06,
+      4.642e-06,
+      1.0
+     ]
+    ],
+    "about": [
+     -59.365161,
+     83.023853,
+     24.212577
+    ],
+    "deg": 0.2948,
+    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh: 0.295 deg, residual median 0.0008 mm, p99 0.001 mm (LeftCam at full draw on LIMB-PATH's limb)"
+   }
   }
  ]
 }

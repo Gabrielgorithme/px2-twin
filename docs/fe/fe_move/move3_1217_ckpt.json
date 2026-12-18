@@ -1,0 +1,86 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "station": {
+   "slot": "station",
+   "key": "384dd522e1cb3536",
+   "name": "femove3_outplate_h1p25_s0p5",
+   "where": "winder",
+   "peak_vm": 150.32547110768584,
+   "peak_at": [
+    -188.57363733970845,
+    11.431748018657427,
+    23.043001141943908
+   ],
+   "u": 0.5446575040133546,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 4.009854852665645,
+   "equilibrium_error_pct": 1.6712994550124092e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-18T02:24:32"
+  },
+  "truth_38": {
+   "slot": "truth_38",
+   "key": "bfbb24f6141e1fc8",
+   "name": "femove3_ss_s38",
+   "where": "winder",
+   "peak_vm": 2.394005619725801,
+   "peak_at": [
+    -35.825917963859325,
+    12.5,
+    15.618516040268744
+   ],
+   "u": 0.03990009366209668,
+   "allowable": 60.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.08275230650215942,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-18T02:36:29"
+  },
+  "truth_83": {
+   "slot": "truth_83",
+   "key": "2c696b57810e50bb",
+   "name": "femove3_ss_s83",
+   "where": "winder",
+   "peak_vm": 180.6927593221,
+   "peak_at": [
+    -165.57540073437815,
+    11.059512851866385,
+    14.989236855400797
+   ],
+   "u": 0.6546839105873188,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.047046304288630866,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-18T04:11:51"
+  },
+  "truth_107": {
+   "slot": "truth_107",
+   "key": "138ddd3041eaa897",
+   "name": "femove3_ss_s107",
+   "where": "winder",
+   "peak_vm": 82.00169170777887,
+   "peak_at": [
+    -161.29712870099792,
+    10.705816614751555,
+    15.573435853652349
+   ],
+   "u": 1.3666948617963146,
+   "allowable": 60.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.12863861114118835,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-18T04:15:41"
+  }
+ }
+}

@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "NutV2#1",
- "mesh_set": "px2_2026-12-14",
- "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
+ "mesh_set": "px2_2026-12-17",
+ "glb_sha256": "2fccaca83cac10274a53206ab67f08e64b03195ce9355dc7a50387724a20d8ae",
  "n_vertices": 1273,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "e6785b9f7ffed54523c6b50d451a1002646944a8d70743fefe9e13a28bbe105e",
+ "vertices_sha256": "83f31eaab793de5b2804c02dfdf511e67662ef4136d344b91618d264e47d3403",
  "load_case": "L2_latched_600N_mu030_D2",
  "case_group": "latched",
  "load_applied": "string 600 N (+x) on groove, nose-dowel contact mu=0.30 (N_ns=1043.1 N), \u00d83 pivot pin at |y|>=3.5 mm (FE-TRIG sub_nut)",
@@ -35,9 +35,9 @@
   {
    "region": "Catch-face +y sharp 0.10 x 45 deg edge break",
    "at_B": [
-    -192.07,
+    -191.997,
     3.212,
-    13.69
+    13.507
    ],
    "radius_mm": 1.4,
    "reason": "Sharp unrounded bevel crease concentrates contact CPRESS up to 4437-5557 MPa (0 mrad) and 7566-9120 MPa (1.3 mrad) vs 1909-2898 MPa interior Hertz (sub_contact); elastic line-end singularity. Twin mesh note: the px2_2026-12-04 GLB has no vertex on the flat catch face; the nearest vertices (R0.15 tip corner, 1.35 mm away) are masked so the crease never sets the twin governing peak.",
@@ -54,9 +54,9 @@
   {
    "region": "Catch-face -y sharp 0.10 x 45 deg edge break",
    "at_B": [
-    -192.07,
+    -191.997,
     -3.212,
-    13.69
+    13.507
    ],
    "radius_mm": 1.4,
    "reason": "Symmetric sharp 0.10 x 45 deg bevel crease elastic line-end singularity (sub_contact). Twin mesh note: the px2_2026-12-04 GLB has no vertex on the flat catch face; the nearest vertices (R0.15 tip corner, 1.35 mm away) are masked so the crease never sets the twin governing peak.",
@@ -83,16 +83,16 @@
  "governing_peak": {
   "fe_vm_MPa": 462.83,
   "fe_at_B": [
-   -189.399,
+   -189.343,
    1.295,
-   14.194
+   14.092
   ],
   "twin_vm_MPa": 458.86,
   "twin_u": 0.4589,
   "twin_at_B": [
-   -189.4,
+   -189.344,
    1.295,
-   14.195
+   14.093
   ],
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
@@ -102,9 +102,9 @@
  "part_max": {
   "vm_MPa": 369.01,
   "at_B": [
-   -189.405,
+   -189.349,
    3.312,
-   14.185
+   14.083
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -125,18 +125,49 @@
   "n_matching_points": 107,
   "n_surface_points": 1265,
   "max_rel_diff_pct": 0.02,
-  "p95_rel_diff_pct": 0.01,
+  "p95_rel_diff_pct": 0.02,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.115
  },
- "display_mesh": "dmesh_52548f9a5e5a.json",
+ "translate_B": [
+  -0.13042,
+  0.0,
+  0.038585
+ ],
+ "rotate_B": {
+  "R": [
+   [
+    0.999544031,
+    9e-09,
+    -0.030194861
+   ],
+   [
+    -9e-09,
+    1.0,
+    4e-09
+   ],
+   [
+    0.030194861,
+    -3e-09,
+    0.999544031
+   ]
+  ],
+  "about": [
+   -184.643935,
+   0.004558,
+   20.29898
+  ],
+  "deg": 1.7303,
+  "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh: 1.730 deg, residual median 0.0000 mm, p99 0.000 mm (SEAR-BUSH Angle3 0.749 -> 2.4793 deg; NutV2.SLDPRT SHA-256 unchanged)"
+ },
+ "display_mesh": "dmesh_be4b58f83352.json",
  "dmesh_not_converged": [
   {
    "region": "Catch-face +y sharp 0.10 x 45 deg edge break",
    "at_B": [
-    -192.07,
+    -191.997,
     3.212,
-    13.69
+    13.507
    ],
    "radius_mm": 1.4,
    "reason": "Sharp unrounded bevel crease concentrates contact CPRESS up to 4437-5557 MPa (0 mrad) and 7566-9120 MPa (1.3 mrad) vs 1909-2898 MPa interior Hertz (sub_contact); elastic line-end singularity. Twin mesh note: the px2_2026-12-04 GLB has no vertex on the flat catch face; the nearest vertices (R0.15 tip corner, 1.35 mm away) are masked so the crease never sets the twin governing peak.",
@@ -504,9 +535,9 @@
   {
    "region": "Catch-face -y sharp 0.10 x 45 deg edge break",
    "at_B": [
-    -192.07,
+    -191.997,
     -3.212,
-    13.69
+    13.507
    ],
    "radius_mm": 1.4,
    "reason": "Symmetric sharp 0.10 x 45 deg bevel crease elastic line-end singularity (sub_contact). Twin mesh note: the px2_2026-12-04 GLB has no vertex on the flat catch face; the nearest vertices (R0.15 tip corner, 1.35 mm away) are masked so the crease never sets the twin governing peak.",
@@ -891,9 +922,9 @@
  "unmasked_part_max": {
   "vm_MPa": 369.01,
   "at_B": [
-   -189.405,
+   -189.349,
    3.312,
-   14.185
+   14.083
   ],
   "n_masked_vertices": 14
  }
