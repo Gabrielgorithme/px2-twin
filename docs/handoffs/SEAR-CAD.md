@@ -1,8 +1,81 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-8, 2026-12-18)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-9, 2026-12-18)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 9 (2026-12-18, 19:55-): read-back of Gabriel's UNTOUCHED CAD first (incident fix); the hook's premise fails on it
+
+Coordinator 12-18 (Gabriel approved Fable's incident fix, `C:\PX2work\scratch\incident_stale_geom\REPORT.md`): before
+any drawing, read his untouched trigger halves and frame plates, re-run the close stop and the hook rows on them, run
+TRIG-STOCK's latch follow-up, then draw. Done in that order. **Nothing was drawn; no CAD file was written.**
+
+**How the CAD was read.** The SolidWorks MCP did not connect this session (30 s connect timeout). SolidWorks was running,
+so I used the project's own COM route (pywin32, as `tools/cad_sync_sw.py` does). PX2.SLDASM was opened read-only,
+configuration Load, as saved, with no rebuild, and closed without saving. I read: the planar faces of TriggerLeft,
+TriggerRight, Sear, SliderBody_MidPlateV2/OutPlateV2 (with their mirrors) and SliderBody_MidPlate2 (SolidWorks' own
+face triangulation, each region checked against the face area); TriggerLeft's Sketch1; and the placements of SearRoller,
+the sear, the pins and the bushes. Scripts and results are in `docs/sear_cad/readback_s9/`, `trigL_faces_rb_s9.json`,
+`trigR_faces_rb_s9.json`, `sketch1_rb_s9.json` and `plates_rb_s9.json`. **Inventory of his 91 CAD files: identical before
+and after (sizes, mtimes, hashes), and identical to session 5's.** So the files are unchanged since 12:25 today.
+Frame check: the roller-to-trigger gap at the CAD's saved pose (trigger −0.8053°, sear latched 2.8°) is **0.265 mm**
+with the real transforms and 0.265 mm in the twin's B frame (hand map, PHI 1.5346° at twin angle 0) **(read)**.
+
+| Re-check on the untouched CAD | Result | Label |
+|---|---|---|
+| Close stop, sear cheeks vs TriggerLeft, latch −1° → +14° (`close_cad_rb.py … close_rb_check_s9.json`) | **no contact** at z −5.25, z 0 or on the whole silhouette; gap at latch **1.730 / 0.715 mm** (session 8 on the working copy: 1.759 / 0.709) | simulated (2D), outline read |
+| Sketch1 hook zone vs session 8's `sketch1_hook_zone_s8.json` | equal to 0.00005 mm; Sketch1 fully defined (status 3), 54 segments | read |
+| Frame plates vs the 11-30 snapshot `hw_geom.plates()` loads | in the trigger box: MidPlateV2 +25.1 / −112.0 mm², OutPlateV2 +23.5 / −114.0, MidPlate2 +41.3 / −71.9; y ranges unchanged | read |
+| MidPlateV2 where the trigger halves are (y 3.5..5.25) | inner face y 3.5 over only 312 mm²; **recess floor at y 5.5 over 891 mm²** (0.25 mm past the trigger's outer face at 5.25); a 4.1 step of 9 mm² | read |
+| Hook cheek band as planned (ψ −30.60..−15.60) vs MidPlateV2 band material, trigger −0.95 → 19.871° (`hook_plates_s9.py`) | **1.249 mm** (0.617 on the 11-30 silhouette); full-thickness hook would touch (0.0): the cheek-band cut stays | simulated, plates read |
+| Hook joined to his own vertices V1 / V2 of Sketch1 (`partb_geom_s9.py`) | geometry closes on his line (no step); clearances below | simulated |
+| TRIG-STOCK latch follow-up | not re-run: none of the latch twin's inputs changed (below) | hand |
+
+**The finding that stops the drawing (simulated, two sources).** hook.py (and SEAR-7075D's hook before it) places the
+liner channel for the sear's roller hitting it **with the trigger at 2.0-5.0°** (break to "impact window"). Neither
+ever had the trigger body as an obstacle: the twin outline (CAD-D3) has no roller pocket and overlaps the roller even
+when latched, so the check could not be made. On Gabriel's real trigger (`roller_nose_s9.py → roller_nose_s9.json`,
+split-face level: the roller spans y −3..+3, inside both halves):
+
+- after the break, the roller meets his trigger's **nose** (B x −199.9..−194.0, z −3.6..+0.6) for every sear angle
+  from about −3.4° to −34° until the trigger is pulled past **θ_pass = 15.85°**. The first-touch force pushes the
+  trigger **toward pull** at every trigger angle checked (−0.95 to 14°, arms 6.5-13.6 mm/N), so the opening sear cams
+  the trigger forward. It reaches the liner (A_CONTACT −34°) only with the **trigger between 15.85° and its 19.871°
+  overtravel stop**;
+- the latch twin's own trigger profile (`docs/sear_bush/searbush_asbuilt_spec.json`, `profiles_rel_B.trigger`) gives
+  the same answer, more strongly: θ_pass **19.0°**;
+- hook.py's hook simply re-placed for that window (`hook_window_s9.py`, exploratory, hook.json untouched): channel at
+  ψ −16.75..+13.81 instead of −30.60..−1.06. It then **meets the sear cheeks (S1, S2, S3: 0.0 mm), the nut sweep
+  (0.0 mm) and the mid plate (up to 89.7 mm² overlap)**. So the hook as sized has no place on the real trigger.
+
+So the Part A hook rows (hook packaging, hook FE 272/334/389 MPa at 600 N, stop_dyn's contact positions, the S3
+sweeps) rest on an impact pose that Gabriel's trigger does not allow. They are **void until re-solved**, and the
+hook must not be drawn as planned. Everything else in Gate A is unaffected: latch rows, release row, S12, close stop
+(no pad).
+
+**Second stale or inconsistent source found (report, not fixed):** near the nose and the roller pocket, the latch
+twin's trigger profile differs from his TriggerLeft split-face outline at the roller's level. Within 6 mm of the nose:
+8.9 mm² more material in the twin, Hausdorff 1.99 mm. Within 5 mm of the roller at latch: 4.6 mm² symmetric
+difference. Best fit at 0° offset, so it is not a pose error. The twin spec says its pocket was fitted to the CAD to
+0.0099 mm (12-16). Possible cause: it was fitted at another level (the outer face z 0 differs from the split face near
+the nose, Hausdorff 1.21 mm to the twin). Session 6's "sear jammed between nut and trigger at full travel 19.5°"
+(draw 154) used this profile. On the read-back the nose clears the roller beyond 15.85°. The release-lock numbers
+Gabriel decided on (nut→sear dips) come from the nut-sear contact, not this profile (incident report §3). Whether a
+twin re-fit changes the latch rows needs checking (LIMB-TWIN / a CAD-RESYNC task).
+
+**TRIG-STOCK follow-up (hand):** its edits were radii and widths only. Plunger Ø2.8 → 3.0 (tip R1.4 → 1.5), spring model
+De 4.0 / Di 2.6 (the bought S1 spring), channel 3.9 → 4.3, bush OD 6.5 → 6.0. Plunger tip, spring seat and free
+length moved 0.0016 mm; rest −0.8052 → −0.8053°, overtravel 19.871° (`docs/cad/TRIG-STOCK.md`). The latch twin uses a
+constant 30 N·mm trigger spring torque (`px2_twin/core/schema.py`) and those stop angles. None of its inputs changed,
+so a re-run reproduces the same rows. The floor margin (16.21 N against 15 N) is unchanged. The only geometric change
+the twin does not see is the plunger tip radius on the bolt (+0.1 mm), which moves the return spring's line of action by
+less than 0.1 mm (estimate: under 1 % of the 30 N·mm).
+
+Clearances of the hook joined at his vertices (`partb_geom_s9.json`, for the record; they apply to the old window). The
+direct inner edge to V2 reads 0.038 mm on hook.py's bush sweep, but those sweeps include sear/trigger pairs that put
+the roller up to 4.3 mm inside his trigger. Restricted to possible states, the hook clears the roller by ≥ 0.537 mm.
+Session 8's `partb_geom.json` corner at arm_top (twin's chord, 0.33 mm inside his line) cannot take any tool-radius
+fillet without filling the wedge the bush sweep uses: hook.py's clearance rows never included its own R1.5 fill.
 
 ## Session 8 (2026-12-18, 18:59-): Gate A closed with the release row LUBRICATED (Gabriel 12-18); Part B on the working copy
 
@@ -500,6 +573,15 @@ connect this session.
 
 ## Plain answer (for Gabriel)
 
+**Session 9:** before drawing anything, I re-read your real trigger halves and frame plates straight from your CAD
+(read-only, nothing saved, your 91 files unchanged). Two results. First, the sear never touches the trigger where the
+old pad was meant to go (gap 0.7 mm at the latch), so no pad, as already decided. Second, and this stops the drawing:
+after the trigger breaks, the sear's roller runs into the trigger's nose and pushes the trigger all the way forward.
+It only gets past the nose with the trigger pulled beyond about 16°. The hook in the plan was sized for the sear
+arriving with the trigger at 2-5°, so on your real trigger it would sit in the wrong place. Moved to the right place,
+it would hit the sear's own side plates and your frame plates. The opening stop has to be worked out again for the
+trigger at full pull before anything is drawn. Nothing in your CAD changed.
+
 **Session 5:** moving the axle in the sear back along the latch force line (the plan's 1.00 mm, then 0.85 mm) made a
 few rare builds at your machining tolerance fail to latch at all when greased (1 in 249 at 0.85 mm, and it gets
 worse the further the axle moves). No trigger setting fixes that. So the axle stays where your CAD already has it,
@@ -773,6 +855,25 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+Session 9:
+- **No drawing this session.** The coordinator's order (read back, re-check, then draw) found that the hook's impact
+  pose (trigger 2-5°) is impossible on Gabriel's trigger: the roller passes his nose only beyond 15.85°. Alternatives:
+  draw the planned hook anyway (rejected: it would be an approved-looking edit on a void premise); stop with
+  needs_human (rejected for now: re-placing the opening stop is engineering under section 0, and Gabriel gets a card
+  once there is a stop that fits, or a real choice between routes that change his CAD differently).
+- **CAD read over COM, read-only** (pywin32, the route `tools/cad_sync_sw.py` already uses), because the SolidWorks MCP
+  did not connect. Same safety as the MCP read: read-only open, no rebuild, no save, close only what I opened,
+  inventory compared before and after (unchanged).
+- **Outlines from SolidWorks' face triangulation**, not from edge curves: the arc edges' parameter sense came back
+  ambiguous (polygons up to 10× the face area), the triangles match each face's area to ≤ 0.5 % (chord error ≈ 0.01 mm).
+- **TRIG-STOCK latch follow-up not re-run** (hand check above): none of the twin's inputs changed. A re-run would print
+  the same rows and cost about 2 h of the PC.
+- **Bush sweeps filtered to possible states** when judging clearance near Gabriel's trigger: hook.py's state grids put
+  the roller up to 4.3 mm inside his trigger. A state whose roller overlaps the (edited) trigger by more than 0.05 mm
+  cannot happen. The raw twin rows are kept beside the filtered ones.
+- **A hook, when there is one, joins his outline at his own sketch vertices** (V1 and V2 of Line(5,7)), as one edit of
+  Sketch1. Session 8's join on the twin's chord is dropped (0.33 mm off his line, and its fillet fills the bush's wedge).
+
 Session 8:
 - **Gate A closed with the release row "passes lubricated"**, as Gabriel decided 12-18 (option 1 of the judge's
   re-ranking). No geometry change for the release; the row states plainly that release relies on lubricant + shot
@@ -956,6 +1057,31 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 9 (handover; read the Session 9 section first). **Do not draw the planned hook**: its impact pose is void.
+
+0. **Re-solve the sear's opening stop for the real impact pose**: trigger between `roller_nose_s9.json`'s
+   theta_pass (15.85°) and the overtravel stop 19.871°, sear A_CONTACT −34° … A_DEEP −43.3°, on the read-back outlines
+   (`trigL_faces_rb_s9.json` split face, `plates_rb_s9.json` band material, the nut sweep). First filter hook.py's
+   sear-plate sweeps (cheeks, centre plate S1-S3) to possible states as `partb_geom_s9.py` does for the bush: the 0.0
+   rows of `hook_window_s9.json` (cheeks, nut sweep) may be partly impossible pairs. Then try, least change first:
+   (a) the hook on the trigger re-placed for the new window, centre band only where the mid plates and cheeks pass;
+   (b) the overtravel bolt in the load path: the roller cams the trigger onto it before the sear reaches the liner,
+   so the stop load may close through the bolt (TRIG-CHK1 sized it for the trigger stop load only); (c) an opening stop
+   fixed to the frame in the mid plates' 7.0 mm gap (independent of the trigger; new holes in his plates). Then
+   stop_dyn, hook_fe on the read-back trigger, the hook rows of Gate A again, and only then Part B. If no route fits
+   without lowering a margin, or two routes change his CAD differently with equal merit: needs_human with a picture.
+1. **Check the latch twin's trigger profile at the roller's level** against the CAD: 8.9 mm² more nose and 4.6 mm²
+   around the pocket than his split face. Read the split-side recess depth of TriggerLeft (its floor is not a planar
+   z-face: section the body at y 1.5 in SolidWorks, read-only), then hand it to the twin owner (LIMB-TWIN /
+   CAD-RESYNC). Session 6's trigger-contact jam at 19.5° may be a profile artefact.
+2. Commands: `python scratch/s9/readback.py <out.json> <parts,comma> [close]` (COM, read-only; copies in
+   `docs/sear_cad/readback_s9/`; the raw read `scratch/s9/rb_all.json` is git-ignored), `scratch/s9/mkfaces.py`,
+   `scratch/s9/plates.py`; `python docs/sear_cad/roller_nose_s9.py`, `hook_window_s9.py`, `partb_geom_s9.py`,
+   `hook_plates_s9.py`, `close_cad_rb.py docs/sear_cad/trigL_faces_rb_s9.json close_rb_check_s9.json`. Inventory:
+   `python scratch/s5/inv.py <out>` against `scratch/s9/inv_before.json`. The sear working copy is in
+   `scratch/s8/wc/Sear.SLDPRT` (copied from worktree w3; done in session 8, unaffected).
+3. S12 second density when a Winder slot is free (unchanged).
 
 Session 8 (handover; the coordinator confirmed decisions 1-3 on 12-18, under section 0 and Gabriel's 12-18 rules: solve
 in context, keep what is solved, hobby scale):
