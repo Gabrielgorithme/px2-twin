@@ -41,7 +41,13 @@ Timeline mode is untouched.
 
 ## Acceptance 1: the page's evaluation equals the server's effort block at every sample
 
-RESULTS_1
+| Timeline (the viewer's own request) | Samples | Part entries compared | Row values compared | Worst relative difference (u, stress, load, display u) | Field mismatches (row, allowable, why) | Gating differences | Design-case rows answered |
+|---|---|---|---|---|---|---|---|
+| p2_sized, 250 gr default | 362 | 5430 | 14734 | 0, 0, 0, 0 | 0 | 0 | 0 of 5 rows |
+| p2_pick_strbal | 357 | 5355 | 14541 | 0, 0, 0, 0 | 0 | 0 | 0 of 5 rows |
+| p2_sized, dry fire | 251 | 3765 | 10849 | 0, 0, 0, 0 | 0 | 0 | 0 of 5 rows |
+
+Simulated (the server's effort block) against the page's arithmetic on the same loads: every value equal to the last bit (worst relative difference 0, tolerance 1e-9). Python's own `row_value` on the page's loads at 8 samples per timeline agrees too. Report: `audit_out/toy_loads_report.json` (ignored by git).
 
 ## Acceptance 2: which rows apply, from the contact state
 
@@ -68,20 +74,61 @@ The contact state, read the same way from a timeline sample (`stateOfSample`) an
 | `dry` | shot without `bolt_gr` | the run is the dry fire's |
 
 `W` is latch_contact's travel window, read from the latched sample Play already holds (the build's last stow sample:
-its `latch_t_mm`, W = WINDOW_MM mm on both builds). The server places its latch rows on latch_contact's frames, and
+its `latch_t_mm`, W = 40 mm on both builds). The server places its latch rows on latch_contact's frames, and
 those frames run from W to the rear stop and back. The latch's parts themselves move only in the last 8 mm (toy_latch
 `NEAR_MM`): between 8 mm and W the rows this selects have no load, so they read "no value here" (why "load").
 
 States met on the timelines (every sample's state against its phase; the gating test found no difference):
 
-STATE_TABLE
+| Phase on the timeline | holder | latch (strip name) | inWindow | nutHolds | pulled | shot | dry |
+|---|---|---|---|---|---|---|---|
+| after_shot | free | released | False | True | True | True | False |
+| catch | brace | open | False | False | True | False | False |
+| draw | hooks | open | False | False | True | False | False |
+| latch | hooks | closing | True | False | False | False | False |
+| latch | hooks | closing | True | False | True | False | False |
+| latch | nut | latched | True | True | False | False | False |
+| launch | free | released | False | True | True | True | False |
+| release | free | releasing | False | True | True | False | False |
+| release | nut | latched | False | True | True | False | False |
+| return | brace | open | False | False | True | False | False |
+| stow | nut | latched | False | True | False | False | False |
+| trigger_pull | nut | latched | False | True | True | False | False |
+| after_shot | free | released | False | True | True | True | True |
+| launch | free | released | False | True | True | True | True |
+
+Same states on p2_pick_strbal. The release segment's first samples (nut still holding, trigger past the break) carry the strip name `latched`: the name only; the rows picked are the server's.
 
 ## Acceptance 3 and 4: Play, what is fed to the rows, regime by regime
 
 own = the model's own output; ≈ = a quasi-static stand-in, marked (click: the reason); none = the model gives no such
 load, so the row has no value ("no value here", grey, never zero). Generated from `loads.js PLAY_LOADS`.
 
-PLAY_TABLE
+| Regime | Loads | How | Source |
+|---|---|---|---|
+| string at brace (stow range, lever held or free) | Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct | own | the rest sample: draw_force at brace (the bow does not move) |
+| string at brace | hook_N, nut_string_N, N_ns_N, N_st_N, midarm_N, hand_N, slot_front_N, slot_rear_N | none | no string load on the carriage or the latch (as the timeline's catch and return samples) |
+| lever held, string on the hooks | Tp_N, Ts_N, axle_N = clamp_N, limb_strain_pct, hook_N | own | cocking pack (draw_force, carriage_statics) at the rear-pin x: the reduced model's quasi-static bow |
+| lever held, string on the hooks | hand_N | own | the lever model's hand torque / grip radius (the hand spring), live |
+| lever held, string on the hooks | midarm_N, slot_front_N, slot_rear_N | mark | cocking pack carriage_statics C, N1, N2 in the motion's friction sense (pull when drawing or still with the hand above mid-band, return otherwise) |
+| lever free (snap-back), string on the hooks | Tp_N, Ts_N, axle_N = clamp_N, limb_strain_pct, hook_N | mark | cocking pack at the rear-pin x (the reduced model's bow is slaved to the draw; limb strain is that shape's) |
+| lever free (snap-back), string on the hooks | midarm_N, slot_front_N, slot_rear_N, hand_N | none | the 1-DOF lever model gives no internal midarm or slot force, and the hand is off (the lever's bending is no longer the hand's) |
+| hand-over (hooks + nut) | hook_N, nut_string_N | own | latch pack: STR-HAND's split (F_carriage_N, F_nut_N) |
+| hand-over (hooks + nut) | Tp_N, Ts_N, axle_N = clamp_N, limb_strain_pct | own (mark in free flight) | cocking pack at the draw where draw_force's Tp equals the hand-over's |
+| hand-over (hooks + nut) | midarm_N, slot_front_N, slot_rear_N | mark (none in free flight) | carriage_statics x the carriage's share (statics linear in the load) |
+| hand-over (hooks + nut) | hand_N | own (none in free flight) | the lever model's hand torque |
+| hand-over (hooks + nut) | N_ns_N, N_st_N | none | latch_contact's nut-sear equilibrium is not in the latch pack during the hand-over |
+| nut holds the string (cocked, lever anywhere) | Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct, nut_string_N | own | the build's latched state (the timeline's last stow sample, held: the bow does not move) |
+| nut holds the string, trigger moving or held | N_ns_N, N_st_N | own | trigger pack at the trigger angle in the friction sense of its motion (the trigger model's nut and sear are massless: these are its own contact loads) |
+| nut holds the string, trigger still | N_ns_N, N_st_N | mark | trigger pack at the trigger angle, pull sense (static friction: anywhere in its band) |
+| nut holds the string | hook_N, midarm_N, hand_N, slot_front_N, slot_rear_N | none | no string on the hooks: carriage_statics does not apply (as the timeline's stow samples) |
+| shot running (replay of the shot sim) | Tp_N, Ts_N, axle_N (pin_N), clamp_N, limb_strain_pct | own | the shot pack: shot_dynamics' own series (limb strain from the bow table on beta, held at brace past brace) |
+| shot running | hook_N, nut_string_N, N_ns_N, N_st_N, midarm_N, hand_N, slot_front_N, slot_rear_N | none | the shot sim has no carriage or latch loads; the release replay (TRIG-STOPS) gives no contact loads |
+| shot run maxima (peak since reset) | Tp_N, Ts_N, axle_N, clamp_N | own | the shot pack's headline ShotRow peaks, folded in once the replay passes their time (the server's point result) |
+| after a shot's run (display blend to rest) | Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct | own | the run's last record (the ring-down's end), as the replayed scalars stay; the blend moves the drawing only |
+| after a dry fire's run (display settle) | all | none | the dry fire's model ends there: nothing is fed until the bow is at rest |
+| break with the carriage in the string's path (blocked) | all | none | no model for that case |
+| shot pack still computing after the break | all | none | nothing runs yet (the latch rows apply, with no load) |
 
 Checked in Play on p2_sized (test_toy_loads.py), at rest, lever held at half draw, lever in free flight (snap-back),
 cocked, trigger held at 2°, shot running (250 gr) and after the run, in both modes: every part's colour, tree tag and
@@ -89,7 +136,17 @@ legend value equals the live block; parts with no value are the no-value grey, p
 rows equal `px2_twin.effort.row_value` on the loads the page holds (1e-9); the loads fed are exactly those of the
 table above.
 
-PLAY_RESULTS
+| Play state (p2_sized) | Regime | Loads fed (≈ marked) | Parts with a value now | Parts with a peak since reset | Governing since reset |
+|---|---|---|---|---|---|
+| rest | string at brace | Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct | 7 | 7 | limbs u 0.202 (limb_strain) |
+| half_draw_held | string on the hooks, lever held | Tp_N, Ts_N, axle_N, clamp_N, hand_N, hook_N, limb_strain_pct, midarm_N ≈, slot_front_N ≈, slot_rear_N ≈ | 11 | 11 | limbs u 0.404 (limb_strain) |
+| lever_free_flight | string on the hooks, lever free | Tp_N ≈, Ts_N ≈, axle_N ≈, clamp_N ≈, hook_N ≈, limb_strain_pct ≈ | 8 | 11 | limbs u 0.404 (limb_strain) |
+| cocked | nut holds the string | N_ns_N, N_st_N, Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct, nut_string_N | 9 | 9 | limbs u 0.966 (limb_strain) |
+| trigger_held_2deg | nut holds the string | N_ns_N ≈, N_st_N ≈, Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct, nut_string_N | 10 | 10 | limbs u 0.966 (limb_strain) |
+| shot_running | shot running | Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct | 7 | 10 | limbs u 0.969 (limb_strain) |
+| after_shot_run | shot's last record (display settle to rest) | Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct | 7 | 10 | limbs u 0.969 (limb_strain) |
+
+Free flight was read with the lever let go from half draw, at 68.6° moving at -1031°/s; the shot at t = 0.625 ms of the 250 gr run. The selected part's panel (PlateMidarmV2#1, midarm) lists its rows with values while the hand holds the lever and none in free flight. All values simulated (the sims' tables and runs, the reduced lever and trigger models); the hand is assumed.
 
 ## Decisions
 
@@ -122,3 +179,10 @@ PLAY_RESULTS
    tags, list and panel are written at the 10 Hz tick, so TOY-PERF's "no DOM mutation outside the tick" holds. With
    the effort colours off nothing is evaluated (and no peak is kept).
 9. **No new always-visible text.** The ≈ is a small marker; its reason opens on click (Gabriel 12-13).
+
+## Tests run
+
+`C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest <file>`, one file at a time, 12-18:
+tests/test_line_endings.py 4 passed; px2_twin/web/3d/test_toy_loads.py 4 passed; px2_twin/web/3d/test_effort.py 6
+passed (timeline effort display untouched). Pre-existing, not touched: `/api/twin/timeline` with `dry_fire: true` and
+no `ringdown` answers 400 `'time_s'`; the viewer always asks with the ring-down, so the test uses the viewer's request.
