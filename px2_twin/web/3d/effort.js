@@ -71,6 +71,8 @@ export function addHatch(m) {
 }
 export const LEGEND_TICKS = [0, 0.5, 1.0];
 export const MODES = { now: "now (this sample)", peak: "peak of this shot" };
+// TOY-LOADS: Play's modes (the block is evaluated live from the loads Play holds, toy/loads.js)
+export const LIVE_MODES = { now: "now (live)", peak: "peak since reset" };
 
 // FE rows' limits, TWIN-PLAN section 5: shown in every modelled part's panel.
 export const SCALING_NOTE =
@@ -164,6 +166,30 @@ export class EffortView {
     this._parts = null;
     this._look = null;
     this._selected = null;
+    this.live = null; // TOY-LOADS: Play's live block (toy/loads.js liveBlock), or null: the answer's own block
+    this.liveSerial = 0;
+    this.openMarks = new Set(); // TOY-LOADS: ≈ markers whose explanation is open (click)
+  }
+
+  // TOY-LOADS (Play): a live block in the server block's own shape ({ samples: [entries], sample_rows: [rows], peaks,
+  // peak_rows, governing }), evaluated in toy/loads.js from the loads Play holds; null goes back to the answer's block.
+  // The drawing below is the same code for both.
+  setLive(block) {
+    this.live = block || null;
+    this.liveSerial++;
+  }
+
+  toggleMark(key) {
+    if (this.openMarks.has(key)) this.openMarks.delete(key);
+    else this.openMarks.add(key);
+    this.liveSerial++;
+  }
+
+  // a small quiet ≈ on a value fed by a quasi-static stand-in; its reason shows on click (Gabriel 12-13)
+  markHtml(key, text) {
+    if (!text) return "";
+    const open = this.openMarks.has(key);
+    return ` <span class="ef-mk toy-mark" role="button" tabindex="0" data-key="${esc(key)}" title="click: why ≈">≈</span>${open ? ` <span class="ef-mk-note muted">${esc(text)}</span>` : ""}`;
   }
 
   // A new answer: rows and the grey list of this answer, mapped onto the CAD parts.
@@ -186,6 +212,10 @@ export class EffortView {
   // The entry of one effort part in this mode at sample i: { u, row, stress, ... } or a no-value entry.
   partEntry(part, i) {
     if (!this.E) return null;
+    if (this.live) {
+      if (this.mode === "peak") return this.live.peaks[part] || { u: null, why: "no value since the reset" };
+      return this.live.samples[0][part] || null;
+    }
     if (this.mode === "peak") return this.E.peaks[part] || { u: null, why: "no value anywhere in this answer" };
     return this.held?.eff?.[i]?.[part] || this.E.samples[i]?.[part] || null;
   }
@@ -208,7 +238,7 @@ export class EffortView {
     const held = typeof best.held_from === "number";
     // TWIN-GAB4: a display-only allowable (limbs 0.78 %, Gabriel 12-10) sets the colour; u, the tag and "over" stay judged
     const uc = typeof best.u_display === "number" ? best.u_display : best.u;
-    return { kind: "value", colour: effortColour(uc), u: best.u, uColour: uc, part: best.part, row: best.row, over: best.u > 1, held, heldFrom: held ? best.held_from : null, tag: `u ${fmtU(best.u)}${held ? " held" : ""}` };
+    return { kind: "value", colour: effortColour(uc), u: best.u, uColour: uc, part: best.part, row: best.row, over: best.u > 1, held, heldFrom: held ? best.held_from : null, tag: `u ${fmtU(best.u)}${held ? " held" : ""}${best.marked ? " ≈" : ""}`, mark: best.marked ? best.mark : null };
   }
 
   _ensureMat(node, look, selected) {
@@ -283,17 +313,18 @@ export class EffortView {
       ? Array.from({ length: BANDS }, (_, k) => `${effortColour((k + 0.5) / BANDS)} ${((k * 100) / BANDS).toFixed(3)}% ${(((k + 1) * 100) / BANDS).toFixed(3)}%`).join(", ")
       : EFFORT_STOPS.map(([u, c]) => `${c} ${(u * 100).toFixed(3)}%`).join(", ");
     const ticks = LEGEND_TICKS.map((u) => `<span class="ef-tick" data-u="${u}" data-colour="${effortColour(u)}" style="left:${u * 100}%">${u.toFixed(1)}</span>`).join("");
-    const modes = Object.entries(MODES).map(([k, t]) => `<label><input type="radio" name="ef-mode" value="${k}" ${this.mode === k ? "checked" : ""}> ${t}</label>`).join(" ");
+    const L = this.live;
+    const modes = Object.entries(L ? LIVE_MODES : MODES).map(([k, t]) => `<label><input type="radio" name="ef-mode" value="${k}" ${this.mode === k ? "checked" : ""}> ${t}</label>`).join(" ");
     const parts = this.E ? this.E.parts.map((part) => ({ part, e: this.partEntry(part, i) })) : [];
     parts.sort((a, b) => (b.e?.u ?? -1) - (a.e?.u ?? -1));
     const list = parts.map(({ part, e }) => {
       const u = e?.u;
       const col = typeof u === "number" ? effortColour(typeof e.u_display === "number" ? e.u_display : u) : NO_SIM_CSS; // TWIN-GAB4
-      const at = this.mode === "peak" && e?.at ? ` · at ${e.at.kind === "sample" ? `sample ${e.at.index + 1} (${e.at.phase})` : `${e.at.sim} run maxima (${e.at.phase})`}` : "";
+      const at = this.mode === "peak" && e?.at ? ` · at ${e.at.kind === "sample" ? `sample ${e.at.index + 1} (${e.at.phase})` : e.at.kind === "play" ? esc(e.at.what) : `${e.at.sim} run maxima (${e.at.phase})`}` : "";
       return `<li data-part="${part}" data-u="${typeof u === "number" ? u : ""}"><i class="sw" style="background:${col}"></i><b>${part}</b> <span class="v">${fmtU(u)}</span>` +
-        ` <span class="muted">${typeof u === "number" ? esc(e.row) : `no value here (${esc(e?.why || "")})`}${typeof e?.display_allowable === "number" ? ` · colour ${fmtU(e.u_display)} on ${e.display_allowable} % (display only; the check judges u ${fmtU(u)})` : ""}${typeof e?.held_from === "number" ? ` · held from sample ${e.held_from + 1} (outside the sim's table)` : ""}${at}</span></li>`;
+        ` <span class="muted">${typeof u === "number" ? esc(e.row) : `no value here (${esc(e?.why || "")})`}${typeof e?.display_allowable === "number" ? ` · colour ${fmtU(e.u_display)} on ${e.display_allowable} % (display only; the check judges u ${fmtU(u)})` : ""}${typeof e?.held_from === "number" ? ` · held from sample ${e.held_from + 1} (outside the sim's table)` : ""}${at}</span>${e?.marked ? this.markHtml(`legend|${part}`, e.mark) : ""}</li>`;
     }).join("");
-    const gov = this.E?.governing;
+    const gov = L ? L.governing : this.E?.governing;
     return `<div class="ef-modes">${modes}</div>` +
       `<div class="ef-bar" style="background:linear-gradient(to right, ${grad})" title="${BANDS ? `${BANDS} bands` : `linear between ${EFFORT_STOPS.length} stops`} (the FE stress scale's rainbow)"></div>` +
       `<div class="ef-ticks">${ticks}</div>` +
@@ -302,15 +333,25 @@ export class EffortView {
       ` <span><i class="sw" data-colour="${NO_MODEL}" style="background:${NO_SIM_CSS}"></i> no model</span>` +
       ` <span><i class="sw" data-colour="${NO_VALUE}" style="background:${NO_SIM_CSS}"></i> no value at this sample</span></div>` +
       `<div class="ef-nosim">${NO_SIM_LEGEND}</div>` +
-      `<div class="muted">Colour of a part = its largest row's u ${this.mode === "now" ? "at the sample under the cursor" : "over this answer (loading and this shot; the shot at its run maxima)"}. ` +
-      `Payload field <span class="mono">effort.${this.mode === "now" ? "samples[i]" : "peaks"}</span>; nothing computed in the page.` +
-      (gov ? ` Governing over the answer: <b>${esc(gov.part)}</b> u ${fmtU(gov.u)} (${esc(gov.row)}).` : "") + `</div>` +
+      (L
+        ? `<div class="muted">Play: colour of a part = its largest row's u ${this.mode === "now" ? "in the state you hold now" : "since the last reset (the shot's run maxima included once the replay passes them)"}. ` +
+          `Evaluated live from the loads Play holds: the answer's own rows (k, n, allowable), u = k·|load|^n / allowable (toy/loads.js); a missing load is grey, never zero.` +
+          (gov ? ` Governing since the reset: <b>${esc(gov.part)}</b> u ${fmtU(gov.u)} (${esc(gov.row)}).` : "") + `</div>`
+        : `<div class="muted">Colour of a part = its largest row's u ${this.mode === "now" ? "at the sample under the cursor" : "over this answer (loading and this shot; the shot at its run maxima)"}. ` +
+          `Payload field <span class="mono">effort.${this.mode === "now" ? "samples[i]" : "peaks"}</span>; nothing computed in the page.` +
+          (gov ? ` Governing over the answer: <b>${esc(gov.part)}</b> u ${fmtU(gov.u)} (${esc(gov.row)}).` : "") + `</div>`) +
       `<ul class="ef-list">${list}</ul>`;
   }
 
   // The rows of one effort part at this sample (now) or at the part's peak (peak): [{row, v: {u, stress, load_value}}].
   rowsOf(part, i) {
     const rows = this.E.rows.filter((r) => r.part === part);
+    if (this.live) {
+      // TOY-LOADS: Play's rows now, or the rows of the state that gave the part's peak since the reset
+      const pk = this.live.peaks[part];
+      if (this.mode === "peak") return { where: pk ? `peak since reset (${pk.at?.what || pk.at?.sim || ""})` : "no value since the reset", rows: rows.map((r) => ({ row: r, v: (pk && this.live.peak_rows[part]?.[r.id]) || null })) };
+      return { where: "Play, now", rows: rows.map((r) => ({ row: r, v: this.live.sample_rows[0][r.id] || null })) };
+    }
     let vals = this.E.sample_rows?.[i] || {};
     let where = `sample ${i + 1}`;
     if (this.mode === "peak") {
@@ -347,7 +388,7 @@ export class EffortView {
     const head = st.kind === "value"
       ? `<span class="ef-tag" style="background:${st.colour};color:${tagText(st.colour)}" data-u="${st.u}">u ${fmtU(st.u)}</span> governing <b>${esc(st.part)}</b> · ${esc(st.row)}${st.over ? ' <span class="badge fail">over the allowable</span>' : ""}`
       : `<span class="ef-tag nv">no value here</span> ${esc(st.why)}`;
-    return `<div class="ef-panel" data-state="${st.kind}"><div class="ef-head">${head} <span class="muted">(${MODES[this.mode]})</span></div>` +
+    return `<div class="ef-panel" data-state="${st.kind}"><div class="ef-head">${head}${st.mark ? this.markHtml(`head|${node}`, st.mark) : ""} <span class="muted">(${(this.live ? LIVE_MODES : MODES)[this.mode]})</span></div>` +
       this.partsTable(m.parts, i, false) + (m.refParts.length ? this.partsTable(m.refParts, i, true) : "") +
       `<p class="muted">${esc(SCALING_NOTE)}</p></div>`;
   }
@@ -369,6 +410,7 @@ export class EffortView {
           // TWIN-GAB4: a display-only allowable (limbs 0.78 %, Gabriel 12-10): the colour's u, the check keeps u above
           (typeof r.display_allowable === "number" && typeof v?.u_display === "number"
             ? ` <span class="muted disp" title="${esc(r.display_basis || "")}">· colour ${fmtU(v.u_display)} (/ ${fmtS(r.display_allowable, unit)}, display only)</span>` : "") +
+          (v?.marked ? this.markHtml(`row|${part}|${r.id}`, v.mark) : "") +
           `</div>` +
           `<div class="meta"><span class="src" title="${esc(`${r.source_key} · ${r.allowable_basis}`)}">${esc(r.source_file)}</span> ` +
           `<span class="prov ${tagClass(r.tag)} tag">${esc(r.tag)}</span></div></div>`;
