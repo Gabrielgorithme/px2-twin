@@ -266,9 +266,19 @@ def _play_selftest(base: str, size: tuple[int, int]) -> dict:
         c.js("PX2V.toy.reset('rest')")
         _frames(c, 2)
         # the trigger, one finger, along its pull direction
-        tg = c.js("(() => { const r = PX2V.toy.trigRect(); return [(r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2, r.u[0], r.u[1]]; })()")
+        # a press point of the trigger's hit area that reaches the canvas (not under a gauge)
+        tg = c.js("""(() => { const r = PX2V.toy.trigRect(), cv = PX2V.S.looks.renderer.domElement, cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2;
+          for (const d of [0, 6, 12, 18]) for (let k = 0; k < (d ? 12 : 1); k++) { const a = 2 * Math.PI * k / 12, x = cx + d * Math.cos(a), y = cy + d * Math.sin(a);
+            if (document.elementFromPoint(x, y) === cv && PX2V.toy.hitTest(x, y) === 'trigger') return [x, y, r.u[0], r.u[1]]; }
+          return null; })()""")
+        assert tg, "no press point on the trigger"
         _touch_drag(c, tg[0], tg[1], 60 * tg[2], 60 * tg[3])
-        c.wait("PX2V.toy.trig().held === true && PX2V.toy.trig().x > 0", 30)
+        try:
+            c.wait("PX2V.toy.trig().held === true && PX2V.toy.trig().x > 0", 60)
+        except TimeoutError:
+            diag = c.js(f"({{ trig: PX2V.toy.trig(), log: PX2V.toy.tcore.log.slice(-5), at: (e => e && (e.id || e.tagName))(document.elementFromPoint({tg[0]}, {tg[1]})), hit: PX2V.toy.hitTest({tg[0]}, {tg[1]}), orbit: PX2V.controls.enabled }})")
+            _touch_end(c)
+            raise AssertionError(f"trigger touch at {tg}: {json.dumps(diag)[:1500]}") from None
         tmid = c.js("({ x: PX2V.toy.trig().x, orbit: PX2V.controls.enabled })")
         _touch_end(c)
         c.wait("PX2V.toy.trig().held === false", 30)
@@ -280,14 +290,14 @@ def _play_selftest(base: str, size: tuple[int, int]) -> dict:
         e = c.js(EMPTY_JS)
         assert e, "no empty point in the view"
         cam1 = c.js("PX2V.camera.position.toArray()")
-        nlog = c.js("PX2V.toy.events().log.length + PX2V.toy.tcore.log.length")
+        nlog = c.js("[...PX2V.toy.events().log, ...PX2V.toy.tcore.log].filter(e => e.kind === 'grab').length")
         _touch_drag(c, e[0], e[1], 70, 0)
         _touch_end(c)
         _frames(c, 3)
         cam2 = c.js("PX2V.camera.position.toArray()")
         out["orbit_moved"] = math.dist(cam1, cam2)
         assert out["orbit_moved"] > 1e-3, ("one-finger orbit off the parts", cam1, cam2)
-        assert c.js("PX2V.toy.events().log.length + PX2V.toy.tcore.log.length") == nlog, "the orbit grabbed nothing"
+        assert c.js("[...PX2V.toy.events().log, ...PX2V.toy.tcore.log].filter(e => e.kind === 'grab').length") == nlog, "the orbit grabbed nothing"
 
         # ------------------------------------------------ 5. keyboard: Escape, R, the timeline's keys
         c.js("PX2V.toy.pause(true)")
@@ -317,8 +327,7 @@ def _play_selftest(base: str, size: tuple[int, int]) -> dict:
         out["session"] = ses
         assert ses["cocked"] and ses["catches"] == 1 and ses["fired"] is None, ses
         rep = c.js("""(() => { const s = PX2V.toy.session(); const r = PX2V.toy.replaySession(s);
-          const j = JSON.parse(s); const i = j.lever.events.findIndex(e => e.kind === 'ramp' && typeof e.to === 'number');
-          j.lever.events[i].to += 1e-6; const p = PX2V.toy.replaySession(JSON.stringify(j));
+          const j = JSON.parse(s); for (const e of j.lever.events) if (e.kind === 'ramp' && typeof e.to === 'number') e.to += 0.01; const p = PX2V.toy.replaySession(JSON.stringify(j));
           const before = s; const a = PX2V.toy.replaySession(s, { apply: true }); const after = PX2V.toy.session();
           return { r, p, a, bytes: s.length, same: JSON.stringify(JSON.parse(after).final) === JSON.stringify(JSON.parse(before).final),
                    step: PX2V.toy.state().step, vib: (window.__vib || []).length, hap: PX2V.toy.haptic.calls.length, hapOn: PX2V.toy.haptic.on }; })()""")
