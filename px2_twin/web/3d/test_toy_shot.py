@@ -431,7 +431,10 @@ def test_play_shot(twin_server):
         assert st["run"]["dry"] and st["run"]["key"].startswith("dry@") and st["log"] == st["logBefore"]
         assert st["chips"]["dry"] and st["chips"]["dryText"] == "DRY FIRE: no bolt on the string"
         dry_end = next(e["t_ms"] for e in packs[None]["events"] if e["name"] == "end")
-        assert abs(packs[None]["series"]["t"][-1] * 1e3 - dry_end) < 1e-6
+        # the model's valid end is the event `end` (ringdown.py stops between two 10 us records); the run's last stored
+        # record is the last one at or before it (no extrapolation past the sim's records): within one record step
+        rec_ms = 1e-2  # toy_shot_pack.REC_US
+        assert 0 <= dry_end - packs[None]["series"]["t"][-1] * 1e3 < rec_ms + 1e-9
         assert abs(en["restDone"]["t_end_ms"] - packs[None]["series"]["t"][-1] * 1e3) < 1e-9 and en["restDone"]["dry"]   # to the model's valid end
         assert en["settle"]["blend"]["kind"] == "dry_settle" and "not modelled" in en["settle"]["blend"]["text"]
         assert en["chips"]["endMark"] and "not modelled" in dry["endNote"]["text"] and not dry["endNote"]["hidden"]
