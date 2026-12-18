@@ -8,10 +8,11 @@ copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation /
 
 **Status: design point moved back to Gabriel's CAD axle, v −0.52 (latch 2.8°, no lobe trim, no axle move), nominal
 rest −0.95°, each build's rest set on the existing eccentric bushes by its measured break angle (the spec's A6 second
-variant). Hook, stop dynamics, stop extensions and the close stop re-run there; the close-stop pad for Gabriel's 12-18
-bore-datum rule comes out 0.74 mm (not 0.25: his basis was at latch 5.49). The ≥ 300-draw latch run at this point is
-running (resumable); Gate A is not closed until it lands, so no CAD was drawn (the SolidWorks MCP answers again this
-session; the sear was opened read-only on a working copy and closed unsaved).**
+variant). Hook, stop dynamics, stop extensions, hook FE and the close stop re-run there; the close-stop pad for
+Gabriel's 12-18 bore-datum rule comes out 0.74 mm (not 0.25: his basis was at latch 5.49). Latch at this point: 114
+Wide draws, 0 no-latch, 0 per-build creep / floor / R3 failures, corners and cutter pass; the ≥ 300 draws are not in
+(resumable), so Gate A is not closed and no CAD was drawn (the SolidWorks MCP answers again this session; the sear was
+opened on a working copy, read, and closed unsaved).**
 
 ### Why v −0.52 (latch twin, simulated; rows in `audit_out/sear_cad/rows_d2_7075.jsonl`)
 
@@ -85,13 +86,13 @@ simulated rows).
 
 | Row | Limit | Nominal | Stacked / Wide | Old / 7075D | Verdict, margin | Label / file |
 |---|---|---|---|---|---|---|
-| **Latch, full Wide draws** | every row, ≥ 300 draws | — | **12 critical draws so far: 0 no-latch** (incl. 208 and 28, the no-latch draws of v −0.85 / −1.00); 300-draw run in progress | old 1 no-latch of 249 / 0 of 12 | **open: ≥ 300 draws not in** (bound for 0 of 300: 1.0 %) | simulated (twin), `latch_rows.json`, `rest_per_draw.json` |
+| **Latch, full Wide draws** | every row, ≥ 300 draws | — | **114 draws (0-106 + the critical set): 0 no-latch** (incl. 208 and 28, the no-latch draws of v −0.85 / −1.00; bound 2.6 %); per-build rest: 0 creep, 0 floor, 0 R3 fails; R12_interf string squeeze at μ0.30 on 33, 96, 98, 105 (the nut/slider signature of session 3, independent of the design point); R3 vertex fallback 19, 22, 55, 89 (artefact) | old 1 no-latch of 249 / 0 of 12 | **open: 114 of ≥ 300 draws** (resume, Next steps 0) | simulated (twin), `latch_rows.json`, `rest_per_draw.json` |
 | Creep (517 N μ0.30) | ≤ 4.0° | 3.561° (rest −0.95) | fixed rest: **4.194° (draw 12) fails**; per-build: ≤ 3.8° (bench ±0.1) | 3.943 / 3.788 | per-build pass, 0.2°; fixed rest fails | simulated + estimate |
-| Pull floor (517 N μ0.05) | ≥ 15 N | 18.01 N | fixed rest: **14.83 N (draw 130) fails**; per-build: ≥ 16.21 N at a 3.6° break | 15.65 / 17.36 | per-build pass, 1.21 N | simulated + estimate |
-| Pull cap (600 N μ0.30, upper) | ≤ 45 N | 33.35 N (36.85 at −1.25) | per-build ≈ 44.2 N (draw 19, set rest −1.20; its R3 reads the twin's vertex fallback), next 38.0 (208) | ≈ 40.2 / ≈ 38 | pass, ≈ 0.8 N (estimate: 1.131 × the 517 N upper pull moved 10.0 N/° with the rest) | simulated + estimate |
+| Pull floor (517 N μ0.05) | ≥ 15 N | 18.01 N | fixed rest: **14.83 N (draw 130) fails**; per-build: ≥ 16.03 N at a 3.6° break (114 draws; twin at the set rest within −0.6..+0.3 N of the law) | 15.65 / 17.36 | per-build pass, 1.03 N | simulated + estimate |
+| Pull cap (600 N μ0.30, upper) | ≤ 45 N | 33.35 N (36.85 at −1.25) | per-build **45.6 N (draw 89)** and 44.2 N (draw 19), both R3 vertex-fallback draws; every other draw ≤ 38.0 N (208) | ≈ 40.2 / ≈ 38 | **draw 89 0.6 N over (estimate**: 1.131 × the 517 N upper pull moved 10.0 N/° with the rest; a too-high pull is not a problem for Gabriel, DESIGN_LOCK §6; twin check at its set rest owed); others pass, ≥ 7 N | simulated + estimate |
 | R3 engagement | 0.8-1.0 mm | 0.917 | per-build law 0.813-0.934 (conservative); twin at the set rest on draws 12 / 130 / 115: 0.922 / 0.914 / 0.934 | 0.830-0.938 / 0.841-0.938 | pass, 0.013 mm by the law (0.066 in the twin checks) | simulated + estimate |
 | Wide corners (30, one at a time), fixed rest −0.95 | rows above | creep ≤ 3.838°, floor ≥ 15.61 N, R3 0.869-0.939, 0 no-latch | — | 3.603 / 16.41 | pass, 0.162° / 0.61 N (bound 9.5 %) | simulated |
-| Common cutter offset ±0.05 | rows above | in the running batch | — | no effect | open | simulated |
+| Common cutter offset ±0.05 | rows above | 3.561° / 18.01 N / R3 0.917 at both offsets | — | no effect | pass (no effect) | simulated |
 | Close stop at latch + 3.4° (Gabriel's cocking check), twin | capture and rows unchanged | identical rows on 6 critical draws (c 4.17 vs 2.8) | — | — | pass (negligible, checked) | simulated |
 | Latch loads, 600 N μ0.30 | — | N_ns 1040.5, N_st 417.9 N, latched sear 2.657° (twin) | — | 1067.3 / 446.1; 1012.4 / 427.7 | −2.5 % / −6.3 % vs old | simulated |
 | p3d compliance (two-half sear, 3D) | — | nose dowel (−0.027, 0.026), axle (0.001, −0.001) mm at 600 N; latch nominal on it: creep 3.457° / floor 17.97 N / cap 33.38 N / R3 0.906 | — | 7075D three plates (−0.048, 0.040) / (0.001, −0.003) | creep −0.10°, rest negligible | simulated (CalculiX 3D, `pivot3d.py disp`) |
@@ -115,7 +116,7 @@ simulated rows).
 | **Close-stop pad (bore-datum, Gabriel 12-18), every coupled state** | ≥ 0.2 mm | **pad 0.74: S1 ≈ 0.371 / S2 ≈ 0.390 / S3 ≈ 0.452** | **≈ 0.215 / 0.234 / 0.296** (− 0.156) | 0.55 filed: −0.017 (0.276) | **pass, 0.015 mm (Gabriel's rule, his yes 12-18)** | simulated (`close_cad.json`, 0.725 / 0.75 interpolated) + stack assumed |
 | Close-stop contact angle | ≤ latch + 3.4° worst (Gabriel), twin band 0.8-3.2° | ≈ latch + 2.41° | ≈ + 1.50..+ 3.31° (± 0.156 × 5.8°/mm) | + 2.15..2.72 filed | pass, 0.09°; 0.11° past the twin's validated 3.2° at the worst, where the twin check above shows no effect | simulated + stack |
 | Close-stop impact (snap) | 369.8 MPa (25k) | spring 22.5-30.7 N·mm at the latch (base 36.5-44.7 − 14.0), work ≤ 1.77 mJ over 3.31° → 76-121 MPa both halves, 107-171 one half first | — | 0.57 mJ, 43-68 / 60-96 | pass, u ≤ 0.46 | hand (SEAR-7075D's 110-175 MPa at 3.7 mJ × √(E / 3.7)), contact stiffness assumed |
-| Drop / jar-off, safety off | — (no limit) | 105 g with hook (151 today) | ≈ 95 g at the per-build floor 16.21 N (86 g at the fixed-rest Wide 14.83) | 108 / 92 | reported; the safety blocks the trigger | hand (`hand_a7.json`) |
+| Drop / jar-off, safety off | — (no limit) | 105 g with hook (151 today) | ≈ 93 g at the per-build floor 16.03 N (86 g at the fixed-rest Wide 14.83) | 108 / 92 | reported; the safety blocks the trigger | hand (`hand_a7.json`) |
 | Liner retention, glue zero | holds | press fit 15.3 N vs 4.6 N at 1000 g; top cantilever 0.045 mm | — | 14.7 N / 0.055 | pass (estimate) | hand |
 | Side stack 10.5 + 2 × boss in 11.0 | > 0 | 0.20 | linear −0.07..0.53 | same | bosses drawn 0.18, faced at assembly | hand |
 | Cheek wall round the Ø2 axle hole | lug's 1.0 ring | as in the CAD (no axle move) | — | moved 0.33 | no edit | geometry |
@@ -706,7 +707,10 @@ Session 5 (handover):
 0. **Latch ≥ 300 draws at v −0.52 / −0.95 (Gate A's last open row).** The batch is resumable (done cases skipped,
    rows in `audit_out/sear_cad/rows_d2_7075.jsonl`):
    `python docs/sear_cad/latch_cad.py run "corners:l2cad_v-0.52_c2.8_s-14.0:-0.95+cut:l2cad_v-0.52_c2.8_s-14.0:-0.95+wmc:l2cad_v-0.52_c2.8_s-14.0:-0.95:0-300" 4`
-   (Bash `run_in_background`, log one line a case; ≈ 45-180 s a case with 4 workers). Then `latch_cad.py table`,
+   (Bash `run_in_background`, log one line a case; ≈ 45-180 s a case with 4 workers; nominal pair, corners, cutter and
+   draws 0-106 done at 10:49, ≈ 390 cases left, ≈ 1.5-2.5 h). Also check draw 89 in the twin at its set rest −1.43°
+   (`wmc:l2cad_v-0.52_c2.8_s-14.0:-1.43:89-90:d517_mu005,d517_mu030,d600_mu030`): its per-build cap estimate is
+   45.6 N (an R3 vertex-fallback draw). Then `latch_cad.py table`,
    `python docs/sear_cad/rest_per_draw.py l2cad_v-0.52_c2.8_s-14.0 -0.95 -1.25 3.7` (per-build rows) and `hand_a7.py`;
    check the per-build extremes in the twin at their set rest (`wmc:...:<set rest>:<n>-<n+1>` for the lowest floor,
    highest cap and lowest R3 draws). **Any no-latch draw** at v −0.52 reopens the design point (smaller v only if the
