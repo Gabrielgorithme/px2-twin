@@ -25,6 +25,7 @@ const place = (pose, rel) => {
 };
 
 export class TriggerSection extends Section2D {
+  static POSES = ["nut", "sear", "trigger", "carriage"]; // TOY-2D: the poses this view places parts with (Section2D.begin records them)
   constructor(host) {
     super(host, { footer: 2 });
     this.geo = null;
