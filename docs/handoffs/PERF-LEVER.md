@@ -111,7 +111,9 @@ processes, 2-3 servers baking or pre-warming, the run2 orchestrator and a Chrome
 ## Tests
 
 - `tests/test_line_endings.py`: 4 passed.
-- `px2_twin/web/3d/test_toy_lever.py`: see the result block (complete file, run alone, after the final commit).
+- `px2_twin/web/3d/test_toy_lever.py` (complete file, final code, 18:38-18:45, PC busy: another agent's toy test had
+  queued 838 s for the browser): 3 passed, exit 0. `test_play_lever` measured 0.128 ms per held frame (per-round best
+  0.135 / 0.127 / 0.130, median batch 0.160), within 0.2 ms with 36 % margin.
 
 Scratch evidence, not committed (git-ignored `scratch/perf_lever/`): `rounds.jsonl` (harness.py), `stages.jsonl`
 (harness2.py), `h3.jsonl`, `h4.jsonl`, `h5.jsonl` (per round: every batch, the load and the top processes),
