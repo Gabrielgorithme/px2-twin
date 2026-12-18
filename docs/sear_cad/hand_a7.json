@@ -21,10 +21,10 @@
    "g_with_hook": 108.0
   },
   "wide_worst": {
-   "floor_N": 16.06,
-   "floor_torque_Nmm": 467.3,
-   "g_today_trigger": 135.0,
-   "g_with_hook": 93.0
+   "floor_N": 15.81,
+   "floor_torque_Nmm": 460.1,
+   "g_today_trigger": 133.0,
+   "g_with_hook": 92.0
   }
  },
  "liner_retention_glue_zero": {

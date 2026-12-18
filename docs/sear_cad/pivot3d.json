@@ -146,6 +146,138 @@
    "cpress_max_centre_MPa": 0.0,
    "cpress_max_cheek_m_MPa": null
   },
+  "todayboss12_half_h240_p120_y60_c015_v85": {
+   "key": "e0c0c9f42f7dbbf8",
+   "n_nodes": 63591,
+   "S12_cheek_interior": {
+    "vm_MPa": 463.1,
+    "at_B": [
+     -193.989,
+     5.044,
+     9.182
+    ],
+    "p1_MPa": 392.1
+   },
+   "S12_face_mask": {
+    "vm_MPa": 476.3,
+    "at_B": [
+     -193.943,
+     5.156,
+     9.414
+    ],
+    "p1_MPa": 500.4
+   },
+   "face_y": 5.37,
+   "S12_cheek_interior_0p4": {
+    "vm_MPa": 447.1,
+    "at_B": [
+     -193.972,
+     4.822,
+     9.248
+    ],
+    "p1_MPa": 452.9
+   },
+   "S12_boss_interior": {
+    "vm_MPa": 476.3,
+    "at_B": [
+     -193.943,
+     5.156,
+     9.414
+    ],
+    "p1_MPa": 500.4
+   },
+   "S12_centre_interior": {
+    "vm_MPa": 35.8,
+    "at_B": [
+     -194.487,
+     3.268,
+     8.251
+    ],
+    "p1_MPa": -1.5
+   },
+   "ring_vm_max_by_y": {
+    "3.0": 28.6,
+    "3.1": 32.7,
+    "3.2": 35.8,
+    "3.3": 38.5,
+    "3.4": 42.1,
+    "3.5": 360.0,
+    "3.6": 377.1,
+    "3.7": 383.1,
+    "3.8": 382.8,
+    "3.9": 386.8,
+    "4.0": 392.1,
+    "4.1": 400.5,
+    "4.2": 409.5,
+    "4.3": 411.8,
+    "4.4": 426.1,
+    "4.5": 432.9,
+    "4.6": 436.7,
+    "4.7": 445.8,
+    "4.8": 456.0,
+    "4.9": 462.2,
+    "5.0": 472.3,
+    "5.1": 476.3,
+    "5.2": 483.2,
+    "5.3": 516.3
+   },
+   "bore_cheek_face_edges": {
+    "vm_MPa": 516.3,
+    "at_B": [
+     -194.067,
+     5.37,
+     8.969
+    ],
+    "p1_MPa": 313.1
+   },
+   "bore_centre_face_edges": {
+    "vm_MPa": 42.1,
+    "at_B": [
+     -194.856,
+     3.5,
+     8.097
+    ],
+    "p1_MPa": 9.3
+   },
+   "sear_max": {
+    "vm_MPa": 630.3,
+    "at_B": [
+     -199.148,
+     3.505,
+     10.385
+    ],
+    "p1_MPa": 404.2
+   },
+   "pin_max_mid": {
+    "vm_MPa": 230.4,
+    "at_B": [
+     -194.636,
+     4.996,
+     8.978
+    ],
+    "p1_MPa": 74.0
+   },
+   "pin_defl_mid_minus_sup_um": [
+    -2.65,
+    -0.06,
+    4.89
+   ],
+   "reaction_audit": {
+    "applied_mag_N": 640.6380391192495,
+    "total_reaction_mag_N": 640.6605232648155,
+    "equilibrium_ok": true,
+    "equilibrium_error_pct": 0.8372390762140354
+   },
+   "stabilizers_N": {
+    "FIX2": 2.25
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 630.3 MPa at (-199.15, 3.50, 10.39) mm (dist clamp 3.42 mm, contact 2.30 mm) EXCEEDS peak_in 447.1 MPa \u2014 check peak_in selector bounds"
+   ],
+   "cpress_max_cheek_p_MPa": 0.0,
+   "cpress_max_centre_MPa": 0.0,
+   "cpress_max_cheek_m_MPa": null
+  },
   "todayboss12_half_h240_p120_y60_c015": {
    "key": "7dee8d8ba512f438",
    "n_nodes": 62684,
@@ -277,18 +409,267 @@
    "cpress_max_cheek_p_MPa": 0.0,
    "cpress_max_centre_MPa": 0.0,
    "cpress_max_cheek_m_MPa": null
+  },
+  "d7todayboss12_half_h240_p120_y60_c015": {
+   "key": "968a1d325cb4c92b",
+   "n_nodes": 65287,
+   "S12_cheek_interior": {
+    "vm_MPa": 472.2,
+    "at_B": [
+     -193.944,
+     5.049,
+     9.408
+    ],
+    "p1_MPa": 498.7
+   },
+   "S12_face_mask": {
+    "vm_MPa": 475.2,
+    "at_B": [
+     -193.967,
+     5.169,
+     9.271
+    ],
+    "p1_MPa": 420.0
+   },
+   "face_y": 5.37,
+   "S12_cheek_interior_0p4": {
+    "vm_MPa": 452.9,
+    "at_B": [
+     -193.948,
+     4.808,
+     9.375
+    ],
+    "p1_MPa": 488.4
+   },
+   "S12_boss_interior": {
+    "vm_MPa": 482.5,
+    "at_B": [
+     -193.944,
+     5.195,
+     9.405
+    ],
+    "p1_MPa": 503.4
+   },
+   "S12_centre_interior": {
+    "vm_MPa": 37.0,
+    "at_B": [
+     -194.487,
+     3.268,
+     8.251
+    ],
+    "p1_MPa": -1.4
+   },
+   "ring_vm_max_by_y": {
+    "3.0": 29.4,
+    "3.1": 33.7,
+    "3.2": 37.0,
+    "3.3": 40.0,
+    "3.4": 43.2,
+    "3.5": 356.9,
+    "3.6": 371.2,
+    "3.7": 383.5,
+    "3.8": 382.1,
+    "3.9": 393.3,
+    "4.0": 399.0,
+    "4.1": 404.7,
+    "4.2": 411.8,
+    "4.3": 417.2,
+    "4.4": 423.0,
+    "4.5": 428.2,
+    "4.6": 437.4,
+    "4.7": 449.2,
+    "4.8": 459.3,
+    "4.9": 465.3,
+    "5.0": 472.2,
+    "5.1": 482.5,
+    "5.2": 486.5,
+    "5.3": 525.2
+   },
+   "bore_cheek_face_edges": {
+    "vm_MPa": 525.2,
+    "at_B": [
+     -194.03,
+     5.37,
+     9.058
+    ],
+    "p1_MPa": 327.1
+   },
+   "bore_centre_face_edges": {
+    "vm_MPa": 43.2,
+    "at_B": [
+     -194.856,
+     3.5,
+     8.097
+    ],
+    "p1_MPa": 9.6
+   },
+   "sear_max": {
+    "vm_MPa": 739.5,
+    "at_B": [
+     -199.148,
+     3.505,
+     10.385
+    ],
+    "p1_MPa": 493.0
+   },
+   "pin_max_mid": {
+    "vm_MPa": 238.2,
+    "at_B": [
+     -194.651,
+     4.994,
+     8.915
+    ],
+    "p1_MPa": 75.0
+   },
+   "pin_defl_mid_minus_sup_um": [
+    -2.91,
+    -0.08,
+    5.1
+   ],
+   "reaction_audit": {
+    "applied_mag_N": 659.4781322411038,
+    "total_reaction_mag_N": 659.4960875773164,
+    "equilibrium_ok": true,
+    "equilibrium_error_pct": 0.7380126440102392
+   },
+   "stabilizers_N": {
+    "FIX2": 6.73
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 739.5 MPa at (-199.15, 3.50, 10.39) mm (dist clamp 3.46 mm, contact 2.30 mm) EXCEEDS peak_in 449.2 MPa \u2014 check peak_in selector bounds"
+   ],
+   "cpress_max_cheek_p_MPa": 0.0,
+   "cpress_max_centre_MPa": 0.0,
+   "cpress_max_cheek_m_MPa": null
+  },
+  "todayboss_half_h240_p120_y55_frd0351": {
+   "source": "fe key b008f0d247b0b695 .frd (Winder, 03:51), standalone read-back, session 3",
+   "n_nodes": 63972,
+   "S12_face_mask": {
+    "vm_MPa": 437.4,
+    "at_B": [
+     -194.018,
+     5.196,
+     9.092
+    ],
+    "p1_MPa": 301.2
+   },
+   "S12_cheek_interior": {
+    "vm_MPa": 419.6,
+    "at_B": [
+     -194.074,
+     5.05,
+     8.955
+    ],
+    "p1_MPa": 287.7
+   },
+   "S12_cheek_interior_0p4": {
+    "vm_MPa": 402.2,
+    "at_B": [
+     -194.051,
+     4.849,
+     9.006
+    ],
+    "p1_MPa": 283.6
+   },
+   "S12_centre_interior": {
+    "vm_MPa": 43.0,
+    "at_B": [
+     -195.551,
+     3.295,
+     8.095
+    ],
+    "p1_MPa": 21.0
+   },
+   "bore_cheek_face_edges": {
+    "vm_MPa": 523.9,
+    "at_B": [
+     -194.045,
+     5.4,
+     9.022
+    ],
+    "p1_MPa": 289.7
+   },
+   "ring_vm_max_by_y": {
+    "3.0": 38.3,
+    "3.1": 40.6,
+    "3.2": 43.0,
+    "3.3": 48.3,
+    "3.4": 54.1,
+    "3.5": 360.2,
+    "3.6": 355.0,
+    "3.7": 355.2,
+    "3.8": 354.5,
+    "3.9": 361.9,
+    "4.0": 365.7,
+    "4.1": 367.3,
+    "4.2": 375.1,
+    "4.3": 378.3,
+    "4.4": 382.7,
+    "4.5": 387.1,
+    "4.6": 392.5,
+    "4.7": 398.6,
+    "4.8": 405.6,
+    "4.9": 413.7,
+    "5.0": 425.0,
+    "5.1": 437.4,
+    "5.2": 460.1,
+    "5.3": 523.9
+   },
+   "sear_max": {
+    "vm_MPa": 816.8,
+    "at_B": [
+     -198.887,
+     3.505,
+     11.528
+    ],
+    "p1_MPa": 570.2
+   },
+   "pin_max_mid": {
+    "vm_MPa": 242.3,
+    "at_B": [
+     -194.403,
+     4.996,
+     9.036
+    ],
+    "p1_MPa": 95.8
+   },
+   "reactions_raw": {
+    "FIX0": [
+     332.54,
+     -59.34,
+     -570.2
+    ],
+    "FIX1": [
+     -14.43,
+     64.84,
+     24.64
+    ],
+    "FIX2": [
+     -1.21,
+     -0.0,
+     -0.0
+    ],
+    "FIXALL": [
+     316.9,
+     5.5,
+     -545.56
+    ]
+   },
+   "face_y": 5.4,
+   "loads": "v -1.00 latch set (1319 N pivot reaction at 600 N mu 0.30), pivot3d.py"
   }
  },
  "_labels": "geometry measured (SEAR-CHK CAD read-back of today's Sear.SLDPRT); loads simulated (600 N mu 0.30 latch set, SEAR-7075C); stresses simulated (CalculiX C3D10, frictionless pin contact, tools/fe); pin hold by the frame plates assumed rigid over 2 mm from Y_SUP",
  "loads_N": {
   "F_ns_xz": [
-   -196.33,
-   1072.18
+   -168.83,
+   1053.86
   ],
   "F_st_xz": [
-   -466.34,
-   68.23
+   -440.0,
+   73.52
   ],
-  "pivot_reaction_mag": 1319.0
+  "pivot_reaction_mag": 1281.3
  }
 }

@@ -6,8 +6,9 @@ copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation /
 
 ## Session 3 (2026-12-18, 04:27-): Gate A re-run at v −0.85 / rest −1.30
 
-**Status: the latch passes 30 of 30 full Wide draws at the moved design point; the ≥ 300-draw run, S12 and Part B are
-not finished** (handover, `## Next steps`). The SolidWorks MCP did not connect again (CONNECT_TIMEOUT), so no CAD.
+**Status: the latch passes at the moved design point (106 full Wide draws: 0 no-latch, 0 creep, 0 floor; 30 corners and
+the cutter offset pass); S12's stacked run fails 460 (476.3 MPa at the design-point loads); the ≥ 300 draws, S12's
+remaining fallback and Part B are not finished** (handover, `## Next steps`). The SolidWorks MCP did not connect again (CONNECT_TIMEOUT), so no CAD.
 
 What this session settled (labels in each row):
 1. **Draws 19 / 22's R3 2.9 mm is a twin measure artefact, confirmed.** On draw 19 (v −1.00) no held trigger-pull frame
@@ -46,7 +47,8 @@ What this session settled (labels in each row):
    μ0.05 clean; latch, creep 2.92°, floor and R3 0.830 pass). Re-run alone it is deterministic and **identical to
    1e-12 mm at v −1.00 / −1.55** (`scratch/searcad3/f33.py`), so it does not come from this task's sear or trigger
    change: it follows the draw's nut pivot offset (−0.052 mm in x) with the frozen nut, slider and string. It is
-   counted as a failure as read (`twin_other`); a 2.3 mm squeeze of the string is not a gap a pivot tolerance of
+   counted as a failure as read (`twin_other`). Draws 96, 98 and 105 show the same signature (2.29-2.34 mm, μ0.30
+   only; not re-run at v −1.00). A 2.3 mm squeeze of the string is not a gap a pivot tolerance of
    0.05 mm can make, so it is most likely a release-phase twin artefact, for the nut/slider owners (ideas).
 
 ### Gate A (session 3): every SEAR-7075D row at v −0.85 / rest −1.30 / latch 4.65
@@ -56,14 +58,14 @@ Stacked = Wide linear 0.276 mm for every clearance between trigger and sear; Wid
 
 | Row | Limit | Nominal | Stacked / Wide | Session 1 / 7075D | Verdict, margin | Label / file |
 |---|---|---|---|---|---|---|
-| **Latch, full Wide draws** | every row | — | **30 of 30 latch, 0 creep, 0 floor fails**; R3 0.832-0.938 on 28 draws, draws 19 / 22 vertex fallback (2.94 / 2.89 read, ≈ 0.90 / 0.95 est.) | 3 of 30 fail / 0 of 12 | pass on 30; **the ≥ 300 draws are running** (bound with 30: 9.5 % creep / floor, 19.5 % on R3 as read) | simulated (twin), `latch_rows.json` |
-| Creep (517 N μ0.30) | ≤ 4.0° | 3.283° | 3.895° (draw 12), p99 3.876 | 3.293 / 3.985 ; 3.293 / 3.788 | pass, 0.105° | simulated |
-| Pull floor (517 N μ0.05) | ≥ 15 N | 18.50 N | 16.06 N (draw 21) | 19.96 / 17.36 (29 draws) | pass, 1.06 N | simulated |
+| **Latch, full Wide draws** | every row | — | **106 draws: 0 no-latch, 0 creep, 0 floor fails** (95 % bound 2.8 % each); R3 0.830-0.938 except 4 vertex-fallback draws (19, 22, 55, 89: 2.89-2.94 read, artefact, item 1); **4 draws (33, 96, 98, 105) R12_interf, string squeezed 2.29-2.34 mm between nut and slider at μ0.30** (item 5) | 3 of 30 fail / 0 of 12 | **pass on the rows this design moves; 8 of 106 fail as read (bound 13.2 %), all twin-measure or nut/slider signatures; ≥ 300 not reached** | simulated (twin), `latch_rows.json` |
+| Creep (517 N μ0.30) | ≤ 4.0° | 3.283° | 3.895° (draw 12), p99 3.827 (106 draws) | 3.293 / 3.985 ; 3.293 / 3.788 | pass, 0.105° | simulated |
+| Pull floor (517 N μ0.05) | ≥ 15 N | 18.50 N | 15.81 N (draw 33; 16.06 on the first 30), p01 15.90 | 19.96 / 17.36 (29 draws) | pass, 0.81 N | simulated |
 | Pull cap (600 N μ0.30, upper) | ≤ 45 N | 33.95 N | ≈ 40.2 (Wide 517 worst 35.52 × 600/517 nominal ratio 1.131) | 36.23 / ≈ 38 | pass, ≈ 4.8 N | simulated / estimate |
 | R3 engagement | 0.8-1.0 mm | 0.899 | 0.832-0.938 (28 draws) | 0.908; 0.841-0.938 | pass, 0.032 mm (19 / 22: artefact, item 1) | simulated |
-| Wide corners, common cutter offset ±0.05 | rows above | running (queued after the 30 draws) | — | pass at v −1.00 (corner) / no effect (cut) | open, expected unchanged | simulated |
+| Wide corners (30, one at a time), common cutter offset ±0.05 | rows above | corners: creep ≤ 3.603, floor ≥ 16.41, R3 0.851-0.937; cut: no effect (3.283 / 18.49) | — | pass at v −1.00 / no effect | pass | simulated |
 | Latch loads, 600 N μ0.30 | — | N_ns 1067.3, N_st 446.1 N; pivot reaction 1281 N | — | 1090.0 / 471.3, 1319 N; 1012.4 / 427.7, 1274 | −2.9 % on the pivot vs session 1 | simulated (twin) + hand (sum) |
-| S12 pivot bore, 600 N, boss 0.15, face-following mask (3.70 ≤ y ≤ 5.20 from the mid-plane) | 460 MPa | **437.4 at the v −1.00 loads** (bounding; at v −0.85 ≈ 425 by the pivot reaction ratio 0.971) | **boss 0.12 + hold 6.0 + play 0.008: 462.2 (p1 407.9) at the v −1.00 loads → fails by 2.2 MPa; ≈ 449 at v −0.85 (estimate, u 0.98)**; **play 0.015: 484.1 (p1 506.8) → fails by 24 MPa, ≈ 470 at v −0.85 (estimate, fails)**; **boss Ø7 (spec's first fallback), play 0.015: 475.2 (−1.8 %) → fails, ≈ 461 at v −0.85 (estimate)**; the play-0.015 case at the v −0.85 loads: see A4 (session 3) | 412.1 (face mask, 7075D) / estimate 427 (session 1) | nominal pass, u 0.95 (0.92 at v −0.85); **stacked fails at the bounding loads**, open at v −0.85 | simulated (CalculiX 3D, Winder result of 03:51 read back from its .frd, `s12_frd_readback.py` → `pivot3d.json` runs[`..._frd0351`]; one density h 0.24 / ball 0.12; equilibrium x, z within 0.4 %) |
+| S12 pivot bore, 600 N, boss 0.15, face-following mask (3.70 ≤ y ≤ 5.20 from the mid-plane) | 460 MPa | **437.4 at the v −1.00 loads** (bounding; at v −0.85 ≈ 425 by the pivot reaction ratio 0.971) | **boss 0.12 + hold 6.0 + play 0.008: 462.2 (p1 407.9) at the v −1.00 loads → fails by 2.2 MPa; ≈ 449 at v −0.85 (estimate, u 0.98)**; **play 0.015: 484.1 (p1 506.8) → fails by 24 MPa, ≈ 470 at v −0.85 (estimate, fails)**; **boss Ø7 (spec's first fallback), play 0.015: 475.2 (−1.8 %) → fails, ≈ 461 at v −0.85 (estimate)**; **at the v −0.85 loads, play 0.015: 476.3 (p1 500.4) → fails, u 1.035** (A4) | 412.1 (face mask, 7075D) / estimate 427 (session 1) | nominal pass, u 0.95 (0.92 at v −0.85); **stacked fails, also at the design-point loads (by 16 MPa)**: next fallback, two-half sear | simulated (CalculiX 3D, Winder result of 03:51 read back from its .frd, `s12_frd_readback.py` → `pivot3d.json` runs[`..._frd0351`]; one density h 0.24 / ball 0.12; equilibrium x, z within 0.4 %) |
 | S12 at 25k (517 N), F3's measure | 369.8 MPa | p1 259.5 (u 0.70), von Mises 377.0 (u 1.02) at v −1.00; at v −0.85 ≈ 252 / 366 (u 0.68 / 0.99) | pending | estimate 250 / 368 | **pass on p1 (session-1 decision), at the line on von Mises** | simulated × 517/600 (linear), v −0.85 estimate |
 | S9 upper cheek, 600 N | 460 MPa | ≈ 384 (374.4 × 1.026, N_ns like for like) | +≈ 5 % | ≈ 392 / 374 | pass, u 0.83 | estimate |
 | F3 nose-dowel hole edge, 25k | 369.8 MPa | ≈ 321 (312.6 × 1.026) | — | ≈ 328 / 313 | pass, u 0.87 | estimate |
@@ -86,7 +88,7 @@ Stacked = Wide linear 0.276 mm for every clearance between trigger and sear; Wid
 | Close-stop pad, measured rule (question 1): filed to gap g 0.35-0.45 | ≥ 0.2 mm | S1 = g, S2 = g + 0.031, S3 = g + 0.065 → ≥ 0.35 (≥ 0.334 with the pivot play) | — | — | **open: waits for Gabriel's rule decision** (pass with his yes) | simulated + measured at assembly |
 | Close-stop contact angle | latch + 0.8..3.2° (twin S4 band) | filed 0.35-0.45: latch + 2.15..2.72° | as cut 0.259 nominal, linear −0.017..0.535 → filing always needed; worst unfiled 0.535 → ≈ + 3.2° | + 2.01..2.60 | pass by measurement | simulated (2D sweep) + stack |
 | Close-stop impact (snap) | 369.8 MPa (25k) | spring 10.7-18.9 N·mm at the latch (base 36.5-44.7 − 25.8), work ≤ 0.57 mJ over 2.72° → 43-68 MPa both halves, 60-96 one half | — | 0.32 mJ, 32-51 / 45-72 | pass, u ≤ 0.26 | hand, contact stiffness assumed |
-| Drop / jar-off, safety off | — (no limit) | 108 g with hook (156 today) | 93 g (135) at the Wide floor 16.06 N | 116 / 101 g | reported; the safety blocks the trigger | hand (`hand_a7.json`) |
+| Drop / jar-off, safety off | — (no limit) | 108 g with hook (156 today) | 92 g (133) at the Wide floor 15.81 N | 116 / 101 g | reported; the safety blocks the trigger | hand (`hand_a7.json`) |
 | Liner retention, glue zero | holds | press fit 14.7 N vs 4.6 N at 1000 g; top 7.2 mm cantilever 0.055 mm at 1000 g | — | 14 N / 0.06 mm | pass (estimate) | hand |
 | Side stack 10.5 + 2 × boss in 11.0 | > 0 | 0.20 | linear −0.07..0.53 | same | bosses drawn 0.18, faced at assembly | hand |
 | Cheek wall round the Ø2 axle hole | lug's 1.0 ring | 1.0 with the R2.0 lug outline moved with the hole (0.33 mm) | — | 1.0 (moved 0.48) | Part B moves the lug with the hole | geometry (hand) |
@@ -115,9 +117,10 @@ what stopped one build latching at low friction; the "wrong part of the face" on
 simulation measuring the wrong corner, not the parts. Everything else (hook, stop, clearances, hand checks) was re-run
 on the new numbers and moved by a few percent at most; the hook's liner channel comes 0.12 mm closer to the trigger
 pivot. The close-stop pad is drawn thicker (0.55 mm) so that every part is filed to the 0.35-0.45 mm feeler gap
-(question 1 still decides that rule). Still running: the 300 builds (to put a number on the failure rate), and the 3D
-check of the sear's pivot hole on the remote PC (done at the old, slightly heavier axle position, so it covers this
-one). The CAD edits wait for the SolidWorks link, which did not connect again.
+(question 1 still decides that rule). Not settled yet: the 300 builds (106 done, none fails on latching, creep or pull), and the sear's pivot hole: it
+passes as drawn, but with every tolerance against it (thinnest boss, a crushed frame-plate hole edge, 0.015 mm of
+pin play) it reaches 476 MPa against the 460 MPa limit. A bigger boss barely helps; the next step is a sear split
+into two halves, and if that fails too, a question to you. The CAD edits wait for the SolidWorks link, which did not connect again.
 
 **Session 1 (superseded where session 3 differs):**
 
@@ -246,6 +249,26 @@ stop_dyn at the new axle and rest: strains and forces within 0.5 % of SEAR-7075D
 
 ## A4. S12 (`docs/sear_cad/pivot3d.py`)
 
+**Session 3 results** (CalculiX 3D on Winder, h 0.24 with a 0.12 ball at the peak, one density; S12 = von Mises in the
+cheek bore ring, 3.70 ≤ y ≤ face − 0.2; `pivot3d.json` runs; limit 460 MPa at 600 N):
+
+| Run (tag) | loads | S12 vM / p1 (MPa) | verdict |
+|---|---|---|---|
+| boss Ø6 × 0.15, hold 5.5, no play (`todayboss_..._y55_frd0351`) | v −1.00 (1319 N) | 437.4 / 301.2 | pass, u 0.95 |
+| boss Ø6 × 0.12, hold 6.0, play 0.008 (`todayboss12_..._c008`) | v −1.00 | 462.2 / 407.9 | fails, u 1.005 |
+| boss Ø6 × 0.12, hold 6.0, play 0.015 (`todayboss12_..._c015`) | v −1.00 | 484.1 / 506.8 | fails, u 1.05 |
+| boss **Ø7** × 0.12, hold 6.0, play 0.015 (`d7todayboss12_..._c015`) | v −1.00 | 475.2 / 420.0 | fails, u 1.03 |
+| boss Ø6 × 0.12, hold 6.0, play 0.015 (`..._c015_v85`, `SEARCAD_P3D_AT=dp`) | **v −0.85 (1281 N)** | **476.3 / 500.4** | **fails, u 1.035** |
+
+The nominal run was solved on Winder at 03:51 by an earlier session's request, whose client had given up; tools/fe could
+not read it back (re-meshing gives 64 093 nodes, not 63 982), so `s12_frd_readback.py` reads the .frd's own nodes,
+elements and last-increment stress with `post()`'s masks (equilibrium of the pin hold against the applied loads in
+x, z within 0.4 %). Every stacked run shows a 680 MPa spot at the Ø1.5 lock pin where it crosses the 0.01 mm plate gap
+(the fused-pin artefact SEAR-7075D reported). `pivot3d.json`'s top-level `loads_N` is the last writer's (v −0.85 mode);
+each run's tag says which loads it carries. Stacked at the design point the bore fails by 16 MPa: the spec's next
+fallback (two-half sear) is the next session's first job, then needs_human.
+
+Session 1 notes:
 Changes: axle at v −1.00; loads from the latch twin's nominal 600 N μ0.30 row at the design point (N_ns 1090.0, N_st
 471.3 N, contact normals of the latched frame turned into the part pose by the latched 5.315°; friction rebalanced as
 before): pivot reaction 1319 N (was 1274, +3.5 %); S12 mask |y| 3.70..face − 0.2 (face 5.40 / 5.37 with the boss 0.15 /
@@ -418,8 +441,8 @@ stop_ext / close_cad / hand_a7 / hook_fe re-run, Gate A (session 3) table. Left:
    `audit_out/sear_cad/rows_d2_7075.jsonl`):
    `python docs/sear_cad/latch_cad.py run "corners:l2cad_v-0.85_c4.65_s-25.8:-1.30+cut:l2cad_v-0.85_c4.65_s-25.8:-1.30+wmc:l2cad_v-0.85_c4.65_s-25.8:-1.30:30-300" 4`
    (Bash `run_in_background`, not nohup), then `latch_cad.py table` and `hand_a7.py` (drop row reads the Wide floor).
-   ≈ 30-110 s a case with 4 workers on a busy PC: ≈ 4 h for the 600 cases. Session 3 stopped it at the count in the
-   result block. Then the p3d nominal pair and the per-draw rest variant (A6).
+   ≈ 30-110 s a case with 4 workers on a busy PC (≈ 5 rows a minute at best). Session 3 stopped it at 106 draws (06:31):
+   194 draws (388 cases) left, ≈ 1.5-3 h. Then the p3d nominal pair and the per-draw rest variant (A6).
 2. **S12 (the open Gate A row).** Done: nominal 437.4 (pass); stacked at the v −1.00 loads: play 0.008 462.2, play 0.015
    484.1, Ø7 boss play 0.015 475.2 MPa (all fail 460); the stacked Ø6 play-0.015 run at the v −0.85 loads
    (`SEARCAD_P3D_AT=dp`, tag `todayboss12_half_h240_p120_y60_c015_v85`) — result in A4 (session 3) if it landed. Left,
