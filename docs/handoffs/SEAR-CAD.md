@@ -94,7 +94,7 @@ simulated rows).
 | Close stop at latch + 3.4° (Gabriel's cocking check), twin | capture and rows unchanged | identical rows on 6 critical draws (c 4.17 vs 2.8) | — | — | pass (negligible, checked) | simulated |
 | Latch loads, 600 N μ0.30 | — | N_ns 1040.5, N_st 417.9 N, latched sear 2.657° (twin) | — | 1067.3 / 446.1; 1012.4 / 427.7 | −2.5 % / −6.3 % vs old | simulated |
 | p3d compliance (two-half sear, 3D) | — | nose dowel (−0.027, 0.026), axle (0.001, −0.001) mm at 600 N; latch nominal on it: creep 3.457° / floor 17.97 N / cap 33.38 N / R3 0.906 | — | 7075D three plates (−0.048, 0.040) / (0.001, −0.003) | creep −0.10°, rest negligible | simulated (CalculiX 3D, `pivot3d.py disp`) |
-| S12 pivot bore, two halves, 600 N | 460 MPa | — | **275.4 MPa at the v −0.85 loads, play 0.015** (bounds v −0.52: pivot reaction ≈ −3 %, ≈ 267 estimate) | 275.4 / 412.1 | pass, u 0.60 | simulated (Winder, `pivot3d.json` `..._g2`, `_g3` 275.1); second density not landed (runner down) |
+| S12 pivot bore, two halves, 600 N | 460 MPa | — | **275.4 MPa at the v −0.85 loads, play 0.015** (bounds v −0.52: latched normal-force sum 997.7 vs 1017.3 N, −1.9 %: ≈ 270 estimate; the run has the axle hole 0.33 mm off, away from the bore) | 275.4 / 412.1 | pass, u 0.60 | simulated (Winder, `pivot3d.json` `..._g2`, `_g3` 275.1); second density not landed (runner down) |
 | S12 at 25k (517 N) | 369.8 MPa | — | ≈ 237 vM / 225 p1 (×517/600 on the 600 N run) | same | pass, u 0.64 | estimate |
 | S9 upper cheek, 600 N | 460 MPa | ≈ 385 (374.4 × N_ns 1040.5 / 1012.4) | — | ≈ 384 / 374 | pass, u 0.84; two halves carry more cheek root (lower or equal) | estimate |
 | F3 nose-dowel hole edge, 25k | 369.8 MPa | ≈ 321 (312.6 × 1.028) | — | ≈ 321 / 313 | pass, u 0.87 | estimate |
@@ -719,6 +719,10 @@ Session 5 (handover):
      (`contact_B`), its face cut in the same clamping as that half's pivot bore and dimensioned from it (Gabriel 12-18);
      nominal rest −0.95° (set per build on the eccentric bushes to a 3.7 ± 0.1° break);
    - liner part: TPU 4.0 × 7.0 arc on R24.963..R28.963, ψ −30.60..−1.06, R2.0 ends.
+   TriggerLeft model coordinates (CAD-D3 frame, `docs/cad/CAD-D3/trigger_d3_entities.json`: B = T + Rot(1.5346°)
+   (x_m, −y_m), T = the trigger pivot = model origin; hand): channel arcs centred on the model origin, model angle
+   = 1.5346° − ψ, so the channel spans **2.595°..32.135°**, the cheek band cut at **17.135°**; pad contact point
+   **(10.599, 4.037)**; liner inner low corner (21.138, 13.280), backing outer low corner (32.146, 20.195); part z = B y − 5.25.
    Then `docs/cards/SEAR-CAD_edits.png` and needs_human for the exact edits (questions 1, 4, 5 are answered: say the
    pad is 0.74, not 0.25, in plain words), then Part C on the read-back.
 3. **S12 second density** (`SEARCAD_P3D_AT=dp python docs/sear_cad/pivot3d.py monoboss12_half_h160_p060_y60_c015_v85_g3`)
