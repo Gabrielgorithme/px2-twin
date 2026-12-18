@@ -14,6 +14,11 @@ The rest of this file is a formalization of these two rules and of his decisions
 seems to work against either of them, or against something he asks for directly, bring it to him with the conflict in
 plain words: he decides, and the formal rule does not win by default.
 
+**Design rules (Gabriel 12-18):**
+- "Solve the problem in context, don't hyper focus on a specific detail"
+- "Keep what's already been solved as much as possible, preserve what can be preserved"
+- "keep in mind this is a *hobby* project not a nasa spacecraft that will carry thousands of people over years"
+
 ## 0. How choices get made (Gabriel, 12-03)
 **Current goal (Gabriel, 12-03 20:15):** a 3D digital twin with plenty of important simulations, all correct, with components optimised and ready to manufacture. Things that don't matter for the twin's simulations are set aside for now (shop logistics, ordering, the low-load test trigger, bench paperwork beyond what calibrates the twin). When a task has a choice of where to spend effort, spend it on simulation correctness and component optimisation.
 
@@ -153,7 +158,8 @@ as a custom made part."
   - No wear or 10⁵-release bench test.
   - The release block, `TriggerReleaseBlock` (O1/D2 58–62 HRC), is "almost impossible to make at home and very expensive to order". Study TRIG-NOBLOCK finds out whether the trigger can be **all 7075 without it**. If a hardened contact surface is still needed, the study finds out whether the block, or a simpler stand-in, can be made at home with relaxed tolerances (e.g. its dowel hole).
   - Keep it simple: no new test programme.
-- **Oil:** allowed on the sear–trigger contact. **Rejected on the nut–sear contact.**
+- **Oil:** allowed on the sear–trigger contact. **Rejected on the nut–sear contact.** (superseded 12-18, see below)
+- **Grease or MoS2 film on the sear's nose dowel and pivot** (Gabriel 12-18: "Let's do this then"). The sear releases by lubricant plus shot momentum, not by geometry: worst of 300 builds +3.7 deg margin with dowel and pivot greased, slow push on dry steel can hang (docs/sear_cad/release_lock/). Procedure: one slow-release bench check per build; de-cock only with the cocking aid.
 - **Materials (updated 12-06 by the coordinator; the lines above and below are the decisions):** nut = one bought D2 part, 58-61 HRC (frozen, next line); sear 4140 Q&T; sear nose dowel, pivot pins and every Ø3 dowel = hardened ISO 8734 steel (section 4); trigger halves 7075-T6; ~~release block hardened steel (line on the insert above)~~ **release block 7075-T6 (Gabriel 12-11, line below)**. The twin export's `parts.json` (mesh set px2_2026-12-04) still tags the pivot pins as aluminium: use steel. Its aluminium tag on the release block is now right.
 - **Tensioner mount stays as is (Gabriel 12-14):** "Tensioner mount : let's keep it as is". The two M4 countersunk
   screws into the riser lip and the M4x30 cross screw through the side handles' front tips both stay (HANDLES option B,

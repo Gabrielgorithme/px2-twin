@@ -162,3 +162,20 @@ On the CAD as approved (his files after the approved edits; the working copy for
 - **Fitting tools:** yes. The bench list may include a Ø3 H7 reamer, feeler gauges, marking blue and a pull gauge, if
   he lacks them.
 - **No anodizing on any part.** The sear stays bare and greased.
+
+## Coordinator note 2 (Gabriel 12-18, release lock)
+- **Decision** (Gabriel 12-18: "Let's do this then"): grease or MoS2 film on the sear's nose dowel and pivot; the sear
+  is drawn as it is now. One slow-release bench check per build; de-cock only with the cocking aid. DESIGN_LOCK's old
+  "oil rejected on the nut-sear contact" line is superseded. Basis: `docs/sear_cad/release_lock/` (judge, Carbon and
+  Fable reviews).
+- **Gate A:** record the release row as **LUBRICATED**, with the judge's exact-kinematics numbers: worst build = draw
+  125, dip 16.06°; greased margin **+3.7°** with the pivot greased, **+1.1°** with the pivot dry. State that the
+  release relies on lubricant plus shot momentum (rough estimate: fires to contact μ 0.45, label `estimate`), not on
+  geometry; a slow push on dry steel can hang.
+- **No release geometry change.** Options (b) and (c) of the card are dropped; Part B proceeds on the geometry as it
+  stands.
+- **Part D** (bench list and build sheet) gets: the per-build slow-release bench check (string on the cocking aid,
+  trigger held, string eased forward slowly; the sear must release without stopping, lubricated); the de-cocking rule
+  (de-cock only with the cocking aid; a bow that hangs is pointed downrange and the string put back on the cocking aid,
+  never knocked); greasing the nose dowel and the sear pivot at assembly and at maintenance.
+- **Optional, separate:** an iglidur pivot bush study runs as its own task, outside SEAR-CAD; it does not block Gate A.
