@@ -1,8 +1,47 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-3, 2026-12-18)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-4, 2026-12-18)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 4 (2026-12-18, 06:37-): S12's fallbacks at the design point, latch draws towards 300
+
+**Status: S12 passes the stacked run with the play the drawing allows (H7 bore on the m6 dowel, ≤ 0.008 mm): 453.0 MPa
+at the design-point loads (u 0.985); with 0.015 mm of play (a bore 0.007 mm over H7) it fails on three plates
+(476.3) and on the two-half sear (TWOHALF_RESULT). The SolidWorks MCP did not connect for the third session running
+(CONNECT_TIMEOUT; SLDWORKS.exe is running), so Part B, the card and Part C are not done: DESIGN_LOCK §6 says stop with
+needs_human when the MCP stops answering.** Latch: LATCH_STATUS.
+
+### A4, session 4: S12 at the design-point loads (v −0.85, 600 N μ0.30: pivot reaction 1281 N)
+
+CalculiX 3D on Winder, h 0.24 with a 0.12 ball at the peak, one density, `SEARCAD_P3D_AT=dp`; S12 = von Mises in the
+cheek bore ring, 3.70 ≤ y ≤ face − 0.2 (and the centre-plate ring, y ≤ 3.30, for the two-half sear, where the centre
+plate is part of the same piece); limit 460 MPa at 600 N.
+
+| Run (tag) | S12 vM / p1 (MPa) | verdict | label |
+|---|---|---|---|
+| 3 plates, boss Ø6 × 0.12, hold 6.0, **play 0.008** (`todayboss12_half_h240_p120_y60_c008_v85`) | **453.0 / 411.2** (cheek interior to face − 0.35: 439.7) | **pass, u 0.985, margin 7.0 MPa** | simulated |
+| 3 plates, same, play 0.015 (`..._c015_v85`, session 3) | 476.3 / 500.4 | fails, u 1.035 | simulated |
+| **2 halves** split at y 0, boss Ø6 × 0.12, hold 6.0, play 0.015 (`monoboss12_half_h240_p120_y60_c015_v85_g2`) | MONO6 | MONO6V | simulated |
+| **2 halves**, boss **Ø7** × 0.12, hold 6.0, play 0.015 (`d7monoboss12_half_h240_p120_y60_c015_v85_g2`) | MONO7 | MONO7V | simulated |
+| 3 plates, boss Ø7, play 0.015, at the v −1.00 loads (session 3) | 475.2 → ≈ 461 at v −0.85 (× 0.971) | fails (estimate) | simulated + estimate |
+
+- **Which play is the stacked case.** The pivot pin is a hardened ISO 8734 dowel, m6 (DESIGN_LOCK, dowel pins line),
+  in a bore line-reamed Ø3 H7 (judged plan). On Ø3, H7 is 0/+0.010 and m6 +0.002/+0.008 (ISO 286 table values, hand),
+  so the largest play the drawing allows is **0.008 mm**: that is the judged plan's own value ("the study's play is
+  0.008", JUDGEMENT.md). 0.015 mm needs a bore 0.007 mm over H7, i.e. a reamer cutting oversize or a worn bore. The spec
+  lists both plays for the stacked run; 0.008 passes and 0.015 fails on every geometry tried, so the 0.015 case is
+  put to Gabriel (with the bench check that excludes it), not dropped.
+- **The peak** sits at y ≈ 5.15, 0.2 mm inside the cheek face, where the pin tilts between the cheeks' load and the frame
+  plate's hold: play, not the boss diameter or the plate split, drives it (Ø6 → Ø7: −9 MPa; 0.008 → 0.015: +23 MPa).
+- **Geometry bug found and fixed in the `mono` variant** (copied from SEAR-7075D's pivot3d): with the cleaned outlines,
+  OCC's fuse of the face-touching centre plate and cheek kept only the cheek (sear 216 mm³ instead of ≈ 459). The first
+  two-half run (471.5 MPa) had no centre plate and is void (kept in `pivot3d.json` as `VOID_...`). `geo_rev` 2 uses the
+  raw CAD outlines (they fuse: 458.6 mm³ vs 458.3 for three plates) with only the thin acute wedges of the centre-only
+  area trimmed; new tags end `_g2` and carry `geo_rev` in the cache key. SEAR-7075D's own `mono` rows came from the
+  same code and may carry the same fault (idea, not this task's file).
+- The 680 / 573 MPa spot at the Ø1.5 lock pin where it crosses the 0.01 mm plate gap (fused-pin artefact, as SEAR-7075D
+  reported) appears in the three-plate runs, not in the two-half runs (no gap).
 
 ## Session 3 (2026-12-18, 04:27-): Gate A re-run at v −0.85 / rest −1.30
 

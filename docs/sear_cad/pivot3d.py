@@ -115,7 +115,20 @@ def geo(gmsh, variant="today", chamfer=0.0, play=0.0, geo_rev=1):
         variant = variant[:-4]
     gap = 0.0 if variant == "mono" else GAP
     pc, pk = poly("centre"), poly("cheek_p")
-    if variant == "mono" and geo_rev >= 2:
+    if variant == "mono" and geo_rev >= 3:
+        # geo_rev 3: geo_rev 2 left the two outlines 0.06-0.3 um apart over the 19 mm where they coincide (a seam of
+        # near-coincident faces at y 3.5: one node row at 500-1117 MPa, an artefact); the centre outline is snapped
+        # onto the cheek's (0.01 mm), the thin wedges cut exactly, and neither outline is simplified again
+        from shapely.ops import snap
+        pc = snap(pc, pk, 0.01).buffer(0)
+        raw_dc = pc.difference(pk)
+        pc = max(getattr(g := pc.difference(raw_dc.difference(raw_dc.buffer(-0.1, 16).buffer(0.1, 16))), "geoms", [g]),
+                 key=lambda q: q.area)
+
+        def coords(g):   # noqa: F811
+            g = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+            return list(g.exterior.coords)[:-1]
+    elif variant == "mono" and geo_rev >= 2:
         # geo_rev 2 (session 4): the raw outlines (they fuse correctly, 512 mm3 before the holes), with only the thin
         # acute wedges of the centre-only area (e.g. the bush cut-out tip B(-198.2, 1.8)) trimmed off the centre plate
         raw_dc = pc.difference(pk)
@@ -184,11 +197,11 @@ def case(variant, h_bore, y_sup=5.5, chamfer=0.0, h_peak=None, play=0.0):
     refine = []
     if h_peak:
         refine.append(dict(at=PEAK_AT[variant], r=0.6, h=h_peak))
-    tag = f"{variant}_half_h{int(round(h_bore * 1000)):03d}" + (f"_p{int(round(h_peak * 1000)):03d}" if h_peak else "") +         f"_y{int(round(y_sup * 10))}" + (f"_c{int(round(play * 1000)):03d}" if play else "") + TAG_SFX +         ("_g2" if "mono" in variant else "")
+    tag = f"{variant}_half_h{int(round(h_bore * 1000)):03d}" + (f"_p{int(round(h_peak * 1000)):03d}" if h_peak else "") +         f"_y{int(round(y_sup * 10))}" + (f"_c{int(round(play * 1000)):03d}" if play else "") + TAG_SFX +         (f"_g{GEO_REV_MONO}" if "mono" in variant else "")
     return dict(
         name=f"searcad_pivot3d_{tag}",
         geometry={"py": "docs.sear_cad.pivot3d:geo", "args": {"variant": variant, "chamfer": chamfer, "play": play,
-                                                              **({"geo_rev": 2} if "mono" in variant else {})},
+                                                              **({"geo_rev": GEO_REV_MONO} if "mono" in variant else {})},
                   "cache_tag": CACHE_TAG},
         material=[{"name": "7075_T6", "E": E_AL, "nu": NU_AL, "Sy": 460.0},
                   {"name": "pin", "E": E_ST, "nu": NU_ST, "Sy": 1200.0},
@@ -280,6 +293,9 @@ JOBS = [("todayboss", 0.24, 5.5, 0.0, 0.12, 0.0), ("todayboss12", 0.24, 6.0, 0.0
         # symmetry plane is that joint: frictionless, assumed closed, the halves clamped by the pins and the frame slot);
         # Ø6 and Ø7 bosses, stacked (boss 0.12, hold from 6.0, play 0.015); run with SEARCAD_P3D_AT=dp
         ("monoboss12", 0.24, 6.0, 0.0, 0.12, 0.015), ("d7monoboss12", 0.24, 6.0, 0.0, 0.12, 0.015)]
+
+
+GEO_REV_MONO = int(os.environ.get("SEARCAD_P3D_GEO", "3"))   # 2 reproduces the session-4 _g2 runs (seam artefact)
 
 
 def face_of(variant):
