@@ -25,6 +25,20 @@ export const NOTE_NUT = `The sear holds the nut and the nut holds the string: th
   hand only moves the lever, the midarm and the carriage (their weight and slot friction are not in the sims). No
   model of the hand load exists for this unloaded lever, so the gauge shows none.`;
 
+// TOY-POLISH: a gauge's top-left corner beside a point (px, relative to the host), kept inside the host: on the side
+// where it fits (the phone's one-column view is 390 px wide), never over the point itself unless the host is smaller
+export function besidePoint(el, host, xy, dx, dy) {
+  const w = el.offsetWidth, h = el.offsetHeight;
+  const W = host?.clientWidth || 0, H = host?.clientHeight || 0;
+  let x = xy[0] + dx, y = xy[1] + dy;
+  if (W && w) {
+    if (x + w > W) x = xy[0] - Math.abs(dx) - w; // the other side of the point
+    x = Math.max(0, Math.min(W - w, x));
+  }
+  if (H && h) y = Math.max(0, Math.min(H - h, y));
+  return [Math.round(x), Math.round(y)];
+}
+
 export class Gauge {
   constructor(host, { limitN, handK_N_per_mm, qsSrc }) {
     this.limitN = limitN;
@@ -39,6 +53,7 @@ export class Gauge {
       <div class="toy-note toy-g-note" id="toy-g-note" hidden></div>`;
     host.append(el);
     this.el = el;
+    this.host = host;
     this.qsSrc = qsSrc;
     this.$ = (id) => el.querySelector(`#${id}`);
     this.bar = el.querySelector(".toy-g-now");
@@ -63,7 +78,8 @@ export class Gauge {
       return;
     }
     this.el.style.visibility = "";
-    this.el.style.transform = `translate(${Math.round(xy[0] + 18)}px, ${Math.round(xy[1] - 30)}px)`;
+    const [x, y] = besidePoint(this.el, this.host, xy, 18, -30);
+    this.el.style.transform = `translate(${x}px, ${y}px)`;
   }
 
   // v: { F (N, + pulling), onHooks, qsPull, qsReturn }; now: ms (the numbers refresh at ~10 Hz unless force)
