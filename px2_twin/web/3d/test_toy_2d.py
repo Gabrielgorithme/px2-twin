@@ -99,6 +99,9 @@ STATE_JS = r"""(() => {
       const r = A.rigid[id];
       if (!r) { skipped.push({ sec: name, id, why: 'no rigid part in the 3D view' }); continue; }
       if (!r.animated && !r.display) { skipped.push({ sec: name, id, why: 'the 3D view does not move this part (static in the part map)' }); continue; }
+      const lp = s.poses[id];
+      if (name === 'trigger' && id === 'carriage' && sec._viewReady && lp && lp.origin_B[0] - 6 > sec.view.a1 && d.origin_B[0] - 6 > sec.view.a1) {
+        skipped.push({ sec: name, id, why: 'outside the section view on both sides (the section skips the redraw: same picture, PERF-W2D)' }); continue; }
       const cad = r.display ? r.display.cad : r.cad;
       const e = r.M.elements; // column-major
       const M3 = [[e[0], e[4], e[8]], [e[1], e[5], e[9]], [e[2], e[6], e[10]]];

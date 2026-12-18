@@ -916,6 +916,9 @@ function onEffortMark(e) {
 // timeline's: part colours, tree tags, legend list, part panel. null leaves Play's block (the timeline's again).
 function liveEffort(block) {
   S.effort.setLive(block);
+  // TOY-2D: the 2D windows colour with this block too: they follow it at once (Play writes it at its 10 Hz read-out tick)
+  const toy = window.PX2V.toy;
+  if (block && S.hooks.live.length && toy?.on && toy.live?.payload) runHooks("live", toy.live.payload);
   if (!S.effortOn || !S.payload?.effort) return;
   const changed = S.effort.updateSample(S.cur?.frame ? S.cur.frameIndex : 0);
   markEffortTree(changed);
