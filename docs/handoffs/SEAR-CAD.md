@@ -500,6 +500,26 @@ Session 1:
 
 ## Questions for Gabriel
 
+**Answered 12-18 (Gabriel, relayed by the Run 3 coordinator at 08:45, after session 4's work; spec note on main):**
+1. **Close-stop pad: no filing plan.** The pad is drawn on both trigger halves, its face cut in the same clamping as
+   that half's pivot bore and dimensioned from it; both frame pivot holes in one setup. Every trigger-sear clearance row
+   uses the **bore-datum stack 0.156 mm** (not 0.276), its ±0.05 bore-to-face band labelled *assumed* (one-clamping
+   accuracy, not measured). Assembly: one feeler check, file only if it fails; the 0.40 filed pad is the fallback.
+   Before any CAD: the worst-case stop at latch + 3.4° checked against the nut cocking sweep (A5); if it fails, park.
+   Basis: `C:\PX2work\scratch\pad_alt\` (pad_options.py on SEAR-7075D's close_ear, pad 0.25 → S1 0.415, stop
+   latch + 2.51°, worst gap 0.415 − 0.156 = 0.259 ≥ 0.2).
+   **Session 4 note (decision, not yet applied: the design point is moving again):** the 0.25 mm is SEAR-7075D's
+   geometry (latch 2.8-ish). On this task's moved latch the same intent (S1 0.415 nominal, stop ≈ latch + 2.5°) needs
+   a thicker pad: at v −0.85 / latch 4.65 `close_cad.json` gives S1 0.409 / + 2.49° at pad **0.40**, and a literal
+   0.25 would give S1 ≈ 0.56 / ≈ + 3.3° nominal (interpolated, hand), i.e. past the + 3.4° check once the 0.156 stack
+   moves it. Chosen: keep Gabriel's intent (bore-datum stack, worst gap ≥ 0.2 with S1 ≈ 0.415, no filing) and
+   re-derive the drawn thickness with `close_cad.py` at the final design point; the A5 +3.4° nut-sweep check runs
+   there, before CAD. If the thickness differs from 0.25, the edits card says so in plain words.
+2. (question 4) **Fitting tools: yes** (Ø3 H7 reamer, feeler gauges, marking blue, pull gauge on the bench list).
+3. (question 5) **No anodising on any part, ever;** the sear stays bare and greased (DESIGN_LOCK line coming on main).
+
+Earlier status:
+
 Asked by the coordinator, pending (not answered when session 3 handed over): 1 (close-stop pad by a measured 0.35-0.45 mm
 feeler gap instead of 0.2 mm by calculation), 4 (Ø3 H7 reamer, feeler gauges, marking blue, small pull gauge), 5 (sear
 left bare; anodise on the trigger halves?). Questions 2 and 3 (approval of the exact CAD edits) come with Part B's picture.
@@ -534,6 +554,9 @@ Session 4 (handover):
    design_point.py, hook, stop_dyn, stop_ext, close_cad, hand_a7, hook_fe; S12 at the new pivot reaction: the
    two-half margin, 185 MPa, covers a few % of load). Why v −0.52 was left (SEAR-7075D / session 1) must be re-read
    before choosing: the latch angle and the close stop follow v.
+0b. **Close-stop pad per Gabriel's 12-18 answer** (Questions, item 1): `close_cad.py` at the final point, the
+   0.156 bore-datum stack on every trigger-sear clearance row (assumed band labelled), the pad thickness for S1 ≈
+   0.415, the worst-case stop (≤ latch + 3.4°) against the nut cocking sweep; park and report if it fails.
 1. **Part B** needs the SolidWorks MCP (timed out in sessions 1, 3 and 4). Working copy of the sear, the two trigger
    halves and the assembly; edit list below; then `docs/cards/SEAR-CAD_edits.png`, needs_human for the exact edits
    (with questions 1, 4, 5 if still open), Part C on the read-back.
@@ -542,8 +565,10 @@ Session 4 (handover):
    they are; where they coincide, one contour); lock pin Ø1.5 through both halves; Ø2 axle hole and its R2.0 lug moved
    to **B(−201.5269, 0.5578)**; lobe trim **c 4.65°**; Ø6.0 boss on each outer face drawn 0.18, faced at assembly
    (0.05-0.08 per side, ≥ 0.12 left), edge break ≤ 0.1; pivot bore line-reamed Ø3 H7 through both halves pinned.
-   Trigger halves and liner: as session 3's list below (hook R25.221 / R29.221 / R38.221, ψ −29.97..−0.57; pad 0.55 at
-   B(−205.20, 2.21); rest −1.30°).
+   Trigger halves and liner: as session 3's list below (hook R25.221 / R29.221 / R38.221, ψ −29.97..−0.57; rest
+   −1.30°) except the close-stop pad: **not 0.55 filed** but Gabriel's bore-datum pad (12-18), face cut with the
+   pivot bore in one clamping, thickness from `close_cad.py` at the final point (≈ 0.40 at latch 4.65). Drawing notes:
+   no anodising anywhere, sear bare and greased.
 3. **Latch ≥ 300 draws:** resume with `python docs/sear_cad/latch_cad.py run "wmc:l2cad_v-0.85_c4.65_s-25.8:-1.30:250-300" 4`
    (Bash `run_in_background`; done cases are skipped), then `latch_cad.py table` and `hand_a7.py`.
 4. **S12:** the two-half runs are in `pivot3d.json` (`*_g2`, `*_g3`); the second density (`monoboss12_half_h160_p060_y60_c015_v85_g3`, bore band 0.16, ball 0.06) was sent to Winder at 08:00 and had not landed at 08:45: re-ask it with `SEARCAD_P3D_AT=dp python docs/sear_cad/pivot3d.py monoboss12_half_h160_p060_y60_c015_v85_g3` (checkpoint, cached solve, never relaunched). After any `pivot3d.py` run, re-run
