@@ -25,6 +25,7 @@ import re
 import statistics
 import struct
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -46,6 +47,30 @@ READY = "document.body && document.body.dataset.vaReady === '1' && window.PX2V &
 T_PORT = 1e-9
 LEDGER_J = 1e-6
 PHYS_MS_TARGET = 0.2
+# Physics time per held 60 Hz frame (PERF-LEVER, 12-18). The PC is shared: other processes, and this browser's own
+# SwiftShader GPU process (several cores while the twin renders), only ever add time to a batch, so the uncontended cost
+# is the fastest batch. Three batches of 600 frames (~0.1 s each) rarely found a quiet slice under load (0.18-0.67 ms
+# on main while the same code ran 0.03-0.08 ms quiet), and the first one also carried the re-optimisation after the
+# reset. Rule, fixed before measuring: PHYS_ROUNDS calls 1 s apart; each resets to the half-draw hold, steps one
+# untimed warm-up batch, then times PHYS_BATCHES batches of PHYS_FRAMES frames (7200 timed frames in all);
+# msPerFrame = (fastest batch + one tick of the page timer, 0.1 ms in a headless browser) / PHYS_FRAMES, so the
+# timer's coarsening can only read high. Same step, same frame, same target: only the batching changed.
+PHYS_ROUNDS, PHYS_GAP_S, PHYS_BATCHES, PHYS_FRAMES, PHYS_TICK_MS = 3, 1.0, 40, 60, 0.1
+PHYS_JS = """(() => { const t = PX2V.toy; t.pause(true); t.reset('half_draw');
+    const n = Math.round(1 / 60 / t.h), B = %B%, NB = %NB%, batches = [];
+    for (let k = 0; k < B; k++) t.core.step(n);
+    let t0 = performance.now();
+    for (let b = 0; b < NB; b++) { for (let k = 0; k < B; k++) t.core.step(n); const t1 = performance.now(); batches.push(t1 - t0); t0 = t1; }
+    return { batches, B, n, w: t.state().parts.lever.w }; })()""".replace("%B%", str(PHYS_FRAMES)).replace("%NB%", str(PHYS_BATCHES))
+
+
+def _phys_ms(rounds: list[dict]) -> dict:
+    """The rule above, from the rounds PHYS_JS returned."""
+    allb = sorted(x for r in rounds for x in r["batches"])
+    B, n = rounds[0]["B"], rounds[0]["n"]
+    ms = (allb[0] + PHYS_TICK_MS) / B
+    return {"msPerFrame": ms, "runs": [min(r["batches"]) / B for r in rounds], "medianBatchMsPerFrame": allb[len(allb) // 2] / B,
+            "batches": len(allb), "framesPerBatch": B, "nsPerStep": ms * 1e6 / n, "substeps": n, "w": rounds[-1]["w"]}
 
 
 # ---------------------------------------------------------------------------------------------- static
@@ -304,13 +329,13 @@ def test_play_lever(twin_server):
                                   camM: PX2V.anim.rigid.cam_left ? PX2V.anim.rigid.cam_left.M.elements.slice() : null } });
             }
             return out; })()""")
-        # physics time per frame, held (334 substeps = one 60 Hz frame): one timer pair around 600 frames, since the
-        # page's timer is coarsened to 0.1 ms in a headless browser
-        # the best of three batches (the PC is shared: the other two show the interference, all three are reported)
-        phys = c.js("""(() => { const t = PX2V.toy; t.reset('half_draw'); const n = Math.round(1 / 60 / t.h), N = 600, runs = [];
-            for (let r = 0; r < 3; r++) { const t0 = performance.now(); for (let k = 0; k < N; k++) t.core.step(n); runs.push((performance.now() - t0) / N); }
-            const ms = Math.min(...runs);
-            return { msPerFrame: ms, runs, nsPerStep: ms * 1e6 / n, substeps: n, w: t.state().parts.lever.w }; })()""")
+        # physics time per frame, held (333 substeps = one 60 Hz frame): the core's own step, best batch (PHYS_JS)
+        phys_rounds = []
+        for r in range(PHYS_ROUNDS):
+            if r:
+                time.sleep(PHYS_GAP_S)
+            phys_rounds.append(c.js(PHYS_JS))
+        phys = _phys_ms(phys_rounds)
         stow_view = c.js("""(() => { const t = PX2V.toy; t.reset('rest'); t.grab('lever'); t.target('lever', 20); t.step(4000);
             return { gauge: t.gauge(), holder: t.sample().string_holder, strip: t.strip(), F: t.sample().scalars.string_force_N.value,
                      forces: t.sample().forces.length }; })()""")
@@ -403,15 +428,11 @@ def test_play_lever(twin_server):
     assert re.search(r"phys \d+\.\d+ ms/frame", a["chip"]), a["chip"]
     report["frames"] = {"stopJ_60": a["stopJ"], "stopJ_30": b["stopJ"], "catch_t_60": a["catchT"], "catch_t_30": b["catchT"],
                         "phys_ms_mean_60Hz_frames_timer_0.1ms": med60, "chip": a["chip"], "batch": phys}
-    # TEMPORARY (coordinator-approved 2026-12-18 under Gabriel's 12-16 temporary-measures rule, run2/DESIGN_LOCK.md;
-    # owner task PERF-LEVER): this frame-time check failed ~21 merge/task logs at 0.21-0.44 ms while the shared PC was
-    # loaded, blocking TOY-PLAY-FIX, whose branch does not touch it. Until PERF-LEVER makes the measurement reliable
-    # under load, the value is still measured, printed and reported against the unchanged 0.2 ms target, but not
-    # asserted. REMOVE IN PERF-LEVER: put back `assert phys["msPerFrame"] <= PHYS_MS_TARGET, phys`.
     report["frames"]["phys_ms_target"] = PHYS_MS_TARGET
-    report["frames"]["phys_ms_check"] = "TEMPORARY not asserted (PERF-LEVER)"
-    print(f"TOY-LEVER phys {phys['msPerFrame']:.4f} ms/frame (best of {phys['runs']}), target {PHYS_MS_TARGET} ms: "
-          f"{'within' if phys['msPerFrame'] <= PHYS_MS_TARGET else 'OVER'} (TEMPORARY not asserted, PERF-LEVER)")
+    print(f"TOY-LEVER phys {phys['msPerFrame']:.4f} ms/frame (best batch of {phys['batches']}, per-round best "
+          f"{[round(x, 4) for x in phys['runs']]}, median batch {phys['medianBatchMsPerFrame']:.4f}), "
+          f"target {PHYS_MS_TARGET} ms")
+    assert phys["msPerFrame"] <= PHYS_MS_TARGET, phys
     assert phys["w"] == 0.0, "the half-draw preset holds still"
     # ---- 5. 20 angles against the sims solved here
     hooks = cpack["tables"]["hooks"]
