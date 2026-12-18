@@ -183,3 +183,12 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    and carry it too.
 8. **`field_kind` added to the catalogue summary** (only fields that have it: the 20 limb beam fields): the server's
    `_approx_follow` reads it from the field's meta, which the page does not fetch for every field.
+9. **The lever-chain marker uses VIEW-BLACK's existing "≈" (fe_accuracy.js)**: the painted state carries a
+   `liveAccuracy` only in Play; the tree, the part panel and the legend read it as they read a field's manifest
+   `accuracy`. No new element type, no text over the view.
+
+## Tests
+
+`tests/test_line_endings.py`, `px2_twin/web/3d/test_toy_fe.py`, `px2_twin/web/3d/test_fe_tex.py`,
+`px2_twin/web/3d/test_perf.py` (results in the session's closing block); `tests/test_fe_live.py`,
+`tests/test_fe_superposition.py` (the server package touched: the catalogue's `field_kind`), not slow: 13 passed.
