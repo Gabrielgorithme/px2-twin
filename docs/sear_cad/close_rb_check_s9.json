@@ -1,0 +1,48 @@
+{
+ "_labels": "simulated (2D sweeps, sear rotated about its pivot with the trigger at rest), outlines: CAD read-back vs CAD-D3",
+ "outline_file": "trigL_faces_rb_s9.json",
+ "rest_deg": -0.95,
+ "latch_deg": 2.8,
+ "rows": {
+  "readback -5.25 cheeks": {
+   "first_contact_deg": null,
+   "gap_at_latch_mm": 1.73
+  },
+  "readback -5.25 all plates": {
+   "first_contact_deg": null,
+   "gap_at_latch_mm": 1.73
+  },
+  "readback 0.0 cheeks": {
+   "first_contact_deg": null,
+   "gap_at_latch_mm": 0.715
+  },
+  "readback 0.0 all plates": {
+   "first_contact_deg": null,
+   "gap_at_latch_mm": 0.715
+  },
+  "readback silhouette cheeks": {
+   "first_contact_deg": null,
+   "gap_at_latch_mm": 0.715
+  },
+  "readback silhouette all plates": {
+   "first_contact_deg": null,
+   "gap_at_latch_mm": 0.715
+  },
+  "twin_CAD-D3 -5.25 cheeks": {
+   "first_contact_deg": 9.42,
+   "gap_at_latch_mm": 1.065
+  },
+  "twin_CAD-D3 -5.25 all plates": {
+   "first_contact_deg": 9.42,
+   "gap_at_latch_mm": 1.065
+  },
+  "twin_CAD-D3 0.0 cheeks": {
+   "first_contact_deg": 9.42,
+   "gap_at_latch_mm": 0.708
+  },
+  "twin_CAD-D3 0.0 all plates": {
+   "first_contact_deg": 9.42,
+   "gap_at_latch_mm": 0.708
+  }
+ }
+}
