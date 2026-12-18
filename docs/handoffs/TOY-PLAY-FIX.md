@@ -178,6 +178,13 @@ pack loading and onTarget, viewer.js, server/toy_bake), and no bake of this bran
 load-sensitive check and is landing a temporary exemption for it under a new task, PERF-LEVER; it was not on main at
 14:50, so this branch was not reworked for it (threshold untouched, rule 6).
 
+Rework 12-18 15:38 (sixth `git merge main`, 65f950d4: the coordinator's TEMPORARY PERF-LEVER exemption of
+`test_play_lever`'s frame-time assert, DESIGN_LOCK 'TOY-LEVER frame-time exemption'; merged cleanly, no conflict,
+this branch edits nothing of it). Targeted list, one pytest at a time (15:38-16:00): `tests/test_line_endings.py`
+4 passed; `px2_twin/web/3d/test_toy_lever.py` 3 passed (batch 0.181 ms/frame best of 0.208/0.181/0.234 ms, within
+the unchanged 0.2 ms target, measured; printed, not asserted under the exemption); `px2_twin/web/3d/test_toy_shell.py`
+9 passed.
+
 ## Next steps
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
