@@ -419,6 +419,25 @@ vertices, or ICP trimmed to the faces that did not change); simulated fields, th
     balls did not have; 39 balls. `fe_knob_results.json` keeps the 12-09 solve as superseded (no field) and adds
     `bush_pull45_1217`.
 
+33. **The solved-mesh overlay draws the triggers clipped to the 12-17 twin trigger** (session 7, `tools/fe/mesh_edges.py`
+    `CLIP_TO_TWIN`). FE-TRIG's trigger is the uncut solid; TRIG-STOCK then cut its channel and keyhole (−2.2 %
+    volume), and decision 20 keeps that field. Drawn whole, TriggerLeft's edges sit p95 0.666 / max 1.154 mm off the
+    twin trigger (limits 0.25 / 1.0 mm). Clipped like the fused clamps and riser, they sit p95 0.200 / max 0.490 mm
+    (9 806 of 10 494 faces kept). That is the existing rule for an FE body larger than the twin part. Alternatives:
+    add TriggerLeft to the test's `KNOWN_GEOMETRY_DIFF` list (a test edit, refused), or re-solve the trigger (decision
+    20 leaves that to the trigger-hook work, SEAR-7075D).
+34. **The overlay's expected edge count allows a non-manifold edge** (`nonmanifold_excess`). The Tensioner's 12-17
+    dry-fire mesh (e2fa1165, half model mirrored about y −0.05) touches its symmetry plane along a single line at
+    (−206.29 … −204.69, −0.05, 20.95). After mirroring, that edge has 4 faces, so the closed-surface count (3F + B)/2
+    over-counts by one: 28 758 expected against 28 757 written and read back. The count now subtracts half the face
+    uses beyond two per edge. It still comes from the faces, independent of the written file, so it still catches a
+    lost edge.
+35. **The sear's overlay positions are reported, not asserted** (TEMPORARY, `test_view_mesh._sear_on_earlier_cad`).
+    The coordinator's 12-18 (b) for the sear is to show FE-TRIG's earlier-sear field on SEAR-BUSH's reshaped sear
+    (`allow_cad_mismatch`, visible tag). `tests/test_fe_trig.py` already carries the same TEMPORARY skip. Its solved
+    mesh cannot lie on the new sear: median 0.022 mm, p95 0.44 mm, even clipped. Edge counts stay asserted. It goes
+    when SEAR-CAD removes `allow_cad_mismatch`.
+
 ## Old → new (twin build p2_sized, E35 nominal; rigid clamp → crown + TPU root with the CAD tip grip; simulated)
 
 Session 3, both builds from the same code (this branch with main merged 12-17 23:27; `scratch/limb_twin/p2_sized_rigid.json`,
