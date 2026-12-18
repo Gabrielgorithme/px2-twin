@@ -23,7 +23,9 @@ def main():
 
     def release(self):
         st = {"sx": float(self.sx), "sy": float(self.sy), "braceX": float(self.braceX), "holder": str(self.holder),
-              "held": str(getattr(self, "held", None)), "latched": str(getattr(self, "latched", None))}
+              "held": str(getattr(self, "held", None)), "latched": str(getattr(self, "latched", None)),
+              "nut_deg": float(self.nut.deg), "sear_deg": float(self.searB.deg) if self.searB else None,
+              "trig_deg": float(self.trigB.deg) if self.trigB else None, "pull": float(getattr(self, "pull", 0.0))}
         # extra relaxation: does the string reach the brace with more iterations?
         extra = []
         for k in range(40):
@@ -37,6 +39,16 @@ def main():
         return orig_release(self)
 
     S._LatchSim.release = release
+    orig_snap = S._LatchSim._snapshot_frame
+    log["fire"] = []
+
+    def snap(self, phase, *a, **k):
+        if phase in ("fire", "trigger_pull") and len(log["fire"]) < 400:
+            log["fire"].append([phase, round(float(self.sx), 3), round(float(self.nut.deg), 3),
+                                round(float(self.searB.deg), 3) if self.searB else None,
+                                round(float(self.trigB.deg), 3) if self.trigB else None, str(self.holder)])
+        return orig_snap(self, phase, *a, **k)
+    S._LatchSim._snapshot_frame = snap
     B = latch_cad.patch("wide")
     B.RAW = ROOT / "audit_out" / "sear_cad" / "diag"
     n = int(mc[1:])
@@ -45,8 +57,9 @@ def main():
     row = B._job(t)
     log.update({k: row.get(k) for k in ("captured", "released", "break_deg", "pull_N", "max_interf_mm", "interf_what")})
     out = ROOT / "scratch" / "s5" / f"diag_release_{mc}_{dname}.json"
+    log["fire_first_last"] = log["fire"][:3] + log["fire"][-8:]
     out.write_text(json.dumps(log, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
-    print(json.dumps(log, default=str)[:2000])
+    print(json.dumps({k: v for k, v in log.items() if k != "fire"}, default=str)[:3000])
 
 
 if __name__ == "__main__":

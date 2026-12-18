@@ -35,6 +35,23 @@ spec's "every row"). Not yet known: whether the sear clears the nut after the br
 the nut's path), whether the per-build heavier rest (draw 154's set rest) removes it, and whether it is a twin
 artefact of the break detection (a break found in the statics that the nut cannot follow at μ 0.30).
 
+**Release follow-up (simulated, 14:09-14:15, rows in the jsonl, fire-phase poses from `docs/sear_cad/diag_release.py`):**
+
+| Draw, μ 0.30 | v −0.52 rest −0.90 / −0.95 / −1.00 / set rest | v −0.60 / −0.95 | v −0.65 / −1.00 | v −0.85 / −1.30 |
+|---|---|---|---|---|
+| 96 | no release at all four (set rest −1.49: break 3.698°) | releases (R12_interf only) | no release | releases |
+| 154 | no release at all four (set rest −1.31: break 3.699°) | releases | no release | releases |
+
+- **The per-build rest does not cure it** (fails from rest −0.90 to −1.49°), and it is **not monotonic in the axle
+  move** (fails at −0.52 and −0.65, releases at −0.60 and −0.85): a sensitive contact jam, not a smooth trend.
+- **What holds (draw 154):** at v −0.52 the nut turns only from −0.54° to **5.94°** after the break and stops; the
+  sear stops at **−13.53°** (open direction) with the trigger at full travel 19.50°; nothing moves in 1600 further
+  relax iterations. At v −0.60 the sear opens to **−31.11°**, the nut turns to **32.97°** and the string reaches the
+  brace. So at μ 0.30 the nut and the sear lock against each other part-way through the sear's opening swing at
+  v −0.52 (the sear is stopped at −13.5° by a contact the next session must name: trigger, close stop or roller). At μ
+  0.05 the same draws release. Whether a real part would jam (μ 0.30 is the twin's dry upper bound, the sear runs
+  greased) or the twin's quasi-static relax sticks in a friction cone is open.
+
 ### Part B prepared (no CAD)
 
 - `docs/sear_cad/partb_geom.py` → `partb_geom.json`: the hook body (centre band z −5.25..−1.75 and cheek band
@@ -765,11 +782,11 @@ Part A did not wait for them: the close-stop row is worked both ways above.
 
 Session 6 (handover):
 
-0. **Release on draws 96 / 154 (μ 0.30) first** (new Gate A failure, see Session 6). In the latch twin at v −0.52:
-   (a) run both at their per-build set rest (`rest_per_draw.json`, per-draw rest): `python docs/sear_cad/latch_cad.py run
-   "wmc:l2cad_v-0.52_c2.8_s-14.0:<set rest>:154-155" 2`; (b) read the sear angle after the break and the nut's path
-   (instrument as `docs/sear_cad/diag_release.py` does; frames of the "fire" phase): does the sear clear the nut, or does
-   the nut not turn; (c) compare with v −0.85 / −1.30 (same draws release there). If it is real and the per-build rest
+0. **Release on draws 96 / 154 (μ 0.30) first** (new Gate A failure, see Session 6; done: set rest does not cure it,
+   v −0.60 releases, v −0.65 does not; the sear stops at −13.53° and the nut at 5.94° on draw 154). Left: name the
+   contact that stops the sear at −13.5° (log the active contact pairs in the fire phase, `diag_release.py`'s `snap`),
+   check whether the twin's quasi-static relax sticks (a small kick or μ 0.25 / 0.20 on the same draw), and count how
+   many Wide draws do it (the 300-draw batch logs `release`). If it is real and the per-build rest
    does not remove it, it reopens the design point (the trade is no-latch at v ≤ −0.70 against fail-to-release at
    v −0.52: a v between, e.g. −0.60, with the rest set per build, screened on 208, 28, 96, 154 first), or it is a
    question for Gabriel (a fail-to-fire is not a safety failure).
