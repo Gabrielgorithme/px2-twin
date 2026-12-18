@@ -166,6 +166,18 @@ Rework 12-18 (fourth `git merge main`, debaed8c): one conflict in `viewer.js` `e
 `tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_toy_shell.py` 9 passed (10:56-11:26, 1780 s);
 `px2_twin/web/3d/test_toy_lever.py` 2 passed, `test_play_lever` failed only on its batch timing (best of three batches 0.250 ms/frame vs the 0.2 ms target, runs 0.58/0.28/0.25 ms) with the PC loaded; rerun alone it failed again by 0.8 % (0.2017 ms, runs 0.47/0.20/0.30, after waiting 444 s for the browser lock held by another agent); a second rerun alone (11:50-11:57, CPU ~35 %) passed. The timed loop is `t.core.step`; the merge changes no core or lever file (only `toy/loads.js` and `toy/mode.js` under toy/).
 
+Rework 12-18 afternoon (fifth `git merge main`, 680974d3): the orchestrator's 13:07 and 13:28 runs failed only on
+`test_play_lever`'s batch timing (0.344 and 0.240 ms/frame vs 0.2). One conflict in `viewer.js` `enterPlayOnce`: main
+(TOY-2D) changed `endLive` to also reset the 2D live hooks; resolved by keeping TOY-2D's `endLive` and this branch's
+`progress`. Targeted list after the merge, one pytest at a time (14:29-14:50): `tests/test_line_endings.py` 4 passed;
+`px2_twin/web/3d/test_toy_shell.py` 9 passed (610 s); `px2_twin/web/3d/test_toy_lever.py` 2 passed, `test_play_lever`
+failed only on its batch timing: 0.672 ms/frame best of three (runs 1.26/0.67/1.34 ms), every other check of the test
+passed before it. The timed loop is `t.core.step`; this branch changes no file it runs (diff vs main: toy/mode.js
+pack loading and onTarget, viewer.js, server/toy_bake), and no bake of this branch ran during it (packs warm,
+"toy packs warm: … 0 s"; no toy_bake process found). The coordinator (12-18 14:2x) classes that 0.2 ms check as main's
+load-sensitive check and is landing a temporary exemption for it under a new task, PERF-LEVER; it was not on main at
+14:50, so this branch was not reworked for it (threshold untouched, rule 6).
+
 ## Next steps
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
