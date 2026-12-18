@@ -251,7 +251,8 @@ def post(r, face=5.25):
 
 PEAK_AT = {"today": [-194.22, 5.04, 8.71], "mono": [-194.22, 5.04, 8.71], "monoboss": [-194.16, 5.04, 8.79],
            "todayboss": [-194.16, 5.04, 8.79], "todayboss12": [-194.16, 5.04, 8.79],
-           "d7todayboss12": [-194.16, 5.04, 8.79]}   # coarse S12 peaks (h 0.24 runs)
+           "d7todayboss12": [-194.16, 5.04, 8.79], "monoboss12": [-194.16, 5.04, 8.79],
+           "d7monoboss12": [-194.16, 5.04, 8.79]}   # coarse S12 peaks (h 0.24 runs)
 JOBS_7075D = [("today", 0.24, 5.5, 0.0, None), ("mono", 0.24, 5.5, 0.2, None), ("today", 0.24, 5.5, 0.0, 0.12),
         ("mono", 0.24, 5.5, 0.2, 0.12), ("monoboss", 0.24, 5.5, 0.0, None), ("todayboss", 0.24, 5.5, 0.0, None),
         ("todayboss", 0.24, 5.5, 0.0, 0.12), ("monoboss", 0.24, 5.5, 0.0, 0.12),
@@ -264,7 +265,12 @@ JOBS_7075D = [("today", 0.24, 5.5, 0.0, None), ("mono", 0.24, 5.5, 0.2, None), (
 JOBS = [("todayboss", 0.24, 5.5, 0.0, 0.12, 0.0), ("todayboss12", 0.24, 6.0, 0.0, 0.12, 0.008),
         ("todayboss12", 0.24, 6.0, 0.0, 0.12, 0.015), ("monoboss", 0.24, 5.5, 0.0, 0.12, 0.0),
         # session 3: the stacked c008 run read 462.2 > 460 at the v -1.00 loads: the spec's first fallback, boss Ø7
-        ("d7todayboss12", 0.24, 6.0, 0.0, 0.12, 0.015)]
+        ("d7todayboss12", 0.24, 6.0, 0.0, 0.12, 0.015),
+        # session 4: the spec's next fallback, the two-half sear split at y 0: each half one 7075 piece (half the centre
+        # plate and its cheek, 5.25 thick, no 0.01 plate gap), the halves meeting at y 0 (in this half model the y 0
+        # symmetry plane is that joint: frictionless, assumed closed, the halves clamped by the pins and the frame slot);
+        # Ø6 and Ø7 bosses, stacked (boss 0.12, hold from 6.0, play 0.015); run with SEARCAD_P3D_AT=dp
+        ("monoboss12", 0.24, 6.0, 0.0, 0.12, 0.015), ("d7monoboss12", 0.24, 6.0, 0.0, 0.12, 0.015)]
 
 
 def face_of(variant):
