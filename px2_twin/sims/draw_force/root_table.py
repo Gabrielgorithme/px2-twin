@@ -90,29 +90,18 @@ class RootTable:
     def _at(self, i: int, j: int, k: int):
         key = (i, j, k)
         if key not in self.vals:
-            m, v, p = float(M_AX[i]), float(V_AX[j]), float(P_AX[k])
             try:
-                self.vals[key] = point_values(self.rm, self.rm.solve(m, v, p))
+                rs = self.rm.solve(float(M_AX[i]), float(V_AX[j]), float(P_AX[k]))
+                self.vals[key] = point_values(self.rm, rs)
             except ValueError:
-                self.vals[key] = self._mean_beside(m, v, p)
+                # the exact root's contact iteration does not converge here; the stencils that touch this point fall
+                # back to the exact solve. LIMB-TWIN session 6 tried filling it from m -+10 (p2_sized's one such point
+                # on the draw path, m -56 000 v -120 p 1 000): 3.3x faster again, but it moves the main sweep by the
+                # table's error (latched 368.8 -> 368.9 N) and flips latch_convergence's step test by one bisection
+                # tick (0.00024 deg); kept exact (handoff decision 30)
+                self.vals[key] = None
             self.n_solved += 1
         return self.vals[key]
-
-    def _mean_beside(self, m: float, v: float, p: float):
-        """A grid point where the exact root's contact iteration does not converge (it cycles in a narrow band: on
-        the p2_sized grid (m -56 000, v -120, p 1 000) fails at m +-1 N mm and solves at +-10, 5e-6 mm apart in
-        shortening): the mean of two solves at m +-dm, dm from 10 N mm (0.5 % of the grid step; the error of the
-        mean is second order in dm). None if no pair solves up to dm 200 N mm (the stencil then falls back to the
-        exact solve, as before). LIMB-TWIN session 6: the one failing point sat on the draw path and sent every
-        query whose stencil touched it, 3 088 per p2_sized draw_force solve, to the exact root."""
-        for dm in (10.0, 25.0, 50.0, 100.0, 200.0):
-            try:
-                a = point_values(self.rm, self.rm.solve(m - dm, v, p))
-                b = point_values(self.rm, self.rm.solve(m + dm, v, p))
-            except ValueError:
-                continue
-            return tuple(0.5 * (x + y) for x, y in zip(a, b))
-        return None
 
     def eval(self, m: float, v: float, p: float):
         """(shorten, w, th) at the junction, or None (outside the grid or next to a grid point that does not solve)."""

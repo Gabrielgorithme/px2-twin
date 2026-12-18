@@ -62,19 +62,14 @@ def test_table_diagnostics_match_exact_root():
         assert np.abs(np.array(d[2]) - np.interp(DIAG_S, rm.s, rs["w"])).max() < 1e-4  # mm
 
 
-def test_failing_grid_point_is_filled_beside():
-    # the one p2_sized grid point where the root's contact iteration cycles (m -56 000, v -120, p 1 000): filled with
-    # the mean of m -+10, so the stencils around it no longer fall back to the exact root
+def test_failing_grid_point_falls_back_to_exact():
+    # the one p2_sized grid point where the root's contact iteration cycles (m -56 000, v -120, p 1 000) stays empty, so
+    # the stencils around it use the exact root (decision 30: filling it moved the latch result by one bisection tick)
     ei = 2 * 35000.0 * _compute_I(30.0, 5.0, "stadium")
-    opt = twin_root_option()
-    tab = RootTable(opt, ei, 5.0)
+    tab = RootTable(twin_root_option(), ei, 5.0)
     i, j, k = (int(np.argmin(np.abs(ax - x))) for ax, x in ((M_AX, -56000.0), (V_AX, -120.0), (P_AX, 1000.0)))
-    r = tab._at(i, j, k)
-    assert r is not None
-    rm = RootModel(opt, ei, 5.0)
-    lo, hi = rm.solve(-56010.0, -120.0, 1000.0), rm.solve(-55990.0, -120.0, 1000.0)
-    assert abs(r[0] - 0.5 * (lo["shorten"] + hi["shorten"])) < 1e-12
-    assert tab.eval(-56500.0, -121.0, 1010.0) is not None
+    assert tab._at(i, j, k) is None
+    assert tab.eval(-56500.0, -121.0, 1010.0) is None and tab.eval_diag(-56500.0, -121.0, 1010.0) is None
 
 
 def test_default_root_model_is_rigid():
