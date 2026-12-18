@@ -555,42 +555,38 @@ Session 2's shot rows (−6.7 % energy, +19 % loads) are superseded: they had th
 
 ## Next steps
 
-Done in this branch: everything in the plain summary (sessions 1-6). Left (commands from the worktree root;
+Done in this branch: everything in the plain summary (sessions 1-7). Left (commands from the worktree root;
 `tools/fe` caches by input hash, so a rerun reuses every finished solve):
 
-1. **Verify the committed root-table code on a whole build** (`python -m px2_twin.twin.build p2_sized`, about 12-20
-   min on a busy PC) against the reference `scratch/lt6/build_ref_v1.json` (session 5 code, 3 994 s, 49 PASS / 3 WARN
-   / 0 FAIL) with `python scratch/lt6/bcmp.py scratch/lt6/build_ref_v1.json scratch/twin_cache/<new>.json`:
-   expect forces bit-identical, `latch_convergence` PASS, only U_J / strain at the 1e-3 level. Session 6's started
-   run logs to `scratch/lt6/build_new2.log`. Then run the pinned-number tests: `test_twin1b.py`, `test_twinchk.py`,
-   `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`, `tests/test_twin_api.py`,
-   and the swivel / viewer checks (`python -m px2_twin.web.3d.checks.swivel_clearance --mesh px2_2026-12-17 --build
-   p2_sized`; `tools/cad_sync.viewer_check("px2_2026-12-17")`).
-2. **FE-COCK OutPlateV2 and FE-HANDLE MidPlate2 on the 12-17 plates:** `python docs/fe/cocking/plates1217.py` →
-   `docs/fe/cocking/plates1217.json` (checkpoint `docs/fe/cocking/plates1217_ckpt.json`). **OutPlateV2 is solved
-   (session 6, simulated): aa3c84f446506585, peak 146.67 → 146.09 MPa at (−185.021, 10.869, 9.006), the rear-stop flank
-   edge, not converged (+8.8 % from local h 0.5 to 0.25 mm): check how the 12-09 entry treated that edge before
-   registering (balls as decision 32 if it is the flank's sharp edge).** MidPlate2 was solving at the hand-over (its
-   client stopped; rerun the script, OutPlateV2 comes from the checkpoint). Then swap the `fe_key`s in
-   `manifest.d/FE-COCK.json` (SliderBody_OutPlateV2#1 latched_rear_stop_E40_cock, e6f80d901bc044cb) and
-   `manifest.d/FE-HANDLE.json` (SliderBody_MidPlate2#1 latched_517_mu030, 73f635ec9622edba; old not converged
-   +10.9 %: re-derive its balls as decision 32 did), export (`python scratch/limb_twin/export_some.py <part>`), list
-   the peaks old → new (old 146.67 / 152.62 MPa).
-3. **`data/fe_fields/fe_mesh.json` (solved-mesh overlay) is stale since session 3's mesh switch**
-   (`px2_twin/web/3d/test_view_mesh.py` fails on its hash). Regenerate with `python -m tools.fe.mesh_edges` after step
-   2 (17 min). Session 6's regeneration still failed its own position check on the parts whose fields are not yet on
-   the 12-17 shapes: SliderBody_OutPlateV2 / Mirror and MidPlate2 ×2 (step 2), ArmSpacer#1 (p95 0.85 mm: check which
-   task reshaped it), Sear#1 (TEMPORARY until SEAR-CAD), TriggerLeft/Right (re-placed by `rotate_B`; mesh_edges may need
-   the same rotation as the field: compare `target_rotation` in both), and Tensioner#1 (edge count 28 757 vs 28 758
-   expected: one edge lost in the read-back of the new solve's mesh). Not committed: the index is only valid once those
-   pass.
-4. **FE-MOVE2 (MidPlateV2) truth frame 107** (about 1.5 h on Winder): `python docs/fe/fe_move/move2.py solve truth`,
+1. **FE-HANDLE MidPlate2 on the 12-17 plate** (session 7: queued on Winder from 09:33 behind another task's sear solve,
+   not started at the hand-over; the 12-09 solve took 130 s for its three passes). Run
+   `python docs/fe/cocking/plates1217.py` → `docs/fe/cocking/plates1217.json`. OutPlateV2 comes from the checkpoint
+   `plates1217_ckpt.json`. The script then solves MidPlate2 (`midplate2_latched_517_mu030_1217`, case key
+   39e2c89bbf349c6f) and `outplate_v2_glb_rear_stop_e40_1217_masked`, decision 36's two-density check of the front
+   flank's 125.4 MPa (the 12-09 mesh read 109.8 MPa there). Then:
+   - run `python docs/fe/cocking/plates1217_register.py`. It swaps MidPlate2's `fe_key` in `manifest.d/FE-HANDLE.json`
+     (73f635ec9622edba → new) and keeps the nut-bore ball, after asserting the new peak lies in it. OutPlateV2 is
+     already registered, and the script leaves it alone.
+   - record the solve in FE-HANDLE's results the way `record_cock()` does for FE-COCK, and update any pinned
+     number in `tests/test_fe_handle.py` old → new.
+   - export it (`python scratch/limb_twin/export_some.py "SliderBody_MidPlate2#1"`).
+   - regenerate the overlay (`python -m tools.fe.mesh_edges`, about 12 min).
+   - check `px2_twin/web/3d/test_view_mesh.py -k "not browser"` (4 passed in session 7).
+   - write the masked case's front-flank number into decision 36 and FE-COCK's `peak_note`.
+2. **Pinned-number tests on the verified build** (the build is in `scratch/twin_cache/p2_sized_fa9bc780…json`):
+   `px2_twin/twin/test_twin1b.py`, `px2_twin/twin/test_twinchk.py`, `tests/test_twin_consistency.py` ran past
+   15 min each on the busy PC with no result. Run them alone. `tests/test_string_model.py` passed.
+   `tests/test_twin_meas.py` and `tests/test_twin_api.py` were not run. Swivel check: it needs a running twin server
+   (`--url`), and `cad_sync.viewer_check` hit its 10-minute timeout waiting for the shared browser lock.
+3. **FE-MOVE2 (MidPlateV2) truth frame 107** (about 1.5 h on Winder): `python docs/fe/fe_move/move2.py solve truth`,
    then `move2.py check` and the accuracy note in `manifest.d/FE-MOVE.json` (as decision 28 for FE-MOVE3).
+4. Main has moved on since (BOLT-190: the lightest bolt is 190 gr). The merge decides whether any shot-pinned row
+   here needs its old → new.
 
-Tests run in session 6 (one pytest at a time): `tests/test_fe_limb.py` 14 passed; `tests/test_cad_sync.py` 23 passed;
-`tests/test_fe_export.py -m "not slow"` 97 passed (Tensioner pin passes); `tests/test_fe_knob.py -m "not slow"` 10
-passed; `px2_twin/sims/draw_force/test_root_table.py` 5 passed, `test_root.py` 6, `test_memo.py` + `test_sim.py` 2
-(not slow). `px2_twin/web/3d/test_view_mesh.py` fails (step 3, since session 3).
+Tests run in session 7 (one pytest at a time): `tests/test_fe_limb.py` 14 passed; `tests/test_cad_sync.py` 23 passed;
+`tests/test_fe_cock.py -m "not slow"` 16 passed (after the peak_note pin old → new and the results record);
+`tests/test_fe_export.py -m "not slow"` 97 passed; `px2_twin/web/3d/test_view_mesh.py -k "not browser"` 4 passed;
+`tests/test_string_model.py` passed.
 
 ## Files
 - `docs/fe/limb/fe_limb_crown.py`: the crown + TPU solve and `assemble`. `docs/fe/limb/fe_limb_results.json`: states,
