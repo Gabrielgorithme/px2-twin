@@ -35,8 +35,8 @@ def main():
     cg = ((m_trig * c.x + m_h * cgh[0]) / m_tot, (m_trig * c.y + m_h * cgh[1]) / m_tot)
     r_tot = math.hypot(cg[0] - DP.PT[0], cg[1] - DP.PT[1])
     lat = json.loads((HERE / "latch_rows.json").read_text())["files"]["rows_d2_7075"]
-    floors = {"nominal": lat["l2cad_v-1.00_c5.49_s-31.2|rest-1.55|nom"]["floor_min_N"],
-              "wide_worst": lat["l2cad_v-1.00_c5.49_s-31.2|rest-1.55|wide_mc"]["floor_min_N"]}
+    floors = {"nominal": lat[f"{DP.LATCH_DESIGN}|rest{DP.TH_REST:.2f}|nom"]["floor_min_N"],
+              "wide_worst": lat[f"{DP.LATCH_DESIGN}|rest{DP.TH_REST:.2f}|wide_mc"]["floor_min_N"]}
     drop = {}
     for k, F in floors.items():
         M = F * 29.1e-3                                   # N m at the break, 517 N mu 0.05

@@ -35,7 +35,7 @@ from shapely.ops import unary_union  # noqa: E402
 
 PS = (-195.43266, 9.59015)
 PT = (-215.89, 6.0)
-from design_point import AXLE, TH_REST, TH_OVER, A_LATCH, A_CLOSE  # noqa: E402  (SEAR-CAD A1: v -1.00, rest -1.55, latch 5.49, close 7.71)
+from design_point import AXLE, TH_REST, TH_OVER, A_LATCH, A_CLOSE, V  # noqa: E402  (SEAR-CAD A1, design_point.py)
 R_B = 3.5
 CLEAR = 0.2
 
@@ -192,7 +192,7 @@ def main():
     dyn = json.loads((HERE / "stop_dyn.json").read_text())["cases"]
     d_max = max(v["strain"] for k, v in dyn.items() if k.startswith(f"t{t_l}_") and "static" in k) * t_l
     psi0, psi1, phis, half = contact_window(R_s, t_l, d_max)
-    cache = ROOT / "scratch" / "searcad_forbidden_v100_r155.pkl"
+    cache = ROOT / "scratch" / f"searcad_forbidden_v{abs(V) * 100:.0f}_r{abs(TH_REST) * 100:.0f}.pkl"
     if cache.exists():
         from shapely import wkb
         Fb = {k: wkb.loads(v) for k, v in pickle.loads(cache.read_bytes()).items()}
@@ -218,10 +218,10 @@ def main():
     # continuation 1: the body mid plates (y 3.5..7.5, 11-30 trigger-zone envelope) start at z_B 0 near the hook; that
     # envelope's section also overlaps today's trigger (141 mm2), so it cannot clear or condemn the hook. Design rule
     # instead: the hook's cheek-band parts (lips, and the backing and belly at 3.5 < |y| <= 5.25) end at z_B <= Z_CHEEK
-    # with the trigger at its highest pose (rest -1.55 deg); above it only the centre band |y| <= 3.5 (inside the 7.0 mm
+    # with the trigger at its highest pose (rest, design_point.TH_REST); above it only the centre band |y| <= 3.5 (inside the 7.0 mm
     # gap between the mid plates) carries the channel and the backing. Reported: where the cut falls (psi), the liner
     # length left without lips, and the centre band's share of the 2D section above the cut (3.5 of 5.25 mm per half).
-    Z_CHEEK, TH_HI = -0.3, -1.55
+    Z_CHEEK, TH_HI = -0.3, TH_REST
     a_cut = None
     for psi in np.arange(res["psi_channel_deg"][0], res["psi_channel_deg"][1] + 1e-6, 0.05):
         z_hi = max(PT[1] + r * math.sin(math.radians(psi + (-TH_HI))) for r in (R_s, O["R_o"]))

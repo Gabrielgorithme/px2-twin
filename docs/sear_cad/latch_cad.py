@@ -29,7 +29,9 @@ RAW = ROOT / "audit_out" / "sear_cad"
 COMP = os.environ.get("SEARCAD_COMP", "d2_7075")
 P3D_RUN = os.environ.get("SEARCAD_P3D_RUN", "")
 N_MC = 500
-DESIGN = "l2cad_v-1.00_c5.49_s-31.2"
+sys.path.insert(0, str(HERE))
+import design_point as DP  # noqa: E402
+DESIGN = DP.LATCH_DESIGN
 LOADS = "d517_mu005,d517_mu030"
 
 
@@ -188,6 +190,9 @@ def table():
             fc = sum(v["creep"] > 4.0 for v in full.values())
             ff = sum(v["floor"] < 15.0 for v in full.values())
             fr = sum(min(v["R3"]) < 0.8 or max(v["R3"]) > 1.0 for v in full.values())
+            # session 3: R3 > 2 mm is the twin's vertex fallback (its exact sear-trigger contact never engaged within
+            # the 3 um guard on any held frame, scratch r3diag): counted in "R3" as read, and listed here apart
+            r3fb = sorted(i for i, v in full.items() if max(v["R3"]) > 2.0)
             fo_ = sum(bool(v["fails"]) for v in full.values())
             fany = sum((v["creep"] > 4.0) or (v["floor"] < 15.0) or min(v["R3"]) < 0.8 or max(v["R3"]) > 1.0 or bool(v["fails"])
                        for v in full.values())
@@ -201,6 +206,8 @@ def table():
                      "floor_p01_N": round(float(np.percentile(fl, 1)), 2),
                      "R3_range_mm": [min(r3), max(r3)], "R3_margin_mm": round(min(min(r3) - 0.8, 1.0 - max(r3)), 4),
                      "fails": {"creep": fc, "floor": ff, "R3": fr, "twin_other": fo_, "any": fany},
+                     "R3_vertex_fallback_draws": r3fb,
+                     "no_latch_draws": sorted(i for i, v in full.items() if any(f.startswith("no_latch") for f in v["fails"])),
                      "bound95_any": ub(fany), "bound95_creep": ub(fc), "bound95_floor": ub(ff), "bound95_R3": ub(fr),
                      "worst": {"creep": max(full, key=lambda i: full[i]["creep"]),
                                "floor": min(full, key=lambda i: full[i]["floor"])}}

@@ -48,7 +48,7 @@ def main():
     out = {"_labels": __doc__.split("Labels:")[1].strip(), "latch_deg": latch, "rest_deg": rest, "bare_close_deg": a_bare,
            "contact_B": [round(cp.x, 3), round(cp.y, 3)], "stack_linear_mm": DP.STACK, "stack_rss_mm": round(RSS, 3),
            "pads": {}}
-    for d in (0.233, 0.30, 0.336, 0.40):
+    for d in (0.233, 0.30, 0.336, 0.40, 0.45, 0.50, 0.55, 0.60):
         pad = Tt.buffer(d, 32).intersection(Point(cp.x, cp.y).buffer(1.5, 64)).difference(Tt)
         T2 = affinity.rotate(unary_union([Tt, pad]), -rest, origin=CE.PT)
         ac = CE.first_contact(C, T2, latch - 1.0, 14.0, 0.005)

@@ -46,7 +46,9 @@ NOSE = (-192.1337, 15.1907)
 LOCK = (-199.47338, 11.06079)
 sys.path.insert(0, str(HERE))
 import design_point as DP  # noqa: E402
-AXLE = DP.AXLE
+# Session 3: S12 stays solved at the session-1 point v -1.00 (pivot reaction 1319 N at 600 N) as the bounding case for
+# the design point v -0.85 (1281 N, -2.9 %, direction within 1.8 deg, hand on the twin rows): the cache keys are kept.
+AXLE = tuple(float(c) for c in (DP.B2 + DP.V_G1 * DP.D_LINE))
 A_LATCHED_TWIN = 5.315          # latched sear angle of the twin's nominal 600 N mu 0.30 row (latch_cad nom)
 
 
