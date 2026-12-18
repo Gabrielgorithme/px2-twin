@@ -398,37 +398,44 @@ Session 2's shot rows (−6.7 % energy, +19 % loads) are superseded: they had th
 ## Next steps
 
 Done in this branch: cad_sync reference (session 1), FE-LIMB crown + TPU fields (session 1), draw_force `crown_tpu` +
-p2_sized on it (session 2), shot masses in the limb frame, mesh set px2_2026-12-17 for p2_sized, 91 fields re-mapped,
-limb check back to its first form and passing, FE-LIMB caveat removed, root table stored (session 3). Left:
+p2_sized on it (session 2), shot masses in the limb frame, mesh set px2_2026-12-17 for p2_sized, limb check back to
+its first form and passing, FE-LIMB caveat removed, root table stored (session 3); `rotate_B` and the turned parts'
+fields re-placed (cams ×3, NutV2, LimbClamps ×4, trigger group), sear relabelled with its TEMPORARY test measure, FE-CAM
+geometry check on 12-17 (session 4). Left:
 
-1. **The coordinator's answer on the card** (session 3 above). Then, for (a): add a rotation to the field placement in
-   `tools/fe/twin.map_to_twin` / `_is_up_to_date` / `export_all` (today `translate_B` only; nodes, peak and
-   not_converged `at_B` move with it), set it on FE-CAM's three cases (cam: rigid fit 0.295°, residual median
-   0.002 mm) and FE-TRIG's nut (1.73° about its pivot, residual 0.000 mm), then `twin.export_all()`. For (b): `git apply
-   scratch/limb_twin/mismatch_flags_option.diff` (or set `allow_cad_mismatch` + `cad_mismatch_note` on the six entries
-   by hand: manifest.json FE-BOW LimbClamp, FE-MOVE, FE-MOVE3, FE-TRIG ×2, FE-CAM ×3 with the masked edge radius) and
-   the two `test_fe_export` pins, then `twin.export_all()`. Survey without writing: `scratch/limb_twin/export_survey.py`
-   (catches each refusal; add `out_root=Path("scratch/...")` to keep data/ untouched).
-2. **Swivel rule and viewer check on px2_2026-12-17** (need a cached p2_sized build): `python -m
+1. **The two slider-plate re-solves (coordinator 12-18), started in session 4.**
+   - FE-MOVE3 OutPlateV2: 12-17 shape `docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1217.step` (`geom1217.py`),
+     supports on the 12-17 rear body holes (`move3.BODY_HOLES`), checkpoint `docs/fe/fe_move/move3_1217_ckpt.json`.
+     Order: `python docs/fe/fe_move/move3.py station` (Winder) → `python docs/fe/fe_move/stations_outplate.py`
+     (local, cache `moving_outplate_v3`, < 3 GB) → `move3.py truth` and `move3.py peak` (Winder) → `move3_cycle.py`
+     and `move3_check.py` → manifest.d/FE-MOVE3.json (fe_key, station_cache v3, source, governing_peak_note, accuracy
+     from the new check) → export the two targets → pins old → new.
+   - FE-MOVE MidPlateV2: both plates from the twin mesh set px2_2026-12-17 (`move2.MESH_SET`), checkpoint
+     `docs/fe/fe_move/move2_1217_ckpt.json`. Order: `python docs/fe/fe_move/move2.py solve stations` (Winder) →
+     `python docs/fe/fe_move/stations_midplate.py --final --move2` (check its CLI; cache `moving_midplate_v6`) →
+     `move2.py solve truth` (its groove ball stops if the station pass-A peak moved > 0.05 mm: re-derive) →
+     `move2.py check` → manifest.d/FE-MOVE.json → export → pins.
+   - Pins that move with them (update old → new, this handoff as source): `tests/test_fe_export.py`
+     (`b7aa265e1bdf282f`, `moving_midplate_v5`), `tests/test_fe_dmesh.py` (same key), `px2_twin/web/3d/test_fe_tex.py`
+     (FIX0 948 held nodes), `tests/test_fe_move.py` if it reads the summaries.
+2. **Four more studies sit on parts other tasks reshaped** (session 4 table; same rule: re-solve, no relaxation):
+   Tensioner ×3 (BOW-CAD wing; `test_fe_export::test_tensioner_and_limbclamp_sit_on_the_final_cad` fails on it today),
+   FE-COCK OutPlateV2 rear stop (×2), MidPlate2 latched_517 (×2), EccentricBush (×2, TRIG-STOCK Ø6.0). The triggers
+   (TRIG-STOCK cut-outs, ≥ 2.06 mm from the peak) are exact elsewhere; re-solve them with SEAR-CAD's trigger hook.
+   These were not on the coordinator's card: if the queue would rather give them their own task, say so there.
+3. **Swivel rule and viewer check on px2_2026-12-17** (need a cached p2_sized build): `python -m
    px2_twin.web.3d.checks.swivel_clearance --mesh px2_2026-12-17 --build p2_sized`, then the viewer's anim self-test
    (`tools/cad_sync.viewer_check("px2_2026-12-17")`, build p2_sized).
-3. **Build speed (decision 16):** tabulate `U_root_J` and the root strain (and the contact forces if a check reads them)
-   on `root_table`'s grid; use the exact `_root_diag` only in the build's main draw_force call. Check a whole p2_sized
-   solve against the exact one as session 2 did (`scratch/limb_twin/val_full.py`), then time one build alone (target:
-   within about 2x the rigid 13.7 min).
-4. **Tests whose pinned p2_sized numbers move with the root** (session 3: `px2_twin/twin/test_build.py` 12 passed, 4 skipped on the
-   crown + TPU build; not yet run:) `test_twin1b.py`,
-   `test_twinchk.py`, `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`,
-   `tests/test_twin_api.py`. A failure that only pins the rigid p2_sized number is updated old → new with this handoff
-   as the source; any other is a finding.
+4. **Build speed (decision 16):** tabulate `U_root_J` and the root strain on `root_table`'s grid; use the exact
+   `_root_diag` only in the build's main draw_force call; check a whole p2_sized solve against the exact one, then time
+   one build alone (target: within about 2x the rigid 13.7 min).
+5. **Tests whose pinned p2_sized numbers move with the root**, not yet run: `test_twin1b.py`, `test_twinchk.py`,
+   `tests/test_twin_consistency.py`, `tests/test_string_model.py`, `tests/test_twin_meas.py`, `tests/test_twin_api.py`.
 
-Tests run in session 3 (one pytest at a time): `tests/test_cad_sync.py` 23 passed; `tests/test_fe_limb.py` 13 passed,
-1 failed (`test_export_all_idempotent_from_cache`: the refused FE-BOW LimbClamp field, Next steps 1); `tests/test_drift.py
-tests/test_drift_classification.py` passed after `limbs_strings.root_model` was classified; `-m "not slow"` of
-draw_force `test_root_table.py`, `tests/test_twin_partmap.py`, shot_dynamics, shot_energy, bolt: passed;
-`px2_twin/twin/test_build.py` 12 passed, 4 skipped. `tests/test_fe_export.py` was not run: it fails on the 16 refused
-targets by construction until the card is answered. The p2_sized build is cached as
-`scratch/twin_cache/p2_sized_aac59e87bb906e269e9ece86.json` (copy of `scratch/limb_twin/p2_sized_new.json`).
+Tests run in session 4 (one pytest at a time): `tests/test_cad_sync.py` 23 passed; `tests/test_fe_limb.py -k "not
+idempotent"` 13 passed (the idempotence test needs the plate fields, step 1); `tests/test_fe_cam.py -m "not slow"` 6
+passed (after the geometry check re-run); `tests/test_fe_trig.py -m "not slow"` passed with the sear's TEMPORARY
+measure; `tests/test_fe_export.py` fails only on the 8 plate targets (step 1) and the Tensioner pin (step 2).
 
 ## Files
 - `docs/fe/limb/fe_limb_crown.py`: the crown + TPU solve and `assemble`. `docs/fe/limb/fe_limb_results.json`: states,
