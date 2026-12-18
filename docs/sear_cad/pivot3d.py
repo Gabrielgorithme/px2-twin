@@ -115,7 +115,12 @@ def geo(gmsh, variant="today", chamfer=0.0, play=0.0, geo_rev=1):
         variant = variant[:-4]
     gap = 0.0 if variant == "mono" else GAP
     pc, pk = poly("centre"), poly("cheek_p")
-    if variant == "mono":
+    if variant == "mono" and geo_rev >= 2:
+        # geo_rev 2 (session 4): the raw outlines (they fuse correctly, 512 mm3 before the holes), with only the thin
+        # acute wedges of the centre-only area (e.g. the bush cut-out tip B(-198.2, 1.8)) trimmed off the centre plate
+        raw_dc = pc.difference(pk)
+        pc = pc.difference(raw_dc.difference(raw_dc.buffer(-0.1, 16).buffer(0.1, 16)).buffer(0.002)).buffer(0)
+    elif variant == "mono":
         # one block: the step between the two outlines keeps only the parts wider than 0.2 mm (the acute wedges
         # where the outlines part, e.g. at the bush cut-out tip B(-198.2, 1.8), are dropped: a few hundredths of mm2
         # far from the bore); the common part is shared exactly
@@ -123,10 +128,11 @@ def geo(gmsh, variant="today", chamfer=0.0, play=0.0, geo_rev=1):
         dc = pc.difference(pk).buffer(-0.1, 16).buffer(0.1, 16)
         dk = pk.difference(pc).buffer(-0.1, 16).buffer(0.1, 16)
         pc, pk = com.union(dc).buffer(0), com.union(dk).buffer(0)
+    # geo_rev 2 (session 4): OCC's fuse of these cleaned outlines, face-touching at y 3.5, kept only the cheek (sear
+    # 216 mm3 instead of ~459; every geo_rev 1 mono run is void); the cheek starting 0.0001 inside the centre plate
+    # fuses correctly (511 mm3 before the holes)
     centre = _plate(occ, coords(pc), 0.0, 3.5)
-    # gap 0 (one piece): the cheek starts 0.01 inside the centre plate; with face-touching solids OCC's fuse dropped
-    # the centre plate (session 4: sear 216 mm3 instead of ~455, every mono run before this fix is void)
-    cp = _plate(occ, coords(pk), 3.5 + gap, 1.75 - gap) if gap else _plate(occ, coords(pk), 3.49, 1.76)
+    cp = _plate(occ, coords(pk), 3.5 + gap, 1.75 - gap)
     lock = [(3, occ.addCylinder(LOCK[0], 0.0, LOCK[1], 0.0, 5.25, 0.0, 0.75))]
     extra = [(3, occ.addCylinder(PS[0], 5.25 - 0.01, PS[1], 0.0, boss_h + 0.01, 0.0, boss_r))] if boss else []
     plates, _ = occ.fuse(centre, cp + lock + extra)
