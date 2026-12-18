@@ -4,7 +4,7 @@ You are doing one engineering task on branch `run2/{TASK_ID}`, in the worktree `
 The goal of Run 2 is a machinable Prototype 2 and numbers that can be trusted. Spend your effort on the engineering, not on paperwork.
 
 ## Read first
-1. `CLAUDE.md` and `run2/DESIGN_LOCK.md`.
+1. `CLAUDE.md` and `run2/DESIGN_LOCK.md`. The lock ends with an index of its sections 2 to 7, kept in `run2/lock/`: read in full each one your task touches (section 6 for every `needs_sw` task).
 2. The spec below, if there is one. It points at what Run 1 already established for this task. Read it before designing anything: it lists findings that cost hours to learn.
 3. `docs/established/`, if it exists: one short file per finished Run 2 task, with what it established and what it superseded. Those lines passed an audit: use them, do not re-derive them.
 4. Read narrowly. Run 1 left 4 MB of reports and audits: open the files your spec names, search (`git grep`) for anything else, and do not read a report end to end when its summary answers the question.
