@@ -4,6 +4,34 @@ Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). 
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
 
+## Session 8 (2026-12-18, 18:59-): Gate A closed with the release row LUBRICATED (Gabriel 12-18); Part B on the working copy
+
+**Gabriel 12-18, "Let's do this then"** (to the judge's option 1, `docs/sear_cad/release_lock/JUDGEMENT.md` and
+`SEAR-CAD-addendum.md`, copied from `C:\PX2work\scratch\sear_lock_judge\`): the rule "no oil on the nut-sear contact"
+is replaced by **"grease or MoS2 film on the sear's nose dowel and pivot"**; the sear is drawn **as it is now**; no
+geometry change for the release. The DESIGN_LOCK line (156) is a coordinator edit (`run2/` is read-only here).
+
+### Release row, re-stated (replaces session 7's "2 of 300 at μ 0.30, greased ≥ 7.8°")
+
+Exact kinematics (judge's `fast.py` on this task's outlines and its 300 Wide builds, seed 1214, **computed**); lock
+angle = atan μ + asin(1.5·sin(atan μp)/R) + asin(69 N·mm / (606 N·R)) (pivot friction circle and springs, **hand**,
+R ≈ 5.07 mm); μ values **estimate** (handbook). Re-run here with `release_lock/judge.py`'s `lock()` on `v_base.json`.
+
+| Release row (v −0.52, rest per build) | Value | Margin / verdict | Label |
+|---|---|---|---|
+| Dip (smallest nut→sear push angle after the break), 300 builds | **16.06-20.49°**, median 18.47°, nominal 18.40°; worst **draw 125** | twin's 16.28-20.93° were upper bounds (stepped over the dip) | computed |
+| Greased contact 0.15, pivot greased 0.15 | 0 of 300 lock | worst **+3.7°** (draw 125) | computed dips + hand |
+| Greased contact 0.15, pivot dry 0.30 | 0 of 300 lock | worst **+1.4°** (recomputed here; the decision text quotes +1.1°, same sign, 0.3° apart: I keep the smaller as the stated bound) | computed dips + hand |
+| Highest contact μ with no static lock, pivot greased / dry | 0.22 (2 of 300 at 0.22) / 0.17 | — | computed dips + hand |
+| Dry 0.30 / 0.30, string eased slowly (de-cock) | every build can stop in the dip (300 of 300) | **accepted corner, covered by procedure** (Part D 6) | computed dips + hand |
+| Real shot (nut driven at the break, crosses the 2° lock zone moving) | fires up to contact μ ≈ 0.45 (0.40 pivot dry) | release relies on **lubricant + shot momentum, not geometry** | estimate (judge, not re-run) |
+| Latch rows with a lubricated nose | the 300-draw batch at μ 0.05: 0 no-latch, creep ≤ 3.80°, floor ≥ 16.21 N | no row lost to the grease | simulated |
+
+**Verdict: release row passes LUBRICATED** (Gabriel's acceptance, 12-18). It does **not** pass dry by geometry, and the
+handoff says so. **Gate A is closed**: every other row as session 7 / earlier sessions left it (no-latch 0 of 300,
+95 % upper bound 1.0 %; per-build rest rows 0 / 0 / 0; S12 two-half 275 MPa; hook, stop, close-stop on the bore-datum
+stack). Twin test fix L2 (sear step ≤ 0.02° through the dip) is not needed for the row (the exact dips replace it).
+
 ## Session 7 (2026-12-18, 15:14-): the release jam is a real friction lock in the twin's physics; parked for Gabriel
 
 **Status: Gate A open on one row (release at μ 0.30), parked with a question (card `docs/cards/SEAR-CAD_jam.png`).**
@@ -702,6 +730,17 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+Session 8:
+- **Gate A closed with the release row "passes lubricated"**, as Gabriel decided 12-18 (option 1 of the judge's
+  re-ranking). No geometry change for the release; the row states plainly that release relies on lubricant + shot
+  momentum, not geometry, and that dry slow pushing can hang (covered by the de-cock rule and the slow-release check).
+  Not a lowered limit: the lock criterion is unchanged; the acceptance condition (lubricated) is Gabriel's.
+- **Pivot-dry worst margin stated as +1.4° (recomputed with the judge's own `lock()`), not +1.1°** as quoted in the
+  decision note: same draw (125), same sign; the 0.3° difference is noted, the recomputed number is the reproducible one.
+- **Session 7's dry-fire gate dropped** (shots test momentum, not the lock) and replaced by the slow-release check.
+- **Close-stop pad kept at 0.74** (session 5, `close_cad.json` at latch 2.8 on the bore-datum stack), not the judge's
+  "0.25" (the SEAR-7075D number the judge carried over). The edits card asks Gabriel for the 0.74 explicitly.
+
 Session 7:
 - **The release jam is treated as real, not as twin noise**: the stuck pose survives kicks, 4000 more iterations and a
   re-held trigger, and an independent hand Coulomb check (friction along the real slip) gives the same lock
@@ -848,11 +887,19 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    blade travel to the break, at full draw or on the 517 N bench hold), expected set rest −1.64..−0.46° (± 1.35° at
    least on the bushes); then check the pull (≥ 16 N, ≤ 45 N) with the pull gauge. Grease on the pivot, boss faces and
    pad; no anodising anywhere.
-6. **Dry-fire release gate (session 7, if Gabriel takes option a):** sear and nut degreased, bow at the 517 N bench
-   hold (or full draw with a target), fire 20 times; every shot must release cleanly. Then grease and fire 20 more.
-   A hang (string held after the trigger is fully pulled) means this build sits in the ≈ 1 % tail (simulated): do not
-   knock it; de-cock with the cocking aid; report it. Prediction (twin, simulated): typical build dip 20.6-20.9° against
-   the dry lock 16.7°, so it fires; greased margin ≥ 7.8° on every simulated build.
+6. **Slow-release check, per build (session 8, Gabriel 12-18; replaces session 7's 20 + 20 dry-fire gate, which
+   tests shot momentum, not the lock):** at assembly and after any strip-down. Grease (or MoS2 film) on the sear's nose
+   dowel and pivot first. Bow at the **517 N bench hold** on the cocking carriage, trigger pulled and held, the string
+   (nut) **eased forward slowly**: the nut must push the sear through without stopping, **10 times greased (must
+   pass)**. Then 10 times wiped dry as handled: result noted (information, not a reject). Prediction (computed dips,
+   hand lock line): greased every build releases, worst build +3.7° (pivot greased), +1.4° (pivot dry); dry and slow,
+   any build may stop in the dip.
+7. **Handling rules (build sheet):** **de-cock only with the cocking aid** (carriage), never by knocking or dry
+   pushing; a bow that hangs after the trigger is pulled: keep it pointed downrange and take the string back on the
+   carriage. **Grease the nose dowel and the sear pivot at assembly and at each maintenance / session.** Retrofit
+   trigger (the judge's option 2, Ø3 roller sleeve on a Ø1.5 pin, same centre): a stop in the greased slow-release
+   check, any hang in use, or scoring on the dowel where the nut edge crosses it. (A separate study looks at milled
+   iglidur pivot bushes as an optional add-on; not waited for.)
 5. **Five questions (spec):** 1 answered 12-18 (bore-datum pad, no filing plan; the pad is 0.74 at this latch);
    2 and 3 (approval of the exact CAD edits) go with Part B's card; 4 answered (reamer, feelers, blue, pull gauge: yes);
    5 answered (no anodising, sear bare and greased).
