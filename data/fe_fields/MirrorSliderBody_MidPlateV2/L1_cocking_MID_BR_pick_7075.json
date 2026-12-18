@@ -46,7 +46,8 @@
   "files": {
    "coarse": "mv_742eef507398.coarse.rgba16f",
    "fine": "mv_742eef507398.fine.rgba16f",
-   "row": "mv_742eef507398.row.f32"
+   "row": "mv_742eef507398.row.f32",
+   "coarse2": "mv_742eef507398.coarse2.rgba16f"
   },
   "loads": [
    {

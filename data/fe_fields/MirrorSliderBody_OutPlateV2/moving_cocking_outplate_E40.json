@@ -47,7 +47,8 @@
    "coarse": "mv_c1d51f686f5e.coarse.rgba16f",
    "fine": "mv_c1d51f686f5e.fine.rgba16f",
    "row": "mv_c1d51f686f5e.row.f32",
-   "fine2": "mv_c1d51f686f5e.fine2.rgba16f"
+   "fine2": "mv_c1d51f686f5e.fine2.rgba16f",
+   "coarse2": "mv_c1d51f686f5e.coarse2.rgba16f"
   },
   "loads": [
    {

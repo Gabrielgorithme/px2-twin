@@ -1238,6 +1238,14 @@ def _export_moving_field(
                 f"moving-load export for '{part}': lite prefix ({cached['axis_out']['n_rows_lite']} rows) "
                 f"crosses the fine texture split ({k_rows} rows)"
             )
+    if "coarse2" in mv_files:
+        # LIMB-TWIN: the coarse texture split on a vertex boundary; the viewer's lite read is a Range of the first file
+        k_v = fine_split_rows(int(enc["coarse"].shape[0]), int(enc["coarse"][:1].nbytes))
+        if int(dm["n_lite"]) > k_v:
+            raise FEError(
+                f"moving-load export for '{part}': lite vertices ({dm['n_lite']}) cross the coarse texture split "
+                f"({k_v} vertices)"
+            )
 
     out = {
         "mode": "moving",
@@ -1759,6 +1767,14 @@ def _moving_scaling_up_to_date(out_dir: Path, sc: dict | None, expected: dict, d
                 return False
             from px2_twin.twin.fe_moving import fine_split_rows
             if win and sz != fine_split_rows(n_r, 2 * win * 8) * 2 * win * 8:
+                return False
+        elif fk == "coarse" and "coarse2" in files:
+            # LIMB-TWIN: the coarse texture split in two on a vertex boundary, like fine/fine2
+            sz2 = _size("coarse2")
+            if sz2 is None or sz + sz2 != exp_sz:
+                return False
+            from px2_twin.twin.fe_moving import fine_split_rows
+            if n_c and sz != fine_split_rows(n_v, 2 * n_c * 8) * 2 * n_c * 8:
                 return False
         elif sz != exp_sz:
             return False

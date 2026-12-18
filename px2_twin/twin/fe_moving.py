@@ -418,6 +418,9 @@ def moving_content_key(enc: dict) -> str:
 # DESIGN_LOCK: committed files stay under 50 MB. A fine texture over FINE_SPLIT_BYTES is written as two files on a row
 # boundary: rows [0, K) in mv_<key>.fine.rgba16f (holds the lite prefix, read by HTTP Range) and rows [K, n_rows) in
 # mv_<key>.fine2.rgba16f (names["fine2"]); K = ceil(n_rows / 2). Readers concatenate the two (fine_part_paths).
+# LIMB-TWIN: the coarse texture (one row per vertex) is split the same way, on a vertex boundary: vertices [0, K) in
+# mv_<key>.coarse.rgba16f (holds the lite vertex prefix, read by HTTP Range) and [K, n_vertices) in
+# mv_<key>.coarse2.rgba16f (names["coarse2"]), with the same rule fine_split_rows.
 FINE_SPLIT_BYTES = 45_000_000
 
 
@@ -442,10 +445,16 @@ def pack_content(enc: dict, folder: Path) -> tuple[str, dict[str, str]]:
         "fine": f"mv_{key}.fine.rgba16f",
         "row": f"mv_{key}.row.f32",
     }
-    blobs = {"coarse": enc["coarse"], "fine": fine[:k_rows] if n_rows else fine, "row": enc["row"]}
+    coarse = np.ascontiguousarray(enc["coarse"])
+    n_v = int(coarse.shape[0])
+    k_v = fine_split_rows(n_v, int(coarse[:1].nbytes)) if n_v else 0
+    blobs = {"coarse": coarse[:k_v] if n_v else coarse, "fine": fine[:k_rows] if n_rows else fine, "row": enc["row"]}
     if n_rows and k_rows < n_rows:
         names["fine2"] = f"mv_{key}.fine2.rgba16f"
         blobs["fine2"] = fine[k_rows:]
+    if n_v and k_v < n_v:
+        names["coarse2"] = f"mv_{key}.coarse2.rgba16f"
+        blobs["coarse2"] = coarse[k_v:]
     for k, fname in names.items():
         p = folder / fname
         raw = np.ascontiguousarray(blobs[k]).tobytes()
@@ -456,10 +465,19 @@ def pack_content(enc: dict, folder: Path) -> tuple[str, dict[str, str]]:
 
 def fine_part_paths(fine_path: Path) -> list[Path]:
     """The fine texture's files in row order: [fine] or [fine, fine2] when the sibling second part exists."""
-    fp = Path(fine_path)
+    return _part_paths(fine_path, "fine")
+
+
+def coarse_part_paths(coarse_path: Path) -> list[Path]:
+    """The coarse texture's files in vertex order: [coarse] or [coarse, coarse2] when the sibling second part exists."""
+    return _part_paths(coarse_path, "coarse")
+
+
+def _part_paths(path: Path, level: str) -> list[Path]:
+    fp = Path(path)
     name = fp.name
-    if ".fine." in name:
-        p2 = fp.with_name(name.replace(".fine.", ".fine2.", 1))
+    if f".{level}." in name:
+        p2 = fp.with_name(name.replace(f".{level}.", f".{level}2.", 1))
         if p2.is_file():
             return [fp, p2]
     return [fp]
@@ -473,7 +491,9 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
     cp = Path(coarse_path).resolve()
     fp = Path(fine_path).resolve()
     rp = Path(row_path).resolve()
-    cs, rs = cp.stat(), rp.stat()
+    rs = rp.stat()
+    cparts = [q.resolve() for q in coarse_part_paths(cp)]
+    cstats = [q.stat() for q in cparts]
     fparts = [q.resolve() for q in fine_part_paths(fp)]
     fstats = [q.stat() for q in fparts]
     n_coarse = int(axis["n_coarse"])
@@ -483,7 +503,7 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
     n_fine = int(axis["n_fine"])
     max_windows = int(axis.get("max_windows", 1 if n_rows > 0 else 0))
     key = (
-        str(cp), cs.st_size, cs.st_mtime_ns,
+        tuple((str(q), st.st_size, st.st_mtime_ns) for q, st in zip(cparts, cstats)),
         tuple((str(q), st.st_size, st.st_mtime_ns) for q, st in zip(fparts, fstats)),
         str(rp), rs.st_size, rs.st_mtime_ns,
         ratio, n_fine, n_coarse, window, n_rows, max_windows,
@@ -494,7 +514,7 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
 
     row = np.fromfile(rp, dtype="<f4")
     n_verts = int(len(row))
-    coarse = np.fromfile(cp, dtype="<f2").reshape((n_verts, 2 * n_coarse, 4))
+    coarse = np.concatenate([np.fromfile(q, dtype="<f2") for q in cparts]).reshape((n_verts, 2 * n_coarse, 4))
     fine = (
         np.concatenate([np.fromfile(q, dtype="<f2") for q in fparts]).reshape((n_rows, 2 * window, 4))
         if n_rows > 0
