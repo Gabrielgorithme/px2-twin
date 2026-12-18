@@ -192,3 +192,16 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
 `tests/test_line_endings.py`, `px2_twin/web/3d/test_toy_fe.py`, `px2_twin/web/3d/test_fe_tex.py`,
 `px2_twin/web/3d/test_perf.py` (results in the session's closing block); `tests/test_fe_live.py`,
 `tests/test_fe_superposition.py` (the server package touched: the catalogue's `field_kind`), not slow: 13 passed.
+
+## Next steps
+
+Done and green: tests/test_line_endings.py (4), px2_twin/web/3d/test_toy_fe.py (5), px2_twin/web/3d/test_fe_tex.py (17),
+test_perf.py's static tests (5). Open: `test_perf.py::test_perf_harness_desktop_and_phone` failed twice on this branch
+on the timing ratio only, `ratio_fe_on_vs_off_max` 1.208 then 1.199 alone (limit 1.15); every counter limit (uploads,
+compiles, FE programs) passed in the same runs. The default view's per-frame path changed only by `if (this.live)`
+branches (null outside Play) in `fe_stress.js` paint / scaleFor and one optional-chained read per painted part, so
+load on the PC (other agents) is the likely cause (TOY-OUTLINE measured a per-part run at 1.186 on 12-16), but it is
+not shown. To settle: run on an idle PC, one after the other, the same test on main and on this branch,
+`C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone -q`;
+if only this branch fails, move the two `this.live` reads in `paint()` out of the per-part loop (one read before the
+loop) and measure again.
