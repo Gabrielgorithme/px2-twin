@@ -30,23 +30,14 @@ that bolt (BAL-03, then the twin's ring-down sim), the same run the timeline sho
 
 Without `?play=1` nothing changed: the default page loads none of the new files.
 
-## Status: not finished (continue)
+## Status: done
 
-The browser acceptance test `test_play_shot` passes sections 1-3 (T-port, timeline agreement, seam, slow motion,
-packs, 203 gr) and then stalls in section 4 (dry fire). Measured with a CPU profile (scratch probes, 12-18): one frame
-of the dry fire's replay, around t = 4.8-5.5 ms after the break, spends about 120 s inside a single WebGL
-`drawElements` call on the headless software renderer (SwiftShader). The sample drawn at that time is finite and
-bounded (no NaN, no coordinate over 2000 mm; the outline draw that blocks has an identity matrix), the stall moves to
-another frame with `?outlines=0`, and a fresh page that fires the dry shot first does not stall (210 frames in 4.4 s).
-So it looks like a software-GL pipeline stall that depends on how many frames the page has drawn, not a wrong pose.
-The 600 s CDP timeout then fails the test. Not done yet: the cause of that stall, sections 4-6 of the test (dry fire
-rest and re-cocking, blocked, Load-bolt rule along the returning lever; each checked by hand in probes, numbers in
-the earlier session), and the targeted runs of `test_toy_trigger.py` and `test_perf.py`.
-
-Next session: find what grows per drawn frame (GPU buffers created and not disposed by `setShotSample` /
-the limb or string redraw are the first suspects: compare `renderer.info.memory` before and after 100 shot frames),
-fix it, rerun `test_toy_shot.py`, then the two other targeted tests, then fill the dry / blocked / load-rule rows
-below with `scratch/tshot/table.py`.
+All four targeted test files pass (see Tests run). The stall that stopped the last session was not a leak in the page:
+measured 12-18 in the browser, every shot frame draws the same scene (273 draw calls, 267k triangles, 68.8k line
+segments, the same 24 buffer updates of 122 KB, no new shader program or texture; GPU geometries flat at 514 over
+whole shots). Yet on the headless software renderer, with this PC at 100 % CPU, single draws of that unchanged scene
+blocked 1 s, 49 s and 144 s on different frames (in a 154 gr shot as well as the dry fire, even with `gl.finish()`
+after every frame). The test's scripted frames now queue the draw (decision 11); the page's own frame loop is unchanged.
 
 ## Agreement table (p2_sized, EA 222.5 kN; every reference computed in the test; all values simulated)
 
@@ -93,9 +84,26 @@ Times (ms): 0.662, 8.000, 20.393, 38.193, 52.593, 63.393, 78.594, 93.194, 112.80
 
 **Slow motion**: launch at 0.0025 (1/400), ring-down at 0.05 (1/20); the whole 154 gr run (to 140.3 ms) plus the settle took 554 frames at 60 Hz (9.2 s on the screen).
 
-**Packs**: grid bolts ['154gr@222.5'] fetched with `computing` false, server cache hit; 203 gr: chip "bolt: 203 gr · computing…" once, one fetch (hit), kept; its own run: v_bolt 43.7754 m/s against {'200': 44.024315835673896, '210': 43.20946229425981} for 200 / 210 gr.
+**Load bolt along the returning lever** (R = 2.5 mm, cycle_smooth.BOLT_SHAFT_R_MM; clearance from stow_kinematics' samples, computed in the test):
 
-(Dry fire, blocked and the Load-bolt rows: not yet produced by the test; see Status.)
+| lever (deg) | rear pin x (mm) | clearance, test (mm) | page (mm) | rule | control enabled |
+|---|---|---|---|---|---|
+| 31.50 | -39.230 | 0.497 | 0.497 | False | False |
+| 28.83 | -35.926 | 2.419 | 2.419 | False | False |
+| 26.17 | -32.873 | 5.023 | 5.023 | True | True |
+| 23.50 | -30.082 | 8.438 | 8.438 | True | True |
+| 20.83 | -27.562 | 12.484 | 12.484 | True | True |
+| 18.17 | -25.325 | 16.961 | 16.961 | True | True |
+| 15.50 | -23.377 | 21.320 | 21.320 | True | True |
+| 12.83 | -21.726 | 23.522 | 23.522 | True | True |
+| 10.17 | -20.379 | 24.524 | 24.524 | True | True |
+| 7.50 | -19.340 | 25.307 | 25.307 | True | True |
+
+**Dry fire**: run to 7.010 ms (the run's last stored record; the model's `end` event is at 7.0195 ms, 9.5 us later, less than one 10 us record step: nothing is extrapolated past the sim's records), then `display-only settle to rest 0.000: the bow's motion after the run's valid end (7.01 ms) is not modelled`; after it rest, uncocked; cocked again with the lever and fired again without a reset.
+
+**Blocked** (lever at 20°, bolt loaded): `carriage in the string path, no model`, chip "break (blocked: carriage in the string path) · no shot: no model".
+
+**Packs**: grid bolts ['154gr@222.5'] fetched with `computing` false, server cache hit; 203 gr: chip "bolt: 203 gr · computing…" once, one fetch (hit), kept; its own run: v_bolt 43.7754 m/s against {'200': 44.024315835673896, '210': 43.20946229425981} for 200 / 210 gr.
 
 ## What was built
 
@@ -105,7 +113,7 @@ Times (ms): 0.662, 8.000, 20.393, 38.193, 52.593, 63.393, 78.594, 93.194, 112.80
 | `px2_twin/web/3d/toy/shot_play.js` (new) | The shot controller: pack cache per (bolt, EA), `computing` rule, the clock (chosen factor, eased to 1/20 after BAL-03's end over 20 ms of toy time), the seam blend (release to `taut`), the settle blend to rest, the HUD rows. No DOM. |
 | `px2_twin/web/3d/toy/shot_live.js` (new) | The replayed state into the live contract sample, the way `cycle_adapters._shot_state` / `_bolt_state` write the timeline's shot samples (cams, tips, limbs, string legs, cables, scalars). |
 | `px2_twin/toy/toy_bolt_rail.py` (new) | Toy pack part `bolt_rail`: stow_kinematics' own clearance samples on rear-pin x and `cycle_smooth.BOLT_SHAFT_R_MM`, its look-up measured against the timeline's stow track (0 by construction). |
-| `px2_twin/web/3d/toy/mode.js` | The strip's bolt controls (Load bolt + marker, grain slider, EA chip, launch-time chip, DRY FIRE chip, seam and end markers, Ready), the break starting the shot (or not: blocked), the shot drawn every frame, the HUD at the 10 Hz tick, the end of a run (`rest, uncocked`), test API (`shot`, `shotAt`, `loadRule`, `loadBolt`, `selectBolt`, `setEa`, `shotWait`, `note`). |
+| `px2_twin/web/3d/toy/mode.js` | The strip's bolt controls (Load bolt + marker, grain slider, EA chip, launch-time chip, DRY FIRE chip, seam and end markers, Ready), the break starting the shot (or not: blocked), the shot drawn every frame, the HUD at the 10 Hz tick, the end of a run (`rest, uncocked`), test API (`shot`, `shotAt`, `loadRule`, `loadBolt`, `selectBolt`, `setEa`, `shotWait`, `note`, `queueDraw`). |
 | `px2_twin/web/3d/toy/trigger.js` | One line: a `load` event with `rearm` clears `broken` (the latch caught the string again after a shot). |
 | `px2_twin/web/3d/shot.js` | `boltDesign(gr)`, `buildBolt(gr)` take an optional weight (default: the payload's, as before); `placeBolt(o, pose)` split out of `updateBolt` (same arithmetic). Play draws its bolt with them. |
 | `px2_twin/api/server.py` | Registers `part=bolt_rail` (one import line). |
@@ -165,8 +173,21 @@ Times (ms): 0.662, 8.000, 20.393, 38.193, 52.593, 63.393, 78.594, 93.194, 112.80
     plays (rows `draw_force` and `hand_force` say "not a quantity of the shot"; `stored_energy` is the bow's potential
     above brace, `bow_PE_J`). Leaving Play redraws it from the timeline as before.
 
+11. **The test's scripted frames queue the GPU draw** (`PX2V.toy.queueDraw(true)`, set once by test_toy_shot.py next to
+    `pause(true)`): the frame computes the sample, HUD, state and scene placement exactly as before and asks for the
+    page's ordinary coalesced draw instead of rendering in place, so a call of hundreds of scripted frames renders once.
+    Why: see Status (software-GL draws of an unchanged scene blocking up to 144 s; no growing allocation to fix).
+    Alternatives: yield between frames (does not prevent a blocked draw: one blocked with `gl.finish()` every frame),
+    `?outlines=0` (the stall moved to another frame). No assertion of the test reads pixels; the default page and
+    Play's own rAF loop never set the flag; test_perf.py measures the real draw path unchanged.
+12. **The dry fire's run ends at its last stored record** (7.010 ms), not at the `end` event (7.0195 ms): ringdown.py
+    stops between two 10 us records and replay does not extrapolate past the sim's records. The test asserted the two
+    were equal (true for 154 gr, where they coincide); it now asserts the last record lies within one record step
+    (10 us, `toy_shot_pack.REC_US`) before `end`, and still that Play's run ends exactly at that record.
+
 ## Tests run (this session)
 
-- `tests/test_line_endings.py`: pass.
-- `px2_twin/web/3d/test_toy_shot.py`: the three static tests pass; `test_play_shot` fails in section 4 (the stall above).
-- `px2_twin/web/3d/test_toy_trigger.py`, `px2_twin/web/3d/test_perf.py`: not run this session (time).
+- `tests/test_line_endings.py`: see the closing run.
+- `px2_twin/web/3d/test_toy_shot.py`: 4 passed (test_play_shot alone after the fixes, then the file in the closing run).
+- `px2_twin/web/3d/test_toy_trigger.py`: 3 passed.
+- `px2_twin/web/3d/test_perf.py`: see the closing run.
