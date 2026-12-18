@@ -33,6 +33,13 @@ session; the sear was opened read-only on a working copy and closed unsaved).**
   4.194 = −7.79 N); set to a break of 3.7 ± 0.1°, its floor at 3.6° is ≈ 15.97 N (margin ≈ 1.0 N) and creep ≤ 3.8°
   (margin 0.2°). Draw 115 (constant −4.88) needs the rest moved ≈ 0.69° heavier; R3 then ≈ 0.94 (≤ 1.0). The full
   table comes from `docs/sear_cad/rest_per_draw.py` once the nominal pair (−0.95 / −1.25) and the 300 draws land.
+- **Twin check at the set rest (simulated), the three extreme draws:** draw 12 at −0.46°, 130 at −1.31°, 115 at −1.64°
+  break at **3.703 / 3.699 / 3.704°** (target 3.7: the rest law holds to 0.004°), floor **17.10 / 16.85 / 18.67 N**
+  (law at 3.7°: 16.83 / 17.07 / 19.26, within −0.6..+0.3 N), R3 **0.922 / 0.914 / 0.934 mm** (the linear R3 law gave
+  0.886 / 0.846 / 0.813: conservative), all latch. At the bench's low end (3.6°) draw 130's floor is ≈ 16.2 N.
+- **p3d compliance (two-half sear, 3D) nominal at −0.95:** creep 3.457° / floor 17.97 N / cap 33.38 N / R3 0.906,
+  against d2_7075's 3.561 / 18.01 / 33.35 / 0.917: the stiffer two-half sear lowers creep 0.10°, the rest is
+  negligible (rows `rows_p3d_monoboss12_half_h240_p120_y60_c015_v85_g3.jsonl`).
 - **Bench quantity:** the break angle (dial on the trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1°; the
   eccentric bushes give ±1.35-1.82° (HW-SIMPLIFY I8), against a set range of ≈ ±0.7° on the critical draws.
 
@@ -82,11 +89,11 @@ simulated rows).
 | Creep (517 N μ0.30) | ≤ 4.0° | 3.561° (rest −0.95) | fixed rest: **4.194° (draw 12) fails**; per-build: ≤ 3.8° (bench ±0.1) | 3.943 / 3.788 | per-build pass, 0.2°; fixed rest fails | simulated + estimate |
 | Pull floor (517 N μ0.05) | ≥ 15 N | 18.01 N | fixed rest: **14.83 N (draw 130) fails**; per-build: ≥ 16.21 N at a 3.6° break | 15.65 / 17.36 | per-build pass, 1.21 N | simulated + estimate |
 | Pull cap (600 N μ0.30, upper) | ≤ 45 N | 33.35 N (36.85 at −1.25) | per-build ≈ 44.2 N (draw 19, set rest −1.20; its R3 reads the twin's vertex fallback), next 38.0 (208) | ≈ 40.2 / ≈ 38 | pass, ≈ 0.8 N (estimate: 1.131 × the 517 N upper pull moved 10.0 N/° with the rest) | simulated + estimate |
-| R3 engagement | 0.8-1.0 mm | 0.917 | per-build 0.813-0.934 (R3 +0.023 mm per ° of rest) | 0.830-0.938 / 0.841-0.938 | pass, 0.013 mm | simulated + estimate |
+| R3 engagement | 0.8-1.0 mm | 0.917 | per-build law 0.813-0.934 (conservative); twin at the set rest on draws 12 / 130 / 115: 0.922 / 0.914 / 0.934 | 0.830-0.938 / 0.841-0.938 | pass, 0.013 mm by the law (0.066 in the twin checks) | simulated + estimate |
 | Wide corners (30), cutter ±0.05 | rows above | in the running batch | — | pass | open | simulated |
 | Close stop at latch + 3.4° (Gabriel's cocking check), twin | capture and rows unchanged | identical rows on 6 critical draws (c 4.17 vs 2.8) | — | — | pass (negligible, checked) | simulated |
 | Latch loads, 600 N μ0.30 | — | N_ns 1040.5, N_st 417.9 N, latched sear 2.657° (twin) | — | 1067.3 / 446.1; 1012.4 / 427.7 | −2.5 % / −6.3 % vs old | simulated |
-| p3d compliance (two-half sear, 3D) | — | nose dowel (−0.027, 0.026), axle (0.001, −0.001) mm at 600 N | — | 7075D three plates (−0.048, 0.040) / (0.001, −0.003) | latch nominal on it running (`rows_p3d_...`) | simulated (CalculiX 3D, `pivot3d.py disp`) |
+| p3d compliance (two-half sear, 3D) | — | nose dowel (−0.027, 0.026), axle (0.001, −0.001) mm at 600 N; latch nominal on it: creep 3.457° / floor 17.97 N / cap 33.38 N / R3 0.906 | — | 7075D three plates (−0.048, 0.040) / (0.001, −0.003) | creep −0.10°, rest negligible | simulated (CalculiX 3D, `pivot3d.py disp`) |
 | S12 pivot bore, two halves, 600 N | 460 MPa | — | **275.4 MPa at the v −0.85 loads, play 0.015** (bounds v −0.52: pivot reaction ≈ −3 %, ≈ 267 estimate) | 275.4 / 412.1 | pass, u 0.60 | simulated (Winder, `pivot3d.json` `..._g2`, `_g3` 275.1); second density not landed (runner down) |
 | S12 at 25k (517 N) | 369.8 MPa | — | ≈ 237 vM / 225 p1 (×517/600 on the 600 N run) | same | pass, u 0.64 | estimate |
 | S9 upper cheek, 600 N | 460 MPa | ≈ 385 (374.4 × N_ns 1040.5 / 1012.4) | — | ≈ 384 / 374 | pass, u 0.84; two halves carry more cheek root (lower or equal) | estimate |

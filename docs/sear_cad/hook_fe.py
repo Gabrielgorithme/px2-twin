@@ -36,8 +36,8 @@ T_SLAB, T_HALF = 0.08, 5.25
 PT = (-215.89, 6.0)
 NECK = (-200.09, -3.10)
 F_REF = 1000.0
-F_CASES = {"600_stiff": 913.2, "408_stiff": 681.2}     # SEAR-CAD session 3: stop_dyn dynamic maxima at v -0.85 / rest -1.30 (v -1.00: 913.7 / 681.6)
-PSI = {"start_th2": -17.65, "deep_th5": -12.88, "fastpull2ms": -8.19}   # SEAR-CAD session 3: contact dir -19.65 / -17.88 + trigger 2 / 5 deg (hook.json); fast pull, 2 ms (stop_ext.json); v -1.00: -17.41 / -12.62 / -7.94
+F_CASES = {"600_stiff": 912.4, "408_stiff": 680.6}     # SEAR-CAD session 5: stop_dyn dynamic maxima at v -0.52 / rest -0.95 (t4.0 stiff matched mf5); session 3 (v -0.85): 913.2 / 681.2; stop_dyn dynamic maxima at v -0.85 / rest -1.30 (v -1.00: 913.7 / 681.6)
+PSI = {"start_th2_p1820": -18.2, "deep_th5_p1347": -13.47, "fastpull2ms_p875": -8.752}   # SEAR-CAD session 5 (v -0.52 / -0.95): contact dir -20.2 / -18.47 + trigger 2 / 5 deg (hook.json), fast pull 2 ms psi_max (stop_ext.json); psi in the key so no checkpoint of another point is reused. Session 3 (v -0.85): -17.65 / -12.88 / -8.19; contact dir -19.65 / -17.88 + trigger 2 / 5 deg (hook.json); fast pull, 2 ms (stop_ext.json); v -1.00: -17.41 / -12.62 / -7.94
 CKPT = ROOT / "scratch" / "searcad_hookfe_ckpt.json"
 
 
