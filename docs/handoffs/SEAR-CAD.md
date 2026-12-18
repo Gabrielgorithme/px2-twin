@@ -90,7 +90,8 @@ simulated rows).
 | Pull floor (517 N μ0.05) | ≥ 15 N | 18.01 N | fixed rest: **14.83 N (draw 130) fails**; per-build: ≥ 16.21 N at a 3.6° break | 15.65 / 17.36 | per-build pass, 1.21 N | simulated + estimate |
 | Pull cap (600 N μ0.30, upper) | ≤ 45 N | 33.35 N (36.85 at −1.25) | per-build ≈ 44.2 N (draw 19, set rest −1.20; its R3 reads the twin's vertex fallback), next 38.0 (208) | ≈ 40.2 / ≈ 38 | pass, ≈ 0.8 N (estimate: 1.131 × the 517 N upper pull moved 10.0 N/° with the rest) | simulated + estimate |
 | R3 engagement | 0.8-1.0 mm | 0.917 | per-build law 0.813-0.934 (conservative); twin at the set rest on draws 12 / 130 / 115: 0.922 / 0.914 / 0.934 | 0.830-0.938 / 0.841-0.938 | pass, 0.013 mm by the law (0.066 in the twin checks) | simulated + estimate |
-| Wide corners (30), cutter ±0.05 | rows above | in the running batch | — | pass | open | simulated |
+| Wide corners (30, one at a time), fixed rest −0.95 | rows above | creep ≤ 3.838°, floor ≥ 15.61 N, R3 0.869-0.939, 0 no-latch | — | 3.603 / 16.41 | pass, 0.162° / 0.61 N (bound 9.5 %) | simulated |
+| Common cutter offset ±0.05 | rows above | in the running batch | — | no effect | open | simulated |
 | Close stop at latch + 3.4° (Gabriel's cocking check), twin | capture and rows unchanged | identical rows on 6 critical draws (c 4.17 vs 2.8) | — | — | pass (negligible, checked) | simulated |
 | Latch loads, 600 N μ0.30 | — | N_ns 1040.5, N_st 417.9 N, latched sear 2.657° (twin) | — | 1067.3 / 446.1; 1012.4 / 427.7 | −2.5 % / −6.3 % vs old | simulated |
 | p3d compliance (two-half sear, 3D) | — | nose dowel (−0.027, 0.026), axle (0.001, −0.001) mm at 600 N; latch nominal on it: creep 3.457° / floor 17.97 N / cap 33.38 N / R3 0.906 | — | 7075D three plates (−0.048, 0.040) / (0.001, −0.003) | creep −0.10°, rest negligible | simulated (CalculiX 3D, `pivot3d.py disp`) |
@@ -683,8 +684,16 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    closed; bosses
    faced to the measured slot (0.05-0.08 per side); 50 dry cycles on the latch, then look at the bore edge and the nose
    seats.
-4. **At assembly:** pad filed to the 0.35-0.45 feeler gap, blue on both halves; trigger rest set on the eccentric bushes
-   to −1.30° by the break angle (A6); grease on the pivot, boss faces and pad.
+4. **At assembly (session 5):** the close-stop pad is not filed (Gabriel 12-18): with the sear latched by hand, one
+   feeler check of the pad-to-cheek gap, which should read ≈ 0.37 mm (0.215-0.53 over the bore-datum band); a 0.20
+   feeler must pass (if not, file the pad until it does: the fallback). Then the **trigger rest set per build on the
+   eccentric bushes to a 3.7 ± 0.1° break** (dial on the trigger blade at 29.1 mm: 1° = 0.51 mm, so 1.89 ± 0.05 mm of
+   blade travel to the break, at full draw or on the 517 N bench hold), expected set rest −1.64..−0.46° (± 1.35° at
+   least on the bushes); then check the pull (≥ 16 N, ≤ 45 N) with the pull gauge. Grease on the pivot, boss faces and
+   pad; no anodising anywhere.
+5. **Five questions (spec):** 1 answered 12-18 (bore-datum pad, no filing plan; the pad is 0.74 at this latch);
+   2 and 3 (approval of the exact CAD edits) go with Part B's card; 4 answered (reamer, feelers, blue, pull gauge: yes);
+   5 answered (no anodising, sear bare and greased).
 
 ## Next steps
 
