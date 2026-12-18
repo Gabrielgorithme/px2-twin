@@ -1,0 +1,26 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "station": {
+   "slot": "station",
+   "key": "384dd522e1cb3536",
+   "name": "femove3_outplate_h1p25_s0p5",
+   "where": "winder",
+   "peak_vm": 150.32547110768584,
+   "peak_at": [
+    -188.57363733970845,
+    11.431748018657427,
+    23.043001141943908
+   ],
+   "u": 0.5446575040133546,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 4.009854852665645,
+   "equilibrium_error_pct": 1.6712994550124092e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-18T02:24:32"
+  }
+ }
+}

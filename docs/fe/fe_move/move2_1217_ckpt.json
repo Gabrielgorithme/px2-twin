@@ -1,0 +1,28 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "stations_fh": {
+   "slot": "stations_fh",
+   "key": "37470a4bc8f237a4",
+   "name": "midbr_pick_1217_fronty_mv2_h0p5_fh0p25",
+   "where": "winder",
+   "peak_vm": 135.78492996180432,
+   "peak_at": [
+    2.280328844012694,
+    6.199999809265137,
+    10.714017511427144
+   ],
+   "u": 0.29842841749847104,
+   "allowable": 455.0,
+   "converged": false,
+   "change_pct": 19.57570223204692,
+   "equilibrium_error_pct": 5.571719458401946e-06,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 197.7 MPa at (-180.41, 6.50, 15.06) mm (dist clamp 4.17 mm, contact n/a) EXCEEDS peak_in 135.8 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-18T02:23:59"
+  }
+ }
+}
