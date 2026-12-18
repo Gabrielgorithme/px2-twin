@@ -65,7 +65,7 @@ TAG_SFX, CACHE_TAG = "", "searcad_p3d_half_v100"
 if os.environ.get("SEARCAD_P3D_AT") == "dp":
     # session 3: the design point itself (v -0.85 / rest -1.30), the twin's nominal 600 N mu 0.30 row there
     # (latch_cad nom: N_ns 1067.3, N_st 446.1 N, latched sear 4.489 deg, normals of the latched frame)
-    AXLE, A_LATCHED_TWIN = DP.AXLE, 4.489
+    AXLE, A_LATCHED_TWIN = tuple(float(c) for c in (DP.B2 + DP.V_S3 * DP.D_LINE)), 4.489   # session 5: pinned to v -0.85 (DP.V moved to -0.52)
     FN_NS, FN_ST = (-0.0801, 0.9968), (0.9704, -0.2415)
     N_NS_600, N_ST_600 = 1067.3, 446.1
     TAG_SFX, CACHE_TAG = "_v85", "searcad_p3d_half_v085"
@@ -335,7 +335,10 @@ def main():
 def repost():
     """Recompute post() for every run from the FE cache (no solve)."""
     res = json.loads(OUT.read_text())
+    only = [a for a in sys.argv[2:] if not a.startswith("--")]   # session 5: optional tag filter
     for tag, run in res["runs"].items():
+        if only and tag not in only:
+            continue
         r = fe.load(run["key"])
         keep = {k: run[k] for k in ("u_rel_600_mm",) if k in run}
         res["runs"][tag] = {**post(r, run.get("face_y", 5.25)), **keep}
@@ -350,7 +353,10 @@ def disp():
     """Add each run's nose-dowel and axle displacement relative to the pivot pin (frame B x, z, mm; mean over the pin
     lengths inside the cheeks, |y| 3.6..5.2, and the pin's length in the bores) from the cached results."""
     res = json.loads(OUT.read_text())
+    only = [a for a in sys.argv[2:] if not a.startswith("--")]   # session 5: optional tag filter
     for tag, run in res["runs"].items():
+        if only and tag not in only:
+            continue
         r = fe.load(run["key"])
         f = r.fields()
         X, U = np.asarray(f["nodes"]), np.asarray(f["disp"], float)

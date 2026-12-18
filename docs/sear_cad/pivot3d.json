@@ -1198,7 +1198,29 @@
    ],
    "cpress_max_cheek_p_MPa": 0.0,
    "cpress_max_centre_MPa": 0.0,
-   "cpress_max_cheek_m_MPa": null
+   "cpress_max_cheek_m_MPa": null,
+   "u_rel_600_mm": {
+    "nose_dowel": [
+     -0.02702,
+     0.02612
+    ],
+    "axle": [
+     0.00109,
+     -0.00091
+    ],
+    "nose_dowel_mid": [
+     -0.02959,
+     0.03533
+    ],
+    "axle_mid": [
+     -0.0267,
+     0.00149
+    ],
+    "pin_in_bores_abs": [
+     -0.00246,
+     0.00415
+    ]
+   }
   }
  },
  "_labels": "geometry measured (SEAR-CHK CAD read-back of today's Sear.SLDPRT); loads simulated (600 N mu 0.30 latch set, SEAR-7075C); stresses simulated (CalculiX C3D10, frictionless pin contact, tools/fe); pin hold by the frame plates assumed rigid over 2 mm from Y_SUP",
