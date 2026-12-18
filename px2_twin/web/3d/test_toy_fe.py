@@ -202,7 +202,7 @@ PEAK_JS = r"""(async (req) => {
       if (u === null) continue;
       n++;
       const d = u - e.u_peak_live;
-      if (d > 5e-5) above++;
+      if (d > 1e-4) above++; // the server rounds its peak to 4 decimals
       if (Math.abs(d) > worstAbs) { worstAbs = Math.abs(d); at = [i, u, e.u_peak_live]; }
       const r = e.u_peak_live > 0.02 ? Math.abs(d) / e.u_peak_live : 0;
       if (r > worstRel) worstRel = r;
@@ -404,8 +404,8 @@ def test_toy_fe(twin_server):
         assert r["nBad"] == 0, (key, r["bad"])
         assert r["worst"] <= TOL, (key, r["worst"])
         assert r["nPickBad"] == 0, (key, r["pickBad"])
-    # 3. the page's probe peaks: never above the server's exact peak (probes are a subset of the vertices), within the
-    # bound stated in the handoff
+    # 3. the page's live peaks: never above the server's exact peak (beyond its 4-decimal rounding), within the bound
+    # stated in the handoff
     for fid, p in report["peaks"].items():
         assert not p.get("missing") and p["n"] > 0, (fid, p)
         assert p["above"] == 0, (fid, p)
@@ -414,7 +414,8 @@ def test_toy_fe(twin_server):
     assert report["play_errors"] == [], report["play_errors"]
     P = report["play"]
     ha = P["half_draw_held"]["parts"]
-    assert ha["PlateArm#1"]["entry"]["status"] in ("scaled", "exact") and ha["PlateArm#1"]["acc"], ha.get("PlateArm#1")
+    pa = ha["PlateArm#1"]["entry"]
+    assert pa["status"] in ("scaled", "exact", "ratio_drift") and pa["scale"] > 0 and ha["PlateArm#1"]["acc"], ha.get("PlateArm#1")
     assert any(p["mode"] == 3 for p in ha.values()), "no moving-load plate drawn with live pins at half draw"
     assert "PlateArm#1" in P["half_draw_held"]["marks"]
     fl = P["lever_free_flight"]["parts"]
@@ -433,5 +434,7 @@ def test_toy_fe(twin_server):
     assert report["console"] == [], report["console"]
 
 
-# the measured bound of the page's 256-probe peak against the server's exact peak, relative (docs/handoffs/TOY-FE.md)
-PEAK_BOUND = {"superposition": 0.10, "moving": 0.30}
+# the bound of the page's live peak against the server's exact peak, relative, as measured on the lite display meshes
+# (docs/handoffs/TOY-FE.md, acceptance 3): superposed exact over the same vertices (worst 0.0014, the server's 4-decimal
+# rounding at u 0.05); moving over a candidate set of the lite mesh (worst 0.118, MidPlateV2 at the rear stop)
+PEAK_BOUND = {"superposition": 0.002, "moving": 0.12}

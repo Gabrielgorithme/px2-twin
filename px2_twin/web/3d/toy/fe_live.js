@@ -386,7 +386,8 @@ const dotM = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 0.5 * (a[0] * b
   + 3 * (a[3] * b[3] + a[4] * b[4] + a[5] * b[5]);
 
 // Superposed field, EXACT over the vertices the page holds (fe_fields.gram / peak_u): the K x K products <s_i, s_j>_M of
-// every kept vertex (finite, flag 0: not converged and held vertices out, as the server's kept-vertex mask) built once
+// every kept vertex (finite and not flagged not-converged: the server's kept-vertex mask; held faces, flag 2, are kept as
+// the server keeps them unless the field lists held_vertices, which no superposed field does) built once
 // per basis record from its half-float bits (fe_stress.js basisTextureFromBits layout), then per call one small sum
 // per vertex. Cached on the record.
 export function supGram(basis, flags) {
@@ -395,7 +396,7 @@ export function supGram(basis, flags) {
   const G = new Float32Array(n * P), s = Array.from({ length: K }, () => new Float64Array(6));
   let m = 0;
   for (let v = 0; v < n; v++) {
-    if (flags && flags[v] !== 0) continue;
+    if (flags && flags[v] === 1) continue; // not converged (flag 2, a held face, stays: the server masks only the listed ones)
     let ok = true;
     for (let k = 0; k < K && ok; k++) {
       const o = 4 * (v * 2 * K + 2 * k);
@@ -442,7 +443,7 @@ export function mvCandidates(mv, flags, scaling, mvLines, mvU, { stride = 2, top
   const best = probes.map(() => []); // per probe: [u, v] sorted descending, at most `top`
   for (let a = 0; a < n; a += chunk) {
     const verts = [];
-    for (let v = a; v < Math.min(n, a + chunk); v++) if (!flags || flags[v] === 0) verts.push(v);
+    for (let v = a; v < Math.min(n, a + chunk); v++) if (!flags || flags[v] !== 1) verts.push(v);
     if (!verts.length) continue;
     const lines = mvLines(meta, cBuf, fBuf, row, verts);
     probes.forEach((pins, k) => {
@@ -456,7 +457,7 @@ export function mvCandidates(mv, flags, scaling, mvLines, mvU, { stride = 2, top
       }
     });
   }
-  const set = new Set(mv.lines.map((L) => L.v).filter((v) => !flags || flags[v] === 0));
+  const set = new Set(mv.lines.map((L) => L.v).filter((v) => !flags || flags[v] !== 1));
   for (const b of best) for (const [, v] of b) set.add(v);
   const verts = [...set].sort((x, y) => x - y);
   mv._cand = { lines: mvLines(meta, cBuf, fBuf, row, verts), n: verts.length, probes: probes.length };

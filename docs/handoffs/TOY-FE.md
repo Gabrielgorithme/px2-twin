@@ -43,17 +43,127 @@ Timeline mode is untouched.
   fields), which the port of `_approx_follow` reads. No number changes.
 - `px2_twin/web/3d/test_toy_fe.py` (new).
 
-RESULTS_PLACEHOLDER
+## Acceptance 1: the page's maths equals the server's scales entry at every sample
+
+Every FE field of the catalogue (91 on p2_sized) at every sample of the viewer's own timeline request (cycle.js
+loadTwinTimeline, ring-down on), the page's `fieldEntry` fed that sample and its loads against the answer's `fe_scales`
+entry: scale, weights, pins (station and force), status, reason, the no-data flag, live and reference load, u.
+
+| Timeline | Samples | Entries compared (linear / baked / moving / superposition) | Worst relative difference | Mismatches |
+|---|---|---|---|---|
+| p2_sized, 250 gr | 362 | 32 942 (17 738 / 12 308 / 1 448 / 1 448) | 0 | 0 |
+| p2_sized, dry fire | 251 | 22 841 (12 299 / 8 534 / 1 004 / 1 004) | 0 | 0 |
+
+Simulated (the server's entries) against the page's arithmetic on the same loads: equal to the last bit (tolerance
+1e-6). For the moving and superposed fields the u fed into this comparison is the server's (Decision 3); the page's own u
+is acceptance 3. Report: `audit_out/toy_fe_report.json` (ignored by git).
+
+## Acceptance 2: which field group applies, from the contact state
+
+`fe_live.js feSample` writes the one-sample payload FEStressView's existing rules read; the contact state is
+`loads.js stateOfSample` (timeline) or `playState` (Play):
+
+| Choice | Applies when (contact state) | Read from |
+|---|---|---|
+| dry-fire fields (`dry_fire`; latched fields in the loading phases, as on the timeline) | the run has no bolt | `payload.shot.mode` (Play: no bolt loaded before the break, the run's flag after) |
+| shot fields (`shot_peak`) | the shot clock runs: launch, after the shot, ring-down | state `shot` |
+| latched fields (`latched`) | every other state: rest, cocking, latch, cocked, trigger pull, release before the shot clock | not `shot` |
+| superposed riser / rear-holder field | every state of a normal shot (exact at any load state, TWIN-FE-TIME) | not dry fire |
+| limb state (brace / latched / shot clamp-stop) | the solved limb state nearest to the limb strain; the shot's only while the shot clock runs | limb strain, state `shot` |
+| rear-stop state (LIMB-ROOT rear-stop root and tip, over-travel strain) | the carriage on the hooks past full draw | timeline: on the hooks, no solved hook force, over-travel strain; Play: rear-pin x past the pack's `full_draw_xR_B` |
+
+Checked at every timeline sample, for every FE part (43): the field picked (pickSummary), the limb field and its scale
+(limbFieldAt), the LIMB-ROOT state (limbRootStateAt, four bases), the group (targetGroup) and the rear-stop flag
+(atRearStop) on the one-sample payload equal those on the timeline sample: 15 566 picks on p2_sized, 10 793 on the dry
+fire, 0 differences. States met (phase on the timeline, holder, shot clock, dry, rear stop -> group):
+
+| Phase | Holder | Shot clock | Rear stop | Group (both) | Samples (p2_sized) |
+|---|---|---|---|---|---|
+| return, catch | brace | no | no | latched | 5, 24 |
+| draw | hooks | no | no | latched | 63 |
+| latch (closing) | hooks | no | no | latched | 20 |
+| latch (over-travel at the rear stop) | hooks | no | yes | latched, LIMB-ROOT rear stop | 15 |
+| latch (pull-away), stow, trigger_pull, release | nut | no | no | latched | 17, 44, 19, 5 |
+| release (string free, before the shot clock) | free | no | no | latched | 4 |
+| launch, after_shot / ring-down | free | yes | no | shot_peak | 18, 128 |
+| every phase of the dry fire | as above | as above | as above | dry_fire | 251 |
+
+## Acceptance 3: Play follows the loads, uniforms only; the panel's u
+
+The panel's u (and the outline contrast) comes from the page's own live peak; it is the live entry's `u_peak_live`.
+Linear fields: u_ref x scale, the server's own expression (exact, acceptance 1). Superposed fields: exact over the
+field's vertices (`supPeak`, the server's gram / peak_u). Moving fields: the peak over a candidate set of the vertices the
+page holds (`mvPeak`, Decision 2). Against the server's exact peak at every timeline sample with a live load (p2_sized,
+headless page at its lite detail level; simulated vs simulated):
+
+| Field | Kind | Samples | Worst gap (u) | Worst gap, relative (u > 0.02) | Page above the server | Vertices held / candidates |
+|---|---|---|---|---|---|---|
+| RiserLeft, RiserRight shot_154gr_E40 | superposed | 347 each | 0.00005 | 0.0013, 0.0014 | never | 6378, 6379 (all) |
+| RearLimbHolder #1, #2 shot_154gr_E40 | superposed | 347 each | 0.00005 | 0.0008, 0.0007 | never | 2915 (all) |
+| SliderBody_OutPlateV2 (+ mirror) moving | moving | 165 | 0.017 (0.670 vs 0.687, sample 99) | 0.040 | never | 16 051 lite / 755 |
+| SliderBody_MidPlateV2 (+ mirror) moving | moving | 80 | 0.028 (0.558 vs 0.586, sample 96) | 0.118 | never | 14 690 lite / 432 |
+
+Stated bound (test_toy_fe.py PEAK_BOUND): superposed 0.2 %, moving 12 % low at most, never high (beyond the server's
+4-decimal rounding). The moving gap is the lite mesh: doubling the candidates (stride 1, top 48: 673 and 1296
+candidates) gave the same worst gaps to the last digit, so the server's peak vertex is not among the lite mesh's vertices
+there. On a real GPU the page shows the full display mesh (not measured here).
+
+Play on p2_sized with `?fe=1` (test_toy_fe.py), at rest, lever held at half draw, lever in free flight, cocked, trigger
+held at 2 deg, shot running (250 gr): for every part painted from a field, the material's uniforms are the live entry's
+(scale x display factor in mode 1, the weights in mode 2, the pins in mode 3), its status is the live entry's, and the
+panel's u is the live entry's. 0 differences. What the colours do:
+
+| Play state | Lever-chain plates | Outer / mid slider plates (moving) | Latch parts (Sear, triggers, release block, MidPlate2) | Risers, rear limb holders | Limbs, holders, cams, tensioner, knobs |
+|---|---|---|---|---|---|
+| rest (string at brace) | rest colour (unloaded) | rest colour | rest colour | latched field x limb strain | follow Tp, Ts, limb strain |
+| lever held, half draw | follow midarm / hand / hook (≈) | live pins along the slots (mode 3) | rest | follow | follow the draw |
+| lever let go (snap-back) | no data (Decision 5) | no data | rest | follow (≈ in the effort list: the statics at the draw) | follow |
+| cocked | rest | outer: rest; mid: reference picture, approximate (as the timeline's stow) | follow N_ns, N_st, nut string | follow | follow |
+| trigger held 2 deg | rest | as cocked | follow the creep (Sear scale 0.574 -> 0.499) | follow | follow |
+| shot running | rest | rest | rest (unloaded) | superposed (mode 2), weights live | follow the replay |
+
+A scripted Play session (TOY-PERF's pull, hold, release, snap-back, 100 frames at 20 Hz after a warm-up period) with
+the FE colours on: 100 live paints, 0 shader compiles, 0 texture uploads, 0 programs added, FE programs 4 (limit 4),
+PlateArm's scale took 37 different values (it follows). FE paint time in Play: about 0.5 ms per drawn frame
+(SwiftShader, busy PC; measured). The moving fields' candidate set is built once, the first time Play needs a moving
+field's peak: 0.7-1.9 s on the lite meshes (measured, SwiftShader, busy PC), one stalled frame.
+
+## Acceptance 4: every FE part and how it follows in Play
+
+| Part (catalogue) | Fields | In Play |
+|---|---|---|
+| 25mm Limb #1-#4 | beam fields brace / latched / shot, dry fire | follows (linear): the nearest solved limb state scaled by the limb strain (TWIN-GAB5), LIMB-ROOT root and tip likewise |
+| BottomCylLimbRetainer #1-#2, TopCylLimbRetainer #1-#2, FrontLimbHolder #1-#2 | latched / shot / dry fire, linear on limb strain | follows (linear) |
+| RiserLeft, RiserRight, RearLimbHolder #1-#2 | shot superposition (limb strain + clamp), latched linear, dry fire baked | follows (superposed) in a normal shot and its loading; dry fire: latched field, then the dry-fire field scaled (approximate) |
+| LeftCam, MirrorLeftCam, Tensioner | latched / shot linear on Ts; dry fire elastic-plastic | follows (linear); dry fire's plastic field baked (does not follow, as today) where the linear one passes yield |
+| CableKnob #1-#2 | linear on Ts | follows (linear) |
+| LimbClamp, LimbClamp_Lower, MirrorLimbClamp, MirrorLimbClamp1_Lower | baked at 1985 N, nonlinear contact | follows (linear) on clamp_N, labelled approximate (the server's TWIN-FE-TIME rule) |
+| NutV2 | baked at 600 N, nonlinear contact | follows (linear) on nut_string_N, approximate |
+| Sear | linear on N_ns | follows (linear) |
+| TriggerLeft, TriggerRight, TriggerReleaseBlock | linear on N_st | follows (linear) |
+| SliderBody_MidPlate2 #1-#2 | linear on nut_string | follows (linear) |
+| SliderBody_OutPlateV2, MirrorSliderBody_OutPlateV2 | moving (slot pins, lever pivot, latched pins) | follows (moving load) |
+| SliderBody_MidPlateV2, MirrorSliderBody_MidPlateV2 | moving (slot pins) | follows (moving load); cocked: the field's reference picture, approximate (no latched pin modelled, as the timeline) |
+| EccentricBush #1-#2 | baked trigger over-travel 45 N, no twin channel | baked (does not follow): rest before the release, no data from it (as the timeline) |
+| PlateArm, PlateArm M, PlateMidarmV2, PlateMidarmV2_M, PlateSliderV3, PlateSliderV3_M, ArmSpacer | one solve at the rear-stop pose, linear on midarm / hand / hook | NOT direction-true away from its solved pose: follows the size of the load, quiet ≈ marker in Play, explanation on click |
+
+Default view: no `toy/` file requested, no live entry, no marker (checked by the test).
+
 
 ## Decisions
 
 1. **One live entry hook, the same paint.** Play hands FEStressView a one-sample payload and a scales block in the
    server's own shape (`setLive`); every reader (paint, panel, legend, contour) takes sample 0 of it. Alternative: a
    second paint path for Play. Rejected: two codes to keep equal, and the shader / material keys would differ.
-2. **The peaks of the multi-load fields are the page's 256-probe estimates** (the basis record's probes, the moving
-   record's outline lines), probes on not-converged or held vertices left out as the server does. The exact peak needs
-   every vertex's tensors on the CPU (tens of MB per field). The estimate is a subset of the vertices, so never above
-   the server's value; the measured gap is stated above and checked by the test.
+2. **The live peaks of the multi-load fields.** The spec's starting point, the page's 256-probe estimate, was measured
+   first: up to 71 % low (OutPlateV2 at sample 94: 0.60 vs 0.99), too far to show as "u". Replaced: superposed fields
+   exact over every vertex the page holds (the K x K products built once from the basis texture's half-float bits, then
+   3 multiplies per vertex per frame: 0.000 gap beyond rounding); moving fields over a candidate set (every vertex of
+   the loaded mesh evaluated once for a unit pin at every second station of every load path, the 24 highest per pin
+   kept, plus the outline lines: 432-755 vertices), then the live pins on those only (4 % and 12 % low at worst, the
+   lite mesh's own limit, see acceptance 3). Alternative: all vertices per frame for the moving fields (16-64 k decodes
+   x pins per frame per field): too slow for a phone. Not-converged vertices are left out, held faces kept, as the
+   server's masks (an earlier version left the held faces out too: the rear limb holders came 47 % low).
 3. **Acceptance 1 is tested with the server's peak fed in** for the superposed and moving fields: the peak is not part
    of the load-to-uniform maths, and the status `past_yield` depends on it; the estimate is measured separately (3).
 4. **The rear-stop state in contact terms.** Timeline: the string on the hooks, no solved string force on them (the
