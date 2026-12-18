@@ -27,7 +27,8 @@ Four things changed:
    rebound after a shot never reaches the pad (the open nut is in the way).
 3. **The liner must not be much stiffer than the stiffest TPU we have data for:** at 1.67× the stiff reel's modulus the
    Ø2 axle reaches its 700 MPa fatigue limit at 408 N (at 2×: 755 MPa, fails). Bench test 1 (the TPU drop coupon)
-   checks it before the parts are cut.
+   checks it before the parts are cut (≈ 1.45× if the trigger can really reach 8.6° by the time the sear lands, a 2 ms
+   assumption; the estimate is about 1 ms, which leaves the 1.65× limit).
 4. **A hard knock with the safety off:** with the hook the trigger is heavier, and about 100 g of jolt (estimate, worst
    direction) can pull it through the break (146 g today). The safety button blocks this; no limit exists for it.
 
@@ -69,7 +70,8 @@ beside where it matters), Wide Monte Carlo for the latch rows.
 | Hook channel end, 600 N (913.7 N stop) start / deep | 460 MPa | **275.5 / 341.5** (301.6 / 373.8 per 1000 N, conv. +3.2 % each) | — | 271 / 335 | pass, u 0.60 / 0.74 | simulated (CalculiX 2D, `hook_fe.py --coarse`) |
 | Hook channel end, 408 N stiff, 25k (681.6 N), deep | 369.8 MPa | 254.8 | — | 250 | pass, u 0.69 | simulated |
 | Hook channel end, liner 2× stiff: 600 N (1199 N) / 408 N (894 N), deep | 460 / 369.8 MPa | 448 / 334 | — | not run | pass, u 0.97 / 0.90 | simulated (FE per 1000 N × stop force) |
-| Hook channel end, fast pull 2 ms (ψ −7.94) | 460 MPa | pending | — | not run | open | simulated |
+| Hook channel end, fast pull 2 ms (ψ −7.94), 600 / 408 N stiff | 460 / 369.8 MPa | 396 / 295 (433.2 per 1000 N, conv. +3.2 %) | — | not run | pass, u 0.86 / 0.80 | simulated; the 2 ms is assumed (estimate 0.88-1.13 ms puts the contact inside the deep row) |
+| Hook, fast pull 2 ms with a stiffer liner | 460 MPa | passes up to a stop force of 1062 N, i.e. a liner ≈ 1.45× the stiff reel; at 1.65× 482 MPa | — | not run | sensitivity: only the two assumed extremes together fail | simulated + hand |
 | Hook clearances: centre plate / cheeks S3 | ≥ 0.2 mm | 1.205 / 1.427 | 0.929 / 1.151 | 0.84 (S3) / 0.56 | pass | simulated sweeps (`hook.py`) + stack |
 | Hook vs bush S2 / open rest (any trigger) | ≥ 0.2 mm | 0.575 / 0.525 | 0.299 / 0.249 | 0.61 / 0.54 → 0.33 / 0.26 | pass, 0.05 mm | simulated + stack |
 | Hook: nut sweep, coil, leg, Tensioner, pin C | ≥ 0.2 mm | 1.671 / 16.08 / 10.58 / 17.60 / 23.63 | − 0.276 | 2.38 / 16.0 / 10.5 / 17.8 / 23.7 | pass | simulated |
