@@ -316,6 +316,28 @@ def interpolate(nodes, tets, values, X, k: int = 24):
         m = L.min(1)
         better = m > best_m
         best_m[better], best_t[better], best_L[better] = m[better], t[better], L[better]
+    # A point outside every candidate tet that coincides with an FE node (within 1 um: a twin vertex a fraction of a
+    # micron off the FE surface after a rigid rotate_B placement) is taken by the tet nearest in distance, not by the
+    # largest min barycentric: barycentric coordinates scale with the tet's size, so a large tet 7.5 um away beat the
+    # small tet whose corner node sat 0.6 um from the point (MAINRED-1219: LeftCam dry fire on px2_2026-12-17, 208.8 vs
+    # node 230.8 MPa, check 2 9.49 %). A tet with that node as a corner is always within d_nn, so the pick is one of
+    # them or closer. Points inside a tet, and points farther off the FE surface (a coarse twin chord), are unchanged.
+    out_i = np.nonzero((best_m < 0.0) & (d_nn < 1e-3))[0]
+    if len(out_i):
+        def _clamped_dist(t_, Xo, L_):
+            Lc = np.clip(L_, 0.0, None)
+            Lc /= Lc.sum(1, keepdims=True)
+            return np.linalg.norm(np.einsum("nk,nkj->nj", Lc, C[t_]) - Xo, axis=1)
+        Xo = X[out_i]
+        best_d = _clamped_dist(best_t[out_i], Xo, best_L[out_i])
+        for j in range(cand.shape[1]):
+            t = cand[out_i, j]
+            L = _bary(C[t], Xo)
+            dj = _clamped_dist(t, Xo, L)
+            better = dj < best_d - 1e-9
+            if better.any():
+                ib = out_i[better]
+                best_d[better], best_t[ib], best_L[ib], best_m[ib] = dj[better], t[better], L[better], L[better].min(1)
 
     mids_lin = 0.5 * (C[:, [0, 1, 2, 0, 1, 2]] + C[:, [1, 2, 0, 3, 3, 3]])
     tet_curved = np.abs(nodes[tets[:, 4:]] - mids_lin).max(axis=(1, 2)) > 1e-6
@@ -1584,6 +1606,46 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
             moving_cache=moving_cache,
             part=part,
         )
+    # MAINRED-1219: "fe_node" fields with a display mesh. The viewer colours the display mesh (FE surface nodes; the
+    # full level by default, fe_stress.js detailLevel), not the GLB vertices. When the FE peak node lies between GLB
+    # vertices farther than the lift's distance rule allows (12-17 MidPlateV2: nearest GLB vertex 0.131 mm, element
+    # 0.077 mm, so no lift and a 25 % low peak) but a display-mesh vertex sits within that same rule, check 1 is run
+    # unchanged on the display-mesh vertices the twin shows: the highest unmasked one within 3 mm is the nearest one to
+    # within one element, its value within 5 % of the FE peak. Only taken when the GLB check fails, so every passing
+    # field is unchanged; the GLB numbers stay in the check (glb_*), and the lite level's local peak is reported.
+    glb_check = None
+    if (peak_to_nearest_vertex == "fe_node" and dm is not None and peak_sampling == "vertex"
+            and not (peak_gap <= h_peak and abs(peak_rel) <= 0.05)):
+        P_dm = np.asarray(dm["pos_f64"], float)
+        dm_valid = np.ones(len(P_dm), bool)
+        nc_at_b_dm = [{k: v for k, v in item.items() if k not in ("vertices", "mirror_vertices")}
+                      for item in (nc_input or [])
+                      if isinstance(item, dict) and item.get("at_B") is not None and item.get("radius_mm") is not None]
+        if nc_at_b_dm:
+            dm_valid = ~mask_not_converged(P_dm, nc_at_b_dm, mirror_y=mirror_y, mirror_z=mirror_z,
+                                           mirror_y0=mirror_y0, missing_ok=True)[1]
+        if dm_valid.any():
+            dvd = np.linalg.norm(P_dm - p_fe, axis=1)
+            dvd_min = float(dvd[dm_valid].min())
+            local_dm = (dvd < 3.0) & dm_valid
+            if dvd_min <= min(1.0, h_peak) and local_dm.any():
+                jpk = int(np.argmax(np.where(local_dm, dm_vm, -1.0)))
+                lite_loc = local_dm & (np.arange(len(P_dm)) < int(dm["n_lite"]))
+                glb_check = dict(glb_nearest_vertex_to_fe_peak_mm=round(float(dv_min), 3),
+                                 glb_peak_gap_mm=round(peak_gap, 3), glb_twin_vm_MPa=round(twin_vm, 2),
+                                 glb_peak_value_diff_pct=round(100 * peak_rel, 2),
+                                 glb_twin_at_B=[round(float(v), 3) for v in twin_at])
+                if lite_loc.any():
+                    jl = int(np.argmax(np.where(lite_loc, dm_vm, -1.0)))
+                    glb_check["display_mesh_lite_peak_vm_MPa"] = round(float(dm_vm[jl]), 2)
+                    glb_check["display_mesh_lite_peak_dist_mm"] = round(float(dvd[jl]), 3)
+                dv_min = dvd_min
+                twin_vm = float(dm_vm[jpk])
+                twin_u = twin_vm / float(al)
+                twin_at = P_dm[jpk]
+                peak_gap = float(dvd[jpk] - dvd_min)
+                peak_rel = float(twin_vm / fe_peak_vm - 1.0) if fe_peak_vm > 0.0 else 0.0
+                peak_sampling = "display_mesh_vertex"
     check_dict = dict(
         nearest_vertex_to_fe_peak_mm=round(float(dv_min), 3), peak_gap_mm=round(peak_gap, 3),
         peak_surface_dist_mm=round(float(surf_dist), 4),
@@ -1596,6 +1658,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     )
     if peak_to_nearest_vertex == "fe_node":
         check_dict["peak_projection_mode"] = "fe_node"
+        if glb_check is not None:
+            check_dict["peak_check_mesh"] = "display_mesh"
+            check_dict.update(glb_check)
         if lifted_from is not None:
             check_dict["peak_vertex_lifted_from_MPa"] = round(lifted_from, 2)
     if cad_mismatch:
