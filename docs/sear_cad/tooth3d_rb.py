@@ -32,7 +32,7 @@ from docs.sear_cad import tooth3d_s10 as T  # noqa: E402
 
 PS, NOSE, AXLE = T.PS, T.NOSE, T.AXLE
 LOCK_A = (PS[0] - 2.51, PS[1] - 2.98)            # "LockPin optionA sketch" (D: 2.51 / 2.98 mm from the pivot)
-STEP_R = 0.0                                     # 0: sharp step (fillet attempt failed, see above)
+STEP_R = float(__import__('os').environ.get('SEARCAD_RB_STEP_R', '0.25'))   # 0 = sharp (first run)
 CKPT = ROOT / "scratch" / "searcad_tooth3d_rb_ckpt.json"
 OUT = HERE / "tooth3d_rb.json"
 
@@ -59,6 +59,27 @@ def profiles():
     return step, pk, proud
 
 
+NOSE_STEP_AT = (-193.65, 14.59)                  # the sharp-step peak of the first rb run (7cd701b2c7f11bd2)
+
+
+def nose_chain(pc, pk):
+    """The centre layer's wall under the cheek overhang on the nose side (round the nut): the run of centre-outline
+    vertices on the boundary of the cheek-proud region that holds NOSE_STEP_AT, with the junction vertex at each end."""
+    from shapely.geometry import Point
+    cut = pk.difference(pc)
+    reg = [g for g in getattr(cut, "geoms", [cut]) if g.distance(Point(*NOSE_STEP_AT)) < 0.05][0]
+    co = list(pc.exterior.coords)[:-1]
+    n = len(co)
+    on = [reg.exterior.distance(Point(q)) < 1e-6 and pk.exterior.distance(Point(q)) > 1e-6 for q in co]
+    start = [i for i in range(n) if on[i] and not on[(i - 1) % n]][0]
+    chain, i = [co[(start - 1) % n]], start
+    while on[i]:
+        chain.append(co[i])
+        i = (i + 1) % n
+    chain.append(co[i])
+    return chain
+
+
 def geo(gmsh):
     occ = gmsh.model.occ
     pc, pk, proud = profiles()
@@ -71,27 +92,45 @@ def geo(gmsh):
         return [e for e in occ.extrude([(2, f)], 0.0, t, 0.0) if e[0] == 3]
     centre = plate(pc, 0.0, 3.5)
     cheek = plate(pk, 3.4999, 1.7501)                  # 0.1 um overlap, as tooth3d_s10 (robust fuse)
-    body, _ = occ.fuse(centre, cheek)
-    occ.synchronize()
-    # R0.25 on the step's re-entrant edge: curves at y 3.5 that run along the cheek outline over the proud strip
-    from shapely.geometry import Point
-    strip = proud.buffer(0.03)
-    edges = []
-    for dim, tag in gmsh.model.getEntities(1):
-        x0, y0, z0, x1, y1, z1 = gmsh.model.getBoundingBox(1, tag)
-        if abs(y0 - 3.5) > 1e-6 or abs(y1 - 3.5) > 1e-6:
-            continue
-        mx, mz = 0.5 * (x0 + x1), 0.5 * (z0 + z1)
-        if strip.contains(Point(mx, mz)) and pk.exterior.distance(Point(mx, mz)) < 0.01:
-            edges.append(tag)
-    vols = [t for d, t in body if d == 3]
-    if edges and STEP_R > 0:
-        try:
-            body = [(3, t) for t in occ.fillet(vols, edges, [STEP_R])]
-            occ.synchronize()
-        except Exception as ex:                       # keep the sharp edge and say so in the log
-            print("step fillet failed:", ex, flush=True)
-    print("step edges found:", len(edges), "filleted" if (edges and STEP_R > 0) else "kept sharp", flush=True)
+    parts = centre + cheek
+    if STEP_R > 0:
+        # R STEP_R at the nose-side layer step (the cutter's corner radius): one straight fillet prism per wall segment
+        # of the centre layer's wall under the cheek overhang, overlapping its neighbours by e at the kinks and the two
+        # layers by o (no coincident faces), fused with the layers in one boolean. Segments where the overhang is
+        # narrower than r (the chain's ends, far from the peak) get none. (OCC fillet on these edge chains fails.)
+        from shapely.geometry import Point
+        from shapely.geometry import LineString
+        r, e, o = STEP_R, float(__import__("os").environ.get("SEARCAD_RB_E", "0.01")), 0.01
+        ch = list(LineString(nose_chain(pc, pk)).simplify(0.003).coords)   # no micro-segments (<= 3 um off the wall)
+        inner = pk.buffer(-0.02)
+        prisms = []
+        for k in range(len(ch) - 1):
+            p0, p1 = np.array(ch[k]), np.array(ch[k + 1])
+            L = float(np.linalg.norm(p1 - p0))
+            if L < 1e-6:
+                continue
+            t = (p1 - p0) / L
+            nrm = np.array([-t[1], t[0]])
+            if pc.contains(Point(*(0.5 * (p0 + p1) + 0.01 * nrm))):
+                nrm = -nrm
+            if not (inner.contains(Point(*(p0 + r * nrm))) and inner.contains(Point(*(p1 + r * nrm)))):
+                continue                               # overhang narrower than r here (chain ends): no fillet
+            q0 = p0 - e * t
+
+            def P3(s_, y_):
+                q = q0 + s_ * nrm
+                return occ.addPoint(float(q[0]), y_, float(q[1]))
+            # cross-section: the corner minus a quarter circle R r whose centre is shifted o into both layers, so the
+            # arc crosses the centre wall and the cheek's underside at ~16 deg (no tangent contact for the booleans;
+            # slightly less material than a true R r: conservative)
+            A, B = P3(-o, 3.5 + o), P3(r - o, 3.5 + o)
+            Cc, O = P3(-o, 3.5 + o - r), P3(r - o, 3.5 + o - r)
+            f = occ.addPlaneSurface([occ.addCurveLoop([occ.addLine(A, B), occ.addCircleArc(B, O, Cc), occ.addLine(Cc, A)])])
+            d = (L + 2 * e) * t
+            prisms += [x for x in occ.extrude([(2, f)], float(d[0]), 0.0, float(d[1])) if x[0] == 3]
+        parts += prisms
+        print("nose step fillet R", r, "segments", len(prisms), flush=True)
+    body, _ = occ.fuse(parts[:1], parts[1:])
     cut = [(3, occ.addCylinder(PS[0], -1.0, PS[1], 0.0, 8.0, 0.0, 1.5)),
            (3, occ.addCylinder(NOSE[0], -1.0, NOSE[1], 0.0, 8.0, 0.0, 1.5)),
            (3, occ.addCylinder(AXLE[0], -1.0, AXLE[1], 0.0, 8.0, 0.0, 1.0)),
@@ -114,7 +153,7 @@ def case():
     L = loads()
     c, _ = T.case("cad", L)
     c["name"] = "searcad_tooth3d_rb"
-    c["geometry"] = {"py": "docs.sear_cad.tooth3d_rb:geo", "args": {}, "cache_tag": "rb_v1"}
+    c["geometry"] = {"py": "docs.sear_cad.tooth3d_rb:geo", "args": {}, "cache_tag": f"rb_v2_R{STEP_R}"}
     cy = lambda cc, r, y0, y1, tol=0.03: {**fe.cyl([cc[0], 0.0, cc[1]], [0, 1, 0], r, tol=tol),
                                           "box": [[cc[0] - r - 0.5, y0 - 0.01, cc[1] - r - 0.5], [cc[0] + r + 0.5, y1 + 0.01, cc[1] + r + 0.5]]}
     c["loads"][-1] = fe.bearing(cy(LOCK_A, 0.75, 0.0, 5.25), [float(L["F_lock"][0]), 0.0, float(L["F_lock"][1])])
@@ -160,7 +199,7 @@ def main():
     c, L = case()
     print("loads", json.dumps({k: (np.round(x, 2).tolist() if isinstance(x, list) else round(x, 4) if isinstance(x, float) else x)
                                for k, x in L.items()}), flush=True)
-    r = fe.checkpoint_solve(CKPT, "rb", c, where="winder", post_fn=post, timeout_s=3600.0)
+    r = fe.checkpoint_solve(CKPT, f"rb_R{STEP_R}", c, where="winder", post_fn=post, timeout_s=3600.0)
     p = r.get("checkpoint_post") or post(r)
     F = T.F_TOTAL
     p["per_N_of_total_stop_force"] = {k: round(p[f"{k}_vm_MPa"] / F, 4) for k in ("tooth", "bore", "bore_off_split_edge", "lock_hole", "step")}
