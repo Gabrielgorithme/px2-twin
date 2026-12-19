@@ -192,6 +192,7 @@ function fillPhys() {
     pl.o.bands = bandsOf(W.P).filter((b) => b.x1 > x0 && b.x0 < x1);
     pl.setData({ x: [x0, x1], series: [seriesU(ch, "Nns", { label: "nut on sear" }), seriesU(ch, "Nst", { label: "sear on trigger" }), seriesU(ch, "finger", { label: "finger" })], limits: T.finger ? [{ ...T.finger, label: `trigger pull limit ${fmt(T.finger.y, 0)} N` }] : [] });
   }
+  if (W.play?.on) W.play.replot(); // TOY-2D: in Play the latch and shot plots keep Play's axes
 }
 
 // ------------------------------------------------------------------ contour legend (banded, as in an FE post-processor)
@@ -324,6 +325,7 @@ function renderContour(i) {
 function cursorAll() {
   const S = W.S;
   if (!W.P || !S.cur) return;
+  if (W.live) return; // TOY-2D: in Play the live sample draws the windows (onLive); the timeline's cursor drives nothing
   const i = S.cur.frame ? S.cur.frame.idx : null;
   const u = S.u;
   const v = (k) => (i === null ? null : sampleValue(W.P, i, k));
@@ -383,6 +385,38 @@ function cursorAll() {
     W.lastContourSig = cSig;
     renderContour(i);
   }
+}
+
+// ------------------------------------------------------------------ TOY-2D: Play's live sample into the windows
+// viewer.js runs hooks.live after every Play frame it draws (payload: Play's one-sample payload) and live(null) when
+// Play ends. The Play side (ws/play2d.js) is imported on the first live frame only: the default page never loads it.
+W.live = null; // Play's live payload while Play is on
+W.play = null; // ws/play2d.js Play2D, once loaded
+let playLoading = null;
+function onLive(payload) {
+  if (!payload) {
+    if (!W.live) return;
+    W.live = null;
+    if (W.play?.on) W.play.leave();
+    // the timeline's windows again at the next cursor move (leave() sets the timeline's u right after)
+    W.lastIdx = null;
+    W.lastContourSig = null;
+    W.lastContourStructSig = null;
+    W._contourRefs = null;
+    return;
+  }
+  W.live = payload;
+  if (!W.P) return;
+  if (!W.play) {
+    playLoading ||= import("./play2d.js").then((m) => {
+      W.play = new m.Play2D({ W, COL, thresholds, fillPhys, $ });
+      W.liveValue = m.liveValue;
+      if (W.live) onLive(W.live);
+    }).catch((err) => console.error(`TOY-2D: ${err && err.stack ? err.stack : err}`));
+    return;
+  }
+  if (!W.play.on) W.play.enter(payload);
+  W.play.frame(payload);
 }
 
 // ------------------------------------------------------------------ read-outs at the cursor
@@ -485,6 +519,7 @@ function lightViewport() {
 
 // ------------------------------------------------------------------ wiring
 async function onPayload(P) {
+  if (W.play?.on) W.play.leave(); // TOY-2D: a new answer during Play: the windows are set up again at the next live frame
   W.P = P;
   W.payloadGen++;
   W.lastContourSig = null;
@@ -497,6 +532,7 @@ async function onPayload(P) {
   fillStrip();
   fillPhys();
   renderStatic();
+  if (W.live) onLive(W.live); // TOY-2D: a new answer during Play: the windows show Play's state again at once
   const req = P.twin_request || {};
   const key = JSON.stringify([req.build, req.bolt_gr, req.dry_fire, req.ea_kN]);
   if (key !== W.denseKey && !params.has("nodense")) {
@@ -532,6 +568,7 @@ async function boot() {
   W.sec.link = mk("ws-m-link", LinkageSection);
   S.hooks.payload.push((p) => { onPayload(p); });
   S.hooks.frame.push(() => cursorAll());
+  if (S.hooks.live) S.hooks.live.push((p) => onLive(p)); // TOY-2D
   const q = `build=${encodeURIComponent(build)}`;
   const [map, audits, info, geo, mech] = await Promise.all([getJSON("/web/3d/ws/subsystems.json"), getJSON("/api/twin/audits"),
     getJSON(`/api/twin/run_info?${q}`), getJSON(`/api/twin/latch_geometry?${q}`), getJSON(`/api/twin/mechanism_geometry?${q}`)]);
@@ -568,13 +605,14 @@ async function boot() {
   if (S.payload && W.P !== S.payload) await onPayload(S.payload);
   else { fillStrip(); fillPhys(); renderStatic(); }
   cursorAll();
+  if (W.live) onLive(W.live); // TOY-2D: Play started before the windows were ready: draw its state now
   // the strip lanes are a scrub surface too
   const strip = $("ws-strip");
   if (strip) {
     let down = false;
     const toU = (e) => {
       const lane = W.plots.strip?.[0]?.plot;
-      if (!lane) return;
+      if (!lane || W.live) return; // TOY-2D: no scrubbing of the timeline while Play is on
       const r = strip.getBoundingClientRect();
       const uu = Math.max(0, Math.min(1, (e.clientX - r.left - lane.o.pad.l) / (r.width - lane.o.pad.l - lane.o.pad.r)));
       if (window.PX2V.queueScrubU) window.PX2V.queueScrubU(uu);

@@ -2323,14 +2323,17 @@ def T92_a_process_left_behind_by_a_clean_exit_is_killed_only_in_its_own_tree():
         left = [int(x) for x in open(c.pids).read().split()]
         assert left and not any(alive(x) for x in left), ("the builder's child outlived its clean exit", left)
         assert "killed what was left of its tree: python" in out.lower(), out[-1500:]
-        # a grandchild whose parent died before the root exited is found through the parent seen while it ran
+        # a grandchild whose parent died before the root exited is found through the parent seen while it ran: the
+        # parent lives past the snapshot taken about 18 s in (12-18: on the busy PC the 0.5 s and 3 s snapshots came
+        # before python had even started it), then starts the grandchild in the session's folder and exits
         r2, d = fast_unit("t92u")
         pidf = os.path.join(d, "grandchild.pid")
-        child = ("import os, subprocess, sys, time\np = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(300)'])\n"
-                 "open(sys.argv[1] + '.tmp', 'w').write(str(p.pid))\nos.replace(sys.argv[1] + '.tmp', sys.argv[1])\ntime.sleep(3)\n")
+        child = ("import os, subprocess, sys, time\ntime.sleep(20)\n"
+                 "p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(300)'])\n"
+                 "open(sys.argv[1] + '.tmp', 'w').write(str(p.pid))\nos.replace(sys.argv[1] + '.tmp', sys.argv[1])\ntime.sleep(1)\n")
         root = (f"import os, subprocess, sys, time\nsubprocess.Popen([sys.executable, '-c', {child!r}, sys.argv[1]])\n"
                 "end = time.time() + 120\nwhile not os.path.exists(sys.argv[1]) and time.time() < end:\n    time.sleep(0.2)\n"
-                "time.sleep(6)\n")
+                "time.sleep(4)\n")
         import contextlib, io
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -2390,6 +2393,49 @@ def T94_targeted_runs_share_the_prewarmed_build_cache_when_asked():
     assert res == ["pass"] * 3 and len(got) == 3, (res, got)
     assert os.path.normcase(got[0]) == os.path.normcase(bdir) and os.path.isdir(bdir), (got, bdir)
     assert got[1:] == ["-", "-"], ("shared without the setting, or without the pre-warm", got)
+
+
+@test
+def T95_the_leftover_sweep_never_takes_a_process_through_a_reused_pid():
+    # 12-18 03:42: w3's sweep killed the coordinator's watch (sh, grep, sed, run_watch.py), an orphan whose dead
+    # parent's pid had been held by a process of w3's tree. Pure checks with made-up pids and creation times.
+    r2, d = fast_unit("t95")
+    wt = os.path.join(d, "wt")
+    # live processes {pid: ppid}; root 100 (born 10) has exited; 200 (born 11, last seen alive at 20) is gone
+    pmap = {300: 100, 301: 300, 302: 300, 500: 200, 501: 200, 502: 200, 503: 502, 600: 999, 400: 1, 700: 400,
+            800: 100, 801: 100}
+    cts = {300: 12, 301: 30, 302: 5, 500: 15, 501: 40, 502: 40, 503: 41, 600: 50, 400: 55, 700: 60, 800: 70, 801: 9}
+    seen, last = {200: 11.0, 300: 12.0, 400: 13.0}, {200: 20.0, 300: 20.0, 400: 14.0}
+    tree = r2.leftover_pids(100, 10.0, seen, last, pmap, lambda p: float(cts.get(p, 0)), lambda p: p == 501)
+    # 302: older than its live parent; 502/503: born after the dead 200 was last seen, outside the session's folder
+    # (the old sweep took them: younger than 200's first holder); 600: unknown dead parent; 400/700: 400 is another
+    # process now; 801: older than the root
+    assert tree == {300, 301, 500, 501, 800}, sorted(tree)
+    # what is spared: the coordinator's toolkit and all below it, SolidWorks, an unreadable command line, run2 itself
+    tree = {10, 11, 12, 20, 30, 40, 41, 50}
+    pm = {10: 1, 11: 10, 12: 11, 20: 1, 30: 1, 40: 1, 41: 40, 50: 1, 60: 41}
+    cmds = {10: "sh c:/px2work/main/run2/coord/watch_once.sh x 55", 11: "sh", 12: "grep -a x", 20: "sldworks",
+            30: None, 40: "bash", 41: "python -i run2.py run", 50: "sleep 30"}
+    keep = r2.sweep_spared(tree, pm, lambda p: "sldworks.exe" if p == 20 else "x.exe", lambda p: cmds.get(p, ""), 60)
+    assert keep == {10, 11, 12, 20, 30, 40, 41}, sorted(keep)
+    # tree_seen checks every parent link, not only against the root as psutil's children(recursive=True) does
+    import types
+    links = {100: 1, 101: 100, 102: 101, 103: 100, 104: 101, 105: 104}
+    born = {100: 10.0, 101: 11.0, 102: 12.0, 103: 5.0, 104: 10.5, 105: 20.0}
+    fake = types.ModuleType("psutil")
+    fake._ppid_map = lambda: dict(links)
+    fake.Process = lambda pid: types.SimpleNamespace(create_time=lambda: born[pid])
+    real = sys.modules.get("psutil")
+    sys.modules["psutil"] = fake
+    try:
+        got, when = {}, {}
+        r2.tree_seen(100, got, when)
+    finally:
+        if real is not None:
+            sys.modules["psutil"] = real
+        else:
+            sys.modules.pop("psutil", None)
+    assert got == {101: 11.0, 102: 12.0} and set(when) == {101, 102}, (got, when)
 
 
 def main() -> int:

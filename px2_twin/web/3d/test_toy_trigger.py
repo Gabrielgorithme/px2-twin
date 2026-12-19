@@ -417,7 +417,7 @@ def test_play_trigger(twin_server):
               rows.push({ tr: q.tReplay_ms, nut: -s.poses.nut.angle_deg, sear: -s.poses.sear.angle_deg, trig: -s.poses.trigger.angle_deg, trigX: t.trig().x, src: s.poses.nut.source }); }
             // nothing the user does changes the latch or the string
             const g = t.grab('lever'); t.target('lever', 120); t.trigger(6); for (let k = 0; k < 30; k++) t.frame(1 / 60, 120, 4.2);
-            const frozen = { grab: g, latch: t.latch(), lever: t.state().parts.lever.x, F: t.sample().scalars.string_force_N.value, holder: t.sample().string_holder };
+            const frozen = { grab: g, latch: t.latch(), lever: t.state().parts.lever.x, F: t.sample().scalars.string_force_N?.value ?? null, holder: t.sample().string_holder };
             // the trigger stays live against its spring: let go, it comes back
             t.release('trigger'); for (let k = 0; k < 240 && t.trig().x > 0; k++) t.frame(1 / 60);
             const trigBack = t.trig().x;
@@ -452,9 +452,11 @@ def test_play_trigger(twin_server):
         assert brk_js["rows"][-1]["tr"] <= 60 / 60 * 1e3 / 400 + 1e-9
         fz = brk_js["frozen"]
         assert fz["grab"] is None and fz["latch"] == brk_js["before"]["latch"] and fz["lever"] == brk_js["before"]["lever"]
-        assert fz["F"] == brk_js["before"]["sample"]["scalars"]["string_force_N"]["value"] and fz["holder"] == "nut"
+        # TOY-SHOT: past the break the shot fires (no bolt: the dry fire's run, replayed): the string is off the nut, free,
+        # and has no nut-held force any more (TOY-TRIG had it stay on the nut: "shot: not in this build yet")
+        assert fz["F"] is None and fz["holder"] == "free"
         assert brk_js["trigBack"] == 0.0
-        assert "shot: not in this build yet" in brk_js["strip"] and "separate model" in brk_js["note"]
+        assert "shot: dry fire, replayed" in brk_js["strip"] and "separate model" in brk_js["note"]  # TOY-SHOT (was: not in this build yet)
         ar = brk_js["afterReset"]
         assert ar["fired"] is None and ar["latch"] == brk_js["before"]["latch"] and ar["lever"] == brk_js["before"]["lever"]
         assert ar["sample"] == brk_js["before"]["sample"], "reset('cocked') restores the latched state field by field"

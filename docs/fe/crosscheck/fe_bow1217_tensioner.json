@@ -1,0 +1,133 @@
+{
+ "step": "docs/fe/inputs/fe_bow1217/Tensioner_1217_frameB.step",
+ "material": "7075-T6 (Sy 503 MPa)",
+ "washer_plane_z": 10.4,
+ "cases": {
+  "c_leg2_shot_E40": {
+   "load_case": "shot_peak_154gr_E40_c_leg2",
+   "fe_key": "d57d0e713542cc66",
+   "load_N": 1829.835,
+   "knob_B": [
+    -198.7298,
+    39.0685
+   ],
+   "dir": [
+    0.7703,
+    0.6377
+   ],
+   "couple_arm_mm": 11.1211,
+   "linear": true,
+   "n_nodes": 128155,
+   "h_at_peak": 0.1577,
+   "peak_vm_MPa": 363.66,
+   "peak_at_B": [
+    -219.179,
+    11.359,
+    18.184
+   ],
+   "u_503": 0.723,
+   "margin_7075": 1.383,
+   "max_disp_mm": 0.3595,
+   "converged": true,
+   "change_pct": -0.03,
+   "convergence": "-0.0 % from local h 0.3 to 0.15 mm -> converged",
+   "eq_err_x_pct": 0.0,
+   "eq_err_z_pct": 0.0,
+   "max_peeq": null,
+   "old_12_04": {
+    "fe_key": "8ce0ce4f3f2ee819",
+    "peak_vm_MPa": 435.98,
+    "peak_at_B": [
+     -217.393,
+     12.747,
+     17.859
+    ],
+    "margin_7075": 1.154
+   }
+  },
+  "c_latched_E40": {
+   "load_case": "latched_rear_stop_E40_c",
+   "fe_key": "8c8c95f4080f4101",
+   "load_N": 804.816,
+   "knob_B": [
+    -196.9545,
+    39.9895
+   ],
+   "dir": [
+    0.9334,
+    0.3588
+   ],
+   "couple_arm_mm": 9.5049,
+   "linear": true,
+   "n_nodes": 126808,
+   "h_at_peak": 0.1786,
+   "peak_vm_MPa": 230.43,
+   "peak_at_B": [
+    -219.11,
+    11.466,
+    18.146
+   ],
+   "u_503": 0.4581,
+   "margin_7075": 2.183,
+   "max_disp_mm": 0.1854,
+   "converged": true,
+   "change_pct": -0.48,
+   "convergence": "-0.5 % from local h 0.3 to 0.15 mm -> converged",
+   "eq_err_x_pct": 0.0,
+   "eq_err_z_pct": 0.0,
+   "max_peeq": null,
+   "old_12_04": {
+    "fe_key": "e1b4d0d0de9915da",
+    "peak_vm_MPa": 258.36,
+    "peak_at_B": [
+     -217.396,
+     12.738,
+     17.861
+    ],
+    "margin_7075": 1.947
+   }
+  },
+  "c_leg2_dryfire_2300N_ep": {
+   "load_case": "dry_fire_2300N_ep_c_leg2",
+   "fe_key": "e2fa116574412f34",
+   "load_N": 2300.0,
+   "knob_B": [
+    -198.7298,
+    39.0685
+   ],
+   "dir": [
+    0.7703,
+    0.6377
+   ],
+   "couple_arm_mm": 11.1211,
+   "linear": false,
+   "n_nodes": 69089,
+   "h_at_peak": 0.5731,
+   "peak_vm_MPa": 470.06,
+   "peak_at_B": [
+    -219.166,
+    11.379,
+    18.143
+   ],
+   "u_503": 0.9345,
+   "margin_7075": 1.07,
+   "max_disp_mm": 0.6243,
+   "converged": null,
+   "change_pct": null,
+   "convergence": "not checked (converge=False): one mesh only",
+   "eq_err_x_pct": 0.0,
+   "eq_err_z_pct": 0.0,
+   "max_peeq": 0.80799,
+   "old_12_04": {
+    "fe_key": "727a516f032a305c",
+    "peak_vm_MPa": 539.99,
+    "peak_at_B": [
+     -217.39,
+     12.758,
+     17.857
+    ],
+    "margin_7075": 0.932
+   }
+  }
+ }
+}

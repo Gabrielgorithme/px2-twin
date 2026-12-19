@@ -295,6 +295,7 @@ def reference_geometry(preset: str, snapshot: str, cam_faces: Path = CAM_FACES_D
     from px2_twin.core.cad_import import load_snapshot  # noqa: PLC0415
     from px2_twin.core.engine import load_preset  # noqa: PLC0415
     from px2_twin.sims.latch_contact.sim import _resolve_latch_geometry  # noqa: PLC0415
+    from px2_twin.sims.draw_force.sim import limb_frame_cad  # noqa: PLC0415
 
     dsg = design if design is not None else load_preset(preset)
     cad = load_snapshot(snapshot)
@@ -318,7 +319,8 @@ def reference_geometry(preset: str, snapshot: str, cam_faces: Path = CAM_FACES_D
         "trigger": {"pivot_B": tuple(trig_piv), "poly_rel_B": [list(p) for p in trig_poly]},
         "cam": {"axle_B": tuple(cad.load_pose.axle_B), "phi_deg": float(cad.load_pose.phi_deg),
                 "axle_z_B": float(cad.cam.axle_z_B)},
-        "limb": {"axle_offset_local": tuple(cad.limb.axle_offset_local),
+        # LIMB-TWIN: the tip frame of the limb draw_force solves for this design (TipGrip on root_model 'crown_tpu')
+        "limb": {"axle_offset_local": tuple(limb_frame_cad(dsg, cad).limb.axle_offset_local),
                  "z_centres_B": list(cad.limb.z_centres_B), "thickness_mm": float(cad.limb.base_thickness_mm)},
     }
     # Cam: through holes of the LeftCam part (bearing bore r 5.0, the two Ø7 post holes r 3.5), part frame =
@@ -577,7 +579,11 @@ def limb_tip_segment(loop: np.ndarray, axle: np.ndarray, thickness: float) -> di
     loop = np.array(pts)
     e0, e1 = loop[:-1], loop[1:]
     ln = np.linalg.norm(e1 - e0, axis=1)
-    idx = [i for i in np.argsort(np.linalg.norm((e0 + e1) / 2 - axle, axis=1)) if ln[i] >= 10.0][:2]
+    # LIMB-TWIN: an edge longer than 1.2 limb thicknesses (the 5 mm end face is not one). LIMB-PATH's CAD limb is held
+    # straight over its last 8.4 mm only (the CAD tip grip, axle 10 mm from the straight's start): the old 10 mm floor
+    # skipped it and took the root's straight, 240 mm away
+    min_len = 1.2 * float(thickness)
+    idx = [i for i in np.argsort(np.linalg.norm((e0 + e1) / 2 - axle, axis=1)) if ln[i] >= min_len][:2]
     if len(idx) != 2:
         return None
     a0, a1, b0, b1 = e0[idx[0]], e1[idx[0]], e0[idx[1]], e1[idx[1]]

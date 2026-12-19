@@ -126,6 +126,34 @@ def wait_build(base: str, build: str, timeout: float = WARM_TIMEOUT_S, srv: subp
         time.sleep(2.0)
 
 
+TOY_PACK_TIMEOUT_S = 1800.0  # the lever pack's one bake per build: 452-827 s measured (TOY-PLAY-FIX), x2 for load
+
+
+def wait_toy_pack(base: str, build: str, part: str = "lever", timeout: float = TOY_PACK_TIMEOUT_S,
+                  srv: subprocess.Popen | None = None) -> float:
+    """TOY-PLAY-FIX: wait until the app server serves the ``part`` toy pack of ``build`` (202 while its single
+    background bake runs, px2_twin/api/toy_bake.py), so a Play test's browser limit covers the page and not the bake
+    (after a code change under core/twin/sims/effort the pack is cold: one bake of minutes). Returns the seconds
+    waited; raises on a failed bake (500) or after ``timeout``."""
+    t0 = time.time()
+    while True:
+        try:
+            with urllib.request.urlopen(f"{base}/api/twin/toy_pack?build={build}&part={part}", timeout=60) as r:
+                if r.status == 200:
+                    r.read()
+                    return time.time() - t0
+        except urllib.error.HTTPError as exc:
+            if exc.code == 500:
+                raise RuntimeError(f"toy pack {part} of {build}: {exc.read()[:600]!r}") from exc
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            pass
+        if srv is not None and srv.poll() is not None:
+            raise RuntimeError(f"app server exited with code {srv.returncode}")
+        if time.time() - t0 > timeout:
+            raise TimeoutError(f"toy pack {part} of {build} not baked in {timeout:.0f} s")
+        time.sleep(5.0)
+
+
 def warm_run(base: str, overrides_q: str, preset: str = "cad_baseline", timeout: float = 900.0) -> None:
     """Solve the run a ``?overrides=<overrides_q>`` page asks for first (viewer.js: POST /api/run {preset, overrides})
     before its browser starts, as test_animate does for its payload. The engine caches it, so a self-test's browser

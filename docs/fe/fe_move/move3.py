@@ -29,8 +29,10 @@ from tools import fe  # noqa: E402
 # Decision 14 (session 6): the 12-12 shape, cut from PX2_2026-12-12_b.STEP (docs/fe/fe_move/geom1212.py), with the R1.5
 # outline corner the old part STEP (12-04 17:48, before the SLDPRT's 20:25 save) lacks. Its results go in their own
 # checkpoint; move3_ckpt.json keeps sessions 1-5's keys on the old STEP (docs/fe/inputs/SliderBody_OutPlateV2_frameB.step).
-CKPT = HERE / "move3_1212_ckpt.json"
-STEP = "docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1212.step"
+# LIMB-TWIN (12-18, coordinator: re-solve FE-MOVE3 on the 12-17 parts): the 12-17 shape (docs/fe/fe_move/geom1217.py,
+# rear bush hole and stop boss changed), same supports, loads, mesh and material; move3_1212_ckpt.json keeps the 12-12 keys.
+CKPT = HERE / "move3_1217_ckpt.json"
+STEP = "docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1217.step"
 PART = "SliderBody_OutPlateV2#1"
 MIRROR = "MirrorSliderBody_OutPlateV2#1"
 ALLOWABLE = 276.0
@@ -43,8 +45,13 @@ H_SPOT = 0.5
 # FE-COCK E40 rear stop (fe_cock_results.json loads.rear_stop_E40), force ON the body plate
 PIVOT = (-229.887, 6.0)
 PIN_HOLES = {"trigger": (-215.887, 6.0), "sear": (-195.46, 9.58), "nut": (-185.99, 16.0)}
-BODY_HOLES = [((-216.0, 13.22), 1.0, 0.06), ((-207.98, 11.99), 1.0, 0.06), ((-200.06, 14.43), 1.0, 0.06),
-              ((-191.01, 20.21), 1.0, 0.06), ((10.28, 18.0), 1.6, 0.08), ((9.52, 0.98), 1.6, 0.08)]
+BODY_HOLES_1212 = [((-216.0, 13.22), 1.0, 0.06), ((-207.98, 11.99), 1.0, 0.06), ((-200.06, 14.43), 1.0, 0.06),
+                   ((-191.01, 20.21), 1.0, 0.06), ((10.28, 18.0), 1.6, 0.08), ((9.52, 0.98), 1.6, 0.08)]
+# LIMB-TWIN 12-18: in the 12-17 plate STOPS-CAD made three of the rear body holes Ø3 and moved two (CAD reads 12-14 ->
+# 12-17, frame B: (-208.0, 12.0) R1 -> R1.5; (-200.05, 14.44) R1 -> (-202.5, 14.18) R1.5; (-191.0, 20.2) R1 ->
+# (-192.0, 22.4) R1.5); (-216.0, 13.22) R1 and the front screw holes are unchanged. Same support: the holes held xyz.
+BODY_HOLES = [((-216.0, 13.22), 1.0, 0.06), ((-208.0, 12.0), 1.5, 0.06), ((-202.5, 14.18), 1.5, 0.06),
+              ((-192.0, 22.4), 1.5, 0.06), ((10.28, 18.0), 1.6, 0.08), ((9.52, 0.98), 1.6, 0.08)]
 # slot walls (measured on 33468b247a7614d1's mesh): front slot z 14.9 (lower) .. 19.1 (upper), x -165.3 .. -14.8;
 # rear slot z 2.9 (lower) .. 9.1 (upper), x -184.8 .. -17.1
 SLOT_ENDS = [(-165.3, 14.9), (-165.3, 19.1), (-184.8, 2.9), (-184.8, 9.1)]

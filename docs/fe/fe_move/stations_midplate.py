@@ -163,7 +163,7 @@ def run(force: bool = False, final_cad: bool = False, move2: bool = False) -> di
     paths = S._path_defs(L_patch)
     case, r, fd, nodes, t0, t1, m_tools, surf_nodes, n_lite = load_mesh(final_cad, move2)
     fe_key = r["key"]
-    cache_name = "moving_midplate_v5" if move2 else "moving_midplate_v3" if final_cad else CACHE_NAME
+    cache_name = "moving_midplate_v6" if move2 else "moving_midplate_v3" if final_cad else CACHE_NAME   # v6: move2 on px2_2026-12-17 (LIMB-TWIN 12-18); v5 on 12-07_final
     print(f"{fe_key} ({case['name']}): {len(nodes)} nodes, body0 {len(t0)} tets, body1 {len(t1)} tets, surface {len(surf_nodes)} "
           f"(lite {n_lite}); rss {_rss_gb():.2f} GB", flush=True)
     # wall faces on the mid plate (body 0) only

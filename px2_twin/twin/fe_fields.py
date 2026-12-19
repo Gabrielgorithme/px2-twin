@@ -111,11 +111,29 @@ def _url_with_k_rel(base_dir: Path, rel_path: str) -> str:
     return f"{url}?k={st.st_size:x}-{st.st_mtime_ns:x}"
 
 
-def _resolve_moving_file(part_dir: Path, base_dir: Path, filename: str) -> tuple[Path, str]:
+def _resolve_moving_file(part_dir: Path, base_dir: Path, filename: str, rel_dir: str | None = None) -> tuple[Path, str]:
     p_local = part_dir / filename
     if p_local.is_file():
-        return p_local, f"{part_dir.name}/{filename}"
+        return p_local, f"{rel_dir or part_dir.name}/{filename}"
     return base_dir / filename, filename
+
+
+def mesh_set_variant(part_dir: Path, stem: str, mesh_set: str | None, glb_sha256: str | None) -> tuple[Path, dict] | None:
+    """TWIN-FE-PICK: the export of this field made ON ``mesh_set`` (``<part_dir>/<mesh_set>/<stem>.json``, written by
+    ``tools/fe/meshset_fields.py``), when it carries that set's current px2.glb hash; else None. The main field is
+    mapped onto the design build's set only (LIMB-TWIN decision 15); the builds drawn on another set read this one."""
+    if not mesh_set or not glb_sha256 or mesh_set.startswith(("_", ".")):
+        return None
+    jp = part_dir / mesh_set / f"{stem}.json"
+    if not jp.is_file():
+        return None
+    try:
+        meta = json.loads(jp.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return None
+    if meta.get("format") != "px2.fe_field" or meta.get("glb_sha256") != glb_sha256 or meta.get("mesh_set") != mesh_set:
+        return None
+    return jp, meta
 
 
 def _accuracy_region(reg: Any) -> dict[str, Any] | None:
@@ -196,10 +214,21 @@ def discover_fe_fields(
                 if meta.get("format") != "px2.fe_field":
                     continue
                 stem = jp.stem
+                stale = bool(active_sha and meta.get("glb_sha256") and meta.get("glb_sha256") != active_sha)
+                # TWIN-FE-PICK: a field stale on the active set is served from that set's own export when there is one
+                fdir, frel, variant = part_dir, part_dir.name, None
+                if stale:
+                    variant = mesh_set_variant(part_dir, stem, ms_info["mesh_set"], active_sha)
+                    if variant:
+                        jp, meta = variant
+                        fdir, frel, stale = jp.parent, f"{part_dir.name}/{jp.parent.name}", False
+
+                def _url(fn: str, _r: str = frel) -> str:
+                    return _url_with_k_rel(base, f"{_r}/{fn}")
+
                 files = meta.get("files") or {}
                 vm_file = files.get("vm", f"{stem}.vm.f16")
                 u_file = files.get("u", f"{stem}.u.f16")
-                stale = bool(active_sha and meta.get("glb_sha256") and meta.get("glb_sha256") != active_sha)
                 fid = f"{part_dir.name}/{stem}"
                 summary = {
                     "id": fid,
@@ -227,21 +256,25 @@ def discover_fe_fields(
                     "fe_key": meta.get("fe_key"),
                     "label": meta.get("label", "simulated"),
                     "urls": {
-                        "meta": _url_with_k(part_dir, jp.name),
-                        "vm": _url_with_k(part_dir, vm_file),
-                        "u": _url_with_k(part_dir, u_file),
+                        "meta": _url(jp.name),
+                        "vm": _url(vm_file),
+                        "u": _url(u_file),
                     },
                 }
                 sc0 = meta.get("scaling") if isinstance(meta.get("scaling"), dict) else {}
                 if sc0.get("mode") == "superposition":
                     # GPU-2: twin-vertex basis tensors (TENSOR_ORDER, MPa) and the shader's 1 / allowable
                     tw = [b.get("tensor_f16") for b in (sc0.get("basis") or []) if isinstance(b, dict)]
-                    if tw and all(t and (part_dir / t).is_file() for t in tw):
-                        summary["urls"]["basis"] = [_url_with_k(part_dir, t) for t in tw]
+                    if tw and all(t and (fdir / t).is_file() for t in tw):
+                        summary["urls"]["basis"] = [_url(t) for t in tw]
                     if isinstance(meta.get("allowable_MPa"), (int, float)) and meta["allowable_MPa"] > 0:
                         summary["superposition_inv_allow"] = 1.0 / float(meta["allowable_MPa"])
                     summary["tensor_order"] = meta.get("tensor_order", TENSOR_ORDER)
-                acc = meta.get("accuracy") or accuracy.get((meta["part"], meta.get("load_case", stem)))
+                if variant:  # the meta file of the variant this summary was built from (compute_fe_scales reads it)
+                    summary["meta_rel"] = f"{frel}/{jp.name}"
+                    summary["mesh_set_variant"] = (meta.get("mesh_set_variant") or {}).get("source")
+                # a variant carries the tag its own study had (tools/fe/meshset_fields.py), never today's registry tag
+                acc = meta.get("accuracy") or (None if variant else accuracy.get((meta["part"], meta.get("load_case", stem))))
                 if acc:  # VIEW-BLACK: only a field that carries it gets the key (others unchanged)
                     summary["accuracy"] = acc
                 dfac = display_factor(meta)
@@ -250,9 +283,9 @@ def discover_fe_fields(
                     summary["display_allowable_pct"] = dfac[2]
                 dm_rel = meta.get("display_mesh")
                 dmesh_u_file = files.get("dmesh_u")
-                if dm_rel and dmesh_u_file and (part_dir / dm_rel).is_file() and (part_dir / dmesh_u_file).is_file():
+                if dm_rel and dmesh_u_file and (fdir / dm_rel).is_file() and (fdir / dmesh_u_file).is_file():
                     try:
-                        dm_meta = json.loads((part_dir / dm_rel).read_text(encoding="utf-8"))
+                        dm_meta = json.loads((fdir / dm_rel).read_text(encoding="utf-8"))
                     except (ValueError, OSError):
                         dm_meta = None
                     if isinstance(dm_meta, dict) and dm_meta.get("format") == "px2.fe_dmesh":
@@ -262,26 +295,26 @@ def discover_fe_fields(
                         dm_full = dm_files.get("full")
                         dm_stale = bool(active_sha and dm_meta.get("glb_sha256") and dm_meta.get("glb_sha256") != active_sha)
                         if (not stale and not dm_stale and dm_pos and dm_lite and dm_full
-                                and (part_dir / dm_pos).is_file()
-                                and (part_dir / dm_lite).is_file()
-                                and (part_dir / dm_full).is_file()):
+                                and (fdir / dm_pos).is_file()
+                                and (fdir / dm_lite).is_file()
+                                and (fdir / dm_full).is_file()):
                             dm_urls: dict[str, Any] = {
-                                "meta": _url_with_k(part_dir, dm_rel),
-                                "pos": _url_with_k(part_dir, dm_pos),
-                                "lite": _url_with_k(part_dir, dm_lite),
-                                "full": _url_with_k(part_dir, dm_full),
-                                "u": _url_with_k(part_dir, dmesh_u_file),
+                                "meta": _url(dm_rel),
+                                "pos": _url(dm_pos),
+                                "lite": _url(dm_lite),
+                                "full": _url(dm_full),
+                                "u": _url(dmesh_u_file),
                             }
                             dmesh_vm_file = files.get("dmesh_vm")
-                            if dmesh_vm_file and (part_dir / dmesh_vm_file).is_file():
-                                dm_urls["vm"] = _url_with_k(part_dir, dmesh_vm_file)
+                            if dmesh_vm_file and (fdir / dmesh_vm_file).is_file():
+                                dm_urls["vm"] = _url(dmesh_vm_file)
                             sc_meta = meta.get("scaling") or {}
                             if sc_meta.get("mode") == "superposition":
                                 basis_urls = [
-                                    _url_with_k(part_dir, b["dmesh_tensor_f16"])
+                                    _url(b["dmesh_tensor_f16"])
                                     for b in (sc_meta.get("basis") or [])
                                     if isinstance(b, dict) and b.get("dmesh_tensor_f16")
-                                    and (part_dir / b["dmesh_tensor_f16"]).is_file()
+                                    and (fdir / b["dmesh_tensor_f16"]).is_file()
                                 ]
                                 if basis_urls:
                                     dm_urls["basis"] = basis_urls
@@ -299,14 +332,16 @@ def discover_fe_fields(
                 if isinstance(meta.get("scaling"), dict) and meta["scaling"].get("mode") == "moving":
                     mv_files = meta["scaling"].get("files") or {}
                     mv_urls: dict[str, str] = {}
-                    for mk in ("coarse", "fine", "fine2", "row"):
+                    for mk in ("coarse", "coarse2", "fine", "fine2", "row"):
                         fn = mv_files.get(mk)
                         if fn:
-                            mp, mrel = _resolve_moving_file(part_dir, base, fn)
+                            mp, mrel = _resolve_moving_file(fdir, base, fn, frel)
                             if mp.is_file():
                                 mv_urls[mk] = _url_with_k_rel(base, mrel)
                     # FE-MOVE2: a fine texture over 45 MB comes as two files (fe_moving.pack_content); both must exist
-                    if all(k in mv_urls for k in ("coarse", "fine", "row")) and ("fine2" in mv_urls) == ("fine2" in mv_files):
+                    # LIMB-TWIN: likewise a coarse texture over 45 MB (coarse + coarse2)
+                    if (all(k in mv_urls for k in ("coarse", "fine", "row"))
+                            and all((k2 in mv_urls) == (k2 in mv_files) for k2 in ("fine2", "coarse2"))):
                         summary["moving_urls"] = mv_urls
                         # GPU-MOVE: the shader's 1 / allowable comes from here (the page divides by no allowable)
                         if isinstance(meta.get("allowable_MPa"), (int, float)) and meta["allowable_MPa"] > 0:
@@ -316,6 +351,8 @@ def discover_fe_fields(
                         summary["urls"]["mv_row"] = mv_urls["row"]
                         if "fine2" in mv_urls:
                             summary["urls"]["mv_fine2"] = mv_urls["fine2"]
+                        if "coarse2" in mv_urls:
+                            summary["urls"]["mv_coarse2"] = mv_urls["coarse2"]
                 fields.append(summary)
                 by_part.setdefault(meta["part"], []).append(summary)
 
@@ -1053,8 +1090,9 @@ def compute_fe_scales(
 
     out_fields: dict[str, Any] = {}
     for summary in cat["fields"]:
-        part_dir = base / summary["part_dir"]
-        jp = part_dir / f"{summary['case_id']}.json"
+        # TWIN-FE-PICK: a mesh-set variant's meta and files sit in <part_dir>/<mesh_set>/ (meta_rel)
+        jp = base / summary["meta_rel"] if summary.get("meta_rel") else base / summary["part_dir"] / f"{summary['case_id']}.json"
+        part_dir = jp.parent
         meta = json.loads(jp.read_text(encoding="utf-8"))
         scaling = meta.get("scaling") or {}
         if bool(meta.get("scales_linearly", False)) and isinstance(scaling, dict) and scaling.get("mode") == "moving":
@@ -1269,11 +1307,12 @@ def fields_signature(base_dir: Path, glb_sha256: str | None) -> str:
         for part_dir in sorted(base.iterdir()):
             if not part_dir.is_dir() or part_dir.name.startswith(("_", ".")):
                 continue
-            for jp in sorted(part_dir.glob("*.json")):
+            # TWIN-FE-PICK: the mesh-set variants' metas (<part_dir>/<mesh_set>/*.json) count too
+            for jp in sorted([*part_dir.glob("*.json"), *part_dir.glob("px2_*/*.json")]):
                 if jp.name.startswith(("_", ".")):
                     continue
                 st = jp.stat()
-                h.update(f"{part_dir.name}/{jp.name}|{st.st_size}|{st.st_mtime_ns};".encode())
+                h.update(f"{jp.relative_to(base).as_posix()}|{st.st_size}|{st.st_mtime_ns};".encode())
     val = h.hexdigest()[:16]
     _SIG_MEMO = (now, key, val)
     return val

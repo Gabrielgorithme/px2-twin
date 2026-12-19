@@ -12,6 +12,7 @@
 //     (friction assumed).
 
 import { provChip } from "../overlays.js";
+import { besidePoint } from "./gauge.js";
 
 export const FLOOR_N = 15;
 export const CAP_N = 45;
@@ -51,6 +52,7 @@ export class TriggerGauge {
       <button type="button" class="toy-mark" id="toy-t-finger" aria-expanded="false" title="how the trigger follows the cursor">virtual finger ${provChip("assumed")}</button>
       <div class="toy-note toy-g-note" id="toy-t-note" hidden></div>`;
     host.append(el);
+    this.host = host;
     this.el = el;
     this.src = src;
     this.$ = (id) => el.querySelector(`#${id}`);
@@ -84,7 +86,8 @@ export class TriggerGauge {
       return;
     }
     this.el.style.visibility = "";
-    this.el.style.transform = `translate(${Math.round(xy[0] + 24)}px, ${Math.round(xy[1] + 10)}px)`;
+    const [x, y] = besidePoint(this.el, this.host, xy, 24, 10); // TOY-POLISH: kept inside the view (phone)
+    this.el.style.transform = `translate(${x}px, ${y}px)`;
   }
 
   // v: { F (N now), latched, qsPull, qsReturn (N, the sim's at this angle), springN, x (deg), broken }

@@ -1,0 +1,415 @@
+{
+ "task": "BOLT-190",
+ "provenance": "simulated loads (twin shot_dynamics, docs/bolt/bolt_190/twin_runs.json); stresses scaled linearly from the audited sources; S-N assumed",
+ "ratios": {
+  "Ts_190_over_154": 0.882778064421781,
+  "axle_190_over_154": 0.8826848850506008
+ },
+ "cam_h1": {
+  "allowed_MPa": 358.9,
+  "Ts_for_factor_1_N": 1428.4,
+  "by_bolt": {
+   "154": {
+    "Ts_N": 1590.8,
+    "smax_MPa": 399.7,
+    "factor": 0.898,
+    "factor_limbpath_+1.5%": 0.885
+   },
+   "180": {
+    "Ts_N": 1453.1,
+    "smax_MPa": 365.1,
+    "factor": 0.983,
+    "factor_limbpath_+1.5%": 0.969
+   },
+   "185": {
+    "Ts_N": 1428.4,
+    "smax_MPa": 358.9,
+    "factor": 1.0,
+    "factor_limbpath_+1.5%": 0.985
+   },
+   "190": {
+    "Ts_N": 1404.3,
+    "smax_MPa": 352.8,
+    "factor": 1.017,
+    "factor_limbpath_+1.5%": 1.002
+   },
+   "200": {
+    "Ts_N": 1357.8,
+    "smax_MPa": 341.2,
+    "factor": 1.052,
+    "factor_limbpath_+1.5%": 1.036
+   },
+   "250": {
+    "Ts_N": 1155.3,
+    "smax_MPa": 290.3,
+    "factor": 1.236,
+    "factor_limbpath_+1.5%": 1.218
+   },
+   "400": {
+    "Ts_N": 752.8,
+    "smax_MPa": 189.2,
+    "factor": 1.897,
+    "factor_limbpath_+1.5%": 1.869
+   }
+  },
+  "mass_for_factor_1_gr": 185.0,
+  "mass_for_factor_1_with_limbpath_+1.5%_gr": 189.4,
+  "basis": "E37-SWITCH F1: 352.9 MPa (FE-1212 trial 13, part max) x Ts / 1404.6 N; allowed min(AS-SIZE extended 387.2, project 7075 Goodman 358.9) at 25 000 cycles; simulated loads, assumed S-N"
+ },
+ "rows": [
+  {
+   "id": "H1",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "Tensioner #1 (FE-BOW): S-root peak vs Sy 503",
+   "old_154": 441.7,
+   "new_190": 389.9,
+   "unit": "MPa",
+   "limit": 503.0,
+   "margin_old": 1.139,
+   "margin_new": 1.29,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "x0.8828 on Ts"
+  },
+  {
+   "id": "H2",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "Tensioner (TENS-ROOT2), wing at (c): peak vs Sy 503",
+   "old_154": 450.8,
+   "new_190": 397.9,
+   "unit": "MPa",
+   "limit": 503.0,
+   "margin_old": 1.116,
+   "margin_new": 1.264,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "x0.8828 on Ts"
+  },
+  {
+   "id": "H3",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "Tensioner (TENS-ROOT2), N4 root at (c): peak vs Sy 503",
+   "old_154": 419.4,
+   "new_190": 370.2,
+   "unit": "MPa",
+   "limit": 503.0,
+   "margin_old": 1.199,
+   "margin_new": 1.359,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "x0.8828 on Ts"
+  },
+  {
+   "id": "H4",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "CableKnob thin lip (7075 since CAD-TOUCH): peak at 8 kN M6 preload vs Sy 503",
+   "old_154": 359.2,
+   "new_190": 348.1,
+   "unit": "MPa",
+   "limit": 503.0,
+   "margin_old": 1.4,
+   "margin_new": 1.445,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "preload part 264 MPa fixed, cable part x0.8828"
+  },
+  {
+   "id": "H5",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "LimbClamp blind-bore corner R0.5: max tension vs Sy 503",
+   "old_154": 191.7,
+   "new_190": 169.2,
+   "unit": "MPa",
+   "limit": 503.0,
+   "margin_old": 2.624,
+   "margin_new": 2.973,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "x0.8827 on the axle load"
+  },
+  {
+   "id": "H6",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "cam H1 boss root, trial 13: part max vs Sy 503",
+   "old_154": 399.7,
+   "new_190": 352.8,
+   "unit": "MPa",
+   "limit": 503.0,
+   "margin_old": 1.258,
+   "margin_new": 1.426,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "as F1"
+  },
+  {
+   "id": "H7",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "CableKnob M6x16 10.9 screw, 8 kN, arm 3.5 mm: tension + bending margin (AS-SIZE-FE hand)",
+   "old_154": null,
+   "new_190": null,
+   "unit": "margin",
+   "limit": null,
+   "margin_old": 0.92,
+   "margin_new": 0.92,
+   "class_old": "FAIL",
+   "class_new": "FAIL",
+   "basis": "not re-derived (preload-dominated, E37-SWITCH decision 8); the cable share falls 12 %, so the margin can only rise"
+  },
+  {
+   "id": "F1",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "cam H1 boss root, trial 13: fatigue 25 000 cycles, 0 -> max",
+   "old_154": 399.7,
+   "new_190": 352.8,
+   "unit": "MPa smax",
+   "limit": 358.9,
+   "margin_old": 0.898,
+   "margin_new": 1.017,
+   "class_old": "FAIL",
+   "class_new": "TIGHT",
+   "basis": "x0.9998 on Ts over FE-1212's basis"
+  },
+  {
+   "id": "F3",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "Tensioner (TENS-ROOT2), wing at (c), knob 2 mm down the leg: fatigue 25 000 cycles",
+   "old_154": 442.1,
+   "new_190": 390.3,
+   "unit": "MPa smax",
+   "limit": 358.9,
+   "margin_old": 0.812,
+   "margin_new": 0.92,
+   "class_old": "FAIL",
+   "class_new": "FAIL",
+   "basis": "x0.8828 on Ts"
+  },
+  {
+   "id": "F4",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "Tensioner (TENS-ROOT2), N4 root at (c): fatigue 25 000 cycles",
+   "old_154": 408.9,
+   "new_190": 361.0,
+   "unit": "MPa smax",
+   "limit": 358.9,
+   "margin_old": 0.878,
+   "margin_new": 0.994,
+   "class_old": "FAIL",
+   "class_new": "FAIL",
+   "basis": "x0.8828 on Ts"
+  },
+  {
+   "id": "F5",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "Tensioner (TENS-ROOT2), wing at (b): fatigue 25 000 cycles",
+   "old_154": 319.9,
+   "new_190": 282.4,
+   "unit": "MPa smax",
+   "limit": 358.9,
+   "margin_old": 1.122,
+   "margin_new": 1.271,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "x0.8828 on Ts"
+  },
+  {
+   "id": "F10",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "cam primary post root (AS-SIZE): fatigue 25 000 cycles",
+   "old_154": 195.0,
+   "new_190": 172.2,
+   "unit": "MPa smax",
+   "limit": 358.9,
+   "margin_old": 1.84,
+   "margin_new": 2.085,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "x0.8828 on Ts"
+  },
+  {
+   "id": "F6",
+   "file": "docs/e37_switch/verdicts.md",
+   "what": "LimbClamp blind-bore corner R0.5: fatigue 25 000 cycles",
+   "old_154": 191.7,
+   "new_190": 169.2,
+   "unit": "MPa smax",
+   "limit": 358.9,
+   "margin_old": 1.873,
+   "margin_new": 2.121,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "x0.8827 on the axle load"
+  },
+  {
+   "id": "SL-F07a",
+   "file": "docs/procurement/SHOPPING_LIST.md + shopping_list.csv",
+   "what": "CableKnob M6 screw at the band top 5.83 kN, arm 3.5, torsion kept, 10.9 (BOW-PAPER model)",
+   "old_154": null,
+   "new_190": null,
+   "unit": "margin",
+   "limit": null,
+   "margin_old": 1.03,
+   "margin_new": 1.116,
+   "class_old": "TIGHT",
+   "class_new": "PASS",
+   "basis": "BOW-PAPER's shot Ts 1692.6 N (E37 (c) scaled) x0.8828"
+  },
+  {
+   "id": "SL-F07b",
+   "file": "docs/procurement/SHOPPING_LIST.md + shopping_list.csv",
+   "what": "same, 12.9",
+   "old_154": null,
+   "new_190": null,
+   "unit": "margin",
+   "limit": null,
+   "margin_old": 1.206,
+   "margin_new": 1.306,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "as SL-F07a"
+  },
+  {
+   "id": "SL-F07c",
+   "file": "docs/procurement/SHOPPING_LIST.md + shopping_list.csv",
+   "what": "CableKnob 7075 lip at 5.83 kN (BOW-PAPER model)",
+   "old_154": null,
+   "new_190": null,
+   "unit": "margin",
+   "limit": null,
+   "margin_old": 1.3,
+   "margin_new": 1.381,
+   "class_old": "PASS",
+   "class_new": "PASS",
+   "basis": "as SL-F07a"
+  },
+  {
+   "id": "SL-P30-Koyo",
+   "file": "docs/procurement/SHOPPING_LIST.md + shopping_list.csv",
+   "what": "cam bearing HK0608 Koyo static safety C0 1950 N / axle peak",
+   "old_154": 2038.7,
+   "new_190": 1799.6,
+   "unit": "N",
+   "limit": 1950.0,
+   "margin_old": 0.956,
+   "margin_new": 1.084,
+   "class_old": "FAIL",
+   "class_new": "TIGHT",
+   "basis": "C0 / the twin's axle peak (p2_sized E37 + 73.08 g); Schaeffler asks >= 3"
+  },
+  {
+   "id": "SL-P30-SKF",
+   "file": "docs/procurement/SHOPPING_LIST.md + shopping_list.csv",
+   "what": "cam bearing HK0608 SKF static safety C0 1730 N / axle peak",
+   "old_154": 2038.7,
+   "new_190": 1799.6,
+   "unit": "N",
+   "limit": 1730.0,
+   "margin_old": 0.849,
+   "margin_new": 0.961,
+   "class_old": "FAIL",
+   "class_new": "FAIL",
+   "basis": "C0 / the twin's axle peak (p2_sized E37 + 73.08 g); Schaeffler asks >= 3"
+  },
+  {
+   "id": "SL-P30-INA",
+   "file": "docs/procurement/SHOPPING_LIST.md + shopping_list.csv",
+   "what": "cam bearing HK0608 INA static safety C0 1650 N / axle peak",
+   "old_154": 2038.7,
+   "new_190": 1799.6,
+   "unit": "N",
+   "limit": 1650.0,
+   "margin_old": 0.809,
+   "margin_new": 0.917,
+   "class_old": "FAIL",
+   "class_new": "FAIL",
+   "basis": "C0 / the twin's axle peak (p2_sized E37 + 73.08 g); Schaeffler asks >= 3"
+  }
+ ],
+ "knob": {
+  "154": {
+   "Ts_N": 1692.6,
+   "margin_10.9_arm3.5_torsion": 1.03,
+   "margin_12.9_arm3.5_torsion": 1.206,
+   "lip_7075_margin": 1.3
+  },
+  "190": {
+   "Ts_N": 1494.2,
+   "margin_10.9_arm3.5_torsion": 1.116,
+   "margin_12.9_arm3.5_torsion": 1.306,
+   "lip_7075_margin": 1.381
+  }
+ },
+ "energy": {
+  "154": {
+   "v_bolt_mps": 49.5494,
+   "KE_bolt_J": 12.25,
+   "efficiency": 0.7646,
+   "Ts_peak_N": 1590.7854,
+   "Tp_peak_N": 724.0356,
+   "axle_peak_N": 2038.7452,
+   "clamp_peak_N": 1721.8244
+  },
+  "180": {
+   "v_bolt_mps": 46.8714,
+   "KE_bolt_J": 12.8123,
+   "efficiency": 0.7997,
+   "Ts_peak_N": 1453.0633,
+   "Tp_peak_N": 661.2825,
+   "axle_peak_N": 1862.1004,
+   "clamp_peak_N": 1573.1573
+  },
+  "185": {
+   "v_bolt_mps": 46.403,
+   "KE_bolt_J": 12.9063,
+   "efficiency": 0.8056,
+   "Ts_peak_N": 1428.3823,
+   "Tp_peak_N": 650.0259,
+   "axle_peak_N": 1830.4442,
+   "clamp_peak_N": 1546.5203
+  },
+  "190": {
+   "v_bolt_mps": 45.9478,
+   "KE_bolt_J": 12.9963,
+   "efficiency": 0.8112,
+   "Ts_peak_N": 1404.3104,
+   "Tp_peak_N": 639.0438,
+   "axle_peak_N": 1799.5695,
+   "clamp_peak_N": 1520.5426
+  },
+  "200": {
+   "v_bolt_mps": 45.0741,
+   "KE_bolt_J": 13.1651,
+   "efficiency": 0.8218,
+   "Ts_peak_N": 1357.8406,
+   "Tp_peak_N": 617.8344,
+   "axle_peak_N": 1739.9675,
+   "clamp_peak_N": 1470.399
+  },
+  "250": {
+   "v_bolt_mps": 41.3196,
+   "KE_bolt_J": 13.829,
+   "efficiency": 0.8632,
+   "Ts_peak_N": 1155.3406,
+   "Tp_peak_N": 525.2841,
+   "axle_peak_N": 1480.255,
+   "clamp_peak_N": 1251.9586
+  },
+  "400": {
+   "v_bolt_mps": 33.8417,
+   "KE_bolt_J": 14.8423,
+   "efficiency": 0.9265,
+   "Ts_peak_N": 752.8392,
+   "Tp_peak_N": 340.7528,
+   "axle_peak_N": 964.1363,
+   "clamp_peak_N": 818.1597
+  }
+ },
+ "dry_fire": {
+  "v_bolt_mps": 117.2920796259103,
+  "KE_bolt_J": 0.0,
+  "efficiency": 0.0,
+  "Ts_peak_N": 1488.71761223292,
+  "Tp_peak_N": 678.027693594604,
+  "axle_peak_N": 1891.938745053516,
+  "clamp_peak_N": 1600.4805414345553
+ }
+}

@@ -15,7 +15,20 @@
 // TOY-TRIG: the trigger (trigger.js) is live too, on its own core at the trigger pack's 10 us substep with its own frame
 // loop and free-flight factor: grabbed with a precision drag, pushed back by the string through the nut and the sear
 // while the nut holds the string (pack part=trigger), its spring alone otherwise; past the break the nut and sear play
-// the pack's release replay (a separate model) and the lever, latch and string are frozen. Not live yet: the shot.
+// the pack's release replay (a separate model) and the lever, latch and string are frozen.
+// TOY-SHOT: past the break the shot fires: Play's clock indexes the shot sim's own baked run for the loaded bolt (toy
+// pack part=shot, replay.js = toy_shot_pack.replay ported; shot_play.js the controller, shot_live.js the sample), in slow
+// motion eased through the ring-down, then a marked display blend to rest; the state becomes `rest, uncocked` and the
+// lever can cock again. No bolt: the dry fire's run, then a display-only settle marked "not modelled". Lever not stowed
+// at the break: no shot, a marker (no model). "Load bolt" follows the timeline's rule (toy pack part=bolt_rail).
+// TOY-LOADS: with the effort colours on, every drawn frame builds the load vector the models give in the state you hold
+// (loads.js PLAY_LOADS: the model's own load, a marked quasi-static stand-in, or nothing), picks the rows by the contact
+// state (loads.js applies) and evaluates them (u = k |load|^n / allowable, the answer's rows); the peak since the reset
+// is kept every drawn frame; the viewer's EffortView draws the block at the read-out tick (10 Hz).
+// TOY-POLISH: the finishing pass (polish_play.js): a 44 px touch pad on the lever (input.js), the phone layout of the
+// strip and the gauges (toy.css), keys (Escape lets go, R resets, the timeline's keys stopped while Play is on), a
+// first-use hint, the haptic tick (?haptic=1), a session saved and replayed from its event lists, and a link that
+// carries the start point and Play's settings. No number changes.
 
 import { ToyCore, FrameLoop, firstDifference, clone } from "./core.js";
 import { leverTables, cockingTable, newRow, sampleRow } from "./tables.js";
@@ -31,6 +44,11 @@ import { TriggerGauge } from "./trigger_gauge.js";
 import { setTriggerPoses, setFinger, clearFinger, REPLAY_SRC } from "./trigger_live.js";
 import { perf as prof } from "../perf.js";
 import { scriptFrame } from "./perf_play.js";
+import { ShotPlay, shotConstants, shotHudData, keyOf, label as boltLabel, BLOCKED } from "./shot_play.js";
+import { SLOWMO, DEFAULT_SLOWMO, EA_KN } from "../shot.js";
+import { renderHud, checksSummary } from "../hud.js";
+import { wireKeys, Hint, Haptic, hapticWanted, store, HAPTIC_KEY, STARTS, SESSION_KIND, SESSION_V, encodeSession, decodeSession, playLink, denom, factorFrom } from "./polish_play.js";
+import { LoadVector, LivePeaks, latchWindow, BOW_LOADS, putBowRow, playState, rowsOn, evaluate, liveBlock, shotPointLoads, MARK_FLIGHT, MARK_HELD, MARK_STATIC_FRICTION } from "./loads.js";
 
 export const LEVER_H_S = 50e-6; // the lever's fixed substep (TOY_PLAN section 5; the lever pack's constants.h_s)
 export const MAX_SUBSTEPS_PER_FRAME = 2000; // 0.1 s of toy time per frame; past it the clock slows (chip shows it)
@@ -59,7 +77,9 @@ const NOTE_WHY = `Play, step 3: drag the lever and let go. The lever is a live m
   to the stow stop and the bow is cocked. The trigger is live (one coordinate, fixed 10 µs steps, toy pack
   part=trigger): grab it and pull; while the nut holds the string, the string pushes it back through the nut and the
   sear (latch_contact's statics, friction assumed), with nothing latched it has its spring alone. Past the break the nut
-  and sear replay TRIG-STOPS' release model (a separate model). Not live yet: the shot.`;
+  and sear replay TRIG-STOPS' release model (a separate model). Past the break the shot fires: the shot sim's own run for
+  the loaded bolt (toy pack part=shot: BAL-03 shot_dynamics, then ringdown.py), replayed in slow motion; no bolt is a dry
+  fire. After the run the bow comes to rest (a marked display blend), the bow is uncocked and the lever can cock again.`;
 const LATCH_NOTES = {
   sweep: `Turned back before the sear got in front of the nut: the string, coming back with the carriage, pushes the nut
     open again (the toy pack's reversal rule, from runs of latch_contact). While the nut sweeps the sear (and the
@@ -85,16 +105,65 @@ const NOTE_STOP = `The stop itself is not modelled: the lever arrives at the sto
 
 // TOY-TRIG: what plays after the break (the strip's marker)
 const NOTE_SHOT = (f, R) => `The sear has let the nut go (the break${f && f.record.blocked ? `; <b>${f.record.blocked}</b>: the lever was not
-  stowed` : ""}). What you see now is a <b>separate model</b>: TRIG-STOPS' release model (nut, sear and string, rigid bodies,
-  frictionless, ${R.rr.bolt_gr} gr bolt assumed) replayed at 1/400 speed: the sear reaches its stop
-  ${R.events.sear_stop_ms.toFixed(2)} ms and the nut ${R.events.nut_stop_ms.toFixed(2)} ms after the break. It is not coupled
-  to the shot, and <b>the shot is not in this build yet</b>: the string stays where the nut held it. From the break on the
-  lever and the latch do not respond; the trigger itself stays live against its spring. Reset or Cocked starts again.`;
+  stowed, so the carriage is still in the string's path. <b>No model exists for that case</b> (no sim runs a shot into the
+  carriage): the shot does not start, the string stays where the nut held it. Reset or Cocked starts again` : ""}). The nut
+  and sear opening is a <b>separate model</b>: TRIG-STOPS' release model (nut, sear and string, rigid bodies, frictionless,
+  ${R.rr.bolt_gr} gr bolt assumed), played on the shot's clock: the sear reaches its stop ${R.events.sear_stop_ms.toFixed(2)} ms and
+  the nut ${R.events.nut_stop_ms.toFixed(2)} ms after the break. The shot sim releases the string instantly; the release model
+  estimates the opening's own cost at about -0.010 of efficiency (assumed), not in the shot's numbers. From the break on
+  the lever and the latch do not respond; the trigger itself stays live against its spring.`;
+const NOTE_SEAM = (s) => `The release seam, as on the timeline (TWIN-SMOOTH): two models of the same latched bow. draw_force's
+  latched state (what Play holds while cocked) and the shot sim's start differ by ${s ? `${Math.abs(s.nock_mm).toFixed(3)} mm of
+  string and ${Math.abs(s.cam_deg).toFixed(2)}° of cam` : "a fraction of a millimetre"}. The drawn string, bow and bolt are blended from one to the
+  other inside the shot sim's own slack interval (release to the string's first tension, ${s ? s.slack_ms.toFixed(3) : "–"} ms), where
+  the string carries no load. Display only: every number shown is the replay's.`;
+const NOTE_END = (dry, P) => dry
+  ? `Dry fire: the baked run ends at ${(P.tEnd_s * 1e3).toFixed(2)} ms, where the model stops being valid
+  (${P.pack.headline.ring_summary?.stop_reason_text || "its stop rule"}). <b>The bow's motion after that point is not modelled</b>:
+  ${String(P.pack.manifest.not_modelled_after_end).replace(/\s*Play holds the last state and marks it\.?/, "")} What you see after it is a display-only blend to the rest state, not a result.`
+  : `The ring-down's run ends at ${(P.tEnd_s * 1e3).toFixed(1)} ms (${P.pack.headline.ring_summary?.stop_reason_text || "its stop rule"}). From
+  there to the rest state the drawing is a display blend (not a sim), like the timeline's loop back. ${P.pack.manifest.settle_note}.`;
+const NOTE_EFF = (P) => `Efficiency per shot: the shot sim's own number. BAL-03 is lumped, an <b>upper estimate</b>
+  (SHOT-FLEX: limb modes, distributed string, axle friction, hysteresis; best estimate 0.04-0.08 lower; nothing measured).
+  The sim releases the string instantly; the latch's opening (TRIG-STOPS' release model) is estimated to cost about
+  -0.010 of efficiency (assumed), not included. ${P ? `Pack: ${P.src}.` : ""}`;
+const NOTE_LOAD = (L) => !L.latched
+  ? `No bolt can go on the rail: the bow is not cocked (the string is not held by the nut). Cock it first.`
+  : L.clr === null
+    ? `The carriage is in the bolt's place: the lever is on the straight slots, the carriage still in the string's path
+      (the bolt goes on the rail only in the stow range, the timeline's rule).`
+    : `The carriage is in the bolt's place: its plate is ${L.clr.toFixed(2)} mm from the string at brace here, less than the
+      bolt shaft's radius ${L.R} mm (stow_kinematics' clearance and cycle_smooth.BOLT_SHAFT_R_MM, the timeline's rule). Push
+      the lever further toward the stow stop.`;
 
-async function getJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res.json();
+// TOY-PLAY-FIX: a pack the server bakes in the background answers 202 {status: "baking", elapsed_s, expected_s,
+// retry_after_s} until it is on disk: ask again, say how far it is (progress), and give up with a clear error after
+// PACK_WAIT_S (or twice the expected bake time, if longer). A failed bake answers 500 with its reason. onWait(what,
+// state) is told each 202 and onWait(what, null) when the pack has come (several packs may bake at once).
+export const PACK_WAIT_S = 1800;
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+async function getPack(url, what, onWait = () => {}) {
+  const t0 = performance.now();
+  for (;;) {
+    const res = await fetch(url);
+    if (res.status !== 202) {
+      if (!res.ok) {
+        let why = `HTTP ${res.status}`;
+        try {
+          why = (await res.json()).detail || why;
+        } catch (_) { /* not JSON */ }
+        throw new Error(`the ${what} tables: ${why}`);
+      }
+      onWait(what, null);
+      return res.json();
+    }
+    const st = await res.json();
+    const waited = (performance.now() - t0) / 1000;
+    const limit = Math.max(PACK_WAIT_S, 2 * (st.expected_s || 0));
+    if (waited > limit) throw new Error(`the ${what} tables were still being baked after ${mmss(waited)} (server: ${st.by || "?"})`);
+    onWait(what, { ...st, elapsed_s: st.elapsed_s ?? waited });
+    await new Promise((r) => setTimeout(r, 1000 * Math.min(10, Math.max(0.5, st.retry_after_s || 2))));
+  }
 }
 
 // api: { S, host, canvas, camera, controls, pickAt, draw, setU, applyLive, useLive, endLive, build }
@@ -102,8 +171,22 @@ export async function enterPlay(api) {
   const { S } = api;
   if (S.contract?.kind !== "v1" || !S.payload?.samples?.length) throw new Error("Play needs the build's contract v1 timeline");
   const b = encodeURIComponent(api.build || "");
-  const [pack, lpack, latchPack, tpack, tlpack] = await Promise.all([getJson(`/api/twin/toy_pack?build=${b}&part=cocking`), getJson(`/api/twin/toy_pack?build=${b}&part=lever`),
-    getJson(`/api/twin/toy_pack?build=${b}&part=latch`), getJson(`/api/twin/toy_pack?build=${b}&part=trigger`), getJson(`/api/twin/toy_pack?build=${b}&part=trigger_loads`)]);
+  const progress = api.progress || (() => {});
+  // one 'preparing' line for every pack still baking: their names, the longest elapsed and the longest expected time
+  const waiting = new Map();
+  const onWait = (what, st) => {
+    if (st) waiting.set(what, st);
+    else waiting.delete(what);
+    if (!waiting.size) return;
+    const names = [...waiting.keys()];
+    const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
+    const el = Math.max(...[...waiting.values()].map((q) => q.elapsed_s || 0));
+    const ex = Math.max(...[...waiting.values()].map((q) => q.expected_s || 0));
+    progress(`Play: preparing… baking the ${list} tables on the server (once per build): ${mmss(el)}${ex ? ` of about ${mmss(ex)}` : ""}`);
+  };
+  const pk = (part, what) => getPack(`/api/twin/toy_pack?build=${b}&part=${part}`, what, onWait);
+  const [pack, lpack, latchPack, tpack, tlpack, railPack] = await Promise.all([pk("cocking", "cocking"), pk("lever", "lever"),
+    pk("latch", "latch"), pk("trigger", "trigger"), pk("trigger_loads", "trigger load"), pk("bolt_rail", "bolt rail")]);
   const lever = pack.manifest.lever;
   const linkage = makeLinkage(lever, pack.tables.stow);
   const P = leverTables(lpack);
@@ -175,6 +258,53 @@ export async function enterPlay(api) {
   let tevSeen = 0;
   let trigSynced = 0; // the live trigger angle last handed to the latch's catch rule (deg)
 
+  // ---------------------------------------------------------------- TOY-SHOT: the bolt rail, the packs, the shot
+  const rail = (() => {
+    const tab = railPack.tables.clearance;
+    return { xs: Float64Array.from(tab.x.values), c: Float64Array.from(tab.columns.clearance_mm.values), R: railPack.manifest.bolt_shaft_r_mm.value };
+  })();
+  // stow_kinematics' clearance at a rear-pin x: linear between the sim's samples; null outside them (straight slots)
+  const clearanceAt = (xR) => {
+    const xs = rail.xs, n = xs.length;
+    if (!(xR >= xs[0] && xR <= xs[n - 1])) return null;
+    let lo = 0, hi = n - 1;
+    while (hi - lo > 1) {
+      const m = (lo + hi) >> 1;
+      if (xs[m] <= xR) lo = m;
+      else hi = m;
+    }
+    return rail.c[lo] + ((rail.c[hi] - rail.c[lo]) * (xR - xs[lo])) / (xs[hi] - xs[lo]);
+  };
+  const eaOpts = (S.shot?.eaOptions || EA_KN).slice();
+  const sel = { gr: S.shot?.req?.bolt_gr ?? 250, ea: S.shot?.req?.ea_kN ?? eaOpts[0] };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const shot = new ShotPlay({
+    constants: shotConstants(S.payload, live.bowGeo.limbs), latched: latchedTs, rest: base, slow0: 1 / DEFAULT_SLOWMO,
+    fetchPack: async (gr, ea) => {
+      const url = `/api/twin/toy_pack?build=${b}&part=shot&bolt_gr=${gr === null ? "dry" : Math.round(gr)}&ea_kN=${ea}`;
+      for (;;) {
+        const res = await fetch(url);
+        if (res.status === 202) {
+          await sleep(2000);
+          continue;
+        }
+        if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+        const j = await res.json();
+        j.cache = res.headers.get("X-Toy-Shot-Cache");
+        return j;
+      }
+    },
+  });
+  const SHOT_SLOWS = SLOWMO.map((x) => 1 / x);
+  shot.onArrive = () => {
+    loadShown = null; // the bolt chip and the Load control say it at the next draw
+    drawn = null;
+  };
+  let postShot = null; // nut and sear where the release replay left them after a shot, until the lever is grabbed again
+  let shotNow = null; // what the last drawn frame showed of the shot
+  let endMark = null; // { dry, key }: the end marker of the last run (kept until Reset / Cocked / the next break)
+  const restDone = []; // a record per finished shot (tests)
+
   // ---------------------------------------------------------------- strip (replaces the timeline bar, same height)
   const foot = document.querySelector("footer.timeline");
   const tlrow = foot?.querySelector(".ws-tl-row");
@@ -200,11 +330,21 @@ export async function enterPlay(api) {
     <span class="badge" id="toy-chip-phys" title="physics time per frame (measured on this machine, mean over the last second)">phys –</span>
     <button type="button" class="badge" id="toy-chip-lite" title="lite drawing: the FE display's lite detail level and a pixel ratio of 1 (no number changes); turns itself on when frames stay over 20 ms for 2 s (click: on / off)">lite off</button>
     <span class="badge" id="toy-chip-bolt" title="bolt on the rail">bolt: none</span>
+    <button type="button" class="va-ib" id="toy-load" title="put the chosen bolt on the rail (only where the carriage is out of its way: the timeline's rule); click again to take it off">Load bolt</button>
+    <button type="button" class="toy-why toy-mark" id="toy-load-mark" hidden aria-expanded="false" title="why no bolt can go on the rail now">?</button>
+    <input type="range" id="toy-bolt-gr" min="100" max="600" step="1" value="250" title="bolt weight in whole grains (154 / 250 / 400: the designed bolts); each weight is its own run of the shot sim" style="width:84px;vertical-align:middle">
+    <span class="badge" id="toy-bolt-out" title="the chosen bolt (whole grains)">250 gr</span>
+    <button type="button" class="badge" id="toy-chip-ea" title="string EA of the shot (assumed; click: change it)">EA</button>
+    <button type="button" class="badge" id="toy-chip-stime" title="slow motion of the shot: the chosen factor to the end of BAL-03's run, then eased to 1/20 through the ring-down (click: change it)">launch time 1/400×</button>
+    <span class="badge fail" id="toy-chip-dry" hidden title="no bolt on the string: the dry fire's run (shot_dynamics dry fire + ringdown.py)">DRY FIRE: no bolt on the string</span>
+    <button type="button" class="toy-why toy-mark" id="toy-seam-mark" hidden aria-expanded="false" title="the release seam (display blend)">≈</button>
+    <button type="button" class="toy-why toy-mark" id="toy-end-mark" hidden aria-expanded="false" title="after the run">!</button>
     <button type="button" class="toy-why" id="toy-why" aria-expanded="false" title="what is live in Play">?</button>
     <span class="toy-sp"></span>
     <button type="button" class="va-ib" id="toy-reset" title="back to rest (stowed): a teleport, not a motion">Reset</button>
     <button type="button" class="va-ib" id="toy-half" title="the lever held at half draw by the hand: a teleport, not a motion">Half draw</button>
     <button type="button" class="va-ib" id="toy-cocked" title="cocked: latched, the nut holds the string, lever stowed (a teleport, not a motion)">Cocked</button>
+    <button type="button" class="va-ib" id="toy-ready" title="ready to shoot: cocked, lever stowed, the chosen bolt on the rail (a teleport, not a motion)">Ready</button>
     <button type="button" class="va-ib" id="toy-leave" title="back to the timeline">Timeline</button>
     <div class="toy-note" id="toy-note" hidden></div>`;
   if (tlrow) tlrow.style.display = "none"; // the page CSS sets display on it: [hidden] would not hide it
@@ -219,7 +359,35 @@ export async function enterPlay(api) {
     note.hidden = !open;
     btn.setAttribute("aria-expanded", String(open));
   };
-  $("toy-why").addEventListener("click", () => toggleNote("why", NOTE_WHY, $("toy-why")));
+  // TOY-POLISH: the "?" note also holds Play's tools (behind the click: nothing new is always visible)
+  const whyHtml = () => `${NOTE_WHY}<div class="toy-tools">
+    <button type="button" class="va-ib" id="toy-save" title="download this Play session (its event lists and final state) as a file">Save session</button>
+    <label class="va-ib" id="toy-replay-lbl" title="replay a saved session from its event lists">Replay session…<input type="file" id="toy-replay-file" accept=".json,application/json" hidden></label>
+    <button type="button" class="va-ib" id="toy-link" title="a link to Play at this start point with these settings (nothing else)">Copy link</button>
+    ${haptic.available ? `<label title="a 12 ms vibration at the catch and at the break (changes no number)"><input type="checkbox" id="toy-haptic"${haptic.on ? " checked" : ""}> haptic tick</label>` : ""}
+    <span id="toy-tool-out" class="muted"></span></div>`;
+  $("toy-why").addEventListener("click", () => toggleNote("why", whyHtml(), $("toy-why")));
+  note.addEventListener("click", (e) => {
+    const id = e.target?.id;
+    if (id === "toy-save") saveSessionFile();
+    else if (id === "toy-link") copyLink();
+  });
+  note.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t?.id === "toy-haptic") {
+      haptic.on = !!t.checked;
+      store.set(HAPTIC_KEY, haptic.on ? "1" : "0");
+    } else if (t?.id === "toy-replay-file" && t.files?.[0]) {
+      t.files[0].text().then((txt) => {
+        const r = replaySession(txt, { apply: true });
+        toolSay(r.lever === null && r.trigger === null ? `replayed: ${r.steps.lever} + ${r.steps.trigger} steps, the saved final state bit for bit` : `replayed, but it differs from the saved state (${r.lever || r.trigger})`);
+      }).catch((err) => toolSay(`could not replay: ${err.message || err}`));
+    }
+  });
+  const toolSay = (t) => {
+    const o = note.querySelector("#toy-tool-out");
+    if (o) o.textContent = t;
+  };
   $("toy-stop-mark").addEventListener("click", () => toggleNote("stop", NOTE_STOP, $("toy-stop-mark")));
   let latchMarks = [];
   $("toy-latch-mark").addEventListener("click", () => toggleNote("latch", latchNote(latchMarks, core.state.parts.latch, LP), $("toy-latch-mark")));
@@ -228,7 +396,25 @@ export async function enterPlay(api) {
     tloop.setSlow(TRIG_SLOWS[(i + 1) % TRIG_SLOWS.length]);
     shownTTime = null;
   });
-  $("toy-shot-mark").addEventListener("click", () => toggleNote("shot", NOTE_SHOT(fired, RR), $("toy-shot-mark")));
+  $("toy-shot-mark").addEventListener("click", () => toggleNote("shot", NOTE_SHOT(lastFired, RR), $("toy-shot-mark")));
+  // TOY-SHOT: the bolt, the EA, the shot's time scale and its markers
+  $("toy-load").addEventListener("click", () => toggleLoad());
+  $("toy-load-mark").addEventListener("click", () => toggleNote("load", NOTE_LOAD(loadRule()), $("toy-load-mark")));
+  $("toy-bolt-gr").value = String(sel.gr);
+  $("toy-bolt-out").textContent = `${sel.gr} gr`;
+  $("toy-bolt-gr").addEventListener("input", () => ($("toy-bolt-out").textContent = `${$("toy-bolt-gr").value} gr`));
+  $("toy-bolt-gr").addEventListener("change", () => selectBolt(Number($("toy-bolt-gr").value)));
+  $("toy-chip-ea").textContent = `EA ${sel.ea} kN`;
+  $("toy-chip-ea").addEventListener("click", () => setEa(eaOpts[(eaOpts.indexOf(sel.ea) + 1) % eaOpts.length]));
+  $("toy-chip-stime").addEventListener("click", () => {
+    const i = SHOT_SLOWS.indexOf(shot.slow0);
+    shot.slow0 = SHOT_SLOWS[(i + 1) % SHOT_SLOWS.length];
+    shownSTime = null;
+  });
+  $("toy-seam-mark").addEventListener("click", () => toggleNote("seam", NOTE_SEAM(shot.seam(shot.pack() || lastPack)), $("toy-seam-mark")));
+  $("toy-end-mark").addEventListener("click", () => toggleNote("end", endMark ? NOTE_END(endMark.dry, endMark.P) : "", $("toy-end-mark")));
+  let lastFired = null; // the last break (its marker keeps explaining it after the run)
+  let lastPack = null;
   $("toy-chip-time").addEventListener("click", () => {
     const i = SLOW_FACTORS.indexOf(loop.slow);
     loop.setSlow(SLOW_FACTORS[(i + 1) % SLOW_FACTORS.length]);
@@ -240,6 +426,8 @@ export async function enterPlay(api) {
 
   // ---------------------------------------------------------------- the live sample into the Animator
   api.useLive(live.payload);
+  // TOY-LOADS: Play's effort block from here on (empty until the first drawn frame evaluates it: grey, never the timeline's)
+  if (api.liveEffort) api.liveEffort({ live: true, samples: [{}], sample_rows: [{}], peaks: {}, peak_rows: {}, governing: null });
   let pl = null;
   let drawn = null; // what is on screen: nothing is re-placed or redrawn while the lever stands still
   const gaugeV = { F: 0, onHooks: false, qsPull: 0, qsReturn: 0, why: null, note: null };
@@ -284,6 +472,7 @@ export async function enterPlay(api) {
   };
   let hud = null; // what the last drawn frame has to show: { theta, held, holder, latch, marks }
   let thud = null; // TOY-TRIG: the trigger's read-out of the last drawn frame: { show, g }
+  let shud = null, lastHud = null; // TOY-SHOT: the shot's HUD rows of the last drawn frame (hud.js layout), written at the tick
   // TOY-TRIG: the trigger's screen point (the centre of its meshes' bounding box), relative to the host
   const trigScreen = () => {
     const r = tgrab.rect();
@@ -297,7 +486,9 @@ export async function enterPlay(api) {
     lastTick = now;
     ticks++;
     if (hud) {
-      gauge.place(gripScreen());
+      const gs = gripScreen();
+      gauge.place(gs);
+      if (hint.shown) hint.place(gs, api.host);
       gauge.update(gaugeV, now, true);
       setText("toy-chip-lever", `lever ${hud.theta.toFixed(1)}° · ${hud.held ? "hand" : "free"}`);
       setText("toy-chip-holder", `string: ${hud.holder === "hooks+nut" ? "hooks + nut" : hud.holder}`);
@@ -305,8 +496,28 @@ export async function enterPlay(api) {
       $("toy-chip-latch").dataset.state = hud.latch;
       latchMarks = hud.marks;
       $("toy-latch-mark").hidden = hud.marks.length === 0;
-      setText("toy-chip-bow", `string ${live.sample.scalars.string_force_N.value.toFixed(1)} N`);
+      const sfN = live.sample.scalars.string_force_N;
+      setText("toy-chip-bow", sfN ? `string ${sfN.value.toFixed(1)} N` : `string: free (Tp ${live.sample.scalars.Tp_N?.value?.toFixed(1) ?? "–"} N per half)`);
       hud = null;
+    }
+    if (shud) {
+      const el = document.getElementById("hud-body");
+      if (el) {
+        renderHud(el, { ...shud, checks: checksSummary(S.run?.checks), n_checks: (S.run?.checks || []).length });
+        const tag = el.querySelector('tr[data-hud="efficiency"] td.tag');
+        if (tag) {
+          const mk = document.createElement("button");
+          mk.type = "button";
+          mk.className = "toy-why toy-mark";
+          mk.id = "toy-eff-mark";
+          mk.title = "how far to trust the efficiency";
+          mk.textContent = "≈";
+          mk.addEventListener("click", () => toggleNote("eff", NOTE_EFF(shot.pack() || lastPack), mk));
+          tag.append(" ", mk);
+        }
+      }
+      lastHud = shud;
+      shud = null;
     }
     if (thud) {
       tgauge.place(thud.show ? trigScreen() : null);
@@ -326,7 +537,9 @@ export async function enterPlay(api) {
     const tp = tcore.state.parts.trigger, tq = tcore.prev.parts.trigger;
     const phi = tq.x + (tp.x - tq.x) * talpha; // the trigger drawn between its last two states
     const tRep = fired ? fired.tReplay_ms : -1;
-    const sig = `${theta}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}`;
+    const sr = shot.run;
+    feel(); // TOY-POLISH: the haptic tick at the catch (the latch's events since the last frame)
+    const sig = `${theta}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${!!postShot}`;
     lastDrew = false;
     if (!force && sig === drawn) return;
     drawn = sig;
@@ -342,7 +555,10 @@ export async function enterPlay(api) {
       view = latchView(LP, lt); // the latch at the state (a pose has no in-between either: drawn at the last step)
       let share = 1; // the carriage's share of the string's force (the hand-over), scales the quasi-static hand values
       gaugeV.why = gaugeV.note = null;
-      if (holder === "nut") {
+      const shotDraws = fired && shot.run && (shot.run.phase === "run" || shot.run.phase === "settle") && shot.pack();
+      if (shotDraws) {
+        // the shot draws the bow below
+      } else if (holder === "nut") {
         live.setBowHeld(latchedTs, "the nut holds the string: the build's latched state, as the timeline's stow segment holds it");
         gaugeV.why = "string on the nut";
         gaugeV.note = NOTE_NUT;
@@ -361,12 +577,21 @@ export async function enterPlay(api) {
       gaugeV.qsReturn = onHooks ? row[hooksT.cols.return_hand_N.off] * share : 0;
       live.setHand({ F, gripMm, qsPull: gaugeV.qsPull, qsReturn: gaugeV.qsReturn, qsSrc: share === 1 ? qsSrc : `${qsSrc} x the hand-over's carriage share (statics linear in the load)`, onHooks });
       live.setLatch(view, { holder: holder === "nut" ? "nut" : holder === "brace" ? "brace" : "carriage", hoPhase: lt.searIn ? (holder === "hooks" ? "carriage" : holder === "hooks+nut" ? "carriage+nut" : "nut") : null, tmm: lt.t });
+      // TOY-SHOT: from the break on (shot running or settling) the bow, string and bolt are the replay's
+      shotNow = fired ? shot.write(live) : null;
+      if (shotNow) {
+        const P = shot.pack();
+        shud = shotHudData(P, shotNow.r, shotNow.b, shotNow.t);
+      }
       thud = trigLive(phi, tp, view);
+      if (api.liveEffort && api.effortOn()) liveLoads(p, lt, holder, onHooks, share, phi, tp, view);
     });
     lastView = view;
+    placeBoltMesh();
+    syncLoad();
     // TOY-PERF: the fast path (only what moved is placed, the bow only when it changed) and, in the frame loop, the
     // render in this same frame; a forced redraw after something else changed the scene takes the full update
-    api.applyLive(live.payload, fullNext ? null : { fast: true, now: inFrame });
+    api.applyLive(live.payload, fullNext ? null : { fast: true, now: inFrame && !queueDraw });
     fullNext = false;
     hud = { theta, held: p.held, holder, latch: lt.cocked ? "cocked" : lt.latch, marks: view.marks };
     prof.time("toy.hud", () => hudTick(now, force));
@@ -383,7 +608,8 @@ export async function enterPlay(api) {
     if (fired) {
       const r = replayAt(RR, fired.tReplay_ms);
       setTriggerPoses(live, { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: fired.latchAt.sear_deg - r.sear_open, trigger_deg: phi }, "replay");
-    } else if (lat && phi > 0) setTriggerPoses(live, trigPose(TT, phi), "creep");
+    } else if (postShot && core.state.parts.latch.holder === "brace") setTriggerPoses(live, { nut_deg: postShot.nut_deg, sear_deg: postShot.sear_deg, trigger_deg: phi }, "replay");
+    else if (lat && phi > 0) setTriggerPoses(live, trigPose(TT, phi), "creep");
     else if (!lat && phi > 0) setTriggerPoses(live, { trigger_deg: phi }, "spring");
     if (active) setFinger(live, { F: Fnow, rMm, qs: ld ? ld.finger_N : null, latched: lat, phiDeg: phi });
     else clearFinger(live);
@@ -393,6 +619,76 @@ export async function enterPlay(api) {
     return { show: active, g: { F: Fnow, latched: tp.latched, broken: tp.broken, qsPull: ld ? ld.finger_N : null, qsReturn: lr ? lr.finger_N : null, springN: TT.springN, x: phi, state } };
   }
   let lastTrig = null;
+
+  // ---------------------------------------------------------------- TOY-LOADS: the effort rows, live
+  const LV = new LoadVector();
+  const peaks = new LivePeaks();
+  const W = latchWindow(latchedTs) ?? LP.near; // latch_contact's travel window (loads.js latchWindow)
+  const onRow = (r) => r.point_result === "shot_dynamics";
+  let lastEff = null;
+  function liveLoads(p, lt, holder, onHooks, share, phi, tp, view) {
+    const E = S.payload.effort;
+    const V = LV.clear();
+    const sr = shot.run;
+    const blocked = !!fired?.record?.blocked;
+    const shotClock = !!fired && !blocked && !!sr && (sr.phase === "run" || sr.phase === "settle");
+    const leverFree = !p.held;
+    let regime;
+    if (fired) {
+      const Pk = shot.pack();
+      if (shotNow && Pk && (sr.phase === "run" || !Pk.dry)) {
+        regime = sr.phase === "run" ? "shot running" : "shot's last record (display settle to rest)";
+        const r = shotNow.r, b = shotNow.b, src = `toy pack part=shot (${Pk.src})`;
+        V.put("Tp_N", r.Tp_N, `${src}: Tp`).put("Ts_N", r.Ts_N, `${src}: Ts`);
+        V.put("axle_N", r.pin_N, `${src}: the cam on its axle pin (pin_N)`).put("clamp_N", r.clamp_N, `${src}: the tip on the limb (clamp_N)`);
+        V.put("limb_strain_pct", b.limb_strain_pct, `${src}: bow table on beta`, { basis: b.past_brace_held ? "held" : "derived" });
+      } else regime = blocked ? "break blocked: no model" : sr?.phase === "wait" ? "shot pack computing" : "dry fire's end: no model";
+    } else if (holder === "brace") {
+      regime = "string at brace";
+      V.fromSample(base, BOW_LOADS);
+    } else if (holder === "nut") {
+      regime = "nut holds the string";
+      V.fromSample(latchedTs, [...BOW_LOADS, "nut_string_N"]);
+      const lat = tp.latched && !tp.broken;
+      if (lat && phi === 0 && tp.w === 0 && !tp.held) V.fromSample(latchedTs, ["N_ns_N", "N_st_N"]); // at rest: latch_contact's own
+      else if (lat) {
+        const sense = tp.w > 0 ? "pull" : tp.w < 0 ? "return" : "pull";
+        const ld = trigLoads(TT, phi, Flat, sense);
+        const o = { mark: tp.w === 0 ? MARK_STATIC_FRICTION : null };
+        V.put("N_ns_N", ld.N_ns, `toy pack part=trigger_loads at ${phi.toFixed(3)} deg, ${sense} sense (latch_contact statics)`, o);
+        V.put("N_st_N", ld.N_st, `toy pack part=trigger at ${phi.toFixed(3)} deg, ${sense} sense (latch_contact statics)`, o);
+      }
+    } else if (onHooks) {
+      regime = `${holder === "hooks" ? "string on the hooks" : "hand-over (hooks + nut)"}, lever ${leverFree ? "free" : "held"}`;
+      const mark = leverFree ? MARK_FLIGHT : null;
+      putBowRow(V, hooksT, holder === "hooks+nut" ? row2 : row, `toy pack part=cocking at the ${holder === "hooks+nut" ? "hand-over's Tp" : "rear-pin x"}`, mark);
+      if (holder === "hooks") V.put("hook_N", row[hooksT.cols.string_force_N.off], "toy pack part=cocking: string on the hooks", { mark });
+      else {
+        V.put("hook_N", view.F_carriage_N, "toy pack part=latch: STR-HAND split, carriage share");
+        V.put("nut_string_N", view.F_nut_N, "toy pack part=latch: STR-HAND split, nut share");
+      }
+      if (!leverFree) {
+        V.put("hand_N", p.tau / P.grip_m, "toy lever model: hand torque / grip radius (the hand spring, live)");
+        const qp = row[hooksT.cols.pull_hand_N.off] * share, qr = row[hooksT.cols.return_hand_N.off] * share;
+        const F = p.tau / P.grip_m;
+        const sense = p.v > 0 ? "pull" : p.v < 0 ? "return" : F >= 0.5 * (qp + qr) ? "pull" : "return";
+        const c = (k) => row[hooksT.cols[`${sense}_${k}`].off] * share;
+        const src = `toy pack part=cocking: carriage_statics ${sense} sense${share !== 1 ? " x the carriage's share" : ""}`;
+        V.put("midarm_N", c("C_N"), src, { mark: MARK_HELD }).put("slot_front_N", c("N1_N"), src, { mark: MARK_HELD }).put("slot_rear_N", c("N2_N"), src, { mark: MARK_HELD });
+      }
+    } else regime = "no load";
+    const st = playState({ holder, t: lt.t, W, searIn: lt.searIn, fired: !!fired, blocked, shotRunning: shotClock, dry: sr?.dry, trigHeld: tp.held, trigDeg: phi });
+    const res = evaluate(E, V.L, rowsOn(st));
+    const what = `${regime}${fired && shotNow ? `, t ${(shotNow.t * 1e3).toFixed(3)} ms` : `, lever ${core.state.parts.lever.x.toFixed(2)} deg, trigger ${phi.toFixed(3)} deg`}`;
+    peaks.keep(res, { kind: "play", what });
+    if (shotClock && shot.pack()) {
+      const Pk = shot.pack();
+      const pt = shotPointLoads(Pk.pack.headline.row, shotNow ? shotNow.t * 1e3 : 0, `toy pack part=shot (${Pk.src})`);
+      if (Object.keys(pt).length) peaks.keep(evaluate(E, pt, onRow), { kind: "play", what: `shot_dynamics run maxima (${Pk.src})`, sim: "shot_dynamics" });
+    }
+    lastEff = { state: st, regime, loads: V.L, block: liveBlock(res, peaks, st) };
+    later("toy-effort", () => api.liveEffort(lastEff.block));
+  }
 
   const reassert = () => {
     drawn = null;
@@ -405,8 +701,15 @@ export async function enterPlay(api) {
   let raf = 0;
   let paused = false; // tests drive frames with their own clock (toy.frame(dt))
   let testNow = 0;
+  // TOY-SHOT: a test's scripted frames may queue the GPU draw (the page's coalesced draw: one render when the test's call
+  // returns) instead of rendering each frame in place. Measured 12-18 on the headless software renderer with the PC at
+  // 100 % CPU: single draws of an unchanged scene (273 calls, 267k triangles, the same 24 buffer updates every frame, no
+  // new program or texture) blocked 1 to 144 s inside drawElements, hundreds of scripted frames per call. Everything a
+  // test reads (sample, HUD, state, scene placement) is computed before the draw; the page's own clock never sets it.
+  let queueDraw = false;
   let shownTime = "time 1×";
   let shownTTime = null;
+  let shownSTime = null;
   let evSeen = 0;
   const perf = { sum: 0, n: 0, max: 0, shownAt: 0, last: 0, meanMs: null, substeps: 0 };
   // how far the lever went since the last grab (for the tests: a released lever flies on, so its angle after a
@@ -441,7 +744,7 @@ export async function enterPlay(api) {
     const lat = lt.holder === "nut" && !!lt.searIn;
     let will = tp.latched;
     for (const e of tcore.queue) if (e.kind === "load") will = e.latched; // a load change already queued
-    if (!fired && will !== lat) tcore.push({ kind: "load", part: "trigger", latched: lat });
+    if (!fired && will !== lat) tcore.push({ kind: "load", part: "trigger", latched: lat, ...(lat && tp.broken ? { rearm: true } : {}) });
     if (!fired && !lat && tp.x !== trigSynced) {
       trigSynced = tp.x;
       core.push({ kind: "trigger", part: "latch", value: tp.x > 0 ? tp.x : null });
@@ -466,14 +769,26 @@ export async function enterPlay(api) {
         blocked: lt.cocked ? null : "carriage in the string path, no model",
         replay: { model: "TRIG-STOPS release_model (separate model)", slow: REPLAY_SLOW },
       };
+      // TOY-SHOT: the shot of the loaded bolt (its pack fetched when it was loaded), the dry fire with none, or nothing
+      // with the carriage in the string's path (no model)
+      const run = shot.start(!!record.blocked, sel.ea);
+      record.shot = run.phase === "blocked" ? { started: false, why: "no model: the carriage is in the string's path" }
+        : { started: true, key: run.key, bolt_gr: run.bolt, dry: run.dry, pack_ready: run.phase === "run", slow: shot.slow0 };
       tcore.happened.push(record);
       fired = { step: e[4], record, latchAt: { nut_deg: at.nut_deg, sear_deg: at.sear_deg }, tReplay_ms: 0 };
+      lastFired = fired;
+      if (!replaying) haptic.tick("break", e[4]); // TOY-POLISH
+      postShot = null;
+      endMark = null;
+      $("toy-end-mark").hidden = true;
       if (lv.held) core.push({ kind: "release", part: "lever" }); // the lever is frozen from here (not stepped)
       later("toy-chip-shot", () => {
         const c = $("toy-chip-shot");
-        c.textContent = `break${record.blocked ? " (blocked: carriage in the string path)" : ""} · shot: not in this build yet`;
+        c.textContent = record.blocked ? "break (blocked: carriage in the string path) · no shot: no model" : `break · shot: ${run.dry ? "dry fire" : `${run.bolt} gr`}, replayed`;
         c.hidden = false;
         $("toy-shot-mark").hidden = false;
+        $("toy-chip-dry").hidden = !(run.dry && !record.blocked);
+        $("toy-seam-mark").hidden = !!record.blocked;
       });
     }
   }
@@ -486,7 +801,15 @@ export async function enterPlay(api) {
       tr = tloop.frame(dt);
     });
     if (tr.n > 0) checkBreak();
-    if (fired) fired.tReplay_ms = Math.min(RR.end, fired.tReplay_ms + Math.min(MAX_FRAME_S, Math.max(0, dt)) * REPLAY_SLOW * 1e3);
+    let done = false;
+    if (fired && shot.run && shot.run.phase !== "blocked") done = shot.frame(Math.min(MAX_FRAME_S, Math.max(0, dt))) === "done";
+    if (fired) {
+      const sr = shot.run;
+      // the nut and sear's release replay on the shot's clock while the shot runs (both start at the break)
+      if (sr && (sr.phase === "run" || sr.phase === "settle")) fired.tReplay_ms = Math.min(RR.end, Math.max(fired.tReplay_ms, sr.t * 1e3));
+      else fired.tReplay_ms = Math.min(RR.end, fired.tReplay_ms + Math.min(MAX_FRAME_S, Math.max(0, dt)) * REPLAY_SLOW * 1e3);
+    }
+    if (done) finishShot();
     const ms = performance.now() - t0;
     track();
     if (r.n > 0 || tr.n > 0) {
@@ -521,6 +844,15 @@ export async function enterPlay(api) {
     if (ttt !== shownTTime) {
       shownTTime = ttt;
       later("toy-chip-ttime", () => ($("toy-chip-ttime").textContent = ttt));
+    }
+    const sf = shot.run && shot.run.phase === "run" ? shot.factor() : shot.slow0;
+    const st = `launch time ${fmtScale(sf)}${shot.run && shot.run.phase === "run" ? " · slow motion" : shot.run && shot.run.phase === "wait" ? " · computing" : ""}`;
+    if (st !== shownSTime) {
+      shownSTime = st;
+      later("toy-chip-stime", () => {
+        $("toy-chip-stime").textContent = st;
+        $("toy-chip-stime").dataset.factor = String(sf);
+      });
     }
     showEvents();
     render(r.alpha, false, now, true, tr.alpha);
@@ -572,12 +904,20 @@ export async function enterPlay(api) {
   leverNodes.meshes = () => (S.anim?.rigid?.lever?.nodes || []).map((p) => p.mesh);
   const grab = wireGrab({
     host: api.host, canvas: api.canvas, camera: api.camera, controls: api.controls, pickAt: api.pickAt, leverNodes, linkage,
+    // TOY-POLISH: a press on the trigger, or in its own hit area, is the trigger's (the lever's pad never takes it)
+    isOther: (node, x, y) => (!!node && tgrab.isTrigger(node)) || tgrab.hits(x, y),
     onGrab: () => {
+      hint.seen(); // TOY-POLISH: the first grab ends the first-use hint for good
+      postShot = null; // TOY-SHOT: from the next cocking on the latch model places the nut and sear again
       core.push({ kind: "grab", part: "lever" });
       reach.start = reach.min = reach.max = core.state.parts.lever.x;
       return core.state.parts.lever.x;
     },
-    onTarget: (t) => (loop.pending = t),
+    // TOY-PLAY-FIX: a pointer target that is not a finite angle (a ray from a canvas of zero size, a degenerate camera)
+    // is dropped: it would make the hand torque, then the lever angle, NaN until a Reset
+    onTarget: (t) => {
+      if (Number.isFinite(t)) loop.pending = t;
+    },
     onRelease: () => {
       // The hand lets go where it last was: a move not yet taken by a frame becomes the target of one last held
       // substep (also when the grab itself is still queued: the gesture ended before any frame ran), then the
@@ -594,7 +934,7 @@ export async function enterPlay(api) {
       core.push({ kind: "release", part: "lever" });
       loop.released();
     },
-    onHover: (on) => (api.canvas.style.cursor = on ? "grab" : ""),
+    onHover: (on) => (api.canvas.style.cursor = on === "grabbing" ? "grabbing" : on ? "grab" : ""),
   });
 
   // TOY-TRIG: the trigger's grab (precision drag: rest to the break spans PRECISION_PX)
@@ -604,6 +944,7 @@ export async function enterPlay(api) {
     host: api.host, canvas: api.canvas, camera: api.camera, controls: api.controls, pickAt: api.pickAt, triggerNodes,
     degPerPx: () => TT.breakDeg / PRECISION_PX,
     onGrab: () => {
+      hint.seen();
       const tp = tcore.state.parts.trigger;
       tcore.push({ kind: "grab", part: "trigger", value: tp.x });
       return tp.x;
@@ -622,11 +963,13 @@ export async function enterPlay(api) {
       tcore.push({ kind: "release", part: "trigger" });
       tloop.released();
     },
-    onHover: (on) => (api.canvas.style.cursor = on ? "grab" : ""),
+    onHover: (on) => (api.canvas.style.cursor = on === "grabbing" ? "grabbing" : on ? "grab" : ""),
   });
 
   function leave() {
     cancelAnimationFrame(raf);
+    unkeys(); // TOY-POLISH: the timeline's keys work again
+    hint.remove();
     grab.unwire();
     tgrab.unwire();
     tgauge.remove();
@@ -639,7 +982,13 @@ export async function enterPlay(api) {
     if (tlrow) tlrow.style.display = "";
     if (tray) tray.style.display = "";
     api.endLive();
+    if (api.liveEffort) api.liveEffort(null); // TOY-LOADS: the timeline's effort block again
+    if (S.shot?.bolt) {
+      S.shot.buildBolt(); // TOY-SHOT: the timeline's own bolt design again (Play may have drawn another)
+      if (S.shot.bolt) S.shot.bolt.group.visible = false;
+    }
     api.setU(u0); // the timeline at the u it had
+    if (api.afterLeave) api.afterLeave(); // TOY-POLISH: and playing again if it was
     document.body.dataset.play = "0";
     const p = new URLSearchParams(location.search);
     if (p.has("play")) {
@@ -649,6 +998,11 @@ export async function enterPlay(api) {
     toy.on = false;
   }
   const doReset = (name) => {
+    lastStart = name; // TOY-POLISH: the start point a link carries
+    peaks.reset(); // TOY-LOADS: the peak since reset
+    live.payload.resetGen = (live.payload.resetGen || 0) + 1; // TOY-2D: the 2D plots' trails start again
+    const ready = name === "ready"; // TOY-SHOT: cocked, stowed, the chosen bolt loaded
+    if (ready) name = "cocked";
     core.push({ kind: "reset", name });
     core.step(1);
     // TOY-TRIG: the trigger back to rest, loaded as the preset says; the break, the replay and the events cleared
@@ -662,6 +1016,21 @@ export async function enterPlay(api) {
     tloop.pending = null;
     fired = null;
     trigSynced = 0;
+    // TOY-SHOT: the run, its markers and the post-shot poses cleared; the loaded bolt follows the preset
+    shot.end();
+    postShot = null;
+    endMark = null;
+    shotNow = null;
+    clearShotSample();
+    shot.unload();
+    $("toy-chip-dry").hidden = true;
+    $("toy-seam-mark").hidden = true;
+    $("toy-end-mark").hidden = true;
+    if (["seam", "end", "eff"].includes(note.dataset.what)) {
+      note.hidden = true;
+      note.innerHTML = "";
+      note.dataset.what = "";
+    }
     pending.delete("toy-chip-shot");
     $("toy-chip-shot").hidden = true;
     $("toy-chip-shot").textContent = "break";
@@ -674,18 +1043,270 @@ export async function enterPlay(api) {
     }
     lm().ev.length = 0; // the events shown are those since the reset
     core.happened.length = 0; // the latch's events too
+    hapSeen = 0;
     evSeen = 0;
     loop.acc = 0;
     loop.scale = 1;
     $("toy-chip-stop").hidden = true;
     $("toy-stop-mark").hidden = true;
     $("toy-latch-mark").hidden = true;
+    loadShown = null;
     render();
+    if (ready) toggleLoad();
   };
   $("toy-leave").addEventListener("click", () => leave());
   $("toy-reset").addEventListener("click", () => doReset("rest"));
   $("toy-half").addEventListener("click", () => doReset("half_draw"));
   $("toy-cocked").addEventListener("click", () => doReset("cocked"));
+  $("toy-ready").addEventListener("click", () => doReset("ready"));
+
+  // ---------------------------------------------------------------- TOY-SHOT: the bolt and the end of a run
+  // The timeline's rule (cycle_adapters _smooth_parts): a bolt on the rail only while the string is latched and the
+  // carriage's clearance to the string at the lever's position is at least the bolt shaft's radius (both from the toy
+  // pack part=bolt_rail: stow_kinematics' samples and cycle_smooth.BOLT_SHAFT_R_MM).
+  function loadRule() {
+    const lt = core.state.parts.latch;
+    const xR = linkage.place(core.state.parts.lever.x).xR;
+    const clr = clearanceAt(xR);
+    const latched = lt.holder === "nut";
+    return { ok: !fired && latched && clr !== null && clr >= rail.R, latched, xR, clr, R: rail.R, fired: !!fired, theta: core.state.parts.lever.x };
+  }
+  let loadShown = null;
+  function syncLoad() {
+    const L = loadRule();
+    // the dry fire's pack, fetched once the string is latched, so a break with no bolt does not fetch at the break
+    if (L.latched && !fired) shot.want(null, sel.ea);
+    const loaded = !!shot.loaded;
+    const comp = loaded && shot.computing(shot.loaded.key);
+    const ready = loaded && shot.packs.has(shot.loaded.key);
+    const sig = `${L.ok}|${loaded}|${comp}|${ready}|${!!fired}|${loaded ? shot.loaded.key : ""}`;
+    if (sig === loadShown) return;
+    loadShown = sig;
+    const btn = $("toy-load");
+    btn.disabled = fired ? true : loaded ? false : !L.ok;
+    btn.textContent = loaded && !fired ? "Unload bolt" : "Load bolt";
+    btn.dataset.ok = String(L.ok);
+    $("toy-load-mark").hidden = loaded || !!fired || L.ok;
+    const c = $("toy-chip-bolt");
+    c.textContent = !loaded ? "bolt: none" : `bolt: ${shot.loaded.gr} gr${comp ? " · computing…" : ready ? "" : " · loading"}`;
+    c.dataset.state = !loaded ? "none" : comp ? "computing" : ready ? "ready" : "loading";
+    c.classList.toggle("warn", comp);
+    c.classList.toggle("computing", comp);
+  }
+  function loadBolt() {
+    const pr = shot.load(sel.gr, sel.ea);
+    if (pr) pr.then(() => (loadShown = null));
+    loadShown = null;
+    drawn = null;
+    return pr;
+  }
+  function toggleLoad() {
+    if (fired) return false;
+    if (shot.loaded) shot.unload();
+    else if (loadRule().ok) loadBolt();
+    else return false;
+    loadShown = null;
+    drawn = null;
+    render();
+    return true;
+  }
+  function selectBolt(gr) {
+    sel.gr = Math.round(gr);
+    $("toy-bolt-gr").value = String(sel.gr);
+    $("toy-bolt-out").textContent = `${sel.gr} gr`;
+    if (shot.loaded && !fired) loadBolt(); // the bolt on the rail is the chosen one: its own run, fetched now
+    render();
+  }
+  function setEa(ea) {
+    sel.ea = ea;
+    $("toy-chip-ea").textContent = `EA ${ea} kN`;
+    shot.want(null, ea);
+    if (shot.loaded && !fired) loadBolt();
+    render();
+  }
+  // the bolt mesh (the shot tray's drawing, shot.js placeBolt): on the rail at the latched string while loaded, then the
+  // replay's bolt x; hidden with no bolt
+  let boltShown = null;
+  function placeBoltMesh() {
+    const sm = S.shot;
+    if (!sm || !shot.C) return;
+    let gr = null, x = null;
+    if (shotNow && shot.run && !shot.run.dry) {
+      gr = shot.run.bolt;
+      x = shotNow.g.bolt_x;
+    } else if (shot.loaded && !fired) {
+      gr = shot.loaded.gr;
+      x = shot.latchedGeo ? shot.latchedGeo.bolt_x : shot.C.xLatched;
+    }
+    if (gr === null) {
+      if (sm.bolt && boltShown !== null) sm.bolt.group.visible = false;
+      boltShown = null;
+      return;
+    }
+    sm.buildBolt(gr);
+    if (!sm.bolt) return;
+    sm.placeBolt([x, 0, shot.C.zNock], { axis_B: [0, -1, 0], angle_deg: 0 });
+    sm.bolt.group.visible = true;
+    boltShown = { gr, x, design: sm.bolt.design?.id ?? null };
+  }
+  // the shot's scalars (and the bow's, which the next holder writes again from its own source); the sample's notes as
+  // they were before the shot
+  const SHOT_SCALARS = ["time_s", "s_mm", "beta_mm", "v_nock_mps", "cam_load_N", "pin_load_N", "clamp_load_N", "string_stretch_mm", "bow_PE_J", "v_bolt_mps", "bolt_x_B",
+    "bolt_on_string", "bolt_gr", "Tp_N", "Ts_N", "cam_phi_deg", "limb_tip_deg", "limb_sigma_MPa", "limb_strain_pct"];
+  const notes0 = live.sample.notes.slice();
+  function clearShotSample() {
+    const sc = live.sample.scalars;
+    if (sc.time_s === undefined) return; // nothing of a shot in the sample
+    for (const k of SHOT_SCALARS) delete sc[k];
+    live.sample.notes = notes0.slice();
+  }
+  // the run is over and the bow drawn at rest: the state is `rest, uncocked` (the lever stowed, the latch open: the latch
+  // model's rest; nut and sear where the release replay left them; the trigger untouched, live against its spring)
+  function finishShot() {
+    const run = shot.run, P = shot.pack();
+    const r = replayAt(RR, RR.end);
+    postShot = { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: fired.latchAt.sear_deg - r.sear_open };
+    endMark = { dry: run.dry, P, key: run.key };
+    lastPack = P;
+    restDone.push({ key: run.key, dry: run.dry, t_end_ms: run.t * 1e3, step: core.state.step, tstep: tcore.state.step });
+    core.push({ kind: "reset", name: "rest" }); // the bow at rest after the run: lever stowed, latch open
+    core.step(1);
+    lm().ev.length = 0;
+    evSeen = 0;
+    loop.acc = 0;
+    loop.scale = 1;
+    fired = null;
+    shot.end();
+    shot.unload();
+    shotNow = null;
+    clearShotSample();
+    later("toy-chip-shot", () => {
+      $("toy-chip-shot").textContent = "after the shot: rest, uncocked";
+      $("toy-chip-dry").hidden = true;
+      $("toy-seam-mark").hidden = true;
+      $("toy-end-mark").hidden = false;
+    });
+    loadShown = null;
+    drawn = null;
+    fullNext = true;
+  }
+
+  // ---------------------------------------------------------------- TOY-POLISH: keys, hint, haptic, session, link
+  const params = new URLSearchParams(location.search);
+  const hint = new Hint(api.host);
+  const haptic = new Haptic(typeof navigator === "undefined" ? null : navigator, hapticWanted(params));
+  let hapSeen = 0; // core.happened entries already felt
+  let replaying = false; // a replayed session is not felt again
+  let lastStart = "rest";
+  function feel() {
+    const H = core.happened;
+    if (hapSeen > H.length) hapSeen = H.length;
+    for (; hapSeen < H.length; hapSeen++) if (H[hapSeen].kind === "latch_catch" && !replaying) haptic.tick("catch", H[hapSeen].step);
+  }
+  const unkeys = wireKeys({
+    held: () => grab.dragging() || tgrab.dragging() || core.state.parts.lever.held || tcore.state.parts.trigger.held,
+    escape: () => {
+      // a pointer drag lets go as a pointerup would (its last point taken); a part held without a pointer (the API) too
+      if (grab.dragging()) grab.cancel();
+      else if (core.state.parts.lever.held && !fired) {
+        core.push({ kind: "release", part: "lever" });
+        loop.released();
+      }
+      if (tgrab.dragging()) tgrab.cancel();
+      else if (tcore.state.parts.trigger.held) {
+        tcore.push({ kind: "release", part: "trigger" });
+        tloop.released();
+      }
+      api.canvas.style.cursor = "";
+    },
+    reset: () => doReset("rest"),
+  });
+  // the settings a link carries (only polish_play.js LINK_KEYS are ever written)
+  function settingsNow() {
+    return {
+      toystart: lastStart, toytime: denom(loop.slow), ttime: tloop.slow === TRIG_SLOW0 ? "auto" : denom(tloop.slow), stime: denom(shot.slow0),
+      bolt: sel.gr, ea: sel.ea, haptic: haptic.on ? 1 : null,
+    };
+  }
+  const link = () => playLink(location, api.build || "", settingsNow());
+  function copyLink() {
+    const u = link();
+    const done = () => toolSay(`link copied: ${u}`);
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(u).then(done, () => toolSay(u));
+    else toolSay(u);
+    return u;
+  }
+  // the settings of a link (or ?toystart=... typed by hand), applied once at entry; anything not in its list is ignored
+  function applyLinkSettings(q) {
+    const f1 = factorFrom(q.get("toytime"), SLOW_FACTORS);
+    if (f1) loop.setSlow(f1);
+    const f2 = factorFrom(q.get("ttime"), TRIG_SLOWS, TRIG_SLOW0);
+    if (f2) tloop.setSlow(f2);
+    const f3 = factorFrom(q.get("stime"), SHOT_SLOWS);
+    if (f3) shot.slow0 = f3;
+    const gr = Number(q.get("bolt"));
+    if (q.has("bolt") && Number.isInteger(gr) && gr >= 100 && gr <= 600) selectBolt(gr);
+    const ea = Number(q.get("ea"));
+    if (q.has("ea") && eaOpts.includes(ea)) setEa(ea);
+    const st = q.get("toystart");
+    if (st && STARTS.includes(st)) doReset(st);
+  }
+  // the session: both cores' event lists, step counts and final states (numbers JSON cannot carry are tagged)
+  function session() {
+    return {
+      kind: SESSION_KIND, v: SESSION_V, build: api.build || null, start: lastStart, settings: settingsNow(),
+      lever: { h: core.h, steps: core.state.step, events: core.log }, trigger: { h: tcore.h, steps: tcore.state.step, events: tcore.log },
+      final: { lever: core.state, trigger: tcore.state },
+    };
+  }
+  function saveSessionFile() {
+    const text = encodeSession(session());
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.download = `px2_play_session_${api.build || "build"}_${core.state.step}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toolSay(`saved: ${core.log.length} + ${tcore.log.length} events`);
+    return text;
+  }
+  // replay a session's event lists on fresh cores (the same models, the same substeps) and compare with its saved final
+  // state, bit for bit (core.js firstDifference: null = identical). apply: the page then shows the replayed state.
+  function replaySession(text, { apply = false } = {}) {
+    const s = decodeSession(text);
+    if (s.build && api.build && s.build !== api.build) throw new Error(`the session is of build ${s.build}, this page shows ${api.build}`);
+    if (s.lever.h !== core.h || s.trigger.h !== tcore.h) throw new Error("the session's substeps are not this page's");
+    const c = ToyCore.replay({ h: core.h, models: models(), events: s.lever.events, steps: s.lever.steps });
+    const t = ToyCore.replay({ h: tcore.h, models: tmodels(), events: s.trigger.events, steps: s.trigger.steps });
+    const res = { lever: firstDifference(c.state, s.final.lever), trigger: firstDifference(t.state, s.final.trigger), steps: { lever: c.state.step, trigger: t.state.step } };
+    if (apply) adopt(c, t, s.start);
+    return res;
+  }
+  // the page takes the replayed cores' models, states and logs (a teleport, as a start point is)
+  function adopt(c, t, start) {
+    replaying = true;
+    try {
+      doReset("rest");
+      for (const [dst, src] of [[core, c], [tcore, t]]) {
+        Object.assign(dst, { models: src.models, stepping: src.stepping, state: src.state, prev: src.prev, queue: src.queue, log: src.log, happened: src.happened });
+      }
+      lastStart = STARTS.includes(start) ? start : "rest";
+      hapSeen = core.happened.length;
+      evSeen = 0;
+      trigSynced = tcore.state.parts.trigger.x;
+      // a session that ends after a break: the shot of its last break starts again from the break
+      const ev = tm().ev;
+      let lastBreak = -1;
+      for (let i = 0; i < ev.length; i++) if (ev[i][0] === "break") lastBreak = i;
+      tevSeen = tcore.state.parts.trigger.broken && lastBreak >= 0 ? lastBreak : ev.length;
+      checkBreak();
+      drawn = null;
+      fullNext = true;
+      showEvents();
+      render();
+    } finally {
+      replaying = false;
+    }
+  }
 
   // ---------------------------------------------------------------- PX2V.toy (tests drive step(n) / frame(dt) directly)
   const toy = {
@@ -713,6 +1334,7 @@ export async function enterPlay(api) {
       }
       if (part !== "lever") throw new Error(`Play: only the lever and the trigger can be grabbed (${part})`);
       if (fired) return null; // TOY-TRIG: after the break the lever does not respond
+      postShot = null; // TOY-SHOT: as the pointer's grab
       core.push({ kind: "grab", part, value: angle });
       return core.state.step;
     },
@@ -745,9 +1367,49 @@ export async function enterPlay(api) {
     },
     trig: () => clone(tcore.state.parts.trigger),
     trigRead: () => clone(lastTrig),
+    effort: () => (lastEff ? clone({ state: lastEff.state, regime: lastEff.regime, loads: lastEff.loads, now: lastEff.block.samples[0], rows: lastEff.block.sample_rows[0], peaks: lastEff.block.peaks, governing: lastEff.block.governing }) : null), // TOY-LOADS
     trigLoads: (phiDeg, sense = "pull") => trigLoads(TT, phiDeg, Flat, sense),
     trigPose: (phiDeg) => trigPose(TT, phiDeg),
     fired: () => (fired ? clone({ step: fired.step, record: fired.record, latchAt: fired.latchAt, tReplay_ms: fired.tReplay_ms }) : null),
+    // TOY-SHOT
+    shotCtl: shot,
+    // TOY-POLISH: the two chips it reports are written at the 10 Hz read-out tick (later()); a write still waiting is
+    // done here first, so the snapshot's chips go with its factor and run (on the test clock the tick falls every 6 or
+    // 7 frames depending on the clock's rounding: the chip could be a tick behind the factor it is read with)
+    shot: () => {
+      for (const id of ["toy-chip-shot", "toy-chip-stime"]) {
+        const fn = pending.get(id);
+        if (fn) {
+          pending.delete(id);
+          fn();
+        }
+      }
+      return clone({
+      run: shot.run, loaded: shot.loaded, factor: shot.factor(), slow0: shot.slow0, sel, log: shot.log, grid: shot.grid,
+      packs: [...shot.packs.keys()], fetching: [...shot.fetching.keys()], restDone, postShot, endMark: endMark && { dry: endMark.dry, key: endMark.key },
+      last: shotNow && { t: shotNow.t, r: shotNow.r, g: shotNow.g, g0: shotNow.g0, blend: shotNow.blend }, hud: lastHud, boltShown,
+      seam: shot.seam(shot.pack() || lastPack),
+      chips: { bolt: $("toy-chip-bolt").textContent, shot: $("toy-chip-shot").textContent, shotHidden: $("toy-chip-shot").hidden, stime: $("toy-chip-stime").textContent,
+        dry: !$("toy-chip-dry").hidden, dryText: $("toy-chip-dry").textContent, seamMark: !$("toy-seam-mark").hidden, endMark: !$("toy-end-mark").hidden,
+        load: { disabled: $("toy-load").disabled, text: $("toy-load").textContent, markVisible: !$("toy-load-mark").hidden } },
+      });
+    },
+    loadRule: () => loadRule(),
+    // the running shot drawn at toy time t (s) after the break (tests: Play against the timeline at the same shot time)
+    shotAt(tS) {
+      if (!fired || !shot.run || !shot.pack()) return null;
+      shot.run.t = tS;
+      shot.run.phase = "run";
+      drawn = null;
+      render();
+      return clone(live.sample);
+    },
+    loadBolt: () => toggleLoad(),
+    selectBolt: (gr) => selectBolt(gr),
+    setEa: (ea) => setEa(ea),
+    shotWait: (key) => shot.fetching.get(key)?.promise ?? null,
+    note: () => ({ hidden: note.hidden, what: note.dataset.what, text: note.textContent }),
+    hudText: () => document.getElementById("hud-body")?.innerText ?? null,
     tgauge: () => ({ ...tgauge.shown, text: tgauge.el.textContent, visible: tgauge.el.style.visibility !== "hidden" }),
     trigRect: () => {
       const r = tgrab.rect();
@@ -774,6 +1436,9 @@ export async function enterPlay(api) {
     pause(on = true) {
       paused = on;
       lastT = null;
+    },
+    queueDraw(on = true) {
+      queueDraw = !!on;
     },
     frame: (dt, pointerDeg = null, trigDeg = null) => {
       if (pointerDeg !== null) loop.pending = pointerDeg;
@@ -820,10 +1485,24 @@ export async function enterPlay(api) {
     leave,
     stripHeight: () => strip.getBoundingClientRect().height,
     rowHeight: rowH,
+    // TOY-POLISH
+    session: () => encodeSession(session()),
+    replaySession: (text, opts) => replaySession(text, opts),
+    link: () => link(),
+    settings: () => settingsNow(),
+    haptic,
+    hint: () => ({ shown: hint.shown, el: !!document.getElementById("toy-hint"), visible: !!hint.el && hint.el.style.visibility !== "hidden", text: hint.el?.textContent ?? null }),
+    hitTest: (x, y) => (grab.hits(x, y) ? "lever" : tgrab.hits(x, y) ? "trigger" : null),
+    gripScreen: () => { // the grip in page (client) px
+      const g = gripScreen();
+      const hr = api.host.getBoundingClientRect();
+      return g && [g[0] + hr.left, g[1] + hr.top];
+    },
   };
   document.body.dataset.play = "1";
-  if (new URLSearchParams(location.search).get("toylite") === "1") setLite(true);
+  if (params.get("toylite") === "1") setLite(true);
   render();
+  applyLinkSettings(params); // TOY-POLISH: a link's start point and settings
   raf = requestAnimationFrame(frame);
   return toy;
 }

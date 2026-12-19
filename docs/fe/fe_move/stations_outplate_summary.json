@@ -1,9 +1,9 @@
 {
- "station_cache": "moving_outplate_v2",
- "mesh_fe_key": "02c10a050b1c7c43",
+ "station_cache": "moving_outplate_v3",
+ "mesh_fe_key": "384dd522e1cb3536",
  "case": "femove3_outplate_h1p25_s0p5",
- "n_vertices": 64288,
- "n_lite": 16051,
+ "n_vertices": 62700,
+ "n_lite": 15654,
  "ratio": 8,
  "allowable_MPa": 276.0,
  "patch_length_mm": 2.998,
@@ -169,24 +169,24 @@
   }
  ],
  "supports": "FE-COCK outplate model: four rear body holes and the two front screw holes held xyz",
- "t_factorize_s": 13.99,
- "t_solve_all_s": 528.33,
+ "t_factorize_s": 115.65,
+ "t_solve_all_s": 748.27,
  "reference_vs_ccx": {
-  "inhouse_peak_MPa": 137.969,
-  "ccx_peak_MPa": 137.74,
-  "diff_pct": 0.1662,
+  "inhouse_peak_MPa": 149.807,
+  "ccx_peak_MPa": 150.325,
+  "diff_pct": -0.3449,
   "inhouse_peak_at": [
-   -184.85,
-   11.278,
-   9.045
+   -188.669,
+   11.614,
+   23.075
   ],
   "ccx_peak_at": [
-   -184.85,
-   11.278,
-   9.045
+   -188.574,
+   11.432,
+   23.043
   ],
-  "p95_node_rel_diff_pct": 0.9954,
-  "n_nodes_compared": 10227,
+  "p95_node_rel_diff_pct": 1.1152,
+  "n_nodes_compared": 8739,
   "window": "whole plate, more than 2.5 mm from the six held holes"
  }
 }

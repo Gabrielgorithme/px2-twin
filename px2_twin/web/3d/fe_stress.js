@@ -475,6 +475,13 @@ export function expandScales(block) {
   return { mesh_set: block.mesh_set, glb_sha256: block.glb_sha256, n_samples: block.n_samples, fields };
 }
 
+// TWIN-FE-PICK: one key per moving file set, used by the cache and by the self-check. LIMB-TWIN added coarse2 to
+// the cache key only, so the check's lookup (9f) found no set on any build; the coarse2 slot is now written only
+// when the coarse texture is split, so an unsplit set keeps its earlier key.
+export function mvSetKey(urls) {
+  return `${urls.coarse}${urls.coarse2 ? `|${urls.coarse2}` : ""}|${urls.fine}|${urls.fine2 || ""}|${urls.row}`;
+}
+
 export class FEStressView {
   constructor({ onReady = () => {} } = {}) {
     this.onReady = onReady;
@@ -498,7 +505,8 @@ export class FEStressView {
     this.scales = null; // POST /api/fe_fields/scale response
     this.scaleReqKey = null;
     this.mats = new Map(); // `${node}|${look}|${mode}|${dmesh}` -> Material
-    this.mvCache = new Map(); // `${coarse url}|${fine url}|${row url}|${level}` -> Promise<moving record | null> (plate + mirror share)
+    this.mvCache = new Map(); // `${mvSetKey(moving_urls)}|${level}` -> Promise<moving record | null> (plate + mirror share)
+    this.mvSetKey = mvSetKey; // TWIN-FE-PICK: the self-check (fe_check.js 9f) looks a file set up by this same key
     this.bound = new Map(); // node -> { fieldId, geometry }
     this.feParts = null;
     this._fePartsSrc = null;
@@ -1023,15 +1031,16 @@ export class FEStressView {
     if (summary?.scaling?.mode !== "moving" || !ax || !urls?.coarse || !urls?.fine || !urls?.row || typeof invAllow !== "number") return Promise.resolve(null);
     const n = lvl === "lite" ? ax.n_lite : ax.n_vertices, rows = lvl === "lite" ? ax.n_rows_lite : ax.n_rows;
     if (n !== nVerts || (ax.max_windows || 1) > FE_MV_WMAX) return Promise.resolve(null);
-    const key = `${urls.coarse}|${urls.fine}|${urls.fine2 || ""}|${urls.row}|${lvl}`;
+    const key = `${mvSetKey(urls)}|${lvl}`;
     if (this.mvCache.has(key)) return this.mvCache.get(key);
     const cB = 8 * 2 * ax.n_coarse * n, fB = 8 * 2 * ax.window * rows, rB = 4 * n;
     const get = (u, len) => (len <= 0 ? Promise.resolve(new ArrayBuffer(0))
       : fetch(u, lvl === "lite" ? { headers: { Range: `bytes=0-${len - 1}` } } : undefined).then((r) => (r.ok ? r.arrayBuffer() : null)));
     // FE-MOVE2: a fine texture over 45 MB comes as two files (rows split once; the lite prefix lies in the first,
     // checked at export), so full detail reads both and joins them; lite reads its Range prefix of the first.
-    const getFine = () => (!urls.fine2 || lvl === "lite" ? get(urls.fine, fB)
-      : Promise.all([fetch(urls.fine), fetch(urls.fine2)])
+    // LIMB-TWIN: a coarse texture over 45 MB likewise comes as coarse + coarse2 (split on a vertex; lite prefix in the first).
+    const getTwo = (u1, u2, len) => (!u2 || lvl === "lite" ? get(u1, len)
+      : Promise.all([fetch(u1), fetch(u2)])
         .then((rs) => (rs.every((r) => r.ok) ? Promise.all(rs.map((r) => r.arrayBuffer())) : null))
         .then((bs) => {
           if (!bs) return null;
@@ -1039,7 +1048,7 @@ export class FEStressView {
           u8.set(new Uint8Array(bs[0]), 0); u8.set(new Uint8Array(bs[1]), bs[0].byteLength);
           return u8.buffer;
         }));
-    const p = Promise.all([get(urls.coarse, cB), getFine(), get(urls.row, rB)])
+    const p = Promise.all([getTwo(urls.coarse, urls.coarse2, cB), getTwo(urls.fine, urls.fine2, fB), get(urls.row, rB)])
       .then(([c, f, r]) => {
         if (!c || !f || !r || c.byteLength < cB || f.byteLength < fB || r.byteLength < rB) return null;
         return buildMoving({ meta: { ...ax, n_vertices: n, n_rows: rows }, coarse: c, fine: f, row: new Float32Array(r, 0, n), invAllow,

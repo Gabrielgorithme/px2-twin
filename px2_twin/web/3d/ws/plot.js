@@ -290,6 +290,22 @@ export class Plot {
       g.font = SANS; g.fillStyle = THEME.ink2; g.textAlign = "center"; g.textBaseline = "middle";
       g.fillText(c.dim, (L + R) / 2, (T + B) / 2);
     }
+    // TOY-2D (Play): trails, the live path since the last reset ({x, y, n, color, dash}: the first n points), drawn
+    // in the cursor layer only, clipped to the plot box
+    if (c.trails && c.trails.length) {
+      g.save();
+      g.beginPath(); g.rect(L, T, R - L, B - T); g.clip();
+      for (const tr of c.trails) {
+        const n = tr.n ?? tr.x.length;
+        if (n < 2) continue;
+        g.strokeStyle = tr.color; g.lineWidth = tr.width || 1.4; g.globalAlpha = tr.alpha ?? 0.9; g.setLineDash(tr.dash || []);
+        g.beginPath();
+        for (let k = 0; k < n; k++) { const x = this.X(tr.x[k]), y = this.Y(tr.y[k]); if (k) g.lineTo(x, y); else g.moveTo(x, y); }
+        g.stroke();
+      }
+      g.setLineDash([]); g.globalAlpha = 1;
+      g.restore();
+    }
     if (typeof c.x === "number") {
       const x = this.X(c.x);
       if (x >= L - 1 && x <= R + 1) {

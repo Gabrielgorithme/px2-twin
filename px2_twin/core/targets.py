@@ -5,10 +5,12 @@ angle at full draw). This module adds rows beside them:
 
 - `hand_force_target`   carriage_statics worst hand force against limits.hand_force_target (100 N).
 - `limb_strain_target`  draw_force peak strain against limits.limb_strain_target (1.0 %).
-- `bolt_energy_floor_target` (TWIN-CHK; basis TWIN-REVIEW-FIX)  the 11 J floor's one check: the least energetic of the
-  154 / 250 / 400 gr bolts (154 gr) at SHOT-FLEX's audited best-estimate efficiency (0.74, band 0.66-0.80) times
-  shot_dynamics' energy for the shot. shot_dynamics' own (idealised, upper) bolt energy and shot_energy's North Star 65 %
-  (`shot_energy_bolt_floor`, BAL-02, still computed, no longer listed: engine.py) are named in its note.
+- `bolt_energy_floor_target` (TWIN-CHK; basis TWIN-REVIEW-FIX)  the 11 J floor's one check: the least energetic of
+  Gabriel's bolts, 190 / 250 / 400 gr (BOLT-190, Gabriel 12-17) when the build runs all three, else the 154 / 250 / 400 gr
+  set of the BAL-04 comparison builds, at SHOT-FLEX's audited best-estimate efficiency (0.74, band 0.66-0.80, audited
+  at 154 gr; heavier bolts take a larger share, so at 190 gr it is a lower bound) times shot_dynamics' energy for the
+  shot. shot_dynamics' own (idealised, upper) bolt energy and shot_energy's North Star 65 % (`shot_energy_bolt_floor`,
+  BAL-02, still computed, no longer listed: engine.py) are named in its note.
 - `lever_rear_stop_angle`  lever (crank) opening angle with the rear pin at carriage.rear_stop_x_B,
   against lever.max_cad_angle_deg (135 deg, not edited). The rear stop is the pose of largest
   opening (the rear pin is nearest the lever pivot there), so the limit applies there;
@@ -70,7 +72,15 @@ ETA_BEST_154 = 0.74
 ETA_BAND_154 = (0.66, 0.80)
 ETA_SOURCE = ("SHOT-FLEX (audited 12-12, docs/established/SHOT-FLEX.md): best-estimate 154 gr efficiency 0.74, band "
               "0.66-0.80, on p2_sized = BAL-11's four losses on the shot (0.7835) less 0.045 assumed for unmodelled terms")
-GABRIEL_BOLTS_GR = (154.0, 250.0, 400.0)  # DESIGN_LOCK section 2: 154, 250 and about 400 gr, side by side
+GABRIEL_BOLTS_GR = (190.0, 250.0, 400.0)  # DESIGN_LOCK section 2 (Gabriel 12-17, BOLT-190): 190, 250, about 400 gr
+LEGACY_BOLTS_GR = (154.0, 250.0, 400.0)   # the set before 12-17: BAL-04's comparison builds run only these
+
+
+def floor_bolts(rows: list) -> tuple[float, ...]:
+    """Gabriel's bolt set the floor is judged on: 190 / 250 / 400 gr when every one is a row, else the old set.
+    A build that also runs 154 gr (p2_sized keeps it as a regression row) is judged on 190, not on 154."""
+    have = {round(float(r.bolt_gr), 1) for r in rows if getattr(r, "KE_bolt_J", None) is not None}
+    return GABRIEL_BOLTS_GR if all(any(abs(h - g) < 0.5 for h in have) for g in GABRIEL_BOLTS_GR) else LEGACY_BOLTS_GR
 
 
 def lever_angle_deg(design: DesignSpec, x_rear_pin_B: float) -> float:
@@ -215,12 +225,14 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
         )
 
     sd: Any = outputs.get("shot_dynamics")
-    rows_sd = [r for r in (getattr(sd, "rows", None) or [])
-               if any(abs(float(r.bolt_gr) - g) < 0.5 for g in GABRIEL_BOLTS_GR) and r.KE_bolt_J is not None]
+    all_sd = list(getattr(sd, "rows", None) or [])
+    bolts = floor_bolts(all_sd)
+    rows_sd = [r for r in all_sd if any(abs(float(r.bolt_gr) - g) < 0.5 for g in bolts) and r.KE_bolt_J is not None]
     if rows_sd:
-        # TWIN-REVIEW-FIX: one floor check, on the honest basis. The least bolt energy of the three bolts is the 154 gr
-        # one; shot_dynamics gives its upper estimate (no limb modes, hysteresis or rail friction). The check judges the
-        # audited best-estimate efficiency at 154 gr on this build's energy for the shot; the other two bases are named.
+        # TWIN-REVIEW-FIX: one floor check, on the honest basis. The least bolt energy of the three bolts is the lightest
+        # one (190 gr since BOLT-190; 154 gr on the BAL-04 comparison builds); shot_dynamics gives its upper estimate
+        # (no limb modes, hysteresis or rail friction). The check judges the audited best-estimate efficiency (154 gr,
+        # a lower bound at 190 gr) on this build's energy for the shot; the other two bases are named.
         low = min(rows_sd, key=lambda r: float(r.KE_bolt_J))
         ke_sd, e_shot = float(low.KE_bolt_J), float(sd.E_shot_J)
         ke = ETA_BEST_154 * e_shot

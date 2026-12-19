@@ -147,3 +147,84 @@ On the CAD as approved (his files after the approved edits; the working copy for
 - Working-copy CAD with zero rebuild errors; Gabriel's files unchanged before his approval (inventory diff), and after
   it only the approved edits applied.
 - The bench list and the five questions, with Gabriel's answers where given, in the result block.
+
+## Coordinator note (Gabriel 12-18)
+- **Close-stop pad**, replacing the judge's "draw 0.40, file to 0.35-0.45": draw the pad 0.25 mm on both trigger
+  halves. Cut each pad face in the same clamping as that half's pivot bore and dimension it from that bore. Cut both
+  frame pivot holes in one setup. For trigger-sear clearance rows, use the bore-datum stack of 0.156 mm instead of
+  0.276; its ±0.05 bore-to-face band is an assumption about one-clamping accuracy, not a measurement. Expected worst
+  gap 0.259 mm against the 0.2 rule, stop at latch +2.5° nominal. Assembly gets one feeler-gauge check, filing only if
+  it fails; the 0.40 filed pad is the fallback. Before CAD, check the worst-case stop at latch +3.4° against the nut
+  cocking sweep (step A5); if it fails, park. Basis: `docs/sear_cad/pad_alt/` (pad_options.py, pad_clear_vs_d.py,
+  pad_options.png). Gabriel's approval: "Yes" to "changing both trigger halves so the close-stop pad is drawn 0.25 mm
+  and its face is cut in the same clamping as the pivot bore and dimensioned from it, with one feeler-gauge check at
+  assembly, for keeping 0.2 mm clearance to the sear without filing".
+- **Fitting tools:** yes. The bench list may include a Ø3 H7 reamer, feeler gauges, marking blue and a pull gauge, if
+  he lacks them.
+- **No anodizing on any part.** The sear stays bare and greased.
+
+## Coordinator note 2 (Gabriel 12-18, release lock)
+- **Decision** (Gabriel 12-18: "Let's do this then"): grease or MoS2 film on the sear's nose dowel and pivot; the sear
+  is drawn as it is now. One slow-release bench check per build; de-cock only with the cocking aid. DESIGN_LOCK's old
+  "oil rejected on the nut-sear contact" line is superseded. Basis: `docs/sear_cad/release_lock/` (judge, Carbon and
+  Fable reviews).
+- **Gate A:** record the release row as **LUBRICATED**, with the judge's exact-kinematics numbers: worst build = draw
+  125, dip 16.06°; greased margin **+3.7°** with the pivot greased, **+1.1°** with the pivot dry. State that the
+  release relies on lubricant plus shot momentum (rough estimate: fires to contact μ 0.45, label `estimate`), not on
+  geometry; a slow push on dry steel can hang.
+- **No release geometry change.** Options (b) and (c) of the card are dropped; Part B proceeds on the geometry as it
+  stands.
+- **Part D** (bench list and build sheet) gets: the per-build slow-release bench check (string on the cocking aid,
+  trigger held, string eased forward slowly; the sear must release without stopping, lubricated); the de-cocking rule
+  (de-cock only with the cocking aid; a bow that hangs is pointed downrange and the string put back on the cocking aid,
+  never knocked); greasing the nose dowel and the sear pivot at assembly and at maintenance.
+- **Optional, separate:** an iglidur pivot bush study runs as its own task, outside SEAR-CAD; it does not block Gate A.
+
+## Coordinator note 3 (Gabriel 12-18, stale geometry)
+The 2D studies read a trigger outline frozen on 12-03 (`docs/cad/CAD-D3/trigL_faces_after.json` through
+`docs/trigger_hw/hw_geom.py`); SEAR-BUSH re-cut the roller pocket on 12-16, and the frame plates changed with STOPS-CAD.
+Basis: `docs/incident_stale_geom/` (REPORT.md, scale.png). Gabriel 12-18: "Do what Fable said". In this order:
+- **Read back** both trigger halves (TriggerLeft, TriggerRight) and the frame plates from Gabriel's **untouched current
+  CAD**, not the working copy with the hook attempt drawn. Record each file's hash and time with the read-back.
+- **Re-run the close stop** on that read-back and confirm "never touches" (-1° to +14°) on the untouched file. Re-run
+  the hook rows on it: `hook_fe.py` (FE), `partb_geom.py` (Part B geometry) and the hook centre band against the frame
+  plates, with the STOPS-CAD boss.
+- **Run TRIG-STOCK's latch follow-up**: latch twin and TRIG-CHK1 rows (pull floor, cap, creep) on the final springs,
+  plunger and stop bolt.
+- **Draw only after that.** No Part B drawing, and no card to Gabriel on a geometry margin, before these rows are on the
+  read-back (DESIGN_LOCK, "CAD read-back first").
+
+## Coordinator note 4 (Gabriel 12-19, sleeve locating pocket)
+Gabriel's suggestion, his words: "let's make a small imprint on midplate and have the sleeve fit into it, so it's
+cleanly aligned and can't drift." Context: the TPU SearStopSleeve (OD 6.5) is intentionally 0.4 mm eccentric to its
+Ø2.9 dowel (TRIG-STOPS2), so the TPU facing the sear tooth is 2.15 mm thick (stop strain 0.358, limit 0.40 at 408 N,
+softest reel). Today it has to be fitted with its mark toward the sear.
+- **Design** a locating pocket in the mid plate (both plates if the sleeve spans them) that keys the sleeve's
+  orientation. Simplest candidate: a round pocket for the Ø6.5 OD centred on the OD axis, 0.4 mm off the dowel, so the
+  two non-coaxial cylinders lock rotation. Use a flat or small tab instead if 0.4 mm eccentricity is too weak for TPU.
+  The sleeve grows by the pocket depth.
+- **Check in context**, with geometry read back from his current CAD first (DESIGN_LOCK, "CAD read-back first"):
+  mid-plate stress and wall to the nearest edge or hole (home-machined 7075, millable from one side with a standard end
+  mill), the stop rows (strain stays ≤0.40), and no new clash. Keep everything already checked.
+- **Show Gabriel** the exact edit with a before/after picture (`run2_state/cards/SEAR-CAD_pocket.png`) via a card
+  before saving his CAD. This new edit is not covered by the overnight Fable gate until he has approved the drawn
+  version.
+- **Order:** after the tooth FE convergence item, or alongside it if convenient.
+
+## Coordinator note 5 (Gabriel 12-19, the sear stop decisions in order)
+**Note 4 (the mid-plate locating pocket for the 95A sleeve) is void:** the round TPU SearStopSleeve and its stop dowel
+leave the sear stop, so there is no sleeve to key. Do not draw it. The decisions since, in order, as recorded in
+`run2/lock/7_order_and_later.md`:
+1. **12-19 ~14:25** (superseded in part): "Sear stop: flat face on the sear + keyed TPU block in Flexfill 98A (Gabriel
+   12-19 ~14:25, "Flat face + 98A (Recommended)", his answer to SEAR-CAD's card)." Its sentence "The sear-spring coil
+   (pin D) and the stock spring stay where they are" no longer holds.
+2. **12-19 ~15:20** (superseded by 3): "Sear stop room: move the pin D coil + stiffer stock spring (Gabriel 12-19 ~15:20,
+   "Move coil + stiffer spring (Recommended)", answer to SEAR-CAD's card ...)."
+3. **12-19 ~20:55** (in force): "Sear stop, the exact CAD edits (Gabriel 12-19 ~20:55, "Yes, apply all (Recommended)",
+   answer to SEAR-CAD's edits card `docs/cards/SEAR-CAD_edits.png`; applied by SEAR-CAD session 21 ...)." The five edits:
+   flat stop lug on the Sear; pin D moved 2.5 mm to B(-210.50, 12.25) in the six slider plates; backer slot replacing the
+   stop-dowel hole in the two MidPlateV2; stock SearSpring 1.4 mm wire / OD 7 / 3 turns (Amazon.fr B0CZYLVJ4M); new
+   StopBlock98A (Flexfill 98A) and BackerBar7075.
+4. **12-19 ~23:00**: A. Slider is updated to match by a separate task, SEAR-ASM ("Yes, update it (Recommended)"), and the
+   cocking-margin / soft-98A margin study is SEAR-MARGIN ("Find geometry margin (Recommended)"). Neither is SEAR-CAD's
+   work: finish the merge rework only, with no further CAD edit.

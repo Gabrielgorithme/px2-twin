@@ -35,7 +35,11 @@ from px2_twin.twin import fe_moving as MV  # noqa: E402
 from tools import fe  # noqa: E402
 from tools.fe.twin import interpolate  # noqa: E402
 
-CKPT = HERE / "move2_ckpt.json"
+# LIMB-TWIN (12-18, coordinator: re-solve FE-MOVE on the 12-17 parts): both plates from the twin mesh set px2_2026-12-17
+# (STOPS-CAD stop holes and boss, TRIG-STOCK bush hole on MidPlateV2; OutPlateV2 likewise), same loads, supports, ties,
+# refinement and materials as FE-MOVE2's final-CAD model; move2_ckpt.json keeps the px2_2026-12-07_final keys.
+MESH_SET = "px2_2026-12-17"
+CKPT = HERE / "move2_1217_ckpt.json"
 OUT = HERE / "move2.json"
 H_SPOT = 0.5
 # FE-MOVE step 6 worst points: front slot rear end (-180.9, 5.8, 15.3) and above the rear hole (-185.3, 7.5, 18.8)
@@ -43,8 +47,11 @@ SPOTS = [dict(name="front_slot_rear_end", at=[-181.0, 5.5, 15.5], r=3.5),
          dict(name="rear_hole_186_16", at=[-186.0, 5.5, 16.0], r=4.5)]
 # The station study's own groove-edge ball (tools/fe convergence pass C of 051d2348: at pass A's peak, r 6 hp, h hp,
 # hp = pass-A edge / 4); the governing peak there is a singular corner (not converged), so the truth mesh copies it.
-GROOVE_BALL = dict(at=[2.341525784131383, 6.249681426126188, 10.765903340107807], r=0.6298534511404685,
-                   h=0.6298534511404685 / 6.0)
+GROOVE_BALL_FINAL = dict(at=[2.341525784131383, 6.249681426126188, 10.765903340107807], r=0.6298534511404685,
+                         h=0.6298534511404685 / 6.0)
+# LIMB-TWIN 12-18: the 12-17 station study 37470a4bc8f237a4's own ball (pass A's peak, hp = 0.0786 from its convergence
+# line "local h 0.157 to 0.0786 mm", r = 6 hp); its pass-A peak sits 0.073 mm from 051d2348's, so the old ball is not reused.
+GROOVE_BALL = dict(at=[2.2919912949903276, 6.199999809265137, 10.786355645586218], r=6.0 * 0.0786, h=0.0786)
 FRAMES = [38, 83, 107]                  # FE-MOVE step-6 samples (p2_pick, 250 gr, EA 300, n 241)
 # Option (b) (coordinator 12-10 01:45): frame 83's far-field fail sat on the front lower screw hole's wall where it meets
 # the plate face y 3.5 (singular: the hole carries the y hold and the tie). MID-BR's h 0.4 front-hole balls (r 2.0 at
@@ -56,10 +63,17 @@ H_FRONT = 0.25
 FRONT_BALLS = [dict(at=[cx, y, cz], r=2.0) for (cx, cz), _ in MB.FRONT_HOLES for y in (3.5, 7.5)]
 
 
+def _on_mesh_set(c: dict) -> dict:
+    """MID-BR's final-CAD pick case with both plates taken from MESH_SET (LIMB-TWIN 12-18)."""
+    g = dict(c["geometry"], mesh_set=MESH_SET)
+    g["also"] = [dict(a, mesh_set=MESH_SET) for a in g["also"]]
+    return dict(c, geometry=g)
+
+
 def station_case(h_spot: float = H_SPOT, h_front: float | None = H_FRONT) -> dict:
     """h_front None: the first FE-MOVE2 station study (051d2348, no front-hole balls)."""
-    c = MB.pick_case(True, final_cad=True)
-    c["name"] = f"midbr_pick_final_fronty_mv2_h{h_spot:g}".replace(".", "p")
+    c = _on_mesh_set(MB.pick_case(True, final_cad=True))
+    c["name"] = f"midbr_pick_1217_fronty_mv2_h{h_spot:g}".replace(".", "p")
     c["refine"] = c["refine"] + [dict(at=s["at"], r=s["r"], h=h_spot) for s in SPOTS]
     if h_front is not None:
         c["name"] += f"_fh{h_front:g}".replace(".", "p")
@@ -100,7 +114,7 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
     front rings held in y and tied (x, z), the station mesh's refinement (spots, front holes, bridge ball, and its
     groove-edge ball GROOVE_BALL), sliders as bodies 2 and 3."""
     c0, zr_con = S._slow_slide_case(tag, xF, n1, xR, n2, ux_slide)
-    pk = MB.pick_case(True, final_cad=True)
+    pk = _on_mesh_set(MB.pick_case(True, final_cad=True))
 
     def rebody(sel, b):
         return {**sel, "body": b} if isinstance(sel, dict) and "body" in sel else sel

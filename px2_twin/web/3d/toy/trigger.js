@@ -323,6 +323,7 @@ export function triggerModel(T, { presets = {} } = {}) {
         p.target = null;
       } else if (e.kind === "load") {
         p.latched = !!e.latched; // the string on the nut (pack tables) or not (spring alone); no state is moved
+        if (e.rearm) p.broken = false; // TOY-SHOT: the latch caught the string again after a shot (a new latched state)
       } else throw new Error(`trigger: unknown event ${e.kind}`);
     },
     advance(core, p, h, step) {

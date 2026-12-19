@@ -75,17 +75,20 @@ def solve_family(design: DesignSpec, cad: CadSnapshot, kink_y: float | None, len
     from px2_twin.sims.shot_energy.masses import load_mass_model, virtual_mass
 
     ky = float(cad.hook_pin_y_B) if kink_y is None else float(kink_y)
-    mm = load_mass_model(design, cad, overrides=mass_overrides)  # first: a bad item is refused before the solve
+    from px2_twin.sims.draw_force.sim import limb_frame_cad
+
+    cad_m = limb_frame_cad(design, cad)  # LIMB-TWIN: the bodies in draw_force's limb frame (TipGrip on crown_tpu)
+    mm = load_mass_model(design, cad_m, overrides=mass_overrides)  # first: a bad item is refused before the solve
     if df_out is None:
         # kink always explicit: with kink_y None draw_force solves its over-travel on another holder (the nut), and
         # points and over-travel would then be merged from two holders (Uc residual 1.5 J, found by the study)
         df_out, _ = DRAW_SIM.solve_at_string_x(design, cad, [], kink_y=ky, length_kink_y=length_kink_y, kink_r=kink_r)
     od = merged_points(df_out)
     post = design.limbs_strings.secondary_post_B
-    vm = virtual_mass(od, mm, post, cad.limb.free_length_mm, ky)
+    vm = virtual_mass(od, mm, post, cad_m.limb.free_length_mm, ky)
     fam = build_family(od, vm, post, ky, float(cad.hook_pin_r_mm) if kink_r is None else float(kink_r), source=source,
-                       bodies=rigid_bodies(mm, cad.limb.axle_offset_local))
+                       bodies=rigid_bodies(mm, cad_m.limb.axle_offset_local))
     # the bow mass referred to beta from the kinematics (audit BAL-03.2 F2), on the same points and masses
-    fam.mu_beta_terms = referred_bow_mass_beta(fam, family_beta(fam), mm, cad.limb.free_length_mm)
+    fam.mu_beta_terms = referred_bow_mass_beta(fam, family_beta(fam), mm, cad_m.limb.free_length_mm)
     return Setup(family=fam, df_out=df_out, mass_model=mm, cam_polyline=cam_polyline(design, cad), kink_y=ky,
                  length_kink_y=length_kink_y)

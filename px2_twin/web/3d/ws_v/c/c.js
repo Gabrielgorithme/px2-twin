@@ -79,6 +79,7 @@ function setAuto(on) {
 function followPhase(force = false) {
   const W = window.PX2WS, V = window.PX2V;
   if (!W?.P || !V?.sampleIndex) return;
+  if (W.live) return; // TOY-2D: in Play there is no timeline phase to follow (the focus stays where it is)
   const i = V.sampleIndex();
   if (i === null || i === undefined) return;
   const ph = W.P.samples[i]?.phase;

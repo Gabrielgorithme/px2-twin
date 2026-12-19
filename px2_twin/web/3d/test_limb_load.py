@@ -24,7 +24,9 @@ def test_fe_limb_keys_are_the_beam_results():
     k = _keys("FE_LIMB_KEY_PCT")
     assert set(k) == set(src)
     for case, state in src.items():
-        assert st[state]["peak_s_mm"] == 0.0  # the key is the clamp value, like the twin's scalar
+        # the key is where the twin's scalar is taken: on the clamp (rigid root), or since LIMB-TWIN (crown + TPU root, the
+        # re-solved FE-LIMB) the peak over the clamp and the root segment s 0..22, as draw_force's strain_pct
+        assert 0.0 <= st[state]["peak_s_mm"] <= 22.0
         assert k[case] == pytest.approx(st[state]["peak_bending_pct"], rel=1e-12), case
 
 
@@ -38,7 +40,10 @@ def test_limb_root_keys_are_the_clamp_bending_strain():
 
 
 def test_brace_and_full_keys_agree_between_models():
-    # the two solvers' brace keys are the same state (0.2 %); full draw differs by the build (p2_pick vs p2_sized)
+    # the two solvers' brace keys are the same state (0.2 %); full draw differs by the build (p2_pick vs p2_sized).
+    # LIMB-TWIN (12-18): FE-LIMB is re-solved on the crown + TPU root; LIMB-ROOT's loads.json is still on the rigid-clamp
+    # p2_sized. The pad unloads the brace (0.165 vs 0.196 %, -15.6 %) and full draw moves -2.2 %. Until LIMB-ROOT is
+    # re-loaded on the crown, the brace keys are pinned to that measured gap, not to equality.
     a, b = _keys("FE_LIMB_KEY_PCT"), _keys("LIMB_ROOT_KEY_PCT")
-    assert a["brace_E35"] == pytest.approx(b["brace"], rel=1e-3)
+    assert a["brace_E35"] / b["brace"] == pytest.approx(0.8442, abs=2e-3)
     assert a["latched_E35"] == pytest.approx(b["full"], rel=0.03)

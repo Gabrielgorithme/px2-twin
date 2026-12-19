@@ -1,0 +1,358 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "LeftCam#1",
+ "mesh_set": "px2_2026-12-14",
+ "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
+ "n_vertices": 13015,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "b45f2d1b590ed6c78a6144286e3b99a848cf4358a9f8451bc34e00e6e31e9a3f",
+ "load_case": "latched_E35_p2_sized",
+ "case_group": "latched",
+ "load_applied": "simulated (p2_sized draw_force nut seat, E 35 GPa): Tp 196.5 N wrapped primary track + post, Ts 564.9 N wrapped R11 cable groove + H1 boss, axle 761.3 N; frictionless radial pin on the bore",
+ "allowable_MPa": 503.0,
+ "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "latched_E35_p2_sized.vm.f16",
+  "u": "latched_E35_p2_sized.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "linear elastic LeftCam (7075-T6); scales with Ts_N; ratio_check watches Tp/Ts drift",
+ "scaling": {
+  "mode": "linear",
+  "channel": "Ts_N",
+  "ref_load_N": 564.9272859347225,
+  "ref_source": "simulated (p2_sized draw_force nut seat, E 35 GPa)",
+  "ratio_check": {
+   "other_channel": "Tp_N",
+   "ref_ratio": 0.34783281385643433,
+   "tol": 0.15
+  },
+  "valid_u_max": 1.0,
+  "note": "linear elastic LeftCam (7075-T6); scales with Ts_N; ratio_check watches Tp/Ts drift"
+ },
+ "not_converged": [
+  {
+   "where": "edge 211 sharp inside edge (1/4)",
+   "at_B": [
+    -64.888,
+    68.993,
+    23.4
+   ],
+   "radius_mm": 0.3,
+   "values_MPa": [
+    271.0,
+    287.5,
+    443.9
+   ],
+   "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa",
+   "vertices": [
+    3069,
+    4530,
+    12407,
+    12457,
+    12459
+   ]
+  },
+  {
+   "where": "edge 211 sharp inside edge (2/4)",
+   "at_B": [
+    -65.068,
+    68.642,
+    23.4
+   ],
+   "radius_mm": 0.3,
+   "values_MPa": [
+    271.0,
+    287.5,
+    443.9
+   ],
+   "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa",
+   "vertices": [
+    2933,
+    2936,
+    3063,
+    3064,
+    3542,
+    4531,
+    12408,
+    12459
+   ]
+  },
+  {
+   "where": "edge 211 sharp inside edge (3/4)",
+   "at_B": [
+    -65.241,
+    68.305,
+    23.4
+   ],
+   "radius_mm": 0.3,
+   "values_MPa": [
+    271.0,
+    287.5,
+    443.9
+   ],
+   "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa",
+   "vertices": [
+    3065,
+    3541,
+    3545,
+    4531,
+    12408
+   ]
+  },
+  {
+   "where": "edge 211 sharp inside edge (4/4)",
+   "at_B": [
+    -65.421,
+    67.954,
+    23.4
+   ],
+   "radius_mm": 0.3,
+   "values_MPa": [
+    271.0,
+    287.5,
+    443.9
+   ],
+   "note": "sharp 270 deg inside edge 211 (raised floor underside against the window wall, no CAD round): 271 -> 287.5 -> 443.9 MPa as h 0.108 -> 0.075 -> 0.031 mm, then 371.6 / 351.3 at h 0.035 / 0.029 (FE-AUTOREF, unresolved at h_min); singular as drawn, never quoted as a stress. FE-1212 trial 18's R0.1 round (step 10 of GABRIEL_CAM_EDIT.md, not applied to his LeftCam) converges it at 247 MPa",
+   "vertices": [
+    3065,
+    3066,
+    3067,
+    3068,
+    3541,
+    3545,
+    3546,
+    3547,
+    3548,
+    4529,
+    4532,
+    12409
+   ]
+  }
+ ],
+ "tensor_order": [
+  "xx",
+  "yy",
+  "zz",
+  "xy",
+  "yz",
+  "zx"
+ ],
+ "tensor_units": "MPa",
+ "governing_peak": {
+  "fe_vm_MPa": 131.17,
+  "fe_at_B": [
+   -60.674,
+   71.095,
+   23.376
+  ],
+  "twin_vm_MPa": 131.17,
+  "twin_u": 0.2608,
+  "twin_at_B": [
+   -60.17,
+   71.133,
+   23.359
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 131.17,
+  "at_B": [
+   -60.17,
+   71.133,
+   23.359
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-1212 on Gabriel's edited LeftCam (12-13 17:02 = trial 13 STEP docs/fe/inputs/LeftCam_2026-12-12_trial13.step), FE-CAM's latched case (docs/fe/fe1212/cam_twin_fields.py, fe1212_cam13_latched_E35_p1); two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)",
+ "fe_case": "fe1212_cam13_latched_E35_p1",
+ "fe_key": "134aaa058208425e",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.506,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0021,
+  "element_size_at_peak_mm": 0.077,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
+  "n_matching_points": 273,
+  "n_surface_points": 10759,
+  "max_rel_diff_pct": 0.38,
+  "p95_rel_diff_pct": 0.02,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.616
+ },
+ "translate_B": [
+  -0.004616,
+  -0.049784,
+  0.083079
+ ],
+ "bc_regions": [
+  {
+   "kind": "held",
+   "where": "pin FIX0",
+   "fix": "FIX0",
+   "dofs": "x (cylindrical)",
+   "at_B": [
+    -65.176,
+    84.6,
+    23.311
+   ],
+   "radius_mm": 6.837,
+   "n_fe_nodes": 335,
+   "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
+   "vertices": [
+    2836,
+    2837,
+    2839,
+    2841,
+    2842,
+    2844,
+    2846,
+    2848,
+    2849,
+    2851,
+    2853,
+    2854,
+    2856,
+    2859,
+    2861,
+    2863,
+    2865,
+    2866,
+    2868,
+    4197,
+    4199,
+    4202,
+    4204,
+    4206,
+    4208,
+    4209,
+    4211,
+    4213,
+    4215,
+    4217,
+    4220,
+    4222,
+    4224,
+    4226,
+    4227,
+    4336,
+    4338,
+    4339,
+    4340,
+    4342,
+    4343,
+    4344,
+    4345,
+    4346,
+    4347,
+    4348,
+    4349,
+    4350,
+    4352,
+    4353,
+    4354,
+    4356,
+    4358,
+    4361,
+    4363,
+    4365,
+    4367,
+    4368,
+    4493,
+    4495,
+    4496,
+    4497,
+    4499,
+    4500,
+    4501,
+    4502,
+    4503,
+    4504,
+    4505,
+    4506,
+    4507,
+    4509,
+    4511,
+    4513,
+    4514,
+    4516,
+    4518,
+    4520,
+    4521,
+    4523
+   ]
+  },
+  {
+   "kind": "held",
+   "where": "pin FIX1",
+   "fix": "FIX1",
+   "dofs": "y (cylindrical)",
+   "at_B": [
+    -49.731,
+    108.306,
+    23.764
+   ],
+   "radius_mm": 2.386,
+   "n_fe_nodes": 14,
+   "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
+   "vertices": [
+    3211,
+    3215,
+    3217,
+    6870,
+    6874,
+    6880,
+    7662,
+    7663,
+    7667,
+    7668,
+    7669,
+    7670,
+    7674,
+    7675,
+    7676,
+    7677,
+    7681,
+    7683,
+    7696,
+    7719,
+    7722,
+    7725,
+    7728,
+    7731,
+    7734,
+    7735,
+    7737,
+    7739,
+    7740,
+    7741
+   ]
+  }
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 131.17,
+  "at_B": [
+   -60.17,
+   71.133,
+   23.359
+  ],
+  "n_masked_vertices": 24
+ },
+ "mesh_set_variant": {
+  "mesh_set": "px2_2026-12-14",
+  "source": "git c3d7971e:data/fe_fields/LeftCam/latched_E35_p2_sized.json",
+  "why": "export_all's mapping of this study onto this mesh set, kept for the builds drawn on it (TWIN-FE-PICK; LIMB-TWIN decision 15 moved the main export to p2_sized's set)"
+ }
+}

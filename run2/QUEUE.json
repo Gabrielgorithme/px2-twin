@@ -212,6 +212,24 @@
    ]
   },
   {
+   "id": "SHOT-REAUDIT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_validation.py tests/test_validation_run2.py px2_twin/sims/shot_energy --deselect=tests/test_validation.py::test_real_registry_names_passed_audits",
+   "tests_note": "TEMPORARY, coordinator 12-19 under Gabriel's 12-16 temporary-measures rule: pre-audit runs only; the merge full suite checks it after ops/audits/SHOT-REAUDIT.1.md exists; scoped to this task, so it ends with it.",
+   "title": "Re-audit shot_energy after LIMB-TWIN's limb-frame change (unblocks main): test_real_shot_energy_mesh_edit_drops_the_flag fails because shot_energy/sim.py changed since audit BAL-02 (masses now in draw_force's limb frame, cc2c28a7, Tier 1); the validation system is right, audit the code and record it, never edit the test",
+   "spec": "run2/specs/SHOT-REAUDIT.md; docs/handoffs/LIMB-TWIN.md; ops/audits/BAL-02.4.md; px2_twin/core/validation.py; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "LIMB-TWIN's change to px2_twin/sims/shot_energy/sim.py (masses and virtual mass in draw_force's limb frame) audited: the physics checked, and energy and speed numbers old -> new against BAL-02's recorded values, every change explained.",
+    "The new audit recorded the way px2_twin/core/validation.py expects, honestly (no cosmetic edit for credit): shot_energy is 'audited' again on main after the merge, or the one unavoidable post-merge command is stated in the handoff's first line.",
+    "tests/test_validation.py passes unchanged: no test edit, no threshold or tolerance change; bolt and shot_dynamics status reported (audited here too if the same change made them 'changed').",
+    "If the new code is wrong it is fixed with old -> new numbers; if a design number moves: needs_human with a plain card, the numbers and one cheap picture.",
+    "docs/handoffs/SHOT-REAUDIT.md with one plain line first and ## Decisions."
+   ]
+  },
+  {
    "id": "SEAR-CAD",
    "tier": 3,
    "mode": "auto",
@@ -228,6 +246,97 @@
     "Gabriel's CAD never saved without his approval of the specific edit: sear cheeks and trigger halves drawn on a working copy (zero rebuild errors, inventory of his files unchanged), then needs_human with docs/cards/SEAR-CAD_edits.png asking approval of the exact edits (and any of questions 1, 4, 5 still unanswered); after the unblock only the approved edits applied to his files.",
     "Part C re-check on the CAD read-back (latch twin, hook_fe, S12, stop_dyn, assembly clearances, drop number) in a final table; Part D bench-test list and the five questions with any answers in the result block.",
     "All 7075-T6, no limit lowered or check redefined, stock hardware only; SEAR-7075D's files under docs/sear_7075d/ untouched; numbers labelled simulated / hand / estimate / assumed."
+   ]
+  },
+ {
+  "id": "TWIN-FE-CACHE",
+  "tier": 1,
+  "mode": "auto",
+  "needs_sw": false,
+  "deps": [],
+  "tests": "tests/test_line_endings.py tests/test_fe_live.py",
+  "title": "FE scale cache keyed on the fields folder (priority, real server bug): a folder switch within the 10 s signature memo served the 91 real fields instead of the test's own, so test_fe_live's compact answer fails in the full suite; fix the server, not the test",
+  "spec": "run2/specs/TWIN-FE-CACHE.md",
+  "acceptance": [
+   "_FE_SCALE_CACHE and the memoised field-file signature key on the fields folder (or are invalidated when it changes): a folder switch never serves stale fields; the 10 s memo may stay if folder-keyed.",
+   "tests/test_fe_live.py passes in the full-suite order, run right after test_shot (order reproduced), and alone; no test or threshold edits.",
+   "docs/handoffs/TWIN-FE-CACHE.md with one plain line."
+  ]
+ },
+  {
+   "id": "CAD-STALE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Stale-geometry fix (b), Gabriel 12-18: every derived geometry file records its CAD source and hash, one read-only command lists stale sources, a cad_sync refusal becomes a visible pending resync (not parked in audit_out/), the 5 stale sources re-extracted",
+   "spec": "run2/specs/CAD-STALE.md; docs/incident_stale_geom/REPORT.md; docs/cad/CAD_SYNC.md; data/cad_sim_deps.json; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Manifest: every derived geometry file that studies or the twin load (outline JSONs, faces files, snapshots, STEP copies, meshes, parameter/spec files; starting from the report's 14 sources) names its source CAD file and that file's SHA-256/mtime at extraction, or 'unknown' with why; hw_geom loads through it and refuses a stale outline unless told.",
+    "One command (e.g. python -m px2_twin.cad_stale or a run2/coord script) lists stale sources against the current files in Gabriel's CAD folder, read-only, no SolidWorks, tested; today's list in the handoff.",
+    "A cad_sync refusal ends as a committed, visible pending list that CAD-RESYNC-AUTO can queue, not a record parked in the git-ignored audit_out/; guard not weakened; tests/test_cad_sync.py unchanged, or the task parks with needs_human and the proposed test change.",
+    "The 5 stale sources the command confirms re-extracted from Gabriel's untouched current CAD by a needs_sw read-back, with before/after numbers, or the follow-up named in a needs_human stop; reference.json not written; Gabriel's CAD unchanged (inventory diff).",
+    "docs/handoffs/CAD-STALE.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "MARGIN-SWEEP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-STALE",
+    "CAD-RESYNC-1219"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Margin sweep (Gabriel 12-19, 'Cheap fixes will be queued instantly, more involved ones will have to be checked by me'): every check on a part at u >= 0.90 of its limit, read back from his current CAD, each with a geometry fix (fillet, radius, chamfer, local thickness, contact area) classed CHEAP (pre-approved, proposed as tasks) or INVOLVED (one card with before/after pictures); sear rows skipped (SEAR-CAD)",
+   "spec": "run2/specs/MARGIN-SWEEP.md; run2/DESIGN_LOCK.md; run2/lock/6_solidworks.md; px2_twin/effort/rows.json; docs/bolt/bolt_190/rows.md; docs/e37_switch/verdicts.md",
+   "acceptance": [
+    "docs/margin_sweep/REPORT.md: plain summary, the search method (files, patterns, rows read, rows kept), and one table (part, check, u now, proposed fix, u after, CHEAP/INVOLVED, source of the number) covering every check found at u >= 0.90 at the 190 gr design case; u = demand/limit or 1/margin; no limit lowered, no check redefined; sear rows skipped and named.",
+    "Geometry behind each row confirmed against Gabriel's current CAD (CAD-STALE's stale command or a read-only needs_sw read-back); his CAD folder inventory unchanged; stale rows marked, never shown as current.",
+    "CHEAP per the spec (one local feature on one part, <= 1 mm thickness, no interface/hole/bought-part/assembly change, no look change, millable in the part's existing set-ups) with a re-check of that row and the part's other rows (row's own method, or a labelled estimate its fix task confirms); each CHEAP fix is a proposed QUEUE-shaped task in docs/margin_sweep/proposed_tasks.json that backs up the CAD before saving and records before/after margins; QUEUE.json not edited.",
+    "INVOLVED fixes: one needs_human card with one before/after picture per fix, margins written on it (docs/margin_sweep/, combined in docs/cards/MARGIN-SWEEP_involved.png); docs/margin_sweep/summary.png; every number labelled simulated, measured, estimate or assumption.",
+    "tests/test_line_endings.py passes; docs/handoffs/MARGIN-SWEEP.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "CAD-RESYNC-AUTO",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-STALE"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_validation_run2.py",
+   "title": "Stale-geometry fix (c), Gabriel 12-18: after a merge that edits Gabriel's CAD, run2 queues a CAD-RESYNC task by itself; CUT-READY requires an empty stale list",
+   "spec": "run2/specs/CAD-RESYNC-AUTO.md; run2/specs/CAD-STALE.md; docs/incident_stale_geom/REPORT.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "When a task that wrote Gabriel's CAD merges, run2 adds one resync task from a fixed template (run2/specs/CAD-RESYNC.md) for the parts it touched, validated like a hot reload; a read-only needs_sw merge adds none; never two for one merge; tested.",
+    "The resync template: needs_sw, accept commands for the coordinator (reference.json stays a reviewer's file), derived files re-extracted, recipes re-run, ends with an empty stale list for those parts or needs_human.",
+    "No dashboard change and no card; the running run2 is not stopped or restarted; Gabriel's CAD untouched; no guard threshold or test changed.",
+    "CUT-READY's empty-stale-list acceptance checked runnable (command path, --json); docs/handoffs/CAD-RESYNC-AUTO.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "CAD-RESYNC-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-CAD",
+    "CAD-STALE",
+    "SEAR-ASM"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/sims/latch_contact/test_chk1.py",
+   "title": "Resync after SEAR-CAD (coordinator 12-19, CAD-STALE card option a): clear CAD-STALE's pending refusal (19 parts) after the latch re-checks on the new sear and spring, cad_sync to a PASS with new mesh sets, FE STEP copies re-exported, the stale derived files refreshed; read and export only",
+   "spec": "run2/specs/CAD-RESYNC-1219.md; docs/handoffs/CAD-STALE.md; docs/cad/CAD_SYNC.md; data/cad_sim_deps.json; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "data/cad_sync/pending/2026-12-19_cadstale.pending.json closed: TRIG-CHK1 latch checks (517 / 600 N) and the TRIG-HW latch twin re-run on SEAR-CAD's merged sear and spring (old -> new table, numbers labelled), the 12-17 23:02 saves checked, then the accepts --by CAD-RESYNC-1219 only for parts that passed; a failed re-validation stops with needs_human and one picture.",
+    "cad_sync runs to a guard PASS and builds new mesh sets for p2_sized and p2_pick, viewer check passed.",
+    "docs/fe/inputs STEP copies re-exported with the selection cleared first, each export's volume checked against the part (old -> new); searbush_asbuilt_spec.json, string_spec.json, CAD-STR string_geometry.json, sear_chk cad_profiles.json and sear_vs_nut_B's centre plate refreshed; LeftCam and NutV2 hash-checked; each row in data/cad_sync/derived.json updated with its own read's hash.",
+    "python -m px2_twin.cad_stale lists only pinned or superseded rows, each with its reason, and no open pending refusal; no guard, threshold or test changed; Gabriel's CAD never saved (inventory identical before and after).",
+    "Listed tests pass unchanged (never whole folders); docs/handoffs/CAD-RESYNC-1219.md with a plain summary first and ## Decisions."
    ]
   },
   {
@@ -3833,7 +3942,16 @@
     "LIMB-PATH",
     "LIMB-TWIN",
     "SEAR-7075D",
-    "SEAR-CAD"
+    "SEAR-CAD",
+    "CAD-STALE",
+    "CAD-RESYNC-AUTO",
+    "CAD-RESYNC-1219",
+    "MARGIN-SWEEP",
+    "FE-SEAR-1219",
+    "FE-PLATES-1219",
+    "TWIN-SEAR-1219",
+    "HW-LIST5",
+    "SEAR-MARGIN"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
@@ -3841,7 +3959,8 @@
    "acceptance": [
     "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff.",
     "Shopping list totals reconciled to ONE grand total (coordinator 12-16: SHOPPING_LIST.md shows 'all orders 159.08 EUR' from PINS-SIMPLE, a 191.43 EUR table total, and HW-LIST4 reported 186.25 EUR): every line counted once, the CSV, xlsx and markdown agree, and lines still out of the totals are listed with why.",
-    "Before-cutting checklist on the page, each item with its source and status (queue audit 12-17): PlateSliderV3_M's pocket floor cut with the r 0.75 corner-radius end mill (r 0.5 fails fatigue, 0.98); knob screws M6x16 in the CAD against M6x20 10.9 on the shopping list, reconciled; P29 listed as grade 8.8, not 'A2 or 8.8' (SAFE-GLUE found A2 marginal, 0.9-1.8)."
+    "Before-cutting checklist on the page, each item with its source and status (queue audit 12-17): PlateSliderV3_M's pocket floor cut with the r 0.75 corner-radius end mill (r 0.5 fails fatigue, 0.98); knob screws M6x16 in the CAD against M6x20 10.9 on the shopping list, reconciled; P29 listed as grade 8.8, not 'A2 or 8.8' (SAFE-GLUE found A2 marginal, 0.9-1.8).",
+    "Stale geometry (coordinator 12-18, docs/incident_stale_geom/): CAD-STALE's stale command run on the day; its list is empty, or each entry is explained on the page."
    ]
   },
   {
@@ -4165,7 +4284,8 @@
    "deps": [
     "TOY-SHOT",
     "TOY-LOADS",
-    "TOY-FE"
+    "TOY-FE",
+    "TWIN-SEAR-1219"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_accuracy.py tests/test_twin_consistency.py",
    "title": "Play mode, the accuracy readout on click and the proof that Play agrees with the timeline (Gabriel 12-14: preserving physical and scientific accuracy)",
@@ -4273,6 +4393,181 @@
     "A scaling table for 7075-T6 and a machinable steel, labelled as scaling."
    ],
    "effort": "high"
+  },
+  {
+   "id": "PERF-LEVER",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_lever.py",
+   "title": "Toy lever frame-time check: make it reliable under the run's load, then remove its TEMPORARY exemption, keeping the 0.2 ms target",
+   "spec": "run2/specs/PERF-LEVER.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "msPerFrame distribution on main reported (>=5 runs) with the load at each run (other browsers, pre-warm or bake running), cause named; a real slowdown fixed with before/after numbers.",
+    "Measurement made steady without changing what it measures: >=10 runs under load all within the unchanged 0.2 ms, and an injected 25 % step slowdown (scratch copy) still fails.",
+    "TEMPORARY PERF-LEVER exemption removed: assert phys[\"msPerFrame\"] <= PHYS_MS_TARGET back, no TEMPORARY PERF-LEVER label left; handoff docs/handoffs/PERF-LEVER.md.",
+    "PHYS_MS_TARGET (0.2 ms) unchanged, test not skipped or marked flaky; if 0.2 ms cannot be met honestly under load: needs_human with the numbers, exemption left in place."
+   ]
+  },
+  {
+   "id": "TWIN-FE-PICK",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/ws_v/a/test_va_black.py tests/test_cad_sync.py tests/test_cycle_contract.py",
+   "title": "FE fields show on the p2_pick build again (unblocks main): LIMB-TWIN moved only p2_sized to mesh set px2_2026-12-17, so all 91 fields are stale on p2_pick and test_perf / test_fe_tex fail; fix the twin, not the tests",
+   "spec": "run2/specs/TWIN-FE-PICK.md; docs/handoffs/LIMB-TWIN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "px2_twin/web/3d/test_perf.py, px2_twin/web/3d/test_fe_tex.py and px2_twin/web/3d/ws_v/a/test_va_black.py (test_accuracy_tag: its active FE entry is stale on p2_pick) pass on build=p2_pick unchanged: no test edit, no threshold change, build not switched.",
+    "p2_pick onto px2_2026-12-17 if its parts match (without breaking test_cycle_contract's tip-frame rule or p2_pick's pinned statics), else p2_pick gets its own field mapping; never a field shown on a mesh it was not solved for or mapped onto.",
+    "discover_fe_fields shows no field stale on p2_pick that is fresh on p2_sized, or the ones that legitimately differ are listed with the reason; p2_sized unchanged.",
+    "docs/handoffs/TWIN-FE-PICK.md with one plain line first and ## Decisions; if the tests cannot pass honestly: needs_human with the numbers."
+   ]
+  },
+  {
+   "id": "MAINRED-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_toy_shot_pack.py tests/test_fe_move.py tests/test_fe_export.py tools/fe/test_fe.py --deselect=tools/fe/test_fe.py::test_fe_field_demo_export --deselect=tools/fe/test_fe.py::test_twin_not_converged_masking_and_manifest_staleness",
+   "tests_note": "Coordinator 12-19, card option (a): these two tests were red on main since LIMB-TWIN's 12-17 fields (they fail with main's twin.py too) and not from this branch; the background full suite never collects tools/ (testpaths px2_twin, tests), so they were never on MAIN_RED. Left out of this task only, like a MAIN_RED file; the 53 other test items of the file still check its twin.py change. FE-TEST-1219 and FE-SEAR-1219 carry them back.",
+   "title": "Main is red on test_toy_shot_pack.py and test_fe_move.py (12-19): store on-record shot peaks unrounded; make the twin show MidPlateV2's corner FE peak again (101.48 vs FE 135.78 MPa) and regenerate its check data; the test's pinned numbers only with Gabriel's word",
+   "spec": "run2/specs/MAINRED-1219.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "test_toy_shot_pack.py passes unchanged: on-record peaks written unrounded in toy_shot_pack._build_series; the cold p2_sized build time measured and a remedy proposed in the handoff, with no timeout, time budget or test marker changed.",
+    "MidPlateV2 and Mirror on the 12-17 plates: the twin shows the FE corner peak again, with peak_within_one_element and peak_value_within_5pct true and neither check, tolerance nor lift distance rule loosened; other fields and the twin look unchanged; else needs_human with the numbers and a picture.",
+    "SliderBody_MidPlateV2/_check/moving_5samples.* regenerated on the 61,450-vertex display mesh; export_all writes nothing on a second call.",
+    "The three pinned numbers in test_fe_move.py (fe_vm_MPa, twin_vm_MPa, twin_u) changed only after the coordinator's unblock note carries Gabriel's approval: before that, park needs_human with old -> new values and docs/cards/MAINRED-1219_midplate.png.",
+    "docs/handoffs/MAINRED-1219.md with one plain line per failure first and ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-TEST-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_trig.py tests/test_fe_export.py --deselect=tools/fe/test_fe.py::test_fe_field_demo_export",
+   "tests_note": "TEMPORARY, coordinator 12-19 under Gabriel's 12-16 temporary-measures rule: test_fe_field_demo_export still fails on the Sear field until FE-SEAR-1219 re-solves it; scoped to this task, so it ends with it; FE-SEAR-1219 runs the whole file. The handoff shows the field test failing only on Sear (scratch copy skipping Sear, never committed).",
+   "title": "tools/fe/test_fe.py red since LIMB-TWIN (12-17): point the mid-plate masking test at its solve's mesh set px2_2026-12-07_final (housekeeping, Gabriel 12-12), and make the TriggerReleaseBlock stress map pass on the current mesh (6 matching points of 20) by re-export or re-solve; no approximate tag without Gabriel's per-field word; the Sear is FE-SEAR-1219",
+   "spec": "run2/specs/FE-TEST-1219.md; docs/handoffs/MAINRED-1219.md; run2/lock/2_build.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "test_twin_not_converged_masking_and_manifest_staleness passes with only mesh_set=\"px2_2026-12-07_final\" added to its part_mesh, two map_to_twin and four export_all calls, with Gabriel's 12-12 quote (\"You can change stuff like that if it doesn't change the safety/intent of the project\") in a comment next to the edit; no other test line changed.",
+    "TriggerReleaseBlock L2_latched_600N_mu030_O1_D2 re-exported or re-solved on the current mesh set passes every assertion of test_fe_field_demo_export unchanged (>= 20 matching points, max diff <= 5 %, peak checks); old -> new peak (simulated) and u in the handoff; never tagged approximate without Gabriel's per-field decision: if no honest re-solve gets there, needs_human with the numbers and one cheap picture.",
+    "Every other assertion of tools/fe/test_fe.py, tests/test_fe_trig.py and tests/test_fe_export.py passes unchanged; test_fe_field_demo_export fails on the Sear field only (shown in the handoff); no tolerance, limit, distance rule or matching-point count changed; Sear field and its TEMPORARY flags untouched.",
+    "docs/handoffs/FE-TEST-1219.md with one plain line per cause first and ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-SEAR-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "SEAR-CAD",
+    "CAD-RESYNC-1219"
+   ],
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_trig.py",
+   "title": "Re-solve the twin's Sear stress map on SEAR-CAD's final sear (0 matching points today: FE-TRIG's old CAD-D2 sear on SEAR-BUSH's shape) and remove LIMB-TWIN's TEMPORARY sear flags and test skip; tools/fe/test_fe.py passes whole, ending FE-TEST-1219's deselect",
+   "spec": "run2/specs/FE-SEAR-1219.md; docs/handoffs/SEAR-CAD.md; docs/handoffs/LIMB-TWIN.md; docs/handoffs/MAINRED-1219.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Sear L2_latched_600N_mu030_4140 re-solved through tools/fe on the sear SEAR-CAD left in Gabriel's CAD (approved edits only), two-density convergence kept, re-exported on the twin's current mesh set; if that sear is not in the twin's mesh set or SEAR-CAD's edits are not applied: needs_human naming what is missing, no SolidWorks.",
+    "allow_cad_mismatch, cad_mismatch_note, the TEMPORARY accuracy tag and the sear skip in tests/test_fe_trig.py removed; no new exemption; tools/fe/test_fe.py (whole, no deselect) and tests/test_fe_trig.py pass with no tolerance, limit or matching-point rule changed.",
+    "Old -> new peak (simulated, MPa) and u against the allowable in docs/handoffs/FE-SEAR-1219.md, one plain line first and ## Decisions; a rise in u or a shorter margin said plainly first."
+   ]
+  },
+  {
+   "id": "SEAR-ASM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-CAD"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "A. Slider matches the approved sear stop (Gabriel 12-19 ~23:00, 'Yes, update it'): backup first, SearSpring re-mated concentric on the moved pin D, SearStopSleeve and its stop dowel suppressed, StopBlock98A and BackerBar7075 inserted, interference latched and over the swing; only these edits",
+   "spec": "run2/specs/SEAR-ASM.md; docs/handoffs/SEAR-CAD.md; run2/lock/6_solidworks.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "A. Slider.SLDASM backed up to PX2/_archive first (path and hash in the handoff); SearSpring-1's three distance mates to SliderBody_OutPlateV2-1 replaced by a concentric to the pin D dowel plus the existing face distance; SearStopSleeve-1 and its stop dowel suppressed (not deleted); BackerBar7075 in the two MidPlateV2 slots and StopBlock98A on it, face on the lug.",
+    "Rebuild with zero errors and no mate errors; interference latched and over the whole sear swing with the spring legs at 192 deg, before/after table; backer length taken from the assembly (old 18.9 mm assumed -> measured).",
+    "Inventory diff of his CAD folder: only A. Slider changed; anything else, or an edit that does not go as specified: backup restored and needs_human with one cheap picture, no improvising.",
+    "STL/mesh pack for the twin if the viewer needs the new pose; docs/handoffs/SEAR-ASM.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "SEAR-MARGIN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-ASM",
+    "CAD-RESYNC-1219"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Geometry margin for the sear stop (Gabriel 12-19 ~23:00, 'Find geometry margin'): the smallest change within room and his machining limits that gives a cocking margin >= 1.5 at the worst corner and a stop ratio >= 1.25 below 40.3 MPa 98A, lug and backer u <= 0.85, latch 300/300; study on copies, one card",
+   "spec": "run2/specs/SEAR-MARGIN.md; docs/handoffs/SEAR-CAD.md; run2/lock/3_trigger.md; run2/lock/6_solidworks.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Cocking margin >= 1.5 at the worst tolerance corner and stop energy ratio >= 1.25 down to the lowest 98A stiffness reached (below 40.3 MPa, e.g. 35; the floor stated), with lug and backer u <= 0.85 (converged FE at the stiff 98A end), latch 0 no-latch in 300 draws, every clearance and wall kept; or how far the best change gets and what would be needed.",
+    "Whole-mechanism context, solved parts kept; his end mills r 0.2 / 0.5 / 0.75, 3-axis, stock springs only, no Amazon.de; no limit lowered or check redefined; numbers labelled simulated / hand / estimate / assumed.",
+    "Copies only: Gabriel's CAD folder inventory identical before and after.",
+    "ONE needs_human card in his template with before/after pictures, the exact CAD edits and both margins old -> new; docs/handoffs/SEAR-MARGIN.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-PLATES-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-RESYNC-1219"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_move.py tools/fe/test_fe.py tests/test_fe_export.py",
+   "title": "Re-solve the FE fields of the slider plates SEAR-CAD changed (MidPlateV2 + mirror with the backer slot, OutPlateV2, MidPlate2 and mirrors with pin D moved 2.5 mm) and FE of the new BackerBar7075 and its slot (hand u 0.84 so far); two-density check on the winners; pins only under run2/lock/5_test_edits.md",
+   "spec": "run2/specs/FE-PLATES-1219.md; docs/handoffs/SEAR-CAD.md; docs/handoffs/CAD-RESYNC-1219.md; run2/lock/5_test_edits.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Every changed slider-plate field re-solved through tools/fe on the current CAD geometry (hashes checked against data/cad_sync/derived.json), same load cases plus the backer-in-slot stop cases, re-exported on the twin's current mesh sets, registered in data/fe_fields/manifest.d/FE-PLATES-1219.json; two-density convergence on each part's governing spot.",
+    "BackerBar7075 3D FE under SEAR-CAD's stop cases (Gent 111 / secant 200 MPa, 408 / 600 N) against 369.8 / 460 MPa, old hand u 0.84 -> new simulated; slot edges reported.",
+    "Pinned values re-recorded only inside run2/lock/5_test_edits.md scopes (regenerated by the test's own path, old -> new shown, the paragraph quoted in the commit); a pin move no rule covers: needs_human with old -> new and one cheap picture; no check, tolerance, distance rule or matching-point count loosened; listed tests pass.",
+    "docs/handoffs/FE-PLATES-1219.md: one plain line first, old -> new peak (simulated, MPa) and u per field, a rise in u said first, and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-SEAR-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-RESYNC-1219"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_chk1.py px2_twin/twin/test_toy_pack.py px2_twin/twin/test_toy_latch_pack.py px2_twin/effort/test_effort.py px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_perf.py",
+   "title": "The twin's latch sim and Play toy on the approved sear stop (Gabriel 12-19 ~20:55): stock 1.4 mm spring (rate, legs, 192 deg), pin D moved, sear 2.663 g, the stop as the 98A block on the flat lug (not the sleeve); toy packs re-baked, effort rows for the new parts; look locked",
+   "spec": "run2/specs/TWIN-SEAR-1219.md; docs/handoffs/SEAR-CAD.md; docs/twin/TOY_PLAN.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "px2_twin/sims/latch_contact/sim.py and px2_twin/toy/toy_trigger*.py (and the trigger model files they read) on the new spring (rate, legs S1 9.4 / S2 7.0, installed 192 deg), pin D B(-210.50, 12.25), sear mass and inertia from CAD (2.663 g) and the 98A block stop on the flat lug; each input with its source and label; latch rows old -> new.",
+    "Toy packs re-baked by their own builders with T-grid / T-port / T-step / T-state unchanged; effort rows added for the lug, BackerBar7075 and StopBlock98A with source and label; sleeve rows marked superseded, nothing deleted.",
+    "Twin look locked (tag twin-look-2026-12-09): new parts in existing colours, no new default-view element, test_perf.py counters unchanged; pinned references only under run2/lock/5_test_edits.md, otherwise needs_human with old -> new; listed tests pass with no tolerance loosened.",
+    "docs/handoffs/TWIN-SEAR-1219.md with one plain line first and ## Decisions."
+   ]
+  },
+  {
+   "id": "HW-LIST5",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "SEAR-CAD"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Shopping list and bench sheet for the approved sear stop (Gabriel 12-19 ~20:55): P02 -> stock 1.4 mm spring B0CZYLVJ4M; P33's SearStopSleeve -> Flexfill 98A filament + printed StopBlock98A (NutStopSleeve kept); 2.5 mm 7075 bar stock added; Part D items 7-10 on the bench sheet",
+   "spec": "run2/specs/HW-LIST5.md; docs/handoffs/SEAR-CAD.md; run2/specs/HW-BUY.md; run2/lock/7_order_and_later.md",
+   "acceptance": [
+    "P02 is the stock 1.4 mm / OD 7 / 3-turn spring B0CZYLVJ4M with legs as drawn and its acceptance text updated; P33's sear half is Flexfill 98A filament (own line, real listing) plus the printed StopBlock98A, the NutStopSleeve unchanged; 2.5 mm 7075-T6 bar stock added; stock parts only, no Amazon.de.",
+    "Bench sheet gains SEAR-CAD Part D items 7-10 (98A coupon E_c 40.3-200 MPa, kitchen-scale spring check, block/backer fit, first 20 shots); the sear-sleeve items and the 54.3-65 MPa window marked replaced, not deleted.",
+    "Markdown, CSV and xlsx (make_xlsx.py, read back) agree, totals updated; docs/handoffs/HW-LIST5.md with a plain summary first and ## Decisions."
+   ]
   }
  ]
 }

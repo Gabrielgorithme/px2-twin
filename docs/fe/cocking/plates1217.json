@@ -1,0 +1,80 @@
+{
+ "mesh_set": "px2_2026-12-17",
+ "cases": {
+  "outplate_v2_glb_rear_stop_e40_1217": {
+   "key": "aa3c84f446506585",
+   "n_nodes": 57293,
+   "peak_vm_MPa": 146.09,
+   "peak_at_B": [
+    -185.021,
+    10.869,
+    9.006
+   ],
+   "u": 0.5293,
+   "converged": false,
+   "change_pct": 8.783330416132555,
+   "convergence": "+8.8 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "equilibrium_ok": null,
+   "warnings": [],
+   "old": {
+    "fe_key": "e6f80d901bc044cb",
+    "peak_vm_MPa": 146.67,
+    "peak_at_B": [
+     -185.054,
+     11.534,
+     8.994
+    ]
+   }
+  },
+  "midplate2_latched_517_mu030_1217": {
+   "key": "39e2c89bbf349c6f",
+   "n_nodes": 172720,
+   "peak_vm_MPa": 151.97,
+   "peak_at_B": [
+    -186.688,
+    9.881,
+    14.676
+   ],
+   "u": 0.5506,
+   "converged": false,
+   "change_pct": 10.691181227192644,
+   "convergence": "+10.7 % from local h 0.16 to 0.08 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "equilibrium_ok": null,
+   "warnings": [],
+   "old": {
+    "fe_key": "73f635ec9622edba",
+    "peak_vm_MPa": 152.62,
+    "peak_at_B": [
+     -186.34,
+     8.84,
+     14.543
+    ],
+    "converged": false,
+    "change_pct": 10.92
+   }
+  },
+  "outplate_v2_glb_rear_stop_e40_1217_masked": {
+   "key": "6b97cef978e51fc4",
+   "n_nodes": 58070,
+   "peak_vm_MPa": 117.87,
+   "peak_at_B": [
+    -228.66,
+    12.086,
+    6.861
+   ],
+   "u": 0.4271,
+   "converged": false,
+   "change_pct": 1.776506835233052,
+   "convergence": "+1.8 % on UNREFINED local mesh (tets 480->445, nodes 808->752, local h 0.507->0.523 mm) -> NOT converged (fake convergence guard: lower h_peak below existing refine/fields size)",
+   "equilibrium_ok": null,
+   "warnings": [
+    "fake convergence blocked: local mesh near (-228.66, 12.09, 6.86) mm did not refine (tets 480->445, nodes 808->752, local h 0.507->0.523 mm)"
+   ],
+   "old": {
+    "fe_key": "e6f80d901bc044cb",
+    "peak_vm_MPa": 119.1,
+    "note": "12-09 field's highest value outside the flank ball"
+   }
+  }
+ }
+}

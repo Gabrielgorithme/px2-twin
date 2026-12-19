@@ -670,11 +670,14 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
         fe.mask_not_converged(X_syn, [{"where": "off_part", "at_B": [999.0, 0.0, 0.0], "radius_mm": 1.0}], part="Test#1")
 
     # 2. Full map_to_twin + export_all not_converged masking on the cached MidPlateV2 study (zero 4 mm fallback hacks)
+    # FE-TEST-1219: mesh_set="px2_2026-12-07_final" on the 7 calls below is the mesh set study 0be9d was solved on
+    # (its log); the default set moved to the 12-17 plate with LIMB-TWIN. Housekeeping only, no check changed.
+    # Gabriel 12-12: "You can change stuff like that if it doesn't change the safety/intent of the project"
     if not fe.is_cached("0be9d9e03202f3f8"):
         pytest.skip("demo MidPlateV2 solve not in fe_cache")
     r0 = fe.load("0be9d9e03202f3f8")
     f0 = r0.fields()
-    X_part = np.asarray(twin.part_mesh("SliderBody_MidPlateV2#1", merged=False).vertices, dtype=float)
+    X_part = np.asarray(twin.part_mesh("SliderBody_MidPlateV2#1", mesh_set="px2_2026-12-07_final", merged=False).vertices, dtype=float)
     p_true = np.asarray(r0["peak_at"], dtype=float)
 
     # (a) Singular corner far (> 25 mm) from true peak where result["peak_at"] itself landed on the sharp corner
@@ -698,7 +701,7 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
     )
     r_sing1 = fe.Result(dict(r0, dir=str(study1), peak_vm=950.0, peak_at=f0["nodes"][n_sing].tolist()))
     meta1 = fe.map_to_twin(
-        r_sing1, "SliderBody_MidPlateV2#1", load_case="nc_at_peak", load="test",
+        r_sing1, "SliderBody_MidPlateV2#1", mesh_set="px2_2026-12-07_final", load_case="nc_at_peak", load="test",
         peak_to_nearest_vertex="fe_node",  # as the registered 0be9d entry (FE-EXPORT): groove-edge peak between coarse vertices
         allowable=455.0, out_dir=tmp_path / "out1", quiet=True,
         not_converged=[{"where": "sharp corner", "at_B": pt_far.tolist(), "radius_mm": 1.6,
@@ -729,7 +732,7 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
     )
     r_sing2 = fe.Result(dict(r0, dir=str(study2)))
     meta2 = fe.map_to_twin(
-        r_sing2, "SliderBody_MidPlateV2#1", load_case="nc_nearby", load="test",
+        r_sing2, "SliderBody_MidPlateV2#1", mesh_set="px2_2026-12-07_final", load_case="nc_nearby", load="test",
         peak_to_nearest_vertex="fe_node",  # as the registered 0be9d entry (FE-EXPORT): groove-edge peak between coarse vertices
         allowable=455.0, out_dir=tmp_path / "out2", quiet=True,
         not_converged=[{"where": "adjacent notch", "at_B": pt_adj.tolist(), "radius_mm": rad_adj, "note": "singular"}],
@@ -755,16 +758,16 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
     }
     man_path.write_text(json.dumps({"format": "px2.fe_manifest", "version": "1.0", "entries": [entry]}), encoding="utf-8", newline="\n")
     out_root = tmp_path / "fields_out"
-    e1 = fe.export_all(manifest_path=man_path, out_root=out_root, quiet=True)
+    e1 = fe.export_all(manifest_path=man_path, mesh_set="px2_2026-12-07_final", out_root=out_root, quiet=True)
     assert len(e1["exported"]) == 2 and len(e1["skipped"]) == 0
-    e2 = fe.export_all(manifest_path=man_path, out_root=out_root, quiet=True)
+    e2 = fe.export_all(manifest_path=man_path, mesh_set="px2_2026-12-07_final", out_root=out_root, quiet=True)
     assert len(e2["exported"]) == 0 and len(e2["skipped"]) == 2
 
     entry["not_converged"] = [{"where": "hole corner", "at_B": pt_far.tolist(), "radius_mm": 1.5, "note": "singular"}]
     man_path.write_text(json.dumps({"format": "px2.fe_manifest", "version": "1.0", "entries": [entry]}), encoding="utf-8", newline="\n")
-    e3 = fe.export_all(manifest_path=man_path, out_root=out_root, quiet=True)
+    e3 = fe.export_all(manifest_path=man_path, mesh_set="px2_2026-12-07_final", out_root=out_root, quiet=True)
     assert len(e3["exported"]) == 2 and len(e3["skipped"]) == 0
-    e4 = fe.export_all(manifest_path=man_path, out_root=out_root, quiet=True)
+    e4 = fe.export_all(manifest_path=man_path, mesh_set="px2_2026-12-07_final", out_root=out_root, quiet=True)
     assert len(e4["exported"]) == 0 and len(e4["skipped"]) == 2
 
 

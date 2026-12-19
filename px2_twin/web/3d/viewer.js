@@ -83,7 +83,8 @@ const S = {
   consoleErrors,
   // TWIN-UI: listeners of the workstation windows (ws/): payload(p) after a twin answer is applied, frame(S) after
   // every cursor move. They draw only; they never change S.
-  hooks: { payload: [], frame: [] },
+  // TOY-2D: live(payload) after every Play frame applyLive draws (Play's one-sample payload), live(null) when Play ends
+  hooks: { payload: [], frame: [], live: [] },
 };
 window.PX2V = { S, ready: false };
 const runHooks = (kind, arg) => {
@@ -772,6 +773,7 @@ function panelSig(i) {
   const fe = S.feStress;
   return [
     i,
+    S.effort.liveSerial, // TOY-LOADS: Play's live block
     S.selected || "",
     S.effortOn && !!S.payload?.effort ? 1 : 0,
     S.effort.mode,
@@ -787,6 +789,10 @@ function panelSig(i) {
 function renderEffortPanel() {
   const el = $("effort-panel");
   if (!el) return;
+  if (!el._efmk) {
+    el._efmk = true;
+    el.addEventListener("click", onEffortMark); // TOY-LOADS: ≈ markers in the part panel
+  }
   syncMark(document.querySelector("#part-info .pi-name"), S.feStressOn && S.selected ? partAccuracy(S.feStress, S.selected) : null); // VIEW-BLACK
   if (S._legacyAppearance) {
     el.innerHTML = effortPanel();
@@ -872,6 +878,7 @@ function legendSig(i) {
   const fe = S.feStress;
   return [
     i,
+    S.effort.liveSerial, // TOY-LOADS: Play's live block
     S.effortOn && !!S.payload?.effort ? 1 : 0,
     S.effort.mode,
     effortBands(),
@@ -893,6 +900,30 @@ function ensureLegendDelegated(el) {
     else if (t.matches(".fe-case-select")) setFeCase(t.value);
     else if (t.matches(".fe-scale-mode")) setFeScaleMode(t.value);
   });
+  el.addEventListener("click", onEffortMark);
+}
+
+// TOY-LOADS: a click on a ≈ marker (legend or part panel) shows or hides its reason
+function onEffortMark(e) {
+  const m = e.target.closest?.(".ef-mk");
+  if (!m) return;
+  S.effort.toggleMark(m.dataset.key);
+  renderEffortLegend();
+  renderEffortPanel();
+}
+
+// TOY-LOADS (Play): Play's live effort block (the toy load module's liveBlock) drawn by the same EffortView code as the
+// timeline's: part colours, tree tags, legend list, part panel. null leaves Play's block (the timeline's again).
+function liveEffort(block) {
+  S.effort.setLive(block);
+  // TOY-2D: the 2D windows colour with this block too: they follow it at once (Play writes it at its 10 Hz read-out tick)
+  const toy = window.PX2V.toy;
+  if (block && S.hooks.live.length && toy?.on && toy.live?.payload) runHooks("live", toy.live.payload);
+  if (!S.effortOn || !S.payload?.effort) return;
+  const changed = S.effort.updateSample(S.cur?.frame ? S.cur.frameIndex : 0);
+  markEffortTree(changed);
+  renderEffortLegend();
+  renderEffortPanel(); // no render of its own: Play renders its moving frames, and the colours change only with motion
 }
 
 function renderEffortLegend() {
@@ -1523,6 +1554,7 @@ function applyLive(payload, opts = null) {
   shadowDirty();
   if (fast && opts.now) drawNow();
   else draw();
+  if (S.hooks.live.length) perf.time("toy.ws2d", () => runHooks("live", payload)); // TOY-2D: the 2D windows follow
   return frame;
 }
 // TOY-PERF: Play's lite switch drives the two mechanisms that exist: the FE display's detail level (fe_stress.js
@@ -1554,12 +1586,51 @@ async function playFrameTime(n) {
     toy.pause(false);
   }
 }
-async function enterPlay() {
-  if (window.PX2V.toy?.on) return window.PX2V.toy;
-  if (playback.playing) playback.pause();
+// TOY-PLAY-FIX: one entry at a time (a second click while Play prepares joins the first instead of starting a second
+// Play), and a message from the click on: "Play: preparing…" (with the server's bake progress while the lever tables
+// are baked), removed when Play is on; a failure stays as a message until clicked. Nothing is shown before a click.
+let playEntering = null;
+function playMessage(text, isError = false) {
+  let m = $("toy-preparing");
+  if (!m) {
+    m = document.createElement("span");
+    m.id = "toy-preparing";
+    m.className = "badge";
+    m.setAttribute("role", "status");
+    m.style.marginLeft = "8px";
+    m.addEventListener("click", () => m.dataset.error === "1" && m.remove());
+    (document.querySelector("footer.timeline .ws-tl-row") || document.querySelector("footer.timeline") || document.body).append(m);
+  }
+  m.textContent = text;
+  m.dataset.error = isError ? "1" : "0";
+  m.title = isError ? "Play could not start (click to close)" : "Play mode is loading: the lever's tables come from the server";
+  m.style.cursor = isError ? "pointer" : "";
+  return m;
+}
+function enterPlay() {
+  if (window.PX2V.toy?.on) return Promise.resolve(window.PX2V.toy);
+  if (playEntering) return playEntering;
+  playMessage("Play: preparing…");
+  playEntering = enterPlayOnce()
+    .then((toy) => {
+      $("toy-preparing")?.remove();
+      return toy;
+    })
+    .catch((err) => {
+      playMessage(`Play: could not start: ${err.message || err}`, true);
+      throw err;
+    })
+    .finally(() => (playEntering = null));
+  return playEntering;
+}
+async function enterPlayOnce() {
+  const wasPlaying = playback.playing; // TOY-POLISH: leaving Play puts the timeline back as it was, playing included
+  if (wasPlaying) playback.pause();
   const { enterPlay: enter } = await import("./toy/mode.js");
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
-    useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive(), setLiteRender, isSoftware: () => isSoftwareRenderer(renderer) });
+    useLive: (p) => S.anim.useLive(p), endLive: () => { S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
+    liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
+    progress: (text) => playMessage(text), afterLeave: () => wasPlaying && playback.play() });
   // TOY-PERF hooks live under PX2V.toy (TOY-SHELL-FIX): Play adds only toy and applyLive to PX2V (test_toy_shell.py)
   Object.assign(toy, {
     renderNow: drawNow, // TOY-PERF: a render now (tests, frameTime)

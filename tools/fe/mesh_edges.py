@@ -30,7 +30,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .twin import FIELDS, _FACE, _point_to_mesh_distance, _safe, manifest_entries, mesh_set_info, part_mesh
+from .twin import (FIELDS, _FACE, _place, _point_to_mesh_distance, _rotation, _safe, manifest_entries, mesh_set_info,
+                   part_mesh, target_rotation)
 
 INDEX = "fe_mesh.json"
 P95_LIMIT_MM = 0.25
@@ -43,10 +44,16 @@ _FUSED_RISER = ("FE body is the riser fused with its two retainers and two limb 
 # Parts whose solved body is a fused assembly larger than the twin part: only the boundary faces with all three
 # corners within CLIP_MM of the twin part's surface are drawn ("where it applies"). Every other part is drawn whole,
 # so the position check still sees any pose or transform error on it.
+# LIMB-TWIN 12-18: the trigger's solved body is FE-TRIG's trigger before TRIG-STOCK cut the channel and keyhole
+# (-2.2 % volume; its field stays that solve, re-placed by rotate_B, LIMB-TWIN decision 20): the uncut solid is larger
+# than the 12-17 twin trigger, so only its faces on the twin trigger are drawn, as for the fused bodies.
+_PRECUT_TRIGGER = ("FE body is FE-TRIG's trigger before TRIG-STOCK cut the channel and keyhole (LIMB-TWIN decision 20): "
+                   "the faces off the 12-17 trigger are dropped")
 CLIP_TO_TWIN = {
     "RiserLeft#1": _FUSED_RISER, "RiserRight#1": _FUSED_RISER,
     "LimbClamp#1": _FUSED_CLAMP, "MirrorLimbClamp#1": _FUSED_CLAMP,
     "LimbClamp_Lower#1": _FUSED_CLAMP, "MirrorLimbClamp1_Lower#1": _FUSED_CLAMP,
+    "TriggerLeft#1": _PRECUT_TRIGGER, "TriggerRight#1": _PRECUT_TRIGGER,
 }
 
 
@@ -69,6 +76,17 @@ def border_edge_count(tri: np.ndarray) -> int:
     key = e[:, 0].astype(np.int64) * (int(e.max()) + 1) + e[:, 1]
     _, cnt = np.unique(key, return_counts=True)
     return int((cnt == 1).sum())
+
+
+def nonmanifold_excess(tri: np.ndarray) -> int:
+    """Sum of (k - 2) over the edges used by k > 2 faces. A half model mirrored about its symmetry plane is non-manifold
+    where the solid touches the plane along a line only (LIMB-TWIN 12-18: one such edge on the 12-17 Tensioner's
+    dry-fire mesh, used by 4 faces): each face-edge use beyond two is not a new edge, so the closed-surface count
+    (3F + B)/2 is lowered by half this excess."""
+    e = np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
+    key = e[:, 0].astype(np.int64) * (int(e.max()) + 1) + e[:, 1]
+    _, cnt = np.unique(key, return_counts=True)
+    return int(np.clip(cnt - 2, 0, None).sum())
 
 
 def clip_to_twin(s: dict, twin_mesh) -> dict:
@@ -97,15 +115,14 @@ def target_list(entry: dict) -> list[tuple]:
 
 
 def surface_edges(nodes: np.ndarray, tets: np.ndarray, body_sel: np.ndarray, mirror_y: bool, mirror_z, mirror_y0: float,
-                  translate_B, sym_y) -> dict:
+                  translate_B, sym_y, rotate_B=None) -> dict:
     """The drawn surface of one target: positions (frame B), edges, face count."""
     nodes = np.array(nodes, dtype=float, copy=True)
     if mirror_y:
         nodes[:, 1] = 2.0 * float(mirror_y0) - nodes[:, 1]
     if mirror_z is not None:
         nodes[:, 2] = 2.0 * float(mirror_z) - nodes[:, 2]
-    if translate_B is not None:
-        nodes += np.asarray(translate_B, float).reshape(3)
+    nodes = _place(nodes, _rotation(rotate_B), translate_B)   # rotate_B (LIMB-TWIN 12-18) then translate_B, as twin
     tri = boundary_corner_faces(tets[body_sel])
     n_sym_faces = 0
     if sym_y is not None:
@@ -170,26 +187,30 @@ def export_mesh_edges(manifest_path: Path | None = None, mesh_set: str | None = 
                 continue
             key = entry["fe_key"]
             body = int(entry.get("body", 0))
+            rB = target_rotation(entry, part)
             tk = (key, body, my, mz, my0, None if tB is None else tuple(tB), entry.get("sym_y"),
-                  part if part in CLIP_TO_TWIN else None)
+                  part if part in CLIP_TO_TWIN else None, None if not rB else json.dumps(rB, sort_keys=True))
             if tk not in per_target:
                 if key not in loaded:
                     loaded.clear()  # one solve's arrays in memory at a time
                     f = api.load(key).fields()
                     loaded[key] = dict(nodes=f["nodes"], tets=f["tets"], body=f["body"])
                 L = loaded[key]
-                s = surface_edges(L["nodes"], L["tets"], L["body"] == body, my, mz, my0, tB, entry.get("sym_y"))
+                s = surface_edges(L["nodes"], L["tets"], L["body"] == body, my, mz, my0, tB, entry.get("sym_y"), rB)
                 if part in CLIP_TO_TWIN:
                     s = clip_to_twin(s, part_mesh(part, ms["id"], merged=False))
                 m = _write_mesh(root, s)
                 nb = border_edge_count(s["tri"])
                 m["n_border_edges"] = nb
-                m["edges_expected"] = (3 * s["n_faces"] + nb) // 2
+                nx = nonmanifold_excess(s["tri"])
+                m["n_nonmanifold_excess"] = nx
+                m["edges_expected"] = (3 * s["n_faces"] + nb - nx) // 2
                 if part in CLIP_TO_TWIN:
                     m["clipped_to_twin"] = dict(within_mm=CLIP_MM, faces_kept=int(s["n_faces"]),
                                                 faces_solved=s["n_faces_solved"], why=CLIP_TO_TWIN[part])
                 if m["id"] not in meshes:
                     m.update(fe_key=key, body=body, mirror_y=my, mirror_y0=my0, mirror_z=mz, translate_B=tB,
+                             **({"rotate_B": rB} if rB else {}),
                              sym_y=entry.get("sym_y"), n_sym_plane_faces_dropped=s["n_sym_faces"],
                              source=entry.get("source", ""))
                     meshes[m["id"]] = m

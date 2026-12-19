@@ -51,9 +51,10 @@ def manifest_entries(manifest_path: Path | None = None) -> list[dict]:
 
 
 def mesh_set_info(mesh_set: str | None = None) -> dict:
-    """The twin mesh set (default: the build p2_pick's set in meshes/index.json): id, folder, glb path and hash."""
+    """The twin mesh set (default: the design build p2_sized's set in meshes/index.json, LIMB-TWIN; p2_pick's before):
+    id, folder, glb path and hash."""
     idx = json.loads((WEB3D / "meshes" / "index.json").read_text(encoding="utf-8"))
-    ms = mesh_set or idx.get("builds", {}).get("p2_pick") or idx["default"]
+    ms = mesh_set or idx.get("builds", {}).get("p2_sized") or idx.get("builds", {}).get("p2_pick") or idx["default"]
     d = WEB3D / "meshes" / ms
     if not (d / "px2.glb").exists():
         raise FEError(f"twin mesh set '{ms}' not found under {WEB3D / 'meshes'} (known: {', '.join(idx['ids'])})")
@@ -315,6 +316,28 @@ def interpolate(nodes, tets, values, X, k: int = 24):
         m = L.min(1)
         better = m > best_m
         best_m[better], best_t[better], best_L[better] = m[better], t[better], L[better]
+    # A point outside every candidate tet that coincides with an FE node (within 1 um: a twin vertex a fraction of a
+    # micron off the FE surface after a rigid rotate_B placement) is taken by the tet nearest in distance, not by the
+    # largest min barycentric: barycentric coordinates scale with the tet's size, so a large tet 7.5 um away beat the
+    # small tet whose corner node sat 0.6 um from the point (MAINRED-1219: LeftCam dry fire on px2_2026-12-17, 208.8 vs
+    # node 230.8 MPa, check 2 9.49 %). A tet with that node as a corner is always within d_nn, so the pick is one of
+    # them or closer. Points inside a tet, and points farther off the FE surface (a coarse twin chord), are unchanged.
+    out_i = np.nonzero((best_m < 0.0) & (d_nn < 1e-3))[0]
+    if len(out_i):
+        def _clamped_dist(t_, Xo, L_):
+            Lc = np.clip(L_, 0.0, None)
+            Lc /= Lc.sum(1, keepdims=True)
+            return np.linalg.norm(np.einsum("nk,nkj->nj", Lc, C[t_]) - Xo, axis=1)
+        Xo = X[out_i]
+        best_d = _clamped_dist(best_t[out_i], Xo, best_L[out_i])
+        for j in range(cand.shape[1]):
+            t = cand[out_i, j]
+            L = _bary(C[t], Xo)
+            dj = _clamped_dist(t, Xo, L)
+            better = dj < best_d - 1e-9
+            if better.any():
+                ib = out_i[better]
+                best_d[better], best_t[ib], best_L[ib], best_m[ib] = dj[better], t[better], L[better], L[better].min(1)
 
     mids_lin = 0.5 * (C[:, [0, 1, 2, 0, 1, 2]] + C[:, [1, 2, 0, 3, 3, 3]])
     tet_curved = np.abs(nodes[tets[:, 4:]] - mids_lin).max(axis=(1, 2)) > 1e-6
@@ -444,8 +467,10 @@ def _normalise_scaling(result: dict, scaling: dict | None) -> dict | None:
 
 def mask_not_converged(X: np.ndarray, not_converged: list[dict] | None, mirror_y: bool = False,
                        part: str = "", mirror_z: float | None = None,
-                       mirror_y0: float = 0.0) -> tuple[list[dict], np.ndarray]:
-    """Resolve and validate not_converged singular/sharp-corner regions on vertex array X (N, 3) in frame B.
+                       mirror_y0: float = 0.0, missing_ok: bool = False) -> tuple[list[dict], np.ndarray]:
+    """missing_ok (a field flagged allow_cad_mismatch only, LIMB-TWIN 12-18): a region with no vertex of the changed part
+    is kept with "vertices": [] and "absent_on_cad": true instead of refused.
+    Resolve and validate not_converged singular/sharp-corner regions on vertex array X (N, 3) in frame B.
     Supports explicit 'vertices' indices and/or ('at_B', 'radius_mm') balls (mirroring y -> -y when mirror_y=True,
     y -> 2 * mirror_y0 - y when mirror_y0 is set; and z -> 2 * mirror_z - z when mirror_z is set). Returns (resolved_entries, boolean_vertex_mask)."""
     pts = np.asarray(X, dtype=float)
@@ -498,6 +523,12 @@ def mask_not_converged(X: np.ndarray, not_converged: list[dict] | None, mirror_y
                     raise FEError(f"not_converged[{idx}] radius_mm must be > 0, got {rad_raw!r}")
                 entry["radius_mm"] = r
                 in_ball = np.nonzero(np.linalg.norm(pts - np.asarray(pt, dtype=float), axis=1) <= r)[0]
+                if len(in_ball) == 0 and not v_set and missing_ok:
+                    entry["vertices"] = []
+                    entry["absent_on_cad"] = True
+                    entry.pop("mirror_vertices", None)
+                    out.append(entry)
+                    continue
                 if len(in_ball) == 0 and not v_set:
                     w_lbl = entry.get("where") or entry["at_B"]
                     raise FEError(
@@ -958,10 +989,73 @@ def _nc_translated(nc, t_B, mirror_y: bool, mirror_z) -> list | None:
             if isinstance(e, dict) and e.get("at_B") is not None else e for e in nc]
 
 
+def _rotation(rotate_B) -> tuple[np.ndarray, np.ndarray] | None:
+    """(R, about) of a rotate_B {"R": 3x3, "about": [x, y, z]} (LIMB-TWIN 12-18: a part the CAD turned without
+    changing its shape), or None. Placed point = R (p - about) + about + translate_B, after any mirror."""
+    if not rotate_B:
+        return None
+    R = np.asarray(rotate_B["R"], dtype=float).reshape(3, 3)
+    c = np.asarray(rotate_B["about"], dtype=float).reshape(3)
+    if np.abs(R @ R.T - np.eye(3)).max() > 1e-5 or abs(np.linalg.det(R) - 1.0) > 1e-5:
+        raise FEError(f"rotate_B R is not a proper rotation: {rotate_B['R']!r}")
+    return R, c
+
+
+def _place(P, rot, t_B) -> np.ndarray:
+    """Rigid placement of (mirrored) FE points: rotation rot (from _rotation) then translate_B."""
+    Q = np.array(P, dtype=float, copy=True)
+    if rot is not None:
+        R, c = rot
+        Q = (Q - c) @ R.T + c
+    if t_B is not None:
+        Q = Q + np.asarray(t_B, dtype=float)
+    return Q
+
+
+def _unplace(P, rot, t_B) -> np.ndarray:
+    Q = np.array(P, dtype=float, copy=True)
+    if t_B is not None:
+        Q = Q - np.asarray(t_B, dtype=float)
+    if rot is not None:
+        R, c = rot
+        Q = (Q - c) @ R + c
+    return Q
+
+
+def _mirror_pt(p, mirror_y: bool, mirror_z, mirror_y0: float = 0.0) -> list[float]:
+    return [float(p[0]), 2.0 * float(mirror_y0) - float(p[1]) if mirror_y else float(p[1]),
+            2.0 * float(mirror_z) - float(p[2]) if mirror_z is not None else float(p[2])]
+
+
+def _nc_placed(nc, rot, t_B, mirror_y: bool, mirror_z, mirror_y0: float = 0.0) -> list | None:
+    """not_converged entries with at_B moved so that, once mirrored, they land where the rigid placement puts them."""
+    if rot is None:
+        return _nc_translated(nc, t_B, mirror_y, mirror_z)
+    if nc is None:
+        return nc
+    out = []
+    for e in nc:
+        if isinstance(e, dict) and e.get("at_B") is not None:
+            q = _place(np.asarray([_mirror_pt(e["at_B"], mirror_y, mirror_z, mirror_y0)]), rot, t_B)[0]
+            e = dict(e, at_B=_mirror_pt(q, mirror_y, mirror_z, mirror_y0))
+        out.append(e)
+    return out
+
+
+def target_rotation(entry: dict, part: str):
+    """The rotate_B of one export target: the entry's own for its part (or twin_part), a mirror_parts item's for that."""
+    if part in (entry.get("part"), entry.get("twin_part")):
+        return entry.get("rotate_B")
+    for mp in entry.get("mirror_parts", []):
+        if isinstance(mp, dict) and mp.get("part") == part:
+            return mp.get("rotate_B")
+    return None
+
+
 def _unmasked_fe_governing_peak(result: dict, f: dict, nodes: np.ndarray, tets: np.ndarray, vm: np.ndarray,
                                 used: np.ndarray, nc_fe_mask: np.ndarray, mirror_y: bool,
                                 mirror_z: float | None = None, mirror_y0: float = 0.0,
-                                t_B: np.ndarray | None = None) -> tuple[np.ndarray, float, float]:
+                                t_B: np.ndarray | None = None, rot=None) -> tuple[np.ndarray, float, float]:
     """Recompute the FE governing peak (p_fe, fe_peak_vm, h_at_peak) on body outside nc_fe_mask when result['peak_at']
     itself falls inside a registered not_converged singular region."""
     from scipy.spatial import cKDTree
@@ -984,9 +1078,7 @@ def _unmasked_fe_governing_peak(result: dict, f: dict, nodes: np.ndarray, tets: 
                 saved_case = None
 
     if saved_case and saved_case.get("peak_in"):
-        pts_unmirrored = nodes[used].copy()
-        if t_B is not None:
-            pts_unmirrored -= t_B
+        pts_unmirrored = _unplace(nodes[used], rot, t_B)
         if mirror_y:
             pts_unmirrored[:, 1] = 2.0 * float(mirror_y0) - pts_unmirrored[:, 1]
         if mirror_z is not None:
@@ -1168,6 +1260,14 @@ def _export_moving_field(
                 f"moving-load export for '{part}': lite prefix ({cached['axis_out']['n_rows_lite']} rows) "
                 f"crosses the fine texture split ({k_rows} rows)"
             )
+    if "coarse2" in mv_files:
+        # LIMB-TWIN: the coarse texture split on a vertex boundary; the viewer's lite read is a Range of the first file
+        k_v = fine_split_rows(int(enc["coarse"].shape[0]), int(enc["coarse"][:1].nbytes))
+        if int(dm["n_lite"]) > k_v:
+            raise FEError(
+                f"moving-load export for '{part}': lite vertices ({dm['n_lite']}) cross the coarse texture split "
+                f"({k_v} vertices)"
+            )
 
     out = {
         "mode": "moving",
@@ -1203,7 +1303,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                 allow_cad_mismatch: bool = False, cad_mismatch_note: str | None = None,
                 display_mesh: bool = True, peak_to_nearest_vertex: bool | str = False, mirror_y0: float = 0.0,
                 moving_root: Path | None = None, moving_cache: dict | None = None,
-                translate_B: list[float] | None = None) -> dict:
+                translate_B: list[float] | None = None, rotate_B: dict | None = None) -> dict:
     """Map a solve's von Mises and u = vM / allowable onto the twin part's mesh vertices; write
     data/fe_fields/<part>/<load_case>.{vm,u}.f16 and .json (px2.fe_field v1.1). The FE geometry must be in frame B at
     the part's export pose (geometry {"part": ...} is). mirror_y mirrors FE coordinates across y = 0 for mirrored twin
@@ -1212,17 +1312,20 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     y < sym_y across y = sym_y when the FE solve is a symmetric half-model. translate_B [dx, dy, dz] (mm) shifts the
     (mirrored) FE nodes and peak onto this target, for a part the CAD moved without changing its shape (FE-EXPORT:
     CableKnob after CAD-A3, the cam group in px2_2026-12-07_final); not_converged at_B stay in the solve's frame and move
-    with it. Returns the JSON dict plus the check."""
+    with it. rotate_B {"R", "about"} turns the (mirrored) FE nodes about that point before translate_B, for a part the
+    CAD turned without changing its shape (LIMB-TWIN 12-18: the cams and NutV2 in px2_2026-12-17); vM is invariant, so
+    only positions move (no superposition or moving tensors with it). Returns the JSON dict plus the check."""
     if case_group is not None and case_group not in VALID_CASE_GROUPS:
         raise FEError(f"case_group must be one of {VALID_CASE_GROUPS}, got {case_group!r}")
     f = result.fields()
     nodes = np.array(f["nodes"], dtype=float, copy=True)
     t_B = np.zeros(3) if translate_B is None else np.asarray(translate_B, dtype=float).reshape(3)
+    rot = _rotation(rotate_B)
     if mirror_y:
         nodes[:, 1] = 2.0 * float(mirror_y0) - nodes[:, 1]
     if mirror_z is not None:
         nodes[:, 2] = 2.0 * float(mirror_z) - nodes[:, 2]
-    nodes += t_B
+    nodes = _place(nodes, rot, t_B)
     tets, vm = f["tets"], f["vm"].astype(float)
     sel = f["body"] == body
     tets = tets[sel]
@@ -1248,9 +1351,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     from scipy.spatial import cKDTree
 
     nc_input = not_converged if not_converged is not None else result.get("not_converged")
-    nc_input = _nc_translated(nc_input, t_B, mirror_y, mirror_z)
+    nc_input = _nc_placed(nc_input, rot, t_B, mirror_y, mirror_z, mirror_y0)
     nc_list, nc_vert_mask = mask_not_converged(X, nc_input, mirror_y=mirror_y, mirror_z=mirror_z, part=part,
-                                                mirror_y0=mirror_y0)
+                                                mirror_y0=mirror_y0, missing_ok=allow_cad_mismatch)
     valid_v = ~nc_vert_mask
 
     # Build matching not_converged mask on the FE body nodes so both FE peak and twin vertices exclude singular regions
@@ -1262,7 +1365,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
         p_fe[1] = 2.0 * float(mirror_y0) - p_fe[1]
     if mirror_z is not None:
         p_fe[2] = 2.0 * float(mirror_z) - p_fe[2]
-    p_fe += t_B
+    p_fe = _place(p_fe[None, :], rot, t_B)[0]
     fe_peak_vm = float(result["peak_vm"])
     h_peak = h_peak0
     fe_peak_masked = False
@@ -1287,7 +1390,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     if fe_peak_masked:
         p_fe, fe_peak_vm, h_peak = _unmasked_fe_governing_peak(
             result, f, nodes, tets, vm, used, nc_fe_mask, mirror_y=mirror_y, mirror_z=mirror_z, mirror_y0=mirror_y0,
-            t_B=t_B,
+            t_B=t_B, rot=rot,
         )
 
     # check 1, the governing peak (outside any registered not_converged singular regions and away from held faces):
@@ -1437,6 +1540,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
         (d / dm_u_file).write_bytes(dm_u.astype("<f2").tobytes())
 
     norm_scaling = _normalise_scaling(result, scaling)
+    if rot is not None and norm_scaling and norm_scaling.get("mode") in ("superposition", "moving"):
+        raise FEError(f"rotate_B on '{part}': {norm_scaling.get('mode')} scaling carries stress tensors or station "
+                      "fields that the rotation does not turn; re-solve the part in its new pose instead")
     scales_lin = bool(result["linear"]) and (norm_scaling is None or norm_scaling.get("mode") != "none")
     # Optional superposition basis stress tensors (N, 6) in MPa, exported alongside .vm/.u when basis entries give fe_key
     if norm_scaling and norm_scaling.get("mode") == "superposition":
@@ -1500,6 +1606,46 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
             moving_cache=moving_cache,
             part=part,
         )
+    # MAINRED-1219: "fe_node" fields with a display mesh. The viewer colours the display mesh (FE surface nodes; the
+    # full level by default, fe_stress.js detailLevel), not the GLB vertices. When the FE peak node lies between GLB
+    # vertices farther than the lift's distance rule allows (12-17 MidPlateV2: nearest GLB vertex 0.131 mm, element
+    # 0.077 mm, so no lift and a 25 % low peak) but a display-mesh vertex sits within that same rule, check 1 is run
+    # unchanged on the display-mesh vertices the twin shows: the highest unmasked one within 3 mm is the nearest one to
+    # within one element, its value within 5 % of the FE peak. Only taken when the GLB check fails, so every passing
+    # field is unchanged; the GLB numbers stay in the check (glb_*), and the lite level's local peak is reported.
+    glb_check = None
+    if (peak_to_nearest_vertex == "fe_node" and dm is not None and peak_sampling == "vertex"
+            and not (peak_gap <= h_peak and abs(peak_rel) <= 0.05)):
+        P_dm = np.asarray(dm["pos_f64"], float)
+        dm_valid = np.ones(len(P_dm), bool)
+        nc_at_b_dm = [{k: v for k, v in item.items() if k not in ("vertices", "mirror_vertices")}
+                      for item in (nc_input or [])
+                      if isinstance(item, dict) and item.get("at_B") is not None and item.get("radius_mm") is not None]
+        if nc_at_b_dm:
+            dm_valid = ~mask_not_converged(P_dm, nc_at_b_dm, mirror_y=mirror_y, mirror_z=mirror_z,
+                                           mirror_y0=mirror_y0, missing_ok=True)[1]
+        if dm_valid.any():
+            dvd = np.linalg.norm(P_dm - p_fe, axis=1)
+            dvd_min = float(dvd[dm_valid].min())
+            local_dm = (dvd < 3.0) & dm_valid
+            if dvd_min <= min(1.0, h_peak) and local_dm.any():
+                jpk = int(np.argmax(np.where(local_dm, dm_vm, -1.0)))
+                lite_loc = local_dm & (np.arange(len(P_dm)) < int(dm["n_lite"]))
+                glb_check = dict(glb_nearest_vertex_to_fe_peak_mm=round(float(dv_min), 3),
+                                 glb_peak_gap_mm=round(peak_gap, 3), glb_twin_vm_MPa=round(twin_vm, 2),
+                                 glb_peak_value_diff_pct=round(100 * peak_rel, 2),
+                                 glb_twin_at_B=[round(float(v), 3) for v in twin_at])
+                if lite_loc.any():
+                    jl = int(np.argmax(np.where(lite_loc, dm_vm, -1.0)))
+                    glb_check["display_mesh_lite_peak_vm_MPa"] = round(float(dm_vm[jl]), 2)
+                    glb_check["display_mesh_lite_peak_dist_mm"] = round(float(dvd[jl]), 3)
+                dv_min = dvd_min
+                twin_vm = float(dm_vm[jpk])
+                twin_u = twin_vm / float(al)
+                twin_at = P_dm[jpk]
+                peak_gap = float(dvd[jpk] - dvd_min)
+                peak_rel = float(twin_vm / fe_peak_vm - 1.0) if fe_peak_vm > 0.0 else 0.0
+                peak_sampling = "display_mesh_vertex"
     check_dict = dict(
         nearest_vertex_to_fe_peak_mm=round(float(dv_min), 3), peak_gap_mm=round(peak_gap, 3),
         peak_surface_dist_mm=round(float(surf_dist), 4),
@@ -1512,6 +1658,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     )
     if peak_to_nearest_vertex == "fe_node":
         check_dict["peak_projection_mode"] = "fe_node"
+        if glb_check is not None:
+            check_dict["peak_check_mesh"] = "display_mesh"
+            check_dict.update(glb_check)
         if lifted_from is not None:
             check_dict["peak_vertex_lifted_from_MPa"] = round(lifted_from, 2)
     if cad_mismatch:
@@ -1570,6 +1719,8 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
         meta["mirror_y0"] = float(mirror_y0)   # FE mirrored across y = mirror_y0 (not y = 0)
     if translate_B is not None:
         meta["translate_B"] = [float(v) for v in t_B]   # FE nodes shifted by this vector (part moved, shape unchanged)
+    if rot is not None:
+        meta["rotate_B"] = dict(rotate_B)   # FE nodes turned about this point before translate_B (part turned, shape unchanged)
     if want_dmesh and dm_json_file:
         meta["display_mesh"] = dm_json_file
         meta["dmesh_not_converged"] = dmesh_nc_list
@@ -1601,8 +1752,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
 
 
 def _nc_matches(meta_nc: list[dict], entry_nc: list[dict], mirror_y: bool,
-                mirror_z: float | None = None, mirror_y0: float = 0.0, translate_B=None) -> bool:
+                mirror_z: float | None = None, mirror_y0: float = 0.0, translate_B=None, rotate_B=None) -> bool:
     t = [0.0, 0.0, 0.0] if translate_B is None else [float(v) for v in translate_B]
+    rot = _rotation(rotate_B)
     if len(meta_nc) != len(entry_nc):
         return False
     mirrored = bool(mirror_y or mirror_z is not None)
@@ -1622,6 +1774,9 @@ def _nc_matches(meta_nc: list[dict], entry_nc: list[dict], mirror_y: bool,
                 round((2.0 * float(mirror_y0) - float(eb[1]) if mirror_y else float(eb[1])) + t[1], 3),
                 round((2.0 * float(mirror_z) - float(eb[2]) if mirror_z is not None else float(eb[2])) + t[2], 3),
             ]
+            if rot is not None:
+                exp_at = [round(float(v), 3) for v in
+                          _place(np.asarray([_mirror_pt(eb, mirror_y, mirror_z, mirror_y0)]), rot, t)[0]]
             if m_nc.get("at_B") != exp_at:
                 return False
         if not mirrored and e_nc.get("vertices") is not None and e_nc.get("at_B") is None:
@@ -1678,6 +1833,14 @@ def _moving_scaling_up_to_date(out_dir: Path, sc: dict | None, expected: dict, d
             from px2_twin.twin.fe_moving import fine_split_rows
             if win and sz != fine_split_rows(n_r, 2 * win * 8) * 2 * win * 8:
                 return False
+        elif fk == "coarse" and "coarse2" in files:
+            # LIMB-TWIN: the coarse texture split in two on a vertex boundary, like fine/fine2
+            sz2 = _size("coarse2")
+            if sz2 is None or sz + sz2 != exp_sz:
+                return False
+            from px2_twin.twin.fe_moving import fine_split_rows
+            if n_c and sz != fine_split_rows(n_v, 2 * n_c * 8) * 2 * n_c * 8:
+                return False
         elif sz != exp_sz:
             return False
     return True
@@ -1685,7 +1848,9 @@ def _moving_scaling_up_to_date(out_dir: Path, sc: dict | None, expected: dict, d
 
 def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, expected_scaling: dict | None,
                    mirror_y: bool = False, mirror_z: float | None = None, mirror_y0: float = 0.0,
-                   translate_B=None) -> bool:
+                   translate_B=None, rotate_B="entry") -> bool:
+    if isinstance(rotate_B, str) and rotate_B == "entry":   # default: the target's own rotate_B in the manifest entry
+        rotate_B = target_rotation(entry, part)
     jp = out_dir / f"{name}.json"
     if not (jp.exists() and (out_dir / f"{name}.vm.f16").exists() and (out_dir / f"{name}.u.f16").exists()):
         return False
@@ -1721,7 +1886,9 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
     if entry.get("peak_to_nearest_vertex") == "fe_node" and (meta.get("check") or {}).get("peak_projection_mode") != "fe_node":
         return False
     if not _nc_matches(meta.get("not_converged") or [], entry.get("not_converged") or [], mirror_y, mirror_z=mirror_z,
-                       mirror_y0=mirror_y0, translate_B=translate_B):
+                       mirror_y0=mirror_y0, translate_B=translate_B, rotate_B=rotate_B):
+        return False
+    if (meta.get("rotate_B") or None) != (dict(rotate_B) if rotate_B else None):
         return False
     if mirror_y and float(meta.get("mirror_y0", 0.0)) != float(mirror_y0):
         return False
@@ -1761,7 +1928,7 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
         if isinstance(item, dict) and item.get("at_B") is not None and item.get("radius_mm") is not None
     ]
     if not _nc_matches(meta.get("dmesh_not_converged") or [], nc_at_b_entry, mirror_y, mirror_z=mirror_z,
-                       mirror_y0=mirror_y0, translate_B=translate_B):
+                       mirror_y0=mirror_y0, translate_B=translate_B, rotate_B=rotate_B):
         return False
     if isinstance(expected_scaling, dict) and expected_scaling.get("mode") == "moving":
         if not _moving_scaling_up_to_date(out_dir, meta.get("scaling"), expected_scaling, dm_meta):
@@ -1831,6 +1998,7 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                 peak_to_nearest_vertex=("fe_node" if entry.get("peak_to_nearest_vertex") == "fe_node"
                                         else bool(entry.get("peak_to_nearest_vertex", False))),
                 moving_root=root, moving_cache=moving_cache, translate_B=t_target,
+                rotate_B=target_rotation(entry, part),
             )
             exported.append(f"{_safe(part)}/{name}")
     return {"mesh_set": ms["id"], "glb_sha256": ms["glb_sha256"], "exported": exported, "skipped": skipped,
@@ -1879,8 +2047,7 @@ def export_bc(manifest_path: Path | None = None, out_root: Path | None = None, q
                 nodes[:, 1] = 2.0 * float(mirror_y0) - nodes[:, 1]
             if mirror_z is not None:
                 nodes[:, 2] = 2.0 * float(mirror_z) - nodes[:, 2]
-            if t_target is not None:
-                nodes += np.asarray(t_target, dtype=float).reshape(3)
+            nodes = _place(nodes, _rotation(target_rotation(entry, part)), t_target)
             tets = f["tets"][f["body"] == int(entry.get("body", 0))]
             X = np.asarray(part_mesh(part, meta.get("mesh_set"), merged=False).vertices, float)
             if len(X) != int(meta.get("n_vertices") or -1):

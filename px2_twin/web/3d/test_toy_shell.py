@@ -362,3 +362,310 @@ def test_default_unchanged_and_play_mode(twin_server):
     print("TOY-SHELL worst (mm):", json.dumps(worst), "| strip/row px:", on["stripH"], on["rowH"],
           "| lever deg: start", th0, "mouse", th1, "touch", after_touch["x"], "flick", th3, "one-task", one["after"])
     assert all(v < TOL_MM for v in worst.values()), worst  # rest_vs_timeline: far inside T-state (0.1 %, floor 0.02 mm)
+
+
+# ---------------------------------------------------------------------------------------------- TOY-PLAY-FIX
+# The lever pack (~14 min cold) is baked once per build in a child process (px2_twin/api/toy_bake.py); the requests
+# get 202 meanwhile. The real bake does not fit a test: its stand-in (checks/fake_toy_bake.py) keeps one core busy for
+# FAKE_BAKE_S seconds, as the real one does, then writes a pack the real bake wrote.
+FAKE = V3D / "checks" / "fake_toy_bake.py"
+
+
+def _real_lever_pack(build: str = "p2_sized", part: str = "lever"):
+    """The current build's pack (lever by default) if the real bake wrote it, else the newest one of this build."""
+    from px2_twin.twin.build import CACHE_DIR
+    from px2_twin.twin.toy_pack import pack_path
+
+    p, _ = pack_path(build, part)
+    if p.exists():
+        return p
+    olds = sorted(CACHE_DIR.glob(f"{build}_*_toy_{part}_*.json"), key=lambda q: q.stat().st_mtime, reverse=True)
+    return olds[0] if olds else None
+
+
+def _fake_env(tmp: Path, src: Path, bake_s: float) -> dict[str, str]:
+    return {"PX2_TOY_BAKE_CHILD": json.dumps([sys.executable, str(FAKE)]), "FAKE_BAKE_S": str(bake_s),
+            "FAKE_BAKE_SRC": str(src), "FAKE_BAKE_COUNT": str(tmp / "bakes.txt")}
+
+
+def test_lever_pack_baked_once_in_background(tmp_path, monkeypatch):
+    """From an empty cache: the first request answers 202 'baking' at once and starts the bake; six more (Play clicks)
+    during the bake start nothing; once the child has written the pack it is served, byte for byte the baked one."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from fastapi.testclient import TestClient
+
+    from px2_twin.api import server, toy_bake
+    from px2_twin.twin import toy_pack
+
+    src = _real_lever_pack()
+    if src is None:
+        pytest.skip("no lever pack baked on this machine yet")
+    target = tmp_path / "p2_sized_test_toy_lever_1.0.0.json"
+    real_pp = toy_pack.pack_path
+    monkeypatch.setattr(toy_pack, "pack_path", lambda n, p: (target, "test-key") if p == "lever" else real_pp(n, p))
+    for k, v in _fake_env(tmp_path, src, 8.0).items():
+        monkeypatch.setenv(k, v)
+    baker = toy_bake.ToyBaker()
+    monkeypatch.setattr(toy_bake, "BAKER", baker)
+    client = TestClient(server.app)  # no lifespan: nothing warms by itself
+    url = "/api/twin/toy_pack?build=p2_sized&part=lever"
+    try:
+        t0 = time.perf_counter()
+        r1 = client.get(url)
+        first_s = time.perf_counter() - t0
+        assert r1.status_code == 202 and r1.json()["status"] == "baking", r1.text
+        assert first_s < 5.0, first_s
+        with ThreadPoolExecutor(6) as ex:
+            more = list(ex.map(lambda _: client.get(url), range(6)))
+        assert all(r.status_code == 202 and r.json()["status"] == "baking" for r in more), [r.text for r in more]
+        t_end = time.time() + 120
+        while True:
+            r = client.get(url)
+            if r.status_code != 202 or time.time() > t_end:
+                break
+            time.sleep(0.5)
+        assert r.status_code == 200, r.text
+        assert r.json() == json.loads(src.read_text(encoding="utf-8"))
+        assert baker.started == 1
+        assert len((tmp_path / "bakes.txt").read_text(encoding="utf-8").splitlines()) == 1
+        assert not target.with_name(target.name + ".baking").exists()  # the lock went with the bake
+        print(f"TOY-PLAY-FIX first answer {first_s * 1e3:.0f} ms, 1 bake for 7 requests")
+    finally:
+        baker.stop()
+
+
+def test_dependent_pack_waits_for_its_dependency(tmp_path, monkeypatch):
+    """Merge with TOY-TRIG (12-18): the latch pack's bake reads the cocking pack. A latch request on an empty cache
+    starts the cocking bake only (202, waiting_for cocking), more requests start nothing, then the latch's own bake
+    runs once: two bakes in all, each pack served as baked."""
+    from fastapi.testclient import TestClient
+
+    from px2_twin.api import server, toy_bake
+    from px2_twin.twin import toy_pack
+
+    srcs = {p: _real_lever_pack(part=p) for p in ("cocking", "latch")}
+    if None in srcs.values():
+        pytest.skip("no cocking/latch pack baked on this machine yet")
+    monkeypatch.setattr(toy_pack, "pack_path", lambda n, p: (tmp_path / f"p2_sized_dep_toy_{p}_1.0.0.json", "test-key"))
+    for k, v in _fake_env(tmp_path, srcs["cocking"], 3.0).items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setenv("FAKE_BAKE_SRCS", json.dumps({p: str(q) for p, q in srcs.items()}))
+    baker = toy_bake.ToyBaker()
+    monkeypatch.setattr(toy_bake, "BAKER", baker)
+    client = TestClient(server.app)
+    url = "/api/twin/toy_pack?build=p2_sized&part=latch"
+    try:
+        r1 = client.get(url)
+        assert r1.status_code == 202 and r1.json().get("waiting_for") == "cocking", r1.text
+        assert [client.get(url).status_code for _ in range(3)] == [202] * 3 and baker.started == 1
+        t_end = time.time() + 120
+        while (r := client.get(url)).status_code == 202 and time.time() < t_end:
+            time.sleep(0.5)
+        assert r.status_code == 200 and r.json() == json.loads(srcs["latch"].read_text(encoding="utf-8")), r.text[:300]
+        lines = (tmp_path / "bakes.txt").read_text(encoding="utf-8").splitlines()
+        assert [ln.split()[1] for ln in lines] == ["cocking", "latch"] and baker.started == 2, lines
+    finally:
+        baker.stop()
+
+
+def test_toy_warm_starts_the_lever_bake_once(tmp_path, monkeypatch):
+    """At server start the lever pack is baked once the twin build is warm (BAKER.warm_after), once."""
+    from px2_twin.api import toy_bake
+    from px2_twin.twin import toy_pack
+
+    src = _real_lever_pack()
+    if src is None:
+        pytest.skip("no lever pack baked on this machine yet")
+    target = tmp_path / "p2_sized_warm_toy_lever_1.0.0.json"
+    monkeypatch.setattr(toy_pack, "pack_path", lambda n, p: (target, "test-key"))
+    monkeypatch.setattr(toy_bake, "BACKGROUND_PARTS", ("lever",))  # the lever's bake alone (the others: first-use test)
+    for k, v in _fake_env(tmp_path, src, 1.0).items():
+        monkeypatch.setenv(k, v)
+
+    class Svc:
+        n = 0
+
+        def state(self, name):
+            self.n += 1
+            return "warming" if self.n < 3 else "ready"
+
+    baker = toy_bake.ToyBaker()
+    try:
+        baker.warm_after(Svc(), "p2_sized", poll_s=0.05)
+        t_end = time.time() + 60
+        while not target.exists() and time.time() < t_end:
+            time.sleep(0.2)
+        assert target.exists() and baker.started == 1
+        assert baker.ensure("p2_sized", "lever")["status"] == "ready" and baker.started == 1
+    finally:
+        baker.stop()
+
+
+def test_bake_yields_to_twin_warm_ups(tmp_path, monkeypatch):
+    """Rework 12-17: the twin's build warm-ups come first. The warm-up bake waits until no build has warmed for
+    quiet_s; a bake running when a build starts to warm is suspended (its whole process tree) and resumed after."""
+    from px2_twin.api import toy_bake
+    from px2_twin.twin import toy_pack
+
+    src = _real_lever_pack()
+    if src is None:
+        pytest.skip("no lever pack baked on this machine yet")
+    target = tmp_path / "p2_sized_pause_toy_lever_1.0.0.json"
+    monkeypatch.setattr(toy_pack, "pack_path", lambda n, p: (target, "test-key"))
+    monkeypatch.setattr(toy_bake, "BACKGROUND_PARTS", ("lever",))
+    for k, v in _fake_env(tmp_path, src, 6.0).items():
+        monkeypatch.setenv(k, v)
+
+    class Svc:  # p2_sized ready; p2_pick warming while ``busy`` is set
+        busy = True
+        _threads = {"p2_sized": None, "p2_pick": None}
+
+        def state(self, name):
+            return "warming" if (name == "p2_pick" and self.busy) else "ready"
+
+    svc = Svc()
+    baker = toy_bake.ToyBaker()
+    try:
+        baker.warm_after(svc, "p2_sized", poll_s=0.05, quiet_s=0.5)
+        time.sleep(2.0)
+        assert baker.started == 0, "no warm-up bake while a build warms"
+        svc.busy = False
+        t_end = time.time() + 30
+        while baker.started == 0 and time.time() < t_end:
+            time.sleep(0.05)
+        assert baker.started == 1
+        time.sleep(1.0)
+        svc.busy = True  # a page asks for another build while the bake runs
+        t_end = time.time() + 10
+        while not baker.ensure("p2_sized", "lever").get("paused") and time.time() < t_end:
+            time.sleep(0.1)
+        st = baker.ensure("p2_sized", "lever")
+        assert st["status"] == "baking" and "p2_pick" in st.get("paused", ""), st
+        assert toy_bake._tree(baker._jobs[("p2_sized", "lever")]["proc"].pid)  # (Windows reports a suspended
+        time.sleep(8.0)  # process as running: the proof is that in 8 s, longer than the 6 s bake, it writes nothing)
+        assert not target.exists()
+        svc.busy = False
+        t_end = time.time() + 60
+        while not target.exists() and time.time() < t_end:
+            time.sleep(0.2)
+        assert target.exists() and baker.started == 1 and baker.pauses == 1
+        print("TOY-PLAY-FIX bake paused once for a build warm-up, resumed, pack written")
+    finally:
+        baker.stop()
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+def test_play_first_use_from_empty_toy_cache(twin_server, tmp_path):
+    """The real first-use path: a server whose toy cache is empty (its build cache holds the build, no toy pack).
+    A Play click shows 'Play: preparing…' at once, a second click starts nothing more, the other twin endpoints keep
+    answering during the bake (timed), Play is on after the one bake, and the lever angle is finite."""
+    import socket
+    import shutil
+    import subprocess
+    import urllib.request
+
+    from headless_dump import kill_tree, wait_build
+
+    from px2_twin.twin.build import CACHE_DIR
+    from px2_twin.twin.toy_pack import pack_path
+
+    src = _real_lever_pack()
+    if src is None:
+        pytest.skip("no lever pack baked on this machine yet")
+    _, key = pack_path("p2_sized", "lever")
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    for f in CACHE_DIR.glob(f"p2_sized_{key[:24]}*"):  # the build (warmed by the shared server), not its toy packs
+        if "_toy_" not in f.name and f.is_file():
+            shutil.copy2(f, cache / f.name)
+    built = [f for f in CACHE_DIR.glob(f"p2_sized_{key[:24]}*") if f.suffix == ".json"]
+    if built and (CACHE_DIR / "answers").is_dir():  # the build's timeline answers (computed since the build was)
+        (cache / "answers").mkdir()
+        t_build = min(f.stat().st_mtime for f in built)
+        for f in (CACHE_DIR / "answers").glob("p2_sized_*.json"):
+            if f.stat().st_mtime >= t_build:
+                shutil.copy2(f, cache / "answers" / f.name)
+    assert not list(cache.glob("*_toy_*")), "the toy cache starts empty"
+    bake_s = 25.0
+    parts = ("cocking", "lever", "latch", "trigger", "trigger_loads")  # every pack Play loads bakes in the background
+    srcs = {p: _real_lever_pack(part=p) for p in parts}
+    if None in srcs.values():
+        pytest.skip(f"no real pack of {[p for p, q in srcs.items() if q is None]} on this machine yet")
+    env = {**os.environ, "PX2_TWIN_CACHE_DIR": str(cache), "PX2_TOY_WARM": "0", **_fake_env(tmp_path, src, bake_s),
+           "FAKE_BAKE_SRCS": json.dumps({p: str(q) for p, q in srcs.items()})}
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    base = f"http://127.0.0.1:{port}"
+    srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1",
+                            "--port", str(port)], cwd=str(REPO), env=env, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL)
+
+    def timed(path):
+        t0 = time.perf_counter()
+        with urllib.request.urlopen(f"{base}{path}", timeout=60) as r:
+            r.read()
+            return r.status, time.perf_counter() - t0
+
+    hb = None
+    try:
+        wait_build(base, "p2_sized", 600, srv)
+        hb = _browser("px2toyfu_")
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        c.goto(f"{base}{PAGE}")
+        c.wait(READY, 300)
+        assert c.js("document.getElementById('toy-preparing') === null")  # nothing before a click
+        link = c.js("(() => { const a = document.getElementById('va-play-link'); return { text: a.textContent, title: a.title }; })()")
+        assert link["text"] == "Play: drag the lever" and "drag the cocking lever" in link["title"], link
+        assert "step 2" not in link["title"]
+        # the endpoints once before the bake (a first call computes and keeps the answer): the baseline
+        base_t = {name: timed(f"/api/twin/{name}?build=p2_sized")[1] for name in ("mechanism_geometry", "latch_geometry")}
+        t_click = time.time()
+        msg0 = c.js("""(() => { const a = document.getElementById('va-play-link'); a.click(); a.click();
+            const m = document.getElementById('toy-preparing'); return m ? m.textContent : null; })()""")
+        assert msg0 == "Play: preparing…", msg0
+        c.wait("(document.getElementById('toy-preparing')?.textContent || '').includes('baking the') && (document.getElementById('toy-preparing')?.textContent || '').includes('lever')", 120)
+        # during the bake: a third request starts nothing, and the other endpoints answer
+        with urllib.request.urlopen(f"{base}/api/twin/toy_pack?build=p2_sized&part=lever", timeout=30) as r:
+            assert r.status == 202 and json.loads(r.read())["status"] == "baking"
+        times = {}
+        for name in ("mechanism_geometry", "latch_geometry"):
+            st, dt = timed(f"/api/twin/{name}?build=p2_sized")
+            assert st == 200, (name, st)
+            times[name] = dt
+        baking_still = c.js("!(window.PX2V.toy && PX2V.toy.on)")
+        c.wait("window.PX2V.toy && PX2V.toy.on", 180)
+        t_on = time.time() - t_click
+        lines = (tmp_path / "bakes.txt").read_text(encoding="utf-8").splitlines()
+        assert sorted(ln.split()[1] for ln in lines) == sorted(parts), lines  # each pack baked once, for 2 clicks
+        st = c.js("""(() => ({ strips: document.querySelectorAll('#toy-strip').length,
+            msg: document.getElementById('toy-preparing') ? document.getElementById('toy-preparing').textContent : null,
+            x: PX2V.toy.state().parts.lever.x, placed: PX2V.toy.placement() && PX2V.toy.placement().theta,
+            text: PX2V.toy.strip() }))()""")
+        assert st["strips"] == 1 and st["msg"] is None, st
+        assert math.isfinite(st["x"]) and st["placed"] is not None and math.isfinite(st["placed"]), st
+        # the first frames after entering: the lever drawn and stepped stays finite (the one-off NaN, 12-16)
+        c.js("PX2V.toy.pause(true)")
+        xs = c.js("""(() => { const t = PX2V.toy, out = []; t.grab('lever'); for (let k = 0; k < 20; k++) {
+            t.frame(1 / 60, t.state().parts.lever.x + 2 * k); out.push(t.state().parts.lever.x); }
+            t.release('lever'); for (let k = 0; k < 20; k++) { t.frame(1 / 60); out.push(t.state().parts.lever.x); }
+            return out; })()""")
+        assert all(math.isfinite(v) for v in xs), xs
+        assert "NaN" not in c.js("PX2V.toy.strip()")
+        print(f"TOY-PLAY-FIX first use: preparing shown at the click; Play on after {t_on:.1f} s (fake bake {bake_s} s, "
+              f"{len(lines)} bakes (one per pack) for 2 clicks + 1 request; still baking at the endpoint check: {baking_still}); during the bake "
+              f"mechanism_geometry {times['mechanism_geometry']:.2f} s, latch_geometry {times['latch_geometry']:.2f} s "
+              f"(before the bake: {base_t['mechanism_geometry']:.2f} s, {base_t['latch_geometry']:.2f} s)")
+        assert baking_still, "the endpoints were timed during the bake"
+        for name, dt in times.items():
+            # not slowed by the bake: within twice its own pre-bake time, plus 10 s of slack for a loaded PC (measured
+            # 12-16: mechanism_geometry 30.6 s before and 25.0 s during; before TOY-PLAY-FIX: pending 240 s+)
+            assert dt < 2.0 * base_t[name] + 10.0, (name, dt, base_t[name])
+    finally:
+        if hb is not None:
+            hb.close()
+        kill_tree(srv)
