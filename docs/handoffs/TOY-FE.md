@@ -52,7 +52,7 @@ entry: scale, weights, pins (station and force), status, reason, the no-data fla
 
 | Timeline | Samples | Entries compared (linear / baked / moving / superposition) | Worst relative difference | Mismatches |
 |---|---|---|---|---|
-| p2_sized, 250 gr | 362 | 32 942 (17 738 / 12 308 / 1 448 / 1 448) | 0 | 0 |
+| p2_sized, 250 gr | 368 | 33 488 (18 032 / 12 512 / 1 472 / 1 472) | 0 | 0 |
 | p2_sized, dry fire | 251 | 22 841 (12 299 / 8 534 / 1 004 / 1 004) | 0 | 0 |
 
 Simulated (the server's entries) against the page's arithmetic on the same loads: equal to the last bit (tolerance
@@ -240,6 +240,19 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    tree's cache (not mine to touch), or turn the grid off in tests (a server change outside TOY-FE).
 
 ## Tests
+
+**Final runs, 12-19 14:43-15:45, on this branch (main ded33971 merged; main's later commits touch only `run2/`), one
+pytest at a time:**
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_toy_fe.py`: 5 passed (252 s, on the final commit; 0 mismatches over 368 + 251 samples x 91
+  fields). The run before Decision 14 failed at READY (shot grid baking, see there); after it, 5 passed twice.
+- `px2_twin/web/3d/test_perf.py`: 6 passed (399 s). `px2_twin/web/3d/test_fe_tex.py`: 17 passed (1662 s). Both ran on
+  the intermediate commit with the API-side stamp; the final commit differs from it only in `toy/fe_live.js` (not
+  loaded by those pages: `test_default_page_requests_no_fe_live_file`), the test file and the API file (back to main's).
+- `tests/test_fe_live.py tests/test_twin_api.py tests/test_fe_dmesh.py -m "not slow"`: all passed except
+  `test_cache_memory_disk_and_timings` in the batch (disk read 1.63 s against 1.0 s, PC busy); **passed alone**.
+
+Earlier runs, kept for the record:
 
 **Final runs, 12-19 12:42-13:13, on this branch after merging main at ded33971 (TWIN-FE-PICK on main), commit
 18e3b703**, one pytest at a time (`scratch/tests.sh`, logs `scratch/t_test_*.log`), first run, no rerun:
