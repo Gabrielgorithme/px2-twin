@@ -286,7 +286,8 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-STALE"
+    "CAD-STALE",
+    "CAD-RESYNC-1219"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "Margin sweep (Gabriel 12-19, 'Cheap fixes will be queued instantly, more involved ones will have to be checked by me'): every check on a part at u >= 0.90 of its limit, read back from his current CAD, each with a geometry fix (fillet, radius, chamfer, local thickness, contact area) classed CHEAP (pre-approved, proposed as tasks) or INVOLVED (one card with before/after pictures); sear rows skipped (SEAR-CAD)",
@@ -315,6 +316,26 @@
     "The resync template: needs_sw, accept commands for the coordinator (reference.json stays a reviewer's file), derived files re-extracted, recipes re-run, ends with an empty stale list for those parts or needs_human.",
     "No dashboard change and no card; the running run2 is not stopped or restarted; Gabriel's CAD untouched; no guard threshold or test changed.",
     "CUT-READY's empty-stale-list acceptance checked runnable (command path, --json); docs/handoffs/CAD-RESYNC-AUTO.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "CAD-RESYNC-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-CAD",
+    "CAD-STALE"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/sims/latch_contact/test_chk1.py",
+   "title": "Resync after SEAR-CAD (coordinator 12-19, CAD-STALE card option a): clear CAD-STALE's pending refusal (19 parts) after the latch re-checks on the new sear and spring, cad_sync to a PASS with new mesh sets, FE STEP copies re-exported, the stale derived files refreshed; read and export only",
+   "spec": "run2/specs/CAD-RESYNC-1219.md; docs/handoffs/CAD-STALE.md; docs/cad/CAD_SYNC.md; data/cad_sim_deps.json; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "data/cad_sync/pending/2026-12-19_cadstale.pending.json closed: TRIG-CHK1 latch checks (517 / 600 N) and the TRIG-HW latch twin re-run on SEAR-CAD's merged sear and spring (old -> new table, numbers labelled), the 12-17 23:02 saves checked, then the accepts --by CAD-RESYNC-1219 only for parts that passed; a failed re-validation stops with needs_human and one picture.",
+    "cad_sync runs to a guard PASS and builds new mesh sets for p2_sized and p2_pick, viewer check passed.",
+    "docs/fe/inputs STEP copies re-exported with the selection cleared first, each export's volume checked against the part (old -> new); searbush_asbuilt_spec.json, string_spec.json, CAD-STR string_geometry.json, sear_chk cad_profiles.json and sear_vs_nut_B's centre plate refreshed; LeftCam and NutV2 hash-checked; each row in data/cad_sync/derived.json updated with its own read's hash.",
+    "python -m px2_twin.cad_stale lists only pinned or superseded rows, each with its reason, and no open pending refusal; no guard, threshold or test changed; Gabriel's CAD never saved (inventory identical before and after).",
+    "Listed tests pass unchanged (never whole folders); docs/handoffs/CAD-RESYNC-1219.md with a plain summary first and ## Decisions."
    ]
   },
   {
@@ -3922,7 +3943,8 @@
     "SEAR-7075D",
     "SEAR-CAD",
     "CAD-STALE",
-    "CAD-RESYNC-AUTO"
+    "CAD-RESYNC-AUTO",
+    "CAD-RESYNC-1219"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
