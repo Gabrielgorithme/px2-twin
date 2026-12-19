@@ -60,25 +60,23 @@ def _drop_short(g, dmin=0.01):
 
 def profiles(dz):
     import shapely
+    from shapely.geometry import Point
     pc, pk = _profiles17(dz)
     big = lambda g: max(getattr(g, "geoms", [g]), key=lambda q: q.area)
-    pk = big(shapely.set_precision(pk, 0.005 if R_IN > 0 else 0.02))   # grid snap: no hair edges
-    if R_IN > 0:   # milled inside corners: LOCAL closing by the end-mill radius, only within 1.5 mm of the lug
-        # (session 19: the global closing of session 18 left 600-700 outline points and gmsh ran > 20 min; the local
-        # one keeps ~180 and fills the 0.42 mm notch at the face's inner end). No grid snap after the fillet (a 0.02 mm
-        # snap turned the arc into a +-45 deg staircase: +24 % between densities); the centre layer is taken as the
-        # centre outline grown 0.01 mm, intersected with the cheek, so the shared edges are the cheek's own vertices.
-        # zone: the lug's two junctions only (1.6 mm discs at the face's ends), so his other corners stay as drawn
-        from shapely.geometry import Point
+    pk = big(shapely.set_precision(pk, 0.02))            # grid snap: shared edges stay identical, no hair edges
+    pc = big(shapely.set_precision(big(shapely.set_precision(pc, 0.02)).intersection(pk), 0.02))
+    if R_IN > 0:
+        # milled inside corners (session 19): ONE fillet patch, the closing by R_IN (end-mill radius) of the cheek
+        # outline inside the lug's two junction zones (1.6 mm discs at the face's ends) minus the cheek outline, added
+        # to both layers (identical there), on the sharp outlines that mesh cleanly. Earlier tries: a global closing
+        # (600-700 points, gmsh > 20 min), a 0.02 snap after the fillet (+-45 deg staircase, +24 %), a global simplify
+        # (layers crossing: flat elements).
         q1, q2, _, _ = B.face_frame(dz)
         zone = Point(*q1).buffer(1.6, 32).union(Point(*q2).buffer(1.6, 32))
-        fil = lambda g: big(g.union(g.intersection(zone).buffer(R_IN, 16).buffer(-R_IN, 16)).buffer(0)).simplify(
-            0.006, preserve_topology=True)
-        pk = fil(pk)
-        pc = big(shapely.set_precision(pc, 0.005))
-        pc = big(fil(pc).buffer(0.01, 4, join_style=2).intersection(pk))
-        return pc, pk
-    pc = big(shapely.set_precision(big(shapely.set_precision(pc, 0.02)).intersection(pk), 0.02))
+        patch = pk.intersection(zone).buffer(R_IN, 16).buffer(-R_IN, 16).difference(pk)
+        patch = shapely.unary_union([g for g in getattr(patch, "geoms", [patch]) if g.area > 1e-7])
+        pk = big(pk.union(patch).buffer(0))
+        pc = big(pc.union(patch).buffer(0))
     return pc, pk
 
 
@@ -107,7 +105,7 @@ def main():
             tag = f"{Ename}_{ld}" + ("_r%02d" % round(R_IN * 10) if R_IN > 0 else "")
             c = B.case(tag, dz, L)
             c["name"] = f"searcad_flatface_s18_{tag}"
-            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s18:geo", "args": {"tag": "pick", "r_in": R_IN}, "cache_tag": ("s18f_" if R_IN > 0 else "s18c_") + dz["key"] + ("_rin%.2f" % R_IN if R_IN > 0 else "")}
+            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s18:geo", "args": {"tag": "pick", "r_in": R_IN}, "cache_tag": ("s18h_" if R_IN > 0 else "s18c_") + dz["key"] + ("_rin%.2f" % R_IN if R_IN > 0 else "")}
             print(tag, "law", json.dumps(st), flush=True)
             r = fe.checkpoint_solve(CKPT, tag, c, where="winder", post_fn=B.post, timeout_s=3600.0)
             p = r.get("checkpoint_post") or B.post(r)
