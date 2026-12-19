@@ -1,0 +1,101 @@
+{
+ "_label": "estimate: in-house linear FE (plane strain upper / plane stress lower bound) of bench test 0b; E_c by the test's own formula; nonlinear stiffening left out",
+ "cases": [
+  {
+   "plane": "strain",
+   "nu": 0.45,
+   "a_half_mm": 0.1,
+   "Ec_over_E": 1.318,
+   "Ec_over_E_coarse": 1.318,
+   "contact_half_width_mm": 0.496
+  },
+  {
+   "plane": "strain",
+   "nu": 0.45,
+   "a_half_mm": 0.2,
+   "Ec_over_E": 1.118,
+   "Ec_over_E_coarse": 1.118,
+   "contact_half_width_mm": 0.759
+  },
+  {
+   "plane": "strain",
+   "nu": 0.45,
+   "a_half_mm": 0.3,
+   "Ec_over_E": 1.03,
+   "Ec_over_E_coarse": 1.03,
+   "contact_half_width_mm": 0.961
+  },
+  {
+   "plane": "strain",
+   "nu": 0.48,
+   "a_half_mm": 0.1,
+   "Ec_over_E": 1.355,
+   "Ec_over_E_coarse": 1.355,
+   "contact_half_width_mm": 0.496
+  },
+  {
+   "plane": "strain",
+   "nu": 0.48,
+   "a_half_mm": 0.2,
+   "Ec_over_E": 1.147,
+   "Ec_over_E_coarse": 1.147,
+   "contact_half_width_mm": 0.759
+  },
+  {
+   "plane": "strain",
+   "nu": 0.48,
+   "a_half_mm": 0.3,
+   "Ec_over_E": 1.055,
+   "Ec_over_E_coarse": 1.055,
+   "contact_half_width_mm": 0.961
+  },
+  {
+   "plane": "stress",
+   "nu": 0.45,
+   "a_half_mm": 0.1,
+   "Ec_over_E": 1.085,
+   "Ec_over_E_coarse": 1.085,
+   "contact_half_width_mm": 0.514
+  },
+  {
+   "plane": "stress",
+   "nu": 0.45,
+   "a_half_mm": 0.2,
+   "Ec_over_E": 0.928,
+   "Ec_over_E_coarse": 0.928,
+   "contact_half_width_mm": 0.781
+  },
+  {
+   "plane": "stress",
+   "nu": 0.45,
+   "a_half_mm": 0.3,
+   "Ec_over_E": 0.859,
+   "Ec_over_E_coarse": 0.859,
+   "contact_half_width_mm": 0.985
+  },
+  {
+   "plane": "stress",
+   "nu": 0.48,
+   "a_half_mm": 0.1,
+   "Ec_over_E": 1.082,
+   "Ec_over_E_coarse": 1.082,
+   "contact_half_width_mm": 0.514
+  },
+  {
+   "plane": "stress",
+   "nu": 0.48,
+   "a_half_mm": 0.2,
+   "Ec_over_E": 0.925,
+   "Ec_over_E_coarse": 0.925,
+   "contact_half_width_mm": 0.781
+  },
+  {
+   "plane": "stress",
+   "nu": 0.48,
+   "a_half_mm": 0.3,
+   "Ec_over_E": 0.856,
+   "Ec_over_E_coarse": 0.856,
+   "contact_half_width_mm": 0.985
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "_labels": "datasheets sourced; spread factors assumed; calibration estimate; forces / strain simulated (ring law); stresses\nhand on simulated FE rates.",
+ "sources": {
+  "Ultimaker": "https://www.matterhackers.com/r/0HMNp5 (TDS TPU 95A, D638 26 MPa); https://cadxpert.pl/wp-content/uploads/2024/11/spec_Ultimaker-TPU95A-TDS.pdf (D3039 67 MPa)",
+  "NinjaTek": "https://ninjatek.com/wp-content/uploads/Cheetah-TDS.pdf",
+  "Bambu": "https://www.solidprint3d.co.uk/wp-content/uploads/2023/08/Bambu-TPU-95A_Technical-Data-Sheet.pdf; https://store.bblcdn.eu/s8/default/16df21baf482453999b3dbb61cc110e7/Bambu_TPU_95A_HF_Technical_Data_Sheet.pdf"
+ },
+ "spread_assumed": {
+  "temperature_10_35C": [
+   0.8,
+   1.2
+  ],
+  "Z_vs_XY": 0.85,
+  "calibration_Ec_over_E": [
+   0.93,
+   1.15,
+   1.38
+  ]
+ },
+ "bands_E_c_MPa": {
+  "Ultimaker TPU 95A (ASTM D638)": {
+   "E_sheet_MPa": 26.0,
+   "E_c_nominal_23C": 29.9,
+   "E_c_range_one_reel": [
+    16.4,
+    43.1
+   ]
+  },
+  "NinjaTek Cheetah 95A (ASTM D638)": {
+   "E_sheet_MPa": 26.0,
+   "E_c_nominal_23C": 29.9,
+   "E_c_range_one_reel": [
+    16.4,
+    43.1
+   ]
+  },
+  "Bambu TPU 95A X-Y (ISO 527)": {
+   "E_sheet_MPa": 9.2,
+   "E_c_nominal_23C": 10.6,
+   "E_c_range_one_reel": [
+    5.8,
+    15.2
+   ]
+  },
+  "Bambu TPU 95A Z (ISO 527)": {
+   "E_sheet_MPa": 7.8,
+   "E_c_nominal_23C": 9.0,
+   "E_c_range_one_reel": [
+    4.9,
+    12.9
+   ]
+  },
+  "Bambu TPU 95A HF X-Y (ISO 527)": {
+   "E_sheet_MPa": 9.8,
+   "E_c_nominal_23C": 11.3,
+   "E_c_range_one_reel": [
+    6.2,
+    16.2
+   ]
+  },
+  "Ultimaker TPU 95A, newer sheet (ASTM D3039, other method)": {
+   "E_sheet_MPa": 67.0,
+   "E_c_nominal_23C": 77.0,
+   "E_c_range_one_reel": [
+    42.4,
+    111.0
+   ]
+  }
+ },
+ "rows": [
+  {
+   "E_c_MPa": 8.0,
+   "408": {
+    "deepest_deg": null,
+    "strain": 0.952,
+    "note": "not stopped by -48.0 deg",
+    "u_strain": 2.38
+   },
+   "600": {
+    "deepest_deg": null,
+    "strain": 0.952,
+    "note": "not stopped by -48.0 deg",
+    "u_strain": 1.587
+   }
+  },
+  {
+   "E_c_MPa": 10.0,
+   "408": {
+    "deepest_deg": null,
+    "strain": 0.952,
+    "note": "not stopped by -48.0 deg",
+    "u_strain": 2.38
+   },
+   "600": {
+    "deepest_deg": null,
+    "strain": 0.952,
+    "note": "not stopped by -48.0 deg",
+    "u_strain": 1.587
+   }
+  },
+  {
+   "E_c_MPa": 12.0,
+   "408": {
+    "deepest_deg": -47.44,
+    "strain": 0.915,
+    "F_N": 201.5,
+    "dowel_MPa": 151.1,
+    "arm_mm": 5.175,
+    "margin_to_reach_deg": 1.06,
+    "tooth_MPa": 92.5,
+    "u_tooth": 0.25,
+    "u_bore": 0.226,
+    "u_strain": 2.288
+   },
+   "600": {
+    "deepest_deg": null,
+    "strain": 0.952,
+    "note": "not stopped by -48.0 deg",
+    "u_strain": 1.587
+   }
+  },
+  {
+   "E_c_MPa": 14.0,
+   "408": {
+    "deepest_deg": -45.54,
+    "strain": 0.79,
+    "F_N": 226.4,
+    "dowel_MPa": 169.8,
+    "arm_mm": 5.727,
+    "margin_to_reach_deg": 2.96,
+    "tooth_MPa": 104.0,
+    "u_tooth": 0.281,
+    "u_bore": 0.254,
+    "u_strain": 1.975
+   },
+   "600": {
+    "deepest_deg": null,
+    "strain": 0.952,
+    "note": "not stopped by -48.0 deg",
+    "u_strain": 1.587
+   }
+  },
+  {
+   "E_c_MPa": 17.0,
+   "408": {
+    "deepest_deg": -43.79,
+    "strain": 0.671,
+    "F_N": 283.5,
+    "dowel_MPa": 212.6,
+    "arm_mm": 6.508,
+    "margin_to_reach_deg": 4.71,
+    "tooth_MPa": 130.2,
+    "u_tooth": 0.352,
+    "u_bore": 0.318,
+    "u_strain": 1.677
+   },
+   "600": {
+    "deepest_deg": null,
+    "strain": 0.952,
+    "note": "not stopped by -48.0 deg",
+    "u_strain": 1.587
+   }
+  },
+  {
+   "E_c_MPa": 20.0,
+   "408": {
+    "deepest_deg": -42.8,
+    "strain": 0.607,
+    "F_N": 397.6,
+    "dowel_MPa": 298.2,
+    "arm_mm": 7.56,
+    "margin_to_reach_deg": 5.7,
+    "tooth_MPa": 182.6,
+    "u_tooth": 0.494,
+    "u_bore": 0.445,
+    "u_strain": 1.517
+   },
+   "600": {
+    "deepest_deg": null,
+    "strain": 0.952,
+    "note": "not stopped by -48.0 deg",
+    "u_strain": 1.587
+   }
+  },
+  {
+   "E_c_MPa": 25.0,
+   "408": {
+    "deepest_deg": -41.84,
+    "strain": 0.54,
+    "F_N": 453.4,
+    "dowel_MPa": 340.0,
+    "arm_mm": 7.709,
+    "margin_to_reach_deg": 6.66,
+    "tooth_MPa": 208.2,
+    "u_tooth": 0.563,
+    "u_bore": 0.508,
+    "u_strain": 1.35
+   },
+   "600": {
+    "deepest_deg": -45.25,
+    "strain": 0.77,
+    "F_N": 403.5,
+    "dowel_MPa": 302.5,
+    "arm_mm": 5.852,
+    "margin_to_reach_deg": 3.25,
+    "tooth_MPa": 185.3,
+    "u_tooth": 0.403,
+    "u_bore": 0.329,
+    "u_strain": 1.283
+   }
+  },
+  {
+   "E_c_MPa": 30.0,
+   "408": {
+    "deepest_deg": -41.16,
+    "strain": 0.49,
+    "F_N": 505.3,
+    "dowel_MPa": 378.9,
+    "arm_mm": 7.819,
+    "margin_to_reach_deg": 7.34,
+    "tooth_MPa": 232.0,
+    "u_tooth": 0.627,
+    "u_bore": 0.566,
+    "u_strain": 1.225
+   },
+   "600": {
+    "deepest_deg": -43.68,
+    "strain": 0.658,
+    "F_N": 499.4,
+    "dowel_MPa": 374.5,
+    "arm_mm": 6.581,
+    "margin_to_reach_deg": 4.82,
+    "tooth_MPa": 229.3,
+    "u_tooth": 0.499,
+    "u_bore": 0.407,
+    "u_strain": 1.097
+   }
+  },
+  {
+   "E_c_MPa": 36.0,
+   "408": {
+    "deepest_deg": -40.55,
+    "strain": 0.449,
+    "F_N": 559.8,
+    "dowel_MPa": 419.7,
+    "arm_mm": 7.891,
+    "margin_to_reach_deg": 7.95,
+    "tooth_MPa": 257.1,
+    "u_tooth": 0.695,
+    "u_bore": 0.627,
+    "u_strain": 1.123
+   },
+   "600": {
+    "deepest_deg": -42.67,
+    "strain": 0.593,
+    "F_N": 705.9,
+    "dowel_MPa": 529.3,
+    "arm_mm": 7.61,
+    "margin_to_reach_deg": 5.83,
+    "tooth_MPa": 324.1,
+    "u_tooth": 0.705,
+    "u_bore": 0.576,
+    "u_strain": 0.988
+   }
+  },
+  {
+   "E_c_MPa": 43.6,
+   "408": {
+    "deepest_deg": -39.99,
+    "strain": 0.409,
+    "F_N": 618.6,
+    "dowel_MPa": 463.8,
+    "arm_mm": 7.931,
+    "margin_to_reach_deg": 8.51,
+    "tooth_MPa": 284.1,
+    "u_tooth": 0.768,
+    "u_bore": 0.693,
+    "u_strain": 1.022
+   },
+   "600": {
+    "deepest_deg": -41.86,
+    "strain": 0.537,
+    "F_N": 785.5,
+    "dowel_MPa": 589.0,
+    "arm_mm": 7.726,
+    "margin_to_reach_deg": 6.64,
+    "tooth_MPa": 360.7,
+    "u_tooth": 0.784,
+    "u_bore": 0.641,
+    "u_strain": 0.895
+   }
+  },
+  {
+   "E_c_MPa": 50.0,
+   "408": {
+    "deepest_deg": -39.61,
+    "strain": 0.384,
+    "F_N": 660.1,
+    "dowel_MPa": 495.0,
+    "arm_mm": 7.941,
+    "margin_to_reach_deg": 8.89,
+    "tooth_MPa": 303.1,
+    "u_tooth": 0.82,
+    "u_bore": 0.739,
+    "u_strain": 0.96
+   },
+   "600": {
+    "deepest_deg": -41.34,
+    "strain": 0.5,
+    "F_N": 849.4,
+    "dowel_MPa": 636.9,
+    "arm_mm": 7.803,
+    "margin_to_reach_deg": 7.16,
+    "tooth_MPa": 390.0,
+    "u_tooth": 0.848,
+    "u_bore": 0.693,
+    "u_strain": 0.833
+   }
+  },
+  {
+   "E_c_MPa": 54.3,
+   "408": {
+    "deepest_deg": -39.4,
+    "strain": 0.369,
+    "F_N": 685.7,
+    "dowel_MPa": 514.1,
+    "arm_mm": 7.943,
+    "margin_to_reach_deg": 9.1,
+    "tooth_MPa": 314.9,
+    "u_tooth": 0.851,
+    "u_bore": 0.768,
+    "u_strain": 0.922
+   },
+   "600": {
+    "deepest_deg": -41.06,
+    "strain": 0.478,
+    "F_N": 892.1,
+    "dowel_MPa": 668.9,
+    "arm_mm": 7.85,
+    "margin_to_reach_deg": 7.44,
+    "tooth_MPa": 409.7,
+    "u_tooth": 0.891,
+    "u_bore": 0.727,
+    "u_strain": 0.797
+   }
+  },
+  {
+   "E_c_MPa": 65.0,
+   "408": {
+    "deepest_deg": -38.97,
+    "strain": 0.339,
+    "F_N": 744.2,
+    "dowel_MPa": 558.0,
+    "arm_mm": 7.944,
+    "margin_to_reach_deg": 9.53,
+    "tooth_MPa": 341.7,
+    "u_tooth": 0.924,
+    "u_bore": 0.834,
+    "u_strain": 0.848
+   },
+   "600": {
+    "deepest_deg": -40.48,
+    "strain": 0.438,
+    "F_N": 984.8,
+    "dowel_MPa": 738.4,
+    "arm_mm": 7.917,
+    "margin_to_reach_deg": 8.02,
+    "tooth_MPa": 452.2,
+    "u_tooth": 0.983,
+    "u_bore": 0.803,
+    "u_strain": 0.73
+   }
+  },
+  {
+   "E_c_MPa": 83.0,
+   "408": {
+    "deepest_deg": -38.44,
+    "strain": 0.302,
+    "F_N": 830.7,
+    "dowel_MPa": 622.8,
+    "arm_mm": 7.944,
+    "margin_to_reach_deg": 10.06,
+    "tooth_MPa": 381.5,
+    "u_tooth": 1.032,
+    "u_bore": 0.93,
+    "u_strain": 0.755
+   },
+   "600": {
+    "deepest_deg": -39.79,
+    "strain": 0.39,
+    "F_N": 1108.5,
+    "dowel_MPa": 831.2,
+    "arm_mm": 7.948,
+    "margin_to_reach_deg": 8.71,
+    "tooth_MPa": 509.0,
+    "u_tooth": 1.107,
+    "u_bore": 0.904,
+    "u_strain": 0.65
+   }
+  },
+  {
+   "E_c_MPa": 100.0,
+   "408": {
+    "deepest_deg": -38.08,
+    "strain": 0.276,
+    "F_N": 900.6,
+    "dowel_MPa": 675.2,
+    "arm_mm": 7.938,
+    "margin_to_reach_deg": 10.42,
+    "tooth_MPa": 413.6,
+    "u_tooth": 1.118,
+    "u_bore": 1.009,
+    "u_strain": 0.69
+   },
+   "600": {
+    "deepest_deg": -39.32,
+    "strain": 0.357,
+    "F_N": 1203.9,
+    "dowel_MPa": 902.7,
+    "arm_mm": 7.951,
+    "margin_to_reach_deg": 9.18,
+    "tooth_MPa": 552.8,
+    "u_tooth": 1.202,
+    "u_bore": 0.982,
+    "u_strain": 0.595
+   }
+  }
+ ]
+}
