@@ -12,7 +12,7 @@ Case: plates1217.midplate2_case_1217 (same loads, supports, material, allowable,
   faceted bore that does not converge) passed as not_converged, so tools/fe's peak search and its two-density passes
   (h 0.16 -> 0.08 mm) land on the next peak, the bush hole, as LIMB-TWIN's outplate _masked case did.
 
-    python docs/fe/cocking/midplate2_1219.py [winder]   -> docs/fe/cocking/midplate2_1219.json
+    python docs/fe/cocking/midplate2_1219.py [winder [h_peak]]   -> docs/fe/cocking/midplate2_1219.json (one slot per h_peak)
 """
 from __future__ import annotations
 
@@ -40,17 +40,21 @@ OLD = {"key_1217": "39e2c89bbf349c6f", "peak_outside_nut_ball_1217_MPa": 102.15,
        "key_1207": "73f635ec9622edba", "peak_corner_1207_MPa": 112.75}
 
 
-def midplate2_case_1219() -> dict:
+def midplate2_case_1219(h_peak: float = 0.08) -> dict:
     c = plates1217.midplate2_case_1217()
     c["name"] = "midplate2_latched_517_mu030_1219_bush"
+    if h_peak != 0.08:  # second density step at the same spot (0.08 -> 0.04 mm): the 0.08 run gave +8.8 %
+        c["name"] += f"_hp{h_peak:g}".replace(".", "")
+        c["h_peak"] = h_peak
     c["refine"] = list(c["refine"]) + [dict(at=[BUSH_C[0], 9.0, BUSH_C[1]], r=5.0, h=0.4)]
     c["not_converged"] = [dict(NUT_BALL)]
     return c
 
 
-def main(where: str = "winder") -> dict:
-    case = midplate2_case_1219()
-    r = fe.checkpoint_solve(CKPT, "midplate2_1219_bush", case, where=where, quiet=False, timeout_s=7000.0)
+def main(where: str = "winder", h_peak: float = 0.08) -> dict:
+    case = midplate2_case_1219(h_peak)
+    slot = "midplate2_1219_bush" + ("" if h_peak == 0.08 else f"_hp{h_peak:g}")
+    r = fe.checkpoint_solve(CKPT, slot, case, where=where, quiet=False, timeout_s=7000.0)
     pk = np.asarray(r["peak_at"], float)
     out = dict(key=r["key"], n_nodes=r.get("n_nodes"), peak_vm_MPa=round(float(r["peak_vm"]), 2),
                peak_at_B=[round(float(v), 3) for v in pk], h_at_peak=round(float(r["h_at_peak"]), 4),
@@ -68,4 +72,4 @@ def main(where: str = "winder") -> dict:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "winder")
+    main(sys.argv[1] if len(sys.argv) > 1 else "winder", float(sys.argv[2]) if len(sys.argv) > 2 else 0.08)

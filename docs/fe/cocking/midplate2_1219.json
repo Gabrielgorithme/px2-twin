@@ -1,0 +1,59 @@
+{
+ "key": "eb5c68178bcfcd24",
+ "n_nodes": 178589,
+ "peak_vm_MPa": 129.31,
+ "peak_at_B": [
+  -226.182,
+  8.865,
+  13.063
+ ],
+ "h_at_peak": 0.0828,
+ "peak_to_bush_axis_mm": 3.501,
+ "u": 0.4685,
+ "allowable_MPa": 276.0,
+ "converged": false,
+ "change_pct": 8.785498561512622,
+ "convergence": "+8.8 % from local h 0.16 to 0.08 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+ "refinement_verified": true,
+ "peaks_by_pass": [
+  {
+   "vm": 109.70265096424394,
+   "at": [
+    -226.27854521913304,
+    8.400497372256147,
+    13.053461310829292
+   ],
+   "nodes": 167964
+  },
+  {
+   "vm": 117.94521695574963,
+   "at": [
+    -226.15518093744197,
+    8.623733052601667,
+    13.068655777050513
+   ],
+   "nodes": 169658
+  },
+  {
+   "vm": 129.3053353312343,
+   "at": [
+    -226.18233911748484,
+    8.8648202364109,
+    13.062677398484308
+   ],
+   "nodes": 178589
+  }
+ ],
+ "nut_ball_values_MPa": [
+  131.65,
+  131.61,
+  129.48
+ ],
+ "warnings": [],
+ "old": {
+  "key_1217": "39e2c89bbf349c6f",
+  "peak_outside_nut_ball_1217_MPa": 102.15,
+  "key_1207": "73f635ec9622edba",
+  "peak_corner_1207_MPa": 112.75
+ }
+}
