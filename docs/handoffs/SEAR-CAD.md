@@ -1,8 +1,89 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-18, 2026-12-18/19)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-19, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 19 (2026-12-19, 17:26-): the lug root rounded (R 1.0, the face's foot and outer junction) passes at the stiff Gent end; the six slider plates and the sear drawn on working copies (zero rebuild errors, his 91 files unchanged); read-back FE on the drawn sear owed; latch at the new spring 173 of 300 draws, 0 no-latch
+
+**Nothing of Gabriel's was saved or changed** (inventory of his 91 CAD files by size, mtime and hash identical before
+and after: `scratch/s19/inv.py`; only SolidWorks lock files `~$` came and went). A. Slider was opened read-only once to
+read the component transforms and closed unchanged. The SolidWorks session hung on a full sketch listing of the
+MidPlateV2 copy at ~17:45 (coordinator restarted it at 18:12, nothing of his open, nothing of mine unsaved).
+
+**1. Lug-root FE (CalculiX, Winder; `docs/sear_cad/flatface_fe_s18.py R_IN cases` -> `flatface_fe_s18.json` runs `*_r10`).**
+The r 0.5 global closing of session 18 never meshed. This session the inside corners are rounded by ONE fillet patch,
+the closing of the cheek outline inside the lug's two junction zones (1.6 mm discs at the face's ends) minus the
+outline, added to both layers on the sharp outlines that mesh (cache tag `s18h_`). Three failed constructions on the
+way, kept in the code comments: a 0.02 mm snap after the fillet (a +-45 deg staircase: r 0.5 row 355.7 MPa, +24 %
+between densities, kept as `stiff_gent_408_r05_staircase`, superseded), a global simplify (layers crossing: one flat
+element), a 0.02 opening (micro-steps). The r 0.5 run on the faceted outline (`s18e_`): 302.9 MPa, u 0.82, +12.2 %, not
+converged, stopped; R 1.0 (the Ø2 end mill) is the radius taken (decision below).
+
+| case (R 1.0 at the face's foot and at the outer junction, twin outline) | F (N) | peak vM (MPa) | at (B, y) | u (369.8 / 460) | bore vM (MPa) | convergence | key |
+|---|---|---|---|---|---|---|---|
+| Gent stiff 111 MPa, 408 N | 645 | **263.8** | (−193.16, 18.44), y 3.68 | **0.713** | — | +4.5 %, converged | see json |
+| secant stiff 200 MPa, 600 N | 1141 | **466.5** | (−193.16, 18.44), y 3.68 | **1.014** | 311.6 | +4.5 %, converged | f63779da5d4a1d72 |
+
+Labels: simulated (CalculiX C3D10). **The rounded root is no longer the peak**: the peak moved to the step between the
+centre and cheek layers behind the lug (y 3.68, r 9.1 from the pivot, 3.4 mm from the nose dowel), where the twin's
+cheek outline ("takes the centre's material in the tooth box", `tooth3d_s10.profiles`) differs from Gabriel's CAD.
+Scaled by the face force (linear law, same lever within 1 %): u = 0.85 at the 600 N shot needs F <= 956 N, i.e. the
+secant band up to its nominal 139 MPa (F 951 N, u 0.845); the Gent band (42-111 MPa) passes everywhere (111 MPa at
+600 N: F 850 N, u 0.76, estimate by scaling). The secant stiff end (200 MPa) at 600 N exceeds both 0.85 and 1.0 by this
+twin outline. Which outline governs is settled by the read-back FE (section 4).
+
+**Why not trim the block instead** (`scratch/s19/r1trim.py`, same law, block profile cut at r1): soft-end ratio at
+42.3 MPa 1.313 (r1 6.0) / 1.239 (6.25) / 1.165 (6.5) / 1.088 (6.75): the x1.25 rule fails from r1 6.25, so the block
+stays at r 6.00-9.75 and the root is rounded below it instead. The R 1.0 fillet ends on the face at r 6.01 (twin) /
+5.58-5.75 (CAD read-back), below the block's inner end (r 6.0): the loaded face is untouched.
+
+**2. Plates on working copies (`scratch/s19/wc/`, SolidWorks, saved there only).** All six slider plates: pin D moved by
+editing Gabriel's own hole sketch (Sketch19 / Sketch7 / Sketch10: D10 12 -> 12.25, D11 8 -> 5.5 mm), the two holes
+dimensioned from it held in place (D5 2.18 -> 1.93, D12 5.5 -> 8.0, D14 10.4 -> 10.15, D15 16 -> 18.5): hole at part
+(−12.25, 25.387) = B(−210.50, 12.25), every other hole unchanged (read back from the cylindrical faces). Component
+transform read 12-19: plate part (x, y) = (−B_y, B_x + 235.887). In SliderBody_MidPlateV2 the stop-dowel hole (Arc8)
+is deleted and the backer slot (the backer outline simplified to 8 sides + 0.05 mm fit, area 10.09 mm², corners
+square in the sketch: the R0.5 end-mill corners and the bar's matching corner breaks are a drawing note) is drawn in the
+same sketch, cut by his Cut-Extrude11: volume 12 696.717 -> 12 690.677 mm³ (−6.04). The two mirrored plates
+(MirrorSliderBody_MidPlateV2, MirrorSliderBody_OutPlateV2) are mirror-stock parts of his originals: their copies were
+re-pointed to the edited copies (`ReplaceReferencedDocument`) and rebuilt (pin D and slot follow; volume equal to the
+parent). The outer plates and MidPlate2 keep their old stop-dowel hole (unused once the dowel goes; deleting it is
+offered on the card). Zero rebuild errors in all five files.
+
+**3. Sear on a working copy (`scratch/s19/wc/Sear.SLDPRT`).** `Sketch_StopLug` on "Sear mid plane": sector about the
+pivot (part origin), r 5.3-9.75 mm, between −92.612 and −80.612 deg in the part frame (= the pick's 130 deg at first
+contact, β 12 deg); two blind extrusions from it (5.25 mm into the −Y half: centre + cheek_m, 3.5 mm into the +Y half:
+centre only), each a separate body combined into its own half (a merged extrusion joined the two halves: deleted);
+R 1.0 fillets at the face's foot and at the outer junction, per body and per layer (6 features). The inner radius is
+5.3, not the FE's 6.0, because Gabriel's body crosses the face plane at r 5.35 (both layers): r 5.5 left a 0.19 mm
+notch. Zero rebuild errors; halves 474.826 / 471.386 mm³ (his 444.917 / 451.492); mass 2.659 g in 7075 (2.519 g
+before). Sketch fully defined (`sketch_define`), but its auto dimensions are lengths and heights, not the design intent
+(r, β 12 deg, face angle): restate before his approval. Faces read back (`docs/sear_cad/sear_rb_s19.json`,
+`sear_rb_s19_outlines.json`, measured):
+
+| row (read-back, simulated 2D sweep +3.5 to −48.5 deg) | cheek_m | centre | rule |
+|---|---|---|---|
+| added vs his sear / removed | 5.658 / 0.000 mm² | 5.622 / 0.000 mm² | — |
+| added material to nut sweep | **0.327** | **0.338** | >= 0.3 (margin 0.03) |
+| to Tensioner / S1 leg sweep / pin D set / trigger sweep | 1.176 / 2.957 / 4.501 / 6.372 | 1.178 / 2.804 / 4.501 / 6.227 | >= 0.3 |
+| to the flanking plates' outline | 0.0 | 0.0 | not a wall in the sear's gap (session 18) |
+| face on the outline, r | 5.576-9.750 | 5.749-9.750 | block r 6.00-9.75 |
+| CAD vs FE outline in the lug zone (beyond / short) | 0.391 / 0.547 mm² | 1.717 / 0.344 mm² | — |
+
+The FE outline is short of the CAD by 0.27 mm² at the face's foot (the twin's foot bulges 0.25 mm more than his sear)
+and the CAD centre layer stands 1.6 mm² proud of the twin's at (−193.64, 17.63), next to the twin's new peak. So the
+twin-outline rows of section 1 do not settle the drawn part: section 4 does.
+
+**4. Read-back FE** (`python docs/sear_cad/flatface_fe_s19.py stiff_gent_408,stiff_secant_600`, outlines from the
+drawn copy, layers kept as drawn where they step by more than 0.04 mm, cache tag `s19rb_`): READBACK_ROWS
+
+**5. Latch twin at the new spring (s −10.1, latch 43.1 N·mm; rows copied from session 18's worktree w1, resumed
+here; `latch_cad.py run ... 4`, rows in `audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored).** 409 cases: nominal
+triple, 30 corners, **173 Wide draws x 2 loads (517 N μ 0.05 / 0.30)**: **0 no-latch** (95 % upper bound 1.7 % at 173
+draws; 1.0 % at 300); 2 fail-to-release at μ 0.30 dry (draws 96 and 154), **identical at s −14.0** (the dry friction
+lock covered by the lubrication decision, session 8). Against s −14.0 case by case: pull <= 0.03 N, break <= 0.0024
+deg, hold 0.0 deg (simulated). The run continues (done cases skipped); 127 draws left (≈ 1.7 h).
 
 ## Session 18 (2026-12-19, 15:15-): coil moved 2.5 mm + stiffer stock spring (Gabriel 12-19 ~15:20): the real flat stop with a 98A block holds 1.31 / 1.58 of the shot at 98A's softest; spring, room, walls and latch (190 cases) pass; the 3D FE shows the new lug's root governs (u 1.48-1.57 with the drawn sharp corner at 111 MPa); rounded-corner FE, the 300 draws and the CAD handed over
 
@@ -1520,6 +1601,21 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+- **Session 19: the lug root is rounded R 1.0 (Ø2 end mill) at the face's foot and at the outer junction, not r 0.5,
+  and the block is not trimmed.** Alternatives: r 0.5 (the smallest end mill: 302.9 MPa u 0.82 at Gent stiff 408 N on a
+  faceted outline, not converged, and its tangent length on a 40 deg corner is only ~0.2 mm), moving the face's inner
+  end out to r 6.5 (the soft-end ratio falls to 1.17 < 1.25), a deeper lug (more material behind the face, does not
+  touch the foot corner). R 1.0 ends on the face below the block's inner end (r 5.6-6.0), adds 0.07 mm², clears every
+  neighbour and moves the peak off the root.
+- **Session 19: the sear lug sector is drawn from r 5.3, not 6.0**: his sear crosses the face plane at r 5.35, so a 6.0
+  (or 5.5) sector leaves a notch at the face's foot that no end mill cuts cleanly; 5.3 closes it and adds nothing beyond
+  the FE geometry (checked: < 0.003 mm² pieces).
+- **Session 19: plates edited in Gabriel's own hole sketches** (pin D's dimensions changed, the two holes dimensioned from
+  it held by their dimensions), not by a new cut and a filled hole; the backer slot in the same sketch and cut as his
+  holes; the mirrored plates re-pointed to the edited copies rather than edited themselves (they are mirror-stock parts).
+- **Session 19: the four plates that do not carry the backer keep their old stop-dowel hole** (least change; it is
+  offered on the card as an optional delete).
+
 - **Session 18: Gabriel's "move coil + stiffer spring" drawn in 2D: pin D B(−210.50, 12.25) (2.51 mm), stock d 1.4 x
   OD 7 x 3-turn spring (Amazon.fr B0CZYLVJ4M family), flat stop face on a lug of the sear, 98A block 2.8-4.85 mm on a
   2.5 mm 7075 backer bar in slots of the two flanking plates.** Choices: (1) **flat face, not the round sleeve**: in the
@@ -2449,7 +2545,33 @@ Part A did not wait for them: the close-stop row is worked both ways above.
 
 ## Next steps
 
-Session 18 (continue). Done: spring (`spring_s18.json`), room and block (`flatface_s18.json` bound / blocks / pick),
+Session 19 (continue). Done: rounded-root FE (R 1.0, `flatface_fe_s18.json` `*_r10`), six plate copies and the sear copy
+(`scratch/s19/wc/`, zero errors, his files unchanged), read-back rows (`sear_rb_s19.json`), read-back FE driver
+(`flatface_fe_s19.py`), latch 173 of 300 draws. Left, in order:
+1. **Read-back FE**: `python docs/sear_cad/flatface_fe_s19.py stiff_gent_408,stiff_secant_600` (resumes from
+   `scratch/searcad_flatface_fe_s19_ckpt.json` if solved; cache tag `s19rb_`), then the two other cases
+   (`stiff_gent_600,stiff_secant_408`). If the peak at the centre/cheek step behind the lug (twin's B(−193.16, 18.44))
+   is real on the drawn part and u > 0.85 at the secant stiff end: the simplest fix is geometric, on the copy: let the
+   cheek_m follow the centre layer's outline behind the lug (one contour, no step) or add an R 0.5 break on the step;
+   re-read and re-run. State the band that passes (u <= 0.85) as the row; do not lower 0.85.
+2. **Latch run, 127 draws left** (resumable, done cases skipped; rows in this worktree's
+   `audit_out/sear_cad/rows_d2_7075.jsonl`, copy them if the worktree changes):
+   `python docs/sear_cad/latch_cad.py run "nom:l2cad_v-0.52_c2.8_s-10.1:-0.95+corners:l2cad_v-0.52_c2.8_s-10.1:-0.95+wmc:l2cad_v-0.52_c2.8_s-10.1:-0.95:0-300" 4`,
+   then `latch_cad.py table` and `scratch/s18/latchcmp.py`.
+3. **Spring copy** (`scratch/s19/wc/SearSpring.SLDPRT`, unchanged so far): simplified ring today ID 3.0 / OD 5.4 /
+   length 4.8 (Sketch1: D3 1.5 inner radius, D4 1.2 radial wall, D1/D2 2.4 half-length), legs S1 5.5 / S2 7 mm (square
+   1.2). New: d 1.4, OD 7.0 (inner radius 2.1, wall 1.4), 3 turns (length 5.6), legs 1.4 square, S1 9.4 mm, leg angles
+   from `spring_s18.json` at the installed state; the coil sits 0.6 mm off the Ø3 pin along the legs' push.
+   New parts (scratch only): the Flexfill 98A block (front r 6.00-9.75 on the face line at 130 deg, back profile
+   `flatface_s18.json` blocks real_b2.5 t) and the 2.5 mm 7075 backer bar (outline `scratch/s19/slot.json` minus 0.05).
+4. **Restate the sear lug sketch dimensions** as design intent (r 5.3 / 9.75, β 12 deg, face angle from a plane), then
+   the card (`card_s18.py` + the FE and read-back rows) and `needs_human` with the exact edits: Sear (lug + 6 fillets),
+   six slider plates (pin D hole 2.51 mm back, by his own sketch dimensions), two MidPlateV2 (stop-dowel hole -> backer
+   slot), spring 1.4 x 7 x 3 stock, printed 98A block on a 7075 bar; optional: delete the unused stop-dowel hole in the
+   four other plates.
+5. Part C table on the read-back (latch twin, hook_fe, S12, stop_dyn, clearances, drop) once the copies are final.
+
+Session 18 (continue; superseded by session 19's list above). Done: spring (`spring_s18.json`), room and block (`flatface_s18.json` bound / blocks / pick),
 walls (`walls_s18.json`), card script (`card_s18.py`, draft picture `docs/cards/SEAR-CAD_coil98a.png` not committed),
 FE driver (`flatface_fe_s18.py`). Left, in order:
 1. **3D FE, the lug root governs** (section 3 of session 18: sharp corner u 1.48-1.57 at 111 MPa; the bore is fine at
