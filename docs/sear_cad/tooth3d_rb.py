@@ -38,7 +38,8 @@ LOCK_A = (PS[0] - 2.51, PS[1] - 2.98)            # "LockPin optionA sketch" (D: 
 STRIP = __import__('os').environ.get('SEARCAD_RB_STRIP', 'fill')   # 'fill' (session 10's one contour) or 'keep' (0.19 ledge)
 STEP_R = float(__import__('os').environ.get('SEARCAD_RB_STEP_R', '0.25'))   # 0 = sharp (first run)
 CKPT = ROOT / "scratch" / "searcad_tooth3d_rb_ckpt.json"
-OUT = HERE / "tooth3d_rb.json"
+N_ARC = int(__import__('os').environ.get('SEARCAD_RB_NARC', '8'))     # facets on the quarter circle (kink 90/N_ARC deg)
+OUT = HERE / ("tooth3d_rb.json" if (STEP_R == 0.25 and N_ARC == 8) else f"tooth3d_rb_R{STEP_R}_n{N_ARC}.json")
 
 
 def profiles():
@@ -99,7 +100,7 @@ def geo(gmsh):
     centre = plate(pc, 0.0, 3.5)
     mode = __import__("os").environ.get("SEARCAD_RB_MODE", "loft")
     if STEP_R > 0 and mode == "loft":                  # butt joint at y 3.5 (the loft meets the cheek's underside)
-        parts = centre + plate(pk, 3.5, 1.75) + nose_fillet_loft(occ, pc, pk, STEP_R)
+        parts = centre + plate(pk, 3.5, 1.75) + nose_fillet_loft(occ, pc, pk, STEP_R, n_arc=N_ARC)
     else:                                              # 0.1 um overlap, as tooth3d_s10 (robust fuse)
         parts = centre + plate(pk, 3.4999, 1.7501)
         if STEP_R > 0:
@@ -228,7 +229,7 @@ def case():
     L = loads()
     c, _ = T.case("cad", L)
     c["name"] = "searcad_tooth3d_rb"
-    c["geometry"] = {"py": "docs.sear_cad.tooth3d_rb:geo", "args": {}, "cache_tag": f"rb_v5_R{STEP_R}_{STRIP}_" + __import__("os").environ.get("SEARCAD_RB_MODE", "loft") + "_1vol"}
+    c["geometry"] = {"py": "docs.sear_cad.tooth3d_rb:geo", "args": {}, "cache_tag": f"rb_v5_R{STEP_R}_{STRIP}_" + ("" if N_ARC == 8 else f"n{N_ARC}_") + __import__("os").environ.get("SEARCAD_RB_MODE", "loft") + "_1vol"}
     cy = lambda cc, r, y0, y1, tol=0.03: {**fe.cyl([cc[0], 0.0, cc[1]], [0, 1, 0], r, tol=tol),
                                           "box": [[cc[0] - r - 0.5, y0 - 0.01, cc[1] - r - 0.5], [cc[0] + r + 0.5, y1 + 0.01, cc[1] + r + 0.5]]}
     c["loads"][-1] = fe.bearing(cy(LOCK_A, 0.75, 0.0, 5.25), [float(L["F_lock"][0]), 0.0, float(L["F_lock"][1])])
@@ -274,7 +275,7 @@ def main():
     c, L = case()
     print("loads", json.dumps({k: (np.round(x, 2).tolist() if isinstance(x, list) else round(x, 4) if isinstance(x, float) else x)
                                for k, x in L.items()}), flush=True)
-    r = fe.checkpoint_solve(CKPT, f"rb_R{STEP_R}_{STRIP}", c, where="winder", post_fn=post, timeout_s=3600.0)
+    r = fe.checkpoint_solve(CKPT, f"rb_R{STEP_R}_{STRIP}" + ("" if N_ARC == 8 else f"_n{N_ARC}"), c, where="winder", post_fn=post, timeout_s=3600.0)
     p = r.get("checkpoint_post") or post(r)
     F = T.F_TOTAL
     p["per_N_of_total_stop_force"] = {k: round(p[f"{k}_vm_MPa"] / F, 4) for k in ("tooth", "bore", "bore_off_split_edge", "lock_hole", "step")}
