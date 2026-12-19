@@ -1,0 +1,44 @@
+{
+ "_labels": "geometry simulated (2D) on measured plate outlines (CAD read-back 12-19).",
+ "pin_D_new": [
+  -210.5,
+  12.25
+ ],
+ "plates": {
+  "MirrorSliderBody_MidPlateV2-2": {
+   "pinD_hole_to_outline": 3.85,
+   "pinD_hole_to_nearest_hole": 3.09,
+   "backer_slot_to_outline": 3.28,
+   "backer_slot_inside_outline": true,
+   "backer_slot_to_nearest_hole": 5.04
+  },
+  "SliderBody_MidPlateV2-1": {
+   "pinD_hole_to_outline": 3.85,
+   "pinD_hole_to_nearest_hole": 3.09,
+   "backer_slot_to_outline": 3.28,
+   "backer_slot_inside_outline": true,
+   "backer_slot_to_nearest_hole": 5.04
+  },
+  "MirrorSliderBody_OutPlateV2-2": {
+   "pinD_hole_to_outline": 3.85,
+   "pinD_hole_to_nearest_hole": 3.09
+  },
+  "SliderBody_OutPlateV2-1": {
+   "pinD_hole_to_outline": 3.85,
+   "pinD_hole_to_nearest_hole": 3.09
+  },
+  "SliderBody_MidPlate2-1": {
+   "pinD_hole_to_outline": 3.85,
+   "pinD_hole_to_nearest_hole": 3.09
+  },
+  "SliderBody_MidPlate2-2": {
+   "pinD_hole_to_outline": 3.85,
+   "pinD_hole_to_nearest_hole": 3.09
+  }
+ },
+ "old_stop_dowel_hole_vs_block_backer_mm": 0.0,
+ "old_pinD_hole_vs_block_backer_mm": 0.0,
+ "block_area_mm2": 15.08,
+ "backer_area_mm2": 9.38,
+ "backer_len_mm": 4.08
+}

@@ -1,8 +1,92 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-17, 2026-12-18/19)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-18, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 18 (2026-12-19, 15:15-): coil moved 2.5 mm + stiffer stock spring (Gabriel 12-19 ~15:20): the real flat stop with a 98A block holds 1.31 / 1.58 of the shot at 98A's softest; spring, room, walls pass; 3D FE and the 300-draw latch run under way
+
+**Direction (Gabriel 12-19 ~15:20, "Move coil + stiffer spring"):** move the sear-spring coil hole in the slider plates by
+~3 mm and use a stiffer stock torsion spring (buyable, part number, no Amazon.de, no custom), so the stop has room for a
+98A block with x1.25 or more at 42 MPa; stop shape mine to choose; cocking margin >= 1.5 and today's latch feel; real
+block (keyed, printable), 3D FE at the stiff end (111, and 77-200), sear inside its room at the soft end on the 600 N
+shot, latch twin >= 300 draws, plate walls, machinable; copies only; ONE card. **Nothing was opened or saved in his
+CAD this session** (2D on session 15's read-back plates and Run 1's environment).
+
+**1. The spring (assumed spring data on simulated geometry; `python docs/sear_cad/spring_s18.py` -> `spring_s18.json`).**
+Stock **d 1.4 x OD 7 x 3 turns, 180 deg legs**: Amazon.fr listing **B0CZYLVJ4M** ("10pcs, fil 1,4 mm, diamètre
+extérieur 7-20 mm, 180/120/90/60 degrés", a "1,4 x 9 mm, 3 tours" variant named in the title), Gabriel's first-rank
+source; the exact 1.4 x 7 x 3 x 180 variant is taken from the family's title, **not read on the page** (Amazon,
+Gutekunst, Misumi, RS and ManoMano all refused automated reads 12-19; Gutekunst does not sell to private buyers). An
+OD 6 in 1.4 mm (Di 3.2 on the Ø3 pin) was not found. Rate 12.85 N·mm/deg (today 8.09, +59 %), Rm 2100 assumed.
+The OD 7 coil seated on the Ø3 pin sits 0.6 mm off it along the legs' push and **touches the trigger sweep at session
+15's B(−211.00, 11.75)** (0.0 mm, rule 0.2), so pin D was re-scanned with the OD 7 coil (scratch `pin_scan.py`; a Ø4
+pin D to centre the coil was checked and does not help: cocking margin no better, `spring_s18_d4.json`).
+**Pick: pin D B(−210.50, 12.25), moved 2.51 mm, leg S1 9.4 mm:**
+
+| row | value | limit | label |
+|---|---|---|---|
+| coil (OD 7) to trigger sweep / pin C / Tensioner / nut sweep | 0.235 / 1.10 / 2.74 / 13.5 mm | >= 0.2 | simulated 2D |
+| cocking balance at today's latch closing 39.16 N·mm, nominal | **1.63** | >= 1.5 | assumed data, simulated geometry |
+| worst corner (rate x0.9, leg +0.1, latch 39.16) | 1.48 | >= 1.5 | same |
+| latch closing needed for >= 1.5 in every corner | **>= 40.5 N·mm** (accept 40.5-43.1: inside today's 38.2-43.1 band) | today's band | same |
+| wire stress, all corners | <= 0.48 Rm | <= 0.58 Rm | same |
+| shortest leg reaches | −49.5 deg | past the room end −48.5 | same |
+| torque lost over the 2.8 deg lobe trim (latch twin's s term) | 10.5 N·mm (today's spring 10.6) | — | simulated |
+
+So the latch twin sees the spring torque at latch +1.3..+3.9 N·mm against the s −14.0 rows (offset s −12.7..−10.1).
+
+**2. The block in the new room (simulated 2D, estimate law; `python docs/sear_cad/flatface_s18.py bound`, `blocks`,
+`pick` -> `flatface_s18.json`).** Session 17's machinery unchanged (0.3 mm to every neighbour and to the sear's own swing,
+ONE block on both shots, linear law, W 8.1, room end −48.5 deg kept) plus the OD 7 coil at the new pin and **the S1 leg's
+sweep as an obstacle** (the leg runs at y +3.65..+4.85, above the rubber's +2.85, but the backer bar spans between the
+plates through that plane). The leg sweep is what limits the depth at r <= 8.75 mm, the coil beyond.
+Flat face chosen over the round sleeve: session 15's sleeve + moved dowel in the same kind of room stops the 600 N shot
+at −48.2 deg at 43 MPa (0.3 deg of room left, about x1.0) and its tooth is at u 0.86 at 111 MPa; the flat face spreads the
+load and uses the room the coil freed.
+
+| Pin D (OD 7 coil) | best real block, weaker ratio at 42.3 MPa (trapezoid, real profile) | coil to trigger sweep | cocking balance nominal / worst |
+|---|---|---|---|
+| B(−211.00, 11.75) (session 15) | 1.57 | **0.0 (fails)** | 1.63 / — |
+| B(−210.75, 12.50) | 1.40 | 0.256 | 1.55 / 1.41 (needs 45.9 N·mm, outside today's band) |
+| **B(−210.50, 12.25) (pick)** | **1.31** | 0.235 | **1.63 / 1.48 (>= 1.5 at >= 40.5 N·mm)** |
+| B(−210.25, 12.25) | 1.20 | 0.407 | 1.61 / 1.47 |
+
+**The drawn block (pick, `flatface_s18.json` "pick", "blocks" real_b2.5):** flat face along a radius from the sear pivot
+at 130 deg (at first contact −33.4 deg, today's release timing kept), r 6.00-9.75 mm, on a 12 deg lug added to the
+cheek_m and centre layers; Flexfill 98A block 2.8-4.85 mm thick (printed back follows the room), a **2.5 mm 7075 backer
+bar** behind it seated in slots of the two plates that flank the sear.
+
+| E_c (MPa) | strain 408 (<= 0.40) | deepest 408 | strain 600 (<= 0.60) | deepest 600 (room −48.5) | energy ratio 408 / 600 | F 408 / 600 (N) | backer bending 408 / 600 (369.8 / 460) | S12 bore u 408 / 600 (hand on 0.3839 MPa/N) |
+|---|---|---|---|---|---|---|---|---|
+| 42.3 (98A soft, Gent) | 0.349 | −42.5 | 0.460 | **−45.4 (3.1 deg left)** | **1.31 / 1.58** | 398 / 525 | 135 / 178 | 0.46 / 0.44 |
+| 66.9 (Gent nominal) | 0.278 | −40.6 | 0.366 | −42.9 | 2.08 / 2.49 | 501 / 660 | 170 / 224 | 0.57 / 0.55 |
+| 111 (Gent stiff) | 0.216 | −39.0 | 0.284 | −40.8 | 3.45 / 4.13 | 645 / 850 | 219 / 288 | 0.74 / 0.71 |
+| 139 (secant nominal) | 0.193 | −38.4 | 0.254 | −40.0 | 4.31 / 5.18 | 722 / 951 | 245 / 323 | 0.83 / 0.79 |
+| 200 (secant stiff) | 0.161 | −37.6 | 0.212 | −38.9 | 6.21 / 7.45 | 866 / 1141 | 294 / 387 (u 0.79 / 0.84) | **0.99 / 0.95** |
+
+Labels: strains, angles, forces simulated (law, estimate); backer bending hand (session 17's simply supported bar,
+height 3.75); S12 hand on the simulated rate of session 11 (today's tooth: the 3D FE below replaces it).
+**Margin:** x1.25 at the soft end needs E_c >= 40.3 MPa (98A's Gent soft end 42.3: 5 % above); u <= 0.85 at the bore
+needs F <= 741 N at 408 N, i.e. E_c <= about 146 MPa (hand). The Gent band (42-111) sits wholly inside 40-146; the
+secant band (77-200) only up to 146. Sensitivity (near the soft-end limit): backer 2.0 instead of 2.5 gives 1.49
+(bar bends more: not taken), 3.0 gives 1.17; first contact −31.5 deg instead of −33.4: −3 % (session 16, negligible, checked).
+
+**Lug and walls (simulated 2D; `walls_s18.py` -> `walls_s18.json`; `flatface_s18.json` "pick"):** the lug's swing (+3.5
+to −48.5 deg) clears the Tensioner 1.50, nut sweep 0.30, leg sweep 3.23, coil 4.50 mm and stays inside the outline of the
+two plates that flank the sear (0.028 mm); it crosses a notch of the outer plates (OutPlateV2, MidPlate2) by up to
+0.98 mm², which are in other planes (today's sear already swings 35 mm² outside the flanking plates' outline: the outline
+is not a wall in the sear's gap). New Ø3 pin D hole: >= 3.85 mm to every plate's outline, 3.09 to the nearest hole, all
+six plates (rule 1.0). Backer slots in the two flanking plates: 3.28 mm to the outline, 5.04 to the nearest hole. The
+block covers the old stop dowel and the old pin D: both leave the sear's gap (the stop dowel is replaced by the backer;
+in the flanking plates its hole is replaced by the slot).
+
+**3. 3D FE (CalculiX, Winder; `python docs/sear_cad/flatface_fe_s18.py`, checkpoint
+`scratch/searcad_flatface_fe_s18_ckpt.json`):** session 17's model with this lug and the real block's F and M at 111 and
+200 MPa, both shots. FE_RESULTS_PENDING
+
+**4. Latch twin (simulated; `latch_cad.py` design `l2cad_v-0.52_c2.8_s-10.1`, rest −0.95, rows in
+`audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored):** LATCH_RESULTS_PENDING
 
 ## Session 17 (2026-12-19, 14:19-): flat face + Flexfill 98A drawn for real (on paper, today's room, coil and spring kept): at the soft end of 98A it holds 0.72 of the shot, not 1.1; no shape in today's room reaches 1.25; parked for Gabriel
 
@@ -1412,6 +1496,25 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+- **Session 18: Gabriel's "move coil + stiffer spring" drawn in 2D: pin D B(−210.50, 12.25) (2.51 mm), stock d 1.4 x
+  OD 7 x 3-turn spring (Amazon.fr B0CZYLVJ4M family), flat stop face on a lug of the sear, 98A block 2.8-4.85 mm on a
+  2.5 mm 7075 backer bar in slots of the two flanking plates.** Choices: (1) **flat face, not the round sleeve**: in the
+  freed room the flat face takes 1.31 / 1.58 of the shot at 42.3 MPa, the sleeve + moved dowel about 1.0 at the 600 N
+  shot's room end (session 15 rows) with its tooth at u 0.86 at 111 MPa; (2) **OD 7, not OD 6**: no 1.4 x OD 6 stock
+  spring was found; the OD 7 coil sits 0.6 mm off the Ø3 pin and pushed pin D 0.5 mm closer to the old place than
+  session 15's pick (trigger sweep 0.235 mm, rule 0.2); a Ø4 pin D (coil centred) was checked and gives no gain;
+  (3) **pin D B(−210.50, 12.25) over B(−210.75, 12.50)**: the latter gives more room (1.40) but needs the spring
+  accepted at 45.9 N·mm latch closing for 1.5 in the worst corner, outside today's latch band (Gabriel: keep today's
+  latch feel); the pick keeps the latch band (accept at 40.5-43.1 N·mm) with every corner >= 1.5; (4) **the S1 leg's sweep
+  is an obstacle for the whole stack** (the rubber could pass under the leg's plane, the backer bar spanning the plates
+  cannot; not credited); (5) **lug envelope = the two plates flanking the sear**, not the six plates' common outline (rule
+  rethought on evidence: today's sear swings 35 mm² outside even the flanking plates; the common outline's notch at
+  B(−200.7..−198.7, 17.6..18.7) belongs to the outer plates, in other planes); the lug stays inside the flanking plates
+  (0.028 mm) and >= 0.30 mm from every moving neighbour; held to session 17's rule (common outline) the face must end at
+  r <= 8.75 and the stop holds <= 1.08 (scratch `lugfit.py`); (6) the room end stays −48.5 deg (the longer leg reaches
+  −49.5, not credited). Alternatives rejected: a bushing on pin D (adds a part, no gain); a narrower block to lower the
+  stiff-end force (the soft end has only 5 % above 1.25).
+
 - **Session 17: Gabriel's "flat face + 98A" drawn as a real part on paper first; it fails the soft-end energy rule
   (0.72 of the shot at 42 MPa, rule 1.0, his target 1.25); parked with a card, no CAD opened, no FE run.**
   Choices: (1) the real design is held to the same 0.3 mm the rest of the stop rules use, also against the sear's own
@@ -2321,6 +2424,29 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 18 (continue). Done: spring (`spring_s18.json`), room and block (`flatface_s18.json` bound / blocks / pick),
+walls (`walls_s18.json`), card script (`card_s18.py`, draft picture `docs/cards/SEAR-CAD_coil98a.png` not committed),
+FE driver (`flatface_fe_s18.py`). Left, in order:
+1. **3D FE**: `python docs/sear_cad/flatface_fe_s18.py` (re-asks the cache: four cases stiff_gent / stiff_secant x
+   408 / 600, checkpoint `scratch/searcad_flatface_fe_s18_ckpt.json`, first key e0c76a594a74a556); read lug vM / max
+   principal against 369.8 / 460 (u <= 0.85) and the bore; if the bore at 200 MPa is > 0.85, say so on the card with the
+   146 MPa ceiling (bench 0b coupon).
+2. **Latch twin >= 300 draws at the new spring** (resumable, done cases skipped):
+   `python docs/sear_cad/latch_cad.py run "nom:l2cad_v-0.52_c2.8_s-10.1:-0.95+corners:l2cad_v-0.52_c2.8_s-10.1:-0.95+wmc:l2cad_v-0.52_c2.8_s-10.1:-0.95:0-300" 4`
+   (Bash `run_in_background`, ≈ 25-30 s a case, ≈ 2.5 cases a minute on a busy PC), then `latch_cad.py table`
+   (rows in `audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored: copy it if the worktree changes); compare case by case
+   with the s −14.0 rows (`scratch/s18/latchcmp.py`). s −10.1 is the high end of the new band (latch 43.1); s −12.7 the low end.
+3. **CAD on a working copy** (SolidWorks MCP; backup zip in the prompt): Sear.SLDPRT copy: the lug sector (θ 130 deg at
+   first contact = 163.4 deg at rest, β 12 deg, r 6.00-9.75 from the pivot) on the cheek_m and centre layers, the flat
+   face, check the end-mill radii (r 0.2 / 0.5 / 0.75) at the lug root; the six slider plates' copies: pin D hole to
+   B(−210.50, 12.25) (A. Slider = B + (−132.44, 0, 0)); the two MidPlateV2 copies: backer slot (2.5 x 4.1 mm + 0.05 fit)
+   in place of the stop-dowel hole; SearSpring copy d 1.4 / OD 7 / S1 9.4; the 98A block and the 7075 bar as new parts;
+   zero rebuild errors, inventory of his files unchanged; read back and re-run `walls_s18.py` / the lug check on it.
+4. Card (`card_s18.py`, add the FE row) in Gabriel's template: "Are you okay for changing the Sear (flat stop lug), the
+   six slider plates (pin D hole 2.5 mm back) and the two MidPlateV2 (backer slot), the sear spring to the 1.4 x 7 x 3
+   stock spring, and the stop block to a printed 98A block on a 7075 bar, so the sear stop holds 1.3x the shot even at the
+   softest 98A?"
 
 Session 14 (parked: needs_human, card `docs/cards/SEAR-CAD_98a.png`). Done: 98A / 64D rows (`tpu98a_band.json`):
 neither fits today's sleeve. On Gabriel's answer, (a) is session 13's Next steps (a) below unchanged (read pin D, coil,
