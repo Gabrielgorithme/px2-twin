@@ -6,7 +6,7 @@
   -197.9427,
   6.610099999999999
  ],
- "step_fillet_R": 0.0,
+ "step_fillet_R": 0.25,
  "loads": {
   "F_sleeve_centre": [
    610.9916004483204,
@@ -38,39 +38,39 @@
   "T_lock": 1638.417712577739,
   "share_of_sleeve_on_half": 0.6467795275590552
  },
- "key": "7cd701b2c7f11bd2",
- "n_nodes": 133876,
- "peak_vm_case_MPa": 884.725616977959,
+ "key": "d2d9295aaf8a41e7",
+ "n_nodes": 143713,
+ "peak_vm_case_MPa": 1172.1606978797745,
  "peak_at_case": [
-  -193.6529413516217,
-  3.4901305944697203,
-  14.586594230843025
+  -193.61200108014157,
+  3.499899999999998,
+  14.545543720120515
  ],
  "converged": false,
- "convergence": "+19.4 % from local h 0.0675 to 0.0337 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+ "convergence": "+20.1 % from local h 0.0279 to 0.0139 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
  "warnings": [],
  "reaction_audit": {
   "applied_N": [
-   1453.848023496076,
-   2.1798250562203946e-11,
-   -495.3651008804576
+   1453.8480234960737,
+   4.676835138625895e-09,
+   -495.36510088044145
   ],
-  "applied_mag_N": 1535.9233895587868,
-  "ref_load_N": 1535.9233895587868,
+  "applied_mag_N": 1535.9233895587795,
+  "ref_load_N": 1535.9233895587795,
   "ref_kind": "applied_resultant",
   "total_reaction_N": [
-   -1453.8333490975017,
+   -1453.832231480717,
    -1.217936,
-   495.5260483647781
+   495.52900992256406
   ],
-  "total_reaction_mag_N": 1535.9618989168223,
+  "total_reaction_mag_N": 1535.9617965089944,
   "equilibrium_residual_N": [
-   0.014674398574243241,
-   -1.2179359999782016,
-   0.1609474843205021
+   0.015792015356737465,
+   -1.2179359953231648,
+   0.16390904212261148
   ],
-  "equilibrium_error_N": 1.2286120342587874,
-  "equilibrium_error_pct": 0.07999175236283898,
+  "equilibrium_error_N": 1.2290173516034701,
+  "equilibrium_error_pct": 0.08001814152700198,
   "equilibrium_ok": true,
   "per_fix": {
    "FIX0": {
@@ -80,12 +80,12 @@
     "n_nodes": 3161,
     "stabilizer": false,
     "force_N": [
-     -1453.8339919983548,
-     1.098678e-13,
-     495.52609812979017
+     -1453.8322840826852,
+     -2.504849e-14,
+     495.5290132670207
     ],
-    "mag_N": 1535.9620406174129,
-    "pct_of_applied": 100.00251647047561
+    "mag_N": 1535.9613644979697,
+    "pct_of_applied": 100.00247245008757
    },
    "FIX1": {
     "index": 1,
@@ -94,12 +94,12 @@
     "n_nodes": 5740,
     "stabilizer": false,
     "force_N": [
-     -140.52458297542913,
+     -141.5683947386982,
      -1.217936,
-     34.427457236264196
+     34.638703564323386
     ],
-    "mag_N": 144.6854920172481,
-    "pct_of_applied": 9.420098228910415
+    "mag_N": 145.74955760347623,
+    "pct_of_applied": 9.489376787558742
    },
    "FIX2": {
     "index": 2,
@@ -108,90 +108,90 @@
     "n_nodes": 1,
     "stabilizer": true,
     "force_N": [
-     -0.0001914193,
-     -1.398485e-15,
-     0.8038456568188054
+     -0.0003445658,
+     4.690692e-15,
+     0.805303071309559
     ],
-    "mag_N": 0.8038456796100885,
-    "pct_of_applied": 0.05233631345642852
+    "mag_N": 0.8053031450244058,
+    "pct_of_applied": 0.052431205260552935
    }
   },
   "leaking_stabilizers": []
  },
- "tooth_vm_MPa": 884.7,
+ "tooth_vm_MPa": 1172.2,
  "tooth_vm_at": [
-  -193.653,
-  3.49,
-  14.587
+  -193.612,
+  3.5,
+  14.546
  ],
- "tooth_max_tension_MPa": 440.3,
+ "tooth_max_tension_MPa": 567.4,
  "tooth_max_tension_at": [
-  -197.297,
-  0.394,
-  13.469
+  -193.61,
+  3.477,
+  16.345
  ],
- "bore_vm_MPa": 574.4,
+ "bore_vm_MPa": 585.3,
  "bore_vm_at": [
   -195.198,
   0.0,
   11.072
  ],
- "bore_max_tension_MPa": 302.1,
+ "bore_max_tension_MPa": 308.1,
  "bore_max_tension_at": [
   -195.198,
   0.0,
   11.072
  ],
- "bore_off_split_edge_vm_MPa": 164.0,
+ "bore_off_split_edge_vm_MPa": 162.7,
  "bore_off_split_edge_vm_at": [
-  -194.329,
-  5.25,
-  8.574
+  -194.298,
+  4.591,
+  8.609
  ],
- "bore_off_split_edge_max_tension_MPa": 88.6,
+ "bore_off_split_edge_max_tension_MPa": 88.5,
  "bore_off_split_edge_max_tension_at": [
-  -197.406,
+  -197.232,
   5.25,
-  11.26
+  11.454
  ],
- "lock_hole_vm_MPa": 138.9,
+ "lock_hole_vm_MPa": 136.7,
  "lock_hole_vm_at": [
-  -197.272,
-  2.22,
-  6.945
+  -197.225,
+  1.302,
+  6.829
  ],
- "lock_hole_max_tension_MPa": 170.6,
+ "lock_hole_max_tension_MPa": 170.4,
  "lock_hole_max_tension_at": [
   -198.628,
   0.898,
   6.306
  ],
- "step_vm_MPa": 537.6,
+ "step_vm_MPa": 669.8,
  "step_vm_at": [
-  -194.037,
-  3.5,
-  19.089
+  -194.029,
+  3.488,
+  19.064
  ],
- "step_max_tension_MPa": 431.4,
+ "step_max_tension_MPa": 439.0,
  "step_max_tension_at": [
-  -197.263,
-  3.21,
-  13.501
+  -193.998,
+  3.3,
+  19.148
  ],
- "body_max_vm_MPa": 884.7,
+ "body_max_vm_MPa": 1172.2,
  "body_max_at": [
-  -193.653,
-  3.49,
-  14.587
+  -193.612,
+  3.5,
+  14.546
  ],
  "per_N_of_total_stop_force": {
-  "tooth": 0.6268,
-  "bore": 0.4069,
-  "bore_off_split_edge": 0.1162,
-  "lock_hole": 0.0984,
-  "step": 0.3809
+  "tooth": 0.8305,
+  "bore": 0.4147,
+  "bore_off_split_edge": 0.1153,
+  "lock_hole": 0.0968,
+  "step": 0.4745
  },
- "per_N_tooth_tension": 0.3119,
+ "per_N_tooth_tension": 0.402,
  "session10_same_state": {
   "tooth_vm_MPa": 657.2,
   "per_N": 0.4656,
