@@ -28,20 +28,21 @@ import sear_session4 as S4  # noqa: E402
 SP = {"d": 1.4, "D": 5.6, "n": 3.0, "Rm": 2100.0}
 U = (math.cos(math.radians(258.4)), math.sin(math.radians(258.4)))
 LATCH_BAND = (39.16, 43.1)
+PIN_DIA = 3.0          # pin D: ISO 8734 3 m6 today; 4.0 (ISO 8734 4 m6) centres the OD 7 coil (Di 4.2)
 
 
 def axis(pin, sp=SP):
-    off = (sp["D"] - sp["d"] - 3.0) / 2
+    off = (sp["D"] - sp["d"] - PIN_DIA) / 2
     return (pin[0] + off * U[0], pin[1] + off * U[1])
 
 
 def check(pin, L, E, inner):
     pd = axis(pin)
     coil = Point(pd).buffer((SP["D"] + SP["d"]) / 2, 64)
-    r = {"pin_D": list(pin), "move_mm": round(math.hypot(pin[0] - P.PIN_D0[0], pin[1] - P.PIN_D0[1]), 2),
+    r = {"pin_dia": PIN_DIA, "pin_D": list(pin), "move_mm": round(math.hypot(pin[0] - P.PIN_D0[0], pin[1] - P.PIN_D0[1]), 2),
          "coil_axis": [round(v, 3) for v in pd], "L": L,
          "coil_clear": {k: round(coil.distance(E[k]), 3) for k in ("trigger_sweep", "pin_C", "tensioner", "nut_sweep", "sear_sweep")},
-         "hole_wall_to_outline": round(inner.exterior.distance(Point(pin)) - 1.5, 2), "cases": {}}
+         "hole_wall_to_outline": round(inner.exterior.distance(Point(pin)) - PIN_DIA / 2, 2), "cases": {}}
     worst = None
     for dL in (-0.1, 0.0, 0.1):
         rows = S4.track(L + dL, pd)
@@ -64,7 +65,7 @@ def check(pin, L, E, inner):
     return r
 
 
-def main(picks):
+def main(picks, tag=""):
     E, SC = P.env()
     inner = None
     for g in P.plates().values():
@@ -76,9 +77,13 @@ def main(picks):
         out["picks"].append(r)
         print(json.dumps({k: r[k] for k in ("pin_D", "move_mm", "L", "coil_clear", "hole_wall_to_outline", "nominal",
                                             "worst_balance", "max_sigma_over_Rm", "shortest_reach_deg")}), flush=True)
-    (HERE / "spring_s18.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (HERE / f"spring_s18{tag}.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:2] == ["d4"]:
+    PIN_DIA = 4.0
+    main([((-211.0, 11.75), 9.8), ((-211.0, 12.0), 9.9), ((-210.75, 11.75), 9.6), ((-211.25, 12.0), 10.0),
+          ((-211.25, 11.75), 10.0), ((-210.75, 12.0), 9.7)], tag="_d4")
+elif __name__ == "__main__":
     main([((-210.5, 12.25), 9.4), ((-210.5, 12.5), 9.5), ((-210.75, 12.5), 9.7), ((-210.25, 12.25), 9.3),
           ((-210.25, 12.5), 9.4), ((-210.5, 12.0), 9.3)])

@@ -1,5 +1,5 @@
 """SEAR-CAD session 18 (Gabriel 12-19 ~15:20, "Move coil + stiffer spring"): the sear-spring coil (pin D) moved ~3 mm
-in the slider plates (session 18's pick B(-210.25, 12.25), 2.26 mm; spring_s18.py) and a stiffer stock torsion spring, so the stop block has
+in the slider plates (session 18's pick B(-210.50, 12.25), 2.51 mm; spring_s18.py) and a stiffer stock torsion spring, so the stop block has
 room for x1.25 at 98A's softest (42.3 MPa). Same machinery as session 17 (flatface_s17.py: real 0.3 mm clearances
 to every neighbour and to the sear's own swing, a backer that survives, ONE block judged on both shots), with:
   - pin D's set (the OD 7 coil seated on the Ø3 pin: coil axis 0.6 mm off it along the legs' push) at the new place; the old pin D hole removed from the plates'
@@ -27,16 +27,17 @@ for p in ("docs/trig_stops", "docs/trigger_hw"):
 import flatface_s17 as F  # noqa: E402
 import pind_s15 as P  # noqa: E402
 
-PIN_D1 = (-210.25, 12.25)
+PIN_D1 = (-210.5, 12.25)
 SPRING = {"d": 1.4, "D": 5.6, "n": 3.0, "Rm": 2100.0}     # stock d 1.4 x OD 7 x 3 turns, 180 deg (Amazon.fr B0CZYLVJ4M family; Rm assumed, 65Mn)
-L_LEG = 9.3
+L_LEG = 9.4
+PIN_DIA = 3.0
 OUT = HERE / "flatface_s18.json"
 
 
 def coil_axis(pin=None, sp=None):
     pin, sp = pin or PIN_D1, sp or SPRING
     u = (math.cos(math.radians(258.4)), math.sin(math.radians(258.4)))
-    off = (sp["D"] - sp["d"] - 3.0) / 2
+    off = (sp["D"] - sp["d"] - PIN_DIA) / 2
     return (pin[0] + off * u[0], pin[1] + off * u[1])
 
 
@@ -65,7 +66,7 @@ def setup():
     print("plate holes", len(holes), "kept", len(kept), flush=True)
     from shapely.geometry import box
     base["plates_outside_or_holes"] = box(-240, -20, -170, 40).difference(inner).union(unary_union(kept))
-    base["pinD_set"] = Point(coil_axis()).buffer((SPRING["D"] + SPRING["d"]) / 2, 64).union(Point(PIN_D1).buffer(1.5, 32))
+    base["pinD_set"] = Point(coil_axis()).buffer((SPRING["D"] + SPRING["d"]) / 2, 64).union(Point(PIN_D1).buffer(PIN_DIA / 2, 32))
     base["S1_leg_sweep"], reach = leg_sweep()
     print("leg tracked to", reach, flush=True)
     return SC, PS, base, sear0, pre
@@ -145,9 +146,39 @@ def block_rows(pin=None):
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "quick":
     # python flatface_s18.py quick X Y L  -> one line (scratch/s18/quick_<X>_<Y>.json)
     x, y, L = (float(v) for v in sys.argv[2:5])
+    if len(sys.argv) > 5:
+        PIN_DIA = float(sys.argv[5])
     r = quick((x, y), L)
     print("quick", x, y, L, r, flush=True)
-    (ROOT / f"scratch/s18/quick_{x}_{y}.json").write_text(json.dumps({"pin": [x, y], "L": L, "best": r}) + "\n",
+    (ROOT / f"scratch/s18/quick_{x}_{y}.json").write_text(json.dumps({"pin": [x, y], "L": L, "pin_dia": PIN_DIA, "best": r}) + "\n",
                                                           encoding="utf-8", newline="\n")
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "blocks":
     block_rows()
+
+
+def pick(variant="real_b2.5"):
+    """The drawn block of `variant` for the FE and the card: face line, lug (session 17's rule: the smallest sector
+    behind the face that joins the sear, swept rest -> room end clear of every neighbour by 0.3 mm), the rubber
+    profile, backer, clearances; backer bending (hand, session 17's simply supported bar) at every modulus."""
+    out = json.loads(OUT.read_text())
+    B, blk = out["bound"][variant], out["blocks"][variant]
+    SC, PS, base, sear0, pre = setup()
+    r, t = blk["r"], blk["t"]
+    F.BACKERS["bar"] = B["backer_mm"]
+    ev = F.evaluate(SC, PS, base, sear0, pre, B["theta_deg"], r[0], r[-1], t[0], t[-1], "bar", 8.1)
+    pk = {"variant": variant, "theta_deg": B["theta_deg"], "r1": r[0], "r2": r[-1], "t1": t[0], "t2": t[-1],
+          "t_profile": t, "backer_mm": B["backer_mm"], "beta_deg": ev["beta_deg"] if ev else None,
+          "key": "p%.2f_%.2f_th%.1f_r%.2f-%.2f" % (PIN_D1[0], PIN_D1[1], B["theta_deg"], r[0], r[-1])}
+    if ev:
+        pk["clear_block_linear_approx"] = ev["clear_block"]
+        pk["clear_lug_sweep"] = ev["clear_lug_sweep"]
+    H = r[-1] - r[0]
+    pk["backer_bending_MPa"] = {n: {ld: F.backer_bending(blk[n][ld]["F_N"], B["backer_mm"], H) for ld in ("408", "600")}
+                                for n in F.E98}
+    out["pick"] = pk
+    print(json.dumps(pk, indent=0)[:2500], flush=True)
+    OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "pick":
+    pick()
