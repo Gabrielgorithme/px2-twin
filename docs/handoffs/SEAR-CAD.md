@@ -4,7 +4,7 @@ Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). 
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
 
-## Session 18 (2026-12-19, 15:15-): coil moved 2.5 mm + stiffer stock spring (Gabriel 12-19 ~15:20): the real flat stop with a 98A block holds 1.31 / 1.58 of the shot at 98A's softest; spring, room, walls pass; 3D FE and the 300-draw latch run under way
+## Session 18 (2026-12-19, 15:15-): coil moved 2.5 mm + stiffer stock spring (Gabriel 12-19 ~15:20): the real flat stop with a 98A block holds 1.31 / 1.58 of the shot at 98A's softest; spring, room, walls and latch (190 cases) pass; the 3D FE shows the new lug's root governs (u 1.48-1.57 with the drawn sharp corner at 111 MPa); rounded-corner FE, the 300 draws and the CAD handed over
 
 **Direction (Gabriel 12-19 ~15:20, "Move coil + stiffer spring"):** move the sear-spring coil hole in the slider plates by
 ~3 mm and use a stiffer stock torsion spring (buyable, part number, no Amazon.de, no custom), so the stop has room for a
@@ -86,15 +86,27 @@ in the flanking plates its hole is replaced by the slot).
 200 MPa, both shots. **Not finished this session.** First attempt: gmsh stalled 23 min (1.5 GB) on the -y half's
 centre-layer outline, which the lug-outline union left with 42 edges shorter than 0.02 mm (down to 0.0002 mm); stopped
 (its own PIDs). Fixed in `flatface_fe_s18.py` (`_clean`: vertices closer than 0.04 mm dropped, area unchanged to 0.01
-mm², cache tag `s18b_`). Second attempt (first key 6463cdafbd75327a) FE_STATUS_2
-Until it runs, the stiff-end rows are the hand estimates in the table above (S12 u 0.71-0.74 at 111 MPa, 0.95-0.99 at
-200 MPa on session 11's rate; backer u <= 0.84).
+mm², cache tag `s18b_`). Second attempt (key 6463cdafbd75327a) failed in the mesher: flat elements at the
+centre/cheek interface (y 3.5), where the cleanup had made the two layer outlines differ by hairs; third attempt snaps
+both outlines to a 0.02 mm grid (shared edges identical; cache tag `s18c_`) and meshes in seconds (72.5k nodes).
+
+| case (as drawn: SHARP inside corner where the face meets the sear body) | F (N) | lug vM / max principal (MPa) | at | u (369.8 / 460) | bore vM (MPa) | convergence | key |
+|---|---|---|---|---|---|---|---|
+| Gent stiff 111, 408 N | 645 | **546.9 / 765.1** | B(−195.70, 5.25, 15.57): the face's inner end (r 6.0), outer face of the cheek layer | **1.48** | 159.7 | +2.6 % (h 0.090 → 0.045), converged | d6dadfbe4305dcc8 |
+| Gent stiff 111, 600 N | 850 | **720.5 / 1008** | same | **1.57** | 210.1 | converged | ebdb10039a3b913c |
+
+Labels: simulated (CalculiX C3D10, Winder). The peak sits on the zero-radius inside corner where the drawn flat face
+meets the sear's outline at r 6.0: no milled part has that corner (the smallest end mill leaves r 0.5), so these rows
+over-read it, but they also show the lug root is the governing spot, not the bore (bore vM 160-210 MPa: the hand rate
+of session 11 over-reads the bore for a flat face). Rounded rows (every inside corner of the two outlines closed by
+r 0.5, the smallest end mill; `python docs/sear_cad/flatface_fe_s18.py 0.5 stiff_gent_408,stiff_secant_600`):
+FE_STATUS_R05
 
 **4. Latch twin (simulated; `latch_cad.py` design `l2cad_v-0.52_c2.8_s-10.1`, rest −0.95, rows in
 `audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored):** the high end of the new spring's band (s −10.1, latch
-43.1 N·mm) run against the existing s −14.0 rows case by case (`scratch/s18/latchcmp.py`): **47 cases (the nominal
-triple and 22 TRIG-CHK1 corners at 517 N μ 0.05 / 0.30): pull moves <= 0.02 N, break angle <= 0.002 deg, hold 0.0 deg;
-all latch and release** (simulated). The spring's torque at the latch does not enter the latch rows beyond 0.02 N, as
+43.1 N·mm) run against the existing s −14.0 rows case by case (`scratch/s18/latchcmp.py`): **190 cases by 17:15 (the
+nominal triple, 30 TRIG-CHK1 corners and the first 127 Wide-draw cases, 517 N μ 0.05 / 0.30): pull moves <= 0.03 N,
+break angle <= 0.002 deg, hold 0.0 deg; all latch and release, 0 no-latch** (simulated). The spring's torque at the latch does not enter the latch rows beyond 0.02 N, as
 TRIG-REVIEW-CHK found for today's spring (<= 0.06 N). The 300 Wide draws at s −10.1 are queued behind the corners
 (resumable; ≈ 2.5 cases a minute on the busy PC, ≈ 4 h for 600 cases), so the >= 300-draw row at the new spring is
 not complete this session; the s −14.0 row (0 of 300 no-latch, 95 % bound 1.0 %) stands until it is.
@@ -2439,10 +2451,13 @@ Part A did not wait for them: the close-stop row is worked both ways above.
 Session 18 (continue). Done: spring (`spring_s18.json`), room and block (`flatface_s18.json` bound / blocks / pick),
 walls (`walls_s18.json`), card script (`card_s18.py`, draft picture `docs/cards/SEAR-CAD_coil98a.png` not committed),
 FE driver (`flatface_fe_s18.py`). Left, in order:
-1. **3D FE**: `python docs/sear_cad/flatface_fe_s18.py` (re-asks the cache: four cases stiff_gent / stiff_secant x
-   408 / 600, checkpoint `scratch/searcad_flatface_fe_s18_ckpt.json`, first key e0c76a594a74a556); read lug vM / max
-   principal against 369.8 / 460 (u <= 0.85) and the bore; if the bore at 200 MPa is > 0.85, say so on the card with the
-   146 MPa ceiling (bench 0b coupon).
+1. **3D FE, the lug root governs** (section 3 of session 18: sharp corner u 1.48-1.57 at 111 MPa; the bore is fine at
+   160-210 MPa). First the rounded run: `python docs/sear_cad/flatface_fe_s18.py 0.5 stiff_gent_408,stiff_secant_600`
+   (r 0.5 inside corners; its mesh took > 20 min at 17:02-17:22 with the closing's 600-700 outline points: if it stalls
+   again, build the r 0.5 / 0.75 fillet as one true arc at the face's inner end instead of a global closing). If the
+   rounded lug still exceeds u 0.85, redesign the lug root before any CAD: a larger root radius (0.75 end mill), a
+   deeper lug (beta 16-20 deg), or the face's inner end moved out (r1 6.5: the bound loses a little, check the soft-end
+   ratio stays >= 1.25 with `flatface_s18.py quick`); then all four cases (111 / 200 x 408 / 600).
 2. **Latch twin >= 300 draws at the new spring** (resumable, done cases skipped):
    `python docs/sear_cad/latch_cad.py run "nom:l2cad_v-0.52_c2.8_s-10.1:-0.95+corners:l2cad_v-0.52_c2.8_s-10.1:-0.95+wmc:l2cad_v-0.52_c2.8_s-10.1:-0.95:0-300" 4`
    (Bash `run_in_background`, ≈ 25-30 s a case, ≈ 2.5 cases a minute on a busy PC), then `latch_cad.py table`

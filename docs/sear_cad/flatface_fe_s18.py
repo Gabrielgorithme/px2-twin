@@ -24,6 +24,8 @@ import flatface_fe_s17 as B  # noqa: E402
 PICK = HERE / "flatface_s18.json"
 OUT = HERE / "flatface_fe_s18.json"
 CKPT = ROOT / "scratch" / "searcad_flatface_fe_s18_ckpt.json"
+R_IN = 0.0     # inside-corner radius of the outlines (0: as drawn, sharp); "r05" runs use 0.5 (the smaller end mill)
+CASES = None
 
 
 def design():
@@ -56,6 +58,10 @@ def profiles(dz):
     pc, pk = _profiles17(dz)
     big = lambda g: max(getattr(g, "geoms", [g]), key=lambda q: q.area)
     pk = big(shapely.set_precision(pk, 0.02))            # grid snap: shared edges stay identical, no hair edges
+    if R_IN > 0:   # milled inside corners: closing by the end-mill radius (every concave corner gets >= R_IN)
+        pk = big(pk.buffer(R_IN, 32).buffer(-R_IN, 32))
+        pc = big(pc.buffer(R_IN, 32).buffer(-R_IN, 32))
+        pk = big(shapely.set_precision(pk, 0.02))
     pc = big(shapely.set_precision(big(shapely.set_precision(pc, 0.02)).intersection(pk), 0.02))
     return pc, pk
 
@@ -63,8 +69,11 @@ def profiles(dz):
 B.profiles = profiles
 
 
-def geo(gmsh, tag="pick"):
+def geo(gmsh, tag="pick", r_in=0.0):
+    global R_IN
+    R_IN = float(r_in)
     B.design = design
+    B.profiles = profiles
     return B.geo(gmsh, tag)
 
 
@@ -75,12 +84,14 @@ def main():
     out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.is_file() else {"runs": {}}
     for Ename in ("stiff_gent", "stiff_secant"):
         for ld in ("408", "600"):
+            if CASES and f"{Ename}_{ld}" not in CASES:
+                continue
             st = blk[Ename][ld]
             L = B.loads(dz, st)
-            tag = f"{Ename}_{ld}"
+            tag = f"{Ename}_{ld}" + ("_r%02d" % round(R_IN * 10) if R_IN > 0 else "")
             c = B.case(tag, dz, L)
             c["name"] = f"searcad_flatface_s18_{tag}"
-            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s18:geo", "args": {"tag": "pick"}, "cache_tag": "s18c_" + dz["key"]}
+            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s18:geo", "args": {"tag": "pick", "r_in": R_IN}, "cache_tag": "s18c_" + dz["key"] + ("_rin%.2f" % R_IN if R_IN > 0 else "")}
             print(tag, "law", json.dumps(st), flush=True)
             r = fe.checkpoint_solve(CKPT, tag, c, where="winder", post_fn=B.post, timeout_s=3600.0)
             p = r.get("checkpoint_post") or B.post(r)
@@ -94,4 +105,9 @@ def main():
 
 
 if __name__ == "__main__":
+    # python flatface_fe_s18.py [R_IN [case,case]]  e.g. 0.5 stiff_gent_408,stiff_secant_600
+    if len(sys.argv) > 1:
+        R_IN = float(sys.argv[1])
+    if len(sys.argv) > 2:
+        CASES = sys.argv[2].split(",")
     main()
