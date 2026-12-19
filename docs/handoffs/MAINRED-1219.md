@@ -2,6 +2,9 @@
 
 - **test_toy_shot_pack.py** failed because the 154 gr `Ts_N` peak now sits exactly on a 10 us record (7.930 ms) and was stored at that column's 0.01 N rounding (1533.29 vs the sim's 1533.2855); fixed by storing every on-record sim peak unrounded in `toy_shot_pack._build_series` (code only, test unchanged).
 - **test_fe_move.py** failed because the twin no longer showed MidPlateV2's corner FE peak on the 12-17 plates (twin 101.48 vs FE 135.78 MPa, check false) and the pinned numbers were from the 12-14 solve; fixed by running the unchanged peak check on the display mesh the viewer actually colours (the FE peak node is one of its vertices), regenerating the stale `_check` data, and updating the three pins with Gabriel's 12-19 approval.
+- **tools/fe/test_fe.py** (targeted, red on main since LIMB-TWIN's 12-17 fields, not from this branch): the cam dry-fire
+  field's 9.49 % check-2 miss was an interpolation bug, fixed here (3.56 %); the Sear (0 matching points), the
+  TriggerReleaseBlock (6) and the old 12-07 mid-plate study test need a re-solve, an accuracy tag or a test edit: parked.
 
 ## 1. Toy shot pack
 `_peak_knots` now delegates to `_split_peaks`, which returns the between-record knots (as before) and the on-record peaks
@@ -76,6 +79,38 @@ Pins in `tests/test_fe_move.py` (Gabriel 12-19 ~14:40, "Yes, update it (Recommen
 `fe_vm_MPa` 121.27 -> 135.78, `twin_vm_MPa` 121.27 -> 135.78, `twin_u` 0.2665 -> 0.2984. The twin value lands on the FE
 peak (0 mm, 0.0 %), inside the "within one element" condition of the approval.
 
+## tools/fe/test_fe.py: red on main, not from this task (session 2, 12-19 17:16)
+The orchestrator sent the task back because `tools/fe/test_fe.py` (in the targeted list) fails twice. Both failures
+reproduce with main's `tools/fe/twin.py` swapped in (run 17:2x, same error), so they come from LIMB-TWIN's 12-17 data,
+not from this branch. The background full suite never listed this file (`run2_state/MAIN_RED.md`), so it was not known.
+Picture: [docs/cards/MAINRED-1219_fetest.png](../cards/MAINRED-1219_fetest.png).
+
+`test_fe_field_demo_export` stops at three LIMB-TWIN fields, one after the other:
+1. **LeftCam / MirrorLeftCam `dry_fire_EA300_b_plastic`: fixed here (real bug).** Check 2 (twin vertex vs the FE node it
+   coincides with, limit 5 %) read 9.49 %. Cause: after the rotate_B placement the twin vertices sit up to ~1 um off the
+   FE surface, and `interpolate` picked, for a point outside every tet, the tet with the largest min barycentric; that
+   coordinate scales with tet size, so a large tet 7.5 um away beat the small tet whose corner node was 0.6 um away
+   (208.8 vs node 230.8 MPa). Now a point that coincides with an FE node (< 1 um, check 2's own definition) and lies
+   outside every tet goes to the nearest tet in distance (a tet with that node as a corner is always within d_nn).
+   Points inside a tet and points farther off the FE surface are untouched (a first try that applied it to every outside
+   point moved coarse-chord vertices by up to 85 MPa away from the 12-14 field: rejected). Re-exported both cam fields:
+   check 2 9.49 -> 3.56 % (Mirror 9.49 -> 3.30 %), p95 1.22 -> 0.76 %; 237 / 221 vertices move, at most 21.9 MPa;
+   against the unrotated 12-14 field (same FE, matched vertices above 20 % of peak) the vertices more than 5 % off drop
+   14 -> 6 (Mirror 18 -> 9); governing peak 573.14 -> 573.32 MPa (FE 559.8, simulated). The other 89 fields are not
+   re-exported (unchanged on disk); the change can only move rotate_B fields' near-node vertices on a later export.
+2. **Sear `L2_latched_600N_mu030_4140`: 0 matching points** (needs 20, or 1 when tagged approximate). It is FE-TRIG's
+   solve of the old CAD-D2 sear mapped on SEAR-BUSH's reshaped sear (`cad_glb_mismatch`, "TEMPORARY ... SEAR-CAD
+   re-solves it"). No code fix: needs SEAR-CAD's re-solve, or a decision on the field.
+3. **TriggerReleaseBlock `L2_latched_600N_mu030_O1_D2`: 6 matching points** (needs 20). Re-placed by rotate_B
+   (b5ae3fe4), so few twin vertices still coincide with FE nodes within 1 um; its 6 agree to 0.01 %, median vertex-to-FE
+   0.000 mm, peak check true. Needs an "approximate" tag (Gabriel's per-field decision, DESIGN_LOCK 3) or a re-solve.
+
+`test_twin_not_converged_masking_and_manifest_staleness` maps the 12-07 MidPlateV2 study `0be9d9e0` (geometry
+`mesh_set: px2_2026-12-07_final` in its log) onto the default mesh set, which LIMB-TWIN moved to the 12-17 plate: the
+display-mesh self-check rightly stops it (FE corner 1.11 mm off the twin surface, limit 0.1 mm). A scratch copy of the
+test with only `mesh_set="px2_2026-12-07_final"` added to its `part_mesh`, two `map_to_twin` and four `export_all` calls
+passes unchanged otherwise (`scratch/mainred/test_nc_ms.py`). That is a test edit, not authorised here, so not made.
+
 ## Decisions
 1. **Peak check on the display mesh, only as a fallback when the GLB check fails.** Alternatives: add a GLB vertex at
    the peak (changes the twin mesh, every field's vertex order and the locked look); widen the lift window (forbidden);
@@ -84,14 +119,10 @@ peak (0 mm, 0.0 %), inside the "within one element" condition of the approval.
    was.
 2. **On-record peaks written as the sim's value at their stored record** rather than adding them as knots (a knot at
    an existing record's time would duplicate a time on the axis).
-3. **`tools/fe/test_fe.py::test_twin_not_converged_masking_and_manifest_staleness` left failing, not changed**: see below.
-
-## Pre-existing failure outside the two red files
-`tools/fe/test_fe.py` (in this task's targeted list): 2 failures, both from LIMB-TWIN's move to mesh set px2_2026-12-17
-and in files this task does not touch, so not fixed here (it would mean a test or data change outside the scope):
-- `test_twin_not_converged_masking_and_manifest_staleness` maps the old 0be9d study (the 12-07 plate) onto the default mesh
-  set, now the 12-17 plate, and stops at the display-mesh self-check (corner vertex 1.11 mm off the twin surface), before
-  any code changed here runs.
-- `test_fe_field_demo_export`: `LeftCam` and `MirrorLeftCam` `dry_fire_EA300_b_plastic` have `max_rel_diff_pct` 9.49 > 5
-  (written by LIMB-TWIN 2d54f103, the rotate_B cam placement).
-Neither file is on `run2_state/MAIN_RED.md`'s list. Suggested as follow-up tasks (ideas).
+3. **`tools/fe/test_fe.py::test_twin_not_converged_masking_and_manifest_staleness` left failing, not changed**: see the `tools/fe/test_fe.py` section above.
+4. **Interpolation fix kept, scoped to points coinciding with an FE node.** Alternatives: leave the cam fields failing
+   (a real mapping error, 9.49 % at a node); apply the nearest-tet rule to every outside point (rejected: it moved
+   coarse-chord vertices up to 85 MPa away from the 12-14 field). Chosen because it fixes a demonstrable error and moves
+   the field closer to the unrotated reference, and leaves every inside point and every other field file as it was.
+5. **Parked for the rest of `tools/fe/test_fe.py`** (Sear, TriggerReleaseBlock, the 0be9d test's mesh set): each needs a
+   test edit, an accuracy tag or a re-solve, which this task's acceptance does not authorise. See the card.
