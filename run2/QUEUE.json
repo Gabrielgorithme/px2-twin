@@ -248,6 +248,21 @@
     "All 7075-T6, no limit lowered or check redefined, stock hardware only; SEAR-7075D's files under docs/sear_7075d/ untouched; numbers labelled simulated / hand / estimate / assumed."
    ]
   },
+ {
+  "id": "TWIN-FE-CACHE",
+  "tier": 1,
+  "mode": "auto",
+  "needs_sw": false,
+  "deps": [],
+  "tests": "tests/test_line_endings.py tests/test_fe_live.py",
+  "title": "FE scale cache keyed on the fields folder (priority, real server bug): a folder switch within the 10 s signature memo served the 91 real fields instead of the test's own, so test_fe_live's compact answer fails in the full suite; fix the server, not the test",
+  "spec": "run2/specs/TWIN-FE-CACHE.md",
+  "acceptance": [
+   "_FE_SCALE_CACHE and the memoised field-file signature key on the fields folder (or are invalidated when it changes): a folder switch never serves stale fields; the 10 s memo may stay if folder-keyed.",
+   "tests/test_fe_live.py passes in the full-suite order, run right after test_shot (order reproduced), and alone; no test or threshold edits.",
+   "docs/handoffs/TWIN-FE-CACHE.md with one plain line."
+  ]
+ },
   {
    "id": "CAD-STALE",
    "tier": 2,
@@ -263,6 +278,25 @@
     "A cad_sync refusal ends as a committed, visible pending list that CAD-RESYNC-AUTO can queue, not a record parked in the git-ignored audit_out/; guard not weakened; tests/test_cad_sync.py unchanged, or the task parks with needs_human and the proposed test change.",
     "The 5 stale sources the command confirms re-extracted from Gabriel's untouched current CAD by a needs_sw read-back, with before/after numbers, or the follow-up named in a needs_human stop; reference.json not written; Gabriel's CAD unchanged (inventory diff).",
     "docs/handoffs/CAD-STALE.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "MARGIN-SWEEP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-STALE"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Margin sweep (Gabriel 12-19, 'Cheap fixes will be queued instantly, more involved ones will have to be checked by me'): every check on a part at u >= 0.90 of its limit, read back from his current CAD, each with a geometry fix (fillet, radius, chamfer, local thickness, contact area) classed CHEAP (pre-approved, proposed as tasks) or INVOLVED (one card with before/after pictures); sear rows skipped (SEAR-CAD)",
+   "spec": "run2/specs/MARGIN-SWEEP.md; run2/DESIGN_LOCK.md; run2/lock/6_solidworks.md; px2_twin/effort/rows.json; docs/bolt/bolt_190/rows.md; docs/e37_switch/verdicts.md",
+   "acceptance": [
+    "docs/margin_sweep/REPORT.md: plain summary, the search method (files, patterns, rows read, rows kept), and one table (part, check, u now, proposed fix, u after, CHEAP/INVOLVED, source of the number) covering every check found at u >= 0.90 at the 190 gr design case; u = demand/limit or 1/margin; no limit lowered, no check redefined; sear rows skipped and named.",
+    "Geometry behind each row confirmed against Gabriel's current CAD (CAD-STALE's stale command or a read-only needs_sw read-back); his CAD folder inventory unchanged; stale rows marked, never shown as current.",
+    "CHEAP per the spec (one local feature on one part, <= 1 mm thickness, no interface/hole/bought-part/assembly change, no look change, millable in the part's existing set-ups) with a re-check of that row and the part's other rows (row's own method, or a labelled estimate its fix task confirms); each CHEAP fix is a proposed QUEUE-shaped task in docs/margin_sweep/proposed_tasks.json that backs up the CAD before saving and records before/after margins; QUEUE.json not edited.",
+    "INVOLVED fixes: one needs_human card with one before/after picture per fix, margins written on it (docs/margin_sweep/, combined in docs/cards/MARGIN-SWEEP_involved.png); docs/margin_sweep/summary.png; every number labelled simulated, measured, estimate or assumption.",
+    "tests/test_line_endings.py passes; docs/handoffs/MARGIN-SWEEP.md with a plain summary first and ## Decisions."
    ]
   },
   {
@@ -4352,11 +4386,11 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [],
-   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py tests/test_cad_sync.py tests/test_cycle_contract.py",
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/ws_v/a/test_va_black.py tests/test_cad_sync.py tests/test_cycle_contract.py",
    "title": "FE fields show on the p2_pick build again (unblocks main): LIMB-TWIN moved only p2_sized to mesh set px2_2026-12-17, so all 91 fields are stale on p2_pick and test_perf / test_fe_tex fail; fix the twin, not the tests",
    "spec": "run2/specs/TWIN-FE-PICK.md; docs/handoffs/LIMB-TWIN.md; run2/DESIGN_LOCK.md",
    "acceptance": [
-    "px2_twin/web/3d/test_perf.py and px2_twin/web/3d/test_fe_tex.py pass on build=p2_pick unchanged: no test edit, no threshold change, build not switched.",
+    "px2_twin/web/3d/test_perf.py, px2_twin/web/3d/test_fe_tex.py and px2_twin/web/3d/ws_v/a/test_va_black.py (test_accuracy_tag: its active FE entry is stale on p2_pick) pass on build=p2_pick unchanged: no test edit, no threshold change, build not switched.",
     "p2_pick onto px2_2026-12-17 if its parts match (without breaking test_cycle_contract's tip-frame rule or p2_pick's pinned statics), else p2_pick gets its own field mapping; never a field shown on a mesh it was not solved for or mapped onto.",
     "discover_fe_fields shows no field stale on p2_pick that is fresh on p2_sized, or the ones that legitimately differ are listed with the reason; p2_sized unchanged.",
     "docs/handoffs/TWIN-FE-PICK.md with one plain line first and ## Decisions; if the tests cannot pass honestly: needs_human with the numbers."

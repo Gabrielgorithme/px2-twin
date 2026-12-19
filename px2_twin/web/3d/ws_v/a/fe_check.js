@@ -654,7 +654,7 @@ async function movingChecks(V, S, fe, renderer, midPart, mirPart) {
   }
   const tot = (r) => (r?.bytes ? r.bytes.coarse + r.bytes.fine + r.bytes.row : 0);
   const midUrls = fe.state[MID]?.summary?.moving_urls;
-  const midSet = midUrls ? `${midUrls.coarse}|${midUrls.fine}|${midUrls.fine2 || ""}|${midUrls.row}` : null;
+  const midSet = midUrls ? fe.mvSetKey(midUrls) : null; // TWIN-FE-PICK: the viewer's own key (coarse2 since LIMB-TWIN)
   const recs = sets.get(midSet) || {};
   out.moving_bytes = { lite: tot(recs.lite), full: tot(recs.full) };
   out.moving_lite_ratio = +(out.moving_bytes.lite / Math.max(1, out.moving_bytes.full)).toFixed(4);

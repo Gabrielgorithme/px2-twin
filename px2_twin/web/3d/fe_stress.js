@@ -475,6 +475,13 @@ export function expandScales(block) {
   return { mesh_set: block.mesh_set, glb_sha256: block.glb_sha256, n_samples: block.n_samples, fields };
 }
 
+// TWIN-FE-PICK: one key per moving file set, used by the cache and by the self-check. LIMB-TWIN added coarse2 to
+// the cache key only, so the check's lookup (9f) found no set on any build; the coarse2 slot is now written only
+// when the coarse texture is split, so an unsplit set keeps its earlier key.
+export function mvSetKey(urls) {
+  return `${urls.coarse}${urls.coarse2 ? `|${urls.coarse2}` : ""}|${urls.fine}|${urls.fine2 || ""}|${urls.row}`;
+}
+
 export class FEStressView {
   constructor({ onReady = () => {} } = {}) {
     this.onReady = onReady;
@@ -501,7 +508,8 @@ export class FEStressView {
     this.live = null;
     this.scaleReqKey = null;
     this.mats = new Map(); // `${node}|${look}|${mode}|${dmesh}` -> Material
-    this.mvCache = new Map(); // `${coarse url}|${fine url}|${row url}|${level}` -> Promise<moving record | null> (plate + mirror share)
+    this.mvCache = new Map(); // `${mvSetKey(moving_urls)}|${level}` -> Promise<moving record | null> (plate + mirror share)
+    this.mvSetKey = mvSetKey; // TWIN-FE-PICK: the self-check (fe_check.js 9f) looks a file set up by this same key
     this.bound = new Map(); // node -> { fieldId, geometry }
     this.feParts = null;
     this._fePartsSrc = null;
@@ -1026,7 +1034,7 @@ export class FEStressView {
     if (summary?.scaling?.mode !== "moving" || !ax || !urls?.coarse || !urls?.fine || !urls?.row || typeof invAllow !== "number") return Promise.resolve(null);
     const n = lvl === "lite" ? ax.n_lite : ax.n_vertices, rows = lvl === "lite" ? ax.n_rows_lite : ax.n_rows;
     if (n !== nVerts || (ax.max_windows || 1) > FE_MV_WMAX) return Promise.resolve(null);
-    const key = `${urls.coarse}|${urls.coarse2 || ""}|${urls.fine}|${urls.fine2 || ""}|${urls.row}|${lvl}`;
+    const key = `${mvSetKey(urls)}|${lvl}`;
     if (this.mvCache.has(key)) return this.mvCache.get(key);
     const cB = 8 * 2 * ax.n_coarse * n, fB = 8 * 2 * ax.window * rows, rB = 4 * n;
     const get = (u, len) => (len <= 0 ? Promise.resolve(new ArrayBuffer(0))
