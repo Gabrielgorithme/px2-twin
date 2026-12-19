@@ -100,6 +100,14 @@ each mapped onto its own build's mesh.
    third time the same way). Limit: if main merges another .py change under those four folders first, the key moves
    again and the merge run needs the cold build again.
 
+8. **Session 4 (merge conflict with main 2a9b9a16, TWIN-FE-CACHE): kept both sides in `_fe_files_signature`.**
+   Main made the 10 s memo key start with the resolved fields and meshes folders (a folder switch re-reads at once);
+   this branch added the `*/px2_*/*` glob so a re-exported mesh-set variant file changes the key. The merged function
+   uses main's folder-keyed memo and `fe_dir`/`mesh_dir` names with this branch's extra glob. Alternatives: take main's
+   side (variant files would not invalidate the FE scale cache) or ours (loses TWIN-FE-CACHE's real server fix).
+   Main's merge touched no .py under `px2_twin/{core,twin,sims,effort}`, so the build keys stay those of decision 7
+   (p2_sized `65625bab…`, p2_pick `993d13eb…`), both already warm in `wt2/merge/scratch/twin_cache`.
+
 ## Rebuild
 
     python -m tools.fe.meshset_fields --rev c3d7971e --mesh-set px2_2026-12-14 [--check]
