@@ -215,19 +215,41 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
 
 ## Tests
 
-Final runs on this tree (12-19, after the merge with main at 77c49728), one pytest at a time:
+Runs of 12-19 (05:05-06:51), one pytest at a time, on this branch after the merge with main at ce0aebb5 (TOY-POLISH)
+**plus a temporary, uncommitted merge of run2/TWIN-FE-PICK at 08fc8e73** (aborted after; the branch itself does not
+carry TWIN-FE-PICK, which is not on main yet):
 - `tests/test_line_endings.py`: 4 passed.
-- `px2_twin/web/3d/test_toy_fe.py`: 5 passed (Play section included, about 14 min).
-- `px2_twin/web/3d/test_perf.py`: 5 passed, 1 failed, `test_perf_harness_desktop_and_phone` (build=p2_pick): harness
-  `pass: False` with fe_shader_programs 1, bufferData deltas 0, scale_requests_on_setting_change 0, slider_u_ok and
-  legend_match true; fe_on_vs_off 0.977, i.e. FE on draws nothing more than FE off: the p2_pick fields are stale (below).
-- `px2_twin/web/3d/test_fe_tex.py`: 12 passed, 1 failed, `test_fe_tex_browser_selftest` (build=p2_pick, `fdMid`
-  undefined), run 12-19 01:47 on the same code (only this handoff changed since).
+- `px2_twin/web/3d/test_toy_fe.py`: 5 passed (`test_toy_fe` 487 s before the TOY-POLISH merge, passed again after).
+- `px2_twin/web/3d/test_perf.py`: 6 passed (before and after the TOY-POLISH merge).
+- `px2_twin/web/3d/test_fe_tex.py`: 17 passed before the TOY-POLISH merge (05:40). After it, 16 passed and 1 failed in
+  the batch: `test_fe_tex_browser_selftest`, only flag `dmesh.sample_ratio_ok` (`sample_step_ratio` 1.158 against
+  1.15, frames 1314 ms FE off, about twice the 703 ms of the quiet run: the PC was busy). Rerun alone at 06:51:
+  **passed**, `sample_step_ratio` 1.089. That check never enters Play, so TOY-FE's Play-only fe_stress.js hunks don't run.
 - `tests/test_fe_live.py`, `tests/test_fe_superposition.py` (server package touched: the catalogue's `field_kind`),
-  not slow: 13 passed (earlier session).
-Both reds come from main (next section) and are queued as TWIN-FE-PICK.
+  not slow: 13 passed (earlier session; no Python changed since).
+Without TWIN-FE-PICK, `test_perf_harness_desktop_and_phone` and `test_fe_tex_browser_selftest` are red on this branch
+(main's stale p2_pick fields, 91 of 91, earlier sessions below). That is why this session hands over instead of
+closing.
 
 ## Next steps
+
+Session of 12-19 04:54-07:00. Done: main (TOY-POLISH, ce0aebb5) merged into this branch, commit c855586f. Two
+additive conflicts: `toy/mode.js` keeps TOY-FE's fe_live/fe_moving imports and TOY-POLISH's polish_play import;
+`viewer.js` keeps `liveFe/feOn/feView` and TOY-POLISH's `afterLeave`. TOY-POLISH's reset, start points and session
+replay all go through the per-frame paint that calls `liveFe`, so Play's FE follows them with no extra hook. All
+targeted tests are green on this branch plus TWIN-FE-PICK (## Tests). **No TOY-FE code change is left.**
+
+Left: TWIN-FE-PICK is still not on main (06:51). Once it is:
+1. `git merge main`. One conflict, `px2_twin/twin/fe_fields.py`: keep TOY-FE's two `field_kind` lines first, then
+   TWIN-FE-PICK's `if variant:` block and its `acc = ...` line. If TWIN-FE-PICK lands unchanged at 08fc8e73, the
+   resolved file equals `scratch/fe_fields_merged_TWINFEPICK_08fc8e73.py` (compare it with `diff`).
+2. The caches in `scratch/twin_cache` are already warm for that exact Python tree. If no other Python under
+   `px2_twin/{core,twin,sims,effort}` came in with main, warm-up takes about 1 min (12-19 04:58: run_info p2_sized
+   58 s, p2_pick 32 s, toy packs 0-1 s). Otherwise allow about 60 min cold (recipe further down).
+3. Run the 4 targeted files one at a time (about 40 min warm: toy_fe 6-8 min, perf 8-10 min, fe_tex 19-24 min).
+   Rerun the fe_tex self-test alone if only `sample_ratio_ok` is false.
+
+Earlier session (12-19 02:53-05:00):
 
 Session of 12-19 02:53-05:00 (rework after the pre-audit fail of 02:53). No TOY-FE code changed. TOY-FE is blocked on
 **TWIN-FE-PICK** (branch run2/TWIN-FE-PICK, not on main at 04:52): the two red tests are main's p2_pick stale fields.
