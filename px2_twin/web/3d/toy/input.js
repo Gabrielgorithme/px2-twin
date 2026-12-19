@@ -13,10 +13,18 @@
 
 import * as THREE from "three";
 
-export const EDGE_ON = 0.2; // |cos| between the view ray and the plane normal below which the plane is edge-on
+export const EDGE_ON = 0.2;
+// TOY-POLISH: the lever's hit area on a press. A press on the lever's pixels grabs it, as before; a press up to
+// LEVER_PAD_PX away from them (a finger is wider than the lever's edge-on plate) grabs it too, unless the press is on
+// another part that is grabbed (the trigger: `isOther`). The pad is searched on the lever's own meshes (rings of
+// points at 8, 15 and 22 px), so it costs a few small raycasts at the press only. Every lever pixel thus has a
+// grab disc of 44 px diameter around it (the 44 px touch-target rule).
+export const LEVER_PAD_PX = 22;
+const PAD_RINGS = [8, 15, 22];
+const PAD_DIRS = 16; // |cos| between the view ray and the plane normal below which the plane is edge-on
 const DEG = 180 / Math.PI;
 
-export function wireGrab({ host, canvas, camera, controls, pickAt, leverNodes, linkage, onGrab, onTarget, onRelease, onHover }) {
+export function wireGrab({ host, canvas, camera, controls, pickAt, leverNodes, linkage, onGrab, onTarget, onRelease, onHover, isOther = () => false }) {
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   let drag = null;
@@ -37,25 +45,53 @@ export function wireGrab({ host, canvas, camera, controls, pickAt, leverNodes, l
     return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
   };
 
+  // TOY-POLISH: the press's hit on the lever: { point, padded } or null (see LEVER_PAD_PX)
+  function leverHit(x, y) {
+    const node = pickAt(x, y);
+    const meshes = leverNodes.meshes();
+    if (isLever(node)) {
+      const hits = toNdc({ clientX: x, clientY: y }).intersectObjects(meshes, false);
+      return hits.length ? { point: hits[0].point, padded: false } : null;
+    }
+    if (!leverNodes().length || isOther(node, x, y)) return null;
+    for (const r of PAD_RINGS) {
+      for (let k = 0; k < PAD_DIRS; k++) {
+        const a = (2 * Math.PI * k) / PAD_DIRS;
+        const hits = toNdc({ clientX: x + r * Math.cos(a), clientY: y + r * Math.sin(a) }).intersectObjects(meshes, false);
+        if (hits.length) return { point: hits[0].point, padded: true };
+      }
+    }
+    return null;
+  }
+
   function onDown(e) {
     if (e.button !== undefined && e.button !== 0) return;
     if (e.target && e.target.closest && e.target.closest(".toy-gauge")) return; // TOY-LEVER: a press on the gauge is not a grab
-    const node = pickAt(e.clientX, e.clientY);
-    if (!isLever(node)) return;
-    const rc = toNdc(e);
-    const hits = rc.intersectObjects(leverNodes.meshes(), false);
-    if (!hits.length) return;
+    const hit = leverHit(e.clientX, e.clientY);
+    if (!hit) return;
     e.stopPropagation(); // OrbitControls and the click-select never see this gesture
     e.preventDefault();
     controls.enabled = false;
     try {
       host.setPointerCapture(e.pointerId); // moves outside the view still reach the drag
     } catch (_) { /* a pointer the browser does not track (synthetic events): the drag works without capture */ }
-    const P = hits[0].point;
+    const P = hit.point;
     const theta0 = onGrab(); // the lever angle now (theta, deg)
-    const a0 = angleOf(P.x, P.z);
+    // TOY-POLISH: the angle is measured where the pointer is (on the grab point's plane), so a press in the pad does not
+    // make the lever jump by the pad's offset at the first move
+    let a0 = angleOf(P.x, P.z);
+    if (hit.padded) {
+      const rc = toNdc(e);
+      const dy = rc.ray.direction.y;
+      if (Math.abs(dy) > 1e-9) {
+        const s = (P.y - rc.ray.origin.y) / dy;
+        a0 = angleOf(rc.ray.origin.x + s * rc.ray.direction.x, rc.ray.origin.z + s * rc.ray.direction.z);
+      }
+    }
+    const rc = toNdc(e);
     const edgeOn = Math.abs(rc.ray.direction.y) < EDGE_ON;
     drag = { id: e.pointerId, y: P.y, offset: a0 - -theta0, theta: theta0, last: a0, edgeOn };
+    if (onHover) onHover("grabbing");
     if (edgeOn) {
       // screen tangent: how the grab point moves on screen per degree of lever angle (theta up = contract angle down)
       const r = Math.hypot(P.x - linkage.pivot[0], P.z - linkage.pivot[1]);
@@ -97,11 +133,13 @@ export function wireGrab({ host, canvas, camera, controls, pickAt, leverNodes, l
 
   function onUp(e) {
     if (!drag || e.pointerId !== drag.id) return;
+    const id = drag.id;
     drag = null;
     try {
-      host.releasePointerCapture(e.pointerId);
+      host.releasePointerCapture(id);
     } catch (_) { /* already released */ }
     controls.enabled = true;
+    if (onHover) onHover(false);
     onRelease();
   }
 
@@ -111,6 +149,11 @@ export function wireGrab({ host, canvas, camera, controls, pickAt, leverNodes, l
   host.addEventListener("pointercancel", onUp);
   return {
     dragging: () => !!drag,
+    // TOY-POLISH: the hit test a press at (x, y) would make (tests: the 44 px pad), and Escape's let-go
+    hits: (x, y) => !!leverHit(x, y),
+    cancel() {
+      if (drag) onUp({ pointerId: drag.id });
+    },
     unwire() {
       host.removeEventListener("pointerdown", onDown, true);
       host.removeEventListener("pointermove", onMove);
@@ -192,6 +235,7 @@ export function wireTriggerGrab({ host, canvas, camera, controls, pickAt, trigge
     const u = r.u || [Math.SQRT1_2, Math.SQRT1_2];
     const phi0 = onGrab(); // the finger's target at the grab (deg)
     drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, u, phi0 };
+    if (onHover) onHover("grabbing");
   }
   function onMove(e) {
     if (drag && e.pointerId === drag.id) {
@@ -206,11 +250,13 @@ export function wireTriggerGrab({ host, canvas, camera, controls, pickAt, trigge
   }
   function onUp(e) {
     if (!drag || e.pointerId !== drag.id) return;
+    const id = drag.id;
     drag = null;
     try {
-      host.releasePointerCapture(e.pointerId);
+      host.releasePointerCapture(id);
     } catch (_) { /* already released */ }
     controls.enabled = true;
+    if (onHover) onHover(false);
     onRelease();
   }
   host.addEventListener("pointerdown", onDown, true);
@@ -220,6 +266,11 @@ export function wireTriggerGrab({ host, canvas, camera, controls, pickAt, trigge
   return {
     dragging: () => !!drag,
     rect,
+    hits: (x, y) => !!hit({ clientX: x, clientY: y }), // TOY-POLISH (tests)
+    isTrigger,
+    cancel() {
+      if (drag) onUp({ pointerId: drag.id });
+    },
     unwire() {
       host.removeEventListener("pointerdown", onDown, true);
       host.removeEventListener("pointermove", onMove);
