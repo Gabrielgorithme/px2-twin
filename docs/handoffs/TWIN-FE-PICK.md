@@ -122,23 +122,12 @@ each mapped onto its own build's mesh.
   or asserted by the test: `baked_peak_vertex.on_drawn_vertex` (peak on a C3D10 mid-side node, checked on the full
   level, FE-EXPORT decision 11), `dmesh.legacy_fallback_flat_shading`, `gpu3.defaults_off.fade/edge/legend_true`.
   Log: `scratch/fepick/fe_tex5.log`.
+- `test_perf.py::test_perf_harness_desktop_and_phone` on p2_pick: **passed**, 1 834 s (`scratch/fepick/perf5.log`).
+- Rest of the targeted list, one pytest at a time: `tests/test_line_endings.py` 4 passed; `tests/test_cycle_contract.py`
+  34 passed, 1 skipped (l.864 TWIN-5 sim-version skip, as on main); `tests/test_fe_pick.py` 2 passed;
+  `tests/test_cad_sync.py` 23 passed; `test_perf.py` (harness deselected, passed alone above) 5 passed;
+  `test_fe_tex.py` (self-test deselected, passed alone above): 16 passed.
 
 ## Next steps
 
-1. **Diagnose `moving.lite_ok` on p2_pick.** The 12-14 MidPlateV2 variant uses c3d7971e's moving textures
-   (`mv_cd76ecc1af68` coarse 48.0 MB unsplit, `mv_05d340289e8b` …). Check that the lite Range prefix (`n_lite`
-   vertices × n_coarse × 8 bytes) is served from them: `fe_stress.js` loadMoving reads `bytes=0-(cB-1)` for lite, and
-   the variant's `scaling` axes (`n_lite`, `n_rows_lite`) must match the files. Compare against the same page on
-   c3d7971e (main before LIMB-TWIN, where this test passed on p2_pick with these very files): if it passes there, the
-   difference is in the viewer or server code since then (LIMB-TWIN's coarse2 split, `getTwo`), not in the field.
-2. **`baked_peak_vertex.on_drawn_vertex`**: same comparison (which field the check picks on p2_pick).
-3. Then, one at a time:
-
-with `scratch/twin_cache` warm (p2_pick 59e29f45…, p2_sized 9becf1a4… and its toy packs; any code edit under
-`px2_twin/twin` makes them cold again, about 30 min per build plus the toy bakes):
-
-    python -m pytest "px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest" -rA
-    python -m pytest "px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone" -rA
-
-The field side is checked without a browser: all 91 p2_pick summaries fresh, every meta / vm / u / display-mesh URL
-of the p2_pick catalogue served 200 by the app (`scratch/fepick/chk_http.py`).
+None for this task: both browser tests pass on p2_pick with no test, threshold or build change.
