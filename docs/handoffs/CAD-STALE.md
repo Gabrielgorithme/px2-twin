@@ -94,5 +94,63 @@ Load pose has the sear 2.79° from it and the trigger 0.80° from CAD-D3's frame
 8. **No mesh-set refresh here.** `cad_sync cosmetic` builds a mesh set only after a guard PASS, which needs the
    reference backlog accepted by a reviewer (the task may not accept parts). Named as the follow-up task.
 
-## Today's stale list (`python -m px2_twin.cad_stale`, 2026-12-19)
-(filled in below after the cad_sync read)
+## Today's stale list (`python -m px2_twin.cad_stale`, 2026-12-19 21:45, exit 1)
+
+Live rows behind the CAD (15; `unknown` = no hash was kept at the read and the CAD was saved since):
+
+| Derived file | Read / by | Behind (CAD files) |
+|---|---|---|
+| data/cad_sync/reference.json | per part, CAD-SYNC .. LIMB-TWIN | 34 of 117 files (backlog below) |
+| data/meshes/px2_2026-12-14 (p2_pick) | 12-14 15:50 TWIN-MESH | 38 of 111 |
+| data/meshes/px2_2026-12-17 (p2_sized, front page) | 12-17 05:56 LIMB-TWIN | 15 of 117 (12-17 23:02 saves, SEAR-CAD's 12-19 parts) |
+| docs/fe/inputs/SliderBody_MidPlate2_frameB.step, SliderBody_OutPlateV2_frameB.step | 12-09 FE-COCK | the plates (SEAR-CAD 12-19) |
+| docs/fe/inputs/Tensioner.step | 12-04 FE-CCX | Tensioner (12-14) |
+| docs/fe/inputs/TriggerLeft.step, TriggerRight.step | 12-04 FE-CCX | trigger halves (12-16) |
+| docs/sear_bush/searbush_asbuilt_spec.json | 12-16 11:07 SEAR-BUSH | TriggerLeft, Sear, TriggerSpring, TriggerPlunger, SafetyStopBolt |
+| data/string_spec.json | 12-10 STR-SIZE | the six string parts (12-17 04:xx) |
+| docs/sear_chk/cad_profiles.json | 12-16 14:47 SEAR-CHK | Sear (12-19) |
+| data/cad_snapshots/2026-12-03_CAD-D1_nut.json | 12-03 CAD-D1 | NutV2 (saved 12-03 20:25, read time that day not recorded: unknown, conservative) |
+| data/cad_exports/2026-12-14_TWIN-MESH_cam | 12-14 15:50 TWIN-MESH | LeftCam, MirrorLeftCam (12-14 23:28) |
+| docs/cad/CAD-STR/string_geometry.json | 12-04 CAD-STR | LoadPrimaryString_ext, LoadCableP_ext |
+| data/cad_snapshots/2026-12-01_cam_grooves_hooks.json | 12-01 CAD-11 | LeftCam |
+
+Current (5): the four CAD-STALE re-extractions and `data/limb_path`. Pinned (3): frozen baseline, drift's 11-30 pack
+and 12-01 as-built. Superseded (3): CAD-D3 trigger faces, 11-30 envelope, trigfix sear/roller (newer files named).
+
+Of the report's 4 "may be stale": plate STEPs, Tensioner STEP, latch spec and string spec are all confirmed behind
+(source changed after the read). The report's "current" cam export lists as behind only because no hash was kept
+and LeftCam was saved 7.6 h after the read (report: volume +0.00 %); the follow-up confirms it by one hash.
+
+**Open pending refusal (committed):** `data/cad_sync/pending/2026-12-19_cadstale.pending.json`, from this task's
+read-only `cad_sync cosmetic --no-step --no-mesh` (12-19, 177 CAD files identical before and after, rebuild OK, What's
+Wrong empty). 19 parts refused:
+- SEAR-CAD's 12-19 edits (Gabriel's "apply all"): Sear (42CrMo4 -> 7075-T6, 6.932 -> 2.663 g), SearSpring (+81.6 %),
+  SearSpringSpacerA/B and StopDowel3x24 (moved 2.51 mm), SearNeedle (moved 0.117 mm), the six slider plates
+  (bores moved or gone). Re-validation named by the registry: TRIG-CHK1 latch checks at 517 / 600 N, TRIG-HW latch twin.
+- The 12-17 23:02 saves: ArmSpacer, PlateArm, PlateArm_ M, PlateMidarmV2(_M), PlateSliderV3(_M) placements moved
+  0.0001-0.0003 mm, M4x14 rotation 3.2e-4: no handoff found that explains these saves; a reviewer checks them.
+
+**Accept commands for the reviewer** (not run here; the reference is a reviewer's file), after each re-validation:
+```
+python -m tools.cad_sync accept Sear SearSpring SearSpringSpacerA SearSpringSpacerB StopDowel3x24 SearNeedle SliderBody_MidPlateV2 MirrorSliderBody_MidPlateV2 SliderBody_OutPlateV2 MirrorSliderBody_OutPlateV2 SliderBody_MidPlate2 --by SEAR-CAD --record data/cad_sync/pending/2026-12-19_cadstale.json
+python -m tools.cad_sync accept ArmSpacer PlateArm "PlateArm_ M" PlateMidarmV2 PlateMidarmV2_M PlateSliderV3 PlateSliderV3_M M4x14 --by <task that checked the 12-17 23:02 saves> --record data/cad_sync/pending/2026-12-19_cadstale.json
+python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-19_cadstale.pending.json --by <task>
+```
+
+## Follow-up (the needs_human card asks for it to be queued)
+**CAD-RESYNC-1219** (size M, `needs_sw`, after SEAR-CAD merges): clear the pending refusal above (TRIG-CHK1 latch
+checks and the latch twin on SEAR-CAD's sear and spring, then the accepts); run `cad_sync cosmetic` to a PASS so it
+builds a new mesh set for p2_sized and p2_pick (the 12-14 and 12-17 sets); re-export the four `docs/fe/inputs` STEP
+copies; refresh `searbush_asbuilt_spec.json` (springs, plunger, stop bolt), `string_spec.json` and
+`CAD-STR/string_geometry.json`, `sear_chk/cad_profiles.json`, and `sear_vs_nut_B`'s centre plate; one hash read
+of LeftCam / NutV2 for the two rows that are `unknown` only for lack of a recorded hash. Each refresh updates its row
+in `data/cad_sync/derived.json` with the hash of its own read (records now carry `cad_files.files`).
+
+## Files
+- `px2_twin/cad_stale.py`, `tests/test_cad_stale.py`, `data/cad_sync/derived.json`, `data/cad_sync/pending/`
+- `tools/cad_sync.py` (`park_refusal`, `close_pending`, `pending`, `--task`, per-file hashes in records)
+- `docs/trigger_hw/hw_geom.py` (loads through the manifest; `historical=True`, `ALLOW_STALE`)
+- `docs/cad/CAD-STALE/`: `readback.py`, `make_derived.py`, `build_manifest.py`, the four `*_2026-12-19.json`,
+  `before_after.json`
+- `docs/cad/CAD_SYNC.md` (two sections), `docs/cards/CAD-STALE_outline.png`
+- CAD backup zip (taken by the run before the task; nothing saved): `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-19_CAD-STALE_run2.zip`
