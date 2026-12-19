@@ -119,6 +119,7 @@ Sections 2 to 7 are in `run2/lock/`, moved there word for word on 12-18 so that 
 
 ### 5. Authorised test edits → `run2/lock/5_test_edits.md`
 - Read it before any edit to a test, a threshold or a reference value. It holds each edit Gabriel authorised, in his words, with its exact scope: reference updates "if shown" (12-13) and the browser lock (12-10); the finished one-offs (FIX-FETEX, the riser spot, TRIG-22) are in `run2/lock/_archive/5_test_edits_one_offs.md`. Anything outside those scopes is still his.
+- MAINRED-1219: the mid-plate corner stress pins in `tests/test_fe_move.py` follow the 12-17 re-solve, FE 121.27 -> 135.78 MPa, twin values from the fixed peak lift (Gabriel 12-19).
 
 ### 6. SolidWorks, his shop, machinability → `run2/lock/6_solidworks.md`
 - For every `needs_sw` task, in full: backup first, edit the original sketch, fully defined sketches on machined parts (bought or reference parts: list what is under-defined, 12-19), zero rebuild errors, the CAD toolbox recipe, what to do when SolidWorks stops answering or is not running, known crashes.
@@ -134,3 +135,4 @@ Sections 2 to 7 are in `run2/lock/`, moved there word for word on 12-18 so that 
 - Trigger stop bolt and bushes: TRIG-STOCK's version kept (12-17).
 - Sear: all-7075, home-machined, no steel fallback (Gabriel 12-17); multi-setup parts allowed for the sear and its route only.
 - No anodizing on any part (Gabriel 12-18).
+- Sear stop: flat face on the sear + keyed TPU block in Flexfill 98A, not 95A; pin D coil and stock spring unchanged; margin target x1.25 at the soft end (Gabriel 12-19).

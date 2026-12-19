@@ -15,4 +15,9 @@ needing your word?"
 - This is not a threshold edit: every wait, timeout, budget and check stays as it is.
 - Each browser test now waits its turn before its browser starts, so its clocks run on the CPU it was calibrated on.
 
+**12-19 ~14:40 (Gabriel): "Yes, update it (Recommended)"**, his choice to the question "Are you okay for updating the stored check value of the mid-plate corner stress from 121 to 136 MPa, so the check follows your 12-17 plates? (Simulated FE; still 0.30 of the 455 MPa limit for 7075-T6, was 0.27.)" (MAINRED-1219, part 2c).
+- Scope: in MAINRED-1219 only, `tests/test_fe_move.py`, `test_real_midplate_moving_export_shared_urls_and_check_file`: the pinned `governing_peak.fe_vm_MPa` 121.27 -> **135.78**, and the pinned `twin_vm_MPa` 121.27 and `twin_u` 0.2665 -> the values the fixed twin peak lift gives (at or near the FE peak; if `twin_vm_MPa` stays more than one element's worth below `fe_vm_MPa`, the task parks instead), plus their comment.
+- Reason: LIMB-TWIN (475294a0) re-solved MidPlateV2 on the 12-17 plates (fe_key 37470a4b). Allowable 455 MPa (7075-T6 Sy), u 0.2665 -> 0.2984 (simulated).
+- Every check, tolerance and the lift's distance rule stay as they are (`peak_within_one_element`, the 5 % check). Quote this paragraph in the commit message.
+
 **Finished one-off authorisations** (FIX-FETEX 12-10, the riser spot 12-09 with the test_fe_tex page wait, TRIG-22 12-02) moved on 12-19 to `run2/lock/_archive/5_test_edits_one_offs.md`, word for word. The edits they made stay authorised within their exact scopes; they authorise nothing new.
