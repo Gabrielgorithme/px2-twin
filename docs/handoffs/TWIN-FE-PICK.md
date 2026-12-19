@@ -95,10 +95,26 @@ each mapped onto its own build's mesh.
   02:14). p2_sized was then built directly (`python -m px2_twin.twin.build p2_sized`: 49 PASS / 3 WARN / 0 FAIL, as
   LIMB-TWIN) and its toy packs baked in the next fixture run.
 
+- **Third run, warm caches (03:06-03:52): the browser self-test reached the page on p2_pick and FAILED**, 1 902 s.
+  False flags: `moving.lite_ok` (moving_lite_ratio 0: the lite moving read of MidPlateV2 gave nothing),
+  `moving.pass`, `moving_ok`, `baked_peak_vertex.on_drawn_vertex`, `pass`, and `dmesh.legacy_fallback_flat_shading`,
+  `gpu3.defaults_off.fade/edge/legend_true`, which may be informational (check them against a main run on p2_sized
+  before treating them as failures). frame_ratio 1.015 passed. Full output: `scratch/fepick/fe_tex3.log`. test_perf's
+  harness was not rerun on warm caches (stopped for time).
+
 ## Next steps
 
-If the browser tests are not reported passed in the session result: with `scratch/twin_cache` warm (p2_pick
-59e29f45…, p2_sized 9becf1a4… and its toy packs), run, one at a time:
+1. **Diagnose `moving.lite_ok` on p2_pick.** The 12-14 MidPlateV2 variant uses c3d7971e's moving textures
+   (`mv_cd76ecc1af68` coarse 48.0 MB unsplit, `mv_05d340289e8b` …). Check that the lite Range prefix (`n_lite`
+   vertices × n_coarse × 8 bytes) is served from them: `fe_stress.js` loadMoving reads `bytes=0-(cB-1)` for lite, and
+   the variant's `scaling` axes (`n_lite`, `n_rows_lite`) must match the files. Compare against the same page on
+   c3d7971e (main before LIMB-TWIN, where this test passed on p2_pick with these very files): if it passes there, the
+   difference is in the viewer or server code since then (LIMB-TWIN's coarse2 split, `getTwo`), not in the field.
+2. **`baked_peak_vertex.on_drawn_vertex`**: same comparison (which field the check picks on p2_pick).
+3. Then, one at a time:
+
+with `scratch/twin_cache` warm (p2_pick 59e29f45…, p2_sized 9becf1a4… and its toy packs; any code edit under
+`px2_twin/twin` makes them cold again, about 30 min per build plus the toy bakes):
 
     python -m pytest "px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest" -rA
     python -m pytest "px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone" -rA
