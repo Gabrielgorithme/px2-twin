@@ -53,19 +53,28 @@ def _clean(g, dmin=0.04):
 _profiles17 = B.profiles
 
 
+def _drop_short(g, dmin=0.01):
+    """Drop vertices closer than dmin to the last kept one (crossings of two near-equal outlines)."""
+    return _clean(g, dmin)
+
+
 def profiles(dz):
     import shapely
     pc, pk = _profiles17(dz)
     big = lambda g: max(getattr(g, "geoms", [g]), key=lambda q: q.area)
-    pk = big(shapely.set_precision(pk, 0.02))            # grid snap: shared edges stay identical, no hair edges
+    pk = big(shapely.set_precision(pk, 0.005 if R_IN > 0 else 0.02))   # grid snap: no hair edges
     if R_IN > 0:   # milled inside corners: LOCAL closing by the end-mill radius, only within 1.5 mm of the lug
         # (session 19: the global closing of session 18 left 600-700 outline points and gmsh ran > 20 min; the local
-        # one keeps ~180, as many as the sharp outline, and fills the 0.42 mm notch at the face's inner end)
+        # one keeps ~180 and fills the 0.42 mm notch at the face's inner end). No grid snap after the fillet (a 0.02 mm
+        # snap turned the arc into a +-45 deg staircase: +24 % between densities); the centre layer is taken as the
+        # centre outline grown 0.01 mm, intersected with the cheek, so the shared edges are the cheek's own vertices.
         zone = B.lug_part_pose(dz).buffer(1.5)
         fil = lambda g: big(g.union(g.intersection(zone).buffer(R_IN, 8).buffer(-R_IN, 8)).buffer(0)).simplify(
-            0.003, preserve_topology=True)
-        pk = big(shapely.set_precision(fil(pk), 0.02))
-        pc = fil(pc)
+            0.002, preserve_topology=True)
+        pk = fil(pk)
+        pc = big(shapely.set_precision(pc, 0.005))
+        pc = big(fil(pc).buffer(0.01, 4, join_style=2).intersection(pk))
+        return pc, pk
     pc = big(shapely.set_precision(big(shapely.set_precision(pc, 0.02)).intersection(pk), 0.02))
     return pc, pk
 
@@ -95,7 +104,7 @@ def main():
             tag = f"{Ename}_{ld}" + ("_r%02d" % round(R_IN * 10) if R_IN > 0 else "")
             c = B.case(tag, dz, L)
             c["name"] = f"searcad_flatface_s18_{tag}"
-            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s18:geo", "args": {"tag": "pick", "r_in": R_IN}, "cache_tag": ("s18d_" if R_IN > 0 else "s18c_") + dz["key"] + ("_rin%.2f" % R_IN if R_IN > 0 else "")}
+            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s18:geo", "args": {"tag": "pick", "r_in": R_IN}, "cache_tag": ("s18e_" if R_IN > 0 else "s18c_") + dz["key"] + ("_rin%.2f" % R_IN if R_IN > 0 else "")}
             print(tag, "law", json.dumps(st), flush=True)
             r = fe.checkpoint_solve(CKPT, tag, c, where="winder", post_fn=B.post, timeout_s=3600.0)
             p = r.get("checkpoint_post") or B.post(r)
