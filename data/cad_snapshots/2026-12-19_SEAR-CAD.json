@@ -1,0 +1,482 @@
+{
+ "task": "SEAR-CAD",
+ "date": "2026-12-19",
+ "session": 21,
+ "label": "measured from CAD (SolidWorks API) after the edits; design values from docs/handoffs/SEAR-CAD.md sessions 18-20 (simulated / hand)",
+ "approval": "Gabriel 12-19 ~20:55: 'Yes, apply all (Recommended)': Sear flat stop lug, six slider plates pin D moved 2.5 mm, two MidPlateV2 stop-dowel hole -> backer slot, sear spring stock 1.4 x OD 7 x 3 turns (Amazon.fr B0CZYLVJ4M), new printed Flexfill 98A block on a 2.5 mm 7075 bar; option b (delete the stop-dowel hole in the other four plates) NOT chosen",
+ "backup": {
+  "folder": "C:/Users/gabri/OneDrive/PX2/_archive/SEAR-CAD_s21_before_2026-12-19",
+  "files": {
+   "A. Slider.SLDASM": "d58ca1431e0d3fed",
+   "MirrorSliderBody_MidPlateV2.SLDPRT": "1d2cc0e2aab5ef43",
+   "MirrorSliderBody_OutPlateV2.SLDPRT": "305d065920f8896b",
+   "Sear.SLDPRT": "23837202dc15f5a1",
+   "SearSpring.SLDPRT": "728762cf2c92cbae",
+   "SliderBody_MidPlate2.SLDPRT": "f096d5a58784511a",
+   "SliderBody_MidPlateV2.SLDPRT": "798a98f21a932f69",
+   "SliderBody_OutPlateV2.SLDPRT": "86b2aef0203c0229"
+  },
+  "zip_before_session": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-19_SEAR-CAD_run2_round11.zip"
+ },
+ "method": "the five base parts are byte copies of the checked working copies scratch/s19/wc/ (sessions 19-20, made from his unchanged files); the two Mirror* parts are his own files rebuilt against the edited parents and saved (cylindrical faces identical to the checked mirror copies: 64 / 33 faces); StopBlock98A and BackerBar7075 new files in Components (not inserted in any assembly)",
+ "inventory": {
+  "before": 91,
+  "after": 93,
+  "changed_or_new": {
+   "Components\\BackerBar7075.SLDPRT": {
+    "before": null,
+    "after": [
+     43282,
+     1797710995,
+     "683f02cade9ff9c7"
+    ]
+   },
+   "Components\\MirrorSliderBody_MidPlateV2.SLDPRT": {
+    "before": [
+     255594,
+     1797455719,
+     "1d2cc0e2aab5ef43"
+    ],
+    "after": [
+     268272,
+     1797710924,
+     "706d0e48eeef5aee"
+    ]
+   },
+   "Components\\MirrorSliderBody_OutPlateV2.SLDPRT": {
+    "before": [
+     163892,
+     1797455719,
+     "305d065920f8896b"
+    ],
+    "after": [
+     160507,
+     1797710914,
+     "6c4ec3a2e184cb14"
+    ]
+   },
+   "Components\\Sear.SLDPRT": {
+    "before": [
+     286526,
+     1797667355,
+     "23837202dc15f5a1"
+    ],
+    "after": [
+     504865,
+     1797710801,
+     "65772b22c50f00ea"
+    ]
+   },
+   "Components\\SearSpring.SLDPRT": {
+    "before": [
+     54571,
+     1797348789,
+     "728762cf2c92cbae"
+    ],
+    "after": [
+     60561,
+     1797710801,
+     "dae0a2e01a6d138a"
+    ]
+   },
+   "Components\\SliderBody_MidPlate2.SLDPRT": {
+    "before": [
+     193642,
+     1797455715,
+     "f096d5a58784511a"
+    ],
+    "after": [
+     190237,
+     1797710801,
+     "075964e105999b38"
+    ]
+   },
+   "Components\\SliderBody_MidPlateV2.SLDPRT": {
+    "before": [
+     402199,
+     1797455715,
+     "798a98f21a932f69"
+    ],
+    "after": [
+     396827,
+     1797710801,
+     "ab19a5b4f4779215"
+    ]
+   },
+   "Components\\SliderBody_OutPlateV2.SLDPRT": {
+    "before": [
+     274153,
+     1797455714,
+     "86b2aef0203c0229"
+    ],
+    "after": [
+     265472,
+     1797710801,
+     "251704561b55c373"
+    ]
+   },
+   "Components\\StopBlock98A.SLDPRT": {
+    "before": null,
+    "after": [
+     70599,
+     1797710801,
+     "470d636e969b1421"
+    ]
+   }
+  },
+  "unchanged": 84
+ },
+ "read_back": {
+  "rebuild_errors": 0,
+  "Sear": {
+   "half_volumes_mm3": [
+    476.055,
+    471.473
+   ],
+   "mass_g": 2.6626,
+   "material": "7075-T6 (SN)",
+   "lug": "Sketch_StopLug r 5.3 / 9.75, lug 12.0 deg, face 9.388 deg from part Y",
+   "foot": "Sketch_FootR15 R1.5",
+   "one_contour": "Common centre in lug zone, +1.068 mm3 to the -Y cheek"
+  },
+  "SearSpring": {
+   "volume_mm3": 164.517,
+   "mass_g": 1.2668,
+   "material": "Alloy Steel",
+   "coil": "ID 4.2 / OD 7.0 / 5.6 long",
+   "legs": "1.4 square, S1 9.4, S2 7.0"
+  },
+  "SliderBody_MidPlateV2": {
+   "volume_mm3": 12690.677,
+   "before": 12696.717,
+   "pin_D": "part (-12.25, 25.387) = B(-210.50, 12.25)",
+   "stop_dowel_hole": "deleted, backer slot 10.09 mm2 cut by Cut-Extrude11"
+  },
+  "MirrorSliderBody_MidPlateV2": {
+   "volume_mm3": 12690.677
+  },
+  "SliderBody_OutPlateV2": {
+   "volume_mm3": 7867.484
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "volume_mm3": 7867.484
+  },
+  "SliderBody_MidPlate2": {
+   "volume_mm3": 8125.048
+  },
+  "StopBlock98A": {
+   "volume_mm3": 122.108,
+   "material": "none in SolidWorks (Flexfill 98A, printed)"
+  },
+  "BackerBar7075": {
+   "volume_mm3": 177.188,
+   "mass_g": 0.4979,
+   "material": "7075-T6 (SN)",
+   "length_mm": "18.9 assumed (sear gap ~10.9 + two 4.0 plates), set from the assembly when inserted"
+  },
+  "dimension_diff_vs_before": {
+   "Sear": {
+    "added_features": [
+     "Sketch_StopLug",
+     "Lug -Y",
+     "Lug +Y",
+     "Combine lug -Y",
+     "Combine lug +Y",
+     "Fillet lug root R1 +Y",
+     "Fillet lug outer R1 +Y",
+     "Fillet lug root centre R1 -Y",
+     "Fillet lug root cheek R1 -Y",
+     "Fillet lug outer centre R1 -Y",
+     "Fillet lug outer cheek R1 -Y",
+     "Sketch_LugZone",
+     "LugZone cheek level",
+     "Centre outline at cheek level",
+     "Common centre in lug zone",
+     "Combine cheek one contour -Y",
+     "Sketch_FootR15",
+     "Foot R1.5 -Y",
+     "Foot R1.5 +Y",
+     "Combine foot R1.5 -Y",
+     "Combine foot R1.5 +Y"
+    ],
+    "dims_changed": {
+     "D19@Centre outline at cheek level@Sear.Part": [
+      null,
+      8.75
+     ],
+     "D19@LugZone cheek level@Sear.Part": [
+      null,
+      3.5
+     ],
+     "D1@Centre outline at cheek level@Sear.Part": [
+      null,
+      1.75
+     ],
+     "D1@Fillet lug outer R1 +Y@Sear.Part": [
+      null,
+      1.0
+     ],
+     "D1@Fillet lug outer centre R1 -Y@Sear.Part": [
+      null,
+      1.0
+     ],
+     "D1@Fillet lug outer cheek R1 -Y@Sear.Part": [
+      null,
+      1.0
+     ],
+     "D1@Fillet lug root R1 +Y@Sear.Part": [
+      null,
+      1.0
+     ],
+     "D1@Fillet lug root centre R1 -Y@Sear.Part": [
+      null,
+      1.0
+     ],
+     "D1@Fillet lug root cheek R1 -Y@Sear.Part": [
+      null,
+      1.0
+     ],
+     "D1@Foot R1.5 +Y@Sear.Part": [
+      null,
+      3.5
+     ],
+     "D1@Foot R1.5 -Y@Sear.Part": [
+      null,
+      5.25
+     ],
+     "D1@Lug +Y@Sear.Part": [
+      null,
+      3.5
+     ],
+     "D1@Lug -Y@Sear.Part": [
+      null,
+      5.25
+     ],
+     "D1@LugZone cheek level@Sear.Part": [
+      null,
+      1.75
+     ],
+     "D1@Sketch_FootR15@Sear.Part": [
+      null,
+      1.5
+     ],
+     "D1@Sketch_LugZone@Sear.Part": [
+      null,
+      3.314
+     ],
+     "D1@Sketch_StopLug@Sear.Part": [
+      null,
+      9.75
+     ],
+     "D2@Sketch_LugZone@Sear.Part": [
+      null,
+      2.6
+     ],
+     "D2@Sketch_StopLug@Sear.Part": [
+      null,
+      5.3
+     ],
+     "D3@Sketch_LugZone@Sear.Part": [
+      null,
+      12.0
+     ],
+     "D3@Sketch_StopLug@Sear.Part": [
+      null,
+      209.43951
+     ],
+     "D4@Sketch_LugZone@Sear.Part": [
+      null,
+      2.0
+     ],
+     "D4@Sketch_StopLug@Sear.Part": [
+      null,
+      163.85151
+     ],
+     "D5@Sketch_LugZone@Sear.Part": [
+      null,
+      1.2
+     ],
+     "D6@Sketch_LugZone@Sear.Part": [
+      null,
+      2.822
+     ],
+     "D7@Sketch_LugZone@Sear.Part": [
+      null,
+      3.678
+     ],
+     "D8@Sketch_LugZone@Sear.Part": [
+      null,
+      3.4
+     ],
+     "D9@Sketch_LugZone@Sear.Part": [
+      null,
+      1.0
+     ]
+    }
+   },
+   "SearSpring": {
+    "added_features": [],
+    "dims_changed": {
+     "D19@Leg S1@SearSpring.Part": [
+      1.2,
+      1.4
+     ],
+     "D19@Leg S2@SearSpring.Part": [
+      2.4,
+      2.8
+     ],
+     "D1@Leg S1@SearSpring.Part": [
+      1.2,
+      1.4
+     ],
+     "D1@Leg S2@SearSpring.Part": [
+      1.2,
+      1.4
+     ],
+     "D1@Sketch1@SearSpring.Part": [
+      2.4,
+      2.8
+     ],
+     "D1@Sketch2@SearSpring.Part": [
+      1.2,
+      1.4
+     ],
+     "D2@Sketch1@SearSpring.Part": [
+      2.4,
+      2.8
+     ],
+     "D2@Sketch2@SearSpring.Part": [
+      5.5,
+      9.4
+     ],
+     "D2@Sketch4@SearSpring.Part": [
+      1.2,
+      1.4
+     ],
+     "D3@Sketch1@SearSpring.Part": [
+      1.5,
+      2.1
+     ],
+     "D4@Sketch1@SearSpring.Part": [
+      1.2,
+      1.4
+     ],
+     "D4@Sketch2@SearSpring.Part": [
+      1.046885,
+      1.2364
+     ],
+     "D4@Sketch4@SearSpring.Part": [
+      0.520941,
+      0.7206
+     ]
+    }
+   },
+   "SliderBody_MidPlateV2": {
+    "added_features": [],
+    "dims_changed": {
+     "D10@Sketch19@SliderBody_MidPlateV2.Part": [
+      12.0,
+      12.25
+     ],
+     "D11@Sketch19@SliderBody_MidPlateV2.Part": [
+      8.0,
+      5.5
+     ],
+     "D12@Sketch19@SliderBody_MidPlateV2.Part": [
+      5.5,
+      null
+     ],
+     "D14@Sketch19@SliderBody_MidPlateV2.Part": [
+      10.4,
+      10.15
+     ],
+     "D15@Sketch19@SliderBody_MidPlateV2.Part": [
+      16.0,
+      18.5
+     ],
+     "D2@Sketch19@SliderBody_MidPlateV2.Part": [
+      3.0,
+      null
+     ],
+     "D5@Sketch19@SliderBody_MidPlateV2.Part": [
+      2.18,
+      null
+     ]
+    }
+   },
+   "SliderBody_OutPlateV2": {
+    "added_features": [],
+    "dims_changed": {
+     "D10@Sketch7@SliderBody_OutPlateV2.Part": [
+      12.0,
+      12.25
+     ],
+     "D11@Sketch7@SliderBody_OutPlateV2.Part": [
+      8.0,
+      5.5
+     ],
+     "D12@Sketch7@SliderBody_OutPlateV2.Part": [
+      5.5,
+      8.0
+     ],
+     "D14@Sketch7@SliderBody_OutPlateV2.Part": [
+      10.4,
+      10.15
+     ],
+     "D15@Sketch7@SliderBody_OutPlateV2.Part": [
+      16.0,
+      18.5
+     ],
+     "D5@Sketch7@SliderBody_OutPlateV2.Part": [
+      2.18,
+      1.93
+     ]
+    }
+   },
+   "SliderBody_MidPlate2": {
+    "added_features": [],
+    "dims_changed": {
+     "D10@Sketch10@SliderBody_MidPlate2.Part": [
+      12.0,
+      12.25
+     ],
+     "D11@Sketch10@SliderBody_MidPlate2.Part": [
+      8.0,
+      5.5
+     ],
+     "D12@Sketch10@SliderBody_MidPlate2.Part": [
+      5.5,
+      8.0
+     ],
+     "D14@Sketch10@SliderBody_MidPlate2.Part": [
+      10.4,
+      10.15
+     ],
+     "D15@Sketch10@SliderBody_MidPlate2.Part": [
+      16.0,
+      18.5
+     ],
+     "D5@Sketch10@SliderBody_MidPlate2.Part": [
+      2.18,
+      1.93
+     ]
+    }
+   }
+  }
+ },
+ "assembly": {
+  "file": "Assemblies/A. Slider.SLDASM",
+  "opened": "read-only, EditRebuild3, closed without saving",
+  "whats_wrong": [],
+  "mate_errors": 0,
+  "interference_Sear_or_SearSpring_mm3": {
+   "StopDowel3x24-4 (pin D) / SearSpring": 25.4253,
+   "Sear / SearSpring": 5.9235,
+   "SearSpring / SearStopSleeve": 2.4154,
+   "SearSpring / spacers A,B": "0.55-0.63 each",
+   "StopPin2x24-3 / SearSpring": 0.1935,
+   "Sear / 3x10 Dowel": 0.001
+  },
+  "why": "SearSpring-1 is placed by three distance mates to SliderBody_OutPlateV2-1, not on the pin: its coil stays at the OLD pin D, B(-208.0, 12.0) (world x -340.44, z 12.00) while the pin D dowel and spacers followed the hole to world x -342.94, z 12.25; the old SearStopSleeve and stop dowel are still in the assembly and the block/backer are not inserted. Updating A. Slider (spring mates +2.5 / +0.25 mm, sleeve and stop dowel out, block and backer in) is an assembly edit outside the approved five: question for Gabriel."
+ }
+}

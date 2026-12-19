@@ -1,8 +1,88 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-20, 2026-12-18/19)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-21, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 21 (2026-12-19, 20:55-): Gabriel's 12-19 ~20:55 "Yes, apply all" applied to his files; read-back matches the card; Part C on the saved CAD; the slider assembly still places the spring at the old pin (question)
+
+**Approved (Gabriel 12-19 ~20:55, "Yes, apply all (Recommended)"):** (1) Sear flat stop lug, (2) six slider plates pin D
+hole moved 2.5 mm, (3) two MidPlateV2 stop-dowel hole -> backer-bar slot, (4) sear spring stock 1.4 mm wire / OD 7 /
+3 turns (Amazon.fr B0CZYLVJ4M), (5) new printed Flexfill 98A block on a 2.5 mm 7075 bar. Option b (delete the stop-dowel
+hole in the other four plates) not chosen: those holes are untouched.
+
+**Applied (CAD).**
+- Backup first: `C:/Users/gabri/OneDrive/PX2/_archive/SEAR-CAD_s21_before_2026-12-19/` (the 7 files + A. Slider.SLDASM,
+  hashes checked equal to the originals). Inventory before = session 20's end (91 files identical).
+- Before copying, a full dimension diff, his file vs the checked copy, for each base part (`scratch/s21/dims_orig_wc.json`,
+  every display dimension of every feature): **only the card's features and values differ** (table below). External
+  references of the copies: the plates only to his `SliderBody_SlotMaster` (unchanged path), Sear / spring / MidPlate2 none.
+- The five base parts (Sear, SearSpring, SliderBody_MidPlateV2, SliderBody_OutPlateV2, SliderBody_MidPlate2) were
+  **byte-copied** from `scratch/s19/wc/` over his files (sha checked). The two mirror-stock parts were NOT copied (their
+  copies point at the scratch folder): his own `MirrorSliderBody_MidPlateV2` / `_OutPlateV2` were opened after their
+  parents, rebuilt and saved; their cylindrical faces (64 / 33) are identical to the checked mirror copies. (A first
+  rebuild with the parent not loaded kept the old body: closed without saving.) `StopBlock98A.SLDPRT` and
+  `BackerBar7075.SLDPRT` added to `Components/` as new files (backer given 7075-T6 (SN), 0.498 g; the block has no
+  SolidWorks material: printed Flexfill 98A). Not inserted in any assembly (not on the card).
+
+| part (his file, read back after save) | edited features / dimensions (before -> after) | volume (mm³) | rebuild errors |
+|---|---|---|---|
+| Sear | + 21 features: Sketch_StopLug (r 9.75 / 5.3, lug 12.0°, face 9.388°), Lug ±Y (5.25 / 3.5), Combine lug ±Y, six R1.0 lug fillets, Sketch_LugZone + one-contour common/combine, Sketch_FootR15 (R1.5) + Foot ±Y + combines; his 37 features unchanged | 476.055 + 471.473 (was 444.917 + 451.492) | 0 |
+| SearSpring | Sketch1 D3 1.5->2.1, D4 1.2->1.4, D1/D2 2.4->2.8; Sketch2 D1 1.2->1.4, D2 5.5->9.4, D4 1.0469->1.2364; Sketch4 D2 1.2->1.4, D4 0.5209->0.7206; Leg S1 D1/D19 1.2->1.4; Leg S2 D1 1.2->1.4, D19 2.4->2.8 | 164.517 (was 90.610) | 0 |
+| SliderBody_MidPlateV2 | Sketch19 D10 12->12.25, D11 8->5.5, D14 10.4->10.15, D15 16->18.5; stop-dowel arc (its Ø3 D2 and locating D5 / D12) deleted, backer slot in the same sketch | 12 690.677 (was 12 696.717) | 0 |
+| SliderBody_OutPlateV2 | Sketch7 D10 12->12.25, D11 8->5.5, D12 5.5->8.0, D14 10.4->10.15, D15 16->18.5, D5 2.18->1.93 (stop-dowel hole held in place) | 7 867.484 | 0 |
+| SliderBody_MidPlate2 | Sketch10, the same six values as OutPlateV2 | 8 125.048 | 0 |
+| MirrorSliderBody_MidPlateV2 / _OutPlateV2 | rebuilt from the edited parents | 12 690.677 / 7 867.484 | 0 |
+| StopBlock98A / BackerBar7075 (new) | — | 122.108 / 177.188 | 0 |
+
+**Sear mass 2.6626 g (7075-T6 (SN), 2810 kg/m³, measured from CAD)**: the card's 2.663 g. Spring 1.267 g (Alloy Steel).
+**Inventory after (`scratch/s21/inv_after.json`): 93 files; changed = exactly the 7 approved files, new = the 2 new
+parts; the other 84 identical** (size, mtime, sha). Record: `data/cad_snapshots/2026-12-19_SEAR-CAD.json` (classified).
+
+**Assembly read-back (A. Slider.SLDASM, opened read-only, EditRebuild3, closed without saving):** What's Wrong empty, no
+mate errors, all sear-area components resolved. Interference of Sear-1 and SearSpring-1 with the 33 parts whose box
+overlaps them: **SearSpring / pin D dowel 25.43 mm³, Sear / SearSpring 5.92, SearSpring / SearStopSleeve 2.42, SearSpring
+/ spacers 0.55-0.63 each, SearSpring / StopPin2x24-3 0.19**; Sear / 3x10 Dowel 0.001 (the nose dowel, coincident).
+Cause, measured: **SearSpring-1 is placed by three distance mates to SliderBody_OutPlateV2-1, not on the pin**: its coil
+stayed at the old pin place B(−208.0, 12.0) while the pin D dowel and both spacers followed the hole to B(−210.50, 12.25).
+The parts are as approved; the assembly placement (spring mates, the old SearStopSleeve and stop dowel still in, block and
+backer not inserted) is an A. Slider edit outside the five: **question for Gabriel**, card
+`docs/cards/SEAR-CAD_asm_spring.png`. Not improvised.
+
+### Part C: re-check on the CAD read-back (Gabriel's files as saved 12-19, session 21)
+
+The saved Sear, spring and plates are byte-identical to the copies that sessions 19-20 read back and analysed (sha
+`65772b22…` Sear = copy), so every read-back row of sessions 19-20 is a row on his saved files; nothing re-solved.
+
+| Row | Limit | Value | Verdict | Label |
+|---|---|---|---|---|
+| CAD state | the five approved edits only, zero errors, inventory | dimension diff = card; 0 errors in 9 files; 7 changed + 2 new of 93, 84 identical | done | CAD |
+| Assembly, parts | no mate errors | What's Wrong empty, 0 mate errors | pass | CAD |
+| Assembly clearances, latched | no new interference | spring 25.4 / 5.9 / 2.4 mm³ overlaps from its un-moved placement (above); the parts' own clearances, drawn in place: coil to trigger sweep 0.235 (>= 0.2), lug swing to Tensioner 1.18 / nut sweep 0.327 / S1 leg 0.89 / trigger 4.42 mm (>= 0.3), pin D hole >= 3.85 mm to every plate outline, backer slot 3.28 mm | parts pass (simulated 2D on the read-back); **assembly placement open: question** | simulated 2D / CAD |
+| Stop: energy ratio at 98A's soft end (42.3 MPa) | >= 1.25 | 1.31 (408 N) / 1.58 (600 N); strain 0.349 / 0.460 (<= 0.40 / 0.60); deepest −45.4° at 600 N, 3.1° of room left | pass, margin 5 % (needs E_c >= 40.3 MPa: Part D 0b) | simulated (law, estimate) |
+| Stop lug 3D FE on the read-back, stiffest 98A | u <= 0.85 | Gent 111 MPa: u 0.57 / 0.60 (408 / 600 N); secant 200 MPa: 0.77 / **0.82** (converged +0.8 %); foot u <= 0.74 | pass, margin 3.9 % at the worst corner | simulated (CalculiX) |
+| S12 (pivot bore under the stop, read-back FE) | 369.8 / 460 MPa | 161-305 MPa over the four cases (u <= 0.66); the global peak 266-387 MPa sits on the layer step at the root of his unchanged axle lug (singular, h-dependent) | pass on the bore; axle-lug step reported, his geometry | simulated |
+| S12 at the latch | 460 | 275.4 MPa (u 0.60), latch geometry (nose, lobe) unchanged | pass, unchanged | simulated |
+| Backer bar bending | 369.8 / 460 | stiffest 200 MPa: 294 / 387 MPa (u 0.79 / 0.84) | pass | hand |
+| Latch twin at the new spring | >= 300 draws, failure bound | 0 no-latch in 300 draws (95 % bound 1.0 %), corners 0/30; case by case vs s −14.0: pull <= 0.03 N, break <= 0.002° | pass | simulated (twin) |
+| Spring cocking balance | >= 1.5 | 1.63 nominal; 1.48 worst corner, >= 1.5 when the latch closing is >= 40.5 N·mm (today's band 38.2-43.1); wire <= 0.48 Rm (<= 0.58) | pass nominal; worst corner by the bench check (Part D 8) | assumed data, simulated geometry |
+| hook_fe | — | void (option zero, session 10: no hook) | — | — |
+| Drop / jar-off, safety off | reported | 151 g nominal, 133 g at the Wide floor: trigger halves unchanged and the pull floor moved <= 0.03 N at the new spring | reported, unchanged; the safety blocks the trigger | hand (`hand_a7.json`) + simulated pull |
+
+### Part D additions (session 21, for the approved design)
+
+The sear-sleeve items of Part D 1 and 3 (session 11) are replaced by the block (the round sleeve leaves the sear stop).
+7. **Test 0b, the 98A reel:** a 10 x 10 x 4 mm coupon printed with the block's settings, squeezed to 20 % on the bench:
+   **E_c >= 40.3 MPa** (the soft-end ratio x1.25 needs it; Gent soft end 42.3) and <= 200 MPa (the lug FE's stiff end).
+   Outside: another 98A reel or print setting, re-measured.
+8. **Spring cocking check (kitchen scale):** the stock spring on pin D, sear at the latch: the torque the sear spring gives
+   at the nose >= 1.5 x the latch closing (40.5-43.1 N·mm band). A spring that gives less: the next stock spring up.
+9. **Block and backer fit:** the 7075 bar slides into both plate slots by hand (0.05 mm fit), no rock; the printed block
+   seats on the bar and the lug's face meets it over r 6.0-9.75 (marking blue on the face, >= 80 % contact). The bar's
+   length (18.9 mm assumed) is cut to the measured stack.
+10. **First 20 shots at 100-300 N:** block thickness within 0.1 mm of new after 1 min, no cut where the face meets it; the
+   lug's foot (R1.5) and nose-arm corner free of marks. **Machining note:** the lug foot R1.5 (Ø3 end mill) and the six R1.0
+   lug fillets (Ø2) as drawn; at the centre/cheek layer steps a bull-nose cutter >= R0.25.
 
 ## Session 20 (2026-12-19, 19:34-): the lug zone made one contour on the Sear copy (cheek takes the centre's material, R1.5 foot through both layers); read-back FE: foot u 0.52-0.70, the old step behind the lug gone; spring, block and backer drawn on copies; latch towards 300 draws
 
@@ -1735,6 +1815,18 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+- **Session 21: his five base parts byte-copied from the checked working copies, not re-drawn feature by feature in his
+  files.** The copies were made from his unchanged files (inventory identical sessions 19-21) and the full dimension diff
+  shows only the card's edits; re-drawing would risk a value different from what was checked. The two mirror parts were
+  rebuilt in place instead (their copies point at the scratch folder). Alternative (redo each feature on his files) rejected.
+- **Session 21: the slider assembly not edited.** Its spring sits on three distance mates, so it did not follow pin D;
+  moving it, taking out the round sleeve and stop dowel and inserting the block and bar changes A. Slider, which was not
+  among the five approved files. Asked instead (card `docs/cards/SEAR-CAD_asm_spring.png`).
+- **Session 21: no new STL export pack.** The twin's sear rows read the read-back files in `docs/sear_cad/`
+  (`sear_rb_s20*.json`, `flatface_fe_s19.json`, `latch_rows.json`), taken from files byte-identical to his saved ones; the
+  record of the edits is `data/cad_snapshots/2026-12-19_SEAR-CAD.json`. A mesh pack in pose waits for the assembly answer
+  (the spring's pose is wrong there today).
+
 - **Session 20: one contour by letting the cheek take the centre plate's material in the lug zone** (the twin's
   tooth-box rule), not by cutting the cheek back to the centre nor by filling the centre out to the cheek. Cutting the
   cheek removes his nose-arm and flank material (weaker, and the nose dowel sits in that arm); filling the centre would
@@ -2697,6 +2789,17 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 21 (ready). Done: the five approved edits applied to his files (backup `PX2/_archive/SEAR-CAD_s21_before_2026-12-19/`),
+read-back = card, 0 errors, inventory 7 changed + 2 new, Sear 2.663 g, Part C and Part D above.
+**Open question for Gabriel (card `docs/cards/SEAR-CAD_asm_spring.png`):** may A. Slider.SLDASM be updated so the
+assembly matches the parts: SearSpring-1's three distance mates to SliderBody_OutPlateV2-1 replaced by a concentric to
+the pin D dowel (+ the existing face distance), SearStopSleeve-1 and its stop dowel suppressed, StopBlock98A and
+BackerBar7075 inserted (bar in the two MidPlateV2 slots, block on the bar, face on the lug)? On a yes: backup of
+A. Slider first, then those edits only, interference latched and over the swing (the spring legs' installed angle 192°),
+backer length from the assembly, then an STL pack if the twin's viewer should show the new sear.
+The five questions: 1 moot (no pad, decision 2); 2 and 3 yes (12-19, and the 12-19 ~20:55 "apply all"); 4 yes (12-18);
+5 no anodising (12-18 / 12-19).
 
 Session 20 (parked: needs_human, card `docs/cards/SEAR-CAD_edits.png`). Done: one-contour edit + R1.5 foot on the Sear
 copy, read-back, four read-back FE cases all u <= 0.838 (`flatface_fe_s19.json` runs `*_s20`), spring copy, block and
