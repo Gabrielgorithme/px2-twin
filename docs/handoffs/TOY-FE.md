@@ -258,7 +258,8 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
 
 **Rework runs, 12-19 18:33-20:15 (decisions 15 and 16), one pytest at a time:** `ws_v/a/test_va_black.py` 4 passed;
 `test_toy_lever.py` 3 passed; `test_toy_perf.py` 2 passed; `tests/test_line_endings.py` 4 passed; `test_toy_fe.py`
-5 passed (exit 0); `test_perf.py` and `test_fe_tex.py` passed (no failure listed; fe_tex re-run with JUnit). This
+5 passed (exit 0); `test_perf.py` and `test_fe_tex.py` ran with no failure listed in the chain run's tail; the fe_tex re-run reached
+16 of 17 passed before it was stopped at the session's time ceiling. This
 worktree's p2_sized/p2_pick caches were cold (p2_sized took about 38 min); the missing cache files for the same keys
 (65625bab..., 993d13eb...) were copied from `wt2/merge/scratch/twin_cache` into this worktree's `scratch/`.
 
