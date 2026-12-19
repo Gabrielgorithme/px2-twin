@@ -65,7 +65,11 @@ def main(where: str = "winder", h_peak: float = 0.08) -> dict:
                nut_ball_values_MPa=(r.get("not_converged") or [{}])[0].get("values_MPa"),
                warnings=r.get("warnings"), old=OLD)
     print(json.dumps(out, indent=1, default=str), flush=True)
-    OUT.write_text(json.dumps(out, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
+    allr = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    if "key" in allr:  # first layout: one run
+        allr = {"midplate2_1219_bush": allr}
+    allr[slot] = out
+    OUT.write_text(json.dumps(allr, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
     del r
     gc.collect()
     return out
