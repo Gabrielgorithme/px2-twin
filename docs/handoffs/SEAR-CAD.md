@@ -4,7 +4,7 @@ Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). 
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
 
-## Session 19 (2026-12-19, 17:26-): lug root rounded R 1.0 (twin: u 0.71 at Gent stiff 408 N, 1.01 at secant stiff 600 N, converged); six slider plates and the sear drawn on working copies (zero rebuild errors, his 91 files unchanged); the read-back FE peaks on a centre/cheek layer step (singular) and the drawn foot reads u ~1.0 at Gent stiff 408 N: one contour + a fuller foot next; latch at the new spring 173 of 300 draws, 0 no-latch
+## Session 19 (2026-12-19, 17:26-): lug root rounded R 1.0 (twin: u 0.71 at Gent stiff 408 N, 1.01 at secant stiff 600 N, converged); six slider plates and the sear drawn on working copies (zero rebuild errors, his 91 files unchanged); the read-back FE peaks on a centre/cheek layer step (singular) and the drawn foot reads u ~1.0 at Gent stiff 408 N: one contour + a fuller foot next; latch at the new spring 189 of 300 draws, 0 no-latch
 
 **Nothing of Gabriel's was saved or changed** (inventory of his 91 CAD files by size, mtime and hash identical before
 and after: `scratch/s19/inv.py`; only SolidWorks lock files `~$` came and went). A. Slider was opened read-only once to
@@ -105,14 +105,17 @@ Next session, on the copy: one contour across the layers (CheekSketch vs Sketch1
 twin's 0.25 mm bulge in front of the face below r 6 (material at r < 6 never meets the block, r >= 6; session 19's
 r 5.4-6.0 fillet piece cleared the nut sweep by 1.32, the Tensioner by 1.20 mm) or a larger root radius (R 1.5 reaches
 the face at r 6.2: the block's inner corner then needs a 0.25 mm chamfer, ratio cost negligible); then the read-back FE
-of all four cases, converged at the foot.
+of all four cases, converged at the foot. Checked 19:22 (`scratch/s19/foot_fill.py`, simulated 2D): filling his foot to the twin's
+outline (the geometry of the converged twin rows) adds 0.353 mm² on the cheek, 0.183 mm² on the centre, at r 4.5-5.83,
+and that material swept +3.5 to −48.5 deg clears the nut sweep by 1.75, the Tensioner 5.42, the S1 leg 2.20, the
+flanking plates' outline 3.00 mm (rule 0.3): the fill is free.
 
 **5. Latch twin at the new spring (s −10.1, latch 43.1 N·mm; rows copied from session 18's worktree w1, resumed
-here; `latch_cad.py run ... 4`, rows in `audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored).** 409 cases: nominal
-triple, 30 corners, **173 Wide draws x 2 loads (517 N μ 0.05 / 0.30)**: **0 no-latch** (95 % upper bound 1.7 % at 173
+here; `latch_cad.py run ... 4`, rows in `audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored).** 442 cases (stopped 19:23): nominal
+triple, 30 corners, **189 Wide draws (0-188) x 2 loads (517 N μ 0.05 / 0.30)**: **0 no-latch** (95 % upper bound 1.6 % at 189
 draws; 1.0 % at 300); 2 fail-to-release at μ 0.30 dry (draws 96 and 154), **identical at s −14.0** (the dry friction
 lock covered by the lubrication decision, session 8). Against s −14.0 case by case: pull <= 0.03 N, break <= 0.0024
-deg, hold 0.0 deg (simulated). The run continues (done cases skipped); 127 draws left (≈ 1.7 h).
+deg, hold 0.0 deg (simulated). Resumable (done cases skipped); 111 draws left (≈ 1.5 h).
 
 ## Session 18 (2026-12-19, 15:15-): coil moved 2.5 mm + stiffer stock spring (Gabriel 12-19 ~15:20): the real flat stop with a 98A block holds 1.31 / 1.58 of the shot at 98A's softest; spring, room, walls and latch (190 cases) pass; the 3D FE shows the new lug's root governs (u 1.48-1.57 with the drawn sharp corner at 111 MPa); rounded-corner FE, the 300 draws and the CAD handed over
 
@@ -2578,9 +2581,9 @@ Session 19 (continue). **Files outside git** (scratch is ignored): the CAD worki
 `C:\PX2work\wt2\w3\scratch\s19\wc\` (Sear, SliderBody_MidPlateV2, MirrorSliderBody_MidPlateV2, SliderBody_OutPlateV2,
 MirrorSliderBody_OutPlateV2, SliderBody_MidPlate2, SearSpring unchanged; the two Mirror copies reference the copies in
 that folder: copy the folder whole), the inventory script `scratch/s19/inv.py` with `inv_before.json`, the latch rows
-in `C:/PX2work/wt2/w3/audit_out/sear_cad/rows_d2_7075.jsonl` (426 s −10.1 cases at 19:06). Done: rounded-root FE (R 1.0, `flatface_fe_s18.json` `*_r10`), six plate copies and the sear copy
+in `C:/PX2work/wt2/w3/audit_out/sear_cad/rows_d2_7075.jsonl` (442 s −10.1 cases, stopped 19:23). Done: rounded-root FE (R 1.0, `flatface_fe_s18.json` `*_r10`), six plate copies and the sear copy
 (`scratch/s19/wc/`, zero errors, his files unchanged), read-back rows (`sear_rb_s19.json`), read-back FE driver
-(`flatface_fe_s19.py`), latch 173 of 300 draws. Left, in order:
+(`flatface_fe_s19.py`), latch 189 of 300 draws. Left, in order:
 1. **Make the lug zone one contour across the two layers on the Sear copy AND fill the face's foot (the drawn foot reads u ~1.0 at Gent stiff 408 N: session 19 section 4), then the read-back FE.** The read-back FE
    of session 19 peaks on the centre/cheek joint where his two outlines differ (section 4 of session 19): behind the
    lug (B(−193.56, 19.02) = Sear part (−1.41, −9.51): the cheek proud of a cut-back centre, up to 0.63 mm; checked
@@ -2595,7 +2598,7 @@ in `C:/PX2work/wt2/w3/audit_out/sear_cad/rows_d2_7075.jsonl` (426 s −10.1 case
    is real on the drawn part and u > 0.85 at the secant stiff end: the simplest fix is geometric, on the copy: let the
    cheek_m follow the centre layer's outline behind the lug (one contour, no step) or add an R 0.5 break on the step;
    re-read and re-run. State the band that passes (u <= 0.85) as the row; do not lower 0.85.
-2. **Latch run, 127 draws left** (resumable, done cases skipped; rows in this worktree's
+2. **Latch run, 111 draws left** (resumable, done cases skipped; rows in this worktree's
    `audit_out/sear_cad/rows_d2_7075.jsonl`, copy them if the worktree changes):
    `python docs/sear_cad/latch_cad.py run "nom:l2cad_v-0.52_c2.8_s-10.1:-0.95+corners:l2cad_v-0.52_c2.8_s-10.1:-0.95+wmc:l2cad_v-0.52_c2.8_s-10.1:-0.95:0-300" 4`,
    then `latch_cad.py table` and `scratch/s18/latchcmp.py`.
