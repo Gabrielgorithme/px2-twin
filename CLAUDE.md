@@ -7,7 +7,7 @@ Public repository for PX2, Gabriel's pistol-scale reverse-draw compound crossbow
 - Never post, send or publish anything, anywhere.
 
 ## Read first
-1. `run2/DESIGN_LOCK.md`: Gabriel's decisions, the hard limits, the SolidWorks rules.
+1. `run2/DESIGN_LOCK.md`: Gabriel's decisions, the hard limits, the SolidWorks rules. Read it in full, then each section file in `run2/lock/` that its index names for what your task touches.
 2. `AGENT_GUIDE.md`: frame B, the three-layer state, where each simulator lives.
 3. `docs/established/` once it exists: what each finished Run 2 task established, one short audited file per task.
 4. `ops/NORTH_STAR.md`: what Gabriel wants from the project, for the spirit. Where it and the design lock differ, the lock is newer and wins.

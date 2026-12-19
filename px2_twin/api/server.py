@@ -597,17 +597,22 @@ def _fe_files_signature() -> tuple:
     """Size and mtime of every field file, manifest and moving texture, and of the meshes' index (a re-exported field
     changes the key; TWIN-SPEED: every file /api/fe_fields reads or stamps into a ?k= URL, .f32/.u16/.u32 and the
     top-level moving textures included). Stat-ing the ~480 files takes 0.3-0.4 s on a loaded PC, so the signature is
-    re-read at most every 10 s."""
+    re-read at most every 10 s. TWIN-FE-CACHE: the signature starts with the resolved fields and meshes folders, and
+    the 10 s memo is only reused for the same folders, so a folder switch (FE_FIELDS_DIR or MESHES_DIR re-pointed)
+    re-reads at once and never keys an answer built from the other folder's fields."""
     import time
 
-    from px2_twin.twin.fe_fields import FE_FIELDS_DIR, MESHES_DIR
+    from px2_twin.twin import fe_fields as _fef
 
+    fe_dir, mesh_dir = Path(_fef.FE_FIELDS_DIR), Path(_fef.MESHES_DIR)
+    dirs = (str(fe_dir.resolve()), str(mesh_dir.resolve()))
     now = time.monotonic()
-    if _FE_SIG[1] is None or now - _FE_SIG[0] > 10.0:
-        files = [f for f in (*FE_FIELDS_DIR.glob("*/*"), *FE_FIELDS_DIR.glob("*/px2_*/*"), *FE_FIELDS_DIR.glob("*")) if f.is_file()]  # TWIN-FE-PICK: mesh-set variants
-        if (MESHES_DIR / "index.json").is_file():
-            files.append(MESHES_DIR / "index.json")
-        _FE_SIG[1] = tuple(sorted((f.name, f.parent.name, st.st_size, st.st_mtime_ns) for f in files for st in (f.stat(),)))
+    if _FE_SIG[1] is None or _FE_SIG[1][0] != dirs or now - _FE_SIG[0] > 10.0:
+        files = [f for f in (*fe_dir.glob("*/*"), *fe_dir.glob("*/px2_*/*"), *fe_dir.glob("*")) if f.is_file()]  # TWIN-FE-PICK: mesh-set variants
+        if (mesh_dir / "index.json").is_file():
+            files.append(mesh_dir / "index.json")
+        _FE_SIG[1] = (dirs, tuple(sorted((f.name, f.parent.name, st.st_size, st.st_mtime_ns)
+                                         for f in files for st in (f.stat(),))))
         _FE_SIG[0] = now
     return _FE_SIG[1]
 

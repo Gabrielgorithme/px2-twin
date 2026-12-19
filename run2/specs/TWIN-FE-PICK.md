@@ -9,11 +9,14 @@ px2_2026-12-14. Result on main:
 - `px2_twin/web/3d/test_perf.py:257` (`res["pass"]`) fails: its feActive / synActive part fails for
   SliderBody_MidPlateV2#1.
 - `px2_twin/web/3d/test_fe_tex.py` fails (`fdMid` undefined, an `attrU` error).
-Both tests run on build=p2_pick. The coordinator's decision: do **not** move the tests to p2_sized, which would hide a
+- `px2_twin/web/3d/ws_v/a/test_va_black.py::test_accuracy_tag` fails (added 12-19): acc_check.js's active FE entry on
+  p2_pick is `stale` (MirrorLeftCam#1), so no FE colours are drawn and the tagged field gets no tree / panel / legend
+  title mark (`tree_name_mark`, `panel_name_mark`, `legend_title_mark` all false).
+All three tests run on build=p2_pick. The coordinator's decision: do **not** move the tests to p2_sized, which would hide a
 real viewer bug. Fix the twin. Scratch worktree with the reproduction: `C:\PX2work\wt_coord\red-perf`.
 
 ## Job
-1. **Reproduce** both failures on main and list which of the 91 fields are stale on p2_pick and fresh on p2_sized.
+1. **Reproduce** the three failures on main and list which of the 91 fields are stale on p2_pick and fresh on p2_sized.
 2. **Make the fields show on p2_pick, honestly.** Never show a field on a mesh it was not solved for or mapped onto.
    In order of preference:
    - (a) Bring p2_pick onto px2_2026-12-17 if p2_pick's parts match it. Read LIMB-TWIN decisions 10 and 15 first:
@@ -25,7 +28,8 @@ real viewer bug. Fix the twin. Scratch worktree with the reproduction: `C:\PX2wo
      the rigid 12-14 to 12-17 per-part fits LIMB-TWIN already measured (its placement table), for parts that are the
      same on both sets. Fields on parts that really differ between the sets (limb, sear, trigger, the six moved
      studies of decision 17, ...) stay stale on p2_pick, listed with the reason.
-3. **No test edits, no threshold changes.** If the tests cannot pass honestly (for example MidPlateV2's field cannot be
+3. **No test edits, no threshold changes.** `test_perf.py`, `test_fe_tex.py` and `ws_v/a/test_va_black.py` must pass on
+   p2_pick unchanged. If the tests cannot pass honestly (for example MidPlateV2's field cannot be
    placed on the 12-14 mesh within its fit residual), stop with `needs_human`, the numbers and one cheap picture.
 4. p2_sized's view, fields and checks unchanged; twin look unchanged (locked since 12-09).
 
