@@ -35,6 +35,7 @@ from docs.sear_cad import tooth3d_s10 as T  # noqa: E402
 
 PS, NOSE, AXLE = T.PS, T.NOSE, T.AXLE
 LOCK_A = (PS[0] - 2.51, PS[1] - 2.98)            # "LockPin optionA sketch" (D: 2.51 / 2.98 mm from the pivot)
+STRIP = __import__('os').environ.get('SEARCAD_RB_STRIP', 'fill')   # 'fill' (session 10's one contour) or 'keep' (0.19 ledge)
 STEP_R = float(__import__('os').environ.get('SEARCAD_RB_STEP_R', '0.25'))   # 0 = sharp (first run)
 CKPT = ROOT / "scratch" / "searcad_tooth3d_rb_ckpt.json"
 OUT = HERE / "tooth3d_rb.json"
@@ -47,6 +48,8 @@ def profiles():
     prof = json.loads((ROOT / "docs" / "sear_chk" / "cad_profiles.json").read_text())["plates"]
     pk = Polygon(prof["cheek_m"]["exterior"]).buffer(0)
     pc = Polygon(prof["centre"]["exterior"]).buffer(0)
+    if STRIP == "fill":                                # the 0.19 mm ledge filled: cheek layer to the centre's line in
+        pk = pk.union(pc.difference(pk).intersection(box(*T.TOOTH_BOX))).buffer(0)   # the tooth box (tooth3d_s10)
     pk = max(getattr(pk, "geoms", [pk]), key=lambda q: q.area).simplify(0.004, preserve_topology=True)
     gap = pk.difference(pc).buffer(-0.02, 4).buffer(0.02, 4)
     pcl = pk.difference(gap).buffer(0)
@@ -225,12 +228,12 @@ def case():
     L = loads()
     c, _ = T.case("cad", L)
     c["name"] = "searcad_tooth3d_rb"
-    c["geometry"] = {"py": "docs.sear_cad.tooth3d_rb:geo", "args": {}, "cache_tag": f"rb_v4_R{STEP_R}_" + __import__("os").environ.get("SEARCAD_RB_MODE", "loft")}
+    c["geometry"] = {"py": "docs.sear_cad.tooth3d_rb:geo", "args": {}, "cache_tag": f"rb_v5_R{STEP_R}_{STRIP}_" + __import__("os").environ.get("SEARCAD_RB_MODE", "loft")}
     cy = lambda cc, r, y0, y1, tol=0.03: {**fe.cyl([cc[0], 0.0, cc[1]], [0, 1, 0], r, tol=tol),
                                           "box": [[cc[0] - r - 0.5, y0 - 0.01, cc[1] - r - 0.5], [cc[0] + r + 0.5, y1 + 0.01, cc[1] + r + 0.5]]}
     c["loads"][-1] = fe.bearing(cy(LOCK_A, 0.75, 0.0, 5.25), [float(L["F_lock"][0]), 0.0, float(L["F_lock"][1])])
-    c["refine"] = c["refine"] + [dict(at=[PS[0], 2.6, PS[1]], r=2.2, h=0.25),
-                                 dict(at=[LOCK_A[0], 2.6, LOCK_A[1]], r=1.4, h=0.3)]
+    c["refine"] = c["refine"] + [dict(at=[PS[0], 2.6, PS[1]], r=2.2, h=0.4),
+                                 dict(at=[LOCK_A[0], 2.6, LOCK_A[1]], r=1.4, h=0.45)]
     return c, L
 
 
@@ -271,14 +274,14 @@ def main():
     c, L = case()
     print("loads", json.dumps({k: (np.round(x, 2).tolist() if isinstance(x, list) else round(x, 4) if isinstance(x, float) else x)
                                for k, x in L.items()}), flush=True)
-    r = fe.checkpoint_solve(CKPT, f"rb_R{STEP_R}", c, where="winder", post_fn=post, timeout_s=3600.0)
+    r = fe.checkpoint_solve(CKPT, f"rb_R{STEP_R}_{STRIP}", c, where="winder", post_fn=post, timeout_s=3600.0)
     p = r.get("checkpoint_post") or post(r)
     F = T.F_TOTAL
     p["per_N_of_total_stop_force"] = {k: round(p[f"{k}_vm_MPa"] / F, 4) for k in ("tooth", "bore", "bore_off_split_edge", "lock_hole", "step")}
     p["per_N_tooth_tension"] = round(p["tooth_max_tension_MPa"] / F, 4)
     out = {"_labels": "geometry measured (CAD as saved 12-19); loads simulated (ring law, R2 law at the 7075 energy) and "
                       "assumed (split, cosine bearing, inertia shares); stresses simulated (CalculiX C3D10, tools/fe adaptive)",
-           "state": T.STATE, "F_total_N": F, "lock_pin": LOCK_A, "step_fillet_R": STEP_R, "loads": L, **p,
+           "state": T.STATE, "F_total_N": F, "lock_pin": LOCK_A, "step_fillet_R": STEP_R, "ledge": STRIP, "loads": L, **p,
            "session10_same_state": {"tooth_vm_MPa": 657.2, "per_N": 0.4656, "bore_vm_MPa_coarse": 451.4,
                                     "lock_old_hole_vm_MPa": 413.6}}
     OUT.write_text(json.dumps(out, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")

@@ -1,8 +1,36 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-10, 2026-12-18)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-11, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 11 (2026-12-19, 08:57-): Gabriel's 12-19 "yes to both" applied to his Sear.SLDPRT; Part C on the read-back
+
+**Applied (Gabriel 12-19: option zero; sear as on the working copy; trigger halves unchanged; sear-sleeve window 54.3-65 MPa;
+backup first; no anodising; release greased).**
+- Backup: `C:/PX2work/_archive/cad_backup_2026-12-19_SEAR-CAD_Sear.zip` (his Sear.SLDPRT, sha256 963c575f…, testzip
+  clean). Inventory before = session 10's (91 files, identical).
+- What was applied, checked feature by feature in SolidWorks: the working copy (`w2/scratch/s10/wc/Sear.SLDPRT`, copied
+  to `scratch/s11/wc/`) is his 15 features **plus exactly the approved 8** (Combine plates, Split at sear mid plane,
+  Pivot boss ±Y sketch + boss, LockPin optionA sketch + Cut-LockPin optionA) and the two Ø1.5 circles removed from
+  Sketch1 / CheekSketch. It was copied over his file, opened, and the two boss sketches made fully defined (they were
+  under-defined on the copy; +Y by `sketch_define`, −Y by hand with the same relations, since the helper took the
+  mirrored cheek's face for a master: centre on the origin, Ø6 and Ø3), then saved. Geometry unchanged by that
+  (half volumes **451.492 / 444.917 mm³** before and after), **zero rebuild errors**, mass **2.519 g**, **7075-T6 (SN)**.
+  Sketch3 is under-defined in his original too: left as it is (only what agents touched is fixed).
+- Inventory after: **only `Components/Sear.SLDPRT` changed** (sha 963c575f… → 23837202…); the other 90 files identical.
+  TriggerLeft / TriggerRight, the sleeve, the frame: untouched.
+- `docs/trigger_hw/bench_sheet.md` test 0b: **sear sleeve 54.3-65 MPa** (approach 0.42-0.37 mm at 100 N), nut sleeve
+  unchanged 54.3-143.5; a reel reading 65-143.5 prints the nut sleeve only.
+
+**Assembly read-back (PX2.SLDASM, config Load, opened, `EditRebuild3`, closed without saving; CAD):** What's Wrong
+empty; Sear-1 fully constrained, no mate errors. Interference of Sear-1 with the 32 parts whose box overlaps it: only
+**Sear-SearSpring 0.104 mm³**, the designed leg-S1 preload already logged by SEAR-BUSH (`2026-12-16_SEAR-BUSH.json`
+"pre-existing / designed": 0.104), and the nose dowel in its hole (coincident faces, 0 volume). Clear of both trigger
+halves, the sleeve, the frame plates, the nut, the roller and the washers (the Ø6 × 0.18 bosses do not reach the
+washers). Over the swing: the bosses are round the pivot axis and the lock-pin hole is inside the outline, so SEAR-BUSH's
+3D sweep (−34…+4.8°) is unchanged. The rebuild moved the nine SearNeedles 0.078 mm (not saved; they settle when the
+assembly is next opened).
 
 ## Session 10 (2026-12-18, 20:51-): option zero answers it: Gabriel's existing sleeve stop holds the two-half 7075 sear, with a soft sleeve
 
