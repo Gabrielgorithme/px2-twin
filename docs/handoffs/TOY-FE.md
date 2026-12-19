@@ -221,26 +221,20 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
 
 ## Next steps
 
-Rework session of 12-18/19 (after the merge with main at 77c49728, LIMB-TWIN). Done and committed:
-- main merged again (clean); `pyFixed` fixes the exact-tie rounding (Decision 11): the scales comparison of
-  `test_toy_fe.py::test_toy_fe` passed on the merged tree (it fails later, at the peaks, before this fix of the bound);
-- the moving peak bound restated with its new candidates-equal-mesh check (Decision 12): measured on the merged tree,
-  worst 0.199 (MidPlateV2) and 0.040 (OutPlateV2), candidates = every held vertex at both worst samples;
-- `tests/test_line_endings.py`: 4 passed.
-
-Left (tests only, no code known to be wrong):
-1. `px2_twin/web/3d/test_toy_fe.py` once complete: its Play section (4) has not run on the merged tree yet (sections 1-3
-   ran; 3 now passes with the restated bound by the numbers above).
-2. `px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest` FAILS on the merged tree with warm caches too (12-19
-   01:47, run alone; the file's other 12 tests passed, `test_export_all_idempotent_and_never_solves` 1274 s):
-   `fe_check.js:1067` reads `fdMid.attrU` of undefined, i.e. `fe.data.get(fe.state["SliderBody_MidPlateV2#1"].id)` is
-   empty after section 2's wait (frame_time_off 1.36 s per frame on SwiftShader, before_2 at 30 s). So it is not a cold
-   cache. To find first: does main alone (77c49728) pass this test? TOY-FE's fe_stress.js changes are guarded by
-   `this.live` (null outside Play) plus `shownData()` (new, unused by fe_check); LIMB-TWIN changed the MidPlateV2 field to
-   the 12-17 solve (37470a4b, display mesh, split coarse moving textures). If main fails too, it is not TOY-FE's; if
-   main passes, bisect TOY-FE's fe_stress.js hunks (weakMax's `this.live` read, scaleFor, paint) on this one test.
-3. `px2_twin/web/3d/test_perf.py`: not rerun. Its `pass: false` in the orchestrator's run came with every printed
-   counter inside its limit; rerun alone with warm caches first.
+Continuation of 12-19 (01:48). Item 2 of the previous list is settled: the two red browser tests are main's, not
+TOY-FE's.
+- On this tree `discover_fe_fields(build="p2_pick")` marks **91 of 91** fields stale, `build="p2_sized"` **0 of 91**
+  (measured 12-19 01:52). LIMB-TWIN moved only p2_sized to mesh set px2_2026-12-17; the viewer skips stale fields, so
+  on p2_pick `fe.data` holds no SliderBody_MidPlateV2#1 field: that is the `fdMid.attrU` error of
+  `test_fe_tex.py::test_fe_tex_browser_selftest`, and the feActive/synActive part of
+  `test_perf.py::test_perf_harness_desktop_and_phone`. Both tests run on build=p2_pick.
+- The coordinator reproduced both failures on main alone and queued **TWIN-FE-PICK** (run2/specs/TWIN-FE-PICK.md,
+  12-19: "fix the twin, not the tests"). TOY-FE's only server change adds a `field_kind` key to the catalogue entry; it
+  does not touch `stale`. TOY-FE's fe_stress.js hunks run only with `this.live` set (Play) and p2_pick fields never
+  reach them while stale.
+- So these two tests go green on this branch once TWIN-FE-PICK is merged into main and main into this branch; no
+  TOY-FE code change is expected. Everything TOY-FE itself checks runs on p2_sized (`test_toy_fe.py`), results in the
+  session's closing block.
 
 Warm the caches before any browser test (cold after a merge, in this worktree's `scratch/twin_cache`): start a server
 (`python -m uvicorn px2_twin.api.server:app --port <p>`), poll `/api/twin/run_info?build=p2_sized` and `p2_pick` until
