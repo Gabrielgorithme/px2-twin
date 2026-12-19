@@ -608,7 +608,7 @@ def _fe_files_signature() -> tuple:
     dirs = (str(fe_dir.resolve()), str(mesh_dir.resolve()))
     now = time.monotonic()
     if _FE_SIG[1] is None or _FE_SIG[1][0] != dirs or now - _FE_SIG[0] > 10.0:
-        files = [f for f in (*fe_dir.glob("*/*"), *fe_dir.glob("*")) if f.is_file()]
+        files = [f for f in (*fe_dir.glob("*/*"), *fe_dir.glob("*/px2_*/*"), *fe_dir.glob("*")) if f.is_file()]  # TWIN-FE-PICK: mesh-set variants
         if (mesh_dir / "index.json").is_file():
             files.append(mesh_dir / "index.json")
         _FE_SIG[1] = (dirs, tuple(sorted((f.name, f.parent.name, st.st_size, st.st_mtime_ns)
