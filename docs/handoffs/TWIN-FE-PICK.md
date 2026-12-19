@@ -72,6 +72,15 @@ each mapped onto its own build's mesh.
    the public path guard already allows that depth and still refuses `_` folders. A variant is used only when its glb
    hash equals the active set's, so a later 12-14 GLB change makes it stale again rather than wrong.
 5. No test edited, no threshold changed, build not switched. New test: `tests/test_fe_pick.py`.
+6. **The self-test's moving-bytes lookup reads the viewer's own key (session 2).** The only real failure left on warm
+   caches was `moving.lite_ok` with `moving_lite_ratio` 0: the self-check section 9f found no moving file set at all.
+   Cause, in main's viewer code and not in the field: LIMB-TWIN (58de2143) put `coarse2` into `fe_stress.js`'s
+   moving-texture cache key, and fe_check.js 9f still built the old key without it, so the lookup missed on every build
+   (p2_sized's split coarse files included). Fix: one function `mvSetKey(urls)` in `fe_stress.js`, used by the cache
+   and, through `fe.mvSetKey`, by 9f. The coarse2 slot is written only when the coarse texture is split, so an unsplit
+   set (p2_pick's 12-14 MidPlateV2) keeps its pre-LIMB-TWIN key. Alternatives: patch only the 9f string (two places
+   that can drift apart again), or only the cache key (fixes p2_pick, leaves p2_sized's lookup broken). No assertion,
+   threshold or ratio in the check changed: it now measures the bytes it was written to measure.
 
 ## Rebuild
 
@@ -101,6 +110,18 @@ each mapped onto its own build's mesh.
   `gpu3.defaults_off.fade/edge/legend_true`, which may be informational (check them against a main run on p2_sized
   before treating them as failures). frame_ratio 1.015 passed. Full output: `scratch/fepick/fe_tex3.log`. test_perf's
   harness was not rerun on warm caches (stopped for time).
+
+## Tests (session 2, 12-19)
+
+- Session 2 ran in worktree w3; session 1's warm caches were in w2 (`scratch/twin_cache`, p2_pick 59e29f45…,
+  p2_sized 9becf1a4… and its toy packs, `answers/`, `toy_shot/`), copied into w3's scratch (code under
+  `px2_twin/twin` unchanged, so the same keys). A first run before the copy errored in the fixture (`p2_sized did not
+  warm`, 600 s), before any page.
+- `test_fe_tex.py::test_fe_tex_browser_selftest` on p2_pick after the mvSetKey fix: **passed**, 1 280 s.
+  `moving_lite_ratio` 0.2505 (limit 0.30; was 0 because the lookup missed). Flags still false, none part of `pass`
+  or asserted by the test: `baked_peak_vertex.on_drawn_vertex` (peak on a C3D10 mid-side node, checked on the full
+  level, FE-EXPORT decision 11), `dmesh.legacy_fallback_flat_shading`, `gpu3.defaults_off.fade/edge/legend_true`.
+  Log: `scratch/fepick/fe_tex5.log`.
 
 ## Next steps
 
