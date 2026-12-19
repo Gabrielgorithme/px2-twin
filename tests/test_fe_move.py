@@ -365,9 +365,12 @@ def test_real_midplate_moving_export_shared_urls_and_check_file(tmp_path):
     assert orig["scaling"]["files"] == mir["scaling"]["files"]
 
     # Reference peak and self-checks unchanged
-    assert orig["governing_peak"]["fe_vm_MPa"] == 121.27  # FE-MOVE2 re-solve b7aa265e (051d2348: 116.96, 0be9d: 115.26; unconverged groove-edge corner)
-    assert orig["governing_peak"]["twin_vm_MPa"] == 121.27
-    assert orig["governing_peak"]["twin_u"] == 0.2665
+    # LIMB-TWIN 12-17 re-solve 37470a4b (b7aa265e: 121.27, 051d2348: 116.96, 0be9d: 115.26; unconverged groove-edge
+    # corner); twin peak on the display-mesh vertex at the FE peak node (MAINRED-1219). Gabriel 12-19 ~14:40: "Yes,
+    # update it (Recommended)" (run2/lock/5_test_edits.md).
+    assert orig["governing_peak"]["fe_vm_MPa"] == 135.78
+    assert orig["governing_peak"]["twin_vm_MPa"] == 135.78
+    assert orig["governing_peak"]["twin_u"] == 0.2984
     chk = orig["scaling"]["check"]
     assert chk["max_dec_err_comp_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]
     assert chk["max_dec_err_vm_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]

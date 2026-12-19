@@ -268,8 +268,8 @@
    -96.334,
    23.45
   ],
-  "twin_vm_MPa": 573.17,
-  "twin_u": 1.1395,
+  "twin_vm_MPa": 573.28,
+  "twin_u": 1.1397,
   "twin_at_B": [
    -70.2,
    -96.42,
@@ -279,7 +279,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 573.17,
+  "vm_MPa": 573.28,
   "at_B": [
    -70.2,
    -96.42,
@@ -298,13 +298,13 @@
   "peak_surface_dist_mm": 0.0005,
   "element_size_at_peak_mm": 0.6,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": 2.4,
+  "peak_value_diff_pct": 2.42,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
   "n_matching_points": 729,
   "n_surface_points": 11431,
-  "max_rel_diff_pct": 9.49,
-  "p95_rel_diff_pct": 1.19,
+  "max_rel_diff_pct": 3.3,
+  "p95_rel_diff_pct": 0.68,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.633
  },
@@ -480,7 +480,7 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 573.17,
+  "vm_MPa": 573.28,
   "at_B": [
    -70.2,
    -96.42,
