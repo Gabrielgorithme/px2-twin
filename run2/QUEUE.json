@@ -281,6 +281,25 @@
    ]
   },
   {
+   "id": "MARGIN-SWEEP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-STALE"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Margin sweep (Gabriel 12-19, 'Cheap fixes will be queued instantly, more involved ones will have to be checked by me'): every check on a part at u >= 0.90 of its limit, read back from his current CAD, each with a geometry fix (fillet, radius, chamfer, local thickness, contact area) classed CHEAP (pre-approved, proposed as tasks) or INVOLVED (one card with before/after pictures); sear rows skipped (SEAR-CAD)",
+   "spec": "run2/specs/MARGIN-SWEEP.md; run2/DESIGN_LOCK.md; run2/lock/6_solidworks.md; px2_twin/effort/rows.json; docs/bolt/bolt_190/rows.md; docs/e37_switch/verdicts.md",
+   "acceptance": [
+    "docs/margin_sweep/REPORT.md: plain summary, the search method (files, patterns, rows read, rows kept), and one table (part, check, u now, proposed fix, u after, CHEAP/INVOLVED, source of the number) covering every check found at u >= 0.90 at the 190 gr design case; u = demand/limit or 1/margin; no limit lowered, no check redefined; sear rows skipped and named.",
+    "Geometry behind each row confirmed against Gabriel's current CAD (CAD-STALE's stale command or a read-only needs_sw read-back); his CAD folder inventory unchanged; stale rows marked, never shown as current.",
+    "CHEAP per the spec (one local feature on one part, <= 1 mm thickness, no interface/hole/bought-part/assembly change, no look change, millable in the part's existing set-ups) with a re-check of that row and the part's other rows (row's own method, or a labelled estimate its fix task confirms); each CHEAP fix is a proposed QUEUE-shaped task in docs/margin_sweep/proposed_tasks.json that backs up the CAD before saving and records before/after margins; QUEUE.json not edited.",
+    "INVOLVED fixes: one needs_human card with one before/after picture per fix, margins written on it (docs/margin_sweep/, combined in docs/cards/MARGIN-SWEEP_involved.png); docs/margin_sweep/summary.png; every number labelled simulated, measured, estimate or assumption.",
+    "tests/test_line_endings.py passes; docs/handoffs/MARGIN-SWEEP.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-RESYNC-AUTO",
    "tier": 2,
    "mode": "auto",
