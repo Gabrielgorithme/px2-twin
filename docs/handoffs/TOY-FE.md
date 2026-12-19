@@ -229,6 +229,27 @@ Both reds come from main (next section) and are queued as TWIN-FE-PICK.
 
 ## Next steps
 
+Session of 12-19 02:53-05:00 (rework after the pre-audit fail of 02:53). No TOY-FE code changed. TOY-FE is blocked on
+**TWIN-FE-PICK** (branch run2/TWIN-FE-PICK, not on main at 04:52): the two red tests are main's p2_pick stale fields.
+What this session measured on a temporary, uncommitted merge of run2/TWIN-FE-PICK into this branch (aborted after):
+- Merge conflict: one, `px2_twin/twin/fe_fields.py`, adjacent lines. Resolution: keep TOY-FE's two `field_kind` lines
+  first, then TWIN-FE-PICK's `if variant:` block and its `acc = ...` line. Everything else (fe_stress.js, viewer, server)
+  auto-merges.
+- `test_fe_tex.py::test_fe_tex_browser_selftest`, merge with TWIN-FE-PICK at ca75c2a5: failed on `moving.lite_ok`
+  (moving_lite_ratio 0). That is TWIN-FE-PICK's own decision 6 bug (mvSetKey), fixed there in e4c5bf5a.
+- Same test, merge with TWIN-FE-PICK at 08fc8e73 (has the mvSetKey fix): moving passes (`fdMid.attrU` error gone too).
+  Only one flag in `pass` was false: `dmesh.sample_ratio_ok`. It is a frame-timing ratio, `sample_step_ratio` 1.164
+  against the limit 1.15 (703.2 ms FE off, 818.3 ms FE on, SwiftShader), measured while other agents' browser tests
+  held the PC (browser lock waited 220 s). TWIN-FE-PICK's run of the same check passed. TOY-FE's fe_stress.js hunks run only
+  with `this.live` (Play), and this check never enters Play. Rerun it alone before treating it as a finding.
+  The other false flags (`baked_peak_vertex.on_drawn_vertex`, `dmesh.legacy_fallback_flat_shading`,
+  `gpu3.defaults_off.*`) are not in `pass` (TWIN-FE-PICK handoff, session 2). Log: `scratch/merge_fetex4.log`.
+- test_perf on the merged tree: not run (no time left).
+
+To do once TWIN-FE-PICK is on main: merge main into this branch (resolution above), warm the caches (below), then
+run the targeted tests one at a time. The source change invalidates the run_info cache: cold warm-up on 12-19 03:05
+took p2_sized 16.5 min, p2_pick 5.4 min more, then lever pack 20.7 min, latch/trigger 17 min.
+
 Continuation of 12-19 (01:48). Item 2 of the previous list is settled: the two red browser tests are main's, not
 TOY-FE's.
 - On this tree `discover_fe_fields(build="p2_pick")` marks **91 of 91** fields stale, `build="p2_sized"` **0 of 91**
