@@ -6,7 +6,6 @@
  "n_samples": 5,
  "n_vertices": 58838,
  "dtype": "float32",
- "mesh_set": "px2_2026-12-14",
  "twin_request": {
   "build": "p2_pick",
   "bolt_gr": 250,
@@ -16,6 +15,7 @@
   "smooth": true
  },
  "file": "moving_5samples.f32",
+ "mesh_set": "px2_2026-12-14",
  "samples": [
   {
    "name": "draw_start",

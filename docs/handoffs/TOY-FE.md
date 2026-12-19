@@ -264,19 +264,34 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    +2 slack). Neither test changed. Alternative: write the stop chip directly in `showEvents` (a DOM write outside
    the tick, against TOY-PERF's rule).
 
-17. **The check-file conflict on main left to the coordinator; no test or check file changed here (send-back 12-19
-   22:26).** The self-test's only failing flag of its own is `moving.probe_ok`. `fe_check.js` requires
-   `probe_full[0].n_verts === chkJson.n_vertices` and compares each drawn vertex with the check file at the same index.
-   Main's file holds 61,450 vertices, while `p2_pick` draws 58,838, so the flag is false by construction (max_abs_err
-   0.35 to 0.47 in u is a comparison of different meshes). The other false entries in the log (`on_drawn_vertex`,
-   `legacy_fallback_flat_shading`, `gpu3.defaults_off.*`) are diagnostics whose `_ok` flags are true, the same as in the
-   green runs. Alternatives: (a) re-record the file on the 12-14 field: `test_fe_move` (which compares it with the
-   default-set field) goes red again, which is what MAINRED fixed; (b) make `/api/fe_check` answer by build:
-   `test_fe_move` pins that endpoint's bytes to the default file; (c) keep main's file, record a second one for the
-   `p2_pick` set with `fe_move_check_data`'s own path under `SliderBody_MidPlateV2/px2_2026-12-14/_check/`, and make
-   `fe_check.js` read the one for the build it opens. (c) is the right fix, but it edits a test harness and the check
-   endpoint, outside this task and its acceptance (rule 6, lock section 5: "Yes, if shown" covers re-recorded
-   reference data, not where a check reads it). Recommended as a small separate task, or as an authorised addition here.
+17. **The check-file conflict with main: one check list per mesh set, picked by the drawn build (coordinator 12-19
+   23:05, option (a), authorised inside TOY-FE as a housekeeping test-harness edit under Gabriel 12-12: "You can change
+   stuff like that if it doesn't change the safety/intent of the project").** Cause (send-back 12-19 22:26): the browser
+   self-test's `moving.probe_ok` compares each drawn vertex of the mid-plate with the stored list at the same index;
+   main's list (MAINRED-1219) is on the 12-17 plate (61,450 points) while `p2_pick` draws the 12-14 export
+   (58,838 points), so it was false by construction. Done:
+   - main's `SliderBody_MidPlateV2/_check/moving_5samples` is kept byte for byte (`test_fe_move` still pins it);
+   - a second list recorded with the existing script, run unchanged on the variant by the thin wrapper
+     `python tools/fe_move_check_variant.py px2_2026-12-14` (copies the variant's meta and moving files to a scratch
+     folder under the part's name, points the generator at it, writes `<part>/<set>/_check/` and stamps `mesh_set`).
+     The wrapper sits in `tools/` because any edit under `px2_twin/twin/` changes the twin's code fingerprint and
+     makes every build cache cold (a first version with a `--mesh-set` option in the generator did exactly that: the
+     self-test then timed out warming p2_sized, 600 s). Result: 58,838 vertices x 5 samples, pins and u
+     bit-identical (max difference 0.0) to the pre-MAINRED list this branch's self-test passed with; peaks u 0.0039 /
+     0.0766 / 0.4071 / 0.5169 / 0.4739 (simulated);
+   - `/api/fe_check/<part>/<name>?mesh_set=<set>` answers `<part>/<set>/_check/` when it exists, else the main list only
+     when the main export it was made from (its `field_id`) is itself on `<set>`, else 404: no fallback that hides a
+     mismatch. Without the parameter it answers as before. `fe_check.js` always sends the catalogue's active mesh set
+     (the build's, from `/api/fe_fields?build=`) and records `check_mesh_set` and `check_n_vertices`; the existing
+     vertex-count and per-vertex checks still fail on any mismatch;
+   - CAD-RESYNC-1219: once `p2_pick` is rebuilt on the current plate, its mesh set is the main export's, so the server
+     serves main's list by the `field_id` rule with no edit; a new mesh set with its own variant export needs its list
+     recorded with the same command, or the self-test fails loudly (404);
+   - new test `tests/test_fe_move.py::test_fe_check_list_keyed_on_mesh_set` (main set -> main list, each variant ->
+     its own list matching its display mesh's `n_full`, unknown set -> 404, bad names refused, `_check` still refused
+     on the public route). No limit, tolerance or pinned number changed.
+   Alternatives not taken: re-recording the one list on the 12-14 field (breaks `test_fe_move`, undoes MAINRED);
+   answering by build inside the endpoint without a recorded list per set (the endpoint would have to guess).
 
 ## Tests
 
