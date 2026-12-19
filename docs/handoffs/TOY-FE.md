@@ -215,9 +215,17 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
 
 ## Tests
 
-`tests/test_line_endings.py`, `px2_twin/web/3d/test_toy_fe.py`, `px2_twin/web/3d/test_fe_tex.py`,
-`px2_twin/web/3d/test_perf.py` (results in the session's closing block); `tests/test_fe_live.py`,
-`tests/test_fe_superposition.py` (the server package touched: the catalogue's `field_kind`), not slow: 13 passed.
+Final runs on this tree (12-19, after the merge with main at 77c49728), one pytest at a time:
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_toy_fe.py`: 5 passed (Play section included, about 14 min).
+- `px2_twin/web/3d/test_perf.py`: 5 passed, 1 failed, `test_perf_harness_desktop_and_phone` (build=p2_pick): harness
+  `pass: False` with fe_shader_programs 1, bufferData deltas 0, scale_requests_on_setting_change 0, slider_u_ok and
+  legend_match true; fe_on_vs_off 0.977, i.e. FE on draws nothing more than FE off: the p2_pick fields are stale (below).
+- `px2_twin/web/3d/test_fe_tex.py`: 12 passed, 1 failed, `test_fe_tex_browser_selftest` (build=p2_pick, `fdMid`
+  undefined), run 12-19 01:47 on the same code (only this handoff changed since).
+- `tests/test_fe_live.py`, `tests/test_fe_superposition.py` (server package touched: the catalogue's `field_kind`),
+  not slow: 13 passed (earlier session).
+Both reds come from main (next section) and are queued as TWIN-FE-PICK.
 
 ## Next steps
 
