@@ -248,6 +248,21 @@
     "All 7075-T6, no limit lowered or check redefined, stock hardware only; SEAR-7075D's files under docs/sear_7075d/ untouched; numbers labelled simulated / hand / estimate / assumed."
    ]
   },
+ {
+  "id": "TWIN-FE-CACHE",
+  "tier": 1,
+  "mode": "auto",
+  "needs_sw": false,
+  "deps": [],
+  "tests": "tests/test_line_endings.py tests/test_fe_live.py",
+  "title": "FE scale cache keyed on the fields folder (priority, real server bug): a folder switch within the 10 s signature memo served the 91 real fields instead of the test's own, so test_fe_live's compact answer fails in the full suite; fix the server, not the test",
+  "spec": "run2/specs/TWIN-FE-CACHE.md",
+  "acceptance": [
+   "_FE_SCALE_CACHE and the memoised field-file signature key on the fields folder (or are invalidated when it changes): a folder switch never serves stale fields; the 10 s memo may stay if folder-keyed.",
+   "tests/test_fe_live.py passes in the full-suite order, run right after test_shot (order reproduced), and alone; no test or threshold edits.",
+   "docs/handoffs/TWIN-FE-CACHE.md with one plain line."
+  ]
+ },
   {
    "id": "CAD-STALE",
    "tier": 2,
