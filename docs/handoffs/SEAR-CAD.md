@@ -1,8 +1,81 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-16, 2026-12-18/19)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-17, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 17 (2026-12-19, 14:19-): flat face + Flexfill 98A drawn for real (on paper, today's room, coil and spring kept): at the soft end of 98A it holds 0.72 of the shot, not 1.1; no shape in today's room reaches 1.25; parked for Gabriel
+
+**Direction (Gabriel 12-19 ~14:25, "Flat face + 98A"):** flat stop face on the sear, block printed in Flexfill 98A,
+pin D and the stock spring where they are; work on copies; 3D FE at the stiff end (111, and 77-200 MPa), sear inside
+its room at the soft end (42 MPa) on the 600 N shot, latch twin >= 300 draws, cocking margin >= 1.5, machinable,
+printable; report the energy ratio at 42 MPa (x1.1 expected) and which geometry raises it to x1.25. **Nothing was opened
+or saved in his CAD** (the result is decided on paper before any CAD).
+
+**1. The real flat stop (simulated 2D room, estimate law; `python docs/sear_cad/flatface_s17.py scan` then `card`,
+`flatface_s17.json` "best", "pick").** The face lies along a radius from the sear pivot at first contact (-33.4 deg, today's,
+so release timing is kept), on a lug added to the cheek_m and centre layers (the smallest sector behind the face that
+joins the sear, its swing from rest to -48.5 deg clear of every neighbour by >= 0.3 mm). The block is a 98A piece of
+linear thickness t1..t2 in front of the face with a rigid backer behind it; block + backer >= 0.3 mm from the Tensioner,
+trigger and nut sweeps, pin C, pin D's spring set (R 3.3), the slider plates' common outline and holes (read back 12-19),
+**and the sear's own swing from rest to first contact**; no other part of the sear reaches the block first. Law:
+session 16's (TRIG-STOPS2 Winkler family), linear, W 8.1 mm (the layers loaded today). Scan: face direction 115-175 deg,
+span r 4-12 mm, t 1.5-7 mm, two backers.
+
+| Drawn block (W 8.1) | face | block | E_c 42.3 (98A soft end): ratio 408 / 600 | 66.9 (Gent nominal) | 111 (Gent stiff) | 200 (secant stiff): F 408 / 600 |
+|---|---|---|---|---|---|---|
+| 1.5 mm 7075 bar in mid-plate slots | 130 deg, r 6.0-8.5 | 2.25-3.25 mm | **0.75 / 0.97** (strain 0.46 / 0.61, deepest -46.6 deg) | 1.18 / 1.53 | 1.96 / 2.54 | 853 / 1124 N |
+| two stock Oe3 dowels | 130 deg, r 6.0-8.0 | 1.5-2.0 mm | **0.39 / 0.50** | 0.62 / 0.80 | 1.02 / 1.32 | 956 / 1259 N |
+
+**The 1.5 mm bar does not survive** (hand, simply supported over 9.35 mm, `flatface_s17.json` "bar_1.5_bending_MPa"):
+396 / 522 MPa at the soft end (limits 369.8 / 460), 861 / 1134 at the stiff secant end. A 2.5 mm bar holds (125-357 MPa,
+u <= 0.78): that is the backer a real design needs.
+
+**2. The bound with real clearances (estimate; `python docs/sear_cad/flatface_s17.py bound`, "bound").** Any printed
+block shape (thickness free at every radius up to the room minus the backer, thinned where the 600 N shot needs it),
+best face direction and span, ONE block judged on both shots (the weaker of the two ratios):
+
+| Backer | weaker ratio at 42.3 MPa, W 8.1 (408 / 600) | W 9.85 (both cheeks + centre) | E_c for 1.0 / for 1.25 (W 8.1) |
+|---|---|---|---|
+| 1.5 mm (bends, see above) | 0.84 (0.84 / 1.09) | 1.02 | 50.5 / 63.1 MPa |
+| 2.0 mm | 0.73 (0.73 / 0.81) | 0.88 | 58.2 / 72.7 |
+| **2.5 mm (the real minimum)** | **0.72 (0.72 / 0.83)** | 0.87 | **58.8 / 73.6** |
+| 3.0 mm (a stock dowel's depth) | 0.70 (0.70 / 0.81) | 0.85 | 60.8 / 76.0 |
+| session 16's settings (0.02 mm to the sear's own swing, 1.5 mm backer) | 0.92 (0.92 / 1.19) | 1.11 | 46.2 / 57.7 |
+
+Check: with session 16's settings and the 408 N shot alone this code gives 1.136 at 42.3 MPa (W 8.1) and 0.535 at
+16.4 MPa (W 9.85); session 16 printed 1.12 and 0.531, so the code reproduces it. **Why the "x1.1" does not hold:**
+it was the 408 N shot alone, on the full 9.85 mm width, with 0.02 mm to the sear's own swing and a 1.5 mm backer that
+would bend. Held to 0.3 mm everywhere, a backer that survives, and one block for both shots, the best flat stop holds
+**0.72** of the energy at 42 MPa. **Today's round sleeve does better in the same room** (session 14's ring law at 42.3:
+strain 0.416 / 0.547, i.e. about 0.92 / 1.20 of the energy, estimate): the tooth's hollow wraps the sleeve and works a
+longer arc of rubber than a flat face can reach between the sear's own swing and the spring coil.
+
+**3. Which geometry gives x1.25 at the soft end: none inside today's room.** The flat stop needs E_c >= 74 MPa at its
+softest (W 8.1), >= 61 on the full width; 98A's Gent band starts at 42. The stiff end is pinched too: at the secant
+stiff end (200 MPa) the drawn block passes 853-1259 N into the sear axle, and session 11's bore rate (0.3839 MPa/N,
+simulated, today's tooth) puts S12 at 327-483 MPa (u 0.94-1.10, hand on simulated rate). The only geometry the bounds
+show with x1.25 at 42 MPa is more room: session 16's moved-coil bound (0.96-1.17 of the 600 N energy at 16.4 MPa) scales
+to about 2.5-3.0 at 42.3 MPa before the real-clearance loss (x0.78 here): about 2, i.e. the coil moved ~3 mm, which
+session 15 found needs a stiffer spring than the stock one to keep the 1.5 cocking margin.
+
+**4. Not run, and why:** the 3D FE (tooth / lug, pivot, plates at 111 and 77-200 MPa), the >= 300-draw latch twin
+and the plate walls. The design fails the soft-end energy rule by 28 % before any steel is checked, so neither result
+could make it pass; `docs/sear_cad/flatface_fe_s17.py` (CalculiX via tools/fe, the -y half with the lug, the face load,
+d'Alembert as session 10) is written and ready for whichever stop Gabriel chooses; it has not been run (no cache key).
+Latch, release, pin D, spring and the saved sear are untouched, so their rows stand as session 11 left them.
+
+Card: `docs/cards/SEAR-CAD_flat98a.png` (`python docs/sear_cad/card_s17.py`).
+
+**Card for Gabriel (needs_human):** the flat face with 98A holds only about 0.7 of the shot when 98A is at its softest,
+and no stop shape in today's room reaches the 1.25 he asked for; today's round sleeve already uses the room better.
+Options: (a) make room: move the spring coil about 3 mm and allow a stiffer off-the-shelf torsion spring than today's
+(the only geometry that reaches 1.25 at 42 MPa, about 2 by the bounds; edits to the plates, the spring and the sleeve
+mount; the sear's stop shape can stay); (b) keep today's sear and round sleeve, print the sleeve in 98A and
+measure the reel (bench test 0b on a printed coupon) before relying on it: passes only if the measured value stays inside
+about 46-50 MPa for the 0.85 tooth target (64 at the tooth limit): a material window, which he declined; (c) flat face + 98A as decided, accepting it only if a printed
+coupon measures >= 74 MPa at its softest and <= about 150 MPa at its stiffest (also a window, and worse than (b)).
+Recommended (a).
 
 ## Session 16 (2026-12-19, 13:57-): route (a), a new stop shape on the sear for printed 95A: no shape inside the limits holds the shot with soft 95A; parked for Gabriel
 
@@ -1338,6 +1411,18 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
   side in the measured slot; at least 0.12 left after facing (the stacked S12 run's boss).
 
 ## Decisions
+
+- **Session 17: Gabriel's "flat face + 98A" drawn as a real part on paper first; it fails the soft-end energy rule
+  (0.72 of the shot at 42 MPa, rule 1.0, his target 1.25); parked with a card, no CAD opened, no FE run.**
+  Choices: (1) the real design is held to the same 0.3 mm the rest of the stop rules use, also against the sear's own
+  swing (session 16 had shrunk that obstacle to ~0.02 mm, which is where most of its "x1.1" came from); (2) one block
+  is judged on both shots at once (session 16 quoted the 408 N shot alone); (3) the backer is sized by hand (a 1.5 mm
+  bar bends past the limits at the soft end already, 2.5 mm is the least that holds), and the bound is given for
+  1.5-3.0 mm; (4) linear law, no neo-Hookean credit (the project's stop check, unchanged); (5) the 3D FE, latch twin
+  and plate walls not run: the soft-end energy fails by 28 % before any steel is checked; the FE script is written for
+  the stop Gabriel picks. Alternatives rejected: drawing the CAD copy now (it would draw a stop that fails a rule);
+  crediting TPU's compression stiffening (redefines the check; even x1.44 gives 1.04, short of 1.25); the full 9.85 mm
+  width (0.87, the +y cheek layer is in the spring leg's plane).
 
 - **Session 16: route (a) answered with an upper bound instead of a candidate; no shape inside the limits holds the shot
   with soft printed 95A; parked with a card recommending a flat stop face with a Flexfill 98A block in today's room.**
