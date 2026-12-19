@@ -22,6 +22,15 @@ small "≈" after their name; a click on it explains this. Nothing is added to t
 
 Timeline mode is untouched.
 
+**Open after the 12-19 22:26 send-back (picture: [docs/cards/TOY-FE_checkfile.png](../cards/TOY-FE_checkfile.png)).**
+`test_fe_tex_browser_selftest` fails after the merge with main, but the cause is in main and doesn't come from this
+branch: MAINRED-1219 (7c662ac3) re-recorded the mid-plate's stored check file
+(`data/fe_fields/SliderBody_MidPlateV2/_check/moving_5samples`) on the 12-17 plate (61,450 points), as
+`tests/test_fe_move.py` needs. The browser self-test compares the same file with what the twin draws on build
+`p2_pick`, which since TWIN-FE-PICK shows the 12-14 plate's own export (`SliderBody_MidPlateV2/px2_2026-12-14/`,
+58,838 points). No single file fits both tests. Fixing it needs a test-harness edit that this task's acceptance does not
+authorise (see "Main conflict" under Tests and decision 17).
+
 ## What was built
 
 - `px2_twin/web/3d/toy/fe_live.js` (new, no DOM, no imports): the port of `fe_fields.py` (`evaluate_field_scale`, the
@@ -254,7 +263,25 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    +2 slack). Neither test changed. Alternative: write the stop chip directly in `showEvents` (a DOM write outside
    the tick, against TOY-PERF's rule).
 
+17. **The check-file conflict on main left to the coordinator; no test or check file changed here (send-back 12-19
+   22:26).** The self-test's only failing flag of its own is `moving.probe_ok`. `fe_check.js` requires
+   `probe_full[0].n_verts === chkJson.n_vertices` and compares each drawn vertex with the check file at the same index.
+   Main's file holds 61,450 vertices, while `p2_pick` draws 58,838, so the flag is false by construction (max_abs_err
+   0.35 to 0.47 in u is a comparison of different meshes). The other false entries in the log (`on_drawn_vertex`,
+   `legacy_fallback_flat_shading`, `gpu3.defaults_off.*`) are diagnostics whose `_ok` flags are true, the same as in the
+   green runs. Alternatives: (a) re-record the file on the 12-14 field: `test_fe_move` (which compares it with the
+   default-set field) goes red again, which is what MAINRED fixed; (b) make `/api/fe_check` answer by build:
+   `test_fe_move` pins that endpoint's bytes to the default file; (c) keep main's file, record a second one for the
+   `p2_pick` set with `fe_move_check_data`'s own path under `SliderBody_MidPlateV2/px2_2026-12-14/_check/`, and make
+   `fe_check.js` read the one for the build it opens. (c) is the right fix, but it edits a test harness and the check
+   endpoint, outside this task and its acceptance (rule 6, lock section 5: "Yes, if shown" covers re-recorded
+   reference data, not where a check reads it). Recommended as a small separate task, or as an authorised addition here.
+
 ## Tests
+
+**Main conflict (12-19 22:4x):** the targeted `test_fe_tex.py::test_fe_tex_browser_selftest` was run alone on this
+branch with only main's two check files copied in (restored afterwards): failed in 11.5 min (22:41 to 22:52) with exactly the false flags of the orchestrator's log ('moving.probe_ok', 'moving.pass', 'moving_ok' and 'pass' are the real ones; the others are diagnostics); full-level rows drew 58,838 vertices against the file's 61,450, max_abs_err 0.35 to 0.50 in u (limit 2e-4). So the red comes from main's check file and nothing else.. With this branch's own
+check files (58,838 points, before MAINRED-1219) the same test passed (17 passed, runs listed below).
 
 **Rework runs, 12-19 18:33-20:15 (decisions 15 and 16), one pytest at a time:** `ws_v/a/test_va_black.py` 4 passed;
 `test_toy_lever.py` 3 passed; `test_toy_perf.py` 2 passed; `tests/test_line_endings.py` 4 passed; `test_toy_fe.py`
