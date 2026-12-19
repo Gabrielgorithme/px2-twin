@@ -13,8 +13,9 @@ A `cad_sync` refusal is no longer hidden in the git-ignored `audit_out/`: it is 
 
 The trigger outline, the frame plates near the trigger, and the sear body and roller were re-read from Gabriel's
 untouched CAD today (read-only; his 177 CAD files identical before and after, by size, time and SHA-256), and
-`hw_geom` now loads them. At the pad's contact point the trigger edge moves from 0.000 mm (old file) to 1.023 mm
-(real part): the 1.0 mm the incident found. The plates' top over the trigger goes from 23.0 to 25.4 mm (the STOPS-CAD
+`hw_geom` now loads them. The pad's contact point B(-205.187, 2.248) lies on the old 12-03 outline but 1.023 mm
+outside the real trigger material: the real edge lies 1.02 mm inside the old outline (a pocket), the 1.0 mm the
+incident found. The plates' top over the trigger goes from 23.0 to 25.4 mm (the STOPS-CAD
 boss). What is left needs a follow-up task: the twin's 3D mesh set and the guard reference can only be refreshed once
 a reviewer accepts the backlog of changed parts, and a few other derived files (latch spec, string spec, FE STEP
 copies) need their own re-runs. Gabriel (coordinator 12-19 21:50, option a) had this task handed in as it is; the
@@ -58,7 +59,7 @@ PX2.SLDASM opened read-only in Load, as saved, no rebuild, closed without saving
 
 | Source | New file | Place | Before | After |
 |---|---|---|---|---|
-| Trigger outline (CAD-D3, 12-03) | `trigL_faces_2026-12-19.json` (+ `trigR_…`) | edge distance at pad point B(−205.187, 2.248), split face | 0.000 mm | 1.023 mm (outside material) |
+| Trigger outline (CAD-D3, 12-03) | `trigL_faces_2026-12-19.json` (+ `trigR_…`) | edge distance at pad point B(−205.187, 2.248), split face | 0.000 mm (B on the old outline) | 1.023 mm: B outside the real material, real edge 1.02 mm inside the old outline |
 | | | split-face area / silhouette | 717.3 / 728.0 mm² | 653.6 / 781.3 mm² (+97.9 / −44.6), new face level z −3.1 (121.2 mm²) |
 | Plate envelope (11-30) | `trigger_zone_envelope_2026-12-19.json` | top z over x −205..−185, MidPlateV2 / OutPlateV2 / MidPlate2 | 23.0 / 23.0 / 23.0 mm | 25.397 / 25.379 / 25.379 mm |
 | | | MidPlateV2 silhouette in the clip | 1298.7 mm² | 1208.8 mm² (+25.1 / −115.1) |
