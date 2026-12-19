@@ -466,8 +466,13 @@ async function movingChecks(V, S, fe, renderer, midPart, mirPart) {
 
   if (!S.feStressOn) { document.querySelector('#va-colour [data-colour="fe"]')?.click(); await wait(80); }
   V.setFeScaleMode("live");
-  const chkJson = await (await fetch("/api/fe_check/SliderBody_MidPlateV2/moving_5samples.json")).json();
-  const chkU = new Float32Array(await (await fetch("/api/fe_check/SliderBody_MidPlateV2/moving_5samples.f32")).arrayBuffer());
+  // TOY-FE decision 17 (coordinator 12-19): the list recorded for the mesh set of the build being drawn (the catalogue's
+  // active set); the server answers 404 when no list was recorded on that set, never another set's list.
+  out.check_mesh_set = fe.catalog?.mesh_set ?? null;
+  const chkQ = `?mesh_set=${encodeURIComponent(out.check_mesh_set ?? "")}`;
+  const chkJson = await (await fetch(`/api/fe_check/SliderBody_MidPlateV2/moving_5samples.json${chkQ}`)).json();
+  const chkU = new Float32Array(await (await fetch(`/api/fe_check/SliderBody_MidPlateV2/moving_5samples.f32${chkQ}`)).arrayBuffer());
+  out.check_n_vertices = chkJson.n_vertices;
   const NV = chkJson.n_vertices;
   const sumMid = fe.byPart[MID]?.find((f) => f.scaling?.mode === "moving");
   out.field_id = sumMid?.id;

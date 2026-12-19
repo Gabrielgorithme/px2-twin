@@ -1,6 +1,8 @@
 """FE-MOVE check data generator for GPU-MOVE: writes live_u for 5 named samples of the default setting.
 
-Outputs under data/fe_fields/SliderBody_MidPlateV2/_check/:
+Outputs under data/fe_fields/SliderBody_MidPlateV2/_check/ (the main export), or, with ``--mesh-set <set>``, under
+data/fe_fields/SliderBody_MidPlateV2/<set>/_check/ for the mesh-set variant of the field (TWIN-FE-PICK's
+``<part>/<set>/<stem>.json``; TOY-FE decision 17: one list per mesh set, /api/fe_check?mesh_set= picks it):
   - moving_5samples.f32  (5 x n_full float32 array in vertex order)
   - moving_5samples.json (sample indices, pins, expected peaks)
 """
@@ -18,11 +20,15 @@ from px2_twin.twin.fe_moving import live_u, load_moving_encoded
 from px2_twin.twin.service import TwinService
 
 
-def generate(out_dir: Path | None = None) -> dict:
+def generate(out_dir: Path | None = None, mesh_set: str | None = None) -> dict:
     part_dir = FE_FIELDS_DIR / "SliderBody_MidPlateV2"
+    if mesh_set:
+        part_dir = part_dir / mesh_set  # the variant's meta; its moving files resolve below like the main ones
     jp = part_dir / "L1_cocking_MID_BR_pick_7075.json"
     meta = json.loads(jp.read_text(encoding="utf-8"))
     sc = meta["scaling"]
+    if mesh_set:
+        assert meta.get("mesh_set") == mesh_set, f"variant {jp} is on {meta.get('mesh_set')!r}, not {mesh_set!r}"
     assert sc["mode"] == "moving", f"expected moving mode, got {sc.get('mode')!r}"
 
     svc = TwinService()
@@ -87,6 +93,7 @@ def generate(out_dir: Path | None = None) -> dict:
         "n_samples": len(picked),
         "n_vertices": int(stacked.shape[1]),
         "dtype": "float32",
+        **({"mesh_set": mesh_set} if mesh_set else {}),
         "twin_request": {"build": "p2_pick", "bolt_gr": 250, "ea_kN": 300, "n": 241, "ringdown": True, "smooth": True},
         "file": "moving_5samples.f32",
         "samples": rows_meta,
@@ -96,5 +103,9 @@ def generate(out_dir: Path | None = None) -> dict:
 
 
 if __name__ == "__main__":
-    res = generate()
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mesh-set", default=None, help="write the list of the field's mesh-set variant (<part>/<set>/_check/)")
+    res = generate(mesh_set=ap.parse_args().mesh_set)
     print(json.dumps(res, indent=1))

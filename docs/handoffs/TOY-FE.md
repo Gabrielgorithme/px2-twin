@@ -22,14 +22,15 @@ small "≈" after their name; a click on it explains this. Nothing is added to t
 
 Timeline mode is untouched.
 
-**Open after the 12-19 22:26 send-back (picture: [docs/cards/TOY-FE_checkfile.png](../cards/TOY-FE_checkfile.png)).**
-`test_fe_tex_browser_selftest` fails after the merge with main, but the cause is in main and doesn't come from this
-branch: MAINRED-1219 (7c662ac3) re-recorded the mid-plate's stored check file
-(`data/fe_fields/SliderBody_MidPlateV2/_check/moving_5samples`) on the 12-17 plate (61,450 points), as
-`tests/test_fe_move.py` needs. The browser self-test compares the same file with what the twin draws on build
-`p2_pick`, which since TWIN-FE-PICK shows the 12-14 plate's own export (`SliderBody_MidPlateV2/px2_2026-12-14/`,
-58,838 points). No single file fits both tests. Fixing it needs a test-harness edit that this task's acceptance does not
-authorise (see "Main conflict" under Tests and decision 17).
+**Fixed after the 12-19 22:26 send-back (coordinator 12-19 23:05, option (a); picture:
+[docs/cards/TOY-FE_checkfile.png](../cards/TOY-FE_checkfile.png)).** `test_fe_tex_browser_selftest` failed after the
+merge with main because main's stored mid-plate check list (`SliderBody_MidPlateV2/_check/moving_5samples`, 61,450
+points, MAINRED-1219) is the 12-17 plate's, while build `p2_pick` draws the 12-14 plate's own export (58,838 points).
+Main's list is kept as it is; a second list was recorded for the 12-14 plate with the existing script
+(`SliderBody_MidPlateV2/px2_2026-12-14/_check/`), and the browser self-test now asks for the list of the mesh set of
+the build it draws. A build on a plate with no recorded list gets a clear "not found", never the other plate's list.
+Housekeeping test-harness edit authorised by the coordinator under Gabriel 12-12: "You can change stuff like that if
+it doesn't change the safety/intent of the project" (decision 17). No limit, tolerance or pinned number changed.
 
 ## What was built
 

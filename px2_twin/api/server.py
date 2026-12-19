@@ -618,10 +618,16 @@ def _fe_files_signature() -> tuple:
 
 
 @app.get("/api/fe_check/{part_dir}/{name}")
-def fe_check_file(part_dir: str, name: str):
+def fe_check_file(part_dir: str, name: str, mesh_set: str | None = None):
     """GPU-MOVE check-only: FE-MOVE's server-side u at five samples of the draw (``live_u``), read by the page
     self-check (ws_v/a/fe_check.js) to compare with what the graphics card draws. Two fixed names, one folder per
-    part (``data/fe_fields/<part>/_check/``), read-only; the public /api/fe_fields route keeps refusing ``_check``."""
+    part (``data/fe_fields/<part>/_check/``), read-only; the public /api/fe_fields route keeps refusing ``_check``.
+
+    TOY-FE decision 17 (coordinator 12-19): ``?mesh_set=<set>`` picks the list recorded for the build's mesh set:
+    ``<part>/<set>/_check/`` (the list of TWIN-FE-PICK's mesh-set variant) when it exists, else ``<part>/_check/`` only
+    when the main export that list was made from (its ``field_id``) is itself on ``<set>``; anything else is a 404, never
+    a fallback that would compare a drawn mesh with another mesh's list. Without the parameter: ``<part>/_check/``."""
+    import json as _json
     import re as _re
 
     from px2_twin.twin.fe_fields import FE_FIELDS_DIR
@@ -629,6 +635,23 @@ def fe_check_file(part_dir: str, name: str):
     if name not in ("moving_5samples.json", "moving_5samples.f32") or not _re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_]*", part_dir):
         raise HTTPException(status_code=403, detail="not a check file")
     target = Path(FE_FIELDS_DIR) / part_dir / "_check" / name
+    if mesh_set is not None:
+        if not _re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", mesh_set) or ".." in mesh_set:
+            raise HTTPException(status_code=403, detail="not a mesh set")
+        variant = Path(FE_FIELDS_DIR) / part_dir / mesh_set / "_check" / name
+        if variant.is_file():
+            target = variant
+        else:
+            try:
+                chk = _json.loads((Path(FE_FIELDS_DIR) / part_dir / "_check" / "moving_5samples.json").read_text(encoding="utf-8"))
+                fid = str(chk["field_id"])
+                if not _re.fullmatch(r"[A-Za-z0-9_]+/[A-Za-z0-9_]+", fid):
+                    raise ValueError(fid)
+                main_set = _json.loads((Path(FE_FIELDS_DIR) / f"{fid}.json").read_text(encoding="utf-8")).get("mesh_set")
+            except (OSError, ValueError, KeyError, TypeError):
+                main_set = None
+            if main_set != mesh_set:
+                raise HTTPException(status_code=404, detail=f"no check file recorded for mesh set {mesh_set}")
     if not target.is_file():
         raise HTTPException(status_code=404, detail="check file not found")
     media = "application/json" if name.endswith(".json") else "application/octet-stream"
