@@ -50,9 +50,12 @@ def profiles():
     pcl = max(getattr(pcl, "geoms", [pcl]), key=lambda q: q.area).simplify(0.004, preserve_topology=True)
     pcl = pcl.intersection(pk).buffer(0)
     pcl = max(getattr(pcl, "geoms", [pcl]), key=lambda q: q.area)
-    proud = pc.difference(pk).intersection(box(*T.TOOTH_BOX)).buffer(-0.01, 4).buffer(0.01, 4)
-    step = pcl.union(proud).buffer(0)
-    step = max(getattr(step, "geoms", [step]), key=lambda q: q.area).simplify(0.004, preserve_topology=True)
+    proud = pc.intersection(box(*T.TOOTH_BOX)).difference(pk).buffer(0)
+    proud = [g for g in getattr(proud, "geoms", [proud]) if g.area > 0.01]   # the two real strips (0.55 / 0.06 mm2)
+    from shapely.ops import unary_union
+    proud = unary_union(proud)
+    step = pcl.union(proud).buffer(0)                  # proud's edge on the cheek side IS the cheek's edge: no simplify
+    step = max(getattr(step, "geoms", [step]), key=lambda q: q.area)
     return step, pk, proud
 
 
@@ -67,7 +70,7 @@ def geo(gmsh):
         f = occ.addPlaneSurface([occ.addCurveLoop(ln)])
         return [e for e in occ.extrude([(2, f)], 0.0, t, 0.0) if e[0] == 3]
     centre = plate(pc, 0.0, 3.5)
-    cheek = plate(pk, 3.5, 1.75)
+    cheek = plate(pk, 3.4999, 1.7501)                  # 0.1 um overlap, as tooth3d_s10 (robust fuse)
     body, _ = occ.fuse(centre, cheek)
     occ.synchronize()
     # R0.25 on the step's re-entrant edge: curves at y 3.5 that run along the cheek outline over the proud strip
@@ -115,8 +118,8 @@ def case():
     cy = lambda cc, r, y0, y1, tol=0.03: {**fe.cyl([cc[0], 0.0, cc[1]], [0, 1, 0], r, tol=tol),
                                           "box": [[cc[0] - r - 0.5, y0 - 0.01, cc[1] - r - 0.5], [cc[0] + r + 0.5, y1 + 0.01, cc[1] + r + 0.5]]}
     c["loads"][-1] = fe.bearing(cy(LOCK_A, 0.75, 0.0, 5.25), [float(L["F_lock"][0]), 0.0, float(L["F_lock"][1])])
-    c["refine"] = c["refine"] + [dict(at=[PS[0], 2.6, PS[1]], r=2.6, h=0.15),
-                                 dict(at=[LOCK_A[0], 2.6, LOCK_A[1]], r=1.6, h=0.15)]
+    c["refine"] = c["refine"] + [dict(at=[PS[0], 2.6, PS[1]], r=2.2, h=0.25),
+                                 dict(at=[LOCK_A[0], 2.6, LOCK_A[1]], r=1.4, h=0.3)]
     return c, L
 
 
