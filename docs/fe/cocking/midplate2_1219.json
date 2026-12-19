@@ -1,59 +1,120 @@
 {
- "key": "eb5c68178bcfcd24",
- "n_nodes": 178589,
- "peak_vm_MPa": 129.31,
- "peak_at_B": [
-  -226.182,
-  8.865,
-  13.063
- ],
- "h_at_peak": 0.0828,
- "peak_to_bush_axis_mm": 3.501,
- "u": 0.4685,
- "allowable_MPa": 276.0,
- "converged": false,
- "change_pct": 8.785498561512622,
- "convergence": "+8.8 % from local h 0.16 to 0.08 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
- "refinement_verified": true,
- "peaks_by_pass": [
-  {
-   "vm": 109.70265096424394,
-   "at": [
-    -226.27854521913304,
-    8.400497372256147,
-    13.053461310829292
-   ],
-   "nodes": 167964
-  },
-  {
-   "vm": 117.94521695574963,
-   "at": [
-    -226.15518093744197,
-    8.623733052601667,
-    13.068655777050513
-   ],
-   "nodes": 169658
-  },
-  {
-   "vm": 129.3053353312343,
-   "at": [
-    -226.18233911748484,
-    8.8648202364109,
-    13.062677398484308
-   ],
-   "nodes": 178589
+ "midplate2_1219_bush": {
+  "key": "eb5c68178bcfcd24",
+  "n_nodes": 178589,
+  "peak_vm_MPa": 129.31,
+  "peak_at_B": [
+   -226.182,
+   8.865,
+   13.063
+  ],
+  "h_at_peak": 0.0828,
+  "peak_to_bush_axis_mm": 3.501,
+  "u": 0.4685,
+  "allowable_MPa": 276.0,
+  "converged": false,
+  "change_pct": 8.785498561512622,
+  "convergence": "+8.8 % from local h 0.16 to 0.08 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+  "refinement_verified": true,
+  "peaks_by_pass": [
+   {
+    "vm": 109.70265096424394,
+    "at": [
+     -226.27854521913304,
+     8.400497372256147,
+     13.053461310829292
+    ],
+    "nodes": 167964
+   },
+   {
+    "vm": 117.94521695574963,
+    "at": [
+     -226.15518093744197,
+     8.623733052601667,
+     13.068655777050513
+    ],
+    "nodes": 169658
+   },
+   {
+    "vm": 129.3053353312343,
+    "at": [
+     -226.18233911748484,
+     8.8648202364109,
+     13.062677398484308
+    ],
+    "nodes": 178589
+   }
+  ],
+  "nut_ball_values_MPa": [
+   131.65,
+   131.61,
+   129.48
+  ],
+  "warnings": [],
+  "old": {
+   "key_1217": "39e2c89bbf349c6f",
+   "peak_outside_nut_ball_1217_MPa": 102.15,
+   "key_1207": "73f635ec9622edba",
+   "peak_corner_1207_MPa": 112.75
   }
- ],
- "nut_ball_values_MPa": [
-  131.65,
-  131.61,
-  129.48
- ],
- "warnings": [],
- "old": {
-  "key_1217": "39e2c89bbf349c6f",
-  "peak_outside_nut_ball_1217_MPa": 102.15,
-  "key_1207": "73f635ec9622edba",
-  "peak_corner_1207_MPa": 112.75
+ },
+ "midplate2_1219_bush_hp0.04": {
+  "key": "c9d8dfe195bfe6b2",
+  "n_nodes": 180900,
+  "peak_vm_MPa": 139.4,
+  "peak_at_B": [
+   -226.171,
+   9.636,
+   13.064
+  ],
+  "h_at_peak": 0.0447,
+  "peak_to_bush_axis_mm": 3.502,
+  "u": 0.5051,
+  "allowable_MPa": 276.0,
+  "converged": false,
+  "change_pct": 6.444892861401158,
+  "convergence": "+6.4 % from local h 0.08 to 0.04 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+  "refinement_verified": true,
+  "peaks_by_pass": [
+   {
+    "vm": 110.5687673151129,
+    "at": [
+     -226.1808290960678,
+     9.296233940232515,
+     13.066851919012024
+    ],
+    "nodes": 168075
+   },
+   {
+    "vm": 130.41553005224029,
+    "at": [
+     -226.16335759038992,
+     9.419639599273104,
+     13.066246810833732
+    ],
+    "nodes": 171195
+   },
+   {
+    "vm": 139.39969077159404,
+    "at": [
+     -226.17100550259516,
+     9.636485219105962,
+     13.063993619674878
+    ],
+    "nodes": 180900
+   }
+  ],
+  "nut_ball_values_MPa": [
+   130.5,
+   130.18,
+   130.28
+  ],
+  "warnings": [],
+  "old": {
+   "key_1217": "39e2c89bbf349c6f",
+   "peak_outside_nut_ball_1217_MPa": 102.15,
+   "key_1207": "73f635ec9622edba",
+   "peak_corner_1207_MPa": 112.75
+  }
  }
 }

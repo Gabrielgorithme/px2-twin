@@ -51,9 +51,28 @@ def midplate2_case_1219(h_peak: float = 0.08) -> dict:
     return c
 
 
+STEP_1217 = "docs/fe/inputs/SliderBody_MidPlate2_1217hole_frameB.step"  # docs/fe/cocking/midplate2_1217_step.py
+FILLET_BOX = {"box": [[-230.5, 7.0, 12.5], [-222.5, 11.0, 16.0]]}  # the R3.5 window-fillet arc and its tangent runs
+
+
+def midplate2_case_1219_step() -> dict:
+    """The round-edged reference: FE-HANDLE's STEP case (midplate2_case step=True: round bores, h 3.0, h_peak 0.1,
+    tight bore tolerances) on the 12-17 plate STEP, + the fine zone on the fillet, peak read in FILLET_BOX."""
+    from docs.fe.handle import fe_handle as H
+    c = H.midplate2_case("latched", H.latch_pin_forces("517_mu030"), H.hand_force(), step=True)
+    c["name"] = "midplate2_latched_517_mu030_1219_fillet_step"
+    c["geometry"] = {"step": STEP_1217}
+    c["refine"] = list(c["refine"]) + [dict(at=[BUSH_C[0], 9.0, BUSH_C[1]], r=5.0, h=0.4)]
+    c["peak_in"] = FILLET_BOX
+    return c
+
+
 def main(where: str = "winder", h_peak: float = 0.08) -> dict:
-    case = midplate2_case_1219(h_peak)
-    slot = "midplate2_1219_bush" + ("" if h_peak == 0.08 else f"_hp{h_peak:g}")
+    if h_peak < 0:  # "step": the round-edged reference
+        case, slot = midplate2_case_1219_step(), "midplate2_1219_fillet_step"
+    else:
+        case = midplate2_case_1219(h_peak)
+        slot = "midplate2_1219_bush" + ("" if h_peak == 0.08 else f"_hp{h_peak:g}")
     r = fe.checkpoint_solve(CKPT, slot, case, where=where, quiet=False, timeout_s=7000.0)
     pk = np.asarray(r["peak_at"], float)
     out = dict(key=r["key"], n_nodes=r.get("n_nodes"), peak_vm_MPa=round(float(r["peak_vm"]), 2),
@@ -63,6 +82,7 @@ def main(where: str = "winder", h_peak: float = 0.08) -> dict:
                converged=r.get("converged"), change_pct=r.get("change_pct"), convergence=r.get("convergence"),
                refinement_verified=r.get("refinement_verified"), peaks_by_pass=r.get("peaks_by_pass"),
                nut_ball_values_MPa=(r.get("not_converged") or [{}])[0].get("values_MPa"),
+               unmasked_peak=r.get("unmasked_peak"), eq_err_pct=(r.get("reaction_audit") or {}).get("equilibrium_error_pct"),
                warnings=r.get("warnings"), old=OLD)
     print(json.dumps(out, indent=1, default=str), flush=True)
     allr = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
@@ -76,4 +96,4 @@ def main(where: str = "winder", h_peak: float = 0.08) -> dict:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "winder", float(sys.argv[2]) if len(sys.argv) > 2 else 0.08)
+    main(sys.argv[1] if len(sys.argv) > 1 else "winder", (-1.0 if sys.argv[2] == "step" else float(sys.argv[2])) if len(sys.argv) > 2 else 0.08)
