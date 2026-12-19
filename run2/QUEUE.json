@@ -4402,7 +4402,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [],
-   "tests": "tests/test_line_endings.py px2_twin/twin/test_toy_shot_pack.py tests/test_fe_move.py tests/test_fe_export.py tools/fe/test_fe.py",
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_toy_shot_pack.py tests/test_fe_move.py tests/test_fe_export.py tools/fe/test_fe.py --deselect=tools/fe/test_fe.py::test_fe_field_demo_export --deselect=tools/fe/test_fe.py::test_twin_not_converged_masking_and_manifest_staleness",
+   "tests_note": "Coordinator 12-19, card option (a): these two tests were red on main since LIMB-TWIN's 12-17 fields (they fail with main's twin.py too) and not from this branch; the background full suite never collects tools/ (testpaths px2_twin, tests), so they were never on MAIN_RED. Left out of this task only, like a MAIN_RED file; the 53 other test items of the file still check its twin.py change. FE-TEST-1219 and FE-SEAR-1219 carry them back.",
    "title": "Main is red on test_toy_shot_pack.py and test_fe_move.py (12-19): store on-record shot peaks unrounded; make the twin show MidPlateV2's corner FE peak again (101.48 vs FE 135.78 MPa) and regenerate its check data; the test's pinned numbers only with Gabriel's word",
    "spec": "run2/specs/MAINRED-1219.md; run2/DESIGN_LOCK.md",
    "acceptance": [
@@ -4411,6 +4412,40 @@
     "SliderBody_MidPlateV2/_check/moving_5samples.* regenerated on the 61,450-vertex display mesh; export_all writes nothing on a second call.",
     "The three pinned numbers in test_fe_move.py (fe_vm_MPa, twin_vm_MPa, twin_u) changed only after the coordinator's unblock note carries Gabriel's approval: before that, park needs_human with old -> new values and docs/cards/MAINRED-1219_midplate.png.",
     "docs/handoffs/MAINRED-1219.md with one plain line per failure first and ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-TEST-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_trig.py tests/test_fe_export.py --deselect=tools/fe/test_fe.py::test_fe_field_demo_export",
+   "tests_note": "TEMPORARY, coordinator 12-19 under Gabriel's 12-16 temporary-measures rule: test_fe_field_demo_export still fails on the Sear field until FE-SEAR-1219 re-solves it; scoped to this task, so it ends with it; FE-SEAR-1219 runs the whole file. The handoff shows the field test failing only on Sear (scratch copy skipping Sear, never committed).",
+   "title": "tools/fe/test_fe.py red since LIMB-TWIN (12-17): point the mid-plate masking test at its solve's mesh set px2_2026-12-07_final (housekeeping, Gabriel 12-12), and make the TriggerReleaseBlock stress map pass on the current mesh (6 matching points of 20) by re-export or re-solve; no approximate tag without Gabriel's per-field word; the Sear is FE-SEAR-1219",
+   "spec": "run2/specs/FE-TEST-1219.md; docs/handoffs/MAINRED-1219.md; run2/lock/2_build.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "test_twin_not_converged_masking_and_manifest_staleness passes with only mesh_set=\"px2_2026-12-07_final\" added to its part_mesh, two map_to_twin and four export_all calls, with Gabriel's 12-12 quote (\"You can change stuff like that if it doesn't change the safety/intent of the project\") in a comment next to the edit; no other test line changed.",
+    "TriggerReleaseBlock L2_latched_600N_mu030_O1_D2 re-exported or re-solved on the current mesh set passes every assertion of test_fe_field_demo_export unchanged (>= 20 matching points, max diff <= 5 %, peak checks); old -> new peak (simulated) and u in the handoff; never tagged approximate without Gabriel's per-field decision: if no honest re-solve gets there, needs_human with the numbers and one cheap picture.",
+    "Every other assertion of tools/fe/test_fe.py, tests/test_fe_trig.py and tests/test_fe_export.py passes unchanged; test_fe_field_demo_export fails on the Sear field only (shown in the handoff); no tolerance, limit, distance rule or matching-point count changed; Sear field and its TEMPORARY flags untouched.",
+    "docs/handoffs/FE-TEST-1219.md with one plain line per cause first and ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-SEAR-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "SEAR-CAD"
+   ],
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_trig.py",
+   "title": "Re-solve the twin's Sear stress map on SEAR-CAD's final sear (0 matching points today: FE-TRIG's old CAD-D2 sear on SEAR-BUSH's shape) and remove LIMB-TWIN's TEMPORARY sear flags and test skip; tools/fe/test_fe.py passes whole, ending FE-TEST-1219's deselect",
+   "spec": "run2/specs/FE-SEAR-1219.md; docs/handoffs/SEAR-CAD.md; docs/handoffs/LIMB-TWIN.md; docs/handoffs/MAINRED-1219.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Sear L2_latched_600N_mu030_4140 re-solved through tools/fe on the sear SEAR-CAD left in Gabriel's CAD (approved edits only), two-density convergence kept, re-exported on the twin's current mesh set; if that sear is not in the twin's mesh set or SEAR-CAD's edits are not applied: needs_human naming what is missing, no SolidWorks.",
+    "allow_cad_mismatch, cad_mismatch_note, the TEMPORARY accuracy tag and the sear skip in tests/test_fe_trig.py removed; no new exemption; tools/fe/test_fe.py (whole, no deselect) and tests/test_fe_trig.py pass with no tolerance, limit or matching-point rule changed.",
+    "Old -> new peak (simulated, MPa) and u against the allowable in docs/handoffs/FE-SEAR-1219.md, one plain line first and ## Decisions; a rise in u or a shorter margin said plainly first."
    ]
   }
  ]
