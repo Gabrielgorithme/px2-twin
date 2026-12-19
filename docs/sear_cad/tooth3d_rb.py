@@ -97,13 +97,13 @@ def geo(gmsh):
         f = occ.addPlaneSurface([occ.addCurveLoop(ln)])
         return [e for e in occ.extrude([(2, f)], 0.0, t, 0.0) if e[0] == 3]
     centre = plate(pc, 0.0, 3.5)
-    cheek = plate(pk, 3.4999, 1.7501)                  # 0.1 um overlap, as tooth3d_s10 (robust fuse)
-    parts = centre + cheek
     mode = __import__("os").environ.get("SEARCAD_RB_MODE", "loft")
-    if STEP_R > 0 and mode == "loft":
-        parts = centre + plate(pk, 3.5, 1.75) + nose_fillet_loft(occ, pc, pk, STEP_R)   # butt joint at y 3.5
-    elif STEP_R > 0:
-        parts = parts + nose_fillet_prisms(occ, pc, pk, STEP_R)
+    if STEP_R > 0 and mode == "loft":                  # butt joint at y 3.5 (the loft meets the cheek's underside)
+        parts = centre + plate(pk, 3.5, 1.75) + nose_fillet_loft(occ, pc, pk, STEP_R)
+    else:                                              # 0.1 um overlap, as tooth3d_s10 (robust fuse)
+        parts = centre + plate(pk, 3.4999, 1.7501)
+        if STEP_R > 0:
+            parts = parts + nose_fillet_prisms(occ, pc, pk, STEP_R)
     body, _ = occ.fuse(parts[:1], parts[1:])
     cut = [(3, occ.addCylinder(PS[0], -1.0, PS[1], 0.0, 8.0, 0.0, 1.5)),
            (3, occ.addCylinder(NOSE[0], -1.0, NOSE[1], 0.0, 8.0, 0.0, 1.5)),
@@ -228,7 +228,7 @@ def case():
     L = loads()
     c, _ = T.case("cad", L)
     c["name"] = "searcad_tooth3d_rb"
-    c["geometry"] = {"py": "docs.sear_cad.tooth3d_rb:geo", "args": {}, "cache_tag": f"rb_v5_R{STEP_R}_{STRIP}_" + __import__("os").environ.get("SEARCAD_RB_MODE", "loft")}
+    c["geometry"] = {"py": "docs.sear_cad.tooth3d_rb:geo", "args": {}, "cache_tag": f"rb_v5_R{STEP_R}_{STRIP}_" + __import__("os").environ.get("SEARCAD_RB_MODE", "loft") + "_1vol"}
     cy = lambda cc, r, y0, y1, tol=0.03: {**fe.cyl([cc[0], 0.0, cc[1]], [0, 1, 0], r, tol=tol),
                                           "box": [[cc[0] - r - 0.5, y0 - 0.01, cc[1] - r - 0.5], [cc[0] + r + 0.5, y1 + 0.01, cc[1] + r + 0.5]]}
     c["loads"][-1] = fe.bearing(cy(LOCK_A, 0.75, 0.0, 5.25), [float(L["F_lock"][0]), 0.0, float(L["F_lock"][1])])

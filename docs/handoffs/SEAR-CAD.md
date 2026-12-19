@@ -32,6 +32,47 @@ washers). Over the swing: the bosses are round the pivot axis and the lock-pin h
 3D sweep (−34…+4.8°) is unchanged. The rebuild moved the nine SearNeedles 0.078 mm (not saved; they settle when the
 assembly is next opened).
 
+**Read-back tooth FE (`docs/sear_cad/tooth3d_rb.py`, CalculiX on Winder, simulated): NOT closed.** Session 10's model
+(657.2 MPa at 1411.5 N, converged) had two simplifications, and the CAD as saved differs on both: the lock pin at its
+OLD hole, and the 0.19 mm ledge on the tooth's inner flank filled. With the pin at option A the remainder torque goes in
+along a different line: the pivot reaction rises from 1159 to 1536 N. Every sharp re-entrant edge between the centre
+layer and the cheek layer of a half is then singular:
+
+| Run | Geometry | Peak | Convergence | File / key |
+|---|---|---|---|---|
+| sharp | pin A, ledge kept, all layer steps sharp | 884.7 MPa at the **nose-side step** (centre cut back under the cheek round the nut), B(−193.65, y 3.49, 14.59) | +19.4 % (h 0.067 → 0.034): singular | `tooth3d_rb_sharp.json`, 7cd701b2c7f11bd2 |
+| corner fill o 0.05 | the same + a small corner fill on that step | 1172.2 at the fill's edge | +20.1 %: singular (the fill makes new corners) | `tooth3d_rb_o05.json`, d2d9295aaf8a41e7 |
+| R0.25 loft, ledge kept | mitred faceted R0.25 on the nose step | first pass: peak moves to the **0.19 ledge** B(−196.91, 3.50, 13.39) | stopped (memory guard, then the ledge is singular too) | — |
+| R0.25 loft, ledge filled | as above, cheek filled to the centre line in the tooth box | invalid: an orphan 232.7 mm³ cheek plate left in the model (disp 3e11 mm, equilibrium 10 %) | bug fixed (one volume, 442.44 mm³), re-run below | `scratch/s11/tooth3d_rb_fill_INVALID.json` |
+
+Field away from the corner (shell 0.5-0.8 mm from the nose-step edge, same load): 370 MPa (session 10) vs 392 MPa
+(sharp read-back), **+6 %**. The tooth row in the table below therefore stays session 10's converged 657 MPa / 0.466
+MPa/N, marked **owed**: a converged number on the as-saved halves (with the cutter's corner radius at the layer steps)
+is the open item of this task.
+
+Reads from the sharp run that do not sit at a layer step (simulated, per N of total stop force, linear): **pivot bore
+0.407 MPa/N** (574.4 MPa at 1411.5 N, at the bore's edge on the split face where the two holds meet; 0.116 off that
+edge); **lock-pin hole (option A) 0.098 MPa/N** (138.9 MPa). Session 10's bore estimate was 0.466 equivalent (330 MPa
+at 600 N, sleeve 60), and its lock-hole hand rate 0.27 × 0.415 = 0.112.
+
+### Part C: re-check on the CAD read-back (Gabriel's files as saved 12-19)
+
+| Row | Limit | Value (window ends sleeve 54.3 / 65 MPa) | Verdict | Label |
+|---|---|---|---|---|
+| CAD state | his edits only, zero errors, inventory | 7075-T6 halves, bosses, pin A; 0 errors; only Sear.SLDPRT changed | done | CAD |
+| Assembly clearances, latched | no new interference | only the designed SearSpring preload 0.104 mm³ (pre-existing) | pass | CAD (interference check) |
+| Assembly over the swing | no new contact | edits round the pivot axis / inside the outline: SEAR-BUSH's −34…+4.8° sweep holds | pass | CAD + geometry |
+| Latch twin (300 draws) | ≥ 300 draws, failure bound | 0 of 300 no-latch, bound 1.0 % (v −0.52, session 7/8); the outline at the nose and lobe is unchanged, inertia −0.05 % (hole moved 4.30 → 3.88 mm from the pivot) | pass, unchanged | simulated (twin) |
+| Release | lubricated (Gabriel 12-18) | slow-release check per build (Part D 5) | as session 8 | hand / bench |
+| S12 at the latch | 460 | 275.4 MPa (u 0.60); its peak B(−194.0, 9.13) is 112° round the bore from the new hole | pass, unchanged | simulated |
+| S12 under the stop (bore) | 334.9 (408 N) / 460 (600 N) | 408 N: 279 / 303 MPa (u 0.83 / 0.91); 600 N: 358 / 398 (u 0.78 / 0.87) | pass (FE replaces the estimate) | simulated rate × simulated force |
+| Lock-pin hole (pin A) | 369.8 / 460 | ≤ 96 MPa (u ≤ 0.21) | pass | simulated |
+| Sear tooth, 600 N / 408 N | 460 / 369.8 | 410-456 / 319-347 MPa (u 0.89-0.99 / 0.86-0.94) on session 10's model | **owed** on the as-saved halves (above) | simulated (session 10) |
+| Ø2 roller axle, lugs, needles | 700-1200 / 334.9-460 / s0 ≥ 1 | u ≤ 0.84 / ≤ 0.71 / s0 ≥ 3.6 | pass, unchanged (stop forces unchanged) | hand on simulated force |
+| Stop dynamics (TPU strain, deepest angle, dowel) | 0.40 / 0.60, ≥ 1°, 992 MPa | 0.358 / 0.463, 7.6°, ≤ 796 | pass, unchanged (TRIG-STOPS2 at the 7075 energy) | simulated |
+| hook_fe | — | void (option zero: no hook) | replaced by the tooth row | — |
+| Drop / jar-off, safety off | reported | 151 g nominal, 133 g at the Wide floor (his trigger, no hook) | reported; the safety blocks the trigger | hand (`hand_a7.json`) |
+
 ## Session 10 (2026-12-18, 20:51-): option zero answers it: Gabriel's existing sleeve stop holds the two-half 7075 sear, with a soft sleeve
 
 Coordinator 12-18: before choosing between (a) a reshaped hook and (c) a frame-fixed stop, ask whether the parts in his
@@ -998,6 +1039,16 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+Session 11:
+- **Applied by copying the approved working copy over his file**, after checking in SolidWorks that its tree is his 15
+  features plus exactly the 8 approved ones (and the two circles removed). Alternative: replay the edits by API on his
+  file (same result, more steps, more risk of a slip). The copy's two boss sketches were then fully defined in his file
+  (Gabriel's rule: every sketch agents touch ends fully defined); geometry unchanged.
+- **The 0.19 mm ledge is not filled in his CAD.** Filling it is an edit he has not approved; the FE question it raises
+  goes to Next steps (and to him only if the converged run needs it).
+- **No DESIGN_LOCK edit:** the coordinator asked for the sear material line; `run2/` is read-only for builders, so the
+  facts went back to the coordinator to write.
+
 Session 10:
 - **Opening stop = option zero: Gabriel's existing Ø3 dowel + TPU sleeve, as in his CAD.** Alternatives: (a) the trigger
   hook re-placed for the real 15.85-19.87° window (first look in session 9: it hits the latched cheeks, the nut sweep and
@@ -1828,6 +1879,29 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 11 (handover, `continue`). Done: Gabriel's approved sear edits are in his `Sear.SLDPRT` (backup in `_archive`),
+test 0b narrowed, assembly read-back clean, Part C table above, Part D rewritten. **Left: one converged tooth number
+on the as-saved halves.**
+
+0. `python docs/sear_cad/tooth3d_rb.py` (defaults: STEP_R 0.25, loft mode, ledge `fill`, one volume 442.44 mm³) was
+   relaunched at 10:47 (log `scratch/s11/tooth3d_rb_fill2.log`). If it landed, its key is in
+   `scratch/searcad_tooth3d_rb_ckpt.json` slot `rb_R0.25_fill`: re-ask it, do not relaunch. Converged (≤ 5 %) →
+   `python docs/sear_cad/open_stop_rb.py` gives the rows per sleeve modulus; put them in Part C (tooth row) and Gate A.
+   - If the peak is still at a sharp layer step (the bush-pocket side cut-back, or the loft's ends): add those edges
+     to `nose_fillet_loft` (it takes any chain; `nose_chain` finds the cheek-proud region nearest a point), or raise
+     the radius only if the drawing will carry it.
+   - Memory: the loft adds ≈ 60k nodes; the bore / lock refinements are already coarsened (h 0.4 / 0.45). Keep under
+     the 2.8 GB guard (`PX2_FE_MEM_GB` is not to be raised).
+1. **The 0.19 mm ledge** (centre layer proud of the cheek on the tooth's inner flank, B(−198.1..−196.3, 13.1..14.8),
+   0.55 mm²; and 0.06 mm² at B(−194.7, 19.4)): narrower than any cutter corner radius, so as drawn it machines as a
+   sharp 0.19 ledge. If the converged run passes **with it filled**, ask Gabriel (one picture) to approve filling it
+   (CheekSketch to the centre's line, about 3 entities, looks identical); kept-as-drawn needs its own converged model
+   (`SEARCAD_RB_STRIP=keep`), which the sharp ledge will not give.
+2. Drawing notes for the sear halves: cutter corner radius ≥ R0.25 at the layer steps (Part D 2), edge break ≤ 0.1.
+3. S12 second density when a Winder slot is free (unchanged).
+4. Ideas for others: the twin's sear mass and material (42CrMo4 → 7075-T6, 2.519 g) for CAD-RESYNC; the latch twin's
+   trigger profile at the roller level (session 9, 8.9 / 4.6 mm²) for LIMB-TWIN / CAD-RESYNC.
 
 Session 10 (parked: needs_human on the exact sear edits and the sleeve window, card `docs/cards/SEAR-CAD_edits.png`):
 
