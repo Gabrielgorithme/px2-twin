@@ -44,11 +44,13 @@ layer and the cheek layer of a half is then singular:
 | corner fill o 0.05 | the same + a small corner fill on that step | 1172.2 at the fill's edge | +20.1 %: singular (the fill makes new corners) | `tooth3d_rb_o05.json`, d2d9295aaf8a41e7 |
 | R0.25 loft, ledge kept | mitred faceted R0.25 on the nose step | first pass: peak moves to the **0.19 ledge** B(−196.91, 3.50, 13.39) | stopped (memory guard, then the ledge is singular too) | — |
 | R0.25 loft, ledge filled | as above, cheek filled to the centre line in the tooth box | invalid: an orphan 232.7 mm³ cheek plate left in the model (disp 3e11 mm, equilibrium 10 %) | bug fixed (one volume, 442.44 mm³), re-run below | `scratch/s11/tooth3d_rb_fill_INVALID.json` |
+| **R0.25 loft, ledge filled (fixed)** | pin A, mitred faceted R0.25 on the nose step, 0.19 ledge filled (session 10's one contour) | **671.6 MPa** at the rounded nose step B(−193.47, 3.50, 14.50); **0.4758 MPa/N** (session 10: 0.4656, +2.2 %); max tension 445.5 | **+5.2 %** (h 0.021 → 0.010; rule 5 %: borderline, the 11° facet kinks) ; equilibrium 0.08 % | `tooth3d_rb.json`, 862f32bc6c51a945; rows `open_stop_rb.json` |
 
 Field away from the corner (shell 0.5-0.8 mm from the nose-step edge, same load): 370 MPa (session 10) vs 392 MPa
-(sharp read-back), **+6 %**. The tooth row in the table below therefore stays session 10's converged 657 MPa / 0.466
-MPa/N, marked **owed**: a converged number on the as-saved halves (with the cutter's corner radius at the layer steps)
-is the open item of this task.
+(sharp read-back), +6 %. **The last run (R0.25 at the nose step, ledge filled) gives 0.4758 MPa/N, +5.2 %: it moves the
+sleeve window's top from ≈ 66 to ≈ 63.7 MPa** (600 N on a 65 MPa sleeve: 465 MPa, u 1.01; on 60 MPa: 445, u 0.97;
+`open_stop_rb.json`). It rests on two things the CAD does not show yet: the 0.19 mm ledge filled (not approved) and an
+R0.25 corner at the nose step (a drawing note). Not closed: see Next steps 0.
 
 Reads from the sharp run that do not sit at a layer step (simulated, per N of total stop force, linear): **pivot bore
 0.407 MPa/N** (574.4 MPa at 1411.5 N, at the bore's edge on the split face where the two holds meet; 0.116 off that
@@ -65,9 +67,9 @@ at 600 N, sleeve 60), and its lock-hole hand rate 0.27 × 0.415 = 0.112.
 | Latch twin (300 draws) | ≥ 300 draws, failure bound | 0 of 300 no-latch, bound 1.0 % (v −0.52, session 7/8); the outline at the nose and lobe is unchanged, inertia −0.05 % (hole moved 4.30 → 3.88 mm from the pivot) | pass, unchanged | simulated (twin) |
 | Release | lubricated (Gabriel 12-18) | slow-release check per build (Part D 5) | as session 8 | hand / bench |
 | S12 at the latch | 460 | 275.4 MPa (u 0.60); its peak B(−194.0, 9.13) is 112° round the bore from the new hole | pass, unchanged | simulated |
-| S12 under the stop (bore) | 334.9 (408 N) / 460 (600 N) | 408 N: 279 / 303 MPa (u 0.83 / 0.91); 600 N: 358 / 398 (u 0.78 / 0.87) | pass (FE replaces the estimate) | simulated rate × simulated force |
+| S12 under the stop (bore) | 334.9 (408 N) / 460 (600 N) | 408 N: 263 / 286 MPa (u 0.79 / 0.85); 600 N: 338 / 376 (u 0.73 / 0.82) (0.3839 MPa/N, last run; sharp run 0.407) | pass (FE replaces the estimate) | simulated rate × simulated force |
 | Lock-pin hole (pin A) | 369.8 / 460 | ≤ 96 MPa (u ≤ 0.21) | pass | simulated |
-| Sear tooth, 600 N / 408 N | 460 / 369.8 | 410-456 / 319-347 MPa (u 0.89-0.99 / 0.86-0.94) on session 10's model | **owed** on the as-saved halves (above) | simulated (session 10) |
+| Sear tooth, 600 N / 408 N | 460 / 369.8 | read-back model (R0.25 nose step, ledge filled): 419-465 / 326-354 MPa (u 0.91-**1.01** / 0.88-0.96); passes to ≈ 63.7 MPa | **open**: window top 65 → ≈ 63.7, or a larger corner radius (Next steps 0) | simulated (+5.2 %, borderline) |
 | Ø2 roller axle, lugs, needles | 700-1200 / 334.9-460 / s0 ≥ 1 | u ≤ 0.84 / ≤ 0.71 / s0 ≥ 3.6 | pass, unchanged (stop forces unchanged) | hand on simulated force |
 | Stop dynamics (TPU strain, deepest angle, dowel) | 0.40 / 0.60, ≥ 1°, 992 MPa | 0.358 / 0.463, 7.6°, ≤ 796 | pass, unchanged (TRIG-STOPS2 at the 7075 energy) | simulated |
 | hook_fe | — | void (option zero: no hook) | replaced by the tooth row | — |
@@ -1884,10 +1886,13 @@ Session 11 (handover, `continue`). Done: Gabriel's approved sear edits are in hi
 test 0b narrowed, assembly read-back clean, Part C table above, Part D rewritten. **Left: one converged tooth number
 on the as-saved halves.**
 
-0. `python docs/sear_cad/tooth3d_rb.py` (defaults: STEP_R 0.25, loft mode, ledge `fill`, one volume 442.44 mm³) was
-   relaunched at 10:47 (log `scratch/s11/tooth3d_rb_fill2.log`). If it landed, its key is in
-   `scratch/searcad_tooth3d_rb_ckpt.json` slot `rb_R0.25_fill`: re-ask it, do not relaunch. Converged (≤ 5 %) →
-   `python docs/sear_cad/open_stop_rb.py` gives the rows per sleeve modulus; put them in Part C (tooth row) and Gate A.
+0. **The tooth on the as-saved halves:** `python docs/sear_cad/tooth3d_rb.py` (defaults: STEP_R 0.25, loft, ledge
+   `fill`) landed: key 862f32bc6c51a945 (slot `rb_R0.25_fill` in `scratch/searcad_tooth3d_rb_ckpt.json`, re-ask, do
+   not relaunch): 0.4758 MPa/N, +5.2 %, window top ≈ 63.7 MPa (approved: 65). Choose, least change first:
+   (a) a larger corner radius at the nose-side step on the drawing (`SEARCAD_RB_STEP_R=0.5`, same script; a bull-nose
+   R0.5 end mill is a stock tool), which should bring the cap back over 65 and converge better (finer `n_arc`);
+   (b) if not, the sear-sleeve window top 65 → 63 MPa in test 0b (stricter acceptance: Gabriel's call, one picture);
+   plus the 0.19 ledge (item 1), on which this number rests. Then the tooth rows in Part C and Gate A.
    - If the peak is still at a sharp layer step (the bush-pocket side cut-back, or the loft's ends): add those edges
      to `nose_fillet_loft` (it takes any chain; `nose_chain` finds the cheek-proud region nearest a point), or raise
      the radius only if the drawing will carry it.
