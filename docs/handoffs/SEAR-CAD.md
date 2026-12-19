@@ -4,7 +4,7 @@ Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). 
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
 
-## Session 19 (2026-12-19, 17:26-): lug root rounded R 1.0 (twin: u 0.71 at Gent stiff 408 N, 1.01 at secant stiff 600 N, converged); six slider plates and the sear drawn on working copies (zero rebuild errors, his 91 files unchanged); the read-back FE peaks on a centre/cheek layer step (singular, not settled): one contour across the layers next; latch at the new spring 173 of 300 draws, 0 no-latch
+## Session 19 (2026-12-19, 17:26-): lug root rounded R 1.0 (twin: u 0.71 at Gent stiff 408 N, 1.01 at secant stiff 600 N, converged); six slider plates and the sear drawn on working copies (zero rebuild errors, his 91 files unchanged); the read-back FE peaks on a centre/cheek layer step (singular) and the drawn foot reads u ~1.0 at Gent stiff 408 N: one contour + a fuller foot next; latch at the new spring 173 of 300 draws, 0 no-latch
 
 **Nothing of Gabriel's was saved or changed** (inventory of his 91 CAD files by size, mtime and hash identical before
 and after: `scratch/s19/inv.py`; only SolidWorks lock files `~$` came and went). A. Slider was opened read-only once to
@@ -93,6 +93,19 @@ zone carries 68.5 MPa. The twin, which made the two layers one contour there, ga
 **Not settled this session.** The fix is geometric and on the copy (Next steps 1): one contour across both layers in
 the lug zone (the cheek follows the centre's outline behind the lug, or the centre the cheek's, whichever his
 `Cut-LobeStep` / fork slot allow; the foot fillets on one shared edge), then re-read and re-run both cases.
+
+**One-contour prediction** (`flatface_fe_s19.py stiff_gent_408 uni`: the read-back cheek_m set equal to the centre
+layer within 2.5 mm of the lug sector, key efe56f7d3a04d0c1; field `docs/sear_cad/flatface_fe_s19_field_uni.json`):
+the step behind the lug is gone (34.8 MPa there, was 488.1), but the case peak (1209 MPa, +37 %) sits on the zone's
+own edge at B(−197.36, 13.38), an artificial step this shortcut makes: the run is not a design value. On the same
+field **the face's foot reads 374.5 MPa on the cheek (y 4.02), u 1.01 at Gent stiff 408 N** (mesh refined at the
+artificial peak, not at the foot: indicative). His sear meets the face plane at r 5.35 with a ~44 deg corner, steeper and
+lower than the twin's foot (which bulged 0.25 mm more and gave 263.8 MPa): **R 1.0 is not enough on the drawn part.**
+Next session, on the copy: one contour across the layers (CheekSketch vs Sketch1 behind the lug) AND a fuller foot: the
+twin's 0.25 mm bulge in front of the face below r 6 (material at r < 6 never meets the block, r >= 6; session 19's
+r 5.4-6.0 fillet piece cleared the nut sweep by 1.32, the Tensioner by 1.20 mm) or a larger root radius (R 1.5 reaches
+the face at r 6.2: the block's inner corner then needs a 0.25 mm chamfer, ratio cost negligible); then the read-back FE
+of all four cases, converged at the foot.
 
 **5. Latch twin at the new spring (s −10.1, latch 43.1 N·mm; rows copied from session 18's worktree w1, resumed
 here; `latch_cad.py run ... 4`, rows in `audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored).** 409 cases: nominal
@@ -2568,7 +2581,7 @@ that folder: copy the folder whole), the inventory script `scratch/s19/inv.py` w
 in `C:/PX2work/wt2/w3/audit_out/sear_cad/rows_d2_7075.jsonl` (426 s −10.1 cases at 19:06). Done: rounded-root FE (R 1.0, `flatface_fe_s18.json` `*_r10`), six plate copies and the sear copy
 (`scratch/s19/wc/`, zero errors, his files unchanged), read-back rows (`sear_rb_s19.json`), read-back FE driver
 (`flatface_fe_s19.py`), latch 173 of 300 draws. Left, in order:
-1. **Make the lug zone one contour across the two layers on the Sear copy, then the read-back FE.** The read-back FE
+1. **Make the lug zone one contour across the two layers on the Sear copy AND fill the face's foot (the drawn foot reads u ~1.0 at Gent stiff 408 N: session 19 section 4), then the read-back FE.** The read-back FE
    of session 19 peaks on the centre/cheek joint where his two outlines differ (section 4 of session 19): behind the
    lug (B(−193.56, 19.02) = Sear part (−1.41, −9.51): the cheek proud of a cut-back centre, up to 0.63 mm; checked
    19:10: it is NOT `Cut-LobeStep` (part x 3.3-7.0, y −1.2..−4.4, the close stop: keep) nor the fork slot, but his
