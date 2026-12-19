@@ -233,6 +233,9 @@ closing.
 
 ## Next steps
 
+Running when the session was stopped (08:49, silent 45 min): only a loop polling `main` for the TWIN-FE-PICK merge;
+no test or computation, nothing to relaunch. TWIN-FE-PICK still not on main at 08:49.
+
 Session of 12-19 06:52-08:10. Done: main (SHOT-REAUDIT, 683f3a16) merged, commit e7504d20, no conflict (its only
 Python change is a comment in `sims/shot_energy/sim.py`). Then, on a temporary uncommitted merge of run2/TWIN-FE-PICK
 at **830d1835** (its handoff head; Python identical to 08fc8e73), aborted after:
