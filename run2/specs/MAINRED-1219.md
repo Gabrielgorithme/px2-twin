@@ -72,3 +72,9 @@ Run these one file at a time: `px2_twin/twin/test_toy_shot_pack.py` (slow, see t
 ## Handoff
 `docs/handoffs/MAINRED-1219.md`: one plain line first per failure (cause, fix), the peak check before/after on both
 plates, the cold-build timing and the proposal, and `## Decisions`.
+
+## Coordinator note 1 (12-19)
+The earlier diagnosis found that the Mirror plate fails the same peak-lift way as MidPlateV2: nearest twin vertex 0.131 mm from the FE peak, lift window one element = 0.077 mm. The fix in 2a must cover both plates, and still never loosen the check.
+
+## Coordinator note 2 (12-19 ~14:40)
+Gabriel approved the 2c pin update, choosing "Yes, update it (Recommended)" to: "Are you okay for updating the stored check value of the mid-plate corner stress from 121 to 136 MPa, so the check follows your 12-17 plates? (Simulated FE; still 0.30 of the 455 MPa limit for 7075-T6, was 0.27.)" So the builder updates `tests/test_fe_move.py`'s pinned `fe_vm_MPa` 121.27 -> the re-solved value (135.78), and `twin_vm_MPa` / `twin_u` to the values the FIXED twin peak lift gives (they should land at or near the FE peak). If `twin_vm_MPa` stays more than one element's worth below `fe_vm_MPa`, park instead. No parking is needed for this approval itself. Recorded in `run2/lock/5_test_edits.md` (12-19 ~14:40).
