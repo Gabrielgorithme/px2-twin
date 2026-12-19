@@ -36,6 +36,7 @@ import datetime as _dt
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -45,6 +46,7 @@ REGISTRY = REPO / "data" / "cad_sim_deps.json"
 SYNC_DIR = REPO / "data" / "cad_sync"
 REFERENCE = SYNC_DIR / "reference.json"
 RECORDS = SYNC_DIR / "records"
+PENDING = SYNC_DIR / "pending"  # CAD-STALE: committed refusals (a queued resync), never parked in audit_out/
 SNAP_DIR = REPO / "data" / "cad_snapshots"
 EXPORTS_DIR = REPO / "data" / "cad_exports"
 CLASSIFICATION = SNAP_DIR / "classification.json"
@@ -297,6 +299,9 @@ def sw_export_and_read(date: str, tag: str, reg: dict, export_assembly: bool = T
     rec = dict(date=date, tag=tag, label="measured from CAD (SolidWorks API, read-only)", px2=str(S.PX2_ASM))
     before = S.cad_file_list()
     rec["cad_files"] = dict(n=len(before), sha256=hashlib.sha256(_dump(before).encode()).hexdigest())
+    # CAD-STALE: each CAD file's SHA-256 at this read, so a derived file made from it can name its source's hash
+    rec["cad_files"]["files"] = {k: dict(size=v[0], mtime_ns=v[1], sha256=sha256(S.PX2_DIR / k))
+                                 for k, v in sorted(before.items())}
     sw = S.connect()
     opened = S.open_documents(sw)
     dirty = [d for d in opened if d["dirty"]]
@@ -614,6 +619,53 @@ def _record_path(date: str, tag: str) -> Path:
     return RECORDS / f"{date}_{tag}.json"
 
 
+def park_refusal(rec: dict, g: dict, task: str | None, src: Path | None = None, pending_dir: Path | None = None,
+                 rows: list | None = None) -> Path:
+    """CAD-STALE part 3: a refusing read is committed as a visible pending resync, not hidden in audit_out/.
+
+    The record moves from data/cad_sync/records/ to data/cad_sync/pending/<date>_<tag>.json (records/ keeps only reads
+    the reference holds, as tests/test_cad_sync.py requires) and a short list <date>_<tag>.pending.json names the
+    refused parts, the task whose run refused, and how to clear them. `python -m px2_twin.cad_stale` and CUT-READY list
+    every open one; CAD-RESYNC-AUTO turns it into a queued resync task. Nothing is accepted here.
+    """
+    pdir = pending_dir or PENDING
+    pdir.mkdir(parents=True, exist_ok=True)
+    stem = f"{rec['date']}_{rec.get('tag', 'sync')}"
+    dst = pdir / f"{stem}.json"
+    write_json(dst, rec)
+    if src is not None and src.exists() and src.resolve() != dst.resolve():
+        src.unlink()  # the record itself now lives in pending/ (same content, committed)
+    refused = sorted({f["part"] for f in g["findings"] if f.get("refuse")})
+    regs = sorted({f["registry"] for f in g["findings"] if f.get("refuse") and f.get("registry")})
+    todo = [r for r in (rows or []) if r.get("verdict") not in ("PASS", "INFO")]
+    lst = {"status": "open", "date": rec["date"], "tag": rec.get("tag"),
+           "task": task or os.environ.get("RUN2_TASK") or "unknown (pass --task)",
+           "record": rel(dst), "refused": refused, "registry_entries": regs,
+           "findings": [f["message"] for f in g["findings"] if f.get("refuse")],
+           "todo": [f"{r['part']}: {r['check']} ({r['verdict']}) {r.get('note', '')}".strip() for r in todo],
+           "clear_by": ["re-validate each part (python -m tools.cad_sync sim <part>, or the task its registry recipe "
+                        "names), then: python -m tools.cad_sync accept <parts> --by <task> --record " + rel(dst),
+                        "python -m tools.cad_sync pending --close " + rel(pdir / f"{stem}.pending.json") +
+                        " --by <task> (closes only when the guard on this record passes against the reference)"]}
+    write_json(pdir / f"{stem}.pending.json", lst)
+    print(f"\nREFUSED -> pending resync committed: {rel(pdir / f'{stem}.pending.json')} ({len(refused)} parts). "
+          "Commit data/cad_sync/pending/ with your task; do not move it to audit_out/.")
+    return pdir / f"{stem}.pending.json"
+
+
+def close_pending(path: Path, by: str, reference: Path | None = None) -> tuple[bool, list[str]]:
+    """Close a pending refusal once the guard on its record passes against the current reference (nothing loosened)."""
+    lst = read_json(path)
+    rec = read_json(REPO / lst["record"]) if not Path(lst["record"]).is_absolute() else read_json(lst["record"])
+    g = guard(rec["parts"], read_json(reference or REFERENCE), load_registry())
+    still = sorted({f["part"] for f in g["findings"] if f.get("refuse")})
+    if still:
+        return False, still
+    lst.update(status="closed", closed_by=by, closed=_dt.date.today().isoformat())
+    write_json(path, lst)
+    return True, []
+
+
 def run_sync(args, mode: str) -> int:
     reg = load_registry()
     ref = load_reference()
@@ -673,10 +725,14 @@ def run_sync(args, mode: str) -> int:
         g = guard(rec["parts"], ref, reg, tuple(args.accept or ()))
         if any(r["verdict"] in ("FAIL", "NOT CONVERGED") for r in rows):
             print("\nFAIL: the part(s) above do not pass. Nothing was marked validated; the twin is not updated.")
+            if not args.record:
+                park_refusal(rec, g, args.task, _record_path(date, args.tag), rows=rows)
             return 1
         print_guard(g)
     if g["verdict"] != "PASS":
         print("\nNot updating the twin. Re-validate the parts above (sim mode or a task), then run again.")
+        if not args.record:
+            park_refusal(rec, g, args.task, _record_path(date, args.tag), rows=rows)
         return 1
     if args.accept:
         acc = accept_parts(ref, rec, list(args.accept), "Gabriel (--accept, cosmetic)", reg)
@@ -725,6 +781,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--mesh-id", help="mesh set id (default px2_<date>)")
         p.add_argument("--cam-faces", help="cam face export for the part map (default TWIN-13's)")
         p.add_argument("--discard-open", action="store_true", help="drop unsaved changes in open SolidWorks documents")
+        p.add_argument("--task", help="the task running this read (named in a pending refusal; default $RUN2_TASK)")
     p = sub.add_parser("replay", help="rebuild a committed mesh set and part map into scratch/ and compare")
     p.add_argument("--step", default=None, help="the set's STEP (default OneDrive PX2/STEP/PX2_2026-12-04.STEP)")
     p.add_argument("--mesh-id", default="px2_2026-12-04")
@@ -737,6 +794,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--accept", nargs="*")
     p = sub.add_parser("registry")
     p.add_argument("--record", help="record to check coverage against (default the newest)")
+    p = sub.add_parser("pending", help="list the committed refusals still open, or close one")
+    p.add_argument("--close", help="a data/cad_sync/pending/*.pending.json to close (only if its guard now passes)")
+    p.add_argument("--by", help="the task closing it")
     p = sub.add_parser("accept")
     p.add_argument("parts", nargs="+")
     p.add_argument("--by", required=True, help="the task (or person) that re-validated them")
@@ -767,6 +827,20 @@ def main(argv: list[str] | None = None) -> int:
         cov = coverage(reg, read_json(rp)["parts"])
         print(f"{rp}: {cov['n_parts']} parts; in neither list: {cov['missing'] or 'none'}")
         return 1 if cov["missing"] else 0
+    if a.cmd == "pending":
+        if a.close:
+            if not a.by:
+                print("--close needs --by <task>")
+                return 2
+            ok, still = close_pending(Path(a.close), a.by)
+            print(f"closed {a.close}" if ok else f"still refused against the reference: {still}")
+            return 0 if ok else 1
+        lst = [read_json(p) | {"file": rel(p)} for p in sorted(PENDING.glob("*.pending.json"))] if PENDING.exists() else []
+        opn = [x for x in lst if x.get("status", "open") == "open"]
+        for x in opn:
+            print(f"{x['file']}: {x['date']} {x['task']}: {', '.join(x['refused'])}")
+        print(f"{len(opn)} open pending refusal(s)")
+        return 1 if opn else 0
     if a.cmd == "accept":
         reg = load_registry()
         ref = load_reference()

@@ -8,6 +8,11 @@ Sources (read only):
   TRIG-NUT's one-piece steel nut outline (tn_latch.steel_spec);
 - side plates: data/cad_snapshots/2026-11-30_trigger_zone_envelope.json silhouettes (CAD-12/CAD-03 notes: the latch
   zone outlines did not change, only MidPlateV2's y band at x <= -189.5).
+CAD-STALE (12-19): every source above is loaded through data/cad_sync/derived.json (px2_twin.cad_stale): a source
+behind Gabriel's CAD is refused unless told (PX2_ALLOW_STALE_GEOM=1, or ALLOW_STALE = True in this module). The
+trigger, the plates, the sear body and the roller now come from CAD-STALE's 12-19 read-back of his untouched CAD
+(docs/cad/CAD-STALE/*_2026-12-19.json). A script that must reproduce a historical row on the old files passes
+historical=True (it says so on stderr); the pivots stay TRIG-FIX's (equal to the 12-17 read to 0.0001 mm).
 Angles are the latch twin's (frame N): + = trigger pull, sear + = closing, nut + = opening. In frame B (x right,
 z up) a twin angle d is a rotation by -d about the part pivot.
 """
@@ -28,7 +33,25 @@ for q in (ROOT, ROOT / "docs" / "trigger_nut", ROOT / "docs" / "trigger_mfg", RO
     if str(q) not in sys.path:
         sys.path.insert(0, str(q))
 
+from px2_twin.cad_stale import require_current  # noqa: E402
+
 SPEC = json.loads((ROOT / "docs" / "trigger_fix" / "trigfix_spec.json").read_text(encoding="utf-8"))
+ALLOW_STALE = False
+TRIGGER_FACES = "docs/cad/CAD-STALE/trigL_faces_2026-12-19.json"
+ENVELOPE = "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json"
+SEAR_REST = "docs/cad/CAD-STALE/sear_rest_2026-12-19.json"
+OLD = {"trigger": "docs/cad/CAD-D3/trigL_faces_after.json",
+       "plates": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+       "sear": "docs/trigger_fix/trigfix_spec.json"}
+
+
+def _load(rel, historical=False):
+    """A derived geometry file, checked against Gabriel's CAD first (CAD-STALE)."""
+    if historical:
+        print(f"hw_geom: historical run on {rel} (not checked against the current CAD)", file=sys.stderr)
+    require_current(rel, allow_stale=historical or ALLOW_STALE)
+    d = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    return d
 PIV = {k: tuple(v) for k, v in SPEC["pivots_B"].items()}
 PHI_CAD = 1.5345558350306845
 
@@ -54,9 +77,9 @@ def _m2B(pts):
     return np.c_[c * x - s * y + T[0], s * x + c * y + T[1]]
 
 
-def trigger_faces():
+def trigger_faces(historical=False):
     """{part z level: polygon in B} for TriggerLeft (outer loops minus inner loops)."""
-    F = json.loads((ROOT / "docs" / "cad" / "CAD-D3" / "trigL_faces_after.json").read_text(encoding="utf-8"))
+    F = _load(OLD["trigger"], True) if historical else _load(TRIGGER_FACES)["faces"]
     out = {}
     for z, loops in F.items():
         polys = []
@@ -70,27 +93,35 @@ def trigger_faces():
     return out
 
 
-def trigger_B():
+def trigger_B(historical=False):
     """Silhouette of a trigger half seen along y (union of its faces), rest pose, with the pivot bore removed."""
-    f = trigger_faces()
+    f = trigger_faces(historical)
     return unary_union(list(f.values()))
 
 
-def trigger_mid_B():
+def trigger_mid_B(historical=False):
     """Trigger outline at the split face (y 0, full lever outline)."""
-    return trigger_faces()["-5.25"]
+    return trigger_faces(historical)["-5.25"]
 
 
-def sear_B():
-    """Sear silhouette (three plates + nose dowel), rest pose."""
+def sear_B(historical=False):
+    """Sear silhouette (all plates + nose dowel hole region), rest pose."""
+    if not historical:
+        d = _load(SEAR_REST)
+        return unary_union([Polygon(q["exterior"], q.get("interiors", [])).buffer(0) for q in d["sear_B"]])
+    _load(OLD["sear"], True)
     T = np.array(PIV["sear"])
     body = Polygon(np.array(SPEC["profiles_rel_B"]["sear"]) + T).buffer(0)
     rings = [Polygon(np.array(r) + T).buffer(0) for r in SPEC["profiles_rel_B"]["sear_vs_nut"]]
     return unary_union([body] + rings)
 
 
-def roller_B():
-    return Point(-201.8642, 0.6512).buffer(3.0, 128)
+def roller_B(historical=False):
+    if historical:
+        _load(OLD["sear"], True)
+        return Point(-201.8642, 0.6512).buffer(3.0, 128)
+    r = _load(SEAR_REST)["roller_B"]
+    return Point(*r["centre"]).buffer(r["r"], 128)
 
 
 def nut_B():
@@ -113,8 +144,8 @@ def sweep(geom, part, a0, a1, step=0.25):
     return unary_union([place(geom, part, a0 + (a1 - a0) * k / n) for k in range(n + 1)])
 
 
-def plates():
-    env = json.loads((ROOT / "data" / "cad_snapshots" / "2026-11-30_trigger_zone_envelope.json").read_text(encoding="utf-8"))
+def plates(historical=False):
+    env = _load(OLD["plates"], True) if historical else _load(ENVELOPE)
     out = {}
     for n in env["neighbours"]:
         if n["name"] in ("SliderBody_MidPlateV2-1", "SliderBody_OutPlateV2-1", "SliderBody_MidPlate2-1",
@@ -124,13 +155,16 @@ def plates():
     return out
 
 
-def plate_material():
+def plate_material(historical=False):
     """Region (x, z) where all three plates of a stack have material: a cross pin needs all three."""
-    p = plates()
+    p = plates(historical)
     return p["SliderBody_MidPlateV2-1"].intersection(p["SliderBody_OutPlateV2-1"]).intersection(p["SliderBody_MidPlate2-1"])
 
 
-def sear_vs_nut_B():
-    """The sear as the nut sees it (|y| <= 3.33: centre plate with the lock pin, and the nose dowel), rest pose."""
+def sear_vs_nut_B(historical=False):
+    """The sear as the nut sees it (|y| <= 3.33: centre plate with the lock pin, and the nose dowel), rest pose.
+    Still TRIG-FIX's spec (CAD-STALE re-read the whole sear, not its centre plate alone): refused while the Sear is
+    behind it, unless historical=True or ALLOW_STALE."""
+    _load(OLD["sear"], historical)
     T = np.array(PIV["sear"])
     return unary_union([Polygon(np.array(r) + T).buffer(0) for r in SPEC["profiles_rel_B"]["sear_vs_nut"]])

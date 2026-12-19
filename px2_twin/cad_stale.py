@@ -1,0 +1,247 @@
+"""CAD-STALE: which derived geometry files are behind Gabriel's CAD (read-only, no SolidWorks).
+
+Every derived geometry file that the studies or the twin load (outline JSONs, faces files, snapshots, STEP copies, mesh
+sets, parameter/spec files) has one row in ``data/cad_sync/derived.json``: the CAD file(s) it was read from (path
+relative to the CAD folder), each file's SHA-256 and mtime **at extraction**, the read date and the task. A source
+recorded as ``unknown`` (no hash was kept when it was read, and the CAD was saved after the read) counts as stale.
+
+    python -m px2_twin.cad_stale            # plain list; exit 0 when nothing is stale, 1 otherwise
+    python -m px2_twin.cad_stale --json     # the same as JSON (for CUT-READY and the coordinator's dashboard)
+    python -m px2_twin.cad_stale --cad <folder>   # another CAD folder (default: PX2_ONEDRIVE or OneDrive\\PX2)
+
+It also lists the open ``cad_sync`` refusals committed under ``data/cad_sync/pending/`` (CAD-STALE part 3): a part
+the guard refused and nobody has accepted yet is a pending resync, and it counts in the exit code too.
+
+Shared loaders (``docs/trigger_hw/hw_geom.py``) call :func:`require_current` before they read a derived file: a stale
+row raises :class:`StaleGeometry` unless the caller passes ``allow_stale=True`` or the environment variable
+``PX2_ALLOW_STALE_GEOM=1`` is set (a script that must reproduce a historical row on the old file says so).
+
+Rows with ``pinned`` are kept on the old CAD on purpose (a frozen baseline, drift's dated references: drift itself
+compares them to the CAD); rows with ``superseded_by`` name the newer file that replaced them for current work. Both
+are listed apart and do not count in the exit code.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+MANIFEST = REPO / "data" / "cad_sync" / "derived.json"
+PENDING_DIR = REPO / "data" / "cad_sync" / "pending"
+ENV_ALLOW = "PX2_ALLOW_STALE_GEOM"
+ENV_CAD = "PX2_ONEDRIVE"
+DEFAULT_CAD = Path(r"C:\Users\gabri\OneDrive\PX2")
+
+
+class StaleGeometry(RuntimeError):
+    """A derived geometry file is behind its CAD source."""
+
+
+class NoCadFolder(RuntimeError):
+    """The CAD folder is not there (another machine, OneDrive not synced)."""
+
+
+def cad_dir(cad: str | Path | None = None) -> Path:
+    return Path(cad) if cad else Path(os.environ.get(ENV_CAD, str(DEFAULT_CAD)))
+
+
+def load_manifest(path: Path = MANIFEST) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _mtime_iso(ns: int) -> str:
+    return _dt.datetime.fromtimestamp(ns / 1e9).strftime("%Y-%m-%d %H:%M")
+
+
+class _Hasher:
+    """Hashes each CAD file once per run (several rows share a part)."""
+
+    def __init__(self, root: Path):
+        self.root = root
+        self._c: dict[str, dict] = {}
+
+    def now(self, rel: str) -> dict:
+        if rel not in self._c:
+            p = self.root / rel
+            if not p.is_file():
+                self._c[rel] = {"exists": False}
+            else:
+                st = p.stat()
+                self._c[rel] = {"exists": True, "sha256": sha256(p), "mtime": _mtime_iso(st.st_mtime_ns),
+                                "mtime_ns": st.st_mtime_ns}
+        return self._c[rel]
+
+
+def source_state(src: dict, h: _Hasher) -> dict:
+    """One source of a row against the current CAD file: current / changed / unknown / missing."""
+    now = h.now(src["cad"])
+    out = {"cad": src["cad"], "at_read": src.get("sha256", "unknown"), "read_mtime": src.get("mtime")}
+    if not now["exists"]:
+        out.update(state="missing", why="the CAD file is not in the CAD folder any more")
+    elif src.get("sha256", "unknown") == "unknown":
+        out.update(state="unknown", now_mtime=now["mtime"],
+                   why=src.get("why") or "no hash recorded at the read; the CAD was saved after it")
+    elif src["sha256"] == now["sha256"]:
+        out.update(state="current", now_mtime=now["mtime"])
+    else:
+        out.update(state="changed", now_mtime=now["mtime"], why="the CAD file was saved since the read")
+    return out
+
+
+def row_state(row: dict, h: _Hasher) -> dict:
+    srcs = [source_state(s, h) for s in row.get("sources", [])]
+    bad = [s for s in srcs if s["state"] != "current"]
+    if not row.get("sources"):
+        state = "unknown"
+    else:
+        state = "stale" if bad else "current"
+    if row.get("pinned"):
+        kind = "pinned"
+    elif row.get("superseded_by"):
+        kind = "superseded"
+    else:
+        kind = "live"
+    return {"derived": row["derived"], "what": row.get("what", ""), "task": row.get("task"),
+            "read_on": row.get("read_on"), "readers": row.get("readers", []), "state": state, "kind": kind,
+            "behind": bad, "n_sources": len(srcs), "why_unknown": row.get("why_unknown"),
+            "pinned": row.get("pinned"), "superseded_by": row.get("superseded_by")}
+
+
+def open_pending(pending_dir: Path = PENDING_DIR) -> list[dict]:
+    """Committed cad_sync refusals whose parts are not all accepted yet (CAD-STALE part 3)."""
+    out = []
+    if not pending_dir.exists():
+        return out
+    for p in sorted(pending_dir.glob("*.pending.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if d.get("status", "open") == "open":
+            out.append(dict(d, file=str(p.relative_to(REPO)).replace("\\", "/") if p.is_relative_to(REPO) else str(p)))
+    return out
+
+
+def stale_report(cad: str | Path | None = None, manifest: Path = MANIFEST, pending_dir: Path = PENDING_DIR) -> dict:
+    root = cad_dir(cad)
+    if not root.is_dir():
+        raise NoCadFolder(f"CAD folder not found: {root}. Set {ENV_CAD} to Gabriel's PX2 CAD folder or pass --cad.")
+    man = load_manifest(manifest)
+    h = _Hasher(root)
+    rows = [row_state(r, h) for r in man["rows"]]
+    pend = open_pending(pending_dir)
+    live_stale = [r for r in rows if r["kind"] == "live" and r["state"] != "current"]
+    return {"cad_folder": str(root), "checked": _dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "n_rows": len(rows), "stale": live_stale,
+            "current": [r["derived"] for r in rows if r["kind"] == "live" and r["state"] == "current"],
+            "pinned": [r for r in rows if r["kind"] == "pinned"],
+            "superseded": [r for r in rows if r["kind"] == "superseded"],
+            "pending_refusals": pend, "ok": not live_stale and not pend}
+
+
+def _row_for(path: str | Path, man: dict) -> dict | None:
+    p = Path(path)
+    rel = (str(p.resolve().relative_to(REPO)) if p.is_absolute() else str(p)).replace("\\", "/")
+    for r in man["rows"]:
+        if r["derived"] == rel or r.get("derived_part") == rel:
+            return r
+    return None
+
+
+def require_current(path: str | Path, allow_stale: bool = False, cad: str | Path | None = None,
+                    manifest: Path = MANIFEST) -> dict:
+    """Check a derived file against its CAD before loading it. Returns the row state.
+
+    Raises StaleGeometry when the row is stale (changed, unknown or missing source) unless ``allow_stale`` or
+    ``PX2_ALLOW_STALE_GEOM=1``. A file with no manifest row is refused the same way (it cannot be checked). With no CAD
+    folder on this machine, a row whose sources all have a recorded hash is let through with a warning on stderr (it
+    cannot be checked here); an ``unknown`` source is stale anywhere.
+    """
+    allow = allow_stale or os.environ.get(ENV_ALLOW, "") not in ("", "0")
+    man = load_manifest(manifest)
+    row = _row_for(path, man)
+    hint = (f"Re-extract it from the current CAD (python -m px2_twin.cad_stale lists what is behind), or, to reproduce a "
+            f"historical row on purpose, pass allow_stale=True or set {ENV_ALLOW}=1.")
+    if row is None:
+        if allow:
+            return {"derived": str(path), "state": "unlisted"}
+        raise StaleGeometry(f"{path}: not in data/cad_sync/derived.json, so its CAD source cannot be checked. {hint}")
+    root = cad_dir(cad)
+    if not root.is_dir():
+        if all(s.get("sha256", "unknown") != "unknown" for s in row.get("sources", [])) and row.get("sources"):
+            print(f"cad_stale: CAD folder {root} not found; {row['derived']} not checked against the CAD",
+                  file=sys.stderr)
+            return {"derived": row["derived"], "state": "unchecked"}
+        st = {"derived": row["derived"], "state": "stale", "behind": [{"cad": s["cad"], "state": "unknown"}
+                                                                     for s in row.get("sources", [])]}
+    else:
+        st = row_state(row, _Hasher(root))
+    if st["state"] != "current" and not allow:
+        lines = "; ".join(f"{b['cad']} {b['state']}" + (f" (saved {b.get('now_mtime')})" if b.get("now_mtime") else "")
+                          for b in st.get("behind", []))
+        newer = f" Newer file: {row['superseded_by']}." if row.get("superseded_by") else ""
+        raise StaleGeometry(f"{row['derived']} (read {row.get('read_on')} by {row.get('task')}) is behind its CAD: "
+                            f"{lines or 'no CAD source recorded'}.{newer} {hint}")
+    return st
+
+
+# --------------------------------------------------------------------------------------------------------- CLI
+def _print(rep: dict) -> None:
+    print(f"CAD folder {rep['cad_folder']}, checked {rep['checked']}: {rep['n_rows']} derived files in "
+          f"data/cad_sync/derived.json")
+    if rep["stale"]:
+        print(f"\nSTALE ({len(rep['stale'])}): derived file, read on / by, CAD source behind, who reads it")
+        for r in rep["stale"]:
+            print(f"- {r['derived']}  (read {r['read_on']} by {r['task']}): {r['what']}")
+            for b in r["behind"][:8]:
+                when = f", CAD saved {b['now_mtime']}" if b.get("now_mtime") else ""
+                print(f"    {b['cad']}: {b['state']}{when}" + (f" ({b['why']})" if b.get("why") else ""))
+            if len(r["behind"]) > 8:
+                print(f"    ... and {len(r['behind']) - 8} more of {r['n_sources']} sources")
+            if r.get("why_unknown"):
+                print(f"    why unknown: {r['why_unknown']}")
+            if r["readers"]:
+                print(f"    read by: {', '.join(r['readers'][:6])}" + (" ..." if len(r["readers"]) > 6 else ""))
+    else:
+        print("\nNo live derived file is behind its CAD.")
+    if rep["pending_refusals"]:
+        print(f"\nPENDING RESYNC ({len(rep['pending_refusals'])} committed cad_sync refusal(s), parts not accepted yet):")
+        for p in rep["pending_refusals"]:
+            print(f"- {p['file']}: read {p.get('date')} by {p.get('task')}, refused: {', '.join(p.get('refused', []))}")
+    print(f"\nCurrent: {len(rep['current'])}. Pinned on purpose: {len(rep['pinned'])}. "
+          f"Superseded (historical, newer file named): {len(rep['superseded'])}.")
+    for r in rep["superseded"]:
+        print(f"  superseded: {r['derived']} -> {r['superseded_by']} ({r['state']})")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m px2_twin.cad_stale", description=__doc__.split("\n\n")[0])
+    ap.add_argument("--json", action="store_true", help="print the report as JSON")
+    ap.add_argument("--cad", help=f"CAD folder (default ${ENV_CAD} or {DEFAULT_CAD})")
+    ap.add_argument("--manifest", default=str(MANIFEST))
+    ap.add_argument("--pending", default=str(PENDING_DIR))
+    a = ap.parse_args(argv)
+    try:
+        rep = stale_report(a.cad, Path(a.manifest), Path(a.pending))
+    except NoCadFolder as exc:
+        print(f"cad_stale: {exc}", file=sys.stderr)
+        return 2
+    if a.json:
+        print(json.dumps(rep, indent=1))
+    else:
+        _print(rep)
+    return 0 if rep["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
