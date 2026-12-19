@@ -1,0 +1,68 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "midplate2_1219_bush": {
+   "slot": "midplate2_1219_bush",
+   "key": "eb5c68178bcfcd24",
+   "name": "midplate2_latched_517_mu030_1219_bush",
+   "where": "winder",
+   "peak_vm": 129.3053353312343,
+   "peak_at": [
+    -226.18233911748484,
+    8.8648202364109,
+    13.062677398484308
+   ],
+   "u": 0.46849759177983435,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": 8.785498561512622,
+   "equilibrium_error_pct": 8.263207273505965e-09,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-19T20:13:13"
+  },
+  "midplate2_1219_bush_hp0.04": {
+   "slot": "midplate2_1219_bush_hp0.04",
+   "key": "c9d8dfe195bfe6b2",
+   "name": "midplate2_latched_517_mu030_1219_bush_hp004",
+   "where": "winder",
+   "peak_vm": 139.39969077159404,
+   "peak_at": [
+    -226.17100550259516,
+    9.636485219105962,
+    13.063993619674878
+   ],
+   "u": 0.5050713433753408,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": 6.444892861401158,
+   "equilibrium_error_pct": 1.7268154008598483e-09,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-19T20:24:09"
+  },
+  "midplate2_1219_fillet_step": {
+   "slot": "midplate2_1219_fillet_step",
+   "key": "c945a58dfd2db8b7",
+   "name": "midplate2_latched_517_mu030_1219_fillet_step",
+   "where": "winder",
+   "peak_vm": 108.9879621417217,
+   "peak_at": [
+    -226.2098028415437,
+    9.25476901061457,
+    13.056872622179544
+   ],
+   "u": 0.39488392080333945,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": -0.07094759036416999,
+   "equilibrium_error_pct": 1.8183775439051777e-09,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 128.9 MPa at (-186.34, 9.55, 14.54) mm (dist clamp 84.89 mm, contact n/a) EXCEEDS peak_in 109.0 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-19T20:36:42"
+  }
+ }
+}
