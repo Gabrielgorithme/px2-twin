@@ -326,8 +326,7 @@
    "deps": [
     "SEAR-CAD",
     "CAD-STALE",
-    "SEAR-ASM",
-    "SEAR-MARGIN"
+    "SEAR-ASM"
    ],
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/sims/latch_contact/test_chk1.py",
    "title": "Resync after SEAR-CAD (coordinator 12-19, CAD-STALE card option a): clear CAD-STALE's pending refusal (19 parts) after the latch re-checks on the new sear and spring, cad_sync to a PASS with new mesh sets, FE STEP copies re-exported, the stale derived files refreshed; read and export only",
@@ -4504,7 +4503,8 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "SEAR-ASM"
+    "SEAR-ASM",
+    "CAD-RESYNC-1219"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "Geometry margin for the sear stop (Gabriel 12-19 ~23:00, 'Find geometry margin'): the smallest change within room and his machining limits that gives a cocking margin >= 1.5 at the worst corner and a stop ratio >= 1.25 below 40.3 MPa 98A, lug and backer u <= 0.85, latch 300/300; study on copies, one card",
