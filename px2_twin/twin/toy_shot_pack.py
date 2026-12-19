@@ -351,7 +351,18 @@ def replay(pack: dict[str, Any], t: float) -> dict[str, float]:
 
 def _peak_knots(raw: dict[str, Any], full: dict[str, np.ndarray]) -> dict[str, list[list[float]]]:
     """The sim's peaks at their exact times (each evaluated by the sim at a 0.5 us step), as (t s, value, rate 0)
-    knots of their column. Peaks that sit on a record are records already (not repeated)."""
+    knots of their column. Peaks that sit on a record are records already (not repeated): see _on_record_peaks."""
+    return _split_peaks(raw, full)[0]
+
+
+def _on_record_peaks(raw: dict[str, Any], full: dict[str, np.ndarray]) -> dict[str, list[tuple[int, float]]]:
+    """The sim's peaks that sit exactly on a 10 us record, as (record index, the sim's unrounded peak value) per
+    column: _build_series stores that value at that record instead of the column's quantised one (MAINRED-1219)."""
+    return _split_peaks(raw, full)[1]
+
+
+def _split_peaks(raw: dict[str, Any], full: dict[str, np.ndarray]
+                 ) -> tuple[dict[str, list[list[float]]], dict[str, list[tuple[int, float]]]]:
     row = raw["row"]
     ks: dict[str, list[tuple[float, float]]] = {}
 
@@ -373,6 +384,7 @@ def _peak_knots(raw: dict[str, Any], full: dict[str, np.ndarray]) -> dict[str, l
                 add(PEAK_COL[k], (row.get(tgrp) or {}).get(k), v)
     T = full["t_s"]
     out: dict[str, list[list[float]]] = {}
+    on_rec: dict[str, list[tuple[int, float]]] = {}
     for col, lst in ks.items():
         seen = set()
         for t, v in sorted(lst):
@@ -382,9 +394,10 @@ def _peak_knots(raw: dict[str, Any], full: dict[str, np.ndarray]) -> dict[str, l
             seen.add(key)
             j = int(np.argmin(np.abs(T - t)))
             if abs(T[j] - t) < 1e-10:
-                continue  # on a record: that record is kept (_forced)
+                on_rec.setdefault(col, []).append((j, v))  # on a record: that record is kept (_forced), unrounded
+                continue
             out.setdefault(col, []).append([t, v, 0.0])
-    return out
+    return out, on_rec
 
 
 def _peak_times_ms(raw: dict[str, Any]) -> list[float]:
@@ -416,14 +429,22 @@ def _forced(full: dict[str, np.ndarray], ring: dict[str, Any], peak_times_ms: li
     return m
 
 
-def _build_series(full, keep, knots, rates, use_load_rates: bool, tol: dict[str, float]) -> dict[str, Any]:
+def _build_series(full, keep, knots, rates, use_load_rates: bool, tol: dict[str, float],
+                  on_record: dict[str, list[tuple[int, float]]] | None = None) -> dict[str, Any]:
+    """The stored series: the kept records at their column's quantisation, except that a sim peak sitting exactly on
+    a kept record (``on_record``, from _on_record_peaks) is stored there unrounded, as a knot would be."""
     idx = np.nonzero(keep)[0]
     T = full["t_s"][idx]
+    pos = {int(j): i for i, j in enumerate(idx)}
     cols: dict[str, Any] = {}
     for k, (unit, kind, basis) in COLS.items():
         dec = decimals_for(tol[k])
+        vals = _q(full[k][idx], dec)
+        for j, v in (on_record or {}).get(k, ()):
+            if int(j) in pos:
+                vals[pos[int(j)]] = float(v)
         c: dict[str, Any] = {"unit": unit, "kind": kind, "basis": basis, "decimals": dec,
-                             "values": _q(full[k][idx], dec).tolist()}
+                             "values": vals.tolist()}
         if k in HERMITE:
             c.update(interp="hermite", rate=HERMITE[k][0], rate_scale=HERMITE[k][1])
         elif k == "contact":
@@ -461,7 +482,7 @@ def choose_samples(full: dict[str, np.ndarray], raw: dict[str, Any], k: int, use
     """Every k-th record plus the forced ones, then refined: in every stored interval where a dropped record misses
     a tolerance (replayed from the stored, quantised values), the worst record is added. Ends when none misses."""
     tol = tolerances(full, raw["e_shot"])
-    knots = _peak_knots(raw, full)
+    knots, on_rec = _split_peaks(raw, full)
     rates = _rate_cols(full) if use_load_rates else {}
     n = len(full["t_s"])
     keep = _forced(full, raw["ring"], _peak_times_ms(raw))
@@ -469,7 +490,7 @@ def choose_samples(full: dict[str, np.ndarray], raw: dict[str, Any], k: int, use
     ts = full["t_s"]
     names = [c for c in COLS if tol[c] > 0] + ["contact"]
     for _ in range(max_iter):
-        ser = _build_series(full, keep, knots, rates, use_load_rates, tol)
+        ser = _build_series(full, keep, knots, rates, use_load_rates, tol, on_rec)
         got = replay_many({"series": ser}, ts, names)
         worst = np.zeros(n)
         for c in names:
@@ -487,7 +508,7 @@ def choose_samples(full: dict[str, np.ndarray], raw: dict[str, Any], k: int, use
         first[1:] = cell[order][1:] != cell[order][:-1]
         pick = order[first & bad[order]]
         keep[pick] = True
-    ser = _build_series(full, keep, knots, rates, use_load_rates, tol)
+    ser = _build_series(full, keep, knots, rates, use_load_rates, tol, on_rec)
     return keep, ser, measure({"series": ser}, full, tol)
 
 
