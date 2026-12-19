@@ -851,6 +851,7 @@ export async function enterPlay(api) {
       });
     }
   }
+  let wasAsleep = true; // the lever's loop was asleep on the last frame (doFrame's forced tick on falling asleep)
   function doFrame(dt, now) {
     const t0 = performance.now();
     syncTrigger();
@@ -916,6 +917,12 @@ export async function enterPlay(api) {
     showEvents();
     render(r.alpha, false, now, true, tr.alpha);
     if (!lastDrew) prof.time("toy.hud", () => hudTick(now, false)); // chips waiting for the tick while nothing moves
+    // The frame the lever's loop falls asleep (e.g. it just hit the stop): chips still waiting (the stop chip that
+    // showEvents queued) are written now, in one forced tick, not left for a 10 Hz tick that a stopped loop may
+    // never reach. The write stays inside hudTick (TOY-PERF: no DOM writes outside the tick).
+    const asleep = !!loop.sleeping;
+    if (asleep && !wasAsleep && pending.size) prof.time("toy.hud", () => hudTick(now, true));
+    wasAsleep = asleep;
     return r;
   }
   // ---------------------------------------------------------------- lite (TOY-PERF)
