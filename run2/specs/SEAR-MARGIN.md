@@ -1,6 +1,7 @@
 # SEAR-MARGIN: geometry margin for the two sear-stop numbers that pass only on a bench check (Gabriel 12-19 ~23:00)
 
-Added 2026-12-19 by the coordinator. Tier 2, `needs_sw: true` (copies only), after SEAR-ASM.
+Added 2026-12-19 by the coordinator. Tier 2, `needs_sw: true` (copies only), after SEAR-ASM and CAD-RESYNC-1219 (the resync of the
+approved geometry runs first; this study ends on a card).
 
 ## Gabriel's approval
 "Find geometry margin (Recommended)" to: "Two numbers of the approved sear stop only pass on a bench check: the cocking

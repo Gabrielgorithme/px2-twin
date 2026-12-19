@@ -62,5 +62,8 @@ flat stop lug, pin D moved 2.5 mm, stock 1.4 mm spring, Flexfill 98A block on a 
   **BackerBar7075** (2.5 mm 7075-T6) and the new **SearSpring** (stock 1.4 mm wire / OD 7 / 3 turns, B0CZYLVJ4M); they
   enter the mesh sets and the derived-file manifest.
 - Runs after SEAR-ASM (A. Slider re-mated: spring on pin D, block and bar inserted), so the mesh sets carry the right
-  pose, and after SEAR-MARGIN's study.
+  pose.
+- It resyncs the approved 12-19 ~20:55 geometry. SEAR-MARGIN (a study ending on a card) runs after it; if SEAR-MARGIN's
+  edits later change his CAD after his approval, the resync after that merge (CAD-RESYNC-AUTO or a new CAD-RESYNC task)
+  covers it.
 - This task covers SEAR-CAD's and SEAR-ASM's CAD merges: CAD-RESYNC-AUTO must not queue another resync for them.
