@@ -226,6 +226,16 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    tree (not mine to touch). `test_beam_fields_carry_their_kind` now reads the catalogue through `add_field_kind`, as
    the page gets it.
 
+14. **`test_toy_fe` asks for the 250 gr shot pack just before its shot step, not at the start.** With Decision 13 the
+   server warmed at once (main's keys), but the page then missed READY's 600 s in my worktree (12-19 14:45-14:55):
+   the test's first `part=shot` request starts the server's background bolt grid (`toy_shot_pack.start_grid`: 51
+   bakes, one after the other, in a server thread, 2-4 min each on a busy PC), and on main's key the grid is cold
+   (also in `wt2/merge`, which holds no `toy_shot` packs for p2_sized `65625bab...`). Earlier sessions had the grid
+   cached for TOY-FE's own key, so it never ran. Play fetches a shot pack only when a bolt is loaded
+   (`mode.js` `loadBolt`), so the default view, the timeline comparison and Play's load now run before the grid
+   starts. No check changed: the same states are read and asserted. Alternative: copy baked packs into the merge
+   tree's cache (not mine to touch), or turn the grid off in tests (a server change outside TOY-FE).
+
 ## Tests
 
 **Final runs, 12-19 12:42-13:13, on this branch after merging main at ded33971 (TWIN-FE-PICK on main), commit

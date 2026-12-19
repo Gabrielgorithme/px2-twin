@@ -329,7 +329,9 @@ def test_toy_fe(twin_server):
     ea = float(info["ea_kN"]["default"])
     for part in ("cocking", "lever", "latch", "bolt_rail", "trigger", "trigger_loads"):
         urllib.request.urlopen(f"{base}/api/twin/toy_pack?build={BUILD}&part={part}", timeout=3600).read()
-    urllib.request.urlopen(f"{base}/api/twin/toy_pack?build={BUILD}&part=shot&bolt_gr=250&ea_kN={ea}", timeout=3600).read()
+    # the 250 gr shot pack is asked only just before the shot step: its first request starts the server's background
+    # bolt grid (toy_shot_pack.start_grid, 51 bakes in a server thread), which on a cold cache (a merge tree) slowed
+    # the page's own loading past READY's 600 s (12-19, handoff Decision 14)
     report: dict = {}
     hb = Headless(BROWSER, 1600, 1000, GPU, QUIET_FLAGS, tag="px2toyfe_")
     try:
@@ -391,6 +393,7 @@ def test_toy_fe(twin_server):
         for _ in range(30):
             c.js("PX2V.toy.frame(1/60, null, 2.0)")
         read("trigger_held_2deg")
+        urllib.request.urlopen(f"{base}/api/twin/toy_pack?build={BUILD}&part=shot&bolt_gr=250&ea_kN={ea}", timeout=3600).read()
         c.js("""(async () => { const t = PX2V.toy; t.release('trigger'); t.reset('cocked'); t.frame(0); t.selectBolt(250); t.loadBolt();
                  const k = t.shot().loaded.key; const w = t.shotWait(k); if (w) await w; t.frame(1/60); t.grab('trigger');
                  for (let j = 1; j <= 40 && !t.fired(); j++) t.frame(1/60, null, 4.2 * j / 40); t.release('trigger'); return t.fired() !== null; })()""")
