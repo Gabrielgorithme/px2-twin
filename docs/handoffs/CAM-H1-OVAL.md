@@ -12,11 +12,11 @@ Study only. Nothing on Gabriel's CAD, the twin, a test or a limit was changed. F
   changes the cam's shape and the whole draw (energy, peak force), a cam redesign, not a boss change.
 - So the only oval that keeps everything is one on the cable side only (the bottom 4.2 mm, where the cable loop
   hooks). I built that on a copy of your cam (stretched 4.0 mm away from the cable pull) and ran it against today's
-  round boss with the same model and mesh: the hot spot at the boss foot drops by about **1 %** at the shot
-  (FIGURES below). That is mesh noise, not a gain. The extension sticks out past the plate, so it stiffens the boss
+  round boss with the same model and mesh: the hot spot at the boss foot does not move: 330.6 → 332.2 MPa at the shot, 651.5 →
+  653.4 MPa at dry fire (+0.5 % and +0.3 %, inside the ±1 % mesh scatter). No gain. The extension sticks out past the plate, so it stiffens the boss
   but not the joint where the stress is.
 - The hot spot is also **in compression** (the cable bends the boss toward the hub; the hot corner is the hub side).
-  The fatigue check counts it like a tension spot, which is safe-side. The 190 gr bolt already brings it to 1.08.
+  The fatigue check counts it like a tension spot, which is safe-side. The 190 gr bolt already brings it to 1.08 (1.07 with LIMB-PATH +1.5 %). At dry fire both shapes are at 0.77 on yield (linear), unchanged by the oval: the accepted "small mark" stays.
 - It would cost: a new cable end loop 8 mm longer, a new sweep path for the T-cutter, +0.68 g on the cam.
 
 Picture: `docs/cam_h1_oval/outline_round_vs_oval.png` (blue today, orange the oval; the purple line is where the string
@@ -32,17 +32,30 @@ allowed 358.9 MPa at 25 000 cycles (0 → max, von Mises as smax, as F1). Factor
 Sy 503 MPa (a linear peak above yield says "yields", not by how much). Two meshes each: pass 0 (h 0.12 skins) and pass 1
 (+ h 0.06 balls at each spot), `tools/fe` check_convergence.
 
-FACTORS_TABLE
+| spot | shape | shot FE MPa (p0 -> p1, change) | 154 gr smax / factor | 190 gr smax / factor | dry fire MPa (p1) / margin on 503 |
+|---|---|---|---|---|---|
+| H1 root R0.5 (near side, the F1 spot) | round | 329.0 -> 330.6 (0.479 %) | 374.6 / **0.958** | 330.7 / **1.085** | 651.5 / 0.772 |
+| H1 root R0.5 (near side, the F1 spot) | oval | 324.7 -> 332.2 (2.75 %) | 376.4 / **0.954** | 332.3 / **1.08** | 653.4 / 0.77 |
+| far side top corner (oval: new R0.5) | round | 57.0 -> 59.6 (4.357 %) | 67.5 / **5.316** | 59.6 / **6.023** | 131.1 / 3.838 |
+| far side top corner (oval: new R0.5) | oval | 53.7 -> 54.4 (2.518 %) | 61.6 / **5.825** | 54.4 / **6.598** | 108.4 / 4.642 |
+| cable loop seat floor R1.49 | round | 146.7 -> 147.0 (0.926 %) | 166.6 / **2.155** | 147.0 / **2.441** | 288.8 / 1.742 |
+| cable loop seat floor R1.49 | oval | 150.0 -> 150.5 (0.691 %) | 170.5 / **2.105** | 150.5 / **2.385** | 294.3 / 1.709 |
+| anywhere in the boss + 1 mm | round | 329.0 -> 330.6 (0.479 %) | 374.6 / **0.958** | 330.7 / **1.085** | 651.5 / 0.772 |
+| anywhere in the boss + 1 mm | oval | 324.7 -> 332.2 (2.75 %) | 376.4 / **0.954** | 332.3 / **1.08** | 653.4 / 0.77 |
+| R11 hub step R0.5 (neighbour) | round | 273.5 -> 277.0 (2.638 %) | 313.9 / **1.143** | 277.1 / **1.295** | 552.8 / 0.91 |
+| R11 hub step R0.5 (neighbour) | oval | 274.1 -> 278.0 (1.711 %) | 314.9 / **1.14** | 278.0 / **1.291** | 552.4 / 0.911 |
 
-- **The F1 spot (H1 root R0.5, near side)**: round **ROUND154 at 154 gr, ROUND190 at 190 gr**; oval **OVAL154 / OVAL190**.
+All H1 spots pass the 5 % two-mesh check (oval root 2.75 % shot / 2.71 % dry, round 0.48 / 0.44 %); the only one that does not is the round far-side flange at dry fire (5.7 %, 131 MPa, far from any limit). Equilibrium error ≤ 0.03 % in every case.
+
+- **The F1 spot (H1 root R0.5, near side)**: round **0.958 at 154 gr, 1.085 at 190 gr**; oval **0.954 / 1.080**.
 - Its stress state: σ1 -3 MPa, σ3 -372 MPa at the shot (round, pass 1): a compressive corner. Max principal tension
-  anywhere at the boss foot is small (far-side flange 11 MPa round, OVALS1 MPa on the oval's new corner).
+  anywhere at the boss foot is small (far-side flange 11 MPa round, none on the oval's new corner: σ1 -0.8 MPa, it sits on the compression side too).
 - The cam's part max is elsewhere: FE-1212's converged trial 18 floor-drop corner 349.4 MPa at the same basis, so
   0.907 at 154 gr and 1.027 at 190 gr. E37-SWITCH's F1 (0.898 → 1.017) is that part max on trial 13 (352.9 MPa), not
-  the H1 root itself; the H1 root alone is ROUND154 / ROUND190. No boss change can lift the cam above the floor-drop
+  the H1 root itself; the H1 root alone is 0.958 / 1.085. No boss change can lift the cam above the floor-drop
   corner's factor.
 - Mesh scatter: the same round shot case on two other meshes (first run, without the far h 0.25 ball) read 329.4 →
-  335.9 MPa; with the ball 329.0 → 330.6. So ±1 % between equally fine meshes; the oval's change is inside it.
+  335.9 MPa; with the ball 329.0 → 330.6. So ±1 % between equally fine meshes; the oval's change (+0.5 %) is inside it.
 - Sensitivity (rule 2, the factor is within 10 % of 1.0): the round/oval comparison shares every load and S-N input,
   so none of them changes the verdict; the shared inputs are BOLT-190's (LIMB-PATH +1.5 % cable force: 190 gr 1.07,
   `docs/bolt/bolt_190/rows.json` method).
@@ -113,4 +126,4 @@ FACTORS_TABLE
 - `cad_trial.json` (read-back, edits, faces and tools), `envelope.py` / `envelope.json`, `string_clear.py` /
   `string_clear.json`, `outline_plot.py` / `outline_round_vs_oval.png`.
 - Cache keys (Winder): round shot f6b2a567e0d70c76 / 1651c4631e6f3b31, round dry 432eecc0c5b22df8 / 39cedc1ad6534186,
-  OVAL_KEYS.
+  oval shot 681cb3ad5d309e0b / 8ddcbb6baabbbab0, oval dry f27353efff1b517f / 1653ae87b9b61107.

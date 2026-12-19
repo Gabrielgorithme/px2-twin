@@ -21,6 +21,70 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-19T23:47:59"
+  },
+  "camh1oval_oval_shot_p1": {
+   "slot": "camh1oval_oval_shot_p1",
+   "key": "8ddcbb6baabbbab0",
+   "name": "camh1oval_oval_shot_p1",
+   "where": "winder",
+   "peak_vm": 332.18004456644337,
+   "peak_at": [
+    -60.82198329717944,
+    71.10074330990366,
+    23.2894943289524
+   ],
+   "u": 0.6603977029153943,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.024223951311022302,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T00:00:06"
+  },
+  "camh1oval_oval_dry_p0": {
+   "slot": "camh1oval_oval_dry_p0",
+   "key": "f27353efff1b517f",
+   "name": "camh1oval_oval_dry_p0",
+   "where": "winder",
+   "peak_vm": 639.46264318558,
+   "peak_at": [
+    -61.04868381520187,
+    71.06177823345766,
+    23.292128631486328
+   ],
+   "u": 1.2712975013629821,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.028996232253894326,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 641.9 MPa at (-64.05, 72.96, 23.23) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 639.5 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-20T00:15:00"
+  },
+  "camh1oval_oval_dry_p1": {
+   "slot": "camh1oval_oval_dry_p1",
+   "key": "1653ae87b9b61107",
+   "name": "camh1oval_oval_dry_p1",
+   "where": "winder",
+   "peak_vm": 653.3851031398386,
+   "peak_at": [
+    -60.82198329717944,
+    71.10074330990366,
+    23.2894943289524
+   ],
+   "u": 1.298976348190534,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.028691922677396873,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 654.2 MPa at (-77.05, 81.91, 23.42) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 653.4 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-20T00:26:39"
   }
  }
 }
