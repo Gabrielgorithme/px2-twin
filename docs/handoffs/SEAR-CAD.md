@@ -1,8 +1,66 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-11, 2026-12-18/19)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-12, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 12 (2026-12-19, 11:06-): tooth closed on the as-saved halves at R0.5; the sleeve band is capped by the tooth's shape, not by a fillet; sleeve pocket designed; parked for Gabriel
+
+**Direction (Run 3 coordinator, relaying Gabriel 12-19):** do not ask him to cap the sleeve at 63 MPa ("I'm not doing ten
+thousands bench tests on TPU sleeves. Geometry must be optimized against manufacturing limits and room limits"); widen
+the sleeve band toward the full TPU range by geometry; aim for comfortable margin, not u just under 1 ("I don't see a
+point in having a part barely shave its limit when there could be a fillet added"); the mid-plate pocket (spec note 4)
+on the same card.
+
+**Tooth FE at R0.5 (simulated, CalculiX on Winder, `SEARCAD_RB_STEP_R=0.5 SEARCAD_RB_NARC=8 python
+docs/sear_cad/tooth3d_rb.py` → `tooth3d_rb_R0.5_n8.json`, key e87d7f4d58cff96d):** pin at option A, 0.19 mm ledge filled,
+mitred faceted R0.5 at the nose-side layer step. **648.1 MPa at 1411.5 N = 0.4592 MPa/N, converged (−1.5 %, h 0.173 →
+0.086)**, equilibrium 0.08 %; peak moves to the step's top end B(−193.18, 3.68, 18.46), where the loft stops (overhang
+narrower than r). R0.25: 0.4758 (+5.2 %, borderline). So the radius buys **3.5 %**. Same run: max tension in the tooth
+441.8 MPa (0.313 MPa/N) at the hollow-side root B(−197.3, 0..2.4, 13.47); bore 0.3751 MPa/N (at the split-face hold
+edge; 0.1116 away from it); lock-pin hole 0.0884. (R0.5 with 12 facets crashed gmsh's optimiser, ScaledJac: not a result.)
+
+**Why fillets cannot widen the band much (geometry, read from the field of key 862f32bc6c51a945 and the outlines):** the
+centre layer's part of the tooth is a finger **≈ 2.4 mm wide** between the sleeve hollow (front) and the nut slot wall
+(back, x ≈ −193.6, which is also the edge of the Ø3 latch-dowel hole). Under the sleeve it bends: the back face is in
+compression (−690 MPa principal at the corner, uniaxial along the wall; 600-620 MPa also at z 17.5-18.9), the hollow-side
+root in tension (446). The nut catch sits **0.37 mm** behind the back wall at the cocked pose (TRIG-STOPS2 trimmed the
+tooth to the nut's relative sweep with 0.2 mm): the finger cannot widen backwards, and forwards is the hollow that sets
+the −34° stop. A corner radius at the step has room up to R0.5 (0.24 mm left to the nut face at y 3.33; R0.7 leaves
+0.13, R1.0 hits). The sleeve cannot thicken either (TRIG-STOPS2 `scan_od8.json`: an OD 8 sleeve has 0 clearance to the
+Tensioner and the sear-spring coil), and the stop force × soft-end strain is fixed by the TPU wall (2.15 mm): trading
+the 10 % strain margin (0.358 of 0.40) would lower the force by ≤ 10 %.
+
+**Sleeve band on the tooth (hand on simulated rates, `SEARCAD_OSRB_IN=tooth3d_rb_R0.5_n8.json python
+docs/sear_cad/open_stop_rb.py` → `open_stop_rb_R0.5_n8.json`):**
+
+| Tooth use of limit (worst of 408 / 600 N) | as saved, R0.25 | ledge filled + R0.5 |
+|---|---|---|
+| at 54.3 MPa (softest) | 0.91 | 0.88 |
+| top of band at u 1.0 | 63.7 MPa | **68.0 MPa** |
+| top of band at u 0.9 | none | 56.6 MPa |
+| top of band at u 0.85 (15 % margin) | none | **none** (0.878 at the softest) |
+| at 143.5 MPa (stiffest) | 1.46 | 1.41 |
+
+Full TPU 95A range (to 143.5) at 15 % margin needs ≈ 0.28 MPa/N, i.e. **≈ 40 % less stress per newton** than the best
+fillet: that is a different tooth / stop position, not a fillet. Bore row on the same rate: u ≤ 1.0 to 98 MPa, ≤ 0.85 to
+67.8 MPa (its peak is at the edge where the model's two holds meet; 0.11 MPa/N away from it).
+
+**Mid-plate sleeve pocket (spec note 4; read back from his CAD 12-19, A. Slider opened read-only, not saved;
+`docs/sear_cad/pocket_s12.py` → `pocket_s12.json`):** the sleeve runs y −5.50 … +2.85 and sits on the **left mid plate**
+(MirrorSliderBody_MidPlateV2) face y −5.50, 2.0 mm thick there; its +y end is free (the sear spring's leg S1 runs at
+y +3.65 … +4.85), so one plate only. Design: **pocket Ø6.6 × 0.5 deep centred on the sleeve's OD axis (0.40 off the
+dowel)**, run out through the plate edge at the top where the wall would be 0.40 mm (75-105°; nearest kept wall 0.95 mm),
+sleeve L 8.35 → 8.85. Keyed free turn ±7.2° (TPU facing the sear changes 0.003 mm). Dowel bearing in that plate (hand,
+dowel simply supported on the two mid plates, allowable 250 assumed): u 0.56 → 0.73 at the stiffest sleeve, 600 N;
+0.39 → 0.51 at 65 MPa. Stop rows unchanged (the sleeve's contact with the sear and its 2.15 mm wall do not move).
+Millable from the plate's inner face with a Ø3-4 end mill in the setup that already cuts that face.
+
+**Parked for Gabriel** (card `docs/cards/SEAR-CAD_band.png`): (a) apply the small edits (ledge fill, R0.5 corner note,
+pocket): band 54.3-68 MPa at u ≤ 1.0, one squeeze test per reel stays; or (b) a new design task on where the sleeve meets
+the sear (stop on the solid part of the sear or a re-shaped tooth with the nut slot), aiming at the full range with
+15 % margin; plates and sear redrawn, not checked yet. Recommended (b), with the pocket moved along with the sleeve.
+Nothing was saved in his CAD this session.
 
 ## Session 11 (2026-12-19, 08:57-): Gabriel's 12-19 "yes to both" applied to his Sear.SLDPRT; Part C on the read-back
 
@@ -69,7 +127,7 @@ at 600 N, sleeve 60), and its lock-hole hand rate 0.27 × 0.415 = 0.112.
 | S12 at the latch | 460 | 275.4 MPa (u 0.60); its peak B(−194.0, 9.13) is 112° round the bore from the new hole | pass, unchanged | simulated |
 | S12 under the stop (bore) | 334.9 (408 N) / 460 (600 N) | 408 N: 263 / 286 MPa (u 0.79 / 0.85); 600 N: 338 / 376 (u 0.73 / 0.82) (0.3839 MPa/N, last run; sharp run 0.407) | pass (FE replaces the estimate) | simulated rate × simulated force |
 | Lock-pin hole (pin A) | 369.8 / 460 | ≤ 96 MPa (u ≤ 0.21) | pass | simulated |
-| Sear tooth, 600 N / 408 N | 460 / 369.8 | read-back model (R0.25 nose step, ledge filled): 419-465 / 326-354 MPa (u 0.91-**1.01** / 0.88-0.96); passes to ≈ 63.7 MPa | **open**: window top 65 → ≈ 63.7, or a larger corner radius (Next steps 0) | simulated (+5.2 %, borderline) |
+| Sear tooth, 600 N / 408 N | 460 / 369.8 | session 12, R0.5 nose step + ledge filled (converged, 0.4592 MPa/N): 404-449 / 315-342 MPa at 54.3-65 (u 0.88-0.98 / 0.85-0.92); passes to 68.0 MPa; as saved (R0.25) to 63.7 | **parked for Gabriel** (session 12 card): never ≤ 0.85; full range needs ≈ 40 % less stress per N | simulated (converged −1.5 %) |
 | Ø2 roller axle, lugs, needles | 700-1200 / 334.9-460 / s0 ≥ 1 | u ≤ 0.84 / ≤ 0.71 / s0 ≥ 3.6 | pass, unchanged (stop forces unchanged) | hand on simulated force |
 | Stop dynamics (TPU strain, deepest angle, dowel) | 0.40 / 0.60, ≥ 1°, 992 MPa | 0.358 / 0.463, 7.6°, ≤ 796 | pass, unchanged (TRIG-STOPS2 at the 7075 energy) | simulated |
 | hook_fe | — | void (option zero: no hook) | replaced by the tooth row | — |
@@ -1041,6 +1099,18 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+Session 12:
+- **No 63 MPa cap question** (coordinator, Gabriel 12-19). Instead the tooth was closed at the largest corner radius
+  the nut leaves room for (R0.5; R0.7 leaves 0.13 mm at the cocked pose and only on a rest-pose check, R1.0 hits), and
+  the limit of the fillet route was shown with numbers. Alternatives tried or ruled out with evidence: 12-facet loft
+  (mesh crash), thicker sleeve (no room: scan_od8), trading strain margin (≤ 10 %, and Gabriel wants margin).
+- **Pocket in the left mid plate only, round and eccentric (his idea), opened through the edge** rather than a flat or a
+  tab: the 0.4 mm eccentricity locks the turn to ±7.2°, which changes the TPU facing the sear by 0.003 mm; a flat would
+  need a matching flat on the TPU sleeve and gives nothing the stop needs. Opened through the edge rather than leaving
+  a 0.40 mm sliver (burr-prone, no function). Depth 0.5: keeps 1.5 mm of dowel bearing (u 0.73 at the stiffest case).
+- **Park rather than apply the small edits.** They gain 4 MPa of band and the pocket depends on where the sleeve ends up;
+  whether to open a stop redesign is Gabriel's scope call (his plates change).
+
 Session 11:
 - **Applied by copying the approved working copy over his file**, after checking in SolidWorks that its tree is his 15
   features plus exactly the 8 approved ones (and the two circles removed). Alternative: replay the edits by API on his
@@ -1881,6 +1951,18 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 12 (parked: needs_human, card `docs/cards/SEAR-CAD_band.png`). Done: tooth on the as-saved halves converged at
+R0.5 (0.4592 MPa/N, key e87d7f4d58cff96d, slot `rb_R0.5_fill` in `scratch/searcad_tooth3d_rb_ckpt.json`: re-ask, do not
+relaunch); band rows `open_stop_rb_R0.5_n8.json`; pocket rows `pocket_s12.json`. Gabriel's answer decides:
+- (a) small edits: in his Sear.SLDPRT, CheekSketch filled to the centre's line on the tooth's inner flank (the 0.19 mm
+  ledge, B(−198.1..−196.3, 13.1..14.8), about 3 entities) and a drawing note "cutter corner R0.5 at the centre/cheek
+  step on the nose side"; in MirrorSliderBody_MidPlateV2 a pocket Ø6.6 × 0.5 on the sleeve's OD axis B(−202.185,
+  13.934) from the y −5.50 face, opened through the edge; SearStopSleeve L 8.35 → 8.85 (its −y end into the pocket;
+  re-mate). Backup and inventory first (`python scratch/s5/inv.py`), read back after, test 0b window 54.3-68 MPa.
+- (b) a stop redesign: a new task (coordinator) on where the sleeve meets the sear, aiming at ≈ 0.28 MPa/N; start from
+  TRIG-STOPS2 (`docs/trig_stops2/scan_od8.py`, `stops2.json` tooth.*, nut relative sweep 0.2 mm) and the finger
+  analysis in Session 12.
 
 Session 11 (handover, `continue`). Done: Gabriel's approved sear edits are in his `Sear.SLDPRT` (backup in `_archive`),
 test 0b narrowed, assembly read-back clean, Part C table above, Part D rewritten. **Left: one converged tooth number

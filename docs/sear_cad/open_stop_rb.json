@@ -9,6 +9,7 @@
  },
  "fe_converged": false,
  "fe_convergence": "+5.2 % from local h 0.0206 to 0.0103 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+ "source": "tooth3d_rb.json",
  "rows": [
   {
    "E_c_MPa": 54.3,
@@ -297,5 +298,13 @@
   "u_lock_hole": 143.5,
   "u_step": 143.5,
   "u_tooth_s10": 65.0
+ },
+ "E_c_where_u_reached_MPa": {
+  "u_tooth@u1.0": 63.7,
+  "u_tooth@u0.9": null,
+  "u_tooth@u0.85": null,
+  "u_bore@u1.0": 92.7,
+  "u_bore@u0.9": 73.0,
+  "u_bore@u0.85": 64.5
  }
 }
