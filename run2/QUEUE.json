@@ -325,7 +325,9 @@
    "needs_sw": true,
    "deps": [
     "SEAR-CAD",
-    "CAD-STALE"
+    "CAD-STALE",
+    "SEAR-ASM",
+    "SEAR-MARGIN"
    ],
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/sims/latch_contact/test_chk1.py",
    "title": "Resync after SEAR-CAD (coordinator 12-19, CAD-STALE card option a): clear CAD-STALE's pending refusal (19 parts) after the latch re-checks on the new sear and spring, cad_sync to a PASS with new mesh sets, FE STEP copies re-exported, the stale derived files refreshed; read and export only",
@@ -3944,7 +3946,13 @@
     "SEAR-CAD",
     "CAD-STALE",
     "CAD-RESYNC-AUTO",
-    "CAD-RESYNC-1219"
+    "CAD-RESYNC-1219",
+    "MARGIN-SWEEP",
+    "FE-SEAR-1219",
+    "FE-PLATES-1219",
+    "TWIN-SEAR-1219",
+    "HW-LIST5",
+    "SEAR-MARGIN"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
@@ -4277,7 +4285,8 @@
    "deps": [
     "TOY-SHOT",
     "TOY-LOADS",
-    "TOY-FE"
+    "TOY-FE",
+    "TWIN-SEAR-1219"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_accuracy.py tests/test_twin_consistency.py",
    "title": "Play mode, the accuracy readout on click and the proof that Play agrees with the timeline (Gabriel 12-14: preserving physical and scientific accuracy)",
@@ -4459,7 +4468,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "SEAR-CAD"
+    "SEAR-CAD",
+    "CAD-RESYNC-1219"
    ],
    "tests": "tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_trig.py",
    "title": "Re-solve the twin's Sear stress map on SEAR-CAD's final sear (0 matching points today: FE-TRIG's old CAD-D2 sear on SEAR-BUSH's shape) and remove LIMB-TWIN's TEMPORARY sear flags and test skip; tools/fe/test_fe.py passes whole, ending FE-TEST-1219's deselect",
@@ -4468,6 +4478,95 @@
     "Sear L2_latched_600N_mu030_4140 re-solved through tools/fe on the sear SEAR-CAD left in Gabriel's CAD (approved edits only), two-density convergence kept, re-exported on the twin's current mesh set; if that sear is not in the twin's mesh set or SEAR-CAD's edits are not applied: needs_human naming what is missing, no SolidWorks.",
     "allow_cad_mismatch, cad_mismatch_note, the TEMPORARY accuracy tag and the sear skip in tests/test_fe_trig.py removed; no new exemption; tools/fe/test_fe.py (whole, no deselect) and tests/test_fe_trig.py pass with no tolerance, limit or matching-point rule changed.",
     "Old -> new peak (simulated, MPa) and u against the allowable in docs/handoffs/FE-SEAR-1219.md, one plain line first and ## Decisions; a rise in u or a shorter margin said plainly first."
+   ]
+  },
+  {
+   "id": "SEAR-ASM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-CAD"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "A. Slider matches the approved sear stop (Gabriel 12-19 ~23:00, 'Yes, update it'): backup first, SearSpring re-mated concentric on the moved pin D, SearStopSleeve and its stop dowel suppressed, StopBlock98A and BackerBar7075 inserted, interference latched and over the swing; only these edits",
+   "spec": "run2/specs/SEAR-ASM.md; docs/handoffs/SEAR-CAD.md; run2/lock/6_solidworks.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "A. Slider.SLDASM backed up to PX2/_archive first (path and hash in the handoff); SearSpring-1's three distance mates to SliderBody_OutPlateV2-1 replaced by a concentric to the pin D dowel plus the existing face distance; SearStopSleeve-1 and its stop dowel suppressed (not deleted); BackerBar7075 in the two MidPlateV2 slots and StopBlock98A on it, face on the lug.",
+    "Rebuild with zero errors and no mate errors; interference latched and over the whole sear swing with the spring legs at 192 deg, before/after table; backer length taken from the assembly (old 18.9 mm assumed -> measured).",
+    "Inventory diff of his CAD folder: only A. Slider changed; anything else, or an edit that does not go as specified: backup restored and needs_human with one cheap picture, no improvising.",
+    "STL/mesh pack for the twin if the viewer needs the new pose; docs/handoffs/SEAR-ASM.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "SEAR-MARGIN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-ASM"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Geometry margin for the sear stop (Gabriel 12-19 ~23:00, 'Find geometry margin'): the smallest change within room and his machining limits that gives a cocking margin >= 1.5 at the worst corner and a stop ratio >= 1.25 below 40.3 MPa 98A, lug and backer u <= 0.85, latch 300/300; study on copies, one card",
+   "spec": "run2/specs/SEAR-MARGIN.md; docs/handoffs/SEAR-CAD.md; run2/lock/3_trigger.md; run2/lock/6_solidworks.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Cocking margin >= 1.5 at the worst tolerance corner and stop energy ratio >= 1.25 down to the lowest 98A stiffness reached (below 40.3 MPa, e.g. 35; the floor stated), with lug and backer u <= 0.85 (converged FE at the stiff 98A end), latch 0 no-latch in 300 draws, every clearance and wall kept; or how far the best change gets and what would be needed.",
+    "Whole-mechanism context, solved parts kept; his end mills r 0.2 / 0.5 / 0.75, 3-axis, stock springs only, no Amazon.de; no limit lowered or check redefined; numbers labelled simulated / hand / estimate / assumed.",
+    "Copies only: Gabriel's CAD folder inventory identical before and after.",
+    "ONE needs_human card in his template with before/after pictures, the exact CAD edits and both margins old -> new; docs/handoffs/SEAR-MARGIN.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-PLATES-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-RESYNC-1219"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_move.py tools/fe/test_fe.py tests/test_fe_export.py",
+   "title": "Re-solve the FE fields of the slider plates SEAR-CAD changed (MidPlateV2 + mirror with the backer slot, OutPlateV2, MidPlate2 and mirrors with pin D moved 2.5 mm) and FE of the new BackerBar7075 and its slot (hand u 0.84 so far); two-density check on the winners; pins only under run2/lock/5_test_edits.md",
+   "spec": "run2/specs/FE-PLATES-1219.md; docs/handoffs/SEAR-CAD.md; docs/handoffs/CAD-RESYNC-1219.md; run2/lock/5_test_edits.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Every changed slider-plate field re-solved through tools/fe on the current CAD geometry (hashes checked against data/cad_sync/derived.json), same load cases plus the backer-in-slot stop cases, re-exported on the twin's current mesh sets, registered in data/fe_fields/manifest.d/FE-PLATES-1219.json; two-density convergence on each part's governing spot.",
+    "BackerBar7075 3D FE under SEAR-CAD's stop cases (Gent 111 / secant 200 MPa, 408 / 600 N) against 369.8 / 460 MPa, old hand u 0.84 -> new simulated; slot edges reported.",
+    "Pinned values re-recorded only inside run2/lock/5_test_edits.md scopes (regenerated by the test's own path, old -> new shown, the paragraph quoted in the commit); a pin move no rule covers: needs_human with old -> new and one cheap picture; no check, tolerance, distance rule or matching-point count loosened; listed tests pass.",
+    "docs/handoffs/FE-PLATES-1219.md: one plain line first, old -> new peak (simulated, MPa) and u per field, a rise in u said first, and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-SEAR-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-RESYNC-1219"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_chk1.py px2_twin/twin/test_toy_pack.py px2_twin/twin/test_toy_latch_pack.py px2_twin/effort/test_effort.py px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_perf.py",
+   "title": "The twin's latch sim and Play toy on the approved sear stop (Gabriel 12-19 ~20:55): stock 1.4 mm spring (rate, legs, 192 deg), pin D moved, sear 2.663 g, the stop as the 98A block on the flat lug (not the sleeve); toy packs re-baked, effort rows for the new parts; look locked",
+   "spec": "run2/specs/TWIN-SEAR-1219.md; docs/handoffs/SEAR-CAD.md; docs/twin/TOY_PLAN.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "px2_twin/sims/latch_contact/sim.py and px2_twin/toy/toy_trigger*.py (and the trigger model files they read) on the new spring (rate, legs S1 9.4 / S2 7.0, installed 192 deg), pin D B(-210.50, 12.25), sear mass and inertia from CAD (2.663 g) and the 98A block stop on the flat lug; each input with its source and label; latch rows old -> new.",
+    "Toy packs re-baked by their own builders with T-grid / T-port / T-step / T-state unchanged; effort rows added for the lug, BackerBar7075 and StopBlock98A with source and label; sleeve rows marked superseded, nothing deleted.",
+    "Twin look locked (tag twin-look-2026-12-09): new parts in existing colours, no new default-view element, test_perf.py counters unchanged; pinned references only under run2/lock/5_test_edits.md, otherwise needs_human with old -> new; listed tests pass with no tolerance loosened.",
+    "docs/handoffs/TWIN-SEAR-1219.md with one plain line first and ## Decisions."
+   ]
+  },
+  {
+   "id": "HW-LIST5",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "SEAR-CAD"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Shopping list and bench sheet for the approved sear stop (Gabriel 12-19 ~20:55): P02 -> stock 1.4 mm spring B0CZYLVJ4M; P33's SearStopSleeve -> Flexfill 98A filament + printed StopBlock98A (NutStopSleeve kept); 2.5 mm 7075 bar stock added; Part D items 7-10 on the bench sheet",
+   "spec": "run2/specs/HW-LIST5.md; docs/handoffs/SEAR-CAD.md; run2/specs/HW-BUY.md; run2/lock/7_order_and_later.md",
+   "acceptance": [
+    "P02 is the stock 1.4 mm / OD 7 / 3-turn spring B0CZYLVJ4M with legs as drawn and its acceptance text updated; P33's sear half is Flexfill 98A filament (own line, real listing) plus the printed StopBlock98A, the NutStopSleeve unchanged; 2.5 mm 7075-T6 bar stock added; stock parts only, no Amazon.de.",
+    "Bench sheet gains SEAR-CAD Part D items 7-10 (98A coupon E_c 40.3-200 MPa, kitchen-scale spring check, block/backer fit, first 20 shots); the sear-sleeve items and the 54.3-65 MPa window marked replaced, not deleted.",
+    "Markdown, CSV and xlsx (make_xlsx.py, read back) agree, totals updated; docs/handoffs/HW-LIST5.md with a plain summary first and ## Decisions."
    ]
   }
  ]
