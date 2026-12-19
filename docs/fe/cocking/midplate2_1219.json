@@ -116,5 +116,78 @@
    "key_1207": "73f635ec9622edba",
    "peak_corner_1207_MPa": 112.75
   }
+ },
+ "midplate2_1219_fillet_step": {
+  "key": "c945a58dfd2db8b7",
+  "n_nodes": 108275,
+  "peak_vm_MPa": 108.99,
+  "peak_at_B": [
+   -226.21,
+   9.255,
+   13.057
+  ],
+  "h_at_peak": 0.111,
+  "peak_to_bush_axis_mm": 3.502,
+  "u": 0.3949,
+  "allowable_MPa": 276.0,
+  "converged": true,
+  "change_pct": -0.07094759036416999,
+  "convergence": "-0.1 % from local h 0.2 to 0.1 mm -> converged",
+  "refinement_verified": true,
+  "peaks_by_pass": [
+   {
+    "vm": 109.29942560164477,
+    "at": [
+     -226.24271425194223,
+     8.478474607840408,
+     13.05102835987148
+    ],
+    "nodes": 94427
+   },
+   {
+    "vm": 109.06528647464826,
+    "at": [
+     -226.17732750309742,
+     9.35880298940819,
+     13.062958082411924
+    ],
+    "nodes": 95735
+   },
+   {
+    "vm": 108.9879621417217,
+    "at": [
+     -226.2098028415437,
+     9.25476901061457,
+     13.056872622179544
+    ],
+    "nodes": 108275
+   }
+  ],
+  "nut_ball_values_MPa": null,
+  "unmasked_peak": {
+   "node": 23233,
+   "at": [
+    -186.336115724207,
+    9.549783230460154,
+    14.540881927725426
+   ],
+   "vm": 128.94673107423333,
+   "u": 0.467198300993599,
+   "body": 0,
+   "in_peak_in": false,
+   "dist_to_clamp_mm": 84.88671360675623,
+   "dist_to_contact_mm": null,
+   "exceeds_peak_in": true
+  },
+  "eq_err_pct": 1.8183775439051777e-09,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 128.9 MPa at (-186.34, 9.55, 14.54) mm (dist clamp 84.89 mm, contact n/a) EXCEEDS peak_in 109.0 MPa \u2014 check peak_in selector bounds"
+  ],
+  "old": {
+   "key_1217": "39e2c89bbf349c6f",
+   "peak_outside_nut_ball_1217_MPa": 102.15,
+   "key_1207": "73f635ec9622edba",
+   "peak_corner_1207_MPa": 112.75
+  }
  }
 }

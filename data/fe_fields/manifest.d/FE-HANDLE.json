@@ -149,14 +149,14 @@
    "mirror_parts": [
     "SliderBody_MidPlate2#2"
    ],
-   "fe_key": "39e2c89bbf349c6f",
+   "fe_key": "c9d8dfe195bfe6b2",
    "body": 0,
    "load_case": "latched_517_mu030",
    "case_group": "latched",
    "load": "latched at the nut, 517 N mu 0.30 (TRIG-FIX): nut pin 930 N, sear pin 974 N, trigger pivot 327 N, x 0.5 per side (bound: MidPlate2 alone takes its side; thickness share 1/3 = 0.667 x these values); held at the four M4 handle-stack bolts",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)",
-   "source": "FE-HANDLE (docs/fe/handle/fe_handle.py), midplate2_latched_517_mu030 [LIMB-TWIN 12-18: re-solved on the px2_2026-12-17 plate, docs/fe/cocking/plates1217.py slot midplate2_latched_517_mu030_1217; was 73f635ec9622edba]",
+   "source": "FE-HANDLE (docs/fe/handle/fe_handle.py), midplate2_latched_517_mu030 [LIMB-TWIN 12-18: re-solved on the px2_2026-12-17 plate, docs/fe/cocking/plates1217.py slot midplate2_latched_517_mu030_1217; was 73f635ec9622edba] [FE-TEST-1219 12-19: re-solved with a fine zone on the R3.5 window fillet, docs/fe/cocking/midplate2_1219.py slot midplate2_1219_bush_hp0.04; was 39e2c89bbf349c6f]",
    "scaling": {
     "mode": "linear",
     "channel": "nut_string_N",
@@ -182,34 +182,86 @@
      "radius_mm": 2.3,
      "values_MPa": [
       {
-       "vm": 130.02852018421032,
-       "at": [
-        -186.54251416634077,
-        9.511236000820265,
-        14.618223737452434
-       ],
-       "nodes": 160237
+       "vm": 130.5,
+       "nodes": 168075
       },
       {
-       "vm": 135.7216613214648,
-       "at": [
-        -186.35355106839,
-        10.133721027948223,
-        14.546558280108682
-       ],
-       "nodes": 160986
+       "vm": 130.18,
+       "nodes": 171195
       },
       {
-       "vm": 151.96893563974578,
-       "at": [
-        -186.68794120546957,
-        9.880510797291034,
-        14.675508974874097
-       ],
-       "nodes": 172720
+       "vm": 130.28,
+       "nodes": 180900
       }
      ],
-     "note": "masked on the twin field only: the faceted bore does not converge (+10.9 %, peak at [-186.34, 8.84, 14.543]); the STEP solve midplate2_latched_517_mu030_step (9103446f747316f5, round bores) gives 130.9 MPa (-0.25 %, at [-186.528, 9.603, 14.601]) [12-17 re-solve 39e2c89bbf349c6f: +10.7 % on the last pass, peak 1.74 mm from this ball's centre; highest value outside the ball 102.2 MPa]"
+     "note": "masked on the twin field only: the faceted bore does not converge (+10.9 %, peak at [-186.34, 8.84, 14.543]); the STEP solve midplate2_latched_517_mu030_step (9103446f747316f5, round bores) gives 130.9 MPa (-0.25 %, at [-186.528, 9.603, 14.601]) [12-17 re-solve 39e2c89bbf349c6f: +10.7 % on the last pass, peak 1.74 mm from this ball's centre; highest value outside the ball 102.2 MPa] [FE-TEST-1219 12-19 re-solve c9d8dfe195bfe6b2 (+ fine zone on the window fillet; this ball masked in the solve so its two-density check ran on the fillet; the bore itself only at the base 0.3 mm zone there): in-ball peaks [130.5, 130.2, 130.3] MPa]"
+    },
+    {
+     "where": "MidPlate2 R3.5 window-corner fillet (centre x -226.837, z 16.502), the twin's faceted arc (midplate2_latched_517_mu030): whole arc masked",
+     "source_study": "midplate2_latched_517_mu030",
+     "at_B": [
+      -225.6,
+      9.0,
+      13.4
+     ],
+     "radius_mm": 2.3,
+     "values_MPa": [
+      {
+       "vm": 109.7,
+       "at": [
+        -226.279,
+        8.4,
+        13.053
+       ],
+       "nodes": 167964
+      },
+      {
+       "vm": 117.95,
+       "at": [
+        -226.155,
+        8.624,
+        13.069
+       ],
+       "nodes": 169658
+      },
+      {
+       "vm": 129.31,
+       "at": [
+        -226.182,
+        8.865,
+        13.063
+       ],
+       "nodes": 178589
+      },
+      {
+       "vm": 110.57,
+       "at": [
+        -226.181,
+        9.296,
+        13.067
+       ],
+       "nodes": 168075
+      },
+      {
+       "vm": 130.42,
+       "at": [
+        -226.163,
+        9.42,
+        13.066
+       ],
+       "nodes": 171195
+      },
+      {
+       "vm": 139.4,
+       "at": [
+        -226.171,
+        9.636,
+        13.064
+       ],
+       "nodes": 180900
+      }
+     ],
+     "note": "masked on the twin field only: the twin's faceted fillet arc (33-gon, 11 deg kinks) does not converge: 117.9 -> 129.3 MPa (h 0.16 -> 0.08 mm, eb5c68178bcfcd24), 130.4 -> 139.4 MPa (0.08 -> 0.04 mm, c9d8dfe195bfe6b2); the round-edged STEP solve midplate2_latched_517_mu030_fillet_step (c945a58dfd2db8b7, docs/fe/cocking/midplate2_1217_step.py) gives 108.99 MPa (-0.07 %, at [-226.21, 9.255, 13.057]), u 0.395 [FE-TEST-1219 12-19]"
     }
    ],
    "peak_to_nearest_vertex": "fe_node",

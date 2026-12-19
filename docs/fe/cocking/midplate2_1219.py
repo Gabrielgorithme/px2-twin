@@ -1,18 +1,22 @@
 """FE-TEST-1219 (coordinator 12-19 19:37, option (a)): MidPlate2 latched_517_mu030 re-solved with a fine zone at the
 new rear bush hole and its two-density check at that spot.
 
+RESULT (12-19): on the twin's faceted plate the fillet peak does not converge (h_peak 0.08: 117.9 -> 129.3 MPa, +8.8 %;
+h_peak 0.04: 130.4 -> 139.4 MPa, +6.4 %): its 33-gon arc has 11 deg kinks, a weak singularity. The round-edged
+reference (slot midplate2_1219_fillet_step, docs/fe/cocking/midplate2_1217_step.py) converges: 108.99 MPa, -0.1 %.
+
 Why: the 12-17 re-solve (39e2c89bbf349c6f, docs/fe/cocking/plates1217.py) reused fe_handle.midplate2_case unchanged.
-Its refinement balls (nut, sear, trigger, lever, bolts) do not reach the rear bush hole the 12-17 plate added
-(centre x -226.837, z 16.502, r 3.5 mm), so the governing peak outside the masked nut-pin bore (102.15 MPa) sat in
+Its refinement balls (nut, sear, trigger, lever, bolts) do not reach the R3.5 window-corner fillet (centre x -226.837,
+z 16.502; first taken for a new rear bush hole, see BUSH_C), so the governing peak outside the masked nut-pin bore (102.15 MPa) sat in
 1.6 mm elements and the twin's peak check missed it by -6.44 % (check 5 %).
 
 Case: plates1217.midplate2_case_1217 (same loads, supports, material, allowable, h 2.0, h_peak 0.08) plus
-- a refine ball r 5 mm, h 0.4 mm on the rear bush hole (coordinator's numbers);
+- a refine ball r 5 mm, h 0.4 mm on that fillet (coordinator's numbers);
 - the registered nut-pin bore ball (manifest FE-HANDLE not_converged, centre (-185.988, 9.0, 16.0), r 2.3 mm: the
   faceted bore that does not converge) passed as not_converged, so tools/fe's peak search and its two-density passes
-  (h 0.16 -> 0.08 mm) land on the next peak, the bush hole, as LIMB-TWIN's outplate _masked case did.
+  (h 0.16 -> 0.08 mm) land on the next peak, the fillet, as LIMB-TWIN's outplate _masked case did.
 
-    python docs/fe/cocking/midplate2_1219.py [winder [h_peak]]   -> docs/fe/cocking/midplate2_1219.json (one slot per h_peak)
+    python docs/fe/cocking/midplate2_1219.py [winder [h_peak | step]]   -> docs/fe/cocking/midplate2_1219.json (one slot per run)
 """
 from __future__ import annotations
 
@@ -33,7 +37,9 @@ from tools import fe  # noqa: E402
 
 CKPT = HERE / "midplate2_1219_ckpt.json"
 OUT = HERE / "midplate2_1219.json"
-BUSH_C = (-226.837, 16.502)  # rear bush hole centre (x, z), frame B, r 3.5 mm (12-17 plate)
+BUSH_C = (-226.837, 16.502)  # centre (x, z) of the R3.5 window-corner fillet where the peak sits (named "bush" in the
+# first slots after a mislabel: the 12-17 rear bush hole is at (-222.897, 6.5), r 3.25 -> 3.0, 10 mm away; the fillet is
+# unchanged since 12-07). The case names keep "bush": they are part of the fe_cache keys.
 NUT_BALL = {"where": "MidPlate2 nut-pin bore wall, the twin's 13-gon facets (manifest FE-HANDLE not_converged)",
             "at_B": [-185.988, 9.0, 16.0], "radius_mm": 2.3}
 OLD = {"key_1217": "39e2c89bbf349c6f", "peak_outside_nut_ball_1217_MPa": 102.15,

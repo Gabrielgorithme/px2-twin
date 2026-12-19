@@ -41,6 +41,28 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-19T20:24:09"
+  },
+  "midplate2_1219_fillet_step": {
+   "slot": "midplate2_1219_fillet_step",
+   "key": "c945a58dfd2db8b7",
+   "name": "midplate2_latched_517_mu030_1219_fillet_step",
+   "where": "winder",
+   "peak_vm": 108.9879621417217,
+   "peak_at": [
+    -226.2098028415437,
+    9.25476901061457,
+    13.056872622179544
+   ],
+   "u": 0.39488392080333945,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": -0.07094759036416999,
+   "equilibrium_error_pct": 1.8183775439051777e-09,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 128.9 MPa at (-186.34, 9.55, 14.54) mm (dist clamp 84.89 mm, contact n/a) EXCEEDS peak_in 109.0 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-19T20:36:42"
   }
  }
 }
