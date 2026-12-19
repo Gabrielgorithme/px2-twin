@@ -245,6 +245,14 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    state; `toy/mode.js` returns `{ liveAccuracy: chainAcc(sum) }` from it. The state field, `fe_accuracy.js` and
    the tests read exactly what they read before. Alternative: wrap the painted state in fe_accuracy.js after each
    paint (a second pass over every part per frame, and a dependency of the paint on the tag module).
+16. **The release stop chip is written on the frame the lever falls asleep (coordinator 12-19, a red on main).**
+   `test_toy_lever.py:515` (`rel["stopShown"]`) failed on main: `showEvents()` queues the stop chip with `later()`,
+   which writes only on the 10 Hz `hudTick`; the test's loop stops on the first sleeping frame, and since LIMB-TWIN
+   changed the flight time the stop lands between ticks. `toy/mode.js` `doFrame` now calls `hudTick(now, true)` once
+   on the frame the lever's loop goes from awake to asleep, only when chip writes wait. The write stays inside the
+   tick (test_toy_perf's "no DOM writes outside the tick" holds; at most one extra tick per fall asleep, inside its
+   +2 slack). Neither test changed. Alternative: write the stop chip directly in `showEvents` (a DOM write outside
+   the tick, against TOY-PERF's rule).
 
 ## Tests
 
