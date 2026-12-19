@@ -7,6 +7,8 @@ reaction); only the outlines change. Layers: where the two read-back outlines di
 made one contour (no sliver faces); real steps (the centre proud of the cheek, or cut back) are kept.
     python docs/sear_cad/flatface_fe_s19.py [case,case] [uni]   -> docs/sear_cad/flatface_fe_s19.json
 (uni: the cheek_m equal to the centre layer within 2.5 mm of the lug: the one-contour edit, predicted)
+    python docs/sear_cad/flatface_fe_s19.py [case,case] s20   (session 20: outlines of the copy after the one-contour
+    edit, docs/sear_cad/sear_rb_s20_outlines.json; own checkpoint, cache tag s20rb_, runs keyed <case>_s20)
 Labels: geometry measured (CAD read-back); loads simulated (Winkler law, estimate) and assumed (width split, inertia
 shares as session 10); stresses simulated (CalculiX C3D10, tools/fe, two-density check).
 """
@@ -27,8 +29,10 @@ PICK = HERE / "flatface_s18.json"
 RB = HERE / "sear_rb_s19_outlines.json"
 OUT = HERE / "flatface_fe_s19.json"
 CKPT = ROOT / "scratch" / "searcad_flatface_fe_s19_ckpt.json"
+CKPT20 = ROOT / "scratch" / "searcad_flatface_fe_s20_ckpt.json"
 CASES = None
 UNIFY = False    # "uni": the cheek_m made equal to the centre layer within 2.5 mm of the lug (the one-contour edit)
+S20 = False      # "s20": read-back after session 20's one-contour edit
 
 
 def design():
@@ -53,9 +57,11 @@ def profiles(dz=None):
     return pc2, pk
 
 
-def geo(gmsh, tag="rb", unify=False):
-    global UNIFY
+def geo(gmsh, tag="rb", unify=False, rb=None):
+    global UNIFY, RB
     UNIFY = bool(unify)
+    if rb:
+        RB = HERE / rb
     B.design = design
     B.profiles = lambda dz: profiles(dz)
     return B.geo(gmsh, tag)
@@ -75,12 +81,15 @@ def main():
             st = blk[Ename][ld]
             L = B.loads(dz, st)
             c = B.case(tag, dz, L)
-            tag = tag + ("_uni" if UNIFY else "")
-            c["name"] = f"searcad_flatface_s19rb_{tag}"
-            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s19:geo", "args": {"tag": "rb", "unify": UNIFY},
-                             "cache_tag": ("s19rbu_" if UNIFY else "s19rb_") + dz["key"]}
+            tag = tag + ("_uni" if UNIFY else "") + ("_s20" if S20 else "")
+            c["name"] = f"searcad_flatface_{'s20' if S20 else 's19'}rb_{tag}"
+            args = {"tag": "rb", "unify": UNIFY}
+            if S20:
+                args["rb"] = "sear_rb_s20_outlines.json"
+            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s19:geo", "args": args,
+                             "cache_tag": ("s20rb_" if S20 else "s19rbu_" if UNIFY else "s19rb_") + dz["key"]}
             print(tag, "law", json.dumps(st), flush=True)
-            r = fe.checkpoint_solve(CKPT, tag, c, where="winder", post_fn=B.post, timeout_s=3600.0)
+            r = fe.checkpoint_solve(CKPT20 if S20 else CKPT, tag, c, where="winder", post_fn=B.post, timeout_s=3600.0)
             p = r.get("checkpoint_post") or B.post(r)
             p["u_lug"] = round(p["lug_vm_MPa"] / B.LIM[ld], 3)
             out["runs"][tag] = {"E_c_MPa": blk[Ename]["E_c_MPa"], "energy": ld, "law": st, "loads": L, **p}
@@ -96,4 +105,7 @@ if __name__ == "__main__":
         CASES = sys.argv[1].split(",")
     if len(sys.argv) > 2 and sys.argv[2] == "uni":
         UNIFY = True
+    if len(sys.argv) > 2 and sys.argv[2] == "s20":
+        S20 = True
+        RB = HERE / "sear_rb_s20_outlines.json"
     main()

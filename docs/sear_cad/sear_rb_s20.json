@@ -1,0 +1,119 @@
+{
+ "_labels": "geometry measured (CAD read-back of the working copy after the session 20 one-contour edit, SolidWorks tessellation); clearances simulated 2D",
+ "layers": {
+  "cheek_m": {
+   "lug_zone_sweep_clearance_mm": {
+    "tensioner": 0.977,
+    "midarm": 5.398,
+    "trigger_sweep": 5.957,
+    "pin_C": 11.724,
+    "nut_sweep": 0.0,
+    "plates_outside_or_holes": 0.0,
+    "pinD_set": 4.501,
+    "S1_leg_sweep": 2.477
+   },
+   "face_on_outline_r_mm": [
+    5.951,
+    9.75
+   ],
+   "cad_beyond_fe_mm2": 0.448,
+   "fe_beyond_cad_mm2": 0.373
+  },
+  "centre": {
+   "lug_zone_sweep_clearance_mm": {
+    "tensioner": 0.986,
+    "midarm": 5.402,
+    "trigger_sweep": 5.957,
+    "pin_C": 11.724,
+    "nut_sweep": 0.0,
+    "plates_outside_or_holes": 0.0,
+    "pinD_set": 4.501,
+    "S1_leg_sweep": 2.477
+   },
+   "face_on_outline_r_mm": [
+    5.951,
+    9.75
+   ],
+   "cad_beyond_fe_mm2": 1.717,
+   "fe_beyond_cad_mm2": 0.317
+  }
+ },
+ "layer_difference_in_lug_zone_mm2": {
+  "centre_proud_of_cheek": 0.0,
+  "cheek_proud_of_centre": 13.9878,
+  "cheek_proud_pieces": [
+   [
+    13.988,
+    [
+     -192.45,
+     15.44
+    ]
+   ]
+  ]
+ },
+ "vs_gabriel_original": {
+  "cheek_m": {
+   "added_vs_gabriel_mm2": 6.291,
+   "removed_vs_gabriel_mm2": 0.0,
+   "pieces": [
+    {
+     "area_mm2": 6.239,
+     "at_B": [
+      -195.73,
+      17.16
+     ],
+     "sweep_clearance_mm": {
+      "tensioner": 1.184,
+      "midarm": 6.133,
+      "trigger_sweep": 4.415,
+      "pin_C": 11.724,
+      "nut_sweep": 0.327,
+      "plates_outside_or_holes": 0.0,
+      "pinD_set": 4.501,
+      "S1_leg_sweep": 0.89
+     }
+    },
+    {
+     "area_mm2": 0.052,
+     "at_B": [
+      -193.86,
+      19.36
+     ],
+     "sweep_clearance_mm": {
+      "tensioner": 1.101,
+      "midarm": 10.515,
+      "trigger_sweep": 9.37,
+      "pin_C": 13.345,
+      "nut_sweep": 0.0,
+      "plates_outside_or_holes": 0.0,
+      "pinD_set": 6.544,
+      "S1_leg_sweep": 6.747
+     }
+    }
+   ]
+  },
+  "centre": {
+   "added_vs_gabriel_mm2": 5.648,
+   "removed_vs_gabriel_mm2": 0.0,
+   "pieces": [
+    {
+     "area_mm2": 5.648,
+     "at_B": [
+      -195.64,
+      17.48
+     ],
+     "sweep_clearance_mm": {
+      "tensioner": 1.179,
+      "midarm": 7.357,
+      "trigger_sweep": 6.116,
+      "pin_C": 11.724,
+      "nut_sweep": 0.338,
+      "plates_outside_or_holes": 0.0,
+      "pinD_set": 4.501,
+      "S1_leg_sweep": 2.669
+     }
+    }
+   ]
+  }
+ }
+}
