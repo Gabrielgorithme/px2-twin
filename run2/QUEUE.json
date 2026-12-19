@@ -212,6 +212,24 @@
    ]
   },
   {
+   "id": "SHOT-REAUDIT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_validation.py tests/test_validation_run2.py px2_twin/sims/shot_energy --deselect=tests/test_validation.py::test_real_registry_names_passed_audits",
+   "tests_note": "TEMPORARY, coordinator 12-19 under Gabriel's 12-16 temporary-measures rule: pre-audit runs only; the merge full suite checks it after ops/audits/SHOT-REAUDIT.1.md exists; scoped to this task, so it ends with it.",
+   "title": "Re-audit shot_energy after LIMB-TWIN's limb-frame change (unblocks main): test_real_shot_energy_mesh_edit_drops_the_flag fails because shot_energy/sim.py changed since audit BAL-02 (masses now in draw_force's limb frame, cc2c28a7, Tier 1); the validation system is right, audit the code and record it, never edit the test",
+   "spec": "run2/specs/SHOT-REAUDIT.md; docs/handoffs/LIMB-TWIN.md; ops/audits/BAL-02.4.md; px2_twin/core/validation.py; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "LIMB-TWIN's change to px2_twin/sims/shot_energy/sim.py (masses and virtual mass in draw_force's limb frame) audited: the physics checked, and energy and speed numbers old -> new against BAL-02's recorded values, every change explained.",
+    "The new audit recorded the way px2_twin/core/validation.py expects, honestly (no cosmetic edit for credit): shot_energy is 'audited' again on main after the merge, or the one unavoidable post-merge command is stated in the handoff's first line.",
+    "tests/test_validation.py passes unchanged: no test edit, no threshold or tolerance change; bolt and shot_dynamics status reported (audited here too if the same change made them 'changed').",
+    "If the new code is wrong it is fixed with old -> new numbers; if a design number moves: needs_human with a plain card, the numbers and one cheap picture.",
+    "docs/handoffs/SHOT-REAUDIT.md with one plain line first and ## Decisions."
+   ]
+  },
+  {
    "id": "SEAR-CAD",
    "tier": 3,
    "mode": "auto",
@@ -4326,6 +4344,22 @@
     "Measurement made steady without changing what it measures: >=10 runs under load all within the unchanged 0.2 ms, and an injected 25 % step slowdown (scratch copy) still fails.",
     "TEMPORARY PERF-LEVER exemption removed: assert phys[\"msPerFrame\"] <= PHYS_MS_TARGET back, no TEMPORARY PERF-LEVER label left; handoff docs/handoffs/PERF-LEVER.md.",
     "PHYS_MS_TARGET (0.2 ms) unchanged, test not skipped or marked flaky; if 0.2 ms cannot be met honestly under load: needs_human with the numbers, exemption left in place."
+   ]
+  },
+  {
+   "id": "TWIN-FE-PICK",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py tests/test_cad_sync.py tests/test_cycle_contract.py",
+   "title": "FE fields show on the p2_pick build again (unblocks main): LIMB-TWIN moved only p2_sized to mesh set px2_2026-12-17, so all 91 fields are stale on p2_pick and test_perf / test_fe_tex fail; fix the twin, not the tests",
+   "spec": "run2/specs/TWIN-FE-PICK.md; docs/handoffs/LIMB-TWIN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "px2_twin/web/3d/test_perf.py and px2_twin/web/3d/test_fe_tex.py pass on build=p2_pick unchanged: no test edit, no threshold change, build not switched.",
+    "p2_pick onto px2_2026-12-17 if its parts match (without breaking test_cycle_contract's tip-frame rule or p2_pick's pinned statics), else p2_pick gets its own field mapping; never a field shown on a mesh it was not solved for or mapped onto.",
+    "discover_fe_fields shows no field stale on p2_pick that is fresh on p2_sized, or the ones that legitimately differ are listed with the reason; p2_sized unchanged.",
+    "docs/handoffs/TWIN-FE-PICK.md with one plain line first and ## Decisions; if the tests cannot pass honestly: needs_human with the numbers."
    ]
   }
  ]
