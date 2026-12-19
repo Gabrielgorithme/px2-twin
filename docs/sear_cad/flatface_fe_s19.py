@@ -5,7 +5,8 @@ face at z 5.25, cheek_m = the outer face at z 10.5 with the boss). Model, loads,
 (flatface_fe_s17: -y half = centre y 0..3.5 + cheek 3.5..5.25, face force on 5.25 of 8.1 mm, inertia shares, lock pin
 reaction); only the outlines change. Layers: where the two read-back outlines differ by less than 0.04 mm they are
 made one contour (no sliver faces); real steps (the centre proud of the cheek, or cut back) are kept.
-    python docs/sear_cad/flatface_fe_s19.py [case,case]   -> docs/sear_cad/flatface_fe_s19.json
+    python docs/sear_cad/flatface_fe_s19.py [case,case] [uni]   -> docs/sear_cad/flatface_fe_s19.json
+(uni: the cheek_m equal to the centre layer within 2.5 mm of the lug: the one-contour edit, predicted)
 Labels: geometry measured (CAD read-back); loads simulated (Winkler law, estimate) and assumed (width split, inertia
 shares as session 10); stresses simulated (CalculiX C3D10, tools/fe, two-density check).
 """
@@ -27,6 +28,7 @@ RB = HERE / "sear_rb_s19_outlines.json"
 OUT = HERE / "flatface_fe_s19.json"
 CKPT = ROOT / "scratch" / "searcad_flatface_fe_s19_ckpt.json"
 CASES = None
+UNIFY = False    # "uni": the cheek_m made equal to the centre layer within 2.5 mm of the lug (the one-contour edit)
 
 
 def design():
@@ -40,6 +42,10 @@ def profiles(dz=None):
     J = json.loads(RB.read_text())
     pk = big(shapely.set_precision(Polygon(J["cheek_m"]).buffer(0), 0.02))
     pc = big(shapely.set_precision(Polygon(J["centre"]).buffer(0), 0.02))
+    if UNIFY:
+        import flatface_fe_s17 as B17
+        zone = B17.lug_part_pose(design()).buffer(2.5)
+        pk = big(shapely.set_precision(pk.difference(zone).union(pc.intersection(zone)).buffer(0), 0.02))
     proud = pc.difference(pk).buffer(-0.02, 4).buffer(0.02, 4)       # centre beyond the cheek (real step)
     cut = pk.difference(pc).buffer(-0.02, 4).buffer(0.02, 4)         # centre cut back from the cheek (real step)
     pc2 = big(pk.union(proud).difference(cut).buffer(0))
@@ -47,7 +53,9 @@ def profiles(dz=None):
     return pc2, pk
 
 
-def geo(gmsh, tag="rb"):
+def geo(gmsh, tag="rb", unify=False):
+    global UNIFY
+    UNIFY = bool(unify)
     B.design = design
     B.profiles = lambda dz: profiles(dz)
     return B.geo(gmsh, tag)
@@ -67,8 +75,10 @@ def main():
             st = blk[Ename][ld]
             L = B.loads(dz, st)
             c = B.case(tag, dz, L)
+            tag = tag + ("_uni" if UNIFY else "")
             c["name"] = f"searcad_flatface_s19rb_{tag}"
-            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s19:geo", "args": {"tag": "rb"}, "cache_tag": "s19rb_" + dz["key"]}
+            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s19:geo", "args": {"tag": "rb", "unify": UNIFY},
+                             "cache_tag": ("s19rbu_" if UNIFY else "s19rb_") + dz["key"]}
             print(tag, "law", json.dumps(st), flush=True)
             r = fe.checkpoint_solve(CKPT, tag, c, where="winder", post_fn=B.post, timeout_s=3600.0)
             p = r.get("checkpoint_post") or B.post(r)
@@ -84,4 +94,6 @@ def main():
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         CASES = sys.argv[1].split(",")
+    if len(sys.argv) > 2 and sys.argv[2] == "uni":
+        UNIFY = True
     main()
