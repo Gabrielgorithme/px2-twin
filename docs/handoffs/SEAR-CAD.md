@@ -83,10 +83,21 @@ in the flanking plates its hole is replaced by the slot).
 
 **3. 3D FE (CalculiX, Winder; `python docs/sear_cad/flatface_fe_s18.py`, checkpoint
 `scratch/searcad_flatface_fe_s18_ckpt.json`):** session 17's model with this lug and the real block's F and M at 111 and
-200 MPa, both shots. FE_RESULTS_PENDING
+200 MPa, both shots. **Not finished this session.** First attempt: gmsh stalled 23 min (1.5 GB) on the -y half's
+centre-layer outline, which the lug-outline union left with 42 edges shorter than 0.02 mm (down to 0.0002 mm); stopped
+(its own PIDs). Fixed in `flatface_fe_s18.py` (`_clean`: vertices closer than 0.04 mm dropped, area unchanged to 0.01
+mm², cache tag `s18b_`). Second attempt (first key 6463cdafbd75327a) FE_STATUS_2
+Until it runs, the stiff-end rows are the hand estimates in the table above (S12 u 0.71-0.74 at 111 MPa, 0.95-0.99 at
+200 MPa on session 11's rate; backer u <= 0.84).
 
 **4. Latch twin (simulated; `latch_cad.py` design `l2cad_v-0.52_c2.8_s-10.1`, rest −0.95, rows in
-`audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored):** LATCH_RESULTS_PENDING
+`audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored):** the high end of the new spring's band (s −10.1, latch
+43.1 N·mm) run against the existing s −14.0 rows case by case (`scratch/s18/latchcmp.py`): **47 cases (the nominal
+triple and 22 TRIG-CHK1 corners at 517 N μ 0.05 / 0.30): pull moves <= 0.02 N, break angle <= 0.002 deg, hold 0.0 deg;
+all latch and release** (simulated). The spring's torque at the latch does not enter the latch rows beyond 0.02 N, as
+TRIG-REVIEW-CHK found for today's spring (<= 0.06 N). The 300 Wide draws at s −10.1 are queued behind the corners
+(resumable; ≈ 2.5 cases a minute on the busy PC, ≈ 4 h for 600 cases), so the >= 300-draw row at the new spring is
+not complete this session; the s −14.0 row (0 of 300 no-latch, 95 % bound 1.0 %) stands until it is.
 
 ## Session 17 (2026-12-19, 14:19-): flat face + Flexfill 98A drawn for real (on paper, today's room, coil and spring kept): at the soft end of 98A it holds 0.72 of the shot, not 1.1; no shape in today's room reaches 1.25; parked for Gabriel
 

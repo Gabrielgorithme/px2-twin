@@ -33,6 +33,36 @@ def design():
 B.design = design
 
 
+def _clean(g, dmin=0.04):
+    """Drop outline vertices closer than dmin to the last kept one (the lug-outline union leaves edges down to
+    0.0002 mm, which stalled gmsh for 23 min in session 18's first attempt)."""
+    from shapely.geometry import Polygon
+    pts = list(g.exterior.coords)[:-1]
+    kept = [pts[0]]
+    for q in pts[1:]:
+        if (q[0] - kept[-1][0]) ** 2 + (q[1] - kept[-1][1]) ** 2 >= dmin * dmin:
+            kept.append(q)
+    if (kept[-1][0] - kept[0][0]) ** 2 + (kept[-1][1] - kept[0][1]) ** 2 < dmin * dmin:
+        kept.pop()
+    out = Polygon(kept).buffer(0)
+    return max(getattr(out, "geoms", [out]), key=lambda q: q.area)
+
+
+_profiles17 = B.profiles
+
+
+def profiles(dz):
+    import shapely
+    pc, pk = _profiles17(dz)
+    big = lambda g: max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+    pk = big(shapely.set_precision(pk, 0.02))            # grid snap: shared edges stay identical, no hair edges
+    pc = big(shapely.set_precision(big(shapely.set_precision(pc, 0.02)).intersection(pk), 0.02))
+    return pc, pk
+
+
+B.profiles = profiles
+
+
 def geo(gmsh, tag="pick"):
     B.design = design
     return B.geo(gmsh, tag)
@@ -50,7 +80,7 @@ def main():
             tag = f"{Ename}_{ld}"
             c = B.case(tag, dz, L)
             c["name"] = f"searcad_flatface_s18_{tag}"
-            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s18:geo", "args": {"tag": "pick"}, "cache_tag": "s18_" + dz["key"]}
+            c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s18:geo", "args": {"tag": "pick"}, "cache_tag": "s18c_" + dz["key"]}
             print(tag, "law", json.dumps(st), flush=True)
             r = fe.checkpoint_solve(CKPT, tag, c, where="winder", post_fn=B.post, timeout_s=3600.0)
             p = r.get("checkpoint_post") or B.post(r)
