@@ -193,3 +193,20 @@ Basis: `docs/incident_stale_geom/` (REPORT.md, scale.png). Gabriel 12-18: "Do wh
   plunger and stop bolt.
 - **Draw only after that.** No Part B drawing, and no card to Gabriel on a geometry margin, before these rows are on the
   read-back (DESIGN_LOCK, "CAD read-back first").
+
+## Coordinator note 4 (Gabriel 12-19, sleeve locating pocket)
+Gabriel's suggestion, his words: "let's make a small imprint on midplate and have the sleeve fit into it, so it's
+cleanly aligned and can't drift." Context: the TPU SearStopSleeve (OD 6.5) is intentionally 0.4 mm eccentric to its
+Ø2.9 dowel (TRIG-STOPS2), so the TPU facing the sear tooth is 2.15 mm thick (stop strain 0.358, limit 0.40 at 408 N,
+softest reel). Today it has to be fitted with its mark toward the sear.
+- **Design** a locating pocket in the mid plate (both plates if the sleeve spans them) that keys the sleeve's
+  orientation. Simplest candidate: a round pocket for the Ø6.5 OD centred on the OD axis, 0.4 mm off the dowel, so the
+  two non-coaxial cylinders lock rotation. Use a flat or small tab instead if 0.4 mm eccentricity is too weak for TPU.
+  The sleeve grows by the pocket depth.
+- **Check in context**, with geometry read back from his current CAD first (DESIGN_LOCK, "CAD read-back first"):
+  mid-plate stress and wall to the nearest edge or hole (home-machined 7075, millable from one side with a standard end
+  mill), the stop rows (strain stays ≤0.40), and no new clash. Keep everything already checked.
+- **Show Gabriel** the exact edit with a before/after picture (`run2_state/cards/SEAR-CAD_pocket.png`) via a card
+  before saving his CAD. This new edit is not covered by the overnight Fable gate until he has approved the drawn
+  version.
+- **Order:** after the tooth FE convergence item, or alongside it if convenient.
