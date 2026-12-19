@@ -1,8 +1,70 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-12, 2026-12-18/19)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-13, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 13 (2026-12-19, 11:45-): the sear stop for printed TPU 95A only: real 95A is about half as stiff as the stop was sized for; strain governs, not the tooth; no room for more rubber without moving a solved part; parked for Gabriel
+
+**Direction (Gabriel 12-19, option (b) of the session 12 card):** design the sear stop for printed TPU 95A only, with a
+sourced 95A property set and its normal spread; aim for tooth u ≤ 0.85 and stop strain ≤ 0.40 across it; check small
+changes first; keep latch, release, his trigger halves and the 7075 sear as saved; keep the mid-plate pocket idea;
+one card with margins before saving his CAD. **Nothing was changed in his CAD this session.**
+
+**1. The 95A band (sourced, `docs/sear_cad/tpu95a_band.py` → `tpu95a_band.json`).** Datasheet moduli of printed 95A,
+room temperature: Ultimaker TPU 95A 26 MPa (ASTM D638; a newer Ultimaker sheet gives 67 ± 6 MPa by ASTM D3039, another
+method, same product), NinjaTek Cheetah 95A 26 MPa (D638), Bambu Lab TPU 95A 9.2 ± 0.4 (X-Y) / 7.8 ± 0.5 (Z) MPa and
+95A HF 9.8 ± 0.7 MPa (ISO 527). Sources: the Ultimaker TDS (matterhackers.com/r/0HMNp5; cadxpert.pl spec sheet for the
+D3039 value), ninjatek.com Cheetah-TDS.pdf, Bambu TDS (solidprint3d.co.uk; store.bblcdn.eu for HF). Spread on one reel,
+assumed (no source found for printed 95A against temperature): 10-35 °C ×0.8-1.2, Z against X-Y ×0.85, solid infill.
+- **What bench test 0b reads for a material of modulus E** (`bench0b_calib.py` → `bench0b_calib.json`, estimate,
+  in-house linear FE of the squeeze: quarter ring on a rigid frictionless dowel between rigid flat bars, unilateral
+  contacts, Q4 with selective reduced integration; mesh-converged to 0.05 %): **E_c = 0.93-1.15 E** at the 100 N
+  reading (plane stress / plane strain; ν 0.45-0.48 changes it < 3 %), 1.03-1.32 at 0.1-0.3 mm per side; × 1.0-1.2
+  for compression stiffening left out of a linear model → **0.93-1.38 E**.
+- **Band used, E_c (bench test 0b's modulus):** Ultimaker / NinjaTek class **29.9 nominal at 23 °C, 16.4-43.1 on one
+  reel**; Bambu class 10.6 nominal, 5.8-15.2; the D3039 sheet would give 77 (42-111). TRIG-STOPS' "95A: E_c 60, band
+  40-90" was assumed, never sourced: real printed 95A reads about **half** of it.
+
+**2. The present sleeve across that band (simulated: TRIG-STOPS2's ring law on the CAD outline at the 7075 energy,
+same law and rows as `open_stop_zero_s10.json` at 54.3-143.5; stresses hand on the converged read-back rate 0.4592
+MPa/N; `tpu95a_band.json` rows):**
+
+| E_c (MPa) | strain 408 N (limit 0.40) | strain 600 N (max 0.60) | F 408 / 600 (N) | tooth u (worst) | label |
+|---|---|---|---|---|---|
+| 8-10 | 0.95 (bottoms) | 0.95 (bottoms) | — | — (metal contact) | simulated |
+| 17 | **0.671** | bottoms by −48° | 284 / — | 0.35 / — | simulated |
+| 25 | **0.540** | **0.77** | 453 / 404 | 0.56 | simulated |
+| 30 | **0.490** | **0.658** | 505 / 499 | 0.63 | simulated |
+| 36 | **0.449** | 0.593 | 560 / 706 | 0.70 | simulated |
+| 43.6 | **0.409** | 0.537 | 619 / 786 | 0.78 | simulated |
+| 50 | 0.384 | 0.500 | 660 / 849 | 0.85 | simulated |
+| 54.3 | 0.369 | 0.478 | 686 / 892 | 0.89 | simulated |
+| 83 | 0.302 | 0.390 | 831 / 1109 | 1.03 / 1.11 | simulated |
+
+So with real 95A **the tooth is no longer the problem** (u ≤ 0.78 over 16-43) **and the sleeve is**: it is squashed
+0.41-0.67 at 408 N (limit 0.40) and goes past its 0.60 maximum, down to bottoming, at 600 N on the soft half of the
+band. The window where both targets hold (u ≤ 0.85, strain ≤ 0.40) is **45.6-50 MPa, ±4.6 %**: temperature alone
+moves a reel ±20 %. **No small change reaches it** (ledge fill, R0.5 corner, pocket: the tooth rows only; a modest
+move of the contact changes the tooth rate by a few %): checked, the strain is set by the rubber, not by the steel.
+
+**3. What a 95A stop needs (hand, Hertz-Winkler scaling of the same law, energy fixed):** strain ∝ t^−0.6 w^−0.4
+E^−0.4, force ∝ t^−0.4 w^0.4 E^0.4 (t the rubber under the tooth, w the loaded width). w is already the whole sleeve
+(y −5.50…+2.85 = cheek 1.75 + centre 6.35 under it). Strain 0.40 at E_c 16.4 needs t ≈ **5.3 mm instead of 2.15**
+(×2.5); the force then drops ≈ 30 %, so the tooth stays ≤ 0.6 at 43 MPa and ≈ 0.88 even at the D3039 sheet's 111.
+
+**4. Room for it (`docs/sear_cad/block95a.py`, 2D on TRIG-STOPS' environment + design S's coil; diagnostic
+`scratch/s13/diag.py`):** a keyed TPU block with the same front face for the tooth and its dowel moved back along the
+push direction (215° in frame B; the sear pushes the sleeve down-left, toward the coil). **0 positions pass at 0.3 mm
+clearance**; today's sleeve itself has 0.236 mm to the Tensioner and 0.195 mm to the coil. Moving the dowel 1 mm back
+already touches the coil (0.0-0.02 mm) or the sear's own sweep; 2-3 mm back overlaps the coil. Up-left is the
+Tensioner (0.06 → 0 mm). So **a 95A stop needs one solved part moved**: the sear-spring coil (pin D, design S) or the
+stop's place on the sear (an edit of his saved sear) — both are things Gabriel asked to keep. Card
+`docs/cards/SEAR-CAD_95a.png` (`docs/sear_cad/card_s13.py`).
+
+Open bias, stated: TPU stiffens at impact rates (sources say rate-dependent, no number found for printed 95A). The
+project uses the quasi-static bench E_c for the impact (TRIG-STOPS): conservative for strain, unconservative for
+force. A thicker rubber column helps both ways (lower force and lower strain), so the direction holds either way.
 
 ## Session 12 (2026-12-19, 11:06-): tooth closed on the as-saved halves at R0.5; the sleeve band is capped by the tooth's shape, not by a fillet; sleeve pocket designed; parked for Gabriel
 
@@ -1099,6 +1161,22 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+Session 13:
+- **The 95A band from datasheets through a bench-test calibration, not TRIG-STOPS' assumed 60 (40-90).** Gabriel asked
+  for a sourced set; the only way to compare a datasheet modulus with the stop's E_c is through what bench test 0b
+  reads, so the squeeze was modelled (quick in-house FE, CLAUDE.md allows it for an estimate; CalculiX not needed for a
+  factor that the bench itself will measure). Alternatives: keep 60 (unsourced, disproved by every D638 / ISO 527
+  sheet found), or take Shore 95A through Gent's formula (≈ 44 MPa; the formula is unreliable at 95A).
+- **Small changes judged with the rows already solved, no new tooth FE.** The strain at the soft end is set by the
+  rubber (law and energy), not by the steel; the tooth rate only scales a force the strain row already fails at.
+- **Kept the 0.40 / 0.60 TPU strain limits and the quasi-static E_c convention** (TRIG-STOPS): no limit lowered, no
+  check redefined; the rate effect is stated as an open bias.
+- **Stop for Gabriel instead of moving a solved part myself.** Every 95A route needs either the sear-spring coil moved
+  or the stop's contact moved on his just-saved sear; he asked to keep both, so the choice is his (section 0: his
+  stated scope). A harder grade is not a way out: 98A sheets read 76 (flexural) to 150 MPa (ISO 527), and at E_c
+  above ≈ 50 the tooth passes its 0.85 target, above ≈ 68 its limit (and the axle and lugs follow by 110): it would need
+  the tooth rework too, plus a purchase.
+
 Session 12:
 - **No 63 MPa cap question** (coordinator, Gabriel 12-19). Instead the tooth was closed at the largest corner radius
   the nut leaves room for (R0.5; R0.7 leaves 0.13 mm at the cocked pose and only on a rest-pose check, R1.0 hits), and
@@ -1951,6 +2029,21 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 13 (parked: needs_human, card `docs/cards/SEAR-CAD_95a.png`). Done: 95A band and stop rows
+(`tpu95a_band.json`), bench 0b calibration (`bench0b_calib.json`), room scan (`block95a.py`: 0 positions). Nothing
+saved in his CAD. On Gabriel's answer:
+- (a) **move the sear-spring coil (pin D)**: first read pin D, the coil, the Tensioner and both mid plates back from
+  his CAD (read-only, inventory before / after); find the coil position that leaves ≥ 5.3 mm of TPU along 215° behind
+  the sleeve's front face at ≥ 0.3 mm clearance, re-bend the stock spring's legs for it (TRIG-STOPS design S scripts
+  `docs/trig_stops/sear_session4.py`, acceptance 0.71-0.80 kg), re-run the latch twin (≥ 300 draws, `latch_cad.py`);
+  then a 3D hyperelastic CalculiX model of the keyed 95A block (the Winkler law over-states a thick column's gain) at
+  E_c 16.4 and 43.1 (and 111 for the D3039 sheet), tooth rows on 0.4592 MPa/N; card with the before/after picture.
+- (b) **a new stop face on the sear**: search the sear's opening sweep for a solid face that can meet a flat 95A pad
+  ≥ 5 mm thick (pad volume ≥ 2U/(E_c ε²) ≈ 190 mm³ at E_c 16.4, ε 0.40, U 0.247 J), away from the nose and the nut's
+  relative sweep; the sleeve stays only if it is still the close stop (decision 2, lobe step); then FE and card.
+- Either way: test 0b becomes "it reads like 95A" (E_c 16-43 for an Ultimaker / NinjaTek class reel) and the band
+  rows are re-run on the new stop with `tpu95a_band.py`'s E list.
 
 Session 12 (parked: needs_human, card `docs/cards/SEAR-CAD_band.png`). Done: tooth on the as-saved halves converged at
 R0.5 (0.4592 MPa/N, key e87d7f4d58cff96d, slot `rb_R0.5_fill` in `scratch/searcad_tooth3d_rb_ckpt.json`: re-ask, do not
