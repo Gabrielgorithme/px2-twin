@@ -82,3 +82,26 @@ each mapped onto its own build's mesh.
 - `tools/fe/meshset_fields.py` (new), `px2_twin/twin/fe_fields.py`, `px2_twin/api/server.py` (signature glob)
 - `data/fe_fields/*/px2_2026-12-14/` (91 fields, 311 files)
 - `tests/test_fe_pick.py` (new)
+
+## Tests (session 1, 12-19)
+
+- Passed: `tests/test_cad_sync.py` 23; `tests/test_cycle_contract.py` + `tests/test_line_endings.py` +
+  `tests/test_fe_pick.py` 40 passed, 1 skipped (test_cycle_contract l.864, the TWIN-5 sim-version skip, as on main);
+  `px2_twin/web/3d/test_fe_tex.py` 16 of 17 (every test but the browser self-test); `px2_twin/web/3d/test_perf.py`
+  5 of 6 (every test but the harness).
+- The two browser tests errored in the shared `twin_server` fixture, before any page: `p2_sized did not warm` (600 s).
+  Cause: this branch edits `px2_twin/twin/fe_fields.py`, and `build._code_fingerprint` hashes every .py under
+  `px2_twin/twin`, so every build and toy pack is cold on the branch (p2_pick's cold build took about 30 min, finished
+  02:14). p2_sized was then built directly (`python -m px2_twin.twin.build p2_sized`: 49 PASS / 3 WARN / 0 FAIL, as
+  LIMB-TWIN) and its toy packs baked in the next fixture run.
+
+## Next steps
+
+If the browser tests are not reported passed in the session result: with `scratch/twin_cache` warm (p2_pick
+59e29f45…, p2_sized 9becf1a4… and its toy packs), run, one at a time:
+
+    python -m pytest "px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest" -rA
+    python -m pytest "px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone" -rA
+
+The field side is checked without a browser: all 91 p2_pick summaries fresh, every meta / vm / u / display-mesh URL
+of the p2_pick catalogue served 200 by the app (`scratch/fepick/chk_http.py`).
