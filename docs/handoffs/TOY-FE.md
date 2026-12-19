@@ -295,6 +295,15 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
 
 ## Tests
 
+**Decision 17 runs, 12-19 23:32 to 12-20 00:27, on this branch with main merged (130cc745), one pytest at a time:**
+- `px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest` alone: passed (16 min; the run before it, with the
+  generator edited under `px2_twin/twin/`, timed out warming p2_sized on the changed code fingerprint, see decision 17).
+- `tests/test_line_endings.py` 4 passed; `tests/test_fe_move.py` 11 passed (new `test_fe_check_list_keyed_on_mesh_set`
+  included); `ws_v/a/test_va_black.py` 4 passed; `test_toy_fe.py` 5 passed; `test_perf.py` 6 passed.
+- `test_fe_tex.py`: 16 passed, 1 failed in the chain: `test_export_all_idempotent_and_never_solves`, on its wall-clock
+  line only (second export_all 8.7 s against 2.0 s; nothing re-exported, mtimes unchanged; it writes in `tmp_path`,
+  nowhere this change touches). **Passed alone** on the rerun, PC busy during the chain.
+
 **Main conflict (12-19 22:4x):** the targeted `test_fe_tex.py::test_fe_tex_browser_selftest` was run alone on this
 branch with only main's two check files copied in (restored afterwards): failed in 11.5 min (22:41 to 22:52) with exactly the false flags of the orchestrator's log ('moving.probe_ok', 'moving.pass', 'moving_ok' and 'pass' are the real ones; the others are diagnostics); full-level rows drew 58,838 vertices against the file's 61,450, max_abs_err 0.35 to 0.50 in u (limit 2e-4). So the red comes from main's check file and nothing else.. With this branch's own
 check files (58,838 points, before MAINRED-1219) the same test passed (17 passed, runs listed below).
