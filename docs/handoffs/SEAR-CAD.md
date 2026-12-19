@@ -1,8 +1,110 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-19, 2026-12-18/19)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-20, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 20 (2026-12-19, 19:34-): the lug zone made one contour on the Sear copy (cheek takes the centre's material, R1.5 foot through both layers); read-back FE: foot u 0.52-0.70, the old step behind the lug gone; spring, block and backer drawn on copies; latch towards 300 draws
+
+**Nothing of Gabriel's was saved or changed** (inventory of his 91 CAD files by size, mtime and hash identical at start,
+mid-session and end: `scratch/s19/inv.py`, `scratch/s20/inv_*.json`). Edits only on the copies in `scratch/s19/wc/`
+(backup of the session 19 Sear copy: `scratch/s20/Sear_s19_before.SLDPRT`).
+
+**1. One contour in the lug zone (Sear copy, SolidWorks; features after session 19's six fillets).** Session 19's read-back
+FE peaked (488.1 MPa, singular) where Gabriel's cheek outline (`CheekSketch`, nose arm hulled to the boss) and centre
+outline (`Sketch1`) cross behind the lug, and at the foot, where the per-layer R1.0 fillets sat on two different corners
+(his cheek's lower flank is recessed 0.2-0.4 mm from the centre's from the foot down to the lock lobe). Edit, the twin's
+own tooth-box rule (`tooth3d_s10.profiles`: the cheek takes the centre plate's material where the centre stands proud):
+- `Sketch_LugZone` (mid plane; 6 lines: the zone from the lug to the lock lobe, ending on the top edge of his close-stop
+  cut `Cut-LobeStep` at y −3.314, where his two outlines coincide within 0.003 mm, so no new step) extruded at cheek
+  level (z 8.75-10.5) and intersected with `Sketch1` extruded at the same level (shared sketch) -> `Common centre in lug
+  zone` (21.09 mm³), added to the −Y half (`Combine cheek one contour -Y`): **+1.068 mm³ = 0.61 mm²** (predicted 0.627
+  from the read-back: 0.571 on the lower flank + 0.056 behind the lug). The close-stop cut and the lock-pin hole are
+  outside the zone.
+- `Sketch_FootR15` (mid plane): **one R1.5 fillet**, collinear with the lug face (`Line2@Sketch_StopLug`) and with his
+  centre flank line (`Line30@Sketch1`), tangent to both (fully defined by those relations and R 1.5, no coordinates),
+  extruded through the −Y half (5.25 mm: centre + cheek) and the +Y half's centre (3.5 mm), combined into each half.
+  Tangent point on the face **r 5.951** (block's inner end r 6.00: 0.05 mm short of it); Ø3 end mill.
+- `Sketch_StopLug` restated as design intent: radii 5.3 / 9.75 from the pivot, both sides radial (coincident with the
+  pivot), **lug angle 12.0°**, face at **9.388°** from the part's Y axis (= the pick's 130° at first contact). Volume
+  unchanged (2e-13 mm³).
+- Zero rebuild errors; halves −Y 474.826 -> **476.055**, +Y 471.386 -> **471.474 mm³** (sear mass 2.659 -> 2.663 g in
+  7075, measured from CAD). Saved on the copy only.
+
+**Read-back** (`python docs/sear_cad/rb_s20.py`, faces `sear_rb_faces_s20.json` -> `sear_rb_s20.json`,
+`sear_rb_s20_outlines.json`; measured geometry, simulated 2D sweep +3.5 to −48.5°):
+
+| row | cheek_m | centre | rule |
+|---|---|---|---|
+| centre proud of the cheek in the lug zone (the crossing) | **0.000 mm²** (was 0.056 + 0.571) | — | one contour |
+| face on the outline, r | **5.951-9.750** | **5.951-9.750** | block r 6.00-9.75 |
+| added vs his sear, main piece: to nut sweep / Tensioner / S1 leg / trigger | 0.327 / 1.184 / 0.89 / 4.42 mm | 0.338 / 1.179 / 2.67 / 6.12 mm | >= 0.3 |
+| the 0.052 mm² piece behind the lug (cheek) to the nut sweep | 0.0 mm (see below) | — | >= 0.3 |
+
+The piece behind the lug lies wholly inside Gabriel's own centre-plate outline (it is the centre's material copied to
+the cheek), and his cheek there already overlaps the nut's 2D envelope by 1.289 mm² (1.324 after: +0.035) at sear
+angles −3.5..−1.0°: the all-planes envelope is not a wall here. The nut works in the centre plane, where his centre
+outline is cut back round it (CAD-D2), and the cheek takes nothing beyond the centre's outline. `scratch/s20/nutchk.py`.
+
+**2. Read-back FE** (`python docs/sear_cad/flatface_fe_s19.py <cases> s20`, CalculiX on Winder, cache tag `s20rb_`;
+field maxima `python docs/sear_cad/rb_field_s20.py <cache dir> <out>`; mesh h 0.3 over the lug, 0.15 at the foot):
+
+| case (read-back after the edit) | F (N) | limit (MPa) | face foot R1.5 | nose-arm inside corner (cheek R1.05, the old "step") | nose-dowel hole edge, joint / off | outer junction | bore | lug u (post max / limit) | key |
+|---|---|---|---|---|---|---|---|---|---|
+| Gent stiff 111 MPa, 408 N | 645 | 369.8 | **193.2** (u 0.52) | **210.8** (u 0.57) | 218.1 / 189.7 | 44.4 | 161.0 | 0.590 | 6e9bd118a774058f |
+| Gent stiff 111 MPa, 600 N | 850 | 460 | **254.5** (u 0.55) | **277.7** (u 0.60) | 287.0 / 250.9 | 58.5 | 227.2 | 0.624 | d71f86592d356b55 |
+| secant stiff 200 MPa, 408 N | 866 | 369.8 | **259.3** (u 0.70) | **283.0** (u 0.77) | 292.4 / 255.6 | 59.6 | 231.8 | 0.791 | c4aeac22202afe5a |
+| secant stiff 200 MPa, 600 N | 1141 | 460 | **341.7** (u 0.74) | **372.7** (u 0.81) | 385.5 / 335.4 | 78.5 | 304.8 | **0.838** | 6181aa05c48e66c9 |
+| session 19, before the edit: Gent stiff 408 N | 645 | 369.8 | ~374.5 (u 1.01, indicative) | 488.1 at the crossing (u 1.32, singular) | — | — | 173.8 | 1.32 | 0628486961026c31 |
+
+Field files: `docs/sear_cad/rb_field_s20/<key>.json`. **Every case is now under u 0.85**, including the secant stiff end
+at 600 N (0.838 on the conservative dowel-edge value, 0.81 on the nose-arm corner, which session 10's tooth FE converged at
+the same place: B(−193.16, 18.45), y 3.72, +0.7 %). The foot fell from u ~1.0 to 0.52 at Gent stiff 408 N.
+
+Labels: simulated (CalculiX C3D10) on measured outlines; loads simulated (law, estimate). "joint" = the centre/cheek
+layer joint (y 3.5); "off" = the same zone with |y − 3.5| > 0.15 mm. The post's lug-zone maximum (`lug_vm_MPa`, used for
+u) sits on the **nose-dowel hole edge at the joint**, where the nose reaction is applied as a bearing load on the hole
+face: a load-application edge (off the joint 0.15 mm lower: 189.7 / 250.9 / 255.6 MPa). **The case's global peak**
+(265.9 / 379.7 / 386.8 MPa, h-dependent, +8-10 %) is at B(−202.1, 3.5, 4.7), the layer step at the root of Gabriel's
+axle lug under the axle reaction: his unchanged geometry, outside the stop lug (S12 row of Part C).
+
+**Convergence at the governing spot** (`flatface_fe_s19.py stiff_secant_600 s20f`, key b464a1eccd8ae697: the same
+geometry and loads, a 0.8 mm ball at the nose-arm corner meshed 0.15 instead of 0.3; tools/fe's automatic check had
+refined at the axle-lug step instead, and an `s20c` pass that masked it moved to the axle bearing B(−200.85, 3.8, 0.8),
++16.9 %, singular: stopped; finer balls at the foot passed the 2.8 GB meshing guard):
+
+| spot, secant stiff 600 N | h 0.3 (s20) | h 0.15 (s20f) | change | u (460) |
+|---|---|---|---|---|
+| nose-arm inside corner (cheek R1.05), governing | 372.7 | **375.6** | **+0.8 %: converged** | **0.817** |
+| face foot R1.5 (both runs at 0.15) | 341.7 | 340.8 | −0.3 % | 0.74 |
+| nose-dowel hole edge on the joint (load-application edge) | 385.5 | 348.6 | −9.6 %: mesh-dependent, not a design value | — |
+
+**Row (simulated):** stop lug of the drawn sear, stiffest 98A end, governing spot the cheek's nose-arm corner: u 0.57
+(Gent 408) / 0.60 (Gent 600) / 0.77 (secant 408) / **0.82 (secant 600, converged +0.8 %)**, all <= 0.85; foot u <= 0.74.
+Margin at the worst corner: 3.9 % to 0.85 (near the limit: the input that moves it is the block's stiffness, already
+taken at the band's stiff end, 200 MPa secant; the Gent band's stiff end gives 0.60).
+
+**3. Spring copy** (`scratch/s19/wc/SearSpring.SLDPRT`, by his own dimensions): coil `Sketch1` inner radius 1.5 -> 2.1,
+wall 1.2 -> 1.4, half-length 2.4 -> 2.8 (ID 4.2 / OD 7.0 / 5.6 long = 1.4 mm wire x 3 turns + 1 wire); legs 1.2 -> 1.4
+square, S1 5.5 -> **9.4 mm**, S2 7.0 (unchanged); leg extrusions 1.4 thick at the coil ends. Widening the legs rotated
+them (his sketch fixes the angle through a corner's vertical dimension): D4@Sketch2 1.0469 -> 1.2364 and D4@Sketch4
+0.5209 -> 0.7206 restore his leg directions (−161.40° / −3.04°, were −161.41° / −2.99°). Zero errors, one body, 1.29 g
+(steel). The installed included angle (192.0°, `spring_s18.json`) is the assembly's; the part keeps his drawn legs.
+
+**4. New parts (copies folder, not his):** `StopBlock98A.SLDPRT` (front r 6.00-9.75 on the face line, thickness
+2.8-4.85 mm from `flatface_s18.json` blocks real_b2.5, 8.1 mm wide; 122.1 mm³) and `BackerBar7075.SLDPRT` (the 8-sided
+2.5 mm backer, 9.375 mm², i.e. the plate slot 10.09 mm² minus the 0.05 mm fit; length **18.9 mm assumed** = sear gap
+~10.9 + two 4.0 mm plates, to be set from the assembly). Sketches fully defined (`sketch_define`, nothing moved).
+
+**5. Latch twin at the new spring (s −10.1):** **300 Wide draws done** (0-299 x 517 N μ 0.05 / 0.30, + nominal triple + 30 corners;
+`latch_cad.py run ... 4`, rows `audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored; table `docs/sear_cad/latch_rows.json`,
+group `l2cad_v-0.52_c2.8_s-10.1|rest-0.95|wide_mc`; one restart after a worker read a spec file mid-write, done cases
+skipped). **0 no-latch in 300 draws (95 % upper bound 1.0 %)**, corners 0 of 30. At the fixed rest −0.95° the counts
+are creep 17, floor 2, R3 7 (all R3 vertex-fallback artefacts: draws 19, 22, 55, 89, 112, 127, 247), twin-other 36
+(R12_interf, the nut/slider string squeeze of session 3), **identical to the s −14.0 run** that sessions 7/8 cleared with
+the rest set per build (Part D 4). Case by case against s −14.0 (663 pairs, `scratch/s18/latchcmp.py`): pull <= 0.03 N,
+break <= 0.002°, hold 0.0°; the only not-released cases are draws 96 and 154 dry at μ 0.30 in both (the friction lock
+covered by the lubrication decision, session 8). Labels: simulated (latch twin).
 
 ## Session 19 (2026-12-19, 17:26-): lug root rounded R 1.0 (twin: u 0.71 at Gent stiff 408 N, 1.01 at secant stiff 600 N, converged); six slider plates and the sear drawn on working copies (zero rebuild errors, his 91 files unchanged); the read-back FE peaks on a centre/cheek layer step (singular) and the drawn foot reads u ~1.0 at Gent stiff 408 N: one contour + a fuller foot next; latch at the new spring 189 of 300 draws, 0 no-latch
 

@@ -2,6 +2,107 @@
  "_labels": "simulated (latch twin of SEAR-BUSH); Wide = TRIG-CHK1 Wide bands; bound = exact binomial 95 % one-sided on the per-draw failure rate",
  "files": {
   "rows_d2_7075": {
+   "l2cad_v-0.52_c2.8_s-10.1|rest-0.95|corners": {
+    "draws": 30,
+    "creep_max_deg": 3.839,
+    "creep_margin_deg": 0.161,
+    "creep_p99_deg": 3.839,
+    "floor_min_N": 15.59,
+    "floor_margin_N": 0.59,
+    "floor_p01_N": 15.77,
+    "R3_range_mm": [
+     0.869,
+     0.9387
+    ],
+    "R3_margin_mm": 0.0613,
+    "fails": {
+     "creep": 0,
+     "floor": 0,
+     "R3": 0,
+     "twin_other": 0,
+     "any": 0
+    },
+    "R3_vertex_fallback_draws": [],
+    "no_latch_draws": [],
+    "bound95_any": 0.095,
+    "bound95_creep": 0.095,
+    "bound95_floor": 0.095,
+    "bound95_R3": 0.095,
+    "worst": {
+     "creep": "corner:20",
+     "floor": "corner:23"
+    }
+   },
+   "l2cad_v-0.52_c2.8_s-10.1|rest-0.95|nom": {
+    "draws": 1,
+    "creep_max_deg": 3.562,
+    "creep_margin_deg": 0.438,
+    "creep_p99_deg": 3.562,
+    "floor_min_N": 18.0,
+    "floor_margin_N": 3.0,
+    "floor_p01_N": 18.0,
+    "R3_range_mm": [
+     0.9166,
+     0.9183
+    ],
+    "R3_margin_mm": 0.0817,
+    "fails": {
+     "creep": 0,
+     "floor": 0,
+     "R3": 0,
+     "twin_other": 0,
+     "any": 0
+    },
+    "R3_vertex_fallback_draws": [],
+    "no_latch_draws": [],
+    "bound95_any": 0.95,
+    "bound95_creep": 0.95,
+    "bound95_floor": 0.95,
+    "bound95_R3": 0.95,
+    "worst": {
+     "creep": "nom",
+     "floor": "nom"
+    }
+   },
+   "l2cad_v-0.52_c2.8_s-10.1|rest-0.95|wide_mc": {
+    "draws": 300,
+    "creep_max_deg": 4.196,
+    "creep_margin_deg": -0.196,
+    "creep_p99_deg": 4.125,
+    "floor_min_N": 14.82,
+    "floor_margin_N": -0.18,
+    "floor_p01_N": 15.01,
+    "R3_range_mm": [
+     0.8291,
+     2.9881
+    ],
+    "R3_margin_mm": -1.9881,
+    "fails": {
+     "creep": 17,
+     "floor": 2,
+     "R3": 7,
+     "twin_other": 36,
+     "any": 38
+    },
+    "R3_vertex_fallback_draws": [
+     "f112",
+     "f127",
+     "f19",
+     "f22",
+     "f247",
+     "f55",
+     "f89"
+    ],
+    "no_latch_draws": [],
+    "bound95_any": 0.1627,
+    "bound95_creep": 0.0838,
+    "bound95_floor": 0.0208,
+    "bound95_R3": 0.0434,
+    "worst": {
+     "creep": "f12",
+     "floor": "f130"
+    }
+   },
    "l2cad_v-0.52_c2.8_s-14.0|rest-0.46|wide_mc": {
     "draws": 1,
     "creep_max_deg": 3.703,

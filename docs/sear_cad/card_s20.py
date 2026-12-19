@@ -47,7 +47,7 @@ def main():
     SPJ = json.loads((HERE / "spring_s18.json").read_text())
     sp = next(p for p in SPJ["picks"] if p["pin_D"] == list(S.PIN_D1))
     fe = json.loads((HERE / "flatface_fe_s19.json").read_text())["runs"]
-    fe20 = {k: v for k, v in fe.items() if k.endswith("_s20") or k.endswith("_s20c")}
+    fe20 = {k: v for k, v in fe.items() if k.endswith("_s20") or k.endswith("_s20f")}
     lt = None
     if (HERE / "latch_rows.json").exists():
         LR = json.loads((HERE / "latch_rows.json").read_text())["files"]
@@ -84,15 +84,15 @@ def main():
     bk2 = [q + pk["backer_mm"] * n for q in back]
     fill(a1, Polygon([tuple(q) for q in front] + [tuple(q) for q in back[::-1]]), color="#cfe0f5", ec=BLUE, lw=1.8)
     fill(a1, Polygon([tuple(q) for q in back] + [tuple(q) for q in bk2[::-1]]), color="#555555", ec=INK, lw=1.0)
-    a1.text(-207.0, 21.6, "printed 98A block (blue)\non a 2.5 mm 7075 bar (black)", fontsize=8.5, color=BLUE)
-    a1.text(-195.6, 22.4, "stop lug added\nto the sear (red)", fontsize=8.5, color=RED)
+    a1.text(-213.0, 21.6, "printed 98A block (blue)\non a 2.5 mm 7075 bar (black)", fontsize=8.5, color=BLUE)
+    a1.text(-200.5, 23.6, "stop lug added to the sear (red)", fontsize=8.5, color=RED)
     soft = blk["soft_gent"]
     rows = [("stop at the softest 98A, 408 N shot:\nenergy it can take / shot", soft["408"]["ratio"], 1.25, "min"),
             ("same, 600 N shot\n(sear stays inside its room)", soft["600"]["ratio"], 1.25, "min"),
             ("cocking margin, stock spring\n(nominal)", sp["nominal"]["balance"], 1.5, "min")]
     if fe20:
-        u = max(v["u_lug"] for k, v in fe20.items() if k.startswith("stiff_gent"))
-        rows.append(("sear lug stress, stiffest 98A\n(3D FE on the drawn sear) / limit", u, 0.85, "max"))
+        u = fe20["stiff_secant_600_s20f"]["u_lug"] if "stiff_secant_600_s20f" in fe20 else max(v["u_lug"] for v in fe20.values())
+        rows.append(("sear lug stress, stiffest 98A, 600 N\n(3D FE on the drawn sear) / limit", u, 0.85, "max"))
     if lt:
         nl = lt["draws"] - len(lt["no_latch_draws"])
         rows.append(("latch twin: random builds that latch\n(%d of %d draws, need >= 300)" % (nl, lt["draws"]), nl / 300.0, 1.0, "min"))
