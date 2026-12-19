@@ -39,9 +39,9 @@ Timeline mode is untouched.
 - `px2_twin/web/3d/toy/mode.js`: the load vector TOY-LOADS builds is now built when the effort or the FE colours are on;
   `liveFe` builds the FE sample (contact state, limb strain, carriage position, the statics' slot normals, midarm
   force and hand while the hand holds the lever) and the live scales; `toy.fe()` for the tests.
-- `px2_twin/api/fe_kind.py` (new) and `px2_twin/api/server.py`: `/api/fe_fields` stamps each field summary with its
-  meta's `field_kind` when it has one (the limbs' beam fields), which the port of `_approx_follow` reads. No number
-  changes. `px2_twin/twin/fe_fields.py` is left as on main (Decision 13).
+- No Python outside the test changes: the port of `_approx_follow` tells the limbs' beam fields by the catalogue's
+  `fe_case` prefix `beam:` (`isBeamField` in `fe_live.js`), so `px2_twin/twin/fe_fields.py` and the API stay as on
+  main (Decision 13).
 - `px2_twin/web/3d/test_toy_fe.py` (new).
 
 ## Acceptance 1: the page's maths equals the server's scales entry at every sample
@@ -184,7 +184,7 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    and carry it too.
 8. **`field_kind` added to the catalogue answer** (only fields that have it: the 20 limb beam fields): the server's
    `_approx_follow` reads it from the field's meta, which the page does not fetch for every field. Where it is added
-   moved in Decision 13.
+   replaced by Decision 13.
 9. **The lever-chain marker uses VIEW-BLACK's existing "≈" (fe_accuracy.js)**: the painted state carries a
    `liveAccuracy` only in Play; the tree, the part panel and the legend read it as they read a field's manifest
    `accuracy`. No new element type, no text over the view.
@@ -215,16 +215,19 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    full display mesh (on a real GPU the page loads it; the headless page stays at lite, not measured); an absolute bound
    in u (it would change the check's form; the relative one only counts samples above u 0.02).
 
-13. **`field_kind` is stamped in the API layer, not in `twin/fe_fields.py` (rework after the 12-19 14:29 / 14:39
-   merge reds, `p2_sized did not warm`).** `twin/build.py` keys every build cache on a SHA-256 of all .py files under
-   `px2_twin/{core,twin,sims,effort}`. TOY-FE's two lines in `twin/fe_fields.py` changed that key, so the merge tree
-   had to build p2_sized cold: 829 s measured on 12-19 06:54, over the tests' 600 s warm limit (`WARM_TIMEOUT_S`,
-   `checks/headless_dump.py`). Moving the two lines to `px2_twin/api/fe_kind.py` (called by `/api/fe_fields`, outside
-   the fingerprint) gives the same answer to the page and leaves the build keys equal to main's: p2_sized
-   `65625bab19792b8428b3d866`, p2_pick `993d13eb8b5d61b136055c30`, both already cached in main's and the merge tree's
-   `scratch/twin_cache`. Alternatives: raise the warm limit (a test threshold, not authorised), or pre-warm the merge
-   tree (not mine to touch). `test_beam_fields_carry_their_kind` now reads the catalogue through `add_field_kind`, as
-   the page gets it.
+13. **No Python change for the beam marker: the page reads `fe_case`'s `beam:` prefix (rework after the 12-19
+   14:29 / 14:39 merge reds, `p2_sized did not warm`).** `twin/build.py` keys every build cache on a SHA-256 of all
+   .py files under `px2_twin/{core,twin,sims,effort}`. TOY-FE's two `field_kind` lines in `twin/fe_fields.py` changed
+   that key, so the merge tree had to build p2_sized cold: 829 s measured on 12-19 06:54, over the tests' 600 s warm
+   limit (`WARM_TIMEOUT_S`, `checks/headless_dump.py`). First tried: stamping `field_kind` in the API layer
+   (outside the fingerprint); it breaks `tests/test_twin_api.py::test_fe_fields_answer_is_cached_and_a_changed_file_changes_it`,
+   whose contract is "/api/fe_fields = discover_fe_fields" exactly, so it was dropped. Kept: the summary already
+   carries `fe_case`, and `fe_case` starts with `beam:` on exactly the fields whose meta has `field_kind: "beam"`
+   (211 meta files under `data/fe_fields`, 40 beam, 0 disagreeing; `test_beam_fields_carry_their_kind` checks it on
+   the catalogue). `isBeamField(sum)` = `field_kind === "beam"` or that prefix. The build keys now equal main's:
+   p2_sized `65625bab19792b8428b3d866`, p2_pick `993d13eb8b5d61b136055c30`, both cached in main's and `wt2/merge`'s
+   `scratch/twin_cache`. Alternatives: raise the warm limit (a test threshold, not authorised); pre-warm the merge
+   tree (not mine to touch).
 
 14. **`test_toy_fe` asks for the 250 gr shot pack just before its shot step, not at the start.** With Decision 13 the
    server warmed at once (main's keys), but the page then missed READY's 600 s in my worktree (12-19 14:45-14:55):

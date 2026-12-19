@@ -86,14 +86,22 @@ def test_lever_chain_list_is_the_catalogues():
 
 
 def test_beam_fields_carry_their_kind():
-    """The port reads field_kind (fe_fields._approx_follow keeps the limbs' beam fields at their rule); the API's
-    /api/fe_fields stamps it (api/fe_kind.py, outside the build caches' code fingerprint)."""
-    from px2_twin.api.fe_kind import add_field_kind
-    from px2_twin.twin.fe_fields import discover_fe_fields
+    """The port's isBeamField (fe_fields._approx_follow keeps the limbs' beam fields at their rule) reads the catalogue's
+    fe_case "beam:" prefix: it marks exactly the fields whose meta has field_kind "beam"."""
+    from px2_twin.twin.fe_fields import FE_FIELDS_DIR, discover_fe_fields
 
-    cat = add_field_kind(discover_fe_fields(build=BUILD))
-    beams = [f for f in cat["fields"] if f.get("field_kind") == "beam"]
-    assert beams and all("Limb" in f["part"] for f in beams)
+    src = (TOY / "fe_live.js").read_text(encoding="utf-8")
+    assert 'String(sum.fe_case || "").startsWith("beam:")' in src and "isBeamField(sum)" in src
+    cat = discover_fe_fields(build=BUILD)
+    n_beam = 0
+    for f in cat["fields"]:
+        meta = json.loads((FE_FIELDS_DIR / f["urls"]["meta"].split("?", 1)[0].split("/api/fe_fields/", 1)[1])
+                          .read_text(encoding="utf-8"))
+        is_beam = str(f.get("fe_case") or "").startswith("beam:")
+        assert is_beam == (meta.get("field_kind") == "beam"), f["id"]
+        n_beam += is_beam
+        assert not is_beam or "Limb" in f["part"], f["id"]
+    assert n_beam > 0
 
 
 # ---------------------------------------------------------------------------------------------- page scripts

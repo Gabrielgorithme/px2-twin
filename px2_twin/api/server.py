@@ -527,13 +527,12 @@ def fe_fields_list(request: Request, mesh_set: str | None = None, build: str | N
     (within the signature's 10 s re-read)."""
     from fastapi.encoders import jsonable_encoder
 
-    from px2_twin.api.fe_kind import add_field_kind
     from px2_twin.twin.fe_fields import discover_fe_fields
 
     key = (_fe_files_signature(), mesh_set, build)
     hit = _FE_LIST_CACHE.get(key)
     if hit is None:
-        body = JSONResponse(content=jsonable_encoder(add_field_kind(discover_fe_fields(mesh_set=mesh_set, build=build)))).body
+        body = JSONResponse(content=jsonable_encoder(discover_fe_fields(mesh_set=mesh_set, build=build))).body
         hit = (body, gzip.compress(body, compresslevel=precompressed.JSON_GZIP_LEVEL, mtime=0))
         while len(_FE_LIST_CACHE) >= 8:
             _FE_LIST_CACHE.pop(next(iter(_FE_LIST_CACHE)))

@@ -265,10 +265,13 @@ function absentChannelEntry(ch, ref, sample) {
 }
 
 const uRefOf = (sum) => Number(sum.governing_peak?.twin_u || 0.0);
+// fe_fields._approx_follow skips the limbs' beam fields (meta field_kind "beam"); the catalogue summary does not carry
+// field_kind, its fe_case does: "beam:<results file>:<state>" on exactly those fields (211 meta files checked 12-19)
+export const isBeamField = (sum) => sum.field_kind === "beam" || String(sum.fe_case || "").startsWith("beam:");
 
 function approxFollow(sum, loads, sample) {
   const sc = sum.scaling || {};
-  if (sc.mode !== "none" || sum.field_kind === "beam" || sum.case_group === "dry_fire" || !sample || sample.string_holder === null || sample.string_holder === undefined) return null;
+  if (sc.mode !== "none" || isBeamField(sum) || sum.case_group === "dry_fire" || !sample || sample.string_holder === null || sample.string_holder === undefined) return null;
   const ch = sc.channel, ref = sc.ref_load_N;
   if (!ch) {
     if ((sc.unloaded_holders || []).includes(sample.string_holder)) return unloadedEntry(ref, `unloaded: ${sc.unloaded_note || "no load at this string holder"} - rest colour`);
