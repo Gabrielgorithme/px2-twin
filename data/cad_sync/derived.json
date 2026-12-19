@@ -1,0 +1,3058 @@
+{
+ "about": "CAD-STALE (2026-12-19): every derived geometry file the studies or the twin load, with the CAD file(s) it was read from and each file's SHA-256 and mtime at extraction ('unknown' = no hash kept and the CAD was saved since: stale). Built by docs/cad/CAD-STALE/build_manifest.py; checked by python -m px2_twin.cad_stale. A task that re-extracts a file updates its row (hash at its read).",
+ "scope": "Loaded files only. Snapshots under data/cad_snapshots/ that no code loads are dated change logs (data/cad_snapshots/classification.json says what each one is) and have no row.",
+ "built": "2026-12-19",
+ "rows": [
+  {
+   "derived": "docs/cad/CAD-D3/trigL_faces_after.json",
+   "what": "TriggerLeft planar faces (trigger outline), model mm",
+   "task": "CAD-D3",
+   "read_on": "2026-12-03T17:14",
+   "sources": [
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-03T17:14); CAD saved since (2026-12-16 21:55)"
+    }
+   ],
+   "readers": [
+    "docs/trigger_hw/hw_geom.py trigger_faces() (until CAD-STALE)",
+    "docs/cad/CAD-D3/check_readback.py",
+    "docs/sear_cad/edits_card.py (SEAR-CAD branch)"
+   ],
+   "superseded_by": "docs/cad/CAD-STALE/trigL_faces_2026-12-19.json"
+  },
+  {
+   "derived": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+   "what": "frame plate silhouettes in the trigger zone (frame B)",
+   "task": "CAD-00",
+   "read_on": "2026-11-30T00:00",
+   "sources": [
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/TriggerSpringSupport.SLDPRT",
+     "sha256": "58ae0036467305e8bb5e67a837c7e8c9024344e3f7751771953e7b001e05d312",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-11-30T00:00)"
+    },
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-14 21:04)"
+    },
+    {
+     "cad": "Components/HandleLeft.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-12 19:02)"
+    }
+   ],
+   "readers": [
+    "docs/trigger_hw/hw_geom.py plates() (until CAD-STALE)",
+    "px2_twin/core/drift.py (dated drift reference)",
+    "docs/trigger_v2/*, docs/trigger_v3/* (Run 1 studies)"
+   ],
+   "superseded_by": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json"
+  },
+  {
+   "derived": "docs/trigger_fix/trigfix_spec.json#profiles_rel_B.sear",
+   "what": "sear body + nose dowel rings and the roller (rest pose, relative to the sear pivot)",
+   "task": "TRIG-FIX",
+   "read_on": "2026-12-03T00:00",
+   "sources": [
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-03T00:00); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SearRoller.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-03T00:00); CAD saved since (2026-12-16 09:34)"
+    }
+   ],
+   "readers": [
+    "docs/trigger_hw/hw_geom.py sear_B(), sear_vs_nut_B(), roller_B()",
+    "px2_twin/sims/latch_contact/test_trigfix.py (TRIG-FIX's own design, historical)"
+   ],
+   "derived_part": "docs/trigger_fix/trigfix_spec.json",
+   "superseded_by": "docs/cad/CAD-STALE/sear_rest_2026-12-19.json (sear body, roller); sear_vs_nut_B() still reads this spec and refuses while the Sear is behind it"
+  },
+  {
+   "derived": "data/cad_sync/reference.json",
+   "what": "cad_sync guard reference (per part: mass, bores, box, placement)",
+   "task": "CAD-SYNC .. LIMB-TWIN",
+   "read_on": "per part (its source record)",
+   "readers": [
+    "tools/cad_sync.py guard",
+    "tests/test_cad_sync.py"
+   ],
+   "sources": [
+    {
+     "cad": "Components/25mm Limb.SLDPRT",
+     "sha256": "785749c4338525f1c7da3d6e95d7274257a371f4e118ac1a3cf20281c9c24c48",
+     "mtime": "2026-12-17 03:44",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "25mm Limb"
+     ]
+    },
+    {
+     "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
+     "sha256": "7f8a758de46796d8739b3dfc23cc2d543cfe7193e18739a8c14f3a3c6aa5ca33",
+     "mtime": "2026-11-29 20:54",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "2x1 Oblong Slider"
+     ]
+    },
+    {
+     "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+     "sha256": "a1a3f8e4d97cc32847f6c00d77090d82029b2969ebc0412a46de340f77a044d0",
+     "mtime": "2026-11-29 23:17",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "2x1 Oblong Slider Trimmed"
+     ]
+    },
+    {
+     "cad": "Fasteners/M2/2x10 Dowel.SLDPRT",
+     "sha256": "5528a96b800c5620d1add897bddc0ee0d876e440820fe40875d58c23b0bd4034",
+     "mtime": "2026-12-06 19:18",
+     "basis": "CAD not saved since the read (2026-12-16T00:00)",
+     "parts": [
+      "2x10 Dowel"
+     ]
+    },
+    {
+     "cad": "Bearings/2x2 Oblong Slider.SLDPRT",
+     "sha256": "59132cc71605dd7242d8340cd97a8d93fb8a537095b8be7031c944d30dad8bd5",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "2x2 Oblong Slider",
+      "2x2 Oblong Slider@RearPin_D5"
+     ]
+    },
+    {
+     "cad": "Fasteners/3mm/3x10 Dowel.SLDPRT",
+     "sha256": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03",
+     "mtime": "2026-12-04 19:11",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "3x10 Dowel"
+     ]
+    },
+    {
+     "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+     "sha256": "f9e0e83adf2468a5915a4a3f26d09bd95ce03df1d84deaf21096c8b52ce2fafc",
+     "mtime": "2026-12-11 13:28",
+     "basis": "CAD not saved since the read (2026-12-12T00:00)",
+     "parts": [
+      "3x27 Dowel"
+     ]
+    },
+    {
+     "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+     "sha256": "dcf5f3ebbd30a404b8e4368a66c8dabf183ae844a2906523388df65e10361ca5",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "3x33 Dowel"
+     ]
+    },
+    {
+     "cad": "Fasteners/3mm/3x7.5 Dowel.SLDPRT",
+     "sha256": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e",
+     "mtime": "2026-11-29 21:12",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "3x7.5 Dowel"
+     ]
+    },
+    {
+     "cad": "Bearings/4.3x0 Oblong Slider.SLDPRT",
+     "sha256": "9f2d0ad15c10bc3b1ad8a653bdb5bb223103349948f94fa78c9eb017a34b2a4c",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "4.3x0 Oblong Slider"
+     ]
+    },
+    {
+     "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+     "sha256": "df654515ec9965edf4bd1798dc0cc6626fc3d78fea9b59998d08d2584d704dee",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "5x33 Dowel"
+     ]
+    },
+    {
+     "cad": "Bearings/6X25.SLDPRT",
+     "sha256": "5c72e71f64ab9cfe7ead387027767de0f88914dae2f4fa5452b16a01761bfff1",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "6X25"
+     ]
+    },
+    {
+     "cad": "Components/ArmSpacer.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)",
+     "parts": [
+      "ArmSpacer"
+     ]
+    },
+    {
+     "cad": "Components/BoltFletch.SLDPRT",
+     "sha256": "8de8b9bfa924d004c06fe21fbf01a2d28742299aa03c16bbb87fbfb759fd0649",
+     "mtime": "2026-12-11 16:10",
+     "basis": "CAD not saved since the read (2026-12-12T00:00)",
+     "parts": [
+      "BoltFletch"
+     ]
+    },
+    {
+     "cad": "Components/BoltGuide.SLDPRT",
+     "sha256": "d9d1640df67222874e58a984aa606d4a76758060e502bc0fadf6e3f704127b5b",
+     "mtime": "2026-12-06 20:49",
+     "basis": "CAD not saved since the read (2026-12-12T00:00)",
+     "parts": [
+      "BoltGuide"
+     ]
+    },
+    {
+     "cad": "Components/BoltHoldArm.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-16T00:00); CAD saved since (2026-12-16 05:45)",
+     "parts": [
+      "BoltHoldArm"
+     ]
+    },
+    {
+     "cad": "Components/BoltHoldBracket.SLDPRT",
+     "sha256": "6909ed7788637a0f15ddd28f7dd5a88e405e3d906d71f49e56775d2027703b9c",
+     "mtime": "2026-12-15 21:57",
+     "basis": "CAD not saved since the read (2026-12-16T00:00)",
+     "parts": [
+      "BoltHoldBracket"
+     ]
+    },
+    {
+     "cad": "Components/BoltHoldSpring.SLDPRT",
+     "sha256": "9ac0a81f99f60a9be6bdd895a0e338d7873b741d005d8130432d9b0bda9f7ffb",
+     "mtime": "2026-12-06 19:24",
+     "basis": "CAD not saved since the read (2026-12-16T00:00)",
+     "parts": [
+      "BoltHoldSpring"
+     ]
+    },
+    {
+     "cad": "Components/Bolt_B250.SLDPRT",
+     "sha256": "021fe742fde0c65710ca08f6723467fb8c4fdc681e7006d208684619e378835b",
+     "mtime": "2026-12-11 20:53",
+     "basis": "CAD not saved since the read (2026-12-12T00:00)",
+     "parts": [
+      "Bolt_B250@B250"
+     ]
+    },
+    {
+     "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-12T00:00); CAD saved since (2026-12-12 03:58)",
+     "parts": [
+      "BottomCylLimbRetainer"
+     ]
+    },
+    {
+     "cad": "Components/CableKnob.SLDPRT",
+     "sha256": "a726b21ec30795acde8eef479082d637b412912f87a2cd1a6e97018542c2f38c",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-14T08:18)",
+     "parts": [
+      "CableKnob"
+     ]
+    },
+    {
+     "cad": "Components/EccentricBush.SLDPRT",
+     "sha256": "68a0a2c7ea3a6d21b08bf6f0ee446a17d55941eda56959e0264ce9960f2bbfa6",
+     "mtime": "2026-12-16 22:13",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "EccentricBush"
+     ]
+    },
+    {
+     "cad": "Components/ExtLimbClamp.SLDPRT",
+     "sha256": "f3bab3600760a52040c7120d6bec79f4b13618fdfe9f524dd5cbe3cca2ffae10",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-14T08:18)",
+     "parts": [
+      "ExtLimbClamp"
+     ]
+    },
+    {
+     "cad": "Components/FrontLimbHolder.SLDPRT",
+     "sha256": "5d052ab416d3d4773a5558e59690ae394e885b38f133bf2bb8fcccbee0edac7b",
+     "mtime": "2026-12-01 18:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "FrontLimbHolder"
+     ]
+    },
+    {
+     "cad": "Components/FrontLock.SLDPRT",
+     "sha256": "030bc29df978c0daa4619f8526e765657e41587a2281dbae1eacb93ae51863a8",
+     "mtime": "2026-12-04 23:59",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "FrontLock"
+     ]
+    },
+    {
+     "cad": "Components/FrontSpacer.SLDPRT",
+     "sha256": "b593209f0296fc8272abf2e96a4879c46de1d88c593141b6eaa01e9f8386cdbe",
+     "mtime": "2026-12-06 09:05",
+     "basis": "CAD not saved since the read (2026-12-12T00:00)",
+     "parts": [
+      "FrontSpacer"
+     ]
+    },
+    {
+     "cad": "Bearings/HK0608.SLDPRT",
+     "sha256": "070288b467287dbf6d64096afcde6f57841306eb2948666a71d1a8cf43e376b1",
+     "mtime": "2026-12-14 20:59",
+     "basis": "CAD not saved since the read (2026-12-15T00:00)",
+     "parts": [
+      "HK0608"
+     ]
+    },
+    {
+     "cad": "Components/HandleLeft.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-05T22:56); CAD saved since (2026-12-12 19:02)",
+     "parts": [
+      "HandleLeft"
+     ]
+    },
+    {
+     "cad": "Components/HandleMiddle.SLDPRT",
+     "sha256": "c6807d788546e6cdf30039ceacd0bf72ec8036acd3fe2dc0d2cc392a3183e0e8",
+     "mtime": "2026-11-29 22:52",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "HandleMiddle"
+     ]
+    },
+    {
+     "cad": "Components/HandleRight.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-05T22:56); CAD saved since (2026-12-12 19:02)",
+     "parts": [
+      "HandleRight"
+     ]
+    },
+    {
+     "cad": "Components/HandleStock.SLDPRT",
+     "sha256": "84a39de009da60a981d9129f4f18cdeba50dd9d4404a0ce90c6eaf25559ed609",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "HandleStock"
+     ]
+    },
+    {
+     "cad": "Components/HandleSwivel.SLDPRT",
+     "sha256": "f7acece44ec50923c3b97f0a6ab5a7f11465e67d2746f9149afa4d31d0866c42",
+     "mtime": "2026-11-29 22:52",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "HandleSwivel"
+     ]
+    },
+    {
+     "cad": "Components/IgliCoating.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T08:18); CAD saved since (2026-12-15 16:26)",
+     "parts": [
+      "IgliCoating"
+     ]
+    },
+    {
+     "cad": "Components/LeftCam.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 23:28)",
+     "parts": [
+      "LeftCam"
+     ]
+    },
+    {
+     "cad": "Components/LimbClamp.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-05T22:56); CAD saved since (2026-12-17 23:02)",
+     "parts": [
+      "LimbClamp",
+      "LimbClamp@Lower"
+     ]
+    },
+    {
+     "cad": "Components/LimbClampSpacer.SLDPRT",
+     "sha256": "8e557fa774f2b2f12bbdf276ccba62f525762b061f34d66230d57996e0d90314",
+     "mtime": "2026-12-14 21:37",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "LimbClampSpacer"
+     ]
+    },
+    {
+     "cad": "Components/LimbCushion.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-05T22:56); CAD saved since (2026-12-17 23:02)",
+     "parts": [
+      "LimbCushion"
+     ]
+    },
+    {
+     "cad": "Components/Strings/LoadCableM_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T08:18); CAD saved since (2026-12-17 04:22)",
+     "parts": [
+      "LoadCableM_ext"
+     ]
+    },
+    {
+     "cad": "Components/Strings/LoadCableP_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T08:18); CAD saved since (2026-12-17 04:19)",
+     "parts": [
+      "LoadCableP_ext"
+     ]
+    },
+    {
+     "cad": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T08:18); CAD saved since (2026-12-17 04:40)",
+     "parts": [
+      "LoadPrimaryString_ext"
+     ]
+    },
+    {
+     "cad": "Fasteners/M2/M2 Washer.SLDPRT",
+     "sha256": "531e558dba61194ef1e29706405d4681be63f9aceed255bfce7a67d5f86ef8d5",
+     "mtime": "2026-12-16 09:39",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "M2 Washer"
+     ]
+    },
+    {
+     "cad": "Fasteners/M2.5/M2.5x16.SLDPRT",
+     "sha256": "f9e605f97f1144e40b074debce5ef1be92d93054c8f0beed61a735b9916bbfdf",
+     "mtime": "2026-12-05 20:16",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M2.5x16"
+     ]
+    },
+    {
+     "cad": "Fasteners/M2/M2x10.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-15T00:00); CAD saved since (2026-12-15 21:57)",
+     "parts": [
+      "M2x10"
+     ]
+    },
+    {
+     "cad": "Fasteners/M2/M2x4 SetScrew.SLDPRT",
+     "sha256": "469e7082fea1dc634ae2a5f1ef74fa03bbaf5c94793cf5c86f8e8b1199832fd7",
+     "mtime": "2026-12-06 17:59",
+     "basis": "CAD not saved since the read (2026-12-12T00:00)",
+     "parts": [
+      "M2x4 SetScrew"
+     ]
+    },
+    {
+     "cad": "Fasteners/M3/M3 4mm Thick Spacer.SLDPRT",
+     "sha256": "e1dc5bb6f004ea4ee5aba8bcf474ac3f752ad6eed084ecba04c0f6afe706faa9",
+     "mtime": "2026-11-29 17:18",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M3 4mm Thick Spacer"
+     ]
+    },
+    {
+     "cad": "Fasteners/M3/M3 Nut.SLDPRT",
+     "sha256": "98394a9f3faefd718ba09491d64db757b313fa8d32adc043558a0956ac595b2b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M3 Nut"
+     ]
+    },
+    {
+     "cad": "Fasteners/M3/M3 Washer.SLDPRT",
+     "sha256": "3929caa3f04de098063b6d9c251533afd03ac9f4bd7b6cadb2e388c3daf17ad8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M3 Washer"
+     ]
+    },
+    {
+     "cad": "Fasteners/M3/M3x16.SLDPRT",
+     "sha256": "ed8930cd5757455b80383f7403d04be9f7f86373208d74642b8a3d5f803bc81d",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M3x16"
+     ]
+    },
+    {
+     "cad": "Fasteners/M3/M3x25.SLDPRT",
+     "sha256": "d79d27d97861cb7d63bd14db34f1c41534ba8d5158a6ef0963ea891913dd2db8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M3x25"
+     ]
+    },
+    {
+     "cad": "Fasteners/M3/M3x4.SLDPRT",
+     "sha256": "fe41daec1a353d625b45f842a28a8ef105dea486da8bddaa9db8b0370c2beab5",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M3x4"
+     ]
+    },
+    {
+     "cad": "Fasteners/M3/M3x6.SLDPRT",
+     "sha256": "f94f6acd3e70e1eaaf6c83c2b0a18491b4a5963c738c4572389360cf0dfc3375",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M3x6"
+     ]
+    },
+    {
+     "cad": "Fasteners/M3/M3x8.SLDPRT",
+     "sha256": "ef7e259bc9526ac7d2297e0f286bc367380dede89f60dcb6887eebb16cfaf75c",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M3x8"
+     ]
+    },
+    {
+     "cad": "Fasteners/M3/M3x8 Countersunk.SLDPRT",
+     "sha256": "f1affa8ff4e82be4f30c30d43cfbb08e0a4ea524ad4893f32f2e69073a77d4e2",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M3x8 Countersunk"
+     ]
+    },
+    {
+     "cad": "Fasteners/M4/M4 Nut.SLDPRT",
+     "sha256": "cb553799cf22132dd497bc3a94bfc80f69e932888730ecb90b104a8149c9182b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M4 Nut"
+     ]
+    },
+    {
+     "cad": "Fasteners/M4/M4 Washer.SLDPRT",
+     "sha256": "a096e2665b296b23271126ff038c86971b3eab815ad60c436aa668e33aed61d8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M4 Washer"
+     ]
+    },
+    {
+     "cad": "Fasteners/M4/M4x12 Countersunk.SLDPRT",
+     "sha256": "52cfeefaa33b20db3c26eb8f9fcc87e9bd774c85f2a231af3d0d4f95aac88459",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M4x12 Countersunk"
+     ]
+    },
+    {
+     "cad": "Fasteners/M4/M4x14.SLDPRT",
+     "sha256": "abe95d5f3889ea2051b2a27ec94dd8224fe9423ff03f369bc6daf30ab5337578",
+     "mtime": "2026-12-05 00:47",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "M4x14"
+     ]
+    },
+    {
+     "cad": "Fasteners/M4/M4x18.SLDPRT",
+     "sha256": "da9b715f7145718c9b7a97cdd8256a30b44a8fffd5fed4ce75293f5719602a46",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M4x18"
+     ]
+    },
+    {
+     "cad": "Fasteners/M4/M4x30.SLDPRT",
+     "sha256": "94014ab342ea1df8adb8f94518d20b659ece56bee287f367816c3ad5a91a8bf1",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M4x30"
+     ]
+    },
+    {
+     "cad": "Fasteners/M4/M4x8.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-05T22:56); CAD saved since (2026-12-17 23:02)",
+     "parts": [
+      "M4x8"
+     ]
+    },
+    {
+     "cad": "Fasteners/M5/M5 4mm Thick Spacer.SLDPRT",
+     "sha256": "bbf57801f820e8f8eb042b87976715d18a06109c4bf14a8c75b7dd1d1eb77224",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M5 4mm Thick Spacer"
+     ]
+    },
+    {
+     "cad": "Fasteners/M5/M5x50.SLDPRT",
+     "sha256": "5a30f74d4ab4329758a7d40ca3815e368e8b30e9f49c97de41bd829b537cff84",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M5x50"
+     ]
+    },
+    {
+     "cad": "Fasteners/M6/M6 Nut.SLDPRT",
+     "sha256": "797b18c2a26cf55ad438554fbc52c9d47b8b6fbec6c498738c6a978777ba9b18",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M6 Nut"
+     ]
+    },
+    {
+     "cad": "Fasteners/M6/M6 Washer.SLDPRT",
+     "sha256": "c374da5183c01eaf7ee82bd70a7c88f114fedaa5ed44858986d9cfe8b82d6b16",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M6 Washer"
+     ]
+    },
+    {
+     "cad": "Fasteners/M6/M6x16.SLDPRT",
+     "sha256": "31fc22960dd4c07d07c6abb78565979518081279b1428b38037a0c08161fb0cd",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M6x16"
+     ]
+    },
+    {
+     "cad": "Fasteners/M6/M6x16 Countersunk.SLDPRT",
+     "sha256": "e28c8406ec029babaa07c55efbe1e97be07ea8855dc981bc1a4872ab605ea82b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "M6x16 Countersunk"
+     ]
+    },
+    {
+     "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+     "sha256": "8d3935c05f8c7aca7cf4b41056c6cc9d2b80f79d83aec8c6309ee4f5e88d7b7a",
+     "mtime": "2026-11-29 23:19",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "Mirror2x1 Oblong Slider Trimmed"
+     ]
+    },
+    {
+     "cad": "Bearings/Mirror6X25.SLDPRT",
+     "sha256": "02ae5afa452aef9eec0f0586e3f8a5fe83b7d197711c1cd524c8173a57243f97",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "Mirror6X25"
+     ]
+    },
+    {
+     "cad": "Components/MirrorExtLimbClamp.SLDPRT",
+     "sha256": "77290daaeae7ad88393c3a2861345d6ed83443c577ba44052c23485a83957fbc",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-14T08:18)",
+     "parts": [
+      "MirrorExtLimbClamp"
+     ]
+    },
+    {
+     "cad": "Components/MirrorLeftCam.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 23:28)",
+     "parts": [
+      "MirrorLeftCam"
+     ]
+    },
+    {
+     "cad": "Components/MirrorLimbClamp.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-05T22:56); CAD saved since (2026-12-17 23:02)",
+     "parts": [
+      "MirrorLimbClamp"
+     ]
+    },
+    {
+     "cad": "SDSliderTest/MirrorLimbClamp1.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-05T22:56); CAD saved since (2026-12-17 23:02)",
+     "parts": [
+      "MirrorLimbClamp1@Lower"
+     ]
+    },
+    {
+     "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)",
+     "parts": [
+      "MirrorLimbClampSpacer"
+     ]
+    },
+    {
+     "cad": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+     "sha256": "0825a38a1771a7ec8eaa723922be2fb62ee80dc76004cad3051478911ed277c1",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "MirrorM3x8 Countersunk"
+     ]
+    },
+    {
+     "cad": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+     "sha256": "9f4dc167031ea1fe7ded89db8fc7ffa7ac5b550cb2c233840eae8a968beb7f59",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "MirrorM4 Nut"
+     ]
+    },
+    {
+     "cad": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+     "sha256": "5a9c8b721dbd3ba10143a47d6ffb179b1829b9faab5b28adc684369faff7a464",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "MirrorM4 Washer"
+     ]
+    },
+    {
+     "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:08)",
+     "parts": [
+      "MirrorSliderBody_MidPlateV2"
+     ]
+    },
+    {
+     "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:08)",
+     "parts": [
+      "MirrorSliderBody_OutPlateV2"
+     ]
+    },
+    {
+     "cad": "Components/NutStopSleeve.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-15T00:00); CAD saved since (2026-12-15 16:32)",
+     "parts": [
+      "NutStopSleeve"
+     ]
+    },
+    {
+     "cad": "Components/NutV2.SLDPRT",
+     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+     "mtime": "2026-12-03 20:25",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "NutV2"
+     ]
+    },
+    {
+     "cad": "Components/PlateArm.SLDPRT",
+     "sha256": "9d3751a97e455e7903351156e88e08eea100eb5c7cc6781d4b3c9c00d096cb43",
+     "mtime": "2026-12-15 18:15",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "PlateArm"
+     ]
+    },
+    {
+     "cad": "Components/PlateArm_ M.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)",
+     "parts": [
+      "PlateArm_ M"
+     ]
+    },
+    {
+     "cad": "Components/PlateMidarmV2.SLDPRT",
+     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd",
+     "mtime": "2026-12-11 10:48",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)",
+     "parts": [
+      "PlateMidarmV2"
+     ]
+    },
+    {
+     "cad": "Components/PlateMidarmV2_M.SLDPRT",
+     "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787",
+     "mtime": "2026-12-11 10:49",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)",
+     "parts": [
+      "PlateMidarmV2_M"
+     ]
+    },
+    {
+     "cad": "Components/PlateSliderV3.SLDPRT",
+     "sha256": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865",
+     "mtime": "2026-12-06 20:48",
+     "basis": "CAD not saved since the read (2026-12-12T00:00)",
+     "parts": [
+      "PlateSliderV3"
+     ]
+    },
+    {
+     "cad": "Components/PlateSliderV3_M.SLDPRT",
+     "sha256": "2ea9d6a4c5b1200493b106a686ed4f07b554432e86d107293d833799de334c7c",
+     "mtime": "2026-12-06 20:49",
+     "basis": "CAD not saved since the read (2026-12-12T00:00)",
+     "parts": [
+      "PlateSliderV3_M"
+     ]
+    },
+    {
+     "cad": "Components/RearLimbHolder.SLDPRT",
+     "sha256": "75bf09594fab2a283b16c04fe9ad801afaad44cbfe4335b46a06fff87a91c2b5",
+     "mtime": "2026-12-03 15:51",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "RearLimbHolder"
+     ]
+    },
+    {
+     "cad": "Components/RiserClamp.SLDPRT",
+     "sha256": "19e47f8acf1190378bcede90603bc8951c9f739a1b8cd8972f6beb3f550bea29",
+     "mtime": "2026-11-29 17:21",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "RiserClamp"
+     ]
+    },
+    {
+     "cad": "Components/RiserLeft.SLDPRT",
+     "sha256": "c74f2efe1502230e8bcd5021cdb8c814c6347df4ae03bc05b27fc5b6a05bebdb",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-14T08:18)",
+     "parts": [
+      "RiserLeft"
+     ]
+    },
+    {
+     "cad": "Components/RiserRight.SLDPRT",
+     "sha256": "4260ad9f63f1f8353a021dbba9d88f0470db5af2421c2fd302de13afa937799a",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-14T08:18)",
+     "parts": [
+      "RiserRight"
+     ]
+    },
+    {
+     "cad": "Components/SafetyBolt.SLDPRT",
+     "sha256": "957f60a3f1a253f38a02e9b907d9f1e4e064f4a366f6698c6bc1eba7265aa156",
+     "mtime": "2026-12-14 15:41",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)",
+     "parts": [
+      "SafetyBolt"
+     ]
+    },
+    {
+     "cad": "Components/SafetyDetentWire.SLDPRT",
+     "sha256": "149b15d52d3adb7fddbf6ca1a10b789baf631575a2da52aed8303c06f6ec2181",
+     "mtime": "2026-12-04 16:27",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)",
+     "parts": [
+      "SafetyDetentWire"
+     ]
+    },
+    {
+     "cad": "Components/SafetyStopBolt.SLDPRT",
+     "sha256": "ccb6f47dba0530777eaa8c9eed8130bcb3d6c4bf292d22c43fe13269a79281d2",
+     "mtime": "2026-12-16 21:53",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "SafetyStopBolt"
+     ]
+    },
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)",
+     "parts": [
+      "Sear"
+     ]
+    },
+    {
+     "cad": "Components/SearNeedle.SLDPRT",
+     "sha256": "e88106830ed71ec3260d2f3cac0bd470a6e14ce82917e5b186b62c78e9b1f192",
+     "mtime": "2026-12-16 09:34",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "SearNeedle"
+     ]
+    },
+    {
+     "cad": "Components/SearRoller.SLDPRT",
+     "sha256": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
+     "mtime": "2026-12-16 09:34",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "SearRoller"
+     ]
+    },
+    {
+     "cad": "Components/SearRollerAxle.SLDPRT",
+     "sha256": "ecbe66c474eab96554a9af0cf5dd42c1ad57ec6c6aa81061c5b84c81ad779736",
+     "mtime": "2026-12-16 09:34",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "SearRollerAxle"
+     ]
+    },
+    {
+     "cad": "Components/SearSpring.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)",
+     "parts": [
+      "SearSpring"
+     ]
+    },
+    {
+     "cad": "Components/SearSpringSpacerA.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-15T00:00); CAD saved since (2026-12-15 16:32)",
+     "parts": [
+      "SearSpringSpacerA"
+     ]
+    },
+    {
+     "cad": "Components/SearSpringSpacerB.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-15T00:00); CAD saved since (2026-12-15 16:32)",
+     "parts": [
+      "SearSpringSpacerB"
+     ]
+    },
+    {
+     "cad": "Components/SearStopSleeve.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-15T00:00); CAD saved since (2026-12-15 16:32)",
+     "parts": [
+      "SearStopSleeve"
+     ]
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)",
+     "parts": [
+      "SliderBody_MidPlate2"
+     ]
+    },
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)",
+     "parts": [
+      "SliderBody_MidPlateV2"
+     ]
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)",
+     "parts": [
+      "SliderBody_OutPlateV2"
+     ]
+    },
+    {
+     "cad": "Components/SliderSpacer.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-05T22:56); CAD saved since (2026-12-06 20:49)",
+     "parts": [
+      "SliderSpacer"
+     ]
+    },
+    {
+     "cad": "Components/StopDowel3x24.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-15T00:00); CAD saved since (2026-12-15 16:31)",
+     "parts": [
+      "StopDowel3x24"
+     ]
+    },
+    {
+     "cad": "Components/StopPin2x24.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-15T00:00); CAD saved since (2026-12-15 21:57)",
+     "parts": [
+      "StopPin2x24"
+     ]
+    },
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "c86d93defaced891b35fd52d4d7ac66c48df14e58397eb171a573972e2f520ed",
+     "mtime": "2026-12-14 21:04",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "Tensioner"
+     ]
+    },
+    {
+     "cad": "Components/TopCylLimbRetainer.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-12T00:00); CAD saved since (2026-12-12 03:57)",
+     "parts": [
+      "TopCylLimbRetainer"
+     ]
+    },
+    {
+     "cad": "Components/TopHandle.SLDPRT",
+     "sha256": "cfcad33f5cc9a96d8b30bb762b54dad3b527ef9752f9339c1435b1b059d34346",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "TopHandle"
+     ]
+    },
+    {
+     "cad": "Components/TriggerBlockDowel.SLDPRT",
+     "sha256": "713908b34c5d852cc83f6c2f1bbc1642a95947cb1b26dbaa13dfd4959958d2cc",
+     "mtime": "2026-12-15 21:57",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "TriggerBlockDowel"
+     ]
+    },
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "sha256": "5c3d7d5da92efa4644dee5b67ee52f2047bbc8720f1e546263ecd5fd6e8ece85",
+     "mtime": "2026-12-16 21:55",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "TriggerLeft"
+     ]
+    },
+    {
+     "cad": "Components/TriggerPivotPin.SLDPRT",
+     "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+     "mtime": "2026-12-03 23:37",
+     "basis": "CAD not saved since the read (2026-12-05T22:56)",
+     "parts": [
+      "TriggerPivotPin"
+     ]
+    },
+    {
+     "cad": "Components/TriggerPlunger.SLDPRT",
+     "sha256": "0fd284751d48803faa7670c850f5768549f11bca77cc484dc60bf9b3fee95d4d",
+     "mtime": "2026-12-16 21:54",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "TriggerPlunger"
+     ]
+    },
+    {
+     "cad": "Components/TriggerReleaseBlock.SLDPRT",
+     "sha256": "c80353586f05261be73c4d1a59036936535c0a2499e2d83ec155d846161971e4",
+     "mtime": "2026-12-11 09:41",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "TriggerReleaseBlock"
+     ]
+    },
+    {
+     "cad": "Components/TriggerRight.SLDPRT",
+     "sha256": "db2387165e2078f65486149b9eba1f6391ed0dc98a8c99f1e0179ddaf6502b17",
+     "mtime": "2026-12-16 21:51",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "TriggerRight"
+     ]
+    },
+    {
+     "cad": "Components/TriggerSpring.SLDPRT",
+     "sha256": "e5570eceabf0367ae7db55902f7517a79358e65497651181e5ba6cb383683051",
+     "mtime": "2026-12-16 21:54",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)",
+     "parts": [
+      "TriggerSpring"
+     ]
+    }
+   ],
+   "note": "a reviewer's file: CAD-STALE does not accept parts into it; the accept commands are in docs/handoffs/CAD-STALE.md"
+  },
+  {
+   "derived": "data/meshes/px2_2026-12-14",
+   "what": "the twin's 3D mesh set and FE part map (p2_pick build)",
+   "task": "TWIN-MESH",
+   "read_on": "2026-12-14T15:50",
+   "sources": [
+    {
+     "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+     "sha256": "a1a3f8e4d97cc32847f6c00d77090d82029b2969ebc0412a46de340f77a044d0",
+     "mtime": "2026-11-29 23:17",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
+     "sha256": "7f8a758de46796d8739b3dfc23cc2d543cfe7193e18739a8c14f3a3c6aa5ca33",
+     "mtime": "2026-11-29 20:54",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Bearings/2x2 Oblong Slider.SLDPRT",
+     "sha256": "59132cc71605dd7242d8340cd97a8d93fb8a537095b8be7031c944d30dad8bd5",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Bearings/4.3x0 Oblong Slider.SLDPRT",
+     "sha256": "9f2d0ad15c10bc3b1ad8a653bdb5bb223103349948f94fa78c9eb017a34b2a4c",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Bearings/6X25.SLDPRT",
+     "sha256": "5c72e71f64ab9cfe7ead387027767de0f88914dae2f4fa5452b16a01761bfff1",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+     "sha256": "8d3935c05f8c7aca7cf4b41056c6cc9d2b80f79d83aec8c6309ee4f5e88d7b7a",
+     "mtime": "2026-11-29 23:19",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Bearings/Mirror6X25.SLDPRT",
+     "sha256": "02ae5afa452aef9eec0f0586e3f8a5fe83b7d197711c1cd524c8173a57243f97",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/25mm Limb.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 03:44)"
+    },
+    {
+     "cad": "Components/ArmSpacer.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/BoltFletch.SLDPRT",
+     "sha256": "8de8b9bfa924d004c06fe21fbf01a2d28742299aa03c16bbb87fbfb759fd0649",
+     "mtime": "2026-12-11 16:10",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/BoltGuide.SLDPRT",
+     "sha256": "d9d1640df67222874e58a984aa606d4a76758060e502bc0fadf6e3f704127b5b",
+     "mtime": "2026-12-06 20:49",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/BoltHoldArm.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 05:45)"
+    },
+    {
+     "cad": "Components/BoltHoldBracket.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-15 21:57)"
+    },
+    {
+     "cad": "Components/BoltHoldSpring.SLDPRT",
+     "sha256": "9ac0a81f99f60a9be6bdd895a0e338d7873b741d005d8130432d9b0bda9f7ffb",
+     "mtime": "2026-12-06 19:24",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/Bolt_B250.SLDPRT",
+     "sha256": "021fe742fde0c65710ca08f6723467fb8c4fdc681e7006d208684619e378835b",
+     "mtime": "2026-12-11 20:53",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+     "sha256": "1c3804165fd7f3b3fdfec25feb7ed089624e20110cdac1630803e2ef73948bb4",
+     "mtime": "2026-12-12 03:58",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/CableKnob.SLDPRT",
+     "sha256": "a726b21ec30795acde8eef479082d637b412912f87a2cd1a6e97018542c2f38c",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/DetentWire.SLDPRT",
+     "sha256": "c7d556676ced5c7e5d735f38f143970dd55944d289f9fb05cf7dcc9f93c7385f",
+     "mtime": "2026-12-04 06:37",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/EccentricBush.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 22:13)"
+    },
+    {
+     "cad": "Components/ExtLimbClamp.SLDPRT",
+     "sha256": "f3bab3600760a52040c7120d6bec79f4b13618fdfe9f524dd5cbe3cca2ffae10",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/FrontLimbHolder.SLDPRT",
+     "sha256": "5d052ab416d3d4773a5558e59690ae394e885b38f133bf2bb8fcccbee0edac7b",
+     "mtime": "2026-12-01 18:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/FrontLock.SLDPRT",
+     "sha256": "030bc29df978c0daa4619f8526e765657e41587a2281dbae1eacb93ae51863a8",
+     "mtime": "2026-12-04 23:59",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/FrontSpacer.SLDPRT",
+     "sha256": "b593209f0296fc8272abf2e96a4879c46de1d88c593141b6eaa01e9f8386cdbe",
+     "mtime": "2026-12-06 09:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/HandleLeft.SLDPRT",
+     "sha256": "24df2a2373f20e917998ab50c82c91657a3259c7d008c4e1fecc2360716763d7",
+     "mtime": "2026-12-12 19:02",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/HandleMiddle.SLDPRT",
+     "sha256": "c6807d788546e6cdf30039ceacd0bf72ec8036acd3fe2dc0d2cc392a3183e0e8",
+     "mtime": "2026-11-29 22:52",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/HandleRight.SLDPRT",
+     "sha256": "d326046cd2b414886d156543222c2db5a3c8b0acd97addf22d56b7c40fc87fc8",
+     "mtime": "2026-12-12 19:02",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/HandleStock.SLDPRT",
+     "sha256": "84a39de009da60a981d9129f4f18cdeba50dd9d4404a0ce90c6eaf25559ed609",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/HandleSwivel.SLDPRT",
+     "sha256": "f7acece44ec50923c3b97f0a6ab5a7f11465e67d2746f9149afa4d31d0866c42",
+     "mtime": "2026-11-29 22:52",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/IgliCoating.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-15 16:26)"
+    },
+    {
+     "cad": "Components/LeftCam.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 23:28)"
+    },
+    {
+     "cad": "Components/LimbClamp.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/LimbClampSpacer.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 21:37)"
+    },
+    {
+     "cad": "Components/LimbCushion.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorExtLimbClamp.SLDPRT",
+     "sha256": "77290daaeae7ad88393c3a2861345d6ed83443c577ba44052c23485a83957fbc",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/MirrorLeftCam.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 23:28)"
+    },
+    {
+     "cad": "Components/MirrorLimbClamp.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:08)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:08)"
+    },
+    {
+     "cad": "Components/NutV2.SLDPRT",
+     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+     "mtime": "2026-12-03 20:25",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/PlateArm.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-15 18:15)"
+    },
+    {
+     "cad": "Components/PlateArm_ M.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/PlateMidarmV2.SLDPRT",
+     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd",
+     "mtime": "2026-12-11 10:48",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/PlateMidarmV2_M.SLDPRT",
+     "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787",
+     "mtime": "2026-12-11 10:49",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/PlateSliderV3.SLDPRT",
+     "sha256": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865",
+     "mtime": "2026-12-06 20:48",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/PlateSliderV3_M.SLDPRT",
+     "sha256": "2ea9d6a4c5b1200493b106a686ed4f07b554432e86d107293d833799de334c7c",
+     "mtime": "2026-12-06 20:49",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/RearLimbHolder.SLDPRT",
+     "sha256": "75bf09594fab2a283b16c04fe9ad801afaad44cbfe4335b46a06fff87a91c2b5",
+     "mtime": "2026-12-03 15:51",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/RiserClamp.SLDPRT",
+     "sha256": "19e47f8acf1190378bcede90603bc8951c9f739a1b8cd8972f6beb3f550bea29",
+     "mtime": "2026-11-29 17:21",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/RiserLeft.SLDPRT",
+     "sha256": "c74f2efe1502230e8bcd5021cdb8c814c6347df4ae03bc05b27fc5b6a05bebdb",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/RiserRight.SLDPRT",
+     "sha256": "4260ad9f63f1f8353a021dbba9d88f0470db5af2421c2fd302de13afa937799a",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/SafetyBolt.SLDPRT",
+     "sha256": "957f60a3f1a253f38a02e9b907d9f1e4e064f4a366f6698c6bc1eba7265aa156",
+     "mtime": "2026-12-14 15:41",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/SafetyDetentWire.SLDPRT",
+     "sha256": "149b15d52d3adb7fddbf6ca1a10b789baf631575a2da52aed8303c06f6ec2181",
+     "mtime": "2026-12-04 16:27",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/SafetyStopBolt.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 21:53)"
+    },
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SearNeedle.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 09:34)"
+    },
+    {
+     "cad": "Components/SearRoller.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 09:34)"
+    },
+    {
+     "cad": "Components/SearRollerAxle.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 09:34)"
+    },
+    {
+     "cad": "Components/SearSpring.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderSpacer.SLDPRT",
+     "sha256": "1687478f05ce329397b87912b1e53a3d97ae34d36aeb2068135618a5e9b92b9a",
+     "mtime": "2026-12-06 20:49",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/StopPin2x24.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-15 21:57)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableM_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 04:22)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableP_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 04:19)"
+    },
+    {
+     "cad": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 04:40)"
+    },
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 21:04)"
+    },
+    {
+     "cad": "Components/TopCylLimbRetainer.SLDPRT",
+     "sha256": "cba830bd796abd72723ebe2ec4b08fe40bda2d937e097c1fe20a5a97c77eeb08",
+     "mtime": "2026-12-12 03:57",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/TopHandle.SLDPRT",
+     "sha256": "cfcad33f5cc9a96d8b30bb762b54dad3b527ef9752f9339c1435b1b059d34346",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/TriggerBlockDowel.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-15 21:57)"
+    },
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 21:55)"
+    },
+    {
+     "cad": "Components/TriggerPivotPin.SLDPRT",
+     "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+     "mtime": "2026-12-03 23:37",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/TriggerPlunger.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 21:54)"
+    },
+    {
+     "cad": "Components/TriggerReleaseBlock.SLDPRT",
+     "sha256": "c80353586f05261be73c4d1a59036936535c0a2499e2d83ec155d846161971e4",
+     "mtime": "2026-12-11 09:41",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Components/TriggerRight.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 21:51)"
+    },
+    {
+     "cad": "Components/TriggerSpring.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 21:54)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x10 Dowel.SLDPRT",
+     "sha256": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03",
+     "mtime": "2026-12-04 19:11",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+     "sha256": "f9e0e83adf2468a5915a4a3f26d09bd95ce03df1d84deaf21096c8b52ce2fafc",
+     "mtime": "2026-12-11 13:28",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+     "sha256": "dcf5f3ebbd30a404b8e4368a66c8dabf183ae844a2906523388df65e10361ca5",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x7.5 Dowel.SLDPRT",
+     "sha256": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e",
+     "mtime": "2026-11-29 21:12",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+     "sha256": "df654515ec9965edf4bd1798dc0cc6626fc3d78fea9b59998d08d2584d704dee",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M2.5/M2.5x16.SLDPRT",
+     "sha256": "f9e605f97f1144e40b074debce5ef1be92d93054c8f0beed61a735b9916bbfdf",
+     "mtime": "2026-12-05 20:16",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M2/2x10 Dowel.SLDPRT",
+     "sha256": "5528a96b800c5620d1add897bddc0ee0d876e440820fe40875d58c23b0bd4034",
+     "mtime": "2026-12-06 19:18",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M2/DIN6799_EClip_2mm.SLDPRT",
+     "sha256": "48177969915726915d3072fbecc9bbf0722f1f9cbfb33e48ed1bb67fdd3469ae",
+     "mtime": "2026-12-06 17:59",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M2/M2x4 SetScrew.SLDPRT",
+     "sha256": "469e7082fea1dc634ae2a5f1ef74fa03bbaf5c94793cf5c86f8e8b1199832fd7",
+     "mtime": "2026-12-06 17:59",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 4mm Thick Spacer.SLDPRT",
+     "sha256": "e1dc5bb6f004ea4ee5aba8bcf474ac3f752ad6eed084ecba04c0f6afe706faa9",
+     "mtime": "2026-11-29 17:18",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 Nut.SLDPRT",
+     "sha256": "98394a9f3faefd718ba09491d64db757b313fa8d32adc043558a0956ac595b2b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 Washer.SLDPRT",
+     "sha256": "3929caa3f04de098063b6d9c251533afd03ac9f4bd7b6cadb2e388c3daf17ad8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x16.SLDPRT",
+     "sha256": "ed8930cd5757455b80383f7403d04be9f7f86373208d74642b8a3d5f803bc81d",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x25.SLDPRT",
+     "sha256": "d79d27d97861cb7d63bd14db34f1c41534ba8d5158a6ef0963ea891913dd2db8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x4.SLDPRT",
+     "sha256": "fe41daec1a353d625b45f842a28a8ef105dea486da8bddaa9db8b0370c2beab5",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x6.SLDPRT",
+     "sha256": "f94f6acd3e70e1eaaf6c83c2b0a18491b4a5963c738c4572389360cf0dfc3375",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x8 Countersunk.SLDPRT",
+     "sha256": "f1affa8ff4e82be4f30c30d43cfbb08e0a4ea524ad4893f32f2e69073a77d4e2",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x8.SLDPRT",
+     "sha256": "ef7e259bc9526ac7d2297e0f286bc367380dede89f60dcb6887eebb16cfaf75c",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+     "sha256": "0825a38a1771a7ec8eaa723922be2fb62ee80dc76004cad3051478911ed277c1",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M4/M4 Nut.SLDPRT",
+     "sha256": "cb553799cf22132dd497bc3a94bfc80f69e932888730ecb90b104a8149c9182b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M4/M4 Washer.SLDPRT",
+     "sha256": "a096e2665b296b23271126ff038c86971b3eab815ad60c436aa668e33aed61d8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x12 Countersunk.SLDPRT",
+     "sha256": "52cfeefaa33b20db3c26eb8f9fcc87e9bd774c85f2a231af3d0d4f95aac88459",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x14.SLDPRT",
+     "sha256": "abe95d5f3889ea2051b2a27ec94dd8224fe9423ff03f369bc6daf30ab5337578",
+     "mtime": "2026-12-05 00:47",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x18.SLDPRT",
+     "sha256": "da9b715f7145718c9b7a97cdd8256a30b44a8fffd5fed4ce75293f5719602a46",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x30.SLDPRT",
+     "sha256": "94014ab342ea1df8adb8f94518d20b659ece56bee287f367816c3ad5a91a8bf1",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x8.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+     "sha256": "9f4dc167031ea1fe7ded89db8fc7ffa7ac5b550cb2c233840eae8a968beb7f59",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+     "sha256": "5a9c8b721dbd3ba10143a47d6ffb179b1829b9faab5b28adc684369faff7a464",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M5/M5 4mm Thick Spacer.SLDPRT",
+     "sha256": "bbf57801f820e8f8eb042b87976715d18a06109c4bf14a8c75b7dd1d1eb77224",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M5/M5x50.SLDPRT",
+     "sha256": "5a30f74d4ab4329758a7d40ca3815e368e8b30e9f49c97de41bd829b537cff84",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M6/M6 Nut.SLDPRT",
+     "sha256": "797b18c2a26cf55ad438554fbc52c9d47b8b6fbec6c498738c6a978777ba9b18",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M6/M6 Washer.SLDPRT",
+     "sha256": "c374da5183c01eaf7ee82bd70a7c88f114fedaa5ed44858986d9cfe8b82d6b16",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M6/M6x16 Countersunk.SLDPRT",
+     "sha256": "e28c8406ec029babaa07c55efbe1e97be07ea8855dc981bc1a4872ab605ea82b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "Fasteners/M6/M6x16.SLDPRT",
+     "sha256": "31fc22960dd4c07d07c6abb78565979518081279b1428b38037a0c08161fb0cd",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-14T15:50)"
+    },
+    {
+     "cad": "SDSliderTest/MirrorLimbClamp1.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    }
+   ],
+   "readers": [
+    "px2_twin/web/3d (p2_pick)",
+    "tools/fe display maps"
+   ]
+  },
+  {
+   "derived": "data/meshes/px2_2026-12-17",
+   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page)",
+   "task": "LIMB-TWIN",
+   "read_on": "2026-12-17T05:56",
+   "sources": [
+    {
+     "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+     "sha256": "a1a3f8e4d97cc32847f6c00d77090d82029b2969ebc0412a46de340f77a044d0",
+     "mtime": "2026-11-29 23:17",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Bearings/2x1 Oblong Slider.SLDPRT",
+     "sha256": "7f8a758de46796d8739b3dfc23cc2d543cfe7193e18739a8c14f3a3c6aa5ca33",
+     "mtime": "2026-11-29 20:54",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Bearings/2x2 Oblong Slider.SLDPRT",
+     "sha256": "59132cc71605dd7242d8340cd97a8d93fb8a537095b8be7031c944d30dad8bd5",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Bearings/4.3x0 Oblong Slider.SLDPRT",
+     "sha256": "9f2d0ad15c10bc3b1ad8a653bdb5bb223103349948f94fa78c9eb017a34b2a4c",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Bearings/6X25.SLDPRT",
+     "sha256": "5c72e71f64ab9cfe7ead387027767de0f88914dae2f4fa5452b16a01761bfff1",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Bearings/HK0608.SLDPRT",
+     "sha256": "070288b467287dbf6d64096afcde6f57841306eb2948666a71d1a8cf43e376b1",
+     "mtime": "2026-12-14 20:59",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+     "sha256": "8d3935c05f8c7aca7cf4b41056c6cc9d2b80f79d83aec8c6309ee4f5e88d7b7a",
+     "mtime": "2026-11-29 23:19",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Bearings/Mirror6X25.SLDPRT",
+     "sha256": "02ae5afa452aef9eec0f0586e3f8a5fe83b7d197711c1cd524c8173a57243f97",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/25mm Limb.SLDPRT",
+     "sha256": "785749c4338525f1c7da3d6e95d7274257a371f4e118ac1a3cf20281c9c24c48",
+     "mtime": "2026-12-17 03:44",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/ArmSpacer.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/BoltFletch.SLDPRT",
+     "sha256": "8de8b9bfa924d004c06fe21fbf01a2d28742299aa03c16bbb87fbfb759fd0649",
+     "mtime": "2026-12-11 16:10",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/BoltGuide.SLDPRT",
+     "sha256": "d9d1640df67222874e58a984aa606d4a76758060e502bc0fadf6e3f704127b5b",
+     "mtime": "2026-12-06 20:49",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/BoltHoldArm.SLDPRT",
+     "sha256": "b5236312ee0a4d716938175c1903b92edd32a337f3fc0f6028486a65be25c402",
+     "mtime": "2026-12-16 05:45",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/BoltHoldBracket.SLDPRT",
+     "sha256": "6909ed7788637a0f15ddd28f7dd5a88e405e3d906d71f49e56775d2027703b9c",
+     "mtime": "2026-12-15 21:57",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/BoltHoldSpring.SLDPRT",
+     "sha256": "9ac0a81f99f60a9be6bdd895a0e338d7873b741d005d8130432d9b0bda9f7ffb",
+     "mtime": "2026-12-06 19:24",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/Bolt_B250.SLDPRT",
+     "sha256": "021fe742fde0c65710ca08f6723467fb8c4fdc681e7006d208684619e378835b",
+     "mtime": "2026-12-11 20:53",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/BottomCylLimbRetainer.SLDPRT",
+     "sha256": "1c3804165fd7f3b3fdfec25feb7ed089624e20110cdac1630803e2ef73948bb4",
+     "mtime": "2026-12-12 03:58",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/CableKnob.SLDPRT",
+     "sha256": "a726b21ec30795acde8eef479082d637b412912f87a2cd1a6e97018542c2f38c",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/EccentricBush.SLDPRT",
+     "sha256": "68a0a2c7ea3a6d21b08bf6f0ee446a17d55941eda56959e0264ce9960f2bbfa6",
+     "mtime": "2026-12-16 22:13",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/ExtLimbClamp.SLDPRT",
+     "sha256": "f3bab3600760a52040c7120d6bec79f4b13618fdfe9f524dd5cbe3cca2ffae10",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/FrontLimbHolder.SLDPRT",
+     "sha256": "5d052ab416d3d4773a5558e59690ae394e885b38f133bf2bb8fcccbee0edac7b",
+     "mtime": "2026-12-01 18:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/FrontLock.SLDPRT",
+     "sha256": "030bc29df978c0daa4619f8526e765657e41587a2281dbae1eacb93ae51863a8",
+     "mtime": "2026-12-04 23:59",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/FrontSpacer.SLDPRT",
+     "sha256": "b593209f0296fc8272abf2e96a4879c46de1d88c593141b6eaa01e9f8386cdbe",
+     "mtime": "2026-12-06 09:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/HandleLeft.SLDPRT",
+     "sha256": "24df2a2373f20e917998ab50c82c91657a3259c7d008c4e1fecc2360716763d7",
+     "mtime": "2026-12-12 19:02",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/HandleMiddle.SLDPRT",
+     "sha256": "c6807d788546e6cdf30039ceacd0bf72ec8036acd3fe2dc0d2cc392a3183e0e8",
+     "mtime": "2026-11-29 22:52",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/HandleRight.SLDPRT",
+     "sha256": "d326046cd2b414886d156543222c2db5a3c8b0acd97addf22d56b7c40fc87fc8",
+     "mtime": "2026-12-12 19:02",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/HandleStock.SLDPRT",
+     "sha256": "84a39de009da60a981d9129f4f18cdeba50dd9d4404a0ce90c6eaf25559ed609",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/HandleSwivel.SLDPRT",
+     "sha256": "f7acece44ec50923c3b97f0a6ab5a7f11465e67d2746f9149afa4d31d0866c42",
+     "mtime": "2026-11-29 22:52",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/IgliCoating.SLDPRT",
+     "sha256": "0fd5b442e2b461a123375c0ed2534c57a52affa0cae46db03ba2c2dc1f840947",
+     "mtime": "2026-12-15 16:26",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/LeftCam.SLDPRT",
+     "sha256": "d5ce3f0bbc2d3ce933d5387c15fdb64a9a1f4504b3ffc0d59e922d006b6333d2",
+     "mtime": "2026-12-14 23:28",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/LimbClamp.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/LimbClampSpacer.SLDPRT",
+     "sha256": "8e557fa774f2b2f12bbdf276ccba62f525762b061f34d66230d57996e0d90314",
+     "mtime": "2026-12-14 21:37",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/LimbCushion.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorExtLimbClamp.SLDPRT",
+     "sha256": "77290daaeae7ad88393c3a2861345d6ed83443c577ba44052c23485a83957fbc",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/MirrorLeftCam.SLDPRT",
+     "sha256": "159162db7893c824b056466390fd8b83e966d7afe8cc56260f4e019d88fa8587",
+     "mtime": "2026-12-14 23:28",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/MirrorLimbClamp.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:08)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:08)"
+    },
+    {
+     "cad": "Components/NutStopSleeve.SLDPRT",
+     "sha256": "cbb84b17e31451ea67060b178d3f010aa147f85777eefea70568b412065da81f",
+     "mtime": "2026-12-15 16:32",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/NutV2.SLDPRT",
+     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+     "mtime": "2026-12-03 20:25",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/PlateArm.SLDPRT",
+     "sha256": "9d3751a97e455e7903351156e88e08eea100eb5c7cc6781d4b3c9c00d096cb43",
+     "mtime": "2026-12-15 18:15",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/PlateArm_ M.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/PlateMidarmV2.SLDPRT",
+     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd",
+     "mtime": "2026-12-11 10:48",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/PlateMidarmV2_M.SLDPRT",
+     "sha256": "4b7a6be64339fe9837426656b514da3cea637c6c1bcd6a6ac7b7d8b273a87787",
+     "mtime": "2026-12-11 10:49",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/PlateSliderV3.SLDPRT",
+     "sha256": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865",
+     "mtime": "2026-12-06 20:48",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/PlateSliderV3_M.SLDPRT",
+     "sha256": "2ea9d6a4c5b1200493b106a686ed4f07b554432e86d107293d833799de334c7c",
+     "mtime": "2026-12-06 20:49",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/RearLimbHolder.SLDPRT",
+     "sha256": "75bf09594fab2a283b16c04fe9ad801afaad44cbfe4335b46a06fff87a91c2b5",
+     "mtime": "2026-12-03 15:51",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/RiserClamp.SLDPRT",
+     "sha256": "19e47f8acf1190378bcede90603bc8951c9f739a1b8cd8972f6beb3f550bea29",
+     "mtime": "2026-11-29 17:21",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/RiserLeft.SLDPRT",
+     "sha256": "c74f2efe1502230e8bcd5021cdb8c814c6347df4ae03bc05b27fc5b6a05bebdb",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/RiserRight.SLDPRT",
+     "sha256": "4260ad9f63f1f8353a021dbba9d88f0470db5af2421c2fd302de13afa937799a",
+     "mtime": "2026-12-14 03:35",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/SafetyBolt.SLDPRT",
+     "sha256": "957f60a3f1a253f38a02e9b907d9f1e4e064f4a366f6698c6bc1eba7265aa156",
+     "mtime": "2026-12-14 15:41",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/SafetyDetentWire.SLDPRT",
+     "sha256": "149b15d52d3adb7fddbf6ca1a10b789baf631575a2da52aed8303c06f6ec2181",
+     "mtime": "2026-12-04 16:27",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/SafetyStopBolt.SLDPRT",
+     "sha256": "ccb6f47dba0530777eaa8c9eed8130bcb3d6c4bf292d22c43fe13269a79281d2",
+     "mtime": "2026-12-16 21:53",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SearNeedle.SLDPRT",
+     "sha256": "e88106830ed71ec3260d2f3cac0bd470a6e14ce82917e5b186b62c78e9b1f192",
+     "mtime": "2026-12-16 09:34",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/SearRoller.SLDPRT",
+     "sha256": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
+     "mtime": "2026-12-16 09:34",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/SearRollerAxle.SLDPRT",
+     "sha256": "ecbe66c474eab96554a9af0cf5dd42c1ad57ec6c6aa81061c5b84c81ad779736",
+     "mtime": "2026-12-16 09:34",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/SearSpring.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SearSpringSpacerA.SLDPRT",
+     "sha256": "4856af7bce0f48d8f93a40cc27a91cdd671ff3cc912a11b9996c580a40f5150f",
+     "mtime": "2026-12-15 16:32",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/SearSpringSpacerB.SLDPRT",
+     "sha256": "65a3bc92c5da3e6502af2b22460fd1d76f6a3d369e6180e9403e1c9c25c41797",
+     "mtime": "2026-12-15 16:32",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/SearStopSleeve.SLDPRT",
+     "sha256": "8dc8bf343e38859db21810095c84dd12d24cad0f0fca0dbdc46c182fe7e744a5",
+     "mtime": "2026-12-15 16:32",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderSpacer.SLDPRT",
+     "sha256": "1687478f05ce329397b87912b1e53a3d97ae34d36aeb2068135618a5e9b92b9a",
+     "mtime": "2026-12-06 20:49",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/StopDowel3x24.SLDPRT",
+     "sha256": "055484147c0b24efa3f501cdec96f562ebddbbbffa819e0b096fe723af7ee211",
+     "mtime": "2026-12-15 16:31",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/StopPin2x24.SLDPRT",
+     "sha256": "a0612748698fbfda8aa219c85fd504ddc46238f2942b258b51e50d972b6efb11",
+     "mtime": "2026-12-15 21:57",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableM_ext.SLDPRT",
+     "sha256": "ec2e2576456fe41fff3b08ea785a57458d399c8dd0bffdbbbeb7878800fc3879",
+     "mtime": "2026-12-17 04:22",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableP_ext.SLDPRT",
+     "sha256": "e42235f18360f31b8f4968ea097b864a5510990f8d97f8533dd90f9b5f1a00ec",
+     "mtime": "2026-12-17 04:19",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
+     "sha256": "feaf9e43b7ce0728b3edf0c120f7dd9be4edbf7859e2e882f349537b5a2288dd",
+     "mtime": "2026-12-17 04:40",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "c86d93defaced891b35fd52d4d7ac66c48df14e58397eb171a573972e2f520ed",
+     "mtime": "2026-12-14 21:04",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/TopCylLimbRetainer.SLDPRT",
+     "sha256": "cba830bd796abd72723ebe2ec4b08fe40bda2d937e097c1fe20a5a97c77eeb08",
+     "mtime": "2026-12-12 03:57",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/TopHandle.SLDPRT",
+     "sha256": "cfcad33f5cc9a96d8b30bb762b54dad3b527ef9752f9339c1435b1b059d34346",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/TriggerBlockDowel.SLDPRT",
+     "sha256": "713908b34c5d852cc83f6c2f1bbc1642a95947cb1b26dbaa13dfd4959958d2cc",
+     "mtime": "2026-12-15 21:57",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "sha256": "5c3d7d5da92efa4644dee5b67ee52f2047bbc8720f1e546263ecd5fd6e8ece85",
+     "mtime": "2026-12-16 21:55",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/TriggerPivotPin.SLDPRT",
+     "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+     "mtime": "2026-12-03 23:37",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/TriggerPlunger.SLDPRT",
+     "sha256": "0fd284751d48803faa7670c850f5768549f11bca77cc484dc60bf9b3fee95d4d",
+     "mtime": "2026-12-16 21:54",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/TriggerReleaseBlock.SLDPRT",
+     "sha256": "c80353586f05261be73c4d1a59036936535c0a2499e2d83ec155d846161971e4",
+     "mtime": "2026-12-11 09:41",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/TriggerRight.SLDPRT",
+     "sha256": "db2387165e2078f65486149b9eba1f6391ed0dc98a8c99f1e0179ddaf6502b17",
+     "mtime": "2026-12-16 21:51",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Components/TriggerSpring.SLDPRT",
+     "sha256": "e5570eceabf0367ae7db55902f7517a79358e65497651181e5ba6cb383683051",
+     "mtime": "2026-12-16 21:54",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x10 Dowel.SLDPRT",
+     "sha256": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03",
+     "mtime": "2026-12-04 19:11",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x27 Dowel.SLDPRT",
+     "sha256": "f9e0e83adf2468a5915a4a3f26d09bd95ce03df1d84deaf21096c8b52ce2fafc",
+     "mtime": "2026-12-11 13:28",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+     "sha256": "dcf5f3ebbd30a404b8e4368a66c8dabf183ae844a2906523388df65e10361ca5",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/3mm/3x7.5 Dowel.SLDPRT",
+     "sha256": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e",
+     "mtime": "2026-11-29 21:12",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+     "sha256": "df654515ec9965edf4bd1798dc0cc6626fc3d78fea9b59998d08d2584d704dee",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M2.5/M2.5x16.SLDPRT",
+     "sha256": "f9e605f97f1144e40b074debce5ef1be92d93054c8f0beed61a735b9916bbfdf",
+     "mtime": "2026-12-05 20:16",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M2/2x10 Dowel.SLDPRT",
+     "sha256": "5528a96b800c5620d1add897bddc0ee0d876e440820fe40875d58c23b0bd4034",
+     "mtime": "2026-12-06 19:18",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M2/M2 Washer.SLDPRT",
+     "sha256": "531e558dba61194ef1e29706405d4681be63f9aceed255bfce7a67d5f86ef8d5",
+     "mtime": "2026-12-16 09:39",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M2/M2x10.SLDPRT",
+     "sha256": "2894f9997c27f393ffcfed7b1a7a09bd4d236a517b0e8ed813e8a89c757f53c6",
+     "mtime": "2026-12-15 21:57",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M2/M2x4 SetScrew.SLDPRT",
+     "sha256": "469e7082fea1dc634ae2a5f1ef74fa03bbaf5c94793cf5c86f8e8b1199832fd7",
+     "mtime": "2026-12-06 17:59",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 4mm Thick Spacer.SLDPRT",
+     "sha256": "e1dc5bb6f004ea4ee5aba8bcf474ac3f752ad6eed084ecba04c0f6afe706faa9",
+     "mtime": "2026-11-29 17:18",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 Nut.SLDPRT",
+     "sha256": "98394a9f3faefd718ba09491d64db757b313fa8d32adc043558a0956ac595b2b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M3/M3 Washer.SLDPRT",
+     "sha256": "3929caa3f04de098063b6d9c251533afd03ac9f4bd7b6cadb2e388c3daf17ad8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x16.SLDPRT",
+     "sha256": "ed8930cd5757455b80383f7403d04be9f7f86373208d74642b8a3d5f803bc81d",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x25.SLDPRT",
+     "sha256": "d79d27d97861cb7d63bd14db34f1c41534ba8d5158a6ef0963ea891913dd2db8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x4.SLDPRT",
+     "sha256": "fe41daec1a353d625b45f842a28a8ef105dea486da8bddaa9db8b0370c2beab5",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x6.SLDPRT",
+     "sha256": "f94f6acd3e70e1eaaf6c83c2b0a18491b4a5963c738c4572389360cf0dfc3375",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x8 Countersunk.SLDPRT",
+     "sha256": "f1affa8ff4e82be4f30c30d43cfbb08e0a4ea524ad4893f32f2e69073a77d4e2",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M3/M3x8.SLDPRT",
+     "sha256": "ef7e259bc9526ac7d2297e0f286bc367380dede89f60dcb6887eebb16cfaf75c",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+     "sha256": "0825a38a1771a7ec8eaa723922be2fb62ee80dc76004cad3051478911ed277c1",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M4/M4 Nut.SLDPRT",
+     "sha256": "cb553799cf22132dd497bc3a94bfc80f69e932888730ecb90b104a8149c9182b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M4/M4 Washer.SLDPRT",
+     "sha256": "a096e2665b296b23271126ff038c86971b3eab815ad60c436aa668e33aed61d8",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x12 Countersunk.SLDPRT",
+     "sha256": "52cfeefaa33b20db3c26eb8f9fcc87e9bd774c85f2a231af3d0d4f95aac88459",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x14.SLDPRT",
+     "sha256": "abe95d5f3889ea2051b2a27ec94dd8224fe9423ff03f369bc6daf30ab5337578",
+     "mtime": "2026-12-05 00:47",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x18.SLDPRT",
+     "sha256": "da9b715f7145718c9b7a97cdd8256a30b44a8fffd5fed4ce75293f5719602a46",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x30.SLDPRT",
+     "sha256": "94014ab342ea1df8adb8f94518d20b659ece56bee287f367816c3ad5a91a8bf1",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x8.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+     "sha256": "9f4dc167031ea1fe7ded89db8fc7ffa7ac5b550cb2c233840eae8a968beb7f59",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+     "sha256": "5a9c8b721dbd3ba10143a47d6ffb179b1829b9faab5b28adc684369faff7a464",
+     "mtime": "2026-12-05 09:12",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M5/M5 4mm Thick Spacer.SLDPRT",
+     "sha256": "bbf57801f820e8f8eb042b87976715d18a06109c4bf14a8c75b7dd1d1eb77224",
+     "mtime": "2026-12-03 09:11",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M5/M5x50.SLDPRT",
+     "sha256": "5a30f74d4ab4329758a7d40ca3815e368e8b30e9f49c97de41bd829b537cff84",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M6/M6 Nut.SLDPRT",
+     "sha256": "797b18c2a26cf55ad438554fbc52c9d47b8b6fbec6c498738c6a978777ba9b18",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M6/M6 Washer.SLDPRT",
+     "sha256": "c374da5183c01eaf7ee82bd70a7c88f114fedaa5ed44858986d9cfe8b82d6b16",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M6/M6x16 Countersunk.SLDPRT",
+     "sha256": "e28c8406ec029babaa07c55efbe1e97be07ea8855dc981bc1a4872ab605ea82b",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "Fasteners/M6/M6x16.SLDPRT",
+     "sha256": "31fc22960dd4c07d07c6abb78565979518081279b1428b38037a0c08161fb0cd",
+     "mtime": "2026-11-29 16:05",
+     "basis": "CAD not saved since the read (2026-12-17T05:56)"
+    },
+    {
+     "cad": "SDSliderTest/MirrorLimbClamp1.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    }
+   ],
+   "readers": [
+    "px2_twin/web/3d (p2_sized)",
+    "tools/fe display maps"
+   ]
+  },
+  {
+   "derived": "docs/fe/inputs/SliderBody_MidPlate2_frameB.step",
+   "what": "plate STEP copy for FE-COCK fields",
+   "task": "FE-COCK",
+   "read_on": "2026-12-09T00:00",
+   "sources": [
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-09T00:00); CAD saved since (2026-12-19 21:06)"
+    }
+   ],
+   "readers": [
+    "docs/fe/cocking/fe_cock.py",
+    "docs/fe/fe_move/geom1212.py",
+    "docs/fe/fe_move/geom1217.py"
+   ]
+  },
+  {
+   "derived": "docs/fe/inputs/SliderBody_OutPlateV2_frameB.step",
+   "what": "plate STEP copy for FE-COCK fields",
+   "task": "FE-COCK",
+   "read_on": "2026-12-09T00:00",
+   "sources": [
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-09T00:00); CAD saved since (2026-12-19 21:06)"
+    }
+   ],
+   "readers": [
+    "docs/fe/cocking/fe_cock.py",
+    "docs/fe/fe_move/geom1212.py",
+    "docs/fe/fe_move/geom1217.py"
+   ]
+  },
+  {
+   "derived": "docs/fe/inputs/Tensioner.step",
+   "what": "Tensioner STEP copy (TENS-ROOT2 FE recipe)",
+   "task": "FE-CCX step 0",
+   "read_on": "2026-12-04T12:27",
+   "sources": [
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-04T12:27); CAD saved since (2026-12-14 21:04)"
+    }
+   ],
+   "readers": [
+    "docs/tens_root/sync_fe.py",
+    "TENS-ROOT2 recipe"
+   ]
+  },
+  {
+   "derived": "docs/fe/inputs/TriggerLeft.step",
+   "what": "TriggerLeft STEP copy (FE-TRIG)",
+   "task": "FE-CCX step 0",
+   "read_on": "2026-12-04T17:48",
+   "sources": [
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-04T17:48); CAD saved since (2026-12-16 21:55)"
+    }
+   ],
+   "readers": [
+    "docs/fe/trig/geom.py"
+   ]
+  },
+  {
+   "derived": "docs/fe/inputs/TriggerRight.step",
+   "what": "TriggerRight STEP copy (FE-TRIG)",
+   "task": "FE-CCX step 0",
+   "read_on": "2026-12-04T17:48",
+   "sources": [
+    {
+     "cad": "Components/TriggerRight.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-04T17:48); CAD saved since (2026-12-16 21:51)"
+    }
+   ],
+   "readers": [
+    "docs/fe/trig/geom.py"
+   ]
+  },
+  {
+   "derived": "docs/sear_bush/searbush_asbuilt_spec.json",
+   "what": "latch twin spec: contact outlines, pivots, springs, stop bolt",
+   "task": "SEAR-BUSH",
+   "read_on": "2026-12-16T11:07",
+   "sources": [
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-16T11:07); CAD saved since (2026-12-16 21:55)"
+    },
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-16T11:07); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SearRoller.SLDPRT",
+     "sha256": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
+     "mtime": "2026-12-16 09:34",
+     "basis": "CAD not saved since the read (2026-12-16T11:07)"
+    },
+    {
+     "cad": "Components/TriggerSpring.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-16T11:07); CAD saved since (2026-12-16 21:54)"
+    },
+    {
+     "cad": "Components/TriggerPlunger.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-16T11:07); CAD saved since (2026-12-16 21:54)"
+    },
+    {
+     "cad": "Components/SafetyStopBolt.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-16T11:07); CAD saved since (2026-12-16 21:53)"
+    },
+    {
+     "cad": "Components/NutV2.SLDPRT",
+     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+     "mtime": "2026-12-03 20:25",
+     "basis": "CAD not saved since the read (2026-12-16T11:07)"
+    }
+   ],
+   "readers": [
+    "px2_twin/sims/latch_contact (per-build specs)",
+    "docs/sear_bush/*"
+   ]
+  },
+  {
+   "derived": "data/string_spec.json",
+   "what": "sized strings: diameters, offsets, masses",
+   "task": "STR-SIZE",
+   "read_on": "2026-12-10T00:00",
+   "sources": [
+    {
+     "cad": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-10T00:00); CAD saved since (2026-12-17 04:40)"
+    },
+    {
+     "cad": "Components/Strings/PreloadPrimaryString_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-10T00:00); CAD saved since (2026-12-17 04:32)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableP_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-10T00:00); CAD saved since (2026-12-17 04:19)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableM_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-10T00:00); CAD saved since (2026-12-17 04:22)"
+    },
+    {
+     "cad": "Components/Strings/PreloadCableP_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-10T00:00); CAD saved since (2026-12-17 04:12)"
+    },
+    {
+     "cad": "Components/Strings/PreloadCableM_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-10T00:00); CAD saved since (2026-12-17 04:13)"
+    }
+   ],
+   "readers": [
+    "px2_twin/core/string_model.py",
+    "px2_twin/core/string_seat.py",
+    "px2_twin/api/server.py"
+   ]
+  },
+  {
+   "derived": "docs/sear_chk/cad_profiles.json",
+   "what": "sear plate profiles (S12, close sweep)",
+   "task": "SEAR-CHK",
+   "read_on": "2026-12-16T14:47",
+   "sources": [
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-16T14:47); CAD saved since (2026-12-19 21:06)"
+    }
+   ],
+   "readers": [
+    "docs/sear_chk/*",
+    "docs/sear_7075*/*"
+   ]
+  },
+  {
+   "derived": "data/cad_snapshots/2026-12-03_CAD-D1_nut.json",
+   "what": "frozen D2 nut (NutV2) seat geometry",
+   "task": "CAD-D1",
+   "read_on": "2026-12-03T00:00",
+   "sources": [
+    {
+     "cad": "Components/NutV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-03T00:00); CAD saved since (2026-12-03 20:25)"
+    }
+   ],
+   "readers": [
+    "px2_twin/core/string_seat.py"
+   ]
+  },
+  {
+   "derived": "data/limb_path",
+   "what": "limb path (STR-REPOSE crown + TPU pad) the limbs were drawn from",
+   "task": "LIMB-PATH",
+   "read_on": "2026-12-17T03:44",
+   "sources": [
+    {
+     "cad": "Components/25mm Limb.SLDPRT",
+     "sha256": "785749c4338525f1c7da3d6e95d7274257a371f4e118ac1a3cf20281c9c24c48",
+     "mtime": "2026-12-17 03:44",
+     "basis": "CAD not saved since the read (2026-12-17T03:44)"
+    },
+    {
+     "cad": "Components/25mm Limb Preload.SLDPRT",
+     "sha256": "148869a53e06a188a012985d936e23f025f78361c433291051e90483d08aaf22",
+     "mtime": "2026-12-17 03:44",
+     "basis": "CAD not saved since the read (2026-12-17T03:44)"
+    }
+   ],
+   "readers": [
+    "LIMB-TWIN FE-LIMB re-solve",
+    "px2_twin limb display"
+   ]
+  },
+  {
+   "derived": "data/cad_exports/2026-12-14_TWIN-MESH_cam",
+   "what": "cam mass properties (TWIN-MESH)",
+   "task": "TWIN-MESH",
+   "read_on": "2026-12-14T15:50",
+   "sources": [
+    {
+     "cad": "Components/LeftCam.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 23:28)"
+    },
+    {
+     "cad": "Components/MirrorLeftCam.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 23:28)"
+    }
+   ],
+   "readers": [
+    "px2_twin/core/masses.py (cad_export auto)"
+   ]
+  },
+  {
+   "derived": "docs/cad/CAD-STR/string_geometry.json",
+   "what": "string paths round the cams and knobs (Load configuration)",
+   "task": "CAD-STR",
+   "read_on": "2026-12-04T00:00",
+   "sources": [
+    {
+     "cad": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-04T00:00); CAD saved since (2026-12-17 04:40)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableP_ext.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-04T00:00); CAD saved since (2026-12-17 04:19)"
+    }
+   ],
+   "readers": [
+    "px2_twin/api/server.py (TWIN-GAB4 strings round the cams and knobs)"
+   ]
+  },
+  {
+   "derived": "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json",
+   "what": "cam grooves and string hooks",
+   "task": "CAD-11",
+   "read_on": "2026-12-01T00:00",
+   "sources": [
+    {
+     "cad": "Components/LeftCam.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-14 23:28)"
+    }
+   ],
+   "readers": [
+    "px2_twin/core/string_seat.py",
+    "px2_twin/core/validation.py"
+   ]
+  },
+  {
+   "derived": "data/cad_snapshots/2026-12-01_asbuilt.json",
+   "what": "as-built latch polygons, nut pivot, strings and pins",
+   "task": "CAD-02",
+   "read_on": "2026-12-01T00:00",
+   "sources": [
+    {
+     "cad": "Components/NutV2.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-03 20:25)"
+    },
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-16 21:55)"
+    }
+   ],
+   "readers": [
+    "px2_twin/sims/latch_contact",
+    "px2_twin/sims/bolt/design.py",
+    "px2_twin/core/drift.py"
+   ],
+   "pinned": "drift's and the latch twin's dated as-built reference (12-01); drift compares it with the CAD itself"
+  },
+  {
+   "derived": "data/cad_snapshots/2026-11-29_baseline.json",
+   "what": "the twin's CadSnapshot layer",
+   "task": "CAD baseline",
+   "read_on": "2026-11-29T00:00",
+   "sources": [
+    {
+     "cad": "Assemblies/PX2.SLDASM",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-11-29T00:00); CAD saved since (2026-12-17 23:02)"
+    }
+   ],
+   "readers": [
+    "px2_twin/core/validation.py",
+    "px2_twin presets"
+   ],
+   "pinned": "frozen file (DESIGN_LOCK section 1: frozen files stay frozen)"
+  },
+  {
+   "derived": "data/cad_exports/2026-11-30_v1",
+   "what": "CAD-01 export pack: transforms, meshes, mass properties",
+   "task": "CAD-01",
+   "read_on": "2026-11-30T00:00",
+   "sources": [
+    {
+     "cad": "Assemblies/PX2.SLDASM",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-17 23:02)"
+    }
+   ],
+   "readers": [
+    "px2_twin/core/drift.py"
+   ],
+   "pinned": "drift's dated export pack (11-30): drift reads it as the reference it reports drift against"
+  },
+  {
+   "derived": "docs/cad/CAD-STALE/sear_rest_2026-12-19.json",
+   "what": "sear silhouette (all plates, projected along the pivot axis), nose dowel hole and roller, sear REST pose, frame B",
+   "task": "CAD-STALE",
+   "read_on": "2026-12-19T21:29",
+   "sources": [
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "sha256": "65772b22c50f00ea96f57ad64777df8937b23209e0c120108700877b6d3d913b",
+     "mtime": "2026-12-19 21:06",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    },
+    {
+     "cad": "Components/SearRoller.SLDPRT",
+     "sha256": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
+     "mtime": "2026-12-16 09:34",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    }
+   ],
+   "readers": [
+    "docs/trigger_hw/hw_geom.py sear_B(), roller_B()"
+   ]
+  },
+  {
+   "derived": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json",
+   "what": "frame plate, Tensioner and HandleLeft silhouettes seen along y in the trigger zone, frame B (= PX2 world, Load), clip x -245..-165 z -60..40",
+   "task": "CAD-STALE",
+   "read_on": "2026-12-19T21:29",
+   "sources": [
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "sha256": "ab19a5b4f477921518109b75924aafce21d1a8d74424f6dfb34e2762de93bb0c",
+     "mtime": "2026-12-19 21:06",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+     "sha256": "706d0e48eeef5aeee669ec2123274cea5881b58bdec03492f4f1fdfc213c67e5",
+     "mtime": "2026-12-19 21:08",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "sha256": "251704561b55c373d37b77767e6fb2d4ef9cca70f41d2b6c02a7d9b6785e47b5",
+     "mtime": "2026-12-19 21:06",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+     "sha256": "6c4ec3a2e184cb1477fc31800b4b06e3d963eb9a6103455d697e1baf3130a44c",
+     "mtime": "2026-12-19 21:08",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "sha256": "075964e105999b384c1d8dd4f23d8cbcac406187519f638c86aa2bf372c03e17",
+     "mtime": "2026-12-19 21:06",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    },
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "c86d93defaced891b35fd52d4d7ac66c48df14e58397eb171a573972e2f520ed",
+     "mtime": "2026-12-14 21:04",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    },
+    {
+     "cad": "Components/HandleLeft.SLDPRT",
+     "sha256": "24df2a2373f20e917998ab50c82c91657a3259c7d008c4e1fecc2360716763d7",
+     "mtime": "2026-12-12 19:02",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    }
+   ],
+   "readers": [
+    "docs/trigger_hw/hw_geom.py plates(), plate_material()"
+   ]
+  },
+  {
+   "derived": "docs/cad/CAD-STALE/trigL_faces_2026-12-19.json",
+   "what": "TriggerLeft z-normal planar faces (trigger outline), part model mm, CAD-D3 format",
+   "task": "CAD-STALE",
+   "read_on": "2026-12-19T21:29",
+   "sources": [
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "sha256": "5c3d7d5da92efa4644dee5b67ee52f2047bbc8720f1e546263ecd5fd6e8ece85",
+     "mtime": "2026-12-16 21:55",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    }
+   ],
+   "readers": [
+    "docs/trigger_hw/hw_geom.py trigger_faces()"
+   ]
+  },
+  {
+   "derived": "docs/cad/CAD-STALE/trigR_faces_2026-12-19.json",
+   "what": "TriggerRight z-normal planar faces (trigger outline), part model mm, CAD-D3 format",
+   "task": "CAD-STALE",
+   "read_on": "2026-12-19T21:29",
+   "sources": [
+    {
+     "cad": "Components/TriggerRight.SLDPRT",
+     "sha256": "db2387165e2078f65486149b9eba1f6391ed0dc98a8c99f1e0179ddaf6502b17",
+     "mtime": "2026-12-16 21:51",
+     "basis": "hashed by the CAD-STALE read-back itself"
+    }
+   ],
+   "readers": [
+    "(for a right-half check; no loader yet)"
+   ]
+  }
+ ]
+}

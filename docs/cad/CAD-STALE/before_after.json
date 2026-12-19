@@ -1,0 +1,172 @@
+{
+ "labels": "measured from CAD (SolidWorks read-back, face triangulation chord ~0.01 mm) vs the old derived files",
+ "trigger_split_face_point_B": {
+  "point_B": [
+   -205.187,
+   2.248
+  ],
+  "face_z": "-5.25",
+  "old_edge_distance_mm": 0.0,
+  "new_edge_distance_mm": 1.023,
+  "new_point_inside_material": false
+ },
+ "trigger_area_mm2": {
+  "-5.25": {
+   "old": 717.29,
+   "new": 653.59
+  },
+  "-3.1": {
+   "old": null,
+   "new": 121.21
+  },
+  "-1.75": {
+   "old": 5.35,
+   "new": 5.34
+  },
+  "-1.5": {
+   "old": 153.44,
+   "new": 161.59
+  },
+  "-0.55": {
+   "old": 0.78,
+   "new": 0.78
+  },
+  "0.0": {
+   "old": 415.75,
+   "new": 476.21
+  }
+ },
+ "trigger_silhouette_mm2": {
+  "old": 728.02,
+  "new": 781.32,
+  "added": 97.91,
+  "removed": 44.62,
+  "hausdorff_mm": 6.28
+ },
+ "plates": {
+  "SliderBody_MidPlateV2-1": {
+   "new_area_mm2": 1208.77,
+   "new_zmax_in_clip": 25.397,
+   "new_y_range": [
+    3.5,
+    7.5
+   ],
+   "old_area_mm2": 1298.69,
+   "old_zmax_in_clip": 23.0,
+   "added_mm2": 25.12,
+   "removed_mm2": 115.05,
+   "zmax_x-205..-185": {
+    "old": 23.0,
+    "new": 25.397
+   }
+  },
+  "MirrorSliderBody_MidPlateV2-2": {
+   "new_area_mm2": 1208.77,
+   "new_zmax_in_clip": 25.397,
+   "new_y_range": [
+    -7.5,
+    -3.5
+   ]
+  },
+  "SliderBody_OutPlateV2-1": {
+   "new_area_mm2": 1236.73,
+   "new_zmax_in_clip": 25.379,
+   "new_y_range": [
+    10.5,
+    12.5
+   ],
+   "old_area_mm2": 1327.2,
+   "old_zmax_in_clip": 23.0,
+   "added_mm2": 23.54,
+   "removed_mm2": 114.01,
+   "zmax_x-205..-185": {
+    "old": 23.0,
+    "new": 25.379
+   }
+  },
+  "MirrorSliderBody_OutPlateV2-2": {
+   "new_area_mm2": 1236.73,
+   "new_zmax_in_clip": 25.379,
+   "new_y_range": [
+    -12.5,
+    -10.5
+   ]
+  },
+  "SliderBody_MidPlate2-1": {
+   "new_area_mm2": 907.41,
+   "new_zmax_in_clip": 25.379,
+   "new_y_range": [
+    7.5,
+    10.5
+   ],
+   "old_area_mm2": 938.0,
+   "old_zmax_in_clip": 23.0,
+   "added_mm2": 41.25,
+   "removed_mm2": 71.85,
+   "zmax_x-205..-185": {
+    "old": 23.0,
+    "new": 25.379
+   }
+  },
+  "Tensioner-1": {
+   "new_area_mm2": 462.67,
+   "new_zmax_in_clip": 23.0,
+   "new_y_range": [
+    -48.0952,
+    47.9952
+   ],
+   "old_area_mm2": 497.33,
+   "old_zmax_in_clip": 23.0,
+   "added_mm2": 91.68,
+   "removed_mm2": 126.34,
+   "zmax_x-205..-185": {
+    "old": 23.0,
+    "new": 23.0
+   }
+  },
+  "HandleLeft-1": {
+   "new_area_mm2": 225.65,
+   "new_zmax_in_clip": 23.0,
+   "new_y_range": [
+    10.5,
+    23.5
+   ],
+   "old_area_mm2": 228.56,
+   "old_zmax_in_clip": 23.0,
+   "added_mm2": 0.0,
+   "removed_mm2": 2.92,
+   "zmax_x-205..-185": {
+    "old": null,
+    "new": null
+   }
+  }
+ },
+ "sear_rest": {
+  "old_area_mm2": 142.95,
+  "new_area_mm2": 123.55,
+  "added_mm2": 10.13,
+  "removed_mm2": 29.53,
+  "hausdorff_mm": 3.328,
+  "nose_dowel_old": [
+   -192.1337,
+   15.1907
+  ],
+  "nose_dowel_new": [
+   -192.1337,
+   15.1908
+  ]
+ },
+ "roller": {
+  "old_centre": [
+   -201.8642,
+   0.6512
+  ],
+  "old_r": 3.0,
+  "new_centre": [
+   -201.8449,
+   0.6459
+  ],
+  "new_r": 3.5,
+  "centre_shift_mm": 0.02
+ }
+}
