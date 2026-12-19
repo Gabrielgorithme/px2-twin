@@ -1,0 +1,84 @@
+p2_pick showed no FE colours because LIMB-TWIN mapped all 91 fields onto p2_sized's mesh set (px2_2026-12-17) only; p2_pick (drawn on px2_2026-12-14) now reads its own mapping, the exports made on 12-14, so all 91 fields show on p2_pick again and none is stale, while p2_sized is unchanged.
+
+# TWIN-FE-PICK: FE fields show on the p2_pick build again
+
+## What was wrong (reproduced on main f7a95b90)
+
+- `discover_fe_fields(build="p2_pick")`: 91 of 91 fields `stale: True` (glb hash of 12-17 against p2_pick's 12-14
+  mesh). `build="p2_sized"`: 0 stale. So 91 fields were stale on p2_pick and fresh on p2_sized.
+- The viewer skips stale fields, so test_perf's feActive on SliderBody_MidPlateV2#1 and test_fe_tex's browser self-test
+  (MidPlateV2 display mesh, moving loads, cams, mirror) had nothing to paint on p2_pick.
+
+## What changed
+
+- **Option (b): each mesh set has its own field mapping.** `tools/fe/meshset_fields.py` writes, next to each field,
+  the export that `export_all` made ON px2_2026-12-14: `data/fe_fields/<part>/px2_2026-12-14/<case>.json` plus every
+  per-part file it names. Source: commit c3d7971e (main just before the LIMB-TWIN merge, the last state where the
+  export targeted 12-14; audited and passing on main 12-15 to 12-18). The tool refuses any field whose meta, or display
+  mesh, is not stamped with the current 12-14 px2.glb SHA-256 (c1e010cb11e4…): 91 written, 0 refused. The moving
+  textures those fields use (mv_cd76ecc1af68, mv_05d340289e8b, …) are still in the tree, checked, not copied.
+  Git storage: the 311 files are blobs already in history (zero new blobs except the 91 metas, which gain two keys).
+- `px2_twin/twin/fe_fields.py`: `discover_fe_fields` serves a field from `<part>/<active mesh set>/` when the main
+  field is stale on the active set AND the variant carries that set's current glb hash (`mesh_set_variant`). Its URLs
+  point into that folder; the summary gets `meta_rel` and `mesh_set_variant` (source). `compute_fe_scales` reads the
+  variant meta through `meta_rel`. The FE catalogue signatures (`fe_fields_signature`, server `_fe_files_signature`)
+  include the variant folders.
+- **p2_sized unchanged:** its `/api/fe_fields` answer is byte-identical to the HEAD code's (JSON compared, 1 294 417
+  bytes, both for build=p2_sized and no build).
+
+## Stale-field list, p2_pick vs p2_sized
+
+| | p2_pick stale | p2_sized stale |
+|---|---|---|
+| before (main f7a95b90) | 91 / 91 | 0 / 91 |
+| after | 0 / 91 | 0 / 91 |
+
+**Fields that legitimately differ between the two builds (33 of 91 show another study on p2_pick; reason: p2_pick's
+12-14 mesh holds the earlier part, or p2_pick runs the rigid limb root):**
+
+| Field(s) | p2_pick (12-14) | p2_sized (12-17) | Why they differ |
+|---|---|---|---|
+| 25mm_Limb ×4: brace, dry_fire, latched E35/E40, shot_peak (20) | 12-09 rigid-clamp FE-LIMB (35ca6f13, 9eda061a, 01135e8d, 853f550b, b92614e2), caveat "stress model from before your 12-14 edit" kept | crown + TPU re-solve on the 12-17 limb (79907078 …) | p2_pick runs the rigid root (LIMB-TWIN decision 10) on the 12-14 limb |
+| EccentricBush ×2 | 3ff12e6e (D6.5 bush) | 18938a2e (D6.0) | TRIG-STOCK bush change is in 12-17 only |
+| SliderBody_MidPlateV2 + mirror | FE-MOVE2 b7aa265e (12-07 plates) | 37470a4b (12-17 plates) | STOPS-CAD / TRIG-STOCK holes are in 12-17 only (volume 12 691.3 vs 12 699.1 mm³) |
+| SliderBody_OutPlateV2 + mirror: latched, moving (4) | e6f80d90, 02c10a05 | aa3c84f4, 384dd522 | PLATE-FIX plate in 12-17 only (7 858.3 vs 7 870.0 mm³) |
+| SliderBody_MidPlate2 ×2 | 73f635ec | 39e2c89b | PLATE-FIX plate (8 115.9 vs 8 129.1 mm³) |
+| Tensioner ×3 | 8ce0ce4f, e1b4d0d0, 727a516f | d57d0e71, 8c8c95f4, e2fa1165 | T6 wing in 12-17 only (15 598 vs 19 775 mm³) |
+
+One more differs by tag only: **Sear** shows the same study (5a451636) on both; on 12-14 it is the sear FE-TRIG solved,
+so it carries no tag there; p2_sized keeps "made on the earlier sear". The other 57 are the same study on both builds,
+each mapped onto its own build's mesh.
+
+## Decisions
+
+1. **Option (b), not (a).** (a) needs p2_pick's limb on the 12-17 part map, whose single limb-tip frame is TipGrip's
+   (axle 10 mm from s 212); rigid p2_pick's is axle 40 mm from s 182, so the tip clamps and axle pin would sit 30 mm off
+   the cam and break `test_cycle_contract`'s tip-frame rule, or p2_pick would have to leave the rigid root that pins it
+   to strbal (`test_pick_differs_from_strbal_only_in_the_shot`, `test_reproduces_str03`). LIMB-TWIN decision 15's
+   reason still holds (12-14 limb 1 117 vertices, 12-17 limb 1 970, reshaped). Nothing in cycle, part map or physics
+   changed here.
+2. **The 12-14 mapping is the exporter's own 12-14 export (git c3d7971e), not a new rigid re-placement of today's
+   12-17 fields.** The spec suggested re-placing the 12-17 fields onto 12-14 with LIMB-TWIN's per-part fits. Measured
+   here: no FE part has the same tessellation in the two GLBs (vertex and face counts or order differ for all 43), so
+   a field cannot be reused vertex by vertex; it must be re-mapped. The c3d7971e files ARE that mapping onto 12-14,
+   made by `export_all` with its checks and run by main's tests for four days, and for the 33 fields above they hold
+   the study solved on the very part the 12-14 mesh shows (and the rigid-root limb p2_pick runs), which a re-placed
+   12-17 field would not. Alternative kept open: rerun `export_all` with `mesh_set_info("px2_2026-12-14")` for the
+   58 unchanged studies; same studies, same mesh, and it would need the old studies registered again for the 33.
+3. **A variant keeps the accuracy tag its study had at c3d7971e** (written into the variant meta) and never inherits
+   today's registry tag, which describes today's study on the 12-17 part (e.g. the sear's "made on the earlier sear").
+   The limbs' 12-14 caveat and MidPlateV2's b7aa265e slow-slide tag come back with their fields.
+4. **Variants live in `<part>/<mesh set>/`**: the main discovery globs `<part>/*.json` only, so nothing else sees them;
+   the public path guard already allows that depth and still refuses `_` folders. A variant is used only when its glb
+   hash equals the active set's, so a later 12-14 GLB change makes it stale again rather than wrong.
+5. No test edited, no threshold changed, build not switched. New test: `tests/test_fe_pick.py`.
+
+## Rebuild
+
+    python -m tools.fe.meshset_fields --rev c3d7971e --mesh-set px2_2026-12-14 [--check]
+
+## Files
+
+- `tools/fe/meshset_fields.py` (new), `px2_twin/twin/fe_fields.py`, `px2_twin/api/server.py` (signature glob)
+- `data/fe_fields/*/px2_2026-12-14/` (91 fields, 311 files)
+- `tests/test_fe_pick.py` (new)
