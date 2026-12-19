@@ -86,10 +86,12 @@ def test_lever_chain_list_is_the_catalogues():
 
 
 def test_beam_fields_carry_their_kind():
-    """The port reads field_kind (fe_fields._approx_follow keeps the limbs' beam fields at their rule)."""
+    """The port reads field_kind (fe_fields._approx_follow keeps the limbs' beam fields at their rule); the API's
+    /api/fe_fields stamps it (api/fe_kind.py, outside the build caches' code fingerprint)."""
+    from px2_twin.api.fe_kind import add_field_kind
     from px2_twin.twin.fe_fields import discover_fe_fields
 
-    cat = discover_fe_fields(build=BUILD)
+    cat = add_field_kind(discover_fe_fields(build=BUILD))
     beams = [f for f in cat["fields"] if f.get("field_kind") == "beam"]
     assert beams and all("Limb" in f["part"] for f in beams)
 
