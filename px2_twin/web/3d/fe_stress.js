@@ -503,7 +503,7 @@ export class FEStressView {
     this._feActive = false;
     this.detailOverride = null; // null | "lite" | "full"
     this.scales = null; // POST /api/fe_fields/scale response
-    // TOY-FE (Play only): { payload, scales, accuracy(sum) } built by toy/fe_live.js from the loads Play holds; while set,
+    // TOY-FE (Play only): { payload, scales, stateExtra(sum) } built by toy/fe_live.js from the loads Play holds; while set,
     // the view reads its one-sample payload and scales instead of the timeline's. null (always outside Play): unchanged.
     this.live = null;
     this.scaleReqKey = null;
@@ -1384,7 +1384,7 @@ export class FEStressView {
         moving: !!pins,
         feMode: mode,
         weak: wm ? { max_u: wm.u, at_sample: wm.sample, case: wm.field, factor: wk } : null, // TWIN-GAB5
-        liveAccuracy: live?.accuracy ? live.accuracy(sum) : null, // TOY-FE: Play's quiet approximate marker
+        ...(live?.stateExtra ? live.stateExtra(sum) : null), // TOY-FE: Play's extra per-part entries (toy/mode.js; opaque here)
         notConverged: fd.notConverged || fd.meta.not_converged || [],
         bcRegions: (fd.bcRegions || []).filter((b) => (b.vertices || []).length > 0),
       };

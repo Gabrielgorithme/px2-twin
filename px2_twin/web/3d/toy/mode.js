@@ -744,7 +744,7 @@ export async function enterPlay(api) {
         }
       }
     }
-    lastFe = { state: st, payload, scales, accuracy: chainAcc };
+    lastFe = { state: st, payload, scales, stateExtra: (sum) => ({ liveAccuracy: chainAcc(sum) }) }; // fe_stress.js spreads it into the part's state
     api.liveFe(lastFe);
     later("toy-fe", () => api.liveFe(lastFe, true));
   }

@@ -33,7 +33,8 @@ Timeline mode is untouched.
 - `px2_twin/web/3d/fe_stress.js`: `setLive(live)` (Play's one-sample payload and scales; null outside Play), `shownData`;
   `scaleFor`, `paint`, `activeEntry`, `legendHtml`, `panelHtml`, `contourHtml` read the live entry while it is set.
   Without it every path is as before.
-- `px2_twin/web/3d/fe_accuracy.js`: the part's marker also reads the painted state's `liveAccuracy` (set only in Play).
+- `px2_twin/web/3d/fe_accuracy.js`: the part's marker also reads the painted state's `liveAccuracy` (set only in Play,
+  by `toy/mode.js` through the neutral `stateExtra(sum)` hook: fe_stress.js has no tag wording, Decision 15).
 - `px2_twin/web/3d/viewer.js`: `liveFe(block, panel)` handed to Play (paint per drawn frame; legend, panel and tree
   marks at the read-out tick); LIMB-ROOT's root and tip read the live payload in Play.
 - `px2_twin/web/3d/toy/mode.js`: the load vector TOY-LOADS builds is now built when the effort or the FE colours are on;
@@ -238,6 +239,12 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    (`mode.js` `loadBolt`), so the default view, the timeline comparison and Play's load now run before the grid
    starts. No check changed: the same states are read and asserted. Alternative: copy baked packs into the merge
    tree's cache (not mine to touch), or turn the grid off in tests (a server change outside TOY-FE).
+15. **fe_stress.js carries no tag wording (rework 12-19 17:30, `ws_v/a/test_va_black.py::test_static_black_choice_and_lf`).**
+   VIEW-BLACK's rule: the accuracy tag decorates fe_stress.js from outside. The live block Play hands the view now
+   carries `stateExtra(sum)`, an opaque hook whose returned entries fe_stress.js spreads into the part's painted
+   state; `toy/mode.js` returns `{ liveAccuracy: chainAcc(sum) }` from it. The state field, `fe_accuracy.js` and
+   the tests read exactly what they read before. Alternative: wrap the painted state in fe_accuracy.js after each
+   paint (a second pass over every part per frame, and a dependency of the paint on the tag module).
 
 ## Tests
 
