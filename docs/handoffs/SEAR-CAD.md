@@ -1,8 +1,66 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-15, 2026-12-18/19)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-16, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 16 (2026-12-19, 13:57-): route (a), a new stop shape on the sear for printed 95A: no shape inside the limits holds the shot with soft 95A; parked for Gabriel
+
+**Direction (Gabriel 12-19 13:55, "yes" to route (a)):** redesign where the stop meets the sear (stop face on
+Components/Sear.SLDPRT and the plates) so the stop block stays printed TPU 95A; real margin across the whole 95A range
+(strain targets, tooth u <= 0.85, the sear inside its room on the 600 N shot); machining and room limits; keep the 7075
+sear, latch feel and cocking margin >= 1.5 with a stock spring; pin D move may be combined; work on copies only; ONE card;
+"if no geometry inside the limits gives real margin with 95A, say so in that card with the numbers". **Nothing was
+opened or saved in his CAD this session** (the question is settled before any CAD; the plates are session 15's read-back).
+
+**1. The bound (estimate, `python docs/sear_cad/flatstop_s16.py` -> `flatstop_s16.json`).** Instead of one more
+candidate, the best any stop shape can do: a FLAT face on the sear lying along a radius from the sear pivot (its points
+move straight into the rubber, no sliding, no concentrated contact: the most energy per mm3 a rotating sear can put
+into rubber) pushing a flat TPU block whose thickness at each radius is all the free room in front of the face, minus a
+1.5 mm rigid backer; the face may sit anywhere round the sear (the tooth is free to reshape), its path from +3.5 deg to
+first contact (-33.4 deg) clears every neighbour by 0.3 mm; the block stays inside the slider plates' common outline
+(read back 12-19), clear of their holes, the Tensioner, pin C, the trigger and nut sweeps, pin D's spring set (R 3.3) and
+the sear's own body swept from rest to first contact; each face span [r1, r2] and block thickness scanned (face
+direction 30-180 deg in 5 deg steps, r 2-14 mm). Law: the project's Winkler layer at bench test 0b's modulus (TRIG-STOPS2
+ring law family), strain = r dtheta / t; the face turns at most to the room's end (-48.5 deg). Generous on purpose: loaded
+width 9.85 mm (both cheeks + centre; 8.1 is what is loaded today), lug outline and backer bending not checked. A
+neo-Hookean factor (1.44 at 0.40 strain, 2.0 at 0.60) is shown for TPU's compression stiffening; it is not credited,
+because the project's stop law (TRIG-STOPS / SEAR-7075D) is the linear one.
+
+| room | energy held at the strain limit / energy needed, soft 95A E_c 16.4 MPa: 408 N (<= 0.40) | 600 N (<= 0.60, inside -48.5 deg) | E_c needed at 408 N | label |
+|---|---|---|---|---|
+| today (coil on pin D) | **0.44-0.53** (neo-Hookean 0.63-0.77) | **0.39-0.47** (0.77-0.94) | **31-38 MPa** | estimate (bound) |
+| coil moved 3.0 mm (session 15's B(-211.00, 11.75)) | 0.99-1.20 (1.42-1.73) | 0.96-1.17 (1.92-2.34) | 14-17 MPa | estimate (bound) |
+
+Ranges: loaded width 8.1 / 9.85 mm. Best spot found today: face at 145 deg from the pivot (at first contact), r 6-8 mm,
+block 4-5 mm thick, i.e. where today's tooth and sleeve already are: there is no better corner. Inputs varied once
+(the result is far from the limit for today's room): first contact at -31.5 instead of -33.4 deg (the cocking dip),
+**-3 %**, negligible, checked; backer 3.0 mm (a Ø3 dowel) instead of 1.5: today 0.39 (worse); loaded width: the range above.
+
+**2. What it says.** In today's room no stop shape can take a 408 N shot on the soft half of printed 95A inside the
+strain limit: even the ideal flat stop holds about half the energy, and it needs rubber of E_c >= 31-38 MPa (95A's
+nominal 29.9 and stiffer only). The tooth stress (u <= 0.85) is not what fails: the rubber's volume in reach of the sear
+is. With the coil moved 3 mm the ideal bound only just reaches the need (0.96-1.20, no real margin, before any loss
+of the real shape), and session 15 showed the stock spring from the moved coil loses the cocking margin (1.2-1.3,
+rule 1.5) or needs +43-60 % latch torque. **So route (a) with printed 95A: no geometry inside the limits gives real
+margin.** No CAD edit is proposed; the 3D FE, the >= 300-draw latch twin and the plate walls were not run because
+there is no candidate that the bound lets pass (session 15 has the plate walls of the moved-coil layout: 2.71 mm).
+
+**3. What would pass (read off the same bound, estimate).** The ideal stop in today's room needs E_c >= 31-38 MPa at
+408 N and, at 600 N, E_c >= 35-42 MPa (16.4 / ratio). Fillamentum Flexfill 98A (session 14: Gent estimate 42-111 MPa
+on one reel, secant 77-200) sits above it: ideal-bound ratio at its soft end 42 MPa 1.12-1.36 (408) and 0.99-1.20 (600),
+at its nominal 77 MPa 2.0-2.5. With a flat face the force is spread over the face, so session 14's tooth failure (u
+1.07-1.39 on today's curved tooth) is not the limit there; the sear axle (S12) and the backer see the force, which
+grows as the square root of stiffness: to be checked in that study.
+
+Card: `docs/cards/SEAR-CAD_95a_stop.png` (`python docs/sear_cad/card_s16.py`).
+
+**Card for Gabriel (needs_human):** printed 95A cannot stop the sear with margin in the room the crossbow has, whatever
+the stop's shape. Options: (a) keep the coil and stock spring, give the sear a flat stop face and print the stop block
+in Flexfill 98A (the next study: the real face and block, 3D FE, S12, latch twin, plate walls, then one card with the
+exact edits); (b) move the coil and look for a different stock spring or leg layout that keeps the 1.5 cocking margin
+with a 95A block (bound only just reaches; spring failed in session 15); (c) keep today's sleeve and tooth with the
+sleeve material measured into the 45.6-50 MPa window (declined 12-19). Recommended (a).
 
 ## Session 15 (2026-12-19, 12:43-): option (a) as a study: moving the spring coil makes room for a 5.3 mm block, but soft 95A still does not stop the sear in its room and the stock spring cannot do its job from the new coil place; parked for Gabriel
 
@@ -1280,6 +1338,18 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
   side in the measured slot; at least 0.12 left after facing (the stacked S12 run's boss).
 
 ## Decisions
+
+- **Session 16: route (a) answered with an upper bound instead of a candidate; no shape inside the limits holds the shot
+  with soft printed 95A; parked with a card recommending a flat stop face with a Flexfill 98A block in today's room.**
+  Choices: (1) bound first (the best a rotating sear can do on any rubber block in the room), because sessions 13 and 15
+  each tried one shape and both failed on the rubber's strain, not on steel; a bound settles whether any shape can pass
+  before CAD, FE or twin time is spent; (2) the project's linear Winkler law governs (TRIG-STOPS / SEAR-7075D), the
+  neo-Hookean stiffening is stated beside it, not credited (crediting it would redefine the stop check); (3) generous
+  where unsure (width 9.85, backer 1.5, lug outline unchecked) so that a fail is robust; (4) the 3D FE, the 300-draw latch
+  twin and new plate walls not run: with no passing candidate there is nothing for them to check; (5) no CAD opened.
+  Alternatives: a block outside the plates' outline (the first scan found 1.5x the need there, above the slider body:
+  outside the room limit and unbacked, rejected); crediting the neo-Hookean factor (today's room still 0.63-0.77 at
+  408 N: fails anyway); moving pin D again (bound 0.96-1.20 and the stock spring fails, session 15).
 
 - **Session 15: option (a) does not pass with printed 95A nor with the stock spring; parked with a card, recommending
   the moved coil + block in 98A with a stiffer stock spring still to be found.** Choices made: (1) the block keeps
