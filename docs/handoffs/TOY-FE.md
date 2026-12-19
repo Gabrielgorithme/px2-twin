@@ -233,6 +233,25 @@ closing.
 
 ## Next steps
 
+Session of 12-19 06:52-08:10. Done: main (SHOT-REAUDIT, 683f3a16) merged, commit e7504d20, no conflict (its only
+Python change is a comment in `sims/shot_energy/sim.py`). Then, on a temporary uncommitted merge of run2/TWIN-FE-PICK
+at **830d1835** (its handoff head; Python identical to 08fc8e73), aborted after:
+- One conflict, `px2_twin/twin/fe_fields.py`, resolved as below; the resolved file is
+  `scratch/fe_fields_merged_TWINFEPICK_830d1835.py` (the 08fc8e73 copy named earlier was no longer in scratch).
+- Caches warmed cold for that exact tree (`scratch/warm.sh`, log `scratch/warm.log`): run_info p2_sized 829 s,
+  p2_pick 243 s, toy_pack cocking 82 s, lever 604 s, latch 263 s, trigger 0 s, trigger_loads 41 s.
+- **All 4 targeted files green, run one at a time** (`scratch/tests.sh`, logs `scratch/t_test_*.log`):
+  test_line_endings 4 passed, test_toy_fe 5 passed (9.6 min), test_perf 6 passed (6.1 min), test_fe_tex 17 passed
+  (17.7 min, self-test included, first run, no rerun needed).
+- **No TOY-FE code change is left.** The branch alone still shows the two p2_pick reds until TWIN-FE-PICK is on main.
+
+When TWIN-FE-PICK is on main: `git merge main`, resolve `fe_fields.py` (diff against
+`scratch/fe_fields_merged_TWINFEPICK_830d1835.py`; it should be identical if TWIN-FE-PICK lands unchanged), then
+run `scratch/tests.sh`. If no other Python under `px2_twin/{core,twin,sims,effort}` came in with main, the caches in
+`scratch/twin_cache` are warm for that tree (the code fingerprint in `twin/build.py` hashes those .py files, comments
+included); otherwise run `scratch/warm.sh` first (about 35 min cold on 12-19 06:54).
+
+
 Session of 12-19 04:54-07:00. Done: main (TOY-POLISH, ce0aebb5) merged into this branch, commit c855586f. Two
 additive conflicts: `toy/mode.js` keeps TOY-FE's fe_live/fe_moving imports and TOY-POLISH's polish_play import;
 `viewer.js` keeps `liveFe/feOn/feView` and TOY-POLISH's `afterLeave`. TOY-POLISH's reset, start points and session
