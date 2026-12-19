@@ -14,6 +14,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 R = json.loads((HERE / "fe_results.json").read_text(encoding="utf-8"))
+if (HERE / "fe_results_oval.json").exists():
+    R.update({k: v for k, v in json.loads((HERE / "fe_results_oval.json").read_text(encoding="utf-8")).items() if k.startswith("oval_")})
 B = json.loads((REPO / "docs/bolt/bolt_190/rows.json").read_text(encoding="utf-8"))["cam_h1"]
 ALLOW = B["allowed_MPa"]
 TS_FE = R["round_shot"]["loads"]["Ts_N"]

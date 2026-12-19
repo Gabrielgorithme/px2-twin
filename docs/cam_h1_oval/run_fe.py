@@ -11,7 +11,7 @@ Mesh, identical for both shapes: h 0.12 skins on the H1 root R0.5 (near side, to
 corner (where the oval's new R0.5 sits), on the R11 hub step R0.5, h 0.2 box on the H1 cable seat, coarse elsewhere.
 Two densities: pass 0 (skins) and pass 1 (+ balls r 0.18 h 0.06 at each pass-0 spot); tools/fe check_convergence.
 
-  python docs/cam_h1_oval/run_fe.py [shot|dry|all]      (Winder; results in docs/cam_h1_oval/fe_results.json)
+  python docs/cam_h1_oval/run_fe.py [shot|dry|all] [round,oval]    (Winder; results in docs/cam_h1_oval/fe_results.json)
 """
 from __future__ import annotations
 
@@ -38,8 +38,8 @@ from docs.fe.cam.cam_loads import AXLE_B, H1_C_B, POST_C_B, Z_B0  # noqa: E402
 from docs.fe.fe1212.run_cam1212 import _sector  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "fe_results.json"
-CKPT = HERE / "fe_ckpt.json"
+OUT = HERE / (os.environ.get("PX2_OUT") or "fe_results.json")
+CKPT = HERE / (os.environ.get("PX2_CKPT") or "fe_ckpt.json")
 WHERE = os.environ.get("PX2_FE_WHERE", "winder")
 GEOM = "docs.fe.fe1212.cam1212_geom:build_leftcam1212_B"
 L_OVAL = 4.0
@@ -205,10 +205,11 @@ def run(shape: str, tag: str) -> dict:
 def main() -> None:
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
     tags = ["shot", "dry"] if which == "all" else [which]
+    shapes = sys.argv[2].split(",") if len(sys.argv) > 2 else ["round", "oval"]
     res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     res.update(task="CAM-H1-OVAL", label="simulated", sy_MPa=SY, shapes=SHAPES, L_oval_mm=L_OVAL)
     for tag in tags:
-        for shape in ("round", "oval"):
+        for shape in shapes:
             res[f"{shape}_{tag}"] = run(shape, tag)
             OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     print(time.strftime("%H:%M:%S"), "done", flush=True)
