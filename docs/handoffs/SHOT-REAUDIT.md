@@ -1,4 +1,4 @@
-# SHOT-REAUDIT: LIMB-TWIN's new shot frame is right (no fix, no design number moves); shot_energy is recorded as audited by SHOT-REAUDIT in data/validation.json, with no command left after the merge, but the two targeted-test runs before the audit report exists must skip `test_real_registry_names_passed_audits` (coordinator, card below)
+# SHOT-REAUDIT: LIMB-TWIN's new shot frame is right (no fix, no design number moves); shot_energy is recorded as audited by SHOT-REAUDIT in data/validation.json, and no command is left after the merge (coordinator 12-19 applied option (a): the pre-audit targeted runs deselect `test_real_registry_names_passed_audits`, the merge full suite checks it)
 
 ## What was audited
 
@@ -129,10 +129,12 @@ test must not change.
    that contains it. The blob is the same, and a later `seed` would name the tip.
 4. **bolt and shot_dynamics are not re-audited here.** This change did not make them `changed`; they already were,
    from other tasks' files.
-5. **Stop with `needs_human`, for the coordinator.** This is not one of Gabriel's design questions. Ending `ready`
-   would send the branch into automatic rework on a test no builder can make pass before the audit report exists.
+5. **Stopped once with `needs_human`, for the coordinator.** This was not one of Gabriel's design questions. Ending
+   `ready` would have sent the branch into automatic rework on a test no builder can make pass before the audit report
+   exists. Coordinator 12-19 chose option (a) (queue commit f1968c25: the task's targeted tests deselect the test).
+   Handed in `ready` with no further code change.
 
-## Question for the coordinator
+## Question for the coordinator (answered 12-19: option (a) applied)
 
 ![merge order](../cards/SHOT-REAUDIT_gate.png)
 
