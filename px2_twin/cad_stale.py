@@ -8,6 +8,7 @@ recorded as ``unknown`` (no hash was kept when it was read, and the CAD was save
     python -m px2_twin.cad_stale            # plain list; exit 0 when nothing is stale, 1 otherwise
     python -m px2_twin.cad_stale --json     # the same as JSON (for CUT-READY and the coordinator's dashboard)
     python -m px2_twin.cad_stale --cad <folder>   # another CAD folder (default: PX2_ONEDRIVE or OneDrive\\PX2)
+    python -m px2_twin.cad_stale --parts Sear TriggerLeft   # only what concerns these parts (a CAD-RESYNC task)
 
 It also lists the open ``cad_sync`` refusals committed under ``data/cad_sync/pending/`` (CAD-STALE part 3): a part
 the guard refused and nobody has accepted yet is a pending resync, and it counts in the exit code too.
@@ -149,6 +150,29 @@ def stale_report(cad: str | Path | None = None, manifest: Path = MANIFEST, pendi
             "pending_refusals": pend, "ok": not live_stale and not pend}
 
 
+def _part_of(cad_rel: str) -> str:
+    return cad_rel.replace(chr(92), "/").rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()
+
+
+def for_parts(rep: dict, parts: list[str]) -> dict:
+    """The report narrowed to some parts (CAD file names without extension, or cad_sync component names): the live
+    stale rows with a source behind among them (only those sources kept) and the open refusals naming them (only
+    those parts kept). ``ok`` is recomputed on what is left. A CAD-RESYNC task ends on this (CAD-RESYNC-AUTO)."""
+    want = {x.lower() for x in parts}
+    stale = []
+    for r in rep["stale"]:
+        hit = [b for b in r["behind"] if _part_of(b["cad"]) in want]
+        if hit:
+            stale.append(dict(r, behind=hit))
+    pend = []
+    for d in rep["pending_refusals"]:
+        hit = [x for x in d.get("refused", []) if x.lower() in want]
+        if hit:
+            pend.append(dict(d, refused=hit))
+    return dict(rep, parts=sorted(parts, key=str.lower), stale=stale, pending_refusals=pend,
+                ok=not stale and not pend)
+
+
 def _row_for(path: str | Path, man: dict) -> dict | None:
     p = Path(path)
     rel = (str(p.resolve().relative_to(REPO)) if p.is_absolute() else str(p)).replace("\\", "/")
@@ -199,6 +223,8 @@ def require_current(path: str | Path, allow_stale: bool = False, cad: str | Path
 def _print(rep: dict) -> None:
     print(f"CAD folder {rep['cad_folder']}, checked {rep['checked']}: {rep['n_rows']} derived files in "
           f"data/cad_sync/derived.json")
+    if rep.get("parts"):
+        print(f"Only what concerns the parts: {', '.join(rep['parts'])}")
     if rep["stale"]:
         print(f"\nSTALE ({len(rep['stale'])}): derived file, read on / by, CAD source behind, who reads it")
         for r in rep["stale"]:
@@ -230,12 +256,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cad", help=f"CAD folder (default ${ENV_CAD} or {DEFAULT_CAD})")
     ap.add_argument("--manifest", default=str(MANIFEST))
     ap.add_argument("--pending", default=str(PENDING_DIR))
+    ap.add_argument("--parts", nargs="+", metavar="PART",
+                    help="only the rows and refusals that concern these parts (CAD file names without extension)")
     a = ap.parse_args(argv)
     try:
         rep = stale_report(a.cad, Path(a.manifest), Path(a.pending))
     except NoCadFolder as exc:
         print(f"cad_stale: {exc}", file=sys.stderr)
         return 2
+    if a.parts:
+        rep = for_parts(rep, a.parts)
     if a.json:
         print(json.dumps(rep, indent=1))
     else:
