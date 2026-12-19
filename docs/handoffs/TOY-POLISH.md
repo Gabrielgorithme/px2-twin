@@ -78,6 +78,11 @@ run (measured, headless SwiftShader Edge, busy PC), all computed in the test fro
 Final targeted run (12-18, one pytest at a time): `test_toy_polish.py` 4 passed, `test_toy_shot.py` 4 passed,
 `test_twin11.py` 12 passed, `tests/test_line_endings.py` 4 passed; and `test_toy_shell.py` (the grab code this task changed) 9 passed.
 
+Merge rework (12-19, decision 11): `test_toy_shot.py::test_play_shot` reproduced failing on this branch merged with main
+(d060fb25) in a scratch worktree (chip `1/21×` at f = 1/20, t = 30.4 ms, the orchestrator's exact rows), then passed with
+the fix on the same merge (1 test, 0 failures). On the branch after the fix (one pytest at a time): `test_toy_shot.py`
+4 passed, `test_toy_polish.py` 5 passed, `tests/test_line_endings.py` 4 passed, `test_twin11.py` 12 passed.
+
 Haptic (stub test, desktop): `?haptic=1` -> one call of 12 ms at the catch, one at the break (`["catch", "break"]`);
 no call with `navigator.vibrate` absent, none with the option off; the self-test pages (no `?haptic`) with the stub
 installed: 0 calls although a catch happened.
