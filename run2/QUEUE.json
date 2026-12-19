@@ -4395,6 +4395,23 @@
     "discover_fe_fields shows no field stale on p2_pick that is fresh on p2_sized, or the ones that legitimately differ are listed with the reason; p2_sized unchanged.",
     "docs/handoffs/TWIN-FE-PICK.md with one plain line first and ## Decisions; if the tests cannot pass honestly: needs_human with the numbers."
    ]
+  },
+  {
+   "id": "MAINRED-1219",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_toy_shot_pack.py tests/test_fe_move.py tests/test_fe_export.py tools/fe/test_fe.py",
+   "title": "Main is red on test_toy_shot_pack.py and test_fe_move.py (12-19): store on-record shot peaks unrounded; make the twin show MidPlateV2's corner FE peak again (101.48 vs FE 135.78 MPa) and regenerate its check data; the test's pinned numbers only with Gabriel's word",
+   "spec": "run2/specs/MAINRED-1219.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "test_toy_shot_pack.py passes unchanged: on-record peaks written unrounded in toy_shot_pack._build_series; the cold p2_sized build time measured and a remedy proposed in the handoff, with no timeout, time budget or test marker changed.",
+    "MidPlateV2 and Mirror on the 12-17 plates: the twin shows the FE corner peak again, with peak_within_one_element and peak_value_within_5pct true and neither check, tolerance nor lift distance rule loosened; other fields and the twin look unchanged; else needs_human with the numbers and a picture.",
+    "SliderBody_MidPlateV2/_check/moving_5samples.* regenerated on the 61,450-vertex display mesh; export_all writes nothing on a second call.",
+    "The three pinned numbers in test_fe_move.py (fe_vm_MPa, twin_vm_MPa, twin_u) changed only after the coordinator's unblock note carries Gabriel's approval: before that, park needs_human with old -> new values and docs/cards/MAINRED-1219_midplate.png.",
+    "docs/handoffs/MAINRED-1219.md with one plain line per failure first and ## Decisions."
+   ]
   }
  ]
 }
