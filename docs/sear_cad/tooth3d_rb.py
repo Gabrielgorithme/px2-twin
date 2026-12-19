@@ -1,0 +1,175 @@
+"""SEAR-CAD session 11, Part C: the option-zero tooth model of tooth3d_s10.py re-run on the sear AS SAVED in Gabriel's
+CAD after his 12-19 approval (read-back), instead of session 10's two simplifications:
+
+  1. the Ø1.5 lock pin at its NEW place (SEAR-CHK option A, "Cut-LockPin optionA": 2.51 / 2.98 mm from the pivot,
+     B(-197.9427, 6.6101)); session 10's model still had the old hole B(-199.47, 11.06) (wall 0.12 to the lobe step);
+  2. the centre layer's 0.19 mm step proud of the cheek on the tooth's inner flank KEPT as drawn, sharp (session 10
+     filled the cheek layer to the centre's line there). An R0.25 at the step's re-entrant edge was tried (OCC fillet on
+     the outline's chain of short segments: "Could not compute fillet"), so the edge stays sharp and the stress near it
+     is read separately ("step" reads, nodes within 0.6 mm of the proud strips, y 3.0-4.0).
+
+Same loads, holds, material and state as tooth3d_s10.py (600 N, stiffest sleeve 143.5 MPa, F 1411.5 N; linear, so every
+number scales per newton of stop force). Extra reads from the same run: the pivot bore (the S12 row under the stop
+loads, owed since session 10) and the lock-pin hole edge. The mesh is refined at the bore too.
+
+    python docs/sear_cad/tooth3d_rb.py        -> docs/sear_cad/tooth3d_rb.json
+Labels: geometry measured (CAD as saved, read-back of the feature sizes); loads simulated (ring law) and assumed
+(split, cosine law, inertia shares); stresses simulated (CalculiX C3D10 via tools/fe, adaptive two-density at the peak).
+"""
+import gc
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools import fe  # noqa: E402
+from docs.sear_cad import tooth3d_s10 as T  # noqa: E402
+
+PS, NOSE, AXLE = T.PS, T.NOSE, T.AXLE
+LOCK_A = (PS[0] - 2.51, PS[1] - 2.98)            # "LockPin optionA sketch" (D: 2.51 / 2.98 mm from the pivot)
+STEP_R = 0.0                                     # 0: sharp step (fillet attempt failed, see above)
+CKPT = ROOT / "scratch" / "searcad_tooth3d_rb_ckpt.json"
+OUT = HERE / "tooth3d_rb.json"
+
+
+def profiles():
+    """Cheek layer: the cheek outline alone. Centre layer: as tooth3d_s10's cleaned centre, plus the centre material
+    that stands proud of the cheek inside the tooth box (the 0.19 mm step, as drawn)."""
+    from shapely.geometry import Polygon, box
+    prof = json.loads((ROOT / "docs" / "sear_chk" / "cad_profiles.json").read_text())["plates"]
+    pk = Polygon(prof["cheek_m"]["exterior"]).buffer(0)
+    pc = Polygon(prof["centre"]["exterior"]).buffer(0)
+    pk = max(getattr(pk, "geoms", [pk]), key=lambda q: q.area).simplify(0.004, preserve_topology=True)
+    gap = pk.difference(pc).buffer(-0.02, 4).buffer(0.02, 4)
+    pcl = pk.difference(gap).buffer(0)
+    pcl = max(getattr(pcl, "geoms", [pcl]), key=lambda q: q.area).simplify(0.004, preserve_topology=True)
+    pcl = pcl.intersection(pk).buffer(0)
+    pcl = max(getattr(pcl, "geoms", [pcl]), key=lambda q: q.area)
+    proud = pc.difference(pk).intersection(box(*T.TOOTH_BOX)).buffer(-0.01, 4).buffer(0.01, 4)
+    step = pcl.union(proud).buffer(0)
+    step = max(getattr(step, "geoms", [step]), key=lambda q: q.area).simplify(0.004, preserve_topology=True)
+    return step, pk, proud
+
+
+def geo(gmsh):
+    occ = gmsh.model.occ
+    pc, pk, proud = profiles()
+
+    def plate(poly, y0, t):
+        pts = list(poly.exterior.coords)[:-1]
+        p = [occ.addPoint(x, y0, z) for x, z in pts]
+        ln = [occ.addLine(p[i], p[(i + 1) % len(p)]) for i in range(len(p))]
+        f = occ.addPlaneSurface([occ.addCurveLoop(ln)])
+        return [e for e in occ.extrude([(2, f)], 0.0, t, 0.0) if e[0] == 3]
+    centre = plate(pc, 0.0, 3.5)
+    cheek = plate(pk, 3.5, 1.75)
+    body, _ = occ.fuse(centre, cheek)
+    occ.synchronize()
+    # R0.25 on the step's re-entrant edge: curves at y 3.5 that run along the cheek outline over the proud strip
+    from shapely.geometry import Point
+    strip = proud.buffer(0.03)
+    edges = []
+    for dim, tag in gmsh.model.getEntities(1):
+        x0, y0, z0, x1, y1, z1 = gmsh.model.getBoundingBox(1, tag)
+        if abs(y0 - 3.5) > 1e-6 or abs(y1 - 3.5) > 1e-6:
+            continue
+        mx, mz = 0.5 * (x0 + x1), 0.5 * (z0 + z1)
+        if strip.contains(Point(mx, mz)) and pk.exterior.distance(Point(mx, mz)) < 0.01:
+            edges.append(tag)
+    vols = [t for d, t in body if d == 3]
+    if edges and STEP_R > 0:
+        try:
+            body = [(3, t) for t in occ.fillet(vols, edges, [STEP_R])]
+            occ.synchronize()
+        except Exception as ex:                       # keep the sharp edge and say so in the log
+            print("step fillet failed:", ex, flush=True)
+    print("step edges found:", len(edges), "filleted" if (edges and STEP_R > 0) else "kept sharp", flush=True)
+    cut = [(3, occ.addCylinder(PS[0], -1.0, PS[1], 0.0, 8.0, 0.0, 1.5)),
+           (3, occ.addCylinder(NOSE[0], -1.0, NOSE[1], 0.0, 8.0, 0.0, 1.5)),
+           (3, occ.addCylinder(AXLE[0], -1.0, AXLE[1], 0.0, 8.0, 0.0, 1.0)),
+           (3, occ.addCylinder(LOCK_A[0], -1.0, LOCK_A[1], 0.0, 8.0, 0.0, 0.75))]
+    occ.cut(body, cut)
+    occ.synchronize()
+
+
+def loads():
+    """tooth3d_s10.loads() with the lock pin at option A (the remainder torque over the new radius)."""
+    old = T.LOCK
+    T.LOCK = LOCK_A
+    try:
+        return T.loads()
+    finally:
+        T.LOCK = old
+
+
+def case():
+    L = loads()
+    c, _ = T.case("cad", L)
+    c["name"] = "searcad_tooth3d_rb"
+    c["geometry"] = {"py": "docs.sear_cad.tooth3d_rb:geo", "args": {}, "cache_tag": "rb_v1"}
+    cy = lambda cc, r, y0, y1, tol=0.03: {**fe.cyl([cc[0], 0.0, cc[1]], [0, 1, 0], r, tol=tol),
+                                          "box": [[cc[0] - r - 0.5, y0 - 0.01, cc[1] - r - 0.5], [cc[0] + r + 0.5, y1 + 0.01, cc[1] + r + 0.5]]}
+    c["loads"][-1] = fe.bearing(cy(LOCK_A, 0.75, 0.0, 5.25), [float(L["F_lock"][0]), 0.0, float(L["F_lock"][1])])
+    c["refine"] = c["refine"] + [dict(at=[PS[0], 2.6, PS[1]], r=2.6, h=0.15),
+                                 dict(at=[LOCK_A[0], 2.6, LOCK_A[1]], r=1.6, h=0.15)]
+    return c, L
+
+
+def post(r):
+    f = r.fields()
+    X, vm, S = np.asarray(f["nodes"]), np.asarray(f["vm"]), np.asarray(f["stress"], float)
+    M = np.zeros((len(S), 3, 3))
+    for a, (i_, j_) in enumerate(((0, 0), (1, 1), (2, 2), (0, 1), (1, 2), (0, 2))):
+        M[:, i_, j_] = M[:, j_, i_] = S[:, a]
+    ev = np.linalg.eigvalsh(M)
+    rp = np.hypot(X[:, 0] - PS[0], X[:, 2] - PS[1])
+    rl = np.hypot(X[:, 0] - LOCK_A[0], X[:, 2] - LOCK_A[1])
+    tooth = (X[:, 0] >= -199.2) & (X[:, 0] <= -192.3) & (X[:, 2] >= 10.0) & (X[:, 2] <= 21.0) & (rl > 1.3) & (rp > 2.6)
+    bore = rp <= 2.6
+    bore_in = bore & (X[:, 1] >= 0.3)                 # away from the split-face hold's edge (two holds meet at y 0)
+    lock = rl <= 1.3
+    from shapely.geometry import Point
+    _, _, proud = profiles()
+    near = proud.buffer(0.6)
+    step = np.array([near.contains(Point(x, z)) for x, _, z in X]) & (X[:, 1] >= 3.0) & (X[:, 1] <= 4.0)
+
+    def at(mask, arr):
+        i = int(np.argmax(np.where(mask, arr, -1e9)))
+        return round(float(arr[i]), 1), [round(float(v), 3) for v in X[i]]
+    out = {"key": r["key"], "n_nodes": int(len(X)), "peak_vm_case_MPa": r.peak_vm, "peak_at_case": r.peak_at,
+           "converged": r.converged, "convergence": r.get("convergence"), "warnings": r.warnings,
+           "reaction_audit": r.reaction_audit}
+    for k, m in (("tooth", tooth), ("bore", bore), ("bore_off_split_edge", bore_in), ("lock_hole", lock), ("step", step)):
+        out[f"{k}_vm_MPa"], out[f"{k}_vm_at"] = at(m, vm)
+        out[f"{k}_max_tension_MPa"], out[f"{k}_max_tension_at"] = at(m, ev[:, 2])
+    out["body_max_vm_MPa"], out["body_max_at"] = at(np.ones(len(X), bool), vm)
+    del f, X, vm, S, M, ev
+    gc.collect()
+    return out
+
+
+def main():
+    c, L = case()
+    print("loads", json.dumps({k: (np.round(x, 2).tolist() if isinstance(x, list) else round(x, 4) if isinstance(x, float) else x)
+                               for k, x in L.items()}), flush=True)
+    r = fe.checkpoint_solve(CKPT, "rb", c, where="winder", post_fn=post, timeout_s=3600.0)
+    p = r.get("checkpoint_post") or post(r)
+    F = T.F_TOTAL
+    p["per_N_of_total_stop_force"] = {k: round(p[f"{k}_vm_MPa"] / F, 4) for k in ("tooth", "bore", "bore_off_split_edge", "lock_hole", "step")}
+    p["per_N_tooth_tension"] = round(p["tooth_max_tension_MPa"] / F, 4)
+    out = {"_labels": "geometry measured (CAD as saved 12-19); loads simulated (ring law, R2 law at the 7075 energy) and "
+                      "assumed (split, cosine bearing, inertia shares); stresses simulated (CalculiX C3D10, tools/fe adaptive)",
+           "state": T.STATE, "F_total_N": F, "lock_pin": LOCK_A, "step_fillet_R": STEP_R, "loads": L, **p,
+           "session10_same_state": {"tooth_vm_MPa": 657.2, "per_N": 0.4656, "bore_vm_MPa_coarse": 451.4,
+                                    "lock_old_hole_vm_MPa": 413.6}}
+    OUT.write_text(json.dumps(out, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps({k: p[k] for k in p if k.endswith("_MPa") or k.startswith("per_N") or k == "converged"}), flush=True)
+
+
+if __name__ == "__main__":
+    main()
