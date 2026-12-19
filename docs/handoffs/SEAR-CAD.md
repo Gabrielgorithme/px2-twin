@@ -1,8 +1,88 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-14, 2026-12-18/19)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-15, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 15 (2026-12-19, 12:43-): option (a) as a study: moving the spring coil makes room for a 5.3 mm block, but soft 95A still does not stop the sear in its room and the stock spring cannot do its job from the new coil place; parked for Gabriel
+
+**Direction (coordinator 12-19 12:45, under Gabriel's 12-18/12-19 rules):** move the sear-spring coil (pin D), re-bend
+the stock legs, fit a ~5.3 mm keyed 95A block (mid-plate pocket moving with it); 3D FE of block and tooth; latch twin
+≥ 300 draws; plate walls at the new pin D hole; Tensioner clearances; keep latch, release and the saved sear; ONE card;
+do not save his CAD. **Nothing was saved in his CAD** (A. Slider opened read-only for the read-back; SolidWorks then
+stopped answering COM calls at about 13:34, after the read-back was done).
+
+**1. Read-back (measured, 12-19, `docs/sear_cad/pind_s15.py` header):** pin D B(−208.00, 12.00), pin C B(−216.00, 13.20),
+stop dowel B(−202.50, 14.18), sear pivot B(−195.433, 9.590): Run 1's 2D environment agrees. SearSpring y 0.18..4.98,
+SearSpringSpacerA y −5.50..0.17 (Ø5 on pin D), sleeve y −5.50..+2.85, 11 mm between the plates at pin D: coil (4.8) +
+sleeve (8.35) do not fit side by side, so the coil really has to move in the side view (confirms session 13).
+Plate outlines tessellated from all six slider plates (`pind_s15_plates.json`).
+
+**2. Room (simulated 2D, `python docs/sear_cad/pind_s15.py scan`):** the block = today's front face (unchanged, 0.236 mm
+to the Tensioner) + a 1.0 mm TPU ring round the Ø3 dowel moved back s along the push (215°) + dphi. 34 blocks clear
+(rear part ≥ 0.3 mm to every neighbour). With pin D's set (coil OD 6 + 0.3 seating) ≥ 0.2 mm to its neighbours, ≥ 0.3
+to the block, and ≥ 1.0 mm of plate wall round its Ø3 hole: **t_load 5.28 mm at s 2.8 / dphi −30 (dowel B(−205.29,
+13.94)) with pin D at B(−211.00, 11.75), moved 3.0 mm** (13 cells; s 3.0 gives 5.65 on 3 cells). At that pick: coil to
+trigger sweep 0.248 (today 0.14-0.39), pin C 0.906, Tensioner 2.85, block 0.315, sear sweep 5.98 mm; pin D hole wall
+2.71 mm in all six plates, 3.12 to the dowel hole; dowel hole wall 2.16 (today 1.92); block rear to Tensioner 0.68,
+sear sweep 1.34 mm. **Room: passes.**
+
+**3. Stop on the block (column law, estimate: block95a's straight-column variant of TRIG-STOPS2's ring law at the 7075
+energies 0.2457 / 0.4264 J; tooth hand on the converged rate 0.4592 MPa/N; `pind_s15.json` "stop"; `python
+docs/sear_cad/pind_s15.py stop 2.8 -30 <E list> [ext]` then `merge`):**
+
+| E_c (MPa) | strain 408 N (≤ 0.40) | deepest 408 | strain 600 N (≤ 0.60) | deepest 600 (room −48.5°) | tooth u worst (target 0.85) |
+|---|---|---|---|---|---|
+| 16.4 (95A soft end) | **0.778** | **−56.1°** | not stopped by −60° | **past** | 0.23 |
+| 23.0 | **0.520** | **−49.3°** | — | **past** | 0.22 |
+| 29.9 (95A nominal, 23 °C) | 0.399 | −45.6° | **0.733** | **−54.9°** | 0.29 |
+| 36.5 | 0.343 | −43.7° | 0.571 | **−50.8°** | 0.33 |
+| 43.1 (95A stiff end) | 0.323 | −42.7° | 0.478 | −48.2° (0.3° left) | 0.49 |
+| 50.0 | 0.300 | −42.1° | 0.412 | −46.1° | 0.53 |
+| 66.9 (98A, Gent estimate) | 0.261 | −41.0° | 0.337 | −43.3° | 0.64 |
+| 77.0 | 0.242 | −40.5° | 0.316 | −42.6° | 0.69 |
+| 111.0 | 0.201 | −39.5° | 0.265 | −41.2° | **0.86** |
+| 121.0 | 0.193 | −39.3° | 0.253 | −40.9° | **0.91** |
+
+All simulated (law) except the tooth (hand on simulated rate). **Window with the block: E_c ≈ 43-108 MPa** (bottom: the
+600 N shot must stop inside the sear's room; top: tooth 0.85), against **45.6-50 today**. **Printed 95A (16.4-43.1)
+falls below it almost whole**: a thicker rubber column lowers the force but the soft rubber then needs a longer squeeze
+to take the same energy, and the sear runs out of room. Session 14's hand scaling (window 17-103, strain ∝ t^−0.6)
+was optimistic: superseded by these rows. Bias, stated: the column (Winkler) law under-reads a thick column's
+stiffness, so real strain and travel are somewhat lower and force higher; reaching 95A's soft end needs about twice
+the stiffness, which the 3D FE would have to show before anyone relied on it. **The 98A Gent estimate (42-111) fits
+the window; the secant estimate (77-200) only its lower half.**
+
+**4. Spring from the moved coil (assumed spring data on simulated geometry: sear_session4's wire model, stock d 1.2
+OD 6 3 coils, Rm 2180; `pind_s15.json` "spring"):** today S1 7.0 mm, latch closing 39.16 N·mm at the 1.5 cocking
+balance, σ 0.525 Rm, reach −50°. From B(−211.00, 11.75):
+
+| S1 (mm) | at balance 1.5: latch closing | σ / Rm | leg reach (shortest leg) | at today's 39.16: balance | σ / Rm |
+|---|---|---|---|---|---|
+| 9.0 | 47.1 (+20 %) | 0.47 | −36.0 (−33.0) | **1.39** | 0.44 |
+| 9.2 | 51.1 (+30 %) | 0.52 | −41.5 (−39.5) | **1.34** | 0.46 |
+| 9.5 | 56.1 (+43 %) | 0.58 | −47.0 (−45.0) | **1.27** | 0.49 |
+| 9.8 | 61.2 (+56 %) | **0.64** | −51.5 (−49.5) | **1.21** | 0.52 |
+| 10.0 | 66.3 (+69 %) | **0.71** | −55.5 (−54.0) | **1.15** | 0.55 |
+
+(B(−211.50, 12.25): no leg shorter than 9.5 stays on the sear to −31°; at 9.5-10.0 latch +52-60 %, or balance
+1.18-1.22.) The leg has to reach past the deepest stop (−43..−48° with the block), which needs S1 ≥ 9.6 mm; then
+**either the sear's closing torque at the latch rises ≥ 45 % (pull floor / cap / creep rows all move: the latch is
+no longer "unchanged") with the wire at ≥ 0.6 Rm, or, at today's latch torque, the cocking margin falls to ≈ 1.2-1.25
+against the 1.5 decided in TRIG-STOPS (decision 11).** The coil's new place shortens the leg's lever at cocking relative
+to the latch. **The stock spring does not pass from the moved coil.**
+
+**5. Not done, and why:** the 3D FE of block and tooth and the ≥ 300-draw latch twin. Both would check a configuration
+that already fails on the spring rule (item 4) and, for printed 95A, on the stop (item 3); neither result could make
+option (a) with 95A pass. They are the first jobs if Gabriel chooses (b) below. The CAD read-back of the sleeve's
+orientation (session 12 read its offset at −38°, the stop law has the thick wall towards +52°) could not be re-checked:
+SolidWorks stopped answering. Card: `docs/cards/SEAR-CAD_coil.png` (`docs/sear_cad/card_s15.py`).
+
+**Card for Gabriel (needs_human):** (a) a new stop position on the sear and plates (edits his saved sear; not studied),
+the only route that keeps printed 95A with every rule; (b) the moved coil + 5.3 mm block printed in 98A (Flexfill),
+with a stock spring still to be found that restores the 1.5 cocking margin (a stiffer stock torsion spring), then 3D FE
+and the latch twin; (c) stop here and keep today's design with the sleeve material measured into the narrow
+45.6-50 MPa window (what he declined on 12-19). Recommended: (b).
 
 ## Session 14 (2026-12-19, 12:36-): 98A and 64D in today's sleeve: neither fits with nothing else moved (the tooth, not the squash, fails); back to Gabriel with option (a), move the spring coil
 
@@ -1200,6 +1280,17 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
   side in the measured slot; at least 0.12 left after facing (the stacked S12 run's boss).
 
 ## Decisions
+
+- **Session 15: option (a) does not pass with printed 95A nor with the stock spring; parked with a card, recommending
+  the moved coil + block in 98A with a stiffer stock spring still to be found.** Choices made: (1) the block keeps
+  today's front face (0.236 mm to the Tensioner, already accepted) and the 0.3 mm rule is applied to what the block
+  adds; (2) the stop must end inside the sear's room (−48.5°, TRIG-STOPS2's REACH) on the 600 N shot, the same test
+  the present sleeve rows use; (3) the spring is judged by today's acceptance (1.5 cocking balance, latch closing never
+  below 28.13, σ ≤ 0.58 Rm, leg reach past the deepest stop), not re-tuned to a new rule; (4) the 3D FE and the 300-draw
+  latch twin were not run, because each would check a configuration that already fails a rule (no result of theirs can
+  make (a) pass with 95A). Alternatives: lower the cocking margin to 1.2 (a decided rule: Gabriel's call, not taken),
+  accept the 600 N swing past −48.5° (would redefine a check: not allowed), run the FE anyway (cost ≥ 1 h of Winder for
+  a known fail). Session 14's t^−0.6 hand window (17-103 MPa) is superseded by the column-law rows (≈ 43-108).
 
 - **Session 14: 98A rejected for today's sleeve, 64D too; recommend moving the spring coil with 95A.** Alternatives: accept
   98A with the tooth at u ≈ 1.1-1.4 (would lower a margin: not allowed), a narrower reel window (Gabriel 12-19: no

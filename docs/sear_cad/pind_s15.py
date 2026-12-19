@@ -18,7 +18,10 @@ for the sear axle; Run 1 had 1.92 at the stop dowel) to the plate's edge and eve
 Spring: sear_session4's wire model (stock d 1.2 OD 6 3 coils, Rm 2180) tracked from the new coil axis, leg S1 length
 L chosen so the closing curve over the latch range matches today's; preload from today's acceptance rule (latch
 closing >= 28.13 N mm and cocking balance >= 1.5), wire stress <= today's accepted 0.58 Rm, reach past the deepest stop.
-    python docs/sear_cad/pind_s15.py [scan|spring]  -> docs/sear_cad/pind_s15.json
+    python docs/sear_cad/pind_s15.py scan                       -> pind_s15.json "scan" (plates from the read-back)
+    python docs/sear_cad/pind_s15.py stop 2.8 -30 29.9,36.5 ext -> scratch/s15/stop_*.json (one pick, a few moduli)
+    python docs/sear_cad/pind_s15.py spring                     -> scratch/s15/spring.json
+    python docs/sear_cad/pind_s15.py merge                      -> pind_s15.json "stop" and "spring"
 Labels: plate geometry measured (CAD read-back); environment simulated (Run 1 2D); spring assumed data on simulated
 geometry (wire model); all clearances simulated 2D.
 """
@@ -157,3 +160,107 @@ if __name__ == "__main__":
     if mode == "scan":
         out["scan"] = scan()
     OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def stop(out, picks=((2.8, -30), (3.0, -20)), Es=(16.4, 23.0, 29.9, 36.5, 43.1, 50.0, 66.9, 77.0, 111.0, 121.0), ext=True):
+    """Stop rows on the candidate blocks: block95a's column law (TRIG-STOPS2 ring law, local wall = straight TPU column
+    from the front face to the moved dowel; ESTIMATE, over-states a thick column's gain) at the 7075 design energies,
+    tooth on the converged read-back rate (0.4592 MPa/N), across the sourced 95A band (tpu95a_band.json)."""
+    import block95a as BK
+    import sear_chk as SC
+    S2 = SC.S2
+    rb = json.loads((HERE / "tooth3d_rb_R0.5_n8.json").read_text())["per_N_of_total_stop_force"]["tooth"]
+    Bl = [(SC.poly("cheek_m"), SC.G.W_CHEEK), (SC.poly("centre"), SC.G.W_CENTRE)]
+    rows = {}
+    # angle table extended past TRIG-STOPS2's -48 deg end to read where a soft block would stop (the sear's room ends
+    # at the spring leg's reach, REACH; today -48.5 deg)
+    ang = np.concatenate([S2.ANG, np.arange(-48.25, -60.01, -0.25)]) if ext else S2.ANG
+    for s, dphi in picks:
+        blk, D, t = block(s, dphi)
+        key = f"s{s:.1f}_dphi{dphi}"
+        rr = []
+        for Ec in Es:
+            R = S2.ring() if s == 0.0 else BK.block_ring(S2.ring(), D)
+            law = S2.law(R, Bl, Ec, angles=ang)
+            row = {"E_c_MPa": Ec}
+            for ld in ("408.0", "600.0"):
+                r = S2.at_energy(law, SC.S2J["design_energy_J"][ld] * BK.F_E)
+                if r.get("F_N"):
+                    r["u_tooth"] = round(rb * r["F_N"] / BK.LIM[ld]["tooth"], 3)
+                r["u_strain"] = round(r["strain"] / BK.LIM[ld]["strain"], 3)
+                row[ld[:3]] = r
+            rr.append(row)
+            print(key, Ec, json.dumps(row), flush=True)
+        rows[key] = {"REACH_deg": S2.REACH, "D": [round(D[0], 3), round(D[1], 3)], "t_load": round(t, 2), "rows": rr}
+    if out is not None:
+        out["stop"] = rows
+    return rows
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "stop":
+    # python pind_s15.py stop S DPHI E1,E2 [ext]: one pick and a few moduli per process (up to four side by side);
+    # each writes scratch/s15/stop_<S>_<DPHI>_<Es>.json, merged into pind_s15.json by "merge"
+    s_, d_ = float(sys.argv[2]), int(sys.argv[3])
+    Es = tuple(float(v) for v in sys.argv[4].split(","))
+    ext = len(sys.argv) > 5 and sys.argv[5] == "ext"
+    rows = stop(None, [(s_, d_)], Es, ext)
+    (ROOT / f"scratch/s15/stop_{s_:.1f}_{d_}_{sys.argv[4]}.json").write_text(json.dumps(rows, indent=1) + "\n",
+                                                                           encoding="utf-8", newline="\n")
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "merge":
+    out = json.loads(OUT.read_text())
+    out["stop"] = {}
+    for f in sorted((ROOT / "scratch/s15").glob("stop_*.json")):
+        for k, v in json.loads(f.read_text()).items():
+            if k in out["stop"]:
+                out["stop"][k]["rows"] += v["rows"]
+            else:
+                out["stop"][k] = v
+    for v in out["stop"].values():
+        v["rows"].sort(key=lambda r: r["E_c_MPa"])
+    sp = ROOT / "scratch/s15/spring.json"
+    if sp.exists():
+        out["spring"] = json.loads(sp.read_text())
+    OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def spring(pins=((-211.0, 11.75), (-211.5, 12.25))):
+    """Re-bent stock spring from a moved pin D (sear_session4's wire model and acceptance: preload for the 1.5 cocking
+    balance, never below 28.13 N mm closing at the latch). Coil axis seated 0.3 mm off the pin along the legs' push
+    (258.4 deg at the latch, sear_session4.json; re-used for the moved pin, assumed). Leg S1 length L scanned; the
+    pick is the L whose latch closing and closing curve over 0 .. -5 deg are nearest today's (39.16 N mm)."""
+    import sear_session4 as S4
+    u = (math.cos(math.radians(258.4)), math.sin(math.radians(258.4)))
+    off = (S4.DI_STOCK - S4.PIN_D_NEW) / 2
+    pd0 = (S4.PD0[0] + off * u[0], S4.PD0[1] + off * u[1])
+    rows0 = S4.track(S4.LEG, pd0)
+    fin0, cur0 = S4.tune(S4.STOCK, rows0, S4.balance_T0(S4.STOCK, rows0))
+    ref = {c["sear_deg"]: c["closing_Nmm"] for c in cur0}
+    res = {"today": {"pin_D": list(PIN_D0), "coil_axis": [round(v, 3) for v in pd0], "L": S4.LEG, **fin0}, "moved": {}}
+    print("today", fin0, flush=True)
+    for pin in pins:
+        pd = (pin[0] + off * u[0], pin[1] + off * u[1])
+        for L in np.arange(8.5, 10.01, 0.25):
+            rows = S4.track(float(L), pd)
+            if not rows or not any(r["sear_deg"] == 0.0 for r in rows) or rows[-1]["sear_deg"] > -31.0:
+                print(pin, L, "no contact over the latch-to-cocking range", flush=True)
+                continue
+            fin, cur = S4.tune(S4.STOCK, rows, S4.balance_T0(S4.STOCK, rows))
+            # the other way round: preload for today's latch closing, what cocking balance is left
+            s0 = next(r for r in rows if r["sear_deg"] == 0.0)
+            same, _ = S4.tune(S4.STOCK, rows, fin0["latch_closing_Nmm"] / s0["ratio"])
+            fin["at_today_latch_closing"] = {k: same[k] for k in ("latch_closing_Nmm", "cocking_worst", "sigma_over_Rm")}
+            dev = [round(c["closing_Nmm"] / ref[c["sear_deg"]] - 1, 3) for c in cur
+                   if c["sear_deg"] in ref and -5.0 <= c["sear_deg"] <= 0.0]
+            fin["closing_dev_0_to_-5"] = [min(dev), max(dev)] if dev else None
+            short = S4.track(float(L) - S4.LEG_TOL, pd)
+            fin["reach_shortest_leg_deg"] = short[-1]["sear_deg"] if short else None
+            key = "pin(%.2f,%.2f)_L%.1f" % (pin[0], pin[1], L)
+            res["moved"][key] = {"pin_D": list(pin), "coil_axis": [round(v, 3) for v in pd], "L": float(L), **fin}
+            print(key, json.dumps({k: fin[k] for k in ("latch_closing_Nmm", "cocking_worst", "sigma_over_Rm", "reach_deg",
+                  "reach_shortest_leg_deg", "installed_included_deg", "free_included_deg", "S2_deg", "closing_dev_0_to_-5", "at_today_latch_closing")}), flush=True)
+    return res
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "spring":
+    r = spring()
+    (ROOT / "scratch/s15/spring.json").write_text(json.dumps(r, indent=1) + "\n", encoding="utf-8", newline="\n")
