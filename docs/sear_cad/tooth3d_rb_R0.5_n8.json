@@ -1,0 +1,202 @@
+{
+ "_labels": "geometry measured (CAD as saved 12-19); loads simulated (ring law, R2 law at the 7075 energy) and assumed (split, cosine bearing, inertia shares); stresses simulated (CalculiX C3D10, tools/fe adaptive)",
+ "state": "600N_stiff_143.5",
+ "F_total_N": 1411.5,
+ "lock_pin": [
+  -197.9427,
+  6.610099999999999
+ ],
+ "step_fillet_R": 0.5,
+ "ledge": "fill",
+ "loads": {
+  "F_sleeve_centre": [
+   610.9916004483204,
+   -39.6966185779184
+  ],
+  "F_sleeve_cheek": [
+   300.01695014934677,
+   -19.492343967167734
+  ],
+  "T_sleeve_half": -6986.612398045529,
+  "T_sleeve_all": -10802.027843680886,
+  "I_total": 3.295948280254777e-07,
+  "I_own": 3.81497770700637e-08,
+  "I_axle_path": 1.13001e-07,
+  "I_nose_half": 1.2035e-08,
+  "T_own": 1250.3077084364677,
+  "F_axle": [
+   273.4958109332084,
+   -196.0722970043061
+  ],
+  "F_nose": [
+   -52.28505800329079,
+   30.79820132715364
+  ],
+  "F_lock": [
+   321.6287199684909,
+   -270.90204265802316
+  ],
+  "T_lock": 1638.417712577739,
+  "share_of_sleeve_on_half": 0.6467795275590552
+ },
+ "key": "e87d7f4d58cff96d",
+ "n_nodes": 117808,
+ "peak_vm_case_MPa": 648.0991308443331,
+ "peak_at_case": [
+  -193.1805225,
+  3.6815445317537865,
+  18.4571475
+ ],
+ "converged": true,
+ "convergence": "-1.5 % from local h 0.173 to 0.0863 mm -> converged",
+ "warnings": [],
+ "reaction_audit": {
+  "applied_N": [
+   1453.8480234960566,
+   -1.3090979390832094e-11,
+   -495.365100880516
+  ],
+  "applied_mag_N": 1535.9233895587872,
+  "ref_load_N": 1535.9233895587872,
+  "ref_kind": "applied_resultant",
+  "total_reaction_N": [
+   -1453.8266639121655,
+   -1.157669,
+   495.5976025253117
+  ],
+  "total_reaction_mag_N": 1535.9786107001382,
+  "equilibrium_residual_N": [
+   0.02135958389112602,
+   -1.1576690000130911,
+   0.23250164479566138
+  ],
+  "equilibrium_error_N": 1.1809787298033783,
+  "equilibrium_error_pct": 0.07689047108935745,
+  "equilibrium_ok": true,
+  "per_fix": {
+   "FIX0": {
+    "index": 0,
+    "label": "pivot pin (radial)",
+    "dofs": "x",
+    "n_nodes": 1342,
+    "stabilizer": false,
+    "force_N": [
+     -1453.8267974431176,
+     3.605425e-13,
+     495.5976032393198
+    ],
+    "mag_N": 1535.9783010512454,
+    "pct_of_applied": 100.00357514527296
+   },
+   "FIX1": {
+    "index": 1,
+    "label": "split face",
+    "dofs": "y",
+    "n_nodes": 4473,
+    "stabilizer": false,
+    "force_N": [
+     -156.0164748887857,
+     -1.157669,
+     36.391132645277224
+    ],
+    "mag_N": 160.2085989247856,
+    "pct_of_applied": 10.430767576943241
+   },
+   "FIX2": {
+    "index": 2,
+    "label": "tangential stabilizer",
+    "dofs": "x",
+    "n_nodes": 1,
+    "stabilizer": true,
+    "force_N": [
+     -0.0003282772,
+     4.218847e-15,
+     1.8332796816584696
+    ],
+    "mag_N": 1.833279711050035,
+    "pct_of_applied": 0.11936010112956655
+   }
+  },
+  "leaking_stabilizers": []
+ },
+ "tooth_vm_MPa": 648.1,
+ "tooth_vm_at": [
+  -193.181,
+  3.682,
+  18.457
+ ],
+ "tooth_max_tension_MPa": 441.8,
+ "tooth_max_tension_at": [
+  -197.297,
+  0.733,
+  13.469
+ ],
+ "bore_vm_MPa": 529.4,
+ "bore_vm_at": [
+  -194.551,
+  0.0,
+  10.804
+ ],
+ "bore_max_tension_MPa": 285.1,
+ "bore_max_tension_at": [
+  -194.551,
+  0.0,
+  10.804
+ ],
+ "bore_off_split_edge_vm_MPa": 157.5,
+ "bore_off_split_edge_vm_at": [
+  -194.134,
+  5.25,
+  8.84
+ ],
+ "bore_off_split_edge_max_tension_MPa": 86.7,
+ "bore_off_split_edge_max_tension_at": [
+  -197.581,
+  5.25,
+  10.83
+ ],
+ "lock_hole_vm_MPa": 124.8,
+ "lock_hole_vm_at": [
+  -198.652,
+  1.824,
+  6.365
+ ],
+ "lock_hole_max_tension_MPa": 158.3,
+ "lock_hole_max_tension_at": [
+  -198.585,
+  1.46,
+  6.222
+ ],
+ "step_vm_MPa": 4.5,
+ "step_vm_at": [
+  -200.826,
+  5.25,
+  11.134
+ ],
+ "step_max_tension_MPa": 3.4,
+ "step_max_tension_at": [
+  -200.826,
+  5.25,
+  11.134
+ ],
+ "body_max_vm_MPa": 648.1,
+ "body_max_at": [
+  -193.181,
+  3.682,
+  18.457
+ ],
+ "per_N_of_total_stop_force": {
+  "tooth": 0.4592,
+  "bore": 0.3751,
+  "bore_off_split_edge": 0.1116,
+  "lock_hole": 0.0884,
+  "step": 0.0032
+ },
+ "per_N_tooth_tension": 0.313,
+ "session10_same_state": {
+  "tooth_vm_MPa": 657.2,
+  "per_N": 0.4656,
+  "bore_vm_MPa_coarse": 451.4,
+  "lock_old_hole_vm_MPa": 413.6
+ }
+}
