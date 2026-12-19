@@ -9,6 +9,9 @@ made one contour (no sliver faces); real steps (the centre proud of the cheek, o
 (uni: the cheek_m equal to the centre layer within 2.5 mm of the lug: the one-contour edit, predicted)
     python docs/sear_cad/flatface_fe_s19.py [case,case] s20   (session 20: outlines of the copy after the one-contour
     edit, docs/sear_cad/sear_rb_s20_outlines.json; own checkpoint, cache tag s20rb_, runs keyed <case>_s20)
+    python docs/sear_cad/flatface_fe_s19.py [case,case] s20c  (the same, with the two load / layer-step spots outside the
+    stop lug registered not_converged so the two-density check refines at the lug's own peak: the layer step at the
+    root of the axle lug B(-202.11, 3.5, 4.71) r 1.0 and the nose-dowel bearing hole (load applied on its face) r 1.8)
 Labels: geometry measured (CAD read-back); loads simulated (Winkler law, estimate) and assumed (width split, inertia
 shares as session 10); stresses simulated (CalculiX C3D10, tools/fe, two-density check).
 """
@@ -33,6 +36,9 @@ CKPT20 = ROOT / "scratch" / "searcad_flatface_fe_s20_ckpt.json"
 CASES = None
 UNIFY = False    # "uni": the cheek_m made equal to the centre layer within 2.5 mm of the lug (the one-contour edit)
 S20 = False      # "s20": read-back after session 20's one-contour edit
+S20C = False     # "s20c": s20 + not_converged spots outside the lug (convergence checked at the lug's peak)
+NC20 = [{"where": "layer step at the root of the axle lug (Gabriel's outline, outside the stop lug)", "at_B": [-202.11, 3.5, 4.71], "radius_mm": 1.0},
+        {"where": "nose-dowel bearing hole (load applied on its face, edge on the layer joint)", "at_B": [-192.1337, 3.5, 15.1907], "radius_mm": 1.8}]
 
 
 def design():
@@ -81,13 +87,15 @@ def main():
             st = blk[Ename][ld]
             L = B.loads(dz, st)
             c = B.case(tag, dz, L)
-            tag = tag + ("_uni" if UNIFY else "") + ("_s20" if S20 else "")
+            tag = tag + ("_uni" if UNIFY else "") + ("_s20" if S20 else "") + ("c" if S20C else "")
+            if S20C:
+                c["not_converged"] = NC20
             c["name"] = f"searcad_flatface_{'s20' if S20 else 's19'}rb_{tag}"
             args = {"tag": "rb", "unify": UNIFY}
             if S20:
                 args["rb"] = "sear_rb_s20_outlines.json"
             c["geometry"] = {"py": "docs.sear_cad.flatface_fe_s19:geo", "args": args,
-                             "cache_tag": ("s20rb_" if S20 else "s19rbu_" if UNIFY else "s19rb_") + dz["key"]}
+                             "cache_tag": ("s20c_" if S20C else "s20rb_" if S20 else "s19rbu_" if UNIFY else "s19rb_") + dz["key"]}
             print(tag, "law", json.dumps(st), flush=True)
             r = fe.checkpoint_solve(CKPT20 if S20 else CKPT, tag, c, where="winder", post_fn=B.post, timeout_s=3600.0)
             p = r.get("checkpoint_post") or B.post(r)
@@ -105,7 +113,8 @@ if __name__ == "__main__":
         CASES = sys.argv[1].split(",")
     if len(sys.argv) > 2 and sys.argv[2] == "uni":
         UNIFY = True
-    if len(sys.argv) > 2 and sys.argv[2] == "s20":
+    if len(sys.argv) > 2 and sys.argv[2] in ("s20", "s20c"):
         S20 = True
+        S20C = sys.argv[2] == "s20c"
         RB = HERE / "sear_rb_s20_outlines.json"
     main()
