@@ -218,3 +218,28 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
 `tests/test_line_endings.py`, `px2_twin/web/3d/test_toy_fe.py`, `px2_twin/web/3d/test_fe_tex.py`,
 `px2_twin/web/3d/test_perf.py` (results in the session's closing block); `tests/test_fe_live.py`,
 `tests/test_fe_superposition.py` (the server package touched: the catalogue's `field_kind`), not slow: 13 passed.
+
+## Next steps
+
+Rework session of 12-18/19 (after the merge with main at 77c49728, LIMB-TWIN). Done and committed:
+- main merged again (clean); `pyFixed` fixes the exact-tie rounding (Decision 11): the scales comparison of
+  `test_toy_fe.py::test_toy_fe` passed on the merged tree (it fails later, at the peaks, before this fix of the bound);
+- the moving peak bound restated with its new candidates-equal-mesh check (Decision 12): measured on the merged tree,
+  worst 0.199 (MidPlateV2) and 0.040 (OutPlateV2), candidates = every held vertex at both worst samples;
+- `tests/test_line_endings.py`: 4 passed.
+
+Left (tests only, no code known to be wrong):
+1. `px2_twin/web/3d/test_toy_fe.py` once complete: its Play section (4) has not run on the merged tree yet (sections 1-3
+   ran; 3 now passes with the restated bound by the numbers above).
+2. `px2_twin/web/3d/test_fe_tex.py`: was running at the session's end (12 tests passed, the browser self-test still
+   going after 20 min). Its failure in the orchestrator's run (`fe_check.js:1067 attrU of undefined`, frame time 1.27 s
+   with timeline mode only) came from the 10 s wait for the mid plate's field timing out while the merged tree's caches
+   were cold; TOY-FE's code is idle outside Play (`this.live` null).
+3. `px2_twin/web/3d/test_perf.py`: not rerun. Its `pass: false` in the orchestrator's run came with every printed
+   counter inside its limit; rerun alone with warm caches first.
+
+Warm the caches before any browser test (cold after a merge, in this worktree's `scratch/twin_cache`): start a server
+(`python -m uvicorn px2_twin.api.server:app --port <p>`), poll `/api/twin/run_info?build=p2_sized` and `p2_pick` until
+200 (1042 s and 1365 s cold on 12-19), then `/api/twin/toy_pack?build=p2_sized&part=` cocking, lever, latch, trigger,
+trigger_loads (lever 1555 s cold), stop that server by its PID, then run the tests one at a time
+(`test_toy_fe.py::test_toy_fe` took 444 s warm).
