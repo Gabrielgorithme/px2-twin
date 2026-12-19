@@ -17,7 +17,9 @@ untouched CAD today (read-only; his 177 CAD files identical before and after, by
 (real part): the 1.0 mm the incident found. The plates' top over the trigger goes from 23.0 to 25.4 mm (the STOPS-CAD
 boss). What is left needs a follow-up task: the twin's 3D mesh set and the guard reference can only be refreshed once
 a reviewer accepts the backlog of changed parts, and a few other derived files (latch spec, string spec, FE STEP
-copies) need their own re-runs. That task is named in the closing card.
+copies) need their own re-runs. Gabriel (coordinator 12-19 21:50, option a) had this task handed in as it is; the
+coordinator queues **CAD-RESYNC-1219** (after SEAR-CAD and CAD-STALE merge) for the 19 pending parts and the 15 stale
+rows, starting from the list under "Follow-up" below.
 
 ![old vs new](../cards/CAD-STALE_outline.png)
 
@@ -64,7 +66,7 @@ PX2.SLDASM opened read-only in Load, as saved, no rebuild, closed without saving
 | | | nose-dowel hole centre (pose check) | (−192.1337, 15.1907) | (−192.1337, 15.1908) |
 | | | roller | Ø6.0 at (−201.864, 0.651) | Ø7.0 at (−201.845, 0.646), shift 0.020 mm |
 | Guard reference | not written (reviewer's file) | accept commands below | | |
-| Mesh sets 12-14 / 12-17 | follow-up task (closing card) | | | |
+| Mesh sets 12-14 / 12-17 | follow-up CAD-RESYNC-1219 | | | |
 
 Sear pose: TRIG-FIX's rest pose is the Sear model frame with no rotation (B = pivot + (−x, −y)); the nose-dowel hole
 is 6.5000 mm from the pivot in both and lands on the old centre within 0.0001 mm, so the convention holds. The CAD's
@@ -93,6 +95,8 @@ Load pose has the sear 2.79° from it and the trigger 0.80° from CAD-D3's frame
    folder (the STEP export would add a file there); the mesh needs a guard PASS anyway.
 8. **No mesh-set refresh here.** `cad_sync cosmetic` builds a mesh set only after a guard PASS, which needs the
    reference backlog accepted by a reviewer (the task may not accept parts). Named as the follow-up task.
+9. **Handed in at this scope (Gabriel's option a, 12-19 21:50)** instead of re-extracting the remaining stale rows
+   here: they depend on SEAR-CAD's still-moving parts and on a reviewer's accepts; CAD-RESYNC-1219 does them.
 
 ## Today's stale list (`python -m px2_twin.cad_stale`, 2026-12-19 21:45, exit 1)
 
@@ -137,8 +141,11 @@ python -m tools.cad_sync accept ArmSpacer PlateArm "PlateArm_ M" PlateMidarmV2 P
 python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-19_cadstale.pending.json --by <task>
 ```
 
-## Follow-up (the needs_human card asks for it to be queued)
-**CAD-RESYNC-1219** (size M, `needs_sw`, after SEAR-CAD merges): clear the pending refusal above (TRIG-CHK1 latch
+## Follow-up: CAD-RESYNC-1219 (queued by the coordinator 12-19 21:50, Gabriel option a)
+Start list = the 15 stale rows of "Today's stale list" above plus the 19 parts of the open pending refusal
+(`data/cad_sync/pending/2026-12-19_cadstale.pending.json`); re-run `python -m px2_twin.cad_stale` first, since
+SEAR-CAD may have saved more parts by then.
+**CAD-RESYNC-1219** (size M, `needs_sw`, after SEAR-CAD and CAD-STALE merge): clear the pending refusal above (TRIG-CHK1 latch
 checks and the latch twin on SEAR-CAD's sear and spring, then the accepts); run `cad_sync cosmetic` to a PASS so it
 builds a new mesh set for p2_sized and p2_pick (the 12-14 and 12-17 sets); re-export the four `docs/fe/inputs` STEP
 copies; refresh `searbush_asbuilt_spec.json` (springs, plunger, stop bolt), `string_spec.json` and
