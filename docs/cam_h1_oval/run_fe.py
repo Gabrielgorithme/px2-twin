@@ -131,8 +131,27 @@ def mesh_fields(L: float, slope: float = 1.30) -> list[str]:
     ]
 
 
+def loop_selector_oval() -> dict:
+    """The cable loop's bearing face on the oval: the seat floor round the stadium's far centre C2 (same radii and z band
+    as FE-CAM's h1_groove_selector round H1), kept to the far side by a ball (centre C2 + 2 mm along 82 deg, r 8.5) so
+    the near arc's seat stays out. The straights take no pressure (their normal is square to the pull, the bearing
+    weight is the cosine), so the whole loop force Ts lands on the far arc, as a cord round a stadium does (no friction)."""
+    c2 = part_to_B([H1_C_PART[0] + L_OVAL * U82[0], H1_C_PART[1] + L_OVAL * U82[1], 0.0])
+    cb = part_to_B([H1_C_PART[0] + (L_OVAL + 2.0) * U82[0], H1_C_PART[1] + (L_OVAL + 2.0) * U82[1], -2.1])
+    return fe.cyl(c2.tolist(), cam_loads.Z_AXIS_B.tolist(), 8.0 - 0.78, tol=0.76, ball=[float(cb[0]), float(cb[1]), float(cb[2]), 8.5],
+                  box=[[-200.0, -200.0, Z_B0 - 3.58], [200.0, 200.0, Z_B0 - 0.62]])
+
+
 def make(name: str, shape: str, lc: dict, balls: list[dict]) -> tuple[dict, np.ndarray]:
     loads, tf = cam_loads.build_loads_list(lc, mode="full_wrapped")
+    if SHAPES[shape]["L"] > 0:
+        sel_round = cam_loads.h1_groove_selector()
+        n = 0
+        for ld in loads:
+            if ld.get("on") == sel_round and "bearing" in ld:
+                ld["on"] = loop_selector_oval()
+                n += 1
+        assert n == 1, f"expected one H1 loop bearing load, found {n}"
     p_anchor = part_to_B([H1_C_PART[0], H1_C_PART[1] - 8.15, -0.15]).tolist()
     big = 200.0
     zax = [0.0, 0.0, 1.0]

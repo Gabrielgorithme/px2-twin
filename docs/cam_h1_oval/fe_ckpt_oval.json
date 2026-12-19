@@ -1,0 +1,29 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "camh1oval_oval_shot_p0": {
+   "slot": "camh1oval_oval_shot_p0",
+   "key": "3809e0716f3f03ef",
+   "name": "camh1oval_oval_shot_p0",
+   "where": "winder",
+   "peak_vm": 1702.8928264245992,
+   "peak_at": [
+    -66.80910409665313,
+    60.27341916174454,
+    22.317396044648994
+   ],
+   "u": 3.3854728159534777,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02452020159881292,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 15275.6 MPa at (-53.92, 57.19, 21.29) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 1702.9 MPa \u2014 check peak_in selector bounds",
+    "stabilizer reaction leakage on FIX1 (14 nodes): carries 79.19 N (4.1% > 2% of 1918.5 N load, vector (64.09, -46.51, 0.0001089) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-19T23:20:49"
+  }
+ }
+}
