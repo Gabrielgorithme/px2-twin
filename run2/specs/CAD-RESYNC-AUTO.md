@@ -34,3 +34,9 @@ Tier 2. No SolidWorks: this task changes run2 and the queue, not the CAD.
 ## Rules
 - Gabriel's CAD untouched; no guard threshold, tolerance or test changed; no test edited to pass.
 - `docs/handoffs/CAD-RESYNC-AUTO.md` with a plain summary first and `## Decisions`.
+
+## Coordinator note (12-19): no duplicate of an explicit resync
+- Rule: before queuing `CAD-RESYNC-<task id>`, check QUEUE.json for an explicit resync task (id starting `CAD-RESYNC-`)
+  that is not done and depends on the merged task, directly or through its deps. If one exists, queue nothing and log one
+  line naming it. Today: SEAR-CAD and SEAR-ASM are covered by CAD-RESYNC-1219. Test it (an explicit resync present: no
+  new task).

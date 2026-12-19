@@ -135,4 +135,7 @@ Sections 2 to 7 are in `run2/lock/`, moved there word for word on 12-18 so that 
 - Trigger stop bolt and bushes: TRIG-STOCK's version kept (12-17).
 - Sear: all-7075, home-machined, no steel fallback (Gabriel 12-17); multi-setup parts allowed for the sear and its route only.
 - No anodizing on any part (Gabriel 12-18).
-- Sear stop: flat face on the sear + keyed TPU block in Flexfill 98A, not 95A; pin D coil and stock spring unchanged; margin target x1.25 at the soft end (Gabriel 12-19).
+- Sear stop: flat face on the sear + keyed TPU block in Flexfill 98A, not 95A; ~~pin D coil and stock spring unchanged~~ (superseded 12-19 ~15:20 and ~20:55); margin target x1.25 at the soft end (Gabriel 12-19 ~14:25).
+- ~~Sear stop room: pin D coil moved ~3 mm + stiffer stock spring (Gabriel 12-19 ~15:20)~~ (superseded by the 20:55 exact edits).
+- Sear stop, exact edits applied (Gabriel 12-19 ~20:55, "Yes, apply all"): flat stop lug on the Sear, pin D moved 2.5 mm to B(-210.50, 12.25) in six slider plates, backer slot replacing the stop-dowel hole in the two MidPlateV2, stock SearSpring 1.4 / OD 7 / 3 turns (Amazon.fr B0CZYLVJ4M), new StopBlock98A (Flexfill 98A) and BackerBar7075; SearStopSleeve and StopDowel3x24 leave the stop.
+- Sear stop follow-ups (Gabriel 12-19 ~23:00): A. Slider updated to match (SEAR-ASM); a geometry-margin study for the cocking margin and the soft-98A stop ratio (SEAR-MARGIN).

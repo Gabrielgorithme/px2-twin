@@ -210,3 +210,21 @@ softest reel). Today it has to be fitted with its mark toward the sear.
   before saving his CAD. This new edit is not covered by the overnight Fable gate until he has approved the drawn
   version.
 - **Order:** after the tooth FE convergence item, or alongside it if convenient.
+
+## Coordinator note 5 (Gabriel 12-19, the sear stop decisions in order)
+**Note 4 (the mid-plate locating pocket for the 95A sleeve) is void:** the round TPU SearStopSleeve and its stop dowel
+leave the sear stop, so there is no sleeve to key. Do not draw it. The decisions since, in order, as recorded in
+`run2/lock/7_order_and_later.md`:
+1. **12-19 ~14:25** (superseded in part): "Sear stop: flat face on the sear + keyed TPU block in Flexfill 98A (Gabriel
+   12-19 ~14:25, "Flat face + 98A (Recommended)", his answer to SEAR-CAD's card)." Its sentence "The sear-spring coil
+   (pin D) and the stock spring stay where they are" no longer holds.
+2. **12-19 ~15:20** (superseded by 3): "Sear stop room: move the pin D coil + stiffer stock spring (Gabriel 12-19 ~15:20,
+   "Move coil + stiffer spring (Recommended)", answer to SEAR-CAD's card ...)."
+3. **12-19 ~20:55** (in force): "Sear stop, the exact CAD edits (Gabriel 12-19 ~20:55, "Yes, apply all (Recommended)",
+   answer to SEAR-CAD's edits card `docs/cards/SEAR-CAD_edits.png`; applied by SEAR-CAD session 21 ...)." The five edits:
+   flat stop lug on the Sear; pin D moved 2.5 mm to B(-210.50, 12.25) in the six slider plates; backer slot replacing the
+   stop-dowel hole in the two MidPlateV2; stock SearSpring 1.4 mm wire / OD 7 / 3 turns (Amazon.fr B0CZYLVJ4M); new
+   StopBlock98A (Flexfill 98A) and BackerBar7075.
+4. **12-19 ~23:00**: A. Slider is updated to match by a separate task, SEAR-ASM ("Yes, update it (Recommended)"), and the
+   cocking-margin / soft-98A margin study is SEAR-MARGIN ("Find geometry margin (Recommended)"). Neither is SEAR-CAD's
+   work: finish the merge rework only, with no further CAD edit.

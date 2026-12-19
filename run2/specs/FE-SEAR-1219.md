@@ -34,3 +34,16 @@ needs_human, naming what is missing. Do not open SolidWorks: this task has `need
   plainly first.
 
 Handoff: `docs/handoffs/FE-SEAR-1219.md`, one plain line first and `## Decisions`.
+
+## Coordinator note (12-19, after SEAR-CAD session 21)
+- **The sear is 7075-T6, not 4140** (Gabriel 12-17, all-7075, and his 12-19 ~20:55 "Yes, apply all", `run2/lock/7_order_and_later.md`),
+  two home-machined halves, now with the new **flat stop lug** (r 5.3-9.75, R1.0 lug fillets, R1.5 foot, sear 2.663 g).
+  Re-solve with the 7075-T6 material and allowables (369.8 MPa at 408 N, 460 MPa at 600 N, as SEAR-CAD used), not 4140;
+  the field's id may keep its old name only if the manifest says plainly that the material is 7075-T6, otherwise add the
+  7075 field and retire the 4140 one to `_archive/`.
+- Add the lug-root cases from SEAR-CAD's handoff (session 20 section 2 and the Part C row "Stop lug 3D FE"): Gent stiff
+  111 MPa and secant stiff 200 MPa block, 408 / 600 N; governing spot the cheek's nose-arm inside corner (u 0.82 at
+  secant 600 N, converged +0.8 %), the R1.5 foot (u <= 0.74). Your numbers beside SEAR-CAD's, old -> new.
+- Runs after CAD-RESYNC-1219, so the twin's mesh set holds the new sear.
+- **Temporary deselect owned here:** this task ends FE-TEST-1219's `--deselect=tools/fe/test_fe.py::test_fe_field_demo_export`
+  (step 4 above): no deselect in this task's tests.

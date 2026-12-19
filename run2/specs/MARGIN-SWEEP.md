@@ -130,3 +130,10 @@ are none, end `"ready"`.
 - Each CHEAP item has a re-check (the row's own method, or a labelled estimate that its fix task must confirm) and a
   proposed task in `docs/margin_sweep/proposed_tasks.json`; each INVOLVED item has a before/after picture on the card.
 - `tests/test_line_endings.py` passes.
+
+## Coordinator note (12-19, the sear stop is settled)
+SEAR-CAD's edits are applied (Gabriel 12-19 ~20:55). The line "Skip the sear rows" above no longer covers the new
+sear-stop rows: **include** the stop lug (lug root, foot), the BackerBar7075 (bending; hand u 0.84, FE from
+FE-PLATES-1219 when merged), the StopBlock98A (strain, energy ratio), the MidPlateV2 backer slot and the SearSpring
+(cocking balance, wire stress), from SEAR-CAD's Part C table and the later FE. Rows SEAR-MARGIN is already working on
+(cocking margin at the worst corner, stop ratio at soft 98A) are listed with "SEAR-MARGIN" and get no second fix.

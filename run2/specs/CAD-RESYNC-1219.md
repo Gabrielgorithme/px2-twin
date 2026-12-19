@@ -54,3 +54,13 @@ flat stop lug, pin D moved 2.5 mm, stock 1.4 mm spring, Flexfill 98A block on a 
 - Never change a guard, a threshold or a test to get a pass. `tests/test_cad_sync.py`, `tests/test_cad_stale.py` and
   `px2_twin/sims/latch_contact/test_chk1.py` pass unchanged. Run only the listed test files, never whole folders.
 - `docs/handoffs/CAD-RESYNC-1219.md` with a plain summary first and `## Decisions`.
+
+## Coordinator note (12-19, after SEAR-CAD session 21 and Gabriel's ~23:00 answers)
+- **StopDowel3x24 and SearStopSleeve are gone from the design** (superseded 12-19 ~20:55, `run2/lock/7_order_and_later.md`):
+  SEAR-ASM suppresses them in A. Slider. Do not re-validate or accept them as live sear-stop parts; list them as
+  superseded in the stale list with that reason. The new parts are **StopBlock98A** (printed Flexfill 98A),
+  **BackerBar7075** (2.5 mm 7075-T6) and the new **SearSpring** (stock 1.4 mm wire / OD 7 / 3 turns, B0CZYLVJ4M); they
+  enter the mesh sets and the derived-file manifest.
+- Runs after SEAR-ASM (A. Slider re-mated: spring on pin D, block and bar inserted), so the mesh sets carry the right
+  pose, and after SEAR-MARGIN's study.
+- This task covers SEAR-CAD's and SEAR-ASM's CAD merges: CAD-RESYNC-AUTO must not queue another resync for them.
