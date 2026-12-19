@@ -1,0 +1,40 @@
+{
+ "task": "CAM-H1-OVAL",
+ "label": "CAD geometry read from SolidWorks on a scratch copy (measured from the model, not from a physical part)",
+ "gabriel_file": {
+  "path": "OneDrive/PX2/Components/LeftCam.SLDPRT",
+  "sha256_before": "d5ce3f0bbc2d3ce933d5387c15fdb64a9a1f4504b3ffc0d59e922d006b6333d2",
+  "sha256_after": "d5ce3f0bbc2d3ce933d5387c15fdb64a9a1f4504b3ffc0d59e922d006b6333d2",
+  "volume_mm3": 6240.4473,
+  "read_back": "copied byte for byte to scratch/sw/LeftCam_H1OVAL.SLDPRT (same sha256), opened there; 238 faces, 6240.4473 mm3 = the cad_sync records of 12-14 to 12-17 and FE-1212 trial 18 (Fillet_FlankWall_R01 is the last feature); the original was never opened"
+ },
+ "h1_as_drawn": {
+  "boss": "Boss-Extrude8 from Sketch10 (Ø16 circle on the plate's z 0 underside, centre part (-8.1149, 21.3320)), 4.2 mm to z -4.2: the cable layer",
+  "cable_loop_seat": "Cut-Revolve2 (Sketch11, 1.5 deep x 3.0 wide, z -3.6..-0.6, floor at r 6.5) revolved round the H1 axis; floor rounds R1.49 in Fillet4",
+  "root": "Fillet_PostRoots R0.5 where the boss meets the plate underside (only on the near side: the plate's own outline is the same R8 arc from -21.8 to 132.1 deg)",
+  "string_side": "the plate (z 0..4.2) carries the string groove (Cut-Sweep2, z 0.6..3.6, floor r 6.5) round the same R8 arc; the string leaves that arc at 86.4 deg (154 gr shot peak), 80.0 (dry fire), 117.0 (latched) [cam_loads.get_load_cases, simulated]",
+  "hole": "Cut-Extrude2 Ø7.0 through (Sketch12 R3.5), R1.0 ends (Fillet1); the fixture pin hole, kept"
+ },
+ "oval_trial": {
+  "stretch_mm": 4.0,
+  "direction_part_deg": 82.0,
+  "edits": [
+   "Sketch10: circle -> stadium (two R8 arcs, centres 4.0 mm apart along part 82 deg, tangent lines), fully defined: R8 (D1), 4.0 (D2), 98 deg to a horizontal construction line (D4, i.e. 82 deg), that line 5.0 (D3), centre from the origin 8.1149 / 21.3320 (D5, D6)",
+   "Cut-Revolve2 suppressed; CutSweep_H1OvalSeat: Sketch11's 1.5 x 3.0 profile swept round Sketch10's stadium (loop seat 240.99 mm3)",
+   "Fillet_H1OvalGroove_R149: R1.49 on the 10 seat floor edges (what Fillet4 did on the round seat)",
+   "Fillet_H1OvalTop_R05: R0.5 on the new inside corner where the extension's top face (z 0) meets the plate's R8 outline wall (2 edges)"
+  ],
+  "rebuild": "0 errors, 0 warnings (whats_wrong empty) after every step",
+  "volume_mm3": 6338.3104,
+  "mass_change_g": 0.275,
+  "step": "docs/fe/inputs/LeftCam_H1oval_L4.step",
+  "max_radius_cable_layer_mm": {"round": 30.85, "oval": 33.83},
+  "faces_tools": [
+   {"face": "stadium boss wall z -4.2..-3.6 and -0.6..0 (flanges)", "tool": "flat end mill, existing profile pass", "setup": "cable side up (-z)", "direction": "tool along part -z, profile round the stadium"},
+   {"face": "loop seat 3.0 x 1.5 with R1.49 floor rounds", "tool": "the full-radius T-cutter (Ø6.4 head, 3.0 thick, 3 mm shank) that cuts the seat today", "setup": "cable side up (-z)", "direction": "plunge outside the cam, feed in, follow the stadium at constant offset (two straights and two arcs), back out"},
+   {"face": "extension top face z 0 (outside the plate outline) and its R0.5 corner at the plate's R8 wall", "tool": "r0.5 corner-radius end mill", "setup": "string side up (+z)", "direction": "tool along part +z down to z 0 outside the plate outline, profile the plate's R8 arc (the same pass that profiles the outline today, now stopping on the extension's top face)"},
+   {"face": "near side (R8 arc 172..352 deg), root R0.5, hole", "tool": "unchanged", "setup": "unchanged", "direction": "unchanged"}
+  ],
+  "saved": "only the scratch copy scratch/sw/LeftCam_H1OVAL.SLDPRT (ignored by git) and the STEP"
+ }
+}

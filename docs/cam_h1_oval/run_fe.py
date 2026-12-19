@@ -55,6 +55,9 @@ LOADS = {
 H_IN = 0.12
 R_BALL, H_BALL = 0.18, 0.06
 SY = 503.0
+# the oval STEP's string groove at part (-31.05, 0.11, 2.47) (R33 side, 30 mm from H1) gave 2 flat tets at h 2.5 on the
+# first try; a local h 0.25 ball there, in both shapes' meshes so the recipe stays identical
+SLIVER_BALL = {"at": part_to_B([-31.054, 0.106, 2.473]).tolist(), "r": 1.0, "h": 0.25}
 
 
 def load_case(tag: str) -> dict:
@@ -135,7 +138,7 @@ def make(name: str, shape: str, lc: dict, balls: list[dict]) -> tuple[dict, np.n
     zax = [0.0, 0.0, 1.0]
     case = dict(name=name, geometry={"py": GEOM, "args": {"step": SHAPES[shape]["step"]}}, material="7075-T6", h=2.5,
                 h_peak=None, curvature=0, second_order_linear=1, high_order_optimize=0,
-                refine=[{"at": p_anchor, "r": 0.08, "h": 0.08}] + balls, fields=mesh_fields(SHAPES[shape]["L"]),
+                refine=[{"at": p_anchor, "r": 0.08, "h": 0.08}, SLIVER_BALL] + balls, fields=mesh_fields(SHAPES[shape]["L"]),
                 fix=cam_loads.build_fix_list(mode="frictionless_pin"), loads=loads,
                 peak_in=[fe.cyl(H1_C_B.tolist(), zax, 8.25, tol=0.4,
                                 box=[[-big, -big, Z_B0 - 0.6], [big, big, Z_B0 + 0.6]])],

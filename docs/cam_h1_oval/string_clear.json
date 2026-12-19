@@ -1,0 +1,141 @@
+{
+ "label": "simulated poses (twin timeline), geometry from the CAD STEPs",
+ "cases": {
+  "round_shot": {
+   "string": {
+    "gap_mm": 0.276,
+    "sample": 865,
+    "phase": "latch",
+    "u": 0.40190476190476193,
+    "cord_pt": [
+     -7.776,
+     29.386,
+     2.219
+    ],
+    "surf_pt": [
+     -7.768,
+     29.324,
+     0.522
+    ]
+   },
+   "cable": {
+    "gap_mm": 24.904,
+    "sample": 1791,
+    "phase": "after_shot",
+    "u": 0.965625,
+    "cord_pt": [
+     -7.525,
+     -5.808,
+     -1.989
+    ],
+    "surf_pt": [
+     -0.375,
+     19.309,
+     -0.366
+    ]
+   }
+  },
+  "round_dry": {
+   "string": {
+    "gap_mm": 0.276,
+    "sample": 865,
+    "phase": "latch",
+    "u": 0.40190476190476193,
+    "cord_pt": [
+     -7.776,
+     29.386,
+     2.219
+    ],
+    "surf_pt": [
+     -7.768,
+     29.324,
+     0.522
+    ]
+   },
+   "cable": {
+    "gap_mm": 24.746,
+    "sample": 1757,
+    "phase": "launch",
+    "u": 0.95,
+    "cord_pt": [
+     -7.338,
+     -5.696,
+     -1.989
+    ],
+    "surf_pt": [
+     -0.375,
+     19.309,
+     -0.366
+    ]
+   }
+  },
+  "oval_shot": {
+   "string": {
+    "gap_mm": 0.246,
+    "sample": 1779,
+    "phase": "launch",
+    "u": 0.9469325153374211,
+    "cord_pt": [
+     -4.446,
+     28.453,
+     2.218
+    ],
+    "surf_pt": [
+     -4.46,
+     28.448,
+     0.55
+    ]
+   },
+   "cable": {
+    "gap_mm": -0.927,
+    "sample": 1791,
+    "phase": "after_shot",
+    "u": 0.965625,
+    "cord_pt": [
+     -6.452,
+     -7.376,
+     -1.989
+    ],
+    "surf_pt": [
+     -6.175,
+     -7.219,
+     -2.09
+    ]
+   }
+  },
+  "oval_dry": {
+   "string": {
+    "gap_mm": 0.247,
+    "sample": 842,
+    "phase": "latch",
+    "u": 0.38,
+    "cord_pt": [
+     -5.862,
+     29.034,
+     2.22
+    ],
+    "surf_pt": [
+     -5.85,
+     29.005,
+     0.55
+    ]
+   },
+   "cable": {
+    "gap_mm": -1.104,
+    "sample": 1757,
+    "phase": "launch",
+    "u": 0.95,
+    "cord_pt": [
+     -6.281,
+     -7.276,
+     -1.989
+    ],
+    "surf_pt": [
+     -6.175,
+     -7.219,
+     -2.09
+    ]
+   }
+  }
+ }
+}

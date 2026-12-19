@@ -1,0 +1,46 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "camh1oval_round_shot_p0": {
+   "slot": "camh1oval_round_shot_p0",
+   "key": "78e01fd097b47a2e",
+   "name": "camh1oval_round_shot_p0",
+   "where": "winder",
+   "peak_vm": 329.36248215802965,
+   "peak_at": [
+    -60.911050777000824,
+    71.06082721915197,
+    23.282745255107912
+   ],
+   "u": 0.6547961871929019,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.025810356961040993,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-19T22:16:32"
+  },
+  "camh1oval_round_shot_p1": {
+   "slot": "camh1oval_round_shot_p1",
+   "key": "275b80fab3c70d4e",
+   "name": "camh1oval_round_shot_p1",
+   "where": "winder",
+   "peak_vm": 335.9526856693667,
+   "peak_at": [
+    -60.6826507062853,
+    71.13213590536017,
+    23.28961279188895
+   ],
+   "u": 0.6678979834381048,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.025958716636965504,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-19T22:22:05"
+  }
+ }
+}

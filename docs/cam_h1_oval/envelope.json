@@ -1,0 +1,25 @@
+{
+ "Load": [
+  {
+   "part": "A. Strings-1/LoadCableP_ext-1",
+   "r_min_mm": 12.0,
+   "gap_to_oval_mm": -21.83,
+   "gap_to_round_mm": -18.85
+  }
+ ],
+ "Preload": [
+  {
+   "part": "A. Strings-1/PreloadCableP_ext-1",
+   "r_min_mm": 12.01,
+   "gap_to_oval_mm": -21.82,
+   "gap_to_round_mm": -18.84
+  },
+  {
+   "part": "A. Strings-1/PreloadPrimaryString_ext-1",
+   "r_min_mm": 12.34,
+   "gap_to_oval_mm": -21.49,
+   "gap_to_round_mm": -18.51
+  }
+ ],
+ "note": "CAD-Z export 2026-12-07 (before the 12-13 cam edit; the parts round the cam are unchanged since, except the Tensioner wing +2.5 mm, not applied in Gabriel's CAD); band z -4.4..0.2 of the cam frame; material with r > 12 mm only; geometric, simulated poses = the CAD's Load / Preload"
+}
