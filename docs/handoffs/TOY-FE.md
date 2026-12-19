@@ -231,10 +231,14 @@ Rework session of 12-18/19 (after the merge with main at 77c49728, LIMB-TWIN). D
 Left (tests only, no code known to be wrong):
 1. `px2_twin/web/3d/test_toy_fe.py` once complete: its Play section (4) has not run on the merged tree yet (sections 1-3
    ran; 3 now passes with the restated bound by the numbers above).
-2. `px2_twin/web/3d/test_fe_tex.py`: was running at the session's end (12 tests passed, the browser self-test still
-   going after 20 min). Its failure in the orchestrator's run (`fe_check.js:1067 attrU of undefined`, frame time 1.27 s
-   with timeline mode only) came from the 10 s wait for the mid plate's field timing out while the merged tree's caches
-   were cold; TOY-FE's code is idle outside Play (`this.live` null).
+2. `px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest` FAILS on the merged tree with warm caches too (12-19
+   01:47, run alone; the file's other 12 tests passed, `test_export_all_idempotent_and_never_solves` 1274 s):
+   `fe_check.js:1067` reads `fdMid.attrU` of undefined, i.e. `fe.data.get(fe.state["SliderBody_MidPlateV2#1"].id)` is
+   empty after section 2's wait (frame_time_off 1.36 s per frame on SwiftShader, before_2 at 30 s). So it is not a cold
+   cache. To find first: does main alone (77c49728) pass this test? TOY-FE's fe_stress.js changes are guarded by
+   `this.live` (null outside Play) plus `shownData()` (new, unused by fe_check); LIMB-TWIN changed the MidPlateV2 field to
+   the 12-17 solve (37470a4b, display mesh, split coarse moving textures). If main fails too, it is not TOY-FE's; if
+   main passes, bisect TOY-FE's fe_stress.js hunks (weakMax's `this.live` read, scaleFor, paint) on this one test.
 3. `px2_twin/web/3d/test_perf.py`: not rerun. Its `pass: false` in the orchestrator's run came with every printed
    counter inside its limit; rerun alone with warm caches first.
 
