@@ -4,7 +4,7 @@ Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). 
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
 
-## Session 19 (2026-12-19, 17:26-): the lug root rounded (R 1.0, the face's foot and outer junction) passes at the stiff Gent end; the six slider plates and the sear drawn on working copies (zero rebuild errors, his 91 files unchanged); read-back FE on the drawn sear owed; latch at the new spring 173 of 300 draws, 0 no-latch
+## Session 19 (2026-12-19, 17:26-): lug root rounded R 1.0 (twin: u 0.71 at Gent stiff 408 N, 1.01 at secant stiff 600 N, converged); six slider plates and the sear drawn on working copies (zero rebuild errors, his 91 files unchanged); the read-back FE peaks on a centre/cheek layer step (singular, not settled): one contour across the layers next; latch at the new spring 173 of 300 draws, 0 no-latch
 
 **Nothing of Gabriel's was saved or changed** (inventory of his 91 CAD files by size, mtime and hash identical before
 and after: `scratch/s19/inv.py`; only SolidWorks lock files `~$` came and went). A. Slider was opened read-only once to
@@ -76,7 +76,23 @@ and the CAD centre layer stands 1.6 mm² proud of the twin's at (−193.64, 17.6
 twin-outline rows of section 1 do not settle the drawn part: section 4 does.
 
 **4. Read-back FE** (`python docs/sear_cad/flatface_fe_s19.py stiff_gent_408,stiff_secant_600`, outlines from the
-drawn copy, layers kept as drawn where they step by more than 0.04 mm, cache tag `s19rb_`): READBACK_ROWS
+drawn copy, layers kept as drawn where they step by more than 0.04 mm, cache tag `s19rb_`):
+
+| read-back case | peak vM (MPa) | at (B, y) | u | convergence | off the layer joint (|y − 3.5| > 0.15) | root fillet zone | bore | key |
+|---|---|---|---|---|---|---|---|---|
+| Gent stiff 111 MPa, 408 N | **488.1** | (−193.56, 19.02), **y 3.50** | 1.32 | +6.9 %, **not converged** (singular edge) | **68.5** at (−193.30, 17.65) | 292.8 at y 3.50 (foot) | 173.8 | 0628486961026c31 |
+| secant stiff 200 MPa, 600 N | not run (stopped: same edge, scales to ~860 MPa) | — | — | — | — | — | — | — |
+
+Labels: simulated (CalculiX C3D10) on measured outlines; field read `scratch/s19/rb_field.py` (local maxima in the
+solved field). **Both peaks sit ON the centre/cheek joint (y 3.50), at places where the two read-back outlines
+differ**: behind the lug the cheek_m stands proud of a cut-back centre layer (outlines up to 0.63 mm apart within 1 mm,
+0.35 mm² of cheek beyond the centre: the peak is where the two outlines cross), and at the face's foot the per-layer
+R 1.0 fillets sit on edges 0.05 mm apart (r 5.323 cheek / 5.346 centre: 0.21 mm² within 1 mm). A sharp re-entrant
+layer step is a singular edge: the number grows with the mesh and is not a design value; 0.15 mm off the joint the same
+zone carries 68.5 MPa. The twin, which made the two layers one contour there, gave 263.8 MPa (u 0.71) for this case.
+**Not settled this session.** The fix is geometric and on the copy (Next steps 1): one contour across both layers in
+the lug zone (the cheek follows the centre's outline behind the lug, or the centre the cheek's, whichever his
+`Cut-LobeStep` / fork slot allow; the foot fillets on one shared edge), then re-read and re-run both cases.
 
 **5. Latch twin at the new spring (s −10.1, latch 43.1 N·mm; rows copied from session 18's worktree w1, resumed
 here; `latch_cad.py run ... 4`, rows in `audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored).** 409 cases: nominal
@@ -2545,10 +2561,22 @@ Part A did not wait for them: the close-stop row is worked both ways above.
 
 ## Next steps
 
-Session 19 (continue). Done: rounded-root FE (R 1.0, `flatface_fe_s18.json` `*_r10`), six plate copies and the sear copy
+Session 19 (continue). **Files outside git** (scratch is ignored): the CAD working copies are in
+`C:\PX2work\wt2\w3\scratch\s19\wc\` (Sear, SliderBody_MidPlateV2, MirrorSliderBody_MidPlateV2, SliderBody_OutPlateV2,
+MirrorSliderBody_OutPlateV2, SliderBody_MidPlate2, SearSpring unchanged; the two Mirror copies reference the copies in
+that folder: copy the folder whole), the inventory script `scratch/s19/inv.py` with `inv_before.json`, the latch rows
+in `C:/PX2work/wt2/w3/audit_out/sear_cad/rows_d2_7075.jsonl` (426 s −10.1 cases at 19:06). Done: rounded-root FE (R 1.0, `flatface_fe_s18.json` `*_r10`), six plate copies and the sear copy
 (`scratch/s19/wc/`, zero errors, his files unchanged), read-back rows (`sear_rb_s19.json`), read-back FE driver
 (`flatface_fe_s19.py`), latch 173 of 300 draws. Left, in order:
-1. **Read-back FE**: `python docs/sear_cad/flatface_fe_s19.py stiff_gent_408,stiff_secant_600` (resumes from
+1. **Make the lug zone one contour across the two layers on the Sear copy, then the read-back FE.** The read-back FE
+   of session 19 peaks on the centre/cheek joint where his two outlines differ (section 4 of session 19): behind the
+   lug (B(−193.56, 19.02) = Sear part (−1.41, −9.51): the cheek proud of a cut-back centre, up to 0.63 mm; checked
+   19:10: it is NOT `Cut-LobeStep` (part x 3.3-7.0, y −1.2..−4.4, the close stop: keep) nor the fork slot, but his
+   `CheekSketch` line part (−0.647, −10.153) -> (−2.024, −8.998) against the centre plate's `Sketch1` outline: make the
+   two one contour in the lug zone, on the copy) and at the foot (per-layer fillets 0.05 mm apart: draw the lug's fillets on one edge through both layers, e.g.
+   by first making the cheek_m follow the centre in the lug zone). Then re-read the faces (`scratch/s19/rb_check.py`
+   pattern: SolidWorks face tessellation -> `docs/sear_cad/sear_rb_s19_outlines.json`) and
+   `python docs/sear_cad/flatface_fe_s19.py stiff_gent_408,stiff_secant_600` (new outlines = new cache key; resumes from
    `scratch/searcad_flatface_fe_s19_ckpt.json` if solved; cache tag `s19rb_`), then the two other cases
    (`stiff_gent_600,stiff_secant_408`). If the peak at the centre/cheek step behind the lug (twin's B(−193.16, 18.44))
    is real on the drawn part and u > 0.85 at the secant stiff end: the simplest fix is geometric, on the copy: let the
