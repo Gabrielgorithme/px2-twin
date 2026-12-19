@@ -215,6 +215,18 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
 
 ## Tests
 
+**Final runs, 12-19 12:42-13:13, on this branch after merging main at ded33971 (TWIN-FE-PICK on main), commit
+18e3b703**, one pytest at a time (`scratch/tests.sh`, logs `scratch/t_test_*.log`), first run, no rerun:
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_toy_fe.py`: 5 passed (6 min).
+- `px2_twin/web/3d/test_perf.py`: 6 passed (5 min).
+- `px2_twin/web/3d/test_fe_tex.py`: 17 passed (16 min, browser self-test included).
+- Twin package (merge conflict resolved in `twin/fe_fields.py`): `tests/test_fe_live.py tests/test_fe_superposition.py
+  tests/test_fe_pick.py -m "not slow"`: 11 passed, 6 deselected.
+The two p2_pick reds of the earlier sessions are gone now that TWIN-FE-PICK is on main.
+
+Earlier runs, kept for the record:
+
 Runs of 12-19 (05:05-06:51), one pytest at a time, on this branch after the merge with main at ce0aebb5 (TOY-POLISH)
 **plus a temporary, uncommitted merge of run2/TWIN-FE-PICK at 08fc8e73** (aborted after; the branch itself does not
 carry TWIN-FE-PICK, which is not on main yet):
@@ -232,6 +244,12 @@ Without TWIN-FE-PICK, `test_perf_harness_desktop_and_phone` and `test_fe_tex_bro
 closing.
 
 ## Next steps
+
+None. TWIN-FE-PICK reached main (ded33971); merged in 18e3b703, one conflict in `px2_twin/twin/fe_fields.py`
+resolved as planned (TOY-FE's two `field_kind` lines, then TWIN-FE-PICK's `if variant:` block and its `acc = ...`
+line; identical to `scratch/fe_fields_merged_TWINFEPICK_830d1835.py`). All targeted tests green (## Tests).
+
+Earlier session notes (history):
 
 Running when the session was stopped (08:49, silent 45 min): only a loop polling `main` for the TWIN-FE-PICK merge;
 no test or computation, nothing to relaunch. TWIN-FE-PICK still not on main at 08:49.
