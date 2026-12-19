@@ -1,0 +1,512 @@
+{
+ "_labels": "room simulated (2D, session 15's read-back plates and environment); law estimate; 98A band sourced / estimate.",
+ "pin_D": [
+  -210.5,
+  12.25
+ ],
+ "spring": {
+  "d": 1.4,
+  "D": 5.6,
+  "n": 3.0,
+  "Rm": 2100.0
+ },
+ "L_leg": 9.4,
+ "bound": {
+  "real_b2.5": {
+   "backer_mm": 2.5,
+   "theta_deg": 130.0,
+   "r1": 6.0,
+   "r2": 9.75,
+   "t_min": 2.8,
+   "t_max": 4.85,
+   "k_of_room": 1.0,
+   "ratio_408_at_42.3_W8.1": 1.41,
+   "ratio_600_at_42.3_W8.1": 1.692,
+   "weaker_at_42.3_W8.1": 1.41,
+   "weaker_at_42.3_W9.85": 1.715,
+   "E_c_for_1.0_W8.1": 30.0,
+   "E_c_for_1.25_W8.1": 37.5
+  },
+  "real_b3.0": {
+   "backer_mm": 3.0,
+   "theta_deg": 130.0,
+   "r1": 6.0,
+   "r2": 10.0,
+   "t_min": 2.3,
+   "t_max": 4.35,
+   "k_of_room": 1.0,
+   "ratio_408_at_42.3_W8.1": 1.251,
+   "ratio_600_at_42.3_W8.1": 1.622,
+   "weaker_at_42.3_W8.1": 1.251,
+   "weaker_at_42.3_W9.85": 1.521,
+   "E_c_for_1.0_W8.1": 33.8,
+   "E_c_for_1.25_W8.1": 42.3
+  },
+  "real_b2.0": {
+   "backer_mm": 2.0,
+   "theta_deg": 132.5,
+   "r1": 5.75,
+   "r2": 9.75,
+   "t_min": 2.75,
+   "t_max": 5.0,
+   "k_of_room": 1.0,
+   "ratio_408_at_42.3_W8.1": 1.593,
+   "ratio_600_at_42.3_W8.1": 1.749,
+   "weaker_at_42.3_W8.1": 1.593,
+   "weaker_at_42.3_W9.85": 1.937,
+   "E_c_for_1.0_W8.1": 26.6,
+   "E_c_for_1.25_W8.1": 33.2
+  }
+ },
+ "blocks": {
+  "real_b2.5": {
+   "r": [
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5,
+    7.75,
+    8.0,
+    8.25,
+    8.5,
+    8.75,
+    9.0,
+    9.25,
+    9.5,
+    9.75
+   ],
+   "t": [
+    2.8,
+    3.0,
+    3.15,
+    3.35,
+    3.55,
+    3.7,
+    3.9,
+    4.05,
+    4.25,
+    4.4,
+    4.6,
+    4.75,
+    4.85,
+    4.65,
+    4.5,
+    4.4
+   ],
+   "backer_mm": 2.5,
+   "soft_gent": {
+    "E_c_MPa": 42.3,
+    "408": {
+     "strain_max": 0.349,
+     "deepest_deg": -42.47,
+     "F_N": 398.3,
+     "M_Nmm": 3131.5,
+     "ratio": 1.313
+    },
+    "600": {
+     "strain_max": 0.46,
+     "deepest_deg": -45.38,
+     "F_N": 524.7,
+     "M_Nmm": 4125.4,
+     "ratio": 1.575
+    }
+   },
+   "nominal_gent": {
+    "E_c_MPa": 66.9,
+    "408": {
+     "strain_max": 0.278,
+     "deepest_deg": -40.6,
+     "F_N": 500.9,
+     "M_Nmm": 3938.2,
+     "ratio": 2.076
+    },
+    "600": {
+     "strain_max": 0.366,
+     "deepest_deg": -42.9,
+     "F_N": 659.9,
+     "M_Nmm": 5188.1,
+     "ratio": 2.491
+    }
+   },
+   "stiff_gent": {
+    "E_c_MPa": 111.0,
+    "408": {
+     "strain_max": 0.216,
+     "deepest_deg": -38.98,
+     "F_N": 645.2,
+     "M_Nmm": 5072.8,
+     "ratio": 3.445
+    },
+    "600": {
+     "strain_max": 0.284,
+     "deepest_deg": -40.76,
+     "F_N": 850.0,
+     "M_Nmm": 6682.7,
+     "ratio": 4.134
+    }
+   },
+   "nominal_secant": {
+    "E_c_MPa": 139.0,
+    "408": {
+     "strain_max": 0.193,
+     "deepest_deg": -38.39,
+     "F_N": 722.0,
+     "M_Nmm": 5676.7,
+     "ratio": 4.313
+    },
+    "600": {
+     "strain_max": 0.254,
+     "deepest_deg": -39.97,
+     "F_N": 951.1,
+     "M_Nmm": 7478.2,
+     "ratio": 5.176
+    }
+   },
+   "stiff_secant": {
+    "E_c_MPa": 200.0,
+    "408": {
+     "strain_max": 0.161,
+     "deepest_deg": -37.56,
+     "F_N": 866.1,
+     "M_Nmm": 6809.3,
+     "ratio": 6.206
+    },
+    "600": {
+     "strain_max": 0.212,
+     "deepest_deg": -38.88,
+     "F_N": 1140.9,
+     "M_Nmm": 8970.3,
+     "ratio": 7.448
+    }
+   }
+  },
+  "real_b3.0": {
+   "r": [
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5,
+    7.75,
+    8.0,
+    8.25,
+    8.5,
+    8.75,
+    9.0,
+    9.25,
+    9.5,
+    9.75,
+    10.0
+   ],
+   "t": [
+    2.3,
+    2.5,
+    2.65,
+    2.85,
+    3.05,
+    3.2,
+    3.4,
+    3.55,
+    3.75,
+    3.9,
+    4.1,
+    4.25,
+    4.35,
+    4.15,
+    4.0,
+    3.9,
+    3.8
+   ],
+   "backer_mm": 3.0,
+   "soft_gent": {
+    "E_c_MPa": 42.3,
+    "408": {
+     "strain_max": 0.37,
+     "deepest_deg": -41.49,
+     "F_N": 439.3,
+     "M_Nmm": 3505.8,
+     "ratio": 1.167
+    },
+    "600": {
+     "strain_max": 0.488,
+     "deepest_deg": -44.08,
+     "F_N": 578.8,
+     "M_Nmm": 4618.5,
+     "ratio": 1.512
+    }
+   },
+   "nominal_gent": {
+    "E_c_MPa": 66.9,
+    "408": {
+     "strain_max": 0.294,
+     "deepest_deg": -39.83,
+     "F_N": 552.5,
+     "M_Nmm": 4408.9,
+     "ratio": 1.845
+    },
+    "600": {
+     "strain_max": 0.388,
+     "deepest_deg": -41.88,
+     "F_N": 727.9,
+     "M_Nmm": 5808.2,
+     "ratio": 2.392
+    }
+   },
+   "stiff_gent": {
+    "E_c_MPa": 111.0,
+    "408": {
+     "strain_max": 0.229,
+     "deepest_deg": -38.38,
+     "F_N": 711.7,
+     "M_Nmm": 5679.2,
+     "ratio": 3.061
+    },
+    "600": {
+     "strain_max": 0.301,
+     "deepest_deg": -39.97,
+     "F_N": 937.5,
+     "M_Nmm": 7481.5,
+     "ratio": 3.969
+    }
+   },
+   "nominal_secant": {
+    "E_c_MPa": 139.0,
+    "408": {
+     "strain_max": 0.204,
+     "deepest_deg": -37.85,
+     "F_N": 796.4,
+     "M_Nmm": 6355.2,
+     "ratio": 3.833
+    },
+    "600": {
+     "strain_max": 0.269,
+     "deepest_deg": -39.27,
+     "F_N": 1049.2,
+     "M_Nmm": 8372.1,
+     "ratio": 4.97
+    }
+   },
+   "stiff_secant": {
+    "E_c_MPa": 200.0,
+    "408": {
+     "strain_max": 0.17,
+     "deepest_deg": -37.11,
+     "F_N": 955.3,
+     "M_Nmm": 7623.2,
+     "ratio": 5.516
+    },
+    "600": {
+     "strain_max": 0.224,
+     "deepest_deg": -38.29,
+     "F_N": 1258.5,
+     "M_Nmm": 10042.5,
+     "ratio": 7.151
+    }
+   }
+  },
+  "real_b2.0": {
+   "r": [
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5,
+    7.75,
+    8.0,
+    8.25,
+    8.5,
+    8.75,
+    9.0,
+    9.25,
+    9.5,
+    9.75
+   ],
+   "t": [
+    2.75,
+    2.9,
+    3.05,
+    3.25,
+    3.4,
+    3.55,
+    3.7,
+    3.85,
+    4.05,
+    4.2,
+    4.35,
+    4.5,
+    4.7,
+    4.85,
+    5.0,
+    4.8,
+    4.6
+   ],
+   "backer_mm": 2.0,
+   "soft_gent": {
+    "E_c_MPa": 42.3,
+    "408": {
+     "strain_max": 0.328,
+     "deepest_deg": -42.29,
+     "F_N": 413.4,
+     "M_Nmm": 3193.2,
+     "ratio": 1.492
+    },
+    "600": {
+     "strain_max": 0.431,
+     "deepest_deg": -45.14,
+     "F_N": 544.7,
+     "M_Nmm": 4206.6,
+     "ratio": 1.638
+    }
+   },
+   "nominal_gent": {
+    "E_c_MPa": 66.9,
+    "408": {
+     "strain_max": 0.26,
+     "deepest_deg": -40.46,
+     "F_N": 520.0,
+     "M_Nmm": 4015.7,
+     "ratio": 2.359
+    },
+    "600": {
+     "strain_max": 0.343,
+     "deepest_deg": -42.71,
+     "F_N": 685.0,
+     "M_Nmm": 5290.2,
+     "ratio": 2.59
+    }
+   },
+   "stiff_gent": {
+    "E_c_MPa": 111.0,
+    "408": {
+     "strain_max": 0.202,
+     "deepest_deg": -38.87,
+     "F_N": 669.7,
+     "M_Nmm": 5172.6,
+     "ratio": 3.914
+    },
+    "600": {
+     "strain_max": 0.266,
+     "deepest_deg": -40.62,
+     "F_N": 882.3,
+     "M_Nmm": 6814.2,
+     "ratio": 4.298
+    }
+   },
+   "nominal_secant": {
+    "E_c_MPa": 139.0,
+    "408": {
+     "strain_max": 0.181,
+     "deepest_deg": -38.29,
+     "F_N": 749.5,
+     "M_Nmm": 5788.4,
+     "ratio": 4.902
+    },
+    "600": {
+     "strain_max": 0.238,
+     "deepest_deg": -39.85,
+     "F_N": 987.3,
+     "M_Nmm": 7625.4,
+     "ratio": 5.382
+    }
+   },
+   "stiff_secant": {
+    "E_c_MPa": 200.0,
+    "408": {
+     "strain_max": 0.151,
+     "deepest_deg": -37.47,
+     "F_N": 899.0,
+     "M_Nmm": 6943.3,
+     "ratio": 7.053
+    },
+    "600": {
+     "strain_max": 0.198,
+     "deepest_deg": -38.77,
+     "F_N": 1184.3,
+     "M_Nmm": 9146.8,
+     "ratio": 7.744
+    }
+   }
+  }
+ },
+ "pick": {
+  "variant": "real_b2.5",
+  "theta_deg": 130.0,
+  "r1": 6.0,
+  "r2": 9.75,
+  "t1": 2.8,
+  "t2": 4.4,
+  "t_profile": [
+   2.8,
+   3.0,
+   3.15,
+   3.35,
+   3.55,
+   3.7,
+   3.9,
+   4.05,
+   4.25,
+   4.4,
+   4.6,
+   4.75,
+   4.85,
+   4.65,
+   4.5,
+   4.4
+  ],
+  "backer_mm": 2.5,
+  "beta_deg": 12.0,
+  "key": "p-210.50_12.25_th130.0_r6.00-9.75",
+  "clear_block_linear_approx": {
+   "tensioner": 1.492,
+   "midarm": 8.707,
+   "trigger_sweep": 3.017,
+   "pin_C": 8.033,
+   "nut_sweep": 5.385,
+   "plates_outside_or_holes": 0.541,
+   "pinD_set": 0.26,
+   "S1_leg_sweep": 0.295,
+   "sear_before_contact": 0.359,
+   "sear_others_at_contact": 0.365
+  },
+  "clear_lug_sweep": {
+   "tensioner": 1.502,
+   "midarm": 7.875,
+   "trigger_sweep": 6.505,
+   "pin_C": 11.783,
+   "nut_sweep": 0.759,
+   "plates_outside_or_holes": 0.0,
+   "pinD_set": 4.576,
+   "S1_leg_sweep": 3.282
+  },
+  "backer_bending_MPa": {
+   "soft_gent": {
+    "408": 135.1,
+    "600": 178.0
+   },
+   "nominal_gent": {
+    "408": 169.9,
+    "600": 223.8
+   },
+   "stiff_gent": {
+    "408": 218.9,
+    "600": 288.3
+   },
+   "nominal_secant": {
+    "408": 244.9,
+    "600": 322.6
+   },
+   "stiff_secant": {
+    "408": 293.8,
+    "600": 387.0
+   }
+  }
+ }
+}

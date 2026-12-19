@@ -1,0 +1,1012 @@
+{
+ "_labels": "room simulated (2D, session 15's read-back environment); law estimate; 98A band sourced / estimate (session 14);\nenergies simulated (TRIG-STOPS2 / SEAR-7075D design energies).",
+ "scan": {
+  "bar": [
+   {
+    "backer": "bar",
+    "theta_deg": 130.0,
+    "r1": 6.0,
+    "r2": 8.5,
+    "t1": 2.25,
+    "t2": 3.25,
+    "beta_deg": 12.0,
+    "cap408_8.1": 184.2,
+    "clear_ok": true,
+    "clear_min": 0.32
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 145.0,
+    "r1": 6.5,
+    "r2": 8.0,
+    "t1": 4.25,
+    "t2": 5.0,
+    "beta_deg": 30.0,
+    "cap408_8.1": 182.6,
+    "clear_ok": true,
+    "clear_min": 0.367
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 140.0,
+    "r1": 6.0,
+    "r2": 7.5,
+    "t1": 4.0,
+    "t2": 5.0,
+    "beta_deg": 25.0,
+    "cap408_8.1": 176.6,
+    "clear_ok": true,
+    "clear_min": 0.37
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 132.5,
+    "r1": 6.0,
+    "r2": 8.5,
+    "t1": 2.25,
+    "t2": 3.0,
+    "beta_deg": 16.0,
+    "cap408_8.1": 171.0,
+    "clear_ok": true,
+    "clear_min": 0.301
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 127.5,
+    "r1": 6.5,
+    "r2": 8.5,
+    "t1": 2.75,
+    "t2": 3.5,
+    "beta_deg": 12.0,
+    "cap408_8.1": 167.3,
+    "clear_ok": true,
+    "clear_min": 0.361
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 130.0,
+    "r1": 6.0,
+    "r2": 8.0,
+    "t1": 2.75,
+    "t2": 3.5,
+    "beta_deg": 12.0,
+    "cap408_8.1": 164.6,
+    "clear_ok": true,
+    "clear_min": 0.33
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 135.0,
+    "r1": 6.0,
+    "r2": 8.5,
+    "t1": 2.0,
+    "t2": 2.75,
+    "beta_deg": 20.0,
+    "cap408_8.1": 158.8,
+    "clear_ok": true,
+    "clear_min": 0.301
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 132.5,
+    "r1": 6.0,
+    "r2": 8.0,
+    "t1": 2.5,
+    "t2": 3.25,
+    "beta_deg": 16.0,
+    "cap408_8.1": 154.2,
+    "clear_ok": true,
+    "clear_min": 0.371
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 137.5,
+    "r1": 6.0,
+    "r2": 8.5,
+    "t1": 1.75,
+    "t2": 2.5,
+    "beta_deg": 20.0,
+    "cap408_8.1": 144.2,
+    "clear_ok": true,
+    "clear_min": 0.319
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 135.0,
+    "r1": 6.0,
+    "r2": 8.0,
+    "t1": 2.25,
+    "t2": 3.0,
+    "beta_deg": 20.0,
+    "cap408_8.1": 143.9,
+    "clear_ok": true,
+    "clear_min": 0.367
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 137.5,
+    "r1": 6.0,
+    "r2": 8.0,
+    "t1": 2.25,
+    "t2": 3.0,
+    "beta_deg": 20.0,
+    "cap408_8.1": 143.9,
+    "clear_ok": true,
+    "clear_min": 0.344
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 140.0,
+    "r1": 6.0,
+    "r2": 8.0,
+    "t1": 2.25,
+    "t2": 3.0,
+    "beta_deg": 25.0,
+    "cap408_8.1": 143.9,
+    "clear_ok": true,
+    "clear_min": 0.318
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 132.5,
+    "r1": 6.5,
+    "r2": 8.5,
+    "t1": 2.25,
+    "t2": 3.0,
+    "beta_deg": 16.0,
+    "cap408_8.1": 140.8,
+    "clear_ok": true,
+    "clear_min": 0.301
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 132.5,
+    "r1": 6.0,
+    "r2": 7.5,
+    "t1": 3.0,
+    "t2": 3.75,
+    "beta_deg": 16.0,
+    "cap408_8.1": 138.8,
+    "clear_ok": true,
+    "clear_min": 0.355
+   },
+   {
+    "backer": "bar",
+    "theta_deg": 135.0,
+    "r1": 6.0,
+    "r2": 7.5,
+    "t1": 3.0,
+    "t2": 3.75,
+    "beta_deg": 20.0,
+    "cap408_8.1": 138.8,
+    "clear_ok": true,
+    "clear_min": 0.345
+   }
+  ],
+  "dowels": [
+   {
+    "backer": "dowels",
+    "theta_deg": 130.0,
+    "r1": 6.0,
+    "r2": 8.0,
+    "t1": 1.5,
+    "t2": 2.0,
+    "beta_deg": 12.0,
+    "cap408_8.1": 95.9,
+    "clear_ok": true,
+    "clear_min": 0.359
+   },
+   {
+    "backer": "dowels",
+    "theta_deg": 130.0,
+    "r1": 6.0,
+    "r2": 8.5,
+    "t1": 1.5,
+    "t2": 1.75,
+    "beta_deg": 12.0,
+    "cap408_8.1": 94.2,
+    "clear_ok": true,
+    "clear_min": 0.359
+   },
+   {
+    "backer": "dowels",
+    "theta_deg": 127.5,
+    "r1": 6.5,
+    "r2": 8.5,
+    "t1": 1.5,
+    "t2": 2.0,
+    "beta_deg": 12.0,
+    "cap408_8.1": 93.8,
+    "clear_ok": true,
+    "clear_min": 0.433
+   },
+   {
+    "backer": "dowels",
+    "theta_deg": 125.0,
+    "r1": 7.0,
+    "r2": 8.5,
+    "t1": 2.0,
+    "t2": 2.25,
+    "beta_deg": 9.0,
+    "cap408_8.1": 81.5,
+    "clear_ok": true,
+    "clear_min": 0.428
+   },
+   {
+    "backer": "dowels",
+    "theta_deg": 127.5,
+    "r1": 6.5,
+    "r2": 8.0,
+    "t1": 2.0,
+    "t2": 2.25,
+    "beta_deg": 12.0,
+    "cap408_8.1": 80.5,
+    "clear_ok": true,
+    "clear_min": 0.433
+   },
+   {
+    "backer": "dowels",
+    "theta_deg": 132.5,
+    "r1": 6.0,
+    "r2": 8.0,
+    "t1": 1.5,
+    "t2": 1.75,
+    "beta_deg": 16.0,
+    "cap408_8.1": 79.2,
+    "clear_ok": true,
+    "clear_min": 0.498
+   },
+   {
+    "backer": "dowels",
+    "theta_deg": 132.5,
+    "r1": 6.0,
+    "r2": 8.5,
+    "t1": 1.5,
+    "t2": 1.5,
+    "beta_deg": 16.0,
+    "cap408_8.1": 75.5,
+    "clear_ok": true,
+    "clear_min": 0.498
+   },
+   {
+    "backer": "dowels",
+    "theta_deg": 127.5,
+    "r1": 7.0,
+    "r2": 8.5,
+    "t1": 1.75,
+    "t2": 2.0,
+    "beta_deg": 12.0,
+    "cap408_8.1": 72.9,
+    "clear_ok": true,
+    "clear_min": 0.433
+   },
+   {
+    "backer": "dowels",
+    "theta_deg": 132.5,
+    "r1": 6.5,
+    "r2": 8.5,
+    "t1": 1.5,
+    "t2": 1.5,
+    "beta_deg": 16.0,
+    "cap408_8.1": 64.4,
+    "clear_ok": true,
+    "clear_min": 0.566
+   },
+   {
+    "backer": "dowels",
+    "theta_deg": 135.0,
+    "r1": 6.0,
+    "r2": 8.0,
+    "t1": 1.5,
+    "t2": 1.5,
+    "beta_deg": 20.0,
+    "cap408_8.1": 63.4,
+    "clear_ok": true,
+    "clear_min": 0.317
+   },
+   {
+    "backer": "dowels",
+    "theta_deg": 135.0,
+    "r1": 6.5,
+    "r2": 8.0,
+    "t1": 1.5,
+    "t2": 1.5,
+    "beta_deg": 20.0,
+    "cap408_8.1": 50.8,
+    "clear_ok": true,
+    "clear_min": 0.367
+   }
+  ]
+ },
+ "best": {
+  "bar": [
+   {
+    "geometry": {
+     "backer": "bar",
+     "theta_deg": 130.0,
+     "r1": 6.0,
+     "r2": 8.5,
+     "t1": 2.25,
+     "t2": 3.25,
+     "beta_deg": 12.0
+    },
+    "W_mm": 8.1,
+    "soft_gent": {
+     "E_c_MPa": 42.3,
+     "ratio_408": 0.747,
+     "ratio_600": 0.968,
+     "408": {
+      "strain_max": 0.4629,
+      "strain_min": 0.454,
+      "deepest_deg": -43.4,
+      "F_N": 392.2,
+      "M_Nmm": 2842.2,
+      "lever_mm": 7.246,
+      "p_max_MPa": 19.58
+     },
+     "600": {
+      "strain_max": 0.6098,
+      "strain_min": 0.5981,
+      "deepest_deg": -46.62,
+      "F_N": 516.7,
+      "M_Nmm": 3744.2,
+      "lever_mm": 7.246,
+      "p_max_MPa": 25.8
+     }
+    },
+    "nominal_gent": {
+     "E_c_MPa": 66.9,
+     "ratio_408": 1.181,
+     "ratio_600": 1.531,
+     "408": {
+      "strain_max": 0.3681,
+      "strain_min": 0.361,
+      "deepest_deg": -41.33,
+      "F_N": 493.3,
+      "M_Nmm": 3574.4,
+      "lever_mm": 7.246,
+      "p_max_MPa": 24.63
+     },
+     "600": {
+      "strain_max": 0.4849,
+      "strain_min": 0.4756,
+      "deepest_deg": -43.88,
+      "F_N": 649.8,
+      "M_Nmm": 4708.7,
+      "lever_mm": 7.246,
+      "p_max_MPa": 32.44
+     }
+    },
+    "stiff_gent": {
+     "E_c_MPa": 111.0,
+     "ratio_408": 1.959,
+     "ratio_600": 2.54,
+     "408": {
+      "strain_max": 0.2858,
+      "strain_min": 0.2803,
+      "deepest_deg": -39.55,
+      "F_N": 635.4,
+      "M_Nmm": 4604.1,
+      "lever_mm": 7.246,
+      "p_max_MPa": 31.72
+     },
+     "600": {
+      "strain_max": 0.3765,
+      "strain_min": 0.3692,
+      "deepest_deg": -41.52,
+      "F_N": 837.1,
+      "M_Nmm": 6065.3,
+      "lever_mm": 7.246,
+      "p_max_MPa": 41.79
+     }
+    },
+    "nominal_secant": {
+     "E_c_MPa": 139.0,
+     "ratio_408": 2.454,
+     "ratio_600": 3.181,
+     "408": {
+      "strain_max": 0.2554,
+      "strain_min": 0.2505,
+      "deepest_deg": -38.9,
+      "F_N": 711.0,
+      "M_Nmm": 5152.2,
+      "lever_mm": 7.246,
+      "p_max_MPa": 35.5
+     },
+     "600": {
+      "strain_max": 0.3364,
+      "strain_min": 0.3299,
+      "deepest_deg": -40.65,
+      "F_N": 936.7,
+      "M_Nmm": 6787.3,
+      "lever_mm": 7.246,
+      "p_max_MPa": 46.76
+     }
+    },
+    "stiff_secant": {
+     "E_c_MPa": 200.0,
+     "ratio_408": 3.53,
+     "ratio_600": 4.577,
+     "408": {
+      "strain_max": 0.2129,
+      "strain_min": 0.2088,
+      "deepest_deg": -37.98,
+      "F_N": 852.9,
+      "M_Nmm": 6180.2,
+      "lever_mm": 7.246,
+      "p_max_MPa": 42.58
+     },
+     "600": {
+      "strain_max": 0.2805,
+      "strain_min": 0.2751,
+      "deepest_deg": -39.44,
+      "F_N": 1123.6,
+      "M_Nmm": 8141.5,
+      "lever_mm": 7.246,
+      "p_max_MPa": 56.09
+     }
+    }
+   },
+   {
+    "geometry": {
+     "backer": "bar",
+     "theta_deg": 130.0,
+     "r1": 6.0,
+     "r2": 8.5,
+     "t1": 2.25,
+     "t2": 3.25,
+     "beta_deg": 12.0
+    },
+    "W_mm": 9.85,
+    "soft_gent": {
+     "E_c_MPa": 42.3,
+     "ratio_408": 0.908,
+     "ratio_600": 1.177,
+     "408": {
+      "strain_max": 0.4198,
+      "strain_min": 0.4117,
+      "deepest_deg": -42.46,
+      "F_N": 432.5,
+      "M_Nmm": 3134.2,
+      "lever_mm": 7.246,
+      "p_max_MPa": 17.76
+     },
+     "600": {
+      "strain_max": 0.553,
+      "strain_min": 0.5424,
+      "deepest_deg": -45.37,
+      "F_N": 569.8,
+      "M_Nmm": 4128.9,
+      "lever_mm": 7.246,
+      "p_max_MPa": 23.39
+     }
+    },
+    "nominal_gent": {
+     "E_c_MPa": 66.9,
+     "ratio_408": 1.436,
+     "ratio_600": 1.862,
+     "408": {
+      "strain_max": 0.3338,
+      "strain_min": 0.3274,
+      "deepest_deg": -40.59,
+      "F_N": 544.0,
+      "M_Nmm": 3941.6,
+      "lever_mm": 7.246,
+      "p_max_MPa": 22.33
+     },
+     "600": {
+      "strain_max": 0.4397,
+      "strain_min": 0.4313,
+      "deepest_deg": -42.89,
+      "F_N": 716.6,
+      "M_Nmm": 5192.5,
+      "lever_mm": 7.246,
+      "p_max_MPa": 29.42
+     }
+    },
+    "stiff_gent": {
+     "E_c_MPa": 111.0,
+     "ratio_408": 2.383,
+     "ratio_600": 3.089,
+     "408": {
+      "strain_max": 0.2591,
+      "strain_min": 0.2542,
+      "deepest_deg": -38.98,
+      "F_N": 700.7,
+      "M_Nmm": 5077.2,
+      "lever_mm": 7.246,
+      "p_max_MPa": 28.76
+     },
+     "600": {
+      "strain_max": 0.3414,
+      "strain_min": 0.3348,
+      "deepest_deg": -40.76,
+      "F_N": 923.1,
+      "M_Nmm": 6688.5,
+      "lever_mm": 7.246,
+      "p_max_MPa": 37.89
+     }
+    },
+    "nominal_secant": {
+     "E_c_MPa": 139.0,
+     "ratio_408": 2.984,
+     "ratio_600": 3.868,
+     "408": {
+      "strain_max": 0.2316,
+      "strain_min": 0.2271,
+      "deepest_deg": -38.38,
+      "F_N": 784.1,
+      "M_Nmm": 5681.6,
+      "lever_mm": 7.246,
+      "p_max_MPa": 32.19
+     },
+     "600": {
+      "strain_max": 0.3051,
+      "strain_min": 0.2992,
+      "deepest_deg": -39.97,
+      "F_N": 1032.9,
+      "M_Nmm": 7484.7,
+      "lever_mm": 7.246,
+      "p_max_MPa": 42.4
+     }
+    },
+    "stiff_secant": {
+     "E_c_MPa": 200.0,
+     "ratio_408": 4.293,
+     "ratio_600": 5.566,
+     "408": {
+      "strain_max": 0.1931,
+      "strain_min": 0.1893,
+      "deepest_deg": -37.55,
+      "F_N": 940.5,
+      "M_Nmm": 6815.1,
+      "lever_mm": 7.246,
+      "p_max_MPa": 38.61
+     },
+     "600": {
+      "strain_max": 0.2543,
+      "strain_min": 0.2494,
+      "deepest_deg": -38.87,
+      "F_N": 1239.0,
+      "M_Nmm": 8978.0,
+      "lever_mm": 7.246,
+      "p_max_MPa": 50.86
+     }
+    }
+   }
+  ],
+  "dowels": [
+   {
+    "geometry": {
+     "backer": "dowels",
+     "theta_deg": 130.0,
+     "r1": 6.0,
+     "r2": 8.0,
+     "t1": 1.5,
+     "t2": 2.0,
+     "beta_deg": 12.0
+    },
+    "W_mm": 8.1,
+    "soft_gent": {
+     "E_c_MPa": 42.3,
+     "ratio_408": 0.389,
+     "ratio_600": 0.504,
+     "408": {
+      "strain_max": 0.6414,
+      "strain_min": 0.6414,
+      "deepest_deg": -42.63,
+      "F_N": 439.5,
+      "M_Nmm": 3076.8,
+      "lever_mm": 7.0,
+      "p_max_MPa": 27.13
+     },
+     "600": {
+      "strain_max": 0.845,
+      "strain_min": 0.845,
+      "deepest_deg": -45.6,
+      "F_N": 579.0,
+      "M_Nmm": 4053.3,
+      "lever_mm": 7.0,
+      "p_max_MPa": 35.74
+     }
+    },
+    "nominal_gent": {
+     "E_c_MPa": 66.9,
+     "ratio_408": 0.615,
+     "ratio_600": 0.797,
+     "408": {
+      "strain_max": 0.51,
+      "strain_min": 0.51,
+      "deepest_deg": -40.73,
+      "F_N": 552.8,
+      "M_Nmm": 3869.4,
+      "lever_mm": 7.0,
+      "p_max_MPa": 34.12
+     },
+     "600": {
+      "strain_max": 0.6719,
+      "strain_min": 0.6719,
+      "deepest_deg": -43.07,
+      "F_N": 728.2,
+      "M_Nmm": 5097.4,
+      "lever_mm": 7.0,
+      "p_max_MPa": 44.95
+     }
+    },
+    "stiff_gent": {
+     "E_c_MPa": 111.0,
+     "ratio_408": 1.02,
+     "ratio_600": 1.323,
+     "408": {
+      "strain_max": 0.396,
+      "strain_min": 0.396,
+      "deepest_deg": -39.08,
+      "F_N": 712.0,
+      "M_Nmm": 4984.2,
+      "lever_mm": 7.0,
+      "p_max_MPa": 43.95
+     },
+     "600": {
+      "strain_max": 0.5216,
+      "strain_min": 0.5216,
+      "deepest_deg": -40.89,
+      "F_N": 938.0,
+      "M_Nmm": 6566.0,
+      "lever_mm": 7.0,
+      "p_max_MPa": 57.9
+     }
+    },
+    "nominal_secant": {
+     "E_c_MPa": 139.0,
+     "ratio_408": 1.278,
+     "ratio_600": 1.657,
+     "408": {
+      "strain_max": 0.3538,
+      "strain_min": 0.3538,
+      "deepest_deg": -38.48,
+      "F_N": 796.8,
+      "M_Nmm": 5577.5,
+      "lever_mm": 7.0,
+      "p_max_MPa": 49.18
+     },
+     "600": {
+      "strain_max": 0.4661,
+      "strain_min": 0.4661,
+      "deepest_deg": -40.09,
+      "F_N": 1049.7,
+      "M_Nmm": 7347.6,
+      "lever_mm": 7.0,
+      "p_max_MPa": 64.79
+     }
+    },
+    "stiff_secant": {
+     "E_c_MPa": 200.0,
+     "ratio_408": 1.839,
+     "ratio_600": 2.384,
+     "408": {
+      "strain_max": 0.295,
+      "strain_min": 0.295,
+      "deepest_deg": -37.63,
+      "F_N": 955.8,
+      "M_Nmm": 6690.3,
+      "lever_mm": 7.0,
+      "p_max_MPa": 59.0
+     },
+     "600": {
+      "strain_max": 0.3886,
+      "strain_min": 0.3886,
+      "deepest_deg": -38.98,
+      "F_N": 1259.1,
+      "M_Nmm": 8813.6,
+      "lever_mm": 7.0,
+      "p_max_MPa": 77.72
+     }
+    }
+   },
+   {
+    "geometry": {
+     "backer": "dowels",
+     "theta_deg": 130.0,
+     "r1": 6.0,
+     "r2": 8.0,
+     "t1": 1.5,
+     "t2": 2.0,
+     "beta_deg": 12.0
+    },
+    "W_mm": 9.85,
+    "soft_gent": {
+     "E_c_MPa": 42.3,
+     "ratio_408": 0.473,
+     "ratio_600": 0.613,
+     "408": {
+      "strain_max": 0.5817,
+      "strain_min": 0.5817,
+      "deepest_deg": -41.76,
+      "F_N": 484.7,
+      "M_Nmm": 3392.9,
+      "lever_mm": 7.0,
+      "p_max_MPa": 24.6
+     },
+     "600": {
+      "strain_max": 0.7663,
+      "strain_min": 0.7663,
+      "deepest_deg": -44.44,
+      "F_N": 638.5,
+      "M_Nmm": 4469.7,
+      "lever_mm": 7.0,
+      "p_max_MPa": 32.41
+     }
+    },
+    "nominal_gent": {
+     "E_c_MPa": 66.9,
+     "ratio_408": 0.748,
+     "ratio_600": 0.97,
+     "408": {
+      "strain_max": 0.4625,
+      "strain_min": 0.4625,
+      "deepest_deg": -40.04,
+      "F_N": 609.6,
+      "M_Nmm": 4267.0,
+      "lever_mm": 7.0,
+      "p_max_MPa": 30.94
+     },
+     "600": {
+      "strain_max": 0.6093,
+      "strain_min": 0.6093,
+      "deepest_deg": -42.16,
+      "F_N": 803.0,
+      "M_Nmm": 5621.1,
+      "lever_mm": 7.0,
+      "p_max_MPa": 40.76
+     }
+    },
+    "stiff_gent": {
+     "E_c_MPa": 111.0,
+     "ratio_408": 1.241,
+     "ratio_600": 1.609,
+     "408": {
+      "strain_max": 0.3591,
+      "strain_min": 0.3591,
+      "deepest_deg": -38.55,
+      "F_N": 785.2,
+      "M_Nmm": 5496.3,
+      "lever_mm": 7.0,
+      "p_max_MPa": 39.86
+     },
+     "600": {
+      "strain_max": 0.473,
+      "strain_min": 0.473,
+      "deepest_deg": -40.19,
+      "F_N": 1034.4,
+      "M_Nmm": 7240.6,
+      "lever_mm": 7.0,
+      "p_max_MPa": 52.51
+     }
+    },
+    "nominal_secant": {
+     "E_c_MPa": 139.0,
+     "ratio_408": 1.554,
+     "ratio_600": 2.015,
+     "408": {
+      "strain_max": 0.3209,
+      "strain_min": 0.3209,
+      "deepest_deg": -38.0,
+      "F_N": 878.6,
+      "M_Nmm": 6150.5,
+      "lever_mm": 7.0,
+      "p_max_MPa": 44.6
+     },
+     "600": {
+      "strain_max": 0.4227,
+      "strain_min": 0.4227,
+      "deepest_deg": -39.47,
+      "F_N": 1157.5,
+      "M_Nmm": 8102.5,
+      "lever_mm": 7.0,
+      "p_max_MPa": 58.76
+     }
+    },
+    "stiff_secant": {
+     "E_c_MPa": 200.0,
+     "ratio_408": 2.236,
+     "ratio_600": 2.899,
+     "408": {
+      "strain_max": 0.2675,
+      "strain_min": 0.2675,
+      "deepest_deg": -37.23,
+      "F_N": 1054.0,
+      "M_Nmm": 7377.7,
+      "lever_mm": 7.0,
+      "p_max_MPa": 53.5
+     },
+     "600": {
+      "strain_max": 0.3524,
+      "strain_min": 0.3524,
+      "deepest_deg": -38.45,
+      "F_N": 1388.4,
+      "M_Nmm": 9719.1,
+      "lever_mm": 7.0,
+      "p_max_MPa": 70.48
+     }
+    }
+   }
+  ]
+ },
+ "bound": {
+  "real_b1.5": {
+   "backer_mm": 1.5,
+   "theta_deg": 127.5,
+   "r1": 6.25,
+   "r2": 9.5,
+   "t_min": 3.45,
+   "t_max": 5.6,
+   "k_of_room": 1.0,
+   "ratio_408_at_42.3_W8.1": 0.838,
+   "ratio_600_at_42.3_W8.1": 1.086,
+   "weaker_at_42.3_W8.1": 0.838,
+   "weaker_at_42.3_W9.85": 1.019,
+   "E_c_for_1.0_W8.1": 50.5,
+   "E_c_for_1.25_W8.1": 63.1
+  },
+  "real_b2.0": {
+   "backer_mm": 2.0,
+   "theta_deg": 147.5,
+   "r1": 6.5,
+   "r2": 8.25,
+   "t_min": 3.56,
+   "t_max": 3.87,
+   "k_of_room": 0.9,
+   "ratio_408_at_42.3_W8.1": 0.727,
+   "ratio_600_at_42.3_W8.1": 0.807,
+   "weaker_at_42.3_W8.1": 0.727,
+   "weaker_at_42.3_W9.85": 0.884,
+   "E_c_for_1.0_W8.1": 58.2,
+   "E_c_for_1.25_W8.1": 72.7
+  },
+  "real_b2.5": {
+   "backer_mm": 2.5,
+   "theta_deg": 147.5,
+   "r1": 6.5,
+   "r2": 8.25,
+   "t_min": 3.45,
+   "t_max": 3.8,
+   "k_of_room": 1.0,
+   "ratio_408_at_42.3_W8.1": 0.719,
+   "ratio_600_at_42.3_W8.1": 0.828,
+   "weaker_at_42.3_W8.1": 0.719,
+   "weaker_at_42.3_W9.85": 0.874,
+   "E_c_for_1.0_W8.1": 58.8,
+   "E_c_for_1.25_W8.1": 73.6
+  },
+  "real_b3.0": {
+   "backer_mm": 3.0,
+   "theta_deg": 145.0,
+   "r1": 6.25,
+   "r2": 8.0,
+   "t_min": 3.2,
+   "t_max": 3.7,
+   "k_of_room": 1.0,
+   "ratio_408_at_42.3_W8.1": 0.696,
+   "ratio_600_at_42.3_W8.1": 0.811,
+   "weaker_at_42.3_W8.1": 0.696,
+   "weaker_at_42.3_W9.85": 0.846,
+   "E_c_for_1.0_W8.1": 60.8,
+   "E_c_for_1.25_W8.1": 76.0
+  },
+  "s16_relaxed_b1.5": {
+   "backer_mm": 1.5,
+   "theta_deg": 125.0,
+   "r1": 6.25,
+   "r2": 9.25,
+   "t_min": 3.85,
+   "t_max": 5.35,
+   "k_of_room": 1.0,
+   "ratio_408_at_42.3_W8.1": 0.916,
+   "ratio_600_at_42.3_W8.1": 1.187,
+   "weaker_at_42.3_W8.1": 0.916,
+   "weaker_at_42.3_W9.85": 1.114,
+   "E_c_for_1.0_W8.1": 46.2,
+   "E_c_for_1.25_W8.1": 57.7
+  }
+ },
+ "pick": {
+  "backer": "bar",
+  "theta_deg": 130.0,
+  "r1": 6.0,
+  "r2": 8.5,
+  "t1": 2.25,
+  "t2": 3.25,
+  "beta_deg": 12.0
+ },
+ "bar_1.5_bending_MPa": {
+  "soft_gent": {
+   "408": 395.9,
+   "600": 521.6,
+   "limit_408_600": [
+    369.8,
+    460.0
+   ]
+  },
+  "nominal_gent": {
+   "408": 498.0,
+   "600": 656.0,
+   "limit_408_600": [
+    369.8,
+    460.0
+   ]
+  },
+  "stiff_gent": {
+   "408": 641.5,
+   "600": 845.1,
+   "limit_408_600": [
+    369.8,
+    460.0
+   ]
+  },
+  "nominal_secant": {
+   "408": 717.8,
+   "600": 945.6,
+   "limit_408_600": [
+    369.8,
+    460.0
+   ]
+  },
+  "stiff_secant": {
+   "408": 861.0,
+   "600": 1134.3,
+   "limit_408_600": [
+    369.8,
+    460.0
+   ]
+  }
+ },
+ "bar_2.5_bending_MPa": {
+  "soft_gent": {
+   "408": 124.7,
+   "600": 164.3
+  },
+  "nominal_gent": {
+   "408": 156.9,
+   "600": 206.6
+  },
+  "stiff_gent": {
+   "408": 202.1,
+   "600": 266.2
+  },
+  "nominal_secant": {
+   "408": 226.1,
+   "600": 297.9
+  },
+  "stiff_secant": {
+   "408": 271.2,
+   "600": 357.3
+  }
+ },
+ "card_rows": [
+  {
+   "label": "today's round sleeve + 98A\n(ring law, session 14; estimate)",
+   "r408": 0.92,
+   "r600": 1.2
+  },
+  {
+   "label": "session 16 ideal flat stop\n(over-generous, see text)",
+   "r408": 0.916,
+   "r600": 1.187
+  },
+  {
+   "label": "best flat stop, real clearances,\nany block shape, 2.5 mm backer",
+   "r408": 0.719,
+   "r600": 0.828
+  },
+  {
+   "label": "drawn flat block + 1.5 mm bar\n(bar would bend: 396 MPa > 370)",
+   "r408": 0.747,
+   "r600": 0.968
+  },
+  {
+   "label": "drawn flat block + two stock\n3 mm dowels",
+   "r408": 0.389,
+   "r600": 0.504
+  }
+ ]
+}

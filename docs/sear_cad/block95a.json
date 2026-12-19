@@ -1,0 +1,14 @@
+{
+ "_labels": "geometry simulated (2D, Run 1 environment, to be re-read from Gabriel's CAD); law estimate; E_c band from\ntpu95a_band.json (sourced datasheets, assumed spread, estimated calibration); tooth rate simulated (0.4592 MPa/N).",
+ "force_dir_deg": 35.1,
+ "today_54.3": {
+  "deepest_deg": -39.4,
+  "strain": 0.369,
+  "F_N": 685.7,
+  "dowel_MPa": 514.1,
+  "arm_mm": 7.943,
+  "margin_to_reach_deg": 9.1
+ },
+ "candidates_top": [],
+ "rows": {}
+}

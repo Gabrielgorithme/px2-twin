@@ -1,0 +1,493 @@
+{
+ "_labels": "his outline read from the CAD (Sketch1, 12-18); hook geometry simulated (hook.py sizing); clearances simulated (2D sweeps, hook.py's cached forbidden regions)",
+ "frame": {
+  "PHI_deg": 1.5345558350306845,
+  "T_B": [
+   -215.89,
+   6.0
+  ],
+  "map": "B = T + Rot(PHI) (x_m, -y_m); TriggerLeft model coords (mm), part z = B y - 5.25"
+ },
+ "his_vertices_model": {
+  "V1": [
+   7.437537,
+   16.995271
+  ],
+  "V2": [
+   17.927366,
+   11.596228
+  ],
+  "replaced_segment": "Line(5,7) id [5, 7] of Sketch1"
+ },
+ "sketch1_loop": [
+  {
+   "t": "line",
+   "tag": "sketch1: belly bottom (from his vertex V1)",
+   "p0": [
+    7.437537,
+    16.995271
+   ],
+   "p1": [
+    32.09355706082034,
+    22.19215900376516
+   ]
+  },
+  {
+   "t": "line",
+   "tag": "sketch1: belly drop 2.0",
+   "p0": [
+    32.09355706082034,
+    22.19215900376516
+   ],
+   "p1": [
+    32.14711676069177,
+    20.192876292753613
+   ]
+  },
+  {
+   "t": "arc",
+   "tag": "sketch1: backing R37.963",
+   "c": [
+    0.0,
+    0.0
+   ],
+   "R": 37.963,
+   "a0_deg": 32.13455583503069,
+   "a1_deg": 2.5945558350306843,
+   "p0": [
+    32.14711676069176,
+    20.192876292753617
+   ],
+   "p1": [
+    37.92408320273996,
+    1.7185116326802017
+   ],
+   "ccw": false
+  },
+  {
+   "t": "line",
+   "tag": "sketch1: radial end",
+   "p0": [
+    37.92408320273996,
+    1.7185116326802017
+   ],
+   "p1": [
+    26.13617967055516,
+    1.1843484404765723
+   ]
+  },
+  {
+   "t": "arc",
+   "tag": "sketch1: lip face R26.163",
+   "c": [
+    0.0,
+    0.0
+   ],
+   "R": 26.163,
+   "a0_deg": 2.5945558350306843,
+   "a1_deg": 32.13455583503069,
+   "p0": [
+    26.13617967055516,
+    1.1843484404765723
+   ],
+   "p1": [
+    22.154861728787992,
+    13.916345453397067
+   ],
+   "ccw": true
+  },
+  {
+   "t": "line",
+   "tag": "sketch1: radial end psi -30.60 (R_lip to R_s)",
+   "p0": [
+    22.15486172878798,
+    13.916345453397065
+   ],
+   "p1": [
+    21.13870020011982,
+    13.278054181598094
+   ]
+  },
+  {
+   "t": "line",
+   "tag": "sketch1: channel low inner corner to belly top",
+   "p0": [
+    21.13870020011982,
+    13.278054181598094
+   ],
+   "p1": [
+    21.157638933061897,
+    12.57110695391682
+   ]
+  },
+  {
+   "t": "line",
+   "tag": "sketch1: hook inner edge to his vertex V2 (new)",
+   "p0": [
+    21.157638933061897,
+    12.57110695391682
+   ],
+   "p1": [
+    17.927366,
+    11.596228
+   ]
+  }
+ ],
+ "cheek_band_loop_kept": [
+  {
+   "t": "line",
+   "tag": "cheek band kept: belly bottom (from his vertex V1)",
+   "p0": [
+    7.437537,
+    16.995271
+   ],
+   "p1": [
+    32.09355706082034,
+    22.19215900376516
+   ]
+  },
+  {
+   "t": "line",
+   "tag": "cheek band kept: belly drop 2.0",
+   "p0": [
+    32.09355706082034,
+    22.19215900376516
+   ],
+   "p1": [
+    32.14711676069177,
+    20.192876292753613
+   ]
+  },
+  {
+   "t": "arc",
+   "tag": "cheek band kept: backing R37.963",
+   "c": [
+    0.0,
+    0.0
+   ],
+   "R": 37.963,
+   "a0_deg": 32.13455583503069,
+   "a1_deg": 17.134555835030685,
+   "p0": [
+    32.14711676069176,
+    20.192876292753617
+   ],
+   "p1": [
+    36.27803127984617,
+    11.18453465542949
+   ],
+   "ccw": false
+  },
+  {
+   "t": "line",
+   "tag": "cheek band kept: radial end",
+   "p0": [
+    36.27803127984617,
+    11.18453465542949
+   ],
+   "p1": [
+    25.00176836326463,
+    7.708057323973388
+   ]
+  },
+  {
+   "t": "arc",
+   "tag": "cheek band kept: lip face R26.163",
+   "c": [
+    0.0,
+    0.0
+   ],
+   "R": 26.163,
+   "a0_deg": 17.134555835030685,
+   "a1_deg": 32.13455583503069,
+   "p0": [
+    25.00176836326463,
+    7.708057323973388
+   ],
+   "p1": [
+    22.154861728787992,
+    13.916345453397067
+   ],
+   "ccw": true
+  },
+  {
+   "t": "line",
+   "tag": "cheek band kept: radial end psi -30.60 (R_lip to R_s)",
+   "p0": [
+    22.15486172878798,
+    13.916345453397065
+   ],
+   "p1": [
+    21.13870020011982,
+    13.278054181598094
+   ]
+  },
+  {
+   "t": "line",
+   "tag": "cheek band kept: channel low inner corner to belly top",
+   "p0": [
+    21.13870020011982,
+    13.278054181598094
+   ],
+   "p1": [
+    21.157638933061897,
+    12.57110695391682
+   ]
+  },
+  {
+   "t": "line",
+   "tag": "cheek band kept: hook inner edge to his vertex V2 (new)",
+   "p0": [
+    21.157638933061897,
+    12.57110695391682
+   ],
+   "p1": [
+    17.927366,
+    11.596228
+   ]
+  }
+ ],
+ "pocket": [
+  {
+   "t": "arc",
+   "tag": "pocket: inner R24.963",
+   "c": [
+    0.0,
+    0.0
+   ],
+   "R": 24.963,
+   "a0_deg": 6.848418581565899,
+   "a1_deg": 27.880693088495473,
+   "p0": [
+    24.78489135830328,
+    2.9766641323977785
+   ],
+   "p1": [
+    22.065376285304403,
+    11.673497264655781
+   ],
+   "ccw": true
+  },
+  {
+   "t": "arc",
+   "tag": "pocket: end R2.0 (low end, psi -30.6)",
+   "c": [
+    23.833222800971946,
+    12.608761236506583
+   ],
+   "R": 2.0,
+   "a0_deg": 27.880693088495473,
+   "a1_deg": 207.88069308849546,
+   "p0": [
+    25.601069316639485,
+    13.544025208357384
+   ],
+   "p1": [
+    22.065376285304406,
+    11.673497264655781
+   ],
+   "ccw": true
+  },
+  {
+   "t": "arc",
+   "tag": "pocket: floor R28.963",
+   "c": [
+    0.0,
+    0.0
+   ],
+   "R": 28.963,
+   "a0_deg": 27.880693088495473,
+   "a1_deg": 6.848418581565899,
+   "p0": [
+    25.601069316639485,
+    13.544025208357384
+   ],
+   "p1": [
+    28.756351736992265,
+    3.4536363124078377
+   ],
+   "ccw": false
+  },
+  {
+   "t": "arc",
+   "tag": "pocket: end R2.0 (high end, psi -1.06)",
+   "c": [
+    26.770621547647774,
+    3.215150222402808
+   ],
+   "R": 2.0,
+   "a0_deg": 186.8484185815659,
+   "a1_deg": 366.8484185815659,
+   "p0": [
+    24.784891358303284,
+    2.9766641323977785
+   ],
+   "p1": [
+    28.756351736992265,
+    3.4536363124078386
+   ],
+   "ccw": true
+  }
+ ],
+ "cheek_cut_model_deg": 17.134555835030685,
+ "fillet_R_mm": 1.5,
+ "fillet_vertices_model": {
+  "V1": [
+   7.437537,
+   16.995271
+  ],
+  "V2": [
+   17.927366,
+   11.596228
+  ],
+  "lip0": [
+   22.15486172878798,
+   13.916345453397065
+  ],
+  "outer0": [
+   32.14711676069177,
+   20.192876292753613
+  ]
+ },
+ "z_bands_model": {
+  "centre": [
+   -5.25,
+   -1.75
+  ],
+  "cheek": [
+   -1.75,
+   0.0
+  ],
+  "pocket": [
+   -5.25,
+   -1.75
+  ]
+ },
+ "area_added_mm2": {
+  "centre band z -5.25..-1.75 (metal, pocket removed)": 279.76,
+  "cheek band z -1.75..0": 211.72,
+  "pocket": 39.09
+ },
+ "volume_added_mm3_est": 1349.7,
+ "clearances_mm": {
+  "centre_plate_S1": {
+   "s9": 3.718,
+   "hook.json": 3.5,
+   "change": 0.218,
+   "s9_possible_states_only": null
+  },
+  "cheeks_S1": {
+   "s9": 5.398,
+   "hook.json": 3.687,
+   "change": 1.711,
+   "s9_possible_states_only": null
+  },
+  "centre_plate_S2": {
+   "s9": 3.637,
+   "hook.json": 2.437,
+   "change": 1.2,
+   "s9_possible_states_only": null
+  },
+  "cheeks_S2": {
+   "s9": 1.538,
+   "hook.json": 2.303,
+   "change": -0.765,
+   "s9_possible_states_only": null
+  },
+  "centre_plate_S3": {
+   "s9": 2.04,
+   "hook.json": 0.84,
+   "change": 1.2,
+   "s9_possible_states_only": null
+  },
+  "cheeks_S3": {
+   "s9": 1.068,
+   "hook.json": 1.068,
+   "change": 0.0,
+   "s9_possible_states_only": null
+  },
+  "bush_S1": {
+   "s9": 3.898,
+   "hook.json": 3.68,
+   "change": 0.218,
+   "s9_possible_states_only": {
+    "min_mm": 3.898,
+    "states": 924,
+    "possible": 859
+   }
+  },
+  "bush_S2": {
+   "s9": 0.038,
+   "hook.json": 0.607,
+   "change": -0.569,
+   "s9_possible_states_only": {
+    "min_mm": 3.452,
+    "states": 1752,
+    "possible": 307
+   }
+  },
+  "bush_S3_before_contact": {
+   "s9": 0.148,
+   "hook.json": 0.148,
+   "change": 0.0,
+   "s9_possible_states_only": {
+    "min_mm": 3.517,
+    "states": 2028,
+    "possible": 493
+   }
+  },
+  "bush_open_rest_any_trigger": {
+   "s9": 0.11,
+   "hook.json": 0.537,
+   "change": -0.427,
+   "s9_possible_states_only": {
+    "min_mm": 0.537,
+    "states": 84,
+    "possible": 23
+   }
+  },
+  "env_tensioner": {
+   "s9": 17.817,
+   "hook.json": 17.769,
+   "change": 0.048,
+   "s9_possible_states_only": null
+  },
+  "env_pin_C": {
+   "s9": 23.822,
+   "hook.json": 23.664,
+   "change": 0.158,
+   "s9_possible_states_only": null
+  },
+  "env_nut_sweep": {
+   "s9": 2.311,
+   "hook.json": 2.311,
+   "change": 0.0,
+   "s9_possible_states_only": null
+  },
+  "env_spring_coil": {
+   "s9": 16.046,
+   "hook.json": 15.93,
+   "change": 0.116,
+   "s9_possible_states_only": null
+  },
+  "env_spring_leg_sweep": {
+   "s9": 10.546,
+   "hook.json": 10.429,
+   "change": 0.117,
+   "s9_possible_states_only": null
+  },
+  "env_close_stop_dowel": {
+   "s9": 13.178,
+   "hook.json": 12.927,
+   "change": 0.251,
+   "s9_possible_states_only": null
+  }
+ },
+ "min_clearance_mm_twin_states": 0.038,
+ "min_clearance_mm": 0.537,
+ "clearance_rule": "0.2 mm running clearance (hook.py CLEAR); bush rows on physically possible states",
+ "vs_partb_geom": {
+  "arm_top -> V2 (mm)": 2.415,
+  "arm_low -> V1 (mm)": 0.01
+ }
+}

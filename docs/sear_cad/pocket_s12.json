@@ -1,0 +1,153 @@
+{
+ "_labels": "geometry measured (CAD read-back 12-19, A. Slider read-only); forces simulated (R2 law); bearing hand; allowable 250 MPa assumed (SEAR-7075C)",
+ "plate": "MirrorSliderBody_MidPlateV2-2 (the -y mid plate), face y -5.50, 2.0 mm thick there",
+ "od_axis_B": [
+  -202.1848,
+  13.9337
+ ],
+ "dowel_B": [
+  -202.5,
+  14.18
+ ],
+ "pocket": {
+  "dia_mm": 6.6,
+  "depth_mm": 0.5,
+  "centre": "sleeve OD axis, 0.40 off the dowel",
+  "runs_out_through_edge_at_deg": [
+   75,
+   90,
+   105
+  ],
+  "rule": "wall < 0.8 mm to the edge -> opened"
+ },
+ "edge_from_OD_axis_mm": {
+  "0": 9.05,
+  "15": 9.05,
+  "30": 9.05,
+  "45": 9.05,
+  "60": 5.75,
+  "75": 3.95,
+  "90": 3.7,
+  "105": 3.8,
+  "120": 4.25,
+  "135": 5.2,
+  "150": 7.35,
+  "165": 9.05,
+  "180": 9.05,
+  "195": 4.7,
+  "210": 5.2,
+  "225": 9.05,
+  "240": 9.05,
+  "255": 9.05,
+  "270": 9.05,
+  "285": 9.05,
+  "300": 9.05,
+  "315": 9.05,
+  "330": 6.6,
+  "345": 9.05
+ },
+ "wall_pocket_to_edge_mm": {
+  "0": 5.75,
+  "15": 5.75,
+  "30": 5.75,
+  "45": 5.75,
+  "60": 2.45,
+  "75": 0.65,
+  "90": 0.4,
+  "105": 0.5,
+  "120": 0.95,
+  "135": 1.9,
+  "150": 4.05,
+  "165": 5.75,
+  "180": 5.75,
+  "195": 1.4,
+  "210": 1.9,
+  "225": 5.75,
+  "240": 5.75,
+  "255": 5.75,
+  "270": 5.75,
+  "285": 5.75,
+  "300": 5.75,
+  "315": 5.75,
+  "330": 3.3,
+  "345": 5.75
+ },
+ "wall_pocket_to_edge_min_kept_mm": 0.95,
+ "sleeve_length_mm": {
+  "before": 8.35,
+  "after": 8.85
+ },
+ "keyed_free_turn_deg": 7.2,
+ "tpu_facing_sear_lost_at_free_turn_mm": 0.0031,
+ "dowel_share_on_pocketed_plate": {
+  "before": 0.592,
+  "after": 0.581
+ },
+ "bearing_rows": {
+  "54.3": {
+   "408": {
+    "F_N": 685.7,
+    "bearing_before_MPa": 67.6,
+    "u_before": 0.271,
+    "bearing_after_MPa": 88.5,
+    "u_after": 0.354
+   },
+   "600": {
+    "F_N": 879.7,
+    "bearing_before_MPa": 86.8,
+    "u_before": 0.347,
+    "bearing_after_MPa": 113.5,
+    "u_after": 0.454
+   }
+  },
+  "65": {
+   "408": {
+    "F_N": 744.5,
+    "bearing_before_MPa": 73.4,
+    "u_before": 0.294,
+    "bearing_after_MPa": 96.1,
+    "u_after": 0.384
+   },
+   "600": {
+    "F_N": 978.2,
+    "bearing_before_MPa": 96.5,
+    "u_before": 0.386,
+    "bearing_after_MPa": 126.2,
+    "u_after": 0.505
+   }
+  },
+  "90.7": {
+   "408": {
+    "F_N": 864.3,
+    "bearing_before_MPa": 85.3,
+    "u_before": 0.341,
+    "bearing_after_MPa": 111.5,
+    "u_after": 0.446
+   },
+   "600": {
+    "F_N": 1153.1,
+    "bearing_before_MPa": 113.8,
+    "u_before": 0.455,
+    "bearing_after_MPa": 148.8,
+    "u_after": 0.595
+   }
+  },
+  "143.5": {
+   "408": {
+    "F_N": 1053.9,
+    "bearing_before_MPa": 104.0,
+    "u_before": 0.416,
+    "bearing_after_MPa": 136.0,
+    "u_after": 0.544
+   },
+   "600": {
+    "F_N": 1411.5,
+    "bearing_before_MPa": 139.2,
+    "u_before": 0.557,
+    "bearing_after_MPa": 182.2,
+    "u_after": 0.729
+   }
+  }
+ },
+ "stop_rows": "unchanged: the sleeve's contact with the sear (y -5.25 .. +2.85) and its wall facing the sear (2.15 mm) do not change; only the free end grows 0.5 mm into the plate"
+}

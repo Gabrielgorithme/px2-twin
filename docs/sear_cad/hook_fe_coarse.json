@@ -1,0 +1,206 @@
+{
+ "_labels": "geometry simulated (CAD-D3 outline + this design); loads simulated (stop_dyn); stresses simulated (CalculiX 2D).",
+ "F_cases_N": {
+  "600_stiff": 912.4,
+  "408_stiff": 680.6
+ },
+ "psi_deg": {
+  "start_th2_p1820": -18.2,
+  "deep_th5_p1347": -13.47,
+  "fastpull2ms_p875": -8.752
+ },
+ "runs": {
+  "searcad_hookfe4_hb90_rs24963_e20_d20_start_th2_p1820_h150": {
+   "key": "4a9bdde51c3ade84",
+   "peak_vm_at_1000N": 298.36131048542353,
+   "peak_at": [
+    -192.27577247810666,
+    -7.890445276325143,
+    0.04984599731954228
+   ],
+   "equilibrium_ok": true,
+   "stabilizer_N": {
+    "FIX1": 0.005420302
+   },
+   "spots": {
+    "hook_and_belly": {
+     "vm_MPa_at_1000N": 298.36,
+     "at": [
+      -192.276,
+      -7.89
+     ]
+    },
+    "arm_behind_belly": {
+     "vm_MPa_at_1000N": 110.91,
+     "at": [
+      -200.642,
+      -3.139
+     ]
+    },
+    "neck_2p94": {
+     "vm_MPa_at_1000N": 110.91,
+     "at": [
+      -200.642,
+      -3.139
+     ]
+    },
+    "pivot_bore": {
+     "vm_MPa_at_1000N": 46.32,
+     "at": [
+      -214.515,
+      5.4
+     ]
+    },
+    "global": {
+     "vm_MPa_at_1000N": 298.36,
+     "at": [
+      -192.276,
+      -7.89
+     ]
+    },
+    "hook_above_cut_x1.5": {
+     "vm_MPa_at_1000N": 22.08,
+     "at": [
+      -187.566,
+      -0.05
+     ]
+    },
+    "channel_low_end": {
+     "vm_MPa_at_1000N": 298.36,
+     "at": [
+      -192.276,
+      -7.89
+     ]
+    }
+   }
+  },
+  "searcad_hookfe4_hb90_rs24963_e20_d20_deep_th5_p1347_h150": {
+   "key": "e0d2dee5ce25b012",
+   "peak_vm_at_1000N": 366.5078404196344,
+   "peak_at": [
+    -191.976292323785,
+    -7.951964212813151,
+    0.04999999999999999
+   ],
+   "equilibrium_ok": true,
+   "stabilizer_N": {
+    "FIX1": 0.02112616
+   },
+   "spots": {
+    "hook_and_belly": {
+     "vm_MPa_at_1000N": 366.51,
+     "at": [
+      -191.976,
+      -7.952
+     ]
+    },
+    "arm_behind_belly": {
+     "vm_MPa_at_1000N": 126.94,
+     "at": [
+      -200.642,
+      -3.139
+     ]
+    },
+    "neck_2p94": {
+     "vm_MPa_at_1000N": 126.94,
+     "at": [
+      -200.642,
+      -3.139
+     ]
+    },
+    "pivot_bore": {
+     "vm_MPa_at_1000N": 47.15,
+     "at": [
+      -214.515,
+      5.4
+     ]
+    },
+    "global": {
+     "vm_MPa_at_1000N": 366.51,
+     "at": [
+      -191.976,
+      -7.952
+     ]
+    },
+    "hook_above_cut_x1.5": {
+     "vm_MPa_at_1000N": 23.46,
+     "at": [
+      -186.177,
+      -0.281
+     ]
+    },
+    "channel_low_end": {
+     "vm_MPa_at_1000N": 366.51,
+     "at": [
+      -191.976,
+      -7.952
+     ]
+    }
+   }
+  },
+  "searcad_hookfe4_hb90_rs24963_e20_d20_fastpull2ms_p875_h150": {
+   "key": "7018e3724e762564",
+   "peak_vm_at_1000N": 425.8667546653248,
+   "peak_at": [
+    -191.976292323785,
+    -7.951964212813151,
+    0.04999999999999997
+   ],
+   "equilibrium_ok": true,
+   "stabilizer_N": {
+    "FIX1": 0.2203276
+   },
+   "spots": {
+    "hook_and_belly": {
+     "vm_MPa_at_1000N": 425.87,
+     "at": [
+      -191.976,
+      -7.952
+     ]
+    },
+    "arm_behind_belly": {
+     "vm_MPa_at_1000N": 139.48,
+     "at": [
+      -200.642,
+      -3.139
+     ]
+    },
+    "neck_2p94": {
+     "vm_MPa_at_1000N": 139.48,
+     "at": [
+      -200.642,
+      -3.139
+     ]
+    },
+    "pivot_bore": {
+     "vm_MPa_at_1000N": 46.48,
+     "at": [
+      -214.515,
+      5.4
+     ]
+    },
+    "global": {
+     "vm_MPa_at_1000N": 425.87,
+     "at": [
+      -191.976,
+      -7.952
+     ]
+    },
+    "hook_above_cut_x1.5": {
+     "vm_MPa_at_1000N": 45.34,
+     "at": [
+      -187.044,
+      3.506
+     ]
+    },
+    "channel_low_end": {
+     "vm_MPa_at_1000N": 425.87,
+     "at": [
+      -191.976,
+      -7.952
+     ]
+    }
+   }
+  }
+ }
+}

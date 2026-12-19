@@ -1,0 +1,1247 @@
+{
+ "_labels": "spring data assumed (E 206 GPa, Rm 2100 MPa for 1.4 mm 65Mn / DH, rate from the coil formula); geometry simulated\n(2D: Run 1 environment, plates read back 12-19).",
+ "spring": {
+  "d": 1.4,
+  "D": 5.6,
+  "n": 3.0,
+  "Rm": 2100.0
+ },
+ "picks": [
+  {
+   "pin_dia": 4.0,
+   "pin_D": [
+    -211.0,
+    11.75
+   ],
+   "move_mm": 3.01,
+   "coil_axis": [
+    -211.02,
+    11.652
+   ],
+   "L": 9.8,
+   "coil_clear": {
+    "trigger_sweep": 0.0,
+    "pin_C": 0.715,
+    "tensioner": 2.748,
+    "nut_sweep": 13.867,
+    "sear_sweep": 5.786
+   },
+   "hole_wall_to_outline": 3.85,
+   "cases": {
+    "L-0.1_rate0.9_latch39.2": {
+     "balance": 1.493,
+     "sigma_over_Rm": 0.446,
+     "reach_deg": -50.0,
+     "rate": 11.561,
+     "T0": 64.4,
+     "free_included_deg": 185.7,
+     "installed_included_deg": 191.3
+    },
+    "L-0.1_rate0.9_latch43.1": {
+     "balance": 1.545,
+     "sigma_over_Rm": 0.461,
+     "reach_deg": -50.0,
+     "rate": 11.561,
+     "T0": 70.88,
+     "free_included_deg": 185.2,
+     "installed_included_deg": 191.3
+    },
+    "L-0.1_rate1.0_latch39.2": {
+     "balance": 1.601,
+     "sigma_over_Rm": 0.445,
+     "reach_deg": -50.0,
+     "rate": 12.846,
+     "T0": 64.4,
+     "free_included_deg": 186.3,
+     "installed_included_deg": 191.3
+    },
+    "L-0.1_rate1.0_latch43.1": {
+     "balance": 1.653,
+     "sigma_over_Rm": 0.459,
+     "reach_deg": -50.0,
+     "rate": 12.846,
+     "T0": 70.88,
+     "free_included_deg": 185.8,
+     "installed_included_deg": 191.3
+    },
+    "L-0.1_rate1.1_latch39.2": {
+     "balance": 1.708,
+     "sigma_over_Rm": 0.446,
+     "reach_deg": -50.0,
+     "rate": 14.131,
+     "T0": 64.4,
+     "free_included_deg": 186.7,
+     "installed_included_deg": 191.3
+    },
+    "L-0.1_rate1.1_latch43.1": {
+     "balance": 1.761,
+     "sigma_over_Rm": 0.459,
+     "reach_deg": -50.0,
+     "rate": 14.131,
+     "T0": 70.88,
+     "free_included_deg": 186.3,
+     "installed_included_deg": 191.3
+    },
+    "L+0.0_rate0.9_latch39.2": {
+     "balance": 1.46,
+     "sigma_over_Rm": 0.457,
+     "reach_deg": -51.5,
+     "rate": 11.561,
+     "T0": 66.36,
+     "free_included_deg": 185.9,
+     "installed_included_deg": 191.7
+    },
+    "L+0.0_rate0.9_latch43.1": {
+     "balance": 1.512,
+     "sigma_over_Rm": 0.473,
+     "reach_deg": -51.5,
+     "rate": 11.561,
+     "T0": 73.04,
+     "free_included_deg": 185.3,
+     "installed_included_deg": 191.7
+    },
+    "L+0.0_rate1.0_latch39.2": {
+     "balance": 1.565,
+     "sigma_over_Rm": 0.456,
+     "reach_deg": -51.5,
+     "rate": 12.846,
+     "T0": 66.36,
+     "free_included_deg": 186.5,
+     "installed_included_deg": 191.7
+    },
+    "L+0.0_rate1.0_latch43.1": {
+     "balance": 1.617,
+     "sigma_over_Rm": 0.471,
+     "reach_deg": -51.5,
+     "rate": 12.846,
+     "T0": 73.04,
+     "free_included_deg": 186.0,
+     "installed_included_deg": 191.7
+    },
+    "L+0.0_rate1.1_latch39.2": {
+     "balance": 1.669,
+     "sigma_over_Rm": 0.456,
+     "reach_deg": -51.5,
+     "rate": 14.131,
+     "T0": 66.36,
+     "free_included_deg": 187.0,
+     "installed_included_deg": 191.7
+    },
+    "L+0.0_rate1.1_latch43.1": {
+     "balance": 1.721,
+     "sigma_over_Rm": 0.47,
+     "reach_deg": -51.5,
+     "rate": 14.131,
+     "T0": 73.04,
+     "free_included_deg": 186.5,
+     "installed_included_deg": 191.7
+    },
+    "L+0.1_rate0.9_latch39.2": {
+     "balance": 1.428,
+     "sigma_over_Rm": 0.468,
+     "reach_deg": -53.5,
+     "rate": 11.561,
+     "T0": 68.44,
+     "free_included_deg": 186.1,
+     "installed_included_deg": 192.0
+    },
+    "L+0.1_rate0.9_latch43.1": {
+     "balance": 1.48,
+     "sigma_over_Rm": 0.484,
+     "reach_deg": -53.5,
+     "rate": 11.561,
+     "T0": 75.32,
+     "free_included_deg": 185.5,
+     "installed_included_deg": 192.0
+    },
+    "L+0.1_rate1.0_latch39.2": {
+     "balance": 1.529,
+     "sigma_over_Rm": 0.466,
+     "reach_deg": -53.5,
+     "rate": 12.846,
+     "T0": 68.44,
+     "free_included_deg": 186.7,
+     "installed_included_deg": 192.0
+    },
+    "L+0.1_rate1.0_latch43.1": {
+     "balance": 1.581,
+     "sigma_over_Rm": 0.481,
+     "reach_deg": -53.5,
+     "rate": 12.846,
+     "T0": 75.32,
+     "free_included_deg": 186.1,
+     "installed_included_deg": 192.0
+    },
+    "L+0.1_rate1.1_latch39.2": {
+     "balance": 1.63,
+     "sigma_over_Rm": 0.466,
+     "reach_deg": -53.5,
+     "rate": 14.131,
+     "T0": 68.44,
+     "free_included_deg": 187.2,
+     "installed_included_deg": 192.0
+    },
+    "L+0.1_rate1.1_latch43.1": {
+     "balance": 1.682,
+     "sigma_over_Rm": 0.48,
+     "reach_deg": -53.5,
+     "rate": 14.131,
+     "T0": 75.32,
+     "free_included_deg": 186.7,
+     "installed_included_deg": 192.0
+    }
+   },
+   "nominal": {
+    "balance": 1.565,
+    "sigma_over_Rm": 0.456,
+    "reach_deg": -51.5,
+    "rate": 12.846,
+    "T0": 66.36,
+    "free_included_deg": 186.5,
+    "installed_included_deg": 191.7
+   },
+   "worst_balance": {
+    "case": "L+0.1_rate0.9_latch39.2",
+    "balance": 1.428,
+    "sigma_over_Rm": 0.468,
+    "reach_deg": -53.5,
+    "rate": 11.561,
+    "T0": 68.44,
+    "free_included_deg": 186.1,
+    "installed_included_deg": 192.0
+   },
+   "max_sigma_over_Rm": 0.484,
+   "shortest_reach_deg": -50.0
+  },
+  {
+   "pin_dia": 4.0,
+   "pin_D": [
+    -211.0,
+    12.0
+   ],
+   "move_mm": 3.0,
+   "coil_axis": [
+    -211.02,
+    11.902
+   ],
+   "L": 9.9,
+   "coil_clear": {
+    "trigger_sweep": 0.152,
+    "pin_C": 0.647,
+    "tensioner": 2.498,
+    "nut_sweep": 13.825,
+    "sear_sweep": 5.821
+   },
+   "hole_wall_to_outline": 3.6,
+   "cases": {
+    "L-0.1_rate0.9_latch39.2": {
+     "balance": 1.44,
+     "sigma_over_Rm": 0.442,
+     "reach_deg": -50.0,
+     "rate": 11.561,
+     "T0": 66.1,
+     "free_included_deg": 190.0,
+     "installed_included_deg": 195.7
+    },
+    "L-0.1_rate0.9_latch43.1": {
+     "balance": 1.492,
+     "sigma_over_Rm": 0.458,
+     "reach_deg": -50.0,
+     "rate": 11.561,
+     "T0": 72.75,
+     "free_included_deg": 189.4,
+     "installed_included_deg": 195.7
+    },
+    "L-0.1_rate1.0_latch39.2": {
+     "balance": 1.542,
+     "sigma_over_Rm": 0.441,
+     "reach_deg": -50.0,
+     "rate": 12.846,
+     "T0": 66.1,
+     "free_included_deg": 190.6,
+     "installed_included_deg": 195.7
+    },
+    "L-0.1_rate1.0_latch43.1": {
+     "balance": 1.594,
+     "sigma_over_Rm": 0.455,
+     "reach_deg": -50.0,
+     "rate": 12.846,
+     "T0": 72.75,
+     "free_included_deg": 190.1,
+     "installed_included_deg": 195.7
+    },
+    "L-0.1_rate1.1_latch39.2": {
+     "balance": 1.644,
+     "sigma_over_Rm": 0.44,
+     "reach_deg": -50.0,
+     "rate": 14.131,
+     "T0": 66.1,
+     "free_included_deg": 191.1,
+     "installed_included_deg": 195.7
+    },
+    "L-0.1_rate1.1_latch43.1": {
+     "balance": 1.696,
+     "sigma_over_Rm": 0.454,
+     "reach_deg": -50.0,
+     "rate": 14.131,
+     "T0": 72.75,
+     "free_included_deg": 190.6,
+     "installed_included_deg": 195.7
+    },
+    "L+0.0_rate0.9_latch39.2": {
+     "balance": 1.409,
+     "sigma_over_Rm": 0.453,
+     "reach_deg": -52.0,
+     "rate": 11.561,
+     "T0": 68.06,
+     "free_included_deg": 190.2,
+     "installed_included_deg": 196.1
+    },
+    "L+0.0_rate0.9_latch43.1": {
+     "balance": 1.461,
+     "sigma_over_Rm": 0.469,
+     "reach_deg": -52.0,
+     "rate": 11.561,
+     "T0": 74.9,
+     "free_included_deg": 189.6,
+     "installed_included_deg": 196.1
+    },
+    "L+0.0_rate1.0_latch39.2": {
+     "balance": 1.508,
+     "sigma_over_Rm": 0.452,
+     "reach_deg": -52.0,
+     "rate": 12.846,
+     "T0": 68.06,
+     "free_included_deg": 190.8,
+     "installed_included_deg": 196.1
+    },
+    "L+0.0_rate1.0_latch43.1": {
+     "balance": 1.56,
+     "sigma_over_Rm": 0.466,
+     "reach_deg": -52.0,
+     "rate": 12.846,
+     "T0": 74.9,
+     "free_included_deg": 190.2,
+     "installed_included_deg": 196.1
+    },
+    "L+0.0_rate1.1_latch39.2": {
+     "balance": 1.608,
+     "sigma_over_Rm": 0.451,
+     "reach_deg": -52.0,
+     "rate": 14.131,
+     "T0": 68.06,
+     "free_included_deg": 191.2,
+     "installed_included_deg": 196.1
+    },
+    "L+0.0_rate1.1_latch43.1": {
+     "balance": 1.66,
+     "sigma_over_Rm": 0.465,
+     "reach_deg": -52.0,
+     "rate": 14.131,
+     "T0": 74.9,
+     "free_included_deg": 190.8,
+     "installed_included_deg": 196.1
+    },
+    "L+0.1_rate0.9_latch39.2": {
+     "balance": 1.381,
+     "sigma_over_Rm": 0.465,
+     "reach_deg": -53.5,
+     "rate": 11.561,
+     "T0": 70.18,
+     "free_included_deg": 190.3,
+     "installed_included_deg": 196.4
+    },
+    "L+0.1_rate0.9_latch43.1": {
+     "balance": 1.432,
+     "sigma_over_Rm": 0.481,
+     "reach_deg": -53.5,
+     "rate": 11.561,
+     "T0": 77.24,
+     "free_included_deg": 189.7,
+     "installed_included_deg": 196.4
+    },
+    "L+0.1_rate1.0_latch39.2": {
+     "balance": 1.477,
+     "sigma_over_Rm": 0.463,
+     "reach_deg": -53.5,
+     "rate": 12.846,
+     "T0": 70.18,
+     "free_included_deg": 190.9,
+     "installed_included_deg": 196.4
+    },
+    "L+0.1_rate1.0_latch43.1": {
+     "balance": 1.529,
+     "sigma_over_Rm": 0.478,
+     "reach_deg": -53.5,
+     "rate": 12.846,
+     "T0": 77.24,
+     "free_included_deg": 190.4,
+     "installed_included_deg": 196.4
+    },
+    "L+0.1_rate1.1_latch39.2": {
+     "balance": 1.573,
+     "sigma_over_Rm": 0.462,
+     "reach_deg": -53.5,
+     "rate": 14.131,
+     "T0": 70.18,
+     "free_included_deg": 191.4,
+     "installed_included_deg": 196.4
+    },
+    "L+0.1_rate1.1_latch43.1": {
+     "balance": 1.625,
+     "sigma_over_Rm": 0.477,
+     "reach_deg": -53.5,
+     "rate": 14.131,
+     "T0": 77.24,
+     "free_included_deg": 190.9,
+     "installed_included_deg": 196.4
+    }
+   },
+   "nominal": {
+    "balance": 1.508,
+    "sigma_over_Rm": 0.452,
+    "reach_deg": -52.0,
+    "rate": 12.846,
+    "T0": 68.06,
+    "free_included_deg": 190.8,
+    "installed_included_deg": 196.1
+   },
+   "worst_balance": {
+    "case": "L+0.1_rate0.9_latch39.2",
+    "balance": 1.381,
+    "sigma_over_Rm": 0.465,
+    "reach_deg": -53.5,
+    "rate": 11.561,
+    "T0": 70.18,
+    "free_included_deg": 190.3,
+    "installed_included_deg": 196.4
+   },
+   "max_sigma_over_Rm": 0.481,
+   "shortest_reach_deg": -50.0
+  },
+  {
+   "pin_dia": 4.0,
+   "pin_D": [
+    -210.75,
+    11.75
+   ],
+   "move_mm": 2.76,
+   "coil_axis": [
+    -210.77,
+    11.652
+   ],
+   "L": 9.6,
+   "coil_clear": {
+    "trigger_sweep": 0.126,
+    "pin_C": 0.954,
+    "tensioner": 2.748,
+    "nut_sweep": 13.62,
+    "sear_sweep": 5.539
+   },
+   "hole_wall_to_outline": 3.85,
+   "cases": {
+    "L-0.1_rate0.9_latch39.2": {
+     "balance": 1.513,
+     "sigma_over_Rm": 0.452,
+     "reach_deg": -50.5,
+     "rate": 11.561,
+     "T0": 63.75,
+     "free_included_deg": 186.3,
+     "installed_included_deg": 191.8
+    },
+    "L-0.1_rate0.9_latch43.1": {
+     "balance": 1.565,
+     "sigma_over_Rm": 0.467,
+     "reach_deg": -50.5,
+     "rate": 11.561,
+     "T0": 70.16,
+     "free_included_deg": 185.7,
+     "installed_included_deg": 191.8
+    },
+    "L-0.1_rate1.0_latch39.2": {
+     "balance": 1.623,
+     "sigma_over_Rm": 0.451,
+     "reach_deg": -50.5,
+     "rate": 12.846,
+     "T0": 63.75,
+     "free_included_deg": 186.8,
+     "installed_included_deg": 191.8
+    },
+    "L-0.1_rate1.0_latch43.1": {
+     "balance": 1.676,
+     "sigma_over_Rm": 0.465,
+     "reach_deg": -50.5,
+     "rate": 12.846,
+     "T0": 70.16,
+     "free_included_deg": 186.3,
+     "installed_included_deg": 191.8
+    },
+    "L-0.1_rate1.1_latch39.2": {
+     "balance": 1.734,
+     "sigma_over_Rm": 0.452,
+     "reach_deg": -50.5,
+     "rate": 14.131,
+     "T0": 63.75,
+     "free_included_deg": 187.3,
+     "installed_included_deg": 191.8
+    },
+    "L-0.1_rate1.1_latch43.1": {
+     "balance": 1.786,
+     "sigma_over_Rm": 0.465,
+     "reach_deg": -50.5,
+     "rate": 14.131,
+     "T0": 70.16,
+     "free_included_deg": 186.8,
+     "installed_included_deg": 191.8
+    },
+    "L+0.0_rate0.9_latch39.2": {
+     "balance": 1.479,
+     "sigma_over_Rm": 0.462,
+     "reach_deg": -52.0,
+     "rate": 11.561,
+     "T0": 65.68,
+     "free_included_deg": 186.5,
+     "installed_included_deg": 192.2
+    },
+    "L+0.0_rate0.9_latch43.1": {
+     "balance": 1.531,
+     "sigma_over_Rm": 0.478,
+     "reach_deg": -52.0,
+     "rate": 11.561,
+     "T0": 72.29,
+     "free_included_deg": 185.9,
+     "installed_included_deg": 192.2
+    },
+    "L+0.0_rate1.0_latch39.2": {
+     "balance": 1.586,
+     "sigma_over_Rm": 0.462,
+     "reach_deg": -52.0,
+     "rate": 12.846,
+     "T0": 65.68,
+     "free_included_deg": 187.1,
+     "installed_included_deg": 192.2
+    },
+    "L+0.0_rate1.0_latch43.1": {
+     "balance": 1.638,
+     "sigma_over_Rm": 0.476,
+     "reach_deg": -52.0,
+     "rate": 12.846,
+     "T0": 72.29,
+     "free_included_deg": 186.5,
+     "installed_included_deg": 192.2
+    },
+    "L+0.0_rate1.1_latch39.2": {
+     "balance": 1.693,
+     "sigma_over_Rm": 0.462,
+     "reach_deg": -52.0,
+     "rate": 14.131,
+     "T0": 65.68,
+     "free_included_deg": 187.5,
+     "installed_included_deg": 192.2
+    },
+    "L+0.0_rate1.1_latch43.1": {
+     "balance": 1.745,
+     "sigma_over_Rm": 0.476,
+     "reach_deg": -52.0,
+     "rate": 14.131,
+     "T0": 72.29,
+     "free_included_deg": 187.1,
+     "installed_included_deg": 192.2
+    },
+    "L+0.1_rate0.9_latch39.2": {
+     "balance": 1.445,
+     "sigma_over_Rm": 0.473,
+     "reach_deg": -54.0,
+     "rate": 11.561,
+     "T0": 67.77,
+     "free_included_deg": 186.6,
+     "installed_included_deg": 192.5
+    },
+    "L+0.1_rate0.9_latch43.1": {
+     "balance": 1.497,
+     "sigma_over_Rm": 0.489,
+     "reach_deg": -54.0,
+     "rate": 11.561,
+     "T0": 74.59,
+     "free_included_deg": 186.0,
+     "installed_included_deg": 192.5
+    },
+    "L+0.1_rate1.0_latch39.2": {
+     "balance": 1.549,
+     "sigma_over_Rm": 0.472,
+     "reach_deg": -54.0,
+     "rate": 12.846,
+     "T0": 67.77,
+     "free_included_deg": 187.2,
+     "installed_included_deg": 192.5
+    },
+    "L+0.1_rate1.0_latch43.1": {
+     "balance": 1.6,
+     "sigma_over_Rm": 0.487,
+     "reach_deg": -54.0,
+     "rate": 12.846,
+     "T0": 74.59,
+     "free_included_deg": 186.7,
+     "installed_included_deg": 192.5
+    },
+    "L+0.1_rate1.1_latch39.2": {
+     "balance": 1.652,
+     "sigma_over_Rm": 0.473,
+     "reach_deg": -54.0,
+     "rate": 14.131,
+     "T0": 67.77,
+     "free_included_deg": 187.7,
+     "installed_included_deg": 192.5
+    },
+    "L+0.1_rate1.1_latch43.1": {
+     "balance": 1.704,
+     "sigma_over_Rm": 0.487,
+     "reach_deg": -54.0,
+     "rate": 14.131,
+     "T0": 74.59,
+     "free_included_deg": 187.2,
+     "installed_included_deg": 192.5
+    }
+   },
+   "nominal": {
+    "balance": 1.586,
+    "sigma_over_Rm": 0.462,
+    "reach_deg": -52.0,
+    "rate": 12.846,
+    "T0": 65.68,
+    "free_included_deg": 187.1,
+    "installed_included_deg": 192.2
+   },
+   "worst_balance": {
+    "case": "L+0.1_rate0.9_latch39.2",
+    "balance": 1.445,
+    "sigma_over_Rm": 0.473,
+    "reach_deg": -54.0,
+    "rate": 11.561,
+    "T0": 67.77,
+    "free_included_deg": 186.6,
+    "installed_included_deg": 192.5
+   },
+   "max_sigma_over_Rm": 0.489,
+   "shortest_reach_deg": -50.5
+  },
+  {
+   "pin_dia": 4.0,
+   "pin_D": [
+    -211.25,
+    12.0
+   ],
+   "move_mm": 3.25,
+   "coil_axis": [
+    -211.27,
+    11.902
+   ],
+   "L": 10.0,
+   "coil_clear": {
+    "trigger_sweep": 0.0,
+    "pin_C": 0.405,
+    "tensioner": 2.498,
+    "nut_sweep": 14.072,
+    "sear_sweep": 6.068
+   },
+   "hole_wall_to_outline": 3.6,
+   "cases": {
+    "L-0.1_rate0.9_latch39.2": {
+     "balance": 1.451,
+     "sigma_over_Rm": 0.426,
+     "reach_deg": -48.0,
+     "rate": 11.561,
+     "T0": 64.79,
+     "free_included_deg": 189.4,
+     "installed_included_deg": 195.0
+    },
+    "L-0.1_rate0.9_latch43.1": {
+     "balance": 1.504,
+     "sigma_over_Rm": 0.442,
+     "reach_deg": -48.0,
+     "rate": 11.561,
+     "T0": 71.31,
+     "free_included_deg": 188.8,
+     "installed_included_deg": 195.0
+    },
+    "L-0.1_rate1.0_latch39.2": {
+     "balance": 1.553,
+     "sigma_over_Rm": 0.425,
+     "reach_deg": -48.0,
+     "rate": 12.846,
+     "T0": 64.79,
+     "free_included_deg": 189.9,
+     "installed_included_deg": 195.0
+    },
+    "L-0.1_rate1.0_latch43.1": {
+     "balance": 1.607,
+     "sigma_over_Rm": 0.439,
+     "reach_deg": -48.0,
+     "rate": 12.846,
+     "T0": 71.31,
+     "free_included_deg": 189.4,
+     "installed_included_deg": 195.0
+    },
+    "L-0.1_rate1.1_latch39.2": {
+     "balance": 1.656,
+     "sigma_over_Rm": 0.424,
+     "reach_deg": -48.0,
+     "rate": 14.131,
+     "T0": 64.79,
+     "free_included_deg": 190.4,
+     "installed_included_deg": 195.0
+    },
+    "L-0.1_rate1.1_latch43.1": {
+     "balance": 1.709,
+     "sigma_over_Rm": 0.438,
+     "reach_deg": -48.0,
+     "rate": 14.131,
+     "T0": 71.31,
+     "free_included_deg": 189.9,
+     "installed_included_deg": 195.0
+    },
+    "L+0.0_rate0.9_latch39.2": {
+     "balance": 1.422,
+     "sigma_over_Rm": 0.437,
+     "reach_deg": -49.5,
+     "rate": 11.561,
+     "T0": 66.72,
+     "free_included_deg": 189.6,
+     "installed_included_deg": 195.4
+    },
+    "L+0.0_rate0.9_latch43.1": {
+     "balance": 1.474,
+     "sigma_over_Rm": 0.453,
+     "reach_deg": -49.5,
+     "rate": 11.561,
+     "T0": 73.44,
+     "free_included_deg": 189.0,
+     "installed_included_deg": 195.4
+    },
+    "L+0.0_rate1.0_latch39.2": {
+     "balance": 1.521,
+     "sigma_over_Rm": 0.435,
+     "reach_deg": -49.5,
+     "rate": 12.846,
+     "T0": 66.72,
+     "free_included_deg": 190.2,
+     "installed_included_deg": 195.4
+    },
+    "L+0.0_rate1.0_latch43.1": {
+     "balance": 1.574,
+     "sigma_over_Rm": 0.45,
+     "reach_deg": -49.5,
+     "rate": 12.846,
+     "T0": 73.44,
+     "free_included_deg": 189.7,
+     "installed_included_deg": 195.4
+    },
+    "L+0.0_rate1.1_latch39.2": {
+     "balance": 1.621,
+     "sigma_over_Rm": 0.435,
+     "reach_deg": -49.5,
+     "rate": 14.131,
+     "T0": 66.72,
+     "free_included_deg": 190.7,
+     "installed_included_deg": 195.4
+    },
+    "L+0.0_rate1.1_latch43.1": {
+     "balance": 1.674,
+     "sigma_over_Rm": 0.448,
+     "reach_deg": -49.5,
+     "rate": 14.131,
+     "T0": 73.44,
+     "free_included_deg": 190.2,
+     "installed_included_deg": 195.4
+    },
+    "L+0.1_rate0.9_latch39.2": {
+     "balance": 1.393,
+     "sigma_over_Rm": 0.448,
+     "reach_deg": -51.5,
+     "rate": 11.561,
+     "T0": 68.7,
+     "free_included_deg": 189.8,
+     "installed_included_deg": 195.7
+    },
+    "L+0.1_rate0.9_latch43.1": {
+     "balance": 1.446,
+     "sigma_over_Rm": 0.465,
+     "reach_deg": -51.5,
+     "rate": 11.561,
+     "T0": 75.61,
+     "free_included_deg": 189.2,
+     "installed_included_deg": 195.7
+    },
+    "L+0.1_rate1.0_latch39.2": {
+     "balance": 1.49,
+     "sigma_over_Rm": 0.447,
+     "reach_deg": -51.5,
+     "rate": 12.846,
+     "T0": 68.7,
+     "free_included_deg": 190.4,
+     "installed_included_deg": 195.7
+    },
+    "L+0.1_rate1.0_latch43.1": {
+     "balance": 1.542,
+     "sigma_over_Rm": 0.462,
+     "reach_deg": -51.5,
+     "rate": 12.846,
+     "T0": 75.61,
+     "free_included_deg": 189.8,
+     "installed_included_deg": 195.7
+    },
+    "L+0.1_rate1.1_latch39.2": {
+     "balance": 1.587,
+     "sigma_over_Rm": 0.446,
+     "reach_deg": -51.5,
+     "rate": 14.131,
+     "T0": 68.7,
+     "free_included_deg": 190.9,
+     "installed_included_deg": 195.7
+    },
+    "L+0.1_rate1.1_latch43.1": {
+     "balance": 1.639,
+     "sigma_over_Rm": 0.46,
+     "reach_deg": -51.5,
+     "rate": 14.131,
+     "T0": 75.61,
+     "free_included_deg": 190.4,
+     "installed_included_deg": 195.7
+    }
+   },
+   "nominal": {
+    "balance": 1.521,
+    "sigma_over_Rm": 0.435,
+    "reach_deg": -49.5,
+    "rate": 12.846,
+    "T0": 66.72,
+    "free_included_deg": 190.2,
+    "installed_included_deg": 195.4
+   },
+   "worst_balance": {
+    "case": "L+0.1_rate0.9_latch39.2",
+    "balance": 1.393,
+    "sigma_over_Rm": 0.448,
+    "reach_deg": -51.5,
+    "rate": 11.561,
+    "T0": 68.7,
+    "free_included_deg": 189.8,
+    "installed_included_deg": 195.7
+   },
+   "max_sigma_over_Rm": 0.465,
+   "shortest_reach_deg": -48.0
+  },
+  {
+   "pin_dia": 4.0,
+   "pin_D": [
+    -211.25,
+    11.75
+   ],
+   "move_mm": 3.26,
+   "coil_axis": [
+    -211.27,
+    11.652
+   ],
+   "L": 10.0,
+   "coil_clear": {
+    "trigger_sweep": 0.0,
+    "pin_C": 0.477,
+    "tensioner": 2.748,
+    "nut_sweep": 14.113,
+    "sear_sweep": 6.034
+   },
+   "hole_wall_to_outline": 3.85,
+   "cases": {
+    "L-0.1_rate0.9_latch39.2": {
+     "balance": 1.474,
+     "sigma_over_Rm": 0.441,
+     "reach_deg": -49.5,
+     "rate": 11.561,
+     "T0": 65.06,
+     "free_included_deg": 185.2,
+     "installed_included_deg": 190.8
+    },
+    "L-0.1_rate0.9_latch43.1": {
+     "balance": 1.527,
+     "sigma_over_Rm": 0.456,
+     "reach_deg": -49.5,
+     "rate": 11.561,
+     "T0": 71.61,
+     "free_included_deg": 184.6,
+     "installed_included_deg": 190.8
+    },
+    "L-0.1_rate1.0_latch39.2": {
+     "balance": 1.579,
+     "sigma_over_Rm": 0.44,
+     "reach_deg": -49.5,
+     "rate": 12.846,
+     "T0": 65.06,
+     "free_included_deg": 185.7,
+     "installed_included_deg": 190.8
+    },
+    "L-0.1_rate1.0_latch43.1": {
+     "balance": 1.632,
+     "sigma_over_Rm": 0.454,
+     "reach_deg": -49.5,
+     "rate": 12.846,
+     "T0": 71.61,
+     "free_included_deg": 185.2,
+     "installed_included_deg": 190.8
+    },
+    "L-0.1_rate1.1_latch39.2": {
+     "balance": 1.684,
+     "sigma_over_Rm": 0.44,
+     "reach_deg": -49.5,
+     "rate": 14.131,
+     "T0": 65.06,
+     "free_included_deg": 186.2,
+     "installed_included_deg": 190.8
+    },
+    "L-0.1_rate1.1_latch43.1": {
+     "balance": 1.737,
+     "sigma_over_Rm": 0.453,
+     "reach_deg": -49.5,
+     "rate": 14.131,
+     "T0": 71.61,
+     "free_included_deg": 185.7,
+     "installed_included_deg": 190.8
+    },
+    "L+0.0_rate0.9_latch39.2": {
+     "balance": 1.442,
+     "sigma_over_Rm": 0.452,
+     "reach_deg": -51.0,
+     "rate": 11.561,
+     "T0": 66.99,
+     "free_included_deg": 185.4,
+     "installed_included_deg": 191.2
+    },
+    "L+0.0_rate0.9_latch43.1": {
+     "balance": 1.495,
+     "sigma_over_Rm": 0.467,
+     "reach_deg": -51.0,
+     "rate": 11.561,
+     "T0": 73.73,
+     "free_included_deg": 184.8,
+     "installed_included_deg": 191.2
+    },
+    "L+0.0_rate1.0_latch39.2": {
+     "balance": 1.544,
+     "sigma_over_Rm": 0.45,
+     "reach_deg": -51.0,
+     "rate": 12.846,
+     "T0": 66.99,
+     "free_included_deg": 185.9,
+     "installed_included_deg": 191.2
+    },
+    "L+0.0_rate1.0_latch43.1": {
+     "balance": 1.597,
+     "sigma_over_Rm": 0.465,
+     "reach_deg": -51.0,
+     "rate": 12.846,
+     "T0": 73.73,
+     "free_included_deg": 185.4,
+     "installed_included_deg": 191.2
+    },
+    "L+0.0_rate1.1_latch39.2": {
+     "balance": 1.647,
+     "sigma_over_Rm": 0.45,
+     "reach_deg": -51.0,
+     "rate": 14.131,
+     "T0": 66.99,
+     "free_included_deg": 186.4,
+     "installed_included_deg": 191.2
+    },
+    "L+0.0_rate1.1_latch43.1": {
+     "balance": 1.699,
+     "sigma_over_Rm": 0.464,
+     "reach_deg": -51.0,
+     "rate": 14.131,
+     "T0": 73.73,
+     "free_included_deg": 185.9,
+     "installed_included_deg": 191.2
+    },
+    "L+0.1_rate0.9_latch39.2": {
+     "balance": 1.412,
+     "sigma_over_Rm": 0.462,
+     "reach_deg": -52.5,
+     "rate": 11.561,
+     "T0": 69.03,
+     "free_included_deg": 185.6,
+     "installed_included_deg": 191.5
+    },
+    "L+0.1_rate0.9_latch43.1": {
+     "balance": 1.464,
+     "sigma_over_Rm": 0.478,
+     "reach_deg": -52.5,
+     "rate": 11.561,
+     "T0": 75.97,
+     "free_included_deg": 185.0,
+     "installed_included_deg": 191.5
+    },
+    "L+0.1_rate1.0_latch39.2": {
+     "balance": 1.511,
+     "sigma_over_Rm": 0.461,
+     "reach_deg": -52.5,
+     "rate": 12.846,
+     "T0": 69.03,
+     "free_included_deg": 186.1,
+     "installed_included_deg": 191.5
+    },
+    "L+0.1_rate1.0_latch43.1": {
+     "balance": 1.563,
+     "sigma_over_Rm": 0.476,
+     "reach_deg": -52.5,
+     "rate": 12.846,
+     "T0": 75.97,
+     "free_included_deg": 185.6,
+     "installed_included_deg": 191.5
+    },
+    "L+0.1_rate1.1_latch39.2": {
+     "balance": 1.61,
+     "sigma_over_Rm": 0.46,
+     "reach_deg": -52.5,
+     "rate": 14.131,
+     "T0": 69.03,
+     "free_included_deg": 186.6,
+     "installed_included_deg": 191.5
+    },
+    "L+0.1_rate1.1_latch43.1": {
+     "balance": 1.662,
+     "sigma_over_Rm": 0.475,
+     "reach_deg": -52.5,
+     "rate": 14.131,
+     "T0": 75.97,
+     "free_included_deg": 186.1,
+     "installed_included_deg": 191.5
+    }
+   },
+   "nominal": {
+    "balance": 1.544,
+    "sigma_over_Rm": 0.45,
+    "reach_deg": -51.0,
+    "rate": 12.846,
+    "T0": 66.99,
+    "free_included_deg": 185.9,
+    "installed_included_deg": 191.2
+   },
+   "worst_balance": {
+    "case": "L+0.1_rate0.9_latch39.2",
+    "balance": 1.412,
+    "sigma_over_Rm": 0.462,
+    "reach_deg": -52.5,
+    "rate": 11.561,
+    "T0": 69.03,
+    "free_included_deg": 185.6,
+    "installed_included_deg": 191.5
+   },
+   "max_sigma_over_Rm": 0.478,
+   "shortest_reach_deg": -49.5
+  },
+  {
+   "pin_dia": 4.0,
+   "pin_D": [
+    -210.75,
+    12.0
+   ],
+   "move_mm": 2.75,
+   "coil_axis": [
+    -210.77,
+    11.902
+   ],
+   "L": 9.7,
+   "coil_clear": {
+    "trigger_sweep": 0.313,
+    "pin_C": 0.889,
+    "tensioner": 2.498,
+    "nut_sweep": 13.578,
+    "sear_sweep": 5.574
+   },
+   "hole_wall_to_outline": 3.6,
+   "cases": {
+    "L-0.1_rate0.9_latch39.2": {
+     "balance": 1.459,
+     "sigma_over_Rm": 0.447,
+     "reach_deg": -50.5,
+     "rate": 11.561,
+     "T0": 65.38,
+     "free_included_deg": 190.5,
+     "installed_included_deg": 196.1
+    },
+    "L-0.1_rate0.9_latch43.1": {
+     "balance": 1.511,
+     "sigma_over_Rm": 0.463,
+     "reach_deg": -50.5,
+     "rate": 11.561,
+     "T0": 71.95,
+     "free_included_deg": 189.9,
+     "installed_included_deg": 196.1
+    },
+    "L-0.1_rate1.0_latch39.2": {
+     "balance": 1.563,
+     "sigma_over_Rm": 0.446,
+     "reach_deg": -50.5,
+     "rate": 12.846,
+     "T0": 65.38,
+     "free_included_deg": 191.0,
+     "installed_included_deg": 196.1
+    },
+    "L-0.1_rate1.0_latch43.1": {
+     "balance": 1.615,
+     "sigma_over_Rm": 0.461,
+     "reach_deg": -50.5,
+     "rate": 12.846,
+     "T0": 71.95,
+     "free_included_deg": 190.5,
+     "installed_included_deg": 196.1
+    },
+    "L-0.1_rate1.1_latch39.2": {
+     "balance": 1.668,
+     "sigma_over_Rm": 0.446,
+     "reach_deg": -50.5,
+     "rate": 14.131,
+     "T0": 65.38,
+     "free_included_deg": 191.5,
+     "installed_included_deg": 196.1
+    },
+    "L-0.1_rate1.1_latch43.1": {
+     "balance": 1.72,
+     "sigma_over_Rm": 0.46,
+     "reach_deg": -50.5,
+     "rate": 14.131,
+     "T0": 71.95,
+     "free_included_deg": 191.0,
+     "installed_included_deg": 196.1
+    },
+    "L+0.0_rate0.9_latch39.2": {
+     "balance": 1.426,
+     "sigma_over_Rm": 0.458,
+     "reach_deg": -52.5,
+     "rate": 11.561,
+     "T0": 67.48,
+     "free_included_deg": 190.6,
+     "installed_included_deg": 196.5
+    },
+    "L+0.0_rate0.9_latch43.1": {
+     "balance": 1.478,
+     "sigma_over_Rm": 0.474,
+     "reach_deg": -52.5,
+     "rate": 11.561,
+     "T0": 74.27,
+     "free_included_deg": 190.0,
+     "installed_included_deg": 196.5
+    },
+    "L+0.0_rate1.0_latch39.2": {
+     "balance": 1.527,
+     "sigma_over_Rm": 0.457,
+     "reach_deg": -52.5,
+     "rate": 12.846,
+     "T0": 67.48,
+     "free_included_deg": 191.2,
+     "installed_included_deg": 196.5
+    },
+    "L+0.0_rate1.0_latch43.1": {
+     "balance": 1.579,
+     "sigma_over_Rm": 0.472,
+     "reach_deg": -52.5,
+     "rate": 12.846,
+     "T0": 74.27,
+     "free_included_deg": 190.7,
+     "installed_included_deg": 196.5
+    },
+    "L+0.0_rate1.1_latch39.2": {
+     "balance": 1.628,
+     "sigma_over_Rm": 0.457,
+     "reach_deg": -52.5,
+     "rate": 14.131,
+     "T0": 67.48,
+     "free_included_deg": 191.7,
+     "installed_included_deg": 196.5
+    },
+    "L+0.0_rate1.1_latch43.1": {
+     "balance": 1.68,
+     "sigma_over_Rm": 0.471,
+     "reach_deg": -52.5,
+     "rate": 14.131,
+     "T0": 74.27,
+     "free_included_deg": 191.2,
+     "installed_included_deg": 196.5
+    },
+    "L+0.1_rate0.9_latch39.2": {
+     "balance": 1.397,
+     "sigma_over_Rm": 0.47,
+     "reach_deg": -54.0,
+     "rate": 11.561,
+     "T0": 69.54,
+     "free_included_deg": 190.7,
+     "installed_included_deg": 196.7
+    },
+    "L+0.1_rate0.9_latch43.1": {
+     "balance": 1.448,
+     "sigma_over_Rm": 0.486,
+     "reach_deg": -54.0,
+     "rate": 11.561,
+     "T0": 76.54,
+     "free_included_deg": 190.1,
+     "installed_included_deg": 196.7
+    },
+    "L+0.1_rate1.0_latch39.2": {
+     "balance": 1.495,
+     "sigma_over_Rm": 0.468,
+     "reach_deg": -54.0,
+     "rate": 12.846,
+     "T0": 69.54,
+     "free_included_deg": 191.3,
+     "installed_included_deg": 196.7
+    },
+    "L+0.1_rate1.0_latch43.1": {
+     "balance": 1.546,
+     "sigma_over_Rm": 0.483,
+     "reach_deg": -54.0,
+     "rate": 12.846,
+     "T0": 76.54,
+     "free_included_deg": 190.8,
+     "installed_included_deg": 196.7
+    },
+    "L+0.1_rate1.1_latch39.2": {
+     "balance": 1.593,
+     "sigma_over_Rm": 0.468,
+     "reach_deg": -54.0,
+     "rate": 14.131,
+     "T0": 69.54,
+     "free_included_deg": 191.8,
+     "installed_included_deg": 196.7
+    },
+    "L+0.1_rate1.1_latch43.1": {
+     "balance": 1.645,
+     "sigma_over_Rm": 0.482,
+     "reach_deg": -54.0,
+     "rate": 14.131,
+     "T0": 76.54,
+     "free_included_deg": 191.3,
+     "installed_included_deg": 196.7
+    }
+   },
+   "nominal": {
+    "balance": 1.527,
+    "sigma_over_Rm": 0.457,
+    "reach_deg": -52.5,
+    "rate": 12.846,
+    "T0": 67.48,
+    "free_included_deg": 191.2,
+    "installed_included_deg": 196.5
+   },
+   "worst_balance": {
+    "case": "L+0.1_rate0.9_latch39.2",
+    "balance": 1.397,
+    "sigma_over_Rm": 0.47,
+    "reach_deg": -54.0,
+    "rate": 11.561,
+    "T0": 69.54,
+    "free_included_deg": 190.7,
+    "installed_included_deg": 196.7
+   },
+   "max_sigma_over_Rm": 0.486,
+   "shortest_reach_deg": -50.5
+  }
+ ]
+}

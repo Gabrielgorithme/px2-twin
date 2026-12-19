@@ -1,0 +1,310 @@
+{
+ "_labels": "stop forces hand on the R2 ring law (simulated, open_stop_zero_s10.json); stresses hand on simulated FE rates (tooth3d_rb.json, CalculiX 3D); allowables assumed (SEAR-7075C)",
+ "rates_MPa_per_N": {
+  "tooth": 0.4758,
+  "bore": 0.3839,
+  "bore_off_split_edge": 0.1119,
+  "lock_hole": 0.0898,
+  "step": 0.0026
+ },
+ "fe_converged": false,
+ "fe_convergence": "+5.2 % from local h 0.0206 to 0.0103 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+ "source": "tooth3d_rb.json",
+ "rows": [
+  {
+   "E_c_MPa": 54.3,
+   "408": {
+    "F_N": 685.7,
+    "tooth_MPa": 326.3,
+    "u_tooth": 0.882,
+    "bore_MPa": 263.2,
+    "u_bore": 0.786,
+    "bore_off_split_edge_MPa": 76.7,
+    "u_bore_off_split_edge": 0.229,
+    "lock_hole_MPa": 61.6,
+    "u_lock_hole": 0.167,
+    "step_MPa": 1.8,
+    "u_step": 0.005,
+    "u_tooth_s10": 0.863
+   },
+   "600": {
+    "F_N": 879.7,
+    "tooth_MPa": 418.6,
+    "u_tooth": 0.91,
+    "bore_MPa": 337.7,
+    "u_bore": 0.734,
+    "bore_off_split_edge_MPa": 98.4,
+    "u_bore_off_split_edge": 0.214,
+    "lock_hole_MPa": 79.0,
+    "u_lock_hole": 0.172,
+    "step_MPa": 2.3,
+    "u_step": 0.005,
+    "u_tooth_s10": 0.89
+   }
+  },
+  {
+   "E_c_MPa": 60.0,
+   "408": {
+    "F_N": 718.2,
+    "tooth_MPa": 341.7,
+    "u_tooth": 0.924,
+    "bore_MPa": 275.7,
+    "u_bore": 0.823,
+    "bore_off_split_edge_MPa": 80.4,
+    "u_bore_off_split_edge": 0.24,
+    "lock_hole_MPa": 64.5,
+    "u_lock_hole": 0.174,
+    "step_MPa": 1.9,
+    "u_step": 0.005,
+    "u_tooth_s10": 0.904
+   },
+   "600": {
+    "F_N": 934.4,
+    "tooth_MPa": 444.6,
+    "u_tooth": 0.966,
+    "bore_MPa": 358.7,
+    "u_bore": 0.78,
+    "bore_off_split_edge_MPa": 104.6,
+    "u_bore_off_split_edge": 0.227,
+    "lock_hole_MPa": 83.9,
+    "u_lock_hole": 0.182,
+    "step_MPa": 2.4,
+    "u_step": 0.005,
+    "u_tooth_s10": 0.946
+   }
+  },
+  {
+   "E_c_MPa": 65.0,
+   "408": {
+    "F_N": 744.5,
+    "tooth_MPa": 354.2,
+    "u_tooth": 0.958,
+    "bore_MPa": 285.8,
+    "u_bore": 0.853,
+    "bore_off_split_edge_MPa": 83.3,
+    "u_bore_off_split_edge": 0.249,
+    "lock_hole_MPa": 66.9,
+    "u_lock_hole": 0.181,
+    "step_MPa": 1.9,
+    "u_step": 0.005,
+    "u_tooth_s10": 0.937
+   },
+   "600": {
+    "F_N": 978.2,
+    "tooth_MPa": 465.4,
+    "u_tooth": 1.012,
+    "bore_MPa": 375.5,
+    "u_bore": 0.816,
+    "bore_off_split_edge_MPa": 109.5,
+    "u_bore_off_split_edge": 0.238,
+    "lock_hole_MPa": 87.8,
+    "u_lock_hole": 0.191,
+    "step_MPa": 2.5,
+    "u_step": 0.006,
+    "u_tooth_s10": 0.99
+   }
+  },
+  {
+   "E_c_MPa": 70.0,
+   "408": {
+    "F_N": 770.4,
+    "tooth_MPa": 366.6,
+    "u_tooth": 0.991,
+    "bore_MPa": 295.8,
+    "u_bore": 0.883,
+    "bore_off_split_edge_MPa": 86.2,
+    "u_bore_off_split_edge": 0.257,
+    "lock_hole_MPa": 69.2,
+    "u_lock_hole": 0.187,
+    "step_MPa": 2.0,
+    "u_step": 0.005,
+    "u_tooth_s10": 0.97
+   },
+   "600": {
+    "F_N": 1017.5,
+    "tooth_MPa": 484.1,
+    "u_tooth": 1.052,
+    "bore_MPa": 390.6,
+    "u_bore": 0.849,
+    "bore_off_split_edge_MPa": 113.9,
+    "u_bore_off_split_edge": 0.248,
+    "lock_hole_MPa": 91.4,
+    "u_lock_hole": 0.199,
+    "step_MPa": 2.6,
+    "u_step": 0.006,
+    "u_tooth_s10": 1.03
+   }
+  },
+  {
+   "E_c_MPa": 75.0,
+   "408": {
+    "F_N": 794.3,
+    "tooth_MPa": 377.9,
+    "u_tooth": 1.022,
+    "bore_MPa": 304.9,
+    "u_bore": 0.911,
+    "bore_off_split_edge_MPa": 88.9,
+    "u_bore_off_split_edge": 0.265,
+    "lock_hole_MPa": 71.3,
+    "u_lock_hole": 0.193,
+    "step_MPa": 2.1,
+    "u_step": 0.006,
+    "u_tooth_s10": 1.0
+   },
+   "600": {
+    "F_N": 1052.4,
+    "tooth_MPa": 500.7,
+    "u_tooth": 1.089,
+    "bore_MPa": 404.0,
+    "u_bore": 0.878,
+    "bore_off_split_edge_MPa": 117.8,
+    "u_bore_off_split_edge": 0.256,
+    "lock_hole_MPa": 94.5,
+    "u_lock_hole": 0.205,
+    "step_MPa": 2.7,
+    "u_step": 0.006,
+    "u_tooth_s10": 1.065
+   }
+  },
+  {
+   "E_c_MPa": 80.0,
+   "408": {
+    "F_N": 817.1,
+    "tooth_MPa": 388.8,
+    "u_tooth": 1.051,
+    "bore_MPa": 313.7,
+    "u_bore": 0.937,
+    "bore_off_split_edge_MPa": 91.4,
+    "u_bore_off_split_edge": 0.273,
+    "lock_hole_MPa": 73.4,
+    "u_lock_hole": 0.198,
+    "step_MPa": 2.1,
+    "u_step": 0.006,
+    "u_tooth_s10": 1.029
+   },
+   "600": {
+    "F_N": 1085.7,
+    "tooth_MPa": 516.6,
+    "u_tooth": 1.123,
+    "bore_MPa": 416.8,
+    "u_bore": 0.906,
+    "bore_off_split_edge_MPa": 121.5,
+    "u_bore_off_split_edge": 0.264,
+    "lock_hole_MPa": 97.5,
+    "u_lock_hole": 0.212,
+    "step_MPa": 2.8,
+    "u_step": 0.006,
+    "u_tooth_s10": 1.099
+   }
+  },
+  {
+   "E_c_MPa": 90.7,
+   "408": {
+    "F_N": 864.3,
+    "tooth_MPa": 411.2,
+    "u_tooth": 1.112,
+    "bore_MPa": 331.8,
+    "u_bore": 0.991,
+    "bore_off_split_edge_MPa": 96.7,
+    "u_bore_off_split_edge": 0.289,
+    "lock_hole_MPa": 77.6,
+    "u_lock_hole": 0.21,
+    "step_MPa": 2.2,
+    "u_step": 0.006,
+    "u_tooth_s10": 1.088
+   },
+   "600": {
+    "F_N": 1153.1,
+    "tooth_MPa": 548.6,
+    "u_tooth": 1.193,
+    "bore_MPa": 442.7,
+    "u_bore": 0.962,
+    "bore_off_split_edge_MPa": 129.0,
+    "u_bore_off_split_edge": 0.281,
+    "lock_hole_MPa": 103.5,
+    "u_lock_hole": 0.225,
+    "step_MPa": 3.0,
+    "u_step": 0.007,
+    "u_tooth_s10": 1.167
+   }
+  },
+  {
+   "E_c_MPa": 110.0,
+   "408": {
+    "F_N": 939.6,
+    "tooth_MPa": 447.1,
+    "u_tooth": 1.209,
+    "bore_MPa": 360.7,
+    "u_bore": 1.077,
+    "bore_off_split_edge_MPa": 105.1,
+    "u_bore_off_split_edge": 0.314,
+    "lock_hole_MPa": 84.4,
+    "u_lock_hole": 0.228,
+    "step_MPa": 2.4,
+    "u_step": 0.007,
+    "u_tooth_s10": 1.183
+   },
+   "600": {
+    "F_N": 1255.3,
+    "tooth_MPa": 597.3,
+    "u_tooth": 1.298,
+    "bore_MPa": 481.9,
+    "u_bore": 1.048,
+    "bore_off_split_edge_MPa": 140.5,
+    "u_bore_off_split_edge": 0.305,
+    "lock_hole_MPa": 112.7,
+    "u_lock_hole": 0.245,
+    "step_MPa": 3.3,
+    "u_step": 0.007,
+    "u_tooth_s10": 1.271
+   }
+  },
+  {
+   "E_c_MPa": 143.5,
+   "408": {
+    "F_N": 1053.9,
+    "tooth_MPa": 501.4,
+    "u_tooth": 1.356,
+    "bore_MPa": 404.6,
+    "u_bore": 1.208,
+    "bore_off_split_edge_MPa": 117.9,
+    "u_bore_off_split_edge": 0.352,
+    "lock_hole_MPa": 94.6,
+    "u_lock_hole": 0.256,
+    "step_MPa": 2.7,
+    "u_step": 0.007,
+    "u_tooth_s10": 1.327
+   },
+   "600": {
+    "F_N": 1411.5,
+    "tooth_MPa": 671.6,
+    "u_tooth": 1.46,
+    "bore_MPa": 541.9,
+    "u_bore": 1.178,
+    "bore_off_split_edge_MPa": 157.9,
+    "u_bore_off_split_edge": 0.343,
+    "lock_hole_MPa": 126.8,
+    "u_lock_hole": 0.276,
+    "step_MPa": 3.7,
+    "u_step": 0.008,
+    "u_tooth_s10": 1.429
+   }
+  }
+ ],
+ "highest_E_c_passing_each_row_MPa": {
+  "u_tooth": 60.0,
+  "u_bore": 90.7,
+  "u_bore_off_split_edge": 143.5,
+  "u_lock_hole": 143.5,
+  "u_step": 143.5,
+  "u_tooth_s10": 65.0
+ },
+ "E_c_where_u_reached_MPa": {
+  "u_tooth@u1.0": 63.7,
+  "u_tooth@u0.9": null,
+  "u_tooth@u0.85": null,
+  "u_bore@u1.0": 92.7,
+  "u_bore@u0.9": 73.0,
+  "u_bore@u0.85": 64.5
+ }
+}

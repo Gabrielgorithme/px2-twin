@@ -1,0 +1,54 @@
+{
+ "_labels": "hand; trigger mass from CAD (CAD-D3: TriggerLeft 9.43 g, TriggerRight 9.05 g), its centre of mass from the\nouter-face outline (estimate, 2D); hook mass and centre from hook.json (estimate, 7075, 10.5 mm); pull floor simulated\n(latch twin); TPU modulus, friction, press fit, plate stock tolerances assumed.",
+ "trigger_mass_g": 18.48,
+ "trigger_cg_B_est": [
+  -217.07,
+  -13.05
+ ],
+ "trigger_cg_r_mm": 19.08,
+ "hook_mass_g": 9.06,
+ "hook_cg_B": [
+  -188.74,
+  -5.56
+ ],
+ "with_hook_mass_g": 27.54,
+ "with_hook_cg_r_mm": 18.48,
+ "drop_jar_off_g": {
+  "nominal": {
+   "floor_N": 18.01,
+   "floor_torque_Nmm": 524.1,
+   "g_today_trigger": 151.0,
+   "g_with_hook": 105.0
+  },
+  "wide_worst": {
+   "floor_N": 14.83,
+   "floor_torque_Nmm": 431.6,
+   "g_today_trigger": 125.0,
+   "g_with_hook": 86.0
+  }
+ },
+ "liner_retention_glue_zero": {
+  "liner_length_mm": 13.9,
+  "top_without_lips_mm": 6.84,
+  "lipped_mm": 7.06,
+  "m_top_g": 0.23,
+  "m_liner_g": 0.467,
+  "sideways_top": "nothing in the top 15 deg: above z_B -0.3 only the centre band (|y| <= 3.5) exists, the liner fills its full width; the top is held sideways only as a cantilever of the strip from the lipped part (and by the bush, which presses it into the floor at every stop)",
+  "radial_top_deflection_at_1000g_mm": 0.0446,
+  "lipped_press_fit_hold_N": 15.33,
+  "liner_inertia_at_1000g_N": 4.58,
+  "F_top_at_jar_off_level_N": 0.237,
+  "stop_load_direction": "radial into the floor (compression) + traction along the arc into the channel's round end walls: the stop itself needs no retention"
+ },
+ "side_stack": {
+  "nominal_total_gap_mm": 0.2,
+  "per_side_nominal_mm": 0.1,
+  "linear_worst_total_min_mm": -0.07,
+  "linear_worst_total_max_mm": 0.53,
+  "rss_total_mm": [
+   0.079,
+   0.321
+  ],
+  "faced_at_assembly": "bosses drawn 0.18, faced to (measured slot - measured plate stack - 2 x 0.05..0.08) / 2 each: per side 0.05-0.08 whatever the stock (needs boss >= 0.12 after facing for S12's stacked run; plate stack up to 10.5 + 0.18 leaves 0.12 at 11.0 - 0.05 - 2 x 0.08)"
+ }
+}
