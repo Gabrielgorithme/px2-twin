@@ -95,7 +95,13 @@ class ShotEnergySim(SimModule):
         df = upstream["draw_force"]
         from px2_twin.sims.draw_force.sim import limb_frame_cad
 
-        cad_m = limb_frame_cad(design, cad)  # LIMB-TWIN: masses in draw_force's limb frame
+        # LIMB-TWIN, audited in SHOT-REAUDIT: the masses and the virtual mass are placed in the limb frame draw_force
+        # solved (crown_tpu: TipGrip free 212, axle (10, 7.76); rigid: the snapshot, bit-identical). virtual_mass
+        # takes the tip frame from draw_force's own points (limb_xy[-1] is its free-length end), so the tip-rest CoM,
+        # the rigid limb length and the free-limb mass must be measured from that same end; the snapshot's end
+        # (free 182, axle (40, 7.76)) is 30 mm inboard of it on crown_tpu. Same axle, same total limb mass.
+        # hook_pin_y_B is a riser (frame B) height, not a limb field: limb_frame_cad leaves it as it is.
+        cad_m = limb_frame_cad(design, cad)
         mm = load_mass_model(design, cad_m)
         vm = virtual_mass(df, mm, design.limbs_strings.secondary_post_B, cad_m.limb.free_length_mm, cad.hook_pin_y_B)
         path = ShotPath(df, vm)

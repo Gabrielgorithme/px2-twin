@@ -29,6 +29,58 @@ cam close-up) move smoothly; **follow bolt** makes the camera ride with the bolt
 still work). The URL keeps the older fixed views (`?view=iso|side|top|front|rear`, `?zoom=<node>&pad=<mm>`).
 All URL parameters: `px2_twin/web/3d/README.md`.
 
+## Play: the lever and the trigger by hand (TOY-SHELL .. TOY-POLISH)
+
+Play is a second mode beside the timeline, off by default. Open it with `?play=1` in the address
+(`/web/3d/ws_v/a/index.html?build=p2_sized&play=1`) or with **More > Modes > Play**; **Timeline** on its strip goes
+back. Without `?play=1` the page loads no Play file and looks as before. The flag is never remembered: the page always
+opens on the timeline.
+
+You drag the cocking lever and the trigger and the sims' forces answer: the lever snaps back when you let go, the latch
+catches at the rear stop, the trigger is pushed back by the string until you pull it past the break, then the shot
+sim's own run is replayed in slow motion. The lever and the trigger are live models in the page (fixed 50 µs and 10 µs
+steps on tables baked from the sims); everything from the break on is a replay of the sims' runs.
+
+Controls
+
+- Mouse or one finger on the lever or the trigger: grab, drag, let go. A finger may land up to 22 px beside the
+  part (44 px touch targets). One finger anywhere else orbits, two fingers zoom and pan, as on the timeline. The cursor
+  shows a hand over a part you can grab and a closed hand while you hold it; the part keeps its usual outline.
+- Strip buttons: **Reset** (back to rest, lever stowed), **Half draw** (lever held at half the draw), **Cocked**
+  (latched, lever stowed), **Ready** (cocked with the chosen bolt on the rail). They are teleports, not motions.
+- Keys: **Escape** lets go of the part you hold (otherwise Escape does what it did), **R** resets to rest. The
+  timeline's keys (Space, the arrow keys) do nothing in Play and work again after leaving it. Leaving Play puts the
+  timeline back exactly where it was (same point, and playing again if it was playing).
+- The first time, one line under the lever says what to do; it goes at the first grab and is not shown again in
+  that browser.
+- The strip's **?** holds Play's tools: **Save session** (a file with the event lists and the final state),
+  **Replay session…** (reads such a file, replays it and says whether it reproduced the saved state bit for bit),
+  **Copy link** (this page with the start point and the settings: build, `play`, `toystart`, `toytime`, `ttime`,
+  `stime`, `bolt`, `ea`, `haptic`; nothing else), and, on a device that can vibrate, the **haptic tick** switch.
+- `?haptic=1`: a 12 ms vibration at the catch and at the break, on a device with `navigator.vibrate` (a phone). Off
+  by default; it changes no number and draws nothing.
+- `?toystart=rest|half_draw|cocked|ready`, `?toytime=20` (lever free flight 1/20×), `?ttime=auto|100|20|1`,
+  `?stime=400` (shot 1/400×), `?bolt=250`, `?ea=300`: what a Play link carries; `?toylite=1`: lite drawing.
+
+What the markers mean (click or tap one for the explanation; nothing else is written on the screen)
+
+- **≈** beside a chip, a gauge or a HUD row: an assumption or a reduced model is in play right now (the latch's
+  "no model" stretches, what plays after the break, the release seam, how far to trust the efficiency).
+- **!** beside the stow-stop energy or after a shot: something there is not modelled (the stop itself, the bow's
+  motion after the end of the sim's run).
+- **?** at the end of the chips: what is live in Play, its sources, and the tools above; **?** beside Load bolt: why
+  no bolt can go on the rail now.
+- The gauges at the lever's grip and at the trigger: the hand or finger force now (live model), the sims'
+  quasi-static value at that angle, and the limit; "virtual hand" (assumed) explains how the part follows you.
+
+Tests (from the repository root, one at a time; they use the session server of `px2_twin/web/3d/conftest.py`):
+
+```
+python -m pytest -q px2_twin/web/3d/test_toy_polish.py     # touch, phone layout, keys, hint, session replay, link, haptic
+python -m pytest -q px2_twin/web/3d/test_toy_shell.py px2_twin/web/3d/test_toy_lever.py px2_twin/web/3d/test_toy_latch.py
+python -m pytest -q px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_toy_shot.py px2_twin/web/3d/test_toy_loads.py
+```
+
 ## After a CAD change: the mesh set and the part map
 
 The 3D parts are a mesh set made from a STEP export of the assembly, plus a part map that tells the viewer which

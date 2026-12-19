@@ -1624,12 +1624,13 @@ function enterPlay() {
   return playEntering;
 }
 async function enterPlayOnce() {
-  if (playback.playing) playback.pause();
+  const wasPlaying = playback.playing; // TOY-POLISH: leaving Play puts the timeline back as it was, playing included
+  if (wasPlaying) playback.pause();
   const { enterPlay: enter } = await import("./toy/mode.js");
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
     useLive: (p) => S.anim.useLive(p), endLive: () => { S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
     liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
-    progress: (text) => playMessage(text) });
+    progress: (text) => playMessage(text), afterLeave: () => wasPlaying && playback.play() });
   // TOY-PERF hooks live under PX2V.toy (TOY-SHELL-FIX): Play adds only toy and applyLive to PX2V (test_toy_shell.py)
   Object.assign(toy, {
     renderNow: drawNow, // TOY-PERF: a render now (tests, frameTime)

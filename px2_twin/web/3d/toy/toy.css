@@ -23,3 +23,21 @@
 .toy-gauge .toy-g-lim { position: absolute; top: -1px; bottom: -1px; width: 1px; background: currentColor; opacity: .45; }
 .toy-gauge .toy-g-band { position: absolute; top: 0; bottom: 0; background: currentColor; opacity: .2; }
 .toy-tgauge { width: 250px; }
+/* TOY-POLISH: the first-use hint (one line under the lever's grip, gone after the first grab; the gauge's panel colours
+   and font), and the phone's one-column layout (under 768 px, as viewer.css / a.css): the strip scrolls sideways in
+   its own height, its buttons and markers are 44 px touch targets, the notes and gauges stay inside the screen */
+.toy-hint { position: absolute; left: 0; top: 0; z-index: 5; padding: 3px 8px; font-size: 12px; line-height: 1.35; white-space: nowrap;
+  background: var(--pan2, #fff); border: 1px solid var(--hair, #ccc); border-radius: 3px; pointer-events: none; }
+.toy-strip .toy-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.toy-strip .toy-tools label.va-ib { cursor: pointer; }
+@media (max-width: 767px) {
+  .toy-strip { position: static; overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap; scrollbar-width: none; gap: 6px; }
+  .toy-strip > * { flex: 0 0 auto; }
+  .toy-strip .toy-sp { flex: 0 0 4px; }
+  .toy-strip button, .toy-strip .va-ib, .toy-strip input[type=range] { min-height: 44px; }
+  .toy-strip .toy-why, .toy-strip .toy-mark { min-width: 44px; height: 44px; border-radius: 3px; }
+  .toy-strip .toy-note { position: absolute; left: 8px; right: 8px; max-width: none; max-height: 60vh; overflow: auto; }
+  .toy-gauge { width: min(230px, 56vw); font-size: 11px; }
+  .toy-tgauge { width: min(250px, 60vw); }
+  .toy-gauge .toy-mark { min-height: 44px; }
+}

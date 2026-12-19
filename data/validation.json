@@ -839,6 +839,13 @@
   "shot_energy": {
    "audits": [
     {
+     "task": "SHOT-REAUDIT",
+     "audit_report": "ops/audits/SHOT-REAUDIT.1.md",
+     "commit": "bb0c31ec2b1b1cf8e022a3a62ee8c56414252437",
+     "merged_as": null,
+     "credited_by": "run2: its audited branch changed these files"
+    },
+    {
      "task": "BAL-02",
      "audit_report": "ops/audits/BAL-02.4.md",
      "commit": "b0ef4d9631a1176d395ca50fcc0dc0fe03fff72f",
@@ -991,8 +998,8 @@
      "task": "BAL-02"
     },
     "px2_twin/sims/shot_energy/sim.py": {
-     "sha256": "1fa8dc503dd2a0ab7654817f7d953c3bc369c65ffed0b40e3f4e112b8da22a22",
-     "task": "BAL-02"
+     "sha256": "904b099e00f2477f116fc4d65da92cb926de3c9429065ccd6df8cf0524fb7e31",
+     "task": "SHOT-REAUDIT"
     },
     "px2_twin/sims/shot_energy/study.py": {
      "sha256": "333471e6d248a870a4ec5a0f732fa8c74251f4315de1a46f587dc78198b40ab4",
