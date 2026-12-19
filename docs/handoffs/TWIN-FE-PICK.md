@@ -146,6 +146,22 @@ each mapped onto its own build's mesh.
   `tests/test_cad_sync.py` 23 passed; `test_perf.py` (harness deselected, passed alone above) 5 passed;
   `test_fe_tex.py` (self-test deselected, passed alone above): 16 passed.
 
+## Tests (session 3, 12-19, on the merged tree: main 683f3a16 merged in as 0f47cb3b)
+
+- p2_sized cold build for key 65625bab: 49 PASS / 3 WARN / 0 FAIL (as LIMB-TWIN), 26 min (07:29-07:55), copied into
+  `wt2/merge/scratch/twin_cache` with its ring table and the toy packs the fixture bakes (cocking, lever, latch,
+  trigger, trigger_loads), SHA-256 of the build JSON equal in both places (1e5e2ca6…).
+- `test_fe_tex.py::test_fe_tex_browser_selftest` on p2_pick: **passed** (08:00-08:35, the toy packs baked during it;
+  `scratch/fepick/fe_tex6.log`).
+- `test_perf.py::test_perf_harness_desktop_and_phone` on p2_pick: **passed**, 6 min on warm caches
+  (`scratch/fepick/perf6.log`).
+- `tests/test_line_endings.py` 4 passed; `tests/test_fe_pick.py` 2 passed; `tests/test_cad_sync.py` 23 passed;
+  `tests/test_cycle_contract.py` 34 passed, 1 skipped (l.864 TWIN-5 sim-version skip, as on main), 515 s;
+  `test_perf.py` (harness deselected, passed alone above) 5 passed; `test_fe_tex.py` (self-test deselected,
+  passed alone above) 16 passed, 870 s.
+
 ## Next steps
 
-None for this task: both browser tests pass on p2_pick with no test, threshold or build change.
+None for this task: both browser tests pass on p2_pick on the merged tree with no test, threshold or build change. If
+main merges another .py change under `px2_twin/{core,twin,sims,effort}` before this branch, the merged key moves and
+the merge run needs a cold p2_sized again: rebuild with `python -m px2_twin.twin.build p2_sized` on the merged tree.
