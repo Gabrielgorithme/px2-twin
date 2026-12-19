@@ -217,7 +217,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [],
-   "tests": "tests/test_line_endings.py tests/test_validation.py tests/test_validation_run2.py px2_twin/sims/shot_energy",
+   "tests": "tests/test_line_endings.py tests/test_validation.py tests/test_validation_run2.py px2_twin/sims/shot_energy --deselect=tests/test_validation.py::test_real_registry_names_passed_audits",
+   "tests_note": "TEMPORARY, coordinator 12-19 under Gabriel's 12-16 temporary-measures rule: pre-audit runs only; the merge full suite checks it after ops/audits/SHOT-REAUDIT.1.md exists; scoped to this task, so it ends with it.",
    "title": "Re-audit shot_energy after LIMB-TWIN's limb-frame change (unblocks main): test_real_shot_energy_mesh_edit_drops_the_flag fails because shot_energy/sim.py changed since audit BAL-02 (masses now in draw_force's limb frame, cc2c28a7, Tier 1); the validation system is right, audit the code and record it, never edit the test",
    "spec": "run2/specs/SHOT-REAUDIT.md; docs/handoffs/LIMB-TWIN.md; ops/audits/BAL-02.4.md; px2_twin/core/validation.py; run2/DESIGN_LOCK.md",
    "acceptance": [
