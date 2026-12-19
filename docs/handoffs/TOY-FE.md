@@ -39,8 +39,9 @@ Timeline mode is untouched.
 - `px2_twin/web/3d/toy/mode.js`: the load vector TOY-LOADS builds is now built when the effort or the FE colours are on;
   `liveFe` builds the FE sample (contact state, limb strain, carriage position, the statics' slot normals, midarm
   force and hand while the hand holds the lever) and the live scales; `toy.fe()` for the tests.
-- `px2_twin/twin/fe_fields.py`: the catalogue summary carries `field_kind` when the field has one (the limbs' beam
-  fields), which the port of `_approx_follow` reads. No number changes.
+- `px2_twin/api/fe_kind.py` (new) and `px2_twin/api/server.py`: `/api/fe_fields` stamps each field summary with its
+  meta's `field_kind` when it has one (the limbs' beam fields), which the port of `_approx_follow` reads. No number
+  changes. `px2_twin/twin/fe_fields.py` is left as on main (Decision 13).
 - `px2_twin/web/3d/test_toy_fe.py` (new).
 
 ## Acceptance 1: the page's maths equals the server's scales entry at every sample
@@ -181,8 +182,9 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
 7. **The lever-chain marker is shown whenever those parts show a field in Play**, at any lever angle (the note says the
    pattern is exact at the rear stop only). The mirrored plates (PlateMidarmV2_M, PlateSliderV3_M) are the same solves
    and carry it too.
-8. **`field_kind` added to the catalogue summary** (only fields that have it: the 20 limb beam fields): the server's
-   `_approx_follow` reads it from the field's meta, which the page does not fetch for every field.
+8. **`field_kind` added to the catalogue answer** (only fields that have it: the 20 limb beam fields): the server's
+   `_approx_follow` reads it from the field's meta, which the page does not fetch for every field. Where it is added
+   moved in Decision 13.
 9. **The lever-chain marker uses VIEW-BLACK's existing "≈" (fe_accuracy.js)**: the painted state carries a
    `liveAccuracy` only in Play; the tree, the part panel and the legend read it as they read a field's manifest
    `accuracy`. No new element type, no text over the view.
@@ -212,6 +214,17 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    server stays asserted. Alternatives: keep 12 % (fails on a fact of the mesh, not of the code); compare against the
    full display mesh (on a real GPU the page loads it; the headless page stays at lite, not measured); an absolute bound
    in u (it would change the check's form; the relative one only counts samples above u 0.02).
+
+13. **`field_kind` is stamped in the API layer, not in `twin/fe_fields.py` (rework after the 12-19 14:29 / 14:39
+   merge reds, `p2_sized did not warm`).** `twin/build.py` keys every build cache on a SHA-256 of all .py files under
+   `px2_twin/{core,twin,sims,effort}`. TOY-FE's two lines in `twin/fe_fields.py` changed that key, so the merge tree
+   had to build p2_sized cold: 829 s measured on 12-19 06:54, over the tests' 600 s warm limit (`WARM_TIMEOUT_S`,
+   `checks/headless_dump.py`). Moving the two lines to `px2_twin/api/fe_kind.py` (called by `/api/fe_fields`, outside
+   the fingerprint) gives the same answer to the page and leaves the build keys equal to main's: p2_sized
+   `65625bab19792b8428b3d866`, p2_pick `993d13eb8b5d61b136055c30`, both already cached in main's and the merge tree's
+   `scratch/twin_cache`. Alternatives: raise the warm limit (a test threshold, not authorised), or pre-warm the merge
+   tree (not mine to touch). `test_beam_fields_carry_their_kind` now reads the catalogue through `add_field_kind`, as
+   the page gets it.
 
 ## Tests
 
@@ -245,7 +258,7 @@ closing.
 
 ## Next steps
 
-None. TWIN-FE-PICK reached main (ded33971); merged in 18e3b703, one conflict in `px2_twin/twin/fe_fields.py`
+None. The 12-19 14:29 / 14:39 merge reds (`p2_sized did not warm`) are fixed by Decision 13. Before that: TWIN-FE-PICK reached main (ded33971); merged in 18e3b703, one conflict in `px2_twin/twin/fe_fields.py`
 resolved as planned (TOY-FE's two `field_kind` lines, then TWIN-FE-PICK's `if variant:` block and its `acc = ...`
 line; identical to `scratch/fe_fields_merged_TWINFEPICK_830d1835.py`). All targeted tests green (## Tests).
 
