@@ -1,0 +1,3980 @@
+{
+ "_labels": "plate geometry measured (CAD read-back); environment simulated (Run 1 2D); spring assumed data on simulated\ngeometry (wire model); all clearances simulated 2D.",
+ "scan": {
+  "blocks": [
+   {
+    "s": 2.0,
+    "dphi": -30,
+    "D": [
+     -204.492,
+     14.006
+    ],
+    "t_load": 4.16,
+    "clear": {
+     "tensioner": 0.928,
+     "midarm": 9.651,
+     "trigger_sweep": 3.231,
+     "pin_C": 8.036,
+     "nut_sweep": 9.786,
+     "sear_sweep_rear": 1.519
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.094,
+     "SliderBody_MidPlateV2-1": 2.094,
+     "MirrorSliderBody_OutPlateV2-2": 2.094,
+     "SliderBody_OutPlateV2-1": 2.094
+    },
+    "pin_D_options": 57,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.0,
+       11.25
+      ],
+      "move_mm": 2.14,
+      "wall_min": 3.159
+     },
+     {
+      "pin_D": [
+       -209.75,
+       10.75
+      ],
+      "move_mm": 2.15,
+      "wall_min": 2.758
+     },
+     {
+      "pin_D": [
+       -210.0,
+       11.0
+      ],
+      "move_mm": 2.24,
+      "wall_min": 3.028
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.75
+      ],
+      "move_mm": 2.26,
+      "wall_min": 3.184
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.5
+      ],
+      "move_mm": 2.3,
+      "wall_min": 3.279
+     }
+    ]
+   },
+   {
+    "s": 2.0,
+    "dphi": -20,
+    "D": [
+     -204.432,
+     13.662
+    ],
+    "t_load": 4.13,
+    "clear": {
+     "tensioner": 1.266,
+     "midarm": 9.177,
+     "trigger_sweep": 2.909,
+     "pin_C": 8.078,
+     "nut_sweep": 9.332,
+     "sear_sweep_rear": 1.006
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.438,
+     "SliderBody_MidPlateV2-1": 2.438,
+     "MirrorSliderBody_OutPlateV2-2": 2.438,
+     "SliderBody_OutPlateV2-1": 2.438
+    },
+    "pin_D_options": 56,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.0,
+       11.0
+      ],
+      "move_mm": 2.24,
+      "wall_min": 3.028
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.75
+      ],
+      "move_mm": 2.26,
+      "wall_min": 3.124
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.5
+      ],
+      "move_mm": 2.3,
+      "wall_min": 3.207
+     },
+     {
+      "pin_D": [
+       -210.0,
+       10.75
+      ],
+      "move_mm": 2.36,
+      "wall_min": 2.78
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.25
+      ],
+      "move_mm": 2.37,
+      "wall_min": 3.298
+     }
+    ]
+   },
+   {
+    "s": 2.0,
+    "dphi": -10,
+    "D": [
+     -204.313,
+     13.335
+    ],
+    "t_load": 4.13,
+    "clear": {
+     "tensioner": 1.647,
+     "midarm": 8.755,
+     "trigger_sweep": 2.617,
+     "pin_C": 8.188,
+     "nut_sweep": 8.858,
+     "sear_sweep_rear": 0.517
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.765,
+     "SliderBody_MidPlateV2-1": 2.765,
+     "MirrorSliderBody_OutPlateV2-2": 2.765,
+     "SliderBody_OutPlateV2-1": 2.765
+    },
+    "pin_D_options": 61,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.0,
+       11.0
+      ],
+      "move_mm": 2.24,
+      "wall_min": 3.028
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.75
+      ],
+      "move_mm": 2.26,
+      "wall_min": 3.145
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.5
+      ],
+      "move_mm": 2.3,
+      "wall_min": 3.214
+     },
+     {
+      "pin_D": [
+       -210.0,
+       10.75
+      ],
+      "move_mm": 2.36,
+      "wall_min": 2.78
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.25
+      ],
+      "move_mm": 2.37,
+      "wall_min": 3.293
+     }
+    ]
+   },
+   {
+    "s": 2.2,
+    "dphi": -30,
+    "D": [
+     -204.692,
+     13.988
+    ],
+    "t_load": 4.41,
+    "clear": {
+     "tensioner": 0.847,
+     "midarm": 9.598,
+     "trigger_sweep": 3.173,
+     "pin_C": 7.836,
+     "nut_sweep": 9.738,
+     "sear_sweep_rear": 1.462
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.112,
+     "SliderBody_MidPlateV2-1": 2.112,
+     "MirrorSliderBody_OutPlateV2-2": 2.112,
+     "SliderBody_OutPlateV2-1": 2.112
+    },
+    "pin_D_options": 45,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.0,
+       10.75
+      ],
+      "move_mm": 2.36,
+      "wall_min": 2.78
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.25
+      ],
+      "move_mm": 2.37,
+      "wall_min": 3.196
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.0
+      ],
+      "move_mm": 2.46,
+      "wall_min": 3.06
+     },
+     {
+      "pin_D": [
+       -210.5,
+       12.0
+      ],
+      "move_mm": 2.5,
+      "wall_min": 3.132
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.75
+      ],
+      "move_mm": 2.51,
+      "wall_min": 3.189
+     }
+    ]
+   },
+   {
+    "s": 2.2,
+    "dphi": -20,
+    "D": [
+     -204.625,
+     13.611
+    ],
+    "t_load": 4.35,
+    "clear": {
+     "tensioner": 1.18,
+     "midarm": 9.124,
+     "trigger_sweep": 2.817,
+     "pin_C": 7.883,
+     "nut_sweep": 9.276,
+     "sear_sweep_rear": 0.946
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.489,
+     "SliderBody_MidPlateV2-1": 2.489,
+     "MirrorSliderBody_OutPlateV2-2": 2.489,
+     "SliderBody_OutPlateV2-1": 2.489
+    },
+    "pin_D_options": 47,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.25,
+       11.25
+      ],
+      "move_mm": 2.37,
+      "wall_min": 3.1
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.0
+      ],
+      "move_mm": 2.46,
+      "wall_min": 3.06
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.75
+      ],
+      "move_mm": 2.51,
+      "wall_min": 3.163
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.5
+      ],
+      "move_mm": 2.55,
+      "wall_min": 3.243
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.25
+      ],
+      "move_mm": 2.61,
+      "wall_min": 3.331
+     }
+    ]
+   },
+   {
+    "s": 2.2,
+    "dphi": -10,
+    "D": [
+     -204.494,
+     13.25
+    ],
+    "t_load": 4.33,
+    "clear": {
+     "tensioner": 1.559,
+     "midarm": 8.704,
+     "trigger_sweep": 2.493,
+     "pin_C": 8.006,
+     "nut_sweep": 8.796,
+     "sear_sweep_rear": 0.458
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.85,
+     "SliderBody_MidPlateV2-1": 2.85,
+     "MirrorSliderBody_OutPlateV2-2": 2.85,
+     "SliderBody_OutPlateV2-1": 2.85
+    },
+    "pin_D_options": 47,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.25,
+       11.0
+      ],
+      "move_mm": 2.46,
+      "wall_min": 3.06
+     },
+     {
+      "pin_D": [
+       -210.5,
+       12.0
+      ],
+      "move_mm": 2.5,
+      "wall_min": 3.132
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.75
+      ],
+      "move_mm": 2.51,
+      "wall_min": 3.189
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.5
+      ],
+      "move_mm": 2.55,
+      "wall_min": 3.256
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.25
+      ],
+      "move_mm": 2.61,
+      "wall_min": 3.33
+     }
+    ]
+   },
+   {
+    "s": 2.4,
+    "dphi": -30,
+    "D": [
+     -204.891,
+     13.971
+    ],
+    "t_load": 4.68,
+    "clear": {
+     "tensioner": 0.782,
+     "midarm": 9.553,
+     "trigger_sweep": 3.121,
+     "pin_C": 7.636,
+     "nut_sweep": 9.697,
+     "sear_sweep_rear": 1.415
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.129,
+     "SliderBody_MidPlateV2-1": 2.129,
+     "MirrorSliderBody_OutPlateV2-2": 2.129,
+     "SliderBody_OutPlateV2-1": 2.129
+    },
+    "pin_D_options": 37,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.25,
+       11.0
+      ],
+      "move_mm": 2.46,
+      "wall_min": 3.06
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.5
+      ],
+      "move_mm": 2.55,
+      "wall_min": 3.129
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.25
+      ],
+      "move_mm": 2.61,
+      "wall_min": 3.234
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.0
+      ],
+      "move_mm": 2.75,
+      "wall_min": 2.887
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.25
+      ],
+      "move_mm": 2.76,
+      "wall_min": 2.84
+     }
+    ]
+   },
+   {
+    "s": 2.4,
+    "dphi": -20,
+    "D": [
+     -204.818,
+     13.559
+    ],
+    "t_load": 4.57,
+    "clear": {
+     "tensioner": 1.109,
+     "midarm": 9.08,
+     "trigger_sweep": 2.728,
+     "pin_C": 7.688,
+     "nut_sweep": 9.229,
+     "sear_sweep_rear": 0.895
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.541,
+     "SliderBody_MidPlateV2-1": 2.541,
+     "MirrorSliderBody_OutPlateV2-2": 2.541,
+     "SliderBody_OutPlateV2-1": 2.541
+    },
+    "pin_D_options": 34,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.5,
+       11.25
+      ],
+      "move_mm": 2.61,
+      "wall_min": 3.133
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.0
+      ],
+      "move_mm": 2.75,
+      "wall_min": 2.887
+     },
+     {
+      "pin_D": [
+       -210.75,
+       11.75
+      ],
+      "move_mm": 2.76,
+      "wall_min": 2.947
+     },
+     {
+      "pin_D": [
+       -210.75,
+       11.5
+      ],
+      "move_mm": 2.8,
+      "wall_min": 3.021
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.0
+      ],
+      "move_mm": 3.0,
+      "wall_min": 2.643
+     }
+    ]
+   },
+   {
+    "s": 2.4,
+    "dphi": -10,
+    "D": [
+     -204.675,
+     13.166
+    ],
+    "t_load": 4.53,
+    "clear": {
+     "tensioner": 1.485,
+     "midarm": 8.661,
+     "trigger_sweep": 2.371,
+     "pin_C": 7.825,
+     "nut_sweep": 8.742,
+     "sear_sweep_rear": 0.41
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.934,
+     "SliderBody_MidPlateV2-1": 2.934,
+     "MirrorSliderBody_OutPlateV2-2": 2.934,
+     "SliderBody_OutPlateV2-1": 2.934
+    },
+    "pin_D_options": 39,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.5,
+       11.25
+      ],
+      "move_mm": 2.61,
+      "wall_min": 3.132
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.0
+      ],
+      "move_mm": 2.75,
+      "wall_min": 2.887
+     },
+     {
+      "pin_D": [
+       -210.75,
+       11.75
+      ],
+      "move_mm": 2.76,
+      "wall_min": 2.947
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.25
+      ],
+      "move_mm": 2.76,
+      "wall_min": 2.84
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.5
+      ],
+      "move_mm": 2.8,
+      "wall_min": 2.806
+     }
+    ]
+   },
+   {
+    "s": 2.6,
+    "dphi": -30,
+    "D": [
+     -205.09,
+     13.953
+    ],
+    "t_load": 4.97,
+    "clear": {
+     "tensioner": 0.727,
+     "midarm": 9.515,
+     "trigger_sweep": 3.07,
+     "pin_C": 7.436,
+     "nut_sweep": 9.662,
+     "sear_sweep_rear": 1.375
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.147,
+     "SliderBody_MidPlateV2-1": 2.147,
+     "MirrorSliderBody_OutPlateV2-2": 2.147,
+     "SliderBody_OutPlateV2-1": 2.147
+    },
+    "pin_D_options": 23,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.75,
+       11.5
+      ],
+      "move_mm": 2.8,
+      "wall_min": 3.021
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.0
+      ],
+      "move_mm": 3.0,
+      "wall_min": 2.643
+     },
+     {
+      "pin_D": [
+       -211.0,
+       11.75
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.707
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.25
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.594
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.0
+      ],
+      "move_mm": 3.25,
+      "wall_min": 2.4
+     }
+    ]
+   },
+   {
+    "s": 2.6,
+    "dphi": -20,
+    "D": [
+     -205.011,
+     13.507
+    ],
+    "t_load": 4.79,
+    "clear": {
+     "tensioner": 1.049,
+     "midarm": 9.042,
+     "trigger_sweep": 2.643,
+     "pin_C": 7.493,
+     "nut_sweep": 9.189,
+     "sear_sweep_rear": 0.852
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.593,
+     "SliderBody_MidPlateV2-1": 2.593,
+     "MirrorSliderBody_OutPlateV2-2": 2.593,
+     "SliderBody_OutPlateV2-1": 2.593
+    },
+    "pin_D_options": 22,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.0,
+       12.0
+      ],
+      "move_mm": 3.0,
+      "wall_min": 2.643
+     },
+     {
+      "pin_D": [
+       -211.0,
+       11.75
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.707
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.25
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.594
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.0
+      ],
+      "move_mm": 3.25,
+      "wall_min": 2.4
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.25
+      ],
+      "move_mm": 3.26,
+      "wall_min": 2.348
+     }
+    ]
+   },
+   {
+    "s": 2.6,
+    "dphi": -10,
+    "D": [
+     -204.856,
+     13.081
+    ],
+    "t_load": 4.74,
+    "clear": {
+     "tensioner": 1.423,
+     "midarm": 8.625,
+     "trigger_sweep": 2.251,
+     "pin_C": 7.644,
+     "nut_sweep": 8.696,
+     "sear_sweep_rear": 0.37
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 3.019,
+     "SliderBody_MidPlateV2-1": 3.019,
+     "MirrorSliderBody_OutPlateV2-2": 3.019,
+     "SliderBody_OutPlateV2-1": 3.019
+    },
+    "pin_D_options": 31,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.75,
+       11.5
+      ],
+      "move_mm": 2.8,
+      "wall_min": 3.021
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.0
+      ],
+      "move_mm": 3.0,
+      "wall_min": 2.643
+     },
+     {
+      "pin_D": [
+       -211.0,
+       11.75
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.707
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.25
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.594
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.5
+      ],
+      "move_mm": 3.04,
+      "wall_min": 2.558
+     }
+    ]
+   },
+   {
+    "s": 2.8,
+    "dphi": -30,
+    "D": [
+     -205.289,
+     13.936
+    ],
+    "t_load": 5.28,
+    "clear": {
+     "tensioner": 0.682,
+     "midarm": 9.482,
+     "trigger_sweep": 3.024,
+     "pin_C": 7.236,
+     "nut_sweep": 9.631,
+     "sear_sweep_rear": 1.34
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.164,
+     "SliderBody_MidPlateV2-1": 2.164,
+     "MirrorSliderBody_OutPlateV2-2": 2.164,
+     "SliderBody_OutPlateV2-1": 2.164
+    },
+    "pin_D_options": 13,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.0,
+       11.75
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.707
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.0
+      ],
+      "move_mm": 3.25,
+      "wall_min": 2.4
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.25
+      ],
+      "move_mm": 3.26,
+      "wall_min": 2.348
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.5
+      ],
+      "move_mm": 3.29,
+      "wall_min": 2.31
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.25
+      ],
+      "move_mm": 3.51,
+      "wall_min": 2.102
+     }
+    ]
+   },
+   {
+    "s": 2.8,
+    "dphi": -20,
+    "D": [
+     -205.205,
+     13.455
+    ],
+    "t_load": 5.03,
+    "clear": {
+     "tensioner": 0.999,
+     "midarm": 9.01,
+     "trigger_sweep": 2.56,
+     "pin_C": 7.298,
+     "nut_sweep": 9.153,
+     "sear_sweep_rear": 0.815
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.645,
+     "SliderBody_MidPlateV2-1": 2.645,
+     "MirrorSliderBody_OutPlateV2-2": 2.645,
+     "SliderBody_OutPlateV2-1": 2.645
+    },
+    "pin_D_options": 12,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.25,
+       12.0
+      ],
+      "move_mm": 3.25,
+      "wall_min": 2.4
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.25
+      ],
+      "move_mm": 3.26,
+      "wall_min": 2.348
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.5
+      ],
+      "move_mm": 3.29,
+      "wall_min": 2.31
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.25
+      ],
+      "move_mm": 3.51,
+      "wall_min": 2.102
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.5
+      ],
+      "move_mm": 3.54,
+      "wall_min": 2.062
+     }
+    ]
+   },
+   {
+    "s": 2.8,
+    "dphi": -10,
+    "D": [
+     -205.038,
+     12.997
+    ],
+    "t_load": 4.94,
+    "clear": {
+     "tensioner": 1.369,
+     "midarm": 8.594,
+     "trigger_sweep": 2.136,
+     "pin_C": 7.464,
+     "nut_sweep": 8.656,
+     "sear_sweep_rear": 0.338
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 3.103,
+     "SliderBody_MidPlateV2-1": 3.103,
+     "MirrorSliderBody_OutPlateV2-2": 3.103,
+     "SliderBody_OutPlateV2-1": 3.103
+    },
+    "pin_D_options": 19,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.25,
+       12.0
+      ],
+      "move_mm": 3.25,
+      "wall_min": 2.4
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.25
+      ],
+      "move_mm": 3.26,
+      "wall_min": 2.348
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.5
+      ],
+      "move_mm": 3.29,
+      "wall_min": 2.31
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.75
+      ],
+      "move_mm": 3.34,
+      "wall_min": 2.278
+     },
+     {
+      "pin_D": [
+       -211.25,
+       13.0
+      ],
+      "move_mm": 3.4,
+      "wall_min": 2.256
+     }
+    ]
+   },
+   {
+    "s": 3.0,
+    "dphi": -30,
+    "D": [
+     -205.489,
+     13.919
+    ],
+    "t_load": 5.65,
+    "clear": {
+     "tensioner": 0.643,
+     "midarm": 9.454,
+     "trigger_sweep": 2.98,
+     "pin_C": 7.036,
+     "nut_sweep": 9.605,
+     "sear_sweep_rear": 1.309
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.181,
+     "SliderBody_MidPlateV2-1": 2.181,
+     "MirrorSliderBody_OutPlateV2-2": 2.181,
+     "SliderBody_OutPlateV2-1": 2.181
+    },
+    "pin_D_options": 3,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.5,
+       12.25
+      ],
+      "move_mm": 3.51,
+      "wall_min": 2.102
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.5
+      ],
+      "move_mm": 3.54,
+      "wall_min": 2.062
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.75
+      ],
+      "move_mm": 3.58,
+      "wall_min": 2.03
+     }
+    ]
+   },
+   {
+    "s": 3.0,
+    "dphi": -20,
+    "D": [
+     -205.398,
+     13.404
+    ],
+    "t_load": 5.26,
+    "clear": {
+     "tensioner": 0.955,
+     "midarm": 8.982,
+     "trigger_sweep": 2.482,
+     "pin_C": 7.104,
+     "nut_sweep": 9.122,
+     "sear_sweep_rear": 0.782
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.696,
+     "SliderBody_MidPlateV2-1": 2.696,
+     "MirrorSliderBody_OutPlateV2-2": 2.696,
+     "SliderBody_OutPlateV2-1": 2.696
+    },
+    "pin_D_options": 9,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.5,
+       12.25
+      ],
+      "move_mm": 3.51,
+      "wall_min": 2.102
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.5
+      ],
+      "move_mm": 3.54,
+      "wall_min": 2.062
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.75
+      ],
+      "move_mm": 3.58,
+      "wall_min": 2.03
+     },
+     {
+      "pin_D": [
+       -211.5,
+       13.0
+      ],
+      "move_mm": 3.64,
+      "wall_min": 2.007
+     },
+     {
+      "pin_D": [
+       -211.5,
+       13.25
+      ],
+      "move_mm": 3.72,
+      "wall_min": 2.001
+     }
+    ]
+   },
+   {
+    "s": 3.0,
+    "dphi": -10,
+    "D": [
+     -205.219,
+     12.912
+    ],
+    "t_load": 5.15,
+    "clear": {
+     "tensioner": 1.323,
+     "midarm": 8.566,
+     "trigger_sweep": 2.021,
+     "pin_C": 7.285,
+     "nut_sweep": 8.62,
+     "sear_sweep_rear": 0.312
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 3.188,
+     "SliderBody_MidPlateV2-1": 3.188,
+     "MirrorSliderBody_OutPlateV2-2": 3.188,
+     "SliderBody_OutPlateV2-1": 3.188
+    },
+    "pin_D_options": 11,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.5,
+       12.25
+      ],
+      "move_mm": 3.51,
+      "wall_min": 2.102
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.5
+      ],
+      "move_mm": 3.54,
+      "wall_min": 2.062
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.75
+      ],
+      "move_mm": 3.58,
+      "wall_min": 2.03
+     },
+     {
+      "pin_D": [
+       -211.5,
+       13.0
+      ],
+      "move_mm": 3.64,
+      "wall_min": 2.007
+     },
+     {
+      "pin_D": [
+       -211.5,
+       13.25
+      ],
+      "move_mm": 3.72,
+      "wall_min": 2.001
+     }
+    ]
+   },
+   {
+    "s": 3.2,
+    "dphi": -30,
+    "D": [
+     -205.688,
+     13.901
+    ],
+    "t_load": 6.17,
+    "clear": {
+     "tensioner": 0.61,
+     "midarm": 9.429,
+     "trigger_sweep": 2.942,
+     "pin_C": 6.836,
+     "nut_sweep": 9.581,
+     "sear_sweep_rear": 1.282
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.199,
+     "SliderBody_MidPlateV2-1": 2.199,
+     "MirrorSliderBody_OutPlateV2-2": 2.199,
+     "SliderBody_OutPlateV2-1": 2.199
+    }
+   },
+   {
+    "s": 3.2,
+    "dphi": -20,
+    "D": [
+     -205.591,
+     13.352
+    ],
+    "t_load": 5.51,
+    "clear": {
+     "tensioner": 0.917,
+     "midarm": 8.957,
+     "trigger_sweep": 2.406,
+     "pin_C": 6.91,
+     "nut_sweep": 9.094,
+     "sear_sweep_rear": 0.753
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.748,
+     "SliderBody_MidPlateV2-1": 2.748,
+     "MirrorSliderBody_OutPlateV2-2": 2.748,
+     "SliderBody_OutPlateV2-1": 2.748
+    }
+   },
+   {
+    "s": 3.4,
+    "dphi": -30,
+    "D": [
+     -205.887,
+     13.884
+    ],
+    "t_load": NaN,
+    "clear": {
+     "tensioner": 0.581,
+     "midarm": 9.407,
+     "trigger_sweep": 2.906,
+     "pin_C": 6.636,
+     "nut_sweep": 9.56,
+     "sear_sweep_rear": 1.258
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.216,
+     "SliderBody_MidPlateV2-1": 2.216,
+     "MirrorSliderBody_OutPlateV2-2": 2.216,
+     "SliderBody_OutPlateV2-1": 2.216
+    }
+   },
+   {
+    "s": 3.4,
+    "dphi": -20,
+    "D": [
+     -205.784,
+     13.3
+    ],
+    "t_load": 5.76,
+    "clear": {
+     "tensioner": 0.884,
+     "midarm": 8.935,
+     "trigger_sweep": 2.335,
+     "pin_C": 6.717,
+     "nut_sweep": 9.07,
+     "sear_sweep_rear": 0.728
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.8,
+     "SliderBody_MidPlateV2-1": 2.8,
+     "MirrorSliderBody_OutPlateV2-2": 2.8,
+     "SliderBody_OutPlateV2-1": 2.8
+    }
+   },
+   {
+    "s": 3.6,
+    "dphi": -30,
+    "D": [
+     -206.086,
+     13.866
+    ],
+    "t_load": NaN,
+    "clear": {
+     "tensioner": 0.556,
+     "midarm": 9.387,
+     "trigger_sweep": 2.875,
+     "pin_C": 6.436,
+     "nut_sweep": 9.541,
+     "sear_sweep_rear": 1.237
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.234,
+     "SliderBody_MidPlateV2-1": 2.234,
+     "MirrorSliderBody_OutPlateV2-2": 2.234,
+     "SliderBody_OutPlateV2-1": 2.234
+    }
+   },
+   {
+    "s": 3.6,
+    "dphi": -20,
+    "D": [
+     -205.977,
+     13.248
+    ],
+    "t_load": 6.02,
+    "clear": {
+     "tensioner": 0.855,
+     "midarm": 8.916,
+     "trigger_sweep": 2.265,
+     "pin_C": 6.523,
+     "nut_sweep": 9.048,
+     "sear_sweep_rear": 0.705
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.852,
+     "SliderBody_MidPlateV2-1": 2.852,
+     "MirrorSliderBody_OutPlateV2-2": 2.852,
+     "SliderBody_OutPlateV2-1": 2.852
+    }
+   },
+   {
+    "s": 3.8,
+    "dphi": -30,
+    "D": [
+     -206.286,
+     13.849
+    ],
+    "t_load": NaN,
+    "clear": {
+     "tensioner": 0.534,
+     "midarm": 9.369,
+     "trigger_sweep": 2.846,
+     "pin_C": 6.236,
+     "nut_sweep": 9.524,
+     "sear_sweep_rear": 1.218
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.251,
+     "SliderBody_MidPlateV2-1": 2.251,
+     "MirrorSliderBody_OutPlateV2-2": 2.251,
+     "SliderBody_OutPlateV2-1": 2.251
+    }
+   },
+   {
+    "s": 3.8,
+    "dphi": -20,
+    "D": [
+     -206.171,
+     13.196
+    ],
+    "t_load": 6.28,
+    "clear": {
+     "tensioner": 0.83,
+     "midarm": 8.898,
+     "trigger_sweep": 2.201,
+     "pin_C": 6.329,
+     "nut_sweep": 9.028,
+     "sear_sweep_rear": 0.685
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.904,
+     "SliderBody_MidPlateV2-1": 2.904,
+     "MirrorSliderBody_OutPlateV2-2": 2.904,
+     "SliderBody_OutPlateV2-1": 2.904
+    }
+   },
+   {
+    "s": 4.0,
+    "dphi": -30,
+    "D": [
+     -206.485,
+     13.831
+    ],
+    "t_load": NaN,
+    "clear": {
+     "tensioner": 0.515,
+     "midarm": 9.353,
+     "trigger_sweep": 2.822,
+     "pin_C": 6.036,
+     "nut_sweep": 9.508,
+     "sear_sweep_rear": 1.2
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.269,
+     "SliderBody_MidPlateV2-1": 2.269,
+     "MirrorSliderBody_OutPlateV2-2": 2.269,
+     "SliderBody_OutPlateV2-1": 2.269
+    }
+   },
+   {
+    "s": 4.0,
+    "dphi": -20,
+    "D": [
+     -206.364,
+     13.145
+    ],
+    "t_load": 6.57,
+    "clear": {
+     "tensioner": 0.806,
+     "midarm": 8.882,
+     "trigger_sweep": 2.139,
+     "pin_C": 6.137,
+     "nut_sweep": 9.01,
+     "sear_sweep_rear": 0.666
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.955,
+     "SliderBody_MidPlateV2-1": 2.955,
+     "MirrorSliderBody_OutPlateV2-2": 2.955,
+     "SliderBody_OutPlateV2-1": 2.955
+    }
+   },
+   {
+    "s": 4.2,
+    "dphi": -30,
+    "D": [
+     -206.684,
+     13.814
+    ],
+    "t_load": NaN,
+    "clear": {
+     "tensioner": 0.497,
+     "midarm": 9.338,
+     "trigger_sweep": 2.802,
+     "pin_C": 5.836,
+     "nut_sweep": 9.494,
+     "sear_sweep_rear": 1.184
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.286,
+     "SliderBody_MidPlateV2-1": 2.286,
+     "MirrorSliderBody_OutPlateV2-2": 2.286,
+     "SliderBody_OutPlateV2-1": 2.286
+    }
+   },
+   {
+    "s": 4.2,
+    "dphi": -20,
+    "D": [
+     -206.557,
+     13.093
+    ],
+    "t_load": 6.87,
+    "clear": {
+     "tensioner": 0.786,
+     "midarm": 8.868,
+     "trigger_sweep": 2.083,
+     "pin_C": 5.944,
+     "nut_sweep": 8.993,
+     "sear_sweep_rear": 0.65
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 3.007,
+     "SliderBody_MidPlateV2-1": 3.007,
+     "MirrorSliderBody_OutPlateV2-2": 3.007,
+     "SliderBody_OutPlateV2-1": 3.007
+    }
+   },
+   {
+    "s": 4.4,
+    "dphi": -30,
+    "D": [
+     -206.883,
+     13.797
+    ],
+    "t_load": NaN,
+    "clear": {
+     "tensioner": 0.482,
+     "midarm": 9.325,
+     "trigger_sweep": 2.783,
+     "pin_C": 5.636,
+     "nut_sweep": 9.481,
+     "sear_sweep_rear": 1.17
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.303,
+     "SliderBody_MidPlateV2-1": 2.303,
+     "MirrorSliderBody_OutPlateV2-2": 2.303,
+     "SliderBody_OutPlateV2-1": 2.303
+    }
+   },
+   {
+    "s": 4.4,
+    "dphi": -20,
+    "D": [
+     -206.75,
+     13.041
+    ],
+    "t_load": 7.2,
+    "clear": {
+     "tensioner": 0.767,
+     "midarm": 8.855,
+     "trigger_sweep": 2.029,
+     "pin_C": 5.751,
+     "nut_sweep": 8.978,
+     "sear_sweep_rear": 0.634
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 3.059,
+     "SliderBody_MidPlateV2-1": 3.059,
+     "MirrorSliderBody_OutPlateV2-2": 3.059,
+     "SliderBody_OutPlateV2-1": 3.059
+    }
+   },
+   {
+    "s": 4.6,
+    "dphi": -30,
+    "D": [
+     -207.082,
+     13.779
+    ],
+    "t_load": NaN,
+    "clear": {
+     "tensioner": 0.468,
+     "midarm": 9.313,
+     "trigger_sweep": 2.765,
+     "pin_C": 5.436,
+     "nut_sweep": 9.469,
+     "sear_sweep_rear": 1.157
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.321,
+     "SliderBody_MidPlateV2-1": 2.321,
+     "MirrorSliderBody_OutPlateV2-2": 2.321,
+     "SliderBody_OutPlateV2-1": 2.321
+    }
+   },
+   {
+    "s": 4.6,
+    "dphi": -20,
+    "D": [
+     -206.943,
+     12.989
+    ],
+    "t_load": 7.59,
+    "clear": {
+     "tensioner": 0.75,
+     "midarm": 8.843,
+     "trigger_sweep": 1.981,
+     "pin_C": 5.559,
+     "nut_sweep": 8.964,
+     "sear_sweep_rear": 0.62
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 3.111,
+     "SliderBody_MidPlateV2-1": 3.111,
+     "MirrorSliderBody_OutPlateV2-2": 3.111,
+     "SliderBody_OutPlateV2-1": 3.111
+    }
+   }
+  ],
+  "free_cells": [
+   [
+    -210.0,
+    10.75
+   ],
+   [
+    -209.75,
+    10.75
+   ],
+   [
+    -210.25,
+    11.0
+   ],
+   [
+    -210.0,
+    11.0
+   ],
+   [
+    -209.75,
+    11.0
+   ],
+   [
+    -209.5,
+    11.0
+   ],
+   [
+    -210.5,
+    11.25
+   ],
+   [
+    -210.25,
+    11.25
+   ],
+   [
+    -210.0,
+    11.25
+   ],
+   [
+    -209.75,
+    11.25
+   ],
+   [
+    -209.5,
+    11.25
+   ],
+   [
+    -209.25,
+    11.25
+   ],
+   [
+    -210.75,
+    11.5
+   ],
+   [
+    -210.5,
+    11.5
+   ],
+   [
+    -210.25,
+    11.5
+   ],
+   [
+    -210.0,
+    11.5
+   ],
+   [
+    -209.75,
+    11.5
+   ],
+   [
+    -209.5,
+    11.5
+   ],
+   [
+    -209.25,
+    11.5
+   ],
+   [
+    -209.0,
+    11.5
+   ],
+   [
+    -208.75,
+    11.5
+   ],
+   [
+    -211.0,
+    11.75
+   ],
+   [
+    -210.75,
+    11.75
+   ],
+   [
+    -210.5,
+    11.75
+   ],
+   [
+    -210.25,
+    11.75
+   ],
+   [
+    -210.0,
+    11.75
+   ],
+   [
+    -209.75,
+    11.75
+   ],
+   [
+    -209.5,
+    11.75
+   ],
+   [
+    -209.25,
+    11.75
+   ],
+   [
+    -209.0,
+    11.75
+   ],
+   [
+    -208.75,
+    11.75
+   ],
+   [
+    -208.5,
+    11.75
+   ],
+   [
+    -208.25,
+    11.75
+   ],
+   [
+    -211.25,
+    12.0
+   ],
+   [
+    -211.0,
+    12.0
+   ],
+   [
+    -210.75,
+    12.0
+   ],
+   [
+    -210.5,
+    12.0
+   ],
+   [
+    -210.25,
+    12.0
+   ],
+   [
+    -210.0,
+    12.0
+   ],
+   [
+    -209.75,
+    12.0
+   ],
+   [
+    -209.5,
+    12.0
+   ],
+   [
+    -209.25,
+    12.0
+   ],
+   [
+    -209.0,
+    12.0
+   ],
+   [
+    -208.75,
+    12.0
+   ],
+   [
+    -208.5,
+    12.0
+   ],
+   [
+    -208.25,
+    12.0
+   ],
+   [
+    -208.0,
+    12.0
+   ],
+   [
+    -207.75,
+    12.0
+   ],
+   [
+    -207.5,
+    12.0
+   ],
+   [
+    -207.25,
+    12.0
+   ],
+   [
+    -206.25,
+    12.0
+   ],
+   [
+    -206.0,
+    12.0
+   ],
+   [
+    -205.75,
+    12.0
+   ],
+   [
+    -205.5,
+    12.0
+   ],
+   [
+    -205.25,
+    12.0
+   ],
+   [
+    -211.5,
+    12.25
+   ],
+   [
+    -211.25,
+    12.25
+   ],
+   [
+    -211.0,
+    12.25
+   ],
+   [
+    -210.75,
+    12.25
+   ],
+   [
+    -210.5,
+    12.25
+   ],
+   [
+    -210.25,
+    12.25
+   ],
+   [
+    -210.0,
+    12.25
+   ],
+   [
+    -209.75,
+    12.25
+   ],
+   [
+    -209.5,
+    12.25
+   ],
+   [
+    -209.25,
+    12.25
+   ],
+   [
+    -209.0,
+    12.25
+   ],
+   [
+    -208.75,
+    12.25
+   ],
+   [
+    -208.5,
+    12.25
+   ],
+   [
+    -208.25,
+    12.25
+   ],
+   [
+    -208.0,
+    12.25
+   ],
+   [
+    -207.75,
+    12.25
+   ],
+   [
+    -207.5,
+    12.25
+   ],
+   [
+    -207.25,
+    12.25
+   ],
+   [
+    -207.0,
+    12.25
+   ],
+   [
+    -206.75,
+    12.25
+   ],
+   [
+    -206.5,
+    12.25
+   ],
+   [
+    -206.25,
+    12.25
+   ],
+   [
+    -206.0,
+    12.25
+   ],
+   [
+    -205.75,
+    12.25
+   ],
+   [
+    -205.5,
+    12.25
+   ],
+   [
+    -205.25,
+    12.25
+   ],
+   [
+    -205.0,
+    12.25
+   ],
+   [
+    -211.5,
+    12.5
+   ],
+   [
+    -211.25,
+    12.5
+   ],
+   [
+    -211.0,
+    12.5
+   ],
+   [
+    -210.75,
+    12.5
+   ],
+   [
+    -210.5,
+    12.5
+   ],
+   [
+    -210.25,
+    12.5
+   ],
+   [
+    -210.0,
+    12.5
+   ],
+   [
+    -209.75,
+    12.5
+   ],
+   [
+    -209.5,
+    12.5
+   ],
+   [
+    -209.25,
+    12.5
+   ],
+   [
+    -209.0,
+    12.5
+   ],
+   [
+    -208.75,
+    12.5
+   ],
+   [
+    -208.5,
+    12.5
+   ],
+   [
+    -208.25,
+    12.5
+   ],
+   [
+    -208.0,
+    12.5
+   ],
+   [
+    -207.75,
+    12.5
+   ],
+   [
+    -207.5,
+    12.5
+   ],
+   [
+    -207.25,
+    12.5
+   ],
+   [
+    -207.0,
+    12.5
+   ],
+   [
+    -206.75,
+    12.5
+   ],
+   [
+    -206.5,
+    12.5
+   ],
+   [
+    -206.25,
+    12.5
+   ],
+   [
+    -206.0,
+    12.5
+   ],
+   [
+    -205.75,
+    12.5
+   ],
+   [
+    -205.5,
+    12.5
+   ],
+   [
+    -205.25,
+    12.5
+   ],
+   [
+    -205.0,
+    12.5
+   ],
+   [
+    -211.5,
+    12.75
+   ],
+   [
+    -211.25,
+    12.75
+   ],
+   [
+    -211.0,
+    12.75
+   ],
+   [
+    -210.75,
+    12.75
+   ],
+   [
+    -210.5,
+    12.75
+   ],
+   [
+    -210.25,
+    12.75
+   ],
+   [
+    -210.0,
+    12.75
+   ],
+   [
+    -209.75,
+    12.75
+   ],
+   [
+    -209.5,
+    12.75
+   ],
+   [
+    -209.25,
+    12.75
+   ],
+   [
+    -209.0,
+    12.75
+   ],
+   [
+    -208.75,
+    12.75
+   ],
+   [
+    -208.5,
+    12.75
+   ],
+   [
+    -208.25,
+    12.75
+   ],
+   [
+    -208.0,
+    12.75
+   ],
+   [
+    -207.75,
+    12.75
+   ],
+   [
+    -207.5,
+    12.75
+   ],
+   [
+    -207.25,
+    12.75
+   ],
+   [
+    -207.0,
+    12.75
+   ],
+   [
+    -206.75,
+    12.75
+   ],
+   [
+    -206.5,
+    12.75
+   ],
+   [
+    -206.25,
+    12.75
+   ],
+   [
+    -206.0,
+    12.75
+   ],
+   [
+    -205.75,
+    12.75
+   ],
+   [
+    -205.5,
+    12.75
+   ],
+   [
+    -205.25,
+    12.75
+   ],
+   [
+    -205.0,
+    12.75
+   ],
+   [
+    -204.75,
+    12.75
+   ],
+   [
+    -211.5,
+    13.0
+   ],
+   [
+    -211.25,
+    13.0
+   ],
+   [
+    -211.0,
+    13.0
+   ],
+   [
+    -210.75,
+    13.0
+   ],
+   [
+    -210.5,
+    13.0
+   ],
+   [
+    -210.25,
+    13.0
+   ],
+   [
+    -210.0,
+    13.0
+   ],
+   [
+    -209.75,
+    13.0
+   ],
+   [
+    -209.5,
+    13.0
+   ],
+   [
+    -209.25,
+    13.0
+   ],
+   [
+    -209.0,
+    13.0
+   ],
+   [
+    -208.75,
+    13.0
+   ],
+   [
+    -208.5,
+    13.0
+   ],
+   [
+    -208.25,
+    13.0
+   ],
+   [
+    -208.0,
+    13.0
+   ],
+   [
+    -207.75,
+    13.0
+   ],
+   [
+    -207.5,
+    13.0
+   ],
+   [
+    -207.25,
+    13.0
+   ],
+   [
+    -207.0,
+    13.0
+   ],
+   [
+    -206.75,
+    13.0
+   ],
+   [
+    -206.5,
+    13.0
+   ],
+   [
+    -206.25,
+    13.0
+   ],
+   [
+    -206.0,
+    13.0
+   ],
+   [
+    -205.75,
+    13.0
+   ],
+   [
+    -205.5,
+    13.0
+   ],
+   [
+    -205.25,
+    13.0
+   ],
+   [
+    -205.0,
+    13.0
+   ],
+   [
+    -204.75,
+    13.0
+   ],
+   [
+    -211.5,
+    13.25
+   ],
+   [
+    -211.25,
+    13.25
+   ],
+   [
+    -211.0,
+    13.25
+   ],
+   [
+    -210.75,
+    13.25
+   ],
+   [
+    -210.5,
+    13.25
+   ],
+   [
+    -210.25,
+    13.25
+   ],
+   [
+    -210.0,
+    13.25
+   ],
+   [
+    -209.75,
+    13.25
+   ],
+   [
+    -209.5,
+    13.25
+   ],
+   [
+    -209.25,
+    13.25
+   ],
+   [
+    -209.0,
+    13.25
+   ],
+   [
+    -208.75,
+    13.25
+   ],
+   [
+    -208.5,
+    13.25
+   ],
+   [
+    -208.25,
+    13.25
+   ],
+   [
+    -208.0,
+    13.25
+   ],
+   [
+    -207.75,
+    13.25
+   ],
+   [
+    -207.5,
+    13.25
+   ],
+   [
+    -207.25,
+    13.25
+   ],
+   [
+    -207.0,
+    13.25
+   ],
+   [
+    -206.75,
+    13.25
+   ],
+   [
+    -206.5,
+    13.25
+   ],
+   [
+    -206.25,
+    13.25
+   ],
+   [
+    -206.0,
+    13.25
+   ],
+   [
+    -205.75,
+    13.25
+   ],
+   [
+    -205.5,
+    13.25
+   ],
+   [
+    -205.25,
+    13.25
+   ],
+   [
+    -205.0,
+    13.25
+   ],
+   [
+    -204.75,
+    13.25
+   ],
+   [
+    -204.5,
+    13.25
+   ],
+   [
+    -211.5,
+    13.5
+   ],
+   [
+    -211.25,
+    13.5
+   ],
+   [
+    -211.0,
+    13.5
+   ],
+   [
+    -210.75,
+    13.5
+   ],
+   [
+    -210.5,
+    13.5
+   ],
+   [
+    -210.25,
+    13.5
+   ],
+   [
+    -210.0,
+    13.5
+   ],
+   [
+    -209.75,
+    13.5
+   ],
+   [
+    -209.5,
+    13.5
+   ],
+   [
+    -209.25,
+    13.5
+   ],
+   [
+    -209.0,
+    13.5
+   ],
+   [
+    -208.75,
+    13.5
+   ],
+   [
+    -208.5,
+    13.5
+   ],
+   [
+    -208.25,
+    13.5
+   ],
+   [
+    -208.0,
+    13.5
+   ],
+   [
+    -207.75,
+    13.5
+   ],
+   [
+    -207.5,
+    13.5
+   ],
+   [
+    -207.25,
+    13.5
+   ],
+   [
+    -207.0,
+    13.5
+   ],
+   [
+    -206.75,
+    13.5
+   ],
+   [
+    -206.5,
+    13.5
+   ],
+   [
+    -206.25,
+    13.5
+   ],
+   [
+    -206.0,
+    13.5
+   ],
+   [
+    -205.75,
+    13.5
+   ],
+   [
+    -205.5,
+    13.5
+   ],
+   [
+    -205.25,
+    13.5
+   ],
+   [
+    -205.0,
+    13.5
+   ],
+   [
+    -204.75,
+    13.5
+   ],
+   [
+    -204.5,
+    13.5
+   ],
+   [
+    -204.25,
+    13.5
+   ],
+   [
+    -211.5,
+    13.75
+   ],
+   [
+    -211.25,
+    13.75
+   ],
+   [
+    -211.0,
+    13.75
+   ],
+   [
+    -210.75,
+    13.75
+   ],
+   [
+    -210.5,
+    13.75
+   ],
+   [
+    -210.25,
+    13.75
+   ],
+   [
+    -210.0,
+    13.75
+   ],
+   [
+    -209.75,
+    13.75
+   ],
+   [
+    -209.5,
+    13.75
+   ],
+   [
+    -209.25,
+    13.75
+   ],
+   [
+    -209.0,
+    13.75
+   ],
+   [
+    -208.75,
+    13.75
+   ],
+   [
+    -208.5,
+    13.75
+   ],
+   [
+    -208.25,
+    13.75
+   ],
+   [
+    -208.0,
+    13.75
+   ],
+   [
+    -207.75,
+    13.75
+   ],
+   [
+    -207.5,
+    13.75
+   ],
+   [
+    -207.25,
+    13.75
+   ],
+   [
+    -207.0,
+    13.75
+   ],
+   [
+    -206.75,
+    13.75
+   ],
+   [
+    -206.5,
+    13.75
+   ],
+   [
+    -206.25,
+    13.75
+   ],
+   [
+    -206.0,
+    13.75
+   ],
+   [
+    -205.75,
+    13.75
+   ],
+   [
+    -205.5,
+    13.75
+   ],
+   [
+    -205.25,
+    13.75
+   ],
+   [
+    -205.0,
+    13.75
+   ],
+   [
+    -204.75,
+    13.75
+   ],
+   [
+    -204.5,
+    13.75
+   ],
+   [
+    -204.25,
+    13.75
+   ],
+   [
+    -204.0,
+    13.75
+   ],
+   [
+    -211.5,
+    14.0
+   ],
+   [
+    -211.25,
+    14.0
+   ],
+   [
+    -211.0,
+    14.0
+   ],
+   [
+    -210.75,
+    14.0
+   ],
+   [
+    -210.5,
+    14.0
+   ],
+   [
+    -210.25,
+    14.0
+   ],
+   [
+    -210.0,
+    14.0
+   ],
+   [
+    -209.75,
+    14.0
+   ],
+   [
+    -209.5,
+    14.0
+   ],
+   [
+    -209.25,
+    14.0
+   ],
+   [
+    -209.0,
+    14.0
+   ],
+   [
+    -208.75,
+    14.0
+   ],
+   [
+    -208.5,
+    14.0
+   ],
+   [
+    -208.25,
+    14.0
+   ],
+   [
+    -208.0,
+    14.0
+   ],
+   [
+    -207.75,
+    14.0
+   ],
+   [
+    -207.5,
+    14.0
+   ],
+   [
+    -207.25,
+    14.0
+   ],
+   [
+    -207.0,
+    14.0
+   ],
+   [
+    -206.75,
+    14.0
+   ],
+   [
+    -206.5,
+    14.0
+   ],
+   [
+    -206.25,
+    14.0
+   ],
+   [
+    -206.0,
+    14.0
+   ],
+   [
+    -205.75,
+    14.0
+   ],
+   [
+    -205.5,
+    14.0
+   ],
+   [
+    -205.25,
+    14.0
+   ],
+   [
+    -205.0,
+    14.0
+   ],
+   [
+    -204.75,
+    14.0
+   ],
+   [
+    -204.5,
+    14.0
+   ],
+   [
+    -204.25,
+    14.0
+   ],
+   [
+    -211.5,
+    14.25
+   ],
+   [
+    -211.25,
+    14.25
+   ],
+   [
+    -211.0,
+    14.25
+   ],
+   [
+    -210.75,
+    14.25
+   ],
+   [
+    -210.5,
+    14.25
+   ],
+   [
+    -210.25,
+    14.25
+   ],
+   [
+    -210.0,
+    14.25
+   ],
+   [
+    -209.75,
+    14.25
+   ],
+   [
+    -209.5,
+    14.25
+   ],
+   [
+    -209.25,
+    14.25
+   ],
+   [
+    -209.0,
+    14.25
+   ],
+   [
+    -208.75,
+    14.25
+   ],
+   [
+    -208.5,
+    14.25
+   ],
+   [
+    -208.25,
+    14.25
+   ],
+   [
+    -208.0,
+    14.25
+   ],
+   [
+    -207.75,
+    14.25
+   ],
+   [
+    -207.5,
+    14.25
+   ],
+   [
+    -207.25,
+    14.25
+   ],
+   [
+    -207.0,
+    14.25
+   ],
+   [
+    -206.75,
+    14.25
+   ],
+   [
+    -206.5,
+    14.25
+   ],
+   [
+    -206.25,
+    14.25
+   ],
+   [
+    -206.0,
+    14.25
+   ],
+   [
+    -205.75,
+    14.25
+   ],
+   [
+    -205.5,
+    14.25
+   ],
+   [
+    -205.25,
+    14.25
+   ],
+   [
+    -205.0,
+    14.25
+   ],
+   [
+    -204.75,
+    14.25
+   ],
+   [
+    -204.5,
+    14.25
+   ]
+  ],
+  "fits": [
+   {
+    "s": 2.0,
+    "dphi": -30,
+    "D": [
+     -204.492,
+     14.006
+    ],
+    "t_load": 4.16,
+    "clear": {
+     "tensioner": 0.928,
+     "midarm": 9.651,
+     "trigger_sweep": 3.231,
+     "pin_C": 8.036,
+     "nut_sweep": 9.786,
+     "sear_sweep_rear": 1.519
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.094,
+     "SliderBody_MidPlateV2-1": 2.094,
+     "MirrorSliderBody_OutPlateV2-2": 2.094,
+     "SliderBody_OutPlateV2-1": 2.094
+    },
+    "pin_D_options": 57,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.0,
+       11.25
+      ],
+      "move_mm": 2.14,
+      "wall_min": 3.159
+     },
+     {
+      "pin_D": [
+       -209.75,
+       10.75
+      ],
+      "move_mm": 2.15,
+      "wall_min": 2.758
+     },
+     {
+      "pin_D": [
+       -210.0,
+       11.0
+      ],
+      "move_mm": 2.24,
+      "wall_min": 3.028
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.75
+      ],
+      "move_mm": 2.26,
+      "wall_min": 3.184
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.5
+      ],
+      "move_mm": 2.3,
+      "wall_min": 3.279
+     }
+    ]
+   },
+   {
+    "s": 2.0,
+    "dphi": -20,
+    "D": [
+     -204.432,
+     13.662
+    ],
+    "t_load": 4.13,
+    "clear": {
+     "tensioner": 1.266,
+     "midarm": 9.177,
+     "trigger_sweep": 2.909,
+     "pin_C": 8.078,
+     "nut_sweep": 9.332,
+     "sear_sweep_rear": 1.006
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.438,
+     "SliderBody_MidPlateV2-1": 2.438,
+     "MirrorSliderBody_OutPlateV2-2": 2.438,
+     "SliderBody_OutPlateV2-1": 2.438
+    },
+    "pin_D_options": 56,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.0,
+       11.0
+      ],
+      "move_mm": 2.24,
+      "wall_min": 3.028
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.75
+      ],
+      "move_mm": 2.26,
+      "wall_min": 3.124
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.5
+      ],
+      "move_mm": 2.3,
+      "wall_min": 3.207
+     },
+     {
+      "pin_D": [
+       -210.0,
+       10.75
+      ],
+      "move_mm": 2.36,
+      "wall_min": 2.78
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.25
+      ],
+      "move_mm": 2.37,
+      "wall_min": 3.298
+     }
+    ]
+   },
+   {
+    "s": 2.0,
+    "dphi": -10,
+    "D": [
+     -204.313,
+     13.335
+    ],
+    "t_load": 4.13,
+    "clear": {
+     "tensioner": 1.647,
+     "midarm": 8.755,
+     "trigger_sweep": 2.617,
+     "pin_C": 8.188,
+     "nut_sweep": 8.858,
+     "sear_sweep_rear": 0.517
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.765,
+     "SliderBody_MidPlateV2-1": 2.765,
+     "MirrorSliderBody_OutPlateV2-2": 2.765,
+     "SliderBody_OutPlateV2-1": 2.765
+    },
+    "pin_D_options": 61,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.0,
+       11.0
+      ],
+      "move_mm": 2.24,
+      "wall_min": 3.028
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.75
+      ],
+      "move_mm": 2.26,
+      "wall_min": 3.145
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.5
+      ],
+      "move_mm": 2.3,
+      "wall_min": 3.214
+     },
+     {
+      "pin_D": [
+       -210.0,
+       10.75
+      ],
+      "move_mm": 2.36,
+      "wall_min": 2.78
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.25
+      ],
+      "move_mm": 2.37,
+      "wall_min": 3.293
+     }
+    ]
+   },
+   {
+    "s": 2.2,
+    "dphi": -30,
+    "D": [
+     -204.692,
+     13.988
+    ],
+    "t_load": 4.41,
+    "clear": {
+     "tensioner": 0.847,
+     "midarm": 9.598,
+     "trigger_sweep": 3.173,
+     "pin_C": 7.836,
+     "nut_sweep": 9.738,
+     "sear_sweep_rear": 1.462
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.112,
+     "SliderBody_MidPlateV2-1": 2.112,
+     "MirrorSliderBody_OutPlateV2-2": 2.112,
+     "SliderBody_OutPlateV2-1": 2.112
+    },
+    "pin_D_options": 45,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.0,
+       10.75
+      ],
+      "move_mm": 2.36,
+      "wall_min": 2.78
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.25
+      ],
+      "move_mm": 2.37,
+      "wall_min": 3.196
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.0
+      ],
+      "move_mm": 2.46,
+      "wall_min": 3.06
+     },
+     {
+      "pin_D": [
+       -210.5,
+       12.0
+      ],
+      "move_mm": 2.5,
+      "wall_min": 3.132
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.75
+      ],
+      "move_mm": 2.51,
+      "wall_min": 3.189
+     }
+    ]
+   },
+   {
+    "s": 2.2,
+    "dphi": -20,
+    "D": [
+     -204.625,
+     13.611
+    ],
+    "t_load": 4.35,
+    "clear": {
+     "tensioner": 1.18,
+     "midarm": 9.124,
+     "trigger_sweep": 2.817,
+     "pin_C": 7.883,
+     "nut_sweep": 9.276,
+     "sear_sweep_rear": 0.946
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.489,
+     "SliderBody_MidPlateV2-1": 2.489,
+     "MirrorSliderBody_OutPlateV2-2": 2.489,
+     "SliderBody_OutPlateV2-1": 2.489
+    },
+    "pin_D_options": 47,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.25,
+       11.25
+      ],
+      "move_mm": 2.37,
+      "wall_min": 3.1
+     },
+     {
+      "pin_D": [
+       -210.25,
+       11.0
+      ],
+      "move_mm": 2.46,
+      "wall_min": 3.06
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.75
+      ],
+      "move_mm": 2.51,
+      "wall_min": 3.163
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.5
+      ],
+      "move_mm": 2.55,
+      "wall_min": 3.243
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.25
+      ],
+      "move_mm": 2.61,
+      "wall_min": 3.331
+     }
+    ]
+   },
+   {
+    "s": 2.2,
+    "dphi": -10,
+    "D": [
+     -204.494,
+     13.25
+    ],
+    "t_load": 4.33,
+    "clear": {
+     "tensioner": 1.559,
+     "midarm": 8.704,
+     "trigger_sweep": 2.493,
+     "pin_C": 8.006,
+     "nut_sweep": 8.796,
+     "sear_sweep_rear": 0.458
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.85,
+     "SliderBody_MidPlateV2-1": 2.85,
+     "MirrorSliderBody_OutPlateV2-2": 2.85,
+     "SliderBody_OutPlateV2-1": 2.85
+    },
+    "pin_D_options": 47,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.25,
+       11.0
+      ],
+      "move_mm": 2.46,
+      "wall_min": 3.06
+     },
+     {
+      "pin_D": [
+       -210.5,
+       12.0
+      ],
+      "move_mm": 2.5,
+      "wall_min": 3.132
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.75
+      ],
+      "move_mm": 2.51,
+      "wall_min": 3.189
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.5
+      ],
+      "move_mm": 2.55,
+      "wall_min": 3.256
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.25
+      ],
+      "move_mm": 2.61,
+      "wall_min": 3.33
+     }
+    ]
+   },
+   {
+    "s": 2.4,
+    "dphi": -30,
+    "D": [
+     -204.891,
+     13.971
+    ],
+    "t_load": 4.68,
+    "clear": {
+     "tensioner": 0.782,
+     "midarm": 9.553,
+     "trigger_sweep": 3.121,
+     "pin_C": 7.636,
+     "nut_sweep": 9.697,
+     "sear_sweep_rear": 1.415
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.129,
+     "SliderBody_MidPlateV2-1": 2.129,
+     "MirrorSliderBody_OutPlateV2-2": 2.129,
+     "SliderBody_OutPlateV2-1": 2.129
+    },
+    "pin_D_options": 37,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.25,
+       11.0
+      ],
+      "move_mm": 2.46,
+      "wall_min": 3.06
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.5
+      ],
+      "move_mm": 2.55,
+      "wall_min": 3.129
+     },
+     {
+      "pin_D": [
+       -210.5,
+       11.25
+      ],
+      "move_mm": 2.61,
+      "wall_min": 3.234
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.0
+      ],
+      "move_mm": 2.75,
+      "wall_min": 2.887
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.25
+      ],
+      "move_mm": 2.76,
+      "wall_min": 2.84
+     }
+    ]
+   },
+   {
+    "s": 2.4,
+    "dphi": -20,
+    "D": [
+     -204.818,
+     13.559
+    ],
+    "t_load": 4.57,
+    "clear": {
+     "tensioner": 1.109,
+     "midarm": 9.08,
+     "trigger_sweep": 2.728,
+     "pin_C": 7.688,
+     "nut_sweep": 9.229,
+     "sear_sweep_rear": 0.895
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.541,
+     "SliderBody_MidPlateV2-1": 2.541,
+     "MirrorSliderBody_OutPlateV2-2": 2.541,
+     "SliderBody_OutPlateV2-1": 2.541
+    },
+    "pin_D_options": 34,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.5,
+       11.25
+      ],
+      "move_mm": 2.61,
+      "wall_min": 3.133
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.0
+      ],
+      "move_mm": 2.75,
+      "wall_min": 2.887
+     },
+     {
+      "pin_D": [
+       -210.75,
+       11.75
+      ],
+      "move_mm": 2.76,
+      "wall_min": 2.947
+     },
+     {
+      "pin_D": [
+       -210.75,
+       11.5
+      ],
+      "move_mm": 2.8,
+      "wall_min": 3.021
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.0
+      ],
+      "move_mm": 3.0,
+      "wall_min": 2.643
+     }
+    ]
+   },
+   {
+    "s": 2.4,
+    "dphi": -10,
+    "D": [
+     -204.675,
+     13.166
+    ],
+    "t_load": 4.53,
+    "clear": {
+     "tensioner": 1.485,
+     "midarm": 8.661,
+     "trigger_sweep": 2.371,
+     "pin_C": 7.825,
+     "nut_sweep": 8.742,
+     "sear_sweep_rear": 0.41
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.934,
+     "SliderBody_MidPlateV2-1": 2.934,
+     "MirrorSliderBody_OutPlateV2-2": 2.934,
+     "SliderBody_OutPlateV2-1": 2.934
+    },
+    "pin_D_options": 39,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.5,
+       11.25
+      ],
+      "move_mm": 2.61,
+      "wall_min": 3.132
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.0
+      ],
+      "move_mm": 2.75,
+      "wall_min": 2.887
+     },
+     {
+      "pin_D": [
+       -210.75,
+       11.75
+      ],
+      "move_mm": 2.76,
+      "wall_min": 2.947
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.25
+      ],
+      "move_mm": 2.76,
+      "wall_min": 2.84
+     },
+     {
+      "pin_D": [
+       -210.75,
+       12.5
+      ],
+      "move_mm": 2.8,
+      "wall_min": 2.806
+     }
+    ]
+   },
+   {
+    "s": 2.6,
+    "dphi": -30,
+    "D": [
+     -205.09,
+     13.953
+    ],
+    "t_load": 4.97,
+    "clear": {
+     "tensioner": 0.727,
+     "midarm": 9.515,
+     "trigger_sweep": 3.07,
+     "pin_C": 7.436,
+     "nut_sweep": 9.662,
+     "sear_sweep_rear": 1.375
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.147,
+     "SliderBody_MidPlateV2-1": 2.147,
+     "MirrorSliderBody_OutPlateV2-2": 2.147,
+     "SliderBody_OutPlateV2-1": 2.147
+    },
+    "pin_D_options": 23,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.75,
+       11.5
+      ],
+      "move_mm": 2.8,
+      "wall_min": 3.021
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.0
+      ],
+      "move_mm": 3.0,
+      "wall_min": 2.643
+     },
+     {
+      "pin_D": [
+       -211.0,
+       11.75
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.707
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.25
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.594
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.0
+      ],
+      "move_mm": 3.25,
+      "wall_min": 2.4
+     }
+    ]
+   },
+   {
+    "s": 2.6,
+    "dphi": -20,
+    "D": [
+     -205.011,
+     13.507
+    ],
+    "t_load": 4.79,
+    "clear": {
+     "tensioner": 1.049,
+     "midarm": 9.042,
+     "trigger_sweep": 2.643,
+     "pin_C": 7.493,
+     "nut_sweep": 9.189,
+     "sear_sweep_rear": 0.852
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.593,
+     "SliderBody_MidPlateV2-1": 2.593,
+     "MirrorSliderBody_OutPlateV2-2": 2.593,
+     "SliderBody_OutPlateV2-1": 2.593
+    },
+    "pin_D_options": 22,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.0,
+       12.0
+      ],
+      "move_mm": 3.0,
+      "wall_min": 2.643
+     },
+     {
+      "pin_D": [
+       -211.0,
+       11.75
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.707
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.25
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.594
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.0
+      ],
+      "move_mm": 3.25,
+      "wall_min": 2.4
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.25
+      ],
+      "move_mm": 3.26,
+      "wall_min": 2.348
+     }
+    ]
+   },
+   {
+    "s": 2.6,
+    "dphi": -10,
+    "D": [
+     -204.856,
+     13.081
+    ],
+    "t_load": 4.74,
+    "clear": {
+     "tensioner": 1.423,
+     "midarm": 8.625,
+     "trigger_sweep": 2.251,
+     "pin_C": 7.644,
+     "nut_sweep": 8.696,
+     "sear_sweep_rear": 0.37
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 3.019,
+     "SliderBody_MidPlateV2-1": 3.019,
+     "MirrorSliderBody_OutPlateV2-2": 3.019,
+     "SliderBody_OutPlateV2-1": 3.019
+    },
+    "pin_D_options": 31,
+    "nearest": [
+     {
+      "pin_D": [
+       -210.75,
+       11.5
+      ],
+      "move_mm": 2.8,
+      "wall_min": 3.021
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.0
+      ],
+      "move_mm": 3.0,
+      "wall_min": 2.643
+     },
+     {
+      "pin_D": [
+       -211.0,
+       11.75
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.707
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.25
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.594
+     },
+     {
+      "pin_D": [
+       -211.0,
+       12.5
+      ],
+      "move_mm": 3.04,
+      "wall_min": 2.558
+     }
+    ]
+   },
+   {
+    "s": 2.8,
+    "dphi": -30,
+    "D": [
+     -205.289,
+     13.936
+    ],
+    "t_load": 5.28,
+    "clear": {
+     "tensioner": 0.682,
+     "midarm": 9.482,
+     "trigger_sweep": 3.024,
+     "pin_C": 7.236,
+     "nut_sweep": 9.631,
+     "sear_sweep_rear": 1.34
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.164,
+     "SliderBody_MidPlateV2-1": 2.164,
+     "MirrorSliderBody_OutPlateV2-2": 2.164,
+     "SliderBody_OutPlateV2-1": 2.164
+    },
+    "pin_D_options": 13,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.0,
+       11.75
+      ],
+      "move_mm": 3.01,
+      "wall_min": 2.707
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.0
+      ],
+      "move_mm": 3.25,
+      "wall_min": 2.4
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.25
+      ],
+      "move_mm": 3.26,
+      "wall_min": 2.348
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.5
+      ],
+      "move_mm": 3.29,
+      "wall_min": 2.31
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.25
+      ],
+      "move_mm": 3.51,
+      "wall_min": 2.102
+     }
+    ]
+   },
+   {
+    "s": 2.8,
+    "dphi": -20,
+    "D": [
+     -205.205,
+     13.455
+    ],
+    "t_load": 5.03,
+    "clear": {
+     "tensioner": 0.999,
+     "midarm": 9.01,
+     "trigger_sweep": 2.56,
+     "pin_C": 7.298,
+     "nut_sweep": 9.153,
+     "sear_sweep_rear": 0.815
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.645,
+     "SliderBody_MidPlateV2-1": 2.645,
+     "MirrorSliderBody_OutPlateV2-2": 2.645,
+     "SliderBody_OutPlateV2-1": 2.645
+    },
+    "pin_D_options": 12,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.25,
+       12.0
+      ],
+      "move_mm": 3.25,
+      "wall_min": 2.4
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.25
+      ],
+      "move_mm": 3.26,
+      "wall_min": 2.348
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.5
+      ],
+      "move_mm": 3.29,
+      "wall_min": 2.31
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.25
+      ],
+      "move_mm": 3.51,
+      "wall_min": 2.102
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.5
+      ],
+      "move_mm": 3.54,
+      "wall_min": 2.062
+     }
+    ]
+   },
+   {
+    "s": 2.8,
+    "dphi": -10,
+    "D": [
+     -205.038,
+     12.997
+    ],
+    "t_load": 4.94,
+    "clear": {
+     "tensioner": 1.369,
+     "midarm": 8.594,
+     "trigger_sweep": 2.136,
+     "pin_C": 7.464,
+     "nut_sweep": 8.656,
+     "sear_sweep_rear": 0.338
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 3.103,
+     "SliderBody_MidPlateV2-1": 3.103,
+     "MirrorSliderBody_OutPlateV2-2": 3.103,
+     "SliderBody_OutPlateV2-1": 3.103
+    },
+    "pin_D_options": 19,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.25,
+       12.0
+      ],
+      "move_mm": 3.25,
+      "wall_min": 2.4
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.25
+      ],
+      "move_mm": 3.26,
+      "wall_min": 2.348
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.5
+      ],
+      "move_mm": 3.29,
+      "wall_min": 2.31
+     },
+     {
+      "pin_D": [
+       -211.25,
+       12.75
+      ],
+      "move_mm": 3.34,
+      "wall_min": 2.278
+     },
+     {
+      "pin_D": [
+       -211.25,
+       13.0
+      ],
+      "move_mm": 3.4,
+      "wall_min": 2.256
+     }
+    ]
+   },
+   {
+    "s": 3.0,
+    "dphi": -30,
+    "D": [
+     -205.489,
+     13.919
+    ],
+    "t_load": 5.65,
+    "clear": {
+     "tensioner": 0.643,
+     "midarm": 9.454,
+     "trigger_sweep": 2.98,
+     "pin_C": 7.036,
+     "nut_sweep": 9.605,
+     "sear_sweep_rear": 1.309
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.181,
+     "SliderBody_MidPlateV2-1": 2.181,
+     "MirrorSliderBody_OutPlateV2-2": 2.181,
+     "SliderBody_OutPlateV2-1": 2.181
+    },
+    "pin_D_options": 3,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.5,
+       12.25
+      ],
+      "move_mm": 3.51,
+      "wall_min": 2.102
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.5
+      ],
+      "move_mm": 3.54,
+      "wall_min": 2.062
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.75
+      ],
+      "move_mm": 3.58,
+      "wall_min": 2.03
+     }
+    ]
+   },
+   {
+    "s": 3.0,
+    "dphi": -20,
+    "D": [
+     -205.398,
+     13.404
+    ],
+    "t_load": 5.26,
+    "clear": {
+     "tensioner": 0.955,
+     "midarm": 8.982,
+     "trigger_sweep": 2.482,
+     "pin_C": 7.104,
+     "nut_sweep": 9.122,
+     "sear_sweep_rear": 0.782
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 2.696,
+     "SliderBody_MidPlateV2-1": 2.696,
+     "MirrorSliderBody_OutPlateV2-2": 2.696,
+     "SliderBody_OutPlateV2-1": 2.696
+    },
+    "pin_D_options": 9,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.5,
+       12.25
+      ],
+      "move_mm": 3.51,
+      "wall_min": 2.102
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.5
+      ],
+      "move_mm": 3.54,
+      "wall_min": 2.062
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.75
+      ],
+      "move_mm": 3.58,
+      "wall_min": 2.03
+     },
+     {
+      "pin_D": [
+       -211.5,
+       13.0
+      ],
+      "move_mm": 3.64,
+      "wall_min": 2.007
+     },
+     {
+      "pin_D": [
+       -211.5,
+       13.25
+      ],
+      "move_mm": 3.72,
+      "wall_min": 2.001
+     }
+    ]
+   },
+   {
+    "s": 3.0,
+    "dphi": -10,
+    "D": [
+     -205.219,
+     12.912
+    ],
+    "t_load": 5.15,
+    "clear": {
+     "tensioner": 1.323,
+     "midarm": 8.566,
+     "trigger_sweep": 2.021,
+     "pin_C": 7.285,
+     "nut_sweep": 8.62,
+     "sear_sweep_rear": 0.312
+    },
+    "dowel_wall": {
+     "MirrorSliderBody_MidPlateV2-2": 3.188,
+     "SliderBody_MidPlateV2-1": 3.188,
+     "MirrorSliderBody_OutPlateV2-2": 3.188,
+     "SliderBody_OutPlateV2-1": 3.188
+    },
+    "pin_D_options": 11,
+    "nearest": [
+     {
+      "pin_D": [
+       -211.5,
+       12.25
+      ],
+      "move_mm": 3.51,
+      "wall_min": 2.102
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.5
+      ],
+      "move_mm": 3.54,
+      "wall_min": 2.062
+     },
+     {
+      "pin_D": [
+       -211.5,
+       12.75
+      ],
+      "move_mm": 3.58,
+      "wall_min": 2.03
+     },
+     {
+      "pin_D": [
+       -211.5,
+       13.0
+      ],
+      "move_mm": 3.64,
+      "wall_min": 2.007
+     },
+     {
+      "pin_D": [
+       -211.5,
+       13.25
+      ],
+      "move_mm": 3.72,
+      "wall_min": 2.001
+     }
+    ]
+   }
+  ],
+  "blocks_n": 34
+ }
+}
