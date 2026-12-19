@@ -316,6 +316,28 @@ def interpolate(nodes, tets, values, X, k: int = 24):
         m = L.min(1)
         better = m > best_m
         best_m[better], best_t[better], best_L[better] = m[better], t[better], L[better]
+    # A point outside every candidate tet that coincides with an FE node (within 1 um: a twin vertex a fraction of a
+    # micron off the FE surface after a rigid rotate_B placement) is taken by the tet nearest in distance, not by the
+    # largest min barycentric: barycentric coordinates scale with the tet's size, so a large tet 7.5 um away beat the
+    # small tet whose corner node sat 0.6 um from the point (MAINRED-1219: LeftCam dry fire on px2_2026-12-17, 208.8 vs
+    # node 230.8 MPa, check 2 9.49 %). A tet with that node as a corner is always within d_nn, so the pick is one of
+    # them or closer. Points inside a tet, and points farther off the FE surface (a coarse twin chord), are unchanged.
+    out_i = np.nonzero((best_m < 0.0) & (d_nn < 1e-3))[0]
+    if len(out_i):
+        def _clamped_dist(t_, Xo, L_):
+            Lc = np.clip(L_, 0.0, None)
+            Lc /= Lc.sum(1, keepdims=True)
+            return np.linalg.norm(np.einsum("nk,nkj->nj", Lc, C[t_]) - Xo, axis=1)
+        Xo = X[out_i]
+        best_d = _clamped_dist(best_t[out_i], Xo, best_L[out_i])
+        for j in range(cand.shape[1]):
+            t = cand[out_i, j]
+            L = _bary(C[t], Xo)
+            dj = _clamped_dist(t, Xo, L)
+            better = dj < best_d - 1e-9
+            if better.any():
+                ib = out_i[better]
+                best_d[better], best_t[ib], best_L[ib], best_m[ib] = dj[better], t[better], L[better], L[better].min(1)
 
     mids_lin = 0.5 * (C[:, [0, 1, 2, 0, 1, 2]] + C[:, [1, 2, 0, 3, 3, 3]])
     tet_curved = np.abs(nodes[tets[:, 4:]] - mids_lin).max(axis=(1, 2)) > 1e-6
