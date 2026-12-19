@@ -100,7 +100,8 @@ meets the sear's outline at r 6.0: no milled part has that corner (the smallest 
 over-read it, but they also show the lug root is the governing spot, not the bore (bore vM 160-210 MPa: the hand rate
 of session 11 over-reads the bore for a flat face). Rounded rows (every inside corner of the two outlines closed by
 r 0.5, the smallest end mill; `python docs/sear_cad/flatface_fe_s18.py 0.5 stiff_gent_408,stiff_secant_600`):
-FE_STATUS_R05
+**not obtained**: the mesh of the closed outlines (600-700 points each) ran 17:02-17:22 without finishing and was stopped
+(its own PID; key f4a80648057e2715, nothing cached). Next steps 1.
 
 **4. Latch twin (simulated; `latch_cad.py` design `l2cad_v-0.52_c2.8_s-10.1`, rest −0.95, rows in
 `audit_out/sear_cad/rows_d2_7075.jsonl`, git-ignored):** the high end of the new spring's band (s −10.1, latch
