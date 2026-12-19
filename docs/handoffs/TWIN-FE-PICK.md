@@ -82,6 +82,24 @@ each mapped onto its own build's mesh.
    that can drift apart again), or only the cache key (fixes p2_pick, leaves p2_sized's lookup broken). No assertion,
    threshold or ratio in the check changed: it now measures the bytes it was written to measure.
 
+7. **Session 3 (merge failure 12-19 07:24, `p2_sized did not warm` twice): a cold cache, not the field code.** Any
+   .py edit under `px2_twin/{core,twin,sims,effort}` changes `build._code_fingerprint`, so the merged tree's builds have
+   a key no cache holds (main + this branch: p2_sized `65625bab19792b8428b3d866`, p2_pick `993d13eb8b5d61b136055c30`;
+   main alone: `52a2cdfbd47a883ceab60efd`, `635bd87be3b0f995dd0880f3`, pre-warmed by the orchestrator in
+   `run2_state/twin_build_cache`). The targeted run at merge reads `wt2/merge/scratch/twin_cache`
+   (`targeted_shared_builds` off, no pre-warm for targeted runs); its p2_pick got built there (07:11) but a cold
+   p2_sized takes about 1100 s to 3400 s against the fixture's 600 s (`WARM_TIMEOUT_S`), and the killed server keeps
+   nothing. Known gap, logged by eight tasks in `run2_state/IDEAS.md` since 12-15. The variant lookup has to live in
+   `discover_fe_fields` (acceptance line 3), so the key cannot stay main's. Chosen: merge main into this branch
+   (0f47cb3b, no conflict; the tree is now the one the orchestrator tests), build p2_sized for key 65625bab once
+   (`python -m px2_twin.twin.build p2_sized`), and copy that content-addressed entry (the build JSON and its ring
+   table, same bytes the server would compute) into `wt2/merge/scratch/twin_cache`, beside the p2_pick entry the
+   merge run made itself. No test, threshold, wait, fixture or orchestrator file changed. Alternatives: move the
+   lookup outside `px2_twin/twin` (impossible without editing `fe_fields.py`, which is fingerprinted); a monkeypatch
+   from `px2_twin/api` (hides the change from the function the acceptance names); hand in ready unchanged (fails a
+   third time the same way). Limit: if main merges another .py change under those four folders first, the key moves
+   again and the merge run needs the cold build again.
+
 ## Rebuild
 
     python -m tools.fe.meshset_fields --rev c3d7971e --mesh-set px2_2026-12-14 [--check]
