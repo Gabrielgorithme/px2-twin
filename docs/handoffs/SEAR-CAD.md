@@ -1,8 +1,48 @@
-# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-13, 2026-12-18/19)
+# SEAR-CAD: SEAR-7075D re-solved at its final geometry, close-stop row corrected (sessions 1-14, 2026-12-18/19)
 
 Spec: `run2/specs/SEAR-CAD.md` (the judged plan, `docs/sear_cad/JUDGEMENT.md`). All 7075-T6, no limit lowered, no check
 redefined, stock hardware only. SEAR-7075D's files under `docs/sear_7075d/` are untouched: every script rerun here is a
 copy in `docs/sear_cad/`. Labels: simulated (twin / CalculiX / time simulation / 2D sweeps), hand, estimate, assumed.
+
+## Session 14 (2026-12-19, 12:36-): 98A and 64D in today's sleeve: neither fits with nothing else moved (the tooth, not the squash, fails); back to Gabriel with option (a), move the spring coil
+
+**Direction (Gabriel 12-19, "look what's available on Amazon and pick the most obvious simple option"; coordinator pick
+Fillamentum Flexfill TPU 98A, equivalents AzureFilm / HobbyKing / RS PRO 98A):** (c) first: today's sleeve space
+(2.15 mm TPU under the tooth, keyed pocket), nothing else moved, across a sourced 98A spread; pass = strain ≤ 0.40 at
+408 N, no bottoming at 600 N, tooth u ≤ 0.85. If not, TPU 64D the same way. If neither, option (a) (pin D) as a question.
+**Nothing was changed in his CAD; pin D and the sear untouched.**
+
+**1. Moduli (`docs/sear_cad/tpu98a_band.py` → `tpu98a_band.json`).** Flexfill 98A's sheet prints no static modulus:
+stress 12.1 MPa at 10 % and 22.1 MPa at 50 % (DIN 53504, sourced) and a dynamic storage modulus 444 MPa (ISO 6721, not a
+quasi-static E, not used). Two estimates bracket it: **secant at 10 % from the sheet, 121 MPa** (derived), and the
+**Gent Shore-to-modulus relation** (sourced relation) scaled to the printed-95A sheets (Gent 95A 43.8 against the sheets'
+26 → ×0.59; Gent 98A 112.8 → **66.9 MPa**, estimate). Ultrafuse TPU 64D (BASF TDS v1.1, ISO 527, sourced): **168 / 205
+MPa**. Same spread and bench calibration as session 13 (assumed / estimate): E_c on one reel **98A 42-111 (Gent) to
+77-200 (secant), nominal 77-139; 64D 106-340, nominal 193-236 MPa**.
+
+**2. Rows on today's sleeve (simulated ring law at the 7075 energy, tooth / bore hand on the converged read-back rates
+0.4592 / 0.3751 MPa/N, same as session 13):**
+
+| E_c (MPa) | strain 408 N (≤ 0.40) | strain 600 N | F 408 / 600 (N) | tooth u worst (target 0.85, limit 1.0) | bore u worst | label |
+|---|---|---|---|---|---|---|
+| 42.3 (98A soft end) | 0.416 | 0.547 | 608 / 772 | 0.77 | 0.68 | simulated (interp.) |
+| 50 | 0.384 | 0.500 | 660 / 849 | 0.85 | 0.74 | simulated |
+| 77 (98A nominal, Gent) | 0.313 | 0.405 | 802 / 1068 | **1.07** | 0.87 | simulated (interp.) |
+| 100 | 0.276 | 0.357 | 901 / 1204 | **1.20** | 1.01 | simulated |
+| 140 (98A nominal, secant) | 0.233 | 0.301 | 1043 / 1396 | **1.39** | 1.17 | simulated |
+| 200 (98A stiff end / 64D nominal) | 0.197 | 0.254 | 1211 / 1620 | **1.62** | 1.36 | simulated |
+| 340 (64D stiff end) | 0.149 | 0.192 | 1497 / 1999 | **2.00** | 1.68 | simulated |
+
+**98A: the squash passes (and no bottoming) but the tooth fails**, u ≈ 1.07-1.39 at room temperature on the nominal
+reel and up to 1.62 at the stiff end; the 0.85 target holds only below 50 MPa, the limit 1.0 below ≈ 68 MPa. **64D is
+worse** (u 1.5-2.0, bore over 1.0 too). The band where both targets hold is still **45.6-50 MPa** (session 13): no TPU's
+reel spread (±20 % with temperature alone) fits in it. Card `docs/cards/SEAR-CAD_98a.png` (`docs/sear_cad/card_s14.py`).
+
+**3. What moving the coil buys (hand, session 13's Winkler scaling, energy fixed: strain ∝ t^−0.6, force ∝ t^−0.4):**
+with ≈ 5.3 mm of rubber instead of 2.15 (strain ×0.582, force ×0.697), the window becomes **E_c ≈ 17 to ≈ 103 MPa**
+(strain 0.40 at 17; tooth u 0.85 at 103): **the 95A Gabriel already has (16.4-43.1) fits whole, with u ≤ 0.6**, and
+most of the 98A Gent band too. Bias stated in session 13: the Winkler law over-states a thick column's gain, so a 3D
+hyperelastic check comes before any saved edit.
 
 ## Session 13 (2026-12-19, 11:45-): the sear stop for printed TPU 95A only: real 95A is about half as stiff as the stop was sized for; strain governs, not the tooth; no room for more rubber without moving a solved part; parked for Gabriel
 
@@ -1161,6 +1201,12 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+- **Session 14: 98A rejected for today's sleeve, 64D too; recommend moving the spring coil with 95A.** Alternatives: accept
+  98A with the tooth at u ≈ 1.1-1.4 (would lower a margin: not allowed), a narrower reel window (Gabriel 12-19: no
+  bench sorting), a sear edit (option (b), changes his saved sear). Why: the tooth limit fails at 98A's nominal stiffness
+  and the squash limit fails at 95A's; only more rubber widens the window, and the room for it is behind the coil.
+  Material modulus of 98A taken as a bracket (sheet secant 121, Gent-scaled 66.9) because the sheet prints none.
+
 Session 13:
 - **The 95A band from datasheets through a bench-test calibration, not TRIG-STOPS' assumed 60 (40-90).** Gabriel asked
   for a sourced set; the only way to compare a datasheet modulus with the stop's E_c is through what bench test 0b
@@ -2029,6 +2075,12 @@ Part A did not wait for them: the close-stop row is worked both ways above.
    5 answered (no anodising, sear bare and greased).
 
 ## Next steps
+
+Session 14 (parked: needs_human, card `docs/cards/SEAR-CAD_98a.png`). Done: 98A / 64D rows (`tpu98a_band.json`):
+neither fits today's sleeve. On Gabriel's answer, (a) is session 13's Next steps (a) below unchanged (read pin D, coil,
+Tensioner, both mid plates back read-only; coil position for ≥ 5.3 mm of TPU along 215°; re-bend the stock spring's
+legs, 0.71-0.80 kg; latch twin ≥ 300 draws; 3D hyperelastic block at E_c 16.4 / 43.1; card before saving), with 95A as
+the sleeve material; (b) is session 13's (b).
 
 Session 13 (parked: needs_human, card `docs/cards/SEAR-CAD_95a.png`). Done: 95A band and stop rows
 (`tpu95a_band.json`), bench 0b calibration (`bench0b_calib.json`), room scan (`block95a.py`: 0 positions). Nothing
