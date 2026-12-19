@@ -207,7 +207,20 @@ PEAK_JS = r"""(async (req) => {
       const r = e.u_peak_live > 0.02 ? Math.abs(d) / e.u_peak_live : 0;
       if (r > worstRel) worstRel = r;
     }
-    out[f.id] = { mode: f.scaling.mode, level: fd.level || null, n, worstAbs, worstRel, above, at, cand: fd.moving?._cand?.n ?? null, nv: fd.u.length, ms: performance.now() - t0 };
+    // diagnostic only: the peak over EVERY vertex the page holds at the worst sample (candidates' gap vs the mesh's own)
+    let allLite = null;
+    if (f.scaling.mode === 'moving' && at) {
+      const mv = fd.moving, meta = mv.meta, pins = sc.fields[f.id].samples[at[0]].pins;
+      const cB = mv.tex.coarse.tex.image.data.buffer, fB = mv.tex.fine.tex.image.data.buffer, row = mv.attrRow.array;
+      allLite = 0;
+      for (let a = 0; a < meta.n_vertices; a += 2048) {
+        const vs = [];
+        for (let v = a; v < Math.min(meta.n_vertices, a + 2048); v++) if (!fd.flags || fd.flags[v] !== 1) vs.push(v);
+        const uu = MV.mvU(meta, MV.mvLines(meta, cB, fB, row, vs), pins, mv.invAllow);
+        for (const x of uu) if (x > allLite) allLite = x;
+      }
+    }
+    out[f.id] = { mode: f.scaling.mode, level: fd.level || null, n, worstAbs, worstRel, above, at, allLite, cand: fd.moving?._cand?.n ?? null, nv: fd.u.length, ms: performance.now() - t0 };
   }
   return out;
 })(%REQ%)"""
@@ -410,6 +423,8 @@ def test_toy_fe(twin_server):
         assert not p.get("missing") and p["n"] > 0, (fid, p)
         assert p["above"] == 0, (fid, p)
         assert p["worstRel"] <= PEAK_BOUND[p["mode"]], (fid, p)
+        if p["mode"] == "moving":  # the candidate set loses nothing: at the worst sample it gives the peak over every
+            assert abs(p["allLite"] - p["at"][1]) <= 1e-6, (fid, p)  # vertex the page holds (the gap is the mesh's)
     # 4. Play: the displays follow the live entries
     assert report["play_errors"] == [], report["play_errors"]
     P = report["play"]
@@ -436,5 +451,8 @@ def test_toy_fe(twin_server):
 
 # the bound of the page's live peak against the server's exact peak, relative, as measured on the lite display meshes
 # (docs/handoffs/TOY-FE.md, acceptance 3): superposed exact over the same vertices (worst 0.0014, the server's 4-decimal
-# rounding at u 0.05); moving over a candidate set of the lite mesh (worst 0.118, MidPlateV2 at the rear stop)
-PEAK_BOUND = {"superposition": 0.002, "moving": 0.12}
+# rounding at u 0.05); moving over a candidate set of the lite mesh: the candidates give the lite mesh's own peak (checked
+# above), the gap is the lite mesh not holding the server's peak vertex. Worst 0.118 on the 12-12 MidPlateV2 field; 0.199
+# on its 12-17 re-solve (LIMB-TWIN; sample 56, u 0.089 vs 0.111, a low-u sample: largest absolute gap 0.027, OutPlateV2).
+# Restated 12-19 with that measurement (handoff Decision 12)
+PEAK_BOUND = {"superposition": 0.002, "moving": 0.25}

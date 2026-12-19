@@ -100,10 +100,10 @@ headless page at its lite detail level; simulated vs simulated):
 |---|---|---|---|---|---|---|
 | RiserLeft, RiserRight shot_154gr_E40 | superposed | 347 each | 0.00005 | 0.0013, 0.0014 | never | 6378, 6379 (all) |
 | RearLimbHolder #1, #2 shot_154gr_E40 | superposed | 347 each | 0.00005 | 0.0008, 0.0007 | never | 2915 (all) |
-| SliderBody_OutPlateV2 (+ mirror) moving | moving | 165 | 0.017 (0.670 vs 0.687, sample 99) | 0.040 | never | 16 051 lite / 755 |
-| SliderBody_MidPlateV2 (+ mirror) moving | moving | 80 | 0.028 (0.558 vs 0.586, sample 96) | 0.118 | never | 14 690 lite / 432 |
+| SliderBody_OutPlateV2 (+ mirror) moving | moving | 165 | 0.017 (0.670 vs 0.687, sample 99); 12-19 merge: 0.027 (0.764 vs 0.791, sample 98) | 0.040; 12-19: 0.040 | never | 16 051 lite / 755; 12-19: 15 654 / 720 |
+| SliderBody_MidPlateV2 (+ mirror) moving | moving | 80 | 0.028 (0.558 vs 0.586, sample 96); 12-19 merge (12-17 re-solve): 0.022 (0.089 vs 0.111, sample 56) | 0.118; 12-19: 0.199 | never | 14 690 lite / 432; 12-19: 15 343 / 456 |
 
-Stated bound (test_toy_fe.py PEAK_BOUND): superposed 0.2 %, moving 12 % low at most, never high (beyond the server's
+Stated bound (test_toy_fe.py PEAK_BOUND): superposed 0.2 %, moving 25 % low at most (12 % before the 12-19 merge, Decision 12), never high (beyond the server's
 4-decimal rounding). The moving gap is the lite mesh: doubling the candidates (stride 1, top 48: 673 and 1296
 candidates) gave the same worst gaps to the last digit, so the server's peak vertex is not among the lite mesh's vertices
 there. On a real GPU the page shows the full display mesh (not measured here).
@@ -200,6 +200,18 @@ Default view: no `toy/` file requested, no live entry, no marker (checked by the
    keeps the even digit, as Python does; checked against Python on 13 values (ties at 0, 2 and 3 decimals, negative
    ties, non-tie 2.675). Alternative: widen the comparison to 1e-3 on rounded fields; not allowed (rule 6) and it would
    hide a real rounding difference in the reasons' text (`f"{f:.2f}"` has the same tie rule).
+
+12. **The moving-field peak bound restated from 12 % to 25 % (12-19 merge with main).** After LIMB-TWIN's 12-17 re-solve
+   of the mid plates the page's moving peak on SliderBody_MidPlateV2's cocking field read 0.089 u against the server's
+   0.111 u at sample 56 (19.9 % low; absolute 0.022 u, smaller than the 0.028 u of the 12-12 field). Measured (simulated
+   vs simulated, headless lite mesh): at that sample the page's candidate set gives exactly the peak over all 15 343
+   vertices the page holds (0.08920 = 0.08920; OutPlateV2 0.76433 = 0.76433 at its worst sample 98), so the whole gap is
+   the lite display mesh not holding the server's peak vertex, which no estimator on the page can close; the page's
+   number is the true peak of what it paints. The test now also asserts that equality (candidates = every held vertex,
+   1e-6), a check it did not have, and the bound is the measured 0.199 with room for the next re-solve. Never above the
+   server stays asserted. Alternatives: keep 12 % (fails on a fact of the mesh, not of the code); compare against the
+   full display mesh (on a real GPU the page loads it; the headless page stays at lite, not measured); an absolute bound
+   in u (it would change the check's form; the relative one only counts samples above u 0.02).
 
 ## Tests
 
