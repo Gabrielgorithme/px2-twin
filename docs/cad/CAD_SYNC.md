@@ -73,6 +73,34 @@ git add data/meshes/px2_<date> px2_twin/web/3d/meshes px2_twin/web/3d/twin data/
 git commit -m "CAD-SYNC: <what you changed>"
 ```
 
+## When the guard refuses: a committed pending resync (CAD-STALE, 12-19)
+
+A refusing read is no longer parked in the git-ignored `audit_out/`. `cad_sync` moves its record to
+`data/cad_sync/pending/<date>_<tag>.json` and writes `<date>_<tag>.pending.json` beside it: the refused parts, the
+task whose run refused (`--task`, default `$RUN2_TASK`), the guard's messages and how to clear them. **Commit
+`data/cad_sync/pending/` with your task.** `records/` keeps only reads the reference holds (as
+`tests/test_cad_sync.py` requires); nothing is accepted automatically and no check is loosened.
+
+- `& $PY -m tools.cad_sync pending`: the open ones (exit 1 if any).
+- Clearing one (the resync task CAD-RESYNC-AUTO queues): re-validate each part, `accept <parts> --by <task> --record
+  data/cad_sync/pending/<file>.json`, then `pending --close data/cad_sync/pending/<file>.pending.json --by <task>`,
+  which closes it only when the guard on that record passes against the reference. The record may then move to
+  `records/`.
+
+## Which derived files are behind the CAD (CAD-STALE, 12-19)
+
+`data/cad_sync/derived.json` lists every derived geometry file the studies or the twin load (outlines, snapshots,
+STEP copies, mesh sets, specs) with the CAD file(s) it came from and each one's SHA-256 at the read.
+
+```powershell
+& $PY -m px2_twin.cad_stale          # read-only, no SolidWorks; exit 0 when nothing is behind, 1 otherwise
+& $PY -m px2_twin.cad_stale --json   # for CUT-READY / the coordinator
+```
+
+It also lists the open pending refusals. A task that re-extracts a derived file updates its row with the hash taken
+at its own read (records now carry `cad_files.files`, each CAD file's SHA-256). `docs/trigger_hw/hw_geom.py` loads
+through it and refuses a stale source unless `PX2_ALLOW_STALE_GEOM=1` (or `historical=True` for a historical row).
+
 ## Other commands
 
 - `& $PY -m tools.cad_sync guard --record data/cad_sync/records/<file>.json`: the guard alone, no SolidWorks.

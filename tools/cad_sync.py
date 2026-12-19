@@ -299,6 +299,9 @@ def sw_export_and_read(date: str, tag: str, reg: dict, export_assembly: bool = T
     rec = dict(date=date, tag=tag, label="measured from CAD (SolidWorks API, read-only)", px2=str(S.PX2_ASM))
     before = S.cad_file_list()
     rec["cad_files"] = dict(n=len(before), sha256=hashlib.sha256(_dump(before).encode()).hexdigest())
+    # CAD-STALE: each CAD file's SHA-256 at this read, so a derived file made from it can name its source's hash
+    rec["cad_files"]["files"] = {k: dict(size=v[0], mtime_ns=v[1], sha256=sha256(S.PX2_DIR / k))
+                                 for k, v in sorted(before.items())}
     sw = S.connect()
     opened = S.open_documents(sw)
     dirty = [d for d in opened if d["dirty"]]
