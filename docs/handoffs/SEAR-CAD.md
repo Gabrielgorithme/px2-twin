@@ -1633,6 +1633,25 @@ trigger blade at 29.1 mm: 1° = 0.51 mm), read to ±0.1° (±0.05 mm).
 
 ## Decisions
 
+- **Session 20: one contour by letting the cheek take the centre plate's material in the lug zone** (the twin's
+  tooth-box rule), not by cutting the cheek back to the centre nor by filling the centre out to the cheek. Cutting the
+  cheek removes his nose-arm and flank material (weaker, and the nose dowel sits in that arm); filling the centre would
+  put material where he cut the centre back round the nut (the nut works in the centre plane). The union adds 0.61 mm²
+  that all lies inside his own centre outline, so it clears whatever his centre clears.
+- **Session 20: the zone ends on the top edge of his close-stop cut (`Cut-LobeStep`, y −3.314)**, where his two
+  outlines meet within 0.003 mm: no new step, and the close-stop cut and the lock-pin hole stay untouched.
+- **Session 20: the foot is one R1.5 fillet through both layers, tangent to the face and to his centre flank line**
+  (Ø3 end mill; tangent point r 5.951, inside the block's r 6.00). Alternatives: R1.6 (tangent at r 5.99, no margin to
+  the block), the twin's fuller flank (his whole flank line 0.1-0.2 mm further out: moves a line of his design for the
+  sake of one corner), per-layer fillets (the two corners 0.05 mm apart were the singular edge). Result: foot u 0.52-0.74.
+- **Session 20: the convergence check is aimed at the lug's own peak by registering two spots outside the lug as
+  not_converged** (the layer step at the root of his axle lug under the axle load, and the nose-dowel bearing hole where
+  that load is applied). Values quoted for those spots stay in the table, labelled, not as design values.
+- **Session 20: spring copy by his own dimensions, his leg directions kept** (D4 recomputed so widening the legs did
+  not rotate them). The installed angle is the assembly's, not the part's.
+- **Session 20: the backer bar's length (18.9 mm) is assumed** (gap ~10.9 + two 4 mm plates), to be set from the
+  assembly when the edits go into his files; it does not enter any row.
+
 - **Session 19: the lug root is rounded R 1.0 (Ø2 end mill) at the face's foot and at the outer junction, not r 0.5,
   and the block is not trimmed.** Alternatives: r 0.5 (the smallest end mill: 302.9 MPa u 0.82 at Gent stiff 408 N on a
   faceted outline, not converged, and its tangent length on a 40 deg corner is only ~0.2 mm), moving the face's inner
@@ -2577,7 +2596,22 @@ Part A did not wait for them: the close-stop row is worked both ways above.
 
 ## Next steps
 
-Session 19 (continue). **Files outside git** (scratch is ignored): the CAD working copies are in
+Session 20 (parked: needs_human, card `docs/cards/SEAR-CAD_edits.png`). Done: one-contour edit + R1.5 foot on the Sear
+copy, read-back, four read-back FE cases all u <= 0.838 (`flatface_fe_s19.json` runs `*_s20`), spring copy, block and
+backer parts (`scratch/s19/wc/`: copy the folder whole), latch rows to >= 300 draws, card. Nothing of his saved.
+On Gabriel's yes, in order:
+1. Inventory before (`scratch/s19/inv.py`), then apply the approved edits to his files exactly as on the copies (the
+   features and dimensions listed in session 20 section 1 and session 19 sections 2-3; the spring by the dimensions in
+   session 20 section 3; block and backer as new files next to his parts; backer length from the assembly). Zero
+   rebuild errors; inventory after shows only the approved files changed.
+2. Part C on the read-back of his saved files: assembly interference latched and over the swing (spring preload,
+   block, backer, pin D), latch twin (rows above), S12 at the latch and under the stop (`pivot3d.py`; note the layer
+   step at the root of his axle lug reads 266-387 MPa, singular, in the lug model), stop dynamics, drop number
+   (`hand_a7.py` with the CAD mass 2.663 g), the read-back FE rerun if the saved outline differs from the copy's.
+3. Part D: add the block/backer fit check and the cocking-margin kitchen-scale check of the stock spring.
+On a no or a change: redo on the copies only, re-read, rerun `flatface_fe_s19.py <cases> s20`.
+
+Session 19 (continue; superseded by session 20). **Files outside git** (scratch is ignored): the CAD working copies are in
 `C:\PX2work\wt2\w3\scratch\s19\wc\` (Sear, SliderBody_MidPlateV2, MirrorSliderBody_MidPlateV2, SliderBody_OutPlateV2,
 MirrorSliderBody_OutPlateV2, SliderBody_MidPlate2, SearSpring unchanged; the two Mirror copies reference the copies in
 that folder: copy the folder whole), the inventory script `scratch/s19/inv.py` with `inv_before.json`, the latch rows

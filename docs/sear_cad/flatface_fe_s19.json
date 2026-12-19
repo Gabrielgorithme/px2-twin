@@ -815,6 +815,278 @@
     4.688
    ],
    "u_lug": 0.838
+  },
+  "stiff_secant_408_s20c": {
+   "E_c_MPa": 200.0,
+   "energy": "408",
+   "law": {
+    "strain_max": 0.161,
+    "deepest_deg": -37.56,
+    "F_N": 866.1,
+    "M_Nmm": 6809.3,
+    "ratio": 6.206
+   },
+   "loads": {
+    "F_face_half": [
+     557.6408394449559,
+     64.52124650862052
+    ],
+    "F_total": 866.1,
+    "lever": 7.86202517030366,
+    "T_all": -6809.3,
+    "T_half": -4413.435185185187,
+    "I_total": 3.295948280254777e-07,
+    "T_own": 788.1594458245087,
+    "F_axle": [
+     172.4042052416054,
+     -123.59856050292028
+    ],
+    "F_nose": [
+     -32.95905644883892,
+     19.4143354684712
+    ],
+    "F_lock": [
+     -82.88675402299083,
+     -227.72905863616174
+    ],
+    "T_lock": 1042.080972924034
+   },
+   "key": "f8d299a88abb41ae",
+   "n_nodes": 79401,
+   "peak_vm_case_MPa": 380.56953119750204,
+   "peak_at_case": [
+    -200.85313900420715,
+    3.7945662656111265,
+    0.7740020188130604
+   ],
+   "converged": false,
+   "convergence": "+16.9 % from local h 0.294 to 0.147 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "warnings": [],
+   "reaction_audit": {
+    "applied_N": [
+     614.199234214735,
+     -9.831171467189481e-12,
+     -267.39203716197017
+    ],
+    "applied_mag_N": 669.8799898844534,
+    "ref_load_N": 669.8799898844534,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -614.1043880025579,
+     -0.7255521,
+     267.5880112068795
+    ],
+    "total_reaction_mag_N": 669.8716813924135,
+    "equilibrium_residual_N": [
+     0.0948462121771172,
+     -0.7255521000098312,
+     0.19597404490934878
+    ],
+    "equilibrium_error_N": 0.7575140131186712,
+    "equilibrium_error_pct": 0.11308204821125253,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "pivot pin (radial)",
+      "dofs": "x",
+      "n_nodes": 428,
+      "stabilizer": false,
+      "force_N": [
+       -614.101953341835,
+       -2.308559e-14,
+       267.5879615511193
+      ],
+      "mag_N": 669.8690366521956,
+      "pct_of_applied": 99.99836489633618
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "split face",
+      "dofs": "y",
+      "n_nodes": 2646,
+      "stabilizer": false,
+      "force_N": [
+       -86.751583544582,
+       -0.7255521,
+       34.65644484766675
+      ],
+      "mag_N": 93.42073026273009,
+      "pct_of_applied": 13.945890558522892
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "tangential stabilizer",
+      "dofs": "x",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       -0.002475551,
+       9.200729e-15,
+       3.6978998645138916
+      ],
+      "mag_N": 3.697900693139908,
+      "pct_of_applied": 0.5520243549561398
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "lug_vm_MPa": 292.7,
+   "lug_vm_at": [
+    -193.428,
+    3.5,
+    14.432
+   ],
+   "lug_max_tension_MPa": 299.3,
+   "lug_max_tension_at": [
+    -196.28,
+    1.726,
+    14.64
+   ],
+   "bore_vm_max_MPa": 207.1,
+   "body_max_vm_MPa": 478.8,
+   "body_max_at": [
+    -202.258,
+    3.5,
+    4.673
+   ],
+   "u_lug": 0.792
+  },
+  "stiff_secant_600_s20f": {
+   "E_c_MPa": 200.0,
+   "energy": "600",
+   "law": {
+    "strain_max": 0.212,
+    "deepest_deg": -38.88,
+    "F_N": 1140.9,
+    "M_Nmm": 8970.3,
+    "ratio": 7.448
+   },
+   "loads": {
+    "F_face_half": [
+     734.5715664735599,
+     84.99283009084998
+    ],
+    "F_total": 1140.9,
+    "lever": 7.862476991848539,
+    "T_all": -8970.3,
+    "T_half": -5814.083333333332,
+    "I_total": 3.295948280254777e-07,
+    "T_own": 1038.2897914439943,
+    "F_axle": [
+     227.11841779313195,
+     -162.82380968371874
+    ],
+    "F_nose": [
+     -43.418945275288166,
+     25.57567054658
+    ],
+    "F_lock": [
+     -109.19170099899137,
+     -300.00117114592604
+    ],
+    "T_lock": 1372.7958749681216
+   },
+   "key": "b464a1eccd8ae697",
+   "n_nodes": 69230,
+   "peak_vm_case_MPa": 492.89587737281795,
+   "peak_at_case": [
+    -201.2588888888889,
+    3.4999,
+    6.205555555555556
+   ],
+   "converged": null,
+   "convergence": "not checked (converge=False): one mesh only",
+   "warnings": [],
+   "reaction_audit": {
+    "applied_N": [
+     809.0793379924154,
+     -2.0572259173956553e-11,
+     -352.25648019216305
+    ],
+    "applied_mag_N": 882.4364016764137,
+    "ref_load_N": 882.4364016764137,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -808.9527475553425,
+     -0.9561905,
+     352.51986455465953
+    ],
+    "total_reaction_mag_N": 882.4260405174166,
+    "equilibrium_residual_N": [
+     0.12659043707287765,
+     -0.9561905000205723,
+     0.2633843624964811
+    ],
+    "equilibrium_error_N": 0.9998483552497208,
+    "equilibrium_error_pct": 0.1133054295301342,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "pivot pin (radial)",
+      "dofs": "x",
+      "n_nodes": 428,
+      "stabilizer": false,
+      "force_N": [
+       -808.9507153721554,
+       6.078135e-14,
+       352.5199328491214
+      ],
+      "mag_N": 882.4236867611108,
+      "pct_of_applied": 99.99855911255716
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "split face",
+      "dofs": "y",
+      "n_nodes": 2654,
+      "stabilizer": false,
+      "force_N": [
+       -111.5710933504518,
+       -0.9561905,
+       43.116312968144065
+      ],
+      "mag_N": 119.6162180293896,
+      "pct_of_applied": 13.55522254092737
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "tangential stabilizer",
+      "dofs": "x",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       -0.002059938,
+       5.551115e-15,
+       4.708685501508655
+      ],
+      "mag_N": 4.708685952095593,
+      "pct_of_applied": 0.5336006020547475
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "lug_vm_MPa": 375.6,
+   "lug_vm_at": [
+    -192.84,
+    3.57,
+    18.38
+   ],
+   "lug_max_tension_MPa": 391.4,
+   "lug_max_tension_at": [
+    -196.28,
+    1.726,
+    14.64
+   ],
+   "bore_vm_max_MPa": 311.6,
+   "body_max_vm_MPa": 492.9,
+   "body_max_at": [
+    -201.259,
+    3.5,
+    6.206
+   ],
+   "u_lug": 0.817
   }
  },
  "_labels": "geometry measured (CAD read-back); loads simulated (Winkler law, estimate) and assumed (width split, inertia\nshares as session 10); stresses simulated (CalculiX C3D10, tools/fe, two-density check).",

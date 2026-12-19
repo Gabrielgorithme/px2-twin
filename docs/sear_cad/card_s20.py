@@ -5,7 +5,7 @@ the sear working copy as read back (docs/sear_cad/sear_rb_faces_s20.json; added 
 against their limits. Both sears drawn at first contact with the block (-33.4 deg). No new solve.
     python docs/sear_cad/card_s20.py
 Data: flatface_s18.json (block, ratios), spring_s18.json (cocking), flatface_fe_s19.json runs *_s20 / *_s20c (3D FE on
-the read-back), latch_s20.json if present (latch twin draws)."""
+the read-back), latch_rows.json (latch twin, s -10.1 Wide draws) when present."""
 import json
 import math
 import sys
@@ -48,7 +48,10 @@ def main():
     sp = next(p for p in SPJ["picks"] if p["pin_D"] == list(S.PIN_D1))
     fe = json.loads((HERE / "flatface_fe_s19.json").read_text())["runs"]
     fe20 = {k: v for k, v in fe.items() if k.endswith("_s20") or k.endswith("_s20c")}
-    lt = json.loads((HERE / "latch_s20.json").read_text()) if (HERE / "latch_s20.json").exists() else None
+    lt = None
+    if (HERE / "latch_rows.json").exists():
+        LR = json.loads((HERE / "latch_rows.json").read_text())["files"]
+        lt = next((g[k] for g in LR.values() for k in g if k.startswith("l2cad_v-0.52_c2.8_s-10.1|") and k.endswith("wide_mc")), None)
     SC, PS, base, sear0, pre = S.setup()
     pk, blk = J["pick"], J["blocks"][J["pick"]["variant"]]
     old = affinity.rotate(body(ROOT / "scratch/s19/sear_orig_faces.json"), -FF.A0, origin=tuple(PS))
@@ -82,7 +85,7 @@ def main():
     fill(a1, Polygon([tuple(q) for q in front] + [tuple(q) for q in back[::-1]]), color="#cfe0f5", ec=BLUE, lw=1.8)
     fill(a1, Polygon([tuple(q) for q in back] + [tuple(q) for q in bk2[::-1]]), color="#555555", ec=INK, lw=1.0)
     a1.text(-207.0, 21.6, "printed 98A block (blue)\non a 2.5 mm 7075 bar (black)", fontsize=8.5, color=BLUE)
-    a1.text(-199.8, 16.6, "stop lug added\nto the sear (red)", fontsize=8.5, color=RED)
+    a1.text(-195.6, 22.4, "stop lug added\nto the sear (red)", fontsize=8.5, color=RED)
     soft = blk["soft_gent"]
     rows = [("stop at the softest 98A, 408 N shot:\nenergy it can take / shot", soft["408"]["ratio"], 1.25, "min"),
             ("same, 600 N shot\n(sear stays inside its room)", soft["600"]["ratio"], 1.25, "min"),
@@ -91,7 +94,8 @@ def main():
         u = max(v["u_lug"] for k, v in fe20.items() if k.startswith("stiff_gent"))
         rows.append(("sear lug stress, stiffest 98A\n(3D FE on the drawn sear) / limit", u, 0.85, "max"))
     if lt:
-        rows.append(("latch twin: draws without a miss\n(of %d random builds)" % lt["draws"], lt["draws_no_latch_free"] / lt["draws"], 1.0, "min"))
+        nl = lt["draws"] - len(lt["no_latch_draws"])
+        rows.append(("latch twin: random builds that latch\n(%d of %d draws, need >= 300)" % (nl, lt["draws"]), nl / 300.0, 1.0, "min"))
     y = np.arange(len(rows))[::-1]
     for yy, (lab, v, lim, kind) in zip(y, rows):
         ok = v >= lim if kind == "min" else v <= lim
