@@ -168,6 +168,16 @@ each mapped onto its own build's mesh.
   `test_perf.py` (harness deselected, passed alone above) 5 passed; `test_fe_tex.py` (self-test deselected,
   passed alone above) 16 passed, 870 s.
 
+## Tests (session 4, 12-19, on the merged tree: main 2a9b9a16 merged in as b795dc3a)
+
+- A first try ran the three browser files at once on a worktree cache without p2_sized `65625bab…`: all errored in
+  the `twin_server` fixture (warm timeout), before any page. Not a finding. p2_sized's entry was then copied from
+  `wt2/merge/scratch/twin_cache` (same content-addressed bytes) and the files rerun one at a time:
+- `ws_v/a/test_va_black.py` 4 passed (3.5 min); `test_fe_tex.py` 17 passed (25.7 min); `test_perf.py` 6 passed
+  (6.2 min). Logs: `scratch/fepick/s4_*.log`.
+- `tests/test_line_endings.py tests/test_cad_sync.py tests/test_cycle_contract.py`: 61 passed, 1 skipped (the TWIN-5
+  sim-version skip, as on main). `tests/test_twin_api.py -k fe` 5 passed (server change).
+
 ## Next steps
 
 None for this task: both browser tests pass on p2_pick on the merged tree with no test, threshold or build change. If
