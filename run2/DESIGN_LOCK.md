@@ -78,7 +78,6 @@ as a custom made part."
   - **FE mesh default (Gabriel 12-11, by name):** "MESH should be on by default in the twin when viewing FE stress, off by default when you switch to another viewing mode. Mesh should be white or black selectable" (TWIN-GAB4).
   - **Strings round the cams and knobs, and a limb display allowable of 0.78 % (Gabriel 12-10, by name, queued 12-11):** TWIN-GAB4. The 0.78 is for the colour scale only. The limb design rule stays 0.77 % at full draw (section 2).
   - Say in the handoff which options were added and that the default view is unchanged.
-- **Play mode queued (coordinator 12-15, under Gabriel's 12-14 instruction "have Fable pick out the clever additions and move on to queuing without me unless something really needs my decision").** Fable's plan merged with Gemini Argon's (docs/twin/TOY_PLAN.md, TOY_ADOPTED.md); 17 TOY-* tasks queued, 5 optional held (docs/twin/TOY_OPTIONAL_TASKS.json). Decisions D2-D10, B1-B3, M1-M4 taken as recommended in docs/twin/TOY_DECISIONS.md: Play is an off-by-default mode, the timeline stays as it is; Play takes the trigger from the build (no toy-only rest); slow motion always shown; unmodelled cases show a marker, no invented motion; the lever-chain stress carries the quiet marker until TOY-FE-ARM. Gabriel can rename "Play" or override any of these.
 - **Never delete.** Superseded files move to an `_archive/` folder next to them. Committed files stay under 50 MB.
 - **Frozen files stay frozen:** `frozen_*`, `cad_baseline`, `2026-11-29_baseline.json`, `OneDrive\PX2\Handoff_2026-11-29`. New values go in new presets.
 - **`ops/` is Run 1's record: read it, never write it.** It holds what was learned (reports, audits, the board's acceptance lines). Use it; do not redo it.
@@ -97,41 +96,41 @@ Sections 2 to 7 are in `run2/lock/`, moved there word for word on 12-18 so that 
 - Design life 5 000 shots, metal fatigue at 25 000 cycles (12-14); the limb rule is unchanged.
 - Hard limit at the nut: peak string force ≤ 600 N at the design case, 517 N nominal. Not a wall for the carriage: parts above it are resized.
 - Hand force ≤ 120 N at the ArmSpacer grip; crank 140°; rear-stop over-travel 1.8 mm.
-- Limb 30 × 5 (STR-03 pick). Bolts 190 (12-17, replaces 154), 250 and about 400 gr, complete with vanes. NutV2 and string as built.
+- Limb 30 × 5 (STR-03 pick). Bolts 190 (12-17, replaces 154), 250 and about 400 gr, complete with vanes: side by side where the task depends on the bolt, otherwise the 190 gr design case alone (12-19). NutV2 and string as built.
 - Limb root: preload squeeze, pre-squeezed TPU cushion (12-11), the 0.77 % limit on the compression face under the crown, shear ≤ 15 MPa.
 - No bigger cam bearing, HK0608 stays (12-14).
 - Dry fire: one accidental dry fire with no yield and no fracture (12-03); **no resize during Run 3** (12-08); his dry-fire picks and "machinable shapes only" with his cutters (12-12, 12-13).
-- Run 3 priority: animated FE first, accuracy later (12-08); how an approximate field may enter the twin; FE colour scale (12-09); riser exemption and mirror (12-09).
+- Run 3 priority: animated FE first, accuracy later (12-08); how an approximate field may enter the twin; FE colour scale (12-09); riser bodies 7075, the slot end passes with no test exemption, and the riser mirror (12-09).
 - Materials: riser bodies, all plates and the cam are 7075-T6 (12-03, 12-09, 12-14); cam machining fixtures.
 
 ### 3. Trigger → `run2/lock/3_trigger.md`
 - **The trigger nut is FROZEN as ordered** (12-04): no task changes its geometry, material or bore; a misfit is fixed on the other parts.
-- Trigger parts go to CAD only after the final check (12-02). No rule may rely on glue: metal carries every load (12-03). The pivot bore does not move.
+- TRIG-03 outcome (12-03): one bought D2 nut, frozen; no rule relies on glue; pivot bore fixed; cross-bolt safety; pull 15-45 N.
 - Pull and hold: finger groove ±3.0 mm (12-03), pull window and cap, hold rule R6 keeps only its safety end (12-14).
 - "This is a hobby project" (12-09): no wear or 10⁵-release bench test, no new test programme.
-- Lubrication (12-18): grease or MoS2 on the sear's nose dowel and pivot, one slow-release bench check per build, de-cock only with the cocking aid. It supersedes the earlier oil line.
+- Lubrication (12-18): grease or MoS2 on the sear's nose dowel and pivot, one slow-release bench check per build, de-cock only with the cocking aid. It replaced the earlier oil line (removed 12-19).
 - Materials of nut, sear, dowels, trigger halves, release block (12-06, 12-11). Release block 7075-T6, kept a separate part (12-11).
-- Sear: steel plate milled by him (12-14) stays the drawn design until the all-7075 route passes (section 7, 12-17).
+- Sear: all-7075, home-machined, no steel fallback (Gabriel 12-17, section 7).
 - Tensioner mount stays as is, no decorative cross screw (12-14). No bolt-blocked latch (12-14).
 
 ### 4. Carriage pin and dowels → `run2/lock/4_carriage.md`
-- Ø3 rear pin overstressed; TRIG-22 compares Ø4, Ø5 and A6; any loaded wall under 2.0 mm is flagged.
+- Rear carriage pin Ø5, TRIG-22's option A3 (12-02, drawn by CAD-C), every metal wall ≥ 2.0 mm.
 - Every Ø3 dowel is a hardened ISO 8734 dowel (12-04). Carriage M2.5x16 12.9 screw assembled oiled (12-11).
 
 ### 5. Authorised test edits → `run2/lock/5_test_edits.md`
-- Read it before any edit to a test, a threshold or a reference value. It holds each edit Gabriel authorised, in his words, with its exact scope: reference updates "if shown" (12-13), the browser lock (12-10), FIX-FETEX (12-10), the riser spot (12-09), TRIG-22 (12-02). Anything outside those scopes is still his.
+- Read it before any edit to a test, a threshold or a reference value. It holds each edit Gabriel authorised, in his words, with its exact scope: reference updates "if shown" (12-13) and the browser lock (12-10); the finished one-offs (FIX-FETEX, the riser spot, TRIG-22) are in `run2/lock/_archive/5_test_edits_one_offs.md`. Anything outside those scopes is still his.
 
 ### 6. SolidWorks, his shop, machinability → `run2/lock/6_solidworks.md`
-- For every `needs_sw` task, in full: backup first, edit the original sketch, fully defined sketches, zero rebuild errors, the CAD toolbox recipe, what to do when SolidWorks stops answering or is not running, known crashes.
+- For every `needs_sw` task, in full: backup first, edit the original sketch, fully defined sketches on machined parts (bought or reference parts: list what is under-defined, 12-19), zero rebuild errors, the CAD toolbox recipe, what to do when SolidWorks stops answering or is not running, known crashes.
 - For every task that shapes a part: machinable internal corners (R1.1, R0.6 strict minimum), his aluminium parts milled lying flat in one set-up (LimbClamp exception 12-04), his shop and priorities (12-03 19:20), Gabriel's own edits, BoltGuide walls.
 - FE studies use `tools/fe` (12-06).
 
-### 7. Order of work, and decisions since 12-16 → `run2/lock/7_order_and_later.md`
-- Order of work; what is not in this run (ideas go in the `ideas` field).
+### 7. Decisions since 12-15 → `run2/lock/7_order_and_later.md`
+- Play mode queued (coordinator 12-15; moved from section 1 on 12-19).
 - Cocking lever: no pawl or ratchet (Gabriel 12-16, "No").
-- Temporary test measures: the rule (Gabriel 12-16) and the two in force, TWIN-MESH (12-16) and TOY-LEVER (coordinator 12-18).
+- Temporary test measures: the rule (Gabriel 12-16) and the one in force, TWIN-MESH's cam half until TWIN-REVIEW-FIX (12-16).
 - Limb path: CAD shapes of flexible parts come from the simulation, never from a hand-picked radius (12-16).
 - Cable Tensioner take-up kept at today's setting (12-16, 12-17).
 - Trigger stop bolt and bushes: TRIG-STOCK's version kept (12-17).
-- All-7075 home-machined sear is a priority, and no steel sear fallback (Gabriel 12-17); multi-setup parts allowed for the sear and its route only.
+- Sear: all-7075, home-machined, no steel fallback (Gabriel 12-17); multi-setup parts allowed for the sear and its route only.
 - No anodizing on any part (Gabriel 12-18).

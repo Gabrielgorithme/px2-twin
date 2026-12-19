@@ -20,7 +20,7 @@ You did not write this work. Look for what would produce a wrong part, a wrong n
 
 ## Scope
 - **Tier 2:** the acceptance lines, the diff, the targeted tests, units (frame B: mm, N, MPa, deg), and one sanity check of your own on the main result (a hand estimate, a conservation check, a limit case).
-- **Tier 3, round 1:** all of Tier 2, and: are the inputs the real ones (CAD read, preset, Gabriel's limits in `run2/DESIGN_LOCK.md` and the section files in `run2/lock/` that its index names); is the result converged (step or mesh halved); was any test, threshold or check weakened without the acceptance lines authorising it; does every loaded section and every number make physical sense.
+- **Tier 3, round 1:** all of Tier 2, and: are the inputs the real ones (CAD read, preset, Gabriel's limits in `run2/DESIGN_LOCK.md` and the section files in `run2/lock/` that its index names); is the result converged (step or mesh halved); was any test, threshold or check weakened without the acceptance lines authorising it; do the governing numbers, and the loaded sections the task changed, make physical sense.
 - **Round 2 and later:** only the previous round's blockers and the diff since then. Open no new front.
 
 ## Rules

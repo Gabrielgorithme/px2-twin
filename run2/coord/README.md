@@ -36,8 +36,11 @@ State and logs stay in `C:\PX2work\run2_state` (not in git): `state.json`, `live
 
 ## Standing practices
 - **Every needs_human card gets an answer.** Decide it under `DESIGN_LOCK.md` section 0, or ask Gabriel. Never leave
-  it waiting. Two things always go to Gabriel: accepting a failed check, and changing a test. Never lower a limit
-  or narrow a check to get a pass.
+  it waiting. Two things go to Gabriel: accepting a failed check, and changing a test beyond what he has allowed.
+  Allowed without asking him again: housekeeping test edits that don't change the safety or intent of the project
+  (12-12), test-reference updates "if shown" (12-13, `run2/lock/5_test_edits.md`), and temporary test measures under
+  his 12-16 rule (`run2/lock/7_order_and_later.md`). Limits, thresholds, margins, budgets and failed checks stay his,
+  and so do pinned stress numbers outside the "if shown" scope. Never lower a limit or narrow a check to get a pass.
 - **Gate the order with `hold` and `release`**, not by editing deps. The run picks merges first, then rework, then
   todo, then the task with the most dependents, then queue order. A task with no dependents goes last among todo
   tasks: hold the others until it has a worker, and release them if a worker would otherwise sit idle.
