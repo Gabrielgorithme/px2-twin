@@ -64,3 +64,25 @@ NUMBERS_TABLE
    byte-copied into Gabriel's folder; keys 6e9bd118a774058f, d71f86592d356b55, c4aeac22202afe5a, 6181aa05c48e66c9, fine
    b464a1eccd8ae697): governing nose-arm inside corner u 0.82 at secant stiff 600 N (375.6 MPa, converged +0.8 %), R1.5 foot
    u <= 0.74. A twin field for a stop event has no case group (`latched`, `shot_peak`, `dry_fire`) without changing the twin's rule.
+
+## Next steps
+State: everything above is committed; the latched case with its final mask list is **not solved yet**. Passes 1-4 are in the
+FE cache (keys 9c81bc2993f52d34, e0f013d70e3d5fc8, 76078da19bdab8ef, bd002f0adcf8ade5); the final pass (22 not_converged balls,
+the step ball at B(-190.44, +-3.5, 11.35) widened to 2.3 mm because its nearest twin vertex is 2.165 mm off) sat in the Winder
+queue behind another task's 217k-node solve (hssfat_slot..., running from 14:24) for the whole of this session's end. Its
+request was withdrawn at hand-over so nothing runs without a client (a solve whose client is gone leaves no result.json).
+1. `python -u docs/fe/sear_1219/latched.py` (Winder; one request, 3 solves with the convergence pass, about 5 min of CalculiX).
+   Expected peak: the smooth centre-layer face at B(-194.18, -2.24, 13.14), 142.5 MPa at h 0.72 in pass 4 (u 0.31). If the
+   convergence check lands on another sharp layer step (a spot on y = +-3.5 that rises > 5 % when refined), add it to `STEPS`
+   (radius reaching a twin vertex: check with the snippet in this handoff's history, nearest-vertex distance < radius) and rerun.
+2. `python docs/fe/sear_1219/register.py` (rewrites the Sear entry of `manifest.d/FE-TRIG.json`: new fe_key, 7075-T6, 460 MPa,
+   loads, scaling ref 1040.5 N / ratio 0.401, not_converged; drops every TEMPORARY key and rotate_B / translate_B).
+3. `python -m tools.fe export-all --manifest data/fe_fields/manifest.d/FE-TRIG.json` (only the sear re-maps), then
+   `python -m tools.fe export-bc`, `python -m tools.fe.mesh_edges`.
+   Dry export of pass 4 with the final masks (`scratch/fes/dryexport.py`, not committed): 332 coinciding points, max 0.01 %
+   difference; the smooth peak lies 1.28 mm from the nearest twin vertex, so the check needs the converged pass's finer h at the
+   peak (then the exporter samples the peak on the twin surface; at h 0.72 it read the vertex, -17.5 %). Display mesh is not
+   possible (area -12.2 %: the GLB keeps both halves' split faces).
+4. Tests: `tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_trig.py`, plus `tests/test_fe_export.py`,
+   `tests/test_fe_pick.py`, `px2_twin/web/3d/test_view_mesh.py` (edited here).
+5. Fill the plain line, the old -> new table and the test line at the top of this file.
