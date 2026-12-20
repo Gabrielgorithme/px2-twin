@@ -35,9 +35,38 @@ borrowed allowable with one sourced for what is actually bought.
    geometry differs from SEAR-MARGIN's chunk, the saved geometry wins.
 5. Also report the 600 N one-off shot against the sourced static strength of the same grade (u 0.71 against 1300 MPa
    today), with its citation.
+6. **The 7075 plate slot edge where the HSS flat bears (added 12-20 by the coordinator, from SEAR-BACKER's finding).**
+   SEAR-BACKER (`docs/handoffs/SEAR-BACKER.md`, on its branch `run2/SEAR-BACKER` until it merges) solved the new
+   rectangular slot (4.05 x 2.05 mm, four Ø1.5 reliefs) in SliderBody_MidPlateV2 with a SHARP contact edge, NOT converged:
+   600 N shot 1186 (+y) / 1378 (-y) MPa, 408 N 896 / 1042 MPa (the old 8-sided slot read 912 / 1210 at 600 N in
+   FE-PLATES-1219). These are probably contact-edge singularities, but nobody has shown it, and they are far above the
+   7075 lines. Give a converged number:
+   - **Geometry first** (DESIGN_LOCK "CAD read-back first"): the slot as SEAR-BACKER saved it in Gabriel's CAD (its
+     read-back), not the card's numbers.
+   - **Model the real edge** where the flat bears on the slot face: the edge break the slot actually gets. Either the
+     deburr / edge break a shop or Gabriel puts on a milled edge (e.g. 0.2-0.3 x 45 deg, the size used elsewhere in the
+     project, `docs/cad/CAD-A3.md` F1), or the geometry his r 0.75 corner-radius end mill leaves there (his cutters:
+     r 0.2 / 0.5 / 0.75, `run2/lock/2_build.md`). State which one and why; if they differ much, give both. Model the
+     flat's stoned edges as bought (state the assumed break). Frictionless or the friction the project uses, said so.
+   - **Two-density convergence** at the edge (the project's rule, refining at the peak), at 600 N and 408 N with the
+     governing block case (secant 200 MPa stiff end, as SEAR-MARGIN / SEAR-BACKER).
+   - **Report** for each plate side (+y / -y): the converged peak (vM and max principal, with location B(...)), and the
+     average bearing stress on the slot face (contact force / contact area, area stated). u against the right 7075-T6
+     line: **static 460 MPa at the 600 N shot** (Rp0.2 min, EN 485-2 T651, `docs/handoffs/SEAR-7075B.md` row "Static
+     allowable") and **fatigue 369.8 MPa at R 0, 25 000 cycles at the 408 N shot** (`docs/handoffs/SEAR-7075B.md` row
+     "Fatigue life", design life per `run2/lock/2_build.md`), the lines SEAR-CAD and FE-PLATES-1219 judge 7075 by.
+     Each number labelled simulated / estimate.
+   - **If a converged number is still over its line:** do not narrow a material window, add a bench test or move a
+     limit (Gabriel 12-19, geometry over acceptance windows). Find the smallest geometry fix that fits the room and his
+     machining (his cutters, 3-axis, same setup as the slot; every new face names its tool, setup and direction; the
+     bar's 2 x 4 x 14.8 mm and the block/lug/sear/spring as approved), solve it the same way, and end `needs_human`
+     with one cheap picture (the slot edge, the stress spot, before -> after) and the question in Gabriel's template
+     ("Are you okay for changing part X ..., for purpose Z?"). His CAD is not edited by this task.
 
 ## Rules
 No threshold, limit or check changed; the 0.85 target and the 1300 MPa one-off line are not lowered. A sourced value that
 cannot be cited is an assumption and is labelled so; it does not replace the borrowed line. Numbers labelled simulated /
 sourced / assumed / estimate. Browsing read-only (HW-BUY rules). Handoff `docs/handoffs/HSS-FATIGUE.md`: plain line first
-(u at 408 N with the sourced value, pass or not), the sources table, the derivation, and `## Decisions`.
+(u at 408 N with the sourced value, pass or not; then the plate slot edge's converged u at 600 / 408 N), the sources
+table, the derivation, the slot-edge table (edge assumed, densities, converged peak, average bearing, u, label), and
+`## Decisions`.
