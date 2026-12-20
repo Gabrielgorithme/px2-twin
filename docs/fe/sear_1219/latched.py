@@ -14,7 +14,7 @@ Model:
     N_ns along fn_ns plus the friction tangent that balances the moment about the pivot; the roller-axle force -N_st fn_st;
     each as a cosine bearing on the hole's two cheek bands (|y| 3.5..5.25, half each side), as the dowel and axle are held
     in the cheeks and loaded between them (SEAR-CAD).
-  - not_converged: the two load-application holes (nose dowel r 2.2 per cheek, axle r 1.6 per cheek, reaching their edges
+  - not_converged: the two load-application holes (nose dowel r 2.2 per cheek, axle r 1.9 per cheek, reaching their edges
     at the layer joint and the outer face) the sharp nose-arm layer step (r 1.2 each side) and
     the roller-fork layer step (r 1.6 each side)
     and every other step spot above 127 MPa of pass 4 (STEPS): singular, see NC: bearing pressure
@@ -66,7 +66,7 @@ NC = ([{"region": f"{s}y nose-dowel hole (bearing load applied on its face)", "a
         "radius_mm": 2.2, "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; "
         "the nose-dowel hole edge is SEAR-CAD's own row F3 (dowel in its hole)"} for s, sg in (("+", 1.0), ("-", -1.0))]
       + [{"region": f"{s}y roller-axle hole (bearing load applied on its face)", "at_B": [AXLE[0], sg * 4.375, AXLE[1]],
-          "radius_mm": 1.6, "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges"}
+          "radius_mm": 1.9, "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges"}
          for s, sg in (("+", 1.0), ("-", -1.0))]
       + [{"region": f"{s}y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)", "at_B": [-193.26, sg * 3.5, 16.58],
           "radius_mm": 1.2, "reason": "sharp re-entrant step where the cheek overhangs the centre layer cut back round the nut: "

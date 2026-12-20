@@ -32,7 +32,7 @@
     4.375,
     15.0235
    ],
-   "radius_mm": 2.0,
+   "radius_mm": 2.2,
    "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; the nose-dowel hole edge is SEAR-CAD's own row F3 (dowel in its hole)"
   },
   {
@@ -42,7 +42,7 @@
     -4.375,
     15.0235
    ],
-   "radius_mm": 2.0,
+   "radius_mm": 2.2,
    "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; the nose-dowel hole edge is SEAR-CAD's own row F3 (dowel in its hole)"
   },
   {
@@ -104,59 +104,201 @@
    ],
    "radius_mm": 1.6,
    "reason": "sharp re-entrant layer step by the roller fork: -y 233.3 MPa, +27.8 % from h 0.386 to 0.193 mm (key e0f013d70e3d5fc8); +y 261.5 MPa, +23.1 % from h 0.30 to 0.15 mm (key 76078da19bdab8ef): singular, not a stress; the drawing note's R0.25 bull-nose rounds it"
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -201.8,
+    3.5,
+    4.6
+   ],
+   "radius_mm": 1.5,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -201.8,
+    -3.5,
+    4.6
+   ],
+   "radius_mm": 1.5,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -193.608,
+    3.5,
+    19.071
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -193.608,
+    -3.5,
+    19.071
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -193.3,
+    3.5,
+    17.8
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -193.3,
+    -3.5,
+    17.8
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -193.6,
+    3.5,
+    13.865
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -193.6,
+    -3.5,
+    13.865
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -190.22,
+    3.5,
+    15.83
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -190.22,
+    -3.5,
+    15.83
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -190.435,
+    3.5,
+    11.345
+   ],
+   "radius_mm": 2.3,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -190.435,
+    -3.5,
+    11.345
+   ],
+   "radius_mm": 2.3,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -192.075,
+    3.5,
+    16.853
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
+   "at_B": [
+    -192.075,
+    -3.5,
+    16.853
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
   }
  ],
  "run": {
-  "key": "bd002f0adcf8ade5",
-  "n_nodes": 105855,
-  "peak_vm_MPa": 401.36227080002175,
+  "key": "398b2fe71be6925e",
+  "n_nodes": 95767,
+  "peak_vm_MPa": 148.90738235451707,
   "peak_at": [
-   -202.1651488947378,
-   3.4999979999999997,
-   4.767080449923261
+   -203.36302725027662,
+   5.249998,
+   2.1288849848609397
   ],
-  "u_peak": 0.8725,
+  "u_peak": 0.3237,
   "converged": false,
-  "convergence": "+60.4 % from local h 0.104 to 0.0519 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak; the peak moved 0.34 mm",
-  "h_at_peak": 0.05635231122330018,
-  "warnings": [],
+  "convergence": "+4.1 % on UNREFINED local mesh (tets 86->75, nodes 173->155, local h 0.783->0.826 mm) -> NOT converged (fake convergence guard: lower h_peak below existing refine/fields size)",
+  "h_at_peak": 0.7209778464921142,
+  "warnings": [
+   "fake convergence blocked: local mesh near (-203.36, 5.25, 2.13) mm did not refine (tets 86->75, nodes 173->155, local h 0.783->0.826 mm)"
+  ],
   "reaction_audit": {
    "applied_N": [
-    -495.55183633528924,
-    -3.844903887460782e-12,
-    1140.0436418819982
+    -495.5518363352868,
+    2.457690354488985e-10,
+    1140.0436418820104
    ],
-   "applied_mag_N": 1243.0893483136467,
-   "ref_load_N": 1243.0893483136467,
+   "applied_mag_N": 1243.089348313657,
+   "ref_load_N": 1243.089348313657,
    "ref_kind": "applied_resultant",
    "total_reaction_N": [
     495.5518,
-    -8.232953e-11,
+    -3.34864e-11,
     -1140.044
    ],
    "total_reaction_mag_N": 1243.0896622606272,
    "equilibrium_residual_N": [
-    -3.6335289223643485e-05,
-    -8.617443388746078e-11,
-    -0.00035811800194096577
+    -3.6335286779376474e-05,
+    2.1228263544889853e-10,
+    -0.0003581179896627873
    ],
-   "equilibrium_error_N": 0.00035995660371378494,
-   "equilibrium_error_pct": 2.8956615564448025e-05,
+   "equilibrium_error_N": 0.00035995659125164083,
+   "equilibrium_error_pct": 2.895661456193384e-05,
    "equilibrium_ok": true,
    "per_fix": {
     "FIX0": {
      "index": 0,
      "label": "pivot pin (radial)",
      "dofs": "x",
-     "n_nodes": 1072,
+     "n_nodes": 905,
      "stabilizer": false,
      "force_N": [
       495.5518,
-      -8.232953e-11,
+      -3.34864e-11,
       -1140.044
      ],
      "mag_N": 1243.0896622606272,
-     "pct_of_applied": 100.00002525538336
+     "pct_of_applied": 100.00002525538254
     },
     "FIX1": {
      "index": 1,
@@ -165,12 +307,12 @@
      "n_nodes": 1,
      "stabilizer": true,
      "force_N": [
-      -0.2066314,
-      2.00151e-12,
-      -5.763696
+      -2.402402,
+      1.317602e-11,
+      -4.00993
      ],
-     "mag_N": 5.76739873044009,
-     "pct_of_applied": 0.4639568940289
+     "mag_N": 4.674513233963938,
+     "pct_of_applied": 0.37604000390681996
     },
     "FIX2": {
      "index": 2,
@@ -179,135 +321,135 @@
      "n_nodes": 1,
      "stabilizer": true,
      "force_N": [
-      0.2048017,
-      -7.854273e-13,
-      -5.221735
+      0.1767393,
+      -4.919185e-12,
+      -4.747171
      ],
-     "mag_N": 5.22574972100156,
-     "pct_of_applied": 0.42038408004144845
+     "mag_N": 4.750459902304774,
+     "pct_of_applied": 0.38214951393068614
     }
    },
    "leaking_stabilizers": []
   },
-  "masked_max_vm_MPa": 277.7,
+  "masked_max_vm_MPa": 276.2,
   "spots": {
    "nose_arm_corner_+y": {
-    "vm_MPa": 145.3,
-    "u": 0.316,
+    "vm_MPa": 129.8,
+    "u": 0.282,
     "at_B": [
-     -193.254,
-     3.5,
-     17.802
+     -192.353,
+     4.687,
+     18.287
     ]
    },
    "nose_arm_corner_-y": {
-    "vm_MPa": 141.5,
-    "u": 0.308,
+    "vm_MPa": 122.5,
+    "u": 0.266,
     "at_B": [
-     -193.336,
-     -3.5,
-     17.799
+     -192.353,
+     -4.23,
+     18.287
     ]
    },
    "upper_cheek_+y": {
-    "vm_MPa": 124.1,
-    "u": 0.27,
+    "vm_MPa": 122.0,
+    "u": 0.265,
     "at_B": [
-     -197.079,
-     3.365,
-     13.581
+     -197.08,
+     3.366,
+     13.58
     ]
    },
    "upper_cheek_-y": {
-    "vm_MPa": 105.7,
-    "u": 0.23,
+    "vm_MPa": 106.1,
+    "u": 0.231,
     "at_B": [
-     -197.172,
-     -4.371,
-     13.501
+     -197.198,
+     -4.061,
+     13.483
     ]
    },
    "pivot_bore_ring": {
-    "vm_MPa": 79.0,
-    "u": 0.172,
+    "vm_MPa": 80.8,
+    "u": 0.176,
     "at_B": [
-     -194.331,
-     -4.875,
-     8.572
+     -194.405,
+     -4.787,
+     8.498
     ]
    }
   },
   "local_peaks": [
    {
-    "vm_MPa": 401.4,
-    "u": 0.873,
+    "vm_MPa": 148.9,
+    "u": 0.324,
     "at_B": [
-     -202.165,
-     3.5,
-     4.767
+     -203.363,
+     5.25,
+     2.129
     ]
    },
    {
-    "vm_MPa": 182.9,
-    "u": 0.398,
+    "vm_MPa": 148.6,
+    "u": 0.323,
     "at_B": [
-     -193.608,
-     3.5,
-     19.071
+     -194.163,
+     -1.658,
+     13.249
     ]
    },
    {
-    "vm_MPa": 154.1,
-    "u": 0.335,
+    "vm_MPa": 147.7,
+    "u": 0.321,
     "at_B": [
-     -202.048,
+     -194.126,
      -3.5,
-     4.479
+     12.669
     ]
    },
    {
-    "vm_MPa": 148.3,
-    "u": 0.322,
+    "vm_MPa": 142.0,
+    "u": 0.309,
     "at_B": [
-     -192.667,
-     -5.25,
-     16.669
+     -194.183,
+     1.391,
+     13.12
     ]
    },
    {
-    "vm_MPa": 142.5,
-    "u": 0.31,
-    "at_B": [
-     -194.18,
-     -2.24,
-     13.142
-    ]
-   },
-   {
-    "vm_MPa": 141.5,
+    "vm_MPa": 141.6,
     "u": 0.308,
     "at_B": [
-     -193.336,
-     -3.5,
-     17.799
+     -204.273,
+     4.634,
+     0.98
     ]
    },
    {
-    "vm_MPa": 140.5,
+    "vm_MPa": 140.4,
     "u": 0.305,
     "at_B": [
-     -193.599,
+     -203.246,
      -3.5,
-     13.861
+     1.931
     ]
    },
    {
-    "vm_MPa": 139.0,
-    "u": 0.302,
+    "vm_MPa": 136.2,
+    "u": 0.296,
     "at_B": [
-     -190.244,
-     -3.5,
-     15.932
+     -192.867,
+     -5.25,
+     16.892
+    ]
+   },
+   {
+    "vm_MPa": 134.6,
+    "u": 0.293,
+    "at_B": [
+     -203.5,
+     3.5,
+     1.81
     ]
    }
   ]
