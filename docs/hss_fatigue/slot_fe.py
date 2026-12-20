@@ -35,6 +35,7 @@ REL = lambda p: str(p.relative_to(REPO)).replace("\\", "/")  # noqa: E731
 R_EB = 0.25
 TAG = "eb250"
 CHUNK = {"plus": HERE / "geom" / f"chunk_plus_{TAG}.stl", "minus": HERE / "geom" / f"chunk_minus_{TAG}.stl"}
+CHUNK_TB = {k: HERE / "geom" / f"chunk_{k}_{TAG}tb.stl" for k in ("plus", "minus")}   # candidate fix (slot_geom tb)
 LIMIT_PLATE = {"408": 369.8, "600": 460.0}   # 7075-T6: fatigue R 0 25 000 cycles / static Rp0.2 min (SEAR-7075B)
 U0, H, T, FIT, RD = G.U0, G.H, G.T, G.FIT, G.R_DOG
 PB = G.P_BACK
@@ -50,8 +51,18 @@ def edge_points():
     return back, end, [(u_b, PB), (U0 + H, p_a)]
 
 
-def refine_balls(h_edge: float) -> list:
-    back, end, corners = edge_points()
+def edge_points_tb():
+    """T-bone candidate (slot_geom.slot_poly_tbone): back wall flat u U0-FIT .. U0+H-2R at p PB, end wall flat over its
+    full PB .. PB+T+FIT at u U0+H; the convex edge where the back wall meets the bearing-end relief, and the end-wall
+    ends (relief tangent points)."""
+    u_a, u_b = U0 - FIT, U0 + H - 2 * RD
+    back = [(u, PB) for u in np.linspace(u_a, u_b, 10)]
+    end = [(U0 + H, p) for p in np.linspace(PB, PB + T + FIT, 6)]
+    return back, end, [(u_b, PB), (U0 + H, PB)]
+
+
+def refine_balls(h_edge: float, variant: str = "dog") -> list:
+    back, end, corners = edge_points() if variant == "dog" else edge_points_tb()
     balls = []
     for s in (1.0, -1.0):
         yf = 5.5 * s
@@ -67,15 +78,17 @@ def refine_balls(h_edge: float) -> list:
     return balls
 
 
-def case(shot: str, h_edge: float) -> dict:
+def case(shot: str, h_edge: float, variant: str = "dog") -> dict:
     c = HF.case("secant200", shot, "bar")
-    c["name"] = f"hssfat_slot_{TAG}_h{int(round(h_edge * 1000)):03d}_secant200_{shot}"
-    c["geometry"] = dict(c["geometry"], also=[{"stl": REL(CHUNK["plus"])}, {"stl": REL(CHUNK["minus"])}])
+    vt = "" if variant == "dog" else variant
+    ch = CHUNK if variant == "dog" else CHUNK_TB
+    c["name"] = f"hssfat_slot_{TAG}{vt}_h{int(round(h_edge * 1000)):03d}_secant200_{shot}"
+    c["geometry"] = dict(c["geometry"], also=[{"stl": REL(ch["plus"])}, {"stl": REL(ch["minus"])}])
     c["allowable"] = LIMIT_PLATE[shot]
     c["converge"] = False
     c.pop("h_peak", None)
     c["refine"] = [dict(r_, h=0.3) for r_ in c["refine"] if r_["h"] == 0.25] + \
-                  [r_ for r_ in c["refine"] if r_["h"] != 0.25] + refine_balls(h_edge)
+                  [r_ for r_ in c["refine"] if r_["h"] != 0.25] + refine_balls(h_edge, variant)
     CB = [[-215.0, -8.0, 6.0], [-193.0, 8.0, 20.0]]
     fixes = []
     for b in (1, 2):
@@ -91,7 +104,8 @@ def case(shot: str, h_edge: float) -> dict:
 # Density pair 0.16 / 0.08 (continuation 1, Decision 8): h 0.04 meshes to ~1M nodes (8x the 0.08 ball volume count),
 # over the session and Winder memory; 0.16 / 0.08 is the same halving with 0.08 already solved.
 CASES = {"s600_h080": ("600", 0.08), "s600_h160": ("600", 0.16), "s408_h080": ("408", 0.08),
-         "s600_h040": ("600", 0.04), "s408_h040": ("408", 0.04)}
+         "s600_h040": ("600", 0.04), "s408_h040": ("408", 0.04),
+         "tb600_h080": ("600", 0.08, "tb")}   # candidate fix, T-bone reliefs (Decision 9), estimate
 
 
 def side_post(res, shot: str) -> dict:
@@ -132,7 +146,11 @@ def side_post(res, shot: str) -> dict:
                  max_principal_MPa=round(float(s1.max()), 1), max_principal_at_B=np.round(X[k], 3).tolist(),
                  min_principal_MPa=round(float(s3.min()), 1), min_principal_at_B=np.round(X[m], 3).tolist())
         if cp is not None:
-            fb = faces[bnd & (fbody == b)]
+            # CPRESS lives on the SLAVE surface only (the bar, body 0; NaN elsewhere): the bar faces in contact with
+            # this plate are the bar boundary faces on this plate's side (plus: y > 0 <-> body 1, as the contact boxes).
+            sgn = 1.0 if b == 1 else -1.0
+            fb = faces[bnd & (fbody == 0)]
+            fb = fb[sgn * X[fb, 1].mean(axis=1) > 4.0]
             pc = np.nan_to_num(cp[fb], nan=0.0)
             on = (pc > 0.5).all(axis=1)
             A = X[fb[:, 1]] - X[fb[:, 0]]
@@ -144,12 +162,12 @@ def side_post(res, shot: str) -> dict:
             wall = np.where(n2[:, 1] >= n2[:, 0], "back", "end")
             force = area * pc.mean(axis=1)
             d["contact"] = {}
-            for w in ("back", "end"):
-                sel = on & (wall == w)
+            for w in ("back", "end", "all"):
+                sel = on & ((wall == w) if w != "all" else True)
                 Fw, Aw = float(force[sel].sum()), float(area[sel].sum())
                 d["contact"][w] = dict(force_N=round(Fw, 1), area_mm2=round(Aw, 4),
                                        avg_bearing_MPa=round(Fw / Aw, 1) if Aw > 0 else None,
-                                       peak_cpress_MPa=round(float(pc[sel].max()), 1) if sel.any() else None)
+                                       peak_cpress_MPa=round(float(pc[sel].max()), 1) if np.any(sel) else None)
         out[nm] = d
     ra = res.get("reaction_audit") or {}
     out["reactions"] = res.get("reactions")
@@ -162,8 +180,8 @@ def main(slots=None, where: str = "winder") -> dict:
     out["_model"] = ("SEAR-MARGIN hss_fe.py secant200 case (FE-PLATES-1219 backer.py lineage), chunks with the edge "
                      f"break R {R_EB} mm (slot_geom.py), frictionless, converge=False with explicit edge balls")
     for slot in (slots or list(CASES)):
-        shot, h = CASES[slot]
-        c = case(shot, h)
+        shot, h, *v = CASES[slot]
+        c = case(shot, h, *v)
         print(f"{slot}: {c['name']} key {fe.case_key(c)} cached {fe.is_cached(c)}", flush=True)
         r = fe.checkpoint_solve(CKPT, slot, c, where=where, quiet=True, timeout_s=7000.0)
         res = dict(name=c["name"], key=r["key"], shot_N=int(shot), F_block_N=HF.F_N["secant200"][shot], h_edge=h,
