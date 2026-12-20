@@ -8,10 +8,12 @@ the coordinator and never run, no guard, threshold or test weakened).
 - **Held until Gabriel's cam edit after CAM-FLOOR; one resync covers SEAR-BACKER + his cam edit.** Resyncing twice
   (once now for SEAR-BACKER, once after the cam) would bake every field twice on a mesh set that is stale an hour later.
 - How it is held: `QUEUE.json` has no held flag (holds live in `state.json` through `run2.py hold`), so the task depends
-  on the placeholder **GAB-CAM-EDIT** (`mode: manual`, after CAM-FLOOR: Gabriel edits LeftCam and MirrorLeftCam from
-  CAM-FLOOR's steps). The coordinator clears it with `run2.py done GAB-CAM-EDIT` once Gabriel says the cam edit is
-  saved, or once he decides the cam stays as it is (then the resync covers SEAR-BACKER alone; say so in the handoff).
-  Nothing else releases this task.
+  on **GAB-CAM-EDIT** (after CAM-FLOOR). Until 12-20 ~13:40 it was a manual placeholder for Gabriel's own edit; Gabriel
+  then handed the edit to a worker ("If there's no reason have a worker do it", `run2/lock/2_build.md`), so it is now a
+  `needs_sw` worker task (`run2/specs/GAB-CAM-EDIT.md`) that saves LeftCam and MirrorLeftCam from CAM-FLOOR's steps and
+  writes their cad_sync commands. This task starts when it has merged; read its handoff and snapshot for "the cam save"
+  below. If it parks and the cam ends up unchanged, the coordinator marks it done and the resync covers SEAR-BACKER
+  alone (say so in the handoff).
 - It also waits for SEAR-BACKER, FE-PLATES-1219 and HSS-FATIGUE to merge: it removes the TEMPORARY flags they leave,
   and if HSS-FATIGUE ends with a slot geometry fix Gabriel approves and a CAD task applies, that save is covered here too.
 - It belongs to the next phase, not to tonight's cut list.

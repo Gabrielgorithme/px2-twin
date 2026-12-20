@@ -100,6 +100,7 @@ Sections 2 to 7 are in `run2/lock/`, moved there word for word on 12-18 so that 
 - Limb root: preload squeeze, pre-squeezed TPU cushion (12-11), the 0.77 % limit on the compression face under the crown, shear ≤ 15 MPa.
 - No bigger cam bearing, HK0608 stays (12-14).
 - Cam floor-end re-shape (R0.5 foot + ramped floor end, string >= 1.0 mm, in CAM-FLOOR, steps for Gabriel to apply himself) and the Koyo HK0608 as the build cam bearing, SKF kept as spare (Gabriel 12-20 ~09:05, "Re-shape + Koyo").
+- Cam floor-end re-shape applied to his LeftCam + MirrorLeftCam by a worker (GAB-CAM-EDIT, CAM-FLOOR's 7 steps as written), not by Gabriel by hand (Gabriel 12-20 ~13:40, "If there's no reason have a worker do it").
 - Dry fire: one accidental dry fire with no yield and no fracture (12-03); **no resize during Run 3** (12-08); his dry-fire picks and "machinable shapes only" with his cutters (12-12, 12-13).
 - Run 3 priority: animated FE first, accuracy later (12-08); how an approximate field may enter the twin; FE colour scale (12-09); riser bodies 7075, the slot end passes with no test exemption, and the riser mirror (12-09).
 - Materials: riser bodies, all plates and the cam are 7075-T6 (12-03, 12-09, 12-14); cam machining fixtures.
