@@ -1,42 +1,66 @@
-The twin's main build still shows the old sear, so the new sear's stress map has nowhere to go: stopped for Gabriel (needs_human). Nothing solved, nothing changed, no peak or u moved.
+PLAIN_LINE
 
-# FE-SEAR-1219 handoff (2026-12-20, session 1)
+# FE-SEAR-1219 handoff (2026-12-20, session 2)
 
-## What is missing
-- SEAR-CAD's sear (the 12-19 flat stop lug, R1.5 foot and lug-zone contour, 7075-T6, Sear.SLDPRT SHA-256 `65772b22...`)
-  **is applied in Gabriel's CAD** (SEAR-CAD session 21, approved "Yes, apply all", 12-19 ~20:55) and **is in the mesh set
-  px2_2026-12-20** (CAD-RESYNC-1219).
-- **The twin's current mesh set is not that one.** `px2_twin/web/3d/meshes/index.json` builds: p2_sized -> px2_2026-12-17,
-  p2_pick -> px2_2026-12-14. CAD-RESYNC-1219 (Decision 3) registered px2_2026-12-20 but kept the builds where they were,
-  because every other FE field and `tests/test_fe_pick.py` / `tests/test_fe_export.py` are tied to the 12-17 set; it named the
-  re-bake on the new set as a follow-up, and no task has done it.
-- Measured on the two Sear#1 meshes (200 000 surface samples each, nearest-sample distance): 12-20 sear surface off the 12-17
-  sear surface median 0.037 mm, p99 1.73 mm, max 2.33 mm, **19.9 % of the surface > 0.1 mm**, all in the box
-  x -201.7..-192.7, z 2.5..19.5 (stop lug, nose arm, pivot boss). The 12-17 Sear#1 is SEAR-BUSH's sear, before SEAR-CAD.
-- So the acceptance branch "if that sear is not in the twin's mesh set: needs_human naming what is missing" applies.
-  Missing: **a twin build (p2_sized) on px2_2026-12-20, with the FE fields re-baked on that set.**
+Session 1 stopped at needs_human (the twin build was not on the 12-20 CAD); the coordinator chose option (a): TWIN-MESH-1220
+moved p2_sized to px2_2026-12-20, merged here first (`git merge main`).
 
-Card picture: `docs/cards/FE-SEAR-1219_mesh.png` (old sear grey, where the new one differs red).
+## Old -> new (simulated, latched 600 N mu 0.30)
+NUMBERS_TABLE
+
+## What was done
+- **Geometry: the sear exactly as Gabriel's CAD holds it.** `docs/fe/inputs/Sear_2026-12-20.step` is a byte copy of
+  CAD-RESYNC-1219's read-only STEP export of `Components/Sear.SLDPRT` (SHA-256 `65772b22...`, the file SEAR-CAD session 21
+  saved after Gabriel's "Yes, apply all"; STEP SHA-256 `2bab70a7...`, both in `docs/cad/CAD-RESYNC-1219/sw_export_2026-12-20.json`).
+  `docs/fe/sear_1219/geom.py` places it in frame B at the twin's export pose: CAD-RESYNC's model-frame map, then a rigid fit
+  (2.7908 deg about the pivot) of the STEP's B-rep vertices onto the twin's px2_2026-12-20 Sear#1: **all 197 B-rep vertices of the
+  fused body within 1 um of a twin vertex** (measured). The two halves (471.47 / 476.06 mm3, not mirror images: up to 1.4 mm
+  apart at the nose arm's layer step) are fused into one body; volume 947.99 mm3 (SolidWorks 947.53, +0.05 %).
+- **The twin's sear sits in the CAD's latched pose**: its nose-dowel and axle holes (circle fits of the mesh sections) are
+  SEAR-CAD's rest-pose holes turned -2.79 deg about the pivot (radii from the pivot 6.4994 / 11.0053 mm vs 6.5000 / 11.0052).
+- **Loads**: the latch twin's own 600 N mu 0.30 row of the CAD design (`l2cad_v-0.52_c2.8_s-10.1`, rest -0.95, new stock spring;
+  `audit_out/sear_cad/rows_d2_7075.jsonl`, CAD-RESYNC-1219 latch_recheck): N_ns 1040.5 N, N_st 417.5 N, latched sear 2.657 deg,
+  contact normals fn_ns (-0.0589, 0.9983), fn_st (0.9696, -0.2445) in the latched frame, turned into the export pose by
+  2.657 - 2.791 deg; the friction tangent T_ns = -32.2 N balances the moment about the pivot (FE-TRIG's
+  `sear_balanced_forces`, SEAR-CAD `pivot3d.latch_loads`). Nose dowel and axle as cosine bearings on the two cheek bands of their
+  holes, half each side; the pivot bore held as a rigid frictionless pin; equilibrium error 0.00003 %, stabilizers 0.6 % / 0.4 %.
+- **Material 7075-T6**, E 71.7 GPa, nu 0.33, allowable 460 MPa at 600 N (coordinator 12-19 note; Gabriel 12-17 all-7075).
+- **Sharp layer steps.** The CAD's centre/cheek layer steps are unrounded (SEAR-CAD's machining note puts a bull-nose >= R0.25
+  there, not modelled in the CAD). Every peak the convergence check landed on in passes 1-4 was such a step or a load-application
+  hole edge, and each rose under refinement: nose-arm step 276.7 MPa (+7.5 %, moving 1.6 mm), roller-fork step -y 233.3 (+27.8 %),
+  +y 261.5 (+23.1 %), axle-lug step 401.4 MPa (+60.4 %, h 0.104 -> 0.052 mm; SEAR-CAD's known singular step). They are registered
+  as `not_converged` (reasons and keys in the manifest), the same way FE-TRIG registered its lock-pin step and fork-slot corners.
+  Away from the steps the field is smooth at 130-150 MPa.
+- Removed (TEMPORARY measures owned here): the Sear entry's `allow_cad_mismatch`, `cad_mismatch_note`, `accuracy`, `hold_mesh_set`,
+  `hold_note`, `rotate_B`, `translate_B` (`data/fe_fields/manifest.d/FE-TRIG.json`); the `hold_mesh_set` skip in
+  `tools/fe/twin.py` `export_all`; the sear-only lines in `tests/test_fe_trig.py` (the test is back to its pre-LIMB-TWIN form),
+  `tests/test_fe_export.py`, `px2_twin/web/3d/test_view_mesh.py`; `tests/test_fe_pick.py` fresh count back to >= 91.
+  FE-TEST-1219's deselect of `tools/fe/test_fe.py::test_fe_field_demo_export` is no longer needed (TESTS_LINE).
 
 ## Decisions
-1. **Stopped as needs_human, no solve.** The acceptance names this exact case. Alternatives: (i) solve the new sear and export
-   it on px2_2026-12-17: a field on a mesh it was not solved on, so it would need `allow_cad_mismatch` again, which is the flag
-   this task must remove (and the spec's "Never" line forbids it); (ii) export it on px2_2026-12-20 only: p2_sized would then
-   show no sear field, or the stale one, until it moves; (iii) re-point p2_sized to px2_2026-12-20 myself: that re-bakes every
-   field and touches test pins, outside this task (CAD-RESYNC Decision 3). The solve itself costs about one Winder slot and can run
-   as soon as the build moves. So I did not spend it before the target mesh exists.
-2. **Temporary flags left as they are** (`allow_cad_mismatch`, `cad_mismatch_note`, the TEMPORARY `accuracy` tag in
-   `data/fe_fields/manifest.d/FE-TRIG.json`, the sear skip in `tests/test_fe_trig.py`). Removing them without the new field
-   would turn `tests/test_fe_trig.py` red. FE-TEST-1219's deselect of `test_fe_field_demo_export` is still needed until then.
-
-## Question for Gabriel
-See the card in the result block. Recommended order: a task that moves p2_sized to px2_2026-12-20 and re-bakes the FE fields on it,
-then this task again (the solve on the new sear with 7075-T6 allowables 369.8 / 460 MPa, the latched 600 N mu 0.30 case
-plus SEAR-CAD's lug cases).
-
-## Next steps (for the re-run)
-- Geometry: SEAR-CAD's read-back pipeline (`docs/sear_cad/flatface_fe_s19.py`, faces `sear_rb_faces_s20.json`) already
-  meshes the saved sear. Lug cases are cached on Winder (keys 6e9bd118a774058f, d71f86592d356b55, c4aeac22202afe5a,
-  6181aa05c48e66c9, fine b464a1eccd8ae697): re-ask, do not relaunch.
-- The latched case: FE-TRIG's `docs/fe/trig/sub_sear.py` loads (N_ns 1012.4 N, T_ns -64.0 N, N_st 380.3 N, pivot held
-  |y| >= 5.5) on that geometry, two densities, export on px2_2026-12-20 Sear#1, then remove the flags and the skip.
+1. **Solved on the CAD STEP, both halves, not on SEAR-CAD's half model.** Alternatives: SEAR-CAD's extruded read-back outlines
+   (one half, symmetry plane): its nodes never coincide with twin vertices (the field test needs >= 20 coinciding points) and
+   it carries one half's outline for both, while the two halves differ by up to 1.4 mm; the twin STL (`geometry {"part": ...}`):
+   the GLB holds the halves as two touching shells, not a closed solid. The STEP body sits on the twin within 1 um.
+2. **Straight-sided C3D10 (`second_order_linear 1`, `high_order_optimize 0`).** The CAD has 0.2-2.5 um sliver edges at two layer
+   steps (B(-198.56, y, 13.43), B(-195.72, -3.5, 19.34)); gmsh's curved-element optimiser aborted on them ("Failed to reach critical
+   value ... ScaledJac"), and OCC healing either kept them or lost the solid. tools/fe offers exactly these two options for
+   "complex STEP tangent fillets"; mid-edge nodes on straight edges change the fillet geometry by less than h^2/8R (0.005 mm at h 0.2, R1).
+3. **Loads from the latch twin's own row for the CAD design**, not FE-TRIG's 1012.4 / 380.3 N (CAD-D2 geometry, other axle place).
+   The field scales with N_ns_N in the twin, so its reference is the twin's own 600 N row; ratio check 417.5/1040.5 = 0.401, tol 15 %
+   as before.
+4. **Field id kept** (`L2_latched_600N_mu030_4140`) with `"material": "7075-T6 ..."` in the entry (the coordinator's 12-19 note allows
+   it when the manifest says so plainly). Renaming would orphan p2_pick's variant on px2_2026-12-14 (paired by file stem, and
+   `tests/test_fe_pick.py` expects one Sear field). The entry stays in `manifest.d/FE-TRIG.json`, where `tests/test_fe_trig.py`
+   requires it.
+5. **Two test lines changed beyond removing exemptions** (both consequences of the material and the tag removal the acceptance asks
+   for, no tolerance or rule touched): `tests/test_fe_trig.py` EXPECTED_TRIG_PARTS Sear allowable 655.0 -> 460.0 (7075-T6, a lower,
+   stricter limit); `tests/test_fe_pick.py` asserted that p2_sized's sear carries the TEMPORARY "earlier sear" tag, now asserts it
+   carries none.
+6. **Singular layer steps masked, not modelled rounded.** Alternative: fillet the steps R0.25 in the FE body (the drawing note):
+   off Gabriel's CAD, and the twin would then show a geometry the CAD does not have. The step values are reported above with
+   their keys; the design value at a step depends on the drawing-note radius.
+7. **Lug-stop cases not re-solved or exported.** SEAR-CAD solved them on this same saved geometry (s20 read-back of the file
+   byte-copied into Gabriel's folder; keys 6e9bd118a774058f, d71f86592d356b55, c4aeac22202afe5a, 6181aa05c48e66c9, fine
+   b464a1eccd8ae697): governing nose-arm inside corner u 0.82 at secant stiff 600 N (375.6 MPa, converged +0.8 %), R1.5 foot
+   u <= 0.74. A twin field for a stop event has no case group (`latched`, `shot_peak`, `dry_fire`) without changing the twin's rule.
