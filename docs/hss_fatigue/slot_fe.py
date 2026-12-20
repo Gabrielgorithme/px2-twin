@@ -88,7 +88,10 @@ def case(shot: str, h_edge: float) -> dict:
     return c
 
 
-CASES = {"s600_h080": ("600", 0.08), "s600_h040": ("600", 0.04), "s408_h040": ("408", 0.04)}
+# Density pair 0.16 / 0.08 (continuation 1, Decision 8): h 0.04 meshes to ~1M nodes (8x the 0.08 ball volume count),
+# over the session and Winder memory; 0.16 / 0.08 is the same halving with 0.08 already solved.
+CASES = {"s600_h080": ("600", 0.08), "s600_h160": ("600", 0.16), "s408_h080": ("408", 0.08),
+         "s600_h040": ("600", 0.04), "s408_h040": ("408", 0.04)}
 
 
 def side_post(res, shot: str) -> dict:
