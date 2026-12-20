@@ -1816,6 +1816,366 @@
     "field": "pin_bending_MPa"
    },
    "k_rel_uncertainty": 4.1e-05
+  },
+  {
+   "id": "sear_stop_lug_408",
+   "part": "sear_stop",
+   "contract_parts": [
+    "sear"
+   ],
+   "cad_products": [
+    "^Sear$"
+   ],
+   "check": "sear flat stop lug on the 98A block, 408 N shot: lug-zone von Mises, stiff end of the 98A band",
+   "load": "design_case",
+   "mode": "cases",
+   "n": 1.0,
+   "cases": {
+    "shot408_98A_stiff_gent": 218.1,
+    "shot408_98A_stiff_secant": 292.4
+   },
+   "stress_unit": "MPa",
+   "allowable": 369.8,
+   "allowable_basis": "7075-T6 at 25 000 cycles, 369.8 MPa (SEAR-7075D's 408 N limit, docs/sear_cad/flatface_fe_s19.json limits_MPa), assumed",
+   "material": "7075-T6 (Sear, two halves)",
+   "source_file": "docs/sear_cad/flatface_fe_s19.json",
+   "source_key": "runs[stiff_gent_408_s20, stiff_secant_408_s20].lug_vm_MPa",
+   "tag": "simulated (CalculiX C3D10 on the CAD read-back, Winder) on simulated stop loads (law estimate)",
+   "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
+   "active": true,
+   "note": "SEAR-CAD sessions 19-20: the rounded lug (R1.0) as saved 12-19; loads from the 98A law at the band's stiff ends (Gent 111, secant 200 MPa), the soft end loads the lug less. 600 N secant from the converged run (s20f, h 0.15, +0.8 %, u 0.817); the others at h 0.3, their lug-zone maximum on the nose-dowel hole edge (a load-application edge, conservative). Not re-solved here.",
+   "derive": {
+    "kind": "cases_json",
+    "cases": {
+     "shot408_98A_stiff_gent": [
+      "runs",
+      "stiff_gent_408_s20",
+      "lug_vm_MPa"
+     ],
+     "shot408_98A_stiff_secant": [
+      "runs",
+      "stiff_secant_408_s20",
+      "lug_vm_MPa"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sear_stop_lug_600",
+   "part": "sear_stop",
+   "contract_parts": [
+    "sear"
+   ],
+   "cad_products": [
+    "^Sear$"
+   ],
+   "check": "sear flat stop lug on the 98A block, 600 N shot: lug-zone von Mises, stiff end of the 98A band",
+   "load": "design_case",
+   "mode": "cases",
+   "n": 1.0,
+   "cases": {
+    "shot600_98A_stiff_gent": 287.0,
+    "shot600_98A_stiff_secant": 375.6
+   },
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield, 460 MPa (SEAR-7075D's 600 N limit, docs/sear_cad/flatface_fe_s19.json limits_MPa), assumed",
+   "material": "7075-T6 (Sear, two halves)",
+   "source_file": "docs/sear_cad/flatface_fe_s19.json",
+   "source_key": "runs[stiff_gent_600_s20, stiff_secant_600_s20f].lug_vm_MPa",
+   "tag": "simulated (CalculiX C3D10 on the CAD read-back, Winder) on simulated stop loads (law estimate)",
+   "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
+   "active": true,
+   "note": "SEAR-CAD sessions 19-20: the rounded lug (R1.0) as saved 12-19; loads from the 98A law at the band's stiff ends (Gent 111, secant 200 MPa), the soft end loads the lug less. 600 N secant from the converged run (s20f, h 0.15, +0.8 %, u 0.817); the others at h 0.3, their lug-zone maximum on the nose-dowel hole edge (a load-application edge, conservative). Not re-solved here.",
+   "derive": {
+    "kind": "cases_json",
+    "cases": {
+     "shot600_98A_stiff_gent": [
+      "runs",
+      "stiff_gent_600_s20",
+      "lug_vm_MPa"
+     ],
+     "shot600_98A_stiff_secant": [
+      "runs",
+      "stiff_secant_600_s20f",
+      "lug_vm_MPa"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sear_stop_backer_408",
+   "part": "sear_stop",
+   "contract_parts": [
+    "sear"
+   ],
+   "cad_products": [
+    "^BackerBar7075$"
+   ],
+   "check": "BackerBar7075 (2.5 mm 7075 bar in the two MidPlateV2 slots) in bending under the block, 408 N shot",
+   "load": "design_case",
+   "mode": "cases",
+   "n": 1.0,
+   "cases": {
+    "shot408_98A_soft_gent": 135.1,
+    "shot408_98A_nominal_gent": 169.9,
+    "shot408_98A_stiff_gent": 218.9,
+    "shot408_98A_nominal_secant": 244.9,
+    "shot408_98A_stiff_secant": 293.8
+   },
+   "stress_unit": "MPa",
+   "allowable": 369.8,
+   "allowable_basis": "7075-T6 at 25 000 cycles, 369.8 MPa (SEAR-CAD's backer uses SEAR-7075D's 408 N limit, docs/sear_cad/flatface_fe_s19.json limits_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/sear_cad/flatface_s18.json",
+   "source_key": "pick.backer_bending_MPa[*].408",
+   "tag": "hand (simply supported bar, span 9.35, height 3.75) on simulated stop forces (law estimate)",
+   "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
+   "active": true,
+   "note": "SEAR-CAD session 18 hand row (docs/sear_cad/flatface_s17.py backer_bending), every 98A modulus; stiff secant 600 N u 0.84. Hand until FE-PLATES-1219 brings the FE. The bar is 14.8 mm long in the assembly (SEAR-ASM; was 18.9 assumed): the span between the slots is unchanged.",
+   "derive": {
+    "kind": "cases_json",
+    "cases": {
+     "shot408_98A_soft_gent": [
+      "pick",
+      "backer_bending_MPa",
+      "soft_gent",
+      "408"
+     ],
+     "shot408_98A_nominal_gent": [
+      "pick",
+      "backer_bending_MPa",
+      "nominal_gent",
+      "408"
+     ],
+     "shot408_98A_stiff_gent": [
+      "pick",
+      "backer_bending_MPa",
+      "stiff_gent",
+      "408"
+     ],
+     "shot408_98A_nominal_secant": [
+      "pick",
+      "backer_bending_MPa",
+      "nominal_secant",
+      "408"
+     ],
+     "shot408_98A_stiff_secant": [
+      "pick",
+      "backer_bending_MPa",
+      "stiff_secant",
+      "408"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sear_stop_backer_600",
+   "part": "sear_stop",
+   "contract_parts": [
+    "sear"
+   ],
+   "cad_products": [
+    "^BackerBar7075$"
+   ],
+   "check": "BackerBar7075 (2.5 mm 7075 bar in the two MidPlateV2 slots) in bending under the block, 600 N shot",
+   "load": "design_case",
+   "mode": "cases",
+   "n": 1.0,
+   "cases": {
+    "shot600_98A_soft_gent": 178.0,
+    "shot600_98A_nominal_gent": 223.8,
+    "shot600_98A_stiff_gent": 288.3,
+    "shot600_98A_nominal_secant": 322.6,
+    "shot600_98A_stiff_secant": 387.0
+   },
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield, 460 MPa (SEAR-CAD's backer uses SEAR-7075D's 600 N limit, docs/sear_cad/flatface_fe_s19.json limits_MPa), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/sear_cad/flatface_s18.json",
+   "source_key": "pick.backer_bending_MPa[*].600",
+   "tag": "hand (simply supported bar, span 9.35, height 3.75) on simulated stop forces (law estimate)",
+   "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
+   "active": true,
+   "note": "SEAR-CAD session 18 hand row (docs/sear_cad/flatface_s17.py backer_bending), every 98A modulus; stiff secant 600 N u 0.84. Hand until FE-PLATES-1219 brings the FE. The bar is 14.8 mm long in the assembly (SEAR-ASM; was 18.9 assumed): the span between the slots is unchanged.",
+   "derive": {
+    "kind": "cases_json",
+    "cases": {
+     "shot600_98A_soft_gent": [
+      "pick",
+      "backer_bending_MPa",
+      "soft_gent",
+      "600"
+     ],
+     "shot600_98A_nominal_gent": [
+      "pick",
+      "backer_bending_MPa",
+      "nominal_gent",
+      "600"
+     ],
+     "shot600_98A_stiff_gent": [
+      "pick",
+      "backer_bending_MPa",
+      "stiff_gent",
+      "600"
+     ],
+     "shot600_98A_nominal_secant": [
+      "pick",
+      "backer_bending_MPa",
+      "nominal_secant",
+      "600"
+     ],
+     "shot600_98A_stiff_secant": [
+      "pick",
+      "backer_bending_MPa",
+      "stiff_secant",
+      "600"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sear_stop_block_strain_408",
+   "part": "sear_stop",
+   "contract_parts": [
+    "sear"
+   ],
+   "cad_products": [
+    "^StopBlock98A$"
+   ],
+   "check": "StopBlock98A (printed Flexfill 98A) largest compressive strain, 408 N shot",
+   "load": "design_case",
+   "mode": "cases",
+   "n": 1.0,
+   "cases": {
+    "shot408_98A_soft_gent": 0.349,
+    "shot408_98A_nominal_gent": 0.278,
+    "shot408_98A_stiff_gent": 0.216,
+    "shot408_98A_nominal_secant": 0.193,
+    "shot408_98A_stiff_secant": 0.161
+   },
+   "stress_unit": "strain",
+   "allowable": 0.4,
+   "allowable_basis": "strain cap 0.40 at the 408 N shot (SEAR-CAD / TRIG-STOPS2 TPU rule: 0.40 real shot, 0.60 proof), assumed",
+   "material": "Flexfill 98A (printed TPU)",
+   "source_file": "docs/sear_cad/flatface_s18.json",
+   "source_key": "blocks.real_b2.5[*].408.strain_max",
+   "tag": "simulated (law estimate) on the drawn block",
+   "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
+   "active": true,
+   "note": "SEAR-CAD session 18: the drawn block's rubber profile under the shot energy, linear Winkler law; the soft end (Gent 42.3 MPa) governs (0.349 / 0.460). Margin x1.31 / 1.58 on energy at the soft end needs E_c >= 40.3 MPa (bench item 7).",
+   "derive": {
+    "kind": "cases_json",
+    "cases": {
+     "shot408_98A_soft_gent": [
+      "blocks",
+      "real_b2.5",
+      "soft_gent",
+      "408",
+      "strain_max"
+     ],
+     "shot408_98A_nominal_gent": [
+      "blocks",
+      "real_b2.5",
+      "nominal_gent",
+      "408",
+      "strain_max"
+     ],
+     "shot408_98A_stiff_gent": [
+      "blocks",
+      "real_b2.5",
+      "stiff_gent",
+      "408",
+      "strain_max"
+     ],
+     "shot408_98A_nominal_secant": [
+      "blocks",
+      "real_b2.5",
+      "nominal_secant",
+      "408",
+      "strain_max"
+     ],
+     "shot408_98A_stiff_secant": [
+      "blocks",
+      "real_b2.5",
+      "stiff_secant",
+      "408",
+      "strain_max"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sear_stop_block_strain_600",
+   "part": "sear_stop",
+   "contract_parts": [
+    "sear"
+   ],
+   "cad_products": [
+    "^StopBlock98A$"
+   ],
+   "check": "StopBlock98A (printed Flexfill 98A) largest compressive strain, 600 N shot",
+   "load": "design_case",
+   "mode": "cases",
+   "n": 1.0,
+   "cases": {
+    "shot600_98A_soft_gent": 0.46,
+    "shot600_98A_nominal_gent": 0.366,
+    "shot600_98A_stiff_gent": 0.284,
+    "shot600_98A_nominal_secant": 0.254,
+    "shot600_98A_stiff_secant": 0.212
+   },
+   "stress_unit": "strain",
+   "allowable": 0.6,
+   "allowable_basis": "strain cap 0.60 at the 600 N shot (SEAR-CAD / TRIG-STOPS2 TPU rule: 0.40 real shot, 0.60 proof), assumed",
+   "material": "Flexfill 98A (printed TPU)",
+   "source_file": "docs/sear_cad/flatface_s18.json",
+   "source_key": "blocks.real_b2.5[*].600.strain_max",
+   "tag": "simulated (law estimate) on the drawn block",
+   "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
+   "active": true,
+   "note": "SEAR-CAD session 18: the drawn block's rubber profile under the shot energy, linear Winkler law; the soft end (Gent 42.3 MPa) governs (0.349 / 0.460). Margin x1.31 / 1.58 on energy at the soft end needs E_c >= 40.3 MPa (bench item 7).",
+   "derive": {
+    "kind": "cases_json",
+    "cases": {
+     "shot600_98A_soft_gent": [
+      "blocks",
+      "real_b2.5",
+      "soft_gent",
+      "600",
+      "strain_max"
+     ],
+     "shot600_98A_nominal_gent": [
+      "blocks",
+      "real_b2.5",
+      "nominal_gent",
+      "600",
+      "strain_max"
+     ],
+     "shot600_98A_stiff_gent": [
+      "blocks",
+      "real_b2.5",
+      "stiff_gent",
+      "600",
+      "strain_max"
+     ],
+     "shot600_98A_nominal_secant": [
+      "blocks",
+      "real_b2.5",
+      "nominal_secant",
+      "600",
+      "strain_max"
+     ],
+     "shot600_98A_stiff_secant": [
+      "blocks",
+      "real_b2.5",
+      "stiff_secant",
+      "600",
+      "strain_max"
+     ]
+    }
+   }
   }
  ],
  "no_model": [

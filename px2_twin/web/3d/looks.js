@@ -51,6 +51,8 @@ export const REAL_RULES = [
   [/^25mm Limb|Limb$/, "limb"],
   [/LimbClampSpacer/, "pla"],
   [/LimbCushion/, "tpu"],
+  [/^StopBlock98A$/, "tpu"], // TWIN-SEAR-1219: the printed Flexfill 98A sear-stop block takes the existing TPU look
+  [/^BackerBar7075$/, "al7075"], // TWIN-SEAR-1219: the 2.5 mm 7075-T6 backer bar takes the existing 7075 look
   [/IgliCoating|Oblong Slider/, "iglidur"],
   [/Thick Spacer/, "pom"],
   [/^NutV2$/, "toolsteel"],

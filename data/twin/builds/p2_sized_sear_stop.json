@@ -1,0 +1,590 @@
+{
+ "_labels": "spring data assumed (stock part, coil formula); geometry measured (CAD read-back, export meshes) or simulated\n(2D wire model); densities and the 98A modulus assumed; the stop law an estimate (SEAR-CAD).",
+ "task": "TWIN-SEAR-1219",
+ "decision": "Gabriel 12-19 ~20:55 'Yes, apply all (Recommended)' (run2/lock/7_order_and_later.md)",
+ "spring": {
+  "part": "stock torsion spring d 1.4 x OD 7 x 3 turns, 180 deg legs, Amazon.fr B0CZYLVJ4M (P02 variant B0CZY5CYMH, HW-LIST5)",
+  "wire_d_mm": 1.4,
+  "mean_D_mm": 5.6,
+  "OD_mm": 7.0,
+  "turns": 3.0,
+  "rate_Nmm_per_deg": 12.846,
+  "rate_source": "coil formula E d^4 / (64 D n), E 206 GPa (docs/trig_stops/sear_session4.py rate_sig; SEAR-CAD spring_s18.json 12.846), assumed",
+  "leg_S1_mm": 9.4,
+  "leg_S2_mm": 7.0,
+  "legs_source": "SEAR-CAD session 20 SearSpring (S1 5.5 -> 9.4, S2 7.0 unchanged), from CAD",
+  "installed_included_deg": 192.0,
+  "installed_source": "A. Slider assembly, SEAR-CAD session 20 / SEAR-ASM re-mate, from CAD (SEAR-CAD's wire model gives 192.4, the HW-LIST5 jig 192.4)",
+  "pin_D_B": [
+   -210.5,
+   12.25
+  ],
+  "coil_axis_B": [
+   -210.621,
+   11.662
+  ],
+  "pin_D_source": "SEAR-CAD session 21 edit (2): six slider plates, from CAD (fe_steps.json holes_new)",
+  "latch_closing_Nmm": 41.8,
+  "latch_band_Nmm": [
+   40.5,
+   43.1
+  ],
+  "latch_source": "middle of the bench acceptance band (docs/trigger_hw/bench_sheet.md Part D item 8: latch closing 40.5-43.1 N mm keeps the cocking balance >= 1.5; SEAR-CAD spring_s18.json), assumed",
+  "closing_curve": {
+   "opening_deg_Nmm": [
+    [
+     -2.5,
+     32.508
+    ],
+    [
+     -2.0,
+     34.33
+    ],
+    [
+     -1.5,
+     36.244
+    ],
+    [
+     -1.0,
+     38.138
+    ],
+    [
+     -0.5,
+     39.933
+    ],
+    [
+     -0.0,
+     41.8
+    ],
+    [
+     0.5,
+     43.572
+    ],
+    [
+     1.0,
+     45.325
+    ],
+    [
+     1.5,
+     47.147
+    ],
+    [
+     2.0,
+     48.88
+    ],
+    [
+     2.5,
+     50.592
+    ],
+    [
+     3.0,
+     52.298
+    ],
+    [
+     3.5,
+     53.971
+    ],
+    [
+     4.0,
+     55.59
+    ],
+    [
+     4.5,
+     57.242
+    ],
+    [
+     5.0,
+     58.866
+    ],
+    [
+     5.5,
+     60.444
+    ],
+    [
+     6.0,
+     62.033
+    ],
+    [
+     6.5,
+     63.581
+    ],
+    [
+     7.0,
+     65.095
+    ],
+    [
+     7.5,
+     66.633
+    ],
+    [
+     8.0,
+     68.112
+    ],
+    [
+     8.5,
+     69.581
+    ],
+    [
+     9.0,
+     71.024
+    ],
+    [
+     9.5,
+     72.455
+    ],
+    [
+     10.0,
+     73.844
+    ],
+    [
+     10.5,
+     75.225
+    ],
+    [
+     11.0,
+     76.576
+    ],
+    [
+     11.5,
+     77.92
+    ],
+    [
+     12.0,
+     79.226
+    ],
+    [
+     12.5,
+     80.521
+    ],
+    [
+     13.0,
+     81.787
+    ],
+    [
+     13.5,
+     83.027
+    ],
+    [
+     14.0,
+     84.253
+    ],
+    [
+     14.5,
+     85.436
+    ],
+    [
+     15.0,
+     86.635
+    ],
+    [
+     15.5,
+     87.79
+    ],
+    [
+     16.0,
+     88.884
+    ],
+    [
+     16.5,
+     90.016
+    ],
+    [
+     17.0,
+     91.105
+    ],
+    [
+     17.5,
+     92.181
+    ],
+    [
+     18.0,
+     93.219
+    ],
+    [
+     18.5,
+     94.228
+    ],
+    [
+     19.0,
+     95.205
+    ],
+    [
+     19.5,
+     96.151
+    ],
+    [
+     20.0,
+     97.123
+    ],
+    [
+     20.5,
+     98.011
+    ],
+    [
+     21.0,
+     98.915
+    ],
+    [
+     21.5,
+     99.787
+    ],
+    [
+     22.0,
+     100.611
+    ],
+    [
+     22.5,
+     101.51
+    ],
+    [
+     23.0,
+     102.297
+    ],
+    [
+     23.5,
+     103.033
+    ],
+    [
+     24.0,
+     103.757
+    ],
+    [
+     24.5,
+     104.505
+    ],
+    [
+     25.0,
+     105.217
+    ],
+    [
+     25.5,
+     105.882
+    ],
+    [
+     26.0,
+     106.585
+    ],
+    [
+     26.5,
+     107.112
+    ],
+    [
+     27.0,
+     107.464
+    ],
+    [
+     27.5,
+     107.617
+    ],
+    [
+     28.0,
+     107.483
+    ],
+    [
+     28.5,
+     106.99
+    ],
+    [
+     29.0,
+     105.83
+    ],
+    [
+     29.5,
+     102.578
+    ]
+   ],
+   "tracked_to_opening_deg": 29.5,
+   "beyond": "held at the last tracked value (assumed)",
+   "source": "SEAR-CAD's wire model (sear_session4.track at the new coil axis, tune to the latch closing above), simulated 2D on assumed spring data"
+  },
+  "fit": {
+   "T0_Nmm": 68.06,
+   "preload_deg": 5.3,
+   "free_included_deg": 187.1,
+   "sigma_over_Rm": 0.425
+  },
+  "old": {
+   "twin_latch_Nmm": 15.0,
+   "twin_latch_source": "preset trigger_v3_candidate latch.sear_spring_torque_Nmm (Run 1 placeholder, assumed)",
+   "release_model_latch_Nmm": 28.13,
+   "release_model_source": "TRIG-HW 1.2 mm spring curve (docs/trigger_hw/trig_hw.json sear_spring)"
+  }
+ },
+ "sear": {
+  "mass_g": 2.663,
+  "mass_source": "Sear.SLDPRT 12-19 (SEAR-CAD s21: 2.663 g in 7075-T6); STEP read-back 947.529 mm3 x 2.81 g/cm3 (CAD-RESYNC-1219), from CAD",
+  "I_body_kg_m2": 8.613293012748284e-08,
+  "I_total_kg_m2": 3.257593324165204e-07,
+  "parts": [
+   {
+    "node": "Sear#1",
+    "material": "7075-T6",
+    "volume_mm3": 947.529,
+    "mass_g": 2.6626,
+    "com_dist_mm": 1.358,
+    "I_pivot_g_mm2": 86.13
+   },
+   {
+    "node": "SearRollerAxle#1",
+    "material": "steel",
+    "volume_mm3": 32.044,
+    "mass_g": 0.2515,
+    "com_dist_mm": 11.005,
+    "own_axis_counted": true,
+    "I_pivot_g_mm2": 30.59
+   },
+   {
+    "node": "SearRoller#1",
+    "material": "steel",
+    "volume_mm3": 153.446,
+    "mass_g": 1.2045,
+    "com_dist_mm": 11.005,
+    "own_axis_counted": false,
+    "I_pivot_g_mm2": 145.89
+   },
+   {
+    "node": "3x10 Dowel#5",
+    "material": "steel",
+    "volume_mm3": 70.0,
+    "mass_g": 0.5495,
+    "com_dist_mm": 6.5,
+    "own_axis_counted": true,
+    "I_pivot_g_mm2": 23.83
+   },
+   {
+    "node": "SearNeedle#1",
+    "material": "steel",
+    "volume_mm3": 4.511,
+    "mass_g": 0.0354,
+    "com_dist_mm": 11.952,
+    "own_axis_counted": false,
+    "I_pivot_g_mm2": 5.06
+   },
+   {
+    "node": "SearNeedle#2",
+    "material": "steel",
+    "volume_mm3": 4.511,
+    "mass_g": 0.0354,
+    "com_dist_mm": 12.467,
+    "own_axis_counted": false,
+    "I_pivot_g_mm2": 5.5
+   },
+   {
+    "node": "SearNeedle#3",
+    "material": "steel",
+    "volume_mm3": 4.511,
+    "mass_g": 0.0354,
+    "com_dist_mm": 12.369,
+    "own_axis_counted": false,
+    "I_pivot_g_mm2": 5.42
+   },
+   {
+    "node": "SearNeedle#4",
+    "material": "steel",
+    "volume_mm3": 4.511,
+    "mass_g": 0.0354,
+    "com_dist_mm": 11.692,
+    "own_axis_counted": false,
+    "I_pivot_g_mm2": 4.84
+   },
+   {
+    "node": "SearNeedle#5",
+    "material": "steel",
+    "volume_mm3": 4.511,
+    "mass_g": 0.0354,
+    "com_dist_mm": 10.685,
+    "own_axis_counted": false,
+    "I_pivot_g_mm2": 4.04
+   },
+   {
+    "node": "SearNeedle#6",
+    "material": "steel",
+    "volume_mm3": 4.511,
+    "mass_g": 0.0354,
+    "com_dist_mm": 9.795,
+    "own_axis_counted": false,
+    "I_pivot_g_mm2": 3.4
+   },
+   {
+    "node": "SearNeedle#7",
+    "material": "steel",
+    "volume_mm3": 4.511,
+    "mass_g": 0.0354,
+    "com_dist_mm": 9.515,
+    "own_axis_counted": false,
+    "I_pivot_g_mm2": 3.21
+   },
+   {
+    "node": "SearNeedle#8",
+    "material": "steel",
+    "volume_mm3": 4.511,
+    "mass_g": 0.0354,
+    "com_dist_mm": 10.025,
+    "own_axis_counted": false,
+    "I_pivot_g_mm2": 3.56
+   },
+   {
+    "node": "SearNeedle#9",
+    "material": "steel",
+    "volume_mm3": 4.511,
+    "mass_g": 0.0354,
+    "com_dist_mm": 11.008,
+    "own_axis_counted": false,
+    "I_pivot_g_mm2": 4.29
+   }
+  ],
+  "pivot_B": [
+   -195.4327,
+   9.5901
+  ],
+  "mesh_set": "px2_2026-12-20",
+  "source": "volume integrals of the px2_2026-12-20 export meshes (trimesh, parallel axis to the sear pivot), scaled to the CAD volume for the body; densities assumed (7075-T6 2.81, steel 7.85 g/cm3); the roller and needles spin free on the axle: mass at their centre only",
+  "old": {
+   "I_sear_kg_m2": 2.6255183788338593e-07,
+   "source": "docs/trig_stops/release_model.py INPUTS: 5.56 g 4140 sear x rg^2 of the old silhouette (body only, no pins)"
+  }
+ },
+ "stop": {
+  "first_contact_open_deg": 33.4,
+  "first_contact_source": "SEAR-CAD s17/s18 design (flatface_s17.py A0 -33.4 deg, today's release timing kept); SEAR-ASM measured -33.4 deg in A. Slider (data/cad_snapshots/2026-12-20_SEAR-ASM.json), from CAD",
+  "room_end_open_deg": 48.5,
+  "width_mm": 8.1,
+  "r_mm": [
+   6.0,
+   6.25,
+   6.5,
+   6.75,
+   7.0,
+   7.25,
+   7.5,
+   7.75,
+   8.0,
+   8.25,
+   8.5,
+   8.75,
+   9.0,
+   9.25,
+   9.5,
+   9.75
+  ],
+  "t_mm": [
+   2.8,
+   3.0,
+   3.15,
+   3.35,
+   3.55,
+   3.7,
+   3.9,
+   4.05,
+   4.25,
+   4.4,
+   4.6,
+   4.75,
+   4.85,
+   4.65,
+   4.5,
+   4.4
+  ],
+  "I2_mm2": 58.0093,
+  "law": "M = E_c W I2 sin(dtheta) about the sear pivot, dtheta = opening past first contact; strain e(r) = r sin(dtheta) / t(r) (SEAR-CAD flatface_s18.py block_rows, linear Winkler layer, estimate)",
+  "E_c_MPa": {
+   "soft_gent": 42.3,
+   "nominal_gent": 66.9,
+   "stiff_gent": 111.0,
+   "nominal_secant": 139.0,
+   "stiff_secant": 200.0
+  },
+  "E_c_play": "nominal_gent",
+  "E_c_source": "Flexfill 98A band (SEAR-CAD session 14 tpu98a_band, session 18), assumed / estimate",
+  "elastic": true,
+  "elastic_note": "no restitution loss (the toy replay's undamped contacts, an upper bound on the rebound)",
+  "check": {
+   "soft_gent": {
+    "408": {
+     "strain_max": 0.349,
+     "deepest_deg": -42.47,
+     "F_N": 398.3,
+     "M_Nmm": 3131.5,
+     "ratio": 1.313
+    },
+    "600": {
+     "strain_max": 0.46,
+     "deepest_deg": -45.38,
+     "F_N": 524.7,
+     "M_Nmm": 4125.4,
+     "ratio": 1.575
+    }
+   },
+   "nominal_gent": {
+    "408": {
+     "strain_max": 0.278,
+     "deepest_deg": -40.6,
+     "F_N": 500.9,
+     "M_Nmm": 3938.2,
+     "ratio": 2.076
+    },
+    "600": {
+     "strain_max": 0.366,
+     "deepest_deg": -42.9,
+     "F_N": 659.9,
+     "M_Nmm": 5188.1,
+     "ratio": 2.491
+    }
+   },
+   "stiff_gent": {
+    "408": {
+     "strain_max": 0.216,
+     "deepest_deg": -38.98,
+     "F_N": 645.2,
+     "M_Nmm": 5072.8,
+     "ratio": 3.445
+    },
+    "600": {
+     "strain_max": 0.284,
+     "deepest_deg": -40.76,
+     "F_N": 850.0,
+     "M_Nmm": 6682.7,
+     "ratio": 4.134
+    }
+   },
+   "nominal_secant": {
+    "408": {
+     "strain_max": 0.193,
+     "deepest_deg": -38.39,
+     "F_N": 722.0,
+     "M_Nmm": 5676.7,
+     "ratio": 4.313
+    },
+    "600": {
+     "strain_max": 0.254,
+     "deepest_deg": -39.97,
+     "F_N": 951.1,
+     "M_Nmm": 7478.2,
+     "ratio": 5.176
+    }
+   },
+   "stiff_secant": {
+    "408": {
+     "strain_max": 0.161,
+     "deepest_deg": -37.56,
+     "F_N": 866.1,
+     "M_Nmm": 6809.3,
+     "ratio": 6.206
+    },
+    "600": {
+     "strain_max": 0.212,
+     "deepest_deg": -38.88,
+     "F_N": 1140.9,
+     "M_Nmm": 8970.3,
+     "ratio": 7.448
+    }
+   }
+  },
+  "old": {
+   "open_deg": 34.69,
+   "arm_mm": 5.333810103725109,
+   "k_N_per_m": 15000000.0,
+   "source": "TRIG-HW hard \u00d82 pin stop with the round sleeve (docs/trig_stops/release_model.py INPUTS sear_stop, K_HARD)"
+  }
+ }
+}

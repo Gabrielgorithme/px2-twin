@@ -226,7 +226,8 @@ def test_export_real_study_two_half_bases(tmp_path, display_mesh):
         {"channel": "Ts_N", "ref_load_N": 100.0, "fe_key": "37470a4bc8f237a4", "ref_weight": 0.5, "signed": True},
     ]}
     meta = T.map_to_twin(r0, "SliderBody_MidPlateV2#1", load_case="sup", load="synthetic two-basis check",
-                         allowable=455.0, out_dir=out_dir, quiet=True, scaling=sc, display_mesh=display_mesh)
+                         allowable=455.0, out_dir=out_dir, quiet=True, scaling=sc, display_mesh=display_mesh,
+                         mesh_set="px2_2026-12-17")  # TWIN-MESH-1220: the set 37470a4b was solved on (pin D moved 12-20)
     assert meta["tensor_order"] == ["xx", "yy", "zz", "xy", "yz", "zx"] and meta["tensor_units"] == "MPa"
     chk = meta["scaling"]["selfcheck"]
     print(f"display_mesh={display_mesh}: self-check {chk}")

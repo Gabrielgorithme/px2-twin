@@ -204,24 +204,31 @@ def test_fe_fields_manifest_and_exported_v11():
         assert (vm >= 0.0).all()
 
         assert meta["fe_key"] == ent["fe_key"]
+        if part == "Sear#1":   # TEMPORARY (TWIN-MESH-1220, coordinator 12-20 06:55 option (b); owner FE-SEAR-1219 removes it)
+            # the sear keeps its 12-17 export: stale on p2_sized (px2_2026-12-20), so the viewer shows it uncoloured, listed stale
+            from px2_twin.twin.fe_fields import discover_fe_fields
+            assert meta["mesh_set"] == "px2_2026-12-17"
+            sized = discover_fe_fields(build="p2_sized")
+            assert sized["mesh_set"] == "px2_2026-12-20"
+            assert [f["stale"] for f in sized["fields"] if f["part"] == "Sear#1"] == [True]
         if part in ("NutV2#1", "Sear#1", "TriggerLeft#1", "TriggerRight#1"):
             assert meta["not_converged"], f"{part} should register sharp corner regions under not_converged"
-        # TEMPORARY (LIMB-TWIN 12-18, coordinator: (b) for the sear only, under Gabriel's 12-16 standing OK; SEAR-CAD
-        # removes it): the Sear field is FE-TRIG's solve on the earlier CAD-D2 sear, shown on SEAR-BUSH's reshaped sear
-        # in px2_2026-12-17 with allow_cad_mismatch and a visible "made on the earlier sear" accuracy tag. On that sear
-        # the fork-slot corner it masks is gone (absent_on_cad) and no twin vertex coincides with an FE node.
+        # TEMPORARY (LIMB-TWIN 12-18, coordinator: (b) for the sear only, under Gabriel's 12-16 standing OK; kept by
+        # TWIN-MESH-1220, FE-SEAR-1219 removes it): the Sear field is FE-TRIG's solve on the earlier CAD-D2 sear, shown on
+        # SEAR-CAD's reshaped sear in px2_2026-12-20 with allow_cad_mismatch and a visible "made on the earlier sear"
+        # accuracy tag. On that sear the fork-slot corner it masks is gone (absent_on_cad) and no twin vertex coincides with an FE node.
         sear_on_earlier_cad = part == "Sear#1" and bool(ent.get("allow_cad_mismatch"))
         if sear_on_earlier_cad:
-            assert "SEAR-CAD" in ent["cad_mismatch_note"] and "earlier sear" in ent["accuracy"]["note"]
+            assert "FE-SEAR-1219" in ent["cad_mismatch_note"] and "earlier sear" in ent["accuracy"]["note"]
             assert meta["check"]["cad_glb_mismatch"]
         for nc in meta["not_converged"]:
             assert nc["radius_mm"] > 0.0 and (nc["vertices"] or (sear_on_earlier_cad and nc.get("absent_on_cad"))),                 f"{part}: not_converged region resolves to no twin vertex"
         c = meta["check"]
         assert c["peak_within_one_element"] and c["peak_value_within_5pct"]
-        if not sear_on_earlier_cad:   # TEMPORARY (SEAR-CAD removes it): no coinciding FE nodes on the reshaped sear
+        if not sear_on_earlier_cad:   # TEMPORARY (FE-SEAR-1219 removes it): no coinciding FE nodes on the reshaped sear
             assert c["max_rel_diff_pct"] <= 5.0
         assert meta["governing_peak"]["twin_u"] < 1.0
-        if sear_on_earlier_cad:   # TEMPORARY (SEAR-CAD removes it)
+        if sear_on_earlier_cad:   # TEMPORARY (FE-SEAR-1219 removes it)
             continue
         if part == "TriggerReleaseBlock#1":
             # Gabriel 12-08, option (a): registered as approximate; the 20-point coincidence check keeps its limit and
