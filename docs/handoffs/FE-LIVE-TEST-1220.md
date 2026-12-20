@@ -15,8 +15,8 @@ sits in a comment next to the edit. Every assertion, the `999.0` value and every
 `px2_twin/` or `tools/` code changed. The `fid` line moved up (same string) so the lookup and the final assertion
 use one id; the duplicate line was removed. The lookup runs just before `sig_before` (see Decisions).
 
-Tests: `tests/test_line_endings.py tests/test_fe_live.py` all pass (11 passed: 4 + 7); `tests/test_fe_live.py` alone
-passed 3 times after the final edit (7/7 each).
+Tests (final edit): `tests/test_line_endings.py tests/test_fe_live.py` in one run, 11 passed (4 + 7);
+`tests/test_fe_live.py` alone passed twice more (7/7 each).
 
 ## Negative check
 Scratch copy `tests/_neg_fe_live_scratch.py` (deleted after the run, never committed): the lookup kept, plus one line
@@ -44,8 +44,8 @@ Two other negatives tried and rejected as checks of the `fe_scales` line, record
 - Negative check = old top-level rewrite with the lookup kept (see above), because it is the only variant that
   reaches the `fe_scales` assertion and reproduces main's red line.
 - Lookup placed before `sig_before`, not between it and `sig_cached`. With the lookup first written between them,
-  one standalone run of the file failed (passed on the rerun alone): `discover_fe_fields` can take over 1 s on a
-  busy PC, which expires the 1 s `fields_signature` memo that `assert sig_cached == sig_before` relies on. The
+  one standalone run of the file failed this test (its failure line was not kept; it passed on the rerun alone). Most
+  likely cause: `discover_fe_fields` can take over 1 s on a busy PC, which expires the 1 s `fields_signature` memo that `assert sig_cached == sig_before` relies on. The
   original test had only a path join there; placing the lookup first keeps that window as short as before.
 - `_make_15_fields` still reads the top-level json as a template only (it writes its own fields elsewhere); it does
   not fail and was left alone.
