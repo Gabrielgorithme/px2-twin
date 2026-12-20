@@ -1,0 +1,275 @@
+{
+ "_labels": "geometry measured (CAD STEP); loads simulated (latch twin, 2D); stresses simulated (CalculiX C3D10, tools/fe).",
+ "latch_row": "l2cad_v-0.52_c2.8_s-10.1_d600_mu030_rest-0.95",
+ "loads_part_pose": {
+  "N_ns_N": 1040.5,
+  "N_st_N": 417.5,
+  "T_ns_balanced_N": -32.16,
+  "F_ns_xz_N": [
+   -90.96,
+   1037.01
+  ],
+  "F_st_xz_N": [
+   -404.59,
+   103.03
+  ],
+  "latched_sear_deg": 2.657,
+  "fn_ns_latched": [
+   -0.0589,
+   0.9983
+  ],
+  "fn_st_latched": [
+   0.9696,
+   -0.2445
+  ]
+ },
+ "limit_MPa": 460.0,
+ "not_converged": [
+  {
+   "region": "+y nose-dowel hole (bearing load applied on its face)",
+   "at_B": [
+    -191.8661,
+    4.375,
+    15.0235
+   ],
+   "radius_mm": 1.8,
+   "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; the nose-dowel hole edge is SEAR-CAD's own row F3 (dowel in its hole)"
+  },
+  {
+   "region": "-y nose-dowel hole (bearing load applied on its face)",
+   "at_B": [
+    -191.8661,
+    -4.375,
+    15.0235
+   ],
+   "radius_mm": 1.8,
+   "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; the nose-dowel hole edge is SEAR-CAD's own row F3 (dowel in its hole)"
+  },
+  {
+   "region": "+y roller-axle hole (bearing load applied on its face)",
+   "at_B": [
+    -202.273,
+    4.375,
+    0.9687
+   ],
+   "radius_mm": 1.3,
+   "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges"
+  },
+  {
+   "region": "-y roller-axle hole (bearing load applied on its face)",
+   "at_B": [
+    -202.273,
+    -4.375,
+    0.9687
+   ],
+   "radius_mm": 1.3,
+   "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges"
+  }
+ ],
+ "run": {
+  "key": "9c81bc2993f52d34",
+  "n_nodes": 98700,
+  "peak_vm_MPa": 276.66935677559235,
+  "peak_at": [
+   -193.29893883253368,
+   3.4999979999999997,
+   15.740646067876519
+  ],
+  "u_peak": 0.6015,
+  "converged": false,
+  "convergence": "+7.5 % from local h 0.222 to 0.111 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak; the peak moved 1.60 mm",
+  "h_at_peak": 0.11586048045736859,
+  "warnings": [],
+  "reaction_audit": {
+   "applied_N": [
+    -495.5518363352895,
+    -4.415591172866537e-11,
+    1140.043641881992
+   ],
+   "applied_mag_N": 1243.0893483136413,
+   "ref_load_N": 1243.0893483136413,
+   "ref_kind": "applied_resultant",
+   "total_reaction_N": [
+    495.5518,
+    -2.774345e-11,
+    -1140.044
+   ],
+   "total_reaction_mag_N": 1243.0896622606272,
+   "equilibrium_residual_N": [
+    -3.633528950786058e-05,
+    -7.189936172866537e-11,
+    -0.000358118008080055
+   ],
+   "equilibrium_error_N": 0.0003599566098502034,
+   "equilibrium_error_pct": 2.8956616058090743e-05,
+   "equilibrium_ok": true,
+   "per_fix": {
+    "FIX0": {
+     "index": 0,
+     "label": "pivot pin (radial)",
+     "dofs": "x",
+     "n_nodes": 876,
+     "stabilizer": false,
+     "force_N": [
+      495.5518,
+      -2.774345e-11,
+      -1140.044
+     ],
+     "mag_N": 1243.0896622606272,
+     "pct_of_applied": 100.0000252553838
+    },
+    "FIX1": {
+     "index": 1,
+     "label": "axial stabilizer",
+     "dofs": "y",
+     "n_nodes": 1,
+     "stabilizer": true,
+     "force_N": [
+      -4.738403,
+      2.150252e-12,
+      -5.78916
+     ],
+     "mag_N": 7.4810986155783965,
+     "pct_of_applied": 0.6018150365238957
+    },
+    "FIX2": {
+     "index": 2,
+     "label": "tangential stabilizer",
+     "dofs": "x",
+     "n_nodes": 1,
+     "stabilizer": true,
+     "force_N": [
+      0.1798114,
+      4.545674e-13,
+      -4.829687
+     ],
+     "mag_N": 4.833033070188839,
+     "pct_of_applied": 0.3887920909905043
+    }
+   },
+   "leaking_stabilizers": []
+  },
+  "masked_max_vm_MPa": 268.3,
+  "spots": {
+   "nose_arm_corner_+y": {
+    "vm_MPa": 261.0,
+    "u": 0.567,
+    "at_B": [
+     -193.227,
+     3.5,
+     17.41
+    ]
+   },
+   "nose_arm_corner_-y": {
+    "vm_MPa": 216.3,
+    "u": 0.47,
+    "at_B": [
+     -193.218,
+     -3.5,
+     17.38
+    ]
+   },
+   "upper_cheek_+y": {
+    "vm_MPa": 122.5,
+    "u": 0.266,
+    "at_B": [
+     -197.168,
+     3.429,
+     13.506
+    ]
+   },
+   "upper_cheek_-y": {
+    "vm_MPa": 104.8,
+    "u": 0.228,
+    "at_B": [
+     -197.144,
+     -4.745,
+     13.523
+    ]
+   },
+   "pivot_bore_ring": {
+    "vm_MPa": 80.5,
+    "u": 0.175,
+    "at_B": [
+     -194.405,
+     -4.787,
+     8.498
+    ]
+   }
+  },
+  "local_peaks": [
+   {
+    "vm_MPa": 276.7,
+    "u": 0.601,
+    "at_B": [
+     -193.299,
+     3.5,
+     15.741
+    ]
+   },
+   {
+    "vm_MPa": 261.0,
+    "u": 0.567,
+    "at_B": [
+     -193.227,
+     3.5,
+     17.41
+    ]
+   },
+   {
+    "vm_MPa": 235.5,
+    "u": 0.512,
+    "at_B": [
+     -193.231,
+     -3.5,
+     15.844
+    ]
+   },
+   {
+    "vm_MPa": 216.3,
+    "u": 0.47,
+    "at_B": [
+     -193.218,
+     -3.5,
+     17.38
+    ]
+   },
+   {
+    "vm_MPa": 204.6,
+    "u": 0.445,
+    "at_B": [
+     -202.224,
+     5.25,
+     1.968
+    ]
+   },
+   {
+    "vm_MPa": 193.8,
+    "u": 0.421,
+    "at_B": [
+     -202.224,
+     -5.25,
+     1.968
+    ]
+   },
+   {
+    "vm_MPa": 180.4,
+    "u": 0.392,
+    "at_B": [
+     -202.224,
+     -3.5,
+     1.968
+    ]
+   },
+   {
+    "vm_MPa": 179.7,
+    "u": 0.391,
+    "at_B": [
+     -193.466,
+     5.095,
+     15.434
+    ]
+   }
+  ]
+ }
+}
