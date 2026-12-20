@@ -1,0 +1,28 @@
+{
+ "R_EB_mm": 0.25,
+ "tag": "eb250",
+ "source_chunks": "docs/sear_margin/fe/geom/chunk_*_hss.stl",
+ "assumption": "deburred milled slot edges, a round of radius R_EB (assumed, 0.2-0.3 mm edge break, CAD-A3 F1 size)",
+ "chunk_plus": {
+  "cutter_watertight": true,
+  "cutter_volume": 47.0965,
+  "volume_before": 484.241,
+  "volume_after": 483.8262,
+  "removed_mm3": 0.4148,
+  "watertight": true,
+  "n_bodies": 1,
+  "stl": "docs/hss_fatigue/geom/chunk_plus_eb250.stl"
+ },
+ "chunk_minus": {
+  "cutter_watertight": true,
+  "cutter_volume": 47.0965,
+  "volume_before": 484.241,
+  "volume_after": 483.8262,
+  "removed_mm3": 0.4148,
+  "watertight": true,
+  "n_bodies": 1,
+  "stl": "docs/hss_fatigue/geom/chunk_minus_eb250.stl"
+ },
+ "slot_area_sharp_mm2": 13.6018,
+ "slot_area_rounded_mm2": 13.6721
+}
