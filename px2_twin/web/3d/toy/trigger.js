@@ -322,11 +322,11 @@ export function triggerModel(T, { presets = {} } = {}) {
     ev: [],
     init() {
       const s = newTrigState(0.0);
-      return { ...s, latched: false, x: 0, v: 0, held: false, target: null, ramp: null, W_sear: 0.0, pushed: false };
+      return { ...s, latched: false, x: 0, v: 0, held: false, target: null, ramp: null, W_sear: 0.0, pushed: false, floor: null };
     },
     preset(p, name) {
       const ps = presets[name] || {};
-      Object.assign(p, newTrigState(0.0), { latched: !!ps.latched, x: 0, v: 0, held: false, target: null, ramp: null, W_sear: 0.0, pushed: false });
+      Object.assign(p, newTrigState(0.0), { latched: !!ps.latched, x: 0, v: 0, held: false, target: null, ramp: null, W_sear: 0.0, pushed: false, floor: null });
     },
     input(p, e, step) {
       if (e.kind === "grab") {
@@ -342,6 +342,8 @@ export function triggerModel(T, { presets = {} } = {}) {
         p.held = false;
         p.ramp = null;
         p.target = null;
+      } else if (e.kind === "floor") {
+        p.floor = e.value === null || e.value === undefined ? null : e.value; // rad: the sear roller's floor (page, after the break)
       } else if (e.kind === "load") {
         p.latched = !!e.latched; // the string on the nut (pack tables) or not (spring alone); no state is moved
         if (e.rearm) p.broken = false; // TOY-SHOT: the latch caught the string again after a shot (a new latched state)
@@ -358,7 +360,7 @@ export function triggerModel(T, { presets = {} } = {}) {
       trigStep(T, p, h, p.held ? p.target : null, null, model.ev);
       // the sear's roller (after the break): the trigger is pushed to the floor, past the finger (the finger only
       // pulls, so it goes slack); the push's work is the sear's (W_sear), the trigger spring's share stored
-      const fl = p.broken ? model.floorRad : null; // only a trigger past its break (a reset or a re-armed latch is not)
+      const fl = p.broken && p.floor !== null && p.floor !== undefined ? p.floor : null; // only past its break (a reset or a re-armed latch is not)
       if (fl !== null && p.phi < fl) {
         const dx = fl - p.phi;
         trigLook(T, p.phi, p.broken || !p.latched);
@@ -377,6 +379,7 @@ export function triggerModel(T, { presets = {} } = {}) {
           r.phi[r.n] = p.phi;
           r.w[r.n] = p.w;
           r.lat[r.n] = p.latched ? 1 : 0;
+          if (r.fl) r.fl[r.n] = fl !== null ? fl : NaN; // the roll floor applied in this substep (NaN: none)
           r.n++;
         }
       }
@@ -384,8 +387,7 @@ export function triggerModel(T, { presets = {} } = {}) {
       p.v = p.w / DEG;
     },
     // no events(): the core would copy the part every substep for it; the break is read from model.ev by the page
-    asleep: (p) => !p.held && !(p.broken && model.floorRad !== null && p.phi < model.floorRad) && trigAsleep(T, p),
-    floorRad: null, // set by the page each frame after the break: rollFloorDeg at the sear's replay angle (rad)
+    asleep: (p) => !p.held && !(p.broken && p.floor !== null && p.floor !== undefined && p.phi < p.floor) && trigAsleep(T, p),
     rec: null, // a recorder for the tests: { cap, n, tgt, phi, w, lat } (Float64Arrays), every substep
   };
   return model;

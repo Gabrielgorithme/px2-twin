@@ -92,12 +92,29 @@ class State:
     E_stop: float = 0.0       # J, kinetic energy taken by the stops
     E_stored: float = 0.0     # J, integral of Qc over the path (spring + string through the latch)
     tau: float = 0.0          # N m, finger torque of the last step
+    W_sear: float = 0.0       # J, work of the sear's roller pushing the trigger after the break (roll_floor)
     events: list = field(default_factory=list)
 
     def created(self, I: float) -> float:
         """Energy the step created (J): kinetic + stored + friction + stops - finger work. A sound step keeps it <= ~0
         (the clamp and the friction projection only remove energy)."""
-        return 0.5 * I * self.v * self.v + self.E_stored + self.E_fric + self.E_stop - self.W_hand
+        return 0.5 * I * self.v * self.v + self.E_stored + self.E_fric + self.E_stop - self.W_hand - self.W_sear
+
+
+def roll_floor(T: TriggerTables, s: State, floor: float | None) -> None:
+    """Gabriel 12-20 (Play, toy/trigger.js triggerModel.advance): after the break the opening sear's roller holds the
+    trigger at or above ``floor`` (rad, the trigger pack's roll_limit at the sear's replay angle; None = no floor). The
+    trigger is put on the floor, its speed made >= 0; the push's work is the sear's (W_sear), the spring's share stored.
+    Same arithmetic, same order as the page, after ``step``."""
+    if floor is None or not s.broken or s.x >= floor:
+        return
+    dx = floor - s.x
+    Qc, _ = T.look(s.x, s.broken)
+    s.E_stored += Qc * dx
+    s.W_sear += Qc * dx
+    s.x = floor
+    if s.v < 0.0:
+        s.v = 0.0
 
 
 def step(T: TriggerTables, s: State, h: float, target: float | None, scheme: str = "baseline") -> None:

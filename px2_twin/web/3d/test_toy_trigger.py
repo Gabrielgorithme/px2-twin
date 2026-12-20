@@ -142,7 +142,7 @@ SIM_JS = r"""(async (scen) => {
 FRAME_JS = r"""((ev, tEnd, fps, tail) => {
   const t = PX2V.toy, M = t.tcore.model('trigger'); %B64%
   t.pause(true); t.reset('cocked'); t.frame(0);
-  const cap = 400000; M.rec = { cap, n: 0, tgt: new Float64Array(cap), phi: new Float64Array(cap), w: new Float64Array(cap), lat: new Float64Array(cap) };
+  const cap = 400000; M.rec = { cap, n: 0, tgt: new Float64Array(cap), phi: new Float64Array(cap), w: new Float64Array(cap), lat: new Float64Array(cap), fl: new Float64Array(cap) };
   const dt = 1 / fps;
   // the script's target at toy time s (deg) or null (released): the same piecewise-linear rule as simulate_trigger
   const at = (s) => { let k = 0; while (k + 1 < ev.length && ev[k + 1][0] <= s) k++;
@@ -154,7 +154,7 @@ FRAME_JS = r"""((ev, tEnd, fps, tail) => {
     if (restWall === null && released && p.x === 0 && p.w === 0) restWall = wall; if (released && t.tloop.sleeping) break; }
   const n = M.rec.n, r = M.rec; M.rec = null;
   const p = t.tcore.state.parts.trigger;
-  return { n, tgt: b64(r.tgt.subarray(0, n)), phi: b64(r.phi.subarray(0, n)), w: b64(r.w.subarray(0, n)), lat: Array.from(r.lat.subarray(0, n)).every(v => v === 1),
+  return { n, tgt: b64(r.tgt.subarray(0, n)), phi: b64(r.phi.subarray(0, n)), w: b64(r.w.subarray(0, n)), fl: b64(r.fl.subarray(0, n)), lat: Array.from(r.lat.subarray(0, n)).every(v => v === 1),
            end: { phi: p.phi, w: p.w, broken: p.broken, x: p.x }, ev: t.events().trigger, relStep, relWall, restWall, frames, minScale: Math.min(...slowSeen, 1),
            sleeping: t.tloop.sleeping, fired: t.fired(), replay: t.trigReplayCheck() };
 })(%EV%, %TEND%, %FPS%, %TAIL%)"""
@@ -254,12 +254,13 @@ def test_play_trigger(twin_server):
                 r = c.js(FRAME_JS.replace("%B64%", B64).replace("%EV%", json.dumps([[t, a] for t, a in ev]))
                          .replace("%TEND%", json.dumps(te)).replace("%FPS%", str(fps)).replace("%TAIL%", str(tail)))
                 assert r["lat"], (name, fps, "the trigger ran on the latched tables throughout")
-                tg, phi, w = _b64f(r["tgt"]), _b64f(r["phi"]), _b64f(r["w"])
+                tg, phi, w, fl = _b64f(r["tgt"]), _b64f(r["phi"]), _b64f(r["w"]), _b64f(r["fl"])
                 s = TM.State()
                 worst = 0.0
                 ev_py = []
                 for i in range(r["n"]):
                     TM.step(T, s, TM.DT, None if math.isnan(tg[i]) else float(tg[i]), scheme)
+                    TM.roll_floor(T, s, None if math.isnan(fl[i]) else float(fl[i]))   # the sear roller after the break
                     worst = max(worst, _rel(phi[i], s.x, 1e-15), _rel(w[i], s.v, 1e-12))
                 assert worst <= T_PORT, (name, fps, worst)
                 ev_py = [e["event"] for e in s.events]

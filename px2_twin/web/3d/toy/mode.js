@@ -1073,17 +1073,19 @@ export async function enterPlay(api) {
     }
   }
   let wasAsleep = true; // the lever's loop was asleep on the last frame (doFrame's forced tick on falling asleep)
-  // Gabriel 12-20: after the break the sear's roller holds the trigger at or above the pack's roll_limit at the sear's
-  // replay angle (released or after the shot, where the replay left it); null before the break
-  function searNowDeg() {
-    if (fired) return fired.latchAt.sear_deg - replayAt(RR, fired.tReplay_ms).sear_open;
-    if (postShot && core.state.parts.latch.holder === "brace") return postShot.sear_deg;
-    return null;
-  }
+  // Gabriel 12-20: while the release replay runs after the break, the sear's roller holds the trigger at or above the
+  // pack's roll_limit at the sear's replay angle; a "floor" event to the trigger's core when it changes (the event log
+  // replays it). After the run (rest, uncocked) the trigger is live against its spring again (TOY-SHOT), the sear
+  // where the replay left it: the release model has no trigger, so that end pose is not checked against it
+  let floorSent = null;
   function setRollFloor() {
-    const sd = searNowDeg();
+    const sd = fired ? fired.latchAt.sear_deg - replayAt(RR, fired.tReplay_ms).sear_open : null;
     const f = sd === null ? null : rollFloorDeg(TT, sd);
-    tm().floorRad = f === null ? null : f * TDEG;
+    const v = f === null ? null : f * TDEG;
+    if (v !== floorSent) {
+      floorSent = v;
+      tcore.push({ kind: "floor", part: "trigger", value: v });
+    }
   }
   function doFrame(dt, now) {
     const t0 = performance.now();
