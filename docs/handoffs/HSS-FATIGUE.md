@@ -183,8 +183,13 @@ Gabriel chose **"T-bone slot, judge on average (Recommended)"** on the [card](..
 - The 408 N T-bone run on the saved geometry at h 0.08 (`slot_fe.py` with the `tb` geometry, as `tb600_h080`).
 - Today's-slot `s408_h080` (key `ea85453157cfa90f`, queued on Winder, client PID stopped 17:10): check the cache for the
   .frd and collect it before any re-ask; reference only.
-- Browser tests `test_perf.py` / `test_va_look.py::test_dark_cue_materials_and_remembered` timed out at setup on a busy
-  PC (cold `run_build('p2_sized')`); see the test note in the result block.
+- Browser tests `test_perf.py` / `test_va_look.py::test_dark_cue_materials_and_remembered` timed out at setup
+  ("p2_sized did not warm", 18:10 orchestrator run). Cause: the build cache key hashes every .py under
+  core/twin/sims/effort, so this branch's one-line `test_effort.py` edit makes p2_sized cold. On the busy PC the cold
+  build (draw_force sims, a share of one core) takes longer than the fixture's 600 s, and each test session killed its
+  server before the build was written, so it never warmed. Continuation 4 built p2_sized and p2_pick once directly
+  (`scratch/build_fh.py`) and baked the toy packs (`scratch/warm_twin.py`) into this worktree's `scratch/twin_cache`,
+  then ran the tests warm. No test, wait or budget changed.
 
 ## Twin and effort rows
 - `px2_twin/effort/rows.json`: new rows `sear_stop_backer_hss_600` (923.6 MPa against 1300, u 0.71) and
