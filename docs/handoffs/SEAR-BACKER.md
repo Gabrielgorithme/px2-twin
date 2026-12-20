@@ -90,10 +90,15 @@ Labels: measured in CAD (read back from disk), simulated (CalculiX through tools
 | bar / block / sear to plates, latched | 0 mm³ | 0 | 0 | measured in CAD |
 | MidPlateV2 wall, slot to pin D hole / to outline | >= 1.0 | 1.98 / 3.27 | **1.52 / 3.19** | simulated 2D on the saved slot (`docs/sear_backer/geom_check.json`) |
 
-Two leg rows sit below their rules, and both were below them before:
-- The kinematic leg sweep is 0.294 mm against 0.3 (0.001 mm worse than before).
-- The rigid CAD spring's drawn leg is 0.044 mm from the bar's seat corner (0.055 mm from the old bar). The drawn leg
-  is not at its installed angle, so this row is not a kinematic result.
+Three rows read below 0.3. None is new today, and none is a real gap between moving parts under 0.29 mm (Decision 9):
+- **0.294, bar to S1 leg sweep.** The leg (moving: it rides the sear cheek) against the bar (static, in the plate).
+  It was 0.295 before (SEAR-MARGIN), so it is pre-existing and 0.006 mm under the rule.
+- **0.266, bar to the coil as drawn centred on pin D.** Both are static. The coil sits loose on pin D, and the leg
+  preload seats it, so the seated case (0.343) is the real one and it passes. The centred drawing was 0.034 before, so
+  this is pre-existing and better now.
+- **0.044, bar to the drawn S1 leg.** This is a CAD drawing artefact, not a gap. The rigid spring part is drawn with its
+  leg at 158 deg, but installed it is at 192 deg. In that drawn pose the leg also cuts 0.411 mm³ into the sear, so it is
+  not a pose the mechanism can reach. The real moving leg is the 0.294 row above. It was 0.055 before, so pre-existing.
 
 No new contact appears anywhere in the swing.
 
@@ -128,7 +133,63 @@ What the slot-edge numbers mean:
   slot.
 
 ## cad_sync (docs/cad/CAD-RESYNC.md steps for the saved parts)
-CAD_SYNC_SECTION
+Two reads ran, both `python -m tools.cad_sync cosmetic --task SEAR-BACKER --no-step --no-mesh`:
+- `searbacker` at 10:41, after the backer edit;
+- `searbacker2` after the spacer saves (10:46). **This one covers the final saved files.** It supersedes the first.
+
+Both reads were CAD read-only: the 178 SolidWorks files had the same size and time before and after.
+
+**Stale list (`python -m px2_twin.cad_stale --parts SliderBody_MidPlateV2 MirrorSliderBody_MidPlateV2 BackerBar7075
+BackerFlatHSS2x4 StopBlock98A "A. Slider" SearSpringSpacerA SearSpringSpacerB`):**
+- Before (10:33, after the first saves):
+  - `data/cad_sync/reference.json`;
+  - `docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json`;
+  - mesh set `data/meshes/px2_2026-12-20`.
+- After (10:54, final files):
+  - `data/cad_sync/reference.json` and mesh set `data/meshes/px2_2026-12-20`. Both are behind on MidPlateV2 (both),
+    StopBlock98A and SearSpringSpacerA/B, and both wait on the coordinator's accept and a mesh rebuild.
+  - The envelope is current: its replacement `trigger_zone_envelope_2026-12-20.json` is registered in
+    `data/cad_sync/derived.json`, with `superseded_by` on the old row.
+
+**Refusals (committed):**
+- `data/cad_sync/pending/2026-12-20_searbacker2.pending.json`, record `data/cad_sync/pending/2026-12-20_searbacker2.json`.
+  Refused parts: BackerBar7075, M4x14, SearNeedle, SearSpring, SearSpringSpacerA, SearSpringSpacerB, StopBlock98A.
+- `data/cad_sync/pending/2026-12-20_searbacker.pending.json` (first read, before the spacer saves) is superseded by it.
+  Close both.
+
+**Re-validation evidence for each refused part:**
+
+| part | guard's finding | evidence it is the approved edit / cosmetic |
+|---|---|---|
+| BackerBar7075 | no longer placed in A. Slider | replaced by BackerFlatHSS2x4 (approved); the file is kept, unused |
+| StopBlock98A | mass +3.91 % | flat back (approved); first sear contact unchanged at -33.4 deg, 0.900 mm latched (measured in CAD) |
+| SearSpringSpacerA / B | mass -12.3 % / -19.0 % | shortened to 4.975 / 0.425 (Gabriel 10:40 + 11:00); 0 mm³ coil overlap, leg 0.175 / 0.175 mm |
+| SearSpring | moved 0.300 mm | Distance56 9.925 -> 10.225, along pin D only (no rotation): the centred coil |
+| SearNeedle | moved 2.93 mm | the needles turned about the roller axle in the rebuild (radius 1.5 kept, roller and sear unmoved): cosmetic re-solve |
+| M4x14 (A. Cam) | rotated 0.029 rad | about its own axis, 0 translation; A. Cam's file unchanged: cosmetic |
+
+The backer itself has the 3D contact FE rows above. BackerFlatHSS2x4 is now in `data/cad_sim_deps.json` (TriggerSpring
+group), so the second read lists it as "new, no sim input".
+
+The guard's "needs a task" lines point at TRIG-HW's latch twin. The geometry that twin reads changes in three ways:
+- the block is 0.039 mm further back;
+- the block mass is +3.9 %;
+- the spring coil moved axially only.
+
+The first contact angle is unchanged, so that re-run is listed under ideas, not done here.
+
+**Commands for the coordinator (written here, never run by this task):**
+```
+python -m tools.cad_sync accept BackerBar7075 StopBlock98A SearSpringSpacerA SearSpringSpacerB SearSpring --by SEAR-BACKER --record data/cad_sync/pending/2026-12-20_searbacker2.json
+python -m tools.cad_sync accept SearNeedle M4x14 --by SEAR-BACKER --record data/cad_sync/pending/2026-12-20_searbacker2.json
+python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-20_searbacker2.pending.json --by SEAR-BACKER
+python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-20_searbacker.pending.json --by SEAR-BACKER
+```
+The second accept line is for the cosmetic re-solves. The mesh set waits for the held resync task. That task must pass
+its own `--mesh-id`, never the default `px2_<date>`, which would overwrite today's set.
+
+**SEAR-ASM's coil-vs-spacer fit:** closed. Before it was 2.614 mm³ into each spacer; now it is 0.0 mm³ (measured in
+CAD).
 
 ## Out of scope, still open
 - SEAR-ASM's coil-versus-spacer fit was out of scope in the original spec. Gabriel's 10:40 and 11:00 answers brought it
@@ -188,6 +249,18 @@ CAD_SYNC_SECTION
      files for one hole.
    - Note: `tests/test_cad_stale.py` still finds the 12-19 path in hw_geom, in the supersede comment.
 8. **No `data/fe_fields/manifest.d/SEAR-BACKER.json`.** No new FE study was run and no field is exported for the twin.
+
+9. **The three clearance rows under 0.3 are accepted, not parked.**
+   - Basis: Gabriel's 12-20 ~11:05 rule, relayed by the coordinator: "Don't ask me anymore for stuff like that when you
+     have a clearly preferred answer...". The coordinator accepts pre-existing rows within ~0.04 mm of the rule as
+     small mechanism quirks.
+   - 0.294 (moving leg to static bar): pre-existing (0.295 before), 0.006 under the rule. Accepted under that rule.
+   - 0.266 (static coil drawn centred to static bar): pre-existing (0.034 before, now better). The physical seated
+     coil gives 0.343, which passes.
+   - 0.044 (drawn leg to bar): not a gap between moving parts. It is the rigid spring part's free-angle drawing
+     (158 vs 192 deg installed), which also overlaps the sear by 0.411 mm³. The real moving leg is the 0.294 row. So
+     there is no needs_human.
+   - Alternative: park needs_human for 0.006 mm on a pre-existing row. The 11:05 rule says not to.
 
 ## Next steps (coordinator)
 - Run the accept and `pending --close` commands above (never run here), then the mesh-set rebuild.
