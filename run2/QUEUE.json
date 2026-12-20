@@ -4568,6 +4568,23 @@
     "Bench sheet gains SEAR-CAD Part D items 7-10 (98A coupon E_c 40.3-200 MPa, kitchen-scale spring check, block/backer fit, first 20 shots); the sear-sleeve items and the 54.3-65 MPa window marked replaced, not deleted.",
     "Markdown, CSV and xlsx (make_xlsx.py, read back) agree, totals updated; docs/handoffs/HW-LIST5.md with a plain summary first and ## Decisions."
    ]
+  },
+  {
+   "id": "FE-LIVE-TEST-1220",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_live.py",
+   "tests_note": "tests/test_fe_live.py is slow (every test of it is on run2_state/slow_tests_auto.txt): listed explicitly so the task runs the whole file.",
+   "title": "Main red on tests/test_fe_live.py (12-20): the rewrite test edits the top-level MidPlateV2 json (now px2_2026-12-17) while p2_pick reads the px2_2026-12-14 variant since TWIN-FE-PICK; look the json up through discover_fe_fields / meta_rel (housekeeping, Gabriel 12-12), no assertion loosened",
+   "spec": "run2/specs/FE-LIVE-TEST-1220.md; docs/handoffs/TWIN-FE-PICK.md",
+   "acceptance": [
+    "test_rewriting_field_json_invalidates_signature_and_block rewrites the json the p2_pick build reads, found through discover_fe_fields (meta_rel) rather than a hard-coded path, with Gabriel's 12-12 quote (\"You can change stuff like that if it doesn't change the safety/intent of the project\") in a comment next to the edit; every assertion, number and threshold unchanged; no px2_twin/ or tools/ code changed.",
+    "The whole of tests/test_fe_live.py passes alone on the branch.",
+    "The test fails at the fe_scales assertion when the read json is NOT rewritten (scratch copy, never committed): command and failure line in the handoff.",
+    "docs/handoffs/FE-LIVE-TEST-1220.md with a plain summary first and ## Decisions."
+   ]
   }
  ]
 }
