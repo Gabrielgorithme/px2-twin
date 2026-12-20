@@ -16,8 +16,10 @@ for i, e in enumerate(M["entries"]):
     L = R["loads_part_pose"]
     new = {
         "part": "Sear#1",
-        "display_mesh": e.get("display_mesh", False),
-        "display_mesh_note": e.get("display_mesh_note"),
+        "display_mesh": False,
+        "display_mesh_note": ("the twin's Sear#1 GLB keeps each half's own split face (two touching shells, 1241.8 mm2) while the "
+                              "FE body is the fused sear (1090.9 mm2): -12.2 % in area, over the 0.5 % display-mesh limit, so "
+                              "the twin uses the v1.1 twin-vertex field (FE-SEAR-1219)"),
         "mirror_parts": [],
         "fe_key": R["run"]["key"],
         "body": 0,
@@ -43,8 +45,6 @@ for i, e in enumerate(M["entries"]):
         },
         "not_converged": R["not_converged"] + extra_nc,
     }
-    if new["display_mesh_note"] is None:
-        new.pop("display_mesh_note")
     M["entries"][i] = new
 p.write_text(json.dumps(M, indent=1) + "\n", encoding="utf-8", newline="\n")
 print(json.dumps(new, indent=1)[:600])
