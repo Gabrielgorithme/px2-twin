@@ -29,6 +29,7 @@ import ast
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import datetime as dt
 import glob
+import hashlib
 import json
 import os
 import re
@@ -2634,10 +2635,31 @@ def with_cad_tests(settings: dict, wt: str, branch: str, tests: str) -> str:
     return " ".join([*(tests or "").split(), *add])
 
 
-def targeted_pass_record(wt: str, tests: str) -> dict:
+def cad_fingerprint(settings: dict) -> str:
+    """SHA-256 of (path, size, mtime_ns) of every SolidWorks file in Gabriel's CAD folder (`cad_dir`, outside git;
+    lock files, `_backups` and `_archive` left out). About 0.05 s for ~200 files. "" when there is no CAD folder."""
+    root = settings.get("cad_dir") or ""
+    if not root or not os.path.isdir(root):
+        return ""
+    h = hashlib.sha256()
+    for dp, ds, fs in os.walk(root):
+        ds[:] = sorted(x for x in ds if not x.lower().startswith(("_backups", "_archive")) and not x.startswith("."))
+        for fn in sorted(fs):
+            if fn.lower().rsplit(".", 1)[-1].startswith("sld") and not fn.startswith("~$"):
+                fp = os.path.join(dp, fn)
+                try:
+                    stt = os.stat(fp)
+                except OSError:
+                    continue
+                h.update(f"{os.path.relpath(fp, root)}|{stt.st_size}|{stt.st_mtime_ns}\n".encode("utf-8"))
+    return h.hexdigest()
+
+
+def targeted_pass_record(wt: str, tests: str, cad: str = "") -> dict:
     """What a builder's passing targeted run was run on, for merge_skip_same_base_targeted: the worktree's commit,
-    its merge base with main and the test list. {} when the worktree has uncommitted files (not what is on the
-    branch)."""
+    its merge base with main, the test list and the CAD fingerprint (`cad_fingerprint`: Gabriel's CAD is outside
+    git, a CAD-editing task can change it while main stays put). {} when the worktree has uncommitted files (not
+    what is on the branch)."""
     if dirty(wt):
         return {}
     tip = git_out(wt, "rev-parse", "HEAD")[1].strip()
@@ -2645,14 +2667,15 @@ def targeted_pass_record(wt: str, tests: str) -> dict:
     if rc != 0 or not tip or not base.strip():
         return {}
     return {"tip": tip, "base": base.strip(), "tests": tests or "", "wt": os.path.basename(os.path.normpath(wt)),
-            "t": now_iso()}
+            "cad": cad, "t": now_iso()}
 
 
 def same_base_targeted(settings: dict, ts: dict, tests: str, before: str) -> str:
     """The log line when a task's targeted tests need not run again at merge, else "". Only when the builder's last
     targeted run passed (load-sensitive retries included: run_targeted calls those a pass) on the branch's present
     tip, with every test of `tests` in it, its merge base with main was main's present HEAD, and the merge worktree
-    sits on that same HEAD (no task under this one): the merge commit's tree is then the tree that passed."""
+    sits on that same HEAD (no task under this one), and Gabriel's CAD folder is as it was at that run (same
+    `cad_fingerprint`; a record without one never skips): the merge commit's tree is then the tree that passed."""
     rec = ts.get("targeted_pass") or {}
     if not settings.get("merge_skip_same_base_targeted") or not rec.get("tip") or not rec.get("base"):
         return ""
@@ -2661,6 +2684,8 @@ def same_base_targeted(settings: dict, ts: dict, tests: str, before: str) -> str
     if not (rec["base"] == main_head == before.strip() and tip == rec["tip"]):
         return ""
     if not set((tests or "").split()) <= set(str(rec.get("tests") or "").split()):
+        return ""
+    if rec.get("cad") is None or rec["cad"] != cad_fingerprint(settings):
         return ""
     return f"targeted tests in merge: skipped, passed in {rec.get('wt') or '?'} on main {main_head[:8]} (unchanged)"
 
@@ -3727,9 +3752,10 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
         say(f"{tid}: {', '.join(stray)} written by the builder; put back as on main (the orchestrator writes "
             f"{settings['facts_dir']}/<ID>.md after a passed audit)")
     ttests = with_cad_tests(settings, wt, ts["branch"], task["tests"])
-    trec = targeted_pass_record(wt, ttests)
+    trec = targeted_pass_record(wt, ttests, cad_fingerprint(settings))
     tres, _, tail = run_targeted(settings, wt, ttests, settings["targeted_timeout_s"])
-    if tres == "pass" and trec and git_out(wt, "rev-parse", "HEAD")[1].strip() == trec["tip"]:
+    if (tres == "pass" and trec and git_out(wt, "rev-parse", "HEAD")[1].strip() == trec["tip"]
+            and cad_fingerprint(settings) == trec["cad"]):         # the CAD did not change during the run either
         update_task(st, tid, targeted_pass=trec)
     else:
         update_task(st, tid, targeted_pass={})

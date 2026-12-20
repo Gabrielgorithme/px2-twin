@@ -2480,8 +2480,11 @@ def T97_a_targeted_pass_on_the_same_main_and_tip_is_not_rerun_at_merge_and_anyth
     put = lambda where, rel: (open(os.path.join(where, rel), "w", newline="\n").write(rel + "\n"),
                               git(where, "add", "-A"), git(where, "commit", "-qm", rel))
     put(wt, "a.txt")
-    s = dict(r2.DEFAULTS, merge_skip_same_base_targeted=True)
-    rec = r2.targeted_pass_record(wt, "tests/test_a.py tests/test_cad.py")
+    cad = os.path.join(d, "cad")                       # Gabriel's CAD folder (outside git)
+    os.makedirs(os.path.join(cad, "Components"))
+    open(os.path.join(cad, "Components", "Cam.SLDPRT"), "w").write("v1")
+    s = dict(r2.DEFAULTS, merge_skip_same_base_targeted=True, cad_dir=cad)
+    rec = r2.targeted_pass_record(wt, "tests/test_a.py tests/test_cad.py", r2.cad_fingerprint(s))
     main0 = git(m, "rev-parse", "main")
     assert rec["tip"] == git(wt, "rev-parse", "HEAD") and rec["base"] == main0 and rec["wt"] == "w1", rec
     ts = {"branch": "run2/A", "targeted_pass": rec}
@@ -2495,19 +2498,29 @@ def T97_a_targeted_pass_on_the_same_main_and_tip_is_not_rerun_at_merge_and_anyth
     no("never recorded", s, {"branch": "run2/A"}, "tests/test_a.py", main0)
     no("a test the run did not have", s, ts, "tests/test_a.py tests/test_b.py", main0)
     no("another task under it in the train", s, ts, "tests/test_a.py", rec["tip"])
+    no("a record without a CAD fingerprint", s, {"branch": "run2/A", "targeted_pass": {k: v for k, v in rec.items()
+                                                                                      if k != "cad"}}, "tests/test_a.py", main0)
+    open(os.path.join(cad, "Components", "Cam.SLDPRT"), "w").write("v2 saved")   # a CAD task saved the part, main unmoved
+    no("CAD changed since the pass", s, ts, "tests/test_a.py", main0)
+    open(os.path.join(cad, "Components", "~$Cam.SLDPRT"), "w").write("lock")     # lock files are not the CAD
+    rec = dict(rec, cad=r2.cad_fingerprint(s))
+    ts = {"branch": "run2/A", "targeted_pass": rec}
+    assert r2.same_base_targeted(s, ts, "tests/test_a.py", main0), "a pass on the saved CAD counts"
+    open(os.path.join(cad, "Components", "~$Cam.SLDPRT"), "w").write("lock2")
+    assert r2.same_base_targeted(s, ts, "tests/test_a.py", main0), "a lock file does not count as a CAD change"
     open(os.path.join(wt, "loose.txt"), "w").write("x")
     assert r2.targeted_pass_record(wt, "tests/test_a.py") == {}, "uncommitted files: not the branch, no record"
     os.remove(os.path.join(wt, "loose.txt"))
     put(wt, "b.txt")                                    # the branch moved after the run (an auditor's commit)
     no("branch moved", s, ts, "tests/test_a.py", main0)
-    rec2 = r2.targeted_pass_record(wt, "tests/test_a.py")
+    rec2 = r2.targeted_pass_record(wt, "tests/test_a.py", r2.cad_fingerprint(s))
     ts2 = {"branch": "run2/A", "targeted_pass": rec2}
     assert r2.same_base_targeted(s, ts2, "tests/test_a.py", main0), "a new pass on the new tip counts again"
     put(m, "m.txt")                                     # main moved: the merge makes a tree nobody tested
     main1 = git(m, "rev-parse", "main")
     no("main moved", s, ts2, "tests/test_a.py", main1)
     git(wt, "merge", "-q", "main")                      # the builder merged main, then passed again: skip
-    rec3 = r2.targeted_pass_record(wt, "tests/test_a.py")
+    rec3 = r2.targeted_pass_record(wt, "tests/test_a.py", r2.cad_fingerprint(s))
     assert rec3["base"] == main1 and r2.same_base_targeted(s, {"branch": "run2/A", "targeted_pass": rec3},
                                                            "tests/test_a.py", main1), rec3
 
