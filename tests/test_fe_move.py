@@ -454,6 +454,35 @@ def test_gpu_move_catalog_inv_allow_and_check_only_endpoint():
     assert client.get("/api/fe_fields/SliderBody_MidPlateV2/_check/moving_5samples.json").status_code == 403
 
 
+
+def test_fe_check_list_keyed_on_mesh_set():
+    """TOY-FE decision 17 (coordinator 12-19): /api/fe_check?mesh_set= answers the list recorded for that mesh set:
+    the variant's own list (<part>/<set>/_check/), or the main list only when its field's main export is on that set;
+    an unknown set is a 404 (no fallback onto another mesh's list). Each list matches its own field's display mesh."""
+    client = TestClient(app)
+    part = F.FE_FIELDS_DIR / "SliderBody_MidPlateV2"
+    main_meta = json.loads((part / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))
+    main_chk = part / "_check"
+    rj = client.get(f"/api/fe_check/SliderBody_MidPlateV2/moving_5samples.json?mesh_set={main_meta['mesh_set']}")
+    assert rj.status_code == 200 and rj.json() == json.loads((main_chk / "moving_5samples.json").read_text(encoding="utf-8"))
+    variants = sorted(d for d in part.iterdir() if d.is_dir() and (d / "_check" / "moving_5samples.json").is_file())
+    assert variants, "no mesh-set list recorded"
+    for d in variants:
+        vj = json.loads((d / "_check" / "moving_5samples.json").read_text(encoding="utf-8"))
+        assert vj["mesh_set"] == d.name == json.loads((d / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))["mesh_set"]
+        r1 = client.get(f"/api/fe_check/SliderBody_MidPlateV2/moving_5samples.json?mesh_set={d.name}")
+        r2 = client.get(f"/api/fe_check/SliderBody_MidPlateV2/moving_5samples.f32?mesh_set={d.name}")
+        assert r1.status_code == 200 and r1.json() == vj
+        assert r2.status_code == 200 and r2.content == (d / "_check" / "moving_5samples.f32").read_bytes()
+        assert len(r2.content) == 4 * vj["n_samples"] * vj["n_vertices"]
+        dm_name = json.loads((d / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))["display_mesh"]
+        assert vj["n_vertices"] == json.loads((d / dm_name).read_text(encoding="utf-8"))["n_full"]
+        assert client.get(f"/api/fe_fields/SliderBody_MidPlateV2/{d.name}/_check/moving_5samples.json").status_code == 403
+    assert client.get("/api/fe_check/SliderBody_MidPlateV2/moving_5samples.json?mesh_set=px2_1999-01-01").status_code == 404
+    for bad in ("..", "_check", "a/b", ""):
+        assert client.get("/api/fe_check/SliderBody_MidPlateV2/moving_5samples.json", params={"mesh_set": bad}).status_code in (403, 404)
+
+
 def test_outplate_fixed_and_pivot_load_specs():
     """FE-MOVE3: a fixed load scaled from another load (scale, offset_N) sits at its first station; the lever pivot is
     a path in degrees driven by the derived scalars of px2_twin/twin/plate_loads (per-plate force, angle on the plate)."""

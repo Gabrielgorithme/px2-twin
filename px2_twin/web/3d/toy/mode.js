@@ -47,6 +47,8 @@ import { scriptFrame } from "./perf_play.js";
 import { ShotPlay, shotConstants, shotHudData, keyOf, label as boltLabel, BLOCKED } from "./shot_play.js";
 import { SLOWMO, DEFAULT_SLOWMO, EA_KN } from "../shot.js";
 import { renderHud, checksSummary } from "../hud.js";
+import { liveScales, feSample, timelineHolder, noDataEntry, supPeak, mvPeak, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
+import { mvU, mvLines } from "../fe_moving.js";
 import { wireKeys, Hint, Haptic, hapticWanted, store, HAPTIC_KEY, STARTS, SESSION_KIND, SESSION_V, encodeSession, decodeSession, playLink, denom, factorFrom } from "./polish_play.js";
 import { LoadVector, LivePeaks, latchWindow, BOW_LOADS, putBowRow, playState, rowsOn, evaluate, liveBlock, shotPointLoads, MARK_FLIGHT, MARK_HELD, MARK_STATIC_FRICTION } from "./loads.js";
 
@@ -584,7 +586,8 @@ export async function enterPlay(api) {
         shud = shotHudData(P, shotNow.r, shotNow.b, shotNow.t);
       }
       thud = trigLive(phi, tp, view);
-      if (api.liveEffort && api.effortOn()) liveLoads(p, lt, holder, onHooks, share, phi, tp, view);
+      const effOn = !!(api.liveEffort && api.effortOn()), feOn = !!(api.liveFe && api.feOn());
+      if (effOn || feOn) liveLoads(p, lt, holder, onHooks, share, phi, tp, view, effOn, feOn);
     });
     lastView = view;
     placeBoltMesh();
@@ -626,7 +629,7 @@ export async function enterPlay(api) {
   const W = latchWindow(latchedTs) ?? LP.near; // latch_contact's travel window (loads.js latchWindow)
   const onRow = (r) => r.point_result === "shot_dynamics";
   let lastEff = null;
-  function liveLoads(p, lt, holder, onHooks, share, phi, tp, view) {
+  function liveLoads(p, lt, holder, onHooks, share, phi, tp, view, effOn = true, feOn = false) {
     const E = S.payload.effort;
     const V = LV.clear();
     const sr = shot.run;
@@ -678,6 +681,8 @@ export async function enterPlay(api) {
       }
     } else regime = "no load";
     const st = playState({ holder, t: lt.t, W, searIn: lt.searIn, fired: !!fired, blocked, shotRunning: shotClock, dry: sr?.dry, trigHeld: tp.held, trigDeg: phi });
+    if (feOn) liveFe(st, V.L, holder, !!fired, sr);
+    if (!effOn) return;
     const res = evaluate(E, V.L, rowsOn(st));
     const what = `${regime}${fired && shotNow ? `, t ${(shotNow.t * 1e3).toFixed(3)} ms` : `, lever ${core.state.parts.lever.x.toFixed(2)} deg, trigger ${phi.toFixed(3)} deg`}`;
     peaks.keep(res, { kind: "play", what });
@@ -688,6 +693,60 @@ export async function enterPlay(api) {
     }
     lastEff = { state: st, regime, loads: V.L, block: liveBlock(res, peaks, st) };
     later("toy-effort", () => api.liveEffort(lastEff.block));
+  }
+
+  // ---------------------------------------------------------------- TOY-FE: the FE colours, live
+  // The loads Play holds (the same load vector as the effort rows) and the contact state -> the one-sample payload the FE
+  // view's phase rules read (fe_live.js feSample: field group, limb state, rear-stop state) and the scales entry of
+  // every FE field (fe_live.js liveScales, the server's load-to-uniform maths). Drawn by the same FEStressView.paint.
+  const fullDrawX = pack.manifest.lever.full_draw_xR_B;
+  const zR = pack.manifest.lever.zR_mm;
+  let lastFe = null;
+  const feOpts = { dry: false, peakSup: null, peakMv: null };
+  feOpts.peakSup = (sum, w) => {
+    const fd = api.feView()?.shownData(sum);
+    return fd?.basis && fd.basis.K === w.length ? supPeak(fd.basis, fd.flags, w) : null;
+  };
+  feOpts.peakMv = (sum, pins) => {
+    const fd = api.feView()?.shownData(sum);
+    return fd?.moving ? mvPeak(fd.moving, fd.flags, sum.scaling, pins, mvLines, mvU) : null;
+  };
+  const CHAIN_CH = ["hook_N", "midarm_N", "hand_N", "slot_front_N", "slot_rear_N"]; // fe_fields.CARRIAGE_CHANNELS
+  const chainAcc = (sum) => (LEVER_CHAIN.includes(sum.part_dir) ? { level: "approximate", note: LEVER_CHAIN_NOTE } : null);
+  function liveFe(st, L, holder, isFired, sr) {
+    const fe = api.feView();
+    if (!fe?.catalog) return;
+    const dry = isFired ? !!sr?.dry : !shot.loaded;
+    const lsv = L.limb_strain_pct ? L.limb_strain_pct.value : null;
+    const rearStop = holder === "hooks" && !!pl && pl.xR < fullDrawX; // the carriage past full draw (over-travel)
+    const payload = feSample(st, { limbStrain: lsv, rearStop, dry, holder: timelineHolder(st.holder) });
+    const s = payload.samples[0];
+    // what the moving plate fields read: the carriage position, and while the hand holds the lever on the hooks the
+    // statics' slot normals, midarm force and hand (MARK_HELD stand-ins) for the slot and lever-pivot pins
+    s.poses = { carriage: { origin_B: [pl ? pl.xR : 0, 0, zR] } };
+    s.forces = [];
+    if (pl && L.midarm_N && L.slot_front_N && L.slot_rear_N && L.hand_N) {
+      const dx = pl.J[0] - pl.q[0], dz = pl.J[1] - pl.q[1], n = Math.hypot(dx, dz);
+      Object.assign(s.scalars, { carriage_N1_N: { value: L.slot_front_N.value }, carriage_N2_N: { value: L.slot_rear_N.value },
+        carriage_lever_angle_deg: { value: pl.theta }, carriage_hand_N: { value: L.hand_N.value } });
+      s.forces.push({ id: "midarm_on_carriage", value_N: L.midarm_N.value, point_B: [pl.q[0], 0, pl.q[1]], direction_B: [dx / n, 0, dz / n] });
+    }
+    feOpts.dry = dry;
+    const scales = liveScales(fe.catalog, s, L, feOpts);
+    // Play's own words where its models, not a range gap of the sims, give no load on the carriage chain
+    if (s.string_holder === "carriage") {
+      for (const f of fe.catalog.fields) {
+        const e = scales.fields[f.id].samples[0];
+        const mv = f.scaling?.mode === "moving" && !(e.pins && e.pins.length) && e.status === "no_load";
+        if (mv || (e.no_data && CHAIN_CH.includes(f.scaling?.channel))) {
+          const ne = noDataEntry(f.scaling?.ref_load_N ?? null, "no data: Play's lever model gives no midarm, slot, pivot or hand force here (the lever let go: its 1-DOF model has none) - part shown without FE colour");
+          scales.fields[f.id] = { samples: [ne], peak: ne };
+        }
+      }
+    }
+    lastFe = { state: st, payload, scales, stateExtra: (sum) => ({ liveAccuracy: chainAcc(sum) }) }; // fe_stress.js spreads it into the part's state
+    api.liveFe(lastFe);
+    later("toy-fe", () => api.liveFe(lastFe, true));
   }
 
   const reassert = () => {
@@ -792,6 +851,7 @@ export async function enterPlay(api) {
       });
     }
   }
+  let wasAsleep = true; // the lever's loop was asleep on the last frame (doFrame's forced tick on falling asleep)
   function doFrame(dt, now) {
     const t0 = performance.now();
     syncTrigger();
@@ -857,6 +917,12 @@ export async function enterPlay(api) {
     showEvents();
     render(r.alpha, false, now, true, tr.alpha);
     if (!lastDrew) prof.time("toy.hud", () => hudTick(now, false)); // chips waiting for the tick while nothing moves
+    // The frame the lever's loop falls asleep (e.g. it just hit the stop): chips still waiting (the stop chip that
+    // showEvents queued) are written now, in one forced tick, not left for a 10 Hz tick that a stopped loop may
+    // never reach. The write stays inside hudTick (TOY-PERF: no DOM writes outside the tick).
+    const asleep = !!loop.sleeping;
+    if (asleep && !wasAsleep && pending.size) prof.time("toy.hud", () => hudTick(now, true));
+    wasAsleep = asleep;
     return r;
   }
   // ---------------------------------------------------------------- lite (TOY-PERF)
@@ -983,6 +1049,7 @@ export async function enterPlay(api) {
     if (tray) tray.style.display = "";
     api.endLive();
     if (api.liveEffort) api.liveEffort(null); // TOY-LOADS: the timeline's effort block again
+    if (api.liveFe) api.liveFe(null); // TOY-FE: the timeline's FE scales again
     if (S.shot?.bolt) {
       S.shot.buildBolt(); // TOY-SHOT: the timeline's own bolt design again (Play may have drawn another)
       if (S.shot.bolt) S.shot.bolt.group.visible = false;
@@ -1367,6 +1434,7 @@ export async function enterPlay(api) {
     },
     trig: () => clone(tcore.state.parts.trigger),
     trigRead: () => clone(lastTrig),
+    fe: () => (lastFe ? clone({ state: lastFe.state, payload: lastFe.payload, scales: lastFe.scales }) : null), // TOY-FE
     effort: () => (lastEff ? clone({ state: lastEff.state, regime: lastEff.regime, loads: lastEff.loads, now: lastEff.block.samples[0], rows: lastEff.block.sample_rows[0], peaks: lastEff.block.peaks, governing: lastEff.block.governing }) : null), // TOY-LOADS
     trigLoads: (phiDeg, sense = "pull") => trigLoads(TT, phiDeg, Flat, sense),
     trigPose: (phiDeg) => trigPose(TT, phiDeg),

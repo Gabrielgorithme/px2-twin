@@ -1,0 +1,471 @@
+"""TOY-FE (Play mode, Gabriel 12-14): the FE stress colours follow the loads Play holds (toy/fe_live.js), drawn by the
+same FEStressView.paint. Model against model, every reference computed here (no number pinned):
+
+1. the port of the server's load-to-uniform maths (fe_fields.py evaluate_field_scale and compute_fe_scales' moving and
+   superposition branches, plate_loads.py's lever-pivot load) fed each timeline sample and its loads reproduces the
+   server's scales entry (the answer's fe_scales block) for EVERY FE field at EVERY sample of p2_sized and its dry fire:
+   scale, weights, pins (station and force), status, reason, no-data flag and loads (1e-6 on numbers). The multi-load
+   fields' live peak is fed from the server's value here (it is not part of the load-to-uniform maths; part 3 measures
+   the page's own estimate);
+2. the field group (latched / shot / dry fire, the limb state, the rear-stop state) is chosen from the contact state
+   (loads.js stateOfSample + fe_live.js feSample): FEStressView's phase rules on that one-sample payload pick the same
+   field, the same limb scale and the same LIMB-ROOT state as on the timeline sample, for every FE part at every sample;
+3. the page's live peak u of the superposed and moving fields (256 probes) against the server's exact peak at every
+   timeline sample with a live load: the bound is measured and reported (docs/handoffs/TOY-FE.md);
+4. in Play (p2_sized, ?fe=1): the colours follow the lever, the latch, the trigger and the replayed shot through the
+   live scales (the material uniforms equal the live entries), the lever-chain parts carry the quiet approximate
+   marker, and a scripted Play session adds no FE shader program, compiles nothing and uploads no texture after its
+   warm-up; the default view (no ?play) requests no fe_live.js and shows no such marker.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+V3D = Path(__file__).resolve().parent
+REPO = V3D.parents[2]
+TOY = V3D / "toy"
+sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(V3D / "checks"))
+from browser_life import Headless  # noqa: E402
+from headless_dump import wait_build  # noqa: E402
+from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
+
+BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
+GPU = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
+if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
+    GPU.append("--no-sandbox")
+BUILD = "p2_sized"
+PAGE = f"/web/3d/ws_v/a/index.html?build={BUILD}&nodense=1&shadows=0&fe=1"
+READY = "document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready"
+PLAY_READY = READY + " && PX2V.toy && PX2V.toy.on"
+TOL = 1e-6
+LEVER_CHAIN_PARTS = {"PlateArm", "PlateArm__M", "PlateMidarmV2", "PlateMidarmV2_M", "PlateSliderV3", "PlateSliderV3_M", "ArmSpacer"}
+
+
+# ---------------------------------------------------------------------------------------------- static
+def _code(path: Path) -> str:
+    code = "\n".join(re.sub(r"//.*", "", ln) for ln in path.read_text(encoding="utf-8").splitlines())
+    return re.sub(r"`[^`]*`|\"[^\"\n]*\"", '""', code)
+
+
+def test_fe_live_file_is_pure():
+    code = _code(TOY / "fe_live.js")
+    assert not re.findall(r"^\s*import\b|\bimport\(", code, re.M)
+    for word in ("document", "window", "THREE", "requestAnimationFrame", "performance", "Date", "Math.random", "fetch"):
+        assert not re.search(rf"\b{re.escape(word)}\b", code), f"fe_live.js uses {word}"
+
+
+def test_default_page_requests_no_fe_live_file():
+    """Only Play's mode.js imports fe_live.js; the default page's files do not."""
+    for f in (V3D / "viewer.js", V3D / "ws_v" / "a" / "index.html", V3D / "fe_stress.js", V3D / "fe_accuracy.js"):
+        code = "\n".join(re.sub(r"//.*", "", ln) for ln in f.read_text(encoding="utf-8").splitlines())
+        assert not re.search(r"(from\s+|import\(\s*|src=)[\"'][^\"']*fe_live\.js", code), f
+    assert re.search(r"from \"\./fe_live\.js\"", (TOY / "mode.js").read_text(encoding="utf-8"))
+
+
+def test_lever_chain_list_is_the_catalogues():
+    """The marked parts are the lever-chain fields solved at one pose (linear on midarm / hand / hook)."""
+    from px2_twin.twin.fe_fields import discover_fe_fields
+
+    src = (TOY / "fe_live.js").read_text(encoding="utf-8")
+    js = set(json.loads(src.split("export const LEVER_CHAIN = ", 1)[1].split(";", 1)[0]))
+    assert js == LEVER_CHAIN_PARTS
+    cat = discover_fe_fields(build=BUILD)
+    dirs = {f["part_dir"]: f for f in cat["fields"]}
+    for d in LEVER_CHAIN_PARTS:
+        f = dirs[d]
+        assert (f["scaling"] or {}).get("mode") == "linear" and f["scaling"]["channel"] in ("midarm_N", "hand_N", "hook_N"), d
+
+
+def test_beam_fields_carry_their_kind():
+    """The port's isBeamField (fe_fields._approx_follow keeps the limbs' beam fields at their rule) reads the catalogue's
+    fe_case "beam:" prefix: it marks exactly the fields whose meta has field_kind "beam"."""
+    from px2_twin.twin.fe_fields import FE_FIELDS_DIR, discover_fe_fields
+
+    src = (TOY / "fe_live.js").read_text(encoding="utf-8")
+    assert 'String(sum.fe_case || "").startsWith("beam:")' in src and "isBeamField(sum)" in src
+    cat = discover_fe_fields(build=BUILD)
+    n_beam = 0
+    for f in cat["fields"]:
+        meta = json.loads((FE_FIELDS_DIR / f["urls"]["meta"].split("?", 1)[0].split("/api/fe_fields/", 1)[1])
+                          .read_text(encoding="utf-8"))
+        is_beam = str(f.get("fe_case") or "").startswith("beam:")
+        assert is_beam == (meta.get("field_kind") == "beam"), f["id"]
+        n_beam += is_beam
+        assert not is_beam or "Limb" in f["part"], f["id"]
+    assert n_beam > 0
+
+
+# ---------------------------------------------------------------------------------------------- page scripts
+TIMELINE_JS = r"""(async (req) => {
+  const C = await import('/web/3d/cycle.js');
+  const L = await import('/web/3d/toy/loads.js');
+  const F = await import('/web/3d/toy/fe_live.js');
+  const FS = await import('/web/3d/fe_stress.js');
+  const LL = await import('/web/3d/limb_load.js');
+  const MV = await import('/web/3d/fe_moving.js');
+  const p = await C.loadTwinTimeline(req);
+  const cat = await (await fetch('/api/fe_fields?build=' + encodeURIComponent(req.build))).json();
+  const sc = FS.expandScales(p.fe_scales);
+  const dry = p.shot?.mode === 'dry_fire';
+  const W = L.latchWindow(p.samples.filter((s) => s.phase === 'stow').at(-1));
+  const rel = (a, b) => (a === b ? 0 : (typeof a !== 'number' || typeof b !== 'number') ? Infinity : Math.abs(a - b) / Math.max(1, Math.abs(b)));
+  const KEYS = ['scale', 'live_load_N', 'ref_load_N', 'u_peak_live'];
+  const SKEYS = ['status', 'reason'];
+  const bad = [];
+  let worst = 0, nCmp = 0;
+  const modes = {};
+  // 1. the port against the server's entry, every field, every sample
+  for (let i = 0; i < p.samples.length; i++) {
+    const s = p.samples[i];
+    const loads = F.feSampleLoads(s, L.sampleLoads);
+    for (const f of cat.fields) {
+      const ref = sc.fields[f.id]?.samples?.[i];
+      if (!ref) { bad.push([i, f.id, 'no server entry']); continue; }
+      const srv = () => (typeof ref.u_peak_live === 'number' ? ref.u_peak_live : null);
+      const e = F.fieldEntry(f, s, loads, { dry, peakSup: srv, peakMv: srv });
+      nCmp++;
+      const m = f.scaling?.mode || 'none';
+      modes[m] = (modes[m] || 0) + 1;
+      for (const k of KEYS) { const r = rel(e[k] ?? null, ref[k] ?? null); if (r > worst) worst = r; if (r > 1e-6) bad.push([i, f.id, k, e[k] ?? null, ref[k] ?? null]); }
+      for (const k of SKEYS) if ((e[k] ?? null) !== (ref[k] ?? null)) bad.push([i, f.id, k, e[k] ?? null, ref[k] ?? null]);
+      if (!!e.no_data !== !!ref.no_data) bad.push([i, f.id, 'no_data', !!e.no_data, !!ref.no_data]);
+      for (const k of ['weights', 'pins']) {
+        const a = JSON.stringify(e[k] ?? null), b = JSON.stringify(ref[k] ?? null);
+        if (a === b) continue;
+        const fa = (e[k] ?? []).flat(), fb = (ref[k] ?? []).flat();
+        if (fa.length !== fb.length || fa.some((x, j) => rel(x, fb[j]) > 1e-6)) bad.push([i, f.id, k, e[k] ?? null, ref[k] ?? null]);
+        else fa.forEach((x, j) => { const r = rel(x, fb[j]); if (r > worst) worst = r; });
+      }
+    }
+  }
+  // 2. the field group from the contact state: FEStressView's rules on the one-sample payload pick what they pick on the
+  // timeline sample
+  const V1 = new FS.FEStressView(); V1.setCatalog(cat); V1.scales = sc;
+  const V2 = new FS.FEStressView(); V2.setCatalog(cat);
+  const nodes = Object.keys(V1.byPart);
+  const pickBad = [], groups = {};
+  let nPick = 0;
+  for (let i = 0; i < p.samples.length; i++) {
+    const s = p.samples[i];
+    const st = L.stateOfSample(s, W);
+    const rear = F.rearStopOfSample(s);
+    const lp = F.feSample(st, { limbStrain: LL.limbStrainAt(p, i), rearStop: rear, dry, holder: s.string_holder ?? null });
+    const loads = F.feSampleLoads(s, L.sampleLoads);
+    const peak = (sum) => { const r = sc.fields[sum.id]?.samples?.[i]; return r && typeof r.u_peak_live === 'number' ? r.u_peak_live : null; };
+    V2.setLive({ payload: lp, scales: F.liveScales(cat, s, loads, { dry, peakSup: peak, peakMv: peak }) });
+    const g = [s.phase, st.holder, st.shot, dry, rear, V1.targetGroup(p, i), V2.targetGroup(lp, 0), LL.atRearStop(p, i), LL.atRearStop(lp, 0)].join('|');
+    groups[g] = (groups[g] || 0) + 1;
+    if (V1.targetGroup(p, i) !== V2.targetGroup(lp, 0)) pickBad.push([i, 'group', V1.targetGroup(p, i), V2.targetGroup(lp, 0)]);
+    if (LL.atRearStop(p, i) !== LL.atRearStop(lp, 0)) pickBad.push([i, 'rear_stop', LL.atRearStop(p, i), LL.atRearStop(lp, 0)]);
+    for (const n of nodes) {
+      nPick++;
+      const a = V1.pickSummary(n, p, i)?.id ?? null, b = V2.pickSummary(n, lp, 0)?.id ?? null;
+      if (a !== b) pickBad.push([i, n, 'field', a, b]);
+      const la = LL.limbFieldAt(V1.byPart[n], p, i), lb = LL.limbFieldAt(V2.byPart[n], lp, 0);
+      if ((la?.field?.id ?? null) !== (lb?.field?.id ?? null) || rel(la?.scale ?? null, lb?.scale ?? null) > 1e-12) pickBad.push([i, n, 'limb', la?.field?.id, lb?.field?.id, la?.scale, lb?.scale]);
+      for (const base of ['full', 'full_E40', 'brace', 'shot']) {
+        const ra = LL.limbRootStateAt(p, i, base), rb = LL.limbRootStateAt(lp, 0, base);
+        if ((ra?.name ?? null) !== (rb?.name ?? null) || rel(ra?.scale ?? null, rb?.scale ?? null) > 1e-12) pickBad.push([i, n, 'root', base, ra?.name, rb?.name]);
+      }
+    }
+  }
+  return { n: p.samples.length, nFields: cat.fields.length, nCmp, modes, worst, nBad: bad.length, bad: bad.slice(0, 40),
+           nPick, nPickBad: pickBad.length, pickBad: pickBad.slice(0, 40), groups, dry, build: req.build };
+})(%REQ%)"""
+
+# 3. the page's own live peak (probes) of the superposed and moving fields against the server's, every timeline sample
+# with a live load (the fields loaded at the page's detail level, as Play shows them)
+PEAK_JS = r"""(async (req) => {
+  const C = await import('/web/3d/cycle.js');
+  const F = await import('/web/3d/toy/fe_live.js');
+  const FS = await import('/web/3d/fe_stress.js');
+  const MV = await import('/web/3d/fe_moving.js');
+  const fe = PX2V.S.feStress;
+  const p = await C.loadTwinTimeline(req);
+  const sc = FS.expandScales(p.fe_scales);
+  const multi = fe.catalog.fields.filter((f) => !f.stale && (f.scaling?.mode === 'superposition' || f.scaling?.mode === 'moving'));
+  const out = {};
+  for (const f of multi) {
+    let fd = null;
+    for (let k = 0; k < 600 && !(fd && (f.scaling.mode === 'moving' ? fd.moving : fd.basis)); k++) {
+      fe.ensureFieldData(f, { priority: true });
+      await new Promise((r) => setTimeout(r, 100));
+      fd = fe.shownData(f);
+    }
+    if (!fd) { out[f.id] = { missing: true }; continue; }
+    let worstAbs = 0, worstRel = 0, n = 0, above = 0, at = null;
+    const t0 = performance.now();
+    for (let i = 0; i < p.samples.length; i++) {
+      const e = sc.fields[f.id]?.samples?.[i];
+      if (!e || typeof e.u_peak_live !== 'number' || !(e.status === 'scaled' || e.status === 'past_yield')) continue;
+      const u = f.scaling.mode === 'moving' ? (e.pins?.length ? F.mvPeak(fd.moving, fd.flags, f.scaling, e.pins, MV.mvLines, MV.mvU) : null)
+        : F.supPeak(fd.basis, fd.flags, e.weights);
+      if (u === null) continue;
+      n++;
+      const d = u - e.u_peak_live;
+      if (d > 1e-4) above++; // the server rounds its peak to 4 decimals
+      if (Math.abs(d) > worstAbs) { worstAbs = Math.abs(d); at = [i, u, e.u_peak_live]; }
+      const r = e.u_peak_live > 0.02 ? Math.abs(d) / e.u_peak_live : 0;
+      if (r > worstRel) worstRel = r;
+    }
+    // diagnostic only: the peak over EVERY vertex the page holds at the worst sample (candidates' gap vs the mesh's own)
+    let allLite = null;
+    if (f.scaling.mode === 'moving' && at) {
+      const mv = fd.moving, meta = mv.meta, pins = sc.fields[f.id].samples[at[0]].pins;
+      const cB = mv.tex.coarse.tex.image.data.buffer, fB = mv.tex.fine.tex.image.data.buffer, row = mv.attrRow.array;
+      allLite = 0;
+      for (let a = 0; a < meta.n_vertices; a += 2048) {
+        const vs = [];
+        for (let v = a; v < Math.min(meta.n_vertices, a + 2048); v++) if (!fd.flags || fd.flags[v] !== 1) vs.push(v);
+        const uu = MV.mvU(meta, MV.mvLines(meta, cB, fB, row, vs), pins, mv.invAllow);
+        for (const x of uu) if (x > allLite) allLite = x;
+      }
+    }
+    out[f.id] = { mode: f.scaling.mode, level: fd.level || null, n, worstAbs, worstRel, above, at, allLite, cand: fd.moving?._cand?.n ?? null, nv: fd.u.length, ms: performance.now() - t0 };
+  }
+  return out;
+})(%REQ%)"""
+
+# Play: what the FE view shows against Play's live entry. For each part painted from a field: the entry it used is the
+# live one, its scale uniform is the entry's scale x display factor (mode 1), its weights the entry's (mode 2), its pins
+# the entry's (mode 3).
+READ_JS = r"""(() => {
+  const S = PX2V.S, fe = S.feStress, live = fe.live, t = PX2V.toy;
+  const out = { live: !!live, parts: {}, marks: [], fe: t.fe() };
+  if (!live) return out;
+  for (const [node, st] of Object.entries(fe.state)) {
+    if (st.kind !== 'fe' && !st.noData) continue;
+    const e = live.scales.fields[st.summary.id]?.samples?.[0];
+    const m = PX2V.S.parts.find((q) => q.node === node)?.mesh?.material;
+    const U = m?.userData?.fe;
+    out.parts[node] = { kind: st.kind, id: st.summary.id, part_dir: st.summary.part_dir, mode: st.feMode ?? null,
+      entry: e ? { scale: e.scale, status: e.status, weights: e.weights ?? null, pins: e.pins ?? null, u: e.u_peak_live, no_data: !!e.no_data } : null,
+      info: st.scaleInfo ? { scale: st.scaleInfo.scale, status: st.scaleInfo.status } : null,
+      uScale: U ? U.uFeScale.value : null, uW: U && U.uFeW ? Array.from(U.uFeW.value).slice(0, (e?.weights || []).length) : null,
+      disp: st.displayFactor ?? 1, uLive: st.uLive ?? null, acc: !!st.liveAccuracy };
+  }
+  document.querySelectorAll('#tree li').forEach((li) => { if (li.querySelector('.pname > .acc-mark')) out.marks.push(li.dataset.node); });
+  return out;
+})()"""
+
+COUNT_JS = r"""(async () => {
+  const V = PX2V, S = V.S, toy = V.toy, R = S.looks.renderer, gl = R.getContext();
+  const { perf } = await import('/web/3d/perf.js');
+  const { scriptFrame, PERIOD_S } = await import('/web/3d/toy/perf_play.js');
+  perf.on = true;
+  toy.pause(true);
+  toy.reset('rest');
+  const DT = 1 / 20;
+  const feProgs = () => R.info.programs.filter((q) => /px2-fe/.test(q.cacheKey || '')).length;
+  let t = 0;
+  for (; t < PERIOD_S - 1e-9; t += DT) { scriptFrame(toy, t, DT); V.toy.renderNow(); }
+  // second period, counted
+  toy.reset('rest');
+  V.toy.renderNow();
+  const prog0 = R.info.programs.length, fe0 = feProgs(), tex0 = R.info.memory.textures;
+  perf.spyGl(gl);
+  perf.reset();
+  const scales = new Set();
+  let paints = 0, n = 0;
+  for (t = 0; t < PERIOD_S - 1e-9; t += DT) {
+    scriptFrame(toy, t, DT);
+    V.toy.renderNow();
+    n++;
+    const st = S.feStress.state['PlateArm#1'];
+    if (st?.kind === 'fe') scales.add(st.scale);
+    paints += S.feStress.live ? 1 : 0;
+  }
+  const c = perf.report().counts;
+  perf.unspyGl();
+  toy.pause(false);
+  return { n, paints, compiles: c['gl:compileShader'] || 0, tex: (c['gl:texImage2D'] || 0) + (c['gl:texSubImage2D'] || 0) + (c['gl:texStorage2D'] || 0),
+           programs: R.info.programs.length - prog0, fePrograms: feProgs(), fePrograms0: fe0, textures: R.info.memory.textures - tex0,
+           plateArmScales: scales.size, feMs: (perf.report().stages || {})['toy.fe'] || null };
+})()"""
+
+
+def _rel(a, b) -> float:
+    if a is None or b is None:
+        return 0.0 if a is None and b is None else math.inf
+    return abs(a - b) / max(1.0, abs(b))
+
+
+def _play_check(name: str, rd: dict) -> list[str]:
+    errs = []
+    if not rd["live"]:
+        return [f"{name}: the FE view has no live entry"]
+    for node, p in rd["parts"].items():
+        e, info = p["entry"], p["info"]
+        if e is None:
+            errs.append(f"{name}: {node} painted without a live entry")
+            continue
+        if p["kind"] != "fe":
+            if not e["no_data"]:
+                errs.append(f"{name}: {node} refused but its entry has data {e}")
+            continue
+        if info["status"] != e["status"] and info["status"] not in ("follows_limb_strain",):
+            errs.append(f"{name}: {node} status {info['status']} != live {e['status']}")
+        if p["mode"] == 1 and info["status"] != "follows_limb_strain" and isinstance(e["scale"], (int, float)):
+            if _rel(p["uScale"], e["scale"] * p["disp"]) > 1e-6:
+                errs.append(f"{name}: {node} uFeScale {p['uScale']} != {e['scale']} x {p['disp']}")
+        if p["mode"] == 2 and any(_rel(a, b) > 1e-6 for a, b in zip(p["uW"] or [], e["weights"] or [])):
+            errs.append(f"{name}: {node} weights {p['uW']} != {e['weights']}")
+        if p["mode"] == 3 and not e["pins"]:
+            errs.append(f"{name}: {node} mode 3 without pins")
+        if p["mode"] in (2, 3) and _rel(p["uLive"], e["u"]) > 1e-9:
+            errs.append(f"{name}: {node} panel u {p['uLive']} != live entry u {e['u']}")
+        if (p["part_dir"] in LEVER_CHAIN_PARTS) != p["acc"]:
+            errs.append(f"{name}: {node} lever-chain marker {p['acc']}")
+    return errs
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+def test_toy_fe(twin_server):
+    import urllib.request
+
+    base = twin_server
+    info = json.loads(urllib.request.urlopen(f"{base}/api/twin/run_info?build={BUILD}", timeout=600).read())
+    ea = float(info["ea_kN"]["default"])
+    for part in ("cocking", "lever", "latch", "bolt_rail", "trigger", "trigger_loads"):
+        urllib.request.urlopen(f"{base}/api/twin/toy_pack?build={BUILD}&part={part}", timeout=3600).read()
+    # the 250 gr shot pack is asked only just before the shot step: its first request starts the server's background
+    # bolt grid (toy_shot_pack.start_grid, 51 bakes in a server thread), which on a cold cache (a merge tree) slowed
+    # the page's own loading past READY's 600 s (12-19, handoff Decision 14)
+    report: dict = {}
+    hb = Headless(BROWSER, 1600, 1000, GPU, QUIET_FLAGS, tag="px2toyfe_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        # ---------------------------------------------------- default view: no toy file, no marker
+        c.goto(f"{base}{PAGE}")
+        c.wait(READY, 600)
+        c.wait("PX2V.S.feStress && PX2V.S.feStress.hasFields() && PX2V.S.feStressOn", 300)
+        report["default"] = c.js("""(() => ({
+          toy: performance.getEntriesByType('resource').map((r) => r.name).filter((n) => /\\/toy\\//.test(n)),
+          live: PX2V.S.feStress.live, marks: [...document.querySelectorAll('#tree li')].filter((li) => li.querySelector('.pname > .acc-mark')).map((li) => li.dataset.node),
+          accParts: Object.entries(PX2V.S.feStress.state).filter(([n, s]) => s.liveAccuracy).map(([n]) => n) }))()""")
+        # ---------------------------------------------------- 1 + 2 + 3: every timeline sample
+        for req in ({"build": BUILD, "ringdown": True}, {"build": BUILD, "dry_fire": True, "ringdown": True}):
+            key = req["build"] + ("_dry" if req.get("dry_fire") else "")
+            report[key] = c.js(TIMELINE_JS.replace("%REQ%", json.dumps(req)))
+        report["peaks"] = c.js(PEAK_JS.replace("%REQ%", json.dumps({"build": BUILD, "ringdown": True})))
+        # ---------------------------------------------------- 4: Play
+        c.goto(f"{base}{PAGE}&play=1")
+        c.wait(PLAY_READY, 900)
+        c.wait("PX2V.S.feStress && PX2V.S.feStress.hasFields() && PX2V.S.feStressOn", 300)
+        c.js("PX2V.toy.pause(true); PX2V.toy.queueDraw(true); document.body.classList.add('open-left', 'open-right')")
+        play: dict = {}
+        errs: list[str] = []
+
+        def settle():
+            # fields asked for on first show land asynchronously: frames until every painted part is loaded
+            for _ in range(200):
+                c.js("PX2V.toy.frame(0.05)")
+                if c.js("Object.values(PX2V.S.feStress.state).every((s) => s.kind !== 'loading')"):
+                    break
+                c.js("new Promise((r) => setTimeout(r, 100))")
+
+        def read(name, frames=(0.1,)):
+            for dt in frames:
+                c.js(f"PX2V.toy.frame({dt})")
+            c.js("PX2V.toy.frame(0.1)")  # a read-out tick: legend, panel and tree marks
+            rd = c.js(READ_JS)
+            errs.extend(_play_check(name, rd))
+            play[name] = {"state": rd["fe"]["state"] if rd["fe"] else None, "marks": rd["marks"],
+                          "parts": {n: {k: p[k] for k in ("id", "mode", "entry", "acc")} for n, p in rd["parts"].items()}}
+            return rd
+
+        c.js("PX2V.toy.reset('rest')")
+        settle()
+        read("rest")
+        c.js("PX2V.toy.reset('half_draw')")
+        settle()
+        read("half_draw_held", frames=(1 / 60,) * 6)
+        c.js("PX2V.toy.release('lever')")
+        read("lever_free_flight", frames=(1 / 60,) * 4)
+        c.js("PX2V.toy.reset('cocked')")
+        settle()
+        read("cocked")
+        c.js("PX2V.toy.grab('trigger')")
+        for _ in range(30):
+            c.js("PX2V.toy.frame(1/60, null, 2.0)")
+        read("trigger_held_2deg")
+        urllib.request.urlopen(f"{base}/api/twin/toy_pack?build={BUILD}&part=shot&bolt_gr=250&ea_kN={ea}", timeout=3600).read()
+        c.js("""(async () => { const t = PX2V.toy; t.release('trigger'); t.reset('cocked'); t.frame(0); t.selectBolt(250); t.loadBolt();
+                 const k = t.shot().loaded.key; const w = t.shotWait(k); if (w) await w; t.frame(1/60); t.grab('trigger');
+                 for (let j = 1; j <= 40 && !t.fired(); j++) t.frame(1/60, null, 4.2 * j / 40); t.release('trigger'); return t.fired() !== null; })()""")
+        read("shot_running", frames=(1 / 60,) * 8)
+        settle()
+        read("shot_running_2", frames=(1 / 600,) * 2)
+        report["play"] = play
+        report["play_errors"] = errs[:40]
+        c.js("PX2V.toy.queueDraw(false)")
+        report["counts"] = c.js(COUNT_JS)
+        report["console"] = c.js("(window.PX2V && PX2V.consoleErrors) ? PX2V.consoleErrors.slice(0, 10) : []")
+    finally:
+        hb.close()
+    out = REPO / "audit_out" / "toy_fe_report.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(report, indent=1, default=str), encoding="utf-8", newline="\n")
+
+    # default view untouched
+    d = report["default"]
+    assert d["toy"] == [] and d["live"] is None and d["marks"] == [] and d["accParts"] == [], d
+    # 1. the port equals the server's entries, 2. the contact state picks the same fields
+    for key in (BUILD, f"{BUILD}_dry"):
+        r = report[key]
+        assert r["n"] > 200 and r["nFields"] > 50 and r["nCmp"] == r["n"] * r["nFields"], key
+        assert {"linear", "moving", "superposition", "none"} <= set(r["modes"]), r["modes"]
+        assert r["nBad"] == 0, (key, r["bad"])
+        assert r["worst"] <= TOL, (key, r["worst"])
+        assert r["nPickBad"] == 0, (key, r["pickBad"])
+    # 3. the page's live peaks: never above the server's exact peak (beyond its 4-decimal rounding), within the bound
+    # stated in the handoff
+    for fid, p in report["peaks"].items():
+        assert not p.get("missing") and p["n"] > 0, (fid, p)
+        assert p["above"] == 0, (fid, p)
+        assert p["worstRel"] <= PEAK_BOUND[p["mode"]], (fid, p)
+        if p["mode"] == "moving":  # the candidate set loses nothing: at the worst sample it gives the peak over every
+            assert abs(p["allLite"] - p["at"][1]) <= 1e-6, (fid, p)  # vertex the page holds (the gap is the mesh's)
+    # 4. Play: the displays follow the live entries
+    assert report["play_errors"] == [], report["play_errors"]
+    P = report["play"]
+    ha = P["half_draw_held"]["parts"]
+    pa = ha["PlateArm#1"]["entry"]
+    assert pa["status"] in ("scaled", "exact", "ratio_drift") and pa["scale"] > 0 and ha["PlateArm#1"]["acc"], ha.get("PlateArm#1")
+    assert any(p["mode"] == 3 for p in ha.values()), "no moving-load plate drawn with live pins at half draw"
+    assert "PlateArm#1" in P["half_draw_held"]["marks"]
+    fl = P["lever_free_flight"]["parts"]
+    assert fl["PlateArm#1"]["entry"]["no_data"], fl.get("PlateArm#1")
+    co = P["cocked"]["parts"]
+    assert co["Sear#1"]["entry"]["status"] in ("scaled", "exact"), co.get("Sear#1")
+    th = P["trigger_held_2deg"]["parts"]
+    assert th["Sear#1"]["entry"]["scale"] != co["Sear#1"]["entry"]["scale"], (th["Sear#1"], co["Sear#1"])
+    sr = P["shot_running_2"]["parts"]
+    assert sr["RiserLeft#1"]["mode"] == 2 and sr["RiserLeft#1"]["entry"]["status"] in ("scaled", "past_yield"), sr.get("RiserLeft#1")
+    assert sr["Sear#1"]["entry"]["status"] == "unloaded", sr.get("Sear#1")
+    # the counters: no FE program added, no compile, no texture upload per frame
+    k = report["counts"]
+    assert k["paints"] == k["n"] and k["compiles"] == 0 and k["tex"] == 0 and k["programs"] == 0 and k["textures"] == 0, k
+    assert k["fePrograms"] <= 4 and k["plateArmScales"] > 3, k
+    assert report["console"] == [], report["console"]
+
+
+# the bound of the page's live peak against the server's exact peak, relative, as measured on the lite display meshes
+# (docs/handoffs/TOY-FE.md, acceptance 3): superposed exact over the same vertices (worst 0.0014, the server's 4-decimal
+# rounding at u 0.05); moving over a candidate set of the lite mesh: the candidates give the lite mesh's own peak (checked
+# above), the gap is the lite mesh not holding the server's peak vertex. Worst 0.118 on the 12-12 MidPlateV2 field; 0.199
+# on its 12-17 re-solve (LIMB-TWIN; sample 56, u 0.089 vs 0.111, a low-u sample: largest absolute gap 0.027, OutPlateV2).
+# Restated 12-19 with that measurement (handoff Decision 12)
+PEAK_BOUND = {"superposition": 0.002, "moving": 0.25}
