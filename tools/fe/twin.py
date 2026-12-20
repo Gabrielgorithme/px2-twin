@@ -703,9 +703,35 @@ def _tri_areas_and_edges(pos: np.ndarray, tri: np.ndarray) -> tuple[float, float
     return float(areas.sum()), float(elen.max()), float(np.median(elen))
 
 
+def _in_regions(P: np.ndarray, regions: list[dict] | None) -> np.ndarray:
+    """Points inside any of the boxes {"min_B": [x, y, z], "max_B": [x, y, z]} (frame B, mm)."""
+    inside = np.zeros(len(P), dtype=bool)
+    for r in regions or []:
+        lo, hi = np.asarray(r["min_B"], float), np.asarray(r["max_B"], float)
+        inside |= np.all((P >= lo) & (P <= hi), axis=1)
+    return inside
+
+
+def mismatch_regions_placed(regions: list[dict] | None, mirror_y: bool, mirror_z, mirror_y0: float = 0.0) -> list | None:
+    """The manifest's cad_mismatch_regions (frame B of the entry's own part) for one export target: mirrored as the FE
+    nodes are (mirror_y about mirror_y0, then mirror_z), so a mirror target gets the mirrored boxes."""
+    if not regions:
+        return None
+    out = []
+    for r in regions:
+        a = _mirror_pt(r["min_B"], mirror_y, mirror_z, mirror_y0)
+        b = _mirror_pt(r["max_B"], mirror_y, mirror_z, mirror_y0)
+        out.append({**r, "min_B": [min(u, v) for u, v in zip(a, b)], "max_B": [max(u, v) for u, v in zip(a, b)]})
+    return out
+
+
 def build_display_surface(nodes: np.ndarray, tets_body: np.ndarray, twin_mesh_merged, part: str,
-                          apply_mirror_y: bool = False) -> dict:
-    """Build deterministic two-level FE boundary display surface + fail-loud export self-checks."""
+                          apply_mirror_y: bool = False, mismatch_regions: list[dict] | None = None) -> dict:
+    """Build deterministic two-level FE boundary display surface + fail-loud export self-checks.
+
+    mismatch_regions (TWIN-MESH-1220, TEMPORARY, a field flagged allow_cad_mismatch only): boxes in frame B where the
+    CAD changed after the solve (a moved hole). Corner and mid-side vertices INSIDE them are measured and reported, not
+    failed; every vertex outside them keeps the 0.1 mm check, and the closed-surface and area checks are unchanged."""
     if len(tets_body) == 0:
         raise FEError(f"display mesh for '{part}': target body has zero tets")
     pts = np.asarray(nodes, dtype=np.float64)
@@ -765,9 +791,19 @@ def build_display_surface(nodes: np.ndarray, tets_body: np.ndarray, twin_mesh_me
     # corner-edge midpoint (or within 0.1 mm of twin surface if displaced/curved).
     d_corners = _point_to_mesh_distance(twin_mesh_merged, pos_f64[:n_lite])
     max_corner_dist = float(d_corners.max())
-    if max_corner_dist > 0.1:
+    in_reg = _in_regions(pos_f64, mismatch_regions)
+    reg_check = None
+    if mismatch_regions:
+        out_c = d_corners[~in_reg[:n_lite]]
+        reg_check = dict(n_corners_in_regions=int(in_reg[:n_lite].sum()),
+                         max_corner_in_regions_mm=round(float(d_corners[in_reg[:n_lite]].max()) if in_reg[:n_lite].any() else 0.0, 6),
+                         max_corner_outside_regions_mm=round(float(out_c.max()) if len(out_c) else 0.0, 6))
+        max_corner_dist_checked = float(out_c.max()) if len(out_c) else 0.0
+    else:
+        max_corner_dist_checked = max_corner_dist
+    if max_corner_dist_checked > 0.1:
         raise FEError(
-            f"display mesh self-check failed for '{part}': corner vertex distance {max_corner_dist:.4f} mm > 0.1 mm "
+            f"display mesh self-check failed for '{part}': corner vertex distance {max_corner_dist_checked:.4f} mm > 0.1 mm "
             f"from twin surface (wrong frame, mirror, or body)"
         )
 
@@ -792,9 +828,11 @@ def build_display_surface(nodes: np.ndarray, tets_body: np.ndarray, twin_mesh_me
     if len(curved_mids):
         d_curved = _point_to_mesh_distance(twin_mesh_merged, pos_f64[n_lite + curved_mids])
         max_curved_mid_dist = float(d_curved.max())
-        if max_curved_mid_dist > 0.1:
+        d_curved_chk = d_curved[~in_reg[n_lite + curved_mids]]
+        max_curved_mid_chk = float(d_curved_chk.max()) if len(d_curved_chk) else 0.0
+        if max_curved_mid_chk > 0.1:
             raise FEError(
-                f"display mesh self-check failed for '{part}': mid-side vertex distance {max_curved_mid_dist:.4f} mm > 0.1 mm "
+                f"display mesh self-check failed for '{part}': mid-side vertex distance {max_curved_mid_chk:.4f} mm > 0.1 mm "
                 f"from twin surface"
             )
 
@@ -837,6 +875,7 @@ def build_display_surface(nodes: np.ndarray, tets_body: np.ndarray, twin_mesh_me
             median_edge_full_mm=round(med_edge_full, 3),
             max_edge_lite_mm=round(max_edge_lite, 3),
             median_edge_lite_mm=round(med_edge_lite, 3),
+            **({"cad_mismatch_regions": reg_check} if reg_check else {}),
         ),
     )
 
@@ -1303,7 +1342,8 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                 allow_cad_mismatch: bool = False, cad_mismatch_note: str | None = None,
                 display_mesh: bool = True, peak_to_nearest_vertex: bool | str = False, mirror_y0: float = 0.0,
                 moving_root: Path | None = None, moving_cache: dict | None = None,
-                translate_B: list[float] | None = None, rotate_B: dict | None = None) -> dict:
+                translate_B: list[float] | None = None, rotate_B: dict | None = None,
+                cad_mismatch_regions: list[dict] | None = None) -> dict:
     """Map a solve's von Mises and u = vM / allowable onto the twin part's mesh vertices; write
     data/fe_fields/<part>/<load_case>.{vm,u}.f16 and .json (px2.fe_field v1.1). The FE geometry must be in frame B at
     the part's export pose (geometry {"part": ...} is). mirror_y mirrors FE coordinates across y = 0 for mirrored twin
@@ -1479,7 +1519,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     (d / f"{name}.vm.f16").write_bytes(vmv.astype("<f2").tobytes())
     (d / f"{name}.u.f16").write_bytes(uv.astype("<f2").tobytes())
 
-    want_dmesh = bool(display_mesh) and (sym_y is None) and (not allow_cad_mismatch)
+    # TWIN-MESH-1220 (TEMPORARY, FE-PLATES-1219 removes it): a flagged field that declares where its part changed
+    # (cad_mismatch_regions, already placed for this target) keeps its display mesh; the moving plates need it
+    want_dmesh = bool(display_mesh) and (sym_y is None) and (not allow_cad_mismatch or bool(cad_mismatch_regions))
     dm = None
     dm_json_file = None
     dm_vm_file = None
@@ -1487,7 +1529,8 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     surf_nodes = None
     if want_dmesh:
         m_merged = part_mesh(part, mesh_set, merged=True)
-        dm = build_display_surface(nodes, tets, m_merged, part, apply_mirror_y=False)
+        dm = build_display_surface(nodes, tets, m_merged, part, apply_mirror_y=False,
+                                   mismatch_regions=cad_mismatch_regions if allow_cad_mismatch else None)
         surf_nodes = dm["surf_nodes"]
         dm_key = dm["key"]
         dm_pos_file = f"dmesh_{dm_key}.pos.f32"
@@ -1897,7 +1940,7 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
     want_dmesh = (
         bool(entry.get("display_mesh", True))
         and (entry.get("sym_y") is None)
-        and (not bool(entry.get("allow_cad_mismatch", False)))
+        and (not bool(entry.get("allow_cad_mismatch", False)) or bool(entry.get("cad_mismatch_regions")))
     )
     if not want_dmesh:
         if meta.get("display_mesh"):
@@ -1999,6 +2042,8 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                                         else bool(entry.get("peak_to_nearest_vertex", False))),
                 moving_root=root, moving_cache=moving_cache, translate_B=t_target,
                 rotate_B=target_rotation(entry, part),
+                cad_mismatch_regions=mismatch_regions_placed(entry.get("cad_mismatch_regions"), mirror_y, mirror_z,
+                                                             mirror_y0),
             )
             exported.append(f"{_safe(part)}/{name}")
     return {"mesh_set": ms["id"], "glb_sha256": ms["glb_sha256"], "exported": exported, "skipped": skipped,

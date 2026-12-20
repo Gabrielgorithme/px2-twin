@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "PlateMidarmV2_M#1",
- "mesh_set": "px2_2026-12-17",
- "glb_sha256": "2fccaca83cac10274a53206ab67f08e64b03195ce9355dc7a50387724a20d8ae",
- "n_vertices": 2922,
+ "mesh_set": "px2_2026-12-20",
+ "glb_sha256": "e9db7c527bfa3c8ec217bc13c838b943139b7b605ae7193ff77beb17729332e6",
+ "n_vertices": 2920,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "993e2f20b16b4770b90d43b5fd02b6ab55e95bcd9f1121feef1fdc318e0aa1ba",
+ "vertices_sha256": "966326e3960110755b55f30fe2cc6f8cb1a4f9223b35bd492378eeb9a0300025",
  "load_case": "latched_rear_stop_E40_cock",
  "case_group": "latched",
  "load_applied": "midarm link tension C/2 322.1 N per plate along the pin line; E40 rear stop",
@@ -48,10 +48,10 @@
    ],
    "note": "singular sharp corner, value grows with refinement: not a finite stress",
    "vertices": [
-    1248,
-    1272,
-    1437,
-    1446
+    1250,
+    1274,
+    1439,
+    1448
    ]
   }
  ],
@@ -105,9 +105,9 @@
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": true,
   "n_matching_points": 134,
-  "n_surface_points": 2492,
-  "max_rel_diff_pct": 0.01,
-  "p95_rel_diff_pct": 0.0,
+  "n_surface_points": 2489,
+  "max_rel_diff_pct": 0.16,
+  "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0001,
   "max_vertex_to_fe_mm": 0.335,
   "peak_projection_mode": "fe_node"
@@ -209,6 +209,8 @@
     380,
     381,
     382,
+    2840,
+    2841,
     2842,
     2843,
     2844,
@@ -232,9 +234,7 @@
     2862,
     2863,
     2864,
-    2865,
-    2866,
-    2867
+    2865
    ]
   }
  ],

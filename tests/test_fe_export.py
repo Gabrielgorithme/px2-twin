@@ -18,7 +18,7 @@ import pytest
 from tools.fe import api as fe_api
 from tools.fe import twin
 
-FINAL = "px2_2026-12-17"  # LIMB-TWIN 12-17: the design build p2_sized on the 12-17 CAD set (LIMB-PATH's limb); TWIN-MESH 12-15: 12-14
+FINAL = "px2_2026-12-20"  # TWIN-MESH-1220: p2_sized on the 12-20 CAD set (CAD-RESYNC-1219); LIMB-TWIN 12-17: 12-17; TWIN-MESH 12-15: 12-14
 
 
 @functools.lru_cache(maxsize=4)

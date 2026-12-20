@@ -63,13 +63,13 @@ def test_fe_mesh_index_covers_every_target_and_files_match():
 
 
 def _sear_on_earlier_cad() -> bool:
-    """TEMPORARY (LIMB-TWIN 12-18, coordinator: (b) for the sear only, under Gabriel's 12-16 standing OK; SEAR-CAD
-    removes it), as tests/test_fe_trig.py: the Sear field is FE-TRIG's solve on the earlier CAD-D2 sear, shown on
-    SEAR-BUSH's reshaped and moved sear with allow_cad_mismatch and a "made on the earlier sear" tag, so its solved
-    mesh does not lie on the twin sear (median 0.02 mm, p95 0.56 mm on px2_2026-12-17)."""
+    """TEMPORARY (LIMB-TWIN 12-18, coordinator: (b) for the sear only, under Gabriel's 12-16 standing OK; kept by
+    TWIN-MESH-1220, FE-SEAR-1219 removes it), as tests/test_fe_trig.py: the Sear field is FE-TRIG's solve on the
+    earlier CAD-D2 sear, shown on the reshaped sear with allow_cad_mismatch and a "made on the earlier sear" tag, so
+    its solved mesh does not lie on the twin sear (median 0.02 mm, p95 0.56 mm on px2_2026-12-17)."""
     from tools.fe.twin import manifest_entries
 
-    return any(e["part"] == "Sear#1" and e.get("allow_cad_mismatch") and "SEAR-CAD" in e.get("cad_mismatch_note", "")
+    return any(e["part"] == "Sear#1" and e.get("allow_cad_mismatch") and "FE-SEAR-1219" in e.get("cad_mismatch_note", "")
                for e in manifest_entries())
 
 
@@ -81,7 +81,7 @@ def test_fe_mesh_counts_and_positions():
     for part, rows in idx["checks"].items():
         for r in rows:
             assert r["count_ok"] and r["n_edges"] == r["edges_expected"] == r["n_edges_read_back_unique"], (part, r)
-            if part == "Sear#1" and sear_temp:   # TEMPORARY (SEAR-CAD removes it): reported, not asserted
+            if part == "Sear#1" and sear_temp:   # TEMPORARY (FE-SEAR-1219 removes it): reported, not asserted
                 continue
             assert r["mid_dist_p50_mm"] <= 0.01, (part, r)  # a pose / mirror / shift error moves the median
             if part not in KNOWN_GEOMETRY_DIFF:
