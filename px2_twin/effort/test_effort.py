@@ -469,6 +469,7 @@ def test_table_has_no_threshold_of_its_own():
     allowed = {503.0, 290.231, 276.0, 159.252, 200.0, 620.4, 1300.0, 542.38, 940.0, 840.0, 6000.0, 7200.0, 0.77,
                60.0, 500.0, 1000.0, 763.5, 3000.0, 290.4, 250.0, 600.0, 1500.0,
                369.8, 460.0, 0.4, 0.6,   # TWIN-SEAR-1219: SEAR-CAD's sear-stop limits (7075 25k / yield, 98A strain caps)
+               951.6,   # HSS-FATIGUE: sourced HSS backer fatigue allowable, R 0 25k (docs/hss_fatigue/allowable.json)
                None}
     for r in ROWS:
         a = r["allowable"] if r["allowable"] is None else round(r["allowable"], 3)

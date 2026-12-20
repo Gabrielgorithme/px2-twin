@@ -1,0 +1,108 @@
+{
+ "grade": "M2 / 1.3343 / SKH51 (assumed: listing states no grade; the common blank grade)",
+ "hardness": "listing states none; source specimen 789 HV ~63 HRC; strips sold at HRC 60-69",
+ "factors": {
+  "ka_ground": 0.7895,
+  "de_mm": 2.285,
+  "kb": 1.0,
+  "kc": 1.0,
+  "ke": {
+   "lock_life_scatter_5": 1.0,
+   "90pct": 0.897,
+   "99pct": 0.814
+  },
+  "kf": 1.0
+ },
+ "cases": {
+  "5e4_high_cycle_line_start|lock_life_scatter_5": {
+   "sigma_max_test_R01": 1300.0,
+   "knocked_down_R01": 1026.4,
+   "sar_goodman": 550.5,
+   "R0_goodman": 951.6,
+   "R0_swt": 973.7,
+   "allowable_R0": 951.6,
+   "u_408": 0.738
+  },
+  "5e4_high_cycle_line_start|90pct": {
+   "sigma_max_test_R01": 1300.0,
+   "knocked_down_R01": 920.6,
+   "sar_goodman": 484.3,
+   "R0_goodman": 850.9,
+   "R0_swt": 873.4,
+   "allowable_R0": 850.9,
+   "u_408": 0.825
+  },
+  "5e4_high_cycle_line_start|99pct": {
+   "sigma_max_test_R01": 1300.0,
+   "knocked_down_R01": 835.5,
+   "sar_goodman": 432.7,
+   "R0_goodman": 770.3,
+   "R0_swt": 792.6,
+   "allowable_R0": 770.3,
+   "u_408": 0.912
+  },
+  "2.5e4_point|lock_life_scatter_5": {
+   "sigma_max_test_R01": 1310.0,
+   "knocked_down_R01": 1034.3,
+   "sar_goodman": 555.6,
+   "R0_goodman": 959.1,
+   "R0_swt": 981.2,
+   "allowable_R0": 959.1,
+   "u_408": 0.732
+  },
+  "2.5e4_point|90pct": {
+   "sigma_max_test_R01": 1310.0,
+   "knocked_down_R01": 927.7,
+   "sar_goodman": 488.6,
+   "R0_goodman": 857.7,
+   "R0_swt": 880.1,
+   "allowable_R0": 857.7,
+   "u_408": 0.819
+  },
+  "2.5e4_point|99pct": {
+   "sigma_max_test_R01": 1310.0,
+   "knocked_down_R01": 841.9,
+   "sar_goodman": 436.5,
+   "R0_goodman": 776.3,
+   "R0_swt": 798.7,
+   "allowable_R0": 776.3,
+   "u_408": 0.905
+  },
+  "1e7_runout|lock_life_scatter_5": {
+   "sigma_max_test_R01": 1150.0,
+   "knocked_down_R01": 907.9,
+   "sar_goodman": 476.5,
+   "R0_goodman": 838.9,
+   "R0_swt": 861.3,
+   "allowable_R0": 838.9,
+   "u_408": 0.837
+  },
+  "1e7_runout|90pct": {
+   "sigma_max_test_R01": 1150.0,
+   "knocked_down_R01": 814.4,
+   "sar_goodman": 420.2,
+   "R0_goodman": 750.4,
+   "R0_swt": 772.6,
+   "allowable_R0": 750.4,
+   "u_408": 0.936
+  },
+  "1e7_runout|99pct": {
+   "sigma_max_test_R01": 1150.0,
+   "knocked_down_R01": 739.1,
+   "sar_goodman": 376.2,
+   "R0_goodman": 679.5,
+   "R0_swt": 701.1,
+   "allowable_R0": 679.5,
+   "u_408": 1.034
+  }
+ },
+ "allowable_R0_MPa": 951.6,
+ "allowable_basis": "[K] Fig. 5 high-cycle line start 1300 MPa sigma_max at R 0.1 (5e4 cycles, below the 2.5e4 design-life point), x ka ground x kb x kc x ke (the lock's life scatter 5), to R 0 by the lower of Goodman (Rm = bend strength 3505) and SWT",
+ "u_408": 0.738,
+ "clears_0p85": true,
+ "static": {
+  "bend_strength_MPa": 3505.0,
+  "u_600_vs_bend": 0.264,
+  "u_600_vs_project_1300": 0.71
+ }
+}

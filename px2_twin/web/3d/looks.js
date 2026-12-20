@@ -53,6 +53,7 @@ export const REAL_RULES = [
   [/LimbCushion/, "tpu"],
   [/^StopBlock98A$/, "tpu"], // TWIN-SEAR-1219: the printed Flexfill 98A sear-stop block takes the existing TPU look
   [/^BackerBar7075$/, "al7075"], // TWIN-SEAR-1219: the 2.5 mm 7075-T6 backer bar takes the existing 7075 look
+  [/^BackerFlatHSS2x4$/, "steel"], // HSS-FATIGUE: the bought hardened HSS flat that replaces BackerBar7075 (SEAR-BACKER) takes the existing steel look; mapped by name, applies when the part reaches the mesh set (CAD-RESYNC-1220)
   [/IgliCoating|Oblong Slider/, "iglidur"],
   [/Thick Spacer/, "pom"],
   [/^NutV2$/, "toolsteel"],

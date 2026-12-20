@@ -1931,8 +1931,8 @@
    "source_key": "pick.backer_bending_MPa[*].408",
    "tag": "hand (simply supported bar, span 9.35, height 3.75) on simulated stop forces (law estimate)",
    "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
-   "active": true,
-   "note": "SEAR-CAD session 18 hand row (docs/sear_cad/flatface_s17.py backer_bending), every 98A modulus; stiff secant 600 N u 0.84. Hand until FE-PLATES-1219 brings the FE. The bar is 14.8 mm long in the assembly (SEAR-ASM; was 18.9 assumed): the span between the slots is unchanged.",
+   "active": false,
+   "note": "Superseded (HSS-FATIGUE 12-20): part replaced by BackerFlatHSS2x4, SEAR-BACKER 12-20; FE u 1.50, FE-PLATES-1219. Kept for the consistency test, never coloured. SEAR-CAD session 18 hand row (docs/sear_cad/flatface_s17.py backer_bending), every 98A modulus; stiff secant 600 N u 0.84. Hand until FE-PLATES-1219 brings the FE. The bar is 14.8 mm long in the assembly (SEAR-ASM; was 18.9 assumed): the span between the slots is unchanged.",
    "derive": {
     "kind": "cases_json",
     "cases": {
@@ -1997,8 +1997,8 @@
    "source_key": "pick.backer_bending_MPa[*].600",
    "tag": "hand (simply supported bar, span 9.35, height 3.75) on simulated stop forces (law estimate)",
    "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
-   "active": true,
-   "note": "SEAR-CAD session 18 hand row (docs/sear_cad/flatface_s17.py backer_bending), every 98A modulus; stiff secant 600 N u 0.84. Hand until FE-PLATES-1219 brings the FE. The bar is 14.8 mm long in the assembly (SEAR-ASM; was 18.9 assumed): the span between the slots is unchanged.",
+   "active": false,
+   "note": "Superseded (HSS-FATIGUE 12-20): part replaced by BackerFlatHSS2x4, SEAR-BACKER 12-20; FE u 1.50, FE-PLATES-1219. Kept for the consistency test, never coloured. SEAR-CAD session 18 hand row (docs/sear_cad/flatface_s17.py backer_bending), every 98A modulus; stiff secant 600 N u 0.84. Hand until FE-PLATES-1219 brings the FE. The bar is 14.8 mm long in the assembly (SEAR-ASM; was 18.9 assumed): the span between the slots is unchanged.",
    "derive": {
     "kind": "cases_json",
     "cases": {
@@ -2031,6 +2031,78 @@
       "backer_bending_MPa",
       "stiff_secant",
       "600"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sear_stop_backer_hss_600",
+   "part": "sear_stop",
+   "contract_parts": [
+    "sear"
+   ],
+   "cad_products": [
+    "^BackerFlatHSS2x4$"
+   ],
+   "check": "BackerFlatHSS2x4 (bought hardened HSS flat 2.0 x 4.0 x 14.8 in the two MidPlateV2 slots), peak von Mises under the block, 600 N shot, secant 200 MPa stiff 98A block (governing)",
+   "load": "design_case",
+   "mode": "cases",
+   "n": 1.0,
+   "cases": {
+    "shot600_98A_stiff_secant": 923.6
+   },
+   "stress_unit": "MPa",
+   "allowable": 1300.0,
+   "allowable_basis": "hardened steel one-off static line 1300 MPa (the project's ISO 8734 hardened-dowel Rm, SEAR-MARGIN / SEAR-BACKER), kept; the sourced 4-point bend strength of M2/SKH51 at ~63 HRC is 3505 MPa (Kashi et al. 2018, Table 2: u 0.26), docs/handoffs/HSS-FATIGUE.md",
+   "material": "HSS (M2 / 1.3343 assumed, hardened)",
+   "source_file": "docs/sear_backer/fe_rows.json",
+   "source_key": "secant200_600.peak_vm_MPa",
+   "tag": "simulated (CalculiX 3D contact FE on the saved slot, SEAR-BACKER / SEAR-MARGIN)",
+   "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
+   "active": true,
+   "note": "HSS-FATIGUE: replaces sear_stop_backer_600 (BackerBar7075). FE key 82eac70acb655e4d (two-density converged); u 0.71. Only the governing stiff secant block case was solved in FE.",
+   "derive": {
+    "kind": "cases_json",
+    "cases": {
+     "shot600_98A_stiff_secant": [
+      "secant200_600",
+      "peak_vm_MPa"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sear_stop_backer_hss_408",
+   "part": "sear_stop",
+   "contract_parts": [
+    "sear"
+   ],
+   "cad_products": [
+    "^BackerFlatHSS2x4$"
+   ],
+   "check": "BackerFlatHSS2x4 (bought hardened HSS flat 2.0 x 4.0 x 14.8 in the two MidPlateV2 slots), peak von Mises under the block, 408 N shot, secant 200 MPa stiff 98A block (governing)",
+   "load": "design_case",
+   "mode": "cases",
+   "n": 1.0,
+   "cases": {
+    "shot408_98A_stiff_secant": 702.3
+   },
+   "stress_unit": "MPa",
+   "allowable": 951.6,
+   "allowable_basis": "sourced HSS (M2/SKH51, ~63 HRC) fatigue allowable 951.6 MPa sigma_max at R 0, 25 000 cycles: Kashi et al. 2018 Fig. 5 (4-point bending, R 0.1) x ground surface 0.79 (Shigley Table 6-2), Goodman/SWT lower, docs/hss_fatigue/allowable.json (HSS-FATIGUE); replaces the borrowed 743",
+   "material": "HSS (M2 / 1.3343 assumed, hardened)",
+   "source_file": "docs/sear_backer/fe_rows.json",
+   "source_key": "secant200_408.peak_vm_MPa",
+   "tag": "simulated (CalculiX 3D contact FE on the saved slot, SEAR-BACKER / SEAR-MARGIN)",
+   "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
+   "active": true,
+   "note": "HSS-FATIGUE: replaces sear_stop_backer_408 (BackerBar7075). FE key 29c80034f662362b (same mesh recipe as the converged 600 N case; 408/600 ratio 0.760 = force ratio 0.759); u 0.738. Only the governing stiff secant block case was solved in FE.",
+   "derive": {
+    "kind": "cases_json",
+    "cases": {
+     "shot408_98A_stiff_secant": [
+      "secant200_408",
+      "peak_vm_MPa"
      ]
     }
    }
