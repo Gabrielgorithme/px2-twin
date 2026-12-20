@@ -1,0 +1,90 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "camh1oval_round_shot_p0": {
+   "slot": "camh1oval_round_shot_p0",
+   "key": "f6b2a567e0d70c76",
+   "name": "camh1oval_round_shot_p0",
+   "where": "winder",
+   "peak_vm": 329.0064809375534,
+   "peak_at": [
+    -60.248150861649606,
+    71.18379304993671,
+    23.281042662804733
+   ],
+   "u": 0.6540884312873826,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02608365539591432,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-19T22:44:00"
+  },
+  "camh1oval_round_shot_p1": {
+   "slot": "camh1oval_round_shot_p1",
+   "key": "1651c4631e6f3b31",
+   "name": "camh1oval_round_shot_p1",
+   "where": "winder",
+   "peak_vm": 330.58856817981655,
+   "peak_at": [
+    -60.13015432107137,
+    71.25565458655657,
+    23.29895101113877
+   ],
+   "u": 0.6572337339558977,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.025548133595887073,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-19T22:56:11"
+  },
+  "camh1oval_round_dry_p0": {
+   "slot": "camh1oval_round_dry_p0",
+   "key": "432eecc0c5b22df8",
+   "name": "camh1oval_round_dry_p0",
+   "where": "winder",
+   "peak_vm": 648.6490295935952,
+   "peak_at": [
+    -60.248150861649606,
+    71.18379304993671,
+    23.281042662804733
+   ],
+   "u": 1.289560695017088,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.030903546517538474,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 658.5 MPa at (-77.05, 81.91, 23.42) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 648.6 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-19T23:07:12"
+  },
+  "camh1oval_round_dry_p1": {
+   "slot": "camh1oval_round_dry_p1",
+   "key": "39cedc1ad6534186",
+   "name": "camh1oval_round_dry_p1",
+   "where": "winder",
+   "peak_vm": 651.5185355848782,
+   "peak_at": [
+    -60.13015432107137,
+    71.25565458655657,
+    23.29895101113877
+   ],
+   "u": 1.2952654782999566,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.030378770897298648,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 653.9 MPa at (-65.42, 70.40, 23.92) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 651.5 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-19T23:25:01"
+  }
+ }
+}
