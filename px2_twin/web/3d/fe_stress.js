@@ -3,7 +3,7 @@
 // Rule: the page computes no stress and no allowable; it only multiplies stored u by backend-supplied scale
 // and maps u through FE_STOPS / FE_OVER_LIMIT (below).
 import * as THREE from "three";
-import { effortBands, fmtU } from "./effort.js";
+import { NO_VALUE, effortBands, fmtU } from "./effort.js";
 import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, SCALE_STOPS_255, scaleBandX, scaleColour } from "./colour_scale.js";
 import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
 import { FE_LIMB_KEY_PCT, limbFieldAt } from "./limb_load.js";
@@ -583,6 +583,19 @@ export class FEStressView {
     restorePick(p.mesh);
     this.swapped.delete(p.node);
     this.bound.delete(p.node);
+  }
+
+  // LIMB-GREY (Gabriel 12-20 "why are the whole limbs this solid color except for the clamped part?"): a part with an FE
+  // field whose field is not drawn at this sample (still loading, stale, refused, no data) shows the legend's "no sim
+  // value" grey in the FE view, not its effort colour: the limbs' effort colour is one uniform red near the latch, which
+  // read as a solved stress over the whole free span beside LIMB-ROOT's real root / tip gradient. Bug fix of the
+  // default display (not a look option).
+  _noField(p) {
+    if (!this._greyMat) {
+      this._greyMat = new THREE.MeshStandardMaterial({ color: NO_VALUE, metalness: 0.1, roughness: 0.7, side: THREE.DoubleSide });
+      this._greyMat.userData = { feNoField: true }; // never saved as the part's own material (paint below)
+    }
+    p.mesh.material = this._greyMat;
   }
 
   restoreAll() {
@@ -1201,7 +1214,7 @@ export class FEStressView {
     const bands = feBands();
     for (const p of this.feParts) {
       if (!this.twinGeoms.has(p.node)) this.twinGeoms.set(p.node, p.mesh.geometry);
-      if (!p.mesh.material?.userData?.feStress) this.savedMats.set(p.node, p.mesh.material);
+      if (!p.mesh.material?.userData?.feStress && !p.mesh.material?.userData?.feNoField) this.savedMats.set(p.node, p.mesh.material);
       const sum = this.pickSummary(p.node, payload, sampleIdx);
       if (!sum) continue;
       // TWIN-GAB5: a limb that follows its strain moves between its brace / latched / shot fields within the cycle:
@@ -1212,13 +1225,13 @@ export class FEStressView {
       }
       if (sum.stale) {
         this._restorePart(p);
-        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._noField(p);
         this._state[p.node] = { kind: "stale", summary: sum, usingDmesh: false, reason: `stale: glb_sha256 mismatch (${sum.mesh_set})` };
         continue;
       }
       if (sum.display_mesh && this.isDeformedPart(p)) {
         this._restorePart(p);
-        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._noField(p);
         this._state[p.node] = {
           kind: "refused",
           summary: sum,
@@ -1231,7 +1244,7 @@ export class FEStressView {
       if (fd && sum.display_mesh && this.data.get(sum.id) !== fd) this.data.set(sum.id, fd);
       if (!fd) {
         this._restorePart(p);
-        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._noField(p);
         this.ensureFieldData(sum, { level, priority: true });
         this._state[p.node] = { kind: "loading", summary: sum, usingDmesh: false };
         continue;
@@ -1249,7 +1262,7 @@ export class FEStressView {
       const nVerts = geom.attributes.position.count;
       if (nVerts !== fd.u.length) {
         this._restorePart(p);
-        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._noField(p);
         this._state[p.node] = {
           kind: "stale",
           summary: sum,
@@ -1269,7 +1282,7 @@ export class FEStressView {
       // colour and the panel says why; never the field's baked reference or the last colour
       if ((sc.no_data === true || sc.status === "no_data")) {
         this._restorePart(p);
-        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._noField(p);
         this._state[p.node] = { kind: "refused", summary: sum, usingDmesh: false, noData: true, scaleInfo: sc, reason: sc.reason || "no data at this sample" };
         continue;
       }
