@@ -99,7 +99,9 @@ Sections 2 to 7 are in `run2/lock/`, moved there word for word on 12-18 so that 
 - Limb 30 × 5 (STR-03 pick). Bolts 190 (12-17, replaces 154), 250 and about 400 gr, complete with vanes: side by side where the task depends on the bolt, otherwise the 190 gr design case alone (12-19). NutV2 and string as built.
 - Limb root: preload squeeze, pre-squeezed TPU cushion (12-11), the 0.77 % limit on the compression face under the crown, shear ≤ 15 MPa.
 - No bigger cam bearing, HK0608 stays (12-14).
+- Twin root table: the failing grid point filled, R14 allows one bisection tick; latched 368.8 -> 368.9 N and the other moved numbers listed there (Gabriel 12-20 ~14:30 "Yes, fill it", ~14:55 "if tests become obsolete tweak them").
 - Cam floor-end re-shape (R0.5 foot + ramped floor end, string >= 1.0 mm, in CAM-FLOOR, steps for Gabriel to apply himself) and the Koyo HK0608 as the build cam bearing, SKF kept as spare (Gabriel 12-20 ~09:05, "Re-shape + Koyo").
+- Cam floor-end re-shape applied to his LeftCam + MirrorLeftCam by a worker (GAB-CAM-EDIT, CAM-FLOOR's 7 steps as written), not by Gabriel by hand (Gabriel 12-20 ~13:40, "If there's no reason have a worker do it").
 - Dry fire: one accidental dry fire with no yield and no fracture (12-03); **no resize during Run 3** (12-08); his dry-fire picks and "machinable shapes only" with his cutters (12-12, 12-13).
 - Run 3 priority: animated FE first, accuracy later (12-08); how an approximate field may enter the twin; FE colour scale (12-09); riser bodies 7075, the slot end passes with no test exemption, and the riser mirror (12-09).
 - Materials: riser bodies, all plates and the cam are 7075-T6 (12-03, 12-09, 12-14); cam machining fixtures.
@@ -143,3 +145,4 @@ Sections 2 to 7 are in `run2/lock/`, moved there word for word on 12-18 so that 
 - Sear backer bar: bought hardened HSS flat 2 x 4 mm cut to 14.8 mm, 4.05 x 2.05 mm slot with Ø1.5 corner reliefs in MidPlateV2 + mirror, StopBlock98A back made flat (Gabriel 12-20 ~09:05, "Steel bar + new slot"; SEAR-BACKER, HSS-FATIGUE, HW-LIST6).
 - Sear spring spacers: SearSpringSpacerA 5.675 -> 5.075 mm, SearSpringSpacerB 0.525 -> 0.325 mm (PETG, reprint), coil 0.2 mm along pin D so the 5.6 mm stock coil fits with its S1 leg centred on the sear (Gabriel 12-20 ~10:40, "Shorten both, centred"; in SEAR-BACKER).
 - Sear spring leg centred on the sear's +y cheek, 0.175 mm each side (one-off acceptance against the 0.2 mm rule, this leg edge only): SearSpringSpacerA 5.675 -> 4.975 mm, SearSpringSpacerB 0.525 -> 0.425 mm, coil 0.3 mm along pin D; supersedes the 10:40 lengths and 0.2 mm move (Gabriel 12-20 ~11:00, "Centre it, 0.175 each side"; in SEAR-BACKER).
+- 7075 MidPlateV2 backer slot edge: judged on average bearing, local bed-in of the 7075 at the contact edge accepted (peak reported, not rated), and T-bone reliefs in Sketch19 (end flat 2.05 mm) (Gabriel 12-20 ~17:50, "T-bone slot, judge on average (Recommended)"; HSS-FATIGUE, SLOT-TBONE).

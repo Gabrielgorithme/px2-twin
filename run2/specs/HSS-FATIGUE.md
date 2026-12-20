@@ -104,3 +104,22 @@ table, the derivation, the slot-edge table (edge assumed, densities, converged p
   sourced grade if it changes the allowable, and put it on any `needs_human` card as the buy option ("buy this strip
   instead of P42"), with the u it would give.
 - Tests: add `px2_twin/effort/test_effort.py` to what you run (queue entry updated).
+
+## Coordinator note (12-20 ~11:45, second audit)
+- **No new backer solve at all.** The 408 N stress is SEAR-BACKER's collected 702.3 MPa (key `29c80034f662362b`, finest
+  pass, nothing relaunched); its convergence is the 600 N case on the same mesh recipe (923.2 / 924.5 / 923.6 MPa,
+  -0.1 %, key `82eac70acb655e4d`) with the 408 / 600 stress ratio 0.760 = force ratio 0.759. Cite both; Job item 4's
+  "re-ask ... with the two-density check" is replaced by this. Winder time goes to the slot edge only (600 N two
+  densities, 408 N once).
+- **Effort rows:** if TWIN-SEAR-1219 merged the two BackerBar7075 rows already `"active": false` with the reason, keep
+  them as they are and only add the HSS flat rows.
+- **Sear look correction** (same file as the steel look, `px2_twin/web/3d/looks.js`): the Sear is 7075-T6 since 12-17
+  (Gabriel, all-7075; `run2/specs/FE-SEAR-1219.md`) but `^Sear(Roller)?$` shows it in `steel4140`. Split the rule: `Sear`
+  takes the existing `al7075` look, `SearRoller` keeps `steel4140`. A correction where the twin shows something wrong
+  (DESIGN_LOCK, twin-look lock exceptions), no new colour or element. `px2_twin/web/3d/ws_v/a/test_va_look.py` pins
+  `"Sear": "steel4140"`: update that one expected value to `"al7075"` (housekeeping, Gabriel 12-12 "You can change stuff
+  like that if it doesn't change the safety/intent of the project", quoted in a comment beside it and in the commit;
+  the reference follows the CAD's material), old -> new in the handoff. Nothing else in that test changes. The latch
+  sim's `sear_material_name` "4140 steel" (drift KNOWN_RED) is not yours: listed for the next phase.
+- Tests: add `px2_twin/web/3d/ws_v/a/test_va_look.py` and `px2_twin/web/3d/test_perf.py` to what you run (queue entry
+  updated).

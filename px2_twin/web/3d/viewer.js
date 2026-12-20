@@ -15,7 +15,7 @@ import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
 import { FEMeshView } from "./fe_mesh.js"; // VIEW-MESH
 import { LimbRootView } from "./fe_limb_root.js"; // LIMB-ROOT-TWIN
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
-import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH, v1Frame } from "./cycle.js";
+import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH, v1Frame, kinematicOnly } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
 import { limbCrownOffset } from "./animate.js"; // MAINRED-ANIM: the limb check follows CAD-TOUCH's drawn offset
@@ -327,9 +327,12 @@ async function loadGeometry() {
   S.manifest = await (await fetch(`${base}parts.json`)).json();
   loadCard.step("mesh", `Loading the CAD parts (${S.manifest.n_parts} parts, mesh set ${id})`);
   const gltf = await new GLTFLoader().loadAsync(`${base}px2.glb`, (e) => {
-    if (e.total) {
+    // the server gzips the glb: e.total is the compressed size, e.loaded counts unpacked bytes (read "8.7 of 4.1 MB")
+    if (e.total && e.loaded <= e.total) {
       loadCard.step("mesh", `Loading the CAD parts: ${(e.loaded / 1e6).toFixed(1)} of ${(e.total / 1e6).toFixed(1)} MB`);
       loadCard.bar(e.loaded / e.total);
+    } else if (e.loaded) {
+      loadCard.step("mesh", `Loading the CAD parts: ${(e.loaded / 1e6).toFixed(1)} MB`);
     }
   });
   loadCard.bar(null);
@@ -429,6 +432,17 @@ async function useDisplayDrivers(id) {
     S.anim.driveBySimAngle("trigger", TRIGGER_REF_DEG,
       `turned by the simulated trigger angle (payload poses.trigger, the trigger section's channel) about the trigger pivot; CAD body as exported at ${TRIGGER_REF_DEG} deg. ` +
       `Its outline is the CAD's, not the sim profile (they differ by up to ${tr.residual_mm ?? 1.57} mm outside the latch zone, TWIN-13). Part map: ${tr.reason || "animated: false"}`);
+  }
+  // TOY-ACC rework (Gabriel 12-20 ~17:20, "sear doesn't animate"): a map that leaves the sear static (12-17 and 12-20
+  // exports: the contract outline's worst vertex 0.729 mm off the mesh's Sear+SearRoller, rms 0.26 mm, over the map's
+  // 0.5 mm) still turns it, the same way as the trigger: by the payload's poses.sear about the contract pivot. The
+  // reference is the map's own fitted angle (cad_pose.angle_deg: the contract angle at which the exported body lies).
+  const se = S.partmap.parts?.sear;
+  if (se && se.animated !== true && Number.isFinite(se.cad_pose?.angle_deg)) {
+    const ref = se.cad_pose.angle_deg;
+    S.anim.driveBySimAngle("sear", ref,
+      `turned by the simulated sear angle (payload poses.sear) about the sear pivot; CAD body as exported at ${ref} deg (the part map's fit). ` +
+      `Its outline is the CAD's, not the sim profile (rms ${se.reference_points?.at(-1)?.rms_mm ?? "?"} mm, worst ${se.residual_mm} mm). Part map: ${se.reason || "animated: false"}`);
   }
   S.swivelRule = null;
   try {
@@ -1387,8 +1401,9 @@ function renderBands() {
       z.dataset.seg = `${b.key}.${g.name}`;
       z.style.left = `${g.u0 * 100}%`;
       z.style.width = `${(g.u1 - g.u0) * 100}%`;
-      z.title = `${b.key}.${g.name}: no simulation. ${g.description}`;
-      z.textContent = "no simulation";
+      const kin = kinematicOnly(b.key, g.name);
+      z.title = `${b.key}.${g.name}: ${kin || "no simulation"}. ${g.description}`;
+      z.textContent = kin ? "kinematic only" : "no simulation"; // short: the band is narrow (full words in the title)
       bar.appendChild(z);
     }
   }
@@ -1732,8 +1747,10 @@ function renderReadoutV1(band, frame) {
     fs.push(`<span class="sc vo" data-f="${f.key}" title="${esc(`${f.reason}. ${f.note}`)}"><i>${f.key}</i> <b class="v">${fmtV(f.N, "N")}</b> ${provChip(f.prov)}${notSim(f.basis)} <span class="muted">(no arrow: value only)</span></span>`);
   }
   const sims = frame.sources.map((x) => `<span class="mono">${x}</span> ${auditBadge(c, x)}`).join(" ");
+  const kin = frame.simulated ? null : kinematicOnly(frame.phase ?? frame.key, frame.segment);
   const nos = frame.simulated
     ? ""
+    : kin ? ` <span class="badge warn">${kin}</span> <span class="muted">no load model: motion from the mechanism geometry; ${esc(frame.basis_note)}</span>`
     : ` <span class="badge warn">no simulation</span> <span class="badge assumed">ASSUMED · not simulated</span> <span class="muted">${esc(frame.basis_note)}</span>`;
   const bases = [...Object.values(frame.polyBasis), ...Object.values(frame.pointBasis), ...Object.values(frame.scalars).map((x) => x.basis), ...frame.forces.map((f) => f.basis)];
   const dn = [];
@@ -2339,13 +2356,13 @@ async function selftestV1(res) {
     differ.every((k) => r1.scalars[k].value === A.scalars[k].value && r2.scalars[k].value === B.scalars[k].value) &&
     blend1 > 0.3 && blend1 < 0.5 && nock1 > Math.min(nockA, nockB) && nock1 < Math.max(nockA, nockB);
 
-  // 3. unsimulated segments say "no simulation", on the read-out and on the timeline
+  // 3. unsimulated segments say "no simulation" (or "unloaded, kinematic only"), on the read-out and on the timeline
   v.nosim = P.segments.filter((g) => !g.simulated).map((g) => {
     const i = fr.findIndex((f) => f.phase === g.phase && f.segment === g.name);
     setSample(i);
     const t = $("tl-readout").innerText;
     const z = document.querySelector(`#tl-bands .nosim-seg[data-seg="${g.phase}.${g.name}"]`);
-    return { seg: `${g.phase}.${g.name}`, i, says: /no simulation/.test(t), chips_simulated: $("tl-readout").querySelectorAll(".prov-simulated").length, band: !!z && /no simulation/.test(z.textContent) };
+    return { seg: `${g.phase}.${g.name}`, i, says: /no simulation|kinematic only/.test(t), chips_simulated: $("tl-readout").querySelectorAll(".prov-simulated").length, band: !!z && /no simulation|kinematic only/.test(z.textContent) };
   });
   v.nosim_ok = v.nosim.length >= 3 && v.nosim.every((x) => x.i >= 0 && x.says && x.chips_simulated === 0 && x.band);
   setSample(drawI[5]);

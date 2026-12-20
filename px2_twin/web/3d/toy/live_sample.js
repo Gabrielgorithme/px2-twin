@@ -53,6 +53,7 @@ export class LiveSample {
     s.scalars.lever_joint_z_B = { value: 0, unit: "mm", source: SRC_STRAIGHT, provenance: "assumed", basis: "derived" };
     s.scalars.rear_pin_x_B = { value: 0, unit: "mm", source: SRC_STRAIGHT, provenance: "assumed", basis: "derived" };
     this.sample = s;
+    this._rest = base; // TOY-ACC: the rest sample, whose bow scalars the brace state shows (setBow(null))
     // TOY-PERF: bowSerial changes whenever setBow writes the bow (limbs, cams, string, cables): the Animator redraws the
     // bow's shapes only then
     this.payload = { samples: [s], live: true, bowSerial: 0 };
@@ -135,7 +136,14 @@ LiveSample.prototype.setBow = function setBow(row) {
     for (const id of ["cam_left", "cam_right", "limb_tip_left", "limb_tip_right"]) s.poses[id] = JSON.parse(JSON.stringify(b.poses[id]));
     for (const k of Object.keys(s.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) delete s.shapes[k];
     for (const k of Object.keys(b.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) s.shapes[k] = JSON.parse(JSON.stringify(b.shapes[k]));
-    for (const [k] of BOW_SCALARS) if (b.scalars[k]) s.scalars[k] = JSON.parse(JSON.stringify(b.scalars[k]));
+    // TOY-ACC: the bow's scalars at brace are the rest sample's own (draw_force at brace); one the rest sample does not
+    // carry is removed. Before, only those of the copy made at initBow were restored, and that copy carries none, so
+    // after a cocking the latched bow's Tp, Ts, limb stress and draw stayed in the sample with the string at brace.
+    const rs = this._rest?.scalars || b.scalars;
+    for (const [k] of BOW_SCALARS) {
+      if (rs[k]) s.scalars[k] = JSON.parse(JSON.stringify(rs[k]));
+      else delete s.scalars[k];
+    }
     s.scalars.string_force_N = { value: 0, unit: "N", source: "string at brace, off the hooks (stow range)", provenance: "simulated", basis: "derived" };
     s.string_holder = "brace";
     return;
@@ -252,7 +260,10 @@ LiveSample.prototype.setLatch = function setLatch(v, { holder, hoPhase, tmm, src
   else delete sc.latch_t_mm;
   if (v.F_nut_N !== undefined && hoPhase) {
     sc.string_handover_phase = { value: hoPhase, source: HO_SRC, provenance: "simulated", basis: "derived" };
-    sc.string_on_carriage_N = { value: v.F_carriage_N ?? 0, unit: "N", source: HO_SRC, provenance: "simulated", basis: "derived" };
+    // TOY-ACC: F_carriage_N null is latch_state's "the cocking pack's hooks force" (the closing direction, at the rear
+    // stop with the sear just in): the whole string is on the hooks, the string force setBow wrote (was 0 N here)
+    const fc = v.F_carriage_N ?? (hoPhase === "carriage" ? sc.string_force_N?.value ?? 0 : 0);
+    sc.string_on_carriage_N = { value: fc, unit: "N", source: v.F_carriage_N === null ? `${HO_SRC}; the hooks force (cocking pack) while closing` : HO_SRC, provenance: "simulated", basis: "derived" };
     sc.string_on_nut_N = { value: v.F_nut_N, unit: "N", source: HO_SRC, provenance: "simulated", basis: "derived" };
   } else {
     delete sc.string_handover_phase;

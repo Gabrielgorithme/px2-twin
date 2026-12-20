@@ -267,10 +267,48 @@ if (params.get("perf") === "1") {
     },
   };
 }
+// Gabriel 12-20 ~17:25: no cut-away / hidden-parts notice; the Trigger button is the toggle. Once the cut-away or any
+// other means hides a part, it reads "Show all"; a click then shows every part again and gives back "Trigger".
+let baseHidden = null;
+function hiddenNow() {
+  const S = window.PX2V?.S;
+  if (!S?.parts) return false;
+  baseHidden ||= new Set(S.parts.filter((p) => !p.mesh.visible).map((p) => p.node)); // hidden by the page itself at load
+  return S.parts.some((p) => !p.mesh.visible && !baseHidden.has(p.node));
+}
+function showAll() {
+  const V = window.PX2V, S = V.S;
+  for (const p of S.parts) if (!p.mesh.visible && !baseHidden.has(p.node)) V.setPartVisible(p, true);
+  S.cutaway = null;
+  document.querySelectorAll("[data-cam]").forEach((x) => x.classList.remove("on"));
+  document.querySelectorAll("#tree li[data-node]").forEach((li) => { const cb = li.querySelector("input"), p = S.byNode[li.dataset.node]; if (cb && p) cb.checked = p.mesh.visible; });
+  V.requestDraw?.();
+}
+function setupShowAll() {
+  const b = camBtn("trigger");
+  if (!b) return;
+  const label = b.textContent, title = b.title;
+  const sync = () => {
+    const h = hiddenNow();
+    b.textContent = h ? "Show all" : label;
+    b.title = h ? "show every part again" : title;
+    b.dataset.showAll = h ? "1" : "";
+  };
+  b.addEventListener("click", (e) => {
+    if (b.dataset.showAll !== "1" || !e.isTrusted) return; // a scripted click (camGo) still means the close-up
+    e.stopImmediatePropagation();
+    showAll();
+    sync();
+  }, true);
+  setInterval(sync, 300);
+  sync();
+}
+
 async function boot() {
   for (let k = 0; k < 1200 && !(window.PX2V?.ready && body.dataset.wsReady === "1"); k++) await new Promise((r) => setTimeout(r, 50));
   relayout();
   requestAnimationFrame(tick);
+  setupShowAll();
   if (params.has("focus")) {
     const p = $(params.get("focus"));
     if (p && p.classList.contains("va-p")) focusPanel(p);

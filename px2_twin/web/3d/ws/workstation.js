@@ -11,6 +11,7 @@ import { renderEnergy, renderMatrix, markShotEstimate } from "./panels.js";
 import { Record } from "./record.js";
 import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND, EFFORT_BANDS } from "../effort.js";
 import { stringRun } from "../animate.js";
+import { kinematicOnly } from "../cycle.js";
 import { decorateLegend } from "../fe_accuracy.js"; // VIEW-BLACK
 
 const params = new URLSearchParams(location.search);
@@ -72,12 +73,14 @@ async function getJSON(url, opts) {
 
 function thresholds() {
   const c = (id) => (W.extra.checks || []).find((x) => x.id === id);
-  const lim = (id, fmtv, unit) => {
+  const lim = (id, fmtv, unit, word = "limit") => {
     const k = c(id);
-    return k && typeof k.limit === "number" ? { y: k.limit, label: `limit ${fmtv(k.limit)} ${unit}`, check: id } : null;
+    return k && typeof k.limit === "number" ? { y: k.limit, label: `${word} ${fmtv(k.limit)} ${unit}`, check: id } : null;
   };
   return {
-    hand: lim("hand_force_target", (v) => fmt(v, 0), "N"),
+    // Gabriel 12-20: the hand line is the design target (check hand_force_target), not the 150 N fail limit
+    // (LimitsSpec.hand_force_limit_N) Play's gauge shows: say "target" so the two numbers don't read as one limit
+    hand: lim("hand_force_target", (v) => fmt(v, 0), "N", "target"),
     strain: lim("limb_strain_target", (v) => fmt(v, 2), "%"),
     finger: lim("latch_trigger_pull", (v) => fmt(v, 0), "N"),
   };
@@ -86,7 +89,7 @@ function thresholds() {
 // ------------------------------------------------------------------ strip: time-stacked traces sharing the timeline
 function bandsOf(P) {
   // TWIN-RING: the ring-down past BAL-03's audited end gets its own band label
-  return (P.segments || []).map((s) => ({ x0: s.u0, x1: s.u1, label: s.simulated ? (s.name === "ring_down" ? "ring-down" : PHASE_LABEL[s.phase] || s.phase) : "no sim", unsim: !s.simulated }))
+  return (P.segments || []).map((s) => ({ x0: s.u0, x1: s.u1, label: s.simulated ? (s.name === "ring_down" ? "ring-down" : PHASE_LABEL[s.phase] || s.phase) : kinematicOnly(s.phase, s.name) ? "kinematic" : "no sim", unsim: !s.simulated }))
     .reduce((a, b) => {
       const last = a[a.length - 1];
       if (last && last.label === b.label && last.unsim === b.unsim) last.x1 = b.x1;
@@ -224,7 +227,8 @@ function renderContour(i) {
     const entry = fe.activeEntry(i, W.P);
     const sum = entry?.summary;
     const frameSig = `fe|${W.payloadGen}|${fe.caseOverride}|${fe.scaleMode}|${!!fe.scales}|${fe.data?.size ?? 0}|${BANDS}`;
-    const structSig = `${frameSig}|${sum?.id || ""}|${!!sum?.stale}`;
+    const interp = Object.values(fe.state || {}).some((s) => s?.scaleInfo?.interpolated); // LATCH-FILL legend line
+    const structSig = `${frameSig}|${sum?.id || ""}|${!!sum?.stale}|${interp}`;
     if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "fe") {
       const fieldOnly = W._contourRefs?.mode === "fe" && W.lastContourFrameSig === frameSig;
       W.lastContourStructSig = structSig;
@@ -430,7 +434,7 @@ function renderReadouts(i) {
   if (!el || i === null) return;
   const s = W.P.samples[i];
   el.innerHTML = RO.map(([k, lab]) => {
-    if (k === "phase") return `<div class="ro ph"><span class="k">${lab}</span><span class="v">${PHASE_LABEL[s.phase] || s.phase}</span><span class="u">${s.simulated ? "simulated" : "not simulated"}</span></div>`;
+    if (k === "phase") return `<div class="ro ph"><span class="k">${lab}</span><span class="v">${PHASE_LABEL[s.phase] || s.phase}</span><span class="u">${s.simulated ? "simulated" : kinematicOnly(s.phase, s.segment) || "not simulated"}</span></div>`;
     const r = sampleValue(W.P, i, k);
     let val = r ? r.value : null;
     let unit = CHANNELS[k][2];

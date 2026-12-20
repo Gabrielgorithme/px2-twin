@@ -1,0 +1,46 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "camfloor_ramp_shot_p0": {
+   "slot": "camfloor_ramp_shot_p0",
+   "key": "6a0b112841158517",
+   "name": "camfloor_ramp_shot_p0",
+   "where": "winder",
+   "peak_vm": 331.5054825904107,
+   "peak_at": [
+    -65.34441137632253,
+    70.04060423636608,
+    23.917207
+   ],
+   "u": 0.6590566254282518,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.026461339660972565,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T12:20:54"
+  },
+  "camfloor_ramp_shot_p1": {
+   "slot": "camfloor_ramp_shot_p1",
+   "key": "672746f6689d7885",
+   "name": "camfloor_ramp_shot_p1",
+   "where": "winder",
+   "peak_vm": 335.93841379280445,
+   "peak_at": [
+    -65.34556386023637,
+    70.04786754620628,
+    23.917207
+   ],
+   "u": 0.6678696099260526,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.026841499173171954,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T12:28:09"
+  }
+ }
+}

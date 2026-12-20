@@ -31,11 +31,20 @@ export function besidePoint(el, host, xy, dx, dy) {
   const w = el.offsetWidth, h = el.offsetHeight;
   const W = host?.clientWidth || 0, H = host?.clientHeight || 0;
   let x = xy[0] + dx, y = xy[1] + dy;
+  // Gabriel 12-20 (1920x1080): on the one-canvas page the stage runs under the side rails and the top bar; keep the
+  // tooltip in the free middle so it never sits behind a panel
+  let x0 = 0, x1 = W, y0 = 0;
+  const hr = host?.getBoundingClientRect?.();
+  const L = document.getElementById("va-left"), R = document.getElementById("va-right"), T = document.querySelector(".va-top");
+  if (hr && L?.offsetWidth) x0 = Math.max(x0, L.getBoundingClientRect().right - hr.left + 6);
+  if (hr && R?.offsetWidth) x1 = Math.min(x1, R.getBoundingClientRect().left - hr.left - 6);
+  if (hr && T?.offsetHeight) y0 = Math.max(y0, T.getBoundingClientRect().bottom - hr.top + 4);
+  if (x1 - x0 < w) { x0 = 0; x1 = W; }
   if (W && w) {
-    if (x + w > W) x = xy[0] - Math.abs(dx) - w; // the other side of the point
-    x = Math.max(0, Math.min(W - w, x));
+    if (x + w > x1) x = xy[0] - Math.abs(dx) - w; // the other side of the point
+    x = Math.max(x0, Math.min(x1 - w, x));
   }
-  if (H && h) y = Math.max(0, Math.min(H - h, y));
+  if (H && h) y = Math.max(Math.min(y0, H - h), Math.min(H - h, y));
   return [Math.round(x), Math.round(y)];
 }
 

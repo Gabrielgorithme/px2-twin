@@ -8,12 +8,19 @@ the coordinator and never run, no guard, threshold or test weakened).
 - **Held until Gabriel's cam edit after CAM-FLOOR; one resync covers SEAR-BACKER + his cam edit.** Resyncing twice
   (once now for SEAR-BACKER, once after the cam) would bake every field twice on a mesh set that is stale an hour later.
 - How it is held: `QUEUE.json` has no held flag (holds live in `state.json` through `run2.py hold`), so the task depends
-  on the placeholder **GAB-CAM-EDIT** (`mode: manual`, after CAM-FLOOR: Gabriel edits LeftCam and MirrorLeftCam from
-  CAM-FLOOR's steps). The coordinator clears it with `run2.py done GAB-CAM-EDIT` once Gabriel says the cam edit is
-  saved, or once he decides the cam stays as it is (then the resync covers SEAR-BACKER alone; say so in the handoff).
-  Nothing else releases this task.
+  on **GAB-CAM-EDIT** (after CAM-FLOOR). Until 12-20 ~13:40 it was a manual placeholder for Gabriel's own edit; Gabriel
+  then handed the edit to a worker ("If there's no reason have a worker do it", `run2/lock/2_build.md`), so it is now a
+  `needs_sw` worker task (`run2/specs/GAB-CAM-EDIT.md`) that saves LeftCam and MirrorLeftCam from CAM-FLOOR's steps and
+  writes their cad_sync commands. This task starts when it has merged; read its handoff and snapshot for "the cam save"
+  below. If it parks and the cam ends up unchanged, the coordinator marks it done and the resync covers SEAR-BACKER
+  alone (say so in the handoff).
 - It also waits for SEAR-BACKER, FE-PLATES-1219 and HSS-FATIGUE to merge: it removes the TEMPORARY flags they leave,
   and if HSS-FATIGUE ends with a slot geometry fix Gabriel approves and a CAD task applies, that save is covered here too.
+- **Also depends on SLOT-TBONE (coordinator 12-20 ~17:55).** Gabriel took HSS-FATIGUE's slot fix ("T-bone slot, judge on
+  average (Recommended)", 12-20 ~17:50): SLOT-TBONE (`run2/specs/SLOT-TBONE.md`) saves the T-bone reliefs in
+  SliderBody_MidPlateV2 Sketch19 (mirror following) and writes their cad_sync commands. This resync covers that save:
+  read its handoff and snapshot with the cam save, and re-solve both MidPlateV2 on the T-bone slot. The slot edge is
+  judged on average bearing (DESIGN_LOCK, 12-20 ~17:50); the peak is reported, not rated.
 - It belongs to the next phase, not to tonight's cut list.
 
 ## Why (evidence, 12-20 ~11:00)
@@ -73,3 +80,17 @@ the coordinator and never run, no guard, threshold or test weakened).
 ## Note
 If the live run has CAD-RESYNC-AUTO's hook by the time SEAR-BACKER merges (it had none on 12-20: the patch waits for a
 restart) and it queues its own `CAD-RESYNC-SEAR-BACKER`, the coordinator removes that one: this task covers SEAR-BACKER.
+
+## Coordinator note (12-20 ~11:45, second audit)
+- **The twin's 98A block inputs** (TWIN-SEAR-1219, `docs/twin/TWIN-SEAR-1219/sear_inputs.py` ->
+  `data/twin/builds/p2_sized_sear_stop.json`): Play's stop law uses W 8.1 mm (the drawn block length) and I2 58.009 mm²
+  (the drawn stepped block profile). As assembled the block covers the lug over 7.85 mm (`docs/handoffs/SEAR-ASM.md`,
+  block against the -y MidPlateV2 face), and SEAR-BACKER flattened the block's back. Re-derive W (loaded overlap) and I2
+  from the saved StopBlock98A and A. Slider on your read, regenerate the inputs file with its script, let the packs
+  re-bake through their own builders, and give the release-replay rows old -> new (display rows; the judged stop rows
+  stay SEAR-CAD's / SEAR-MARGIN's).
+- **Re-measure coil to trigger sweep** on your read (SEAR-MARGIN: 0.172 mm on today's environment files, rule 0.2; SEAR-CAD
+  read 0.235 on 12-19), with the coil where SEAR-BACKER put it (0.3 mm along pin D) and the trigger's real y extent. Still
+  under 0.2: say so first in the handoff; the coordinator decides or asks Gabriel.
+- **cad_stale at the end:** TWIN-MESH-1220 leaves `data/meshes/px2_2026-12-20` stale on purpose (not pinned), owner this
+  task: your new set supersedes it (`superseded_by` on its row, as TWIN-MESH-1220 did for 12-17).

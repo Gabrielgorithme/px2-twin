@@ -116,10 +116,11 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         assert abs(chk["area_diff_lite_pct"]) < 0.5
         ent = next(e for e in twin.manifest_entries() if e["part"] == "SliderBody_MidPlateV2#1")
         if ent.get("allow_cad_mismatch") and ent.get("cad_mismatch_regions"):
-            # TEMPORARY (TWIN-MESH-1220, coordinator's approval in its spec; FE-PLATES-1219 removes it): solved on the
-            # plate before pin D moved; the corners at the moved hole are reported, every other corner keeps 0.1 mm
-            assert "FE-PLATES-1219" in ent["cad_mismatch_note"]
-            assert "TEMPORARY until FE-PLATES-1219" in ent["accuracy"]["note"]
+            # TEMPORARY (TWIN-MESH-1220, coordinator's approval in its spec; owner CAD-RESYNC-1220 since FE-PLATES-1219,
+            # coordinator 12-20 option B; CAD-RESYNC-1220 removes it): solved on the plate before pin D moved and the
+            # slot changed; the corners at the moved hole are reported, every other corner keeps 0.1 mm
+            assert "CAD-RESYNC-1220" in ent["cad_mismatch_note"]
+            assert "TEMPORARY until CAD-RESYNC-1220" in ent["accuracy"]["note"]
             assert chk["cad_mismatch_regions"]["max_corner_outside_regions_mm"] <= 0.1
         else:
             assert chk["max_corner_to_twin_mm"] <= 0.1

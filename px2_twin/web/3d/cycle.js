@@ -53,6 +53,12 @@ export const V1_READS = {
 };
 // V1_READS-END
 
+// Gabriel 12-20 ("no simulation during stowing needs to be fixed"): the return stroke has no load model, but its motion
+// is mechanism geometry: the carriage on its straight slot, lever and midarm by closure, the string held on the nut. It
+// is labelled what it is, "unloaded, kinematic only", not "no simulation" (and no force is read into it).
+export const KINEMATIC_ONLY = { "stow.return_cocked": "unloaded, kinematic only" };
+export const kinematicOnly = (phase, seg) => KINEMATIC_ONLY[`${phase}.${seg}`] || null;
+
 export const PHASES = [
   { key: "return", label: "Return" },
   { key: "catch", label: "Catch" },

@@ -214,13 +214,18 @@ def test_fe_field_demo_export():
         assert len(vm) == len(u) == m["n_vertices"] == len(twin.part_mesh(m["part"], m["mesh_set"], merged=False).vertices)
         assert abs(float(vm.max()) / m["part_max"]["vm_MPa"] - 1) < 2e-3
         c = m["check"]
-        assert c["n_matching_points"] >= (1 if (m["part"], m["load_case"]) in approx else 20)
-        assert c["max_rel_diff_pct"] <= 5.0
         if c.get("cad_glb_mismatch"):
+            # A field shown on a reshaped part (cad_glb_mismatch, approved TEMPORARY per field, e.g. the sear until
+            # FE-SEAR-1219 re-solves it) has no FE node coinciding with a display vertex: 0 matching points and no
+            # rel-diff by construction. Its own check is the one below (vertex-to-FE distance, surface coverage, peak
+            # value). Obsolete-test tweak, no limit changed (Gabriel 12-20 ~14:55: "if tests become obsolete tweak them").
             assert c.get("cad_glb_mismatch_note")
             assert c["median_vertex_to_fe_mm"] <= 0.25 and c.get("n_surface_points", 0) >= 500
-        else:
-            assert c["peak_within_one_element"] and c["peak_value_within_5pct"]
+            assert c["peak_value_within_5pct"]
+            continue
+        assert c["n_matching_points"] >= (1 if (m["part"], m["load_case"]) in approx else 20)
+        assert c["max_rel_diff_pct"] <= 5.0
+        assert c["peak_within_one_element"] and c["peak_value_within_5pct"]
 
 
 def test_cylindrical_hold_lame():

@@ -1519,8 +1519,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     (d / f"{name}.vm.f16").write_bytes(vmv.astype("<f2").tobytes())
     (d / f"{name}.u.f16").write_bytes(uv.astype("<f2").tobytes())
 
-    # TWIN-MESH-1220 (TEMPORARY, FE-PLATES-1219 removes it): a flagged field that declares where its part changed
-    # (cad_mismatch_regions, already placed for this target) keeps its display mesh; the moving plates need it
+    # TWIN-MESH-1220 (TEMPORARY, owner CAD-RESYNC-1220 since FE-PLATES-1219, coordinator 12-20 option B; CAD-RESYNC-1220
+    # removes it): a flagged field that declares where its part changed (cad_mismatch_regions, already placed for this
+    # target) keeps its display mesh; the moving MidPlateV2 needs it
     want_dmesh = bool(display_mesh) and (sym_y is None) and (not allow_cad_mismatch or bool(cad_mismatch_regions))
     dm = None
     dm_json_file = None

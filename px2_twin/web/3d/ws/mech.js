@@ -550,12 +550,15 @@ export class LinkageSection extends Section2D {
 // TWIN-UI4-A: the mark of a held drawing (a pose of another sample), amber like the other held values
 function heldBadge(sec, j, what = "cams") {
   const g = sec.g;
-  const t = `held: ${what} at s. ${j + 1}, the nearest with a cam pose (none here)`;
+  // Gabriel 12-20 (overlaps at 1920x1080): short, top-right, clear of the panel's own button (top-left); the full words
+  // stay in the footer / tooltip of the view
+  const t = `held: ${what === "cams" ? "pose" : "poses"} of s. ${j + 1}`;
   g.font = SANS_S;
   const w = g.measureText(t).width;
-  g.fillStyle = "rgba(255,255,255,0.95)"; g.fillRect(8, 8, w + 14, 17);
-  g.fillStyle = "#a86500"; g.fillRect(8, 8, 3, 17);
-  sec.text(t, 15, 20, { col: "#a86500", font: SANS_S });
+  const x = Math.max(8, (sec.w || 0) - w - 22);
+  g.fillStyle = "rgba(255,255,255,0.95)"; g.fillRect(x, 8, w + 14, 17);
+  g.fillStyle = "#a86500"; g.fillRect(x, 8, 3, 17);
+  sec.text(t, x + 7, 20, { col: "#a86500", font: SANS_S });
 }
 
 // ---------------------------------------------------------------- TWIN-UI4-A: the whole bow from above (XY)

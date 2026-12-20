@@ -29,6 +29,7 @@ import ast
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import datetime as dt
 import glob
+import hashlib
 import json
 import os
 import re
@@ -72,6 +73,7 @@ MERGE_WAIT: dict[str, dict] = {}    # audited tasks whose thread waits for the m
 MERGE_WAIT_LOCK = threading.Lock()
 MERGE_NOW: dict = {}                # the train in the merge worktree right now, for live.json
 MERGE_FRONT: list[str] = []         # tasks put off by a train ("waits for the next train"): first in the next one
+TARGETED_SKIPPED: set[str] = set()  # tasks of the train in progress whose targeted run at merge was skipped (same base)
 PREWARM: dict = {}                  # post-merge twin pre-warm: {"running": sha, "next": main's newest sha after it}
 PREWARM_LOCK = threading.Lock()
 PREWARM_STOP = threading.Event()    # set at the end of the run: a pre-warm under way is stopped
@@ -144,6 +146,10 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # A train of one task: its own targeted test files (whole files, just run in full on that commit) are
             # not run again in the affected run. LIGHT_MERGE_ALWAYS files always run (they read the audit files).
             "merge_skip_rerun_targeted": False,
+            # A task's targeted tests are not run again at merge when its builder's own run of them passed on the very
+            # tree the merge makes: branch tip unchanged since that run, main unchanged (the merge base then), the
+            # task alone on main in the train (Gabriel 12-20 ~12:35). The affected run still runs.
+            "merge_skip_same_base_targeted": True,
             # A branch that adds a CAD snapshot or export pack also gets these tests before audit (they failed at
             # merge three times in the week, after an audit and a merge wait).
             "cad_snapshot_tests": ["tests/test_drift.py", "tests/test_drift_classification.py"],
@@ -2629,6 +2635,61 @@ def with_cad_tests(settings: dict, wt: str, branch: str, tests: str) -> str:
     return " ".join([*(tests or "").split(), *add])
 
 
+def cad_fingerprint(settings: dict) -> str:
+    """SHA-256 of (path, size, mtime_ns) of every SolidWorks file in Gabriel's CAD folder (`cad_dir`, outside git;
+    lock files, `_backups` and `_archive` left out). About 0.05 s for ~200 files. "" when there is no CAD folder."""
+    root = settings.get("cad_dir") or ""
+    if not root or not os.path.isdir(root):
+        return ""
+    h = hashlib.sha256()
+    for dp, ds, fs in os.walk(root):
+        ds[:] = sorted(x for x in ds if not x.lower().startswith(("_backups", "_archive")) and not x.startswith("."))
+        for fn in sorted(fs):
+            if fn.lower().rsplit(".", 1)[-1].startswith("sld") and not fn.startswith("~$"):
+                fp = os.path.join(dp, fn)
+                try:
+                    stt = os.stat(fp)
+                except OSError:
+                    continue
+                h.update(f"{os.path.relpath(fp, root)}|{stt.st_size}|{stt.st_mtime_ns}\n".encode("utf-8"))
+    return h.hexdigest()
+
+
+def targeted_pass_record(wt: str, tests: str, cad: str = "") -> dict:
+    """What a builder's passing targeted run was run on, for merge_skip_same_base_targeted: the worktree's commit,
+    its merge base with main, the test list and the CAD fingerprint (`cad_fingerprint`: Gabriel's CAD is outside
+    git, a CAD-editing task can change it while main stays put). {} when the worktree has uncommitted files (not
+    what is on the branch)."""
+    if dirty(wt):
+        return {}
+    tip = git_out(wt, "rev-parse", "HEAD")[1].strip()
+    rc, base = git_out(wt, "merge-base", "main", "HEAD")
+    if rc != 0 or not tip or not base.strip():
+        return {}
+    return {"tip": tip, "base": base.strip(), "tests": tests or "", "wt": os.path.basename(os.path.normpath(wt)),
+            "cad": cad, "t": now_iso()}
+
+
+def same_base_targeted(settings: dict, ts: dict, tests: str, before: str) -> str:
+    """The log line when a task's targeted tests need not run again at merge, else "". Only when the builder's last
+    targeted run passed (load-sensitive retries included: run_targeted calls those a pass) on the branch's present
+    tip, with every test of `tests` in it, its merge base with main was main's present HEAD, and the merge worktree
+    sits on that same HEAD (no task under this one), and Gabriel's CAD folder is as it was at that run (same
+    `cad_fingerprint`; a record without one never skips): the merge commit's tree is then the tree that passed."""
+    rec = ts.get("targeted_pass") or {}
+    if not settings.get("merge_skip_same_base_targeted") or not rec.get("tip") or not rec.get("base"):
+        return ""
+    main_head = git_out(MAIN, "rev-parse", "main")[1].strip()
+    tip = git_out(MAIN, "rev-parse", ts["branch"])[1].strip()
+    if not (rec["base"] == main_head == before.strip() and tip == rec["tip"]):
+        return ""
+    if not set((tests or "").split()) <= set(str(rec.get("tests") or "").split()):
+        return ""
+    if rec.get("cad") is None or rec["cad"] != cad_fingerprint(settings):
+        return ""
+    return f"targeted tests in merge: skipped, passed in {rec.get('wt') or '?'} on main {main_head[:8]} (unchanged)"
+
+
 def protected_touched(settings: dict, branch: str) -> list[str]:
     _, out = git_out(MAIN, "diff", "--name-only", f"main...{branch}")
     prot = tuple(settings["protected_paths"])
@@ -3086,7 +3147,13 @@ def train_join(settings: dict, st: dict, task: dict, alone: bool) -> str:
                         rework_notes="Merge conflict with main in:\n" + files + "\nRun `git merge main` on your branch, "
                         "resolve keeping both sides' intent, rerun the targeted tests, commit.")
         return "settled"
-    res, _, tail = run_targeted(settings, MERGE_WT, task.get("tests", ""), settings["targeted_timeout_s"])
+    skip_line = same_base_targeted(settings, ts, task.get("tests", ""), before) if alone else ""
+    if skip_line:
+        say(skip_line)
+        TARGETED_SKIPPED.add(tid)
+        res, tail = "pass", skip_line
+    else:
+        res, _, tail = run_targeted(settings, MERGE_WT, task.get("tests", ""), settings["targeted_timeout_s"])
     if res != "pass":
         if not alone:
             say(f"merge train: {tid}'s targeted tests ({res}) on top of the tasks ahead of it; it waits for the next train")
@@ -3397,6 +3464,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
     git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
     settled: list[str] = []
     cars: list[tuple[dict, str]] = []       # (task, the commit with main and every task up to this one)
+    TARGETED_SKIPPED.clear()
     MERGE_NOW.update(train=[], waiting=[t["id"] for t in tasks], since=now_iso(), phase="merging")
     for task in tasks:
         how = train_join(settings, st, task, alone=not cars)
@@ -3445,7 +3513,8 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             tl_aff, aff_why = (None, "")
             if affected_on and not need_full:
                 tl_aff, aff_why = affected_merge_tests(MERGE_WT, [t for t, _ in cars], changes, settings)
-            if tl_aff is not None and len(cars) == 1 and settings.get("merge_skip_rerun_targeted"):
+            if (tl_aff is not None and len(cars) == 1 and settings.get("merge_skip_rerun_targeted")
+                    and cars[0][0]["id"] not in TARGETED_SKIPPED):     # not run at merge: they stay in this run
                 own = {x for x in str(cars[0][0].get("tests") or "").split() if "::" not in x} - set(LIGHT_MERGE_ALWAYS)
                 skip = [f for f in tl_aff if f in own]
                 if skip:        # just run in full on this very merge (train_join), minus the audit and facts files
@@ -3682,8 +3751,14 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     if stray:
         say(f"{tid}: {', '.join(stray)} written by the builder; put back as on main (the orchestrator writes "
             f"{settings['facts_dir']}/<ID>.md after a passed audit)")
-    tres, _, tail = run_targeted(settings, wt, with_cad_tests(settings, wt, ts["branch"], task["tests"]),
-                                 settings["targeted_timeout_s"])
+    ttests = with_cad_tests(settings, wt, ts["branch"], task["tests"])
+    trec = targeted_pass_record(wt, ttests, cad_fingerprint(settings))
+    tres, _, tail = run_targeted(settings, wt, ttests, settings["targeted_timeout_s"])
+    if (tres == "pass" and trec and git_out(wt, "rev-parse", "HEAD")[1].strip() == trec["tip"]
+            and cad_fingerprint(settings) == trec["cad"]):         # the CAD did not change during the run either
+        update_task(st, tid, targeted_pass=trec)
+    else:
+        update_task(st, tid, targeted_pass={})
     if tres == "stopped":
         return update_task(st, tid, status="rework")
     if tres != "pass":

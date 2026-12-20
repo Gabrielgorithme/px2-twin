@@ -2996,8 +2996,14 @@ def _convergence_report(a: dict, b: dict, ca: dict, cb: dict, travel_step: float
         fails.append(f"sear_break {ba} vs {bb}")
     elif ba is not None:
         rows.append(f"break {ba:.3f}/{bb:.3f} deg")
-        if not (ba - trig_step - 1e-9 < bb <= ba + 1e-9):
-            fails.append(f"sear_break {bb:.3f} deg (half step) not in ({ba - trig_step:.3f}, {ba:.3f}]")
+        # half <= full plus one tick of the break bisection (_LatchSim.BREAK_LATTICE_DEG, the solver's own
+        # resolution): Gabriel 12-20 ~14:55, "I don't understand, for me the goal is to get things realistically
+        # done, don't get hung up on a decimal approximation, if tests become obsolete tweak them" (the root-table
+        # fill moved the full-step break by one tick, 3.552734 -> 3.552490 deg; run2/lock/2_build.md)
+        tick = _LatchSim.BREAK_LATTICE_DEG
+        if not (ba - trig_step - 1e-9 < bb <= ba + tick + 1e-9):
+            fails.append(f"sear_break {bb:.6f} deg (half step) not in ({ba - trig_step:.6f}, {ba + tick:.6f}] "
+                         f"(full step + one bisection tick)")
     if (a["latchT"] is None) != (b["latchT"] is None):
         fails.append("latchT presence differs")
     elif a["latchT"] is not None and abs(a["latchT"] - b["latchT"]) > travel_step + 1e-9:

@@ -3,7 +3,7 @@
 // Rule: the page computes no stress and no allowable; it only multiplies stored u by backend-supplied scale
 // and maps u through FE_STOPS / FE_OVER_LIMIT (below).
 import * as THREE from "three";
-import { effortBands, fmtU } from "./effort.js";
+import { NO_VALUE, effortBands, fmtU } from "./effort.js";
 import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, SCALE_STOPS_255, scaleBandX, scaleColour } from "./colour_scale.js";
 import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
 import { FE_LIMB_KEY_PCT, limbFieldAt } from "./limb_load.js";
@@ -585,6 +585,31 @@ export class FEStressView {
     this.bound.delete(p.node);
   }
 
+  // LIMB-GREY (Gabriel 12-20 "why are the whole limbs this solid color except for the clamped part?"): a part with an FE
+  // field whose field is not drawn at this sample (still loading, stale, refused, no data) shows the legend's "no sim
+  // value" grey in the FE view, not its effort colour: the limbs' effort colour is one uniform red near the latch, which
+  // read as a solved stress over the whole free span beside LIMB-ROOT's real root / tip gradient. Bug fix of the
+  // default display (not a look option).
+  // The grey is a clone of the part's own material with only its colour changed (a uniform): the same shader program,
+  // so a part turning grey mid-session compiles nothing (TOY-FE counters).
+  _noField(p) {
+    const base = this.savedMats.get(p.node);
+    this._greyMats ||= new Map();
+    let g = base ? this._greyMats.get(base) : null;
+    if (!g) {
+      if (base?.isMaterial && base.color && !base.userData?.feStress) {
+        g = base.clone();
+        g.color.set(NO_VALUE);
+        if (g.emissive) g.emissive.set(0x000000);
+      } else {
+        g = this._greyMat ||= new THREE.MeshStandardMaterial({ color: NO_VALUE, metalness: 0.1, roughness: 0.7, side: THREE.DoubleSide });
+      }
+      g.userData = { ...(g.userData || {}), feNoField: true }; // never saved as the part's own material (paint below)
+      if (base) this._greyMats.set(base, g);
+    }
+    p.mesh.material = g;
+  }
+
   restoreAll() {
     this._feActive = false;
     for (const p of [...this.swapped.values()]) {
@@ -940,6 +965,18 @@ export class FEStressView {
     else setTimeout(run, 150);
   }
 
+  // LIMB-GREY (Gabriel 12-20, limbs without their field "still loading or fully bugged?"): a field fetch that failed
+  // (server busy baking, a dropped request) was only asked again by the next repaint, so a still view (Play, a paused
+  // sample) kept the part without its field for good. Now a failed load repaints itself a few seconds later (which asks
+  // again), up to 6 times per field.
+  _retryLater(key, summary) {
+    this._retries ||= new Map();
+    const n = (this._retries.get(key) || 0) + 1;
+    if (n > 6) return;
+    this._retries.set(key, n);
+    setTimeout(() => { if (this._feActive && this._state[summary.part]?.kind === "loading") this.onReady(); }, 1500 * n);
+  }
+
   ensureFieldData(summary, { level = null, priority = true } = {}) {
     if (!summary) return null;
     if (summary.display_mesh) {
@@ -992,6 +1029,7 @@ export class FEStressView {
           this.loading.delete(ck);
           this._pending.delete(ck);
           if (priority) this.priorityLoading.delete(ck);
+          if (!this._dmeshData.has(ck)) this._retryLater(ck, summary);
           if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
         });
       this._pending.set(ck, pr);
@@ -1021,6 +1059,7 @@ export class FEStressView {
         this.loading.delete(summary.id);
         this._pending.delete(summary.id);
         if (priority) this.priorityLoading.delete(summary.id);
+        if (!this.data.has(summary.id)) this._retryLater(summary.id, summary);
         if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
       });
     this._pending.set(summary.id, pr);
@@ -1114,6 +1153,25 @@ export class FEStressView {
     return this.data.get(sum.id) || null;
   }
 
+  // LATCH-FILL: the field's scale at a latch-phase sample with no data, blended between the nearest samples with data
+  // before and after the gap (by sample position); null outside the latch phase or without data on both sides.
+  latchFill(summary, payload, i) {
+    const S = payload?.samples;
+    if (!S || S[i]?.phase !== "latch" || this.scaleMode !== "live") return null;
+    const ok = (j) => { const e = this.scaleFor(summary, j); return e && !e.no_data && e.status !== "no_data" && typeof e.scale === "number" ? e : null; };
+    let a = null, b = null, ia = -1, ib = -1;
+    for (let j = i - 1; j >= Math.max(0, i - 120); j--) if ((a = ok(j))) { ia = j; break; }
+    for (let j = i + 1; j < Math.min(S.length, i + 120); j++) if ((b = ok(j))) { ib = j; break; }
+    if (!a || !b) return null;
+    const t = (i - ia) / (ib - ia);
+    const mix = (x, y) => (typeof x === "number" && typeof y === "number" ? x + (y - x) * t : t < 0.5 ? x : y);
+    const near = t < 0.5 ? a : b;
+    const w = Array.isArray(a.weights) && Array.isArray(b.weights) && a.weights.length === b.weights.length ? a.weights.map((x, k) => mix(x, b.weights[k])) : near.weights;
+    return { ...near, scale: mix(a.scale, b.scale), weights: w, u_peak_live: mix(a.u_peak_live, b.u_peak_live), no_data: false,
+      status: "interpolated", interpolated: true,
+      reason: `interpolated (latching): no sim load here, blended between samples ${ia + 1} and ${ib + 1} (display fill, Gabriel 12-20)` };
+  }
+
   scaleFor(summary, sampleIdx) {
     if (this.live) sampleIdx = 0; // TOY-FE: Play's one live sample
     if (this.scaleMode === "baked") {
@@ -1201,7 +1259,7 @@ export class FEStressView {
     const bands = feBands();
     for (const p of this.feParts) {
       if (!this.twinGeoms.has(p.node)) this.twinGeoms.set(p.node, p.mesh.geometry);
-      if (!p.mesh.material?.userData?.feStress) this.savedMats.set(p.node, p.mesh.material);
+      if (!p.mesh.material?.userData?.feStress && !p.mesh.material?.userData?.feNoField) this.savedMats.set(p.node, p.mesh.material);
       const sum = this.pickSummary(p.node, payload, sampleIdx);
       if (!sum) continue;
       // TWIN-GAB5: a limb that follows its strain moves between its brace / latched / shot fields within the cycle:
@@ -1212,13 +1270,13 @@ export class FEStressView {
       }
       if (sum.stale) {
         this._restorePart(p);
-        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._noField(p);
         this._state[p.node] = { kind: "stale", summary: sum, usingDmesh: false, reason: `stale: glb_sha256 mismatch (${sum.mesh_set})` };
         continue;
       }
       if (sum.display_mesh && this.isDeformedPart(p)) {
         this._restorePart(p);
-        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._noField(p);
         this._state[p.node] = {
           kind: "refused",
           summary: sum,
@@ -1231,7 +1289,7 @@ export class FEStressView {
       if (fd && sum.display_mesh && this.data.get(sum.id) !== fd) this.data.set(sum.id, fd);
       if (!fd) {
         this._restorePart(p);
-        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._noField(p);
         this.ensureFieldData(sum, { level, priority: true });
         this._state[p.node] = { kind: "loading", summary: sum, usingDmesh: false };
         continue;
@@ -1249,7 +1307,7 @@ export class FEStressView {
       const nVerts = geom.attributes.position.count;
       if (nVerts !== fd.u.length) {
         this._restorePart(p);
-        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._noField(p);
         this._state[p.node] = {
           kind: "stale",
           summary: sum,
@@ -1267,9 +1325,17 @@ export class FEStressView {
       }
       // TWIN-FE-TIME: no valid value at this sample (the sims give no load for this field here): the part keeps its own
       // colour and the panel says why; never the field's baked reference or the last colour
+      // LATCH-FILL (Gabriel 12-20 ~19:05: "During the latching phase I don't want the fe colors to go away [...]
+      // Interpolation to fill the visual gap is allowed as this is not a critical step effort wise"): inside the latch
+      // phase a no-data sample takes this field's scale (and weights / pins) blended between the nearest samples with data
+      // before and after the gap, marked "interpolated (latching)". Every other no-data case stays grey.
+      if ((sc.no_data === true || sc.status === "no_data") && !live) {
+        const fill = this.latchFill(sum, payload, sampleIdx);
+        if (fill) sc = fill;
+      }
       if ((sc.no_data === true || sc.status === "no_data")) {
         this._restorePart(p);
-        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._noField(p);
         this._state[p.node] = { kind: "refused", summary: sum, usingDmesh: false, noData: true, scaleInfo: sc, reason: sc.reason || "no data at this sample" };
         continue;
       }
@@ -1456,7 +1522,7 @@ export class FEStressView {
       : esc(sum.load_applied || "reference load");
     const peakU = typeof entry.uLive === "number" ? entry.uLive : sum.governing_peak?.twin_u;
     const isRefused = entry?.kind === "refused";
-    const statusCls = sc.status === "past_yield" ? "fail" : sc.status === "ratio_drift" || sc.status === "approximate" || sc.status === "not_scalable" || sum.stale || isRefused ? "warn" : "ok";
+    const statusCls = sc.status === "past_yield" ? "fail" : sc.status === "ratio_drift" || sc.status === "approximate" || sc.status === "not_scalable" || sc.status === "interpolated" || sum.stale || isRefused ? "warn" : "ok";
     const statusTxt = sum.stale ? `STALE (${entry.reason || "glb_sha256 mismatch"})` : isRefused ? entry.reason : (sc.reason || sc.status || "exact") + (sc.status === "not_scalable" ? FIXED_LOAD_NOTE : "");
     const ncCount = (sum.not_converged || []).length;
     return `<div class="fe-meta">` +
@@ -1481,7 +1547,7 @@ export class FEStressView {
     const sc = entry?.scaleInfo || {};
     const peakU = typeof entry?.uLive === "number" ? entry.uLive : sum?.governing_peak?.twin_u;
     const isRefused = entry?.kind === "refused";
-    const statusCls = sum?.stale || isRefused || sc.status === "ratio_drift" || sc.status === "approximate" || sc.status === "not_scalable" ? "warn" : sc.status === "past_yield" ? "fail" : "ok";
+    const statusCls = sum?.stale || isRefused || sc.status === "ratio_drift" || sc.status === "approximate" || sc.status === "not_scalable" || sc.status === "interpolated" ? "warn" : sc.status === "past_yield" ? "fail" : "ok";
     const statusTxt = sum?.stale ? "STALE (glb_sha256 mismatch)" : isRefused ? entry.reason : (sc.reason || "at reference load") + (sc.status === "not_scalable" ? FIXED_LOAD_NOTE : "");
     const allow = sum ? `${Number(sum.allowable_MPa).toFixed(0)} MPa${sum.allowable_name ? ` (${esc(sum.allowable_name)})` : ""}` : "—";
     const refN = sc.ref_load_N ?? sum?.scaling?.ref_load_N;
@@ -1496,6 +1562,7 @@ export class FEStressView {
       `<div class="cx">${weak ? "" : `<span><i class="sw" style="background:${FE_OVER_LIMIT}"></i>above 1.0</span>`}` +
       `<span class="fe-nc"><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i>not converged</span>` +
       `<span class="muted">others: effort colour</span></div>` +
+      (Object.values(this._state || {}).some((s) => s?.scaleInfo?.interpolated) ? `<div class="cx"><span class="badge warn fe-interp">interpolated (latching): no sim load at this sample, display fill</span></div>` : "") +
       this._heldLine() +
       (sum ? `<div class="cmax fe-cmax">peak u <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b> · ${esc(sum.load_case)} · allow ${allow}<br>${loads} · <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span>${entry?.moving ? `<br><span class="muted fe-mv-note">${esc(FE_MV_NOTE)}</span>` : ""}</div>` : `<div class="cmax">no FE field</div>`) +
       (this._feDebug() ? this._controlsHtml() : "");
