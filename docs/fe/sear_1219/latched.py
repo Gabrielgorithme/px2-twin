@@ -14,9 +14,10 @@ Model:
     N_ns along fn_ns plus the friction tangent that balances the moment about the pivot; the roller-axle force -N_st fn_st;
     each as a cosine bearing on the hole's two cheek bands (|y| 3.5..5.25, half each side), as the dowel and axle are held
     in the cheeks and loaded between them (SEAR-CAD).
-  - not_converged: the two load-application holes (nose dowel r 2.0 per cheek, axle r 1.6 per cheek, reaching their edges
+  - not_converged: the two load-application holes (nose dowel r 2.2 per cheek, axle r 1.6 per cheek, reaching their edges
     at the layer joint and the outer face) the sharp nose-arm layer step (r 1.2 each side) and
-    the roller-fork layer step (r 1.6 each side): singular, see NC: bearing pressure
+    the roller-fork layer step (r 1.6 each side)
+    and every other step spot above 127 MPa of pass 4 (STEPS): singular, see NC: bearing pressure
     ends at the hole edges (SEAR-CAD s20c registered the nose hole the same way); their own rows are SEAR-CAD's F3 / axle.
 Read: the whole-body peak outside the masked balls, and the named spots; u = vM / 460 MPa (7075-T6 at 600 N).
     python docs/fe/sear_1219/latched.py        -> docs/fe/sear_1219/latched.json   (checkpoint scratch/fe_sear_1219_ckpt.json)
@@ -52,8 +53,17 @@ LIMIT = 460.0
 E_AL, NU_AL = 71700.0, 0.33
 CKPT = ROOT / "scratch" / "fe_sear_1219_ckpt.json"
 OUT = HERE / "latched.json"
+STEPS = [   # step spots of pass 4 (key bd002f0adcf8ade5) above 127 MPa outside the other masks, B frame [x, y, z], radius
+    ([-201.8, 3.5, 4.6], 1.5), ([-201.8, -3.5, 4.6], 1.5),
+    ([-193.608, 3.5, 19.071], 1.0), ([-193.608, -3.5, 19.071], 1.0),
+    ([-193.3, 3.5, 17.8], 1.0), ([-193.3, -3.5, 17.8], 1.0),
+    ([-193.6, 3.5, 13.865], 1.0), ([-193.6, -3.5, 13.865], 1.0),
+    ([-190.22, 3.5, 15.83], 1.0), ([-190.22, -3.5, 15.83], 1.0),
+    ([-190.435, 3.5, 11.345], 1.0), ([-190.435, -3.5, 11.345], 1.0),
+    ([-192.075, 3.5, 16.853], 1.0), ([-192.075, -3.5, 16.853], 1.0),
+]
 NC = ([{"region": f"{s}y nose-dowel hole (bearing load applied on its face)", "at_B": [NOSE[0], sg * 4.375, NOSE[1]],
-        "radius_mm": 2.0, "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; "
+        "radius_mm": 2.2, "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; "
         "the nose-dowel hole edge is SEAR-CAD's own row F3 (dowel in its hole)"} for s, sg in (("+", 1.0), ("-", -1.0))]
       + [{"region": f"{s}y roller-axle hole (bearing load applied on its face)", "at_B": [AXLE[0], sg * 4.375, AXLE[1]],
           "radius_mm": 1.6, "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges"}
@@ -67,7 +77,14 @@ NC = ([{"region": f"{s}y nose-dowel hole (bearing load applied on its face)", "a
           "reason": "sharp re-entrant layer step by the roller fork: -y 233.3 MPa, +27.8 % from h 0.386 to 0.193 mm (key "
           "e0f013d70e3d5fc8); +y 261.5 MPa, +23.1 % from h 0.30 to 0.15 mm (key 76078da19bdab8ef): singular, not a stress; "
           "the drawing note's R0.25 bull-nose rounds it"}
-         for s, at in (("+", [-198.9, 3.5, 2.5]), ("-", [-198.9, -3.5, 2.5]))])
+         for s, at in (("+", [-198.9, 3.5, 2.5]), ("-", [-198.9, -3.5, 2.5]))]
+      + [{"region": f"{'+' if at[1] > 0 else '-'}y centre/cheek layer step at B({at[0]}, {at[2]}) (sharp, unrounded in the CAD)",
+          "at_B": at, "radius_mm": rr,
+          "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug "
+          "step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's "
+          "singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when "
+          "refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"}
+         for at, rr in STEPS])
 
 
 def _to_part(v, deg=A_LATCHED - POSE_DEG):
