@@ -165,6 +165,12 @@ density, estimate). Geometry: `slot_geom.py 0.25 tb` (`geom/geom_eb250tb.json`),
 ## Next steps
 - The 408 N slot run `s408_h080` (key `ea85453157cfa90f`) is queued on Winder. Collect it once it lands:
   `python docs/hss_fatigue/slot_collect.py s408_h080`, then `python docs/hss_fatigue/slot_table.py`.
+- Its `progress.json` names a client PID that this session stopped (17:10). A plain re-ask would see the PID dead and
+  solve again. Check `C:/PX2work/fe_cache/ea85453157cfa90f` for the .frd and collect it first.
+- Browser tests: `test_perf.py` and `test_va_look.py::test_dark_cue_materials_and_remembered` stopped at setup, twice
+  alone (16:00, 16:10): the twin server's cold `run_build('p2_sized')` did not warm within 600 s with the PC at 80 % CPU.
+  A direct run sat in `px2_twin/sims/latch_contact/sim.py` past 4 min. This branch touches no sim code, and main has
+  the root-table fill b16363e9 after this branch's base. The non-browser targeted tests pass.
 - After Gabriel's answer, if the T-bone is taken: it is a CAD task (Sketch19 relief centres moved, his CAM corner path),
   then the 408 N T-bone run on the saved geometry.
 
