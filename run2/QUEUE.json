@@ -3951,7 +3951,10 @@
     "FE-PLATES-1219",
     "TWIN-SEAR-1219",
     "HW-LIST5",
-    "SEAR-MARGIN"
+    "SEAR-MARGIN",
+    "SEAR-BACKER",
+    "CAM-FLOOR",
+    "HW-LIST6"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
@@ -4607,6 +4610,73 @@
     "Reshaped parts only: the sear keeps LIMB-TWIN's TEMPORARY flag (owner FE-SEAR-1219); a slider-plate field that fails a check on the 12-20 plate gets the same TEMPORARY flag and flag-asserting test form (owner FE-PLATES-1219), as the spec allows, nothing else; no tolerance, distance rule, matching-point count or limit changed; pins only under run2/lock/5_test_edits.md ('if shown'), otherwise needs_human with old -> new and one picture.",
     "data/cad_sync/derived.json: px2_2026-12-17 superseded by px2_2026-12-20, cad_stale exit 0; viewer check (numbers): p2_sized on 12-20, pose <= 1.0 mm, 0 missing, fresh fields >= 91, p2_pick unchanged on 12-14; look locked, default view unchanged, test_perf counters unchanged.",
     "Listed tests pass; docs/handoffs/TWIN-MESH-1220.md with one plain line first, the class and old -> new tables, temporary measures with their owners, and ## Decisions."
+   ]
+  },
+  {
+   "id": "SEAR-BACKER",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-MARGIN"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "title": "Apply Gabriel's 12-20 ~09:05 'Steel bar + new slot' to his CAD: backup first; BackerBar7075 -> bought HSS flat 2.0 x 4.0 x 14.8 mm (new part, Replace Component in A. Slider); MidPlateV2 Sketch19 slot -> 4.05 x 2.05 mm rectangle at 165.34 deg with four 1.5 mm diameter (r 0.75) corner reliefs, mirror following; StopBlock98A back made flat; read-back, interference over the swing, backer 3D contact FE on the saved geometry, cad_sync",
+   "spec": "run2/specs/SEAR-BACKER.md; docs/handoffs/SEAR-MARGIN.md; docs/handoffs/SEAR-ASM.md; docs/cad/CAD-RESYNC.md; run2/lock/6_solidworks.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Backup zip of every file to be saved in PX2/_archive first (path, SHA-256) and an inventory of his CAD folder before; CAD read-back confirms the slot, bar, block and their A. Slider places match SEAR-MARGIN's read before any edit.",
+    "Only the approved edits: HSS flat 2.0 x 4.0 x 14.8 mm as a bought part replacing BackerBar7075-1 in A. Slider (old file kept); SliderBody_MidPlateV2 Sketch19 slot = 4.05 x 2.05 mm rectangle, corners B(-206.778, 11.677), (-202.860, 10.652), (-202.341, 12.635), (-206.259, 13.660) read back to 0.005 mm, four 1.5 mm diameter corner reliefs, sketch fully defined, MirrorSliderBody_MidPlateV2 following; StopBlock98A back flat to the bar, its front face and key unchanged; bar seated on the back face and pin-D end; zero rebuild errors, no mate errors.",
+    "Interference latched and over the whole sear swing, before/after table (sear +y cheek to bar >= 0.2, bar to pin D coil set and S1 leg, sear to block, plate walls >= 1.0); read-back from disk after save (hashes, slot corners, relief diameter, bar size and mass); inventory diff shows only the backed-up files and the new part; otherwise backup restored and needs_human with one picture.",
+    "Backer 3D contact FE (docs/sear_margin/fe/hss_fe.py, FE-PLATES-1219 backer.py @55704412 lineage, commit named) on the saved geometry: 600 N secant 200 two-density converged against 1300 MPa (u <= 0.85), 408 N sigma_max against 743 MPa reported, slot-edge bearing reported; the cached 408 N solve 29c80034f662362b re-asked, never relaunched, if the key matches.",
+    "cad_sync per docs/cad/CAD-RESYNC.md for the saved parts (the live run has no CAD-RESYNC-AUTO hook): stale list before and after, refusals committed under data/cad_sync/pending/, accept and pending --close commands written for the coordinator, never run; SEAR-ASM's coil-vs-spacer fit reported as still open; docs/handoffs/SEAR-BACKER.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "CAM-FLOOR",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAM-H1-OVAL"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_cam.py",
+   "title": "Cam floor-end re-shape on a copy (Gabriel 12-20 ~09:05, 'Re-shape + Koyo'): R0.2 step foot -> R0.5 with a ramped floor end (FE-1212 option A), string clearance >= 1.0 mm kept, converged FE at 190 gr building on CAM-H1-OVAL's model; ends with exact edit steps for Gabriel's cam and a picture",
+   "spec": "run2/specs/CAM-FLOOR.md; docs/handoffs/CAM-H1-OVAL.md; docs/handoffs/MARGIN-SWEEP.md; docs/handoffs/FE-1212.md; run2/lock/2_build.md; run2/lock/6_solidworks.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "CAD read-back of his LeftCam first (SHA-256, volume, faces; which FE-1212 trial it is); on a COPY only, the floor-end R0.2 step foot -> R0.5 with a ramped floor end (option A, his r 0.75 / r 0.5 from +z, tip >= 0.3 mm), each new face with tool, setup and direction, no knife edge (edge_wedges.py), Fillet4's faces checked, nothing else on the cam moved; his CAD inventory identical before and after.",
+    "String clearance >= 1.0 mm at the floor end over the shot, draw, latch and dry-fire timelines; converged FE (two densities, tools/fe) at the 190 gr design case with today's cam re-run as reference: floor-end corner and R4.5 top edge old -> new u, part max, dry fire vs Sy 503; no limit lowered, no check redefined.",
+    "Exact edit steps for Gabriel (feature, sketch or face, value, tool, in order; LeftCam and MirrorLeftCam) and one picture docs/cards/CAM-FLOOR_steps.png, only for a shape that passed (else needs_human with the best shape); docs/handoffs/CAM-FLOOR.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "HSS-FATIGUE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "SEAR-BACKER"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "A sourced fatigue strength for the bought hardened HSS backer flat (Gabriel 12-20 ~09:05, option text: '>= 825 MPa clears 0.85'): grade and hardness from the listing, cited fatigue data, allowable derived the same way as the borrowed 743 MPa dowel line, backer u at the 408 N shot; the uncollected 408 N solve 29c80034f662362b re-asked; no threshold changed",
+   "spec": "run2/specs/HSS-FATIGUE.md; docs/handoffs/SEAR-MARGIN.md; docs/handoffs/SEAR-BACKER.md; run2/lock/2_build.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Grade and hardness of the bought HSS flat read from the listing (or the weakest plausible grade, said so); a fatigue strength for it with full citations (datasheet, standard, handbook or paper), every knock-down factor sourced; the allowable at R 0 derived as the 743 MPa line was (Goodman Se / Rm, 25 000 cycles) or by the method the source requires, said so.",
+    "The 408 N backer stress from SEAR-BACKER's solve on the saved geometry, or the cached SEAR-MARGIN solve 29c80034f662362b re-asked (never relaunched), two-density checked; backer u at 408 N with the sourced allowable (>= 825 MPa sigma_max clears 0.85) and the 600 N u against the sourced static strength.",
+    "No threshold, limit or check changed; an uncited value labelled assumed and not used to replace the borrowed line; u above 0.85 ends needs_human with one picture; docs/handoffs/HSS-FATIGUE.md with one plain line first, a sources table and ## Decisions."
+   ]
+  },
+  {
+   "id": "HW-LIST6",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Shopping list for Gabriel's 12-20 ~09:05 answers: add the HSS flat 2 x 4 mm (stock length, cut to 14.8 mm) for the sear backer, P41 7075 plate marked not needed for it; P30 cam bearing -> Koyo (JTEKT) HK0608 (C0 1950 N, u 0.886) with sources, the bought SKF HK 0608 kept listed as spare; buy nothing",
+   "spec": "run2/specs/HW-LIST6.md; docs/handoffs/SEAR-MARGIN.md; docs/handoffs/MARGIN-SWEEP.md; run2/specs/HW-BUY.md; run2/lock/2_build.md; run2/lock/7_order_and_later.md",
+   "acceptance": [
+    "HSS flat 2 x 4 mm added with real listings (price, pack, length, grade and hardness if stated), cut and use noted; P41's 7075 plate marked not needed for the backer, not deleted; P30 is the Koyo (JTEKT) HK0608 to buy with its sources and u 0.886, the SKF HK 0608 kept as bought spare (u 0.999), order D text and assembly note updated; stock parts only, no Amazon.de, read-only browsing, nothing bought.",
+    "Markdown, CSV and xlsx (make_xlsx.py, read back) agree, totals updated; docs/handoffs/HW-LIST6.md with a plain summary first and ## Decisions."
    ]
   }
  ]
