@@ -1392,7 +1392,7 @@ function renderBands() {
       z.style.width = `${(g.u1 - g.u0) * 100}%`;
       const kin = kinematicOnly(b.key, g.name);
       z.title = `${b.key}.${g.name}: ${kin || "no simulation"}. ${g.description}`;
-      z.textContent = kin || "no simulation";
+      z.textContent = kin ? "kinematic only" : "no simulation"; // short: the band is narrow (full words in the title)
       bar.appendChild(z);
     }
   }

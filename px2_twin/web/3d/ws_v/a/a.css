@@ -30,6 +30,7 @@ body.va #va-leaders .hot line { opacity: .85; stroke-width: 1.4; }
 body.va #va-leaders .hot circle { opacity: 1; stroke-width: 2; }
 body.va #cutaway { top: calc(var(--topH) + 8px); right: calc(var(--rw) + var(--edge) * 2); left: auto; transform: none; font-size: 13px; z-index: 3; }
 body.va #cutaway button { font-size: 13px; }
+body.va #cutaway { display: none !important; } /* Gabriel 12-20: the Trigger button reads "Show all" instead (a.js) */
 body.va #force-tip { font-size: 13px; }
 body.va .ov-label { font-size: 13px; }
 
@@ -302,6 +303,8 @@ body.va.va-dark #cutaway button { background: #23282e; color: var(--ink); border
 body.va.va-dark .ov-label { background: rgba(27,31,36,.9); color: var(--ink); border-color: var(--line); }
 body.va.va-dark .ov-label.axis { background: transparent; color: #c9d0d8; }
 /* Gabriel 12-20: the loading card sits in the stage (z 0), under the side rails: lift it over the panels while it shows */
+/* Gabriel 12-20 overlaps: the FE legend's selected-part line (peak, material, scaling) ran over the model; it is in the Inspect panel */
+body.va .va-contour .cmax { display: none; }
 body.va #load-card { position: fixed; z-index: 35; } body.va .va-stage:has(#load-card:not([hidden])) { z-index: 35; }
 body.va.va-dark #load-card { background: rgba(21,24,28,.85); color: var(--ink); }
 body.va.va-dark .ws-caption .c1, body.va.va-dark .ws-caption .c2 { background: rgba(27,31,36,.95); color: var(--ink); border-color: var(--line); }
