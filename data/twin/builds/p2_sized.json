@@ -172,7 +172,7 @@
     43.1
    ],
    "inputs_file": "data/twin/builds/p2_sized_sear_stop.json",
-   "source": "TWIN-SEAR-1219 (Gabriel 12-19 ~20:55, 'Yes, apply all'): the middle of the bench acceptance band 40.5-43.1 N mm (docs/trigger_hw/bench_sheet.md Part D item 8; SEAR-CAD spring_s18.json: >= 40.5 keeps the cocking balance >= 1.5 at every tolerance corner). The band's ends move the latch rows by <= 0.05 N / 0.004 deg (docs/handoffs/TWIN-SEAR-1219.md). Every input with its source: docs/twin/TWIN-SEAR-1219/sear_inputs.py -> inputs_file",
+   "source": "TWIN-SEAR-1219 (Gabriel 12-19 ~20:55, 'Yes, apply all'): the middle of the bench acceptance band 40.5-43.1 N mm (docs/trigger_hw/bench_sheet.md Part D item 8; SEAR-CAD spring_s18.json: >= 40.5 keeps the cocking balance >= 1.5 at every tolerance corner). Across the band (2.6 N mm) the latch rows move little: SEAR-CAD / CAD-RESYNC-1219 found pull <= 0.03 N, break <= 0.002 deg for 3.9 N mm on the latch twin. Every input with its source: docs/twin/TWIN-SEAR-1219/sear_inputs.py -> inputs_file",
    "was": {
     "value": 15.0,
     "source": "preset trigger_v3_candidate latch.sear_spring_torque_Nmm (Run 1 placeholder, never the bought spring; the old 1.2 mm spring's bench band was 39.16-43.1, TRIG-REVIEW-CHK)"
