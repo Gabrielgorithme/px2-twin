@@ -4647,17 +4647,19 @@
   {
    "id": "GAB-CAM-EDIT",
    "tier": 1,
-   "mode": "manual",
-   "needs_sw": false,
+   "mode": "auto",
+   "needs_sw": true,
    "deps": [
     "CAM-FLOOR"
    ],
-   "tests": "",
-   "title": "Gabriel: edit LeftCam and MirrorLeftCam from CAM-FLOOR's steps (or decide the cam stays); gate for CAD-RESYNC-1220 (then: run2.py done GAB-CAM-EDIT, the coordinator clears it)",
-   "spec": "docs/handoffs/CAM-FLOOR.md (its edit steps and docs/cards/CAM-FLOOR_steps.png); run2/specs/CAD-RESYNC-1220.md",
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "title": "Apply CAM-FLOOR's cam floor-end re-shape (30 deg ramp + R0.5 foot) to Gabriel's LeftCam and MirrorLeftCam in his CAD, his 7 steps as written (Gabriel 12-20 ~09:05 'Re-shape + Koyo', and 12-20 ~13:40 'If there's no reason have a worker do it'): backup first, read-back, the copy's numbers, cad_sync commands for the coordinator; gate for CAD-RESYNC-1220",
+   "spec": "run2/specs/GAB-CAM-EDIT.md; docs/handoffs/CAM-FLOOR.md (Steps for Gabriel; docs/cards/CAM-FLOOR_steps.png); docs/cad/CAD-RESYNC.md; docs/handoffs/SEAR-BACKER.md (the pattern); run2/lock/2_build.md; run2/lock/6_solidworks.md; run2/DESIGN_LOCK.md",
    "acceptance": [
-    "Placeholder (coordinator 12-20, queue audit option B): holds CAD-RESYNC-1220 until Gabriel's cam edit is saved, so one resync covers SEAR-BACKER and the cam.",
-    "When Gabriel's cam edit is saved, or he decides the cam stays as it is: run2.py done GAB-CAM-EDIT."
+    "Backup zip of LeftCam.SLDPRT and MirrorLeftCam.SLDPRT in PX2/_archive first (path, SHA-256) and an inventory of his CAD folder before; CAD read-back matches CAM-FLOOR's before any edit (LeftCam d5ce3f0b...6333d2, 6240.447 mm3, 238 faces, Fillet4 14 edges; MirrorLeftCam 159162db...a8587), otherwise no edit and needs_human with one picture.",
+    "CAM-FLOOR's steps 1-7 applied as written, nothing else on the cam: LeftCam 6240.45 mm3 (6240.453), 17.536 g, 242 faces, one body, 0 rebuild errors, Fillet4 14 edges, Fillet_StepCorner_R02 3 edges, every new or edited sketch fully defined; inventory_diff = CAM-FLOOR's (plane 71 -> 70, cylinder 98 -> 97, concave R0.200 8 -> 7, rest as the copy's inv0 -> inv1); MirrorLeftCam rebuilt and saved, ~6240.45 mm3, 0 rebuild errors.",
+    "A failed step or a missed number: both files restored from the backup (SHA-256 shown back) and needs_human with one picture; no other shape improvised. Read-back from disk after save (hashes, volume, mass, faces, Fillet4); his CAD inventory diff shows only the two cam files changed; saved geometry compared with CAM-FLOOR's copy (STEP over the floor-end box): same -> no FE re-run, CAM-FLOOR's numbers cited; different -> needs_human with a picture.",
+    "cad_sync for LeftCam/MirrorLeftCam per docs/cad/CAD-RESYNC.md (stale list before/after, cosmetic --task GAB-CAM-EDIT, refusal committed under data/cad_sync/pending/, accept and pending --close commands written for the coordinator, never run); docs/cards/GAB-CAM-EDIT_floor.png; docs/cad/GAB-CAM-EDIT.md, data/cad_snapshots/2026-12-20_GAB-CAM-EDIT.json; docs/handoffs/GAB-CAM-EDIT.md with a plain summary first and ## Decisions."
    ]
   },
   {
@@ -4674,9 +4676,9 @@
    ],
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/sims/latch_contact/test_chk1.py",
    "title": "One resync for SEAR-BACKER's saves and Gabriel's cam edit (coordinator 12-20, queue audit option B; HELD behind GAB-CAM-EDIT): refusals re-validated with accept commands for the coordinator, a new mesh set under an explicit --mesh-id (never overwriting px2_2026-12-20), p2_sized re-pointed, every field export-all'd, both MidPlateV2 re-solved on the new slot, every TEMPORARY flag it owns removed; read and export only",
-   "spec": "run2/specs/CAD-RESYNC-1220.md; docs/cad/CAD-RESYNC.md; docs/handoffs/SEAR-BACKER.md; docs/handoffs/CAM-FLOOR.md; docs/handoffs/FE-PLATES-1219.md; docs/handoffs/HSS-FATIGUE.md; run2/lock/5_test_edits.md; run2/DESIGN_LOCK.md",
+   "spec": "run2/specs/CAD-RESYNC-1220.md; docs/cad/CAD-RESYNC.md; docs/handoffs/SEAR-BACKER.md; docs/handoffs/CAM-FLOOR.md; docs/handoffs/GAB-CAM-EDIT.md; docs/handoffs/FE-PLATES-1219.md; docs/handoffs/HSS-FATIGUE.md; run2/lock/5_test_edits.md; run2/DESIGN_LOCK.md",
    "acceptance": [
-    "Held until Gabriel's cam edit after CAM-FLOOR (dep GAB-CAM-EDIT, cleared by the coordinator); stale list and pending list before; CAD read-back of every part in scope against SEAR-BACKER's record and the cam save; data/cad_sync/pending/2026-12-20_searbacker refusal (and any new one) re-validated per data/cad_sim_deps.json (BackerFlatHSS2x4 added there), accept and pending --close commands --by CAD-RESYNC-1220 written for the coordinator, never run.",
+    "Held until the cam edit after CAM-FLOOR (dep GAB-CAM-EDIT, a worker task since Gabriel's 12-20 ~13:40, done when it merges); stale list and pending list before; CAD read-back of every part in scope against SEAR-BACKER's record and the cam save; data/cad_sync/pending/2026-12-20_searbacker refusal (and any new one) re-validated per data/cad_sim_deps.json (BackerFlatHSS2x4 added there), accept and pending --close commands --by CAD-RESYNC-1220 written for the coordinator, never run.",
     "New mesh set built with an explicit --mesh-id that does not exist yet (tools/cad_sync.py defaults to px2_<date> and must not overwrite px2_2026-12-20); viewer check; p2_sized re-pointed to it; python -m tools.fe export-all on the new set with every field's display-mesh self-check reported, none masked.",
     "SliderBody_MidPlateV2 and MirrorSliderBody_MidPlateV2 re-solved through tools/fe on the new slot (FE-PLATES-1219's cases plus the HSS-flat stop cases, slot edge from HSS-FATIGUE's converged solve), two-density checked, registered in data/fe_fields/manifest.d/CAD-RESYNC-1220.json, old -> new peak and u; every TEMPORARY flag, note, tag or flag-asserting test form owned by CAD-RESYNC-1220 removed and listed; no new exemption.",
     "python -m px2_twin.cad_stale --json lists only pinned or superseded rows, each with its reason; derived rows refreshed with their own read's hash; Gabriel's CAD inventory identical before and after; no guard, threshold or test loosened; listed tests pass; docs/handoffs/CAD-RESYNC-1220.md with a plain summary first and ## Decisions."
