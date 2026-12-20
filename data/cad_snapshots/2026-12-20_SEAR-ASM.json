@@ -1,0 +1,2544 @@
+{
+ "task": "SEAR-ASM",
+ "date": "2026-12-20",
+ "label": "measured from CAD (SolidWorks API) after the edits, read back from disk (assembly reopened, EditRebuild3); clearances and interference volumes measured in CAD; sear swing = rigid rotation of the sear group about its pivot in CAD (trigger parts left in their latched pose)",
+ "approval": "Gabriel 12-19 ~23:00, 'Yes, update it (Recommended)': A. Slider updated so the assembly matches the approved sear stop (run2/lock/7_order_and_later.md)",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_archive/SEAR-ASM_before_2026-12-20_A_Slider.zip",
+  "zip_sha256": "afcb5d73af09e6182c8cfb3dd6037f0678e92282069eedf4e0dbd586b2f5123b",
+  "A. Slider.SLDASM_sha256_before": "d58ca1431e0d3fed93c554fbc0dd8af87414ffac3e9cbd5b1d94b3c6e2138b3a",
+  "run_backup_zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-20_SEAR-ASM_run2.zip"
+ },
+ "inventory": {
+  "files": 209,
+  "identical": 207,
+  "changed": {
+   "Assemblies/A. Slider.SLDASM": {
+    "before_sha256": "d58ca1431e0d3fed",
+    "after_sha256": "e5e543141b3ff294",
+    "size": [
+     1075032,
+     1065142
+    ]
+   },
+   "Components/BackerBar7075.SLDPRT": {
+    "before_sha256": "683f02cade9ff9c7",
+    "after_sha256": "c6153f5fafc94354",
+    "edit": "D1@Boss-Extrude1 18.9 -> 14.8 mm (length only)"
+   }
+  }
+ },
+ "edits": [
+  "SearSpring-1: Distance55 and Distance57 (in-plane distance mates to SliderBody_OutPlateV2-1) deleted; Distance56 (axial face distance, coil centre y 2.575) kept; Concentric89 added: coil bore R2.1 concentric to StopDowel3x24-4 (pin D dowel)",
+  "SearStopSleeve-1 and StopDowel3x24-1 (the sear-stop dowel) suppressed, not deleted",
+  "BackerBar7075-1 inserted in the two MidPlateV2 slots, centred: all 8 faces 0.050 mm from the slot walls; end faces 0.1 mm from SliderBody_MidPlate2-1/-2 (y +-7.4); Lock1 to SliderBody_MidPlateV2-1",
+  "StopBlock98A-1 inserted on the bar in the frame both parts were drawn in (origin = sear pivot), y -5.5..+2.6 (end face on the -y MidPlateV2 inner face, where the old sleeve sat); Lock2 to BackerBar7075-1",
+  "BackerBar7075.SLDPRT length 18.9 (assumed) -> 14.8 mm: room measured 15.0 mm between the two SliderBody_MidPlate2 faces (y +-7.5)"
+ ],
+ "read_back": {
+  "SearSpring-1": {
+   "suppression": 2,
+   "T_mm": [
+    -342.9405,
+    2.575,
+    12.25
+   ],
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearSpring.SLDPRT"
+  },
+  "SearStopSleeve-1": {
+   "suppression": 0,
+   "T_mm": [
+    -334.9405,
+    -5.5,
+    14.18
+   ],
+   "R": [
+    0.0,
+    1.0,
+    0.0,
+    0.615661,
+    -0.0,
+    0.788011,
+    0.788011,
+    0.0,
+    -0.615661
+   ],
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearStopSleeve.SLDPRT"
+  },
+  "StopDowel3x24-1": {
+   "suppression": 0,
+   "T_mm": [
+    -334.9405,
+    -0.0,
+    14.18
+   ],
+   "R": [
+    -0.451538,
+    0.0,
+    -0.892252,
+    0.0,
+    1.0,
+    0.0,
+    0.892252,
+    0.0,
+    -0.451538
+   ],
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\StopDowel3x24.SLDPRT"
+  },
+  "StopDowel3x24-4": {
+   "suppression": 2,
+   "T_mm": [
+    -342.9405,
+    -0.0,
+    12.25
+   ],
+   "R": [
+    0.998482,
+    -0.0,
+    0.055083,
+    -0.0,
+    1.0,
+    0.0,
+    -0.055083,
+    -0.0,
+    0.998482
+   ],
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\StopDowel3x24.SLDPRT"
+  },
+  "BackerBar7075-1": {
+   "suppression": 2,
+   "T_mm": [
+    -327.8729,
+    7.4,
+    9.5901
+   ],
+   "R": [
+    0.0,
+    -1.0,
+    0.0,
+    -0.642781,
+    0.0,
+    0.76605,
+    -0.76605,
+    -0.0,
+    -0.642781
+   ],
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BackerBar7075.SLDPRT"
+  },
+  "StopBlock98A-1": {
+   "suppression": 2,
+   "T_mm": [
+    -327.8729,
+    2.6,
+    9.5901
+   ],
+   "R": [
+    0.0,
+    -1.0,
+    0.0,
+    -0.642781,
+    0.0,
+    0.76605,
+    -0.76605,
+    -0.0,
+    -0.642781
+   ],
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\StopBlock98A.SLDPRT"
+  },
+  "Sear-1": {
+   "suppression": 2,
+   "T_mm": [
+    -327.8732,
+    5.25,
+    9.5901
+   ],
+   "R": [
+    -0.998814,
+    0.0,
+    0.048689,
+    -0.048689,
+    0.0,
+    -0.998814,
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Sear.SLDPRT"
+  },
+  "SearSpringSpacerA-1": {
+   "suppression": 2,
+   "T_mm": [
+    -342.9405,
+    -5.5,
+    12.25
+   ],
+   "R": [
+    -0.0,
+    1.0,
+    0.0,
+    -1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearSpringSpacerA.SLDPRT"
+  },
+  "SearSpringSpacerB-1": {
+   "suppression": 2,
+   "T_mm": [
+    -342.9405,
+    5.5,
+    12.25
+   ],
+   "R": [
+    -0.0,
+    -1.0,
+    -0.0,
+    -0.921863,
+    0.0,
+    -0.387516,
+    0.387516,
+    0.0,
+    -0.921863
+   ],
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearSpringSpacerB.SLDPRT"
+  },
+  "mates_total": 154,
+  "mate_errors": [],
+  "new_or_kept": [
+   [
+    "Distance56",
+    "MateDistanceDim",
+    false
+   ],
+   [
+    "Concentric89",
+    "MateConcentric",
+    false
+   ],
+   [
+    "Lock1",
+    "MateLock",
+    false
+   ],
+   [
+    "Lock2",
+    "MateLock",
+    false
+   ]
+  ],
+  "suppressed_mates": []
+ },
+ "positions_B_mm": {
+  "pin_D_and_coil_axis": [
+   -210.5,
+   12.25
+  ],
+  "sear_pivot": [
+   -195.433,
+   9.59
+  ],
+  "frame_offset_note": "assembly x = B x - 132.441"
+ },
+ "interference_latched_mm3": {
+  "before_SEAR-CAD_s21_same_file_d58ca14": {
+   "SearSpring/StopDowel3x24-4 (pin D)": 25.43,
+   "Sear/SearSpring": 5.92,
+   "SearSpring/SearStopSleeve": 2.42,
+   "SearSpring/spacers each": "0.55-0.63",
+   "SearSpring/StopPin2x24-3": 0.19,
+   "Sear/3x10 Dowel": 0.001
+  },
+  "after_read_back": [
+   [
+    [
+     "SearSpring-1",
+     "SearSpringSpacerB-1"
+    ],
+    2.6142
+   ],
+   [
+    [
+     "SearSpring-1",
+     "SearSpringSpacerA-1"
+    ],
+    2.614
+   ],
+   [
+    [
+     "SearSpring-1",
+     "StopPin2x24-3"
+    ],
+    1.01
+   ],
+   [
+    [
+     "Sear-1",
+     "SearSpring-1"
+    ],
+    0.3741
+   ],
+   [
+    [
+     "BackerBar7075-1",
+     "StopBlock98A-1"
+    ],
+    0.3645
+   ],
+   [
+    [
+     "BackerBar7075-1",
+     "StopBlock98A-1"
+    ],
+    0.0422
+   ],
+   [
+    [
+     "3x10 Dowel-1",
+     "Sear-1"
+    ],
+    0.001
+   ],
+   [
+    [
+     "3x10 Dowel-1",
+     "Sear-1"
+    ],
+    0.001
+   ],
+   [
+    [
+     "SearSpring-1",
+     "StopDowel3x24-4"
+    ],
+    0.0
+   ]
+  ]
+ },
+ "clearance_mm": {
+  "sear_to_bar_latched": 0.03,
+  "sear_to_bar_min_over_swing": 0.021,
+  "at_deg": 2.0,
+  "sear_to_block_latched": 0.9,
+  "block_first_contact_deg": -33.4,
+  "coil_to_sear_min_over_swing": 8.847,
+  "pin_D_axial_room_between_spacers": 4.8,
+  "coil_length": 5.6
+ },
+ "spring_legs": {
+  "drawn_leg_directions_deg_B_xz": [
+   -176.96,
+   -18.6
+  ],
+  "angle_between_drawn_leg_directions_deg": 158.36,
+  "same_measured_the_other_way_deg": 201.64,
+  "installed_included_deg": 192.0,
+  "note": "rigid CAD part keeps his drawn legs (SEAR-CAD s20); at 192 deg S1 rests on the sear's +y cheek and S2 on StopPin2x24-3 (pin C): the 0.374 / 1.01 mm3 overlaps are these preload contacts"
+ },
+ "swing_deg_coarse": [
+  {
+   "deg": 5,
+   "interf": [
+    [
+     [
+      "3x10 Dowel-1",
+      "NutV2-1"
+     ],
+     3.2431
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     1.2567
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     1.2537
+    ],
+    [
+     [
+      "M2 Washer-1",
+      "SearRollerAxle-1"
+     ],
+     0.4877
+    ],
+    [
+     [
+      "M2 Washer-2",
+      "SearRollerAxle-1"
+     ],
+     0.4877
+    ],
+    [
+     [
+      "NutStopSleeve-1",
+      "Sear-1"
+     ],
+     0.2476
+    ],
+    [
+     [
+      "NutStopSleeve-1",
+      "Sear-1"
+     ],
+     0.2381
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     0.0917
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     0.0138
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": 0.738,
+    "BackerBar7075-1": 0.036,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 13.54,
+    "StopDowel3x24-4": 7.482,
+    "SearSpringSpacerA-1": 6.485,
+    "SearSpringSpacerB-1": 6.482,
+    "TriggerLeft-1": 1.282,
+    "TriggerRight-1": 1.282,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": 0,
+   "interf": [
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     0.3741
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": 0.9,
+    "BackerBar7075-1": 0.03,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 13.416,
+    "StopDowel3x24-4": 7.347,
+    "SearSpringSpacerA-1": 6.384,
+    "SearSpringSpacerB-1": 6.347,
+    "TriggerLeft-1": 0.732,
+    "TriggerRight-1": 0.732,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": -5,
+   "interf": [
+    [
+     [
+      "SearRoller-1",
+      "TriggerReleaseBlock-1"
+     ],
+     10.8871
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     1.6119
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     1.6116
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerBlockDowel-1"
+     ],
+     1.3413
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     1.0436
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     0.7125
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     0.7125
+    ],
+    [
+     [
+      "M2 Washer-1",
+      "SearRollerAxle-1"
+     ],
+     0.4877
+    ],
+    [
+     [
+      "M2 Washer-2",
+      "SearRollerAxle-1"
+     ],
+     0.4877
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": 0.902,
+    "BackerBar7075-1": 0.116,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 13.332,
+    "StopDowel3x24-4": 7.255,
+    "SearSpringSpacerA-1": 6.367,
+    "SearSpringSpacerB-1": 6.255,
+    "TriggerLeft-1": 0.023,
+    "TriggerRight-1": 0.023,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": -10,
+   "interf": [
+    [
+     [
+      "SearRoller-1",
+      "TriggerReleaseBlock-1"
+     ],
+     21.6976
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     11.7079
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     11.7079
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerBlockDowel-1"
+     ],
+     4.7124
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerLeft-1"
+     ],
+     2.8134
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerRight-1"
+     ],
+     2.8134
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     1.8904
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerReleaseBlock-1"
+     ],
+     1.0695
+    ],
+    [
+     [
+      "M2 Washer-2",
+      "SearRollerAxle-1"
+     ],
+     0.7418
+    ],
+    [
+     [
+      "M2 Washer-1",
+      "SearRollerAxle-1"
+     ],
+     0.7418
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerReleaseBlock-1"
+     ],
+     0.2474
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerReleaseBlock-1"
+     ],
+     0.2474
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": 0.941,
+    "BackerBar7075-1": 0.283,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 13.288,
+    "StopDowel3x24-4": 7.207,
+    "SearSpringSpacerA-1": 6.434,
+    "SearSpringSpacerB-1": 6.207,
+    "TriggerLeft-1": -1000.0,
+    "TriggerRight-1": -1000.0,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": -15,
+   "interf": [
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     24.1017
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     24.1017
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerReleaseBlock-1"
+     ],
+     20.9
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerLeft-1"
+     ],
+     8.2598
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerRight-1"
+     ],
+     8.2598
+    ],
+    [
+     [
+      "SearNeedle-6",
+      "TriggerReleaseBlock-1"
+     ],
+     3.2879
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     2.7723
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerBlockDowel-1"
+     ],
+     2.6806
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerReleaseBlock-1"
+     ],
+     2.4279
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerReleaseBlock-1"
+     ],
+     1.5179
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerBlockDowel-1"
+     ],
+     1.4627
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerReleaseBlock-1"
+     ],
+     1.1448
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerLeft-1"
+     ],
+     0.8711
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerRight-1"
+     ],
+     0.8711
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.7853
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.7853
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerLeft-1"
+     ],
+     0.2356
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerRight-1"
+     ],
+     0.2356
+    ],
+    [
+     [
+      "M2 Washer-2",
+      "SearRollerAxle-1"
+     ],
+     0.2239
+    ],
+    [
+     [
+      "M2 Washer-1",
+      "SearRollerAxle-1"
+     ],
+     0.2239
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerReleaseBlock-1"
+     ],
+     0.1989
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerReleaseBlock-1"
+     ],
+     0.1989
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerLeft-1"
+     ],
+     0.1087
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerRight-1"
+     ],
+     0.1087
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": 1.038,
+    "BackerBar7075-1": 0.515,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 13.286,
+    "StopDowel3x24-4": 7.205,
+    "SearSpringSpacerA-1": 6.584,
+    "SearSpringSpacerB-1": 6.205,
+    "TriggerLeft-1": -1000.0,
+    "TriggerRight-1": -1000.0,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": -20,
+   "interf": [
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     31.6995
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     31.6995
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerReleaseBlock-1"
+     ],
+     13.0477
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerLeft-1"
+     ],
+     12.2556
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerRight-1"
+     ],
+     12.2556
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerReleaseBlock-1"
+     ],
+     8.2512
+    ],
+    [
+     [
+      "SearNeedle-6",
+      "TriggerReleaseBlock-1"
+     ],
+     3.787
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerBlockDowel-1"
+     ],
+     3.5743
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     3.2151
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerLeft-1"
+     ],
+     2.8966
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerRight-1"
+     ],
+     2.8966
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerReleaseBlock-1"
+     ],
+     2.5641
+    ],
+    [
+     [
+      "SearNeedle-7",
+      "TriggerReleaseBlock-1"
+     ],
+     2.3453
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerReleaseBlock-1"
+     ],
+     1.4274
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerBlockDowel-1"
+     ],
+     1.2784
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerLeft-1"
+     ],
+     1.2299
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerRight-1"
+     ],
+     1.2299
+    ],
+    [
+     [
+      "SearNeedle-6",
+      "TriggerBlockDowel-1"
+     ],
+     0.5582
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.4366
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.4366
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerLeft-1"
+     ],
+     0.4191
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerRight-1"
+     ],
+     0.4191
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerLeft-1"
+     ],
+     0.2183
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerRight-1"
+     ],
+     0.2183
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": 1.204,
+    "BackerBar7075-1": 0.779,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 13.324,
+    "StopDowel3x24-4": 7.248,
+    "SearSpringSpacerA-1": 6.809,
+    "SearSpringSpacerB-1": 6.248,
+    "TriggerLeft-1": -1000.0,
+    "TriggerRight-1": -1000.0,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": -25,
+   "interf": [
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     30.4186
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     30.4186
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerLeft-1"
+     ],
+     15.3336
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerRight-1"
+     ],
+     15.3336
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerReleaseBlock-1"
+     ],
+     10.9292
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerReleaseBlock-1"
+     ],
+     10.5211
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerBlockDowel-1"
+     ],
+     7.2138
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerLeft-1"
+     ],
+     6.2779
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerRight-1"
+     ],
+     6.2779
+    ],
+    [
+     [
+      "SearNeedle-7",
+      "TriggerReleaseBlock-1"
+     ],
+     4.4797
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     3.3548
+    ],
+    [
+     [
+      "SearNeedle-6",
+      "TriggerReleaseBlock-1"
+     ],
+     2.8991
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerReleaseBlock-1"
+     ],
+     2.2444
+    ],
+    [
+     [
+      "SearNeedle-6",
+      "TriggerLeft-1"
+     ],
+     0.8281
+    ],
+    [
+     [
+      "SearNeedle-6",
+      "TriggerRight-1"
+     ],
+     0.8281
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerLeft-1"
+     ],
+     0.6827
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerRight-1"
+     ],
+     0.6827
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerReleaseBlock-1"
+     ],
+     0.2247
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerReleaseBlock-1"
+     ],
+     0.0916
+    ],
+    [
+     [
+      "SearNeedle-7",
+      "TriggerBlockDowel-1"
+     ],
+     0.0032
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.0014
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.0014
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": 0.876,
+    "BackerBar7075-1": 1.065,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 13.403,
+    "StopDowel3x24-4": 7.335,
+    "SearSpringSpacerA-1": 7.105,
+    "SearSpringSpacerB-1": 6.335,
+    "TriggerLeft-1": -1000.0,
+    "TriggerRight-1": -1000.0,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": -30,
+   "interf": [
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     23.5538
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     23.5538
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerLeft-1"
+     ],
+     17.498
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerRight-1"
+     ],
+     17.498
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerReleaseBlock-1"
+     ],
+     15.7507
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerLeft-1"
+     ],
+     11.9841
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerRight-1"
+     ],
+     11.9841
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerReleaseBlock-1"
+     ],
+     5.1918
+    ],
+    [
+     [
+      "SearNeedle-7",
+      "TriggerReleaseBlock-1"
+     ],
+     3.8663
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerReleaseBlock-1"
+     ],
+     3.5606
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     3.2942
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerLeft-1"
+     ],
+     2.1158
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerRight-1"
+     ],
+     2.1158
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerReleaseBlock-1"
+     ],
+     2.1137
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerBlockDowel-1"
+     ],
+     2.1127
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerBlockDowel-1"
+     ],
+     1.8515
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerLeft-1"
+     ],
+     1.4807
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerRight-1"
+     ],
+     1.4807
+    ],
+    [
+     [
+      "SearNeedle-6",
+      "TriggerLeft-1"
+     ],
+     0.9384
+    ],
+    [
+     [
+      "SearNeedle-6",
+      "TriggerRight-1"
+     ],
+     0.9384
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerBlockDowel-1"
+     ],
+     0.7624
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.6426
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.6426
+    ],
+    [
+     [
+      "SearNeedle-7",
+      "TriggerLeft-1"
+     ],
+     0.3445
+    ],
+    [
+     [
+      "SearNeedle-7",
+      "TriggerRight-1"
+     ],
+     0.3445
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerReleaseBlock-1"
+     ],
+     0.3166
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     0.0239
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     0.0239
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": 0.356,
+    "BackerBar7075-1": 1.371,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 13.521,
+    "StopDowel3x24-4": 7.465,
+    "SearSpringSpacerA-1": 7.27,
+    "SearSpringSpacerB-1": 6.465,
+    "TriggerLeft-1": -1000.0,
+    "TriggerRight-1": -1000.0,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": -35,
+   "interf": [
+    [
+     [
+      "SearRoller-1",
+      "TriggerReleaseBlock-1"
+     ],
+     26.16
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     16.1635
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     16.1635
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerLeft-1"
+     ],
+     15.7126
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerRight-1"
+     ],
+     15.7126
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerLeft-1"
+     ],
+     15.1169
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerRight-1"
+     ],
+     15.1169
+    ],
+    [
+     [
+      "Sear-1",
+      "StopBlock98A-1"
+     ],
+     4.3272
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     3.0717
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerReleaseBlock-1"
+     ],
+     3.0603
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerBlockDowel-1"
+     ],
+     2.7711
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerReleaseBlock-1"
+     ],
+     2.7638
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerRight-1"
+     ],
+     2.2731
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerLeft-1"
+     ],
+     2.2731
+    ],
+    [
+     [
+      "Sear-1",
+      "StopBlock98A-1"
+     ],
+     2.143
+    ],
+    [
+     [
+      "SearNeedle-7",
+      "TriggerLeft-1"
+     ],
+     0.989
+    ],
+    [
+     [
+      "SearNeedle-7",
+      "TriggerRight-1"
+     ],
+     0.989
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     0.6213
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     0.6213
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.5822
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.5822
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerLeft-1"
+     ],
+     0.4787
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerRight-1"
+     ],
+     0.4787
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerBlockDowel-1"
+     ],
+     0.4596
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerBlockDowel-1"
+     ],
+     0.355
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerLeft-1"
+     ],
+     0.2189
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerRight-1"
+     ],
+     0.2189
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerLeft-1"
+     ],
+     0.1087
+    ],
+    [
+     [
+      "SearNeedle-5",
+      "TriggerRight-1"
+     ],
+     0.1087
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     0.0732
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     0.0732
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": -1000.0,
+    "BackerBar7075-1": 1.695,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 13.567,
+    "StopDowel3x24-4": 7.636,
+    "SearSpringSpacerA-1": 7.263,
+    "SearSpringSpacerB-1": 6.636,
+    "TriggerLeft-1": -1000.0,
+    "TriggerRight-1": -1000.0,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": -40,
+   "interf": [
+    [
+     [
+      "SearRoller-1",
+      "TriggerReleaseBlock-1"
+     ],
+     19.9572
+    ],
+    [
+     [
+      "Sear-1",
+      "StopBlock98A-1"
+     ],
+     17.8108
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     13.9119
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     13.9119
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerRight-1"
+     ],
+     10.8335
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerLeft-1"
+     ],
+     10.8335
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerLeft-1"
+     ],
+     10.642
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerRight-1"
+     ],
+     10.642
+    ],
+    [
+     [
+      "Sear-1",
+      "StopBlock98A-1"
+     ],
+     8.8206
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerBlockDowel-1"
+     ],
+     4.7018
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     2.7104
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerRight-1"
+     ],
+     1.9976
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerLeft-1"
+     ],
+     1.9976
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerLeft-1"
+     ],
+     1.9307
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerRight-1"
+     ],
+     1.9307
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerRight-1"
+     ],
+     0.8391
+    ],
+    [
+     [
+      "SearNeedle-3",
+      "TriggerLeft-1"
+     ],
+     0.8391
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerLeft-1"
+     ],
+     0.3526
+    ],
+    [
+     [
+      "SearNeedle-4",
+      "TriggerRight-1"
+     ],
+     0.3526
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerReleaseBlock-1"
+     ],
+     0.1909
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerReleaseBlock-1"
+     ],
+     0.1909
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": -1000.0,
+    "BackerBar7075-1": 2.034,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 12.833,
+    "StopDowel3x24-4": 7.447,
+    "SearSpringSpacerA-1": 6.447,
+    "SearSpringSpacerB-1": 6.614,
+    "TriggerLeft-1": -1000.0,
+    "TriggerRight-1": -1000.0,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": -45,
+   "interf": [
+    [
+     [
+      "Sear-1",
+      "StopBlock98A-1"
+     ],
+     31.1998
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     15.5932
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     15.5932
+    ],
+    [
+     [
+      "Sear-1",
+      "StopBlock98A-1"
+     ],
+     15.4513
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerReleaseBlock-1"
+     ],
+     6.9751
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerLeft-1"
+     ],
+     5.3256
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerRight-1"
+     ],
+     5.3256
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerLeft-1"
+     ],
+     4.5302
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerRight-1"
+     ],
+     4.5302
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerRight-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerLeft-1"
+     ],
+     2.2777
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     2.2276
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerRight-1"
+     ],
+     0.3809
+    ],
+    [
+     [
+      "SearNeedle-2",
+      "TriggerLeft-1"
+     ],
+     0.3809
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerBlockDowel-1"
+     ],
+     0.2899
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerReleaseBlock-1"
+     ],
+     0.2663
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerReleaseBlock-1"
+     ],
+     0.2663
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerLeft-1"
+     ],
+     0.227
+    ],
+    [
+     [
+      "SearNeedle-8",
+      "TriggerRight-1"
+     ],
+     0.227
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": -1000.0,
+    "BackerBar7075-1": 1.536,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 12.156,
+    "StopDowel3x24-4": 6.666,
+    "SearSpringSpacerA-1": 5.666,
+    "SearSpringSpacerB-1": 5.855,
+    "TriggerLeft-1": -1000.0,
+    "TriggerRight-1": -1000.0,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": -50,
+   "interf": [
+    [
+     [
+      "Sear-1",
+      "StopBlock98A-1"
+     ],
+     44.5463
+    ],
+    [
+     [
+      "Sear-1",
+      "StopBlock98A-1"
+     ],
+     22.0611
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     12.8748
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     12.8748
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerLeft-1"
+     ],
+     2.1044
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerRight-1"
+     ],
+     2.1044
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     1.6382
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerLeft-1"
+     ],
+     1.4355
+    ],
+    [
+     [
+      "SearNeedle-9",
+      "TriggerRight-1"
+     ],
+     1.4355
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerRight-1"
+     ],
+     1.16
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerLeft-1"
+     ],
+     1.16
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerLeft-1"
+     ],
+     0.0174
+    ],
+    [
+     [
+      "SearRollerAxle-1",
+      "TriggerRight-1"
+     ],
+     0.0174
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": -1000.0,
+    "BackerBar7075-1": 0.969,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 11.551,
+    "StopDowel3x24-4": 5.938,
+    "SearSpringSpacerA-1": 4.938,
+    "SearSpringSpacerB-1": 5.154,
+    "TriggerLeft-1": -1000.0,
+    "TriggerRight-1": -1000.0,
+    "NutV2-1": 0.188
+   }
+  },
+  {
+   "deg": 10,
+   "interf": [
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     11.4431
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     11.4431
+    ],
+    [
+     [
+      "3x10 Dowel-1",
+      "NutV2-1"
+     ],
+     9.5961
+    ],
+    [
+     [
+      "Sear-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     1.0894
+    ],
+    [
+     [
+      "MirrorSliderBody_MidPlateV2-2",
+      "Sear-1"
+     ],
+     1.0894
+    ],
+    [
+     [
+      "NutStopSleeve-1",
+      "Sear-1"
+     ],
+     0.841
+    ],
+    [
+     [
+      "NutStopSleeve-1",
+      "Sear-1"
+     ],
+     0.8329
+    ],
+    [
+     [
+      "M2 Washer-2",
+      "SearRollerAxle-1"
+     ],
+     0.7418
+    ],
+    [
+     [
+      "M2 Washer-1",
+      "SearRollerAxle-1"
+     ],
+     0.7418
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     0.4698
+    ],
+    [
+     [
+      "NutV2-1",
+      "Sear-1"
+     ],
+     0.062
+    ],
+    [
+     [
+      "NutV2-1",
+      "Sear-1"
+     ],
+     0.062
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": 0.249,
+    "BackerBar7075-1": 0.132,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 13.469,
+    "StopDowel3x24-4": 7.657,
+    "SearSpringSpacerA-1": 6.657,
+    "SearSpringSpacerB-1": 6.657,
+    "TriggerLeft-1": 0.436,
+    "TriggerRight-1": 0.436,
+    "NutV2-1": -1000.0
+   }
+  },
+  {
+   "deg": 15,
+   "interf": [
+    [
+     [
+      "SearRoller-1",
+      "TriggerRight-1"
+     ],
+     22.0784
+    ],
+    [
+     [
+      "SearRoller-1",
+      "TriggerLeft-1"
+     ],
+     21.6648
+    ],
+    [
+     [
+      "3x10 Dowel-1",
+      "NutV2-1"
+     ],
+     19.0206
+    ],
+    [
+     [
+      "Sear-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     3.536
+    ],
+    [
+     [
+      "MirrorSliderBody_MidPlateV2-2",
+      "Sear-1"
+     ],
+     3.536
+    ],
+    [
+     [
+      "Sear-1",
+      "SearSpring-1"
+     ],
+     1.1081
+    ],
+    [
+     [
+      "NutV2-1",
+      "Sear-1"
+     ],
+     0.8996
+    ],
+    [
+     [
+      "NutV2-1",
+      "Sear-1"
+     ],
+     0.8996
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerRight-1"
+     ],
+     0.861
+    ],
+    [
+     [
+      "Sear-1",
+      "TriggerLeft-1"
+     ],
+     0.861
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerRight-1"
+     ],
+     0.6931
+    ],
+    [
+     [
+      "SearNeedle-1",
+      "TriggerLeft-1"
+     ],
+     0.6931
+    ],
+    [
+     [
+      "NutStopSleeve-1",
+      "Sear-1"
+     ],
+     0.3187
+    ],
+    [
+     [
+      "NutStopSleeve-1",
+      "Sear-1"
+     ],
+     0.3186
+    ],
+    [
+     [
+      "M2 Washer-2",
+      "SearRollerAxle-1"
+     ],
+     0.2239
+    ],
+    [
+     [
+      "M2 Washer-1",
+      "SearRollerAxle-1"
+     ],
+     0.2239
+    ]
+   ],
+   "clear_mm": {
+    "StopBlock98A-1": 0.01,
+    "BackerBar7075-1": 0.308,
+    "SearSpring-1": -1000.0,
+    "StopPin2x24-3": 12.522,
+    "StopDowel3x24-4": 7.516,
+    "SearSpringSpacerA-1": 6.516,
+    "SearSpringSpacerB-1": 6.516,
+    "TriggerLeft-1": -1000.0,
+    "TriggerRight-1": -1000.0,
+    "NutV2-1": -1000.0
+   }
+  }
+ ],
+ "swing_refine": {
+  "columns": [
+   "deg",
+   "sear_to_bar_mm",
+   "sear_to_block_mm",
+   "coil_to_sear_mm"
+  ],
+  "rows": [
+   [
+    4.8,
+    0.034,
+    0.757,
+    8.976
+   ],
+   [
+    4,
+    0.027,
+    0.834,
+    8.952
+   ],
+   [
+    3,
+    0.022,
+    0.9,
+    8.923
+   ],
+   [
+    2,
+    0.021,
+    0.9,
+    8.896
+   ],
+   [
+    1,
+    0.024,
+    0.9,
+    8.871
+   ],
+   [
+    0,
+    0.03,
+    0.9,
+    8.847
+   ],
+   [
+    -31,
+    1.435,
+    0.251,
+    8.996
+   ],
+   [
+    -32,
+    1.499,
+    0.147,
+    9.029
+   ],
+   [
+    -33,
+    1.563,
+    0.042,
+    9.063
+   ],
+   [
+    -34,
+    1.629,
+    -1000.0,
+    9.099
+   ]
+  ]
+ }
+}
