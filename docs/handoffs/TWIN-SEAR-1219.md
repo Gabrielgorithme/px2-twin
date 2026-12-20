@@ -102,6 +102,9 @@ Run with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest`, one at a
 - `px2_twin/web/3d/test_perf.py` alone: 6 passed (counters unchanged).
 - Final run of `tests/test_line_endings.py px2_twin/sims/latch_contact/test_chk1.py px2_twin/twin/test_toy_pack.py
   px2_twin/twin/test_toy_latch_pack.py px2_twin/effort/test_effort.py`: 230 passed, 0 failed.
+- Merge fix (12-20): `tests/test_twin_api.py::test_builds_lists_the_definitions_with_notes` and
+  `::test_cache_memory_disk_and_timings` 2 passed (alone); `test_toy_pack.py test_toy_latch_pack.py test_effort.py`
+  224 passed (cold packs, loaded PC: 26 min fixture setup); `test_line_endings.py test_chk1.py` 6 passed.
 
 ## Decisions
 - **Sear spring at the latch = 41.8 N·mm, the middle of the bench band 40.5-43.1.** Alternatives: SEAR-CAD's nominal
