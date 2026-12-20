@@ -193,8 +193,9 @@ Gabriel chose **"T-bone slot, judge on average (Recommended)"** on the [card](..
   - Continuation 4 (18:10-21:00), what happened: the first direct build died silently at 18:44 (cause unknown, no
     traceback). The rerun through an app server (`docs/hss_fatigue/warm_twin.py`, the tests' own path with 7000 s limits)
     warmed **p2_sized in 2202 s** (key `c12dfd3c9e3e079b14579da8`, written 20:14), 3.7x the fixture's 600 s.
-    p2_pick and the five toy packs (cocking, lever, latch, trigger, trigger_loads) were still cold when the session
-    had to stop; see the result block for how far it got.
+    **p2_pick in 3009 s** (cumulative), toy packs **cocking** and **trigger** baked (20:31 / 20:32). **lever** was
+    still baking after 29 min when the session stopped at 20:58 (its child was killed with the server); **latch** and
+    **trigger_loads** not started. The browser tests were therefore not run in this session.
   - `test_line_endings.py` and `effort/test_effort.py` pass (215 tests).
   - **Next session:** first run `python docs/hss_fatigue/warm_twin.py > scratch/warm_twin.log` in the background
     (it skips what is already cached; ~35 min per cold build and minutes per toy pack on a busy PC). Then run
