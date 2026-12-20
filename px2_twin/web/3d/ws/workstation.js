@@ -72,12 +72,14 @@ async function getJSON(url, opts) {
 
 function thresholds() {
   const c = (id) => (W.extra.checks || []).find((x) => x.id === id);
-  const lim = (id, fmtv, unit) => {
+  const lim = (id, fmtv, unit, word = "limit") => {
     const k = c(id);
-    return k && typeof k.limit === "number" ? { y: k.limit, label: `limit ${fmtv(k.limit)} ${unit}`, check: id } : null;
+    return k && typeof k.limit === "number" ? { y: k.limit, label: `${word} ${fmtv(k.limit)} ${unit}`, check: id } : null;
   };
   return {
-    hand: lim("hand_force_target", (v) => fmt(v, 0), "N"),
+    // Gabriel 12-20: the hand line is the design target (check hand_force_target), not the 150 N fail limit
+    // (LimitsSpec.hand_force_limit_N) Play's gauge shows: say "target" so the two numbers don't read as one limit
+    hand: lim("hand_force_target", (v) => fmt(v, 0), "N", "target"),
     strain: lim("limb_strain_target", (v) => fmt(v, 2), "%"),
     finger: lim("latch_trigger_pull", (v) => fmt(v, 0), "N"),
   };
