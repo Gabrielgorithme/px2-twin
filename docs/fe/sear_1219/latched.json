@@ -32,7 +32,7 @@
     4.375,
     15.0235
    ],
-   "radius_mm": 1.9,
+   "radius_mm": 2.0,
    "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; the nose-dowel hole edge is SEAR-CAD's own row F3 (dowel in its hole)"
   },
   {
@@ -42,7 +42,7 @@
     -4.375,
     15.0235
    ],
-   "radius_mm": 1.9,
+   "radius_mm": 2.0,
    "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; the nose-dowel hole edge is SEAR-CAD's own row F3 (dowel in its hole)"
   },
   {
@@ -52,7 +52,7 @@
     4.375,
     0.9687
    ],
-   "radius_mm": 1.4,
+   "radius_mm": 1.6,
    "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges"
   },
   {
@@ -62,7 +62,7 @@
     -4.375,
     0.9687
    ],
-   "radius_mm": 1.4,
+   "radius_mm": 1.6,
    "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges"
   },
   {
@@ -84,44 +84,54 @@
    ],
    "radius_mm": 1.2,
    "reason": "sharp re-entrant step where the cheek overhangs the centre layer cut back round the nut: first pass 276.7 MPa at B(-193.30, 3.5, 15.74), +7.5 % from h 0.222 to 0.111 mm and moving 1.6 mm (FE-SEAR-1219 key 9c81bc2993f52d34): singular, not a stress; SEAR-CAD's drawing note (bull-nose cutter >= R0.25 at the layer steps) rounds it"
+  },
+  {
+   "region": "-y roller-fork centre/cheek layer step (sharp, unrounded in the CAD; -y half only)",
+   "at_B": [
+    -198.88,
+    -3.5,
+    2.52
+   ],
+   "radius_mm": 1.0,
+   "reason": "sharp re-entrant layer step of the -y half by the roller fork: second pass 233.3 MPa, +27.8 % from h 0.386 to 0.193 mm (key e0f013d70e3d5fc8): singular, not a stress; the drawing note's R0.25 bull-nose rounds it"
   }
  ],
  "run": {
-  "key": "e0f013d70e3d5fc8",
-  "n_nodes": 102312,
-  "peak_vm_MPa": 233.32929330759137,
+  "key": "76078da19bdab8ef",
+  "n_nodes": 97102,
+  "peak_vm_MPa": 261.5029612848199,
   "peak_at": [
-   -198.8840550527379,
-   -3.5000020000000003,
-   2.523152906820819
+   -198.6778359389882,
+   3.4999979999999997,
+   1.9924199951796708
   ],
-  "u_peak": 0.5072,
+  "u_peak": 0.5685,
   "converged": false,
-  "convergence": "+27.8 % from local h 0.386 to 0.193 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
-  "h_at_peak": 0.20518749658924398,
+  "convergence": "+23.1 % from local h 0.3 to 0.15 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+  "h_at_peak": 0.18391795172372816,
   "warnings": [],
   "reaction_audit": {
    "applied_N": [
-    -495.55183633529225,
-    -1.1464951817780067e-11,
-    1140.0436418819856
+    -495.5518363352892,
+    2.3829241531381218e-12,
+    1140.0436418819984
    ],
-   "applied_mag_N": 1243.0893483136365,
-   "ref_load_N": 1243.0893483136365,
+   "applied_mag_N": 1243.089348313647,
+   "ref_load_N": 1243.089348313647,
    "ref_kind": "applied_resultant",
    "total_reaction_N": [
     495.5518,
-    2.240535e-11,
+    3.316682e-11,
     -1140.044
    ],
    "total_reaction_mag_N": 1243.0896622606272,
    "equilibrium_residual_N": [
-    -3.6335292236344685e-05,
-    1.0940398182219934e-11,
-    -0.0003581180144465179
+    -3.6335289166800067e-05,
+    3.554974415313812e-11,
+    -0.0003581180017135921
    ],
-   "equilibrium_error_N": 0.0003599566164595632,
-   "equilibrium_error_pct": 2.8956616589779087e-05,
+   "equilibrium_error_N": 0.0003599566034818261,
+   "equilibrium_error_pct": 2.8956615545788154e-05,
    "equilibrium_ok": true,
    "per_fix": {
     "FIX0": {
@@ -132,11 +142,11 @@
      "stabilizer": false,
      "force_N": [
       495.5518,
-      2.240535e-11,
+      3.316682e-11,
       -1140.044
      ],
      "mag_N": 1243.0896622606272,
-     "pct_of_applied": 100.00002525538419
+     "pct_of_applied": 100.00002525538335
     },
     "FIX1": {
      "index": 1,
@@ -145,12 +155,12 @@
      "n_nodes": 1,
      "stabilizer": true,
      "force_N": [
-      0.1963943,
-      -4.385381e-14,
-      -5.292332
+      0.008818052,
+      7.704948e-13,
+      -5.780578
      ],
-     "mag_N": 5.29597476573449,
-     "pct_of_applied": 0.4260333155391413
+     "mag_N": 5.780584725797648,
+     "pct_of_applied": 0.4650176380032125
     },
     "FIX2": {
      "index": 2,
@@ -159,20 +169,20 @@
      "n_nodes": 1,
      "stabilizer": true,
      "force_N": [
-      0.2078053,
-      1.733391e-12,
-      -5.298317
+      0.2049781,
+      -3.463896e-14,
+      -5.226233
      ],
-     "mag_N": 5.302390600021568,
-     "pct_of_applied": 0.4265494356632323
+     "mag_N": 5.230251178649894,
+     "pct_of_applied": 0.4207461986336831
     }
    },
    "leaking_stabilizers": []
   },
-  "masked_max_vm_MPa": 274.1,
+  "masked_max_vm_MPa": 272.1,
   "spots": {
    "nose_arm_corner_+y": {
-    "vm_MPa": 134.5,
+    "vm_MPa": 134.4,
     "u": 0.292,
     "at_B": [
      -193.336,
@@ -181,7 +191,7 @@
     ]
    },
    "nose_arm_corner_-y": {
-    "vm_MPa": 141.5,
+    "vm_MPa": 141.6,
     "u": 0.308,
     "at_B": [
      -193.336,
@@ -190,95 +200,41 @@
     ]
    },
    "upper_cheek_+y": {
-    "vm_MPa": 120.6,
-    "u": 0.262,
+    "vm_MPa": 124.3,
+    "u": 0.27,
     "at_B": [
-     -197.167,
-     3.427,
-     13.506
+     -197.079,
+     3.365,
+     13.581
     ]
    },
    "upper_cheek_-y": {
-    "vm_MPa": 105.8,
+    "vm_MPa": 105.6,
     "u": 0.23,
     "at_B": [
-     -197.172,
-     -4.371,
-     13.501
+     -197.127,
+     -3.627,
+     13.536
     ]
    },
    "pivot_bore_ring": {
-    "vm_MPa": 79.2,
-    "u": 0.172,
+    "vm_MPa": 79.9,
+    "u": 0.174,
     "at_B": [
-     -194.331,
-     -4.875,
-     8.572
+     -194.336,
+     4.87,
+     8.567
     ]
    }
   },
   "local_peaks": [
    {
-    "vm_MPa": 233.3,
-    "u": 0.507,
+    "vm_MPa": 261.5,
+    "u": 0.568,
     "at_B": [
-     -198.884,
-     -3.5,
-     2.523
-    ]
-   },
-   {
-    "vm_MPa": 169.4,
-    "u": 0.368,
-    "at_B": [
-     -202.74,
-     -5.25,
-     1.976
-    ]
-   },
-   {
-    "vm_MPa": 162.0,
-    "u": 0.352,
-    "at_B": [
-     -193.175,
-     -5.25,
-     16.139
-    ]
-   },
-   {
-    "vm_MPa": 161.3,
-    "u": 0.351,
-    "at_B": [
-     -193.28,
-     5.25,
-     16.034
-    ]
-   },
-   {
-    "vm_MPa": 160.5,
-    "u": 0.349,
-    "at_B": [
-     -190.197,
-     -3.5,
-     14.679
-    ]
-   },
-   {
-    "vm_MPa": 160.4,
-    "u": 0.349,
-    "at_B": [
-     -202.702,
-     -3.5,
-     2.016
-    ]
-   },
-   {
-    "vm_MPa": 158.2,
-    "u": 0.344,
-    "at_B": [
-     -198.502,
-     3.482,
-     2.003
+     -198.678,
+     3.5,
+     1.992
     ]
    },
    {
@@ -288,6 +244,60 @@
      -193.608,
      3.5,
      19.071
+    ]
+   },
+   {
+    "vm_MPa": 157.3,
+    "u": 0.342,
+    "at_B": [
+     -199.428,
+     3.5,
+     3.335
+    ]
+   },
+   {
+    "vm_MPa": 154.3,
+    "u": 0.335,
+    "at_B": [
+     -202.048,
+     -3.5,
+     4.479
+    ]
+   },
+   {
+    "vm_MPa": 149.9,
+    "u": 0.326,
+    "at_B": [
+     -202.369,
+     3.5,
+     4.497
+    ]
+   },
+   {
+    "vm_MPa": 148.2,
+    "u": 0.322,
+    "at_B": [
+     -192.667,
+     -5.25,
+     16.669
+    ]
+   },
+   {
+    "vm_MPa": 142.5,
+    "u": 0.31,
+    "at_B": [
+     -194.18,
+     -2.24,
+     13.142
+    ]
+   },
+   {
+    "vm_MPa": 141.6,
+    "u": 0.308,
+    "at_B": [
+     -193.336,
+     -3.5,
+     17.799
     ]
    }
   ]

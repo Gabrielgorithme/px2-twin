@@ -16,7 +16,7 @@ Model:
     in the cheeks and loaded between them (SEAR-CAD).
   - not_converged: the two load-application holes (nose dowel r 2.0 per cheek, axle r 1.6 per cheek, reaching their edges
     at the layer joint and the outer face) the sharp nose-arm layer step (r 1.2 each side) and
-    the -y half's roller-fork layer step (r 1.0): singular, see NC: bearing pressure
+    the roller-fork layer step (r 1.6 each side): singular, see NC: bearing pressure
     ends at the hole edges (SEAR-CAD s20c registered the nose hole the same way); their own rows are SEAR-CAD's F3 / axle.
 Read: the whole-body peak outside the masked balls, and the named spots; u = vM / 460 MPa (7075-T6 at 600 N).
     python docs/fe/sear_1219/latched.py        -> docs/fe/sear_1219/latched.json   (checkpoint scratch/fe_sear_1219_ckpt.json)
@@ -63,10 +63,11 @@ NC = ([{"region": f"{s}y nose-dowel hole (bearing load applied on its face)", "a
           "first pass 276.7 MPa at B(-193.30, 3.5, 15.74), +7.5 % from h 0.222 to 0.111 mm and moving 1.6 mm (FE-SEAR-1219 "
           "key 9c81bc2993f52d34): singular, not a stress; SEAR-CAD's drawing note (bull-nose cutter >= R0.25 at the layer steps) "
           "rounds it"} for s, sg in (("+", 1.0), ("-", -1.0))]
-      + [{"region": "-y roller-fork centre/cheek layer step (sharp, unrounded in the CAD; -y half only)",
-          "at_B": [-198.88, -3.5, 2.52], "radius_mm": 1.0,
-          "reason": "sharp re-entrant layer step of the -y half by the roller fork: second pass 233.3 MPa, +27.8 % from h 0.386 to "
-          "0.193 mm (key e0f013d70e3d5fc8): singular, not a stress; the drawing note's R0.25 bull-nose rounds it"}])
+      + [{"region": f"{s}y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)", "at_B": at, "radius_mm": 1.6,
+          "reason": "sharp re-entrant layer step by the roller fork: -y 233.3 MPa, +27.8 % from h 0.386 to 0.193 mm (key "
+          "e0f013d70e3d5fc8); +y 261.5 MPa, +23.1 % from h 0.30 to 0.15 mm (key 76078da19bdab8ef): singular, not a stress; "
+          "the drawing note's R0.25 bull-nose rounds it"}
+         for s, at in (("+", [-198.9, 3.5, 2.5]), ("-", [-198.9, -3.5, 2.5]))])
 
 
 def _to_part(v, deg=A_LATCHED - POSE_DEG):
