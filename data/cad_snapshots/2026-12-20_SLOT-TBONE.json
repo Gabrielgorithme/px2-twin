@@ -1,0 +1,578 @@
+{
+ "task": "SLOT-TBONE",
+ "date": "2026-12-20",
+ "label": "measured in CAD (read back from disk after the save); FE rows simulated (CalculiX, h 0.08)",
+ "approval": "Gabriel 12-20 ~17:50, 'T-bone slot, judge on average (Recommended)' (run2/lock/7_order_and_later.md)",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_archive/SLOT-TBONE_before_2026-12-20.zip",
+  "zip_sha256": "8023a08e35cd4bb05847aef859e8aaa98fd0763a90c78bd8a3191f19674b364f",
+  "holds": [
+   "Components/SliderBody_MidPlateV2.SLDPRT",
+   "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+   "Assemblies/A. Slider.SLDASM"
+  ],
+  "run_backup": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-20_SLOT-TBONE_run2.zip"
+ },
+ "read_before": {
+  "sha256_match_SEAR_BACKER_after": true,
+  "sketch19_corner_dev_vs_SEAR_BACKER_mm_max": 0.0005,
+  "sketch19": "fully defined, 0 rebuild errors"
+ },
+ "inventory": {
+  "files_before": 210,
+  "files_after": 210,
+  "identical": 208,
+  "changed_or_added": {
+   "Components/MirrorSliderBody_MidPlateV2.SLDPRT": {
+    "before_sha256": "7e1ee89a4dfedcdebc848d1589c3978251809182a220ecbd850e90e1fc1a59c7",
+    "after_sha256": "6011308b6fbed3aabbb87d103ab5e3318758a284433f701f73195c1c5640be63",
+    "size": [
+     270455,
+     268932
+    ]
+   },
+   "Components/SliderBody_MidPlateV2.SLDPRT": {
+    "before_sha256": "a0e1f392c5ce0ba68bc23ed3e99233b23d92f303c429c699e31b19ce5a5042d9",
+    "after_sha256": "b04fe3b26e5cc24953a456efbc80e9f9598d279968282fa30968bfef0e21868c",
+    "size": [
+     420562,
+     402966
+    ]
+   }
+  }
+ },
+ "edit": "SliderBody_MidPlateV2 Sketch19: rectangle 4.05 x 2.05 unchanged; the four r 0.75 reliefs moved as slot_poly_tbone (bearing end on the long walls at u1 - 0.75 tangent to the end wall, the front one at P_BACK + 2.00 as solved; free end on the u0 line at p0 + 0.75 / p1 - 0.75); free-end wall line -> construction; fully defined (D2 0.573 / D5 3.722 seat corner from pin D, D12 4.05, D19 2.05, D20 14.66 deg, D21 r 0.75 + 3 equal, D22 2.00 front relief centre from the back wall, tangencies); Cut-Extrude11 unchanged; MirrorSliderBody_MidPlateV2 (MirrorStock) rebuilt",
+ "read_back": {
+  "corners_B": {
+   "seat_u1p0": [
+    -206.77799999999996,
+    11.67700000000005
+   ],
+   "u0p0": [
+    -202.8598490722859,
+    10.652015459798058
+   ],
+   "u0p1": [
+    -202.34102973712191,
+    12.635277040492852
+   ],
+   "u1p1_from_walls": [
+    -206.259180664836,
+    13.660261580694847
+   ]
+  },
+  "corner_dev_vs_SEAR_BACKER_mm": [
+   0.0,
+   5e-05,
+   4e-05,
+   4e-05
+  ],
+  "corner_dev_vs_slot_geom_mm": [
+   0.00036,
+   0.00048,
+   0.00051,
+   0.0004
+  ],
+  "relief_centres_B": {
+   "c1_bearing_back (Arc14)": [
+    -206.05241649486774,
+    11.487188048110779
+   ],
+   "c2_bearing_front (Arc15)": [
+    -205.5462512898297,
+    13.422077395130044
+   ],
+   "c3_free_back (Arc17)": [
+    -202.67003712039661,
+    11.377598964930296
+   ],
+   "c4_free_front (Arc16)": [
+    -202.53084168901117,
+    11.909693535360617
+   ]
+  },
+  "relief_dia_mm": [
+   1.5,
+   1.5,
+   1.5,
+   1.5
+  ],
+  "centre_dev_vs_slot_poly_tbone_mm": [
+   0.00038,
+   0.00042,
+   0.00049,
+   0.0005
+  ],
+  "end_wall_flat_planar_mm": 2.0,
+  "back_wall_flat_mm": 2.55,
+  "front_wall_flat_mm": 2.55167,
+  "end_wall_dev_at_p2.05_mm": 0.00167,
+  "slot_area_sketch_mm2": 11.2813,
+  "slot_area_sharp_geom_eb250tb_mm2": 11.2811,
+  "poly_valid": true,
+  "sketch19_status": "fully defined (swConstrainedStatus 3)",
+  "volume_mm3": [
+   12683.646,
+   12688.291
+  ],
+  "volume_change_mm3": 4.645,
+  "volume_change_expected_exact_mm3": 4.6452,
+  "mirror_slot_hausdorff_vs_parent_mm": 0.0,
+  "mirror_volume_mm3": 12688.291,
+  "whats_wrong": [],
+  "sketch_entities_sketch_frame_mm": {
+   "Arc14": [
+    "arc",
+    [
+     -11.487188048110779,
+     29.834283505132245
+    ],
+    0.7499999999999906,
+    [
+     -11.297376096221539,
+     30.55986701026448
+    ],
+    [
+     -11.67700000000005,
+     29.108700000000013
+    ]
+   ],
+   "Arc15": [
+    "arc",
+    [
+     -13.422077395130044,
+     30.340448710170275
+    ],
+    0.7500000000000195,
+    [
+     -13.611889347019334,
+     29.614865205038022
+    ],
+    [
+     -13.281059950969745,
+     31.077072142082713
+    ]
+   ],
+   "Arc16": [
+    "arc",
+    [
+     -11.909693535360617,
+     33.35585831098882
+    ],
+    0.7499999999999919,
+    [
+     -12.635277040492852,
+     33.545670262878076
+    ],
+    [
+     -11.467054248485239,
+     33.9613089379721
+    ]
+   ],
+   "Arc17": [
+    "arc",
+    [
+     -11.377598964930296,
+     33.21666287960336
+    ],
+    0.7499999999999925,
+    [
+     -11.467054248485239,
+     33.9613089379721
+    ],
+    [
+     -10.652015459798058,
+     33.0268509277141
+    ]
+   ],
+   "Line14": [
+    "line",
+    false,
+    [
+     -10.652015459798058,
+     33.0268509277141
+    ],
+    [
+     -11.297376096221539,
+     30.55986701026448
+    ]
+   ],
+   "Line15": [
+    "line",
+    false,
+    [
+     -11.67700000000005,
+     29.108700000000013
+    ],
+    [
+     -13.611889347019334,
+     29.614865205038022
+    ]
+   ],
+   "Line16": [
+    "line",
+    false,
+    [
+     -13.281059950969745,
+     31.077072142082713
+    ],
+    [
+     -12.635277040492852,
+     33.545670262878076
+    ]
+   ],
+   "Line17": [
+    "line",
+    true,
+    [
+     -10.652015459798058,
+     33.0268509277141
+    ],
+    [
+     -12.635277040492852,
+     33.545670262878076
+    ]
+   ],
+   "Line18": [
+    "line",
+    true,
+    [
+     -11.67700000000005,
+     29.108700000000013
+    ],
+    [
+     -11.677000000000051,
+     33.29498590439965
+    ]
+   ]
+  }
+ },
+ "walls_mm": {
+  "before": {
+   "slot_to_pinD": 1.5159,
+   "slot_to_outline": 3.1899
+  },
+  "after": {
+   "slot_to_pinD": 2.2627,
+   "slot_to_outline": 3.428
+  },
+  "rule": ">= 1.0"
+ },
+ "flat_in_slot": {
+  "interference_mm3_both_plates": 0.0,
+  "seat_face_gap_mm_max": 0.0003,
+  "front_and_free_end_gap_mm": 0.05,
+  "end_wall_contact_mm": 2.0
+ },
+ "swing_deg": {
+  "5": {
+   "bar": 1.0162,
+   "block": 0.7119,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.3601,
+   "slotMir": 5.5072
+  },
+  "4.8": {
+   "bar": 1.0129,
+   "block": 0.7317,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.356,
+   "slotMir": 5.5072
+  },
+  "2": {
+   "bar": 0.9709,
+   "block": 0.9,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.3115,
+   "slotMir": 5.5075
+  },
+  "0": {
+   "bar": 0.947,
+   "block": 0.9,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.2922,
+   "slotMir": 5.5066
+  },
+  "-2": {
+   "bar": 0.9284,
+   "block": 0.9,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.2812,
+   "slotMir": 5.5086
+  },
+  "-5": {
+   "bar": 0.9103,
+   "block": 0.9021,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.2763,
+   "slotMir": 5.5189
+  },
+  "-10": {
+   "bar": 0.9061,
+   "block": 0.9411,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.2718,
+   "slotMir": 5.5672
+  },
+  "-15": {
+   "bar": 0.9347,
+   "block": 1.037,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.2976,
+   "slotMir": 5.6655
+  },
+  "-20": {
+   "bar": 0.996,
+   "block": 1.2003,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.3821,
+   "slotMir": 5.7622
+  },
+  "-30": {
+   "bar": 1.2924,
+   "block": 0.3558,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.7662,
+   "slotMir": 5.7728
+  },
+  "-33": {
+   "bar": 1.4274,
+   "block": 0.0418,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.9257,
+   "slotMir": 5.7728
+  },
+  "-33.4": {
+   "bar": 1.4467,
+   "block": 0.0,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.9482,
+   "slotMir": 5.7728
+  },
+  "-34": {
+   "bar": 1.4763,
+   "block": 0.0,
+   "MidV2": 0.07,
+   "MirV2": 5.5,
+   "slotV2": 0.9823,
+   "slotMir": 5.7728
+  },
+  "-45": {
+   "bar": 1.9707,
+   "block": 0.0,
+   "MidV2": 0.07,
+   "MirV2": 5.4946,
+   "slotV2": 1.6859,
+   "slotMir": 5.8001
+  },
+  "-50": {
+   "bar": 1.3242,
+   "block": 0.0,
+   "MidV2": 0.07,
+   "MirV2": 5.0065,
+   "slotV2": 1.9682,
+   "slotMir": 5.6339
+  }
+ },
+ "fe_408_tbone": {
+  "key": "ccb57ab8263f3536",
+  "shot_N": 408,
+  "h_edge": 0.08,
+  "n_nodes": 244417,
+  "variant": "tb",
+  "bar_peak_vm_MPa": 2223.3,
+  "sides": {
+   "plus": {
+    "vm_MPa": 1286.7,
+    "vm_at_B": [
+     -205.129,
+     5.773,
+     11.201
+    ],
+    "max_principal_MPa": 202.3,
+    "max_principal_at_B": [
+     -205.191,
+     5.989,
+     11.249
+    ],
+    "min_principal_MPa": -2337.9,
+    "wall_force_N": {
+     "end": 193.4,
+     "back": 269.4
+    },
+    "nominal_area_mm2": {
+     "end": 3.587,
+     "back": 4.462
+    },
+    "fe_patch_area_mm2": {
+     "end": 0.5412,
+     "back": 0.4983
+    },
+    "avg_bearing_nominal_MPa": {
+     "end": 53.9,
+     "back": 60.4
+    },
+    "avg_bearing_fe_patch_MPa": {
+     "end": 357.4,
+     "back": 540.6
+    },
+    "limit_MPa": 369.8,
+    "u_peak_vm": 3.479,
+    "u_peak_max_principal": 0.547,
+    "u_avg_nominal": {
+     "end": 0.146,
+     "back": 0.163
+    }
+   },
+   "minus": {
+    "vm_MPa": 1433.2,
+    "vm_at_B": [
+     -205.086,
+     -5.783,
+     11.138
+    ],
+    "max_principal_MPa": 238.3,
+    "max_principal_at_B": [
+     -204.941,
+     -5.654,
+     11.174
+    ],
+    "min_principal_MPa": -2469.6,
+    "wall_force_N": {
+     "end": 307.4,
+     "back": 437.3
+    },
+    "nominal_area_mm2": {
+     "end": 3.587,
+     "back": 4.462
+    },
+    "fe_patch_area_mm2": {
+     "end": 0.7236,
+     "back": 0.7288
+    },
+    "avg_bearing_nominal_MPa": {
+     "end": 85.7,
+     "back": 98.0
+    },
+    "avg_bearing_fe_patch_MPa": {
+     "end": 424.9,
+     "back": 600.1
+    },
+    "limit_MPa": 369.8,
+    "u_peak_vm": 3.876,
+    "u_peak_max_principal": 0.644,
+    "u_avg_nominal": {
+     "end": 0.232,
+     "back": 0.265
+    }
+   }
+  }
+ },
+ "fe_408_old_slot": null,
+ "fe_600_tbone_cited": {
+  "key": "ad97c181cbbb4637",
+  "shot_N": 600,
+  "h_edge": 0.08,
+  "n_nodes": 243233,
+  "variant": "tb",
+  "bar_peak_vm_MPa": 2575.8,
+  "sides": {
+   "plus": {
+    "vm_MPa": 1513.7,
+    "vm_at_B": [
+     -205.125,
+     5.836,
+     11.164
+    ],
+    "max_principal_MPa": 265.2,
+    "max_principal_at_B": [
+     -205.201,
+     5.842,
+     11.247
+    ],
+    "min_principal_MPa": -2730.8,
+    "wall_force_N": {
+     "end": 254.3,
+     "back": 354.7
+    },
+    "nominal_area_mm2": {
+     "end": 3.587,
+     "back": 4.462
+    },
+    "fe_patch_area_mm2": {
+     "end": 0.5998,
+     "back": 0.7695
+    },
+    "avg_bearing_nominal_MPa": {
+     "end": 70.9,
+     "back": 79.5
+    },
+    "avg_bearing_fe_patch_MPa": {
+     "end": 424.0,
+     "back": 461.0
+    },
+    "limit_MPa": 460.0,
+    "u_peak_vm": 3.291,
+    "u_peak_max_principal": 0.577,
+    "u_avg_nominal": {
+     "end": 0.154,
+     "back": 0.173
+    }
+   },
+   "minus": {
+    "vm_MPa": 2014.4,
+    "vm_at_B": [
+     -205.138,
+     -5.778,
+     11.245
+    ],
+    "max_principal_MPa": 288.2,
+    "max_principal_at_B": [
+     -205.232,
+     -5.932,
+     11.242
+    ],
+    "min_principal_MPa": -4375.2,
+    "wall_force_N": {
+     "end": 405.4,
+     "back": 576.2
+    },
+    "nominal_area_mm2": {
+     "end": 3.587,
+     "back": 4.462
+    },
+    "fe_patch_area_mm2": {
+     "end": 0.8648,
+     "back": 1.0736
+    },
+    "avg_bearing_nominal_MPa": {
+     "end": 113.0,
+     "back": 129.1
+    },
+    "avg_bearing_fe_patch_MPa": {
+     "end": 468.8,
+     "back": 536.7
+    },
+    "limit_MPa": 460.0,
+    "u_peak_vm": 4.379,
+    "u_peak_max_principal": 0.627,
+    "u_avg_nominal": {
+     "end": 0.246,
+     "back": 0.281
+    }
+   }
+  }
+ }
+}

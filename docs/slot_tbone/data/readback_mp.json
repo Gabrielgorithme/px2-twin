@@ -1,0 +1,236 @@
+{
+ "status": 3,
+ "segs": {
+  "Arc14": [
+   "arc",
+   [
+    -11.487188048110779,
+    29.834283505132245
+   ],
+   0.7499999999999906,
+   [
+    -11.297376096221539,
+    30.55986701026448
+   ],
+   [
+    -11.67700000000005,
+    29.108700000000013
+   ]
+  ],
+  "Arc15": [
+   "arc",
+   [
+    -13.422077395130044,
+    30.340448710170275
+   ],
+   0.7500000000000195,
+   [
+    -13.611889347019334,
+    29.614865205038022
+   ],
+   [
+    -13.281059950969745,
+    31.077072142082713
+   ]
+  ],
+  "Arc16": [
+   "arc",
+   [
+    -11.909693535360617,
+    33.35585831098882
+   ],
+   0.7499999999999919,
+   [
+    -12.635277040492852,
+    33.545670262878076
+   ],
+   [
+    -11.467054248485239,
+    33.9613089379721
+   ]
+  ],
+  "Arc17": [
+   "arc",
+   [
+    -11.377598964930296,
+    33.21666287960336
+   ],
+   0.7499999999999925,
+   [
+    -11.467054248485239,
+    33.9613089379721
+   ],
+   [
+    -10.652015459798058,
+    33.0268509277141
+   ]
+  ],
+  "Line14": [
+   "line",
+   false,
+   [
+    -10.652015459798058,
+    33.0268509277141
+   ],
+   [
+    -11.297376096221539,
+    30.55986701026448
+   ]
+  ],
+  "Line15": [
+   "line",
+   false,
+   [
+    -11.67700000000005,
+    29.108700000000013
+   ],
+   [
+    -13.611889347019334,
+    29.614865205038022
+   ]
+  ],
+  "Line16": [
+   "line",
+   false,
+   [
+    -13.281059950969745,
+    31.077072142082713
+   ],
+   [
+    -12.635277040492852,
+    33.545670262878076
+   ]
+  ],
+  "Line17": [
+   "line",
+   true,
+   [
+    -10.652015459798058,
+    33.0268509277141
+   ],
+   [
+    -12.635277040492852,
+    33.545670262878076
+   ]
+  ],
+  "Line18": [
+   "line",
+   true,
+   [
+    -11.67700000000005,
+    29.108700000000013
+   ],
+   [
+    -11.677000000000051,
+    33.29498590439965
+   ]
+  ]
+ },
+ "describe": {
+  "esquisse": "Sketch19",
+  "statut": "totalement contrainte",
+  "segments": {
+   "circle": 5,
+   "arc": 4,
+   "line": 3,
+   "line de construction": 2
+  },
+  "cotes": [
+   "D1 = 6 mm (diametre) : Arc2",
+   "D3 = 2 mm (diametre) : Arc5",
+   "D4 = 3 mm (diametre) : Arc6",
+   "D6 = 6.5 mm (horizontale) : Point(0.000;0.000), Arc2.centre",
+   "D7 = 12.99 mm (verticale) : Point(0.000;0.000), Arc2.centre",
+   "D8 = 6.7 mm (horizontale) : Arc2.centre, Arc5.centre",
+   "D9 = 6.8967 mm (verticale) : Arc2.centre, Arc5.centre",
+   "D10 = 12.25 mm (horizontale) : Point(0.000;0.000), Arc6.centre",
+   "D11 = 5.5 mm (verticale) : Arc5.centre, Arc6.centre",
+   "D16 = 4 mm (diametre) : Arc7",
+   "D17 = 4.5 mm (horizontale) : Point(0.000;0.000), Arc7.centre",
+   "D18 = 26.39 mm (verticale) : Point(0.000;0.000), Arc7.centre",
+   "D13 = 3 mm (diametre) : Arc9",
+   "D14 = 10.15 mm (horizontale) : Arc6.centre, Arc9.centre",
+   "D15 = 18.5 mm (verticale) : Arc6.centre, Arc9.centre",
+   "D2 = 0.573 mm (horizontale) : Arc6.centre, Arc14.fin",
+   "D5 = 3.722 mm (verticale) : Arc6.centre, Arc14.fin",
+   "D12 = 4.05 mm (lineaire) : Line17, Line15",
+   "D19 = 2.05 mm (lineaire) : Line16, Line14",
+   "D20 = 14.66 deg (angle) : Line18, Line14",
+   "D21 = 0.75 mm (rayon) : Arc14",
+   "D22 = 2 mm (lineaire) : Arc15.centre, Line14"
+  ],
+  "relations": [
+   "coincidente : Line14, Arc14.centre",
+   "coincidente : Line14, Arc14.fin",
+   "coincidente : Line17, Arc16.centre",
+   "coincidente : Line17, Arc17.centre",
+   "coincidente : Line17, Line18.fin",
+   "egale : Arc15, Arc14",
+   "egale : Arc16, Arc14",
+   "egale : Arc17, Arc14",
+   "parallele : Line14, Line16",
+   "parallele : Line15, Line17",
+   "perpendiculaire : Line14, Line15",
+   "tangente : Line14, Arc17",
+   "tangente : Line15, Arc14",
+   "tangente : Line15, Arc15",
+   "tangente : Line16, Arc16",
+   "verticale : Line18"
+  ]
+ },
+ "part": {
+  "title": "SliderBody_MidPlateV2",
+  "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderBody_MidPlateV2.SLDPRT",
+  "whats_wrong": [],
+  "feature_errors": [],
+  "volume_mm3": 12688.291,
+  "mass_g": 35.654,
+  "material": "7075-T6, Plate (SS)",
+  "bodies": 1,
+  "underdefined_sketches": [],
+  "dirty": false,
+  "clean": true
+ },
+ "r075_faces": [
+  [
+   "Cut-Extrude11",
+   [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   true,
+   0
+  ],
+  [
+   "Cut-Extrude11",
+   [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   true,
+   0
+  ],
+  [
+   "Cut-Extrude11",
+   [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   true,
+   0
+  ],
+  [
+   "Cut-Extrude11",
+   [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   true,
+   0
+  ]
+ ]
+}

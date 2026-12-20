@@ -41,6 +41,26 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-20T17:01:26"
+  },
+  "tb408_h080": {
+   "slot": "tb408_h080",
+   "key": "ccb57ab8263f3536",
+   "name": "hssfat_slot_eb250tb_h080_secant200_408",
+   "where": "winder",
+   "peak_vm": 2223.342925959493,
+   "peak_at": [
+    -206.27166748046875,
+    -7.263921842413526,
+    13.611526489257812
+   ],
+   "u": 6.012284818711447,
+   "allowable": 369.8,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 3.104281814743612e-14,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T23:50:53"
   }
  }
 }
