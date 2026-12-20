@@ -4508,13 +4508,14 @@
     "CAD-RESYNC-1219"
    ],
    "tests": "tests/test_line_endings.py",
-   "title": "Geometry margin for the sear stop (Gabriel 12-19 ~23:00, 'Find geometry margin'): the smallest change within room and his machining limits that gives a cocking margin >= 1.5 at the worst corner and a stop ratio >= 1.25 below 40.3 MPa 98A, lug and backer u <= 0.85, latch 300/300; study on copies, one card",
+   "title": "Geometry margin for the sear stop (Gabriel 12-19 ~23:00, 'Find geometry margin'): the smallest change within room and his machining limits that gives a cocking margin >= 1.5 at the worst corner and a stop ratio >= 1.25 below 40.3 MPa 98A, lug and backer u <= 0.85 (backer redesign from FE-PLATES-1219: 3D contact u 1.50 today), latch 300/300; study on copies, one card",
    "spec": "run2/specs/SEAR-MARGIN.md; docs/handoffs/SEAR-CAD.md; run2/lock/3_trigger.md; run2/lock/6_solidworks.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
    "acceptance": [
     "Cocking margin >= 1.5 at the worst tolerance corner and stop energy ratio >= 1.25 down to the lowest 98A stiffness reached (below 40.3 MPa, e.g. 35; the floor stated), with lug and backer u <= 0.85 (converged FE at the stiff 98A end), latch 0 no-latch in 300 draws, every clearance and wall kept; or how far the best change gets and what would be needed.",
     "Whole-mechanism context, solved parts kept; his end mills r 0.2 / 0.5 / 0.75, 3-axis, stock springs only, no Amazon.de; no limit lowered or check redefined; numbers labelled simulated / hand / estimate / assumed.",
+    "BackerBar7075 redesign (amendment 12-20): backer u <= 0.85 at the 600 N shot with the 200 MPa secant and the Gent-111 block (408 N reported), checked with the same 3D contact model as FE-PLATES-1219 (docs/fe/plates1219/backer.py from branch run2/FE-PLATES-1219, commit named), two-density converged on the winner, MidPlateV2 slot-edge bearing reported; candidates incl. a stock steel key / flat bar in the same slots, a stronger section, a mid support on the plate faces, each judged together with the stop ratio >= 1.25 at the soft 98A end, cocking >= 1.5, room and machining limits; no narrower material window or bench test.",
     "Copies only: Gabriel's CAD folder inventory identical before and after.",
-    "ONE needs_human card in his template with before/after pictures, the exact CAD edits and both margins old -> new; docs/handoffs/SEAR-MARGIN.md with a plain summary first and ## Decisions."
+    "ONE needs_human card, one combined question in his template ('Are you okay for changing part X and Y, for purpose Z?') naming every changed part, with before/after pictures, the exact CAD edits, both margins and the backer u old -> new; docs/handoffs/SEAR-MARGIN.md with a plain summary first and ## Decisions."
    ]
   },
   {
