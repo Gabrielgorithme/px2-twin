@@ -108,6 +108,9 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
         for k in ("mu_st", "nut_material_E_MPa", "nut_material_name", "sear_material_name", "nut_yield_MPa"):
             if k in lt:
                 setattr(d.latch, k, lt[k])
+        ss = lt.get("sear_spring")
+        if ss is not None:  # TWIN-SEAR-1219: the stock 1.4 mm sear spring's closing torque at the latch (was the base preset's)
+            d.latch.sear_spring_torque_Nmm = float(ss["value"])
     ac = (defn.get("stow") or {}).get("arc_centre_x_B")
     if ac is not None:  # TWIN-COCK: the stow curve where the plates have it cut, not at the brace-derived rule
         d.stow.arc_centre_x_B = float(_v(defn["stow"], "arc_centre_x_B"))
@@ -315,6 +318,8 @@ def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
         "sims": {n: s.version for n, s in sorted(engine.sims.items())},
         "string_spec": (hashlib.sha256((REPO / "data" / "string_spec.json").read_bytes()).hexdigest()
                         if defn.get("string_model") else None),
+        **({"sear_stop_inputs": hashlib.sha256(_repo_path(ss["inputs_file"]).read_bytes()).hexdigest()}
+           if (ss := (defn.get("latch") or {}).get("sear_spring") or {}).get("inputs_file") else {}),
     })
 
 

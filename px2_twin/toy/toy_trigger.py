@@ -36,7 +36,7 @@ import numpy as np
 
 from px2_twin.twin import toy_pack as TP
 
-TRIGGER_PART_VERSION = "1.0.0"
+TRIGGER_PART_VERSION = "1.1.0"   # 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop
 H_DEG = 2.0 ** -6            # pose and force table spacing: the sim's hold-scan lattice (nested in the break lattice)
 PHI_MAX_DEG = 5.0            # tables run to here (or to the last pose the sim can solve): every break below lies inside
 CHECK_FORCES_N = (331.0, 517.0, 600.0)
@@ -469,18 +469,61 @@ def _release_module():
     return mod
 
 
+SEAR_STOP_FILE = REPO / "data" / "twin" / "builds" / "p2_sized_sear_stop.json"
+
+
+def sear_stop_inputs() -> dict[str, Any]:
+    """TWIN-SEAR-1219: the approved sear stop's inputs (stock 1.4 mm spring on the moved pin D, the 7075 sear's mass and
+    inertia from CAD, the flat lug on the Flexfill 98A block), each with its source and label
+    (docs/twin/TWIN-SEAR-1219/sear_inputs.py writes the file)."""
+    import json
+
+    return json.loads(SEAR_STOP_FILE.read_text(encoding="utf-8"))
+
+
+def sear_stop_setup(M) -> dict[str, Any]:
+    """The release model ``M`` (a fresh module from ``_release_module``) put on the approved sear stop: its sear spring
+    table replaced by the new spring's closing curve, and the keyword arguments of ``M.run`` for the sear (inertia from
+    CAD, the 98A block law at Play's modulus, first contact 33.4 deg open). The nut side is unchanged (NutStopSleeve
+    kept). Returns {"kw": run's keywords, "meta": what the pack records}."""
+    S = sear_stop_inputs()
+    cv = np.array(S["spring"]["closing_curve"]["opening_deg_Nmm"], dtype=float)
+    M.TSEAR = np.interp(M._PH / M.D2R, cv[:, 0], cv[:, 1]) * 1e-3          # N m closing, held past both ends
+    st = S["stop"]
+    E = float(st["E_c_MPa"][st["E_c_play"]])
+    k_M = E * float(st["width_mm"]) * float(st["I2_mm2"])                    # N mm per unit sin(dtheta)
+    a_mm = 0.5 * (float(st["r_mm"][0]) + float(st["r_mm"][-1]))           # arm the law is written at (any arm: M exact)
+
+    def block(pen_m: float) -> float:
+        return k_M * math.sin(pen_m / (a_mm * 1e-3)) / a_mm                 # N at the arm a_mm
+
+    kw = {"I_sear": float(S["sear"]["I_total_kg_m2"]), "curve_sear": block,
+          "sear_stop": (float(st["first_contact_open_deg"]), a_mm)}
+    meta = {"I_sear_kg_m2": kw["I_sear"], "sear_stop_open_deg": kw["sear_stop"][0], "block_arm_mm": a_mm,
+            "block_E_c_MPa": E, "block_E_c_name": st["E_c_play"], "block_M_per_sin_Nmm": k_M,
+            "spring_latch_closing_Nmm": S["spring"]["latch_closing_Nmm"],
+            "source": str(SEAR_STOP_FILE.relative_to(REPO)).replace("\\", "/"),
+            "label": ("sear inertia from CAD (7075 body + the steel parts that turn with it, densities assumed); spring "
+                      "assumed (stock part, coil formula) on SEAR-CAD's wire model; block law estimate (SEAR-CAD linear "
+                      "Winkler), E_c %s %.1f MPa of the 98A band 42.3-200 (assumed); elastic" % (st["E_c_play"], E))}
+    return {"kw": kw, "meta": meta, "block_M_per_sin_Nmm": k_M, "inputs": S}
+
+
 def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100) -> dict[str, Any]:
-    """docs/trig_stops/release_model.run (model "bow", TRIG-HW's hard stops K_HARD, undamped contacts, 1e-7 s) at F0,
-    with its state recorded every ``every`` steps. The stepping below is run()'s loop unchanged plus the recorder;
-    its summary must equal run()'s own (checked here, bit for bit)."""
+    """docs/trig_stops/release_model.run (model "bow", TRIG-HW's hard nut stop K_HARD, the sear on the approved stop:
+    TWIN-SEAR-1219's ``sear_stop_setup``, undamped contacts, 1e-7 s) at F0, with its state recorded every ``every``
+    steps. The stepping below is run()'s loop unchanged plus the recorder; its summary must equal run()'s own (checked
+    here, bit for bit)."""
     M = _release_module()
     k_stop = M.K_HARD
-    ref = M.run(F0, bolt_gr, k_stop)
-    I_n, I_s = M.INPUTS["I_nut_kg_m2"]["value"], M.INPUTS["I_sear_kg_m2"]["value"]
+    ss = sear_stop_setup(M)
+    ref = M.run(F0, bolt_gr, k_stop, **ss["kw"])
+    I_n, I_s = M.INPUTS["I_nut_kg_m2"]["value"], ss["kw"]["I_sear"]
+    cs = ss["kw"]["curve_sear"]
     ks = M.INPUTS["k_str_N_per_mm"]["value"] * 1e3
     m = M.INPUTS["m_str_g"]["value"] * 1e-3 + bolt_gr * M.GRAIN_G * 1e-3
     th_ns, a_ns = M.INPUTS["nut_stop"]["theta_deg"] * M.D2R, M.INPUTS["nut_stop"]["arm_mm"] * 1e-3
-    ph_ss, a_ss = M.INPUTS["sear_stop"]["open_deg"] * M.D2R, M.INPUTS["sear_stop"]["arm_mm"] * 1e-3
+    ph_ss, a_ss = ss["kw"]["sear_stop"][0] * M.D2R, ss["kw"]["sear_stop"][1] * 1e-3
     Kns = M.K_NS_CONTACT * (5e-3) ** 2
     c_str = 2 * M.ZETA_CONTACT * math.sqrt(M.K_STRING_CONTACT * m)
     c_ns = 2 * M.ZETA_CONTACT * math.sqrt(Kns * I_s)
@@ -526,7 +569,7 @@ def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100) -> dict[
         if th > th_ns:
             Tn -= k_stop * ((th - th_ns) * a_ns) * a_ns
         if ph > ph_ss:
-            Ts -= k_stop * ((ph - ph_ss) * a_ss) * a_ss
+            Ts -= cs((ph - ph_ss) * a_ss) * a_ss * 1.0      # run(): stop_force(pen, kss, cs) * a_ss * e2 (e2 = 1.0)
         return fx / m, Tn / I_n, Ts / I_s
 
     for k in range(int(t_end / dt)):
@@ -574,8 +617,28 @@ def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100) -> dict[
                       "shot (shot_dynamics releases the string at once); rigid bodies, penalty contacts, no friction "
                       "(energies are upper bounds), the trigger not modelled after the break; nut and sear angles "
                       "are opening angles from the latched pose (nut + = opening, sear + = opening = - twin sear "
-                      "angle), string x forward from the latched seat; bolt %.0f gr assumed" % bolt_gr),
+                      "angle), string x forward from the latched seat; bolt %.0f gr assumed; sear on the approved "
+                      "stop (TWIN-SEAR-1219: 98A block law, sear inertia from CAD, stock 1.4 mm spring)" % bolt_gr),
+            "sear_stop": _sear_stop_result(ref, ss),
             "reproduces_run": True}
+
+
+def _sear_stop_result(ref: dict[str, Any], ss: dict[str, Any]) -> dict[str, Any]:
+    """What the replay's sear does on the 98A block: deepest opening, peak moment and the block's largest strain
+    (the law's own e = r sin(dtheta) / t), against the room end and SEAR-CAD's strain caps."""
+    st = ss["inputs"]["stop"]
+    s = ref["sear"]
+    out = dict(ss["meta"])
+    if s.get("pen_mm") is None:
+        out.update({"contact": False})
+        return out
+    dth = s["pen_mm"] / ss["kw"]["sear_stop"][1]                       # rad past first contact
+    e_max = max(r / t for r, t in zip(st["r_mm"], st["t_mm"])) * math.sin(dth)
+    out.update({"contact": True, "E_impact_J": float(s["E_impact_J"]), "deepest_open_deg": st["first_contact_open_deg"]
+                + math.degrees(dth), "room_end_open_deg": st["room_end_open_deg"],
+                "M_peak_Nmm": ss["block_M_per_sin_Nmm"] * math.sin(dth), "strain_max": e_max,
+                "strain_caps": {"408": 0.40, "600": 0.60}})
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -782,7 +845,7 @@ def _manifest(raw: dict[str, Any], m0: dict[str, Any], tables: dict[str, Any]) -
         row["outcome"] = "returns" if row["I"] is not None else "held (inside the friction band: stays where left)"
         ret_times.append(row)
     M = _release_module()
-    I_n, I_s = M.INPUTS["I_nut_kg_m2"]["value"], M.INPUTS["I_sear_kg_m2"]["value"]
+    I_n, I_s = M.INPUTS["I_nut_kg_m2"]["value"], sear_stop_setup(M)["kw"]["I_sear"]   # TWIN-SEAR-1219: sear from CAD
     refl = 0.0
     for x in raw["xs"]:
         g = S(x)
@@ -797,7 +860,9 @@ def _manifest(raw: dict[str, Any], m0: dict[str, Any], tables: dict[str, Any]) -
         "friction": {"mu_ns": fr["mu"], "mu_st": fr["mu_st"], "provenance": "assumed (design.latch)"},
         "springs": {"trigger_Nmm": fr["trig_spring"], "sear_Nmm": fr["sear_spring"],
                     "note": "the sim's constant torques (Play agrees with the twin); the real trigger spring (TRIG-HW, "
-                            "assumed) is 150.3 N mm at rest and 158.7 at 3 deg"},
+                            "assumed) is 150.3 N mm at rest and 158.7 at 3 deg; the sear spring is the stock 1.4 mm "
+                            "spring's closing torque at the latch (TWIN-SEAR-1219, middle of the bench band 40.5-43.1, "
+                            "assumed; was the preset's 15)"},
         "play_model": fr["model"],
         "hold_string_mode": mode_of_model(fr["model"]),
         "flips": raw["flips"],
@@ -816,8 +881,8 @@ def _manifest(raw: dict[str, Any], m0: dict[str, Any], tables: dict[str, Any]) -
         "sear_nut_reflected_inertia": {
             "max_kg_m2": refl, "ratio_to_trigger": refl / I,
             "basis": ("I_sear (dsear/dphi)^2 + I_nut (dnut/dphi)^2, largest over rest..break; rates from latch_contact's "
-                      "release-motion derivative; I_nut, I_sear from docs/trig_stops/release_model.py INPUTS "
-                      "(simulated / assumed there)"),
+                      "release-motion derivative; I_nut from docs/trig_stops/release_model.py INPUTS (simulated / "
+                      "assumed there), I_sear from CAD (TWIN-SEAR-1219, data/twin/builds/p2_sized_sear_stop.json)"),
             "note": "neglected in the 1-DOF model before the break (sear and nut follow the pose table)"},
         "constants": {"scheme": scheme, "dt_s": TM.DT, "K_finger_Nm_per_rad": TM.K_FINGER, "I_kg_m2": I,
                       "finger_max_N": FINGER_MAX_N, "finger_radius_mm": r, "break_deg": build_brk,
@@ -835,7 +900,9 @@ def _manifest(raw: dict[str, Any], m0: dict[str, Any], tables: dict[str, Any]) -
         "finger": {"max_N": FINGER_MAX_N, "pushes_only": True, "provenance": "assumed (R8 cap 45 N)"},
         "assumed": ["friction mu_ns, mu_st (design.latch)", "springs as the sim's constant torques",
                     "trigger inertia from CAD volume x assumed densities", "finger 0..45 N, pushes only",
-                    "overtravel stop 20.51 deg (hardware)", "release replay: bolt 154 gr, TRIG-HW hard stops"],
+                    "overtravel stop 20.51 deg (hardware)",
+                    "release replay: bolt 154 gr, TRIG-HW hard nut stop, sear on the 98A block (law estimate, "
+                    "E_c nominal Gent 66.9 MPa)"],
         "solve_s": round(raw["t_solve_s"], 2),
     }
     return out

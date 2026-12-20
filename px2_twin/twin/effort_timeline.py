@@ -79,6 +79,8 @@ PHASE_MAP: tuple[tuple[str, tuple[str, ...], str | None, str], ...] = (
     ("latched and pull-away frames, aligned contact", LATCHED, None, "while latch_contact evaluates N_ns"),
     ("latched and pull-away (latch_contact N_ns)", LATCHED, None, "while latch_contact evaluates N_ns"),
     ("the latch design cases 517 N and 600 N only", (), None, "cases row: only at a named latch case; no sample is one"),
+    ("the sear stop's named shot cases only", (), None,
+     "cases row (TWIN-SEAR-1219): only at a named sear-stop shot case; no sample is one"),
     ("trigger pull (latch_contact N_st)", ("trigger_pull", "release"), None, "the trigger pull and the release"),
     ("cocking stroke on the hooks and the rear stop", COCKING, None, "carriage_statics: cocking up to the rear stop"),
     ("cocking stroke and the rear stop", COCKING, None, "carriage_statics: cocking up to the rear stop"),

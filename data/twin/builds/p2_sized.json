@@ -161,6 +161,23 @@
    16.0
   ],
   "mu_st": 0.005,
+  "sear_spring": {
+   "value": 41.8,
+   "unit": "N mm",
+   "provenance": "assumed",
+   "what": "the sear spring's closing torque on the sear at the latch (latch_contact's constant LatchSpec.sear_spring_torque_Nmm); overrides the base preset's 15.0, which copy_fields still copies first",
+   "spring": "stock torsion spring d 1.4 x OD 7 x 3 turns, 180 deg legs (Amazon.fr B0CZYLVJ4M, P02 variant B0CZY5CYMH): rate 12.846 N mm/deg (coil formula, assumed), legs S1 9.4 / S2 7.0 mm and installed included angle 192.0 deg (A. Slider, from CAD), coil on pin D B(-210.50, 12.25) (from CAD)",
+   "band_Nmm": [
+    40.5,
+    43.1
+   ],
+   "inputs_file": "data/twin/builds/p2_sized_sear_stop.json",
+   "source": "TWIN-SEAR-1219 (Gabriel 12-19 ~20:55, 'Yes, apply all'): the middle of the bench acceptance band 40.5-43.1 N mm (docs/trigger_hw/bench_sheet.md Part D item 8; SEAR-CAD spring_s18.json: >= 40.5 keeps the cocking balance >= 1.5 at every tolerance corner). The band's ends move the latch rows by <= 0.05 N / 0.004 deg (docs/handoffs/TWIN-SEAR-1219.md). Every input with its source: docs/twin/TWIN-SEAR-1219/sear_inputs.py -> inputs_file",
+   "was": {
+    "value": 15.0,
+    "source": "preset trigger_v3_candidate latch.sear_spring_torque_Nmm (Run 1 placeholder, never the bought spring; the old 1.2 mm spring's bench band was 39.16-43.1, TRIG-REVIEW-CHK)"
+   }
+  },
   "nut_material_E_MPa": 210000.0,
   "nut_material_name": "hardened tool steel, one piece, 58-61 HRC (D2 bought or O1 made)",
   "sear_material_name": "4140 steel",
