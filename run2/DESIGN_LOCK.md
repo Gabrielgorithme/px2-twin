@@ -99,6 +99,7 @@ Sections 2 to 7 are in `run2/lock/`, moved there word for word on 12-18 so that 
 - Limb 30 × 5 (STR-03 pick). Bolts 190 (12-17, replaces 154), 250 and about 400 gr, complete with vanes: side by side where the task depends on the bolt, otherwise the 190 gr design case alone (12-19). NutV2 and string as built.
 - Limb root: preload squeeze, pre-squeezed TPU cushion (12-11), the 0.77 % limit on the compression face under the crown, shear ≤ 15 MPa.
 - No bigger cam bearing, HK0608 stays (12-14).
+- Twin root table: the failing grid point filled, R14 allows one bisection tick; latched 368.8 -> 368.9 N and the other moved numbers listed there (Gabriel 12-20 ~14:30 "Yes, fill it", ~14:55 "if tests become obsolete tweak them").
 - Cam floor-end re-shape (R0.5 foot + ramped floor end, string >= 1.0 mm, in CAM-FLOOR, steps for Gabriel to apply himself) and the Koyo HK0608 as the build cam bearing, SKF kept as spare (Gabriel 12-20 ~09:05, "Re-shape + Koyo").
 - Cam floor-end re-shape applied to his LeftCam + MirrorLeftCam by a worker (GAB-CAM-EDIT, CAM-FLOOR's 7 steps as written), not by Gabriel by hand (Gabriel 12-20 ~13:40, "If there's no reason have a worker do it").
 - Dry fire: one accidental dry fire with no yield and no fracture (12-03); **no resize during Run 3** (12-08); his dry-fire picks and "machinable shapes only" with his cutters (12-12, 12-13).
