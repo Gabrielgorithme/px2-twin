@@ -24,8 +24,8 @@ sys.path.insert(0, str(REPO / "docs/sear_margin/fe"))
 import hss_geom as G  # noqa: E402
 
 GEOM = HERE / "geom"
-N_RING = 720
-N_LAYERS = 10
+N_RING = 240
+N_LAYERS = 6
 
 
 def _resample(ring, n, ref):
@@ -89,10 +89,17 @@ def build(r: float = 0.25) -> dict:
     import trimesh
     GEOM.mkdir(parents=True, exist_ok=True)
     tag = f"eb{int(round(r * 1000)):03d}"
-    out = {"R_EB_mm": r, "tag": tag, "source_chunks": "docs/sear_margin/fe/geom/chunk_*_hss.stl",
+    out = {"R_EB_mm": r, "tag": tag, "source_chunks": "FE-PLATES-1219 docs/fe/plates1219/geom/midplateV2_chunk_*.stl (git show run2/FE-PLATES-1219:..., into scratch/fp/geom), old slot filled as hss_geom.py",
            "assumption": "deburred milled slot edges, a round of radius R_EB (assumed, 0.2-0.3 mm edge break, CAD-A3 F1 size)"}
     for k, y_face, sign in (("plus", 5.5, 1.0), ("minus", -5.5, -1.0)):
-        ch = trimesh.load(G.CHUNK_STL[k], force="mesh")
+        # as hss_geom.build(): FE-PLATES-1219's chunk, the old 8-sided slot filled, then the new slot cut (here with
+        # the edge break); no face of the cutter is coplanar with a face of the chunk
+        from shapely.geometry import Polygon
+        src = G.SRC / f"midplateV2_chunk_{k}.stl"
+        y0, y1 = (5.5, 7.5) if sign > 0 else (-7.5, -5.5)
+        raw = trimesh.load(src, force="mesh")
+        fill = G.prism(list(Polygon(G.OLD_CAD).buffer(0.06, join_style=2).exterior.coords)[:-1], y0, y1)
+        ch = raw.union(fill, engine="manifold")
         cu, spc = cutter(r, y_face, sign)
         res = ch.difference(cu, engine="manifold")
         p = GEOM / f"chunk_{k}_{tag}.stl"
