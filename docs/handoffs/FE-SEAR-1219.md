@@ -1,4 +1,4 @@
-Not finished (handed over): the new sear's stress map is set up and solved four times on Gabriel's 12-20 CAD, but the final masked pass could not get a Winder slot before the session ended. Interim numbers: no u rises, the margin grows (old twin u 0.70 on the old steel sear -> about 0.32 smooth on the 7075 sear, simulated, not yet converged at the final peak).
+No u rises and the margin grows: the twin's Sear map is now Gabriel's 12-20 7075-T6 sear, converged peak 146.8 MPa (simulated) against 460 MPa, u 0.319 (was 457.2 MPa twin / 469.2 FE against 655 MPa, u 0.70 on FE-TRIG's old 4140 sear).
 
 # FE-SEAR-1219 handoff (2026-12-20, session 2)
 
@@ -12,6 +12,7 @@ Interim (simulated; the final converged pass is step 1 of Next steps). u = vM / 
 |---|---|---|---|---|
 | old: FE-TRIG, CAD-D2 three-plate 4140 sear (key 5a4516362bb60960), N_ns 1012.4 N | 469.2 (converged +4.6 %) | 655 (4140) | 0.716 FE / 0.698 twin (457.2 MPa, held on 12-17) | upper cheek |
 | new pass 5 (key 398b2fe71be6925e), 7075-T6 two-half sear, N_ns 1040.5 N, outside the sharp steps and hole edges | 148.9 (not checked: tools/fe's fake-convergence guard, the spot was not refined) | 460 (7075-T6) | 0.324 | axle-hole edge, outer face B(-203.36, 5.25, 2.13): a load-application edge 0.2 mm outside its mask, widened to 1.9 mm after this pass |
+| **new, final (pass 6, key f059a61ad6cdfcdf), converged -0.5 % from local h 0.361 to 0.18 mm** | **146.8** | 460 (7075-T6) | **0.319** | smooth centre-layer face by the nose-arm root B(-194.18, -2.17, 13.13); twin export 322 matching points, twin peak 146.8 (+0.0 %) |
 | new, next smooth spot (pass 5) | 148.6 | 460 | 0.323 | centre-layer face by the nose-arm root B(-194.16, -1.66, 13.25) |
 | new, sharp layer steps (singular, not design values) | 233-401, rising 7-60 % per halving | 460 | — | nose arm, roller fork, axle lug (keys in Decisions 6 / manifest reasons) |
 
@@ -77,27 +78,12 @@ sharp layer steps, whose value depends on the R0.25 drawing-note radius (not in 
    u <= 0.74. A twin field for a stop event has no case group (`latched`, `shot_peak`, `dry_fire`) without changing the twin's rule.
 
 ## Next steps
-State: everything above is committed; the latched case with its final mask list is **not solved yet**. Passes 1-5 are in the
-FE cache (keys 9c81bc2993f52d34, e0f013d70e3d5fc8, 76078da19bdab8ef, bd002f0adcf8ade5, 398b2fe71be6925e; pass 5 is what
-`docs/fe/sear_1219/latched.json` holds now). After pass 5 the axle-hole balls went 1.6 -> 1.9 mm (its peak was that hole's
-outer-face edge); that pass 6 sat in the Winder queue behind other tasks' long solves (hssfat_slot..., 217k nodes) at the
-session's end, and its request was withdrawn at hand-over so nothing runs without a client (a solve whose client is gone leaves
-no result.json). The manifest, the field files and fe_mesh.json are NOT updated yet: until steps 1-3 run, `tests/test_fe_trig.py`,
-`tests/test_fe_pick.py` and `tests/test_fe_export.py` fail on this branch (the old field and entry are still in place while the
-TEMPORARY exemptions are already removed).
-1. `python -u docs/fe/sear_1219/latched.py` (Winder; one request, 3 solves with the convergence pass, about 5 min of CalculiX).
-   Expected peak: the smooth centre-layer face at B(-194.16, -1.66, 13.25), 148.6 MPa at h 0.72 in pass 5 (u 0.32). If tools/fe
-   reports "fake convergence guard" again, add a refine ball at that spot (h 0.2, r 1.0) so the halving pass refines it. If the
-   convergence check lands on another sharp layer step (a spot on y = +-3.5 that rises > 5 % when refined), add it to `STEPS`
-   (radius reaching a twin vertex: check with the snippet in this handoff's history, nearest-vertex distance < radius) and rerun.
-2. `python docs/fe/sear_1219/register.py` (rewrites the Sear entry of `manifest.d/FE-TRIG.json`: new fe_key, 7075-T6, 460 MPa,
-   loads, scaling ref 1040.5 N / ratio 0.401, not_converged; drops every TEMPORARY key and rotate_B / translate_B).
-3. `python -m tools.fe export-all --manifest data/fe_fields/manifest.d/FE-TRIG.json` (only the sear re-maps), then
-   `python -m tools.fe export-bc`, `python -m tools.fe.mesh_edges`.
-   Dry export of pass 4 with the final masks (`docs/fe/sear_1219/check_export.py bd002f0adcf8ade5 0`): 332 coinciding points, max 0.01 %
-   difference; the smooth peak lies 1.28 mm from the nearest twin vertex, so the check needs the converged pass's finer h at the
-   peak (then the exporter samples the peak on the twin surface; at h 0.72 it read the vertex, -17.5 %). Display mesh is not
-   possible (area -12.2 %: the GLB keeps both halves' split faces).
-4. Tests: `tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_trig.py`, plus `tests/test_fe_export.py`,
-   `tests/test_fe_pick.py`, `px2_twin/web/3d/test_view_mesh.py` (edited here).
-5. Replace the interim plain line, table and TESTS_LINE at the top of this file with the converged numbers.
+State (session 3, 18:36): pass 6 solved and converged (key f059a61ad6cdfcdf, 146.8 MPa at B(-194.18, -2.17, 13.13), -0.5 %,
+u 0.319; docs/fe/sear_1219/latched.json); `register.py` run (manifest.d/FE-TRIG.json Sear entry, fe_key f059a61ad6cdfcdf);
+`export-all --manifest data/fe_fields/manifest.d/FE-TRIG.json` exported the Sear (2526 vertices, 322 matching points, twin peak +0.0 %);
+`export-bc --manifest data/fe_fields/manifest.d/FE-TRIG.json`: 5 unchanged (the whole-manifest export-bc stops on an unrelated entry,
+TopCylLimbRetainer#3 not in px2_2026-12-20: not this task's); `tools.fe.mesh_edges` ran with no change. All committed.
+Tests passed (session 3): `tests/test_line_endings.py tests/test_fe_trig.py` 11 passed; `tools/fe/test_fe.py` whole, no deselect: 55 passed.
+Left (no solve needed, never re-run latched.py: it is cached):
+1. Run `tests/test_fe_export.py`, `tests/test_fe_pick.py`, `px2_twin/web/3d/test_view_mesh.py` (each alone).
+2. Tidy this file: the interim table rows of pass 5 can go; TESTS_LINE = the lines above plus step 1.
