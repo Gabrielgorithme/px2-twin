@@ -1,0 +1,89 @@
+{
+ "mesh_set": "px2_2026-12-20",
+ "seat_t_mm": [
+  -0.04423,
+  0.0,
+  -0.04013
+ ],
+ "chunk_box": [
+  [
+   -215.0,
+   -8.0,
+   6.0
+  ],
+  [
+   -193.0,
+   8.0,
+   20.0
+  ]
+ ],
+ "load_dir": [
+  -0.766,
+  0.0,
+  -0.643
+ ],
+ "chunk_plus": {
+  "part": "SliderBody_MidPlateV2#1",
+  "volume_mm3": 491.268,
+  "bounds": [
+   [
+    -215.0,
+    5.5,
+    6.0
+   ],
+   [
+    -193.0,
+    7.5,
+    20.0
+   ]
+  ],
+  "watertight": true
+ },
+ "chunk_minus": {
+  "part": "MirrorSliderBody_MidPlateV2#1",
+  "volume_mm3": 491.268,
+  "bounds": [
+   [
+    -215.0,
+    -7.5,
+    6.0
+   ],
+   [
+    -193.0,
+    -5.5,
+    20.0
+   ]
+  ],
+  "watertight": true
+ },
+ "bar_to_chunk_plus_mm": {
+  "min": 0.0,
+  "max": 0.1153,
+  "n": 8
+ },
+ "bar_to_chunk_minus_mm": {
+  "min": 0.0,
+  "max": 0.1153,
+  "n": 8
+ },
+ "bar": {
+  "volume_mm3": 138.75,
+  "bounds": [
+   [
+    -207.03,
+    -7.4,
+    10.74
+   ],
+   [
+    -201.478,
+    7.4,
+    14.191
+   ]
+  ]
+ },
+ "sha256": {
+  "backer_seated.stl": "1a86433a6dd91eccf5c3841a740c4f8c6617dd2aca0ce82460d180e6dd440fc8",
+  "midplateV2_chunk_plus.stl": "9580fbe69f296296193af21865bd2befc46aef46d7c85912bded93099706d22f",
+  "midplateV2_chunk_minus.stl": "22d363f16cec189542aca78e6060993218ba77610d3d9499e1238344c9a8cd44"
+ }
+}

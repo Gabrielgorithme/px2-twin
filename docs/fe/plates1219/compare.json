@@ -1,0 +1,164 @@
+{
+ "outplate_glb": {
+  "old_key": "aa3c84f446506585",
+  "new_key": "24b75513765727be",
+  "allowable_MPa": 276.0,
+  "field_governing_old": {
+   "fe_vm_MPa": 125.41,
+   "at_B": [
+    -166.418,
+    12.5,
+    15.491
+   ],
+   "u": 0.4544
+  },
+  "solver_peak_old": {
+   "vm_MPa": 146.09,
+   "at_B": [
+    -185.021,
+    10.869,
+    9.006
+   ]
+  },
+  "solver_peak_new": {
+   "vm_MPa": 140.96,
+   "at_B": [
+    -184.997,
+    10.5,
+    9.012
+   ],
+   "convergence": "+5.7 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak"
+  },
+  "at_governing_spot_old": {
+   "vm_MPa": 125.41,
+   "at_B": [
+    -166.418,
+    12.5,
+    15.491
+   ]
+  },
+  "at_governing_spot_new": {
+   "vm_MPa": 108.73,
+   "at_B": [
+    -166.572,
+    11.75,
+    15.665
+   ]
+  },
+  "pinD_old_hole_4mm_old_solve": {
+   "vm_MPa": 35.47,
+   "at_B": [
+    -207.641,
+    10.833,
+    10.544
+   ]
+  },
+  "pinD_old_hole_4mm_new_solve": {
+   "vm_MPa": 28.82,
+   "at_B": [
+    -210.261,
+    12.5,
+    10.779
+   ]
+  },
+  "pinD_new_hole_4mm_old_solve": {
+   "vm_MPa": 35.47,
+   "at_B": [
+    -207.641,
+    10.833,
+    10.544
+   ]
+  },
+  "pinD_new_hole_4mm_new_solve": {
+   "vm_MPa": 28.82,
+   "at_B": [
+    -210.261,
+    12.5,
+    10.779
+   ]
+  },
+  "governing_spot_change_pct": -13.3,
+  "u_new_at_spot": 0.3939
+ },
+ "midplate2": {
+  "old_key": "c9d8dfe195bfe6b2",
+  "new_key": "55f96d3ee3620c4a",
+  "allowable_MPa": 276.0,
+  "field_governing_old": {
+   "fe_vm_MPa": 92.76,
+   "at_B": [
+    -199.677,
+    7.741,
+    17.768
+   ],
+   "u": 0.3361
+  },
+  "solver_peak_old": {
+   "vm_MPa": 139.4,
+   "at_B": [
+    -226.171,
+    9.636,
+    13.064
+   ]
+  },
+  "solver_peak_new": {
+   "vm_MPa": 141.06,
+   "at_B": [
+    -226.172,
+    9.715,
+    13.064
+   ],
+   "convergence": "+6.1 % from local h 0.08 to 0.04 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak"
+  },
+  "at_governing_spot_old": {
+   "vm_MPa": 92.76,
+   "at_B": [
+    -199.677,
+    7.741,
+    17.768
+   ]
+  },
+  "at_governing_spot_new": {
+   "vm_MPa": 85.15,
+   "at_B": [
+    -199.709,
+    8.322,
+    17.775
+   ]
+  },
+  "pinD_old_hole_4mm_old_solve": {
+   "vm_MPa": 47.36,
+   "at_B": [
+    -208.299,
+    8.0,
+    13.464
+   ]
+  },
+  "pinD_old_hole_4mm_new_solve": {
+   "vm_MPa": 46.67,
+   "at_B": [
+    -211.042,
+    8.569,
+    13.637
+   ]
+  },
+  "pinD_new_hole_4mm_old_solve": {
+   "vm_MPa": 47.36,
+   "at_B": [
+    -208.299,
+    8.0,
+    13.464
+   ]
+  },
+  "pinD_new_hole_4mm_new_solve": {
+   "vm_MPa": 46.67,
+   "at_B": [
+    -211.042,
+    8.569,
+    13.637
+   ]
+  },
+  "governing_spot_change_pct": -8.2,
+  "u_new_at_spot": 0.3085
+ }
+}

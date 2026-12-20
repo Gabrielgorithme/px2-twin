@@ -75,14 +75,15 @@ def _sear_on_earlier_cad() -> bool:
 
 def _plates_on_earlier_cad() -> set:
     """TEMPORARY (TWIN-MESH-1220, coordinator's approval in its spec under Gabriel's 12-16 temporary-measures rule;
-    FE-PLATES-1219 removes it): slider-plate fields solved before pin D moved, flagged allow_cad_mismatch with a note
-    and tag naming FE-PLATES-1219. Their solved mesh sits on the 12-20 plate except at the moved hole."""
+    owner moved to CAD-RESYNC-1220 by FE-PLATES-1219 under the coordinator's 12-20 ~11:30 option B, which removes it):
+    the MidPlateV2 field solved before pin D moved and the backer slot changed, flagged allow_cad_mismatch with a note
+    and tag naming CAD-RESYNC-1220. Its solved mesh sits on the 12-20 plate except at the moved hole and the slot."""
     from tools.fe.twin import manifest_entries
 
     out = set()
     for e in manifest_entries():
-        if (e.get("allow_cad_mismatch") and "FE-PLATES-1219" in e.get("cad_mismatch_note", "")
-                and "TEMPORARY until FE-PLATES-1219" in (e.get("accuracy") or {}).get("note", "")
+        if (e.get("allow_cad_mismatch") and "CAD-RESYNC-1220" in e.get("cad_mismatch_note", "")
+                and "TEMPORARY until CAD-RESYNC-1220" in (e.get("accuracy") or {}).get("note", "")
                 and e.get("cad_mismatch_regions")):
             out |= {e["part"]} | {m if isinstance(m, str) else m["part"] for m in e.get("mirror_parts", [])}
     return out
@@ -100,7 +101,7 @@ def test_fe_mesh_counts_and_positions():
             if part == "Sear#1" and sear_temp:   # TEMPORARY (FE-SEAR-1219 removes it): reported, not asserted
                 continue
             assert r["mid_dist_p50_mm"] <= 0.01, (part, r)  # a pose / mirror / shift error moves the median
-            if part in plates_temp and part not in KNOWN_GEOMETRY_DIFF:   # TEMPORARY (FE-PLATES-1219 removes it)
+            if part in plates_temp and part not in KNOWN_GEOMETRY_DIFF:   # TEMPORARY (CAD-RESYNC-1220 removes it)
                 continue   # flag, note and tag asserted in _plates_on_earlier_cad(); position reported, not asserted
             if part not in KNOWN_GEOMETRY_DIFF:
                 assert r["position_ok"], (part, r)

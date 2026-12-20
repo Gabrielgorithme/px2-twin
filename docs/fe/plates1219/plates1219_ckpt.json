@@ -1,0 +1,108 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "outplate_glb": {
+   "slot": "outplate_glb",
+   "key": "24b75513765727be",
+   "name": "outplate_v2_glb_rear_stop_e40_1220",
+   "where": "winder",
+   "peak_vm": 140.95733747980273,
+   "peak_at": [
+    -184.99701728958382,
+    10.5,
+    9.011692256847132
+   ],
+   "u": 0.5107149908688505,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": 5.680227193119502,
+   "equilibrium_error_pct": 1.6712994597277976e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T04:33:59"
+  },
+  "outplate_glb_masked": {
+   "slot": "outplate_glb_masked",
+   "key": "08eb0464191e4d95",
+   "name": "outplate_v2_glb_rear_stop_e40_1220_masked",
+   "where": "winder",
+   "peak_vm": 123.55294879165956,
+   "peak_at": [
+    -228.89205932617188,
+    12.375,
+    7.122766017913818
+   ],
+   "u": 0.4476556115639839,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 3.275769139228693,
+   "equilibrium_error_pct": 1.6712994539104854e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T04:36:28"
+  },
+  "midplate2": {
+   "slot": "midplate2",
+   "key": "55f96d3ee3620c4a",
+   "name": "midplate2_latched_517_mu030_1220_bush_hp004",
+   "where": "winder",
+   "peak_vm": 141.0600804548953,
+   "peak_at": [
+    -226.1721649169922,
+    9.714577811994296,
+    13.063652038574219
+   ],
+   "u": 0.5110872480249831,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": 6.086086892289825,
+   "equilibrium_error_pct": 8.176088821395721e-09,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T05:14:09"
+  },
+  "outplate_station": {
+   "slot": "outplate_station",
+   "key": "9f3bf5e19c4024a4",
+   "name": "femove3_outplate_h1p25_s0p5_1220",
+   "where": "winder",
+   "peak_vm": 151.54434962801906,
+   "peak_at": [
+    -188.6447761853576,
+    11.049721341167484,
+    23.06614578092065
+   ],
+   "u": 0.5490737305363009,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": 7.510408469815948,
+   "equilibrium_error_pct": 1.6712994596030533e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T13:31:20"
+  },
+  "midplateV2_station": {
+   "slot": "midplateV2_station",
+   "key": "f6565c5271d598c8",
+   "name": "midbr_pick_1220_fronty_mv2_h0p5_fh0p25",
+   "where": "winder",
+   "peak_vm": 122.51460579372771,
+   "peak_at": [
+    2.3432307297701573,
+    6.199999809265137,
+    10.765735564238039
+   ],
+   "u": 0.26926286987632464,
+   "allowable": 455.0,
+   "converged": false,
+   "change_pct": 10.092383198901834,
+   "equilibrium_error_pct": 5.571655256862307e-06,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 199.1 MPa at (-180.42, 6.74, 15.06) mm (dist clamp 4.15 mm, contact n/a) EXCEEDS peak_in 122.5 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-20T13:44:56"
+  }
+ }
+}
