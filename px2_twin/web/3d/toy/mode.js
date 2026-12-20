@@ -349,7 +349,8 @@ export async function enterPlay(api) {
     <input type="range" id="toy-bolt-gr" min="100" max="600" step="1" value="250" title="bolt weight in whole grains (154 / 250 / 400: the designed bolts); each weight is its own run of the shot sim" style="width:84px;vertical-align:middle">
     <span class="badge" id="toy-bolt-out" title="the chosen bolt (whole grains)">250 gr</span>
     <button type="button" class="badge" id="toy-chip-ea" title="string EA of the shot (assumed; click: change it)">EA</button>
-    <button type="button" class="badge" id="toy-chip-stime" title="slow motion of the shot: the chosen factor to the end of BAL-03's run, then eased to 1/20 through the ring-down (click: change it)">launch time 1/400×</button>
+    <button type="button" class="badge" id="toy-chip-stime" title="time of the shot: the chosen factor to the end of BAL-03's run, then eased to 1/20 (or kept at 1×) through the ring-down; 1× is real time (click: change it)">launch time 1/400×</button>
+    <button type="button" class="badge" id="toy-chip-rt" aria-pressed="false" title="real time: the lever, the trigger and the shot all at 1× (the shot then lasts a few ms on screen, the ring-down a tenth of a second); click again to go back to the slow-motion settings you had">real time</button>
     <span class="badge fail" id="toy-chip-dry" hidden title="no bolt on the string: the dry fire's run (shot_dynamics dry fire + ringdown.py)">DRY FIRE: no bolt on the string</span>
     <button type="button" class="toy-why toy-mark" id="toy-seam-mark" hidden aria-expanded="false" title="the release seam (display blend)">≈</button>
     <button type="button" class="toy-why toy-mark" id="toy-end-mark" hidden aria-expanded="false" title="after the run">!</button>
@@ -422,6 +423,28 @@ export async function enterPlay(api) {
   $("toy-bolt-gr").addEventListener("change", () => selectBolt(Number($("toy-bolt-gr").value)));
   $("toy-chip-ea").textContent = `EA ${sel.ea} kN`;
   $("toy-chip-ea").addEventListener("click", () => setEa(eaOpts[(eaOpts.indexOf(sel.ea) + 1) % eaOpts.length]));
+  // TOY-ACC rework (Gabriel 12-20 ~17:10, "I want play mode to be able to run at real time speed"): one click sets the
+  // lever's, the trigger's and the shot's clocks to 1x; a second click puts back the factors that were set before.
+  // The chips keep saying the factor in use (1x), so nothing is stretched without being shown.
+  let rtPrev = null;
+  const realTime = () => loop.slow === 1 && tloop.slow === 1 && shot.slow0 === 1;
+  const showRt = () => later("toy-chip-rt", () => $("toy-chip-rt").setAttribute("aria-pressed", String(realTime())));
+  $("toy-chip-rt").addEventListener("click", () => {
+    if (realTime()) {
+      const p = rtPrev || [SLOW_FACTORS[0], TRIG_SLOW0, 1 / DEFAULT_SLOWMO];
+      loop.setSlow(p[0]);
+      tloop.setSlow(p[1]);
+      shot.slow0 = p[2];
+      rtPrev = null;
+    } else {
+      rtPrev = [loop.slow, tloop.slow, shot.slow0];
+      loop.setSlow(1);
+      tloop.setSlow(1);
+      shot.slow0 = 1;
+    }
+    shownTime = shownTTime = shownSTime = null;
+    showRt();
+  });
   $("toy-chip-stime").addEventListener("click", () => {
     const i = SHOT_SLOWS.indexOf(shot.slow0);
     shot.slow0 = SHOT_SLOWS[(i + 1) % SHOT_SLOWS.length];
@@ -1097,9 +1120,10 @@ export async function enterPlay(api) {
       });
     }
     const sf = shot.run && shot.run.phase === "run" ? shot.factor() : shot.slow0;
-    const st = `launch time ${fmtScale(sf)}${shot.run && shot.run.phase === "run" ? " · slow motion" : shot.run && shot.run.phase === "wait" ? " · computing" : ""}`;
+    const st = `launch time ${fmtScale(sf)}${shot.run && shot.run.phase === "run" && sf < 1 ? " · slow motion" : shot.run && shot.run.phase === "wait" ? " · computing" : ""}`;
     if (st !== shownSTime) {
       shownSTime = st;
+      showRt();
       later("toy-chip-stime", () => {
         $("toy-chip-stime").textContent = st;
         $("toy-chip-stime").dataset.factor = String(sf);
@@ -1157,7 +1181,14 @@ export async function enterPlay(api) {
   }
 
   // ---------------------------------------------------------------- input
-  const leverNodes = () => (fired ? [] : (S.anim?.rigid?.lever?.nodes || []).map((p) => p.node)); // TOY-TRIG: frozen after the break
+  // TOY-ACC rework (Gabriel 12-20 ~17:20, "you can't touch the lever to reload after shooting"): once the bolt has left
+  // (the shot past BAL-03's end: the ring-down, or the settle to rest) the lever can be grabbed again; the grab ends
+  // the replay there (finishShot: rest, uncocked) and cocks from rest. Before that the lever stays frozen (TOY-TRIG).
+  const shotSkippable = () => {
+    const r = fired && shot.run, P = r && shot.pack();
+    return !!r && !!P && (r.phase === "settle" || (r.phase === "run" && r.t * 1e3 >= P.easeFrom_ms));
+  };
+  const leverNodes = () => (fired && !shotSkippable() ? [] : (S.anim?.rigid?.lever?.nodes || []).map((p) => p.node)); // TOY-TRIG: frozen after the break
   leverNodes.meshes = () => (S.anim?.rigid?.lever?.nodes || []).map((p) => p.mesh);
   const grab = wireGrab({
     host: api.host, canvas: api.canvas, camera: api.camera, controls: api.controls, pickAt: api.pickAt, leverNodes, linkage,
@@ -1165,6 +1196,7 @@ export async function enterPlay(api) {
     isOther: (node, x, y) => (!!node && tgrab.isTrigger(node)) || tgrab.hits(x, y),
     onGrab: () => {
       hint.seen(); // TOY-POLISH: the first grab ends the first-use hint for good
+      if (fired && shotSkippable()) finishShot(); // TOY-ACC rework: the ring-down cut short, the bow at rest
       postShot = null; // TOY-SHOT: from the next cocking on the latch model places the nut and sear again
       core.push({ kind: "grab", part: "lever" });
       reach.start = reach.min = reach.max = core.state.parts.lever.x;
@@ -1502,7 +1534,7 @@ export async function enterPlay(api) {
     if (f1) loop.setSlow(f1);
     const f2 = factorFrom(q.get("ttime"), TRIG_SLOWS, TRIG_SLOW0);
     if (f2) tloop.setSlow(f2);
-    const f3 = factorFrom(q.get("stime"), SHOT_SLOWS);
+    const f3 = factorFrom(q.get("stime"), [...SHOT_SLOWS, 1]); // TOY-ACC rework: stime=1 is real time (the toggle)
     if (f3) shot.slow0 = f3;
     const gr = Number(q.get("bolt"));
     if (q.has("bolt") && Number.isInteger(gr) && gr >= 100 && gr <= 600) selectBolt(gr);
@@ -1593,6 +1625,7 @@ export async function enterPlay(api) {
         return tcore.state.step;
       }
       if (part !== "lever") throw new Error(`Play: only the lever and the trigger can be grabbed (${part})`);
+      if (fired && shotSkippable()) finishShot(); // TOY-ACC rework: as the pointer's grab, past BAL-03's end
       if (fired) return null; // TOY-TRIG: after the break the lever does not respond
       postShot = null; // TOY-SHOT: as the pointer's grab
       core.push({ kind: "grab", part, value: angle });

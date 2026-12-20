@@ -430,6 +430,17 @@ async function useDisplayDrivers(id) {
       `turned by the simulated trigger angle (payload poses.trigger, the trigger section's channel) about the trigger pivot; CAD body as exported at ${TRIGGER_REF_DEG} deg. ` +
       `Its outline is the CAD's, not the sim profile (they differ by up to ${tr.residual_mm ?? 1.57} mm outside the latch zone, TWIN-13). Part map: ${tr.reason || "animated: false"}`);
   }
+  // TOY-ACC rework (Gabriel 12-20 ~17:20, "sear doesn't animate"): a map that leaves the sear static (12-17 and 12-20
+  // exports: the contract outline's worst vertex 0.729 mm off the mesh's Sear+SearRoller, rms 0.26 mm, over the map's
+  // 0.5 mm) still turns it, the same way as the trigger: by the payload's poses.sear about the contract pivot. The
+  // reference is the map's own fitted angle (cad_pose.angle_deg: the contract angle at which the exported body lies).
+  const se = S.partmap.parts?.sear;
+  if (se && se.animated !== true && Number.isFinite(se.cad_pose?.angle_deg)) {
+    const ref = se.cad_pose.angle_deg;
+    S.anim.driveBySimAngle("sear", ref,
+      `turned by the simulated sear angle (payload poses.sear) about the sear pivot; CAD body as exported at ${ref} deg (the part map's fit). ` +
+      `Its outline is the CAD's, not the sim profile (rms ${se.reference_points?.at(-1)?.rms_mm ?? "?"} mm, worst ${se.residual_mm} mm). Part map: ${se.reason || "animated: false"}`);
+  }
   S.swivelRule = null;
   try {
     const r = await fetch(`/web/3d/twin/swivel_rule_${id}.json`);
