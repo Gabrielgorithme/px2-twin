@@ -106,7 +106,7 @@ the stiffest 98A); (c) a bigger study that makes room behind the block (pin D co
 re-angled lug), which is also what the 35 MPa floor would need. Recommendation: (a).
 
 ## Next steps
-- The 408 N solve was left running in the Winder queue (key `29c80034f662362b`), then the two Gent cases. Re-ask,
+- The 408 N solve (key `29c80034f662362b`) had finished two of its three mesh passes when the session closed (third pass on Winder from 08:24; my client stopped, the Gent cases never queued). Its result may already be cached. Re-ask,
   never relaunch: `python docs/sear_margin/fe/hss_fe.py secant200_408 gent111_600 gent111_408` (checkpoint
   `docs/sear_margin/fe/hss_fe_ckpt.json`). If 408 N comes out above ~632 MPa the u 0.94 estimate stands.
 - After his answer: draw the slot on copies of SliderBody_MidPlateV2 (Sketch19) and the new bought part, read back, and
