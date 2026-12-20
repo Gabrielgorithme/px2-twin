@@ -47,3 +47,11 @@ bar is checked by hand only so far (SEAR-CAD Part C: bending 294 / 387 MPa at th
   above u 0.85 is reported plainly (MARGIN-SWEEP's line); nothing is lowered.
 
 Handoff: `docs/handoffs/FE-PLATES-1219.md`, one plain line first and `## Decisions`.
+
+## Coordinator note (12-20, after CAD-RESYNC-1219)
+- The twin's design build moves to `px2_2026-12-20` in TWIN-MESH-1220 (now a dependency): "the twin's current mesh sets"
+  above means p2_sized's `px2_2026-12-20`; p2_pick stays on `px2_2026-12-14` with its TWIN-FE-PICK variants. Solve on the
+  12-20 geometry (the `*_2026-12-20.step` copies or the 12-20 twin mesh) and export after TWIN-MESH-1220 has merged.
+- If TWIN-MESH-1220 flagged plate fields as TEMPORARY ("solved on the plate before pin D moved"), this task removes every
+  such flag, note, tag and flag-asserting test form listed in its handoff ("Temporary measures (owner FE-PLATES-1219)"),
+  so the tests assert again what they asserted before; never add a new exemption.

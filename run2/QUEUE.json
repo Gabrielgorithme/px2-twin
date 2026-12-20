@@ -4468,7 +4468,8 @@
    "needs_sw": false,
    "deps": [
     "SEAR-CAD",
-    "CAD-RESYNC-1219"
+    "CAD-RESYNC-1219",
+    "TWIN-MESH-1220"
    ],
    "tests": "tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_trig.py",
    "title": "Re-solve the twin's Sear stress map on SEAR-CAD's final sear (0 matching points today: FE-TRIG's old CAD-D2 sear on SEAR-BUSH's shape) and remove LIMB-TWIN's TEMPORARY sear flags and test skip; tools/fe/test_fe.py passes whole, ending FE-TEST-1219's deselect",
@@ -4522,7 +4523,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "CAD-RESYNC-1219"
+    "CAD-RESYNC-1219",
+    "TWIN-MESH-1220"
    ],
    "tests": "tests/test_line_endings.py tests/test_fe_move.py tools/fe/test_fe.py tests/test_fe_export.py",
    "title": "Re-solve the FE fields of the slider plates SEAR-CAD changed (MidPlateV2 + mirror with the backer slot, OutPlateV2, MidPlate2 and mirrors with pin D moved 2.5 mm) and FE of the new BackerBar7075 and its slot (hand u 0.84 so far); two-density check on the winners; pins only under run2/lock/5_test_edits.md",
@@ -4584,6 +4586,26 @@
     "The whole of tests/test_fe_live.py passes alone on the branch.",
     "The test fails at the fe_scales assertion when the read json is NOT rewritten (scratch copy, never committed): command and failure line in the handoff.",
     "docs/handoffs/FE-LIVE-TEST-1220.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-MESH-1220",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-RESYNC-1219",
+    "FE-LIVE-TEST-1220"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_export.py tests/test_fe_pick.py tests/test_fe_dmesh.py tests/test_fe_trig.py tests/test_cad_stale.py px2_twin/web/3d/test_view_mesh.py",
+   "title": "The design build p2_sized on today's CAD mesh set px2_2026-12-20 (CAD-RESYNC-1219 Decision 3 left it on 12-17 with SEAR-BUSH's old sear and the old pin D); every FE field re-mapped from the FE cache (no re-solve for unchanged parts, rigid moves re-placed), reshaped sear/plates flagged TEMPORARY for FE-SEAR-1219 / FE-PLATES-1219; p2_pick stays on 12-14 (LIMB-TWIN decision 15)",
+   "spec": "run2/specs/TWIN-MESH-1220.md; docs/handoffs/CAD-RESYNC-1219.md; docs/handoffs/LIMB-TWIN.md; docs/handoffs/TWIN-FE-PICK.md; run2/lock/5_test_edits.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "index.json builds.p2_sized = px2_2026-12-20 (p2_pick, p2_pick_strbal, default unchanged); every part with an FE field classed unchanged / rigid move / reshaped from measured 12-17 -> 12-20 distances (table in the handoff).",
+    "Every registered field exported onto px2_2026-12-20 from the FE cache with the same fe_key (no re-solve of an unchanged part; rigid moves re-placed); static, moving, beam, display-mesh and bc files follow; FE numbers unchanged, twin peak and u old -> new per field (simulated), any rise in u said first.",
+    "Reshaped parts only: the sear keeps LIMB-TWIN's TEMPORARY flag (owner FE-SEAR-1219); a slider-plate field that fails a check on the 12-20 plate gets the same TEMPORARY flag and flag-asserting test form (owner FE-PLATES-1219), as the spec allows, nothing else; no tolerance, distance rule, matching-point count or limit changed; pins only under run2/lock/5_test_edits.md ('if shown'), otherwise needs_human with old -> new and one picture.",
+    "data/cad_sync/derived.json: px2_2026-12-17 superseded by px2_2026-12-20, cad_stale exit 0; viewer check (numbers): p2_sized on 12-20, pose <= 1.0 mm, 0 missing, fresh fields >= 91, p2_pick unchanged on 12-14; look locked, default view unchanged, test_perf counters unchanged.",
+    "Listed tests pass; docs/handoffs/TWIN-MESH-1220.md with one plain line first, the class and old -> new tables, temporary measures with their owners, and ## Decisions."
    ]
   }
  ]
