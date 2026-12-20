@@ -1,0 +1,26 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "secant200_600": {
+   "slot": "secant200_600",
+   "key": "82eac70acb655e4d",
+   "name": "searmargin_hss2x4_secant200_600",
+   "where": "winder",
+   "peak_vm": 923.646403400188,
+   "peak_at": [
+    -206.7779083251953,
+    -0.5539094947070846,
+    11.676653861999512
+   ],
+   "u": 0.71049723338476,
+   "allowable": 1300.0,
+   "converged": true,
+   "change_pct": -0.09295787760180924,
+   "equilibrium_error_pct": 7.030667557834401e-14,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T07:44:43"
+  }
+ }
+}

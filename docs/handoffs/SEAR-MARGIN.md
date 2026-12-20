@@ -1,4 +1,4 @@
-The weak 7075 backer bar behind the sear's rubber stop can be fixed with a bought hardened-steel flat bar of the same size class, in a re-cut slot in the two MidPlateV2: @@BACKER_PLAIN@@ The two original margins barely move: inside the room the crossbow has, with stock parts, no change found reaches the cocking target (stays 1.48 at the worst corner, best 1.50 at the edge of the leg rule) or brings the stop floor near 35 MPa (40.3 -> 39.9). What they would need is in "How far it gets".
+The weak 7075 backer bar behind the sear's rubber stop gets most of the way with a bought hardened-steel flat bar (HSS 2 x 4 mm) in a re-cut slot in the two MidPlateV2: at the one-off 600 N shot it is well inside its limit (u 1.50 -> 0.71, simulated), but at the normal 408 N shot it sits at about 0.94 of the conservative steel fatigue line the project borrows from its dowels (estimate), above the 0.85 target. Nothing inside the room does better, so this is a question for Gabriel. The two original margins barely move: inside the room the crossbow has, with stock parts, no change found reaches the cocking target (stays 1.48 at the worst corner, best 1.50 at the edge of the leg rule) or brings the stop floor near 35 MPa (40.3 -> 39.9). What they would need is in "How far it gets".
 
 # SEAR-MARGIN handoff (session 1, 2026-12-20 06:16-)
 
@@ -10,10 +10,10 @@ no SolidWorks session this task (the inventory is untouched by construction).
 
 | row | limit | today (SEAR-CAD / FE-PLATES-1219) | with the change | label | file |
 |---|---|---|---|---|---|
-| backer bar, 600 N shot, secant 200 MPa block | u <= 0.85 | 688.5 MPa vs 460, **u 1.50** (7075, 3D contact FE) | @@ROW600@@ | simulated | `docs/sear_margin/fe/hss_fe.json` |
-| backer bar, 408 N shot, secant 200 | u <= 0.85 | ~523 MPa vs 369.8, u ~1.41 (estimate) | @@ROW408@@ | @@L408@@ | same |
-| backer bar, Gent 111 block, 600 / 408 N | u <= 0.85 | u ~1.12 / ~1.05 (estimates) | @@ROWGENT@@ | @@LGENT@@ | same |
-| MidPlateV2 slot edges (bearing), secant 200 / 600 N | reported | 1210 MPa (-y), 912 (+y), sharp edges, not converged | @@ROWSLOT@@ | simulated, not converged (sharp contact edge) | same |
+| backer bar, 600 N shot, secant 200 MPa block | u <= 0.85 | 688.5 MPa vs 460, **u 1.50** (7075, 3D contact FE) | HSS 2 x 4: **923.6 MPa** vs 1300, **u 0.71** (converged, -0.1 % from h 0.12 to 0.06 mm; 3 passes 923.2 / 924.5 / 923.6; key `82eac70acb655e4d`, 170 773 nodes; peak on the bar's back edge at mid-span B(-206.78, -0.55, 11.68); equilibrium error 7e-14 %) | simulated | `docs/sear_margin/fe/hss_fe.json` |
+| backer bar, 408 N shot, secant 200 | u <= 0.85 | ~523 MPa vs 369.8, u ~1.41 (estimate) | ~701 MPa vs 743, **u ~0.94** (the 600 N solve scaled by F; the real solve is queued, key `29c80034f662362b`) | estimate | same |
+| backer bar, Gent 111 block, 600 / 408 N | u <= 0.85 | u ~1.12 / ~1.05 (estimates) | ~688 / ~522 MPa, u ~0.53 / ~0.70 (scaled; keys `ae70b5653d1e934c` / `d29269c0baaea2d4` not solved) | estimate | same |
+| MidPlateV2 slot edges (bearing), secant 200 / 600 N | reported | 1210 MPa (-y), 912 (+y), sharp edges, not converged | HSS: 1378 MPa (-y plate), 1186 (+y), at the new slot's seat corner B(-206.05, -/+5.7, 11.49), sharp contact edge, not converged: about as today; would bed in locally as FE-PLATES-1219 said | simulated, not converged (sharp contact edge) | same |
 | stop energy ratio x1.25: softest 98A | as low as possible, below 40.3 (e.g. 35) | 40.3 MPa | **39.9 MPa** | estimate (SEAR-CAD law) | `docs/sear_margin/block_b20.json` |
 | cocking balance, worst tolerance corner | >= 1.5 | 1.48 (1.63 nominal) | **1.48** (unchanged: spring, pin D, leg and sear untouched) | assumed data, simulated geometry | `docs/sear_margin/spring_leg.json` |
 | lug 3D FE, stiffest 98A | u <= 0.85 | 0.82 (secant 600 N, converged) | 0.82 stands: same lug, block force not higher (rubber 0.05 mm thicker along the load) | simulated (SEAR-CAD) | SEAR-CAD Part C |
@@ -50,7 +50,7 @@ no SolidWorks session this task (the inventory is untouched by construction).
   further back (another change to all six plates, and session 18 already found the coil at the trigger sweep there),
   or a lug face re-angled (session 18's b2.0 bound at 132.5 deg: a new lug, new lug FE). Neither is a small change.
 - **Cocking (target >= 1.5 at the worst corner).** Grid of pin D +-0.25 mm x leg 9.0-9.8 mm (`spring_grid.json`):
-  every point lies on one line, worst-corner balance ~1.50 where the shortest leg just reaches the room end -48.5 deg;
+  no point meets every rule with >= 1.5 (best 1.48; the balance-reach trade is ~1.50 where the shortest leg just reaches the room end -48.5 deg);
   shorter legs gain balance and lose reach, the coil hits the trigger sweep below z 12.25. Leg 9.35 gives 1.499 /
   reach -48.5 (knife edge, not taken). Needed: a stock spring with >= 4 % more rate at OD <= 7 (1.537 at rate x0.95 of
   today's; none found: no 1.5 mm x OD 7 x 180 deg in his sources, search 12-20), or a re-shaped seat for the leg on the
@@ -74,13 +74,13 @@ no SolidWorks session this task (the inventory is untouched by construction).
 | 7075, deeper backwards | — | — | — | pin D coil 0.24 mm behind the bar | no room |
 | mid support between the plates | — | — | — | the sear's lug, the block and the S1 leg fill the 11 mm gap | no room |
 | two Ø2.5 ISO 8734 dowels side by side | ~730 / ~556 MPa (hand), u 0.56 / 0.75 | 40.3 (same 2.5 along the load) | 1.48 | two holes per plate, room not checked | passes by hand, more parts, no gain over the flat |
-| **HSS flat 2.0 x 4.0 in a rectangular slot** | **@@SHORT@@** | 39.9 | 1.48 | cheek 0.90, coil 0.34, wall 1.52 / 3.19 | **winner** |
+| **HSS flat 2.0 x 4.0 in a rectangular slot** | u 0.71 at 600 N (simulated), ~0.94 at 408 N (estimate) | 39.9 | 1.48 | cheek 0.90, coil 0.34, wall 1.52 / 3.19 | **best found; misses 0.85 at 408 N** |
 | HSS flat 1.5 x 4 | ~890 MPa at 408 N vs 743 (hand) | ~37 | 1.48 | same | fails the backer (fatigue line) |
 
 ## Decisions
-1. **Winner: a bought hardened HSS flat 2.0 x 4.0 in a re-cut rectangular slot.** Alternatives: steel key (not stronger
+1. **Best candidate: a bought hardened HSS flat 2.0 x 4.0 in a re-cut rectangular slot** (u 0.71 at 600 N, ~0.94 at 408 N: not a full pass). Alternatives: steel key (not stronger
    than 7075 unless hardened), deeper 7075 (eats the stop's rubber), mid support (no room), two dowels (works, more
-   parts). Why: the only candidate that passes the backer while keeping the stop and the room, one stock part and one
+   parts). Why: the only candidate that comes close on the backer while keeping the stop and the room (a taller 2 x 5 flat would reach ~0.8 at 408 N but hits the pin D coil, 0.0 mm), one stock part and one
    slot edit in a part already being machined; it also clears the sear's +y cheek (0.03 -> 0.90 mm).
 2. **Hardened-steel allowables taken from the project's ISO 8734 dowel values** (1300 static, 743 fatigue sigma_max,
    assumed): the most conservative hardened-steel numbers the project already uses; HSS strips are harder (assumed
@@ -94,4 +94,23 @@ no SolidWorks session this task (the inventory is untouched by construction).
    the CAD read-backs; drawing them on copies needs SolidWorks and comes after his answer (one plate sketch, one new
    bought part).
 
-@@NEXT@@
+## Question for Gabriel (the card)
+"Are you okay for changing BackerBar7075 to a bought hardened-steel flat (HSS 2 x 4 mm, cut to 14.8 mm) and the backer
+slot in the two MidPlateV2 (a 4.05 x 2.05 mm rectangle with corner reliefs), for the sear's rubber stop to hold at the
+stiffest 98A?" Backer u 1.50 -> 0.71 at 600 N (simulated) and ~0.94 at 408 N against the borrowed dowel fatigue line
+(estimate; target 0.85). Stop floor 40.3 -> 39.9 MPa, cocking 1.48 -> 1.48 (both unchanged in effect; what they would
+need is above). Picture `docs/cards/SEAR-MARGIN_backer.png`.
+Options: (a) the HSS flat + slot as above, and a follow-up finds a sourced fatigue strength for the HSS strip (>= 825 MPa
+sigma_max at R 0 clears 0.85); (b) keep today's 7075 bar (u 1.50 at the stiff end: it would yield at a 600 N shot with
+the stiffest 98A); (c) a bigger study that makes room behind the block (pin D coil moved again in all six plates, or a
+re-angled lug), which is also what the 35 MPa floor would need. Recommendation: (a).
+
+## Next steps
+- The 408 N solve was left running in the Winder queue (key `29c80034f662362b`), then the two Gent cases. Re-ask,
+  never relaunch: `python docs/sear_margin/fe/hss_fe.py secant200_408 gent111_600 gent111_408` (checkpoint
+  `docs/sear_margin/fe/hss_fe_ckpt.json`). If 408 N comes out above ~632 MPa the u 0.94 estimate stands.
+- After his answer: draw the slot on copies of SliderBody_MidPlateV2 (Sketch19) and the new bought part, read back, and
+  re-check the plate's slot field with FE-PLATES-1219's `plate_stop_case`.
+- The chunk STLs that `hss_geom.py` starts from are FE-PLATES-1219's (`git show run2/FE-PLATES-1219:docs/fe/plates1219/geom/midplateV2_chunk_{plus,minus}.stl`
+  into `scratch/fp/geom/`); the derived chunks with the new slot are committed under `docs/sear_margin/fe/geom/`.
+
