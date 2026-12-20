@@ -142,6 +142,21 @@ def spots(r) -> dict:
     return out
 
 
+def solve_retry(slot: str, shape: str, lc: dict, balls: list[dict]) -> tuple:
+    """checkpoint_solve; if gmsh leaves flat tets (a mesh sliver, e.g. at the ledge fill's R0.1 corner under the
+    floor, which neither edit touches), retry once with every ball radius x 0.9 (recorded in the result)."""
+    c, _ = make(slot, shape, lc, balls)
+    try:
+        return fe.checkpoint_solve(CKPT, slot, c, where=WHERE, timeout_s=7200, quiet=True), c, 1.0
+    except fe.FEError as e:
+        if "flat element" not in str(e):
+            raise
+        print(time.strftime("%H:%M:%S"), f"[{slot}] {e}; retry with balls r x 0.9", flush=True)
+        b2 = [dict(b, r=round(b["r"] * 0.9, 4)) for b in balls]
+        c, _ = make(slot + "_r09", shape, lc, b2)
+        return fe.checkpoint_solve(CKPT, slot + "_r09", c, where=WHERE, timeout_s=7200, quiet=True), c, 0.9
+
+
 NAMES = ["floor_end", "window_edge", "r45_top_edge", "floor_lobe_R05", "under_fill"]
 
 
@@ -156,9 +171,12 @@ def run(shape: str, tag: str) -> dict:
     keys = [k for k in NAMES if k in s0]
     if s0["zone_any"]["vm_MPa"] > max(s0[k]["vm_MPa"] for k in keys) + 1.0:
         keys.append("zone_any")
+    # PX2_NOBALL "shape:spot,...": spots left without a refinement ball (the ramp's ledge-fill ball at the R0.4 end corner
+    # A, cable side, made gmsh leave flat tets twice; that corner is not touched by the edit)
+    skip = {x.split(":")[1] for x in os.environ.get("PX2_NOBALL", "").split(",") if x.startswith(shape + ":")}
+    keys = [k for k in keys if k not in skip]
     balls = [dict(at=s0[k]["at_B"], r=R_BALL, h=H_BALL) for k in keys]
-    c1, _ = make(base + "_p1", shape, lc, balls)
-    r1 = fe.checkpoint_solve(CKPT, base + "_p1", c1, where=WHERE, timeout_s=7200, quiet=True)
+    r1, c1, f1 = solve_retry(base + "_p1", shape, lc, balls)
     s1 = spots(r1)
     print(time.strftime("%H:%M:%S"), f"[{shape} {tag}] p1 {r1['key']} n {r1['n_nodes']} "
           + ", ".join(f"{k} {v['vm_MPa']}" for k, v in s1.items()), flush=True)
@@ -181,22 +199,21 @@ def run(shape: str, tag: str) -> dict:
     extra = {}
     rl, cl = r1, c1
     if PASS2 and tag in PASS2_TAGS:
-        k2 = [k for k in NAMES if k in s1]
+        k2 = [k for k in NAMES if k in s1 and k not in skip]
         if s1["zone_any"]["vm_MPa"] > max(s1[k]["vm_MPa"] for k in k2) + 1.0:
             k2.append("zone_any")
         balls2 = balls + [dict(at=s1[k]["at_B"], r=R_BALL2, h=H_BALL2) for k in k2]
-        c2, _ = make(base + "_p2", shape, lc, balls2)
-        r2 = fe.checkpoint_solve(CKPT, base + "_p2", c2, where=WHERE, timeout_s=7200, quiet=True)
+        r2, c2, f2 = solve_retry(base + "_p2", shape, lc, balls2)
         s2 = spots(r2)
         print(time.strftime("%H:%M:%S"), f"[{shape} {tag}] p2 {r2['key']} n {r2['n_nodes']} "
               + ", ".join(f"{k} {v['vm_MPa']}" for k, v in s2.items()), flush=True)
         extra = dict(key_p2=r2["key"], n_nodes_p2=r2["n_nodes"], mem_GB_p2=r2.get("mem_GB"), spots_p2=s2,
-                     ball2=dict(r=R_BALL2, h=H_BALL2), convergence_12=conv_of(r1, r2, s2))
+                     ball2=dict(r=R_BALL2, h=H_BALL2), ball_r_factor_p2=f2, convergence_12=conv_of(r1, r2, s2))
         rl, cl = r2, c2
     eq = C.check_equilibrium(rl, tf, lc, cl["loads"], fix_mode="frictionless_pin")
     return dict(shape=shape, tag=tag, loads=LOADS[tag][1], keys=[r0["key"], r1["key"]], where=[r0.get("where"), r1.get("where")],
                 n_nodes=[r0["n_nodes"], r1["n_nodes"]], mem_GB=[r0.get("mem_GB"), r1.get("mem_GB")],
-                h_box_mm=H_BOX, ball=dict(r=R_BALL, h=H_BALL),
+                h_box_mm=H_BOX, ball=dict(r=R_BALL, h=H_BALL), ball_r_factor_p1=f1, no_ball=sorted(skip),
                 spots_p0=s0, spots_p1=s1, convergence=conv01, equilibrium=eq, label="simulated", **extra)
 
 

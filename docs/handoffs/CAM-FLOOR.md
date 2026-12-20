@@ -51,10 +51,12 @@ and nothing above z 0.6 moves.
 | corner where the ramp meets today's round end (`Fillet_StepCorner_R02`, 3 edges) | r0.2 tool, as today's step corner | top setup, +z | as today |
 | drop floor z 0.4, now 1.04 mm long | r0.2 tool pocketing, as today | top setup, +z | unchanged |
 
-**No knife edge** (`edge_wedges.py` on the STEP, box part x −2.4…−0.5, y 15.0…17.0, z 0.2…1.2,
-`docs/cam_floor/edges_ramp.json`, run on the first trial's STEP which has the same foot/ramp/window faces): 27 edges,
-no wedge under 30° or over 330°; smallest 90° (the foot meeting the window's vertical wall: a square convex edge), the
-12 flags are edges shorter than 0.3 mm (intersection edges with wedges 90-262°). @@EDGES2@@
+**No knife edge** (`edge_wedges.py` on the STEP, box part x −2.4…−0.5, y 15.0…17.0, z 0.2…1.2, geometry check, not a
+simulation; `docs/cam_floor/edges_rampdown.json`): 37 edges, **no wedge under 30° or over 330°**; the material wedges
+run from 97.5° (the foot and ramp meeting the window's vertical wall: a near-square convex edge) to 187.5°. The 21
+flags are all edges shorter than 0.3 mm where the new faces meet the window wall and the rounds. Two are degenerate:
+a 0.0004 mm edge and a zero-length one, inside the `Fillet_StepCorner_R02` blend at (−1.529, 16.256, 0.716). They are
+CAD slivers, not shapes, and no tool sees them. (The rejected first trial: 27 edges, 90-262.5°, `edges_ramp_v1.json`.)
 
 ## String clearance (simulated geometry, every sample of the draw, latch, shot and dry fire)
 

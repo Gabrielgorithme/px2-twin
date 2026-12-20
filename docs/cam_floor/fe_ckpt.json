@@ -24,23 +24,23 @@
   },
   "camfloor_today_shot_p1": {
    "slot": "camfloor_today_shot_p1",
-   "key": "632c3755bc2e47a5",
+   "key": "5a9f1be492da5b85",
    "name": "camfloor_today_shot_p1",
    "where": "winder",
-   "peak_vm": 338.274279673171,
+   "peak_vm": 346.36532451006747,
    "peak_at": [
-    -65.26470183859445,
-    68.7691352343041,
-    23.72165113384012
+    -65.2069111129872,
+    68.73174847356263,
+    23.72776515549147
    ],
-   "u": 0.672513478475489,
+   "u": 0.688599054691983,
    "allowable": 503.0,
    "converged": null,
    "change_pct": null,
-   "equilibrium_error_pct": 0.02713439621907717,
+   "equilibrium_error_pct": 0.027290214727927514,
    "equilibrium_ok": true,
    "warnings": [],
-   "updated_at": "2026-12-20T11:17:17"
+   "updated_at": "2026-12-20T11:43:13"
   },
   "camfloor_ramp_shot_p0": {
    "slot": "camfloor_ramp_shot_p0",
@@ -64,23 +64,23 @@
   },
   "camfloor_today_shot_p2": {
    "slot": "camfloor_today_shot_p2",
-   "key": "945ce3b9b1abbe91",
+   "key": "0ad371060b14b483",
    "name": "camfloor_today_shot_p2",
    "where": "winder",
-   "peak_vm": 347.15830104842723,
+   "peak_vm": 346.7440720770746,
    "peak_at": [
-    -65.23076464859955,
-    68.75188012129627,
-    23.72281391809027
+    -65.22002447618735,
+    68.74875987417045,
+    23.724888770182925
    ],
-   "u": 0.6901755488040303,
+   "u": 0.6893520319623749,
    "allowable": 503.0,
    "converged": null,
    "change_pct": null,
-   "equilibrium_error_pct": 0.027035053350938126,
+   "equilibrium_error_pct": 0.02727163038940961,
    "equilibrium_ok": true,
    "warnings": [],
-   "updated_at": "2026-12-20T11:35:11"
+   "updated_at": "2026-12-20T11:51:06"
   }
  }
 }
