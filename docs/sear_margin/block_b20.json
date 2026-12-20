@@ -114,7 +114,118 @@
    },
    "E_c_floor_for_1.25_MPa": 40.3
   },
-  "b2.0_hss": {
+  "hss2x4_b2.45": {
+   "t_mm": [
+    2.85,
+    3.05,
+    3.2,
+    3.4,
+    3.6,
+    3.75,
+    3.95,
+    4.1,
+    4.3,
+    4.45,
+    4.65,
+    4.8,
+    4.9,
+    4.7,
+    4.55,
+    4.45
+   ],
+   "soft_gent": {
+    "E_c_MPa": 42.3,
+    "408": {
+     "strain_max": 0.347,
+     "deepest_deg": -42.52,
+     "F_N": 395.7,
+     "ratio": 1.326
+    },
+    "600": {
+     "strain_max": 0.458,
+     "deepest_deg": -45.46,
+     "F_N": 521.3,
+     "ratio": 1.556
+    }
+   },
+   "nominal_gent": {
+    "E_c_MPa": 66.9,
+    "408": {
+     "strain_max": 0.276,
+     "deepest_deg": -40.64,
+     "F_N": 497.6,
+     "ratio": 2.097
+    },
+    "600": {
+     "strain_max": 0.364,
+     "deepest_deg": -42.96,
+     "F_N": 655.6,
+     "ratio": 2.461
+    }
+   },
+   "stiff_gent": {
+    "E_c_MPa": 111.0,
+    "408": {
+     "strain_max": 0.214,
+     "deepest_deg": -39.02,
+     "F_N": 641.0,
+     "ratio": 3.48
+    },
+    "600": {
+     "strain_max": 0.282,
+     "deepest_deg": -40.81,
+     "F_N": 844.4,
+     "ratio": 4.082
+    }
+   },
+   "nominal_secant": {
+    "E_c_MPa": 139.0,
+    "408": {
+     "strain_max": 0.192,
+     "deepest_deg": -38.42,
+     "F_N": 717.3,
+     "ratio": 4.357
+    },
+    "600": {
+     "strain_max": 0.252,
+     "deepest_deg": -40.02,
+     "F_N": 945.0,
+     "ratio": 5.112
+    }
+   },
+   "stiff_secant": {
+    "E_c_MPa": 200.0,
+    "408": {
+     "strain_max": 0.16,
+     "deepest_deg": -37.58,
+     "F_N": 860.4,
+     "ratio": 6.27
+    },
+    "600": {
+     "strain_max": 0.21,
+     "deepest_deg": -38.91,
+     "F_N": 1133.5,
+     "ratio": 7.356
+    }
+   },
+   "floor_35": {
+    "E_c_MPa": 35.0,
+    "408": {
+     "strain_max": 0.382,
+     "deepest_deg": -43.44,
+     "F_N": 359.9,
+     "ratio": 1.097
+    },
+    "600": {
+     "strain_max": 0.503,
+     "deepest_deg": -46.67,
+     "F_N": 474.2,
+     "ratio": 1.287
+    }
+   },
+   "E_c_floor_for_1.25_MPa": 39.9
+  },
+  "b2.0_along_load": {
    "t_mm": [
     3.3,
     3.5,
