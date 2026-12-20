@@ -3,6 +3,7 @@
 // scrubbing stays cheap). One y axis per plot, never two.
 import { niceTicks, fmt } from "./series.js";
 import { themedContext, onTheme } from "./theme.js"; // TWIN-EDGE: one paint theme
+import { attachZoom, zoomed } from "./zoom2d.js";
 
 export const THEME = {
   ink: "#1d2228",
@@ -39,6 +40,8 @@ export class Plot {
     this.cursor = null;
     new ResizeObserver(() => this.layout()).observe(host);
     onTheme(() => this.layout());
+    // Gabriel 12-20: zoom / pan (not on the timeline strip lanes: a drag there scrubs the timeline)
+    if (this.o.zoom !== false) attachZoom(host, this, () => this.layout());
   }
 
   setData({ series = [], limits = [], marks = [], bands = null, x = undefined, y = undefined, note = null }) {
@@ -92,8 +95,16 @@ export class Plot {
     this.w = w;
     this.h = h;
     this.d = this.domain();
+    if (zoomed(this.zv)) this.d = this.zoomDomain(this.d);
     this.drawBase();
     this.drawCursor();
+  }
+
+  // the domain seen through the zoom map (screen x' = k x + tx): the plot box shows the default map's [L..R] / k
+  zoomDomain(d) {
+    const p = this.o.pad, z = this.zv, L = p.l, R = this.w - p.r, T = p.t, B = this.h - p.b;
+    const xAt = (X) => d.x0 + ((X - L) / (R - L)) * (d.x1 - d.x0), yAt = (Y) => d.y0 + ((B - Y) / (B - T)) * (d.y1 - d.y0);
+    return { x0: xAt((L - z.tx) / z.k), x1: xAt((R - z.tx) / z.k), y0: yAt((B - z.ty) / z.k), y1: yAt((T - z.ty) / z.k) };
   }
 
   X(x) { const p = this.o.pad; return p.l + ((x - this.d.x0) / (this.d.x1 - this.d.x0)) * (this.w - p.l - p.r); }

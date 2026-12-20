@@ -1,5 +1,5 @@
 // GPU-1 / FE-TEX headless self-check (?build=p2_pick&fecheck=1): numbers only, no screenshots.
-// Checks: vertexProbe (all vertices at 3 scales), rampProbe (continuous + 12 bands + >1.0 dark red + flag 1 dark grey),
+// Checks: vertexProbe (all vertices at 3 scales), rampProbe (continuous + 12 bands + >1.0 dark red + flag 3 dark grey + flag 1 hatch),
 // zero GL uploads over 60 sample steps, <= 2 FE shader programs across both looks, paint() medians (demo + synthetic),
 // outline contrast lumFromHist vs exact mean at 5 scales, one flat-lit screen pixel at governing peak, legend,
 // mirror part, non-FE parts, outlines, and past_yield / not_converged / nonlinear / superposition / stale guards.
@@ -10,6 +10,9 @@ import {
   FE_BANDS,
   FE_FRAG_MAIN,
   FE_FRAG_PARS,
+  FE_HATCH_DARK,
+  FE_HATCH_ON,
+  FE_HATCH_PERIOD,
   FE_HELD_DIM,
   FE_KMAX,
   FE_OVER_LIMIT,
@@ -823,12 +826,12 @@ async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uplo
   fe.setEdgeAA(true); // on the check page the uniform stays 0 even with the option on
   fe.setFadeHeld(true);
   fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
-  // 10a. Held faces in the ramp probe: flag 2 faded (fade on), plain (fade off), flag 1 + 2 the not-converged dark grey; three u values
+  // 10a. Held faces in the ramp probe: flag 2 faded (fade on), plain (fade off), flag 3 + 2 the no-value dark grey; three u values
   const at = (r, u) => { const j = Math.round(((u + 0.1) / 1.4) * r.W - 0.5); return [r.px[4 * j], r.px[4 * j + 1], r.px[4 * j + 2]]; };
   const us = [0.2, 0.5, 0.8];
   const rOn = rampProbe(0, 0, renderer, { held: true, heldDim: FE_HELD_DIM });
   const rOff = rampProbe(0, 0, renderer, { held: true, heldDim: 0 });
-  const rBoth = rampProbe(0, 1, renderer, { held: true, heldDim: FE_HELD_DIM });
+  const rBoth = rampProbe(0, -1, renderer, { held: true, heldDim: FE_HELD_DIM }); // no-value grey wins over the fade
   out.held_probe = us.map((u) => {
     const plain = hex(feColour(u, 0));
     const faded = plain.map((b) => l2s(s2l(b) * (1 - FE_HELD_DIM) + 0.35 * FE_HELD_DIM));
@@ -1213,8 +1216,21 @@ export async function runFeCheck() {
       }
       rampRes[bands ? "bands12" : "continuous"] = { worst_diff_255: worst, pixels_over_1: bad, red_above_1_diff: redWorst, edge_skipped: skipped };
     }
-    const rn = rampProbe(FE_BANDS, 1, renderer);
+    // Gabriel 12-20: flag 3 (no valid value, mark -1) is the dark grey; flag 1 (not converged, mark 1) is the value's
+    // colour under the screen-space diagonal hatch (a 1-px ramp row: gl_FragCoord = (j + 0.5, 0.5))
+    const rn = rampProbe(FE_BANDS, -1, renderer);
     const expNc = hex(NOT_CONVERGED_COLOUR);
+    const rh = rampProbe(0, 1, renderer);
+    let hatchWorst = 0, hatchDark = 0, hatchPlain = 0;
+    for (let j = 0; j < rh.W; j++) {
+      const u = rh.uAt(j);
+      if (u < 0.02 || u > 0.98) continue;
+      const plain = hex(feColour(u, 0)), dark = (j + 1) % FE_HATCH_PERIOD < FE_HATCH_ON;
+      const ex = dark ? plain.map((b) => l2s(s2l(b) * (1 - FE_HATCH_DARK))) : plain;
+      hatchWorst = Math.max(hatchWorst, ...[0, 1, 2].map((c) => Math.abs(rh.px[4 * j + c] - ex[c])));
+      if (dark) hatchDark++; else hatchPlain++;
+    }
+    rampRes.nc_hatch = { worst_diff_255: hatchWorst, dark_px: hatchDark, plain_px: hatchPlain };
     const ncDiff = Math.max(...[0, 1, 2].map((c) => Math.abs(rn.px[2800 + c] - expNc[c])));
     rampRes.not_converged_rgb = [rn.px[2800], rn.px[2801], rn.px[2802]];
     rampRes.not_converged_diff = ncDiff;
@@ -1222,7 +1238,7 @@ export async function runFeCheck() {
     res.ramp_probe_ok =
       rampRes.continuous.pixels_over_1 === 0 && rampRes.continuous.red_above_1_diff <= 1 &&
       rampRes.bands12.pixels_over_1 === 0 && rampRes.bands12.red_above_1_diff <= 1 &&
-      ncDiff === 0;
+      ncDiff === 0 && hatchWorst <= 1 && hatchDark > 0 && hatchPlain > 0;
   }
 
   mark("before_5c");

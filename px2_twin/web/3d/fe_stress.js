@@ -13,7 +13,15 @@ const FIXED_LOAD_NOTE = " · the colour is for this one fixed load: it does not 
 import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMoving, mvU, setPins } from "./fe_moving.js";
 export { FE_MV_PINS } from "./fe_moving.js";
 
-export const NOT_CONVERGED_COLOUR = "#3a3a3a"; // distinct mark for singular/not_converged vertices (never a value colour).
+export const NOT_CONVERGED_COLOUR = "#3a3a3a"; // distinct mark for vertices with no valid value (flag 3; never a value colour).
+// Gabriel 12-20 ("Fill them, and same for the limbs"): a not_converged vertex (flag 1, inside the manifest's
+// not_converged spheres) has a stored value, higher than its neighbours' and still rising with the mesh, so it shows that
+// value's colour under a diagonal screen-space hatch (FE_HATCH_*; drawn where the flag interpolates past 0.5, i.e. up to
+// halfway to the next vertex), never a value filled from neighbours. Only a vertex whose stored
+// value is not a number (flag 3) keeps the dark grey. Flag 1 is still left out of the peak / histogram as before.
+export const FE_HATCH_PERIOD = 8.0, FE_HATCH_ON = 3.0, FE_HATCH_DARK = 0.7; // screen px period, dark px, mix to black
+export const NC_HATCH_NOTE = "hatched: mesh-dependent, still rising (not converged)";
+export const NC_HATCH_CSS = "repeating-linear-gradient(135deg, rgba(0,0,0,0.55) 0 2px, transparent 2px 5px), #cfd4da";
 // Gabriel 12-09: no purple in the twin, so dark grey (was magenta #ff00ff): darker than the no-value grey #6f747c and
 // the held dim, and no hue, so never read as a rainbow value.
 
@@ -96,7 +104,7 @@ ${FE_MV_VERT_MAIN}
   vec3 d = sn - sn.yzx;
   vFeU = sqrt(0.5 * dot(d, d) + 3.0 * dot(ss, ss)) * uFeInvAllow;
 #endif
-  vFeMark = vec2(feFlag == 1.0 ? 1.0 : 0.0, feFlag == 2.0 ? 1.0 : 0.0);`;
+  vFeMark = vec2(feFlag == 1.0 ? 1.0 : (feFlag == 3.0 ? -1.0 : 0.0), feFlag == 2.0 ? 1.0 : 0.0);`;
 // GPU-3: uFeEdgeAA (1 on, 0 off) blends the two neighbouring band colours over the half pixel each side of a band
 // edge (box filter on fwidth(x * bands)): a pixel whose centre is more than half a pixel from an edge is unchanged.
 // uFeEdgeLine (0 = off, the default) darkens the band edges by up to that fraction. uFeHeldDim fades flag-2 (held)
@@ -148,7 +156,8 @@ vec3 feColour(float u) {
 export const FE_FRAG_MAIN = `
   vec3 feCol = feColour(vFeU);
   if (vFeMark.y > 0.0) feCol = mix(feCol, vec3(0.35), uFeHeldDim);
-  if (vFeMark.x > 0.0) feCol = uFeNc;
+  if (vFeMark.x > 0.5 && mod(floor(gl_FragCoord.x + gl_FragCoord.y), ${FE_HATCH_PERIOD.toFixed(1)}) < ${FE_HATCH_ON.toFixed(1)}) feCol = mix(feCol, vec3(0.0), ${FE_HATCH_DARK.toFixed(2)});
+  if (vFeMark.x < 0.0) feCol = uFeNc;
   diffuseColor.rgb = feCol;`;
 // GPU-3 legend-true: just before the output the lit colour is replaced by the FE colour (plus the selection glow), and
 // the material is drawn with toneMapped = false (FEStressView.setLegendTrue), so the screen pixel is the legend swatch.
@@ -333,12 +342,12 @@ export function buildHist(u, flags) {
   let uMax = 0;
   let nFlag = 0;
   for (let v = 0; v < u.length; v++) {
-    if (flags[v] === 1) nFlag++;
+    if (flags[v] === 1 || flags[v] === 3) nFlag++;
     else if (u[v] > uMax) uMax = u[v];
   }
   const H = new Uint32Array(64);
   for (let v = 0; v < u.length; v++) {
-    if (flags[v] !== 1) H[Math.min(63, Math.floor((Math.max(0, u[v]) / (uMax || 1)) * 64))]++;
+    if (flags[v] !== 1 && flags[v] !== 3) H[Math.min(63, Math.floor((Math.max(0, u[v]) / (uMax || 1)) * 64))]++;
   }
   return { H, uMax, nFlag, n: u.length };
 }
@@ -368,7 +377,7 @@ export function lumFromU(uArr, verts, flags, bands = 0) {
   const lum = ensureLum();
   let s = 0;
   for (let i = 0; i < uArr.length; i++) {
-    if (flags && flags[verts[i]] === 1) { s += _lumNc; continue; }
+    if (flags && (flags[verts[i]] === 1 || flags[verts[i]] === 3)) { s += _lumNc; continue; }
     const x = uArr[i];
     s += x > 1.0 ? lum[1001] : lum[Math.round(feBandX(Math.max(0, x), bands > 0.5 ? bands : 0) * 1000)];
   }
@@ -742,7 +751,7 @@ export class FEStressView {
     const flags = flagArr instanceof Uint8Array ? flagArr : new Uint8Array(u.length);
     const ncList = extra?.notConverged ?? meta?.not_converged ?? [];
     // GPU-3: the solve's held faces (exporter bc_regions) -> flag 2, faded by uFeHeldDim; a not-converged vertex keeps
-    // flag 1 (dark grey). A field without bc_regions loads as before (no flag 2).
+    // flag 1 (hatched). A field without bc_regions loads as before (no flag 2). A non-number value -> flag 3 (dark grey).
     const bcList = extra?.bcRegions ?? meta?.bc_regions ?? [];
     for (const bc of bcList) {
       for (const vi of bc.vertices || []) {
@@ -756,7 +765,7 @@ export class FEStressView {
     }
     for (let v = 0; v < u.length; v++) {
       if (!Number.isFinite(u[v])) {
-        flags[v] = 1;
+        flags[v] = 3;
         u[v] = 0;
       }
     }
@@ -1531,7 +1540,7 @@ export class FEStressView {
       `<div><b>Load:</b> ${loadTxt}</div>` +
       `<div><b>Scaling:</b> <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span></div>` +
       (entry?.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
-      `<div><b>Governing peak u:</b> <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b>${ncCount ? ` · <span class="fe-nc-note" title="${esc((sum.not_converged || []).map((x) => x.where).filter(Boolean).join("; "))}">dark grey: no valid value (${ncCount} region(s): ${esc((sum.not_converged || []).map((x) => x.beam_region || "").filter(Boolean).join(", ") || "singular spots")})</span>` : ""}</div>` +
+      `<div><b>Governing peak u:</b> <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b>${ncCount ? ` · <span class="fe-nc-note" title="${esc((sum.not_converged || []).map((x) => x.where).filter(Boolean).join("; "))}">${NC_HATCH_NOTE}, not in the peak (${ncCount} region(s): ${esc((sum.not_converged || []).map((x) => x.beam_region || "").filter(Boolean).join(", ") || "singular spots")})</span>` : ""}</div>` +
       `</div>`;
   }
 
@@ -1560,7 +1569,8 @@ export class FEStressView {
       : `<div class="ct">FE stress / allowable (u) <span class="prov prov-simulated">${esc(sum?.label || "simulated")}</span></div>`) +
       `<div class="cbar"><div class="cbands">${bandSwatches}</div><div class="cticks">${ticks}</div></div>` +
       `<div class="cx">${weak ? "" : `<span><i class="sw" style="background:${FE_OVER_LIMIT}"></i>above 1.0</span>`}` +
-      `<span class="fe-nc"><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i>not converged</span>` +
+      `<span class="fe-nc"><i class="sw" style="background:${NC_HATCH_CSS}"></i>${NC_HATCH_NOTE}</span>` +
+      `<span class="fe-nv"><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i>no value</span>` +
       `<span class="muted">others: effort colour</span></div>` +
       (Object.values(this._state || {}).some((s) => s?.scaleInfo?.interpolated) ? `<div class="cx"><span class="badge warn fe-interp">interpolated (latching): no sim load at this sample, display fill</span></div>` : "") +
       this._heldLine() +
@@ -1591,7 +1601,8 @@ export class FEStressView {
           `<div class="ef-sw">`
         : `<div class="ef-cap">FE stress / allowable (3D per-vertex)</div>` +
           `<div class="ef-sw"><span><i class="sw" style="background:${FE_OVER_LIMIT}"></i> above 1.0</span>`) +
-      ` <span><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i> not converged (excluded)</span></div>` +
+      ` <span class="fe-nc"><i class="sw" style="background:${NC_HATCH_CSS}"></i> ${NC_HATCH_NOTE}</span>` +
+      ` <span class="fe-nv"><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i> no value</span></div>` +
       this._heldLine() +
       `<div class="muted">Parts without an FE field keep their effort colour.</div>` +
       this._controlsHtml() +
@@ -1621,7 +1632,7 @@ export class FEStressView {
     const sum = st.summary;
     const sc = st.scaleInfo || {};
     const ncRows = (sum.not_converged || []).map((nc) =>
-      `<li><b>${esc(nc.where)}</b> (r=${nc.radius_mm} mm, ${(nc.vertices || []).length} verts): ${esc(nc.note || "not converged — excluded from value colour")}</li>`
+      `<li><b>${esc(nc.where)}</b> (r=${nc.radius_mm} mm, ${(nc.vertices || []).length} verts): ${esc(nc.note || "not converged: value shown hatched, not in the peak")}</li>`
     ).join("");
     const heldRows = (st.bcRegions || []).map((b) =>
       `<li><b>${esc(b.where)}</b> (${esc(b.dofs || "held")}, ${(b.vertices || []).length} verts, r=${b.radius_mm} mm)</li>`
@@ -1636,7 +1647,7 @@ export class FEStressView {
       this._weakLine(st, sum) +
       (st.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
       `<div><b>Source:</b> ${esc(sum.source_study)}</div>` +
-      (ncRows ? `<div class="fe-nc-box"><b>Not converged (excluded, marked dark grey):</b><ul>${ncRows}</ul></div>` : "") +
+      (ncRows ? `<div class="fe-nc-box"><b>Not converged (${NC_HATCH_NOTE}; stored value shown, not in the peak):</b><ul>${ncRows}</ul></div>` : "") +
       (heldRows ? `<div class="fe-held-box"><b>Held faces (FE supports, model artefact${this.fadeHeld ? ", faded" : ""}; values kept, peak is the governing one):</b><ul>${heldRows}</ul>` +
         (sum.part_max?.vm_MPa != null ? `<div class="muted">part max ${sum.part_max.vm_MPa} MPa (may sit on a held face) · governing ${sum.governing_peak?.twin_vm_MPa ?? "—"} MPa</div>` : "") + `</div>` : "") +
       `</div>`;

@@ -116,7 +116,7 @@ function stripLanes() {
     const d = document.createElement("div");
     d.className = "lane";
     host.append(d);
-    return { key, plot: new Plot(d, { title: `${title} (${unit})`, unit: null, bandLabels: k === 0, pad: { l: 46, r: 8, t: k === 0 ? 13 : 1, b: 1 }, x: [0, 1], yTicks: 2, yTickLabels: "none", titleRange: true, inlineLegend: true, xTicks: false, legend: false }) };
+    return { key, plot: new Plot(d, { title: `${title} (${unit})`, unit: null, bandLabels: k === 0, pad: { l: 46, r: 8, t: k === 0 ? 13 : 1, b: 1 }, x: [0, 1], yTicks: 2, yTickLabels: "none", titleRange: true, inlineLegend: true, xTicks: false, legend: false, zoom: false }) };
   });
 }
 

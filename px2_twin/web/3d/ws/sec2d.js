@@ -4,6 +4,7 @@
 // the build's geometry routes.
 import { effortColour, NO_MODEL } from "../effort.js";
 import { themedContext, onTheme, isDark, isBlack, isThemed } from "./theme.js"; // TWIN-EDGE: one paint theme
+import { attachZoom, zoomed } from "./zoom2d.js";
 
 export const K = {
   ink: "#1d2228",
@@ -47,6 +48,7 @@ export class Section2D {
     this.pad = pad;
     new ResizeObserver(() => this.layout()).observe(host);
     onTheme(() => this.layout());
+    attachZoom(host, this, () => { this.invalidate(); this.draw(); }); // Gabriel 12-20: zoom / pan, dblclick resets
   }
 
   layout() {
@@ -67,7 +69,7 @@ export class Section2D {
 
   invalidate() { this._lastSig = null; }
 
-  baseSig() { return `${isDark() ? (isBlack() ? 2 : 1) : 0}|${this.w}x${this.h}@${this.dpr}`; }
+  baseSig() { const z = this.zv; return `${isDark() ? (isBlack() ? 2 : 1) : 0}|${this.w}x${this.h}@${this.dpr}${zoomed(z) ? `|z${z.k},${z.tx},${z.ty}` : ""}`; }
 
   needsDraw(sig) {
     if (W2D_DEBUG.oldMode) { this._lastSig = null; return true; }
@@ -102,9 +104,11 @@ export class Section2D {
 
   // map the world box {a0, a1, b0, b1} (mm; a to the right, b up) into the area {x, y, w, h} (px), one scale
   fit(box, area) {
-    const sc = Math.min(area.w / (box.a1 - box.a0), area.h / (box.b1 - box.b0));
-    const ox = area.x + (area.w - sc * (box.a1 - box.a0)) / 2;
-    const oy = area.y + (area.h - sc * (box.b1 - box.b0)) / 2;
+    let sc = Math.min(area.w / (box.a1 - box.a0), area.h / (box.b1 - box.b0));
+    let ox = area.x + (area.w - sc * (box.a1 - box.a0)) / 2;
+    let oy = area.y + (area.h - sc * (box.b1 - box.b0)) / 2;
+    const z = this.zv;
+    if (zoomed(z)) { sc *= z.k; ox = z.k * ox + z.tx; oy = z.k * oy + z.ty; } // Gabriel 12-20: the zoom map
     this.sc = sc;
     this.box = box;
     this.area = area;

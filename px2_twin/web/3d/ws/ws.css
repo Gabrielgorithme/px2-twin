@@ -61,6 +61,11 @@ body.ws .psel { display: none; }
 .plotbox { position: relative; }
 .wsplot canvas, .wssec canvas { position: absolute; left: 0; top: 0; }
 .wssec { position: relative; }
+/* Gabriel 12-20: zoom / pan in the 2D panels; the reset button shows only while the view is not the default one */
+.ws-zoomable { cursor: grab; }
+.ws-zoomable:active { cursor: grabbing; }
+.ws-zoom-reset { position: absolute; right: 4px; top: 4px; z-index: 3; font: 10.5px "Segoe UI", system-ui, sans-serif; padding: 1px 6px; border: 1px solid #9aa1aa; border-radius: 3px; background: rgba(255,255,255,0.92); color: #1d2228; cursor: pointer; }
+.ws-zoom-reset[hidden] { display: none; }
 
 /* 3D view window */
 .win-view .ws-view { position: relative; overflow: hidden; }
