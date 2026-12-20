@@ -1,20 +1,22 @@
-# TWIN-MESH-1220: p2_sized is on today's CAD (px2_2026-12-20) with all 91 FE fields re-mapped from the FE cache; one question open: on the new sear the old sear field reads 46 % low, and the spec forbids a new exemption for it
+# TWIN-MESH-1220: p2_sized is on today's CAD (px2_2026-12-20) with 90 of its 91 FE fields re-mapped from the FE cache; the sear's old field is held on its 12-17 export (uncoloured, listed stale) until FE-SEAR-1219 re-solves it
 
-**Plain line:** the twin's design build now draws Gabriel's 12-20 CAD and every stress field sits on it without a single new
-solve; only the sear's old field no longer fits the new sear well enough, and how to show it until FE-SEAR-1219 re-solves it is
-the coordinator's (or Gabriel's) call (picture `docs/cards/TWIN-MESH-1220_sear.png`).
+**Plain line:** the twin's design build now draws Gabriel's 12-20 CAD and every stress field but the sear's sits on it without a
+single new solve; the sear shows no colours (listed out of date) because its old solve no longer fits the new sear (coordinator
+12-20 06:55, option (b)).
 
-**First, as the spec asks:** no u rises and no margin shortens (simulated). One twin number drops more than the new
-tessellation explains: the **sear's twin peak 457.2 -> 251.3 MPa (u 0.698 -> 0.384) against an unchanged FE peak of 469.2 MPa**,
-because SEAR-CAD reshaped the sear 0.31 mm from the FE hot spot (the FE peak now lies 0.354 mm under a face whose nearest twin
-vertex is 1.555 mm away). That fails `peak_value_within_5pct`, which `tests/test_fe_trig.py` still asserts for the flagged sear:
-**the one targeted test that fails** (`test_fe_fields_manifest_and_exported_v11`, line 220). Status `needs_human`, options below.
+**First, as the spec asks:** no u rises and no margin shortens (simulated). One twin number would have dropped more than the new
+tessellation explains: mapped on the 12-20 sear, the **sear's twin peak 457.2 -> 251.3 MPa (u 0.698 -> 0.384) against an unchanged
+FE peak of 469.2 MPa**, because SEAR-CAD reshaped the sear 0.31 mm from the FE hot spot (the FE peak lies 0.354 mm under a face
+whose nearest twin vertex is 1.555 mm away), failing `peak_value_within_5pct`. That mapping is **not shipped**: by the coordinator's
+decision (12-20 06:55, option (b) of the card `docs/cards/TWIN-MESH-1220_sear.png`, under Gabriel's 12-16 temporary-measures rule)
+the sear keeps its 12-17 export (twin 457.2 MPa, u 0.698, on px2_2026-12-17), which is stale on p2_sized: the viewer draws the sear
+without stress colours and lists the field as stale. p2_sized: 91 fields, **90 fresh**, 1 stale (the sear).
 
 ## What was done (all committed on run2/TWIN-MESH-1220)
 - `px2_twin/web/3d/meshes/index.json`: `builds.p2_sized` px2_2026-12-17 -> **px2_2026-12-20**; `default`, `p2_pick`,
   `p2_pick_strbal` unchanged (12-14, LIMB-TWIN decision 15).
 - `export-all` onto 12-20 from the FE cache: 65 studies, 91 targets, **same fe_keys, no solve** (local cache, Winder untouched);
-  FE peaks identical for all 91 (checked field by field). `export-bc` re-run (bc regions follow), FE-mesh edge overlay
+  FE peaks identical for all 91 (checked field by field); the sear's 12-20 mapping was then replaced by its 12-17 export (option (b)). `export-bc` re-run (bc regions follow), FE-mesh edge overlay
   (`python -m tools.fe.mesh_edges`, `data/fe_fields/fe_mesh.json` now on 12-20; same 14 194 440 bytes, no fmesh file changed),
   display meshes re-checked by the exporter, beam fields (FE-LIMB) re-mapped. Cam and slider outline files for the new set made by
   their own builders (`checks/cam_outline.py`, `checks/slider_outlines.py --mesh px2_2026-12-20`; differences to 12-17 ≤ 0.05 mm,
@@ -23,7 +25,7 @@ vertex is 1.555 mm away). That fails `peak_value_within_5pct`, which `tests/test
   12-20 row names p2_sized. `python -m px2_twin.cad_stale`: **exit 0**, 20 current, 5 pinned, 10 superseded, no live stale row.
 - Viewer check (cad_sync's self-test, headless Edge through `browser_lock.py`, **no `mesh=` parameter**, measured): badge
   "CAD of 2026-12-20 (mesh set px2_2026-12-20) · matches this build (preset build:p2_sized)", **pose 0.098 mm** (≤ 1.0),
-  **237 parts, 0 missing**. FE catalogue (`discover_fe_fields`): **p2_sized 91 fields, 91 fresh, 0 stale**; p2_pick and
+  **237 parts, 0 missing**. FE catalogue (`discover_fe_fields`): **p2_sized 91 fields, 90 fresh, 1 stale (the held sear, re-read after option (b))**; p2_pick and
   p2_pick_strbal on px2_2026-12-14, 91 fresh each (unchanged). Look: no option, panel or colour added; default view is the same
   page with today's geometry. `test_perf.py`'s harness runs `build=p2_pick`, whose mesh and fields are untouched, so its counters
   cannot move; its non-browser tests pass.
@@ -192,7 +194,7 @@ RiserRight, RiserClamp, RearLimbHolder ×2, PlateArm, PlateMidarmV2_M): ≤ 0.04
 | RiserRight/shot_154gr_E40 | 4154930fc8d03446 | 31.1 | 31.1 -> 31.1 | 0.0618 -> 0.0618 (503.0) | 0.093 -> 0.093 | 661 -> 661 | pass |
 | RiserRight/dry_fire_EA300_E40 | a5dae517d31dbcd2 | 347.26 | 338.59 -> 338.59 | 0.6731 -> 0.6731 (503.0) | 0.093 -> 0.093 | 187 -> 187 | pass |
 | NutV2/L2_latched_600N_mu030_D2 | 719b569211589c03 | 462.83 | 458.86 -> 458.86 | 0.4589 -> 0.4589 (1000.0) | 0.115 -> 0.115 | 107 -> 107 | pass |
-| Sear/L2_latched_600N_mu030_4140 | 5a4516362bb60960 | 469.2 | 457.16 -> 251.32 | 0.6979 -> 0.3837 (655.0) | 2.39 -> 4.668 | 0 -> 0 | **FAILS peak_value_within_5pct (-46.4 %)**, flagged (LIMB-TWIN TEMPORARY) |
+| Sear/L2_latched_600N_mu030_4140 | 5a4516362bb60960 | 469.2 | 457.16 -> not shown (would be 251.32) | 0.6979 -> not shown (would be 0.3837) (655.0) | 2.39 -> (4.668) | 0 -> (0) | mapped on 12-20 it fails peak_value_within_5pct (-46.4 %): **held on its 12-17 export, stale on p2_sized** (TEMPORARY, FE-SEAR-1219) |
 | TriggerLeft/L2_latched_600N_mu030_7075 | fee6cff77ef5c0de | 200.04 | 200.04 -> 200.04 | 0.3977 -> 0.3977 (503.0) | 1.157 -> 1.157 | 28 -> 28 | pass |
 | TriggerRight/L2_latched_600N_mu030_7075 | fee6cff77ef5c0de | 200.04 | 200.04 -> 200.04 | 0.3977 -> 0.3977 (503.0) | 1.157 -> 1.157 | 28 -> 28 | pass |
 | TriggerReleaseBlock/L2_latched_600N_mu030_O1_D2 | 60548a50f21a299b | 179.4 | 179.05 -> 179.05 | 0.356 -> 0.356 (503.0) | 0.052 -> 0.052 | 6 -> 6 | pass |
@@ -225,20 +227,26 @@ Coordinator's approval in the spec, under Gabriel's 12-16 temporary-measures rul
 FE-PLATES-1219 removes all of it by re-solving on the 12-20 plates and deleting the four manifest keys and the test helper.
 
 ## Temporary measures (owner FE-SEAR-1219)
-- Kept LIMB-TWIN's sear measure (flag, note, tag, the sear-only skip); note and tag now name FE-SEAR-1219. Best rigid fit
+- Kept LIMB-TWIN's sear measure (flag, note, tag, the sear-only skips); note and tag name FE-SEAR-1219. Best rigid fit
   12-17 -> 12-20 is the identity (0.0067°, 0.02 mm on 91 % of the surface), so `rotate_B` / `translate_B` are unchanged; direct
   fits of the FE sear body to the 12-20 sear slide it 1-6 mm and worsen the fit (median 0.064-0.18 mm vs 0.069 now): rejected.
-- **Open:** the peak-value check fails (above). No new exemption was added (spec).
+- Coordinator 12-20 06:55, option (b): the sear field is **held on its 12-17 export** (the three files
+  `data/fe_fields/Sear/L2_latched_600N_mu030_4140.{json,vm.f16,u.f16}` restored byte for byte from d64e8efb), stale on p2_sized.
 
-## Question for the coordinator / Gabriel (picture `docs/cards/TWIN-MESH-1220_sear.png`)
-![sear](../cards/TWIN-MESH-1220_sear.png)
-On the 12-20 sear the old sear field shows at most 251 MPa where its own solve says 469 MPa (limit 655 MPa).
-- (a) Extend the sear's TEMPORARY test form to its peak-value check until FE-SEAR-1219: the twin shows 251 MPa under the ≈ marker
-  (reads 46 % low, unconservative).
-- (b) Keep the sear field off p2_sized until FE-SEAR-1219: restore its 12-17 export (shown "stale, made on another mesh" by name
-  in FE mode; fresh 90 of 91), with `tests/test_fe_pick.py` asking ≥ 90 and `test_fe_trig` asserting that state, both temporary.
-- (c) Merge this branch only together with FE-SEAR-1219 (its re-solve replaces the field; nothing else to change here).
-Recommendation: (b), the honest display at the cost of two temporary test lines; (c) if FE-SEAR-1219 is close.
+## Temporary, removed by FE-SEAR-1219
+Every line FE-SEAR-1219 removes once it re-solves the sear on the 12-20 CAD and exports it (after which p2_sized has 91 fresh):
+- `data/fe_fields/manifest.d/FE-TRIG.json:143-144`: the Sear entry's `hold_mesh_set` ("px2_2026-12-17") and `hold_note`.
+- `tools/fe/twin.py:2008-2018`: `export_all` skips a target whose manifest entry names `hold_mesh_set` while its existing export
+  is on that set with the same fe_key (otherwise any export-all would put the 251 MPa mapping back). Only the main export is
+  affected; the 12-14 variant export (p2_pick) is on another set and behaves as before.
+- `tests/test_fe_export.py:52-55`: `test_every_manifest_target_has_a_non_stale_field` for a held entry asserts the held state
+  (sear only, note names FE-SEAR-1219, meta on the held set != the active set, same fe_key) instead of freshness.
+- `tests/test_fe_pick.py:24-26`: fresh fields on p2_sized `>= 90` (was `>= 91`).
+- `tests/test_fe_trig.py:207-213`: the sear's meta is on px2_2026-12-17 and its field is stale on p2_sized (px2_2026-12-20).
+- Older sear lines kept from LIMB-TWIN, also FE-SEAR-1219's to remove: `tests/test_fe_trig.py:216-221, 228, 231`,
+  `px2_twin/web/3d/test_view_mesh.py:65-72, 95, 100`, and the Sear entry's `allow_cad_mismatch`, `cad_mismatch_note`, `accuracy`
+  in `FE-TRIG.json`. (The comment at `tests/test_fe_trig.py:216-219` still says "shown on SEAR-CAD's reshaped sear in
+  px2_2026-12-20"; left as is, since the decision allowed no other test edit; it goes with the rest.)
 
 ## Decisions
 1. **Surface samples, not vertices, decide the class.** The spec's vertex-to-surface measure misses a hole moved inside a flat
@@ -251,15 +259,23 @@ Recommendation: (b), the honest display at the cost of two temporary test lines;
    covers only the measured change + 0.5 mm, and only for a field flagged under the spec's approval.
 4. **OutPlateV2 latched and MidPlate2 latched re-mapped unflagged**: they pass every exporter check on the 12-20 plate, governing
    spots 40.3 / 8.65 mm from the change; the spec flags only a field that fails a check.
-5. **Sear stopped at `needs_human`** instead of adding a test exemption or a peak lift: the lift's distance rule (1.0 mm) is
-   exceeded (1.555 mm) and the spec forbids a new sear exemption; acceptance line 3 sends anything else to needs_human.
+5. **Sear: first stopped at `needs_human`** (no test exemption, no peak lift: the lift's distance rule 1.0 mm is exceeded,
+   1.555 mm). Coordinator 12-20 06:55 chose option (b): the 12-17 export is restored and shown stale; `test_fe_pick` >= 90 and
+   `test_fe_trig` assert that state, marked TEMPORARY (FE-SEAR-1219).
+7. **`hold_mesh_set` in the exporter and one TEMPORARY branch in `tests/test_fe_export.py`**, beyond the two test edits the
+   decision named. Without them option (b) cannot hold: `export_all` re-maps any stale field onto the active set (its own
+   test `test_export_all_writes_nothing_and_never_solves` rewrote the sear to 12-20 on the first run), and
+   `test_every_manifest_target_has_a_non_stale_field` asserts freshness by definition. Alternatives: leave the exporter as is
+   (the next export-all silently undoes the decision), or stop again at needs_human for a consequence the decision already
+   implies. The branch is limited to an entry with `hold_mesh_set` (only the sear) and asserts the held state, so every other
+   field keeps the full freshness check.
 6. **Outline files regenerated** for 12-20 by their builders (the viewer reads `twin/*_<mesh>.json` per set).
 
 ## Files
 - `px2_twin/web/3d/meshes/index.json`, `data/fe_fields/**` (91 field metas, f16, dmesh, bc, `fe_mesh.json`),
   `data/fe_fields/manifest.d/FE-TRIG.json`, `FE-MOVE.json`, `FE-MOVE3.json`, `tools/fe/twin.py`, `data/cad_sync/derived.json`,
   `px2_twin/web/3d/twin/cam_outline_px2_2026-12-20.json`, `slider_outlines_px2_2026-12-20.json`, tests named above,
-  `docs/cards/TWIN-MESH-1220_sear.png`. Scripts used (not committed, `scratch/twm/`): `classify.py`, `classify2.py`,
+  `docs/cards/TWIN-MESH-1220_sear.png` (the card the decision answered). Scripts used (not committed, `scratch/twm/`): `classify.py`, `classify2.py`,
   `export_each.py` (export_all one entry at a time), `collect.py`, `viewer_check.py`, `sear_fit.py`.
 
 ## Tests (12-20 06:00-06:43, one pytest at a time)
