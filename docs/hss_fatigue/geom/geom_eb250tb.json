@@ -1,0 +1,29 @@
+{
+ "R_EB_mm": 0.25,
+ "tag": "eb250tb",
+ "source_chunks": "FE-PLATES-1219 docs/fe/plates1219/geom/midplateV2_chunk_*.stl (git show run2/FE-PLATES-1219:..., into scratch/fp/geom), old slot filled as hss_geom.py",
+ "assumption": "deburred milled slot edges, a round of radius R_EB (assumed, 0.2-0.3 mm edge break, CAD-A3 F1 size)",
+ "chunk_plus": {
+  "cutter_watertight": true,
+  "cutter_volume": 38.6527,
+  "volume_before": 511.4447,
+  "volume_after": 488.6445,
+  "removed_mm3": 22.8002,
+  "watertight": true,
+  "n_bodies": 1,
+  "stl": "docs/hss_fatigue/geom/chunk_plus_eb250tb.stl"
+ },
+ "chunk_minus": {
+  "cutter_watertight": true,
+  "cutter_volume": 38.6527,
+  "volume_before": 511.4447,
+  "volume_after": 488.6445,
+  "removed_mm3": 22.8002,
+  "watertight": true,
+  "n_bodies": 1,
+  "stl": "docs/hss_fatigue/geom/chunk_minus_eb250tb.stl"
+ },
+ "variant": "tb",
+ "slot_area_sharp_mm2": 11.2811,
+ "slot_area_rounded_mm2": 11.298
+}

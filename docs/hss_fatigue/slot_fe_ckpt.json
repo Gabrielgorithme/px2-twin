@@ -1,0 +1,46 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "tb600_h080": {
+   "slot": "tb600_h080",
+   "key": "ad97c181cbbb4637",
+   "name": "hssfat_slot_eb250tb_h080_secant200_600",
+   "where": "winder",
+   "peak_vm": 2575.7673150660676,
+   "peak_at": [
+    -206.27166748046875,
+    -5.795206657342672,
+    13.611526489257812
+   ],
+   "u": 5.599494163187104,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 5.643523177497019e-14,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T17:01:06"
+  },
+  "s600_h160": {
+   "slot": "s600_h160",
+   "key": "780663abbabbe14d",
+   "name": "hssfat_slot_eb250_h160_secant200_600",
+   "where": "winder",
+   "peak_vm": 2199.7870519886947,
+   "peak_at": [
+    -206.5062315964059,
+    -5.792269886515841,
+    12.723861999379938
+   ],
+   "u": 4.782145765192815,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 5.387623636778797e-14,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T17:01:26"
+  }
+ }
+}

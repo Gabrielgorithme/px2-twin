@@ -62,7 +62,8 @@ def test_every_cad_part_has_a_cad_appearance():
                     "SliderSpacer": "al7075", "LimbClamp": "al7075", "Tensioner": "al7075", "TriggerLeft": "al7075",
                     "ExtLimbClamp": "al7075", "MirrorExtLimbClamp": "al7075", "RiserLeft": "al7075", "RiserRight": "al7075",
                     "CableKnob": "al7075", "HandleLeft": "al6061", "BoltGuide": "al6061", "NutV2": "toolsteel",
-                    "Sear": "steel4140", "LimbClampSpacer": "pla", "MirrorLimbClampSpacer": "pla", "LimbCushion": "tpu",
+                    "Sear": "al7075",  # was steel4140; Sear is all-7075-T6 (lock, Gabriel 12-17). Housekeeping, Gabriel 12-12: "You can change stuff like that if it doesn't change the safety/intent of the project"
+                    "LimbClampSpacer": "pla", "MirrorLimbClampSpacer": "pla", "LimbCushion": "tpu",
                     "2x2 Oblong Slider": "iglidur", "IgliCoating": "iglidur", "3x27 Dowel": "dowel", "6X25": "dowel",
                     "TriggerPivotPin": "dowel", "M3x16": "screw", "M4 Nut": "zinc", "M3 Washer": "zinc",
                     "M3 4mm Thick Spacer": "pom", "LoadPrimaryString_ext": "dyneema", "LoadCableP_ext": "dyneema",

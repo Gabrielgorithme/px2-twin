@@ -1,0 +1,310 @@
+{
+ "_labels": "simulated (CalculiX), nominal areas from the slot geometry.",
+ "t_eff_mm": 1.75,
+ "flat_mm": {
+  "dog": {
+   "back": 2.55,
+   "end": 0.5499999999999998
+  },
+  "tb": {
+   "back": 2.55,
+   "end": 2.05
+  }
+ },
+ "cases": {
+  "s600_h080": {
+   "key": "803e8b6e167d61a5",
+   "shot_N": 600,
+   "h_edge": 0.08,
+   "n_nodes": 217110,
+   "variant": "dog",
+   "bar_peak_vm_MPa": 1907.0,
+   "sides": {
+    "plus": {
+     "vm_MPa": 1455.0,
+     "vm_at_B": [
+      -206.581,
+      5.759,
+      12.672
+     ],
+     "max_principal_MPa": 313.5,
+     "max_principal_at_B": [
+      -206.5,
+      5.926,
+      12.809
+     ],
+     "min_principal_MPa": -2672.9,
+     "wall_force_N": {
+      "end": 254.8,
+      "back": 353.4
+     },
+     "nominal_area_mm2": {
+      "end": 0.962,
+      "back": 4.462
+     },
+     "fe_patch_area_mm2": {
+      "end": 0.4433,
+      "back": 0.9441
+     },
+     "avg_bearing_nominal_MPa": {
+      "end": 264.7,
+      "back": 79.2
+     },
+     "avg_bearing_fe_patch_MPa": {
+      "end": 574.7,
+      "back": 374.4
+     },
+     "limit_MPa": 460.0,
+     "u_peak_vm": 3.163,
+     "u_peak_max_principal": 0.682,
+     "u_avg_nominal": {
+      "end": 0.575,
+      "back": 0.172
+     }
+    },
+    "minus": {
+     "vm_MPa": 1986.2,
+     "vm_at_B": [
+      -206.596,
+      -5.751,
+      12.677
+     ],
+     "max_principal_MPa": 374.7,
+     "max_principal_at_B": [
+      -205.715,
+      -5.663,
+      11.38
+     ],
+     "min_principal_MPa": -3674.7,
+     "wall_force_N": {
+      "end": 405.0,
+      "back": 577.5
+     },
+     "nominal_area_mm2": {
+      "end": 0.962,
+      "back": 4.462
+     },
+     "fe_patch_area_mm2": {
+      "end": 0.4524,
+      "back": 1.3776
+     },
+     "avg_bearing_nominal_MPa": {
+      "end": 420.8,
+      "back": 129.4
+     },
+     "avg_bearing_fe_patch_MPa": {
+      "end": 895.2,
+      "back": 419.2
+     },
+     "limit_MPa": 460.0,
+     "u_peak_vm": 4.318,
+     "u_peak_max_principal": 0.815,
+     "u_avg_nominal": {
+      "end": 0.915,
+      "back": 0.281
+     }
+    }
+   }
+  },
+  "s600_h160": {
+   "key": "780663abbabbe14d",
+   "shot_N": 600,
+   "h_edge": 0.16,
+   "n_nodes": 151963,
+   "variant": "dog",
+   "bar_peak_vm_MPa": 2015.3,
+   "sides": {
+    "plus": {
+     "vm_MPa": 1532.0,
+     "vm_at_B": [
+      -206.528,
+      5.764,
+      12.636
+     ],
+     "max_principal_MPa": 258.9,
+     "max_principal_at_B": [
+      -206.571,
+      5.796,
+      12.536
+     ],
+     "min_principal_MPa": -3095.4,
+     "wall_force_N": {
+      "end": 255.9,
+      "back": 354.2
+     },
+     "nominal_area_mm2": {
+      "end": 0.962,
+      "back": 4.462
+     },
+     "fe_patch_area_mm2": {
+      "end": 0.598,
+      "back": 1.0495
+     },
+     "avg_bearing_nominal_MPa": {
+      "end": 265.8,
+      "back": 79.4
+     },
+     "avg_bearing_fe_patch_MPa": {
+      "end": 427.9,
+      "back": 337.5
+     },
+     "limit_MPa": 460.0,
+     "u_peak_vm": 3.33,
+     "u_peak_max_principal": 0.563,
+     "u_avg_nominal": {
+      "end": 0.578,
+      "back": 0.173
+     }
+    },
+    "minus": {
+     "vm_MPa": 2199.8,
+     "vm_at_B": [
+      -206.506,
+      -5.792,
+      12.724
+     ],
+     "max_principal_MPa": 364.5,
+     "max_principal_at_B": [
+      -206.516,
+      -6.2,
+      12.867
+     ],
+     "min_principal_MPa": -4016.9,
+     "wall_force_N": {
+      "end": 403.9,
+      "back": 576.7
+     },
+     "nominal_area_mm2": {
+      "end": 0.962,
+      "back": 4.462
+     },
+     "fe_patch_area_mm2": {
+      "end": 0.489,
+      "back": 1.4777
+     },
+     "avg_bearing_nominal_MPa": {
+      "end": 419.7,
+      "back": 129.2
+     },
+     "avg_bearing_fe_patch_MPa": {
+      "end": 826.0,
+      "back": 390.3
+     },
+     "limit_MPa": 460.0,
+     "u_peak_vm": 4.782,
+     "u_peak_max_principal": 0.792,
+     "u_avg_nominal": {
+      "end": 0.912,
+      "back": 0.281
+     }
+    }
+   }
+  },
+  "tb600_h080": {
+   "key": "ad97c181cbbb4637",
+   "shot_N": 600,
+   "h_edge": 0.08,
+   "n_nodes": 243233,
+   "variant": "tb",
+   "bar_peak_vm_MPa": 2575.8,
+   "sides": {
+    "plus": {
+     "vm_MPa": 1513.7,
+     "vm_at_B": [
+      -205.125,
+      5.836,
+      11.164
+     ],
+     "max_principal_MPa": 265.2,
+     "max_principal_at_B": [
+      -205.201,
+      5.842,
+      11.247
+     ],
+     "min_principal_MPa": -2730.8,
+     "wall_force_N": {
+      "end": 254.3,
+      "back": 354.7
+     },
+     "nominal_area_mm2": {
+      "end": 3.587,
+      "back": 4.462
+     },
+     "fe_patch_area_mm2": {
+      "end": 0.5998,
+      "back": 0.7695
+     },
+     "avg_bearing_nominal_MPa": {
+      "end": 70.9,
+      "back": 79.5
+     },
+     "avg_bearing_fe_patch_MPa": {
+      "end": 424.0,
+      "back": 461.0
+     },
+     "limit_MPa": 460.0,
+     "u_peak_vm": 3.291,
+     "u_peak_max_principal": 0.577,
+     "u_avg_nominal": {
+      "end": 0.154,
+      "back": 0.173
+     }
+    },
+    "minus": {
+     "vm_MPa": 2014.4,
+     "vm_at_B": [
+      -205.138,
+      -5.778,
+      11.245
+     ],
+     "max_principal_MPa": 288.2,
+     "max_principal_at_B": [
+      -205.232,
+      -5.932,
+      11.242
+     ],
+     "min_principal_MPa": -4375.2,
+     "wall_force_N": {
+      "end": 405.4,
+      "back": 576.2
+     },
+     "nominal_area_mm2": {
+      "end": 3.587,
+      "back": 4.462
+     },
+     "fe_patch_area_mm2": {
+      "end": 0.8648,
+      "back": 1.0736
+     },
+     "avg_bearing_nominal_MPa": {
+      "end": 113.0,
+      "back": 129.1
+     },
+     "avg_bearing_fe_patch_MPa": {
+      "end": 468.8,
+      "back": 536.7
+     },
+     "limit_MPa": 460.0,
+     "u_peak_vm": 4.379,
+     "u_peak_max_principal": 0.627,
+     "u_avg_nominal": {
+      "end": 0.246,
+      "back": 0.281
+     }
+    }
+   }
+  }
+ },
+ "convergence_600_h160_to_h080_pct": {
+  "plus": {
+   "vm_MPa": -5.3,
+   "max_principal_MPa": 17.4,
+   "min_principal_MPa": -15.8
+  },
+  "minus": {
+   "vm_MPa": -10.8,
+   "max_principal_MPa": 2.7,
+   "min_principal_MPa": -9.3
+  }
+ }
+}
