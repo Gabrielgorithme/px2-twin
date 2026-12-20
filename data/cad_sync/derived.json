@@ -1500,7 +1500,7 @@
   },
   {
    "derived": "data/meshes/px2_2026-12-17",
-   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page)",
+   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page, until TWIN-MESH-1220)",
    "task": "LIMB-TWIN",
    "read_on": "2026-12-17T05:56",
    "sources": [
@@ -2211,7 +2211,7 @@
     "px2_twin/web/3d (p2_sized)",
     "tools/fe display maps"
    ],
-   "pinned": "kept on purpose (CAD-RESYNC-1219): p2_sized's set, the FE fields are baked on it (FE-LIMB, FE-MOVE2, FE-TRIG ...; tests/test_fe_pick.py, tests/test_fe_export.py name it); the CAD-current set is data/meshes/px2_2026-12-20; moving p2_sized onto it needs the fields re-baked (follow-up)"
+   "superseded_by": "data/meshes/px2_2026-12-20 (TWIN-MESH-1220, 2026-12-20: p2_sized moved onto the 12-20 set and every FE field re-mapped onto it from the FE cache; this set holds SEAR-BUSH's sear and the slider plates before pin D moved; kept, nothing reads it as a build)"
   },
   {
    "derived": "docs/fe/inputs/SliderBody_MidPlate2_frameB.step",
@@ -2793,7 +2793,7 @@
   },
   {
    "derived": "data/meshes/px2_2026-12-20",
-   "what": "3D mesh set and part map from the guard-PASS 12-20 read (STEP PX2_2026-12-20); not yet a build's set (see the 12-17 row)",
+   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page) from the guard-PASS 12-20 read (STEP PX2_2026-12-20)",
    "task": "CAD-RESYNC-1219",
    "read_on": "2026-12-20T02:41",
    "sources": [
@@ -3507,7 +3507,8 @@
     }
    ],
    "readers": [
-    "px2_twin/web/3d (selectable by ?mesh=px2_2026-12-20)"
+    "px2_twin/web/3d (p2_sized)",
+    "tools/fe display maps"
    ]
   },
   {

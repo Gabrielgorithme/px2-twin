@@ -114,7 +114,16 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         assert chk["max_edge_full_mm"] < 2.5
         assert abs(chk["area_diff_full_pct"]) < 0.5
         assert abs(chk["area_diff_lite_pct"]) < 0.5
-        assert chk["max_corner_to_twin_mm"] <= 0.1
+        ent = next(e for e in twin.manifest_entries() if e["part"] == "SliderBody_MidPlateV2#1")
+        if ent.get("allow_cad_mismatch") and ent.get("cad_mismatch_regions"):
+            # TEMPORARY (TWIN-MESH-1220, coordinator's approval in its spec; owner CAD-RESYNC-1220 since FE-PLATES-1219,
+            # coordinator 12-20 option B; CAD-RESYNC-1220 removes it): solved on the plate before pin D moved and the
+            # slot changed; the corners at the moved hole are reported, every other corner keeps 0.1 mm
+            assert "CAD-RESYNC-1220" in ent["cad_mismatch_note"]
+            assert "TEMPORARY until CAD-RESYNC-1220" in ent["accuracy"]["note"]
+            assert chk["cad_mismatch_regions"]["max_corner_outside_regions_mm"] <= 0.1
+        else:
+            assert chk["max_corner_to_twin_mm"] <= 0.1
 
         # Share of area with edge > 10 mm == 0
         p0, p1, p2 = pos[tri_full[:, 0]], pos[tri_full[:, 1]], pos[tri_full[:, 2]]
@@ -167,12 +176,15 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         assert fp.stat().st_mtime_ns == mt, f"rewritten on second run: {fp}"
 
 
+SOLVED_ON = "px2_2026-12-17"  # 37470a4b was solved on the px2_2026-12-17 plates (LIMB-TWIN): the fixture keeps that set
+
+
 def test_two_load_cases_share_one_dmesh_set(tmp_path):
     r0 = fe_api.load("37470a4bc8f237a4")
     out_dir = tmp_path / "SliderBody_MidPlateV2"
     m1 = twin.map_to_twin(
         r0, "SliderBody_MidPlateV2#1", load_case="case_a", load="load a",
-        allowable=455.0, out_dir=out_dir, quiet=True,
+        allowable=455.0, out_dir=out_dir, quiet=True, mesh_set=SOLVED_ON,
     )
     dm_files = sorted(out_dir.glob("dmesh_*"))
     assert len(dm_files) == 4  # .json, .pos.f32, .lite.u16, .full.u16
@@ -180,7 +192,7 @@ def test_two_load_cases_share_one_dmesh_set(tmp_path):
 
     m2 = twin.map_to_twin(
         r0, "SliderBody_MidPlateV2#1", load_case="case_b", load="load b",
-        allowable=503.0, out_dir=out_dir, quiet=True,
+        allowable=503.0, out_dir=out_dir, quiet=True, mesh_set=SOLVED_ON,
     )
     assert m2["display_mesh"] == m1["display_mesh"]
     dm_files_after = sorted(out_dir.glob("dmesh_*"))
@@ -199,7 +211,7 @@ def test_export_self_checks_fail_loudly_and_u32_threshold():
     f0 = r0.fields()
     nodes = f0["nodes"].copy()
     tets = f0["tets"][f0["body"] == 0]
-    m_twin = twin.part_mesh("SliderBody_MidPlateV2#1", merged=True)
+    m_twin = twin.part_mesh("SliderBody_MidPlateV2#1", SOLVED_ON, merged=True)
 
     # 1. Open surface (drop 1 tet that touches the boundary along an edge but not a face: the cavity left behind
     # shares that edge with the outer surface, so it is used four times; dropping an interior tet leaves a closed

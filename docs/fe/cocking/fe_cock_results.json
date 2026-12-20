@@ -1277,165 +1277,222 @@
    }
   },
   "outplate_v2_glb_rear_stop_e40": {
-   "name": "outplate_v2_glb_rear_stop_e40_1217",
-   "key": "aa3c84f446506585",
+   "name": "outplate_v2_glb_rear_stop_e40_1220",
+   "key": "24b75513765727be",
    "where": "winder",
-   "mesh_set": "px2_2026-12-17",
-   "n_nodes": 57293,
-   "n_elements": 31250,
+   "mesh_set": "px2_2026-12-20",
+   "n_nodes": 55125,
+   "n_elements": 30191,
    "h": 2.5,
-   "h_at_peak": 0.3186,
-   "peak_vm_MPa": 146.09,
+   "h_at_peak": 0.2636,
+   "peak_vm_MPa": 140.96,
    "peak_at_B": [
-    -185.021,
-    10.869,
-    9.006
+    -184.997,
+    10.5,
+    9.012
    ],
    "allowable_MPa": 276.0,
-   "u": 0.5293,
-   "margin_SF": 1.889,
+   "u": 0.5107,
+   "margin_SF": 1.958,
    "converged": false,
-   "change_pct": 8.78,
-   "convergence": "+8.8 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "change_pct": 5.68,
+   "convergence": "+5.7 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
    "peaks_by_pass": [
     {
-     "vm": 129.36283324472194,
+     "vm": 131.70468162940267,
      "at": [
-      -184.99749280181572,
-      11.355842498241262,
-      8.99321657286411
+      -184.94677423760527,
+      11.445512007430295,
+      9.017792955285097
      ],
-     "nodes": 53010
+     "nodes": 50823
     },
     {
-     "vm": 133.25491271046283,
+     "vm": 132.95064046557775,
      "at": [
-      -184.94668323824163,
-      11.779209573102904,
-      9.017804004766642
+      -184.875531629532,
+      11.449063536617206,
+      9.026443498010382
      ],
-     "nodes": 52894
+     "nodes": 50799
     },
     {
-     "vm": 146.08614118271893,
+     "vm": 140.95733747980273,
      "at": [
-      -185.02090715689548,
-      10.869483502554315,
-      9.006394895866208
+      -184.99701728958382,
+      10.5,
+      9.011692256847132
      ],
-     "nodes": 57293
+     "nodes": 55125
     }
    ],
    "eq_err_pct": 1.7e-05,
-   "max_disp_mm": 0.14458,
+   "max_disp_mm": 0.14199,
    "linear": true,
-   "solve_s": 17.8,
-   "mem_GB": 0.786,
-   "source": "LIMB-TWIN 12-18: docs/fe/cocking/plates1217.py (same loads, supports, material, mesh rule)",
-   "superseded_12_09": {
-    "name": "outplate_v2_glb_rear_stop_e40",
-    "key": "e6f80d901bc044cb",
+   "solve_s": 18.5,
+   "mem_GB": 0.77,
+   "source": "FE-PLATES-1219 12-20: docs/fe/plates1219/plates1219.py slot outplate_glb (plates1217 case on the 12-20 plate, pin D hold moved with the hole; same loads, supports, material, mesh rule)",
+   "superseded_12_17": {
+    "name": "outplate_v2_glb_rear_stop_e40_1217",
+    "key": "aa3c84f446506585",
     "where": "winder",
-    "n_nodes": 55143,
-    "n_elements": 30108,
+    "mesh_set": "px2_2026-12-17",
+    "n_nodes": 57293,
+    "n_elements": 31250,
     "h": 2.5,
-    "h_at_peak": 0.2627,
-    "peak_vm_MPa": 146.67,
+    "h_at_peak": 0.3186,
+    "peak_vm_MPa": 146.09,
     "peak_at_B": [
-     -185.054,
-     11.534,
-     8.994
+     -185.021,
+     10.869,
+     9.006
     ],
     "allowable_MPa": 276.0,
-    "u": 0.5314,
-    "margin_SF": 1.882,
+    "u": 0.5293,
+    "margin_SF": 1.889,
     "converged": false,
-    "change_pct": 6.98,
-    "convergence": "+7.0 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+    "change_pct": 8.78,
+    "convergence": "+8.8 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
     "peaks_by_pass": [
      {
-      "vm": 141.66335923796242,
+      "vm": 129.36283324472194,
       "at": [
-       -184.9855359894675,
-       11.389004472088134,
-       9.010809854407595
+       -184.99749280181572,
+       11.355842498241262,
+       8.99321657286411
       ],
-      "nodes": 50810
+      "nodes": 53010
      },
      {
-      "vm": 136.42841154441234,
+      "vm": 133.25491271046283,
       "at": [
-       -184.94180092107996,
-       11.553691424143354,
-       9.018396833894428
+       -184.94668323824163,
+       11.779209573102904,
+       9.017804004766642
       ],
-      "nodes": 50796
+      "nodes": 52894
      },
      {
-      "vm": 146.67014839003798,
+      "vm": 146.08614118271893,
       "at": [
-       -185.05443406503423,
-       11.533998635392663,
-       8.993679769830749
+       -185.02090715689548,
+       10.869483502554315,
+       9.006394895866208
       ],
-      "nodes": 55143
+      "nodes": 57293
      }
     ],
-    "applied_N": [
-     199.814,
-     0.0,
-     21.856
-    ],
-    "reactions_N": {
-     "FIX0": [
-      -199.814,
-      0.0,
-      -21.856
-     ]
-    },
-    "eq_err_pct": 2e-05,
-    "eq_residual_N": [
-     -0.0,
-     0.0,
-     0.0
-    ],
-    "max_disp_mm": 0.14638,
+    "eq_err_pct": 1.7e-05,
+    "max_disp_mm": 0.14458,
     "linear": true,
     "solve_s": 17.8,
-    "mem_GB": 0.768,
-    "spots": {
-     "lever_pivot_bore": {
-      "vm_MPa": 119.09,
-      "p95_vm_MPa": 90.64,
-      "mean_vm_MPa": 31.03,
-      "at_B": [
-       -228.737,
-       12.37,
-       6.947
-      ],
-      "n_nodes": 2324
+    "mem_GB": 0.786,
+    "source": "LIMB-TWIN 12-18: docs/fe/cocking/plates1217.py (same loads, supports, material, mesh rule)",
+    "superseded_12_09": {
+     "name": "outplate_v2_glb_rear_stop_e40",
+     "key": "e6f80d901bc044cb",
+     "where": "winder",
+     "n_nodes": 55143,
+     "n_elements": 30108,
+     "h": 2.5,
+     "h_at_peak": 0.2627,
+     "peak_vm_MPa": 146.67,
+     "peak_at_B": [
+      -185.054,
+      11.534,
+      8.994
+     ],
+     "allowable_MPa": 276.0,
+     "u": 0.5314,
+     "margin_SF": 1.882,
+     "converged": false,
+     "change_pct": 6.98,
+     "convergence": "+7.0 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+     "peaks_by_pass": [
+      {
+       "vm": 141.66335923796242,
+       "at": [
+        -184.9855359894675,
+        11.389004472088134,
+        9.010809854407595
+       ],
+       "nodes": 50810
+      },
+      {
+       "vm": 136.42841154441234,
+       "at": [
+        -184.94180092107996,
+        11.553691424143354,
+        9.018396833894428
+       ],
+       "nodes": 50796
+      },
+      {
+       "vm": 146.67014839003798,
+       "at": [
+        -185.05443406503423,
+        11.533998635392663,
+        8.993679769830749
+       ],
+       "nodes": 55143
+      }
+     ],
+     "applied_N": [
+      199.814,
+      0.0,
+      21.856
+     ],
+     "reactions_N": {
+      "FIX0": [
+       -199.814,
+       0.0,
+       -21.856
+      ]
      },
-     "slot_flank_front": {
-      "vm_MPa": 61.76,
-      "p95_vm_MPa": 56.7,
-      "mean_vm_MPa": 36.54,
-      "at_B": [
-       -165.683,
-       11.602,
-       15.041
-      ],
-      "n_nodes": 576
-     },
-     "slot_flank_rear": {
-      "vm_MPa": 146.67,
-      "p95_vm_MPa": 124.62,
-      "mean_vm_MPa": 86.33,
-      "at_B": [
-       -185.054,
-       11.534,
-       8.994
-      ],
-      "n_nodes": 3016
+     "eq_err_pct": 2e-05,
+     "eq_residual_N": [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "max_disp_mm": 0.14638,
+     "linear": true,
+     "solve_s": 17.8,
+     "mem_GB": 0.768,
+     "spots": {
+      "lever_pivot_bore": {
+       "vm_MPa": 119.09,
+       "p95_vm_MPa": 90.64,
+       "mean_vm_MPa": 31.03,
+       "at_B": [
+        -228.737,
+        12.37,
+        6.947
+       ],
+       "n_nodes": 2324
+      },
+      "slot_flank_front": {
+       "vm_MPa": 61.76,
+       "p95_vm_MPa": 56.7,
+       "mean_vm_MPa": 36.54,
+       "at_B": [
+        -165.683,
+        11.602,
+        15.041
+       ],
+       "n_nodes": 576
+      },
+      "slot_flank_rear": {
+       "vm_MPa": 146.67,
+       "p95_vm_MPa": 124.62,
+       "mean_vm_MPa": 86.33,
+       "at_B": [
+        -185.054,
+        11.534,
+        8.994
+       ],
+       "n_nodes": 3016
+      }
      }
     }
    }

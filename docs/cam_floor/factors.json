@@ -1,0 +1,568 @@
+{
+ "label": "simulated (linear FE) x assumed S-N; clearance simulated geometry",
+ "basis": {
+  "fe": "FE-1212 154 gr basis Ts 1404.0 N (shot), DRY-LOADS b E35 Ts 2749.17 N (dry)",
+  "design": "190 gr, today's twin (MARGIN-SWEEP): x 0.9606",
+  "other": "BOLT-190 Ts 1404.3 N: x 1.0002",
+  "allow_MPa": 358.9,
+  "sy_MPa": 503.0
+ },
+ "rows": [
+  {
+   "spot": "floor_end",
+   "label": "floor end (today: R0.2 step foot; new: ramp + R0.5 foot)",
+   "shape": "today",
+   "pass_used": "p2",
+   "shot_vm_passes": [
+    309.04,
+    346.37,
+    346.74
+   ],
+   "shot_at_part": [
+    -1.391,
+    16.155,
+    0.408
+   ],
+   "shot_t_s": [
+    0.157,
+    0.166
+   ],
+   "s1_MPa": -0.63,
+   "s3_MPa": -359.35,
+   "change_pct": 0.109,
+   "converged": true,
+   "smax_190_MPa": 333.1,
+   "u_fatigue": 0.928,
+   "u_fatigue_bolt190": 0.966,
+   "dry_vm_MPa": 703.43,
+   "dry_at_part": [
+    -1.405,
+    16.171,
+    0.411
+   ],
+   "u_dry": 1.398,
+   "dry_change_pct": 12.727
+  },
+  {
+   "spot": "floor_end",
+   "label": "floor end (today: R0.2 step foot; new: ramp + R0.5 foot)",
+   "shape": "ramp",
+   "pass_used": "p1",
+   "shot_vm_passes": [
+    287.42,
+    301.9,
+    302.58
+   ],
+   "shot_at_part": [
+    -1.536,
+    16.161,
+    0.669
+   ],
+   "shot_t_s": [
+    0.108,
+    0.028
+   ],
+   "s1_MPa": -4.1,
+   "s3_MPa": -325.72,
+   "change_pct": 0.225,
+   "converged": true,
+   "smax_190_MPa": 290.7,
+   "u_fatigue": 0.81,
+   "u_fatigue_bolt190": 0.843,
+   "dry_vm_MPa": 616.83,
+   "dry_at_part": [
+    -1.536,
+    16.161,
+    0.669
+   ],
+   "u_dry": 1.226,
+   "dry_change_pct": 19.952
+  },
+  {
+   "spot": "window_edge",
+   "label": "window outline top edge before the floor end",
+   "shape": "today",
+   "pass_used": "p2",
+   "shot_vm_passes": [
+    328.28,
+    333.19,
+    333.14
+   ],
+   "shot_at_part": [
+    -1.157,
+    14.928,
+    0.6
+   ],
+   "shot_t_s": [
+    -0.895,
+    0.838
+   ],
+   "s1_MPa": 0.02,
+   "s3_MPa": -333.14,
+   "change_pct": 0.019,
+   "converged": true,
+   "smax_190_MPa": 320.0,
+   "u_fatigue": 0.892,
+   "u_fatigue_bolt190": 0.928,
+   "dry_vm_MPa": 679.63,
+   "dry_at_part": [
+    -1.156,
+    14.924,
+    0.6
+   ],
+   "u_dry": 1.351,
+   "dry_change_pct": 0.855
+  },
+  {
+   "spot": "window_edge",
+   "label": "window outline top edge before the floor end",
+   "shape": "ramp",
+   "pass_used": "p1",
+   "shot_vm_passes": [
+    330.12,
+    335.04,
+    335.27
+   ],
+   "shot_at_part": [
+    -1.156,
+    14.924,
+    0.6
+   ],
+   "shot_t_s": [
+    -0.898,
+    0.84
+   ],
+   "s1_MPa": -0.0,
+   "s3_MPa": -335.28,
+   "change_pct": 0.069,
+   "converged": true,
+   "smax_190_MPa": 322.1,
+   "u_fatigue": 0.897,
+   "u_fatigue_bolt190": 0.934,
+   "dry_vm_MPa": 683.93,
+   "dry_at_part": [
+    -1.156,
+    14.924,
+    0.6
+   ],
+   "u_dry": 1.36,
+   "dry_change_pct": 1.331
+  },
+  {
+   "spot": "r45_top_edge",
+   "label": "R4.5 window corner, top edge",
+   "shape": "today",
+   "pass_used": "p2",
+   "shot_vm_passes": [
+    331.33,
+    334.19,
+    334.25
+   ],
+   "shot_at_part": [
+    -1.137,
+    14.85,
+    0.6
+   ],
+   "shot_t_s": [
+    -0.961,
+    0.886
+   ],
+   "s1_MPa": 0.01,
+   "s3_MPa": -334.25,
+   "change_pct": 0.019,
+   "converged": true,
+   "smax_190_MPa": 321.1,
+   "u_fatigue": 0.895,
+   "u_fatigue_bolt190": 0.932,
+   "dry_vm_MPa": 681.91,
+   "dry_at_part": [
+    -1.134,
+    14.836,
+    0.6
+   ],
+   "u_dry": 1.356,
+   "dry_change_pct": 0.855
+  },
+  {
+   "spot": "r45_top_edge",
+   "label": "R4.5 window corner, top edge",
+   "shape": "ramp",
+   "pass_used": "p1",
+   "shot_vm_passes": [
+    331.51,
+    335.94,
+    335.97
+   ],
+   "shot_at_part": [
+    -1.137,
+    14.847,
+    0.6
+   ],
+   "shot_t_s": [
+    -0.963,
+    0.887
+   ],
+   "s1_MPa": -0.0,
+   "s3_MPa": -335.98,
+   "change_pct": 0.009,
+   "converged": true,
+   "smax_190_MPa": 322.7,
+   "u_fatigue": 0.899,
+   "u_fatigue_bolt190": 0.936,
+   "dry_vm_MPa": 685.61,
+   "dry_at_part": [
+    -1.137,
+    14.847,
+    0.6
+   ],
+   "u_dry": 1.363,
+   "dry_change_pct": 1.331
+  },
+  {
+   "spot": "floor_lobe_R05",
+   "label": "floor/lobe R0.5 round before the floor end",
+   "shape": "today",
+   "pass_used": "p2",
+   "shot_vm_passes": [
+    310.21,
+    328.08,
+    328.11
+   ],
+   "shot_at_part": [
+    -1.621,
+    14.823,
+    0.603
+   ],
+   "shot_t_s": [
+    -1.165,
+    0.446
+   ],
+   "s1_MPa": -0.47,
+   "s3_MPa": -349.29,
+   "change_pct": 0.079,
+   "converged": true,
+   "smax_190_MPa": 315.2,
+   "u_fatigue": 0.878,
+   "u_fatigue_bolt190": 0.914,
+   "dry_vm_MPa": 667.51,
+   "dry_at_part": [
+    -1.667,
+    14.731,
+    0.604
+   ],
+   "u_dry": 1.327,
+   "dry_change_pct": 8.937
+  },
+  {
+   "spot": "floor_lobe_R05",
+   "label": "floor/lobe R0.5 round before the floor end",
+   "shape": "ramp",
+   "pass_used": "p1",
+   "shot_vm_passes": [
+    311.54,
+    328.46,
+    329.68
+   ],
+   "shot_at_part": [
+    -1.671,
+    14.753,
+    0.606
+   ],
+   "shot_t_s": [
+    -1.248,
+    0.425
+   ],
+   "s1_MPa": -0.67,
+   "s3_MPa": -353.67,
+   "change_pct": 0.371,
+   "converged": true,
+   "smax_190_MPa": 316.7,
+   "u_fatigue": 0.882,
+   "u_fatigue_bolt190": 0.919,
+   "dry_vm_MPa": 670.83,
+   "dry_at_part": [
+    -1.671,
+    14.753,
+    0.606
+   ],
+   "u_dry": 1.334,
+   "dry_change_pct": 6.117
+  },
+  {
+   "spot": "under_fill",
+   "label": "ledge fill under the window (cable side)",
+   "shape": "today",
+   "pass_used": "p2",
+   "shot_vm_passes": [
+    302.92,
+    327.65,
+    329.59
+   ],
+   "shot_at_part": [
+    -1.747,
+    15.645,
+    -0.019
+   ],
+   "shot_t_s": [
+    -0.448,
+    0.024
+   ],
+   "s1_MPa": -0.08,
+   "s3_MPa": -340.53,
+   "change_pct": 0.589,
+   "converged": true,
+   "smax_190_MPa": 316.6,
+   "u_fatigue": 0.882,
+   "u_fatigue_bolt190": 0.919,
+   "dry_vm_MPa": 662.7,
+   "dry_at_part": [
+    -1.755,
+    15.655,
+    -0.021
+   ],
+   "u_dry": 1.317,
+   "dry_change_pct": 7.544
+  },
+  {
+   "spot": "under_fill",
+   "label": "ledge fill under the window (cable side)",
+   "shape": "ramp",
+   "pass_used": "p1",
+   "shot_vm_passes": [
+    298.74,
+    323.19,
+    322.92
+   ],
+   "shot_at_part": [
+    -1.742,
+    15.636,
+    -0.018
+   ],
+   "shot_t_s": [
+    -0.455,
+    0.032
+   ],
+   "s1_MPa": -1.11,
+   "s3_MPa": -337.91,
+   "change_pct": -0.084,
+   "converged": true,
+   "smax_190_MPa": 310.2,
+   "u_fatigue": 0.864,
+   "u_fatigue_bolt190": 0.9,
+   "dry_vm_MPa": 653.46,
+   "dry_at_part": [
+    -1.742,
+    15.636,
+    -0.018
+   ],
+   "u_dry": 1.299,
+   "dry_change_pct": 7.512
+  },
+  {
+   "spot": "zone_any",
+   "label": "anything in the floor-end box",
+   "shape": "today",
+   "pass_used": "p2",
+   "shot_vm_passes": [
+    331.33,
+    346.37,
+    346.74
+   ],
+   "shot_at_part": [
+    -1.391,
+    16.155,
+    0.408
+   ],
+   "shot_t_s": [
+    0.157,
+    0.166
+   ],
+   "s1_MPa": -0.63,
+   "s3_MPa": -359.35,
+   "change_pct": 0.109,
+   "converged": true,
+   "smax_190_MPa": 333.1,
+   "u_fatigue": 0.928,
+   "u_fatigue_bolt190": 0.966,
+   "dry_vm_MPa": 703.43,
+   "dry_at_part": [
+    -1.405,
+    16.171,
+    0.411
+   ],
+   "u_dry": 1.398,
+   "dry_change_pct": 12.727
+  },
+  {
+   "spot": "zone_any",
+   "label": "anything in the floor-end box",
+   "shape": "ramp",
+   "pass_used": "p1",
+   "shot_vm_passes": [
+    331.51,
+    335.94,
+    335.97
+   ],
+   "shot_at_part": [
+    -1.137,
+    14.847,
+    0.6
+   ],
+   "shot_t_s": [
+    -0.963,
+    0.887
+   ],
+   "s1_MPa": -0.0,
+   "s3_MPa": -335.98,
+   "change_pct": 0.009,
+   "converged": true,
+   "smax_190_MPa": 322.7,
+   "u_fatigue": 0.899,
+   "u_fatigue_bolt190": 0.936,
+   "dry_vm_MPa": 685.61,
+   "dry_at_part": [
+    -1.137,
+    14.847,
+    0.6
+   ],
+   "u_dry": 1.363,
+   "dry_change_pct": 1.331
+  },
+  {
+   "spot": "part_max",
+   "label": "cam part max",
+   "shape": "today",
+   "pass_used": "p2",
+   "shot_vm_passes": [
+    331.33,
+    346.37,
+    346.74
+   ],
+   "shot_at_part": [
+    -1.391,
+    16.155,
+    0.408
+   ],
+   "shot_t_s": [
+    0.157,
+    0.166
+   ],
+   "s1_MPa": -0.63,
+   "s3_MPa": -359.35,
+   "change_pct": 0.109,
+   "converged": true,
+   "smax_190_MPa": 333.1,
+   "u_fatigue": 0.928,
+   "u_fatigue_bolt190": 0.966,
+   "dry_vm_MPa": 703.43,
+   "dry_at_part": [
+    -1.405,
+    16.171,
+    0.411
+   ],
+   "u_dry": 1.398,
+   "dry_change_pct": 12.727
+  },
+  {
+   "spot": "part_max",
+   "label": "cam part max",
+   "shape": "ramp",
+   "pass_used": "p1",
+   "shot_vm_passes": [
+    331.51,
+    335.94,
+    335.97
+   ],
+   "shot_at_part": [
+    -1.137,
+    14.847,
+    0.6
+   ],
+   "shot_t_s": [
+    -0.963,
+    0.887
+   ],
+   "s1_MPa": -0.0,
+   "s3_MPa": -335.98,
+   "change_pct": 0.009,
+   "converged": true,
+   "smax_190_MPa": 322.7,
+   "u_fatigue": 0.899,
+   "u_fatigue_bolt190": 0.936,
+   "dry_vm_MPa": 685.61,
+   "dry_at_part": [
+    -1.137,
+    14.847,
+    0.6
+   ],
+   "u_dry": 1.363,
+   "dry_change_pct": 1.331
+  }
+ ],
+ "ramp_convergence_pair": {
+  "floor_end": {
+   "vm_h035": 301.9,
+   "vm_h025": 302.58,
+   "change_pct": 0.225
+  },
+  "window_edge": {
+   "vm_h035": 335.04,
+   "vm_h025": 335.27,
+   "change_pct": 0.069
+  },
+  "r45_top_edge": {
+   "vm_h035": 335.94,
+   "vm_h025": 335.97,
+   "change_pct": 0.009
+  },
+  "floor_lobe_R05": {
+   "vm_h035": 328.46,
+   "vm_h025": 329.68,
+   "change_pct": 0.371
+  },
+  "under_fill": {
+   "vm_h035": 323.19,
+   "vm_h025": 322.92,
+   "change_pct": -0.084
+  },
+  "zone_any": {
+   "vm_h035": 335.94,
+   "vm_h025": 335.97,
+   "change_pct": 0.009
+  },
+  "part_max": {
+   "vm_h035": 335.94,
+   "vm_h025": 335.97,
+   "change_pct": 0.009
+  }
+ },
+ "clearance_mm": {
+  "today": 1.032,
+  "ramp_cad": 1.074,
+  "ramp_full_R02": 1.032,
+  "limit": 1.0
+ },
+ "card_title": "190 gr shot, simulated: fatigue share (allowed 358.9 MPa) and string gap (min 1.0 mm)",
+ "card_rows": [
+  {
+   "label": "floor end, fatigue",
+   "old": 0.928,
+   "new": 0.81
+  },
+  {
+   "label": "R4.5 corner top edge, fatigue",
+   "old": 0.895,
+   "new": 0.899
+  },
+  {
+   "label": "whole cam max, fatigue",
+   "old": 0.928,
+   "new": 0.899
+  },
+  {
+   "label": "string gap (1.0 / gap)",
+   "old": 0.969,
+   "new": 0.969
+  }
+ ]
+}

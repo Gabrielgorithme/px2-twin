@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RiserLeft#1",
- "mesh_set": "px2_2026-12-17",
- "glb_sha256": "2fccaca83cac10274a53206ab67f08e64b03195ce9355dc7a50387724a20d8ae",
- "n_vertices": 6377,
+ "mesh_set": "px2_2026-12-20",
+ "glb_sha256": "e9db7c527bfa3c8ec217bc13c838b943139b7b605ae7193ff77beb17729332e6",
+ "n_vertices": 6378,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "740b621a525ee867b04bbd468662540d8524faa8f06e1d9f37ee3972d9ddac1c",
+ "vertices_sha256": "28415c676f1929ad4f6e0ae8876976576febc6aea110d4da28384ab89e272567",
  "load_case": "latched_E40",
  "case_group": "latched",
  "load_applied": "full draw on the nut (STR-03: latched = full draw): both left limbs, crown 637.3 N per retainer, rear 551.4 N per flat, butt push 379.3 N per limb, through the fused retainers and holders",
@@ -406,11 +406,11 @@
     4099,
     4101,
     4102,
-    6357,
     6358,
     6359,
     6360,
-    6364
+    6361,
+    6365
    ]
   },
   {
@@ -434,11 +434,11 @@
     1502,
     1507,
     4377,
-    6348,
     6349,
     6350,
     6351,
-    6355
+    6352,
+    6356
    ]
   },
   {
@@ -475,7 +475,6 @@
     4081,
     4085,
     4088,
-    6210,
     6211,
     6212,
     6213,
@@ -502,26 +501,26 @@
     6234,
     6235,
     6236,
-    6241,
+    6237,
     6242,
-    6244,
+    6243,
     6245,
-    6249,
+    6246,
     6250,
     6251,
     6252,
     6253,
     6254,
     6255,
-    6257,
-    6269,
-    6272,
+    6256,
+    6258,
+    6270,
     6273,
     6274,
     6275,
     6276,
     6277,
-    6286,
+    6278,
     6287,
     6288,
     6289,
@@ -531,7 +530,8 @@
     6293,
     6294,
     6295,
-    6296
+    6296,
+    6297
    ]
   },
   {
@@ -617,7 +617,7 @@
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
   "n_matching_points": 493,
-  "n_surface_points": 6370,
+  "n_surface_points": 6371,
   "max_rel_diff_pct": 0.14,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
@@ -868,7 +868,6 @@
     4149,
     4150,
     4155,
-    6160,
     6161,
     6162,
     6163,
@@ -882,15 +881,16 @@
     6171,
     6172,
     6173,
-    6218,
-    6237,
+    6174,
+    6219,
     6238,
     6239,
     6240,
     6241,
     6242,
     6243,
-    6258
+    6244,
+    6259
    ]
   },
   {
@@ -1089,13 +1089,13 @@
     4193,
     5411,
     5412,
-    6306,
     6307,
     6308,
     6309,
     6310,
     6311,
-    6312
+    6312,
+    6313
    ]
   }
  ],

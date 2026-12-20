@@ -2,14 +2,14 @@
  "entries": [
   {
    "part": "SliderBody_OutPlateV2#1",
-   "fe_key": "aa3c84f446506585",
+   "fe_key": "24b75513765727be",
    "body": 0,
    "load_case": "latched_rear_stop_E40_cock",
    "case_group": "latched",
    "load": "lever pivot reaction 313.9 N per plate, slot pins N1 478.3 / N2 -191.1 N at share 0.5 per plate with mu 0.2; E40 rear stop",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
-   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), outplate_v2_glb_rear_stop_e40 [LIMB-TWIN 12-18: re-solved on the px2_2026-12-17 plate, docs/fe/cocking/plates1217.py slot outplate_v2_glb_rear_stop_e40_1217; was e6f80d901bc044cb]",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), outplate_v2_glb_rear_stop_e40 [LIMB-TWIN 12-18: re-solved on the px2_2026-12-17 plate, docs/fe/cocking/plates1217.py slot outplate_v2_glb_rear_stop_e40_1217; was e6f80d901bc044cb] [FE-PLATES-1219 12-20: re-solved on the px2_2026-12-20 plate (pin D moved 2.5 mm, its held hole with it), docs/fe/plates1219/plates1219.py slot outplate_glb; was aa3c84f446506585]",
    "scaling": {
     "mode": "linear",
     "channel": "midarm_N",
@@ -34,34 +34,34 @@
      "radius_mm": 1.47,
      "values_MPa": [
       {
-       "vm": 129.36283324472194,
+       "vm": 131.70468162940267,
        "at": [
-        -184.99749280181572,
-        11.355842498241262,
-        8.99321657286411
+        -184.94677423760527,
+        11.445512007430295,
+        9.017792955285097
        ],
-       "nodes": 53010
+       "nodes": 50823
       },
       {
-       "vm": 133.25491271046283,
+       "vm": 132.95064046557775,
        "at": [
-        -184.94668323824163,
-        11.779209573102904,
-        9.017804004766642
+        -184.875531629532,
+        11.449063536617206,
+        9.026443498010382
        ],
-       "nodes": 52894
+       "nodes": 50799
       },
       {
-       "vm": 146.08614118271893,
+       "vm": 140.95733747980273,
        "at": [
-        -185.02090715689548,
-        10.869483502554315,
-        9.006394895866208
+        -184.99701728958382,
+        10.5,
+        9.011692256847132
        ],
-       "nodes": 57293
+       "nodes": 55125
       }
      ],
-     "note": "masked on the twin-part field only because the faceted GLB flank does not converge; the STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii) converges here (+0.13 %) at 137.86 MPa, u 0.50, SF 2.00: that is the governing finite peak of OutPlateV2 [12-17 re-solve aa3c84f446506585: +8.8 % on the last pass, peak 0.67 mm from this ball's centre; highest value outside the ball 143.7 MPa]"
+     "note": "masked on the twin-part field only because the faceted GLB flank does not converge; the STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii) converges here (+0.13 %) at 137.86 MPa, u 0.50, SF 2.00: that is the governing finite peak of OutPlateV2 [12-17 re-solve aa3c84f446506585: +8.8 % on the last pass, peak 0.67 mm from this ball's centre; highest value outside the ball 143.7 MPa] [12-20 re-solve 24b75513765727be: +5.7 % on the last pass, peak 1.04 mm from this ball's centre; highest value outside the ball 138.5 MPa]"
     }
    ],
    "mirror_parts": [
@@ -72,7 +72,7 @@
    "display_mesh": false,
    "display_mesh_note": "drawn on the twin vertices: a 2 x 14.5k-triangle display mesh pushed the FE-TEX self-test FE-on/off sample-step ratio from 1.116 (main) to 1.112-1.155 against its 1.15 limit (FE-COCK decision 12)",
    "governing_peak_note": "OutPlateV2 governing finite peak 137.86 MPa on the rear slot flank, u 0.50, SF 2.00 (STEP solve 33468b247a7614d1, converged +0.13 %, slot-pin bound share 0.5)",
-   "peak_note": "12-17 plate (aa3c84f446506585): the field's highest value outside the masked rear slot flank is 143.7 MPa at (-188.70, 10.61, 23.09), the re-entrant corner where STOPS-CAD's boss round the moved stop hole (-192.0, 22.4) meets the top edge z 23.0 (u 0.52 against 276 MPa); FE-MOVE3's slow-slide frame 107 flagged the same spot. That corner lies 1.88 mm from the wall of the held hole, inside the solve's clamp_skip 2.5 mm (a bore held rigid in xyz, stiffer than the real screw), so it is not the governing peak; the governing peak outside the masked flank and the held zones is 125.4 MPa on the front slot flank (-166.42, 12.5, 15.49), u 0.454, twin = FE. [12-09 field: pivot-bore peak 119.1 MPa, 0.13 mm inside the pivot-bore wall, carried onto its nearest face vertex.]"
+   "peak_note": "12-20 plate (24b75513765727be): the field's highest value outside the masked rear slot flank is 138.5 MPa at (-188.59, 10.65, 23.06), the re-entrant corner where STOPS-CAD's boss round the held stop hole (-192.0, 22.4) meets the top edge z 23.0 (u 0.50 against 276 MPa; 143.7 MPa on the 12-17 solve aa3c84f446506585). That corner lies inside the solve's clamp_skip 2.5 mm (a bore held rigid in xyz, stiffer than the real screw), so it is not the governing peak; the governing peak outside the masked flank and the held zones is 117.5 MPa at the lever bore (-228.89, 11.10, 7.12), u 0.426; the masked study 08eb0464191e4d95 puts its two-density check there: 123.55 MPa, converged +3.3 %. The 12-17 field's 125.4 MPa on the front slot flank (-166.42, 12.5, 15.49), the edge of the slot-pin load patch, reads 108.7 MPa on this mesh (largest node within 1 mm; a load-patch edge, mesh dependent; pin D is 44 mm away). [12-09 field: pivot-bore peak 119.1 MPa.]"
   },
   {
    "part": "PlateSliderV3#1",

@@ -97,3 +97,16 @@ tests/test_cad_stale.py px2_twin/web/3d/test_view_mesh.py`, and `tests/test_fe_m
 
 Handoff: `docs/handoffs/TWIN-MESH-1220.md`, one plain line first, the class table, the old -> new table, the temporary
 measures (if any) with their owner, and `## Decisions`.
+
+## Coordinator note (12-20 ~11:45, second audit: cad_stale after SEAR-BACKER's saves)
+- Step "`python -m px2_twin.cad_stale` exits 0" can no longer hold, and not because of this task: SEAR-BACKER saved
+  SliderBody_MidPlateV2, MirrorSliderBody_MidPlateV2 (10:15), StopBlock98A (10:17), SearSpringSpacerA and B (10:46) in
+  Gabriel's CAD, so on main `cad_stale` (11:07) lists `data/meshes/px2_2026-12-20`, `data/cad_sync/reference.json` and
+  the 12-19 trigger-zone envelope as stale and exits 1; after SEAR-BACKER merges it also lists its two open refusals
+  (`2026-12-20_searbacker`, `_searbacker2`). No test checks this (`tests/test_cad_stale.py` runs on temporary CAD folders;
+  its one real-manifest test checks row shape only), and the merge does not run it.
+- Done means here: no stale row caused by this task. Run `cad_stale` again at the end and put its output in the
+  handoff: every stale row and open refusal it lists comes from SEAR-BACKER's 12-20 10:15-10:46 saves, owner
+  CAD-RESYNC-1220 (the next phase builds the next mesh set). Replace the handoff's earlier "exit 0" line with that.
+- Do not pin `data/meshes/px2_2026-12-20` or any other row to make it read clean: the set really is behind the CAD,
+  and a pin could not make the command exit 0 anyway (the guard reference row and the refusals stay).

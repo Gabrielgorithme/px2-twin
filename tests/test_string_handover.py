@@ -128,3 +128,42 @@ def test_transition_poses_carry_no_spike():
     assert on.F_nut_N == 0.0 and on.F_carriage_N > 0 and on.contact_set == ["carriage", "nut"]
     rel = m.pose(tr["teeth_release_x_B"] + 2.8)
     assert rel.F_carriage_N == pytest.approx(0.0, abs=1e-3)  # bisection end
+
+
+def test_window_prefetch_batches_the_carriage_poses_with_the_same_table(monkeypatch):
+    """coord 12-20 (speed only): handover_window solves the carriage-held poses in one draw_force call; the table is
+    the one the pose-by-pose solves give. draw_force is stood in by the synthetic solver, one probe per x (its probes
+    are independent of each other, as draw_force's are)."""
+    import copy
+
+    from px2_twin.sims.draw_force import sim as DFS
+
+    LP = 10.0
+    calls: list[int] = []
+
+    class _Design(SimpleNamespace):
+        def model_copy(self, deep=False):
+            return copy.deepcopy(self)
+
+    def fake_solve(d, cad, probe_string_xs=None, length_kink_y=None, cam_polylines=None, kink_y=None, kink_r=None,
+                   **_):
+        calls.append(len(probe_string_xs))
+        dL = LP - d.limbs_strings.delta_Lp_mm
+        return None, [], [_solver((kink_y, kink_r), float(x), dL) for x in probe_string_xs], {}
+
+    monkeypatch.setattr(DFS.SIM, "_solve", fake_solve)
+
+    def table() -> dict:
+        design = _Design(carriage=SimpleNamespace(hx=-2.8, zs=25.5, rear_stop_x_B=-186.6),
+                         limbs_strings=SimpleNamespace(delta_Lp_mm=LP))
+        cad = SimpleNamespace(cam=SimpleNamespace(primary_track_z_B=25.51))
+        calls.clear()
+        return SH.HandoverModel(design, cad, carriage="teeth", latched_x_B=X0, latched_z_B=Z0,
+                                nut_over_deg=4.6).table(step_mm=0.25)
+
+    t_fast = table()
+    n_fast, carriage = len(calls), sum(1 for p in t_fast["poses"] if p["phase"] == "carriage")
+    monkeypatch.setattr(SH, "_prefetch_carriage", lambda *a, **k: None)
+    t_slow = table()
+    assert carriage >= 5 and n_fast <= len(calls) - (carriage - 2)
+    assert t_fast == t_slow

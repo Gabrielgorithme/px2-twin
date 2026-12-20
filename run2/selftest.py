@@ -136,7 +136,9 @@ class Ctx:
         s = dict({"claude_exe": [PY, fake], "model": "m", "claude_args": ["--output-format", "json"], "python": PY,
                   "max_workers": 2, "omp_threads": 1, "task_timeout_s": 60, "audit_timeout_s": 60,
                   "infra_retry_wait_s": 1, "rate_limit_max_wait_s": 30, "merge_retry_wait_s": 1,
-                  "full_suite_every": 1, "max_cost_usd": 0.0, "cad_dir": "", "push": False}, **settings)
+                  "full_suite_every": 1, "max_cost_usd": 0.0, "cad_dir": "", "push": False,
+                  # off here: the tests below count and judge targeted runs at merge; T97/T98 turn it on
+                  "merge_skip_same_base_targeted": False}, **settings)
         self.settings = s
         json.dump({"settings": s, "tasks": tasks}, open(os.path.join(self.main, "run2", "QUEUE.json"), "w"))
         git(self.main, "init", "-q", "-b", "main", ".")
@@ -2461,6 +2463,85 @@ def T96_a_session_watched_for_stalls_keeps_its_stall_clock_and_its_tree():
     with contextlib.redirect_stdout(buf):
         rc, _, _, flag = r2.run_proc([PY, "-c", "import time; time.sleep(60)"], d, 120, progress=lambda: 0.0, stall_s=2)
     assert flag == "stalled" and time.time() - t0 < 30, (flag, rc, time.time() - t0, buf.getvalue())
+
+
+@test
+def T97_a_targeted_pass_on_the_same_main_and_tip_is_not_rerun_at_merge_and_anything_else_is():
+    """Gabriel 12-20 ~12:35: TWIN-SEAR-1219's 54-min browser targeted run ran again at merge on the tree its worker
+    had just passed. The decision alone, on a real repository: skip only on an unchanged tip and main."""
+    r2, d = fast_unit("t97")
+    m = r2.MAIN
+    git(m, "init", "-q", "-b", "main", ".")
+    git(m, "config", "user.name", "selftest"); git(m, "config", "user.email", "selftest@example.invalid")
+    open(os.path.join(m, "tests", "test_a.py"), "w", newline="\n").write("def test_a():\n    assert True\n")
+    git(m, "add", "-A"); git(m, "commit", "-qm", "init")
+    wt = os.path.join(d, "w1")
+    git(m, "worktree", "add", "-q", "-b", "run2/A", wt, "main")
+    put = lambda where, rel: (open(os.path.join(where, rel), "w", newline="\n").write(rel + "\n"),
+                              git(where, "add", "-A"), git(where, "commit", "-qm", rel))
+    put(wt, "a.txt")
+    s = dict(r2.DEFAULTS, merge_skip_same_base_targeted=True)
+    rec = r2.targeted_pass_record(wt, "tests/test_a.py tests/test_cad.py")
+    main0 = git(m, "rev-parse", "main")
+    assert rec["tip"] == git(wt, "rev-parse", "HEAD") and rec["base"] == main0 and rec["wt"] == "w1", rec
+    ts = {"branch": "run2/A", "targeted_pass": rec}
+    line = r2.same_base_targeted(s, ts, "tests/test_a.py", main0)
+    assert line == f"targeted tests in merge: skipped, passed in w1 on main {main0[:8]} (unchanged)", line
+    def no(why, *a):
+        got = r2.same_base_targeted(*a)
+        assert got == "", (why, got)
+    no("setting off", dict(s, merge_skip_same_base_targeted=False), ts, "tests/test_a.py", main0)
+    no("failed run (no record)", s, {"branch": "run2/A", "targeted_pass": {}}, "tests/test_a.py", main0)
+    no("never recorded", s, {"branch": "run2/A"}, "tests/test_a.py", main0)
+    no("a test the run did not have", s, ts, "tests/test_a.py tests/test_b.py", main0)
+    no("another task under it in the train", s, ts, "tests/test_a.py", rec["tip"])
+    open(os.path.join(wt, "loose.txt"), "w").write("x")
+    assert r2.targeted_pass_record(wt, "tests/test_a.py") == {}, "uncommitted files: not the branch, no record"
+    os.remove(os.path.join(wt, "loose.txt"))
+    put(wt, "b.txt")                                    # the branch moved after the run (an auditor's commit)
+    no("branch moved", s, ts, "tests/test_a.py", main0)
+    rec2 = r2.targeted_pass_record(wt, "tests/test_a.py")
+    ts2 = {"branch": "run2/A", "targeted_pass": rec2}
+    assert r2.same_base_targeted(s, ts2, "tests/test_a.py", main0), "a new pass on the new tip counts again"
+    put(m, "m.txt")                                     # main moved: the merge makes a tree nobody tested
+    main1 = git(m, "rev-parse", "main")
+    no("main moved", s, ts2, "tests/test_a.py", main1)
+    git(wt, "merge", "-q", "main")                      # the builder merged main, then passed again: skip
+    rec3 = r2.targeted_pass_record(wt, "tests/test_a.py")
+    assert rec3["base"] == main1 and r2.same_base_targeted(s, {"branch": "run2/A", "targeted_pass": rec3},
+                                                           "tests/test_a.py", main1), rec3
+
+
+@test
+def T98_a_merge_skips_the_targeted_rerun_only_when_nothing_moved_since_the_builders_pass():
+    import threading
+    results = {}
+    # t98aud: an auditor's commit is set aside (reset to the audited tip), so the branch did not move: still a skip.
+    # A branch that moves for real gets a new builder pass and record (T97 covers a stale one).
+    for name in ("t98skip", "t98aud", "t98main", "t98off"):
+        gate = os.path.join(BASE, name, "go_audit")
+        aud = {"t98aud": [{"write": ["aud.txt"], "commit": True}], "t98main": [{"until": gate}]}.get(name, [{}])
+        c = Ctx(name, [task("A", 2, tests="tests/test_rec_a.py")], {"A.builder": [W("a.txt")], "A.auditor": aud},
+                merge_skip_same_base_targeted=(name != "t98off"))
+        recorder(c, "tests/test_rec_a.py")
+        git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a recorder")
+        box: dict = {}
+        th = threading.Thread(target=lambda: box.update(r=c.run("run", "--workers", "1", "--skip-preflight", timeout=400)))
+        th.start()
+        if name == "t98main":
+            assert wait_for(lambda: c.calls("A", "auditor"), 200), "no audit"
+            open(os.path.join(c.main, "moved.txt"), "w", newline="\n").write("x\n")
+            git(c.main, "add", "moved.txt"); git(c.main, "commit", "-qm", "main moves after the builder's pass")
+            open(gate, "w").write("go")
+        th.join(450)
+        rc, out = box.get("r", (999, "no result"))
+        assert c.st() == {"A": "done"}, (name, c.st(), out[-1500:])
+        ran = test_runs(c).count("tests/test_rec_a.py")      # the full suite runs it once in the merge worktree
+        skipped = "targeted tests in merge: skipped, passed in" in out
+        results[name] = (skipped, ran)
+        rec = c.state()["A"].get("targeted_pass") or {}
+        assert rec.get("tests") == "tests/test_rec_a.py" and rec.get("base"), (name, rec)
+    assert results == {"t98skip": (True, 1), "t98aud": (True, 1), "t98main": (False, 2), "t98off": (False, 2)}, results
 
 
 def main() -> int:

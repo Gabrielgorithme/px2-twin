@@ -103,6 +103,20 @@ def test_convergence_check_runs_at_half_step():
     assert c.status == "PASS", c.note
 
 
+def test_convergence_break_allows_one_bisection_tick():
+    # R14: half-step break <= full-step break + one tick of the break bisection (Gabriel 12-20 ~14:55, "don't get hung
+    # up on a decimal approximation, if tests become obsolete tweak them"); two ticks still fail
+    from px2_twin.sims.latch_contact.sim import _LatchSim, _convergence_report
+
+    tick = _LatchSim.BREAK_LATTICE_DEG
+    fi = {"N_ns": 589.5, "N_st": 211.2, "neutral_deg": -4.5}
+    base = {"captured": True, "released": True, "latchT": 1.0, "thLatched": 0.0, "maxInterf": 0.0, "minPush": 35.8,
+            "latched_fi": fi, "peak_trigger_pull": 12.3, "sear_break_deg": 3.552490234375}
+    for n, ok in ((0, True), (1, True), (2, False)):
+        half = {**base, "sear_break_deg": base["sear_break_deg"] + n * tick}
+        assert (not _convergence_report(base, half, {}, {}, 0.025, 0.0625)["fails"]) is ok, n
+
+
 def test_trigger_step_is_a_solver_parameter():
     eng = TwinEngine()
     n = {}
