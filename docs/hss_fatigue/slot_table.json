@@ -199,6 +199,100 @@
      }
     }
    }
+  },
+  "tb600_h080": {
+   "key": "ad97c181cbbb4637",
+   "shot_N": 600,
+   "h_edge": 0.08,
+   "n_nodes": 243233,
+   "variant": "tb",
+   "bar_peak_vm_MPa": 2575.8,
+   "sides": {
+    "plus": {
+     "vm_MPa": 1513.7,
+     "vm_at_B": [
+      -205.125,
+      5.836,
+      11.164
+     ],
+     "max_principal_MPa": 265.2,
+     "max_principal_at_B": [
+      -205.201,
+      5.842,
+      11.247
+     ],
+     "min_principal_MPa": -2730.8,
+     "wall_force_N": {
+      "end": 254.3,
+      "back": 354.7
+     },
+     "nominal_area_mm2": {
+      "end": 3.587,
+      "back": 4.462
+     },
+     "fe_patch_area_mm2": {
+      "end": 0.5998,
+      "back": 0.7695
+     },
+     "avg_bearing_nominal_MPa": {
+      "end": 70.9,
+      "back": 79.5
+     },
+     "avg_bearing_fe_patch_MPa": {
+      "end": 424.0,
+      "back": 461.0
+     },
+     "limit_MPa": 460.0,
+     "u_peak_vm": 3.291,
+     "u_peak_max_principal": 0.577,
+     "u_avg_nominal": {
+      "end": 0.154,
+      "back": 0.173
+     }
+    },
+    "minus": {
+     "vm_MPa": 2014.4,
+     "vm_at_B": [
+      -205.138,
+      -5.778,
+      11.245
+     ],
+     "max_principal_MPa": 288.2,
+     "max_principal_at_B": [
+      -205.232,
+      -5.932,
+      11.242
+     ],
+     "min_principal_MPa": -4375.2,
+     "wall_force_N": {
+      "end": 405.4,
+      "back": 576.2
+     },
+     "nominal_area_mm2": {
+      "end": 3.587,
+      "back": 4.462
+     },
+     "fe_patch_area_mm2": {
+      "end": 0.8648,
+      "back": 1.0736
+     },
+     "avg_bearing_nominal_MPa": {
+      "end": 113.0,
+      "back": 129.1
+     },
+     "avg_bearing_fe_patch_MPa": {
+      "end": 468.8,
+      "back": 536.7
+     },
+     "limit_MPa": 460.0,
+     "u_peak_vm": 4.379,
+     "u_peak_max_principal": 0.627,
+     "u_avg_nominal": {
+      "end": 0.246,
+      "back": 0.281
+     }
+    }
+   }
   }
  },
  "convergence_600_h160_to_h080_pct": {

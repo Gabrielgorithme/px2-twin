@@ -1,4 +1,4 @@
-At the normal 408 N shot, the bought HSS backer flat is at u 0.738 against a sourced fatigue allowable of 951.6 MPa: it passes the 0.85 target (simulated stress, sourced strength). The 7075 plate slot edge where the flat bears is not converged yet: its solve was still running on Winder at the end of this session (Next steps).
+At the normal 408 N shot the bought HSS backer flat is at u 0.738 against a sourced fatigue allowable of 951.6 MPa, so it passes 0.85 (simulated stress, sourced strength). But the 7075 plate slot it pushes on is crushed locally at its edge: about 4x the 460 MPa line at 600 N (simulated). Moving the corner reliefs (same cutter) cuts the average push on the end wall to a quarter, but not that edge peak. Question for Gabriel: [card](../cards/HSS-FATIGUE_slot.png).
 
 # HSS-FATIGUE: a sourced fatigue strength for the HSS backer flat, and the 7075 slot edge it bears on (2026-12-20)
 
@@ -132,7 +132,31 @@ pushes on a slot end wall that is only 0.55 mm long between the two corner relie
   `python docs/hss_fatigue/slot_fe.py s408_h080` (never while it runs).
 
 ### Smallest fix in the room: T-bone reliefs (estimate)
-TB_BLOCK
+**Built and solved once at 600 N, h 0.08** (`tb600_h080`, key `ad97c181cbbb4637`, 243 233 nodes; simulated, one
+density, estimate). Geometry: `slot_geom.py 0.25 tb` (`geom/geom_eb250tb.json`), same r 0.25 edge break, Decision 9.
+
+| quantity, minus side (plus side), 600 N | today (h 0.08) | T-bone (h 0.08) | line |
+|---|---|---|---|
+| end wall flat the flat pushes on | 0.55 mm | **2.05 mm** | |
+| average bearing, nominal end flat | 421 (265) MPa, u 0.92 | **113 (71) MPa, u 0.25** | 460 |
+| average bearing, FE patch, end / back | 895 / 419 MPa | 469 / 537 MPa | 460 |
+| peak von Mises | 1986 (1455) MPa, end wall mid | **2014 (1514) MPa**, back wall at the relief edge, B(-205.14, -5.78, 11.25) | 460 |
+| max principal (tension) | 375 (314) MPa | 288 (265) MPa, u 0.63 | 460 |
+| flat (HSS) contact peak | 1907 MPa | 2576 MPa | (compression, not rated) |
+| wall slot -> pin D hole / outline | 1.52 / 3.19 mm | 2.26 / 3.43 mm | >= 1.0 |
+
+- **What it shows:** the T-bone does what it is for. The end-wall bearing drops to a quarter on the nominal flat and
+  halves on the contact patch, and the tension falls 23 %.
+- **The peak only moves.** It goes to the next wall edge the bending flat ends on: the back wall where it meets the
+  bearing-end relief (along-slot u = 201.3). There it is the same size, about 4x the line.
+- **Conclusion:** a square-edged flat that bends between two plates digs into whichever wall edge it ends on. No slot
+  shape in the room brings that elastic contact-edge peak under 460 MPa: the flat's own contact peak is 2576 MPa in
+  hardened steel.
+  - What is left is how to judge it. A local bed-in of the 7075 at the contact edge on the first shots is what
+    FE-PLATES-1219 and SEAR-BACKER already expected.
+  - Judged by average bearing, today's slot is at u 0.92 (600 N) and about 0.86 at 408 N (estimate). The T-bone
+    slot is at u 0.25 and about 0.23.
+  - Accepting a bed-in judged on average bearing changes how this row is checked, so it is Gabriel's call (needs_human).
 
 ### Not done here
 - His CAD is not edited. The T-bone is a sketch change in SliderBody_MidPlateV2 Sketch19 (the mirror follows).

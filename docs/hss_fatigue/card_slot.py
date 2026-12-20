@@ -46,8 +46,12 @@ def main():
         c = T.get(slot)
         if c:
             m = c["sides"]["minus"]
+            x, _, z = m["vm_at_B"]
+            pu, pp = float(np.dot([x, z], G.U)), float(np.dot([x, z], G.P))
+            ax.plot(pu, pp, marker="X", ms=14, color="#e67e22", mec="black", zorder=5, label="highest stress spot")
             txt = (f"worse plate side, 600 N shot (simulated):\n"
-                   f"peak {m['vm_MPa']:.0f} MPa, average on end wall {m['avg_bearing_nominal_MPa']['end']:.0f} MPa\n"
+                   f"edge peak {m['vm_MPa']:.0f} MPa (local crush)\n"
+                   f"average push on the end wall {m['avg_bearing_nominal_MPa']['end']:.0f} MPa\n"
                    f"limit 460 MPa (7075-T6 static)")
         else:
             txt = "not solved"
