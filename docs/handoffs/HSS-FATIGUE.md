@@ -1,4 +1,4 @@
-At the normal 408 N shot the bought HSS backer flat is at u 0.738 against a sourced fatigue allowable of 951.6 MPa, so it passes 0.85 (simulated stress, sourced strength). But the 7075 plate slot it pushes on is crushed locally at its edge: about 4x the 460 MPa line at 600 N (simulated). Moving the corner reliefs (same cutter) cuts the average push on the end wall to a quarter, but not that edge peak. Question for Gabriel: [card](../cards/HSS-FATIGUE_slot.png).
+At the normal 408 N shot the bought HSS backer flat is at u 0.738 against a sourced fatigue allowable of 951.6 MPa, so it passes 0.85 (simulated stress, sourced strength); the 7075 slot it pushes on is judged on average bearing with T-bone reliefs (Gabriel 12-20 ~17:50): u 0.25 at 600 N, about 0.23 at 408 N (simulated / estimate), the CAD edit and the 408 N T-bone solve go to SLOT-TBONE.
 
 # HSS-FATIGUE: a sourced fatigue strength for the HSS backer flat, and the 7075 slot edge it bears on (2026-12-20)
 
@@ -156,23 +156,35 @@ density, estimate). Geometry: `slot_geom.py 0.25 tb` (`geom/geom_eb250tb.json`),
     FE-PLATES-1219 and SEAR-BACKER already expected.
   - Judged by average bearing, today's slot is at u 0.92 (600 N) and about 0.86 at 408 N (estimate). The T-bone
     slot is at u 0.25 and about 0.23.
-  - Accepting a bed-in judged on average bearing changes how this row is checked, so it is Gabriel's call (needs_human).
+  - Accepting a bed-in judged on average bearing changes how this row is checked, so it was put to Gabriel: he chose
+    the T-bone, judged on average (see the verdict below).
+
+### Verdict on the slot edge (Gabriel 12-20 ~17:50)
+Gabriel chose **"T-bone slot, judge on average (Recommended)"** on the [card](../cards/HSS-FATIGUE_slot.png).
+- The 7075 MidPlateV2 slot edge is judged on the **average bearing pressure** on the end wall the flat pushes on. A local
+  bed-in of the 7075 at the contact edge on the first shots is accepted (the elastic edge peak, about 4x 460, is
+  reported, not rated).
+- **T-bone slot:** average bearing on the nominal end flat (2.05 x 1.75 mm), worse (minus) side: **113 MPa, u 0.25
+  against 460 at 600 N** (simulated, h 0.08, key `ad97c181cbbb4637`); **about 86 MPa, u 0.23 against 369.8 at 408 N**
+  (estimate: 600 N x the force ratio 0.759, not simulated). Plus side 71 MPa (u 0.15) / about 54 MPa (u 0.15).
+- **Today's slot, for reference:** u 0.92 at 600 N (simulated) and about 0.86 at 408 N (estimate) on the same measure.
+  It would not clear 0.85 at 408 N; that is why the T-bone is taken.
+- **Owned by SLOT-TBONE (coordinator):** the Sketch19 relief edit in his CAD (not edited here), and the confirming
+  408 N T-bone solve on the saved geometry. The queued `s408_h080` (today's slot, key `ea85453157cfa90f`) had not
+  landed at 17:35; it is for reference only and SLOT-TBONE owns collecting it
+  (`python docs/hss_fatigue/slot_collect.py s408_h080`, then `slot_table.py`).
 
 ### Not done here
 - His CAD is not edited. The T-bone is a sketch change in SliderBody_MidPlateV2 Sketch19 (the mirror follows).
 - No threshold, limit or check changed.
 
-## Next steps
-- The 408 N slot run `s408_h080` (key `ea85453157cfa90f`) is queued on Winder. Collect it once it lands:
-  `python docs/hss_fatigue/slot_collect.py s408_h080`, then `python docs/hss_fatigue/slot_table.py`.
-- Its `progress.json` names a client PID that this session stopped (17:10). A plain re-ask would see the PID dead and
-  solve again. Check `C:/PX2work/fe_cache/ea85453157cfa90f` for the .frd and collect it first.
-- Browser tests: `test_perf.py` and `test_va_look.py::test_dark_cue_materials_and_remembered` stopped at setup, twice
-  alone (16:00, 16:10): the twin server's cold `run_build('p2_sized')` did not warm within 600 s with the PC at 80 % CPU.
-  A direct run sat in `px2_twin/sims/latch_contact/sim.py` past 4 min. This branch touches no sim code, and main has
-  the root-table fill b16363e9 after this branch's base. The non-browser targeted tests pass.
-- After Gabriel's answer, if the T-bone is taken: it is a CAD task (Sketch19 relief centres moved, his CAM corner path),
-  then the 408 N T-bone run on the saved geometry.
+## Next steps (handed to SLOT-TBONE)
+- T-bone Sketch19 edit in SliderBody_MidPlateV2 (relief centres moved, same r 0.75 cutter; the mirror follows), CAM corner path.
+- The 408 N T-bone run on the saved geometry at h 0.08 (`slot_fe.py` with the `tb` geometry, as `tb600_h080`).
+- Today's-slot `s408_h080` (key `ea85453157cfa90f`, queued on Winder, client PID stopped 17:10): check the cache for the
+  .frd and collect it before any re-ask; reference only.
+- Browser tests `test_perf.py` / `test_va_look.py::test_dark_cue_materials_and_remembered` timed out at setup on a busy
+  PC (cold `run_build('p2_sized')`); see the test note in the result block.
 
 ## Twin and effort rows
 - `px2_twin/effort/rows.json`: new rows `sear_stop_backer_hss_600` (923.6 MPa against 1300, u 0.71) and
@@ -237,3 +249,5 @@ density, estimate). Geometry: `slot_geom.py 0.25 tb` (`geom/geom_eb250tb.json`),
       12-12: "You can change stuff like that if it doesn't change the safety/intent of the project". The quote is
       beside the value.
     - No colour, panel or mesh change. `test_perf.py` counters are untouched.
+12. **Slot edge judged on average bearing, T-bone reliefs** (Gabriel 12-20 ~17:50, from the card). Not a threshold change
+    by this task: Gabriel's own choice of measure for this row. CAD edit and confirming solve left to SLOT-TBONE.
