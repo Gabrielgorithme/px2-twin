@@ -2005,6 +2005,17 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
         name = re.sub(r"[^\w\-]+", "_", entry["load_case"]).strip("_")
         for k_t, (part, mirror_y, mirror_z, mirror_y0, t_target) in enumerate(targets):
             out_dir = root / _safe(entry["part"] if k_t == 0 else part)
+            # TEMPORARY (TWIN-MESH-1220, coordinator 12-20 06:55 option (b); owner FE-SEAR-1219 removes it with the
+            # manifest key): "hold_mesh_set" keeps a field's existing export on the set it names, stale on the active
+            # set, so the viewer shows the part uncoloured and listed stale instead of an old solve on a reshaped part.
+            hold = entry.get("hold_mesh_set")
+            if hold and not force and hold != ms["id"] and (out_dir / f"{name}.json").is_file():
+                held = json.loads((out_dir / f"{name}.json").read_text(encoding="utf-8"))
+                if held.get("mesh_set") == hold and held.get("fe_key") == entry.get("fe_key"):
+                    skipped.append(f"{_safe(part)}/{name}")
+                    if not quiet:
+                        print(f"skip (held on {hold}): {_safe(part)}/{name} [{ms['id']}]")
+                    continue
             # Only check expected_scaling directly when not nonlinear-overridden; if result cached in memory check with it
             if not force and _is_up_to_date(out_dir, name, part, ms, entry, entry.get("scaling"), mirror_y=mirror_y, mirror_z=mirror_z,
                                            mirror_y0=mirror_y0, translate_B=t_target):

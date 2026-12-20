@@ -204,6 +204,13 @@ def test_fe_fields_manifest_and_exported_v11():
         assert (vm >= 0.0).all()
 
         assert meta["fe_key"] == ent["fe_key"]
+        if part == "Sear#1":   # TEMPORARY (TWIN-MESH-1220, coordinator 12-20 06:55 option (b); owner FE-SEAR-1219 removes it)
+            # the sear keeps its 12-17 export: stale on p2_sized (px2_2026-12-20), so the viewer shows it uncoloured, listed stale
+            from px2_twin.twin.fe_fields import discover_fe_fields
+            assert meta["mesh_set"] == "px2_2026-12-17"
+            sized = discover_fe_fields(build="p2_sized")
+            assert sized["mesh_set"] == "px2_2026-12-20"
+            assert [f["stale"] for f in sized["fields"] if f["part"] == "Sear#1"] == [True]
         if part in ("NutV2#1", "Sear#1", "TriggerLeft#1", "TriggerRight#1"):
             assert meta["not_converged"], f"{part} should register sharp corner regions under not_converged"
         # TEMPORARY (LIMB-TWIN 12-18, coordinator: (b) for the sear only, under Gabriel's 12-16 standing OK; kept by
