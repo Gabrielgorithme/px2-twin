@@ -29,6 +29,10 @@
 // strip and the gauges (toy.css), keys (Escape lets go, R resets, the timeline's keys stopped while Play is on), a
 // first-use hint, the haptic tick (?haptic=1), a session saved and replayed from its event lists, and a link that
 // carries the start point and Play's settings. No number changes.
+// TOY-ACC: the accuracy chip and card (accuracy.js: each model in use for the state you hold, its source, tested bounds,
+// valid range, step, the physics time and the energy ledger, all read from the packs or the live state), one quiet
+// marker per active assumption (accuracy.js ASSUME), and PX2V.toy.readouts(): every number Play shows, with its value,
+// unit, provenance, basis and source.
 
 import { ToyCore, FrameLoop, firstDifference, clone } from "./core.js";
 import { leverTables, cockingTable, newRow, sampleRow } from "./tables.js";
@@ -40,7 +44,7 @@ import { Gauge, NOTE_NUT } from "./gauge.js";
 import { latchTables, latchedLeverTables, latchModel, latchView, makeXR, handover } from "./latch.js";
 import { triggerTables, triggerModel, trigLoads, trigPose, replayTables, replayAt, created as trigCreated, DEG as TDEG } from "./trigger.js";
 import { wireTriggerGrab, PRECISION_PX } from "./input.js";
-import { TriggerGauge } from "./trigger_gauge.js";
+import { TriggerGauge, FLOOR_N, CAP_N } from "./trigger_gauge.js";
 import { setTriggerPoses, setFinger, clearFinger, REPLAY_SRC } from "./trigger_live.js";
 import { perf as prof } from "../perf.js";
 import { scriptFrame } from "./perf_play.js";
@@ -50,6 +54,9 @@ import { renderHud, checksSummary } from "../hud.js";
 import { liveScales, feSample, timelineHolder, noDataEntry, supPeak, mvPeak, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
 import { mvU, mvLines } from "../fe_moving.js";
 import { wireKeys, Hint, Haptic, hapticWanted, store, HAPTIC_KEY, STARTS, SESSION_KIND, SESSION_V, encodeSession, decodeSession, playLink, denom, factorFrom } from "./polish_play.js";
+import { ASSUME, ASSUME_KEYS, activeAssumptions, cardModels, cardHtml } from "./accuracy.js";
+import { auditState } from "../cycle.js";
+import { fmtU } from "../effort.js";
 import { LoadVector, LivePeaks, latchWindow, BOW_LOADS, putBowRow, playState, rowsOn, evaluate, liveBlock, shotPointLoads, MARK_FLIGHT, MARK_HELD, MARK_STATIC_FRICTION } from "./loads.js";
 
 export const LEVER_H_S = 50e-6; // the lever's fixed substep (TOY_PLAN section 5; the lever pack's constants.h_s)
@@ -319,16 +326,21 @@ export async function enterPlay(api) {
   strip.innerHTML = `<b class="toy-name">Play</b>
     <span class="badge" id="toy-chip-holder" title="who holds the string: brace below the catch angle, the carriage hooks above it">string: brace</span>
     <span class="badge" id="toy-chip-lever" title="the lever angle (0 deg = crank along +X; stow stop to rear stop) and who holds it">lever</span>
+    <button type="button" class="toy-why toy-mark" id="toy-as-hand" data-assume="hand" hidden aria-expanded="false" title="your hand is a model: why">≈</button>
     <span class="badge" id="toy-chip-bow" title="string force (draw_force on the hooks, toy pack)">string 0 N</span>
+    <button type="button" class="toy-why toy-mark" id="toy-as-unloaded" data-assume="unloaded" hidden aria-expanded="false" title="no load on the lever here: why">≈</button>
+    <button type="button" class="toy-why toy-mark" id="toy-as-chain" data-assume="lever_chain" hidden aria-expanded="false" title="lever-chain stress: why">≈</button>
     <span class="badge" id="toy-chip-latch" title="latch state (toy pack part=latch: latch_contact on carriage travel)">latch: open</span>
-    <button type="button" class="toy-why toy-mark" id="toy-latch-mark" hidden aria-expanded="false" title="no model here: why">≈</button>
+    <button type="button" class="toy-why toy-mark" id="toy-latch-mark" data-assume="latch_rule" hidden aria-expanded="false" title="no model here: why">≈</button>
+    <button type="button" class="toy-why toy-mark" id="toy-as-latch" data-assume="latch_rule" hidden aria-expanded="false" title="the latch closing is a kinematic rule: why">≈</button>
     <button type="button" class="badge" id="toy-chip-time" title="toy time scale while the lever flies free (click: change it)">time 1×</button>
     <span class="badge" id="toy-chip-trig" title="the trigger angle (0 = rest, + = pull) and who holds it">trigger 0.00°</span>
+    <button type="button" class="toy-why toy-mark" id="toy-as-band" data-assume="friction_band" hidden aria-expanded="false" title="held by friction: why">≈</button>
     <button type="button" class="badge" id="toy-chip-ttime" title="toy time scale while the trigger moves free (default: its return from 2 deg lasts about half a second; click: change it)">trigger time</button>
     <span class="badge" id="toy-chip-shot" hidden title="the break: the sear let the nut go">break</span>
-    <button type="button" class="toy-why toy-mark" id="toy-shot-mark" hidden aria-expanded="false" title="what plays after the break">≈</button>
+    <button type="button" class="toy-why toy-mark" id="toy-shot-mark" data-assume="release_replay" hidden aria-expanded="false" title="what plays after the break">≈</button>
     <span class="badge" id="toy-chip-stop" hidden title="energy the lever arrived with at the stow stop (simulated, reduced model)"></span>
-    <button type="button" class="toy-why toy-mark" id="toy-stop-mark" hidden aria-expanded="false" title="the stop is not modelled">!</button>
+    <button type="button" class="toy-why toy-mark" id="toy-stop-mark" data-assume="stop" hidden aria-expanded="false" title="the stop is not modelled">!</button>
     <span class="badge" id="toy-chip-phys" title="physics time per frame (measured on this machine, mean over the last second)">phys –</span>
     <button type="button" class="badge" id="toy-chip-lite" title="lite drawing: the FE display's lite detail level and a pixel ratio of 1 (no number changes); turns itself on when frames stay over 20 ms for 2 s (click: on / off)">lite off</button>
     <span class="badge" id="toy-chip-bolt" title="bolt on the rail">bolt: none</span>
@@ -337,18 +349,21 @@ export async function enterPlay(api) {
     <input type="range" id="toy-bolt-gr" min="100" max="600" step="1" value="250" title="bolt weight in whole grains (154 / 250 / 400: the designed bolts); each weight is its own run of the shot sim" style="width:84px;vertical-align:middle">
     <span class="badge" id="toy-bolt-out" title="the chosen bolt (whole grains)">250 gr</span>
     <button type="button" class="badge" id="toy-chip-ea" title="string EA of the shot (assumed; click: change it)">EA</button>
-    <button type="button" class="badge" id="toy-chip-stime" title="slow motion of the shot: the chosen factor to the end of BAL-03's run, then eased to 1/20 through the ring-down (click: change it)">launch time 1/400×</button>
+    <button type="button" class="badge" id="toy-chip-stime" title="time of the shot: the chosen factor to the end of BAL-03's run, then eased to 1/20 (or kept at 1×) through the ring-down; 1× is real time (click: change it)">launch time 1/400×</button>
+    <button type="button" class="badge" id="toy-chip-rt" aria-pressed="false" title="real time: the lever, the trigger and the shot all at 1× (the shot then lasts a few ms on screen, the ring-down a tenth of a second); click again to go back to the slow-motion settings you had">real time</button>
     <span class="badge fail" id="toy-chip-dry" hidden title="no bolt on the string: the dry fire's run (shot_dynamics dry fire + ringdown.py)">DRY FIRE: no bolt on the string</span>
     <button type="button" class="toy-why toy-mark" id="toy-seam-mark" hidden aria-expanded="false" title="the release seam (display blend)">≈</button>
     <button type="button" class="toy-why toy-mark" id="toy-end-mark" hidden aria-expanded="false" title="after the run">!</button>
     <button type="button" class="toy-why" id="toy-why" aria-expanded="false" title="what is live in Play">?</button>
+    <button type="button" class="badge" id="toy-chip-acc" aria-expanded="false" title="how far what Play shows is from the full sims, for the state you are in (click; Escape or a click outside closes it)">accuracy</button>
     <span class="toy-sp"></span>
     <button type="button" class="va-ib" id="toy-reset" title="back to rest (stowed): a teleport, not a motion">Reset</button>
     <button type="button" class="va-ib" id="toy-half" title="the lever held at half draw by the hand: a teleport, not a motion">Half draw</button>
     <button type="button" class="va-ib" id="toy-cocked" title="cocked: latched, the nut holds the string, lever stowed (a teleport, not a motion)">Cocked</button>
     <button type="button" class="va-ib" id="toy-ready" title="ready to shoot: cocked, lever stowed, the chosen bolt on the rail (a teleport, not a motion)">Ready</button>
     <button type="button" class="va-ib" id="toy-leave" title="back to the timeline">Timeline</button>
-    <div class="toy-note" id="toy-note" hidden></div>`;
+    <div class="toy-note" id="toy-note" hidden></div>
+    <div class="toy-note toy-acc-card" id="toy-acc" hidden></div>`;
   if (tlrow) tlrow.style.display = "none"; // the page CSS sets display on it: [hidden] would not hide it
   if (tray) tray.style.display = "none";
   (foot || document.body).append(strip);
@@ -408,6 +423,28 @@ export async function enterPlay(api) {
   $("toy-bolt-gr").addEventListener("change", () => selectBolt(Number($("toy-bolt-gr").value)));
   $("toy-chip-ea").textContent = `EA ${sel.ea} kN`;
   $("toy-chip-ea").addEventListener("click", () => setEa(eaOpts[(eaOpts.indexOf(sel.ea) + 1) % eaOpts.length]));
+  // TOY-ACC rework (Gabriel 12-20 ~17:10, "I want play mode to be able to run at real time speed"): one click sets the
+  // lever's, the trigger's and the shot's clocks to 1x; a second click puts back the factors that were set before.
+  // The chips keep saying the factor in use (1x), so nothing is stretched without being shown.
+  let rtPrev = null;
+  const realTime = () => loop.slow === 1 && tloop.slow === 1 && shot.slow0 === 1;
+  const showRt = () => later("toy-chip-rt", () => $("toy-chip-rt").setAttribute("aria-pressed", String(realTime())));
+  $("toy-chip-rt").addEventListener("click", () => {
+    if (realTime()) {
+      const p = rtPrev || [SLOW_FACTORS[0], TRIG_SLOW0, 1 / DEFAULT_SLOWMO];
+      loop.setSlow(p[0]);
+      tloop.setSlow(p[1]);
+      shot.slow0 = p[2];
+      rtPrev = null;
+    } else {
+      rtPrev = [loop.slow, tloop.slow, shot.slow0];
+      loop.setSlow(1);
+      tloop.setSlow(1);
+      shot.slow0 = 1;
+    }
+    shownTime = shownTTime = shownSTime = null;
+    showRt();
+  });
   $("toy-chip-stime").addEventListener("click", () => {
     const i = SHOT_SLOWS.indexOf(shot.slow0);
     shot.slow0 = SHOT_SLOWS[(i + 1) % SHOT_SLOWS.length];
@@ -425,6 +462,167 @@ export async function enterPlay(api) {
 
   const gauge = new Gauge(api.host, { limitN: P.tau_max / P.grip_m, handK_N_per_mm: lpack.manifest.constants.hand_K_N_per_mm, qsSrc });
   const tgauge = new TriggerGauge(api.host, { K: TT.K, rMm, breakDeg: TT.breakDeg, band, src: `toy pack part=trigger, latch_contact ${tpack.manifest.sim_versions?.latch_contact || ""} ${tpack.manifest.play_model} at ${Flat} N` });
+
+  // ---------------------------------------------------------------- TOY-ACC: the assumption markers and the accuracy card
+  const asCtx = () => ({ handK: lpack.manifest.constants.hand_K_N_per_mm, handLimit: lpack.manifest.constants.hand_limit_N,
+    fingerMax: tpack.manifest.finger?.max_N, bandLo: band.lo.toFixed(2), bandHi: band.hi.toFixed(2), mu_ns: band.mu_ns, mu_st: band.mu_st,
+    chain: LEVER_CHAIN.join(", "), chainNote: LEVER_CHAIN_NOTE });
+  const AS_EL = { "toy-as-hand": "hand", "toy-as-unloaded": "unloaded", "toy-as-chain": "lever_chain", "toy-as-band": "friction_band", "toy-as-latch": "latch_rule" };
+  for (const [id, k] of Object.entries(AS_EL)) $(id).addEventListener("click", () => toggleNote(`as-${k}`, ASSUME[k].note(asCtx()), $(id)));
+  function assumeState() {
+    const lt = core.state.parts.latch, tp = tcore.state.parts.trigger;
+    return { leverHeld: !!core.state.parts.lever.held && !fired, trigHeld: !!tp.held, holder: lt.holder, latch: lt.cocked ? "cocked" : lt.latch,
+      latchMarks, stopShown: !$("toy-chip-stop").hidden, trigState: lastTrig ? lastTrig.state : null, fired: !!fired,
+      blocked: !!fired?.record?.blocked, dryEnd: !!(endMark && endMark.dry), feOn: !!(api.liveFe && api.feOn && api.feOn()),
+      hudEff: !!lastHud && !!document.getElementById("toy-eff-mark") }; // the HUD shows a shot's rows (and its efficiency)
+  }
+  let asShown = null;
+  // the markers of the state: written only when the set changes (no DOM write on a tick that changes nothing)
+  function syncAssume() {
+    const st = assumeState();
+    const on = activeAssumptions(st);
+    const want = { "toy-as-hand": on.has("hand"), "toy-as-unloaded": on.has("unloaded"), "toy-as-chain": on.has("lever_chain"),
+      "toy-as-band": on.has("friction_band"), "toy-as-latch": on.has("latch_rule") && !(latchMarks && latchMarks.length) };
+    const trigHand = st.trigHeld && !st.leverHeld;
+    const sig = `${Object.values(want).join()}|${trigHand}|${st.fired}|${st.blocked}|${st.dryEnd}`;
+    if (sig === asShown) return on;
+    asShown = sig;
+    for (const [id, v] of Object.entries(want)) if ($(id).hidden === v) $(id).hidden = !v;
+    // the existing markers carry an assumption only while it is the one they explain
+    $("toy-shot-mark").dataset.assume = st.fired && !st.blocked ? "release_replay" : ""; // after the run the marker stays, the replay is over
+    $("toy-end-mark").dataset.assume = st.dryEnd ? "dry_settle" : "";
+    const anchor = trigHand ? $("toy-chip-trig") : $("toy-chip-lever"); // the hand's marker next to the part it holds
+    if ($("toy-as-hand").previousElementSibling !== anchor) anchor.after($("toy-as-hand"));
+    return on;
+  }
+  const acc = $("toy-acc"), accChip = $("toy-chip-acc");
+  let accHtml = "";
+  function accState() {
+    const lt = core.state.parts.latch, tp = tcore.state.parts.trigger, p = core.state.parts.lever;
+    const P0 = shot.pack();
+    return { holder: lt.holder, xR: pl ? pl.xR : null, theta: p.x, latch: lt.latch, latchT: lt.t, phi: tp.x, trigLatched: !!tp.latched && !tp.broken,
+      fired: !!fired, replay_ms: fired ? fired.tReplay_ms : null, replayEnd_ms: RR.end, shot_ms: shot.run ? shot.run.t * 1e3 : null,
+      shotEnd_ms: P0 ? P0.tEnd_s * 1e3 : null, dry: !!shot.run?.dry };
+  }
+  function accModels() {
+    const P0 = shot.pack();
+    return cardModels({ packs: { cocking: pack, lever: lpack, latch: latchPack, trigger: tpack, shot: fired && P0 ? P0.pack : null },
+      audit: (sim) => auditState(S.contract, sim), st: accState(), active: [...activeAssumptions(assumeState())] });
+  }
+  function accLive() {
+    const tp = tcore.state.parts.trigger, lt = core.state.parts.latch;
+    return { ledger: toy.ledger(), tledger: { W_hand: tp.W_hand, E_fric: tp.E_fric, E_stop: tp.E_stop, E_stored: tp.E_stored, created: trigCreated(TT, tp) },
+      perf: { meanMs: perf.meanMs, substeps: perf.meanMs === null ? null : Number($("toy-chip-phys").dataset.substeps ?? NaN) },
+      state: fired ? (shot.run ? `after the break, shot ${shot.run.phase}` : "after the break") : `string: ${lt.holder}, latch: ${lt.cocked ? "cocked" : lt.latch}, lever ${core.state.parts.lever.x.toFixed(1)}°, trigger ${tp.x.toFixed(2)}°` };
+  }
+  function renderAcc(force = false) {
+    if (acc.hidden) return;
+    const html = cardHtml(accModels(), accLive());
+    if (!force && html === accHtml) return;
+    accHtml = html;
+    acc.innerHTML = html;
+  }
+  function setAcc(open) {
+    acc.hidden = !open;
+    accChip.setAttribute("aria-expanded", String(open));
+    if (open) renderAcc(true);
+  }
+  accChip.addEventListener("click", () => setAcc(acc.hidden));
+  const onAccKey = (e) => {
+    if (e.key !== "Escape" || acc.hidden) return;
+    setAcc(false); // Escape closes the card first (before the lever is let go: wireKeys listens after this)
+    e.stopImmediatePropagation();
+    e.preventDefault();
+  };
+  const onAccDown = (e) => {
+    if (!acc.hidden && !acc.contains(e.target) && !accChip.contains(e.target)) setAcc(false);
+  };
+  window.addEventListener("keydown", onAccKey, true);
+  document.addEventListener("pointerdown", onAccDown, true);
+
+  // PX2V.toy.readouts(): every number Play shows now, by where it is shown. Each entry: region, id (the element), key,
+  // value, unit, text (the number as written on screen), provenance, basis, source. Written where the number is written
+  // (RO) or read from the same object the region was drawn from.
+  const RO = new Map();
+  const ro = (region, id, key, value, unit, text, provenance, basis, source) => ({ region, id, key, value, unit, text, provenance, basis, source });
+  const SETTING = "your choice: a display setting of Play's clock, not a bow quantity";
+  function readouts() {
+    const out = [];
+    const vis = (id) => {
+      const e = $(id);
+      return e && !e.hidden;
+    };
+    for (const [id, list] of RO) if (vis(id)) out.push(...list);
+    const lv = lpack.manifest.lever_model_version;
+    if (vis("toy-chip-phys") && $("toy-chip-phys").dataset.ms) {
+      const ms = Number($("toy-chip-phys").dataset.ms);
+      out.push(ro("strip", "toy-chip-phys", "physics_ms_per_frame", ms, "ms/frame", ms.toFixed(2), "device timing", "measured on this device by the page (mean over the last second): a property of the browser, not of the bow", "performance.now() around Play's physics steps"));
+    }
+    if (vis("toy-chip-stop") && $("toy-chip-stop").dataset.J) {
+      const J = Number($("toy-chip-stop").dataset.J);
+      out.push(ro("strip", "toy-chip-stop", "stow_stop_arrival_J", J, "J", J >= 0.01 ? J.toFixed(2) : J.toExponential(1), "simulated", "reduced model (toy lever model): the kinetic energy at the stow stop", `toy lever model ${lv}`));
+    }
+    const fac = (id, key, f) => out.push(ro("strip", id, key, f, "", fmtScale(f).replace("×", ""), "assumed", SETTING, "Play's time chip"));
+    fac("toy-chip-time", "lever_time_scale", Number(timeShown.lever));
+    fac("toy-chip-ttime", "trigger_time_scale", Number(timeShown.trigger));
+    fac("toy-chip-stime", "shot_time_scale", Number($("toy-chip-stime").dataset.factor ?? shot.slow0));
+    if (shot.loaded) out.push(ro("strip", "toy-chip-bolt", "bolt_gr", shot.loaded.gr, "gr", String(shot.loaded.gr), "assumed", "your choice: the bolt on the rail (an input of the shot sim)", "Play's bolt control"));
+    const gr = Number($("toy-bolt-gr").value);
+    out.push(ro("strip", "toy-bolt-out", "bolt_choice_gr", gr, "gr", String(gr), "assumed", "your choice: the bolt weight to load (an input of the shot sim)", "Play's bolt slider"));
+    out.push(ro("strip", "toy-chip-ea", "string_EA_kN", sel.ea, "kN", String(sel.ea), "assumed", "string EA, an input of the shot sim", "Play's EA chip (the build's EA options)"));
+    if (vis("toy-chip-shot") && fired && !fired.record.blocked && shot.run && !shot.run.dry && /\d/.test($("toy-chip-shot").textContent)) out.push(ro("strip", "toy-chip-shot", "shot_bolt_gr", shot.run.bolt, "gr", String(shot.run.bolt), "assumed", "the bolt of the running shot (an input of the shot sim)", "toy pack part=shot"));
+    // the lever's gauge
+    const gs = gauge.shown;
+    if (gs && gs.onHooks) {
+      out.push(ro("gauge", "toy-g-now", "hand_now_N", gs.F, "N", gs.F.toFixed(1), "simulated", "reduced model: the virtual hand's force (assumed hand, live lever model)", `toy lever model ${lv}`));
+      out.push(ro("gauge", "toy-g-qs", "hand_qs_pull_N", gs.qsPull, "N", gs.qsPull.toFixed(1), "simulated", "table: carriage_statics pulling sense, quasi-static", qsSrc));
+      out.push(ro("gauge", "toy-g-qs", "hand_qs_return_N", gs.qsReturn, "N", gs.qsReturn.toFixed(1), "simulated", "table: carriage_statics returning sense, quasi-static", qsSrc));
+    }
+    out.push(ro("gauge", "toy-g-lim", "hand_limit_N", gauge.limitN, "N", String(gauge.limitN), "assumed", "a requirement, not a bow quantity: the hand's force limit the gauge shows (LimitsSpec.hand_force_limit_N)", "lever pack constants (tau_max / grip radius)"));
+    // the trigger's gauge
+    const ts = tgauge.shown;
+    if (ts) {
+      out.push(ro("tgauge", "toy-t-now", "finger_now_N", ts.F, "N", ts.F.toFixed(1), "simulated", "reduced model: the virtual finger's force (assumed finger, live trigger model)", "toy trigger model (trigger pack)"));
+      if (ts.spring) out.push(ro("tgauge", "toy-t-qs", "finger_spring_N", ts.springN, "N", ts.springN.toFixed(1), "simulated", "table: the trigger spring alone (latch_contact's constant spring torque)", "trigger pack spring_finger_N"));
+      else {
+        out.push(ro("tgauge", "toy-t-qs", "finger_qs_pull_N", ts.qsPull, "N", ts.qsPull.toFixed(1), "simulated", "table: latch_contact statics, pulling sense", tgauge.src));
+        out.push(ro("tgauge", "toy-t-qs", "finger_qs_return_N", ts.qsReturn, "N", ts.qsReturn.toFixed(1), "simulated", "table: latch_contact statics, returning sense", tgauge.src));
+      }
+      out.push(ro("tgauge", "toy-t-ang", "trigger_angle_deg", ts.x, "deg", ts.x.toFixed(2), "simulated", "reduced model (toy trigger model, live)", "toy trigger model (trigger pack)"));
+    }
+    out.push(ro("tgauge", "toy-t-lim", "pull_floor_N", FLOOR_N, "N", String(FLOOR_N), "assumed", "a requirement, not a bow quantity: the pull window's floor (DESIGN_LOCK section 3)", "trigger_gauge.js FLOOR_N"));
+    out.push(ro("tgauge", "toy-t-lim", "pull_cap_N", CAP_N, "N", String(CAP_N), "assumed", "a requirement, not a bow quantity: the pull window's cap (DESIGN_LOCK section 3)", "trigger_gauge.js CAP_N"));
+    out.push(ro("tgauge", "toy-t-band", "band_lo_deg", band.lo, "deg", band.lo.toFixed(2), "assumed", "where the returning finger force crosses zero: latch_contact statics with friction assumed", tgauge.src));
+    out.push(ro("tgauge", "toy-t-band", "band_hi_deg", band.hi, "deg", band.hi.toFixed(2), "assumed", "the break: latch_contact statics with friction assumed", tgauge.src));
+    // the HUD (the shot's rows, as last rendered) and the build's checks under it
+    if (lastHud) {
+      for (const [k, rw] of Object.entries(lastHud.rows || {})) {
+        for (const part of ["now", "peak"]) {
+          const o = rw[part];
+          if (!o || o.absent) continue;
+          out.push(ro("hud", `hud-${k}-${part}`, `${k}.${part}`, o.shown ?? o.value ?? null, o.shownUnit ?? o.unit ?? "", o.text, o.provenance, o.basis, o.source || o.from || ""));
+          if (part === "peak" && o.atText && rw.peakTag) out.push(ro("hud", `hud-${k}-at`, `${k}.peak_t`, o.at?.value ?? null, "ms", o.atText, o.provenance, o.basis, `${o.source || ""} (${o.at?.from || "time of the peak"})`));
+        }
+      }
+      const c = checksSummary(S.run?.checks);
+      for (const [k, v] of Object.entries(c)) if (typeof v === "number" && (k !== "other" || v)) out.push(ro("hud", "hud-checks", `checks.${k}`, v, "", String(v), "simulated", "the build's checks of its run (counted)", "the build's run (S.run.checks)"));
+    }
+    // the effort legend (Play's live block) and the FE legend (Play's live FE scales): their value cells
+    if (S.effortOn && S.effort?.E && S.effort.live) {
+      for (const part of S.effort.E.parts) {
+        const e = S.effort.partEntry(part, 0);
+        if (typeof e?.u === "number") out.push(ro("effort", `effort-${part}`, `effort.${part}`, e.u, "u", fmtU(e.u), "simulated", `effort row ${e.row}: u = k |load|^n / allowable, from the loads Play holds (toy/loads.js)${e.marked ? ", marked ≈" : ""}`, "the build's effort rows (answer) on Play's live load vector"));
+      }
+    }
+    if (S.feStressOn && S.feStress?.live && S.feStress.catalog) {
+      for (const f of S.feStress.catalog.fields || []) {
+        const st = S.feStress.state[f.part];
+        const u = st?.kind === "fe" ? st.uLive : f.governing_peak?.twin_u;
+        if (typeof u === "number") out.push(ro("fe", `fe-${f.id}`, `fe.${f.part}`, u, "u", fmtU(u), "simulated", st?.kind === "fe" ? `FE field ${f.load_case} scaled by Play's live load${LEVER_CHAIN.includes(f.part) ? " (lever chain: size true, direction not)" : ""}` : "the field's governing peak (catalogue)", `FE field ${f.id}`));
+      }
+    }
+    return out;
+  }
 
   // ---------------------------------------------------------------- the live sample into the Animator
   api.useLive(live.payload);
@@ -493,6 +691,7 @@ export async function enterPlay(api) {
       if (hint.shown) hint.place(gs, api.host);
       gauge.update(gaugeV, now, true);
       setText("toy-chip-lever", `lever ${hud.theta.toFixed(1)}° · ${hud.held ? "hand" : "free"}`);
+      RO.set("toy-chip-lever", [ro("strip", "toy-chip-lever", "lever_angle_deg", hud.theta, "deg", hud.theta.toFixed(1), "simulated", `reduced model (toy lever model, live; ${hud.held ? "held by the virtual hand" : "free"})`, `toy lever model ${lpack.manifest.lever_model_version}`)]);
       setText("toy-chip-holder", `string: ${hud.holder === "hooks+nut" ? "hooks + nut" : hud.holder}`);
       setText("toy-chip-latch", `latch: ${hud.latch}`);
       $("toy-chip-latch").dataset.state = hud.latch;
@@ -500,6 +699,8 @@ export async function enterPlay(api) {
       $("toy-latch-mark").hidden = hud.marks.length === 0;
       const sfN = live.sample.scalars.string_force_N;
       setText("toy-chip-bow", sfN ? `string ${sfN.value.toFixed(1)} N` : `string: free (Tp ${live.sample.scalars.Tp_N?.value?.toFixed(1) ?? "–"} N per half)`);
+      const bo = sfN || live.sample.scalars.Tp_N;
+      RO.set("toy-chip-bow", bo && typeof bo.value === "number" ? [ro("strip", "toy-chip-bow", sfN ? "string_force_N" : "Tp_N", bo.value, "N", bo.value.toFixed(1), bo.provenance, bo.basis, bo.source)] : []);
       hud = null;
     }
     if (shud) {
@@ -512,6 +713,7 @@ export async function enterPlay(api) {
           mk.type = "button";
           mk.className = "toy-why toy-mark";
           mk.id = "toy-eff-mark";
+          mk.dataset.assume = "bal03"; // TOY-ACC
           mk.title = "how far to trust the efficiency";
           mk.textContent = "≈";
           mk.addEventListener("click", () => toggleNote("eff", NOTE_EFF(shot.pack() || lastPack), mk));
@@ -525,10 +727,13 @@ export async function enterPlay(api) {
       tgauge.place(thud.show ? trigScreen() : null);
       if (thud.show) tgauge.update(thud.g);
       setText("toy-chip-trig", `trigger ${thud.g.x.toFixed(2)}° · ${thud.g.state}`);
+      RO.set("toy-chip-trig", [ro("strip", "toy-chip-trig", "trigger_angle_deg", thud.g.x, "deg", thud.g.x.toFixed(2), "simulated", "reduced model (toy trigger model, live)", "toy trigger model (trigger pack)")]);
       thud = null;
     }
     for (const fn of pending.values()) fn();
     pending.clear();
+    syncAssume(); // TOY-ACC
+    renderAcc();
     return true;
   }
 
@@ -541,7 +746,7 @@ export async function enterPlay(api) {
     const tRep = fired ? fired.tReplay_ms : -1;
     const sr = shot.run;
     feel(); // TOY-POLISH: the haptic tick at the catch (the latch's events since the last frame)
-    const sig = `${theta}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${!!postShot}`;
+    const sig = `${theta}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${!!postShot}|${!!(api.liveFe && api.feOn && api.feOn())}|${!!(api.liveEffort && api.effortOn && api.effortOn())}`; // TOY-ACC: FE or effort switched on with the lever still redraws (loads, markers)
     lastDrew = false;
     if (!force && sig === drawn) return;
     drawn = sig;
@@ -771,6 +976,7 @@ export async function enterPlay(api) {
   let shownSTime = null;
   let evSeen = 0;
   const perf = { sum: 0, n: 0, max: 0, shownAt: 0, last: 0, meanMs: null, substeps: 0 };
+  const timeShown = { lever: 1, trigger: 1 }; // TOY-ACC: the factors the time chips show (readouts)
   // how far the lever went since the last grab (for the tests: a released lever flies on, so its angle after a
   // gesture no longer says where the hand took it)
   const reach = { start: null, min: null, max: null };
@@ -896,19 +1102,28 @@ export async function enterPlay(api) {
     const tt = `time ${fmtScale(loop.capped ? loop.realScale : sc)}${loop.capped ? " (slowed: frame cap)" : sc < 1 ? " · slow motion" : ""}`;
     if (tt !== shownTime) {
       shownTime = tt;
-      later("toy-chip-time", () => ($("toy-chip-time").textContent = tt));
+      const f0 = loop.capped ? loop.realScale : sc;
+      later("toy-chip-time", () => {
+        $("toy-chip-time").textContent = tt;
+        timeShown.lever = f0;
+      });
     }
     const tp = tcore.state.parts.trigger;
     const tsc = tp.held || tloop.sleeping ? tloop.scale : tloop.slow;
     const ttt = `trigger time ${fmtScale(tloop.capped ? tloop.realScale : tsc)}${tloop.capped ? " (slowed: frame cap)" : tsc < 1 ? " · slow motion" : ""}`;
     if (ttt !== shownTTime) {
       shownTTime = ttt;
-      later("toy-chip-ttime", () => ($("toy-chip-ttime").textContent = ttt));
+      const f1 = tloop.capped ? tloop.realScale : tsc;
+      later("toy-chip-ttime", () => {
+        $("toy-chip-ttime").textContent = ttt;
+        timeShown.trigger = f1;
+      });
     }
     const sf = shot.run && shot.run.phase === "run" ? shot.factor() : shot.slow0;
-    const st = `launch time ${fmtScale(sf)}${shot.run && shot.run.phase === "run" ? " · slow motion" : shot.run && shot.run.phase === "wait" ? " · computing" : ""}`;
+    const st = `launch time ${fmtScale(sf)}${shot.run && shot.run.phase === "run" && sf < 1 ? " · slow motion" : shot.run && shot.run.phase === "wait" ? " · computing" : ""}`;
     if (st !== shownSTime) {
       shownSTime = st;
+      showRt();
       later("toy-chip-stime", () => {
         $("toy-chip-stime").textContent = st;
         $("toy-chip-stime").dataset.factor = String(sf);
@@ -966,7 +1181,14 @@ export async function enterPlay(api) {
   }
 
   // ---------------------------------------------------------------- input
-  const leverNodes = () => (fired ? [] : (S.anim?.rigid?.lever?.nodes || []).map((p) => p.node)); // TOY-TRIG: frozen after the break
+  // TOY-ACC rework (Gabriel 12-20 ~17:20, "you can't touch the lever to reload after shooting"): once the bolt has left
+  // (the shot past BAL-03's end: the ring-down, or the settle to rest) the lever can be grabbed again; the grab ends
+  // the replay there (finishShot: rest, uncocked) and cocks from rest. Before that the lever stays frozen (TOY-TRIG).
+  const shotSkippable = () => {
+    const r = fired && shot.run, P = r && shot.pack();
+    return !!r && !!P && (r.phase === "settle" || (r.phase === "run" && r.t * 1e3 >= P.easeFrom_ms));
+  };
+  const leverNodes = () => (fired && !shotSkippable() ? [] : (S.anim?.rigid?.lever?.nodes || []).map((p) => p.node)); // TOY-TRIG: frozen after the break
   leverNodes.meshes = () => (S.anim?.rigid?.lever?.nodes || []).map((p) => p.mesh);
   const grab = wireGrab({
     host: api.host, canvas: api.canvas, camera: api.camera, controls: api.controls, pickAt: api.pickAt, leverNodes, linkage,
@@ -974,6 +1196,7 @@ export async function enterPlay(api) {
     isOther: (node, x, y) => (!!node && tgrab.isTrigger(node)) || tgrab.hits(x, y),
     onGrab: () => {
       hint.seen(); // TOY-POLISH: the first grab ends the first-use hint for good
+      if (fired && shotSkippable()) finishShot(); // TOY-ACC rework: the ring-down cut short, the bow at rest
       postShot = null; // TOY-SHOT: from the next cocking on the latch model places the nut and sear again
       core.push({ kind: "grab", part: "lever" });
       reach.start = reach.min = reach.max = core.state.parts.lever.x;
@@ -1034,6 +1257,8 @@ export async function enterPlay(api) {
 
   function leave() {
     cancelAnimationFrame(raf);
+    window.removeEventListener("keydown", onAccKey, true); // TOY-ACC
+    document.removeEventListener("pointerdown", onAccDown, true);
     unkeys(); // TOY-POLISH: the timeline's keys work again
     hint.remove();
     grab.unwire();
@@ -1309,7 +1534,7 @@ export async function enterPlay(api) {
     if (f1) loop.setSlow(f1);
     const f2 = factorFrom(q.get("ttime"), TRIG_SLOWS, TRIG_SLOW0);
     if (f2) tloop.setSlow(f2);
-    const f3 = factorFrom(q.get("stime"), SHOT_SLOWS);
+    const f3 = factorFrom(q.get("stime"), [...SHOT_SLOWS, 1]); // TOY-ACC rework: stime=1 is real time (the toggle)
     if (f3) shot.slow0 = f3;
     const gr = Number(q.get("bolt"));
     if (q.has("bolt") && Number.isInteger(gr) && gr >= 100 && gr <= 600) selectBolt(gr);
@@ -1400,6 +1625,7 @@ export async function enterPlay(api) {
         return tcore.state.step;
       }
       if (part !== "lever") throw new Error(`Play: only the lever and the trigger can be grabbed (${part})`);
+      if (fired && shotSkippable()) finishShot(); // TOY-ACC rework: as the pointer's grab, past BAL-03's end
       if (fired) return null; // TOY-TRIG: after the break the lever does not respond
       postShot = null; // TOY-SHOT: as the pointer's grab
       core.push({ kind: "grab", part, value: angle });
@@ -1468,6 +1694,7 @@ export async function enterPlay(api) {
       if (!fired || !shot.run || !shot.pack()) return null;
       shot.run.t = tS;
       shot.run.phase = "run";
+      fired.tReplay_ms = Math.min(RR.end, Math.max(fired.tReplay_ms, tS * 1e3)); // the release replay on the shot's clock, as doFrame
       drawn = null;
       render();
       return clone(live.sample);
@@ -1529,6 +1756,13 @@ export async function enterPlay(api) {
       return { residual_J: ledgerResidual(p), created_J: p.E_created, E: p.E, E0: p.E0, W_hand: p.W_hand, E_fric: p.E_fric, E_stop: p.E_stop, E_bow: p.E_bow, E_pick: p.E_pick, E_num: p.E_num };
     },
     perf: () => ({ meanMs: perf.meanMs, lastMs: perf.last, maxMs: perf.max }),
+    // TOY-ACC
+    readouts: () => readouts(),
+    packs: { cocking: pack, lever: lpack, latch: latchPack, trigger: tpack },
+    accuracy: () => ({ open: !acc.hidden, models: accModels(), live: accLive(), text: acc.hidden ? null : acc.innerText }),
+    openAccuracy: (on = true) => setAcc(!!on),
+    assumptions: () => [...activeAssumptions(assumeState())].sort(),
+    markers: () => [...document.querySelectorAll("[data-assume]")].filter((e) => e.dataset.assume && e.isConnected && !e.closest("[hidden]")).map((e) => ({ assume: e.dataset.assume, id: e.id, after: e.previousElementSibling?.id ?? null })),
     // TOY-PERF
     scriptFrame: (t, dt) => scriptFrame(toy, t, dt), // one frame of the scripted Play session (toy/perf_play.js)
     ticks: () => ticks,
