@@ -1,4 +1,4 @@
-# SEAR-BACKER: the hardened-steel backer bar and its re-cut slot, applied to Gabriel's CAD (Gabriel 12-20 ~09:05)
+# SEAR-BACKER: the hardened-steel backer bar and its re-cut slot, applied to Gabriel's CAD (Gabriel 12-20 ~09:05), plus the sear-spring spacers (12-20 ~10:40)
 
 Added 2026-12-20 by the coordinator. Tier 2, `needs_sw: true`, after SEAR-MARGIN. This task SAVES his CAD, but only
 the edits below.
@@ -9,9 +9,17 @@ the edits below.
 stop holds with the stiffest 98A block?" (`run2/lock/7_order_and_later.md`, 12-20 ~09:05; card
 `docs/cards/SEAR-MARGIN_backer.png`). The exact edits are SEAR-MARGIN's, `docs/handoffs/SEAR-MARGIN.md`, "The change".
 
+**Amended 12-20 ~10:40 (second approval, added while this task runs).** "Shorten both, centred (Recommended)" to: "Are
+you okay for shortening the two PETG sear-spring spacers (SpacerA 5.675 -> 5.075 mm, SpacerB 0.525 -> 0.325 mm) and
+moving the coil 0.2 mm along pin D, so the new 5.6 mm stock spring fits (today it is 0.8 mm too long for the 4.8 mm
+room) with its leg centred on the sear, ~0.27 mm each side (estimate, checked in CAD before saving)? Cocking, stop and
+latch numbers don't change." Option text: "Done inside the running backer-bar CAD task, with the same backup and
+read-back" (`run2/lock/7_order_and_later.md`, 12-20 ~10:40; card `docs/cards/SEAR-ASM_fits.png`, left half). Edit 5a.
+
 ## The edits (only these; frame B, mm)
 1. **Backup first**, as SEAR-CAD and SEAR-ASM did: zip every file this task may save (SliderBody_MidPlateV2,
-   MirrorSliderBody_MidPlateV2, BackerBar7075, StopBlock98A, A. Slider, plus any new part) to
+   MirrorSliderBody_MidPlateV2, BackerBar7075, StopBlock98A, SearSpringSpacerA, SearSpringSpacerB, A. Slider, plus
+   any new part) to
    `C:/Users/gabri/OneDrive/PX2/_archive/SEAR-BACKER_before_<date>.zip`, path and SHA-256 in the handoff; inventory of his
    CAD folder (size, mtime, SHA-256 of every file) before. CAD read-back first (DESIGN_LOCK "CAD read-back first"):
    confirm Sketch19's slot, the bar, the block and their places in A. Slider match what SEAR-MARGIN read before editing;
@@ -38,13 +46,25 @@ stop holds with the stiffest 98A block?" (`run2/lock/7_order_and_later.md`, 12-2
    front face and the other end; ends 0.1 mm from the two MidPlate2 faces. Re-tie the block so its front face stays
    where it is. Lock mates are fine (SEAR-ASM decision: face-distance mates over-defined the flexible slider). Rebuild:
    zero errors, What's Wrong empty, no mate errors.
+5a. **Sear-spring spacers (amendment 12-20 ~10:40)**: SearSpringSpacerA 5.675 -> 5.075 mm and SearSpringSpacerB
+   0.525 -> 0.325 mm (length along pin D; nothing else on either PETG part), and in A. Slider SearSpring-1 moved 0.2 mm
+   along pin D (its Distance56, SEAR-ASM's kept axial mate) so the 1.4 mm x 3-turn stock coil (5.6 mm) fills the new
+   5.6 mm room with its S1 leg centred on the sear's lug (~0.27 mm each side, Gabriel's card: an estimate). Read the
+   spacers, the coil and the lug back first (SEAR-ASM: room 4.8 mm, coil 0.8 mm too long, sear +y cheek y 3.5..5.43);
+   if they do not match, do not edit and park. **The check, before saving**: the S1 leg >= 0.2 mm from both lug sides
+   over the whole swing (+5 to -50 deg, same poses as step 6), and no coil / spacer overlap (coincident end faces are
+   contact). If it fails, or the room cannot be made to fit the coil with these two cuts and the 0.2 mm move, restore
+   the backup and park `needs_human` with one cheap picture; do not try other lengths. Nothing else on the sear, pin D,
+   the spring, the block or the bar.
 6. **Interference latched and over the whole sear swing** (+5 deg to -50 deg, SEAR-ASM's poses plus 1 deg steps near
    latch and first contact), before/after table: sear (+y cheek) to bar (SEAR-MARGIN predicts 0.90 mm, rule >= 0.2),
    bar to pin D coil set and S1 leg sweep (0.343 / 0.294 predicted, rule 0.3: report the leg row plainly if it stays
    below 0.3), sear to block (first contact -33.4 deg), bar and block to the plates. Coincident seat faces are contact,
-   not interference. Plate walls slot to pin D hole / to outline (1.52 / 3.19 predicted, rule >= 1.0).
+   not interference. Plate walls slot to pin D hole / to outline (1.52 / 3.19 predicted, rule >= 1.0). Plus the 5a rows:
+   S1 leg to each lug side (>= 0.2; ~0.27 estimated) and coil to spacer A / B (no overlap), before/after.
 7. **Read back from disk after save**: SHA-256 of every saved file, the slot's corner coordinates and relief diameter,
-   the bar's 2.0 / 4.0 / 14.8 mm and mass, the block's back face. Inventory diff of his CAD folder: only the files of
+   the bar's 2.0 / 4.0 / 14.8 mm and mass, the block's back face, the two spacer lengths (5.075 / 0.325) and the coil's
+   axial place on pin D. Inventory diff of his CAD folder: only the files of
    step 1 changed or added. Anything else changed, or an edit that does not go as written: restore the backup and park
    `needs_human` with one cheap picture. Do not improvise.
 8. **Backer 3D contact check re-run on the saved geometry**: SEAR-MARGIN's `docs/sear_margin/fe/hss_fe.py` /
@@ -61,11 +81,10 @@ stop holds with the stiffest 98A block?" (`run2/lock/7_order_and_later.md`, 12-2
    block, A. Slider): stale list before, `cad_sync cosmetic --task SEAR-BACKER` (a refusal is committed under
    `data/cad_sync/pending/`), the accept and `pending --close` commands written in the handoff for the coordinator
    (never run `accept`), derived rows refreshed, stale list after. If a part is already in an open refusal
-   (`2026-12-19_cadstale`, `2026-12-20_resync1219`), say which and leave its accept to the coordinator.
+   (`2026-12-19_cadstale`, `2026-12-20_resync1219`), say which and leave its accept to the coordinator. The two
+   spacers are in this list too.
 
 ## Out of scope (say so, do not fix)
-- SEAR-ASM's coil-versus-spacer fit (the 1.4 mm x 3-turn coil is 0.8 mm longer than its 4.8 mm gap): not covered by
-  this approval. Report it as still open.
 - The cocking margin (1.48) and the 39.9 MPa stop floor: unchanged by this edit (SEAR-MARGIN "How far it gets").
 - FE fields of the slider plates (FE-PLATES-1219) and the twin's effort rows (TWIN-SEAR-1219): if your saved slot makes
   one of their results stale, list it in `ideas` with the file and row.
@@ -75,4 +94,5 @@ stop holds with the stiffest 98A block?" (`run2/lock/7_order_and_later.md`, 12-2
 errors, the CAD toolbox recipe, what to do when SolidWorks stops answering), his machinable corners (r 0.75 end mill is
 his; R0.6 strict minimum). No limit lowered, no check redefined, numbers labelled simulated / measured in CAD / assumed.
 Handoff `docs/handoffs/SEAR-BACKER.md`: plain summary first, the edits as applied, before/after interference table, the
-backer FE rows old -> new, the cad_sync commands for the coordinator, and `## Decisions`.
+backer FE rows old -> new, the spacers and coil old -> new (SpacerA 5.675 -> 5.075, SpacerB 0.525 -> 0.325, coil +0.2 mm
+along pin D, S1 leg to the lug sides; both PETG spacers to reprint), the cad_sync commands for the coordinator, and `## Decisions`.
