@@ -1,0 +1,46 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "outplate_glb": {
+   "slot": "outplate_glb",
+   "key": "24b75513765727be",
+   "name": "outplate_v2_glb_rear_stop_e40_1220",
+   "where": "winder",
+   "peak_vm": 140.95733747980273,
+   "peak_at": [
+    -184.99701728958382,
+    10.5,
+    9.011692256847132
+   ],
+   "u": 0.5107149908688505,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": 5.680227193119502,
+   "equilibrium_error_pct": 1.6712994597277976e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T04:33:59"
+  },
+  "outplate_glb_masked": {
+   "slot": "outplate_glb_masked",
+   "key": "08eb0464191e4d95",
+   "name": "outplate_v2_glb_rear_stop_e40_1220_masked",
+   "where": "winder",
+   "peak_vm": 123.55294879165956,
+   "peak_at": [
+    -228.89205932617188,
+    12.375,
+    7.122766017913818
+   ],
+   "u": 0.4476556115639839,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 3.275769139228693,
+   "equilibrium_error_pct": 1.6712994539104854e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T04:36:28"
+  }
+ }
+}

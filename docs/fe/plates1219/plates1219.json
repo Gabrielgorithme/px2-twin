@@ -1,0 +1,125 @@
+{
+ "mesh_set": "px2_2026-12-20",
+ "cases": {
+  "outplate_glb": {
+   "name": "outplate_v2_glb_rear_stop_e40_1220",
+   "key": "24b75513765727be",
+   "n_nodes": 55125,
+   "peak_vm_MPa": 140.96,
+   "peak_at_B": [
+    -184.997,
+    10.5,
+    9.012
+   ],
+   "u": 0.5107,
+   "allowable_MPa": 276.0,
+   "converged": false,
+   "change_pct": 5.680227193119502,
+   "convergence": "+5.7 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 131.70468162940267,
+     "at": [
+      -184.94677423760527,
+      11.445512007430295,
+      9.017792955285097
+     ],
+     "nodes": 50823
+    },
+    {
+     "vm": 132.95064046557775,
+     "at": [
+      -184.875531629532,
+      11.449063536617206,
+      9.026443498010382
+     ],
+     "nodes": 50799
+    },
+    {
+     "vm": 140.95733747980273,
+     "at": [
+      -184.99701728958382,
+      10.5,
+      9.011692256847132
+     ],
+     "nodes": 55125
+    }
+   ],
+   "not_converged": null,
+   "unmasked_peak": null,
+   "equilibrium_ok": null,
+   "warnings": [],
+   "old": {
+    "fe_key": "aa3c84f446506585",
+    "field": "SliderBody_OutPlateV2/latched_rear_stop_E40_cock"
+   }
+  },
+  "outplate_glb_masked": {
+   "name": "outplate_v2_glb_rear_stop_e40_1220_masked",
+   "key": "08eb0464191e4d95",
+   "n_nodes": 54560,
+   "peak_vm_MPa": 123.55,
+   "peak_at_B": [
+    -228.892,
+    12.375,
+    7.123
+   ],
+   "u": 0.4477,
+   "allowable_MPa": 276.0,
+   "converged": true,
+   "change_pct": 3.275769139228693,
+   "convergence": "+3.3 % from local h 0.5 to 0.25 mm -> converged; the peak moved 1.68 mm",
+   "peaks_by_pass": [
+    {
+     "vm": 117.45378787935813,
+     "at": [
+      -228.89205932617188,
+      11.1,
+      7.122766017913818
+     ],
+     "nodes": 50705
+    },
+    {
+     "vm": 119.50563942453535,
+     "at": [
+      -228.89205932617188,
+      10.7,
+      7.122766017913818
+     ],
+     "nodes": 50564
+    },
+    {
+     "vm": 123.55294879165956,
+     "at": [
+      -228.89205932617188,
+      12.375,
+      7.122766017913818
+     ],
+     "nodes": 54560
+    }
+   ],
+   "not_converged": [
+    {
+     "where": "rear slot flank load-patch edge (12-09 FE-COCK entry's ball)",
+     "at_B": [
+      -185.054,
+      11.534,
+      8.994
+     ],
+     "radius_mm": 1.47,
+     "values_MPa": [
+      131.71,
+      131.71,
+      128.03
+     ]
+    }
+   ],
+   "unmasked_peak": null,
+   "equilibrium_ok": null,
+   "warnings": [],
+   "old": {
+    "fe_key": "8.8 % pass of aa3c84f4 masked (LIMB-TWIN s7)"
+   }
+  }
+ }
+}
