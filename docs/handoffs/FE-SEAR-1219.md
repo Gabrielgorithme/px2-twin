@@ -76,12 +76,21 @@ sharp layer steps, whose value depends on the R0.25 drawing-note radius (not in 
    u <= 0.74. A twin field for a stop event has no case group (`latched`, `shot_peak`, `dry_fire`) without changing the twin's rule.
 
 ## Tests (session 4)
-TESTS_LINE: `tests/test_line_endings.py tests/test_fe_trig.py` 11 passed; `tools/fe/test_fe.py` whole, no deselect, 55 passed
-(FE-TEST-1219's deselect of `test_fe_field_demo_export` can end); `tests/test_fe_export.py` 97 passed; `tests/test_fe_pick.py` passed;
-`px2_twin/web/3d/test_view_mesh.py` see result block. No solve left: pass 6 is cached (key f059a61ad6cdfcdf); never re-run latched.py.
+TESTS_LINE (session 4, after merging main): `tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_trig.py` 66 passed
+(test_fe.py whole, no deselect: FE-TEST-1219's deselect of `test_fe_field_demo_export` can end); `tests/test_fe_export.py tests/test_fe_pick.py`
+99 passed; `px2_twin/web/3d/test_view_mesh.py` 5 passed; `px2_twin/web/3d/test_toy_fe.py` 5 passed (the cocked-step KeyError 'Sear#1' on main
+is gone). The two browser files were run with PX2_TWIN_CACHE_DIR=C:/PX2work/run2_state/twin_build_cache, the coordinator's tip: two
+earlier runs timed out in setup ("p2_sized did not warm" in 600 s on this worktree's cold cache, PC busy). No solve left: pass 6 is cached
+(key f059a61ad6cdfcdf); never re-run latched.py.
 FE-mesh overlay: session 3's `tools.fe.mesh_edges` note "no change" was wrong: `fe_mesh.json` still held FE-TRIG's old sear mesh
 (f1ed4dde4b12, fe_key 5a4516362bb60960; `test_fe_mesh_counts_and_positions` failed, median 0.086 mm). Re-run in session 4: Sear#1 now
 mesh 16af82bddc73 from f059a61ad6cdfcdf, 22284 edges, midpoint distance to the twin p95 0.023 / max 0.061 mm (limits 0.25 / 1.0, measured),
 no other part changed.
+Session 4 also merged main (55 commits; the generated `fe_mesh.json` conflict was resolved by taking main's index and putting in
+the Sear#1 mesh, parts and check rows from this branch; every referenced fmesh file exists, no orphans). Sear#1 manifest entry after the
+merge: fe_key f059a61ad6cdfcdf, no allow_cad_mismatch / cad_mismatch_note / accuracy tag / hold. Sear field file
+`data/fe_fields/Sear/L2_latched_600N_mu030_4140.json`: mesh_set px2_2026-12-20 (glb e9db7c52...), the twin's current set, so the
+cocked-step `KeyError 'Sear#1'` in `px2_twin/web/3d/test_toy_fe.py` on main (field stale on px2_2026-12-17) is fixed by this export.
+Gabriel's `Components/Sear.SLDPRT` SHA-256 checked 2026-12-20 19:4x: still 65772b22c50f...
 Known, not this task's: the whole-manifest `export-bc` stops on TopCylLimbRetainer#3 (not in px2_2026-12-20); per-manifest export-bc
 of FE-TRIG.json is unchanged.
