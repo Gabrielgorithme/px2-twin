@@ -98,14 +98,10 @@ Run with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest`, one at a
 - `px2_twin/sims/latch_contact/test_chk1.py tests/test_line_endings.py`: 6 passed.
 - `px2_twin/twin/test_toy_latch_pack.py px2_twin/twin/test_toy_pack.py`: 17 passed (packs re-baked by their builders).
 - `px2_twin/web/3d/ws_v/a/test_va_look.py::test_every_cad_part_has_a_cad_appearance`: passed.
-- `px2_twin/web/3d/test_toy_trigger.py`: 2 passed, then stopped at the session's budget after the trigger pack (with its
-  release-replay bit-for-bit check) and the lever pack had baked. `px2_twin/web/3d/test_perf.py`: not run.
-
-## Next steps
-1. `python -m pytest px2_twin/web/3d/test_toy_trigger.py` alone (the p2_sized build, key a6cb2cad41aa, and its cocking,
-   latch, trigger and lever packs are cached in `scratch/twin_cache/`, so it no longer bakes).
-2. `python -m pytest px2_twin/web/3d/test_perf.py` (the p2_pick build is cached).
-3. `tests/test_line_endings.py` once more. Nothing else is left: code, inputs, rows and handoff are committed.
+- `px2_twin/web/3d/test_toy_trigger.py` alone: 3 passed (continuation session, packs from the cache).
+- `px2_twin/web/3d/test_perf.py` alone: 6 passed (counters unchanged).
+- Final run of `tests/test_line_endings.py px2_twin/sims/latch_contact/test_chk1.py px2_twin/twin/test_toy_pack.py
+  px2_twin/twin/test_toy_latch_pack.py px2_twin/effort/test_effort.py`: 230 passed, 0 failed.
 
 ## Decisions
 - **Sear spring at the latch = 41.8 N·mm, the middle of the bench band 40.5-43.1.** Alternatives: SEAR-CAD's nominal
