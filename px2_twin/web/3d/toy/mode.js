@@ -801,7 +801,9 @@ export async function enterPlay(api) {
     // render in this same frame; a forced redraw after something else changed the scene takes the full update
     api.applyLive(live.payload, fullNext ? null : { fast: true, now: inFrame && !queueDraw });
     fullNext = false;
-    hud = { theta, held: p.held, holder, latch: lt.cocked ? "cocked" : lt.latch, marks: view.marks };
+    // Gabriel 12-20 showcase: after the break the latch part keeps its cocked record (the sample is left as it wrote
+    // it), so the chip followed that and still read "cocked"; once fired it says so
+    hud = { theta, held: p.held, holder, latch: fired && !fired.record?.blocked ? "fired (uncocked)" : lt.cocked ? "cocked" : lt.latch, marks: view.marks };
     prof.time("toy.hud", () => hudTick(now, force));
   }
 

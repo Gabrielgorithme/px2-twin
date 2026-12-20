@@ -104,6 +104,9 @@ export class Hint {
     const y = Math.max(4, Math.min(H - hh - 4, xy[1] + 22));
     this.el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
     this.el.style.visibility = "";
+    // Gabriel 12-20 showcase: the line sits over the model; it fades out on its own 10 s after it first shows (not
+    // stored as seen: the next visit shows it again until the first grab)
+    this._fadeT ||= setTimeout(() => this.remove(), 10000);
   }
 
   // the first grab: gone, and never shown again in this browser
