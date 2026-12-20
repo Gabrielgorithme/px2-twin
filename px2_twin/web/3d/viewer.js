@@ -1649,6 +1649,34 @@ function playMessage(text, isError = false) {
   m.style.cursor = isError ? "pointer" : "";
   return m;
 }
+// Gabriel 12-20 ~21:00 ("Can't it start calculating the play mode in the background before I activate it"): once the
+// twin is up and the page is idle, Play's code is imported and its table packs are asked for once, so a cold server
+// starts baking them (once per build) while you look at the timeline; entering Play then finds them ready. The shot
+// pack is not asked (its first request starts the server's whole bolt grid). Nothing here touches the page.
+function warmPlaySoon() {
+  if (S.contract?.kind !== "v1") return;
+  const go = () => {
+    import("./toy/mode.js").catch(() => {});
+    const b = encodeURIComponent(BUILD || "");
+    // one part after the other (the server bakes one background pack at a time); a 202 (baking) is asked again every
+    // 5 s, for at most 15 min; any answer other than 202 ends that part
+    (async () => {
+      const t0 = performance.now();
+      for (const part of ["cocking", "lever", "latch", "trigger", "trigger_loads", "bolt_rail"]) {
+        for (;;) {
+          if (window.PX2V.toy?.on || performance.now() - t0 > 900e3) return; // Play is up (it asks for itself)
+          const r = await fetch(`/api/twin/toy_pack?build=${b}&part=${part}`, { priority: "low" }).catch(() => null);
+          if (!r) break;
+          r.body?.cancel?.();
+          if (r.status !== 202) break;
+          await new Promise((ok) => setTimeout(ok, 5000));
+        }
+      }
+    })();
+  };
+  if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 8000 });
+  else setTimeout(go, 3000);
+}
 function enterPlay() {
   if (window.PX2V.toy?.on) return Promise.resolve(window.PX2V.toy);
   if (playEntering) return playEntering;
@@ -3597,6 +3625,7 @@ async function boot() {
       enterPlay().catch((err) => console.error(`Play: ${err.message || err}`));
     });
     if (params.get("play") === "1") await enterPlay().catch((err) => console.error(`Play: ${err.message || err}`));
+    else warmPlaySoon();
   } catch (err) {
     console.error(err);
     $("notes").innerHTML = `<div class="err">${err.message}</div>`;
