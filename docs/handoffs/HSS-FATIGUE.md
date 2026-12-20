@@ -201,6 +201,11 @@ Gabriel chose **"T-bone slot, judge on average (Recommended)"** on the [card](..
     (it skips what is already cached; ~35 min per cold build and minutes per toy pack on a busy PC). Then run
     `test_va_look.py` and `test_perf.py` once each, one at a time. The engineering is finished and audited: nothing else
     is left.
+  - Continuation 5 (20:58-21:30): p2_sized / p2_pick were cached under C:/PX2work/wt2/w1/scratch/twin_cache with the
+    same keys this worktree computes (c12dfd3c9e3e079b14579da8 / 5fbaabc56fdb2e5811cde3a7). They were copied (not moved)
+    into this worktree's scratch/twin_cache. `warm_twin.py` then loaded both in 103 s and baked lever, latch and
+    trigger_loads (1049 s in all). Browser tests run once each, alone: `test_va_look.py` 4 passed, `test_perf.py`
+    6 passed. `test_line_endings.py` + `effort/test_effort.py` 215 passed. Nothing is left.
 
 ## Twin and effort rows
 - `px2_twin/effort/rows.json`: new rows `sear_stop_backer_hss_600` (923.6 MPa against 1300, u 0.71) and
