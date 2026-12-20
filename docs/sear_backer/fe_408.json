@@ -1,0 +1,55 @@
+{
+ "_labels": "simulated (CalculiX, finest pass only).",
+ "key": "29c80034f662362b",
+ "job": "searmargin_hss2x4_secant200_408",
+ "n_nodes": 170841,
+ "F_N": 866.1,
+ "limit_bar_MPa": 743.0,
+ "limit_plate_MPa": 369.8,
+ "bodies": {
+  "bar": {
+   "vm_MPa": 702.3,
+   "at_B": [
+    -206.778,
+    -0.524,
+    11.677
+   ]
+  },
+  "plate_plus": {
+   "vm_MPa": 895.9,
+   "at_B": [
+    -206.052,
+    5.7,
+    11.487
+   ]
+  },
+  "plate_minus": {
+   "vm_MPa": 1041.8,
+   "at_B": [
+    -206.074,
+    -5.665,
+    11.427
+   ]
+  }
+ },
+ "bar_midspan_abs_y_le_4.5": {
+  "vm_MPa": 702.3,
+  "at_B": [
+   -206.778,
+   -0.524,
+   11.677
+  ]
+ },
+ "u_bar": 0.9452,
+ "reaction_FIXALL_N": [
+  663.43,
+  0.0,
+  556.9
+ ],
+ "applied_N": [
+  -663.43,
+  0.0,
+  -556.9
+ ],
+ "balance_error_pct": 0.0
+}
