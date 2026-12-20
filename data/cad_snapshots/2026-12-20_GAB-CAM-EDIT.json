@@ -1,0 +1,170 @@
+{
+ "task": "GAB-CAM-EDIT",
+ "date": "2026-12-20",
+ "label": "measured in CAD (read back from disk after save, local SolidWorks 2025); geometry comparison with CAM-FLOOR's copy from the STEP exports (gmsh/OCC, floor-end box)",
+ "approval": "Gabriel 12-20 ~09:05 'Re-shape + Koyo (Recommended)' and 12-20 ~13:40 'If there's no reason have a worker do it' (run2/lock/2_build.md)",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_archive/GAB-CAM-EDIT_before_2026-12-20.zip",
+  "zip_sha256": "e4660270d7931b41eef3b14bdcadb87c9606d8e5f8e4b7e0339bea6ea611a9e7",
+  "run_zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-20_GAB-CAM-EDIT_run2.zip"
+ },
+ "read_back_before": {
+  "LeftCam": {
+   "sha256": "d5ce3f0bbc2d3ce933d5387c15fdb64a9a1f4504b3ffc0d59e922d006b6333d2",
+   "volume_mm3": 6240.447,
+   "mass_g": 17.536,
+   "bodies": 1,
+   "faces": 238,
+   "rebuild_errors": 0,
+   "fillet4_edges": 14,
+   "Sketch_FloorDrop": {
+    "D2": 1.52,
+    "D3": 0.674398,
+    "D4": 1.602922,
+    "D5": 15.699078
+   },
+   "inventory_equals_CAM-FLOOR_inv0": true
+  },
+  "MirrorLeftCam": {
+   "sha256": "159162db7893c824b056466390fd8b83e966d7afe8cc56260f4e019d88fa8587"
+  }
+ },
+ "steps": {
+  "2_Sketch_FloorDrop": {
+   "D2": [
+    1.52,
+    1.039615
+   ],
+   "D4": [
+    1.602922,
+    1.42457
+   ],
+   "D3": [
+    0.674398,
+    0.496046
+   ],
+   "D5": [
+    15.699078,
+    16.145127
+   ],
+   "volume_with_bar_mm3": [
+    6240.256,
+    6240.303
+   ]
+  },
+  "3_Sketch_FloorRamp": {
+   "plane": "Boss-Extrude7 face, normal (0.928524, -0.371274, 0)",
+   "dims": {
+    "R": 0.5,
+    "D2_origin_to_vertical": 14.326576,
+    "z_top": 1.3,
+    "z_drop": 0.4,
+    "between_verticals": 0.580385,
+    "angle_deg": 120,
+    "vertical_length": 0.7
+   },
+   "relations": [
+    "vertical Line1",
+    "vertical Line4",
+    "horizontal Line3",
+    "horizontal Line5",
+    "tangent Line2-Arc1",
+    "tangent Line3-Arc1"
+   ],
+   "fully_defined": true
+  },
+  "3_Cut_FloorRamp_R05": {
+   "end": "blind",
+   "depth_mm": 1.0,
+   "reverse_direction": true,
+   "volume_with_bar_mm3": [
+    6240.303,
+    6240.267
+   ],
+   "first_try_unreversed_mm3": 6239.817
+  },
+  "4_Fillet_FloorDrop_R02": {
+   "edges": 1,
+   "radius_mm": 0.2,
+   "error": null
+  },
+  "5_Fillet_StepCorner_R02": {
+   "edges": 3,
+   "radius_mm": 0.2,
+   "edge_match_to_copy_mm": "< 0.0002"
+  }
+ },
+ "read_back_after": {
+  "LeftCam": {
+   "vol": 6240.453,
+   "mass": 17.536,
+   "bodies": 1,
+   "faces": 242,
+   "errors": [],
+   "ww": [],
+   "fillet4": 14,
+   "under": [],
+   "dirty": false,
+   "sha256": "ff360b5a9e8a5257a40108df2a369cfd5d8b2346c257f96d08c0f2fd325e89ae"
+  },
+  "MirrorLeftCam": {
+   "vol": 6240.446,
+   "mass": 17.536,
+   "bodies": 1,
+   "faces": 242,
+   "errors": [],
+   "ww": [],
+   "dirty": true,
+   "sha256": "5da382c8493b253254637732dabd756aabc4d13f19f502c991a4b58906dde897"
+  }
+ },
+ "inventory_diff": [
+  "body 0: plane faces 71 -> 70",
+  "body 0: cylinder faces 98 -> 97",
+  "body 0: concave R0.200 faces 8 -> 7"
+ ],
+ "copy_comparison": {
+  "step": "scratch/gce/LeftCam_GAB-CAM-EDIT.step",
+  "step_sha256": "7e537e37d4d682b5e8976152625e7ccbd4c21b8120d57f729ade20123b7aec8b",
+  "reference": "docs/fe/inputs/LeftCam_FLOOR_rampdown.step",
+  "box_mm": "x -2.4..-0.5, y 15.0..17.0, z 0.2..1.2",
+  "faces_in_box": [
+   19,
+   19
+  ],
+  "worst_area_plus_centroid_diff": 1.0000000000010001e-05,
+  "volume_mm3_occ": [
+   6240.5059,
+   6240.5059
+  ],
+  "faces_total": [
+   286,
+   286
+  ],
+  "verdict": "same: no FE re-run, CAM-FLOOR's numbers apply"
+ },
+ "cad_folder_inventory": {
+  "files_before": 301,
+  "files_after": 301,
+  "identical": 299,
+  "changed": {
+   "Components/LeftCam.SLDPRT": {
+    "before_sha256": "d5ce3f0bbc2d3ce933d5387c15fdb64a9a1f4504b3ffc0d59e922d006b6333d2",
+    "after_sha256": "ff360b5a9e8a5257a40108df2a369cfd5d8b2346c257f96d08c0f2fd325e89ae",
+    "size": [
+     733232,
+     765291
+    ]
+   },
+   "Components/MirrorLeftCam.SLDPRT": {
+    "before_sha256": "159162db7893c824b056466390fd8b83e966d7afe8cc56260f4e019d88fa8587",
+    "after_sha256": "5da382c8493b253254637732dabd756aabc4d13f19f502c991a4b58906dde897",
+    "size": [
+     774066,
+     848077
+    ]
+   }
+  }
+ },
+ "inventory_after_equals_CAM-FLOOR_inv1": true
+}
