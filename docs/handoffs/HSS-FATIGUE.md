@@ -69,43 +69,80 @@ Table 2) u = 0.264. Against the project's 1300 MPa one-off line (kept, not raise
 - Only by stacking 99 % reliability on top of the scatter factor does it go over 0.85. The project applies no such
   factor to any other line.
 
-## 7075 MidPlateV2 slot edge (spec item 6): set up, not yet solved
-- **Geometry:** SEAR-BACKER's saved slot (4.05 x 2.05 at 165.34 deg, four r 0.75 reliefs; equal to the FE slot to 0.0007 mm,
-  SEAR-BACKER Decision 5), built as `hss_geom.py` does from FE-PLATES-1219's chunks with the old slot filled.
-- **Edge break modelled (assumed):** a deburred milled edge, a **round r 0.25 mm** (the middle of the project's
-  0.2-0.3 mm edge break, CAD-A3 F1). It is put on the slot's edge on the plate's inner face (y +-5.5), where the bending
-  bar bears, and on the eight convex relief/wall edges. A round was chosen over a 45 deg chamfer: a deburred edge is
-  rounded, and a 135 deg chamfer edge would keep a weak contact singularity. His r 0.75 tool radius only makes the
-  reliefs; a through cut leaves no radius on the face edge. The outer-face edge (y +-7.5) is left sharp, because the bar
-  lifts off there. The flat is as bought: its stoned long edges sit in the reliefs, off the contact. Contact is
-  frictionless, as in SEAR-MARGIN / SEAR-BACKER. The round removes 0.414 mm3 per plate.
-  `docs/hss_fatigue/slot_geom.py`, `geom/geom_eb250.json`.
-- **Model:** `docs/hss_fatigue/slot_fe.py`. It is SEAR-MARGIN's secant 200 case with:
-  - the new chunks;
-  - explicit refinement balls along the bearing edges of both plates;
-  - two densities, h 0.08 and 0.04 mm at the edge, the same balls, so each side gets its own check;
-  - one fix per plate, so the plate reactions give the per-side force;
-  - post-processing per side: peak vM, max principal, location, and per-wall contact force / area / average bearing.
-- **Status:** case `s600_h080` (key `803e8b6e167d61a5`, 217 110 nodes) was submitted to Winder at 14:24. It was still
-  solving at 15:15, so this session's client was stopped there. Its runner request (`req_1797773060403_25136_*`) may
-  still finish on Winder and leave the .frd in `C:/PX2work/fe_cache/803e8b6e167d61a5`.
-- A first build of the chunks (cut from SEAR-MARGIN's already-slotted chunks) had 449 zero-area facets from coplanar
-  walls and hung gmsh for 66 min. It was rebuilt as above, and now meshes in 15 s.
-- **No slot-edge number is claimed yet.** SEAR-BACKER's sharp-edge peaks (1186 / 1378 MPa at 600 N, not converged)
-  stand as the only numbers, and they are labelled not converged.
+## 7075 MidPlateV2 slot edge (spec item 6)
+**Over the line.** At the 600 N shot the plate is pushed far past the 460 MPa static line. The peak is about 4x the line
+on the worse side, and still about 2x when spread over the real contact patch. It happens where the flat's 2 mm end
+pushes on a slot end wall that is only 0.55 mm long between the two corner reliefs. Simulated (CalculiX), estimate.
+
+- **Geometry:** SEAR-BACKER's saved slot (4.05 x 2.05 at 165.34 deg, four r 0.75 reliefs; equal to the FE slot to
+  0.0007 mm, SEAR-BACKER Decision 5), built as `hss_geom.py` does from FE-PLATES-1219's chunks with the old slot filled.
+- **Edge break modelled (assumed):** a deburred milled edge, a **round r 0.25 mm** (the middle of the project's 0.2-0.3 mm
+  edge break, CAD-A3 F1). It is on the slot's inner-face edge (y +-5.5), where the bending flat bears, and on the eight
+  convex relief/wall edges. The outer-face edge stays sharp, because the flat lifts off there. The flat is as bought.
+  Contact is frictionless, as in SEAR-MARGIN / SEAR-BACKER. `docs/hss_fatigue/slot_geom.py`, `geom/geom_eb250.json`.
+- **Model:** `docs/hss_fatigue/slot_fe.py`, SEAR-MARGIN's secant 200 case (stiff block, 1140.9 N at 600 N, 866.1 N at
+  408 N) with the new chunks, explicit refinement balls along both plates' bearing edges, and one fix per plate, so each
+  plate's reaction is the force the flat puts into it. Two densities at the edges: **h 0.16 and 0.08 mm** (Decision 8).
+- **Post-processing:** `slot_collect.py` (the h 0.08 pass, whose client stopped before writing result.json) and
+  `slot_table.py` -> `slot_table.json`.
+  - CalculiX writes contact pressure only on the slave surface (the flat). The first post looked for it on the plate,
+    so it was fixed to read the flat's faces on each plate's side.
+  - The bearing force per wall is taken from the plate reaction, resolved on the wall normals: frictionless, so the end
+    wall carries the component along the slot and the back wall the component across it. The corner-node pressure
+    integral over-counts at the contact edge (1496 N against a 705 N reaction), so it is used only for the patch area.
+  - Average bearing = that force / area: (a) the nominal flat wall in the plate (flat length x 1.75 mm, i.e. the 2 mm
+    plate minus the 0.25 round); (b) the FE contact patch.
+
+### Results, 600 N (simulated; the minus side, y < 0, carries 62 % of the load: SEAR-MARGIN's off-centre load patch)
+| quantity | plus side h 0.16 -> 0.08 | minus side h 0.16 -> 0.08 | line | u (h 0.08) |
+|---|---|---|---|---|
+| peak von Mises, MPa | 1532 -> **1455** (-5.3 %) | 2200 -> **1986** (-10.8 %) | 460 static | 3.16 / **4.32** |
+| at B (mm) | (-206.58, 5.76, 12.67) | (-206.60, -5.75, 12.68) | | |
+| max principal (tension), MPa | 259 -> **314** | 365 -> **375** (+2.7 %) | 460 | 0.68 / 0.81 |
+| min principal (bearing), MPa | -3095 -> -2673 | -4017 -> -3675 | | |
+| wall force end / back, N | 256 / 354 | 404 / 577 | | |
+| average bearing, nominal end flat 0.55 x 1.75 mm | **265** | **421** | 460 | 0.58 / **0.92** |
+| average bearing, FE contact patch end / back | 575 / 374 | **895** / 419 | 460 | 1.25 / **1.95** |
+
+- **Where:** every peak is on the end wall (along-slot u = 203.0, mid of its 0.55 mm flat), 0.25 mm in from the plate's
+  inner face: the line where the edge round meets the wall. The flat bends between the two plates, so its ends tilt
+  and press hardest on the inner edge of each slot.
+- **Convergence:** the plus side changes 5.3 % and the minus side 10.8 % from h 0.16 to 0.08, both falling. That is not
+  inside 5 %. It does not matter for the verdict: a falling series extrapolated from these two points (order 1) gives
+  about 1770 MPa, still 3.9x the line. The tensile max principal on the minus side is converged (+2.7 %).
+- **The bar** (HSS flat) peaks at 1907 MPa at the same contact, in compression. That is a contact stress, not the
+  mid-span bending peak the backer rows use (923.6 MPa, SEAR-BACKER). Hardened M2 at ~63 HRC is far stronger in
+  compression than the 1300 MPa bending line. It is reported, not rated.
+
+### 408 N (the fatigue shot): queued, estimated here by the force ratio
+- The run at the converged density (`s408_h080`, key `ea85453157cfa90f`) is in Winder's queue, behind the T-bone fix
+  and another task's solve. It could not land inside this session.
+- **Estimate (not simulated):** the 600 N h 0.08 values x the block-force ratio 866.1 / 1140.9 = 0.759. SEAR-BACKER
+  measured that ratio on the same mesh recipe for the flat: stress ratio 0.760 against force ratio 0.759.
+
+| quantity, minus side (plus side) | 408 N estimate | line | u |
+|---|---|---|---|
+| peak von Mises | 1508 (1105) MPa | 369.8 fatigue (R 0, 25 000 cycles) | **4.08** (2.99) |
+| max principal (tension) | 284 (238) MPa | 369.8 | 0.77 (0.64) |
+| average bearing, nominal end flat | 320 (201) MPa | 369.8 | **0.86** (0.54) |
+| average bearing, FE contact patch, end | 679 MPa | 369.8 | 1.84 |
+
+- To collect it once it lands: `python docs/hss_fatigue/slot_collect.py s408_h080`, then `python docs/hss_fatigue/slot_table.py`
+  (it gives the 408/600 ratio against 0.759). If the .frd is not there and the cache shows no running request, re-ask
+  `python docs/hss_fatigue/slot_fe.py s408_h080` (never while it runs).
+
+### Smallest fix in the room: T-bone reliefs (estimate)
+TB_BLOCK
+
+### Not done here
+- His CAD is not edited. The T-bone is a sketch change in SliderBody_MidPlateV2 Sketch19 (the mirror follows).
+- No threshold, limit or check changed.
 
 ## Next steps
-1. Check `C:/PX2work/fe_cache/803e8b6e167d61a5`. If a .frd is there without result.json, collect it like
-   `docs/sear_backer/fe_collect_408.py` does. Otherwise re-ask: `python docs/hss_fatigue/slot_fe.py s600_h080`.
-   That is cached by key: never relaunch a key that is running.
-2. Then `python docs/hss_fatigue/slot_fe.py s600_h040`, then `s408_h040`, one at a time (Winder runs one solve at a
-   time; expect over 50 min per pass at about 220-300 k nodes with this contact). If time is short, the coordinator's cut
-   allows 408 N once at the converged density. Give the 408/600 ratio against the force ratio 0.759.
-3. Fill the slot-edge table from `docs/hss_fatigue/slot_fe.json`: per side, peak vM / max principal and location,
-   average bearing (force / area, area stated), u vs 460 (600 N) and 369.8 (408 N), labelled simulated.
-4. If a converged value is still over its line: the smallest geometry fix in the room and his machining, as an
-   estimate. Then `needs_human` with one picture in `docs/cards/HSS-FATIGUE_slot.png`, no CAD edit. There is no
-   verified 2 x 4 strip with a stated grade and HRC to carry as the buy option (see "What is bought").
+- The 408 N slot run `s408_h080` (key `ea85453157cfa90f`) is queued on Winder. Collect it once it lands:
+  `python docs/hss_fatigue/slot_collect.py s408_h080`, then `python docs/hss_fatigue/slot_table.py`.
+- After Gabriel's answer, if the T-bone is taken: it is a CAD task (Sketch19 relief centres moved, his CAM corner path),
+  then the 408 N T-bone run on the saved geometry.
 
 ## Twin and effort rows
 - `px2_twin/effort/rows.json`: new rows `sear_stop_backer_hss_600` (923.6 MPa against 1300, u 0.71) and
@@ -118,6 +155,8 @@ Table 2) u = 0.264. Against the project's 1300 MPa one-off line (kept, not raise
 - `px2_twin/web/3d/looks.js`: `[/^BackerFlatHSS2x4$/, "steel"]` uses the twin's existing steel look. No new colour,
   panel or element. The part is not in mesh set px2_2026-12-20 yet (it arrives with CAD-RESYNC-1220), so it is mapped
   by name and applies when the part arrives. `test_perf.py` counters are untouched: no mesh or draw call changes.
+- `px2_twin/web/3d/looks.js`: `Sear` -> the existing `al7075` look (the lock has it all-7075-T6), `SearRoller` stays
+  `steel4140`. `test_va_look.py`: "Sear" **steel4140 -> al7075** (Decision 11).
 
 ## Decisions
 1. **Grade M2 (1.3343 / SKH51), assumed.** The listing states no grade.
@@ -143,3 +182,28 @@ Table 2) u = 0.264. Against the project's 1300 MPa one-off line (kept, not raise
      (singular: SEAR-BACKER's numbers).
 7. **Two explicit densities on both plates, converge=False.** tools/fe's automatic passes refine round only one peak,
    and the coordinator asked for each side.
+8. **The slot-edge densities are h 0.16 and 0.08 mm, not 0.08 and 0.04** (continuation 1).
+   - h 0.04 in the same balls has about 8x the elements of h 0.08: roughly 1 M nodes with contact. That is over a
+     session, and over the Winder memory the h 0.08 pass already used (217 k nodes, 55 min).
+   - 0.16 / 0.08 is the same halving with the 0.08 pass already solved. It shows the peaks falling (-5.3 / -10.8 %),
+     which is enough for the verdict: 1770 MPa extrapolated, against 460.
+9. **The fix put forward is T-bone reliefs: the same r 0.75 end mill, the reliefs moved** (estimate, his CAD not edited).
+   - What changes: at the end the flat pushes on, the two reliefs move onto the long walls, tangent to the end wall.
+     The end wall stays flat over its full 2.05 mm (today 0.55 mm). At the free end, the reliefs move into that end
+     wall. The back wall keeps its 2.55 mm flat.
+   - Alternatives:
+     - an r 0.5 end mill for the reliefs: the end flat becomes 1.05 mm, half of what the T-bone gives;
+     - a bigger edge break: it does not add bearing length;
+     - a steel insert or a thicker plate: a new part or a material change, which is not in the room (Gabriel 12-19).
+   - The walls get thicker: slot to pin D hole 1.52 -> 2.26 mm, slot to plate outline 3.19 -> 3.43 mm (rule >= 1.0;
+     simulated 2D on the same section as SEAR-BACKER's geom_check). The flat fits with zero overlap.
+   - It is the same cutter and the same pocket depth: one sketch change (Sketch19) and a CAM corner change.
+10. **The bearing force per wall comes from the plate reactions**, not from the contact-pressure integral.
+    - CalculiX's corner-node contact pressure over-counts at a contact edge: 1496 N summed against a 705 N plate
+      reaction. With frictionless contact, the reaction resolved on the two wall normals is exact.
+11. **The Sear takes the existing al7075 look** (second audit 12-20 ~11:45). The lock has the Sear all-7075-T6 (Gabriel
+    12-17). SearRoller keeps steel4140.
+    - `test_va_look.py`'s one expected value: "Sear" **steel4140 -> al7075**. This is a housekeeping edit under Gabriel
+      12-12: "You can change stuff like that if it doesn't change the safety/intent of the project". The quote is
+      beside the value.
+    - No colour, panel or mesh change. `test_perf.py` counters are untouched.

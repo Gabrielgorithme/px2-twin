@@ -1,5 +1,132 @@
 {
  "cases": {
+  "s600_h160": {
+   "name": "hssfat_slot_eb250_h160_secant200_600",
+   "key": "780663abbabbe14d",
+   "shot_N": 600,
+   "F_block_N": 1140.9,
+   "h_edge": 0.16,
+   "n_nodes": 151963,
+   "solve_s": 1506.982,
+   "warnings": [],
+   "bar_peak_vm_MPa": 2015.3,
+   "sides": {
+    "plus": {
+     "vm_MPa": 1532.0,
+     "vm_at_B": [
+      -206.528,
+      5.764,
+      12.636
+     ],
+     "vm_at_uP": [
+      203.001,
+      -40.05
+     ],
+     "max_principal_MPa": 258.9,
+     "max_principal_at_B": [
+      -206.571,
+      5.796,
+      12.536
+     ],
+     "min_principal_MPa": -3095.4,
+     "min_principal_at_B": [
+      -206.516,
+      5.776,
+      12.679
+     ],
+     "contact": {
+      "back": {
+       "force_N": 504.8,
+       "area_mm2": 1.0495,
+       "avg_bearing_MPa": 481.0,
+       "peak_cpress_MPa": 2014.6
+      },
+      "end": {
+       "force_N": 638.1,
+       "area_mm2": 0.598,
+       "avg_bearing_MPa": 1067.1,
+       "peak_cpress_MPa": 3057.5
+      },
+      "all": {
+       "force_N": 1142.9,
+       "area_mm2": 1.6475,
+       "avg_bearing_MPa": 693.7,
+       "peak_cpress_MPa": 3057.5
+      }
+     }
+    },
+    "minus": {
+     "vm_MPa": 2199.8,
+     "vm_at_B": [
+      -206.506,
+      -5.792,
+      12.724
+     ],
+     "vm_at_uP": [
+      203.002,
+      -39.96
+     ],
+     "max_principal_MPa": 364.5,
+     "max_principal_at_B": [
+      -206.516,
+      -6.2,
+      12.867
+     ],
+     "min_principal_MPa": -4016.9,
+     "min_principal_at_B": [
+      -206.506,
+      -5.792,
+      12.724
+     ],
+     "contact": {
+      "back": {
+       "force_N": 792.8,
+       "area_mm2": 1.4777,
+       "avg_bearing_MPa": 536.5,
+       "peak_cpress_MPa": 3059.8
+      },
+      "end": {
+       "force_N": 983.4,
+       "area_mm2": 0.489,
+       "avg_bearing_MPa": 2011.2,
+       "peak_cpress_MPa": 5556.6
+      },
+      "all": {
+       "force_N": 1776.2,
+       "area_mm2": 1.9666,
+       "avg_bearing_MPa": 903.2,
+       "peak_cpress_MPa": 5556.6
+      }
+     }
+    },
+    "reactions": {
+     "FIX0": [
+      337.2002,
+      -6.217232,
+      277.9289
+     ],
+     "FIX1": [
+      536.7292,
+      12.11731,
+      455.6698
+     ],
+     "FIX2": [
+      -1.775836e-14,
+      -5.900079,
+      1.269644e-13
+     ]
+    },
+    "reaction_audit_summary": {
+     "equilibrium_error_pct": 5.387623636778797e-14,
+     "equilibrium_ok": true
+    }
+   },
+   "bar_peak_at_B": [
+    -206.495,
+    -5.861,
+    12.758
+   ]
+  },
   "s600_h080": {
    "name": "hssfat_slot_eb250_h080_secant200_600",
    "key": "803e8b6e167d61a5",
@@ -132,5 +259,6 @@
     }
    }
   }
- }
+ },
+ "_model": "SEAR-MARGIN hss_fe.py secant200 case (FE-PLATES-1219 backer.py lineage), chunks with the edge break R 0.25 mm (slot_geom.py), frictionless, converge=False with explicit edge balls"
 }
