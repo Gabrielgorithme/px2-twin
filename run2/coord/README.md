@@ -20,10 +20,26 @@ not just a note in one session.
 | `mem_guard.py` | Memory numbers and the top users by program. | `python -I C:/PX2work/main/run2/coord/mem_guard.py --once` (without `--once` it exits on an alarm; `run_watch.py` covers that now). |
 | `watch_agent.py` | Follow one worker's session live, in plain text. | `python C:\PX2work\main\run2\coord\watch_agent.py <TASK-ID>` |
 | `clean_profiles.py` | Removes leftover headless-Edge profiles of the browser tests from the worktrees' scratch (98 GB in four days, 12-12). Strict checks, list only unless `--delete`. Deleting needs Gabriel's yes. | `python -I C:/PX2work/main/run2/coord/clean_profiles.py --before "YYYY-MM-DD HH:MM"`, read the list, then add `--delete`. |
+| `winder_sw.py` | Calls Winder's SolidWorks 2025 MCP (GG-SolidWorks-MCP behind mcp-proxy) through the SSH tunnel: any tool with JSON args, `--script` for `sw_run_script`, long jobs polled through `sw_job_result`; `check` / `job-copy` / `fetch` for job folders. Exit 2 = tunnel down (prints how to reopen it), 3 = Winder's MCP not answering. Importable. | With the GG-SolidWorks-MCP venv (mcp v2): `C:/Users/gabri/Documents/GitHub/GG-SolidWorks-MCP/sw2025/.venv/Scripts/python.exe C:/PX2work/main/run2/coord/winder_sw.py sw_ping` (more in its docstring and below). |
 | `sw_windows.ps1` | Lists SolidWorks windows: a dialog (class #32770 with a title) versus a frozen or solver-busy process. | From the PowerShell tool (`powershell -File` from Bash is blocked by the execution policy). |
 
 State and logs stay in `C:\PX2work\run2_state` (not in git): `state.json`, `live.json`, `STATUS.md`,
 `NEEDS_GABRIEL.md`, `MAIN_RED.md`, `inbox\`, the run log (UTF-16: read it with `iconv -f UTF-16LE -t UTF-8`).
+
+## SolidWorks on Winder (Gabriel 12-20: SolidWorks work in parallel)
+- Route: this PC `127.0.0.1:8793` -> SSH tunnel -> Winder `127.0.0.1:8792/mcp` (streamable HTTP; `/sse` also works), the
+  MCP in Gabriel's desktop session with SolidWorks 2025 SP5 open. The Host header must be 127.0.0.1 or localhost (421
+  otherwise). On Winder the console "SolidWorks MCP bridge 127.0.0.1:8792 - leave open" keeps it up (no scheduled task).
+- The coordinator keeps the tunnel open, in the background:
+  `ssh -F C:/PX2work/run2_state/winder/ssh_config -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -N -L 127.0.0.1:8793:127.0.0.1:8792 winder`
+- Tasks use `winder_sw.py` only, with `needs_sw: false` (the local SolidWorks stays with the needs_sw task editing
+  Gabriel's CAD). `sw_run_script` runs on Winder: every path in a script is a Winder path.
+- Copies only, in `C:/PX2work/sw_jobs/<TASK-ID>/` on Winder, made by `winder_sw.py job-copy <TASK-ID> <rel paths>`: it
+  checks each file's SHA-256 on Winder's OneDrive\PX2 against this PC's CAD (refuses on any difference: OneDrive lag)
+  and copies byte for byte. Never open or save a file inside Winder's OneDrive\PX2 (a script naming OneDrive is refused).
+- Results come back with `winder_sw.py fetch <TASK-ID> <rel> <dest>` (scp, the runner's ssh config) into the task worktree.
+- No deletes on Winder except files the task created inside its own `sw_jobs/<TASK-ID>/` folder.
+- Tunnel or Winder's SolidWorks down: the task parks needs_human; it never falls back to the local SolidWorks.
 
 ## After a PC restart
 1. `start_run.ps1` (above).
@@ -31,6 +47,7 @@ State and logs stay in `C:\PX2work\run2_state` (not in git): `state.json`, `live
 3. Twin server: from `C:\PX2work\main`, `python -m px2_twin.cli serve --port 8791`, only when free RAM allows.
 4. Start the watch: `watch_once.sh` as a background job (table above).
 5. Tasks whose merge was cut off park as needs_human "git refused the merge": `unblock` them with "re-merge only".
+6. Winder tunnel for SolidWorks on Winder (section above), then `winder_sw.py sw_ping`.
 
 `tailscale serve` survives restarts (8765 on `https://<pc>.<tailnet>.ts.net`, 8791 on port 8443).
 
