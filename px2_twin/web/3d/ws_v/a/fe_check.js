@@ -1195,7 +1195,7 @@ export async function runFeCheck() {
   res.live_ok = res.live.status !== "exact" && res.vertex_probe.live.max_abs_err < 1e-4;
 
   mark("before_5b");
-  // 5b. Ramp probe: continuous, the FE scale's 12 bands, dark red above 1.0, dark grey flag 1
+  // 5b. Ramp probe: continuous, the FE scale's 12 bands, dark red above 1.0, dark grey flag 3, hatched flag 1
   {
     const rampRes = {};
     for (const bands of [0, FE_BANDS]) {
