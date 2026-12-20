@@ -574,7 +574,7 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
         p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=fo, stderr=fe, env=env, **kw)
         t0, flag, last, checked = time.time(), "ok", time.time(), 0.0
         seen: dict[int, float] = {}     # the tree's processes while it runs: what is left at the end is killed
-        last: dict[int, float] = {}     # when each of them was last seen alive
+        alive_at: dict[int, float] = {}     # when each of them was last seen alive (not `last`: the stall clock)
         snap_at = t0 + 0.5
         try:
             import psutil
@@ -627,7 +627,7 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
                 break
             except subprocess.TimeoutExpired:
                 if time.time() >= snap_at:
-                    tree_seen(p.pid, seen, last)
+                    tree_seen(p.pid, seen, alive_at)
                     snap_at = time.time() + (2.5 if time.time() - t0 < 3 else 15.0)
                 now = time.time()
                 if stall_s and progress and now - checked >= check_every:
@@ -647,7 +647,7 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
                 kill_tree(p)
                 break
         try:
-            left = sweep_leftovers(p.pid, root_t, seen, last, cwd)
+            left = sweep_leftovers(p.pid, root_t, seen, alive_at, cwd)
         except Exception:      # best effort: never fails a run
             left = []
         if left:

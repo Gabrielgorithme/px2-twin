@@ -2438,6 +2438,31 @@ def T95_the_leftover_sweep_never_takes_a_process_through_a_reused_pid():
     assert got == {101: 11.0, 102: 12.0} and set(when) == {101, 102}, (got, when)
 
 
+
+@test
+def T96_a_session_watched_for_stalls_keeps_its_stall_clock_and_its_tree():
+    """12-20 02:16: run_proc's tree-sweep dict `last` (T95) shadowed the stall clock `last`; every agent session with
+    stall_s and a progress probe died about 3 s in with TypeError("'float' object does not support item assignment"),
+    its claude left running unwatched. Both must work together: the clock stalls a silent tree, the sweep still
+    finds a grandchild once the root has exited."""
+    r2, d = fast_unit("t96")
+    pidf = os.path.join(d, "grandchild.pid")
+    root = ("import os, subprocess, sys, time\n"
+            "p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(300)'])\n"
+            "open(sys.argv[1] + '.tmp', 'w').write(str(p.pid))\nos.replace(sys.argv[1] + '.tmp', sys.argv[1])\n"
+            "time.sleep(6)\n")
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc, _, _, flag = r2.run_proc([PY, "-c", root, pidf], d, 120, progress=time.time, stall_s=60)
+    g = int(open(pidf).read())
+    assert flag == "ok" and rc == 0 and not alive(g), (flag, rc, alive(g), buf.getvalue())
+    t0 = time.time()
+    with contextlib.redirect_stdout(buf):
+        rc, _, _, flag = r2.run_proc([PY, "-c", "import time; time.sleep(60)"], d, 120, progress=lambda: 0.0, stall_s=2)
+    assert flag == "stalled" and time.time() - t0 < 30, (flag, rc, time.time() - t0, buf.getvalue())
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
