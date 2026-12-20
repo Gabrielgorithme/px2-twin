@@ -32,7 +32,24 @@ reflected-inertia bound), which runs `docs/trig_stops/release_model.run` with th
 there). The build's cache key now also hashes the inputs file, so every pack re-bakes when it changes.
 
 ## Latch rows, old -> new (p2_sized, latch_contact, simulated)
-LATCH_ROWS
+`scratch/twin_sear/rows.py` on `run_build("p2_sized")` (old = the cached build before this task, new = this branch);
+F_string 368.8 N, μ 0.15 / μ_st 0.005 (the build's own case). Labels: simulated (2D latch twin); spring torque assumed.
+
+| row | old (sear spring 15.0 N·mm) | new (41.8 N·mm) | change | limit / rule |
+|---|---|---|---|---|
+| pull, peak finger force (`peak_trigger_pull_N`, governing model statics) | 12.40 N | **12.29 N** | −0.11 N | 15-45 N window (the twin's p2_sized pull was already under 15 before: unchanged by this task, see ideas) |
+| break (= creep, `sear_break_deg`) | 3.529° | **3.553°** | +0.024° | R7 2-4°: margin 0.45° |
+| hold (`trigger_neutral_angle_deg`, R6) | −4.5° | **−4.5°** | 0 | ≤ −2°: margin 2.5° |
+| min self-hold friction | 0.0 | 0.0 | 0 | — |
+| latched N_ns / N_st | 589.5 / 213.8 N | 589.5 / **211.2 N** | 0 / −2.6 N | — |
+| nut-sear Hertz | 1486.6 MPa | 1486.6 MPa | 0 | 3000 |
+| min push angle (cocking) | 35.83° | 35.83° | 0 | — |
+| captured / released | yes / yes | yes / yes | — | — |
+
+Sensitivity over the bench band 40.5-43.1 (2.6 N·mm): by the 26.8 N·mm step above, about ±0.01 N on the pull and
+±0.002° on the break (linear estimate; the two band-end builds were started and stopped for time, 25 min each on the busy
+PC). SEAR-CAD / CAD-RESYNC-1219 found the same smallness on the latch twin (pull ≤ 0.03 N for 3.9 N·mm). The sear
+spring barely enters the latch rows: far from every limit, so no further sensitivity pass (rule 2).
 
 ## Release replay (Play's nut and sear after the break), old -> new (simulated; release model, no friction)
 `scratch/twin_sear/release_cmp.py` (one-off comparison, both through `release_model.run`):
@@ -48,7 +65,7 @@ ones judged: strain 0.349 / 0.460, deepest −42.5 / −45.4°; this replay is a
 its rigid-body model hands the sear less than SEAR-CAD's design energy.
 
 ## Toy packs
-Re-baked by their own builders (`get_pack`, the build key changed): PACKS. T-grid / T-port / T-step / T-state and every
+Re-baked by their own builders (`get_pack`, the build key changed): p2_sized cocking, latch, trigger and trigger_loads (key a6cb2cad41aa), p2_pick cocking (its key moved with the code fingerprint); cache under `scratch/twin_cache/`, nothing committed. T-grid / T-port / T-step / T-state and every
 tolerance unchanged (no edit in `toy_pack.py`, `toy_shot_pack.py`, `toy_latch.py`, `trigger_model.py`).
 `TRIGGER_PART_VERSION` 1.0.0 -> 1.1.0; the pack's manifest `release_replay.sear_stop` records the inputs and the
 block result (deepest angle, peak moment, strain).
@@ -100,3 +117,12 @@ TESTS
   acceptance's new effort rows need; no existing row, tolerance or check changed.
 - **Sear colour left as 4140 steel** in `looks.js`: the sear is 7075 now, but `test_va_look.py` pins "Sear": "steel4140"
   and no rule here authorises that pin change (idea below). New parts only.
+
+## Ideas (not acted on)
+- The Sear's look and drift label still say 4140 (`looks.js` "steel4140", pinned by `test_va_look.py`; `latch.sear_material_name`,
+  `tests/test_drift.py`): the sear is 7075-T6 since 12-17. A correction task with Gabriel's word on the pin.
+- `docs/sear_cad/spring_s18.json` does not reproduce in today's code: `sear_session4.track` at the new coil axis stops at
+  29.5° open (the JSON records −51°), so its cocking-balance rows over 29.5-48.5° are not re-runnable now (SEAR-MARGIN's input).
+- The twin's p2_sized latch (TRIG-FIX geometry) shows a 12.3 N peak pull, under the 15 N floor, while SEAR-CAD's latch twin
+  (OD 7 bush, lobe trim) gives 18-25 N: the build's latch spec is not SEAR-CAD's design point yet.
+- Switch p2_sized to mesh set px2_2026-12-20 once the FE fields are re-baked on it, so the new block and bar show by default.
