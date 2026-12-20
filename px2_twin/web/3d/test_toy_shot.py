@@ -67,7 +67,9 @@ def test_shot_files_are_pure():
 def test_default_page_requests_no_shot_file():
     for f in (V3D / "viewer.js", V3D / "ws_v" / "a" / "index.html"):
         t = f.read_text(encoding="utf-8")
-        for name in ("toy/replay.js", "shot_play", "shot_live", "bolt_rail"):
+        # "bolt_rail" left out (Gabriel 12-20 ~21:00, "Can't it start calculating the play mode in the background before I
+        # activate it"): viewer.js's idle warm-up asks for that table pack; no shot file is named
+        for name in ("toy/replay.js", "shot_play", "shot_live"):
             assert name not in t, (f, name)
 
 

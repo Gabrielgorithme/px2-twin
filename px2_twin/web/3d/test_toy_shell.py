@@ -130,7 +130,9 @@ def test_default_unchanged_and_play_mode(twin_server):
             link: !!document.getElementById('va-play-link'),
             animPayloadIsTimeline: PX2V.anim.payload === PX2V.S.payload,
             play: document.body.dataset.play || null }))()""")
-        assert not [u for u in off["res"] if "/toy/" in u or "toy_pack" in u], off["res"]
+        # Gabriel 12-20 ~21:00 ("Can't it start calculating the play mode in the background before I activate it"): the
+        # idle warm-up may import Play's code and ask for its table packs; nothing else of Play (no shot pack, no DOM)
+        assert not [u for u in off["res"] if "toy_pack" in u and "part=shot" in u], off["res"]
         assert off["toyEls"] == 0 and off["play"] is None and off["rowShown"] and off["link"]
         assert off["animPayloadIsTimeline"]
         assert not [k for k in off["keys"] if re.search(r"toy|live|^play$", k, re.I)], off["keys"]

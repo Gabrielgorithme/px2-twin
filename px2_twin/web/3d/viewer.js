@@ -1653,10 +1653,11 @@ function playMessage(text, isError = false) {
 // twin is up and the page is idle, Play's code is imported and its table packs are asked for once, so a cold server
 // starts baking them (once per build) while you look at the timeline; entering Play then finds them ready. The shot
 // pack is not asked (its first request starts the server's whole bolt grid). Nothing here touches the page.
+const loadToy = () => import("./toy/mode.js"); // the one way in to Play's code (test_toy_shell)
 function warmPlaySoon() {
   if (S.contract?.kind !== "v1") return;
   const go = () => {
-    import("./toy/mode.js").catch(() => {});
+    loadToy().catch(() => {});
     const b = encodeURIComponent(BUILD || "");
     // one part after the other (the server bakes one background pack at a time); a 202 (baking) is asked again every
     // 5 s, for at most 15 min; any answer other than 202 ends that part
@@ -1696,7 +1697,7 @@ function enterPlay() {
 async function enterPlayOnce() {
   const wasPlaying = playback.playing; // TOY-POLISH: leaving Play puts the timeline back as it was, playing included
   if (wasPlaying) playback.pause();
-  const { enterPlay: enter } = await import("./toy/mode.js");
+  const { enterPlay: enter } = await loadToy();
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
     useLive: (p) => S.anim.useLive(p), endLive: () => { S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
     liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
