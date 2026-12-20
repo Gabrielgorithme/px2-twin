@@ -47,3 +47,9 @@ Handoff: `docs/handoffs/FE-SEAR-1219.md`, one plain line first and `## Decisions
 - Runs after CAD-RESYNC-1219, so the twin's mesh set holds the new sear.
 - **Temporary deselect owned here:** this task ends FE-TEST-1219's `--deselect=tools/fe/test_fe.py::test_fe_field_demo_export`
   (step 4 above): no deselect in this task's tests.
+
+## Coordinator note (12-20, after CAD-RESYNC-1219)
+- Runs after TWIN-MESH-1220 (FE-SEAR-1219's card, option (a)): the design build p2_sized is then drawn on
+  `px2_2026-12-20`, which holds SEAR-CAD's sear; `tools/fe/twin.mesh_set_info()` returns that set. Solve and export there.
+  TWIN-MESH-1220 keeps the sear's TEMPORARY flag (re-placed on the 12-20 sear, note naming this task); this task removes it
+  as in step 3.

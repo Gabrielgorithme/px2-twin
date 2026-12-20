@@ -38,7 +38,9 @@ from px2_twin.cad_stale import require_current  # noqa: E402
 SPEC = json.loads((ROOT / "docs" / "trigger_fix" / "trigfix_spec.json").read_text(encoding="utf-8"))
 ALLOW_STALE = False
 TRIGGER_FACES = "docs/cad/CAD-STALE/trigL_faces_2026-12-19.json"
-ENVELOPE = "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json"
+# SEAR-BACKER 12-20: the MidPlateV2 backer slot re-cut (4.05 x 2.05 + r0.75 reliefs) supersedes
+# docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json (old 8-sided slot hole); the rest of that file is unchanged.
+ENVELOPE = "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json"
 SEAR_REST = "docs/cad/CAD-STALE/sear_rest_2026-12-19.json"
 SEAR_VS_NUT = "docs/cad/CAD-RESYNC-1219/sear_vs_nut_2026-12-20.json"   # CAD-RESYNC-1219: SEAR-CAD's sear (12-19)
 OLD = {"trigger": "docs/cad/CAD-D3/trigL_faces_after.json",

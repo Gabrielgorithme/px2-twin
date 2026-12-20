@@ -1,0 +1,36 @@
+{
+ "_labels": "measured in CAD (inputs), simulated 2D (distances).",
+ "slot_vs_fe_hausdorff_mm": 0.0007,
+ "slot_area_mm2": {
+  "cad": 13.6041,
+  "fe": 13.6018,
+  "old": 10.0886
+ },
+ "bar_vs_fe_hausdorff_mm": 0.0004,
+ "slot_sides_mm": [
+  4.0501,
+  2.05,
+  4.0501,
+  2.05
+ ],
+ "slot_long_side_deg_B": 165.34,
+ "slot_corner_error_vs_spec_mm": 0.0004,
+ "bar_area_outside_slot_mm2": 0.000165,
+ "wall_slot_to_pinD_hole_mm": {
+  "old": 1.983,
+  "new": 1.516,
+  "pinD_hole_in_section_matches_r1.5": 1.493
+ },
+ "wall_slot_to_outline_mm": {
+  "old": 3.274,
+  "new": 3.19
+ },
+ "bar_to_coil_centred_CAD_mm": {
+  "old": 0.034,
+  "new": 0.266
+ },
+ "bar_to_drawn_S1_leg_mm": {
+  "old": 0.0551,
+  "new": 0.0435
+ }
+}

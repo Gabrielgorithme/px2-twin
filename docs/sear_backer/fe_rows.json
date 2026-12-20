@@ -1,0 +1,104 @@
+{
+ "_labels": "simulated (CalculiX); slot-edge peaks at a sharp contact edge, not converged.",
+ "hss_fe_commit": "51c6f964",
+ "lineage": "FE-PLATES-1219 backer.py @55704412",
+ "secant200_600": {
+  "key": "82eac70acb655e4d",
+  "F_N": 1140.9,
+  "peak_vm_MPa": 923.6,
+  "limit_MPa": 1300.0,
+  "u": 0.71,
+  "converged": true,
+  "convergence": "-0.1 % from local h 0.12 to 0.06 mm -> converged",
+  "peaks_by_pass": [
+   923.2,
+   924.5,
+   923.6
+  ],
+  "nodes_by_pass": [
+   164902,
+   166239,
+   170773
+  ],
+  "body_peaks": {
+   "bar": {
+    "vm_MPa": 923.6,
+    "at_B": [
+     -206.778,
+     -0.554,
+     11.677
+    ]
+   },
+   "plate_plus": {
+    "vm_MPa": 1185.7,
+    "at_B": [
+     -206.052,
+     5.7,
+     11.487
+    ]
+   },
+   "plate_minus": {
+    "vm_MPa": 1378.1,
+    "at_B": [
+     -206.052,
+     -5.7,
+     11.487
+    ]
+   },
+   "bar_midspan_abs_y_le_4.5": {
+    "vm_MPa": 923.6,
+    "at_B": [
+     -206.778,
+     -0.554,
+     11.677
+    ]
+   }
+  }
+ },
+ "secant200_408": {
+  "key": "29c80034f662362b",
+  "key_matches_29c80034f662362b": true,
+  "F_N": 866.1,
+  "peak_vm_MPa": 702.3,
+  "limit_MPa": 743.0,
+  "u": 0.9452,
+  "n_nodes": 170841,
+  "body_peaks": {
+   "bar": {
+    "vm_MPa": 702.3,
+    "at_B": [
+     -206.778,
+     -0.524,
+     11.677
+    ]
+   },
+   "plate_plus": {
+    "vm_MPa": 895.9,
+    "at_B": [
+     -206.052,
+     5.7,
+     11.487
+    ]
+   },
+   "plate_minus": {
+    "vm_MPa": 1041.8,
+    "at_B": [
+     -206.074,
+     -5.665,
+     11.427
+    ]
+   }
+  },
+  "balance_error_pct": 0.0,
+  "ratio_to_600N": 0.7604,
+  "force_ratio": 0.7591
+ },
+ "old_7075_bar_FE-PLATES-1219": {
+  "secant200_600_MPa": 688.5,
+  "u_600": 1.5,
+  "slot_edges_600_MPa": {
+   "plus": 912,
+   "minus": 1210
+  }
+ }
+}

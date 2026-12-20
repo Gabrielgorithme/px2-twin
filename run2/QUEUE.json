@@ -116,7 +116,7 @@
   "merge_quick_budget_s": 1500,
   "merge_frees_worker": true,
   "merge_skip_rerun_targeted": true,
-  "workers_live": 3,
+  "workers_live": 4,
   "progress_timeout": true
  },
  "tasks": [
@@ -3924,46 +3924,6 @@
    ]
   },
   {
-   "id": "CUT-READY",
-   "tier": 2,
-   "mode": "auto",
-   "needs_sw": false,
-   "deps": [
-    "STOPS-CAD",
-    "SEAR-BUSH",
-    "TRIG-STOCK",
-    "PINS-SIMPLE",
-    "BOW-CAD",
-    "PLATE-FIX",
-    "SAFE-GLUE",
-    "HW-LIST4",
-    "E37-SWITCH",
-    "SEAR-CHK",
-    "LIMB-PATH",
-    "LIMB-TWIN",
-    "SEAR-7075D",
-    "SEAR-CAD",
-    "CAD-STALE",
-    "CAD-RESYNC-AUTO",
-    "CAD-RESYNC-1219",
-    "MARGIN-SWEEP",
-    "FE-SEAR-1219",
-    "FE-PLATES-1219",
-    "TWIN-SEAR-1219",
-    "HW-LIST5",
-    "SEAR-MARGIN"
-   ],
-   "tests": "tests/test_line_endings.py",
-   "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
-   "spec": "run2/specs/CUT-READY.md",
-   "acceptance": [
-    "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff.",
-    "Shopping list totals reconciled to ONE grand total (coordinator 12-16: SHOPPING_LIST.md shows 'all orders 159.08 EUR' from PINS-SIMPLE, a 191.43 EUR table total, and HW-LIST4 reported 186.25 EUR): every line counted once, the CSV, xlsx and markdown agree, and lines still out of the totals are listed with why.",
-    "Before-cutting checklist on the page, each item with its source and status (queue audit 12-17): PlateSliderV3_M's pocket floor cut with the r 0.75 corner-radius end mill (r 0.5 fails fatigue, 0.98); knob screws M6x16 in the CAD against M6x20 10.9 on the shopping list, reconciled; P29 listed as grade 8.8, not 'A2 or 8.8' (SAFE-GLUE found A2 marginal, 0.9-1.8).",
-    "Stale geometry (coordinator 12-18, docs/incident_stale_geom/): CAD-STALE's stale command run on the day; its list is empty, or each entry is explained on the page."
-   ]
-  },
-  {
    "id": "SEAR-7075B",
    "tier": 2,
    "mode": "auto",
@@ -4468,7 +4428,8 @@
    "needs_sw": false,
    "deps": [
     "SEAR-CAD",
-    "CAD-RESYNC-1219"
+    "CAD-RESYNC-1219",
+    "TWIN-MESH-1220"
    ],
    "tests": "tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_trig.py",
    "title": "Re-solve the twin's Sear stress map on SEAR-CAD's final sear (0 matching points today: FE-TRIG's old CAD-D2 sear on SEAR-BUSH's shape) and remove LIMB-TWIN's TEMPORARY sear flags and test skip; tools/fe/test_fe.py passes whole, ending FE-TEST-1219's deselect",
@@ -4507,13 +4468,14 @@
     "CAD-RESYNC-1219"
    ],
    "tests": "tests/test_line_endings.py",
-   "title": "Geometry margin for the sear stop (Gabriel 12-19 ~23:00, 'Find geometry margin'): the smallest change within room and his machining limits that gives a cocking margin >= 1.5 at the worst corner and a stop ratio >= 1.25 below 40.3 MPa 98A, lug and backer u <= 0.85, latch 300/300; study on copies, one card",
+   "title": "Geometry margin for the sear stop (Gabriel 12-19 ~23:00, 'Find geometry margin'): the smallest change within room and his machining limits that gives a cocking margin >= 1.5 at the worst corner and a stop ratio >= 1.25 below 40.3 MPa 98A, lug and backer u <= 0.85 (backer redesign from FE-PLATES-1219: 3D contact u 1.50 today), latch 300/300; study on copies, one card",
    "spec": "run2/specs/SEAR-MARGIN.md; docs/handoffs/SEAR-CAD.md; run2/lock/3_trigger.md; run2/lock/6_solidworks.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
    "acceptance": [
     "Cocking margin >= 1.5 at the worst tolerance corner and stop energy ratio >= 1.25 down to the lowest 98A stiffness reached (below 40.3 MPa, e.g. 35; the floor stated), with lug and backer u <= 0.85 (converged FE at the stiff 98A end), latch 0 no-latch in 300 draws, every clearance and wall kept; or how far the best change gets and what would be needed.",
     "Whole-mechanism context, solved parts kept; his end mills r 0.2 / 0.5 / 0.75, 3-axis, stock springs only, no Amazon.de; no limit lowered or check redefined; numbers labelled simulated / hand / estimate / assumed.",
+    "BackerBar7075 redesign (amendment 12-20): backer u <= 0.85 at the 600 N shot with the 200 MPa secant and the Gent-111 block (408 N reported), checked with the same 3D contact model as FE-PLATES-1219 (docs/fe/plates1219/backer.py from branch run2/FE-PLATES-1219, commit named), two-density converged on the winner, MidPlateV2 slot-edge bearing reported; candidates incl. a stock steel key / flat bar in the same slots, a stronger section, a mid support on the plate faces, each judged together with the stop ratio >= 1.25 at the soft 98A end, cocking >= 1.5, room and machining limits; no narrower material window or bench test.",
     "Copies only: Gabriel's CAD folder inventory identical before and after.",
-    "ONE needs_human card in his template with before/after pictures, the exact CAD edits and both margins old -> new; docs/handoffs/SEAR-MARGIN.md with a plain summary first and ## Decisions."
+    "ONE needs_human card, one combined question in his template ('Are you okay for changing part X and Y, for purpose Z?') naming every changed part, with before/after pictures, the exact CAD edits, both margins and the backer u old -> new; docs/handoffs/SEAR-MARGIN.md with a plain summary first and ## Decisions."
    ]
   },
   {
@@ -4522,7 +4484,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "CAD-RESYNC-1219"
+    "CAD-RESYNC-1219",
+    "TWIN-MESH-1220"
    ],
    "tests": "tests/test_line_endings.py tests/test_fe_move.py tools/fe/test_fe.py tests/test_fe_export.py",
    "title": "Re-solve the FE fields of the slider plates SEAR-CAD changed (MidPlateV2 + mirror with the backer slot, OutPlateV2, MidPlate2 and mirrors with pin D moved 2.5 mm) and FE of the new BackerBar7075 and its slot (hand u 0.84 so far); two-density check on the winners; pins only under run2/lock/5_test_edits.md",
@@ -4531,7 +4494,8 @@
     "Every changed slider-plate field re-solved through tools/fe on the current CAD geometry (hashes checked against data/cad_sync/derived.json), same load cases plus the backer-in-slot stop cases, re-exported on the twin's current mesh sets, registered in data/fe_fields/manifest.d/FE-PLATES-1219.json; two-density convergence on each part's governing spot.",
     "BackerBar7075 3D FE under SEAR-CAD's stop cases (Gent 111 / secant 200 MPa, 408 / 600 N) against 369.8 / 460 MPa, old hand u 0.84 -> new simulated; slot edges reported.",
     "Pinned values re-recorded only inside run2/lock/5_test_edits.md scopes (regenerated by the test's own path, old -> new shown, the paragraph quoted in the commit); a pin move no rule covers: needs_human with old -> new and one cheap picture; no check, tolerance, distance rule or matching-point count loosened; listed tests pass.",
-    "docs/handoffs/FE-PLATES-1219.md: one plain line first, old -> new peak (simulated, MPa) and u per field, a rise in u said first, and ## Decisions."
+    "docs/handoffs/FE-PLATES-1219.md: one plain line first, old -> new peak (simulated, MPa) and u per field, a rise in u said first, and ## Decisions.",
+    "Queue audit 12-20 ~11:30, option B (spec coordinator note): OutPlateV2, MidPlate2 and mirrors exported final on px2_2026-12-20 with their TWIN-MESH-1220 TEMPORARY flags removed; SliderBody_MidPlateV2 and MirrorSliderBody_MidPlateV2 exported flagged TEMPORARY with owner CAD-RESYNC-1220 (Gabriel's 12-16 temporary-measures rule; slot area judged by SEAR-BACKER's and HSS-FATIGUE's solves), each flag listed in the handoff under 'Temporary measures (owner CAD-RESYNC-1220)'; BackerBar7075 result recorded as superseded, no backer field exported."
    ]
   },
   {
@@ -4584,6 +4548,134 @@
     "The whole of tests/test_fe_live.py passes alone on the branch.",
     "The test fails at the fe_scales assertion when the read json is NOT rewritten (scratch copy, never committed): command and failure line in the handoff.",
     "docs/handoffs/FE-LIVE-TEST-1220.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-MESH-1220",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-RESYNC-1219",
+    "FE-LIVE-TEST-1220"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_export.py tests/test_fe_pick.py tests/test_fe_dmesh.py tests/test_fe_trig.py tests/test_cad_stale.py px2_twin/web/3d/test_view_mesh.py",
+   "title": "The design build p2_sized on today's CAD mesh set px2_2026-12-20 (CAD-RESYNC-1219 Decision 3 left it on 12-17 with SEAR-BUSH's old sear and the old pin D); every FE field re-mapped from the FE cache (no re-solve for unchanged parts, rigid moves re-placed), reshaped sear/plates flagged TEMPORARY for FE-SEAR-1219 / FE-PLATES-1219; p2_pick stays on 12-14 (LIMB-TWIN decision 15)",
+   "spec": "run2/specs/TWIN-MESH-1220.md; docs/handoffs/CAD-RESYNC-1219.md; docs/handoffs/LIMB-TWIN.md; docs/handoffs/TWIN-FE-PICK.md; run2/lock/5_test_edits.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "index.json builds.p2_sized = px2_2026-12-20 (p2_pick, p2_pick_strbal, default unchanged); every part with an FE field classed unchanged / rigid move / reshaped from measured 12-17 -> 12-20 distances (table in the handoff).",
+    "Every registered field exported onto px2_2026-12-20 from the FE cache with the same fe_key (no re-solve of an unchanged part; rigid moves re-placed); static, moving, beam, display-mesh and bc files follow; FE numbers unchanged, twin peak and u old -> new per field (simulated), any rise in u said first.",
+    "Reshaped parts only: the sear keeps LIMB-TWIN's TEMPORARY flag (owner FE-SEAR-1219); a slider-plate field that fails a check on the 12-20 plate gets the same TEMPORARY flag and flag-asserting test form (owner FE-PLATES-1219), as the spec allows, nothing else; no tolerance, distance rule, matching-point count or limit changed; pins only under run2/lock/5_test_edits.md ('if shown'), otherwise needs_human with old -> new and one picture.",
+    "data/cad_sync/derived.json: px2_2026-12-17 superseded by px2_2026-12-20, cad_stale exit 0; viewer check (numbers): p2_sized on 12-20, pose <= 1.0 mm, 0 missing, fresh fields >= 91, p2_pick unchanged on 12-14; look locked, default view unchanged, test_perf counters unchanged.",
+    "Listed tests pass; docs/handoffs/TWIN-MESH-1220.md with one plain line first, the class and old -> new tables, temporary measures with their owners, and ## Decisions."
+   ]
+  },
+  {
+   "id": "SEAR-BACKER",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-MARGIN"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "title": "Apply Gabriel's 12-20 ~09:05 'Steel bar + new slot' to his CAD: backup first; BackerBar7075 -> bought HSS flat 2.0 x 4.0 x 14.8 mm (new part, Replace Component in A. Slider); MidPlateV2 Sketch19 slot -> 4.05 x 2.05 mm rectangle at 165.34 deg with four 1.5 mm diameter (r 0.75) corner reliefs, mirror following; StopBlock98A back made flat; read-back, interference over the swing, backer 3D contact FE on the saved geometry, cad_sync; amended with Gabriel's 12-20 ~10:40 'Shorten both, centred' and 12-20 ~11:00 'Centre it, 0.175 each side': SearSpringSpacerA 5.675 -> 4.975 mm, SearSpringSpacerB 0.525 -> 0.425 mm (PETG), coil 0.3 mm along pin D, S1 leg centred on the sear's +y cheek (0.175 mm each side)",
+   "spec": "run2/specs/SEAR-BACKER.md; docs/handoffs/SEAR-MARGIN.md; docs/handoffs/SEAR-ASM.md; docs/cad/CAD-RESYNC.md; run2/lock/6_solidworks.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Backup zip of every file to be saved in PX2/_archive first (path, SHA-256) and an inventory of his CAD folder before; CAD read-back confirms the slot, bar, block and their A. Slider places match SEAR-MARGIN's read before any edit.",
+    "Only the approved edits: HSS flat 2.0 x 4.0 x 14.8 mm as a bought part replacing BackerBar7075-1 in A. Slider (old file kept); SliderBody_MidPlateV2 Sketch19 slot = 4.05 x 2.05 mm rectangle, corners B(-206.778, 11.677), (-202.860, 10.652), (-202.341, 12.635), (-206.259, 13.660) read back to 0.005 mm, four 1.5 mm diameter corner reliefs, sketch fully defined, MirrorSliderBody_MidPlateV2 following; StopBlock98A back flat to the bar, its front face and key unchanged; bar seated on the back face and pin-D end; zero rebuild errors, no mate errors.",
+    "Spacers (amendment 12-20 ~10:40, lengths and move replaced by Gabriel's 12-20 ~11:00 'Centre it, 0.175 each side'): SearSpringSpacerA 5.675 -> 4.975 mm and SearSpringSpacerB 0.525 -> 0.425 mm, both backed up first, nothing else on them; SearSpring-1 moved 0.3 mm along pin D (Distance56 9.925 -> 10.225); checked before saving: S1 leg centred on the sear's +y cheek (y 3.5..5.25), 0.175 +- 0.01 mm each side over the whole swing (his one-off acceptance against the 0.2 mm rule, this leg edge only), and no coil / spacer overlap, otherwise backup restored and needs_human with one picture; spacers and coil old -> new in the handoff (both spacers to reprint).",
+    "Interference latched and over the whole sear swing, before/after table (sear +y cheek to bar >= 0.2, bar to pin D coil set and S1 leg, sear to block, plate walls >= 1.0); read-back from disk after save (hashes, slot corners, relief diameter, bar size and mass); inventory diff shows only the backed-up files and the new part; otherwise backup restored and needs_human with one picture.",
+    "Backer 3D contact FE (docs/sear_margin/fe/hss_fe.py, FE-PLATES-1219 backer.py @55704412 lineage, commit named) on the saved geometry: 600 N secant 200 two-density converged against 1300 MPa (u <= 0.85), 408 N sigma_max against 743 MPa reported, slot-edge bearing reported; the cached 408 N solve 29c80034f662362b re-asked, never relaunched, if the key matches.",
+    "cad_sync per docs/cad/CAD-RESYNC.md for the saved parts (the live run has no CAD-RESYNC-AUTO hook): stale list before and after, refusals committed under data/cad_sync/pending/, accept and pending --close commands written for the coordinator, never run; docs/handoffs/SEAR-BACKER.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "CAM-FLOOR",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAM-H1-OVAL"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_cam.py",
+   "title": "Cam floor-end re-shape on a copy (Gabriel 12-20 ~09:05, 'Re-shape + Koyo'): R0.2 step foot -> R0.5 with a ramped floor end (FE-1212 option A), string clearance >= 1.0 mm kept, converged FE at 190 gr building on CAM-H1-OVAL's model; ends with exact edit steps for Gabriel's cam and a picture",
+   "spec": "run2/specs/CAM-FLOOR.md; docs/handoffs/CAM-H1-OVAL.md; docs/handoffs/MARGIN-SWEEP.md; docs/handoffs/FE-1212.md; run2/lock/2_build.md; run2/lock/6_solidworks.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "CAD read-back of his LeftCam first (SHA-256, volume, faces; which FE-1212 trial it is); SolidWorks on Winder only, through run2/coord/winder_sw.py (never the local SolidWorks; tunnel or Winder down: needs_human), on a COPY in C:/PX2work/sw_jobs/CAM-FLOOR/ made by job-copy only, the floor-end R0.2 step foot -> R0.5 with a ramped floor end (option A, his r 0.75 / r 0.5 from +z, tip >= 0.3 mm), each new face with tool, setup and direction, no knife edge (edge_wedges.py), Fillet4's faces checked, nothing else on the cam moved; his CAD inventory identical before and after.",
+    "String clearance >= 1.0 mm at the floor end over the shot, draw, latch and dry-fire timelines; converged FE (two densities, tools/fe) at the 190 gr design case with today's cam re-run as reference: floor-end corner and R4.5 top edge old -> new u, part max, dry fire vs Sy 503; no limit lowered, no check redefined.",
+    "Exact edit steps for Gabriel (feature, sketch or face, value, tool, in order; LeftCam and MirrorLeftCam) and one picture docs/cards/CAM-FLOOR_steps.png, only for a shape that passed (else needs_human with the best shape); docs/handoffs/CAM-FLOOR.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "HSS-FATIGUE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-SEAR-1219"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "A sourced fatigue strength for the bought hardened HSS backer flat (Gabriel 12-20 ~09:05, option text: '>= 825 MPa clears 0.85'): grade and hardness from the listing, cited fatigue data, allowable derived the same way as the borrowed 743 MPa dowel line, backer u at the 408 N shot; the uncollected 408 N solve 29c80034f662362b re-asked; plus (12-20) a converged 7075 MidPlateV2 slot-edge stress where the flat bears (real edge break modelled, two densities, peak + average bearing, u vs 460 static at 600 N / 369.8 fatigue at 408 N); no threshold changed",
+   "spec": "run2/specs/HSS-FATIGUE.md; docs/handoffs/SEAR-MARGIN.md; docs/handoffs/SEAR-BACKER.md; docs/handoffs/SEAR-7075B.md; run2/lock/2_build.md; run2/lock/7_order_and_later.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Grade and hardness of the bought HSS flat read from the listing (or the weakest plausible grade, said so); a fatigue strength for it with full citations (datasheet, standard, handbook or paper), every knock-down factor sourced; the allowable at R 0 derived as the 743 MPa line was (Goodman Se / Rm, 25 000 cycles) or by the method the source requires, said so.",
+    "The 408 N backer stress from SEAR-BACKER's solve on the saved geometry, or the cached SEAR-MARGIN solve 29c80034f662362b re-asked (never relaunched), two-density checked; backer u at 408 N with the sourced allowable (>= 825 MPa sigma_max clears 0.85) and the 600 N u against the sourced static strength.",
+    "7075 MidPlateV2 slot edge at the HSS flat contact (spec item 6), on SEAR-BACKER's saved slot geometry: the real edge break modelled (shop deburr/edge break or his r 0.75 end-mill geometry, assumption stated), two-density converged at 600 N and 408 N (secant 200 MPa stiff block); per side the converged peak (vM and max principal, location) and the average bearing stress on the slot face (force / area); u against 7075-T6 static 460 MPa at 600 N and fatigue 369.8 MPa (R 0, 25 000 cycles) at 408 N (SEAR-7075B); labelled simulated / estimate. Still over a line after convergence: the smallest geometry fix in the room and his machining (no material-window or bench-test fix, Gabriel 12-19), solved, and needs_human with one picture; his CAD not edited.",
+    "No threshold, limit or check changed; an uncited value labelled assumed and not used to replace the borrowed line; u above 0.85 ends needs_human with one picture; docs/handoffs/HSS-FATIGUE.md with one plain line first, a sources table and ## Decisions.",
+    "Queue audit 12-20 ~11:30 (spec coordinator note): SEAR-BACKER's saved slot and solves read from its branch (c2f8cb04 / 55d44c4a) without waiting for its merge; the slot edge converged at 600 N and 408 N run once at the converged density (ratio vs force ratio given); a slot edge still over 460 MPa after convergence ends needs_human with the smallest geometry fix named, no CAD edit; effort rows: HSS flat rows (600 N u 0.71, 408 N final u, source and label) added and the BackerBar7075 rows marked superseded, nothing deleted; BackerFlatHSS2x4 in the twin's existing steel material, test_perf.py counters unchanged; one 2 x 4 mm HSS flat on sale with a stated grade and HRC (price, seller, URL, quoted text) found read-only and carried on any needs_human card as the buy option."
+   ]
+  },
+  {
+   "id": "HW-LIST6",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Shopping list for Gabriel's 12-20 ~09:05 answers: add the HSS flat 2 x 4 mm (stock length, cut to 14.8 mm) for the sear backer, P41 7075 plate marked not needed for it; P30 cam bearing -> Koyo (JTEKT) HK0608 (C0 1950 N, u 0.886) with sources, the bought SKF HK 0608 kept listed as spare; buy nothing",
+   "spec": "run2/specs/HW-LIST6.md; docs/handoffs/SEAR-MARGIN.md; docs/handoffs/MARGIN-SWEEP.md; run2/specs/HW-BUY.md; run2/lock/2_build.md; run2/lock/7_order_and_later.md",
+   "acceptance": [
+    "HSS flat 2 x 4 mm added with real listings (price, pack, length, grade and hardness if stated), cut and use noted; P41's 7075 plate marked not needed for the backer, not deleted; P30 is the Koyo (JTEKT) HK0608 to buy with its sources and u 0.886, the SKF HK 0608 kept as bought spare (u 0.999), order D text and assembly note updated; stock parts only, no Amazon.de, read-only browsing, nothing bought.",
+    "Markdown, CSV and xlsx (make_xlsx.py, read back) agree, totals updated; docs/handoffs/HW-LIST6.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "GAB-CAM-EDIT",
+   "tier": 1,
+   "mode": "manual",
+   "needs_sw": false,
+   "deps": [
+    "CAM-FLOOR"
+   ],
+   "tests": "",
+   "title": "Gabriel: edit LeftCam and MirrorLeftCam from CAM-FLOOR's steps (or decide the cam stays); gate for CAD-RESYNC-1220 (then: run2.py done GAB-CAM-EDIT, the coordinator clears it)",
+   "spec": "docs/handoffs/CAM-FLOOR.md (its edit steps and docs/cards/CAM-FLOOR_steps.png); run2/specs/CAD-RESYNC-1220.md",
+   "acceptance": [
+    "Placeholder (coordinator 12-20, queue audit option B): holds CAD-RESYNC-1220 until Gabriel's cam edit is saved, so one resync covers SEAR-BACKER and the cam.",
+    "When Gabriel's cam edit is saved, or he decides the cam stays as it is: run2.py done GAB-CAM-EDIT."
+   ]
+  },
+  {
+   "id": "CAD-RESYNC-1220",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-BACKER",
+    "CAM-FLOOR",
+    "GAB-CAM-EDIT",
+    "FE-PLATES-1219",
+    "HSS-FATIGUE"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py px2_twin/sims/latch_contact/test_chk1.py",
+   "title": "One resync for SEAR-BACKER's saves and Gabriel's cam edit (coordinator 12-20, queue audit option B; HELD behind GAB-CAM-EDIT): refusals re-validated with accept commands for the coordinator, a new mesh set under an explicit --mesh-id (never overwriting px2_2026-12-20), p2_sized re-pointed, every field export-all'd, both MidPlateV2 re-solved on the new slot, every TEMPORARY flag it owns removed; read and export only",
+   "spec": "run2/specs/CAD-RESYNC-1220.md; docs/cad/CAD-RESYNC.md; docs/handoffs/SEAR-BACKER.md; docs/handoffs/CAM-FLOOR.md; docs/handoffs/FE-PLATES-1219.md; docs/handoffs/HSS-FATIGUE.md; run2/lock/5_test_edits.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Held until Gabriel's cam edit after CAM-FLOOR (dep GAB-CAM-EDIT, cleared by the coordinator); stale list and pending list before; CAD read-back of every part in scope against SEAR-BACKER's record and the cam save; data/cad_sync/pending/2026-12-20_searbacker refusal (and any new one) re-validated per data/cad_sim_deps.json (BackerFlatHSS2x4 added there), accept and pending --close commands --by CAD-RESYNC-1220 written for the coordinator, never run.",
+    "New mesh set built with an explicit --mesh-id that does not exist yet (tools/cad_sync.py defaults to px2_<date> and must not overwrite px2_2026-12-20); viewer check; p2_sized re-pointed to it; python -m tools.fe export-all on the new set with every field's display-mesh self-check reported, none masked.",
+    "SliderBody_MidPlateV2 and MirrorSliderBody_MidPlateV2 re-solved through tools/fe on the new slot (FE-PLATES-1219's cases plus the HSS-flat stop cases, slot edge from HSS-FATIGUE's converged solve), two-density checked, registered in data/fe_fields/manifest.d/CAD-RESYNC-1220.json, old -> new peak and u; every TEMPORARY flag, note, tag or flag-asserting test form owned by CAD-RESYNC-1220 removed and listed; no new exemption.",
+    "python -m px2_twin.cad_stale --json lists only pinned or superseded rows, each with its reason; derived rows refreshed with their own read's hash; Gabriel's CAD inventory identical before and after; no guard, threshold or test loosened; listed tests pass; docs/handoffs/CAD-RESYNC-1220.md with a plain summary first and ## Decisions."
    ]
   }
  ]

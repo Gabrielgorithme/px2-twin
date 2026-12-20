@@ -140,11 +140,13 @@
      "reason": "Sharp unrounded fork-slot floor corner (CAD-D2): region max 245.3 -> 259.2 -> 263.3 MPa across h_fork 0.44 -> 0.22 -> 0.11 mm (sear_results.json fork_corner_singularity_study); a sharp inside corner is singular in theory, so it is not quoted as a stress."
     }
    ],
+   "hold_mesh_set": "px2_2026-12-17",
+   "hold_note": "TEMPORARY (TWIN-MESH-1220, coordinator 12-20 06:55 option (b) under Gabriel's 12-16 temporary-measures rule): on the 12-20 sear this field reads 251 MPa where its solve says 469 MPa, so it keeps its 12-17 export and p2_sized shows the sear uncoloured, listed stale. FE-SEAR-1219 re-solves it on the 12-20 sear and removes this key and hold_note",
    "allow_cad_mismatch": true,
-   "cad_mismatch_note": "made on the earlier sear: FE-TRIG solved the CAD-D2 3-plate sear; px2_2026-12-17 has SEAR-BUSH's reshaped, moved sear (rigid fit 2.78 deg, residual median 0.06 mm, up to 1.6 mm). TEMPORARY (LIMB-TWIN 12-18, coordinator (b) for the sear under Gabriel's 12-16 standing OK): SEAR-CAD re-solves it on the redesigned sear and removes this flag",
+   "cad_mismatch_note": "made on the earlier sear: FE-TRIG solved the CAD-D2 3-plate sear; px2_2026-12-20 has SEAR-CAD's 7075 sear with the flat stop lug (SEAR-BUSH reshaped and moved it, LIMB-TWIN best rigid fit 2.78 deg; 12-17 -> 12-20 best rigid fit is the identity, 0.007 deg / 0.02 mm, the lug added: 22 % of the surface > 0.1 mm off, up to 2.32 mm). TEMPORARY (LIMB-TWIN 12-18, coordinator (b) for the sear under Gabriel's 12-16 standing OK; kept by TWIN-MESH-1220): FE-SEAR-1219 re-solves it on the 12-20 sear and removes this flag",
    "accuracy": {
     "level": "approximate",
-    "note": "made on the earlier sear (FE-TRIG's CAD-D2 sear, before SEAR-BUSH reshaped and moved it); TEMPORARY until SEAR-CAD re-solves it on the redesigned sear"
+    "note": "made on the earlier sear (FE-TRIG's CAD-D2 sear, before SEAR-BUSH and SEAR-CAD reshaped it); TEMPORARY until FE-SEAR-1219 re-solves it on the 12-20 sear"
    },
    "rotate_B": {
     "R": [

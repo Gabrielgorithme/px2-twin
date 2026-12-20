@@ -1,5 +1,5 @@
 """TWIN-FE-PICK: the builds drawn on px2_2026-12-14 (p2_pick, p2_pick_strbal) show FE fields exported on that mesh set,
-the design build p2_sized keeps the main export (px2_2026-12-17), and a field is never shown on a mesh it was not
+the design build p2_sized keeps the main export (px2_2026-12-20 since TWIN-MESH-1220), and a field is never shown on a mesh it was not
 mapped onto (each variant carries its set's current px2.glb hash, checked at discovery)."""
 
 from __future__ import annotations
@@ -18,10 +18,12 @@ def _glb_sha(ms: str) -> str:
 
 def test_no_field_stale_on_p2_pick_that_is_fresh_on_p2_sized():
     pick, sized = discover_fe_fields(build="p2_pick"), discover_fe_fields(build="p2_sized")
-    assert pick["mesh_set"] == "px2_2026-12-14" and sized["mesh_set"] == "px2_2026-12-17"
+    assert pick["mesh_set"] == "px2_2026-12-14" and sized["mesh_set"] == "px2_2026-12-20"
     fresh_sized = {f["id"] for f in sized["fields"] if not f["stale"]}
     stale_pick = {f["id"] for f in pick["fields"] if f["stale"]}
-    assert len(fresh_sized) >= 91 and not (stale_pick & fresh_sized), sorted(stale_pick & fresh_sized)
+    # TEMPORARY (TWIN-MESH-1220, coordinator 12-20 06:55: option (b) under Gabriel's 12-16 temporary-measures rule; owner
+    # FE-SEAR-1219, which restores >= 91): the sear field stays on its 12-17 export, stale on p2_sized, so 90 of 91 are fresh.
+    assert len(fresh_sized) >= 90 and not (stale_pick & fresh_sized), sorted(stale_pick & fresh_sized)
     sha14 = _glb_sha("px2_2026-12-14")
     for f in pick["fields"]:
         assert f["glb_sha256"] == sha14 and f["mesh_set"] == "px2_2026-12-14", f["id"]

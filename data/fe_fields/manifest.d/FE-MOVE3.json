@@ -43,7 +43,7 @@
    "not_converged": [],
    "accuracy": {
     "level": "approximate",
-    "note": "Slow-slide check on the 12-17 shape (truth frames 38, 83, 107: bfbb24f6, 2c696b57, 138ddd30). At the rounded rear end of the front slot the colour can differ from the detailed check by up to 0.040 of the allowable, because the stress changes quickly over a fraction of a millimetre; the peak value agrees within 1.3 %. Beside the moved rear stop hole (-192.0, 22.4) the colour reads up to 0.056 high at latch/close (live 0.428 vs check 0.372); the peaks there agree within 5 %",
+    "note": "solved on the plate before pin D moved; TEMPORARY until FE-PLATES-1219 re-solves it. Slow-slide check on the 12-17 shape (truth frames 38, 83, 107: bfbb24f6, 2c696b57, 138ddd30). At the rounded rear end of the front slot the colour can differ from the detailed check by up to 0.040 of the allowable, because the stress changes quickly over a fraction of a millimetre; the peak value agrees within 1.3 %. Beside the moved rear stop hole (-192.0, 22.4) the colour reads up to 0.056 high at latch/close (live 0.428 vs check 0.372); the peaks there agree within 5 %",
     "region": {
      "center_B_mm": [
       -165.78,
@@ -55,7 +55,24 @@
    },
    "peak_to_nearest_vertex": "fe_node",
    "governing_peak_note": "cycle peak u 0.950 (262.1 MPa vs 6061-T6 Sy 276), margin 1.05, at the front slot's round rear end (-166.01, 11.24, 15.17), sample 94 (latch/close), stations on the 12-17 shape (moving_outplate_v3; 12-12 shape u 0.953, 263.0 MPa, CalculiX c2f3396323157938 converged +2.0 %, not re-run: the 12-17 change is 23 mm away at the rear holes); bound share 0.5. Rear stop (FE-COCK E40): 149.4 MPa, u 0.54, now next to STOPS-CAD's moved Ø3 stop hole (-192.0, 22.4), which the model holds (12-12 shape: 137.9 MPa at the rear slot flank)",
-   "accuracy_detail": "FE-MOVE3 slow-slide check on the 12-17 shape (LIMB-TWIN 12-18, docs/fe/fe_move/move3_check.py -> move3.json slow_slide; simulated). Frame 38 passes (far field 0.0008, peaks -2.2 % / -1.8 %). Frame 83 FAILS the far-field limit 0.03 at the same spot as on the 12-12 shape (0.0330 then): 0.0402, live u 0.614 vs truth 0.655 at (-165.58, 11.06, 14.99) frame B, the front slot's round rear end; far-field peaks -1.23 %, governing peak +0.13 %, corner +0.05 %. Frame 107 (latch/close) FAILS it at a new spot: 0.0558, live u 0.428 vs truth 0.372 at (-188.67, 11.61, 23.08), 1.9 mm from the edge of the stop hole STOPS-CAD moved to (-192.0, 22.4) R1.5, which both models hold (12-12: 0.0243 at (-193.97, 11.90, 9.94)); the live field is the higher (conservative); far-field peak +4.76 %, governing peak +3.13 % (within 5 %). The truth's plate x reaction is 34.56 N against 46.72 N applied (slider friction, as on 12-12: 34.62), so the held hole carries less in the truth. Limit 0.03 unchanged; same treatment as coordinator 12-13 23:10 decision (a) (approximate tag, not a relaxation)."
+   "accuracy_detail": "FE-MOVE3 slow-slide check on the 12-17 shape (LIMB-TWIN 12-18, docs/fe/fe_move/move3_check.py -> move3.json slow_slide; simulated). Frame 38 passes (far field 0.0008, peaks -2.2 % / -1.8 %). Frame 83 FAILS the far-field limit 0.03 at the same spot as on the 12-12 shape (0.0330 then): 0.0402, live u 0.614 vs truth 0.655 at (-165.58, 11.06, 14.99) frame B, the front slot's round rear end; far-field peaks -1.23 %, governing peak +0.13 %, corner +0.05 %. Frame 107 (latch/close) FAILS it at a new spot: 0.0558, live u 0.428 vs truth 0.372 at (-188.67, 11.61, 23.08), 1.9 mm from the edge of the stop hole STOPS-CAD moved to (-192.0, 22.4) R1.5, which both models hold (12-12: 0.0243 at (-193.97, 11.90, 9.94)); the live field is the higher (conservative); far-field peak +4.76 %, governing peak +3.13 % (within 5 %). The truth's plate x reaction is 34.56 N against 46.72 N applied (slider friction, as on 12-12: 34.62), so the held hole carries less in the truth. Limit 0.03 unchanged; same treatment as coordinator 12-13 23:10 decision (a) (approximate tag, not a relaxation).",
+   "allow_cad_mismatch": true,
+   "cad_mismatch_regions": [
+    {
+     "min_B": [
+      -212.5,
+      10.0,
+      10.0
+     ],
+     "max_B": [
+      -206.0,
+      13.0,
+      14.3
+     ],
+     "what": "pin D (sear-spring coil) hole moved 2.5 mm to B(-210.50, 12.25) (SEAR-CAD 12-19 edit 2); measured px2_2026-12-17 -> px2_2026-12-20 change box [-211.99, 10.5, 10.5]..[-206.51, 12.5, 13.74] + 0.5 mm"
+    }
+   ],
+   "cad_mismatch_note": "solved on the plate before pin D moved; TEMPORARY until FE-PLATES-1219 re-solves it. The 12-20 plate (CAD-RESYNC-1219, SEAR-CAD's edits) moved pin D 2.5 mm; the field's governing spot is 20.9 mm from that change, the solved mesh is 1.27 mm off the 12-20 plate only inside cad_mismatch_regions. TEMPORARY (TWIN-MESH-1220 under the coordinator's approval in its spec and Gabriel's 12-16 temporary-measures rule): FE-PLATES-1219 re-solves it on the 12-20 plate and removes this flag"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "about": "CAD-STALE (2026-12-19): every derived geometry file the studies or the twin load, with the CAD file(s) it was read from and each file's SHA-256 and mtime at extraction ('unknown' = no hash kept and the CAD was saved since: stale). Built by docs/cad/CAD-STALE/build_manifest.py; checked by python -m px2_twin.cad_stale. A task that re-extracts a file updates its row (hash at its read).",
  "scope": "Loaded files only. Snapshots under data/cad_snapshots/ that no code loads are dated change logs (data/cad_snapshots/classification.json says what each one is) and have no row.",
- "built": "2026-12-19; rows updated CAD-RESYNC-1219 2026-12-20",
+ "built": "2026-12-19; rows updated CAD-RESYNC-1219 2026-12-20; trigger-zone envelope SEAR-BACKER 2026-12-20",
  "rows": [
   {
    "derived": "docs/cad/CAD-D3/trigL_faces_after.json",
@@ -1500,7 +1500,7 @@
   },
   {
    "derived": "data/meshes/px2_2026-12-17",
-   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page)",
+   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page, until TWIN-MESH-1220)",
    "task": "LIMB-TWIN",
    "read_on": "2026-12-17T05:56",
    "sources": [
@@ -2211,7 +2211,7 @@
     "px2_twin/web/3d (p2_sized)",
     "tools/fe display maps"
    ],
-   "pinned": "kept on purpose (CAD-RESYNC-1219): p2_sized's set, the FE fields are baked on it (FE-LIMB, FE-MOVE2, FE-TRIG ...; tests/test_fe_pick.py, tests/test_fe_export.py name it); the CAD-current set is data/meshes/px2_2026-12-20; moving p2_sized onto it needs the fields re-baked (follow-up)"
+   "superseded_by": "data/meshes/px2_2026-12-20 (TWIN-MESH-1220, 2026-12-20: p2_sized moved onto the 12-20 set and every FE field re-mapped onto it from the FE cache; this set holds SEAR-BUSH's sear and the slider plates before pin D moved; kept, nothing reads it as a build)"
   },
   {
    "derived": "docs/fe/inputs/SliderBody_MidPlate2_frameB.step",
@@ -2701,6 +2701,60 @@
    ],
    "readers": [
     "docs/trigger_hw/hw_geom.py plates(), plate_material()"
+   ],
+   "superseded_by": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json"
+  },
+  {
+   "derived": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json",
+   "what": "frame plate, Tensioner and HandleLeft silhouettes seen along y in the trigger zone, frame B (= PX2 world, Load), clip x -245..-165 z -60..40",
+   "task": "SEAR-BACKER",
+   "read_on": "2026-12-20T10:36",
+   "sources": [
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "sha256": "a0e1f392c5ce0ba68bc23ed3e99233b23d92f303c429c699e31b19ce5a5042d9",
+     "mtime": "2026-12-20 10:15",
+     "basis": "hashed by SEAR-BACKER after its save (slot re-read from the saved Sketch19)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+     "sha256": "7e1ee89a4dfedcdebc848d1589c3978251809182a220ecbd850e90e1fc1a59c7",
+     "mtime": "2026-12-20 10:15",
+     "basis": "hashed by SEAR-BACKER after its save (slot re-read from the saved Sketch19)"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "sha256": "251704561b55c373d37b77767e6fb2d4ef9cca70f41d2b6c02a7d9b6785e47b5",
+     "mtime": "2026-12-19 21:06",
+     "basis": "unchanged since CAD-STALE's read (same SHA-256)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+     "sha256": "6c4ec3a2e184cb1477fc31800b4b06e3d963eb9a6103455d697e1baf3130a44c",
+     "mtime": "2026-12-19 21:08",
+     "basis": "unchanged since CAD-STALE's read (same SHA-256)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "sha256": "075964e105999b384c1d8dd4f23d8cbcac406187519f638c86aa2bf372c03e17",
+     "mtime": "2026-12-19 21:06",
+     "basis": "unchanged since CAD-STALE's read (same SHA-256)"
+    },
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "c86d93defaced891b35fd52d4d7ac66c48df14e58397eb171a573972e2f520ed",
+     "mtime": "2026-12-14 21:04",
+     "basis": "unchanged since CAD-STALE's read (same SHA-256)"
+    },
+    {
+     "cad": "Components/HandleLeft.SLDPRT",
+     "sha256": "24df2a2373f20e917998ab50c82c91657a3259c7d008c4e1fecc2360716763d7",
+     "mtime": "2026-12-12 19:02",
+     "basis": "unchanged since CAD-STALE's read (same SHA-256)"
+    }
+   ],
+   "readers": [
+    "docs/trigger_hw/hw_geom.py plates(), plate_material()"
    ]
   },
   {
@@ -2739,7 +2793,7 @@
   },
   {
    "derived": "data/meshes/px2_2026-12-20",
-   "what": "3D mesh set and part map from the guard-PASS 12-20 read (STEP PX2_2026-12-20); not yet a build's set (see the 12-17 row)",
+   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page) from the guard-PASS 12-20 read (STEP PX2_2026-12-20)",
    "task": "CAD-RESYNC-1219",
    "read_on": "2026-12-20T02:41",
    "sources": [
@@ -3453,7 +3507,8 @@
     }
    ],
    "readers": [
-    "px2_twin/web/3d (selectable by ?mesh=px2_2026-12-20)"
+    "px2_twin/web/3d (p2_sized)",
+    "tools/fe display maps"
    ]
   },
   {
