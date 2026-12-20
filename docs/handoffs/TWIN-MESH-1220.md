@@ -278,11 +278,9 @@ Every line FE-SEAR-1219 removes once it re-solves the sear on the 12-20 CAD and 
   `docs/cards/TWIN-MESH-1220_sear.png` (the card the decision answered). Scripts used (not committed, `scratch/twm/`): `classify.py`, `classify2.py`,
   `export_each.py` (export_all one entry at a time), `collect.py`, `viewer_check.py`, `sear_fit.py`.
 
-## Tests (12-20 06:00-06:43, one pytest at a time)
-- Pass: `tests/test_line_endings.py`, `tests/test_fe_export.py`, `tests/test_fe_pick.py`, `tests/test_fe_dmesh.py` (incl. the
-  slow idempotency export), `tests/test_cad_stale.py`; `px2_twin/web/3d/test_view_mesh.py -m "not slow"` 4 passed;
-  `tests/test_fe_move.py -m "not slow"` passed (MAINRED pins unchanged); `test_perf.py -k "not harness"` passed.
-- **Fails: `tests/test_fe_trig.py::test_fe_fields_manifest_and_exported_v11`**, line 220, the sear's
-  `peak_value_within_5pct` (-46.4 %): the open question above.
-- Not finished: `test_view_mesh.py::test_view_mesh_browser` (browser, `build=p2_pick`, which this branch does not touch) was still
-  waiting after 33 min on a busy PC and was stopped to stay in the budget; the orchestrator's run decides it.
+## Tests (12-20 06:57-07:51, after option (b), one pytest at a time)
+- Pass: `tests/test_line_endings.py` 4, `tests/test_fe_export.py` 97, `tests/test_fe_pick.py` 2, `tests/test_fe_trig.py` 7,
+  `tests/test_cad_stale.py` 8, `tests/test_fe_dmesh.py` 4 (incl. the slow idempotency export), `px2_twin/web/3d/test_view_mesh.py`
+  5 (incl. the browser test). The sear's three 12-17 files are unchanged after every run (export-all skips them: held).
+- Earlier run (06:00-06:43, before option (b)): `tests/test_fe_move.py -m "not slow"` passed (MAINRED pins unchanged),
+  `test_perf.py -k "not harness"` passed.
