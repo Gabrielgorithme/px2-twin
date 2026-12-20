@@ -105,7 +105,8 @@ def case(shot: str, h_edge: float, variant: str = "dog") -> dict:
 # over the session and Winder memory; 0.16 / 0.08 is the same halving with 0.08 already solved.
 CASES = {"s600_h080": ("600", 0.08), "s600_h160": ("600", 0.16), "s408_h080": ("408", 0.08),
          "s600_h040": ("600", 0.04), "s408_h040": ("408", 0.04),
-         "tb600_h080": ("600", 0.08, "tb")}   # candidate fix, T-bone reliefs (Decision 9), estimate
+         "tb600_h080": ("600", 0.08, "tb"),   # candidate fix, T-bone reliefs (Decision 9), estimate
+         "tb408_h080": ("408", 0.08, "tb")}   # SLOT-TBONE: the 408 N T-bone solve on the saved Sketch19 (Gabriel 12-20 ~17:50)
 
 
 def side_post(res, shot: str) -> dict:
