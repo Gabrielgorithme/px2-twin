@@ -15,7 +15,7 @@ import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
 import { FEMeshView } from "./fe_mesh.js"; // VIEW-MESH
 import { LimbRootView } from "./fe_limb_root.js"; // LIMB-ROOT-TWIN
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
-import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH, v1Frame } from "./cycle.js";
+import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH, v1Frame, kinematicOnly } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
 import { limbCrownOffset } from "./animate.js"; // MAINRED-ANIM: the limb check follows CAD-TOUCH's drawn offset
@@ -1390,8 +1390,9 @@ function renderBands() {
       z.dataset.seg = `${b.key}.${g.name}`;
       z.style.left = `${g.u0 * 100}%`;
       z.style.width = `${(g.u1 - g.u0) * 100}%`;
-      z.title = `${b.key}.${g.name}: no simulation. ${g.description}`;
-      z.textContent = "no simulation";
+      const kin = kinematicOnly(b.key, g.name);
+      z.title = `${b.key}.${g.name}: ${kin || "no simulation"}. ${g.description}`;
+      z.textContent = kin || "no simulation";
       bar.appendChild(z);
     }
   }
@@ -1735,8 +1736,10 @@ function renderReadoutV1(band, frame) {
     fs.push(`<span class="sc vo" data-f="${f.key}" title="${esc(`${f.reason}. ${f.note}`)}"><i>${f.key}</i> <b class="v">${fmtV(f.N, "N")}</b> ${provChip(f.prov)}${notSim(f.basis)} <span class="muted">(no arrow: value only)</span></span>`);
   }
   const sims = frame.sources.map((x) => `<span class="mono">${x}</span> ${auditBadge(c, x)}`).join(" ");
+  const kin = frame.simulated ? null : kinematicOnly(frame.phase ?? frame.key, frame.segment);
   const nos = frame.simulated
     ? ""
+    : kin ? ` <span class="badge warn">${kin}</span> <span class="muted">no load model: motion from the mechanism geometry; ${esc(frame.basis_note)}</span>`
     : ` <span class="badge warn">no simulation</span> <span class="badge assumed">ASSUMED · not simulated</span> <span class="muted">${esc(frame.basis_note)}</span>`;
   const bases = [...Object.values(frame.polyBasis), ...Object.values(frame.pointBasis), ...Object.values(frame.scalars).map((x) => x.basis), ...frame.forces.map((f) => f.basis)];
   const dn = [];
@@ -2342,13 +2345,13 @@ async function selftestV1(res) {
     differ.every((k) => r1.scalars[k].value === A.scalars[k].value && r2.scalars[k].value === B.scalars[k].value) &&
     blend1 > 0.3 && blend1 < 0.5 && nock1 > Math.min(nockA, nockB) && nock1 < Math.max(nockA, nockB);
 
-  // 3. unsimulated segments say "no simulation", on the read-out and on the timeline
+  // 3. unsimulated segments say "no simulation" (or "unloaded, kinematic only"), on the read-out and on the timeline
   v.nosim = P.segments.filter((g) => !g.simulated).map((g) => {
     const i = fr.findIndex((f) => f.phase === g.phase && f.segment === g.name);
     setSample(i);
     const t = $("tl-readout").innerText;
     const z = document.querySelector(`#tl-bands .nosim-seg[data-seg="${g.phase}.${g.name}"]`);
-    return { seg: `${g.phase}.${g.name}`, i, says: /no simulation/.test(t), chips_simulated: $("tl-readout").querySelectorAll(".prov-simulated").length, band: !!z && /no simulation/.test(z.textContent) };
+    return { seg: `${g.phase}.${g.name}`, i, says: /no simulation|kinematic only/.test(t), chips_simulated: $("tl-readout").querySelectorAll(".prov-simulated").length, band: !!z && /no simulation|kinematic only/.test(z.textContent) };
   });
   v.nosim_ok = v.nosim.length >= 3 && v.nosim.every((x) => x.i >= 0 && x.says && x.chips_simulated === 0 && x.band);
   setSample(drawI[5]);

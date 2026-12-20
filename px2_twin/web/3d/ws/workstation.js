@@ -11,6 +11,7 @@ import { renderEnergy, renderMatrix, markShotEstimate } from "./panels.js";
 import { Record } from "./record.js";
 import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND, EFFORT_BANDS } from "../effort.js";
 import { stringRun } from "../animate.js";
+import { kinematicOnly } from "../cycle.js";
 import { decorateLegend } from "../fe_accuracy.js"; // VIEW-BLACK
 
 const params = new URLSearchParams(location.search);
@@ -88,7 +89,7 @@ function thresholds() {
 // ------------------------------------------------------------------ strip: time-stacked traces sharing the timeline
 function bandsOf(P) {
   // TWIN-RING: the ring-down past BAL-03's audited end gets its own band label
-  return (P.segments || []).map((s) => ({ x0: s.u0, x1: s.u1, label: s.simulated ? (s.name === "ring_down" ? "ring-down" : PHASE_LABEL[s.phase] || s.phase) : "no sim", unsim: !s.simulated }))
+  return (P.segments || []).map((s) => ({ x0: s.u0, x1: s.u1, label: s.simulated ? (s.name === "ring_down" ? "ring-down" : PHASE_LABEL[s.phase] || s.phase) : kinematicOnly(s.phase, s.name) ? "kinematic" : "no sim", unsim: !s.simulated }))
     .reduce((a, b) => {
       const last = a[a.length - 1];
       if (last && last.label === b.label && last.unsim === b.unsim) last.x1 = b.x1;
@@ -432,7 +433,7 @@ function renderReadouts(i) {
   if (!el || i === null) return;
   const s = W.P.samples[i];
   el.innerHTML = RO.map(([k, lab]) => {
-    if (k === "phase") return `<div class="ro ph"><span class="k">${lab}</span><span class="v">${PHASE_LABEL[s.phase] || s.phase}</span><span class="u">${s.simulated ? "simulated" : "not simulated"}</span></div>`;
+    if (k === "phase") return `<div class="ro ph"><span class="k">${lab}</span><span class="v">${PHASE_LABEL[s.phase] || s.phase}</span><span class="u">${s.simulated ? "simulated" : kinematicOnly(s.phase, s.segment) || "not simulated"}</span></div>`;
     const r = sampleValue(W.P, i, k);
     let val = r ? r.value : null;
     let unit = CHANNELS[k][2];
