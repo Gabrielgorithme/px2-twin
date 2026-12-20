@@ -21,9 +21,7 @@ def test_no_field_stale_on_p2_pick_that_is_fresh_on_p2_sized():
     assert pick["mesh_set"] == "px2_2026-12-14" and sized["mesh_set"] == "px2_2026-12-20"
     fresh_sized = {f["id"] for f in sized["fields"] if not f["stale"]}
     stale_pick = {f["id"] for f in pick["fields"] if f["stale"]}
-    # TEMPORARY (TWIN-MESH-1220, coordinator 12-20 06:55: option (b) under Gabriel's 12-16 temporary-measures rule; owner
-    # FE-SEAR-1219, which restores >= 91): the sear field stays on its 12-17 export, stale on p2_sized, so 90 of 91 are fresh.
-    assert len(fresh_sized) >= 90 and not (stale_pick & fresh_sized), sorted(stale_pick & fresh_sized)
+    assert len(fresh_sized) >= 91 and not (stale_pick & fresh_sized), sorted(stale_pick & fresh_sized)
     sha14 = _glb_sha("px2_2026-12-14")
     for f in pick["fields"]:
         assert f["glb_sha256"] == sha14 and f["mesh_set"] == "px2_2026-12-14", f["id"]
@@ -43,7 +41,8 @@ def test_variant_needs_the_active_mesh_hash_and_keeps_its_own_accuracy(tmp_path)
     (f,) = cat["fields"]
     # 12-14 sear = the sear FE-TRIG solved: no "made on the earlier sear" tag there (that tag is p2_sized's)
     assert f["stale"] is False and "accuracy" not in f and f["fe_key"].startswith("5a451636")
-    assert "accuracy" in discover_fe_fields(build="p2_sized", base_dir=FE_FIELDS_DIR)["parts"]["Sear#1"][0]
+    # FE-SEAR-1219 re-solved the sear on the 12-20 CAD and removed p2_sized's TEMPORARY "made on the earlier sear" tag
+    assert "accuracy" not in discover_fe_fields(build="p2_sized", base_dir=FE_FIELDS_DIR)["parts"]["Sear#1"][0]
     vj = dst / "px2_2026-12-14" / "L2_latched_600N_mu030_4140.json"
     meta = json.loads(vj.read_text(encoding="utf-8"))
     meta["glb_sha256"] = "0" * 64

@@ -49,10 +49,6 @@ def test_every_manifest_target_has_a_non_stale_field(entry, part, name):
     # TWIN-MESH (Decision 15): "twin_part" is the twin node of a renumbered occurrence; the folder keeps the solve name
     node = entry.get("twin_part", part) if part == entry["part"] else part
     assert meta["version"] == "1.1" and meta["part"] == node
-    if entry.get("hold_mesh_set"):  # TEMPORARY (TWIN-MESH-1220, coordinator 12-20 06:55 option (b); owner FE-SEAR-1219 removes it)
-        assert part == "Sear#1" and "FE-SEAR-1219" in entry["hold_note"]  # only the sear is held, stale on purpose
-        assert meta["mesh_set"] == entry["hold_mesh_set"] != ms["id"] and meta["fe_key"] == entry["fe_key"]
-        return
     assert meta["mesh_set"] == ms["id"] and meta["glb_sha256"] == ms["glb_sha256"], "stale: mapped on another GLB"
     assert meta["load_case"] == entry["load_case"]
     if not entry.get("beam_field"):
