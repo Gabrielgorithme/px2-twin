@@ -181,9 +181,17 @@ def _pose_table(xs, rows, frames, lever, src, against) -> dict[str, Any]:
 def _ho_rows(table: dict[str, Any], xs_rear: np.ndarray, hx: float) -> list[dict[str, Any]]:
     from px2_twin.core import string_handover as SH
 
+    # a node at a transition reads that pose itself: the build stores pose x rounded to 1e-9 mm and the transition
+    # at full precision, so x + hx can fall 1e-10 mm past the pose into the next range (p2_pick 12-20: the carriage
+    # table's last node read the turning stretch, nut torque -3.7e-6 N*mm instead of the pose's 0)
+    px = np.array([p["carriage_x_B"] for p in table["poses"]])
     out = []
     for x in xs_rear:
-        r = SH.at(table, float(x) + hx)
+        xq = float(x) + hx
+        j = int(np.argmin(np.abs(px - xq)))
+        if abs(px[j] - xq) <= 1e-6:
+            xq = float(px[j])
+        r = SH.at(table, xq)
         out.append({c: float(r[c]) for c in HO_COLS})
     return out
 
@@ -345,12 +353,15 @@ def build_latch(raw: dict[str, Any]) -> dict[str, Any]:
     hx = float(ho["hx"])
     tr = {k: float(v) - hx for k, v in ho["transitions"].items()}
     poses = ho["poses"]
-    bad = [p for p in poses if p["phase"] == "nut" and p["carriage_x_B"] - hx < tr["teeth_release_x_B"] - 1e-9]
+    bad = [p for p in poses if _defective_pose(p, hx, tr)]
     fixed = None
     if bad:
-        # STR-HAND sweep defect: the pose AT the nut landing comes out as the latched nut-only state (F_carriage 0,
-        # F_nut 363.4) between carriage-held poses; the model's own solve there (a fresh HandoverModel.pose) is
-        # carriage+nut with the carriage still holding the string. The pack uses the fresh solve and says so.
+        # STR-HAND sweep defect: the pose AT the nut landing is not the carriage+nut phase's own state. On p2_sized it
+        # comes out as the latched nut-only state (F_carriage 0, F_nut 363.4) between carriage-held poses; on p2_pick
+        # (12-20) as the turning state (nut free: nut torque 0, where the phase's own solve gives -249 N*mm, a
+        # spurious kink the 0.025 mm grid cannot resolve). The model's own solve 1e-4 mm into the phase (a fresh
+        # HandoverModel.pose) is carriage+nut with the carriage still holding the string. The pack uses the fresh
+        # solve and says so.
         fixed = _fresh_handover_poses(inp, [p["carriage_x_B"] - hx for p in bad], ho)
         poses = [fixed.get(round(p["carriage_x_B"] - hx, 9), p) for p in poses]
     ho_fixed = {**ho, "poses": poses}
@@ -524,6 +535,15 @@ def build_latch(raw: dict[str, Any]) -> dict[str, Any]:
         "bake_s": round(raw["t_s"], 2),
     }
     return {"manifest": manifest, "tables": tables}
+
+
+def _defective_pose(p: dict[str, Any], hx: float, tr: dict[str, float]) -> bool:
+    """A build hand-over pose inside the carriage+nut phase that is not that phase's state: a nut-only pose before the
+    teeth release, or the pose AT the nut landing (the phase's first pose) carrying another phase's numbers."""
+    x = p["carriage_x_B"] - hx
+    if p["phase"] == "nut" and x < tr["teeth_release_x_B"] - 1e-9:
+        return True
+    return abs(x - tr["nut_on_sear_x_B"]) <= 1e-6 and p["phase"] != "carriage+nut"
 
 
 def _fresh_handover_poses(inp: dict[str, Any], rear_xs: list[float], ho: dict[str, Any]) -> dict[float, dict]:
