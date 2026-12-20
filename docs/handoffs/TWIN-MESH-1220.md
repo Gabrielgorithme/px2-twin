@@ -270,10 +270,20 @@ Every line FE-SEAR-1219 removes once it re-solves the sear on the 12-20 CAD and 
    implies. The branch is limited to an entry with `hold_mesh_set` (only the sear) and asserts the held state, so every other
    field keeps the full freshness check.
 6. **Outline files regenerated** for 12-20 by their builders (the viewer reads `twin/*_<mesh>.json` per set).
+8. **Merge fix (12-20 09:21 attempt): two tests outside the targeted list pinned to the right set, no threshold touched.**
+   `tests/test_fe_cam.py::test_geometry_and_mirror_verified` compares FE-CAM's recorded GLB hash with p2_sized's set: FE-CAM's
+   geometry/mirror check (`docs/fe/cam/cam_geom.py`, no solve) re-run on px2_2026-12-20 and written into
+   `docs/fe/cam/results.json`, as FE-1212, TWIN-MESH and LIMB-TWIN did at each set change; only `glb_mesh_set` and
+   `glb_sha256` changed, every geometry and mirror number is identical (cams unchanged, class table).
+   `tests/test_fe_superposition.py::test_export_real_study_two_half_bases` maps the MidPlateV2 solve 37470a4b, which was solved
+   before pin D moved, with the full display-mesh check: it now maps onto px2_2026-12-17 (`mesh_set=`), the set the solve was
+   made on, as `tests/test_fe_dmesh.py`'s fixtures already do. The test checks superposition, not geometry; the 12-20 plate's
+   mismatch stays covered by the flag-asserting form in `test_fe_dmesh.py` until FE-PLATES-1219. Alternative: a region-limited
+   check in that test too (a second exemption for a test that is not about the plate): rejected.
 
 ## Files
 - `px2_twin/web/3d/meshes/index.json`, `data/fe_fields/**` (91 field metas, f16, dmesh, bc, `fe_mesh.json`),
-  `data/fe_fields/manifest.d/FE-TRIG.json`, `FE-MOVE.json`, `FE-MOVE3.json`, `tools/fe/twin.py`, `data/cad_sync/derived.json`,
+  `data/fe_fields/manifest.d/FE-TRIG.json`, `FE-MOVE.json`, `FE-MOVE3.json`, `tools/fe/twin.py`, `data/cad_sync/derived.json`, `docs/fe/cam/results.json` (geometry check's set/hash),
   `px2_twin/web/3d/twin/cam_outline_px2_2026-12-20.json`, `slider_outlines_px2_2026-12-20.json`, tests named above,
   `docs/cards/TWIN-MESH-1220_sear.png` (the card the decision answered). Scripts used (not committed, `scratch/twm/`): `classify.py`, `classify2.py`,
   `export_each.py` (export_all one entry at a time), `collect.py`, `viewer_check.py`, `sear_fit.py`.
