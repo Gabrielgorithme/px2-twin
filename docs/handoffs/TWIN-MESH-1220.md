@@ -294,3 +294,7 @@ Every line FE-SEAR-1219 removes once it re-solves the sear on the 12-20 CAD and 
   5 (incl. the browser test). The sear's three 12-17 files are unchanged after every run (export-all skips them: held).
 - Earlier run (06:00-06:43, before option (b)): `tests/test_fe_move.py -m "not slow"` passed (MAINRED pins unchanged),
   `test_perf.py -k "not harness"` passed.
+- Merge-fix run (12-20 09:40-10:58, one pytest at a time): `tests/test_fe_cam.py`, `tests/test_fe_superposition.py`,
+  `tests/test_fe_move.py` 25 passed (the merge shard's two failures fixed); targeted list: line_endings 4, fe_export 97
+  (shown as one dot line), fe_pick 2, fe_dmesh 4, fe_trig 7, cad_stale 8 pass; `test_view_mesh.py` browser test timed out
+  once while the shared browser lock was queued by other agents, then passed alone (5 passed).
