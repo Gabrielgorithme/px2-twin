@@ -1,0 +1,157 @@
+{
+ "cases": {
+  "secant200_600": {
+   "name": "searmargin_hss2x4_secant200_600",
+   "key": "82eac70acb655e4d",
+   "F_N": 1140.9,
+   "limit_bar_MPa": 1300.0,
+   "limit_plate_MPa": 460.0,
+   "n_nodes": 170773,
+   "peak_vm_MPa": 923.65,
+   "peak_at_B": [
+    -206.778,
+    -0.554,
+    11.677
+   ],
+   "u_bar": 0.7105,
+   "converged": true,
+   "change_pct": -0.09295787760180924,
+   "convergence": "-0.1 % from local h 0.12 to 0.06 mm -> converged",
+   "peaks_by_pass": [
+    {
+     "vm": 923.2015128131126,
+     "at": [
+      -206.7779083251953,
+      -0.49303950340100133,
+      11.676653861999512
+     ],
+     "nodes": 164902
+    },
+    {
+     "vm": 924.5050054933342,
+     "at": [
+      -206.7779083251953,
+      -0.49510400172955116,
+      11.676653861999512
+     ],
+     "nodes": 166239
+    },
+    {
+     "vm": 923.646403400188,
+     "at": [
+      -206.7779083251953,
+      -0.5539094947070846,
+      11.676653861999512
+     ],
+     "nodes": 170773
+    }
+   ],
+   "unmasked_peak": {
+    "node": 754,
+    "at": [
+     -206.7779083251953,
+     -0.5539094947070846,
+     11.676653861999512
+    ],
+    "vm": 923.646403400188,
+    "u": 0.71049723338476,
+    "body": 0,
+    "in_peak_in": true,
+    "dist_to_clamp_mm": 7.5292010377819985,
+    "dist_to_contact_mm": 4.945074789420239,
+    "exceeds_peak_in": false
+   },
+   "reaction_audit": {
+    "applied_N": [
+     -873.9293999999996,
+     0.0,
+     -733.5986999999994
+    ],
+    "applied_mag_N": 1141.0169362573233,
+    "ref_load_N": 1141.0169362573233,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     873.9294,
+     -4.517775e-13,
+     733.5987
+    ],
+    "total_reaction_mag_N": 1141.016936257324,
+    "equilibrium_residual_N": [
+     3.410605131648481e-13,
+     -4.517775e-13,
+     5.684341886080801e-13
+    ],
+    "equilibrium_error_N": 8.022110756683967e-13,
+    "equilibrium_error_pct": 7.030667557834401e-14,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1493,
+      "stabilizer": false,
+      "force_N": [
+       873.9294,
+       2.805631,
+       733.5987
+      ],
+      "mag_N": 1141.020385616032,
+      "pct_of_applied": 100.00030230565376
+     },
+     "FIX1": {
+      "index": 1,
+      "label": null,
+      "dofs": "y",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       -1.074973e-13,
+       -2.805631,
+       -1.483397e-13
+      ],
+      "mag_N": 2.805631,
+      "pct_of_applied": 0.2458886376571076
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [],
+   "body_peaks": {
+    "bar": {
+     "vm_MPa": 923.6,
+     "at_B": [
+      -206.778,
+      -0.554,
+      11.677
+     ]
+    },
+    "plate_plus": {
+     "vm_MPa": 1185.7,
+     "at_B": [
+      -206.052,
+      5.7,
+      11.487
+     ]
+    },
+    "plate_minus": {
+     "vm_MPa": 1378.1,
+     "at_B": [
+      -206.052,
+      -5.7,
+      11.487
+     ]
+    },
+    "bar_midspan_abs_y_le_4.5": {
+     "vm_MPa": 923.6,
+     "at_B": [
+      -206.778,
+      -0.554,
+      11.677
+     ]
+    }
+   }
+  }
+ },
+ "_source": "FE-PLATES-1219 backer.py / backer_geom.py at commit 55704412 (branch run2/FE-PLATES-1219), adapted"
+}
