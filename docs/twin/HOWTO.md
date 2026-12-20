@@ -73,12 +73,45 @@ What the markers mean (click or tap one for the explanation; nothing else is wri
 - The gauges at the lever's grip and at the trigger: the hand or finger force now (live model), the sims'
   quasi-static value at that angle, and the limit; "virtual hand" (assumed) explains how the part follows you.
 
+How far Play is from the full sims (TOY-ACC)
+
+- **accuracy** in the strip opens the accuracy card. For the state on screen it lists:
+  - each model in use (table, reduced model, replay or assumption);
+  - its source sim and version, and whether that sim was audited;
+  - its tested bounds (T-grid, T-step, reduced against full; T-port is "not recorded in the pack": the toy tests check it);
+  - the integrator and its step;
+  - whether the state is inside the model's valid range;
+  - the physics time per frame on this device;
+  - the live energy ledger with its residual.
+
+  The lever and trigger entries say in words what the assumed inertias change: held values come from the sims'
+  statics; the inertias only change the speed. Everything in the card is read from the packs' manifests or the live
+  state. Escape or a click outside closes it.
+- Each assumption active now has one quiet marker at its place:
+  - virtual hand;
+  - stop not modelled;
+  - unloaded lever;
+  - latch kinematic rule;
+  - friction-held band;
+  - release replay not coupled;
+  - dry-fire settle;
+  - lever-chain stress not direction-true;
+  - BAL-03 upper estimate.
+
+  Click a marker for its explanation.
+- `PX2V.toy.readouts()` lists every number Play shows (strip, gauges, HUD, effort, FE) with its value, unit,
+  provenance (simulated or assumed; nothing in Play is measured), basis and source.
+- How far Play is from the timeline, sample by sample, with each difference and its cause: `docs/handoffs/TOY-ACC.md`.
+  The proof is `test_toy_accuracy.py`: it walks Play through the whole cycle with `toy/agree_walk.js` and fails on any
+  difference that is not in that table.
+
 Tests (from the repository root, one at a time; they use the session server of `px2_twin/web/3d/conftest.py`):
 
 ```
 python -m pytest -q px2_twin/web/3d/test_toy_polish.py     # touch, phone layout, keys, hint, session replay, link, haptic
 python -m pytest -q px2_twin/web/3d/test_toy_shell.py px2_twin/web/3d/test_toy_lever.py px2_twin/web/3d/test_toy_latch.py
 python -m pytest -q px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_toy_shot.py px2_twin/web/3d/test_toy_loads.py
+python -m pytest -q px2_twin/web/3d/test_toy_accuracy.py   # accuracy card, markers, read-outs, agreement walk
 ```
 
 ## After a CAD change: the mesh set and the part map
