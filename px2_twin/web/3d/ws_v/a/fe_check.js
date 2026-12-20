@@ -1128,7 +1128,9 @@ export async function runFeCheck() {
 
   // Legend checks in baked mode
   const contourEl = document.getElementById("ws-contour");
-  const contourTxt = contourEl?.innerText || "";
+  // textContent, not innerText: the case/allowable/status line (.cmax) is in the legend's DOM but not drawn since
+  // 53c1a592 (Gabriel 12-20 ~17:25, overlaps at 1920x1080: that long line ran over the model; it shows in Inspect)
+  const contourTxt = contourEl?.textContent || "";
   const peakEl = contourEl?.querySelector(".fe-peak-u");
   const shownPeakU = peakEl?.textContent?.trim();
   const shownPeakExact = peakEl?.dataset?.u ? Number(peakEl.dataset.u) : null;
