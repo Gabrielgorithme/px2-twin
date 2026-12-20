@@ -1,5 +1,5 @@
 """CAM-FLOOR: the cam's floor end, today's LeftCam (FE-1212 trial 18, Gabriel's file sha d5ce3f0b) against the ramped
-floor end (CAD trial on a Winder copy: R0.2 step foot -> R0.5 foot + 30 deg ramp, `Cut_FloorRamp_R05`), same model, same
+floor end (CAD trial on a Winder copy: R0.2 step foot -> 30 deg ramp + R0.5 foot, `Cut_FloorRamp_R05`), same model, same
 loads, same mesh recipe.
 
 Model: CAM-H1-OVAL's (FE-1212's cam model, docs/fe/fe1212/run_cam1212.py: FE-CAM's full wrapped string + cable loads,
@@ -8,7 +8,8 @@ frictionless pin, 7075-T6, linear, C3D10). Loads (simulated), the same two bases
   dry:  DRY-LOADS b E35 EA 222.5 true peak, Tp 1389.96 / Ts 2749.17 / axle 3588.54 N.
 Mesh, identical for both shapes: a graded box of h H_BOX round the floor end, the R4.5 window corner and the floor/lobe
 R0.5 (part x -2.6..-0.5, y 14.2..17.2, z -0.7..1.2), coarse elsewhere. Two densities: pass 0 (the box) and pass 1
-(+ balls r R_BALL, h H_BALL at each pass-0 spot); tools/fe check_convergence at every spot.
+(+ balls r R_BALL, h H_BALL at each pass-0 spot); with PX2_PASS2=1 a pass 2 (+ balls r 0.1, h 0.0125 at each
+pass-1 spot). tools/fe check_convergence at every spot, pass 0 -> 1 and pass 1 -> 2.
 
   python docs/cam_floor/run_fe.py [shot|dry|all] [today,ramp]     (Winder; results in docs/cam_floor/fe_results.json)
 """
@@ -42,7 +43,10 @@ WHERE = os.environ.get("PX2_FE_WHERE", "winder")
 GEOM = "docs.fe.fe1212.cam1212_geom:build_leftcam1212_B"
 SHAPES = {
     "today": dict(step="docs/fe/inputs/LeftCam_2026-12-12_trial18.step"),
-    "ramp": dict(step="docs/fe/inputs/LeftCam_FLOOR_ramp30.step"),
+    # first trial (rejected on pass 0, see the handoff): ramp cut back into the 0.6 floor, foot at today's step
+    "ramp_v1": dict(step="docs/fe/inputs/LeftCam_FLOOR_ramp30.step"),
+    # the shape kept: today's 0.6 floor end unchanged, 30 deg ramp down + R0.5 foot, drop pocket 0.480 mm shorter
+    "ramp": dict(step="docs/fe/inputs/LeftCam_FLOOR_rampdown.step"),
 }
 LOADS = {
     "shot": ("shot_154gr_E35_p2_sized", dict(Tp_N=652.0011340348245, Ts_N=1403.9984819227923, axle_sim_N=1798.4764849188084)),
@@ -50,6 +54,8 @@ LOADS = {
 }
 H_BOX = float(os.environ.get("PX2_HBOX", "0.06"))
 R_BALL, H_BALL = 0.2, float(os.environ.get("PX2_HBALL", "0.025"))
+R_BALL2, H_BALL2 = 0.1, 0.0125
+PASS2 = os.environ.get("PX2_PASS2") == "1"
 SY = 503.0
 # wall frame of the floor end (part): O = the drop step's foot on the lobe wall (Sketch_FloorDrop corner), T along the
 # lobe wall toward the track start P0, S square to it toward the window
@@ -153,23 +159,42 @@ def run(shape: str, tag: str) -> dict:
     s1 = spots(r1)
     print(time.strftime("%H:%M:%S"), f"[{shape} {tag}] p1 {r1['key']} n {r1['n_nodes']} "
           + ", ".join(f"{k} {v['vm_MPa']}" for k, v in s1.items()), flush=True)
-    conv = {}
-    for k in NAMES + ["zone_any", "part_max"]:
-        if k not in s1:
-            continue
-        try:
-            cc = fe.check_convergence(r0, r1, at=s1[k]["at_B"], radius_mm=0.3, spot_radius_mm=0.1)
-            conv[k] = dict(converged=bool(cc["converged"]), change_pct=round(cc["change_pct"], 3),
-                           vm_coarse_MPa=round(cc["vm_coarse_MPa"], 2), vm_fine_MPa=round(cc["vm_fine_MPa"], 2),
-                           h_local_mm=[round(cc["coarse_local"]["edge_at_peak_mm"], 4),
-                                       round(cc["fine_local"]["edge_at_peak_mm"], 4)])
-        except fe.FEError as e:
-            conv[k] = dict(converged=False, error=str(e))
-    eq = C.check_equilibrium(r1, tf, lc, c1["loads"], fix_mode="frictionless_pin")
+    def conv_of(ra, rb, sb):
+        conv = {}
+        for k in NAMES + ["zone_any", "part_max"]:
+            if k not in sb:
+                continue
+            try:
+                cc = fe.check_convergence(ra, rb, at=sb[k]["at_B"], radius_mm=0.3, spot_radius_mm=0.1)
+                conv[k] = dict(converged=bool(cc["converged"]), change_pct=round(cc["change_pct"], 3),
+                               vm_coarse_MPa=round(cc["vm_coarse_MPa"], 2), vm_fine_MPa=round(cc["vm_fine_MPa"], 2),
+                               h_local_mm=[round(cc["coarse_local"]["edge_at_peak_mm"], 4),
+                                           round(cc["fine_local"]["edge_at_peak_mm"], 4)])
+            except fe.FEError as e:
+                conv[k] = dict(converged=False, error=str(e))
+        return conv
+
+    conv01 = conv_of(r0, r1, s1)
+    extra = {}
+    rl, cl = r1, c1
+    if PASS2:
+        k2 = [k for k in NAMES if k in s1]
+        if s1["zone_any"]["vm_MPa"] > max(s1[k]["vm_MPa"] for k in k2) + 1.0:
+            k2.append("zone_any")
+        balls2 = balls + [dict(at=s1[k]["at_B"], r=R_BALL2, h=H_BALL2) for k in k2]
+        c2, _ = make(base + "_p2", shape, lc, balls2)
+        r2 = fe.checkpoint_solve(CKPT, base + "_p2", c2, where=WHERE, timeout_s=7200, quiet=True)
+        s2 = spots(r2)
+        print(time.strftime("%H:%M:%S"), f"[{shape} {tag}] p2 {r2['key']} n {r2['n_nodes']} "
+              + ", ".join(f"{k} {v['vm_MPa']}" for k, v in s2.items()), flush=True)
+        extra = dict(key_p2=r2["key"], n_nodes_p2=r2["n_nodes"], mem_GB_p2=r2.get("mem_GB"), spots_p2=s2,
+                     ball2=dict(r=R_BALL2, h=H_BALL2), convergence_12=conv_of(r1, r2, s2))
+        rl, cl = r2, c2
+    eq = C.check_equilibrium(rl, tf, lc, cl["loads"], fix_mode="frictionless_pin")
     return dict(shape=shape, tag=tag, loads=LOADS[tag][1], keys=[r0["key"], r1["key"]], where=[r0.get("where"), r1.get("where")],
                 n_nodes=[r0["n_nodes"], r1["n_nodes"]], mem_GB=[r0.get("mem_GB"), r1.get("mem_GB")],
                 h_box_mm=H_BOX, ball=dict(r=R_BALL, h=H_BALL),
-                spots_p0=s0, spots_p1=s1, convergence=conv, equilibrium=eq, label="simulated")
+                spots_p0=s0, spots_p1=s1, convergence=conv01, equilibrium=eq, label="simulated", **extra)
 
 
 def main() -> None:
