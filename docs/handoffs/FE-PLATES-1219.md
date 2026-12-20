@@ -1,23 +1,51 @@
-No slider-plate stress rose: the plates re-solved with pin D moved stay where they were (OutPlateV2 cycle peak u 0.950 as before, rear stop 0.45 -> 0.42, MidPlate2 0.34 -> 0.33); OutPlateV2 and MidPlate2 are now final on px2_2026-12-20, MidPlateV2 stays TEMPORARY for CAD-RESYNC-1220, and the old BackerBar7075 (u 1.50) is superseded by the HSS flat.
+No slider-plate stress rose and, judged at 7075-T6 (369.8 MPa fatigue, every load here repeats each shot), every plate is well under the 0.85 line: OutPlateV2 cycle peak 262.3 MPa u 0.709 (was 0.950 at 6061's 276, superseded), rear stop u 0.311, MidPlate2 u 0.246, MidPlateV2 u 0.367 (a rise from 0.298 only because its stored 455 MPa allowable is replaced by 369.8); OutPlateV2 and MidPlate2 are final on px2_2026-12-20, MidPlateV2 stays TEMPORARY for CAD-RESYNC-1220, and the old BackerBar7075 (u 1.50) is superseded by the HSS flat.
 
-# FE-PLATES-1219 handoff (session 1 2026-12-20 04:16-06:20, session 2 13:25-)
+# FE-PLATES-1219 handoff (session 1 2026-12-20 04:16-06:20, session 2 13:25-15:00, session 3 15:34-)
 
 Pictures: `docs/cards/FE-PLATES-1219_backer.png` (the superseded bar, session 1).
 
 ## A rise in u first
-- **None among the plate fields** (table below). Every u is equal or lower.
-- **OutPlateV2 cycle peak stays above the 0.85 line**: u 0.950 (262.3 MPa against 276, 6061-T6), at the front slot's round
-  rear end (-165.78, 11.02, 15.06), sample 94 latch/close (simulated, stations x solved loads, share 0.5 a bound). Same
-  as 12-17 (0.950) and 12-12 (0.953). Not new, not caused by this change, reported plainly (MARGIN-SWEEP's line).
+- **MidPlateV2 + mirror (MID-BR pick): u 0.298 -> 0.367** at the same peak 135.78 MPa (simulated, field `37470a4b`
+  kept, decision 8). The rise is the allowable only: the stored 455 MPa is replaced by 7075-T6 fatigue 369.8 MPa
+  (cocking repeats every shot). Margin to the 0.85 line: 0.48. The 12-20 re-solve (122.51 MPa) would be u 0.331.
+- **No stress rose** among the plate fields (table below): every peak is equal or lower with pin D moved.
+- **OutPlateV2 cycle peak: u 0.950 at 6061-T6 (superseded) -> 0.709 at 7075-T6** (262.3 MPa against 369.8), at the front
+  slot's round rear end (-165.78, 11.02, 15.06), sample 94 latch/close (simulated, stations x solved loads, share 0.5 a
+  bound). It was above the 0.85 line only against 6061's 276 MPa; at 7075-T6 the margin to 0.85 is 0.14. The stress is
+  the same as 12-17 (262.1) and 12-12.
 - **BackerBar7075 (superseded): old hand u 0.84 -> simulated u 1.50** (688.5 MPa at 600 N / secant 200, limit 460). The
   part was replaced by the bought HSS flat BackerFlatHSS2x4 (SEAR-BACKER); its numbers are SEAR-BACKER's and
   HSS-FATIGUE's. No backer field exported. Record kept below.
+
+## u at 7075-T6 (Gabriel 12-14, run2/lock/2_build.md "All plates 7075-T6"; allowables from docs/handoffs/SEAR-7075B.md)
+Every plate field here is a load that repeats every shot (cocking through the stations, the cocking rear stop, latched at
+517 N), so each is judged at **369.8 MPa** (fatigue, R 0, 25 000 cycles). None is a one-off case; the one-off 600 N shot
+is given for MidPlate2 by linear scaling (field `scales_linearly` true; assumed) against **460 MPa** (Rp0.2 min). The u
+against the stored allowable (276, 6061-T6; 455 for MidPlateV2) is kept beside it, **superseded**. The stored
+`allowable_MPa` and every pinned value are unchanged in this task (acceptance line).
+
+| field (governing value, simulated) | peak MPa | u at 7075-T6 (limit) | margin to 0.85 | u stored allowable (superseded) |
+|---|---|---|---|---|
+| OutPlateV2 + mirror, moving cocking cycle peak | 262.3 | **0.709** (369.8) | 0.14 | 0.950 (276) |
+| OutPlateV2 + mirror, rear stop E40, twin governing peak | 114.85 (FE 117.47) | **0.311** (FE 0.318) (369.8) | 0.54 | 0.416 (276) |
+| same, FE-COCK's converged STEP peak (governing finite) | 137.86 | 0.373 (369.8) | 0.48 | 0.499 (276) |
+| same, masked rear-slot-flank ball / held boss corner | 140.96 / 138.5 | 0.381 / 0.375 (369.8) | | 0.511 / 0.502 (276) |
+| OutPlateV2 station study boss corner (held zone, +7.5 %) | 151.54 | 0.410 (369.8) | | 0.549 (276) |
+| MidPlate2 #1/#2, latched 517 N, twin governing | 90.85 | **0.246** (369.8) | 0.60 | 0.329 (276) |
+| same, round STEP fillet (quoted value) | 108.99 | 0.295 (369.8) | 0.56 | 0.395 (276) |
+| MidPlate2, one-off 600 N (x 600/517, assumed linear) | 105.4 (STEP 126.5) | 0.229 (STEP 0.275) (460) | 0.58 | |
+| MidPlateV2 + mirror, MID-BR pick (field kept, TEMPORARY) | 135.78 | **0.367** (369.8) | 0.48 | 0.298 (455) |
+| same on the 12-20 plate (`f6565c52`, recorded) | 122.51 | 0.331 (369.8) | 0.52 | 0.269 (455) |
+| pin D zone OutPlateV2 / MidPlate2 | 28.8 / 46.7 | 0.078 / 0.126 (369.8) | | 0.104 / 0.169 (276) |
+
+Old -> new at 7075-T6 (same limit both sides): OutPlateV2 rear stop 0.339 -> 0.311, cycle 0.709 -> 0.709, MidPlate2
+0.251 -> 0.246. Every plate is far (> 10 %) from the line, so no sensitivity pass (builder rule 2).
 
 ## Plate fields, old -> new (simulated, MPa; same loads, supports, material, allowable and mesh rule; pin D moved)
 Twin figures are the exported governing peaks on px2_2026-12-20 (meta `governing_peak`); solver figures from the
 fe_cache. Each solve ran tools/fe's two-density check at its own governing spot.
 
-| field | old -> new peak (simulated) | u old -> new (allowable) | two-density / note | status |
+| field | old -> new peak (simulated) | u old -> new (stored allowable, superseded: see the 7075-T6 table) | two-density / note | status |
 |---|---|---|---|---|
 | OutPlateV2 + mirror, rear stop E40 (FE-COCK), twin governing peak | 125.41 -> **114.85** (FE 117.47) | 0.454 -> **0.416** (276) | governing spot moved from the front-flank load-patch edge (12-17: 125.4; on the new mesh 108.7, mesh-dependent patch edge, pin D 44 mm away) to the lever bore (-228.89, 11.10, 7.12); masked study `08eb0464` there 117.5 / 119.5 / 123.6, **converged +3.3 %** | final, `24b75513765727be` (was `aa3c84f4`) |
 | same field, masked rear-slot-flank ball | 146.09 -> 140.96 (131.7 / 133.0 / 141.0) | 0.53 -> 0.51 | +5.7 %, not converged, faceted GLB flank, masked as before; the governing finite peak stays FE-COCK's STEP 137.86 (converged) | ball values re-recorded |
@@ -120,6 +148,9 @@ section, a mid support, or material), which is a design choice on an approved pa
   `Sear/L2_latched_600N_mu030_4140.json` (0 coinciding points). That is the sear field TWIN-MESH-1220 held on
   px2_2026-12-17 (TEMPORARY, owner FE-SEAR-1219). Its files, its manifest entry and the test are byte-identical to main,
   so it fails there too. Not a plate field, not touched here; FE-SEAR-1219 owns it.
+- Session 3 (12-20 ~15:40), the queue's targeted list: `python -m pytest tests/test_line_endings.py tests/test_fe_move.py
+  tools/fe/test_fe.py tests/test_fe_export.py --deselect=tools/fe/test_fe.py::test_fe_field_demo_export`: 162 passed,
+  4 skipped, 1 deselected, rc 0. The deselected test fails only on the Sear field (decision 12).
 
 ## Decisions
 1. **Plate geometry from the 12-20 twin mesh and a STEP cut from the 12-20 assembly STEP**, not CAD-RESYNC's
@@ -152,3 +183,13 @@ section, a mid support, or material), which is a design choice on an approved pa
    The 12-17 slow-slide notes stay in the accuracy note with a 12-20 line.
 10. **No not_converged ball added for the OutPlateV2 station study's boss corner** (+7.5 %): it lies in the 2.5 mm held
     zone and the entry had none before; adding one would be a new exemption.
+11. **Every plate field judged at 369.8 MPa (fatigue), none at 460** (session 3). Cocking through the stations, the
+    cocking rear stop and the 517 N latched load all happen every shot. The 600 N shot is the only one-off load among
+    these cases; it is given for MidPlate2 by linear scaling against 460 rather than by a new solve (the field is linear,
+    `scales_linearly` true, and it sits at u 0.23). The alternative, judging the rear stop as a one-off at 460, would
+    flatter it; it repeats every cock.
+12. **The 15:03 targeted failure was not this branch** (session 3). The orchestrator's run collected 167 tests, the
+    queue's list with `--deselect=tools/fe/test_fe.py::test_fe_field_demo_export` collects 166 (the deselect arrived
+    with the 13:32 queue reload, applied "when their session ends"). A scratch copy of that test's loop over all 91
+    exported fields fails on one only: `Sear/L2_latched_600N_mu030_4140.json` (0 coinciding points, byte-identical to
+    main, owner FE-SEAR-1219). Every plate field passes every assertion of it. Nothing changed in the test or the fields.
