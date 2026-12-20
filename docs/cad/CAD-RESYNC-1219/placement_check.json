@@ -1,0 +1,516 @@
+{
+ "_labels": "measured (CAD read-back)",
+ "reads": {
+  "reference": "data\\cad_sync\\reference.json",
+  "12-19 CAD-STALE": "data\\cad_sync\\pending\\2026-12-19_cadstale.json",
+  "12-20 CAD-RESYNC-1219": "data\\cad_sync\\pending\\2026-12-20_resync1219.json"
+ },
+ "parts": {
+  "ArmSpacer": {
+   "max_dt_mm": 0.00025,
+   "max_angle_deg": 0.0001,
+   "rows": [
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Arm-1/ArmSpacer-1",
+     "dt_mm": 0.00025,
+     "drot_max": 2.41e-06,
+     "angle_deg": 0.0001,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Arm-1/ArmSpacer-1",
+     "dt_mm": 0.0,
+     "drot_max": 1e-08,
+     "angle_deg": 0.0,
+     "axis_part": null
+    }
+   ]
+  },
+  "PlateArm": {
+   "max_dt_mm": 0.00027,
+   "max_angle_deg": 0.0001,
+   "rows": [
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Arm-1/PlateArm-1",
+     "dt_mm": 0.00027,
+     "drot_max": 2.41e-06,
+     "angle_deg": 0.0001,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Arm-1/PlateArm-1",
+     "dt_mm": 0.0,
+     "drot_max": 1e-08,
+     "angle_deg": 0.0,
+     "axis_part": null
+    }
+   ]
+  },
+  "PlateArm_ M": {
+   "max_dt_mm": 0.00027,
+   "max_angle_deg": 0.0001,
+   "rows": [
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Arm-1/PlateArm_ M-1",
+     "dt_mm": 0.00027,
+     "drot_max": 2.41e-06,
+     "angle_deg": 0.0001,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Arm-1/PlateArm_ M-1",
+     "dt_mm": 0.0,
+     "drot_max": 1e-08,
+     "angle_deg": 0.0,
+     "axis_part": null
+    }
+   ]
+  },
+  "PlateMidarmV2": {
+   "max_dt_mm": 8e-05,
+   "max_angle_deg": 0.0001,
+   "rows": [
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Arm-1/PlateMidarmV2-2",
+     "dt_mm": 8e-05,
+     "drot_max": 1.91e-06,
+     "angle_deg": 0.0001,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Arm-1/PlateMidarmV2-2",
+     "dt_mm": 0.0,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null
+    }
+   ]
+  },
+  "PlateMidarmV2_M": {
+   "max_dt_mm": 6e-05,
+   "max_angle_deg": 0.0001,
+   "rows": [
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Arm-1/PlateMidarmV2_M-1",
+     "dt_mm": 6e-05,
+     "drot_max": 1.91e-06,
+     "angle_deg": 0.0001,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Arm-1/PlateMidarmV2_M-1",
+     "dt_mm": 1e-05,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null
+    }
+   ]
+  },
+  "PlateSliderV3": {
+   "max_dt_mm": 5e-05,
+   "max_angle_deg": 0.0001,
+   "rows": [
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/PlateSliderV3-4",
+     "dt_mm": 5e-05,
+     "drot_max": 1.09e-06,
+     "angle_deg": 0.0001,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/PlateSliderV3-4",
+     "dt_mm": 0.0,
+     "drot_max": 1.1e-07,
+     "angle_deg": 0.0,
+     "axis_part": null
+    }
+   ]
+  },
+  "PlateSliderV3_M": {
+   "max_dt_mm": 5e-05,
+   "max_angle_deg": 0.0001,
+   "rows": [
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/PlateSliderV3_M-2",
+     "dt_mm": 5e-05,
+     "drot_max": 1.09e-06,
+     "angle_deg": 0.0001,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/PlateSliderV3_M-2",
+     "dt_mm": 1e-05,
+     "drot_max": 1.1e-07,
+     "angle_deg": 0.0,
+     "axis_part": null
+    }
+   ]
+  },
+  "M4x14": {
+   "max_dt_mm": 1e-05,
+   "max_angle_deg": 1.9143,
+   "rows": [
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Cam-1/M4x14-1",
+     "dt_mm": 0.0,
+     "drot_max": 0.0003175,
+     "angle_deg": 0.025,
+     "axis_part": [
+      -0.0,
+      -0.0,
+      1.0
+     ]
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Cam-1/M4x14-2",
+     "dt_mm": 0.0,
+     "drot_max": 0.0003175,
+     "angle_deg": 0.025,
+     "axis_part": [
+      -0.0,
+      -0.0,
+      1.0
+     ]
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Cam-1/M4x14-3",
+     "dt_mm": 0.0,
+     "drot_max": 0.0003175,
+     "angle_deg": 0.025,
+     "axis_part": [
+      -0.0,
+      -0.0,
+      1.0
+     ]
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Cam-1/M4x14-4",
+     "dt_mm": 0.0,
+     "drot_max": 0.0003175,
+     "angle_deg": 0.025,
+     "axis_part": [
+      -0.0,
+      -0.0,
+      1.0
+     ]
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "MirrorA. Cam-3/M4x14-25",
+     "dt_mm": 0.0,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "MirrorA. Cam-3/M4x14-26",
+     "dt_mm": 0.0,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "MirrorA. Cam-3/M4x14-27",
+     "dt_mm": 0.0,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "MirrorA. Cam-3/M4x14-28",
+     "dt_mm": 0.0,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Cam-1/M4x14-1",
+     "dt_mm": 1e-05,
+     "drot_max": 0.02393,
+     "angle_deg": 1.9143,
+     "axis_part": [
+      -0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Cam-1/M4x14-2",
+     "dt_mm": 0.0,
+     "drot_max": 0.02393,
+     "angle_deg": 1.9143,
+     "axis_part": [
+      -0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Cam-1/M4x14-3",
+     "dt_mm": 0.0,
+     "drot_max": 0.02393,
+     "angle_deg": 1.9143,
+     "axis_part": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Cam-1/M4x14-4",
+     "dt_mm": 0.0,
+     "drot_max": 0.02393,
+     "angle_deg": 1.9143,
+     "axis_part": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "MirrorA. Cam-3/M4x14-25",
+     "dt_mm": 0.0,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "MirrorA. Cam-3/M4x14-26",
+     "dt_mm": 0.0,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "MirrorA. Cam-3/M4x14-27",
+     "dt_mm": 0.0,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "MirrorA. Cam-3/M4x14-28",
+     "dt_mm": 0.0,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null
+    }
+   ]
+  },
+  "SearNeedle": {
+   "max_dt_mm": 2.93251,
+   "max_angle_deg": 0.0,
+   "rows": [
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/SearNeedle-1",
+     "dt_mm": 0.11718,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/SearNeedle-2",
+     "dt_mm": 0.11718,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/SearNeedle-3",
+     "dt_mm": 0.11718,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/SearNeedle-4",
+     "dt_mm": 0.11717,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/SearNeedle-5",
+     "dt_mm": 0.11717,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/SearNeedle-6",
+     "dt_mm": 0.11718,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/SearNeedle-7",
+     "dt_mm": 0.11717,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/SearNeedle-8",
+     "dt_mm": 0.11718,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-19 CAD-STALE",
+     "instance": "A. Slider-1/SearNeedle-9",
+     "dt_mm": 0.11718,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/SearNeedle-1",
+     "dt_mm": 2.9325,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/SearNeedle-2",
+     "dt_mm": 2.93251,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/SearNeedle-3",
+     "dt_mm": 2.9325,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/SearNeedle-4",
+     "dt_mm": 2.9325,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/SearNeedle-5",
+     "dt_mm": 2.93251,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/SearNeedle-6",
+     "dt_mm": 2.93251,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/SearNeedle-7",
+     "dt_mm": 2.9325,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/SearNeedle-8",
+     "dt_mm": 2.9325,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    },
+    {
+     "read": "12-20 CAD-RESYNC-1219",
+     "instance": "A. Slider-1/SearNeedle-9",
+     "dt_mm": 2.9325,
+     "drot_max": 0.0,
+     "angle_deg": 0.0,
+     "axis_part": null,
+     "r_to_axle_mm": 1.5,
+     "r_to_axle_ref_mm": 1.5
+    }
+   ]
+  }
+ }
+}

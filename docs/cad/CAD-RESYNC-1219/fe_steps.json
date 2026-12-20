@@ -1,0 +1,242 @@
+{
+ "_labels": "measured (CAD read-back); volumes OpenCASCADE (gmsh) vs SolidWorks mass properties",
+ "rows": {
+  "SliderBody_MidPlate2": {
+   "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+   "cad_sha256": "075964e105999b384c1d8dd4f23d8cbcac406187519f638c86aa2bf372c03e17",
+   "old_copy": "docs/fe/inputs/SliderBody_MidPlate2_frameB.step",
+   "new_copy": "docs/fe/inputs/SliderBody_MidPlate2_frameB_2026-12-20.step",
+   "new_sha256": "67c2b6aa66ff20aea5d6664afbcd87d64042f9174168684859bf72e46e14ad4a",
+   "sw_volume_mm3": 8125.0475,
+   "new_step_volume_mm3": 8124.1743,
+   "old_step_volume_mm3": 8111.1596,
+   "new_vs_sw_pct": -0.0107,
+   "old_to_new_pct": 0.16,
+   "n_solids": 1,
+   "box_new": [
+    -320.0484,
+    7.5,
+    -10.0,
+    -180.6248,
+    10.5,
+    25.4
+   ],
+   "box_old": [
+    -320.0484,
+    7.5,
+    -10.0,
+    -180.6248,
+    10.5,
+    23.0
+   ],
+   "affine_3x4": [
+    [
+     0.0,
+     1.0,
+     0.0,
+     -235.8883
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     10.5
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "volume_check": "PASS",
+   "box_equal_old_mm": 2.4,
+   "holes_new": {
+    "pin_D_new B(-210.50, 12.25)": {
+     "centre_in_material": false,
+     "ring_r1.65_in_material": "12/12"
+    },
+    "pin_D_old B(-208.0, 12.0)": {
+     "centre_in_material": true,
+     "ring_r1.65_in_material": "10/12"
+    }
+   },
+   "holes_old": {
+    "pin_D_new B(-210.50, 12.25)": {
+     "centre_in_material": true,
+     "ring_r1.65_in_material": "11/12"
+    },
+    "pin_D_old B(-208.0, 12.0)": {
+     "centre_in_material": false,
+     "ring_r1.65_in_material": "12/12"
+    }
+   },
+   "box_change": "top z (max) only: the STOPS-CAD boss over the trigger (CAD-STALE: 23.0 -> 25.4)"
+  },
+  "SliderBody_OutPlateV2": {
+   "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+   "cad_sha256": "251704561b55c373d37b77767e6fb2d4ef9cca70f41d2b6c02a7d9b6785e47b5",
+   "old_copy": "docs/fe/inputs/SliderBody_OutPlateV2_frameB.step",
+   "new_copy": "docs/fe/inputs/SliderBody_OutPlateV2_frameB_2026-12-20.step",
+   "new_sha256": "7ab26319a237078bbfd9fe5cbc78593b9113e1e9710edbc66fd6e41b898f5d7b",
+   "sw_volume_mm3": 7867.4841,
+   "new_step_volume_mm3": 7863.8708,
+   "old_step_volume_mm3": 7851.0983,
+   "new_vs_sw_pct": -0.0459,
+   "old_to_new_pct": 0.163,
+   "n_solids": 1,
+   "box_new": [
+    -265.6737,
+    10.5,
+    -18.1181,
+    14.0003,
+    12.5,
+    25.3988
+   ],
+   "box_old": [
+    -265.6737,
+    10.5,
+    -18.1181,
+    14.0003,
+    12.5,
+    22.9988
+   ],
+   "affine_3x4": [
+    [
+     0.0,
+     1.0,
+     0.0,
+     -235.886735
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     12.5
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0,
+     -0.001196
+    ]
+   ],
+   "volume_check": "PASS",
+   "box_equal_old_mm": 2.4,
+   "holes_new": {
+    "pin_D_new B(-210.50, 12.25)": {
+     "centre_in_material": false,
+     "ring_r1.65_in_material": "12/12"
+    },
+    "pin_D_old B(-208.0, 12.0)": {
+     "centre_in_material": true,
+     "ring_r1.65_in_material": "10/12"
+    }
+   },
+   "holes_old": {
+    "pin_D_new B(-210.50, 12.25)": {
+     "centre_in_material": true,
+     "ring_r1.65_in_material": "11/12"
+    },
+    "pin_D_old B(-208.0, 12.0)": {
+     "centre_in_material": false,
+     "ring_r1.65_in_material": "12/12"
+    }
+   },
+   "box_change": "top z (max) only: the STOPS-CAD boss over the trigger (CAD-STALE: 23.0 -> 25.4)"
+  },
+  "Tensioner": {
+   "cad": "Components/Tensioner.SLDPRT",
+   "cad_sha256": "c86d93defaced891b35fd52d4d7ac66c48df14e58397eb171a573972e2f520ed",
+   "old_copy": "docs/fe/inputs/Tensioner.step",
+   "new_copy": "docs/fe/inputs/Tensioner_2026-12-20.step",
+   "new_sha256": "1e2504849cb8397939858ab0f607499aae2bff5b41ab5c0d71431a97fbb143e0",
+   "sw_volume_mm3": 19772.792,
+   "new_step_volume_mm3": 19772.7952,
+   "old_step_volume_mm3": 15747.1447,
+   "new_vs_sw_pct": 0.0,
+   "old_to_new_pct": 25.564,
+   "n_solids": 1,
+   "box_new": [
+    -3.2005,
+    -12.6005,
+    -48.1876,
+    64.9575,
+    0.0005,
+    48.1876
+   ],
+   "box_old": [
+    -3.2006,
+    -10.1006,
+    -47.4902,
+    64.9576,
+    0.0006,
+    47.4902
+   ],
+   "affine_3x4": null,
+   "volume_check": "PASS"
+  },
+  "TriggerLeft": {
+   "cad": "Components/TriggerLeft.SLDPRT",
+   "cad_sha256": "5c3d7d5da92efa4644dee5b67ee52f2047bbc8720f1e546263ecd5fd6e8ece85",
+   "old_copy": "docs/fe/inputs/TriggerLeft.step",
+   "new_copy": "docs/fe/inputs/TriggerLeft_2026-12-20.step",
+   "new_sha256": "1d069e97c36a817cbb95205cbc3f9caa6f2dfa6e8218e0b46fc20931d1682e70",
+   "sw_volume_mm3": 3399.3142,
+   "new_step_volume_mm3": 3399.3825,
+   "old_step_volume_mm3": 3475.6016,
+   "new_vs_sw_pct": 0.002,
+   "old_to_new_pct": -2.193,
+   "n_solids": 1,
+   "box_new": [
+    -17.7111,
+    -4.2268,
+    -5.2508,
+    21.6472,
+    49.4011,
+    0.0008
+   ],
+   "box_old": [
+    -17.7111,
+    -4.2268,
+    -5.2508,
+    21.6472,
+    49.4011,
+    0.0008
+   ],
+   "affine_3x4": null,
+   "volume_check": "PASS"
+  },
+  "TriggerRight": {
+   "cad": "Components/TriggerRight.SLDPRT",
+   "cad_sha256": "db2387165e2078f65486149b9eba1f6391ed0dc98a8c99f1e0179ddaf6502b17",
+   "old_copy": "docs/fe/inputs/TriggerRight.step",
+   "new_copy": "docs/fe/inputs/TriggerRight_2026-12-20.step",
+   "new_sha256": "0490056239c6f2603415b081146610589aeb7ae96687ac7fdb764020c5df13ff",
+   "sw_volume_mm3": 3286.6539,
+   "new_step_volume_mm3": 3286.6519,
+   "old_step_volume_mm3": 3383.2939,
+   "new_vs_sw_pct": -0.0001,
+   "old_to_new_pct": -2.856,
+   "n_solids": 1,
+   "box_new": [
+    -17.7111,
+    -4.2268,
+    -10.5008,
+    21.6472,
+    49.4011,
+    -5.2492
+   ],
+   "box_old": [
+    -17.7111,
+    -4.2268,
+    -10.5008,
+    21.6472,
+    49.4011,
+    -5.2492
+   ],
+   "affine_3x4": null,
+   "volume_check": "PASS"
+  }
+ }
+}
