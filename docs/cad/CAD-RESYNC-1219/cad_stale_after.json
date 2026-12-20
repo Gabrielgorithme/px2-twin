@@ -1,0 +1,889 @@
+{
+ "cad_folder": "C:\\Users\\gabri\\OneDrive\\PX2",
+ "checked": "2026-12-20 03:16",
+ "n_rows": 34,
+ "stale": [
+  {
+   "derived": "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json",
+   "what": "cam grooves and string hooks",
+   "task": "CAD-11",
+   "read_on": "2026-12-01T00:00",
+   "readers": [
+    "px2_twin/core/string_seat.py",
+    "px2_twin/core/validation.py"
+   ],
+   "state": "stale",
+   "kind": "live",
+   "behind": [
+    {
+     "cad": "Components/LeftCam.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-14 23:28",
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-14 23:28)"
+    }
+   ],
+   "n_sources": 1,
+   "why_unknown": "CAD-RESYNC-1219 hash check: LeftCam was redrawn after this read (FE-1212's 12-12/13 cam, Gabriel approved; mass 17.34 -> 17.54 g) and this snapshot's cam section describes the 12-01 tracks (R8 hub, R28): genuinely behind, not only a missing hash. Re-extraction: next session",
+   "pinned": null,
+   "superseded_by": null
+  }
+ ],
+ "current": [
+  "data/cad_sync/reference.json",
+  "docs/sear_bush/searbush_asbuilt_spec.json",
+  "data/string_spec.json",
+  "data/cad_snapshots/2026-12-03_CAD-D1_nut.json",
+  "data/limb_path",
+  "data/cad_exports/2026-12-14_TWIN-MESH_cam",
+  "docs/cad/CAD-STR/string_geometry.json",
+  "docs/cad/CAD-STALE/sear_rest_2026-12-19.json",
+  "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json",
+  "docs/cad/CAD-STALE/trigL_faces_2026-12-19.json",
+  "docs/cad/CAD-STALE/trigR_faces_2026-12-19.json",
+  "data/meshes/px2_2026-12-20",
+  "docs/fe/inputs/SliderBody_MidPlate2_frameB_2026-12-20.step",
+  "docs/fe/inputs/SliderBody_OutPlateV2_frameB_2026-12-20.step",
+  "docs/fe/inputs/Tensioner_2026-12-20.step",
+  "docs/fe/inputs/TriggerLeft_2026-12-20.step",
+  "docs/fe/inputs/TriggerRight_2026-12-20.step",
+  "docs/cad/CAD-RESYNC-1219/sear_cad_profiles_2026-12-20.json",
+  "docs/cad/CAD-RESYNC-1219/sear_vs_nut_2026-12-20.json"
+ ],
+ "pinned": [
+  {
+   "derived": "data/meshes/px2_2026-12-14",
+   "what": "the twin's 3D mesh set and FE part map (p2_pick build)",
+   "task": "TWIN-MESH",
+   "read_on": "2026-12-14T15:50",
+   "readers": [
+    "px2_twin/web/3d (p2_pick)",
+    "tools/fe display maps"
+   ],
+   "state": "stale",
+   "kind": "pinned",
+   "behind": [
+    {
+     "cad": "Components/25mm Limb.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 03:44",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 03:44)"
+    },
+    {
+     "cad": "Components/ArmSpacer.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/BoltHoldArm.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 05:45",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 05:45)"
+    },
+    {
+     "cad": "Components/BoltHoldBracket.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-15 21:57",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-15 21:57)"
+    },
+    {
+     "cad": "Components/EccentricBush.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 22:13",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 22:13)"
+    },
+    {
+     "cad": "Components/IgliCoating.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-15 16:26",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-15 16:26)"
+    },
+    {
+     "cad": "Components/LeftCam.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-14 23:28",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 23:28)"
+    },
+    {
+     "cad": "Components/LimbClamp.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/LimbClampSpacer.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-14 21:37",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 21:37)"
+    },
+    {
+     "cad": "Components/LimbCushion.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorLeftCam.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-14 23:28",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 23:28)"
+    },
+    {
+     "cad": "Components/MirrorLimbClamp.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:08",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:08)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:08",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:08)"
+    },
+    {
+     "cad": "Components/PlateArm.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-15 18:15",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-15 18:15)"
+    },
+    {
+     "cad": "Components/PlateArm_ M.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/SafetyStopBolt.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 21:53",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 21:53)"
+    },
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SearNeedle.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 09:34",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 09:34)"
+    },
+    {
+     "cad": "Components/SearRoller.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 09:34",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 09:34)"
+    },
+    {
+     "cad": "Components/SearRollerAxle.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 09:34",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 09:34)"
+    },
+    {
+     "cad": "Components/SearSpring.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/StopPin2x24.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-15 21:57",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-15 21:57)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableM_ext.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 04:22",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 04:22)"
+    },
+    {
+     "cad": "Components/Strings/LoadCableP_ext.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 04:19",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 04:19)"
+    },
+    {
+     "cad": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 04:40",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 04:40)"
+    },
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-14 21:04",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-14 21:04)"
+    },
+    {
+     "cad": "Components/TriggerBlockDowel.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-15 21:57",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-15 21:57)"
+    },
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 21:55",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 21:55)"
+    },
+    {
+     "cad": "Components/TriggerPlunger.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 21:54",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 21:54)"
+    },
+    {
+     "cad": "Components/TriggerRight.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 21:51",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 21:51)"
+    },
+    {
+     "cad": "Components/TriggerSpring.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 21:54",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-16 21:54)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x8.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "SDSliderTest/MirrorLimbClamp1.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-14T15:50); CAD saved since (2026-12-17 23:02)"
+    }
+   ],
+   "n_sources": 111,
+   "why_unknown": null,
+   "pinned": "kept on purpose (LIMB-TWIN 12-17, tools/cad_sync.py TWIN_BUILD note): p2_pick / p2_pick_strbal keep the rigid snapshot limb that this set draws; a set from today's CAD would draw the sized limb on p2_pick. The CAD-current set is data/meshes/px2_2026-12-20",
+   "superseded_by": null
+  },
+  {
+   "derived": "data/meshes/px2_2026-12-17",
+   "what": "the twin's 3D mesh set and FE part map (p2_sized, front page)",
+   "task": "LIMB-TWIN",
+   "read_on": "2026-12-17T05:56",
+   "readers": [
+    "px2_twin/web/3d (p2_sized)",
+    "tools/fe display maps"
+   ],
+   "state": "stale",
+   "kind": "pinned",
+   "behind": [
+    {
+     "cad": "Components/ArmSpacer.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/LimbClamp.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/LimbCushion.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorLimbClamp.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorLimbClampSpacer.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:08",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:08)"
+    },
+    {
+     "cad": "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:08",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:08)"
+    },
+    {
+     "cad": "Components/PlateArm_ M.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SearSpring.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Fasteners/M4/M4x8.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    },
+    {
+     "cad": "SDSliderTest/MirrorLimbClamp1.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-12-17T05:56); CAD saved since (2026-12-17 23:02)"
+    }
+   ],
+   "n_sources": 117,
+   "why_unknown": null,
+   "pinned": "kept on purpose (CAD-RESYNC-1219): p2_sized's set, the FE fields are baked on it (FE-LIMB, FE-MOVE2, FE-TRIG ...; tests/test_fe_pick.py, tests/test_fe_export.py name it); the CAD-current set is data/meshes/px2_2026-12-20; moving p2_sized onto it needs the fields re-baked (follow-up)",
+   "superseded_by": null
+  },
+  {
+   "derived": "data/cad_snapshots/2026-12-01_asbuilt.json",
+   "what": "as-built latch polygons, nut pivot, strings and pins",
+   "task": "CAD-02",
+   "read_on": "2026-12-01T00:00",
+   "readers": [
+    "px2_twin/sims/latch_contact",
+    "px2_twin/sims/bolt/design.py",
+    "px2_twin/core/drift.py"
+   ],
+   "state": "stale",
+   "kind": "pinned",
+   "behind": [
+    {
+     "cad": "Components/NutV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-03 20:25",
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-03 20:25)"
+    },
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 21:55",
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-16 21:55)"
+    }
+   ],
+   "n_sources": 3,
+   "why_unknown": null,
+   "pinned": "drift's and the latch twin's dated as-built reference (12-01); drift compares it with the CAD itself",
+   "superseded_by": null
+  },
+  {
+   "derived": "data/cad_snapshots/2026-11-29_baseline.json",
+   "what": "the twin's CadSnapshot layer",
+   "task": "CAD baseline",
+   "read_on": "2026-11-29T00:00",
+   "readers": [
+    "px2_twin/core/validation.py",
+    "px2_twin presets"
+   ],
+   "state": "stale",
+   "kind": "pinned",
+   "behind": [
+    {
+     "cad": "Assemblies/PX2.SLDASM",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-11-29T00:00); CAD saved since (2026-12-17 23:02)"
+    }
+   ],
+   "n_sources": 1,
+   "why_unknown": null,
+   "pinned": "frozen file (DESIGN_LOCK section 1: frozen files stay frozen)",
+   "superseded_by": null
+  },
+  {
+   "derived": "data/cad_exports/2026-11-30_v1",
+   "what": "CAD-01 export pack: transforms, meshes, mass properties",
+   "task": "CAD-01",
+   "read_on": "2026-11-30T00:00",
+   "readers": [
+    "px2_twin/core/drift.py"
+   ],
+   "state": "stale",
+   "kind": "pinned",
+   "behind": [
+    {
+     "cad": "Assemblies/PX2.SLDASM",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-17 23:02",
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-17 23:02)"
+    }
+   ],
+   "n_sources": 1,
+   "why_unknown": null,
+   "pinned": "drift's dated export pack (11-30): drift reads it as the reference it reports drift against",
+   "superseded_by": null
+  }
+ ],
+ "superseded": [
+  {
+   "derived": "docs/cad/CAD-D3/trigL_faces_after.json",
+   "what": "TriggerLeft planar faces (trigger outline), model mm",
+   "task": "CAD-D3",
+   "read_on": "2026-12-03T17:14",
+   "readers": [
+    "docs/trigger_hw/hw_geom.py trigger_faces() (until CAD-STALE)",
+    "docs/cad/CAD-D3/check_readback.py",
+    "docs/sear_cad/edits_card.py (SEAR-CAD branch)"
+   ],
+   "state": "stale",
+   "kind": "superseded",
+   "behind": [
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 21:55",
+     "why": "no hash kept at the read (2026-12-03T17:14); CAD saved since (2026-12-16 21:55)"
+    }
+   ],
+   "n_sources": 1,
+   "why_unknown": null,
+   "pinned": null,
+   "superseded_by": "docs/cad/CAD-STALE/trigL_faces_2026-12-19.json"
+  },
+  {
+   "derived": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+   "what": "frame plate silhouettes in the trigger zone (frame B)",
+   "task": "CAD-00",
+   "read_on": "2026-11-30T00:00",
+   "readers": [
+    "docs/trigger_hw/hw_geom.py plates() (until CAD-STALE)",
+    "px2_twin/core/drift.py (dated drift reference)",
+    "docs/trigger_v2/*, docs/trigger_v3/* (Run 1 studies)"
+   ],
+   "state": "stale",
+   "kind": "superseded",
+   "behind": [
+    {
+     "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-14 21:04",
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-14 21:04)"
+    },
+    {
+     "cad": "Components/HandleLeft.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-12 19:02",
+     "why": "no hash kept at the read (2026-11-30T00:00); CAD saved since (2026-12-12 19:02)"
+    }
+   ],
+   "n_sources": 6,
+   "why_unknown": null,
+   "pinned": null,
+   "superseded_by": "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json"
+  },
+  {
+   "derived": "docs/trigger_fix/trigfix_spec.json#profiles_rel_B.sear",
+   "what": "sear body + nose dowel rings and the roller (rest pose, relative to the sear pivot)",
+   "task": "TRIG-FIX",
+   "read_on": "2026-12-03T00:00",
+   "readers": [
+    "docs/trigger_hw/hw_geom.py historical=True only"
+   ],
+   "state": "stale",
+   "kind": "superseded",
+   "behind": [
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-03T00:00); CAD saved since (2026-12-19 21:06)"
+    },
+    {
+     "cad": "Components/SearRoller.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 09:34",
+     "why": "no hash kept at the read (2026-12-03T00:00); CAD saved since (2026-12-16 09:34)"
+    }
+   ],
+   "n_sources": 2,
+   "why_unknown": null,
+   "pinned": null,
+   "superseded_by": "docs/cad/CAD-STALE/sear_rest_2026-12-19.json (sear body, roller) and docs/cad/CAD-RESYNC-1219/sear_vs_nut_2026-12-20.json (sear_vs_nut_B(), CAD-RESYNC-1219)"
+  },
+  {
+   "derived": "docs/fe/inputs/SliderBody_MidPlate2_frameB.step",
+   "what": "plate STEP copy for FE-COCK fields",
+   "task": "FE-COCK",
+   "read_on": "2026-12-09T00:00",
+   "readers": [
+    "docs/fe/cocking/fe_cock.py",
+    "docs/fe/fe_move/geom1212.py",
+    "docs/fe/fe_move/geom1217.py"
+   ],
+   "state": "stale",
+   "kind": "superseded",
+   "behind": [
+    {
+     "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-09T00:00); CAD saved since (2026-12-19 21:06)"
+    }
+   ],
+   "n_sources": 1,
+   "why_unknown": null,
+   "pinned": null,
+   "superseded_by": "docs/fe/inputs/SliderBody_MidPlate2_frameB_2026-12-20.step (CAD-RESYNC-1219; old copy kept: input of committed FE results, volume 8111.1596 -> 8124.1743 mm3)"
+  },
+  {
+   "derived": "docs/fe/inputs/SliderBody_OutPlateV2_frameB.step",
+   "what": "plate STEP copy for FE-COCK fields",
+   "task": "FE-COCK",
+   "read_on": "2026-12-09T00:00",
+   "readers": [
+    "docs/fe/cocking/fe_cock.py",
+    "docs/fe/fe_move/geom1212.py",
+    "docs/fe/fe_move/geom1217.py"
+   ],
+   "state": "stale",
+   "kind": "superseded",
+   "behind": [
+    {
+     "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-09T00:00); CAD saved since (2026-12-19 21:06)"
+    }
+   ],
+   "n_sources": 1,
+   "why_unknown": null,
+   "pinned": null,
+   "superseded_by": "docs/fe/inputs/SliderBody_OutPlateV2_frameB_2026-12-20.step (CAD-RESYNC-1219; old copy kept: input of committed FE results, volume 7851.0983 -> 7863.8708 mm3)"
+  },
+  {
+   "derived": "docs/fe/inputs/Tensioner.step",
+   "what": "Tensioner STEP copy (TENS-ROOT2 FE recipe)",
+   "task": "FE-CCX step 0",
+   "read_on": "2026-12-04T12:27",
+   "readers": [
+    "docs/tens_root/sync_fe.py",
+    "TENS-ROOT2 recipe"
+   ],
+   "state": "stale",
+   "kind": "superseded",
+   "behind": [
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-14 21:04",
+     "why": "no hash kept at the read (2026-12-04T12:27); CAD saved since (2026-12-14 21:04)"
+    }
+   ],
+   "n_sources": 1,
+   "why_unknown": null,
+   "pinned": null,
+   "superseded_by": "docs/fe/inputs/Tensioner_2026-12-20.step (CAD-RESYNC-1219; old copy kept: input of committed FE results, volume 15747.1447 -> 19772.7952 mm3)"
+  },
+  {
+   "derived": "docs/fe/inputs/TriggerLeft.step",
+   "what": "TriggerLeft STEP copy (FE-TRIG)",
+   "task": "FE-CCX step 0",
+   "read_on": "2026-12-04T17:48",
+   "readers": [
+    "docs/fe/trig/geom.py"
+   ],
+   "state": "stale",
+   "kind": "superseded",
+   "behind": [
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 21:55",
+     "why": "no hash kept at the read (2026-12-04T17:48); CAD saved since (2026-12-16 21:55)"
+    }
+   ],
+   "n_sources": 1,
+   "why_unknown": null,
+   "pinned": null,
+   "superseded_by": "docs/fe/inputs/TriggerLeft_2026-12-20.step (CAD-RESYNC-1219; old copy kept: input of committed FE results, volume 3475.6016 -> 3399.3825 mm3)"
+  },
+  {
+   "derived": "docs/fe/inputs/TriggerRight.step",
+   "what": "TriggerRight STEP copy (FE-TRIG)",
+   "task": "FE-CCX step 0",
+   "read_on": "2026-12-04T17:48",
+   "readers": [
+    "docs/fe/trig/geom.py"
+   ],
+   "state": "stale",
+   "kind": "superseded",
+   "behind": [
+    {
+     "cad": "Components/TriggerRight.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-16 21:51",
+     "why": "no hash kept at the read (2026-12-04T17:48); CAD saved since (2026-12-16 21:51)"
+    }
+   ],
+   "n_sources": 1,
+   "why_unknown": null,
+   "pinned": null,
+   "superseded_by": "docs/fe/inputs/TriggerRight_2026-12-20.step (CAD-RESYNC-1219; old copy kept: input of committed FE results, volume 3383.2939 -> 3286.6519 mm3)"
+  },
+  {
+   "derived": "docs/sear_chk/cad_profiles.json",
+   "what": "sear plate profiles (S12, close sweep)",
+   "task": "SEAR-CHK",
+   "read_on": "2026-12-16T14:47",
+   "readers": [
+    "docs/sear_chk/*",
+    "docs/sear_7075*/*"
+   ],
+   "state": "stale",
+   "kind": "superseded",
+   "behind": [
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-19 21:06",
+     "why": "no hash kept at the read (2026-12-16T14:47); CAD saved since (2026-12-19 21:06)"
+    }
+   ],
+   "n_sources": 1,
+   "why_unknown": null,
+   "pinned": null,
+   "superseded_by": "docs/cad/CAD-RESYNC-1219/sear_cad_profiles_2026-12-20.json (SEAR-CAD's 7075 sear; this file is the 12-16 steel sear SEAR-CHK and SEAR-7075* sized from, kept as their record)"
+  }
+ ],
+ "pending_refusals": [],
+ "ok": false
+}
