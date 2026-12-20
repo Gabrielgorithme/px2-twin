@@ -48,6 +48,13 @@ Controls
   shows a hand over a part you can grab and a closed hand while you hold it; the part keeps its usual outline.
 - Strip buttons: **Reset** (back to rest, lever stowed), **Half draw** (lever held at half the draw), **Cocked**
   (latched, lever stowed), **Ready** (cocked with the chosen bolt on the rail). They are teleports, not motions.
+- **real time** (strip, beside the launch time): one click puts the lever, the trigger and the shot at 1× (real
+  time: the shot then lasts a few ms on screen, the ring-down about a tenth of a second); a second click puts back the
+  slow-motion settings you had. `?stime=1` in a link does the same for the shot.
+- After a shot, the lever can be grabbed again as soon as the bolt has left (the ring-down or the settle): the grab
+  ends the replay at rest, uncocked, and you cock and shoot again without reloading the page.
+- The sear turns with its simulated angle (marked "sim angle", like the trigger): the part map leaves it static
+  because its CAD outline is 0.73 mm off the sim's profile at worst.
 - Keys: **Escape** lets go of the part you hold (otherwise Escape does what it did), **R** resets to rest. The
   timeline's keys (Space, the arrow keys) do nothing in Play and work again after leaving it. Leaving Play puts the
   timeline back exactly where it was (same point, and playing again if it was playing).

@@ -132,6 +132,31 @@ The notes and the card are explanations, not readouts. They are left out of the 
 - **`agree_walk.js` lives under `toy/`** as a test-only module. Only the test imports it; it is never loaded by Play
   or the default page.
 
+### Rework 12-20 (Gabriel ~17:10 and ~17:20, through the coordinator)
+
+Checked in a real browser at 1920×1080 with mouse events (a scratch probe, not kept):
+- **Shooting.** A plain mouse drag on the trigger fires (break at 3.77° of trigger). The "trigger time 1/2×
+  (slowed: frame cap)" seen during clicks is the frame cap on the heavy break frame (the clock slowed for that frame,
+  said on the chip), not the setting changing. No change.
+- **The lever after a shot.** It was never locked for good: it stayed frozen until the replay ended, and at 1/400
+  with slow frames (each counted at most 0.1 s) a 250 gr run took 37 to 50 s of wall time here. Chosen: the lever can be
+  grabbed again once the bolt has left (past BAL-03's end, the `end_bal03` event, about 8.6 ms of shot time). The grab
+  ends the replay at rest, uncocked (the same `finishShot` as the natural end) and cocks from rest. Alternatives: a
+  faster ring-down (changes the replay's time scale, which the shot test pins) or allowing the grab at any time (a
+  click to orbit near the lever would cut the shot itself short). Before BAL-03's end the lever stays frozen, as
+  TOY-TRIG decided.
+- **The sear did not move, in the timeline too.** The 12-17 and 12-20 part maps leave it `animated: false` (the
+  contract outline's worst vertex is 0.729 mm off the mesh's Sear+SearRoller, rms 0.26 mm, limit 0.5 mm). Chosen: the
+  same "sim angle" display driver the trigger has used since TWIN-UI4-C (`viewer.js` `useDisplayDrivers`): the
+  payload's `poses.sear` about the pivot, with the CAD body drawn as exported at the part map's own fitted angle
+  (0.2183°). The pose is simulated, the outline is the CAD's, and the tree says so. The proper fix (sear outline
+  against the mesh) is for the CAD resync or mesh export, not this task. Measured after the fix: drawn sear angle
+  follows the pose (−0.1° during the creep, 36.9° just after the break, 31° at rest).
+- **Real time.** A **real time** chip beside the launch time: one click sets the lever, the trigger and the shot to
+  1×, a second click restores the factors you had. At 1× a whole 250 gr run (shot, ring-down to 137.9 ms, settle)
+  ended about 1 s after the break. Chosen over adding 1× to the launch-time chip's cycle: one click instead of six,
+  and `test_toy_shot.py` pins that cycle's length. The launch chip no longer says "slow motion" at 1×.
+
 ## Findings for later
 
 - The cushions do not follow the carriage in Play (E5).
