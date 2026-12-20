@@ -67,6 +67,16 @@ def main() -> dict:
         out["ratio_408_over_600_h080"] = {sd: round(cs["s408_h080"]["sides"][sd]["vm_MPa"] / cs["s600_h080"]["sides"][sd]["vm_MPa"], 3)
                                           for sd in ("plus", "minus")}
         out["force_ratio"] = round(408 / 600, 3)
+    # SLOT-TBONE: the stiff-block force ratio the 408 / 600 stresses are compared with (866.1 / 1140.9 N, secant 200)
+    out["block_force_ratio"] = round(866.1 / 1140.9, 3)
+    for v6, v4, key in (("s600_h080", "s408_h080", "ratio_408_over_600_h080_detail"),
+                        ("tb600_h080", "tb408_h080", "ratio_408_over_600_tb_h080")):
+        if v6 in cs and v4 in cs:
+            out[key] = {sd: {q: round(cs[v4]["sides"][sd][q] / cs[v6]["sides"][sd][q], 3)
+                             for q in ("vm_MPa", "max_principal_MPa", "min_principal_MPa")} |
+                        {"wall_force_end": round(cs[v4]["sides"][sd]["wall_force_N"]["end"] / cs[v6]["sides"][sd]["wall_force_N"]["end"], 3),
+                         "wall_force_back": round(cs[v4]["sides"][sd]["wall_force_N"]["back"] / cs[v6]["sides"][sd]["wall_force_N"]["back"], 3)}
+                        for sd in ("plus", "minus")}
     (HERE / "slot_table.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(md))
     print(json.dumps({k: v for k, v in out.items() if k not in ("cases", "flat_mm")}, indent=1))
