@@ -4664,6 +4664,24 @@
    ]
   },
   {
+   "id": "SEAR-EDGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SLOT-TBONE"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py",
+   "title": "Gabriel 12-20 ~23:05 'Yes, queue it' + 'Add more than 0.25 if possible and keep it machinable': the Sear's centre/cheek layer-step rounds (SEAR-CAD machining note), the largest machinable radius >= R0.25 from his cutters into his CAD (backup, read-back, interference, cad_sync), then the 22 not_converged Sear spots (18 steps, 4 load holes) solved on the saved geometry, converged < 5 %, rated vs 7075-T6 460 / 369.8; u > 0.85 ends needs_human with a picture",
+   "spec": "run2/specs/SEAR-EDGE.md; docs/handoffs/FE-SEAR-1219.md; docs/handoffs/SEAR-CAD.md; data/fe_fields/manifest.d/FE-TRIG.json; run2/specs/GAB-CAM-EDIT.md; docs/handoffs/SEAR-BACKER.md; run2/lock/2_build.md",
+   "acceptance": [
+    "Backup of the Sear part (and assemblies a rebuild could save) in PX2/_archive first (path, SHA-256) and a CAD inventory before; read-back matches the CAD-RESYNC-1219 / SEAR-CAD save before any edit, else no edit and needs_human with one picture.",
+    "Only the approved edit: rounds on the centre/cheek layer-step edges the SEAR-CAD machining note names, nothing else, at the largest radius >= R0.25 his cutters can make and each step can take (table: step, radius, limit; no knife edges, walls >= minimums, reachable from the machining note's setup); read back from disk after save; volume/mass before/after; 0 rebuild errors; no interference over the sear swing; inventory diff shows only the backed-up files changed; a failed step restores from backup and parks with one picture.",
+    "FE on the saved geometry: FE-SEAR-1219's load cases; every former step spot converged (< 5 % per halving) and rated vs 460 static (600 N) / 369.8 fatigue (408 N); the nose-dowel and roller-axle holes with bearing modelled as SEAR-CAD's lug cases, converged or bounded by a sourced hand check; whole-Sear max and any remaining not_converged spheres reported; labelled simulated; rated u > 0.85 ends needs_human with one picture and in-room geometric options.",
+    "cad_sync per docs/cad/CAD-RESYNC.md (refusal committed under data/cad_sync/pending/, accept/close commands written for the coordinator, never run); docs/cards/SEAR-EDGE.png; docs/handoffs/SEAR-EDGE.md with a plain summary first and ## Decisions; note for CAD-RESYNC-1220 to re-export the Sear mesh and FE field."
+   ]
+  },
+  {
    "id": "SLOT-TBONE",
    "tier": 2,
    "mode": "auto",
@@ -4691,6 +4709,7 @@
     "SEAR-BACKER",
     "CAM-FLOOR",
     "GAB-CAM-EDIT",
+    "SEAR-EDGE",
     "FE-PLATES-1219",
     "HSS-FATIGUE",
     "SLOT-TBONE"
