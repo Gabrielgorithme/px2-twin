@@ -1,0 +1,186 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "camfloor_today_shot_p0": {
+   "slot": "camfloor_today_shot_p0",
+   "key": "83c5711f1abbaa9a",
+   "name": "camfloor_today_shot_p0",
+   "where": "winder",
+   "peak_vm": 331.32798502317775,
+   "peak_at": [
+    -65.34441137632253,
+    70.04060423636608,
+    23.917207
+   ],
+   "u": 0.6587037475609896,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.026730766375631352,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T11:10:25"
+  },
+  "camfloor_today_shot_p1": {
+   "slot": "camfloor_today_shot_p1",
+   "key": "5a9f1be492da5b85",
+   "name": "camfloor_today_shot_p1",
+   "where": "winder",
+   "peak_vm": 346.36532451006747,
+   "peak_at": [
+    -65.2069111129872,
+    68.73174847356263,
+    23.72776515549147
+   ],
+   "u": 0.688599054691983,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.027290214727927514,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T11:43:13"
+  },
+  "camfloor_ramp_shot_p0": {
+   "slot": "camfloor_ramp_shot_p0",
+   "key": "6a0b112841158517",
+   "name": "camfloor_ramp_shot_p0",
+   "where": "winder",
+   "peak_vm": 331.5054825904107,
+   "peak_at": [
+    -65.34441137632253,
+    70.04060423636608,
+    23.917207
+   ],
+   "u": 0.6590566254282518,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.026461339660972565,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T11:36:30"
+  },
+  "camfloor_today_shot_p2": {
+   "slot": "camfloor_today_shot_p2",
+   "key": "0ad371060b14b483",
+   "name": "camfloor_today_shot_p2",
+   "where": "winder",
+   "peak_vm": 346.7440720770746,
+   "peak_at": [
+    -65.22002447618735,
+    68.74875987417045,
+    23.724888770182925
+   ],
+   "u": 0.6893520319623749,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02727163038940961,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T11:51:06"
+  },
+  "camfloor_ramp_shot_p1": {
+   "slot": "camfloor_ramp_shot_p1",
+   "key": "177f5f030d6a4565",
+   "name": "camfloor_ramp_shot_p1",
+   "where": "winder",
+   "peak_vm": 335.97176840025674,
+   "peak_at": [
+    -65.34997230835286,
+    70.07497305785884,
+    23.917207
+   ],
+   "u": 0.6679359212728763,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02709528878705849,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T12:03:23"
+  },
+  "camfloor_today_dry_p0": {
+   "slot": "camfloor_today_dry_p0",
+   "key": "5779469341fbca10",
+   "name": "camfloor_today_dry_p0",
+   "where": "winder",
+   "peak_vm": 676.0796117775855,
+   "peak_at": [
+    -65.34441137632253,
+    70.04060423636608,
+    23.917207
+   ],
+   "u": 1.3440946556214421,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.031671259495372604,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T12:17:54"
+  },
+  "camfloor_today_dry_p1": {
+   "slot": "camfloor_today_dry_p1",
+   "key": "3e58f9d1fa56c0a1",
+   "name": "camfloor_today_dry_p1",
+   "where": "winder",
+   "peak_vm": 703.4334095162685,
+   "peak_at": [
+    -65.2069111129872,
+    68.73174847356263,
+    23.72776515549147
+   ],
+   "u": 1.3984759632530188,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.03228513774158635,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T12:23:49"
+  },
+  "camfloor_ramp_dry_p0": {
+   "slot": "camfloor_ramp_dry_p0",
+   "key": "57159acdf2cfbe4d",
+   "name": "camfloor_ramp_dry_p0",
+   "where": "winder",
+   "peak_vm": 676.4856219053324,
+   "peak_at": [
+    -65.34441137632253,
+    70.04060423636608,
+    23.917207
+   ],
+   "u": 1.3449018328137823,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.03132608978239651,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T12:28:19"
+  },
+  "camfloor_ramp_dry_p1": {
+   "slot": "camfloor_ramp_dry_p1",
+   "key": "9cd111fb7106ccd3",
+   "name": "camfloor_ramp_dry_p1",
+   "where": "winder",
+   "peak_vm": 685.612844555612,
+   "peak_at": [
+    -65.34997230835286,
+    70.07497305785884,
+    23.917207
+   ],
+   "u": 1.3630474046831254,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.03208757545398555,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T12:33:46"
+  }
+ }
+}
