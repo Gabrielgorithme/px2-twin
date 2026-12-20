@@ -889,7 +889,10 @@ export class FEStressView {
       const ph = payload?.samples?.[sampleIdx]?.phase;
       const D = list.find((f) => f.case_group === "dry_fire");
       const Sh = list.find((f) => f.case_group === "shot_peak");
-      const L = list.find((f) => f.case_group === "latched");
+      // Gabriel 12-20 ("during play, moving load doesn't show on the plates"): Play with no bolt loaded is a dry fire, and
+      // this branch took the first latched field (OutPlateV2: FE-COCK's fixed rear-stop field) over the moving-load one;
+      // the FE-MOVE3 rule below (a moving field beats a fixed one of its group) holds here too
+      const L = list.find((f) => f.case_group === "latched" && f.scaling?.mode === "moving") || list.find((f) => f.case_group === "latched");
       if (ph !== "launch" && ph !== "after_shot") return L || Sh || D || list[0];
       if (!D) return Sh || L || list[0];
       const plastic = (D.governing_peak?.twin_u ?? 0) > (D.scaling?.valid_u_max ?? 1.0);
