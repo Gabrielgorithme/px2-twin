@@ -1,0 +1,86 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "camfloor_today_shot_p0": {
+   "slot": "camfloor_today_shot_p0",
+   "key": "83c5711f1abbaa9a",
+   "name": "camfloor_today_shot_p0",
+   "where": "winder",
+   "peak_vm": 331.32798502317775,
+   "peak_at": [
+    -65.34441137632253,
+    70.04060423636608,
+    23.917207
+   ],
+   "u": 0.6587037475609896,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.026730766375631352,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T11:10:25"
+  },
+  "camfloor_today_shot_p1": {
+   "slot": "camfloor_today_shot_p1",
+   "key": "632c3755bc2e47a5",
+   "name": "camfloor_today_shot_p1",
+   "where": "winder",
+   "peak_vm": 338.274279673171,
+   "peak_at": [
+    -65.26470183859445,
+    68.7691352343041,
+    23.72165113384012
+   ],
+   "u": 0.672513478475489,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02713439621907717,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T11:17:17"
+  },
+  "camfloor_ramp_shot_p0": {
+   "slot": "camfloor_ramp_shot_p0",
+   "key": "6a0b112841158517",
+   "name": "camfloor_ramp_shot_p0",
+   "where": "winder",
+   "peak_vm": 331.5054825904107,
+   "peak_at": [
+    -65.34441137632253,
+    70.04060423636608,
+    23.917207
+   ],
+   "u": 0.6590566254282518,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.026461339660972565,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T11:36:30"
+  },
+  "camfloor_today_shot_p2": {
+   "slot": "camfloor_today_shot_p2",
+   "key": "945ce3b9b1abbe91",
+   "name": "camfloor_today_shot_p2",
+   "where": "winder",
+   "peak_vm": 347.15830104842723,
+   "peak_at": [
+    -65.23076464859955,
+    68.75188012129627,
+    23.72281391809027
+   ],
+   "u": 0.6901755488040303,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.027035053350938126,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T11:35:11"
+  }
+ }
+}

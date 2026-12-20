@@ -56,6 +56,7 @@ H_BOX = float(os.environ.get("PX2_HBOX", "0.06"))
 R_BALL, H_BALL = 0.2, float(os.environ.get("PX2_HBALL", "0.025"))
 R_BALL2, H_BALL2 = 0.1, 0.0125
 PASS2 = os.environ.get("PX2_PASS2") == "1"
+PASS2_TAGS = os.environ.get("PX2_PASS2_TAGS", "shot,dry").split(",")
 SY = 503.0
 # wall frame of the floor end (part): O = the drop step's foot on the lobe wall (Sketch_FloorDrop corner), T along the
 # lobe wall toward the track start P0, S square to it toward the window
@@ -82,7 +83,9 @@ def masks(Xp: np.ndarray) -> dict[str, np.ndarray]:
     d45 = np.hypot(x + 1.137, y - 14.850)
     return {
         # the floor end: step (today) or ramp + R0.5 foot (ramp), the drop floor to the tip, the round's end, z >= 0.3
-        "floor_end": (t > -0.75) & (t < 1.8) & (s > -0.05) & (s < 0.9) & (z > 0.3) & (z < 1.2),
+        "floor_end": (t > -0.4) & (t < 1.8) & (s > -0.05) & (s < 0.9) & (z > 0.3) & (z < 1.2),
+        # the window outline's top edge between the R4.5 corner and the floor end (unchanged by the edit)
+        "window_edge": (t > -0.9) & (t <= -0.4) & (s > 0.3) & (s < 1.0) & (z > 0.3) & (z < 0.65),
         # FE-1212's corner1_new: the R4.5 window corner's top edge, 2 mm from the floor end
         "r45_top_edge": (np.hypot(d45, z - 0.6) < 0.35),
         # the floor/lobe R0.5 round before the floor end (FE-1212's floor_lobe spot at t ~ -1.05)
@@ -139,7 +142,7 @@ def spots(r) -> dict:
     return out
 
 
-NAMES = ["floor_end", "r45_top_edge", "floor_lobe_R05", "under_fill"]
+NAMES = ["floor_end", "window_edge", "r45_top_edge", "floor_lobe_R05", "under_fill"]
 
 
 def run(shape: str, tag: str) -> dict:
@@ -177,7 +180,7 @@ def run(shape: str, tag: str) -> dict:
     conv01 = conv_of(r0, r1, s1)
     extra = {}
     rl, cl = r1, c1
-    if PASS2:
+    if PASS2 and tag in PASS2_TAGS:
         k2 = [k for k in NAMES if k in s1]
         if s1["zone_any"]["vm_MPa"] > max(s1[k]["vm_MPa"] for k in k2) + 1.0:
             k2.append("zone_any")
