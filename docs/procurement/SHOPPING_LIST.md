@@ -1,4 +1,4 @@
-# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, safety bolt SAFE-SOURCE 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14, cam bearings HW-LIST4 2026-12-15, elastomer stops STOPS-CAD 2026-12-15, pins and pivots PINS-SIMPLE 2026-12-15, sear roller SEAR-BUSH 2026-12-16, trigger stop bolt TRIG-STOCK 2026-12-16, sear stop and sear spring HW-LIST5 2026-12-20)
+# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, safety bolt SAFE-SOURCE 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14, cam bearings HW-LIST4 2026-12-15, elastomer stops STOPS-CAD 2026-12-15, pins and pivots PINS-SIMPLE 2026-12-15, sear roller SEAR-BUSH 2026-12-16, trigger stop bolt TRIG-STOCK 2026-12-16, sear stop and sear spring HW-LIST5 2026-12-20, HSS backer flat and Koyo cam bearing HW-LIST6 2026-12-20)
 
 Research only. Nothing was bought, put in a cart or signed into. Same rows as `shopping_list.csv`, which also has the
 full spec, the requirement from the sims, the search term and, for every line, `in_totals` and `second_pass_change`.
@@ -14,6 +14,30 @@ Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already
 plate: line P35 under "Already on hand"), release block (7075, milled), eccentric bushes, every aluminium part, the iglidur W300 sliders, limbs,
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
+
+## What changed for the sear backer bar and the cam bearing (HW-LIST6, 12-20)
+
+Gabriel 12-20 ~09:05: "Steel bar + new slot (Recommended)" (`run2/lock/7_order_and_later.md`) and "Re-shape + Koyo
+(Recommended)" (`run2/lock/2_build.md`). Pages read on 2026-12-20 in a headless Chrome, no account, nothing in a cart,
+no quote sent.
+- **New P42: HSS flat 2 x 4 x 200 mm, 1 strip, Amazon.fr [B0H2GGGVBK](https://www.amazon.fr/dp/B0H2GGGVBK) (variant
+  2x4x200mm), 19.26 €**, free delivery shown. The price is from the Amazon.fr search card: the product page showed
+  Amazon's robot check, so check the 2x4x200mm variant in the basket. Fallback with its page read:
+  [B0H29HLHPZ](https://www.amazon.fr/dp/B0H29HLHPZ) (VARNOK, 2x4x200mm 1pc, 29.61 €). It makes the sear backer bar
+  (SEAR-BACKER): cut 14.8 ± 0.1 mm with an abrasive disc, edges broken on a stone. One strip gives about 12 bars.
+  **Grade and hardness are not stated** on the Amazon.fr 2 x 4 listings ("acier rapide HSS", "haute dureté"). The
+  AliExpress listing of the same family claims HRC 66-69, and one of its buyers reports 60 measured. SEAR-MARGIN assumed
+  about 62 HRC.
+- **P41 (7075-T6 plate) not needed:** it was only the stock for the BackerBar7075, now the HSS flat. No other part on the
+  list uses it. The row is kept and marked; it is out of the totals (−18.00 €).
+- **P30 cam bearing: the Koyo (JTEKT) HK0608 is the bearing to buy, 2**, C0 1.95 kN: **u 0.886** at the 190 gr shot
+  (axle 1728.6 N, MARGIN-SWEEP, simulated load / catalogue rating). Only source on his list: 123roulement (France), ref
+  HK0608-JTEKT, **quote only**. The page was read on 12-20: C0 1.95 kN, Cr 2.34 kN, no price, no stock shown. Ask for
+  the quote with order D. Amazon.fr and AliExpress have no Koyo HK0608, only unbranded HK lots, which are not taken.
+- **The 4 SKF HK 0608 already bought are the spares (new row P30S, "Already on hand"):** u 0.999 (C0 1.73 kN). Usable,
+  at their rating. The assembly note now names the Koyo as the build bearing.
+- Order B: 92.96 → **94.22 €** (−18.00 P41, +19.26 P42). Counted total 185.98 → **187.24 €**. Order D stays "needed,
+  not counted": the Koyo price is a quote, and the SKF 40.96 € is already spent.
 
 ## What changed for the sear stop and the sear spring (HW-LIST5, 12-20)
 
@@ -171,15 +195,15 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 
 | Order | Shop | What | Total TTC incl. shipping |
 |---|---|---|---|
-| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1.5 and Ø2 dowels, threadlocker, 7075 plate for the backer bar | **92.96 €** (free delivery on every line; PINS-SIMPLE: P19, P20, F03 out; TRIG-STOCK: P04, P24 out; HW-LIST5: P02 the 1.4 mm spring, P41 added); + 8.99 € optional (H01; P07 not needed since HW-LIST5) |
+| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1.5 and Ø2 dowels, threadlocker, HSS flat for the backer bar | **94.22 €** (free delivery on every line; HW-LIST6: P41 out, P42 HSS flat in; PINS-SIMPLE: P19, P20, F03 out; TRIG-STOCK: P04, P24 out; HW-LIST5: P02 the 1.4 mm spring, P41 added); + 8.99 € optional (H01; P07 not needed since HW-LIST5) |
 | C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3 dowel and the trigger plunger), 5 x 36; the Ø4 x 24 stop bolt (P37, price not read, not counted) | **66.76 €** (46.76 € items + 20.00 € shipping, assumed: the France rate is not published) |
-| D | 123roulement.com (France) | cam bearings SKF HK 0608 (P30, 4; Koyo on quote), needle rollers Ø6 x 25 (P17, 4), Ø3 x 23.8 (P10, 6), Ø3 x 9.8 (P27, 4) and Ø1 x 5.8 (P23, 12), Loctite 641 10 ml (C01) | **needed, not counted**: cam bearings 40.96 € (seen 12-14), the other prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each (P23 13.08 €); shipping 5.49 € assumed |
+| D | 123roulement.com (France) | cam bearings Koyo (JTEKT) HK0608 (P30, 2, quote ref HK0608-JTEKT; the 4 SKF HK 0608 already bought are the spares, P30S), needle rollers Ø6 x 25 (P17, 4), Ø3 x 23.8 (P10, 6), Ø3 x 9.8 (P27, 4) and Ø1 x 5.8 (P23, 12), Loctite 641 10 ml (C01) | **needed, not counted**: Koyo cam bearings on quote (no price shown, 12-20; the SKF 40.96 € is already spent), the other prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each (P23 13.08 €); shipping 5.49 € assumed |
 | F | filament2print.com (Spain) | Flexfill TPU 98A filament for the sear stop block (P40) | **26.26 €** + shipping not read (free from 99 €) |
 | E | norelem.fr (France) | sear roller: DIN 179 A 4 x 7 x 8 drill bush (P36, 2) | **needed, not counted**: price not read (the DIN 179 page shows from 3.49 €) |
 | not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod (P29, add to order C) | prices not read, not counted |
 | out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
-All orders: 92.96 + 66.76 + 26.26 = **185.98 €** (shipping on C assumed, on F not read; was 130.80 € before HW-LIST5), plus order D (cam bearings 40.96 € of it), order E (the sear roller bush P36, not read) and the safety bolt stock P28, P29 (not read).
+All orders: 94.22 + 66.76 + 26.26 = **187.24 €** (shipping on C assumed, on F not read; was 185.98 € before HW-LIST6, 130.80 € before HW-LIST5), plus order D (the Koyo cam bearings on quote), order E (the sear roller bush P36, not read) and the safety bolt stock P28, P29 (not read).
 
 Tools (separate list, `TOOLS_LIST.md`): 132.55 € for all seven, 54.09 € for the two that can't be skipped (T02, the Ø6.5 reamer, out: TRIG-STOCK).
 
@@ -256,11 +280,12 @@ carries 56.6-66.2 N·mm.~~
 | P18 | Dowel 2 x 10 | BoltHold stop pin; the set screw rests on it to set the foot height. | cut from the P11 stock | 1 / in P11 | with P11 | - | 0 |
 | P21 | Dowel 1.5 x 10 | Sear lock pin: ties the centre plate and both cheeks together. | 1.5 x 16 ISO 8734 1.4034, cut to the stack length (10-10.5) | 1 / 10 | [B08194C5DD](https://www.amazon.fr/dp/B08194C5DD) | 10 | 7.40 |
 | C02 | Medium threadlocker (blue) | Locks the two CableKnob M6 screws (its friction is what the 5.0-5.6 N·m assumes), the BoltHold set screw and the eccentric bushes after setting. Skip if you have any blue threadlocker. | INBUS Freinfilet normal (S11) | 1 / 1 | [B0BN6B1Y84](https://www.amazon.fr/dp/B0BN6B1Y84) | 20 g | 6.95 |
-| P41 | **7075-T6 plate 3 x 100 x 100, 2 pcs** (HW-LIST5) | Stock for the BackerBar7075: the 2.5 mm bar across the two MidPlateV2 slots that carries the 98A stop block's push into the plates. | 7075 T6 (seller's claim) 3 x 100 x 100; no 2.5 mm sold on Amazon.fr: face to 2.5, cut the bar (18.9 assumed, cut to the measured stack, Part D 9). Skip if you have a 7075-T6 offcut 2.5-6 mm thick | 1 bar / 2 plates | [B0D5CCXY71](https://www.amazon.fr/dp/B0D5CCXY71) | 2 pcs | 18.00 |
+| P41 | ~~7075-T6 plate 3 x 100 x 100, 2 pcs (HW-LIST5)~~ **not needed (HW-LIST6)** | Was the stock for the BackerBar7075; the backer bar is the HSS flat P42 since Gabriel 12-20. No other part uses this plate. | 7075 T6 (seller's claim) 3 x 100 x 100 | 0 | [B0D5CCXY71](https://www.amazon.fr/dp/B0D5CCXY71) | 2 pcs | 18.00 (not in the total) |
+| P42 | **HSS flat 2 x 4 x 200 mm, 1 strip** (HW-LIST6) | The sear backer bar (SEAR-BACKER): cut to 14.8 mm, it sits in the 4.05 x 2.05 slots of the two MidPlateV2 behind the 98A stop block and carries the block's push into the plates when the sear lands. | High-speed steel lathe-tool blank 2.0 x 4.0 x 200, hardened as sold; grade and hardness not stated (see "What changed", HW-LIST6). Calipers on arrival: 1.95-2.03 thick, 3.95-4.03 wide. Cut 14.8 ± 0.1 with an abrasive cut-off disc, dipping it in water between passes; square the ends and break every edge on the diamond plate or a stone. Fallback [B0H29HLHPZ](https://www.amazon.fr/dp/B0H29HLHPZ) (29.61, page read) | 1 bar per build (2) / 1 strip (about 12 bars) | [B0H2GGGVBK](https://www.amazon.fr/dp/B0H2GGGVBK) (variant 2x4x200mm) | 1 strip | 19.26 (search card) |
 | H01 | Wood-handle sleeves (optional) | Only if the handles are wood: steel sleeves round the cross bolts. M4 nyloc nuts and the M6 insert are not priced. | tube 6 x 4, 304 | optional | [B09ZV6ZJSF](https://www.amazon.fr/dp/B09ZV6ZJSF) | 2 x 250 mm | 8.99 (not in the total) |
 
-Total in the basket (without the optional H01): 9.08 + 28.58 + 7.55 + 8.00 + 7.40 + 7.40 + 6.95 + 18.00
-= **92.96 €** (HW-LIST5: P02 17.66 → 28.58, P41 +18.00, P07 not needed; before: 64.04 €; C01 moved to order D as Loctite 641, TRIG-REVIEW-CHK; P05 back in, SAFE-SOURCE; P19, P20, F03 out,
+Total in the basket (without the optional H01): 9.08 + 28.58 + 7.55 + 8.00 + 7.40 + 7.40 + 6.95 + 19.26
+= **94.22 €** (HW-LIST6: P41 18.00 out, P42 HSS flat +19.26; before: 92.96 €; HW-LIST5: P02 17.66 → 28.58, P41 +18.00, P07 not needed; before: 64.04 €; C01 moved to order D as Loctite 641, TRIG-REVIEW-CHK; P05 back in, SAFE-SOURCE; P19, P20, F03 out,
 PINS-SIMPLE; P04 and P24 out, TRIG-STOCK).
 
 Not sourced: the M3 x 4 and M5 x 4 POM spacers (cut from scrap POM).
@@ -340,10 +365,12 @@ A hacksaw won't cut it.
 
 The shop's listing and product pages refuse automated reads (403 on 12-14), so no price here was read: read them in the
 basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Colissimo 250 g) assumed.
+HW-LIST6 (12-20): the HK0608-JTEKT page did open in a headless Chrome. It shows the specs and "Demander un devis", with no
+price: the Koyo is a quote, asked with this order.
 
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
-| P30 | **Cam bearing HK0608: SKF HK 0608 (fallback for Koyo)** | One pressed in each cam's Ø10 bore; the cam turns on its needles round the Ø6 needle-roller axle (P17). | Koyo (JTEKT) HK0608 wanted (C0 1.95 kN): ask the quote (ref HK0608-JTEKT). Bought: SKF HK 0608, 6 x 10 x 8, C0 1.73 kN. Static safety at the E37 190 gr shot (BOLT-190, Gabriel 12-17: the lightest bolt is 190 gr; axle peak 1.80 kN, twin, as-built tip): Koyo 1.08, SKF 0.96, INA 0.92 (Schaeffler asks 3; was about 1.9 kN, Koyo 1.03, SKF 0.91 at the 154 gr shot before the as-built tip; 2.04 kN with it); dry fire 0.43-0.54. Kept under the inspection rule below | 2 / 4 (2 spare) | [HK0608-SKF](https://www.123roulement.com/roulement-palier/roulement-aiguilles/douille/hk0608-skf) | per piece | 40.96 (4 x 10.24, seen 12-14) |
+| P30 | **Cam bearing Koyo (JTEKT) HK0608** (HW-LIST6, Gabriel 12-20 "Re-shape + Koyo") | One pressed in each cam's Ø10 bore; the cam turns on its needles round the Ø6 needle-roller axle (P17). | Koyo (JTEKT) HK0608, 6 x 10 x 8, C0 1.95 kN, Cr 2.34 kN (read on the page 12-20): ask the quote, ref HK0608-JTEKT (genuine only; no unbranded HK lot). At the 190 gr design-case shot the axle peak is 1728.6 N (MARGIN-SWEEP, simulated load / catalogue rating): **u 0.886** (SKF spare: u 0.999); dry fire C0/F 0.49-0.54. Kept under the inspection rule below. Spares: the 4 SKF HK 0608 already bought (P30S, "Already on hand") | 2 / 2 | [HK0608-JTEKT](https://www.123roulement.com/roulement-palier/roulement-aiguilles/douille/hk0608-jtekt) (quote only) | per piece | not read (quote only) |
 | P17 | **Needle roller 6 x 25 (cam axle)** | Held in the two LimbClamp blind bores; the cam bearing rolls on it (its inner raceway). | ISO 3096 NRB 6 x 25 (your ref NRB-6X25), Ø6 0/−0.010, ≥ 58 HRC, used as bought; not longer than about 25.1 (no 6 x 25.8) | 2 / 4 (2 spare) | same page as P10 | per piece | not read |
 | P10 | Needle roller 3 x 23.8 | Pivot pins of the nut, sear and trigger, bonded into the plates; the parts turn on them. | ISO 3096 / DIN 5402-3 NRB-3X23.80, Ø3 0/−0.010, ≥ 58 HRC, used as bought | 3 / 6 | [aiguilles](https://www.123roulement.com/accessoire/bille-aiguille/aiguille) (listed as AIGUILLE NRB-3X23.80-INA) | per piece | not read |
 | P27 | Needle roller 3 x 9.8 | Sear nose dowel: the latch contact the nut's catch pushes on. Pressed into an R7 nose hole (sear drawing, follow-up); until that drawing note exists, use an m6 dowel from P14 | ISO 3096 NRB-3X9.80, Ø3 0/−0.010, ≥ 58 HRC | 1 / 4 | same page | per piece | not read |
@@ -378,7 +405,7 @@ Total: **26.26 €** + shipping (not read).
 
 | ID | Part | Purpose | Spec | Qty need / make |
 |---|---|---|---|---|
-| P33 | Printed stops: NutStopSleeve (TPU 95A, unchanged) and **StopBlock98A** (Flexfill 98A, HW-LIST5; replaces the SearStopSleeve) | **StopBlock98A** (SEAR-CAD 12-19): the sear's flat stop lug lands on it; it sits keyed on the 7075 backer bar (P41) between the two MidPlateV2. NutStopSleeve: the nut's tail lands on it at 42.85°, unchanged. | StopBlock98A: from the P40 reel only if the Part D item 7 coupon reads E_c 40.3-200 MPa; 100 % infill, printed in the same job and settings as the coupon; front r 6.00-9.75, 2.8-4.85 thick, 8.1 wide (StopBlock98A.SLDPRT). NutStopSleeve: as below, unchanged. **The SearStopSleeve below is replaced** (not made any more) | 1 + 1 / 3 + 3 (2 spare each) |
+| P33 | Printed stops: NutStopSleeve (TPU 95A, unchanged) and **StopBlock98A** (Flexfill 98A, HW-LIST5; replaces the SearStopSleeve) | **StopBlock98A** (SEAR-CAD 12-19): the sear's flat stop lug lands on it; it sits keyed on the HSS backer flat (P42, HW-LIST6; was the 7075 bar from P41) between the two MidPlateV2. NutStopSleeve: the nut's tail lands on it at 42.85°, unchanged. | StopBlock98A: from the P40 reel only if the Part D item 7 coupon reads E_c 40.3-200 MPa; 100 % infill, printed in the same job and settings as the coupon; front r 6.00-9.75, 2.8-4.85 thick, 8.1 wide (StopBlock98A.SLDPRT). NutStopSleeve: as below, unchanged. **The SearStopSleeve below is replaced** (not made any more) | 1 + 1 / 3 + 3 (2 spare each) |
 | P33 (record) | ~~TPU 95A stop sleeves: NutStopSleeve, SearStopSleeve~~ the NutStopSleeve part of this row stands | The nut's tail lands on the nut sleeve at 42.85°, the sear's head on the sear sleeve at −33.9°: they take the release impact the old hard Ø2 pins broke under. | From the reel bench test 0b accepts (54.3-143.5 MPa), printed standing, 100 % infill. Nut: OD 6.5 ± 0.1, ID 3.0, 10.6 long. Sear: OD 6.5 ± 0.1, bore 2.9 (press fit) **0.40 off the OD centre** (walls 2.15 / 1.35), 8.35 long, 0.3 x 45° chamfer and a mark notch on the +y end at the thick side; fit it with the mark toward the sear's head, up and forward at 52° from +x (±15°) | 2 / 4 (2 spare) |
 | P34 | PETG sear-spring spacers A and B | Place the sear spring's coil on pin D so leg S1 runs on the sear's +y rib. | ID 3.1, OD 5.0; A 5.675 long (−y side), B 0.525 long (+y side): trim B at assembly so the coil has no end play. HW-LIST5: the 1.4 mm coil is 5.6 long (was 4.8), so A + B are 0.8 shorter in all; the split is set when SEAR-ASM places the coil | 2 / 4 (2 spare) |
 
@@ -386,6 +413,7 @@ Total: **26.26 €** + shipping (not read).
 
 | ID | Part | Where | Status |
 |---|---|---|---|
+| P30S | **Cam bearings SKF HK 0608, 4** (bought 12-15 at 123roulement, 40.96 €, HW-LIST4) | Spares for the Koyo P30: a cam that gets notchy takes one; u 0.999 at the 190 gr shot (C0 1.73 kN, MARGIN-SWEEP) | Bought; kept as the spares (Gabriel 12-20), not the build bearing |
 | P35 | **Sear plates: from your own steel plate, 28-45 HRC** (scratch test against 8.8 / 10.9 / 12.9 bolts) | The sear's centre plate and two cheeks, milled by you (DESIGN_LOCK 12-14) | No quote, no purchase |
 | P31 | **Black POM plate**, ≥ 6 mm (your scrap) | The 4 LimbClampSpacers, milled to the CAD outline and faced to the measured slot width (5.10 nominal) | Replaces PLA (BOW-PAPER): PLA crushes at a normal hand torque and softens at 55-60 °C; POM passes at 1.0 N·m on the clamp screws |
 
@@ -420,14 +448,15 @@ Total: **26.26 €** + shipping (not read).
 - **Limb-clamp M4 x 14 (8, two per clamp, through the black POM spacers):** 1.0 N·m, then re-tighten to 1.0 N·m once
   after the first shooting session (POM settles). Not more: at a full M4 hand torque the spacer sees up to 76 MPa.
   Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.
-- **Cam bearings HK0608 (P30):** press one into each new cam's Ø10 bore, stamped end against a stepped press pin,
+- **Cam bearings Koyo HK0608 (P30; the SKF HK 0608, P30S, are the spares):** press one into each new cam's Ø10 bore, stamped end against a stepped press pin,
   flush with or just under the hub face (the cam has only 0.4 mm to the clamp each side). Then slide the needle-roller
   axle (P17, NRB 6 x 25) through by hand: it should turn freely with no play you can feel; if it binds, try another
   axle. **After each shooting session and after any dry fire**, unload the bow and turn each cam by hand: it must turn
-  smoothly. A notchy feel means dented needles and axle (every shot loads the bearing near or above its static
-  rating: about 0.91 SKF / 1.03 Koyo at the E37 shot, 0.43-0.54 in a dry fire, against the 3 Schaeffler asks; kept
+  smoothly. A notchy feel means dented needles and axle (every shot loads the bearing close to its static
+  rating: the Koyo HK0608 is the build bearing, u 0.886 at the 190 gr shot (SKF spare u 0.999, MARGIN-SWEEP, simulated
+  load / catalogue rating); a dry fire goes past it (C0/F 0.43-0.54); Schaeffler asks C0/F 3; kept
   under this inspection rule, BOW-PAPER): turn the 6 mm needle-roller axle a quarter turn (fresh raceway) or replace
-  it, and replace the cup from the spares. If it comes back notchy quickly, swap to the CuSn8 bush (P32, optional).
+  it, and replace the cup from the spares (the SKF P30S; a Koyo when one is at hand). If it comes back notchy quickly, swap to the CuSn8 bush (P32, optional).
 
 ## Being redesigned for stock hardware (out of the totals)
 
