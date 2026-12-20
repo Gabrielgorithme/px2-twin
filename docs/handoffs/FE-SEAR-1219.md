@@ -1,19 +1,17 @@
 No u rises and the margin grows: the twin's Sear map is now Gabriel's 12-20 7075-T6 sear, converged peak 146.8 MPa (simulated) against 460 MPa, u 0.319 (was 457.2 MPa twin / 469.2 FE against 655 MPa, u 0.70 on FE-TRIG's old 4140 sear).
 
-# FE-SEAR-1219 handoff (2026-12-20, session 2)
+# FE-SEAR-1219 handoff (2026-12-20, sessions 1-4)
 
 Session 1 stopped at needs_human (the twin build was not on the 12-20 CAD); the coordinator chose option (a): TWIN-MESH-1220
 moved p2_sized to px2_2026-12-20, merged here first (`git merge main`).
 
 ## Old -> new (simulated, latched 600 N mu 0.30)
-Interim (simulated; the final converged pass is step 1 of Next steps). u = vM / allowable.
+Simulated. u = vM / allowable.
 
 | field | FE peak (MPa) | allowable (MPa) | u | where |
 |---|---|---|---|---|
 | old: FE-TRIG, CAD-D2 three-plate 4140 sear (key 5a4516362bb60960), N_ns 1012.4 N | 469.2 (converged +4.6 %) | 655 (4140) | 0.716 FE / 0.698 twin (457.2 MPa, held on 12-17) | upper cheek |
-| new pass 5 (key 398b2fe71be6925e), 7075-T6 two-half sear, N_ns 1040.5 N, outside the sharp steps and hole edges | 148.9 (not checked: tools/fe's fake-convergence guard, the spot was not refined) | 460 (7075-T6) | 0.324 | axle-hole edge, outer face B(-203.36, 5.25, 2.13): a load-application edge 0.2 mm outside its mask, widened to 1.9 mm after this pass |
 | **new, final (pass 6, key f059a61ad6cdfcdf), converged -0.5 % from local h 0.361 to 0.18 mm** | **146.8** | 460 (7075-T6) | **0.319** | smooth centre-layer face by the nose-arm root B(-194.18, -2.17, 13.13); twin export 322 matching points, twin peak 146.8 (+0.0 %) |
-| new, next smooth spot (pass 5) | 148.6 | 460 | 0.323 | centre-layer face by the nose-arm root B(-194.16, -1.66, 13.25) |
 | new, sharp layer steps (singular, not design values) | 233-401, rising 7-60 % per halving | 460 | — | nose arm, roller fork, axle lug (keys in Decisions 6 / manifest reasons) |
 
 No u rises and no margin gets shorter on the smooth field. A higher allowable-based u than 0.32 only remains possible at the
@@ -77,13 +75,13 @@ sharp layer steps, whose value depends on the R0.25 drawing-note radius (not in 
    b464a1eccd8ae697): governing nose-arm inside corner u 0.82 at secant stiff 600 N (375.6 MPa, converged +0.8 %), R1.5 foot
    u <= 0.74. A twin field for a stop event has no case group (`latched`, `shot_peak`, `dry_fire`) without changing the twin's rule.
 
-## Next steps
-State (session 3, 18:36): pass 6 solved and converged (key f059a61ad6cdfcdf, 146.8 MPa at B(-194.18, -2.17, 13.13), -0.5 %,
-u 0.319; docs/fe/sear_1219/latched.json); `register.py` run (manifest.d/FE-TRIG.json Sear entry, fe_key f059a61ad6cdfcdf);
-`export-all --manifest data/fe_fields/manifest.d/FE-TRIG.json` exported the Sear (2526 vertices, 322 matching points, twin peak +0.0 %);
-`export-bc --manifest data/fe_fields/manifest.d/FE-TRIG.json`: 5 unchanged (the whole-manifest export-bc stops on an unrelated entry,
-TopCylLimbRetainer#3 not in px2_2026-12-20: not this task's); `tools.fe.mesh_edges` ran with no change. All committed.
-Tests passed (session 3): `tests/test_line_endings.py tests/test_fe_trig.py` 11 passed; `tools/fe/test_fe.py` whole, no deselect: 55 passed.
-Left (no solve needed, never re-run latched.py: it is cached):
-1. Run `tests/test_fe_export.py`, `tests/test_fe_pick.py`, `px2_twin/web/3d/test_view_mesh.py` (each alone).
-2. Tidy this file: the interim table rows of pass 5 can go; TESTS_LINE = the lines above plus step 1.
+## Tests (session 4)
+TESTS_LINE: `tests/test_line_endings.py tests/test_fe_trig.py` 11 passed; `tools/fe/test_fe.py` whole, no deselect, 55 passed
+(FE-TEST-1219's deselect of `test_fe_field_demo_export` can end); `tests/test_fe_export.py` 97 passed; `tests/test_fe_pick.py` passed;
+`px2_twin/web/3d/test_view_mesh.py` see result block. No solve left: pass 6 is cached (key f059a61ad6cdfcdf); never re-run latched.py.
+FE-mesh overlay: session 3's `tools.fe.mesh_edges` note "no change" was wrong: `fe_mesh.json` still held FE-TRIG's old sear mesh
+(f1ed4dde4b12, fe_key 5a4516362bb60960; `test_fe_mesh_counts_and_positions` failed, median 0.086 mm). Re-run in session 4: Sear#1 now
+mesh 16af82bddc73 from f059a61ad6cdfcdf, 22284 edges, midpoint distance to the twin p95 0.023 / max 0.061 mm (limits 0.25 / 1.0, measured),
+no other part changed.
+Known, not this task's: the whole-manifest `export-bc` stops on TopCylLimbRetainer#3 (not in px2_2026-12-20); per-manifest export-bc
+of FE-TRIG.json is unchanged.
