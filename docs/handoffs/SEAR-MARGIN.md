@@ -93,6 +93,13 @@ no SolidWorks session this task (the inventory is untouched by construction).
 6. **No CAD copy this session.** The edits are fully given in frame B above and the picture is an outline overlay from
    the CAD read-backs; drawing them on copies needs SolidWorks and comes after his answer (one plate sketch, one new
    bought part).
+7. **Gabriel's answer (12-20 ~09:05): option (a), "Steel bar + new slot (Recommended)".** The study is accepted as it
+   stands. No CAD is changed in this task: the edits above (HSS 2 x 4 flat cut to 14.8 mm, the 4.05 x 2.05 slot with
+   Ø1.5 corner reliefs in Sketch19 of both MidPlateV2, the flat block back) are drawn in a new task, SEAR-BACKER.
+   SEAR-BACKER also owns what (a) carries with it: the 408 N solve (key `29c80034f662362b`, not in the local cache at
+   09:45; the ~0.94 stays an estimate here) and the Gent cases, and a sourced fatigue strength for the HSS strip
+   (>= 825 MPa sigma_max at R 0 clears 0.85 at 408 N). The stop floor (39.9 MPa) and cocking (1.48) targets stay
+   "how far it gets", as reported above.
 
 ## Question for Gabriel (the card)
 "Are you okay for changing BackerBar7075 to a bought hardened-steel flat (HSS 2 x 4 mm, cut to 14.8 mm) and the backer
@@ -106,6 +113,7 @@ the stiffest 98A); (c) a bigger study that makes room behind the block (pin D co
 re-angled lug), which is also what the 35 MPa floor would need. Recommendation: (a).
 
 ## Next steps
+Gabriel chose (a) on 12-20; the next steps below belong to the new task SEAR-BACKER.
 - The 408 N solve (key `29c80034f662362b`) had finished two of its three mesh passes when the session closed (third pass on Winder from 08:24; my client stopped, the Gent cases never queued). Its result may already be cached. Re-ask,
   never relaunch: `python docs/sear_margin/fe/hss_fe.py secant200_408 gent111_600 gent111_408` (checkpoint
   `docs/sear_margin/fe/hss_fe_ckpt.json`). If 408 N comes out above ~632 MPa the u 0.94 estimate stands.
