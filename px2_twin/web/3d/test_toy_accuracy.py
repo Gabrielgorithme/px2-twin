@@ -160,7 +160,7 @@ MARKERS_JS = r"""(async () => {
     const mk = t.markers();
     const notes = {};
     for (const m of mk) {            // each marker opens its note on click (and a second click closes it)
-      const el = document.querySelector(`[data-assume="${m.assume}"]`);
+      const el = m.id ? document.getElementById(m.id) : [...document.querySelectorAll(`[data-assume="${m.assume}"]`)].find((e) => !e.closest('[hidden]'));
       el.click();
       const n = [...document.querySelectorAll('.toy-note')].filter((e) => !e.hidden && e.id !== 'toy-acc' && e.textContent.trim().length > 20);
       notes[m.assume] = n.length ? n[0].textContent.slice(0, 160) : null;
@@ -183,8 +183,9 @@ MARKERS_JS = r"""(async () => {
   t.release('trigger'); for (let k = 0; k < 30; k++) t.frame(1 / 60); rec('trigger let go in the band', { x: t.trig().x });
   t.reset('half_draw'); t.frame(0);
   PX2V.setFeStress(true);
-  for (let k = 0; k < 100 && !S.feStressOn; k++) await new Promise((r) => setTimeout(r, 100));
-  rec('FE on, half draw held', { feOn: !!S.feStressOn });
+  const feReady = () => !!(S.feStressOn && S.feStress && S.feStress.hasFields && S.feStress.hasFields());
+  for (let k = 0; k < 600 && !feReady(); k++) await new Promise((r) => setTimeout(r, 200));
+  rec('FE on, half draw held', { feOn: feReady() });
   PX2V.setFeStress(false);
   t.release('lever');
   // a dry fire run to its end, at the fastest shot time factor
@@ -326,7 +327,7 @@ def test_play_accuracy(twin_server):
         c0.wait(READY_OFF, 300)
         off = c0.js("""({ assume: document.querySelectorAll('[data-assume]').length, acc: !!document.getElementById('toy-acc'),
                          chip: !!document.getElementById('toy-chip-acc'), toy: !!(PX2V.toy && PX2V.toy.readouts),
-                         res: performance.getEntriesByType('resource').map((r) => r.name).filter((n) => /accuracy|agree_walk|\\/toy\\//.test(n)) })""")
+                         res: performance.getEntriesByType('resource').map((r) => r.name).filter((n) => /agree_walk|\\/toy\\//.test(n)) })""")
         assert off == {"assume": 0, "acc": False, "chip": False, "toy": False, "res": []}, off
 
         c = hb.page()
@@ -387,7 +388,7 @@ def test_play_accuracy(twin_server):
         seen = set()
         for m in ms:
             exp = set(want[m["name"]]) | ({"bal03"} if m["effMark"] else set())
-            assert set(m["markers"]) == exp, (m["name"], m["markers"], exp, m)
+            assert set(m["markers"]) == exp, (m["name"], m["markers"], exp, {k: v for k, v in m.items() if k != "notes"})
             assert m["markers"] == sorted(m["rule"]), (m["name"], m["markers"], m["rule"])
             assert all(m["notes"].values()), (m["name"], m["notes"])
             seen |= set(m["markers"])

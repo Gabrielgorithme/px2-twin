@@ -461,12 +461,12 @@ export async function enterPlay(api) {
     const want = { "toy-as-hand": on.has("hand"), "toy-as-unloaded": on.has("unloaded"), "toy-as-chain": on.has("lever_chain"),
       "toy-as-band": on.has("friction_band"), "toy-as-latch": on.has("latch_rule") && !(latchMarks && latchMarks.length) };
     const trigHand = st.trigHeld && !st.leverHeld;
-    const sig = `${Object.values(want).join()}|${trigHand}|${st.blocked}|${st.dryEnd}`;
+    const sig = `${Object.values(want).join()}|${trigHand}|${st.fired}|${st.blocked}|${st.dryEnd}`;
     if (sig === asShown) return on;
     asShown = sig;
     for (const [id, v] of Object.entries(want)) if ($(id).hidden === v) $(id).hidden = !v;
     // the existing markers carry an assumption only while it is the one they explain
-    $("toy-shot-mark").dataset.assume = st.blocked ? "" : "release_replay";
+    $("toy-shot-mark").dataset.assume = st.fired && !st.blocked ? "release_replay" : ""; // after the run the marker stays, the replay is over
     $("toy-end-mark").dataset.assume = st.dryEnd ? "dry_settle" : "";
     const anchor = trigHand ? $("toy-chip-trig") : $("toy-chip-lever"); // the hand's marker next to the part it holds
     if ($("toy-as-hand").previousElementSibling !== anchor) anchor.after($("toy-as-hand"));
@@ -723,7 +723,7 @@ export async function enterPlay(api) {
     const tRep = fired ? fired.tReplay_ms : -1;
     const sr = shot.run;
     feel(); // TOY-POLISH: the haptic tick at the catch (the latch's events since the last frame)
-    const sig = `${theta}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${!!postShot}`;
+    const sig = `${theta}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${!!postShot}|${!!(api.liveFe && api.feOn && api.feOn())}|${!!(api.liveEffort && api.effortOn && api.effortOn())}`; // TOY-ACC: FE or effort switched on with the lever still redraws (loads, markers)
     lastDrew = false;
     if (!force && sig === drawn) return;
     drawn = sig;

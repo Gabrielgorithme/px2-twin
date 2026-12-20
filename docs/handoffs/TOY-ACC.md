@@ -3,7 +3,7 @@
 ## In plain words
 
 Play is close to the full sims wherever it holds the same thing as the timeline. The test walks Play through the
-whole cycle and stops at every timeline sample it can reach: 222 of 250 samples, about 13 000 values side by side.
+whole cycle and stops at every timeline sample it can reach: 247 samples (all but the 9 release samples and the ring-down after 20 ms), 15 714 values side by side.
 Most values agree within T-state (0.1 % of the quantity's range). Where they don't, the table below says how much and
 why. The numbers that matter:
 
@@ -114,6 +114,9 @@ The notes and the card are explanations, not readouts. They are left out of the 
     now restores the rest sample's bow scalars.
   - At the rear stop, string_on_carriage read 0 N while the timeline reads 404.5 N. `setLatch` now carries the string
     force onto the carriage while the carriage holds the string.
+- **FE or effort switched on with the lever still.** Play redraws only when its state changes, so switching FE stress
+  on while the lever stood still left the lever-chain marker hidden (and the live loads unevaluated) until the lever
+  moved. The marker test found it. The frame signature in `mode.js` now includes the two switches.
 - **The shot replay clock.** `toy.shotAt(t)` now advances the release replay's clock with the shot time, so a shot
   drawn at a time shows the release at that time.
 - **The cushions (E5) are left unfixed** and listed as an exception. Moving them is display work outside this task's
