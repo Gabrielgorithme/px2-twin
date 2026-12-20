@@ -106,7 +106,7 @@ def derive_k(row: dict) -> tuple[float, float]:
     kind = row["derive"]["kind"]
     if kind == "identity":
         return 1.0, 0.0
-    if kind in ("cases_tn_latch", "cases_crown"):
+    if kind in ("cases_tn_latch", "cases_crown", "cases_json"):
         raise ValueError("cases rows have no k")
     n = float(row["n"])
     L, s, rel = min(source_pairs(row), key=lambda p: p[2])
@@ -124,6 +124,14 @@ def derive_cases(row: dict) -> dict[str, float]:
     if d["kind"] == "cases_crown":
         res = _json(row["source_file"])["results"]
         return {case: round(_crown_pmax(res[run], state), 1) for case, (run, state) in d["cases"].items()}
+    if d["kind"] == "cases_json":     # TWIN-SEAR-1219: each case is the value at a key path of the source file
+        out = {}
+        for case, path in d["cases"].items():
+            v = _json(row["source_file"])
+            for k in path:
+                v = v[k]
+            out[case] = v
+        return out
     raise KeyError(d["kind"])
 
 
@@ -459,7 +467,9 @@ def test_parts_without_model():
 def test_table_has_no_threshold_of_its_own():
     """Every allowable is one of the handoffs' (listed), nothing invented."""
     allowed = {503.0, 290.231, 276.0, 159.252, 200.0, 620.4, 1300.0, 542.38, 940.0, 840.0, 6000.0, 7200.0, 0.77,
-               60.0, 500.0, 1000.0, 763.5, 3000.0, 290.4, 250.0, 600.0, 1500.0, None}
+               60.0, 500.0, 1000.0, 763.5, 3000.0, 290.4, 250.0, 600.0, 1500.0,
+               369.8, 460.0, 0.4, 0.6,   # TWIN-SEAR-1219: SEAR-CAD's sear-stop limits (7075 25k / yield, 98A strain caps)
+               None}
     for r in ROWS:
         a = r["allowable"] if r["allowable"] is None else round(r["allowable"], 3)
         assert a in allowed, (r["id"], a)

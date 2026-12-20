@@ -58,7 +58,7 @@ CACHE_ENV = "PX2_TWIN_CACHE_DIR"
 from px2_twin.twin.defaults import DEFAULT_BUILD  # noqa: E402  TWIN-FIX3: p2_sized
 CACHE_DIR = Path(os.environ.get(CACHE_ENV) or REPO / "scratch" / "twin_cache")
 BUILD_VERSION = "1.7.1"  # LIMB-TWIN 1.7.1: shot masses in draw_force's limb frame (limb_frame_cad). 1.7.0 LIMB-TWIN: limb_root (draw_force on the crown + TPU root and the CAD tip grip); 1.6.0 STR-HAND: latch_contact frames carry the hand-over model (string_handover); 1.5.0 STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
-DATA_SUFFIXES = ("_latch_spec", "_lever_profile")  # data files next to the definitions, not builds
+DATA_SUFFIXES = ("_latch_spec", "_lever_profile", "_sear_stop")  # data files next to the definitions, not builds (TWIN-SEAR-1219: p2_sized_sear_stop.json is the sear inputs file)
 
 
 def _sha(obj: Any) -> str:
@@ -108,6 +108,9 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
         for k in ("mu_st", "nut_material_E_MPa", "nut_material_name", "sear_material_name", "nut_yield_MPa"):
             if k in lt:
                 setattr(d.latch, k, lt[k])
+        ss = lt.get("sear_spring")
+        if ss is not None:  # TWIN-SEAR-1219: the stock 1.4 mm sear spring's closing torque at the latch (was the base preset's)
+            d.latch.sear_spring_torque_Nmm = float(ss["value"])
     ac = (defn.get("stow") or {}).get("arc_centre_x_B")
     if ac is not None:  # TWIN-COCK: the stow curve where the plates have it cut, not at the brace-derived rule
         d.stow.arc_centre_x_B = float(_v(defn["stow"], "arc_centre_x_B"))
@@ -315,6 +318,8 @@ def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
         "sims": {n: s.version for n, s in sorted(engine.sims.items())},
         "string_spec": (hashlib.sha256((REPO / "data" / "string_spec.json").read_bytes()).hexdigest()
                         if defn.get("string_model") else None),
+        **({"sear_stop_inputs": hashlib.sha256(_repo_path(ss["inputs_file"]).read_bytes()).hexdigest()}
+           if (ss := (defn.get("latch") or {}).get("sear_spring") or {}).get("inputs_file") else {}),
     })
 
 
