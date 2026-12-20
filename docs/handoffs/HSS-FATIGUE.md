@@ -187,9 +187,19 @@ Gabriel chose **"T-bone slot, judge on average (Recommended)"** on the [card](..
   ("p2_sized did not warm", 18:10 orchestrator run). Cause: the build cache key hashes every .py under
   core/twin/sims/effort, so this branch's one-line `test_effort.py` edit makes p2_sized cold. On the busy PC the cold
   build (draw_force sims, a share of one core) takes longer than the fixture's 600 s, and each test session killed its
-  server before the build was written, so it never warmed. Continuation 4 built p2_sized and p2_pick once directly
-  (`scratch/build_fh.py`) and baked the toy packs (`scratch/warm_twin.py`) into this worktree's `scratch/twin_cache`,
-  then ran the tests warm. No test, wait or budget changed.
+  server before the build was written, so it never warmed. The fix is to warm this worktree's `scratch/twin_cache`
+  once with long limits (`docs/hss_fatigue/warm_twin.py`), then run the browser tests. No test, wait or budget
+  changed.
+  - Continuation 4 (18:10-21:00), what happened: the first direct build died silently at 18:44 (cause unknown, no
+    traceback). The rerun through an app server (`docs/hss_fatigue/warm_twin.py`, the tests' own path with 7000 s limits)
+    warmed **p2_sized in 2202 s** (key `c12dfd3c9e3e079b14579da8`, written 20:14), 3.7x the fixture's 600 s.
+    p2_pick and the five toy packs (cocking, lever, latch, trigger, trigger_loads) were still cold when the session
+    had to stop; see the result block for how far it got.
+  - `test_line_endings.py` and `effort/test_effort.py` pass (215 tests).
+  - **Next session:** first run `python docs/hss_fatigue/warm_twin.py > scratch/warm_twin.log` in the background
+    (it skips what is already cached; ~35 min per cold build and minutes per toy pack on a busy PC). Then run
+    `test_va_look.py` and `test_perf.py` once each, one at a time. The engineering is finished and audited: nothing else
+    is left.
 
 ## Twin and effort rows
 - `px2_twin/effort/rows.json`: new rows `sear_stop_backer_hss_600` (923.6 MPa against 1300, u 0.71) and
