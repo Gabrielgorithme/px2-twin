@@ -112,6 +112,15 @@ is above the 0.85 line at both shots (estimates). Nothing has been lowered. Fixi
 section, a mid support, or material), which is a design choice on an approved part. Answered 12-20: the coordinator moved the finding to SEAR-MARGIN
 (06:20) and the part was replaced by the HSS flat BackerFlatHSS2x4 (SEAR-BACKER, option B ~11:30).
 
+## Tests (session 2, 12-20 ~14:30-15:00)
+- `python -m pytest -q tests/test_fe_cock.py tests/test_fe_handle.py tests/test_fe_dmesh.py tools/fe/test_fe.py::test_twin_not_converged_masking_and_manifest_staleness`:
+  34 passed. The staleness test the spec names passes.
+- Targeted: `python -m pytest -q tests/test_line_endings.py tests/test_fe_move.py tools/fe/test_fe.py tests/test_fe_export.py px2_twin/web/3d/test_view_mesh.py::test_fe_mesh_counts_and_positions`:
+  163 passed, 4 skipped, 1 failed. The failure is `tools/fe/test_fe.py::test_fe_field_demo_export` on
+  `Sear/L2_latched_600N_mu030_4140.json` (0 coinciding points). That is the sear field TWIN-MESH-1220 held on
+  px2_2026-12-17 (TEMPORARY, owner FE-SEAR-1219). Its files, its manifest entry and the test are byte-identical to main,
+  so it fails there too. Not a plate field, not touched here; FE-SEAR-1219 owns it.
+
 ## Decisions
 1. **Plate geometry from the 12-20 twin mesh and a STEP cut from the 12-20 assembly STEP**, not CAD-RESYNC's
    `*_frameB_2026-12-20.step` copies. The registered studies were built on the twin parts and on a STEP cut from the
