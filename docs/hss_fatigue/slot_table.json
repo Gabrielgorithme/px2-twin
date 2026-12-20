@@ -1,0 +1,110 @@
+{
+ "_labels": "simulated (CalculiX), nominal areas from the slot geometry.",
+ "t_eff_mm": 1.75,
+ "flat_mm": {
+  "dog": {
+   "back": 2.55,
+   "end": 0.5499999999999998
+  },
+  "tb": {
+   "back": 2.55,
+   "end": 2.05
+  }
+ },
+ "cases": {
+  "s600_h080": {
+   "key": "803e8b6e167d61a5",
+   "shot_N": 600,
+   "h_edge": 0.08,
+   "n_nodes": 217110,
+   "variant": "dog",
+   "bar_peak_vm_MPa": 1907.0,
+   "sides": {
+    "plus": {
+     "vm_MPa": 1455.0,
+     "vm_at_B": [
+      -206.581,
+      5.759,
+      12.672
+     ],
+     "max_principal_MPa": 313.5,
+     "max_principal_at_B": [
+      -206.5,
+      5.926,
+      12.809
+     ],
+     "min_principal_MPa": -2672.9,
+     "wall_force_N": {
+      "end": 254.8,
+      "back": 353.4
+     },
+     "nominal_area_mm2": {
+      "end": 0.962,
+      "back": 4.462
+     },
+     "fe_patch_area_mm2": {
+      "end": 0.4433,
+      "back": 0.9441
+     },
+     "avg_bearing_nominal_MPa": {
+      "end": 264.7,
+      "back": 79.2
+     },
+     "avg_bearing_fe_patch_MPa": {
+      "end": 574.7,
+      "back": 374.4
+     },
+     "limit_MPa": 460.0,
+     "u_peak_vm": 3.163,
+     "u_peak_max_principal": 0.682,
+     "u_avg_nominal": {
+      "end": 0.575,
+      "back": 0.172
+     }
+    },
+    "minus": {
+     "vm_MPa": 1986.2,
+     "vm_at_B": [
+      -206.596,
+      -5.751,
+      12.677
+     ],
+     "max_principal_MPa": 374.7,
+     "max_principal_at_B": [
+      -205.715,
+      -5.663,
+      11.38
+     ],
+     "min_principal_MPa": -3674.7,
+     "wall_force_N": {
+      "end": 405.0,
+      "back": 577.5
+     },
+     "nominal_area_mm2": {
+      "end": 0.962,
+      "back": 4.462
+     },
+     "fe_patch_area_mm2": {
+      "end": 0.4524,
+      "back": 1.3776
+     },
+     "avg_bearing_nominal_MPa": {
+      "end": 420.8,
+      "back": 129.4
+     },
+     "avg_bearing_fe_patch_MPa": {
+      "end": 895.2,
+      "back": 419.2
+     },
+     "limit_MPa": 460.0,
+     "u_peak_vm": 4.318,
+     "u_peak_max_principal": 0.815,
+     "u_avg_nominal": {
+      "end": 0.915,
+      "back": 0.281
+     }
+    }
+   }
+  }
+ }
+}

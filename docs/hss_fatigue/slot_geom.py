@@ -32,7 +32,7 @@ def slot_poly_tbone():
     moved so the walls the flat bears on stay flat. Bearing end u1 (end wall, carries the U force): reliefs centred on
     the back / front wall lines at u1 - R, tangent to the end wall, so the end wall is flat over its full 2.05 mm
     (today 0.55 mm between two diagonal reliefs). Free end u0 (0.05 gap): reliefs centred on the u0 end wall at
-    p0 + R / p1 - R, so the back wall runs flat from u0 to u1 - 2R (2.45 mm, today 2.55)."""
+    p0 + R / p1 - R, so the back wall runs flat from u0 to u1 - 2R (2.55 mm, as today)."""
     from shapely.geometry import Point, Polygon
     from shapely.ops import unary_union
     R = G.R_DOG

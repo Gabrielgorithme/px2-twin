@@ -59,7 +59,8 @@ export const REAL_RULES = [
   [/^NutV2$/, "toolsteel"],
   [/^BoltFletch$/, "pla"],
   [/^Bolt_B\d+/, "ti64"],
-  [/^Sear(Roller)?$/, "steel4140"],
+  [/^Sear$/, "al7075"], // HSS-FATIGUE: the Sear is all-7075-T6 (DESIGN_LOCK, Gabriel 12-17); takes the existing 7075 look
+  [/^SearRoller$/, "steel4140"],
   [/^(Trigger|Sear|BoltHold)Spring$|^(Safety)?DetentWire$/, "spring"],
   [/Dowel|^(Mirror)?6X25$|^StopPin|PivotPin$|Axle$|Needle$/, "dowel"],
   [/Nut$|Washer$/, "zinc"],
