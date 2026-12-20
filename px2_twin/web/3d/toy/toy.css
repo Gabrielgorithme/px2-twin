@@ -35,7 +35,7 @@
    chips stay in the DOM for the code and the tests, not drawn */
 .toy-strip > :not(.toy-speed, #toy-bolt-gr, #toy-bolt-out, #toy-load, #toy-load-mark, #toy-chip-dry, .toy-sp, #toy-reset, #toy-leave, .toy-note) { display: none !important; }
 .toy-strip { white-space: nowrap; }
-.toy-strip .toy-speed select { font: inherit; }
+.toy-strip .toy-speed select { font-size: inherit; }
 @media (max-width: 767px) {
   .toy-strip { gap: 4px; font-size: 12px; flex-wrap: wrap !important; height: auto !important; padding: 4px; background: var(--pan2, #fff); }
   .toy-strip .toy-sp { flex: 1 1 auto !important; }
