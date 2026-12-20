@@ -188,6 +188,59 @@
     "fe_key": "c9d8dfe195bfe6b2",
     "field": "SliderBody_MidPlate2/latched_517_mu030"
    }
+  },
+  "outplate_station": {
+   "name": "femove3_outplate_h1p25_s0p5_1220",
+   "key": "9f3bf5e19c4024a4",
+   "n_nodes": 122899,
+   "peak_vm_MPa": 151.54,
+   "peak_at_B": [
+    -188.645,
+    11.05,
+    23.066
+   ],
+   "u": 0.5491,
+   "allowable_MPa": 276.0,
+   "converged": false,
+   "change_pct": 7.510408469815948,
+   "convergence": "+7.5 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 144.26656711363395,
+     "at": [
+      -188.6197090143408,
+      11.054429760406538,
+      23.057377671678402
+     ],
+     "nodes": 116371
+    },
+    {
+     "vm": 140.16274995802883,
+     "at": [
+      -188.4126486487462,
+      10.658101089554131,
+      23.00940893441754
+     ],
+     "nodes": 117186
+    },
+    {
+     "vm": 151.54434962801906,
+     "at": [
+      -188.6447761853576,
+      11.049721341167484,
+      23.06614578092065
+     ],
+     "nodes": 122899
+    }
+   ],
+   "not_converged": null,
+   "unmasked_peak": null,
+   "equilibrium_ok": null,
+   "warnings": [],
+   "old": {
+    "fe_key": "384dd522e1cb3536",
+    "field": "SliderBody_OutPlateV2/moving_cocking_outplate_E40"
+   }
   }
  }
 }

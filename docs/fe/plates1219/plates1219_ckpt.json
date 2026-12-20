@@ -61,6 +61,26 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-20T05:14:09"
+  },
+  "outplate_station": {
+   "slot": "outplate_station",
+   "key": "9f3bf5e19c4024a4",
+   "name": "femove3_outplate_h1p25_s0p5_1220",
+   "where": "winder",
+   "peak_vm": 151.54434962801906,
+   "peak_at": [
+    -188.6447761853576,
+    11.049721341167484,
+    23.06614578092065
+   ],
+   "u": 0.5490737305363009,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": 7.510408469815948,
+   "equilibrium_error_pct": 1.6712994596030533e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T13:31:20"
   }
  }
 }
