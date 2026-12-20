@@ -16,6 +16,11 @@ the coordinator and never run, no guard, threshold or test weakened).
   alone (say so in the handoff).
 - It also waits for SEAR-BACKER, FE-PLATES-1219 and HSS-FATIGUE to merge: it removes the TEMPORARY flags they leave,
   and if HSS-FATIGUE ends with a slot geometry fix Gabriel approves and a CAD task applies, that save is covered here too.
+- **Also depends on SLOT-TBONE (coordinator 12-20 ~17:55).** Gabriel took HSS-FATIGUE's slot fix ("T-bone slot, judge on
+  average (Recommended)", 12-20 ~17:50): SLOT-TBONE (`run2/specs/SLOT-TBONE.md`) saves the T-bone reliefs in
+  SliderBody_MidPlateV2 Sketch19 (mirror following) and writes their cad_sync commands. This resync covers that save:
+  read its handoff and snapshot with the cam save, and re-solve both MidPlateV2 on the T-bone slot. The slot edge is
+  judged on average bearing (DESIGN_LOCK, 12-20 ~17:50); the peak is reported, not rated.
 - It belongs to the next phase, not to tonight's cut list.
 
 ## Why (evidence, 12-20 ~11:00)
