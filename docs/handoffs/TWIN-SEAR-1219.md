@@ -125,6 +125,13 @@ Run with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest`, one at a
   acceptance's new effort rows need; no existing row, tolerance or check changed.
 - **Sear colour left as 4140 steel** in `looks.js`: the sear is 7075 now, but `test_va_look.py` pins "Sear": "steel4140"
   and no rule here authorises that pin change (idea below). New parts only.
+- **Merge fix (12-20):** the inputs file `data/twin/builds/p2_sized_sear_stop.json` sits next to the build definitions,
+  so `list_builds()` took it for a build and `/api/twin/builds` failed on its missing `ea_kN`
+  (`tests/test_twin_api.py::test_builds_lists_the_definitions_with_notes`). `_sear_stop` is added to
+  `build.DATA_SUFFIXES`, the same way `_latch_spec` and `_lever_profile` are kept out. Moving the file instead would
+  change the cache-key path and the sources already cited; the suffix disturbs less. The builds listed are again
+  p2_pick, p2_pick_strbal, p2_sized. `test_cache_memory_disk_and_timings` failed once on a cold cache (25.7 s new
+  mass) while the full API file ran, then passed alone.
 
 ## Ideas (not acted on)
 - The Sear's look and drift label still say 4140 (`looks.js` "steel4140", pinned by `test_va_look.py`; `latch.sear_material_name`,
