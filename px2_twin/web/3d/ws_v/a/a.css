@@ -145,6 +145,8 @@ body.va.va-focus .va-ro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* Gabriel 12-20: in the Trigger close-up the model fills the stage: the readouts fold to the phase cell (bottom-left), hover shows them all */
 body.va:has(#cam-presets [data-cam="trigger"].on) .va-ro:not(:hover) { right: auto; grid-template-columns: auto; }
 body.va:has(#cam-presets [data-cam="trigger"].on) .va-ro:not(:hover) .ro:not(.ph) { display: none; }
+body.va:has(#cam-presets [data-cam="trigger"].on) .va-contour:not(:hover) .cx:not(:has(.fe-interp)), body.va:has(#cam-presets [data-cam="trigger"].on) .va-contour:not(:hover) .fe-held-line { display: none; }
+body.va:has(#cam-presets [data-cam="trigger"].on) .va-contour .fe-interp { font-size: 11px; white-space: normal; display: inline-block; max-width: 120px; }
 body.va:has(#cam-presets [data-cam="trigger"].on) .va-ro:not(:hover)::after { content: "hover: all readouts"; font-size: 13px; color: var(--mut); }
 body.va .va-ro .ro.ph .v { font-size: 18px; }
 @media (max-width: 1500px) { body.va .va-ro { grid-template-columns: repeat(4, minmax(0, 1fr)); } body.va .va-ro .ro:nth-child(n+9) { display: none; } }
