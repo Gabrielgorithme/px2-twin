@@ -2534,13 +2534,29 @@
      "sha256": "unknown",
      "mtime": null,
      "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-14 23:28)"
+    },
+    {
+     "cad": "Components/PlateSliderV3.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-06)"
+    },
+    {
+     "cad": "Components/PlateSliderV3_M.SLDPRT",
+     "sha256": "unknown",
+     "mtime": null,
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-06)"
     }
    ],
    "readers": [
     "px2_twin/core/string_seat.py",
-    "px2_twin/core/validation.py"
+    "px2_twin/core/validation.py",
+    "px2_twin/sims/string_opt/buildable.py",
+    "px2_twin/sims/string_opt/cad_grooves.py",
+    "px2_twin/sims/carriage_statics/plate_notch_geom.py",
+    "px2_twin/sims/carriage_statics/rear_stop_study.py"
    ],
-   "why_unknown": "CAD-RESYNC-1219 hash check: LeftCam was redrawn after this read (FE-1212's 12-12/13 cam, Gabriel approved; mass 17.34 -> 17.54 g) and this snapshot's cam section describes the 12-01 tracks (R8 hub, R28): genuinely behind, not only a missing hash. Re-extraction: next session"
+   "pinned": "kept on purpose (CAD-RESYNC-1219, docs/cad/CAD-RESYNC-1219/cad11_compare_2026-12-20.json against the 12-20 re-read cad11_reread_2026-12-20/): its primary cam track is today's CAD (sketch, profile and all 29 sweep faces identical; R6 end 132.079 deg), so buildable / cad_grooves' primary stay current; its cable track is the pre-cam-D cam (CAD-A redrew it 12-03; today's cam: FE-1212's 2026-12-13 LeftCam record, cam_outline_px2_2026-12-17) and its hooks are the pre-CAR-W 1.9 mm plate (today's: CAD-CARW 2026-12-05 snapshot, V3 volume equal; teeth in core/string_handover.py). string_seat keeps the |y| 10 sharp-edge draw seat on purpose (STR-HAND decision 3, conservative +8 % rear-stop force); STR-16's carriage_statics and the cable comparison are studies of that older geometry. Re-pointing a reader is that reader's own task"
   },
   {
    "derived": "data/cad_snapshots/2026-12-01_asbuilt.json",
@@ -3557,6 +3573,35 @@
    ],
    "readers": [
     "docs/trigger_hw/hw_geom.py sear_vs_nut_B()"
+   ]
+  },
+  {
+   "derived": "docs/cad/CAD-RESYNC-1219/cad11_reread_2026-12-20",
+   "what": "LeftCam, PlateSliderV3, PlateSliderV3_M re-read read-only (feature tree + dimensions, sketches, every face, mass): what CAD-11's 12-01 snapshot was built from, today",
+   "task": "CAD-RESYNC-1219",
+   "read_on": "2026-12-20T03:30",
+   "sources": [
+    {
+     "cad": "Components/LeftCam.SLDPRT",
+     "sha256": "d5ce3f0bbc2d3ce933d5387c15fdb64a9a1f4504b3ffc0d59e922d006b6333d2",
+     "mtime": "2026-12-14 23:28",
+     "basis": "hashed by cad11_reread.py (read_meta.json, unchanged across the read) and the cad_sync record; equal"
+    },
+    {
+     "cad": "Components/PlateSliderV3.SLDPRT",
+     "sha256": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865",
+     "mtime": "2026-12-06 20:48",
+     "basis": "hashed by cad11_reread.py (read_meta.json, unchanged across the read) and the cad_sync record; equal"
+    },
+    {
+     "cad": "Components/PlateSliderV3_M.SLDPRT",
+     "sha256": "2ea9d6a4c5b1200493b106a686ed4f07b554432e86d107293d833799de334c7c",
+     "mtime": "2026-12-06 20:49",
+     "basis": "hashed by cad11_reread.py (read_meta.json, unchanged across the read) and the cad_sync record; equal"
+    }
+   ],
+   "readers": [
+    "docs/cad/CAD-RESYNC-1219/cad11_compare.py"
    ]
   }
  ]

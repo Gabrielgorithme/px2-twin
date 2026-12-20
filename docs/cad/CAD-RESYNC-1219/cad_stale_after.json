@@ -1,35 +1,8 @@
 {
  "cad_folder": "C:\\Users\\gabri\\OneDrive\\PX2",
- "checked": "2026-12-20 03:16",
- "n_rows": 34,
- "stale": [
-  {
-   "derived": "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json",
-   "what": "cam grooves and string hooks",
-   "task": "CAD-11",
-   "read_on": "2026-12-01T00:00",
-   "readers": [
-    "px2_twin/core/string_seat.py",
-    "px2_twin/core/validation.py"
-   ],
-   "state": "stale",
-   "kind": "live",
-   "behind": [
-    {
-     "cad": "Components/LeftCam.SLDPRT",
-     "at_read": "unknown",
-     "read_mtime": null,
-     "state": "unknown",
-     "now_mtime": "2026-12-14 23:28",
-     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-14 23:28)"
-    }
-   ],
-   "n_sources": 1,
-   "why_unknown": "CAD-RESYNC-1219 hash check: LeftCam was redrawn after this read (FE-1212's 12-12/13 cam, Gabriel approved; mass 17.34 -> 17.54 g) and this snapshot's cam section describes the 12-01 tracks (R8 hub, R28): genuinely behind, not only a missing hash. Re-extraction: next session",
-   "pinned": null,
-   "superseded_by": null
-  }
- ],
+ "checked": "2026-12-20 03:40",
+ "n_rows": 35,
+ "stale": [],
  "current": [
   "data/cad_sync/reference.json",
   "docs/sear_bush/searbush_asbuilt_spec.json",
@@ -49,7 +22,8 @@
   "docs/fe/inputs/TriggerLeft_2026-12-20.step",
   "docs/fe/inputs/TriggerRight_2026-12-20.step",
   "docs/cad/CAD-RESYNC-1219/sear_cad_profiles_2026-12-20.json",
-  "docs/cad/CAD-RESYNC-1219/sear_vs_nut_2026-12-20.json"
+  "docs/cad/CAD-RESYNC-1219/sear_vs_nut_2026-12-20.json",
+  "docs/cad/CAD-RESYNC-1219/cad11_reread_2026-12-20"
  ],
  "pinned": [
   {
@@ -513,6 +487,52 @@
    "superseded_by": null
   },
   {
+   "derived": "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json",
+   "what": "cam grooves and string hooks",
+   "task": "CAD-11",
+   "read_on": "2026-12-01T00:00",
+   "readers": [
+    "px2_twin/core/string_seat.py",
+    "px2_twin/core/validation.py",
+    "px2_twin/sims/string_opt/buildable.py",
+    "px2_twin/sims/string_opt/cad_grooves.py",
+    "px2_twin/sims/carriage_statics/plate_notch_geom.py",
+    "px2_twin/sims/carriage_statics/rear_stop_study.py"
+   ],
+   "state": "stale",
+   "kind": "pinned",
+   "behind": [
+    {
+     "cad": "Components/LeftCam.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-14 23:28",
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-14 23:28)"
+    },
+    {
+     "cad": "Components/PlateSliderV3.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-06 20:48",
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-06)"
+    },
+    {
+     "cad": "Components/PlateSliderV3_M.SLDPRT",
+     "at_read": "unknown",
+     "read_mtime": null,
+     "state": "unknown",
+     "now_mtime": "2026-12-06 20:49",
+     "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-06)"
+    }
+   ],
+   "n_sources": 3,
+   "why_unknown": null,
+   "pinned": "kept on purpose (CAD-RESYNC-1219, docs/cad/CAD-RESYNC-1219/cad11_compare_2026-12-20.json against the 12-20 re-read cad11_reread_2026-12-20/): its primary cam track is today's CAD (sketch, profile and all 29 sweep faces identical; R6 end 132.079 deg), so buildable / cad_grooves' primary stay current; its cable track is the pre-cam-D cam (CAD-A redrew it 12-03; today's cam: FE-1212's 2026-12-13 LeftCam record, cam_outline_px2_2026-12-17) and its hooks are the pre-CAR-W 1.9 mm plate (today's: CAD-CARW 2026-12-05 snapshot, V3 volume equal; teeth in core/string_handover.py). string_seat keeps the |y| 10 sharp-edge draw seat on purpose (STR-HAND decision 3, conservative +8 % rear-stop force); STR-16's carriage_statics and the cable comparison are studies of that older geometry. Re-pointing a reader is that reader's own task",
+   "superseded_by": null
+  },
+  {
    "derived": "data/cad_snapshots/2026-12-01_asbuilt.json",
    "what": "as-built latch polygons, nut pivot, strings and pins",
    "task": "CAD-02",
@@ -885,5 +905,5 @@
   }
  ],
  "pending_refusals": [],
- "ok": false
+ "ok": true
 }

@@ -1,0 +1,3845 @@
+{
+ "features": [
+  [
+   "Comments",
+   "CommentsFolder",
+   false,
+   []
+  ],
+  [
+   "Favorites",
+   "FavoriteFolder",
+   false,
+   []
+  ],
+  [
+   "History",
+   "HistoryFolder",
+   false,
+   []
+  ],
+  [
+   "Selection Sets",
+   "SelectionSetFolder",
+   false,
+   []
+  ],
+  [
+   "Sensors",
+   "SensorFolder",
+   false,
+   []
+  ],
+  [
+   "Design Binder",
+   "DocsFolder",
+   false,
+   []
+  ],
+  [
+   "Annotations",
+   "DetailCabinet",
+   false,
+   []
+  ],
+  [
+   "Surface Bodies",
+   "SurfaceBodyFolder",
+   false,
+   []
+  ],
+  [
+   "Solid Bodies",
+   "SolidBodyFolder",
+   false,
+   []
+  ],
+  [
+   "Lights and Cameras",
+   "EnvFolder",
+   false,
+   []
+  ],
+  [
+   "Markups",
+   "InkMarkupFolder",
+   false,
+   []
+  ],
+  [
+   "Equations",
+   "EqnFolder",
+   false,
+   []
+  ],
+  [
+   "7075-T6, Plate (SS)",
+   "MaterialFolder",
+   false,
+   []
+  ],
+  [
+   "Front Plane",
+   "RefPlane",
+   false,
+   []
+  ],
+  [
+   "Top Plane",
+   "RefPlane",
+   false,
+   []
+  ],
+  [
+   "Right Plane",
+   "RefPlane",
+   false,
+   []
+  ],
+  [
+   "Origin",
+   "OriginProfileFeature",
+   false,
+   []
+  ],
+  [
+   "Sketch1",
+   "ProfileFeature",
+   false,
+   [
+    [
+     "D2@Sketch1@PlateSliderV3.Part",
+     5.0
+    ],
+    [
+     "D3@Sketch1@PlateSliderV3.Part",
+     7.0
+    ],
+    [
+     "D4@Sketch1@PlateSliderV3.Part",
+     12.22
+    ],
+    [
+     "D10@Sketch1@PlateSliderV3.Part",
+     0.4
+    ],
+    [
+     "D13@Sketch1@PlateSliderV3.Part",
+     0.8
+    ],
+    [
+     "D14@Sketch1@PlateSliderV3.Part",
+     1.5
+    ],
+    [
+     "D15@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D6@Sketch1@PlateSliderV3.Part",
+     13.0
+    ],
+    [
+     "D7@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D8@Sketch1@PlateSliderV3.Part",
+     4.0
+    ],
+    [
+     "D9@Sketch1@PlateSliderV3.Part",
+     0.820264
+    ],
+    [
+     "D11@Sketch1@PlateSliderV3.Part",
+     23.734389
+    ],
+    [
+     "D12@Sketch1@PlateSliderV3.Part",
+     0.60396
+    ],
+    [
+     "D16@Sketch1@PlateSliderV3.Part",
+     9.50286
+    ],
+    [
+     "D17@Sketch1@PlateSliderV3.Part",
+     4.593969
+    ],
+    [
+     "D18@Sketch1@PlateSliderV3.Part",
+     5.508217
+    ],
+    [
+     "D5@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D19@Sketch1@PlateSliderV3.Part",
+     4.7
+    ],
+    [
+     "D20@Sketch1@PlateSliderV3.Part",
+     1.0
+    ],
+    [
+     "D21@Sketch1@PlateSliderV3.Part",
+     3.5
+    ],
+    [
+     "D22@Sketch1@PlateSliderV3.Part",
+     17.6
+    ],
+    [
+     "D23@Sketch1@PlateSliderV3.Part",
+     6.6
+    ],
+    [
+     "D24@Sketch1@PlateSliderV3.Part",
+     1.8
+    ],
+    [
+     "D25@Sketch1@PlateSliderV3.Part",
+     10.7
+    ],
+    [
+     "D26@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D27@Sketch1@PlateSliderV3.Part",
+     12.0
+    ],
+    [
+     "D28@Sketch1@PlateSliderV3.Part",
+     14.0
+    ],
+    [
+     "D29@Sketch1@PlateSliderV3.Part",
+     8.6
+    ],
+    [
+     "D30@Sketch1@PlateSliderV3.Part",
+     115.56
+    ],
+    [
+     "D31@Sketch1@PlateSliderV3.Part",
+     1.1
+    ],
+    [
+     "D32@Sketch1@PlateSliderV3.Part",
+     4.2
+    ],
+    [
+     "D33@Sketch1@PlateSliderV3.Part",
+     120.0
+    ],
+    [
+     "D34@Sketch1@PlateSliderV3.Part",
+     7.6
+    ],
+    [
+     "D35@Sketch1@PlateSliderV3.Part",
+     2.467
+    ],
+    [
+     "D36@Sketch1@PlateSliderV3.Part",
+     1.228744
+    ],
+    [
+     "D37@Sketch1@PlateSliderV3.Part",
+     1.691221
+    ]
+   ]
+  ],
+  [
+   "Boss-Extrude1",
+   "Extrusion",
+   false,
+   [
+    [
+     "D1@Boss-Extrude1@PlateSliderV3.Part",
+     1.9
+    ],
+    [
+     "D2@Sketch1@PlateSliderV3.Part",
+     5.0
+    ],
+    [
+     "D3@Sketch1@PlateSliderV3.Part",
+     7.0
+    ],
+    [
+     "D4@Sketch1@PlateSliderV3.Part",
+     12.22
+    ],
+    [
+     "D10@Sketch1@PlateSliderV3.Part",
+     0.4
+    ],
+    [
+     "D13@Sketch1@PlateSliderV3.Part",
+     0.8
+    ],
+    [
+     "D14@Sketch1@PlateSliderV3.Part",
+     1.5
+    ],
+    [
+     "D15@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D6@Sketch1@PlateSliderV3.Part",
+     13.0
+    ],
+    [
+     "D7@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D8@Sketch1@PlateSliderV3.Part",
+     4.0
+    ],
+    [
+     "D9@Sketch1@PlateSliderV3.Part",
+     0.820264
+    ],
+    [
+     "D11@Sketch1@PlateSliderV3.Part",
+     23.734389
+    ],
+    [
+     "D12@Sketch1@PlateSliderV3.Part",
+     0.60396
+    ],
+    [
+     "D16@Sketch1@PlateSliderV3.Part",
+     9.50286
+    ],
+    [
+     "D17@Sketch1@PlateSliderV3.Part",
+     4.593969
+    ],
+    [
+     "D18@Sketch1@PlateSliderV3.Part",
+     5.508217
+    ],
+    [
+     "D5@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D19@Sketch1@PlateSliderV3.Part",
+     4.7
+    ],
+    [
+     "D20@Sketch1@PlateSliderV3.Part",
+     1.0
+    ],
+    [
+     "D21@Sketch1@PlateSliderV3.Part",
+     3.5
+    ],
+    [
+     "D22@Sketch1@PlateSliderV3.Part",
+     17.6
+    ],
+    [
+     "D23@Sketch1@PlateSliderV3.Part",
+     6.6
+    ],
+    [
+     "D24@Sketch1@PlateSliderV3.Part",
+     1.8
+    ],
+    [
+     "D25@Sketch1@PlateSliderV3.Part",
+     10.7
+    ],
+    [
+     "D26@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D27@Sketch1@PlateSliderV3.Part",
+     12.0
+    ],
+    [
+     "D28@Sketch1@PlateSliderV3.Part",
+     14.0
+    ],
+    [
+     "D29@Sketch1@PlateSliderV3.Part",
+     8.6
+    ],
+    [
+     "D30@Sketch1@PlateSliderV3.Part",
+     115.56
+    ],
+    [
+     "D31@Sketch1@PlateSliderV3.Part",
+     1.1
+    ],
+    [
+     "D32@Sketch1@PlateSliderV3.Part",
+     4.2
+    ],
+    [
+     "D33@Sketch1@PlateSliderV3.Part",
+     120.0
+    ],
+    [
+     "D34@Sketch1@PlateSliderV3.Part",
+     7.6
+    ],
+    [
+     "D35@Sketch1@PlateSliderV3.Part",
+     2.467
+    ],
+    [
+     "D36@Sketch1@PlateSliderV3.Part",
+     1.228744
+    ],
+    [
+     "D37@Sketch1@PlateSliderV3.Part",
+     1.691221
+    ]
+   ]
+  ],
+  [
+   "Fillet1",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet1@PlateSliderV3.Part",
+     3.5
+    ]
+   ]
+  ],
+  [
+   "Fillet4",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet4@PlateSliderV3.Part",
+     0.5
+    ]
+   ]
+  ],
+  [
+   "Plane1",
+   "RefPlane",
+   false,
+   []
+  ],
+  [
+   "Sketch3",
+   "ProfileFeature",
+   false,
+   [
+    [
+     "D1@Sketch3@PlateSliderV3.Part",
+     1.75
+    ]
+   ]
+  ],
+  [
+   "Cut-Extrude1",
+   "Cut",
+   false,
+   [
+    [
+     "D1@Sketch3@PlateSliderV3.Part",
+     1.75
+    ]
+   ]
+  ],
+  [
+   "Fillet3",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet3@PlateSliderV3.Part",
+     1.0
+    ]
+   ]
+  ],
+  [
+   "Sketch_FrontPinBar",
+   "ProfileFeature",
+   false,
+   [
+    [
+     "D1@Sketch_FrontPinBar@PlateSliderV3.Part",
+     9.0
+    ],
+    [
+     "D2@Sketch_FrontPinBar@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D3@Sketch_FrontPinBar@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D4@Sketch_FrontPinBar@PlateSliderV3.Part",
+     0.0
+    ],
+    [
+     "D5@Sketch_FrontPinBar@PlateSliderV3.Part",
+     6.11
+    ],
+    [
+     "D6@Sketch_FrontPinBar@PlateSliderV3.Part",
+     13.211658
+    ],
+    [
+     "D7@Sketch_FrontPinBar@PlateSliderV3.Part",
+     6.392685
+    ]
+   ]
+  ],
+  [
+   "Sketch_FrontPinArm",
+   "ProfileFeature",
+   false,
+   [
+    [
+     "D1@Sketch_FrontPinArm@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D2@Sketch_FrontPinArm@PlateSliderV3.Part",
+     4.0
+    ],
+    [
+     "D3@Sketch_FrontPinArm@PlateSliderV3.Part",
+     13.212075
+    ],
+    [
+     "D4@Sketch_FrontPinArm@PlateSliderV3.Part",
+     12.502928
+    ],
+    [
+     "D5@Sketch_FrontPinArm@PlateSliderV3.Part",
+     2.89279
+    ],
+    [
+     "D6@Sketch_FrontPinArm@PlateSliderV3.Part",
+     9.711624
+    ],
+    [
+     "D7@Sketch_FrontPinArm@PlateSliderV3.Part",
+     5.299374
+    ],
+    [
+     "D8@Sketch_FrontPinArm@PlateSliderV3.Part",
+     15.450781
+    ]
+   ]
+  ],
+  [
+   "Cut-Extrude3",
+   "ICE",
+   false,
+   [
+    [
+     "D1@Cut-Extrude3@PlateSliderV3.Part",
+     10.0
+    ],
+    [
+     "D2@Sketch1@PlateSliderV3.Part",
+     5.0
+    ],
+    [
+     "D3@Sketch1@PlateSliderV3.Part",
+     7.0
+    ],
+    [
+     "D4@Sketch1@PlateSliderV3.Part",
+     12.22
+    ],
+    [
+     "D10@Sketch1@PlateSliderV3.Part",
+     0.4
+    ],
+    [
+     "D13@Sketch1@PlateSliderV3.Part",
+     0.8
+    ],
+    [
+     "D14@Sketch1@PlateSliderV3.Part",
+     1.5
+    ],
+    [
+     "D15@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D6@Sketch1@PlateSliderV3.Part",
+     13.0
+    ],
+    [
+     "D7@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D8@Sketch1@PlateSliderV3.Part",
+     4.0
+    ],
+    [
+     "D9@Sketch1@PlateSliderV3.Part",
+     0.820264
+    ],
+    [
+     "D11@Sketch1@PlateSliderV3.Part",
+     23.734389
+    ],
+    [
+     "D12@Sketch1@PlateSliderV3.Part",
+     0.60396
+    ],
+    [
+     "D16@Sketch1@PlateSliderV3.Part",
+     9.50286
+    ],
+    [
+     "D17@Sketch1@PlateSliderV3.Part",
+     4.593969
+    ],
+    [
+     "D18@Sketch1@PlateSliderV3.Part",
+     5.508217
+    ],
+    [
+     "D5@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D19@Sketch1@PlateSliderV3.Part",
+     4.7
+    ],
+    [
+     "D20@Sketch1@PlateSliderV3.Part",
+     1.0
+    ],
+    [
+     "D21@Sketch1@PlateSliderV3.Part",
+     3.5
+    ],
+    [
+     "D22@Sketch1@PlateSliderV3.Part",
+     17.6
+    ],
+    [
+     "D23@Sketch1@PlateSliderV3.Part",
+     6.6
+    ],
+    [
+     "D24@Sketch1@PlateSliderV3.Part",
+     1.8
+    ],
+    [
+     "D25@Sketch1@PlateSliderV3.Part",
+     10.7
+    ],
+    [
+     "D26@Sketch1@PlateSliderV3.Part",
+     3.0
+    ],
+    [
+     "D27@Sketch1@PlateSliderV3.Part",
+     12.0
+    ],
+    [
+     "D28@Sketch1@PlateSliderV3.Part",
+     14.0
+    ],
+    [
+     "D29@Sketch1@PlateSliderV3.Part",
+     8.6
+    ],
+    [
+     "D30@Sketch1@PlateSliderV3.Part",
+     115.56
+    ],
+    [
+     "D31@Sketch1@PlateSliderV3.Part",
+     1.1
+    ],
+    [
+     "D32@Sketch1@PlateSliderV3.Part",
+     4.2
+    ],
+    [
+     "D33@Sketch1@PlateSliderV3.Part",
+     120.0
+    ],
+    [
+     "D34@Sketch1@PlateSliderV3.Part",
+     7.6
+    ],
+    [
+     "D35@Sketch1@PlateSliderV3.Part",
+     2.467
+    ],
+    [
+     "D36@Sketch1@PlateSliderV3.Part",
+     1.228744
+    ],
+    [
+     "D37@Sketch1@PlateSliderV3.Part",
+     1.691221
+    ]
+   ]
+  ],
+  [
+   "Plane2",
+   "RefPlane",
+   false,
+   [
+    [
+     "D1@Plane2@PlateSliderV3.Part",
+     8.1
+    ]
+   ]
+  ],
+  [
+   "Sketch_CARW_Head",
+   "ProfileFeature",
+   false,
+   [
+    [
+     "D1@Sketch_CARW_Head@PlateSliderV3.Part",
+     9.45
+    ]
+   ]
+  ],
+  [
+   "Boss_CARW_Head",
+   "ICE",
+   false,
+   [
+    [
+     "D1@Boss_CARW_Head@PlateSliderV3.Part",
+     4.2
+    ],
+    [
+     "D19@Boss_CARW_Head@PlateSliderV3.Part",
+     1.9
+    ],
+    [
+     "D1@Sketch_CARW_Head@PlateSliderV3.Part",
+     9.45
+    ]
+   ]
+  ],
+  [
+   "Sketch_CARW_Tooth",
+   "ProfileFeature",
+   false,
+   [
+    [
+     "D1@Sketch_CARW_Tooth@PlateSliderV3.Part",
+     8.0
+    ],
+    [
+     "D2@Sketch_CARW_Tooth@PlateSliderV3.Part",
+     2.785
+    ],
+    [
+     "D3@Sketch_CARW_Tooth@PlateSliderV3.Part",
+     1.789
+    ],
+    [
+     "D4@Sketch_CARW_Tooth@PlateSliderV3.Part",
+     2.785
+    ]
+   ]
+  ],
+  [
+   "Boss_CARW_Tooth",
+   "ICE",
+   false,
+   [
+    [
+     "D1@Boss_CARW_Tooth@PlateSliderV3.Part",
+     2.0
+    ],
+    [
+     "D19@Boss_CARW_Tooth@PlateSliderV3.Part",
+     4.1
+    ],
+    [
+     "D1@Sketch_CARW_Tooth@PlateSliderV3.Part",
+     8.0
+    ],
+    [
+     "D2@Sketch_CARW_Tooth@PlateSliderV3.Part",
+     2.785
+    ],
+    [
+     "D3@Sketch_CARW_Tooth@PlateSliderV3.Part",
+     1.789
+    ],
+    [
+     "D4@Sketch_CARW_Tooth@PlateSliderV3.Part",
+     2.785
+    ]
+   ]
+  ],
+  [
+   "Fillet_CARW_StringRound",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet_CARW_StringRound@PlateSliderV3.Part",
+     1.5
+    ]
+   ]
+  ],
+  [
+   "Fillet_CARW_ToothRoot",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet_CARW_ToothRoot@PlateSliderV3.Part",
+     1.0
+    ]
+   ]
+  ],
+  [
+   "Fillet_CARW_ToothFront",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet_CARW_ToothFront@PlateSliderV3.Part",
+     1.1
+    ]
+   ]
+  ],
+  [
+   "Fillet_CARW_ChannelEdgeBreak",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet_CARW_ChannelEdgeBreak@PlateSliderV3.Part",
+     0.3
+    ]
+   ]
+  ],
+  [
+   "Sketch7",
+   "ProfileFeature",
+   false,
+   [
+    [
+     "D2@Sketch7@PlateSliderV3.Part",
+     2.7
+    ],
+    [
+     "D1@Sketch7@PlateSliderV3.Part",
+     2.8
+    ],
+    [
+     "D3@Sketch7@PlateSliderV3.Part",
+     6.0
+    ]
+   ]
+  ],
+  [
+   "M2.5 Tapped Hole1",
+   "HoleWzd",
+   false,
+   [
+    [
+     "D2@Hole Thread1@PlateSliderV3.Part",
+     3.05
+    ],
+    [
+     "D1@Hole Thread1@PlateSliderV3.Part",
+     5.0
+    ],
+    [
+     "Tap Drill Dia.@Sketch9@PlateSliderV3.Part",
+     2.05
+    ],
+    [
+     "Tap Drill Depth@Sketch9@PlateSliderV3.Part",
+     6.147885
+    ],
+    [
+     "Drill Angle@Sketch9@PlateSliderV3.Part",
+     118.0
+    ],
+    [
+     "D2@Sketch7@PlateSliderV3.Part",
+     2.7
+    ],
+    [
+     "D1@Sketch7@PlateSliderV3.Part",
+     2.8
+    ],
+    [
+     "D3@Sketch7@PlateSliderV3.Part",
+     6.0
+    ]
+   ]
+  ],
+  [
+   "Fillet_NotchOuterEdge",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet_NotchOuterEdge@PlateSliderV3.Part",
+     1.5
+    ]
+   ]
+  ],
+  [
+   "Fillet6",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet6@PlateSliderV3.Part",
+     1.5
+    ]
+   ]
+  ],
+  [
+   "Fillet7",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet7@PlateSliderV3.Part",
+     1.5
+    ]
+   ]
+  ],
+  [
+   "Chamfer1",
+   "Chamfer",
+   false,
+   [
+    [
+     "D1@Chamfer1@PlateSliderV3.Part",
+     2.0
+    ],
+    [
+     "D2@Chamfer1@PlateSliderV3.Part",
+     45.0
+    ]
+   ]
+  ],
+  [
+   "Fillet8",
+   "Fillet",
+   false,
+   [
+    [
+     "D1@Fillet8@PlateSliderV3.Part",
+     0.5
+    ]
+   ]
+  ]
+ ],
+ "sketches": {
+  "Sketch1": {
+   "sketch_to_model_rowvec": [
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "segments": [
+    {
+     "type": 1,
+     "constr": false,
+     "len": 15.707963,
+     "p0": [
+      2.39076,
+      -5.37907,
+      0.0
+     ],
+     "p1": [
+      2.39076,
+      -5.37907,
+      0.0
+     ],
+     "c": [
+      0.0,
+      -6.11,
+      0.0
+     ],
+     "r": 2.5,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 9.424778,
+     "p0": [
+      1.43446,
+      6.54856,
+      0.0
+     ],
+     "p1": [
+      1.43446,
+      6.54856,
+      0.0
+     ],
+     "c": [
+      0.0,
+      6.11,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 2.576935,
+     "p0": [
+      -13.59701,
+      13.7705,
+      0.0
+     ],
+     "p1": [
+      -12.63274,
+      12.44328,
+      0.0
+     ],
+     "c": [
+      -13.11488,
+      13.10689,
+      0.0
+     ],
+     "r": 0.820264,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": true,
+     "len": 2.356194,
+     "p0": [
+      -9.64064,
+      8.32501,
+      0.0
+     ],
+     "p1": [
+      -9.30879,
+      10.42021,
+      0.0
+     ],
+     "c": [
+      -10.52231,
+      9.53853,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": true,
+     "len": 2.356194,
+     "p0": [
+      -10.53753,
+      12.11143,
+      0.0
+     ],
+     "p1": [
+      -12.63274,
+      12.44328,
+      0.0
+     ],
+     "c": [
+      -11.75106,
+      11.22975,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": true,
+     "len": 9.424778,
+     "p0": [
+      -10.3166,
+      11.66831,
+      0.0
+     ],
+     "p1": [
+      -10.3166,
+      11.66831,
+      0.0
+     ],
+     "c": [
+      -11.75106,
+      11.22975,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 12.69937,
+     "p0": [
+      12.74807,
+      8.52993,
+      0.0
+     ],
+     "p1": [
+      13.54374,
+      16.48915,
+      0.0
+     ],
+     "c": [
+      13.21207,
+      12.50293,
+      0.0
+     ],
+     "r": 4.0,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 9.424778,
+     "p0": [
+      14.64653,
+      12.94149,
+      0.0
+     ],
+     "p1": [
+      14.64653,
+      12.94149,
+      0.0
+     ],
+     "c": [
+      13.21207,
+      12.50293,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": true,
+     "len": 0.660845,
+     "p0": [
+      -3.5,
+      -2.61143,
+      0.0
+     ],
+     "p1": [
+      -3.71053,
+      -3.22521,
+      0.0
+     ],
+     "c": [
+      -4.5,
+      -2.61143,
+      0.0
+     ],
+     "r": 1.0,
+     "rot": -1
+    },
+    {
+     "type": 1,
+     "constr": true,
+     "len": 20.977431,
+     "p0": [
+      -3.71053,
+      -3.22521,
+      0.0
+     ],
+     "p1": [
+      3.71053,
+      -3.22521,
+      0.0
+     ],
+     "c": [
+      0.0,
+      -6.11,
+      0.0
+     ],
+     "r": 4.7,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 0.660845,
+     "p0": [
+      3.71053,
+      -3.22521,
+      0.0
+     ],
+     "p1": [
+      3.5,
+      -2.61143,
+      0.0
+     ],
+     "c": [
+      4.5,
+      -2.61143,
+      0.0
+     ],
+     "r": 1.0,
+     "rot": -1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 0.899377,
+     "p0": [
+      -9.64064,
+      8.32501,
+      0.0
+     ],
+     "p1": [
+      -9.10964,
+      9.03421,
+      0.0
+     ],
+     "c": [
+      -10.52231,
+      9.53853,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 5.654867,
+     "p0": [
+      1.9659,
+      14.3933,
+      0.0
+     ],
+     "p1": [
+      0.39789,
+      17.63388,
+      0.0
+     ],
+     "c": [
+      1.18189,
+      16.01359,
+      0.0
+     ],
+     "r": 1.8,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 2.141297,
+     "p0": [
+      -10.67585,
+      12.27566,
+      0.0
+     ],
+     "p1": [
+      -12.63274,
+      12.44328,
+      0.0
+     ],
+     "c": [
+      -11.75106,
+      11.22975,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 1.003258,
+     "p0": [
+      -7.3016,
+      20.06187,
+      0.0
+     ],
+     "p1": [
+      -6.48764,
+      20.64035,
+      0.0
+     ],
+     "c": [
+      -5.18096,
+      17.93987,
+      0.0
+     ],
+     "r": 3.0,
+     "rot": -1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 21.979263,
+     "p0": [
+      -3.01629,
+      -2.50556,
+      0.0
+     ],
+     "p1": [
+      3.71053,
+      -3.22521,
+      0.0
+     ],
+     "c": [
+      0.0,
+      -6.11,
+      0.0
+     ],
+     "r": 4.7,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 0.881166,
+     "p0": [
+      -3.01629,
+      -2.50556,
+      0.0
+     ],
+     "p1": [
+      -2.62515,
+      -1.74213,
+      0.0
+     ],
+     "c": [
+      -3.72223,
+      -1.66196,
+      0.0
+     ],
+     "r": 1.1,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 3.451678,
+     "p0": [
+      -2.38744,
+      1.51101,
+      0.0
+     ],
+     "p1": [
+      -3.5,
+      4.67655,
+      0.0
+     ],
+     "c": [
+      -6.57628,
+      1.81708,
+      0.0
+     ],
+     "r": 4.2,
+     "rot": 1
+    },
+    {
+     "type": 0,
+     "constr": true,
+     "len": 12.22,
+     "p0": [
+      0.0,
+      6.11,
+      0.0
+     ],
+     "p1": [
+      0.0,
+      -6.11,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": true,
+     "len": 12.221429,
+     "p0": [
+      -3.5,
+      -2.61143,
+      0.0
+     ],
+     "p1": [
+      -3.5,
+      9.61,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": true,
+     "len": 7.0,
+     "p0": [
+      -3.5,
+      9.61,
+      0.0
+     ],
+     "p1": [
+      3.5,
+      9.61,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 12.221429,
+     "p0": [
+      3.5,
+      -2.61143,
+      0.0
+     ],
+     "p1": [
+      3.5,
+      9.61,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 6.373813,
+     "p0": [
+      -3.5,
+      9.61,
+      0.0
+     ],
+     "p1": [
+      -9.49402,
+      7.44268,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 0.8,
+     "p0": [
+      -9.49402,
+      7.44268,
+      0.0
+     ],
+     "p1": [
+      -9.96424,
+      8.08989,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": true,
+     "len": 1.640528,
+     "p0": [
+      -12.63274,
+      12.44328,
+      0.0
+     ],
+     "p1": [
+      -13.59701,
+      13.7705,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 0.4,
+     "p0": [
+      -9.96424,
+      8.08989,
+      0.0
+     ],
+     "p1": [
+      -9.64064,
+      8.32501,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": true,
+     "len": 2.090465,
+     "p0": [
+      -9.30879,
+      10.42021,
+      0.0
+     ],
+     "p1": [
+      -10.53753,
+      12.11143,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": true,
+     "len": 12.134187,
+     "p0": [
+      -13.59701,
+      13.7705,
+      0.0
+     ],
+     "p1": [
+      -5.0141,
+      22.34791,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": true,
+     "len": 6.127991,
+     "p0": [
+      -5.0141,
+      22.34791,
+      0.0
+     ],
+     "p1": [
+      -1.01945,
+      17.70086,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 9.31093,
+     "p0": [
+      3.5,
+      9.61,
+      0.0
+     ],
+     "p1": [
+      12.74807,
+      8.52993,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": true,
+     "len": 14.613517,
+     "p0": [
+      13.54374,
+      16.48915,
+      0.0
+     ],
+     "p1": [
+      -1.01945,
+      17.70086,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 12.303952,
+     "p0": [
+      -9.10964,
+      9.03421,
+      0.0
+     ],
+     "p1": [
+      1.9659,
+      14.3933,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 12.301955,
+     "p0": [
+      0.39789,
+      17.63388,
+      0.0
+     ],
+     "p1": [
+      -10.67585,
+      12.27566,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 8.900204,
+     "p0": [
+      -13.59701,
+      13.7705,
+      0.0
+     ],
+     "p1": [
+      -7.3016,
+      20.06187,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 6.188584,
+     "p0": [
+      -6.48764,
+      20.64035,
+      0.0
+     ],
+     "p1": [
+      -0.91692,
+      23.33584,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 2.120738,
+     "p0": [
+      -0.91692,
+      23.33584,
+      0.0
+     ],
+     "p1": [
+      1.19063,
+      23.57202,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 10.829341,
+     "p0": [
+      1.19063,
+      23.57202,
+      0.0
+     ],
+     "p1": [
+      9.65172,
+      16.81298,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 3.905473,
+     "p0": [
+      9.65172,
+      16.81298,
+      0.0
+     ],
+     "p1": [
+      13.54374,
+      16.48915,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 3.261806,
+     "p0": [
+      -2.62515,
+      -1.74213,
+      0.0
+     ],
+     "p1": [
+      -2.38744,
+      1.51101,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 4.933453,
+     "p0": [
+      -3.5,
+      4.67655,
+      0.0
+     ],
+     "p1": [
+      -3.5,
+      9.61,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": true,
+     "len": 26.905357,
+     "p0": [
+      0.0,
+      -6.11,
+      0.0
+     ],
+     "p1": [
+      -11.71884,
+      18.10914,
+      0.0
+     ]
+    }
+   ]
+  },
+  "Sketch3": {
+   "sketch_to_model_rowvec": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    -0.0,
+    -0.0,
+    1.9
+   ],
+   "segments": [
+    {
+     "type": 1,
+     "constr": false,
+     "len": 10.995574,
+     "p0": [
+      -2.25082,
+      -4.01292,
+      0.0
+     ],
+     "p1": [
+      -2.25082,
+      -4.01292,
+      0.0
+     ],
+     "c": [
+      -3.92436,
+      -4.52457,
+      0.0
+     ],
+     "r": 1.75,
+     "rot": -1
+    },
+    {
+     "type": 1,
+     "constr": true,
+     "len": 9.424778,
+     "p0": [
+      -2.4899,
+      -4.08601,
+      0.0
+     ],
+     "p1": [
+      -2.4899,
+      -4.08601,
+      0.0
+     ],
+     "c": [
+      -3.92436,
+      -4.52457,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    }
+   ]
+  },
+  "Sketch_FrontPinBar": {
+   "sketch_to_model_rowvec": [
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "segments": [
+    {
+     "type": 1,
+     "constr": false,
+     "len": 14.137167,
+     "p0": [
+      11.25165,
+      16.55341,
+      0.0
+     ],
+     "p1": [
+      15.17167,
+      8.45196,
+      0.0
+     ],
+     "c": [
+      13.21166,
+      12.50269,
+      0.0
+     ],
+     "r": 4.5,
+     "rot": -1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 14.137167,
+     "p0": [
+      1.96001,
+      2.05928,
+      0.0
+     ],
+     "p1": [
+      -1.96001,
+      10.16072,
+      0.0
+     ],
+     "c": [
+      -0.0,
+      6.11,
+      0.0
+     ],
+     "r": 4.5,
+     "rot": -1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 9.424778,
+     "p0": [
+      14.64611,
+      12.94124,
+      0.0
+     ],
+     "p1": [
+      14.64611,
+      12.94124,
+      0.0
+     ],
+     "c": [
+      13.21166,
+      12.50269,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 9.424778,
+     "p0": [
+      1.43446,
+      6.54856,
+      0.0
+     ],
+     "p1": [
+      1.43446,
+      6.54856,
+      0.0
+     ],
+     "c": [
+      -0.0,
+      6.11,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 14.677,
+     "p0": [
+      -1.96001,
+      10.16072,
+      0.0
+     ],
+     "p1": [
+      11.25165,
+      16.55341,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 14.677,
+     "p0": [
+      15.17167,
+      8.45196,
+      0.0
+     ],
+     "p1": [
+      1.96001,
+      2.05928,
+      0.0
+     ]
+    }
+   ]
+  },
+  "Sketch_FrontPinArm": {
+   "sketch_to_model_rowvec": [
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "segments": [
+    {
+     "type": 1,
+     "constr": false,
+     "len": 12.699452,
+     "p0": [
+      12.74799,
+      8.52994,
+      0.0
+     ],
+     "p1": [
+      13.54374,
+      16.48915,
+      0.0
+     ],
+     "c": [
+      13.21207,
+      12.50293,
+      0.0
+     ],
+     "r": 4.0,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 9.424778,
+     "p0": [
+      14.71207,
+      12.50293,
+      0.0
+     ],
+     "p1": [
+      14.71207,
+      12.50293,
+      0.0
+     ],
+     "c": [
+      13.21207,
+      12.50293,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 9.310418,
+     "p0": [
+      3.50045,
+      9.61014,
+      0.0
+     ],
+     "p1": [
+      12.74799,
+      8.52994,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 15.836982,
+     "p0": [
+      13.54374,
+      16.48915,
+      0.0
+     ],
+     "p1": [
+      -2.23871,
+      17.8023,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 10.002474,
+     "p0": [
+      -2.23871,
+      17.8023,
+      0.0
+     ],
+     "p1": [
+      3.50045,
+      9.61014,
+      0.0
+     ]
+    }
+   ]
+  },
+  "Sketch_CARW_Head": {
+   "sketch_to_model_rowvec": [
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "segments": [
+    {
+     "type": 1,
+     "constr": false,
+     "len": 2.141297,
+     "p0": [
+      -10.67585,
+      12.27566,
+      0.0
+     ],
+     "p1": [
+      -12.63274,
+      12.44328,
+      0.0
+     ],
+     "c": [
+      -11.75106,
+      11.22975,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": 1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 2.576935,
+     "p0": [
+      -12.63274,
+      12.44328,
+      0.0
+     ],
+     "p1": [
+      -13.59701,
+      13.7705,
+      0.0
+     ],
+     "c": [
+      -13.11488,
+      13.10689,
+      0.0
+     ],
+     "r": 0.820264,
+     "rot": -1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 4.937485,
+     "p0": [
+      -7.3016,
+      20.06187,
+      0.0
+     ],
+     "p1": [
+      -2.90597,
+      19.89548,
+      0.0
+     ],
+     "c": [
+      -5.18096,
+      17.93987,
+      0.0
+     ],
+     "r": 3.0,
+     "rot": -1
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 8.900204,
+     "p0": [
+      -13.59701,
+      13.7705,
+      0.0
+     ],
+     "p1": [
+      -7.3016,
+      20.06187,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 2.880995,
+     "p0": [
+      -2.90597,
+      19.89548,
+      0.0
+     ],
+     "p1": [
+      -1.02794,
+      17.71072,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 0.690204,
+     "p0": [
+      -1.02794,
+      17.71072,
+      0.0
+     ],
+     "p1": [
+      -0.72731,
+      17.08943,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 11.051955,
+     "p0": [
+      -0.72731,
+      17.08943,
+      0.0
+     ],
+     "p1": [
+      -10.67585,
+      12.27566,
+      0.0
+     ]
+    }
+   ]
+  },
+  "Sketch_CARW_Tooth": {
+   "sketch_to_model_rowvec": [
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "segments": [
+    {
+     "type": 1,
+     "constr": false,
+     "len": 0.214725,
+     "p0": [
+      -10.67585,
+      12.27566,
+      0.0
+     ],
+     "p1": [
+      -10.53763,
+      12.11157,
+      0.0
+     ],
+     "c": [
+      -11.75106,
+      11.22975,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": -1
+    },
+    {
+     "type": 1,
+     "constr": false,
+     "len": 2.622857,
+     "p0": [
+      -9.73856,
+      11.012,
+      0.0
+     ],
+     "p1": [
+      -10.29865,
+      8.77994,
+      0.0
+     ],
+     "c": [
+      -10.95198,
+      10.13019,
+      0.0
+     ],
+     "r": 1.5,
+     "rot": -1
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 10.785,
+     "p0": [
+      -10.17277,
+      8.5198,
+      0.0
+     ],
+     "p1": [
+      -0.46454,
+      13.21729,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 3.6,
+     "p0": [
+      -0.46454,
+      13.21729,
+      0.0
+     ],
+     "p1": [
+      -2.03255,
+      16.45787,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 9.601955,
+     "p0": [
+      -2.03255,
+      16.45787,
+      0.0
+     ],
+     "p1": [
+      -10.67585,
+      12.27566,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 1.359256,
+     "p0": [
+      -10.53763,
+      12.11157,
+      0.0
+     ],
+     "p1": [
+      -9.73856,
+      11.012,
+      0.0
+     ]
+    },
+    {
+     "type": 0,
+     "constr": false,
+     "len": 0.289,
+     "p0": [
+      -10.29865,
+      8.77994,
+      0.0
+     ],
+     "p1": [
+      -10.17277,
+      8.5198,
+      0.0
+     ]
+    }
+   ]
+  },
+  "Sketch7": {
+   "sketch_to_model_rowvec": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "segments": [
+    {
+     "type": 1,
+     "constr": false,
+     "len": 8.4823,
+     "p0": [
+      -16.81619,
+      5.44713,
+      0.0
+     ],
+     "p1": [
+      -16.81619,
+      5.44713,
+      0.0
+     ],
+     "c": [
+      -18.1072,
+      5.05243,
+      0.0
+     ],
+     "r": 1.35,
+     "rot": 1
+    }
+   ]
+  }
+ },
+ "faces": [
+  {
+   "feat": "Boss-Extrude1",
+   "area": 30.6381,
+   "box": [
+    -17.6339,
+    -10.4426,
+    0.4417,
+    -12.3584,
+    0.3979,
+    6.1
+   ],
+   "k": "plane",
+   "n": [
+    0.900161,
+    0.435558,
+    -0.0
+   ],
+   "p": [
+    -14.1325,
+    -6.8383,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 3.7339,
+   "box": [
+    -3.4331,
+    -2.6996,
+    0.0,
+    -1.511,
+    -2.3763,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -1.8171,
+    -6.5763,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 4.2
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 6.1974,
+   "box": [
+    -1.511,
+    -2.6252,
+    0.0,
+    1.7421,
+    -2.3874,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    -0.072876,
+    -0.997341,
+    0.0
+   ],
+   "p": [
+    -0.1815,
+    -2.4846,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 1.6742,
+   "box": [
+    1.7421,
+    -3.0163,
+    0.0,
+    2.5056,
+    -2.6252,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    1.662,
+    -3.7222,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.1
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 41.7606,
+   "box": [
+    2.5056,
+    -4.7,
+    0.0,
+    10.81,
+    4.7,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    6.11,
+    0.0,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 4.7
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 1.2556,
+   "box": [
+    2.6114,
+    3.5,
+    0.0,
+    3.2252,
+    3.7105,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    2.6114,
+    4.5,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.0
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 20.0185,
+   "box": [
+    -7.9246,
+    3.5,
+    0.0,
+    2.6114,
+    3.5,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "p": [
+    -0.0,
+    3.5,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 14.4885,
+   "box": [
+    -9.4145,
+    5.174,
+    0.0,
+    -8.5299,
+    12.7481,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    -0.993249,
+    0.116,
+    0.0
+   ],
+   "p": [
+    -9.8839,
+    1.1543,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 24.1288,
+   "box": [
+    -16.4892,
+    12.7481,
+    0.0,
+    -8.5029,
+    17.2121,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -12.5029,
+    13.2121,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 4.0
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 6.5528,
+   "box": [
+    -16.7751,
+    10.1068,
+    0.0,
+    -16.4892,
+    13.5437,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    -0.996556,
+    0.082917,
+    0.0
+   ],
+   "p": [
+    -17.4949,
+    1.4556,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 19.7081,
+   "box": [
+    -23.572,
+    1.1906,
+    0.0,
+    -17.098,
+    9.2949,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    -0.781311,
+    0.624141,
+    0.0
+   ],
+   "p": [
+    -14.9701,
+    11.9587,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 4.0294,
+   "box": [
+    -23.572,
+    -0.9169,
+    0.0,
+    -23.3358,
+    1.1906,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    -0.993779,
+    -0.111368,
+    0.0
+   ],
+   "p": [
+    -23.1479,
+    -2.5941,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 11.7583,
+   "box": [
+    -23.3358,
+    -6.4876,
+    0.0,
+    -20.6404,
+    -0.9169,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    -0.900161,
+    -0.435558,
+    0.0
+   ],
+   "p": [
+    -19.2683,
+    -9.3233,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 22.6436,
+   "box": [
+    -20.9399,
+    -7.3016,
+    0.0,
+    -19.8955,
+    -2.906,
+    6.1
+   ],
+   "k": "cyl",
+   "o": [
+    -17.9399,
+    -5.181,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 3.0
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 54.2912,
+   "box": [
+    -20.0619,
+    -13.597,
+    0.0,
+    -13.7705,
+    -7.3016,
+    6.1
+   ],
+   "k": "plane",
+   "n": [
+    -0.707334,
+    -0.70688,
+    0.0
+   ],
+   "p": [
+    -13.6882,
+    -13.6794,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 14.8064,
+   "box": [
+    -13.7705,
+    -13.9351,
+    -0.087,
+    -12.2866,
+    -12.5457,
+    6.1479
+   ],
+   "k": "cyl",
+   "o": [
+    -13.1069,
+    -13.1149,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 0.8203
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 8.6369,
+   "box": [
+    -12.7298,
+    -12.6327,
+    1.5,
+    -11.9491,
+    -10.3752,
+    5.8
+   ],
+   "k": "cyl",
+   "o": [
+    -11.2298,
+    -11.7511,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 7.9168,
+   "box": [
+    -17.8136,
+    0.3979,
+    0.5,
+    -14.3933,
+    2.9819,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -16.0136,
+    1.1819,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.8
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 16.6538,
+   "box": [
+    -14.3933,
+    -9.0297,
+    0.4108,
+    -9.0269,
+    1.9659,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    -0.900161,
+    -0.435558,
+    0.0
+   ],
+   "p": [
+    -10.892,
+    -5.2703,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 0.2646,
+   "box": [
+    -8.8841,
+    -9.5811,
+    1.5,
+    -8.3706,
+    -9.1726,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -9.5385,
+    -10.5223,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 0.5008,
+   "box": [
+    -7.6874,
+    -9.6718,
+    0.1557,
+    -7.4427,
+    -9.494,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    0.587785,
+    -0.809017,
+    0.0
+   ],
+   "p": [
+    1.9433,
+    -2.6747,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 2.5202,
+   "box": [
+    -7.9143,
+    -9.494,
+    0.0083,
+    -7.4427,
+    -8.1897,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    0.940413,
+    0.340035,
+    -0.0
+   ],
+   "p": [
+    -9.6181,
+    -3.4777,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 17.9071,
+   "box": [
+    -14.0029,
+    11.7121,
+    0.0,
+    -11.0029,
+    14.7121,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -12.5029,
+    13.2121,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 305.3504,
+   "box": [
+    -23.572,
+    -9.7673,
+    1.9,
+    10.81,
+    17.2121,
+    1.9
+   ],
+   "k": "plane",
+   "n": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "p": [
+    0.0,
+    0.0,
+    1.9
+   ]
+  },
+  {
+   "feat": "Boss-Extrude1",
+   "area": 334.4302,
+   "box": [
+    -23.572,
+    -13.9085,
+    -0.0,
+    10.81,
+    17.2121,
+    0.0
+   ],
+   "k": "plane",
+   "n": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "p": [
+    -0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "feat": "Fillet1",
+   "area": 10.6937,
+   "box": [
+    -8.1228,
+    -8.1897,
+    -0.0122,
+    -5.6891,
+    -3.666,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -4.6228,
+    -6.9996,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 3.5
+  },
+  {
+   "feat": "Fillet4",
+   "area": 0.8036,
+   "box": [
+    -8.4813,
+    -9.7673,
+    0.3498,
+    -7.5552,
+    -9.4488,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -7.9813,
+    -9.2673,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 0.5
+  },
+  {
+   "feat": "Cut-Extrude1",
+   "area": 2.9612,
+   "box": [
+    -5.2413,
+    -3.3721,
+    0.0,
+    -3.8566,
+    -2.7746,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -3.9244,
+    -4.5246,
+    -0.001
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "r": 1.75
+  },
+  {
+   "feat": "Fillet3",
+   "area": 1.0304,
+   "box": [
+    -5.6891,
+    -3.666,
+    0.0,
+    -5.2413,
+    -3.3721,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -5.9938,
+    -2.7135,
+    1.9
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 1.0
+  },
+  {
+   "feat": "Fillet3",
+   "area": 0.824,
+   "box": [
+    -3.8566,
+    -2.7766,
+    0.0,
+    -3.4331,
+    -2.6996,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -3.8179,
+    -1.7766,
+    -0.001
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.0
+  },
+  {
+   "feat": "Cut-Extrude3",
+   "area": 29.8451,
+   "box": [
+    3.61,
+    -2.5,
+    0.0,
+    8.61,
+    2.5,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    6.11,
+    0.0,
+    10.0
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 2.5
+  },
+  {
+   "feat": "Cut-Extrude3",
+   "area": 17.9071,
+   "box": [
+    -7.61,
+    -1.5,
+    0.0,
+    -4.61,
+    1.5,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -6.11,
+    0.0,
+    10.0
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "feat": "Boss_CARW_Head",
+   "area": 2.8989,
+   "box": [
+    -17.7107,
+    -1.0279,
+    1.9,
+    -17.0894,
+    -0.7273,
+    6.1
+   ],
+   "k": "plane",
+   "n": [
+    0.435558,
+    -0.900161,
+    0.0
+   ],
+   "p": [
+    -17.7107,
+    -1.0279,
+    6.1
+   ]
+  },
+  {
+   "feat": "Boss_CARW_Head",
+   "area": 12.1002,
+   "box": [
+    -19.8955,
+    -2.906,
+    1.9,
+    -17.7107,
+    -1.0279,
+    6.1
+   ],
+   "k": "plane",
+   "n": [
+    0.651868,
+    -0.758332,
+    0.0
+   ],
+   "p": [
+    -19.8955,
+    -2.906,
+    6.1
+   ]
+  },
+  {
+   "feat": "Boss_CARW_Head",
+   "area": 82.8392,
+   "box": [
+    -20.9399,
+    -13.9351,
+    6.1,
+    -8.6063,
+    -0.7273,
+    6.1
+   ],
+   "k": "plane",
+   "n": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "p": [
+    -11.2298,
+    -11.7511,
+    6.1
+   ]
+  },
+  {
+   "feat": "Boss_CARW_Tooth",
+   "area": 0.2993,
+   "box": [
+    -8.7799,
+    -10.2986,
+    4.7149,
+    -8.5198,
+    -10.1728,
+    6.0998
+   ],
+   "k": "plane",
+   "n": [
+    -0.435558,
+    0.900161,
+    0.0
+   ],
+   "p": [
+    -8.7799,
+    -10.2986,
+    6.1
+   ]
+  },
+  {
+   "feat": "Boss_CARW_Tooth",
+   "area": 16.888,
+   "box": [
+    -12.3462,
+    -10.1728,
+    3.6612,
+    -8.5198,
+    -2.2649,
+    6.1002
+   ],
+   "k": "plane",
+   "n": [
+    -0.900161,
+    -0.435558,
+    0.0
+   ],
+   "p": [
+    -8.5198,
+    -10.1728,
+    6.1
+   ]
+  },
+  {
+   "feat": "Boss_CARW_Tooth",
+   "area": 1.0,
+   "box": [
+    -15.4677,
+    -1.5534,
+    4.1,
+    -15.0176,
+    -1.3357,
+    6.1
+   ],
+   "k": "plane",
+   "n": [
+    0.435558,
+    -0.900161,
+    0.0
+   ],
+   "p": [
+    -13.2173,
+    -0.4645,
+    6.1
+   ]
+  },
+  {
+   "feat": "Boss_CARW_Tooth",
+   "area": 0.447,
+   "box": [
+    -12.1116,
+    -10.5376,
+    5.0034,
+    -11.012,
+    -9.7386,
+    5.8
+   ],
+   "k": "plane",
+   "n": [
+    -0.587878,
+    0.80895,
+    0.0
+   ],
+   "p": [
+    -12.1116,
+    -10.5376,
+    6.1
+   ]
+  },
+  {
+   "feat": "Boss_CARW_Tooth",
+   "area": 0.5246,
+   "box": [
+    -11.012,
+    -10.2986,
+    5.6,
+    -8.7799,
+    -9.452,
+    5.8
+   ],
+   "k": "cyl",
+   "o": [
+    -10.1302,
+    -10.952,
+    6.1
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "feat": "Boss_CARW_Tooth",
+   "area": 18.6075,
+   "box": [
+    -15.5597,
+    -8.6927,
+    4.1,
+    -9.5687,
+    -1.3357,
+    4.1
+   ],
+   "k": "plane",
+   "n": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "p": [
+    -11.2298,
+    -11.7511,
+    4.1
+   ]
+  },
+  {
+   "feat": "Fillet_CARW_StringRound",
+   "area": 6.1953,
+   "box": [
+    -11.8938,
+    -10.2986,
+    3.6612,
+    -8.5198,
+    -7.952,
+    5.6
+   ],
+   "k": "torus",
+   "c": [
+    -10.1302,
+    -10.952,
+    5.6
+   ],
+   "ax": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "R": 3.0,
+   "r": 1.5
+  },
+  {
+   "feat": "Fillet_CARW_StringRound",
+   "area": 1.3452,
+   "box": [
+    -12.1243,
+    -10.1701,
+    4.1,
+    -11.012,
+    -8.5251,
+    5.6
+   ],
+   "k": "cyl",
+   "o": [
+    -12.9934,
+    -9.3242,
+    5.6
+   ],
+   "ax": [
+    -0.80895,
+    -0.587878,
+    0.0
+   ],
+   "r": 1.5
+  },
+  {
+   "feat": "Fillet_CARW_ToothRoot",
+   "area": 2.6556,
+   "box": [
+    -13.0245,
+    -10.5325,
+    3.1,
+    -11.6059,
+    -8.6927,
+    5.6
+   ],
+   "k": "other",
+   "ident": 4007
+  },
+  {
+   "feat": "Fillet_CARW_ToothRoot",
+   "area": 13.0436,
+   "box": [
+    -17.0345,
+    -9.1282,
+    3.0025,
+    -12.1243,
+    -0.9448,
+    4.1975
+   ],
+   "k": "cyl",
+   "o": [
+    -13.2324,
+    -6.4027,
+    3.1
+   ],
+   "ax": [
+    -0.435558,
+    0.900161,
+    0.0
+   ],
+   "r": 1.0
+  },
+  {
+   "feat": "Fillet_CARW_ToothFront",
+   "area": 4.0529,
+   "box": [
+    -17.0345,
+    -1.6633,
+    3.0025,
+    -15.4622,
+    -0.9448,
+    6.1
+   ],
+   "k": "cyl",
+   "o": [
+    -15.9468,
+    -0.5633,
+    1.9
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 1.1
+  },
+  {
+   "feat": "Fillet_CARW_ChannelEdgeBreak",
+   "area": 1.3312,
+   "box": [
+    -13.0298,
+    -13.2045,
+    5.7521,
+    -12.1116,
+    -10.2949,
+    6.1479
+   ],
+   "k": "torus",
+   "c": [
+    -11.2298,
+    -11.7511,
+    5.8
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "R": 1.8,
+   "r": 0.3
+  },
+  {
+   "feat": "Fillet_CARW_ChannelEdgeBreak",
+   "area": 1.3244,
+   "box": [
+    -11.1884,
+    -10.2986,
+    5.8,
+    -8.5198,
+    -9.152,
+    6.1002
+   ],
+   "k": "torus",
+   "c": [
+    -10.1302,
+    -10.952,
+    5.8
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "R": 1.8,
+   "r": 0.3
+  },
+  {
+   "feat": "Fillet_CARW_ChannelEdgeBreak",
+   "area": 0.6405,
+   "box": [
+    -12.2879,
+    -10.5376,
+    5.8,
+    -11.012,
+    -9.4959,
+    6.1
+   ],
+   "k": "cyl",
+   "o": [
+    -12.2879,
+    -10.2949,
+    5.8
+   ],
+   "ax": [
+    -0.80895,
+    -0.587878,
+    0.0
+   ],
+   "r": 0.3
+  },
+  {
+   "feat": "M2.5 Tapped Hole1",
+   "area": 39.2856,
+   "box": [
+    -19.1322,
+    -6.0774,
+    -0.0,
+    -17.0822,
+    -4.0274,
+    6.1
+   ],
+   "k": "cyl",
+   "o": [
+    -18.1072,
+    -5.0524,
+    0.0
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 1.025
+  },
+  {
+   "feat": "Fillet_NotchOuterEdge",
+   "area": 7.7061,
+   "box": [
+    -14.2298,
+    -13.9351,
+    -0.0886,
+    -12.2866,
+    -9.5318,
+    1.5886
+   ],
+   "k": "torus",
+   "c": [
+    -11.2298,
+    -11.7511,
+    1.5
+   ],
+   "ax": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "R": 3.0,
+   "r": 1.5
+  },
+  {
+   "feat": "Fillet_NotchOuterEdge",
+   "area": 3.2742,
+   "box": [
+    -9.3671,
+    -9.7673,
+    -0.1275,
+    -7.4427,
+    -7.4097,
+    1.6275
+   ],
+   "k": "torus",
+   "c": [
+    -9.5385,
+    -10.5223,
+    1.5
+   ],
+   "ax": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "R": 3.0,
+   "r": 1.5
+  },
+  {
+   "feat": "Fillet6",
+   "area": 4.8081,
+   "box": [
+    -9.4246,
+    3.5,
+    0.0,
+    -7.9246,
+    5.174,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -7.9246,
+    5.0,
+    1.9
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "feat": "Fillet7",
+   "area": 1.6844,
+   "box": [
+    -17.098,
+    9.2949,
+    0.0,
+    -16.7751,
+    10.1068,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -18.27,
+    10.2312,
+    1.9
+   ],
+   "ax": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "r": 1.5
+  },
+  {
+   "feat": "Chamfer1",
+   "area": 5.6569,
+   "box": [
+    -15.0176,
+    -2.2649,
+    4.1,
+    -12.3462,
+    -1.3357,
+    6.1
+   ],
+   "k": "plane",
+   "n": [
+    -0.328524,
+    -0.944496,
+    -0.0
+   ],
+   "p": [
+    -15.0176,
+    -1.3357,
+    6.1
+   ]
+  },
+  {
+   "feat": "Fillet8",
+   "area": 0.1396,
+   "box": [
+    -12.1116,
+    -10.5376,
+    4.811,
+    -11.6059,
+    -9.9719,
+    5.6
+   ],
+   "k": "other",
+   "ident": 4007
+  },
+  {
+   "feat": "Fillet8",
+   "area": 0.6219,
+   "box": [
+    -12.62,
+    -11.0518,
+    3.5111,
+    -11.8682,
+    -10.2079,
+    5.0034
+   ],
+   "k": "other",
+   "ident": 4007
+  },
+  {
+   "feat": "Fillet8",
+   "area": 1.0685,
+   "box": [
+    -12.4575,
+    -10.8893,
+    1.5,
+    -12.3668,
+    -10.3843,
+    3.5111
+   ],
+   "k": "cyl",
+   "o": [
+    -12.8668,
+    -10.6021,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 0.5
+  },
+  {
+   "feat": "Fillet8",
+   "area": 1.3291,
+   "box": [
+    -13.4304,
+    -10.978,
+    -0.0886,
+    -12.3584,
+    -9.3444,
+    1.5886
+   ],
+   "k": "other",
+   "ident": 4007
+  },
+  {
+   "feat": "Fillet8",
+   "area": 8.5511,
+   "box": [
+    -18.084,
+    -9.6205,
+    -0.0,
+    -12.8917,
+    0.3979,
+    0.5
+   ],
+   "k": "cyl",
+   "o": [
+    -14.5826,
+    -7.056,
+    0.5
+   ],
+   "ax": [
+    -0.435558,
+    0.900161,
+    0.0
+   ],
+   "r": 0.5
+  },
+  {
+   "feat": "Fillet8",
+   "area": 4.8896,
+   "box": [
+    -18.3136,
+    0.1801,
+    -0.0,
+    -13.9432,
+    3.4819,
+    0.5
+   ],
+   "k": "torus",
+   "c": [
+    -16.0136,
+    1.1819,
+    0.5
+   ],
+   "ax": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "R": 2.3,
+   "r": 0.5
+  },
+  {
+   "feat": "Fillet8",
+   "area": 8.4816,
+   "box": [
+    -14.3933,
+    -7.755,
+    -0.0,
+    -9.2396,
+    2.1837,
+    0.5
+   ],
+   "k": "cyl",
+   "o": [
+    -10.4419,
+    -5.0525,
+    0.5
+   ],
+   "ax": [
+    0.435558,
+    -0.900161,
+    0.0
+   ],
+   "r": 0.5
+  },
+  {
+   "feat": "Fillet8",
+   "area": 1.1787,
+   "box": [
+    -9.7789,
+    -9.3001,
+    -0.1275,
+    -8.7566,
+    -7.4097,
+    1.6275
+   ],
+   "k": "other",
+   "ident": 4007
+  },
+  {
+   "feat": "Fillet8",
+   "area": 0.1337,
+   "box": [
+    -9.1161,
+    -9.1726,
+    1.5,
+    -8.8841,
+    -8.9405,
+    1.9
+   ],
+   "k": "cyl",
+   "o": [
+    -8.666,
+    -8.7227,
+    1.9
+   ],
+   "ax": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "r": 0.5
+  }
+ ],
+ "n_bodies": 1,
+ "mass": {
+  "mass_g": 2.697503,
+  "volume_mm3": 959.9656,
+  "density_g_cm3": 2.81,
+  "com_mm": [
+   -11.51997,
+   -0.89533,
+   1.93141
+  ]
+ },
+ "box_mm": [
+  [
+   -23.572,
+   -13.9351,
+   0.0
+  ],
+  [
+   10.81,
+   17.2121,
+   6.1
+  ]
+ ],
+ "source": {
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "sha256": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865",
+  "sha_unchanged": true,
+  "mtime": "2026-12-06 20:48"
+ }
+}

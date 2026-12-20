@@ -54,9 +54,10 @@ def main():
     # 1. reference: every part accepted by CAD-RESYNC-1219 or held unchanged; the guard on the 12-20 read passes
     refresh("data/cad_sync/reference.json", rb + "; guard PASS 120/120 parts against it", task="CAD-SYNC .. CAD-RESYNC-1219",
             extra_sources=["Components/StopBlock98A.SLDPRT", "Components/BackerBar7075.SLDPRT"])
-    rows["data/cad_sync/reference.json"]["note"] = (rows["data/cad_sync/reference.json"].get("note", "") +
-        " CAD-RESYNC-1219 (12-20): accepts from the 12-19 CAD-STALE and the 12-20 reads after the re-validations "
-        "(docs/handoffs/CAD-RESYNC-1219.md); every source hash is the 12-20 read's.").strip()
+    if "CAD-RESYNC-1219 (12-20)" not in rows["data/cad_sync/reference.json"].get("note", ""):
+        rows["data/cad_sync/reference.json"]["note"] = (rows["data/cad_sync/reference.json"].get("note", "") +
+            " CAD-RESYNC-1219 (12-20): accepts from the 12-19 CAD-STALE and the 12-20 reads after the re-validations "
+            "(docs/handoffs/CAD-RESYNC-1219.md); every source hash is the 12-20 read's.").strip()
     # 2. mesh sets
     m17 = rows["data/meshes/px2_2026-12-17"]
     add("data/meshes/px2_2026-12-20", "3D mesh set and part map from the guard-PASS 12-20 read (STEP PX2_2026-12-20); "
@@ -110,11 +111,33 @@ def main():
     refresh("data/cad_exports/2026-12-14_TWIN-MESH_cam", "checked 12-20: LeftCam / MirrorLeftCam volume 6240.379 -> 6240.447 "
             "mm3 (+0.0011 %), mass +0.0002 g, CoM <= 0.0002 mm since this export (12-14 23:28 save): below every use "
             "(shot mass to 0.001 %); not re-extracted (CAD-RESYNC-1219 decision)")
+    # 6. CAD-11's cam / hook snapshot: re-read 12-20 (cad11_reread.py), compared (cad11_compare.py), kept as a record
+    rr = D + "cad11_reread_2026-12-20"
+    add(rr, "LeftCam, PlateSliderV3, PlateSliderV3_M re-read read-only (feature tree + dimensions, sketches, every face, "
+        "mass): what CAD-11's 12-01 snapshot was built from, today", [D + "cad11_compare.py"],
+        ["Components/LeftCam.SLDPRT", "Components/PlateSliderV3.SLDPRT", "Components/PlateSliderV3_M.SLDPRT"],
+        "hashed by cad11_reread.py (read_meta.json, unchanged across the read) and the cad_sync record; equal",
+        read_on="2026-12-20T03:30")
     cg = rows["data/cad_snapshots/2026-12-01_cam_grooves_hooks.json"]
-    cg["why_unknown"] = ("CAD-RESYNC-1219 hash check: LeftCam was redrawn after this read (FE-1212's 12-12/13 cam, Gabriel "
-                         "approved; mass 17.34 -> 17.54 g) and this snapshot's cam section describes the 12-01 tracks "
-                         "(R8 hub, R28): genuinely behind, not only a missing hash. Re-extraction: next session")
-    man["built"] = man.get("built", "") + f"; rows updated {TASK} 2026-12-20"
+    cg.pop("why_unknown", None)
+    have = {x["cad"] for x in cg["sources"]}
+    for c in ("Components/PlateSliderV3.SLDPRT", "Components/PlateSliderV3_M.SLDPRT"):
+        if c not in have:
+            cg["sources"].append({"cad": c, "sha256": "unknown", "mtime": None,
+                                  "why": "no hash kept at the read (2026-12-01T00:00); CAD saved since (2026-12-06)"})
+    cg["readers"] = ["px2_twin/core/string_seat.py", "px2_twin/core/validation.py",
+                     "px2_twin/sims/string_opt/buildable.py", "px2_twin/sims/string_opt/cad_grooves.py",
+                     "px2_twin/sims/carriage_statics/plate_notch_geom.py", "px2_twin/sims/carriage_statics/rear_stop_study.py"]
+    cg["pinned"] = ("kept on purpose (CAD-RESYNC-1219, " + D + "cad11_compare_2026-12-20.json against the 12-20 re-read "
+        "cad11_reread_2026-12-20/): its primary cam track is today's CAD (sketch, profile and all 29 sweep faces "
+        "identical; R6 end 132.079 deg), so buildable / cad_grooves' primary stay current; its cable track is the "
+        "pre-cam-D cam (CAD-A redrew it 12-03; today's cam: FE-1212's 2026-12-13 LeftCam record, cam_outline_px2_2026-12-17) "
+        "and its hooks are the pre-CAR-W 1.9 mm plate (today's: CAD-CARW 2026-12-05 snapshot, V3 volume equal; teeth in "
+        "core/string_handover.py). string_seat keeps the |y| 10 sharp-edge draw seat on purpose (STR-HAND decision 3, "
+        "conservative +8 % rear-stop force); STR-16's carriage_statics and the cable comparison are studies of that "
+        "older geometry. Re-pointing a reader is that reader's own task")
+    if f"rows updated {TASK}" not in man.get("built", ""):
+        man["built"] = man.get("built", "") + f"; rows updated {TASK} 2026-12-20"
     MAN.write_text(json.dumps(man, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print("rows:", len(man["rows"]))
 

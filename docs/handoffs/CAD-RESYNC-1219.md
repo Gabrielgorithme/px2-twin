@@ -1,9 +1,9 @@
-# CAD-RESYNC-1219 handoff (2026-12-20, session 2)
+# CAD-RESYNC-1219 handoff (2026-12-20, sessions 2-3)
 
 ## Plain summary
 
 The twin and the studies now match Gabriel's CAD after the sear-stop edits of 12-19 (SEAR-CAD) and the slider
-re-mate of 12-20 (SEAR-ASM), with one exception left for the next session.
+re-mate of 12-20 (SEAR-ASM). Nothing is left behind the CAD.
 
 - **The latch still works with the new sear and spring.** The new sear's latch face is the old one (matches to
   0.0008 mm next to the nut contact), and the latch twin run at the old spring and at both ends of the new spring's
@@ -21,9 +21,12 @@ re-mate of 12-20 (SEAR-ASM), with one exception left for the next session.
 - **Gabriel's CAD was never saved**: 209 files identical before and after (size, time, SHA-256). SolidWorks crashed
   once during a STEP export of the whole assembly (02:39); it was restarted once and nothing was lost (nothing of his
   was open). The read then reused the complete export of 02:30 from the same unchanged files.
-- **Left for the next session:** `data/cad_snapshots/2026-12-01_cam_grooves_hooks.json` (CAD-11) is not just missing a
-  fingerprint as CAD-STALE thought: it describes the 12-01 cam, and the cam was redrawn on 12-12/13. Its re-extraction
-  is in "Next steps".
+- **The old cam-and-hook record (CAD-11, 12-01) was re-read and kept as a record.** A fresh read of the cam and both
+  hook plates shows the groove the main string runs in is exactly the 12-01 one (every face identical), so the numbers
+  taken from it stay right. The cable side of the cam (redrawn 12-03) and the hook plates (rebuilt as CAR-W's thicker
+  plates with teeth on 12-05) have changed, but each has its own newer record already, and the twin keeps the old
+  hook edge for the draw on purpose because it is the safer (higher-force) case. Nothing moved, so no question for
+  Gabriel.
 
 ## 1. Pending refusals
 
@@ -125,19 +128,19 @@ old copies show the reverse). Tensioner and triggers: part frame, as the old cop
 | `docs/cad/CAD-STR/string_geometry.json` | `string_geometry.py` regenerates it byte-identical; string parts' volumes and boxes equal LIMB-PATH's 12-17 read, which drew them from it | none |
 | `data/cad_snapshots/2026-12-03_CAD-D1_nut.json` | hash read: NutV2 745.0369 mm³, 5.856 g = CAD-D1's read; not saved since 12-03 | none |
 | `data/cad_exports/2026-12-14_TWIN-MESH_cam` | hash read: LeftCam 6240.379 -> 6240.447 mm³ (+0.0011 %), +0.0002 g, CoM ≤ 0.0002 mm (12-14 23:28 save); not re-extracted (Decisions 5) | none used |
-| `data/cad_snapshots/2026-12-01_cam_grooves_hooks.json` | **behind** (12-01 cam; redrawn 12-12/13); next session | — |
+| `data/cad_snapshots/2026-12-01_cam_grooves_hooks.json` (CAD-11) | re-read 12-20 (`cad11_reread.py` -> `cad11_reread_2026-12-20/`, LeftCam + PlateSliderV3 + _M read-only, hashes equal the cad_sync record) and compared (`cad11_compare.py` -> `cad11_compare_2026-12-20.json`); **pinned** with its reason (Decision 8), PlateSliderV3 / _M added as sources | primary track: Sketch1, Sketch4 and 29/29 Cut-Sweep2 faces identical, R6 end 132.079 -> 132.079 deg; cable track: R28 / R8 / R5 -> R11 / R4 / R1.5 (cam D, 12-03), Cut-Sweep1 gone, Fillet4 faces 58 -> 33; cam 7099.24 -> 6240.45 mm³; hook channel R1.5 arcs unchanged; lane notch edge sharp -> R1.5 (`Fillet_NotchOuterEdge`), CAR-W tooth R1.5 string round + R0.3 channel breaks; V3 959.97 mm³ (= CAD-CARW 12-05), _M 651.22 -> 913.03 mm³ |
 
 Every refreshed row of `data/cad_sync/derived.json` carries the hash of this task's own read
 (`update_manifest.py`, from the record's `cad_files.files`).
 
-## `python -m px2_twin.cad_stale` (12-20 03:16, exit 1; full JSON `docs/cad/CAD-RESYNC-1219/cad_stale_after.json`)
+## `python -m px2_twin.cad_stale` (12-20 03:40, exit 0; full JSON `docs/cad/CAD-RESYNC-1219/cad_stale_after.json`)
 ```
-STALE (1):
-- data/cad_snapshots/2026-12-01_cam_grooves_hooks.json (read 2026-12-01 by CAD-11): LeftCam unknown, saved 12-14 23:28
-    why: LeftCam redrawn after this read (FE-1212's 12-12/13 cam); genuinely behind. Re-extraction: next session
-Current: 19. Pinned on purpose: 5. Superseded (newer file named): 9.
+35 derived files in data/cad_sync/derived.json
+No live derived file is behind its CAD.
+Current: 20. Pinned on purpose: 6. Superseded (historical, newer file named): 9.
   pinned: frozen baseline, drift's 11-30 pack, 12-01 as-built (as before); data/meshes/px2_2026-12-17 (p2_sized's set,
-          FE fields baked on it); data/meshes/px2_2026-12-14 (p2_pick's rigid snapshot limb)
+          FE fields baked on it); data/meshes/px2_2026-12-14 (p2_pick's rigid snapshot limb);
+          data/cad_snapshots/2026-12-01_cam_grooves_hooks.json (Decision 8)
   superseded: CAD-D3 trigger faces, 11-30 envelope, trigfix sear (as before + sear_vs_nut now from this task); the five
           old FE STEP copies -> their _2026-12-20 copies; sear_chk/cad_profiles.json -> sear_cad_profiles_2026-12-20.json
 No open pending refusal.
@@ -145,7 +148,7 @@ No open pending refusal.
 
 ## CAD inventory (`docs/cad/CAD-RESYNC-1219/cad_inventory_2026-12-20.json`, `inventory.py`)
 209 SolidWorks files (`.SLDPRT/.SLDASM/.SLDDRW`, outside `_backups`, `_archive`, `STEP`): identical at 02:19 (first
-session), 02:36, after the crash, and 03:17 (size, mtime, SHA-256; digest `fcef509885af87c2` before and after). The
+session), 02:36, after the crash, 03:17 and 03:41 (session 3, after the CAD-11 re-read) (size, mtime, SHA-256; digest `fcef509885af87c2` before and after). The
 only file added under the PX2 folder by this task is the first session's `STEP/PX2_2026-12-20.STEP` (cad_sync's
 standard export); the crashed second export left no file.
 
@@ -175,30 +178,35 @@ standard export); the crashed second export left no file.
    (cheek 1.75 / centre 7.0 / cheek 1.75) keep SEAR-CHK's meaning. New files beside the old (decision 2 of CAD-STALE).
 8. **Registry entries for StopBlock98A and BackerBar7075** in the trigger hardware group (same re-validation as the
    spring and stops). Data the guard asked for; no threshold or check changed.
-9. **The CAD-11 cam snapshot left for the next session** (see below), not pinned: its readers are live code.
-
-## Next steps (status continue)
-Done and committed: everything above. Left: **`data/cad_snapshots/2026-12-01_cam_grooves_hooks.json` (CAD-11)**.
-- It is behind on two sources, not one: LeftCam (redrawn 12-12/13 by FE-1212: 17.340 g in the 12-04 TWIN-1C export -> 17.535 g; this snapshot's
-  `cam` section still has the 12-01 R8-hub / R28 tracks) and PlateSliderV3 / _M (saved 12-06 20:48 / 20:49, the
-  `hooks` section). The row names only LeftCam: add the two plates as sources.
-- Readers: `px2_twin/core/string_seat.py` (`hooks` only), `px2_twin/sims/string_opt/buildable.py` (cam
-  `primary_track` R6 arc), `px2_twin/sims/carriage_statics/plate_notch_geom.py` / `rear_stop_study.py` (C frame,
-  between-and-behind hook plates), `px2_twin/core/validation.py` (cites it for carriage_statics).
-- Recipe: CAD-11's builder `data/cad_exports/tools/build_cad11.py` on a fresh raw read (part documents opened
-  read-only, as in `data/cad_exports/2026-12-01_CAD-11_raw/`: LeftCam sketches / comp curves / faces, PlateSliderV3
-  faces and features) into a new dated snapshot beside the old one (old row `superseded_by`), then each reader's number
-  old -> new; a design number that moves is a card for Gabriel. The 12-13 cam's tracks are in
-  `data/cad_snapshots/2026-12-13_FE-1212_LeftCam.json` and the twin's cam outline
-  `px2_twin/web/3d/twin/cam_outline_px2_2026-12-17.json` (compare first: the hooks may be unchanged).
-- Then `python -m px2_twin.cad_stale` must list no stale row; the tests below again.
+9. **CAD-11's 12-01 cam / hook snapshot pinned, not re-extracted** (session 3; replaces session 2's "re-extract, not
+   pinned"). The re-read of its three parts (`cad11_reread.py`, read-only, hashes unchanged across the read and equal
+   to the cad_sync record) compared with its 12-01 raw reads (`cad11_compare.py`) shows, per reader:
+   - `string_opt/buildable.py` (R6 end) and `cad_grooves.py`'s primary: the primary track is today's CAD (Sketch1,
+     sweep profile Sketch4 and 29/29 Cut-Sweep2 faces identical): R6 end 132.079 -> 132.079 deg, current.
+   - `core/string_seat.py` (hooks): the plates are CAR-W's since 12-05 (lane notch edge now R1.5, the cord led by the
+     teeth). STR-HAND decision 3 keeps the build's draw on STR-SEAT's |y| 10 sharp-edge seat on purpose
+     (conservative: 387.4 N vs 358.5 N on the teeth at the rear stop) and takes the teeth from the 12-07 mesh, which is
+     today's plate (V3 959.97 mm³ = CAD-CARW's). A new snapshot with the R1.5 edge would trip string_seat's own
+     "no longer sharp: re-derive the sliders seat" guard, i.e. change the draw model: that is the STR-HAND follow-up's
+     job, not a resync's.
+   - `cad_grooves.py`'s cable track: the pre-cam-D cam, the frozen-cam comparison it was written for (p2_pick_strbal
+     keeps the frozen cam); today's cam is in FE-1212's 12-13 record and the 12-17 cam outline.
+   - `carriage_statics` (`plate_notch_geom.py`, `rear_stop_study.py`, `validation.py`): STR-16's study of the pre-CAR-W
+     1.9 mm 6061 plate, read together with the CAD-09 raw read of the same 12-01 plate; CAR-W's own studies size
+     today's plate.
+   So the file is a dated record that its readers use on purpose, which is what `pinned` means in `cad_stale`; the
+   12-20 re-read is registered as its own current row. Alternative: a new snapshot through `build_cad11.py`: its
+   self-checks hard-code the 12-01 cable track (R28 end 56.5 deg, R5 corner, three end rounds) and would fail on
+   cam D. Re-pointing a reader would move a draw-phase number without anyone asking for it. No design number moved,
+   so there is no card.
 
 ## Files
 - `docs/cad/CAD-RESYNC-1219/`: `latch_recheck.py/.json`, `placement_check.py/.json`, `sw_export.py` +
   `sw_export_2026-12-20.json`, `sw_cyl_check.py` + `cyl_check_2026-12-20.json`, `fe_steps.py/.json`,
   `sear_profiles.py`, `sear_cad_profiles_2026-12-20.json`, `sear_vs_nut_2026-12-20.json`, `searbush_reread.py` +
   `searbush_reread_2026-12-20.json`, `update_manifest.py`, `inventory.py`, `cad_inventory_2026-12-20.json`,
-  `cad_stale_after.json`
+  `cad_stale_after.json`, `cad11_reread.py` + `cad11_reread_2026-12-20/`, `cad11_compare.py` +
+  `cad11_compare_2026-12-20.json`
 - `data/cad_sync/`: `reference.json`, `derived.json`, `records/2026-12-20_resync1219.json`, `pending/` (both closed)
 - `data/cad_sim_deps.json` (two parts), `docs/trigger_hw/hw_geom.py` (`sear_vs_nut_B`), `docs/sear_bush/searbush_asbuilt_spec.json` (block)
 - `data/meshes/px2_2026-12-20/`, `px2_twin/web/3d/meshes/px2_2026-12-20/`, `index.json` (id only),
@@ -209,4 +217,5 @@ Done and committed: everything above. Left: **`data/cad_snapshots/2026-12-01_cam
 `tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/sims/latch_contact/test_chk1.py`:
 37 passed. `tests/test_drift.py tests/test_drift_classification.py`: 150 passed. `tests/test_twin_partmap.py
 tests/test_fe_pick.py -m "not slow"`: 8 passed. `px2_twin/web/3d/test_viewer3d.py -m "not slow"`: 13 passed.
-No test, guard or threshold changed.
+Session 3 (after the CAD-11 re-read): the targeted list again 37 passed; `tests/test_drift.py
+tests/test_drift_classification.py tests/test_string_seat.py`: 154 passed. No test, guard or threshold changed.
