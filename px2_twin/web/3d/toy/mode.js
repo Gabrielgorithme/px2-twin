@@ -42,7 +42,7 @@ import { LiveSample } from "./live_sample.js";
 import { wireGrab } from "./input.js";
 import { Gauge, NOTE_NUT } from "./gauge.js";
 import { latchTables, latchedLeverTables, latchModel, latchView, makeXR, handover } from "./latch.js";
-import { triggerTables, triggerModel, trigLoads, trigPose, replayTables, replayAt, created as trigCreated, DEG as TDEG } from "./trigger.js";
+import { triggerTables, triggerModel, trigLoads, trigPose, replayTables, replayAt, rollFloorDeg, created as trigCreated, DEG as TDEG } from "./trigger.js";
 import { wireTriggerGrab, PRECISION_PX } from "./input.js";
 import { TriggerGauge, FLOOR_N, CAP_N } from "./trigger_gauge.js";
 import { setTriggerPoses, setFinger, clearFinger, REPLAY_SRC } from "./trigger_live.js";
@@ -830,14 +830,14 @@ export async function enterPlay(api) {
     const active = tp.held || phi > 0 || !!fired;
     if (fired) {
       const r = replayAt(RR, fired.tReplay_ms);
-      setTriggerPoses(live, { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: fired.latchAt.sear_deg - r.sear_open, trigger_deg: phi }, "replay");
-    } else if (postShot && core.state.parts.latch.holder === "brace") setTriggerPoses(live, { nut_deg: postShot.nut_deg, sear_deg: postShot.sear_deg, trigger_deg: phi }, "replay");
+      setTriggerPoses(live, { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: fired.latchAt.sear_deg - r.sear_open, trigger_deg: phi, pushed: tp.pushed }, "replay");
+    } else if (postShot && core.state.parts.latch.holder === "brace") setTriggerPoses(live, { nut_deg: postShot.nut_deg, sear_deg: postShot.sear_deg, trigger_deg: phi, pushed: tp.pushed }, "replay");
     else if (lat && phi > 0) setTriggerPoses(live, trigPose(TT, phi), "creep");
     else if (!lat && phi > 0) setTriggerPoses(live, { trigger_deg: phi }, "spring");
     if (active) setFinger(live, { F: Fnow, rMm, qs: ld ? ld.finger_N : null, latched: lat, phiDeg: phi });
     else clearFinger(live);
     const vel = tp.w;
-    const state = fired ? (tp.held ? "finger · after the break" : "free · after the break") : tp.held ? "finger" : phi === 0 ? "rest" : vel === 0 ? "held by friction" : vel < 0 ? "coming back" : "free";
+    const state = tp.pushed ? "pushed by the sear roller" : fired ? (tp.held ? "finger · after the break" : "free · after the break") : tp.held ? "finger" : phi === 0 ? "rest" : vel === 0 ? "held by friction" : vel < 0 ? "coming back" : "free";
     lastTrig = { phi, F: Fnow, loads: ld, loadsReturn: lr, latched: lat, broken: tp.broken, state };
     return { show: active, g: { F: Fnow, latched: tp.latched, broken: tp.broken, qsPull: ld ? ld.finger_N : null, qsReturn: lr ? lr.finger_N : null, springN: TT.springN, x: phi, state } };
   }
@@ -1073,9 +1073,22 @@ export async function enterPlay(api) {
     }
   }
   let wasAsleep = true; // the lever's loop was asleep on the last frame (doFrame's forced tick on falling asleep)
+  // Gabriel 12-20: after the break the sear's roller holds the trigger at or above the pack's roll_limit at the sear's
+  // replay angle (released or after the shot, where the replay left it); null before the break
+  function searNowDeg() {
+    if (fired) return fired.latchAt.sear_deg - replayAt(RR, fired.tReplay_ms).sear_open;
+    if (postShot && core.state.parts.latch.holder === "brace") return postShot.sear_deg;
+    return null;
+  }
+  function setRollFloor() {
+    const sd = searNowDeg();
+    const f = sd === null ? null : rollFloorDeg(TT, sd);
+    tm().floorRad = f === null ? null : f * TDEG;
+  }
   function doFrame(dt, now) {
     const t0 = performance.now();
     syncTrigger();
+    setRollFloor();
     let r = null, tr = null; // the lever's loop (frozen after the break) and the trigger's, timed as one stage
     prof.time("toy.physics", () => {
       r = fired ? { n: 0, alpha: 1 } : loop.frame(dt);
@@ -1668,6 +1681,7 @@ export async function enterPlay(api) {
     band,
     tstep(n = 1) {
       syncTrigger();
+      setRollFloor();
       tcore.step(n);
       checkBreak();
       render();

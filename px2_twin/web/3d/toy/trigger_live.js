@@ -8,6 +8,7 @@
 
 export const POSE_SRC = "toy pack part=trigger (TOY-TRIG-REF: latch_contact _pull_pose on the trigger angle, pure geometry)";
 export const REPLAY_SRC = "toy pack part=trigger release_replay (docs/trig_stops/release_model.py, TRIG-STOPS): a SEPARATE model replayed after the break, not coupled to the shot; frictionless, bolt 154 gr assumed";
+export const ROLL_SRC = "toy pack part=trigger roll_limit: latch_contact outlines, smallest trigger angle clear of the sear; kinematic, the release replay does not see the trigger";
 export const LIVE_SRC = "toy trigger model (THE_SCHEME, TOY-TRIG-REF reduced model, live)";
 
 function put(p, deg, source, provenance = "simulated", note = null) {
@@ -30,7 +31,7 @@ export function setTriggerPoses(live, v, mode) {
   } else if (mode === "replay") {
     put(P.nut, v.nut_deg, REPLAY_SRC, "simulated", "release replay after the break: a separate model (see the strip's marker)");
     put(P.sear, v.sear_deg, REPLAY_SRC, "simulated", "release replay after the break: a separate model (see the strip's marker)");
-    put(P.trigger, v.trigger_deg, `${LIVE_SRC}: after the break, the trigger spring alone`);
+    put(P.trigger, v.trigger_deg, v.pushed ? `${LIVE_SRC}: after the break, pushed by the sear roller (${ROLL_SRC})` : `${LIVE_SRC}: after the break, the trigger spring alone`);
   } else {
     put(P.trigger, v.trigger_deg, `${LIVE_SRC}: nothing latched, the trigger spring alone`);
   }

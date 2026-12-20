@@ -36,7 +36,7 @@ import numpy as np
 
 from px2_twin.twin import toy_pack as TP
 
-TRIGGER_PART_VERSION = "1.1.0"   # 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop
+TRIGGER_PART_VERSION = "1.2.0"   # 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
 H_DEG = 2.0 ** -6            # pose and force table spacing: the sim's hold-scan lattice (nested in the break lattice)
 PHI_MAX_DEG = 5.0            # tables run to here (or to the last pose the sim can solve): every break below lies inside
 CHECK_FORCES_N = (331.0, 517.0, 600.0)
@@ -623,6 +623,52 @@ def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100) -> dict[
             "reproduces_run": True}
 
 
+def roll_limit(sim, state: dict[str, Any], sear_break_deg: float, open_max_deg: float) -> dict[str, Any]:
+    """Gabriel 12-20 ("the sear roller clips the trigger"): after the break the sear opens (the release replay) and its
+    roller rolls over the trigger. latch_contact's own outlines (the polygon contact of the pull statics, _overlap)
+    give, for each sear angle, the smallest trigger angle at which the two do not overlap: below it the trigger is in
+    the sear's way. Play holds the trigger at or above it (the sear pushes it rearward, past the finger). Pure
+    geometry; the release model itself does not see the trigger (it assumes the trigger has left the sear)."""
+    from px2_twin.sims.latch_contact.sim import _overlap
+
+    snap = _snap(sim)
+    sear, trig = sim.searB, sim.trigB
+    sg = sim._sear_open_sign()
+    opens = np.unique(np.concatenate([np.arange(0.0, 2.0, 0.05), np.arange(2.0, open_max_deg + 1.5, 0.25)]))
+    step = 0.05
+    lims = []
+    for so in opens:
+        sear.set(sear_break_deg + sg * float(so))
+        hit = None
+        p = OVERTRAVEL_STOP_DEG
+        while p >= 0.0:
+            trig.set(sim._trigger_pose_deg(p))
+            if _overlap(sear, trig, sim._ov):
+                hit = p
+                break
+            p -= step
+        if hit is None:
+            lims.append(0.0)
+            continue
+        lo, hi = hit, min(hit + step, OVERTRAVEL_STOP_DEG)
+        while hi - lo > 1e-4:
+            mid = 0.5 * (lo + hi)
+            trig.set(sim._trigger_pose_deg(mid))
+            if _overlap(sear, trig, sim._ov):
+                lo = mid
+            else:
+                hi = mid
+        lims.append(hi)
+    _restore(sim, snap)
+    return {"sear_open_deg": [float(x) for x in opens], "trigger_min_deg": lims, "sear_break_deg": float(sear_break_deg),
+            "basis": ("latch_contact outlines (polygon contact, _overlap): smallest trigger angle with the sear and "
+                      "the trigger apart, sear opened by sear_open_deg from its pose at the build's break; bisected "
+                      "to 1e-4 deg"),
+            "open_sign": float(sg),
+            "note": ("kinematic: the sear (driven by the string through the nut) is taken as stronger than the finger "
+                     "(<= 45 N); the release replay does not include the trigger's push back on the sear")}
+
+
 def _sear_stop_result(ref: dict[str, Any], ss: dict[str, Any]) -> dict[str, Any]:
     """What the replay's sear does on the 98A block: deepest opening, peak moment and the block's largest strain
     (the law's own e = r sin(dtheta) / t), against the room end and SEAR-CAD's strain caps."""
@@ -828,6 +874,8 @@ def _manifest(raw: dict[str, Any], m0: dict[str, Any], tables: dict[str, Any]) -
                          fr["model"])}
     inertia = trigger_inertia()
     rel = release_replay(f_lat)
+    g_brk = raw["S"](max(float(x) for x in raw["xs"] if x <= build_brk and raw["S"](x) is not None))   # cached node
+    roll = roll_limit(raw["S"].sim, raw["S"].state, g_brk["sear_deg"], max(r_[3] for r_ in rel["rows"]))
     from dataclasses import replace
 
     from px2_twin.toy import trigger_model as TM
@@ -895,6 +943,7 @@ def _manifest(raw: dict[str, Any], m0: dict[str, Any], tables: dict[str, Any]) -
                             "basis": "reduced model, %s step at 10 microseconds, released at rest speed" % scheme},
         "trig_hold_crosscheck": cross,
         "release_replay": rel,
+        "roll_limit": roll,
         "stops": {"rest_deg": 0.0, "overtravel_deg": OVERTRAVEL_STOP_DEG,
                   "overtravel_note": "hardware stop (TRIG-STOPS), not in the sim; assumed"},
         "finger": {"max_N": FINGER_MAX_N, "pushes_only": True, "provenance": "assumed (R8 cap 45 N)"},
@@ -1046,4 +1095,5 @@ def bake_trigger(name: str) -> dict[str, Any]:
     return pack
 
 
+TP.PART_VERSIONS["trigger"] = TRIGGER_PART_VERSION   # a cached pack of another trigger_part_version is re-baked
 TP.BAKERS["trigger"] = bake_trigger   # get_pack(name, "trigger"); the server imports this module to register it

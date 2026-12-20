@@ -70,6 +70,7 @@ export function triggerTables(pack, loadsPack = null, F = null) {
     x_over: m.stops.overtravel_deg * DEG, tau_spring: m.springs.trigger_Nmm * 1e-3, tau_max: m.finger.max_N * k,
     K: c.K_finger_Nm_per_rad ?? 500.0, scheme: c.scheme || "baseline", h: c.dt_s ?? 10e-6, r_m: k, springN,
     pose: { x0: px[0], inv: (px.length - 1) / (px[px.length - 1] - px[0]), n: px.length, cols: pose.columns, error: pose.error },
+    roll: m.roll_limit ? { so: m.roll_limit.sear_open_deg, lim: m.roll_limit.trigger_min_deg, brk: m.roll_limit.sear_break_deg, sg: m.roll_limit.open_sign ?? -1.0, src: m.roll_limit.basis } : null,
     m,
   };
 }
@@ -114,7 +115,27 @@ export function newTrigState(phi = 0.0) {
 }
 
 export function created(T, s) {
-  return 0.5 * T.I * s.w * s.w + s.E_stored + s.E_fric + s.E_stop - s.W_hand;
+  return 0.5 * T.I * s.w * s.w + s.E_stored + s.E_fric + s.E_stop - s.W_hand - (s.W_sear || 0.0);
+}
+
+// Gabriel 12-20 ("the sear roller clips the trigger"): after the break the opening sear's roller rolls over the
+// trigger. The pack's roll_limit (latch_contact outlines, pure geometry) gives the smallest trigger angle clear of
+// the sear at each sear angle (latch_contact frame, deg); null without the table. Linear between its nodes.
+export function rollFloorDeg(T, searDeg) {
+  const R = T.roll;
+  if (!R) return null;
+  const so = (searDeg - R.brk) / R.sg;
+  const xs = R.so, n = xs.length;
+  if (so <= xs[0]) return so < xs[0] - 1e-9 ? null : R.lim[0];
+  if (so >= xs[n - 1]) return R.lim[n - 1];
+  let i = 0, j = n - 1;
+  while (j - i > 1) {
+    const k = (i + j) >> 1;
+    if (xs[k] <= so) i = k;
+    else j = k;
+  }
+  const f = (so - xs[i]) / (xs[i + 1] - xs[i]);
+  return R.lim[i] * (1.0 - f) + R.lim[i + 1] * f;
 }
 
 // trigger_model.step: one fixed substep. target: the finger's target (rad) or null (released, K = 0). Events go to
@@ -301,11 +322,11 @@ export function triggerModel(T, { presets = {} } = {}) {
     ev: [],
     init() {
       const s = newTrigState(0.0);
-      return { ...s, latched: false, x: 0, v: 0, held: false, target: null, ramp: null };
+      return { ...s, latched: false, x: 0, v: 0, held: false, target: null, ramp: null, W_sear: 0.0, pushed: false };
     },
     preset(p, name) {
       const ps = presets[name] || {};
-      Object.assign(p, newTrigState(0.0), { latched: !!ps.latched, x: 0, v: 0, held: false, target: null, ramp: null });
+      Object.assign(p, newTrigState(0.0), { latched: !!ps.latched, x: 0, v: 0, held: false, target: null, ramp: null, W_sear: 0.0, pushed: false });
     },
     input(p, e, step) {
       if (e.kind === "grab") {
@@ -335,6 +356,19 @@ export function triggerModel(T, { presets = {} } = {}) {
       }
       const n0 = model.ev.length;
       trigStep(T, p, h, p.held ? p.target : null, null, model.ev);
+      // the sear's roller (after the break): the trigger is pushed to the floor, past the finger (the finger only
+      // pulls, so it goes slack); the push's work is the sear's (W_sear), the trigger spring's share stored
+      const fl = p.broken ? model.floorRad : null; // only a trigger past its break (a reset or a re-armed latch is not)
+      if (fl !== null && p.phi < fl) {
+        const dx = fl - p.phi;
+        trigLook(T, p.phi, p.broken || !p.latched);
+        p.E_stored += TL.Qc * dx;
+        p.W_sear = (p.W_sear || 0.0) + TL.Qc * dx;
+        p.phi = fl;
+        if (p.w < 0.0) p.w = 0.0;
+        p.tau = p.held && p.target !== null && p.target > fl ? p.tau : 0.0;
+        p.pushed = true;
+      } else p.pushed = false;
       for (let i = n0; i < model.ev.length; i++) model.ev[i].push(step);
       if (model.rec) {
         const r = model.rec;
@@ -350,7 +384,8 @@ export function triggerModel(T, { presets = {} } = {}) {
       p.v = p.w / DEG;
     },
     // no events(): the core would copy the part every substep for it; the break is read from model.ev by the page
-    asleep: (p) => !p.held && trigAsleep(T, p),
+    asleep: (p) => !p.held && !(p.broken && model.floorRad !== null && p.phi < model.floorRad) && trigAsleep(T, p),
+    floorRad: null, // set by the page each frame after the break: rollFloorDeg at the sear's replay angle (rad)
     rec: null, // a recorder for the tests: { cap, n, tgt, phi, w, lat } (Float64Arrays), every substep
   };
   return model;

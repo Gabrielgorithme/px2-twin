@@ -555,6 +555,7 @@ def build_cocking(raw: dict[str, Any], every: int = 1) -> dict[str, Any]:
 # cache and serving
 
 BAKERS: dict[str, Callable[[str], dict[str, Any]]] = {}
+PART_VERSIONS: dict[str, str] = {}   # part -> its model version; a cached pack whose manifest <part>_part_version differs is re-baked
 
 
 def _bake_cocking(name: str) -> dict[str, Any]:
@@ -600,9 +601,13 @@ def get_pack(name: str, part: str = "cocking", use_cache: bool = True) -> dict[s
     if part not in BAKERS:
         raise ValueError(f"unknown toy pack part {part!r}; known: {sorted(BAKERS)}")
     path, key = pack_path(name, part)
+    pack = None
     if use_cache and path.exists():
         pack = json.loads(path.read_text(encoding="utf-8"))
-    else:
+        pv = PART_VERSIONS.get(part)
+        if pv is not None and pack["manifest"].get(f"{part}_part_version") != pv:
+            pack = None   # baked by an older part model: re-bake
+    if pack is None:
         pack = BAKERS[part](name)
         pack["manifest"]["build_hash"] = key
         if use_cache:
