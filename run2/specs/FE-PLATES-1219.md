@@ -75,3 +75,18 @@ Handoff: `docs/handoffs/FE-PLATES-1219.md`, one plain line first and `## Decisio
   results in the branch and handoff as the record of the old part; no backer field exported; the "BackerBar7075 3D FE"
   acceptance line is met by that recorded result, marked superseded. The HSS flat's numbers are SEAR-BACKER's and
   HSS-FATIGUE's.
+
+## Coordinator note (12-20 ~11:45, second audit)
+- **No new BackerBar7075 FE.** The acceptance line on it is met by the result already on your branch (3D contact FE,
+  688.5 MPa vs 460, u 1.50, key `b4c8b03f2e2e6e25`), recorded as superseded (the part is gone). No solve, no export.
+- **Plates are 7075-T6** (Gabriel 12-14, `run2/lock/2_build.md` "All plates 7075-T6": analyses that judged a plate at 6061
+  are re-judged at 7075). The plate fields store `allowable_MPa` 276 (6061-T6 Sy, from the 12-07 BOM). In the handoff
+  give each plate field's u against 7075-T6 as SEAR-7075B judges 7075 (`docs/handoffs/SEAR-7075B.md`, rows "Static
+  allowable" and "Fatigue life"): **369.8 MPa** (fatigue, R 0, 25 000 cycles) for loads repeated every shot (cocking,
+  latched, shot) and **460 MPa** (Rp0.2 min) for one-off cases (600 N, dry fire); put the old u at 276 beside it, marked
+  "6061 line, superseded". Do not change the stored `allowable_MPa` or any pinned u in this task (that re-judging of
+  every plate field is listed for the next phase in `docs/next_phase_precut_notes.md`).
+- **Tests:** `test_fe_field_demo_export` still fails on main on the Sear field until FE-SEAR-1219 re-solves it (MAIN_RED,
+  `run2/specs/FE-TEST-1219.md`). Your queue entry deselects it (TEMPORARY, owner FE-SEAR-1219, which runs the whole
+  file). Show in the handoff that it fails on the Sear field only (scratch copy skipping Sear, never committed).
+  `test_twin_not_converged_masking_and_manifest_staleness` stays in and must pass.

@@ -73,3 +73,17 @@ the coordinator and never run, no guard, threshold or test weakened).
 ## Note
 If the live run has CAD-RESYNC-AUTO's hook by the time SEAR-BACKER merges (it had none on 12-20: the patch waits for a
 restart) and it queues its own `CAD-RESYNC-SEAR-BACKER`, the coordinator removes that one: this task covers SEAR-BACKER.
+
+## Coordinator note (12-20 ~11:45, second audit)
+- **The twin's 98A block inputs** (TWIN-SEAR-1219, `docs/twin/TWIN-SEAR-1219/sear_inputs.py` ->
+  `data/twin/builds/p2_sized_sear_stop.json`): Play's stop law uses W 8.1 mm (the drawn block length) and I2 58.009 mm²
+  (the drawn stepped block profile). As assembled the block covers the lug over 7.85 mm (`docs/handoffs/SEAR-ASM.md`,
+  block against the -y MidPlateV2 face), and SEAR-BACKER flattened the block's back. Re-derive W (loaded overlap) and I2
+  from the saved StopBlock98A and A. Slider on your read, regenerate the inputs file with its script, let the packs
+  re-bake through their own builders, and give the release-replay rows old -> new (display rows; the judged stop rows
+  stay SEAR-CAD's / SEAR-MARGIN's).
+- **Re-measure coil to trigger sweep** on your read (SEAR-MARGIN: 0.172 mm on today's environment files, rule 0.2; SEAR-CAD
+  read 0.235 on 12-19), with the coil where SEAR-BACKER put it (0.3 mm along pin D) and the trigger's real y extent. Still
+  under 0.2: say so first in the handoff; the coordinator decides or asks Gabriel.
+- **cad_stale at the end:** TWIN-MESH-1220 leaves `data/meshes/px2_2026-12-20` stale on purpose (not pinned), owner this
+  task: your new set supersedes it (`superseded_by` on its row, as TWIN-MESH-1220 did for 12-17).

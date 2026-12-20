@@ -53,3 +53,15 @@ Handoff: `docs/handoffs/FE-SEAR-1219.md`, one plain line first and `## Decisions
   `px2_2026-12-20`, which holds SEAR-CAD's sear; `tools/fe/twin.mesh_set_info()` returns that set. Solve and export there.
   TWIN-MESH-1220 keeps the sear's TEMPORARY flag (re-placed on the 12-20 sear, note naming this task); this task removes it
   as in step 3.
+
+## Coordinator note (12-20 ~11:45, second audit: no duplicate solves on Winder)
+- **The lug-root cases are already solved and converged on the saved sear: cite them, do not re-solve.** SEAR-CAD
+  session 20 read-back FE (`docs/handoffs/SEAR-CAD.md`, "2. Read-back FE" and its convergence table): Gent stiff 408 N
+  `6e9bd118a774058f`, Gent stiff 600 N `d71f86592d356b55`, secant stiff 408 N `c4aeac22202afe5a`, secant stiff 600 N
+  `6181aa05c48e66c9`, convergence `b464a1eccd8ae697` (nose-arm corner 375.6 MPa, +0.8 %, u 0.817). Part C (session 21)
+  confirms the saved Sear is byte-identical to that copy (SHA-256 `65772b22...`). Check the Sear's SHA-256 in the CAD
+  today is still `65772b22...` (`python -m px2_twin.cad_stale` lists the Sear rows current); if it is, copy those rows
+  beside the twin field with their keys. Re-ask a cached key only if an export needs its field file; never relaunch.
+- **Solve only what is new:** the twin's Sear field (L2 latched, 600 N, mu 0.30) in 7075-T6 on the sear of mesh set
+  `px2_2026-12-20`, two densities at its governing spot. If the Sear's hash differs from `65772b22...`, say so first and
+  solve the lug cases too.
