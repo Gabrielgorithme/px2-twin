@@ -16,6 +16,13 @@ room) with its leg centred on the sear, ~0.27 mm each side (estimate, checked in
 latch numbers don't change." Option text: "Done inside the running backer-bar CAD task, with the same backup and
 read-back" (`run2/lock/7_order_and_later.md`, 12-20 ~10:40; card `docs/cards/SEAR-ASM_fits.png`, left half). Edit 5a.
 
+**Amended 12-20 ~11:00 (third approval, supersedes the 10:40 lengths and move).** This task measured the 10:40 cuts
+in CAD and did not save them: the sear's +y cheek under the S1 leg is y 3.5..5.25 (5.43 was the pivot boss face), so
+the 0.2 mm move left the leg 0.275 / 0.075 mm from the cheek sides. Gabriel picked "Centre it, 0.175 each side
+(Recommended)" to: "Are you okay for centring the leg (0.175 mm each side, just under the 0.2 mm rule), with the two
+spacers shortened to match?" (`run2/lock/7_order_and_later.md`, 12-20 ~11:00; card `docs/cards/SEAR-BACKER_leg.png`).
+It is your handoff's option (b), and a one-off acceptance of 0.175 mm against the 0.2 mm rule for this leg edge only.
+
 ## The edits (only these; frame B, mm)
 1. **Backup first**, as SEAR-CAD and SEAR-ASM did: zip every file this task may save (SliderBody_MidPlateV2,
    MirrorSliderBody_MidPlateV2, BackerBar7075, StopBlock98A, SearSpringSpacerA, SearSpringSpacerB, A. Slider, plus
@@ -46,14 +53,16 @@ read-back" (`run2/lock/7_order_and_later.md`, 12-20 ~10:40; card `docs/cards/SEA
    front face and the other end; ends 0.1 mm from the two MidPlate2 faces. Re-tie the block so its front face stays
    where it is. Lock mates are fine (SEAR-ASM decision: face-distance mates over-defined the flexible slider). Rebuild:
    zero errors, What's Wrong empty, no mate errors.
-5a. **Sear-spring spacers (amendment 12-20 ~10:40)**: SearSpringSpacerA 5.675 -> 5.075 mm and SearSpringSpacerB
-   0.525 -> 0.325 mm (length along pin D; nothing else on either PETG part), and in A. Slider SearSpring-1 moved 0.2 mm
-   along pin D (its Distance56, SEAR-ASM's kept axial mate) so the 1.4 mm x 3-turn stock coil (5.6 mm) fills the new
-   5.6 mm room with its S1 leg centred on the sear's lug (~0.27 mm each side, Gabriel's card: an estimate). Read the
-   spacers, the coil and the lug back first (SEAR-ASM: room 4.8 mm, coil 0.8 mm too long, sear +y cheek y 3.5..5.43);
-   if they do not match, do not edit and park. **The check, before saving**: the S1 leg >= 0.2 mm from both lug sides
-   over the whole swing (+5 to -50 deg, same poses as step 6), and no coil / spacer overlap (coincident end faces are
-   contact). If it fails, or the room cannot be made to fit the coil with these two cuts and the 0.2 mm move, restore
+5a. **Sear-spring spacers (amendment 12-20 ~10:40, lengths and move replaced 12-20 ~11:00)**: SearSpringSpacerA
+   5.675 -> 4.975 mm and SearSpringSpacerB 0.525 -> 0.425 mm (length along pin D; nothing else on either PETG part),
+   and in A. Slider SearSpring-1 moved 0.3 mm along pin D (its Distance56, SEAR-ASM's kept axial mate, 9.925 -> 10.225)
+   so the 1.4 mm x 3-turn stock coil (5.6 mm) fills the new 5.6 mm room exactly (coil y -0.525..5.075) with its S1 leg
+   centred on the sear's +y cheek (leg y 3.675..5.075 on the cheek's y 3.5..5.25). Read the spacers, the coil and the
+   cheek back first (your 12-20 read: room 4.8 mm, coil 0.8 mm too long, cheek under the leg y 3.5..5.25, leg today
+   3.975..5.375); if they do not match, do not edit and park. **The check, before saving**: the leg centred, 0.175
+   +- 0.01 mm from each cheek side over the whole swing (+5 to -50 deg, same poses as step 6; 0.175 is Gabriel's
+   one-off acceptance against the 0.2 rule for this edge only), and no coil / spacer overlap (coincident end faces are
+   contact). If it fails, or the room cannot be made to fit the coil with these two cuts and the 0.3 mm move, restore
    the backup and park `needs_human` with one cheap picture; do not try other lengths. Nothing else on the sear, pin D,
    the spring, the block or the bar.
 6. **Interference latched and over the whole sear swing** (+5 deg to -50 deg, SEAR-ASM's poses plus 1 deg steps near
@@ -61,9 +70,10 @@ read-back" (`run2/lock/7_order_and_later.md`, 12-20 ~10:40; card `docs/cards/SEA
    bar to pin D coil set and S1 leg sweep (0.343 / 0.294 predicted, rule 0.3: report the leg row plainly if it stays
    below 0.3), sear to block (first contact -33.4 deg), bar and block to the plates. Coincident seat faces are contact,
    not interference. Plate walls slot to pin D hole / to outline (1.52 / 3.19 predicted, rule >= 1.0). Plus the 5a rows:
-   S1 leg to each lug side (>= 0.2; ~0.27 estimated) and coil to spacer A / B (no overlap), before/after.
+   S1 leg to each cheek side (0.175 +- 0.01, centred, Gabriel 12-20 ~11:00) and coil to spacer A / B (no overlap),
+   before/after.
 7. **Read back from disk after save**: SHA-256 of every saved file, the slot's corner coordinates and relief diameter,
-   the bar's 2.0 / 4.0 / 14.8 mm and mass, the block's back face, the two spacer lengths (5.075 / 0.325) and the coil's
+   the bar's 2.0 / 4.0 / 14.8 mm and mass, the block's back face, the two spacer lengths (4.975 / 0.425) and the coil's
    axial place on pin D. Inventory diff of his CAD folder: only the files of
    step 1 changed or added. Anything else changed, or an edit that does not go as written: restore the backup and park
    `needs_human` with one cheap picture. Do not improvise.
@@ -94,5 +104,5 @@ read-back" (`run2/lock/7_order_and_later.md`, 12-20 ~10:40; card `docs/cards/SEA
 errors, the CAD toolbox recipe, what to do when SolidWorks stops answering), his machinable corners (r 0.75 end mill is
 his; R0.6 strict minimum). No limit lowered, no check redefined, numbers labelled simulated / measured in CAD / assumed.
 Handoff `docs/handoffs/SEAR-BACKER.md`: plain summary first, the edits as applied, before/after interference table, the
-backer FE rows old -> new, the spacers and coil old -> new (SpacerA 5.675 -> 5.075, SpacerB 0.525 -> 0.325, coil +0.2 mm
-along pin D, S1 leg to the lug sides; both PETG spacers to reprint), the cad_sync commands for the coordinator, and `## Decisions`.
+backer FE rows old -> new, the spacers and coil old -> new (SpacerA 5.675 -> 4.975, SpacerB 0.525 -> 0.425, coil 0.3 mm
+along pin D, S1 leg to the cheek sides 0.175 / 0.175; both PETG spacers to reprint), the cad_sync commands for the coordinator, and `## Decisions`.
