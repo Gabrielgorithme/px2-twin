@@ -1,8 +1,8 @@
 {
  "format": "px2.fe_mesh_edges",
  "version": "1.0",
- "mesh_set": "px2_2026-12-17",
- "glb_sha256": "2fccaca83cac10274a53206ab67f08e64b03195ce9355dc7a50387724a20d8ae",
+ "mesh_set": "px2_2026-12-20",
+ "glb_sha256": "e9db7c527bfa3c8ec217bc13c838b943139b7b605ae7193ff77beb17729332e6",
  "frame": "B, mm, the part's export pose (same as the part geometry and the FE fields)",
  "edges": "outer C3D10 boundary faces, corner edges only, each edge once",
  "label": "simulated (the solved CalculiX meshes, fe_cache); distances measured",
@@ -1868,9 +1868,9 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.8506,
-    "mid_dist_max_mm": 2.0852,
+    "mid_dist_p50_mm": 0.0003,
+    "mid_dist_p95_mm": 0.8508,
+    "mid_dist_max_mm": 2.0851,
     "position_ok": false
    }
   ],
@@ -2146,9 +2146,9 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.01,
-    "mid_dist_max_mm": 0.5341,
-    "position_ok": true
+    "mid_dist_p95_mm": 0.0118,
+    "mid_dist_max_mm": 1.3494,
+    "position_ok": false
    }
   ],
   "MirrorSliderBody_OutPlateV2#1": [
@@ -2161,9 +2161,9 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0081,
-    "mid_dist_max_mm": 0.0633,
-    "position_ok": true
+    "mid_dist_p95_mm": 0.0085,
+    "mid_dist_max_mm": 1.3829,
+    "position_ok": false
    },
    {
     "mesh": "42c42abd2cbe",
@@ -2174,9 +2174,9 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0154,
-    "mid_dist_max_mm": 0.2731,
-    "position_ok": true
+    "mid_dist_p95_mm": 0.0178,
+    "mid_dist_max_mm": 1.0657,
+    "position_ok": false
    }
   ],
   "NutV2#1": [
@@ -2204,8 +2204,8 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0362,
-    "mid_dist_max_mm": 0.3313,
+    "mid_dist_p95_mm": 0.0363,
+    "mid_dist_max_mm": 0.3315,
     "position_ok": true
    }
   ],
@@ -2219,8 +2219,8 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0298,
-    "mid_dist_max_mm": 0.346,
+    "mid_dist_p95_mm": 0.0297,
+    "mid_dist_max_mm": 0.3462,
     "position_ok": true
    }
   ],
@@ -2263,9 +2263,9 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0001,
-    "mid_dist_p95_mm": 0.0147,
-    "mid_dist_max_mm": 0.0543,
+    "mid_dist_p50_mm": 0.0,
+    "mid_dist_p95_mm": 0.0146,
+    "mid_dist_max_mm": 0.0542,
     "position_ok": true
    }
   ],
@@ -2278,9 +2278,9 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0001,
-    "mid_dist_p95_mm": 0.014,
-    "mid_dist_max_mm": 0.0543,
+    "mid_dist_p50_mm": 0.0,
+    "mid_dist_p95_mm": 0.0139,
+    "mid_dist_max_mm": 0.0542,
     "position_ok": true
    }
   ],
@@ -2457,9 +2457,9 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0245,
-    "mid_dist_p95_mm": 0.5597,
-    "mid_dist_max_mm": 1.4828,
+    "mid_dist_p50_mm": 0.086,
+    "mid_dist_p95_mm": 1.3485,
+    "mid_dist_max_mm": 1.7595,
     "position_ok": false
    }
   ],
@@ -2473,9 +2473,9 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0108,
-    "mid_dist_max_mm": 0.2989,
-    "position_ok": true
+    "mid_dist_p95_mm": 0.0115,
+    "mid_dist_max_mm": 1.5,
+    "position_ok": false
    }
   ],
   "SliderBody_MidPlate2#2": [
@@ -2488,9 +2488,9 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0108,
-    "mid_dist_max_mm": 0.2989,
-    "position_ok": true
+    "mid_dist_p95_mm": 0.0115,
+    "mid_dist_max_mm": 1.5,
+    "position_ok": false
    }
   ],
   "SliderBody_MidPlateV2#1": [
@@ -2503,9 +2503,9 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.01,
-    "mid_dist_max_mm": 0.5341,
-    "position_ok": true
+    "mid_dist_p95_mm": 0.0118,
+    "mid_dist_max_mm": 1.3494,
+    "position_ok": false
    }
   ],
   "SliderBody_OutPlateV2#1": [
@@ -2518,9 +2518,9 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0081,
-    "mid_dist_max_mm": 0.0633,
-    "position_ok": true
+    "mid_dist_p95_mm": 0.0085,
+    "mid_dist_max_mm": 1.3829,
+    "position_ok": false
    },
    {
     "mesh": "91cac68b6d1e",
@@ -2531,9 +2531,9 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0154,
-    "mid_dist_max_mm": 0.2731,
-    "position_ok": true
+    "mid_dist_p95_mm": 0.0178,
+    "mid_dist_max_mm": 1.0657,
+    "position_ok": false
    }
   ],
   "Tensioner#1": [

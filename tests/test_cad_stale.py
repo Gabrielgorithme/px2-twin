@@ -138,7 +138,8 @@ def test_real_manifest_rows_are_complete_and_cover_hw_geom():
         assert rel in src and rel in rows and rows[rel]["task"] == "CAD-STALE"
         assert all(len(s["sha256"]) == 64 for s in rows[rel]["sources"])
     for rel in ("docs/cad/CAD-D3/trigL_faces_after.json", "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
-                "data/cad_sync/reference.json", "data/meshes/px2_2026-12-14", "data/meshes/px2_2026-12-17"):
+                "data/cad_sync/reference.json", "data/meshes/px2_2026-12-14", "data/meshes/px2_2026-12-17",
+                "data/meshes/px2_2026-12-20"):
         assert rel in rows, rel
     assert any(r.get("derived_part") == "docs/trigger_fix/trigfix_spec.json" for r in man["rows"])
     assert spec is not None

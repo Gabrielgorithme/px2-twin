@@ -63,14 +63,29 @@ def test_fe_mesh_index_covers_every_target_and_files_match():
 
 
 def _sear_on_earlier_cad() -> bool:
-    """TEMPORARY (LIMB-TWIN 12-18, coordinator: (b) for the sear only, under Gabriel's 12-16 standing OK; SEAR-CAD
-    removes it), as tests/test_fe_trig.py: the Sear field is FE-TRIG's solve on the earlier CAD-D2 sear, shown on
-    SEAR-BUSH's reshaped and moved sear with allow_cad_mismatch and a "made on the earlier sear" tag, so its solved
-    mesh does not lie on the twin sear (median 0.02 mm, p95 0.56 mm on px2_2026-12-17)."""
+    """TEMPORARY (LIMB-TWIN 12-18, coordinator: (b) for the sear only, under Gabriel's 12-16 standing OK; kept by
+    TWIN-MESH-1220, FE-SEAR-1219 removes it), as tests/test_fe_trig.py: the Sear field is FE-TRIG's solve on the
+    earlier CAD-D2 sear, shown on the reshaped sear with allow_cad_mismatch and a "made on the earlier sear" tag, so
+    its solved mesh does not lie on the twin sear (median 0.02 mm, p95 0.56 mm on px2_2026-12-17)."""
     from tools.fe.twin import manifest_entries
 
-    return any(e["part"] == "Sear#1" and e.get("allow_cad_mismatch") and "SEAR-CAD" in e.get("cad_mismatch_note", "")
+    return any(e["part"] == "Sear#1" and e.get("allow_cad_mismatch") and "FE-SEAR-1219" in e.get("cad_mismatch_note", "")
                for e in manifest_entries())
+
+
+def _plates_on_earlier_cad() -> set:
+    """TEMPORARY (TWIN-MESH-1220, coordinator's approval in its spec under Gabriel's 12-16 temporary-measures rule;
+    FE-PLATES-1219 removes it): slider-plate fields solved before pin D moved, flagged allow_cad_mismatch with a note
+    and tag naming FE-PLATES-1219. Their solved mesh sits on the 12-20 plate except at the moved hole."""
+    from tools.fe.twin import manifest_entries
+
+    out = set()
+    for e in manifest_entries():
+        if (e.get("allow_cad_mismatch") and "FE-PLATES-1219" in e.get("cad_mismatch_note", "")
+                and "TEMPORARY until FE-PLATES-1219" in (e.get("accuracy") or {}).get("note", "")
+                and e.get("cad_mismatch_regions")):
+            out |= {e["part"]} | {m if isinstance(m, str) else m["part"] for m in e.get("mirror_parts", [])}
+    return out
 
 
 def test_fe_mesh_counts_and_positions():
@@ -78,12 +93,15 @@ def test_fe_mesh_counts_and_positions():
     lim = idx["limits"]
     assert lim == {"mid_dist_p95_mm": 0.25, "mid_dist_max_mm": 1.0}
     sear_temp = _sear_on_earlier_cad()
+    plates_temp = _plates_on_earlier_cad()
     for part, rows in idx["checks"].items():
         for r in rows:
             assert r["count_ok"] and r["n_edges"] == r["edges_expected"] == r["n_edges_read_back_unique"], (part, r)
-            if part == "Sear#1" and sear_temp:   # TEMPORARY (SEAR-CAD removes it): reported, not asserted
+            if part == "Sear#1" and sear_temp:   # TEMPORARY (FE-SEAR-1219 removes it): reported, not asserted
                 continue
             assert r["mid_dist_p50_mm"] <= 0.01, (part, r)  # a pose / mirror / shift error moves the median
+            if part in plates_temp and part not in KNOWN_GEOMETRY_DIFF:   # TEMPORARY (FE-PLATES-1219 removes it)
+                continue   # flag, note and tag asserted in _plates_on_earlier_cad(); position reported, not asserted
             if part not in KNOWN_GEOMETRY_DIFF:
                 assert r["position_ok"], (part, r)
                 assert r["mid_dist_p95_mm"] <= lim["mid_dist_p95_mm"] and r["mid_dist_max_mm"] <= lim["mid_dist_max_mm"]

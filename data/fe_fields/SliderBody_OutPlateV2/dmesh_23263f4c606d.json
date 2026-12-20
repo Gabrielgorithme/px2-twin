@@ -3,8 +3,8 @@
  "version": "1.0",
  "key": "23263f4c606d",
  "part": "SliderBody_OutPlateV2#1",
- "mesh_set": "px2_2026-12-17",
- "glb_sha256": "2fccaca83cac10274a53206ab67f08e64b03195ce9355dc7a50387724a20d8ae",
+ "mesh_set": "px2_2026-12-20",
+ "glb_sha256": "e9db7c527bfa3c8ec217bc13c838b943139b7b605ae7193ff77beb17729332e6",
  "mirror_y": false,
  "n_lite": 15654,
  "n_full": 62700,
@@ -26,12 +26,17 @@
   "area_lite_mm2": 10840.22,
   "area_diff_full_pct": -0.0023,
   "area_diff_lite_pct": 0.0327,
-  "max_corner_to_twin_mm": 0.024546,
+  "max_corner_to_twin_mm": 1.256797,
   "max_midside_edge_offset_mm": 0.069092,
-  "max_curved_midside_to_twin_mm": 0.024572,
+  "max_curved_midside_to_twin_mm": 1.0,
   "max_edge_full_mm": 0.824,
   "median_edge_full_mm": 0.424,
   "max_edge_lite_mm": 1.649,
-  "median_edge_lite_mm": 0.848
+  "median_edge_lite_mm": 0.848,
+  "cad_mismatch_regions": {
+   "n_corners_in_regions": 142,
+   "max_corner_in_regions_mm": 1.256797,
+   "max_corner_outside_regions_mm": 0.024546
+  }
  }
 }
