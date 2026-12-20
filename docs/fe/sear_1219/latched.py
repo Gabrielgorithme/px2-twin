@@ -99,7 +99,10 @@ def case(name="fe_sear_1219_latched_600_mu030", h_spot=0.2):
         fix=[fe.fix(cy(PS, 1.5, -5.6, 5.6), "x", cyl=[[PS[0], 0.0, PS[1]], [0, 1, 0]], label="pivot pin (radial)"),
              fe.stabilize([PS[0], 0.0, PS[1] + 1.5], "y", label="axial stabilizer"),
              fe.stabilize([PS[0], 2.6, PS[1] + 1.5], "x", label="tangential stabilizer")],
-        loads=loads, not_converged=NC, allowable=LIMIT, converge=True)
+        loads=loads, not_converged=NC, allowable=LIMIT, converge=True,
+        # straight-sided C3D10, no high-order optimisation: the CAD has 0.2-2.5 um sliver edges at two layer steps
+        # (B(-198.56, y, 13.43), B(-195.72, -3.5, 19.34)) on which gmsh's curved-element optimiser aborts (ScaledJac)
+        second_order_linear=1, high_order_optimize=0)
 
 
 SPOTS = {   # rest "part pose" (SEAR-CAD) points, turned into the export pose by _pose
