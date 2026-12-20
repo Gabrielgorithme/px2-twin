@@ -21,6 +21,8 @@ DEFAULT_OUT = pathlib.Path("C:/Users/gabri/OneDrive/PX2/SHOPPING_LIST_2026-12-14
 SHIPPING = {  # order letter -> (shop, shipping EUR, note)
     "B": ("Amazon.fr, one basket (several sellers)", 0.0, "free delivery on every line in the totals"),
     "C": ("Schraubenluchs.de (Germany)", 20.00, "ASSUMED 20.00: the France rate is not published (only Austria 20.00)"),
+    "F": ("filament2print.com (Spain)", 0.0, "NOT READ: free from 99 EUR to the EU; the France rate under 99 was not read "
+          "(HW-LIST5), so 0.00 here understates order F"),
 }
 HEAD_FILL = PatternFill("solid", fgColor="DDE6F0")
 
