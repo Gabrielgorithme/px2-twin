@@ -10,7 +10,9 @@ $swExe = 'C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe'
 $log = Join-Path 'C:\PX2work\run2_state' $Log
 function Write-Log($m) { $line = (Get-Date -Format 's') + ' ' + $m; Add-Content -Path $log -Value $line -Encoding UTF8 }
 
-if (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'run2\.py.* run' }) {
+# Only a python process actually running `run2.py run` counts: a shell whose command line merely contains that
+# text (the coordinator's own Bash call, a grep) must not block the start.
+if (Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^python' -and $_.CommandLine -match 'run2\.py"?\s+run\b' }) {
     Write-Log 'a run is already alive: nothing started'
     exit 1
 }
