@@ -11,7 +11,9 @@ Gabriel's 12-20 ~17:50 choice, "T-bone slot, judge on average (Recommended)", is
   (read back from disk). A. Slider did not need saving.
 - The flat still fits with zero overlap and sits where SEAR-BACKER put it. The plate walls got thicker: slot to pin D
   hole 1.52 -> 2.26 mm, slot to outline 3.19 -> 3.43 mm (rule 1.0). Nothing moved in the sear's swing.
-- 408 N fatigue shot on the saved slot (simulated): see "408 N T-bone solve" below for the rated average bearing.
+- 408 N fatigue shot on the saved slot (simulated): the flat's end pushes on the plate with an average 86 MPa on the
+  worse side. That is 23 % of the 369.8 MPa fatigue line (was 86 % with the old slot). The sharp-edge peaks are
+  reported only, as Gabriel chose.
   The old slot's queued 408 N run was found finished and collected: 319 MPa average end bearing on the worse side,
   86 % of the 369.8 MPa fatigue line, as HSS-FATIGUE had estimated. That is why the T-bone was taken.
 - Picture: `docs/cards/SLOT-TBONE_slot.png` (before / after, from the CAD read-back).
@@ -84,7 +86,54 @@ Sketch19 rectangle unchanged; the four r 0.75 relief centres moved as `slot_poly
   edit.
 
 ## 408 N T-bone solve on the saved geometry (simulated)
-FE_PENDING
+**Recipe:** HSS-FATIGUE's, unchanged.
+- `docs/hss_fatigue/slot_fe.py` case `tb408_h080` (added): the chunks of `slot_geom.py 0.25 tb` (r 0.25 edge break,
+  `geom_eb250tb`, Decision 3), h 0.08 edge balls, secant 200 stiff block, 866.1 N block force at the 408 N shot,
+  frictionless.
+- Key `ccb57ab8263f3536`, 244 417 nodes, 3187 s on Winder, equilibrium error 3e-14 %, no warnings.
+- Collected by `slot_fe.py` itself; table by `slot_table.py` (`docs/hss_fatigue/slot_table.json`).
+- Labels: simulated, one density (h 0.08, the density HSS-FATIGUE converged the old slot at).
+
+**Rated row (Gabriel's choice):** average bearing on the nominal flat walls (wall force from the plate reaction /
+(flat length x 1.75 mm)), against 7075-T6 fatigue 369.8 MPa (R 0, 25 000 cycles):
+
+| side | end wall force (N) | **avg bearing, nominal end flat 2.05 x 1.75** | u | back wall, nominal 2.55 x 1.75 | u |
+|---|---|---|---|---|---|
+| minus (worse, 62 % of the load) | 307.4 | **85.7 MPa** | **0.23** | 98.0 MPa | 0.27 |
+| plus | 193.4 | **53.9 MPa** | **0.15** | 60.4 MPa | 0.16 |
+
+Margin to the 0.85 target: 0.62 on the worse side, so no sensitivity pass was needed (rule 2: far from the limit).
+HSS-FATIGUE's estimate was about 86 MPa / u 0.23. It is confirmed.
+
+**Reported, not rated (the lock: "nominal end flat and FE contact patch reported"; peaks reported, not rated):**
+
+| quantity | minus | plus |
+|---|---|---|
+| avg bearing on the FE contact patch, end / back (MPa) | 425 / 600 (patch 0.72 / 0.73 mm²) | 357 / 541 (0.54 / 0.50 mm²) |
+| peak von Mises (MPa), location | 1433 at B(-205.09, -5.78, 11.14) | 1287 at B(-205.13, 5.77, 11.20) |
+| max principal (tension, MPa) | 238 at B(-204.94, -5.65, 11.17) | 202 at B(-205.19, 5.99, 11.25) |
+| min principal (MPa) | -2470 | -2338 |
+| HSS flat peak von Mises (compression at the contact) | 2223 MPa at B(-206.27, -7.26, 13.61) | |
+| flat contact pressure peak, back / end (MPa) | 2909 / 2664 | 3100 / 1942 |
+
+- The peaks sit where the back wall meets the bearing-end relief (along-slot u 201.2-201.3), on the 0.25 round at the
+  plate's inner face. That is where the 600 N T-bone peak was. They are elastic contact-edge peaks at a sharp edge,
+  not converged, and about 3.5-3.9 times the line. Local bed-in is accepted by the lock.
+- The FE-patch averages are above 369.8 MPa (end 425 on the worse side, back 600). The 600 N T-bone case was already
+  in the same position: 469 / 537 MPa against 460, and that was in HSS-FATIGUE's table when Gabriel chose. These
+  averages are taken over the small elastic contact patch at the edge, which is exactly what the bed-in reshapes. The
+  lock names them "reported", so they are not rated (Decision 7). The tension (max principal) is 0.64 of the line on
+  the worse side.
+
+**600 N static row (cited, not re-run):** `tb600_h080`, key `ad97c181cbbb4637`. Nominal end flat 113 (71) MPa,
+u 0.25 (0.15) against 460 MPa.
+
+**408 / 600 ratios** (block force ratio 866.1 / 1140.9 = 0.759):
+- wall forces 0.758 / 0.759 (minus end / back) and 0.761 / 0.760 (plus): **equal to 0.759**. So the rated row scales
+  linearly: 113 x 0.759 = 85.8, against 85.7 solved.
+- peak von Mises 0.71 (minus) / 0.85 (plus); max principal 0.83 / 0.76. The contact-edge peaks are not linear in the
+  load (the patch and the peak node move with the load, and they are not converged), as on the old slot (0.88 / 0.94).
+  This is a further reason they are reported only.
 
 ## s408_h080 (today's old slot, reference only): collected
 - `C:/PX2work/fe_cache/ea85453157cfa90f` held the finished .frd/.inp/.dat (215 731 nodes; the client PID had stopped).
@@ -161,3 +210,20 @@ tangent to the end wall. Two go into the free-end wall. The rectangle pocket pat
    - Alternative: re-read with `--tag`. That is another 15 min of SolidWorks for the same record.
 6. **A. Slider not saved.** It opened clean (not dirty) with the saved plates. The swing poses were in-memory transforms,
    restored and closed unsaved. Its SHA-256 is unchanged.
+7. **Rated row = average bearing on the nominal flat; the FE-patch average is reported.**
+   - The spec's acceptance line lists "nominal 2.05 x 1.75 flat and FE patch" next to "rated". The lock entry (newer,
+     Gabriel's) says: the rated row is the average bearing, "nominal end flat and FE contact patch reported". His card
+     showed only the nominal end-flat value, and the lock quotes only nominal numbers (u 0.92 -> 0.25).
+   - Chose: rate the nominal flat (u 0.23 / 0.15). Report the patch average plainly: end 425 MPa, u 1.15 on the worse
+     side; back 600 MPa, u 1.62.
+   - The 600 N T-bone patch values (469 / 537 vs 460) were already on HSS-FATIGUE's table when Gabriel chose. So this
+     is the same position he accepted, not a new finding.
+   - Alternative: rate the patch average and park needs_human. That would re-ask a question he answered at 17:50, on
+     the quantity the bed-in he accepted is about.
+8. **No `data/fe_fields/manifest.d/SLOT-TBONE.json`.** No field is exported for the twin. The slot studies of
+   HSS-FATIGUE and SEAR-BACKER have no manifest entry either. The plate field resync is CAD-RESYNC-1220's.
+
+## Next steps (coordinator)
+- Run the accept and `pending --close` commands above (never run here), then CAD-RESYNC-1220: the envelope, the mesh
+  set and the plate FE fields on the saved slot.
+- Next phase's CAM: the slot's four Ø1.5 relief plunges moved (Sketch19).
