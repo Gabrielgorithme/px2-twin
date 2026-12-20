@@ -37,6 +37,20 @@ def last(case: dict) -> tuple[dict, dict, str]:
 
 def main() -> None:
     res = json.loads((HERE / "fe_results.json").read_text(encoding="utf-8"))
+    p2 = HERE / "fe_results_ramp_p2.json"   # the ramp's third density (balls r 0.12 h 0.018), run separately
+    if p2.exists():
+        extra = json.loads(p2.read_text(encoding="utf-8")).get("ramp_shot")
+        if extra and "spots_p2" in extra:
+            res["ramp_shot"] = extra
+    h35 = HERE / "fe_results_ramp_h035.json"  # the ramp's convergence pair: balls h 0.035 against pass 1's h 0.025
+    pair = None
+    if h35.exists() and "ramp_shot" in res:
+        a = json.loads(h35.read_text(encoding="utf-8"))["ramp_shot"]
+        pair = {k: dict(vm_h035=a["spots_p1"][k]["vm_MPa"], vm_h025=res["ramp_shot"]["spots_p1"][k]["vm_MPa"],
+                        change_pct=round(100.0 * (res["ramp_shot"]["spots_p1"][k]["vm_MPa"] / a["spots_p1"][k]["vm_MPa"] - 1.0), 3))
+                for k in a["spots_p1"] if k in res["ramp_shot"]["spots_p1"]}
+        res["ramp_shot"]["convergence_pair_h035_h025"] = pair
+        res["ramp_shot"]["key_h035"] = a["keys"][1]
     out = dict(label="simulated (linear FE) x assumed S-N; clearance simulated geometry", basis=dict(
         fe="FE-1212 154 gr basis Ts 1404.0 N (shot), DRY-LOADS b E35 Ts 2749.17 N (dry)",
         design="190 gr, today's twin (MARGIN-SWEEP): x 0.9606", other="BOLT-190 Ts 1404.3 N: x 1.0002",
@@ -49,9 +63,13 @@ def main() -> None:
             if not sh:
                 continue
             s_last, conv, p = last(sh)
+            if shape == "ramp" and pair:
+                conv = {k: dict(change_pct=v["change_pct"], converged=abs(v["change_pct"]) <= 5.0) for k, v in pair.items()}
             if k not in s_last:
                 continue
             passes = [sh["spots_p0"][k]["vm_MPa"], sh["spots_p1"][k]["vm_MPa"]] + ([sh["spots_p2"][k]["vm_MPa"]] if "spots_p2" in sh else [])
+            if shape == "ramp" and pair and k in pair:   # p0 (box h 0.06), balls h 0.035, balls h 0.025
+                passes = [sh["spots_p0"][k]["vm_MPa"], pair[k]["vm_h035"], sh["spots_p1"][k]["vm_MPa"]]
             vm = s_last[k]["vm_MPa"]
             smax = vm * K_TWIN
             row = dict(spot=k, label=lab, shape=shape, pass_used=p, shot_vm_passes=passes, shot_at_part=s_last[k]["at_part"],
@@ -73,6 +91,7 @@ def main() -> None:
     def u(k, s):
         return get[(k, s)]["u_fatigue"] if (k, s) in get else float("nan")
 
+    out["ramp_convergence_pair"] = pair
     out["clearance_mm"] = CLEAR
     out["card_title"] = "190 gr shot, simulated: fatigue share (allowed 358.9 MPa) and string gap (min 1.0 mm)"
     out["card_rows"] = [

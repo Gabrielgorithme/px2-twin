@@ -54,7 +54,7 @@ LOADS = {
 }
 H_BOX = float(os.environ.get("PX2_HBOX", "0.06"))
 R_BALL, H_BALL = 0.2, float(os.environ.get("PX2_HBALL", "0.025"))
-R_BALL2, H_BALL2 = 0.1, 0.0125
+R_BALL2, H_BALL2 = float(os.environ.get("PX2_RBALL2", "0.1")), float(os.environ.get("PX2_HBALL2", "0.0125"))
 PASS2 = os.environ.get("PX2_PASS2") == "1"
 PASS2_TAGS = os.environ.get("PX2_PASS2_TAGS", "shot,dry").split(",")
 SY = 503.0
