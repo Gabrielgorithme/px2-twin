@@ -37,7 +37,8 @@
 .toy-strip { white-space: nowrap; }
 .toy-strip .toy-speed select { font: inherit; }
 @media (max-width: 767px) {
-  .toy-strip { gap: 4px; font-size: 12px; }
+  .toy-strip { gap: 4px; font-size: 12px; flex-wrap: wrap !important; height: auto !important; padding: 4px; background: var(--pan2, #fff); }
+  .toy-strip .toy-sp { flex: 1 1 auto !important; }
   .toy-strip #toy-bolt-gr { width: 64px !important; }
   .toy-strip .toy-speed { font-size: 0; }
   .toy-strip .toy-speed select { font-size: 12px; min-height: 44px; }
