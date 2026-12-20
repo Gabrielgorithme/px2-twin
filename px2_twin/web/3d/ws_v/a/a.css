@@ -212,6 +212,19 @@ body.va.present-45 .va-right { display: none; }
 body.va.present-45 { --rw: 0px; }
 body.va.present-45 .va-head .hl:nth-child(n+4) { display: none; }
 body.va.focus-matrix #ws-matrix { display: flex; }
+/* ---------------------------------------------------------------- SQUARE (Gabriel 12-20, 1080x1080 recording; a.js) */
+body.va.va-square:not(.va-sq-open) { --lw: 0px; --rw: 0px; }
+body.va.va-square:not(.va-sq-open) .va-rail, body.va.va-square:not(.va-sq-open) #va-leaders { display: none; }
+body.va.va-square.va-sq-open { --lw: min(440px, 44vw); --rw: min(380px, 38vw); }
+body.va.va-square .va-head .hl:nth-child(n+4) { display: none; }
+body.va.va-square .va-ro { left: var(--edge); right: var(--edge); gap: 4px 8px; }
+body.va.va-square.va-sq-open .va-ro { display: none; }
+body.va.va-square .va-ro .ro .v { font-size: 16px; }
+body.va.va-square .va-ro .ro .k, body.va.va-square .va-ro .ro .u { font-size: 12px; }
+body.va.va-square:not(.va-sq-open) .va-contour { left: var(--edge); }
+body.va.va-square .va-contour:not(:hover) .cx:not(:has(.fe-interp)), body.va.va-square .va-contour:not(:hover) .fe-held-line { display: none; }
+body.va.va-square .va-contour .fe-interp { font-size: 11px; white-space: normal; display: inline-block; max-width: 130px; }
+body.va.va-square #va-sq-panels { margin-left: 6px; }
 body.va .ws-caption { left: calc(var(--lw) + var(--edge) * 2); right: calc(var(--rw) + var(--edge) * 2); bottom: calc(var(--tlH) + 120px); }
 
 /* ---------------------------------------------------------------- phone (up to 767 px): the 3D on top, one group of panels below */

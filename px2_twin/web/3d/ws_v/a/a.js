@@ -151,7 +151,13 @@ function freeRect() {
   const top = $("va-left").getBoundingClientRect().top || px("--topH");
   const ro = $("ws-readouts").getBoundingClientRect();
   const y1 = ro.height > 0 && ro.top > top ? ro.top - 8 : H - px("--tlH");
-  return { x: x0, y: top, w: Math.max(120, x1 - x0), h: Math.max(120, y1 - top), W, H };
+  // SQUARE (Gabriel 12-20): with the panels folded, the model is framed right of the FE / effort legend
+  let xs = x0;
+  if (body.classList.contains("va-square") && !visL) {
+    const c = $("ws-contour")?.getBoundingClientRect();
+    if (c && c.width > 0 && c.height > 0) xs = Math.max(x0, c.right + 8);
+  }
+  return { x: xs, y: top, w: Math.max(120, x1 - xs), h: Math.max(120, y1 - top), W, H };
 }
 let FR = null;
 function patchCamera() {
@@ -185,7 +191,26 @@ function relayout() {
   relayoutNow();
   requestAnimationFrame(relayoutNow); // once more after the browser has laid out a class change
 }
-window.addEventListener("resize", relayout);
+// SQUARE (Gabriel 12-20 ~21:20, "Yes, start the square layout"; recording at 1080x1080): a near-square window (aspect
+// 0.85-1.2, not a phone) folds the side panels away (a "Panels" button opens them over the view), the model takes the
+// square, the legend and the read-outs sit at its edges. Other sizes are unchanged.
+const isSquare = () => { const r = window.innerWidth / Math.max(1, window.innerHeight); return !phone() && r >= 0.85 && r <= 1.2; };
+function applySquare() {
+  const on = isSquare();
+  body.classList.toggle("va-square", on);
+  if (!on) body.classList.remove("va-sq-open");
+  let b = $("va-sq-panels");
+  if (!b && on) {
+    b = document.createElement("button");
+    b.type = "button"; b.id = "va-sq-panels"; b.title = "show / hide the section and curve panels";
+    b.addEventListener("click", () => { body.classList.toggle("va-sq-open"); b.textContent = body.classList.contains("va-sq-open") ? "Hide panels" : "Panels"; relayout(); });
+    $("cam-presets")?.append(b);
+  }
+  if (b) { b.hidden = !on; b.textContent = body.classList.contains("va-sq-open") ? "Hide panels" : "Panels"; }
+}
+applySquare();
+window.addEventListener("resize", () => { applySquare(); relayout(); });
+new MutationObserver(() => { if (body.classList.contains("va-square")) relayout(); }).observe($("ws-contour"), { childList: true, subtree: true, attributes: false });
 
 // ------------------------------------------------------------------ leaders: panel to part
 let hot = null;
