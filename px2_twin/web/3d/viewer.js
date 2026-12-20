@@ -327,9 +327,12 @@ async function loadGeometry() {
   S.manifest = await (await fetch(`${base}parts.json`)).json();
   loadCard.step("mesh", `Loading the CAD parts (${S.manifest.n_parts} parts, mesh set ${id})`);
   const gltf = await new GLTFLoader().loadAsync(`${base}px2.glb`, (e) => {
-    if (e.total) {
+    // the server gzips the glb: e.total is the compressed size, e.loaded counts unpacked bytes (read "8.7 of 4.1 MB")
+    if (e.total && e.loaded <= e.total) {
       loadCard.step("mesh", `Loading the CAD parts: ${(e.loaded / 1e6).toFixed(1)} of ${(e.total / 1e6).toFixed(1)} MB`);
       loadCard.bar(e.loaded / e.total);
+    } else if (e.loaded) {
+      loadCard.step("mesh", `Loading the CAD parts: ${(e.loaded / 1e6).toFixed(1)} MB`);
     }
   });
   loadCard.bar(null);
