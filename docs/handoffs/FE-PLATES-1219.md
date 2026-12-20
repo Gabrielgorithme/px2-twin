@@ -1,10 +1,72 @@
-The new 2.5 mm BackerBar7075 is too weak. In 3D FE it reaches 688.5 MPa at the 600 N shot with the stiffest printed block, against a 460 MPa limit (u 1.50, simulated); the hand check had 387 (u 0.84). The plates' own fields hardly move with pin D, and their export waits for TWIN-MESH-1220.
+No slider-plate stress rose: the plates re-solved with pin D moved stay where they were (OutPlateV2 cycle peak u 0.950 as before, rear stop 0.45 -> 0.42, MidPlate2 0.34 -> 0.33); OutPlateV2 and MidPlate2 are now final on px2_2026-12-20, MidPlateV2 stays TEMPORARY for CAD-RESYNC-1220, and the old BackerBar7075 (u 1.50) is superseded by the HSS flat.
 
-# FE-PLATES-1219 handoff (session 1, 2026-12-20 04:16-06:20)
+# FE-PLATES-1219 handoff (session 1 2026-12-20 04:16-06:20, session 2 13:25-)
 
-Picture: `docs/cards/FE-PLATES-1219_backer.png`.
+Pictures: `docs/cards/FE-PLATES-1219_backer.png` (the superseded bar, session 1).
 
-## A rise in u first: BackerBar7075 (old hand u 0.84 -> new simulated u 1.50)
+## A rise in u first
+- **None among the plate fields** (table below). Every u is equal or lower.
+- **OutPlateV2 cycle peak stays above the 0.85 line**: u 0.950 (262.3 MPa against 276, 6061-T6), at the front slot's round
+  rear end (-165.78, 11.02, 15.06), sample 94 latch/close (simulated, stations x solved loads, share 0.5 a bound). Same
+  as 12-17 (0.950) and 12-12 (0.953). Not new, not caused by this change, reported plainly (MARGIN-SWEEP's line).
+- **BackerBar7075 (superseded): old hand u 0.84 -> simulated u 1.50** (688.5 MPa at 600 N / secant 200, limit 460). The
+  part was replaced by the bought HSS flat BackerFlatHSS2x4 (SEAR-BACKER); its numbers are SEAR-BACKER's and
+  HSS-FATIGUE's. No backer field exported. Record kept below.
+
+## Plate fields, old -> new (simulated, MPa; same loads, supports, material, allowable and mesh rule; pin D moved)
+Twin figures are the exported governing peaks on px2_2026-12-20 (meta `governing_peak`); solver figures from the
+fe_cache. Each solve ran tools/fe's two-density check at its own governing spot.
+
+| field | old -> new peak (simulated) | u old -> new (allowable) | two-density / note | status |
+|---|---|---|---|---|
+| OutPlateV2 + mirror, rear stop E40 (FE-COCK), twin governing peak | 125.41 -> **114.85** (FE 117.47) | 0.454 -> **0.416** (276) | governing spot moved from the front-flank load-patch edge (12-17: 125.4; on the new mesh 108.7, mesh-dependent patch edge, pin D 44 mm away) to the lever bore (-228.89, 11.10, 7.12); masked study `08eb0464` there 117.5 / 119.5 / 123.6, **converged +3.3 %** | final, `24b75513765727be` (was `aa3c84f4`) |
+| same field, masked rear-slot-flank ball | 146.09 -> 140.96 (131.7 / 133.0 / 141.0) | 0.53 -> 0.51 | +5.7 %, not converged, faceted GLB flank, masked as before; the governing finite peak stays FE-COCK's STEP 137.86 (converged) | ball values re-recorded |
+| same field, boss corner beside the held stop hole (inside clamp_skip 2.5 mm) | 143.7 -> 138.5 | 0.52 -> 0.50 | the corner sits in the held zone in both solves; that is why it never governed (session 1's open question, answered) | |
+| OutPlateV2 + mirror, moving cocking (FE-MOVE3), cycle peak through the stations | u 0.950 -> **0.950** (262.1 -> 262.3) | (276) | station study `9f3bf5e19c4024a4`: 150.33 -> 151.54 at the boss corner (+7.5 %, not converged; 12-17 +4.0 %), inside the clamp zone; in-house stations vs CalculiX -0.21 % (12-17: -0.34 %); rear stop through the stations 150.9 vs CalculiX 151.5 (-0.41 %, far field du 0.011) | final, stations `moving_outplate_v4` (was `384dd522`, v3); **TEMPORARY flag removed** |
+| MidPlate2 #1/#2, latched 517 N mu 0.30 (FE-HANDLE), twin governing | 92.76 -> **90.85** | 0.336 -> **0.329** (276) | window-fillet ball (masked as before) 116.7 / 132.5 / 141.1, +6.1 % (was 110.6 / 130.4 / 139.4); nut-bore ball 133.8 / 128.8 / 132.8; round STEP fillet 108.99 stays the quoted value | final, `55f96d3ee3620c4a` (was `c9d8dfe1`) |
+| MidPlateV2 + mirror, MID-BR pick (FE-MOVE) | study peak 135.78 (`37470a4b`, 12-17 plate) vs **122.51** on the 12-20 plate (`f6565c5271d598c8`) | 0.298 vs 0.269 (455) | same groove-edge singular corner (2.34, 6.20, 10.77): +10.1 % (12-17: +19.6 %), the value follows the mesh; 203 mm from the change | **exported TEMPORARY, owner CAD-RESYNC-1220**, field stays `37470a4b` (decision 8) |
+| round pin D zone (4 mm of the axis), OutPlateV2 / MidPlate2 | 35.5 -> 28.8 / 47.4 -> 46.7 | <= 0.17 | the moved hole is in a low-stress zone | |
+
+Geometry (session 1, read back): - `docs/fe/plates1219/geom1220.py` -> `docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1220.step`: volume 7 867.48 mm³
+  = SolidWorks, every node within 0.025 mm of the twin, pin D cylinder R1.5 at (−210.5, 12.25).
+- The 12-20 mesh carries the moved pin D in all six plates: a 52-vertex ring at the new axis and none at the old one.
+- The 12-20 mesh has the backer slot in place of the stop-dowel hole in both MidPlateV2.
+- `px2_twin.cad_stale`: no live derived file behind its CAD.
+
+Export: `python -m tools.fe export-all` on px2_2026-12-20 (6 plate fields exported, 85 skipped unchanged), the MidPlateV2
+pair re-exported alone with `force` for its new note (only that line changed after `export-bc`), `python -m tools.fe
+export-bc`, `python -m tools.fe.mesh_edges` (overlay). Every self-check passed: OutPlateV2 rear stop 127 matching points
+0.00 %, twin peak -2.2 % of FE within one element; moving OutPlateV2 88 points 0.00 %; MidPlate2 182 points 0.00 %.
+
+Registration (`docs/fe/plates1219/register1220.py`): in place, in the files that held each entry (FE-COCK, FE-HANDLE,
+FE-MOVE3, FE-MOVE); `data/fe_fields/manifest.d/FE-PLATES-1219.json` lists them (old -> new key) with no entry of its own
+(decision 7). `fe_cock_results.json` / `fe_handle_results.json` record the 12-20 solves, the previous records kept under
+`superseded_12_17` / `superseded_12_19`.
+
+## Pinned values (run2/lock/5_test_edits.md, 12-13 "Yes, if shown")
+One pin, regenerated by the register script that writes the note, quoted in commit a08dd13b:
+- `tests/test_fe_cock.py::test_outplate_governing_peak_is_the_converged_rear_flank`: peak_note `12-17 plate
+  (aa3c84f446506585)` + `125.4 MPa` -> `12-20 plate (24b75513765727be)` + `117.5 MPa`. Count 1; change -6.3 %; why: the
+  re-solve on the 12-20 plate, the governing spot outside the masked flank and held zones moved to the lever bore.
+No other pin moved: the MidPlateV2 pins (135.78 in test_fe_move, the dmesh counts, fe_key 37470a4b) stay because the
+field stays (decision 8). No check, tolerance, distance rule or matching-point count touched.
+
+## Temporary measures (owner CAD-RESYNC-1220)
+Same flag, same scope as TWIN-MESH-1220 set them; owner and reason changed (coordinator 12-20 ~11:30 option B):
+- `data/fe_fields/manifest.d/FE-MOVE.json` (SliderBody_MidPlateV2#1 + mirror): `allow_cad_mismatch`,
+  `cad_mismatch_regions` (unchanged box [-212.5, 5.0, 10.0]..[-200.5, 8.0, 16.2]: pin D and slot), `cad_mismatch_note`
+  and the accuracy-note prefix now read "TEMPORARY until CAD-RESYNC-1220 re-solves it on the saved slot". Exempts the
+  display-mesh 0.1 mm corner check inside the box only.
+- `tools/fe/twin.py:1522`: the display mesh for a flagged field with regions (comment names CAD-RESYNC-1220).
+- `px2_twin/web/3d/test_view_mesh.py::_plates_on_earlier_cad` / `test_fe_mesh_counts_and_positions`: the MidPlateV2
+  overlay position is reported, not asserted; the helper asserts flag, note and tag naming CAD-RESYNC-1220.
+- `tests/test_fe_dmesh.py::test_export_all_dmesh_idempotent_and_v11_preserved`: flag, note and tag naming
+  CAD-RESYNC-1220 asserted, `max_corner_outside_regions_mm <= 0.1`.
+- Removed (owner FE-PLATES-1219): FE-MOVE3.json's flag on OutPlateV2 + mirror (allow_cad_mismatch, regions, note,
+  accuracy prefix). OutPlateV2 / MidPlate2 stay in `KNOWN_GEOMETRY_DIFF` as before TWIN-MESH-1220 (FE-EXPORT's entries).
+
+## Open: BackerBar7075 (superseded; owned by SEAR-MARGIN / SEAR-BACKER)
+Recorded as superseded; no field exported. Model `docs/fe/plates1219/backer.py`, results `backer.json`.
 Model `docs/fe/plates1219/backer.py` + `backer_geom.py`. CalculiX via tools/fe on Winder, contact, nonlinear, nothing
 scaled. Geometry is the twin mesh set px2_2026-12-20 (CAD-RESYNC-1219's guard-PASS read):
 - **Bar:** BackerBar7075#1, 8-sided, 9.375 mm², 14.8 mm long. It is moved across its 0.05 mm fit onto the two seat faces
@@ -47,63 +109,8 @@ That would lengthen the span a little, so it does not help the bar.
 
 **What it means:** at the stiff end of the 98A band (secant 200 MPa) the bar would yield at a 600 N shot. At Gent 111 it
 is above the 0.85 line at both shots (estimates). Nothing has been lowered. Fixing it means changing a CAD part (bar
-section, a mid support, or material), which is a design choice on an approved part: **question for Gabriel** (card in
-the result block).
-
-## Plate fields, old -> new (simulated, MPa; same loads, supports, material, allowable and mesh rule; pin D moved)
-New geometry: twin mesh set px2_2026-12-20. For the moving OutPlateV2 study it is the STEP cut from
-`PX2_2026-12-20.STEP` (SHA-256 `f69a7104…`, equal to the cad_sync record `2026-12-20_resync1219`).
-
-Checks of that geometry:
-- `docs/fe/plates1219/geom1220.py` -> `docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1220.step`: volume 7 867.48 mm³
-  = SolidWorks, every node within 0.025 mm of the twin, pin D cylinder R1.5 at (−210.5, 12.25).
-- The 12-20 mesh carries the moved pin D in all six plates: a 52-vertex ring at the new axis and none at the old one.
-- The 12-20 mesh has the backer slot in place of the stop-dowel hole in both MidPlateV2.
-- `px2_twin.cad_stale`: no live derived file behind its CAD.
-
-**OutPlateV2 supports:** OutPlateV2's studies hold the plate at its rear body holes, and one of them is pin D. That hold
-moves to the new hole: `BODY_HOLES_1220`, with the stop-dowel hole kept.
-
-| field | old -> new peak (simulated) | u (allowable) | note |
-|---|---|---|---|
-| OutPlateV2 rear stop E40 (FE-COCK), solver peak in the registered flank ball | 146.09 -> **140.96** (+5.7 %, not converged, same ball as before) | 0.53 -> 0.51 (276) | key `24b75513765727be` (old `aa3c84f446506585`) |
-| the same, flank ball masked | LIMB-TWIN's boss corner 143.7 (+8.8 %) -> **123.55**, converged +3.3 %, at the lever bore B(−228.89, 12.38, 7.12) | 0.52 -> 0.45 | key `08eb0464191e4d95`. Why the boss corner no longer governs is **not yet checked**: next session |
-| at the registered governing spot B(−166.42, 12.5, 15.49) | 125.41 -> 108.7 (largest node within 1 mm; different meshes, so read this as "no rise", not as −13 %) | 0.45 -> 0.39 | |
-| MidPlate2 latched 517 N μ 0.30 (FE-HANDLE), window-fillet peak (masked on the twin as before) | 139.4 -> **141.06** (+6.1 %, not converged, faceted fillet as before; the round STEP reference stays 108.99) | 0.51 (276) | key `55f96d3ee3620c4a` (old `c9d8dfe195bfe6b2`) |
-| at its governing spot B(−199.68, 7.74, 17.77) | 92.76 -> 85.2 (same caveat) | 0.34 -> 0.31 | |
-| round pin D (4 mm of the axis), OutPlateV2 / MidPlate2 | 35.5 -> 28.8 / 47.4 -> 46.7 | ≤ 0.17 | the moved hole is in a low-stress zone |
-| MidPlateV2 pick case (moving field's study) | solve queued (key `f6565c5271d598c8`) | | next session |
-| OutPlateV2 FE-MOVE3 station study | not started (key `9f3bf5e19c4024a4`) | | next session |
-| MidPlateV2 backer-in-slot stop case | case written (`backer.plate_stop_case`), not solved | | next session, after the backer share is read |
-
-Two-density checks: each solve above ran tools/fe's built-in check at its governing spot (lines in the table). The
-not-converged spots are the same faceted spots that were already registered as not_converged.
-
-Comparison file: `docs/fe/plates1219/compare.json`. Solver results: `plates1219.json` and `backer.json`.
-
-## Not done: export (waiting for TWIN-MESH-1220)
-The coordinator (12-20, spec note) said: export only on p2_sized's px2_2026-12-20 after TWIN-MESH-1220 has merged, never
-onto 12-17. Nothing is mapped, `data/fe_fields/manifest.d/FE-PLATES-1219.json` is not written, no pin was touched, and no
-test was edited.
-
-## Next steps
-1. Let the queued solves finish. The checkpoints make the scripts resume from the fe_cache and never relaunch a cached
-   solve:
-   - `python docs/fe/plates1219/plates1219.py midplateV2_station outplate_station`
-   - `python docs/fe/plates1219/backer.py secant200_408 gent111_600 gent111_408 secant200_600_slot`
-2. Plate stop case: take the −y slot's share from the backer contact reactions (or the 0.632 F simply supported bound),
-   then solve `backer.plate_stop_case(F_plate)`.
-3. Moving fields: re-run the station studies on the new keys (`docs/fe/fe_move/stations_midplate.py --move2` and
-   `stations_outplate.py`, pointed at the new fe_keys). MidPlateV2's PARDISO ran at 3.85-4.2 GB in LIMB-TWIN, so run it
-   alone.
-4. After TWIN-MESH-1220 merges:
-   - Write `manifest.d/FE-PLATES-1219.json` with the new keys.
-   - Remove the four old entries: FE-COCK 0, FE-HANDLE 1, FE-MOVE 0, FE-MOVE3 0.
-   - Keep each entry's not_converged balls and add the stop case.
-   - Run `export-all`, then the pins under `run2/lock/5_test_edits.md` (12-13 scope).
-   - Run `tools/fe/test_fe.py::test_twin_not_converged_masking_and_manifest_staleness`.
-   - Remove any TEMPORARY flags TWIN-MESH-1220 lists for this task.
-5. Explain the masked OutPlateV2 peak moving from the boss corner (143.7) to the lever bore (123.55).
+section, a mid support, or material), which is a design choice on an approved part. Answered 12-20: the coordinator moved the finding to SEAR-MARGIN
+(06:20) and the part was replaced by the HSS flat BackerFlatHSS2x4 (SEAR-BACKER, option B ~11:30).
 
 ## Decisions
 1. **Plate geometry from the 12-20 twin mesh and a STEP cut from the 12-20 assembly STEP**, not CAD-RESYNC's
@@ -122,3 +129,17 @@ test was edited.
    SolidWorks work outside a needs_sw: false task. SEAR-CAD's sensitivity says a thicker bar eats block room: a 3.0 mm
    bar drops the soft-end ratio to 1.17, under 1.25.
 6. **Export held back** (coordinator 12-20): fields go onto px2_2026-12-20 after TWIN-MESH-1220, never onto 12-17.
+7. **Registered in place, recorded in FE-PLATES-1219.json.** A (part, load_case) can be registered only once
+   (`manifest_entries` raises), and test_fe_cock / test_fe_handle read FE-COCK.json / FE-HANDLE.json and pin their part
+   sets. Moving the entries would have meant editing those tests' file and part-set checks. In place is what LIMB-TWIN
+   and FE-TEST-1219 did for the same fields. FE-PLATES-1219.json carries the list (old -> new keys), no entries.
+8. **MidPlateV2 field kept on 37470a4b with the flag moved to CAD-RESYNC-1220**, not swapped for the 12-20 re-solve
+   f6565c52. The coordinator's note asks for the same flag, same scope; the slot changes again in CAD-RESYNC-1220, which
+   must re-solve this field anyway. Swapping now would move the MidPlateV2 corner pin (135.78 -> 122.51, a singular
+   corner whose value follows the mesh), which the spec says no rule covers (needs_human), and would need MidPlateV2's
+   local stations at about 4 GB, over the 3 GB rule. The 12-20 solve is recorded (note, table) and shows no rise.
+9. **FE-MOVE3's slow-slide frames not re-run.** Pin D moved 20.9 mm from the governing spot; the stations reproduce
+   CalculiX on the new mesh (-0.21 %, rear stop -0.41 %, far field du 0.011) and the cycle peak is unchanged (0.950).
+   The 12-17 slow-slide notes stay in the accuracy note with a 12-20 line.
+10. **No not_converged ball added for the OutPlateV2 station study's boss corner** (+7.5 %): it lies in the 2.5 mm held
+    zone and the entry had none before; adding one would be a new exemption.
