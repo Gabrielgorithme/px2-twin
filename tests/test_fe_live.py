@@ -223,8 +223,15 @@ def test_rewriting_field_json_invalidates_signature_and_block(service, tmp_path,
     gz_a = service.timeline_gz("p2_pick", bolt_gr=250, fe=True)
 
     # Rewrite one field .json with a different ref_load_N
+    # FE-LIVE-TEST-1220: rewrite the json the p2_pick build actually reads (a mesh-set variant since TWIN-FE-PICK),
+    # found through the build's own lookup (discover_fe_fields -> meta_rel, as compute_fe_scales does), not a
+    # hard-coded path. Housekeeping under Gabriel's 12-12 rule: "You can change stuff like that if it doesn't
+    # change the safety/intent of the project". Every assertion below is unchanged; the lookup
+    # runs before sig_before so it never eats into the 1 s signature memo checked below.
+    fid = "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075"
+    summ = next(s for s in F.discover_fe_fields(build="p2_pick", base_dir=fe_copy)["fields"] if s["id"] == fid)
+    jp = fe_copy / summ["meta_rel"] if summ.get("meta_rel") else fe_copy / summ["part_dir"] / f"{summ['case_id']}.json"
     sig_before = F.fields_signature(fe_copy, a["fe_scales"]["glb_sha256"])
-    jp = fe_copy / "SliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.json"
     meta = json.loads(jp.read_text(encoding="utf-8"))
     meta["scaling"]["ref_load_N"] = 999.0
     jp.write_text(json.dumps(meta), encoding="utf-8", newline="\n")
@@ -240,7 +247,6 @@ def test_rewriting_field_json_invalidates_signature_and_block(service, tmp_path,
     gz_b = service.timeline_gz("p2_pick", bolt_gr=250, fe=True)
     assert b["fe_scales"] != a["fe_scales"]
     assert gz_b != gz_a
-    fid = "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075"
     assert b["fe_scales"]["fields"][fid]["peak"]["ref_load_N"] == 999.0
 
 
