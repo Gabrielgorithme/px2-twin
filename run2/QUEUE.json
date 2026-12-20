@@ -116,7 +116,7 @@
   "merge_quick_budget_s": 1500,
   "merge_frees_worker": true,
   "merge_skip_rerun_targeted": true,
-  "workers_live": 3,
+  "workers_live": 4,
   "progress_timeout": true
  },
  "tasks": [
@@ -4636,7 +4636,7 @@
    "id": "CAM-FLOOR",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": true,
+   "needs_sw": false,
    "deps": [
     "CAM-H1-OVAL"
    ],
@@ -4644,7 +4644,7 @@
    "title": "Cam floor-end re-shape on a copy (Gabriel 12-20 ~09:05, 'Re-shape + Koyo'): R0.2 step foot -> R0.5 with a ramped floor end (FE-1212 option A), string clearance >= 1.0 mm kept, converged FE at 190 gr building on CAM-H1-OVAL's model; ends with exact edit steps for Gabriel's cam and a picture",
    "spec": "run2/specs/CAM-FLOOR.md; docs/handoffs/CAM-H1-OVAL.md; docs/handoffs/MARGIN-SWEEP.md; docs/handoffs/FE-1212.md; run2/lock/2_build.md; run2/lock/6_solidworks.md; run2/DESIGN_LOCK.md",
    "acceptance": [
-    "CAD read-back of his LeftCam first (SHA-256, volume, faces; which FE-1212 trial it is); on a COPY only, the floor-end R0.2 step foot -> R0.5 with a ramped floor end (option A, his r 0.75 / r 0.5 from +z, tip >= 0.3 mm), each new face with tool, setup and direction, no knife edge (edge_wedges.py), Fillet4's faces checked, nothing else on the cam moved; his CAD inventory identical before and after.",
+    "CAD read-back of his LeftCam first (SHA-256, volume, faces; which FE-1212 trial it is); SolidWorks on Winder only, through run2/coord/winder_sw.py (never the local SolidWorks; tunnel or Winder down: needs_human), on a COPY in C:/PX2work/sw_jobs/CAM-FLOOR/ made by job-copy only, the floor-end R0.2 step foot -> R0.5 with a ramped floor end (option A, his r 0.75 / r 0.5 from +z, tip >= 0.3 mm), each new face with tool, setup and direction, no knife edge (edge_wedges.py), Fillet4's faces checked, nothing else on the cam moved; his CAD inventory identical before and after.",
     "String clearance >= 1.0 mm at the floor end over the shot, draw, latch and dry-fire timelines; converged FE (two densities, tools/fe) at the 190 gr design case with today's cam re-run as reference: floor-end corner and R4.5 top edge old -> new u, part max, dry fire vs Sy 503; no limit lowered, no check redefined.",
     "Exact edit steps for Gabriel (feature, sketch or face, value, tool, in order; LeftCam and MirrorLeftCam) and one picture docs/cards/CAM-FLOOR_steps.png, only for a shape that passed (else needs_human with the best shape); docs/handoffs/CAM-FLOOR.md with a plain summary first and ## Decisions."
    ]
