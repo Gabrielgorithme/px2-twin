@@ -953,6 +953,18 @@ export class FEStressView {
     else setTimeout(run, 150);
   }
 
+  // LIMB-GREY (Gabriel 12-20, limbs without their field "still loading or fully bugged?"): a field fetch that failed
+  // (server busy baking, a dropped request) was only asked again by the next repaint, so a still view (Play, a paused
+  // sample) kept the part without its field for good. Now a failed load repaints itself a few seconds later (which asks
+  // again), up to 6 times per field.
+  _retryLater(key, summary) {
+    this._retries ||= new Map();
+    const n = (this._retries.get(key) || 0) + 1;
+    if (n > 6) return;
+    this._retries.set(key, n);
+    setTimeout(() => { if (this._feActive && this._state[summary.part]?.kind === "loading") this.onReady(); }, 1500 * n);
+  }
+
   ensureFieldData(summary, { level = null, priority = true } = {}) {
     if (!summary) return null;
     if (summary.display_mesh) {
@@ -1005,6 +1017,7 @@ export class FEStressView {
           this.loading.delete(ck);
           this._pending.delete(ck);
           if (priority) this.priorityLoading.delete(ck);
+          if (!this._dmeshData.has(ck)) this._retryLater(ck, summary);
           if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
         });
       this._pending.set(ck, pr);
@@ -1034,6 +1047,7 @@ export class FEStressView {
         this.loading.delete(summary.id);
         this._pending.delete(summary.id);
         if (priority) this.priorityLoading.delete(summary.id);
+        if (!this.data.has(summary.id)) this._retryLater(summary.id, summary);
         if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
       });
     this._pending.set(summary.id, pr);
