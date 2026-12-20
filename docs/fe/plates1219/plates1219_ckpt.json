@@ -81,6 +81,28 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-20T13:31:20"
+  },
+  "midplateV2_station": {
+   "slot": "midplateV2_station",
+   "key": "f6565c5271d598c8",
+   "name": "midbr_pick_1220_fronty_mv2_h0p5_fh0p25",
+   "where": "winder",
+   "peak_vm": 122.51460579372771,
+   "peak_at": [
+    2.3432307297701573,
+    6.199999809265137,
+    10.765735564238039
+   ],
+   "u": 0.26926286987632464,
+   "allowable": 455.0,
+   "converged": false,
+   "change_pct": 10.092383198901834,
+   "equilibrium_error_pct": 5.571655256862307e-06,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 199.1 MPa at (-180.42, 6.74, 15.06) mm (dist clamp 4.15 mm, contact n/a) EXCEEDS peak_in 122.5 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-20T13:44:56"
   }
  }
 }

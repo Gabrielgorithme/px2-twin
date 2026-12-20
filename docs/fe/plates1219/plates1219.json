@@ -241,6 +241,75 @@
     "fe_key": "384dd522e1cb3536",
     "field": "SliderBody_OutPlateV2/moving_cocking_outplate_E40"
    }
+  },
+  "midplateV2_station": {
+   "name": "midbr_pick_1220_fronty_mv2_h0p5_fh0p25",
+   "key": "f6565c5271d598c8",
+   "n_nodes": 216523,
+   "peak_vm_MPa": 122.51,
+   "peak_at_B": [
+    2.343,
+    6.2,
+    10.766
+   ],
+   "u": 0.2693,
+   "allowable_MPa": 455.0,
+   "converged": false,
+   "change_pct": 10.092383198901834,
+   "convergence": "+10.1 % from local h 0.212 to 0.106 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 107.56848934032679,
+     "at": [
+      2.1776940349477516,
+      6.199999809265137,
+      10.832350970834241
+     ],
+     "nodes": 195042
+    },
+    {
+     "vm": 110.14996230240072,
+     "at": [
+      2.3134444146758364,
+      6.199999809265137,
+      10.756154050141392
+     ],
+     "nodes": 197204
+    },
+    {
+     "vm": 122.51460579372771,
+     "at": [
+      2.3432307297701573,
+      6.199999809265137,
+      10.765735564238039
+     ],
+     "nodes": 216523
+    }
+   ],
+   "not_converged": null,
+   "unmasked_peak": {
+    "node": 60186,
+    "at": [
+     -180.42003974320772,
+     6.73785778434149,
+     15.062563175573548
+    ],
+    "vm": 199.14869032735524,
+    "u": 0.43768942929089066,
+    "body": 0,
+    "in_peak_in": false,
+    "dist_to_clamp_mm": 4.153480804344626,
+    "dist_to_contact_mm": null,
+    "exceeds_peak_in": true
+   },
+   "equilibrium_ok": null,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 199.1 MPa at (-180.42, 6.74, 15.06) mm (dist clamp 4.15 mm, contact n/a) EXCEEDS peak_in 122.5 MPa \u2014 check peak_in selector bounds"
+   ],
+   "old": {
+    "fe_key": "37470a4bc8f237a4",
+    "field": "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075"
+   }
   }
  }
 }
