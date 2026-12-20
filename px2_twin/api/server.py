@@ -20,6 +20,16 @@ from pydantic import BaseModel, Field
 from starlette.datastructures import Headers
 from starlette.staticfiles import NotModifiedResponse
 
+# Gabriel's twin (served from C:\PX2work\main) reads the run's shared build cache, C:\PX2work\run2_state\
+# twin_build_cache, which the merges pre-warm for main's new tip: after a twin code change it starts warm instead of
+# a ~14 min build. Set before px2_twin.twin.build is imported (it reads the variable once). Safe: build.cache_key
+# hashes every .py of core/twin/sims/effort and the build's inputs, and the ring tables, toy packs and answers in that
+# folder are keyed by it, so a hit is always for the code being served. An explicit PX2_TWIN_CACHE_DIR wins; in a
+# worktree (no run2_state beside the checkout) nothing changes.
+_RUN_BUILD_CACHE = Path(__file__).resolve().parents[2].parent / "run2_state" / "twin_build_cache"
+if not os.environ.get("PX2_TWIN_CACHE_DIR") and _RUN_BUILD_CACHE.is_dir():
+    os.environ["PX2_TWIN_CACHE_DIR"] = str(_RUN_BUILD_CACHE)
+
 from px2_twin.api import precompressed
 
 from px2_twin.core.cad_import import load_snapshot
