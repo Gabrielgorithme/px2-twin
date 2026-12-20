@@ -1,0 +1,190 @@
+# SEAR-BACKER: the hardened-steel backer bar and its re-cut slot, applied to Gabriel's CAD (2026-12-20)
+
+## Plain summary
+Gabriel's approved "steel bar + new slot" change is now in his CAD and checked:
+- The weak 7075 backer bar behind the sear's rubber stop is replaced in A. Slider by a new part, BackerFlatHSS2x4. It is
+  a bought hardened-steel flat, 2 x 4 mm, cut to 14.8 mm. The old part file is still in the folder, unused.
+- Both inner slider plates (MidPlateV2 and its mirror) now have a 4.05 x 2.05 mm rectangular slot, with a round relief
+  at each corner for his 1.5 mm end mill.
+- The printed 98A block's back is now flat against the new bar.
+- Everything rebuilds with no errors and no mate errors.
+- Only the five intended files changed in his CAD folder, and they were read back from disk.
+
+What it gains:
+- The sear no longer brushes the bar. Its closest pass is 0.906 mm (it was 0.021 mm; the rule is 0.2).
+- At the one-off 600 N shot the steel bar is at 71 % of its strength (u 0.71, simulated). The old bar was at 150 %.
+- At the normal 408 N shot it is at 702 MPa against the borrowed 743 MPa steel fatigue line: u 0.945 (simulated, now a
+  real solve, not an estimate). That is above the 0.85 target, as SEAR-MARGIN said. HSS-FATIGUE is the task that
+  sources a proper fatigue strength for the HSS strip.
+
+**One question for Gabriel** (picture `docs/cards/SEAR-BACKER_leg.png`): his second approval ("Shorten both, centred",
+12-20 ~10:40) was checked in CAD before saving, and it does not pass. So it was **not applied**:
+- With the two spacer cuts and the 0.2 mm coil move, the coil fits its room exactly.
+- But the spring leg ends up only 0.075 mm from the outer edge of the sear cheek it rests on (rule 0.2 mm).
+- The card's "~0.27 mm each side" took 5.43 mm as the cheek's edge. Under the leg the cheek is y 3.5..5.25; 5.43 is the
+  pivot boss.
+- With a 1.4 mm leg on a 1.75 mm cheek, even a perfectly centred leg has only 0.175 mm each side.
+- Today, the leg already overhangs that edge by 0.125 mm.
+
+Labels: measured in CAD (read back from disk), simulated (CalculiX through tools/fe; exact CAD distances), assumed
+(steel allowables and the HSS density). Record: `data/cad_snapshots/2026-12-20_SEAR-BACKER.json`; change log
+`docs/cad/SEAR-BACKER.md`.
+
+## The edits as applied (frame B, mm)
+- Backup: `C:/Users/gabri/OneDrive/PX2/_archive/SEAR-BACKER_before_2026-12-20.zip`, sha256
+  `bb057fe7a4587d6b72365f02fd927e755d863a27cf4859e1f5a20c4fc8de59b4`, holding the five files this task could save. A
+  second zip was taken when the amendment arrived (the spacers, not edited):
+  `C:/Users/gabri/OneDrive/PX2/_archive/SEAR-BACKER_before_2026-12-20_spacers.zip`, sha256
+  `6807f4c2f456205e3cdb68c536664498661e92b15acc1d6572e49520aead0d15`. The run's own backup is
+  `C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-20_SEAR-BACKER_run2.zip`.
+- Read-back before the edit: all 209 CAD files had the SHA-256 of the 12-20 read that SEAR-MARGIN used. Sketch19's old
+  slot was SEAR-MARGIN's bar + 0.05 (Hausdorff 0.0008 mm). The bar and block sketch frame fits SEAR-MARGIN's read to
+  0.0005 mm. A. Slider had SEAR-ASM's transforms. Everything matched, so the edits went ahead.
+- **Slot (SliderBody_MidPlateV2 Sketch19, mirror follows as a derived MirrorStock).** 4.05 x 2.05 rectangle, long sides
+  at 165.34 deg. Corners read back from disk:
+  - B(-206.778, 11.677)
+  - (-202.8598, 10.652)
+  - (-202.341, 12.6353)
+  - (-206.2592, 13.6603)
+
+  Worst corner 0.0004 mm from the spec. Four Ø1.5 reliefs centred on the corners. Sketch fully defined with intent
+  dimensions: r 0.75, seat corner from pin D 0.573 / 3.722, 4.05 x 2.05, 14.66 deg. Volume −7.031 mm³ per plate.
+  flat_mill: four WARN R0.75 (his end mill, above R0.6), nothing new FAILs.
+- **Bar:** new file `Components/BackerFlatHSS2x4.SLDPRT`, 2.0 x 4.0 x 14.8. Its Description says it is the bought HSS
+  flat that replaces BackerBar7075. Volume 118.4 mm³, mass 0.931 g with SW's A2 tool-steel density (0.966 g at HSS's
+  ~8.16 g/cm³, assumed). It replaces BackerBar7075-1 in A. Slider with the same transform, Lock1 and Lock2 re-attached.
+  It is seated on the back face and the pin-D end, with 0.05 mm on the front face and the other end, and 0.1 mm at each
+  end to the MidPlate2 faces.
+- **Block (StopBlock98A):** the 15-step back becomes one flat line on the bar's front face, which is 0.039 mm further
+  back than the old one. The front face, the sides and the place are unchanged. Volume 122.108 -> 126.885 mm³.
+- A. Slider: 156 mates, 0 errors, What's Wrong empty, nothing else moved.
+- Inventory after: 210 files, 205 identical. Changed: A. Slider, SliderBody_MidPlateV2, MirrorSliderBody_MidPlateV2,
+  StopBlock98A. Added: BackerFlatHSS2x4. That is exactly the backed-up files plus the new part.
+
+## Interference and clearances, before -> after (rules from the spec)
+| row | rule | before | after | label |
+|---|---|---|---|---|
+| sear (+y cheek) to bar, latched / min over the swing +5..-50 deg | >= 0.2 | 0.030 / **0.021** at +2 deg (SEAR-ASM) | 0.947 / **0.906** at -10 deg | measured in CAD (exact B-rep) |
+| sear to block | first contact -33.4 deg | 0.900 latched, -33.4 deg | 0.900 latched, **-33.4 deg** | measured in CAD |
+| bar / block latched | contact | 0.365 + 0.042 mm³ drawn press | 0.0 mm³, flat on flat | measured in CAD |
+| bar to pin D coil set (2D, coil seated) / CAD coil centred | >= 0.3 | 0.241 / 0.034 | **0.343** / 0.266 | simulated 2D (SEAR-MARGIN `bar_room.json`, same rectangle to 0.0004 mm) / CAD read |
+| bar to S1 leg sweep (2D) | >= 0.3 | 0.295 | **0.294, below 0.3** | simulated 2D (SEAR-MARGIN) |
+| bar to S1 leg as drawn in CAD (rigid part, drawn 158 deg vs installed 192 deg) | >= 0.3 | 0.055 | **0.044** | measured in CAD (2D section of the leg's faces) |
+| sear to both MidPlateV2 | — | 0.070 | 0.070 | measured in CAD |
+| bar / block / sear to plates, latched | 0 mm³ | 0 | 0 | measured in CAD |
+| MidPlateV2 wall, slot to pin D hole / to outline | >= 1.0 | 1.98 / 3.27 | **1.52 / 3.19** | simulated 2D on the saved slot (`docs/sear_backer/geom_check.json`) |
+
+Two leg rows sit below their rules, and both were below them before:
+- The kinematic leg sweep is 0.294 mm against 0.3 (0.001 mm worse than before).
+- The rigid CAD spring's drawn leg is 0.044 mm from the bar's seat corner (0.055 mm from the old bar). The drawn leg
+  is not at its installed angle, so this row is not a kinematic result.
+
+No new contact appears anywhere in the swing.
+
+## Backer 3D contact FE, old -> new
+Model: SEAR-MARGIN's `docs/sear_margin/fe/hss_fe.py` @51c6f964, an adapted copy of FE-PLATES-1219's `backer.py`
+@55704412.
+
+Why the cached solves count as the saved geometry:
+- The slot read back from the saved Sketch19 equals the FE slot to 0.0007 mm, and the bar to 0.0004 mm.
+- The FE chunk loses 7.027 mm³ against the saved part's 7.031 mm³.
+- The finest mesh size is 0.06 mm.
+- So the cached keys are those of the saved geometry: re-asked, never relaunched.
+
+| case | limit | today 7075 bar (FE-PLATES-1219) | HSS flat on the saved slot | label |
+|---|---|---|---|---|
+| bar, 600 N shot, secant 200 | u <= 0.85 of 1300 | 688.5 MPa vs 460, u 1.50 | **923.6 MPa, u 0.71** (3 passes 923.2 / 924.5 / 923.6, -0.1 % from h 0.12 to 0.06: converged; key `82eac70acb655e4d`, 170 773 nodes) | simulated |
+| bar, 408 N shot, secant 200 | sigma_max vs 743 (borrowed dowel line) | ~523 MPa vs 369.8 (estimate) | **702.3 MPa, u 0.945** (key `29c80034f662362b`; reactions balance 0.0 %) | simulated |
+| MidPlateV2 slot edges, 600 N | reported | 912 (+y) / 1210 (-y) MPa, old 8-sided slot | **1186 (+y) / 1378 (-y) MPa** at B(-206.05, ±5.7, 11.49) | simulated, **not converged** (sharp contact edge) |
+| MidPlateV2 slot edges, 408 N | reported | — | **896 (+y) / 1042 (-y) MPa** | simulated, not converged |
+
+How the 408 N result was collected:
+- The 408 N solve's finest pass (170 841 nodes) had finished on Winder at 08:44.
+- Its .frd, .inp and .dat were in `C:/PX2work/fe_cache/29c80034f662362b`, but no result.json.
+- `docs/sear_backer/fe_collect_408.py` reads that pass with tools/fe's own readers. Nothing was relaunched.
+- Its first two passes had been tidied away. The convergence comes from the 600 N case, which uses the same mesh recipe.
+  The 408 / 600 stress ratio, 0.760, equals the force ratio, 0.759.
+
+What the slot-edge numbers mean:
+- They are peaks at the sharp edge where the bar's back face ends at the seat-corner relief, so they are not converged.
+- As FE-PLATES-1219 said for the old slot, they would bed in locally.
+- These are the numbers that count for the slot area. FE-PLATES-1219's exported plate fields are on the old 8-sided
+  slot.
+
+## cad_sync (docs/cad/CAD-RESYNC.md steps for the saved parts)
+CAD_SYNC_SECTION
+
+## Out of scope, still open
+- **SEAR-ASM's coil-versus-spacer fit is still open.** The 5.6 mm coil sits in a 4.8 mm room, 2.614 mm³ into each
+  spacer (measured in CAD, unchanged). Gabriel's 10:40 fix for it was measured and not applied (question below).
+- The cocking margin (1.48) and the 39.9 MPa stop floor are unchanged by this edit (SEAR-MARGIN).
+
+## Question for Gabriel (picture `docs/cards/SEAR-BACKER_leg.png`)
+Measured in CAD, A. Slider (12-20), along pin D (y):
+
+| | coil, y | S1 leg, y | leg to cheek's inner side (3.5) | leg to cheek's outer side (5.25) |
+|---|---|---|---|---|
+| today | -0.225..5.375 (room 0.175..4.975, 0.4 mm into each spacer) | 3.975..5.375 | 0.475 | **-0.125 (overhangs)** |
+| approved: A 5.675 -> 5.075, B 0.525 -> 0.325, coil -0.2 (Distance56 9.925 -> 10.125) | -0.425..5.175 = the new room exactly, no overlap | 3.775..5.175 | 0.275 | **0.075** (rule 0.2) |
+| best possible, centred (coil -0.3) | -0.525..5.075 | 3.675..5.075 | 0.175 | 0.175 |
+
+Options, as what changes on the crossbow:
+- (a) Apply the approved cuts as they are. The coil fits, and the leg rests 0.075 mm from the cheek's outer edge.
+- (b) Cut the spacers so the leg is centred: A 5.675 -> 4.975, B 0.525 -> 0.425, coil moved 0.3 mm. The leg has 0.175 mm
+  each side. That is the most a 1.4 mm leg can have on a 1.75 mm cheek, and it is below the 0.2 rule.
+- (c) Make the sear's +y cheek wider where the leg rests. That is a sear edit, and the cheek-to-plate gap there is only
+  0.25 mm.
+
+Recommendation: (b). It fixes the coil fit, and it puts the leg as far from both edges as it can be. Today the leg
+already hangs 0.125 mm off the edge.
+
+## Decisions
+1. **New part file by SaveAs copy of BackerBar7075, then Replace Component.**
+   - Chose: `BackerFlatHSS2x4.SLDPRT` keeps the old part's sketch plane, frame and 14.8 mm extrude, so the replaced
+     component lands with the same transform and Lock1 and Lock2 re-attach.
+   - Alternatives: a part drawn from scratch (a new frame and new mates in the flexible slider that SEAR-ASM found
+     fragile), or editing BackerBar7075 in place (the spec prefers a new bought-part file).
+   - BackerBar7075.SLDPRT stays, unused.
+2. **Material: "AISI Type A2 Tool Steel".**
+   - Why: his SW library has no HSS (M2) entry. The bought-part identity is in the file name and the Description.
+   - Effect: SW mass 0.931 g. HSS's density (~8.16, assumed) gives 0.966 g, which matches the spec's ~0.96.
+   - Alternative: add a material to his library. That edits a file outside the task.
+3. **Sketch19's dimensions are intent, not sketch_define's output.**
+   - What happened: `sketch_define` (the project's tool, run first) fully defined the slot with coordinate chains
+     (0.189836, 1.983245, ...).
+   - Chose: those 14 dimensions were replaced by relations and intent dimensions: r 0.75 + equal, the seat corner from
+     the pin D centre, 4.05 x 2.05 between parallel sides, and 14.66 deg (= 165.34 deg in B).
+   - Result: fully defined, nothing moved beyond the 0.0004 mm rounding to the spec's numbers.
+4. **The block's "key".**
+   - What the read showed: StopBlock98A is a single extrude. The only shape that located it on the bar was the stepped
+     back around the old bar's raised end, and the approved edit removes it.
+   - Kept: the front face on the lug, the sides at r 6.0 / 9.75, the 8.1 mm length and the place (Lock2, end on the -y
+     MidPlateV2 face).
+   - Alternative: keep a step. That has no bar feature to key into any more.
+5. **FE on the saved geometry by re-asking the cached keys.**
+   - Why: the saved slot and bar equal SEAR-MARGIN's FE geometry to 0.0007 mm (100 times below the 0.06 mm mesh), and
+     the volume changes agree to 0.004 mm³.
+   - Alternative: re-mesh from a fresh STL of the saved plates. That gives a different key, about 2 h of Winder for
+     the same geometry, and the spec says to re-ask.
+   - The 408 N result: collected from its finished pass, not relaunched.
+6. **The spacer amendment (5a) was measured and not applied.**
+   - Why: the spec's read-back premise (cheek y 3.5..5.43) does not match the CAD (5.25 under the leg), and its check
+     fails (0.075 mm on the outer side). This follows the spec ("do not try other lengths") and the coordinator's
+     message.
+   - Nothing about it was saved: Distance56 was moved only in memory to measure it, then set back, and the spacers were
+     never opened for edit.
+7. **CAD-STALE's trigger-zone envelope refreshed.**
+   - Chose: `docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-20.json`, written beside the 12-19 file. The old file
+     gets `superseded_by` in `data/cad_sync/derived.json`, and hw_geom's ENVELOPE points to the new file.
+   - How: `docs/sear_backer/envelope_update.py` replaces the old slot hole with the saved slot in the two MidPlateV2
+     silhouettes (−3.516 mm² each). That slot is the only change in those parts (inventory_diff), and the other five
+     sources' SHA-256 are unchanged.
+   - Alternative: re-run CAD-STALE's full readback.py on PX2.SLDASM. That re-reads 12 parts and rewrites three other
+     files for one hole.
+   - Note: `tests/test_cad_stale.py` still finds the 12-19 path in hw_geom, in the supersede comment.
+8. **No `data/fe_fields/manifest.d/SEAR-BACKER.json`.** No new FE study was run and no field is exported for the twin.
+
+## Next steps (coordinator)
+- Run the accept and `pending --close` commands above (never run here).
+- Gabriel's answer on the spacer question. Then a short CAD task applies (a) or (b): two PETG spacer lengths and
+  Distance56. The backups above already cover the spacer files.
