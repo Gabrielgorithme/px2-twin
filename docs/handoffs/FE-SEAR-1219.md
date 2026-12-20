@@ -79,7 +79,7 @@ request was withdrawn at hand-over so nothing runs without a client (a solve who
    loads, scaling ref 1040.5 N / ratio 0.401, not_converged; drops every TEMPORARY key and rotate_B / translate_B).
 3. `python -m tools.fe export-all --manifest data/fe_fields/manifest.d/FE-TRIG.json` (only the sear re-maps), then
    `python -m tools.fe export-bc`, `python -m tools.fe.mesh_edges`.
-   Dry export of pass 4 with the final masks (`scratch/fes/dryexport.py`, not committed): 332 coinciding points, max 0.01 %
+   Dry export of pass 4 with the final masks (`docs/fe/sear_1219/check_export.py bd002f0adcf8ade5 0`): 332 coinciding points, max 0.01 %
    difference; the smooth peak lies 1.28 mm from the nearest twin vertex, so the check needs the converged pass's finer h at the
    peak (then the exporter samples the peak on the twin surface; at h 0.72 it read the vertex, -17.5 %). Display mesh is not
    possible (area -12.2 %: the GLB keeps both halves' split faces).
