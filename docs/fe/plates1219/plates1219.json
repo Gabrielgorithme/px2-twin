@@ -120,6 +120,74 @@
    "old": {
     "fe_key": "8.8 % pass of aa3c84f4 masked (LIMB-TWIN s7)"
    }
+  },
+  "midplate2": {
+   "name": "midplate2_latched_517_mu030_1220_bush_hp004",
+   "key": "55f96d3ee3620c4a",
+   "n_nodes": 185629,
+   "peak_vm_MPa": 141.06,
+   "peak_at_B": [
+    -226.172,
+    9.715,
+    13.064
+   ],
+   "u": 0.5111,
+   "allowable_MPa": 276.0,
+   "converged": false,
+   "change_pct": 6.086086892289825,
+   "convergence": "+6.1 % from local h 0.08 to 0.04 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 116.71541039561953,
+     "at": [
+      -226.1721649169922,
+      9.5625,
+      13.063652038574219
+     ],
+     "nodes": 174305
+    },
+    {
+     "vm": 132.47504138807645,
+     "at": [
+      -226.1721649169922,
+      9.48266822399982,
+      13.063652038574219
+     ],
+     "nodes": 177004
+    },
+    {
+     "vm": 141.0600804548953,
+     "at": [
+      -226.1721649169922,
+      9.714577811994296,
+      13.063652038574219
+     ],
+     "nodes": 185629
+    }
+   ],
+   "not_converged": [
+    {
+     "where": "MidPlate2 nut-pin bore wall, the twin's 13-gon facets (manifest FE-HANDLE not_converged)",
+     "at_B": [
+      -185.988,
+      9.0,
+      16.0
+     ],
+     "radius_mm": 2.3,
+     "values_MPa": [
+      133.79,
+      128.81,
+      132.78
+     ]
+    }
+   ],
+   "unmasked_peak": null,
+   "equilibrium_ok": null,
+   "warnings": [],
+   "old": {
+    "fe_key": "c9d8dfe195bfe6b2",
+    "field": "SliderBody_MidPlate2/latched_517_mu030"
+   }
   }
  }
 }

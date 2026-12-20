@@ -41,6 +41,26 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-20T04:36:28"
+  },
+  "midplate2": {
+   "slot": "midplate2",
+   "key": "55f96d3ee3620c4a",
+   "name": "midplate2_latched_517_mu030_1220_bush_hp004",
+   "where": "winder",
+   "peak_vm": 141.0600804548953,
+   "peak_at": [
+    -226.1721649169922,
+    9.714577811994296,
+    13.063652038574219
+   ],
+   "u": 0.5110872480249831,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": 6.086086892289825,
+   "equilibrium_error_pct": 8.176088821395721e-09,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-20T05:14:09"
   }
  }
 }

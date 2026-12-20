@@ -1,0 +1,152 @@
+{
+ "cases": {
+  "secant200_600": {
+   "name": "backer7075_secant200_600",
+   "key": "b4c8b03f2e2e6e25",
+   "F_N": 1140.9,
+   "limit_MPa": 460.0,
+   "hand_MPa": 387.0,
+   "n_nodes": 161740,
+   "peak_vm_MPa": 688.45,
+   "peak_at_B": [
+    -205.114,
+    -0.473,
+    14.191
+   ],
+   "u": 1.4966,
+   "converged": true,
+   "change_pct": -0.005944069803502618,
+   "convergence": "-0.0 % from local h 0.12 to 0.06 mm -> converged",
+   "peaks_by_pass": [
+    {
+     "vm": 688.0689849762502,
+     "at": [
+      -205.11441040039062,
+      -0.44346099320747,
+      14.190712928771973
+     ],
+     "nodes": 156989
+    },
+    {
+     "vm": 688.4937773146751,
+     "at": [
+      -205.11441040039062,
+      -0.44552903641150365,
+      14.190712928771973
+     ],
+     "nodes": 158101
+    },
+    {
+     "vm": 688.452855196398,
+     "at": [
+      -205.11441040039062,
+      -0.473354628788484,
+      14.190712928771973
+     ],
+     "nodes": 161740
+    }
+   ],
+   "unmasked_peak": {
+    "node": 216,
+    "at": [
+     -203.39341735839844,
+     -5.714076185938785,
+     10.739521026611328
+    ],
+    "vm": 1029.3307933459928,
+    "u": 2.23767563770868,
+    "body": 0,
+    "in_peak_in": false,
+    "dist_to_clamp_mm": 4.743859380615122,
+    "dist_to_contact_mm": 0.0,
+    "exceeds_peak_in": true
+   },
+   "linear": false,
+   "reaction_audit": {
+    "applied_N": [
+     -873.9293999999995,
+     0.0,
+     -733.5987000000011
+    ],
+    "applied_mag_N": 1141.0169362573242,
+    "ref_load_N": 1141.0169362573242,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     873.9294,
+     -3.387568e-13,
+     733.5987
+    ],
+    "total_reaction_mag_N": 1141.016936257324,
+    "equilibrium_residual_N": [
+     4.547473508864641e-13,
+     -3.387568e-13,
+     -1.1368683772161603e-12
+    ],
+    "equilibrium_error_N": 1.2704412736520342e-12,
+    "equilibrium_error_pct": 1.113428936312933e-13,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1462,
+      "stabilizer": false,
+      "force_N": [
+       873.9294,
+       3.561694,
+       733.5987
+      ],
+      "mag_N": 1141.0224951727287,
+      "pct_of_applied": 100.00048718956116
+     },
+     "FIX1": {
+      "index": 1,
+      "label": null,
+      "dofs": "y",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       1.277034e-13,
+       -3.561694,
+       3.541611e-14
+      ],
+      "mag_N": 3.561694,
+      "pct_of_applied": 0.3121508442883235
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "contact": null,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 1029.3 MPa at (-203.39, -5.71, 10.74) mm (dist clamp 4.74 mm, contact 0.00 mm) EXCEEDS peak_in 688.5 MPa \u2014 check peak_in selector bounds"
+   ],
+   "body_peaks": {
+    "bar": {
+     "vm_MPa": 1029.3,
+     "at_B": [
+      -203.393,
+      -5.714,
+      10.74
+     ]
+    },
+    "plate_plus": {
+     "vm_MPa": 911.9,
+     "at_B": [
+      -206.824,
+      5.672,
+      11.69
+     ]
+    },
+    "plate_minus": {
+     "vm_MPa": 1209.6,
+     "at_B": [
+      -206.824,
+      -5.672,
+      11.69
+     ]
+    }
+   }
+  }
+ }
+}

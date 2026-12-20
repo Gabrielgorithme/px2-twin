@@ -1,0 +1,28 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "secant200_600": {
+   "slot": "secant200_600",
+   "key": "b4c8b03f2e2e6e25",
+   "name": "backer7075_secant200_600",
+   "where": "winder",
+   "peak_vm": 688.452855196398,
+   "peak_at": [
+    -205.11441040039062,
+    -0.473354628788484,
+    14.190712928771973
+   ],
+   "u": 1.4966366417313,
+   "allowable": 460.0,
+   "converged": true,
+   "change_pct": -0.005944069803502618,
+   "equilibrium_error_pct": 1.113428936312933e-13,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 1029.3 MPa at (-203.39, -5.71, 10.74) mm (dist clamp 4.74 mm, contact 0.00 mm) EXCEEDS peak_in 688.5 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-20T06:08:57"
+  }
+ }
+}
