@@ -62,7 +62,7 @@ def main() -> None:
         for s, ls in ((0.25, "-"), (0.05, ":")):
             z = top_profile(STEPS[name], s, ts)
             a0.plot(ts, z, ls, color=col, lw=2.2 if ls == "-" else 1.4,
-                    label=f"{lab}, {('mid strip' if s > 0.1 else 'at the wall')}")
+                    label=f"{lab}, {('0.25 mm from the wall (on the R0.5 floor round)' if s > 0.1 else '0.05 mm from the wall')}")
     a0.axhline(0.6, color="#888", lw=0.8, ls="--")
     a0.text(-1.38, 0.615, "floor z 0.6 (nothing above it may come nearer the string)", fontsize=8, color="#555")
     a0.annotate("R0.5 foot, then 30° ramp\n(r0.5 cutter, from the string side)", xy=(0.15, 0.52), xytext=(-1.3, 0.2),
@@ -90,7 +90,7 @@ def main() -> None:
     a1.set_yticklabels(labels, fontsize=8.5)
     a1.set_xlim(0, 1.25)
     a1.set_xlabel("share of the limit used (u), blue today, orange re-shaped")
-    a1.set_title(fac["card_title"], fontsize=10)
+    a1.set_title("190 gr shot (simulated): fatigue share, string gap", fontsize=10)
     a1.grid(axis="x", alpha=0.25)
     fig.tight_layout()
     out = REPO / "docs" / "cards" / "CAM-FLOOR_steps.png"
