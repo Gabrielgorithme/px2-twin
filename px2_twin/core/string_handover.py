@@ -575,6 +575,7 @@ def at(table: dict[str, Any], carriage_x: float) -> dict[str, Any]:
 def handover_window(model: HandoverModel, step_mm: float = 0.5, after_mm: float = 2.0) -> list[float]:
     """Rear-pin xs from the rear stop through the whole hand-over to after_mm past the teeth's release."""
     rs = float(model.design.carriage.rear_stop_x_B)
+    _prefetch_carriage(model, rs, step_mm)
     xs, x = [], rs
     end = None
     while True:
@@ -589,3 +590,21 @@ def handover_window(model: HandoverModel, step_mm: float = 0.5, after_mm: float 
         if x > rs + 60:
             break
     return xs
+
+
+def _prefetch_carriage(model: HandoverModel, rs: float, step_mm: float) -> None:
+    """Speed only (coord 12-20): the window's carriage-held poses (the cord on the teeth, in front of the nut: decided
+    by nut_at, pure geometry) in one draw_force solve (``_batch``) instead of one whole draw_force solve per pose in
+    ``pose``. Same numbers: the xs are the window loop's own floats, and draw_force marches each probe on its own from
+    its nearest solved sweep state (``_solve_raw`` step 5), so a probe in a batch is bit-identical to a probe alone.
+    A p2_sized build solved 13 such poses one by one (about 13 of its 54 draw_force solves)."""
+    xcs, x = [], rs
+    while True:
+        xc = float(x) + model.hx
+        if xc <= model.nut_at(xc)[0] + 1e-12:
+            xcs.append(xc)
+        x += step_mm
+        if x > rs + 60:
+            break
+    if len(xcs) > 1:
+        model._batch(model.car.kink, xcs)
