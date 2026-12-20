@@ -1,4 +1,4 @@
-At the normal 408 N shot, the bought HSS backer flat is at u 0.738 against a sourced fatigue allowable of 951.6 MPa: it passes the 0.85 target (simulated stress, sourced strength). SLOT_LINE
+At the normal 408 N shot, the bought HSS backer flat is at u 0.738 against a sourced fatigue allowable of 951.6 MPa: it passes the 0.85 target (simulated stress, sourced strength). The 7075 plate slot edge where the flat bears is not converged yet: its solve was still running on Winder at the end of this session (Next steps).
 
 # HSS-FATIGUE: a sourced fatigue strength for the HSS backer flat, and the 7075 slot edge it bears on (2026-12-20)
 
@@ -69,7 +69,43 @@ Table 2) u = 0.264. Against the project's 1300 MPa one-off line (kept, not raise
 - Only by stacking 99 % reliability on top of the scatter factor does it go over 0.85. The project applies no such
   factor to any other line.
 
-SLOT_SECTION
+## 7075 MidPlateV2 slot edge (spec item 6): set up, not yet solved
+- **Geometry:** SEAR-BACKER's saved slot (4.05 x 2.05 at 165.34 deg, four r 0.75 reliefs; equal to the FE slot to 0.0007 mm,
+  SEAR-BACKER Decision 5), built as `hss_geom.py` does from FE-PLATES-1219's chunks with the old slot filled.
+- **Edge break modelled (assumed):** a deburred milled edge, a **round r 0.25 mm** (the middle of the project's
+  0.2-0.3 mm edge break, CAD-A3 F1). It is put on the slot's edge on the plate's inner face (y +-5.5), where the bending
+  bar bears, and on the eight convex relief/wall edges. A round was chosen over a 45 deg chamfer: a deburred edge is
+  rounded, and a 135 deg chamfer edge would keep a weak contact singularity. His r 0.75 tool radius only makes the
+  reliefs; a through cut leaves no radius on the face edge. The outer-face edge (y +-7.5) is left sharp, because the bar
+  lifts off there. The flat is as bought: its stoned long edges sit in the reliefs, off the contact. Contact is
+  frictionless, as in SEAR-MARGIN / SEAR-BACKER. The round removes 0.414 mm3 per plate.
+  `docs/hss_fatigue/slot_geom.py`, `geom/geom_eb250.json`.
+- **Model:** `docs/hss_fatigue/slot_fe.py`. It is SEAR-MARGIN's secant 200 case with:
+  - the new chunks;
+  - explicit refinement balls along the bearing edges of both plates;
+  - two densities, h 0.08 and 0.04 mm at the edge, the same balls, so each side gets its own check;
+  - one fix per plate, so the plate reactions give the per-side force;
+  - post-processing per side: peak vM, max principal, location, and per-wall contact force / area / average bearing.
+- **Status:** case `s600_h080` (key `803e8b6e167d61a5`, 217 110 nodes) was submitted to Winder at 14:24. It was still
+  solving at 15:15, so this session's client was stopped there. Its runner request (`req_1797773060403_25136_*`) may
+  still finish on Winder and leave the .frd in `C:/PX2work/fe_cache/803e8b6e167d61a5`.
+- A first build of the chunks (cut from SEAR-MARGIN's already-slotted chunks) had 449 zero-area facets from coplanar
+  walls and hung gmsh for 66 min. It was rebuilt as above, and now meshes in 15 s.
+- **No slot-edge number is claimed yet.** SEAR-BACKER's sharp-edge peaks (1186 / 1378 MPa at 600 N, not converged)
+  stand as the only numbers, and they are labelled not converged.
+
+## Next steps
+1. Check `C:/PX2work/fe_cache/803e8b6e167d61a5`. If a .frd is there without result.json, collect it like
+   `docs/sear_backer/fe_collect_408.py` does. Otherwise re-ask: `python docs/hss_fatigue/slot_fe.py s600_h080`.
+   That is cached by key: never relaunch a key that is running.
+2. Then `python docs/hss_fatigue/slot_fe.py s600_h040`, then `s408_h040`, one at a time (Winder runs one solve at a
+   time; expect over 50 min per pass at about 220-300 k nodes with this contact). If time is short, the coordinator's cut
+   allows 408 N once at the converged density. Give the 408/600 ratio against the force ratio 0.759.
+3. Fill the slot-edge table from `docs/hss_fatigue/slot_fe.json`: per side, peak vM / max principal and location,
+   average bearing (force / area, area stated), u vs 460 (600 N) and 369.8 (408 N), labelled simulated.
+4. If a converged value is still over its line: the smallest geometry fix in the room and his machining, as an
+   estimate. Then `needs_human` with one picture in `docs/cards/HSS-FATIGUE_slot.png`, no CAD edit. There is no
+   verified 2 x 4 strip with a stated grade and HRC to carry as the buy option (see "What is bought").
 
 ## Twin and effort rows
 - `px2_twin/effort/rows.json`: new rows `sear_stop_backer_hss_600` (923.6 MPa against 1300, u 0.71) and
@@ -102,4 +138,8 @@ SLOT_SECTION
    - Why: the spec says the 1300 one-off line is not to be lowered, and raising it gains nothing.
 5. **The reliability factor is 1.0 in the main line.** The lock's scatter factor 5 on life is the project's
    reliability margin for every metal line. The 90 % / 99 % values are reported in the sensitivity table.
-SLOT_DECISIONS
+6. **The slot edge break is a 0.25 mm round** (assumed, mid of 0.2-0.3), on the inner-face edge and the relief/wall edges.
+   - Alternatives: a 0.2-0.3 x 45 deg chamfer (still a weak singularity at its 135 deg edge), or a sharp edge
+     (singular: SEAR-BACKER's numbers).
+7. **Two explicit densities on both plates, converge=False.** tools/fe's automatic passes refine round only one peak,
+   and the coordinator asked for each side.
