@@ -227,7 +227,8 @@ function renderContour(i) {
     const entry = fe.activeEntry(i, W.P);
     const sum = entry?.summary;
     const frameSig = `fe|${W.payloadGen}|${fe.caseOverride}|${fe.scaleMode}|${!!fe.scales}|${fe.data?.size ?? 0}|${BANDS}`;
-    const structSig = `${frameSig}|${sum?.id || ""}|${!!sum?.stale}`;
+    const interp = Object.values(fe.state || {}).some((s) => s?.scaleInfo?.interpolated); // LATCH-FILL legend line
+    const structSig = `${frameSig}|${sum?.id || ""}|${!!sum?.stale}|${interp}`;
     if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "fe") {
       const fieldOnly = W._contourRefs?.mode === "fe" && W.lastContourFrameSig === frameSig;
       W.lastContourStructSig = structSig;
