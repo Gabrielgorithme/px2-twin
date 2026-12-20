@@ -1,4 +1,4 @@
-# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, safety bolt SAFE-SOURCE 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14, cam bearings HW-LIST4 2026-12-15, elastomer stops STOPS-CAD 2026-12-15, pins and pivots PINS-SIMPLE 2026-12-15, sear roller SEAR-BUSH 2026-12-16, trigger stop bolt TRIG-STOCK 2026-12-16)
+# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, safety bolt SAFE-SOURCE 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14, cam bearings HW-LIST4 2026-12-15, elastomer stops STOPS-CAD 2026-12-15, pins and pivots PINS-SIMPLE 2026-12-15, sear roller SEAR-BUSH 2026-12-16, trigger stop bolt TRIG-STOCK 2026-12-16, sear stop and sear spring HW-LIST5 2026-12-20)
 
 Research only. Nothing was bought, put in a cart or signed into. Same rows as `shopping_list.csv`, which also has the
 full spec, the requirement from the sims, the search term and, for every line, `in_totals` and `second_pass_change`.
@@ -14,6 +14,31 @@ Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already
 plate: line P35 under "Already on hand"), release block (7075, milled), eccentric bushes, every aluminium part, the iglidur W300 sliders, limbs,
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
+
+## What changed for the sear stop and the sear spring (HW-LIST5, 12-20)
+
+Gabriel 12-19 ~20:55, "Yes, apply all (Recommended)" to SEAR-CAD's edits (`docs/handoffs/SEAR-CAD.md`, session 21;
+`run2/lock/7_order_and_later.md`). The CAD already has them; this list follows. Prices read on the product pages on
+2026-12-20 in a headless Chrome, no account.
+- **P02 sear spring: now the stock 1.4 mm wire / OD 7 / 3 turns / 180° spring**, Amazon.fr listing B0CZYLVJ4M, variant
+  "1.4x7mm 3 Laps (180 Degrees)" (child page B0CZY5CYMH), 10 per bag, **28.58 €** (was B0CM937H4G, the 1.2 mm spring
+  bent to 45-55 N·mm, 17.66 €). Legs as drawn: S1 cut to 9.4, S2 to 7.0 from the coil axis, S2 opened about 7° to a
+  free included angle near 187°. New kitchen-scale acceptance below ("P02 acceptance"): **0.72-0.76 kg at 9.4 mm on a
+  192.4° jig**; the old S2 acceptance and substitution S2 are marked replaced.
+- **P07 (Ø1.2 music wire) not needed:** it was the fallback to wind the 1.2 mm spring; the spring is 1.4 mm now.
+- **P33: the SearStopSleeve (TPU 95A) is replaced by the printed StopBlock98A** in Flexfill TPU 98A, on a 7075 backer
+  bar. The **NutStopSleeve stays as it is** (TPU 95A, its 54.3-143.5 MPa window).
+- **New P40: Flexfill TPU 98A filament**, 1.75 mm, 500 g, at filament2print.com (Spain): **26.26 €** + shipping not
+  read (new order F). Not on Amazon.fr or AliExpress (searched 12-20); 3DJake.fr sold out.
+- **New P41: 7075-T6 plate 3 x 100 x 100, 2 pieces**, Amazon.fr B0D5CCXY71, **18.00 €**, for the 2.5 mm BackerBar7075
+  (no 2.5 mm plate on Amazon.fr: face the 3 mm plate to 2.5).
+- **P14: one 3 x 24 dowel fewer** (the sear stop's StopDowel3x24 left the stop). Pack and price unchanged.
+- **P34 spacers:** the 1.4 mm coil is 5.6 long (was 4.8), so the two spacers together are 0.8 shorter; their split is set
+  when SEAR-ASM places the coil.
+- Order B: 64.04 → **92.96 €** (+28.58 − 17.66 + 18.00). New order F: 26.26 € + shipping. Counted total 130.80 →
+  **185.98 €**.
+- Bench sheet (`docs/trigger_hw/bench_sheet.md`): Part D items 7-10 added; the sear-sleeve items and its 54.3-65 MPa
+  window marked replaced.
 
 ## What changed for the trigger stop bolt (TRIG-STOCK, 12-16)
 
@@ -146,14 +171,15 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 
 | Order | Shop | What | Total TTC incl. shipping |
 |---|---|---|---|
-| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1.5 and Ø2 dowels, threadlocker | **64.04 €** (free delivery on every line; PINS-SIMPLE: P19, P20, F03 out; TRIG-STOCK: P04, P24 out); + 16.67 € optional (P07, H01) |
+| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1.5 and Ø2 dowels, threadlocker, 7075 plate for the backer bar | **92.96 €** (free delivery on every line; PINS-SIMPLE: P19, P20, F03 out; TRIG-STOCK: P04, P24 out; HW-LIST5: P02 the 1.4 mm spring, P41 added); + 8.99 € optional (H01; P07 not needed since HW-LIST5) |
 | C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3 dowel and the trigger plunger), 5 x 36; the Ø4 x 24 stop bolt (P37, price not read, not counted) | **66.76 €** (46.76 € items + 20.00 € shipping, assumed: the France rate is not published) |
 | D | 123roulement.com (France) | cam bearings SKF HK 0608 (P30, 4; Koyo on quote), needle rollers Ø6 x 25 (P17, 4), Ø3 x 23.8 (P10, 6), Ø3 x 9.8 (P27, 4) and Ø1 x 5.8 (P23, 12), Loctite 641 10 ml (C01) | **needed, not counted**: cam bearings 40.96 € (seen 12-14), the other prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each (P23 13.08 €); shipping 5.49 € assumed |
+| F | filament2print.com (Spain) | Flexfill TPU 98A filament for the sear stop block (P40) | **26.26 €** + shipping not read (free from 99 €) |
 | E | norelem.fr (France) | sear roller: DIN 179 A 4 x 7 x 8 drill bush (P36, 2) | **needed, not counted**: price not read (the DIN 179 page shows from 3.49 €) |
 | not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod (P29, add to order C) | prices not read, not counted |
 | out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
-All orders: 64.04 + 66.76 = **130.80 €** (shipping on C assumed), plus order D (cam bearings 40.96 € of it), order E (the sear roller bush P36, not read) and the safety bolt stock P28, P29 (not read).
+All orders: 92.96 + 66.76 + 26.26 = **185.98 €** (shipping on C assumed, on F not read; was 130.80 € before HW-LIST5), plus order D (cam bearings 40.96 € of it), order E (the sear roller bush P36, not read) and the safety bolt stock P28, P29 (not read).
 
 Tools (separate list, `TOOLS_LIST.md`): 132.55 € for all seven, 54.09 € for the two that can't be skipped (T02, the Ø6.5 reamer, out: TRIG-STOCK).
 
@@ -162,7 +188,7 @@ Tools (separate list, `TOOLS_LIST.md`): 132.55 € for all seven, 54.09 € for 
 | # | Part | Change | Function check (numbers) | CAD change it needs |
 |---|---|---|---|---|
 | S1 | P01 trigger return spring | De 4.0 long spring (spring steel) cut to a free length of about 31.5 (cut end ground flat), instead of a De 3.8 spring that isn't sold (Amazon.fr and AliExpress searched again 2026-12-14). **Accepted by force on a kitchen scale** (TRIG-REVIEW-CHK; replaces HW-BUY's count of n 17.5-25.9): 1.90-2.00 kg at L 24.66 and ≤ 2.68 kg at L 22.76 (procedure below the substitution table) | 18.6-19.6 N at L 24.66 (134-142 N·mm at rest): pull floor 15.04 N at 517 N μ 0.05 (twin, with the sear spring at 55 N·mm); the heavy end 19.6 N keeps the held trigger self-closing at the real 331 N latched load, μ 0.30 (twin −0.05° to −0.27° at 143.7 N·mm; the old 20.5 N end gave +0.01°, self-opening, audit round 1); ≤ 26.3 N at L 22.76: cocking balance ≥ 1.50 with the sear spring at 45 N·mm (TRIG-HW §4.2 rule); accepted pieces have n about 23.7-25.0, τ ≤ 0.39 Rm at L 21.87; solid ≤ 18.9 < 21.87 | Trigger halves: spring section of the channel 3.9 → 4.3 wide, 1.95 → 2.15 deep per half; walls 1.0 |
-| S2 | P02 sear spring | Stock 1.2 mm, 3-coil, 180° spring, OD 6 (Di 3.6 instead of 3.0), legs cut and re-bent **for 45-55 N·mm at latch** (TRIG-REVIEW-CHK; was 34.6), checked on a kitchen scale (S2 acceptance below) | rate −12.5 % (8.09 N·mm/°); with S1 accepted by force the cocking balance is ≥ 1.50 (TRIG-HW rule; at 34.6 N·mm it fell to 1.07 with a stiff S1, HW-BUY had judged 1.38 against "> 1"); wire ≤ 1066 MPa = 0.49 Rm; latch rows move ≤ 0.06 N (twin); safety tooth clearance 1.06 → 0.76 | SearSpring model only |
+| S2 | P02 sear spring | **Replaced (HW-LIST5 12-20): P02 is the stock 1.4 x OD 7 x 3-turn spring, no substitution; see "P02 acceptance".** Was: ~~Stock 1.2 mm, 3-coil, 180° spring, OD 6 (Di 3.6 instead of 3.0), legs cut and re-bent **for 45-55 N·mm at latch** (TRIG-REVIEW-CHK; was 34.6), checked on a kitchen scale (S2 acceptance below) | rate −12.5 % (8.09 N·mm/°); with S1 accepted by force the cocking balance is ≥ 1.50 (TRIG-HW rule; at 34.6 N·mm it fell to 1.07 with a stiff S1, HW-BUY had judged 1.38 against "> 1"); wire ≤ 1066 MPa = 0.49 Rm; latch rows move ≤ 0.06 N (twin); safety tooth clearance 1.06 → 0.76~~ | SearSpring model only |
 | S3 | P03 bolt-hold spring | 2 coils hand-wound from Ø1.0 music wire instead of 3 coils | 3 coils are 4.0 long, the gap is 3.5; 2 coils: 66 N·mm on the stop, 108.8 at full lift, σ 1328 MPa = 0.60 Rm, lift push 3.1 → 3.7 N | BoltHoldSpring model only |
 | S4 | every dowel | one stock length per diameter, each dowel cut to size from its own stock piece (second pass): Ø2 from 2 x 25, Ø3 from 3 x 40 (P14 33 is 7 mm off), Ø5 from 5 x 36, Ø1.5 from 1.5 x 16 (Ø1 from the P06 wire, PINS-SIMPLE). Abrasive cut-off wheel, face squared on a diamond plate, edge broken | strength unchanged: same diameter and the same hardened ground surface; only the end is cut | none |
 | S5 | ~~P19 BoltHold pivot~~ | ~~soft Ø2 rod with a filed e-clip groove instead of a hardened dowel~~ **superseded by PINS-SIMPLE (12-15): an M2 x 10 socket screw (K20) tapped into the ear** | carries under 4 N; M2 thread in 2.5 mm 5052 strips at about 1070 N (assumed) | BoltHoldBracket ear hole Ø1.6 tapped M2, BoltHoldArm hole Ø2.0 H7 reamed, as before (done) |
@@ -194,32 +220,47 @@ the held trigger from self-opening at the bow's real 331 N latched load, μ 0.30
 N·mm, +0.01° at the old 151 N·mm end; margin within the twin's ±0.15° resolution, so bench test 2b checks it). Accepted
 pieces have n about 23.7-25.0, wire stress ≤ 0.39 Rm at full overtravel.
 
-**S2 acceptance (P02, the sear spring; updated for the Ø3 pin D, TRIG-STOPS session 6 / STOPS-CAD 12-15).** Bend leg
+**P02 acceptance (the stock 1.4 mm sear spring; HW-LIST5 12-20, replaces the S2 acceptance below).** Numbers from
+SEAR-CAD session 18 (`docs/sear_cad/spring_s18.json`: assumed spring data, rate 12.85 N·mm/°, simulated geometry);
+the kg band is a hand conversion of its latch band.
+1. Cut leg S1 to **9.4 ± 0.1 mm** from the coil axis (calipers: tip to the far side of the coil 12.9 ± 0.1) and leg S2
+   to **7.0** (tip to the far side 10.5), as SEAR-CAD drew them.
+2. Open S2 about 7° with pliers at the coil exit, against a printed **187° free-angle** template (the stock legs are at
+   180°; the spring needs about 5° of preload at its installed 192.4°).
+3. Slide the coil on a **Ø3 rod** in a block with a stop for S2 at an included angle of **192.4°** (print it 1:1 with
+   long reference lines: one degree is 0.14 kg on the scale), and press S1 down to it with the kitchen scale at
+   **9.4 mm** from the axis. It must read **0.72-0.76 kg** (65.9-70.1 N·mm = latch closing 40.5-43.1 N·mm: the cocking
+   balance is then ≥ 1.5 in every tolerance corner, SEAR-CAD). Low: open S2 a little more; high: close it. Never bend
+   for less than 0.72.
+4. In the crossbow, bench sheet Part D item 8 checks it again on pin D at the latch.
+
+**Replaced (HW-LIST5 12-20), kept for the record:** ~~**S2 acceptance (P02, the sear spring; updated for the Ø3 pin D, TRIG-STOPS session 6 / STOPS-CAD 12-15).** Bend leg
 S1 radial at the coil exit and cut its tip to 7.0 ± 0.1 mm from the coil axis (calipers: tip to the far side of the
 coil 10.0 ± 0.1). Bend S2 against a printed 192.5° free-angle template. Then slide the coil on a **Ø3 rod** in a block
 with a stop for leg S2 at an included angle of **198.6°** (print the angle on paper), and press leg S1 down to it with the
 kitchen scale at 7.0 mm from the axis. It must read **0.71-0.80 kg** (48.7-54.9 N·mm). More is better than less up to
 0.80; never bend for less. Don't use the old 197.2° jig on a Ø2 rod: fitted to the new sear, a spring accepted there
-carries 56.6-66.2 N·mm.
+carries 56.6-66.2 N·mm.~~
 
 ## Order B: Amazon.fr (one basket, several sellers)
 
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
 | P01 | Trigger return spring | Compression spring down the trigger blade; it pushes the plunger onto the bolt so the trigger springs back forward after the shot. | d 0.7 x OD 4.0 x 300 mm spring steel, cut to about L0 31.5, end ground flat, accepted on a kitchen scale: 1.90-2.00 kg at L 24.66 and ≤ 2.68 kg at L 22.76 (S1) | 1 / 2 long springs | [B0DGQBSWB2](https://www.amazon.fr/dp/B0DGQBSWB2) | 2 x 300 mm | 9.08 |
-| P02 | Sear spring | Torsion spring on pin D; it pushes the sear back under the nut when cocking and holds it at latch. | 1.2 mm wire, 3 coils, 180°, OD 6, S1 cut to 7.0, bent for 0.71-0.80 kg at 7.0 mm on the 198.6° Ø3 jig (S2) | 1 / 10 | [B0CM937H4G](https://www.amazon.fr/dp/B0CM937H4G) | 10 | 17.66 (variant) |
+| P02 | Sear spring (stock 1.4 x OD 7 x 3 turns, HW-LIST5) | Torsion spring on pin D; it pushes the sear back under the nut when cocking and holds it at latch. | 1.4 mm wire, OD 7, 3 turns, 180° legs; S1 cut to 9.4, S2 to 7.0, S2 opened to about 187° free; 0.72-0.76 kg at 9.4 mm on the 192.4° Ø3 jig (P02 acceptance) | 1 / 10 | [B0CZY5CYMH](https://www.amazon.fr/dp/B0CZY5CYMH) (listing B0CZYLVJ4M, variant 1.4x7mm 3 Laps 180°) | 10 | 28.58 |
 | P03 | Bolt-hold spring | Turns the bolt-hold arm down so its foot holds the bolt seated before the shot. | wound from P06, 2 coils on a Ø3 rod (S3) | 1 / from P06 | see P06 | - | - |
 | P06 | Music wire Ø1.0 | Wire for the bolt-hold spring, and the release-block pin (replaces P20, PINS-SIMPLE). | Chapuis FIP10, 1.0 mm; pin: cut 9.2 ±0.1, ends squared on the diamond plate, straight (calipers across ≤ 1.05) | 1 / 1 | [B00AKA9I44](https://www.amazon.fr/dp/B00AKA9I44) | 12.3 m | 8.00 |
 | P05 | Music wire Ø0.8 | Safety detent wire: its straight leg clicks into the V-grooves where the safety bolt's sleeves meet (Safe / Fire). | Chapuis FIP8 corde à piano 0.8; 12.0 free leg, about 9 N push | 1 (0.05 m) / 1 coil | [B077X9Q8KH](https://www.amazon.fr/dp/B077X9Q8KH) | 19 m | 7.55 |
-| P07 | Music wire Ø1.2 (optional) | Wind the sear spring to the exact design if P02 doesn't suit. | Chapuis FIP12, 1.2 mm | optional | [B00AKA9ITO](https://www.amazon.fr/dp/B00AKA9ITO) | 8.5 m | 7.68 (not in the total) |
+| P07 | ~~Music wire Ø1.2 (optional)~~ **not needed (HW-LIST5)** | Was: wind the 1.2 mm sear spring if P02 didn't suit. The spring is 1.4 mm now; its fallback is the next stock spring. | Chapuis FIP12, 1.2 mm | 0 | [B00AKA9ITO](https://www.amazon.fr/dp/B00AKA9ITO) | 8.5 m | 7.68 (not in the total) |
 | P11 | **Ø2 dowel stock 2 x 25** | Covers every Ø2 dowel: trigger stop pin C (used at its bought 25, flush, no grinding: PINS-SIMPLE), the BoltHold stop pin (P18, 2 x 10) and the sear roller axle (P22, 2 x 10.3, SEAR-BUSH). The sear stop, nut stop and pin D are Ø3 since STOPS-CAD. | 2 x 25 ISO 8734 1.4034 hardened and ground (S8); cut plan below | 3 / 10 | [B08194YYGF](https://www.amazon.fr/dp/B08194YYGF) | 10 | 7.40 |
 | P18 | Dowel 2 x 10 | BoltHold stop pin; the set screw rests on it to set the foot height. | cut from the P11 stock | 1 / in P11 | with P11 | - | 0 |
 | P21 | Dowel 1.5 x 10 | Sear lock pin: ties the centre plate and both cheeks together. | 1.5 x 16 ISO 8734 1.4034, cut to the stack length (10-10.5) | 1 / 10 | [B08194C5DD](https://www.amazon.fr/dp/B08194C5DD) | 10 | 7.40 |
 | C02 | Medium threadlocker (blue) | Locks the two CableKnob M6 screws (its friction is what the 5.0-5.6 N·m assumes), the BoltHold set screw and the eccentric bushes after setting. Skip if you have any blue threadlocker. | INBUS Freinfilet normal (S11) | 1 / 1 | [B0BN6B1Y84](https://www.amazon.fr/dp/B0BN6B1Y84) | 20 g | 6.95 |
+| P41 | **7075-T6 plate 3 x 100 x 100, 2 pcs** (HW-LIST5) | Stock for the BackerBar7075: the 2.5 mm bar across the two MidPlateV2 slots that carries the 98A stop block's push into the plates. | 7075 T6 (seller's claim) 3 x 100 x 100; no 2.5 mm sold on Amazon.fr: face to 2.5, cut the bar (18.9 assumed, cut to the measured stack, Part D 9). Skip if you have a 7075-T6 offcut 2.5-6 mm thick | 1 bar / 2 plates | [B0D5CCXY71](https://www.amazon.fr/dp/B0D5CCXY71) | 2 pcs | 18.00 |
 | H01 | Wood-handle sleeves (optional) | Only if the handles are wood: steel sleeves round the cross bolts. M4 nyloc nuts and the M6 insert are not priced. | tube 6 x 4, 304 | optional | [B09ZV6ZJSF](https://www.amazon.fr/dp/B09ZV6ZJSF) | 2 x 250 mm | 8.99 (not in the total) |
 
-Total in the basket (without the optional P07 and H01): 9.08 + 17.66 + 7.55 + 8.00 + 7.40 + 7.40 + 6.95
-= **64.04 €** (C01 moved to order D as Loctite 641, TRIG-REVIEW-CHK; P05 back in, SAFE-SOURCE; P19, P20, F03 out,
+Total in the basket (without the optional H01): 9.08 + 28.58 + 7.55 + 8.00 + 7.40 + 7.40 + 6.95 + 18.00
+= **92.96 €** (HW-LIST5: P02 17.66 → 28.58, P41 +18.00, P07 not needed; before: 64.04 €; C01 moved to order D as Loctite 641, TRIG-REVIEW-CHK; P05 back in, SAFE-SOURCE; P19, P20, F03 out,
 PINS-SIMPLE; P04 and P24 out, TRIG-STOCK).
 
 Not sourced: the M3 x 4 and M5 x 4 POM spacers (cut from scrap POM).
@@ -234,7 +275,7 @@ two showed 20 %. The shop does not publish a shipping rate for France (its table
 
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
-| P14 | **Ø3 dowel stock 3 x 40** | Covers every Ø3 dowel: lever pivot and front carriage pin (P14, 2 x 33), nut stop, sear stop and sear-spring pin D (3 x 24, STOPS-CAD), crank pin (P13, 1 x 27), limb-tip cross pins and other 3x10s (P12, 4 x 10), short Ø3 dowels (P15, 2 x 7.5), the trigger plunger (3 x 6.5, TRIG-STOCK). The trigger pivots and the sear nose are needle rollers (order D). | DIN 6325 / ISO 8734 3 m6 x 40 hardened; cut plan below | 13 / 500 | [art. 60800340055-500](https://www.schraubenluchs.de/index.php?a=442904) | 500 (smallest offered) | 35.82 |
+| P14 | **Ø3 dowel stock 3 x 40** | Covers every Ø3 dowel: lever pivot and front carriage pin (P14, 2 x 33), nut stop and sear-spring pin D (2 x 24, STOPS-CAD; the sear stop's 3 x 24 left with SEAR-CAD 12-19), crank pin (P13, 1 x 27), limb-tip cross pins and other 3x10s (P12, 4 x 10), short Ø3 dowels (P15, 2 x 7.5), the trigger plunger (3 x 6.5, TRIG-STOCK). The trigger pivots and the sear nose are needle rollers (order D). | DIN 6325 / ISO 8734 3 m6 x 40 hardened; cut plan below | 12 / 500 | [art. 60800340055-500](https://www.schraubenluchs.de/index.php?a=442904) | 500 (smallest offered) | 35.82 |
 | P13 | Dowel 3 x 27 | Crank pin of the cocking lever. | cut from the P14 stock | 1 / in P14 | with P14 | - | 0 |
 | P12 | Dowel 3 x 10 | Limb-tip cross pins, other 3x10s (the sear nose is now P27). | cut from the P14 stock (now hardened steel, 550-650 HV, instead of 1.4034 at 460-560 HV) | 4 / in P14 | with P14 | - | 0 |
 | P15 | Dowel 3 x 7.5 | Short Ø3 dowels. | cut from the P14 stock | 2 / in P14 | with P14 | - | 0 |
@@ -282,7 +323,7 @@ is too short to cut from its stock (the longest Ø3, 33, leaves 6 mm after the 1
 | 1 | ~~1 x 16, 10 pcs (Amazon)~~ Ø1.0 music wire P06 (PINS-SIMPLE) | 9.2 (1) | from the P06 reel | 1 | 7.40 → **0** |
 | 1.5 | 1.5 x 16, 10 pcs (Amazon) | 10-10.5 (1) | 1 of 10 | 1 | 7.40 → 7.40 |
 | 2 | 2 x 25, 10 pcs (Amazon) | 25 as bought (1, pin C, PINS-SIMPLE), 10 (1), 10.3 (1, P22 sear roller axle, SEAR-BUSH) | 3 of 10 | 2 (no grinding) | 14.80 → **7.40** |
-| 3 | 3 x 40, 500 pcs (Schraubenluchs) | 33 (2), 27 (1), 24 (3: nut stop, sear stop, pin D), 10 (4), 7.5 (2) | 12 of 500 | 12 | 56.93 (today 57.35) → **35.82** |
+| 3 | 3 x 40, 500 pcs (Schraubenluchs) | 33 (2), 27 (1), 24 (2: nut stop, pin D; the sear stop's left, HW-LIST5), 10 (4), 7.5 (2), 6.5 (1, plunger, TRIG-STOCK) | 12 of 500 | 12 | 56.93 (today 57.35) → **35.82** |
 | 5 | 5 x 36, 100 pcs (Schraubenluchs) | 33 (1) | 1 of 100 | 1 (or grind 3 mm) | 15.78 (Amazon.de) → **10.94** |
 | 6 | none: the cam axles are NRB 6 x 25 needle rollers (P17, order D, HW-LIST4) | - | - | - | 10.40 → 0 |
 | | | | | **17 cuts** | **112.71 → 79.45** (68.96 since HW-LIST4: no Ø6 pack; 61.56 since PINS-SIMPLE: the Ø1 pin comes from P06) |
@@ -320,12 +361,26 @@ No DIN 179 4 x 7 x 8 on Amazon.fr or AliExpress (searched 12-16). norelem's DIN 
 |---|---|---|---|---|---|---|---|
 | P36 | **Drill bush DIN 179 A 4 x 7 x 8 (sear roller)** | Its ground Ø7 OD rolls on the 7075 release block; it turns on the nine needles (P23) round the Ø2 axle (P22), between the sear's two cheeks. | DIN 179 form A (or B), bore 4 F7, OD 7 n6, length 8, case-hardened and ground; cut to 6.0 ± 0.1 (S9) | 1 / 2 (1 spare for the cut) | [norelem DIN 179](https://www.norelem.fr/en/Product-overview/Flexible-standard-component-system/08000/Drill-bushes/Drill-bushes-cylindrical-DIN-179/Drill-bushes-cylindrical-DIN-179-Form-B/p/agid.4368) | per piece | not read |
 
+## Order F: filament2print.com (Spain): the 98A filament (HW-LIST5)
+
+Fillamentum Flexfill TPU 98A is not sold on Amazon.fr (searches "flexfill 98a" and "fillamentum tpu" on 2026-12-20:
+no Fillamentum spool) or AliExpress (searched 12-20). 3DJake.fr shows it "stock épuisé" (Traffic Black). Price read on
+the product page 2026-12-20: 21.88 € HT, shown 26.26 € with VAT (20 %, assumed for France). Shipping is free from 99 €
+to the EU; under that the France rate was not read (check at checkout).
+
+| ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
+|---|---|---|---|---|---|---|---|
+| P40 | **Flexfill TPU 98A filament** | The soft StopBlock98A (P33) the sear's flat stop lug lands on after the shot, and its test coupon (Part D item 7). | Fillamentum Flexfill TPU 98A, 1.75 mm, 500 g; colour free (Signal Red in stock 12-20); print 220-240 °C, bed 50-60 °C, 15-30 mm/s (maker's figures). Another 98A brand only through the same coupon test | 1 spool (a few g) / 1 | [filament2print](https://filament2print.com/fr/flexibles-tpe-tpu/1140-flexfill-98a-tpu.html) | 500 g | 26.26 |
+
+Total: **26.26 €** + shipping (not read).
+
 ## Printed parts (your printer, STOPS-CAD 12-15, out of the totals)
 
 | ID | Part | Purpose | Spec | Qty need / make |
 |---|---|---|---|---|
-| P33 | TPU 95A stop sleeves: NutStopSleeve, SearStopSleeve | The nut's tail lands on the nut sleeve at 42.85°, the sear's head on the sear sleeve at −33.9°: they take the release impact the old hard Ø2 pins broke under. | From the reel bench test 0b accepts (54.3-143.5 MPa), printed standing, 100 % infill. Nut: OD 6.5 ± 0.1, ID 3.0, 10.6 long. Sear: OD 6.5 ± 0.1, bore 2.9 (press fit) **0.40 off the OD centre** (walls 2.15 / 1.35), 8.35 long, 0.3 x 45° chamfer and a mark notch on the +y end at the thick side; fit it with the mark toward the sear's head, up and forward at 52° from +x (±15°) | 2 / 4 (2 spare) |
-| P34 | PETG sear-spring spacers A and B | Place the sear spring's coil on pin D so leg S1 runs on the sear's +y rib. | ID 3.1, OD 5.0; A 5.675 long (−y side), B 0.525 long (+y side): trim B at assembly so the coil has no end play | 2 / 4 (2 spare) |
+| P33 | Printed stops: NutStopSleeve (TPU 95A, unchanged) and **StopBlock98A** (Flexfill 98A, HW-LIST5; replaces the SearStopSleeve) | **StopBlock98A** (SEAR-CAD 12-19): the sear's flat stop lug lands on it; it sits keyed on the 7075 backer bar (P41) between the two MidPlateV2. NutStopSleeve: the nut's tail lands on it at 42.85°, unchanged. | StopBlock98A: from the P40 reel only if the Part D item 7 coupon reads E_c 40.3-200 MPa; 100 % infill, printed in the same job and settings as the coupon; front r 6.00-9.75, 2.8-4.85 thick, 8.1 wide (StopBlock98A.SLDPRT). NutStopSleeve: as below, unchanged. **The SearStopSleeve below is replaced** (not made any more) | 1 + 1 / 3 + 3 (2 spare each) |
+| P33 (record) | ~~TPU 95A stop sleeves: NutStopSleeve, SearStopSleeve~~ the NutStopSleeve part of this row stands | The nut's tail lands on the nut sleeve at 42.85°, the sear's head on the sear sleeve at −33.9°: they take the release impact the old hard Ø2 pins broke under. | From the reel bench test 0b accepts (54.3-143.5 MPa), printed standing, 100 % infill. Nut: OD 6.5 ± 0.1, ID 3.0, 10.6 long. Sear: OD 6.5 ± 0.1, bore 2.9 (press fit) **0.40 off the OD centre** (walls 2.15 / 1.35), 8.35 long, 0.3 x 45° chamfer and a mark notch on the +y end at the thick side; fit it with the mark toward the sear's head, up and forward at 52° from +x (±15°) | 2 / 4 (2 spare) |
+| P34 | PETG sear-spring spacers A and B | Place the sear spring's coil on pin D so leg S1 runs on the sear's +y rib. | ID 3.1, OD 5.0; A 5.675 long (−y side), B 0.525 long (+y side): trim B at assembly so the coil has no end play. HW-LIST5: the 1.4 mm coil is 5.6 long (was 4.8), so A + B are 0.8 shorter in all; the split is set when SEAR-ASM places the coil | 2 / 4 (2 spare) |
 
 ## Already on hand (no cost, out of the totals)
 
