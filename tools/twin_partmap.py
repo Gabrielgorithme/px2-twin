@@ -105,6 +105,11 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
     (r"^A\. Slider$", r"^TriggerPivotPin$", "static", "latch_pivot_pin"),
     (r"^A\. Slider$", r"^SearRoller$", "sear", "latch_outline"),        # the sim's sear outline runs over its rim
     (r"^A\. Slider$", r"^(SearRollerAxle|SearNeedle|3x10 Dowel)$", "sear", None),
+    # Gabriel 12-20 ("a grey washer looking object which looks out of place"): the two M2 washers either side of the
+    # sear roller ride on its axle (12-20 mesh: centred on the roller axis); unassigned they stayed at the CAD pose
+    # while the sear turned. The sear spring's spacers sit on its body-fixed pin D, with the spring
+    (r"^A\. Slider$", r"^M2 Washer$", "sear", None),
+    (r"^A\. Slider$", r"^(SearSpringSpacerA|SearSpringSpacerB)$", "static", None),
     (r"^A\. Slider$", r"^TriggerReleaseBlock$", "trigger", "latch_outline"),
     (r"^A\. Slider$", r"^(TriggerBlockDowel|TriggerPlunger|TriggerSpring)$", "trigger", None),
     (r"^A\. Slider$", r"^(StopPin2x24|SafetyStopBolt|SafetyBolt|SafetyDetentWire|EccentricBush|DetentWire|SearSpring)$", "static", None),

@@ -1115,6 +1115,18 @@
   },
   {
    "assembly": "^A\\. Slider$",
+   "product": "^M2 Washer$",
+   "group": "sear",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^(SearSpringSpacerA|SearSpringSpacerB)$",
+   "group": "static",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
    "product": "^TriggerReleaseBlock$",
    "group": "trigger",
    "role": "latch_outline"

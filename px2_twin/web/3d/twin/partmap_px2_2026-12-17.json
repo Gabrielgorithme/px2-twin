@@ -251,6 +251,8 @@
    "animated": false,
    "nodes": [
     "3x10 Dowel#5",
+    "M2 Washer#1",
+    "M2 Washer#2",
     "Sear#1",
     "SearNeedle#1",
     "SearNeedle#2",
@@ -264,7 +266,7 @@
     "SearRoller#1",
     "SearRollerAxle#1"
    ],
-   "n_nodes": 13,
+   "n_nodes": 15,
    "cad_pose": {
     "origin_B": [
      -195.4327,
@@ -1101,6 +1103,8 @@
    "SafetyDetentWire#1",
    "SafetyStopBolt#1",
    "SearSpring#1",
+   "SearSpringSpacerA#1",
+   "SearSpringSpacerB#1",
    "SliderBody_MidPlate2#1",
    "SliderBody_MidPlate2#2",
    "SliderBody_MidPlateV2#1",
@@ -1114,21 +1118,17 @@
    "TriggerPivotPin#2",
    "TriggerPivotPin#3"
   ],
-  "n_nodes": 115
+  "n_nodes": 117
  },
  "unassigned": {
   "nodes": [
-   "M2 Washer#1",
-   "M2 Washer#2",
    "NutStopSleeve#1",
-   "SearSpringSpacerA#1",
-   "SearSpringSpacerB#1",
    "SearStopSleeve#1",
    "StopDowel3x24#1",
    "StopDowel3x24#2",
    "StopDowel3x24#3"
   ],
-  "n_nodes": 9,
+  "n_nodes": 5,
   "note": "nodes of a moving sub-assembly that no name rule covers: they stay static"
  },
  "coverage": {
@@ -1139,7 +1139,7 @@
    "midarm": 5,
    "carriage": 10,
    "nut": 1,
-   "sear": 13,
+   "sear": 15,
    "trigger": 8,
    "cam_left": 1,
    "cam_right": 1,
@@ -1147,8 +1147,8 @@
    "limb_tip_right": 26,
    "limbs": 4,
    "string": 3,
-   "static": 115,
-   "unassigned": 9,
+   "static": 117,
+   "unassigned": 5,
    "cushion_rear": 4,
    "cushion_front": 4,
    "cushion_closer": 2
@@ -1334,6 +1334,18 @@
    "assembly": "^A\\. Slider$",
    "product": "^(SearRollerAxle|SearNeedle|3x10 Dowel)$",
    "group": "sear",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^M2 Washer$",
+   "group": "sear",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^(SearSpringSpacerA|SearSpringSpacerB)$",
+   "group": "static",
    "role": null
   },
   {
