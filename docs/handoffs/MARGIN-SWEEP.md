@@ -54,7 +54,26 @@ list, and nothing goes to the queue.
 6. **The read-back used recorded hashes, not a SolidWorks session.** DESIGN_LOCK allows it ("or a recorded CAD hash
    that still matches"). Every kept part's hash matched, so there was nothing to re-read.
 
-## Question for Gabriel (card `docs/cards/MARGIN-SWEEP_involved.png`)
+## Open for Gabriel
 
-See the result block's decision card: (1) the cam floor end: keep it, or have it re-shaped in the cam study
-(CAM-H1-OVAL is already queued on the same cam); (2) the Koyo bearing in place of SKF.
+Coordinator 12-20 04:40: the sweep is accepted as is (no CHEAP fix, `proposed_tasks.json` = []). The coordinator asks
+Gabriel this question directly, outside this task. No CAD and no shopping-list change was made here.
+
+Picture: `docs/cards/MARGIN-SWEEP_involved.png` (before/after for each fix, margins written on it).
+
+**Plain:** Two spots on the crossbow sit right at their limit at the 190 gr shot, and neither can be fixed with a
+small fillet. (1) The cam's most loaded corner, where the floor of the string track ends, is at 94 % of its fatigue
+limit (simulated), and the string passes it with only 1.03 mm clearance where 1.0 mm is the minimum. (2) The cam's
+needle bearing (SKF HK0608) is loaded to 100 % of its static rating at the shot (simulated).
+
+**Question:** (1) Should the cam floor end be re-shaped (a ramped floor end, FE-1212's option A) as part of the cam
+study already queued (CAM-H1-OVAL), or kept as it is? (2) Should the Koyo HK0608, same size, replace the SKF one?
+
+**Options:**
+- (a) Re-shape the cam floor end in the queued cam study (CAD + Winder FE): about u 0.64 after (estimate), string
+  clearance re-checked in that study; and buy the Koyo HK0608: u 0.89 (simulated load / catalogue rating).
+- (b) Keep the cam as it is (u 0.945 fatigue, clearance u 0.97) and only switch the bearing to Koyo.
+- (c) Keep both as they are: both stay at their limit, no margin left for a heavier shot or load error.
+
+**Recommendation:** (a): the bearing swap is free (same size, already on the list as "wanted"), and the cam is
+being re-worked anyway, so the floor end costs little to add to that study.
