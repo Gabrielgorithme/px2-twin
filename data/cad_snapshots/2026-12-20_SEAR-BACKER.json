@@ -2,24 +2,26 @@
  "task": "SEAR-BACKER",
  "date": "2026-12-20",
  "label": "measured in CAD (read back from disk after save); swing distances exact B-rep (IModelDoc2.ClosestDistance) with Sear-1 rotated in memory about the pivot B(-195.433, 9.590), never saved",
- "approval": "Gabriel 12-20 ~09:05 'Steel bar + new slot (Recommended)' (run2/lock/7_order_and_later.md); amendment 12-20 ~10:40 'Shorten both, centred' measured, not applied (S1 leg 0.075 mm from the cheek's outer side, rule 0.2)",
+ "approval": "Gabriel 12-20 ~09:05 'Steel bar + new slot (Recommended)' and 12-20 ~10:40 'Shorten both, centred (Recommended)' (run2/lock/7_order_and_later.md); 12-20 ~11:00 'Centre it, 0.175 each side (Recommended)' (his answer to this task's leg card, relayed by the coordinator)",
  "backup": {
   "zip": "C:/Users/gabri/OneDrive/PX2/_archive/SEAR-BACKER_before_2026-12-20.zip",
   "zip_sha256": "bb057fe7a4587d6b72365f02fd927e755d863a27cf4859e1f5a20c4fc8de59b4",
   "zip_spacers": "C:/Users/gabri/OneDrive/PX2/_archive/SEAR-BACKER_before_2026-12-20_spacers.zip",
-  "zip_spacers_sha256": "6807f4c2f456205e3cdb68c536664498661e92b15acc1d6572e49520aead0d15"
+  "zip_spacers_sha256": "6807f4c2f456205e3cdb68c536664498661e92b15acc1d6572e49520aead0d15",
+  "zip_round2_A_Slider": "C:/Users/gabri/OneDrive/PX2/_archive/SEAR-BACKER_before_2026-12-20_round2_A_Slider.zip",
+  "zip_round2_A_Slider_sha256": "bbd90b340e09275bc2ce878faf9fc54eb3590c580a4778887349a41b3afe87e2"
  },
  "inventory": {
   "files_before": 209,
   "files_after": 210,
-  "identical": 205,
+  "identical": 203,
   "changed_or_added": {
    "Assemblies/A. Slider.SLDASM": {
     "before_sha256": "e5e543141b3ff2945c4c32d0c571d880c442df76ef38645f1584109b75902401",
-    "after_sha256": "7aef6c6c52306c6acf2a937819ca01c5654249d30ef0af229350c2a834234e38",
+    "after_sha256": "32918285c176cb9c5623de228f6268f25049b019db9d410d2f4ddbe9e80ecffe",
     "size": [
      1065142,
-     1104666
+     1101385
     ]
    },
    "Components/BackerFlatHSS2x4.SLDPRT": {
@@ -36,6 +38,22 @@
     "size": [
      268272,
      270455
+    ]
+   },
+   "Components/SearSpringSpacerA.SLDPRT": {
+    "before_sha256": "4856af7bce0f48d8f93a40cc27a91cdd671ff3cc912a11b9996c580a40f5150f",
+    "after_sha256": "540c60c025191b47b0612272a924f7a7ec8c4671d6b09c912602a526ed7628da",
+    "size": [
+     65770,
+     66434
+    ]
+   },
+   "Components/SearSpringSpacerB.SLDPRT": {
+    "before_sha256": "65a3bc92c5da3e6502af2b22460fd1d76f6a3d369e6180e9403e1c9c25c41797",
+    "after_sha256": "7a7520fdc23056c09683d6f139e5650b972ed017c82b6eb955574faa9dde0f92",
+    "size": [
+     63421,
+     64833
     ]
    },
    "Components/SliderBody_MidPlateV2.SLDPRT": {
@@ -165,9 +183,9 @@
   "StopBlock98A-1/MirrorSliderBody_MidPlateV2-2": 0.0,
   "BackerFlatHSS2x4-1/SliderBody_MidPlate2-1": 0.0,
   "BackerFlatHSS2x4-1/SliderBody_MidPlate2-2": 0.0,
-  "Sear-1/SearSpring-1": 0.3741,
-  "SearSpring-1/SearSpringSpacerA-1": 2.614,
-  "SearSpring-1/SearSpringSpacerB-1": 2.6142,
+  "Sear-1/SearSpring-1": 0.4108,
+  "SearSpring-1/SearSpringSpacerA-1": 0.0,
+  "SearSpring-1/SearSpringSpacerB-1": 0.0,
   "SearSpring-1/StopDowel3x24-4": 0.0,
   "StopBlock98A-1/SearSpring-1": 0.0
  },
@@ -1078,7 +1096,7 @@
    ]
   }
  ],
- "amendment_5a_measured_not_applied": {
+ "amendment_5a": {
   "cheek_p_y_at_leg_mm": [
    3.5,
    5.25
@@ -1092,30 +1110,197 @@
    -0.225,
    5.375
   ],
-  "coil_y_approved": [
-   -0.425,
-   5.175
-  ],
-  "room_after_cuts": [
-   -0.425,
-   5.175
-  ],
   "S1_leg_y_today": [
    3.975,
    5.375
-  ],
-  "S1_leg_y_approved": [
-   3.775,
-   5.175
-  ],
-  "leg_to_cheek_sides_approved_mm": [
-   0.275,
-   0.075
   ],
   "best_possible_centred_mm": [
    0.175,
    0.175
   ],
-  "rule_mm": 0.2
+  "rule_mm": 0.2,
+  "approved_10_40_check": {
+   "leg_to_cheek_sides_mm": [
+    0.275,
+    0.075
+   ],
+   "S1_leg_y": [
+    3.775,
+    5.175
+   ],
+   "coil_y": [
+    -0.425,
+    5.175
+   ],
+   "result": "fails the 0.2 rule on the outer side: not saved"
+  },
+  "applied_centred_11_00": {
+   "SearSpringSpacerA_Tube_D1_mm": [
+    5.675,
+    4.975
+   ],
+   "SearSpringSpacerB_Tube_D1_mm": [
+    0.525,
+    0.425
+   ],
+   "Distance56_mm": [
+    9.925,
+    10.225
+   ],
+   "spacerA_y": [
+    -5.5,
+    -0.525
+   ],
+   "spacerB_y": [
+    5.075,
+    5.5
+   ],
+   "coil_y": [
+    -0.525,
+    5.075
+   ],
+   "S1_leg_y": [
+    3.675,
+    5.075
+   ],
+   "leg_to_cheek_sides_mm": [
+    0.175,
+    0.175
+   ],
+   "leg_to_cheek_sides_over_swing_deg": [
+    {
+     "deg": 5,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": 4.8,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": 2,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": 0,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -5,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -10,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -20,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -30,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -33.4,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -40,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -45,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -50,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    }
+   ],
+   "interference_mm3": {
+    "spring/spacerA": 0.0,
+    "spring/spacerB": 0.0,
+    "spring/sear (S1 leg preload contact)": 0.4108,
+    "spring/pinD": 0.0,
+    "spring/bar": 0.0,
+    "spacerB/MidPlateV2": 0.0,
+    "spacerA/mirror MidPlateV2": 0.0
+   },
+   "volumes_mm3": {
+    "SearSpringSpacerA": [
+     68.595,
+     60.134
+    ],
+    "SearSpringSpacerB": [
+     6.346,
+     5.137
+    ]
+   },
+   "moved": "only SearSpring-1, 0.300 mm along y",
+   "mates": 156,
+   "mate_errors": 0,
+   "whats_wrong": [],
+   "read_back_from_disk": "spacer Tube depths 4.975 / 0.425, Distance56 10.225, coil y -0.525..5.075, leg 3.675..5.075"
+  }
  }
 }
