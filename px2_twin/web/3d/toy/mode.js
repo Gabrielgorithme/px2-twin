@@ -351,6 +351,7 @@ export async function enterPlay(api) {
     <button type="button" class="badge" id="toy-chip-ea" title="string EA of the shot (assumed; click: change it)">EA</button>
     <button type="button" class="badge" id="toy-chip-stime" title="time of the shot: the chosen factor to the end of BAL-03's run, then eased to 1/20 (or kept at 1×) through the ring-down; 1× is real time (click: change it)">launch time 1/400×</button>
     <button type="button" class="badge" id="toy-chip-rt" aria-pressed="false" title="real time: the lever, the trigger and the shot all at 1× (the shot then lasts a few ms on screen, the ring-down a tenth of a second); click again to go back to the slow-motion settings you had">real time</button>
+    <label class="toy-speed" title="sim speed: one clock for the lever, the trigger and the shot (1x is real time); slow-mo is the default mix (lever 1/20, trigger auto, shot 1/400 eased to 1/20 through the ring-down)">speed <select id="toy-speed"><option value="auto">slow-mo</option><option value="0.0025">1/400×</option><option value="0.01">1/100×</option><option value="0.05">1/20×</option><option value="0.2">1/5×</option><option value="1">1× real time</option></select></label>
     <span class="badge fail" id="toy-chip-dry" hidden title="no bolt on the string: the dry fire's run (shot_dynamics dry fire + ringdown.py)">DRY FIRE: no bolt on the string</span>
     <button type="button" class="toy-why toy-mark" id="toy-seam-mark" hidden aria-expanded="false" title="the release seam (display blend)">≈</button>
     <button type="button" class="toy-why toy-mark" id="toy-end-mark" hidden aria-expanded="false" title="after the run">!</button>
@@ -442,6 +443,18 @@ export async function enterPlay(api) {
       tloop.setSlow(1);
       shot.slow0 = 1;
     }
+    shownTime = shownTTime = shownSTime = null;
+    showRt();
+  });
+  // TOY-MIN (Gabriel 12-20 ~22:35, "this is a minimalistic interface. I want to be able to control sim speed, change bolt
+  // wright, load a bolt, reset, and come back to timeline mode and that's it"): the one speed control the bar keeps
+  $("toy-speed").addEventListener("change", () => {
+    const v = $("toy-speed").value, f = Number(v);
+    const p = v === "auto" ? [SLOW_FACTORS[0], TRIG_SLOW0, 1 / DEFAULT_SLOWMO] : [f, f, f];
+    loop.setSlow(p[0]);
+    tloop.setSlow(p[1]);
+    shot.slow0 = p[2];
+    rtPrev = null;
     shownTime = shownTTime = shownSTime = null;
     showRt();
   });
