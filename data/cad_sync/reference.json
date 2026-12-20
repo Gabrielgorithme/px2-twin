@@ -422,21 +422,21 @@
      1.0
     ]
    ],
-   "read_s": 124.14,
+   "read_s": 7.84,
    "instances": [
     {
      "name": "A. Cam-1/M4x14-1",
      "transform": [
-      -0.72402655,
-      0.07315745,
-      -0.68588159,
-      -0.68240691,
-      0.06895185,
-      0.72771317,
+      -0.70082734,
+      0.07081335,
+      -0.70980738,
+      -0.70621149,
+      0.07135713,
+      0.70439583,
       0.10053044,
       0.99493398,
       1.7e-07,
-      -59.16102,
+      -59.16101,
       86.95599,
       63.58336
      ]
@@ -444,12 +444,12 @@
     {
      "name": "A. Cam-1/M4x14-2",
      "transform": [
-      -0.72402655,
-      0.07315745,
-      -0.68588159,
-      -0.68240691,
-      0.06895185,
-      0.72771317,
+      -0.70082734,
+      0.07081335,
+      -0.70980738,
+      -0.70621149,
+      0.07135713,
+      0.70439583,
       0.10053044,
       0.99493398,
       1.7e-07,
@@ -461,12 +461,12 @@
     {
      "name": "A. Cam-1/M4x14-3",
      "transform": [
-      0.72402893,
-      -0.07315745,
-      -0.68587907,
-      -0.68240438,
-      0.06895185,
-      -0.72771554,
+      0.7008298,
+      -0.07081335,
+      -0.70980494,
+      -0.70620905,
+      0.07135713,
+      -0.70439829,
       0.10053044,
       0.99493398,
       1.7e-07,
@@ -478,12 +478,12 @@
     {
      "name": "A. Cam-1/M4x14-4",
      "transform": [
-      0.72402893,
-      -0.07315745,
-      -0.68587907,
-      -0.68240438,
-      0.06895185,
-      -0.72771554,
+      0.7008298,
+      -0.07081335,
+      -0.70980494,
+      -0.70620905,
+      0.07135713,
+      -0.70439829,
       0.10053044,
       0.99493398,
       1.7e-07,
@@ -561,7 +561,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by LIMB-PATH cam re-pose (docs/handoffs/LIMB-PATH.md decision 12: A. Cam dowels and M4x14 moved 0.83-0.93 mm with STR-REPOSE's Load pose); A. Slider sear-nose dowel SEAR-BUSH (docs/cad/SEAR-BUSH.md l.95); LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "MirrorExtLimbClamp": {
    "file": "Components/MirrorExtLimbClamp.SLDPRT",
@@ -1587,27 +1587,27 @@
      1.0
     ]
    ],
-   "read_s": 7.13,
+   "read_s": 9.12,
    "instances": [
     {
      "name": "A. Slider-1/PlateSliderV3_M-2",
      "transform": [
-      -0.98749615,
+      -0.98749613,
       -0.0,
-      -0.15764315,
-      0.15764315,
+      -0.15764326,
+      0.15764326,
       -0.0,
-      -0.98749615,
+      -0.98749613,
       0.0,
       -1.0,
       0.0,
-      11.77046,
+      11.77047,
       -7.16498,
       -25.26588
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-placement"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "M3x4": {
    "file": "Fasteners/M3/M3x4.SLDPRT",
@@ -1783,8 +1783,8 @@
    "volume_mm3": 8125.0475,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -8.31697,
-    -22.48009,
+    -8.31632,
+    -22.47357,
     1.5
    ],
    "box_mm": [
@@ -1838,8 +1838,8 @@
     ],
     [
      1.5,
-     -12.0,
-     27.8867,
+     -12.25,
+     25.3867,
      0.0,
      -0.0,
      -0.0,
@@ -1927,7 +1927,7 @@
      1.0
     ]
    ],
-   "read_s": 6.18,
+   "read_s": 21.67,
    "instances": [
     {
      "name": "A. Slider-1/SliderBody_MidPlate2-1",
@@ -1964,7 +1964,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by PLATE-FIX (docs/handoffs/PLATE-FIX.md l.38-44: plates and arms 6061-T6 -> 7075-T6); bores/boss STOPS-CAD and TRIG-STOCK (docs/cad/STOPS-CAD.md l.15, docs/cad/TRIG-STOCK.md l.17-19); LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "FrontLock": {
    "file": "Components/FrontLock.SLDPRT",
@@ -2178,13 +2178,13 @@
    "file": "Components/SliderBody_MidPlateV2.SLDPRT",
    "config": "Default",
    "material": "7075-T6, Plate (SS)",
-   "mass_g": 35.677775,
-   "volume_mm3": 12696.7167,
+   "mass_g": 35.660802,
+   "volume_mm3": 12690.6767,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -10.71037,
-    127.89751,
-    1.82144
+    -10.71151,
+    127.94848,
+    1.82183
    ],
    "box_mm": [
     [
@@ -2199,15 +2199,6 @@
     ]
    ],
    "cylinders": [
-    [
-     0.9,
-     -21.0394,
-     69.7286,
-     0.0,
-     -0.0,
-     -0.0,
-     1.0
-    ],
     [
      1.0,
      -13.2,
@@ -2237,17 +2228,8 @@
     ],
     [
      1.5,
-     -14.18,
-     33.3867,
-     0.0,
-     -0.0,
-     -0.0,
-     1.0
-    ],
-    [
-     1.5,
-     -12.0,
-     27.8867,
+     -12.25,
+     25.3867,
      0.0,
      -0.0,
      -0.0,
@@ -2362,7 +2344,7 @@
      1.0
     ]
    ],
-   "read_s": 17.27,
+   "read_s": 54.69,
    "instances": [
     {
      "name": "A. Slider-1/SliderBody_MidPlateV2-1",
@@ -2382,7 +2364,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by STOPS-CAD (docs/cad/STOPS-CAD.md l.15, 26: SearSpring Distance56 12.5->9.925 = +2.575 mm; plate stop arcs -> 3 mm holes, nut-stop boss top z 25.4) and TRIG-STOCK bush hole 6.5->6.0 (docs/cad/TRIG-STOCK.md l.17-19); LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "2x2 Oblong Slider@RearPin_D5": {
    "file": "Bearings/2x2 Oblong Slider.SLDPRT",
@@ -2539,8 +2521,8 @@
    "volume_mm3": 7867.4841,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -10.68513,
-    118.31719,
+    -10.68468,
+    118.32168,
     1.00122
    ],
    "box_mm": [
@@ -2594,8 +2576,8 @@
     ],
     [
      1.5,
-     -12.0,
-     27.8867,
+     -12.25,
+     25.3867,
      0.0,
      0.0,
      0.0,
@@ -2701,7 +2683,7 @@
      1.0
     ]
    ],
-   "read_s": 12.05,
+   "read_s": 12.75,
    "instances": [
     {
      "name": "A. Slider-1/SliderBody_OutPlateV2-1",
@@ -2721,7 +2703,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by PLATE-FIX (docs/handoffs/PLATE-FIX.md l.38-44: plates and arms 6061-T6 -> 7075-T6); bores/boss STOPS-CAD and TRIG-STOCK (docs/cad/STOPS-CAD.md l.15, docs/cad/TRIG-STOCK.md l.17-19); LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "4.3x0 Oblong Slider": {
    "file": "Bearings/4.3x0 Oblong Slider.SLDPRT",
@@ -3050,25 +3032,25 @@
   "Sear": {
    "file": "Components/Sear.SLDPRT",
    "config": "Default",
-   "material": "1.7225 (42CrMo4)",
-   "mass_g": 6.93245,
-   "volume_mm3": 888.7757,
-   "density_g_cm3": 7.8,
+   "material": "7075-T6 (SN)",
+   "mass_g": 2.662555,
+   "volume_mm3": 947.5286,
+   "density_g_cm3": 2.81,
    "com_mm": [
-    1.26297,
-    -0.03923,
-    5.21763
+    1.24672,
+    -0.54485,
+    5.27116
    ],
    "box_mm": [
     [
      -6.599,
      -10.2699,
-     0.0
+     -0.18
     ],
     [
      8.4122,
      10.9442,
-     10.5
+     10.68
     ]
    ],
    "cylinders": [
@@ -3077,8 +3059,8 @@
      6.4122,
      8.9442,
      0.0,
-     -0.0,
-     -0.0,
+     0.0,
+     0.0,
      1.0
     ],
     [
@@ -3086,8 +3068,8 @@
      -3.299,
      -5.6006,
      0.0,
-     -0.0,
-     -0.0,
+     0.0,
+     0.0,
      1.0
     ],
     [
@@ -3098,9 +3080,18 @@
      0.0,
      0.0,
      1.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     1.0
     ]
    ],
-   "read_s": 20.8,
+   "read_s": 14.28,
    "instances": [
     {
      "name": "A. Slider-1/Sear-1",
@@ -3120,7 +3111,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by SEAR-BUSH (docs/cad/SEAR-BUSH.md l.21-26, 94-97: sear axle hole Arc25 deleted, roller OD 6->7 x 6, needles 5.8, axle 10.3, M2 washers new, Angle18 sear, Angle4 trigger, Angle3 nut placement only); Sear mass also STOPS-CAD +11.75 %; LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "NutV2": {
    "file": "Components/NutV2.SLDPRT",
@@ -3442,17 +3433,17 @@
      1.0
     ]
    ],
-   "read_s": 6.12,
+   "read_s": 8.57,
    "instances": [
     {
      "name": "A. Slider-1/PlateSliderV3-4",
      "transform": [
-      -0.98749615,
+      -0.98749613,
       -0.0,
-      -0.15764315,
-      0.15764315,
+      -0.15764326,
+      0.15764326,
       -0.0,
-      -0.98749615,
+      -0.98749613,
       0.0,
       -1.0,
       0.0,
@@ -3462,7 +3453,7 @@
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-placement"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "M3x25": {
    "file": "Fasteners/M3/M3x25.SLDPRT",
@@ -3991,7 +3982,7 @@
      1.0
     ]
    ],
-   "read_s": 0.64,
+   "read_s": 0.75,
    "instances": [
     {
      "name": "A. Slider-1/SearRollerAxle-1",
@@ -4006,12 +3997,12 @@
       1.0,
       0.0,
       -202.27282,
-      -0.0,
+      0.0,
       0.96871
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by SEAR-BUSH (docs/cad/SEAR-BUSH.md l.21-26, 94-97: sear axle hole Arc25 deleted, roller OD 6->7 x 6, needles 5.8, axle 10.3, M2 washers new, Angle18 sear, Angle4 trigger, Angle3 nut placement only); Sear mass also STOPS-CAD +11.75 %; LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "SearNeedle": {
    "file": "Components/SearNeedle.SLDPRT",
@@ -4038,7 +4029,7 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 0.35,
+   "read_s": 7.08,
    "instances": [
     {
      "name": "A. Slider-1/SearNeedle-1",
@@ -4052,9 +4043,9 @@
       -0.0,
       1.0,
       -0.0,
-      -203.72085,
+      -201.11504,
       0.0,
-      0.57731
+      1.92242
      ]
     },
     {
@@ -4069,9 +4060,9 @@
       0.0,
       1.0,
       -0.0,
-      -203.13049,
+      -201.99893,
       0.0,
-      -0.2619
+      2.4435
      ]
     },
     {
@@ -4086,9 +4077,9 @@
       0.0,
       1.0,
       -0.0,
-      -202.13881,
+      -203.01098,
       0.0,
-      -0.52529
+      2.27451
      ]
     },
     {
@@ -4103,9 +4094,9 @@
       0.0,
       1.0,
       0.0,
-      -201.20984,
+      -203.67764,
       0.0,
-      -0.08962
+      1.49453
      ]
     },
     {
@@ -4120,9 +4111,9 @@
       0.0,
       1.0,
       0.0,
-      -200.77824,
+      -203.68696,
       0.0,
-      0.84125
+      0.46851
      ]
     },
     {
@@ -4137,9 +4128,9 @@
       -0.0,
       1.0,
       0.0,
-      -201.04598,
+      -203.03459,
       0.0,
-      1.83177
+      -0.32346
      ]
     },
     {
@@ -4154,9 +4145,9 @@
       -0.0,
       1.0,
       0.0,
-      -201.88776,
+      -202.02578,
       0.0,
-      2.41845
+      -0.5108
      ]
     },
     {
@@ -4170,10 +4161,10 @@
       -0.17364818,
       -0.0,
       1.0,
-      -0.0,
-      -202.90972,
       0.0,
-      2.32678
+      -201.13256,
+      0.0,
+      -0.00587
      ]
     },
     {
@@ -4188,13 +4179,13 @@
       -0.0,
       1.0,
       -0.0,
-      -203.63366,
+      -200.77288,
       0.0,
-      1.59966
+      0.95509
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by SEAR-BUSH (docs/cad/SEAR-BUSH.md l.21-26, 94-97: sear axle hole Arc25 deleted, roller OD 6->7 x 6, needles 5.8, axle 10.3, M2 washers new, Angle18 sear, Angle4 trigger, Angle3 nut placement only); Sear mass also STOPS-CAD +11.75 %; LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "SearRoller": {
    "file": "Components/SearRoller.SLDPRT",
@@ -4240,7 +4231,7 @@
      1.0
     ]
    ],
-   "read_s": 4.24,
+   "read_s": 0.57,
    "instances": [
     {
      "name": "A. Slider-1/SearRoller-1",
@@ -4255,12 +4246,12 @@
       1.0,
       0.0,
       -202.27282,
-      -0.0,
+      0.0,
       0.96871
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by SEAR-BUSH (docs/cad/SEAR-BUSH.md l.21-26, 94-97: sear axle hole Arc25 deleted, roller OD 6->7 x 6, needles 5.8, axle 10.3, M2 washers new, Angle18 sear, Angle4 trigger, Angle3 nut placement only); Sear mass also STOPS-CAD +11.75 %; LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "StopPin2x24": {
    "file": "Components/StopPin2x24.SLDPRT",
@@ -4389,29 +4380,29 @@
    "file": "Components/SearSpring.SLDPRT",
    "config": "Default",
    "material": "Alloy Steel",
-   "mass_g": 0.697696,
-   "volume_mm3": 90.6099,
+   "mass_g": 1.266782,
+   "volume_mm3": 164.5172,
    "density_g_cm3": 7.7,
    "com_mm": [
-    -0.20139,
-    -0.04291,
-    -0.13294
+    0.24063,
+    0.06005,
+    -0.22845
    ],
    "box_mm": [
     [
-     -8.5197,
-     -2.4,
-     -2.8003
+     -8.5311,
+     -2.8,
+     -4.2341
     ],
     [
-     6.826,
-     2.4,
-     2.7
+     10.5222,
+     2.8,
+     3.5
     ]
    ],
    "cylinders": [
     [
-     1.5,
+     2.1,
      0.0,
      0.0,
      0.0,
@@ -4420,7 +4411,7 @@
      0.0
     ],
     [
-     2.7,
+     3.5,
      0.0,
      0.0,
      0.0,
@@ -4429,7 +4420,7 @@
      0.0
     ]
    ],
-   "read_s": 0.81,
+   "read_s": 5.08,
    "instances": [
     {
      "name": "A. Slider-1/SearSpring-1",
@@ -4443,13 +4434,13 @@
       0.0,
       0.0,
       1.0,
-      -208.00003,
+      -210.50003,
       2.575,
-      12.0
+      12.25
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by STOPS-CAD (docs/cad/STOPS-CAD.md l.15, 26: SearSpring Distance56 12.5->9.925 = +2.575 mm; plate stop arcs -> 3 mm holes, nut-stop boss top z 25.4) and TRIG-STOCK bush hole 6.5->6.0 (docs/cad/TRIG-STOCK.md l.17-19); LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "EccentricBush": {
    "file": "Components/EccentricBush.SLDPRT",
@@ -4852,8 +4843,8 @@
    "volume_mm3": 7867.4841,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -10.68513,
-    118.31719,
+    -10.68468,
+    118.32168,
     -1.00122
    ],
    "box_mm": [
@@ -4907,8 +4898,8 @@
     ],
     [
      1.5,
-     -12.0,
-     27.8867,
+     -12.25,
+     25.3867,
      0.0,
      -0.0,
      -0.0,
@@ -5014,7 +5005,7 @@
      1.0
     ]
    ],
-   "read_s": 12.81,
+   "read_s": 6.09,
    "instances": [
     {
      "name": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
@@ -5034,19 +5025,19 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by PLATE-FIX (docs/handoffs/PLATE-FIX.md l.38-44: plates and arms 6061-T6 -> 7075-T6); bores/boss STOPS-CAD and TRIG-STOCK (docs/cad/STOPS-CAD.md l.15, docs/cad/TRIG-STOCK.md l.17-19); LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "MirrorSliderBody_MidPlateV2": {
    "file": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
    "config": "Default",
    "material": "7075-T6, Plate (SS)",
-   "mass_g": 35.677775,
-   "volume_mm3": 12696.7167,
+   "mass_g": 35.660802,
+   "volume_mm3": 12690.6767,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -10.71037,
-    127.89751,
-    -1.82144
+    -10.71151,
+    127.94848,
+    -1.82183
    ],
    "box_mm": [
     [
@@ -5061,15 +5052,6 @@
     ]
    ],
    "cylinders": [
-    [
-     0.9,
-     -21.0394,
-     69.7286,
-     0.0,
-     -0.0,
-     -0.0,
-     1.0
-    ],
     [
      1.0,
      -13.2,
@@ -5099,17 +5081,8 @@
     ],
     [
      1.5,
-     -14.18,
-     33.3867,
-     0.0,
-     -0.0,
-     -0.0,
-     1.0
-    ],
-    [
-     1.5,
-     -12.0,
-     27.8867,
+     -12.25,
+     25.3867,
      0.0,
      -0.0,
      -0.0,
@@ -5224,7 +5197,7 @@
      1.0
     ]
    ],
-   "read_s": 88.08,
+   "read_s": 7.46,
    "instances": [
     {
      "name": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
@@ -5244,7 +5217,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by STOPS-CAD (docs/cad/STOPS-CAD.md l.15, 26: SearSpring Distance56 12.5->9.925 = +2.575 mm; plate stop arcs -> 3 mm holes, nut-stop boss top z 25.4) and TRIG-STOCK bush hole 6.5->6.0 (docs/cad/TRIG-STOCK.md l.17-19); LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "M4x30": {
    "file": "Fasteners/M4/M4x30.SLDPRT",
@@ -8926,15 +8899,15 @@
    "dims": {
     "D6@Sketch1": 86.4
    },
-   "read_s": 22.53,
+   "read_s": 10.35,
    "instances": [
     {
      "name": "A. Arm-1/PlateArm-1",
      "transform": [
       0.99251802,
       0.0,
-      -0.1220982,
-      0.1220982,
+      -0.12209821,
+      0.12209821,
       0.0,
       0.99251802,
       0.0,
@@ -8946,7 +8919,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by PLATE-FIX (docs/handoffs/PLATE-FIX.md l.38-44: plates and arms 6061-T6 -> 7075-T6); bores/boss STOPS-CAD and TRIG-STOCK (docs/cad/STOPS-CAD.md l.15, docs/cad/TRIG-STOCK.md l.17-19); LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "PlateArm_ M": {
    "file": "Components/PlateArm_ M.SLDPRT",
@@ -9049,15 +9022,15 @@
    "dims": {
     "D6@Sketch1": null
    },
-   "read_s": 20.66,
+   "read_s": 9.7,
    "instances": [
     {
      "name": "A. Arm-1/PlateArm_ M-1",
      "transform": [
       0.99251802,
       0.0,
-      -0.1220982,
-      0.1220982,
+      -0.12209821,
+      0.12209821,
       0.0,
       0.99251802,
       0.0,
@@ -9069,7 +9042,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by PLATE-FIX (docs/handoffs/PLATE-FIX.md l.38-44: plates and arms 6061-T6 -> 7075-T6); bores/boss STOPS-CAD and TRIG-STOCK (docs/cad/STOPS-CAD.md l.15, docs/cad/TRIG-STOCK.md l.17-19); LIMB-TWIN"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "ArmSpacer": {
    "file": "Components/ArmSpacer.SLDPRT",
@@ -9130,21 +9103,21 @@
      "name": "A. Arm-1/ArmSpacer-1",
      "transform": [
       0.99251802,
-      -0.0,
-      -0.1220982,
-      0.1220982,
+      0.0,
+      -0.12209821,
+      0.12209821,
       0.0,
       0.99251802,
       0.0,
       -1.0,
-      -0.0,
+      0.0,
       -125.40825,
       14.89285,
       22.86511
      ]
     }
    ],
-   "source": "2026-12-14 safesource read, accepted by TWIN-MESH (placement noise: <=0.2 um, <=1.6e-4 rad, rebuild round-off)"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "PlateMidarmV2": {
    "file": "Components/PlateMidarmV2.SLDPRT",
@@ -9220,7 +9193,7 @@
    "dims": {
     "D14@Sketch1": 125.4
    },
-   "read_s": 7.28,
+   "read_s": 3.47,
    "instances": [
     {
      "name": "A. Arm-1/PlateMidarmV2-2",
@@ -9240,7 +9213,7 @@
      ]
     }
    ],
-   "source": "2026-12-14 safesource read, accepted by TWIN-MESH (placement noise: <=0.2 um, <=1.6e-4 rad, rebuild round-off)"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "PlateMidarmV2_M": {
    "file": "Components/PlateMidarmV2_M.SLDPRT",
@@ -9334,7 +9307,7 @@
    "dims": {
     "D14@Sketch1": null
    },
-   "read_s": 8.88,
+   "read_s": 9.79,
    "instances": [
     {
      "name": "A. Arm-1/PlateMidarmV2_M-1",
@@ -9350,11 +9323,11 @@
       0.0,
       -42.13923,
       13.01828,
-      -51.6749
+      -51.67489
      ]
     }
    ],
-   "source": "2026-12-14 safesource read, accepted by TWIN-MESH (placement noise: <=0.2 um, <=1.6e-4 rad, rebuild round-off)"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "LoadCableP_ext": {
    "file": "Components/Strings/LoadCableP_ext.SLDPRT",
@@ -9968,25 +9941,19 @@
      1.5
     ]
    ],
-   "read_s": 0.11,
+   "cylinders": [
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.47,
    "instances": [
-    {
-     "name": "A. Slider-1/StopDowel3x24-1",
-     "transform": [
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0,
-      -202.50003,
-      0.0,
-      14.18
-     ]
-    },
     {
      "name": "A. Slider-1/StopDowel3x24-2",
      "transform": [
@@ -10016,13 +9983,13 @@
       0.0,
       0.0,
       1.0,
-      -208.00003,
+      -210.50003,
       0.0,
-      12.0
+      12.25
      ]
     }
    ],
-   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: STOPS-CAD's new parts, registry copied from run2/STOPS-CAD; STOPS-CAD re-ran the latch rows)"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "SearSpringSpacerA": {
    "file": "Components/SearSpringSpacerA.SLDPRT",
@@ -10048,7 +10015,27 @@
      2.5
     ]
    ],
-   "read_s": 0.11,
+   "cylinders": [
+    [
+     1.55,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.44,
    "instances": [
     {
      "name": "A. Slider-1/SearSpringSpacerA-1",
@@ -10062,13 +10049,13 @@
       0.54694414,
       0.0,
       -0.8371691,
-      -208.00003,
+      -210.50003,
       -5.5,
-      12.0
+      12.25
      ]
     }
    ],
-   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: STOPS-CAD's new parts, registry copied from run2/STOPS-CAD; STOPS-CAD re-ran the latch rows)"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "SearSpringSpacerB": {
    "file": "Components/SearSpringSpacerB.SLDPRT",
@@ -10094,7 +10081,27 @@
      2.5
     ]
    ],
-   "read_s": 0.13,
+   "cylinders": [
+    [
+     1.55,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.43,
    "instances": [
     {
      "name": "A. Slider-1/SearSpringSpacerB-1",
@@ -10108,13 +10115,13 @@
       0.0,
       0.0,
       1.0,
-      -208.00003,
+      -210.50003,
       5.5,
-      12.0
+      12.25
      ]
     }
    ],
-   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: STOPS-CAD's new parts, registry copied from run2/STOPS-CAD; STOPS-CAD re-ran the latch rows)"
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   },
   "NutStopSleeve": {
    "file": "Components/NutStopSleeve.SLDPRT",
@@ -10157,52 +10164,6 @@
       -192.00003,
       -5.3,
       22.4
-     ]
-    }
-   ],
-   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: STOPS-CAD's new parts, registry copied from run2/STOPS-CAD; STOPS-CAD re-ran the latch rows)"
-  },
-  "SearStopSleeve": {
-   "file": "Components/SearStopSleeve.SLDPRT",
-   "config": "Default",
-   "material": "Rubber",
-   "mass_g": 0.220747,
-   "volume_mm3": 220.7474,
-   "density_g_cm3": 1.0,
-   "com_mm": [
-    4.15372,
-    0.49676,
-    0.0
-   ],
-   "box_mm": [
-    [
-     0.0,
-     -2.85,
-     -3.25
-    ],
-    [
-     8.35,
-     3.65,
-     3.25
-    ]
-   ],
-   "read_s": 0.18,
-   "instances": [
-    {
-     "name": "A. Slider-1/SearStopSleeve-1",
-     "transform": [
-      0.0,
-      1.0,
-      -0.0,
-      0.61566148,
-      0.0,
-      0.78801075,
-      0.78801075,
-      -0.0,
-      -0.61566148,
-      -202.50003,
-      -5.5,
-      14.18
      ]
     }
    ],
@@ -10353,7 +10314,99 @@
     }
    ],
    "source": "2026-12-17 limbpath read, accepted by SEAR-BUSH (docs/cad/SEAR-BUSH.md l.21-26, 94-97: sear axle hole Arc25 deleted, roller OD 6->7 x 6, needles 5.8, axle 10.3, M2 washers new, Angle18 sear, Angle4 trigger, Angle3 nut placement only); Sear mass also STOPS-CAD +11.75 %; LIMB-TWIN"
+  },
+  "BackerBar7075": {
+   "file": "Components/BackerBar7075.SLDPRT",
+   "config": "Default",
+   "material": "7075-T6 (SN)",
+   "mass_g": 0.389888,
+   "volume_mm3": 138.75,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    7.4,
+    7.875,
+    5.26333
+   ],
+   "box_mm": [
+    [
+     0.0,
+     6.0,
+     2.8
+    ],
+    [
+     14.8,
+     9.75,
+     7.35
+    ]
+   ],
+   "read_s": 0.21,
+   "instances": [
+    {
+     "name": "A. Slider-1/BackerBar7075-1",
+     "transform": [
+      0.0,
+      -1.0,
+      0.0,
+      -0.64278055,
+      0.0,
+      0.76605037,
+      -0.76605037,
+      -0.0,
+      -0.64278055,
+      -195.43244,
+      7.4,
+      9.59009
+     ]
+    }
+   ],
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
+  },
+  "StopBlock98A": {
+   "file": "Components/StopBlock98A.SLDPRT",
+   "config": "Default",
+   "material": null,
+   "mass_g": 0.122108,
+   "volume_mm3": 122.1075,
+   "density_g_cm3": 1.0,
+   "com_mm": [
+    4.05,
+    8.03165,
+    2.05736
+   ],
+   "box_mm": [
+    [
+     0.0,
+     6.0,
+     0.0
+    ],
+    [
+     8.1,
+     9.75,
+     4.85
+    ]
+   ],
+   "read_s": 0.1,
+   "instances": [
+    {
+     "name": "A. Slider-1/StopBlock98A-1",
+     "transform": [
+      0.0,
+      -1.0,
+      0.0,
+      -0.64278055,
+      0.0,
+      0.76605037,
+      -0.76605037,
+      -0.0,
+      -0.64278055,
+      -195.43244,
+      2.6,
+      9.59009
+     ]
+    }
+   ],
+   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
   }
  },
- "updated": "2026-12-17"
+ "updated": "2026-12-20"
 }

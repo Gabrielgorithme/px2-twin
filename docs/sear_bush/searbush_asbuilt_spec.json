@@ -1,6 +1,6 @@
 {
  "generator": "px2_twin.sims.latch_contact.trigger_v3:generate",
- "name": "SEAR-BUSH as built (CAD 2026-12-16): \u00d87 bush, rigid geometry",
+ "name": "SEAR-BUSH as built (CAD 2026-12-16): Ø7 bush, rigid geometry",
  "pivots_B": {
   "nut": [
    -185.9867,
@@ -6562,5 +6562,17 @@
   "sear_spring_offset_at_latch_Nmm": -14.0,
   "as_built_cad": "data/cad_snapshots/2026-12-16_SEAR-BUSH.json; trigger halves' pocket fitted to profiles_rel_B.trigger (0.0099 mm)",
   "how_to_use": "the latch twin's spec for the as-built sear and trigger (rigid: the 4140 FE offsets and the cheek-fork extra are added per load as bush_twin.spec_path does); rest, close stop and spring as in bush_twin's rows (docs/sear_bush/bush_twin.json)"
+ },
+ "cad_resync_1219": {
+  "read": "CAD-RESYNC-1219 2026-12-20: cad_sync record data/cad_sync/records/2026-12-20_resync1219.json (Gabriel's CAD read-only, after SEAR-CAD 12-19 and SEAR-ASM 12-20)",
+  "geometry_check": "docs/cad/CAD-RESYNC-1219/searbush_reread_2026-12-20.json (docs/sear_bush/reread_check.py on that record): sear pivot (0.0001 mm), sear pose 2.7908 deg, axle hole, roller 7 x 4 x 6.0, nine 1 x 5.8 needles, axle 2 x 10.3, trigger pivot (0.0033) and nut pivot (0.0) match this spec; the latch nose matches it to 0.0008 mm within 1.5 mm of the nut contact (docs/cad/CAD-RESYNC-1219/sear_vs_nut_2026-12-20.json)",
+  "changed_since_this_spec": {
+   "Sear": "SEAR-CAD 12-19: flat stop lug added, 7075-T6 (2.663 g), volume 888.776 -> 947.529 mm3; the latch faces are unchanged",
+   "sear spring": "stock 1.4 mm wire / OD 7 / 3 turns on pin D moved to B(-210.50, 12.25): latch closing offset s -14.0 -> -12.7 .. -10.1 N mm (SEAR-CAD band); the latch twin at both ends moves the pull by <= 0.03 N and the break by <= 0.002 deg (docs/cad/CAD-RESYNC-1219/latch_recheck.json): design to use l2cad_v-0.52_c2.8_s-10.1 (SEAR-CAD)",
+   "sear stop": "SearStopSleeve and its stop dowel left the design (12-19 ~20:55); StopBlock98A (Flexfill 98A) on BackerBar7075 (2.5 mm 7075-T6) stop the sear's flat lug (SEAR-CAD, SEAR-ASM)",
+   "TriggerLeft / TriggerRight": "TRIG-STOCK 12-16 evening: plunger / spring channel widened and TriggerLeft's 4.4 slot in TriggerRight (volumes 3444.882 -> 3399.314, 3352.645 -> 3286.654 mm3); the sear-roller pocket is not among the edited features (docs/cad/TRIG-STOCK.md)",
+   "TriggerSpring, TriggerPlunger, SafetyStopBolt": "TRIG-STOCK's stock versions (DESIGN_LOCK 7, 12-17): this spec holds no value from them"
+  },
+  "label": "measured (CAD read-back); spring offsets assumed (SEAR-CAD band)"
  }
 }

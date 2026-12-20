@@ -40,6 +40,7 @@ ALLOW_STALE = False
 TRIGGER_FACES = "docs/cad/CAD-STALE/trigL_faces_2026-12-19.json"
 ENVELOPE = "docs/cad/CAD-STALE/trigger_zone_envelope_2026-12-19.json"
 SEAR_REST = "docs/cad/CAD-STALE/sear_rest_2026-12-19.json"
+SEAR_VS_NUT = "docs/cad/CAD-RESYNC-1219/sear_vs_nut_2026-12-20.json"   # CAD-RESYNC-1219: SEAR-CAD's sear (12-19)
 OLD = {"trigger": "docs/cad/CAD-D3/trigL_faces_after.json",
        "plates": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
        "sear": "docs/trigger_fix/trigfix_spec.json"}
@@ -162,9 +163,18 @@ def plate_material(historical=False):
 
 
 def sear_vs_nut_B(historical=False):
-    """The sear as the nut sees it (|y| <= 3.33: centre plate with the lock pin, and the nose dowel), rest pose.
-    Still TRIG-FIX's spec (CAD-STALE re-read the whole sear, not its centre plate alone): refused while the Sear is
-    behind it, unless historical=True or ALLOW_STALE."""
+    """The sear as the nut sees it (|y| <= 3.33: the material in the nut's plate, and the nose dowel), rest pose.
+    CAD-RESYNC-1219: read from SEAR-CAD's Sear as saved 12-19 (docs/cad/CAD-RESYNC-1219/sear_vs_nut_2026-12-20.json,
+    holes kept, the Ø3 nose dowel added last); historical=True gives TRIG-FIX's spec outline."""
+    if not historical:
+        d = _load(SEAR_VS_NUT)
+        T = np.array(d["pivot_B"])
+        rings = [Polygon(np.array(r) + T).buffer(0) for r in d["profiles_rel_B"]["sear_vs_nut"]]
+        holes = [Polygon(np.array(r) + T).buffer(0) for r in d.get("interiors_rel_B", [])]
+        body = unary_union(rings[:-1])
+        if holes:
+            body = body.difference(unary_union(holes))
+        return unary_union([body, rings[-1]])
     _load(OLD["sear"], historical)
     T = np.array(PIV["sear"])
     return unary_union([Polygon(np.array(r) + T).buffer(0) for r in SPEC["profiles_rel_B"]["sear_vs_nut"]])

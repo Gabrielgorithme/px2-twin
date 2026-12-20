@@ -1,0 +1,528 @@
+{
+ "task": "CAD-RESYNC-1219",
+ "date": "2026-12-20",
+ "labels": "from CAD (read back, nothing measured)",
+ "old": "data/cad_snapshots/2026-12-01_cam_grooves_hooks.json (raw data/cad_exports/2026-12-01_CAD-11_raw/)",
+ "new_read": "docs/cad/CAD-RESYNC-1219/cad11_reread_2026-12-20/ (cad11_reread.py)",
+ "sources_12-20": {
+  "LeftCam": {
+   "cad": "Components/LeftCam.SLDPRT",
+   "sha256": "d5ce3f0bbc2d3ce933d5387c15fdb64a9a1f4504b3ffc0d59e922d006b6333d2",
+   "sha_unchanged": true,
+   "mtime": "2026-12-14 23:28",
+   "n_features": 78,
+   "n_faces": 238,
+   "volume_mm3": 6240.4473
+  },
+  "PlateSliderV3": {
+   "cad": "Components/PlateSliderV3.SLDPRT",
+   "sha256": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865",
+   "sha_unchanged": true,
+   "mtime": "2026-12-06 20:48",
+   "n_features": 44,
+   "n_faces": 64,
+   "volume_mm3": 959.9656
+  },
+  "PlateSliderV3_M": {
+   "cad": "Components/PlateSliderV3_M.SLDPRT",
+   "sha256": "2ea9d6a4c5b1200493b106a686ed4f07b554432e86d107293d833799de334c7c",
+   "sha_unchanged": true,
+   "mtime": "2026-12-06 20:49",
+   "n_features": 36,
+   "n_faces": 66,
+   "volume_mm3": 913.0306
+  }
+ },
+ "cad_inventory_identical": true,
+ "cam": {
+  "volume_mm3": {
+   "old_12-01": 7099.2373,
+   "new_12-20": 6240.4473
+  },
+  "sketches_old_vs_new": {
+   "Sketch1": "same",
+   "Sketch2": "changed",
+   "Sketch3": "changed",
+   "Sketch9": "changed",
+   "Sketch10": "same",
+   "Sketch14": "same",
+   "Sketch19": "gone",
+   "Sketch11": "same",
+   "Sketch4": "same",
+   "Sketch5": "changed",
+   "Sketch6": "changed",
+   "Sketch7": "gone",
+   "Sketch15": "changed",
+   "Sketch12": "same",
+   "Sketch18": "gone"
+  },
+  "primary_track": {
+   "outline_Sketch1": "same",
+   "sweep_profile_Sketch4": "same",
+   "Cut-Sweep2_faces": {
+    "old": 29,
+    "new": 29,
+    "identical": true
+   },
+   "Fillet4_primary_layer_faces_kept": true,
+   "Sketch1_arcs": [
+    [
+     5.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     7.372,
+     26.5606
+    ],
+    [
+     7.5,
+     0.0,
+     0.0
+    ],
+    [
+     10.0,
+     -22.5068,
+     -0.4394
+    ],
+    [
+     33.0,
+     0.4932,
+     -0.4394
+    ]
+   ],
+   "verdict": "same: the R33 / flat / R6 / straight / R8-hub primary groove (pitch curve, R6 end 132.079 deg, groove end) is the 12-01 geometry; every face of its sweep is identical"
+  },
+  "cable_track": {
+   "outline_Sketch2_arcs": {
+    "old": [
+     [
+      5.0,
+      0.0,
+      0.0
+     ],
+     [
+      5.0,
+      18.7569,
+      -8.808
+     ],
+     [
+      7.5,
+      0.0,
+      0.0
+     ],
+     [
+      8.0,
+      -11.4145,
+      -12.8355
+     ],
+     [
+      28.0,
+      -0.4287,
+      3.8771
+     ]
+    ],
+    "new": [
+     [
+      1.5,
+      3.0598,
+      -12.6455
+     ],
+     [
+      4.0,
+      8.5594,
+      -12.5805
+     ],
+     [
+      5.0,
+      0.0,
+      0.0
+     ],
+     [
+      11.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "Cut-Sweep1": {
+    "old_faces": 51,
+    "new_faces": 0
+   },
+   "Fillet4_faces": {
+    "old": 58,
+    "new": 33,
+    "lost": [
+     [
+      "cyl",
+      1.49,
+      -4.44,
+      6.04
+     ],
+     [
+      "cyl",
+      1.49,
+      4.54,
+      21.34
+     ],
+     [
+      "cyl",
+      1.49,
+      4.72,
+      -12.84
+     ],
+     [
+      "cyl",
+      1.49,
+      4.73,
+      -12.87
+     ],
+     [
+      "cyl",
+      1.49,
+      5.54,
+      -14.68
+     ],
+     [
+      "torus",
+      4.9935,
+      1.49,
+      8.81,
+      18.76,
+      -2.11
+     ],
+     [
+      "torus",
+      4.9935,
+      1.49,
+      8.81,
+      18.76,
+      -2.09
+     ],
+     [
+      "torus",
+      6.44,
+      1.49,
+      16.35,
+      -7.86,
+      2.09
+     ],
+     [
+      "torus",
+      6.44,
+      1.49,
+      16.35,
+      -7.86,
+      2.11
+     ],
+     [
+      "torus",
+      7.4935,
+      1.49,
+      0.0,
+      0.0,
+      -2.11
+     ],
+     [
+      "torus",
+      7.4935,
+      1.49,
+      0.0,
+      0.0,
+      -2.09
+     ],
+     [
+      "torus",
+      7.9935,
+      1.49,
+      12.84,
+      -11.41,
+      -2.11
+     ],
+     [
+      "torus",
+      7.9935,
+      1.49,
+      12.84,
+      -11.41,
+      -2.09
+     ],
+     [
+      "torus",
+      10.0066,
+      1.49,
+      -4.42,
+      -16.93,
+      -2.11
+     ],
+     [
+      "torus",
+      10.0066,
+      1.49,
+      -4.42,
+      -16.93,
+      -2.09
+     ],
+     [
+      "torus",
+      27.9935,
+      1.49,
+      -3.88,
+      -0.43,
+      -2.11
+     ],
+     [
+      "torus",
+      27.9935,
+      1.49,
+      -3.88,
+      -0.43,
+      -2.09
+     ]
+    ]
+   },
+   "verdict": "changed: CAD-A's cam D (12-03) redrew the cable side (R28 / R8 / R5 corner and its sweep are gone; outline R11 / R4 / R1.5); FE-1212 (12-13) and the 12-14 save added the hub-side floor, blend and runout features. The snapshot's cam.cable_track is the pre-cam-D cam"
+  },
+  "solid_features_now": [
+   "Boss-Extrude1",
+   "Boss-Extrude2",
+   "Boss-Extrude7",
+   "Fillet2",
+   "Boss-Extrude8",
+   "Cut-Revolve2",
+   "Cut-Revolve3",
+   "Cut-Sweep2",
+   "Boss-Extrude3",
+   "Cut-Revolve1",
+   "Cut-Extrude3",
+   "Cut-Extrude2",
+   "Fillet10",
+   "Fillet1",
+   "Fillet4",
+   "Fillet_PostRoots",
+   "Boss_FloorCorner_z06",
+   "Cut_FloorDrop_z04",
+   "Fillet_Floor_R05",
+   "Fillet_WinCorner_R075",
+   "Fillet_FillUnder_R04",
+   "Revolve_HubBlend_R4R02",
+   "Cut_BlendTrim",
+   "Fillet_Steps_R02",
+   "Fillet_FloorDrop_R02",
+   "Fillet_StepCorner_R02",
+   "Loft_RunoutA_128_138",
+   "Boss_LedgeFill_45",
+   "Fillet_LedgeFillEnd_R04",
+   "Fillet_FlankWall_R01"
+  ]
+ },
+ "plates": {
+  "PlateSliderV3": {
+   "volume_mm3_new": 959.9656,
+   "volume_mm3_CAD-CARW_12-05": 959.966,
+   "dims_moved_old_new": {
+    "D2@Sketch1@PlateSliderV3.Part": [
+     3.0,
+     5.0
+    ],
+    "D5@Sketch1@PlateSliderV3.Part": [
+     3.5,
+     3.0
+    ],
+    "D10@Sketch1@PlateSliderV3.Part": [
+     0.5,
+     0.4
+    ],
+    "D1@Sketch7@PlateSliderV3.Part": [
+     6.5,
+     2.8
+    ],
+    "D2@Sketch7@PlateSliderV3.Part": [
+     3.0,
+     2.7
+    ],
+    "Tap Drill Dia.@Sketch9@PlateSliderV3.Part": [
+     2.5,
+     2.05
+    ],
+    "Tap Drill Depth@Sketch9@PlateSliderV3.Part": [
+     7.5,
+     6.147885
+    ],
+    "Drill Angle@Sketch9@PlateSliderV3.Part": [
+     2059.48852,
+     118.0
+    ]
+   },
+   "features_added": [
+    "Sketch_CARW_Head",
+    "Boss_CARW_Head",
+    "Sketch_CARW_Tooth",
+    "Boss_CARW_Tooth",
+    "Fillet_CARW_StringRound",
+    "Fillet_CARW_ToothRoot",
+    "Fillet_CARW_ToothFront",
+    "Fillet_CARW_ChannelEdgeBreak",
+    "M2.5 Tapped Hole1",
+    "Fillet_NotchOuterEdge",
+    "Fillet6",
+    "Fillet7",
+    "Chamfer1",
+    "Fillet8"
+   ]
+  },
+  "PlateSliderV3_M": {
+   "volume_mm3": {
+    "old_12-01": 651.2192,
+    "new_12-20": 913.0306
+   },
+   "dims_moved_old_new": {
+    "D2@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part": [
+     3.0,
+     5.0
+    ],
+    "D5@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part": [
+     3.5,
+     3.0
+    ],
+    "D10@Sketch1-PlateSliderV3_M@PlateSliderV3_M.Part": [
+     0.5,
+     0.4
+    ],
+    "D2@Sketch7-PlateSliderV3_M@PlateSliderV3_M.Part": [
+     3.0,
+     2.7
+    ],
+    "D1@Sketch4@PlateSliderV3_M.Part": [
+     3.0,
+     2.7
+    ]
+   }
+  },
+  "hook_channel_arcs_R1.5_unchanged": true,
+  "Sketch1_arcs": {
+   "old": [
+    [
+     0.8203,
+     -13.1149,
+     13.1069
+    ],
+    [
+     1.5,
+     -11.7511,
+     11.2298
+    ],
+    [
+     1.5,
+     -10.5223,
+     9.5385
+    ],
+    [
+     1.5,
+     0.0,
+     -6.11
+    ],
+    [
+     1.5,
+     0.0,
+     6.11
+    ]
+   ],
+   "new": [
+    [
+     0.8203,
+     -13.1149,
+     13.1069
+    ],
+    [
+     1.0,
+     4.5,
+     -2.6114
+    ],
+    [
+     1.1,
+     -3.7222,
+     -1.662
+    ],
+    [
+     1.5,
+     -11.7511,
+     11.2297
+    ],
+    [
+     1.5,
+     -10.5223,
+     9.5385
+    ],
+    [
+     1.5,
+     0.0,
+     6.11
+    ],
+    [
+     1.5,
+     13.2121,
+     12.5029
+    ],
+    [
+     1.8,
+     1.1819,
+     16.0136
+    ],
+    [
+     2.5,
+     0.0,
+     -6.11
+    ],
+    [
+     3.0,
+     -5.181,
+     17.9399
+    ],
+    [
+     4.0,
+     13.2121,
+     12.5029
+    ],
+    [
+     4.2,
+     -6.5763,
+     1.8171
+    ],
+    [
+     4.7,
+     0.0,
+     -6.11
+    ]
+   ]
+  },
+  "edges_where_the_cord_can_turn": {
+   "Fillet_NotchOuterEdge": [
+    [
+     "D1@Fillet_NotchOuterEdge@PlateSliderV3.Part",
+     1.5
+    ]
+   ],
+   "Fillet_CARW_StringRound": [
+    [
+     "D1@Fillet_CARW_StringRound@PlateSliderV3.Part",
+     1.5
+    ]
+   ],
+   "Fillet_CARW_ChannelEdgeBreak": [
+    [
+     "D1@Fillet_CARW_ChannelEdgeBreak@PlateSliderV3.Part",
+     0.3
+    ]
+   ]
+  },
+  "verdict": "changed (CAD-CARW 12-05, saved 12-06): the 1.9 mm hook plate became CAR-W's 6.1 mm plate (lane |y| 8.1-10 with a string window, head |y| 3.9-8.1, tooth |y| 3.9-5.9 with the R1.5 string round, R0.3 channel edge breaks); the lane's notch outer edge now carries an R1.5 round (Fillet_NotchOuterEdge), not CAD-11's sharp 90 deg edge. The hook channel itself (R1.5 arcs, D14 1.5 / D15 3.0) is where CAD-11 read it. V3 volume equals CAD-CARW's 12-05 read"
+ },
+ "readers": {
+  "px2_twin/core/string_seat.py (hooks)": "pinned on purpose: STR-HAND decision 3 keeps the build's draw on STR-SEAT's |y| 10 sharp-edge seat (conservative, +8 % rear-stop force: 387.4 vs 358.5 N on the teeth as built); the teeth as built come from the 12-07 mesh (core/string_handover.py TEETH), which is today's plate (V3 volume = CAD-CARW's). Moving the draw onto the teeth is its own task (STR-HAND ideas)",
+  "px2_twin/sims/string_opt/buildable.py (cam.primary_track R6 end)": "current: the primary track is identical (R6 end 132.079 deg unchanged)",
+  "px2_twin/sims/string_opt/cad_grooves.py (primary + cable)": "primary current; the cable track is the pre-cam-D cam, the frozen-cam comparison this study was written for (p2_pick_strbal keeps the frozen cam)",
+  "px2_twin/sims/carriage_statics/plate_notch_geom.py, rear_stop_study.py, core/validation.py": "STR-16's study of the pre-CAR-W 1.9 mm 6061 hook plate (with the CAD-09 raw read of the same 12-01 plate); CAR-W's own studies (docs/carriage/CAR-W/) size today's plate"
+ }
+}

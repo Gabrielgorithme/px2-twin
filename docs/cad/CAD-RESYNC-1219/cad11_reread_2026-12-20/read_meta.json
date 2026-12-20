@@ -1,0 +1,30 @@
+{
+ "LeftCam": {
+  "cad": "Components/LeftCam.SLDPRT",
+  "sha256": "d5ce3f0bbc2d3ce933d5387c15fdb64a9a1f4504b3ffc0d59e922d006b6333d2",
+  "sha_unchanged": true,
+  "mtime": "2026-12-14 23:28",
+  "n_features": 78,
+  "n_faces": 238,
+  "volume_mm3": 6240.4473
+ },
+ "PlateSliderV3": {
+  "cad": "Components/PlateSliderV3.SLDPRT",
+  "sha256": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865",
+  "sha_unchanged": true,
+  "mtime": "2026-12-06 20:48",
+  "n_features": 44,
+  "n_faces": 64,
+  "volume_mm3": 959.9656
+ },
+ "PlateSliderV3_M": {
+  "cad": "Components/PlateSliderV3_M.SLDPRT",
+  "sha256": "2ea9d6a4c5b1200493b106a686ed4f07b554432e86d107293d833799de334c7c",
+  "sha_unchanged": true,
+  "mtime": "2026-12-06 20:49",
+  "n_features": 36,
+  "n_faces": 66,
+  "volume_mm3": 913.0306
+ },
+ "cad_inventory_identical": true
+}
