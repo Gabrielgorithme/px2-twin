@@ -1,0 +1,1306 @@
+{
+ "task": "SEAR-BACKER",
+ "date": "2026-12-20",
+ "label": "measured in CAD (read back from disk after save); swing distances exact B-rep (IModelDoc2.ClosestDistance) with Sear-1 rotated in memory about the pivot B(-195.433, 9.590), never saved",
+ "approval": "Gabriel 12-20 ~09:05 'Steel bar + new slot (Recommended)' and 12-20 ~10:40 'Shorten both, centred (Recommended)' (run2/lock/7_order_and_later.md); 12-20 ~11:00 'Centre it, 0.175 each side (Recommended)' (his answer to this task's leg card, relayed by the coordinator)",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_archive/SEAR-BACKER_before_2026-12-20.zip",
+  "zip_sha256": "bb057fe7a4587d6b72365f02fd927e755d863a27cf4859e1f5a20c4fc8de59b4",
+  "zip_spacers": "C:/Users/gabri/OneDrive/PX2/_archive/SEAR-BACKER_before_2026-12-20_spacers.zip",
+  "zip_spacers_sha256": "6807f4c2f456205e3cdb68c536664498661e92b15acc1d6572e49520aead0d15",
+  "zip_round2_A_Slider": "C:/Users/gabri/OneDrive/PX2/_archive/SEAR-BACKER_before_2026-12-20_round2_A_Slider.zip",
+  "zip_round2_A_Slider_sha256": "bbd90b340e09275bc2ce878faf9fc54eb3590c580a4778887349a41b3afe87e2"
+ },
+ "inventory": {
+  "files_before": 209,
+  "files_after": 210,
+  "identical": 203,
+  "changed_or_added": {
+   "Assemblies/A. Slider.SLDASM": {
+    "before_sha256": "e5e543141b3ff2945c4c32d0c571d880c442df76ef38645f1584109b75902401",
+    "after_sha256": "32918285c176cb9c5623de228f6268f25049b019db9d410d2f4ddbe9e80ecffe",
+    "size": [
+     1065142,
+     1101385
+    ]
+   },
+   "Components/BackerFlatHSS2x4.SLDPRT": {
+    "before_sha256": null,
+    "after_sha256": "6793c861d2d1f446369c2e719f7c39188cdcb4f12b4de693e3667cb2fdb74be7",
+    "size": [
+     null,
+     50863
+    ]
+   },
+   "Components/MirrorSliderBody_MidPlateV2.SLDPRT": {
+    "before_sha256": "706d0e48eeef5aeee669ec2123274cea5881b58bdec03492f4f1fdfc213c67e5",
+    "after_sha256": "7e1ee89a4dfedcdebc848d1589c3978251809182a220ecbd850e90e1fc1a59c7",
+    "size": [
+     268272,
+     270455
+    ]
+   },
+   "Components/SearSpringSpacerA.SLDPRT": {
+    "before_sha256": "4856af7bce0f48d8f93a40cc27a91cdd671ff3cc912a11b9996c580a40f5150f",
+    "after_sha256": "540c60c025191b47b0612272a924f7a7ec8c4671d6b09c912602a526ed7628da",
+    "size": [
+     65770,
+     66434
+    ]
+   },
+   "Components/SearSpringSpacerB.SLDPRT": {
+    "before_sha256": "65a3bc92c5da3e6502af2b22460fd1d76f6a3d369e6180e9403e1c9c25c41797",
+    "after_sha256": "7a7520fdc23056c09683d6f139e5650b972ed017c82b6eb955574faa9dde0f92",
+    "size": [
+     63421,
+     64833
+    ]
+   },
+   "Components/SliderBody_MidPlateV2.SLDPRT": {
+    "before_sha256": "ab19a5b4f477921518109b75924aafce21d1a8d74424f6dfb34e2762de93bb0c",
+    "after_sha256": "a0e1f392c5ce0ba68bc23ed3e99233b23d92f303c429c699e31b19ce5a5042d9",
+    "size": [
+     396827,
+     420562
+    ]
+   },
+   "Components/StopBlock98A.SLDPRT": {
+    "before_sha256": "470d636e969b1421dd0775f5d0736816d2ecbcceed04a4ab74988bfd93002bf0",
+    "after_sha256": "36ad6015fae06df60594ebb33fcfd0e8ff7e7c438dbcbbddf79ff90b5b467298",
+    "size": [
+     70599,
+     57855
+    ]
+   }
+  }
+ },
+ "read_before": {
+  "all_209_files_sha256_equal_to": "docs/cad/CAD-RESYNC-1219/cad_inventory_2026-12-20.json (the read SEAR-MARGIN used; A. Slider and BackerBar7075 = SEAR-ASM after)",
+  "sketch19_old_slot_B": [
+   [
+    -201.328,
+    12.41
+   ],
+   [
+    -203.337,
+    10.725
+   ],
+   [
+    -206.629,
+    11.586
+   ],
+   [
+    -206.893,
+    11.728
+   ],
+   [
+    -207.039,
+    12.644
+   ],
+   [
+    -205.035,
+    14.326
+   ],
+   [
+    -204.887,
+    13.399
+   ],
+   [
+    -204.677,
+    13.287
+   ]
+  ],
+  "old_slot_vs_SEAR-MARGIN_bar_plus_0.05_hausdorff_mm": 0.0008,
+  "bar_sketch_fit_to_SEAR-MARGIN_OLD_CAD_max_err_mm": 0.0005,
+  "A_Slider": "BackerBar7075-1 and StopBlock98A-1 transforms as SEAR-ASM (origin sear pivot, Lock1 to SliderBody_MidPlateV2-1, Lock2 bar-block); What's Wrong empty"
+ },
+ "edits": [
+  "SliderBody_MidPlateV2 Sketch19: 8-sided slot -> 4.05 x 2.05 rectangle + four r 0.75 reliefs centred on its corners; fully defined (D2 r0.75 + equal, D5/D12 seat corner from pin D 0.573/3.722, D19 4.05 and D20 2.05 between parallel sides, D21 14.66 deg to a vertical construction line = 165.34 deg in B); volume 12690.677 -> 12683.646 mm3",
+  "MirrorSliderBody_MidPlateV2: derived mirror (MirrorStock), rebuilt, same volume 12683.646",
+  "Components/BackerFlatHSS2x4.SLDPRT new (copy of BackerBar7075 frame/extrude): rectangle 4.0 x 2.0, 14.8 long, seat corner B(-206.778, 11.677), AISI Type A2 Tool Steel (SW library entry for mass), Description 'Bought HSS flat ... (replaces BackerBar7075)'; 118.4 mm3, 0.931 g",
+  "StopBlock98A Sketch1: 15-step back (Line17..31) -> one flat line (6.0, 2.8477)-(9.75, 5.5069) on the bar's front face; front face, sides and place unchanged; 122.108 -> 126.885 mm3",
+  "A. Slider: BackerBar7075-1 -> BackerFlatHSS2x4-1 (ReplaceComponents2, mates re-attached: Lock1, Lock2), same transform; BackerBar7075.SLDPRT kept unused"
+ ],
+ "read_back": {
+  "slot_corners_B_and_relief_dia": [
+   [
+    -206.778,
+    11.677,
+    1.5
+   ],
+   [
+    -202.8598,
+    10.652,
+    1.5
+   ],
+   [
+    -202.341,
+    12.6353,
+    1.5
+   ],
+   [
+    -206.2592,
+    13.6603,
+    1.5
+   ]
+  ],
+  "slot_corner_error_vs_spec_mm": 0.0004,
+  "sketch19": "fully defined",
+  "bar": {
+   "size_mm": [
+    2.0,
+    4.0,
+    14.8
+   ],
+   "volume_mm3": 118.4,
+   "mass_g_A2_7860": 0.931,
+   "mass_g_HSS_M2_8160_assumed": 0.966
+  },
+  "block_back_line_sketch": [
+   [
+    9.75,
+    5.5069
+   ],
+   [
+    6.0,
+    2.8477
+   ]
+  ],
+  "block_volume_mm3": 126.885,
+  "all_parts_whats_wrong": [],
+  "asm_mates": 156,
+  "asm_mate_errors": 0,
+  "asm_whats_wrong": []
+ },
+ "interference_latched_mm3": {
+  "BackerFlatHSS2x4-1/StopBlock98A-1": 0.0,
+  "Sear-1/BackerFlatHSS2x4-1": 0.0,
+  "Sear-1/StopBlock98A-1": 0.0,
+  "BackerFlatHSS2x4-1/SliderBody_MidPlateV2-1": 0.0,
+  "BackerFlatHSS2x4-1/MirrorSliderBody_MidPlateV2-2": 0.0,
+  "BackerFlatHSS2x4-1/SearSpring-1": 0.0,
+  "StopBlock98A-1/SliderBody_MidPlateV2-1": 0.0,
+  "StopBlock98A-1/MirrorSliderBody_MidPlateV2-2": 0.0,
+  "BackerFlatHSS2x4-1/SliderBody_MidPlate2-1": 0.0,
+  "BackerFlatHSS2x4-1/SliderBody_MidPlate2-2": 0.0,
+  "Sear-1/SearSpring-1": 0.4108,
+  "SearSpring-1/SearSpringSpacerA-1": 0.0,
+  "SearSpring-1/SearSpringSpacerB-1": 0.0,
+  "SearSpring-1/StopDowel3x24-4": 0.0,
+  "StopBlock98A-1/SearSpring-1": 0.0
+ },
+ "clearance_latched_mm": {
+  "sear_to_bar": 0.947,
+  "sear_to_block": 0.9,
+  "bar_to_SliderBody_MidPlate2_faces": [
+   0.1,
+   0.1
+  ],
+  "bar_seat_on_MidPlateV2": 0.0,
+  "bar_to_coil_2D_centred": 0.266,
+  "bar_to_drawn_S1_leg_2D": 0.0435,
+  "bar_to_pinD_dowel": 2.266,
+  "bar_to_spacers": 1.266,
+  "block_to_spring": 1.2545
+ },
+ "swing_deg": [
+  {
+   "deg": 5,
+   "bar": 1.0163,
+   "bar_at": [
+    -201.461,
+    5.25,
+    12.177
+   ],
+   "block": 0.712,
+   "block_at": [
+    -201.385,
+    2.6,
+    11.649
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.405,
+    5.43,
+    9.997
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.46,
+    -5.43,
+    9.183
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -200.131,
+    5.25,
+    9.395
+   ]
+  },
+  {
+   "deg": 4.8,
+   "bar": 1.0129,
+   "bar_at": [
+    -201.468,
+    5.25,
+    12.164
+   ],
+   "block": 0.7317,
+   "block_at": [
+    -201.377,
+    2.6,
+    11.63
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.406,
+    5.43,
+    9.986
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.459,
+    -5.43,
+    9.194
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -200.13,
+    5.25,
+    9.394
+   ]
+  },
+  {
+   "deg": 4,
+   "bar": 0.9999,
+   "bar_at": [
+    -201.496,
+    5.25,
+    12.11
+   ],
+   "block": 0.8096,
+   "block_at": [
+    -201.341,
+    2.6,
+    11.557
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.411,
+    5.43,
+    9.945
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.453,
+    -5.43,
+    9.235
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -200.127,
+    5.25,
+    9.393
+   ]
+  },
+  {
+   "deg": 3,
+   "bar": 0.9847,
+   "bar_at": [
+    -201.529,
+    5.25,
+    12.043
+   ],
+   "block": 0.9,
+   "block_at": [
+    -200.708,
+    3.5,
+    13.282
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.417,
+    5.43,
+    9.893
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.448,
+    -5.43,
+    9.287
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": 2,
+   "bar": 0.9709,
+   "bar_at": [
+    -201.561,
+    5.25,
+    11.975
+   ],
+   "block": 0.9,
+   "block_at": [
+    -200.772,
+    3.5,
+    13.19
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.422,
+    5.43,
+    9.841
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.443,
+    -5.43,
+    9.34
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -200.118,
+    5.25,
+    9.39
+   ]
+  },
+  {
+   "deg": 1,
+   "bar": 0.9583,
+   "bar_at": [
+    -201.592,
+    5.25,
+    11.907
+   ],
+   "block": 0.9,
+   "block_at": [
+    -200.834,
+    3.5,
+    13.096
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.426,
+    5.43,
+    9.788
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.439,
+    -5.43,
+    9.392
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -200.113,
+    5.25,
+    9.389
+   ]
+  },
+  {
+   "deg": 0,
+   "bar": 0.947,
+   "bar_at": [
+    -201.622,
+    5.25,
+    11.838
+   ],
+   "block": 0.9,
+   "block_at": [
+    -200.894,
+    3.5,
+    13.001
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.429,
+    5.43,
+    9.736
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.436,
+    -5.43,
+    9.444
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -200.109,
+    5.25,
+    9.387
+   ]
+  },
+  {
+   "deg": -1,
+   "bar": 0.9371,
+   "bar_at": [
+    -201.65,
+    5.25,
+    11.768
+   ],
+   "block": 0.9,
+   "block_at": [
+    -200.953,
+    3.5,
+    12.905
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.431,
+    5.43,
+    9.684
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.434,
+    -5.43,
+    9.496
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -2,
+   "bar": 0.9284,
+   "bar_at": [
+    -201.677,
+    5.25,
+    11.699
+   ],
+   "block": 0.9,
+   "block_at": [
+    -201.01,
+    3.5,
+    12.808
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.432,
+    5.43,
+    9.632
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.433,
+    -5.43,
+    9.549
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -3,
+   "bar": 0.921,
+   "bar_at": [
+    -201.703,
+    3.5,
+    11.628
+   ],
+   "block": 0.9,
+   "block_at": [
+    -201.065,
+    3.5,
+    12.711
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.432,
+    5.43,
+    9.579
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.432,
+    -5.43,
+    9.601
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -4,
+   "bar": 0.915,
+   "bar_at": [
+    -201.728,
+    3.5,
+    11.557
+   ],
+   "block": 0.9003,
+   "block_at": [
+    -200.981,
+    3.5,
+    12.737
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.432,
+    5.43,
+    9.527
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.433,
+    -5.43,
+    9.653
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -5,
+   "bar": 0.9102,
+   "bar_at": [
+    -201.752,
+    3.5,
+    11.486
+   ],
+   "block": 0.9021,
+   "block_at": [
+    -201.005,
+    3.5,
+    12.666
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.43,
+    5.43,
+    9.475
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.434,
+    -5.43,
+    9.706
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -10,
+   "bar": 0.9061,
+   "bar_at": [
+    -201.851,
+    5.25,
+    11.124
+   ],
+   "block": 0.9411,
+   "block_at": [
+    -201.104,
+    3.5,
+    12.304
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.409,
+    5.43,
+    9.214
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.456,
+    -5.43,
+    9.967
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -15,
+   "bar": 0.9346,
+   "bar_at": [
+    -201.918,
+    5.25,
+    10.755
+   ],
+   "block": 1.0369,
+   "block_at": [
+    -201.145,
+    3.5,
+    11.957
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.364,
+    5.43,
+    8.956
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.5,
+    -5.43,
+    10.225
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -200.424,
+    5.25,
+    8.016
+   ]
+  },
+  {
+   "deg": -20,
+   "bar": 0.9958,
+   "bar_at": [
+    -201.947,
+    5.25,
+    10.403
+   ],
+   "block": 1.2001,
+   "block_at": [
+    -201.023,
+    3.5,
+    11.7
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.298,
+    5.43,
+    8.703
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.567,
+    -5.43,
+    10.478
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -25,
+   "bar": 1.1116,
+   "bar_at": [
+    -201.872,
+    5.25,
+    10.261
+   ],
+   "block": 0.8763,
+   "block_at": [
+    -198.531,
+    -1.45,
+    14.626
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.21,
+    5.43,
+    8.456
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.655,
+    -5.43,
+    10.724
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -30,
+   "bar": 1.292,
+   "bar_at": [
+    -201.753,
+    5.25,
+    10.084
+   ],
+   "block": 0.3559,
+   "block_at": [
+    -199.003,
+    0.15,
+    14.399
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.1,
+    5.43,
+    8.219
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.764,
+    -5.43,
+    10.962
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -31,
+   "bar": 1.3349,
+   "bar_at": [
+    -201.725,
+    5.25,
+    10.045
+   ],
+   "block": 0.2514,
+   "block_at": [
+    -199.089,
+    -1.818,
+    14.34
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.076,
+    5.43,
+    8.172
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.789,
+    -5.43,
+    11.009
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -32,
+   "bar": 1.3799,
+   "bar_at": [
+    -201.696,
+    5.25,
+    10.004
+   ],
+   "block": 0.1467,
+   "block_at": [
+    -199.174,
+    -1.911,
+    14.278
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.051,
+    5.43,
+    8.126
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.814,
+    -5.43,
+    11.054
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -33,
+   "bar": 1.4269,
+   "bar_at": [
+    -201.666,
+    5.25,
+    9.962
+   ],
+   "block": 0.042,
+   "block_at": [
+    -199.256,
+    -2.002,
+    14.213
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.025,
+    5.43,
+    8.081
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.84,
+    -5.43,
+    11.1
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -33.4,
+   "bar": 1.4462,
+   "bar_at": [
+    -201.653,
+    5.25,
+    9.944
+   ],
+   "block": 0.0001,
+   "block_at": [
+    -199.289,
+    -2.037,
+    14.186
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -198.014,
+    5.43,
+    8.063
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.85,
+    -5.43,
+    11.118
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -34,
+   "bar": 1.4758,
+   "bar_at": [
+    -201.634,
+    5.25,
+    9.918
+   ],
+   "block": 0.0,
+   "block_at": [
+    -199.337,
+    0.0,
+    14.146
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -197.998,
+    5.43,
+    8.036
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.867,
+    -5.43,
+    11.145
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -35,
+   "bar": 1.5265,
+   "bar_at": [
+    -201.602,
+    5.25,
+    9.873
+   ],
+   "block": 0.0,
+   "block_at": [
+    -199.417,
+    0.0,
+    14.079
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -197.971,
+    5.43,
+    7.991
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.894,
+    -5.43,
+    11.19
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -36,
+   "bar": 1.5789,
+   "bar_at": [
+    -201.569,
+    5.25,
+    9.827
+   ],
+   "block": 0.0,
+   "block_at": [
+    -199.497,
+    0.0,
+    14.011
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -197.942,
+    5.43,
+    7.947
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -192.922,
+    -5.43,
+    11.234
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -200.424,
+    5.25,
+    8.016
+   ]
+  },
+  {
+   "deg": -40,
+   "bar": 1.8043,
+   "bar_at": [
+    -201.427,
+    5.25,
+    9.633
+   ],
+   "block": 0.0,
+   "block_at": [
+    -199.82,
+    0.15,
+    13.74
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -197.822,
+    5.43,
+    7.776
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -193.043,
+    -5.43,
+    11.405
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -45,
+   "bar": 1.971,
+   "bar_at": [
+    -201.177,
+    -1.754,
+    14.144
+   ],
+   "block": 0.0,
+   "block_at": [
+    -200.232,
+    0.15,
+    13.395
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -197.655,
+    5.43,
+    7.575
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -193.21,
+    -5.43,
+    11.606
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -199.977,
+    5.25,
+    9.343
+   ]
+  },
+  {
+   "deg": -50,
+   "bar": 1.3246,
+   "bar_at": [
+    -201.672,
+    -1.52,
+    13.705
+   ],
+   "block": 0.0,
+   "block_at": [
+    -200.659,
+    0.15,
+    13.037
+   ],
+   "midplateV2": 0.07,
+   "midplateV2_at": [
+    -197.471,
+    5.43,
+    7.389
+   ],
+   "mirror_midplateV2": 0.07,
+   "mirror_midplateV2_at": [
+    -193.395,
+    -5.43,
+    11.792
+   ],
+   "spring": 0.0,
+   "spring_at": [
+    -200.649,
+    3.975,
+    9.455
+   ]
+  }
+ ],
+ "amendment_5a": {
+  "cheek_p_y_at_leg_mm": [
+   3.5,
+   5.25
+  ],
+  "leg_width_y_mm": 1.4,
+  "Distance56_mm": {
+   "today": 9.925,
+   "approved": 10.125
+  },
+  "coil_y_today": [
+   -0.225,
+   5.375
+  ],
+  "S1_leg_y_today": [
+   3.975,
+   5.375
+  ],
+  "best_possible_centred_mm": [
+   0.175,
+   0.175
+  ],
+  "rule_mm": 0.2,
+  "approved_10_40_check": {
+   "leg_to_cheek_sides_mm": [
+    0.275,
+    0.075
+   ],
+   "S1_leg_y": [
+    3.775,
+    5.175
+   ],
+   "coil_y": [
+    -0.425,
+    5.175
+   ],
+   "result": "fails the 0.2 rule on the outer side: not saved"
+  },
+  "applied_centred_11_00": {
+   "SearSpringSpacerA_Tube_D1_mm": [
+    5.675,
+    4.975
+   ],
+   "SearSpringSpacerB_Tube_D1_mm": [
+    0.525,
+    0.425
+   ],
+   "Distance56_mm": [
+    9.925,
+    10.225
+   ],
+   "spacerA_y": [
+    -5.5,
+    -0.525
+   ],
+   "spacerB_y": [
+    5.075,
+    5.5
+   ],
+   "coil_y": [
+    -0.525,
+    5.075
+   ],
+   "S1_leg_y": [
+    3.675,
+    5.075
+   ],
+   "leg_to_cheek_sides_mm": [
+    0.175,
+    0.175
+   ],
+   "leg_to_cheek_sides_over_swing_deg": [
+    {
+     "deg": 5,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": 4.8,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": 2,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": 0,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -5,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -10,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -20,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -30,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -33.4,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -40,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -45,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    },
+    {
+     "deg": -50,
+     "cheek_y": [
+      3.5,
+      5.25
+     ],
+     "inner_mm": 0.175,
+     "outer_mm": 0.175
+    }
+   ],
+   "interference_mm3": {
+    "spring/spacerA": 0.0,
+    "spring/spacerB": 0.0,
+    "spring/sear (S1 leg preload contact)": 0.4108,
+    "spring/pinD": 0.0,
+    "spring/bar": 0.0,
+    "spacerB/MidPlateV2": 0.0,
+    "spacerA/mirror MidPlateV2": 0.0
+   },
+   "volumes_mm3": {
+    "SearSpringSpacerA": [
+     68.595,
+     60.134
+    ],
+    "SearSpringSpacerB": [
+     6.346,
+     5.137
+    ]
+   },
+   "moved": "only SearSpring-1, 0.300 mm along y",
+   "mates": 156,
+   "mate_errors": 0,
+   "whats_wrong": [],
+   "read_back_from_disk": "spacer Tube depths 4.975 / 0.425, Distance56 10.225, coil y -0.525..5.075, leg 3.675..5.075"
+  }
+ }
+}
