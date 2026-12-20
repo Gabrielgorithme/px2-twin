@@ -1,0 +1,146 @@
+{
+ "SliderBody_MidPlate2": {
+  "cad": "Components/SliderBody_MidPlate2.SLDPRT",
+  "sha256": "075964e105999b384c1d8dd4f23d8cbcac406187519f638c86aa2bf372c03e17",
+  "mass_props": {
+   "mass_g": 22.831384,
+   "volume_mm3": 8125.0475,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -8.31632,
+    -22.47357,
+    1.5
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Cut-RearStopBossRelief",
+    "volume_mm3": 8125.0475
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w1\\scratch\\resync2\\steps\\SliderBody_MidPlate2.step",
+  "step_ok": true,
+  "step_sha256": "6943d3d6134ce361056ca5ddfc7d7e494313882daabed31a74e278ce3740248d"
+ },
+ "SliderBody_OutPlateV2": {
+  "cad": "Components/SliderBody_OutPlateV2.SLDPRT",
+  "sha256": "251704561b55c373d37b77767e6fb2d4ef9cca70f41d2b6c02a7d9b6785e47b5",
+  "mass_props": {
+   "mass_g": 22.107631,
+   "volume_mm3": 7867.4841,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -10.68468,
+    118.32168,
+    1.00122
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Fillet7",
+    "volume_mm3": 7867.4841
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w1\\scratch\\resync2\\steps\\SliderBody_OutPlateV2.step",
+  "step_ok": true,
+  "step_sha256": "054334d7122e277858c68a23e85f306a07154866f10352545b164cfac5f61bc4"
+ },
+ "Tensioner": {
+  "cad": "Components/Tensioner.SLDPRT",
+  "sha256": "c86d93defaced891b35fd52d4d7ac66c48df14e58397eb171a573972e2f520ed",
+  "mass_props": {
+   "mass_g": 55.561546,
+   "volume_mm3": 19772.792,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    35.04041,
+    -6.50753,
+    3e-05
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Chamfer1",
+    "volume_mm3": 19772.792
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w1\\scratch\\resync2\\steps\\Tensioner.step",
+  "step_ok": true,
+  "step_sha256": "557a90a2deda719c6601c73d30a5990cedf003dbbf2b6e345e4b5bc2715ad5f4"
+ },
+ "TriggerLeft": {
+  "cad": "Components/TriggerLeft.SLDPRT",
+  "sha256": "5c3d7d5da92efa4644dee5b67ee52f2047bbc8720f1e546263ecd5fd6e8ece85",
+  "mass_props": {
+   "mass_g": 9.552073,
+   "volume_mm3": 3399.3142,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -1.61764,
+    16.68186,
+    -2.73461
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Safety keyhole",
+    "volume_mm3": 3399.3142
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w1\\scratch\\resync2\\steps\\TriggerLeft.step",
+  "step_ok": true,
+  "step_sha256": "cd657a1274d661e5893ccc60546107c656b59c9d8f6c72b54234d5b489de771c"
+ },
+ "TriggerRight": {
+  "cad": "Components/TriggerRight.SLDPRT",
+  "sha256": "db2387165e2078f65486149b9eba1f6391ed0dc98a8c99f1e0179ddaf6502b17",
+  "mass_props": {
+   "mass_g": 9.235498,
+   "volume_mm3": 3286.6539,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -1.48201,
+    16.07564,
+    -7.75097
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Mirror1",
+    "volume_mm3": 3286.6539
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w1\\scratch\\resync2\\steps\\TriggerRight.step",
+  "step_ok": true,
+  "step_sha256": "a371dc18a7c9298544cbc799865513a81540b404c003b61615279e34d90f74fa"
+ },
+ "Sear": {
+  "cad": "Components/Sear.SLDPRT",
+  "sha256": "65772b22c50f00ea96f57ad64777df8937b23209e0c120108700877b6d3d913b",
+  "mass_props": {
+   "mass_g": 2.662555,
+   "volume_mm3": 947.5286,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    1.24672,
+    -0.54485,
+    5.27116
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Combine foot R1.5 +Y",
+    "volume_mm3": 471.4734
+   },
+   {
+    "name": "Combine foot R1.5 -Y",
+    "volume_mm3": 476.0552
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w1\\scratch\\resync2\\steps\\Sear.step",
+  "step_ok": true,
+  "step_sha256": "2bab70a7d77d961f4c03f30593c5de5eec36fe3a8d416ff228202f3f29003c3c"
+ },
+ "_cad_identical_after": true,
+ "_changed": []
+}
