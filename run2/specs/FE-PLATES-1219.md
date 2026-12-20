@@ -55,3 +55,23 @@ Handoff: `docs/handoffs/FE-PLATES-1219.md`, one plain line first and `## Decisio
 - If TWIN-MESH-1220 flagged plate fields as TEMPORARY ("solved on the plate before pin D moved"), this task removes every
   such flag, note, tag and flag-asserting test form listed in its handoff ("Temporary measures (owner FE-PLATES-1219)"),
   so the tests assert again what they asserted before; never add a new exemption.
+
+## Coordinator note (12-20 ~11:30, queue audit option B: the MidPlateV2 slot changed again)
+- SEAR-BACKER saved a new slot in both MidPlateV2 (4.05 x 2.05 mm rectangle, four r 0.75 reliefs; read back at
+  c2f8cb04 on `run2/SEAR-BACKER`) and replaced BackerBar7075 by the bought HSS flat BackerFlatHSS2x4. `px2_2026-12-20`
+  still holds the old 8-sided slot, so `python -m px2_twin.cad_stale` lists it stale; one resync, **CAD-RESYNC-1220**
+  (held until Gabriel's cam edit after CAM-FLOOR), builds the next mesh set. Do not wait for it.
+- **Export as final** on `px2_2026-12-20`: SliderBody_OutPlateV2, SliderBody_MidPlate2 and their mirrors (pin D moved;
+  their geometry did not change since). Remove the TEMPORARY flags TWIN-MESH-1220 gave them (owner FE-PLATES-1219), as
+  the 12-20 note above says.
+- **SliderBody_MidPlateV2 and MirrorSliderBody_MidPlateV2: export flagged TEMPORARY, owner CAD-RESYNC-1220** (Gabriel's
+  12-16 temporary-test-measures rule, `run2/lock/7_order_and_later.md`): solved on the 12-20 plate with the old slot,
+  correct away from the slot; the slot area is judged by SEAR-BACKER's and HSS-FATIGUE's solves on the saved geometry,
+  not by this field. Move TWIN-MESH-1220's flag on them from owner FE-PLATES-1219 to owner CAD-RESYNC-1220 (same flag,
+  same scope, reason updated), carry the twin's caveat marker on the slot area as TWIN-MESH-1220 did, and list each flag
+  in the handoff under "Temporary measures (owner CAD-RESYNC-1220)" (file, line, what it exempts). No new kind of
+  exemption, nothing loosened.
+- **BackerBar7075 is superseded** (part replaced by the HSS flat; your FE u 1.50 is why). Keep backer.py and its
+  results in the branch and handoff as the record of the old part; no backer field exported; the "BackerBar7075 3D FE"
+  acceptance line is met by that recorded result, marked superseded. The HSS flat's numbers are SEAR-BACKER's and
+  HSS-FATIGUE's.

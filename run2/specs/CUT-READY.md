@@ -1,3 +1,5 @@
+Removed from the queue by Gabriel 12-20 ~11:30 ('Remove cut-ready from the queue'); kept for reference.
+
 # CUT-READY: which parts are final and safe to cut (paper, no SolidWorks)
 
 Gabriel starts cutting next week at the earliest. Once the CAD tasks queued on 12-14 are merged, give him one page:

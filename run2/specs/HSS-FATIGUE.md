@@ -1,6 +1,7 @@
 # HSS-FATIGUE: a sourced fatigue strength for the bought HSS backer flat (Gabriel 12-20 ~09:05)
 
-Added 2026-12-20 by the coordinator. Tier 2, `needs_sw: false`, after SEAR-BACKER. No CAD change, no threshold change.
+Added 2026-12-20 by the coordinator. Tier 2, `needs_sw: false`, after TWIN-SEAR-1219 (SEAR-BACKER's saved geometry is read from its branch, below). No CAD
+change, no threshold change.
 
 ## Why
 Gabriel picked "Steel bar + new slot (Recommended)" (`run2/lock/7_order_and_later.md`, 12-20 ~09:05). That option said:
@@ -70,3 +71,36 @@ sourced / assumed / estimate. Browsing read-only (HW-BUY rules). Handoff `docs/h
 (u at 408 N with the sourced value, pass or not; then the plate slot edge's converged u at 600 / 408 N), the sources
 table, the derivation, the slot-edge table (edge assumed, densities, converged peak, average bearing, u, label), and
 `## Decisions`.
+
+## Coordinator note (12-20 ~11:30, queue audit)
+- **No longer waits for SEAR-BACKER to merge.** Its slot was saved and read back at c2f8cb04 on `run2/SEAR-BACKER`, and its
+  FE rows are at 55d44c4a there (`docs/handoffs/SEAR-BACKER.md` on that branch): read the geometry and results from the
+  branch (`git show run2/SEAR-BACKER:<path>`), or from main if it has merged by then. The 408 N solve is collected there
+  (702.3 MPa, key `29c80034f662362b`, u 0.945 against the borrowed 743): cite it, do not re-ask or relaunch it.
+- **Scope cut, so it ends tonight.** Converge the slot edge at 600 N only (two densities, refining at the peak). Run
+  408 N once, at the converged density: SEAR-BACKER found the 408 / 600 stress ratio 0.760 equal to the force ratio
+  0.759 (its handoff, "Backer 3D contact FE"), so one pass is enough; say so, and give the ratio you get. A slot edge
+  still over 460 MPa (600 N) after convergence: `needs_human` with the smallest geometry fix named (tool, setup,
+  direction, size) and one picture; no CAD edit tonight and no full solve of the fix required (an estimate, labelled so,
+  is enough for the card).
+- **Effort-row update (after TWIN-SEAR-1219, now a dependency).** TWIN-SEAR-1219's handoff (`wt2/w2` branch
+  `run2/TWIN-SEAR-1219`, `docs/handoffs/TWIN-SEAR-1219.md` line 78) carries `sear_stop_backer_408` / `_600` for
+  BackerBar7075 at hand u 0.79 / 0.84. That part is replaced (FE-PLATES-1219 found u 1.50). In
+  `px2_twin/effort/rows.json` (or wherever it merged):
+  - add the HSS flat rows (BackerFlatHSS2x4): 600 N 923.6 MPa against the sourced static strength (u 0.71 against
+    1300 today, SEAR-BACKER, simulated) and 408 N 702.3 MPa against your sourced allowable (your final u), each with
+    source and label, re-read by `test_effort.py` from their source file like the other `cases_json` rows;
+  - mark the two BackerBar7075 rows superseded with the reason ("part replaced by BackerFlatHSS2x4, SEAR-BACKER
+    12-20; FE u 1.50, FE-PLATES-1219"), nothing deleted.
+- **Steel look for BackerFlatHSS2x4.** The part takes the twin's existing `steel` material (`px2_twin/web/3d/looks.js`,
+  as other steel parts). This is not a visual option under the twin-look lock (DESIGN_LOCK, tag
+  `twin-look-2026-12-09`): no new colour, panel or element, only a changed part shown in the material it is made of
+  (the lock's "corrections where the twin shows something wrong"). If the part is not in the current mesh set yet
+  (it arrives with CAD-RESYNC-1220), map the material by part name so it applies when it arrives, and say so.
+  `px2_twin/web/3d/test_perf.py` counters unchanged.
+- **A buy option for the card.** Find, read-only (HW-BUY rules: no sign-in, no cart), one 2 x 4 mm HSS flat on sale whose
+  listing states a grade (e.g. M2 / 1.3343, M35, M42) and a hardness in HRC, with price, seller, URL and the quoted
+  grade / HRC text. HW-LIST6's P42 (Amazon.fr B0H2GGGVBK) and its fallback (B0H29HLHPZ) state neither. Use it as the
+  sourced grade if it changes the allowable, and put it on any `needs_human` card as the buy option ("buy this strip
+  instead of P42"), with the u it would give.
+- Tests: add `px2_twin/effort/test_effort.py` to what you run (queue entry updated).
