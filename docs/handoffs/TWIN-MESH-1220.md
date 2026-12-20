@@ -261,3 +261,12 @@ Recommendation: (b), the honest display at the cost of two temporary test lines;
   `px2_twin/web/3d/twin/cam_outline_px2_2026-12-20.json`, `slider_outlines_px2_2026-12-20.json`, tests named above,
   `docs/cards/TWIN-MESH-1220_sear.png`. Scripts used (not committed, `scratch/twm/`): `classify.py`, `classify2.py`,
   `export_each.py` (export_all one entry at a time), `collect.py`, `viewer_check.py`, `sear_fit.py`.
+
+## Tests (12-20 06:00-06:43, one pytest at a time)
+- Pass: `tests/test_line_endings.py`, `tests/test_fe_export.py`, `tests/test_fe_pick.py`, `tests/test_fe_dmesh.py` (incl. the
+  slow idempotency export), `tests/test_cad_stale.py`; `px2_twin/web/3d/test_view_mesh.py -m "not slow"` 4 passed;
+  `tests/test_fe_move.py -m "not slow"` passed (MAINRED pins unchanged); `test_perf.py -k "not harness"` passed.
+- **Fails: `tests/test_fe_trig.py::test_fe_fields_manifest_and_exported_v11`**, line 220, the sear's
+  `peak_value_within_5pct` (-46.4 %): the open question above.
+- Not finished: `test_view_mesh.py::test_view_mesh_browser` (browser, `build=p2_pick`, which this branch does not touch) was still
+  waiting after 33 min on a busy PC and was stopped to stay in the budget; the orchestrator's run decides it.
