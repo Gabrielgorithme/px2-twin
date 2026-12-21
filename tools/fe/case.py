@@ -41,7 +41,7 @@ def settings() -> dict:
         threads_local=int(env.get("PX2_FE_THREADS", "4")),
         threads_winder=int(env.get("PX2_FE_THREADS_WINDER", "6")),
         # the runner's own Python on Winder for tools.fe.pyjob (made by run2/coord/winder_pyenv_setup.ps1)
-        py_winder=env.get("PX2_PY_WINDER", r"C:\PX2work\winder_py\venv\Scripts\python.exe"),
+        py_winder=env.get("PX2_PY_WINDER", r"C:\PX2work\winder_py\python\python.exe"),
     )
 
 

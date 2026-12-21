@@ -1,0 +1,14 @@
+# The packages of tools.fe.pyjob's Python on Winder (C:\PX2work\winder_py\python, Python 3.12.10 embeddable from python.org).
+# Same versions as msi's px2-twin venv. Installed offline with --require-hashes by run2/coord/winder_pyenv_setup.ps1;
+# the wheels come from PyPI (pip download on msi, hashes checked against the index). Licences: numpy, scipy BSD-3;
+# pypardiso BSD-3; mkl, intel-openmp, intel-cmplr-lib-ur, tcmlib, umf Intel Simplified Software License (no-cost,
+# redistributable) or Apache-2.0; tbb Apache-2.0.
+numpy==2.5.5 --hash=sha256:919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30
+scipy==1.18.1 --hash=sha256:5e4d44984abc0020154ea81b247adeddcc3ac5527b975ff798bd1ba0adc513c2
+pypardiso==0.4.7 --hash=sha256:157b2d188d884b4bf2cd90a0cb3efae513b8b6215c29ebb4659e9cc38610c839
+mkl==2026.2.2 --hash=sha256:70703b7420be0da05cf7d7dc84f910e2ef9c49479bd850d423389c19b9ac3c58
+intel-openmp==2026.2.1 --hash=sha256:b965b716552c0060494c10313acdb9c0c3b3ccea456441536ed2114be380348c
+intel-cmplr-lib-ur==2026.2.1 --hash=sha256:595467ba78a063ea2db59ce339d4a3db9968e09a0314c4c2896dd33713714ed6
+tbb==2023.2.0 --hash=sha256:b39121cbdaff350fc61a448766cbb26807c523491d66e364838c9feeb3c6a0eb
+tcmlib==1.6.0 --hash=sha256:7f65c0a6d56f2b1383b3022e873175f5025db00a5c7d0aaeb019300c25f5d482
+umf==1.2.0 --hash=sha256:8aab76eb1404812e753fe916de45299ed3c460b227558a41df768c31a663c11e
