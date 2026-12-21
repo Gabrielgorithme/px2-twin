@@ -1,0 +1,100 @@
+{
+ "task": "TRIG-SELFHOLD",
+ "date": "2026-12-21",
+ "label": "measured from CAD (SolidWorks API): part read back from disk after the save, then PX2 opened read-only and closed without saving",
+ "approval": "Gabriel 2026-12-21 21:10, card TRIG-SELFHOLD-CAD option 0: 'Yes, apply it and show me after'",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-21_TRIG-SELFHOLD_run2.zip",
+  "zip_sha256": "9f393abb9e21852b45bff9a992964242e3964d0bd641512d5e742cb7f0708429"
+ },
+ "inventory": {
+  "files": 230,
+  "identical": 229,
+  "changed": {
+   "Components/TriggerReleaseBlock.SLDPRT": {
+    "before_sha256": "c80353586f05261b",
+    "after_sha256": "267a52c5aa853002",
+    "size": [
+     51700,
+     50932
+    ]
+   }
+  },
+  "missing": [
+   "Bearings/~$6X25.SLDPRT",
+   "Bearings/~$HK0608.SLDPRT",
+   "Components/~$ExtLimbClamp.SLDPRT",
+   "Components/~$LimbClamp.SLDPRT",
+   "Components/~$LimbClampSpacer.SLDPRT",
+   "Fasteners/M3/~$M3x8 Countersunk.SLDPRT",
+   "Fasteners/M4/~$M4 Nut.SLDPRT",
+   "Fasteners/M4/~$M4 Washer.SLDPRT",
+   "Fasteners/M4/~$M4x14.SLDPRT"
+  ]
+ },
+ "step": {
+  "file": "STEP/TriggerReleaseBlock.step",
+  "before_sha256": "af60c9543575aec0",
+  "after_sha256": "509831f26ef688da",
+  "before_copy": "docs/cad/TRIG-SELFHOLD/TriggerReleaseBlock_before.step (not in the zip)"
+ },
+ "unchanged_sha256": {
+  "TriggerLeft": "5c3d7d5da92efa46",
+  "TriggerRight": "db2387165e2078f6",
+  "Sear": "adea466f7b8d51fc",
+  "NutV2": "9614f194cbad90b3",
+  "PX2.SLDASM": "19747efdf4e53dab"
+ },
+ "sketch_BlockProfile_mm": {
+  "D1 face radius": [
+   6.0,
+   4.0
+  ],
+  "D6 face/release junction x": [
+   5.780553,
+   5.7478186
+  ],
+  "D7 face/release junction y": [
+   17.064391,
+   17.0804296
+  ],
+  "D8 face/foot-break junction x": [
+   8.096712,
+   8.1809606
+  ],
+  "D9 face/foot-break junction y": [
+   16.489347,
+   16.7003634
+  ],
+  "D12 face centre to back corner": [
+   0.15156,
+   0.9553277
+  ],
+  "unchanged": "D2-D5, D10, D11, D13, all relations"
+ },
+ "part": {
+  "volume_mm3": [
+   39.475,
+   38.307
+  ],
+  "mass_g": [
+   0.111,
+   0.108
+  ],
+  "material": "7075-T6 (SN)",
+  "rebuild_errors": 0,
+  "underdefined_sketches": 0,
+  "flat_mill_check_fails": 0
+ },
+ "description_property": "'face arc R6.0' -> 'face arc R4.0, leaned (TRIG-SELFHOLD 2026-12-21)'",
+ "PX2_Load": {
+  "whats_wrong": [],
+  "block_transform": "unchanged",
+  "interference_hits": 0,
+  "clearance_mm": {
+   "SearRoller": 0.0157,
+   "TriggerBlockDowel": 0.05,
+   "TriggerLeft/Right": "seated (0.0, no overlap)"
+  }
+ }
+}

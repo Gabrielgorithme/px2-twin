@@ -332,7 +332,8 @@ def line(r):
           f"sear {f('sear_deg_latch')} nut {f('nut_deg_latch')} cap {r['captured']} rel {r['released']} int {f('maxInterf_mm',4)} {r['s']}s", flush=True)
 
 
-PICK = "t1.5_r4"
+PICK = "copy"                                           # the pick as SolidWorks exports it (cad_shape.py)
+PICK_SHAPE = "t1.5_r4"                                  # its name in shapes.py (step 5, computed outline)
 
 
 def table():
@@ -367,7 +368,7 @@ def table():
     st = spec["cad_contact"]["sear_trigger"]
     ch, S, P = st["blade"]["chain_rel_trigger_B"], spec["pivots_B"]["sear"], spec["pivots_B"]["trigger"]
     ro = rot(st["dowel"]["c_rel_sear_B"], ref["add_deg"])
-    g = shapes.design(ch, ro, S, P, PICK)
+    g = shapes.design(ch, ro, S, P, PICK_SHAPE)
     B = lambda q: [round(float(q[0]) + P[0], 4), round(float(q[1]) + P[1], 4)]
     # Hertz line contact on the block (TRIG-NOBLOCK's E*, 7075 at 460 MPa: shakedown 4k = 2.31 Sy), roller 6.0 - 2 x 0.3
     def hertz(sh, r):
@@ -381,11 +382,12 @@ def table():
                       "judged_at": "331 N, mu 0.30, rest -0.80, springs at the end that opens most, nominal parts"},
            "grid": {sh: {n[len(f"grid_{sh}_"):]: rd(r) for n, r in R.items() if n.startswith(f"grid_{sh}_")} for sh in ("today", PICK)},
            "pull_floor": {sh: {n[len(f"pull_{sh}_"):]: rd(r) for n, r in R.items() if n.startswith(f"pull_{sh}_")} for sh in ("today", PICK)},
-           "strength_600N": {sh: {**rd(R[f"cap_{sh}_600_mu030"]), **hertz(sh, r)} for sh, r in (("today", 6.0), (PICK, shapes.parse(PICK)[1]))},
+           "strength_600N": {sh: {**rd(R[f"cap_{sh}_600_mu030"]), **hertz(sh, r)} for sh, r in (("today", 6.0), (PICK, shapes.parse(PICK_SHAPE)[1]))},
            "tolerances_331N_mu030": tol,
            "shapes_screened": {n[4:]: rd(r) for n, r in R.items() if n.startswith("scr")},
            "convergence_half_step": {n: rd(R[n]) for n in R if n.endswith("_half")},
-           "pick": {"name": PICK, "part": "TriggerReleaseBlock, roller face only",
+           "computed_outline_before_the_copy": {n: rd(r) for n, r in R.items() if f"_{PICK_SHAPE}_" in n and not n.startswith("scr")},
+           "pick": {"name": PICK, "shape": PICK_SHAPE, "outline": "docs/cad/TRIG-SELFHOLD/TriggerReleaseBlock_copy.step, equal to _saved.step", "part": "TriggerReleaseBlock, roller face only",
                     "face_radius_mm": [ch[0]["r"], g["r"]], "face_centre_B": [B(ch[0]["c"]), B(g["c"])],
                     "face_release_junction_B": [B(ch[0]["p1"]), B(g["p1"])],
                     "release_arc_centre_B_unchanged": B(ch[1]["c"]), "release_arc_r_mm_unchanged": ch[1]["r"],

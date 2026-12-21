@@ -2,7 +2,7 @@
 
 For every sear angle from the latch to fully open, the smallest trigger angle at which the sear (roller included) clears
 the trigger; its peak is what the stop bolt must allow (stop: 20.56 deg measured on the meshes, TRIG-INSERT section 4).
-    python docs/trig_selfhold/overtravel.py <shape> ...   ('today' = the CAD block)
+    python docs/trig_selfhold/overtravel.py <shape> ...   ('today' = the block before 12-21, 'copy' = the new one)
 """
 import json
 import sys
@@ -17,7 +17,7 @@ STOP = 20.56
 
 
 def bodies(shape):
-    o = H.cadcase("x", 331.0, 0.30, -0.80, **({} if shape == "today" else {"block": shape}))
+    o = H.cadcase("x", 331.0, 0.30, -0.80, **({} if shape == "today" else {"block": shape, "v": H.ver(shape)}))
     o.pop("nose"), o.pop("axle")                        # rigid
     s = json.loads(open(H.make_spec(o), encoding="utf-8").read())
     S, T = s["pivots_B"]["sear"], s["pivots_B"]["trigger"]

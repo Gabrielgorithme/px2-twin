@@ -38,3 +38,6 @@ the angle between the contact normal and the line to the trigger pivot; negative
 | Spring ends (134.4-143.7 and 40.5-43.1 N mm) | in the row | the row is run at the worst end |
 
 Friction in full, the rest as a root sum of squares: **hold at half travel ≤ -0.8 deg**.
+
+**The new block against it.** Its own tolerance draws scatter a little more (worst 0.59 deg instead of 0.49), so its own target
+is -0.9 deg. Nominal hold -1.21 deg; worst draw -0.62; worst draw with the rest 0.1 deg light -0.50 (estimate). All still pushed back.

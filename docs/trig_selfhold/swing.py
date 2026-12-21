@@ -63,7 +63,7 @@ def main():
                             w[0], w[1] = d, [round(float(a), 2), round(float(lo), 2)]
         out[name] = {"roller_to_halves_min_mm": round(best[0][0], 3), "at_sear_trigger_deg": best[0][1],
                      "arm_to_cheek_min_mm": round(best[1][0], 3), "arm_at_sear_trigger_deg": best[1][1],
-                     "free_poses_where_roller_touches_halves": len(catch), "examples": catch[:6]}
+                     "free_poses_where_roller_touches_halves": len(catch), "poses_sear_trigger_gap": catch}
         print(name, out[name], flush=True)
     print({k: v for k, v in out.items() if k not in ("before", "copy")})
     (H.HERE / "swing.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
