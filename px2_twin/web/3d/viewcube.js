@@ -8,6 +8,9 @@
 //     or tap calls onPick(dir): dir is the unit vector from the target toward the camera, in frame B.
 //   - The cube turns with the camera (orthographic projection of the camera's rotation), and a home button calls
 //     onHome() (the hero view).
+//   - Gabriel 12-21 ("clicking and dragging on the orientation cube it should rotate the view"): a press that moves
+//     more than DRAG_PX orbits the main camera through the view's own OrbitControls (same target, same speed as a drag
+//     in the view, mouse, pen or touch); a press that stays within DRAG_PX is still a click on a cell.
 //   - Style: the page's own panel, hairline, ink and accent colours, read from CSS (light, dark and black themes).
 import * as THREE from "three";
 
@@ -22,6 +25,7 @@ export const CUBE_FACES = [
 ];
 export const CUBE_BAND = 0.28; // the edge and corner cells: 28 % of the face width each (touch-friendly)
 const EDGES = [-1, -1 + 2 * CUBE_BAND, 1 - 2 * CUBE_BAND, 1];
+export const DRAG_PX = 4; // css px: a press that moves less is a click, more is an orbit drag
 const AXIS_NAMES = { "1,0,0": "front", "-1,0,0": "back", "0,1,0": "left", "0,-1,0": "right", "0,0,1": "top", "0,0,-1": "bottom" };
 
 // "front", "front-top", "front-left-top", ... from an integer direction (each component -1, 0 or 1)
@@ -39,8 +43,12 @@ export function cubeDirection(d) {
 }
 
 export class ViewCube {
-  constructor({ host, camera, onPick = () => {}, onHome = () => {}, size = 96 }) {
+  constructor({ host, camera, controls = null, onPick = () => {}, onHome = () => {}, size = 96 }) {
     this.camera = camera;
+    this.controls = controls;
+    this.drag = null; // { id, x0, y0, x, y, on } while a press is held on the cube
+    this.noClick = false; // the click that ends an orbit drag is not a pick
+    this.drags = 0;
     this.onPick = onPick;
     this.onHome = onHome;
     this.size = size;
@@ -63,9 +71,19 @@ export class ViewCube {
     this._q = new THREE.Quaternion();
     this.el.querySelector("button").addEventListener("click", (e) => { e.stopPropagation(); this.onHome(); });
     const xy = (e) => { const r = this.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    this.cv.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") this.setHot(this.cellAt(...xy(e))?.key ?? null); });
-    this.cv.addEventListener("pointerleave", () => this.setHot(null));
-    this.cv.addEventListener("click", (e) => { const c = this.cellAt(...xy(e)); if (c) this.pick(c.d); });
+    this.cv.addEventListener("pointerdown", (e) => this._down(e));
+    this.cv.addEventListener("pointermove", (e) => {
+      if (this.drag) this._move(e);
+      else if (e.pointerType === "mouse") this.setHot(this.cellAt(...xy(e))?.key ?? null);
+    });
+    this.cv.addEventListener("pointerup", (e) => this._up(e));
+    this.cv.addEventListener("pointercancel", (e) => this._up(e));
+    this.cv.addEventListener("pointerleave", () => { if (!this.drag?.on) this.setHot(null); });
+    this.cv.addEventListener("click", (e) => {
+      if (this.noClick) { this.noClick = false; return; }
+      const c = this.cellAt(...xy(e));
+      if (c) this.pick(c.d);
+    });
     this.resize(size);
   }
 
@@ -79,6 +97,46 @@ export class ViewCube {
     this.cv.style.height = `${size}px`;
     this.sig = "";
     this.update();
+  }
+
+  // orbit drag: the press is captured on the cube; past DRAG_PX the moves turn the camera like OrbitControls' own
+  // rotate (2 pi x rotateSpeed per view height, about the controls' target), with its start / change / end events
+  _down(e) {
+    this.noClick = false;
+    if (!this.controls || this.drag || (e.pointerType === "mouse" && e.button !== 0)) return;
+    this.drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false };
+    try { this.cv.setPointerCapture(e.pointerId); } catch { /* synthetic event */ }
+  }
+
+  _move(e) {
+    const d = this.drag, c = this.controls;
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.on) {
+      if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < DRAG_PX) return;
+      d.on = true;
+      this.drags++;
+      this.setHot(null);
+      c.dispatchEvent({ type: "start" });
+    }
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    d.x = e.clientX;
+    d.y = e.clientY;
+    if (c.enabled === false || c.enableRotate === false) return;
+    const k = 2 * Math.PI * (c.rotateSpeed ?? 1) / (c.domElement?.clientHeight || 500);
+    c._rotateLeft(dx * k);
+    c._rotateUp(dy * k);
+    c.update();
+  }
+
+  _up(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    this.drag = null;
+    try { this.cv.releasePointerCapture(e.pointerId); } catch { /* not captured */ }
+    if (d.on) {
+      this.noClick = true;
+      this.controls.dispatchEvent({ type: "end" });
+    }
   }
 
   setHot(k) {
@@ -190,6 +248,6 @@ export class ViewCube {
   }
 
   state() {
-    return { size: this.size, draws: this.draws, picks: this.picks, visible: [...new Set(this.cells.map((c) => c.key).filter((k) => !k.includes("-")))] };
+    return { size: this.size, draws: this.draws, picks: this.picks, drags: this.drags, visible: [...new Set(this.cells.map((c) => c.key).filter((k) => !k.includes("-")))] };
   }
 }

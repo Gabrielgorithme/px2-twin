@@ -3556,7 +3556,7 @@ async function boot() {
     // TWIN-CLEAN-UI (Gabriel 12-13: "orthographic views menu should be a little cube instead like in fusion"): the view
     // cube replaces Hero, Side, Top, Cam, Fit and the Iso / Top / Side buttons; its home button is the hero view.
     if (!params.has("nocube")) {
-      S.cube = new ViewCube({ host: host.parentElement || host, camera, size: SMALL ? 100 : 96,
+      S.cube = new ViewCube({ host: host.parentElement || host, camera, controls, size: SMALL ? 100 : 96,
         onPick: (dir, key) => cubeView(dir, key), onHome: () => camPreset("hero") });
       S.cube.update();
     }

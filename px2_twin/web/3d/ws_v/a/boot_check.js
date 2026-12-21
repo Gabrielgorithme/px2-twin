@@ -147,15 +147,41 @@ async function cubeCheck() {
   const P = V.CAM_PRESETS.hero.dir;
   const hw = new V.camera.position.constructor(...P).normalize();
   const home = { deg: +(THREE_DEG * Math.acos(Math.min(1, camDir().dot(hw)))).toFixed(4), view: V.S.view };
+  // Gabriel 12-21: a drag on the cube orbits the camera (same target and distance, the direction turns, no pick, the
+  // cube follows); a press that moves less than DRAG_PX is still a click that picks a cell
+  const drag = await (async () => {
+    cube.update();
+    const r = cube.cv.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+    const ev = (type, x, y) => cube.cv.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: "mouse", button: 0, buttons: type === "pointerup" ? 0 : 1, isPrimary: true, clientX: x, clientY: y, bubbles: true }));
+    const t0 = V.controls.target.clone(), d0 = camDir(), r0 = V.camera.position.distanceTo(t0), picks0 = cube.picks, sig0 = cube.sig;
+    ev("pointerdown", x0, y0);
+    for (let k = 1; k <= 6; k++) ev("pointermove", x0 + 8 * k, y0 + 3 * k);
+    ev("pointerup", x0 + 48, y0 + 18);
+    cube.cv.dispatchEvent(new MouseEvent("click", { clientX: x0 + 48, clientY: y0 + 18, bubbles: true }));
+    V.draw();
+    const turned = THREE_DEG * Math.acos(Math.min(1, camDir().dot(d0)));
+    const res = { turned_deg: +turned.toFixed(2), target_moved: +V.controls.target.distanceTo(t0).toFixed(4),
+      radius_change: +Math.abs(V.camera.position.distanceTo(t0) - r0).toFixed(4), picked: cube.picks - picks0, cube_redrawn: cube.sig !== sig0, drags: cube.drags };
+    // a jitter below DRAG_PX, then the click: picks
+    const p1 = cube.picks;
+    ev("pointerdown", x0, y0); ev("pointermove", x0 + 2, y0 + 1); ev("pointerup", x0 + 2, y0 + 1);
+    cube.cv.dispatchEvent(new MouseEvent("click", { clientX: x0 + 2, clientY: y0 + 1, bubbles: true }));
+    finish();
+    res.click_picked = cube.picks - p1;
+    res.pass = res.turned_deg > 5 && res.target_moved < 1e-6 && res.radius_change < 1e-3 && res.picked === 0 && res.cube_redrawn && res.click_picked === 1;
+    return res;
+  })();
   // touch: the smallest cell (edge / corner) on screen in the hero view, as the bounding box of its polygon
+  document.getElementById("cube-home").click();
+  finish();
   cube.update();
   const minCell = Math.min(...cube.cells.map((c) => Math.min(Math.max(...c.poly.map((p) => p[0])) - Math.min(...c.poly.map((p) => p[0])),
     Math.max(...c.poly.map((p) => p[1])) - Math.min(...c.poly.map((p) => p[1])))));
   const hr = document.getElementById("cube-home").getBoundingClientRect();
   const cr = cube.cv.getBoundingClientRect();
   return { rows, home, cube_px: [cr.width, cr.height], cube_rect: [cr.left, cr.top, cr.right, cr.bottom].map(Math.round), home_px: [hr.width, hr.height],
-    min_cell_px: +minCell.toFixed(1), hero_faces: cube.state().visible, draws: cube.draws,
-    pass: rows.every((r) => r.deg < 0.5 && r.reachable) && home.deg < 0.5 };
+    min_cell_px: +minCell.toFixed(1), hero_faces: cube.state().visible, draws: cube.draws, drag,
+    pass: rows.every((r) => r.deg < 0.5 && r.reachable) && home.deg < 0.5 && drag.pass };
 }
 const THREE_DEG = 180 / Math.PI;
 

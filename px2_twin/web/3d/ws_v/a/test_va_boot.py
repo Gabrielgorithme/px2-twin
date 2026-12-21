@@ -66,6 +66,7 @@ def test_view_cube_views_and_removed_controls(tmp_path, twin_server):
     assert r["pass"] is True, r
     assert len(r["rows"]) == 12 and all(x["deg"] < 0.5 and x["reachable"] for x in r["rows"]), r["rows"]
     assert r["home"]["deg"] < 0.5 and r["home"]["view"] == "hero", r["home"]
+    assert r["drag"]["pass"] is True, r["drag"]  # Gabriel 12-21: a drag on the cube orbits, a still click picks
     assert r["cam_buttons"] == ["trigger"] and r["look_buttons"] == 0, r
     cp = r["controls_present"]
     assert cp["viewcube"] and cp["cube-home"] and not cp["build-3d"] and not cp["va-feheld"] and not cp["btn-fit-sel"], cp

@@ -308,7 +308,7 @@ body.embed .drawer-btn#btn-left { display: none; }
 /* TWIN-CLEAN-UI (Gabriel 12-13): the view cube (viewcube.js), top right of the 3D view; the home button is the hero view */
 .viewcube { position: absolute; top: 10px; right: 10px; z-index: 4; touch-action: manipulation; user-select: none;
   --cube-face: rgba(244, 246, 248, .94); --cube-line: #8c96a3; --cube-ink: #1b1f24; --cube-hot: rgba(0, 103, 184, .32); }
-.viewcube canvas { display: block; cursor: pointer; }
+.viewcube canvas { display: block; cursor: pointer; touch-action: none; } /* 12-21: a touch drag on the cube orbits, not scrolls */
 .viewcube .cube-home { position: absolute; left: -8px; top: -4px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center;
   border: 1px solid #cfd5dc; border-radius: 3px; background: rgba(250, 251, 252, .92); color: #1b1f24; cursor: pointer; }
 .viewcube .cube-home:hover { background: #e8f0f8; }
