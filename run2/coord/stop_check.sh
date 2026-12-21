@@ -8,7 +8,8 @@
 # sessions opened in C:\PX2work never are.
 # Bash builtins only, except stat, one grep and one tasklist (process launches are slow on this machine).
 PATH=/usr/bin:/bin:$PATH
-MK=${PX2_COORD_WATCH:-/c/PX2work/run2_state/coord_watch}
+ST=${PX2_STATE:-/c/PX2work/run2_state}
+MK=${PX2_COORD_WATCH:-$ST/coord_watch}
 main() {
   local in="" cwd c tp now upd wpid rest
   IFS= read -r -d '' -t 2 in || true
@@ -26,9 +27,9 @@ main() {
     *) return 0 ;;
   esac
   # 3. run live? live.json says live and was written in the last 10 min
-  [[ -f /c/PX2work/run2_state/live.json ]] || return 0
-  grep -q '"live": *true' /c/PX2work/run2_state/live.json 2>/dev/null || return 0
-  upd=$(stat -c %Y /c/PX2work/run2_state/live.json 2>/dev/null) || return 0
+  [[ -f $ST/live.json ]] || return 0
+  grep -q '"live": *true' $ST/live.json 2>/dev/null || return 0
+  upd=$(stat -c %Y $ST/live.json 2>/dev/null) || return 0
   [[ $upd =~ ^[0-9]+$ ]] || return 0
   printf -v now '%(%s)T' -1
   (( now - upd <= 600 )) || return 0
