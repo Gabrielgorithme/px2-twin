@@ -1,0 +1,103 @@
+{
+ "note": "DRYFIRE-EA-LOAD: simulated on assumed inputs; loads per side in N; Tp string half, Ts cable, pin axle, clamp tip assembly on the limb; stiffening factor assumed (sourced, SOURCES.md)",
+ "factor": {
+  "nominal": 1.15,
+  "band": [
+   1.04,
+   1.25
+  ],
+  "label": "assumed (sourced)"
+ },
+ "repro_dry_loads": {
+  "limb_E_GPa": 35.0,
+  "E_shot_J": 15.15447915912181,
+  "checks": {
+   "n_poses": 97,
+   "beta_last_mm": -51.304137358736256,
+   "axle_gap_at_brace_mm": 3.90878594006152e-12,
+   "Tp_brace_family_N": 26.23965599736393,
+   "Tp_brace_pose_N": 26.239655997407734,
+   "limb_points_family": 31,
+   "limb_points_pose": 31,
+   "virtual_work_error_max": 0.16190936984269855
+  },
+  "rows": {
+   "222.5": {
+    "EA_kN": 222.5,
+    "dt 0.5 us": {
+     "crossing": {
+      "Tp": 676.9626119257028,
+      "Ts": 1457.0973462436823,
+      "pin": 1852.1859957255767,
+      "clamp": 1590.7448872633865
+     },
+     "peak": {
+      "Tp": 1389.9591605980243,
+      "Ts": 2749.1670832880327,
+      "pin": 3588.5373156870537,
+      "clamp": 3035.660630286684
+     },
+     "crossing_t_ms": 6.511599844144713,
+     "peak_t_ms": {
+      "Tp": 6.720999999998289,
+      "Ts": 6.7154999999982925,
+      "pin": 6.71799999999829,
+      "clamp": 7.027499999998063
+     },
+     "beta_min_mm": -7.41995566009152,
+     "s_min_mm": -153.38669554867462,
+     "strain_rate_per_s": {
+      "Tp": 13.069964692065444,
+      "Ts": 24.83565622371971
+     },
+     "energy_residual_mJ": 44.24794496861395
+    },
+    "dt 0.25 us": {
+     "crossing": {
+      "Tp": 676.9711953955702,
+      "Ts": 1457.1153598046444,
+      "pin": 1852.2086905634778,
+      "clamp": 1590.76413234354
+     },
+     "peak": {
+      "Tp": 1389.9500860699688,
+      "Ts": 2749.1512933211634,
+      "pin": 3588.515790563059,
+      "clamp": 3035.6308957565566
+     },
+     "crossing_t_ms": 6.511599795310244,
+     "peak_t_ms": {
+      "Tp": 6.721000000001558,
+      "Ts": 6.715750000001553,
+      "pin": 6.7182500000015555,
+      "clamp": 7.027750000001865
+     },
+     "beta_min_mm": -7.419889078939023,
+     "s_min_mm": -153.3846935499697,
+     "strain_rate_per_s": {
+      "Tp": 13.069864574724651,
+      "Ts": 24.835475816653503
+     },
+     "energy_residual_mJ": 44.02658333227194
+    },
+    "step_vs_half_step_max": 1.2679224649092546e-05
+   }
+  },
+  "dry_loads_row": {
+   "crossing": {
+    "Tp": 676.96,
+    "Ts": 1457.1,
+    "pin": 1852.19,
+    "clamp": 1590.74
+   },
+   "peak": {
+    "Tp": 1389.96,
+    "Ts": 2749.17,
+    "pin": 3588.54,
+    "clamp": 3035.66
+   }
+  },
+  "max_rel_diff": 3.858316152793861e-06,
+  "commit": "b6a9d064"
+ }
+}
