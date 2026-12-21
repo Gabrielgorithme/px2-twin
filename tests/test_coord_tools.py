@@ -217,7 +217,9 @@ def test_land_refuses_a_queue_change_the_lint_refuses(tmp_path, monkeypatch, cap
     main, wt = tmp_path / "main", tmp_path / "wt"
     (main / "run2" / "coord").mkdir(parents=True)
     (main / "tests").mkdir()
-    shutil.copy(COORD.parent / "run2.py", main / "run2" / "run2.py")
+    for mod in COORD.parent.glob("*.py"):                # run2.py and the modules it imports (mergegate.py)
+        if mod.name != "selftest.py":
+            shutil.copy(mod, main / "run2" / mod.name)
     shutil.copy(COORD / "queue_lint.py", main / "run2" / "coord" / "queue_lint.py")
     (main / "tests" / "test_a.py").write_text("def test_a():\n    pass\n", encoding="utf-8")
     base = {"tier": 2, "mode": "auto", "deps": [], "title": "t", "acceptance": []}
