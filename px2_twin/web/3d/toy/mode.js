@@ -1808,6 +1808,13 @@ export async function enterPlay(api) {
     // TOY-PERF
     scriptFrame: (t, dt) => scriptFrame(toy, t, dt), // one frame of the scripted Play session (toy/perf_play.js)
     ticks: () => ticks,
+    // the chip writes still waiting for the 10 Hz read-out tick, done now (the writes the next tick would do, same text):
+    // a test reading a chip right after a frame is not a tick behind (on the test clock the tick's phase moves with every
+    // frame run before; as shot() does for its two chips, TOY-POLISH)
+    flushChips: () => {
+      for (const fn of pending.values()) fn();
+      pending.clear();
+    },
     lastDrew: () => lastDrew,
     setLite: (on) => {
       const r = setLite(on);

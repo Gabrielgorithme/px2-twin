@@ -347,7 +347,7 @@ def test_play_lever(twin_server):
             const theta0 = t.state().parts.lever.x;
             t.release('lever');
             const scale0 = t.loop.scale;
-            t.frame(1 / 60);
+            t.frame(1 / 60); t.flushChips();  // the chip's write waiting for the read-out tick (its phase moves with the frames run before)
             const chip0 = document.getElementById('toy-chip-time').textContent;
             const trace = []; let k = 1, tCatch = null, tFlight = null;
             for (; k < 60 * 20; k++) {
