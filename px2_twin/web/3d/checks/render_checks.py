@@ -223,11 +223,13 @@ def main(argv=None) -> int:
     if a.url:
         base = a.url.rstrip("/")
     else:
+        from headless_dump import server_env  # the run's shared build cache (COORD-CACHE)
+
         port = free_port()
         base = f"http://127.0.0.1:{port}"
         server = subprocess.Popen(
             [sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1", "--port", str(port)],
-            cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            cwd=str(REPO), env=server_env(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
     browser_exe = next((b for b in BROWSERS if Path(b).exists()), None)
     if not browser_exe:

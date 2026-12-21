@@ -31,7 +31,7 @@ from px2_twin.twin.defaults import DEFAULT_BUILD
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
-from headless_dump import WARM_TIMEOUT_S, kill_tree, wait_build, wait_toy_pack  # noqa: E402
+from headless_dump import WARM_TIMEOUT_S, kill_tree, server_env, wait_build, wait_toy_pack  # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -43,7 +43,8 @@ def twin_server():
         port = s.getsockname()[1]
     base = f"http://127.0.0.1:{port}"
     srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1",
-                            "--port", str(port)], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                            "--port", str(port)], cwd=str(REPO), env=server_env(REPO),  # the run's shared build cache
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         wait_build(base, DEFAULT_BUILD, WARM_TIMEOUT_S, srv)  # the server warms its default in the background at start (TWIN-6)
         wait_build(base, "p2_pick", WARM_TIMEOUT_S, srv)  # the pages the tests open name p2_pick

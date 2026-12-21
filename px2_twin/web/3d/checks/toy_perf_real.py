@@ -29,7 +29,7 @@ import psutil
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from headless_dump import WARM_TIMEOUT_S, alive, kill_profile, kill_tree, wait_build  # noqa: E402
+from headless_dump import WARM_TIMEOUT_S, alive, kill_profile, kill_tree, server_env, wait_build  # noqa: E402
 from browser_lock import browser_lock  # noqa: E402
 from browser_life import remove_profile  # noqa: E402
 from render_checks import BROWSERS, CDP, QUIET_FLAGS, REPO, free_port, wait_http  # noqa: E402
@@ -80,7 +80,8 @@ def main(argv: list[str] | None = None) -> int:
             port = free_port()
             base = f"http://127.0.0.1:{port}"
             srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1",
-                                    "--port", str(port)], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                    "--port", str(port)], cwd=str(REPO), env=server_env(REPO),
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             wait_build(base, a.build, WARM_TIMEOUT_S, srv)
         cmd = [browser, f"--remote-debugging-port={cdp_port}", f"--user-data-dir={prof}", f"--window-size={w},{h}",
                "--no-first-run", "--no-proxy-server", "--use-angle=d3d11", "--disable-background-timer-throttling",

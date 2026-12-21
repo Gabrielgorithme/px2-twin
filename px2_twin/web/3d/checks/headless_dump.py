@@ -15,6 +15,7 @@ Here the browser's own ``--user-data-dir`` (unique per test) finds every process
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import json
@@ -107,6 +108,37 @@ def dump_dom(args: list[str], profile: str | Path, timeout: float) -> str:
 
 
 WARM_TIMEOUT_S = 600.0  # the per-test servers' warm-up limit before the shared server (conftest.py)
+
+# COORD-CACHE (12-21): the app servers the browser tests start read the run's shared build cache,
+# <PX2work>/run2_state/twin_build_cache, which every merge pre-warms for main's new tip (run2.py merge_prewarm_one).
+# They used to inherit no PX2_TWIN_CACHE_DIR, and server.py only defaults to that folder in C:\PX2work\main (it looks
+# for run2_state beside the checkout, not above wt2\<name>), so in a worktree each server built p2_sized and p2_pick
+# from scratch into the worktree's scratch/twin_cache and often missed its 600 s warm-up on a busy PC. Safe:
+# build.cache_key hashes every .py of core/twin/sims/effort and the build's inputs, and the ring tables, answers and
+# toy packs there are named by it, so a hit is always for the code under test. An explicit PX2_TWIN_CACHE_DIR wins
+# (a test of the caching itself passes its own folder, as test_toy_shell does); PX2_TWIN_ISOLATED_CACHE=1 keeps the
+# checkout's own cache.
+SHARED_CACHE_UP = 3  # how far above the checkout run2_state is looked for (main: 1, wt2\<name>: 2)
+
+
+def shared_build_cache(repo: Path) -> Path | None:
+    """The run's shared build cache folder above the checkout ``repo``, if there is one."""
+    for parent in list(Path(repo).resolve().parents)[:SHARED_CACHE_UP]:
+        d = parent / "run2_state" / "twin_build_cache"
+        if d.is_dir():
+            return d
+    return None
+
+
+def server_env(repo: Path) -> dict[str, str]:
+    """The environment for an app server a test starts from checkout ``repo``: this process's, with
+    PX2_TWIN_CACHE_DIR set to the run's shared build cache when it is unset and the folder exists."""
+    env = dict(os.environ)
+    if not env.get("PX2_TWIN_CACHE_DIR") and env.get("PX2_TWIN_ISOLATED_CACHE") != "1":
+        d = shared_build_cache(repo)
+        if d is not None:
+            env["PX2_TWIN_CACHE_DIR"] = str(d)
+    return env
 
 
 def wait_build(base: str, build: str, timeout: float = WARM_TIMEOUT_S, srv: subprocess.Popen | None = None) -> None:
