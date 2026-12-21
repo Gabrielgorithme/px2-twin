@@ -3392,6 +3392,53 @@ def T110_green_says_what_is_not_covered_and_a_heavy_pause_is_logged_once():
     assert "**Main:** green on the quick tests; slow tests pending since def4567890 (1 files)" in md, md[:600]
 
 @test
+def T113_slow_tests_go_to_winder_and_only_this_pc_marks_red():
+    # Gabriel 12-22: slow tests waited up to 14 h behind heavy tasks. Winder takes them; a pass there comes off the
+    # list, a failure or a skip is judged here, a file running there is not run here, away or no answer changes nothing.
+    import contextlib, io, types
+    names = {f"tests/test_{c}.py": c != "b" for c in "abcd"}
+    st = {"tasks": {"H": {"status": "doing"}}, "full_bg": {},
+          "post_merge": [{"sha": "abc1234567" + "0" * 30, "ids": ["P"], "files": sorted(names), "marker": "not quick", "t": "x"}]}
+    r2, runs, head = bg_unit("t113", names, st)
+    open(os.path.join(r2.STATE, "Q.json"), "w").write(json.dumps({"tasks": [{"id": "H", "mem_class": "heavy"}]}))
+    r2.QUEUE_PATH = os.path.join(r2.STATE, "Q.json")
+    r2.save_state_unlocked = lambda s: None
+    away = os.path.join(r2.STATE, "away.json")
+    cfg = dict(BG_S, winder_ssh_config="x", winder_away_file=away)
+    seen, during = [], []
+
+    def batch(c, sha, files, marker, extra, limits, shards, stop, note):
+        seen.append((sha, list(files), marker))
+        st["tasks"]["H"]["status"] = "done"
+        during.append(r2.bg_full_step(cfg, st))         # everything left is on Winder: this PC runs none of it
+        st["tasks"]["H"]["status"] = "doing"
+        for f, v in zip(files, ("pass", "fail", "skip", "none")):
+            note({"file": f, "v": v})
+        return [], ""
+    r2.coord_module = lambda n: types.SimpleNamespace(run_batch=batch)
+    ev, out = r2.threading.Event(), io.StringIO()
+    with contextlib.redirect_stdout(out):
+        open(away, "w").write(json.dumps({"from": "2020-01-01T00:00:00+01:00"}))
+        assert r2.winder_suite_step(cfg, st, ev) == "idle" and not seen, "Winder was used while away"
+        os.remove(away)
+        assert r2.winder_suite_step(cfg, st, ev) == "ran"           # a heavy task runs here: Winder works on
+        assert seen == [("abc1234567" + "0" * 30, sorted(names), "not quick")] and during == ["busy"] and not runs, (seen, during, runs)
+        assert not st.get("main_red"), "Winder marked main red"
+        assert r2.slow_pending(st)["files"] == 2, r2.slow_pending(st)
+        assert r2.winder_suite_step(cfg, st, ev) == "idle", "a file it tried went back to Winder"
+        st["tasks"]["H"]["status"] = "done"
+        while st.get("post_merge"):
+            assert r2.bg_full_step(cfg, st) == "ran"
+    ran = {f for r in runs for f in r}
+    assert ran == {"tests/test_b.py", "tests/test_c.py"} and st["main_red"] == ["tests/test_b.py"], (runs, st.get("main_red"))
+    r2.coord_module = lambda n: types.SimpleNamespace(run_batch=lambda *a: ([], "Winder does not answer"))
+    st["post_merge"] = [{"sha": "d" * 40, "ids": ["Q"], "files": ["tests/test_a.py"], "marker": "", "t": "x"}]
+    with contextlib.redirect_stdout(out):
+        assert r2.winder_suite_step(cfg, st, ev) == "error"
+        assert r2.bg_full_step(cfg, st) == "ran" and runs[-1] == ["tests/test_a.py"], runs
+
+
+@test
 def T111_a_task_with_a_stop_line_parks_above_it_instead_of_going_to_audit():
     # Pilot 12-21: TENSIONER-RESOLVE's spec said park above u 0.85; it ended ready with a row at 0.85-1.02 and no
     # card reached the coordinator. Now QUEUE.json stop_above_u + the block's worst_u park it with a card.

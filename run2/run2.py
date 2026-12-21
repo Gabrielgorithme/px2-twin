@@ -179,6 +179,10 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "post_merge_max_jobs": 8,
             "full_bg_nightly_at": "",                   # "HH:MM": one background cycle a day (else it loops)
             "full_bg_low_priority": True,               # background chunks at BELOW_NORMAL
+            # The waiting slow tests also run on Winder (coord/winder_suite.py; Gabriel 12-22), beside the workers and
+            # through a heavy task's pause. Only passes count there; this PC judges the rest.
+            "winder_suite": False, "winder_suite_shards": 3, "winder_suite_batch": 24,
+            "winder_ssh_config": os.path.join(ROOT, "run2_state", "winder", "ssh_config"),
             "bg_yield_to_tests": True,                  # background chunks give way to a merge or a TEST_LOCK waiter
             "prewarm_fixture": "twin_server",           # pre-warm only when a selected test needs it ("": any browser file)
             "prewarm_toy_builds": ["p2_sized"],         # toy packs baked after the post-merge pre-warm
@@ -3954,6 +3958,117 @@ def heavy_running(st: dict) -> bool:
     return bool(heavy_ids(st))
 
 
+WINDER_NOW: dict = {}               # {"key", "files": set} of the batch on Winder: this PC leaves those files alone
+
+
+def winder_key(st: dict, job: dict | None) -> str:
+    """The name of one waiting list: a post-merge job, or (None) the full cycle under way."""
+    return f"{job['sha']}|{','.join(job['ids'])}" if job else f"cycle|{(st.get('full_bg') or {}).get('started') or ''}"
+
+
+def winder_note(st: dict, key: str, what: str) -> set[str]:
+    """The files of a waiting list that passed on Winder (what "ok"), or that it ran at all ("tried")."""
+    return set((((st.get("winder_suite") or {}).get(key)) or {}).get(what) or [])
+
+
+def winder_left(st: dict, key: str, files: list[str]) -> list[str]:
+    """`files` without those that passed on Winder; the ones it tried and did not pass come first."""
+    ok, tried = winder_note(st, key, "ok"), winder_note(st, key, "tried")
+    return sorted((f for f in files if f not in ok), key=lambda f: f not in tried)
+
+
+def winder_free(key: str, files: list[str]) -> list[str]:
+    """`files` without those running on Winder now."""
+    return [f for f in files if not (WINDER_NOW.get("key") == key and f in WINDER_NOW.get("files", ()))]
+
+
+def winder_pick(settings: dict, st: dict) -> tuple[str, str, list[str], str] | None:
+    """(list key, commit, files, marker) of the next batch for Winder: the oldest post-merge job, then the cycle.
+    Files already red on main stay here."""
+    red = set(st.get("main_red") or [])
+    night = str(settings.get("nightly_marker") or "")
+    lists = [(winder_key(st, j), j["sha"], j["files"], j["marker"]) for j in (st.get("post_merge") or [])]
+    if (st.get("full_bg") or {}).get("todo"):
+        lists.append((winder_key(st, None), main_sha(), st["full_bg"]["todo"], f"not {night}" if night else ""))
+    for key, sha, files, marker in lists:
+        tried, busy = winder_note(st, key, "tried"), set(BG_FULL.get("names") or [])
+        todo = [f for f in files if f not in tried and f not in red and f not in busy]
+        if todo and sha:
+            return key, sha, todo[:max(int(settings.get("winder_suite_batch") or 24), 1)], marker
+    return None
+
+
+def winder_is_away(settings: dict) -> bool:
+    """Gabriel marked Winder as his for now (the FE runner's away file); no or an unreadable file means it is free."""
+    try:
+        with open(settings.get("winder_away_file") or "", encoding="utf-8") as f:
+            return time.time() >= dt.datetime.fromisoformat(json.load(f)["from"]).timestamp()
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+def winder_suite_step(settings: dict, st: dict, stop: threading.Event) -> str:
+    """One batch of waiting slow tests on Winder. Passes are written to st["winder_suite"][list]["ok"] as they come;
+    this thread never edits the lists themselves nor marks main red. Returns idle / ran / error."""
+    if winder_is_away(settings):
+        return "idle"
+    with STATE_LOCK:
+        got = winder_pick(settings, st)
+        if got:
+            WINDER_NOW.update(key=got[0], files=set(got[2]))
+    if not got:
+        return "idle"
+    key, sha, files, marker = got
+    t0, seen, looked = time.time(), [], [0.0, False]
+
+    def note(row: dict) -> None:
+        seen.append(row)
+        with STATE_LOCK:
+            live = {winder_key(st, j) for j in (st.get("post_merge") or [])} | {winder_key(st, None), key}
+            w = {k: v for k, v in (st.get("winder_suite") or {}).items() if k in live}
+            d = {k: list(v) for k, v in (w.get(key) or {}).items()}
+            for k in ["tried"] + (["ok"] if row["v"] in ("pass", "none") else []):
+                d[k] = sorted(set(d.get(k) or []) | {row["file"]})
+            w[key] = d
+            st["winder_suite"] = w
+            WINDER_NOW["files"] = set(WINDER_NOW.get("files") or ()) - {row["file"]}
+            save_state_unlocked(st)
+
+    def stopping() -> bool:
+        if time.time() - looked[0] > 10:
+            looked[:] = [time.time(), winder_is_away(settings)]
+        return looked[1] or stop.is_set() or os.path.exists(STOP) or os.path.exists(STOP_NOW)
+    try:
+        times = load_suite_times()
+        extra = ""
+        if float(settings.get("merge_quick_budget_s") or 0) > 0 and os.path.isfile(SLOW_EXTRA):
+            with open(SLOW_EXTRA, encoding="utf-8") as f:
+                extra = f.read()
+        _, err = coord_module("winder_suite").run_batch(
+            settings["winder_ssh_config"], sha, files, marker, extra, {f: 900 + 4 * times.get(f, 0.0) for f in files},
+            int(settings.get("winder_suite_shards") or 3), stopping, note)
+    finally:
+        WINDER_NOW.clear()
+    ok = [r for r in seen if r["v"] in ("pass", "none")]
+    rest = [f"{r['file']} ({r['v']})" for r in seen if r not in ok]
+    if seen or err:
+        say(f"slow tests on Winder: {len(ok)} of {len(files)} file(s) of {sha[:10]} passed in {(time.time() - t0) / 60:.0f} min"
+            + (f"; this PC judges {', '.join(rest)}" if rest else "") + (f"; {err}" if err else ""))
+    return "error" if err and err != "stopped" else "ran"
+
+
+def winder_suite_loop(settings: dict, st: dict, stop: threading.Event) -> None:
+    """Winder's thread: a batch whenever slow tests wait, until the run stops."""
+    while not (stop.is_set() or os.path.exists(STOP) or os.path.exists(STOP_NOW)):
+        try:
+            r = winder_suite_step(settings, st, stop)
+        except Exception:
+            import traceback
+            say("slow tests on Winder: error (it pauses 10 min):\n" + traceback.format_exc()[-1500:])
+            r = "error"
+        stop.wait({"ran": 3, "idle": 30}.get(r, 600))
+
+
 def slow_pending(st: dict) -> dict:
     """What the background tests have not run yet on main: {"files": test files waiting (post-merge jobs and the
     full cycle's chunks), "since": the oldest commit they wait on (10 chars), "nightly": the nightly-only tests wait}.
@@ -3963,10 +4078,14 @@ def slow_pending(st: dict) -> dict:
     files: set = set()
     olds = []       # (iso time, sha)
     for j in jobs:
-        files |= set(j.get("files") or [])
+        left = winder_left(st, winder_key(st, j), j.get("files") or [])
+        if not left:
+            continue
+        files |= set(left)
         olds.append((str(j.get("t") or ""), str(j.get("sha") or "")))
-    if cyc.get("todo") or cyc.get("night_todo"):
-        files |= set(cyc.get("todo") or [])
+    left = winder_left(st, winder_key(st, None), cyc.get("todo") or [])
+    if left or cyc.get("night_todo"):
+        files |= set(left)
         olds.append((str(cyc.get("started") or ""), str(cyc.get("sha0") or "")))
     olds = [o for o in olds if o[1]]
     return {"files": len(files), "since": min(olds)[1][:10] if olds else "", "nightly": bool(cyc.get("night_todo"))}
@@ -4010,7 +4129,14 @@ def post_merge_step(settings: dict, st: dict, abort: threading.Event, low: bool)
     git_out(FULL_WT, "checkout", "-f", "--detach", sha)
     red = set(st.get("main_red") or [])     # already red: an older merge's doing, the cycle re-checks those
     todo = [f for f in job["files"] if f not in red and os.path.isfile(os.path.join(FULL_WT, *f.split("/")))]
-    chunk = budget_chunk(todo, load_suite_times(), float(settings.get("full_bg_chunk_s") or 480))
+    key = winder_key(st, job)
+    with STATE_LOCK:
+        todo = winder_left(st, key, todo)
+        free = winder_free(key, todo)
+        if todo and not free:       # what is left runs on Winder now
+            return "winder"
+        chunk = budget_chunk(free, load_suite_times(), float(settings.get("full_bg_chunk_s") or 480))
+        BG_FULL.update(names=chunk)
     res = "pass"
     if chunk:
         BG_FULL.update(sha=sha[:10], files=len(chunk), left=len(todo), of=len(job["files"]), since=now_iso(),
@@ -4107,7 +4233,7 @@ def bg_full_step(settings: dict, st: dict) -> str:
             if r == "yield":
                 say("post-merge slow tests: gave way to a merge or a test run; the chunk goes back on the queue")
                 return "busy"
-            return r
+            return "busy" if r == "winder" else r
         if not cyc.get("todo") and not cyc.get("night_todo"):
             if sha in (cyc.get("last_sha"), st.get("green_sha")):
                 return "idle"
@@ -4134,7 +4260,14 @@ def bg_full_step(settings: dict, st: dict) -> str:
             chunk, here, mk = [], None, night
             rs, low = dict(settings, suite_shards=1, suite_shards_max=0, _run_nightly=True), False
         else:
-            chunk = budget_chunk(cyc["todo"], times, float(settings.get("full_bg_chunk_s") or 480))
+            key = winder_key(st, None)
+            with STATE_LOCK:
+                cyc["todo"] = winder_left(st, key, cyc["todo"])
+                free = winder_free(key, cyc["todo"])
+                if cyc["todo"] and not free:        # what is left runs on Winder now
+                    return "busy"
+                chunk = budget_chunk(free, times, float(settings.get("full_bg_chunk_s") or 480))
+                BG_FULL.update(names=chunk)
             here = [f for f in chunk if os.path.isfile(os.path.join(FULL_WT, *f.split("/")))]
         what = f"nightly-only tests (-m {night})" if here is None else "a chunk"
         BG_FULL.update(sha=sha[:10], files=len(here or []), left=len(cyc["todo"]), of=cyc["n"], since=now_iso())
@@ -5924,6 +6057,9 @@ def run_loop(args: argparse.Namespace) -> int:
     bg_thread = threading.Thread(target=bg_full_loop, args=(settings, st, bg_stop), daemon=True) if bg_on else None
     if bg_thread:
         bg_thread.start()
+    if bg_on and settings.get("winder_suite"):
+        threading.Thread(target=winder_suite_loop, args=(settings, st, bg_stop), daemon=True).start()
+        say("slow tests also run on Winder (run2/coord/winder_suite.py)")
     mpool = ThreadPoolExecutor(max_workers=8) if settings.get("merge_frees_worker") else None
     idle_said: tuple | None = None
     idle_line_said: list = [None]       # (free slots, idle_groups) last logged
