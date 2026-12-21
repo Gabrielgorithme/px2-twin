@@ -1,4 +1,4 @@
-# PX2 wrap-up: {TASK_ID} (Tier {TIER})
+# PX2 Wrap-up — {TASK_ID} (Tier {TIER})
 
 The run stopped your session on `{TASK_ID}` because {WHY}. Any command you had running was killed. You have {MINUTES} minutes for a handover only: start no new computation, solve or test run. The next session starts from your commits and your handoff, so what you write now decides how fast it gets going.
 
