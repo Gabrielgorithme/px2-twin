@@ -624,15 +624,35 @@
    "audit": "full"
   },
   {
+   "id": "PLAY-SHOT-START",
+   "tier": 2,
+   "priority": 35,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shot.py px2_twin/web/3d/test_toy_trigger.py",
+   "title": "Play: sometimes the shot moves only the trigger parts and not the string: every break shoots, or says plainly why not (Gabriel 12-21)",
+   "spec": "run2/specs/PLAY-SHOT-START.md",
+   "acceptance": [
+    "A table of every state where a break left the string still; from each one the string now moves together with the trigger parts, or the page shows the plain reason and the way out; no state waits for ever; tests fail on today's code; no sim number changed."
+   ],
+   "est_h": 1.5,
+   "mem_class": "browser",
+   "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
    "id": "DRYFIRE-RING",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
-    "DRYFIRE-EA-LOAD"
+    "DRYFIRE-EA-LOAD",
+    "PLAY-SHOT-START"
    ],
    "dep_reason": {
-    "DRYFIRE-EA-LOAD": "uses its repaired poses past brace"
+    "DRYFIRE-EA-LOAD": "uses its repaired poses past brace",
+    "PLAY-SHOT-START": "both change shot_play.js"
    },
    "tests": "tests/test_line_endings.py tests/test_twin_ring.py px2_twin/sims/shot_dynamics/test_past_brace.py px2_twin/sims/shot_dynamics/test_ringdown.py px2_twin/web/3d/test_toy_shot.py px2_twin/web/3d/test_shot.py",
    "title": "A dry fire keeps moving until it settles, in the timeline and in Play, from a computed motion (Gabriel 12-21, not a priority)",
