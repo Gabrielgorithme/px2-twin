@@ -5,17 +5,17 @@
    "mirror_parts": [
     "MirrorSliderBody_MidPlateV2#1"
    ],
-   "fe_key": "37470a4bc8f237a4",
+   "fe_key": "f0ecc4a2415d80c9",
    "body": 0,
    "load_case": "L1_cocking_MID_BR_pick_7075",
    "case_group": "latched",
-   "load": "carriage pins on MidPlateV2 on the px2_2026-12-17 plates (CAD stow groove; STOPS-CAD holes; MID-BR pick point string_x_B -130.14, share 1.0 on MidPlateV2, tied to OutPlateV2 at the two front screws, front screw rings held in y, rear holes held): front [-15.032, -75.162] N (|N1| 150.32 N) at x -107.34, rear [-1.173, -5.865] N (|N2| 11.73 N) at x -127.34; string 140.7 N at E40",
+   "load": "carriage pins on MidPlateV2 on the px2_2026-12-21 plates (T-bone slot) (CAD stow groove; STOPS-CAD holes; MID-BR pick point string_x_B -130.14, share 1.0 on MidPlateV2, tied to OutPlateV2 at the two front screws, front screw rings held in y, rear holes held): front [-15.032, -75.162] N (|N1| 150.32 N) at x -107.34, rear [-1.173, -5.865] N (|N2| 11.73 N) at x -127.34; string 140.7 N at E40",
    "allowable_MPa": 455.0,
    "allowable_name": "7075-T6 Sy 455 MPa (MID-BR D1)",
-   "source": "LIMB-TWIN re-solve on the px2_2026-12-17 plates (coordinator 12-18): docs/fe/fe_move/move2.py station_case with MESH_SET px2_2026-12-17 (both plates; STOPS-CAD stop holes and boss, TRIG-STOCK bush hole), study 37470a4bc8f237a4 (219,546 nodes; groove-edge singular corner 99.4 / 109.2 / 135.8 MPa, not converged as before), stations docs/fe/fe_move/stations_midplate.py --final --move2 (moving_midplate_v6; in-house vs CalculiX +0.015 % in the bridge window). Before: FE-EXPORT: MID-BR's pick case on the final CAD plates (docs/fe/crosscheck/mid_br.py pick_final, midbr_pick_final_fronty; d1c49d1a973acd20's drawn-groove plate sits up to 1.31 mm off the CAD's); FE-MOVE2: the same case with h 0.5 balls at the front slot's rear end (-181, 15.5) and the rear hole (-186, 16) and h 0.25 r 2.0 balls on both front screw hole axes at the plate faces y 3.5 and 7.5 (docs/fe/fe_move/move2.py station_case), moving-load stations on its mesh (docs/fe/fe_move/stations_midplate.py --move2)",
+   "source": "CAD-RESYNC-1220 re-solve on the px2_2026-12-21 plates (SEAR-BACKER's T-bone slot, SLOT-TBONE; pin D moved): docs/fe/resync1220/solve.py slot midplateV2_station (FE-MOVE2's station case, both plates from the set), study f0ecc4a2415d80c9 (207,259 nodes; same groove-edge singular corner, 134.77 MPa, +14.0 % from h 0.205 to 0.103 mm, not converged as on 12-17 and 12-20, 200 mm from the slot), stations docs/fe/resync1220/stations_midplate1221.py (moving_midplate_v7; in-house vs CalculiX -0.038 %). Before: 37470a4bc8f237a4 on the 12-17 plates (LIMB-TWIN); f6565c5271d598c8 on the 12-20 plate (FE-PLATES-1219, not registered). FE-EXPORT: MID-BR's pick case on the final CAD plates (docs/fe/crosscheck/mid_br.py pick_final, midbr_pick_final_fronty; d1c49d1a973acd20's drawn-groove plate sits up to 1.31 mm off the CAD's); FE-MOVE2: the same case with h 0.5 balls at the front slot's rear end (-181, 15.5) and the rear hole (-186, 16) and h 0.25 r 2.0 balls on both front screw hole axes at the plate faces y 3.5 and 7.5 (docs/fe/fe_move/move2.py station_case), moving-load stations on its mesh (docs/fe/fe_move/stations_midplate.py --move2)",
    "scaling": {
     "mode": "moving",
-    "station_cache": "moving_midplate_v6",
+    "station_cache": "moving_midplate_v7",
     "ratio": 8,
     "w_chunk": 32,
     "max_live_force_N": 356.0890886674828,
@@ -33,31 +33,14 @@
      }
     ],
     "valid_u_max": 1.0,
-    "note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch) on the 12-17 plates (mesh 37470a4b, LIMB-TWIN re-solve; b7aa265e on px2_2026-12-07_final before) (MidPlateV2 tied to OutPlateV2 at the front screws; h 0.5 at the front slot's rear end and the rear hole, h 0.25 at the front screw hole edges, FE-MOVE2)."
+    "note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch) on the 12-17 plates (mesh 37470a4b, LIMB-TWIN re-solve; b7aa265e on px2_2026-12-07_final before) (MidPlateV2 tied to OutPlateV2 at the front screws; h 0.5 at the front slot's rear end and the rear hole, h 0.25 at the front screw hole edges, FE-MOVE2); 12-21 T-bone plate: station study f0ecc4a2415d80c9 (moving_midplate_v7, CAD-RESYNC-1220)."
    },
    "not_converged": [],
    "accuracy": {
     "level": "approximate",
-    "note": "solved on the plate before pin D moved and the backer slot changed; TEMPORARY until CAD-RESYNC-1220 re-solves it on the saved slot. Slow-slide check below is the one on b7aa265e (12-07 plates); the 12-17 frames (move2_1217_ckpt.json truth4_38/83/107) were still solving when LIMB-TWIN handed over. FE-MOVE2 option (b) field b7aa265e (front screw hole edges refined to h 0.25), slow-slide check: frame 107 FAILS the 5 % governing-peak limit, bridge-window peak live 0.0575 vs contact 0.0535, +7.49 % at the CAD groove edge (2.27, 6.20, 10.69), a singular corner that is not converged (station study 85.7 / 109.8 / 121.3 MPa over three halvings, +9.4 % last); far field 0.0113 (limit 0.03) and far-field peak +3.59 % pass; frame 38 passes (far field 0.0034, governing and far-field peak +3.55 %, also at the groove edge); frame 83 passes (far field 0.0211, governing peak +2.40 %, far-field peak -0.44 %). On the previous field (051d2348) frame 83 failed the far field (0.0329 > 0.03 at the front lower screw hole edge, now refined: front-hole max du 0.0012 in frame 107) and frame 107's bridge peak read +0.49 %; front slot rear end reads up to 7.5 % low at h 0.5 vs h 0.25; front screw holes at h 0.25 agree with the coarser first mesh to du <= 0.0025 off the hole-edge rings (sample 83; h 0.125 not solvable, out of memory)"
+    "note": "Slow-slide check below is the one on b7aa265e (12-07 plates); the 12-17 frames (move2_1217_ckpt.json truth4_38/83/107) were still solving when LIMB-TWIN handed over. FE-MOVE2 option (b) field b7aa265e (front screw hole edges refined to h 0.25), slow-slide check: frame 107 FAILS the 5 % governing-peak limit, bridge-window peak live 0.0575 vs contact 0.0535, +7.49 % at the CAD groove edge (2.27, 6.20, 10.69), a singular corner that is not converged (station study 85.7 / 109.8 / 121.3 MPa over three halvings, +9.4 % last); far field 0.0113 (limit 0.03) and far-field peak +3.59 % pass; frame 38 passes (far field 0.0034, governing and far-field peak +3.55 %, also at the groove edge); frame 83 passes (far field 0.0211, governing peak +2.40 %, far-field peak -0.44 %). On the previous field (051d2348) frame 83 failed the far field (0.0329 > 0.03 at the front lower screw hole edge, now refined: front-hole max du 0.0012 in frame 107) and frame 107's bridge peak read +0.49 %; front slot rear end reads up to 7.5 % low at h 0.5 vs h 0.25; front screw holes at h 0.25 agree with the coarser first mesh to du <= 0.0025 off the hole-edge rings (sample 83; h 0.125 not solvable, out of memory) [12-21 T-bone plate (CAD-RESYNC-1220): stations re-built on f0ecc4a2415d80c9; the slow-slide frames were not re-run: the slot change is 200 mm from the governing groove-edge corner and the in-house reference reproduces CalculiX on the same mesh to -0.038 %]"
    },
-   "peak_to_nearest_vertex": "fe_node",
-   "allow_cad_mismatch": true,
-   "cad_mismatch_regions": [
-    {
-     "min_B": [
-      -212.5,
-      5.0,
-      10.0
-     ],
-     "max_B": [
-      -200.5,
-      8.0,
-      16.2
-     ],
-     "what": "pin D (sear-spring coil) hole moved 2.5 mm to B(-210.50, 12.25) and the stop-dowel hole replaced by the backer-bar slot (SEAR-CAD 12-19 edits 2-3); measured px2_2026-12-17 -> px2_2026-12-20 change box [-211.99, 5.5, 10.5]..[-201.01, 7.5, 15.68] + 0.5 mm"
-    }
-   ],
-   "cad_mismatch_note": "solved on the plate before pin D moved and the backer slot changed; TEMPORARY until CAD-RESYNC-1220 re-solves it on the saved slot. The 12-20 plate (CAD-RESYNC-1219, SEAR-CAD's edits) moved pin D 2.5 mm and put the backer-bar slot in place of the stop-dowel hole; SEAR-BACKER then saved a new slot (4.05 x 2.05 mm, BackerFlatHSS2x4) that px2_2026-12-20 does not hold yet. The field's governing spot is 203 mm from these changes; the solved mesh is 1.27 mm off the 12-20 plate only inside cad_mismatch_regions; the slot area is judged by SEAR-BACKER's and HSS-FATIGUE's solves on the saved geometry, not by this field. FE-PLATES-1219 re-solved the same study on the 12-20 plate (old slot, pin D moved): f6565c5271d598c8, 122.51 MPa at the same groove-edge corner (2.34, 6.20, 10.77), +10.1 % from local h 0.212 to 0.106 mm (this field 37470a4bc8f237a4: 135.78 MPa, +19.6 %, not converged): a singular corner, the value follows the mesh. The field stays on 37470a4bc8f237a4 because the slot changes again in CAD-RESYNC-1220, which re-solves it on the saved slot (FE-PLATES-1219 decision 8). TEMPORARY (TWIN-MESH-1220 under the coordinator's approval in its spec and Gabriel's 12-16 temporary-measures rule; owner moved from FE-PLATES-1219 to CAD-RESYNC-1220 by the coordinator's 12-20 ~11:30 option B): CAD-RESYNC-1220 builds the mesh set with the saved slot, re-solves this field on it and removes this flag"
+   "peak_to_nearest_vertex": "fe_node"
   }
  ]
 }

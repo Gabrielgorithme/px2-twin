@@ -1,0 +1,25 @@
+{
+ "entries": [],
+ "registered_in_place": {
+  "note": "CAD-RESYNC-1220 (12-21): the MidPlateV2 moving field is re-registered in place in FE-MOVE.json (a (part, load_case) may be registered only once); the Sear field in place in FE-TRIG.json on SEAR-EDGE's stage C. Written by docs/fe/resync1220/register_midplate1221.py and register_sear1221.py.",
+  "studies": [
+   {
+    "file": "FE-MOVE.json",
+    "part": "SliderBody_MidPlateV2#1",
+    "load_case": "L1_cocking_MID_BR_pick_7075",
+    "old_fe_key": "37470a4bc8f237a4",
+    "fe_key": "f0ecc4a2415d80c9",
+    "station_cache": "moving_midplate_v7",
+    "status": "final on px2_2026-12-21, TEMPORARY flag removed"
+   },
+   {
+    "file": "FE-TRIG.json",
+    "part": "Sear#1",
+    "load_case": "L2_latched_600N_mu030_4140",
+    "old_fe_key": "f059a61ad6cdfcdf",
+    "fe_key": "79b21b56fb5a4a75",
+    "status": "final on px2_2026-12-21 (SEAR-EDGE stage C), 22 not_converged spheres removed"
+   }
+  ]
+ }
+}
