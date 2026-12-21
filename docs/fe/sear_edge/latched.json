@@ -1,0 +1,1517 @@
+{
+ "_labels": "geometry measured (CAD STEP); loads simulated (latch twin, 2D); stresses simulated (CalculiX C3D10, tools/fe).",
+ "step": "docs/fe/inputs/Sear_2026-12-21.step",
+ "step_sha256": "2c8d34051c30e74307dfa16e003f1c4b246f05e17bf33480a1a7c496a5f9658c",
+ "limit_static_MPa": 460.0,
+ "limit_fatigue_MPa": 369.8,
+ "fatigue_scale": 0.68,
+ "latch_row": "l2cad_v-0.52_c2.8_s-10.1_d600_mu030_rest-0.95",
+ "stages": {
+  "A": {
+   "key": "d542a198d5d98a9e",
+   "n_nodes": 242782,
+   "peak_vm_MPa": 272.6444841742069,
+   "peak_at": [
+    -202.5008004965469,
+    -4.089868943456901,
+    1.9422473463735774
+   ],
+   "warnings": [],
+   "reaction_audit": {
+    "applied_N": [
+     -495.55183633529134,
+     1.504147609417139e-12,
+     1140.0436418819913
+    ],
+    "applied_mag_N": 1243.0893483136413,
+    "ref_load_N": 1243.0893483136413,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     495.5518,
+     1.026783e-11,
+     -1140.044
+    ],
+    "total_reaction_mag_N": 1243.0896622606272,
+    "equilibrium_residual_N": [
+     -3.633529132684998e-05,
+     1.1771977609417139e-11,
+     -0.00035811800876217603
+    ],
+    "equilibrium_error_N": 0.00035995661071244853,
+    "equilibrium_error_pct": 2.895661612745383e-05,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "pivot pin (radial)",
+      "dofs": "x",
+      "n_nodes": 961,
+      "stabilizer": false,
+      "force_N": [
+       495.5518,
+       1.026783e-11,
+       -1140.044
+      ],
+      "mag_N": 1243.0896622606272,
+      "pct_of_applied": 100.0000252553838
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "axial stabilizer",
+      "dofs": "y",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       0.5152364,
+       1.827011e-12,
+       -3.250294
+      ],
+      "mag_N": 3.290878246657108,
+      "pct_of_applied": 0.26473384645451836
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "tangential stabilizer",
+      "dofs": "x",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       0.2553739,
+       3.142235e-14,
+       -5.65048
+      ],
+      "mag_N": 5.656247878161035,
+      "pct_of_applied": 0.45501539256484075
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "spots": [
+    {
+     "region": "+y nose-dowel hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 270.5,
+     "at_B": [
+      -190.375,
+      4.52,
+      14.87
+     ]
+    },
+    {
+     "region": "-y nose-dowel hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 268.6,
+     "at_B": [
+      -190.367,
+      -4.861,
+      14.95
+     ]
+    },
+    {
+     "region": "+y roller-axle hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 271.5,
+     "at_B": [
+      -202.431,
+      4.426,
+      1.952
+     ]
+    },
+    {
+     "region": "-y roller-axle hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 272.6,
+     "at_B": [
+      -202.501,
+      -4.09,
+      1.942
+     ]
+    },
+    {
+     "region": "+y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 228.3,
+     "at_B": [
+      -193.254,
+      4.14,
+      15.585
+     ]
+    },
+    {
+     "region": "-y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 227.1,
+     "at_B": [
+      -193.219,
+      -4.199,
+      15.668
+     ]
+    },
+    {
+     "region": "+y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 165.9,
+     "at_B": [
+      -198.989,
+      3.439,
+      1.604
+     ]
+    },
+    {
+     "region": "-y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 166.3,
+     "at_B": [
+      -198.986,
+      -3.437,
+      1.608
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 167.6,
+     "at_B": [
+      -202.394,
+      3.438,
+      4.314
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 163.6,
+     "at_B": [
+      -202.165,
+      -3.389,
+      4.403
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 69.2,
+     "at_B": [
+      -193.044,
+      3.431,
+      18.544
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 61.7,
+     "at_B": [
+      -193.044,
+      -3.431,
+      18.544
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 167.9,
+     "at_B": [
+      -192.74,
+      3.462,
+      17.073
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 166.7,
+     "at_B": [
+      -192.755,
+      -3.456,
+      17.0
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 189.5,
+     "at_B": [
+      -193.324,
+      3.986,
+      14.674
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 187.7,
+     "at_B": [
+      -193.323,
+      -3.991,
+      14.671
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 268.9,
+     "at_B": [
+      -190.367,
+      3.889,
+      14.95
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 264.8,
+     "at_B": [
+      -190.367,
+      -4.035,
+      15.035
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 134.3,
+     "at_B": [
+      -190.374,
+      3.586,
+      11.431
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 130.8,
+     "at_B": [
+      -191.829,
+      -3.486,
+      10.228
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 202.0,
+     "at_B": [
+      -192.767,
+      3.551,
+      16.22
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 201.8,
+     "at_B": [
+      -192.768,
+      -3.551,
+      16.219
+     ]
+    }
+   ],
+   "local_peaks": [
+    {
+     "vm_MPa": 272.6,
+     "at_B": [
+      -202.501,
+      -4.09,
+      1.942
+     ]
+    },
+    {
+     "vm_MPa": 271.5,
+     "at_B": [
+      -202.431,
+      4.426,
+      1.952
+     ]
+    },
+    {
+     "vm_MPa": 270.5,
+     "at_B": [
+      -190.375,
+      4.52,
+      14.87
+     ]
+    },
+    {
+     "vm_MPa": 268.6,
+     "at_B": [
+      -190.367,
+      -4.861,
+      14.95
+     ]
+    },
+    {
+     "vm_MPa": 249.4,
+     "at_B": [
+      -193.346,
+      4.861,
+      15.26
+     ]
+    },
+    {
+     "vm_MPa": 245.1,
+     "at_B": [
+      -193.355,
+      -4.812,
+      15.179
+     ]
+    },
+    {
+     "vm_MPa": 216.2,
+     "at_B": [
+      -202.199,
+      -3.986,
+      -0.029
+     ]
+    },
+    {
+     "vm_MPa": 215.2,
+     "at_B": [
+      -202.199,
+      3.985,
+      -0.029
+     ]
+    },
+    {
+     "vm_MPa": 210.5,
+     "at_B": [
+      -192.946,
+      -3.659,
+      16.063
+     ]
+    },
+    {
+     "vm_MPa": 209.4,
+     "at_B": [
+      -192.868,
+      3.693,
+      16.137
+     ]
+    }
+   ]
+  },
+  "B": {
+   "key": "d78df60e8f4dc002",
+   "n_nodes": 336145,
+   "peak_vm_MPa": 275.2266624456439,
+   "peak_at": [
+    -202.41552479455447,
+    -3.9383176994554163,
+    1.958383818189401
+   ],
+   "warnings": [],
+   "reaction_audit": {
+    "applied_N": [
+     -495.5518363352913,
+     4.985674064350229e-12,
+     1140.0436418819918
+    ],
+    "applied_mag_N": 1243.0893483136417,
+    "ref_load_N": 1243.0893483136417,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     495.5518,
+     1.5899e-11,
+     -1140.044
+    ],
+    "total_reaction_mag_N": 1243.0896622606272,
+    "equilibrium_residual_N": [
+     -3.6335291270006564e-05,
+     2.0884674064350228e-11,
+     -0.0003581180083074287
+    ],
+    "equilibrium_error_N": 0.0003599566102542864,
+    "equilibrium_error_pct": 2.895661609059708e-05,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "pivot pin (radial)",
+      "dofs": "x",
+      "n_nodes": 1177,
+      "stabilizer": false,
+      "force_N": [
+       495.5518,
+       1.5899e-11,
+       -1140.044
+      ],
+      "mag_N": 1243.0896622606272,
+      "pct_of_applied": 100.00002525538378
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "axial stabilizer",
+      "dofs": "y",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       0.4608058,
+       -6.394885e-13,
+       -6.020402
+      ],
+      "mag_N": 6.038011446404987,
+      "pct_of_applied": 0.4857262637312493
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "tangential stabilizer",
+      "dofs": "x",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       0.4288417,
+       3.822359e-13,
+       -4.812862
+      ],
+      "mag_N": 4.8319298251012395,
+      "pct_of_applied": 0.38870334072576285
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "spots": [
+    {
+     "region": "+y nose-dowel hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 270.7,
+     "at_B": [
+      -190.366,
+      4.479,
+      14.983
+     ]
+    },
+    {
+     "region": "-y nose-dowel hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 268.7,
+     "at_B": [
+      -190.368,
+      -4.271,
+      14.924
+     ]
+    },
+    {
+     "region": "+y roller-axle hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 275.1,
+     "at_B": [
+      -202.447,
+      3.988,
+      1.952
+     ]
+    },
+    {
+     "region": "-y roller-axle hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 275.2,
+     "at_B": [
+      -202.416,
+      -3.938,
+      1.958
+     ]
+    },
+    {
+     "region": "+y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 228.4,
+     "at_B": [
+      -193.24,
+      4.204,
+      15.622
+     ]
+    },
+    {
+     "region": "-y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 227.6,
+     "at_B": [
+      -193.239,
+      -4.209,
+      15.624
+     ]
+    },
+    {
+     "region": "+y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 166.9,
+     "at_B": [
+      -199.011,
+      3.427,
+      1.813
+     ]
+    },
+    {
+     "region": "-y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 166.7,
+     "at_B": [
+      -199.054,
+      -3.452,
+      1.748
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 169.6,
+     "at_B": [
+      -202.253,
+      3.408,
+      4.378
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 169.9,
+     "at_B": [
+      -202.314,
+      -3.415,
+      4.366
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 70.2,
+     "at_B": [
+      -192.973,
+      3.456,
+      18.478
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 62.8,
+     "at_B": [
+      -192.973,
+      -3.456,
+      18.478
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 172.9,
+     "at_B": [
+      -192.708,
+      3.474,
+      17.001
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 169.5,
+     "at_B": [
+      -192.741,
+      -3.465,
+      17.006
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 190.2,
+     "at_B": [
+      -193.325,
+      3.988,
+      14.68
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 189.3,
+     "at_B": [
+      -193.333,
+      -3.919,
+      14.713
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 267.2,
+     "at_B": [
+      -190.367,
+      3.91,
+      14.95
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 264.1,
+     "at_B": [
+      -190.365,
+      -4.066,
+      15.027
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 134.2,
+     "at_B": [
+      -190.403,
+      3.539,
+      11.39
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 131.6,
+     "at_B": [
+      -191.764,
+      -3.49,
+      9.902
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 207.4,
+     "at_B": [
+      -192.793,
+      3.544,
+      16.201
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 205.7,
+     "at_B": [
+      -192.783,
+      -3.588,
+      16.209
+     ]
+    }
+   ],
+   "local_peaks": [
+    {
+     "vm_MPa": 275.2,
+     "at_B": [
+      -202.416,
+      -3.938,
+      1.958
+     ]
+    },
+    {
+     "vm_MPa": 275.1,
+     "at_B": [
+      -202.447,
+      3.988,
+      1.952
+     ]
+    },
+    {
+     "vm_MPa": 270.7,
+     "at_B": [
+      -190.366,
+      4.479,
+      14.983
+     ]
+    },
+    {
+     "vm_MPa": 268.7,
+     "at_B": [
+      -190.368,
+      -4.271,
+      14.924
+     ]
+    },
+    {
+     "vm_MPa": 247.1,
+     "at_B": [
+      -193.356,
+      4.846,
+      15.168
+     ]
+    },
+    {
+     "vm_MPa": 246.0,
+     "at_B": [
+      -193.359,
+      -4.853,
+      15.151
+     ]
+    },
+    {
+     "vm_MPa": 215.5,
+     "at_B": [
+      -202.227,
+      3.979,
+      -0.026
+     ]
+    },
+    {
+     "vm_MPa": 215.4,
+     "at_B": [
+      -202.183,
+      -3.899,
+      -0.026
+     ]
+    },
+    {
+     "vm_MPa": 212.8,
+     "at_B": [
+      -192.918,
+      3.532,
+      16.091
+     ]
+    },
+    {
+     "vm_MPa": 210.5,
+     "at_B": [
+      -192.971,
+      -3.665,
+      16.036
+     ]
+    }
+   ]
+  },
+  "C": {
+   "key": "79b21b56fb5a4a75",
+   "n_nodes": 608428,
+   "peak_vm_MPa": 274.9985062239391,
+   "peak_at": [
+    -202.44828863246937,
+    4.004387918656266,
+    1.9530691168802865
+   ],
+   "warnings": [],
+   "reaction_audit": {
+    "applied_N": [
+     -495.55183633529253,
+     -1.5540933522678027e-11,
+     1140.0436418819922
+    ],
+    "applied_mag_N": 1243.0893483136426,
+    "ref_load_N": 1243.0893483136426,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     495.5518,
+     1.624761e-11,
+     -1140.044
+    ],
+    "total_reaction_mag_N": 1243.0896622606272,
+    "equilibrium_residual_N": [
+     -3.633529252056178e-05,
+     7.066764773219719e-13,
+     -0.00035811800785268133
+    ],
+    "equilibrium_error_N": 0.0003599566099280966,
+    "equilibrium_error_pct": 2.8956616064356808e-05,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "pivot pin (radial)",
+      "dofs": "x",
+      "n_nodes": 1192,
+      "stabilizer": false,
+      "force_N": [
+       495.5518,
+       1.624761e-11,
+       -1140.044
+      ],
+      "mag_N": 1243.0896622606272,
+      "pct_of_applied": 100.00002525538369
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "axial stabilizer",
+      "dofs": "y",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       0.4238847,
+       -5.817569e-14,
+       -6.162813
+      ],
+      "mag_N": 6.1773734152844515,
+      "pct_of_applied": 0.4969372011484604
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "tangential stabilizer",
+      "dofs": "x",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       0.4335023,
+       1.456884e-13,
+       -4.865167
+      ],
+      "mag_N": 4.884442054318414,
+      "pct_of_applied": 0.39292767337638107
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "spots": [
+    {
+     "region": "+y nose-dowel hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 270.2,
+     "at_B": [
+      -190.368,
+      4.398,
+      14.933
+     ]
+    },
+    {
+     "region": "-y nose-dowel hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 268.3,
+     "at_B": [
+      -190.366,
+      -4.708,
+      14.966
+     ]
+    },
+    {
+     "region": "+y roller-axle hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 275.0,
+     "at_B": [
+      -202.448,
+      4.004,
+      1.953
+     ]
+    },
+    {
+     "region": "-y roller-axle hole (bearing load applied on its face)",
+     "kind": "hole",
+     "vm_MPa": 274.6,
+     "at_B": [
+      -202.441,
+      -3.943,
+      1.954
+     ]
+    },
+    {
+     "region": "+y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 229.1,
+     "at_B": [
+      -193.248,
+      4.195,
+      15.605
+     ]
+    },
+    {
+     "region": "-y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 227.7,
+     "at_B": [
+      -193.216,
+      -4.279,
+      15.674
+     ]
+    },
+    {
+     "region": "+y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 167.4,
+     "at_B": [
+      -199.052,
+      3.452,
+      1.751
+     ]
+    },
+    {
+     "region": "-y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 167.5,
+     "at_B": [
+      -199.003,
+      -3.431,
+      1.761
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 170.0,
+     "at_B": [
+      -202.239,
+      3.419,
+      4.356
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 169.7,
+     "at_B": [
+      -202.311,
+      -3.431,
+      4.332
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 70.3,
+     "at_B": [
+      -192.93,
+      3.503,
+      18.442
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 62.6,
+     "at_B": [
+      -192.958,
+      -3.483,
+      18.465
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 173.9,
+     "at_B": [
+      -192.703,
+      3.476,
+      17.008
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 170.5,
+     "at_B": [
+      -192.703,
+      -3.476,
+      17.007
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 192.0,
+     "at_B": [
+      -193.333,
+      3.953,
+      14.714
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 191.6,
+     "at_B": [
+      -193.328,
+      -3.979,
+      14.692
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 267.8,
+     "at_B": [
+      -190.365,
+      4.035,
+      15.005
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 264.4,
+     "at_B": [
+      -190.365,
+      -4.007,
+      14.99
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 134.3,
+     "at_B": [
+      -190.395,
+      3.542,
+      11.402
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 131.8,
+     "at_B": [
+      -191.76,
+      -3.492,
+      9.935
+     ]
+    },
+    {
+     "region": "+y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 209.4,
+     "at_B": [
+      -192.802,
+      3.498,
+      16.195
+     ]
+    },
+    {
+     "region": "-y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
+     "kind": "step",
+     "vm_MPa": 206.3,
+     "at_B": [
+      -192.781,
+      -3.508,
+      16.211
+     ]
+    }
+   ],
+   "local_peaks": [
+    {
+     "vm_MPa": 275.0,
+     "at_B": [
+      -202.448,
+      4.004,
+      1.953
+     ]
+    },
+    {
+     "vm_MPa": 274.6,
+     "at_B": [
+      -202.441,
+      -3.943,
+      1.954
+     ]
+    },
+    {
+     "vm_MPa": 270.2,
+     "at_B": [
+      -190.368,
+      4.398,
+      14.933
+     ]
+    },
+    {
+     "vm_MPa": 268.3,
+     "at_B": [
+      -190.366,
+      -4.708,
+      14.966
+     ]
+    },
+    {
+     "vm_MPa": 246.5,
+     "at_B": [
+      -193.34,
+      4.938,
+      15.287
+     ]
+    },
+    {
+     "vm_MPa": 244.9,
+     "at_B": [
+      -193.344,
+      -4.733,
+      15.273
+     ]
+    },
+    {
+     "vm_MPa": 217.3,
+     "at_B": [
+      -202.212,
+      -3.894,
+      -0.029
+     ]
+    },
+    {
+     "vm_MPa": 214.0,
+     "at_B": [
+      -202.275,
+      3.74,
+      -0.03
+     ]
+    },
+    {
+     "vm_MPa": 210.1,
+     "at_B": [
+      -192.985,
+      3.665,
+      16.021
+     ]
+    },
+    {
+     "vm_MPa": 207.5,
+     "at_B": [
+      -192.869,
+      -3.596,
+      16.138
+     ]
+    }
+   ]
+  }
+ },
+ "spots": [
+  {
+   "region": "+y nose-dowel hole (bearing load applied on its face)",
+   "kind": "hole",
+   "A": 270.5,
+   "B": 270.7,
+   "C": 270.2,
+   "at_B_C": [
+    -190.368,
+    4.398,
+    14.933
+   ],
+   "change_B_to_C_pct": -0.19,
+   "converged": true,
+   "u_static_600N": 0.587,
+   "u_fatigue_408N": 0.497
+  },
+  {
+   "region": "-y nose-dowel hole (bearing load applied on its face)",
+   "kind": "hole",
+   "A": 268.6,
+   "B": 268.7,
+   "C": 268.3,
+   "at_B_C": [
+    -190.366,
+    -4.708,
+    14.966
+   ],
+   "change_B_to_C_pct": -0.15,
+   "converged": true,
+   "u_static_600N": 0.583,
+   "u_fatigue_408N": 0.493
+  },
+  {
+   "region": "+y roller-axle hole (bearing load applied on its face)",
+   "kind": "hole",
+   "A": 271.5,
+   "B": 275.1,
+   "C": 275.0,
+   "at_B_C": [
+    -202.448,
+    4.004,
+    1.953
+   ],
+   "change_B_to_C_pct": -0.04,
+   "converged": true,
+   "u_static_600N": 0.598,
+   "u_fatigue_408N": 0.506
+  },
+  {
+   "region": "-y roller-axle hole (bearing load applied on its face)",
+   "kind": "hole",
+   "A": 272.6,
+   "B": 275.2,
+   "C": 274.6,
+   "at_B_C": [
+    -202.441,
+    -3.943,
+    1.954
+   ],
+   "change_B_to_C_pct": -0.22,
+   "converged": true,
+   "u_static_600N": 0.597,
+   "u_fatigue_408N": 0.505
+  },
+  {
+   "region": "+y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 228.3,
+   "B": 228.4,
+   "C": 229.1,
+   "at_B_C": [
+    -193.248,
+    4.195,
+    15.605
+   ],
+   "change_B_to_C_pct": 0.31,
+   "converged": true,
+   "u_static_600N": 0.498,
+   "u_fatigue_408N": 0.421
+  },
+  {
+   "region": "-y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 227.1,
+   "B": 227.6,
+   "C": 227.7,
+   "at_B_C": [
+    -193.216,
+    -4.279,
+    15.674
+   ],
+   "change_B_to_C_pct": 0.04,
+   "converged": true,
+   "u_static_600N": 0.495,
+   "u_fatigue_408N": 0.419
+  },
+  {
+   "region": "+y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 165.9,
+   "B": 166.9,
+   "C": 167.4,
+   "at_B_C": [
+    -199.052,
+    3.452,
+    1.751
+   ],
+   "change_B_to_C_pct": 0.3,
+   "converged": true,
+   "u_static_600N": 0.364,
+   "u_fatigue_408N": 0.308
+  },
+  {
+   "region": "-y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 166.3,
+   "B": 166.7,
+   "C": 167.5,
+   "at_B_C": [
+    -199.003,
+    -3.431,
+    1.761
+   ],
+   "change_B_to_C_pct": 0.48,
+   "converged": true,
+   "u_static_600N": 0.364,
+   "u_fatigue_408N": 0.308
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 167.6,
+   "B": 169.6,
+   "C": 170.0,
+   "at_B_C": [
+    -202.239,
+    3.419,
+    4.356
+   ],
+   "change_B_to_C_pct": 0.24,
+   "converged": true,
+   "u_static_600N": 0.37,
+   "u_fatigue_408N": 0.313
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 163.6,
+   "B": 169.9,
+   "C": 169.7,
+   "at_B_C": [
+    -202.311,
+    -3.431,
+    4.332
+   ],
+   "change_B_to_C_pct": -0.12,
+   "converged": true,
+   "u_static_600N": 0.369,
+   "u_fatigue_408N": 0.312
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 69.2,
+   "B": 70.2,
+   "C": 70.3,
+   "at_B_C": [
+    -192.93,
+    3.503,
+    18.442
+   ],
+   "change_B_to_C_pct": 0.14,
+   "converged": true,
+   "u_static_600N": 0.153,
+   "u_fatigue_408N": 0.129
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 61.7,
+   "B": 62.8,
+   "C": 62.6,
+   "at_B_C": [
+    -192.958,
+    -3.483,
+    18.465
+   ],
+   "change_B_to_C_pct": -0.32,
+   "converged": true,
+   "u_static_600N": 0.136,
+   "u_fatigue_408N": 0.115
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 167.9,
+   "B": 172.9,
+   "C": 173.9,
+   "at_B_C": [
+    -192.703,
+    3.476,
+    17.008
+   ],
+   "change_B_to_C_pct": 0.58,
+   "converged": true,
+   "u_static_600N": 0.378,
+   "u_fatigue_408N": 0.32
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 166.7,
+   "B": 169.5,
+   "C": 170.5,
+   "at_B_C": [
+    -192.703,
+    -3.476,
+    17.007
+   ],
+   "change_B_to_C_pct": 0.59,
+   "converged": true,
+   "u_static_600N": 0.371,
+   "u_fatigue_408N": 0.314
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 189.5,
+   "B": 190.2,
+   "C": 192.0,
+   "at_B_C": [
+    -193.333,
+    3.953,
+    14.714
+   ],
+   "change_B_to_C_pct": 0.94,
+   "converged": true,
+   "u_static_600N": 0.417,
+   "u_fatigue_408N": 0.353
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 187.7,
+   "B": 189.3,
+   "C": 191.6,
+   "at_B_C": [
+    -193.328,
+    -3.979,
+    14.692
+   ],
+   "change_B_to_C_pct": 1.2,
+   "converged": true,
+   "u_static_600N": 0.417,
+   "u_fatigue_408N": 0.352
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 268.9,
+   "B": 267.2,
+   "C": 267.8,
+   "at_B_C": [
+    -190.365,
+    4.035,
+    15.005
+   ],
+   "change_B_to_C_pct": 0.22,
+   "converged": true,
+   "u_static_600N": 0.582,
+   "u_fatigue_408N": 0.492
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 264.8,
+   "B": 264.1,
+   "C": 264.4,
+   "at_B_C": [
+    -190.365,
+    -4.007,
+    14.99
+   ],
+   "change_B_to_C_pct": 0.11,
+   "converged": true,
+   "u_static_600N": 0.575,
+   "u_fatigue_408N": 0.486
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 134.3,
+   "B": 134.2,
+   "C": 134.3,
+   "at_B_C": [
+    -190.395,
+    3.542,
+    11.402
+   ],
+   "change_B_to_C_pct": 0.07,
+   "converged": true,
+   "u_static_600N": 0.292,
+   "u_fatigue_408N": 0.247
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 130.8,
+   "B": 131.6,
+   "C": 131.8,
+   "at_B_C": [
+    -191.76,
+    -3.492,
+    9.935
+   ],
+   "change_B_to_C_pct": 0.15,
+   "converged": true,
+   "u_static_600N": 0.287,
+   "u_fatigue_408N": 0.242
+  },
+  {
+   "region": "+y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 202.0,
+   "B": 207.4,
+   "C": 209.4,
+   "at_B_C": [
+    -192.802,
+    3.498,
+    16.195
+   ],
+   "change_B_to_C_pct": 0.96,
+   "converged": true,
+   "u_static_600N": 0.455,
+   "u_fatigue_408N": 0.385
+  },
+  {
+   "region": "-y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
+   "kind": "step",
+   "A": 201.8,
+   "B": 205.7,
+   "C": 206.3,
+   "at_B_C": [
+    -192.781,
+    -3.508,
+    16.211
+   ],
+   "change_B_to_C_pct": 0.29,
+   "converged": true,
+   "u_static_600N": 0.448,
+   "u_fatigue_408N": 0.379
+  }
+ ]
+}
