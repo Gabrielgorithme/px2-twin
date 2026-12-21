@@ -4223,7 +4223,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         paths = sorted({p for rows in changes.values() for _, p in rows})
         if quick:       # - the nightly-only tests; the browser smoke tests after it for UI/twin/toy paths
             quick, smoke_on = merge_quick_expr(settings, browser_needed(settings, paths))
-        if not light and len(cars) == 1 and docs_only_paths(paths):
+        if not light and len(cars) == 1 and light_paths_setting(settings) and docs_only_paths(paths):     # [] = off
             light, why = True, f"docs only ({len(paths)} file(s): {', '.join(paths[:4])}{' ...' if len(paths) > 4 else ''})"
         if light:
             tl = light_merge_tests(MERGE_WT, [t for t, _ in cars], paths)

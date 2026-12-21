@@ -1029,7 +1029,7 @@ def T48_which_changes_are_light():
 @test
 def T49_a_train_with_one_heavy_branch_runs_the_full_suite():
     c = Ctx("t49", [task("X", tests=""), task("A", tests=""), task("B", tests="")],
-            {"X.builder": [W("x.txt")], "A.builder": [dict(W("docs/handoffs/A.md"), sleep=3)],
+            {"X.builder": [W("x.txt")], "A.builder": [dict(W("data/cad_snapshots/classification.json"), sleep=3)],
              "B.builder": [dict(W("b.py"), sleep=3)]})
     slow_suite(c)
     rc, out = c.run("run", "--workers", "3", "--skip-preflight", timeout=300)
@@ -1227,8 +1227,8 @@ def T57_persistent_build_cache_reused_across_merges_and_pruned():
         "    d = os.environ['PX2_TWIN_CACHE_DIR']\n"
         "    prev = sorted(f for f in os.listdir(d) if f.endswith('.json'))\n"
         "    open(os.path.join(os.environ['PX2_ROOT'], 'seen_cache.txt'), 'a').write(f'{len(prev)}\\n')\n"
-        "    for i in range(2):\n"
-        "        open(os.path.join(d, f'item_{len(prev)}_{i}.json'), 'w').write('{}')\n"
+        "    for i in range(2):\n"     # two builds of one new key, named as the cache names them: <build>_<key[:24]>
+        "        open(os.path.join(d, f'item{i}_{len(prev):024x}.json'), 'w').write('{}')\n"
     )
     git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "build cache probe")
     rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
@@ -1236,7 +1236,7 @@ def T57_persistent_build_cache_reused_across_merges_and_pruned():
     bdir = os.path.join(c.root, "run2_state", "twin_build_cache")
     assert os.path.isdir(bdir)
     kept = [f for f in os.listdir(bdir) if f.endswith(".json")]
-    assert len(kept) == 2, f"expected cache pruned to 2 files, got {kept}"
+    assert len(kept) == 2, f"expected cache pruned to 2 build keys' files, got {kept}"     # keys, not files (P-D)
     seen = [int(x) for x in open(os.path.join(c.root, "seen_cache.txt")).read().split()]
     assert seen == [0, 2], f"expected 0 cached on 1st merge and 2 on 2nd merge, got {seen}"
 
