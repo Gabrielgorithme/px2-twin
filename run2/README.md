@@ -230,6 +230,16 @@ No restart is needed to change the queue or to take a task by hand:
 - **A malformed `QUEUE.json` never stops the live run:** any error while reading or checking it is a refused change.
 - **`run2_state\live.json`** (written every loop) says what the run is doing: pid, workers, `--cad`, running tasks with their worktree and start time, who holds SolidWorks and what halts it, the queue in use and the last refused change, waiting inbox orders. The dashboard reads it.
 
+## New run (Gabriel 12-21: finished tasks are history)
+
+`python run2/run2.py new-run --name "Run 4" [--old-name "Run 3"] [--apply]`, on a stopped run only (refused while
+run.lock is held; dry run without `--apply`). It moves every task of QUEUE.json to `run2/queue_archive/<old>.json`,
+leaves QUEUE.json with its settings, a `"run": {"name", "started"}` header and no task, and moves the per-task state
+(state.json's tasks, questions/, cards/, STATUS.md, NEEDS_GABRIEL.md, FOLLOW_UPS.md, MAIN_RED.md, pending inbox
+orders) to `run2_state/_archive/<old>/`. Nothing is deleted. A dep on an archived id counts as done (run2 moves it to
+`deps_archived`); an unknown id is still an error, and a new task may not reuse an archived id. metrics.jsonl and the
+logs keep going: this run's rows are those at or after `run.started`; live.json carries `run`.
+
 ## Scheduling (audit 12-21: the run was bound by its dependency chain)
 
 ### QUEUE.json task fields for scheduling (all optional; `run2/coord/queue_lint.py` checks a queue)

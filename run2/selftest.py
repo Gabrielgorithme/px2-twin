@@ -82,7 +82,7 @@ if step.get("merge_main"):
     g("merge", "-X", "ours", "-m", "merge main", "main")
 for name in step.get("write", []):
     os.makedirs(os.path.dirname(name) or ".", exist_ok=True)
-    open(name, "w", newline="\n").write(tid + " work\n")
+    open(name, "w", newline="\n").write(f"def test_{tid.lower()}():\n    pass\n" if os.path.basename(name).startswith("test_") and name.endswith(".py") else tid + " work\n")
 for name in step.get("append", []):         # an edit of a file that exists (the auditor's minor fix)
     open(name, "a", newline="\n").write("fix\n")
 if (step.get("write") or step.get("append")) and (role == "builder" or step.get("commit")) and not step.get("nocommit"):
@@ -2948,7 +2948,7 @@ def T105_priority_first_and_the_new_log_lines():
     for line in ("HOT: todo -> doing", "HOT: doing -> testing", "HOT: testing -> needs_audit", "w1 free after HOT",
                  "merge lock taken after"):
         assert line in out, (line, out[-2000:])
-    assert re.search(r"LEAF: \S+ -> done", out), out[-2000:]
+    assert "LEAF merged into main" in out, [x for x in out.splitlines() if "LEAF" in x]      # the train sets done itself
     live = c.live()
     assert "idle_workers" in live and "gate" in live and "waiting_for" not in live, live
 
@@ -2993,6 +2993,45 @@ def T107_a_task_whose_tests_are_not_in_main_is_parked_before_it_is_built():
     assert not c.calls("A"), "A was built with a test path that does not exist"
     card = c.state()["A"]["decision_card"]
     assert "tests/test_trigger_v3.py" in card["question"] and card.get("for") != "gabriel", card
+
+
+
+@test
+def T108_a_new_run_archives_the_old_tasks_and_an_archived_dep_counts_as_done():
+    c = Ctx("t108", [task("A")], {f"{k}.builder": [W(f"{k.lower()}.txt")] for k in "ABC"})
+    c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done"}, c.st()
+    qpath = os.path.join(c.main, "run2", "QUEUE.json")
+    rc, out = c.run("new-run", "--name", "Run 4")
+    assert rc == 2 and "--old-name" in out, out                      # no run header: it must be told the old name
+    rc, out = c.run("new-run", "--name", "Run 4", "--old-name", "Run 3")
+    assert rc == 0 and "Dry run" in out and json.load(open(qpath))["tasks"], out
+    rc, out = c.run("new-run", "--name", "Run 4", "--old-name", "Run 3", "--apply")
+    q = json.load(open(qpath))
+    assert rc == 0 and q["tasks"] == [] and q["run"]["name"] == "Run 4" and q["run"]["started"] and q["settings"], (out, q)
+    arch = json.load(open(os.path.join(c.main, "run2", "queue_archive", "run3.json")))
+    assert [t["id"] for t in arch["tasks"]] == ["A"] and arch["run"]["name"] == "Run 3", arch
+    old_state = json.load(open(os.path.join(c.root, "run2_state", "_archive", "run3", "state.json")))
+    assert old_state["tasks"]["A"]["status"] == "done" and c.st() == {}, (c.st(), old_state)
+    q["tasks"] = [task("B", deps=("A",))]                            # an archived dep: done
+    json.dump(q, open(qpath, "w"))
+    git(c.main, "add", "-A")
+    git(c.main, "commit", "-qm", "Run 4")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"B": "done"} and c.calls("B"), (c.st(), out[-1200:])
+    assert "run=Run 4" in out and c.live().get("run", {}).get("name") == "Run 4", out[-600:]
+    q["tasks"] = [task("C", deps=("ZZ",))]                           # an unknown id is still an error
+    json.dump(q, open(qpath, "w"))
+    rc, out = c.run("status")
+    assert rc != 0 and "unknown dep 'ZZ'" in out, out
+    q["tasks"] = [task("B", deps=("A",)), task("C", deps=("B",)), task("D", mode="manual")]
+    json.dump(q, open(qpath, "w"))
+    p = c.bg("run", "--workers", "1", "--skip-preflight", "--stay")    # a live run: a second new-run is refused
+    assert wait_for(lambda: c.st().get("C") == "done", 120), c.st()
+    rc, out = c.run("new-run", "--name", "Run 5", "--apply")
+    c.run("stop")
+    p.wait(timeout=120)
+    assert rc == 2 and "A run is alive" in out and json.load(open(qpath))["run"]["name"] == "Run 4", out
 
 
 def main() -> int:

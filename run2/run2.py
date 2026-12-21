@@ -58,6 +58,7 @@ STOP, STOP_NOW = os.path.join(STATE, "STOP"), os.path.join(STATE, "STOP_NOW")
 INBOX = os.path.join(STATE, "inbox")
 QUEUE_PATH = os.path.join(HERE, "QUEUE.json")
 LIVE_JSON = os.path.join(STATE, "live.json")
+QUEUE_ARCHIVE = os.path.join(HERE, "queue_archive")     # earlier runs' tasks (new-run): {"run": {...}, "tasks": [...]}
 HAND = "hand"           # status of a task built outside the run, in wt2\hand_<ID>: never dispatched, `submit` ends it
 RUNNING = ("doing", "testing", "auditing")
 # a needs_sw task uses SolidWorks only to build and audit; "testing" (the run's targeted tests after a build) is left out:
@@ -326,6 +327,83 @@ def missing_tests(t: dict, root: str) -> list[str]:
     return out
 
 
+def archived_ids() -> set[str]:
+    """The ids of every task archived by `new-run` (run2/queue_archive/*.json). A dep on one of them counts as done."""
+    out: set[str] = set()
+    for path in sorted(glob.glob(os.path.join(QUEUE_ARCHIVE, "*.json"))):
+        try:
+            with open(path, encoding="utf-8") as f:
+                out |= {t["id"] for t in json.load(f).get("tasks") or [] if isinstance(t, dict) and isinstance(t.get("id"), str)}
+        except (OSError, ValueError, AttributeError):
+            continue
+    return out
+
+
+def run_header() -> dict:
+    """QUEUE.json's "run" ({"name", "started"}), {} when it has none (a queue from before new-run)."""
+    try:
+        h = read_queue_file().get("run")
+        return dict(h) if isinstance(h, dict) else {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", name.lower()) or "run"
+
+
+def cmd_new_run(name: str, old_name: str, apply: bool) -> int:
+    """Start a new run on a stopped one (Gabriel 12-21: the finished tasks are history, not this run's count).
+    Moves every task of QUEUE.json to run2/queue_archive/<old>.json, leaves QUEUE.json with its settings, a "run"
+    header (name, started) and no task, and moves the per-task run state (state.json's tasks, questions, cards,
+    STATUS.md, NEEDS_GABRIEL.md, FOLLOW_UPS.md, MAIN_RED.md, pending inbox orders) under run2_state/_archive/<old>/.
+    Nothing is deleted; metrics.jsonl and the logs keep going (this run's rows: `t` >= run.started). Dry run unless
+    `apply`. Contract for the dashboard: scratch note pa_to_pf (run2/README.md "New run")."""
+    lock = try_lock()
+    if lock is None:
+        print("A run is alive (run.lock is held): stop it first (`run2.py stop`), then start the new run.")
+        return 2
+    try:
+        data = read_queue_file()
+        old = run_header().get("name") or old_name
+        if not old:
+            print("The queue has no run name: say which run it was with --old-name \"Run 3\".")
+            return 2
+        dest = os.path.join(QUEUE_ARCHIVE, slug(old) + ".json")
+        sdir = os.path.join(STATE, "_archive", slug(old))
+        if os.path.exists(dest) or os.path.exists(sdir):
+            print(f"{dest} or {sdir} already exists: that run is archived already (pick another --old-name).")
+            return 2
+        tasks = list(data.get("tasks") or [])
+        moves = [p for p in ("questions", "cards", "STATUS.md", "NEEDS_GABRIEL.md", "FOLLOW_UPS.md", "MAIN_RED.md")
+                 if os.path.exists(os.path.join(STATE, p))]
+        orders = pending_inbox()
+        st = read_state()
+        print(f"New run {name!r}: {len(tasks)} tasks of {old!r} -> {dest}; {len(st.get('tasks') or {})} task states, "
+              f"{', '.join(moves) or 'nothing else'} and {len(orders)} pending inbox order(s) -> {sdir}")
+        if not apply:
+            print("Dry run: nothing changed. Add --apply to do it.")
+            return 0
+        os.makedirs(QUEUE_ARCHIVE, exist_ok=True)
+        os.makedirs(os.path.join(sdir, "inbox"), exist_ok=True)
+        hdr = dict(run_header(), name=old, archived=now_iso())
+        write_json_atomic(dest, {"run": hdr, "tasks": tasks})
+        write_json_atomic(os.path.join(sdir, "state.json"), st)
+        for p in moves:
+            os.replace(os.path.join(STATE, p), os.path.join(sdir, p))
+        for n in orders:
+            os.replace(os.path.join(INBOX, n), os.path.join(sdir, "inbox", n))
+        with STATE_LOCK:
+            save_state_unlocked(dict(st, tasks={}))
+        new = {k: v for k, v in data.items() if k not in ("tasks", "run")}
+        new.update(run={"name": name, "started": now_iso()}, tasks=[])
+        write_json_atomic(QUEUE_PATH, new)
+        print(f"Done: QUEUE.json now holds {name!r} with no task; commit run2/QUEUE.json and {os.path.relpath(dest, MAIN)}.")
+        return 0
+    finally:
+        lock.close()
+
+
 def validate_queue(data: object) -> tuple[dict, list[dict], list[str]]:
     """(settings, tasks, errors). The same checks at startup and at every hot reload."""
     if not isinstance(data, dict) or not isinstance(data.get("settings"), dict) or not isinstance(data.get("tasks"), list):
@@ -350,8 +428,14 @@ def validate_queue(data: object) -> tuple[dict, list[dict], list[str]]:
         elif not all(isinstance(d, str) for d in t.get("deps", [])):
             errs.append(f"{t['id']}: deps must be a list of task ids (texts), not {t['deps']!r}")
         errs += check_schedule_fields(t)
+    archived = archived_ids()
+    errs += [f"{k}: this id belongs to an archived task (run2/queue_archive): pick another" for k in sorted(ids & archived)]
     for t in tasks:
         if isinstance(t.get("deps", []), list) and all(isinstance(d, str) for d in t.get("deps", [])):
+            old = [d for d in t["deps"] if d not in ids and d in archived]
+            if old:     # an earlier run's task: done; the rest of run2 sees only this run's deps
+                t["deps"] = [d for d in t["deps"] if d not in old]
+                t["deps_archived"] = sorted(set(t.get("deps_archived") or []) | set(old))
             errs += [f"{t.get('id')}: unknown dep '{d}'" for d in t.get("deps", []) if d not in ids]
     if not errs:
         cyc = find_cycle({t["id"]: list(t["deps"]) for t in tasks})
@@ -5011,7 +5095,8 @@ def reload_queue(st: dict, Q: dict, active: dict) -> str:
     added = [t["id"] for t in new if t["id"] not in old]
     changed = [t["id"] for t in new if t["id"] in old and t != old[t["id"]]]
     removed = [k for k in old if k not in new_ids]
-    Q.update(latest=new, error="", error_at="", loaded=now_iso(), loaded_ts=read_at, workers_live=settings.get("workers_live"))
+    Q.update(latest=new, error="", error_at="", loaded=now_iso(), loaded_ts=read_at, workers_live=settings.get("workers_live"),
+             run=run_header())
     adopt_queue(st, Q, active)
     msg = (f"QUEUE.json reloaded ({len(new)} tasks): added {', '.join(added) or 'none'}; "
            f"changed {', '.join(changed) or 'none'}; removed {', '.join(removed) or 'none'}")
@@ -5095,6 +5180,7 @@ def write_live(Q: dict, st: dict, active: dict, since: dict, args: argparse.Name
             "gate": (idle or {}).get("gate", {"reason": "", "since": ""}),
             "idle": (idle or {}).get("idle", {"free": [], "why": {}}),
             "settings": {"run_number": Q["settings"].get("run_number")},
+            "run": Q.get("run") or {},      # QUEUE.json's run header: this run's name and start (new-run)
             "sw": {"busy_by": users, "winder_by": winder_users(tasks, st, active),
                    "merging": [k for k in active if sw(k) and st["tasks"][k]["status"] in ("merge_queue", "merge_retry")],
                    "testing": [k for k in active if sw(k) and st["tasks"][k]["status"] == "testing"],
@@ -5158,7 +5244,7 @@ def run_loop(args: argparse.Namespace) -> int:
     active: dict = {}
     since: dict = {}
     free_wts = list(wts)
-    Q = dict(index_queue(tasks), latest=None, mtime=q_mtime, settings=settings, loaded=now_iso(), loaded_ts=q_read,
+    Q = dict(index_queue(tasks), latest=None, mtime=q_mtime, settings=settings, loaded=now_iso(), loaded_ts=q_read, run=run_header(),
              error="", error_at="", workers_live=settings.get("workers_live"))
     set_rank(Q)
     lanes: dict = {}        # {task id: "local" | "winder"}: the SolidWorks lane the last ready_now gave each task
@@ -5251,7 +5337,8 @@ def run_loop(args: argparse.Namespace) -> int:
         print("The full suite is red on main. Nothing was started: fix main first (or --skip-preflight, knowingly).")
         return 4
     run_start_iso = now_iso()
-    say(f"Run 2 started (workers={workers}, cad={args.cad}, stay={bool(args.stay)})")
+    say(f"Run 2 started (workers={workers}, cad={args.cad}, stay={bool(args.stay)}"
+        + (f", run={run_header()['name']}" if run_header().get("name") else "") + ")")
     wd = coord_module("sw_watchdog") if args.cad else None
     if wd is not None:      # restarts a hard-crashed or hung SolidWorks (Gabriel 12-14); one copy, by its heartbeat
         try:
@@ -5628,6 +5715,10 @@ def main() -> int:
     p_ans = sub.add_parser("answer", help="apply run2_state/questions/<ID>.answer.json")
     p_ans.add_argument("task_id", nargs="?", default="")
     p_ans.add_argument("--all", action="store_true")
+    p_nr = sub.add_parser("new-run", help="archive this run's tasks and state, start a new run (stopped run only)")
+    p_nr.add_argument("--name", required=True, help='the new run, e.g. "Run 4"')
+    p_nr.add_argument("--old-name", default="", help="the run being archived, when QUEUE.json has no run header")
+    p_nr.add_argument("--apply", action="store_true", help="do it (without: dry run)")
     p_sc = sub.add_parser("scorecard", help="headline numbers of the last N finished tasks")
     p_sc.add_argument("--last", type=int, default=20)
     args = ap.parse_args()
@@ -5640,6 +5731,8 @@ def main() -> int:
     ensure_dirs()
     if args.cmd == "run":
         return run_loop(args)
+    if args.cmd == "new-run":
+        return cmd_new_run(args.name.strip(), args.old_name.strip(), args.apply)
     if args.cmd == "scorecard":
         print(scorecard(max(args.last, 1)))
         return 0
