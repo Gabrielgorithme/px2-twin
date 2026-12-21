@@ -173,6 +173,12 @@ Picture: [docs/cards/TRIG-INSERT_margin.png](../cards/TRIG-INSERT_margin.png).
   fell just outside it (both 60 and 30 Hz loops returned to rest, one frame apart, and the row compare failed). The
   point is now the band's middle, read from the pack, with an assert that the 2.6° "below the limit" point stays below
   it. Same check, same intent, same tolerance (Gabriel 12-20, lock section 2: obsolete tests are tweaked).
+  test_play_trigger (`px2_twin/web/3d/test_toy_trigger.py`) had the same fixed 3.25° let-go in its "band_3p25" script
+  (the trigger went back to rest instead of staying); it now lets go at the same pack band middle, end angle checked
+  against it within the same 0.05°. Its roll-floor check (uncocked, the hand pulls the trigger past the roller's floor and it comes
+  back) pulled a fixed 5°: the floor is now 18.43° and the over-travel stop 20.51°, so 5° ran into the stop. It now pulls
+  half the room left to the stop (1.04°, at most the former 5°) and also checks it stays short of the stop. This is the
+  open stop-margin item seen in Play, not a fix of it.
 - **One test line adapted** (`px2_twin/web/3d/test_toy_trigger.py`, the force identity in test_play_trigger's setup):
   it asserted the pack's force equals the rounded F_string_N; it now asserts it is the build's unrounded latched force
   and rounds to F_string_N. Same check at the force's own precision; under Gabriel 12-20 ~14:55 (lock section 2, "don't
