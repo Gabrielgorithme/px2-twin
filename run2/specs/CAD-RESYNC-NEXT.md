@@ -22,7 +22,7 @@ His Tensioner fillet (saved 12-21 19:49), KNOB-M6X20-CAD and possibly TRIG-SELFH
 ## Steps
 1. Read his CAD: changed files against the 12-21 read, with what changed. A change nobody listed is named first. Output: table.
 2. Export STEP and meshes under a new id; volumes within 0.01 % of SolidWorks. Point p2_sized at it.
-3. Apply the build-spec and part-map corrections listed in `docs/handoffs/TRIG-SELFHOLD.md` (the twin's sear sits 3.08 deg off his CAD) after checking them on the new meshes, shown old -> new. Re-derive what `px2_twin.cad_stale` lists as behind; re-bake the trigger packs if a trigger file changed. Output: cad_stale before and after.
+3. Apply the whole build-spec table of `docs/handoffs/TRIG-SELFHOLD.md` in one step (block face R4.0 and its centre, `FACE_R_MM`, the `cheek_strip()` step in `cad_contact.py`, the sear turned 3.08 deg, sear and nut stops; without `cheek_strip()` the exact roller contact drops out unseen and the pull reads 1.3 N too high) after checking them on the new meshes, shown old -> new. Re-derive what `px2_twin.cad_stale` lists as behind; re-bake the trigger packs if a trigger file changed. Output: cad_stale before and after.
 4. Measure the trigger over-travel margin on the new meshes (was 0.74 deg). Output: deg and mm.
 
 ## Done when
