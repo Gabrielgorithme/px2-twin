@@ -59,29 +59,6 @@ def twin_server():
         kill_tree(srv)
 
 
-# TRIG-INSERT (12-21): test_play_trigger.py and test_play_shot.py re-export test_toy_trigger.py::test_play_trigger and
-# test_toy_shot.py::test_play_shot under the file names a targeted list gives. A folder or suite run skips them (pytest
-# never applies collect_ignore to a file named on the command line), and when both a re-export and its original are
-# collected, the second copy of the same test function is dropped: a browser test never runs twice.
-collect_ignore = ["test_play_trigger.py", "test_play_shot.py"]
-
-
-def pytest_collection_modifyitems(config, items):
-    seen, keep, drop = set(), [], []
-    for it in items:
-        fn = getattr(it, "function", None)
-        key = (getattr(fn, "__module__", None), getattr(fn, "__qualname__", None), getattr(it, "_genid", None), it.name) if fn else None
-        if key is not None and key in seen:
-            drop.append(it)
-            continue
-        if key is not None:
-            seen.add(key)
-        keep.append(it)
-    if drop:
-        config.hook.pytest_deselected(items=drop)
-        items[:] = keep
-
-
 TOY_PACK_PARTS = ("cocking", "lever", "latch")  # what toy/mode.js enterPlay() fetches (latch since TOY-LATCH)
 TOY_PACK_TIMEOUT_S = 3600.0  # a cold lever bake: 2419 s was the slowest seen on a loaded PC (a warm-up, not a budget)
 _toy_warm: dict[str, float] = {}
