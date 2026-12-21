@@ -1,0 +1,93 @@
+"""sw_watchdog.classify: when the watchdog restarts SolidWorks and when it must not (pure, no process touched)."""
+import importlib.util
+import sys
+from pathlib import Path
+
+import pytest
+
+_P = Path(__file__).resolve().parents[1] / "run2" / "coord" / "sw_watchdog.py"
+_spec = importlib.util.spec_from_file_location("sw_watchdog", _P)
+wd = importlib.util.module_from_spec(_spec)
+sys.modules["sw_watchdog"] = wd          # dataclasses look the module up while the class is built
+_spec.loader.exec_module(wd)
+
+CLEAN = "SOLIDWORKS Premium 2025 SP5.0 - [PX2.SLDASM]"
+DIRTY = "SOLIDWORKS Premium 2025 SP5.0 - [PX2.SLDASM *]"
+
+
+def proc(responding=True, title=CLEAN, dialog=None, pid=100):
+    wins = [{"title": title, "class": "Afx:main"}]
+    if dialog:
+        wins.append({"title": dialog, "class": "#32770"})
+    return {"pid": pid, "responding": responding, "cpu_s": 10.0, "title": title, "windows": wins}
+
+
+def F(**kw):
+    base = dict(procs=[proc(responding=False)], holder="CAD-X", nr_s=0.0, cpu_per_30s=0.1)
+    base.update(kw)
+    return wd.Facts(**base)
+
+
+CASES = [
+    # (name, facts, expected verdict)
+    ("responding with unsaved work", F(procs=[proc(True, DIRTY)], nr_s=0), "ok"),
+    ("responding with a dialog", F(procs=[proc(True, dialog="What's Wrong")]), "ok"),
+    ("crash reporter up", F(crash_pids=[7], procs=[proc(False, DIRTY)]), "crash"),
+    ("crash reporter, no holder", F(crash_pids=[7], holder=None), "crash"),
+    ("gone with holder: start one", F(procs=[]), "gone"),
+    ("gone, nobody holds the lane", F(procs=[], holder=None), "idle"),
+    ("two SLDWORKS", F(procs=[proc(False), proc(False, pid=101)]), "multi"),
+    ("hung with a dialog", F(procs=[proc(False, dialog="SOLIDWORKS")], nr_s=4000, com_ok=False), "dialog"),
+    ("hung, no holder (Gabriel's own session?)", F(holder=None, nr_s=4000, com_ok=False), "hung_not_touched"),
+    ("short hang, flat CPU", F(nr_s=60), "busy"),
+    ("hard hang, flat CPU, COM not probed", F(nr_s=200), "suspect"),
+    ("hard hang, flat CPU, COM silent", F(nr_s=200, com_ok=False), "crash"),
+    ("hard hang but COM answers", F(nr_s=200, com_ok=True), "busy"),
+    ("flat CPU but a fresh MCP job (long rebuild)", F(nr_s=200, mcp_job_age_s=100, com_ok=False), "busy"),
+    ("CPU moving, 10 min", F(nr_s=600, cpu_per_30s=15.0, com_ok=False), "busy"),
+    ("CPU unknown yet, 10 min", F(nr_s=600, cpu_per_30s=None, com_ok=False), "busy"),
+    ("spin-hang 31 min, no job", F(nr_s=1860, cpu_per_30s=18.0, com_ok=False), "crash"),
+    ("spin-hang 31 min, job still young", F(nr_s=1860, cpu_per_30s=18.0, mcp_job_age_s=300, com_ok=False), "busy"),
+    ("spin-hang 31 min, old job", F(nr_s=1860, cpu_per_30s=18.0, mcp_job_age_s=2000, com_ok=False), "crash"),
+    ("unsaved, flat, 10 min", F(procs=[proc(False, DIRTY)], nr_s=600, com_ok=False), "busy"),
+    ("unsaved, flat, 31 min, COM silent", F(procs=[proc(False, DIRTY)], nr_s=1860, com_ok=False), "crash"),
+    ("unsaved, spinning, 40 min", F(procs=[proc(False, DIRTY)], nr_s=2400, cpu_per_30s=18.0, com_ok=False),
+     "hung_not_touched"),
+    ("STOP_NOW", F(crash_pids=[7], stop_now=True), "skip"),
+    ("restart in progress", F(procs=[], locked=True), "skip"),
+]
+
+
+@pytest.mark.parametrize("name,facts,want", CASES, ids=[c[0] for c in CASES])
+def test_classify(name, facts, want):
+    v = wd.classify(facts)
+    assert v.kind == want, f"{name}: {v.kind} ({v.why})"
+    assert v.acts == (want in ("crash", "gone"))
+
+
+def test_never_acts_on_a_responding_solidworks():
+    for title in (CLEAN, DIRTY):
+        for dlg in (None, "x"):
+            for holder in (None, "T"):
+                v = wd.classify(wd.Facts(procs=[proc(True, title, dlg)], holder=holder, nr_s=99999,
+                                         cpu_per_30s=0.0, com_ok=False))
+                assert not v.acts
+
+
+def test_dirty_title():
+    assert wd.is_dirty(proc(title=DIRTY)) and not wd.is_dirty(proc(title=CLEAN))
+    assert wd.is_dirty(proc(title="SOLIDWORKS - Sear.SLDPRT *"))
+
+
+def test_tracker_rate_and_reset():
+    tr = wd.Tracker()
+    p = proc(False)
+    for i in range(8):                       # 8 readings, 30 s apart, 0.3 CPU s each
+        p = dict(p, cpu_s=10.0 + 0.3 * i)
+        nr, rate = tr.update(p, 1000.0 + 30 * i)
+    assert nr == pytest.approx(210)
+    assert rate == pytest.approx(0.3, abs=1e-6)
+    nr, rate = tr.update(dict(p, pid=999), 2000.0)   # a new process: history starts again
+    assert nr == 0 and rate is None
+    nr, _ = tr.update(dict(p, pid=999, responding=True), 2030.0)
+    assert nr == 0
