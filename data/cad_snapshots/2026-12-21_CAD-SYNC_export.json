@@ -1,0 +1,18 @@
+{
+ "task": "CAD-SYNC",
+ "date": "2026-12-21",
+ "label": "measured from CAD (SolidWorks API, Load)",
+ "source": "tools/cad_sync.py, C:\\Users\\gabri\\OneDrive\\PX2\\STEP\\PX2_2026-12-21.STEP",
+ "load_pose": {
+  "axle_B": [
+   -65.3115,
+   85.7683
+  ],
+  "axle_component": "A. Cam-1/6X25-1",
+  "axle_origin_B_mm": [
+   -65.3115,
+   85.7683,
+   35.9003
+  ]
+ }
+}

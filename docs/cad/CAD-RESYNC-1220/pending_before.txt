@@ -1,0 +1,6 @@
+data/cad_sync/pending/2026-12-20_searbacker.pending.json: 2026-12-20 SEAR-BACKER: BackerBar7075, BackerFlatHSS2x4, M4x14, SearNeedle, StopBlock98A
+data/cad_sync/pending/2026-12-20_searbacker2.pending.json: 2026-12-20 SEAR-BACKER: BackerBar7075, M4x14, SearNeedle, SearSpring, SearSpringSpacerA, SearSpringSpacerB, StopBlock98A
+data/cad_sync/pending/2026-12-20_slottbone.pending.json: 2026-12-20 SLOT-TBONE: BackerBar7075, M4x14, SearNeedle, SearSpring, SearSpringSpacerA, SearSpringSpacerB, StopBlock98A
+data/cad_sync/pending/2026-12-20_sync.pending.json: 2026-12-20 GAB-CAM-EDIT: BackerBar7075, M4x14, SearNeedle, SearSpring, SearSpringSpacerA, SearSpringSpacerB, StopBlock98A
+data/cad_sync/pending/2026-12-21_sync.pending.json: 2026-12-21 SEAR-EDGE: BackerBar7075, M4x14, SearNeedle, SearSpring, SearSpringSpacerA, SearSpringSpacerB, StopBlock98A
+5 open pending refusal(s)
