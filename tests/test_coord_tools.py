@@ -163,3 +163,47 @@ def test_state_shows_questions_and_followups(tmp_path, monkeypatch):
     text = "\n".join(coord.view_state())
     assert "questions to Gabriel: 1 open (B), 1 answered and need you | D: b" in text
     assert "follow-ups open: 1" in text
+
+
+def _git(cwd, *a):
+    import subprocess
+    r = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return r.stdout.strip()
+
+
+def test_land_syncs_the_worktree_itself(tmp_path, monkeypatch, capsys):
+    land = _load("land")
+    main, wt = tmp_path / "main", tmp_path / "wt"
+    main.mkdir()
+    _git(main, "init", "-q", "-b", "main")
+    (main / "a.txt").write_text("1\n", encoding="utf-8")
+    _git(main, "add", "a.txt")
+    _git(main, "commit", "-q", "-m", "one")
+    _git(main, "worktree", "add", "-q", str(wt), "-b", "coord/x")
+    (main / "b.txt").write_text("2\n", encoding="utf-8")       # main moves on
+    _git(main, "add", "b.txt")
+    _git(main, "commit", "-q", "-m", "two")
+    monkeypatch.setattr(land, "MAIN", str(main))
+    monkeypatch.setattr(land, "git", lambda cwd, *a: (lambda r: (r.returncode, (r.stdout + r.stderr).strip()))(
+        __import__("subprocess").run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd,
+                                     capture_output=True, text=True)))
+
+    class A:
+        worktree = str(wt)
+    ready = lambda check_only=False: True
+    # nothing to land: the branch is fast-forwarded to main, no hand merge
+    assert land.land(A, "coord/x", ready) == 0
+    assert "NOTHING_TO_LAND" in capsys.readouterr().out
+    assert (wt / "b.txt").exists()
+    # an uncommitted change stops it before anything else
+    (wt / "a.txt").write_text("changed\n", encoding="utf-8")
+    assert land.land(A, "coord/x", ready) == 1
+    assert "uncommitted changes" in capsys.readouterr().out
+    _git(wt, "commit", "-q", "-am", "work")
+    (main / "c.txt").write_text("3\n", encoding="utf-8")       # main moves again: land rebases, no hand merge
+    _git(main, "add", "c.txt")
+    _git(main, "commit", "-q", "-m", "three")
+    assert land.land(A, "coord/x", ready) == 0                  # the push fails (no remote): reported, still landed
+    out = capsys.readouterr().out
+    assert "LANDED" in out and _git(main, "log", "-1", "--format=%s") == "work" and (wt / "c.txt").exists()

@@ -10,7 +10,7 @@ D=$(dirname "$0"); MS="$1"; S=/c/PX2work/run2_state
   n=$(tr -d '\0' < $L | wc -l)
   while true; do m=$(tr -d '\0' < $L | wc -l)
     if [ "$m" -gt "$n" ]; then tr -d '\0' < $L | sed -n "$((n+1)),${m}p" \
-      | grep -a -i -E "pass when run alone|memory|Traceback|error|merged into main|merged together|suite fails|merge.*fail|workers now|timeout extended|hung|Dispatching|MAIN IS RED|main is green" \
+      | grep -a -i -E "pass when run alone|memory|Traceback|error|merged into main|merged together|suite fails|merge.*fail|workers now|timeout extended|hung|Dispatching|MAIN IS RED|main is green|QUESTION_ANSWERED" \
       | cut -c1-220 | sed 's/^/LOG /'; n=$m; fi; sleep 30; done ) &
 if [ -f "$D/sw_watchdog.py" ]; then
   # The SolidWorks watchdog restarts a hard-crashed SolidWorks itself (Gabriel 12-14) and logs what it did; follow its

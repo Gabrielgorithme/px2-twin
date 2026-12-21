@@ -1,7 +1,7 @@
 """Land a coordinator branch on main at a merge gap (fast-forward only), then push.
 
 Usage: python -I C:/PX2work/main/run2/coord/land.py [--branch coord/timeouts] [--worktree C:/PX2work/wt2/coord_run3]
-                                                     [--drain]
+                                                     [--drain] [--sync]
 
 Waits until live.json shows no merge train and nothing waiting, rebases the branch onto main in its worktree, then
 fast-forwards main and pushes. Exits 0 when landed, 1 on a rebase or ff conflict (nothing is forced).
@@ -11,6 +11,10 @@ its `waiting` is that train's own roster, not a queue: `train` empty with `waiti
 task on top of main it has already checked out. Back-to-back trains leave no visible gap. If main moves during a train,
 the train's `merge --ff-only` fails and its tasks go to merge_retry (one merge try, 10 min wait, retested): nothing is
 lost, but the train's test run is wasted, so landing only ever happens with no train at all.
+It syncs the worktree itself (audit 12-21: 74 hand-made `git merge` of main in coord_run3 in Run 3): an uncommitted
+change in the worktree stops it with a clear LAND_FAIL before anything else; a branch with nothing new is fast-forwarded
+to main (NOTHING_TO_LAND); after a landing the worktree sits on the new main. `--sync` only does that fast-forward, to
+start new work on a fresh main; no merge of main into the branch is ever needed.
 --drain: makes that gap come: holds (inbox `hold`, applied at the run's next tick, before it dispatches) every
 merge_queue / merge_retry task that is not held yet, waits until live.json, read twice from two different writes,
 shows no train and no merge-pool task, re-checks right before the ff, lands, then releases exactly the holds it made
@@ -76,7 +80,36 @@ def hold_new(held, br):
             print("held", tid, flush=True)
 
 
+def dirty(wt):
+    rc, out = git(wt, "status", "--porcelain", "--untracked-files=no")
+    return out if rc == 0 else f"git status failed: {out}"
+
+
+def ahead(wt):
+    rc, out = git(wt, "rev-list", "--count", "main..HEAD")
+    return int(out) if rc == 0 and out.isdigit() else -1
+
+
+def sync(wt):
+    """Fast-forward the worktree's branch to main when it has nothing main lacks."""
+    if ahead(wt) != 0:
+        return False
+    rc, out = git(wt, "merge", "--ff-only", "-q", "main")
+    if rc:
+        print("SYNC_FAIL:", out[-200:])
+        return False
+    return True
+
+
 def land(a, br, ready):
+    d = dirty(a.worktree)
+    if d:
+        print("LAND_FAIL uncommitted changes in", a.worktree, "(commit them, or move them to another worktree):", d[:300])
+        return 1
+    if ahead(a.worktree) == 0:
+        sync(a.worktree)
+        print("NOTHING_TO_LAND", br, "has no commit main lacks; worktree now on", git(a.worktree, "log", "--oneline", "-1")[1])
+        return 0
     while True:
         ready()
         rc, out = git(a.worktree, "rebase", "main")
@@ -99,8 +132,16 @@ def main():
     ap.add_argument("--worktree", default="C:/PX2work/wt2/coord_run3")
     ap.add_argument("--poll", type=float, default=20.0)
     ap.add_argument("--drain", action="store_true", help="hold merge-ready tasks until the train in progress ends, land, release")
+    ap.add_argument("--sync", action="store_true", help="only fast-forward the worktree's branch to main (nothing to land)")
     a = ap.parse_args()
     br = a.branch or git(a.worktree, "rev-parse", "--abbrev-ref", "HEAD")[1]
+    if a.sync:
+        if dirty(a.worktree) or ahead(a.worktree) != 0:
+            print("SYNC_FAIL", a.worktree, "has uncommitted changes or commits main lacks: land them first")
+            return 1
+        ok = sync(a.worktree)
+        print(("SYNCED " if ok else "SYNC_FAIL ") + git(a.worktree, "log", "--oneline", "-1")[1])
+        return 0 if ok else 1
     if not a.drain:
         def ready(check_only=False):
             while not merge_idle():

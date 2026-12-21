@@ -18,7 +18,7 @@ note in one session. Python below means `C:\Users\gabri\.venvs\px2-twin\Scripts\
 | `run_watch.py` | Constant run watch, read-only. One line per event: a task parked (`CRITICAL n waiting` when open tasks depend on it), rework, merge retry, merge done, red main, run down, Winder runner stale, Winder away on/off, Winder solve killed, memory low, dashboard down, SolidWorks crash or hang, idle worker, a free worker while held tasks are ready (HELD_IDLE), an answer from Gabriel that needs the coordinator (ANSWER), new audit follow-ups (FOLLOW_UP), a queue audit due, a milestone. | Through `watch_once.sh`. Alone: `python -I C:/PX2work/main/run2/coord/run_watch.py [--milestone ID,...]`. |
 | `asker.py` | The asker session's side of a question: `wait` blocks until `run2_state/questions/` has a new question (batches up to 4), `pending` lists open ones, `answer <ID> --choice "<label>" [--text "..."]` writes `<ID>.answer.json` and runs `run2.py answer <ID>`. File shapes: `run2/README.md`, "Questions to Gabriel". | Used by the asker session (brief: Gabriel's `OneDrive\PX2\px2_asker_brief.md`). |
 | `start_run.ps1` | Starts SolidWorks if needed, the Winder FE runner if its heartbeat is stale, then `run2.py run --cad --workers N --skip-preflight --stay`, logging to `run2_state\<Log>`. | Detached: `Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\PX2work\main\run2\coord\start_run.ps1','-Workers','3','-Log','run3.log' -WindowStyle Minimized` |
-| `land.py` | Lands a coordinator branch on main: waits for a merge gap (live.json train and waiting empty), rebases the branch onto main, fast-forwards main, pushes. Never forces. `--drain` holds the merge-ready tasks while trains run back to back, lands at the gap, releases them. | `python -I C:/PX2work/main/run2/coord/land.py --worktree C:/PX2work/wt2/coord_<short>` in the background. Prints `LANDED <sha>` or `LAND_FAIL`. |
+| `land.py` | Lands a coordinator branch on main: waits for a merge gap (live.json train and waiting empty), rebases the branch onto main, fast-forwards main, pushes. Never forces. It syncs the worktree itself: never merge main into a coordinator worktree by hand (Run 3 did it 74 times). Uncommitted changes stop it (LAND_FAIL); a branch with nothing new is fast-forwarded to main (NOTHING_TO_LAND); `--sync` fast-forwards only, to start new work. `--drain` holds the merge-ready tasks while trains run back to back, lands at the gap, releases them. | `python -I C:/PX2work/main/run2/coord/land.py --worktree C:/PX2work/wt2/coord_<short>` in the background. Prints `LANDED <sha>` or `LAND_FAIL`. |
 | `winder_runner.py` | Serializes every worker's CalculiX solves through `fe_cache\_winder_queue` (req/resp JSON, `runner_alive.json` heartbeat). With `winder_away.json` (`from`, `kill_at`, `note`) it serves solves on this PC from `from`, and at `kill_at` it kills a Winder solve still running and redoes it here. Move the file to `_archive\` when Winder is back. | Started by `start_run.ps1`. Log: `run2_state\winder_runner.log`. To swap a running runner: wait for a "solve done" line and kill the old pid; the keeper starts the new one within 30 s. |
 | `keep_runner.ps1` | Keeps `winder_runner.py` alive and logs each exit in `run2_state\winder_keeper.log`. One keeper at a time. | Started by `start_run.ps1`. To stop it: create `run2_state\STOP_RUNNER`, then stop the runner's pid. |
 | `mem_guard.py` | Memory numbers and the top users by program. | `python -I C:/PX2work/main/run2/coord/mem_guard.py --once` |
@@ -42,7 +42,10 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   and land the spec first (`git add` new files), edit `QUEUE.json` last. On 12-05 three agents started without a spec.
 - Insert entries as text: the file mixes `\u` escapes and plain characters, so a `json.dump` round trip rewrites
   unrelated lines. Keep its one-space indent and LF endings (tests demand LF).
-- A task's `tests` names 2-5 files that test what it touches, never whole folders; the merge runs the rest.
+- A task's `tests` names 2-5 files that test what it touches, never whole folders; the merge runs the rest. Every
+  path must exist on main, or the spec must say the task creates it (12-21: TRIG-INSERT lost 30 min to a missing one).
+- A task that edits CAD gets its resync task queued with it, depending on it (Run 3 added 11 resyncs late; the queue
+  lint only warns).
 - Order with `priority`; `hold` only for a real conflict, and release held tasks when HELD_IDLE says a worker is free.
 - Never commit on main by hand while a task is merging: its fast-forward fails and burns a retry. Land with `land.py`.
 - Before committing in a parked task's worktree, run `git branch --show-current` (12-12: 11 changes went to a
@@ -65,8 +68,11 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   `docs/incident_stale_geom/REPORT.md`); every review packet names the read-back it is based on.
 
 ## Memory (the PC has about 16 GB)
-- The usual cause of failed merges and killed solves. One heavy job at a time: a fine FE pass takes 6 to 8 GB.
-- The page file can grow from 16 to 32 GB, so low free commit is a soft limit; low free RAM is the real alarm.
+- The usual cause of failed merges and killed solves. Free commit is the hard limit (a merge that runs out of it
+  fails with MemoryError); low free RAM is the early sign. Heavy in-house FE (over about 3 GB) goes through
+  `python -m tools.fe.pyjob ... --peak-gb <GB>`: on Winder when its runner is up, else here behind `tools/fe/memgate.py`,
+  which waits until commit and RAM fit that job's own peak. No fixed "8 GB free" windows (12-21: one task waited 2 h
+  for one, then ran in 11 min at 3.9 GB). Winder's runner has a short-job lane beside the long one (`winder_runner.py`).
   Gabriel keeps Fusion 360 open (7.9 GB on 12-08): it is not yours to close.
 - Free your own processes first: the twin server, leftover headless Edge whose `--user-data-dir` is in a worktree's
   scratch (17 of them held 6.5 GB on 12-04). Then consider fewer workers, and tell Gabriel before that step.
@@ -108,12 +114,13 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
 ## After a PC restart
 1. `start_run.ps1` (above).
 2. Dashboard: `Start-Process` of `python C:\PX2work\dashboard\server.py` (port 8765).
-3. Twin server: from `C:\PX2work\main`, `python -m px2_twin.cli serve --port 8791`, only when free RAM is above about 3 GB.
+3. Twin server (8791): off since 12-21 by Gabriel's order; start it (`python -m px2_twin.cli serve --port 8791` from
+   `C:\PX2work\main`) only when he asks, and stop it when he is done.
 4. `coord.py up`, then the watch.
 5. Tasks whose merge was cut off park as needs_human "git refused the merge": `unblock` them with "re-merge only".
 6. Winder tunnel for SolidWorks on Winder (above), then `winder_sw.py sw_ping`.
 
-`tailscale serve` survives restarts (8765 and 8791 for his phone).
+`tailscale serve` survives restarts (8765, and 8791 when that server runs, for his phone).
 
 ## The asker (questions to Gabriel's phone)
 Gabriel 12-19: "We need a way for you to send these questions with a Claude notification on my phone and a MQC in the

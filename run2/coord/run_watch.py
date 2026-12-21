@@ -197,7 +197,7 @@ def main() -> None:
                             n_wait = waiting_on(k, load(QUEUE), st)
                             crit = f" CRITICAL {n_wait} waiting" if n_wait else ""
                             say(f"NEEDS_HUMAN {k}{crit}: {(v.get('summary') or '')[:200]}")
-                        elif (s == "rework" and p in ("doing", "auditing", "merge_queue", "needs_audit")) or \
+                        elif (s == "rework" and p in ("doing", "testing", "auditing", "merge_queue", "needs_audit")) or \
                                 (s == "doing" and p in ("auditing", "merge_queue", "merge_retry", "needs_audit")):
                             say(f"REWORK {k}")      # the second form: sent back and re-dispatched within one poll
                         elif s == "merge_retry":
