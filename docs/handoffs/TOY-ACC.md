@@ -53,7 +53,6 @@ T-state is 0.1 % of the quantity's scale over the timeline:
 | E2 | `latch/close` | `pose.sear.angle_deg` `pose.trigger.angle_deg` | 0.0937 deg | The sear and trigger between latch_contact's frames while the sear lifts over the nut: the timeline interpolates between its frames, Play evaluates the latch table at its own travel. |
 | E3 | `draw/draw` `stow/return_cocked` | `scalar.latch_t_mm` | 104 mm | Display convention: the timeline clamps the latch travel at its 40 mm window; Play reports the travel itself (up to 143 mm). The same quantity, not clamped in Play. |
 | E4 | `return/rest` | `pose.nut.angle_deg` `pose.trigger.angle_deg` | 12.8 deg | The timeline's return loop sweeps nut and trigger back to their start over the rest samples; Play's rest state shows them at rest. |
-| E5 | `catch/unstow` `draw/draw` `latch/close` `latch/pull_away` `stow/return_cocked` `stow/tilt` | `pose.cushion_*` | 104 deg; 172 mm | A Play finding, not fixed here: Play leaves the three cushion bodies (rear, front, closer) at their rest pose while the lever moves; the timeline moves them with the carriage. Up to 171 mm and 104°. Display only: no load or state of Play depends on them. |
 | E6 | `trigger_pull/trigger_pull` | `force.trigger_finger` | 0.32 N | Different trigger pull models: the timeline shows the largest-pull model, Play's finger uses the trigger pack's statics_flat model (play_model). |
 | E7 | `launch/launch` `after_shot/after_shot` `after_shot/ring_down` | `pose.nut.angle_deg` `pose.sear.angle_deg` `pose.trigger.angle_deg` | 33.2 deg | After the break the latch is drawn by different models: Play by TRIG-STOPS' release replay with the live trigger, the timeline by latch_contact's release frames. |
 | E8 | `launch/launch` | `pose.cam_*` `pose.limb_tip_*` | 0.364 deg; 0.165 mm | The release seam at the shot's t = 0: Play hands its release replay over to the shot replay there; the timeline starts at the shot sim's first record. |
@@ -159,7 +158,7 @@ Checked in a real browser at 1920×1080 with mouse events (a scratch probe, not 
 
 ## Findings for later
 
-- The cushions do not follow the carriage in Play (E5).
+- The cushions do not follow the carriage in Play (E5). Fixed by PLAY-CUSHIONS (12-21): Play places them by the timeline's law; E5 removed from the table.
 - After a Reset, the HUD keeps the last shot's rows until the next shot (stale until redrawn). It is not wrong for the
   shot it names, but it outlives that shot.
 - Packs record no T-port value. Recording one in each pack's manifest would let the card show it.

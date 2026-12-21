@@ -355,6 +355,27 @@ def _toy_shot(build: str, bolt_gr: str | None, ea_kN: float | None):
     return Response(content=body, media_type="application/json", headers={"X-Toy-Shot-Cache": status})
 
 
+def cushion_law(build: str, carriage: dict) -> dict:
+    """PLAY-CUSHIONS: the inputs of the timeline's cushion placement (core/cycle_smooth.cushion_poses, called by
+    cycle_adapters._sm_cushions), copied for Play, which evaluates the same law on its own carriage pose: the pins in
+    carriage frame C (design.carriage dx, zF - zR, closer_rod_C), stow_kinematics' front arc and its closer-rod path
+    (samples by progress, the order _sm_cushions builds it in). Copies only; the build is warm (called after
+    SERVICE.mechanism_geometry)."""
+    from px2_twin.core import cycle_smooth as cs
+    from px2_twin.twin.service import SERVICE
+
+    sk = SERVICE.warm(build).res.sims["stow_kinematics"]
+    rows = sorted(sk["samples"], key=lambda r: r["progress"])
+    return {"front_c": [float(carriage["dx"]), float(carriage["zF"]) - float(carriage["zR"])],
+            "closer_c": [float(v) for v in carriage["closer_rod_C"]],
+            "arc_c": [float(v) for v in sk["front_arc_center_B"]][:2], "arc_r": float(sk["front_arc_radius_mm"]),
+            "on_arc_mm": cs.ON_ARC_MM, "ids": dict(cs.CUSHIONS),
+            "closer_path": [[float(r["closer_rod_x_B"]), float(r["closer_rod_z_B"])] for r in rows],
+            "source": "cycle_smooth.cushion_poses inputs as cycle_adapters._sm_cushions passes them: design.carriage "
+                      "pins, stow_kinematics front_arc_center_B / front_arc_radius_mm and samples' closer_rod path",
+            "provenance": "design inputs assumed; stow_kinematics simulated"}
+
+
 _KNOB_EYE: dict | None = None
 
 
@@ -461,7 +482,8 @@ def twin_mechanism_geometry(build: str = DEFAULT_BUILD):
     from px2_twin.twin.service import SERVICE, NotReady
 
     try:
-        return {**SERVICE.mechanism_geometry(build), "knob_eye": knob_eye(), "cam_ends": cam_ends()}
+        mg = SERVICE.mechanism_geometry(build)
+        return {**mg, "knob_eye": knob_eye(), "cam_ends": cam_ends(), "cushions": cushion_law(build, mg["carriage"])}
     except NotReady as exc:
         return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
                                                       "progress": exc.progress, "retry_after_s": 2})
