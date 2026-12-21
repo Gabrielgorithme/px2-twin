@@ -1,0 +1,325 @@
+{
+ "label": "simulated (CalculiX, two meshes); loads simulated (twin) on assumed inputs; supports and knob load model assumed",
+ "per_kN": {
+  "wing": {
+   "key": "9c1bdc7be72dd91d",
+   "MPa_per_kN": 108.55,
+   "at_B": [
+    -187.12,
+    35.53,
+    17.88
+   ],
+   "converged": true,
+   "change_pct": 0.19,
+   "peaks_by_pass": [
+    {
+     "vm": 110.04821646307676,
+     "at": [
+      -187.10981840964678,
+      35.53301986811741,
+      18.000100000000003
+     ],
+     "nodes": 414117
+    },
+    {
+     "vm": 108.34082370430697,
+     "at": [
+      -187.1618727865564,
+      35.46305252851854,
+      17.78136294921965
+     ],
+     "nodes": 415726
+    },
+    {
+     "vm": 108.54779600275916,
+     "at": [
+      -187.11635009824903,
+      35.53170373619663,
+      17.876527262806988
+     ],
+     "nodes": 421224
+    }
+   ],
+   "h_at_peak": 0.17519706624166057,
+   "n_nodes": 421224,
+   "reaction_audit_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 127.0 MPa at (-219.36, -11.24, 18.11) mm (dist clamp 5.79 mm, contact n/a) EXCEEDS peak_in 108.5 MPa \u2014 check peak_in selector bounds"
+   ],
+   "part_max_outside_peak_in": {
+    "MPa_per_kN": 127.0,
+    "at_B": [
+     -219.3558470181722,
+     -11.243913741620286,
+     18.10987339915627
+    ],
+    "dist_to_clamp_mm": 5.787176053069716
+   }
+  },
+  "root": {
+   "key": "fc6aa3d256578806",
+   "MPa_per_kN": 149.9,
+   "at_B": [
+    -219.38,
+    10.55,
+    17.9
+   ],
+   "converged": false,
+   "change_pct": 16.21,
+   "peaks_by_pass": [
+    {
+     "vm": 124.97806646168308,
+     "at": [
+      -219.3540783347889,
+      11.145638428781727,
+      18.1111695892862
+     ],
+     "nodes": 414972
+    },
+    {
+     "vm": 125.61123898884146,
+     "at": [
+      -219.33758211405507,
+      11.16424504018839,
+      18.095548326330615
+     ],
+     "nodes": 415357
+    },
+    {
+     "vm": 149.90307713916349,
+     "at": [
+      -219.38120599145603,
+      10.54929089947191,
+      17.900100000000002
+     ],
+     "nodes": 421116
+    }
+   ],
+   "h_at_peak": 0.13844692294168848,
+   "n_nodes": 421116,
+   "reaction_audit_ok": true,
+   "warnings": [],
+   "part_max_outside_peak_in": {
+    "MPa_per_kN": 149.9,
+    "at_B": [
+     -219.38120599145603,
+     10.54929089947191,
+     17.900100000000002
+    ],
+    "dist_to_clamp_mm": 5.579400272325389
+   }
+  }
+ },
+ "rows": [
+  {
+   "case": "shot 190 gr, E37, EA 222.5 (fatigue, 25 000 cycles)",
+   "spot": "wing",
+   "Ts_N": 1348.7,
+   "MPa": 146.0,
+   "allowable": 338.0,
+   "rule": "fatigue 338",
+   "u": 0.433,
+   "margin": 2.31,
+   "converged": true,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 254.0,
+     "u": 0.752
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 154.0,
+     "u": 0.456
+    }
+   }
+  },
+  {
+   "case": "shot 190 gr, E37, EA 222.5 (fatigue, 25 000 cycles)",
+   "spot": "root",
+   "Ts_N": 1348.7,
+   "MPa": 202.0,
+   "allowable": 338.0,
+   "rule": "fatigue 338",
+   "u": 0.598,
+   "margin": 1.67,
+   "converged": false,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 184.0,
+     "u": 0.544
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 194.0,
+     "u": 0.575
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 222.5, twin (crossing)",
+   "spot": "wing",
+   "Ts_N": 1466.3,
+   "MPa": 159.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.346,
+   "margin": 2.89,
+   "converged": true,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 276.0,
+     "u": 0.601
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 167.0,
+     "u": 0.364
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 222.5, twin (crossing)",
+   "spot": "root",
+   "Ts_N": 1466.3,
+   "MPa": 220.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.478,
+   "margin": 2.09,
+   "converged": false,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 200.0,
+     "u": 0.435
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 211.0,
+     "u": 0.459
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 272, twin (crossing)",
+   "spot": "wing",
+   "Ts_N": 1661.3,
+   "MPa": 180.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.392,
+   "margin": 2.55,
+   "converged": true,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 313.0,
+     "u": 0.681
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 190.0,
+     "u": 0.412
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 272, twin (crossing)",
+   "spot": "root",
+   "Ts_N": 1661.3,
+   "MPa": 249.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.541,
+   "margin": 1.85,
+   "converged": false,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 227.0,
+     "u": 0.493
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 239.0,
+     "u": 0.52
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 222.5, true peak (DRY-LOADS ratio)",
+   "spot": "wing",
+   "Ts_N": 2797.8,
+   "MPa": 304.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.66,
+   "margin": 1.51,
+   "converged": true,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 527.0,
+     "u": 1.15
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 320.0,
+     "u": 0.695
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 222.5, true peak (DRY-LOADS ratio)",
+   "spot": "root",
+   "Ts_N": 2797.8,
+   "MPa": 419.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.912,
+   "margin": 1.1,
+   "converged": false,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 382.0,
+     "u": 0.83
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 403.0,
+     "u": 0.876
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 272, true peak (DRY-LOADS ratio)",
+   "spot": "wing",
+   "Ts_N": 3116.9,
+   "MPa": 338.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.736,
+   "margin": 1.36,
+   "converged": true,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 588.0,
+     "u": 1.28
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 356.0,
+     "u": 0.774
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 272, true peak (DRY-LOADS ratio)",
+   "spot": "root",
+   "Ts_N": 3116.9,
+   "MPa": 467.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 1.02,
+   "margin": 0.985,
+   "converged": false,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 425.0,
+     "u": 0.924
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 449.0,
+     "u": 0.976
+    }
+   }
+  }
+ ]
+}

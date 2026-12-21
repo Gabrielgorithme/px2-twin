@@ -1,0 +1,100 @@
+{
+ "note": "hand check, assumed preload (0.7 Rp As), mu 0.2, one screw per side",
+ "cases": {
+  "shot 190 gr": {
+   "Ts_N": 1348.7,
+   "P_per_screw_N": 1016.0,
+   "8.8": {
+    "friction_capacity_N": 786.7,
+    "slips": true,
+    "shear_yield_margin": 3.19
+   },
+   "10.9": {
+    "friction_capacity_N": 1155.4,
+    "slips": false,
+    "shear_yield_margin": 4.69
+   },
+   "12.9": {
+    "friction_capacity_N": 1352.1,
+    "slips": false,
+    "shear_yield_margin": 5.49
+   }
+  },
+  "dry EA 222.5 (twin, crossing)": {
+   "Ts_N": 1466.3,
+   "P_per_screw_N": 1104.6,
+   "8.8": {
+    "friction_capacity_N": 786.7,
+    "slips": true,
+    "shear_yield_margin": 2.94
+   },
+   "10.9": {
+    "friction_capacity_N": 1155.4,
+    "slips": false,
+    "shear_yield_margin": 4.31
+   },
+   "12.9": {
+    "friction_capacity_N": 1352.1,
+    "slips": false,
+    "shear_yield_margin": 5.05
+   }
+  },
+  "dry EA 272 (twin, crossing)": {
+   "Ts_N": 1661.3,
+   "P_per_screw_N": 1251.5,
+   "8.8": {
+    "friction_capacity_N": 786.7,
+    "slips": true,
+    "shear_yield_margin": 2.59
+   },
+   "10.9": {
+    "friction_capacity_N": 1155.4,
+    "slips": true,
+    "shear_yield_margin": 3.81
+   },
+   "12.9": {
+    "friction_capacity_N": 1352.1,
+    "slips": false,
+    "shear_yield_margin": 4.45
+   }
+  },
+  "dry EA 222.5 (true peak, scaled)": {
+   "Ts_N": 2797.8,
+   "P_per_screw_N": 2107.6,
+   "8.8": {
+    "friction_capacity_N": 786.7,
+    "slips": true,
+    "shear_yield_margin": 1.54
+   },
+   "10.9": {
+    "friction_capacity_N": 1155.4,
+    "slips": true,
+    "shear_yield_margin": 2.26
+   },
+   "12.9": {
+    "friction_capacity_N": 1352.1,
+    "slips": true,
+    "shear_yield_margin": 2.64
+   }
+  },
+  "dry EA 272 (true peak, scaled)": {
+   "Ts_N": 3116.9,
+   "P_per_screw_N": 2348.0,
+   "8.8": {
+    "friction_capacity_N": 786.7,
+    "slips": true,
+    "shear_yield_margin": 1.38
+   },
+   "10.9": {
+    "friction_capacity_N": 1155.4,
+    "slips": true,
+    "shear_yield_margin": 2.03
+   },
+   "12.9": {
+    "friction_capacity_N": 1352.1,
+    "slips": true,
+    "shear_yield_margin": 2.37
+   }
+  }
+ }
+}
