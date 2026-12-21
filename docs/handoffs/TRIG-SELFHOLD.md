@@ -1,6 +1,6 @@
 # TRIG-SELFHOLD: a half-pulled trigger is pushed back on every build tried; new release-block face saved in the CAD
 
-## Result (session 2, 2026-12-21)
+## Result (session 3, 2026-12-21: snapshot classified for the drift check, nothing else changed)
 Status: ready.
 - **Saved in his CAD** (his yes 21:10, "Yes, apply it and show me after"): `TriggerReleaseBlock` only, roller face R6 to R4 and
   leaned 1.5 deg. Halves, sear, frozen nut, `PX2.SLDASM`: hashes unchanged. Read back; PX2 opens with 0 errors, 0 interference.
