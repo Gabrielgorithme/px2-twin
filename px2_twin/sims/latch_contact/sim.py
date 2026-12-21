@@ -2620,7 +2620,13 @@ def _spec_contact_features(design: DesignSpec) -> tuple[dict[str, Any], dict[str
     fn = getattr(importlib.import_module(mod_name), "contact_features", None)
     if fn is None:
         return None
-    return raw, (fn(raw["parameters"]) or {})
+    f = dict(fn(raw["parameters"]) or {})
+    cad = raw.get("cad_contact")
+    if cad and cad.get("sear_trigger"):
+        # TRIG-INSERT: the spec's trigger and sear outlines are the CAD's (cad_contact.py); so are the roller and the
+        # release block's arcs the exact sear-trigger contact runs on
+        f["sear_trigger"] = cad["sear_trigger"]
+    return raw, f
 
 
 def _resolve_st_exact(design: DesignSpec) -> dict[str, Any] | None:
