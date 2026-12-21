@@ -827,7 +827,9 @@ export async function enterPlay(api) {
     const lat = tp.latched && !tp.broken;
     const ld = lat ? trigLoads(TT, phi, Flat, "pull") : null;
     const lr = lat ? trigLoads(TT, phi, Flat, "return") : null;
-    const active = tp.held || phi > 0 || !!fired;
+    // a trigger resting on the open sear's roller (uncocked, after the shot: Gabriel 12-20) has no finger on it: no finger
+    // gauge or arrow there (the gauge would also cover the lever's grip at rest)
+    const active = tp.held || (phi > 0 && !tp.pushed) || !!fired;
     // the floor reaches the trigger's state at the next frame (an event); the sear drawn now may already have moved on
     // (the replay's sear opens fast): the drawn trigger is held at the floor of the sear drawn with it
     const onFloor = (sd) => Math.max(phi, rollFloorDeg(TT, sd) ?? -Infinity);
