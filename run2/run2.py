@@ -1160,10 +1160,20 @@ def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, ti
     cad_dir = settings.get("cad_dir") or ""
     if needs_sw and cad_dir and os.path.isdir(cad_dir):
         cmd += ["--add-dir", cad_dir]
+    hk = (info or {}).get("hook") or {}
+    if settings.get("worker_hooks") and hk:
+        cmd += ["--settings", worker_settings_file(settings)]
     logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}{'_resume' if resume else ''}.json")
     t0 = time.time()
     # Gabriel 12-05: no agent session goes past ~400k context; compact as if the window were 400k.
     env = dict(compute_env(settings), CLAUDE_CODE_AUTO_COMPACT_WINDOW=str(settings.get("compact_window") or 400000))
+    if settings.get("prompt_cache_ttl"):     # builders wait on tests longer than 5 min: keep the 1 h cache explicit
+        env["CLAUDE_CODE_PROMPT_CACHE_TTL"] = str(settings["prompt_cache_ttl"])
+    if settings.get("worker_hooks") and hk:
+        env.update(hook_env(settings, hk, sid))
+    tpath = claude_transcript(sid) if resume else ""
+    t_off = os.path.getsize(tpath) if tpath and os.path.isfile(tpath) else 0      # a resume: count only its own part
+    test_before = float(hook_tally(sid).get("test_s") or 0)
     probe = (claude_progress(sid, cwd, list(settings.get("progress_dirs") or []), list(settings.get("busy_globs") or []))
              if stall_s else None)
     rc, out, err, flag = run_proc(cmd, cwd, timeout_s, env, progress=probe, stall_s=stall_s)
@@ -1171,15 +1181,40 @@ def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, ti
         f.write(out if out.strip() else json.dumps({"rc": rc, "flag": flag, "session_id": sid, "stderr": err[-4000:]}))
     meta, text = parse_claude_json(out)
     meta["session_id"] = sid
-    u = meta.get("usage") or {}
-    append_line("metrics.jsonl", json.dumps({
-        "t": now_iso(), "role": role + ("+resume" if resume else ""), "task": tid, "model": model, "session": sid,
-        "wall_s": round(time.time() - t0, 1),
-        "api_s": round((meta.get("duration_api_ms") or 0) / 1000.0, 1),
-        "cost_usd": round(float(meta.get("total_cost_usd") or 0.0), 4), "turns": meta.get("num_turns") or 0,
-        "tok_cache_r": u.get("cache_read_input_tokens") or 0, "tok_out": u.get("output_tokens") or 0,
-        "denials": len(meta.get("permission_denials") or []), "rc": rc, "flag": flag, "is_error": bool(meta.get("is_error"))}))
+    append_line("metrics.jsonl", json.dumps(metrics_row(meta, role, tid, model, sid, resume, t0, rc, flag, t_off,
+                                                        test_before, (info or {}).get("purpose", ""))))
     return rc, meta, (text or err), flag
+
+
+def metrics_row(meta: dict, role: str, tid: str, model: str, sid: str, resume: str, t0: float, rc: int, flag: str,
+                t_off: int, test_before: float, purpose: str) -> dict:
+    """One metrics.jsonl row with whole-session numbers: tokens from `modelUsage` (all models, the whole run of the
+    process; `usage` is only the last API call), else summed from the transcript (a killed session prints nothing);
+    "turns" = API replies in the transcript (num_turns counts only the last process turn: "turns_cli"); test_s =
+    pytest seconds the budget hook timed in this process."""
+    mu = meta.get("modelUsage") if isinstance(meta.get("modelUsage"), dict) else {}
+    tot = lambda k: sum(int((v or {}).get(k) or 0) for v in mu.values() if isinstance(v, dict))
+    ts_ = transcript_stats(claude_transcript(sid), t_off) if claude_transcript(sid) else {}
+    u = meta.get("usage") or {}
+    if mu:
+        tok = {"in": tot("inputTokens"), "out": tot("outputTokens"), "cache_r": tot("cacheReadInputTokens"),
+               "cache_w": tot("cacheCreationInputTokens")}
+    elif ts_:
+        tok = {k: ts_.get(k, 0) for k in ("in", "out", "cache_r", "cache_w")}
+    else:
+        tok = {"in": u.get("input_tokens") or 0, "out": u.get("output_tokens") or 0,
+               "cache_r": u.get("cache_read_input_tokens") or 0, "cache_w": u.get("cache_creation_input_tokens") or 0}
+    sa = meta.get("subagent_stats") if isinstance(meta.get("subagent_stats"), dict) else {}
+    return {
+        "t": now_iso(), "role": role + ("+resume" if resume else ""), "task": tid, "model": model, "session": sid,
+        "purpose": purpose, "wall_s": round(time.time() - t0, 1),
+        "api_s": round((meta.get("duration_api_ms") or 0) / 1000.0, 1),
+        "cost_usd": round(float(meta.get("total_cost_usd") or 0.0), 4),
+        "turns": ts_.get("turns") or meta.get("num_turns") or 0, "turns_cli": meta.get("num_turns") or 0,
+        "tool_calls": ts_.get("tool_calls", 0), "subagents": int(sa.get("spawned") or 0),
+        "tok_in": tok["in"], "tok_cache_r": tok["cache_r"], "tok_cache_w": tok["cache_w"], "tok_out": tok["out"],
+        "test_s": round(max(float(hook_tally(sid).get("test_s") or 0) - test_before, 0.0), 1),
+        "denials": len(meta.get("permission_denials") or []), "rc": rc, "flag": flag, "is_error": bool(meta.get("is_error"))}
 
 
 # ---------------------------------------------------------------- Antigravity backend (run2/AGY_PORT.md)
@@ -1628,7 +1663,7 @@ def invoke_agent(settings: dict, role: str, tid: str, prompt: str, cwd: str, tim
 
 def session(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int, tag: str,
             model: str = "", needs_sw: bool = False, resume: str = "", stall_s: float = 0,
-            info: dict | None = None, effort: str = "") -> tuple[str, dict, str]:
+            info: dict | None = None, effort: str = "", max_tries: int = -1) -> tuple[str, dict, str]:
     """One piece of agent work. A session that dies (usage limit, crash, network) is not a verdict: it is retried
     with a growing wait, and never counted as a failed build or a failed audit. Returns (kind, block, text) with
     kind in ok / timeout / stalled / stopped / infra. `info["session_id"]` names the last Claude session.
@@ -1673,7 +1708,7 @@ def session(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_
             say(f"{tid} {role}: rate/usage limit hit; shared cooldown {int(w)} s (elapsed {int(time.time() - rl_start)}/{settings['rate_limit_max_wait_s']} s)")
         else:
             tries += 1
-            if tries > settings["infra_retries"]:
+            if tries > (settings["infra_retries"] if max_tries < 0 else max_tries):     # max_tries 0: a resume tried once
                 return "infra", {}, text
             w = min(settings["infra_retry_wait_s"] * 2 ** max(tries - 1, 0), 1800)
             say(f"{tid} {role}: session failed (rc={rc}); retry {tries}/{settings['infra_retries']} in {int(w)} s: {text.strip()[-160:]!r}")
@@ -2692,8 +2727,9 @@ def same_base_targeted(settings: dict, ts: dict, tests: str, before: str) -> str
 
 def protected_touched(settings: dict, branch: str) -> list[str]:
     _, out = git_out(MAIN, "diff", "--name-only", f"main...{branch}")
-    prot = tuple(settings["protected_paths"])
-    return [p for p in out.splitlines() if p.startswith(prot)]
+    prot = tuple(p for p in settings["protected_paths"] if "*" not in p and "?" not in p)
+    globs = [p for p in settings["protected_paths"] if "*" in p or "?" in p] + pattern_list(settings.get("frozen_paths"))
+    return [p for p in out.splitlines() if p.startswith(prot) or (globs and matches_any(globs, p))]
 
 
 def push(settings: dict, *refs: str) -> None:
@@ -3636,6 +3672,409 @@ def preflight(settings: dict, st: dict) -> bool:
 
 
 # ---------------------------------------------------------------- one task
+# ---------------------------------------------------------------- sessions: hooks, resume, audit tiers, guards (audit 12-21, P-C)
+SESSION_DEFAULTS = {
+    # Worker hooks (run2/hooks/, passed with --settings): a pytest budget per session and no full targeted list from
+    # a builder (pytest_budget.py), no edit of a protected or frozen path (protect_paths.py). A task's
+    # "test_budget_min" raises or lowers its budget; 0 = no budget. "hook_python" = "" runs them with run2's Python.
+    "worker_hooks": True, "test_budget_min": 20, "hook_python": "",
+    # Frozen files (DESIGN_LOCK: "Frozen files stay frozen"), refused like protected_paths but kept apart so a
+    # QUEUE.json that sets its own protected_paths keeps them. Globs as light_merge_paths.
+    "frozen_paths": ["**/frozen_*", "**/cad_baseline*", "**/2026-11-29_baseline.json",
+                     "docs/ballistics/**/*_frozen_2026_11_29*"],
+    # CAD files that must never change (needs_sw tasks are checked after their session), path under cad_dir: SHA-256.
+    "frozen_cad_sha256": {"Components/NutV2.SLDPRT": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"},
+    # A REWORK verdict, failed targeted tests, a missing result block, a protected-file revert or a hidden CAD
+    # refusal resume the builder's own session (same worktree) instead of a cold start (median 13 min to the first
+    # edit). Fresh when the session is gone, ran elsewhere, or its context is above resume_max_context tokens.
+    "builder_resume": True, "resume_max_context": 240000,
+    # The main conversation's prompt-cache lifetime ("5m" or "1h"; "" leaves Claude Code's default).
+    "prompt_cache_ttl": "1h",
+    # Audit tiers (lead's decision 12-21, a measured trial; False = every Tier 2/3 task is audited as before).
+    # A Tier 2 task whose changes all match audit_auto_paths, that records no facts, adds no number with a unit to a
+    # .md file, is not needs_sw and has no guard flag, merges on tests alone. Every skip is logged (audit_skips.jsonl).
+    "audit_tiers": False,
+    "audit_auto_paths": ["px2_twin/web/**/*.js", "px2_twin/web/**/*.css", "px2_twin/web/**/*.html", "docs/**/*.md",
+                         "tests/**/*.py", "**/test_*.py", "run2/coord/**"],
+    # No second audit after a PASS when the branch only merged main (clean merges) or changed these paths since.
+    "reaudit_skip": True,
+    "reaudit_skip_paths": ["tests/**", "**/test_*.py", "**/conftest.py", "tools/**"],
+    "reaudit_never_paths": ["tools/fe/**", "tools/cad_*", "tools/sw/**", "tools/drift.py", "tools/mesh_pipeline.py",
+                            "tools/step_gmsh.py"],
+}
+DEFAULTS.update(SESSION_DEFAULTS)
+HOOKS_DIR = os.path.join(HERE, "hooks")
+NUMBER_UNIT_RX = re.compile(r"\d[\d.,]*\s?(?:mm|um|µm|kN|N|MPa|GPa|J|kg|gr|g|%|°|deg|m/s|Nm|N·m|Hz)(?![A-Za-z])")
+SKIP_RX = re.compile(r"pytest\.mark\.(?:skip|skipif|xfail)\b|pytest\.(?:skip|xfail|importorskip)\(|--deselect\b|\bdeselect")
+TOL_RX = re.compile(r"\b(?:approx|rel|abs|atol|rtol|tol\w*|tolerance|margin|limit)\b|\bassert\b.*(?:[<>]=?|==)")
+NUM_RX = re.compile(r"(?<![\w.])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+
+
+def protect_rules(settings: dict) -> list[list[str]]:
+    """[pattern, rule] pairs for the protect_paths hook, each rule in words a worker can act on."""
+    rules = [[p, "read-only for workers (CLAUDE.md, 'How Run 2 works': run2/, CLAUDE.md, .gitattributes and ops/ are "
+                 "enforced read-only); a branch that changes it goes back to rework."]
+             for p in settings.get("protected_paths") or []]
+    if settings.get("facts_dir"):
+        rules.append([settings["facts_dir"].rstrip("/") + "/", "the orchestrator writes this file itself after a passed "
+                      "audit; a hand-written one breaks tests/test_twin_ui.py at merge (CLAUDE.md)."])
+    rules += [[p, "a frozen file (run2/DESIGN_LOCK.md: 'Frozen files stay frozen'; new values go in new presets)."]
+              for p in pattern_list(settings.get("frozen_paths"))]
+    return rules
+
+
+def worker_settings_file(settings: dict) -> str:
+    """The --settings file of worker sessions (run2_state/worker_settings.json), rewritten only when it changes."""
+    py = (settings.get("hook_python") or sys.executable).replace("\\", "/")
+    hd = HOOKS_DIR.replace("\\", "/")
+
+    def hook(script: str, *args: str) -> list[dict]:
+        return [{"type": "command", "command": " ".join([f'"{py}"', "-I", f'"{hd}/{script}"', *args]), "timeout": 30}]
+    post = [{"matcher": "Bash|PowerShell", "hooks": hook("pytest_budget.py", "post")}]
+    data = {"hooks": {"PreToolUse": [{"matcher": "Bash|PowerShell", "hooks": hook("pytest_budget.py", "pre")},
+                                     {"matcher": "Edit|Write|MultiEdit|NotebookEdit", "hooks": hook("protect_paths.py")}],
+                      "PostToolUse": post, "PostToolUseFailure": post}}
+    path, text = os.path.join(STATE, "worker_settings.json"), json.dumps(data, indent=1) + "\n"
+    try:
+        with open(path, encoding="utf-8") as f:
+            if f.read() == text:
+                return path
+    except OSError:
+        pass
+    tmp = path + f".{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    os.replace(tmp, path)
+    return path
+
+
+def hook_tally(sid: str) -> dict:
+    """The pytest_budget hook's tally of session `sid` ({"test_s", "runs"}), or {}."""
+    p = os.path.join(STATE, "hooks", re.sub(r"[^A-Za-z0-9_.-]", "_", sid or "nosession") + ".json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def hook_env(settings: dict, hk: dict, sid: str) -> dict:
+    """The environment the worker hooks read. The budget counts from what the session (when resumed) already used."""
+    budget_s = 60.0 * float(hk.get("budget_min") if hk.get("budget_min") is not None else settings.get("test_budget_min") or 0)
+    used = float(hook_tally(sid).get("test_s") or 0)
+    return {"PX2_HOOK_DIR": os.path.join(STATE, "hooks"), "PX2_HOOK_ROLE": str(hk.get("role") or ""),
+            "PX2_TEST_BUDGET_S": str(round(used + budget_s, 1) if budget_s > 0 else 0),
+            "PX2_TARGETED": str(hk.get("tests") or ""), "PX2_WT": str(hk.get("wt") or ""),
+            "PX2_PROTECT": json.dumps(protect_rules(settings))}
+
+
+def transcript_stats(path: str, offset: int = 0) -> dict:
+    """Whole-session numbers from a transcript, read from byte `offset` (a resumed session's earlier part is not
+    counted again): API replies ("turns", one per message id), tool calls, and token totals of those replies."""
+    usage: dict[str, dict] = {}
+    tools: set[str] = set()
+    try:
+        with open(path, "rb") as f:
+            f.seek(offset)
+            for raw in f:
+                if b'"assistant"' not in raw:
+                    continue
+                try:
+                    rec = json.loads(raw.decode("utf-8", errors="replace"))
+                except ValueError:
+                    continue
+                msg = rec.get("message") if isinstance(rec, dict) and rec.get("type") == "assistant" else None
+                if not isinstance(msg, dict):
+                    continue
+                mid = str(msg.get("id") or rec.get("uuid") or len(usage))
+                usage[mid] = msg.get("usage") or usage.get(mid) or {}
+                for c in msg.get("content") or []:
+                    if isinstance(c, dict) and c.get("type") == "tool_use":
+                        tools.add(str(c.get("id") or len(tools)))
+    except OSError:
+        return {}
+    tot = lambda k: sum(int((u or {}).get(k) or 0) for u in usage.values())
+    return {"turns": len(usage), "tool_calls": len(tools), "in": tot("input_tokens"), "out": tot("output_tokens"),
+            "cache_r": tot("cache_read_input_tokens"), "cache_w": tot("cache_creation_input_tokens")}
+
+
+def session_context_tokens(sid: str) -> int:
+    """Context size of a session's last API call (input + cache read + cache write), 0 if unknown."""
+    path = claude_transcript(sid)
+    last = 0
+    try:
+        with open(path, "rb") as f:
+            for raw in f:
+                if b'"usage"' not in raw or b'"assistant"' not in raw:
+                    continue
+                try:
+                    u = (json.loads(raw.decode("utf-8", errors="replace")).get("message") or {}).get("usage") or {}
+                except (ValueError, AttributeError):
+                    continue
+                last = sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")) or last
+    except OSError:
+        return 0
+    return last
+
+
+def resume_fields(ts: dict, wt: str, note: str, why: str) -> dict:
+    """State fields that let the next builder pass resume this builder's session: valid only while the task's
+    rework note is still exactly this note (a handover, an unblock or a reopen writes another note)."""
+    return {"resume_sid": ts.get("last_session") or "", "resume_wt": ts.get("last_wt") or wt, "resume_note": note,
+            "resume_why": why}
+
+
+def resume_choice(settings: dict, ts: dict, wt: str) -> tuple[str, str]:
+    """(session id to resume, "") or ("", why a fresh session is started instead)."""
+    sid = str(ts.get("resume_sid") or "")
+    if not settings.get("builder_resume") or not sid or (settings.get("agent_backend") or "claude") != "claude":
+        return "", ""
+    if ts.get("status") != "rework" or (ts.get("rework_notes") or "") != (ts.get("resume_note") or ""):
+        return "", ""
+    if os.path.normcase(os.path.normpath(ts.get("resume_wt") or "")) != os.path.normcase(os.path.normpath(wt)):
+        return "", f"its session ran in {ts.get('resume_wt')}, not {wt}"
+    if not claude_transcript(sid):
+        return "", "its session transcript is gone"
+    ctx = session_context_tokens(sid)
+    if ctx > int(settings.get("resume_max_context") or 0) > 0:
+        return "", f"its context is {ctx // 1000}k tokens"
+    return sid, ""
+
+
+def resume_prompt(task: dict, why: str, notes: str, budget_s: int, started: dt.datetime) -> str:
+    """The message a resumed builder gets (it already has its brief, spec and work in context)."""
+    return (f"Rework — {task['id']} (Tier {task['tier']}): your work came back to you, in this same session and "
+            f"worktree.\n\nWhy: {why}.\n\n{notes}\n\nFix exactly this. Run only the single tests that cover what you "
+            "change (run2 runs the full targeted list again after you report \"ready\"), commit, and end with the "
+            "```run2_result``` block exactly as before, as the very last thing you write. Time: "
+            f"{budget_s // 60} min from {started.strftime('%H:%M')}.")
+
+
+def test_weakening_flags(branch: str) -> list[str]:
+    """Changes in test files that weaken a check: a skip / xfail / deselect added, a tolerance or assert bound whose
+    number changed, an assert removed. Flags for the auditor or the coordinator; they never block a merge."""
+    rc, out = git_out(MAIN, "diff", "-U0", "--no-color", f"main...{branch}", "--", "*test_*.py", "*_test.py",
+                      "*conftest.py", "tests/*")
+    if rc != 0:
+        return []
+    flags: list[str] = []
+    fname, rem, add = "", [], []
+
+    def close_hunk() -> None:
+        added_text = [a.strip() for a in add]
+        for a in add:
+            if SKIP_RX.search(a) and a.strip() not in [r.strip() for r in rem]:
+                flags.append(f"{fname}: adds a skip/xfail/deselect: {a.strip()[:140]}")
+        r_tol = [r for r in rem if TOL_RX.search(r)]
+        a_tol = [a for a in add if TOL_RX.search(a)]
+        for r in r_tol:
+            if r.strip() in added_text:
+                continue
+            if not a_tol and re.search(r"\bassert\b", r):
+                flags.append(f"{fname}: removes an assert: {r.strip()[:140]}")
+            elif a_tol and all(NUM_RX.findall(r) != NUM_RX.findall(a) for a in a_tol) and NUM_RX.findall(r):
+                flags.append(f"{fname}: changes a tolerance or bound: - {r.strip()[:100]} / + {a_tol[0].strip()[:100]}")
+        rem.clear()
+        add.clear()
+    for line in out.splitlines():
+        if line.startswith("+++ "):
+            close_hunk()
+            fname = line[6:] if line.startswith("+++ b/") else line[4:]
+        elif line.startswith("--- ") or line.startswith("diff --git"):
+            close_hunk()
+        elif line.startswith("@@"):
+            close_hunk()
+        elif line.startswith("-"):
+            rem.append(line[1:])
+        elif line.startswith("+"):
+            add.append(line[1:])
+    close_hunk()
+    return flags[:20]
+
+
+def hidden_cad_refusal(settings: dict, branch: str, wt: str, since: float) -> list[str]:
+    """A cad_sync refusal the branch hides instead of committing (docs/cad/CAD_SYNC.md): a pending refusal deleted
+    or renamed, one closed by hand (no closed_by), or a refusing record left in the git-ignored audit_out/ or scratch/
+    during this session. Any of them blocks the merge: the builder commits data/cad_sync/pending/ as it is."""
+    found = []
+    _, out = git_out(MAIN, "diff", "--name-status", f"main...{branch}", "--", "data/cad_sync/pending/")
+    for line in out.splitlines():
+        bits = line.split("\t")
+        if len(bits) >= 2 and bits[0][:1] in ("D", "R"):
+            found.append(f"{bits[1]} deleted or moved")
+        elif len(bits) >= 2 and bits[-1].endswith(".pending.json"):
+            rc, txt = git_out(MAIN, "show", f"{branch}:{bits[-1]}")
+            try:
+                d = json.loads(txt) if rc == 0 else {}
+            except ValueError:
+                d = {}
+            if isinstance(d, dict) and d.get("status") == "closed" and not d.get("closed_by"):
+                found.append(f"{bits[-1]} marked closed by hand (no closed_by: close it with tools.cad_sync pending --close)")
+    for top in ("audit_out", "scratch"):
+        root = os.path.join(wt, top)
+        for dirpath, _dirs, files in os.walk(root):
+            if len(found) > 10:
+                break
+            for n in files:
+                p = os.path.join(dirpath, n)
+                if not n.endswith(".json") or "cad_sync" not in p.replace("\\", "/"):
+                    continue
+                try:
+                    if os.path.getmtime(p) < since or os.path.getsize(p) > 20 << 20:
+                        continue
+                    with open(p, encoding="utf-8", errors="replace") as f:
+                        if re.search(r'"refuse"\s*:\s*true', f.read()):
+                            found.append(os.path.relpath(p, wt).replace("\\", "/") + " (a refusing read left out of git)")
+                except OSError:
+                    continue
+    return found
+
+
+def frozen_cad_changed(settings: dict) -> list[str]:
+    """Frozen CAD files (frozen_cad_sha256) whose SHA-256 is no longer the frozen one. A missing file is not checked."""
+    import hashlib
+    bad, cad = [], settings.get("cad_dir") or ""
+    for rel, want in (settings.get("frozen_cad_sha256") or {}).items():
+        p = os.path.join(cad, *str(rel).split("/"))
+        if not cad or not os.path.isfile(p):
+            continue
+        h = hashlib.sha256()
+        try:
+            with open(p, "rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(chunk)
+        except OSError as exc:
+            bad.append(f"{rel}: could not be read ({exc})")
+            continue
+        if h.hexdigest().lower() != str(want).lower():
+            bad.append(f"{rel}: SHA-256 {h.hexdigest()[:12]}..., frozen {str(want)[:12]}...")
+    return bad
+
+
+def added_md_numbers(branch: str) -> list[str]:
+    """Lines with a number and a unit that the branch adds to .md files (a task that records numbers is audited)."""
+    _, out = git_out(MAIN, "diff", "-U0", "--no-color", f"main...{branch}", "--", "*.md")
+    return [ln[1:].strip()[:120] for ln in out.splitlines()
+            if ln.startswith("+") and not ln.startswith("+++") and NUMBER_UNIT_RX.search(ln)][:5]
+
+
+def audit_tier(settings: dict, task: dict, ts: dict) -> tuple[str, str]:
+    """("full" | "auto", why). Conservative: anything not clearly UI, docs wording or tests gets the full audit."""
+    if not settings.get("audit_tiers"):
+        return "full", "audit tiers off"
+    if task["tier"] != 2:
+        return "full", f"Tier {task['tier']}"
+    if task.get("needs_sw") or task.get("audit") == "full":
+        return "full", "CAD task" if task.get("needs_sw") else "the spec asks for a full audit"
+    if facts_text(ts.get("facts")) != "None.":
+        return "full", "it records established facts"
+    if ts.get("guard_flags"):
+        return "full", "a test-weakening flag"
+    changes = branch_changes(ts["branch"])
+    pats = pattern_list(settings.get("audit_auto_paths"))
+    off = [p for s, p in changes if s == "?" or not matches_any(pats, p)]
+    if not changes or off:
+        return "full", f"it changes {off[0] if off else 'nothing visible'}"
+    nums = added_md_numbers(ts["branch"])
+    if nums:
+        return "full", f"it records numbers ({nums[0]})"
+    return "auto", f"{len(changes)} file(s), all twin UI / docs / tests, no facts, no numbers"
+
+
+def reaudit_skip_reason(settings: dict, ts: dict, tip: str) -> str:
+    """Why the passed audit still holds for `tip` ("" = audit again): the branch descends from the passed tip and
+    since then only merged main cleanly or changed reaudit_skip_paths, with the same facts. Never after a reopen."""
+    old = ts.get("audit_pass_tip") or ""
+    if not settings.get("reaudit_skip") or not old or not tip or old == tip:
+        return ""
+    if "Reopened by Gabriel" in (ts.get("rework_notes") or "") or ts.get("facts") != ts.get("audit_pass_facts"):
+        return ""
+    if git_out(MAIN, "merge-base", "--is-ancestor", old, tip)[0] != 0:
+        return ""
+    _, merges = git_out(MAIN, "rev-list", "--merges", f"{old}..{tip}")
+    for m in merges.split():
+        if git_out(MAIN, "diff-tree", "--cc", "--no-commit-id", m)[1].strip():
+            return ""       # a merge with a conflict resolution: content neither side had
+    _, files = git_out(MAIN, "log", "--no-merges", "--format=", "--name-only", f"{old}..{tip}", "^main")
+    paths = sorted({p for p in files.splitlines() if p.strip()})
+    allow, never = pattern_list(settings.get("reaudit_skip_paths")), pattern_list(settings.get("reaudit_never_paths"))
+    if any(not matches_any(allow, p) or matches_any(never, p) for p in paths):
+        return ""
+    return ("only merges of main since the passed audit" if not paths else
+            f"since the passed audit only merges of main and {len(paths)} test/tool file(s): {', '.join(paths[:4])}")
+
+
+LOCK_DEFAULT = "None beyond the standing rules in `run2/DESIGN_LOCK.md`."
+
+
+def lock_lines(task: dict, wt: str, cap: int = 6000) -> str:
+    """{LOCK_LINES} for the builder and auditor prompts: the spec's "## Lock lines" section, each entry naming
+    `run2/lock/<file>.md` and a search term (in backticks or quotes) replaced by the matching decision-log lines."""
+    spec = next((x.strip() for x in str(task.get("spec") or "").split(";") if x.strip().lower().endswith(".md")), "")
+    text = ""
+    for root in (wt, MAIN):
+        try:
+            with open(os.path.join(root, *spec.replace("\\", "/").split("/")), encoding="utf-8") as f:
+                text = f.read()
+            break
+        except (OSError, ValueError):
+            continue
+    m = re.search(r"^## Lock lines[ \t]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    sec = re.sub(r"<!--.*?-->", "", m.group(1), flags=re.S).strip() if m else ""
+    if not sec or re.fullmatch(r"(?i)[\s<>*_-]*none\b.*", sec):
+        return LOCK_DEFAULT
+    out: list[str] = []
+    for entry in sec.splitlines():
+        fm = re.search(r"run2/lock/[\w.-]+\.md", entry)
+        terms = [x for pair in re.findall(r"`([^`]+)`|\"([^\"]+)\"", entry) for x in pair if x and "run2/lock/" not in x]
+        if not fm or not terms:
+            if entry.strip():
+                out.append(entry.rstrip())
+            continue
+        try:
+            with open(os.path.join(wt if os.path.isdir(os.path.join(wt, "run2", "lock")) else MAIN,
+                                   *fm.group(0).split("/")), encoding="utf-8") as f:
+                lines = f.read().splitlines()
+        except OSError:
+            out.append(entry.rstrip() + " (file not found)")
+            continue
+        for term in terms:
+            hits = [ln.strip()[:400] for ln in lines if term.lower() in ln.lower() and ln.strip()][:12]
+            out.append(f"From `{fm.group(0)}`, lines with \"{term}\":" if hits else
+                       f"`{fm.group(0)}`: no line with \"{term}\" (search it yourself).")
+            out += [f"> {h}" for h in hits]
+    res = "\n".join(out).strip() or LOCK_DEFAULT
+    return res if len(res) <= cap else res[:cap] + "\n(cut here: search the decision log for the rest)"
+
+
+def test_budget_min(settings: dict, task: dict) -> object:
+    return task.get("test_budget_min") if task.get("test_budget_min") is not None else settings.get("test_budget_min") or 0
+
+
+def log_audit_skip(tid: str, kind: str, why: str, tip: str) -> None:
+    say(f"{tid}: audit skipped ({kind}: {why})")
+    append_line("audit_skips.jsonl", json.dumps({"t": now_iso(), "task": tid, "kind": kind, "why": why, "tip": tip}))
+
+
+def follow_up(tid: str, text: str, source: str) -> None:
+    """One line in run2_state/FOLLOW_UPS.md, which the coordinator's watch reports (queue candidates)."""
+    append_line("FOLLOW_UPS.md", f"- [ ] `{tid}` ({now_iso()[:16]}, {source}): {' '.join(str(text).split())[:600]}")
+
+
+def split_notes(notes: object) -> tuple[list[str], list[str]]:
+    """(follow_up, info) texts of an audit's notes. A note is {"text", "severity"} or a plain string; a plain string
+    or an unknown severity counts as follow_up, so nothing real is lost while prompts catch up."""
+    fu, info = [], []
+    for n in notes if isinstance(notes, list) else []:
+        if isinstance(n, dict):
+            text = str(n.get("text") or n.get("note") or "").strip()
+            (info if str(n.get("severity") or "").lower() == "info" else fu).append(text)
+        elif str(n).strip():
+            fu.append(str(n).strip())
+    return [x for x in fu if x], [x for x in info if x]
+
+
 BUILDER_STATUSES = ("ready", "needs_human", "not_needed", "continue")
 
 
@@ -3665,6 +4104,10 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     ok, msg = prepare_worktree(wt, ts["branch"], task.get("seed", ""))
     if not ok:
         return park(st, tid, "Worktree error", msg, park_from=prev)
+    rsid, fresh_why = resume_choice(settings, ts, wt)     # read before the status moves to "doing"
+    resume_why = ts.get("resume_why") or "it came back"
+    if fresh_why:
+        say(f"{tid}: fresh builder session, not a resume ({fresh_why})")
     before_tip = git_out(wt, "rev-parse", "HEAD")[1]
     update_task(st, tid, status="doing", attempts=ts["attempts"] + 1, base_commit="main", before_tip=before_tip, cad_backup=cad_zip)
     seed_note = (f"This branch starts from Run 1's `{task['seed']}`: the earlier work is already here. Read it before changing "
@@ -3677,11 +4120,23 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
                            REWORK_NOTES=ts["rework_notes"] or "None.", PYTHON=settings["python"],
                            START=started.strftime("%H:%M"), BUDGET_MIN=budget_s // 60,
                            BUDGET_END=(started + dt.timedelta(seconds=budget_s)).strftime("%H:%M"),
-                           CEILING_MIN=ceiling_s // 60, STALL_MIN=(stall_s // 60) or "-")
+                           CEILING_MIN=ceiling_s // 60, STALL_MIN=(stall_s // 60) or "-",
+                           LOCK_LINES=lock_lines(task, wt), TEST_BUDGET_MIN=test_budget_min(settings, task))
     model = pick_model(settings, task, "builder", ts["attempts"] == 1 and not ts["rework_notes"])
-    info: dict = {}
-    kind, res, text = session(settings, "builder", tid, prompt, wt, ceiling_s, "run2_result", model,
-                              needs_sw=bool(task.get("needs_sw")), stall_s=stall_s, info=info, effort=task.get("effort", ""))
+    hk = {"role": "builder", "tests": task["tests"], "wt": wt, "budget_min": test_budget_min(settings, task)}
+    kind = ""
+    if rsid:
+        say(f"{tid}: resuming its builder session {rsid[:8]} ({resume_why})")
+        info: dict = {"hook": hk, "purpose": "rework"}
+        kind, res, text = session(settings, "builder", tid, resume_prompt(task, resume_why, ts["rework_notes"], budget_s, started),
+                                  wt, ceiling_s, "run2_result", model, needs_sw=bool(task.get("needs_sw")), resume=rsid,
+                                  stall_s=stall_s, info=info, effort=task.get("effort", ""), max_tries=0)
+        if kind == "infra":
+            say(f"{tid}: the resume failed ({text.strip()[-160:]!r}); starting a fresh builder session")
+    if not rsid or kind == "infra":
+        info = {"hook": hk, "purpose": "build"}
+        kind, res, text = session(settings, "builder", tid, prompt, wt, ceiling_s, "run2_result", model,
+                                  needs_sw=bool(task.get("needs_sw")), stall_s=stall_s, info=info, effort=task.get("effort", ""))
     sid = info.get("session_id", "")
     if kind in ("timeout", "stalled"):
         if res.get("status") in BUILDER_STATUSES:
@@ -3692,7 +4147,8 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
             wprompt = render_prompt("wrapup.md", TASK_ID=tid, TIER=task["tier"], WHY=why,
                                     MINUTES=int(settings["wrapup_timeout_s"]) // 60)
             k2, r2, _t2 = session(settings, "builder", tid, wprompt, wt, int(settings["wrapup_timeout_s"]), "run2_result",
-                                  model, needs_sw=bool(task.get("needs_sw")), resume=sid, info={})
+                                  model, needs_sw=bool(task.get("needs_sw")), resume=sid,
+                                  info={"hook": hk, "purpose": "wrapup"})
             if k2 == "ok" and r2.get("status") in BUILDER_STATUSES:
                 kind, res = "ok", r2
             elif r2.get("next"):
@@ -3703,11 +4159,14 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     for idea in res.get("ideas") or []:
         append_line("IDEAS.md", f"- `{tid}` ({now_iso()}): {str(idea).strip()}")
     summary = str(res.get("summary") or "")[:1000]
+    reported = {k: res.get(k) for k in ("test_minutes", "subagents") if isinstance(res.get(k), (int, float))}
+    if reported:        # optional result-block fields: kept for the scorecard, never required
+        update_task(st, tid, reported=reported)
     if kind == "stopped":
         return update_task(st, tid, status=prev, attempts=max(ts["attempts"] - 1, 0))
     if kind == "infra":
         return park(st, tid, f"{tid}: builder sessions keep failing (not a verdict on the work)", text, ["unblock to retry"], park_from=prev)
-    update_task(st, tid, last_session=sid)
+    update_task(st, tid, last_session=sid, last_wt=wt)
     fails = ts["pre_audit_fails"] + 1
     if kind in ("timeout", "stalled") or res.get("status") == "continue":
         # A handover is not a failed attempt: the work goes on from the committed files and the agent's own notes.
@@ -3724,8 +4183,9 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
                         ["Split the task", "Narrow the acceptance", "unblock to give it more sessions"], park_from="rework")
         return update_task(st, tid, status="rework", summary=summary, continues=conts, rework_notes=note)
     if res.get("status") == "missing_block":
-        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary,
-                           rework_notes="Your session ended without the required ```run2_result``` JSON block. Emit the exact closing JSON block after verifying your work.")
+        note = "Your session ended without the required ```run2_result``` JSON block. Emit the exact closing JSON block after verifying your work."
+        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes=note,
+                           **resume_fields(ts, wt, note, "your session ended without its result block"))
     if res.get("status") == "needs_human":
         update_task(st, tid, summary=summary)
         card = res.get("decision_card") or {}
@@ -3745,8 +4205,23 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
                            rework_notes="No new commit was added on this seeded branch. Merge main, check/finish the acceptance lines, and commit your work.")
     bad = protected_touched(settings, ts["branch"])
     if bad:
-        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary,
-                           rework_notes="Your branch changes protected files; revert those changes: " + ", ".join(bad[:8]))
+        note = "Your branch changes protected files; revert those changes: " + ", ".join(bad[:8])
+        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes=note,
+                           **resume_fields(ts, wt, note, "your branch changes protected files"))
+    hidden = hidden_cad_refusal(settings, ts["branch"], wt, started.timestamp())
+    if hidden:
+        note = ("Not merged: your branch hides a CAD refusal (" + "; ".join(hidden[:5]) + "). Commit "
+                "data/cad_sync/pending/ as tools.cad_sync wrote it (docs/cad/CAD_SYNC.md); do not delete, move or hand-close it.")
+        say(f"{tid}: hidden CAD refusal blocks the merge: {'; '.join(hidden[:3])}")
+        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes=note,
+                           **resume_fields(ts, wt, note, "your branch hides a CAD refusal"))
+    if task.get("needs_sw"):
+        nut = frozen_cad_changed(settings)
+        if nut:
+            update_task(st, tid, summary=summary)
+            return park(st, tid, f"{tid}: a frozen CAD file changed during its session", "; ".join(nut) +
+                        f". Restore it from the backup taken before the session ({cad_zip or 'none'}); nothing is merged.",
+                        ["Restore the frozen file from the backup, then unblock", "Take it interactively"], park_from=prev)
     stray = drop_stray_facts(settings, wt, tid, ts["branch"])
     if stray:
         say(f"{tid}: {', '.join(stray)} written by the builder; put back as on main (the orchestrator writes "
@@ -3762,10 +4237,24 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     if tres == "stopped":
         return update_task(st, tid, status="rework")
     if tres != "pass":
-        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes=f"Targeted tests {tres} before audit:\n{tail}")
+        note = f"Targeted tests {tres} before audit:\n{tail}"
+        return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes=note,
+                           **(resume_fields(ts, wt, note, f"the targeted tests {tres}ed after you reported ready")
+                              if tres == "fail" else {}))
     facts = {k: [str(x).strip()[:400] for x in (res.get(k) or []) if str(x).strip()][:3] for k in ("established", "superseded")}
+    flags = test_weakening_flags(ts["branch"])
+    if flags:
+        say(f"{tid}: test guard flags {len(flags)} change(s): {flags[0]}")
+        if task["tier"] == 1:       # no auditor will see them: the coordinator does
+            for fl in flags:
+                follow_up(tid, f"test guard (Tier 1, not audited): {fl}", "test guard")
     update_task(st, tid, status="merge_queue" if task["tier"] == 1 else "needs_audit", audited=(task["tier"] == 1),
-                pre_audit_fails=0, continues=0, rework_notes="", summary=summary, facts=facts)
+                pre_audit_fails=0, continues=0, rework_notes="", summary=summary, facts=facts, guard_flags=flags)
+    if task["tier"] == 2:
+        tier, why = audit_tier(settings, task, st["tasks"][tid])
+        if tier == "auto":
+            log_audit_skip(tid, "auto tier", why, git_out(wt, "rev-parse", "HEAD")[1])
+            update_task(st, tid, status="merge_queue", audited=True, audit_verdict="SKIPPED-AUTO")
 
 
 def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
@@ -3779,6 +4268,12 @@ def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
             return park(st, tid, f"{tid}: SolidWorks unavailable before audit", sw_msg, park_from="needs_audit")
     rnd = ts["audits"] + 1
     tip = git_out(wt, "rev-parse", "HEAD")[1]
+    skip_why = reaudit_skip_reason(settings, ts, tip)
+    if skip_why and set(ts.get("guard_flags") or []) <= set(ts.get("audit_pass_flags") or []):
+        log_audit_skip(tid, "re-audit", skip_why, tip)
+        return update_task(st, tid, status="merge_queue", audited=True,
+                           audits=max(ts["audits"], int(ts.get("audit_pass_round") or 1)),
+                           audit_text=ts.get("audit_pass_text") or "", audit_verdict=ts.get("audit_pass_verdict") or "PASS")
     update_task(st, tid, status="auditing")
     sw_note = "Yes (verify SolidWorks zero rebuild errors, mates intact, backup zip, change log, snapshot)" if task.get("needs_sw") else "No."
     prompt = render_prompt("auditor.md", TASK_ID=tid, TIER=task["tier"], ROUND=rnd, TITLE=task["title"],
@@ -3786,9 +4281,16 @@ def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
                            TESTS=task["tests"], WORKTREE=wt, BASE_COMMIT="main",
                            DELTA_BASE=ts.get("before_tip") or ts.get("base_commit") or "main",
                            NEEDS_SW=sw_note, FACTS=facts_text(ts.get("facts")),
-                           PRIOR_AUDIT=ts["prior_audit"] or "None.", PYTHON=settings["python"])
+                           PRIOR_AUDIT=ts["prior_audit"] or "None.", PYTHON=settings["python"],
+                           GUARD_FLAGS="\n".join(f"- {x}" for x in ts.get("guard_flags") or []) or "None.",
+                           LOCK_LINES=lock_lines(task, wt), TEST_BUDGET_MIN=test_budget_min(settings, task))
+    if ts.get("guard_flags") and ts["guard_flags"][0] not in prompt:     # a template without {GUARD_FLAGS}
+        prompt += ("\n\n## Test guard flags (run2's diff check of the test files)\n"
+                   + "\n".join(f"- {x}" for x in ts["guard_flags"])
+                   + "\nCheck each one: a weakened check is a C1 defect unless the branch shows why the change is right.\n")
     _budget, ceiling_s, stall_s = time_limits(settings, "audit")
-    ainfo: dict = {}
+    ainfo: dict = {"hook": {"role": "auditor", "tests": task["tests"], "wt": wt, "budget_min": test_budget_min(settings, task)},
+                   "purpose": "audit"}
     kind, aud, text = session(settings, "auditor", tid, prompt, wt, ceiling_s, "run2_audit",
                               pick_model(settings, task, "auditor", rnd == 1), needs_sw=bool(task.get("needs_sw")),
                               stall_s=stall_s, info=ainfo, effort=task.get("audit_effort", ""))
@@ -3806,15 +4308,19 @@ def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
         if kind == "stopped":
             return update_task(st, tid, status="needs_audit")
         return park(st, tid, f"{tid}: the audit could not be completed ({kind}); the work is not judged", text, ["unblock to retry the audit"], park_from="needs_audit")
-    for n in aud.get("notes") or []:
-        append_line("IDEAS.md", f"- `{tid}` audit note ({now_iso()}): {str(n).strip()}")
+    fu_notes, _info_notes = split_notes(aud.get("notes"))     # info notes stay in the audit text (ops/audits/<ID>.N.md)
+    for n in fu_notes:
+        follow_up(tid, n, f"audit round {rnd} note")
     if verdict != "REWORK":
-        return update_task(st, tid, status="merge_queue", audits=rnd, audited=True, audit_text=text, audit_verdict=verdict, prior_audit=text[-1500:])
+        return update_task(st, tid, status="merge_queue", audits=rnd, audited=True, audit_text=text, audit_verdict=verdict,
+                           prior_audit=text[-1500:], audit_pass_tip=tip, audit_pass_text=text, audit_pass_verdict=verdict,
+                           audit_pass_round=rnd, audit_pass_facts=ts.get("facts"), audit_pass_flags=ts.get("guard_flags") or [])
     blockers = "\n".join(f"- {b}" for b in (aud.get("c1_blockers") or [text[-600:]]))
     if rnd >= settings["max_audit_rounds"]:
         update_task(st, tid, audits=rnd, prior_audit=blockers)
         return park(st, tid, f"{tid} failed its Tier {task['tier']} audit {rnd} times", blockers, ["Review the branch", "Adjust the spec", "Take it interactively"], park_from="rework")
-    update_task(st, tid, status="rework", audits=rnd, rework_notes=blockers, prior_audit=blockers)
+    update_task(st, tid, status="rework", audits=rnd, rework_notes=blockers, prior_audit=blockers, audit_pass_tip="",
+                **resume_fields(ts, wt, blockers, "the audit verdict was REWORK"))
 
 
 def write_audit_file(settings: dict, wt: str, tid: str, verdict: str, text: str) -> tuple[bool, str]:
@@ -4400,6 +4906,130 @@ def cmd_submit(task: dict) -> int:
     return 0
 
 
+# ---------------------------------------------------------------- questions to Gabriel (escalate --option --picture)
+QUESTIONS = os.path.join(STATE, "questions")
+
+
+def write_question(tid: str, question: str, options: list[str], picture: str) -> tuple[str, str]:
+    """run2_state/questions/<ID>.json for the asker (shape in run2/README.md, "Questions to Gabriel"). Returns
+    (path, "") or ("", why not). Options: 2 to 4, the recommended one first. The picture is copied beside it."""
+    if options and not 2 <= len(options) <= 4:
+        return "", "give 2 to 4 --option values, the recommended one first"
+    os.makedirs(QUESTIONS, exist_ok=True)
+    pic = ""
+    if picture:
+        if not os.path.isfile(picture) or os.path.getsize(picture) > 8 << 20:
+            return "", f"picture {picture} not found (or over 8 MB)"
+        pic = os.path.join(QUESTIONS, tid + (os.path.splitext(picture)[1].lower() or ".png"))
+        if os.path.normcase(os.path.abspath(picture)) != os.path.normcase(os.path.abspath(pic)):
+            shutil.copyfile(picture, pic)
+    card = {}
+    for _ in range(20):
+        try:
+            card = dict(read_state().get("tasks", {}).get(tid, {}).get("decision_card") or {})
+            break
+        except (OSError, ValueError):
+            time.sleep(0.1)
+    card = {k: v for k, v in card.items() if k not in ESCALATION_KEYS}
+    path = os.path.join(QUESTIONS, f"{tid}.json")
+    q = {"id": tid, "status": "open", "asked_at": now_iso(), "question": question, "options": list(options),
+         "recommended": 0 if options else None, "picture": pic or str(card.get("picture") or ""), "card": card,
+         "answer_file": os.path.join(QUESTIONS, f"{tid}.answer.json")}
+    write_json_atomic(path, q)
+    append_line("questions.jsonl", json.dumps({"t": now_iso(), "event": "asked", "task": tid, "question": question,
+                                               "options": options}))
+    return path, ""
+
+
+def apply_answer(tid: str) -> str:
+    """Apply run2_state/questions/<ID>.answer.json. The recommended option (index 0) becomes the unblock note,
+    verbatim; any other answer is left to the coordinator (status needs_coordinator, a log line it watches)."""
+    qp, ap_ = os.path.join(QUESTIONS, f"{tid}.json"), os.path.join(QUESTIONS, f"{tid}.answer.json")
+    try:
+        with open(qp, encoding="utf-8") as f:
+            q = json.load(f)
+        with open(ap_, encoding="utf-8") as f:
+            a = json.load(f)
+    except (OSError, ValueError) as exc:
+        return f"{tid}: no question and answer to apply ({exc})"
+    if not isinstance(q, dict) or not isinstance(a, dict) or q.get("status") != "open":
+        return f"{tid}: the question is not open ({q.get('status') if isinstance(q, dict) else '?'}): nothing applied"
+    opts, opt, text = list(q.get("options") or []), a.get("option"), " ".join(str(a.get("text") or "").split())
+    label = opts[opt] if isinstance(opt, int) and 0 <= opt < len(opts) else ""
+    append_line("questions.jsonl", json.dumps({"t": now_iso(), "event": "answered", "task": tid, "option": opt,
+                                               "text": text, "answered_at": a.get("answered_at") or ""}))
+    if opts and opt == q.get("recommended", 0):
+        note = label + (f" ({text})" if text and text != label else "")
+        post_cmd("unblock", tid, note)
+        q.update(status="applied", answer=a, applied_at=now_iso())
+        write_json_atomic(qp, q)
+        return f"{tid}: answer applied as the unblock note: {note[:200]}"
+    q.update(status="needs_coordinator", answer=a)
+    write_json_atomic(qp, q)
+    say(f"QUESTION_ANSWERED {tid}: not the recommended option ({label or text[:120]!r}); the coordinator applies it")
+    return f"{tid}: answered with another option; left for the coordinator"
+
+
+def apply_answers() -> list[str]:
+    """Every open question with an answer file (for the run loop, or `run2.py answer --all`)."""
+    try:
+        names = sorted(n for n in os.listdir(QUESTIONS) if n.endswith(".answer.json"))
+    except OSError:
+        return []
+    return [apply_answer(n[:-len(".answer.json")]) for n in names]
+
+
+def scorecard(last: int) -> str:
+    """The baseline's headline numbers for the last `last` finished tasks (run2_state: state.json, metrics.jsonl,
+    audit_skips.jsonl, questions.jsonl). Compare with scratch/audit_next_run/baseline/baseline.md."""
+    import statistics
+    tasks = read_state().get("tasks", {})
+    done = sorted((v.get("updated") or "", k) for k, v in tasks.items() if v.get("status") == "done")
+    ids = [k for _, k in done[-last:]]
+    rows = metrics_rows()
+    by = {k: [r for r in rows if r.get("task") == k] for k in ids}
+    med = lambda xs: f"{statistics.median(xs):.0f}" if xs else "-"
+    mins = lambda rs, role: sum(float(r.get("wall_s") or 0) for r in rs if str(r.get("role", "")).startswith(role)) / 60
+    builders = {k: [r for r in rs if str(r.get("role", "")).startswith("builder")] for k, rs in by.items()}
+    first_pass = sum(1 for k in ids if len(builders[k]) <= 1 and int(tasks[k].get("audits") or 0) <= 1
+                     and not int(tasks[k].get("merge_fails") or 0))
+    walls = []
+    for k in ids:
+        if by[k]:
+            try:
+                t0 = dt.datetime.fromisoformat(min(r["t"] for r in by[k])[:19])
+                walls.append((dt.datetime.fromisoformat((tasks[k].get("updated") or "")[:19]) - t0).total_seconds() / 3600)
+            except (ValueError, KeyError):
+                pass
+    skips = []
+    for name in ("audit_skips.jsonl", "questions.jsonl"):
+        try:
+            with open(os.path.join(STATE, name), encoding="utf-8") as f:
+                skips.append([json.loads(x) for x in f if x.strip()])
+        except (OSError, ValueError):
+            skips.append([])
+    sk = [x for x in skips[0] if x.get("task") in ids]
+    qs = [x for x in skips[1] if x.get("task") in ids and x.get("event") == "asked"]
+    bs = [r for k in ids for r in builders[k]]
+    n = len(ids) or 1
+    lines = [f"Scorecard: last {len(ids)} finished tasks ({ids[0] if ids else '-'} .. {ids[-1] if ids else '-'})",
+             f"task wall, first session -> done (h, median): {statistics.median(walls):.1f}" if walls else "task wall: -",
+             f"build min per task (median): {med([mins(by[k], 'builder') for k in ids])}",
+             f"audit min per task (median): {med([mins(by[k], 'auditor') for k in ids])}",
+             f"first pass (1 builder session, <=1 audit, no merge failure): {100 * first_pass / n:.0f}%",
+             f"tasks with >1 builder session: {100 * sum(1 for k in ids if len(builders[k]) > 1) / n:.0f}%",
+             f"builder sessions resumed for rework: {sum(1 for r in bs if r.get('purpose') == 'rework')}",
+             f"pytest min per builder session (median): {med([float(r.get('test_s') or 0) / 60 for r in bs])}",
+             f"cost per task, USD (median): {med([sum(float(r.get('cost_usd') or 0) for r in by[k]) for k in ids])}",
+             f"cache reads per builder session, M tokens (median): "
+             f"{statistics.median([float(r.get('tok_cache_r') or 0) / 1e6 for r in bs]):.1f}" if bs else "cache reads: -",
+             f"audits skipped: {len(sk)} ({sum(1 for x in sk if x.get('kind') == 'auto tier')} auto tier, "
+             f"{sum(1 for x in sk if x.get('kind') == 're-audit')} re-audit)",
+             f"questions escalated to Gabriel: {len(qs)}",
+             f"merge failures: {sum(1 for k in ids if int(tasks[k].get('merge_fails') or 0))} tasks"]
+    return "\n".join(lines)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -4417,6 +5047,14 @@ def main() -> int:
         p = sub.add_parser(name)
         p.add_argument("task_id")
         p.add_argument("--note", default="")
+        if name == "escalate":
+            p.add_argument("--option", action="append", default=[], help="2 to 4 answers, the recommended one first")
+            p.add_argument("--picture", default="", help="one picture of the issue, copied to run2_state/questions/")
+    p_ans = sub.add_parser("answer", help="apply run2_state/questions/<ID>.answer.json")
+    p_ans.add_argument("task_id", nargs="?", default="")
+    p_ans.add_argument("--all", action="store_true")
+    p_sc = sub.add_parser("scorecard", help="headline numbers of the last N finished tasks")
+    p_sc.add_argument("--last", type=int, default=20)
     args = ap.parse_args()
     if args.cmd == "escalate" and not args.note.strip():
         print('escalate needs the plain question for Gabriel: run2.py escalate <ID> --note "..."')
@@ -4427,6 +5065,13 @@ def main() -> int:
     ensure_dirs()
     if args.cmd == "run":
         return run_loop(args)
+    if args.cmd == "scorecard":
+        print(scorecard(max(args.last, 1)))
+        return 0
+    if args.cmd == "answer":
+        for line in (apply_answers() if args.all or not args.task_id else [apply_answer(args.task_id)]):
+            print(line)
+        return 0
     _, tasks = load_queue()
     if args.cmd == "stop":
         open(STOP_NOW if args.now else STOP, "w").close()
@@ -4444,6 +5089,13 @@ def main() -> int:
         else:
             if args.cmd == "submit" and cmd_submit(tmap[args.task_id]) != 0:
                 return 1
+            if args.cmd == "escalate" and task_status(args.task_id) == "needs_human":
+                qpath, why = write_question(args.task_id, args.note.strip(), [o.strip() for o in args.option if o.strip()],
+                                            args.picture.strip())
+                if not qpath:
+                    print(f"escalate {args.task_id}: {why}. Nothing was escalated.")
+                    return 2
+                print(f"Question for the asker: {qpath}")
             post_cmd(args.cmd, args.task_id, args.note)
     lock = try_lock()           # status / done / unblock: apply the inbox ourselves only when no run is alive
     st = with_tasks(read_state(), tasks)

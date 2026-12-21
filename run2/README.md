@@ -128,6 +128,79 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
 - **FE studies in `data/fe_fields/manifest.d/<TASK>.json`** so parallel FE tasks never edit one manifest
   (`tools.fe.manifest_entries`; a part and load case registered twice is refused).
 
+## Sessions, hooks, audit tiers and questions (run audit 12-21, package P-C; selftests C01 to C05)
+
+- **Rework resumes the builder's own session.** After a REWORK verdict, targeted tests that fail after "ready", a
+  missing result block, a protected-file revert or a hidden CAD refusal, the next builder pass runs
+  `claude --resume <its session>` in the same worktree with a short "Rework — <ID>" message (why, the notes, fix and
+  answer), instead of a cold start (median 13 min to the first edit). Fresh session instead, logged
+  `fresh builder session, not a resume (why)`, when: the pass lands in another worktree, the transcript is gone, its
+  context is above `resume_max_context` (240k), or the note changed since (a handover, an unblock, a reopen). A
+  resume that fails is tried once and replaced by a fresh session. `continue` handovers and needs_human answers
+  still start fresh. `builder_resume: false` turns it off. Metrics rows carry `purpose`: build / rework / wrapup / audit.
+- **Worker hooks** (`run2/hooks/`, passed with `--settings run2_state/worker_settings.json`, `worker_hooks: false`
+  turns them off; they fail open). `pytest_budget.py`: a session's pytest time is capped at `test_budget_min` (20;
+  a task's own `test_budget_min` wins; 0 = no cap; a resumed session gets the budget again on top of what it used);
+  a builder may not run its whole targeted list (two or more files; run2 runs it after "ready"). Each refusal tells
+  the agent to run the single tests of the files it changed. `protect_paths.py`: no Edit/Write under
+  `protected_paths`, `facts_dir` or `frozen_paths` (globs, default `**/frozen_*`, `**/cad_baseline*`,
+  `**/2026-11-29_baseline.json`, `docs/ballistics/**/*_frozen_2026_11_29*`), with the rule named. `frozen_paths`
+  are also checked after the session like `protected_paths` (kept apart so a QUEUE.json `protected_paths` keeps them).
+  Background pytest runs and shell writes are not seen by the hooks.
+- **`CLAUDE_CODE_PROMPT_CACHE_TTL=1h`** is set for every session (`prompt_cache_ttl`, "" = Claude Code's default).
+- **Guards before merge.** `test_weakening_flags`: a skip / xfail / deselect added, a tolerance or assert bound
+  whose number changed, an assert removed in test files. It never blocks: the flags go to the auditor's prompt
+  (`{GUARD_FLAGS}`, appended when the template has no slot), force the full audit tier, and for Tier 1 go to
+  `FOLLOW_UPS.md`. `hidden_cad_refusal`: a `data/cad_sync/pending/` file deleted, moved or closed by hand, or a
+  refusing cad_sync record left in `audit_out/` or `scratch/` during the session sends the task back (not merged).
+  A needs_sw session after which a `frozen_cad_sha256` file (NutV2) has another SHA-256 parks the task.
+- **Audit tiers (`audit_tiers`, off by default; the lead's measured trial).** A Tier 2 task whose changed files all
+  match `audit_auto_paths` (twin UI js/css/html, docs .md, tests, run2/coord), that records no facts, adds no number
+  with a unit to a .md file, is not needs_sw and has no guard flag, merges on its tests with no auditor
+  (`audit_verdict: SKIPPED-AUTO`). Anything else, Tier 3 and a spec field `"audit": "full"` get the full audit.
+  **Re-audit skip (`reaudit_skip`, on):** after a PASS, a branch that since only merged main cleanly or changed
+  `reaudit_skip_paths` (tests, tools minus `reaudit_never_paths`), with the same facts and no new guard flag, keeps
+  its passed audit; never after a reopen. Every skip is logged `audit skipped (...)` and appended to
+  `run2_state/audit_skips.jsonl`, so the pilot can count escapes.
+- **Audit notes by severity.** A note is `{"severity": "follow_up" | "info", "text": "..."}` (a plain string counts
+  as follow_up). Follow-ups go to `run2_state/FOLLOW_UPS.md` (`- [ ] `ID` (time, audit round N note): text`), which
+  the coordinator's watch reports; info notes stay in the audit text (`ops/audits/<ID>.N.md`). Nothing goes to
+  IDEAS.md from audits any more (builder ideas still do).
+- **Metrics** (`metrics.jsonl`): tokens are whole-session totals from `modelUsage` (or summed from the transcript for
+  a killed session): `tok_in`, `tok_cache_r`, `tok_cache_w`, `tok_out`; `turns` = API replies in the transcript
+  (`turns_cli` = claude's num_turns, last process turn only), `tool_calls`, `subagents`, `test_s` (pytest seconds the
+  hook timed). Optional result-block fields `test_minutes` and `subagents` are kept in state as `reported`.
+  `run2.py scorecard [--last N]` prints the baseline's headline numbers for the last N finished tasks.
+- **Prompt fields** run2 fills: `{LOCK_LINES}` (the spec's `## Lock lines`: each `run2/lock/<file>.md` with a search
+  term in backticks or quotes becomes the matching decision-log lines; default "None beyond the standing rules"),
+  `{TEST_BUDGET_MIN}`, `{GUARD_FLAGS}` (auditor).
+
+### Questions to Gabriel (`escalate --option --picture`, the asker's protocol)
+
+`run2.py escalate <ID> --note "<question in his template>" --option "<recommended> (Recommended)" --option "<other>"
+[--option ...] [--picture <png>]` (2 to 4 options, recommended first; the picture is copied beside the question). For
+a parked task it writes `run2_state/questions/<ID>.json` and, as before, marks the card for Gabriel:
+
+```json
+{"id": "TRIG-X", "status": "open", "asked_at": "2026-12-21T12:00:00+01:00",
+ "question": "Are you okay for changing part X and dowel Y, for purpose Z?",
+ "options": ["Yes, ... (Recommended)", "No, ..."], "recommended": 0,
+ "picture": "C:\\PX2work\\run2_state\\questions\\TRIG-X.png", "card": {"question": "...", "recommendation": "..."},
+ "answer_file": "C:\\PX2work\\run2_state\\questions\\TRIG-X.answer.json"}
+```
+
+The asker (or the dashboard's Answer button) writes the answer file, whole (write a `.tmp` and rename), then runs
+`run2.py answer <ID>` (`run2.py answer --all` applies every waiting answer):
+
+```json
+{"id": "TRIG-X", "option": 0, "text": "optional free text, verbatim", "answered_at": "2026-12-21T12:01:00+01:00", "by": "gabriel"}
+```
+
+`option` is the index in `options` (null for a free-text answer). The recommended option becomes the unblock note
+verbatim (`Gabriel decision: <option> (<text>)`) and the question's status becomes `applied`. Any other answer sets
+`needs_coordinator` and logs `QUESTION_ANSWERED <ID>: not the recommended option ...` for the coordinator to apply.
+Both events go to `run2_state/questions.jsonl` (asked / answered, with times).
+
 ## Changing the plan while the run is live (coord/flex, 12-03)
 
 No restart is needed to change the queue or to take a task by hand:

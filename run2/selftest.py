@@ -57,7 +57,9 @@ try:
            "facts_shown": "- established: " in prompt, "main_diff_prompt": "git diff main...HEAD" in prompt,
            "sees": sorted(f for f in os.listdir(".") if f.endswith(".txt")), "multiline": prompt.count("\n") > 5,
            "resume": "--resume" in a, "sid": a[a.index("--resume") + 1] if "--resume" in a else (a[a.index("--session-id") + 1] if "--session-id" in a else ""),
-           "wrapup": "Wrap-up" in first, "own_note": "Its own note:" in prompt,
+           "wrapup": "Wrap-up" in first, "own_note": "Its own note:" in prompt, "rework_resume": first.startswith("Rework"),
+           "settings": "--settings" in a, "cache_ttl": os.environ.get("CLAUDE_CODE_PROMPT_CACHE_TTL", ""),
+           "hook_role": os.environ.get("PX2_HOOK_ROLE", ""),
            "effort": a[len(a) - a[::-1].index("--effort")] if "--effort" in a else ""}
     with open(log, "a") as lf:
         lf.write(json.dumps(rec) + "\n")
@@ -68,6 +70,13 @@ finally:
     else:
         fcntl.flock(lockf.fileno(), fcntl.LOCK_UN)
     lockf.close()
+if os.environ.get("FAKE_TRANSCRIPT") and rec["sid"]:     # a transcript where run2 looks for one (~/.claude/projects)
+    tdir = os.path.join(os.path.expanduser("~"), ".claude", "projects", "fake")
+    os.makedirs(tdir, exist_ok=True)
+    with open(os.path.join(tdir, rec["sid"] + ".jsonl"), "a") as tf:
+        tf.write(json.dumps({"type": "assistant", "message": {"id": "m%d" % n, "content": [{"type": "tool_use", "id": "t%d" % n}],
+                                                              "usage": {"input_tokens": 1, "cache_read_input_tokens": step.get("ctx", 1000),
+                                                                        "output_tokens": 10}}}) + "\n")
 if step.get("merge_main"):
     g("merge", "-X", "ours", "-m", "merge main", "main")
 for name in step.get("write", []):
@@ -2555,6 +2564,169 @@ def T98_a_merge_skips_the_targeted_rerun_only_when_nothing_moved_since_the_build
         rec = c.state()["A"].get("targeted_pass") or {}
         assert rec.get("tests") == "tests/test_rec_a.py" and rec.get("base"), (name, rec)
     assert results == {"t98skip": (True, 1), "t98aud": (True, 1), "t98main": (False, 2), "t98off": (False, 2)}, results
+
+
+# ---------------------------------------------------------------- P-C (audit 12-21): sessions, hooks, audit tiers, guards
+def hook_run(script: str, ev: dict, env: dict, *args: str) -> dict:
+    p = sh([PY, "-I", os.path.join(KIT, "hooks", script), *args], BASE, input=json.dumps(ev), env=dict(os.environ, **env))
+    assert p.returncode == 0, (script, p.returncode, p.stderr[-400:])
+    return json.loads(p.stdout) if p.stdout.strip() else {}
+
+
+@test
+def C01_worker_hooks_refuse_past_the_test_budget_the_full_targeted_list_and_protected_edits():
+    d = os.path.join(BASE, "c01")
+    os.makedirs(d, exist_ok=True)
+    env = {"PX2_HOOK_DIR": os.path.join(d, "hooks"), "PX2_HOOK_ROLE": "builder", "PX2_TEST_BUDGET_S": "60",
+           "PX2_TARGETED": "tests/test_a.py tests/test_b.py"}
+    ev = {"session_id": "s1", "tool_use_id": "u1", "tool_name": "Bash", "tool_input": {"command": "python -m pytest tests/test_a.py::test_x -q"}}
+    assert hook_run("pytest_budget.py", ev, env, "pre") == {}, "a single test under budget was refused"
+    hook_run("pytest_budget.py", dict(ev, duration_ms=61000), env, "post")
+    tally = json.load(open(os.path.join(d, "hooks", "s1.json")))
+    assert tally["test_s"] == 61.0 and tally["runs"] == 1, tally
+    out = hook_run("pytest_budget.py", dict(ev, tool_use_id="u2"), env, "pre")
+    assert out["hookSpecificOutput"]["permissionDecision"] == "deny" and "single tests" in out["hookSpecificOutput"]["permissionDecisionReason"], out
+    assert hook_run("pytest_budget.py", dict(ev, tool_input={"command": "git status"}), env, "pre") == {}, "a non-pytest command was refused"
+    full = dict(ev, session_id="s2", tool_input={"command": r"python -m pytest tests\test_a.py tests/test_b.py -q"})
+    out = hook_run("pytest_budget.py", full, env, "pre")
+    assert "whole targeted list" in out["hookSpecificOutput"]["permissionDecisionReason"], out
+    assert hook_run("pytest_budget.py", full, dict(env, PX2_HOOK_ROLE="auditor"), "pre") == {}, "an auditor was refused the list"
+    wt = os.path.join(d, "wt")
+    penv = {"PX2_WT": wt, "PX2_PROTECT": json.dumps([["run2/", "read-only rule"], ["**/frozen_*", "frozen rule"]])}
+    edit = lambda rel: {"tool_name": "Edit", "tool_input": {"file_path": os.path.join(wt, *rel.split("/"))}}
+    out = hook_run("protect_paths.py", edit("run2/run2.py"), penv)
+    assert "read-only rule" in out["hookSpecificOutput"]["permissionDecisionReason"], out
+    out = hook_run("protect_paths.py", edit("data/presets/frozen_cad_nut_z16.json"), penv)
+    assert "frozen rule" in out["hookSpecificOutput"]["permissionDecisionReason"], out
+    assert hook_run("protect_paths.py", edit("px2_twin/web/app.js"), penv) == {}, "an ordinary edit was refused"
+    assert hook_run("protect_paths.py", {"tool_input": {"file_path": os.path.join(d, "elsewhere", "run2", "x.py")}}, penv) == {}
+
+
+@test
+def C02_guards_audit_tiers_and_the_reaudit_skip_read_the_branch():
+    r2, d = fast_unit("c02")
+    m = r2.MAIN
+    git(m, "init", "-q", "-b", "main", ".")
+    git(m, "config", "user.name", "selftest")
+    git(m, "config", "user.email", "selftest@example.invalid")
+    w = lambda rel, text: (os.makedirs(os.path.dirname(os.path.join(m, rel)) or m, exist_ok=True),
+                           open(os.path.join(m, *rel.split("/")), "w", newline="\n").write(text))
+    w("tests/test_x.py", "import pytest\ndef test_a():\n    assert abs(1.0 - 1.01) < 0.05\n")
+    w("px2_twin/web/app.js", "a\n")
+    w("sim.py", "x = 1\n")
+    git(m, "add", "-A"); git(m, "commit", "-qm", "init")
+    git(m, "checkout", "-q", "-b", "run2/A")
+    w("tests/test_x.py", "import pytest\n@pytest.mark.skip\ndef test_a():\n    assert abs(1.0 - 1.01) < 0.5\n")
+    git(m, "commit", "-qam", "weaken")
+    flags = r2.test_weakening_flags("run2/A")
+    assert any("skip" in f for f in flags) and any("tolerance" in f for f in flags), flags
+    s = dict(r2.DEFAULTS, audit_tiers=True)
+    ts = {"branch": "run2/A", "facts": {"established": [], "superseded": []}, "guard_flags": flags}
+    assert r2.audit_tier(s, {"id": "A", "tier": 2}, ts)[0] == "full", "a weakened test went to the auto tier"
+    git(m, "checkout", "-q", "main"); git(m, "checkout", "-q", "-b", "run2/B")
+    w("px2_twin/web/app.js", "b\n"); w("docs/B.md", "Moved the button left.\n")
+    git(m, "add", "-A"); git(m, "commit", "-qm", "ui")
+    tsb = dict(ts, branch="run2/B", guard_flags=[])
+    tier, why = r2.audit_tier(s, {"id": "B", "tier": 2}, tsb)
+    assert tier == "auto", why
+    assert r2.audit_tier(dict(s, audit_tiers=False), {"id": "B", "tier": 2}, tsb)[0] == "full"
+    assert r2.audit_tier(s, {"id": "B", "tier": 3}, tsb)[0] == "full"
+    w("docs/B.md", "The cam root now reads 212 MPa.\n"); git(m, "commit", "-qam", "number")
+    assert r2.audit_tier(s, {"id": "B", "tier": 2}, tsb)[0] == "full", "a recorded number went to the auto tier"
+    passed = git(m, "rev-parse", "HEAD")
+    tsb.update(audit_pass_tip=passed, audit_pass_facts=tsb["facts"], rework_notes="")
+    git(m, "checkout", "-q", "main"); w("other.txt", "main moves on\n"); git(m, "add", "-A"); git(m, "commit", "-qm", "main")
+    git(m, "checkout", "-q", "run2/B"); git(m, "merge", "-q", "--no-edit", "main")
+    assert "only merges of main" in r2.reaudit_skip_reason(s, tsb, git(m, "rev-parse", "HEAD"))
+    w("tests/test_x.py", "def test_a():\n    assert True\n"); git(m, "commit", "-qam", "test only")
+    assert "test/tool" in r2.reaudit_skip_reason(s, tsb, git(m, "rev-parse", "HEAD"))
+    w("sim.py", "x = 2\n"); git(m, "commit", "-qam", "engineering change")
+    assert r2.reaudit_skip_reason(s, tsb, git(m, "rev-parse", "HEAD")) == "", "an engineering change skipped its re-audit"
+    assert r2.reaudit_skip_reason(s, dict(tsb, rework_notes="Reopened by Gabriel: redo"), passed) == ""
+    assert r2.protected_touched(dict(s, protected_paths=["run2/"]), "run2/A") == []
+    git(m, "checkout", "-q", "run2/A"); w("data/presets/frozen_x.json", "{}\n"); git(m, "add", "-A"); git(m, "commit", "-qm", "f")
+    assert r2.protected_touched(dict(s, protected_paths=["run2/"]), "run2/A") == ["data/presets/frozen_x.json"]
+
+
+@test
+def C03_audit_notes_go_to_follow_ups_by_severity_and_an_answer_applies_as_the_unblock_note():
+    r2, d = fast_unit("c03")
+    r2.INBOX, r2.QUESTIONS = os.path.join(r2.STATE, "inbox"), os.path.join(r2.STATE, "questions")
+    os.makedirs(r2.INBOX, exist_ok=True)
+    fu, info = r2.split_notes(["plain note", {"text": "real defect", "severity": "follow_up"},
+                                {"text": "wording", "severity": "info"}, ""])
+    assert fu == ["plain note", "real defect"] and info == ["wording"], (fu, info)
+    r2.follow_up("A", "real defect", "audit round 1 note")
+    assert "`A`" in open(os.path.join(r2.STATE, "FOLLOW_UPS.md")).read()
+    pic = os.path.join(d, "p.png")
+    open(pic, "wb").write(b"\x89PNG")
+    json.dump({"tasks": {"A": {"status": "needs_human", "decision_card": {"question": "q", "for": "gabriel"}}}},
+              open(os.path.join(r2.STATE, "state.json"), "w"))
+    assert r2.write_question("A", "Bore 6 or 8?", ["6 mm (Recommended)"], "")[0] == "", "one option was accepted"
+    path, why = r2.write_question("A", "Bore 6 or 8?", ["6 mm (Recommended)", "8 mm"], pic)
+    q = json.load(open(path))
+    assert q["recommended"] == 0 and os.path.isfile(q["picture"]) and "for" not in q["card"] and q["status"] == "open", q
+    json.dump({"id": "A", "option": 0, "text": "", "answered_at": "now"}, open(q["answer_file"], "w"))
+    assert "applied" in r2.apply_answer("A")
+    order = [json.load(open(os.path.join(r2.INBOX, n))) for n in os.listdir(r2.INBOX) if n.endswith(".json")]
+    assert order and order[0]["cmd"] == "unblock" and order[0]["note"] == "6 mm (Recommended)", order
+    assert "not open" in r2.apply_answer("A"), "an answer was applied twice"
+    r2.write_question("A", "Again?", ["yes (Recommended)", "no"], "")
+    json.dump({"id": "A", "option": 1, "text": "no, steel"}, open(q["answer_file"], "w"))
+    assert "coordinator" in r2.apply_answer("A") and len(os.listdir(r2.INBOX)) == 1, os.listdir(r2.INBOX)
+
+
+@test
+def C04_a_rework_resumes_the_builders_own_session_and_falls_back_to_a_fresh_one():
+    plan = {"A.builder": [W("a1.txt"), W("a2.txt")], "A.auditor": [{"verdict": "REWORK"}, {}],
+            "B.builder": [W("b1.txt"), W("b2.txt")], "B.auditor": [{"verdict": "REWORK"}, {}]}
+    c = Ctx("c04", [task("A", 3)], {k: v for k, v in plan.items() if k.startswith("A")})
+    home = os.path.join(c.root, "home")
+    base_env = c.env
+    c.env = lambda: dict(base_env(), USERPROFILE=home, HOME=home, FAKE_TRANSCRIPT="1")
+    c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.st() == {"A": "done"}, c.st()
+    b = c.calls("A", "builder")
+    assert len(b) == 2 and not b[0]["resume"] and b[1]["resume"] and b[1]["sid"] == b[0]["sid"] and b[1]["rework_resume"], b
+    assert all(x["settings"] and x["cache_ttl"] == "1h" and x["hook_role"] == "builder" for x in b), b
+    assert all(x["hook_role"] == "auditor" for x in c.calls("A", "auditor"))
+    m = [json.loads(l) for l in open(os.path.join(c.root, "run2_state", "metrics.jsonl"))]
+    assert [x["purpose"] for x in m if x["role"].startswith("builder")] == ["build", "rework"], m
+    assert m[0]["turns"] == 1 and m[0]["tool_calls"] == 1 and m[0]["tok_cache_r"] == 1000, m[0]
+    c2 = Ctx("c04b", [task("B", 3)], {k: v for k, v in plan.items() if k.startswith("B")})
+    c2.run("run", "--workers", "1", "--skip-preflight")         # no transcript: the rework starts fresh
+    b2 = c2.calls("B", "builder")
+    assert c2.st() == {"B": "done"} and len(b2) == 2 and not any(x["resume"] for x in b2), b2
+
+
+
+@test
+def C05_lock_lines_come_from_the_spec_and_metrics_count_the_whole_session():
+    r2, d = fast_unit("c05")
+    wt = os.path.join(d, "wt")
+    os.makedirs(os.path.join(wt, "run2", "lock"))
+    os.makedirs(os.path.join(wt, "run2", "specs"))
+    open(os.path.join(wt, "run2", "lock", "3_trigger.md"), "w").write("- 12-04 NutV2 frozen as ordered.\n- 12-19 sear edge 0.4 mm.\n")
+    open(os.path.join(wt, "run2", "specs", "A.md"), "w").write(
+        "# A\n\n## Lock lines\n- `run2/lock/3_trigger.md` `NutV2`\n\n## Files\n- x\n")
+    t = {"id": "A", "spec": "run2/specs/A.md; px2_twin/x.py"}
+    got = r2.lock_lines(t, wt)
+    assert "NutV2 frozen" in got and "sear edge" not in got, got
+    assert r2.lock_lines({"id": "B", "spec": "None."}, wt) == r2.LOCK_DEFAULT
+    assert r2.test_budget_min({"test_budget_min": 20}, {"test_budget_min": 45}) == 45
+    assert r2.test_budget_min({"test_budget_min": 20}, {}) == 20
+    meta = {"num_turns": 3, "usage": {"cache_read_input_tokens": 5}, "total_cost_usd": 1.5,
+            "modelUsage": {"opus": {"inputTokens": 10, "outputTokens": 20, "cacheReadInputTokens": 3000, "cacheCreationInputTokens": 400},
+                           "haiku": {"inputTokens": 1, "outputTokens": 2, "cacheReadInputTokens": 100, "cacheCreationInputTokens": 0}}}
+    row = r2.metrics_row(meta, "builder", "A", "m", "nosuchsession", "", time.time(), 0, "ok", 0, 0.0, "build")
+    assert row["tok_cache_r"] == 3100 and row["tok_cache_w"] == 400 and row["tok_out"] == 22 and row["turns_cli"] == 3, row
+    tp = os.path.join(d, "t.jsonl")
+    with open(tp, "w") as f:
+        for i, mid in enumerate(["a", "a", "b"]):
+            f.write(json.dumps({"type": "assistant", "message": {"id": mid, "content": [{"type": "tool_use", "id": f"u{i}"}],
+                                                                 "usage": {"output_tokens": 7, "cache_read_input_tokens": 100}}}) + "\n")
+    st = r2.transcript_stats(tp)
+    assert st["turns"] == 2 and st["tool_calls"] == 3 and st["out"] == 14 and st["cache_r"] == 200, st
 
 
 def main() -> int:
