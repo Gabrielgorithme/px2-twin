@@ -4,26 +4,26 @@ Written by `docs/allowable_7075/table.py` against commit a1533f89. Stresses simu
 
 ## Every recorded u that crosses 0.85 or 1.0
 
-| kind | what | stress MPa | u | crosses |
-|---|---|---|---|---|
-| field, FE peak | Tensioner/dry_fire_2300N_ep_c_leg2 (FE peak, not on a twin vertex) | 470.1 | 0.935 -> 1.022 | over 1 |
-| effort row | cam_h1_boss_root, dry fire, string EA 270.2 kN | 394.0 | 0.783 -> 0.857 | over 0.85 |
-| effort row | cam_h1_boss_root, dry fire, string EA 300.0 kN | 420.2 | 0.835 -> 0.913 | over 0.85 |
-| effort row | cam_post_root, dry fire, string EA 300.0 kN | 404.6 | 0.804 -> 0.880 | over 0.85 |
-| effort row | sear_stop_lug_408 at its 408 N reference | 292.4 | 0.791 -> 0.865 | over 0.85 |
-| contact, TRIG-NOBLOCK | release block line contact at 600 N (shakedown) | 906.0 | 0.780 -> 0.853 | over 0.85 |
-| verdict | e37_switch H3: Tensioner (TENS-ROOT2), N4 root at (c): peak vs Sy | 419.38 | 0.834 -> 0.912 | over 0.85 |
-| verdict | e37_switch H6: cam H1 boss root, trial 13 (Gabriel's LeftCam): part max vs Sy (FE-1212, at Ts 1404 N = E35, old tip) | 399.68 | 0.795 -> 0.869 | over 0.85 |
-| verdict | e37_switch D1: Tensioner T6 wing +2.5 mm at knob C (DRY-FIX): peak at EA 270 vs Sy | 482.76 | 0.960 -> 1.049 | over 1 |
-| verdict | e37_switch F2: cam H1 boss root, trial 13: 250 gr shot, 0 -> max | 290.28 | 0.809 -> 0.859 | over 0.85 |
-| verdict | bolt_190 H2: Tensioner (TENS-ROOT2), wing at (c): peak vs Sy | 397.9 | 0.791 -> 0.865 | over 0.85 |
-| verdict | bolt_190 F1: cam H1 boss root, trial 13: fatigue 25 000 cycles, 0 -> max | 352.8 | 0.983 -> 1.044 | over 1 |
-| verdict | platefix: SliderBody_OutPlateV2 (+ mirror), front slot round rear end, cycle peak, E40 (old design case) | 300.6 | 0.840 -> 0.893 | over 0.85 |
-| verdict | cam_floor floor_end, cam before 12-20, 190 gr fatigue, BOLT-190 Ts | | 0.966 -> 1.026 | over 1 |
-| verdict | cam_floor floor_end, cam in the CAD (ramp), 190 gr fatigue, today's Ts | | 0.810 -> 0.860 | over 0.85 |
-| verdict | cam_floor floor_end, cam in the CAD (ramp), 190 gr fatigue, BOLT-190 Ts | | 0.843 -> 0.895 | over 0.85 |
-| verdict | cam_floor zone_any, cam before 12-20, 190 gr fatigue, BOLT-190 Ts | | 0.966 -> 1.026 | over 1 |
-| verdict | cam_floor part_max, cam before 12-20, 190 gr fatigue, BOLT-190 Ts | | 0.966 -> 1.026 | over 1 |
+| kind | what | stress MPa | u | crosses | shape |
+|---|---|---|---|---|---|
+| field, FE peak | Tensioner/dry_fire_2300N_ep_c_leg2 (FE peak, not on a twin vertex) | 470.1 | 0.935 -> 1.022 | over 1 | **old shape** (before his R3.5 fillet, 12-21); replaced by TENSIONER-FILLET-REJUDGE, dry-fire load by DRYFIRE-REJUDGE |
+| effort row | cam_h1_boss_root, dry fire, string EA 270.2 kN | 394.0 | 0.783 -> 0.857 | over 0.85 |  |
+| effort row | cam_h1_boss_root, dry fire, string EA 300.0 kN | 420.2 | 0.835 -> 0.913 | over 0.85 |  |
+| effort row | cam_post_root, dry fire, string EA 300.0 kN | 404.6 | 0.804 -> 0.880 | over 0.85 |  |
+| effort row | sear_stop_lug_408 at its 408 N reference | 292.4 | 0.791 -> 0.865 | over 0.85 |  |
+| contact, TRIG-NOBLOCK | release block line contact at 600 N (shakedown) | 906.0 | 0.780 -> 0.853 | over 0.85 |  |
+| verdict | e37_switch H3: Tensioner (TENS-ROOT2), N4 root at (c): peak vs Sy | 419.38 | 0.834 -> 0.912 | over 0.85 |  |
+| verdict | e37_switch H6: cam H1 boss root, trial 13 (Gabriel's LeftCam): part max vs Sy (FE-1212, at Ts 1404 N = E35, old tip) | 399.68 | 0.795 -> 0.869 | over 0.85 |  |
+| verdict | e37_switch D1: Tensioner T6 wing +2.5 mm at knob C (DRY-FIX): peak at EA 270 vs Sy | 482.76 | 0.960 -> 1.049 | over 1 | **old shape** (before his R3.5 fillet, 12-21); replaced by TENSIONER-FILLET-REJUDGE, dry-fire load by DRYFIRE-REJUDGE |
+| verdict | e37_switch F2: cam H1 boss root, trial 13: 250 gr shot, 0 -> max | 290.28 | 0.809 -> 0.859 | over 0.85 |  |
+| verdict | bolt_190 H2: Tensioner (TENS-ROOT2), wing at (c): peak vs Sy | 397.9 | 0.791 -> 0.865 | over 0.85 |  |
+| verdict | bolt_190 F1: cam H1 boss root, trial 13: fatigue 25 000 cycles, 0 -> max | 352.8 | 0.983 -> 1.044 | over 1 | **old shape** (before the 12-20 floor end); replaced by the ramp rows of `docs/cam_floor/factors.md` |
+| verdict | platefix: SliderBody_OutPlateV2 (+ mirror), front slot round rear end, cycle peak, E40 (old design case) | 300.6 | 0.840 -> 0.893 | over 0.85 |  |
+| verdict | cam_floor floor_end, cam before 12-20, 190 gr fatigue, BOLT-190 Ts | | 0.966 -> 1.026 | over 1 | **old shape** (before the 12-20 floor end); replaced by the ramp rows of `docs/cam_floor/factors.md` |
+| verdict | cam_floor floor_end, cam in the CAD (ramp), 190 gr fatigue, today's Ts | | 0.810 -> 0.860 | over 0.85 |  |
+| verdict | cam_floor floor_end, cam in the CAD (ramp), 190 gr fatigue, BOLT-190 Ts | | 0.843 -> 0.895 | over 0.85 |  |
+| verdict | cam_floor zone_any, cam before 12-20, 190 gr fatigue, BOLT-190 Ts | | 0.966 -> 1.026 | over 1 | **old shape** (before the 12-20 floor end); replaced by the ramp rows of `docs/cam_floor/factors.md` |
+| verdict | cam_floor part_max, cam before 12-20, 190 gr fatigue, BOLT-190 Ts | | 0.966 -> 1.026 | over 1 | **old shape** (before the 12-20 floor end); replaced by the ramp rows of `docs/cam_floor/factors.md` |
 
 ## Cam rows that had margin 1.3 and no longer do (ledger row 26)
 

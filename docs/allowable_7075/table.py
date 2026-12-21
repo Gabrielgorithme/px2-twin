@@ -12,6 +12,20 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 BASE = "a1533f89"
 LINES = (0.85, 1.0)
+# rows over 1.0 were solved on shapes Gabriel has changed since: said in the table, with what replaces each
+OLD_SHAPE = {
+    "Tensioner": "**old shape** (before his R3.5 fillet, 12-21); replaced by TENSIONER-FILLET-REJUDGE, dry-fire load by DRYFIRE-REJUDGE",
+    "cam": "**old shape** (before the 12-20 floor end); replaced by the ramp rows of `docs/cam_floor/factors.md`",
+}
+
+
+def shape_note(name: str, u: float) -> str:
+    if u <= 1.0:
+        return ""
+    note = OLD_SHAPE["Tensioner" if "Tensioner" in name else "cam"] if "Tensioner" in name or "cam" in name else ""
+    if not note or "cam in the CAD" in name:
+        raise SystemExit(f"{name}: over 1.0 and not on a known old shape: judge it")
+    return note
 
 
 def new(p: str):
@@ -39,7 +53,7 @@ def main() -> None:
         c = cross(uo, un)
         L.append(f"| {name} | {s} | {ao:g} -> {an:g} | {uo:.3f} -> {un:.3f} | {c} |")
         if c:
-            crossing.append(f"| {kind} | {name} | {s} | {uo:.3f} -> {un:.3f} | {c} |")
+            crossing.append(f"| {kind} | {name} | {s} | {uo:.3f} -> {un:.3f} | {c} | {shape_note(name, un)} |")
 
     head = ["| what | stress MPa | allowable MPa | u | crosses |", "|---|---|---|---|---|"]
     L += ["## Effort rows (allowable only; u depends on the load of the moment)", "",
@@ -91,7 +105,7 @@ def main() -> None:
                 c = cross(1 / a, 1 / b)
                 L.append(f"| {name} | {s} | | {1 / a:.3f} -> {1 / b:.3f} | {c} |")
                 if c:
-                    crossing.append(f"| verdict | {name} | {s} | {1 / a:.3f} -> {1 / b:.3f} | {c} |")
+                    crossing.append(f"| verdict | {name} | {s} | {1 / a:.3f} -> {1 / b:.3f} | {c} | {shape_note(name, 1 / b)} |")
     f = "docs/cam_floor/factors.json"
     for o, r in zip(old(f)["rows"], new(f)["rows"]):
         for k, what in (("u_fatigue", "190 gr fatigue, today's Ts"), ("u_fatigue_bolt190", "190 gr fatigue, BOLT-190 Ts"), ("u_dry", "dry fire, linear")):
@@ -102,7 +116,7 @@ def main() -> None:
             c = cross(o[k], r[k])
             L.append(f"| {name} | | | {o[k]:.3f} -> {r[k]:.3f} | {c} |")
             if c:
-                crossing.append(f"| verdict | {name} | | {o[k]:.3f} -> {r[k]:.3f} | {c} |")
+                crossing.append(f"| verdict | {name} | | {o[k]:.3f} -> {r[k]:.3f} | {c} | {shape_note(name, r[k])} |")
     f = "docs/cam_h1_oval/factors.json"
     for o, r in zip(old(f)["rows"], new(f)["rows"]):
         for k in ("factor_154", "factor_190", "dry_margin"):
@@ -110,8 +124,8 @@ def main() -> None:
             c = cross(1 / o[k], 1 / r[k])
             L.append(f"| {name} | | | {1 / o[k]:.3f} -> {1 / r[k]:.3f} | {c} |")
             if c:
-                crossing.append(f"| verdict | {name} | | {1 / o[k]:.3f} -> {1 / r[k]:.3f} | {c} |")
-    top = ["## Every recorded u that crosses 0.85 or 1.0", "", "| kind | what | stress MPa | u | crosses |", "|---|---|---|---|---|",
+                crossing.append(f"| verdict | {name} | | {1 / o[k]:.3f} -> {1 / r[k]:.3f} | {c} | {shape_note(name, 1 / r[k])} |")
+    top = ["## Every recorded u that crosses 0.85 or 1.0", "", "| kind | what | stress MPa | u | crosses | shape |", "|---|---|---|---|---|---|",
            *crossing, "", "## Cam rows that had margin 1.3 and no longer do (ledger row 26)", "", *cam13, ""]
     out = L[:4] + top + L[4:]
     (REPO / "docs/allowable_7075/table.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")

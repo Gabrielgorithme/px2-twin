@@ -284,17 +284,54 @@ def test_sized_runs_the_190_gr_design_bolt_and_keeps_154_as_regression():
     assert floor_bolts([row(g) for g in (154.0, 250.0, 400.0)]) == LEGACY_BOLTS_GR
 
 
+def _bolt190_run() -> dict:
+    return json.loads((REPO / "docs" / "bolt" / "bolt_190" / "twin_runs.json").read_text(encoding="utf-8"))
+
+
 def test_bolt190_cam_h1_root_factor_recorded():
     """BOLT-190: the recorded re-run (docs/bolt/bolt_190/twin_runs.json, twin p2_sized at E37 with the as-built tip)
-    gives E37-SWITCH's 154 gr shot exactly, and the cam H1 root fatigue factor at 190 gr, computed as E37-SWITCH F1
-    (352.9 MPa x Ts / 1404.6 N against 358.9 MPa at 25 000 cycles), is at least 1.0. Reads the files; no build."""
-    run = json.loads((REPO / "docs" / "bolt" / "bolt_190" / "twin_runs.json").read_text(encoding="utf-8"))
+    gives E37-SWITCH's 154 gr shot exactly, and the cam H1 root fatigue factor computed as E37-SWITCH F1 (352.9 MPa x
+    Ts / 1404.6 N against 338 MPa at 25 000 cycles, ALLOWABLE-7075) is the recorded one. OLD SHAPE: FE-1212's trial 13,
+    before the 12-20 floor-end re-shape. It fails (0.958 at 190 gr) and is pinned as a fail; the >= 1.0 check is on the
+    cam in the CAD, test_bolt190_cad_cam_fatigue_factor. Reads the files; no build."""
+    run = _bolt190_run()
     e37 = json.loads((REPO / "docs" / "e37_switch" / "twin_runs.json").read_text(encoding="utf-8"))["cases"]
     assert run["shots"]["154"]["Ts_peak_N"] == e37["E37_tip73.08"]["shots"]["154"]["Ts_peak_N"]
     ts35 = e37["E35_tipbase"]["shots"]["154"]["Ts_peak_N"]
     rows = json.loads((REPO / "docs" / "bolt" / "bolt_190" / "rows.json").read_text(encoding="utf-8"))
     allowed = rows["cam_h1"]["allowed_MPa"]
     factor = allowed / (352.9 * run["shots"]["190"]["Ts_peak_N"] / ts35)
-    assert factor >= 1.0, factor
+    assert abs(factor - 0.958) < 1e-3, factor
     assert abs(factor - rows["cam_h1"]["by_bolt"]["190"]["factor"]) < 1e-3
-    assert abs(allowed / (352.9 * run["shots"]["154"]["Ts_peak_N"] / ts35) - 0.898) < 1e-3  # E37-SWITCH F1, unchanged
+    assert abs(allowed / (352.9 * run["shots"]["154"]["Ts_peak_N"] / ts35) - 0.846) < 1e-3
+
+
+def test_bolt190_cad_cam_fatigue_factor():
+    """ALLOWABLE-7075: the cam in Gabriel's CAD (ramped floor end, 12-20) keeps a 190 gr fatigue factor >= 1.0 at the
+    higher of the two recorded loads, BOLT-190's Ts, recomputed from CAM-FLOOR's FE peak anywhere on the part.
+
+    The FE cam is tied to the CAD by hash: GAB-CAM-EDIT found the saved LeftCam the same as the STEP the FE solved, and
+    every current row of data/cad_sync/derived.json (the p2_sized mesh set among them) was read from that same file. A
+    changed cam turns this red until its own FE is in; re-solve it then, do not re-pin the hash."""
+    from px2_twin.core.allowables import FATIGUE_7075_25K_MPA
+    from tools.fe.twin import mesh_set_info
+
+    load = lambda *q: json.loads(REPO.joinpath(*q).read_text(encoding="utf-8"))
+    edit = load("data", "cad_snapshots", "2026-12-20_GAB-CAM-EDIT.json")
+    fe = load("docs", "cam_floor", "fe_results.json")
+    assert edit["copy_comparison"]["reference"] == fe["shapes"]["ramp"]["step"]
+    assert edit["copy_comparison"]["verdict"].startswith("same")
+    solved = edit["read_back_after"]["LeftCam"]["sha256"]
+    current = {r["derived"]: s["sha256"] for r in load("data", "cad_sync", "derived.json")["rows"]
+               for s in r["sources"]
+               if s["cad"] == "Components/LeftCam.SLDPRT" and not r.get("pinned") and not r.get("superseded_by")}
+    assert f"data/meshes/{mesh_set_info()['id']}" in current
+    assert set(current.values()) == {solved}, current
+
+    shot = fe["ramp_shot"]
+    ts = _bolt190_run()["shots"]["190"]["Ts_peak_N"]
+    assert ts > 1348.7  # the other recorded 190 gr load, MARGIN-SWEEP's
+    peak = max(v["vm_MPa"] for v in shot["spots_p1"].values()) * ts / shot["loads"]["Ts_N"]
+    factor = FATIGUE_7075_25K_MPA / peak
+    assert factor >= 1.0, factor
+    assert abs(1.0 / factor - 0.994) < 1e-3  # u, as docs/cam_floor/factors.json records it
