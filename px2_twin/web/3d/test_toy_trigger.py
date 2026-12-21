@@ -297,7 +297,9 @@ def test_play_trigger(twin_server):
         sim, state, _res, _curve = TT.latched_sim(inp)
         lt = inp["design"].latch
         F = m["string_force_N"]
-        assert F == float(inp["lc"]["F_string_N"])
+        # the build's latched force, unrounded (TRIG-INSERT: latch_contact reports it rounded to 0.1 N, and a rerun at the
+        # rounded value can land one break tick off; Gabriel 12-20 ~14:55 "if tests become obsolete tweak them")
+        assert F == TT.latched_force(inp) and round(F, 1) == float(inp["lc"]["F_string_N"])
         mode = TT.mode_of_model(m["play_model"])
         r_mm = m["finger_radius_mm"]
         S = TT.Solver(sim, state, lt, F)
