@@ -1,0 +1,1086 @@
+{
+ "task": "PLATE-CORNER-FILLET",
+ "label": "simulated sweep on CAD meshes (measured geometry)",
+ "units": "mm",
+ "mesh_set": "px2_2026-12-21",
+ "glb_sha256": "ffe08d8160b6ed22619c128b1f294eecf03bc63e46379eb05d67633f0c296ebd",
+ "n_poses": 21,
+ "parts": [
+  "FrontSpacer#1",
+  "FrontSpacer#2",
+  "IgliCoating#2",
+  "IgliCoating-5 (hidden in CAD)",
+  "MirrorSliderBody_MidPlateV2#1",
+  "SliderBody_MidPlateV2#1"
+ ],
+ "floor_width_mm": {
+  "window 0.69": [
+   115527.721,
+   131414.463
+  ],
+  "kink 2.88": [
+   8.702,
+   19.569
+  ],
+  "R3 end 3.93": [
+   0.0,
+   8.694
+  ]
+ },
+ "sides": {
+  "right": {
+   "r0": {
+    "window 0.69": {
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.334,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.63,
+       -5.48,
+       10.34
+      ]
+     },
+     "IgliCoating#2": {
+      "gap_mm": 0.334,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.63,
+       -7.57,
+       10.34
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.47,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.3,
+       -3.9,
+       13.26
+      ]
+     },
+     "IgliCoating#2": {
+      "gap_mm": 0.497,
+      "pose": "stow arc 90.0 deg",
+      "at_B": [
+       2.76,
+       -7.57,
+       21.18
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 1.46,
+      "pose": "stow arc 99.0 deg",
+      "at_B": [
+       5.2,
+       -7.57,
+       18.18
+      ]
+     }
+    },
+    "kink 2.88": {
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.477,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.06,
+       -3.9,
+       12.93
+      ]
+     },
+     "IgliCoating#2": {
+      "gap_mm": 0.506,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       4.89,
+       -7.57,
+       11.55
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 3.362,
+      "pose": "stow arc 98.0 deg",
+      "at_B": [
+       4.94,
+       -7.57,
+       15.05
+      ]
+     }
+    }
+   },
+   "r0.75": {
+    "window 0.69": {
+     "IgliCoating#2": {
+      "gap_mm": 0.027,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.87,
+       -8.03,
+       9.99
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.317,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.65,
+       -7.57,
+       10.32
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 5.811,
+      "pose": "stow arc 103.0 deg",
+      "at_B": [
+       4.48,
+       -8.1,
+       10.49
+      ]
+     }
+    },
+    "kink 2.88": {
+     "IgliCoating#2": {
+      "gap_mm": 0.056,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       5.26,
+       -8.05,
+       11.24
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.438,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.13,
+       -7.71,
+       12.87
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 3.048,
+      "pose": "stow arc 97.0 deg",
+      "at_B": [
+       5.35,
+       -8.1,
+       14.97
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "IgliCoating#2": {
+      "gap_mm": 0.317,
+      "pose": "stow arc 91.0 deg",
+      "at_B": [
+       4.53,
+       -8.1,
+       19.4
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.432,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.38,
+       -7.71,
+       13.21
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 1.25,
+      "pose": "stow arc 101.0 deg",
+      "at_B": [
+       6.89,
+       -8.1,
+       15.9
+      ]
+     }
+    }
+   },
+   "r1": {
+    "window 0.69": {
+     "IgliCoating#2": {
+      "gap_mm": -0.037,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       3.9,
+       -7.96,
+       9.97
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.253,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.7,
+       -7.58,
+       10.24
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 5.585,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       4.77,
+       -8.1,
+       9.92
+      ]
+     }
+    },
+    "kink 2.88": {
+     "IgliCoating#2": {
+      "gap_mm": 0.003,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       4.62,
+       -8.0,
+       10.4
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.343,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.24,
+       -7.74,
+       12.78
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 2.94,
+      "pose": "stow arc 96.0 deg",
+      "at_B": [
+       5.36,
+       -8.1,
+       15.17
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "IgliCoating#2": {
+      "gap_mm": 0.268,
+      "pose": "stow arc 91.0 deg",
+      "at_B": [
+       4.81,
+       -8.1,
+       19.12
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.338,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.49,
+       -7.74,
+       13.13
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 1.196,
+      "pose": "stow arc 100.0 deg",
+      "at_B": [
+       6.93,
+       -8.1,
+       15.95
+      ]
+     }
+    }
+   },
+   "r1.25": {
+    "window 0.69": {
+     "IgliCoating#2": {
+      "gap_mm": -0.106,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.93,
+       -7.87,
+       9.91
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.175,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.75,
+       -7.56,
+       10.16
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 5.36,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       4.91,
+       -8.1,
+       9.71
+      ]
+     }
+    },
+    "kink 2.88": {
+     "IgliCoating#2": {
+      "gap_mm": -0.072,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       5.07,
+       -7.93,
+       10.86
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.24,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.28,
+       -7.65,
+       12.75
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 2.83,
+      "pose": "stow arc 96.0 deg",
+      "at_B": [
+       5.57,
+       -8.1,
+       15.03
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "IgliCoating#2": {
+      "gap_mm": 0.229,
+      "pose": "stow arc 90.0 deg",
+      "at_B": [
+       4.77,
+       -8.1,
+       19.25
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.235,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.54,
+       -7.65,
+       13.1
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 1.152,
+      "pose": "stow arc 99.0 deg",
+      "at_B": [
+       6.9,
+       -8.1,
+       16.08
+      ]
+     }
+    }
+   },
+   "r1.5": {
+    "window 0.69": {
+     "IgliCoating#2": {
+      "gap_mm": -0.176,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.99,
+       -7.82,
+       9.82
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.079,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.83,
+       -7.56,
+       10.06
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 5.134,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       5.05,
+       -8.1,
+       9.51
+      ]
+     }
+    },
+    "kink 2.88": {
+     "IgliCoating#2": {
+      "gap_mm": -0.127,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       5.37,
+       -7.82,
+       11.14
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.144,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.32,
+       -7.56,
+       12.71
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 2.719,
+      "pose": "stow arc 95.0 deg",
+      "at_B": [
+       5.57,
+       -8.1,
+       15.24
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.138,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.59,
+       -7.56,
+       13.07
+      ]
+     },
+     "IgliCoating#2": {
+      "gap_mm": 0.185,
+      "pose": "stow arc 89.0 deg",
+      "at_B": [
+       4.75,
+       -8.1,
+       19.36
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 1.1,
+      "pose": "stow arc 98.0 deg",
+      "at_B": [
+       6.9,
+       -8.1,
+       16.19
+      ]
+     }
+    }
+   },
+   "r2": {
+    "kink 2.88": {
+     "IgliCoating#2": {
+      "gap_mm": -0.232,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       4.83,
+       -7.73,
+       10.22
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": 0.007,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       4.62,
+       -7.51,
+       10.4
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 2.491,
+      "pose": "stow arc 94.0 deg",
+      "at_B": [
+       5.79,
+       -8.1,
+       15.32
+      ]
+     }
+    },
+    "window 0.69": {
+     "IgliCoating#2": {
+      "gap_mm": -0.232,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       4.1,
+       -7.73,
+       9.68
+      ]
+     },
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": -0.046,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.89,
+       -7.38,
+       9.97
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 4.683,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       5.34,
+       -8.1,
+       9.09
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "MirrorSliderBody_MidPlateV2#1": {
+      "gap_mm": -0.026,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       7.16,
+       -7.47,
+       13.82
+      ]
+     },
+     "IgliCoating#2": {
+      "gap_mm": 0.114,
+      "pose": "stow arc 88.0 deg",
+      "at_B": [
+       4.91,
+       -8.1,
+       19.3
+      ]
+     },
+     "FrontSpacer#2": {
+      "gap_mm": 1.001,
+      "pose": "stow arc 97.0 deg",
+      "at_B": [
+       7.06,
+       -8.1,
+       16.11
+      ]
+     }
+    }
+   }
+  },
+  "left": {
+   "r0": {
+    "window 0.69": {
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.334,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.63,
+       5.48,
+       10.34
+      ]
+     },
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.334,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.63,
+       7.57,
+       10.34
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.47,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.3,
+       4.42,
+       13.26
+      ]
+     },
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.497,
+      "pose": "stow arc 90.0 deg",
+      "at_B": [
+       2.76,
+       7.57,
+       21.18
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 1.46,
+      "pose": "stow arc 99.0 deg",
+      "at_B": [
+       5.2,
+       7.57,
+       18.18
+      ]
+     }
+    },
+    "kink 2.88": {
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.477,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.06,
+       3.9,
+       12.93
+      ]
+     },
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.506,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       4.89,
+       7.57,
+       11.55
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 3.362,
+      "pose": "stow arc 98.0 deg",
+      "at_B": [
+       4.94,
+       7.57,
+       15.05
+      ]
+     }
+    }
+   },
+   "r0.75": {
+    "window 0.69": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.027,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.87,
+       8.03,
+       9.99
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.317,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.65,
+       7.57,
+       10.32
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 5.811,
+      "pose": "stow arc 103.0 deg",
+      "at_B": [
+       4.48,
+       8.1,
+       10.49
+      ]
+     }
+    },
+    "kink 2.88": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.056,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       5.26,
+       8.05,
+       11.24
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.438,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.13,
+       7.71,
+       12.87
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 3.048,
+      "pose": "stow arc 97.0 deg",
+      "at_B": [
+       5.35,
+       8.1,
+       14.97
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.317,
+      "pose": "stow arc 91.0 deg",
+      "at_B": [
+       4.53,
+       8.1,
+       19.4
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.432,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.38,
+       7.71,
+       13.21
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 1.25,
+      "pose": "stow arc 101.0 deg",
+      "at_B": [
+       6.89,
+       8.1,
+       15.9
+      ]
+     }
+    }
+   },
+   "r1": {
+    "window 0.69": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": -0.037,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       3.9,
+       7.96,
+       9.97
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.253,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.7,
+       7.58,
+       10.24
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 5.585,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       4.77,
+       8.1,
+       9.92
+      ]
+     }
+    },
+    "kink 2.88": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.003,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       4.62,
+       8.0,
+       10.4
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.343,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.24,
+       7.74,
+       12.78
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 2.94,
+      "pose": "stow arc 96.0 deg",
+      "at_B": [
+       5.36,
+       8.1,
+       15.17
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.268,
+      "pose": "stow arc 91.0 deg",
+      "at_B": [
+       4.81,
+       8.1,
+       19.12
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.338,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.49,
+       7.74,
+       13.13
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 1.196,
+      "pose": "stow arc 100.0 deg",
+      "at_B": [
+       6.93,
+       8.1,
+       15.95
+      ]
+     }
+    }
+   },
+   "r1.25": {
+    "window 0.69": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": -0.106,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.93,
+       7.87,
+       9.91
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.175,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.75,
+       7.56,
+       10.16
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 5.36,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       4.91,
+       8.1,
+       9.71
+      ]
+     }
+    },
+    "kink 2.88": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": -0.072,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       5.07,
+       7.93,
+       10.86
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.24,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.28,
+       7.65,
+       12.75
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 2.83,
+      "pose": "stow arc 96.0 deg",
+      "at_B": [
+       5.57,
+       8.1,
+       15.03
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.229,
+      "pose": "stow arc 90.0 deg",
+      "at_B": [
+       4.77,
+       8.1,
+       19.25
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.235,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.54,
+       7.65,
+       13.1
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 1.152,
+      "pose": "stow arc 99.0 deg",
+      "at_B": [
+       6.9,
+       8.1,
+       16.08
+      ]
+     }
+    }
+   },
+   "r1.5": {
+    "window 0.69": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": -0.176,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.99,
+       7.82,
+       9.82
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.079,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.83,
+       7.56,
+       10.06
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 5.134,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       5.05,
+       8.1,
+       9.51
+      ]
+     }
+    },
+    "kink 2.88": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": -0.127,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       5.37,
+       7.82,
+       11.14
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.144,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.32,
+       7.56,
+       12.71
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 2.719,
+      "pose": "stow arc 95.0 deg",
+      "at_B": [
+       5.57,
+       8.1,
+       15.24
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.138,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       6.59,
+       7.56,
+       13.07
+      ]
+     },
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.185,
+      "pose": "stow arc 89.0 deg",
+      "at_B": [
+       4.75,
+       8.1,
+       19.36
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 1.1,
+      "pose": "stow arc 98.0 deg",
+      "at_B": [
+       6.9,
+       8.1,
+       16.19
+      ]
+     }
+    }
+   },
+   "r2": {
+    "kink 2.88": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": -0.232,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       4.83,
+       7.73,
+       10.22
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": 0.007,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       4.62,
+       7.51,
+       10.4
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 2.491,
+      "pose": "stow arc 94.0 deg",
+      "at_B": [
+       5.79,
+       8.1,
+       15.32
+      ]
+     }
+    },
+    "window 0.69": {
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": -0.232,
+      "pose": "stow arc 104.0 deg",
+      "at_B": [
+       4.1,
+       7.73,
+       9.68
+      ]
+     },
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": -0.046,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       3.89,
+       7.38,
+       9.97
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 4.683,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       5.34,
+       8.1,
+       9.09
+      ]
+     }
+    },
+    "R3 end 3.93": {
+     "SliderBody_MidPlateV2#1": {
+      "gap_mm": -0.026,
+      "pose": "stow arc 104.1 deg",
+      "at_B": [
+       7.16,
+       7.47,
+       13.82
+      ]
+     },
+     "IgliCoating-5 (hidden in CAD)": {
+      "gap_mm": 0.114,
+      "pose": "stow arc 88.0 deg",
+      "at_B": [
+       4.91,
+       8.1,
+       19.3
+      ]
+     },
+     "FrontSpacer#1": {
+      "gap_mm": 1.001,
+      "pose": "stow arc 97.0 deg",
+      "at_B": [
+       7.06,
+       8.1,
+       16.11
+      ]
+     }
+    }
+   }
+  }
+ }
+}

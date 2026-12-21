@@ -39,10 +39,21 @@ It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius b
   **Corrected 12-21 (Gabriel):** r 0.75 is not his largest radius. It is the smallest corner radius on his flat end
   mills, and with ball end mills a floor fillet has no upper limit. A larger fillet at this corner is open
   (PLATE-CORNER-FILLET, next queue); until then the r 0.75 numbers above stand as the minimum case.
-- Left plate (PlateSliderV3): same chain, same lengths, same cutter. Not re-solved; FE-COCK had it at about 0.65 x the
-  right plate near this corner (estimate u about 0.62 with r 0.75).
+- **Studied 12-21 (PLATE-CORNER-FILLET, waiting for Gabriel; not in the CAD yet).** Right plate, same load and limit,
+  simulated and converged: r 1.0 gives u 0.871, **r 1.2 gives 0.845 (286 MPa)**, r 1.25 0.844, r 1.3 0.849; r 1.5 and
+  2.0 are worse again (0.93, 0.94). Folded, r 1.2 needs the inner plastic liner's pocket edge cut back about 0.7 mm; it
+  clears the body middle plate by 0.21 mm. A round over r 0.79 touches the uncut liner (r 0.75 clears it by 0.03 mm).
+  Drawing: `docs/fe/plate_corner_fillet/fillet_sketch.png`.
+- Left plate (PlateSliderV3): same chain, same cutter. Solved 12-21: **u 0.687** with r 0.75 (232 MPa, simulated,
+  converged), so r 0.75 is enough there. It replaces the 0.62 estimate.
 
-Not covered by this note (no rating depends on their cutter today): the outer-side Ø4.8 x 2.6 mm counterbore floor
-(right plate), the small tooth-step face on the head, the window slot's R1.8 end and the outline's internal vertical
-rounds. Normal practice applies (internal vertical corners at or above the CAD radius, lock 6 "Machinable internal
-corners").
+**Right plate only, floor corner of the Ø4.8 x 2.6 mm screw counterbore (outer side): this corner is rated since 12-21.**
+It is sharp in the CAD and 0.40 mm from the string window. With a 0.2 mm corner on the cutter and r 0.75 at the lane it
+is the plate's highest stress: **333 MPa, u 0.984** (fatigue, E37, simulated, converged); sharper is worse. With the r 1.25
+lane fillet: 0.2 mm gives u 0.960, 0.35 mm 0.802, 0.5 mm 0.719. A 0.35 mm round leaves a Ø4.1 flat, so the M2.5 screw's
+Ø4.5 head needs its under-edge broken 0.2 mm. Waiting for Gabriel with the fillet above. Never cut this floor with a sharp
+end mill.
+
+Not covered by this note (no rating depends on their cutter today): the small tooth-step face on the head, the window
+slot's R1.8 end and the outline's internal vertical rounds. Normal practice applies (internal vertical corners at or above
+the CAD radius, lock 6 "Machinable internal corners").
