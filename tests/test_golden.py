@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-import os
+import time
 
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, apply_overrides, load_preset
@@ -91,10 +91,19 @@ def test_finer_steps_and_string_continuity():
     assert len(cs["points"]) >= 250
     assert len(sk["samples"]) >= 350
     assert len(lc["frames"]) >= 100
-    # Timing is meaningless in the merge suite (shards, agents and SolidWorks share the CPU): it bounced BOLT-G on 12-05.
-    # The run sets PX2_TWIN_CACHE_DIR there; check speed only when run on its own.
-    if not os.environ.get("PX2_TWIN_CACHE_DIR"):
-        assert res.timings_ms["slider_beam"] < 100.0
+    # slider_beam stays a light sim (no solver loop): its own CPU time, best of 3 re-runs on this run's carriage
+    # statics, under 100 ms. CPU time of this thread, not wall time, so a loaded PC (shards, agents, SolidWorks) does
+    # not fail it (the wall-time form bounced BOLT-G on 12-05 and had to be skipped whenever PX2_TWIN_CACHE_DIR was
+    # set; audit P-D 12-21 made it hold everywhere).
+    sb = eng.sims["slider_beam"]
+    up = {"carriage_statics": eng.sims["carriage_statics"].OutputModel.model_validate(cs)}
+    design = load_preset("frozen_2026_11_29")
+    cpu = []
+    for _ in range(3):
+        t0 = time.thread_time()
+        sb.run(design, cad, up)
+        cpu.append(time.thread_time() - t0)
+    assert min(cpu) < 0.100, cpu
 
     # No 360-deg cam wrap jump between brace and first draw point
     assert abs(df["points"][0]["phi_deg"] - df["brace"]["phi_deg"]) < 5.0

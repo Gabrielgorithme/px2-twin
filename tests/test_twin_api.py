@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import json
-import os
 import time
 
 import pytest
@@ -212,13 +211,11 @@ def test_cache_memory_disk_and_timings(client, service, tmp_path):
     assert r["cache"]["status"] == "hit (disk)" and _strip(r) == _strip(p)
     assert list(service.answer_dir.glob("p2_pick_*.json"))
     print(f"\nTWIN-6 timings: new mass 377 gr {t_new:.2f} s, cached {t_hit:.3f} s (HTTP, TestClient)")
-    # The 10 s target is for a quiet PC. The merge suite runs while SolidWorks, FE runs and other workers load it
-    # (CAD-SAFE failed its merge at 13.1 s, 12-04), so the guard is 3x the target: it still catches a lost cache.
-    if os.environ.get("PX2_TWIN_CACHE_DIR"):
-        # run2's merge suite: fresh builds and a loaded PC (SolidWorks, 4-5 shards), so wall time says nothing about
-        # the twin. The cache checks above still run; the timing is judged in normal runs only (12-05, CAD-GAB2).
-        return
-    assert t_new < 30.0 and t_hit < 1.0
+    # What the TWIN-6 timings guard is the cache: the second request is answered from memory without a solve (status
+    # above) and therefore faster than the first. Checked by status and by comparison, not by a wall-time bound that a
+    # loaded PC breaks (CAD-SAFE 13.1 s, 12-04) and that had to be skipped whenever PX2_TWIN_CACHE_DIR was set (audit
+    # P-D 12-21 made it hold everywhere). Absolute speed is test_perf's (idle PC / nightly).
+    assert t_hit < t_new, (t_hit, t_new)
 
 
 
