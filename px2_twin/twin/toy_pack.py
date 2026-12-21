@@ -588,12 +588,37 @@ def build_key(name: str) -> str:
     return cache_key(name, load_definition(name), TwinEngine())
 
 
+_TOY_CODE_FP: str | None = None
+
+
+def toy_code_fingerprint() -> str:
+    """SHA-256 over px2_twin/toy/*.py (COORD-CACHE 12-21). The latch, trigger, trigger_loads and bolt_rail packs are
+    baked by that code, which build.cache_key leaves out on purpose (editing a toy model must not re-key every build);
+    without it in their file name, a cache shared by main and the worktrees (run2_state/twin_build_cache) would serve
+    one checkout's packs to another whose toy code differs but whose build key is the same."""
+    global _TOY_CODE_FP
+    if _TOY_CODE_FP is None:
+        h = hashlib.sha256()
+        base = Path(__file__).resolve().parents[1] / "toy"
+        for p in sorted(base.rglob("*.py")):
+            if "__pycache__" in p.parts or p.name.startswith("test_"):
+                continue
+            h.update(p.relative_to(base).as_posix().encode("utf-8"))
+            h.update(b"\0")
+            h.update(p.read_bytes())
+        _TOY_CODE_FP = h.hexdigest()
+    return _TOY_CODE_FP
+
+
 def pack_path(name: str, part: str) -> tuple[Path, str]:
-    """The pack's file beside the build cache: <build cache file stem>_toy_<part>_<version>.json."""
+    """The pack's file beside the build cache: <build cache file stem>_toy_<part>_<version>.json; a part not baked
+    here (not in PARTS: latch, trigger, trigger_loads, bolt_rail, all baked by px2_twin/toy) also carries that code's
+    fingerprint: ..._<version>_t<12 hex>.json. By name, not by BAKERS, so the path never depends on import order."""
     from px2_twin.twin.build import CACHE_DIR
 
     key = build_key(name)
-    return CACHE_DIR / f"{name}_{key[:24]}_toy_{part}_{TOY_PACK_VERSION}.json", key
+    toy = "" if part in PARTS else f"_t{toy_code_fingerprint()[:12]}"
+    return CACHE_DIR / f"{name}_{key[:24]}_toy_{part}_{TOY_PACK_VERSION}{toy}.json", key
 
 
 def get_pack(name: str, part: str = "cocking", use_cache: bool = True) -> dict[str, Any]:

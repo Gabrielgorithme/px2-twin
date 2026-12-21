@@ -195,3 +195,17 @@ def test_unknown_part_is_a_plain_400():
 
     r = TestClient(app).get("/api/twin/toy_pack", params={"build": "p2_sized", "part": "nope"})
     assert r.status_code == 400
+
+
+def test_toy_code_packs_carry_the_toy_code_fingerprint(monkeypatch):
+    # COORD-CACHE (12-21): packs baked by px2_twin/toy (outside build.cache_key) are named by that code too, so a build
+    # cache shared by main and the worktrees never serves one checkout's latch/trigger packs to another's toy code
+    monkeypatch.setattr(T, "build_key", lambda name: "k" * 64)
+    fp = T.toy_code_fingerprint()
+    assert len(fp) == 64 and fp == T.toy_code_fingerprint()
+    for part in T.PARTS:  # baked here, from fingerprinted code: name unchanged
+        assert T.pack_path("p2_sized", part)[0].name == f"p2_sized_{'k' * 24}_toy_{part}_{T.TOY_PACK_VERSION}.json"
+    for part in ("latch", "trigger", "trigger_loads", "bolt_rail"):
+        assert T.pack_path("p2_sized", part)[0].name == f"p2_sized_{'k' * 24}_toy_{part}_{T.TOY_PACK_VERSION}_t{fp[:12]}.json"
+    monkeypatch.setattr(T, "_TOY_CODE_FP", "0" * 64)  # other toy code: other file
+    assert T.pack_path("p2_sized", "latch")[0].name.endswith("_t000000000000.json")
