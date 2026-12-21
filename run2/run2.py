@@ -46,6 +46,10 @@ import uuid
 import zipfile
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # mergegate.py: the merge gate's pure parts
+from mergegate import (CAD_STALE_SCRIPT, PREWARM_SCRIPT, budget_chunk,  # noqa: E402
+                       failed_ids, full_output, main_delta_reaches, merge_quick_expr, merge_smoke_ids, nightly_due,
+                       prewarm_needed, pytest_queue_error)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("PX2_ROOT", r"C:\PX2work")
 MAIN = os.path.join(ROOT, "main")
@@ -91,6 +95,8 @@ PREWARM_STOP = threading.Event()    # set at the end of the run: a pre-warm unde
 TEST_LOCK = threading.Lock()
 TEST_WANT = [0]                     # test runs waiting for TEST_LOCK or TARGETED_LOCK: the background full suite yields to them
 TEST_WANT_LOCK = threading.Lock()
+TEST_LOCK_WANT = [0]                # of those, the ones waiting for TEST_LOCK itself: a background chunk gives way to them
+PREWARM_MEMO: dict = {}             # (cache dir, tree, builds) -> the build files a pre-warm found or made for them
 BG_FULL: dict = {}                  # the background full suite's chunk right now, for live.json
 TEST_TIMES = os.path.join(STATE, "test_durations.json")     # {node id: {"f": s in a full run, "q": s in a quick run}}
 SLOW_EXTRA = os.path.join(STATE, "slow_tests_auto.txt")     # slow tests picked from them (conftest.py: PX2_SLOW_EXTRA)
@@ -161,6 +167,20 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # tree the merge makes: branch tip unchanged since that run, main unchanged (the merge base then), the
             # task alone on main in the train (Gabriel 12-20 ~12:35). The affected run still runs.
             "merge_skip_same_base_targeted": True,
+            # Audit 12-21, FASTMERGE2.md has what each does and when its skip is safe. Unset = as before.
+            "merge_skip_closure_targeted": False,       # skip also when main moved, if nothing it changed reaches the tests
+            "merge_smoke_marker": "",                   # "smoke_browser": the capped browser smoke step at merge
+            "merge_smoke_list": "tests/smoke_browser_tests.txt",
+            "merge_smoke_cap_s": 600,
+            "smoke_trigger_paths": ["px2_twin/toy/**"],     # with merge_smoke_marker: also count as browser paths
+            "nightly_marker": "",                       # "nightly": those tests only in the nightly run, PC idle
+            "post_merge_slow": False,                   # a merge's slow affected tests right after it, on its commit
+            "post_merge_max_jobs": 8,
+            "full_bg_nightly_at": "",                   # "HH:MM": one background cycle a day (else it loops)
+            "full_bg_low_priority": True,               # background chunks at BELOW_NORMAL
+            "bg_yield_to_tests": True,                  # background chunks give way to a merge or a TEST_LOCK waiter
+            "prewarm_fixture": "twin_server",           # pre-warm only when a selected test needs it ("": any browser file)
+            "prewarm_toy_builds": ["p2_sized"],         # toy packs baked after the post-merge pre-warm
             # A branch that adds a CAD snapshot or export pack also gets these tests before audit (they failed at
             # merge three times in the week, after an audit and a merge wait).
             "cad_snapshot_tests": ["tests/test_drift.py", "tests/test_drift_classification.py"],
@@ -1007,6 +1027,15 @@ def compute_env(settings: dict) -> dict:
                OPENBLAS_NUM_THREADS=omp, MKL_NUM_THREADS=omp, NUMEXPR_NUM_THREADS=omp)
     if float(settings.get("merge_quick_budget_s") or 0) > 0 and os.path.isfile(SLOW_EXTRA):
         env["PX2_SLOW_EXTRA"] = SLOW_EXTRA
+    # The run's own test runs: never the agents' terse output, and the nightly-only tests only in the nightly step,
+    # which asks for them (settings "_run_nightly", set by bg_full_step's night run alone; tests/conftest: PX2_RUN_NIGHTLY=1).
+    env.pop("PX2_TEST_TERSE", None)
+    env.pop("PX2_RUN_NIGHTLY", None)
+    env.pop("PX2_BROWSER_PRIORITY", None)
+    if settings.get("_run_nightly"):
+        env["PX2_RUN_NIGHTLY"] = "1"
+    if settings.get("_browser_priority"):     # the merge train's runs go first at the browser lock (browser_lock.py)
+        env["PX2_BROWSER_PRIORITY"] = "1"
     env.update(settings.get("session_env") or {})       # set by run2 for one task (lane_settings), never in QUEUE.json
     return env
 
@@ -1413,6 +1442,11 @@ def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, ti
     env["PX2_TEST_TERSE"] = "1"                 # short pytest output in worker sessions (tests' conftest plugin)
     if needs_sw:
         env["SWMCP_SESSION_TAG"] = tid          # the SolidWorks MCP's call log names the task
+        for k, v in {"SWMCP_DEFAULT_WAIT_S": "290", "MCP_TOOL_TIMEOUT": "300000",      # the MCP's waits, its scratch:
+                     "SWMCP_SCRATCH_DIR": os.path.join(ROOT, "cad_scratch")}.items():   # the environment's own first,
+            env.setdefault(k, v)
+        env.update({k: str(v) for k, v in (settings.get("sw_mcp_env") or {}).items()})  # QUEUE.json sw_mcp_env last
+        os.makedirs(env["SWMCP_SCRATCH_DIR"], exist_ok=True)
     if settings.get("worker_hooks") and hk:
         env.update(hook_env(settings, hk, sid, time.time() + timeout_s))
     tpath = claude_transcript(sid) if resume else ""
@@ -2000,13 +2034,16 @@ class _Wanted:
     def __enter__(self):
         if self.lock is None:
             return self
+        main_lock = self.lock is TEST_LOCK
         with TEST_WANT_LOCK:
             TEST_WANT[0] += 1
+            TEST_LOCK_WANT[0] += main_lock
         try:
             self.lock.acquire()
         finally:
             with TEST_WANT_LOCK:
                 TEST_WANT[0] -= 1
+                TEST_LOCK_WANT[0] -= main_lock
         return self
 
     def __exit__(self, *exc):
@@ -2031,8 +2068,11 @@ def _failed_tests_tail(text: str) -> str:
 
 def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
               failed_files: list[str] | None = None, only_files: list[str] | None = None,
-              exclude_pats: list[str] | None = None, marker: str = "", lock_held: bool = False) -> tuple[str, float, str]:
+              exclude_pats: list[str] | None = None, marker: str = "", lock_held: bool = False,
+              abort: threading.Event | None = None, low_priority: bool = False) -> tuple[str, float, str]:
     """`marker` is a pytest -m expression (the merge train's quick runs); pytest's "nothing selected" is a pass.
+    `abort` (an event) stops the run like STOP_NOW ("stopped"); `low_priority` runs it at BELOW_NORMAL (both: the
+    background suite).
     tests=None runs the full suite (or `only_files` / minus `exclude_pats`). Returns (pass / fail / timeout / stopped,
     seconds, tail of the output). `failed_files`, when given, receives the test files with a failing test (sharded
     suite only: it is what the merge train reruns to find which task broke the suite)."""
@@ -2051,7 +2091,8 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
                    or only_files is not None or bool(exclude_pats) or bool(marker))
         if tests is None and sharded:
             done = run_suite_sharded(settings, cwd, timeout_s, failed_files,
-                                     only_files=only_files, exclude_pats=exclude_pats, marker=marker)
+                                     only_files=only_files, exclude_pats=exclude_pats, marker=marker,
+                                     abort=abort, low_priority=low_priority)
             if done is not None:
                 return done[0], round(time.time() - t0, 1), done[1]
         cmd_files = only_files if only_files is not None else tlist
@@ -2060,8 +2101,12 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
                 else f"test run in {os.path.basename(os.path.normpath(cwd))}")
         rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *mk, *cmd_files], cwd,
                                       max(t1 + timeout_s - time.time(), 1), shared_build_cache(settings, compute_env(settings)),
-                                      extend=progress_watch(settings, what, cwd, cmd_files))
+                                      extend=progress_watch(settings, what, cwd, cmd_files),
+                                      low_priority=low_priority, abort=abort)
     res = flag if flag != "ok" else ("pass" if rc == 0 or (marker and rc == 5) else "fail")
+    qerr = pytest_queue_error(rc, out + err) if res == "fail" and only_files is None else ""
+    if qerr:        # a path not in the tree, no test collected: the queue's error, a second run cannot fix it
+        return "queue_error", round(time.time() - t0, 1), qerr
     return res, round(time.time() - t0, 1), (out + err)[-1500:] if res == "pass" else _failed_tests_tail(out + err)
 
 
@@ -2357,15 +2402,6 @@ def prune_build_cache(bdir: str, keep: int) -> None:
                 pass
 
 
-PREWARM_SCRIPT = ("import sys, time\n"
-                  "from px2_twin.twin.service import TwinService\n"
-                  "svc = TwinService()\n"
-                  "for name in sys.argv[1:]:\n"
-                  "    t = time.time()\n"
-                  "    svc.warm(name)\n"
-                  "    print(f'PREWARM {name} {time.time() - t:.1f}', flush=True)\n")
-
-
 def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float, low_priority: bool = False,
                    abort: threading.Event | None = None) -> tuple[str, float, str]:
     """Warm `suite_prewarm_builds` once, in order, into env's PX2_TWIN_CACHE_DIR (TwinService().warm in a subprocess
@@ -2378,13 +2414,31 @@ def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float, low_pri
     limit = min(float(settings.get("suite_prewarm_timeout_s") or 2400), deadline - time.time())
     if not builds or limit <= 5:
         return "skipped", 0.0, ""
+    # Memo (audit 12-21): a pre-warm already found these builds' files for this very tree (git tree of `cwd`'s HEAD:
+    # code, data and docs the key reads) in this cache, and they are all still there (prune_build_cache may have
+    # dropped one): nothing to do, not even the subprocess. Safe because build.py's key is a function of the
+    # checked-out files; a worktree with uncommitted changes is never memoised.
+    try:
+        rc_t, tree = git_out(cwd, "rev-parse", "HEAD^{tree}")
+        clean = rc_t == 0 and bool(tree.strip()) and not git_out(cwd, "status", "--porcelain", "--untracked-files=no")[1].strip()
+    except Exception:       # not a git checkout, git missing: no memo
+        tree, clean = "", False
+    memo_key = (os.path.normcase(str(env.get("PX2_TWIN_CACHE_DIR") or os.path.join(cwd, "scratch", "twin_cache"))),
+                tree.strip(), tuple(builds))
+    known = PREWARM_MEMO.get(memo_key) if clean else None
+    if known and all(os.path.isfile(f) for f in known):
+        return "ok", 0.0, "already warm (same tree, files on disk)"
     t0 = time.time()
     rc, out, err, flag = run_proc([settings["python"], "-c", PREWARM_SCRIPT, *builds], cwd, limit, env,
                                   extend=progress_watch(settings, f"twin pre-warm ({', '.join(builds)})", cwd, record=False),
                                   low_priority=low_priority, abort=abort)
     done = re.findall(r"^PREWARM (\S+) ([\d.]+)\r?$", out, re.M)
-    warmed = ", ".join(f"{b} {s} s" for b, s in done) or "none"
+    already = set(re.findall(r"^PREWARM_WARM (\S+)\r?$", out, re.M))
+    files = {b: f.split("|") for b, f in re.findall(r"^PREWARM_FILES (\S+) (.+?)\r?$", out, re.M)}
+    warmed = ", ".join(f"{b} {s} s{' (already warm)' if b in already else ''}" for b, s in done) or "none"
     res = flag if flag != "ok" else ("ok" if rc == 0 and len(done) == len(builds) else "failed")
+    if res == "ok" and clean and set(files) == set(builds):
+        PREWARM_MEMO[memo_key] = [f for b in builds for f in files[b]]
     if res != "ok":
         tail = (err or out).strip().splitlines()[-1:] or [f"rc={rc}"]
         warmed += f"; {tail[0][:200]}"
@@ -2458,6 +2512,17 @@ def merge_prewarm_one(settings: dict, sha: str) -> None:
         res, secs, what = prewarm_builds(settings, PREWARM_WT, env,
                                          time.time() + float(settings.get("suite_prewarm_timeout_s") or 2400),
                                          low_priority=True, abort=PREWARM_STOP)
+        # The toy packs of main's new builds too (audit 12-21, P-D), so the first Play test after a merge finds them:
+        # `python -m px2_twin.api.toy_bake --all <builds>` takes the servers' own bake lock. Only once the twin
+        # package has it (an older main has no --all).
+        tb = os.path.join(PREWARM_WT, "px2_twin", "api", "toy_bake.py")
+        toy = [str(b) for b in (settings.get("prewarm_toy_builds") or ["p2_sized"])]
+        if res == "ok" and toy and os.path.isfile(tb) and '"--all"' in open(tb, encoding="utf-8", errors="replace").read():
+            t_toy = time.time()
+            rc_t, out_t, err_t, fl_t = run_proc([settings["python"], "-m", "px2_twin.api.toy_bake", "--all", *toy],
+                                                PREWARM_WT, float(settings.get("suite_prewarm_timeout_s") or 2400), env,
+                                                low_priority=True, abort=PREWARM_STOP)
+            what += f"; toy packs {fl_t if fl_t != 'ok' else ('ok' if rc_t == 0 else f'rc {rc_t}')} in {time.time() - t_toy:.0f} s"
     finally:
         shutil.rmtree(ndir, ignore_errors=True)     # a temp folder this function made: nothing of the project
     prune_build_cache(bdir, int(settings.get("suite_build_cache_max") or 20))
@@ -2466,7 +2531,8 @@ def merge_prewarm_one(settings: dict, sha: str) -> None:
 
 def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: list[str] | None = None,
                       only_files: list[str] | None = None,
-                      exclude_pats: list[str] | None = None, marker: str = "") -> tuple[str, str] | None:
+                      exclude_pats: list[str] | None = None, marker: str = "",
+                      abort: threading.Event | None = None, low_priority: bool = False) -> tuple[str, str] | None:
     """The full suite (or `only_files` / minus `exclude_pats`) split by test file over `suite_shards` pytest processes
     running at once, so it uses idle cores. Same verdict as one process: any shard failing fails the suite, any
     shard timing out times it out (a real failure wins over a timeout: it is the more useful verdict). None means
@@ -2483,20 +2549,28 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
         timeout_s = timeout_s * base / n
     deadline = time.time() + timeout_s
     mk = ["-m", marker] if marker else []
-    collect_cmd = [py, "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider", *mk, *(only_files or [])]
+    # -q (node ids, one per line) rather than -qq (counts per file): the pre-warm needs to know which tests are
+    # selected (prewarm_needed). Both formats are read.
+    collect_cmd = [py, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", *mk, *(only_files or [])]
     rc, out, err, flag = run_proc(collect_cmd, cwd, max(deadline - time.time(), 1), compute_env(settings),
                                   extend=progress_watch(settings, f"test collection in {os.path.basename(os.path.normpath(cwd))}",
-                                                        cwd, only_files, record=False))
+                                                        cwd, only_files, record=False), low_priority=low_priority, abort=abort)
     if flag != "ok":
         return flag, f"full suite: test collection {flag}\n" + (out + err)[-1200:]
     if marker and rc == 5:      # everything deselected by the marker: nothing to run is a pass
         return "pass", f"0 test(s) selected by -m {marker!r}"
     counts: dict[str, int] = {}
+    node_ids: list[str] = []
     for line in out.splitlines():
         m = re.match(r"^(\S.*?\.py): (\d+)$", line.strip())
+        n_id = re.match(r"^(\S.*?\.py)::\S", line.strip())
         if m:
             f = m.group(1).replace("\\", "/")
             counts[f] = counts.get(f, 0) + int(m.group(2))
+        elif n_id:
+            f = n_id.group(1).replace("\\", "/")
+            counts[f] = counts.get(f, 0) + 1
+            node_ids.append(line.strip().replace("\\", "/"))
     if rc != 0 or not counts:
         return None
     if exclude_pats:
@@ -2528,13 +2602,20 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     elif temp_builds:
         env["PX2_TWIN_CACHE_DIR"] = os.path.join(cdir, "builds")
         os.makedirs(env["PX2_TWIN_CACHE_DIR"])
-    if env.get("PX2_TWIN_CACHE_DIR") and bpats and any(matches_any(bpats, f) for f in counts):
+    t_claims = time.time()
+    need_pw, pw_why = (prewarm_needed(settings, cwd, [f for f in counts if matches_any(bpats, f)], node_ids)
+                       if env.get("PX2_TWIN_CACHE_DIR") and bpats and any(matches_any(bpats, f) for f in counts)
+                       else (False, ""))
+    if need_pw:
         # The pre-warm has its own budget (suite_prewarm_timeout_s) and does not eat the suite's: the deadline moves
         # by the time it took, so a cold build (about 1100 s per build at full load) cannot time the suite out.
-        pw, pw_s, pw_what = prewarm_builds(settings, cwd, env, time.time() + float(settings.get("suite_prewarm_timeout_s") or 2400))
+        pw, pw_s, pw_what = prewarm_builds(settings, cwd, env, time.time() + float(settings.get("suite_prewarm_timeout_s") or 2400),
+                                           low_priority=low_priority, abort=abort)
         deadline += pw_s
         if pw != "skipped":
             say(f"twin pre-warm {pw} in {pw_s:.0f} s ({pw_what}); running the shards")
+    elif pw_why:
+        say(f"twin pre-warm skipped: {pw_why}")
     results: list[tuple[str, float, str]] = [("stopped", 0.0, "")] * len(shards)
 
     def one(i: int) -> None:
@@ -2543,8 +2624,8 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
                                    f"--junitxml={os.path.join(xdir, f'shard{i}.xml')}", *shards[i]], cwd,
                                   max(deadline - time.time(), 1), env, extend=progress_watch(
                                       settings, f"suite shard {i + 1}/{len(shards)} in {os.path.basename(os.path.normpath(cwd))}",
-                                      cwd, shards[i]))
-        results[i] = (fl if fl != "ok" else ("pass" if rc_i == 0 or (marker and rc_i == 5) else "fail"),
+                                      cwd, shards[i]), low_priority=low_priority, abort=abort)
+        results[i] =(fl if fl != "ok" else ("pass" if rc_i == 0 or (marker and rc_i == 5) else "fail"),
                       time.time() - ts, o + e)
 
     workers = [threading.Thread(target=one, args=(i,), daemon=True) for i in range(len(shards))]
@@ -2572,7 +2653,7 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
                 rc_r, o_r, e_r, fl_r = run_proc([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", *mk, *orig_bad],
                                                 cwd, rem, env, extend=progress_watch(
                                                     settings, f"browser flake retry in {os.path.basename(os.path.normpath(cwd))}",
-                                                    cwd, orig_bad))
+                                                    cwd, orig_bad), low_priority=low_priority, abort=abort)
                 if fl_r == "ok" and rc_r == 0:
                     res = "pass"
                     bad_files = []
@@ -2586,6 +2667,16 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
                     break
     if cdir:
         shutil.rmtree(cdir, ignore_errors=True)     # a temp folder this function made: nothing of the project
+    if bdir and res == "stopped" and abort is not None and abort.is_set():
+        # Given way to a merge (background chunk): its killed shards may leave the ".claim" files of builds they were
+        # computing in the shared cache, which the next reader would wait 300 s on. Only claims made since this run's
+        # shards started; another process's claim of that time is only recomputed (atomic writes), never corrupted.
+        for c in glob.glob(os.path.join(bdir, "*.claim")):
+            try:
+                if os.path.getmtime(c) >= t_claims - 1:
+                    os.remove(c)
+            except OSError:
+                pass
     if bdir:
         prune_build_cache(bdir, int(settings.get("suite_build_cache_max") or 20))
     if failed_files is not None:
@@ -2950,24 +3041,48 @@ def targeted_pass_record(wt: str, tests: str, cad: str = "") -> dict:
             "cad": cad, "t": now_iso()}
 
 
-def same_base_targeted(settings: dict, ts: dict, tests: str, before: str) -> str:
+def same_base_targeted(settings: dict, ts: dict, tests: str, before: str, cwd: str = "") -> str:
     """The log line when a task's targeted tests need not run again at merge, else "". Only when the builder's last
     targeted run passed (load-sensitive retries included: run_targeted calls those a pass) on the branch's present
     tip, with every test of `tests` in it, its merge base with main was main's present HEAD, and the merge worktree
     sits on that same HEAD (no task under this one), and Gabriel's CAD folder is as it was at that run (same
-    `cad_fingerprint`; a record without one never skips): the merge commit's tree is then the tree that passed."""
+    `cad_fingerprint`; a record without one never skips): the merge commit's tree is then the tree that passed.
+    With `merge_skip_closure_targeted` (audit 12-21: the rule above fired 0 times in the run, main always moves),
+    main may have moved since that merge base when every other condition holds, the old base is an ancestor of
+    main, and main_delta_reaches finds nothing main changed since then that can reach those tests: the merged tree
+    then differs from the tree that passed only in files those tests cannot run or read. `cwd`: the merged tree
+    (the merge worktree, after the merge commit)."""
     rec = ts.get("targeted_pass") or {}
     if not settings.get("merge_skip_same_base_targeted") or not rec.get("tip") or not rec.get("base"):
         return ""
     main_head = git_out(MAIN, "rev-parse", "main")[1].strip()
     tip = git_out(MAIN, "rev-parse", ts["branch"])[1].strip()
-    if not (rec["base"] == main_head == before.strip() and tip == rec["tip"]):
+    if not (main_head == before.strip() and tip == rec["tip"]):
         return ""
     if not set((tests or "").split()) <= set(str(rec.get("tests") or "").split()):
         return ""
     if rec.get("cad") is None or rec["cad"] != cad_fingerprint(settings):
         return ""
-    return f"targeted tests in merge: skipped, passed in {rec.get('wt') or '?'} on main {main_head[:8]} (unchanged)"
+    if rec["base"] == main_head:
+        return f"targeted tests in merge: skipped, passed in {rec.get('wt') or '?'} on main {main_head[:8]} (unchanged)"
+    if not settings.get("merge_skip_closure_targeted"):
+        return ""
+    if git_out(MAIN, "merge-base", "--is-ancestor", rec["base"], main_head)[0] != 0:
+        return ""
+    rc, out = git_out(MAIN, "diff", "--name-status", "--no-renames", rec["base"], main_head)
+    if rc != 0:
+        return ""
+    rows = [(b[0][:1], b[-1]) for b in (ln.split("\t") for ln in out.splitlines()) if len(b) >= 2]
+    try:
+        reach = main_delta_reaches(cwd or MERGE_WT, rows, tests, settings, affected_merge_tests, _resolve_import_targets)
+    except Exception as exc:        # anything unforeseen: the tests run, as before
+        reach = f"the check failed ({exc!r})"
+    if reach:
+        say(f"targeted tests in merge: run again, main moved since the pass in {rec.get('wt') or '?'} "
+            f"({len(rows)} file(s) since {rec['base'][:8]}): {reach}")
+        return ""
+    return (f"targeted tests in merge: skipped, passed in {rec.get('wt') or '?'} on main {rec['base'][:8]}; "
+            f"main's {len(rows)} changed file(s) since (main {main_head[:8]}) reach none of its tests' code or reads")
 
 
 def protected_touched(settings: dict, branch: str) -> list[str]:
@@ -3156,8 +3271,10 @@ def light_merge_tests(cwd: str, tasks: list[dict], paths: list[str]) -> list[str
 
 
 def browser_needed(settings: dict, paths: list[str]) -> bool:
-    """True when any changed path can affect the 3D viewer / browser self-tests."""
-    pats = pattern_list(settings.get("browser_trigger_paths")) + pattern_list(settings.get("browser_test_paths"))
+    """True when any changed path can affect the 3D viewer / browser self-tests (smoke_trigger_paths included: the
+    toy, px2_twin/toy/**, feeds the Play tests; before 12-21 a toy-only branch had its browser files gated out)."""
+    pats = (pattern_list(settings.get("browser_trigger_paths")) + pattern_list(settings.get("browser_test_paths"))
+            + (pattern_list(settings.get("smoke_trigger_paths")) if settings.get("merge_smoke_marker") else []))
     return bool(pats) and any(matches_any(pats, p) for p in paths)
 
 
@@ -3395,6 +3512,33 @@ def merge_not_judged(settings: dict, st: dict, tid: str, res: str, tail: str) ->
                 retry_after=time.time() + settings["merge_retry_wait_s"], rework_notes=f"test {res} at merge")
 
 
+def cad_stale_problems(settings: dict, cwd: str, paths: list[str]) -> list[str]:
+    """Why a branch changing `paths` must not merge because of its CAD sources (audit 12-21, P-H:
+    px2_twin.cad_stale.merge_problems run in the merged tree `cwd`), or []. Nothing when the tree has no
+    merge_problems yet, or the check itself fails (logged: a broken check never blocks a merge on its own). A
+    "CAD folder not found" line alone is logged, not a refusal: the work is not at fault, sending it back would loop."""
+    mod = os.path.join(cwd, "px2_twin", "cad_stale.py")
+    try:
+        if not paths or "def merge_problems" not in open(mod, encoding="utf-8", errors="replace").read():
+            return []
+    except OSError:
+        return []
+    rc, out, err, flag = run_proc([settings["python"], "-c", CAD_STALE_SCRIPT, json.dumps(paths),
+                                   str(settings.get("cad_dir") or "")], cwd, 300, compute_env(settings))
+    m = re.search(r"^CADSTALE (.+)$", out, re.M)
+    try:
+        lines = [str(x) for x in json.loads(m.group(1))] if (m and flag == "ok") else None
+    except ValueError:
+        lines = None
+    if lines is None:
+        say(f"cad_stale check at merge did not answer ({flag}, rc {rc}): not applied. {(err or out).strip()[-300:]}")
+        return []
+    if lines and all(ln.startswith("cad_stale: CAD folder") for ln in lines):
+        say(lines[0])
+        return []
+    return lines
+
+
 def train_join(settings: dict, st: dict, task: dict, alone: bool) -> str:
     """Add one task's branch to what is in the merge worktree: merge commit, its targeted tests, its audit and
     facts files. Returns "in" (its commits are on HEAD), "settled" (it got its verdict and is out) or "later"
@@ -3436,13 +3580,28 @@ def train_join(settings: dict, st: dict, task: dict, alone: bool) -> str:
                         rework_notes="Merge conflict with main in:\n" + files + "\nRun `git merge main` on your branch, "
                         "resolve keeping both sides' intent, rerun the targeted tests, commit.")
         return "settled"
-    skip_line = same_base_targeted(settings, ts, task.get("tests", ""), before) if alone else ""
+    stale = cad_stale_problems(settings, MERGE_WT, [p for _, p in branch_changes(branch)])
+    if stale:       # the branch's own files: judged whatever is under it in the train
+        git_out(MERGE_WT, "checkout", "-f", "--detach", before)
+        why_s = "CAD sources of files this branch changes are not current (px2_twin/cad_stale.py merge_problems):\n" \
+                + "\n".join(stale[:20])
+        if int(ts.get("cad_stale_fails") or 0) + 1 > 2:     # bounded, like conflicts: the third time it is a human's
+            park(st, tid, f"{tid}: not merged, CAD sources not current, three times (audit pass kept)", why_s,
+                 park_from="merge_queue")
+        else:
+            update_task(st, tid, status="rework", audited=False, audits=max(ts["audits"] - 1, 0),
+                        audit_text="", audit_verdict="", cad_stale_fails=int(ts.get("cad_stale_fails") or 0) + 1,
+                        rework_notes="Not merged: " + why_s)
+        return "settled"
+    skip_line = same_base_targeted(settings, ts, task.get("tests", ""), before, MERGE_WT) if alone else ""
     if skip_line:
         say(skip_line)
         TARGETED_SKIPPED.add(tid)
         res, tail = "pass", skip_line
     else:
-        res, _, tail = run_targeted(settings, MERGE_WT, task.get("tests", ""), settings["targeted_timeout_s"])
+        night = str(settings.get("nightly_marker") or "")
+        res, _, tail = run_targeted(settings, MERGE_WT, task.get("tests", ""), settings["targeted_timeout_s"],
+                                    marker=f"not {night}" if night else "")
     if res != "pass":
         if not alone:
             say(f"merge train: {tid}'s targeted tests ({res}) on top of the tasks ahead of it; it waits for the next train")
@@ -3515,7 +3674,8 @@ def write_main_red(st: dict) -> None:
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(f"# Main is red ({now_iso()})\n\nThese test files fail on main on their own, most likely a slow test "
                      "that the quick merge runs (merge_quick_marker) left out:\n\n"
-                     + "".join(f"- {f}\n" for f in red) + since
+                     + "".join(f"- {f}" + (f" (red right after the merge of {(st.get('main_red_by') or {})[f]})"
+                                           if f in (st.get("main_red_by") or {}) else "") + "\n" for f in red) + since
                      + "\nFind the merge that broke it (`git log` on main, the run log) and fix it on a task branch. The "
                      "background full suite clears a file from this list once it passes on main again (or delete this "
                      "file and `main_red` in state.json by hand).\n")
@@ -3528,10 +3688,12 @@ def clear_main_red(st: dict, files: list[str], sha: str) -> None:
     with STATE_LOCK:
         st["main_red"] = [f for f in (st.get("main_red") or []) if f not in files]
         st["main_red_at"] = {f: s for f, s in (st.get("main_red_at") or {}).items() if f in st["main_red"]}
+        st["main_red_by"] = {f: s for f, s in (st.get("main_red_by") or {}).items() if f in st["main_red"]}
         if not st["main_red"]:
             st.pop("main_red", None)
             st.pop("main_red_sha", None)
             st.pop("main_red_at", None)
+            st.pop("main_red_by", None)
         save_state_unlocked(st)
     say(f"background full suite: {', '.join(files)} green again on main {sha[:10]}"
         + ("" if st.get("main_red") else "; MAIN_RED.md removed"))
@@ -3579,10 +3741,141 @@ def tests_busy() -> bool:
     return bool(want or waiting or MERGE_NOW or TEST_LOCK.locked())
 
 
+def bg_should_yield() -> bool:
+    """A background chunk holding TEST_LOCK gives way now: a merge waits or runs (it needs TEST_LOCK for its runs),
+    or a test run waits for TEST_LOCK itself. A small targeted run that waits only for TARGETED_LOCK does not count."""
+    with TEST_WANT_LOCK:
+        want = TEST_LOCK_WANT[0]
+    with MERGE_WAIT_LOCK:
+        waiting = bool(MERGE_WAIT)
+    return bool(want or waiting or MERGE_NOW)
+
+
+def bg_watch(pred) -> tuple[threading.Event, threading.Event]:
+    """(abort, done): `abort` is set as soon as pred() turns true (checked every second) until `done` is set. The
+    background suite passes `abort` to run_tests: the run stops to give way."""
+    abort, done = threading.Event(), threading.Event()
+
+    def watch() -> None:
+        while not done.wait(1.0):
+            if pred():
+                return abort.set()
+    threading.Thread(target=watch, daemon=True, name="bg-yield").start()
+    return abort, done
+
+
+def pc_idle(st: dict) -> bool:
+    """Nothing else is working on the PC as far as the run knows: no builder or auditor session, no merge, no test
+    run holding or waiting for a test lock. Where the nightly-only tests (timing, perf) may run."""
+    with STATE_LOCK:
+        busy = any(t.get("status") in RUNNING for t in (st.get("tasks") or {}).values())
+    return not (busy or bg_should_yield() or TARGETED_LOCK.locked())
+
+
+def queue_post_merge(settings: dict, st: dict, sha: str, ids: list[str], files: list[str], smoke_on: bool) -> None:
+    """After a merge whose quick run left tests out: those tests of its affected files go on the background queue
+    (st["post_merge"]), to run on that very commit before any full-suite chunk, so a red is tied to this merge
+    (audit 12-21, a02 F3). The nightly-only tests wait for the night; the smoke tests that ran at merge run again here
+    (a few hundred seconds, in the background: simpler than deselecting node ids)."""
+    quick = str(settings.get("merge_quick_marker") or "")
+    if not quick or not files:
+        return
+    marker = f"not ({quick})"
+    night = str(settings.get("nightly_marker") or "")
+    if night:
+        marker += f" and not {night}"
+    cap = max(int(settings.get("post_merge_max_jobs") or 8), 1)
+    with STATE_LOCK:
+        jobs = list(st.get("post_merge") or []) + [{"sha": sha, "ids": list(ids), "files": list(files),
+                                                     "marker": marker, "t": now_iso()}]
+        dropped = jobs[:-cap] if len(jobs) > cap else []
+        st["post_merge"] = jobs[-cap:]
+        save_state_unlocked(st)
+    say(f"post-merge slow tests of {', '.join(ids)} queued: {len(files)} file(s) on {sha[:10]}, -m {marker!r}")
+    for j in dropped:
+        say(f"post-merge slow tests of {', '.join(j['ids'])} dropped (more than {cap} waiting): left to the full cycle")
+
+
+def bg_run_recheck(settings: dict, only: list[str] | None, marker: str, abort: threading.Event,
+                   low: bool) -> tuple[str, list[str], list[str]]:
+    """A background run in FULL_WT (TEST_LOCK held) of the files `only` (None: every test the marker selects); the
+    failing files run once more alone (a test timed out by load passes there). Returns (result, files failing twice,
+    files that passed alone); result "yield" when it stopped to give way (`abort` set, no STOP_NOW)."""
+    to, failed, again = settings.get("suite_timeout_s", 2400), [], []
+    res, _, _ = run_tests(settings, FULL_WT, None, to, failed, only_files=only, marker=marker, lock_held=True,
+                          abort=abort, low_priority=low)
+    bad = [f for f in failed if only is None or f in only] or list(only or [])
+    if res == "fail" and bad:
+        r2, _, _ = run_tests(settings, FULL_WT, None, to, again, only_files=bad, marker=marker, lock_held=True,
+                             abort=abort, low_priority=low)
+        if r2 != "stopped":
+            still = [f for f in bad if f in again] if r2 == "fail" else []
+            return res, still, [f for f in bad if f not in still]
+        res = r2
+    return ("yield" if res == "stopped" and abort.is_set() and not os.path.exists(STOP_NOW) else res), [], []
+
+
+def heavy_running(st: dict) -> bool:
+    """A task of mem_class heavy (QUEUE.json; mem_gate) has a session running: the background suite pauses."""
+    with STATE_LOCK:
+        ids = {k for k, t in (st.get("tasks") or {}).items() if t.get("status") in RUNNING}
+    try:
+        with open(QUEUE_PATH, encoding="utf-8") as fh:
+            tasks = json.load(fh).get("tasks") or [] if ids else []
+    except (OSError, ValueError, AttributeError):
+        return False
+    return any(t.get("id") in ids and str(t.get("mem_class") or "") in ("heavy", "h") for t in tasks)
+
+
+def post_merge_step(settings: dict, st: dict, abort: threading.Event, low: bool) -> str:
+    """One chunk of the oldest post-merge job, on its own commit, in FULL_WT (TEST_LOCK held by the caller). A file
+    that fails, and fails again alone, marks main red with the merge named (st["main_red_by"]). Returns ran / yield /
+    stopped."""
+    with STATE_LOCK:
+        jobs = [dict(j) for j in (st.get("post_merge") or [])]
+    job, who, sha = jobs[0], ", ".join(jobs[0]["ids"]), jobs[0]["sha"]
+    git_out(FULL_WT, "checkout", "-f", "--detach", sha)
+    red = set(st.get("main_red") or [])     # already red: an older merge's doing, the cycle re-checks those
+    todo = [f for f in job["files"] if f not in red and os.path.isfile(os.path.join(FULL_WT, *f.split("/")))]
+    chunk = budget_chunk(todo, load_suite_times(), float(settings.get("full_bg_chunk_s") or 480))
+    res = "pass"
+    if chunk:
+        BG_FULL.update(sha=sha[:10], files=len(chunk), left=len(todo), of=len(job["files"]), since=now_iso(),
+                       post_merge=job["ids"])
+        res, still, flaky = bg_run_recheck(settings, chunk, job["marker"], abort, low)
+        if res in ("yield", "stopped"):
+            return res
+        if flaky:
+            say(f"post-merge slow tests of {who}: {', '.join(flaky)} failed in a chunk and passed alone (load-sensitive)")
+        if still:
+            with STATE_LOCK:
+                st["main_red_by"] = dict(st.get("main_red_by") or {}, **{f: f"{who} ({sha[:10]})" for f in still})
+            say(f"MAIN IS RED right after the merge of {who}: slow tests of {', '.join(still)} fail on {sha[:10]} "
+                "(and again alone); they did not run in its quick merge")
+            note_main_red(st, still, [], sha)
+        if res not in ("pass", "fail"):
+            job["tries"] = int(job.get("tries") or 0) + 1
+            if job["tries"] < 2:
+                say(f"post-merge slow tests of {who}: a chunk ended '{res}'; tried again later")
+                with STATE_LOCK:
+                    st["post_merge"] = [job] + jobs[1:]
+                    save_state_unlocked(st)
+                return "ran"
+            say(f"post-merge slow tests of {who}: a chunk ended '{res}' twice; left to the full cycle: {', '.join(chunk)}")
+    job.pop("tries", None)
+    job["files"] = [f for f in todo if f not in chunk]
+    with STATE_LOCK:
+        st["post_merge"] = ([job] if job["files"] else []) + jobs[1:]
+        save_state_unlocked(st)
+    if not job["files"]:
+        say(f"post-merge slow tests of {who} on {sha[:10]}: done" + ("" if res in ("pass", "fail") else f" ({res})"))
+    return "ran"
+
+
 def bg_full_pending(st: dict) -> bool:
     """The background full suite has work: a cycle under way, or main moved since the last cycle (or green full run)."""
     cyc = st.get("full_bg") or {}
-    if cyc.get("todo"):
+    if cyc.get("todo") or cyc.get("night_todo") or st.get("post_merge"):
         return True
     sha = main_sha()
     return bool(sha) and sha not in (cyc.get("last_sha"), st.get("green_sha"))
@@ -3605,9 +3898,20 @@ def bg_full_step(settings: dict, st: dict) -> str:
     """One chunk of the background full suite on main, in FULL_WT, holding TEST_LOCK (taken only when nobody waits
     for tests). A cycle collects every test file at the main of its start, longest first (the slow files quick merges
     skip come early), and runs them a chunk at a time on the main of the moment; a failing file is run again alone
-    (a test timed out by load passes there) and, red again, marks main red. Returns busy / idle / ran / stopped."""
-    if tests_busy() or not TEST_LOCK.acquire(blocking=False):
+    (a test timed out by load passes there) and, red again, marks main red. Returns busy / idle / ran / stopped.
+    Audit 12-21: post-merge jobs (queue_post_merge) come first; a new cycle starts once a day with
+    `full_bg_nightly_at`; with `nightly_marker` the chunks leave the nightly-only tests out and the cycle ends with
+    them in one process at normal priority with PX2_RUN_NIGHTLY=1, only while pc_idle (Gabriel 12-21: test_perf and
+    test_toy_perf on an idle PC or at night; the 1.15 limit unchanged); chunks run at BELOW_NORMAL
+    (`full_bg_low_priority`), pause while a heavy task runs, and give way at once to a merge or a TEST_LOCK waiter
+    (`bg_yield_to_tests`): the run is killed and its files stay on the queue ("busy")."""
+    if tests_busy() or heavy_running(st) or not TEST_LOCK.acquire(blocking=False):
         return "busy"
+    yield_on = bool(settings.get("bg_yield_to_tests", True))
+    cond = [lambda: (yield_on and bg_should_yield()) or heavy_running(st)]
+    abort, done = bg_watch(lambda: cond[0]())
+    low = bool(settings.get("full_bg_low_priority", True))
+    night = str(settings.get("nightly_marker") or "")
     try:
         if not os.path.isdir(FULL_WT):
             rc, out = git_out(MAIN, "worktree", "add", "--detach", FULL_WT, "main")
@@ -3623,8 +3927,16 @@ def bg_full_step(settings: dict, st: dict) -> str:
         due = [f for f in (st.get("main_red") or []) if at.get(f) != sha]
         if cyc.get("todo") and due:     # main moved since they were judged: the red files first (a new cycle starts with them)
             return bg_red_recheck(settings, st, sha, due)
-        if not cyc.get("todo"):
+        if st.get("post_merge"):        # the newest merges' slow tests, each on its own commit, before any cycle chunk
+            r = post_merge_step(settings, st, abort, low)
+            if r == "yield":
+                say("post-merge slow tests: gave way to a merge or a test run; the chunk goes back on the queue")
+                return "busy"
+            return r
+        if not cyc.get("todo") and not cyc.get("night_todo"):
             if sha in (cyc.get("last_sha"), st.get("green_sha")):
+                return "idle"
+            if not nightly_due(settings, cyc):      # one cycle a day (full_bg_nightly_at)
                 return "idle"
             files = collect_test_files(settings, FULL_WT)
             if files is None:
@@ -3639,52 +3951,55 @@ def bg_full_step(settings: dict, st: dict) -> str:
             cyc = {"sha0": sha, "started": now_iso(), "t0": time.time(), "n": len(files), "todo": files, "red": [],
                    "flaky": [], "last_sha": cyc.get("last_sha", ""), "chunks": 0}
             say(f"background full suite: {len(files)} test files of main {sha[:10]}, a chunk at a time between merges")
-        budget, chunk, tot = float(settings.get("full_bg_chunk_s") or 480), [], 0.0
-        for f in cyc["todo"]:
-            t = times.get(f, 30.0)
-            if chunk and tot + t > budget:
-                break
-            chunk.append(f)
-            tot += t
-        here = [f for f in chunk if os.path.isfile(os.path.join(FULL_WT, *f.split("/")))]
-        BG_FULL.update(sha=sha[:10], files=len(here), left=len(cyc["todo"]), of=cyc["n"], since=now_iso())
-        failed: list[str] = []
-        res, secs, tail = ("pass", 0.0, "") if not here else run_tests(
-            settings, FULL_WT, None, settings["suite_timeout_s"], failed, only_files=here, lock_held=True)
+        rs, mk = settings, (f"not {night}" if night else "")
+        if cyc.get("night_todo"):       # the nightly-only tests, the cycle's last run
+            if not pc_idle(st):
+                return "busy"
+            cond[0] = lambda: not pc_idle(st)
+            chunk, here, mk = [], None, night
+            rs, low = dict(settings, suite_shards=1, suite_shards_max=0, _run_nightly=True), False
+        else:
+            chunk = budget_chunk(cyc["todo"], times, float(settings.get("full_bg_chunk_s") or 480))
+            here = [f for f in chunk if os.path.isfile(os.path.join(FULL_WT, *f.split("/")))]
+        what = f"nightly-only tests (-m {night})" if here is None else "a chunk"
+        BG_FULL.update(sha=sha[:10], files=len(here or []), left=len(cyc["todo"]), of=cyc["n"], since=now_iso())
+        t_run = time.time()
+        res, still, flaky = ("pass", [], []) if here == [] else bg_run_recheck(rs, here, mk, abort, low)
+        if res == "yield":
+            say(f"background full suite: {what} gave way to a merge, a test run or a session after "
+                f"{time.time() - t_run:.0f} s; it stays on the queue")
+            return "busy"
         if res == "stopped":
             return "stopped"
-        still: list[str] = []
-        if res == "fail":
-            bad = [f for f in (failed or here) if f in here]
-            again: list[str] = []
-            r2, _, _ = run_tests(settings, FULL_WT, None, settings["suite_timeout_s"], again, only_files=bad, lock_held=True)
-            if r2 == "stopped":
-                return "stopped"
-            still = [f for f in bad if f in again] if r2 == "fail" else []
-            flaky = [f for f in bad if f not in still]
-            if flaky:
-                say(f"background full suite: {', '.join(flaky)} failed in a chunk and passed alone (load-sensitive, not red)")
-                cyc["flaky"] = sorted(set(cyc["flaky"]) | set(flaky))
-            if still:
-                cyc["red"] = sorted(set(cyc["red"]) | set(still))
-                note_main_red(st, still, [], sha)
-        elif res != "pass":
+        if flaky:
+            say(f"background full suite: {', '.join(flaky)} failed in {what} and passed alone (load-sensitive, not red)")
+            cyc["flaky"] = sorted(set(cyc["flaky"]) | set(flaky))
+        still = still or (["(nightly-only tests)"] if res == "fail" and not flaky else [])
+        if still:
+            cyc["red"] = sorted(set(cyc["red"]) | set(still))
+            if [f for f in still if not f.startswith("(")]:
+                note_main_red(st, [f for f in still if not f.startswith("(")], [], sha)
+        if res not in ("pass", "fail"):
             cyc["tries"] = cyc.get("tries", 0) + 1
             if cyc["tries"] < 2:
-                say(f"background full suite: a chunk ended '{res}' ({', '.join(here[:3])}{' ...' if len(here) > 3 else ''}); tried again later")
+                say(f"background full suite: {what} ended '{res}' ({', '.join(chunk[:3])}{' ...' if len(chunk) > 3 else ''}); tried again later")
                 with STATE_LOCK:
                     st["full_bg"] = cyc
                     save_state_unlocked(st)
                 return "ran"
-            say(f"background full suite: a chunk ended '{res}' twice; its files are left out of this cycle: {', '.join(here)}")
-            cyc["red"] = sorted(set(cyc["red"]) | {f"{f} ({res})" for f in here})
+            say(f"background full suite: {what} ended '{res}' twice; left out of this cycle: {', '.join(chunk) or what}")
+            cyc["red"] = sorted(set(cyc["red"]) | ({f"{f} ({res})" for f in chunk} or {f"{what} ({res})"}))
         cyc.pop("tries", None)
-        back = [f for f in (st.get("main_red") or []) if f in here and f not in still and res in ("pass", "fail")]
+        back = [f for f in (st.get("main_red") or []) if f in (here or []) and f not in still and res in ("pass", "fail")]
         if back:
             clear_main_red(st, back, sha)
         cyc["todo"] = [f for f in cyc["todo"] if f not in chunk]
         cyc["chunks"] = cyc.get("chunks", 0) + 1
-        if not cyc["todo"]:
+        cyc["night_todo"] = bool(night) and not cyc["todo"] and here is not None
+        if cyc["night_todo"]:
+            say(f"background full suite: every chunk of main {cyc['sha0'][:10]} ran; the nightly-only tests (-m {night}) "
+                "run next, alone, once the PC is idle")
+        elif not cyc["todo"]:
             mins = (time.time() - float(cyc.get("t0") or time.time())) / 60
             cyc["last_sha"] = cyc["sha0"]
             with STATE_LOCK:
@@ -3701,6 +4016,7 @@ def bg_full_step(settings: dict, st: dict) -> str:
             save_state_unlocked(st)
         return "ran"
     finally:
+        done.set()
         BG_FULL.clear()
         TEST_LOCK.release()
 
@@ -3741,9 +4057,43 @@ def train_culprit(settings: dict, cars: list[tuple[dict, str]], failed_files: li
     return None
 
 
+def merge_smoke(settings: dict, st: dict, ids: list[str], sha: str, affected: list[str]) -> tuple[str, str, list[str]]:
+    """The browser smoke step of a merge whose quick run passed (audit 12-21, a02 F3: 15 of 21 red files of Run 3
+    were browser files no merge ran): the tests merge_smoke_ids picks, serially in the merge worktree, as targeted
+    tests (a failure is believed only after a run alone, targeted_retry_alone). A test that still fails is run on
+    main: failing there too, main is red (noted) and this train is not blamed for it. Returns (pass / fail / timeout /
+    stopped, the text for the card, the failing test files for the culprit search)."""
+    smoke, cap = merge_smoke_ids(settings, MERGE_WT, affected, TEST_TIMES)
+    if not smoke:
+        return "pass", "", []
+    mk = f"not {settings['nightly_marker']}" if settings.get("nightly_marker") else ""
+    head = f"browser smoke for {', '.join(ids)}: {len(smoke)} test(s), about {cap:.0f} s expected"
+    say(head + ": " + " ".join(smoke))
+    MERGE_NOW["phase"] = "browser smoke tests"
+    res, secs, tail = run_targeted(settings, MERGE_WT, " ".join(smoke), settings["suite_timeout_s"], marker=mk)
+    if res != "fail":
+        return res, f"{tail}\n{head}: {res} in {secs:.0f} s", []
+    bad = failed_ids(full_output(tail), smoke)
+    MERGE_NOW["phase"] = "checking whether main is already red (smoke)"
+    git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
+    here = [n for n in bad if os.path.isfile(os.path.join(MERGE_WT, *n.split("::", 1)[0].split("/")))]
+    r_main, _, t_main = run_tests(settings, MERGE_WT, " ".join(here), settings["suite_timeout_s"], marker=mk) \
+        if here else ("pass", 0.0, "")
+    git_out(MERGE_WT, "checkout", "-f", "--detach", sha)
+    on_main = failed_ids(full_output(t_main), here) if r_main == "fail" else []
+    if on_main:         # failing on main too: not this train's doing
+        note_main_red(st, sorted({n.split("::", 1)[0] for n in on_main}), ids)
+        bad = [n for n in bad if n not in on_main]
+        if not bad:
+            return "pass", "", []
+    return "fail", f"{tail}\nfailing with this train (not on main): {', '.join(bad)}\n{head}: fail in {secs:.0f} s", \
+        sorted({n.split("::", 1)[0] for n in bad})
+
+
 def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
     """One pass in the merge worktree for these waiting tasks (caller holds MERGE_LOCK). Returns the ids that got a
     verdict (done, rework, merge_retry, needs_human ...); the others keep waiting. The first task always gets one."""
+    settings = dict(settings, _browser_priority=True)
     if not os.path.isdir(MERGE_WT):
         rc, out = git_out(MAIN, "worktree", "add", "--detach", MERGE_WT, "main")
         if rc != 0:
@@ -3782,6 +4132,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
     quick = "" if need_full else str(settings.get("merge_quick_marker") or "")
     res, suite_s, tail, failed_files = "pass", 0.0, "", []
     light, affected_ran, browser_skipped, complete_full = False, False, False, False
+    smoke_on, post_files = False, []      # post_files: the affected files whose slow tests run right after the merge
     if need_full or affected_on:
         # Light merge: the train only adds docs and CAD paperwork, so the tests that read those replace the full suite.
         # Same verdicts as the full suite: a failure goes to rework (or, in a train, to the search for the culprit,
@@ -3789,6 +4140,8 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         changes = {t["id"]: branch_changes(st["tasks"][t["id"]]["branch"]) for t, _ in cars}
         light, why = light_merge_decision(light_paths_setting(settings), changes)
         paths = sorted({p for rows in changes.values() for _, p in rows})
+        if quick:       # - the nightly-only tests; the browser smoke tests after it for UI/twin/toy paths
+            quick, smoke_on = merge_quick_expr(settings, browser_needed(settings, paths))
         if not light and len(cars) == 1 and docs_only_paths(paths):
             light, why = True, f"docs only ({len(paths)} file(s): {', '.join(paths[:4])}{' ...' if len(paths) > 4 else ''})"
         if light:
@@ -3811,6 +4164,9 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
                     aff_why += f", {len(skip)} of them the task's own targeted files, already run in full"
             if tl_aff is not None:
                 affected_ran = True
+                post_files = list(tl_aff) if quick else []
+                if smoke_on:
+                    aff_why += ", then the browser smoke tests"
                 rem_full = max(int(settings["full_suite_every"]) - (st["merges_since_full"] + len(cars)), 0)
                 head = (f"affected merge of {', '.join(ids)}{f' (-m {quick!r})' if quick else ''}: {aff_why}; "
                         + ("full suite in the background" if bg_full else f"full suite in {rem_full} merge(s)"))
@@ -3845,6 +4201,11 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             failed_files[:] = [f for f in failed_files if f not in red]
             if not failed_files:
                 res, tail = "pass", f"{tail}\nevery failing file fails on main too ({', '.join(red)}): not this train's doing"
+    if res == "pass" and affected_ran and smoke_on:
+        s_res, s_tail, s_files = merge_smoke(settings, st, ids, sha, post_files)
+        if s_res != "pass":
+            res, what, tail = s_res, "browser smoke tests", f"{tail}\n{s_tail}"
+            failed_files[:] = s_files
     if res == "fail" and len(cars) == 1:
         merge_failed(st, ids[0], what, tail)
         return settled + ids
@@ -3888,6 +4249,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             if st.pop("main_red", None):        # a full run passed: main is green again
                 st.pop("main_red_sha", None)
                 st.pop("main_red_at", None)
+                st.pop("main_red_by", None)
                 try:
                     os.remove(os.path.join(STATE, "MAIN_RED.md"))
                 except OSError:
@@ -3896,6 +4258,8 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())
         save_state_unlocked(st)
     git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
+    if post_files and bg_full and settings.get("post_merge_slow"):
+        queue_post_merge(settings, st, sha, ids, post_files, smoke_on)
     start_merge_prewarm(settings, sha)      # background, low priority, one at a time: never waits here
     push(settings, "main", *(st["tasks"][k]["branch"] for k in ids))
     for (t, car_sha) in cars:
@@ -4632,6 +4996,9 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
         update_task(st, tid, targeted_pass={})
     if tres == "stopped":
         return update_task(st, tid, status="rework")
+    if tres == "queue_error":       # not the builder's to fix (TRIG-INSERT 12-21): a card for the coordinator
+        return park(st, tid, f"{tid}: its test list in QUEUE.json cannot run", tail,
+                    [f"Fix the tests of {tid} in QUEUE.json, then: run2.py unblock {tid}"], park_from=prev)
     if tres != "pass":
         note = f"Targeted tests {tres} before audit:\n{tail}"
         return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes=note,

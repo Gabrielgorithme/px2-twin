@@ -1,64 +1,65 @@
-# FASTMERGE 2 (`coord/fastmerge2`)
+# Merge flow and background suite (run2.py)
 
-Fast, practical merge pipeline for PX2 Run 2 without letting obvious breakages or stale caches slip onto `main`.
+Rewritten 2026-12-21 (Run 3 audit, package P-B; evidence `scratch/audit_next_run/a02_merge_tests`, `a08_twin`,
+`a09_compute`). Target: audit end to main in a median of 10 min and a p90 under 30 min without holds (Run 3: 38 / 171);
+main red under 10 % of the time (Run 3: 54 %). The history of FASTMERGE 2 (affected tests, light merges, sharding,
+build cache) is in git; its switches still work. The pure parts (closure rule, pre-warm need, smoke list, queue
+errors) live in `run2/mergegate.py`, unit-tested by selftest B01-B10.
 
-## 1. What changed (Options A + B + C-build-cache + D + E)
+## Before the audit
+A targeted run whose pytest exits 4 naming a path not found, or 5 (nothing collected), is a queue error: no second
+run, no rework, a card naming the path (`pytest_queue_error`). An auditor's own minor fix: `auditor_fix_check` (P-C).
+The merge train's test runs set `PX2_BROWSER_PRIORITY=1` (first at the browser lock).
 
-| Area | Change | Files |
+## A merge, step by step
+
+1. `git merge --no-ff` of the branch in `wt2/merge`; protected paths and conflicts as before.
+2. **CAD sources** (`cad_stale_problems`): `px2_twin.cad_stale.merge_problems(paths)` in the merged tree; lines back
+   = rework (park the third time). Skipped while the tree has no such function or the check fails to answer; a lone
+   "CAD folder not found" line is logged only.
+3. **Targeted tests again, or not** (`same_base_targeted`). Skipped when the builder's last pass was on this tip, the
+   CAD fingerprint is unchanged, the task is alone, and either main has not moved, or (`merge_skip_closure_targeted`)
+   `main_delta_reaches` finds nothing main changed since that pass that can reach those tests. Otherwise they run,
+   with `-m "not <nightly_marker>"`.
+4. **Quick run**: affected files with `-m "(not slow) and not nightly"` (`merge_quick_expr`).
+5. **Browser smoke** (`merge_smoke`, when `merge_smoke_marker` is set and a path matches `browser_trigger_paths` or
+   `smoke_trigger_paths`, the toy included): the affected entries of `tests/smoke_browser_tests.txt`, in its order,
+   up to `merge_smoke_cap_s` (600 s) of expected time, serially. A failure only of `tests/load_sensitive_tests.txt`
+   tests that passes alone is logged, not counted; a test that also fails on main marks main red and is not blamed.
+6. Fast-forward main. Then, in the background: the twin pre-warm of main (and its toy packs, `toy_bake --all`), and
+   a **post-merge job**: the tests the quick run left out (`-m "not (not slow) and not nightly"`) of the same
+   affected files, on that very commit. A file red there (and red again alone) marks main red with the merge named
+   in `MAIN_RED.md` (`main_red_by`): no bisect.
+
+## When each skip is safe (and what is tested on its unsafe side)
+
+| Skip | Safe because | Never fires when (selftest) |
 |---|---|---|
-| **A1. Restore sharding** | Lowered commit budget from 6.0 GB reserve / 2.0 GB per shard to **4.0 GB reserve / 1.2 GB per shard** (matching `mem_guard.py` and observed ~1.0 GB/shard). Keeps **2–4 shards** running instead of collapsing to 1 shard at 7.4–8.0 GB free commit. | `run2/QUEUE.json` |
-| **A2. Fix `suite_twin_cache` bug** | Fixed `node_cache.shareable()` to detect class-level `Sim.run` replacement (the bug that broke `test_trig14.py`), plus `PATCH_WORDS` support for `docs/` study helpers. Re-enabled `suite_twin_cache: true`. | `px2_twin/core/node_cache.py`, `tests/test_node_cache.py`, `run2/QUEUE.json` |
-| **A3. Parallel targeted tests** | Added `TARGETED_LOCK` so small non-browser targeted test runs (≤5 `.py` files, free commit ≥ 5.0 GB) no longer stall 40–86 min behind a merge suite holding `TEST_LOCK`. | `run2/run2.py`, `run2/QUEUE.json` |
-| **B. Broader light merge** | Expanded `light_merge_paths` to `docs/**`, `new:data/fe_fields/**`, and `new:data/cad_exports/**`, plus `data/cad_exports/**` readers in `LIGHT_MERGE_READERS`. | `run2/run2.py`, `run2/QUEUE.json` |
-| **C. Persistent build cache** | Added `_code_fingerprint()` (SHA-256 of `px2_twin/{core,twin,sims,effort}/**/*.py`) to `build.py:cache_key()` and PID-safe atomic writes + claim release on error. `run2.py` persists `PX2_TWIN_CACHE_DIR` in `run2_state/twin_build_cache` across merges (pruned to 20 newest JSON files). | `px2_twin/twin/build.py`, `run2/run2.py`, `tests/test_build_cache_key.py`, `run2/QUEUE.json` |
-| **D. Affected-tests merge + periodic full suite** | `affected_merge_tests()` builds an AST reverse-import graph + dynamic folder rules + filename scan to run only impacted test files at merge (`merge_affected_only: true`, `tier3_always_full: false`). Core infrastructure (`conftest.py`, `pyproject.toml`, `engine.py`, `registry.py`, `schema.py`, `paths.py`, `data/presets/**`, edited snapshots) falls back to the full suite. Every `full_suite_every: 5` non-light merges runs the complete full suite and updates `green_sha`. Partial runs pass `prune=False` to `record_suite_times()` so `suite_durations.json` keeps timings for skipped files. | `run2/run2.py`, `run2/QUEUE.json` |
-| **E. Browser gate, single shard & flake retry** | `browser_gate: true` skips `px2_twin/web/3d/**` unless UI/API/twin/effort/`cycle*` files changed (still runs on every 5th-merge full suite). `suite_browser_one_shard: true` keeps all `web/3d` files on one shard (one `uvicorn` server, serial Edge). `browser_flake_retries: 1` retries once serially if only `web/3d` files failed with a known load-timeout marker (`"did not run"`, `"viewer failed to load"`, `"TimeoutExpired"`, `"timed out"`). | `run2/run2.py`, `run2/QUEUE.json` |
+| Targeted re-run, main moved (B01, B02) | The merged tree differs from the tree that passed only in main's changes since, and none of them can be run or read by those tests | A changed .py in the import closure (imports; bare names via `sys.path`, by stem; `.py` paths and module names in string constants; the sim registry's `sims/*/sim.py`); any px2_twin/tools .py when the closure imports a computed name (registry, latch generators: so twin-engine tests rarely skip); a conftest; a path outside px2_twin, tools, tests, docs, data; core files or presets; a file `affected_merge_tests` selects; a deleted module the code names; a changed file whose name, stem or folder name is in a string constant of the closure, or under a top folder it walks recursively; a missing targeted file; a file that does not parse |
+| Pre-warm (B03) | Advisory only: a browser test builds the twin itself if needed | A selected test requests `twin_server` (arguments, fixtures that need it, `usefixtures`, `getfixturevalue`, autouse, `pytestmark`); a test not found by name; a file that does not parse; no node ids |
+| Pre-warm, already warm (B08) | `build.is_warm` and `toy_bake.packs_ready` (else build JSON + ring table) for the present key; memo per git tree of a clean checkout, files re-checked on disk | Uncommitted changes; a pruned file |
+| Background chunk killed (B06) | Its files stay on the queue; a killed shard's new claim files are removed | Nobody waits for TEST_LOCK or the merge (a TARGETED_LOCK waiter does not count) |
 
----
+Not covered by the closure rule: a read through a path built with no literal of the file's name or folders, code
+reached only through a data-named module's own reads, and the Python environment. The quick run and the post-merge
+job still run every affected test, so such a miss is caught within the hour, on the merge that caused it.
 
-## 2. Before and after
+## Background suite (`bg_full_step`, thread `bg_full_loop`)
 
-### Baseline measured from Dec 5–6 (`suite_durations.json`, `night_run.log`, `state.json`)
-- **Full suite sequential CPU total:** 95 files, **3963.0 s (66.0 min)**.
-- **Overnight merge runs:** collapsed to **1 shard** (`7.4 GB` free commit -> `(7.4 - 6.0) / 2.0 = 0 -> 1`), taking **51.5–55.4 min** per merge (`MID-BR` 55.4 m, `BOLT-G` 51.5 m, `TWIN-SMOOTH` 54.0 m) and **96 min** on failed 2-task trains.
-- **Light merges triggered overnight:** **0 / 5**.
-- **Builder -> Auditor wait behind `TEST_LOCK`:** **33–86 min** (`TWIN-EDGE` 86 m, `CAD-CARW` 54 m, `MID-BR` 52 m).
-- **Shard count with new commit settings:** `pick_shards` gives **4 shards** at 10.4 GB commit / 5.3 GB RAM, and **2 shards** even under heavy 7.4 GB commit / 3.5 GB RAM load (vs. 1 shard previously).
+Nothing runs while a `mem_class` heavy task has a session (`heavy_running`). Order of work while the tests are free: red files re-checked when main moved, then post-merge jobs (oldest first,
+at most `post_merge_max_jobs`), then the full cycle. With `full_bg_nightly_at` ("HH:MM") a new cycle starts once a day
+after that time (B05); without it, it loops as before. Every chunk runs at BELOW_NORMAL (`full_bg_low_priority`) and
+gives way at once to a merge or a TEST_LOCK waiter (`bg_yield_to_tests`). With `nightly_marker` the chunks leave the
+nightly tests out; when every chunk has run, the cycle ends with them in one process at normal priority with `PX2_RUN_NIGHTLY=1`, only
+while no session, merge or test run is active (stopped and retried when that changes; B09). Gabriel 12-21: test_perf
+and test_toy_perf only on an idle PC or at night; the 1.15 limit is unchanged. No other run of run2 sets
+`PX2_RUN_NIGHTLY` or passes `PX2_TEST_TERSE` to pytest (`compute_env`).
 
-### Simulated per-branch merge test workload (against true `main...branch` diffs)
+## Settings (QUEUE.json; unset, each of these behaves as before)
 
-| Task | Before (Dec 5–6) | After (FASTMERGE 2) | Mode |
-|---|---:|---:|---|
-| `MID-BR` (23 `docs/` files) | 55.4 min (95 files) | **0.2 min CPU (11.2 s)**, 2 files | Light merge |
-| `CAR-W` (18 `docs/` files) | 28.5 min (95 files) | **0.2 min CPU (11.2 s)**, 2 files | Light merge |
-| `CAD-CARW` (4 snapshot/doc files) | 39.3 min (95 files) | **3.5 min CPU (209.0 s)**, 6 files | Light merge |
-| `FE-CCX` (26 files, `tools/` + `data/fe_fields/`) | ~55 min (95 files) | **2.1 min CPU (125.9 s)**, 6 files | Affected (browser gated) |
-| `BOLT-G` (14 files, `sims/bolt/`) | 51.5 min (95 files) | **4.8 min CPU (287.8 s)**, 4 files | Affected (browser gated) |
-| `DRY-PAST` (5 files, `sims/shot_dynamics/`) | 23.1 min (train) | **5.4 min CPU (325.4 s)**, 6 files | Affected (browser gated) |
-| `CAD-SYNC` (22 files, `tools/` + `cad_exports/` + `tests/`) | ~55 min (95 files) | **10.4 min CPU (621.5 s)**, 13 files | Affected (browser gated) |
-| `TWIN-EDGE` (14 files, `web/3d/`) | ~55 min (95 files) | **15.1 min CPU (906.4 s)**, 12 files | Affected (browser on 1 shard) |
-| `TWIN-SMOOTH` (13 files, `api/` + `twin/` + `web/3d/`) | 54.0 min (95 files) | **27.8 min CPU (1665.0 s)**, 28 files | Affected (~10–15 min wall) |
-| `TWIN-RING` (19 files, `shot_dynamics/` + `api/` + `web/3d/`) | 40.4 min (95 files) | **33.0 min CPU (1979.2 s)**, 32 files | Affected (~11–15 min wall) |
-| `STR-MODEL` (20 files, `sims/` + `core/` + `api/` + `web/3d/`) | ~55 min (95 files) | **62.6 min CPU** (~16–22 min wall on 3–4 shards) | Affected (cross-cutting) |
-
-- **Builder -> Auditor targeted test wait:** drops from **33–86 min** to **~0–2 min** via `TARGETED_LOCK`.
-- **`test_trig14.py` with `PX2_TWIN_NODE_CACHE` enabled:** verified **7/7 passing** on both cold and warm runs (fixed class-patch sharing bug).
-
----
-
-## 3. How to switch it off
-
-Every feature is controlled in `run2/QUEUE.json` under `settings` (remember: `settings` changes take effect after restarting `run2.py`, while `DEFAULTS` in `run2/run2.py` stays backward-compatible):
-
-- **Turn off affected-tests mode** (always run full suite on non-light merges):
-  `"merge_affected_only": false`, `"tier3_always_full": true`, `"full_suite_every": 1`
-- **Turn off browser gating / flake retry / single-shard grouping**:
-  `"browser_gate": false`, `"browser_flake_retries": 0`, `"suite_browser_one_shard": false`
-- **Turn off persistent build cache / node cache**:
-  `"suite_persist_builds": false`, `"suite_twin_cache": false`
-- **Turn off parallel targeted tests**:
-  `"targeted_allow_parallel": false`
-- **Restore original light-merge paths**:
-  `"light_merge_paths": ["docs/**/*.md", "data/cad_snapshots/classification.json", "new:data/cad_snapshots/**"]`
-- **Restore original shard commit budget**:
-  `"suite_commit_reserve_gb": 6.0`, `"suite_shard_commit_gb": 2.0`
+`merge_skip_closure_targeted` (false; set true), `merge_smoke_marker` ("" off; set "smoke_browser"), `merge_smoke_list`,
+`merge_smoke_cap_s` (600), `smoke_trigger_paths` (["px2_twin/toy/**"], counted only with the smoke step on), `nightly_marker` ("" off; set "nightly"),
+`post_merge_slow` (false; set true), `post_merge_max_jobs` (8), `full_bg_nightly_at` ("" loop; set e.g. "01:07"),
+`full_bg_low_priority` (true), `bg_yield_to_tests` (true), `prewarm_fixture` ("twin_server"), `prewarm_toy_builds`
+(["p2_sized"]). On by default (no verdict depends on them): low priority and
+yield, the pre-warm need and memo, the heavy-task pause, queue errors. `suite_build_cache_max` now counts build keys (P-D; 8 suggested).

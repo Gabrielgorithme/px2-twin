@@ -142,7 +142,8 @@ class Ctx:
         w("never_passes.py", "def test_never():\n    assert False\n")
         w("notes.txt", "scratch\n")
         w(".gitignore", "__pycache__/\n.pytest_cache/\n")
-        shutil.copy(os.path.join(KIT, "run2.py"), os.path.join(self.main, "run2", "run2.py"))
+        for f in ("run2.py", "mergegate.py"):
+            shutil.copy(os.path.join(KIT, f), os.path.join(self.main, "run2", f))
         for p in ("builder.md", "auditor.md", "wrapup.md"):
             shutil.copy(os.path.join(KIT, "prompts", p), os.path.join(self.main, "run2", "prompts", p))
         s = dict({"claude_exe": [PY, fake], "model": "m", "claude_args": ["--output-format", "json"], "python": PY,
@@ -3032,6 +3033,296 @@ def T108_a_new_run_archives_the_old_tasks_and_an_archived_dep_counts_as_done():
     c.run("stop")
     p.wait(timeout=120)
     assert rc == 2 and "A run is alive" in out and json.load(open(qpath))["run"]["name"] == "Run 4", out
+
+
+# ---------------------------------------------------------------- audit 12-21, package P-B (merge and suite): B01-B09
+def _tree(root: str, files: dict[str, str]) -> None:
+    for rel, text in files.items():
+        p = os.path.join(root, *rel.split("/"))
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "w", newline="\n", encoding="utf-8").write(text)
+
+
+B_TREE = {
+    "px2_twin/__init__.py": "", "px2_twin/core/__init__.py": "", "px2_twin/sims/__init__.py": "",
+    "px2_twin/util/__init__.py": "",
+    "px2_twin/core/registry.py": "import importlib, pkgutil\nimport px2_twin.sims as S\n"
+                                 "def discover():\n    for m in pkgutil.iter_modules(S.__path__):\n"
+                                 "        importlib.import_module(f'px2_twin.sims.{m.name}.sim')\n",
+    "px2_twin/sims/a/__init__.py": "", "px2_twin/sims/a/sim.py": "from . import helper\nTABLES = 'a_tables'\n",
+    "px2_twin/sims/a/helper.py": "X = 1\n",
+    "px2_twin/sims/b/__init__.py": "", "px2_twin/sims/b/sim.py": "Y = 2\n",
+    "px2_twin/util/x.py": "def f():\n    return 1\n", "px2_twin/util/y.py": "Z = 3\n",
+    "tests/test_t.py": "import importlib.util\nfrom px2_twin.util.x import f\n"
+                       "SPEC = importlib.util.spec_from_file_location('lm', 'docs/study/load_me.py')\n"
+                       "def test_t():\n    assert f() == 1\n",
+    "tests/test_reg.py": "from px2_twin.core.registry import discover\ndef test_reg():\n    discover()\n",
+    "docs/study/load_me.py": "V = 1\n", "docs/handoffs/OLD.md": "x\n",
+    "data/a_tables/t1.json": "{}\n", "data/other/z.json": "{}\n",
+}
+
+
+@test
+def B01_main_moved_skip_only_when_its_changes_cannot_reach_the_targeted_tests():
+    """The targeted re-run at merge is skipped when main moved since the builder's pass only if none of main's changes
+    can reach the tests. Every unsafe side below must say "reached" (non-empty)."""
+    r2, d = fast_unit("b01")
+    root = os.path.join(d, "tree")
+    _tree(root, B_TREE)
+    s = dict(r2.DEFAULTS)
+    R = lambda rows, tests: r2.main_delta_reaches(root, rows, tests, s, r2.affected_merge_tests, r2._resolve_import_targets)
+    # safe: a new handoff and an unrelated data file; an unimported module of a folder with no tests
+    assert R([("A", "docs/handoffs/NEW.md"), ("A", "data/other/new.json")], "tests/test_t.py") == "", \
+        R([("A", "docs/handoffs/NEW.md"), ("A", "data/other/new.json")], "tests/test_t.py")
+    assert R([("M", "px2_twin/util/y.py")], "tests/test_t.py") == ""
+    assert R([("M", "px2_twin/sims/b/sim.py")], "tests/test_t.py") == ""
+    unsafe = [
+        ("imported module", [("M", "px2_twin/util/x.py")], "tests/test_t.py"),
+        ("a conftest", [("M", "tests/conftest.py")], "tests/test_t.py"),
+        ("outside the traced folders", [("M", "run2/run2.py")], "tests/test_t.py"),
+        ("a root file", [("M", "pyproject.toml")], "tests/test_t.py"),
+        ("script loaded by path", [("M", "docs/study/load_me.py")], "tests/test_t.py"),
+        ("sim reached through the registry", [("M", "px2_twin/sims/a/helper.py")], "tests/test_reg.py"),
+        ("data folder a sim names", [("A", "data/a_tables/t2.json")], "tests/test_reg.py"),
+        ("core infrastructure", [("M", "px2_twin/core/registry.py")], "tests/test_t.py"),
+        ("a preset", [("M", "data/presets/p.json")], "tests/test_t.py"),
+        ("a deleted module the tests import", [("D", "px2_twin/util/gone.py")], "tests/test_gone.py"),
+        ("a targeted file missing", [("A", "docs/handoffs/NEW.md")], "tests/test_missing.py"),
+        ("the test file itself", [("M", "tests/test_t.py")], "tests/test_t.py::test_t"),
+    ]
+    _tree(root, {"tests/test_gone.py": "from px2_twin.util import gone\n"})
+    for why, rows, tests in unsafe:
+        assert R(rows, tests), (why, "the skip fired")
+    # a computed import anywhere in the closure: any px2_twin code counts; and a file that does not parse
+    _tree(root, {"px2_twin/util/x.py": "import importlib\ndef f(n='px2_twin.util.y'):\n    return importlib.import_module(n)\n"})
+    assert R([("M", "px2_twin/util/y.py")], "tests/test_t.py"), "computed import: the skip fired"
+    _tree(root, {"px2_twin/util/x.py": "def f(:\n"})
+    assert R([("A", "docs/handoffs/NEW.md")], "tests/test_t.py"), "unparseable closure file: the skip fired"
+
+
+@test
+def B02_same_base_rule_with_a_moved_main_on_a_real_repository():
+    r2, d = fast_unit("b02")
+    m = r2.MAIN
+    git(m, "init", "-q", "-b", "main", ".")
+    git(m, "config", "user.name", "selftest"); git(m, "config", "user.email", "selftest@example.invalid")
+    _tree(m, B_TREE)
+    git(m, "add", "-A"); git(m, "commit", "-qm", "init")
+    wt = os.path.join(d, "w1")
+    git(m, "worktree", "add", "-q", "-b", "run2/A", wt, "main")
+    _tree(wt, {"tests/test_new.py": "def test_new():\n    pass\n"})
+    git(wt, "add", "-A"); git(wt, "commit", "-qm", "A")
+    s = dict(r2.DEFAULTS, merge_skip_same_base_targeted=True, merge_skip_closure_targeted=True, cad_dir="")
+    rec = r2.targeted_pass_record(wt, "tests/test_t.py", r2.cad_fingerprint(s))
+    ts = {"branch": "run2/A", "targeted_pass": rec}
+    _tree(m, {"docs/handoffs/B.md": "b\n"}); git(m, "add", "-A"); git(m, "commit", "-qm", "B")
+    main1 = git(m, "rev-parse", "main")
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        line = r2.same_base_targeted(s, ts, "tests/test_t.py", main1, m)
+        assert line.startswith("targeted tests in merge: skipped") and "reach none" in line, line
+        assert not r2.same_base_targeted(dict(r2.DEFAULTS, merge_skip_same_base_targeted=True, cad_dir=""), ts,
+                                         "tests/test_t.py", main1, m), "the closure skip is on by default"
+        _tree(m, {"px2_twin/util/x.py": "def f():\n    return 2\n"}); git(m, "add", "-A"); git(m, "commit", "-qm", "C")
+        main2 = git(m, "rev-parse", "main")
+        assert not r2.same_base_targeted(s, ts, "tests/test_t.py", main2, m), "main changed an imported module"
+
+
+@test
+def B03_pre_warm_only_for_a_selected_test_that_needs_the_twin_server():
+    r2, d = fast_unit("b03")
+    root = os.path.join(d, "tree")
+    _tree(root, {
+        "px2_twin/web/3d/conftest.py": "import pytest\n@pytest.fixture(scope='session')\ndef twin_server():\n    yield 1\n"
+                                       "@pytest.fixture\ndef page(twin_server):\n    return twin_server\n",
+        "px2_twin/web/3d/test_p.py": "import pytest\ndef test_data():\n    pass\ndef test_browser(page):\n    pass\n"
+                                     "class TestK:\n    @pytest.mark.usefixtures('twin_server')\n    def test_k(self):\n        pass\n"
+                                     "def test_param(x):\n    pass\n",
+        "px2_twin/web/3d/test_auto.py": "import pytest\n@pytest.fixture(autouse=True)\ndef _a(page):\n    pass\n"
+                                        "def test_any():\n    pass\n",
+        "px2_twin/web/3d/test_bad.py": "def test_(:\n",
+    })
+    s = dict(r2.DEFAULTS)
+    f = "px2_twin/web/3d/test_p.py"
+    need = lambda ids: r2.prewarm_needed(s, root, sorted({i.split("::")[0] for i in ids}), ids)[0]
+    assert need([f + "::test_data", f + "::test_param[a]"]) is False, "data checks only: no pre-warm"
+    for why, ids in (("through a fixture", [f + "::test_browser"]), ("usefixtures in a class", [f + "::TestK::test_k"]),
+                     ("autouse", ["px2_twin/web/3d/test_auto.py::test_any"]), ("unknown test", [f + "::test_nope"]),
+                     ("unparseable", ["px2_twin/web/3d/test_bad.py::test_x"])):
+        assert need(ids) is True, (why, "pre-warm skipped")
+    assert r2.prewarm_needed(s, root, [f], [])[0] is True, "no node ids: pre-warm (safe side)"
+    assert r2.prewarm_needed(dict(s, prewarm_fixture=""), root, [f], [f + "::test_data"])[0] is True, "old rule"
+
+
+@test
+def B04_browser_smoke_in_list_order_up_to_the_cap_and_the_quick_expression():
+    r2, d = fast_unit("b04")
+    root = os.path.join(d, "tree")
+    _tree(root, {"tests/smoke_browser_tests.txt": "# head\na/test_1.py::t  # 500 s\nb/test_2.py::t  # 217 s\n"
+                                                  "c/test_3.py::t  # about 75 s\nd/test_4.py::t  # 36 s\n"})
+    s = dict(r2.DEFAULTS, merge_smoke_marker="smoke_browser")
+    ids, tot = r2.merge_smoke_ids(s, root, ["a/test_1.py", "b/test_2.py", "c/test_3.py", "d/test_4.py"], r2.TEST_TIMES)
+    assert ids == ["a/test_1.py::t"] and tot == 500, (ids, tot)       # the next would pass 600 s: stop there
+    ids, tot = r2.merge_smoke_ids(s, root, ["b/test_2.py", "c/test_3.py", "d/test_4.py"], r2.TEST_TIMES)
+    assert ids == ["b/test_2.py::t", "c/test_3.py::t", "d/test_4.py::t"] and tot == 328, (ids, tot)
+    assert r2.merge_smoke_ids(s, root, ["x/test_9.py"], r2.TEST_TIMES) == ([], 0.0)
+    q = dict(s, merge_quick_marker="not slow", nightly_marker="nightly")
+    bn = lambda st_, p: r2.browser_needed(dict(r2.DEFAULTS, **st_), p)
+    assert r2.merge_quick_expr(q, bn(q, ["px2_twin/toy/x.py"])) == ("(not slow) and not nightly", True)
+    assert r2.merge_quick_expr(q, bn(q, ["px2_twin/sims/a/sim.py"])) == ("(not slow) and not nightly", False)
+    assert r2.merge_quick_expr(dict(q, merge_smoke_marker=""), True)[1] is False
+    assert r2.merge_quick_expr(dict(q, merge_quick_marker=""), True) == ("", False)
+    assert not bn({}, ["px2_twin/toy/x.py"]), "smoke_trigger_paths counted with the smoke step off"
+
+
+@test
+def B05_one_background_cycle_a_day_with_full_bg_nightly_at():
+    r2, d = fast_unit("b05")
+    import datetime as dt
+    day = dt.datetime(2026, 12, 21)
+    at = lambda h, m=0: (day + dt.timedelta(hours=h, minutes=m)).timestamp()
+    s = {"full_bg_nightly_at": "01:30"}
+    assert r2.nightly_due({}, {"t0": at(12)}, at(12, 5)), "unset: loops as before"
+    assert r2.nightly_due(s, {}, at(2)), "never ran: due"
+    assert not r2.nightly_due(s, {"t0": at(1, 40)}, at(15)), "started after today's 01:30: not again today"
+    assert r2.nightly_due(s, {"t0": at(1, 40)}, at(24 + 1, 31)), "the next night: due"
+    assert not r2.nightly_due(s, {"t0": at(-2)}, at(1)), "before 01:30, the cycle of last evening counts"
+
+
+@test
+def B06_a_background_chunk_gives_way_to_a_merge_and_its_files_stay_queued():
+    st = {"full_bg": {"sha0": "sha0", "n": 3, "todo": ["tests/test_a.py", "tests/test_b.py", "tests/test_c.py"],
+                      "red": [], "flaky": [], "last_sha": "", "chunks": 0, "t0": time.time()}}
+    files = {"tests/test_a.py": True, "tests/test_b.py": True, "tests/test_c.py": True}
+    r2, runs, head = bg_unit("b06", files, st)
+    seen = {}
+
+    def slow_tests(settings, cwd, tests, timeout_s, failed_files=None, only_files=None, abort=None, low_priority=False, **kw):
+        runs.append(list(only_files))
+        seen["low"] = low_priority
+        r2.MERGE_WAIT["M"] = {"id": "M"}            # a task arrives to merge while the chunk runs
+        ok = abort is not None and abort.wait(10)
+        return ("stopped" if ok else "pass"), 1.0, ""
+    r2.run_tests = slow_tests
+    import contextlib, io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        r = r2.bg_full_step(dict(BG_S, full_bg_chunk_s=100), st)
+    assert r == "busy" and "gave way" in out.getvalue(), (r, out.getvalue())
+    assert st["full_bg"]["todo"] == ["tests/test_a.py", "tests/test_b.py", "tests/test_c.py"], st["full_bg"]
+    assert seen["low"] is True, "chunk not at below-normal priority"
+    assert not r2.TEST_LOCK.locked()
+    # the unsafe side: nobody waits (and a run waiting only for TARGETED_LOCK does not count): never aborted
+    r2.MERGE_WAIT.clear()
+    with r2.TEST_WANT_LOCK:
+        r2.TEST_WANT[0] += 1
+    assert not r2.bg_should_yield(), "a TARGETED_LOCK waiter made the chunk give way"
+    with r2.TEST_WANT_LOCK:
+        r2.TEST_WANT[0] -= 1
+    r2.run_tests = lambda settings, cwd, tests, timeout_s, failed_files=None, only_files=None, abort=None, **kw: (
+        runs.append(list(only_files)) or (("stopped" if abort.wait(2) else "pass"), 1.0, ""))
+    with contextlib.redirect_stdout(io.StringIO()):
+        r = r2.bg_full_step(dict(BG_S, full_bg_chunk_s=100), st)
+    assert r == "ran" and st["full_bg"]["todo"] == [], (r, st["full_bg"])
+
+
+@test
+def B07_post_merge_slow_tests_name_the_merge_that_turned_main_red():
+    st = {"post_merge": [{"sha": "m1" + "0" * 38, "ids": ["A"], "files": ["tests/test_a.py", "tests/test_b.py"],
+                          "marker": "not (not slow)", "t": "x"}], "full_bg": {"last_sha": "sha1" + "0" * 36, "todo": []}}
+    files = {"tests/test_a.py": True, "tests/test_b.py": False}
+    r2, runs, head = bg_unit("b07", files, st)
+    import contextlib, io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        r = r2.bg_full_step(dict(BG_S, full_bg_chunk_s=1000), st)
+    assert r == "ran" and runs == [["tests/test_a.py", "tests/test_b.py"], ["tests/test_b.py"]], (r, runs)
+    assert st["main_red"] == ["tests/test_b.py"] and st["main_red_by"]["tests/test_b.py"].startswith("A ("), st
+    assert not st.get("post_merge"), st.get("post_merge")
+    assert "MAIN IS RED right after the merge of A" in out.getvalue(), out.getvalue()
+    assert "right after the merge of A" in open(os.path.join(r2.STATE, "MAIN_RED.md")).read()
+    # queueing: capped, oldest dropped, the quick marker's complement minus the nightly tests
+    s = dict(BG_S, merge_quick_marker="not slow", nightly_marker="nightly", post_merge_max_jobs=2)
+    with contextlib.redirect_stdout(io.StringIO()):
+        for k in ("X", "Y", "Z"):
+            r2.queue_post_merge(s, st, k * 40, [k], ["tests/test_a.py"], False)
+    assert [j["ids"] for j in st["post_merge"]] == [["Y"], ["Z"]], st["post_merge"]
+    assert st["post_merge"][0]["marker"] == "not (not slow) and not nightly", st["post_merge"][0]
+
+
+@test
+def B08_pre_warm_memo_skips_only_a_tree_already_warm_with_its_files_on_disk():
+    r2, d = fast_unit("b08")
+    m = r2.MAIN
+    git(m, "init", "-q", "-b", "main", ".")
+    git(m, "config", "user.name", "selftest"); git(m, "config", "user.email", "selftest@example.invalid")
+    _tree(m, {"a.txt": "a\n"}); git(m, "add", "-A"); git(m, "commit", "-qm", "init")
+    cache = os.path.join(d, "cache")
+    os.makedirs(cache)
+    built = os.path.join(cache, "b1.json")
+    open(built, "w").write("{}")
+    s = dict(r2.DEFAULTS, python=PY, suite_prewarm_builds=["b1"])
+    env = dict(os.environ, PX2_TWIN_CACHE_DIR=cache)
+    tree = git(m, "rev-parse", "HEAD^{tree}")
+    r2.PREWARM_MEMO[(os.path.normcase(cache), tree, ("b1",))] = [built]
+    calls = []
+    r2.run_proc = lambda *a, **k: calls.append(a) or (0, "PREWARM b1 1.0\n", "", "ok")
+    res, secs, what = r2.prewarm_builds(s, m, env, time.time() + 100)
+    assert res == "ok" and not calls and "already warm" in what, (res, what, calls)
+    os.remove(built)                                            # pruned since: warm it again
+    res, secs, what = r2.prewarm_builds(s, m, env, time.time() + 100)
+    assert len(calls) == 1, "a pruned build was taken for warm"
+    open(os.path.join(m, "a.txt"), "w").write("changed\n")      # uncommitted change: never memoised
+    open(built, "w").write("{}")
+    r2.prewarm_builds(s, m, env, time.time() + 100)
+    assert len(calls) == 2, "a dirty tree used the memo"
+
+
+@test
+def B09_nightly_tests_wait_for_an_idle_pc_and_run_with_px2_run_nightly():
+    st = {"full_bg": {"sha0": "sha1" + "0" * 36, "n": 1, "todo": [], "night_todo": True, "red": [], "flaky": [],
+                      "last_sha": "", "chunks": 1, "t0": time.time()},
+          "tasks": {"W": {"status": "doing"}}}
+    r2, runs, head = bg_unit("b09", {"tests/test_a.py": True}, st)
+    got = {}
+
+    def fake(settings, cwd, tests, timeout_s, failed_files=None, only_files=None, marker="", **kw):
+        got.update(marker=marker, env=r2.compute_env(dict(settings, omp_threads=1)).get("PX2_RUN_NIGHTLY"))
+        return "pass", 1.0, ""
+    r2.run_tests = fake
+    s = dict(BG_S, nightly_marker="nightly", python=PY)
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert r2.bg_full_step(s, st) == "busy" and not got, "nightly tests ran beside a working session"
+        st["tasks"]["W"]["status"] = "done"
+        assert r2.bg_full_step(s, st) == "ran", st["full_bg"]
+    assert got == {"marker": "nightly", "env": "1"}, got
+    assert not st["full_bg"]["night_todo"] and st.get("green_sha") == st["full_bg"]["sha0"], st
+    os.environ["PX2_RUN_NIGHTLY"], os.environ["PX2_TEST_TERSE"] = "1", "1"
+    try:
+        env = r2.compute_env(dict(r2.DEFAULTS, omp_threads=1))
+        assert "PX2_RUN_NIGHTLY" not in env and "PX2_TEST_TERSE" not in env, "the run's tests inherited them"
+    finally:
+        os.environ.pop("PX2_RUN_NIGHTLY"); os.environ.pop("PX2_TEST_TERSE")
+
+
+@test
+def B10_queue_errors_and_heavy_tasks():
+    """A missing test path is the queue's error (no second run); the background suite pauses while a heavy task
+    runs; only the merge train's runs ask for browser-lock priority, only the nightly run for the nightly tests."""
+    r2, d = fast_unit("b10")
+    q = r2.pytest_queue_error
+    assert q(4, "ERROR: file or directory not found: tests/test_gone.py\n").endswith("tests/test_gone.py")
+    assert q(5, "no tests ran in 0.1s") and not q(1, "FAILED tests/test_a.py::t") and not q(2, "errors during collection")
+    assert not q(4, "ImportError while loading conftest 'tests/conftest.py'."), "a broken conftest is the code's failure"
+    st = {"tasks": {"H": {"status": "doing"}}}
+    open(os.path.join(d, "Q.json"), "w").write(json.dumps({"tasks": [{"id": "H", "mem_class": "heavy"}]}))
+    r2.QUEUE_PATH = os.path.join(d, "Q.json")
+    assert r2.heavy_running(st) and r2.bg_full_step(dict(r2.DEFAULTS), st) == "busy"
+    st["tasks"]["H"]["status"] = "done"
+    assert not r2.heavy_running(st)
+    env = lambda **k: r2.compute_env(dict(r2.DEFAULTS, omp_threads=1, **k))
+    assert env(_browser_priority=True).get("PX2_BROWSER_PRIORITY") == "1" and "PX2_BROWSER_PRIORITY" not in env()
 
 
 def main() -> int:
