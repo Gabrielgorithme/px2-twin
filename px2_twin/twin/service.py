@@ -262,9 +262,9 @@ class TwinService:
             # the inputs run_build gives shot_dynamics (build.py _run_uncached), so the family is the run's own
             design = build_design(b.defn)
             nky, nkr = nock_kink(b.defn)  # STR-MODEL: the sized cord round the nock when the build has a string_model
-            b.setup = family_setup(design, b.cad, nky, float(_v(b.defn, "length_kink_y")),
-                                   cam_mass_overrides(b.defn, design, b.cad), cam_polylines(b.defn, design),
-                                   nock_kink_r=nkr)
+            b.setup = self._family(b, lambda: family_setup(design, b.cad, nky, float(_v(b.defn, "length_kink_y")),
+                                                           cam_mass_overrides(b.defn, design, b.cad),
+                                                           cam_polylines(b.defn, design), nock_kink_r=nkr))
             self._progress[name] = ("3/3 string stretch tables (the after-shot ring-down's: about 45 s the first time, "
                                     "then from disk) and validation")
             self._fields(b, float(b.res.sims["shot_dynamics"]["ea_N"]))
@@ -337,6 +337,29 @@ class TwinService:
             self._ring_table(b)
             b.ring[key] = ring_run(b.setup, ea_kN * 1e3, b.ring_table, b.ring_fields, sd, bolt_gr)
         return b.ring[key]
+
+    def _family(self, b: _Build, compute: Any) -> Any:
+        """The shot's static family (shot_dynamics.sim.family_setup, about 25 s), pickled beside the build cache under
+        the build's key (audit P-D 12-21: every server start and pre-warm rebuilt it). The key covers the build's
+        inputs and every .py of core/twin/sims/effort, and the pickle is taken before ``fields()`` fills the setup's
+        stretch table, so a loaded family is the freshly built one. Unreadable or unpicklable: built as before."""
+        import pickle
+
+        path = CACHE_DIR / f"{b.name}_{b.key[:24]}_family_{SERVICE_VERSION}.pkl"
+        if self.disk_cache and path.exists():
+            try:
+                return pickle.loads(path.read_bytes())
+            except Exception:  # noqa: BLE001  (an older or broken pickle: rebuild it)
+                pass
+        setup = compute()
+        if self.disk_cache:
+            try:
+                from px2_twin.twin.stage_cache import atomic_write
+
+                atomic_write(path, pickle.dumps(setup, protocol=pickle.HIGHEST_PROTOCOL))
+            except Exception:  # noqa: BLE001  (best effort: the family is in memory either way)
+                pass
+        return setup
 
     def _ring_table(self, b: _Build) -> dict:
         """TWIN-RING: BAL-11's ring-down stretch table on the build's family (about 45 s), kept on disk next to the
