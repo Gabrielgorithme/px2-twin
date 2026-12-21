@@ -51,7 +51,7 @@ import { scriptFrame } from "./perf_play.js";
 import { ShotPlay, shotConstants, shotHudData, keyOf, label as boltLabel, BLOCKED } from "./shot_play.js";
 import { SLOWMO, DEFAULT_SLOWMO, EA_KN } from "../shot.js";
 import { renderHud, checksSummary } from "../hud.js";
-import { liveScales, feSample, timelineHolder, noDataEntry, supPeak, mvPeak, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
+import { liveScales, feSample, timelineHolder, noDataEntry, supPeak, mvPeak, mvSource, mvCandidatesSet, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
 import { mvU, mvLines } from "../fe_moving.js";
 import { wireKeys, Hint, Haptic, hapticWanted, store, HAPTIC_KEY, STARTS, SESSION_KIND, SESSION_V, encodeSession, decodeSession, playLink, denom, factorFrom } from "./polish_play.js";
 import { ASSUME, ASSUME_KEYS, activeAssumptions, cardModels, cardHtml } from "./accuracy.js";
@@ -970,6 +970,47 @@ export async function enterPlay(api) {
     const fd = api.feView()?.shownData(sum);
     return fd?.moving ? mvPeak(fd.moving, fd.flags, sum.scaling, pins, mvLines, mvU) : null;
   };
+  // Gabriel 12-21 ("the very first time the carriage hits the string, the whole twin freezes for 10 sec"): the first
+  // peakMv of a moving record builds its candidate vertices (fe_live.js mvCandidates, about 5 s per record, two records:
+  // the mid and the outer plates). While Play is up with FE colours on, each loaded record not built yet goes to a
+  // worker (toy/fe_cand_worker.js: the same code on copies of the same data) in catalogue order, as liveScales would
+  // first ask for it; its answer is stored as the main thread's own path stores it. A contact before the answer
+  // builds it on the main thread as before (the same result).
+  let mvWorker = null;
+  const mvJobs = new Map(); // job id -> the moving record
+  const mvAsked = new WeakSet();
+  let mvJobId = 0;
+  const warmMv = () => {
+    const fe = api.feView();
+    if (!fe?.catalog || !(api.feOn && api.feOn())) return; // (the timer stops when Play is left)
+    for (const sum of fe.catalog.fields) {
+      if (sum.scaling?.mode !== "moving") continue;
+      const fd = fe.shownData(sum), mv = fd?.moving;
+      if (!mv?.tex || mv._cand || mvAsked.has(mv)) continue;
+      mvAsked.add(mv);
+      if (!mvWorker) {
+        try {
+          mvWorker = new Worker(new URL("./fe_cand_worker.js", import.meta.url), { type: "module" });
+        } catch (_) {
+          return; // no module workers: the main thread builds it at the first contact, as before
+        }
+        mvWorker.onmessage = (ev) => {
+          const { id, verts, probes, error } = ev.data;
+          const rec = mvJobs.get(id);
+          mvJobs.delete(id);
+          if (rec && !rec._cand && !error) mvCandidatesSet(rec, verts, probes, mvLines);
+          if (!mvJobs.size) {
+            mvWorker.terminate(); // its copies of the records go with it
+            mvWorker = null;
+          }
+        };
+      }
+      const id = ++mvJobId;
+      mvJobs.set(id, mv);
+      mvWorker.postMessage({ id, src: mvSource(mv), flags: fd.flags || null, scaling: sum.scaling });
+    }
+  };
+  let mvTimer = 0; // started once Play is up (end of enterPlay)
   const CHAIN_CH = ["hook_N", "midarm_N", "hand_N", "slot_front_N", "slot_rear_N"]; // fe_fields.CARRIAGE_CHANNELS
   const chainAcc = (sum) => (LEVER_CHAIN.includes(sum.part_dir) ? { level: "approximate", note: LEVER_CHAIN_NOTE } : null);
   function liveFe(st, L, holder, isFired, sr) {
@@ -1335,6 +1376,10 @@ export async function enterPlay(api) {
 
   function leave() {
     cancelAnimationFrame(raf);
+    clearInterval(mvTimer); // the moving-record warm-up (first-contact freeze, 12-21)
+    if (mvWorker) mvWorker.terminate();
+    mvWorker = null;
+    mvJobs.clear();
     window.removeEventListener("keydown", onAccKey, true); // TOY-ACC
     document.removeEventListener("pointerdown", onAccDown, true);
     unkeys(); // TOY-POLISH: the timeline's keys work again
@@ -1896,5 +1941,6 @@ export async function enterPlay(api) {
   render();
   applyLinkSettings(params); // TOY-POLISH: a link's start point and settings
   raf = requestAnimationFrame(frame);
+  mvTimer = setInterval(warmMv, 1000); // first-contact freeze (12-21): moving records built off the main thread
   return toy;
 }

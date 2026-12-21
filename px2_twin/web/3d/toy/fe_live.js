@@ -445,10 +445,27 @@ export function supPeak(basis, flags, weights) {
 // `top` highest vertices of each such pin, and the record's outline lines, are the candidates. Per call: mvU over the
 // candidates with the live pins. An estimate (a pin set mixing several paths may peak elsewhere): its gap to the
 // server's exact peak is measured at the timeline samples (docs/handoffs/TOY-FE.md). mvLines and mvU are passed in.
-export function mvCandidates(mv, flags, scaling, mvLines, mvU, { stride = 2, top = 24, chunk = 2048 } = {}) {
+//
+// Play's first-contact freeze (Gabriel 12-21, "the very first time the carriage hits the string, the whole twin freezes
+// for 10 sec"): this build takes about 5 s per record on the main thread. mvCandidateVerts is the same work on the
+// record's plain data (mvSource), so toy/fe_cand_worker.js runs it off the main thread while Play is up and
+// mvCandidatesSet stores its answer: the same vertices, decoded by the same mvLines, as the synchronous path below.
+export const mvSource = (mv) => ({
+  meta: mv.meta, cBuf: mv.tex.coarse.tex.image.data.buffer, fBuf: mv.tex.fine.tex.image.data.buffer, row: mv.attrRow.array,
+  outline: mv.lines.map((L) => L.v),
+});
+export function mvCandidatesSet(mv, verts, nProbes, mvLines) {
+  const src = mvSource(mv);
+  mv._cand = { lines: mvLines(src.meta, src.cBuf, src.fBuf, src.row, verts), n: verts.length, probes: nProbes };
+  return mv._cand;
+}
+export function mvCandidates(mv, flags, scaling, mvLines, mvU, opts) {
   if (mv._cand) return mv._cand;
-  const meta = mv.meta, n = meta.n_vertices, last = meta.n_fine - 1;
-  const cBuf = mv.tex.coarse.tex.image.data.buffer, fBuf = mv.tex.fine.tex.image.data.buffer, row = mv.attrRow.array;
+  const { verts, probes } = mvCandidateVerts(mvSource(mv), flags, scaling, mvLines, mvU, opts);
+  return mvCandidatesSet(mv, verts, probes, mvLines);
+}
+export function mvCandidateVerts({ meta, cBuf, fBuf, row, outline }, flags, scaling, mvLines, mvU, { stride = 2, top = 24, chunk = 2048 } = {}) {
+  const n = meta.n_vertices, last = meta.n_fine - 1;
   const probes = [];
   for (const ld of scaling.loads || []) {
     const p = ld.path || {}, s0 = Number(p.station0 ?? 0), np = Math.max(1, Math.trunc(Number(p.n ?? 1)));
@@ -472,11 +489,9 @@ export function mvCandidates(mv, flags, scaling, mvLines, mvU, { stride = 2, top
       }
     });
   }
-  const set = new Set(mv.lines.map((L) => L.v).filter((v) => !flags || flags[v] !== 1));
+  const set = new Set(outline.filter((v) => !flags || flags[v] !== 1));
   for (const b of best) for (const [, v] of b) set.add(v);
-  const verts = [...set].sort((x, y) => x - y);
-  mv._cand = { lines: mvLines(meta, cBuf, fBuf, row, verts), n: verts.length, probes: probes.length };
-  return mv._cand;
+  return { verts: [...set].sort((x, y) => x - y), probes: probes.length };
 }
 export function mvPeak(mv, flags, scaling, pins, mvLines, mvU) {
   if (!mv?.tex) return null;
