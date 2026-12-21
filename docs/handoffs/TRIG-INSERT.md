@@ -212,21 +212,14 @@ After the work (12-21, same command): all seven hashes and save times identical,
 after the 03:57 export. The SolidWorks inventories of SearRoller and TriggerReleaseBlock were read only (documents
 opened read-only through `opened()` and closed unsaved).
 
-## Next steps (wrap-up at the 180 min ceiling, 12-21 13:05)
+## Next steps (continuation 1, 12-21 13:35)
 
-Done and checked: CAD read-back and the one-source outlines (cad_contact.py, spec written, test_cad_contact 4 passed,
-latch_contact test_sim passed), the sims and packs re-run, mesh interpenetration 0.00016 mm on the timeline (370 frames)
-and 0.0005 mm in Play (194 floor states), tests/test_line_endings.py passed,
-px2_twin/sims/toy_dynamics/test_trigger_model.py (the 60/30 Hz, breaks and band checks: 5 passed after the band-point
-fix), px2_twin/web/3d/test_toy_trigger.py::test_play_trigger passed alone (13:05) after the two test adaptations in
-Decisions. Status per Gabriel's answer: done, with the two open items above for the next run.
+Done. `px2_twin/web/3d/test_toy_shot.py::test_play_shot` passed alone (13:09-13:23, 1 passed); no fixed trigger angle
+or band point needed adapting. With the previous session's results (latch_contact test_sim and test_cad_contact,
+tests/test_line_endings.py, toy_dynamics/test_trigger_model.py 5 passed, test_play_trigger passed alone) every targeted
+test has passed on this branch; no code changed after 13:05. A re-run of the non-browser list started at 13:23 was
+stopped unfinished at the coordinator's request (no result, not a failure).
 
-Left, in order:
-1. `px2_twin/web/3d/test_toy_shot.py::test_play_shot` was running alone when the session was stopped and was killed
-   with no output; never seen to fail or pass on this branch. Relaunch alone:
-   `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest -q px2_twin/web/3d/test_toy_shot.py::test_play_shot`
-   If it fails on a fixed trigger angle (old 15.5° floor) or a fixed 3.25° band point, the same adaptation as in
-   Decisions applies (read the value from the pack); the roll floor is now 18.43° and the stop 20.51°.
-2. Packs for p2_sized and p2_pick are warm in `scratch/twin_cache` (build key = spec content, TRIGGER_PART_VERSION
-   1.2.1); reuse them, no re-bake needed.
-3. Open items for the next run (not this task): the trigger stop margin and the SEAR-BUSH creep re-run (above).
+Left open for the next run (not this task, see "Open items" above): 1. trigger stop margin (0.74 deg nominal vs
+0.86-1.06 deg process-band worst case, card docs/cards/TRIG-INSERT_margin.png); 2. SEAR-BUSH worst-build creep re-run on
+the CAD outlines.
