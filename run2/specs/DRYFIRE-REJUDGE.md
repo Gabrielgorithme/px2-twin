@@ -1,0 +1,48 @@
+# DRYFIRE-REJUDGE: every part's dry-fire margin is known at the real cord's load and at the old EA 1200 load, in one table for Gabriel
+
+## Why
+Rules ledger #28 (12-21): the dry-fire rule was judged at a cord stiffness the build does not have. This table is what Gabriel needs to choose the load case (G3).
+
+## Inputs to use, not re-derive
+- Loads: DRYFIRE-EA-LOAD's JSON.
+- Tensioner: TENSIONER-FILLET-REJUDGE (body) and TENSIONER-SLOT-CONTACT (knob slot).
+- Other parts: `docs/margin_sweep/REPORT.md`, `docs/as_size/hand_checks.json`, `docs/handoffs/{DRY-FIX,FE-RISER,FE-CAM,BOW-PAPER}.md`. RearLimbHolder and limb retainers are 6061-T6 (276 MPa).
+- M4 riser screws (TENSIONER-RESOLVE): they slip at the true peak for every grade (2348 N against 1352 N friction for 12.9), then shear margin 2.37 / 2.03 / 1.38 for 12.9 / 10.9 / 8.8 (assumed).
+
+## Lock lines
+`run2/lock/2_build.md` (search "Dry fire", "Riser"); `run2/lock/4_carriage.md` if a carriage part appears.
+
+## Files
+- Read: above; the shopping list for the M4 grade bought
+- Change: `docs/dryfire/rejudge/` (new), `docs/cards/DRYFIRE-REJUDGE.png`, `docs/handoffs/DRYFIRE-REJUDGE.md`
+- Must not change: the lock's load case; any allowable; earlier results
+
+## Numeric rules
+- Ledger #28, real limit: one dry fire, no yield and no fracture; its load case waits for Gabriel (G3)
+- Ledger #24, real limit: 7075-T6 yield 460 MPa (one-off loads), fatigue 338 MPa (25 000 cycles)
+- Ledger #23, design target: u <= 0.85 (u < 1 is the fail line)
+- Ledger #26: cam margin >= 1.3 (kept for the part hardest to remake)
+
+## Steps
+1. Table per part (cam post root, cam H1 boss, Tensioner, cable knob and its screws, limb clamp, RearLimbHolder, risers): stress and u at EA 272 x factor and at EA 1200, with the geometry each number was solved on. A stale geometry is marked, not hidden.
+2. Rescale linear results; mark each contact or slip case where scaling does not hold.
+3. M4 mount: grade in the shopping list, bearing in the hole after slip. Output: margin at both loads.
+4. One bar picture, u per part at both loads, plain part names, no codes.
+
+## Done when
+Every listed part has u at both loads with its label and geometry date, and the picture is readable without a glossary.
+
+## Size and budget
+- Size: 1 agent-hours.
+- Test budget: 5 min.
+- Memory class: light
+- needs_sw: none
+- Audit tier hint: full
+
+## Depends on
+- DRYFIRE-EA-LOAD: its loads.
+- TENSIONER-FILLET-REJUDGE: the Tensioner rows on his current part.
+- TENSIONER-SLOT-CONTACT: the knob-slot number the verdict needs.
+
+## Out of scope; stop and park if
+Ends with the G3 question: park (`needs_human`) with the table, the picture and two options (the real cord with the sourced allowance, recommended; or EA 1200 kN). Do not change the lock.

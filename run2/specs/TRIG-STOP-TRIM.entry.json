@@ -1,0 +1,17 @@
+{
+ "id": "TRIG-STOP-TRIM",
+ "tier": 2,
+ "mode": "auto",
+ "needs_sw": "edit",
+ "deps": [],
+ "tests": "tests/test_line_endings.py tests/test_cad_sync.py px2_twin/sims/latch_contact/test_cad_contact.py",
+ "title": "Trim about 0.13 mm off the over-travel side of the stop-bolt window in TriggerLeft and TriggerRight so the sear can never jam (Gabriel's G1)",
+ "spec": "run2/specs/TRIG-STOP-TRIM.md",
+ "acceptance": [
+  "Stop angle >= 21.5 deg measured on the meshes, margin > 1.06 deg, rest flank unchanged, both halves read back, backup path noted."
+ ],
+ "est_h": 1.0,
+ "mem_class": "sw",
+ "test_budget_min": 5,
+ "audit": "full"
+}

@@ -197,6 +197,401 @@
    "est_h": 1.0,
    "mem_class": "browser",
    "test_budget_min": 20
+  },
+  {
+   "id": "TENSIONER-FILLET-REJUDGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_export.py",
+   "title": "Tensioner stress on Gabriel's 12-21 part with his root fillet: read his CAD back, re-export, re-run TENSIONER-RESOLVE's five load rows, old against new",
+   "spec": "run2/specs/TENSIONER-FILLET-REJUDGE.md",
+   "acceptance": [
+    "The fillet's radius and place are read from his CAD (hash recorded), the five load rows are re-solved on that shape and shown old vs new; shot judged on 338 MPa, dry fire on 460 MPa."
+   ],
+   "est_h": 1.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TENSIONER-SLOT-CONTACT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "TENSIONER-FILLET-REJUDGE"
+   ],
+   "dep_reason": {
+    "TENSIONER-FILLET-REJUDGE": "solves on the STEP that task exports from his changed part"
+   },
+   "tests": "tests/test_line_endings.py tests/test_fe_export.py",
+   "title": "Tensioner knob slot: a contact model in place of the masked spot round the knob (slot edge reads 166 MPa/kN in the linear model, 517 MPa at the dry-fire true peak)",
+   "spec": "run2/specs/TENSIONER-SLOT-CONTACT.md",
+   "acceptance": [
+    "Contact-model stress at the slot edge for the shot and the dry-fire true peak, labelled; the linear model's masked value is confirmed or replaced."
+   ],
+   "est_h": 1.25,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TENSIONER-FIELD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "TENSIONER-FILLET-REJUDGE",
+    "ALLOWABLE-7075"
+   ],
+   "dep_reason": {
+    "TENSIONER-FILLET-REJUDGE": "exports that task's solve",
+    "ALLOWABLE-7075": "both write the 7075 allowables of the twin's fields and rows"
+   },
+   "tests": "tests/test_line_endings.py tests/test_fe_export.py tests/test_fe_bow.py",
+   "title": "Twin Tensioner stress fields on his current part (knob (b), 190 gr) replace the old-shape, knob (c), 154 gr ones",
+   "spec": "run2/specs/TENSIONER-FIELD.md",
+   "acceptance": [
+    "Tensioner fields exported from the current part's solve, stale rows gone from MARGIN-SWEEP, displayed peak = solved peak within 0.1 %."
+   ],
+   "est_h": 1.0,
+   "mem_class": "medium",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "PLATE-CORNER-FILLET",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Right carriage plate, corner where the lane meets the head (fatigue u 0.951 with r 0.75): the floor fillet radius that brings it to 0.85 or under, whether there is room, and the same corner on the left plate",
+   "spec": "run2/specs/PLATE-CORNER-FILLET.md",
+   "acceptance": [
+    "Peak stress against fillet radius at E37 judged on 338 MPa, the largest radius the room allows measured, a radius at u <= 0.85 named or shown not to fit, left plate rated, card with a picture for Gabriel."
+   ],
+   "est_h": 1.5,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "TOOL-RULE-SWEEP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Find every note that treated the r 0.75 cutter as a maximum and list the corners whose margin a larger floor fillet would improve",
+   "spec": "run2/specs/TOOL-RULE-SWEEP.md",
+   "acceptance": [
+    "Every use of r 0.75 as a maximum is listed with its part, corner and u; the corners a larger fillet would help are ranked."
+   ],
+   "est_h": 1.0,
+   "mem_class": "light",
+   "test_budget_min": 5
+  },
+  {
+   "id": "DRYFIRE-EA-LOAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/sims/shot_dynamics/test_past_brace.py px2_twin/sims/shot_dynamics/test_sim.py",
+   "title": "Dry-fire loads on the real cord: a sourced stiffening factor for HMPE at shot speed, the past-brace peak computed on today's build again, loads at EA 222.5 / 272 / 272 x factor / 1200",
+   "spec": "run2/specs/DRYFIRE-EA-LOAD.md",
+   "acceptance": [
+    "Dynamic stiffening factor with citations and band; crossing and true-peak loads at the four stiffnesses on today's build, converged in time step."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-REJUDGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "DRYFIRE-EA-LOAD",
+    "TENSIONER-FILLET-REJUDGE",
+    "TENSIONER-SLOT-CONTACT"
+   ],
+   "dep_reason": {
+    "DRYFIRE-EA-LOAD": "its loads",
+    "TENSIONER-FILLET-REJUDGE": "the Tensioner rows on his current part",
+    "TENSIONER-SLOT-CONTACT": "the knob-slot number the verdict needs"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Dry-fire margins of every loaded part at the real cord's load beside the old EA 1200 load: one table and one bar picture for Gabriel's choice of load case",
+   "spec": "run2/specs/DRYFIRE-REJUDGE.md",
+   "acceptance": [
+    "u per part at both load cases with label and geometry date, M4 mount included, one bar picture, card for G3."
+   ],
+   "est_h": 1.0,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "ALLOWABLE-7075",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/effort tests/test_fe_cam.py tests/test_fe_handle.py",
+   "title": "One 7075-T6 allowable for the whole build: yield 460 and fatigue 338 MPa replace 503 / 455 / 276 / 369.8 / 358.9 in the sims, effort rows, FE field metadata and their tests",
+   "spec": "run2/specs/ALLOWABLE-7075.md",
+   "acceptance": [
+    "No 7075 part judged at any other value outside frozen files; references re-recorded and shown old -> new; every row that crosses 0.85 or 1.0 listed."
+   ],
+   "est_h": 2.0,
+   "mem_class": "medium",
+   "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
+   "id": "PULL-CHECK-ALIGN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_sim.py px2_twin/sims/latch_contact/test_cad_contact.py",
+   "title": "The twin's trigger-pull check: fail under 10 N, warn under 15 N, judged at 331 N, mu 0.05, r 38 mm with the rest setting named (Gabriel 12-21)",
+   "spec": "run2/specs/PULL-CHECK-ALIGN.md",
+   "acceptance": [
+    "Check and test follow the 10 N minimum / 15 N target at the named load case; the 5 < pull < 45 bound is gone; status changes listed old -> new."
+   ],
+   "est_h": 0.5,
+   "mem_class": "light",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "TRIG-TOL-REAL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_cad_contact.py px2_twin/sims/latch_contact/test_chk1.py",
+   "title": "Trigger tolerance draws at the real latch force (331-408 N): worst creep and self-hold, and the rest setting that keeps every build safe",
+   "spec": "run2/specs/TRIG-TOL-REAL.md",
+   "acceptance": [
+    "Every draw judged at 331-408 N: hold at latch <= -2 deg, least hold within 50 % of break <= 0 deg, break >= 1.5 deg; 4 deg end reported; recommended rest setting with its cost."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "TWIN-LATCH-SPEC",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_cad_contact.py",
+   "title": "Why SEAR-CAD's latch model reads the trigger pull 14-18 % above the twin's: like-for-like runs, the gap split by input, and the build-spec values that differ from the design",
+   "spec": "run2/specs/TWIN-LATCH-SPEC.md",
+   "acceptance": [
+    "Both models run at the same rest and springs; remaining gap explained within 3 % of the pull; differing build-spec values listed old -> new."
+   ],
+   "est_h": 1.0,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "KNOB-M6X20-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Both CableKnob screws M6x16 -> M6x20 countersunk in his CAD (DRY-FIX follow-on, shopping list K17), checked over the knob's range",
+   "spec": "run2/specs/KNOB-M6X20-CAD.md",
+   "acceptance": [
+    "Both screws read back as M6x20 with 5.0 mm in the nut, no interference over the knob's whole range, no unintended file changed, backup path noted."
+   ],
+   "est_h": 0.75,
+   "mem_class": "sw",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-NEXT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "deps": [
+    "KNOB-M6X20-CAD"
+   ],
+   "dep_reason": {
+    "KNOB-M6X20-CAD": "reads the CAD that task saves"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/sims/latch_contact/test_chk1.py",
+   "title": "One CAD resync after this round of saves (his Tensioner fillet, the knob screws, the trigger trim if approved): meshes, references, packs, stop margin",
+   "spec": "run2/specs/CAD-RESYNC-NEXT.md",
+   "acceptance": [
+    "cad_stale has no live row behind his CAD except the reference row; new mesh id in p2_sized; accept commands written for the coordinator; over-travel margin re-measured."
+   ],
+   "est_h": 2.0,
+   "mem_class": "heavy",
+   "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
+   "id": "BUILD-DOCS-FIX",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "TRIG-TOL-REAL"
+   ],
+   "dep_reason": {
+    "TRIG-TOL-REAL": "the rest setting written in section 3"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Bench sheet and shopping list match the locked trigger design: Ø3 pins, spacers 4.975 / 0.425, item 8 pass reading, test 7, rest setting, hand checks, P29 8.8 only",
+   "spec": "run2/specs/BUILD-DOCS-FIX.md",
+   "acceptance": [
+    "Every pin, spacer and screw grade matches the lock and CAD record; item 8 has a kg-at-radius pass value; the rest setting follows TRIG-TOL-REAL; P29 is 8.8 only in both list files."
+   ],
+   "est_h": 1.0,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "TOY-ACC-PER-QUANTITY",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_accuracy.py",
+   "title": "Play against timeline: each exception bound to its own quantity and segment, and the cushion vertex tie (E10) removed at its source",
+   "spec": "run2/specs/TOY-ACC-PER-QUANTITY.md",
+   "acceptance": [
+    "E10 gone, exceptions per quantity and segment with no size larger than today, a 5 N hand-force mutation and a 0.3 deg cushion mutation fail the walk."
+   ],
+   "est_h": 1.25,
+   "mem_class": "browser",
+   "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
+   "id": "TOY-LOADS-MAX",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_loads.py",
+   "title": "Play's trigger-still loads use the larger of the pull and return senses (return is up to 1.27 x higher)",
+   "spec": "run2/specs/TOY-LOADS-MAX.md",
+   "acceptance": [
+    "Live load = max(pull, return) in every trigger pack row, and the test fails under the old rule."
+   ],
+   "est_h": 0.5,
+   "mem_class": "browser",
+   "test_budget_min": 20
+  },
+  {
+   "id": "TEST-TRUTH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_latch.py px2_twin/twin/test_twin1b.py",
+   "title": "Three tests that cannot fail (two `or True` in test_toy_latch, the stow floor in test_twin1b) made real and proven by mutation",
+   "spec": "run2/specs/TEST-TRUTH.md",
+   "acceptance": [
+    "Both `or True` gone, stow floor pinned to PASS with a positive margin, each check shown to fail under a deliberate mutation."
+   ],
+   "est_h": 0.75,
+   "mem_class": "browser",
+   "test_budget_min": 20
+  },
+  {
+   "id": "TWIN-LABELS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py px2_twin/web/3d/test_toy_lever.py",
+   "title": "Twin labels: the sear is 7075-T6 (not 4140), Play's hand gauge marks the lock's 120 N limit (not 150 N)",
+   "spec": "run2/specs/TWIN-LABELS.md",
+   "acceptance": [
+    "Live builds name the sear 7075-T6, the gauge's limit mark reads 120 N with the model's 150 N cap unchanged, KNOWN_RED loses its sear entry or the reason is written."
+   ],
+   "est_h": 0.5,
+   "mem_class": "browser",
+   "test_budget_min": 20
+  },
+  {
+   "id": "DMESH-LITE-PEAK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_dmesh.py tests/test_fe_export.py",
+   "title": "The light (phone) FE meshes show the governing peak within 0.1 % or a quiet marker that they read low (MidPlateV2 reads -11 % today)",
+   "spec": "run2/specs/DMESH-LITE-PEAK.md",
+   "acceptance": [
+    "Every light-level field within 0.1 % of its governing peak or marked, tested on all fields."
+   ],
+   "est_h": 1.0,
+   "mem_class": "medium",
+   "test_budget_min": 20
+  },
+  {
+   "id": "SHOT-REGISTRY-REAUDIT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_validation_run2.py px2_twin/sims/bolt px2_twin/sims/shot_dynamics/test_sim.py --deselect=tests/test_validation.py::test_real_registry_names_passed_audits",
+   "title": "Re-audit the bolt and shot_dynamics sims after other tasks' edits, so the validation register is green",
+   "spec": "run2/specs/SHOT-REGISTRY-REAUDIT.md",
+   "acceptance": [
+    "Every change since each sim's audited commit explained with its effect on speed, energy and peak loads; both register entries name this task."
+   ],
+   "est_h": 1.0,
+   "mem_class": "medium",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "CUT-GATE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CAD-RESYNC-NEXT",
+    "BUILD-DOCS-FIX",
+    "DRYFIRE-REJUDGE",
+    "PLATE-CORNER-FILLET",
+    "ALLOWABLE-7075"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "the last read of his CAD",
+    "BUILD-DOCS-FIX": "the bench sheet the parts are fitted by",
+    "DRYFIRE-REJUDGE": "the dry-fire margins",
+    "PLATE-CORNER-FILLET": "the carriage plates' weak corner",
+    "ALLOWABLE-7075": "the allowable each u is read against"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_stale.py",
+   "title": "Pre-cut check: each machined part ready or blocked, with its CAD hash, governing margin, machining note and what unblocks it",
+   "spec": "run2/specs/CUT-GATE.md",
+   "acceptance": [
+    "cad_stale clean and no open refusal, or each named; every machined part ready or blocked with one reason."
+   ],
+   "est_h": 0.5,
+   "mem_class": "light",
+   "test_budget_min": 5
   }
  ]
 }
