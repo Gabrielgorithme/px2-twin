@@ -31,8 +31,9 @@ SW_HUNG_NOT_TOUCHED; ensure_solidworks restarts a dead one at the next dispatch)
 under STOP_NOW; while another restart holds the lock file.
 
 A restart: event line in run2_state/sw_events.jsonl; kill SLDEXITAPP and SLDWORKS by pid (taskkill /PID, never /IM);
-wait until those pids are gone; if any SLDWORKS is still there, stop (never a second copy); start exactly one with
-`explorer.exe <SLDWORKS.exe>` (survives this process); wait up to 240 s for COM; then one line in
+wait until those pids are gone, then kill the dead instance's leftover helpers (sldProcMon, swCefSubProc) by pid;
+if any SLDWORKS is still there, stop (never a second copy); start exactly one with `explorer.exe <SLDWORKS.exe>`
+(survives this process); no process after 60 s: one more start (SW_START_RETRY, 12-21 15:39); wait up to 240 s for COM; then one line in
 run2_state/sw_watchdog.log (SW_RESTARTED or SW_RESTART_FAILED, which the coordinator watch reports) and one line for
 Gabriel in run2_state/sw_restarts.md ("restarted SolidWorks at HH:MM, task X: why"). The coordinator then messages
 the holder task (its MCP calls failed; lock 6 parks it needs_human) and unblocks it. Not a card: Gabriel is told after.
@@ -315,6 +316,61 @@ def _lock_held(now: float) -> bool:
 
 
 # ------------------------------------------------------------------------------------------------ actions
+# Child processes a SLDWORKS starts and that can outlive it when it is killed (seen 12-21 under SLDWORKS:
+# sldProcMon.exe, swCefSubProc.exe). Killed with their dead parent, by pid, before the new start. Never the long-lived
+# services sldworks_fs / sldBgDwld (they are not children of SLDWORKS and are left alone by name too).
+HELPER_NAMES = ("sldprocmon.exe", "swcefsubproc.exe")
+KEEP_NAMES = ("sldworks_fs.exe", "sldbgdwld.exe")
+START_SEEN_S = 45        # a SLDWORKS process must exist this long after the start, else one retry
+START_RETRY_WAIT_S = 15
+
+
+def helper_pids(rows: list[dict], dead: list[int]) -> list[int]:
+    """Pids of SLDWORKS helper processes whose parent is one of the dead SLDWORKS pids (pure)."""
+    dead_set = {int(d) for d in dead}
+    return [int(r["pid"]) for r in rows
+            if int(r.get("ppid") or -1) in dead_set and str(r.get("name", "")).lower() in HELPER_NAMES
+            and str(r.get("name", "")).lower() not in KEEP_NAMES]
+
+
+def read_children() -> list[dict]:
+    """pid, ppid, name of the SolidWorks-related processes (Win32_Process keeps a dead parent's pid)."""
+    ps = ("Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(sld|sw)' } | "
+          "ForEach-Object { @{pid=$_.ProcessId; ppid=$_.ParentProcessId; name=$_.Name} } | ConvertTo-Json -Compress")
+    try:
+        out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True,
+                             timeout=30).stdout.strip()
+        data = json.loads(out) if out else []
+        return data if isinstance(data, list) else [data]
+    except Exception:
+        return []
+
+
+def start_once_seen(start, count_sw, sleep, log) -> tuple[bool, bool]:
+    """Start SolidWorks and make sure a SLDWORKS process appears (12-21 15:39: the explorer.exe start produced none,
+    the same start by hand at 15:43 worked). (seen, retried). If no process after START_SEEN_S, wait
+    START_RETRY_WAIT_S and, still none, start once more (never when a process exists, never a second retry)."""
+    start()
+    waited = 0
+    while waited < START_SEEN_S:
+        sleep(5)
+        waited += 5
+        if count_sw() > 0:
+            return True, False
+    sleep(START_RETRY_WAIT_S)
+    if count_sw() > 0:
+        return True, False
+    log("SW_START_RETRY", f"no SLDWORKS process {START_SEEN_S + START_RETRY_WAIT_S} s after the start: starting once more")
+    start()
+    waited = 0
+    while waited < START_SEEN_S:
+        sleep(5)
+        waited += 5
+        if count_sw() > 0:
+            return True, True
+    return False, True
+
+
 def _sw_pids() -> list[int]:
     procs = read_procs() or []
     return [int(p["pid"]) for p in procs if str(p.get("name", "")).upper() == "SLDWORKS"]
@@ -347,6 +403,16 @@ def restart(f: Facts, v: Verdict, settings: dict) -> bool:
             if not left:
                 break
             time.sleep(1)
+        dead_sw = [int(p["pid"]) for p in f.procs]
+        helpers = helper_pids(read_children(), dead_sw)
+        if helpers:                               # leftovers of the dead instance, by pid, then wait until gone
+            for pid in helpers:
+                subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True, timeout=30)
+            for _ in range(20):
+                if not helper_pids(read_children(), dead_sw):
+                    break
+                time.sleep(1)
+            event("helpers_killed", holder=holder, pids=helpers)
         others = _sw_pids()
         if others:
             msg = f"SLDWORKS still running (pid {', '.join(map(str, others))}) after the kill: not starting a second copy"
@@ -359,10 +425,14 @@ def restart(f: Facts, v: Verdict, settings: dict) -> bool:
             event("restart_failed", holder=holder, why=msg)
             log_line("SW_RESTART_FAILED", f"task {holder}: {msg}")
             return False
-        subprocess.Popen(["explorer.exe", exe])   # memory 12-19: survives the caller, lands in Gabriel's desktop session
+        seen, retried = start_once_seen(
+            lambda: subprocess.Popen(["explorer.exe", exe]),   # memory 12-19: survives the caller, Gabriel's session
+            lambda: len(_sw_pids()), time.sleep, log_line)
+        if retried:
+            event("start_retry", holder=holder, seen=seen)
         deadline = time.time() + START_TIMEOUT_S
         ok = False
-        while time.time() < deadline and not os.path.exists(os.path.join(STATE, "STOP_NOW")):
+        while seen and time.time() < deadline and not os.path.exists(os.path.join(STATE, "STOP_NOW")):
             time.sleep(5)
             if com_probe(settings["sw_python"]):
                 ok = True

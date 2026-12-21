@@ -104,3 +104,60 @@ def test_running_job_age_reads_the_mcp_jobs_file():
     assert wd.running_job_age(data, now) == pytest.approx(120)
     assert wd.running_job_age({"jobs": [{"t_start": now - 900, "state": "done"}]}, now) is None
     assert wd.running_job_age({"jobs": []}, now) is None
+
+
+def test_helper_pids_only_children_of_the_dead_instance():
+    rows = [{"pid": 30060, "ppid": 24772, "name": "sldProcMon.exe"},
+            {"pid": 1304, "ppid": 24772, "name": "swCefSubProc.exe"},
+            {"pid": 19468, "ppid": 9936, "name": "sldworks_fs.exe"},
+            {"pid": 13284, "ppid": 24772, "name": "sldBgDwld.exe"},     # never, even under the dead pid
+            {"pid": 555, "ppid": 29088, "name": "swCefSubProc.exe"}]    # child of a live instance
+    assert wd.helper_pids(rows, [24772]) == [30060, 1304]
+    assert wd.helper_pids(rows, []) == []
+
+
+class _Sim:
+    """Fake start / process count / clock for start_once_seen."""
+
+    def __init__(self, appear_after_start):          # e.g. [None, 10]: 1st start never, 2nd after 10 s
+        self.appear, self.starts, self.t, self.at, self.logs = list(appear_after_start), 0, 0.0, None, []
+
+    def start(self):
+        d = self.appear[self.starts]
+        self.starts += 1
+        if d is not None and self.at is None:
+            self.at = self.t + d
+
+    def count(self):
+        return 1 if self.at is not None and self.t >= self.at else 0
+
+    def sleep(self, s):
+        self.t += s
+
+    def log(self, kind, text):
+        self.logs.append(kind)
+
+
+def test_start_seen_first_time_no_retry():
+    s = _Sim([10])
+    assert wd.start_once_seen(s.start, s.count, s.sleep, s.log) == (True, False)
+    assert s.starts == 1 and s.logs == []
+
+
+def test_start_retried_once_when_no_process_appears():
+    s = _Sim([None, 10])
+    assert wd.start_once_seen(s.start, s.count, s.sleep, s.log) == (True, True)
+    assert s.starts == 2 and s.logs == ["SW_START_RETRY"]
+    assert s.t >= wd.START_SEEN_S + wd.START_RETRY_WAIT_S
+
+
+def test_no_retry_when_the_process_shows_up_late():
+    s = _Sim([50])                                    # after the 45 s window but within the 15 s wait
+    assert wd.start_once_seen(s.start, s.count, s.sleep, s.log) == (True, False)
+    assert s.starts == 1
+
+
+def test_never_more_than_one_retry():
+    s = _Sim([None, None])
+    assert wd.start_once_seen(s.start, s.count, s.sleep, s.log) == (False, True)
+    assert s.starts == 2
