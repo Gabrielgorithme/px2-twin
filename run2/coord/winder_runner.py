@@ -1,8 +1,24 @@
-"""Desktop Winder solver queue runner for sandboxed Gemini workers (coordinator tool, 2026-12-06).
+"""Desktop Winder solver queue runner (coordinator tool, 2026-12-06; two lanes and pyjob 2026-12-21).
 
-Polls C:\\PX2work\\fe_cache\\_winder_queue for ping/solve requests from tools/fe/ccx.py, runs CalculiX jobs
-on Winder via ccx._run_winder_direct() outside the worker sandbox, and writes responses atomically.
-Never deletes anything except individual C:\\PX2work\\fe_jobs\\<job> folders via ccx.remote_rmdir().
+Polls C:\\PX2work\\fe_cache\\_winder_queue for ping/solve/pyjob requests from tools/fe (ccx.py, pyjob.py), runs
+them on Winder outside the worker sandbox, and writes responses atomically. Never deletes anything except
+individual C:\\PX2work\\fe_jobs\\<job> folders via ccx.remote_rmdir() and its own staging folders
+fe_cache\\_pyjobs\\<request id> (tools.fe.pyjob._remove_stage).
+
+Two lanes (audit 12-21, a09 F3: Winder was busy 15 % of the time, yet short solves waited 33 h behind long ones):
+  * the long lane runs any job; the short lane runs only jobs expected to take <= SHORT_S and peak <= SHORT_PEAK_GB;
+  * a short job may also take an idle long lane when no long job is waiting; a long job never takes the short lane;
+  * two jobs run at once only if their expected peaks add up to <= RAM_BUDGET_GB (Winder's RAM minus room for
+    Gabriel's desktop);
+  * threads: a job alone on Winder gets threads_winder (6); the short lane gets 2 and a long job started next to a
+    running short job gets 4 (6 physical cores);
+  * expected time and peak: declared by the request (expect_s, peak_gb), else the last run of the same job name
+    (98 % right on 492 repeats in the 12-06..12-21 log), else the .inp size with the client's "nonlinear" hint
+    (unknown counts as nonlinear, i.e. long);
+  * Winder away: one lane only, everything on this PC as before (solves); pyjobs answer fallback_local and the
+    client runs them in its own worktree.
+Assumed Winder: i7-8750H, 6 cores / 12 threads, 16 GB RAM (a 12-08 note, not read back yet; PX2_WINDER_RAM_GB
+overrides).
 """
 
 from __future__ import annotations
@@ -23,7 +39,7 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 import psutil  # noqa: E402
-from tools.fe import ccx  # noqa: E402
+from tools.fe import ccx, pyjob  # noqa: E402
 from tools.fe.case import FEError, settings  # noqa: E402
 
 _ORIG_SSH = ccx._ssh
@@ -124,6 +140,72 @@ def validate_solve_request(inp_raw: str, cache_root: Path) -> Path:
     return inp
 
 
+# ---- lanes ---------------------------------------------------------------------------------------------------------
+WINDER_RAM_GB = float(os.environ.get("PX2_WINDER_RAM_GB", "16"))
+RAM_BUDGET_GB = WINDER_RAM_GB - 3.5          # Winder is also Gabriel's desktop
+SHORT_S = 300.0
+SHORT_PEAK_GB = 6.0
+SHORT_THREADS = 2
+LANES = ("long", "short")
+DONE_RE = re.compile(r"solve done  \S+: ([A-Za-z0-9_\-]+)\.inp in [\d.]+s -> CCX_DONE 0 (\d+) (\d+)")
+
+
+def load_history(log_path: Path) -> dict:
+    """{job name: {"secs", "peak_gb"}} from the last successful Winder solve of each name in the runner log."""
+    hist: dict = {}
+    try:
+        with open(log_path, encoding="utf-8", errors="replace") as f:
+            for ln in f:
+                if "on msi" in ln:
+                    continue
+                m = DONE_RE.search(ln)
+                if m:
+                    hist[m.group(1)] = {"secs": int(m.group(3)) / 1000.0, "peak_gb": int(m.group(2)) / 2**30}
+    except OSError:
+        pass
+    return hist
+
+
+def predict(req: dict, name: str, size_bytes: int, history: dict) -> tuple[float, float, str]:
+    """(expected seconds, expected peak GB, how it was guessed) for a solve or pyjob request."""
+    if req.get("expect_s") and req.get("peak_gb"):
+        return float(req["expect_s"]), float(req["peak_gb"]), "declared"
+    h = history.get(name)
+    if h:
+        return float(h["secs"]), float(h["peak_gb"]), "last run"
+    if req.get("op") == "pyjob":
+        return float(req.get("expect_s") or 3600.0), float(req.get("peak_gb") or 8.0), "declared peak, time unknown"
+    mb = size_bytes / 1e6
+    if req.get("nonlinear", True):
+        return 120.0 + 100.0 * mb, 0.5 + 0.5 * mb, "inp size, nonlinear"
+    return 10.0 + 8.0 * mb, 0.3 + 0.3 * mb, "inp size, linear"
+
+
+def is_short(expect_s: float, peak_gb: float) -> bool:
+    return expect_s <= SHORT_S and peak_gb <= SHORT_PEAK_GB
+
+
+def pick_lane(short: bool, peak_gb: float, busy: dict, long_waiting: bool, away: bool) -> str | None:
+    """Which lane a job may start in now, or None. busy = {lane: running job's expected peak GB, or None}."""
+    if away:   # everything runs here, one at a time
+        return None if any(v is not None for v in busy.values()) else "long"
+    other = {"long": busy.get("short"), "short": busy.get("long")}
+    fits = {ln: (other[ln] or 0.0) + peak_gb <= RAM_BUDGET_GB or other[ln] is None for ln in LANES}
+    if not short:
+        return "long" if busy.get("long") is None and fits["long"] else None
+    if busy.get("short") is None and fits["short"]:
+        return "short"
+    if busy.get("long") is None and not long_waiting and fits["long"]:
+        return "long"
+    return None
+
+
+def threads_for(lane: str, busy: dict, alone_threads: int) -> int:
+    if lane == "short":
+        return SHORT_THREADS
+    return alone_threads if busy.get("short") is None else max(1, alone_threads - SHORT_THREADS)
+
+
 def main() -> int:
     cache_root = Path(settings()["cache"]).resolve()
     qdir = cache_root / "_winder_queue"
@@ -142,18 +224,26 @@ def main() -> int:
 
     stop_ev = threading.Event()
     winder_state = {"ok": True}
-
-    solving = {"winder": False, "killed": False}
+    lock = threading.Lock()          # guards `lanes` and `history`
+    local_lock = threading.Lock()    # one job at a time on this PC
+    lanes: dict = {ln: None for ln in LANES}   # lane -> {"req_id", "peak", "kind", "winder", "stopped", "rd"}
+    taken: set = set()
+    history = load_history(LOG_PATH)
 
     def away_watch() -> None:
         while not stop_ev.is_set():
             st = away_state(qdir)
-            if st["kill"] and solving["winder"] and not solving["killed"]:
-                solving["killed"] = True
-                log_line(f"Winder away: stopping the Winder solve still running ({kill_winder_ccx()})")
+            if st["kill"]:
+                with lock:
+                    running = [j for j in lanes.values() if j and j["winder"] and not j["stopped"]]
+                    for j in running:
+                        j["stopped"] = True
+                if any(j["kind"] == "solve" for j in running):
+                    log_line(f"Winder away: stopping the Winder solve still running ({kill_winder_ccx()})")
+                for j in running:
+                    if j["kind"] == "pyjob" and j.get("rd"):
+                        log_line(f"Winder away: stopping the Winder pyjob {j['req_id']} ({pyjob.kill_on_winder(j['rd'])})")
             stop_ev.wait(5.0)
-
-    threading.Thread(target=away_watch, name="winder-away", daemon=True).start()
 
     def ping_loop() -> None:
         while not stop_ev.is_set():
@@ -170,6 +260,8 @@ def main() -> int:
     def heartbeat_loop() -> None:
         while not stop_ev.is_set():
             try:
+                with lock:
+                    busy = {ln: (j["req_id"] if j else None) for ln, j in lanes.items()}
                 atomic_write_json(
                     alive_path,
                     {
@@ -177,6 +269,7 @@ def main() -> int:
                         "t": time.time(),
                         "winder_ok": winder_state["ok"],
                         "winder_away": away_state(qdir)["away"],
+                        "lanes": busy,
                         "updated": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                     },
                 )
@@ -184,16 +277,115 @@ def main() -> int:
                 pass
             stop_ev.wait(4.0)
 
+    def respond(req_id: str, rp: Path, resp: dict) -> None:
+        try:
+            atomic_write_json(qdir / f"resp_{req_id}.json", resp)
+        except OSError as exc:
+            log_line(f"failed writing resp_{req_id}.json: {exc}")
+        try:
+            rp.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+    def run_solve(req_id: str, req: dict, inp: Path, job: dict, threads: int) -> dict:
+        t_raw = float(req.get("timeout_s", 3600.0))
+        timeout_s = max(10.0, min(7200.0, t_raw))
+        t0 = time.time()
+        if away_state(qdir)["away"]:
+            log_line(f"solve start {req_id} on msi (Winder away): {inp} (timeout={timeout_s:.0f}s)")
+            with local_lock:
+                out = run_here(inp, timeout_s)
+        else:
+            log_line(f"solve start {req_id}: {inp} (timeout={timeout_s:.0f}s; {job['note']})")
+            out = None
+            job["winder"] = True
+            try:
+                for att in (1, 2):
+                    try:
+                        out, _ = ccx._run_winder_direct(inp, timeout_s, threads=threads)
+                        break
+                    except FEError as exc:
+                        if job["stopped"]:
+                            break
+                        msg = str(exc).lower()
+                        if att == 1 and ("timed out" in msg or "unreachable" in msg):
+                            log_line(f"solve retry {req_id} after transient ssh/scp error: {exc}")
+                            time.sleep(3.0)
+                            continue
+                        raise
+            finally:
+                job["winder"] = False
+            if job["stopped"]:
+                log_line(f"solve {req_id} stopped on Winder (away): re-running it on msi")
+                t0 = time.time()
+                with local_lock:
+                    out = run_here(inp, timeout_s)
+            else:
+                m = re.search(r"CCX_DONE 0 (\d+) (\d+)", out or "")
+                if m:
+                    with lock:
+                        history[inp.stem] = {"secs": int(m.group(2)) / 1000.0, "peak_gb": int(m.group(1)) / 2**30}
+        log_line(f"solve done  {req_id}: {inp.name} in {time.time() - t0:.1f}s -> {out}")
+        return {"ok": True, "out": out}
+
+    def run_pyjob(req_id: str, req: dict, job: dict, threads: int) -> dict:
+        log_line(f"pyjob start {req_id}: {req.get('script')} at {str(req.get('commit'))[:10]} ({job['note']})")
+        t0 = time.time()
+        job["winder"] = True
+
+        def started(rd: str) -> None:
+            job["rd"] = rd
+        try:
+            resp = pyjob.run_on_winder(req_id, req, threads, on_started=started)
+        except FEError as exc:
+            msg = str(exc).lower()
+            if job["stopped"] or "unreachable" in msg or "timed out" in msg or "copy failed" in msg:
+                log_line(f"pyjob {req_id} could not run on Winder ({exc}): the client runs it on msi")
+                return {"ok": False, "fallback_local": True, "error": f"Winder not usable: {exc}"}
+            raise
+        finally:
+            job["winder"] = False
+        if job["stopped"]:
+            log_line(f"pyjob {req_id} stopped on Winder (away): the client runs it on msi")
+            return {"ok": False, "fallback_local": True, "error": "Winder away: stopped there, run it here"}
+        m = re.search(r"PYJOB_DONE 0 (\d+) (\d+)", resp.get("out", ""))
+        if m:
+            with lock:
+                history[f"pyjob:{req.get('script')}"] = {"secs": int(m.group(2)) / 1000.0,
+                                                         "peak_gb": int(m.group(1)) / 2**30}
+        log_line(f"pyjob done  {req_id}: {req.get('script')} in {time.time() - t0:.1f}s -> {resp.get('out', '')[-120:]}"
+                 f"; placed {len(resp.get('placed') or [])} files")
+        return resp
+
+    def lane_worker(lane: str, req_id: str, rp: Path, req: dict, inp: Path | None, threads: int) -> None:
+        job = lanes[lane]
+        try:
+            if req.get("op") == "pyjob":
+                resp = run_pyjob(req_id, req, job, threads)
+            else:
+                resp = run_solve(req_id, req, inp, job, threads)
+        except Exception as exc:
+            log_line(f"req failed  {req_id}: {exc}")
+            resp = {"ok": False, "error": str(exc)}
+        respond(req_id, rp, resp)
+        with lock:
+            lanes[lane] = None
+            taken.discard(req_id)
+
+    threading.Thread(target=away_watch, name="winder-away", daemon=True).start()
     threading.Thread(target=ping_loop, name="winder-ping", daemon=True).start()
     hb = threading.Thread(target=heartbeat_loop, name="winder-heartbeat", daemon=True)
     hb.start()
-    log_line(f"winder_runner started (pid={os.getpid()}, qdir={qdir}, cache={cache_root})")
+    log_line(f"winder_runner started (pid={os.getpid()}, qdir={qdir}, cache={cache_root}, lanes long+short, "
+             f"RAM budget {RAM_BUDGET_GB:g} GB, {len(history)} job names in history)")
 
     try:
         while not stop_ev.is_set():
-            reqs = sorted(qdir.glob("req_*.json"))
-            for rp in reqs:
+            pending = []   # (req_id, rp, req, inp, short, peak, note) in file-name (= time) order
+            for rp in sorted(qdir.glob("req_*.json")):
                 req_id = rp.stem[4:]
+                if req_id in taken:
+                    continue
                 if not REQ_ID_RE.fullmatch(req_id):
                     log_line(f"ignoring invalid req file name: {rp.name}")
                     try:
@@ -201,65 +393,55 @@ def main() -> int:
                     except OSError:
                         pass
                     continue
-                resp_path = qdir / f"resp_{req_id}.json"
                 try:
                     req = json.loads(rp.read_text(encoding="utf-8"))
                     op = req.get("op")
+                    away = away_state(qdir)["away"]
                     if op == "ping":
-                        if away_state(qdir)["away"]:
-                            # solves are still served (on this PC), so callers keep using the runner
-                            resp = {"ok": True, "winder_ok": True, "served_on": "msi (Winder away)"}
-                        else:
-                            ok_val = bool(ccx.winder_ok())
-                            winder_state["ok"] = ok_val
-                            resp = {"ok": True, "winder_ok": ok_val}
-                    elif op == "solve":
+                        # answered at once from the ping thread's state; solves are served even when Winder is away
+                        resp = ({"ok": True, "winder_ok": True, "served_on": "msi (Winder away)"} if away
+                                else {"ok": True, "winder_ok": winder_state["ok"]})
+                        respond(req_id, rp, resp)
+                        continue
+                    if op == "pyjob" and away:
+                        respond(req_id, rp, {"ok": False, "fallback_local": True, "error": "Winder away"})
+                        continue
+                    if op == "solve":
                         inp = validate_solve_request(str(req.get("inp_path") or ""), cache_root)
-                        t_raw = float(req.get("timeout_s", 3600.0))
-                        timeout_s = max(10.0, min(7200.0, t_raw))
-                        t0 = time.time()
-                        if away_state(qdir)["away"]:
-                            log_line(f"solve start {req_id} on msi (Winder away): {inp} (timeout={timeout_s:.0f}s)")
-                            out = run_here(inp, timeout_s)
-                        else:
-                            log_line(f"solve start {req_id}: {inp} (timeout={timeout_s:.0f}s)")
-                            out = None
-                            solving.update(winder=True, killed=False)
-                            try:
-                                for att in (1, 2):
-                                    try:
-                                        out, _ = ccx._run_winder_direct(inp, timeout_s)
-                                        break
-                                    except FEError as exc:
-                                        if solving["killed"]:
-                                            break
-                                        msg = str(exc).lower()
-                                        if att == 1 and ("timed out" in msg or "unreachable" in msg):
-                                            log_line(f"solve retry {req_id} after transient ssh/scp error: {exc}")
-                                            time.sleep(3.0)
-                                            continue
-                                        raise
-                            finally:
-                                solving["winder"] = False
-                            if solving["killed"]:
-                                log_line(f"solve {req_id} stopped on Winder (away): re-running it on msi")
-                                t0 = time.time()
-                                out = run_here(inp, timeout_s)
-                        log_line(f"solve done  {req_id}: {inp.name} in {time.time() - t0:.1f}s -> {out}")
-                        resp = {"ok": True, "out": out}
+                        name, size = inp.stem, inp.stat().st_size
+                    elif op == "pyjob":
+                        inp, name, size = None, f"pyjob:{req.get('script')}", 0
                     else:
-                        resp = {"ok": False, "error": f"refused: unknown op {op!r}"}
-                except (FEError, Exception) as exc:
+                        respond(req_id, rp, {"ok": False, "error": f"refused: unknown op {op!r}"})
+                        continue
+                    with lock:
+                        exp_s, peak, how = predict(req, name, size, history)
+                    pending.append((req_id, rp, req, inp, is_short(exp_s, peak), peak,
+                                    f"expect {exp_s:.0f} s, {peak:.1f} GB by {how}"))
+                except Exception as exc:
                     log_line(f"req failed  {req_id}: {exc}")
-                    resp = {"ok": False, "error": str(exc)}
+                    respond(req_id, rp, {"ok": False, "error": str(exc)})
+            away = away_state(qdir)["away"]
+            placed: set = set()
+            for i, (req_id, rp, req, inp, short, peak, note) in enumerate(pending):
+                long_waiting = any(not p[4] and p[0] not in placed for p in pending[:i])
                 try:
-                    atomic_write_json(resp_path, resp)
-                except OSError as exc:
-                    log_line(f"failed writing {resp_path.name}: {exc}")
-                try:
-                    rp.unlink(missing_ok=True)
-                except OSError:
-                    pass
+                    waited = max(0.0, time.time() - rp.stat().st_mtime)
+                except OSError:      # the client gave up on it meanwhile
+                    continue
+                with lock:
+                    busy = {ln: (j["peak"] if j else None) for ln, j in lanes.items()}
+                    lane = pick_lane(short, peak, busy, long_waiting, away)
+                    if lane is None:
+                        continue
+                    threads = threads_for(lane, busy, int(settings()["threads_winder"]))
+                    lanes[lane] = {"req_id": req_id, "peak": peak, "kind": req.get("op"), "winder": False,
+                                   "stopped": False, "rd": None,
+                                   "note": f"lane {lane}, {threads} threads, {note}, waited {waited:.0f} s"}
+                    taken.add(req_id)
+                placed.add(req_id)
+                threading.Thread(target=lane_worker, args=(lane, req_id, rp, req, inp, threads),
+                                 name=f"winder-{lane}", daemon=True).start()
             time.sleep(0.4)
     except KeyboardInterrupt:
         log_line("winder_runner stopped (KeyboardInterrupt)")
