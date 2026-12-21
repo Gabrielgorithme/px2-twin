@@ -263,6 +263,15 @@ Nothing is left for this task. For the coordinator:
 - the swivel rule for 12-21 (`swivel_clearance.py --url` on a running server) was not re-run. The handle and arm files
   are unchanged, so it is low value (ideas).
 
+## Tests (session 3, one pytest at a time, after the re-registration)
+- `tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py
+  px2_twin/sims/latch_contact/test_chk1.py tests/test_fe_trig.py`: **99 passed** (208 s).
+- `tests/test_fe_move.py tests/test_fe_dmesh.py tests/test_fe_export.py`: all passed (none left in pytest's lastfailed).
+  `test_real_midplate_moving_export_shared_urls_and_check_file` failed once, before `_check/moving_5samples` was
+  regenerated on the new mesh (61450 vs 59442 shape), and passed after.
+- `px2_twin/web/3d/test_view_mesh.py`: **5 passed** (1236 s, mostly waiting on the browser lock while the run's suite ran).
+  A first attempt was stopped by my own 900 s `timeout` while waiting on that lock. It was not a failure.
+
 ## Tests (session 2, one pytest at a time)
 - `tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py
   px2_twin/sims/latch_contact/test_chk1.py tests/test_fe_trig.py tests/test_fe_pick.py`: **101 passed**.
