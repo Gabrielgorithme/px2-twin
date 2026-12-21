@@ -114,3 +114,16 @@ Not queued (his backlog): strings around cams, 0.78 display strain, SK75 modulus
 | G4 | Conditional | Tensioner geometry change, only if a row at the real case is above u 0.85 | Converged u and spot picture | TENSIONER-RESOLVE |
 | G5 | Conditional | Trigger geometry or bench change, only if a build breaks the 1.5 deg creep floor or self-opens | Failing draws, hold-angle plot | TRIG-TOL-REAL |
 | — | Standing | Request a quote for the Koyo HK0608 (his action) | — | — |
+
+## Added by the pilot (12-21)
+
+| Task | What | Size (h) |
+|---|---|---|
+| REWORK-SAME-SLOT | Dispatch a rework to the worktree that holds its builder session when it is free | 0.5 |
+| GREEN-SAYS-WHAT | "green (slow tests pending since <sha>)"; log "paused by <task>" once; pause slow tests only while a heavy job runs on this PC | 1 |
+| STOP-LINE-ENFORCED | A handoff row above the spec's stop line parks the task with a card instead of ending ready | 1 |
+| MERGE-SKIP-DOCS | Let the targeted-test skip see which docs/ files a twin-wide test really reads | 2 |
+| UP-WARNS-WINDER | `coord.py up` warns when the Winder runner's heartbeat is stale or its process is gone | 0.3 |
+| TENSIONER-ROOT-RADIUS, DRYFIRE-EA-LOAD, DRYFIRE-REJUDGE | Cutter radius at the Tensioner's root corner; the dry-fire load; then the question to Gabriel | 3 |
+| PLATE-CORNER-SHAPE | Right carriage plate corner at 0.951 fatigue with the largest cutter: shape options for Gabriel | 1 |
+| PULL-CHECK-ALIGN | Now unblocked: 10 N minimum judged at r 38 mm with the rest setting named | 0.5 |

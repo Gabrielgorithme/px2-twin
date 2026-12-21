@@ -15,7 +15,7 @@ Numbers are this run's unless marked "estimate". Costs are list-price equivalent
 7. The coordinator side cost about $115/day after 12-17, against $61/day before (a05, estimate from transcripts).
 8. The dashboard's "merged around" ETA was off by 254 min median; the new display back-tests at 22 min (a11).
 9. 39 numeric rules traced; 14 are real limits, 18 guidelines. 7075-T6 now has one value: yield 460 MPa, fatigue 338 MPa.
-10. All eleven packages are landed and pushed. Pilot result: `{PILOT_SUMMARY_LINE}`.
+10. All eleven packages are landed and pushed. Pilot result: four tasks merged in 1 h 57 min, none parked, merges 0.6 to 14 min, 10 % of builder time on tests, 6 process faults found (4 fixed the same day); see section 12.
 
 ## 2. Baseline (this run)
 
@@ -276,7 +276,7 @@ Gabriel (12-21): the agent-SolidWorks interface is "one of the long term process
 
 **Improvement loop:** each run closes with a step that runs `fluency_report.py`, turns the top causes into hints, helpers or skill lines, and pushes them to the MCP repo. Workers say in their result block when they wrote a helper twice.
 
-**Pilot numbers:** `{PILOT_SW}`.
+**Pilot numbers:** one CAD task (PLATE-R075-CHECK, read-only): 23 calls, 15 scripts, 3 failed (20 %, too few to compare), all 3 with a specific hint and retried; helpers in 40 % of scripts; every call tagged with the task id.
 
 ## 9. Worked example: TRIG-INSERT (12-21)
 
@@ -332,9 +332,9 @@ Gabriel (12-21): the agent-SolidWorks interface is "one of the long term process
 
 | Question | When |
 |---|---|
-| Over-travel trim: about 0.13 mm off the over-travel flank of both triggers (margin 0.74° nominal vs 1.06° worst case) | Run start: `{ANSWER_G1}` |
-| Trigger pull value at the real force: 15 N target with 10 N hard minimum, or 15 N hard | After TRIG-REAL-LOAD: `{ANSWER_G2}` |
-| Dry-fire load case: cord stiffness EA 1,200 kN, or the top of the real band (272 kN) times a sourced allowance | After the dry-fire tasks: `{ANSWER_G3}` |
+| Over-travel trim: about 0.13 mm off the over-travel flank of both triggers (margin 0.74° nominal vs 1.06° worst case) | Run start: not asked: its task was not in the pilot queue |
+| Trigger pull value at the real force: 15 N target with 10 N hard minimum, or 15 N hard | After TRIG-REAL-LOAD: answered 12-21: 10 N hard minimum, 15 N target ("Yes if 10N is reasonable, I have no idea what a normal trigger pull force is"; 10 N = 2.25 lb, the light end of published crossbow triggers). Simulated worst case 10.0 N: on the minimum, no margin |
+| Dry-fire load case: cord stiffness EA 1,200 kN, or the top of the real band (272 kN) times a sourced allowance | After the dry-fire tasks: not asked: needs the two dry-fire studies first. TENSIONER-RESOLVE shows why it matters (root corner 0.76-1.02 of yield at the estimated true peak, sharp CAD edge) |
 
 ## 12. Pilot against the baseline
 
@@ -343,20 +343,20 @@ Four pilot tasks, one of each kind (one more than the brief's 2-3): TENSIONER-RE
 | Metric | Baseline | Pilot |
 |---|---|---|
 | Selftest (full, 125 cases) | T49 and T50 already failed on the pre-audit main | 122 of 125 on 1227952b; T49, T50, T57 fixed in d7b9ce2b and re-run with 26 neighbouring cases: all pass. The full 125 were not re-run after that one-line fix |
-| Merge, `Merging` to merged, median / p90 (min) | 37 / 173 | `{PILOT_MERGE}` |
-| Merge-time targeted re-runs skipped | 0 | `{PILOT_SKIPS}` |
-| Builder test share of wall | 38 % | `{PILOT_TEST_SHARE}` |
-| Tasks with more than one builder session | 62 % | `{PILOT_MULTI_SESSION}` |
-| First-pass rate | 27 % | `{PILOT_FIRST_PASS}` |
-| Audits skipped by tier | 0 | `{PILOT_AUDITS}` |
-| Main red | 156.6 h in 17 periods | `{PILOT_MAIN_RED}` |
-| SolidWorks script failure rate | 10.8 % | `{PILOT_SW_FAIL}` |
-| SolidWorks calls per CAD task | 60 median | `{PILOT_SW_CALLS}` |
-| Start-up reading per session | about 10k tokens | `{PILOT_STARTUP_TOKENS}` |
-| Worker cost per task, median (USD) | 8.9 | `{PILOT_COST}` |
-| Coordinator side per day (USD) | about 115 (estimate) | `{PILOT_COORD_COST}` |
-| Questions reaching Gabriel | 10 escalations in 4 days (12-18..21) | `{PILOT_QUESTIONS}` |
-| Idle slot time with no logged cause | 97 % | `{PILOT_IDLE_UNKNOWN}` |
+| Merge, `Merging` to merged, median / p90 (min) | 37 / 173 | 5.4 / 14.2 (0.6, 0.7, 10.2, 14.2; three were docs-and-data merges on the light path) |
+| Merge-time targeted re-runs skipped | 0 | 0 of 4: every merge adds an audit note under ops/ and every task lists the line-endings test, and either one blocked the rule. Fixed in 6150eb8d; replayed on the pilot's merges, 1 of 4 would skip. Twin-wide tests still run again (their code walks docs/): follow-up |
+| Builder test share of wall | 38 % | 10 % (1,122 s of 11,093 s builder time) |
+| Tasks with more than one builder session | 62 % | 50 % (2 of 4, one rework each; both reworks got a cold session in another worktree, 0 resumed: dispatch fault, open) |
+| First-pass rate | 27 % | 50 % (2 of 4) |
+| Audits skipped by tier | 0 | 0 of 5 audits; PLAY-CUSHIONS, expected on the automatic tier, got a full audit (98 s; cause not checked) |
+| Main red | 156.6 h in 17 periods | 0 periods in 2 h, but "green" did not cover the slow tests: one had been failing since before the pilot (fixed by PLAY-CUSHIONS), and the post-merge slow run only started at 19:26 after a memory-heavy task ended |
+| SolidWorks script failure rate | 10.8 % | 20 % (3 of 15 scripts, one task) |
+| SolidWorks calls per CAD task | 60 median | 23 (one task) |
+| Start-up reading per session | about 10k tokens | not measured the same way: the first request of each of the 11 sessions carried about 50k tokens, system prompt and tools included |
+| Worker cost per task, median (USD) | 8.9 | 6.2 (3.9, 5.3, 7.0, 9.1; total 25.3) |
+| Coordinator side per day (USD) | about 115 (estimate) | about 3.5 for the 2 h pilot at list price (about 42 a day at that pace; estimate, 7.5 M cached tokens read) |
+| Questions reaching Gabriel | 10 escalations in 4 days (12-18..21) | 1 (trigger pull), answered in minutes; asked in the coordinator's session, since then through the asker only (`run2.py ask`) |
+| Idle slot time with no logged cause | 97 % | not computed on 4 tasks; every idle line now names its cause ("nothing left to start") |
 
 **What the pilot must show:**
 - The smoke step stays under about 600 s on a UI or toy merge.
@@ -368,3 +368,32 @@ Four pilot tasks, one of each kind (one more than the brief's 2-3): TENSIONER-RE
 - The SolidWorks call log shows the task id as its session tag (proof the environment reaches the MCP server).
 - The read-only lane runs on Winder, or the task falls back to this PC when Winder is down.
 - The coordinator, started cold from the new COORDINATOR.md and skill, breaks no rule an archived memory note covered.
+
+**What it showed (Run 4, 12-21 17:29 to 19:26, main 2af0a04c):**
+
+| Expected | Seen |
+|---|---|
+| Smoke step under about 600 s | Yes: 405 s on PLAY-CUSHIONS (1 test) |
+| A background chunk gives way | Yes, after 4 s; it then stayed paused for 2 h behind one memory-heavy task, with no log line saying so |
+| A post-merge red names its merge | Not exercised: no red. The slow tests of PLAY-CUSHIONS (49 files) were queued on its commit |
+| Pre-warm skipped on data-only checks | Not seen: the pre-warm ran after each merge (6 to 34 s) |
+| Nightly run once on an idle PC | Due at 01:07, after this report |
+| Queue-error card for a wrong test path | Not exercised |
+| SolidWorks log carries the task id | Yes, 23 of 23 calls |
+| Read-only lane on Winder | Partly: the audit was dispatched "SolidWorks on Winder, read-only" and made no SolidWorks call; the build used this PC |
+| Cold coordinator breaks no archived rule | None found. It asked one question in its own session; Gabriel then ruled that all questions go through the asker |
+
+**Faults the pilot found:**
+
+| Fault | State |
+|---|---|
+| The run could not load its SolidWorks watchdog (dataclass module not registered before load) | Fixed, 973c3dc2, with a test that loads every coord module |
+| No route for a question from a task that is not parked | Fixed, 92fdfed6 (`run2.py ask`) |
+| The targeted-test skip at merge could never fire | Partly fixed, 6150eb8d (see the table) |
+| `coord.py up` gave no warning for a dead Winder runner | Open |
+| A rework goes to the first free worktree, not the one holding its session (2 of 2 cold) | Open |
+| "Main green" does not say which tests it covers; slow tests pause silently behind a heavy task | Open |
+| A spec's "stop and park above u 0.85" was not enforced: TENSIONER-RESOLVE ended ready at 0.76-1.02 | Open |
+| The auditor skipped the full suite before landing; a slow test broken by Run 3's last merge stayed hidden about 3 h | Covered from now on by the post-merge slow run; first full cycle at 01:07 |
+
+Dashboard changes asked by Gabriel during the pilot (clay-orange accent, red only for what needs him, a twin-server Start/Kill row in Status) are installed in `C:\PX2work\dashboard`, outside the repo.
