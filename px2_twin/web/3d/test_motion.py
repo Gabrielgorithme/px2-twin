@@ -25,7 +25,6 @@ from headless_dump import dump_dom  # noqa: E402
 # The mesh set the workstation opens build p2_pick on (meshes/index.json "builds"), not a hard-coded id.
 _IDX = json.loads((V3D / "meshes" / "index.json").read_text(encoding="utf-8"))
 MESH = _IDX["builds"].get("p2_pick") or _IDX["default"]
-RULE = V3D / "twin" / f"swivel_rule_{MESH}.json"
 BROWSERS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
@@ -34,8 +33,12 @@ BROWSERS = [
 BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
 
 
-def test_swivel_rule_is_a_stated_display_rule():
-    R = json.loads(RULE.read_text(encoding="utf-8"))
+# Every mesh set a build is served on: a CAD resync that re-points a build without a rule leaves the swivel still in the
+# timeline and in Play (12-20 and 12-21 sets, Gabriel 12-20 and 12-21). Fix: checks/swivel_clearance.py --mesh <id>.
+@pytest.mark.parametrize("mesh", sorted(set(_IDX["builds"].values())))
+def test_swivel_rule_is_a_stated_display_rule(mesh):
+    R = json.loads((V3D / "twin" / f"swivel_rule_{mesh}.json").read_text(encoding="utf-8"))
+    assert R["mesh"] == mesh
     assert R["part"] == "HandleSwivel#1" and R["pivot"]["node"] == "M4x30#5" and R["driver_part"] == "lever"
     assert "display rule" in R["provenance"] and "not a simulation" in R["provenance"]
     o = R["pivot"]["origin_B"]
