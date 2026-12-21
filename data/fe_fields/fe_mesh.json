@@ -10,7 +10,7 @@
   "mid_dist_p95_mm": 0.25,
   "mid_dist_max_mm": 1.0
  },
- "total_bytes": 14775504,
+ "total_bytes": 14751408,
  "meshes": {
   "00fc41ee4cd9": {
    "id": "00fc41ee4cd9",
@@ -193,6 +193,28 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-1212: FE-TRIG's 3D trigger service sub-model with the block cut from the 12-12 STEP (docs/fe/fe1212/trig_block_ball.py, fe1212_trig_600_service_b14_block_hole); same balls plus one r 0.35 ball at the hole edge, holds, peak_in; two-density 173.2 -> 179.4 MPa (+3.46 %) against h 0.28 (45c37b05ec1afc56)"
+  },
+  "112b7b09d452": {
+   "id": "112b7b09d452",
+   "pos": "fmesh_112b7b09d452.pos.f32",
+   "edge": "fmesh_112b7b09d452.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 14841,
+   "n_edges": 44601,
+   "n_faces": 29734,
+   "bytes": 356496,
+   "n_border_edges": 0,
+   "n_nonmanifold_excess": 0,
+   "edges_expected": 44601,
+   "fe_key": "f0ecc4a2415d80c9",
+   "body": 0,
+   "mirror_y": false,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": null,
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "CAD-RESYNC-1220 re-solve on the px2_2026-12-21 plates (SEAR-BACKER's T-bone slot, SLOT-TBONE; pin D moved): docs/fe/resync1220/solve.py slot midplateV2_station (FE-MOVE2's station case, both plates from the set), study f0ecc4a2415d80c9 (207,259 nodes; same groove-edge singular corner, 134.77 MPa, +14.0 % from h 0.205 to 0.103 mm, not converged as on 12-17 and 12-20, 200 mm from the slot), stations docs/fe/resync1220/stations_midplate1221.py (moving_midplate_v7; in-house vs CalculiX -0.038 %). Before: 37470a4bc8f237a4 on the 12-17 plates (LIMB-TWIN); f6565c5271d598c8 on the 12-20 plate (FE-PLATES-1219, not registered). FE-EXPORT: MID-BR's pick case on the final CAD plates (docs/fe/crosscheck/mid_br.py pick_final, midbr_pick_final_fronty; d1c49d1a973acd20's drawn-groove plate sits up to 1.31 mm off the CAD's); FE-MOVE2: the same case with h 0.5 balls at the front slot's rear end (-181, 15.5) and the rear hole (-186, 16) and h 0.25 r 2.0 balls on both front screw hole axes at the plate faces y 3.5 and 7.5 (docs/fe/fe_move/move2.py station_case), moving-load stations on its mesh (docs/fe/fe_move/stations_midplate.py --move2)"
   },
   "11629e3151d3": {
    "id": "11629e3151d3",
@@ -782,6 +804,28 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-KNOB (docs/fe/knob/fe_knob.py), knobtwin_rear_1"
   },
+  "5e17deb0e32b": {
+   "id": "5e17deb0e32b",
+   "pos": "fmesh_5e17deb0e32b.pos.f32",
+   "edge": "fmesh_5e17deb0e32b.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 14841,
+   "n_edges": 44601,
+   "n_faces": 29734,
+   "bytes": 356496,
+   "n_border_edges": 0,
+   "n_nonmanifold_excess": 0,
+   "edges_expected": 44601,
+   "fe_key": "f0ecc4a2415d80c9",
+   "body": 0,
+   "mirror_y": true,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": null,
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "CAD-RESYNC-1220 re-solve on the px2_2026-12-21 plates (SEAR-BACKER's T-bone slot, SLOT-TBONE; pin D moved): docs/fe/resync1220/solve.py slot midplateV2_station (FE-MOVE2's station case, both plates from the set), study f0ecc4a2415d80c9 (207,259 nodes; same groove-edge singular corner, 134.77 MPa, +14.0 % from h 0.205 to 0.103 mm, not converged as on 12-17 and 12-20, 200 mm from the slot), stations docs/fe/resync1220/stations_midplate1221.py (moving_midplate_v7; in-house vs CalculiX -0.038 %). Before: 37470a4bc8f237a4 on the 12-17 plates (LIMB-TWIN); f6565c5271d598c8 on the 12-20 plate (FE-PLATES-1219, not registered). FE-EXPORT: MID-BR's pick case on the final CAD plates (docs/fe/crosscheck/mid_br.py pick_final, midbr_pick_final_fronty; d1c49d1a973acd20's drawn-groove plate sits up to 1.31 mm off the CAD's); FE-MOVE2: the same case with h 0.5 balls at the front slot's rear end (-181, 15.5) and the rear hole (-186, 16) and h 0.25 r 2.0 balls on both front screw hole axes at the plate faces y 3.5 and 7.5 (docs/fe/fe_move/move2.py station_case), moving-load stations on its mesh (docs/fe/fe_move/stations_midplate.py --move2)"
+  },
   "6cde0304648d": {
    "id": "6cde0304648d",
    "pos": "fmesh_6cde0304648d.pos.f32",
@@ -1024,28 +1068,6 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-COCK (docs/fe/cocking/fe_cock.py), platearm_rear_stop_e40"
   },
-  "8bb143aa6e00": {
-   "id": "8bb143aa6e00",
-   "pos": "fmesh_8bb143aa6e00.pos.f32",
-   "edge": "fmesh_8bb143aa6e00.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 15343,
-   "n_edges": 46107,
-   "n_faces": 30738,
-   "bytes": 368544,
-   "n_border_edges": 0,
-   "n_nonmanifold_excess": 0,
-   "edges_expected": 46107,
-   "fe_key": "37470a4bc8f237a4",
-   "body": 0,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": null,
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "LIMB-TWIN re-solve on the px2_2026-12-17 plates (coordinator 12-18): docs/fe/fe_move/move2.py station_case with MESH_SET px2_2026-12-17 (both plates; STOPS-CAD stop holes and boss, TRIG-STOCK bush hole), study 37470a4bc8f237a4 (219,546 nodes; groove-edge singular corner 99.4 / 109.2 / 135.8 MPa, not converged as before), stations docs/fe/fe_move/stations_midplate.py --final --move2 (moving_midplate_v6; in-house vs CalculiX +0.015 % in the bridge window). Before: FE-EXPORT: MID-BR's pick case on the final CAD plates (docs/fe/crosscheck/mid_br.py pick_final, midbr_pick_final_fronty; d1c49d1a973acd20's drawn-groove plate sits up to 1.31 mm off the CAD's); FE-MOVE2: the same case with h 0.5 balls at the front slot's rear end (-181, 15.5) and the rear hole (-186, 16) and h 0.25 r 2.0 balls on both front screw hole axes at the plate faces y 3.5 and 7.5 (docs/fe/fe_move/move2.py station_case), moving-load stations on its mesh (docs/fe/fe_move/stations_midplate.py --move2)"
-  },
   "8bce39cb2ac1": {
    "id": "8bce39cb2ac1",
    "pos": "fmesh_8bce39cb2ac1.pos.f32",
@@ -1225,28 +1247,6 @@
    "sym_y": -0.05,
    "n_sym_plane_faces_dropped": 384,
    "source": "FE-BOW Tensioner 3D STEP cross-check of TENS-ROOT2 (docs/fe/crosscheck/fe_bow.py, febow_tens_c_latched_E40) [LIMB-TWIN 12-18: re-solved on the 12-17 Tensioner (BOW-CAD T6 wing), docs/fe/crosscheck/fe_bow1217.py febow1217_tens_c_latched_E40, washer plane z 10.4; was e1b4d0d0de9915da]"
-  },
-  "b2d67fb834e1": {
-   "id": "b2d67fb834e1",
-   "pos": "fmesh_b2d67fb834e1.pos.f32",
-   "edge": "fmesh_b2d67fb834e1.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 15343,
-   "n_edges": 46107,
-   "n_faces": 30738,
-   "bytes": 368544,
-   "n_border_edges": 0,
-   "n_nonmanifold_excess": 0,
-   "edges_expected": 46107,
-   "fe_key": "37470a4bc8f237a4",
-   "body": 0,
-   "mirror_y": true,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": null,
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "LIMB-TWIN re-solve on the px2_2026-12-17 plates (coordinator 12-18): docs/fe/fe_move/move2.py station_case with MESH_SET px2_2026-12-17 (both plates; STOPS-CAD stop holes and boss, TRIG-STOCK bush hole), study 37470a4bc8f237a4 (219,546 nodes; groove-edge singular corner 99.4 / 109.2 / 135.8 MPa, not converged as before), stations docs/fe/fe_move/stations_midplate.py --final --move2 (moving_midplate_v6; in-house vs CalculiX +0.015 % in the bridge window). Before: FE-EXPORT: MID-BR's pick case on the final CAD plates (docs/fe/crosscheck/mid_br.py pick_final, midbr_pick_final_fronty; d1c49d1a973acd20's drawn-groove plate sits up to 1.31 mm off the CAD's); FE-MOVE2: the same case with h 0.5 balls at the front slot's rear end (-181, 15.5) and the rear hole (-186, 16) and h 0.25 r 2.0 balls on both front screw hole axes at the plate faces y 3.5 and 7.5 (docs/fe/fe_move/move2.py station_case), moving-load stations on its mesh (docs/fe/fe_move/stations_midplate.py --move2)"
   },
   "bac312f04082": {
    "id": "bac312f04082",
@@ -1734,7 +1734,7 @@
    "shot_peak_154gr_E40_c_assembly": "1e4f5d13245c"
   },
   "MirrorSliderBody_MidPlateV2#1": {
-   "L1_cocking_MID_BR_pick_7075": "b2d67fb834e1"
+   "L1_cocking_MID_BR_pick_7075": "5e17deb0e32b"
   },
   "MirrorSliderBody_OutPlateV2#1": {
    "latched_rear_stop_E40_cock": "ac2e29349c2c",
@@ -1791,7 +1791,7 @@
    "latched_517_mu030": "6e5a6c639533"
   },
   "SliderBody_MidPlateV2#1": {
-   "L1_cocking_MID_BR_pick_7075": "8bb143aa6e00"
+   "L1_cocking_MID_BR_pick_7075": "112b7b09d452"
   },
   "SliderBody_OutPlateV2#1": {
    "latched_rear_stop_E40_cock": "91a9b8a58e14",
@@ -2108,17 +2108,17 @@
   ],
   "MirrorSliderBody_MidPlateV2#1": [
    {
-    "mesh": "b2d67fb834e1",
-    "n_edges": 46107,
-    "n_edges_read_back_unique": 46107,
-    "edges_expected": 46107,
+    "mesh": "5e17deb0e32b",
+    "n_edges": 44601,
+    "n_edges_read_back_unique": 44601,
+    "edges_expected": 44601,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0119,
-    "mid_dist_max_mm": 1.3494,
-    "position_ok": false
+    "mid_dist_p95_mm": 0.0104,
+    "mid_dist_max_mm": 0.3116,
+    "position_ok": true
    }
   ],
   "MirrorSliderBody_OutPlateV2#1": [
@@ -2465,17 +2465,17 @@
   ],
   "SliderBody_MidPlateV2#1": [
    {
-    "mesh": "8bb143aa6e00",
-    "n_edges": 46107,
-    "n_edges_read_back_unique": 46107,
-    "edges_expected": 46107,
+    "mesh": "112b7b09d452",
+    "n_edges": 44601,
+    "n_edges_read_back_unique": 44601,
+    "edges_expected": 44601,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0119,
-    "mid_dist_max_mm": 1.3494,
-    "position_ok": false
+    "mid_dist_p95_mm": 0.0104,
+    "mid_dist_max_mm": 0.3116,
+    "position_ok": true
    }
   ],
   "SliderBody_OutPlateV2#1": [
