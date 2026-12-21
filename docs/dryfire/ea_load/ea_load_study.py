@@ -2,6 +2,7 @@
 
     python -m docs.dryfire.ea_load.ea_load_study repro   DRY-LOADS' EA 222.5 row on the build it was made on (b6a9d064)
     python -m docs.dryfire.ea_load.ea_load_study today   today's p2_sized, limb E 37 (design case) and 35 GPa
+    python -m docs.dryfire.ea_load.ea_load_study sens    today's, E 35, EA 222.5: seam width, held mu, pose step
     python -m docs.dryfire.ea_load.ea_load_study table   the markdown table from ea_load.json
 
 The chain is DRY-LOADS' (docs/dryfire/dry_loads_study.py: family, nut-held energy, solved past-brace poses), with
@@ -30,6 +31,8 @@ EAS = {"222.5": 222.5, "272": EA_TOP, "272 x factor": EA_TOP * FACTOR, "1200": 1
        "272 x factor high": EA_TOP * FACTOR_HI, "140": 140.0}
 KEYS = ("Tp", "Ts", "pin", "clamp")
 DTS = (0.5, 0.25)
+T_END_MS = 8.5  # the first stop is over by 8.1 ms (the bow back at brace); the rebound after it is not modelled, and
+#                 left to run it can carry the slack string's nock off the stretch table (DRY-LOADS A.2)
 
 
 def definition(old: bool) -> dict:
@@ -91,7 +94,7 @@ def run(c: dict, ea_kn: float, dt: float) -> dict:
     kw = simulate_kwargs(dt)
     tw = simulate(c["setup"].fields(ea_kn * 1e3), 0.0, c["e_shot"], c["x_l"], **kw)
     f = fields_past_brace(c["setup"], ea_kn * 1e3, c["tab"], c["poses"], c["free"])
-    r = simulate(f, 0.0, c["e_shot"], c["x_l"], dry_fire_past_brace=True, **kw)
+    r = simulate(f, 0.0, c["e_shot"], c["x_l"], dry_fire_past_brace=True, t_max_ms=T_END_MS, **kw)
     h = {k: np.asarray(v, float) for k, v in r.history.items()}
     # strain rate of the cord while it loads up to the peak (10 to 90 % of peak, records every 10 us)
     rate = {}
@@ -108,6 +111,28 @@ def run(c: dict, ea_kn: float, dt: float) -> dict:
             "strain_rate_per_s": rate, "energy_residual_mJ": 1e3 * float(r.energy_residual_max_J)}
 
 
+def whole_window(c: dict, ea_kn: float) -> dict:
+    """Check that the peak is not cut short: ``simulate`` ends a dry fire at the first instant nock and bow both move
+    back, which at some EA comes between the first stop's two cable maxima. The same function with that end taken
+    out, to T_END_MS: its peaks and every cable maximum above 800 N (t ms, Ts N, beta mm)."""
+    import inspect
+
+    from px2_twin.sims.shot_dynamics import model
+    from px2_twin.sims.shot_dynamics.past_brace import fields_past_brace
+    from px2_twin.sims.shot_dynamics.sim import simulate_kwargs
+
+    src, end = inspect.getsource(model.simulate), "(s < 0.0 and sd > 0.0 and bd > 0.0) or "
+    assert src.count(end) == 1
+    ns = dict(vars(model))
+    exec(compile("from __future__ import annotations\n" + src.replace(end, ""), "simulate_whole", "exec"), ns)
+    f = fields_past_brace(c["setup"], ea_kn * 1e3, c["tab"], c["poses"], c["free"])
+    r = ns["simulate"](f, 0.0, c["e_shot"], c["x_l"], dry_fire_past_brace=True, t_max_ms=T_END_MS, **simulate_kwargs())
+    t, ts, b = (r.history[k] for k in ("t_s", "Ts_N", "beta_mm"))
+    return {"peak": {k: float(r.stop_peaks[k]) for k in KEYS},
+            "Ts_maxima": [[round(t[j] * 1e3, 2), round(ts[j], 1), round(b[j], 2)] for j in range(1, len(ts) - 1)
+                          if ts[j - 1] < ts[j] >= ts[j + 1] and ts[j] > 800.0]}
+
+
 def case(name: str, defn: dict, e_gpa: float, eas: dict) -> dict:
     t0 = time.time()
     c = setup_case(defn, e_gpa)
@@ -117,9 +142,11 @@ def case(name: str, defn: dict, e_gpa: float, eas: dict) -> dict:
         rows = {f"dt {dt:g} us": run(c, ea, dt) for dt in DTS}
         a, b = (rows[f"dt {dt:g} us"] for dt in DTS)
         step = max(abs(a[w][k] / b[w][k] - 1.0) for w in ("crossing", "peak") for k in KEYS)
-        out["rows"][lab] = {"EA_kN": ea, **rows, "step_vs_half_step_max": step}
+        w = whole_window(c, ea)
+        out["rows"][lab] = {"EA_kN": ea, **rows, "step_vs_half_step_max": step, "whole_first_stop": w,
+                            "whole_vs_run_max": max(abs(w["peak"][k] / a["peak"][k] - 1.0) for k in KEYS)}
         print(name, lab, f"EA {ea:.1f}", {w: {k: round(b[w][k]) for k in KEYS} for w in ("crossing", "peak")},
-              f"beta {b['beta_min_mm']:.2f} step {step:.1e} rate {b['strain_rate_per_s']}", f"{time.time() - t0:.0f}s",
+              f"beta {b['beta_min_mm']:.2f} step {step:.1e} whole {out['rows'][lab]['whole_vs_run_max']:.1e} rate {b['strain_rate_per_s']}", f"{time.time() - t0:.0f}s",
               flush=True)
     return out
 
@@ -160,6 +187,23 @@ def main(what: str) -> None:
         for e in (37.0, 35.0):
             d["today"][f"E{e:g}"] = case(f"today E{e:g}", definition(False), e, EAS)
             save(d)
+    elif what == "sens":
+        from px2_twin.sims.shot_dynamics.model import family_beta, simulate
+        from px2_twin.sims.shot_dynamics.past_brace import fields_past_brace, past_wrap_table
+        from px2_twin.sims.shot_dynamics.sim import simulate_kwargs
+
+        c = setup_case(definition(False), 35.0)
+        s, ps = c["setup"], c["poses"]
+        tab2 = past_wrap_table(s.family, family_beta(s.family), s.cam_polyline, ps[::2], s_min=-80.0)
+        d["sensitivity_E35_EA222.5"] = {}
+        for lab, (tab, pp, kw) in {"base": (c["tab"], ps, {}), "seam 0.5 mm": (c["tab"], ps, {"seam_mm": 0.5}),
+                                   "seam 2 mm": (c["tab"], ps, {"seam_mm": 2.0}),
+                                   "mu held at brace": (c["tab"], ps, {"hold_mu": True}),
+                                   "poses every 1 mm": (tab2, ps[::2], {})}.items():
+            r = simulate(fields_past_brace(s, 222.5e3, tab, pp, c["free"], **kw), 0.0, c["e_shot"], c["x_l"],
+                         dry_fire_past_brace=True, t_max_ms=T_END_MS, **simulate_kwargs())
+            d["sensitivity_E35_EA222.5"][lab] = {k: float(r.stop_peaks[k]) for k in KEYS}
+            print(lab, d["sensitivity_E35_EA222.5"][lab], flush=True)
     else:
         print(table(d))
         return
