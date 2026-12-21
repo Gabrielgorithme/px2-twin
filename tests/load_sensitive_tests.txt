@@ -5,4 +5,7 @@ px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone  # 14 retry re
 px2_twin/web/3d/test_toy_trigger.py::test_play_trigger  # 6
 px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest  # 3
 px2_twin/web/3d/test_toy_lever.py::test_play_lever  # 3
-px2_twin/web/3d/test_twin11.py  # named in a02 F7 (browser self-tests)
+px2_twin/web/3d/test_twin11.py::test_polish_selftest  # named in a02 F7 (browser self-tests)
+px2_twin/web/3d/test_twin11.py::test_viewer_selftest_at_390
+px2_twin/web/3d/test_twin11.py::test_shot_selftest_at_390
+px2_twin/web/3d/test_twin11.py::test_effort_selftest_at_390
