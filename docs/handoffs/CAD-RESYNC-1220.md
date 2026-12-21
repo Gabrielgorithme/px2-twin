@@ -9,6 +9,22 @@
   so the in-plane distance is the real one. The 0.3 mm axial move does not help.
 - `docs/cad/CAD-RESYNC-1220/coil_sweep.py` / `.json`. The coordinator decides or asks Gabriel. No CAD change here.
 
+**Session 2 (continue): the Sear field is on SEAR-EDGE's rounded-Sear solve; MidPlateV2's stations still wait for memory.**
+- **Sear#1 re-registered** (`docs/fe/resync1220/register_sear1221.py`, FE-TRIG.json in place): f059a61ad6cdfcdf (sharp
+  12-20 Sear) -> **79b21b56fb5a4a75** (SEAR-EDGE stage C, h 0.05). The 22 `not_converged` spheres are gone: SEAR-EDGE's
+  three densities converge every one (largest change 1.20 %). Twin peak **275.0 MPa = FE 275.0** at the roller-axle bore,
+  **u 0.598 of 460** (static, 600 N; simulated). Plain vertex sampling read 238.4 (-13.3 %, check 1 failed: the nearest
+  vertex of the coarse Sear GLB is 0.515 mm from the peak), so the entry uses main's conservative
+  `peak_to_nearest_vertex` opt-in, as the trigger halves in the same file do (Decision 12).
+- FE-mesh overlay: the Sear now passes position (p95 0.014, max 0.063 mm). Still 3 known FAILs (ArmSpacer, MidPlateV2 pair).
+- `tests/test_fe_trig.py`: its "Sear has sharp-corner regions" line now asserts the converged state (Decision 13).
+- Toy tests re-run alone: `test_toy_trigger` 3 passed (cold re-bake). The others: see `## Tests`.
+- **Station cache v7 not run again**: free RAM stayed 2.9-4.1 GB all session (commit 31.7-32.9 / 47.8 GB). It needs
+  ~4 GB in one process; CLAUDE.md caps a script at about 3 GB. Out-of-core and single-precision PARDISO were tried on
+  a toy matrix and do not work with this MKL build (error -10 opening the OOC files; iparm 28 has no effect), so the
+  memory cannot be cut without changing the solver (Decision 14). Everything after it is scripted:
+  `register_midplate1221.py` is ready.
+
 **Session 1 done (continue): the twin now draws today's CAD, and every derived file but the guard reference is current.**
 
 - **CAD read, read-only** (12-21, record `data/cad_sync/pending/2026-12-21_resync1220.json`). Rebuild OK, What's Wrong
@@ -144,9 +160,9 @@ example "Sear" brings in SearRoller and SearRollerAxle). Those copy this read's 
   - 5 fields carry a display mesh, all closed with area within 0.015 %. The OutPlateV2 moving field and NutV2 have
     corners ≤ 0.033 mm. The MidPlateV2 pair has its corners ≤ 1e-6 mm outside the TEMPORARY region box and 1.268 mm
     inside it (the old slot / pin D);
-  - Sear: twin peak 141.5 vs FE 146.8 (-3.6 %). The field is FE-SEAR-1219's solve of the sharp Sear, mapped onto the
-    rounded mesh, and still passes its checks. SEAR-EDGE's note asks to re-register it to its rounded-Sear solve
-    (next steps).
+  - Sear: session 1 exported FE-SEAR-1219's sharp-Sear solve on the rounded mesh (twin 141.5 vs FE 146.8, -3.6 %).
+    Session 2 re-registered it on SEAR-EDGE's stage C and re-exported it: twin 275.0 = FE 275.0 MPa (peak lifted to its
+    nearest vertex, Decision 12), 341 coinciding points within 0.15 %. Export-all then: 1 exported, 90 up to date.
   - LeftCam: the fields are the registered cam solves (pre floor-end edit), mapped onto the new cam. GAB-CAM-EDIT showed
     the saved cam is CAM-FLOOR's FE copy (floor end u 0.810, whole cam 0.899), not yet a registered field.
 - `python -m tools.fe export-bc` stops at FE-RISER's `TopCylLimbRetainer#3` entry. Its `twin_part` is #2, which export-bc
@@ -197,7 +213,7 @@ rows unchanged), this is the check that they still hold. The packs re-bake throu
 hashes the inputs file).
 
 ## Temporary measures owned by this task (still in place, removal is the next session's first job)
-FE-PLATES-1219's list, unchanged, all tied to the MidPlateV2 field `37470a4b`:
+FE-PLATES-1219's list, unchanged after session 2, all tied to the MidPlateV2 field `37470a4b` (the Sear owned none):
 - `data/fe_fields/manifest.d/FE-MOVE.json`, SliderBody_MidPlateV2#1 (+ mirror): `allow_cad_mismatch`,
   `cad_mismatch_regions`, `cad_mismatch_note` and the accuracy-note prefix "TEMPORARY until CAD-RESYNC-1220 ...";
 - `tools/fe/twin.py:1522`: the display mesh kept for a flagged field with regions;
@@ -207,65 +223,37 @@ FE-PLATES-1219's list, unchanged, all tied to the MidPlateV2 field `37470a4b`:
 They cannot be removed before the field is re-registered on `f0ecc4a2`, which needs the station cache.
 
 ## Next steps
-1. **Station cache v7** (in-house PARDISO, ~4 GB RSS, about 26 min; run it alone with ≥ 8 GB available):
+State at the end of session 2: everything is committed. Done: the Sear field (step 4 of session 1's list), its export and
+overlay, toy tests re-run (see `## Tests`). Left, in order (one chain, each step scripted):
+1. **Station cache v7** (in-house PARDISO, ~4 GB RSS, about 26 min). Run it alone, only in a window with ≥ 8 GB available
+   or with the coordinator's word for one ~4 GB run (Decision 14):
    `python docs/fe/resync1220/stations_midplate1221.py`. It writes `moving_midplate_v7` from the study `f0ecc4a2415d80c9`
    and stops unless its reference reproduces CalculiX within 2 %.
-2. **Re-register** FE-MOVE.json's SliderBody_MidPlateV2#1 entry, following FE-PLATES-1219's `register1220.py` `move3()`
-   pattern:
-   - set `fe_key` f0ecc4a2415d80c9 and `station_cache` moving_midplate_v7;
-   - check the moving field with FE-PLATES' `cycle1220.py` pattern;
-   - remove `allow_cad_mismatch`, `cad_mismatch_regions`, `cad_mismatch_note` and the TEMPORARY accuracy prefix;
-   - write `data/fe_fields/manifest.d/CAD-RESYNC-1220.json` (`entries: []`, registered in place, old -> new key, like
-     FE-PLATES-1219.json) and set FE-PLATES-1219.json's status line to final.
-   Then `python -m tools.fe export-all --mesh-set px2_2026-12-21` (the pair is re-exported) and
-   `python -m tools.fe.mesh_edges`.
-3. **Remove the flag forms** in the list above, putting back the assertions TWIN-MESH-1220 replaced (`git show 428e8c2c`):
-   - `test_fe_dmesh`: `assert chk["max_corner_to_twin_mm"] <= 0.1` again;
-   - `test_view_mesh`: position asserted for the pair;
+2. **Re-register**: `python docs/fe/resync1220/register_midplate1221.py` (`--dry` first). It sets FE-MOVE.json's
+   SliderBody_MidPlateV2#1 to `f0ecc4a2415d80c9` / `moving_midplate_v7`, removes `allow_cad_mismatch`,
+   `cad_mismatch_regions`, `cad_mismatch_note` and the TEMPORARY accuracy head, writes
+   `data/fe_fields/manifest.d/CAD-RESYNC-1220.json` (in place, old -> new, both the MidPlateV2 and the Sear) and sets
+   FE-PLATES-1219.json's status line to final. Then `python -m tools.fe export-all --mesh-set px2_2026-12-21` (the pair
+   is re-exported; check its moving self-check `ref_peak_diff_pct` ≤ 2 % and the governing peak) and
+   `python -m tools.fe.mesh_edges` (the pair must PASS position; ~12 min) and
+   `python docs/cad/CAD-RESYNC-1220/export_table.py px2_2026-12-21`.
+3. **Remove the flag forms** (list under "Temporary measures"), putting back the assertions TWIN-MESH-1220 replaced
+   (`git show 428e8c2c`):
+   - `test_fe_dmesh`: `assert chk["max_corner_to_twin_mm"] <= 0.1` again; `SOLVED_ON` -> drop (fixtures on the current set);
+   - `test_view_mesh`: position asserted for the pair (delete `_plates_on_earlier_cad` and its `continue`);
    - `tools/fe/twin.py` `want_dmesh`: back to `not allow_cad_mismatch` if no other entry uses regions
      (`git grep cad_mismatch_regions data/fe_fields/manifest.d`).
    Pinned values to re-record under run2/lock/5_test_edits.md ("Yes, if shown", quote it in the commit, old -> new
-   here): `tests/test_fe_move.py` 135.78 / 135.78 / 0.2984; `tests/test_fe_dmesh.py` key 37470a4b, n_full / n_lite
-   counts 61450 / 15343 / 122952 / 30738, `SOLVED_ON`; `tests/test_fe_export.py` station_cache v6 -> v7.
-4. **Sear field** (SEAR-EDGE's note): re-register FE-TRIG.json's Sear#1 to `docs/fe/sear_edge/latched.py` stage C
-   (79b21b56fb5a4a75), drop the 22 `not_converged` spheres, and re-export.
-5. **Coordinator notes in the spec**:
-   - TWIN-SEAR's block inputs: done this session (section above);
-   - the coil-to-trigger sweep re-measured on this read (SEAR-MARGIN 0.172 mm against the 0.2 rule).
-   The swivel rule for 12-21 needs `swivel_clearance.py --url` on a running server.
-6. Then: `cad_stale` (only the reference row, until the accepts), the inventory again, and the targeted tests.
-
-**State when session 1 was stopped (12-21, silent 45 min):**
-- Done and checked, all committed:
-  - the slot density pair, with average bearing converged to 0.1 %;
-  - the inventory after (only `STEP/PX2_2026-12-21.STEP` added; `cad_inventory_after.json`);
-  - `cad_stale_after.json`, where only the reference row is left, refreshed after the accepts by
-    `reference_row_after_accept.py`;
-  - TWIN-SEAR's W/I2, with the inputs file regenerated and the replay rows in `release_cmp.json`;
-  - the test pins for p2_sized moved to 12-21.
-- Running when stopped: `python -m pytest px2_twin/web/3d/test_toy_trigger.py -x -q`. It is the first run after the
-  inputs file changed, so the cold packs re-bake (about 25 min on a busy PC). It got 2 passed, then it was killed. No
-  failure was seen. Relaunch it alone, foreground, with a long timeout. Then run, one at a time:
-  - `px2_twin/twin/test_toy_pack.py`
-  - `px2_twin/twin/test_toy_latch_pack.py`
-  - `px2_twin/web/3d/test_toy_accuracy.py`
-  - `tests/test_fe_export.py`
-  - `tests/test_fe_pick.py`
-  - `tests/test_cad_stale.py`
-  - `tests/test_cad_sync.py`
-  - `tests/test_line_endings.py`
-  `test_fe_export`, `test_fe_pick` and `test_line_endings` passed earlier in this session, after their last edits.
-  `test_cad_stale`, `test_cad_sync` and the toy tests have not been run since the last changes.
-- Not started, in order: steps 1-4 above.
-  - Station cache v7: needs about 4 GB; run it only on a free PC.
-  - Re-registration on `f0ecc4a2415d80c9`.
-  - Flag removal and pin re-records.
-  - Sear field: stage C `79b21b56fb5a4a75`.
-- Also left: the swivel rule needs a running server.
+   in this handoff): `tests/test_fe_move.py` 135.78 / 135.78 / 0.2984 (expect ~134.77, the study peak);
+   `tests/test_fe_dmesh.py` key 37470a4b, n_full / n_lite counts 61450 / 15343 / 122952 / 30738; `tests/test_fe_export.py`
+   fe_key 37470a4b -> f0ecc4a2, station_cache v6 -> v7.
+4. Swivel rule for 12-21: `swivel_clearance.py --url` on a running server (handle and arm files unchanged; low value).
+5. Then `cad_stale` (only the reference row, until the accepts), the inventory again, and the targeted tests plus
+   `tests/test_fe_move.py tests/test_fe_dmesh.py tests/test_fe_export.py tests/test_fe_trig.py px2_twin/web/3d/test_view_mesh.py`.
 
 Re-use: record `data/cad_sync/pending/2026-12-21_resync1220.json`; STEP copies in `scratch/cr/steps/` (worktree
 scratch; `docs/cad/CAD-RESYNC-1220/sw_export.py` remakes them read-only); solve keys f0ecc4a2415d80c9 (station),
-0981800124870bf3 (slot h 0.16).
+0981800124870bf3 (slot h 0.16), 79b21b56fb5a4a75 (Sear, registered).
 
 ## Decisions
 1. **Mesh set built before the coordinator's accept, against a scratch reference.** `cad_sync` builds a mesh only after
@@ -309,3 +297,22 @@ scratch; `docs/cad/CAD-RESYNC-1220/sw_export.py` remakes them read-only); solve 
    covers the lug over 7.85 mm). I measured it from both parts' y extents in the mesh and t(r) from the block section,
    checked on 12-20 against the drawn profile (58.0085 vs 58.009). The judged effort rows were not re-written: they are
    SEAR-CAD's, and the measured block lowers their strain 1.5 %, so they stay on the safe side.
+12. **Sear peak lifted onto its nearest twin vertex (`peak_to_nearest_vertex`), not a finer twin mesh or a mask.** The
+   stage C peak is converged (-0.04 %) and sits on the roller-axle bore, 0.515 mm from the nearest vertex of the Sear
+   GLB; interpolation there read 13.3 % low, so the twin would have shown u 0.518 instead of 0.598. The opt-in is main's
+   (FE-CAM), conservative (never lowers a value) and already used by both trigger halves in FE-TRIG.json; the export
+   records it (`check.peak_projected_to_vertex` true; within one element, +0.0 %). Alternatives: a finer Sear GLB (a
+   new mesh set for one part), or keeping a sphere over the bore (it would hide a converged governing peak).
+   `_is_up_to_date` does not look at this opt-in, so the Sear's old meta was moved to `scratch/` to make export-all
+   redo that one field (ideas).
+13. **`test_fe_trig.py`: the Sear's line asserts the converged state instead of sharp-corner regions.** The test listed
+   the Sear among parts that "should register sharp corner regions". SEAR-EDGE rounded all 28 steps and converged all
+   22 spots, and its note for this task asks to take the spheres out, so that fact no longer holds. The new line is no
+   weaker: it asserts no `not_converged` and the stage C key. NutV2 and the trigger halves keep the old assertion, and
+   every threshold is unchanged. The coordinator checks it (run2/lock/5_test_edits.md scope: a re-solved field).
+14. **Station cache v7 still not run (same as Decision 4).** Free RAM was 2.9-4.1 GB all session against ~4 GB for the
+   job, and the memory rule (CLAUDE.md, and the 12-13 feedback after a local solve nearly exhausted the PC) caps a
+   script at about 3 GB. I tried cutting the in-core factor on a 216 k-unknown toy matrix: out-of-core PARDISO
+   (iparm 60 = 1 or 2) gives error -10 (cannot open its files) with this MKL build, and single precision (iparm 28)
+   changes nothing. A remote runner for this script does not exist. So the coordinator has to give the job a quiet
+   window (≥ 8 GB available, nothing else heavy) or approve the ~4 GB for one run. Everything after it is scripted.
