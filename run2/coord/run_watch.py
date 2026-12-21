@@ -1,9 +1,10 @@
 """Run watch for the coordinator (written in Run 3, 12-08). Prints one line per event and keeps running.
 
-Run it under the coordinator's Monitor tool (each line is a notification):
+The coordinator runs it through watch_once.sh (a background job that exits on the first actionable line). Alone:
     python -I C:/PX2work/main/run2/coord/run_watch.py [--milestone ID,ID,...]
 It polls every 30 s. At start it prints one STATE line, then only changes:
-  NEEDS_HUMAN <id>       a task newly parked with a question (decide it or ask Gabriel)
+  NEEDS_HUMAN <id>       a task newly parked with a question (decide it or ask Gabriel); "CRITICAL n waiting" when
+                         open tasks depend on it: answer those first (audit 12-21: parks on the chain cost ~15 h)
   REWORK <id>            a task sent back by its audit or merge
   MERGE_RETRY <id>       a merge failed and will be retried
   DONE <id>              a task merged
@@ -17,6 +18,11 @@ It polls every 30 s. At start it prints one STATE line, then only changes:
   SW_CRASH / SW_OK       SolidWorks' crash window (SLDEXITAPP) is up, or SLDWORKS has not responded for two readings;
                          the run cannot recover from that by itself (12-11): kill both, start one SLDWORKS, tell the CAD worker
   IDLE_WORKER            fewer tasks running than workers and nothing ready, two readings in a row
+  HELD_IDLE <ids>        a worker is free while held tasks are ready: release them (order is set with "priority",
+                         holds are for real conflicts only), two readings in a row
+  ANSWER <id>            Gabriel answered a question in run2_state/questions and it needs you: he chose an option
+                         that is not the recommended one, typed text, or run2 has not applied it after 2 min
+  QUEUE_AUDIT_DUE        25 merges since the last queue-level audit (coord.py queue-audit-done records one)
   FULL_BG <text>         the background full suite on main: a green cycle, red files, load-sensitive files, a problem
   MILESTONE              every task named in --milestone is done (Run 3: the part FE tasks; push to Gabriel)
 Read-only: it changes nothing.
@@ -24,13 +30,15 @@ Read-only: it changes nothing.
 import json, os, subprocess, sys, time, urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-STATE = "C:/PX2work/run2_state"
+STATE = os.environ.get("PX2_STATE", "C:/PX2work/run2_state")
 QUEUE = "C:/PX2work/main/run2/QUEUE.json"
 QDIR = "C:/PX2work/fe_cache/_winder_queue"
 MILESTONE = next((a.split("=", 1)[1] if "=" in a else sys.argv[i + 1] for i, a in enumerate(sys.argv)
                   if a.startswith("--milestone")), "")
 MILESTONE = [x for x in MILESTONE.split(",") if x]
 READY = ("todo", "rework", "needs_audit", "merge_queue", "merge_retry")
+QUESTIONS = f"{STATE}/questions"
+QUEUE_AUDIT_EVERY = 25
 MEM_PS = ("$o=Get-CimInstance Win32_OperatingSystem;'{0} {1}' -f $o.FreePhysicalMemory,$o.FreeVirtualMemory")
 
 
@@ -81,6 +89,45 @@ def dashboard_ok() -> bool:
         return False
 
 
+def waiting_on(tid: str, q: dict | None, st: dict) -> int:
+    """Open tasks that depend on tid, directly or down the chain."""
+    deps_of: dict = {}
+    for t in (q or {}).get("tasks", []):
+        for d in t.get("deps", []) or []:
+            deps_of.setdefault(d, []).append(t["id"])
+    seen, todo = set(), list(deps_of.get(tid, []))
+    while todo:
+        x = todo.pop()
+        if x not in seen:
+            seen.add(x)
+            todo.extend(deps_of.get(x, []))
+    return sum(1 for x in seen if st.get(x, {}).get("status") != "done")
+
+
+def answers_needing_coordinator(st: dict, said: set) -> list:
+    """Answer files the coordinator must act on (see ANSWER above). Marks each one said once."""
+    out = []
+    try:
+        names = os.listdir(QUESTIONS)
+    except OSError:
+        return out
+    for n in names:
+        if not n.endswith(".answer.json") or n in said:
+            continue
+        a = load(f"{QUESTIONS}/{n}") or {}
+        if a.get("applied"):
+            said.add(n)
+            continue
+        tid = a.get("task") or ""
+        old = time.time() - mtime(f"{QUESTIONS}/{n}") > 120
+        if not a.get("recommended") or (a.get("text") or "").strip() or (old and st.get(tid, {}).get("status") == "needs_human"):
+            said.add(n)
+            out.append(f"ANSWER {tid}: {str(a.get('choice') or '')[:80]}"
+                       f"{' (not the recommended option)' if not a.get('recommended') else ''}"
+                       f"{' | text: ' + str(a.get('text'))[:120] if (a.get('text') or '').strip() else ''}")
+    return out
+
+
 def mtime(path: str) -> float:
     try:
         return os.path.getmtime(path)
@@ -99,7 +146,11 @@ def main() -> None:
     lp0 = f"{STATE}/winder_runner.log"
     log_size = os.path.getsize(lp0) if os.path.exists(lp0) else 0
     fe_announced = not MILESTONE or all(prev.get(t) == "done" for t in MILESTONE)
-    runlog = f"{STATE}/run3.log"
+    runlog = f"{STATE}/{(load(f'{STATE}/live.json') or {}).get('log') or 'run3.log'}"
+    ans_said = {n for n in (os.listdir(QUESTIONS) if os.path.isdir(QUESTIONS) else []) if n.endswith(".answer.json")}
+    held_n = 0
+    qa = load(f"{STATE}/queue_audit.json") or {}
+    qa_said = qa.get("done_at_audit")
     runlog_pos = os.path.getsize(runlog) if os.path.exists(runlog) else 0
     while True:
         try:
@@ -124,7 +175,9 @@ def main() -> None:
                     s, p = v.get("status"), prev.get(k)
                     if s != p:
                         if s == "needs_human":
-                            say(f"NEEDS_HUMAN {k}: {(v.get('summary') or '')[:200]}")
+                            n_wait = waiting_on(k, load(QUEUE), st)
+                            crit = f" CRITICAL {n_wait} waiting" if n_wait else ""
+                            say(f"NEEDS_HUMAN {k}{crit}: {(v.get('summary') or '')[:200]}")
                         elif (s == "rework" and p in ("doing", "auditing", "merge_queue", "needs_audit")) or \
                                 (s == "doing" and p in ("auditing", "merge_queue", "merge_retry", "needs_audit")):
                             say(f"REWORK {k}")      # the second form: sent back and re-dispatched within one poll
@@ -133,6 +186,14 @@ def main() -> None:
                         elif s == "done":
                             say(f"DONE {k}")
                 prev = {k: v.get("status") for k, v in st.items()}
+                for line in answers_needing_coordinator(st, ans_said):
+                    say(line)
+                qa = load(f"{STATE}/queue_audit.json") or {}
+                base = qa.get("done_at_audit")
+                ndone = sum(1 for s_ in prev.values() if s_ == "done")
+                if isinstance(base, int) and ndone - base >= QUEUE_AUDIT_EVERY and qa_said != ("due", base):
+                    say(f"QUEUE_AUDIT_DUE {ndone - base} merges since the last queue-level audit")
+                    qa_said = ("due", base)
                 if not fe_announced and all(prev.get(t) == "done" for t in MILESTONE):
                     say("MILESTONE done: " + " ".join(MILESTONE))
                     fe_announced = True
@@ -206,6 +267,12 @@ def main() -> None:
                          and st.get(t["id"], {}).get("status") in READY and not st[t["id"]].get("held")
                          and all(st.get(dd, {}).get("status") == "done" for dd in t.get("deps", []))]
                 idle_n = idle_n + 1 if (len(act) < workers and not ready) else 0
+                held_ready = [t["id"] for t in q["tasks"] if t.get("mode") == "auto" and t["id"] not in act
+                              and st.get(t["id"], {}).get("status") in READY and st[t["id"]].get("held")
+                              and all(st.get(dd, {}).get("status") == "done" for dd in t.get("deps", []))]
+                held_n = held_n + 1 if (len(act) < workers and not ready and held_ready) else 0
+                if held_n == 2:
+                    say(f"HELD_IDLE {len(act)}/{workers} running; held and ready: {' '.join(sorted(held_ready))}")
                 if idle_n == 2:
                     held = [k for k, v in st.items() if v.get("held") and v.get("status") != "done"]
                     say(f"IDLE_WORKER {len(act)}/{workers} running, nothing ready; held: {' '.join(sorted(held))}")
