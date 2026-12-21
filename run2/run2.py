@@ -1047,10 +1047,8 @@ def shared_build_cache(settings: dict, env: dict) -> dict:
     scratch/twin_cache (often cold in wt2/merge). A branch that leaves build.py's key unchanged then finds main's
     builds warm. Safe with readers at once: the key hashes the twin's code and inputs; build.py writes through a
     per-process temp file and os.replace, and a claim file makes one process compute a key while the others wait.
-    Since audit P-D (12-21) build.CACHE_DIR defaults to this same folder for any caller that sets nothing, so a
-    targeted run shares it whether this is on or off, and the two timing asserts (tests/test_golden.py,
-    tests/test_twin_api.py) no longer depend on PX2_TWIN_CACHE_DIR: turning it on is harmless (selftest T94 pins the
-    default off)."""
+    Off by default: with PX2_TWIN_CACHE_DIR set, two timing asserts (tests/test_golden.py, tests/test_twin_api.py)
+    are skipped, as they already are in the merge suite."""
     if settings.get("targeted_shared_builds") and merge_prewarm_on(settings):
         bdir = os.path.join(STATE, "twin_build_cache")
         os.makedirs(bdir, exist_ok=True)

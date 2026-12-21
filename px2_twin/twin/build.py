@@ -85,9 +85,11 @@ def _default_cache_dir() -> Path:
 
 CACHE_DIR = _default_cache_dir()
 # Stage caches (px2_twin/twin/stage_cache.py): the hand-over table and the draw_force solves cached on their own keys,
-# so a sim edit outside their import closure does not recompute them. OFF until tools/twin_stage_compare.py has shown
-# a staged build equal to a monolithic one field by field; to turn it on, set the next line to True.
-STAGED_CACHE_DEFAULT = False
+# so a sim edit outside their import closure does not recompute them. ON since tools/twin_stage_compare.py showed a
+# staged p2_sized build bit-identical to a monolithic one, cold and from the cache (12-21, main 87954c1d: every field,
+# 0 differences, 0 inexact floats; cold 369 s monolithic, 75 s with the stages cached). Off: set the next line to False
+# (or PX2_TWIN_STAGED_CACHE=0). Re-run the comparison after a change to stage_cache.py or the stage call sites.
+STAGED_CACHE_DEFAULT = True
 STAGED_CACHE = os.environ.get("PX2_TWIN_STAGED_CACHE", "1" if STAGED_CACHE_DEFAULT else "0") == "1"
 BUILD_VERSION = "1.7.1"  # LIMB-TWIN 1.7.1: shot masses in draw_force's limb frame (limb_frame_cad). 1.7.0 LIMB-TWIN: limb_root (draw_force on the crown + TPU root and the CAD tip grip); 1.6.0 STR-HAND: latch_contact frames carry the hand-over model (string_handover); 1.5.0 STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile", "_sear_stop")  # data files next to the definitions, not builds (TWIN-SEAR-1219: p2_sized_sear_stop.json is the sear inputs file)

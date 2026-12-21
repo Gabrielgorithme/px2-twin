@@ -19,8 +19,8 @@ The value is the stage's return value, pickled (exact round trip of every float)
 and renamed into place (``atomic_write``), so two processes building the same key at once are safe: the loser's
 rename either replaces an identical file or fails and leaves the winner's file, which is then read.
 
-Off by default (``build.STAGED_CACHE``) until ``tools/twin_stage_compare.py`` has shown a staged build equal to a
-monolithic one field by field. Without it nothing here runs and builds are exactly as before.
+Switched by ``build.STAGED_CACHE`` (on since 12-21, after ``tools/twin_stage_compare.py`` showed a staged build
+bit-identical to a monolithic one). Off, nothing here runs and builds are exactly as before.
 """
 
 from __future__ import annotations
