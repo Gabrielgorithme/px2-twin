@@ -208,3 +208,45 @@ def test_land_syncs_the_worktree_itself(tmp_path, monkeypatch, capsys):
     assert land.land(A, "coord/x", ready) == 0                  # the push fails (no remote): reported, still landed
     out = capsys.readouterr().out
     assert "LANDED" in out and _git(main, "log", "-1", "--format=%s") == "work" and (wt / "c.txt").exists()
+
+
+def test_land_refuses_a_queue_change_the_lint_refuses(tmp_path, monkeypatch, capsys):
+    """land.py lints run2/QUEUE.json only when the branch changes it, and refuses it on a lint error."""
+    import shutil
+    land = _load("land")
+    main, wt = tmp_path / "main", tmp_path / "wt"
+    (main / "run2" / "coord").mkdir(parents=True)
+    (main / "tests").mkdir()
+    shutil.copy(COORD.parent / "run2.py", main / "run2" / "run2.py")
+    shutil.copy(COORD / "queue_lint.py", main / "run2" / "coord" / "queue_lint.py")
+    (main / "tests" / "test_a.py").write_text("def test_a():\n    pass\n", encoding="utf-8")
+    base = {"tier": 2, "mode": "auto", "deps": [], "title": "t", "acceptance": []}
+    queue = lambda tests: json.dumps({"settings": {}, "tasks": [dict(base, id="A", tests=tests)]})
+    (main / "run2" / "QUEUE.json").write_text(queue("tests/test_a.py"), encoding="utf-8")
+    _git(main, "init", "-q", "-b", "main")
+    _git(main, "add", "-A")
+    _git(main, "commit", "-q", "-m", "one")
+    _git(main, "worktree", "add", "-q", str(wt), "-b", "coord/q")
+    monkeypatch.setenv("PX2_ROOT", str(tmp_path))         # no state.json there: every task is open
+    monkeypatch.setattr(land, "MAIN", str(main))
+    monkeypatch.setattr(land, "git", lambda cwd, *a: (lambda r: (r.returncode, (r.stdout + r.stderr).strip()))(
+        __import__("subprocess").run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd,
+                                     capture_output=True, text=True)))
+
+    class A:
+        worktree = str(wt)
+    ready = lambda check_only=False: True
+    (wt / "notes.md").write_text("x\n", encoding="utf-8")      # QUEUE.json untouched: no lint, lands
+    _git(wt, "add", "-A")
+    _git(wt, "commit", "-q", "-m", "notes")
+    assert land.queue_lint_fails(str(wt)) == ""
+    assert land.land(A, "coord/q", ready) == 0 and "LANDED" in capsys.readouterr().out
+    (wt / "run2" / "QUEUE.json").write_text(queue("tests/test_a.py tests/test_gone.py::test_x"), encoding="utf-8")
+    _git(wt, "commit", "-q", "-am", "a test path that does not exist")
+    assert land.land(A, "coord/q", ready) == 1
+    out = capsys.readouterr().out
+    assert "LAND_FAIL queue_lint" in out and "tests/test_gone.py" in out, out
+    assert _git(main, "log", "-1", "--format=%s") == "notes", "main moved on a refused queue"
+    (wt / "run2" / "QUEUE.json").write_text(queue("tests/test_a.py::test_a"), encoding="utf-8")
+    _git(wt, "commit", "-q", "-am", "fixed")
+    assert land.land(A, "coord/q", ready) == 0 and _git(main, "log", "-1", "--format=%s") == "fixed"

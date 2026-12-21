@@ -60,6 +60,7 @@ try:
            "wrapup": "Wrap-up" in first, "own_note": "Its own note:" in prompt, "rework_resume": first.startswith("Rework"), "passed_note": "Already passed on this commit" in prompt,
            "settings": "--settings" in a, "cache_ttl": os.environ.get("CLAUDE_CODE_PROMPT_CACHE_TTL", ""),
            "hook_role": os.environ.get("PX2_HOOK_ROLE", ""),
+           "winder_lane": "Winder's, read-only" in prompt, "read_only": "for reading only" in prompt,
            "effort": a[len(a) - a[::-1].index("--effort")] if "--effort" in a else ""}
     with open(log, "a") as lf:
         lf.write(json.dumps(rec) + "\n")
@@ -2750,11 +2751,255 @@ def C06_an_auditor_text_fix_passes_and_is_merged_and_counted():
     assert not git(c.main, "for-each-ref", "refs/run2-kept")
 
 
+# ---------------------------------------------------------------- scheduling (audit 12-21, package P-A)
+@test
+def T99_critical_tasks_merge_first_and_alone_and_priority_orders_dispatch():
+    # a01 F1: SEAR-7075C rode 4 trains with heavy tasks for 7.6 h while the chain waited on it
+    r2, d = fast_unit("t99")
+    T, ids = (lambda k, **x: dict({"id": k}, **x)), (lambda tr: [t["id"] for t in tr])
+    w = [T("A"), T("B"), T("CRIT"), T("C")]
+    no_doc = lambda t: False
+    r2.RANK.clear()
+    assert ids(r2.pick_train(w, [], 4, no_doc)) == ["A", "B", "CRIT", "C"], "no rank: oldest first, as before"
+    r2.RANK.update({"CRIT": (0.0, 3), "B": (0.0, 1)})
+    assert ids(r2.pick_train(w, [], 4, no_doc)) == ["CRIT"], "the task with most dependents goes first, alone"
+    r2.RANK.update({"A": (5.0, 0)})
+    assert ids(r2.pick_train(w, ["C"], 4, no_doc)) == ["A"], "priority (critical-path hours) beats dependents and put-off tasks"
+    r2.RANK.clear()
+    assert ids(r2.pick_train(w, ["C"], 4, no_doc)) == ["C", "A", "B", "CRIT"]
+    # set_rank from a queue index: priority and downstream count
+    q = r2.index_queue([dict(T("R", priority=2.5), deps=[]), dict(T("S"), deps=["R"]), dict(T("L"), deps=[])])
+    r2.set_rank(q)
+    assert r2.RANK == {"R": (2.5, 1), "S": (0.0, 0), "L": (0.0, 0)}, r2.RANK
+    # est_h gives the critical-path hours when no priority is set: the longest chain through the task
+    q = r2.index_queue([dict(T("A", est_h=1), deps=[]), dict(T("B", est_h=2), deps=["A"]), dict(T("C", est_h=0.5), deps=["A"]),
+                        dict(T("D", est_h=3), deps=["B"]), dict(T("E", est_h=4), deps=[]), dict(T("P", priority=9, est_h=1), deps=[])])
+    assert q["crit"] == {"A": 6.0, "B": 5.0, "C": 0.5, "D": 3.0, "E": 4.0, "P": 9.0}, q["crit"]
+    r2.set_rank(q)
+    assert r2.RANK["A"] == (6.0, 3) and r2.RANK["P"] == (9.0, 0), r2.RANK
+    # dispatch order: priority first, then stage, dependents, file order
+    key = lambda t, stt, dn, i: r2.ready_key(t, stt, dn, i)
+    order = sorted([(T("NEW"), "todo", 0, 0), (T("AUD"), "needs_audit", 0, 1), (T("HOT", priority=4), "todo", 0, 2),
+                    (T("FAN"), "todo", 5, 3)], key=lambda x: key(*x))
+    assert [x[0]["id"] for x in order] == ["HOT", "AUD", "FAN", "NEW"], order
+    # the queue fields: accepted, normalised, refused with a message
+    base = {"tier": 2, "mode": "auto", "deps": [], "tests": "", "title": "t", "acceptance": []}
+    ok = [dict(base, id="A", priority=3, needs_sw="read", mem_class="heavy", test_budget_min=30, dep_reason={}),
+          dict(base, id="B", needs_sw="edit"), dict(base, id="C", needs_sw="none"), dict(base, id="D", needs_sw=True)]
+    _s, tasks, errs = r2.validate_queue({"settings": {}, "tasks": ok})
+    assert not errs and [t["needs_sw"] for t in tasks] == ["read", True, False, True], (errs, tasks)
+    _s, tasks, errs = r2.validate_queue({"settings": {}, "tasks": [dict(base, id="M", mem_class="h", est_h=1.5,
+                                                                        tests_new=["tests/test_new.py"])]})
+    assert not errs and tasks[0]["mem_class"] == "heavy", (errs, tasks)
+    # test paths that are not in the repository (TRIG-INSERT 12-21), unless the task says it creates them
+    os.makedirs(os.path.join(d, "repo", "tests"), exist_ok=True)
+    open(os.path.join(d, "repo", "tests", "test_a.py"), "w").write("")
+    t = dict(base, id="X", tests="tests/test_a.py::test_x tests/test_gone.py::test_y tests/test_new.py "
+                                  "--deselect=tests/test_zz.py::t tests tests/test_gone.py")
+    assert r2.missing_tests(t, os.path.join(d, "repo")) == ["tests/test_gone.py", "tests/test_new.py"]
+    assert r2.missing_tests(dict(t, tests_new=["tests/test_new.py"]), os.path.join(d, "repo")) == ["tests/test_gone.py"]
+    for bad, word in ((dict(base, id="X", priority="high"), "priority"), (dict(base, id="X", priority=-1), "priority"),
+                      (dict(base, id="X", needs_sw="maybe"), "needs_sw"), (dict(base, id="X", mem_class="huge"), "mem_class"),
+                      (dict(base, id="X", test_budget_min=0), "test_budget_min"), (dict(base, id="X", dep_reason=["A"]), "dep_reason"),
+                      (dict(base, id="X", est_h="2h"), "est_h"), (dict(base, id="X", tests_new="tests/x.py"), "tests_new")):
+        _s, _t, errs = r2.validate_queue({"settings": {}, "tasks": [bad]})
+        assert errs and word in errs[0], (bad, errs)
+
+
+@test
+def T100_solidworks_lanes_winder_for_read_tasks_memory_class_and_idle_causes():
+    import socket
+    r2, d = fast_unit("t100")
+    T = lambda k, sw=False, **x: dict({"id": k, "needs_sw": sw}, **x)
+    stat = {"E1": "todo", "E2": "todo", "R1": "todo", "R2": "needs_audit", "M": "merge_queue", "N": "todo"}.get
+    c = [T("E1", True), T("R1", "read"), T("E2", True), T("R2", "read"), T("M", True), T("N")]
+    kept, lanes, why = r2.assign_sw_lanes(c, stat, False, True, False)
+    assert [t["id"] for t in kept] == ["E1", "R1", "M", "N"] and lanes == {"E1": "local", "R1": "winder"}, (kept, lanes)
+    assert why == {"E2": "sw_busy", "R2": "sw_busy"}, why
+    kept, lanes, why = r2.assign_sw_lanes(c, stat, True, False, False)     # this PC busy, Winder not reachable
+    assert [t["id"] for t in kept] == ["M", "N"] and lanes == {}, "a read task falls back to this PC's lane, not Winder"
+    kept, lanes, _ = r2.assign_sw_lanes([T("R1", "read")], stat, False, False, False)
+    assert lanes == {"R1": "local"}, lanes
+    # winder_lane_ok: the setting, the away file, the tunnel's address
+    srv = socket.socket()
+    srv.bind(("127.0.0.1", 0))
+    srv.listen(4)
+    away = os.path.join(d, "winder_away.json")
+    s = {"winder_read_lane": True, "winder_sw_addr": f"127.0.0.1:{srv.getsockname()[1]}", "winder_away_file": away}
+    try:
+        assert r2.winder_lane_ok(s)
+        assert not r2.winder_lane_ok(dict(s, winder_read_lane=False))
+        json.dump({"from": "2000-01-01T00:00:00", "note": "away"}, open(away, "w"))
+        assert not r2.winder_lane_ok(s), "marked away"
+        json.dump({"from": "2999-01-01T00:00:00"}, open(away, "w"))
+        assert r2.winder_lane_ok(s), "away only from 'from'"
+    finally:
+        srv.close()
+    assert not r2.winder_lane_ok(s), "nothing listens: not reachable"
+    # memory class: one heavy at a time, free commit as the gate, unreadable memory never blocks
+    st = {"mem_heavy_commit_gb": 6.0}
+    assert r2.mem_gate(T("H", mem_class="heavy"), False, 8.0, st) == ""
+    assert "another heavy" in r2.mem_gate(T("H", mem_class="heavy"), True, 20.0, st)
+    assert "free commit 3.0 GB" in r2.mem_gate(T("H", mem_class="heavy"), False, 3.0, st)
+    assert r2.mem_gate(T("H", mem_class="heavy"), False, None, st) == ""
+    assert r2.mem_gate(T("B", mem_class="browser"), True, 0.5, st) == ""
+    # idle causes: one per free slot, nearest to starting first; the dashboard's words
+    why = {"A": "deps", "B": "deps", "C": "sw_busy", "D": "parked", "E": "dep_merge"}
+    assert r2.idle_workers(["w2", "w3", "w4"], why) == [{"wt": "w2", "why": "solidworks"}, {"wt": "w3", "why": "merge"},
+                                                         {"wt": "w4", "why": "dependency"}]
+    assert r2.idle_workers(["w2"], {"D": "parked"}) == [{"wt": "w2", "why": "nothing-ready"}]
+    assert r2.idle_workers(["w1"], why, stopping=True) == [{"wt": "w1", "why": "stopped"}]
+    assert r2.idle_groups(why) == {"deps": ["A", "B"], "dep_merge": ["E"], "parked": ["D"], "sw_busy": ["C"]}
+
+
+@test
+def T101_every_status_change_is_logged_and_done_clears_a_hold():
+    # baseline: half of each task's wall time had no name in the log; a11: HSS-FATIGUE showed "held" 12 h after it merged
+    import contextlib, io
+    r2, d = fast_unit("t101")
+    st = r2.with_tasks({"tasks": {}}, [{"id": "A"}])
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        r2.update_task(st, "A", status="doing")
+        r2.update_task(st, "A", summary="no change of status")
+        r2.update_task(st, "A", held=True, hold_note="land.py")
+        r2.update_task(st, "A", status="done")
+    lines = [l.split("] ", 1)[1] for l in out.getvalue().splitlines()]
+    assert lines == ["A: todo -> doing", "A: doing -> doing (held)", "A: doing (held) -> done"], lines
+    assert st["tasks"]["A"]["held"] is False and st["tasks"]["A"]["hold_note"] == "", st["tasks"]["A"]
+
+
+@test
+def T102_a_freed_slot_is_swept_by_working_folder_and_spares_the_toolkit():
+    # a09 F2: three hung toy_bake in w4 for 14 h, their parent dead: invisible to the parent-link sweep
+    r2, d = fast_unit("t102")
+    slot = os.path.join(d, "wt2", "w4")
+    procs = [(1, os.path.join(slot, "scratch"), "toy_bake.exe", "toy_bake --x"),
+             (2, slot, "python.exe", "python -m pytest"),
+             (3, os.path.join(d, "wt2", "w41"), "python.exe", "python x"),         # another slot whose name starts alike
+             (4, slot, "sldworks.exe", "sldworks"),
+             (5, slot, "bash.exe", "sh c:/px2work/main/run2/coord/watch_once.sh"),
+             (6, slot, "python.exe", None),                                       # unreadable: not ours
+             (7, slot, "python.exe", "python -m px2_twin.cli serve --port 8791"),
+             (8, slot, "python.exe", "python run2.py run"),
+             (9, slot, "claude.exe", "claude --resume x"),
+             (10, slot, "python.exe", "python own ancestor"),
+             (11, "", "x.exe", "x")]
+    assert r2.slot_leftovers(procs, slot, {10}) == [1, 2], r2.slot_leftovers(procs, slot, {10})
+
+
+@test
+def T103_the_queue_lint_asks_for_a_dep_reason_and_a_resync():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("queue_lint_t103", os.path.join(KIT, "coord", "queue_lint.py"))
+    ql = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ql)
+    T = lambda k, deps=(), sw=False, spec="", tests="tests/test_line_endings.py", **x: dict(
+        {"id": k, "deps": list(deps), "needs_sw": sw, "spec": spec, "tests": tests, "title": k}, **x)
+    tasks = [T("A", spec="px2_twin/a.py; run2/DESIGN_LOCK.md"), T("B", ["A"], spec="px2_twin/b.py (note); run2/DESIGN_LOCK.md"),
+             T("C", ["A"], spec="px2_twin/a.py"), T("D", ["A"], spec="docs/d.md", dep_reason={"A": "reads A's table"}),
+             T("CAD1", sw=True, spec="run2/DESIGN_LOCK.md"), T("CAD2", sw=True, spec="run2/DESIGN_LOCK.md"),
+             T("SYNC", ["CAD2"], title="CAD resync"), T("RD", sw="read"),     # DESIGN_LOCK.md in 4 of 10: shared by all
+             T("E", ["B"], spec="px2_twin/e.py", priority=3), T("F", spec="px2_twin/f.py", priority=2)]
+    warns = ql.lint(tasks, set())
+    assert any(w.startswith("dep_reason: B waits for A") for w in warns), warns
+    assert not any(w.startswith(("dep_reason: C", "dep_reason: D")) for w in warns), "shared path / reason given"
+    assert any(w.startswith("dep_reason: E waits for B") for w in warns)
+    res = [w.split()[1] for w in warns if w.startswith("resync:")]
+    assert res == ["CAD1"], ("CAD2 has its resync after it; a read task edits nothing", res)
+    pri = [w.split()[1] for w in warns if w.startswith("priority:")]
+    assert pri == ["E", "F"], pri
+    assert not any(w.startswith("dep_reason: B") for w in ql.lint(tasks, {"A"})), "a done dependency waits for nothing"
+    assert ql.lint(tasks, {t["id"] for t in tasks}) == [], "a finished queue is quiet"
+    root = os.path.join(BASE, "t103repo")
+    os.makedirs(os.path.join(root, "tests"), exist_ok=True)
+    open(os.path.join(root, "tests", "test_line_endings.py"), "w").write("")
+    bad = [T("OK"), T("GONE", tests="tests/test_line_endings.py tests/test_trigger_v3.py::test_x"),
+           T("NEW", tests="tests/test_mine.py", tests_new=["tests/test_mine.py"]), T("OLD", tests="tests/old.py")]
+    errs = ql.lint_errors(bad, {"OLD"}, root)
+    assert errs == ["tests_missing: GONE: tests/test_trigger_v3.py is not in the repository (fix `tests`, or list it in `tests_new`)"], errs
+
+
+@test
+def T104_tests_free_solidworks_and_the_audit_gets_a_lane_again():
+    # a01 F4a: the lane was held for the whole of process_task, targeted tests included (15 h with no session)
+    c = Ctx("t104", [task("A", needs_sw=True, tests="tests/test_slow_here.py"), task("B", needs_sw=True)],
+            {"A.builder": [W("a.txt")], "B.builder": [dict(W("b.txt"), sleep=3)]})
+    open(os.path.join(c.main, "tests", "test_slow_here.py"), "w", newline="\n").write(
+        "import os, time\ndef test_slow_in_a_worker():\n    if os.path.basename(os.getcwd()).startswith('w'):\n        time.sleep(40)\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a targeted test slow in the worker slots")
+    p = c.bg("run", "--workers", "2", "--cad", "--skip-preflight")
+    assert wait_for(lambda: c.st().get("A") == "testing", 60), c.st()
+    assert wait_for(lambda: c.calls("B", "builder"), 30), ("B waited while A only ran tests", c.st())
+    assert c.st()["A"] == "testing", c.st()
+    assert wait_for(lambda: c.live().get("sw", {}).get("testing") == ["A"] or c.st()["A"] != "testing", 10), c.live().get("sw")
+    p.wait(timeout=300)
+    assert c.st() == {"A": "done", "B": "done"}, c.st()
+    assert c.calls("A", "auditor"), "A was never audited"
+
+
+@test
+def T105_priority_first_and_the_new_log_lines():
+    c = Ctx("t105", [task("LEAF"), task("HOT", priority=6), task("NEXT", deps=("HOT",))],
+            {"LEAF.builder": [W("leaf.txt")], "HOT.builder": [W("hot.txt")], "NEXT.builder": [W("next.txt")]})
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"LEAF": "done", "HOT": "done", "NEXT": "done"}, (c.st(), out[-1500:])
+    assert c.calls(role="builder")[0]["task"] == "HOT", [r["task"] for r in c.calls(role="builder")]
+    for line in ("HOT: todo -> doing", "HOT: doing -> testing", "HOT: testing -> needs_audit", "w1 free after HOT",
+                 "merge lock taken after"):
+        assert line in out, (line, out[-2000:])
+    assert re.search(r"LEAF: \S+ -> done", out), out[-2000:]
+    live = c.live()
+    assert "idle_workers" in live and "gate" in live and "waiting_for" not in live, live
+
+
+@test
+def T106_a_read_only_solidworks_task_runs_on_winder_beside_a_cad_edit():
+    import socket
+    srv = socket.socket()
+    srv.bind(("127.0.0.1", 0))
+    srv.listen(16)
+    try:
+        for name, away in (("t106", False), ("t106away", True)):
+            c = Ctx(name, [task("EDIT", needs_sw="edit"), task("READ", needs_sw="read")],
+                    {"EDIT.builder": [dict(W("e.txt"), sleep=12)], "READ.builder": [W("r.txt")]},
+                    winder_sw_addr=f"127.0.0.1:{srv.getsockname()[1]}", task_timeout_s=120)
+            awayf = os.path.join(c.root, "fe_cache", "_winder_queue", "winder_away.json")
+            if away:
+                os.makedirs(os.path.dirname(awayf))
+                json.dump({"from": "2000-01-01T00:00:00"}, open(awayf, "w"))
+            rc, out = c.run("run", "--workers", "2", "--cad", "--skip-preflight", timeout=300)
+            assert c.st() == {"EDIT": "done", "READ": "done"}, (name, c.st(), out[-1500:])
+            rb = c.calls("READ", "builder")[0]
+            eb = c.calls("EDIT", "builder")
+            if not away:
+                assert rb["winder_lane"] and "(SolidWorks on Winder, read-only)" in out, (rb, out[-1500:])
+                assert len(c.calls("EDIT", "builder")) == 1 and out.index("Dispatching READ") < out.index("EDIT: doing -> testing"), \
+                    ("READ waited for EDIT's build", out[-1500:])
+            else:
+                assert not rb["winder_lane"] and rb["read_only"], ("Winder away: this PC's lane, read-only note", rb)
+                assert "on Winder" not in out, out[-1500:]
+    finally:
+        srv.close()
+
+
+@test
+def T107_a_task_whose_tests_are_not_in_main_is_parked_before_it_is_built():
+    c = Ctx("t107", [task("A", tests="tests/test_ok.py tests/test_trigger_v3.py::test_x"),
+                     task("N", tests="tests/test_n.py", tests_new=["tests/test_n.py"])],
+            {"A.builder": [W("a.txt")], "N.builder": [W("tests/test_n.py")]})
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "needs_human", "N": "done"}, (c.st(), out[-1500:])
+    assert not c.calls("A"), "A was built with a test path that does not exist"
+    card = c.state()["A"]["decision_card"]
+    assert "tests/test_trigger_v3.py" in card["question"] and card.get("for") != "gabriel", card
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
     for fn in TESTS:
-        if want and fn.__name__[:3] not in want:
+        if want and fn.__name__.split("_")[0] not in want:      # T10 is not T100
             continue
         t0 = time.time()
         try:

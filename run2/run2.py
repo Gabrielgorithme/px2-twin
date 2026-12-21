@@ -59,8 +59,18 @@ INBOX = os.path.join(STATE, "inbox")
 QUEUE_PATH = os.path.join(HERE, "QUEUE.json")
 LIVE_JSON = os.path.join(STATE, "live.json")
 HAND = "hand"           # status of a task built outside the run, in wt2\hand_<ID>: never dispatched, `submit` ends it
-RUNNING = ("doing", "auditing")
-SW_PHASES = ("todo", "rework", "doing", "needs_audit", "auditing")    # a needs_sw task uses SolidWorks only to build and audit
+RUNNING = ("doing", "testing", "auditing")
+# a needs_sw task uses SolidWorks only to build and audit; "testing" (the run's targeted tests after a build) is left out:
+# the next SolidWorks task may build while they run (a01 F4a, sw_free_during_tests)
+SW_PHASES = ("todo", "rework", "doing", "needs_audit", "auditing")
+# needs_sw: true (edits Gabriel's CAD: this PC's SolidWorks only) or "read" (reads it, never saves: Winder's SolidWorks
+# through run2/coord/winder_sw.py job-copy / fetch when Winder is reachable and not away, else this PC's, Gabriel 12-21)
+SW_READ = "read"
+# QUEUE.json `mem_class` (l / m / h are read as light / medium / heavy). "heavy" = a peak over 3 GB (FE solve, twin
+# build, browser campaign): at most one heavy task at a time, dispatched only with enough free commit (mem_gate)
+MEM_CLASSES = ("light", "medium", "browser", "sw", "heavy")
+MEM_ALIASES = {"l": "light", "m": "medium", "h": "heavy"}
+RANK: dict[str, tuple[float, int]] = {}     # {task id: (priority, downstream count)} of the queue in use, for pick_train
 IMMEDIATE = ("hold", "release")     # inbox commands that never touch a session, so they apply to a running task too
 TASK_CMDS = ("done", "unblock", "hand", "submit", "reopen", "hold", "release", "escalate")
 # A needs_human card is the coordinator's until `escalate` marks it for Gabriel (12-17: "If it's not relevant I
@@ -203,7 +213,19 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # busy_globs: while a file matches (e.g. a solve request waiting in the Winder runner's queue), every
             # session counts as alive: a solve in the serial Winder queue writes nothing locally until it ends.
             "task_ceiling_s": 0, "audit_ceiling_s": 0, "stall_s": 0, "progress_dirs": [], "busy_globs": [],
-            "wrapup_timeout_s": 900, "max_continues": 3}
+            "wrapup_timeout_s": 900, "max_continues": 3,
+            # Scheduling (audit 12-21, run2/README.md "Scheduling"). A needs_sw task frees the SolidWorks lane while
+            # the run tests it (status "testing"); its audit is dispatched again once the lane is free.
+            "sw_free_during_tests": True,
+            # needs_sw "read" tasks on Winder's SolidWorks: the tunnel's local address (winder_sw.py) and the runner's
+            # away file (winder_runner.py). False: every SolidWorks task uses this PC's.
+            "winder_read_lane": True, "winder_sw_addr": "127.0.0.1:8793",
+            "winder_away_file": os.path.join(ROOT, "fe_cache", "_winder_queue", "winder_away.json"),
+            # a task with mem_class "heavy" is dispatched only when no other heavy task runs and free commit is at least this
+            "mem_heavy_commit_gb": 6.0,
+            # when a task leaves its worker slot, what still runs with its working folder in the slot is killed
+            # (sweep_slot; SolidWorks, the coordinator's toolkit and the showcase twin server are spared)
+            "sweep_slots": True}
 # `workers_live` in QUEUE.json's settings (absent = the --workers / max_workers count of the start, fixed): the number
 # of builder slots, re-read at every queue reload, clamped to 1..WORKERS_LIVE_MAX. Raising takes the next wt2\w<i>;
 # lowering never stops a session, it only dispatches nothing to a slot until fewer run than the new count.
@@ -252,6 +274,58 @@ def find_cycle(deps: dict[str, list[str]]) -> list[str]:
     return []
 
 
+SW_NAMES = {"none": False, "edit": True, SW_READ: SW_READ}     # needs_sw as the spec template writes it
+
+
+def check_schedule_fields(t: dict) -> list[str]:
+    """The optional scheduling fields of one task (run2/README.md "QUEUE.json"), with their errors: priority (hours of
+    critical path behind it, a number >= 0), needs_sw (none / read / edit, or the older false / true; "none" and
+    "edit" are turned into false / true here, so the rest of run2 reads one form), mem_class (one of MEM_CLASSES),
+    test_budget_min (minutes of pytest a session may spend, a number > 0), dep_reason ({dep id: why}), est_h
+    (agent-hours expected, >= 0: gives the critical-path hours when priority is not set), tests_new (test files the
+    task or one of its deps creates: missing_tests does not ask for them in main)."""
+    tid, errs = t.get("id", "?"), []
+    if isinstance(t.get("needs_sw"), str) and t["needs_sw"] in SW_NAMES:
+        t["needs_sw"] = SW_NAMES[t["needs_sw"]]
+    if isinstance(t.get("mem_class"), str) and t["mem_class"] in MEM_ALIASES:
+        t["mem_class"] = MEM_ALIASES[t["mem_class"]]
+    p = t.get("priority", 0)
+    if isinstance(p, bool) or not isinstance(p, (int, float)) or p < 0:
+        errs.append(f"{tid}: priority must be a number of hours >= 0, not {p!r}")
+    if t.get("needs_sw", False) not in (True, False, SW_READ):
+        errs.append(f"{tid}: needs_sw must be none, read or edit (or false / true), not {t.get('needs_sw')!r}")
+    if "mem_class" in t and t["mem_class"] not in MEM_CLASSES:
+        errs.append(f"{tid}: mem_class must be one of {', '.join(MEM_CLASSES)}, not {t['mem_class']!r}")
+    e = t.get("est_h", 0)
+    if isinstance(e, bool) or not isinstance(e, (int, float)) or e < 0:
+        errs.append(f"{tid}: est_h must be a number of agent-hours >= 0, not {e!r}")
+    tn = t.get("tests_new", [])
+    if not isinstance(tn, list) or not all(isinstance(x, str) for x in tn):
+        errs.append(f"{tid}: tests_new must be a list of test file paths, not {tn!r}")
+    b = t.get("test_budget_min", 1)
+    if isinstance(b, bool) or not isinstance(b, (int, float)) or b <= 0:
+        errs.append(f"{tid}: test_budget_min must be a number of minutes > 0, not {b!r}")
+    dr = t.get("dep_reason", {})
+    if not isinstance(dr, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in dr.items()):
+        errs.append(f"{tid}: dep_reason must be an object {{dep id: why}}, not {dr!r}")
+    return errs
+
+
+def missing_tests(t: dict, root: str) -> list[str]:
+    """The paths of a task's `tests` (the file or folder part, before "::"; pytest options such as --deselect are
+    skipped) that do not exist under `root` and are not in its `tests_new`. TRIG-INSERT 12-21: two named test files
+    were functions in other files, found only at the pre-audit tests, 4 h 40 after it was queued."""
+    new = {x.replace("\\", "/") for x in t.get("tests_new") or []}
+    out: list[str] = []
+    for tok in str(t.get("tests") or "").split():
+        if tok.startswith("-"):
+            continue
+        p = tok.split("::", 1)[0].replace("\\", "/")
+        if p and p not in new and p not in out and not os.path.exists(os.path.join(root, *p.split("/"))):
+            out.append(p)
+    return out
+
+
 def validate_queue(data: object) -> tuple[dict, list[dict], list[str]]:
     """(settings, tasks, errors). The same checks at startup and at every hot reload."""
     if not isinstance(data, dict) or not isinstance(data.get("settings"), dict) or not isinstance(data.get("tasks"), list):
@@ -275,6 +349,7 @@ def validate_queue(data: object) -> tuple[dict, list[dict], list[str]]:
             errs.append(f"{t.get('id', '?')}: deps and acceptance must be lists")
         elif not all(isinstance(d, str) for d in t.get("deps", [])):
             errs.append(f"{t['id']}: deps must be a list of task ids (texts), not {t['deps']!r}")
+        errs += check_schedule_fields(t)
     for t in tasks:
         if isinstance(t.get("deps", []), list) and all(isinstance(d, str) for d in t.get("deps", [])):
             errs += [f"{t.get('id')}: unknown dep '{d}'" for d in t.get("deps", []) if d not in ids]
@@ -497,6 +572,74 @@ def sweep_leftovers(root: int, root_t: float, seen: dict[int, float], last: dict
                 pr.kill()
                 killed.append(f"{names[pid] or '?'} {pid}")
         except Exception:       # gone already
+            pass
+    return killed
+
+
+# the showcase twin server stays (it runs from main, never from a slot); a Claude process (the coordinator or one of
+# its agents looking into a slot) is never a task's leftover: run_proc ends the task's own sessions
+SLOT_SPARE_CMD = ("--port 8791", "claude")
+
+
+def slot_leftovers(procs: list[tuple[int, str, str, str | None]], slot: str, own_anc: set[int]) -> list[int]:
+    """The pids to kill in a worker slot that has just been freed (pure): `procs` is (pid, cwd, name, command line or
+    None when unreadable). A process whose working folder is the slot or under it belongs to no task any more: the
+    task's session and test runs have ended (a09 F2: 3 hung toy_bake in w4 for 14 h, parent dead, missed by
+    sweep_leftovers, which follows parent links). Spared: SolidWorks, the coordinator's toolkit and the other
+    SWEEP_SPARE_CMD / SLOT_SPARE_CMD lines, an unreadable command line, run2 and its ancestors (`own_anc`)."""
+    base = os.path.normcase(os.path.abspath(slot)).rstrip("\\/")
+    out = []
+    for pid, cwd, name, cmd in procs:
+        here = os.path.normcase(os.path.abspath(cwd)) if cwd else ""
+        if not here or not (here == base or here.startswith(base + os.sep)):
+            continue
+        if pid in own_anc or name in SWEEP_SPARE or cmd is None or any(k in cmd for k in SWEEP_SPARE_CMD + SLOT_SPARE_CMD):
+            continue
+        out.append(pid)
+    return out
+
+
+def sweep_slot(wt: str) -> list[str]:
+    """Kill what is left running in worker slot `wt` once its task has left it (slot_leftovers); "name pid" of each.
+    Called before the slot is handed back to the loop, so nothing of the next task can be there yet. One process
+    scan (a few seconds on the busy PC); nothing when psutil is missing."""
+    try:
+        import psutil
+        pmap = _ppid_map(psutil)
+    except Exception:
+        return []
+    anc, p = set(), os.getpid()
+    while p and p not in anc and len(anc) < 64:
+        anc.add(p)
+        p = pmap.get(p, 0)
+    procs, made = [], {}
+    base = os.path.normcase(os.path.abspath(wt)).rstrip("\\/")
+    for pr in psutil.process_iter():
+        try:
+            cwd = pr.cwd()
+        except Exception:
+            continue        # gone, or not ours to read
+        here = os.path.normcase(os.path.abspath(cwd)) if cwd else ""
+        if not (here == base or here.startswith(base + os.sep)):
+            continue        # name and command line only for the few in the slot (process_iter with them took 45 s+)
+        try:
+            cmd = " ".join(pr.cmdline()).lower()
+        except Exception:
+            cmd = None
+        try:
+            name, made[pr.pid] = pr.name().lower(), pr.create_time()
+        except Exception:
+            continue
+        procs.append((pr.pid, cwd, name, cmd))
+    names = {pid: name for pid, _, name, _ in procs}
+    killed = []
+    for pid in slot_leftovers(procs, wt, anc):
+        try:
+            pr = psutil.Process(pid)
+            if abs(pr.create_time() - made[pid]) < SAME_S:
+                pr.kill()
+                killed.append(f"{names[pid] or '?'} {pid}")
+        except Exception:
             pass
     return killed
 
@@ -780,6 +923,7 @@ def compute_env(settings: dict) -> dict:
                OPENBLAS_NUM_THREADS=omp, MKL_NUM_THREADS=omp, NUMEXPR_NUM_THREADS=omp)
     if float(settings.get("merge_quick_budget_s") or 0) > 0 and os.path.isfile(SLOW_EXTRA):
         env["PX2_SLOW_EXTRA"] = SLOW_EXTRA
+    env.update(settings.get("session_env") or {})       # set by run2 for one task (lane_settings), never in QUEUE.json
     return env
 
 
@@ -856,9 +1000,20 @@ def save_state_unlocked(st: dict) -> None:
 
 
 def update_task(st: dict, tid: str, **fields) -> None:
+    """Every status or hold change is one log line ("ID: old -> new"), so each wait in a task's life has a name (the
+    12-21 audit could not tell what half of each task's wall time was spent on). A task that turns done is no longer
+    held: a hold left over (land.py killed before its release, HSS-FATIGUE 12-20) no longer shows for hours."""
     with STATE_LOCK:
-        st["tasks"][tid].update(fields, updated=now_iso())
+        cur = st["tasks"][tid]
+        if fields.get("status") == "done":
+            fields.setdefault("held", False)
+            fields.setdefault("hold_note", "")
+        old = (cur.get("status"), bool(cur.get("held")))
+        cur.update(fields, updated=now_iso())
         save_state_unlocked(st)
+        new = (cur.get("status"), bool(cur.get("held")))
+    if new != old:
+        say(f"{tid}: {old[0]}{' (held)' if old[1] else ''} -> {new[0]}{' (held)' if new[1] else ''}")
 
 
 TEST_OUTPUT_RX = re.compile(r"^(?:FAILED|ERROR) \S|^Full output: |^E  +\S|\b\d+ (?:passed|failed|errors?)\b|"
@@ -2835,6 +2990,12 @@ def pick_train(waiting: list[dict], front: list[str], n: int, docs_only) -> list
         return []
     ids = [t["id"] for t in waiting]
     order = [waiting[ids.index(k)] for k in front if k in ids] + [t for t in waiting if t["id"] not in front]
+    # Critical first (a01 F1: the merge queue cost 21 h of the 152 h critical path): a task with a priority or with
+    # tasks depending on it goes ahead of the others, highest priority then most dependents, and merges alone, so a
+    # heavy car can neither slow it nor throw it out ("does not merge on top of the tasks ahead of it").
+    crit = sorted((t for t in order if RANK.get(t["id"], (0, 0)) > (0, 0)), key=lambda t: RANK[t["id"]], reverse=True)
+    if crit:
+        return [crit[0]]
     if docs_only(order[0]):
         return [order[0]]
     return [order[0]] + [t for t in order[1:] if not docs_only(t)][:max(n, 1) - 1]
@@ -3099,8 +3260,10 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
     tid = task["id"]
     with MERGE_WAIT_LOCK:
         MERGE_WAIT[tid] = task
+    t_wait = time.time()
     try:
         with MERGE_LOCK:
+            say(f"{tid}: merge lock taken after {time.time() - t_wait:.0f} s")     # the merge-lock wait, measured
             while True:
                 with MERGE_WAIT_LOCK:
                     if tid not in MERGE_WAIT:       # settled by the thread that drove its train
@@ -4167,6 +4330,67 @@ def time_limits(settings: dict, kind: str) -> tuple[int, int, int]:
     return budget, ceiling, int(settings.get("stall_s") or 0)
 
 
+def coord_module(name: str):
+    """run2/coord/<name>.py loaded by path, or None when it is not there (a copy of run2.py alone, an older checkout)."""
+    path = os.path.join(HERE, "coord", name + ".py")
+    if not os.path.isfile(path):
+        return None
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(f"run2_coord_{name}", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    except Exception as exc:
+        say(f"run2/coord/{name}.py cannot be loaded ({exc!r}); going on without it")
+        return None
+
+
+def task_backup_cad(settings: dict, tid: str) -> tuple[bool, str]:
+    """The CAD backup before a SolidWorks build: run2/coord/cad_backup.py when it is there (it reuses the last zip
+    when the CAD fingerprint has not changed), else backup_cad."""
+    cb = coord_module("cad_backup")
+    if cb is None:
+        return backup_cad(settings, tid)
+    ok, path, reused = cb.backup_cad(settings, tid, cad_fingerprint(settings))
+    if ok and reused:
+        say(f"{tid}: CAD unchanged since the last backup, {os.path.basename(path)} reused")
+    return ok, path
+
+
+def lane_settings(settings: dict, task: dict, ts: dict) -> dict:
+    """The settings a task's sessions and test runs get: on Winder's read-only lane, WINDER_SW_READ_ONLY=1 in their
+    environment (winder_sw.py then refuses any save)."""
+    return dict(settings, session_env={"WINDER_SW_READ_ONLY": "1"}) if on_winder_lane(task, ts) else settings
+
+
+def on_winder_lane(task: dict, ts: dict) -> bool:
+    """The dispatch gave this needs_sw "read" task Winder's SolidWorks (ready_now / assign_sw_lanes)."""
+    return task.get("needs_sw") == SW_READ and ts.get("sw_lane") == "winder"
+
+
+def sw_lane_note(task: dict, ts: dict, role: str = "builder") -> str:
+    """Appended to a needs_sw "read" task's builder and auditor prompts: which SolidWorks it has, and that it saves nothing."""
+    if task.get("needs_sw") != SW_READ:
+        return ""
+    if not on_winder_lane(task, ts):
+        return ("\n\n## SolidWorks for this session\nThis PC's SolidWorks, for reading only (needs_sw \"read\"): measure, "
+                "read back, export what you need into the worktree; never save, rebuild-and-save or move a CAD file.\n")
+    tool = os.path.join(HERE, "coord", "winder_sw.py").replace("\\", "/")
+    return ("\n\n## SolidWorks for this session: Winder's, read-only\n"
+            "This task only reads the CAD, so the run gave it Winder's SolidWorks; this PC's SolidWorks may be editing "
+            "the CAD for another task right now. Do not call this PC's SolidWorks MCP tools (sw_*) in this session.\n"
+            f"- Use `{tool}` with the GG-SolidWorks-MCP venv python (its docstring and run2/coord/README.md, "
+            "\"SolidWorks on Winder\"): `job-copy " + task["id"] + " <rel paths>` first (it refuses when Winder's OneDrive "
+            "copy differs from this PC's), `sw_run_script` on those copies only, then `fetch` the results into the worktree.\n"
+            "- Never open or save a file inside Winder's OneDrive; no save of any kind; no delete except your own files "
+            f"in sw_jobs/{task['id']}/ on Winder.\n"
+            "- If the tunnel, Winder's SolidWorks or job-copy fails, do not fall back to this PC's SolidWorks: "
+            + ("commit what you have and end with status \"continue\", saying what failed in `next`; the next session "
+               "gets a lane again (this PC's when Winder cannot be reached).\n" if role == "builder" else
+               "give no verdict and say what failed; the coordinator sends the audit back.\n"))
+
+
 def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     tid, ts = task["id"], st["tasks"][task["id"]]
     if ts["pre_audit_fails"] >= settings["max_pre_audit_fails"]:
@@ -4174,8 +4398,10 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
                     ["Narrow the task", "Fix the cause named below", "Do it interactively"], park_from=ts["status"])
     prev = ts["status"]
     cad_zip = ""
-    if task.get("needs_sw"):
-        ok_b, b_msg = backup_cad(settings, tid)
+    on_winder = on_winder_lane(task, ts)
+    settings = lane_settings(settings, task, ts)
+    if task.get("needs_sw") and not on_winder:      # on Winder it only reads copies: nothing here can change
+        ok_b, b_msg = task_backup_cad(settings, tid)
         if not ok_b:
             return park(st, tid, f"{tid}: CAD backup failed before starting", b_msg, park_from=prev)
         cad_zip = b_msg
@@ -4203,7 +4429,7 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
                            START=started.strftime("%H:%M"), BUDGET_MIN=budget_s // 60,
                            BUDGET_END=(started + dt.timedelta(seconds=budget_s)).strftime("%H:%M"),
                            CEILING_MIN=ceiling_s // 60, STALL_MIN=(stall_s // 60) or "-",
-                           LOCK_LINES=lock_lines(task, wt), TEST_BUDGET_MIN=test_budget_min(settings, task))
+                           LOCK_LINES=lock_lines(task, wt), TEST_BUDGET_MIN=test_budget_min(settings, task)) + sw_lane_note(task, ts)
     model = pick_model(settings, task, "builder", ts["attempts"] == 1 and not ts["rework_notes"])
     hk = {"role": "builder", "tests": task["tests"], "wt": wt, "budget_min": test_budget_min(settings, task)}
     kind = ""
@@ -4211,7 +4437,7 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
         say(f"{tid}: resuming its builder session {rsid[:8]} ({resume_why})")
         info: dict = {"hook": hk, "purpose": "rework"}
         rp = resume_prompt(task, resume_why, ts["rework_notes"], budget_s, started, ts.get("resume_passed"), ceiling_s,
-                           int(settings.get("long_test_guard_min") or 0))
+                           int(settings.get("long_test_guard_min") or 0)) + sw_lane_note(task, ts)
         kind, res, text = session(settings, "builder", tid, rp,
                                   wt, ceiling_s, "run2_result", model, needs_sw=bool(task.get("needs_sw")), resume=rsid,
                                   stall_s=stall_s, info=info, effort=task.get("effort", ""), max_tries=0)
@@ -4312,6 +4538,8 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
             f"{settings['facts_dir']}/<ID>.md after a passed audit)")
     ttests = with_cad_tests(settings, wt, ts["branch"], task["tests"])
     trec = targeted_pass_record(wt, ttests, cad_fingerprint(settings))
+    if settings.get("sw_free_during_tests") or not task.get("needs_sw"):
+        update_task(st, tid, status="testing")      # outside SW_PHASES: the SolidWorks lane is free while they run
     tres, _, tail = run_targeted(settings, wt, ttests, settings["targeted_timeout_s"], settings.get("pre_audit_marker") or "")
     if (tres == "pass" and trec and git_out(wt, "rev-parse", "HEAD")[1].strip() == trec["tip"]
             and cad_fingerprint(settings) == trec["cad"]):         # the CAD did not change during the run either
@@ -4346,7 +4574,8 @@ def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     ok, msg = prepare_worktree(wt, ts["branch"], task.get("seed", ""))     # always: never audit whatever happens to be there
     if not ok:
         return park(st, tid, "Worktree error", msg, park_from="needs_audit")
-    if task.get("needs_sw") and settings.get("sw_auto_restart"):
+    settings = lane_settings(settings, task, ts)
+    if task.get("needs_sw") and settings.get("sw_auto_restart") and not on_winder_lane(task, ts):
         ok_sw, sw_msg = ensure_solidworks(settings)
         if not ok_sw:
             return park(st, tid, f"{tid}: SolidWorks unavailable before audit", sw_msg, park_from="needs_audit")
@@ -4372,6 +4601,7 @@ def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
         prompt += ("\n\n## Test guard flags (run2's diff check of the test files)\n"
                    + "\n".join(f"- {x}" for x in ts["guard_flags"])
                    + "\nCheck each one: a weakened check is a C1 defect unless the branch shows why the change is right.\n")
+    prompt += sw_lane_note(task, ts, "auditor")
     _budget, ceiling_s, stall_s = time_limits(settings, "audit")
     ainfo: dict = {"hook": {"role": "auditor", "tests": task["tests"], "wt": wt, "budget_min": test_budget_min(settings, task)},
                    "purpose": "audit"}
@@ -4475,12 +4705,19 @@ def write_facts_file(settings: dict, wt: str, tid: str, rnd: int, facts: dict) -
 def process_task(settings: dict, st: dict, task: dict, wt: str) -> None:
     tid = task["id"]
     try:
-        if st["tasks"][tid]["status"] in ("todo", "rework"):
+        built = st["tasks"][tid]["status"] in ("todo", "rework")
+        if built:
             builder_step(settings, st, task, wt)
-        if st["tasks"][tid]["status"] == "needs_audit":
+        # a needs_sw task let SolidWorks go during its tests (status "testing"): another may hold it now, so its audit
+        # waits for the loop to give it a lane again
+        relane = built and bool(task.get("needs_sw")) and bool(settings.get("sw_free_during_tests"))
+        if st["tasks"][tid]["status"] == "needs_audit" and not relane:
             audit_step(settings, st, task, wt)
     finally:
         release_worktree(wt, tid)       # the branch is free for any worktree, and for the merge
+        killed = sweep_slot(wt) if settings.get("sweep_slots") else []
+        if killed:
+            say(f"{os.path.basename(wt)}: {len(killed)} process(es) left in the slot after {tid} killed: {', '.join(killed[:8])}")
     if settings.get("merge_frees_worker"):      # the loop merges it from its merge pool: this worker builds on
         return
     if st["tasks"][tid]["status"] in ("merge_queue", "merge_retry") and st["tasks"][tid]["audited"]:
@@ -4540,7 +4777,7 @@ def write_reports(tasks: list[dict], st: dict, live: bool, cad: bool = True, not
                 "| ID | Tier | Mode | Status | Audits | Title |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n"
                 + "".join(f"\n{x}\n" for x in extra))
     needs = []
-    if any(t.get("needs_sw") and st["tasks"][t["id"]]["status"] == "needs_human" for t in tasks):
+    if any(t.get("needs_sw") is True and st["tasks"][t["id"]]["status"] == "needs_human" for t in tasks):
         needs.append("# WARNING: All remaining SolidWorks tasks are halted until the parked CAD task below is resolved and CAD state is verified/restored.\n")
     for t in tasks:
         ts = st["tasks"][t["id"]]
@@ -4603,8 +4840,128 @@ def index_queue(tasks: list[dict]) -> dict:
                 seen_d.add(x)
                 stack.extend(rev[x])
         downstream[k] = len(seen_d)
+    chain: dict[str, float] = {}        # est_h along the longest path from the task through what waits on it
+    est = {t["id"]: float(t.get("est_h") or 0) for t in tasks}
+    for k in reversed(topo_order(rev)):
+        chain[k] = est[k] + max((chain[x] for x in rev[k]), default=0.0)
+    crit = {t["id"]: float(t["priority"]) if "priority" in t else chain[t["id"]] for t in tasks}
     return {"tasks": tasks, "tmap": {t["id"]: t for t in tasks}, "downstream": downstream,
-            "q_idx": {t["id"]: i for i, t in enumerate(tasks)}}
+            "q_idx": {t["id"]: i for i, t in enumerate(tasks)}, "crit": crit}
+
+
+def topo_order(rev: dict[str, set[str]]) -> list[str]:
+    """Ids with every task before the tasks that wait on it (rev: {id: ids waiting on it}); acyclic (validate_queue)."""
+    indeg = {k: 0 for k in rev}
+    for k in rev:
+        for x in rev[k]:
+            indeg[x] = indeg.get(x, 0) + 1
+    todo, out = [k for k, n in indeg.items() if n == 0], []
+    while todo:
+        k = todo.pop()
+        out.append(k)
+        for x in rev.get(k, ()):
+            indeg[x] -= 1
+            if indeg[x] == 0:
+                todo.append(x)
+    return out
+
+
+def set_rank(Q: dict) -> None:
+    """RANK from the queue now in use (pick_train reads it from the merge threads)."""
+    rank = {t["id"]: (float(Q.get("crit", {}).get(t["id"], t.get("priority") or 0)), int(Q["downstream"].get(t["id"], 0)))
+            for t in Q["tasks"]}
+    RANK.clear()
+    RANK.update(rank)
+
+
+STAGE_RANK = {"merge_queue": 0, "merge_retry": 0, "needs_audit": 1, "rework": 2, "todo": 3}
+
+
+def ready_key(t: dict, status: str, downstream: int, q_idx: int, crit: float | None = None) -> tuple:
+    """Dispatch order (a01 F3): hours of critical path behind the task first (`crit`: its `priority`, else the est_h
+    of the longest chain through it, index_queue), so order is set by data and `hold` is left for real conflicts;
+    then the stage (merge, audit, rework, new), then the number of tasks downstream, then the file order."""
+    return (-float(crit if crit is not None else t.get("priority") or 0), STAGE_RANK.get(status, 9), -downstream, q_idx)
+
+
+def assign_sw_lanes(cands: list[dict], status, local_busy: bool, winder_ok: bool, winder_busy: bool) -> tuple[list[dict], dict, dict]:
+    """(kept, {task id: "local" | "winder"}, {task id: why left out}) for ready tasks in dispatch order (pure).
+    A needs_sw task about to build or be audited takes a SolidWorks lane: this PC's (one task at a time) or, for
+    needs_sw "read", Winder's (one at a time, only when `winder_ok`), Winder first so this PC's stays free for edits.
+    A task that only merges takes none."""
+    kept, lanes, why = [], {}, {}
+    local_free, winder_free = not local_busy, winder_ok and not winder_busy
+    for t in cands:
+        if not (t.get("needs_sw") and status(t["id"]) in SW_PHASES):
+            kept.append(t)
+            continue
+        if t.get("needs_sw") == SW_READ and winder_free:
+            lanes[t["id"]], winder_free = "winder", False
+        elif local_free:
+            lanes[t["id"]], local_free = "local", False
+        else:
+            why[t["id"]] = "sw_busy"
+            continue
+        kept.append(t)
+    return kept, lanes, why
+
+
+def winder_lane_ok(settings: dict) -> bool:
+    """Winder's SolidWorks can take a needs_sw "read" task: the lane is on, the FE runner's away file does not say
+    Winder is away, and the SSH tunnel to its SolidWorks MCP answers (winder_sw.py's address; a 1 s connect)."""
+    if not settings.get("winder_read_lane"):
+        return False
+    try:
+        with open(settings.get("winder_away_file") or "", encoding="utf-8") as f:
+            d = json.load(f)
+        if time.time() >= dt.datetime.fromisoformat(d["from"]).timestamp():
+            return False
+    except (OSError, ValueError, KeyError, TypeError):
+        pass        # no file, or one that cannot be read: Winder is not marked away (as winder_runner.away_state)
+    host, _, port = str(settings.get("winder_sw_addr") or "").rpartition(":")
+    try:
+        import socket
+        with socket.create_connection((host, int(port)), timeout=1):
+            return True
+    except (OSError, ValueError):
+        return False
+
+
+def idle_groups(why: dict) -> dict:
+    """{reason: [task ids]} from ready_now's {task id: reason}, the biggest group first (the idle line, live.json)."""
+    groups: dict[str, list[str]] = {}
+    for k, r in why.items():
+        groups.setdefault(r, []).append(k)
+    return {r: sorted(v) for r, v in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))}
+
+
+IDLE_CAUSE = {"memory": "memory", "sw_busy": "solidworks", "sw_halted": "solidworks", "no_cad": "solidworks",
+              "retry_after": "merge", "dep_merge": "merge", "held": "held", "deps": "dependency"}
+IDLE_ORDER = ("memory", "solidworks", "merge", "held", "dependency")    # nearest to starting first
+
+
+def idle_workers(free: list[str], why: dict, stopping: bool = False) -> list[dict]:
+    """live.json `idle_workers` for the dashboard: one {wt, why} per free slot, why in nothing-ready, dependency,
+    solidworks, memory, merge, held, stopped. The slots take the causes of the waiting tasks nearest to starting, one
+    task each (two free slots, one task waiting for SolidWorks and ten for dependencies: solidworks, dependency)."""
+    if stopping:
+        return [{"wt": w, "why": "stopped"} for w in free]
+    causes = sorted((IDLE_CAUSE[r] for r in why.values() if r in IDLE_CAUSE), key=IDLE_ORDER.index)
+    return [{"wt": w, "why": causes[i] if i < len(causes) else "nothing-ready"} for i, w in enumerate(free)]
+
+
+def mem_gate(t: dict, heavy_running: bool, free_commit_gb: float | None, settings: dict) -> str:
+    """Why a task may not start now for memory, or "" (a09 F5/F6: one policy instead of four thresholds). Only a task
+    with mem_class "heavy" is gated: never two at once, and free commit (where MemoryError comes from) at least
+    mem_heavy_commit_gb. Unreadable memory does not block."""
+    if t.get("mem_class") != "heavy":
+        return ""
+    if heavy_running:
+        return "memory: another heavy task runs"
+    need = float(settings.get("mem_heavy_commit_gb") or 0)
+    if free_commit_gb is not None and free_commit_gb < need:
+        return f"memory: free commit {free_commit_gb:.1f} GB < {need:g} GB"
+    return ""
 
 
 def queue_mtime() -> float:
@@ -4625,6 +4982,7 @@ def adopt_queue(st: dict, Q: dict, active: dict) -> None:
         with_tasks(st, tasks)
         save_state_unlocked(st)
     Q.update(index_queue(tasks))
+    set_rank(Q)
 
 
 def reload_queue(st: dict, Q: dict, active: dict) -> str:
@@ -4702,13 +5060,21 @@ def sw_users(tasks: list[dict], st: dict, active: dict) -> list[str]:
     audited; one whose deps are done waits for nothing in the run (only for `submit`)."""
     tmap = {t["id"]: t for t in tasks}
     status = lambda k: st["tasks"][k]["status"]
-    return ([k for k in active if tmap.get(k, {}).get("needs_sw") and status(k) in SW_PHASES]
+    return ([k for k in active if tmap.get(k, {}).get("needs_sw") and status(k) in SW_PHASES
+             and st["tasks"][k].get("sw_lane") != "winder"]     # Winder's SolidWorks is another lane (winder_users)
             + [t["id"] for t in tasks if t.get("needs_sw") and status(t["id"]) == HAND and t["id"] not in active
                and all(status(d) == "done" for d in t["deps"]) and holder_of(f"run2/{t['id']}")])
 
 
+def winder_users(tasks: list[dict], st: dict, active: dict) -> list[str]:
+    """The running needs_sw "read" task that uses Winder's SolidWorks while it is built or audited (one at a time)."""
+    tmap = {t["id"]: t for t in tasks}
+    return [k for k in active if tmap.get(k, {}).get("needs_sw") and st["tasks"][k]["status"] in SW_PHASES
+            and st["tasks"][k].get("sw_lane") == "winder"]
+
+
 def write_live(Q: dict, st: dict, active: dict, since: dict, args: argparse.Namespace, workers: int, started: str,
-               live: bool = True) -> None:
+               live: bool = True, idle: dict | None = None) -> None:
     """run2_state\\live.json: what this run is doing right now, for the dashboard (read-only for everyone else)."""
     tasks, tmap = Q["tasks"], Q["tmap"]
     sw = lambda k: bool(tmap.get(k, {}).get("needs_sw"))
@@ -4718,9 +5084,21 @@ def write_live(Q: dict, st: dict, active: dict, since: dict, args: argparse.Name
             "live": live, "pid": os.getpid(), "started": started, "updated": now_iso(), "workers": workers,
             "cad": bool(args.cad), "stay": bool(getattr(args, "stay", False)),
             "active": {k: {"wt": os.path.basename(v[1]), "since": since.get(k, ""), "status": st["tasks"][k]["status"],
-                           "needs_sw": sw(k)} for k, v in active.items()},
-            "sw": {"busy_by": users, "merging": [k for k in active if sw(k) and k not in users],
-                   "halted_by": [t["id"] for t in tasks if t.get("needs_sw") and st["tasks"][t["id"]]["status"] == "needs_human"]},
+                           "needs_sw": sw(k), "sw_lane": st["tasks"][k].get("sw_lane", "") if sw(k) else "",
+                           # waiting rather than working: a merge waiting for the merge worktree (another train in it)
+                           "waiting_for": "merge" if (st["tasks"][k]["status"] in ("merge_queue", "merge_retry")
+                                                      and k not in MERGE_NOW.get("train", []) + MERGE_NOW.get("waiting", [])) else ""}
+                       for k, v in active.items()},
+            # the dashboard's causes (idle_workers: one {wt, why} per free slot; gate: memory / stopped) and, for the
+            # audit tools, why each waiting task is not started ({code: [ids]}, codes in run2/README.md "Scheduling")
+            "idle_workers": (idle or {}).get("workers", []),
+            "gate": (idle or {}).get("gate", {"reason": "", "since": ""}),
+            "idle": (idle or {}).get("idle", {"free": [], "why": {}}),
+            "settings": {"run_number": Q["settings"].get("run_number")},
+            "sw": {"busy_by": users, "winder_by": winder_users(tasks, st, active),
+                   "merging": [k for k in active if sw(k) and st["tasks"][k]["status"] in ("merge_queue", "merge_retry")],
+                   "testing": [k for k in active if sw(k) and st["tasks"][k]["status"] == "testing"],
+                   "halted_by": [t["id"] for t in tasks if t.get("needs_sw") is True and st["tasks"][t["id"]]["status"] == "needs_human"]},
             "merge": dict(MERGE_NOW),
             "full_bg": dict(BG_FULL, todo=len((st.get("full_bg") or {}).get("todo") or []),
                             green_sha=(st.get("green_sha") or "")[:10], main_red=list(st.get("main_red") or [])),
@@ -4761,6 +5139,11 @@ def run_loop(args: argparse.Namespace) -> int:
                 cur["status"] = "rework" if cur["attempts"] > 0 or cur["audits"] else "todo"
             elif cur["status"] == "auditing":
                 cur["status"] = "needs_audit"
+            elif cur["status"] == "testing":        # its session had ended; the run's targeted tests were cut short
+                cur["status"] = "rework"
+                cur["rework_notes"] = ("The run stopped while it ran your targeted tests; your commits are on the branch. "
+                                       "Check them, run the targeted tests once, and finish as ready if they pass.\n"
+                                       + (cur.get("rework_notes") or "")).strip()[-3000:]
         for t in tasks:     # built by hand before `hand` told the run (older run2.py): its branch is in wt2\hand_<ID>
             cur = st["tasks"][t["id"]]      # only a task waiting to be built: a done one stays done, a needs_human one
             if cur["status"] in ("todo", "rework") and hand_holder(t["id"]):     # keeps its card (and its SolidWorks halt)
@@ -4777,40 +5160,85 @@ def run_loop(args: argparse.Namespace) -> int:
     free_wts = list(wts)
     Q = dict(index_queue(tasks), latest=None, mtime=q_mtime, settings=settings, loaded=now_iso(), loaded_ts=q_read,
              error="", error_at="", workers_live=settings.get("workers_live"))
-    stage_rank = {"merge_queue": 0, "merge_retry": 0, "needs_audit": 1, "rework": 2, "todo": 3}
+    set_rank(Q)
+    lanes: dict = {}        # {task id: "local" | "winder"}: the SolidWorks lane the last ready_now gave each task
+    why_not: dict = {}      # {task id: why it is not started} from the last ready_now: the idle line and live.json
+    gate = {"reason": "", "since": ""}      # the memory gate holding a task back now, for live.json
 
     def ready_now() -> tuple[list[dict], bool]:
-        out, waiting = [], False
+        out, waiting, why = [], False, {}
         tasks, tmap = Q["tasks"], Q["tmap"]
-        sw_busy = bool(sw_users(tasks, st, active))     # one SolidWorks task at a time (builder or auditor, by hand too)
-        sw_halted = any(t.get("needs_sw") and st["tasks"][t["id"]]["status"] == "needs_human" for t in tasks)
+        status = lambda k: st["tasks"][k]["status"]
+        local_busy = bool(sw_users(tasks, st, active))     # one SolidWorks task at a time (builder or auditor, by hand too)
+        winder_busy = bool(winder_users(tasks, st, active))
+        # a parked task that edits the CAD halts the SolidWorks tasks (the CAD may be half-changed); a "read" one saves nothing
+        sw_halted = any(t.get("needs_sw") is True and st["tasks"][t["id"]]["status"] == "needs_human" for t in tasks)
         for t in tasks:
             ts = st["tasks"][t["id"]]
-            if t["id"] in active or ts["status"] not in READY or ts.get("held"):
+            if t["id"] in active:
+                continue
+            if ts["status"] not in READY:
+                if ts["status"] in ("needs_human", HAND):
+                    why[t["id"]] = "parked" if ts["status"] == "needs_human" else "hand"
+                continue
+            if ts.get("held"):
+                why[t["id"]] = "held"
                 continue
             if t["mode"] != "auto" and ts["status"] in ("todo", "rework"):     # the building is Gabriel's; audit and merge are ours
+                why[t["id"]] = "manual"
                 continue
-            if not all(st["tasks"][d]["status"] == "done" for d in t["deps"]):
+            undone = [d for d in t["deps"] if st["tasks"][d]["status"] != "done"]
+            if undone:      # "dep_merge": every dep it waits for is only waiting to merge
+                why[t["id"]] = "dep_merge" if all(status(d) in ("merge_queue", "merge_retry") for d in undone) else "deps"
                 continue
             if t.get("needs_sw") and (not args.cad or sw_halted):
-                continue
-            if t.get("needs_sw") and ts["status"] in SW_PHASES and sw_busy:     # only merging: SolidWorks not needed
+                why[t["id"]] = "no_cad" if not args.cad else "sw_halted"
                 continue
             if ts["status"] == "merge_retry" and time.time() < ts["retry_after"]:
                 waiting = True
+                why[t["id"]] = "retry_after"
                 continue
             if hand_holder(t["id"]):      # its branch is checked out in wt2\hand_<ID>: whoever works there has it
+                why[t["id"]] = "hand"
+                continue
+            miss = missing_tests(t, MAIN) if ts["status"] == "todo" else []
+            if miss:        # a wrong test path is found before a build, not at the tests after it
+                why[t["id"]] = "parked"
+                if not args.dry_run:
+                    park(st, t["id"], f"{t['id']}: its tests name paths that are not in main: {', '.join(miss)}",
+                         "Fix `tests` in QUEUE.json (the file part before ::), or list the files the task or a dep "
+                         "creates in `tests_new`; then `run2.py unblock " + t["id"] + "`.",
+                         ["Fix tests in QUEUE.json, then unblock", "Add them to tests_new, then unblock"], park_from="todo")
                 continue
             out.append(t)
-        out.sort(key=lambda t: (stage_rank.get(st["tasks"][t["id"]]["status"], 9), -Q["downstream"][t["id"]], Q["q_idx"][t["id"]]))
-        filtered, saw_sw = [], False
-        for t in out:
-            if t.get("needs_sw") and st["tasks"][t["id"]]["status"] in SW_PHASES:
-                if saw_sw:
+        out.sort(key=lambda t: ready_key(t, status(t["id"]), Q["downstream"][t["id"]], Q["q_idx"][t["id"]],
+                                         Q["crit"][t["id"]]))
+        wants_winder = not winder_busy and any(t.get("needs_sw") == SW_READ and status(t["id"]) in SW_PHASES for t in out)
+        filtered, ln, why_sw = assign_sw_lanes(out, status, local_busy, wants_winder and winder_lane_ok(settings), winder_busy)
+        why.update(why_sw)
+        heavy = any(tmap.get(k, {}).get("mem_class") == "heavy" and status(k) in RUNNING for k in active)
+        commit, kept, held_back = None, [], ""
+        for t in filtered:
+            if t.get("mem_class") == "heavy" and status(t["id"]) in ("todo", "rework", "needs_audit"):
+                if commit is None:
+                    m = free_memory_gb()
+                    commit = m[1] if m else -1.0
+                g = mem_gate(t, heavy, commit if commit >= 0 else None, settings)
+                if g:
+                    why[t["id"]], held_back = "memory", held_back or f"{t['id']} waits, {g}"
                     continue
-                saw_sw = True
-            filtered.append(t)
-        return filtered, waiting
+                heavy = True
+            kept.append(t)
+        if held_back.split(" waits")[0] != gate["reason"].split(" waits")[0]:      # once per task held back
+            if held_back:
+                say(f"memory wait: {held_back}")
+            gate["since"] = now_iso() if held_back else ""
+        gate["reason"] = held_back
+        lanes.clear()
+        lanes.update(ln)
+        why_not.clear()
+        why_not.update(why)
+        return kept, waiting
 
     def someone_will_submit() -> bool:
         return any(st["tasks"][t["id"]]["status"] == HAND for t in Q["tasks"])
@@ -4824,6 +5252,13 @@ def run_loop(args: argparse.Namespace) -> int:
         return 4
     run_start_iso = now_iso()
     say(f"Run 2 started (workers={workers}, cad={args.cad}, stay={bool(args.stay)})")
+    wd = coord_module("sw_watchdog") if args.cad else None
+    if wd is not None:      # restarts a hard-crashed or hung SolidWorks (Gabriel 12-14); one copy, by its heartbeat
+        try:
+            if wd.ensure_running():
+                say("SolidWorks watchdog started (run2/coord/sw_watchdog.py)")
+        except Exception as exc:
+            say(f"SolidWorks watchdog not started: {exc!r}")
     bg_on = bool(settings.get("full_suite_background"))
     bg_stop = threading.Event()
     bg_thread = threading.Thread(target=bg_full_loop, args=(settings, st, bg_stop), daemon=True) if bg_on else None
@@ -4831,6 +5266,7 @@ def run_loop(args: argparse.Namespace) -> int:
         bg_thread.start()
     mpool = ThreadPoolExecutor(max_workers=8) if settings.get("merge_frees_worker") else None
     idle_said: tuple | None = None
+    idle_line_said: list = [None]       # (free slots, idle_groups) last logged
 
     def idle_picture() -> tuple:
         return tuple(sorted((t["id"], st["tasks"][t["id"]]["status"], bool(st["tasks"][t["id"]].get("held"))) for t in Q["tasks"]))
@@ -4848,6 +5284,13 @@ def run_loop(args: argparse.Namespace) -> int:
                     wts.append(os.path.join(WT_DIR, f"w{i + 1}"))
                     free_wts.append(wts[-1])
                 workers = n
+            answers = globals().get("apply_answers")       # Gabriel's answered questions (escalate --option), when present
+            try:
+                for what in (answers() if answers else []):
+                    if what:
+                        say(what)
+            except Exception as exc:        # never stop the run on an answer file
+                say(f"answers not applied: {exc!r}")
             for what in apply_inbox(st, set(Q["tmap"]), Q["loaded_ts"]):
                 say(what)
             ready, waiting = ready_now()
@@ -4875,12 +5318,28 @@ def run_loop(args: argparse.Namespace) -> int:
                     wt = usable[0]
                     free_wts.remove(wt)
                     busy += 1
-                    say(f"Dispatching {t['id']} ({st['tasks'][t['id']]['status']}) -> {os.path.basename(wt)}")
+                    lane = lanes.get(t["id"], "")
+                    if lane:        # read by sw_users / winder_users and by the builder and auditor steps
+                        update_task(st, t["id"], sw_lane=lane)
+                    say(f"Dispatching {t['id']} ({st['tasks'][t['id']]['status']}) -> {os.path.basename(wt)}"
+                        + (" (SolidWorks on Winder, read-only)" if lane == "winder" else ""))
                     active[t["id"]] = (pool.submit(process_task, settings, st, t, wt), wt)
                     since[t["id"]] = now_iso()
                     idle_said = None
+            free_now = [os.path.basename(w) for w in wts[:workers] if w in free_wts]
+            idle_now = idle_groups(why_not) if free_now else {}
+            if free_now and (free_now, idle_now) != idle_line_said[0]:     # one line per change: why slots sit idle
+                say(f"idle {', '.join(free_now)}: " + ("; ".join(f"{k} {len(v)} ({', '.join(v[:6])}{' ...' if len(v) > 6 else ''})"
+                                                                 for k, v in idle_now.items()) or "nothing left to start"))
+            idle_line_said[0] = (free_now, idle_now) if free_now else None
             write_reports(Q["tasks"], st, True, args.cad, queue_notes(Q))
-            write_live(Q, st, active, since, args, workers, run_start_iso)
+            stopping = os.path.exists(STOP) or os.path.exists(STOP_NOW)
+            write_live(Q, st, active, since, args, workers, run_start_iso,
+                       idle={"idle": {"free": free_now, "why": idle_now},
+                             "workers": idle_workers(free_now, why_not, stopping),
+                             "gate": ({"reason": "stopped", "since": now_iso()} if stopping else
+                                      {"reason": "memory", "since": gate["since"], "detail": gate["reason"]} if gate["reason"]
+                                      else {"reason": "", "since": ""})})
             if not active:
                 if (not waiting and not args.stay and not someone_will_submit()
                         and not (bg_thread and bg_thread.is_alive() and bg_full_pending(st))):
@@ -4902,6 +5361,7 @@ def run_loop(args: argparse.Namespace) -> int:
                 since.pop(tid, None)
                 if wt:      # a merge from the merge pool held no worktree
                     free_wts.append(wt)
+                    say(f"{os.path.basename(wt)} free after {tid} ({st['tasks'][tid]['status']})")
                 try:
                     fut.result()
                 except Exception as exc:

@@ -101,6 +101,18 @@ def sync(wt):
     return True
 
 
+def queue_lint_fails(wt):
+    """The queue lint's errors when the branch (already rebased on main) changes run2/QUEUE.json, else "" (a branch
+    that leaves QUEUE.json alone is not linted). A queue the lint refuses (a test path not in the repository, a bad
+    field, a cycle) never reaches main: run2 would refuse or park it later, hours after it was queued (TRIG-INSERT)."""
+    rc, out = git(wt, "diff", "--name-only", "main...HEAD", "--", "run2/QUEUE.json")
+    if rc or not out.strip():
+        return ""
+    r = subprocess.run([sys.executable, "-I", os.path.join(wt, "run2", "coord", "queue_lint.py"),
+                        "--queue", os.path.join(wt, "run2", "QUEUE.json"), "--root", wt], capture_output=True, text=True)
+    return "" if r.returncode == 0 else ((r.stdout + r.stderr).strip() or f"queue_lint exit {r.returncode}")
+
+
 def land(a, br, ready):
     d = dirty(a.worktree)
     if d:
@@ -116,6 +128,9 @@ def land(a, br, ready):
         if rc:
             git(a.worktree, "rebase", "--abort")
             print("LAND_FAIL rebase:", out[-300:]); return 1
+        bad = queue_lint_fails(a.worktree)
+        if bad:
+            print("LAND_FAIL queue_lint (fix run2/QUEUE.json on the branch):", bad[-600:]); return 1
         if not ready(check_only=True):  # a merge started while rebasing: wait again
             continue
         rc, out = git(MAIN, "merge", "--ff-only", br)

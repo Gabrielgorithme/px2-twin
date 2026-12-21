@@ -230,6 +230,34 @@ No restart is needed to change the queue or to take a task by hand:
 - **A malformed `QUEUE.json` never stops the live run:** any error while reading or checking it is a refused change.
 - **`run2_state\live.json`** (written every loop) says what the run is doing: pid, workers, `--cad`, running tasks with their worktree and start time, who holds SolidWorks and what halts it, the queue in use and the last refused change, waiting inbox orders. The dashboard reads it.
 
+## Scheduling (audit 12-21: the run was bound by its dependency chain)
+
+### QUEUE.json task fields for scheduling (all optional; `run2/coord/queue_lint.py` checks a queue)
+
+| Field | Values (default) | What it does |
+|---|---|---|
+| `est_h` | agent-hours expected, >= 0 (0) | When `priority` is not set, the task's critical-path hours are computed: its `est_h` plus the longest chain of `est_h` of the tasks waiting on it. So a queue with estimates orders itself. |
+| `priority` | hours of critical-path work behind the task, a number >= 0 (from `est_h`, else 0) | Overrides the computed hours. First in the dispatch order (then stage: merge, audit, rework, new; then tasks downstream; then file order). In the merge queue a task with a priority or with tasks depending on it goes first and **alone** (no heavy car can slow it or throw it out). Set the order with `priority`; keep `hold` for real conflicts (81 holds in Run 3 left workers idle 46 worker-hours). |
+| `needs_sw` | `none` / `read` / `edit`, or the older `false` / `true` (`none`) | `edit` (= `true`): edits Gabriel's CAD, this PC's SolidWorks only, one task at a time, CAD backup first. `read`: reads the CAD and saves nothing: it gets **Winder's SolidWorks** (one task at a time, through `coord/winder_sw.py job-copy` / `fetch`, `WINDER_SW_READ_ONLY=1` in its environment) when Winder is reachable (the tunnel's local address `winder_sw_addr`) and not marked away (`winder_away_file`, the FE runner's), else this PC's lane with a read-only note. Gabriel 12-21: read-only checks on Winder yes; edits and saves on this PC only. A parked `read` task halts no other SolidWorks task (it changed nothing); a parked `edit` task halts them all, as before. `none` and `edit` are read as `false` / `true` at load. |
+| `mem_class` | `light` / `medium` / `browser` / `sw` / `heavy`, or `l` / `m` / `h` (none) | `heavy` = a peak over 3 GB (FE solve, twin build, browser campaign). Only `heavy` is gated today: never two at once, and dispatched only when free commit is at least `mem_heavy_commit_gb` (6). The log says `memory wait: <ID> waits, ...` once; `live.json` `gate`. |
+| `test_budget_min` | minutes of pytest a session may spend, > 0 | Read by the session hook (`run2.py` session launch). |
+| `tests_new` | list of test file paths (none) | Test files that the task or one of its deps creates. Every other path in `tests` (the part before `::`; options such as `--deselect=` skipped) must exist in main: `queue_lint.py` reports `tests_missing` as an error, and the run parks a `todo` task with a coordinator card naming the path instead of building it (TRIG-INSERT 12-21: two test files that were functions in other files cost 30 min, found 4 h 40 after queueing). |
+| `dep_reason` | `{"DEP-ID": "why"}` | Why a dependency is real when the two tasks share no path in `spec` / `tests` and use no SolidWorks; `queue_lint.py` asks for it (46 % of Run 3's dependency edges shared no file). |
+
+`queue_lint.py` reports only open tasks (not done in `state.json`; `--all` for every task), so a finished queue is quiet. It also warns when a CAD-editing task has no resync task after it (queue the resync with the edit: 11 were added mid-run) and when a task with a priority has nothing waiting on it.
+
+### Status `testing` and the SolidWorks lane
+
+After a build the task's status is `testing` while the run's targeted tests run. `testing` is outside `SW_PHASES`: with `sw_free_during_tests` (on), the next SolidWorks task may build while they run (Run 3 held the lane about 15 h with no session in it). A `needs_sw` task that passed its tests is not audited in the same dispatch: it goes back to the loop as `needs_audit` and is audited when a lane is free (two SolidWorks sessions never overlap). A run stopped during `testing` restarts the task as `rework` with a note to run the tests once and finish.
+
+### Log lines and live.json fields for the next audit
+
+- `ID: old -> new` on every status or hold change (`update_task`); a task that turns `done` is no longer held.
+- `wN free after ID (status)` when a slot frees; `idle wN, ...: deps 3 (A, B, C); held 1 (H); ...` once per change while slots sit free. Codes: `deps`, `dep_merge` (its deps only wait to merge), `held`, `sw_busy`, `sw_halted`, `no_cad`, `manual`, `hand`, `parked`, `retry_after`, `memory`.
+- `ID: merge lock taken after N s` (the merge-lock wait); `memory wait: ...`; `Dispatching ID (status) -> wN (SolidWorks on Winder, read-only)`.
+- `wN: k process(es) left in the slot after ID killed: ...`: `sweep_slots` (on) kills what still runs with its working folder in a slot its task has left (SolidWorks, the coordinator's toolkit, Claude processes and the 8791 showcase server spared).
+- `live.json`: `idle_workers` (`[{wt, why}]`, why in nothing-ready, dependency, solidworks, memory, merge, held, stopped), `gate` (`{reason: memory|stopped|"", since}`), `active[ID].waiting_for` (`merge` while a merge waits for the merge worktree), `active[ID].sw_lane`, `sw.winder_by`, `sw.testing`, `idle` (the codes above by task), `settings.run_number`.
+
 ## Every loop has a cap
 
 | What | Cap, then `needs_human` |
