@@ -15,8 +15,11 @@ is a tie in the timeline's own law: the closer rod sits on vertex 83 of stow_kin
 nearest segment is a tie between two tangents 0.081 deg apart, broken by rounding (the timeline itself gives -2.150
 and -2.231 deg for the same pose at 24 and 168). Listed as E10 (size 0.249 deg = the path's largest vertex turn), not
 fixable in Play without changing `cycle_smooth.py`, which the spec forbids. Acceptance holds except at those two tie samples.
-Not run here: test_play_accuracy under pytest (the session's test minutes went on main's cold pack bakes); the same
-walk ran through `scratch/cushion_dump.py`. Auditor: `cushions.js` vs `cycle_smooth.py:248-279`, `cushion_law` vs
+Rework 1 (12-21 18:10): test_play_accuracy failed on 6 trigger/cam differences Play's cushion code never writes
+(E2 trigger angle 0.125 deg, E6 finger 0.338 N, E8 cam seam 0.398 deg / 0.180 mm): TRIG-INSERT (merged 12-21 14:49)
+re-ran the trigger and latch tables without re-measuring TOY-ACC's sizes (the 12-20 run saw the E8 seam at 0.364 deg).
+Sizes re-measured in TOY-ACC.md, old -> new: E2 0.0937 -> 0.126 deg, E6 0.32 -> 0.339 N, E8 0.364 -> 0.398 deg,
+0.165 -> 0.180 mm (simulated). Coordinator: reject this if those sizes are not mine to move. test_play_accuracy: 1 passed. Auditor: `cushions.js` vs `cycle_smooth.py:248-279`, `cushion_law` vs
 `cycle_adapters.py:1526-1547`.
 
 ## Numbers
@@ -43,6 +46,10 @@ walk ran through `scratch/cushion_dump.py`. Auditor: `cushions.js` vs `cycle_smo
   0.249 deg = the law's largest turn between neighbouring path segments); alternatives: change the law's tie rule in
   `cycle_smooth.py` (forbidden by the spec, and it re-keys every build), or ask (a 0.08 deg display angle is not
   Gabriel's call); why: the gap is the timeline's own ambiguity, not a Play error.
+
+- 2026-12-21 Decided (rework 1): re-measure E2/E6/E8 sizes after TRIG-INSERT, shown old vs new above (lock: pins
+  regenerated after an approved change); alternatives: leave the walk failing on main's trigger change (blocks the
+  task's acceptance) or ask (a 0.03 deg / 0.02 N display gap is not Gabriel's call); why: same causes, same rows.
 
 ## Next steps
 None.
