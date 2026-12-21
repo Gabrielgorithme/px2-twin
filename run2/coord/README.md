@@ -1,73 +1,124 @@
 # Coordinator toolkit (`run2/coord/`)
 
-Tools and standing practices for the session that leads a run (the coordinator). The orchestrator is
-`run2/run2.py`; workers never use this folder. Gabriel's own rules for the coordinator live in his PX2 folder
-(`CLAUDE.md`, not in this public repo). The project's design rules are in `run2/DESIGN_LOCK.md`.
+Tools and how-tos for the session that leads a run (the coordinator). The coordinator's rules (what it decides, what
+it asks, how it plans and delegates) are in `C:\PX2work\COORDINATOR.md`; Gabriel's own file is in his PX2 folder
+(`CLAUDE.md`, not in this public repo); the design rules are in `run2/DESIGN_LOCK.md`; how the orchestrator works is
+in `run2/README.md`. Workers never use this folder.
 
-Rule kept since Run 2: a problem that will come back gets a reusable tool here plus a line in this file,
-not just a note in one session.
+Rule kept since Run 2: a problem that will come back gets a reusable tool here plus a line in this file, not just a
+note in one session. Python below means `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe`.
 
 ## The tools
 
 | Tool | What it does | How to run it |
 |---|---|---|
+| `coord.py` | Read-only views in a few capped lines, instead of hand-typed one-liners on `live.json`/`state.json` (Run 3: ~430 of them) and `cat` of job outputs (~290). `up`: start-of-session checks and the watch command. `state`: run, workers, merge, counts, parked tasks with the critical ones (open dependents) first, held-and-ready, main, Winder, questions, follow-ups, queue audit due. `task <ID>`: queue entry, state, card and picture, deps and dependents, handoff, last log lines. `out <job>`: tail of a background job's `.output` file (`-n 40`, `-g REGEX`). `msg <ID>`: which worker runs it and how to reach it. `queue-audit-done`: records a queue-level audit (the watch says QUEUE_AUDIT_DUE 25 merges later). | `python -I C:/PX2work/main/run2/coord/coord.py state` |
+| `watch_once.sh` | The coordinator's watch (Gabriel 12-16, on re-armed 30-min Monitors: "I'm just worried about it consuming tokens"). Runs `watch_all.sh` (run events from `run_watch.py`, signs in the run log, SolidWorks hangs), drops routine lines and exits only on an actionable event, or after 55 min quiet with one status line from `status_line.py`. Needs no task ids (an optional `"ID,ID"` first argument still gives one MILESTONE line). Keeps a marker `run2_state/coord_watch/watch.<winpid>.pid` while it runs, for the Stop hook. | As a background Bash job: `sh C:/PX2work/main/run2/coord/watch_once.sh`. Start it again after each wake, restart or compaction. Stopping a job can leave `run_watch.py` behind: check, and stop only your own. |
+| `stop_check.sh` | Stop hook (Gabriel OK 12-19): blocks a coordinator from going idle while the run is live (`live.json` live and fresh) and no watch marker belongs to a running process. A coordinator is a session in `C:\PX2work` (not `wt2`) whose transcript has started `watch_once.sh`; the verdict is cached in `run2_state/coord_watch/coord.<session>`. Fails open. | Registered in `.claude/settings.json` (sessions in the repo) and in `C:\PX2work\.claude\settings.local.json` (the coordinator's folder). |
+| `run_watch.py` | Constant run watch, read-only. One line per event: a task parked (`CRITICAL n waiting` when open tasks depend on it), rework, merge retry, merge done, red main, run down, Winder runner stale, Winder away on/off, Winder solve killed, memory low, dashboard down, SolidWorks crash or hang, idle worker, a free worker while held tasks are ready (HELD_IDLE), an answer from Gabriel that needs the coordinator (ANSWER), a queue audit due, a milestone. | Through `watch_once.sh`. Alone: `python -I C:/PX2work/main/run2/coord/run_watch.py [--milestone ID,...]`. |
+| `asker.py` | The asker session's side of a question: `wait` blocks until `run2_state/questions/` has a new question (batches up to 4), `pending` lists open ones, `answer <qid> --choice "<label>" [--text "..."]` writes `<qid>.answer.json`. File shapes in its docstring. | Used by the asker session (brief: Gabriel's `OneDrive\PX2\px2_asker_brief.md`). |
 | `start_run.ps1` | Starts SolidWorks if needed, the Winder FE runner if its heartbeat is stale, then `run2.py run --cad --workers N --skip-preflight --stay`, logging to `run2_state\<Log>`. | Detached: `Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\PX2work\main\run2\coord\start_run.ps1','-Workers','3','-Log','run3.log' -WindowStyle Minimized` |
-| `land.py` | Lands a coordinator branch on main: waits for a merge gap (live.json train and waiting empty), rebases the branch onto main, fast-forwards main, pushes. Never forces. | `python -I C:/PX2work/main/run2/coord/land.py` in the background (defaults: worktree `wt2/coord_run3`, its branch). Prints `LANDED <sha>` or `LAND_FAIL`. While trains run back to back (no gap ever shows), add `--drain`: it holds the merge-ready tasks, lands once the train in progress ends, then releases them. |
-| `run_watch.py` | Constant run watch, read-only. One line per event: a task parked with a question, rework, merge retry, merge done, red main, run down, Winder runner stale, Winder away on/off, Winder solve killed, memory low, dashboard down, SolidWorks crash window or hung (SW_CRASH), idle worker, a milestone reached. | Through `watch_once.sh` (next row). Alone: `python -I C:/PX2work/main/run2/coord/run_watch.py --milestone ID,ID,...`. |
-| `watch_once.sh` | The coordinator's watch (Gabriel 12-16, on re-armed 30-min Monitors: "I'm just worried about it consuming tokens"). Runs `watch_all.sh` (run events from `run_watch.py`, signs in the run log, SolidWorks hangs), drops routine lines (dispatches, reworks, merge retries, load-sensitive passes) and exits only on an actionable event, or after 55 min quiet with one status line from `status_line.py`. | As a background Bash job, from `C:\PX2work\main`: `sh run2/coord/watch_once.sh "ID,ID,..." 55`. Start it again after each wake, and after a restart or a context compaction. Answer a quiet wake in one short line. No 30-min Monitors for routine watching. Stopping a job can leave `run_watch.py` processes behind: check, and stop only your own. Each running watch keeps a marker `C:\PX2work\scratch\watch\watch.<winpid>.pid` (removed on exit) and writes its milestone list to `last_ids.txt` there, for the coordinator's Stop hook (`scratch/watch/stop_check.sh`). |
-| `winder_runner.py` | Serializes every worker's CalculiX solves through `fe_cache\_winder_queue` (req/resp JSON, `runner_alive.json` heartbeat). With `winder_away.json` (`from`, `kill_at`, `note`) it serves solves on this PC from `from`, and at `kill_at` it kills a Winder solve still running and redoes it here. | Started by `start_run.ps1`. Log: `run2_state\winder_runner.log`. To swap a running runner: wait for a "solve done" line and kill the old pid; the keeper starts the new one within 30 s. |
-| `keep_runner.ps1` | Keeps `winder_runner.py` alive: restarts it when it ends and logs the exit code and last error lines in `run2_state\winder_keeper.log` (it died twice on 12-12 with nothing logged). One keeper at a time. | Started by `start_run.ps1`. By hand: the `Start-Process` line at the top of the file. To stop it: create `run2_state\STOP_RUNNER`, then stop the runner's pid. |
-| `mem_guard.py` | Memory numbers and the top users by program. | `python -I C:/PX2work/main/run2/coord/mem_guard.py --once` (without `--once` it exits on an alarm; `run_watch.py` covers that now). |
-| `watch_agent.py` | Follow one worker's session live, in plain text. | `python C:\PX2work\main\run2\coord\watch_agent.py <TASK-ID>` |
-| `clean_profiles.py` | Removes leftover headless-Edge profiles of the browser tests from the worktrees' scratch (98 GB in four days, 12-12). Strict checks, list only unless `--delete`. Deleting needs Gabriel's yes. | `python -I C:/PX2work/main/run2/coord/clean_profiles.py --before "YYYY-MM-DD HH:MM"`, read the list, then add `--delete`. |
-| `winder_sw.py` | Calls Winder's SolidWorks 2025 MCP (GG-SolidWorks-MCP behind mcp-proxy) through the SSH tunnel: any tool with JSON args, `--script` for `sw_run_script`, long jobs polled through `sw_job_result`; `check` / `job-copy` / `fetch` for job folders. Exit 2 = tunnel down (prints how to reopen it), 3 = Winder's MCP not answering. Importable. | With the GG-SolidWorks-MCP venv (mcp v2): `C:/Users/gabri/Documents/GitHub/GG-SolidWorks-MCP/sw2025/.venv/Scripts/python.exe C:/PX2work/main/run2/coord/winder_sw.py sw_ping` (more in its docstring and below). |
+| `land.py` | Lands a coordinator branch on main: waits for a merge gap (live.json train and waiting empty), rebases the branch onto main, fast-forwards main, pushes. Never forces. `--drain` holds the merge-ready tasks while trains run back to back, lands at the gap, releases them. | `python -I C:/PX2work/main/run2/coord/land.py --worktree C:/PX2work/wt2/coord_<short>` in the background. Prints `LANDED <sha>` or `LAND_FAIL`. |
+| `winder_runner.py` | Serializes every worker's CalculiX solves through `fe_cache\_winder_queue` (req/resp JSON, `runner_alive.json` heartbeat). With `winder_away.json` (`from`, `kill_at`, `note`) it serves solves on this PC from `from`, and at `kill_at` it kills a Winder solve still running and redoes it here. Move the file to `_archive\` when Winder is back. | Started by `start_run.ps1`. Log: `run2_state\winder_runner.log`. To swap a running runner: wait for a "solve done" line and kill the old pid; the keeper starts the new one within 30 s. |
+| `keep_runner.ps1` | Keeps `winder_runner.py` alive and logs each exit in `run2_state\winder_keeper.log`. One keeper at a time. | Started by `start_run.ps1`. To stop it: create `run2_state\STOP_RUNNER`, then stop the runner's pid. |
+| `mem_guard.py` | Memory numbers and the top users by program. | `python -I C:/PX2work/main/run2/coord/mem_guard.py --once` |
+| `watch_agent.py` | Follow one worker's session live, in plain text (Claude workers; private reasoning is not in transcripts). | `python C:\PX2work\main\run2\coord\watch_agent.py <TASK-ID>` |
+| `clean_profiles.py` | Removes leftover headless-Edge profiles of the browser tests from the worktrees' scratch (98 GB in four days, 12-12). List only unless `--delete`; deleting needs Gabriel's yes (12-12). | `python -I C:/PX2work/main/run2/coord/clean_profiles.py --before "YYYY-MM-DD HH:MM"`, read the list, then `--delete`. |
+| `winder_sw.py` | Calls Winder's SolidWorks 2025 MCP through the SSH tunnel: any tool with JSON args, `--script` for `sw_run_script`, long jobs polled through `sw_job_result`; `check` / `job-copy` / `fetch` for job folders. Exit 2 = tunnel down, 3 = Winder's MCP not answering. | With the GG-SolidWorks-MCP venv: `.../GG-SolidWorks-MCP/sw2025/.venv/Scripts/python.exe C:/PX2work/main/run2/coord/winder_sw.py sw_ping` |
 | `sw_windows.ps1` | Lists SolidWorks windows: a dialog (class #32770 with a title) versus a frozen or solver-busy process. | From the PowerShell tool (`powershell -File` from Bash is blocked by the execution policy). |
 
 State and logs stay in `C:\PX2work\run2_state` (not in git): `state.json`, `live.json`, `STATUS.md`,
-`NEEDS_GABRIEL.md`, `MAIN_RED.md`, `inbox\`, the run log (UTF-16: read it with `iconv -f UTF-16LE -t UTF-8`).
+`NEEDS_GABRIEL.md`, `MAIN_RED.md`, `FOLLOWUPS.md`, `questions\`, `coord_watch\`, `inbox\`, the run log (it mixes
+UTF-16 and UTF-8: drop the NUL bytes, as `coord.py` does).
 
-## SolidWorks on Winder (Gabriel 12-20: SolidWorks work in parallel)
-- Route: this PC `127.0.0.1:8793` -> SSH tunnel -> Winder `127.0.0.1:8792/mcp` (streamable HTTP; `/sse` also works), the
-  MCP in Gabriel's desktop session with SolidWorks 2025 SP5 open. The Host header must be 127.0.0.1 or localhost (421
-  otherwise). On Winder the console "SolidWorks MCP bridge 127.0.0.1:8792 - leave open" keeps it up (no scheduled task).
-- The coordinator keeps the tunnel open, in the background:
+## run2.py commands
+From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (takes no `--note`), `hold <ID> --note`,
+`release <ID>`, `unblock <ID> --note "..."`, `escalate <ID> --note "..." --option ... --picture ...`, `reopen`,
+`hand <ID> --note "coordinator agent: ..."` then `submit` (work built outside the queue still shows on the dashboard),
+`done`. `QUEUE.json` task changes are picked up live; only `settings` changes need a soft stop, a commit and a restart.
+
+## Adding and changing tasks live
+- The run reloads `QUEUE.json` from the working tree within seconds but starts workers from main's last commit: commit
+  and land the spec first (`git add` new files), edit `QUEUE.json` last. On 12-05 three agents started without a spec.
+- Insert entries as text: the file mixes `\u` escapes and plain characters, so a `json.dump` round trip rewrites
+  unrelated lines. Keep its one-space indent and LF endings (tests demand LF).
+- A task's `tests` names 2-5 files that test what it touches, never whole folders; the merge runs the rest.
+- Order with `priority`; `hold` only for a real conflict, and release held tasks when HELD_IDLE says a worker is free.
+- Never commit on main by hand while a task is merging: its fast-forward fails and burns a retry. Land with `land.py`.
+- Before committing in a parked task's worktree, run `git branch --show-current` (12-12: 11 changes went to a
+  detached checkout).
+- Main red: read `MAIN_RED.md`, find the merge that did it, queue the fix at once. Do not work around the test.
+
+## Workers
+- `coord.py msg <ID>` names the worktree; ListAgents shows the workers as `w1-xx`, `w2-xx`; SendMessage reaches the
+  running session at its next tool round (Gabriel 12-11). Put the same change in the spec so a rework or audit sees it.
+- To pause a worker, tell it to loop on a sleep inside a tool call. A headless worker that ends its turn exits and the
+  task restarts in a fresh session that knows nothing of the pause (12-05: CAD-CARW started a second SolidWorks).
+
+## Checking a result before you report it
+- A worker's summary is a claim: read the result block, the diff or the test result; spot-check any number behind a
+  decision (12-03: a "276 MPa" turned out to be the 6061 yield from an unconfirmed CAD material). Audits can miss too.
+- FE: screen several shapes on one mesh, then the two-density check on the winner only; a sharp corner does not
+  converge and is never quoted as a stress; after a CAD change look for thin skins and slivers (12-12: a 0.1 mm skin
+  became the worst spot); an FE-only shape is a proposal until the real CAD has been solved.
+- Geometry questions: CAD read-back first, by the worker that has SolidWorks open (incident 12-18,
+  `docs/incident_stale_geom/REPORT.md`); every review packet names the read-back it is based on.
+
+## Memory (the PC has about 16 GB)
+- The usual cause of failed merges and killed solves. One heavy job at a time: a fine FE pass takes 6 to 8 GB.
+- The page file can grow from 16 to 32 GB, so low free commit is a soft limit; low free RAM is the real alarm.
+- Free your own processes first: the twin server, leftover headless Edge whose `--user-data-dir` is in a worktree's
+  scratch (17 of them held 6.5 GB on 12-04). Then consider fewer workers, and tell Gabriel before that step.
+- SolidWorks leaks (18 GB after a CAD session): with no SolidWorks task active, save copies of dirty docs, close all,
+  restart it. Before a big solve, ask the other workers to hold their browser tests.
+
+## SolidWorks
+- One job at a time, with a backup first. His unsaved documents are never discarded without his yes. While he edits in
+  SolidWorks, start no SolidWorks work and keep the CAD task parked until he says the part is saved and closed.
+- Hard crash (an SLDEXITAPP window, or SLDWORKS not responding for over ~3 min with no task driving it): restart it
+  without asking (Gabriel 12-14), then tell him. Steps: tell the CAD worker to save nothing; stop SLDEXITAPP and the
+  crashed SLDWORKS by pid; start one with `explorer.exe "C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe"`
+  from Bash (a `Start-Process` inside the PowerShell tool dies with the call); release or message the CAD task.
+  "Not responding" during an export or a rebuild a task is driving is usually just busy: wait first.
+- Clear the selection before a STEP export, or only the selected item is written; check the exported volume.
+
+## SolidWorks on Winder (Gabriel 12-20)
+- Route: this PC `127.0.0.1:8793` -> SSH tunnel -> Winder `127.0.0.1:8792/mcp`, the MCP in Gabriel's desktop session
+  with SolidWorks 2025 open. The Host header must be 127.0.0.1 or localhost. On Winder a console window keeps it up.
+- The coordinator keeps the tunnel open in the background:
   `ssh -F C:/PX2work/run2_state/winder/ssh_config -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -N -L 127.0.0.1:8793:127.0.0.1:8792 winder`
-- Tasks use `winder_sw.py` only, with `needs_sw: false` (the local SolidWorks stays with the needs_sw task editing
-  Gabriel's CAD). `sw_run_script` runs on Winder: every path in a script is a Winder path.
-- Copies only, in `C:/PX2work/sw_jobs/<TASK-ID>/` on Winder, made by `winder_sw.py job-copy <TASK-ID> <rel paths>`: it
-  checks each file's SHA-256 on Winder's OneDrive\PX2 against this PC's CAD (refuses on any difference: OneDrive lag)
-  and copies byte for byte. Never open or save a file inside Winder's OneDrive\PX2 (a script naming OneDrive is refused).
-- Results come back with `winder_sw.py fetch <TASK-ID> <rel> <dest>` (scp, the runner's ssh config) into the task worktree.
-- No deletes on Winder except files the task created inside its own `sw_jobs/<TASK-ID>/` folder.
-- Tunnel or Winder's SolidWorks down: the task parks needs_human; it never falls back to the local SolidWorks.
+  The host is resolved through that ssh config; never write its address anywhere.
+- Copies only, in `C:/PX2work/sw_jobs/<TASK-ID>/` on Winder, made by `winder_sw.py job-copy` (SHA-256 checked against
+  this PC's CAD, refuses on any difference); results back with `winder_sw.py fetch`. Never open or save a file inside
+  Winder's OneDrive. No deletes on Winder except inside the task's own `sw_jobs` folder. Tunnel down: the task parks.
+
+## Winder FE and other notes
+- Winder (Gabriel's second PC) runs the CalculiX solves through `winder_runner.py`; Abaqus Student is capped at 1000
+  nodes, so CalculiX is the project's solver (`C:\PX2work\tools_ext\README.md`, `docs/fe/CALCULIX.md`).
+- The dashboard is `C:\PX2work\dashboard\server.py` on port 8765 (not in git: back up to `_archive\` before editing).
+  The venv python spawns the base python, so one dashboard is two processes: check the port before starting another.
+- The viewer's browser self-tests (`msedge --dump-dom`) must run from PowerShell: under Git Bash, Edge hands over to a
+  detached browser and returns empty (12-04).
+- Python with `-I` ignores PYTHONIOENCODING: use `sys.stdout.reconfigure(encoding="utf-8")`.
+- A run started from a Claude terminal tab inherits `safe.bareRepository=explicit`; a test failing only in the merge
+  suite may come from the launch environment.
+- A wait-loop whose command line contains `run2.py ... run` matches the run's alive-check: wait on the pid (12-11).
 
 ## After a PC restart
 1. `start_run.ps1` (above).
 2. Dashboard: `Start-Process` of `python C:\PX2work\dashboard\server.py` (port 8765).
 3. Twin server: from `C:\PX2work\main`, `python -m px2_twin.cli serve --port 8791`, only when free RAM allows.
-4. Start the watch: `watch_once.sh` as a background job (table above).
+4. `coord.py up`, then the watch.
 5. Tasks whose merge was cut off park as needs_human "git refused the merge": `unblock` them with "re-merge only".
-6. Winder tunnel for SolidWorks on Winder (section above), then `winder_sw.py sw_ping`.
+6. Winder tunnel for SolidWorks on Winder (above), then `winder_sw.py sw_ping`.
 
-`tailscale serve` survives restarts (8765 on `https://<pc>.<tailnet>.ts.net`, 8791 on port 8443).
+`tailscale serve` survives restarts (8765 and 8791 for his phone).
 
-## Standing practices
-- **Every needs_human card gets an answer.** Decide it under `DESIGN_LOCK.md` section 0, or ask Gabriel. Never leave
-  it waiting. Two things go to Gabriel: accepting a failed check, and changing a test beyond what he has allowed.
-  Allowed without asking him again: housekeeping test edits that don't change the safety or intent of the project
-  (12-12), test-reference updates "if shown" (12-13, `run2/lock/5_test_edits.md`), and temporary test measures under
-  his 12-16 rule (`run2/lock/7_order_and_later.md`). Limits, thresholds, margins, budgets and failed checks stay his,
-  and so do pinned stress numbers outside the "if shown" scope. Never lower a limit or narrow a check to get a pass.
-- **Gate the order with `hold` and `release`**, not by editing deps. The run picks merges first, then rework, then
-  todo, then the task with the most dependents, then queue order. A task with no dependents goes last among todo
-  tasks: hold the others until it has a worker, and release them if a worker would otherwise sit idle.
-  `IDLE_WORKER` says when.
-- **Adding tasks live:** write the spec first and edit `QUEUE.json` last. Insert entries as text, because the file
-  mixes `\u` escapes and plain characters, so a `json.dump` round trip rewrites unrelated lines. Commit only when
-  `live.json` shows an empty merge train.
-- **Memory:** the page file can grow (16 to 32 GB here), so low free commit is a soft limit and low free RAM is
-  the real alarm. Free your own processes first (twin server, leftover headless Edge whose `--user-data-dir` is
-  in a worktree's scratch), then consider fewer workers, and tell Gabriel before that step.
-- **Pausing a worker:** tell it to loop on a sleep inside a tool call. Never let a headless worker end its turn:
-  it exits and the task restarts blind.
-- **Check before reporting.** A worker's summary is a claim: read the handoff, the diff or the test result first.
+## The asker (questions to Gabriel's phone)
+Gabriel 12-19: "We need a way for you to send these questions with a Claude notification on my phone and a MQC in the
+Claude app", held in another session so the coordinator is never blocked. Gabriel starts the asker session himself in
+the desktop app with Remote Control on (a session started by another session cannot start sessions under Remote
+Control), from his brief `OneDrive\PX2\px2_asker_brief.md`. It runs `asker.py wait` as a background job, asks, writes
+the answer with `asker.py answer`, and waits again. It needs no session ids: the files are the interface. If no answer
+file appears and `asker.py pending` shows the question unseen for over 10 min, the asker is down: ask with
+AskUserQuestion yourself and tell Gabriel it needs a restart.
