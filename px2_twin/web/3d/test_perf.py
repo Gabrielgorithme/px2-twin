@@ -19,6 +19,7 @@ REPO = V3D.parents[2]
 BASELINE_PATH = REPO / "docs" / "handoffs" / "perf_baseline.json"
 sys.path.insert(0, str(V3D / "checks"))
 from browser_life import Headless  # noqa: E402
+from browser_flags import gpu_flags  # noqa: E402  (PX2_WEBGL: d3d11 on the GPU, SwiftShader fallback)
 from headless_dump import alive, kill_profile  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
@@ -436,9 +437,7 @@ def test_perf_harness_desktop_and_phone(twin_server):
         assert r.status == 200
 
     limits = _load_limits()
-    gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
-    if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
-        gpu.append("--no-sandbox")
+    gpu = gpu_flags("--no-proxy-server")
     hb = Headless(BROWSER, 1600, 1000, gpu, QUIET_FLAGS, tag="px2perf_")
     results = {}
     try:

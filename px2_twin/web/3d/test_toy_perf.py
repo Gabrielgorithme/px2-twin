@@ -28,12 +28,11 @@ import pytest
 V3D = Path(__file__).resolve().parent
 sys.path.insert(0, str(V3D / "checks"))
 from browser_life import Headless  # noqa: E402
+from browser_flags import gpu_flags  # noqa: E402  (PX2_WEBGL: d3d11 on the GPU, SwiftShader fallback)
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
-GPU = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
-if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
-    GPU.append("--no-sandbox")
+GPU = gpu_flags("--no-proxy-server")
 BUILD = "p2_sized"
 PAGE = f"/web/3d/ws_v/a/index.html?build={BUILD}&nodense=1&shadows=0&play=1&perf=1"
 READY = "document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready && PX2V.toy && PX2V.toy.on"

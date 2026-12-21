@@ -20,6 +20,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from browser_flags import gpu_flags  # noqa: E402  (PX2_WEBGL: d3d11 on the GPU, SwiftShader fallback)
 from headless_dump import dump_dom, warm_run  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from tools import mesh_pipeline as mp  # noqa: E402
@@ -227,7 +228,7 @@ OVERRIDE_Q = "%7B%22limbs_strings.limb_width_mm%22%3A22%7D"  # {"limbs_strings.l
 def test_viewer_selftest_in_headless_browser(tmp_path, twin_server):
     warm_run(twin_server, OVERRIDE_Q)  # the page's first request, solved before its browser starts
     out = dump_dom(  # the folder's one app server (conftest.py)
-        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+        [BROWSER, "--headless=new", *gpu_flags(),
          # no account sign-in, sync or extensions in the throw-away profile (render_checks.py docstring)
          "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
          f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=60000",
