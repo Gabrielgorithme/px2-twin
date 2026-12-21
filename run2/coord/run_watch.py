@@ -30,6 +30,16 @@ Read-only: it changes nothing.
 """
 import json, os, subprocess, sys, time, urllib.request
 
+
+_NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+def _run(*a, **k):
+    """subprocess.run with no console window: a detached tool has no console, so each child (PowerShell,
+    taskkill) would otherwise flash one on Gabriel's screen (12-21)."""
+    k.setdefault("creationflags", _NOWIN)
+    return subprocess.run(*a, **k)
+
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 STATE = os.environ.get("PX2_STATE", "C:/PX2work/run2_state")
 QUEUE = "C:/PX2work/main/run2/QUEUE.json"
@@ -56,7 +66,7 @@ def load(path: str):
 
 
 def run_alive() -> bool:
-    out = subprocess.run(["powershell", "-NoProfile", "-Command",
+    out = _run(["powershell", "-NoProfile", "-Command",
                           "[bool](Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'run2\\.py.* run ' })"],
                          capture_output=True, text=True).stdout.strip()
     return out != "False"
@@ -64,7 +74,7 @@ def run_alive() -> bool:
 
 def memory():
     try:
-        out = subprocess.run(["powershell", "-NoProfile", "-Command", MEM_PS], capture_output=True, text=True).stdout.split()
+        out = _run(["powershell", "-NoProfile", "-Command", MEM_PS], capture_output=True, text=True).stdout.split()
         return float(out[0]) / 1048576, float(out[1]) / 1048576
     except Exception:
         return None
@@ -76,7 +86,7 @@ SW_PS = ("$x=@(Get-Process SLDEXITAPP -ErrorAction SilentlyContinue).Count;"
 
 def sw_state():
     try:
-        out = subprocess.run(["powershell", "-NoProfile", "-Command", SW_PS], capture_output=True, text=True).stdout.split()
+        out = _run(["powershell", "-NoProfile", "-Command", SW_PS], capture_output=True, text=True).stdout.split()
         return int(out[0]), int(out[1])
     except Exception:
         return None

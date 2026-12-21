@@ -51,6 +51,16 @@ import sys
 import time
 from dataclasses import dataclass, field
 
+
+_NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+def _run(*a, **k):
+    """subprocess.run with no console window: a detached tool has no console, so each child (PowerShell,
+    taskkill) would otherwise flash one on Gabriel's screen (12-21)."""
+    k.setdefault("creationflags", _NOWIN)
+    return subprocess.run(*a, **k)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 STATE = os.environ.get("PX2_RUN2_STATE", "C:/PX2work/run2_state")
@@ -174,7 +184,7 @@ def _settings() -> dict:
 def read_procs() -> list[dict] | None:
     """SLDWORKS and SLDEXITAPP processes from sw_windows.ps1 -Json; None when PowerShell failed."""
     try:
-        p = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", SW_WINDOWS, "-Json"],
+        p = _run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", SW_WINDOWS, "-Json"],
                            capture_output=True, text=True, timeout=30)
         raw = (p.stdout or "").strip()
         if not raw:
@@ -234,7 +244,7 @@ def read_mcp_job_age(now: float) -> float | None:
 def com_probe(sw_py: str) -> bool:
     code = "import win32com.client; print(win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber())"
     try:
-        p = subprocess.run([sw_py, "-c", code], capture_output=True, text=True, timeout=COM_PROBE_S)
+        p = _run([sw_py, "-c", code], capture_output=True, text=True, timeout=COM_PROBE_S)
         return p.returncode == 0 and bool(p.stdout.strip())
     except Exception:
         return False
@@ -338,7 +348,7 @@ def read_children() -> list[dict]:
     ps = ("Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(sld|sw)' } | "
           "ForEach-Object { @{pid=$_.ProcessId; ppid=$_.ParentProcessId; name=$_.Name} } | ConvertTo-Json -Compress")
     try:
-        out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True,
+        out = _run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True,
                              timeout=30).stdout.strip()
         data = json.loads(out) if out else []
         return data if isinstance(data, list) else [data]
@@ -397,7 +407,7 @@ def restart(f: Facts, v: Verdict, settings: dict) -> bool:
               titles=[p.get("title") for p in f.procs])
         log_line("SW_RESTARTING", f"task {holder}: {v.why}; killing pids {kill or 'none'}")
         for pid in kill:
-            subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True, timeout=30)
+            _run(["taskkill", "/PID", str(pid), "/F"], capture_output=True, timeout=30)
         for _ in range(30):
             left = set(_sw_pids()) & set(kill)
             if not left:
@@ -407,7 +417,7 @@ def restart(f: Facts, v: Verdict, settings: dict) -> bool:
         helpers = helper_pids(read_children(), dead_sw)
         if helpers:                               # leftovers of the dead instance, by pid, then wait until gone
             for pid in helpers:
-                subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True, timeout=30)
+                _run(["taskkill", "/PID", str(pid), "/F"], capture_output=True, timeout=30)
             for _ in range(20):
                 if not helper_pids(read_children(), dead_sw):
                     break
@@ -530,7 +540,7 @@ def winder_loop(every_s: int = 120) -> int:
     while not os.path.exists(os.path.join(STATE, "STOP_WATCHDOG")):
         heartbeat("winder")
         try:
-            p = subprocess.run([settings["sw_python"], os.path.join(HERE, "winder_sw.py"), "sw_ping"],
+            p = _run([settings["sw_python"], os.path.join(HERE, "winder_sw.py"), "sw_ping"],
                                capture_output=True, text=True, timeout=120)
             ok, why = p.returncode == 0, (p.stderr or p.stdout or "").strip().splitlines()[-1:] or [""]
         except Exception as exc:                  # noqa: BLE001

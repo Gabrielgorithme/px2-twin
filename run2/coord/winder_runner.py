@@ -41,6 +41,16 @@ import psutil  # noqa: E402
 from tools.fe import ccx, pyjob  # noqa: E402
 from tools.fe.case import FEError, settings  # noqa: E402
 
+
+_NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+def _run(*a, **k):
+    """subprocess.run with no console window: a detached tool has no console, so each child (PowerShell,
+    taskkill) would otherwise flash one on Gabriel's screen (12-21)."""
+    k.setdefault("creationflags", _NOWIN)
+    return subprocess.run(*a, **k)
+
 _ORIG_SSH = ccx._ssh
 
 
@@ -56,7 +66,7 @@ def _ORIG_SSH_WITH_DEVNULL(args: list[str], timeout: float):
     s = settings()
     cmd = ["ssh", "-F", s["ssh_config"], "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", s["ssh_host"], *args]
     try:
-        r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
+        r = _run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         raise FEError("Winder did not answer in time (ssh timed out): check it is on, or pass where='local'") from None
     if r.returncode == 255:
