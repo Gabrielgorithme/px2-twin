@@ -256,7 +256,17 @@ def test_random_finger_torture_stays_finite_and_inside_the_stops(tables, scheme,
 
 
 @pytest.mark.parametrize("scheme", M.SCHEMES)
-def test_60_and_30_hz_frame_loops_give_the_same_result(tables, scheme):
+def test_60_and_30_hz_frame_loops_give_the_same_result(pack, tables, scheme):
+    # TRIG-INSERT: the release point inside the held band is taken from the pack (mid band) instead of a fixed 3.25 deg:
+    # with the CAD's roller and release block the band is 3.258-3.899 deg, so 3.25 had fallen just below it (both loops
+    # then returned to rest, one frame apart). Same check, same intent (Gabriel 12-20: obsolete tests are tweaked).
+    m = pack["manifest"]
+    lim = next(x for x in m["return_sweep"] if x["F_N"] == m["string_force_N"] and x["mu_ns"] == m["friction"]["mu_ns"]
+               and x["mu_st"] == m["friction"]["mu_st"])
+    lo, hi = lim["self_return_below_deg"], m["build"]["sear_break_deg"]
+    a_in = 0.5 * (lo + hi)
+    assert 2.6 < lo - 0.1
+
     def cursor(t):
         if t < 0.4:
             return 2.6 * t / 0.4
@@ -265,9 +275,9 @@ def test_60_and_30_hz_frame_loops_give_the_same_result(tables, scheme):
         if t < 0.9:
             return None                    # let go below the limit: back to rest
         if t < 1.3:
-            return 3.25 * (t - 0.9) / 0.4
+            return a_in * (t - 0.9) / 0.4
         if t < 1.5:
-            return 3.25
+            return a_in
         return None                        # let go inside the band: stays
 
     a = M.frame_loop(tables, cursor, 60.0, 2.0, scheme=scheme)

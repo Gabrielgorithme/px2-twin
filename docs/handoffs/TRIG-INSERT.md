@@ -4,9 +4,11 @@ Gabriel 12-21 ~09:10: "the trigger insert can still clip with the sear roller". 
 outlines, and its exact roller-on-block contact, are now cut from the CAD export the twin draws (one source). The
 timeline and Play no longer put the roller into the insert. His CAD is untouched.
 
-**Status: needs_human** on one point (section 4): with the true Ø7 roller the trigger must swing to 19.82° after a shot
-and its stop is at 20.56°: 0.233 mm of room at the roller, which the worst case of his own machining band can use up.
-Everything else is done and committed.
+**Status: done.** One point was put to Gabriel (section 4): with the true Ø7 roller the trigger must swing to 19.82°
+after a shot and its stop is at 20.56°: 0.233 mm of room at the roller, which the worst case of his own machining band
+can use up. His answer (12-21 ~12:15, via the coordinator), verbatim: "Let's do any real change in the next run which
+will be more optimized". So no CAD edit now; the stop margin is an **open item for the next run** (see "Open items"),
+not accepted or resolved.
 
 ## 1. Read-back: where the 0.8 mm came from
 
@@ -91,7 +93,7 @@ What that does to earlier conclusions (not re-run here):
 - The bench sheet's test 7 says "trigger resting at about 15 deg on the roller": it is about 18.6°.
 - Pull force stays far inside 15-45 N's cap side; the peak pull rule numbers move by +0.2 N only.
 
-## 4. Mechanism check (real stakes): stopped for Gabriel
+## 4. Mechanism check (real stakes): open item for the next run
 
 Picture: [docs/cards/TRIG-INSERT_margin.png](../cards/TRIG-INSERT_margin.png).
 
@@ -120,7 +122,7 @@ Picture: [docs/cards/TRIG-INSERT_margin.png](../cards/TRIG-INSERT_margin.png).
   On the project's wider band (pivots ±0.088) the RSS alone is ±0.56°. So a build at the bad end of the stack lets the
   trigger reach its stop before the roller has cleared it: the sear stops on the trigger after a shot instead of on its
   98A block, and on re-cocking the sear cannot swing back past the trigger (a jam until the trigger is freed). Spec
-  item 4: stopped with `needs_human`, no CAD edit.
+  item 4: put to Gabriel; his answer: real changes in the next run. No CAD edit; open item.
 - Geometry option (Gabriel prefers geometry fixes): take ~0.13 mm off the over-travel flank of the trigger window at the
   stop bolt (TriggerLeft and TriggerRight), +1° of over-travel (stop 21.6°, margin 1.74°, above the 1.06° worst case).
   The rest flank is untouched, so the rest, the bench rule and every latch number stay. To be drawn by a CAD task.
@@ -162,9 +164,15 @@ Picture: [docs/cards/TRIG-INSERT_margin.png](../cards/TRIG-INSERT_margin.png).
   rejected, it keeps two sources.
 - **Outlines in the spec file, generated outlines replaced for trigger and sear** (the spec already differed from its
   generator on the nut, so the sim already used its committed outlines). The nut-side rings and the nut are unchanged.
-- **Stopped on the stop margin** (`needs_human`): nominal 0.74° is a margin, but the worst case of the project's own
-  process band (0.86°, 1.06° with the rest at its limit) exceeds it; that is spec item 4. Not decided myself because
-  the fix is a CAD change to his trigger and the alternative is accepting a jam risk.
+- **Stop margin put to Gabriel, not decided myself**: nominal 0.74° is a margin, but the worst case of the project's
+  own process band (0.86°, 1.06° with the rest at its limit) exceeds it; that is spec item 4, and the fix is a CAD
+  change to his trigger. Gabriel 12-21 ~12:15: "Let's do any real change in the next run which will be more
+  optimized". Left open for the next run (below), not accepted.
+- **One check adapted in `px2_twin/toy/trigger_model_checks.py`** (test_60_and_30_hz_frame_loops_give_the_same_result):
+  its "let go inside the held band" point was a fixed 3.25°; the CAD geometry moved the band to 3.258-3.899°, so 3.25
+  fell just outside it (both 60 and 30 Hz loops returned to rest, one frame apart, and the row compare failed). The
+  point is now the band's middle, read from the pack, with an assert that the 2.6° "below the limit" point stays below
+  it. Same check, same intent, same tolerance (Gabriel 12-20, lock section 2: obsolete tests are tweaked).
 - **One test line adapted** (`px2_twin/web/3d/test_toy_trigger.py`, the force identity in test_play_trigger's setup):
   it asserted the pack's force equals the rounded F_string_N; it now asserts it is the build's unrounded latched force
   and rounds to F_string_N. Same check at the force's own precision; under Gabriel 12-20 ~14:55 (lock section 2, "don't
@@ -172,7 +180,16 @@ Picture: [docs/cards/TRIG-INSERT_margin.png](../cards/TRIG-INSERT_margin.png).
   threshold changed.
 - Part map not regenerated: the viewer already draws both parts by the sim angle at the references used here.
 
-## Question for Gabriel (the result block's card; picture: docs/cards/TRIG-INSERT_margin.png)
+## Open items for the next run (must be settled before the trigger parts are cut)
+
+1. **Trigger stop margin** (picture: docs/cards/TRIG-INSERT_margin.png): needed 19.82°, stop 20.56°, margin 0.74° nominal
+   = 0.233 mm at the roller; process-band worst case 0.86°, 1.06° with the bench rest at its limit. Option (a): trim
+   ~0.13 mm off the over-travel flank of the trigger window at the stop bolt (+1°, stop 21.6°). Not accepted, not
+   resolved: Gabriel 12-21: "Let's do any real change in the next run which will be more optimized".
+2. **SEAR-BUSH worst-build creep re-run**: 3.795° + ~0.30° from the CAD geometry, very likely past 4°; the creep Monte
+   Carlo must be re-run on the CAD outlines (section 3).
+
+The question as it was put to Gabriel:
 
 After a shot, and again when cocking, the bigger Ø7 roller pushes the trigger back to 19.8°; the stop bolt lets it go
 to 20.6°. That is 0.23 mm to spare at the roller on perfect parts, and normal machining errors can use all of it.
