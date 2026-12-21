@@ -127,3 +127,58 @@ def test_default_path_is_shared_temp(monkeypatch):
     monkeypatch.delenv(bl.ENV, raising=False)
     import tempfile
     assert bl.lock_path() == Path(tempfile.gettempdir()) / "px2_browser.lock"
+
+
+def test_priority_marker_is_live_while_held_and_stale_after(tmp_path):
+    lock = tmp_path / "px2_browser.lock"
+    assert bl.priority_waiting(lock) is False
+    mark = bl.PriorityMark(lock)
+    assert bl.priority_waiting(lock) is True
+    mark.remove()
+    assert bl.priority_waiting(lock) is False and not list(bl.prio_dir(lock).glob("*.mk"))
+    # a marker nobody holds (its waiter died) is ignored and cleaned up
+    (bl.prio_dir(lock) / "123-dead.mk").write_bytes(b"")
+    assert bl.priority_waiting(lock) is False and not list(bl.prio_dir(lock).glob("*.mk"))
+
+
+def test_ordinary_waiter_lets_a_priority_waiter_go_first(tmp_path, monkeypatch):
+    import threading
+
+    lock = tmp_path / "px2_browser.lock"
+    monkeypatch.setenv(bl.ENV, str(lock))
+    monkeypatch.delenv(bl.PRIORITY_ENV, raising=False)
+    mark = bl.PriorityMark(lock)  # a priority waiter is waiting (the lock itself is free)
+    got = threading.Event()
+    lk = bl.browser_lock("ordinary")
+
+    def run():
+        lk.acquire()
+        got.set()
+
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    try:
+        assert not got.wait(1.5), "an ordinary waiter took the lock while a priority waiter was waiting"
+        mark.remove()
+        assert got.wait(10), "the ordinary waiter never got the free lock"
+    finally:
+        mark.remove()
+        t.join(10)
+        lk.release()
+    assert bl._depth == 0
+
+
+def test_priority_waiter_does_not_defer_and_cleans_its_marker(tmp_path, monkeypatch, capsys):
+    lock = tmp_path / "px2_browser.lock"
+    monkeypatch.setenv(bl.ENV, str(lock))
+    monkeypatch.setenv(bl.PRIORITY_ENV, "1")
+    other = bl.PriorityMark(lock)  # another priority waiter: they compete, neither defers
+    try:
+        t0 = time.time()
+        with bl.browser_lock("merge") as lk:
+            assert lk.held
+        assert time.time() - t0 < 5.0
+    finally:
+        other.remove()
+    assert not list(bl.prio_dir(lock).glob("*.mk"))
+    assert "waited 0 s (priority) (merge" in capsys.readouterr().out

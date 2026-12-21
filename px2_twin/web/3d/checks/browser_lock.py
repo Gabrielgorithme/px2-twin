@@ -19,6 +19,10 @@ turn comes, on the CPU they were calibrated on.
 - Logs one stdout line per acquire, ``browser lock: waited N s``, and one per release with the hold time; the same
   lines go to ``<lock file>.log`` beside the lock (pytest captures stdout; the log shows waits across all runs).
 - Waits without limit: the holder's own waits (page waits, dump timeouts) bound how long it holds the lock.
+- Merge priority (audit P-E, 12-21): a waiter run with ``PX2_BROWSER_PRIORITY=1`` (run2 sets it for the merge's
+  tests) puts a marker in ``<lock file>.prio/`` while it waits; other waiters do not take the lock while a live
+  marker is there, so the merge goes next. A marker is itself OS-locked by its waiter: a dead waiter's marker is free
+  and ignored. The holder is never interrupted.
 """
 
 from __future__ import annotations
@@ -31,6 +35,7 @@ import time
 from pathlib import Path
 
 ENV = "PX2_BROWSER_LOCK"
+PRIORITY_ENV = "PX2_BROWSER_PRIORITY"
 POLL_S = 0.25
 LOG_MAX_BYTES = 1_000_000
 
@@ -88,6 +93,67 @@ def _log(path: Path | None, line: str) -> None:
         pass  # the log is a convenience; never fail a test over it
 
 
+def prio_dir(path: Path) -> Path:
+    return path.with_name(path.name + ".prio")
+
+
+class PriorityMark:
+    """A priority waiter's marker: a file in ``prio_dir`` held OS-locked while it waits."""
+
+    def __init__(self, path: Path):
+        d = prio_dir(path)
+        d.mkdir(parents=True, exist_ok=True)
+        self.file = d / f"{os.getpid()}-{threading.get_ident()}-{time.time_ns()}.mk"
+        self._fh = open(self.file, "a+b")
+        if not _try_lock(self._fh):  # a fresh, unique file: cannot be held by anyone else
+            self._fh.close()
+            raise OSError(f"cannot lock {self.file}")
+
+    def remove(self) -> None:
+        if self._fh is None:
+            return
+        try:
+            _unlock(self._fh)
+        finally:
+            self._fh.close()
+            self._fh = None
+        try:
+            self.file.unlink()
+        except OSError:
+            pass
+
+
+def priority_waiting(path: Path) -> bool:
+    """True when a live priority waiter's marker is in ``prio_dir(path)``. Dead waiters' markers are removed."""
+    d = prio_dir(path)
+    try:
+        marks = list(d.glob("*.mk"))
+    except OSError:
+        return False
+    live = False
+    for m in marks:
+        try:
+            fh = open(m, "a+b")
+        except OSError:
+            live = True  # being created or removed right now: count it
+            continue
+        try:
+            if _try_lock(fh):  # nobody holds it: its waiter died
+                _unlock(fh)
+                fh.close()
+                fh = None
+                try:
+                    m.unlink()
+                except OSError:
+                    pass
+            else:
+                live = True
+        finally:
+            if fh is not None:
+                fh.close()
+    return live
+
+
 class BrowserLock:
     """One acquire/release pair. ``release`` is idempotent, so a ``close()`` called twice is harmless."""
 
@@ -119,19 +185,25 @@ class BrowserLock:
                 return self
         t0 = time.time()
         self._path.parent.mkdir(parents=True, exist_ok=True)
+        prio = os.environ.get(PRIORITY_ENV) == "1"
+        mark = PriorityMark(self._path) if prio else None
         fh = open(self._path, "a+b")
         try:
-            while not _try_lock(fh):
+            # a priority waiter tries at once; the others first let any live priority waiter go
+            while (not prio and priority_waiting(self._path)) or not _try_lock(fh):
                 time.sleep(POLL_S)
         except BaseException:
             fh.close()
             raise
+        finally:
+            if mark is not None:
+                mark.remove()
         with _mutex:
             _fh, _depth = fh, 1
         self.held = True
         self._t_acq = time.time()
         self.waited_s = self._t_acq - t0
-        _log(self._path, f"browser lock: waited {self.waited_s:.0f} s{self._tag()}")
+        _log(self._path, f"browser lock: waited {self.waited_s:.0f} s{' (priority)' if prio else ''}{self._tag()}")
         return self
 
     def release(self) -> None:
