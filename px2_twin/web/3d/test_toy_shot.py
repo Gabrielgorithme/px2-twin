@@ -392,11 +392,11 @@ def test_play_shot(twin_server):
         # slow motion: 1/400 to the end of the ring-down (Gabriel 12-21; before, eased to 1/20 there); shown; changeable
         slow = c.js(r"""(() => { const t = PX2V.toy; t.reset('cocked'); t.frame(0); t.selectBolt(154); t.loadBolt(); t.frame(1 / 60);
             t.grab('trigger'); for (let k = 1; k <= 40 && !t.fired(); k++) t.frame(1 / 60, null, 4.2 * k / 40); t.release('trigger');
-            const rows = []; let n = 0;
-            while (t.shot().run && n < 5000) { t.frame(1 / 60); n++; const s = t.shot(); if (s.run) rows.push({ t: s.run.t, f: s.factor, chip: s.chips.stime, ph: s.run.phase }); }
+            const rows = []; let n = 0, wall = 0;  // past 12 ms in 0.1 s frames (the page's longest): 55 s of wobble at 1/400
+            while (t.shot().run && n < 5000) { const dt = rows.length && rows.at(-1).t > 0.012 ? 0.1 : 1 / 60; t.frame(dt); n++; wall += dt; const s = t.shot(); if (s.run) rows.push({ t: s.run.t, f: s.factor, chip: s.chips.stime, ph: s.run.phase }); }
             for (let k = 0; k < 3; k++) t.frame(0.2);
             const s = t.shot();
-            return { first: rows.slice(0, 3), mid: rows.filter((r) => r.t > 0.03 && r.ph === 'run').slice(0, 2), n, end: { restDone: s.restDone, chips: s.chips, loaded: s.loaded },
+            return { first: rows.slice(0, 3), mid: rows.filter((r) => r.t > 0.03 && r.ph === 'run').slice(0, 2), n, wall, end: { restDone: s.restDone, chips: s.chips, loaded: s.loaded },
               latch: t.latch(), lever: t.state().parts.lever.x, holder: t.sample().string_holder, trig: t.trig() }; })()""")
         ev = {e["name"]: e["t_ms"] for e in P["events"]}
         assert all(abs(r["f"] - 1 / 400) < 1e-15 and "1/400×" in r["chip"] for r in slow["first"]), slow["first"]
@@ -409,7 +409,7 @@ def test_play_shot(twin_server):
         changed = c.js("(() => { document.getElementById('toy-chip-stime').click(); PX2V.toy.frame(1 / 60); PX2V.toy.frame(0.2); const s = PX2V.toy.shot(); document.getElementById('toy-chip-stime').click(); document.getElementById('toy-chip-stime').click(); document.getElementById('toy-chip-stime').click(); document.getElementById('toy-chip-stime').click(); PX2V.toy.frame(0.2); return { f: s.slow0, chip: s.chips.stime, back: PX2V.toy.shot().slow0 }; })()")
         assert abs(changed["f"] - 1 / 1000) < 1e-15 and "1/1000×" in changed["chip"] and abs(changed["back"] - 1 / 400) < 1e-15, changed
         report["slow"] = {"launch_factor": slow["first"][0]["f"], "ring_factor": slow["mid"][0]["f"] if slow["mid"] else None,
-                          "frames_at_60Hz": slow["n"], "wall_s": slow["n"] / 60, "run_end_ms": ev["end"]}
+                          "frames": slow["n"], "wall_s": slow["wall"], "run_end_ms": ev["end"]}
 
         # the wobble after the shot: Play's end, time on screen and coming to rest against the timeline's
         report["ring"] = {}
