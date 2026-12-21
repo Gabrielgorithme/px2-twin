@@ -1,7 +1,7 @@
 # CAD-RESYNC-NEXT: the twin, its meshes and the CAD reference match his CAD after this round of saves
 
 ## Why
-His Tensioner fillet (saved 12-21 19:49) and KNOB-M6X20-CAD change the CAD; stale geometry fed a day of reviews on 12-18. If he approves the trigger trim (G1), the coordinator adds TRIG-STOP-TRIM as a dependency before this starts.
+His Tensioner fillet (saved 12-21 19:49), KNOB-M6X20-CAD and possibly TRIG-SELFHOLD (trigger shape) change the CAD; stale geometry fed a day of reviews on 12-18. If he approves the trigger trim (G1), the coordinator adds TRIG-STOP-TRIM as a dependency before this starts.
 
 ## Inputs to use, not re-derive
 - Method and files: `docs/handoffs/CAD-RESYNC-1220.md` (mesh id, trigger packs, `cad_sim_deps`), `docs/cad/CAD_SYNC.md`.
@@ -36,7 +36,7 @@ His Tensioner fillet (saved 12-21 19:49) and KNOB-M6X20-CAD change the CAD; stal
 - Audit tier hint: full
 
 ## Depends on
-- KNOB-M6X20-CAD: reads the CAD that task saves.
+- KNOB-M6X20-CAD, TRIG-SELFHOLD: reads the CAD those tasks save.
 
 ## Out of scope; stop and park if
 His CAD changes during the read, or an unlisted change touches a stressed part: finish the read, then park with the list.

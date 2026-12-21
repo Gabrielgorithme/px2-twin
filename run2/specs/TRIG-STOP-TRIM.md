@@ -35,7 +35,7 @@ Stop at 21.5 deg or more, margin above 1.06 deg, rest and latch numbers unchange
 - Audit tier hint: full
 
 ## Depends on
-- none
+- TRIG-SELFHOLD: it may change the same two trigger halves; re-read the over-travel margin on its result first
 
 ## Out of scope; stop and park if
 No recorded yes from Gabriel to G1: stop at once and park. A wall under 1.5 mm, a changed rest, or an interference: restore the backup and park.

@@ -379,10 +379,10 @@
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
-    "TWIN-LATCH-SPEC"
+    "TRIG-SELFHOLD"
    ],
    "dep_reason": {
-    "TWIN-LATCH-SPEC": "it says which latch model's self-hold is right; the draws run on that model"
+    "TRIG-SELFHOLD": "it says which latch model is right and may change the trigger's shape; the draws run on both results"
    },
    "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_cad_contact.py px2_twin/sims/latch_contact/test_chk1.py",
    "title": "Trigger tolerance draws at the real latch force (331-408 N): worst creep and self-hold, and the rest setting that keeps every build safe",
@@ -396,21 +396,23 @@
    "audit": "full"
   },
   {
-   "id": "TWIN-LATCH-SPEC",
+   "id": "TRIG-SELFHOLD",
    "tier": 2,
-   "priority": 30,
+   "priority": 40,
    "mode": "auto",
-   "needs_sw": "none",
+   "effort": "high",
+   "needs_sw": "edit",
    "deps": [],
-   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_cad_contact.py",
-   "title": "Why SEAR-CAD's latch model reads the trigger pull 14-18 % above the twin's: like-for-like runs, the gap split by input, and the build-spec values that differ from the design",
-   "spec": "run2/specs/TWIN-LATCH-SPEC.md",
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py px2_twin/sims/latch_contact/test_cad_contact.py px2_twin/sims/latch_contact/test_chk1.py",
+   "title": "A part-pulled trigger is always pushed back by the string: set the goal, study how it is done, settle which latch model is right, and fix the shape if the margin is short",
+   "spec": "run2/specs/TRIG-SELFHOLD.md",
    "acceptance": [
-    "Both models run at the same rest and springs; remaining pull and self-hold gaps explained (3 % of the pull, 0.05 deg of the hold); it is stated which model the build should trust for the self-hold at 331 N, mu 0.30, and its value; differing build-spec values listed old -> new."
+    "A derived target for the least hold covers the bench reading, springs and friction at 331-408 N; the model that matches his CAD is named from like-for-like runs, the gap split by input.",
+    "Least hold, pull, break and over-travel margin on that model meet the target and ledger #1, #3, #4: on the unchanged part, or on a new shape proven on copies; his CAD is saved only with his recorded yes, then read back with the backup path and hashes noted; one old-against-new picture."
    ],
-   "est_h": 1.0,
-   "mem_class": "medium",
-   "test_budget_min": 10,
+   "est_h": 5.0,
+   "mem_class": "sw",
+   "test_budget_min": 20,
    "audit": "full"
   },
   {
@@ -436,10 +438,12 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
-    "KNOB-M6X20-CAD"
+    "KNOB-M6X20-CAD",
+    "TRIG-SELFHOLD"
    ],
    "dep_reason": {
-    "KNOB-M6X20-CAD": "reads the CAD that task saves"
+    "KNOB-M6X20-CAD": "reads the CAD that task saves",
+    "TRIG-SELFHOLD": "it may save a new trigger shape in his CAD"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/sims/latch_contact/test_chk1.py",
    "title": "One CAD resync after this round of saves (his Tensioner fillet, the knob screws, the trigger trim if approved): meshes, references, packs, stop margin",
