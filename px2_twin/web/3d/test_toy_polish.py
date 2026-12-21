@@ -220,7 +220,8 @@ def _play_selftest(base: str, size: tuple[int, int]) -> dict:
         if phone:
             small = [(n, r[5]) for n, r in lay["ctl"] if r[5] < TOUCH_MIN_PX - 0.5]
             assert not small, ("strip touch targets under 44 px", small)
-        assert lay["gauge"] and lay["gauge"][0] >= -0.5 and lay["gauge"][2] <= W + 0.5, ("lever gauge inside the page", lay["gauge"], W)
+        # Gabriel 12-21: "I want the hand force and finger force windows to disappear when not grabbing actively"
+        assert lay["gauge"] is None, ("the lever gauge shows with nothing grabbed", lay["gauge"])
         assert hint0["shown"] and hint0["visible"] and hint0["text"], hint0
         hr = lay["hint"]
         assert hr[4] > 0 and hr[5] < 2 * lay["hintLine"] + 10, ("the hint is one line", hr, lay["hintLine"])
@@ -302,6 +303,9 @@ def _play_selftest(base: str, size: tuple[int, int]) -> dict:
         # ------------------------------------------------ 5. keyboard: Escape, R, the timeline's keys
         c.js("PX2V.toy.pause(true)")
         k0 = c.js("(PX2V.toy.reset('rest'), PX2V.toy.grab('lever'), PX2V.toy.step(5), PX2V.toy.state().parts.lever.held)")
+        c.js("PX2V.toy.pause(false)"); _frames(c, 3); c.js("PX2V.toy.pause(true)")
+        gheld = c.js("(() => { const g = document.getElementById('toy-gauge'), r = g.getBoundingClientRect(); return g.style.visibility !== 'hidden' ? [r.left, r.top, r.right, r.bottom] : null; })()")
+        assert gheld and gheld[0] >= -0.5 and gheld[2] <= W + 0.5, ("lever gauge shown and inside the page while grabbed", gheld, W)
         _key(c, "Escape", "Escape", 27)
         esc = c.js("(PX2V.toy.step(1), { held: PX2V.toy.state().parts.lever.held, last: PX2V.toy.events().log.at(-1).kind })")
         c.js("PX2V.toy.grab('trigger'); PX2V.toy.tstep(5)")

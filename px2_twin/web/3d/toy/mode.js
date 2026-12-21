@@ -721,7 +721,7 @@ export async function enterPlay(api) {
     ticks++;
     if (hud) {
       const gs = gripScreen();
-      gauge.place(gs);
+      gauge.place(hud.held ? gs : null); // Gabriel 12-21: the hand-force window only while the lever is grabbed
       if (hint.shown) hint.place(gs, api.host);
       gauge.update(gaugeV, now, true);
       setText("toy-chip-lever", `lever ${hud.theta.toFixed(1)}° · ${hud.held ? "hand" : "free"}`);
@@ -758,7 +758,8 @@ export async function enterPlay(api) {
       shud = null;
     }
     if (thud) {
-      tgauge.place(thud.show ? trigScreen() : null);
+      // Gabriel 12-21: the finger-force window only while the trigger is grabbed
+      tgauge.place(thud.show && tcore.state.parts.trigger.held ? trigScreen() : null);
       if (thud.show) tgauge.update(thud.g);
       setText("toy-chip-trig", `trigger ${thud.g.x.toFixed(2)}° · ${thud.g.state}`);
       RO.set("toy-chip-trig", [ro("strip", "toy-chip-trig", "trigger_angle_deg", thud.g.x, "deg", thud.g.x.toFixed(2), "simulated", "reduced model (toy trigger model, live)", "toy trigger model (trigger pack)")]);
