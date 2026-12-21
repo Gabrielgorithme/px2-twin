@@ -1,35 +1,33 @@
-"""Sim outlines built from a CAD export, and the test that keeps them on the CAD (audit 12-21, a06 F5).
+"""Sim outlines built from the CAD export, and the test that keeps them on the CAD (audit 12-21, a06 F5).
 
 Two stale-geometry misses in Run 3 had the same cause: a 2D outline typed or frozen once, then left behind by a CAD
-edit (12-18, the 12-03 trigger outline ~1 mm off after SEAR-BUSH; 12-21, TRIG-INSERT, the trigger contact outline
-0.8 mm off the CAD insert). The standard: a sim outline is **built from a CAD export** (one source), and a test
-asserts it **within 0.05 mm of the CAD** (machined-length precision, Gabriel 12-21 answer 6). The export file has a
-row in ``data/cad_sync/derived.json`` with the CAD hash it was read from, so ``python -m px2_twin.cad_stale`` sees when
-the CAD moves on, and the loader calls ``require_current(..., governing=True)`` when the outline decides a margin.
+edit (12-18, the 12-03 trigger outline ~1 mm off after SEAR-BUSH; 12-21, the trigger contact outline 0.8 mm off the
+CAD insert). The standard: a sim outline is **cut from the CAD export** (one source), and a test asserts it **within
+0.05 mm of that export** (machined-length precision, Gabriel 12-21 answer 6). The export is the mesh set the twin
+draws (``data/meshes/<set>/px2.glb``, frame B, one node per component), whose row in ``data/cad_sync/derived.json``
+records the CAD hashes it was exported from, so ``python -m px2_twin.cad_stale`` sees when the CAD moves on. Give that
+row a ``governing`` entry for the sim when the outline decides a margin.
+
+One tool for one job: TRIG-INSERT (12-21) built the latch's trigger and sear outlines this way in
+``px2_twin/sims/latch_contact/cad_contact.py``, plus exact-arc fitting that only the latch needs. This module is the
+same route without the latch specifics, for every other sim: ``silhouette`` is cad_contact's projection, and
+``outline_deviation()["max"]`` is the symmetric Hausdorff distance cad_contact's test uses (to the densify step).
 
 The pattern for a sim (copy it):
 
     from px2_twin import cad_outline as co
-    from px2_twin.cad_stale import require_current
 
-    EXPORT = "docs/cad/<TASK>/trigL_faces_<date>.json"          # CAD-D3 faces format, rows in derived.json
+    def cam_outline_B():                                         # what the sim uses, built at load (or cached)
+        return co.silhouette("px2_2026-12-21", ["LeftCam#1"])     # frame B (x, z), mm
 
-    def trigger_outline_B():                                    # what the sim uses
-        require_current(EXPORT, governing=True)
-        cad = co.outline_from_faces(co.load(EXPORT), plane="-5.25")
-        return co.transform(cad, rot_deg=..., offset=..., mirror_x=...)   # part frame -> frame B, from the mates
+    def test_cam_outline_matches_cad():                          # when the sim keeps its own generator
+        co.assert_outline_matches(sim_cam_outline_B(), cam_outline_B(), tol=0.05, region=((x0, z0), (x1, z1)))
 
-    def test_trigger_outline_matches_cad():                     # tests/test_<sim>_outline.py
-        co.assert_outline_matches(trigger_outline_B(), co.transform(co.outline_from_faces(...), ...), tol=0.05)
-
-When the sim cannot use the export directly (a parametric generator, a simplified contact profile), keep the
-generator and add the test against the export: ``assert_outline_matches(sim_pts, cad_pts, tol=0.05, region=...)``;
-``region`` limits the comparison to the contact zone that matters (a box in the outline's frame), and the message
-names the worst point so the fix is obvious. Numbers are in mm. Numpy only, no SolidWorks.
+``region`` limits the comparison to the zone that matters (a contact face), and the message names the worst point.
+Numbers are in mm. No SolidWorks.
 """
 from __future__ import annotations
 
-import json
 import math
 from pathlib import Path
 
@@ -39,43 +37,42 @@ REPO = Path(__file__).resolve().parents[1]
 TOL_MM = 0.05
 
 
-def load(path: str | Path) -> dict:
-    p = Path(path)
-    return json.loads((p if p.is_absolute() else REPO / p).read_text(encoding="utf-8"))
+def _project_y(vertices: np.ndarray, faces: np.ndarray):
+    """Union of the triangles projected along y (frame B x, z): the outline a 2D sim sees."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+
+    tri = np.asarray(vertices, float)[np.asarray(faces)][:, :, [0, 2]]
+    e1, e2 = tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
+    keep = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]) > 1e-10
+    return unary_union([Polygon(t) for t in tri[keep]]).buffer(0)
 
 
-def _dedupe(pts: np.ndarray, eps: float = 1e-9) -> np.ndarray:
-    keep = [0]
-    for i in range(1, len(pts)):
-        if np.hypot(*(pts[i] - pts[keep[-1]])) > eps:
-            keep.append(i)
-    out = pts[keep]
-    if len(out) > 1 and np.hypot(*(out[0] - out[-1])) <= eps:
-        out = out[:-1]
-    return out
+def outline_of(geom, simplify: float = 2e-3) -> np.ndarray:
+    """Outer boundary (N, 2), counter-clockwise, of the largest piece of a shapely area."""
+    from shapely.geometry import Polygon
+
+    g = max(geom.geoms, key=lambda q: q.area) if hasattr(geom, "geoms") else geom
+    g = Polygon(g.exterior).simplify(simplify, preserve_topology=True)
+    xy = np.asarray(g.exterior.coords)[:-1]
+    return xy if Polygon(xy).exterior.is_ccw else xy[::-1]
 
 
-def outline_from_faces(export: dict, plane: str | float | None = None, outer: bool = True,
-                       index: int = 0) -> np.ndarray:
-    """Closed outline (N, 2) from a CAD-D3 faces export: {"faces": {"<plane offset>": [{"outer": bool, "edges":
-    [[[x, y], ...], ...]}, ...]}}. ``plane``: the offset key (None = the only plane); ``outer``: the face's outer loop
-    or an inner one; ``index``: which matching face. Edges are joined in order, repeated points dropped."""
-    faces = export["faces"]
-    if plane is None:
-        if len(faces) != 1:
-            raise ValueError(f"export has planes {sorted(faces)}: name one")
-        key = next(iter(faces))
-    else:
-        want = float(plane)
-        keys = [k for k in faces if abs(float(k) - want) < 1e-6]
-        if not keys:
-            raise ValueError(f"no plane {plane!r} in the export (planes: {sorted(faces)})")
-        key = keys[0]
-    loops = [f for f in faces[key] if bool(f.get("outer", True)) == outer]
-    if index >= len(loops):
-        raise ValueError(f"plane {key}: {len(loops)} {'outer' if outer else 'inner'} loop(s), asked for #{index}")
-    pts = [p for e in loops[index]["edges"] for p in e]
-    return _dedupe(np.asarray(pts, dtype=float)[:, :2])
+def silhouette(mesh_set: str, nodes: list[str], simplify: float = 2e-3) -> np.ndarray:
+    """Outline in frame B (x, z) of the named components of a CAD mesh export, projected along y together."""
+    import trimesh
+    from shapely.ops import unary_union
+
+    sc = trimesh.load(REPO / "data" / "meshes" / mesh_set / "px2.glb", force="scene")
+    areas = []
+    for node in nodes:
+        if node not in sc.graph.nodes:
+            raise ValueError(f"{node!r} is not in mesh set {mesh_set} (nodes like {sorted(sc.graph.nodes)[:5]})")
+        T, g = sc.graph[node]
+        m = sc.geometry[g].copy()
+        m.apply_transform(T)
+        areas.append(_project_y(m.vertices, m.faces))
+    return outline_of(unary_union(areas), simplify)
 
 
 def transform(pts, rot_deg: float = 0.0, offset=(0.0, 0.0), mirror_x: bool = False, scale: float = 1.0) -> np.ndarray:

@@ -9,24 +9,31 @@ from px2_twin import cad_outline as co
 SQUARE = [[0, 0], [10, 0], [10, 10], [0, 10]]
 
 
-def _export(loop, plane="-5.25"):
-    edges = [[loop[i], loop[(i + 1) % len(loop)]] for i in range(len(loop))]   # repeated joints like CAD-D3 files
-    return {"faces": {plane: [{"outer": True, "edges": edges}, {"outer": False, "edges": [[[4, 4], [5, 4], [5, 5]]]}]}}
+def _box(x0, x1, z0, z1, y0=-1.0, y1=1.0):
+    v = np.array([[x, y, z] for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], float)
+    f = np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1],
+                  [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]])
+    return v, f
 
 
-def test_outline_from_faces_joins_edges_and_drops_repeats():
-    pts = co.outline_from_faces(_export(SQUARE), plane=-5.25)
-    assert pts.tolist() == [[0, 0], [10, 0], [10, 10], [0, 10]]
-    assert co.outline_from_faces(_export(SQUARE), outer=False).shape == (3, 2)
-    with pytest.raises(ValueError):
-        co.outline_from_faces(_export(SQUARE), plane=3.0)
+def test_projection_along_y_gives_the_xz_outline():
+    v, f = _box(0, 10, 0, 10)
+    out = co.outline_of(co._project_y(v, f))
+    assert co.assert_outline_matches(out, SQUARE)["max"] < 1e-9
 
 
 def test_same_outline_passes_after_frame_transform():
-    cad = co.transform(co.outline_from_faces(_export(SQUARE)), rot_deg=30, offset=(-200, 5), mirror_x=True)
+    cad = co.transform(np.array(SQUARE, float), rot_deg=30, offset=(-200, 5), mirror_x=True)
     sim = co.transform(np.array(SQUARE, float)[::-1], rot_deg=30, offset=(-200, 5), mirror_x=True)  # other direction
-    r = co.assert_outline_matches(sim, cad)
-    assert r["max"] < 1e-9
+    assert co.assert_outline_matches(sim, cad)["max"] < 1e-9
+
+
+def test_same_number_as_the_latch_route():
+    """cad_contact (TRIG-INSERT) and this module measure the same distance: one tool, one meaning of 0.05 mm."""
+    from px2_twin.sims.latch_contact import cad_contact as cc
+    sim = [[0, 0], [10, 0], [10.04, 10], [0, 10]]
+    assert co.outline_deviation(sim, SQUARE, step=1e-3)["max"] == pytest.approx(cc.outline_deviation(sim, SQUARE),
+                                                                                  abs=1e-3)
 
 
 def test_transform_rotation_is_counter_clockwise():
