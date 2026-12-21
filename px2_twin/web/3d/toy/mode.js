@@ -194,8 +194,10 @@ export async function enterPlay(api) {
     progress(`Play: preparing… baking the ${list} tables on the server (once per build): ${mmss(el)}${ex ? ` of about ${mmss(ex)}` : ""}`);
   };
   const pk = (part, what) => getPack(`/api/twin/toy_pack?build=${b}&part=${part}`, what, onWait);
-  const [pack, lpack, latchPack, tpack, tlpack, railPack] = await Promise.all([pk("cocking", "cocking"), pk("lever", "lever"),
-    pk("latch", "latch"), pk("trigger", "trigger"), pk("trigger_loads", "trigger load"), pk("bolt_rail", "bolt rail")]);
+  // PLAY-CUSHIONS: mechanism_geometry's `cushions`, the inputs of the timeline's cushion law (the build is warm by now)
+  const [pack, lpack, latchPack, tpack, tlpack, railPack, mgeo] = await Promise.all([pk("cocking", "cocking"), pk("lever", "lever"),
+    pk("latch", "latch"), pk("trigger", "trigger"), pk("trigger_loads", "trigger load"), pk("bolt_rail", "bolt rail"),
+    getPack(`/api/twin/mechanism_geometry?build=${b}`, "mechanism geometry", onWait)]);
   const lever = pack.manifest.lever;
   const linkage = makeLinkage(lever, pack.tables.stow);
   const P = leverTables(lpack);
@@ -222,6 +224,7 @@ export async function enterPlay(api) {
   const latchedTs = S.payload.samples.filter((q) => q.phase === "stow").at(-1);
   const base = S.payload.samples[0]; // the timeline's rest sample (lever stowed, string at brace)
   const live = new LiveSample(base);
+  live.useCushions(mgeo.cushions);
   live.initBow(hooksT, `${pack.manifest.sim_versions?.draw_force ? `draw_force ${pack.manifest.sim_versions.draw_force}` : "draw_force"}; carriage_statics`);
   const models = () => {
     const la = latchModel(LP, { lever, latchedP: PL, catchRad: P.th_catch, stowRad: P.th_stow, rearRad: P.th_rear });
@@ -837,6 +840,7 @@ export async function enterPlay(api) {
         o[2] = d[2];
         ps[id].angle_deg = pd[id].angle_deg;
       }
+      live.placeCushions(); // PLAY-CUSHIONS: the cushions ride the drawn carriage
     }
     placeBoltMesh();
     syncLoad();

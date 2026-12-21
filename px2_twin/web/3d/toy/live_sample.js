@@ -8,6 +8,8 @@
 // The payload around it ({ samples: [sample] }) is what the Animator is pointed at while Play is on (Animator.useLive),
 // with frameIndex 0 and no blend: the same animation code path as the timeline.
 
+import { cushionPoses } from "./cushions.js";
+
 const AXIS = [0, -1, 0];
 const SRC_STRAIGHT = "toy linkage: closed-form crank/midarm closure on the straight slots (design.lever, design.carriage)";
 const SRC_STOW = "toy linkage: toy pack stow table (stow_kinematics), linear in lever angle";
@@ -76,6 +78,7 @@ export class LiveSample {
       p.source = src;
       p.provenance = prov;
     }
+    this.placeCushions();
     s.coord_value = pl.theta;
     s.scalars.lever_angle_deg.value = pl.theta;
     s.scalars.lever_joint_x_B.value = pl.J[0];
@@ -86,6 +89,31 @@ export class LiveSample {
       s.scalars[k].provenance = prov;
     }
     return s;
+  }
+
+  // PLAY-CUSHIONS: the served cushion law (mechanism_geometry `cushions`); from then on the three cushions follow the
+  // carriage pose as the timeline places them (cycle_smooth.cushion_poses). Without it they stay held at rest.
+  useCushions(law) {
+    this.cushionLaw = law && Array.isArray(law.closer_path) ? law : null;
+    this.placeCushions();
+  }
+
+  // the cushions on the sample's carriage pose (called by set() and after any later rewrite of the carriage pose)
+  placeCushions() {
+    const law = this.cushionLaw, s = this.sample, car = s.poses.carriage;
+    if (!law || !car) return;
+    const got = cushionPoses(law, car.origin_B[0], car.origin_B[2], car.angle_deg);
+    for (const [id, [[x, z], a]] of Object.entries(got)) {
+      const p = s.poses[id] || (s.poses[id] = { origin_B: [0, 0, 0], axis_B: [...AXIS], angle_deg: 0 });
+      p.origin_B[0] = x;
+      p.origin_B[1] = 0;
+      p.origin_B[2] = z;
+      p.axis_B = [...AXIS];
+      p.angle_deg = a;
+      p.source = `PLAY-CUSHIONS: on the carriage's ${law.ids?.[id] || id} (${car.source}), cycle_smooth.cushion_poses (the timeline's law)`;
+      p.provenance = car.provenance;
+      p.basis = car.basis === "sim" ? "derived" : car.basis;
+    }
   }
 }
 
