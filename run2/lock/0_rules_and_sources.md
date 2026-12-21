@@ -17,7 +17,7 @@ Every number the run judges PX2 against, with where it comes from and what kind 
 | 15 | Sear soft stop, 98A block ≥ x1.25 at the soft end | real limit | Gabriel 12-19 |
 | 23 | u ≤ 0.85, static and fatigue | design target; u < 1 is the tests' fail line | Gabriel 12-21 |
 | 26 | Cam margin ≥ 1.3 | kept for the part hardest to remake | Gabriel 12-21 |
-| 24 | 7075 allowables as written in the log | unchanged, waits for him | handbook values |
+| 24 | 7075-T6: yield 460 MPa, fatigue at 25 000 cycles 338 MPa (369.8 x 460/503), for every 7075 part | real limit: the standard's guaranteed minimum for 6-50 mm plate; one value for the whole build | Gabriel 12-21 "pick a realistic value and stick to it for the whole build"; `docs/audit_next_run/material_7075.md` |
 | 8 | Nut-sear line contact 3000 MPa | real limit | ISO 76 static 4000 MPa, derated 25 % |
 | 37, 38, 39 | HSS backer, 7075 release-block shakedown, hardened Ø3 dowels | real limits | HSS-FATIGUE, TRIG-NOBLOCK, ISO 8734 (lock 3, 4, 7) |
 | 13 | Solver convergence: step and half step agree, one bisection tick allowed | real limit | Gabriel 12-20 |

@@ -14,7 +14,7 @@ Sources: precut notes (fec359cd), `notes_triage/follow_ups.md`, `rules_ledger/le
 | 4 | Koyo HK0608 has no price | **drop as a task** | Asking a shop for a quote is a message and money: Gabriel's action, not an agent's (HW-LIST6 already searched) | Gabriel list (standing) |
 | 5 | StopBlock98A unkeyed: CA glue | **change**: coordinator decides (small quirk), one assembly line | The case against printed lips (0.294 vs "0.3 rule") falls: a spring leg is a designed fit (#19), 0.006 mm is below precision | BUILD-DOCS-FIX |
 | 6 | Spring coil to trigger sweep 0.172 vs 0.2 mm | **change**: no task, one hand-check line | Re-measured already (CAD-RESYNC-1220 handoff l.33-37: 0.1725 mm, 0.758 as drawn). #19: in-plane guideline; the 0.0275 mm shortfall is below the precision line | BUILD-DOCS-FIX |
-| 7 | Plate fields judged at 276 MPa (6061) | **change**: one 7075 allowable, 460 / 369.8 (#24 revise) | Still true (OutPlateV2, PlateArm fields: "6061-T6 Sy 276", `*.json:14`). Also MidPlateV2 "Sy 455", `verdicts.py:8` 503, Sear 460: three 7075 values | PLATE-7075-FIELDS, ALLOWABLE-460 |
+| 7 | Plate fields judged at 276 MPa (6061) | **change**: one 7075 allowable, 460 / 338 (#24, decided 12-21: `material_7075.md`) | Still true (OutPlateV2, PlateArm fields: "6061-T6 Sy 276", `*.json:14`). Also MidPlateV2 "Sy 455", `verdicts.py:8` 503, Sear 460: three 7075 values | ALLOWABLE-7075 |
 | 8 | Twin labels the sear 4140 | **keep** (bundled) | `tests/test_drift.py:50` KNOWN_RED still holds `latch.sear_material_name` | TWIN-LABELS |
 | 9 | p2_sized pull 12.3 N under 15 N | **change**: judged at the real force band (#1, lead's decision), merged | Partly overtaken: TRIG-INSERT puts CAD outlines into p2_sized (12.29 -> 12.51 N at 368.9 N). **Fact correction:** SEAR-CAD's "18-25 N" is at **517 N** (`SEAR-CAD.md:1486,1605`), not like for like | TRIG-REAL-LOAD (pilot); TWIN-LATCH-SPEC only if the models differ |
 | 10 | Final check: cad_stale clean, refusals closed | **keep, split** | Still open: 5 pending records in `data/cad_sync/pending/`, no `data/cad_sync` commit since CAD-RESYNC-1220 wrote the accept commands (coordinator's to run) | Coordinator at run start + CUT-GATE |
@@ -31,7 +31,7 @@ Tally: **kept 5** (2, 3, 8, 10, 11), **changed 6** (1, 5, 6, 7, 9, 12), **droppe
 | follow-ups 1.1, #1, #3, #18 | Pull and self-hold judged at 517 N; R6 self-opening (+0.14 deg) at 331 N mu 0.30, old springs (TRIG-REVIEW-CHK) | TRIG-REAL-LOAD (pilot), PULL-CHECK-ALIGN |
 | #28, follow-ups 1.4 | Dry fire at EA 1200 in the lock; cord EA 222.5 (140-272); no sourced dynamic allowance; RearLimbHolder M4 slip | DRYFIRE-EA-LOAD, DRYFIRE-REJUDGE |
 | follow-ups 2.1, ledger 1.2 | Bench sheet pins Ø2 -> Ø3, spacers, item 8 pass value; sear side fit and S1 wire as bench checks | BUILD-DOCS-FIX |
-| #24 | One 7075 allowable | ALLOWABLE-460 |
+| #24 | One 7075 allowable | ALLOWABLE-7075 |
 | #22 | Play gauge 150 N "limit" vs lock 120 N | TWIN-LABELS |
 | follow-ups 2.3-2.10 | `or True`, stow test, cushions (E5), per-quantity exceptions, lite peak, toy loads, shot registry | U-family |
 
@@ -65,8 +65,7 @@ Tiers: A = automatic, L = light, F = full. Mem: l / m / h (heavy = FE solve, twi
 
 | id | Goal | Done when | h | SW | Mem | Pri | Depends (reason) | Tier | Question |
 |---|---|---|---|---|---|---|---|---|---|
-| PLATE-7075-FIELDS | Plate fields at 7075 (276 and 455 -> 460 / 369.8) | No 7075 plate field names 6061 or 455; pins regenerated old -> new | 1.25 | none | m | 2 | none | F | No |
-| ALLOWABLE-460 | `verdicts.py` 503 -> 460 for every 7075 part (lead to confirm #24) | One value, cited; rows that move listed | 0.75 | none | l | 3 | PLATE-7075-FIELDS (same allowable tables) | F | No (stricter) |
+| ALLOWABLE-7075 | One 7075-T6 value everywhere: yield 460, fatigue 338 (`material_7075.md`): `verdicts.py` 503 -> 460, plate fields 276 and 455 -> 460, 369.8 -> 338 | No 7075 part is judged at 503, 455 or 276; references re-recorded and shown old -> new; rows that move listed | 2 | none | m | 2 | none | F | No (Gabriel 12-21) |
 
 ### Family CAD: SolidWorks, ordered so edits do not queue behind each other
 
@@ -99,8 +98,8 @@ Tiers: A = automatic, L = light, F = full. Mem: l / m / h (heavy = FE solve, twi
 |---|---|---|
 | 0 (coordinator) | Ask G1; run the written accept commands | G1's number exists; it gates the only trigger CAD edit |
 | 1 | The four pilots, then DRYFIRE-EA-LOAD | They lead to G2 and G3 |
-| 2 | KNOB-M6X20-CAD, TRIG-TOL-REAL, BUILD-DOCS-FIX, PLATE-7075-FIELDS, DRYFIRE-REJUDGE | The knob edit uses the SolidWorks wait for G1 |
-| 3 | TRIG-STOP-TRIM (after G1), PULL-CHECK-ALIGN (after G2), ALLOWABLE-460, TENSIONER-FIELD, U-family | — |
+| 2 | KNOB-M6X20-CAD, TRIG-TOL-REAL, BUILD-DOCS-FIX, ALLOWABLE-7075, DRYFIRE-REJUDGE | The knob edit uses the SolidWorks wait for G1 |
+| 3 | TRIG-STOP-TRIM (after G1), PULL-CHECK-ALIGN (after G2), TENSIONER-FIELD, U-family | — |
 | 4 | CAD-RESYNC-NEXT, then CUT-GATE | One resync for both edits |
 
 Not queued (his backlog): strings around cams, 0.78 display strain, SK75 modulus, friction selector, sear material.
