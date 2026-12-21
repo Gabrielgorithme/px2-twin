@@ -1,0 +1,21 @@
+{
+ "entries": [],
+ "solved_not_exported": {
+  "note": "TENSIONER-FILLET-REJUDGE (12-21): the Tensioner with Gabriel's Fillet25 (docs/fe/inputs/Tensioner_2026-12-21.step, 19 773.6 mm3), 1 kN of cable at each CableKnob (b), brace direction, linear (scale by Ts). Not mapped to the twin (TENSIONER-FIELD). Results: docs/tens_resolve/fillet/results.json. Replaces TENSIONER-RESOLVE's two solves (part before the fillet).",
+  "part": "Tensioner#1",
+  "studies": [
+   {
+    "fe_key": "5f858ac9f574d3ea",
+    "load_case": "b_brace_per_kN_wing_fillet",
+    "case_group": "shot_peak",
+    "converged": true
+   },
+   {
+    "fe_key": "c74edf0df4d58fe7",
+    "load_case": "b_brace_per_kN_root_fillet",
+    "case_group": "shot_peak",
+    "converged": true
+   }
+  ]
+ }
+}

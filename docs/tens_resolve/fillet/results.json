@@ -1,0 +1,254 @@
+{
+ "label": "simulated (CalculiX); loads simulated (twin; true-peak rows scaled by DRY-LOADS' ratio); supports and knob load model assumed",
+ "cad_sha256": "05578259ecd958647be89dddf06797d0be7d50e82eeb347ae066b18c7bf22899",
+ "per_kN": {
+  "wing": {
+   "key": "5f858ac9f574d3ea",
+   "MPa_per_kN": 109.18,
+   "at_B": [
+    -186.83,
+    35.89,
+    17.96
+   ],
+   "converged": true,
+   "change_pct": 0.11,
+   "peaks_by_pass": [
+    {
+     "vm": 109.10712252162442,
+     "at": [
+      -187.079094193393,
+      35.564221338731656,
+      18.000099999999996
+     ],
+     "nodes": 414618
+    },
+    {
+     "vm": 109.06161335794506,
+     "at": [
+      -187.0473079180685,
+      35.611128115110105,
+      17.803901127087656
+     ],
+     "nodes": 415461
+    },
+    {
+     "vm": 109.18360968438076,
+     "at": [
+      -186.8315988683949,
+      35.8887615460338,
+      17.964851967696482
+     ],
+     "nodes": 420326
+    }
+   ],
+   "h_at_peak": 0.15498248797273736,
+   "n_nodes": 420326,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 132.5 MPa at (-219.06, -11.66, 17.83) mm (dist clamp 6.01 mm, contact n/a) EXCEEDS peak_in 109.2 MPa \u2014 check peak_in selector bounds"
+   ],
+   "mirror_side": null
+  },
+  "root": {
+   "key": "c74edf0df4d58fe7",
+   "MPa_per_kN": 133.26,
+   "at_B": [
+    -219.01,
+    11.66,
+    17.85
+   ],
+   "converged": true,
+   "change_pct": 0.38,
+   "peaks_by_pass": [
+    {
+     "vm": 130.98422404142377,
+     "at": [
+      -219.05693589489223,
+      11.55966682647226,
+      17.828488503156183
+     ],
+     "nodes": 414691
+    },
+    {
+     "vm": 132.74371109850856,
+     "at": [
+      -219.00198274134436,
+      11.67102181841976,
+      17.851645320497198
+     ],
+     "nodes": 415990
+    },
+    {
+     "vm": 133.2553243537743,
+     "at": [
+      -219.00740332315138,
+      11.65922205885589,
+      17.8494438875641
+     ],
+     "nodes": 419840
+    }
+   ],
+   "h_at_peak": 0.09523015310365696,
+   "n_nodes": 419840,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 134.5 MPa at (-219.06, -11.66, 17.83) mm (dist clamp 6.01 mm, contact n/a) EXCEEDS peak_in 133.3 MPa \u2014 check peak_in selector bounds"
+   ],
+   "mirror_side": {
+    "MPa_per_kN": 134.5,
+    "at_B": [
+     -219.05693589489553,
+     -11.659666826474398,
+     17.828488503154727
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "case": "shot 190 gr, E37, EA 222.5 (fatigue, 25 000 cycles)",
+   "spot": "wing",
+   "Ts_N": 1348.7,
+   "allowable": 338.0,
+   "MPa": 147.0,
+   "u": 0.436,
+   "margin": 2.3,
+   "converged": true,
+   "old_MPa": 146.0,
+   "old_u": 0.433,
+   "old_converged": true
+  },
+  {
+   "case": "shot 190 gr, E37, EA 222.5 (fatigue, 25 000 cycles)",
+   "spot": "root",
+   "Ts_N": 1348.7,
+   "allowable": 338.0,
+   "MPa": 180.0,
+   "u": 0.532,
+   "margin": 1.88,
+   "converged": true,
+   "old_MPa": 202.0,
+   "old_u": 0.598,
+   "old_converged": false,
+   "MPa_mirror_side": 181.0,
+   "u_mirror_side": 0.537,
+   "old_u_0p6mm_off_edge": 0.501
+  },
+  {
+   "case": "dry fire EA 222.5, twin (crossing)",
+   "spot": "wing",
+   "Ts_N": 1466.3,
+   "allowable": 460.0,
+   "MPa": 160.0,
+   "u": 0.348,
+   "margin": 2.87,
+   "converged": true,
+   "old_MPa": 159.0,
+   "old_u": 0.346,
+   "old_converged": true
+  },
+  {
+   "case": "dry fire EA 222.5, twin (crossing)",
+   "spot": "root",
+   "Ts_N": 1466.3,
+   "allowable": 460.0,
+   "MPa": 195.0,
+   "u": 0.425,
+   "margin": 2.35,
+   "converged": true,
+   "old_MPa": 220.0,
+   "old_u": 0.478,
+   "old_converged": false,
+   "MPa_mirror_side": 197.0,
+   "u_mirror_side": 0.429,
+   "old_u_0p6mm_off_edge": 0.4
+  },
+  {
+   "case": "dry fire EA 272, twin (crossing)",
+   "spot": "wing",
+   "Ts_N": 1661.3,
+   "allowable": 460.0,
+   "MPa": 181.0,
+   "u": 0.394,
+   "margin": 2.54,
+   "converged": true,
+   "old_MPa": 180.0,
+   "old_u": 0.392,
+   "old_converged": true
+  },
+  {
+   "case": "dry fire EA 272, twin (crossing)",
+   "spot": "root",
+   "Ts_N": 1661.3,
+   "allowable": 460.0,
+   "MPa": 221.0,
+   "u": 0.481,
+   "margin": 2.08,
+   "converged": true,
+   "old_MPa": 249.0,
+   "old_u": 0.541,
+   "old_converged": false,
+   "MPa_mirror_side": 223.0,
+   "u_mirror_side": 0.486,
+   "old_u_0p6mm_off_edge": 0.454
+  },
+  {
+   "case": "dry fire EA 222.5, true peak (DRY-LOADS ratio)",
+   "spot": "wing",
+   "Ts_N": 2797.8,
+   "allowable": 460.0,
+   "MPa": 305.0,
+   "u": 0.664,
+   "margin": 1.51,
+   "converged": true,
+   "old_MPa": 304.0,
+   "old_u": 0.66,
+   "old_converged": true
+  },
+  {
+   "case": "dry fire EA 222.5, true peak (DRY-LOADS ratio)",
+   "spot": "root",
+   "Ts_N": 2797.8,
+   "allowable": 460.0,
+   "MPa": 373.0,
+   "u": 0.811,
+   "margin": 1.23,
+   "converged": true,
+   "old_MPa": 419.0,
+   "old_u": 0.912,
+   "old_converged": false,
+   "MPa_mirror_side": 376.0,
+   "u_mirror_side": 0.818,
+   "old_u_0p6mm_off_edge": 0.764
+  },
+  {
+   "case": "dry fire EA 272, true peak (DRY-LOADS ratio)",
+   "spot": "wing",
+   "Ts_N": 3116.9,
+   "allowable": 460.0,
+   "MPa": 340.0,
+   "u": 0.74,
+   "margin": 1.35,
+   "converged": true,
+   "old_MPa": 338.0,
+   "old_u": 0.736,
+   "old_converged": true
+  },
+  {
+   "case": "dry fire EA 272, true peak (DRY-LOADS ratio)",
+   "spot": "root",
+   "Ts_N": 3116.9,
+   "allowable": 460.0,
+   "MPa": 415.0,
+   "u": 0.903,
+   "margin": 1.11,
+   "converged": true,
+   "old_MPa": 467.0,
+   "old_u": 1.02,
+   "old_converged": false,
+   "MPa_mirror_side": 419.0,
+   "u_mirror_side": 0.911,
+   "old_u_0p6mm_off_edge": 0.851
+  }
+ ]
+}
