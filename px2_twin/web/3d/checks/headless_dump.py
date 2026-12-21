@@ -83,9 +83,26 @@ def alive(profile: str | Path) -> list[int]:
     return [p.pid for p in _procs_with(str(profile))]
 
 
+CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+
+
 def dump_dom(args: list[str], profile: str | Path, timeout: float) -> str:
     """``args`` is the full browser command line (it must contain ``--user-data-dir=<profile>``); returns stdout,
-    or what was printed before ``timeout`` if the page never finished."""
+    or what was printed before ``timeout`` if the page never finished.
+
+    12-21: Edge 159.0.4402.72 exits with code 0 after about 1 s and prints nothing for ``--dump-dom``, whatever the
+    page. When Edge prints nothing at all, the same command runs once in Chrome (same flags, its own profile); an
+    empty page that Edge or Chrome did render still prints its markup, so no failure of the page is hidden."""
+    out = _dump_once(args, profile, timeout)
+    if not out.strip() and Path(args[0]).name.lower() == "msedge.exe" and Path(CHROME).exists():
+        prof = f"{profile}_chrome"
+        print("dump_dom: Edge printed nothing; the page runs in Chrome", file=sys.stderr)
+        out = _dump_once([CHROME, *(f"--user-data-dir={prof}" if a == f"--user-data-dir={profile}" else a
+                                    for a in args[1:])], prof, timeout)
+    return out
+
+
+def _dump_once(args: list[str], profile: str | Path, timeout: float) -> str:
     assert any(a == f"--user-data-dir={profile}" for a in args), "the profile must be the one on the command line"
     with browser_lock("dump_dom"):  # BROWSER-LOCK: one browser at a time; ``timeout`` starts after it
         proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
