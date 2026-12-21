@@ -39,7 +39,7 @@ the contact outline); `selfhold.json` `grid.copy`, `tolerances_331N_mu030`.
   trigger is pulled; its load goes into the pocket's back. Model: 0.5 mm slice, plane strain (`fe_block.json`).
 - **The foot step:** below z -0.75 the cheeks now stand up to 0.2 mm ahead of the block, but only at |y| > 3.5. The roller ends
   at |y| 3.0, between sear arms that start at 3.5, so it can't reach them.
-- On both blocks the roller can touch the halves only with the sear about 1 deg past closed and the trigger pulled over 19 deg.
+- On both blocks the roller can touch the halves only with the sear 0.5 deg or more past its CAD pose (closed side) and the trigger pulled over 19 deg.
 - Tolerance draw 13 reports the string squeezed between nut and slider at cocking on both blocks: not the block's doing.
 - At the latch the load now lifts the block off its foot by 3 % of the contact force (13 N at 600 N): a friction of 0.03 on
   the back holds it, and the dowel is behind it. Hand.
