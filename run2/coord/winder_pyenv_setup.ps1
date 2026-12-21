@@ -2,8 +2,8 @@
 # Approved by the owner 12-21: Python 3.12 and numpy, scipy, pypardiso into C:\PX2work\winder_py only, downloads from
 # python.org and PyPI only, no system change, deleting the folder removes it.
 #
-# How (msi downloads, Winder stays offline):
-#   1. On msi, into an empty folder <dl>:
+# How (the run PC downloads, Winder stays offline):
+#   1. On the run PC, into an empty folder <dl>:
 #      python.org: python-3.12.10-embed-amd64.zip (the embeddable package: a plain zip, no installer, no registry,
 #        no PATH, no launcher). Check its MD5 and size against python.org's release file API
 #        (https://www.python.org/api/v2/downloads/release_file/?release=<id>: md5_sum, filesize) and pass the MD5 below.

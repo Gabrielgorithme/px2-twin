@@ -1,6 +1,6 @@
 # The packages of tools.fe.pyjob's Python on Winder (C:\PX2work\winder_py\python, Python 3.12.10 embeddable from python.org).
-# Same versions as msi's px2-twin venv. Installed offline with --require-hashes by run2/coord/winder_pyenv_setup.ps1;
-# the wheels come from PyPI (pip download on msi, hashes checked against the index). Licences: numpy, scipy BSD-3;
+# Same versions as the run PC's px2-twin venv. Installed offline with --require-hashes by run2/coord/winder_pyenv_setup.ps1;
+# the wheels come from PyPI (pip download on the run PC, hashes checked against the index). Licences: numpy, scipy BSD-3;
 # pypardiso BSD-3; mkl, intel-openmp, intel-cmplr-lib-ur, tcmlib, umf Intel Simplified Software License (no-cost,
 # redistributable) or Apache-2.0; tbb Apache-2.0.
 numpy==2.5.5 --hash=sha256:919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30
