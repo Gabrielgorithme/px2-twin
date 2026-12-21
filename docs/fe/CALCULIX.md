@@ -224,6 +224,14 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
 - Meshing failures it catches (one line, then a retry): a body left without elements, a flat element ("near (x, y, z)": a
   sliver facet of a cut twin part; add `refine=[{"at": that point, "r": 3, "h": 0.3}]`).
 - Memory: meshing stops itself past 2.8 GB (`PX2_FE_MEM_GB`); ccx memory is printed. Cache: `C:\PX2work\fe_cache\<key>`.
+- Winder's queue has two lanes (12-21): a short solve (about 5 min or less, a few GB) runs beside a long one instead
+  of waiting behind it. `fe.solve` sends the node count and whether the case is nonlinear; nothing to do in a script.
+- In-house Python FE (PARDISO station caches and the like) that peaks above about 3 GB: run it with
+  `tools/fe/pyjob.py` (`python -m tools.fe.pyjob <script> --peak-gb <GB> --in <file> --out <path> --code <dir>`).
+  It runs the committed code on Winder and brings the outputs back, checksummed, to the paths a local run writes;
+  when Winder is away or the code is uncommitted it runs here behind `tools/fe/memgate.py`, which starts a job from
+  its own peak (free commit >= 1.2 x peak + 4 GB, available RAM >= 0.5 x peak + 1 GB), not an "8 GB free" window.
+  Scripts must reach the cache through `settings()["cache"]`, never a hard-coded path.
 
 ## Winder safety (incident 12-05)
 An unescaped `"\f"` in a hand-typed Python string (`"...C:\PX2work\fe_jobs\dbg1"`) became a form feed, which cmd
