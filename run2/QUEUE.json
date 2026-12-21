@@ -21,6 +21,7 @@
   ],
   "python": "C:\\Users\\gabri\\.venvs\\px2-twin\\Scripts\\python.exe",
   "max_workers": 2,
+  "workers_live": 3,
   "omp_threads": 4,
   "task_timeout_s": 9000,
   "audit_timeout_s": 2700,
