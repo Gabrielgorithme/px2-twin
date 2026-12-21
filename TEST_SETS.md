@@ -1,0 +1,74 @@
+# Test sets (markers), why each test is where it is
+
+Written 2026-12-21 (Run 3 audit, package P-E). The lists sit beside `tests/slow_tests.txt` and the root `conftest.py`
+reads them. Moving a test back is a one-line edit of its list; no test was deleted and no threshold, wait budget or
+pinned number changed. Seconds are serial, from `run2_state/test_durations.json` (12-21).
+
+| Marker | List | What it does |
+|---|---|---|
+| `nightly` | `tests/nightly_tests.txt` | Skipped unless `PX2_RUN_NIGHTLY=1`, `-m` names nightly, or the test is named on the command line (`file::test`). The nightly full run sets `PX2_RUN_NIGHTLY=1`. |
+| `smoke_browser` | `tests/smoke_browser_tests.txt` | The browser smoke set the merge runs for branches touching the twin UI, the toy or browser paths: affected ones in list order, up to about 600 s. |
+| `load_sensitive` | `tests/load_sensitive_tests.txt` | Timing tests that fail more often on a busy PC: a failure is rerun once alone before it counts. |
+| `slow` | `tests/slow_tests.txt` | Unchanged: dropped by the merge's quick runs. |
+
+## `nightly` (7,991 s of the 21,419 s suite)
+
+- `test_perf` harness and `test_toy_perf::test_play_frame_counters`: Gabriel 2026-12-21, answer 8, "idle PC or
+  nightly only". The 1.15 limit and every other limit in `docs/handoffs/perf_baseline.json` are unchanged. Their
+  fast static tests stay in every run.
+- Phone-size duplicates of desktop self-tests (audit a02 F6): `test_twin11` viewer, shot and effort `_at_390`, and
+  `test_toy_polish::test_play_selftest[390x844]`. `test_twin11::test_polish_selftest[390x844]` stays in every run:
+  it checks the small-screen layout, which no desktop test covers.
+- Heavy tests that never turned main red in Run 3 (a02 F6): `test_va_edge` (the outline look guard, still run every
+  night), the six slow `test_trig01` convergence tests (their sub-10 s tests stay), `test_toy_trigger::test_play_trigger`,
+  the three `web/3d/test_effort` tests, `test_string_wrap_browser`.
+- To undo one: delete its line. To run them now on an idle PC: `PX2_RUN_NIGHTLY=1 python -m pytest <files>`.
+
+## `smoke_browser` (1,773 s in all; a merge takes the affected ones in this order up to about 600 s)
+
+Ranked by how often the file turned main red in Run 3 (a02 F3, `main_red.py`), then by seconds:
+`test_toy_lever::test_play_lever` (500 s, 4 reds), `test_toy_shell` first use from an empty toy cache (217 s) and
+default-unchanged-and-Play (164 s) (3 reds), `test_fe_tex_browser_selftest` (648 s, 3 reds),
+`test_twin11::test_polish_selftest[desktop]` (about 75 s), `test_viewer3d` self-test (36 s). These files hold 11 of
+the 20 browser red intervals of the run outside `test_perf`, which is left out on purpose (its reds were mostly load).
+The other nine were one each in nine files; add a file here when it turns main red twice.
+
+## `load_sensitive`
+
+From `run2_state/load_sensitive.jsonl` and a02 F7: `test_perf` harness (14 retry records), `test_toy_trigger` (6),
+`test_fe_tex` browser self-test (3), `test_toy_lever::test_play_lever` (3), `test_twin11`. One noise-level change
+came with it: `test_toy_lever` and `test_toy_latch` wait up to 600 s (was 300 s) for the page to boot into Play,
+as `test_toy_trigger`, `test_toy_loads` and `test_toy_shot` already did for the same page (12-17: 300 s was too
+short at 97 % CPU). A boot wait is harness time, not a gate; no assertion moved.
+
+## FE and perf data checks without a browser
+
+`test_fe_tex.py` gained Python tests of the FE display files (lite prefix at most 0.30 of the full bytes, the
+moving-load files' sizes and lite prefixes), over every field in `data/fe_fields`, so a data change is caught at
+every merge; the browser self-test keeps its own checks (it also tests the Range requests). `test_perf.py` gained a
+Python check that the baseline holds every limit the harness reads.
+
+## WebGL backend (`px2_twin/web/3d/checks/browser_flags.py`)
+
+`PX2_WEBGL=auto|d3d11|swiftshader` (default auto: d3d11 on the GPU when Windows lists one, else SwiftShader).
+Piloted on `test_viewer3d`, `test_perf`, `test_toy_perf`; every other browser test keeps SwiftShader. The pages pick
+lite detail and no shadows on a software renderer (`polish.js isSoftwareRenderer`), so the backend can change what
+a test exercises, and the twin's look is locked: a file moves to the helper only after the comparison below.
+
+Stage-2 comparison (idle PC, one pytest at a time, warm build cache, same commit):
+1. For each pilot test, run it twice per backend, alternating: `PX2_WEBGL=swiftshader`, `d3d11`, `swiftshader`, `d3d11`,
+   with `PX2_RUN_NIGHTLY=1` and `--durations=0`; record wall seconds and pass/fail. Pilot tests:
+   `test_viewer3d.py::test_viewer_selftest_in_headless_browser`, `test_perf.py::test_perf_harness_desktop_and_phone`,
+   `test_toy_perf.py::test_play_frame_counters`.
+2. Compare the printed result JSON (`va-perf-check`, `scratch/test_toy_perf_report.json`, the self-test block):
+   every asserted counter equal, every pass flag equal; timing ratios inside the unchanged limits on both.
+3. Keep d3d11 for a file only if it passes the same on both and is faster. Otherwise set the pilot back to
+   `PX2_WEBGL=swiftshader` for that file (one line) and record why here.
+4. Pixel-level look guards (`test_va_edge`, `test_outline_merge`, `test_fe_tex` pixel and histogram probes) stay on
+   SwiftShader until the same comparison shows their pixel numbers identical on d3d11.
+
+## Short test output for agents (`tools/pytest_terse.py`)
+
+`PX2_TEST_TERSE=1` (run2 sets it for worker sessions): one line per test file, failures with their assertion and
+first frames (`--tb=short`), long reports cut to 80 lines, captured output cut to 2,000 characters, the untrimmed
+reports in `scratch/pytest_full/<pid>.log`.

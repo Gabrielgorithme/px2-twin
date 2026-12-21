@@ -1,0 +1,8 @@
+# Load-sensitive tests (marker `load_sensitive`): they time a page or a frame and fail more often on a busy PC
+# (run2_state/load_sensitive.jsonl, audit a02 F7). A failure of one of these under load is rerun once alone before it
+# counts. Details: TEST_SETS.md.
+px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone  # 14 retry records
+px2_twin/web/3d/test_toy_trigger.py::test_play_trigger  # 6
+px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest  # 3
+px2_twin/web/3d/test_toy_lever.py::test_play_lever  # 3
+px2_twin/web/3d/test_twin11.py  # named in a02 F7 (browser self-tests)

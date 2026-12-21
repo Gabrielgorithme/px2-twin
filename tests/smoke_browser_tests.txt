@@ -1,0 +1,9 @@
+# Browser smoke set (marker `smoke_browser`), in rank order: the merge runs the affected ones for branches that touch
+# the twin UI, the toy or browser paths, taking them in this order while the total stays under about 600 s.
+# Rank = Run 3 main-red intervals of the file (audit a02 F3, main_red.py), then seconds. Details: TEST_SETS.md.
+px2_twin/web/3d/test_toy_lever.py::test_play_lever  # 500 s, file red 4x
+px2_twin/web/3d/test_toy_shell.py::test_play_first_use_from_empty_toy_cache  # 217 s, file red 3x
+px2_twin/web/3d/test_toy_shell.py::test_default_unchanged_and_play_mode  # 164 s, file red 3x
+px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest  # 648 s, file red 3x
+px2_twin/web/3d/test_twin11.py::test_polish_selftest[desktop]  # about 75 s, file red 1x
+px2_twin/web/3d/test_viewer3d.py::test_viewer_selftest_in_headless_browser  # 36 s own (plus the session server warm-up)

@@ -1,0 +1,24 @@
+# Nightly-only tests (marker `nightly`): skipped in every run unless PX2_RUN_NIGHTLY=1, `-m` names nightly, or the
+# test is named on the command line as file::test. The nightly full run (and an idle PC) runs them all.
+# Why each line is here, the date and how to undo: TEST_SETS.md (repo root). Seconds: run2_state/test_durations.json.
+# -- Gabriel 2026-12-21 (answer 8): perf ratio tests on an idle PC or nightly only; the 1.15 limit is unchanged
+px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone  # 1812 s
+px2_twin/web/3d/test_toy_perf.py::test_play_frame_counters  # 1365 s
+# -- phone-size duplicates of desktop self-tests (audit a02 F6); the small-screen polish check stays in every run
+px2_twin/web/3d/test_twin11.py::test_viewer_selftest_at_390  # 227 s
+px2_twin/web/3d/test_twin11.py::test_shot_selftest_at_390  # 96 s
+px2_twin/web/3d/test_twin11.py::test_effort_selftest_at_390  # 32 s (911 s in quick runs)
+px2_twin/web/3d/test_toy_polish.py::test_play_selftest[390x844]  # about 396 s (half of 792 s)
+# -- heavy files that never failed on main in Run 3 (audit a02 F6); their sub-10 s tests stay in every run
+px2_twin/web/3d/ws_v/a/test_va_edge.py::test_outlines_tell_same_colour_parts_apart  # 858 s
+px2_twin/sims/latch_contact/test_trig01.py::test_break_and_latch_are_step_independent  # 420 s
+px2_twin/sims/latch_contact/test_trig01.py::test_break_is_independent_of_the_hold_lattice  # 169 s
+px2_twin/sims/latch_contact/test_trig01.py::test_more_friction_never_breaks_earlier  # 114 s
+px2_twin/sims/latch_contact/test_trig01.py::test_held_on_the_flat_at_low_friction  # 67 s
+px2_twin/sims/latch_contact/test_trig01.py::test_frictionless_finger_torque_matches_virtual_work  # 36 s
+px2_twin/sims/latch_contact/test_trig01.py::test_pull_statics_conserve_energy_with_friction  # 25 s
+px2_twin/web/3d/test_toy_trigger.py::test_play_trigger  # 829 s
+px2_twin/web/3d/test_effort.py::test_effort_selftest_p2_pick  # 175 s
+px2_twin/web/3d/test_effort.py::test_effort_selftest_p2_pick_strbal  # 259 s
+px2_twin/web/3d/test_effort.py::test_sample_rows_are_the_effort_rows_on_the_sample_loads  # 352 s
+px2_twin/web/3d/test_string_wrap.py::test_string_wrap_browser  # 760 s
