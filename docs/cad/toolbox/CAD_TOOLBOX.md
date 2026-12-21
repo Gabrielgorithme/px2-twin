@@ -9,8 +9,10 @@ The helpers live in GG-SolidWorks-MCP `sw2025/cad_tools.py` (branch `cad-toolbox
 ```python
 # 0. before anything: SolidWorks answers, no dialog waiting, few windows open
 print(dialogs(), open_windows())          # dialogs() must be [] ; keep windows <= 5
-# 1. backup (once, before the first edit), never over an existing zip
-print(backup_zip(r"C:\Users\gabri\OneDrive\PX2", r"C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-0X_<TASK>_run2.zip"))
+# 1. backup: already made. The orchestrator zips the CAD before it starts a needs_sw task (one zip per CAD state,
+#    run2/coord/cad_backup.py) and gives its path as CAD_BACKUP in your prompt: put that path in your result block.
+#    Do not zip again. Only a task run by hand with no CAD_BACKUP path makes its own, never over an existing zip:
+#    print(backup_zip(r"C:\Users\gabri\OneDrive\PX2", r"C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_<date>_<TASK>_hand.zip"))
 # 2. before the edit, per part you will touch (keep them in `state`)
 d = open_doc(path)                        # or: with opened(path) as d:
 state["inv0"] = inventory(d)              # features, fillet edge counts, radii, volume
@@ -51,7 +53,7 @@ Rules this recipe enforces:
 | `rebuild(d)` | `print(rebuild(d))` | Force-rebuilds inside `quiet()` and returns `whats_wrong(d)` |
 | `dim_input_off()` | `with dim_input_off(): ...AddDimension2(...)` | `quiet()` already includes it |
 | `copy_to_scratch(paths, dest, prefix="scr_")` | `copy_to_scratch([live], r"C:\PX2work\cad_scratch")` | Copies are renamed (same-title rule) and made writable. Mirror / derived copies still reference the live parent |
-| `backup_zip(src, zip)` | see recipe | Skips `~$` lock files (two audits flagged them) and **refuses to overwrite** (CAD-A2 overwrote its zip twice). Use `_roundN` names |
+| `backup_zip(src, zip)` | see recipe (hand-run tasks only: the orchestrator already zipped a run task's CAD) | Skips `~$` lock files (two audits flagged them) and **refuses to overwrite** (CAD-A2 overwrote its zip twice). Use `_roundN` names |
 | `save_verified(d)` | `print(save_verified(d))` | Checks the file's mtime changed and that nothing is left dirty |
 | `timed_log(label)` | `with timed_log("cut slot"): ...` | Prints and logs the block's duration |
 
