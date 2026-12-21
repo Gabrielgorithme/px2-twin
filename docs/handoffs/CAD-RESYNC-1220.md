@@ -2,6 +2,13 @@
 
 ## Plain summary
 
+**First, as the spec's coordinator note asks: the sear-spring coil to trigger sweep is still under 0.2 mm.**
+- Seated on pin D (SEAR-CAD's spring model): **0.1725 mm against the 0.2 mm rule** (simulated 2D, today's files; same
+  as SEAR-MARGIN's 0.172). As drawn (the coil centred on the pin): 0.758 mm (measured on the 12-21 mesh).
+- The coil's real y extent (-0.53..5.08 mm, where SEAR-BACKER put it) lies wholly inside the trigger's (-5.25..5.25),
+  so the in-plane distance is the real one. The 0.3 mm axial move does not help.
+- `docs/cad/CAD-RESYNC-1220/coil_sweep.py` / `.json`. The coordinator decides or asks Gabriel. No CAD change here.
+
 **Session 1 done (continue): the twin now draws today's CAD, and every derived file but the guard reference is current.**
 
 - **CAD read, read-only** (12-21, record `data/cad_sync/pending/2026-12-21_resync1220.json`). Rebuild OK, What's Wrong
