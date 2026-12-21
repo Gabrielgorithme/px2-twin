@@ -10,6 +10,8 @@ Rules ledger #28 (12-21): the dry-fire rule was judged at a cord stiffness the b
 - Other parts: `docs/margin_sweep/REPORT.md`, `docs/as_size/hand_checks.json`, `docs/handoffs/{DRY-FIX,FE-RISER,FE-CAM,BOW-PAPER}.md`. RearLimbHolder and limb retainers are 6061-T6 (276 MPa).
 - M4 riser screws (TENSIONER-RESOLVE): they slip at the true peak for every grade (2348 N against 1352 N friction for 12.9), then shear margin 2.37 / 2.03 / 1.38 for 12.9 / 10.9 / 8.8 (assumed).
 
+- Cam, normal 190 gr shot (ALLOWABLE-7075, 338 MPa fatigue): the cam in his CAD is at u 0.955 (Ts 1348.7 N) or 0.994 (1404.3 N), over the 0.85 target and close to the limit. Settle which load is right at limb E 37 and give the one number, with where it peaks (`docs/cam_floor/`). If it stays over 0.85, say in the same card what geometry could bring it down and by how much.
+
 ## Lock lines
 `run2/lock/2_build.md` (search "Dry fire", "Riser"); `run2/lock/4_carriage.md` if a carriage part appears.
 
