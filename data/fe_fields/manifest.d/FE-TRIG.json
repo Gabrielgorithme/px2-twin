@@ -98,7 +98,9 @@
     },
     "valid_u_max": 1.0,
     "note": "Linear elastic 7075-T6 sear; scales with N_ns_N while N_st_N/N_ns_N stays within 15% of the reference ratio (mu=0.30)."
-   }
+   },
+   "peak_to_nearest_vertex": true,
+   "peak_projection_note": "Converged roller-axle bore peak (275.0 MPa, SEAR-EDGE stage C, -0.04 % from h 0.1 to 0.05) lies 0.515 mm from the nearest vertex of the twin's Sear GLB (3682 vertices; FE element 0.065 mm at the peak); vertex sampling read 238.4 MPa (-13.3 %). main's opt-in peak_to_nearest_vertex (FE-CAM) carries the FE peak onto that nearest vertex (conservative, check.peak_projected_to_vertex). CAD-RESYNC-1220."
   },
   {
    "part": "TriggerLeft#1",

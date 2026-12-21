@@ -43,6 +43,16 @@ def main() -> dict:
                    "docs/fe/inputs/Sear_2026-12-21.step), CalculiX C3D10 via tools/fe on Winder, three densities, every "
                    "one of FE-SEAR-1219's 22 spots converged (largest h 0.1 -> 0.05 change 1.20 %); re-registered by "
                    "CAD-RESYNC-1220 (old key f059a61ad6cdfcdf, FE-SEAR-1219 sharp 12-20 Sear)")
+    # the converged roller-axle bore peak (275.0 MPa, -0.04 % B -> C) lies 0.515 mm from the nearest vertex of the
+    # twin's coarse Sear GLB (3682 vertices; FE element at the peak 0.065 mm): plain vertex sampling read 238.4 MPa
+    # (-13.3 %, check 1 failed). main's conservative opt-in (FE-CAM; the trigger halves in this file use it) carries the
+    # FE peak onto that one vertex, never lowering a value, recorded in check.peak_projected_to_vertex.
+    e["peak_to_nearest_vertex"] = True
+    e["peak_projection_note"] = (
+        "Converged roller-axle bore peak (275.0 MPa, SEAR-EDGE stage C, -0.04 % from h 0.1 to 0.05) lies 0.515 mm "
+        "from the nearest vertex of the twin's Sear GLB (3682 vertices; FE element 0.065 mm at the peak); vertex "
+        "sampling read 238.4 MPa (-13.3 %). main's opt-in peak_to_nearest_vertex (FE-CAM) carries the FE peak onto "
+        "that nearest vertex (conservative, check.peak_projected_to_vertex). CAD-RESYNC-1220.")
     MAN.write_text(json.dumps(man, indent=1, ensure_ascii=True) + "\n", encoding="utf-8", newline="\n")
     out = {"old_fe_key": OLD, "fe_key": NEW, "not_converged_removed": n_nc, "peak_vm_MPa": round(c["peak_vm_MPa"], 1)}
     print(json.dumps(out))
