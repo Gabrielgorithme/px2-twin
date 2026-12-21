@@ -60,7 +60,7 @@ try:
            "wrapup": "Wrap-up" in first, "own_note": "Its own note:" in prompt, "rework_resume": first.startswith("Rework"), "passed_note": "Already passed on this commit" in prompt,
            "settings": "--settings" in a, "cache_ttl": os.environ.get("CLAUDE_CODE_PROMPT_CACHE_TTL", ""),
            "hook_role": os.environ.get("PX2_HOOK_ROLE", ""),
-           "winder_lane": "Winder's, read-only" in prompt, "read_only": "for reading only" in prompt,
+           "winder_lane": "Winder's, read-only" in prompt, "stop_line": "Stop line: u" in prompt, "read_only": "for reading only" in prompt,
            "effort": a[len(a) - a[::-1].index("--effort")] if "--effort" in a else ""}
     with open(log, "a") as lf:
         lf.write(json.dumps(rec) + "\n")
@@ -101,7 +101,7 @@ if role == "builder":
     else:
         blk = {"status": step.get("status", "ready"), "summary": "x", "reason": step.get("reason"), "decision_card": step.get("card"), "ideas": [],
                "established": step.get("established", []), "superseded": step.get("superseded", []), "next": step.get("next"),
-               "picture": step.get("picture")}
+               "picture": step.get("picture"), "worst_u": step.get("worst_u")}
         text = "done\n```run2_result\n" + json.dumps(blk) + "\n```"
 else:
     v = step.get("verdict", "PASS")
@@ -3390,6 +3390,25 @@ def T110_green_says_what_is_not_covered_and_a_heavy_pause_is_logged_once():
                          "full_bg": {"todo": ["tests/test_c.py"], "started": "x", "sha0": "def4567890"}}, False)
     md = open(os.path.join(r2.STATE, "STATUS.md"), encoding="utf-8").read()
     assert "**Main:** green on the quick tests; slow tests pending since def4567890 (1 files)" in md, md[:600]
+
+@test
+def T111_a_task_with_a_stop_line_parks_above_it_instead_of_going_to_audit():
+    # Pilot 12-21: TENSIONER-RESOLVE's spec said park above u 0.85; it ended ready with a row at 0.85-1.02 and no
+    # card reached the coordinator. Now QUEUE.json stop_above_u + the block's worst_u park it with a card.
+    plan = {"A.builder": [W("a.txt") | {"worst_u": 1.02}], "B.builder": [W("b.txt") | {"worst_u": 0.76}],
+            "C.builder": [W("c.txt")], "D.builder": [W("d.txt")]}
+    c = Ctx("t111", [task("A", stop_above_u=0.85), task("B", stop_above_u=0.85), task("C", stop_above_u=0.85), task("D")], plan)
+    c.run("run", "--workers", "2", "--skip-preflight")
+    assert c.st() == {"A": "needs_human", "B": "done", "C": "needs_human", "D": "done"}, c.st()
+    s = c.state()
+    assert "worst u 1.02, above the task's stop line u 0.85" in s["A"]["decision_card"]["question"], s["A"]
+    assert "no number in worst_u" in s["C"]["decision_card"]["question"], s["C"]
+    assert s["A"]["park_from"] == "needs_audit" and not c.calls("A", "auditor"), "it went on to the audit"
+    assert all(x["stop_line"] for x in c.calls("A", "builder")) and not any(x["stop_line"] for x in c.calls("D", "builder"))
+    r2, _ = fast_unit("t111_u")
+    errs = r2.check_schedule_fields({"id": "X", "stop_above_u": "0.85"})
+    assert errs and "stop_above_u" in errs[0], errs
+    assert not r2.check_schedule_fields({"id": "X", "stop_above_u": 0.85})
 
 @test
 def TPD_the_build_cache_pruner_keeps_or_drops_a_build_key_with_all_its_files():

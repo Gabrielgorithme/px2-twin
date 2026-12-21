@@ -4,7 +4,7 @@
 
 Checks (open tasks only unless --all; "open" = not done in run2_state/state.json; done tasks are never reported):
   * errors: what run2.py itself refuses (validate_queue: fields, deps, cycles, priority, needs_sw, mem_class, est_h,
-    tests_new, test_budget_min, dep_reason);
+    tests_new, test_budget_min, stop_above_u, dep_reason);
   * error tests_missing: a path in `tests` (the part before "::"; options like --deselect skipped) that does not exist
     in the repository `--root` (default: the one this file is in) and is not listed in the task's `tests_new` (test
     files the task or one of its deps will create). run2.py parks such a task at dispatch too;

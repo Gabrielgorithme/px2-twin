@@ -303,7 +303,8 @@ def check_schedule_fields(t: dict) -> list[str]:
     """The optional scheduling fields of one task (run2/README.md "QUEUE.json"), with their errors: priority (hours of
     critical path behind it, a number >= 0), needs_sw (none / read / edit, or the older false / true; "none" and
     "edit" are turned into false / true here, so the rest of run2 reads one form), mem_class (one of MEM_CLASSES),
-    test_budget_min (minutes of pytest a session may spend, a number > 0), dep_reason ({dep id: why}), est_h
+    test_budget_min (minutes of pytest a session may spend, a number > 0), stop_above_u (the spec's stop line: a
+    utilisation > 0; the builder reports its worst u and the run parks above it), dep_reason ({dep id: why}), est_h
     (agent-hours expected, >= 0: gives the critical-path hours when priority is not set), tests_new (test files the
     task or one of its deps creates: missing_tests does not ask for them in main)."""
     tid, errs = t.get("id", "?"), []
@@ -327,6 +328,9 @@ def check_schedule_fields(t: dict) -> list[str]:
     b = t.get("test_budget_min", 1)
     if isinstance(b, bool) or not isinstance(b, (int, float)) or b <= 0:
         errs.append(f"{tid}: test_budget_min must be a number of minutes > 0, not {b!r}")
+    su = t.get("stop_above_u", 1)
+    if isinstance(su, bool) or not isinstance(su, (int, float)) or su <= 0:
+        errs.append(f"{tid}: stop_above_u must be a utilisation > 0 (e.g. 0.85), not {su!r}")
     dr = t.get("dep_reason", {})
     if not isinstance(dr, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in dr.items()):
         errs.append(f"{tid}: dep_reason must be an object {{dep id: why}}, not {dr!r}")
@@ -1188,6 +1192,32 @@ def park(st: dict, tid: str, question: str, detail: str = "", options: list[str]
 def for_gabriel(ts: dict) -> bool:
     """A parked task whose card the coordinator has escalated to Gabriel."""
     return ts.get("status") == "needs_human" and (ts.get("decision_card") or {}).get("for") == "gabriel"
+
+
+def stop_line_note(task: dict) -> str:
+    """The builder prompt's lines for a task with a stop line (QUEUE.json `stop_above_u`), else ""."""
+    if task.get("stop_above_u") is None:
+        return ""
+    u = task["stop_above_u"]
+    return (f"\n**Stop line: u {u:g}.** Add `\"worst_u\": <number>` to this block: the highest utilisation you report "
+            f"anywhere in this task, the top of a range when you give one (1.02 for \"0.85-1.02\"), singular spots "
+            f"included. Above {u:g}, or without `worst_u`, the run does not send the task to audit: it parks it for the "
+            "coordinator, so put the card's `\"picture\"` (docs/cards/...) next to `worst_u` and say in the summary "
+            "which row it is and why.\n")
+
+
+def stop_line_breach(task: dict, res: dict) -> str:
+    """Why a task with a stop line (`stop_above_u`) must park instead of going to audit, or "" when it may go on.
+    Pilot 12-21: TENSIONER-RESOLVE's spec said park above u 0.85; it ended ready with a row at 0.85-1.02."""
+    lim = task.get("stop_above_u")
+    if lim is None:
+        return ""
+    raw = res.get("worst_u")
+    try:
+        u = float(raw)
+    except (TypeError, ValueError):
+        return f"its result block has no number in worst_u ({raw!r}), and the task stops above u {lim:g}"
+    return f"it reports worst u {u:g}, above the task's stop line u {lim:g}" if u > float(lim) else ""
 
 
 def card_picture(card: dict, wt: str, tid: str, src: dict | None = None) -> dict:
@@ -5038,7 +5068,8 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
                            START=started.strftime("%H:%M"), BUDGET_MIN=budget_s // 60,
                            BUDGET_END=(started + dt.timedelta(seconds=budget_s)).strftime("%H:%M"),
                            CEILING_MIN=ceiling_s // 60, STALL_MIN=(stall_s // 60) or "-",
-                           LOCK_LINES=lock_lines(task, wt), TEST_BUDGET_MIN=test_budget_min(settings, task)) + sw_lane_note(task, ts)
+                           LOCK_LINES=lock_lines(task, wt), TEST_BUDGET_MIN=test_budget_min(settings, task),
+                           STOP_LINE=stop_line_note(task)) + sw_lane_note(task, ts)
     model = pick_model(settings, task, "builder", ts["attempts"] == 1 and not ts["rework_notes"])
     hk = {"role": "builder", "tests": task["tests"], "wt": wt, "budget_min": test_budget_min(settings, task)}
     kind = ""
@@ -5172,6 +5203,16 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
         if task["tier"] == 1:       # no auditor will see them: the coordinator does
             for fl in flags:
                 follow_up(tid, f"test guard (Tier 1, not audited): {fl}", "test guard")
+    stop = stop_line_breach(task, res)
+    if stop:        # the spec's stop line: a card for the coordinator, not the audit (unblock sends it on to the audit)
+        say(f"{tid}: parked at its stop line: {stop}")
+        update_task(st, tid, pre_audit_fails=0, continues=0, rework_notes="", summary=summary, facts=facts, guard_flags=flags)
+        card = {"question": f"{tid}: {stop}. Its spec says to stop there.",
+                "options": [f'Accept it: run2.py unblock {tid} --note "why" (it goes on to the audit)',
+                            f'More work first: run2.py reopen {tid} --note "what"',
+                            f'Ask Gabriel: run2.py escalate {tid} --note "..." --picture <png>'],
+                "recommendation": summary[-900:] or text[-600:]}
+        return park(st, tid, "", card=card_picture(card, wt, tid, res), park_from="needs_audit")
     update_task(st, tid, status="merge_queue" if task["tier"] == 1 else "needs_audit", audited=(task["tier"] == 1),
                 pre_audit_fails=0, continues=0, rework_notes="", summary=summary, facts=facts, guard_flags=flags)
     if task["tier"] == 2:

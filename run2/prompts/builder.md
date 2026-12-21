@@ -61,7 +61,7 @@ A rework can come back to you in this same session, as a message that starts "Re
 }
 ```
 `status` is `"ready"`, `"continue"` (with `"next"`: what is left and where your notes are), `"needs_human"` or `"not_needed"` (with `"reason"`). `"established"`: at most three facts this task settles for later tasks, each with value, unit, label and the file that holds it; `"superseded"`: at most three earlier numbers it replaces. The auditor checks both; leave them empty rather than pad them. For `"needs_human"`, `"decision_card"` is `{"plain": "...", "question": "...", "options": ["(a) ...", "(b) ..."], "recommendation": "...", "picture": "docs/cards/{TASK_ID}_<short>.png", "picture_missing": null}`. `"plain"` is for Gabriel, a smart non-specialist: the problem in two sentences without jargon, each option as what physically changes on the crossbow, your recommendation in one sentence. For `"not_needed"`, put `"picture"` next to `"reason"`.
-
+{STOP_LINE}
 ## Your task: {TASK_ID} (Tier {TIER})
 - Branch `run2/{TASK_ID}`, worktree `{WORKTREE}` (your current directory). Python: `{PYTHON}`.
 - **Title:** {TITLE}
