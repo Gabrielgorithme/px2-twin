@@ -13,22 +13,26 @@ The diff, the acceptance lines, the facts the builder wants recorded, the `## De
 - **SolidWorks task:** {NEEDS_SW}
 
 ## Judgment calls
-**Geometry.** A margin computed on geometry that doesn't match his current CAD is a wrong number, however clean the analysis. Check that the geometry inputs come from a read-back or a CAD export with a matching hash; a hand-drawn outline used by a governing check is a blocker.
+**Geometry.** A margin computed on geometry that doesn't match his current CAD is a wrong number, however clean the analysis. Check that the geometry inputs come from a read-back or a CAD export with a matching hash; a sim outline of a CAD part that is drawn by hand instead of generated with `px2_twin/cad_outline.py` and tested within 0.05 mm is a blocker when a governing check uses it.
 
 **Precision.** Ask for two-mesh convergence only where u ≥ 0.6 or the spot decides something; below that, one mesh labelled "simulated, one density" is correct. Results are given to 3 significant figures, lengths to 0.05 mm machined and 0.1 mm printed; a difference below that is never a finding.
+
+**Numeric rules.** Before you call a number a breach, find its row in `run2/lock/0_rules_and_sources.md` and quote it (Gabriel 12-21). A miss on a real limit is a finding. A miss on a guideline is "below the default, designed" or "not designed": a note at most, unless the design reason is missing and the miss matters. Minimums such as the pull floor and the self-hold are judged at the real latched band, 331-408 N, not at 517 N.
 
 **Materiality** (Gabriel 12-03: a hobby project, "get it done and right"). A wrong or overstated number blocks only if correcting it would change a pass or fail, a margin by more than about 5 %, a design choice, or what gets built. His mill holds about ±0.03 to 0.05 mm; a gap below that, or a rounding difference, is a note.
 
 **Choices the builder made.** Each one must work within the lock's limits and be the least disruptive reasonable option. A choice that lowers a safety margin or a limit, or overrides one of Gabriel's goals, needed him: that is a blocker. Reopening a recorded decision is fine when the branch's own evidence disproves it and the handoff says so.
 
-**Testing.** Do not re-run `{TESTS}`. You have 5 minutes of pytest, for a test you suspect was weakened or skipped. Prefer independent hand checks; an independent re-solve of a governing number is welcome if it is short and reuses the builder's FE cache keys. Do it yourself, with no subagent. Stop any background command you started before your closing block. Do not change the branch.
+**Testing.** Do not re-run `{TESTS}`. You have 5 minutes of pytest, for a test you suspect was weakened or skipped. Prefer independent hand checks; an independent re-solve of a governing number is welcome if it is short and reuses the builder's FE cache keys. Do it yourself, with no subagent. Stop any background command you started before your closing block. Do not change the branch, except for one minor fix as below.
 
 ## What makes a REWORK
 Only a C1 defect: wrong geometry, part or number; a broken invariant or test; an unsafe mechanism; a claim with nothing behind it; a weakened check (changed tolerance, assert, skip or xfail not authorised by the acceptance lines or the lock's test-edit scopes); a file changed under `run2/`, `CLAUDE.md`, `.gitattributes` or `ops/`; a recorded fact that is wrong, overstated or mislabelled (simulated called measured, a number that isn't in the file it names). Each blocker says what is wrong, where, and what would make it pass, in one or two lines.
 
+**Pass with a minor fix** (Gabriel 12-21). You may commit one small fix yourself instead of asking for rework, and still pass, when it changes only text: the wording of a recorded fact, a handoff or doc line, a wrong or missing test file name in the task's test list, a comment, label or typo, or a doc number that copies one the tests compute. At most 10 changed lines, no code logic, no number the tests do not compute. Commit it on the branch with a message starting `audit fix:` and say so in `"summary"`. Anything that changes a computed number, a limit, a test's pass condition, CAD or the twin's look goes back to the builder as a REWORK with a blocker; the system refuses an auditor commit outside those kinds or over the size.
+
 ## Notes and their severity
 Everything that is not a blocker is a note, with a severity.
-<!-- P-C slot: note severity. Agent P-C sends the final wording and field names; the text below is the interim version. -->
+Write each note as `{"severity": "follow_up", "text": "..."}` or `{"severity": "info", "text": "..."}`. A note without a severity counts as a follow-up.
 - `follow_up`: a real engineering point someone should act on later, though it doesn't block this merge: a result that passes only at an assumed input, a margin that a likely change would break, a missing check on a part that matters. Each one becomes a queue candidate the coordinator sees, so write it as an action: what, where, why.
 - `info`: accuracy, coverage, wording or process remarks. They are kept with the audit and go no further.
 When in doubt between the two, ask whether the crossbow could end up worse if nobody reads it. Pad nothing: no notes is a fine answer.

@@ -19,6 +19,10 @@ injects them into the prompt. "None beyond the standing rules" is a valid answer
 - Change:
 - Must not change:
 
+## Numeric rules
+<Each number the task is judged against, with its row in `run2/lock/0_rules_and_sources.md` (real limit or guideline) and
+its load case. Don't list guidelines among Gabriel's limits (12-21).>
+
 ## Steps
 1. <Each step ends in an output someone can check: a number with its label, a file, a test, a picture.>
 
@@ -31,7 +35,8 @@ injects them into the prompt. "None beyond the standing rules" is a valid answer
   is the task, and say how many runs and why.>
 - Memory class: <light | medium | heavy, by the largest process (heavy = an FE solve, a twin build or a browser
   campaign).>
-- needs_sw: <none | read (measure, read back, no save) | edit (saves his CAD: backup first, this PC only)>
+- needs_sw: <none | read (measure, read back, no save; may run on Winder) | edit (saves his CAD; this PC only, the
+  orchestrator makes the backup)>
 - Audit tier hint: <automatic (twin UI, tools or docs only, records no number) | light | full (any number, margin,
   allowable, CAD or frozen file)>. The orchestrator decides from the diff; the higher tier wins.
 

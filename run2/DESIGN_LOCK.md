@@ -1,13 +1,13 @@
 # PX2 design lock: the standing rules
 
-The rules every task follows, short on purpose. The history (each decision in Gabriel's words, with date, parts and numbers) is the decision log in `run2/lock/`: search it, don't read it whole (`git grep -n -i "MidPlateV2" run2/lock`, or a date like `12-19`). Your prompt carries the log lines your task needs. A newer dated line beats an older one; if unclear, ask the coordinator. "DESIGN_LOCK section N" elsewhere means `run2/lock/N_*.md`; sections 0 and 1 are this file, with their full text in `run2/lock/1_core.md`.
+The rules every task follows. Numeric rules with their source and kind: `run2/lock/0_rules_and_sources.md`. The history (his decisions, dated) is the log in `run2/lock/`: search it (`git grep -n -i "MidPlateV2" run2/lock`, or `12-19`), don't read it whole. A newer dated line wins. "DESIGN_LOCK section N" means `run2/lock/N_*.md`; sections 0 and 1 are this file (full text: `lock/1_core.md`).
 
 ## Gabriel's two rules (12-13)
-"my rules are : scientifically honest, looks like I want [it to]. You can take care of formalizing them, but those formalized rules shouldn't override mine later".
-1. **Scientifically honest.** Every number is labelled `assumed`, `simulated` or `measured` ("validated" only for a physical test) and says how sure it is. A failing or unconverged result is reported as it is.
-2. **Looks like he wants it to.** The twin's look is locked at git tag `twin-look-2026-12-09`. A visual change ships as an option that is off by default. Caveats are a quiet marker that explains itself on click (12-13). Speed work leaves the picture unchanged.
+"my rules are : scientifically honest, looks like I want [it to] ... those formalized rules shouldn't override mine later".
+1. **Scientifically honest.** Every number is labelled `assumed`, `simulated` or `measured` ("validated" only for a physical test), with how sure it is. Failures are reported as they are.
+2. **Looks like he wants it to.** The twin's look is locked at git tag `twin-look-2026-12-09`. A visual change ships as an option, off by default; speed work changes nothing visible. Caveats are a quiet marker explained on click (12-13).
 
-Everything below formalizes these two. When a formal rule works against either, or against something he asks for directly, bring him the conflict in plain words: the formal rule does not win by default.
+Everything below formalizes these two. When a formal rule works against either, or against something he asks for, bring him the conflict in plain words: the formal rule does not win by default.
 
 ## How choices get made (12-03, 12-18)
 - Goal: a 3D twin with correct simulations, parts optimised and ready to make.
@@ -16,30 +16,32 @@ Everything below formalizes these two. When a formal rule works against either, 
 
 ## Design target and limits
 - **Design target u ≤ 0.85, static and fatigue, against sourced allowables (Gabriel 12-21). The cam keeps its margin ≥ 1.3. u < 1 stays the tests' fail line.**
-- **A short margin is fixed with geometry first** (shape, thickness, fillet, contact area), within his machining and the room (Gabriel 12-19: "Geometry must be optimized against manufacturing limits ... and room limits"). A narrower material or bench window only if geometry can't, and then ask him. This replaced the 12-08 "no resize during Run 3" line (retired by Gabriel 12-21).
-- Hard limits, lowered only by him: limb strain 0.77 % at full draw (the cocking peak is reported, not failed, up to 0.81 %); peak string force at the nut ≤ 600 N at the design case (517 N nominal); hand force ≤ 120 N at the ArmSpacer grip; more than 11 J at the bolt; metal fatigue at 25 000 cycles (5 000 shots × 5); one accidental dry fire with no yield and no fracture.
-- Design case: limb E 37 GPa (35 nominal), 190 gr bolt with vanes (250 and about 400 gr beside it when the task depends on the bolt).
+- **A short margin is fixed with geometry first** (shape, thickness, fillet, contact area), within his machining and the room (Gabriel 12-19). A narrower material or bench window only if geometry can't, and then ask him. This replaced the 12-08 "no resize during Run 3" line (retired by Gabriel 12-21).
+- Real limits, lowered only by him: limb strain 0.77 % at full draw (cocking peak reported, up to 0.81 %); string force at the nut ≤ 600 N at the design case (strength case; 517 / 600 N are the 11-29 target build's, the bow latches 331-408 N, where minimums such as the pull floor are judged); hand force ≤ 120 N at the ArmSpacer grip; more than 11 J at the bolt; metal fatigue at 25 000 cycles (5 000 shots × 5); one accidental dry fire with no yield and no fracture.
+- Design case: limb E 37 GPa (35 nominal), 190 gr bolt with vanes (250 and about 400 gr beside it when the bolt matters).
+- **Before reporting a breach of a numeric rule** (Gabriel 12-21), trace its source, real limit or guideline, and quote its row in `0_rules_and_sources.md`. A guideline miss is never a breach.
 
 ## Precision (Gabriel 12-21)
-Two-mesh convergence only where u ≥ 0.6 or the spot decides something. Below that, one mesh, labelled "simulated, one density". Results to 3 significant figures. Lengths to 0.05 mm on machined parts, 0.1 mm on printed parts and garage work. A difference below that is not a finding and not a question.
+Two-mesh convergence only where u ≥ 0.6 or the spot decides something. Below that, one mesh, labelled "simulated, one density". Two densities within 5 % are converged (tighter only where u > 0.9). Results to 3 significant figures. Lengths to 0.05 mm on machined parts, 0.1 mm on printed parts and garage work. A difference below that is not a finding and not a question.
 
 ## Frozen and protected
 - The trigger nut `NutV2` is frozen as ordered (12-04, SHA-256 9614f194...): nothing changes its geometry, material or bore. A misfit is fixed on the other parts.
 - Frozen files: `frozen_*`, `cad_baseline`, `2026-11-29_baseline.json`, `OneDrive\PX2\Handoff_2026-11-29`. New values go in new presets.
-- Frame B everywhere (mm, N, MPa, deg), converted only through `px2_twin/core/frames.py`.
+- Frame B (mm, N, MPa, deg) everywhere, via `px2_twin/core/frames.py`.
 - Never delete: superseded files go to `_archive/`. `ops/` is read-only. The repo is public.
 
 ## CAD and hardware
-- **CAD read-back first (12-18):** geometry used in a study, review or question about a margin is first confirmed against his current CAD. Sim outlines are built from a CAD export.
-- Approved CAD edits are applied by a worker through SolidWorks, backup first (12-20: "If there's no reason have a worker do it"). How-to rules: `run2/lock/6_solidworks.md`.
+- **CAD read-back first (12-18):** geometry for a study, review or margin question is first confirmed against his current CAD.
+- **A sim outline of a CAD part is generated from the CAD export with `px2_twin/cad_outline.py` and tested within 0.05 mm, never drawn by hand** (12-21: TRIG-INSERT's was 0.8 mm off).
+- Approved CAD edits are applied by a worker through SolidWorks, never left as steps for him (12-20: "If there's no reason have a worker do it"). How-to: `run2/lock/6_solidworks.md`.
 - His shop: corner-radius end mills r 0.2, 0.5, 0.75 and the T-cutter, 3-axis; internal corners ≥ R1.1 (R0.6 minimum); plates milled flat in one set-up unless the log names an exception. No anodizing (12-18).
-- Bought parts are stock (Amazon.fr, AliExpress, a French site, a European site; no Amazon.de), nothing made to order, no turning or hardening steel; hardened parts get garage work only, about ±0.1 mm. Screws are listed, not optimised (12-14).
+- Bought parts are stock (Amazon.fr, AliExpress, a French or European site; no Amazon.de), nothing made to order, no turning or hardening steel; hardened parts get garage work only, about ±0.1 mm. Screws are listed, not optimised (12-14).
 
 ## Tests: who may change what
 - Never lower a threshold, redefine a check or edit a test to make it pass.
-- The coordinator approves, a worker proposes: housekeeping (which files a check reads, paths, names; 12-12); pinned numbers regenerated by the test's own path after a change he approved, shown old vs new in the handoff (12-13 "Yes, if shown"; 12-21); noise-level tolerances and obsolete tests (12-20 "if tests become obsolete tweak them"); temporary exemptions that change nothing final, with a queued task to remove them (12-16).
-- His: limits, allowables, margins and budgets; weakening or removing a check; accepting a failed check; a pin change the design change doesn't explain. Scopes in full: `run2/lock/5_test_edits.md`.
+- The coordinator's (a worker proposes): housekeeping such as which files a check reads (12-12); pins regenerated by the test's own path after a change he approved, shown old vs new (12-13 "Yes, if shown"; 12-21); noise-level tolerances and obsolete tests (12-20); temporary exemptions with a queued task to remove them (12-16).
+- His: limits, allowables, margins, budgets; weakening a check; accepting a failure; a pin change the design change doesn't explain. Full scopes: `lock/5_test_edits.md`.
 
 ## Decide or ask
-- **Decide, record, tell after:** the option that works within these limits and disturbs least; anything that adds margin; a small local quirk with a clearly preferred answer (12-20: "Don't ask me anymore for stuff like that when you have a clearly preferred answer"); a rule your own evidence disproves.
-- **Ask him** (`needs_human`, one picture, "Are you okay for changing X, for purpose Z?"): lowering a margin or a limit above; money or manufacturing he hasn't approved; his goals (energy, size, look and feel); a new CAD change that is not a follow-on of one he approved; options truly equal on all of the above; a conflict with his two rules.
+- **Decide, record, tell after:** the option that works within these limits and disturbs least; anything that adds margin; a small mechanism quirk with a clearly preferred answer, the coordinator's call (12-20: "Don't ask me anymore for stuff like that"); a rule your own evidence disproves.
+- **Ask him** (`needs_human`, one picture, "Are you okay for changing X, for purpose Z?"): lowering a real limit or margin; money or manufacturing he hasn't approved; his goals (energy, size, look and feel); a new CAD change that isn't a follow-on of one he approved; truly equal options; a conflict with his two rules.
