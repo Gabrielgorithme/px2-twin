@@ -15,7 +15,8 @@ against the live CAD face.
 - **Worst row, dry fire at the true peak, EA 272: 415-419 MPa on 460, u 0.903-0.911.** Under yield, over the target.
   Every other row is at or under u 0.82; shot u 0.532-0.537 on 338.
 - Wing unchanged: 109.2 MPa/kN (was 108.5), u at most 0.740.
-- Fillet clears its neighbours: 0.36 mm to SliderBody_MidPlate2 (as at the old edge).
+- Smallest gap of the new metal: 0.36 mm (SliderBody_MidPlate2). On the old scoop edge it starts from: 0.14 mm (HandleLeft),
+  unchanged by the fillet.
 - Auditor, check first: `build_step.py` with `probe_sw.py`, and the peaks in `results.json`.
 
 ## Numbers
