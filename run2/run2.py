@@ -3721,6 +3721,7 @@ SESSION_DEFAULTS = {
 }
 DEFAULTS.update(SESSION_DEFAULTS)
 HOOKS_DIR = os.path.join(HERE, "hooks")
+WORKER_SETTINGS_LOCK = threading.Lock()
 NUMBER_UNIT_RX = re.compile(r"\d[\d.,]*\s?(?:mm|um|µm|kN|N|MPa|GPa|J|kg|gr|g|%|°|deg|m/s|Nm|N·m|Hz)(?![A-Za-z])")
 SKIP_RX = re.compile(r"pytest\.mark\.(?:skip|skipif|xfail)\b|pytest\.(?:skip|xfail|importorskip)\(|--deselect\b|\bdeselect")
 TOL_RX = re.compile(r"\b(?:approx|rel|abs|atol|rtol|tol\w*|tolerance|margin|limit)\b|\bassert\b.*(?:[<>]=?|==)")
@@ -3752,16 +3753,22 @@ def worker_settings_file(settings: dict) -> str:
                                      {"matcher": "Edit|Write|MultiEdit|NotebookEdit", "hooks": hook("protect_paths.py")}],
                       "PostToolUse": post, "PostToolUseFailure": post}}
     path, text = os.path.join(STATE, "worker_settings.json"), json.dumps(data, indent=1) + "\n"
-    try:
-        with open(path, encoding="utf-8") as f:
-            if f.read() == text:
-                return path
-    except OSError:
-        pass
-    tmp = path + f".{os.getpid()}.tmp"
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
-    os.replace(tmp, path)
+    with WORKER_SETTINGS_LOCK:          # workers start sessions at the same time: one writer, and only on a change
+        try:
+            with open(path, encoding="utf-8") as f:
+                if f.read() == text:
+                    return path
+        except OSError:
+            pass
+        tmp = path + f".{os.getpid()}.{threading.get_ident()}.tmp"
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        for _ in range(50):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:     # a session's claude is reading the file this instant (Windows)
+                time.sleep(0.1)
     return path
 
 
@@ -4115,7 +4122,7 @@ def lock_lines(task: dict, wt: str, cap: int = 6000) -> str:
             out.append(entry.rstrip() + " (file not found)")
             continue
         for term in terms:
-            hits = [ln.strip()[:400] for ln in lines if term.lower() in ln.lower() and ln.strip()][:12]
+            hits = [ln.strip()[:1200] for ln in lines if term.lower() in ln.lower() and ln.strip()][:12]
             out.append(f"From `{fm.group(0)}`, lines with \"{term}\":" if hits else
                        f"`{fm.group(0)}`: no line with \"{term}\" (search it yourself).")
             out += [f"> {h}" for h in hits]
@@ -4124,7 +4131,7 @@ def lock_lines(task: dict, wt: str, cap: int = 6000) -> str:
 
 
 def test_budget_min(settings: dict, task: dict) -> object:
-    return task.get("test_budget_min") if task.get("test_budget_min") is not None else settings.get("test_budget_min") or 0
+    return task.get("test_budget_min") if task.get("test_budget_min") is not None else settings.get("test_budget_min", 20)
 
 
 def log_audit_skip(tid: str, kind: str, why: str, tip: str) -> None:
