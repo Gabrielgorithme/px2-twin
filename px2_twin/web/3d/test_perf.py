@@ -396,6 +396,30 @@ def test_perf_baseline_limits_have_reasons():
         assert isinstance(spec.get("reason"), str) and spec["reason"].strip(), f"missing reason for {key}"
 
 
+def test_perf_baseline_holds_every_limit_the_harness_reads():
+    """P-E (audit 2026-12-21): the harness runs only nightly or on an idle PC (Gabriel 12-21), so a baseline edit that
+    drops or renames a limit, or makes one non-numeric, is caught here at every merge instead of the next night. The
+    limits' values are not checked here; the harness compares against them."""
+    limits = _load_limits()
+    src = Path(__file__).read_text(encoding="utf-8")
+    reads = set(re.findall(r'limits\["([a-z0-9_]+)"\](?:\["([a-z0-9_]+)"\])?', src))
+    used = {k for k, _ in reads}
+    assert len(used) >= 12, used
+    missing = sorted(used - set(limits))
+    assert not missing, f"perf_baseline.json lacks limits the harness reads: {missing}"
+    for key, sub in reads:
+        spec = limits[key]
+        vals = [spec.get(sub)] if sub else [v for k, v in spec.items() if k != "reason"]
+        flat = [x for v in vals for x in (v.values() if isinstance(v, dict) else [v])]
+        if sub:
+            assert flat and all(_is_finite_num(x) for x in flat), (key, sub, spec)
+        else:
+            assert any(_is_finite_num(x) for x in flat), (key, spec)
+    base = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
+    for sc in ("colours_off", "effort", "fe_stress"):  # _assert_perf2's PERF-0 medians
+        assert _is_finite_num(base["desktop"]["scenarios"][sc]["stages"]["setU.overlays"]["median_ms"]), sc
+
+
 def test_perf_off_skips_timer_calls():
     src = (V3D / "perf.js").read_text(encoding="utf-8")
     assert "if (!perf.on) return fn();" in src

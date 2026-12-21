@@ -296,6 +296,84 @@ def test_demo_field_bc_regions_are_its_held_node_set():
         assert gp["twin_u"] > 0  # the legend peak stays governing_peak (unchanged by bc_regions)
 
 
+# ------------------------------------------------------------------ FE display files: data checks, no browser
+# P-E (audit 2026-12-21): the byte budgets the browser self-test measures on the mid plate (fe_check.js 8d and 9f:
+# lite downloads at most 0.30 of full) depend only on the files, so they are checked here on every field, at every
+# merge, without a browser. Same limit (0.30); the browser test keeps its own check of the Range requests.
+FE_FIELDS = REPO / "data" / "fe_fields"
+LITE_BYTES_MAX = 0.30  # fe_check.js: dmesh.lite_bytes_ok and moving lite_ok
+
+
+def _field_metas():
+    out = []
+    for jp in sorted(list(FE_FIELDS.glob("*/*.json")) + list(FE_FIELDS.glob("*/*/*.json"))):
+        if any(part.startswith(("_", ".")) or part == "manifest.d" for part in jp.relative_to(FE_FIELDS).parts[:-1]):
+            continue
+        try:
+            meta = json.loads(jp.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        if isinstance(meta, dict) and meta.get("format") == "px2.fe_field":
+            out.append((jp, meta))
+    return out
+
+
+def _size(fdir: Path, name: str | None) -> int:
+    """A field file's size, read where px2_twin.twin.fe_fields finds it (the field's folder, else data/fe_fields)."""
+    if not name:
+        return 0
+    p = fdir / name if (fdir / name).is_file() else FE_FIELDS / name
+    return p.stat().st_size
+
+
+def test_display_mesh_lite_prefix_is_a_small_part_of_full():
+    """The lite level reads prefixes of the full files (fe_stress.js: positions 12 B and u 2 B per lite vertex, by Range)
+    plus its own index file; it must stay at most 0.30 of the full level's bytes, and the files must hold what the
+    display mesh says (a short file makes the page drop the field)."""
+    seen = 0
+    for jp, meta in _field_metas():
+        dm_rel, u_rel = meta.get("display_mesh"), (meta.get("files") or {}).get("dmesh_u")
+        if not dm_rel or not u_rel or not (jp.parent / dm_rel).is_file():
+            continue
+        dm = json.loads((jp.parent / dm_rel).read_text(encoding="utf-8"))
+        f, n_lite, n_full = dm["files"], dm["n_lite"], dm["n_full"]
+        pos, u = _size(jp.parent, f["pos"]), _size(jp.parent, u_rel)
+        idx_lite, idx_full = _size(jp.parent, f["lite"]), _size(jp.parent, f["full"])
+        el_lite = 4 if dm.get("index_dtype_lite", "u16") == "u32" else 2
+        el_full = 4 if dm.get("index_dtype_full", "u16") == "u32" else 2
+        assert pos >= 12 * n_full and u >= 2 * n_full, (jp.name, pos, u, n_full)
+        assert idx_lite >= 3 * el_lite * dm["n_tri_lite"] and idx_full >= 3 * el_full * dm["n_tri_full"], jp.name
+        assert 0 < n_lite < n_full, (jp.name, n_lite, n_full)
+        ratio = (12 * n_lite + idx_lite + 2 * n_lite) / (pos + idx_full + u)
+        assert ratio <= LITE_BYTES_MAX, f"{jp.relative_to(FE_FIELDS)}: lite/full bytes {ratio:.4f} > {LITE_BYTES_MAX}"
+        seen += 1
+    assert seen >= 1, "no field with a display mesh found"
+
+
+def test_moving_load_files_hold_their_axis_and_a_small_lite_prefix():
+    """GPU-MOVE / FE-MOVE2 / LIMB-TWIN: a moving field's coarse, fine and row files hold exactly what its axis says
+    (16 B per texel, 4 B per row entry; a texture over 45 MB split in two files), the lite prefixes lie in the first
+    file of each pair, and the lite level reads at most 0.30 of the full bytes (fe_stress.js _movingRec)."""
+    seen = 0
+    for jp, meta in _field_metas():
+        sc = meta.get("scaling") if isinstance(meta.get("scaling"), dict) else {}
+        if sc.get("mode") != "moving":
+            continue
+        ax, files = sc["axis"], sc.get("files") or {}
+        size = {k: _size(jp.parent, files.get(k)) for k in ("coarse", "coarse2", "fine", "fine2", "row")}
+        c_full, f_full, r_full = 16 * ax["n_coarse"] * ax["n_vertices"], 16 * ax["window"] * ax["n_rows"], 4 * ax["n_vertices"]
+        c_lite, f_lite, r_lite = 16 * ax["n_coarse"] * ax["n_lite"], 16 * ax["window"] * ax["n_rows_lite"], 4 * ax["n_lite"]
+        name = jp.relative_to(FE_FIELDS)
+        assert size["coarse"] + size["coarse2"] == c_full, (name, "coarse", size, c_full)
+        assert size["fine"] + size["fine2"] == f_full, (name, "fine", size, f_full)
+        assert size["row"] == r_full, (name, "row", size, r_full)
+        assert c_lite <= size["coarse"] and f_lite <= size["fine"], (name, "lite prefix past the first file")
+        ratio = (c_lite + f_lite + r_lite) / (c_full + f_full + r_full)
+        assert ratio <= LITE_BYTES_MAX, f"{name}: moving lite/full bytes {ratio:.4f} > {LITE_BYTES_MAX}"
+        seen += 1
+    assert seen >= 1, "no moving-load field found"
+
+
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
 def test_fe_tex_browser_selftest(twin_server):
     # Pre-warm the default 250 gr timeline before launching the browser so a cold PX2_TWIN_CACHE_DIR merge run
