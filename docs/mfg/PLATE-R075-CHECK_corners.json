@@ -1,0 +1,175 @@
+{
+ "task": "PLATE-R075-CHECK",
+ "date": "2026-12-21",
+ "label": "measured from CAD (SolidWorks API, read-only)",
+ "units": "mm, part coordinates of each SLDPRT (not frame B)",
+ "method": "docs/mfg/sw_read_concave_edges.py (closest-point concavity test, step 0.3 mm)",
+ "parts": {
+  "PlateSliderV3_M": {
+   "file": "OneDrive/PX2/Components/PlateSliderV3_M.SLDPRT",
+   "sha256_before": "2ea9d6a4c5b1200493b106a686ed4f07b554432e86d107293d833799de334c7c",
+   "sha256_after": "2ea9d6a4c5b1200493b106a686ed4f07b554432e86d107293d833799de334c7c",
+   "identical": true,
+   "opened_read_only": true,
+   "dirty_at_close": false,
+   "volume_mm3": 913.0306,
+   "n_edges": 173,
+   "lane_face_z": 0.935,
+   "head_height_mm": 4.2,
+   "lane_thickness_mm": 1.9,
+   "floor_to_head_wall_chain": [
+    {
+     "curve": "circle",
+     "wall": [
+      "cyl",
+      3.0
+     ],
+     "cad_radius_mm": 0.0,
+     "length_mm": 3.934,
+     "start": [
+      -0.373,
+      -38.66,
+      0.935
+     ],
+     "end": [
+      -1.118,
+      -42.241,
+      0.935
+     ],
+     "wall_radius_mm": 3.0
+    },
+    {
+     "curve": "line",
+     "wall": [
+      "plane",
+      [
+       -0.652,
+       0.758,
+       -0.0
+      ]
+     ],
+     "cad_radius_mm": 0.0,
+     "length_mm": 2.881,
+     "start": [
+      1.812,
+      -36.782,
+      0.935
+     ],
+     "end": [
+      -0.373,
+      -38.66,
+      0.935
+     ],
+     "wall_radius_mm": null
+    },
+    {
+     "curve": "line",
+     "wall": [
+      "plane",
+      [
+       -0.436,
+       0.9,
+       -0.0
+      ]
+     ],
+     "cad_radius_mm": 0.0,
+     "length_mm": 0.69,
+     "start": [
+      2.433,
+      -36.481,
+      0.935
+     ],
+     "end": [
+      1.812,
+      -36.782,
+      0.935
+     ],
+     "wall_radius_mm": null
+    }
+   ]
+  },
+  "PlateSliderV3": {
+   "file": "OneDrive/PX2/Components/PlateSliderV3.SLDPRT",
+   "sha256_before": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865",
+   "sha256_after": "d0f6faed293fe3a27333fc3f76d07d3ec5a37e04fb749b5959eab4f3ce0a7865",
+   "identical": true,
+   "opened_read_only": true,
+   "dirty_at_close": false,
+   "volume_mm3": 959.9656,
+   "n_edges": 169,
+   "lane_face_z": 1.9,
+   "head_height_mm": 4.2,
+   "lane_thickness_mm": 1.9,
+   "floor_to_head_wall_chain": [
+    {
+     "curve": "circle",
+     "wall": [
+      "cyl",
+      3.0
+     ],
+     "cad_radius_mm": 0.0,
+     "length_mm": 3.934,
+     "start": [
+      -19.895,
+      -2.906,
+      1.9
+     ],
+     "end": [
+      -20.64,
+      -6.488,
+      1.9
+     ],
+     "wall_radius_mm": 3.0
+    },
+    {
+     "curve": "line",
+     "wall": [
+      "plane",
+      [
+       -0.652,
+       0.758,
+       -0.0
+      ]
+     ],
+     "cad_radius_mm": 0.0,
+     "length_mm": 2.881,
+     "start": [
+      -17.711,
+      -1.028,
+      1.9
+     ],
+     "end": [
+      -19.895,
+      -2.906,
+      1.9
+     ],
+     "wall_radius_mm": null
+    },
+    {
+     "curve": "line",
+     "wall": [
+      "plane",
+      [
+       -0.436,
+       0.9,
+       -0.0
+      ]
+     ],
+     "cad_radius_mm": 0.0,
+     "length_mm": 0.69,
+     "start": [
+      -17.089,
+      -0.727,
+      1.9
+     ],
+     "end": [
+      -17.711,
+      -1.028,
+      1.9
+     ],
+     "wall_radius_mm": null
+    }
+   ]
+  }
+ }
+}
