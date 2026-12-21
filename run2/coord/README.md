@@ -6,7 +6,7 @@ it asks, how it plans and delegates) are in `C:\PX2work\COORDINATOR.md`; Gabriel
 in `run2/README.md`. Workers never use this folder.
 
 Rule kept since Run 2: a problem that will come back gets a reusable tool here plus a line in this file, not just a
-note in one session. Python below means `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe`.
+note in one session. Python below means the project's venv python (the one `start_run.ps1` uses).
 
 ## The tools
 

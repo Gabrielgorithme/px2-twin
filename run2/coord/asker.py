@@ -28,7 +28,7 @@ import time
 
 STATE = os.environ.get("PX2_STATE", "C:/PX2work/run2_state")
 MAIN = os.environ.get("PX2_MAIN", "C:/PX2work/main")
-PY = os.environ.get("PX2_PYTHON", "C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe")
+PY = os.environ.get("PX2_PYTHON", sys.executable)     # the project venv that runs this script
 QD = os.path.join(STATE, "questions")
 REC = "(Recommended)"
 
