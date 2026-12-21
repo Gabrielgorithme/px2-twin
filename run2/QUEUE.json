@@ -642,6 +642,24 @@
    "audit": "full"
   },
   {
+   "id": "PLAY-CONTACT-FREEZE",
+   "tier": 2,
+   "priority": 35,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_loads.py px2_twin/web/3d/test_toy_lever.py",
+   "title": "Play: the page freezes again at the first carriage-string contact: no main-thread build of the plate peaks, also on a busy PC, with a test (Gabriel 12-21)",
+   "spec": "run2/specs/PLAY-CONTACT-FREEZE.md",
+   "acceptance": [
+    "Longest frame at the first contact under 100 ms from a fresh page, with the worker late or failing too; peaks unchanged to the bit once shown; a test fails on today's code."
+   ],
+   "est_h": 1.5,
+   "mem_class": "browser",
+   "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
    "id": "DRYFIRE-RING",
    "tier": 2,
    "mode": "auto",

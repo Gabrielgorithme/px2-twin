@@ -11,6 +11,8 @@ Read in the code by the coordinator, not reproduced on a page:
 
 - **The lever is dead afterwards** (Gabriel 12-21: "When it happens I can't grab the lever anymore"): `leverNodes` is empty while `fired` and not `shotSkippable()`, and that needs a loaded pack in phase run or settle. In `blocked`, and in `wait` without a pack, it stays empty until Reset or Cocked.
 
+- **Reset does not cure it** (Gabriel 12-21). Reset clears `blocked`, so look first at what survives a Reset: shot packs that fail or never arrive (a 202 is asked again every 2 s without limit; a failed one leaves the run in `wait`), and `shot.C`, taken once when Play opens (`shotConstants(S.payload)`): null when the timeline then has no shot sample, after which every pack fails in `preparePack` until the page is reloaded. Neither is proven. His server answered the dry, 154, 190 and 250 gr packs (EA 222.5) in under 0.4 s at 23:03.
+
 ## Lock lines
 DESIGN_LOCK "Gabriel's two rules": honest labels; the look is locked, so use the strip's and notes' existing styles.
 
