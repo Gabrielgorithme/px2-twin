@@ -235,6 +235,33 @@ They cannot be removed before the field is re-registered on `f0ecc4a2`, which ne
    The swivel rule for 12-21 needs `swivel_clearance.py --url` on a running server.
 6. Then: `cad_stale` (only the reference row, until the accepts), the inventory again, and the targeted tests.
 
+**State when session 1 was stopped (12-21, silent 45 min):**
+- Done and checked, all committed:
+  - the slot density pair, with average bearing converged to 0.1 %;
+  - the inventory after (only `STEP/PX2_2026-12-21.STEP` added; `cad_inventory_after.json`);
+  - `cad_stale_after.json`, where only the reference row is left, refreshed after the accepts by
+    `reference_row_after_accept.py`;
+  - TWIN-SEAR's W/I2, with the inputs file regenerated and the replay rows in `release_cmp.json`;
+  - the test pins for p2_sized moved to 12-21.
+- Running when stopped: `python -m pytest px2_twin/web/3d/test_toy_trigger.py -x -q`. It is the first run after the
+  inputs file changed, so the cold packs re-bake (about 25 min on a busy PC). It got 2 passed, then it was killed. No
+  failure was seen. Relaunch it alone, foreground, with a long timeout. Then run, one at a time:
+  - `px2_twin/twin/test_toy_pack.py`
+  - `px2_twin/twin/test_toy_latch_pack.py`
+  - `px2_twin/web/3d/test_toy_accuracy.py`
+  - `tests/test_fe_export.py`
+  - `tests/test_fe_pick.py`
+  - `tests/test_cad_stale.py`
+  - `tests/test_cad_sync.py`
+  - `tests/test_line_endings.py`
+  The last five passed earlier in this session; the toy ones were not run after the inputs change.
+- Not started, in order: steps 1-4 above.
+  - Station cache v7: needs about 4 GB; run it only on a free PC.
+  - Re-registration on `f0ecc4a2415d80c9`.
+  - Flag removal and pin re-records.
+  - Sear field: stage C `79b21b56fb5a4a75`.
+- Also left: the swivel rule needs a running server.
+
 Re-use: record `data/cad_sync/pending/2026-12-21_resync1220.json`; STEP copies in `scratch/cr/steps/` (worktree
 scratch; `docs/cad/CAD-RESYNC-1220/sw_export.py` remakes them read-only); solve keys f0ecc4a2415d80c9 (station),
 0981800124870bf3 (slot h 0.16).
