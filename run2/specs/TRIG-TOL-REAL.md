@@ -8,6 +8,8 @@ TRIG-REAL-LOAD (12-21): at 331 N and high friction the part-pulled trigger holds
 - Bands: TRIG-INSERT handoff section 4 (pivots +-0.048, seats +-0.02, outlines +-0.02 mm); draws: SEAR-BUSH `docs/sear_bush/mc_summary.json` (judged at 517 N only).
 - Rest limits: set point -0.80 deg, never past -1.0 deg (`docs/trigger_hw/bench_sheet.md` section 3).
 
+- `docs/handoffs/TWIN-LATCH-SPEC.md`: run the draws on the model and input values it names. The 0.03 deg above is the twin's.
+
 ## Lock lines
 `run2/lock/3_trigger.md` (R6, 12-14: "If i can get more safety within that I want it"); ledger #3, #4.
 
@@ -38,7 +40,7 @@ Every draw judged against both parts of the hold rule and the 1.5 deg floor at t
 - Audit tier hint: full
 
 ## Depends on
-- none
+- TWIN-LATCH-SPEC: it says which latch model's self-hold is right
 
 ## Out of scope; stop and park if
 A draw self-opens at every rest down to -1.0 deg, or breaks under 1.5 deg: park with the hold-angle plot (G5). No threshold or CAD change.

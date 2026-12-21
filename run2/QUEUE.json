@@ -201,6 +201,7 @@
   {
    "id": "TENSIONER-FILLET-REJUDGE",
    "tier": 2,
+   "priority": 30,
    "mode": "auto",
    "needs_sw": "read",
    "deps": [],
@@ -264,6 +265,7 @@
   {
    "id": "PLATE-CORNER-FILLET",
    "tier": 2,
+   "priority": 30,
    "mode": "auto",
    "needs_sw": "none",
    "deps": [],
@@ -376,7 +378,12 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "deps": [],
+   "deps": [
+    "TWIN-LATCH-SPEC"
+   ],
+   "dep_reason": {
+    "TWIN-LATCH-SPEC": "it says which latch model's self-hold is right; the draws run on that model"
+   },
    "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_cad_contact.py px2_twin/sims/latch_contact/test_chk1.py",
    "title": "Trigger tolerance draws at the real latch force (331-408 N): worst creep and self-hold, and the rest setting that keeps every build safe",
    "spec": "run2/specs/TRIG-TOL-REAL.md",
@@ -391,6 +398,7 @@
   {
    "id": "TWIN-LATCH-SPEC",
    "tier": 2,
+   "priority": 30,
    "mode": "auto",
    "needs_sw": "none",
    "deps": [],
@@ -398,7 +406,7 @@
    "title": "Why SEAR-CAD's latch model reads the trigger pull 14-18 % above the twin's: like-for-like runs, the gap split by input, and the build-spec values that differ from the design",
    "spec": "run2/specs/TWIN-LATCH-SPEC.md",
    "acceptance": [
-    "Both models run at the same rest and springs; remaining gap explained within 3 % of the pull; differing build-spec values listed old -> new."
+    "Both models run at the same rest and springs; remaining pull and self-hold gaps explained (3 % of the pull, 0.05 deg of the hold); it is stated which model the build should trust for the self-hold at 331 N, mu 0.30, and its value; differing build-spec values listed old -> new."
    ],
    "est_h": 1.0,
    "mem_class": "medium",
