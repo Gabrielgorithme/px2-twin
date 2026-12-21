@@ -265,7 +265,7 @@ export async function enterPlay(api) {
   // after the break: the frozen latch, the replay clock and the break record
   let fired = null; // { step, record, latchAt: { nut_deg, sear_deg }, tReplay_ms }
   let tevSeen = 0;
-  let trigSynced = 0; // the live trigger angle last handed to the latch's catch rule (deg)
+  let trigSynced = null; // the hand-held trigger angle last handed to the latch's catch rule (deg), null: not held
 
   // ---------------------------------------------------------------- TOY-SHOT: the bolt rail, the packs, the shot
   const rail = (() => {
@@ -828,12 +828,19 @@ export async function enterPlay(api) {
     const ld = lat ? trigLoads(TT, phi, Flat, "pull") : null;
     const lr = lat ? trigLoads(TT, phi, Flat, "return") : null;
     const active = tp.held || phi > 0 || !!fired;
+    // the floor reaches the trigger's state at the next frame (an event); the sear drawn now may already have moved on
+    // (the replay's sear opens fast): the drawn trigger is held at the floor of the sear drawn with it
+    const onFloor = (sd) => Math.max(phi, rollFloorDeg(TT, sd) ?? -Infinity);
     if (fired) {
       const r = replayAt(RR, fired.tReplay_ms);
-      setTriggerPoses(live, { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: fired.latchAt.sear_deg - r.sear_open, trigger_deg: phi, pushed: tp.pushed }, "replay");
-    } else if (postShot && core.state.parts.latch.holder === "brace") setTriggerPoses(live, { nut_deg: postShot.nut_deg, sear_deg: postShot.sear_deg, trigger_deg: phi, pushed: tp.pushed }, "replay");
+      const sd = fired.latchAt.sear_deg - r.sear_open;
+      setTriggerPoses(live, { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: sd, trigger_deg: onFloor(sd), pushed: tp.pushed }, "replay");
+    } else if (postShot && core.state.parts.latch.holder === "brace") setTriggerPoses(live, { nut_deg: postShot.nut_deg, sear_deg: postShot.sear_deg, trigger_deg: onFloor(postShot.sear_deg), pushed: tp.pushed }, "replay");
     else if (lat && phi > 0) setTriggerPoses(live, trigPose(TT, phi), "creep");
-    else if (!lat && phi > 0) setTriggerPoses(live, { trigger_deg: phi }, "spring");
+    else if (!lat && phi > 0) {
+      const sp = live.sample.poses?.sear, lt = core.state.parts.latch;
+      setTriggerPoses(live, { trigger_deg: !lt.searIn && sp && typeof sp.angle_deg === "number" ? onFloor(-sp.angle_deg) : phi, pushed: tp.pushed }, "spring");
+    }
     if (active) setFinger(live, { F: Fnow, rMm, qs: ld ? ld.finger_N : null, latched: lat, phiDeg: phi });
     else clearFinger(live);
     const vel = tp.w;
@@ -1025,9 +1032,10 @@ export async function enterPlay(api) {
     let will = tp.latched;
     for (const e of tcore.queue) if (e.kind === "load") will = e.latched; // a load change already queued
     if (!fired && will !== lat) tcore.push({ kind: "load", part: "trigger", latched: lat, ...(lat && tp.broken ? { rearm: true } : {}) });
-    if (!fired && !lat && tp.x !== trigSynced) {
-      trigSynced = tp.x;
-      core.push({ kind: "trigger", part: "latch", value: tp.x > 0 ? tp.x : null });
+    const held = tp.x > 0 && !tp.pushed ? tp.x : null; // a trigger the sear's roller holds back is not held by the hand
+    if (!fired && !lat && held !== trigSynced) {
+      trigSynced = held;
+      core.push({ kind: "trigger", part: "latch", value: held });
     }
   }
   // TOY-TRIG: the break, read from the trigger model's events: logged with the full state, the latch and the lever
@@ -1073,19 +1081,21 @@ export async function enterPlay(api) {
     }
   }
   let wasAsleep = true; // the lever's loop was asleep on the last frame (doFrame's forced tick on falling asleep)
-  // Gabriel 12-20: while the release replay runs after the break, the sear's roller holds the trigger at or above the
-  // pack's roll_limit at the sear's replay angle; a "floor" event to the trigger's core when it changes (the event log
-  // replays it). After the run (rest, uncocked) the trigger is live against its spring again (TOY-SHOT), the sear
-  // where the replay left it: the release model has no trigger, so that end pose is not checked against it
-  let floorSent = null;
+  // Gabriel 12-20 (the sear roller clipped the trigger): with the string off the nut the sear's roller holds the trigger
+  // at or above the pack's roll_limit at the sear's angle: during the release replay (its sear), after the shot (where
+  // the replay left it) and until the sear catches again (the sear the latch writes: open while uncocked, closing as it
+  // catches). The timeline's own poses agree: uncocked and after the shot its trigger stands at 15.3-15.5 deg, held back
+  // by the open sear. A "floor" event to the trigger's core when it changes (the event log replays it)
   function setRollFloor() {
-    const sd = fired ? fired.latchAt.sear_deg - replayAt(RR, fired.tReplay_ms).sear_open : null;
+    const lt = core.state.parts.latch, ps = live.sample.poses?.sear;
+    // the sear caught (searIn: in front of the nut, through the hand-over and latched) holds no floor: the trigger is
+    // free of the roller there (and on the latched tables once the nut holds the string)
+    const sd = fired ? fired.latchAt.sear_deg - replayAt(RR, fired.tReplay_ms).sear_open
+      : !lt.searIn && ps && typeof ps.angle_deg === "number" ? -ps.angle_deg : null;
     const f = sd === null ? null : rollFloorDeg(TT, sd);
     const v = f === null ? null : f * TDEG;
-    if (v !== floorSent) {
-      floorSent = v;
-      tcore.push({ kind: "floor", part: "trigger", value: v });
-    }
+    // against the part's own floor (a reset clears it), once per change (not again while one is queued)
+    if ((tcore.state.parts.trigger.floor ?? null) !== v && !tcore.queue.some((e) => e.kind === "floor")) tcore.push({ kind: "floor", part: "trigger", value: v });
   }
   function doFrame(dt, now) {
     const t0 = performance.now();
@@ -1337,7 +1347,7 @@ export async function enterPlay(api) {
     tloop.scale = 1;
     tloop.pending = null;
     fired = null;
-    trigSynced = 0;
+    trigSynced = null;
     // TOY-SHOT: the run, its markers and the post-shot poses cleared; the loaded bolt follows the preset
     shot.end();
     postShot = null;
@@ -1614,7 +1624,7 @@ export async function enterPlay(api) {
       lastStart = STARTS.includes(start) ? start : "rest";
       hapSeen = core.happened.length;
       evSeen = 0;
-      trigSynced = tcore.state.parts.trigger.x;
+      { const tq = tcore.state.parts.trigger; trigSynced = tq.x > 0 && !tq.pushed ? tq.x : null; }
       // a session that ends after a break: the shot of its last break starts again from the break
       const ev = tm().ev;
       let lastBreak = -1;
@@ -1695,6 +1705,7 @@ export async function enterPlay(api) {
     effort: () => (lastEff ? clone({ state: lastEff.state, regime: lastEff.regime, loads: lastEff.loads, now: lastEff.block.samples[0], rows: lastEff.block.sample_rows[0], peaks: lastEff.block.peaks, governing: lastEff.block.governing }) : null), // TOY-LOADS
     trigLoads: (phiDeg, sense = "pull") => trigLoads(TT, phiDeg, Flat, sense),
     trigPose: (phiDeg) => trigPose(TT, phiDeg),
+    rollFloor: (searDeg) => rollFloorDeg(TT, searDeg), // the trigger's floor under the sear's roller at a sear angle (deg)
     fired: () => (fired ? clone({ step: fired.step, record: fired.record, latchAt: fired.latchAt, tReplay_ms: fired.tReplay_ms }) : null),
     // TOY-SHOT
     shotCtl: shot,

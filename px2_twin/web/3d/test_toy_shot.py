@@ -443,7 +443,10 @@ def test_play_shot(twin_server):
         assert en["latch"]["latch"] == "open" and en["holder"] == "brace" and not en["latch"]["cocked"] and en["lever"] == pytest.approx(c.js("PX2V.toy.P.th_stow") / math.pi * 180, abs=1e-9)
         assert "rest, uncocked" in en["chips"]["shot"]
         assert abs(en["nut"] - en["postShot"]["nut_deg"]) < 1e-9 and abs(en["sear"] - en["postShot"]["sear_deg"]) < 1e-9   # where the sim leaves them
-        assert dry["trigHeld"] > 1.0 and dry["trigBack"] == 0.0   # the trigger live against its spring
+        # Gabriel 12-20 (the sear roller clipped the trigger): after the shot the trigger rests where the open sear's roller
+        # holds it (the timeline's after-shot poses: trigger 15.3 deg), live against its spring above that floor
+        floor = c.js(f"PX2V.toy.rollFloor({en['postShot']['sear_deg']!r})")
+        assert floor > 1.0 and dry["trigHeld"] == pytest.approx(floor, abs=1e-9) and dry["trigBack"] == pytest.approx(floor, abs=1e-9)
         rc = dry["recock"]
         assert rc["latch"]["cocked"] and rc["latch"]["holder"] == "nut" and rc["trig"]["broken"] is False and rc["rule"]["ok"]
         assert rc["fired"] and rc["fired"]["started"]

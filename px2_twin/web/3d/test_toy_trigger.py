@@ -350,15 +350,18 @@ def test_play_trigger(twin_server):
             document.getElementById('toy-t-band').click(); const n = document.getElementById('toy-t-note');
             const r = { hidden: n.hidden, text: n.textContent }; document.getElementById('toy-t-band').click(); t.release('trigger'); t.tstep(20000); return r; })()""")
         assert not note["hidden"] and "assumed" in note["text"] and "stays" in note["text"]
+        # Gabriel 12-20 (the sear roller clipped the trigger): uncocked, the open sear's roller holds the trigger back at its
+        # roll floor (the timeline's rest pose: trigger 15.5 deg); the hand pulls it 5 deg further, it returns to the floor
         spring = c.js("""(() => { const t = PX2V.toy; t.pause(true); t.reset('rest'); t.frame(0); t.grab('trigger'); t.tstep(1);
-            t.target('trigger', 5); t.tstep(30000);
-            const p = t.trig(), r = { x: p.x, F: p.tau / t.TT.r_m, latched: p.latched, gauge: t.tgauge(), springN: t.TT.springN, lever: t.state().parts.lever.x };
-            t.release('trigger'); let k = 0; while (t.trig().x > 0 && k < 200) { t.tstep(100); k++; }
+            const fl = t.rollFloor(-t.sample().poses.sear.angle_deg);
+            t.target('trigger', fl + 5); t.tstep(30000);
+            const p = t.trig(), r = { fl, x: p.x, F: p.tau / t.TT.r_m, latched: p.latched, gauge: t.tgauge(), springN: t.TT.springN, lever: t.state().parts.lever.x };
+            t.release('trigger'); let k = 0; while (t.trig().x > fl + 1e-9 && k < 200) { t.tstep(100); k++; }
             r.back = t.trig().x; return r; })()""")
-        assert spring["latched"] is False and spring["x"] > 4.9
+        assert spring["latched"] is False and spring["fl"] > 1.0 and spring["x"] > spring["fl"] + 4.9
         assert spring["F"] == pytest.approx(spring["springN"], abs=1e-6)          # the spring alone (constant torque)
         assert spring["gauge"]["spring"] and "nothing latched" in spring["gauge"]["text"] and "spring alone" in spring["gauge"]["text"]
-        assert spring["back"] == 0.0
+        assert spring["back"] == pytest.approx(spring["fl"], abs=1e-9)
         report["spring_alone"] = spring
 
         # ---------------------------------------------------- 1b. grab with mouse and touch (enlarged area), close-up too
@@ -415,18 +418,18 @@ def test_play_trigger(twin_server):
             t.grab('trigger'); const n = 40; for (let k = 1; k <= n; k++) t.frame(1 / 60, null, 4.2 * k / n);
             const f = t.fired(); const rows = [];
             for (let k = 0; k < 60; k++) { t.frame(1 / 60, null, 4.2); const s = t.sample(), q = t.fired();
-              rows.push({ tr: q.tReplay_ms, nut: -s.poses.nut.angle_deg, sear: -s.poses.sear.angle_deg, trig: -s.poses.trigger.angle_deg, trigX: t.trig().x, src: s.poses.nut.source }); }
+              rows.push({ tr: q.tReplay_ms, nut: -s.poses.nut.angle_deg, sear: -s.poses.sear.angle_deg, trig: -s.poses.trigger.angle_deg, trigX: t.trig().x, fl: t.rollFloor(-s.poses.sear.angle_deg), src: s.poses.nut.source }); }
             // nothing the user does changes the latch or the string
             const g = t.grab('lever'); t.target('lever', 120); t.trigger(6); for (let k = 0; k < 30; k++) t.frame(1 / 60, 120, 4.2);
             const frozen = { grab: g, latch: t.latch(), lever: t.state().parts.lever.x, F: t.sample().scalars.string_force_N?.value ?? null, holder: t.sample().string_holder };
             // the trigger stays live against its spring: let go, it comes back
-            t.release('trigger'); for (let k = 0; k < 240 && t.trig().x > 0; k++) t.frame(1 / 60);
-            const trigBack = t.trig().x;
+            t.release('trigger'); for (let k = 0; k < 240 && t.trig().x > (t.rollFloor(-t.sample().poses.sear.angle_deg) ?? 0) + 1e-9; k++) t.frame(1 / 60);
+            const trigBack = t.trig().x, trigBackFl = t.rollFloor(-t.sample().poses.sear.angle_deg);
             const strip_ = t.strip(); document.getElementById('toy-shot-mark').click(); const note = document.getElementById('toy-note').textContent;
             const happened = t.events().triggerHappened;
             t.reset('cocked'); t.frame(0);
             const afterReset = { latch: t.latch(), sample: strip(t.sample()), lever: t.state().parts.lever.x, fired: t.fired(), strip: t.strip() };
-            return { before, f, rows, frozen, trigBack, strip: strip_, note, happened, afterReset };
+            return { before, f, rows, frozen, trigBack, trigBackFl, strip: strip_, note, happened, afterReset };
           })()""")
         rec = brk_js["f"]["record"]
         for k in ("phi_deg", "w_rad_s", "finger_N", "F_string_N", "N_ns_N", "N_st_N", "nut_deg", "sear_deg", "holder", "latch",
@@ -447,7 +450,9 @@ def test_play_trigger(twin_server):
         # the trigger stays live against its spring: once it has settled on the finger (after the first frames, where
         # the drawn angle is interpolated between two substeps) it is drawn at its own state
         for q in brk_js["rows"][20:]:
-            assert q["trig"] == pytest.approx(q["trigX"], abs=1e-9)
+            # Gabriel 12-20: or on the roll floor of the sear drawn with it, when that is higher (the state gets the floor a
+            # frame later, as an event)
+            assert q["trig"] == pytest.approx(max(q["trigX"], q["fl"] if q["fl"] is not None else -1e9), abs=1e-9)
         assert worst_rep <= 1e-9, worst_rep
         assert brk_js["rows"][-1]["tr"] > brk_js["rows"][0]["tr"] > 0          # it plays, in slow motion
         assert brk_js["rows"][-1]["tr"] <= 60 / 60 * 1e3 / 400 + 1e-9
@@ -456,7 +461,8 @@ def test_play_trigger(twin_server):
         # TOY-SHOT: past the break the shot fires (no bolt: the dry fire's run, replayed): the string is off the nut, free,
         # and has no nut-held force any more (TOY-TRIG had it stay on the nut: "shot: not in this build yet")
         assert fz["F"] is None and fz["holder"] == "free"
-        assert brk_js["trigBack"] == 0.0
+        # Gabriel 12-20: back onto the open sear's roller (the timeline's after-shot pose), not through it
+        assert brk_js["trigBackFl"] > 1.0 and brk_js["trigBack"] == pytest.approx(brk_js["trigBackFl"], abs=1e-9)
         assert "shot: dry fire, replayed" in brk_js["strip"] and "separate model" in brk_js["note"]  # TOY-SHOT (was: not in this build yet)
         ar = brk_js["afterReset"]
         assert ar["fired"] is None and ar["latch"] == brk_js["before"]["latch"] and ar["lever"] == brk_js["before"]["lever"]

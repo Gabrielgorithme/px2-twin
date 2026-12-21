@@ -346,7 +346,21 @@ export function triggerModel(T, { presets = {} } = {}) {
         p.floor = e.value === null || e.value === undefined ? null : e.value; // rad: the sear roller's floor (page, after the break)
       } else if (e.kind === "load") {
         p.latched = !!e.latched; // the string on the nut (pack tables) or not (spring alone); no state is moved
-        if (e.rearm) p.broken = false; // TOY-SHOT: the latch caught the string again after a shot (a new latched state)
+        if (e.rearm) {
+          p.broken = false; // TOY-SHOT: the latch caught the string again after a shot (a new latched state)
+          // Gabriel 12-20: a released trigger the sear's roller still held back is at rest once the sear is in (the latch is
+          // quasi-static: the timeline's after-latch pose has the trigger at 0, it followed the closing sear on its spring)
+          if (!p.held && p.phi > 0.0) {
+            trigLook(T, p.phi, true);
+            p.E_stored -= TL.Qc * p.phi; // the spring's return, booked as W_sear (the closing sear let it go): created() unchanged
+            p.W_sear = (p.W_sear || 0.0) - TL.Qc * p.phi;
+            p.phi = 0.0;
+            p.w = 0.0;
+            p.tau = 0.0;
+            p.x = 0;
+            p.v = 0;
+          }
+        }
       } else throw new Error(`trigger: unknown event ${e.kind}`);
     },
     advance(core, p, h, step) {
@@ -360,7 +374,7 @@ export function triggerModel(T, { presets = {} } = {}) {
       trigStep(T, p, h, p.held ? p.target : null, null, model.ev);
       // the sear's roller (after the break): the trigger is pushed to the floor, past the finger (the finger only
       // pulls, so it goes slack); the push's work is the sear's (W_sear), the trigger spring's share stored
-      const fl = p.broken && p.floor !== null && p.floor !== undefined ? p.floor : null; // only past its break (a reset or a re-armed latch is not)
+      const fl = (p.broken || !p.latched) && p.floor !== null && p.floor !== undefined ? p.floor : null; // not on the latched tables before the break
       if (fl !== null && p.phi < fl) {
         const dx = fl - p.phi;
         trigLook(T, p.phi, p.broken || !p.latched);
@@ -387,7 +401,17 @@ export function triggerModel(T, { presets = {} } = {}) {
       p.v = p.w / DEG;
     },
     // no events(): the core would copy the part every substep for it; the break is read from model.ev by the page
-    asleep: (p) => !p.held && !(p.broken && p.floor !== null && p.floor !== undefined && p.phi < p.floor) && trigAsleep(T, p),
+    asleep: (p) => {
+      if (p.held) return false;
+      const fl = (p.broken || !p.latched) && p.floor !== null && p.floor !== undefined ? p.floor : null;
+      if (fl === null) return trigAsleep(T, p);
+      if (p.phi < fl) return false;
+      if (p.phi === fl && p.w === 0.0) {
+        trigLook(T, p.phi, true); // at rest on the sear's roller: asleep while its spring presses it there (no hand)
+        return TL.Qc >= -TL.Qf;
+      }
+      return trigAsleep(T, p);
+    },
     rec: null, // a recorder for the tests: { cap, n, tgt, phi, w, lat } (Float64Arrays), every substep
   };
   return model;

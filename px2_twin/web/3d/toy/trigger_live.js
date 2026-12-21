@@ -33,7 +33,7 @@ export function setTriggerPoses(live, v, mode) {
     put(P.sear, v.sear_deg, REPLAY_SRC, "simulated", "release replay after the break: a separate model (see the strip's marker)");
     put(P.trigger, v.trigger_deg, v.pushed ? `${LIVE_SRC}: after the break, pushed by the sear roller (${ROLL_SRC})` : `${LIVE_SRC}: after the break, the trigger spring alone`);
   } else {
-    put(P.trigger, v.trigger_deg, `${LIVE_SRC}: nothing latched, the trigger spring alone`);
+    put(P.trigger, v.trigger_deg, v.pushed ? `${LIVE_SRC}: nothing latched, held back by the sear roller (${ROLL_SRC})` : `${LIVE_SRC}: nothing latched, the trigger spring alone`);
   }
 }
 
