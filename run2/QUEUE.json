@@ -4732,7 +4732,7 @@
     "deps": [
       "CAD-RESYNC-1220"
     ],
-    "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_sim.py px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_play_trigger.py px2_twin/web/3d/test_play_shot.py",
+    "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_sim.py px2_twin/sims/latch_contact/test_cad_contact.py px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_toy_shot.py",
     "title": "Gabriel 12-21 ~09:10 'the trigger insert can still clip with the sear roller': the trigger contact outline misses the CAD insert (TriggerReleaseBlock) by ~0.8 mm, so the roller sits 0.5-0.8 mm inside it whenever the sear is open; rebuild the sim outline from CAD (read-back first, CAD untouched), re-run trigger/sear sims + twin/toy tables, check the trigger can reach ~18.4 deg clearance within its travel/stop; a jam or material margin change ends needs_human with a picture",
     "spec": "run2/specs/TRIG-INSERT.md; px2_twin/sims/latch_contact/asbuilt_geometry.py; px2_twin/sims/latch_contact/trigger_v3.py; px2_twin/toy/toy_trigger.py",
     "acceptance": [
