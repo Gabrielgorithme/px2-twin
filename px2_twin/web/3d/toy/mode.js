@@ -18,7 +18,7 @@
 // the pack's release replay (a separate model) and the lever, latch and string are frozen.
 // TOY-SHOT: past the break the shot fires: Play's clock indexes the shot sim's own baked run for the loaded bolt (toy
 // pack part=shot, replay.js = toy_shot_pack.replay ported; shot_play.js the controller, shot_live.js the sample), in slow
-// motion eased through the ring-down, then a marked display blend to rest; the state becomes `rest, uncocked` and the
+// motion to the end of the ring-down, then a marked display blend to rest; the state becomes `rest, uncocked` and the
 // lever can cock again. No bolt: the dry fire's run, then a display-only settle marked "not modelled". Lever not stowed
 // at the break: no shot, a marker (no model). "Load bolt" follows the timeline's rule (toy pack part=bolt_rail).
 // TOY-LOADS: with the effort colours on, every drawn frame builds the load vector the models give in the state you hold
@@ -352,9 +352,9 @@ export async function enterPlay(api) {
     <input type="range" id="toy-bolt-gr" min="100" max="600" step="1" value="250" title="bolt weight in whole grains (154 / 250 / 400: the designed bolts); each weight is its own run of the shot sim" style="width:84px;vertical-align:middle">
     <span class="badge" id="toy-bolt-out" title="the chosen bolt (whole grains)">250 gr</span>
     <button type="button" class="badge" id="toy-chip-ea" title="string EA of the shot (assumed; click: change it)">EA</button>
-    <button type="button" class="badge" id="toy-chip-stime" title="time of the shot: the chosen factor to the end of BAL-03's run, then eased to 1/20 (or kept at 1×) through the ring-down; 1× is real time (click: change it)">launch time 1/400×</button>
+    <button type="button" class="badge" id="toy-chip-stime" title="time of the shot, from the break to the end of the ring-down (the timeline's slow motion); 1× is real time (click: change it)">launch time 1/400×</button>
     <button type="button" class="badge" id="toy-chip-rt" aria-pressed="false" title="real time: the lever, the trigger and the shot all at 1× (the shot then lasts a few ms on screen, the ring-down a tenth of a second); click again to go back to the slow-motion settings you had">real time</button>
-    <label class="toy-speed" title="sim speed: one clock for the lever, the trigger and the shot (1x is real time); slow-mo is the default mix (lever 1/20, trigger auto, shot 1/400 eased to 1/20 through the ring-down)">speed <select id="toy-speed"><option value="auto">slow-mo</option><option value="0.0025">1/400×</option><option value="0.01">1/100×</option><option value="0.05">1/20×</option><option value="0.2">1/5×</option><option value="1">1× real time</option></select></label>
+    <label class="toy-speed" title="sim speed: one clock for the lever, the trigger and the shot (1x is real time); slow-mo is the default mix (lever 1/20, trigger auto, shot and ring-down 1/400)">speed <select id="toy-speed"><option value="auto">slow-mo</option><option value="0.0025">1/400×</option><option value="0.01">1/100×</option><option value="0.05">1/20×</option><option value="0.2">1/5×</option><option value="1">1× real time</option></select></label>
     <span class="badge fail" id="toy-chip-dry" hidden title="no bolt on the string: the dry fire's run (shot_dynamics dry fire + ringdown.py)">DRY FIRE: no bolt on the string</span>
     <button type="button" class="toy-why toy-mark" id="toy-seam-mark" hidden aria-expanded="false" title="the release seam (display blend)">≈</button>
     <button type="button" class="toy-why toy-mark" id="toy-end-mark" hidden aria-expanded="false" title="after the run">!</button>
@@ -1310,7 +1310,7 @@ export async function enterPlay(api) {
   // the replay there (finishShot: rest, uncocked) and cocks from rest. Before that the lever stays frozen (TOY-TRIG).
   const shotSkippable = () => {
     const r = fired && shot.run, P = r && shot.pack();
-    return !!r && !!P && (r.phase === "settle" || (r.phase === "run" && r.t * 1e3 >= P.easeFrom_ms));
+    return !!r && !!P && (r.phase === "settle" || (r.phase === "run" && r.t * 1e3 >= P.endBal03_ms));
   };
   const leverNodes = () => (fired && !shotSkippable() ? [] : (S.anim?.rigid?.lever?.nodes || []).map((p) => p.node)); // TOY-TRIG: frozen after the break
   leverNodes.meshes = () => (S.anim?.rigid?.lever?.nodes || []).map((p) => p.mesh);

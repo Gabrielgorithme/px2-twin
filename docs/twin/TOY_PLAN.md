@@ -279,7 +279,8 @@ The toy has **one clock** with a visible time scale, and within a regime the mot
 
 - hand on a part: real time (1×);
 - lever or trigger in free flight: 1/20 by default;
-- shot: 1/400 by default (today's default), easing to 1/20 through the ring-down so it ends in seconds, not minutes;
+- shot: 1/400 by default (today's default), to the end of the ring-down as on the timeline (Gabriel 12-21, PLAY-RING-SETTLE;
+  before: easing to 1/20 through the ring-down);
 - the chip shows the factor at every moment ("1/400"), in the style of today's slow-motion control, and you can
   change it.
 

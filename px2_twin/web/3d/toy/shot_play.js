@@ -6,9 +6,10 @@
 //   Play starts and when the EA changes), never at the break, kept for the page's life. A whole-grain bolt the
 //   server's background grid has not baked shows `computing` while the server bakes it. Nothing is interpolated
 //   between bolt weights: a pack is the run of exactly its bolt.
-// - Clock: from the break, toy time t advances by the wall time x the factor: the chosen slow motion (default 1/400)
-//   to BAL-03's end, then eased (log-linear, smoothstep over EASE_MS of toy time) to max(chosen, 1/20) through the
-//   ring-down. The easing changes the clock only, never the data.
+// - Clock: from the break to the end of the ring-down, toy time t advances by the wall time x the chosen slow motion
+//   (default 1/400), as the timeline's shot clock does (shot.js clock()). PLAY-RING-SETTLE (Gabriel 12-21, "play the end
+//   of shot wobble for longer until it all settles, like the timeline does"): before, the ring-down was sped up to 1/20
+//   (TOY_PLAN D2), so the same 120 ms of wobble lasted 5 s instead of the timeline's 48 s.
 // - Seams, all display blends of the drawn geometry, marked: release (draw_force's latched state against the shot's
 //   start, blended inside the sim's own slack interval, release to `taut`); end of the run -> rest (bolt: the end of
 //   the ring-down to the rest state; dry fire: the run's valid end to rest, the bow's motion after it not modelled).
@@ -16,22 +17,12 @@
 import { shotTables, replay, bowAt } from "./replay.js";
 import { drawnGeo, blendGeo, setShotSample, BASIS } from "./shot_live.js";
 
-export const RING_SLOW = 1 / 20; // the ring-down's factor (TOY_PLAN D2)
-export const EASE_MS = 20; // toy time over which the factor eases from the chosen one to RING_SLOW after BAL-03's end
 export const SETTLE_WALL_S = 0.8; // wall time of the display blend to rest at the end of a run
 export const BLOCKED = "carriage in the string path, no model";
 
 export const smoothstep = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 export const label = (gr) => (gr === null ? "dry" : `${Math.round(gr)}gr`);
 export const keyOf = (gr, ea) => `${label(gr)}@${ea}`;
-
-// the factor at toy time tMs (ms): base to easeFrom, then eased to max(base, RING_SLOW) over EASE_MS
-export function shotFactor(tMs, base, easeFrom) {
-  const fR = Math.max(base, RING_SLOW);
-  if (!(tMs > easeFrom) || fR === base) return base;
-  const w = smoothstep((tMs - easeFrom) / EASE_MS);
-  return Math.exp(Math.log(base) * (1 - w) + Math.log(fR) * w);
-}
 
 // the drawn geometry of a contract sample (the latched state, the rest state) in drawnGeo's fields
 export function sampleGeo(q) {
@@ -74,7 +65,7 @@ export function preparePack(pack, C) {
   const row = pack.headline.row;
   return {
     pack, R, ev, G, dry, row, bolt: dry ? null : pack.manifest.bolt_gr, ea: pack.manifest.ea_kN,
-    tTaut_s: (ev.taut?.t_ms ?? row.t_first_taut_ms ?? 0) * 1e-3, easeFrom_ms: ev.end_bal03?.t_ms ?? row.t_end_ms, tEnd_s: R.t1,
+    tTaut_s: (ev.taut?.t_ms ?? row.t_first_taut_ms ?? 0) * 1e-3, endBal03_ms: ev.end_bal03?.t_ms ?? row.t_end_ms, tEnd_s: R.t1,
     src: `toy pack part=shot ${dry ? "dry fire" : `${pack.manifest.bolt_gr} gr`}, EA ${pack.manifest.ea_kN} kN (shot_dynamics ${pack.manifest.sim_versions?.shot_dynamics || ""} + ringdown)`,
   };
 }
@@ -193,9 +184,7 @@ export class ShotPlay {
   }
 
   factor() {
-    const P = this.pack();
-    if (!P || !this.run || this.run.phase !== "run") return this.slow0;
-    return shotFactor(this.run.t * 1e3, this.slow0, P.easeFrom_ms);
+    return this.slow0; // one factor from the break to the end of the ring-down
   }
 
   // advance the clock by a frame of wall time dt (s); returns "done" when the settle to rest has finished
@@ -205,7 +194,7 @@ export class ShotPlay {
     if (r.phase === "wait" && this.packs.has(r.key)) r.phase = "run";
     const P = this.pack();
     if (r.phase === "run") {
-      r.t += dt * shotFactor(r.t * 1e3, this.slow0, P.easeFrom_ms);
+      r.t += dt * this.factor();
       if (r.t >= P.tEnd_s) {
         r.t = P.tEnd_s;
         r.phase = "settle";
