@@ -1047,8 +1047,10 @@ def shared_build_cache(settings: dict, env: dict) -> dict:
     scratch/twin_cache (often cold in wt2/merge). A branch that leaves build.py's key unchanged then finds main's
     builds warm. Safe with readers at once: the key hashes the twin's code and inputs; build.py writes through a
     per-process temp file and os.replace, and a claim file makes one process compute a key while the others wait.
-    Off by default: with PX2_TWIN_CACHE_DIR set, two timing asserts (tests/test_golden.py, tests/test_twin_api.py)
-    are skipped, as they already are in the merge suite."""
+    Since audit P-D (12-21) build.CACHE_DIR defaults to this same folder for any caller that sets nothing, so a
+    targeted run shares it whether this is on or off, and the two timing asserts (tests/test_golden.py,
+    tests/test_twin_api.py) no longer depend on PX2_TWIN_CACHE_DIR: turning it on is harmless (selftest T94 pins the
+    default off)."""
     if settings.get("targeted_shared_builds") and merge_prewarm_on(settings):
         bdir = os.path.join(STATE, "twin_build_cache")
         os.makedirs(bdir, exist_ok=True)
@@ -2375,31 +2377,112 @@ def pick_shards(settings: dict, mem: tuple[float, float] | None, idle: float | N
                + (f", {idle:.1f} idle cores" if idle is not None else "") + f": {n} of at most {max(top, base)}, decided by {by}")
 
 
-def prune_build_cache(bdir: str, keep: int) -> None:
-    """Keep the newest `keep` *.json entries in the persistent build cache and drop stale temp/claim files."""
+BUILD_GROUP = re.compile(r"^(.+?)_([0-9a-f]{24})")  # <build>_<key[:24]>: the build JSON and everything baked for it
+BUSY_SUFFIXES = (".claim", ".tmp", ".baking")
+MAIN_KEYS_SCRIPT = ("import json\n"
+                    "from px2_twin.core.engine import TwinEngine\n"
+                    "from px2_twin.twin.build import cache_key, list_builds, load_definition\n"
+                    "e = TwinEngine()\n"
+                    "print('KEYS ' + json.dumps({n: cache_key(n, load_definition(n), e)[:24] for n in list_builds()}))\n")
+_main_keys_memo: dict[str, set[str]] = {}
+
+
+def main_build_keys() -> set[str] | None:
+    """The 24-hex build keys of every build at main's tip (by build.cache_key, in a subprocess in MAIN), remembered
+    per main commit. None when they cannot be computed (prune_build_cache then keeps the newest keys only)."""
+    rc, sha = git_out(MAIN, "rev-parse", "HEAD")
+    sha = sha.strip()
+    if rc != 0 or not sha:
+        return None
+    if sha not in _main_keys_memo:
+        try:
+            py = load_queue()[0].get("python") or sys.executable
+        except SystemExit:
+            py = sys.executable
+        try:
+            r = subprocess.run([py, "-c", MAIN_KEYS_SCRIPT], cwd=MAIN, capture_output=True, text=True, timeout=180)
+            line = next((ln for ln in r.stdout.splitlines() if ln.startswith("KEYS ")), "")
+            _main_keys_memo[sha] = set(json.loads(line[5:]).values()) if line else set()
+        except (OSError, subprocess.TimeoutExpired, ValueError):
+            return None
+        if not _main_keys_memo[sha]:
+            _main_keys_memo.pop(sha)
+            return None
+    return _main_keys_memo[sha]
+
+
+def _prune_folder(d: str, max_age_s: float, max_bytes: float) -> None:
+    """Drop files in folder ``d`` (recursively) older than ``max_age_s`` by last write or use, then the oldest until
+    the folder holds at most ``max_bytes``."""
+    if not os.path.isdir(d):
+        return
+    now, files = time.time(), []
+    for base, _dirs, names in os.walk(d):
+        for fn in names:
+            fp = os.path.join(base, fn)
+            try:
+                st = os.stat(fp)
+            except OSError:
+                continue
+            if fn.endswith(BUSY_SUFFIXES) and now - st.st_mtime < 3600:
+                continue
+            files.append((st.st_mtime, st.st_size, fp))
+    files.sort(reverse=True)
+    total = 0.0
+    for mt, size, fp in files:
+        total += size
+        if now - mt > max_age_s or total > max_bytes:
+            try:
+                os.remove(fp)
+            except OSError:
+                pass
+
+
+def prune_build_cache(bdir: str, keep: int, protect: set[str] | None = None) -> None:
+    """Keep the `keep` most recently used build keys in the persistent build cache, each WITH every file of its key
+    (build JSON, toy packs, ring tables, shot family: all named <build>_<key[:24]>...), so a build is never dropped
+    while its packs stay (audit P-D, 12-21: keeping the 20 newest *.json evicted main's p2_sized build and kept its six
+    packs). Never dropped either: main's current keys (``protect``, else main_build_keys()) and a key with a live
+    claim, temp or bake-lock file. Stale temp and claim files (over 1 h) go. ``answers/`` keeps 2 days and at most
+    1 GB, ``stages/`` (build.py stage caches) 7 days and at most 2 GB, oldest first."""
     if not os.path.isdir(bdir):
         return
     now = time.time()
-    jsons = []
+    if protect is None:
+        protect = main_build_keys() or set()
+    groups: dict[tuple[str, str], dict] = {}
     for fn in os.listdir(bdir):
         fp = os.path.join(bdir, fn)
         if not os.path.isfile(fp):
             continue
         try:
             mt = os.path.getmtime(fp)
-            if fn.endswith(".json"):
-                jsons.append((mt, fp))
-            elif (fn.endswith(".tmp") or fn.endswith(".claim")) and now - mt > 3600:
+            if (fn.endswith(".tmp") or fn.endswith(".claim")) and now - mt > 3600:
                 os.remove(fp)
+                continue
         except OSError:
-            pass
-    if keep >= 0 and len(jsons) > keep:
-        jsons.sort(key=lambda x: x[0], reverse=True)
-        for _, fp in jsons[keep:]:
-            try:
-                os.remove(fp)
-            except OSError:
-                pass
+            continue
+        m = BUILD_GROUP.match(fn)
+        if not m:
+            continue
+        g = groups.setdefault((m.group(1), m.group(2)), {"files": [], "mt": 0.0, "busy": False})
+        g["files"].append(fp)
+        if fn.endswith(BUSY_SUFFIXES):     # being written or baked: kept, but not counted as a use
+            g["busy"] = g["busy"] or now - mt < (3 * 3600 if fn.endswith(".baking") else 3600)
+        else:
+            g["mt"] = max(g["mt"], mt)
+    if keep >= 0:
+        order = sorted(groups.items(), key=lambda kv: kv[1]["mt"], reverse=True)
+        for i, ((_name, key), g) in enumerate(order):
+            if i < keep or key in protect or g["busy"]:
+                continue
+            for fp in g["files"]:
+                try:
+                    os.remove(fp)
+                except OSError:
+                    pass
+    _prune_folder(os.path.join(bdir, "answers"), 2 * 86400.0, 1e9)
+    _prune_folder(os.path.join(bdir, "stages"), 7 * 86400.0, 2e9)
 
 
 def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float, low_priority: bool = False,

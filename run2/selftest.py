@@ -3325,6 +3325,39 @@ def B10_queue_errors_and_heavy_tasks():
     assert env(_browser_priority=True).get("PX2_BROWSER_PRIORITY") == "1" and "PX2_BROWSER_PRIORITY" not in env()
 
 
+@test
+def TPD_the_build_cache_pruner_keeps_or_drops_a_build_key_with_all_its_files():
+    # Audit P-D 12-21: the old pruner kept the 20 newest *.json, toy packs included, and evicted main's p2_sized build
+    # while its packs stayed. Now whole keys go, newest kept, main's keys and keys being built never; answers/ by age.
+    r2, d = fast_unit("tpd")
+    b = os.path.join(d, "cache")
+    os.makedirs(os.path.join(b, "answers"))
+    now = time.time()
+
+    def mk(fn, age_s):
+        fp = os.path.join(b, fn)
+        open(fp, "w").write("{}")
+        os.utime(fp, (now - age_s, now - age_s))
+        return fp
+
+    k = {n: (c * 24) for n, c in (("new", "a"), ("old", "b"), ("main", "c"), ("busy", "d"), ("older", "e"))}
+    for n, age in (("new", 10), ("old", 500), ("main", 9000), ("busy", 8000), ("older", 7000)):
+        mk(f"p2_sized_{k[n]}.json", age)
+        for part in ("cocking", "lever"):
+            mk(f"p2_sized_{k[n]}_toy_{part}_1.json", age - 5)
+        mk(f"p2_sized_{k[n]}{'0' * 40}_ring_table_1.pkl", age)
+    mk(f"p2_sized_{k['busy']}.json.claim", 60)
+    mk("p2_sized_" + "f" * 24 + ".123.tmp", 4000)          # a stale temp file of a crashed write
+    old_ans, new_ans = mk(os.path.join("answers", "p2_sized_x.json"), 3 * 86400), mk(os.path.join("answers", "p2_sized_y.json"), 60)
+    r2.prune_build_cache(b, 2, protect={k["main"]})
+    left = sorted(os.listdir(b))
+    for n, kept in (("new", True), ("old", True), ("main", True), ("busy", True), ("older", False)):
+        files = [f for f in left if f.startswith(f"p2_sized_{k[n]}")]
+        assert (len(files) >= 4) if kept else not files, (n, files, left)
+    assert not any(f.endswith(".tmp") for f in left), left
+    assert not os.path.exists(old_ans) and os.path.exists(new_ans)
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
