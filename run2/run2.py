@@ -6018,7 +6018,7 @@ def cmd_submit(task: dict) -> int:
 QUESTIONS = os.path.join(STATE, "questions")
 
 
-def write_question(tid: str, question: str, options: list[str], picture: str) -> tuple[str, str]:
+def write_question(tid: str, question: str, options: list[str], picture: str, free: bool = False) -> tuple[str, str]:
     """run2_state/questions/<ID>.json for the asker (shape in run2/README.md, "Questions to Gabriel"). Returns
     (path, "") or ("", why not). Options: 2 to 4, the recommended one first. The picture is copied beside it."""
     if options and not 2 <= len(options) <= 4:
@@ -6045,6 +6045,7 @@ def write_question(tid: str, question: str, options: list[str], picture: str) ->
         os.makedirs(os.path.join(QUESTIONS, "archive"), exist_ok=True)
         os.replace(old_answer, os.path.join(QUESTIONS, "archive", f"{tid}.{time.strftime('%Y%m%d_%H%M%S')}.answer.json"))
     q = {"id": tid, "status": "open", "asked_at": now_iso(), "question": question, "options": list(options),
+         "kind": "ask" if free else "task",
          "recommended": 0 if options else None, "picture": pic or str(card.get("picture") or ""), "card": card,
          "answer_file": os.path.join(QUESTIONS, f"{tid}.answer.json")}
     write_json_atomic(path, q)
@@ -6070,6 +6071,11 @@ def apply_answer(tid: str) -> str:
     label = opts[opt] if isinstance(opt, int) and 0 <= opt < len(opts) else ""
     append_line("questions.jsonl", json.dumps({"t": now_iso(), "event": "answered", "task": tid, "option": opt,
                                                "text": text, "answered_at": a.get("answered_at") or ""}))
+    if q.get("kind") == "ask":            # `run2.py ask`: no parked task to unblock, the coordinator applies it
+        q.update(status="needs_coordinator", answer=a)
+        write_json_atomic(qp, q)
+        say(f"QUESTION_ANSWERED {tid}: {label or text[:120]!r} (asked with `ask`; the coordinator applies it)")
+        return f"{tid}: answered; left for the coordinator"
     if opts and opt == q.get("recommended", 0):
         note = label + (f" ({text})" if text and text != label else "")
         post_cmd("unblock", tid, note)
@@ -6162,6 +6168,11 @@ def main() -> int:
         if name == "escalate":
             p.add_argument("--option", action="append", default=[], help="2 to 4 answers, the recommended one first")
             p.add_argument("--picture", default="", help="one picture of the issue, copied to run2_state/questions/")
+    p_ask = sub.add_parser("ask", help="a question for Gabriel that no parked task carries (through the asker)")
+    p_ask.add_argument("question_id", help="an id that is no task's, e.g. PULL-VALUE")
+    p_ask.add_argument("--note", required=True, help="the question, in his template")
+    p_ask.add_argument("--option", action="append", default=[], help="2 to 4 answers, the recommended one first")
+    p_ask.add_argument("--picture", default="", help="one picture, copied to run2_state/questions/")
     p_ans = sub.add_parser("answer", help="apply run2_state/questions/<ID>.answer.json")
     p_ans.add_argument("task_id", nargs="?", default="")
     p_ans.add_argument("--all", action="store_true")
@@ -6186,6 +6197,15 @@ def main() -> int:
     if args.cmd == "scorecard":
         print(scorecard(max(args.last, 1)))
         return 0
+    if args.cmd == "ask":
+        qid = args.question_id.strip()
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{1,60}", qid) or qid in {t["id"] for t in load_queue()[1]}:
+            print(f"ask: {qid!r} must be a short id that is no task's (a parked task is asked with escalate).")
+            return 2
+        qpath, why = write_question(qid, args.note.strip(), [o.strip() for o in args.option if o.strip()],
+                                    args.picture.strip(), free=True)
+        print(f"Question for the asker: {qpath}" if qpath else f"ask {qid}: {why}. Nothing was asked.")
+        return 0 if qpath else 2
     if args.cmd == "answer":
         for line in (apply_answers() if args.all or not args.task_id else [apply_answer(args.task_id)]):
             print(line)

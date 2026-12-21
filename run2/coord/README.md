@@ -142,5 +142,9 @@ Claude app", held in another session so the coordinator is never blocked. Gabrie
 the desktop app with Remote Control on (a session started by another session cannot start sessions under Remote
 Control), from his brief `OneDrive\PX2\px2_asker_brief.md`. It runs `asker.py wait` as a background job, asks, writes
 the answer with `asker.py answer`, and waits again. It needs no session ids: the files are the interface. If no answer
-file appears and `asker.py pending` shows the question unseen for over 10 min, the asker is down: ask with
-AskUserQuestion yourself and tell Gabriel it needs a restart.
+file appears and `asker.py pending` shows the question unseen for over 10 min, the asker is down: tell Gabriel in one
+line that it needs a restart, and keep working. Never ask with AskUserQuestion in your own session (Gabriel 12-21: "Ask
+me questions through the px2 asker session so it doesn't interrupt your session if I don't answer").
+A question that no parked task carries (a value to decide after a task merged, a batch before a family starts):
+`run2.py ask <QUESTION-ID> --note "..." --option "... (Recommended)" --option "..." --picture <png>`, with an id that
+is no task's. The watch reports its answer as an ANSWER line; you apply it.
