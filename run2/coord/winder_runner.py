@@ -9,7 +9,7 @@ Two lanes (audit 12-21, a09 F3: Winder was busy 15 % of the time, yet short solv
   * the long lane runs any job; the short lane runs only jobs expected to take <= SHORT_S and peak <= SHORT_PEAK_GB;
   * a short job may also take an idle long lane when no long job is waiting; a long job never takes the short lane;
   * two jobs run at once only if their expected peaks add up to <= RAM_BUDGET_GB (Winder's RAM minus room for
-    Gabriel's desktop);
+    the owner's desktop);
   * threads: a job alone on Winder gets threads_winder (6); the short lane gets 2 and a long job started next to a
     running short job gets 4 (6 physical cores);
   * expected time and peak: declared by the request (expect_s, peak_gb), else the last run of the same job name
@@ -17,8 +17,7 @@ Two lanes (audit 12-21, a09 F3: Winder was busy 15 % of the time, yet short solv
     (unknown counts as nonlinear, i.e. long);
   * Winder away: one lane only, everything on this PC as before (solves); pyjobs answer fallback_local and the
     client runs them in its own worktree.
-Assumed Winder: i7-8750H, 6 cores / 12 threads, 16 GB RAM (a 12-08 note, not read back yet; PX2_WINDER_RAM_GB
-overrides).
+Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB RAM (read back over SSH 12-21; PX2_WINDER_RAM_GB overrides).
 """
 
 from __future__ import annotations
@@ -34,7 +33,7 @@ from pathlib import Path
 
 os.environ["PX2_WINDER_DIRECT"] = "1"
 
-REPO = Path(r"C:\PX2work\main")
+REPO = Path(__file__).resolve().parents[2]   # the checkout this file is in (keep_runner.ps1 starts main's)
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
@@ -67,7 +66,8 @@ def _ORIG_SSH_WITH_DEVNULL(args: list[str], timeout: float):
 
 ccx._ssh = _robust_ssh
 
-LOG_PATH = Path(r"C:\PX2work\run2_state\winder_runner.log")
+# PX2_WINDER_RUNNER_LOG: a test runner (its own PX2_FE_CACHE queue) keeps its lines out of the run's log
+LOG_PATH = Path(os.environ.get("PX2_WINDER_RUNNER_LOG", r"C:\PX2work\run2_state\winder_runner.log"))
 
 # ---- Winder away (coordinator 12-08: Gabriel takes Winder with him at 07:30 on 12-09) ----------------------------
 # _winder_queue/winder_away.json = {"from": "<iso local time>", "kill_at": "<iso>", "note": "..."}.
@@ -142,7 +142,7 @@ def validate_solve_request(inp_raw: str, cache_root: Path) -> Path:
 
 # ---- lanes ---------------------------------------------------------------------------------------------------------
 WINDER_RAM_GB = float(os.environ.get("PX2_WINDER_RAM_GB", "16"))
-RAM_BUDGET_GB = WINDER_RAM_GB - 3.5          # Winder is also Gabriel's desktop
+RAM_BUDGET_GB = WINDER_RAM_GB - 3.5          # Winder is also the owner's desktop
 SHORT_S = 300.0
 SHORT_PEAK_GB = 6.0
 SHORT_THREADS = 2

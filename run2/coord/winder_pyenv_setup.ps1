@@ -2,7 +2,7 @@
 # Run ON WINDER as the normal user (no admin), copied there and started from msi over the runner's SSH config:
 #   scp -F <ssh_config> run2/coord/winder_pyenv_setup.ps1 winder:C:/PX2work/winder_py/
 #   ssh -F <ssh_config> winder powershell -NoProfile -ExecutionPolicy Bypass -File C:\PX2work\winder_py\winder_pyenv_setup.ps1
-# Winder is also Gabriel's desktop. This script writes only under C:\PX2work\winder_py (venv, pip cache, logs); it
+# Winder is also the owner's desktop. This script writes only under C:\PX2work\winder_py (venv, pip cache, logs); it
 # changes no PATH, registry, service, firewall or system setting and asks for no admin rights. It stops if anything
 # would need more.
 # Python: an existing Python 3.12 found by `py -3.12` is used to make the venv (nothing is installed system-wide).

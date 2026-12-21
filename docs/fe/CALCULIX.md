@@ -226,7 +226,7 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
 - Memory: meshing stops itself past 2.8 GB (`PX2_FE_MEM_GB`); ccx memory is printed. Cache: `C:\PX2work\fe_cache\<key>`.
 - Winder's queue has two lanes (12-21): a short solve (about 5 min or less, a few GB) runs beside a long one instead
   of waiting behind it. `fe.solve` sends the node count and whether the case is nonlinear; nothing to do in a script.
-- In-house Python FE (PARDISO station caches and the like) that peaks above about 3 GB: run it with
+- In-house Python FE (PARDISO station caches and the like) that peaks above 3 GB (`mem_class: heavy` in the queue): run it with
   `tools/fe/pyjob.py` (`python -m tools.fe.pyjob <script> --peak-gb <GB> --in <file> --out <path> --code <dir>`).
   It runs the committed code on Winder and brings the outputs back, checksummed, to the paths a local run writes;
   when Winder is away or the code is uncommitted it runs here behind `tools/fe/memgate.py`, which starts a job from

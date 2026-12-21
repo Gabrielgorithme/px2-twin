@@ -11,8 +11,8 @@ The rule, for a job whose peak is `peak_gb` (measured on its last run, or declar
   * peak <= LOCAL_MAX_GB (6 GB): above that the job runs on Winder or not at all (FE-1212's 5.68 GB pass is the
     largest that ran here without trouble; the 9 GB run of 12-05 nearly filled the commit).
 Both conditions must hold for `hold_s` (default 60 s) in a row. CAD-RESYNC (3.93 GB) needs 8.7 GB commit and
-3.0 GB RAM: it would have started at once. This is the "heavy" memory class (peak above 3 GB) of the task queue;
-the orchestrator runs at most one heavy job at a time.
+3.0 GB RAM: it would have started at once. A job whose peak is above 3 GB is `mem_class: heavy` in the task queue (QUEUE.json);
+the orchestrator runs at most one heavy task at a time.
 
     from tools.fe.memgate import wait_for_memory
     wait_for_memory(3.93)                    # blocks until the job fits, or raises FEError after max_wait_s
