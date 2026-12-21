@@ -37,7 +37,8 @@ from headless_dump import WARM_TIMEOUT_S, kill_tree, server_env, wait_build, wai
 @pytest.fixture(scope="session")
 def twin_server():
     """Base URL of a running app server whose default build (p2_sized since TWIN-FIX3) and p2_pick, which the tests
-    name, are warm, and the default build's lever pack (Play) is baked."""
+    name, are warm. The toy packs (Play) are waited for by ``_toy_packs_warm``, only before a test that uses them
+    (audit P-D 12-21: every browser test waited for all five bakes, up to ~25 min on a cold key)."""
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -48,17 +49,13 @@ def twin_server():
     try:
         wait_build(base, DEFAULT_BUILD, WARM_TIMEOUT_S, srv)  # the server warms its default in the background at start (TWIN-6)
         wait_build(base, "p2_pick", WARM_TIMEOUT_S, srv)  # the pages the tests open name p2_pick
-        # TOY-PLAY-FIX: Play needs the default build's packs, baked once per build by the server's warm-up (minutes
-        # after a code change); the Play tests' page limits are for the page, as warm_run does for a cold solve
-        from px2_twin.api.toy_bake import BACKGROUND_PARTS
-
-        for part in BACKGROUND_PARTS:  # (baked side by side: after the first, each wait is what is left of its bake)
-            wait_toy_pack(base, DEFAULT_BUILD, part, srv=srv)
+        _servers[base] = srv
         yield base
     finally:
         kill_tree(srv)
 
 
+_servers: dict[str, subprocess.Popen] = {}  # base URL -> the session server's process (for wait_toy_pack)
 TOY_PACK_PARTS = ("cocking", "lever", "latch")  # what toy/mode.js enterPlay() fetches (latch since TOY-LATCH)
 TOY_PACK_TIMEOUT_S = 3600.0  # a cold lever bake: 2419 s was the slowest seen on a loaded PC (a warm-up, not a budget)
 _toy_warm: dict[str, float] = {}
@@ -74,12 +71,24 @@ def _get_pack(base: str, part: str) -> float:
     return time.time() - t0
 
 
+def uses_toy_packs(request) -> bool:
+    """A test uses the toy packs (Play) when its file is a test_toy_* file or its module sets USES_TOY_PACKS = True."""
+    return request.path.name.startswith("test_toy_") or bool(getattr(request.module, "USES_TOY_PACKS", False))
+
+
 @pytest.fixture(autouse=True)
 def _toy_packs_warm(request):
-    """Before the first test_toy_* test that uses the session server: its default build's toy packs, baked (or read from
-    the cache) by the server itself, so Play's first fetch reads the cached file."""
-    if request.path.name.startswith(("test_toy_", "test_play_")) and "twin_server" in request.fixturenames and not _toy_warm:
+    """Before the first test that uses the toy packs and the session server: the default build's packs, baked (or read
+    from the cache) by the server itself, so Play's first fetch reads the cached file. First every pack Play loads
+    (``BACKGROUND_PARTS``, baked side by side by the server's warm-up: after the first, each wait is what is left of its
+    bake; TOY-PLAY-FIX, moved here from twin_server by audit P-D 12-21), then Play's own three fetched once. The Play
+    tests' page limits stay for the page, as warm_run does for a cold solve. No wait, budget or assertion changed."""
+    if uses_toy_packs(request) and "twin_server" in request.fixturenames and not _toy_warm:
         base = request.getfixturevalue("twin_server")
+        from px2_twin.api.toy_bake import BACKGROUND_PARTS
+
+        for part in BACKGROUND_PARTS:
+            wait_toy_pack(base, DEFAULT_BUILD, part, srv=_servers.get(base))
         with ThreadPoolExecutor(len(TOY_PACK_PARTS)) as ex:
             took = dict(zip(TOY_PACK_PARTS, ex.map(lambda p: _get_pack(base, p), TOY_PACK_PARTS)))
         _toy_warm.update(took)

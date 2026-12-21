@@ -344,12 +344,72 @@ def _expected_s(path: Path, part: str) -> float | None:
 BAKER = ToyBaker()
 
 
-def main(argv: list[str]) -> int:
-    """The child: bake one pack with toy_pack.get_pack (which writes it to the cache atomically)."""
-    build, part = argv[0], argv[1]
+def packs_ready(build: str, parts: tuple[str, ...] = BACKGROUND_PARTS) -> bool:
+    """True when every pack of ``parts`` for the build's current key is on disk (a pre-warm can skip the bake)."""
+    from px2_twin.twin.toy_pack import pack_path
+
+    return all(_readable(pack_path(build, part)[0]) for part in parts)
+
+
+def bake_missing(build: str, parts: tuple[str, ...] = BACKGROUND_PARTS, poll_s: float = 5.0) -> dict[str, str]:
+    """Bake, in this process and in order (``BACKGROUND_PARTS`` lists each part after the ones it reads, DEPS), every
+    pack of ``parts`` not on disk yet, for a background pre-warm (audit P-D 12-21: so the first Play test after a merge
+    finds them ready). Takes the same lock file as a server's bake, so a server never bakes the same pack at once (it
+    reports "another server" baking and serves the file when it lands); a pack a live server is baking is waited for
+    instead. Returns {part: "ready" | "baked in N s" | "waited N s" | "failed: ..."}."""
+    _register_parts()
+    from px2_twin.twin.toy_pack import get_pack, pack_path
+
+    out: dict[str, str] = {}
+    for part in parts:
+        path, _ = pack_path(build, part)
+        if _readable(path):
+            out[part] = "ready"
+            continue
+        lockfile = path.with_name(path.name + ".baking")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        t0 = time.time()
+        while _foreign_alive(lockfile) and not _readable(path):
+            time.sleep(poll_s)
+        if _readable(path):
+            out[part] = f"waited {time.time() - t0:.0f} s"
+            continue
+        lockfile.unlink(missing_ok=True)  # a crashed bake's lock (or none)
+        try:
+            fd = os.open(str(lockfile), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:  # a server took it in between: wait for its pack
+            while _foreign_alive(lockfile) and not _readable(path):
+                time.sleep(poll_s)
+            out[part] = "ready" if _readable(path) else "failed: another bake ended without the pack"
+            continue
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"pid": os.getpid(), "server_pid": os.getpid(), "t0": t0}, f)
+        try:
+            get_pack(build, part)
+            out[part] = f"baked in {time.time() - t0:.0f} s"
+        except Exception as exc:  # noqa: BLE001  (reported; the next part may not need it)
+            out[part] = f"failed: {type(exc).__name__}: {exc}"
+        finally:
+            if _read_lock(lockfile).get("pid") == os.getpid():
+                lockfile.unlink(missing_ok=True)
+    return out
+
+
+def _register_parts() -> None:
     import px2_twin.toy.toy_latch  # noqa: F401  (registers part=latch, as the server does)
     import px2_twin.toy.toy_trigger  # noqa: F401  (registers part=trigger)
     import px2_twin.toy.toy_trigger_loads  # noqa: F401  (registers part=trigger_loads)
+
+
+def main(argv: list[str]) -> int:
+    """The child: bake one pack with toy_pack.get_pack (which writes it to the cache atomically).
+    ``--all <build> [<build> ...]``: bake_missing for each build (the pre-warm's entry), one line per build."""
+    if argv and argv[0] == "--all":
+        for build in argv[1:]:
+            print(f"TOYPACKS {build} {json.dumps(bake_missing(build))}", flush=True)
+        return 0
+    build, part = argv[0], argv[1]
+    _register_parts()
     from px2_twin.twin.toy_pack import get_pack
 
     from px2_twin.twin.toy_pack import pack_path
