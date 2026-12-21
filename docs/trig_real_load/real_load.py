@@ -305,19 +305,28 @@ def table():
                 g["gap_R6_deg"] = (s["R6_held_deg"] - t["R6_held_deg"]
                                    if None not in (s.get("R6_held_deg"), t.get("R6_held_deg")) else None)
             grid.append(g)
-    for d in (0.0,) + REST_SWEEP:
+    for d in (0.1, 0.0, -0.1) + REST_SWEEP:
         for F, mu in REST_LOADS:
             for m in ("twin", "searcad"):
                 k = f"{m}|{F:g}|{mu:g}|{d:+.2f}"
                 if k in rows:
                     rest.append({"model": m, "rest_twin_deg": d, "rest_bench_deg": round(BENCH_REST_AT_TWIN0 + d, 2),
                                  "F_N": F, "mu": mu, **_flat(rows[k])})
+    # one-at-a-time sensitivity of the judged R6 cell (331 N mu 0.30, nominal rest): run "sens"
+    sens = {}
+    for tag in SENS:
+        k = f"twin_{tag}|331|0.3|+0.00"
+        if k in rows:
+            r = rows[k]
+            sens[tag] = {"F_N": 331.0, "mu": 0.30, "mu_st": r.get("mu_st"), "S1_Nmm": r.get("S1_Nmm"),
+                         "P02_Nmm": r.get("P02_Nmm"), "rest_twin_deg": 0.0, **_flat(r)}
     OUT.write_text(json.dumps({
         "provenance": "simulated (2D latch twins: latch_contact on the CAD contact outlines = 'twin'; SEAR-CAD's latch "
                       "= 'searcad'); springs, friction, rest offsets assumed; jar-off hand estimate on SEAR-CAD A7's "
                       "trigger mass (assumed). Raw rows: audit_out/trig_real_load/rows.jsonl (not committed)",
         "springs_by_mu": {str(k): {"mu_st": v[0], "S1_Nmm": v[1], "P02_Nmm": v[2]} for k, v in SPRINGS.items()},
-        "bench_rest_at_twin0_deg": BENCH_REST_AT_TWIN0, "grid": grid, "rest_sweep": rest}, indent=1, default=str)
+        "bench_rest_at_twin0_deg": BENCH_REST_AT_TWIN0, "grid": grid, "rest_sweep": rest,
+        "sensitivity_R6_331N_mu030": sens}, indent=1, default=str)
         + "\n", encoding="utf-8", newline="\n")
     f = lambda x: "-" if x is None else f"{_sig(x):g}"
     print("| F N | mu | twin floor | SC floor | gap % | twin r38 | twin R6 held | SC R6 held | twin break | SC break | "
@@ -333,6 +342,9 @@ def table():
     for r in rest:
         print(f"rest {r['model']:8s} twin {r['rest_twin_deg']:+.2f} bench {r['rest_bench_deg']:+.2f} F {r['F_N']:g} "
               f"mu {r['mu']} floor {f(r.get('floor_N'))} R6 {f(r.get('R6_held_deg'))} break {f(r.get('break_deg'))} "
+              f"conv {r.get('conv_ok')} {r.get('error') or ''}")
+    for tag, r in sens.items():
+        print(f"sens {tag:12s} R6 {f(r.get('R6_held_deg'))} floor {f(r.get('floor_N'))} break {f(r.get('break_deg'))} "
               f"conv {r.get('conv_ok')} {r.get('error') or ''}")
 
 

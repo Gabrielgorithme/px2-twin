@@ -9,7 +9,7 @@ finger at the groove's far end, arm 34.24 mm). Grid 331 / 368.9 / 408 / 517 N x 
 step (ledger #13: pull ≤ 0.46 %, break ≤ 0.0007°, R6 ≤ 0.001°). SEAR-CAD's model reproduces its own 517 N rows exactly
 (18.01 N, 3.561°).
 - **Floor, 331 N mu 0.05 (ledger #1):** 11.2 N twin / 12.9 N SEAR-CAD (simulated). Against 15 N: short by 3.8 / 2.1 N.
-  Against 10 N: margin 1.2 N (u 0.90) / 2.9 N. Rest set 0.1° light: 10.8 N.
+  Against 10 N: margin 1.2 N (u 0.90) / 2.9 N. Rest set 0.1° light: 10.8 N (`rest_sweep`, twin +0.10).
 - **R6, 331 N mu 0.30 (ledger #3, real limit ≤ 0°):** twin -0.03° (passes by 0.03°), SEAR-CAD -0.77°. Twin with the rest
   0.1° light (bench -0.70°, inside the bench reading): **+0.07°, self-opening**; -0.90°: -0.13°; -1.0°: -0.24°. R6 holds for
   bench rest ≤ -0.77°. The CAD outlines took most of the margin the bench sheet quotes (-0.53°, older outline).
@@ -19,7 +19,8 @@ step (ledger #13: pull ≤ 0.46 %, break ≤ 0.0007°, R6 ≤ 0.001°). SEAR-CAD
   bush end -1.585°. SEAR-CAD would reach 15 N at about -1.33°, past the -1.0° limit and past -1.2° where the sear lands
   on another trigger surface (TRIG-HW §6), and into TRIG-INSERT's 0.74° over-travel margin.
 - Jar-off (ledger #18, reported): 110 g trigger alone / 76 g with the hook at 331 N mu 0.05 (hand on simulated torque).
-Auditor: check `real_load.json` grid rows 331 N, the R6 interpolation (`_twin_once`), and the springs per column.
+Session 2 (rework): table() now writes the ±0.10° rest rows into `rest_sweep` and the R6 spring/friction rows into
+`sensitivity_R6_331N_mu030`; grid and earlier rest rows unchanged. Auditor: check `real_load.json` grid rows 331 N, the R6 interpolation (`_twin_once`), and the springs per column.
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
@@ -29,8 +30,8 @@ Auditor: check `real_load.json` grid rows 331 N, the R6 interpolation (`_twin_on
 | same at groove centre (29.77 mm) / build's r 38 governing | 12.8 / 10.3 N | - | - | simulated | same |
 | Floor 369 / 408 / 517 N mu 0.05, twin | 12.0 / 12.9 / 15.3 N | 15 N | - | simulated | same |
 | R6 held 331 N mu 0.30, twin, bench rest -0.80° | -0.03° | ≤ 0° (ledger #3, real limit) | 0.03° | simulated | same |
-| R6 same, rest -0.70 / -0.90 / -1.00° | +0.07 / -0.13 / -0.24° | ≤ 0° | fails / 0.13 / 0.24° | simulated | same, `rest_sweep` |
-| R6 same, P02 43.1 / mu_st 0.001 / S1 134.4 N mm | -0.03 / -0.15 / -0.17° | ≤ 0° | all hold | simulated, one at a time | audit_out rows (twin_*) |
+| R6 same, rest -0.70 / -0.90 / -1.00° | +0.07 / -0.13 / -0.24° | ≤ 0° | fails / 0.13 / 0.24° | simulated | real_load.json `rest_sweep` (twin, rest_twin_deg +0.10 / -0.10 / -0.20) |
+| R6 same, P02 43.1 / mu_st 0.001 / S1 134.4 N mm | -0.03 / -0.15 / -0.17° | ≤ 0° | all hold | simulated, one at a time | real_load.json `sensitivity_R6_331N_mu030` |
 | R6 331 N mu 0.30, SEAR-CAD model | -0.77° | ≤ 0° | 0.77° | simulated | real_load.json |
 | Break, band min (408 N mu 0.05) | 3.36° | ≥ 1.5° (ledger #4, real) | 1.86° | simulated | same |
 | Break, 331 N mu 0.30 twin / SEAR-CAD | 4.36 / 4.11° | ≤ 4° (ledger #4, guideline) | over by 0.36 / 0.11°, reported | simulated | same |
