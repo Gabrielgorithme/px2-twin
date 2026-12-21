@@ -104,6 +104,8 @@ Picture: [docs/cards/TRIG-INSERT_margin.png](../cards/TRIG-INSERT_margin.png).
   same frame; rest contact ~0.1°). **Margin 0.74°** = a **0.233 mm gap** between roller and trigger at the worst sear
   opening with the trigger on its stop (measured on the meshes). With the bench rest pushed to its −1.0° limit (bench
   sheet §3; the CAD holds the −0.80° set point): 0.54°.
+- **Governing number: the peak floor (19.82°), not the fully-open rest floor (18.41° meshes, 18.43° pack).** The
+  18.4° figure leaves ~2.1° to the stop and overstates the margin; the margin is 0.74° nominal and open (Open items, 1).
 - Nothing else stops the trigger before 23.5° (checked on every static part of the export).
 - **Tolerance stack, the project's own bands** (D12, Gabriel's process band, docs/sear_bearing/od7_tol.py: pivots
   ±0.048 mm, dowel seats ±0.02 mm, outline offsets ±0.02 mm; sensitivities measured on the meshes):
@@ -176,9 +178,11 @@ Picture: [docs/cards/TRIG-INSERT_margin.png](../cards/TRIG-INSERT_margin.png).
   test_play_trigger (`px2_twin/web/3d/test_toy_trigger.py`) had the same fixed 3.25° let-go in its "band_3p25" script
   (the trigger went back to rest instead of staying); it now lets go at the same pack band middle, end angle checked
   against it within the same 0.05°. Its roll-floor check (uncocked, the hand pulls the trigger past the roller's floor and it comes
-  back) pulled a fixed 5°: the floor is now 18.43° and the over-travel stop 20.51°, so 5° ran into the stop. It now pulls
-  half the room left to the stop (1.04°, at most the former 5°) and also checks it stays short of the stop. This is the
-  open stop-margin item seen in Play, not a fix of it.
+  back) pulled a fixed 5°: the floor with the sear fully open (the rest floor, not the governing number) is now 18.43°
+  and the over-travel stop 20.51° (toy), so 5° ran into the stop. It now pulls half the room left to the stop (1.04°, at
+  most the former 5°) and also checks it stays short of the stop. This is the open stop-margin item seen in Play, not a
+  fix of it: the governing number is the peak floor while the sear opens, 19.82° (meshes; 19.85° pack) vs the stop
+  20.56° (20.51° toy), 0.74° nominal (section 4).
 - **One test line adapted** (`px2_twin/web/3d/test_toy_trigger.py`, the force identity in test_play_trigger's setup):
   it asserted the pack's force equals the rounded F_string_N; it now asserts it is the build's unrounded latched force
   and rounds to F_string_N. Same check at the force's own precision; under Gabriel 12-20 ~14:55 (lock section 2, "don't
