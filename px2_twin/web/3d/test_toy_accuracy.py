@@ -327,7 +327,10 @@ def test_play_accuracy(twin_server):
         c0.wait(READY_OFF, 300)
         off = c0.js("""({ assume: document.querySelectorAll('[data-assume]').length, acc: !!document.getElementById('toy-acc'),
                          chip: !!document.getElementById('toy-chip-acc'), toy: !!(PX2V.toy && PX2V.toy.readouts),
-                         res: performance.getEntriesByType('resource').map((r) => r.name).filter((n) => /agree_walk|\\/toy\\//.test(n)) })""")
+                         res: performance.getEntriesByType('resource').map((r) => r.name).filter((n) => /agree_walk/.test(n)) })""")
+        # Play's modules under /toy/ may be loaded here: the idle page prefetches them (viewer.js warmPlaySoon, Gabriel
+        # 12-20 ~21:00: "Can't it start calculating the play mode in the background before I activate it"); nothing of
+        # Play may show, and the agreement walk is still not fetched
         assert off == {"assume": 0, "acc": False, "chip": False, "toy": False, "res": []}, off
 
         c = hb.page()
