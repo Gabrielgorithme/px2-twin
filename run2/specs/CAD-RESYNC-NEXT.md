@@ -12,7 +12,7 @@ His Tensioner fillet (saved 12-21 19:49), KNOB-M6X20-CAD and possibly TRIG-SELFH
 
 ## Files
 - Read: his CAD, read-only
-- Change: `data/meshes/px2_<read date>/` (new id), `data/cad_sync/`, `data/twin/builds/p2_sized.json` (mesh id), re-baked packs, `docs/cad/CAD-RESYNC-NEXT/`, `docs/handoffs/CAD-RESYNC-NEXT.md`
+- Change: `data/meshes/px2_<read date>/` (new id), `data/cad_sync/`, `data/twin/builds/p2_sized.json` (mesh id), `p2_pick_latch_spec.json` and the sear row of the part map (step 3 only), re-baked packs, `docs/cad/CAD-RESYNC-NEXT/`, `docs/handoffs/CAD-RESYNC-NEXT.md`
 - Must not change: any CAD file; older mesh sets; `reference.json` accepts (write the commands, don't run them)
 
 ## Numeric rules
@@ -22,7 +22,7 @@ His Tensioner fillet (saved 12-21 19:49), KNOB-M6X20-CAD and possibly TRIG-SELFH
 ## Steps
 1. Read his CAD: changed files against the 12-21 read, with what changed. A change nobody listed is named first. Output: table.
 2. Export STEP and meshes under a new id; volumes within 0.01 % of SolidWorks. Point p2_sized at it.
-3. Re-derive what `px2_twin.cad_stale` lists as behind; re-bake the trigger packs if a trigger file changed. Output: cad_stale before and after.
+3. Apply the build-spec and part-map corrections listed in `docs/handoffs/TRIG-SELFHOLD.md` (the twin's sear sits 3.08 deg off his CAD) after checking them on the new meshes, shown old -> new. Re-derive what `px2_twin.cad_stale` lists as behind; re-bake the trigger packs if a trigger file changed. Output: cad_stale before and after.
 4. Measure the trigger over-travel margin on the new meshes (was 0.74 deg). Output: deg and mm.
 
 ## Done when
