@@ -1,6 +1,6 @@
 # Numeric rules and their source (standing; from the rules ledger of 2026-12-21)
 
-Every number the run judges PX2 against, with where it comes from and what kind of rule it is. Row numbers follow the 12-21 audit's rules ledger, so a handoff or audit can quote "ledger #19".
+Every number the run judges PX2 against, with where it comes from and what kind of rule it is. Row numbers follow the 12-21 audit's rules ledger (`docs/audit_next_run/rules_ledger.md`, with each rule's origin and reasoning), so a handoff or audit can quote "ledger #19".
 
 **Before you report a breach of a numeric rule** (Gabriel 12-21, for builders, auditors and spec writers): trace where the number comes from and whether it is a real limit or a guideline, and quote its row here. A **real limit** is his decision, a published source or a physical derivation: a miss is a finding, and lowering it is his. A **guideline** is an agent's default: a design may depart from it with a stated reason, and a miss is reported as "below the default, designed" or "not designed", never as a breach. Specs don't list guidelines among his limits.
 
