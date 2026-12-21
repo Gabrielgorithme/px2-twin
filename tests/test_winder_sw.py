@@ -1,0 +1,97 @@
+"""run2/coord/winder_sw.py pure parts: the read-only guard, failure detection, job polling, the native entry.
+No network, no SolidWorks."""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+_P = Path(__file__).resolve().parents[1] / "run2" / "coord" / "winder_sw.py"
+_spec = importlib.util.spec_from_file_location("winder_sw", _P)
+ws = importlib.util.module_from_spec(_spec)
+sys.modules["winder_sw"] = ws
+_spec.loader.exec_module(ws)
+
+READ_OK = [
+    "d = open_doc(r'C:/PX2work/sw_jobs/T/Components/Sear.SLDPRT')\nprint(mass(d), bodies(d))",
+    "print(d.GetSaveFlag())",
+    "mv = d.ActiveView; d.ViewZoomtofit2(); d.SaveBMP('x.bmp', 0, 0)",
+    "print(interference(asm, 'Sear-1'))\nprint(clearance(asm, 'Sear-1', 'Nut-1'))",
+    "x = comp.Name2\nif comp.Name == 'a': pass",
+    "# d.Save3(1, 0, 0) in a comment is fine\nprint(dim(d, 'D1@Sketch1'))",
+    "print(inventory(d)); print(fillet_record(d))",
+    "import json\nopen('C:/PX2work/sw_jobs/T/out/result.json', 'w').write(json.dumps({'a': 1}))",
+]
+READ_BAD = [
+    "d.Save3(1, 0, 0)",
+    "d.Extension.SaveAs3(p, 0, 1, None, None, 0, 0)",
+    "save_verified(d)",
+    "p = d.Parameter('D1@Sketch1'); p.SetSystemValue3(0.01, 1, None)",
+    "p.SystemValue = 0.002",
+    "d.EditRebuild3()",
+    "d.ForceRebuild3(False)",
+    "d.FeatureManager.FeatureExtrusion3(True, False)",
+    "d.SketchManager.CreateLine(0, 0, 0, 1, 1, 0)",
+    "comp.Transform2 = xf",
+    "set_dim(d, 'D1@Sketch1', value_mm=2)",
+    "f = getattr(d, 'Save3')",
+    "asm.AddMate5(0, 0, False, 0, 0, 0, 0, 0, 0, 0, 0, False, False, 0)",
+    "d.EditDelete()",
+    "exec(open('x.py').read())",
+    "feat.Name = 'NewName'",
+]
+
+
+@pytest.mark.parametrize("code", READ_OK)
+def test_read_only_allows_reads(code):
+    assert ws.read_only_violations(code) == []
+
+
+@pytest.mark.parametrize("code", READ_BAD)
+def test_read_only_refuses_saves_and_edits(code):
+    assert ws.read_only_violations(code), code
+
+
+def test_read_only_refused_before_any_network(monkeypatch):
+    monkeypatch.setattr(ws, "tunnel_up", lambda: pytest.fail("network touched"))
+    with pytest.raises(ws.WinderError) as e:
+        ws.call("sw_run_script", {"code": "d.Save3(1, 0, 0)"}, read_only=True)
+    assert e.value.code == 5 and "read-only" in str(e.value)
+    monkeypatch.setenv(ws.ENV_READ_ONLY, "1")
+    with pytest.raises(ws.WinderError):
+        ws.call("sw_run_script", {"code": "save_verified(d)"})
+
+
+def test_failed_script_exits_4(monkeypatch, capsys):
+    out = "line 1\n\n--- ERREUR ---\nTraceback (most recent call last):\n  File \"<sw_script>\", line 2\nAttributeError: x"
+    monkeypatch.setattr(ws, "tunnel_up", lambda: True)
+
+    async def fake(tool, args, max_wait, out_png=""):
+        return out, False
+    monkeypatch.setattr(ws, "_acall", fake)
+    assert ws.main(["sw_run_script", "--args", json.dumps({"code": "print(1)"})]) == 4
+    assert "AttributeError: x" in capsys.readouterr().err
+
+
+def test_script_error_forms():
+    assert ws.script_error("ok\n(script terminé, aucune sortie)") == ""
+    assert ws.script_error("ERREUR :\nTraceback ...\nRuntimeError: boom") == "RuntimeError: boom"
+    assert "AttributeError" in ws.script_error("a\n--- ERREUR ---\nTraceback\nAttributeError: no")
+    env = {"ok": False, "error": {"kind": "wrong_api_name", "message": "no FeatureByName", "hint": "use feature()"}}
+    assert ws.script_error(json.dumps(env)).startswith("wrong_api_name")
+    assert ws.script_error(json.dumps({"ok": True, "stdout": "--- not an error"})) == ""
+    # a script that prints its own caught traceback is not a failure
+    assert ws.script_error("Traceback (most recent call last):\n caught and handled") == ""
+
+
+def test_job_detection():
+    assert ws._job_of("[tâche 12] script : en cours. SolidWorks continue ; sw_job_result(12) pour la suite.") == 12
+    assert ws._job_of(json.dumps({"ok": True, "state": "running", "job_id": 7})) == 7
+    assert ws._job_of(json.dumps({"ok": True, "state": "done", "job_id": None})) is None
+    assert ws._job_of("plain output") is None
+
+
+def test_mcp_config_is_loopback_only():
+    cfg = ws.mcp_config()["mcpServers"]["solidworks_winder"]
+    assert cfg["type"] == "http" and cfg["url"].startswith("http://127.0.0.1:") and cfg["url"].endswith("/mcp")

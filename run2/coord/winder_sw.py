@@ -14,6 +14,8 @@ Commands
     winder_sw.py sw_run_script --args-file args.json          (any tool: JSON object of its arguments)
     winder_sw.py sw_api_lookup --args '{"interface": "IModelDocExtension", "contains": "Save"}'
     winder_sw.py sw_screenshot --out shot.png
+    winder_sw.py sw_run_script --script check.py --read-only  (refuses any save or edit call; see READ-ONLY below)
+    winder_sw.py mcp-config --out winder_mcp.json             (native HTTP MCP entry for a session; see NATIVE below)
     winder_sw.py check  Components/LeftCam.SLDPRT ...         (SHA-256 here vs Winder's OneDrive\\PX2, no copy)
     winder_sw.py job-copy CAM-FLOOR Components/LeftCam.SLDPRT ...
     winder_sw.py fetch CAM-FLOOR out/result.json  C:/PX2work/wt2/wN/docs/cam_floor/  [-r]
@@ -26,8 +28,29 @@ Rules (Gabriel 12-20, run2/coord/README.md "SolidWorks on Winder"):
   - Results come back with `fetch` (scp with run2_state/winder/ssh_config) into the task worktree.
   - No deletes on Winder except files the task created inside its own sw_jobs/<TASK-ID>/ folder.
 
-Exit codes: 0 ok, 2 tunnel down, 3 Winder MCP not answering, 4 tool error, 5 hash mismatch / refused, 6 scp failed.
-Importable: call(tool, args), run_script(code), check(rels), job_copy(task, rels), fetch(task, rel, dest).
+READ-ONLY (Gabriel 12-21, answer 4: Winder's SolidWorks for read-only CAD checks, measure and read back, never save;
+edits and saves on this PC only). `--read-only`, or WINDER_SW_READ_ONLY=1 in the environment (the orchestrator sets it
+for a read-lane task, so the worker cannot drop it), refuses before sending any script that contains a save call
+(Save*, SaveAs*, save_verified, backup_zip), an edit call (dimension, feature, sketch, mate, component, material,
+rename, suppress, delete, rebuild, pose: see READ_ONLY_DENY) or exec/eval. It is a guard against mistakes, not
+against a determined script; job-copy / check (this tool's own copy code) still work.
+
+Failures: a script that raised comes back as text ("--- ERREUR ---" + traceback, or "ERREUR :" from the tool) without
+the MCP isError flag (8 of 39 failed CAM-FLOOR scripts exited 0 on 12-20). `script_error(text)` finds it and the
+call raises WinderError(code 4): exit 4 with the traceback on stderr. A structured result (GG-SolidWorks-MCP envelope,
+{"ok": false, ...}) is read the same way, and its state/job_id drive the polling.
+
+NATIVE: `mcp-config` writes the session MCP entry {"type": "http", "url": "http://127.0.0.1:<local tunnel port>/mcp"}
+named solidworks_winder, for `claude --mcp-config`: one persistent session instead of a new process and MCP session
+per call (6.5 s per ping through this script against 0.6 s locally). Only the loopback end of the tunnel goes in it;
+the tunnel itself comes from run2_state/winder/ssh_config. A native entry bypasses this script's OneDrive refusal
+and READ-ONLY guard: give it to a task only once Winder's MCP enforces them itself (GG-SolidWorks-MCP deny-paths /
+read-only settings); until then read-lane tasks use this script.
+
+Exit codes: 0 ok, 2 tunnel down, 3 Winder MCP not answering, 4 tool or script error, 5 hash mismatch / refused,
+6 scp failed.
+Importable: call(tool, args), run_script(code), check(rels), job_copy(task, rels), fetch(task, rel, dest),
+read_only_violations(code), script_error(text), mcp_config().
 """
 from __future__ import annotations
 
@@ -42,7 +65,7 @@ import subprocess
 import sys
 import time
 
-HOST, PORT = "127.0.0.1", 8793
+HOST, PORT = "127.0.0.1", int(os.environ.get("WINDER_SW_PORT", "8793"))     # loopback end of the SSH tunnel
 URL = f"http://{HOST}:{PORT}/mcp"
 SSH_CONFIG = "C:/PX2work/run2_state/winder/ssh_config"
 TUNNEL_CMD = (f"ssh -F {SSH_CONFIG} -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -N "
@@ -54,12 +77,85 @@ JOB_RE = re.compile(r"^\[t\S*che (\d+)\]")          # "[tâche N] ... sw_job_res
 TASK_RE = re.compile(r"^[A-Z0-9][A-Z0-9_.-]{0,63}$")
 
 TOOLS = ("sw_ping", "sw_run_script", "sw_job_result", "sw_tree", "sw_screenshot", "sw_api_lookup")
+ENV_READ_ONLY = "WINDER_SW_READ_ONLY"
+
+# Calls a read-only check never makes. Matched as `name(` (methods and toolbox functions) or as a quoted name
+# (getattr), case-sensitive like the COM API. SaveBMP (a picture) and GetSaveFlag (a read) are allowed.
+READ_ONLY_CALLS = (
+    r"Save(?!BMP)\w*", r"SaveAs\w*", "save_verified", "backup_zip", r"SaveToFile\w*",
+    r"ForceRebuild\d*", r"EditRebuild\d*", r"Rebuild\w*",
+    r"SetSystemValue\d*", r"SetValue\d*", "set_dim", r"SetMaterialPropertyName\d*", r"SetUserPreference\w*",
+    r"Feature(?:Extrusion|Cut|Fillet|Chamfer|Revolve|Sweep|Loft|Shell)\w*", r"Insert\w+", r"Create\w*Feature\w*",
+    r"EditSketch\w*", r"EditFeature\w*", r"ModifyDefinition\w*", r"EditSuppress\w*", r"EditUnsuppress\w*",
+    r"EditDelete\w*", r"DeleteSelection\w*", r"Delete\w*Feature\w*", r"AddMate\w*", r"AddComponent\w*",
+    r"ReplaceComponents\w*", r"ReplaceReferencedDocument\w*", r"BreakAllExternalFileReferences\w*",
+    r"SketchManager", r"FeatureManager", r"Add(?:Dimension|Relation)\w*", r"Create(?:Line|Arc|Circle|Spline)\w*",
+    "sketch_define", "fillet_reapply", "fillet", "cut_extrude", "boss_extrude", "sweep", "reload",
+    r"SetSuppression\w*", r"Rename\w*", r"Move\w*Component\w*", r"exec", r"eval", r"__import__",
+)
+READ_ONLY_ASSIGN = ("SystemValue", "Transform2", "Name", "Name2", "MaterialPropertyName", "Suppressed")
+READ_ONLY_QUOTED = (r"Save(?!BMP)\w*", r"SetSystemValue\d*", r"EditRebuild\d*", r"ForceRebuild\d*")
+READ_ONLY_DENY = re.compile(
+    r"(?<!\w)(?:" + "|".join(READ_ONLY_CALLS) + r")\s*\(|"                   # foo(  or  doc.Foo(
+    r"[\"'](?:" + "|".join(READ_ONLY_QUOTED) + r")[\"']|"                    # getattr(doc, "Save3")
+    r"\.(?:" + "|".join(READ_ONLY_ASSIGN) + r")\s*=(?!=)")                  # x.SystemValue = ...
+ERR_MARKERS = ("--- ERREUR ---",)          # the server's marker for an uncaught exception in a script
 
 
 class WinderError(RuntimeError):
     def __init__(self, msg: str, code: int):
         super().__init__(msg)
         self.code = code
+
+
+def read_only_violations(code: str) -> list[str]:
+    """Save or edit calls in a script (empty list: allowed in the read-only lane). Comments are ignored."""
+    hits = []
+    for n, line in enumerate(code.splitlines(), 1):
+        bare = line.split("#", 1)[0]
+        for m in READ_ONLY_DENY.finditer(bare):
+            hits.append(f"line {n}: {m.group(0).strip()}")
+    return hits
+
+
+def script_error(text: str) -> str:
+    """The error in a tool result that came back without isError, or "": a traceback, the tool's "ERREUR :" text,
+    or a structured envelope with ok false."""
+    t = (text or "").strip()
+    if t.startswith("{"):
+        try:
+            env = json.loads(t)
+            if isinstance(env, dict) and env.get("ok") is False:
+                err = env.get("error") or {}
+                return f"{err.get('kind', 'error')}: {err.get('message', '')} {err.get('hint', '')}".strip()
+        except ValueError:
+            pass
+    if t.startswith("ERREUR :"):
+        return t.splitlines()[-1] if t.splitlines() else t
+    for mk in ERR_MARKERS:
+        if mk in t:
+            tail = [x for x in t[t.index(mk):].splitlines() if x.strip()]
+            return tail[-1] if tail else mk
+    return ""
+
+
+def _job_of(text: str) -> int | None:
+    """Job id when the result says the script went to the background (French text today, or the envelope)."""
+    t = (text or "").strip()
+    if t.startswith("{"):
+        try:
+            env = json.loads(t)
+            if isinstance(env, dict) and env.get("state") in ("running", "queued") and env.get("job_id"):
+                return int(env["job_id"])
+        except ValueError:
+            pass
+    m = JOB_RE.match(t)
+    return int(m.group(1)) if m and "sw_job_result" in t else None
+
+
+def mcp_config(name: str = "solidworks_winder") -> dict:
+    """The native HTTP MCP entry for a session's --mcp-config (see NATIVE in the module docstring)."""
+    return {"mcpServers": {name: {"type": "http", "url": URL}}}
 
 
 def tunnel_up() -> bool:
@@ -109,29 +205,41 @@ async def _acall(tool: str, args: dict, max_wait: float, out_png: str = "") -> t
                         chunk.append(c.text)
                 is_err = is_err or bool(getattr(res, "isError", False))
                 text = "\n".join(chunk)
-                m = JOB_RE.match(text) if tool != "sw_job_result" or args.get("job_id") else None
-                if not m or "sw_job_result" not in text:
+                jid = _job_of(text) if tool != "sw_job_result" or args.get("job_id") else None
+                if jid is None:
                     texts.append(text)
                     break
                 if time.monotonic() - t0 > max_wait:
                     texts.append(text + f"\n[winder_sw: still running after {max_wait:.0f} s; follow it with "
-                                        f"`winder_sw.py sw_job_result --args '{{\"job_id\": {m.group(1)}}}'`]")
+                                        f"`winder_sw.py sw_job_result --args '{{\"job_id\": {jid}}}'`]")
                     break
-                print(f"[winder_sw: job {m.group(1)} running, {time.monotonic() - t0:.0f} s]", file=sys.stderr, flush=True)
-                res = await s.call_tool("sw_job_result", {"job_id": int(m.group(1)), "wait_s": POLL_S})
+                print(f"[winder_sw: job {jid} running, {time.monotonic() - t0:.0f} s]", file=sys.stderr, flush=True)
+                res = await s.call_tool("sw_job_result", {"job_id": jid, "wait_s": POLL_S})
     return "\n".join(texts), is_err
 
 
-def call(tool: str, args: dict | None = None, max_wait: float = 3600, out_png: str = "") -> str:
-    """Call one tool on Winder; polls sw_job_result until a long job ends (or max_wait). Raises WinderError."""
+def read_only_forced() -> bool:
+    return os.environ.get(ENV_READ_ONLY, "") not in ("", "0")
+
+
+def call(tool: str, args: dict | None = None, max_wait: float = 3600, out_png: str = "",
+         read_only: bool = False) -> str:
+    """Call one tool on Winder; polls sw_job_result until a long job ends (or max_wait). Raises WinderError: code 4
+    when the tool or the script failed (traceback or error text in the result, or isError), 5 when refused here."""
     if tool not in TOOLS:
         raise WinderError(f"unknown tool {tool!r}; tools: {', '.join(TOOLS)}", 5)
     args = dict(args or {})
     if tool == "sw_run_script":
         code = args.get("code", "")
-        if "onedrive" in code.lower() and not args.pop("_internal", False):
+        internal = bool(args.get("_internal", False))
+        if "onedrive" in code.lower() and not internal:
             raise WinderError("refused: the script names OneDrive. Never open or save inside Winder's OneDrive\\PX2; "
                               "copy with `winder_sw.py job-copy` and work in C:/PX2work/sw_jobs/<TASK-ID>/.", 5)
+        if (read_only or read_only_forced()) and not internal:
+            bad = read_only_violations(code)
+            if bad:
+                raise WinderError("refused (read-only lane: checks on Winder never save or edit; edits and saves are "
+                                  "done on this PC's SolidWorks): " + "; ".join(bad[:10]), 5)
         args.setdefault("wait_s", POLL_S)
     args.pop("_internal", None)
     if tool in ("sw_job_result", "sw_tree"):
@@ -149,11 +257,15 @@ def call(tool: str, args: dict | None = None, max_wait: float = 3600, out_png: s
                           "open in Gabriel's session. Park needs_human; never fall back to the local SolidWorks.", 3) from e
     if is_err:
         raise WinderError(text, 4)
+    if tool in ("sw_run_script", "sw_job_result", "sw_tree"):
+        err = script_error(text)
+        if err:
+            raise WinderError(f"the script failed on Winder: {err}\n{text[-3000:]}", 4)
     return text
 
 
-def run_script(code: str, fast: bool = True, max_wait: float = 3600) -> str:
-    return call("sw_run_script", {"code": code, "fast": fast}, max_wait=max_wait)
+def run_script(code: str, fast: bool = True, max_wait: float = 3600, read_only: bool = False) -> str:
+    return call("sw_run_script", {"code": code, "fast": fast}, max_wait=max_wait, read_only=read_only)
 
 
 # ---------------------------------------------------------------- job folders
@@ -267,7 +379,7 @@ def main(argv: list[str] | None = None) -> int:
     except Exception:                            # noqa: BLE001
         pass
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", help=f"a tool ({', '.join(TOOLS)}) or check / job-copy / fetch")
+    ap.add_argument("command", help=f"a tool ({', '.join(TOOLS)}) or check / job-copy / fetch / mcp-config")
     ap.add_argument("rest", nargs="*", help="check: files; job-copy: TASK files; fetch: TASK remote_rel dest")
     ap.add_argument("--args", default="", help="tool arguments as a JSON object")
     ap.add_argument("--args-file", default="", help="tool arguments from a JSON file")
@@ -276,6 +388,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-wait", type=float, default=3600, help="seconds to keep polling a long job")
     ap.add_argument("--out", default="", help="sw_screenshot: PNG path")
     ap.add_argument("-r", action="store_true", help="fetch: a folder")
+    ap.add_argument("--read-only", action="store_true", help="sw_run_script: refuse save and edit calls (also "
+                                                              f"forced by {ENV_READ_ONLY}=1)")
     a = ap.parse_args(argv)
     try:
         if a.command == "check":
@@ -286,6 +400,13 @@ def main(argv: list[str] | None = None) -> int:
             if len(a.rest) < 2:
                 ap.error("job-copy TASK-ID file [file ...]")
             print(json.dumps(job_copy(a.rest[0], a.rest[1:]), indent=1))
+            return 0
+        if a.command == "mcp-config":
+            text = json.dumps(mcp_config(), indent=1)
+            if a.out:
+                with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(text + "\n")
+            print(text)
             return 0
         if a.command == "fetch":
             if len(a.rest) != 3:
@@ -303,7 +424,7 @@ def main(argv: list[str] | None = None) -> int:
                 args["code"] = f.read()
         if a.slow:
             args["fast"] = False
-        print(call(a.command, args, max_wait=a.max_wait, out_png=a.out))
+        print(call(a.command, args, max_wait=a.max_wait, out_png=a.out, read_only=a.read_only))
         return 0
     except WinderError as e:
         print(f"winder_sw: {e}", file=sys.stderr)
