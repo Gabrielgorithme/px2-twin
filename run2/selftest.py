@@ -3076,7 +3076,18 @@ def B01_main_moved_skip_only_when_its_changes_cannot_reach_the_targeted_tests():
         R([("A", "docs/handoffs/NEW.md"), ("A", "data/other/new.json")], "tests/test_t.py")
     assert R([("M", "px2_twin/util/y.py")], "tests/test_t.py") == ""
     assert R([("M", "px2_twin/sims/b/sim.py")], "tests/test_t.py") == ""
+    # the audit note every merge adds (pilot 12-21): safe unless the tests' code names the ops/ folder
+    note = [("A", "ops/audits/T.1.md")]
+    assert R(note, "tests/test_t.py") == "" and R(note + [("A", "docs/handoffs/NEW.md")], "tests/test_t.py") == ""
+    _tree(root, {"px2_twin/core/validation.py": "from pathlib import Path\nA = Path('ops') / 'audits'\ndef seed():\n    pass\ndef evaluate():\n    pass\n",
+                 "tests/test_eval.py": "from px2_twin.core.validation import evaluate\ndef test_e():\n    evaluate()\n",
+                 "tests/test_seed.py": "from px2_twin.core import validation\ndef test_s():\n    validation.seed()\n"})
+    assert R(note, "tests/test_eval.py") == "", "the registry's reader alone (evaluate) blocked the skip"
+    _tree(root, {"tests/test_ops.py": "from pathlib import Path\nP = Path('ops') / 'audits'\ndef test_o():\n    pass\n"})
     unsafe = [
+        ("audit note, tests that read ops/", note, "tests/test_ops.py"),
+        ("audit note, tests that seed the validation registry", note, "tests/test_seed.py"),
+        ("another ops file", [("A", "ops/state/T.json")], "tests/test_t.py"),
         ("imported module", [("M", "px2_twin/util/x.py")], "tests/test_t.py"),
         ("a conftest", [("M", "tests/conftest.py")], "tests/test_t.py"),
         ("outside the traced folders", [("M", "run2/run2.py")], "tests/test_t.py"),
@@ -3121,6 +3132,9 @@ def B02_same_base_rule_with_a_moved_main_on_a_real_repository():
     with contextlib.redirect_stdout(io.StringIO()):
         line = r2.same_base_targeted(s, ts, "tests/test_t.py", main1, m)
         assert line.startswith("targeted tests in merge: skipped") and "reach none" in line, line
+        both = {"branch": "run2/A", "targeted_pass": dict(rec, tests="tests/test_line_endings.py tests/test_t.py")}
+        assert r2.same_base_targeted(s, both, "tests/test_line_endings.py tests/test_t.py", main1, m), \
+            "the line-endings test (run on its own at merge) blocked the skip of the others"
         assert not r2.same_base_targeted(dict(r2.DEFAULTS, merge_skip_same_base_targeted=True, cad_dir=""), ts,
                                          "tests/test_t.py", main1, m), "the closure skip is on by default"
         _tree(m, {"px2_twin/util/x.py": "def f():\n    return 2\n"}); git(m, "add", "-A"); git(m, "commit", "-qm", "C")

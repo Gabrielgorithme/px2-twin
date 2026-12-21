@@ -3122,6 +3122,9 @@ def targeted_pass_record(wt: str, tests: str, cad: str = "") -> dict:
             "cad": cad, "t": now_iso()}
 
 
+LINE_ENDINGS_TEST = "tests/test_line_endings.py"
+
+
 def same_base_targeted(settings: dict, ts: dict, tests: str, before: str, cwd: str = "") -> str:
     """The log line when a task's targeted tests need not run again at merge, else "". Only when the builder's last
     targeted run passed (load-sensitive retries included: run_targeted calls those a pass) on the branch's present
@@ -3154,8 +3157,11 @@ def same_base_targeted(settings: dict, ts: dict, tests: str, before: str, cwd: s
     if rc != 0:
         return ""
     rows = [(b[0][:1], b[-1]) for b in (ln.split("\t") for ln in out.splitlines()) if len(b) >= 2]
+    # the line-endings check is in every task's list and every changed doc selects it: the merge runs it again on its
+    # own (seconds, merge_one), so it must not decide for the other, slow tests
+    judged = " ".join(t for t in tests.split() if t != LINE_ENDINGS_TEST)
     try:
-        reach = main_delta_reaches(cwd or MERGE_WT, rows, tests, settings, affected_merge_tests, _resolve_import_targets)
+        reach = main_delta_reaches(cwd or MERGE_WT, rows, judged, settings, affected_merge_tests, _resolve_import_targets)
     except Exception as exc:        # anything unforeseen: the tests run, as before
         reach = f"the check failed ({exc!r})"
     if reach:
@@ -3679,6 +3685,8 @@ def train_join(settings: dict, st: dict, task: dict, alone: bool) -> str:
         say(skip_line)
         TARGETED_SKIPPED.add(tid)
         res, tail = "pass", skip_line
+        if LINE_ENDINGS_TEST in task.get("tests", "").split():
+            res, _, tail = run_targeted(settings, MERGE_WT, LINE_ENDINGS_TEST, settings["targeted_timeout_s"])
     else:
         night = str(settings.get("nightly_marker") or "")
         res, _, tail = run_targeted(settings, MERGE_WT, task.get("tests", ""), settings["targeted_timeout_s"],

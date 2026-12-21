@@ -119,6 +119,8 @@ def prewarm_needed(settings: dict, cwd: str, bfiles: list[str], node_ids: list[s
 
 
 CLOSURE_TOPS = ("px2_twin", "tools", "tests", "docs", "data")     # where a change can be traced to a test (else: reached)
+AUDIT_NOTE = re.compile(r"ops/audits/[^/]+\.md")     # written by the run at every merge
+AUDIT_NOTE_READER = "px2_twin/core/validation.py"       # the one twin module that reads them (seed, record)
 
 
 CLOSURE_PY_ROOTS = ("px2_twin", "tools", "tests", "docs")         # Python files indexed for imports and loaded scripts
@@ -225,7 +227,8 @@ def tests_import_closure(cwd: str, roots: list[str], resolve) -> tuple[dict[str,
 def main_delta_reaches(cwd: str, rows: list[tuple[str, str]], tests: str, settings: dict, affected, resolve) -> str:
     """Why main's changes since a builder's pass (`rows`: git --name-status letter, path) may change the result of
     its targeted `tests` in the merged tree `cwd`, or "" when they cannot. Safe-side rules, each enough to say
-    "reached": a path outside CLOSURE_TOPS (run2/, root files, pyproject.toml ...); any conftest.py; what makes
+    "reached": a path outside CLOSURE_TOPS (run2/, root files, pyproject.toml ...), the run's own audit notes
+    (AUDIT_NOTE) excepted unless the closure's code names ops/audits or calls the validation registry's seed/record; any conftest.py; what makes
     affected_merge_tests run the full suite (core infrastructure, presets, an edited snapshot); a targeted file that
     affected_merge_tests would select for these changes (reverse imports, folder rules, file names, folder readers,
     LIGHT_MERGE_ALWAYS); a changed .py in the tests' import closure (tests_import_closure), or any px2_twin/tools .py
@@ -239,12 +242,16 @@ def main_delta_reaches(cwd: str, rows: list[tuple[str, str]], tests: str, settin
     entries = [e.split("::", 1)[0].replace("\\", "/").rstrip("/") for e in (tests or "").split()]
     if not rows or not entries:
         return ""
+    # ops/audits/<task>.<n>.md: the run adds one at every merge, so without this rule the skip can never fire (pilot
+    # 12-21: 0 of 4). Only code that builds a path from "ops" can read them; the closure check below looks for that.
+    notes = [p for _, p in rows if AUDIT_NOTE.fullmatch(p)]
+    rows = [r for r in rows if not AUDIT_NOTE.fullmatch(r[1])]
     for st_l, p in rows:
         if p.split("/")[0] not in CLOSURE_TOPS:
             return f"{p} is outside the folders the rule can trace"
         if p.rsplit("/", 1)[-1] == "conftest.py":
             return f"{p} is a conftest"
-    aff, aff_why = affected(cwd, [], {"main": rows}, dict(settings, browser_gate=False))
+    aff, aff_why = affected(cwd, [], {"main": rows}, dict(settings, browser_gate=False)) if rows else ([], "")
     if aff is None:
         return aff_why
     roots: list[str] = []
@@ -272,6 +279,16 @@ def main_delta_reaches(cwd: str, rows: list[tuple[str, str]], tests: str, settin
         lines = set(c.splitlines())
         if re.search(r"\b(rglob|walk)\(", t) or ("**" in c and re.search(r"\bi?glob\(", t)):
             walked |= {top for top in CLOSURE_TOPS if top in lines}
+    if notes:
+        # px2_twin/core/validation.py is in most twin tests' closure (engine -> evaluate) and reads ops/audits only in
+        # seed() / record() (_audit_report_for): it counts only when other closure code calls those
+        for rel, t, c in zip(closure, texts, consts):
+            if rel == AUDIT_NOTE_READER:
+                continue
+            if re.search(r"^(ops|audits)$|ops[/\\]audits", c, re.M):
+                return f"{notes[0]}: {rel} names the ops/audits folder"
+            if "validation" in t and re.search(r"\.(seed|record)\(|import[^\n]*\b(seed|record)\b|_audit_report_for", t):
+                return f"{notes[0]}: {rel} calls the validation registry's seed/record, which read ops/audits"
     for st_l, p in rows:
         base = p.rsplit("/", 1)[-1]
         if p.endswith(".py") and p.startswith(("px2_twin/", "tools/")):
