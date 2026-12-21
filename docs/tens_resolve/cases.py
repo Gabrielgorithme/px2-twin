@@ -104,9 +104,9 @@ def case_cove(r: float, pt: dict):
     machined edge with his corner-radius cutters (the CAD's sharp edge is singular, +16 % on the last halving)."""
     c = case("root", pt)
     c["name"] = f"TENSRES_b_brace_root_r{str(r).replace('.', '')}"
-    c["geometry"] = {"py": "docs.tens_resolve.geom:build_cove", "args": {"r": r}, "cache_tag": f"tens1220_cove_v1_r{r}"}
-    c["refine"] = c["refine"] + [dict(at=[-218.4, 10.5, 17.9], r=3.0, h=max(0.05, r / 4)),
-                                 dict(at=[-218.4, -10.6, 17.9], r=3.0, h=max(0.05, r / 4))]
+    c["geometry"] = {"py": "docs.tens_resolve.geom:build_cove", "args": {"r": r}, "cache_tag": f"tens1220_cove_v2_r{r}"}
+    c["refine"] = c["refine"] + [dict(at=[-218.4, 10.5, 17.9], r=1.0, h=r / 2),
+                                 dict(at=[-218.4, -10.6, 17.9], r=1.0, h=r / 2)]
     return c
 
 
@@ -116,7 +116,10 @@ def main():
     print(json.dumps(pt))
     (HERE / "patches.json").write_text(json.dumps(pt, indent=1) + "\n", encoding="utf-8", newline="\n")
     bg = "--background" in sys.argv
-    todo = [(w, case(w, pt)) for w in ("wing", "root")] + [(f"root r{r}", case_cove(r, pt)) for r in (0.2, 0.5)]
+    todo = [(w, case(w, pt)) for w in ("wing", "root")] + ([(f"root r{r}", case_cove(r, pt)) for r in (0.2, 0.5)]
+                                                                   if "--cove" in sys.argv else [])
+    # --cove: the edge-rounded variants. NOT results: the coincident-face fuse left a slit on the edge line (r 0.5:
+    # 743 MPa/kN, +46 %); kept only so the key in manifest.d can be traced
     for w, c in todo:
         print(w, fe.case_key(c))
         if "--keys" not in sys.argv:

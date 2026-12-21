@@ -1,0 +1,28 @@
+{
+ "entries": [],
+ "solved_not_exported": {
+  "note": "TENSIONER-RESOLVE (12-21): the Tensioner on his CAD (docs/fe/inputs/Tensioner_2026-12-20.step, 19 772.8 mm3), 1 kN of cable at each CableKnob (b), brace direction, linear (scale by Ts). Not mapped to the twin: TENSIONER-FIELD exports and registers them (an entry here without its field fails tests/test_fe_export.py). Results: docs/tens_resolve/results.json.",
+  "part": "Tensioner#1",
+  "studies": [
+   {
+    "fe_key": "9c1bdc7be72dd91d",
+    "load_case": "b_brace_per_kN_wing",
+    "case_group": "shot_peak",
+    "converged": true
+   },
+   {
+    "fe_key": "fc6aa3d256578806",
+    "load_case": "b_brace_per_kN_root_as_drawn",
+    "case_group": "shot_peak",
+    "converged": false,
+    "note": "sharp concave edge (block side y 10.5 / plate underside z 17.9): singular"
+   },
+   {
+    "fe_key": "2ff59a81b521a843",
+    "load_case": "root_edge_cove_r0.5_INVALID",
+    "case_group": "shot_peak",
+    "note": "NOT a result: the coincident-face cove fuse left a slit on the edge line (743 MPa/kN, +46 %); do not export"
+   }
+  ]
+ }
+}

@@ -14,11 +14,18 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO))
 KEYS = {"wing": "9c1bdc7be72dd91d", "root": "fc6aa3d256578806"}
+# "root" is his CAD as drawn: its last pass found the concave edge where the rear block's side face (y 10.5) meets
+# the plate underside (z 17.9) sharp, so the peak there is singular (+16.2 % on the last halving): not a number.
+# "root R2 corner" is the spot of passes 1-2, 0.6 mm from that edge on the R2 plan corner (125.0 -> 125.6 MPa/kN,
+# +0.5 %, on a locally refined pass): the low end of the band. The edge rounded by a cove (geom.build_cove,
+# key 2ff59a81b521a843, r 0.5) is NOT a result: the coincident-face fuse left a slit on the edge line (743 MPa/kN,
+# +46 %); the r 0.2 run was stopped.
 SY, SF = 460.0, 338.0  # 7075-T6 static minimum; fatigue at 25 000 cycles (369.8 x 460 / 503), material_7075.md
 # old rows (per kN at (b) brace): TENS-ROOT2 series WLf L2 (docs/tens_root/report2.json; the shape MARGIN-SWEEP
 # calls stale) and DRY-FIX T5 L1 (+2.5 mm wing, no R10.45 leg end; HANDLES' table, docs/handoffs/HANDLES.md)
 OLD = {"wing": {"TENS-ROOT2 WLf L2": 188.5, "DRY-FIX T5 L1": 114.2},
        "root": {"TENS-ROOT2 WLf L2": 136.4, "DRY-FIX T5 L1": 144.0}}
+OLD["root R2 corner"] = OLD["root"]
 OLD_AT = {"wing": [-188.63, 34.38, 18.0], "root": [-218.27, 11.2, 18.26]}
 
 
@@ -46,8 +53,14 @@ def main():
                                "warnings": r.get("warnings"),
                                "part_max_outside_peak_in": {"MPa_per_kN": round(up.get("vm", 0.0), 1), "at_B": up.get("at"),
                                                             "dist_to_clamp_mm": up.get("dist_to_clamp_mm")} if up else None}
+    pb = fe.load(KEYS["root"])["peaks_by_pass"]
+    out["per_kN"]["root R2 corner"] = {"key": KEYS["root"], "MPa_per_kN": round(pb[1]["vm"], 2),
+                                       "at_B": [round(v, 2) for v in pb[1]["at"]], "converged": True,
+                                       "change_pct": round(100 * (pb[1]["vm"] - pb[0]["vm"]) / pb[1]["vm"], 2),
+                                       "note": "passes 1 -> 2 at the same spot (pass 2 refined there); 0.6 mm from the "
+                                               "singular edge, so the band's low end, not a converged peak of the part"}
     for case, (ts, allow, rule) in loads.items():
-        for spot in KEYS:
+        for spot in ("wing", "root R2 corner", "root"):
             k = out["per_kN"][spot]["MPa_per_kN"]
             s = k * ts / 1000.0
             old = {n: {"MPa": sig3(v * ts / 1000.0), "u": sig3(v * ts / 1000.0 / allow)} for n, v in OLD[spot].items()}
@@ -55,7 +68,7 @@ def main():
                                     margin=sig3(allow / s), converged=out["per_kN"][spot]["converged"], old=old))
     (HERE / "results.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     for sp, v in out["per_kN"].items():
-        print(sp, v["MPa_per_kN"], v["at_B"], "conv", v["converged"], v["change_pct"], "pmax", v["part_max_outside_peak_in"])
+        print(sp, v["MPa_per_kN"], v["at_B"], "conv", v["converged"], v["change_pct"], "pmax", v.get("part_max_outside_peak_in"))
     for row in out["rows"]:
         print(f"{row['case']:50s} {row['spot']:5s} Ts {row['Ts_N']:7.1f}  {row['MPa']:6.1f} MPa  u {row['u']:.3g}  old "
               + "; ".join(f"{n} {o['MPa']} ({o['u']})" for n, o in row["old"].items()))

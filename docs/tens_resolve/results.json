@@ -108,6 +108,18 @@
     ],
     "dist_to_clamp_mm": 5.579400272325389
    }
+  },
+  "root R2 corner": {
+   "key": "fc6aa3d256578806",
+   "MPa_per_kN": 125.61,
+   "at_B": [
+    -219.34,
+    11.16,
+    18.1
+   ],
+   "converged": true,
+   "change_pct": 0.5,
+   "note": "passes 1 -> 2 at the same spot (pass 2 refined there); 0.6 mm from the singular edge, so the band's low end, not a converged peak of the part"
   }
  },
  "rows": [
@@ -129,6 +141,27 @@
     "DRY-FIX T5 L1": {
      "MPa": 154.0,
      "u": 0.456
+    }
+   }
+  },
+  {
+   "case": "shot 190 gr, E37, EA 222.5 (fatigue, 25 000 cycles)",
+   "spot": "root R2 corner",
+   "Ts_N": 1348.7,
+   "MPa": 169.0,
+   "allowable": 338.0,
+   "rule": "fatigue 338",
+   "u": 0.501,
+   "margin": 2.0,
+   "converged": true,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 184.0,
+     "u": 0.544
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 194.0,
+     "u": 0.575
     }
    }
   },
@@ -176,6 +209,27 @@
   },
   {
    "case": "dry fire EA 222.5, twin (crossing)",
+   "spot": "root R2 corner",
+   "Ts_N": 1466.3,
+   "MPa": 184.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.4,
+   "margin": 2.5,
+   "converged": true,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 200.0,
+     "u": 0.435
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 211.0,
+     "u": 0.459
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 222.5, twin (crossing)",
    "spot": "root",
    "Ts_N": 1466.3,
    "MPa": 220.0,
@@ -213,6 +267,27 @@
     "DRY-FIX T5 L1": {
      "MPa": 190.0,
      "u": 0.412
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 272, twin (crossing)",
+   "spot": "root R2 corner",
+   "Ts_N": 1661.3,
+   "MPa": 209.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.454,
+   "margin": 2.2,
+   "converged": true,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 227.0,
+     "u": 0.493
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 239.0,
+     "u": 0.52
     }
    }
   },
@@ -260,6 +335,27 @@
   },
   {
    "case": "dry fire EA 222.5, true peak (DRY-LOADS ratio)",
+   "spot": "root R2 corner",
+   "Ts_N": 2797.8,
+   "MPa": 351.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.764,
+   "margin": 1.31,
+   "converged": true,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 382.0,
+     "u": 0.83
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 403.0,
+     "u": 0.876
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 222.5, true peak (DRY-LOADS ratio)",
    "spot": "root",
    "Ts_N": 2797.8,
    "MPa": 419.0,
@@ -297,6 +393,27 @@
     "DRY-FIX T5 L1": {
      "MPa": 356.0,
      "u": 0.774
+    }
+   }
+  },
+  {
+   "case": "dry fire EA 272, true peak (DRY-LOADS ratio)",
+   "spot": "root R2 corner",
+   "Ts_N": 3116.9,
+   "MPa": 392.0,
+   "allowable": 460.0,
+   "rule": "no yield 460",
+   "u": 0.851,
+   "margin": 1.17,
+   "converged": true,
+   "old": {
+    "TENS-ROOT2 WLf L2": {
+     "MPa": 425.0,
+     "u": 0.924
+    },
+    "DRY-FIX T5 L1": {
+     "MPa": 449.0,
+     "u": 0.976
     }
    }
   },

@@ -21,25 +21,27 @@ def build(gmsh, **_):
 # the concave edge where the rear block's side face (y +10.5 / -10.6, below the plate) meets the plate's underside
 # z 17.9, x -220.822..-215.987 (CAD: sharp; FE: singular). Machined from below, the corner-radius end mill leaves its
 # corner radius there (his r 0.2 / 0.5 / 0.75 cutters). OCC cannot fillet the STEP's B-spline edges, so the round is
-# added as a cove: a box in the empty corner minus a cylinder along the edge, overlapping the part by EPS so the fuse
-# has no coincident faces (the round meets the two faces at acos((r - EPS) / r), 13 deg for r 0.5, 18 deg for r 0.2).
+# added as a cove: a box in the empty corner minus a cylinder along the edge, fused to the part; the box
+# meets them on coincident faces (eps 0: one clean solid, no new sliver faces; an overlap eps 0.01 left 1e-4 mm
+# edges and zero-area faces that stalled gmsh).
 EDGE_X = (-220.822, -215.987)
 EDGE_Z = 17.9
 EDGE_Y = (10.5, -10.6)  # +y side, -y side (part's mirror plane y -0.05)
-EPS = 0.01
+EPS = 0.0
 
 
-def build_cove(gmsh, r: float = 0.2, **_):
+def build_cove(gmsh, r: float = 0.2, eps: float = EPS, tol: float = 0.0, **_):
     build(gmsh)
     occ = gmsh.model.occ
     vol = gmsh.model.getEntities(3)
     tools = []
     x0, x1 = EDGE_X
     for y, s in ((EDGE_Y[0], 1.0), (EDGE_Y[1], -1.0)):
-        ya, yb = sorted((y - s * EPS, y + s * r))
-        bx = occ.addBox(x0, ya, EDGE_Z - r, x1 - x0, yb - ya, r + EPS)
+        ya, yb = sorted((y - s * eps, y + s * r))
+        bx = occ.addBox(x0, ya, EDGE_Z - r, x1 - x0, yb - ya, r + eps)
         cy = occ.addCylinder(x0 - 1.0, y + s * r, EDGE_Z - r, (x1 - x0) + 2.0, 0, 0, r)
         cut, _ = occ.cut([(3, bx)], [(3, cy)])
         tools += cut
+    gmsh.option.setNumber("Geometry.ToleranceBoolean", tol)
     occ.fuse(vol, tools)
     occ.synchronize()
