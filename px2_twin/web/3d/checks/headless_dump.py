@@ -115,10 +115,23 @@ WARM_TIMEOUT_S = 600.0  # the per-test servers' warm-up limit before the shared 
 # for run2_state beside the checkout, not above wt2\<name>), so in a worktree each server built p2_sized and p2_pick
 # from scratch into the worktree's scratch/twin_cache and often missed its 600 s warm-up on a busy PC. Safe:
 # build.cache_key hashes every .py of core/twin/sims/effort and the build's inputs, and the ring tables, answers and
-# toy packs there are named by it, so a hit is always for the code under test. An explicit PX2_TWIN_CACHE_DIR wins
-# (a test of the caching itself passes its own folder, as test_toy_shell does); PX2_TWIN_ISOLATED_CACHE=1 keeps the
-# checkout's own cache.
+# toy packs there are named by it, so a hit is for the same twin code. One gap: the latch, trigger, trigger_loads and
+# bolt_rail packs are baked by px2_twin/toy, outside that hash (only their part version strings guard them), so a
+# checkout whose px2_twin/toy differs from main's keeps its own cache (else it would be served main's packs). An
+# explicit PX2_TWIN_CACHE_DIR wins (a test of the caching itself passes its own folder, as test_toy_shell does);
+# PX2_TWIN_ISOLATED_CACHE=1 keeps the checkout's own cache.
 SHARED_CACHE_UP = 3  # how far above the checkout run2_state is looked for (main: 1, wt2\<name>: 2)
+UNKEYED_CODE = ("px2_twin/toy",)  # code that bakes cached files without being in build.cache_key
+
+
+def _unkeyed_code_as_main(repo: Path) -> bool:
+    """True when the checkout's UNKEYED_CODE (working tree included) is main's; False if git cannot tell."""
+    try:
+        r = subprocess.run(["git", "-C", str(repo), "diff", "--quiet", "main", "--", *UNKEYED_CODE],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return r.returncode == 0
 
 
 def shared_build_cache(repo: Path) -> Path | None:
@@ -132,11 +145,12 @@ def shared_build_cache(repo: Path) -> Path | None:
 
 def server_env(repo: Path) -> dict[str, str]:
     """The environment for an app server a test starts from checkout ``repo``: this process's, with
-    PX2_TWIN_CACHE_DIR set to the run's shared build cache when it is unset and the folder exists."""
+    PX2_TWIN_CACHE_DIR set to the run's shared build cache when it is unset, the folder exists and the checkout's
+    px2_twin/toy is main's."""
     env = dict(os.environ)
     if not env.get("PX2_TWIN_CACHE_DIR") and env.get("PX2_TWIN_ISOLATED_CACHE") != "1":
         d = shared_build_cache(repo)
-        if d is not None:
+        if d is not None and _unkeyed_code_as_main(repo):
             env["PX2_TWIN_CACHE_DIR"] = str(d)
     return env
 
