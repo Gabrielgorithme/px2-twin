@@ -98,6 +98,7 @@ TEST_WANT_LOCK = threading.Lock()
 TEST_LOCK_WANT = [0]                # of those, the ones waiting for TEST_LOCK itself: a background chunk gives way to them
 PREWARM_MEMO: dict = {}             # (cache dir, tree, builds) -> the build files a pre-warm found or made for them
 BG_FULL: dict = {}                  # the background full suite's chunk right now, for live.json
+BG_PAUSE: dict = {}                 # {"by": [heavy task ids], "since": iso} while the background tests wait for them
 TEST_TIMES = os.path.join(STATE, "test_durations.json")     # {node id: {"f": s in a full run, "q": s in a quick run}}
 SLOW_EXTRA = os.path.join(STATE, "slow_tests_auto.txt")     # slow tests picked from them (conftest.py: PX2_SLOW_EXTRA)
 TEST_TIMES_LOCK = threading.Lock()
@@ -3904,16 +3905,69 @@ def bg_run_recheck(settings: dict, only: list[str] | None, marker: str, abort: t
     return ("yield" if res == "stopped" and abort.is_set() and not os.path.exists(STOP_NOW) else res), [], []
 
 
-def heavy_running(st: dict) -> bool:
-    """A task of mem_class heavy (QUEUE.json; mem_gate) has a session running: the background suite pauses."""
+def heavy_ids(st: dict) -> list[str]:
+    """The tasks of mem_class heavy (QUEUE.json; mem_gate) that have a session running, sorted."""
     with STATE_LOCK:
         ids = {k for k, t in (st.get("tasks") or {}).items() if t.get("status") in RUNNING}
     try:
         with open(QUEUE_PATH, encoding="utf-8") as fh:
             tasks = json.load(fh).get("tasks") or [] if ids else []
     except (OSError, ValueError, AttributeError):
-        return False
-    return any(t.get("id") in ids and str(t.get("mem_class") or "") in ("heavy", "h") for t in tasks)
+        return []
+    return sorted({str(t.get("id")) for t in tasks if t.get("id") in ids and str(t.get("mem_class") or "") in ("heavy", "h")})
+
+
+def heavy_running(st: dict) -> bool:
+    """A task of mem_class heavy has a session running: the background suite pauses. Where its heavy work runs
+    (Winder or this PC) is not in the run's state (a session may run a pyjob here, a local solve or a plain script),
+    so the pause covers the whole session (pilot 12-21)."""
+    return bool(heavy_ids(st))
+
+
+def slow_pending(st: dict) -> dict:
+    """What the background tests have not run yet on main: {"files": test files waiting (post-merge jobs and the
+    full cycle's chunks), "since": the oldest commit they wait on (10 chars), "nightly": the nightly-only tests wait}.
+    Pilot 12-21: "main green" hid a slow test failing for three hours."""
+    jobs = list(st.get("post_merge") or [])
+    cyc = dict(st.get("full_bg") or {})
+    files: set = set()
+    olds = []       # (iso time, sha)
+    for j in jobs:
+        files |= set(j.get("files") or [])
+        olds.append((str(j.get("t") or ""), str(j.get("sha") or "")))
+    if cyc.get("todo") or cyc.get("night_todo"):
+        files |= set(cyc.get("todo") or [])
+        olds.append((str(cyc.get("started") or ""), str(cyc.get("sha0") or "")))
+    olds = [o for o in olds if o[1]]
+    return {"files": len(files), "since": min(olds)[1][:10] if olds else "", "nightly": bool(cyc.get("night_todo"))}
+
+
+def main_words(st: dict) -> str:
+    """main's test state in words, for the log, STATUS.md and live.json: red, green, or green on the quick tests only."""
+    red = list(st.get("main_red") or [])
+    if red:
+        return f"RED ({len(red)} test file(s), MAIN_RED.md)"
+    p = slow_pending(st)
+    if not p["files"] and not p["nightly"]:
+        return "green"
+    what = f"{p['files']} files" + (" and the nightly-only tests" if p["nightly"] else "") if p["files"] else "the nightly-only tests"
+    by = BG_PAUSE.get("by") or []
+    return (f"green on the quick tests; slow tests pending since {p['since'] or '?'} ({what})"
+            + (f", paused by {', '.join(by)} (heavy)" if by else ""))
+
+
+def note_bg_pause(st: dict, heavy: list[str]) -> None:
+    """One log line when the background tests start waiting for a heavy task (and have work), one when they go on."""
+    by = BG_PAUSE.get("by") or []
+    if heavy and heavy != by:
+        if bg_full_pending(st):
+            p = slow_pending(st)
+            say(f"background tests paused by {', '.join(heavy)} (heavy)"
+                + (f": {p['files']} slow test file(s) wait, since {p['since']}" if p["files"] else ""))
+            BG_PAUSE.update(by=list(heavy), since=now_iso())
+    elif not heavy and by:
+        say(f"background tests go on ({', '.join(by)} no longer running)")
+        BG_PAUSE.clear()
 
 
 def post_merge_step(settings: dict, st: dict, abort: threading.Event, low: bool) -> str:
@@ -3994,7 +4048,9 @@ def bg_full_step(settings: dict, st: dict) -> str:
     test_toy_perf on an idle PC or at night; the 1.15 limit unchanged); chunks run at BELOW_NORMAL
     (`full_bg_low_priority`), pause while a heavy task runs, and give way at once to a merge or a TEST_LOCK waiter
     (`bg_yield_to_tests`): the run is killed and its files stay on the queue ("busy")."""
-    if tests_busy() or heavy_running(st) or not TEST_LOCK.acquire(blocking=False):
+    heavy = heavy_ids(st)
+    note_bg_pause(st, heavy)
+    if tests_busy() or heavy or not TEST_LOCK.acquire(blocking=False):
         return "busy"
     yield_on = bool(settings.get("bg_yield_to_tests", True))
     cond = [lambda: (yield_on and bg_should_yield()) or heavy_running(st)]
@@ -4351,8 +4407,9 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         queue_post_merge(settings, st, sha, ids, post_files, smoke_on)
     start_merge_prewarm(settings, sha)      # background, low priority, one at a time: never waits here
     push(settings, "main", *(st["tasks"][k]["branch"] for k in ids))
+    words = main_words(st)
     for (t, car_sha) in cars:
-        say(f"{t['id']} merged into main ({car_sha[:10]})")
+        say(f"{t['id']} merged into main ({car_sha[:10]})" + ("" if words == "green" else f"; main {words}"))
     return settled + ids
 
 
@@ -5329,6 +5386,7 @@ def write_reports(tasks: list[dict], st: dict, live: bool, cad: bool = True, not
     with open(os.path.join(STATE, "STATUS.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(f"# PX2 Run 2 status ({now_iso()}) — run is {'LIVE' if live else 'not running'}\n\n"
                 f"**Done:** {done_n}/{len(tasks)} | **First-pass:** {fp} | **Audits:** {audits} | **List USD:** ${total_cost:.2f}\n\n"
+                f"**Main:** {main_words(st)}\n\n"
                 "| ID | Tier | Mode | Status | Audits | Title |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n"
                 + "".join(f"\n{x}\n" for x in extra))
     needs = []
@@ -5658,7 +5716,10 @@ def write_live(Q: dict, st: dict, active: dict, since: dict, args: argparse.Name
                    "halted_by": [t["id"] for t in tasks if t.get("needs_sw") is True and st["tasks"][t["id"]]["status"] == "needs_human"]},
             "merge": dict(MERGE_NOW),
             "full_bg": dict(BG_FULL, todo=len((st.get("full_bg") or {}).get("todo") or []),
-                            green_sha=(st.get("green_sha") or "")[:10], main_red=list(st.get("main_red") or [])),
+                            green_sha=(st.get("green_sha") or "")[:10], main_red=list(st.get("main_red") or []),
+                            # added 12-21 (pilot): what "green" does not cover yet, and who holds the slow tests back
+                            slow_pending=slow_pending(st), paused_by=list(BG_PAUSE.get("by") or []),
+                            main=main_words(st)),
             "queue": {"loaded": Q["loaded"], "tasks": len(tasks), "error": Q["error"], "error_at": Q["error_at"]},
             "pending_inbox": pending_inbox()})
     except OSError:

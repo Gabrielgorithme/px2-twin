@@ -166,6 +166,23 @@ def test_state_shows_questions_and_followups(tmp_path, monkeypatch):
     assert "follow-ups open: 1" in text
 
 
+
+def test_state_says_green_only_on_the_quick_tests_while_slow_tests_wait(tmp_path, monkeypatch):
+    # pilot 12-21: "main green" hid a failing slow test for three hours
+    state, main = _run(tmp_path)
+    coord = _load("coord")
+    monkeypatch.setattr(coord, "STATE", str(state))
+    monkeypatch.setattr(coord, "MAIN", str(main))
+    assert any(x.startswith("main green |") for x in coord.view_state())
+    full = json.loads((state / "state.json").read_text(encoding="utf-8"))
+    full["post_merge"] = [{"sha": "abc1234567ffff", "files": ["tests/a.py", "tests/b.py"], "t": "2026-12-21T18:38:00"}]
+    _write(state / "state.json", full)
+    line = [x for x in coord.view_state() if x.startswith("main ")][0]
+    assert line.startswith("main green on quick tests; slow pending since abc1234567 (2 files) |"), line
+    sl = __import__("subprocess").run([sys.executable, "-I", str(COORD / "status_line.py")], capture_output=True, text=True,
+                                      env=dict(os.environ, PX2_STATE=str(state)))
+    assert "main green (quick tests; 2 slow files pending)" in sl.stdout, sl.stdout + sl.stderr
+
 def _git(cwd, *a):
     import subprocess
     r = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, capture_output=True, text=True)

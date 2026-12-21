@@ -69,6 +69,31 @@ def tasks_state() -> dict:
     return (load(os.path.join(STATE, "state.json"), {}) or {}).get("tasks", {}) or {}
 
 
+def main_words(red: bool, live: dict) -> str:
+    """main's test state: red, green, or green on the quick tests with the slow tests still to run (pilot 12-21:
+    "main green" hid a failing slow test for three hours). From state.json (post_merge, full_bg) as run2.py's
+    slow_pending, and live.json's paused_by when the run is live."""
+    if red:
+        return "RED (yours, not his)"
+    full = load(os.path.join(STATE, "state.json"), {}) or {}
+    cyc = full.get("full_bg") or {}
+    files: set = set()
+    olds = []
+    for j in full.get("post_merge") or []:
+        files |= set(j.get("files") or [])
+        olds.append((str(j.get("t") or ""), str(j.get("sha") or "")))
+    if cyc.get("todo") or cyc.get("night_todo"):
+        files |= set(cyc.get("todo") or [])
+        olds.append((str(cyc.get("started") or ""), str(cyc.get("sha0") or "")))
+    olds = [o for o in olds if o[1]]
+    if not files and not cyc.get("night_todo"):
+        return "green"
+    what = (f"{len(files)} files" if files else "") + (" + nightly" if cyc.get("night_todo") else "")
+    by = (live.get("full_bg") or {}).get("paused_by") or []
+    return (f"green on quick tests; slow pending since {min(olds)[1][:10] if olds else '?'} ({what.strip(' +')})"
+            + (f", paused by {','.join(by)} (heavy)" if by else ""))
+
+
 def queue_tasks() -> list:
     return (load(os.path.join(MAIN, "run2", "QUEUE.json"), {}) or {}).get("tasks", []) or []
 
@@ -192,8 +217,8 @@ def view_state() -> list:
     hb = load(os.path.join(QDIR, "runner_alive.json"), {}) or {}
     hb_age = age_min(float(hb.get("t") or 0)) if hb else None
     away = os.path.exists(os.path.join(QDIR, "winder_away.json"))
-    out.append(f"main {'RED (yours, not his)' if red else 'green'} | Winder runner {hm(hb_age)} old"
-               f"{' | Winder AWAY' if away else ''}")
+    out.append(cap(f"main {main_words(red, live if alive else {})} | Winder runner {hm(hb_age)} old"
+                   f"{' | Winder AWAY' if away else ''}"))
     oq, ans = questions()
     if oq or ans:
         out.append(f"questions to Gabriel: {len(oq)} open ({' '.join(oq[:4])}), {len(ans)} answered and need you"

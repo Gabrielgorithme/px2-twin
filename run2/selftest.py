@@ -3360,6 +3360,38 @@ def B10_queue_errors_and_heavy_tasks():
 
 
 @test
+def T110_green_says_what_is_not_covered_and_a_heavy_pause_is_logged_once():
+    # Pilot 12-21: "main green" while a slow test failed for three hours, and a heavy task held every slow test back
+    # with nothing in the log. Now green names the slow tests pending, and the pause and its end are one line each.
+    st = {"tasks": {"H": {"status": "doing"}},
+          "post_merge": [{"sha": "abc1234567" + "0" * 30, "ids": ["P"], "files": ["tests/test_a.py", "tests/test_b.py"],
+                          "marker": "not quick", "t": "2026-12-21T18:38:00"}]}
+    r2, runs, head = bg_unit("t110", {"tests/test_a.py": True, "tests/test_b.py": True}, st)
+    open(os.path.join(r2.STATE, "Q.json"), "w").write(json.dumps({"tasks": [{"id": "H", "mem_class": "heavy"}]}))
+    r2.QUEUE_PATH = os.path.join(r2.STATE, "Q.json")
+    import contextlib, io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert r2.bg_full_step(BG_S, st) == "busy" and r2.bg_full_step(BG_S, st) == "busy" and not runs
+        words = r2.main_words(st)
+        st["tasks"]["H"]["status"] = "done"
+        assert r2.bg_full_step(BG_S, st) == "ran" and runs, runs
+    log = out.getvalue()
+    assert log.count("background tests paused by H (heavy)") == 1, log
+    assert log.count("background tests go on (H no longer running)") == 1, log
+    assert words == "green on the quick tests; slow tests pending since abc1234567 (2 files), paused by H (heavy)", words
+    while st.get("post_merge"):
+        with contextlib.redirect_stdout(io.StringIO()):
+            r2.bg_full_step(BG_S, st)
+    assert r2.main_words(st) == "green", r2.main_words(st)
+    assert r2.main_words(dict(st, main_red=["tests/test_a.py"])).startswith("RED")
+    q = [{"id": "H", "tier": 1, "mode": "auto", "title": "t", "deps": []}]
+    r2.write_reports(q, {"tasks": {"H": dict(r2.blank_task(q[0]), status="done")},
+                         "full_bg": {"todo": ["tests/test_c.py"], "started": "x", "sha0": "def4567890"}}, False)
+    md = open(os.path.join(r2.STATE, "STATUS.md"), encoding="utf-8").read()
+    assert "**Main:** green on the quick tests; slow tests pending since def4567890 (1 files)" in md, md[:600]
+
+@test
 def TPD_the_build_cache_pruner_keeps_or_drops_a_build_key_with_all_its_files():
     # Audit P-D 12-21: the old pruner kept the 20 newest *.json, toy packs included, and evicted main's p2_sized build
     # while its packs stayed. Now whole keys go, newest kept, main's keys and keys being built never; answers/ by age.

@@ -6,7 +6,10 @@ try:
     act = live.get("active", {})
     doing = [k for k, v in act.items() if v.get("status") in ("doing", "testing")]
     merging = [k for k, v in act.items() if v.get("status") == "merge_queue"]
-    st = json.load(open(os.path.join(S, "state.json"), encoding="utf-8")).get("tasks", {})
+    full = json.load(open(os.path.join(S, "state.json"), encoding="utf-8"))
+    st = full.get("tasks", {})
+    slow = len({f for j in full.get("post_merge") or [] for f in j.get("files") or []}
+               | set((full.get("full_bg") or {}).get("todo") or []))
     done = sum(1 for v in st.values() if v.get("status") == "done")
     parked = sum(1 for v in st.values() if v.get("status") == "needs_human")
     red = os.path.exists(os.path.join(S, "MAIN_RED.md"))
@@ -19,6 +22,6 @@ try:
     if os.path.exists(os.path.join(S, "FOLLOW_UPS.md")):
         fu = sum(1 for x in open(os.path.join(S, "FOLLOW_UPS.md"), encoding="utf-8") if x.lstrip().startswith("- [ ]"))
     print(f"doing {','.join(doing) or '-'} | merging {','.join(merging) or '-'} | done {done}/{len(st)} | parked {parked}"
-          f" | questions open {q_open} | follow-ups {fu} | main {'RED' if red else 'green'}")
+          f" | questions open {q_open} | follow-ups {fu} | main {'RED' if red else 'green' + (f' (quick tests; {slow} slow files pending)' if slow else '')}")
 except Exception as e:
     print(f"status unavailable: {e}")
