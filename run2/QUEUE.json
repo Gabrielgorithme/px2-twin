@@ -342,11 +342,13 @@
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "TENSIONER-CORNER",
     "DRYFIRE-EA-LOAD",
     "TENSIONER-FILLET-REJUDGE",
     "TENSIONER-SLOT-CONTACT"
    ],
    "dep_reason": {
+    "TENSIONER-CORNER": "judges the reshaped corner",
     "DRYFIRE-EA-LOAD": "its loads",
     "TENSIONER-FILLET-REJUDGE": "the Tensioner rows on his current part",
     "TENSIONER-SLOT-CONTACT": "the knob-slot number the verdict needs"
@@ -483,11 +485,15 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
+    "PLATE-ROUNDS-CAD",
+    "TENSIONER-CORNER",
     "KNOB-M6X20-CAD",
     "TRIG-SELFHOLD",
     "TRIG-STOP-TRIM"
    ],
    "dep_reason": {
+    "PLATE-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
+    "TENSIONER-CORNER": "it saves his CAD; one resync after the last edit",
     "KNOB-M6X20-CAD": "reads the CAD that task saves",
     "TRIG-SELFHOLD": "it may save a new trigger shape in his CAD",
     "TRIG-STOP-TRIM": "saves both trigger halves"
@@ -657,6 +663,50 @@
    "est_h": 1.5,
    "mem_class": "browser",
    "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
+   "id": "PLATE-ROUNDS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "PLATE-CORNER-FILLET"
+   ],
+   "dep_reason": {
+    "PLATE-CORNER-FILLET": "draws the shape that study found, once audited"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Right carriage plate: a 1.2 mm round at the lane-to-head corner and a 0.35 mm round in the screw recess, in his CAD (u 0.984 -> 0.85)",
+   "spec": "run2/specs/PLATE-ROUNDS-CAD.md",
+   "acceptance": [
+    "Both corners at u 0.85 or under on the saved shape, nothing touches folded or cocking, screw seat settled, only the intended files changed, backup path noted, one simple old-against-new picture."
+   ],
+   "est_h": 1.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TENSIONER-CORNER",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "TENSIONER-FILLET-REJUDGE"
+   ],
+   "dep_reason": {
+    "TENSIONER-FILLET-REJUDGE": "starts from its STEP and solve of his current part"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Tensioner rear corner reshaped so a dry fire stays under the design target (u 0.88-1.02 today at the new loads), in his CAD",
+   "spec": "run2/specs/TENSIONER-CORNER.md",
+   "acceptance": [
+    "Shapes compared at the same loads, the smallest edit that meets the target saved in his CAD with nothing touching, only the intended files changed, backup path noted, one simple old-against-new picture."
+   ],
+   "est_h": 2.0,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
    "audit": "full"
   },
   {
