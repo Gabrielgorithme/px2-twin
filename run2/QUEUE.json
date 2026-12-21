@@ -4723,6 +4723,25 @@
     "SliderBody_MidPlateV2 and MirrorSliderBody_MidPlateV2 re-solved through tools/fe on the new slot (FE-PLATES-1219's cases plus the HSS-flat stop cases, slot edge from HSS-FATIGUE's converged solve), two-density checked, registered in data/fe_fields/manifest.d/CAD-RESYNC-1220.json, old -> new peak and u; every TEMPORARY flag, note, tag or flag-asserting test form owned by CAD-RESYNC-1220 removed and listed; no new exemption.",
     "python -m px2_twin.cad_stale --json lists only pinned or superseded rows, each with its reason; derived rows refreshed with their own read's hash; Gabriel's CAD inventory identical before and after; no guard, threshold or test loosened; listed tests pass; docs/handoffs/CAD-RESYNC-1220.md with a plain summary first and ## Decisions."
    ]
+  },
+  {
+    "id": "TRIG-INSERT",
+    "tier": 2,
+    "mode": "auto",
+    "needs_sw": true,
+    "deps": [
+      "CAD-RESYNC-1220"
+    ],
+    "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_sim.py px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_play_trigger.py px2_twin/web/3d/test_play_shot.py",
+    "title": "Gabriel 12-21 ~09:10 'the trigger insert can still clip with the sear roller': the trigger contact outline misses the CAD insert (TriggerReleaseBlock) by ~0.8 mm, so the roller sits 0.5-0.8 mm inside it whenever the sear is open; rebuild the sim outline from CAD (read-back first, CAD untouched), re-run trigger/sear sims + twin/toy tables, check the trigger can reach ~18.4 deg clearance within its travel/stop; a jam or material margin change ends needs_human with a picture",
+    "spec": "run2/specs/TRIG-INSERT.md; px2_twin/sims/latch_contact/asbuilt_geometry.py; px2_twin/sims/latch_contact/trigger_v3.py; px2_twin/toy/toy_trigger.py",
+    "acceptance": [
+      "CAD read-back of trigger + TriggerReleaseBlock vs the sim outline, with the 0.8 mm source shown in one picture; his CAD unchanged (inventory before/after).",
+      "Sim outline built from CAD as one source, with a test against the CAD export within 0.05 mm.",
+      "Trigger/sear sims, twin trigger/latch/trigger_loads tables, timeline poses and toy packs re-run; before/after table of every changed number.",
+      "Trigger travel/stop allows clearance of the roller with margin and the sear releases and re-latches; otherwise needs_human with picture and numbers, no CAD edit.",
+      "No roller/insert interpenetration (> 0.02 mm) in any timeline or Play state, measured on the meshes."
+    ]
   }
  ]
 }
