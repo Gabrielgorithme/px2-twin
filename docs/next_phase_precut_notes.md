@@ -41,3 +41,20 @@ audits. Nothing here is a task yet. Each line says where it comes from.
    (branch `run2/TWIN-SEAR-1219`), Ideas.
 10. **Final check before cutting:** `python -m px2_twin.cad_stale` should list no live row behind the CAD (after
     CAD-RESYNC-1220), and the open `cad_sync` refusals should be closed.
+
+## Found in TRIG-INSERT (12-21), open for the next run
+Gabriel 12-21 ~12:15, when asked about item 11: "Let's do any real change in the next run which will be more optimized".
+Neither item is accepted or resolved. Both must be settled before the trigger and sear parts are cut.
+
+11. **The trigger's over-travel stop is too close to the 7 mm sear roller.** After a shot and on re-cocking, the roller
+    pushes the trigger to 19.82 deg; its stop (SafetyStopBolt) is at 20.56 deg. That is 0.74 deg, or 0.233 mm at the
+    roller, on nominal parts. The stack is +-0.42 deg RSS (fits) but 0.86 deg worst case, 1.06 deg with the bench rest
+    at its limit (does not fit). If the trigger reaches its stop first, the sear jams on it when re-cocking.
+    Recommended to Gabriel: trim ~0.13 mm off the over-travel flank of the trigger window at the stop bolt
+    (TriggerLeft and TriggerRight), +1 deg of travel; the rest flank stays. Needs his yes, then a CAD worker task.
+    Fallback: a bench check and filing that flank. Source: `docs/handoffs/TRIG-INSERT.md`, section 4, picture
+    `docs/cards/TRIG-INSERT_margin.png` (branch `run2/TRIG-INSERT`).
+12. **SEAR-BUSH's worst-build creep check must be re-run on the CAD contact outlines.** It gave 3.795 deg at 517 N
+    against 4 deg. The nominal break at 517 N rose 0.30 deg with the true roller, so the worst build very likely passes
+    4 deg. Bench test 5 still protects the real part. The bench sheet's test 7 ("trigger resting at about 15 deg")
+    should read about 18.6 deg. Source: `docs/handoffs/TRIG-INSERT.md`, section 3.
