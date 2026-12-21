@@ -1,0 +1,29 @@
+{
+ "note": "simulated on assumed inputs (TENSIONER-RESOLVE); twin p2_sized (E 37, knob (b)); Ts per cable",
+ "runs": {
+  "shot 190 gr EA 222.5": {
+   "Ts_N": 1348.7
+  },
+  "dry EA 222.5": {
+   "Ts_N": 1466.3
+  },
+  "dry EA 270.2": {
+   "Ts_N": 1654.7
+  },
+  "dry EA 300": {
+   "Ts_N": 1764.4
+  },
+  "dry EA 272 (interp.)": {
+   "Ts_N": 1661.3
+  }
+ },
+ "true_peak_ratio_dry_loads": {
+  "222.5": 1.9081,
+  "272": 1.8762,
+  "source": "docs/dryfire/dry_loads.json, (b), E35/E40 linear to E37"
+ },
+ "true_peak_Ts_N": {
+  "222.5": 2797.8,
+  "272": 3116.9
+ }
+}
