@@ -329,7 +329,7 @@ def main() -> int:
                 if m:
                     with lock:
                         history[inp.stem] = {"secs": int(m.group(2)) / 1000.0, "peak_gb": int(m.group(1)) / 2**30}
-        log_line(f"solve done  {req_id}: {inp.name} in {time.time() - t0:.1f}s -> {out}")
+        log_line(f"solve done  {req_id}: {inp.name} in {time.time() - t0:.1f}s -> {(out or '').strip()}")
         return {"ok": True, "out": out}
 
     def run_pyjob(req_id: str, req: dict, job: dict, threads: int) -> dict:
