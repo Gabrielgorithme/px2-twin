@@ -199,6 +199,24 @@
    "test_budget_min": 20
   },
   {
+   "id": "PLAY-RING-SETTLE",
+   "tier": 2,
+   "priority": 35,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shot.py px2_twin/web/3d/test_toy_accuracy.py tests/test_twin_ring.py",
+   "title": "Play mode: the wobble after a shot runs on until everything has settled, like the timeline does (Gabriel 12-21)",
+   "spec": "run2/specs/PLAY-RING-SETTLE.md",
+   "acceptance": [
+    "With a bolt and dry, Play's wobble ends within one timeline sample of the timeline's ring-down end, lasts at least as long on screen and comes to rest without a jump; before/after table; no sim number changed; the agreement walk and the grab-again rule pass."
+   ],
+   "est_h": 1.0,
+   "mem_class": "browser",
+   "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
    "id": "TENSIONER-FILLET-REJUDGE",
    "tier": 2,
    "priority": 30,
