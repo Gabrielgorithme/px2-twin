@@ -57,7 +57,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         ("SliderBody_MidPlateV2", "SliderBody_MidPlateV2#1", False),
         ("MirrorSliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2#1", True),
     ]
-    r_study = fe_api.load("37470a4bc8f237a4")  # FE-MOVE2's refined station study on the px2_2026-12-17 plates (LIMB-TWIN; b7aa265e before)
+    r_study = fe_api.load("f0ecc4a2415d80c9")  # the registered station study on the px2_2026-12-21 plates (CAD-RESYNC-1220; 37470a4b on 12-17, b7aa265e before)
     f_study = r_study.fields()
     all_files_mtime: dict[Path, int] = {}
 
@@ -90,16 +90,16 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         dm_meta = json.loads(dm_meta_p.read_text(encoding="utf-8"))
         assert dm_meta["format"] == "px2.fe_dmesh"
         assert dm_meta["mirror_y"] is mir
-        assert dm_meta["n_full"] == 61450 and dm_meta["n_tri_full"] == 122952   # LIMB-TWIN 12-18: 37470a4b on the 12-17 plates (b7aa265e: 58838 / 117728)
-        assert dm_meta["n_lite"] == 15343 and dm_meta["n_tri_lite"] == 30738   # (b7aa265e: 14690 / 29432)
+        assert dm_meta["n_full"] == 59442 and dm_meta["n_tri_full"] == 118936   # CAD-RESYNC-1220: f0ecc4a2 on the 12-21 plates (37470a4b: 61450 / 122952; b7aa265e: 58838 / 117728)
+        assert dm_meta["n_lite"] == 14841 and dm_meta["n_tri_lite"] == 29734   # (37470a4b: 15343 / 30738; b7aa265e: 14690 / 29432)
         assert dm_meta["index_dtype_lite"] == "u16" and dm_meta["index_dtype_full"] == "u16"
 
         pos_p = pdir / dm_meta["files"]["pos"]
         lite_p = pdir / dm_meta["files"]["lite"]
         full_p = pdir / dm_meta["files"]["full"]
-        assert pos_p.stat().st_size == 61450 * 12
-        assert lite_p.stat().st_size == 30738 * 6
-        assert full_p.stat().st_size == 122952 * 6
+        assert pos_p.stat().st_size == 59442 * 12
+        assert lite_p.stat().st_size == 29734 * 6
+        assert full_p.stat().st_size == 118936 * 6
 
         # Geometry checks: closed, outward, edges < 2.5 mm, area <= 0.5%, corners <= 0.1 mm
         pos = np.frombuffer(pos_p.read_bytes(), dtype="<f4").reshape(-1, 3).astype(np.float64)
@@ -114,16 +114,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         assert chk["max_edge_full_mm"] < 2.5
         assert abs(chk["area_diff_full_pct"]) < 0.5
         assert abs(chk["area_diff_lite_pct"]) < 0.5
-        ent = next(e for e in twin.manifest_entries() if e["part"] == "SliderBody_MidPlateV2#1")
-        if ent.get("allow_cad_mismatch") and ent.get("cad_mismatch_regions"):
-            # TEMPORARY (TWIN-MESH-1220, coordinator's approval in its spec; owner CAD-RESYNC-1220 since FE-PLATES-1219,
-            # coordinator 12-20 option B; CAD-RESYNC-1220 removes it): solved on the plate before pin D moved and the
-            # slot changed; the corners at the moved hole are reported, every other corner keeps 0.1 mm
-            assert "CAD-RESYNC-1220" in ent["cad_mismatch_note"]
-            assert "TEMPORARY until CAD-RESYNC-1220" in ent["accuracy"]["note"]
-            assert chk["cad_mismatch_regions"]["max_corner_outside_regions_mm"] <= 0.1
-        else:
-            assert chk["max_corner_to_twin_mm"] <= 0.1
+        assert chk["max_corner_to_twin_mm"] <= 0.1
 
         # Share of area with edge > 10 mm == 0
         p0, p1, p2 = pos[tri_full[:, 0]], pos[tri_full[:, 1]], pos[tri_full[:, 2]]
@@ -176,15 +167,12 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         assert fp.stat().st_mtime_ns == mt, f"rewritten on second run: {fp}"
 
 
-SOLVED_ON = "px2_2026-12-17"  # 37470a4b was solved on the px2_2026-12-17 plates (LIMB-TWIN): the fixture keeps that set
-
-
 def test_two_load_cases_share_one_dmesh_set(tmp_path):
-    r0 = fe_api.load("37470a4bc8f237a4")
+    r0 = fe_api.load("f0ecc4a2415d80c9")  # CAD-RESYNC-1220: the registered study on the current set (was 37470a4b, 12-17 plates)
     out_dir = tmp_path / "SliderBody_MidPlateV2"
     m1 = twin.map_to_twin(
         r0, "SliderBody_MidPlateV2#1", load_case="case_a", load="load a",
-        allowable=455.0, out_dir=out_dir, quiet=True, mesh_set=SOLVED_ON,
+        allowable=455.0, out_dir=out_dir, quiet=True,
     )
     dm_files = sorted(out_dir.glob("dmesh_*"))
     assert len(dm_files) == 4  # .json, .pos.f32, .lite.u16, .full.u16
@@ -192,7 +180,7 @@ def test_two_load_cases_share_one_dmesh_set(tmp_path):
 
     m2 = twin.map_to_twin(
         r0, "SliderBody_MidPlateV2#1", load_case="case_b", load="load b",
-        allowable=503.0, out_dir=out_dir, quiet=True, mesh_set=SOLVED_ON,
+        allowable=503.0, out_dir=out_dir, quiet=True,
     )
     assert m2["display_mesh"] == m1["display_mesh"]
     dm_files_after = sorted(out_dir.glob("dmesh_*"))
@@ -207,11 +195,11 @@ def test_two_load_cases_share_one_dmesh_set(tmp_path):
 
 
 def test_export_self_checks_fail_loudly_and_u32_threshold():
-    r0 = fe_api.load("37470a4bc8f237a4")
+    r0 = fe_api.load("f0ecc4a2415d80c9")  # CAD-RESYNC-1220: the registered study on the current set (was 37470a4b, 12-17 plates)
     f0 = r0.fields()
     nodes = f0["nodes"].copy()
     tets = f0["tets"][f0["body"] == 0]
-    m_twin = twin.part_mesh("SliderBody_MidPlateV2#1", SOLVED_ON, merged=True)
+    m_twin = twin.part_mesh("SliderBody_MidPlateV2#1", merged=True)
 
     # 1. Open surface (drop 1 tet that touches the boundary along an edge but not a face: the cavity left behind
     # shares that edge with the outer surface, so it is used four times; dropping an interior tet leaves a closed
@@ -293,7 +281,7 @@ def test_api_catalogue_range_206_lite_ratio_and_v11_fallback(tmp_path):
     cat = client.get("/api/fe_fields").json()
     mid = next(f for f in cat["fields"] if f["part"] == "SliderBody_MidPlateV2#1")
     dm = mid["display_mesh"]
-    assert dm["n_lite"] == 15343 and dm["n_full"] == 61450   # LIMB-TWIN 12-18 (b7aa265e: 14690 / 58838)
+    assert dm["n_lite"] == 14841 and dm["n_full"] == 59442   # CAD-RESYNC-1220 12-21 (37470a4b: 15343 / 61450; b7aa265e: 14690 / 58838)
     for k in ("meta", "pos", "lite", "full", "u", "vm"):
         assert "?k=" in dm["urls"][k]
         r = client.get(dm["urls"][k])

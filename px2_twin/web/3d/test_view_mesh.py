@@ -62,33 +62,14 @@ def test_fe_mesh_index_covers_every_target_and_files_match():
     assert total == idx["total_bytes"] and total < 20e6
 
 
-def _plates_on_earlier_cad() -> set:
-    """TEMPORARY (TWIN-MESH-1220, coordinator's approval in its spec under Gabriel's 12-16 temporary-measures rule;
-    owner moved to CAD-RESYNC-1220 by FE-PLATES-1219 under the coordinator's 12-20 ~11:30 option B, which removes it):
-    the MidPlateV2 field solved before pin D moved and the backer slot changed, flagged allow_cad_mismatch with a note
-    and tag naming CAD-RESYNC-1220. Its solved mesh sits on the 12-20 plate except at the moved hole and the slot."""
-    from tools.fe.twin import manifest_entries
-
-    out = set()
-    for e in manifest_entries():
-        if (e.get("allow_cad_mismatch") and "CAD-RESYNC-1220" in e.get("cad_mismatch_note", "")
-                and "TEMPORARY until CAD-RESYNC-1220" in (e.get("accuracy") or {}).get("note", "")
-                and e.get("cad_mismatch_regions")):
-            out |= {e["part"]} | {m if isinstance(m, str) else m["part"] for m in e.get("mirror_parts", [])}
-    return out
-
-
 def test_fe_mesh_counts_and_positions():
     idx = _index()
     lim = idx["limits"]
     assert lim == {"mid_dist_p95_mm": 0.25, "mid_dist_max_mm": 1.0}
-    plates_temp = _plates_on_earlier_cad()
     for part, rows in idx["checks"].items():
         for r in rows:
             assert r["count_ok"] and r["n_edges"] == r["edges_expected"] == r["n_edges_read_back_unique"], (part, r)
             assert r["mid_dist_p50_mm"] <= 0.01, (part, r)  # a pose / mirror / shift error moves the median
-            if part in plates_temp and part not in KNOWN_GEOMETRY_DIFF:   # TEMPORARY (CAD-RESYNC-1220 removes it)
-                continue   # flag, note and tag asserted in _plates_on_earlier_cad(); position reported, not asserted
             if part not in KNOWN_GEOMETRY_DIFF:
                 assert r["position_ok"], (part, r)
                 assert r["mid_dist_p95_mm"] <= lim["mid_dist_p95_mm"] and r["mid_dist_max_mm"] <= lim["mid_dist_max_mm"]

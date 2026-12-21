@@ -365,12 +365,12 @@ def test_real_midplate_moving_export_shared_urls_and_check_file(tmp_path):
     assert orig["scaling"]["files"] == mir["scaling"]["files"]
 
     # Reference peak and self-checks unchanged
-    # LIMB-TWIN 12-17 re-solve 37470a4b (b7aa265e: 121.27, 051d2348: 116.96, 0be9d: 115.26; unconverged groove-edge
-    # corner); twin peak on the display-mesh vertex at the FE peak node (MAINRED-1219). Gabriel 12-19 ~14:40: "Yes,
-    # update it (Recommended)" (run2/lock/5_test_edits.md).
-    assert orig["governing_peak"]["fe_vm_MPa"] == 135.78
-    assert orig["governing_peak"]["twin_vm_MPa"] == 135.78
-    assert orig["governing_peak"]["twin_u"] == 0.2984
+    # CAD-RESYNC-1220 12-21 re-solve f0ecc4a2 on the 12-21 T-bone plate (37470a4b: 135.78 / 0.2984; b7aa265e: 121.27,
+    # 051d2348: 116.96, 0be9d: 115.26; the same unconverged groove-edge corner); twin peak on the display-mesh vertex at
+    # the FE peak node (MAINRED-1219). Re-recorded under Gabriel's 12-13 "Yes, if shown" (run2/lock/5_test_edits.md).
+    assert orig["governing_peak"]["fe_vm_MPa"] == 134.77
+    assert orig["governing_peak"]["twin_vm_MPa"] == 134.77
+    assert orig["governing_peak"]["twin_u"] == 0.2962
     chk = orig["scaling"]["check"]
     assert chk["max_dec_err_comp_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]
     assert chk["max_dec_err_vm_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]
