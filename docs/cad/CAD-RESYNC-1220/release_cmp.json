@@ -1,0 +1,147 @@
+{
+ "_labels": "simulated (release model, no friction), inputs as labelled in each file.",
+ "old": {
+  "368.8 N, 154 gr": {
+   "E_impact_J": 0.12967721131489685,
+   "deepest_open_deg": 38.422266906728616,
+   "M_peak_Nmm": 2751.8808869161553,
+   "strain_max": 0.1939870816631392,
+   "block_M_per_sin_Nmm": 31434.659577000002,
+   "I_sear_kg_m2": 3.257593324165204e-07
+  },
+  "408 N, dry": {
+   "E_impact_J": 0.16299637335280426,
+   "deepest_open_deg": 39.05305556363619,
+   "M_peak_Nmm": 3096.4533075600016,
+   "strain_max": 0.2182768678308862,
+   "block_M_per_sin_Nmm": 31434.659577000002,
+   "I_sear_kg_m2": 3.257593324165204e-07
+  },
+  "600 N, dry": {
+   "E_impact_J": 0.342197545649058,
+   "deepest_open_deg": 41.67631897899426,
+   "M_peak_Nmm": 4524.931418007482,
+   "strain_max": 0.318973922410133,
+   "block_M_per_sin_Nmm": 31434.659577000002,
+   "I_sear_kg_m2": 3.257593324165204e-07
+  }
+ },
+ "spring_only": {
+  "368.8 N, 154 gr": {
+   "E_impact_J": 0.12909982953133411,
+   "deepest_open_deg": 38.403669369839164,
+   "M_peak_Nmm": 2741.716594026949,
+   "strain_max": 0.19327057480990978,
+   "block_M_per_sin_Nmm": 31434.659577000002,
+   "I_sear_kg_m2": 3.257593324165204e-07
+  },
+  "408 N, dry": {
+   "E_impact_J": 0.16242618555665775,
+   "deepest_open_deg": 39.03568377161098,
+   "M_peak_Nmm": 3086.9686869087627,
+   "strain_max": 0.2176082728020957,
+   "block_M_per_sin_Nmm": 31434.659577000002,
+   "I_sear_kg_m2": 3.257593324165204e-07
+  },
+  "600 N, dry": {
+   "E_impact_J": 0.3416228974366946,
+   "deepest_open_deg": 41.66206523275337,
+   "M_peak_Nmm": 4517.192570825281,
+   "strain_max": 0.31842839139262064,
+   "block_M_per_sin_Nmm": 31434.659577000002,
+   "I_sear_kg_m2": 3.257593324165204e-07
+  }
+ },
+ "new": {
+  "368.8 N, 154 gr": {
+   "E_impact_J": 0.12935449061607968,
+   "deepest_open_deg": 38.580949947159795,
+   "M_peak_Nmm": 2646.188889347855,
+   "strain_max": 0.19024183447330686,
+   "block_M_per_sin_Nmm": 29303.944417500006,
+   "I_sear_kg_m2": 3.263141149738829e-07
+  },
+  "408 N, dry": {
+   "E_impact_J": 0.16304662407229237,
+   "deepest_open_deg": 39.24186329145474,
+   "M_peak_Nmm": 2982.648707775676,
+   "strain_max": 0.2144308609414964,
+   "block_M_per_sin_Nmm": 29303.944417500006,
+   "I_sear_kg_m2": 3.263141149738829e-07
+  },
+  "600 N, dry": {
+   "E_impact_J": 0.3420086520311856,
+   "deepest_open_deg": 41.955568855969446,
+   "M_peak_Nmm": 4359.505258482672,
+   "strain_max": 0.31341688460273315,
+   "block_M_per_sin_Nmm": 29303.944417500006,
+   "I_sear_kg_m2": 3.263141149738829e-07
+  }
+ },
+ "judged_strain_rows_on_measured_block": {
+  "_labels": "estimate: SEAR-CAD flatface_s18 block_rows formula e_max = max(r/t) sqrt(2U/(E W I2)), scaled from its judged rows (no cap reached); the judged rows stay SEAR-CAD's until its owner re-judges",
+  "strain_factor": 0.9847,
+  "rows": {
+   "soft_gent": {
+    "408": {
+     "old": 0.349,
+     "measured_block": 0.344,
+     "cap": 0.4
+    },
+    "600": {
+     "old": 0.46,
+     "measured_block": 0.453,
+     "cap": 0.6
+    }
+   },
+   "nominal_gent": {
+    "408": {
+     "old": 0.278,
+     "measured_block": 0.274,
+     "cap": 0.4
+    },
+    "600": {
+     "old": 0.366,
+     "measured_block": 0.36,
+     "cap": 0.6
+    }
+   },
+   "stiff_gent": {
+    "408": {
+     "old": 0.216,
+     "measured_block": 0.213,
+     "cap": 0.4
+    },
+    "600": {
+     "old": 0.284,
+     "measured_block": 0.28,
+     "cap": 0.6
+    }
+   },
+   "nominal_secant": {
+    "408": {
+     "old": 0.193,
+     "measured_block": 0.19,
+     "cap": 0.4
+    },
+    "600": {
+     "old": 0.254,
+     "measured_block": 0.25,
+     "cap": 0.6
+    }
+   },
+   "stiff_secant": {
+    "408": {
+     "old": 0.161,
+     "measured_block": 0.159,
+     "cap": 0.4
+    },
+    "600": {
+     "old": 0.212,
+     "measured_block": 0.209,
+     "cap": 0.6
+    }
+   }
+  }
+ }
+}
