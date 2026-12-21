@@ -25,8 +25,9 @@ kink, hook_kink_y, Ø3 cord radius) in a second draw_force call; the seat's numb
 Besides the DAG, the hook-held cocking (STR-03's hand force, string on the hook plates) is solved with
 ``string_opt.cam_variants.hand_on_hooks`` and reported in ``summary['build']['hooks']``.
 
-Disk cache: ``scratch/twin_cache/<name>_<key>.json``, key = sha256 of the definition, the latch spec, the preset,
-the snapshot and the sim versions.
+Disk cache: ``<CACHE_DIR>/<name>_<key[:24]>.json`` (CACHE_DIR: the run's shared cache, else scratch/twin_cache), key =
+sha256 of the definition, the latch spec, the preset, the snapshot, the sim versions and the code of core/twin/sims/
+effort. Optional stage caches for the hand-over table and the draw_force solves: px2_twin/twin/stage_cache.py.
 
     python -m px2_twin.twin.build p2_sized           # warms the cache, prints a summary (default: p2_sized)
     python -m px2_twin.twin.build p2_pick --no-cache
@@ -51,12 +52,43 @@ from px2_twin.core.targets import one_floor_check, target_checks
 
 REPO = Path(__file__).resolve().parents[2]
 BUILDS_DIR = REPO / "data" / "twin" / "builds"
-# PX2_TWIN_CACHE_DIR (run2 FASTMERGE): the merge suite gives every run its own empty folder, so a build is always
-# computed by the code under test (the key below holds the sims' version strings, not their code: in a folder that
-# outlives a code change, an edit without a version bump would be answered from the old result).
+# PX2_TWIN_CACHE_DIR names the build cache folder. Without it (audit P-D, 12-21) every checkout uses the run's ONE
+# shared cache, <PX2work>/run2_state/twin_build_cache, when that folder exists above the checkout (main: 1 level,
+# wt2/<name>: 2), as server.py and headless_dump.server_env already did for the app servers: 411 of 677 warm-ups
+# (12-05 to 12-21) recomputed a key another cache already held. Safe: cache_key hashes every .py of
+# core/twin/sims/effort and the build's inputs, so a hit is for the same code; writes go through a temp file and a
+# rename and a claim file makes one process compute a key while the others wait. PX2_TWIN_ISOLATED_CACHE=1 keeps the
+# checkout's own scratch/twin_cache (a test of the caching itself, or a study that must not share).
 CACHE_ENV = "PX2_TWIN_CACHE_DIR"
 from px2_twin.twin.defaults import DEFAULT_BUILD  # noqa: E402  TWIN-FIX3: p2_sized
-CACHE_DIR = Path(os.environ.get(CACHE_ENV) or REPO / "scratch" / "twin_cache")
+SHARED_CACHE_UP = 3  # how far above the checkout run2_state is looked for (as headless_dump.SHARED_CACHE_UP)
+
+
+def shared_build_cache(repo: Path = REPO) -> Path | None:
+    """The run's shared build cache folder above the checkout ``repo``, if there is one."""
+    for parent in list(Path(repo).resolve().parents)[:SHARED_CACHE_UP]:
+        d = parent / "run2_state" / "twin_build_cache"
+        if d.is_dir():
+            return d
+    return None
+
+
+def _default_cache_dir() -> Path:
+    if os.environ.get(CACHE_ENV):
+        return Path(os.environ[CACHE_ENV])
+    if os.environ.get("PX2_TWIN_ISOLATED_CACHE") != "1":
+        d = shared_build_cache(REPO)
+        if d is not None:
+            return d
+    return REPO / "scratch" / "twin_cache"
+
+
+CACHE_DIR = _default_cache_dir()
+# Stage caches (px2_twin/twin/stage_cache.py): the hand-over table and the draw_force solves cached on their own keys,
+# so a sim edit outside their import closure does not recompute them. OFF until tools/twin_stage_compare.py has shown
+# a staged build equal to a monolithic one field by field; to turn it on, set the next line to True.
+STAGED_CACHE_DEFAULT = False
+STAGED_CACHE = os.environ.get("PX2_TWIN_STAGED_CACHE", "1" if STAGED_CACHE_DEFAULT else "0") == "1"
 BUILD_VERSION = "1.7.1"  # LIMB-TWIN 1.7.1: shot masses in draw_force's limb frame (limb_frame_cad). 1.7.0 LIMB-TWIN: limb_root (draw_force on the crown + TPU root and the CAD tip grip); 1.6.0 STR-HAND: latch_contact frames carry the hand-over model (string_handover); 1.5.0 STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile", "_sear_stop")  # data files next to the definitions, not builds (TWIN-SEAR-1219: p2_sized_sear_stop.json is the sear inputs file)
 
@@ -343,6 +375,53 @@ def _latch_x_of(lc_out: Any) -> float | None:
     return float(fr[0]["string_B"][0]) if fr and fr[0].get("string_B") else None
 
 
+def _staged_ok() -> bool:
+    """The stage caches run only when switched on (STAGED_CACHE), when the test harness has not turned shared caches
+    off for a test that patches internals (node_cache), and while draw_force's module is as imported (a study's
+    track swap, string_opt.mesh_track, changes the solve without changing its inputs)."""
+    if not STAGED_CACHE:
+        return False
+    from px2_twin.core import node_cache
+    from px2_twin.sims.draw_force import sim as df_mod
+
+    return node_cache._enabled and df_mod._module_pristine()
+
+
+def _draw_force_solve(sim: Any, design: DesignSpec, cad: CadSnapshot, **kw: Any) -> tuple[Any, Any, Any]:
+    """(output, checks, probes) of draw_force's ``_solve(design, cad, **kw)`` (its fourth value, the root/tip extras
+    keyed by object id, is not used by the build). From the "draw_force" stage cache when it is on and ``sim`` is
+    the registered sim."""
+    def go() -> tuple[Any, Any, Any]:
+        out, checks, probes, _ = sim._solve(design, cad, **kw)
+        return out, checks, probes
+
+    from px2_twin.sims.draw_force import sim as df_mod
+
+    if not _staged_ok() or sim is not df_mod.SIM:
+        return go()
+    from px2_twin.twin import stage_cache
+
+    return stage_cache.cached(CACHE_DIR, "draw_force", {"design": design, "cad": cad, **kw}, go)[0]
+
+
+def _handover_table(design: DesignSpec, cad: CadSnapshot, polys: Any, lky: float, x_lat: float,
+                    over: float) -> dict[str, Any]:
+    """STR-HAND's hand-over table (px2_twin.core.string_handover) on the CAR-W teeth and the frozen nut. From the
+    "handover" stage cache when it is on."""
+    from px2_twin.core.string_handover import HandoverModel
+
+    def go() -> dict[str, Any]:
+        return HandoverModel(design, cad, polys, lky, carriage="teeth", latched_x_B=x_lat, nut_over_deg=over).table()
+
+    if not _staged_ok():
+        return go()
+    from px2_twin.twin import stage_cache
+
+    args = {"design": design, "cad": cad, "cam_polylines": polys, "length_kink_y": lky, "carriage": "teeth",
+            "latched_x_B": x_lat, "nut_over_deg": over}
+    return stage_cache.cached(CACHE_DIR, "handover", args, go)[0]
+
+
 def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadSnapshot) -> TwinResult:
     design = build_design(defn)
     polys = cam_polylines(defn, design)
@@ -372,13 +451,13 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         upstream = {d: outputs[d] for d in sim.requires}
         t0 = time.perf_counter()
         if sim_name == "draw_force":
-            out, checks, probes, _ = sim._solve(design, cad, probe_string_xs=[x_lat], length_kink_y=lky,
-                                                cam_polylines=polys, **seat_kw)
+            out, checks, probes = _draw_force_solve(sim, design, cad, probe_string_xs=[x_lat], length_kink_y=lky,
+                                                    cam_polylines=polys, **seat_kw)
             p = probes[0] if probes else None
             extra["latched_probe"] = _probe_dict(x_lat, p, out)
             if seats:  # STR-03's holders, for the summary keys STR-03 named (its reproduction)
-                ref, _, rprobes, _ = sim._solve(design, cad, probe_string_xs=[x_lat], length_kink_y=lky,
-                                                cam_polylines=polys)
+                ref, _, rprobes = _draw_force_solve(sim, design, cad, probe_string_xs=[x_lat], length_kink_y=lky,
+                                                    cam_polylines=polys)
                 extra["str03_ref"] = (ref, _probe_dict(x_lat, rprobes[0] if rprobes else None, ref))
         elif sim_name == "shot_dynamics":
             up = dict(upstream)
@@ -400,12 +479,10 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
             out, checks = sim.run(design, cad, upstream, f_string_N=extra["latched_probe"]["hook_N"], **kw)
             # STR-HAND: the hand-over as one continuous contact phase (px2_twin.core.string_handover) on the CAR-W
             # teeth as built and the frozen nut, put on latch_contact's frames
-            from px2_twin.core.string_handover import HandoverModel
             from px2_twin.sims.latch_contact.sim import attach_handover, nut_over_deg
 
-            hm = HandoverModel(design, cad, polys, lky, carriage="teeth", latched_x_B=x_lat,
-                               nut_over_deg=nut_over_deg(out))
-            attach_handover(out, hm.table(), float(design.carriage.hx))
+            attach_handover(out, _handover_table(design, cad, polys, lky, x_lat, nut_over_deg(out)),
+                            float(design.carriage.hx))
         elif sim_name in extra_kw:
             out, checks = sim.run(design, cad, upstream, **extra_kw[sim_name])
         else:
@@ -496,34 +573,51 @@ def _seat_summary(seats: dict[str, Any], df: Any, latched: dict[str, Any] | None
     }
 
 
+def cache_path(name: str, key: str) -> Path:
+    """The build's cache file for ``key`` (cache_key). Toy packs, ring tables and the shot family sit beside it under
+    the same ``<name>_<key[:24]>`` prefix, which prune_build_cache (run2.py) keeps or drops as one group."""
+    return CACHE_DIR / f"{name}_{key[:24]}.json"
+
+
+def is_warm(name: str = DEFAULT_BUILD) -> bool:
+    """True when the build's cache file for the current code and inputs is on disk (a pre-warm can skip it)."""
+    defn = load_definition(name)
+    return cache_path(name, cache_key(name, defn, TwinEngine())).exists()
+
+
 def run_build(name: str = DEFAULT_BUILD, use_cache: bool = True, engine: TwinEngine | None = None) -> TwinResult:
-    """TwinResult of the named build (data/twin/builds/<name>.json); disk-cached under scratch/twin_cache/."""
+    """TwinResult of the named build (data/twin/builds/<name>.json); disk-cached in CACHE_DIR (the run's shared cache
+    when there is one). One process computes a key while the others wait for it (claim file)."""
     defn = load_definition(name)
     engine = engine or TwinEngine()
     cad = load_snapshot(_v(defn, "cad_snapshot"))
     key = cache_key(name, defn, engine)
-    path = CACHE_DIR / f"{name}_{key[:24]}.json"
-    claiming = bool(use_cache and os.environ.get(CACHE_ENV) and CACHE_DIR.is_dir())
-    if claiming:
-        node_cache.claim_or_wait(path)      # suite run: another test process may be computing this build right now
+    path = cache_path(name, key)
+    claim = path.with_name(path.name + ".claim")
+    claiming = False
+    if use_cache:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        claiming = not node_cache.claim_or_wait(path)  # another process may be computing this build right now
     if use_cache and path.exists():
         res = TwinResult.model_validate_json(path.read_text(encoding="utf-8"))
         res.cache_hits = {n: True for n in res.cache_hits}
+        try:
+            os.utime(path)  # last use: prune_build_cache keeps the most recently used keys
+        except OSError:
+            pass
         return res
     try:
         res = _run_uncached(name, defn, engine, cad)
-    except BaseException:
+        if use_cache:
+            from px2_twin.twin.stage_cache import atomic_write
+
+            atomic_write(path, res.model_dump_json().encode("utf-8"))  # a loser of a race keeps the winner's file
+    finally:
         if claiming:
             try:
-                path.with_name(path.name + ".claim").unlink()
+                claim.unlink()
             except OSError:
                 pass
-        raise
-    if use_cache:
-        CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(f".{os.getpid()}.tmp")
-        tmp.write_text(res.model_dump_json(), encoding="utf-8", newline="\n")
-        tmp.replace(path)
     return res
 
 
