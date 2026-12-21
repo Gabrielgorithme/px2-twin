@@ -175,10 +175,14 @@ def predict(req: dict, name: str, size_bytes: int, history: dict) -> tuple[float
         return float(h["secs"]), float(h["peak_gb"]), "last run"
     if req.get("op") == "pyjob":
         return float(req.get("expect_s") or 3600.0), float(req.get("peak_gb") or 8.0), "declared peak, time unknown"
+    # medians of 802 Winder solves (12-06..12-21): linear 2.25 GB and nonlinear 3.0 GB of peak per 100 k nodes
     mb = size_bytes / 1e6
+    nn = req.get("n_nodes")
     if req.get("nonlinear", True):
-        return 120.0 + 100.0 * mb, 0.5 + 0.5 * mb, "inp size, nonlinear"
-    return 10.0 + 8.0 * mb, 0.3 + 0.3 * mb, "inp size, linear"
+        pk = 3.1 * nn / 1e5 if nn else 0.5 + 0.5 * mb
+        return 120.0 + 100.0 * mb, pk, "inp size, nonlinear"
+    pk = 2.3 * nn / 1e5 if nn else 0.3 + 0.3 * mb
+    return 10.0 + 8.0 * mb, pk, "inp size, linear"
 
 
 def is_short(expect_s: float, peak_gb: float) -> bool:
