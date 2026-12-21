@@ -217,7 +217,7 @@ def test_fe_fields_manifest_and_mirror_files():
         # FE-EXPORT Decision 4: on px2_2026-12-07_final the mirror entry carries the cam group's rigid shift
         assert [m if isinstance(m, str) else m["part"] for m in ent["mirror_parts"]] == ["MirrorLeftCam#1"]
         assert ent["case_group"] == case_group
-        assert ent["allowable_MPa"] == 503.0
+        assert ent["allowable_MPa"] == 460.0
         assert "rows.json" in ent["allowable_name"]
         assert ent["scaling"]["mode"] == scaling_mode
 
@@ -232,7 +232,7 @@ def test_fe_fields_manifest_and_mirror_files():
             assert meta["part"] == expected_part
             assert meta["mesh_set"] == ms["id"]
             assert meta["glb_sha256"] == ms["glb_sha256"]
-            assert meta["allowable_MPa"] == 503.0
+            assert meta["allowable_MPa"] == 460.0
             assert "rows.json" in meta["allowable_name"]
             assert meta["case_group"] == case_group
             assert meta["label"] == "simulated"

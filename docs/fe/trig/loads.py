@@ -6,6 +6,8 @@ import math
 
 import numpy as np
 
+from px2_twin.core.allowables import FATIGUE_7075_25K_MPA, SHEAR_7075_MPA, SY_7075_MPA
+
 # Exact TRIG-FIX / TRIG-HW latched-state loads (docs/handoffs/TRIG-FIX.md §3 & docs/trigger_hw/hw_twin.json)
 CASES = {
     "600_mu030": dict(F=600.0, mu=0.30, N_ns=1012.4, N_st=380.3),
@@ -39,17 +41,18 @@ ALLOWABLES = {
     "pin_static": 1200.0,          # ISO 8734 hardened dowel, 0.6 Rm
     "pin_fatigue": 700.0,          # pulsating fatigue at real load
     "sear_Sy": 655.0,              # 4140 Q&T assumed
-    "al_Sy": 503.0,                # 7075-T6 Sy
-    "al_shear": 290.4,             # 7075-T6 Sy / sqrt(3)
+    "al_Sy": SY_7075_MPA,              # 7075-T6 Sy
+    "al_shear": SHEAR_7075_MPA,    # 7075-T6 0.577 Sy
     "al_bearing": 250.0,           # 7075-T6 bearing allowable
     # TWIN-GAB4 (DESIGN_LOCK 3, Gabriel 12-11: TriggerReleaseBlock is 7075-T6, TRIG-NOBLOCK option 1); was O1/D2
-    # 58-62 HRC at 1000 / 763.5. Static: 7075-T6 Sy 503 MPa (assumed, handbook: ASM / MatWeb typical, the al_Sy above).
-    # Fatigue: largest max stress at 1e5 cycles, R = 0 (each shot loads and unloads the block), machined surface:
+    # 58-62 HRC at 1000 / 763.5. Since ALLOWABLE-7075 (12-21) both are the build's
+    # one 7075 value, 460 static / 338 fatigue at 25 000 cycles (503 / 303.4 at 1e5 before).
+    # How 303.4 was built: largest max stress at 1e5 cycles, R = 0 (each shot loads and unloads the block), machined surface:
     # Basquin sf' 1466 MPa, b -0.143 (Dowling Table 9.1, 7075-T6) -> sigma_ar 255.9 MPa; Marin ka 0.838 (Shigley,
     # machined, Su 572) -> 214.6 MPa; SWT smax = sqrt(2) x 214.6 = 303.4 MPa (Goodman gives 312.1: SWT is the lower).
     # assumed; the same model as px2_twin/sims/carriage_statics/plate_notch_fe.py fatigue_7075.
-    "block_static": 503.0,         # 7075-T6 Sy (assumed, handbook)
-    "block_fatigue": 303.4,        # 7075-T6, 1e5 cycles R = 0, machined, SWT (assumed)
+    "block_static": SY_7075_MPA,   # 7075-T6 Sy (assumed)
+    "block_fatigue": FATIGUE_7075_25K_MPA,  # 7075-T6, 25 000 cycles R = 0 (assumed)
     "block_dowel_bend": 1500.0,
     "block_dowel_shear": 600.0,
 }

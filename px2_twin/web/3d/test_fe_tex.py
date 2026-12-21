@@ -72,10 +72,8 @@ def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
         assert rm.status_code == 200 and ru.status_code == 200 and rvm.status_code == 200
         meta = rm.json()
         assert meta["version"] == "1.1" and meta["allowable_MPa"] > 0
-        if "MidPlateV2" in f["part"]:
-            assert meta["allowable_MPa"] == 455.0
-        elif "Tensioner" in f["part"] or "LimbClamp" in f["part"]:
-            assert meta["allowable_MPa"] == 503.0
+        if "MidPlateV2" in f["part"] or "Tensioner" in f["part"] or "LimbClamp" in f["part"]:
+            assert meta["allowable_MPa"] == 460.0  # the build's one 7075-T6 yield (ALLOWABLE-7075; was 455 and 503)
         assert len(ru.content) == len(rvm.content) == meta["n_vertices"] * 2
 
     # Auto-discovery of a future study (e.g. FE-CAM) + _archive skip + stale glb_sha256 detection
@@ -145,7 +143,7 @@ def test_export_all_idempotent_and_never_solves(tmp_path, monkeypatch):
     assert m1.exists() and u1.exists() and m2.exists()
     meta1 = json.loads(m1.read_text(encoding="utf-8"))
     meta2 = json.loads(m2.read_text(encoding="utf-8"))
-    assert meta1["version"] == "1.1" and meta1["allowable_MPa"] == 455.0
+    assert meta1["version"] == "1.1" and meta1["allowable_MPa"] == 460.0
     assert meta1["case_group"] == "latched"
     assert meta1["scaling"]["mode"] == "moving" and len(meta1["scaling"]["loads"]) == 3
     assert meta2["part"] == "MirrorSliderBody_MidPlateV2#1"

@@ -18,6 +18,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "docs" / "fe" / "crosscheck"))
 
 import fe_knob as K  # noqa: E402
+from px2_twin.core.allowables import SY_7075_MPA  # noqa: E402
 from tools import fe  # noqa: E402
 
 OUT = HERE / "fe_knob_results.json"
@@ -308,7 +309,7 @@ def manifest(res):
     for part in ("CableKnob#1", "CableKnob#2"):
         n = part[-1]
         tb, tr = res["knob_twin"][f"brace_{n}"], res["knob_twin"][f"rear_{n}"]
-        common = dict(part=part, body=0, allowable_MPa=276.0, allowable_name="6061-T6 Sy 276 MPa (rows.json)",
+        common = dict(part=part, body=0, allowable_MPa=SY_7075_MPA, allowable_name="7075-T6 Sy 460 MPa (rows.json)",
                       display_mesh=False, not_converged=_seat_rim(part, seat_vals))
         sgn = "" if n == "1" else "-"
         E.append(dict(common, fe_key=tr["key"], load_case="latched_rear_knob", case_group="latched",
@@ -329,7 +330,7 @@ def manifest(res):
                   case_group="shot_peak", mirror_parts=["EccentricBush#2"], display_mesh=False,
                   load="safety-stop bolt on the bore at the 45 N trigger-pull cap: 200 N on the bolt, 100 N per bush "
                        "(TRIG-HW s2), cosine bearing along z; outer surface held in the OutPlateV2 hole",
-                  allowable_MPa=503.0, allowable_name="7075-T6 Sy 503 MPa (rows.json)", source=f"{SRC}, bush_pull45",
+                  allowable_MPa=SY_7075_MPA, allowable_name="7075-T6 Sy 460 MPa (rows.json)", source=f"{SRC}, bush_pull45",
                   scaling={"mode": "none", "note": "the bolt load has no twin channel (trigger pull force): baked at "
                                                     "the 45 N pull cap; the 150 N yank is 3.335 x (handoff)"},
                   not_converged=_bush_notches([p["vm"] for p in (b.get("peaks_by_pass") or [])]),
@@ -343,7 +344,7 @@ def manifest(res):
                                 {"part": "MirrorExtLimbClamp#2", "mirror_y": True, "mirror_z": 23.317206}],
                   load="6X25 axle pin pressed into the half bore with 1844.5 N (FE-BOW 3-body assembly 7d844d7b306c3121 "
                        "at clamp_N 1985 N, 154 gr E40 (c)), cosine bearing; held at the two M3 countersunk screw seats",
-                  allowable_MPa=503.0, allowable_name="7075-T6 Sy 503 MPa (rows.json)", source=f"{SRC}, extclamp_shot",
+                  allowable_MPa=SY_7075_MPA, allowable_name="7075-T6 Sy 460 MPa (rows.json)", source=f"{SRC}, extclamp_shot",
                   scaling=_lin("clamp_N", K.EXT_CLAMP_N, "FE-BOW clamp_N 1985 N (154 gr E40 (c) brace)",
                                "linear elastic: bore force / clamp_N = 0.929 from FE-BOW's contact assembly (assumed constant)"),
                   not_converged=_ext_seats([p["vm"] for p in (e.get("peaks_by_pass") or [])])))

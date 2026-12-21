@@ -19,6 +19,7 @@ REPO = Path(__file__).resolve().parents[3]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from px2_twin.core.allowables import SHEAR_7075_MPA, SY_7075_MPA  # noqa: E402
 from tools import fe  # noqa: E402
 from docs.fe.cam.cam_geom import (  # noqa: E402
     AXLE_B,
@@ -49,7 +50,8 @@ CKPT_PATH = REPO / "scratch" / "fe_cam_checkpoint.json"
 # Key feature locations (part frame)
 SHARP_CORNER_PART = [-3.085, 11.020, 0.000]
 
-# 7075-T6 piecewise linear plasticity (assumed: Sy 503 MPa, UTS ~572 MPa at 8% plastic strain)
+# 7075-T6 piecewise linear plasticity, FE-CAM's curve (part of the cached solves' keys; the judging yield is
+# px2_twin/core/allowables.py's 460 MPa) (assumed: Sy 503 MPa, UTS ~572 MPa at 8% plastic strain)
 PLASTIC_7075 = {
     "name": "7075-T6-plastic",
     "E": 71700.0,
@@ -503,17 +505,17 @@ def load_effort_rows() -> dict[str, dict]:
 def compare_against_rows(spots: dict, lc: dict, effort_rows: dict[str, dict]) -> list[dict]:
     """Compare all 10 FE spots against px2_twin/effort/rows.json."""
     mapping = [
-        ("cam_post_root", "cam_post_root", "Tp_N", 503.0),
-        ("cam_post_groove", "cam_post_groove", "Tp_N", 503.0),
-        ("cam_post_lug", "cam_post_lug", "Tp_N", 503.0),
-        ("cam_h1_boss_root", "cam_h1_boss_root", "Ts_N", 503.0),
-        ("cam_h1_groove", "cam_h1_groove", "Ts_N", 503.0),
-        ("cam_h1_hole_wall", "cam_h1_hole_wall", "Ts_N", 503.0),
-        ("cam_h1_lobe", "cam_h1_lobe", "Ts_N", 503.0),
-        ("cam_bore_sleeve_bearing (|s_rr|)", "cam_bore_sleeve_bearing_rr", "axle_N", 503.0),
-        ("cam_bore_sleeve_bearing (vM)", "cam_bore_sleeve_bearing_vm", "axle_N", 503.0),
-        ("cam_bore_shear_out", "cam_bore_shear_out", "axle_N", 290.231),
-        ("cam_bore_hub_groove_wall", "cam_bore_hub_groove_wall", "axle_N", 503.0),
+        ("cam_post_root", "cam_post_root", "Tp_N", SY_7075_MPA),
+        ("cam_post_groove", "cam_post_groove", "Tp_N", SY_7075_MPA),
+        ("cam_post_lug", "cam_post_lug", "Tp_N", SY_7075_MPA),
+        ("cam_h1_boss_root", "cam_h1_boss_root", "Ts_N", SY_7075_MPA),
+        ("cam_h1_groove", "cam_h1_groove", "Ts_N", SY_7075_MPA),
+        ("cam_h1_hole_wall", "cam_h1_hole_wall", "Ts_N", SY_7075_MPA),
+        ("cam_h1_lobe", "cam_h1_lobe", "Ts_N", SY_7075_MPA),
+        ("cam_bore_sleeve_bearing (|s_rr|)", "cam_bore_sleeve_bearing_rr", "axle_N", SY_7075_MPA),
+        ("cam_bore_sleeve_bearing (vM)", "cam_bore_sleeve_bearing_vm", "axle_N", SY_7075_MPA),
+        ("cam_bore_shear_out", "cam_bore_shear_out", "axle_N", SHEAR_7075_MPA),
+        ("cam_bore_hub_groove_wall", "cam_bore_hub_groove_wall", "axle_N", SY_7075_MPA),
     ]
     out = []
     for label, spot_key, load_key, allow in mapping:
@@ -1041,7 +1043,6 @@ def run_fixes2(lcs: dict, *, where: str = "winder") -> dict:
     return summarize_fixes()
 
 
-SY_7075_MPA = 503.0
 SY_TI64_MIN_MPA = 828.0       # Ti-6Al-4V annealed, AMS 4928 minimum (assumed, handbook)
 RHO_TI64_OVER_7075 = 4.43 / 2.81
 

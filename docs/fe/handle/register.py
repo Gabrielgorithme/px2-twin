@@ -13,6 +13,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 
+from px2_twin.core.allowables import SY_7075_MPA  # noqa: E402
 from tools.fe import twin  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -20,7 +21,9 @@ RES = json.loads((HERE / "fe_handle_results.json").read_text(encoding="utf-8"))
 MAN = REPO / "data" / "fe_fields" / "manifest.d" / "FE-HANDLE.json"
 ALLOW = 276.0
 NL = chr(10)
-ALLOW_NAME = "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)"
+ALLOW_NAME = "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)"   # ArmSpacer
+ALLOW_MP2 = SY_7075_MPA
+ALLOW_NAME_MP2 = "7075-T6 Sy 460 MPa (CAD Plate (SS), Gabriel 12-14)"   # both MidPlate2
 
 
 MP2_VIEW = dict(
@@ -59,7 +62,7 @@ def entries() -> list[dict]:
                    f"{lp['sear_pin_N']:.0f} N, trigger pivot {lp['trig_pin_N']:.0f} N, x 0.5 per side (bound: "
                    "MidPlate2 alone takes its side; thickness share 1/3 = 0.667 x these values); held at the four "
                    "M4 handle-stack bolts"),
-             allowable_MPa=ALLOW, allowable_name=ALLOW_NAME,
+             allowable_MPa=ALLOW_MP2, allowable_name=ALLOW_NAME_MP2,
              source="FE-HANDLE (docs/fe/handle/fe_handle.py), midplate2_latched_517_mu030",
              scaling=dict(mode="linear", channel="nut_string_N", ref_load_N=lp["F_N"],
                           ref_source="TRIG-FIX latch 517 N mu 0.30 (docs/fe/trig/loads.py CASES)",
@@ -106,8 +109,10 @@ def finalize() -> None:
         if r is None:   # STEP reference not solved: nothing quoted (the test then fails, as it should)
             quoted[field] = None
             continue
-        quoted[field] = dict(study=ref, key=r["key"], vm_MPa=r["peak_vm_MPa"], at_B=r["peak_at_B"], u=r["u"],
-                             converged=r["converged"], change_pct=r["change_pct"], allowable_name=ALLOW_NAME)
+        al, nm = (ALLOW_MP2, ALLOW_NAME_MP2) if field.startswith("midplate2") else (ALLOW, ALLOW_NAME)
+        quoted[field] = dict(study=ref, key=r["key"], vm_MPa=r["peak_vm_MPa"], at_B=r["peak_at_B"],
+                             u=round(r["peak_vm_MPa"] / al, 4), converged=r["converged"], change_pct=r["change_pct"],
+                             allowable_name=nm)
         if field.startswith("midplate2") and not f["converged"]:
             bc = [-185.988, 9.0, 16.0] if "latched" in field else [-229.888, 9.0, 6.0]
             nc[field] = [_nc(f"MidPlate2 {'nut-pin' if 'latched' in field else 'lever-pivot'} bore wall, the twin's "

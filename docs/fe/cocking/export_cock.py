@@ -15,6 +15,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
+from px2_twin.core.allowables import SY_7075_MPA  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RES = HERE / "fe_cock_results.json"
@@ -148,7 +149,7 @@ def manifest_entries(res: dict) -> list[dict]:
     op = "outplate_v2_glb_rear_stop_e40" if "outplate_v2_glb_rear_stop_e40" in sv else "outplate_v2_rear_stop_e40"
     add(op, "SliderBody_OutPlateV2#1", "latched_rear_stop_E40_cock",
         f"lever pivot reaction {rs['R_piv_N'] / 2:.1f} N per plate, slot pins N1 {rs['N1_N']:.1f} / N2 {rs['N2_N']:.1f} N "
-        "at share 0.5 per plate with mu 0.2; E40 rear stop", 276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
+        "at share 0.5 per plate with mu 0.2; E40 rear stop", SY_7075_MPA, "7075-T6 Sy 460 MPa (rows_hand.json)",
         lin("midarm_N", rs["C_N"], src_rs, "slot_front_N", abs(rs["N1_N"]) / rs["C_N"],
             "pivot reaction scales with the midarm force C; ratio_check watches N1/C"),
         mirror_parts=["MirrorSliderBody_OutPlateV2#1"],
@@ -175,7 +176,7 @@ def manifest_entries(res: dict) -> list[dict]:
         # the 12-04 GLB carries the pre-CAR-W plate (3 coincident nodes): register with the CAR-W spacer at FE-EXPORT
         add(f"plateslider_carw_{side}_rear_stop_e40", part, "latched_rear_stop_E40_cock",
             f"tooth seat Fx {rs['Fx_plate_N']:.1f} N forward, Fy {rs['Fy_inward_plate_N']:.1f} N inward per side; E40 rear stop",
-            503.0, "7075-T6 Sy 503 MPa (rows.json)",
+            SY_7075_MPA, "7075-T6 Sy 460 MPa (rows.json)",
             lin("hook_N", rs["F_N"], src_rs, note="tooth load is the string on the hooks per side"),
             # FE-EXPORT: the CAR-W STEP is the px2_2026-12-07_final plate (max vertex-to-FE 0.044 mm): no mismatch flag,
             # the peak sits 0.26-0.27 mm inside the wall below a face (fe_node, never lowers a value). Its display mesh
@@ -189,18 +190,18 @@ def manifest_entries(res: dict) -> list[dict]:
     if MESH_SET_HAS_CARW_SPACER and SPACER_FIELD_OK:
         add("sliderspacer_carw_preload_e40", "SliderSpacer#1", "latched_preload_E40_cock",
             "M2.5 max preload 1490 N + joint moment of the E40 rear-stop tooth load (CAR-W spacer_joint, bound)",
-            503.0, "7075-T6 Sy 503 MPa (rows.json)",
+            SY_7075_MPA, "7075-T6 Sy 460 MPa (rows.json)",
             {"mode": "none", "channel": "hook_N", "note": "preload-dominated (1490 N constant): baked at E40 rear stop"},
             mismatch=mm_carw)
     mm_step = "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
     add("platearm_rear_stop_e40", "PlateArm#1", "latched_rear_stop_E40_cock",
         f"midarm pull C/2 {rs['C_N'] / 2:.1f} N on the crank bore, hand {rs['hand_N'] / 2:.1f} N per plate; E40 rear stop",
-        276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
+        SY_7075_MPA, "7075-T6 Sy 460 MPa (rows_hand.json)",
         lin("midarm_N", rs["C_N"], src_rs, "hand_N", rs["hand_N"] / rs["C_N"], "midarm pull governs; ratio watches hand/C"),
         mismatch=mm_step)
     add("platearm_m_hand_peak_e40", "PlateArm_ M#1", "latched_hand_peak_E40_cock",
         f"midarm pull C/2 {hp['C_N'] / 2:.1f} N, hand {hp['hand_N'] / 2:.1f} N per plate; E40 hand peak",
-        276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
+        SY_7075_MPA, "7075-T6 Sy 460 MPa (rows_hand.json)",
         lin("hand_N", hp["hand_N"], "carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK)", "midarm_N",
             hp["C_N"] / hp["hand_N"], "hand-force bending; ratio watches C/hand"), mismatch=mm_step)
     # PlateArm#1 hand peak: the STEP field misses the field self-check by 5.25 % > 5 % at a coincident node and the
@@ -209,7 +210,7 @@ def manifest_entries(res: dict) -> list[dict]:
     pa = "platearm_glb_hand_peak_e40"
     add(pa, "PlateArm#1", "latched_hand_peak_E40_cock",
         f"midarm pull C/2 {hp['C_N'] / 2:.1f} N, hand {hp['hand_N'] / 2:.1f} N per plate; E40 hand peak",
-        276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
+        SY_7075_MPA, "7075-T6 Sy 460 MPa (rows_hand.json)",
         lin("hand_N", hp["hand_N"], "carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK)", "midarm_N",
             hp["C_N"] / hp["hand_N"], "hand-force bending; ratio watches C/hand"), mismatch=mm_step)
     for study, part in (("midarm_v2_rear_stop_e40", "PlateMidarmV2#1"), ("midarm_v2_m_rear_stop_e40", "PlateMidarmV2_M#1")):
@@ -217,7 +218,7 @@ def manifest_entries(res: dict) -> list[dict]:
         # inside the wall between coarse vertices (-25.8 % / -16 %): carried onto their nearest FE-node vertex (fe_node)
         add(study, part, "latched_rear_stop_E40_cock",
             f"midarm link tension C/2 {rs['C_N'] / 2:.1f} N per plate along the pin line; E40 rear stop",
-            503.0, "7075-T6 Sy 503 MPa (rows_hand.json)",
+            SY_7075_MPA, "7075-T6 Sy 460 MPa (rows_hand.json)",
             lin("midarm_N", rs["C_N"], src_rs, note="two-force link: scales with C"), mismatch=mm_step,
             extra={"peak_to_nearest_vertex": "fe_node"})
     return ents

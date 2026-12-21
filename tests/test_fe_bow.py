@@ -100,8 +100,8 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         meta = json.loads((FIELDS_DIR / "Tensioner" / f"{lc}.json").read_bytes())
         assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
         assert meta["glb_sha256"] == glb_sha
-        assert meta["allowable_MPa"] == 503.0
-        assert meta["allowable_name"] == "7075-T6 Sy 503 MPa (rows.json)"
+        assert meta["allowable_MPa"] == 460.0
+        assert meta["allowable_name"] == "7075-T6 Sy 460 MPa (rows.json)"
         assert meta["scaling"]["channel"] == "Ts_N"
         assert meta["check"]["median_vertex_to_fe_mm"] <= 0.05
         assert meta["check"]["max_rel_diff_pct"] <= 5.0
@@ -120,8 +120,8 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
         assert meta["fe_key"] == "7d844d7b306c3121"
         assert meta["glb_sha256"] == glb_sha
-        assert meta["allowable_MPa"] == 503.0
-        assert meta["allowable_name"] == "7075-T6 Sy 503 MPa (rows.json)"
+        assert meta["allowable_MPa"] == 460.0
+        assert meta["allowable_name"] == "7075-T6 Sy 460 MPa (rows.json)"
         assert meta["scales_linearly"] is False
         assert meta["scaling"]["mode"] == "none"
         assert meta["scaling"]["channel"] == "clamp_N"

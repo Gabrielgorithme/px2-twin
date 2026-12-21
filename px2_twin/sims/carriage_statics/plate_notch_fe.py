@@ -37,6 +37,7 @@ import numpy as np
 from shapely.geometry import Point
 from shapely import contains_xy
 
+from px2_twin.core.allowables import FATIGUE_7075_25K_MPA, SY_7075_MPA
 from px2_twin.sims.carriage_statics import fe_tet10 as fe
 from px2_twin.sims.carriage_statics.plate_notch_geom import T_PLATE, channel_contact, hole_near, plate_geometry
 
@@ -47,12 +48,12 @@ STR12_JSON = ROOT / "docs" / "strings" / "carriage_rear_stop_metrics.json"
 
 NU = 0.33
 E_AL = {"7075-T6": 71700.0, "6061-T6": 68900.0}  # MPa, assumed (ASM / MatWeb)
-# Static: the task's values (yield "min"), labelled assumed; ASTM B209 T651 plate minimum given beside 7075.
+# Static: yield, labelled assumed; 7075 is the build's one value (px2_twin/core/allowables.py, Gabriel 12-21).
 YIELD = {
     "6061-T6": dict(Sy=240.0, Su=290.0, src="ASTM B209 6061-T651 plate minimum: Sy 240, Su 290 MPa (assumed)"),
-    "7075-T6": dict(Sy=503.0, Su=572.0, Sy_B209_plate_min=455.0,
-                    src="task value 503 MPa (ASM / MatWeb typical 503, Su 572); ASTM B209 7075-T651 plate "
-                        "6.35-12.7 mm minimum about 455 MPa shown beside it (assumed)"),
+    "7075-T6": dict(Sy=SY_7075_MPA, Su=572.0,
+                    src="460 MPa, the build's one 7075-T6 yield (px2_twin/core/allowables.py; plate-standard minimum); "
+                        "Su 572 typical (assumed)"),
 }
 # Fatigue, smooth specimens, fully reversed, Basquin sigma_a = sf (2N)^b (assumed, textbook constants)
 BASQUIN = {
@@ -380,8 +381,6 @@ def summarise(raw: dict) -> dict:
                 continue
             rows[k] = dict(SF_peak=round(y["Sy"] / v["vm_notch_peak_MPa"], 3),
                            SF_outside_patch=round(y["Sy"] / v["vm_notch_outside_patch_MPa"], 3))
-            if "Sy_B209_plate_min" in y:
-                rows[k]["SF_peak_B209_min"] = round(y["Sy_B209_plate_min"] / v["vm_notch_peak_MPa"], 3)
         mats[mat] = dict(Sy=y["Sy"], src=y["src"], rows=rows,
                          passes_everywhere_on_peak=all(x["SF_peak"] >= 1 for x in rows.values()),
                          passes_everywhere_outside_patch=all(x["SF_outside_patch"] >= 1 for x in rows.values()))
@@ -396,13 +395,14 @@ def summarise(raw: dict) -> dict:
 
 
 def fatigue_7075(peak_p1_MPa: float) -> dict:
-    """1e5 load cycles, R = 0 (each shot loads and unloads the notch), smooth-specimen Basquin, two mean-stress
-    corrections, with and without a machined-surface factor. All constants assumed."""
+    """R = 0 (each shot loads and unloads the notch). The verdict is "build": the build's one 7075-T6 fatigue value, 338
+    MPa at 25 000 cycles (px2_twin/core/allowables.py). Beside it, as information only, the 1e5-cycle smooth-specimen
+    Basquin model STR-16 and MID-BR used, with two mean-stress corrections. All constants assumed."""
     b = BASQUIN["7075-T6"]
     Su = YIELD["7075-T6"]["Su"]
     sar = b["sf"] * (2e5) ** b["b"]
     ka = SURFACE_KA_MACHINED[0] * Su ** SURFACE_KA_MACHINED[1]
-    out = {}
+    out = {"build": dict(smax_allow_MPa=FATIGUE_7075_25K_MPA, cycles=25000, SF=round(FATIGUE_7075_25K_MPA / peak_p1_MPa, 3))}
     for tag, s in (("smooth", sar), ("machined_ka", sar * ka)):
         smax_swt = math.sqrt(2.0) * s  # SWT: smax * sa = sar^2 with sa = smax / 2
         smax_good = 2.0 / (1.0 / s + 1.0 / Su)  # Goodman with sa = sm = smax / 2

@@ -34,6 +34,7 @@ from pathlib import Path
 
 import numpy as np
 
+from px2_twin.core.allowables import SY_7075_MPA
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import apply_overrides, load_preset
 from px2_twin.core.schema import CadSnapshot, DesignSpec
@@ -71,8 +72,8 @@ PLATE_T = 1.9  # CAD-11 hooks.plates thickness
 YIELD_MPA = {
     "6061-T6": dict(typ=276.0, min=240.0, src="ASM Aerospace Specification Metals / MatWeb 6061-T6 typical 276 MPa; "
                     "ASTM B209 6061-T651 plate minimum 240 MPa"),
-    "7075-T6": dict(typ=503.0, min=455.0, src="ASM / MatWeb 7075-T6 typical 503 MPa; ASTM B209 7075-T651 plate "
-                    "(6.35-12.7 mm) minimum about 455 MPa"),
+    "7075-T6": dict(typ=SY_7075_MPA, min=SY_7075_MPA, src="the build's one 7075-T6 yield, 460 MPa, plate-standard "
+                    "minimum (px2_twin/core/allowables.py, Gabriel 12-21)"),
 }
 E_AL_MPA = {"6061-T6": 68900.0, "7075-T6": 71700.0}
 # Free height (span from the support line to the load) bracket: CAD-11 (data/cad_snapshots/

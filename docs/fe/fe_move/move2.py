@@ -143,7 +143,7 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
         name=f"femove2_ss3_{tag}",
         geometry=geom,
         material=["7075-T6", "6061-T6", S.IGLIDUR_W300, S.IGLIDUR_W300],
-        allowable=[S.ALLOWABLE_MPA, 276.0, 60.0, 60.0],
+        allowable=[S.KEY_ALLOWABLE_MPA, 276.0, 60.0, 60.0],
         refine=[r for r in pk["refine"] if r.get("r") != 2.5] + [dict(at=s["at"], r=s["r"], h=H_SPOT) for s in SPOTS]
         + [r for r in c0["refine"] if r["r"] != 14.0] + [dict(groove_ball or GROOVE_BALL)]
         + ([dict(b, h=h_front) for b in FRONT_BALLS] if h_front is not None else []),

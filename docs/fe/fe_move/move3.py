@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO))
 
+from px2_twin.core.allowables import SY_7075_MPA  # noqa: E402
 from tools import fe  # noqa: E402
 
 # Decision 14 (session 6): the 12-12 shape, cut from PX2_2026-12-12_b.STEP (docs/fe/fe_move/geom1212.py), with the R1.5
@@ -35,7 +36,8 @@ CKPT = HERE / "move3_1217_ckpt.json"
 STEP = "docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1217.step"
 PART = "SliderBody_OutPlateV2#1"
 MIRROR = "MirrorSliderBody_OutPlateV2#1"
-ALLOWABLE = 276.0
+ALLOWABLE = SY_7075_MPA  # OutPlateV2 is 7075-T6 (PLATE-FIX)
+KEY_ALLOWABLE = 276.0  # inside the case dicts of the cached solves only (part of their key)
 MU = 0.2
 SHARE = 0.5          # FE-COCK SLOT_SHARE: per outer plate 0.5 of N1 / N2 (= all of one side's pin normal), a bound
 Y_MID = 11.5         # plate y 10.5 .. 12.5 (frame B)
@@ -90,7 +92,7 @@ def station_case(h: float = H_GLOBAL, h_spot: float = H_SPOT) -> dict:
         name=f"femove3_outplate_h{h:g}_s{h_spot:g}".replace(".", "p"),
         geometry={"step": STEP},
         material="6061-T6",
-        allowable=ALLOWABLE,
+        allowable=KEY_ALLOWABLE,
         h=h,
         h_peak=0.25,
         refine=refine_balls(h_spot),
@@ -172,7 +174,7 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
                       dict(xc=xF, z0=zf_bot, h_across=h_f, flat=flat_f, bore_r=bore_rf, y0=Y0, y1=Y1),
                       dict(xc=xR, z0=zr_bot, h_across=h_r, flat=flat_r, bore_r=bore_rr, y0=Y0, y1=Y1)]}},
         material=["6061-T6", S.IGLIDUR_W300, S.IGLIDUR_W300],
-        allowable=[ALLOWABLE, 60.0, 60.0],
+        allowable=[KEY_ALLOWABLE, 60.0, 60.0],
         h=H_GLOBAL,
         refine=refine_balls() + [PEAK_BALL,
                                  dict(at=[xF, Y_MID, zf_bot], r=2.5, h=0.5), dict(at=[xR, Y_MID, zr_con], r=2.5, h=0.5),

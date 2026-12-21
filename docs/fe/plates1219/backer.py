@@ -11,7 +11,7 @@ Model (geometry: backer_geom.py, mesh set px2_2026-12-20):
           over the bar's block-side faces where the block sits (y -5.5 .. +2.6: SEAR-ASM placed it against the -y plate)
   y       one bar node held in y (stabilizer; nothing else carries the bar along its axis)
 F from SEAR-CAD (docs/sear_cad/flatface_s18.json blocks real_b2.5, the drawn block): Gent stiff 111 MPa 645.2 / 850.0 N,
-secant stiff 200 MPa 866.1 / 1140.9 N at the 408 / 600 N shots; limits 369.8 / 460 MPa (SEAR-CAD, 7075-T6).
+secant stiff 200 MPa 866.1 / 1140.9 N at the 408 / 600 N shots; limits 338 / 460 MPa (SEAR-CAD, 7075-T6).
 Contact is nonlinear: every force is its own solve (never scaled).
 
     python docs/fe/plates1219/backer.py [slot ...]   -> docs/fe/plates1219/backer.json
@@ -31,13 +31,14 @@ sys.path.insert(0, str(HERE))
 import numpy as np  # noqa: E402
 
 import backer_geom as BG  # noqa: E402
+from px2_twin.core.allowables import FATIGUE_7075_25K_MPA, SY_7075_MPA  # noqa: E402
 from tools import fe  # noqa: E402
 
 CKPT = HERE / "backer_ckpt.json"
 OUT = HERE / "backer.json"
 REL = lambda p: str(p.relative_to(REPO)).replace("\\", "/")  # noqa: E731
 F_N = {"gent111": {"408": 645.2, "600": 850.0}, "secant200": {"408": 866.1, "600": 1140.9}}
-LIMIT = {"408": 369.8, "600": 460.0}
+LIMIT = {"408": FATIGUE_7075_25K_MPA, "600": SY_7075_MPA}
 HAND = {"gent111": {"408": 218.9, "600": 288.3}, "secant200": {"408": 293.8, "600": 387.0}}  # SEAR-CAD Part C (hand)
 N_BLOCK = [0.62, 0.0, 0.78]          # cone (60 deg) holding the bar's three block-side facets, not its 2.5 mm ends
 T = BG.SEAT_T

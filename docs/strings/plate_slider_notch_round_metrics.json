@@ -2603,7 +2603,7 @@
     "screw_tension_worst_N": 959.9,
     "SF_bearing": {
      "6061-T6": 0.709,
-     "7075-T6": 1.486
+     "7075-T6": 1.359
     }
    },
    "no_sliding": {
@@ -2633,7 +2633,7 @@
     "screw_tension_worst_N": 796.9,
     "SF_bearing": {
      "6061-T6": 0.817,
-     "7075-T6": 1.712
+     "7075-T6": 1.565
     }
    },
    "bonded_L1_channel_bottom": {
@@ -2858,201 +2858,158 @@
    },
    "7075-T6": {
     "E30_rear_stop|r0.5|channel_bottom": {
-     "SF": 1.327,
-     "SF_B209_min": 1.2
+     "SF": 1.213
     },
     "E30_full_draw|r0.5|channel_bottom": {
-     "SF": 1.415,
-     "SF_B209_min": 1.28
+     "SF": 1.294
     },
     "E35_rear_stop|r0.5|channel_bottom": {
-     "SF": 1.137,
-     "SF_B209_min": 1.029
+     "SF": 1.04
     },
     "E35_full_draw|r0.5|channel_bottom": {
-     "SF": 1.213,
-     "SF_B209_min": 1.097
+     "SF": 1.11
     },
     "E40_rear_stop|r0.5|channel_bottom": {
-     "SF": 0.995,
-     "SF_B209_min": 0.9
+     "SF": 0.91
     },
     "E40_full_draw|r0.5|channel_bottom": {
-     "SF": 1.061,
-     "SF_B209_min": 0.96
+     "SF": 0.971
     },
     "hook600_rear_stop|r0.5|channel_bottom": {
-     "SF": 1.159,
-     "SF_B209_min": 1.048
+     "SF": 1.06
     },
     "overload_600_517_E35_rear_stop|r0.5|channel_bottom": {
-     "SF": 0.98,
-     "SF_B209_min": 0.887
+     "SF": 0.896
     },
     "E30_rear_stop|r0.5|no_sliding": {
-     "SF": 1.247,
-     "SF_B209_min": 1.128
+     "SF": 1.141
     },
     "E30_full_draw|r0.5|no_sliding": {
-     "SF": 1.33,
-     "SF_B209_min": 1.203
+     "SF": 1.217
     },
     "E35_rear_stop|r0.5|no_sliding": {
-     "SF": 1.069,
-     "SF_B209_min": 0.967
+     "SF": 0.978
     },
     "E35_full_draw|r0.5|no_sliding": {
-     "SF": 1.14,
-     "SF_B209_min": 1.032
+     "SF": 1.043
     },
     "E40_rear_stop|r0.5|no_sliding": {
-     "SF": 0.935,
-     "SF_B209_min": 0.846
+     "SF": 0.855
     },
     "E40_full_draw|r0.5|no_sliding": {
-     "SF": 0.998,
-     "SF_B209_min": 0.903
+     "SF": 0.913
     },
     "hook600_rear_stop|r0.5|no_sliding": {
-     "SF": 1.089,
-     "SF_B209_min": 0.985
+     "SF": 0.996
     },
     "overload_600_517_E35_rear_stop|r0.5|no_sliding": {
-     "SF": 0.921,
-     "SF_B209_min": 0.833
+     "SF": 0.842
     },
     "E30_rear_stop|r1.0|channel_bottom": {
-     "SF": 2.235,
-     "SF_B209_min": 2.021
+     "SF": 2.044
     },
     "E30_full_draw|r1.0|channel_bottom": {
-     "SF": 2.384,
-     "SF_B209_min": 2.156
+     "SF": 2.18
     },
     "E35_rear_stop|r1.0|channel_bottom": {
-     "SF": 1.915,
-     "SF_B209_min": 1.733
+     "SF": 1.752
     },
     "E35_full_draw|r1.0|channel_bottom": {
-     "SF": 2.043,
-     "SF_B209_min": 1.848
+     "SF": 1.868
     },
     "E40_rear_stop|r1.0|channel_bottom": {
-     "SF": 1.676,
-     "SF_B209_min": 1.516
+     "SF": 1.533
     },
     "E40_full_draw|r1.0|channel_bottom": {
-     "SF": 1.788,
-     "SF_B209_min": 1.617
+     "SF": 1.635
     },
     "hook600_rear_stop|r1.0|channel_bottom": {
-     "SF": 1.952,
-     "SF_B209_min": 1.766
+     "SF": 1.785
     },
     "overload_600_517_E35_rear_stop|r1.0|channel_bottom": {
-     "SF": 1.651,
-     "SF_B209_min": 1.493
+     "SF": 1.51
     },
     "E30_rear_stop|r1.0|no_sliding": {
-     "SF": 2.412,
-     "SF_B209_min": 2.182
+     "SF": 2.206
     },
     "E30_full_draw|r1.0|no_sliding": {
-     "SF": 2.573,
-     "SF_B209_min": 2.327
+     "SF": 2.353
     },
     "E35_rear_stop|r1.0|no_sliding": {
-     "SF": 2.067,
-     "SF_B209_min": 1.87
+     "SF": 1.891
     },
     "E35_full_draw|r1.0|no_sliding": {
-     "SF": 2.205,
-     "SF_B209_min": 1.995
+     "SF": 2.017
     },
     "E40_rear_stop|r1.0|no_sliding": {
-     "SF": 1.809,
-     "SF_B209_min": 1.637
+     "SF": 1.655
     },
     "E40_full_draw|r1.0|no_sliding": {
-     "SF": 1.929,
-     "SF_B209_min": 1.745
+     "SF": 1.764
     },
     "hook600_rear_stop|r1.0|no_sliding": {
-     "SF": 2.106,
-     "SF_B209_min": 1.905
+     "SF": 1.926
     },
     "overload_600_517_E35_rear_stop|r1.0|no_sliding": {
-     "SF": 1.781,
-     "SF_B209_min": 1.611
+     "SF": 1.629
     },
     "E30_rear_stop|r1.5|channel_bottom": {
-     "SF": 2.957,
-     "SF_B209_min": 2.675
+     "SF": 2.704
     },
     "E30_full_draw|r1.5|channel_bottom": {
-     "SF": 3.154,
-     "SF_B209_min": 2.853
+     "SF": 2.884
     },
     "E35_rear_stop|r1.5|channel_bottom": {
-     "SF": 2.534,
-     "SF_B209_min": 2.292
+     "SF": 2.317
     },
     "E35_full_draw|r1.5|channel_bottom": {
-     "SF": 2.703,
-     "SF_B209_min": 2.445
+     "SF": 2.472
     },
     "E40_rear_stop|r1.5|channel_bottom": {
-     "SF": 2.217,
-     "SF_B209_min": 2.005
+     "SF": 2.027
     },
     "E40_full_draw|r1.5|channel_bottom": {
-     "SF": 2.365,
-     "SF_B209_min": 2.139
+     "SF": 2.163
     },
     "hook600_rear_stop|r1.5|channel_bottom": {
-     "SF": 2.582,
-     "SF_B209_min": 2.336
+     "SF": 2.361
     },
     "overload_600_517_E35_rear_stop|r1.5|channel_bottom": {
-     "SF": 2.183,
-     "SF_B209_min": 1.975
+     "SF": 1.997
     },
     "E30_rear_stop|r1.5|no_sliding": {
-     "SF": 2.858,
-     "SF_B209_min": 2.585
+     "SF": 2.614
     },
     "E30_full_draw|r1.5|no_sliding": {
-     "SF": 3.048,
-     "SF_B209_min": 2.758
+     "SF": 2.788
     },
     "E35_rear_stop|r1.5|no_sliding": {
-     "SF": 2.45,
-     "SF_B209_min": 2.216
+     "SF": 2.241
     },
     "E35_full_draw|r1.5|no_sliding": {
-     "SF": 2.613,
-     "SF_B209_min": 2.364
+     "SF": 2.39
     },
     "E40_rear_stop|r1.5|no_sliding": {
-     "SF": 2.143,
-     "SF_B209_min": 1.939
+     "SF": 1.96
     },
     "E40_full_draw|r1.5|no_sliding": {
-     "SF": 2.286,
-     "SF_B209_min": 2.068
+     "SF": 2.091
     },
     "hook600_rear_stop|r1.5|no_sliding": {
-     "SF": 2.495,
-     "SF_B209_min": 2.257
+     "SF": 2.282
     },
     "overload_600_517_E35_rear_stop|r1.5|no_sliding": {
-     "SF": 2.111,
-     "SF_B209_min": 1.909
+     "SF": 1.93
     }
    }
   },
   "fatigue_7075": {
    "0.5": {
+    "build": {
+     "smax_allow_MPa": 338.0,
+     "cycles": 25000,
+     "SF": 0.9
+    },
     "smooth": {
      "sigma_ar_MPa": 255.9,
      "smax_allow_SWT_MPa": 361.9,
@@ -3072,6 +3029,11 @@
     "src": "Dowling, Mechanical Behavior of Materials, Table 9.1 (7075-T6); Marin ka (Shigley, machined); SWT and Goodman mean-stress corrections"
    },
    "1.0": {
+    "build": {
+     "smax_allow_MPa": 338.0,
+     "cycles": 25000,
+     "SF": 1.664
+    },
     "smooth": {
      "sigma_ar_MPa": 255.9,
      "smax_allow_SWT_MPa": 361.9,
@@ -3091,6 +3053,11 @@
     "src": "Dowling, Mechanical Behavior of Materials, Table 9.1 (7075-T6); Marin ka (Shigley, machined); SWT and Goodman mean-stress corrections"
    },
    "1.5": {
+    "build": {
+     "smax_allow_MPa": 338.0,
+     "cycles": 25000,
+     "SF": 1.393
+    },
     "smooth": {
      "sigma_ar_MPa": 255.9,
      "smax_allow_SWT_MPa": 361.9,

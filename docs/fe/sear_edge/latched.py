@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from px2_twin.core.allowables import FATIGUE_7075_25K_MPA  # noqa: E402
 from tools import fe  # noqa: E402
 from docs.fe.sear_1219 import latched as L  # noqa: E402
 from docs.fe.sear_1219 import geom as G0  # noqa: E402
@@ -34,7 +35,7 @@ STEP_SHA256 = "2c8d34051c30e74307dfa16e003f1c4b246f05e17bf33480a1a7c496a5f9658c"
 CKPT = ROOT / "scratch" / "fe_sear_edge_ckpt.json"
 OUT = HERE / "latched.json"
 LIMIT = 460.0            # 7075-T6 static at 600 N (run2/lock/2_build.md)
-FATIGUE = 369.8          # 7075-T6 at R 0, 25 000 cycles, at 408 N
+FATIGUE = FATIGUE_7075_25K_MPA  # 7075-T6 at R 0, 25 000 cycles, at 408 N (was 369.8)
 F_FAT = 408.0 / 600.0    # linear scaling of the 600 N field to the fatigue load
 H_BALL = {"A": None, "B": 0.1, "C": 0.05}
 R_BALL = 0.4

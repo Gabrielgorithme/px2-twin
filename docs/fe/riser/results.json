@@ -1042,7 +1042,7 @@
     64.81367621700164,
     24.571690525548753
    ],
-   "u": 0.05171323345877773,
+   "u": 0.056547296586446076,
    "converged": true,
    "change_pct": -1.6522395081271237,
    "eq_err_pct": 6.41048769714981e-06,
@@ -1114,8 +1114,8 @@
     "peak_in blind spot on body 0: unmasked interior peak 369.0 MPa at (-342.20, 56.75, 28.34) mm (dist clamp 53.50 mm, contact n/a) EXCEEDS peak_in 26.0 MPa \u2014 check peak_in selector bounds"
    ],
    "u_6061": 0.09424549431074346,
-   "allowable_MPa": 503.0,
-   "material": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
+   "allowable_MPa": 460.0,
+   "material": "7075-T6 Sy 460 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
   },
   "riser_TopRet3_latched_E40": {
    "part": "TopCylLimbRetainer#3",
@@ -1268,7 +1268,7 @@
     56.865754553937705,
     28.453821922131418
    ],
-   "u": 1.9565508987723916,
+   "u": 2.1394458740924196,
    "converged": false,
    "change_pct": 42.15587693465352,
    "eq_err_pct": 6.41048776292119e-06,
@@ -1338,8 +1338,8 @@
    },
    "warnings": [],
    "u_6061": 3.5657431234873656,
-   "allowable_MPa": 503.0,
-   "material": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
+   "allowable_MPa": 460.0,
+   "material": "7075-T6 Sy 460 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
   },
   "riser_BottomRet2_latched_E40": {
    "part": "BottomCylLimbRetainer#2",
@@ -1876,7 +1876,7 @@
     63.28535585058884,
     23.132854555445935
    ],
-   "u": 0.061620777538837636,
+   "u": 0.06738098065659855,
    "converged": true,
    "change_pct": 2.1860646854234838,
    "eq_err_pct": 3.084435425647276e-06,
@@ -1948,8 +1948,8 @@
     "peak_in blind spot on body 0: unmasked interior peak 471.7 MPa at (-342.20, 56.75, 18.46) mm (dist clamp 53.42 mm, contact n/a) EXCEEDS peak_in 31.0 MPa \u2014 check peak_in selector bounds"
    ],
    "u_6061": 0.11230163442766423,
-   "allowable_MPa": 503.0,
-   "material": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
+   "allowable_MPa": 460.0,
+   "material": "7075-T6 Sy 460 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
   },
   "riser_RiserClamp1_latched_E40": {
    "part": "RiserClamp#1",
@@ -2243,7 +2243,7 @@
     24.211954819303994,
     25.970775835163508
    ],
-   "u": 0.6852318909830245,
+   "u": 0.7492861764444811,
    "converged": true,
    "change_pct": -0.3161321370279055,
    "eq_err_pct": 6.742676686917744e-12,
@@ -2327,8 +2327,8 @@
    },
    "warnings": [],
    "u_6061": 1.2488102940741352,
-   "allowable_MPa": 503.0,
-   "material": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
+   "allowable_MPa": 460.0,
+   "material": "7075-T6 Sy 460 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
   },
   "riser_RiserLeftAsm_dry_fire_EA300_E40": {
    "part": "RiserLeft#1",
@@ -2360,7 +2360,7 @@
     24.221884913228173,
     26.02604282733834
    ],
-   "u": 0.6891928500418723,
+   "u": 0.7536173990675256,
    "converged": true,
    "change_pct": 0.39196461605034383,
    "eq_err_pct": 1.0601120130496404e-05,
@@ -2432,8 +2432,8 @@
     "peak_in blind spot on body 0: unmasked interior peak 524.4 MPa at (-342.39, 57.48, 18.27) mm (dist clamp 54.11 mm, contact n/a) EXCEEDS peak_in 346.7 MPa \u2014 check peak_in selector bounds"
    ],
    "u_6061": 1.256028998445876,
-   "allowable_MPa": 503.0,
-   "material": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
+   "allowable_MPa": 460.0,
+   "material": "7075-T6 Sy 460 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
   },
   "riser_RiserRightAsm_latched_E40": {
    "part": "RiserRight#1",
@@ -2460,7 +2460,7 @@
     -63.38266782367653,
     23.768676051626187
    ],
-   "u": 0.05150183479668244,
+   "u": 0.056316136745067975,
    "converged": true,
    "change_pct": -4.867079465589634,
    "eq_err_pct": 6.41048774874295e-06,
@@ -2532,8 +2532,8 @@
     "peak_in blind spot on body 0: unmasked interior peak 374.6 MPa at (-342.29, -57.19, 28.64) mm (dist clamp 53.83 mm, contact n/a) EXCEEDS peak_in 25.9 MPa \u2014 check peak_in selector bounds"
    ],
    "u_6061": 0.09386022790844661,
-   "allowable_MPa": 503.0,
-   "material": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
+   "allowable_MPa": 460.0,
+   "material": "7075-T6 Sy 460 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
   },
   "riser_RiserRightAsm_shot_154gr_E40": {
    "part": "RiserRight#1",
@@ -2560,7 +2560,7 @@
     -63.387418430269705,
     23.16340751459485
    ],
-   "u": 0.061825295640416875,
+   "u": 0.06760461675462975,
    "converged": true,
    "change_pct": 0.9913739176412518,
    "eq_err_pct": 3.0844352123394877e-06,
@@ -2632,8 +2632,8 @@
     "peak_in blind spot on body 0: unmasked interior peak 475.8 MPa at (-342.29, -57.19, 28.64) mm (dist clamp 53.83 mm, contact n/a) EXCEEDS peak_in 31.1 MPa \u2014 check peak_in selector bounds"
    ],
    "u_6061": 0.11267436125771627,
-   "allowable_MPa": 503.0,
-   "material": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
+   "allowable_MPa": 460.0,
+   "material": "7075-T6 Sy 460 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
   },
   "riser_RiserRightAsm_dry_fire_EA300_E40": {
    "part": "RiserRight#1",
@@ -2660,7 +2660,7 @@
     -24.3778761476,
     26.029850931289793
    ],
-   "u": 0.6903725151588058,
+   "u": 0.7549073372279985,
    "converged": true,
    "change_pct": 0.049859951817704196,
    "eq_err_pct": 1.0601120094834582e-05,
@@ -2732,8 +2732,8 @@
     "peak_in blind spot on body 0: unmasked interior peak 557.1 MPa at (-342.39, -57.58, 18.27) mm (dist clamp 54.11 mm, contact n/a) EXCEEDS peak_in 347.3 MPa \u2014 check peak_in selector bounds"
    ],
    "u_6061": 1.2581788953799975,
-   "allowable_MPa": 503.0,
-   "material": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
+   "allowable_MPa": 460.0,
+   "material": "7075-T6 Sy 460 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
   },
   "fe1212_TopRet1_latched_E40": {
    "part": "TopCylLimbRetainer#1",

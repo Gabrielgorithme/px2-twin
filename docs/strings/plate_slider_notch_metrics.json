@@ -2060,88 +2060,72 @@
     "passes_everywhere_outside_patch": false
    },
    "7075-T6": {
-    "Sy": 503.0,
-    "src": "task value 503 MPa (ASM / MatWeb typical 503, Su 572); ASTM B209 7075-T651 plate 6.35-12.7 mm minimum about 455 MPa shown beside it (assumed)",
+    "Sy": 460.0,
+    "src": "460 MPa, the build's one 7075-T6 yield (px2_twin/core/allowables.py; plate-standard minimum); Su 572 typical (assumed)",
     "rows": {
      "E30_rear_stop|channel_bottom": {
-      "SF_peak": 1.525,
-      "SF_outside_patch": 1.972,
-      "SF_peak_B209_min": 1.379
+      "SF_peak": 1.394,
+      "SF_outside_patch": 1.803
      },
      "E30_full_draw|channel_bottom": {
-      "SF_peak": 1.626,
-      "SF_outside_patch": 2.103,
-      "SF_peak_B209_min": 1.471
+      "SF_peak": 1.487,
+      "SF_outside_patch": 1.923
      },
      "E35_rear_stop|channel_bottom": {
-      "SF_peak": 1.307,
-      "SF_outside_patch": 1.69,
-      "SF_peak_B209_min": 1.182
+      "SF_peak": 1.195,
+      "SF_outside_patch": 1.546
      },
      "E35_full_draw|channel_bottom": {
-      "SF_peak": 1.394,
-      "SF_outside_patch": 1.803,
-      "SF_peak_B209_min": 1.261
+      "SF_peak": 1.275,
+      "SF_outside_patch": 1.649
      },
      "E40_rear_stop|channel_bottom": {
-      "SF_peak": 1.143,
-      "SF_outside_patch": 1.479,
-      "SF_peak_B209_min": 1.034
+      "SF_peak": 1.046,
+      "SF_outside_patch": 1.353
      },
      "E40_full_draw|channel_bottom": {
-      "SF_peak": 1.22,
-      "SF_outside_patch": 1.577,
-      "SF_peak_B209_min": 1.103
+      "SF_peak": 1.115,
+      "SF_outside_patch": 1.442
      },
      "hook600_rear_stop|channel_bottom": {
-      "SF_peak": 1.331,
-      "SF_outside_patch": 1.722,
-      "SF_peak_B209_min": 1.204
+      "SF_peak": 1.218,
+      "SF_outside_patch": 1.575
      },
      "overload_600_517_E35_rear_stop|channel_bottom": {
-      "SF_peak": 1.126,
-      "SF_outside_patch": 1.456,
-      "SF_peak_B209_min": 1.019
+      "SF_peak": 1.03,
+      "SF_outside_patch": 1.332
      },
      "E30_rear_stop|no_sliding": {
-      "SF_peak": 1.314,
-      "SF_outside_patch": 1.314,
-      "SF_peak_B209_min": 1.189
+      "SF_peak": 1.202,
+      "SF_outside_patch": 1.202
      },
      "E30_full_draw|no_sliding": {
-      "SF_peak": 1.402,
-      "SF_outside_patch": 1.402,
-      "SF_peak_B209_min": 1.268
+      "SF_peak": 1.282,
+      "SF_outside_patch": 1.282
      },
      "E35_rear_stop|no_sliding": {
-      "SF_peak": 1.126,
-      "SF_outside_patch": 1.126,
-      "SF_peak_B209_min": 1.019
+      "SF_peak": 1.03,
+      "SF_outside_patch": 1.03
      },
      "E35_full_draw|no_sliding": {
-      "SF_peak": 1.201,
-      "SF_outside_patch": 1.201,
-      "SF_peak_B209_min": 1.087
+      "SF_peak": 1.099,
+      "SF_outside_patch": 1.099
      },
      "E40_rear_stop|no_sliding": {
-      "SF_peak": 0.986,
-      "SF_outside_patch": 0.986,
-      "SF_peak_B209_min": 0.891
+      "SF_peak": 0.901,
+      "SF_outside_patch": 0.901
      },
      "E40_full_draw|no_sliding": {
-      "SF_peak": 1.051,
-      "SF_outside_patch": 1.051,
-      "SF_peak_B209_min": 0.951
+      "SF_peak": 0.961,
+      "SF_outside_patch": 0.961
      },
      "hook600_rear_stop|no_sliding": {
-      "SF_peak": 1.147,
-      "SF_outside_patch": 1.147,
-      "SF_peak_B209_min": 1.038
+      "SF_peak": 1.049,
+      "SF_outside_patch": 1.049
      },
      "overload_600_517_E35_rear_stop|no_sliding": {
-      "SF_peak": 0.97,
-      "SF_outside_patch": 0.97,
-      "SF_peak_B209_min": 0.878
+      "SF_peak": 0.888,
+      "SF_outside_patch": 0.888
      }
     },
     "passes_everywhere_on_peak": false,
@@ -2283,6 +2267,11 @@
    }
   },
   "fatigue_7075": {
+   "build": {
+    "smax_allow_MPa": 338.0,
+    "cycles": 25000,
+    "SF": 1.427
+   },
    "smooth": {
     "sigma_ar_MPa": 255.9,
     "smax_allow_SWT_MPa": 361.9,

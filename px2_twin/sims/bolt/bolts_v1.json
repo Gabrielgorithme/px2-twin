@@ -32,7 +32,7 @@
     "source": "Solid cone on the shaft stock, same material (filed or milled). Flight is out of scope; it only sets the mass ahead of the shaft."
   },
   "materials": {
-    "7075-T6": {"density_g_cm3": 2.81, "E_GPa": 71.7, "yield_MPa": 503.0, "provenance": "assumed", "source": "handbook (MMPDS class values); the density the twin uses for 7075 (BAL-01)"},
+    "7075-T6": {"density_g_cm3": 2.81, "E_GPa": 71.7, "yield_MPa": 460.0, "provenance": "assumed", "source": "handbook (MMPDS class values); yield: the build's one 7075-T6 value (px2_twin/core/allowables.py); the density the twin uses for 7075 (BAL-01)"},
     "Ti-6Al-4V": {"density_g_cm3": 4.43, "E_GPa": 113.8, "yield_MPa": 880.0, "provenance": "assumed", "source": "handbook, annealed grade 5; the density BAL-02 uses for titanium"},
     "carbon steel": {"density_g_cm3": 7.85, "E_GPa": 205.0, "yield_MPa": 350.0, "provenance": "assumed", "source": "handbook, C45 / silver-steel class, yield taken low (normalised); the twin's steel is 7.7-7.85 g/cm3"}
   },

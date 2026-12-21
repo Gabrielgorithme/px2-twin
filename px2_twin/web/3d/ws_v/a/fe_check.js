@@ -125,7 +125,7 @@ export function buildSyntheticSet(S) {
       case_id: "synthetic",
       case_group: "latched",
       load_case: "synthetic",
-      allowable_MPa: 455,
+      allowable_MPa: 460,
       allowable_name: "synthetic test data",
       label: "synthetic test data",
       scales_linearly: true,
@@ -679,7 +679,7 @@ async function movingChecks(V, S, fe, renderer, midPart, mirPart) {
 }
 
 // GPU-2: a multi-load field drawn live (mode 2). Synthetic test data on the mid plate's drawn geometry: three basis
-// tensor sets (MPa, xx yy zz xy yz zx) whose reference combination (weights 1, 1, 1) is the plate's baked .u.f16 x 455,
+// tensor sets (MPa, xx yy zz xy yz zx) whose reference combination (weights 1, 1, 1) is the plate's baked .u.f16 x 460,
 // served from blob: URLs through the page's own loader (_basisRec: fetch, raw half-float bits into the texture).
 // Checks: GPU u vs the CPU reference at every vertex for three weight sets (reference, changed ratio, a zero weight),
 // the reference also vs .u.f16; two probe vertices whose order swaps; no upload over 60 sample steps; FE programs.
@@ -693,7 +693,7 @@ async function superpositionChecks(V, S, fe, renderer, midPart) {
   const keep = { scaling: sum.scaling, inv: sum.superposition_inv_allow, entry: fe.scales.fields[sum.id], basis: fd.basis, mode: fe.scaleMode };
   const urls = [];
   const H = THREE.DataUtils.fromHalfFloat;
-  const ALLOW = 455;
+  const ALLOW = 460;
   try {
     const n = fd.u.length;
     out.n = n;
@@ -1895,7 +1895,7 @@ export async function runFeCheck() {
         U.uFeBasis.value = bt.tex;
         U.uFeK.value = 3;
         U.uFeTexW.value = bt.W;
-        U.uFeInvAllow.value = 1 / 455;
+        U.uFeInvAllow.value = 1 / 460;
         U.uFeW.value.set([0.7, 0.3, 0.2]);
         return { material: m, setScale: (s) => { U.uFeW.value[0] = s; } };
       },

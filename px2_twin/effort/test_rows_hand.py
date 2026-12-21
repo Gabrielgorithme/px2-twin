@@ -142,9 +142,10 @@ def test_cad_dimensions_cite_snapshots():
 
 
 def test_no_threshold_of_its_own():
-    """Allowables: AS-SIZE's material table (6061 276, 7075 503 and 0.577 x 503, CAD alloy steel 620.4, ISO 8734
-    dowel 1300), TRIG-HW's hardened pin 0.6 Rm = 1200, CAD-D's 4140 Q&T 655, TRIG-FIX's 7075 bearing 250."""
-    allowed = {276.0, 503.0, 290.231, 620.4, 1300.0, 1200.0, 655.0, 250.0}
+    """Allowables: AS-SIZE's material table (6061 276, CAD alloy steel 620.4, ISO 8734
+    dowel 1300), TRIG-HW's hardened pin 0.6 Rm = 1200, CAD-D's 4140 Q&T 655, TRIG-FIX's 7075 bearing 250; 7075-T6 yield is the
+    build's one value, 460 and 0.577 x 460 (px2_twin/core/allowables.py; was AS-SIZE's 503 and 0.577 x 503)."""
+    allowed = {276.0, 460.0, 265.42, 620.4, 1300.0, 1200.0, 655.0, 250.0}
     for r in ROWS:
         assert round(r["allowable"], 3) in allowed, (r["id"], r["allowable"])
 

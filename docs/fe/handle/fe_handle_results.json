@@ -1352,10 +1352,10 @@
         9.603,
         14.601
       ],
-      "u": 0.4742,
+      "u": 0.2845,
       "converged": true,
       "change_pct": -0.25,
-      "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)"
+      "allowable_name": "7075-T6 Sy 460 MPa (CAD Plate (SS), Gabriel 12-14)"
     },
     "midplate2_rear_stop_e40": {
       "study": "midplate2_rear_stop_e40_step",
@@ -1366,10 +1366,10 @@
         9.307,
         4.908
       ],
-      "u": 0.2243,
+      "u": 0.1346,
       "converged": true,
       "change_pct": 0.34,
-      "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)"
+      "allowable_name": "7075-T6 Sy 460 MPa (CAD Plate (SS), Gabriel 12-14)"
     }
   }
 }

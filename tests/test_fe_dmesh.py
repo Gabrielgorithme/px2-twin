@@ -132,7 +132,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         surf_nodes = np.concatenate([used_lite, mid_nodes])
 
         exp_vm = np.maximum(f_study["vm"][surf_nodes], 0.0).astype("<f2")
-        exp_u = (np.maximum(f_study["vm"][surf_nodes], 0.0) / 455.0).astype("<f2")
+        exp_u = (np.maximum(f_study["vm"][surf_nodes], 0.0) / 460.0).astype("<f2")
         got_vm = np.frombuffer(dm_vm_p.read_bytes(), dtype="<f2")
         got_u = np.frombuffer(dm_u_p.read_bytes(), dtype="<f2")
         assert np.array_equal(got_vm, exp_vm)
