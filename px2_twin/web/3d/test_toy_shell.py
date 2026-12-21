@@ -374,15 +374,22 @@ FAKE = V3D / "checks" / "fake_toy_bake.py"
 
 
 def _real_lever_pack(build: str = "p2_sized", part: str = "lever"):
-    """The current build's pack (lever by default) if the real bake wrote it, else the newest one of this build."""
+    """The current build's pack (lever by default) if the real bake wrote it, else the newest one of this build; only
+    a pack of the part's current model version (toy_pack.PART_VERSIONS: an older one is re-baked when read, so a fake
+    bake serving it would never be served)."""
+    import px2_twin.toy.toy_trigger  # noqa: F401  (registers the trigger's part version)
     from px2_twin.twin.build import CACHE_DIR
-    from px2_twin.twin.toy_pack import pack_path
+    from px2_twin.twin.toy_pack import PART_VERSIONS, pack_path
+
+    def current(q: Path) -> bool:
+        pv = PART_VERSIONS.get(part)
+        return pv is None or json.loads(q.read_text(encoding="utf-8"))["manifest"].get(f"{part}_part_version") == pv
 
     p, _ = pack_path(build, part)
-    if p.exists():
+    if p.exists() and current(p):
         return p
     olds = sorted(CACHE_DIR.glob(f"{build}_*_toy_{part}_*.json"), key=lambda q: q.stat().st_mtime, reverse=True)
-    return olds[0] if olds else None
+    return next((q for q in olds if current(q)), None)
 
 
 def _fake_env(tmp: Path, src: Path, bake_s: float) -> dict[str, str]:
