@@ -106,36 +106,60 @@ def test_asker_question_answer_cycle(tmp_path, monkeypatch, capsys):
     qd = tmp_path / "questions"
     monkeypatch.setattr(asker, "QD", str(qd))
     monkeypatch.setattr(asker.time, "sleep", lambda s: None)
-    q = {"id": "B-20261221-110000", "task": "B", "question": "Are you okay for a R2 fillet, for margin?",
-         "header": "Sear", "options": [{"label": "Yes, R2", "description": "more margin", "recommended": True},
-                                       {"label": "No, keep R1", "description": "as drawn"}],
-         "picture": "", "push": "PX2: sear fillet?", "asked_at": "2026-12-21T11:00:00+01:00"}
-    _write(qd / f"{q['id']}.json", q)
+    # the shape run2.py escalate writes (run2/README.md, "Questions to Gabriel")
+    q = {"id": "B", "status": "open", "asked_at": "2026-12-21T11:00:00+01:00",
+         "question": "Are you okay for a R2 fillet on the sear, for margin?",
+         "options": ["Yes, R2 (Recommended)", "No, keep R1"], "recommended": 0, "picture": "",
+         "card": {"recommendation": "R2 adds margin at no cost"}, "answer_file": str(qd / "B.answer.json")}
+    _write(qd / "B.json", q)
     assert asker.cmd_wait(0.01) == 0
     out = capsys.readouterr().out
-    assert "option 1: Yes, R2 (Recommended)" in out and (qd / f"{q['id']}.seen").exists()
+    assert "option 1: Yes, R2 (Recommended)" in out and "option 2: No, keep R1" in out and "push: PX2 B:" in out
     asker.cmd_wait(0)                                   # seen: not printed again
     assert "QUIET" in capsys.readouterr().out
-    asker.cmd_answer(q["id"], "Yes, R2 (Recommended)", "")
-    a = json.loads((qd / f"{q['id']}.answer.json").read_text(encoding="utf-8"))
-    assert a["choice"] == "Yes, R2" and a["recommended"] is True and a["applied"] is False
-    # own words instead of an option: kept verbatim, not recommended
-    _write(qd / "D-1.json", dict(q, id="D-1", task="D"))
-    asker.cmd_answer("D-1", "Make it R1.5 instead", "")
-    a = json.loads((qd / "D-1.answer.json").read_text(encoding="utf-8"))
-    assert a["choice"] == "" and a["text"] == "Make it R1.5 instead" and a["recommended"] is False
+    _write(qd / "B.json", dict(q, asked_at="2026-12-21T12:00:00+01:00"))   # escalated again later: asked again
+    asker.cmd_wait(0.01)
+    assert "QUESTION B" in capsys.readouterr().out
+    asker.cmd_answer("B", "Yes, R2 (Recommended)", "", apply=False)
+    a = json.loads((qd / "B.answer.json").read_text(encoding="utf-8"))
+    assert a["option"] == 0 and a["text"] == "" and a["by"] == "gabriel"
+    assert asker.open_questions(include_seen=True) == []
+    # own words instead of an option: kept verbatim, option null
+    _write(qd / "D.json", dict(q, id="D"))
+    asker.cmd_answer("D", "Make it R1.5 instead", "", apply=False)
+    a = json.loads((qd / "D.answer.json").read_text(encoding="utf-8"))
+    assert a["option"] is None and a["text"] == "Make it R1.5 instead"
 
 
-def test_watch_answer_and_dependents(tmp_path, monkeypatch):
+def test_watch_answer_followups_and_dependents(tmp_path, monkeypatch):
     rw = _load("run_watch")
     qd = tmp_path / "questions"
     monkeypatch.setattr(rw, "QUESTIONS", str(qd))
-    _write(qd / "B-1.answer.json", {"task": "B", "choice": "Yes", "recommended": True, "text": ""})
-    _write(qd / "D-1.answer.json", {"task": "D", "choice": "No", "recommended": False, "text": ""})
+    monkeypatch.setattr(rw, "STATE", str(tmp_path))
+    opts = ["Yes (Recommended)", "No"]
+    _write(qd / "B.json", {"id": "B", "status": "applied", "options": opts,
+                           "answer": {"option": 0, "answered_at": "t1"}})
+    _write(qd / "D.json", {"id": "D", "status": "needs_coordinator", "options": opts,
+                           "answer": {"option": 1, "answered_at": "t2"}})
     said: set = set()
-    lines = rw.answers_needing_coordinator({"B": {"status": "needs_human"}, "D": {"status": "needs_human"}}, said)
-    assert lines == ["ANSWER D: No (not the recommended option)"]     # B is run2's to apply (fresh, recommended)
+    assert rw.answers_needing_coordinator({}, said) == ["ANSWER D: No (not the recommended option: you apply it)"]
     assert rw.answers_needing_coordinator({}, said) == []
+    (tmp_path / "FOLLOW_UPS.md").write_text("# x\n- [ ] `A` (t, audit round 1 note): check EA\n- [x] `B` done\n",
+                                            encoding="utf-8")
+    assert rw.followup_lines() == ["- [ ] `A` (t, audit round 1 note): check EA"]
     q = {"tasks": [{"id": "B", "deps": ["A"]}, {"id": "C", "deps": ["B"]}, {"id": "F", "deps": ["C"]}]}
     assert rw.waiting_on("A", q, {"B": {"status": "needs_human"}, "C": {"status": "todo"}, "F": {"status": "done"}}) == 2
-    assert os.path.basename(rw.QUESTIONS) == "questions"
+
+
+def test_state_shows_questions_and_followups(tmp_path, monkeypatch):
+    state, main = _run(tmp_path)
+    coord = _load("coord")
+    monkeypatch.setattr(coord, "STATE", str(state))
+    monkeypatch.setattr(coord, "MAIN", str(main))
+    _write(state / "questions" / "B.json", {"id": "B", "status": "open", "options": ["a", "b"]})
+    _write(state / "questions" / "D.json", {"id": "D", "status": "needs_coordinator", "options": ["a", "b"],
+                                            "answer": {"option": 1}})
+    (state / "FOLLOW_UPS.md").write_text("- [ ] `A` (t, note): x\n", encoding="utf-8")
+    text = "\n".join(coord.view_state())
+    assert "questions to Gabriel: 1 open (B), 1 answered and need you | D: b" in text
+    assert "follow-ups open: 1" in text

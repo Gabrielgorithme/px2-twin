@@ -1,20 +1,32 @@
 #!/bin/sh
-# One coordinator watch instead of three (each Monitor lasts at most 30 min, so fewer watches = fewer re-arms).
-# Prefixes: RUN (run_watch events), LOG (run3.log signs), SW (SolidWorks hang). Usage: sh run2/coord/watch_all.sh "<milestones>"
+# One coordinator watch instead of three. Prefixes: RUN (run_watch events), LOG (run log signs), SW (SolidWorks).
+# Usage: sh run2/coord/watch_all.sh ["<milestones>"]   (normally through watch_once.sh)
 PY=C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe
-MS="$1"
-( $PY -I C:/PX2work/main/run2/coord/run_watch.py --milestone "$MS" 2>&1 \
+D=$(dirname "$0"); MS="$1"; S=/c/PX2work/run2_state
+( $PY -I "$D/run_watch.py" --milestone "$MS" 2>&1 \
     | grep --line-buffered -v -E " (STATE|IDLE_WORKER|SW_CRASH|SW_OK|DASHBOARD_DOWN|WINDER_AWAY)( |$)" \
     | sed -u 's/^/RUN /' ) &
-( L=/c/PX2work/run2_state/run3.log; n=$(tr -d '\0' < $L | wc -l)
+( L=$S/$(grep -o '"log": *"[^"]*"' $S/live.json 2>/dev/null | sed 's/.*"\([^"]*\)"$/\1/'); [ -f "$L" ] || L=$S/run3.log
+  n=$(tr -d '\0' < $L | wc -l)
   while true; do m=$(tr -d '\0' < $L | wc -l)
     if [ "$m" -gt "$n" ]; then tr -d '\0' < $L | sed -n "$((n+1)),${m}p" \
       | grep -a -i -E "pass when run alone|memory|Traceback|error|merged into main|merged together|suite fails|merge.*fail|workers now|timeout extended|hung|Dispatching|MAIN IS RED|main is green" \
       | cut -c1-220 | sed 's/^/LOG /'; n=$m; fi; sleep 30; done ) &
-( bad=0; while true; do
-    r=$(powershell -NoProfile -Command "\$p=Get-Process SLDWORKS -ErrorAction SilentlyContinue; if(\$p){\$p[0].Responding}else{'none'}" | tr -d '\r')
-    if [ "$r" = "False" ]; then bad=$((bad+1)); else bad=0; fi
-    [ "$bad" = "20" ] && echo "SW $(date +%H:%M) SW_HUNG not responding for about 10 min"
-    [ "$r" = "none" ] && echo "SW $(date +%H:%M) SW_GONE no SolidWorks process" && sleep 600
-    sleep 30; done ) &
+if [ -f "$D/sw_watchdog.py" ]; then
+  # The SolidWorks watchdog restarts a hard-crashed SolidWorks itself (Gabriel 12-14) and logs what it did; follow its
+  # log. After SW_RESTARTED: relay the new line of run2_state/sw_restarts.md to Gabriel and message the holder task.
+  ( W=$S/sw_watchdog.log; touch "$W"; n=$(wc -l < "$W")
+    while true; do m=$(wc -l < "$W")
+      if [ "$m" -gt "$n" ]; then sed -n "$((n+1)),${m}p" "$W" \
+        | grep -a -E "SW_RESTARTED|SW_RESTART_FAILED|SW_DIALOG|SW_HUNG_NOT_TOUCHED|SW_MULTI" | cut -c1-220 | sed 's/^/SW /'
+      fi; [ "$m" -lt "$n" ] && m=0; n=$m; sleep 30; done ) &
+else
+  # No watchdog in this checkout: the old hang/gone loop.
+  ( bad=0; while true; do
+      r=$(powershell -NoProfile -Command "\$p=Get-Process SLDWORKS -ErrorAction SilentlyContinue; if(\$p){\$p[0].Responding}else{'none'}" | tr -d '\r')
+      if [ "$r" = "False" ]; then bad=$((bad+1)); else bad=0; fi
+      [ "$bad" = "20" ] && echo "SW $(date +%H:%M) SW_HUNG not responding for about 10 min"
+      [ "$r" = "none" ] && echo "SW $(date +%H:%M) SW_GONE no SolidWorks process" && sleep 600
+      sleep 30; done ) &
+fi
 wait

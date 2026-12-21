@@ -11,11 +11,13 @@ try:
     parked = sum(1 for v in st.values() if v.get("status") == "needs_human")
     red = os.path.exists(os.path.join(S, "MAIN_RED.md"))
     qd = os.path.join(S, "questions")
-    q_open = sum(1 for p in glob.glob(os.path.join(qd, "*.json"))
-                 if not p.endswith(".answer.json") and not os.path.exists(p[:-5] + ".answer.json"))
+    q_open = 0
+    for p in glob.glob(os.path.join(qd, "*.json")):
+        if not p.endswith(".answer.json") and not os.path.exists(p[:-5] + ".answer.json"):
+            q_open += json.load(open(p, encoding="utf-8")).get("status", "open") == "open"
     fu = 0
-    if os.path.exists(os.path.join(S, "FOLLOWUPS.md")):
-        fu = sum(1 for x in open(os.path.join(S, "FOLLOWUPS.md"), encoding="utf-8") if x.lstrip().startswith("- [ ]"))
+    if os.path.exists(os.path.join(S, "FOLLOW_UPS.md")):
+        fu = sum(1 for x in open(os.path.join(S, "FOLLOW_UPS.md"), encoding="utf-8") if x.lstrip().startswith("- [ ]"))
     print(f"doing {','.join(doing) or '-'} | merging {','.join(merging) or '-'} | done {done}/{len(st)} | parked {parked}"
           f" | questions open {q_open} | follow-ups {fu} | main {'RED' if red else 'green'}")
 except Exception as e:

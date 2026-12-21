@@ -22,6 +22,7 @@ It polls every 30 s. At start it prints one STATE line, then only changes:
                          holds are for real conflicts only), two readings in a row
   ANSWER <id>            Gabriel answered a question in run2_state/questions and it needs you: he chose an option
                          that is not the recommended one, typed text, or run2 has not applied it after 2 min
+  FOLLOW_UP <n> new      audit notes marked follow-up were added to run2_state/FOLLOW_UPS.md (queue or close them)
   QUEUE_AUDIT_DUE        25 merges since the last queue-level audit (coord.py queue-audit-done records one)
   FULL_BG <text>         the background full suite on main: a green cycle, red files, load-sensitive files, a problem
   MILESTONE              every task named in --milestone is done (Run 3: the part FE tasks; push to Gabriel)
@@ -105,27 +106,43 @@ def waiting_on(tid: str, q: dict | None, st: dict) -> int:
 
 
 def answers_needing_coordinator(st: dict, said: set) -> list:
-    """Answer files the coordinator must act on (see ANSWER above). Marks each one said once."""
+    """Answers the coordinator must act on (see ANSWER above): run2 marked the question needs_coordinator (not the
+    recommended option, or free text), or an answer file has waited 2 min with the question still open. Each once."""
     out = []
     try:
         names = os.listdir(QUESTIONS)
     except OSError:
         return out
     for n in names:
-        if not n.endswith(".answer.json") or n in said:
+        if not n.endswith(".json") or n.endswith(".answer.json"):
             continue
-        a = load(f"{QUESTIONS}/{n}") or {}
-        if a.get("applied"):
-            said.add(n)
+        q = load(f"{QUESTIONS}/{n}") or {}
+        qid = str(q.get("id") or n[:-5])
+        ap = f"{QUESTIONS}/{qid}.answer.json"
+        a = q.get("answer") or load(ap) or {}
+        key = f"{qid}@{a.get('answered_at', '')}"
+        if not a or key in said:
             continue
-        tid = a.get("task") or ""
-        old = time.time() - mtime(f"{QUESTIONS}/{n}") > 120
-        if not a.get("recommended") or (a.get("text") or "").strip() or (old and st.get(tid, {}).get("status") == "needs_human"):
-            said.add(n)
-            out.append(f"ANSWER {tid}: {str(a.get('choice') or '')[:80]}"
-                       f"{' (not the recommended option)' if not a.get('recommended') else ''}"
-                       f"{' | text: ' + str(a.get('text'))[:120] if (a.get('text') or '').strip() else ''}")
+        opts = list(q.get("options") or [])
+        opt = a.get("option")
+        label = opts[opt] if isinstance(opt, int) and 0 <= opt < len(opts) else ""
+        text = " ".join(str(a.get("text") or "").split())
+        what = (label or "own words")[:80] + (f" | text: {text[:120]}" if text and text != label else "")
+        if q.get("status") == "needs_coordinator":
+            said.add(key)
+            out.append(f"ANSWER {qid}: {what} (not the recommended option: you apply it)")
+        elif q.get("status", "open") == "open" and os.path.exists(ap) and time.time() - mtime(ap) > 120:
+            said.add(key)
+            out.append(f"ANSWER {qid}: {what} (answer file not applied after 2 min: run2.py answer {qid})")
     return out
+
+
+def followup_lines() -> list:
+    try:
+        with open(f"{STATE}/FOLLOW_UPS.md", encoding="utf-8") as f:
+            return [x.strip() for x in f if x.lstrip().startswith("- [ ]")]
+    except OSError:
+        return []
 
 
 def mtime(path: str) -> float:
@@ -147,8 +164,10 @@ def main() -> None:
     log_size = os.path.getsize(lp0) if os.path.exists(lp0) else 0
     fe_announced = not MILESTONE or all(prev.get(t) == "done" for t in MILESTONE)
     runlog = f"{STATE}/{(load(f'{STATE}/live.json') or {}).get('log') or 'run3.log'}"
-    ans_said = {n for n in (os.listdir(QUESTIONS) if os.path.isdir(QUESTIONS) else []) if n.endswith(".answer.json")}
+    ans_said: set = set()
+    answers_needing_coordinator({}, ans_said)       # answers already there at start were seen by an earlier watch
     held_n = 0
+    fu_seen = set(followup_lines())
     qa = load(f"{STATE}/queue_audit.json") or {}
     qa_said = qa.get("done_at_audit")
     runlog_pos = os.path.getsize(runlog) if os.path.exists(runlog) else 0
@@ -186,6 +205,10 @@ def main() -> None:
                         elif s == "done":
                             say(f"DONE {k}")
                 prev = {k: v.get("status") for k, v in st.items()}
+                fu_new = [x for x in followup_lines() if x not in fu_seen]
+                if fu_new:
+                    fu_seen.update(fu_new)
+                    say(f"FOLLOW_UP {len(fu_new)} new: " + " | ".join(x[6:120] for x in fu_new[:3]))
                 for line in answers_needing_coordinator(st, ans_said):
                     say(line)
                 qa = load(f"{STATE}/queue_audit.json") or {}

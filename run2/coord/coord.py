@@ -113,26 +113,29 @@ def log_lines(pattern: str, n: int) -> list:
 
 
 def questions() -> tuple[list, list]:
-    """(open questions, answers not yet applied) in run2_state/questions."""
+    """(open questions, answered ones that still need you) in run2_state/questions (shape: run2/README.md)."""
     qd = os.path.join(STATE, "questions")
     open_q, answered = [], []
     for p in sorted(glob.glob(os.path.join(qd, "*.json"))):
         if p.endswith(".answer.json"):
             continue
         q = load(p, {}) or {}
-        a = p[:-5] + ".answer.json"
-        if os.path.exists(a):
-            if not (load(a, {}) or {}).get("applied"):
-                answered.append((q, load(a, {}) or {}))
-        else:
-            open_q.append(q)
+        qid = str(q.get("id") or os.path.basename(p)[:-5])
+        a = q.get("answer") or load(os.path.join(qd, f"{qid}.answer.json"), {}) or {}
+        status = q.get("status", "open")
+        if status == "needs_coordinator" or (status == "open" and a):
+            opts, opt = list(q.get("options") or []), a.get("option")
+            label = opts[opt] if isinstance(opt, int) and 0 <= opt < len(opts) else (a.get("text") or "own words")
+            answered.append((qid, label))
+        elif status == "open":
+            open_q.append(qid)
     return open_q, answered
 
 
 def followups_open() -> int:
-    """Open follow-up stubs in run2_state/FOLLOWUPS.md (written by the audit step): lines starting '- [ ]'."""
+    """Open follow-up stubs in run2_state/FOLLOW_UPS.md (written by the audit step): lines starting '- [ ]'."""
     try:
-        with open(os.path.join(STATE, "FOLLOWUPS.md"), encoding="utf-8") as f:
+        with open(os.path.join(STATE, "FOLLOW_UPS.md"), encoding="utf-8") as f:
             return sum(1 for x in f if x.lstrip().startswith("- [ ]"))
     except OSError:
         return 0
@@ -193,11 +196,11 @@ def view_state() -> list:
                f"{' | Winder AWAY' if away else ''}")
     oq, ans = questions()
     if oq or ans:
-        out.append(f"questions to Gabriel: {len(oq)} open, {len(ans)} answered not applied"
-                   + "".join(f" | {a.get('task', '?')}: {cap(b.get('choice'), 40)}" for a, b in ans[:3]))
+        out.append(f"questions to Gabriel: {len(oq)} open ({' '.join(oq[:4])}), {len(ans)} answered and need you"
+                   + "".join(f" | {qid}: {cap(label, 40)}" for qid, label in ans[:3]))
     fu = followups_open()
     if fu:
-        out.append(f"follow-ups open: {fu} (run2_state/FOLLOWUPS.md; read daily, queue or close)")
+        out.append(f"follow-ups open: {fu} (run2_state/FOLLOW_UPS.md; read daily, queue or close)")
     m = merges_since_queue_audit(st)
     if m >= QUEUE_AUDIT_EVERY or m < 0:
         out.append("queue-level audit due: " + (f"{m} merges since the last one" if m >= 0 else "none recorded yet")
