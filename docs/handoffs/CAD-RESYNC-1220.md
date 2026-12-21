@@ -254,7 +254,8 @@ They cannot be removed before the field is re-registered on `f0ecc4a2`, which ne
   - `tests/test_cad_stale.py`
   - `tests/test_cad_sync.py`
   - `tests/test_line_endings.py`
-  The last five passed earlier in this session; the toy ones were not run after the inputs change.
+  `test_fe_export`, `test_fe_pick` and `test_line_endings` passed earlier in this session, after their last edits.
+  `test_cad_stale`, `test_cad_sync` and the toy tests have not been run since the last changes.
 - Not started, in order: steps 1-4 above.
   - Station cache v7: needs about 4 GB; run it only on a free PC.
   - Re-registration on `f0ecc4a2415d80c9`.
