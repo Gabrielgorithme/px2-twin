@@ -673,7 +673,7 @@ def test_every_break_shoots_or_says_why(twin_server):
         check(f"{k} trigger", s[k]["trig"] == 0 and s[k]["broken"] is False)
     for k in ("above_grab", "down_grab", "late_grab", "wait_grab", "slow_grab"):
         check(k, s[k] is True)
-    check("wait_after", s["wait_after"]["refused"] is None and s["wait_after"]["holder"] == "nut" and s["wait_after"]["say"] is None)
+    check("wait_after", s["wait_after"].get("refused") is None and s["wait_after"]["holder"] == "nut" and s["wait_after"]["say"] is None)
     # one frame a second: the shot keeps its 1/400 (10 ms in 4 s), so the bolt has left and the lever is free
     check("slow_frames", s["slow_frames"]["t_ms"] == pytest.approx(10.0, abs=0.3))
     assert not bad, json.dumps(bad, indent=1)
