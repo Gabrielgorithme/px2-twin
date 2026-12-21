@@ -3926,7 +3926,8 @@
    ],
    "readers": [
     "new FE studies (the old copy's readers still name the old file)"
-   ]
+   ],
+   "superseded_by": "docs/fe/inputs/Tensioner_2026-12-21.step (TENSIONER-FILLET-REJUDGE; kept: input of TENSIONER-RESOLVE's results, volume 19772.7951 -> 19773.5947 mm3)"
   },
   {
    "derived": "docs/fe/inputs/TriggerLeft_2026-12-20.step",
@@ -5220,6 +5221,23 @@
      "mtime": "2026-12-21 02:36",
      "basis": "hashed by CAD-RESYNC-1220's read-only STEP export (sw_export_2026-12-21.json)"
     }
+   ]
+  },
+  {
+   "derived": "docs/fe/inputs/Tensioner_2026-12-21.step",
+   "what": "Tensioner with Gabriel's 12-21 Fillet25 (R3.5): NOT a SolidWorks export (Winder's read-only lane refuses any save). The 12-20 STEP plus the fillet's material built from the read-back (docs/tens_resolve/fillet/build_step.py); volume 19773.5947 mm3, SolidWorks 19773.5960 (-0.00001 %), 208 points on the new face within 0.00001 mm of the live CAD face; part frame as the 12-20 copy",
+   "task": "TENSIONER-FILLET-REJUDGE",
+   "read_on": "2026-12-21T21:10",
+   "sources": [
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "05578259ecd958647be89dddf06797d0be7d50e82eeb347ae066b18c7bf22899",
+     "mtime": "2026-12-21 19:49",
+     "basis": "hashed by the read-back itself, before and after (docs/tens_resolve/fillet/readback_2026-12-21.json)"
+    }
+   ],
+   "readers": [
+    "docs/tens_resolve/fillet/cases.py"
    ]
   }
  ]
