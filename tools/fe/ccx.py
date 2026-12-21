@@ -619,11 +619,13 @@ def winder_ok() -> bool:
         return False
 
 
-def _run_winder_direct(inp: Path, timeout_s: float) -> tuple[str, subprocess.CompletedProcess | None]:
-    """Run ccx directly on Winder via SSH/SCP (used outside sandbox or by winder_runner)."""
+def _run_winder_direct(inp: Path, timeout_s: float, threads: int | None = None) -> tuple[str, subprocess.CompletedProcess | None]:
+    """Run ccx directly on Winder via SSH/SCP (used outside sandbox or by winder_runner). threads: OMP threads
+    (default settings()["threads_winder"]; the runner passes fewer when its two lanes share Winder)."""
     s = settings()
     job, d = inp.stem, inp.parent
-    rd = s["winder_jobs"] + "\\" + f"{job}_{int(time.time() * 1000) % 10**9}"
+    # a random tail: the runner's two lanes can start jobs of the same name in the same millisecond
+    rd = s["winder_jobs"] + "\\" + f"{job}_{int(time.time() * 1000) % 10**9}_{uuid.uuid4().hex[:4]}"
     if not rd.lower().startswith("c:\\px2work\\"):
         raise FEError("refusing to work outside C:\\PX2work on Winder")
     _check_job_dir(rd)
@@ -633,7 +635,7 @@ def _run_winder_direct(inp: Path, timeout_s: float) -> tuple[str, subprocess.Com
     try:
         host = s["ssh_host"]
         _scp(inp.name, f"{host}:{rd.replace(chr(92), '/')}/", 600, d)
-        r = _ssh(_ps(_PS.format(threads=s["threads_winder"], dir=rd, ccx=s["ccx_winder"], job=job,
+        r = _ssh(_ps(_PS.format(threads=int(threads or s["threads_winder"]), dir=rd, ccx=s["ccx_winder"], job=job,
                                 timeout=int(timeout_s))), timeout_s + 60)
         out = r.stdout
         # one quoted command: "cmd /c cd X && tar" would run tar in the outer shell (the home folder)
@@ -656,9 +658,10 @@ def _run_winder_direct(inp: Path, timeout_s: float) -> tuple[str, subprocess.Com
     return out, r
 
 
-def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0) -> dict:
+def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0, hint: dict | None = None) -> dict:
     """Run ccx on <inp> (results next to it). where: "winder" (copy in, run, copy back, clean up) or "local".
-    Returns {"secs", "mem_GB", "where"}; raises FEError with one line if the solve failed."""
+    hint: optional {"n_nodes": int, "nonlinear": bool} sent to the runner, which uses it to put short solves in its
+    short-job lane. Returns {"secs", "mem_GB", "where"}; raises FEError with one line if the solve failed."""
     s = settings()
     job, d = inp.stem, inp.parent
     if where == "local":
@@ -667,7 +670,10 @@ def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0) -> dict
         out, r = _run_local(s["ccx_local"], d, job, s["threads_local"], timeout_s), None
     elif where == "winder":
         if _runner_alive() is not None:
-            resp = _via_runner("solve", timeout_s + 120.0, inp_path=str(inp.resolve()), timeout_s=float(timeout_s))
+            extra = {k: v for k, v in (hint or {}).items() if k in ("n_nodes", "nonlinear", "expect_s", "peak_gb")}
+            # the wait covers the queue as well as the solve (one long solve ahead of a long one is still possible);
+            # a dead runner is caught sooner by its heartbeat
+            resp = _via_runner("solve", timeout_s + 3720.0, inp_path=str(inp.resolve()), timeout_s=float(timeout_s), **extra)
             if not resp.get("ok"):
                 raise FEError(resp.get("error") or "Winder runner failed")
             out, r = resp["out"], None

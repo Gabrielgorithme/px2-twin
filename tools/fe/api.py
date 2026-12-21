@@ -202,7 +202,7 @@ def _pass(c, d, tag, h, balls, where, timeout_s, keep_frd):
     info = ccx.write_inp(inp, mesh, c)
     _progress(d, status="running", stage=f"solving ({tag}) on {where}", nodes=len(mesh.nodes))
     try:
-        run = ccx.run_ccx(inp, where, timeout_s)
+        run = ccx.run_ccx(inp, where, timeout_s, hint={"n_nodes": len(mesh.nodes), "nonlinear": bool(info.get("nonlinear"))})
     finally:
         lg = d / f"{tag}.log"
         with open(d / "log.txt", "a", encoding="utf-8", newline="\n") as f:
