@@ -4551,6 +4551,19 @@ def resume_fields(ts: dict, wt: str, note: str, why: str, passed: list[str] | No
             "resume_why": why, "resume_passed": list(passed or [])}
 
 
+def pick_worktree(usable: list[str], ts: dict) -> str:
+    """The free worktree for a task: the one that holds its last builder session when it is free (a rework then
+    resumes that session; pilot 12-21, 2 reworks of 2 went cold to another slot), else the first free one. A task
+    never waits for its old slot."""
+    norm = lambda p: os.path.normcase(os.path.normpath(p or ""))
+    own = norm(ts.get("resume_wt"))
+    if own and ts.get("status") == "rework":
+        for w in usable:
+            if norm(w) == own:
+                return w
+    return usable[0]
+
+
 def resume_choice(settings: dict, ts: dict, wt: str) -> tuple[str, str]:
     """(session id to resume, "") or ("", why a fresh session is started instead)."""
     sid = str(ts.get("resume_sid") or "")
@@ -5860,7 +5873,7 @@ def run_loop(args: argparse.Namespace) -> int:
                     if not usable:
                         break
                     t = ready.pop(0)
-                    wt = usable[0]
+                    wt = pick_worktree(usable, st["tasks"][t["id"]])
                     free_wts.remove(wt)
                     busy += 1
                     lane = lanes.get(t["id"], "")

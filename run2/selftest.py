@@ -2713,6 +2713,26 @@ def C04_a_rework_resumes_the_builders_own_session_and_falls_back_to_a_fresh_one(
 
 
 @test
+def T109_a_rework_goes_back_to_the_worktree_of_its_session():
+    # Pilot 12-21: with two slots the freed one goes to the end of the free list, the rework went to the other slot
+    # and its session could not be resumed (2 reworks of 2). Now the task's own worktree is taken when it is free.
+    plan = {"A.builder": [W("a1.txt"), W("a2.txt")], "A.auditor": [{"verdict": "REWORK"}, {}]}
+    c = Ctx("c04c", [task("A", 3)], plan)
+    home = os.path.join(c.root, "home")
+    base_env = c.env
+    c.env = lambda: dict(base_env(), USERPROFILE=home, HOME=home, FAKE_TRANSCRIPT="1")
+    c.run("run", "--workers", "2", "--skip-preflight")
+    assert c.st() == {"A": "done"}, c.st()
+    b = c.calls("A", "builder")
+    assert len(b) == 2 and b[1]["resume"] and b[1]["sid"] == b[0]["sid"], ("the rework did not resume its session", b)
+    r2, _ = fast_unit("c04c_u")
+    ts = {"status": "rework", "resume_wt": os.path.join("x", "w2")}
+    assert r2.pick_worktree([os.path.join("x", "w1"), os.path.join("x", "w2")], ts) == os.path.join("x", "w2")
+    assert r2.pick_worktree([os.path.join("x", "w1"), os.path.join("x", "w3")], ts) == os.path.join("x", "w1"), "it waited"
+    assert r2.pick_worktree([os.path.join("x", "w1"), os.path.join("x", "w2")], dict(ts, status="todo")) == os.path.join("x", "w1")
+
+
+@test
 def C05_lock_lines_come_from_the_spec_and_metrics_count_the_whole_session():
     r2, d = fast_unit("c05")
     wt = os.path.join(d, "wt")
