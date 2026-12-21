@@ -2,6 +2,8 @@
 
 One section (square r x r minus the quarter disc) swept along the CAD chain window -> kink -> R3 arc, as PLATE-FIX's
 fillet_geom.py, cut off at the plate's outline line in front of the head (that is how the real cut runs out), fused on.
+For r > 1.4 the round also runs on past the head's end plane to the curved window wall (0.05 mm
+or less; it changes the r 1.5 peak from 316 to 313 MPa).
 The sweep stops at R3 angle END_DEG, where the floor is about 1.0 mm wide: the taper to the arc's end is left
 sharp in the FE model only, 4 mm from the peak. The left plate is built from its own STEP (y mirrored section).
 
@@ -61,7 +63,21 @@ def build(side: str, r: float) -> dict:
     f = occ.addPlaneSurface([occ.addCurveLoop([occ.addLine(kp[i], kp[(i + 1) % 4]) for i in range(4)])])
     box = [x for x in occ.extrude([(2, f)], 0, 30, 0) if x[0] == 3]
     tools, _ = occ.cut(tools, box)
-    occ.fuse(V, tools)
+    ext = []
+    if r > 1.4:
+        # the straight window edge is 1.25 long; past it the lane runs on behind the head's end plane, and the cutter's round
+        # runs on over it to the window wall: the section carried back 1.5 mm, kept only where it stands on the lane face
+        occ.synchronize()
+        lane = next(f_ for _, f_ in gmsh.model.getEntities(2) if gmsh.model.getType(2, f_) == "Plane" and occ.getMass(2, f_) > 50
+                    and abs(occ.getCenterOfMass(2, f_)[1] - s * 8.1) < 1e-3)
+        prism = [x for x in occ.extrude([(2, lane)], 0, -s * (r + 1), 0) if x[0] == 3]
+        q = [occ.addPoint(*(v)) for v in (a + r * ny, a + r * nw, a + r * ny + r * nw, a)]
+        sec2 = occ.addPlaneSurface([occ.addCurveLoop([occ.addCircleArc(q[0], q[2], q[1]), occ.addLine(q[1], q[3]), occ.addLine(q[3], q[0])])])
+        bar = [x for x in occ.extrude([(2, sec2)], *(-1.5 * t)) if x[0] == 3]
+        ext, _ = occ.intersect(bar, prism)
+        ext = [x for x in ext if x[0] == 3 and occ.getMass(*x) > 1e-7]
+    ext_v = sum(occ.getMass(*x) for x in ext)
+    occ.fuse(V, tools + ext)
     occ.synchronize()
     vs = gmsh.model.getEntities(3)
     occ.remove([(2, sec), (2, f)], recursive=True); occ.synchronize()
@@ -69,7 +85,7 @@ def build(side: str, r: float) -> dict:
     small = [round(occ.getMass(2, t), 5) for _, t in gmsh.model.getEntities(2) if occ.getMass(2, t) < 0.01]
     out = step_path(side, r)
     info = dict(side=side, r_mm=r, step=out.relative_to(REPO).as_posix(), n_volumes=len(vs), volume_mm3=round(vol, 3),
-                added_mm3=round(vol - v0, 3), added_hand_mm3=round(r * r * (1 - math.pi / 4) * (0.69 + 2.88 + 3.0 * abs(math.atan2(*(c0 - C)[[2, 0]]) - th)), 3), small_faces=small)
+                extension_mm3=round(ext_v, 5), added_mm3=round(vol - v0, 3), added_hand_mm3=round(r * r * (1 - math.pi / 4) * (0.69 + 2.88 + 3.0 * abs(math.atan2(*(c0 - C)[[2, 0]]) - th)), 3), small_faces=small)
     OUT.mkdir(parents=True, exist_ok=True)
     if not out.exists():
         gmsh.write(str(out))

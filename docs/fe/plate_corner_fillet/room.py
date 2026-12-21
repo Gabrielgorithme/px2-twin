@@ -8,7 +8,7 @@ z 6.0 from the rear stop (-183.52) to the front, front pin on the R17 stow arc a
 Gap = smallest distance from a sampled point of the round to a part; negative = the point is inside the part.
 IgliCoating-5 (left side, |y| 7.5-8.0) is in the CAD but hidden, so the twin's GLB lacks it: it is the right side's
 coating mirrored (reference.json: same part, same pose, y 8.0 / -7.5). A first pass over every part and the whole travel
-(12-21) showed only the four bodies below come within 2 mm, all on the stow arc, closest past 85 deg; `all` repeats that pass.
+(12-21) showed only the four bodies below come within 2 mm (r up to 2.5), all on the stow arc, closest past 85 deg; `all` repeats that pass.
 
 The largest radius per edge is read in plane by room2d.py.
 

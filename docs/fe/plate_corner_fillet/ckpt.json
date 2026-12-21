@@ -92,6 +92,261 @@
     "stabilizer reaction leakage on FIX2 (210 nodes): carries 203.31 N (68.5% > 2% of 296.7 N load, vector (-2.13e-12, -203.3, -2.239e-11) N) \u2014 primary load path is shorted to ground"
    ],
    "updated_at": "2026-12-21T23:02:41"
+  },
+  "pcf_R_r1p25_cb0p5_rear_stop_e40": {
+   "slot": "pcf_R_r1p25_cb0p5_rear_stop_e40",
+   "key": "a2badfd678453609",
+   "name": "pcf_R_r1p25_cb0p5_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 262.71787446506187,
+   "peak_at": [
+    2.598653650184617,
+    -7.610297865917278,
+    12.929515392274059
+   ],
+   "u": 0.522301937306286,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 0.4469376356709126,
+   "equilibrium_error_pct": 1.76724271510942e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 304.5 MPa at (4.35, -8.10, 9.46) mm (dist clamp 12.42 mm, contact n/a) EXCEEDS peak_in 262.7 MPa \u2014 check peak_in selector bounds",
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 222.13 N (74.9% > 2% of 296.7 N load, vector (1.835e-12, -222.1, -2.301e-11) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (835 nodes): carries 18.89 N (6.4% > 2% of 296.7 N load, vector (3.294e-12, 18.89, 6.793e-12) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:16:39"
+  },
+  "pcf_R_r0p75_cb0p2_rear_stop_e40": {
+   "slot": "pcf_R_r0p75_cb0p2_rear_stop_e40",
+   "key": "07b4092512e0518c",
+   "name": "pcf_R_r0p75_cb0p2_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 359.67295093444267,
+   "peak_at": [
+    2.5717018921126407,
+    -7.4965502326507805,
+    12.870586097759276
+   ],
+   "u": 0.7150555684581366,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 1.405848383204343,
+   "equilibrium_error_pct": 1.7672427267150452e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 203.18 N (68.5% > 2% of 296.7 N load, vector (-3.138e-12, -203.2, -9.364e-12) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:26:08"
+  },
+  "pcf_R_r1p25_cb0p2_hold1p9_rear_stop_e40": {
+   "slot": "pcf_R_r1p25_cb0p2_hold1p9_rear_stop_e40",
+   "key": "3f3db5273fc0f9b9",
+   "name": "pcf_R_r1p25_cb0p2_hold1p9_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 335.8550311803144,
+   "peak_at": [
+    2.5945795260774274,
+    -7.489740944589665,
+    12.859846708451371
+   ],
+   "u": 0.6677038393246808,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": -0.6004772092991484,
+   "equilibrium_error_pct": 1.7672427293699002e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 228.46 N (77.0% > 2% of 296.7 N load, vector (-2.922e-12, -228.5, -1.587e-11) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (955 nodes): carries 25.17 N (8.5% > 2% of 296.7 N load, vector (2.647e-12, 25.17, -3.22e-12) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:36:31"
+  },
+  "pcf_R_r1p0_rear_stop_e40": {
+   "slot": "pcf_R_r1p0_rear_stop_e40",
+   "key": "d86b8e403373df15",
+   "name": "pcf_R_r1p0_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 318.2630322345182,
+   "peak_at": [
+    4.1847107458397295,
+    -8.072117799773583,
+    9.837887756260137
+   ],
+   "u": 0.6327296863509309,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 0.1688617319979476,
+   "equilibrium_error_pct": 1.76724271073551e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 325.9 MPa at (2.33, -7.52, 13.02) mm (dist clamp 15.68 mm, contact n/a) EXCEEDS peak_in 318.3 MPa \u2014 check peak_in selector bounds",
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 148.78 N (50.1% > 2% of 296.7 N load, vector (-6.782e-12, -148.8, 1.228e-11) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (370 nodes): carries 54.15 N (18.3% > 2% of 296.7 N load, vector (-7.453e-12, -54.15, 1.57e-11) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:37:04"
+  },
+  "pcf_R_r1p2_rear_stop_e40": {
+   "slot": "pcf_R_r1p2_rear_stop_e40",
+   "key": "bd84fd2f40d888d9",
+   "name": "pcf_R_r1p2_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 308.86444851623116,
+   "peak_at": [
+    4.273721408895669,
+    -8.087060374269996,
+    9.584512822278063
+   ],
+   "u": 0.6140446292569208,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 0.7015946300575473,
+   "equilibrium_error_pct": 1.7672427202175185e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 318.4 MPa at (2.43, -7.50, 12.94) mm (dist clamp 15.60 mm, contact n/a) EXCEEDS peak_in 308.9 MPa \u2014 check peak_in selector bounds",
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 147.73 N (49.8% > 2% of 296.7 N load, vector (-1.928e-12, -147.7, -6.016e-12) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (370 nodes): carries 55.30 N (18.6% > 2% of 296.7 N load, vector (5.513e-13, -55.3, 1.477e-13) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:37:04"
+  },
+  "pcf_R_r1p3_rear_stop_e40": {
+   "slot": "pcf_R_r1p3_rear_stop_e40",
+   "key": "ea05d63ece687418",
+   "name": "pcf_R_r1p3_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 310.2532978421019,
+   "peak_at": [
+    4.342372011882967,
+    -8.094557796334719,
+    9.441077618741927
+   ],
+   "u": 0.6168057611174989,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 0.29066957761488316,
+   "equilibrium_error_pct": 1.7672427067271652e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 312.5 MPa at (2.43, -7.50, 12.94) mm (dist clamp 15.60 mm, contact n/a) EXCEEDS peak_in 310.3 MPa \u2014 check peak_in selector bounds",
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 147.85 N (49.8% > 2% of 296.7 N load, vector (6.499e-13, -147.8, 1.098e-12) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (370 nodes): carries 55.21 N (18.6% > 2% of 296.7 N load, vector (-1.291e-11, -55.21, -1.511e-11) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:37:04"
+  },
+  "pcf_R_r1p5_rear_stop_e40": {
+   "slot": "pcf_R_r1p5_rear_stop_e40",
+   "key": "1a98a07b9f97a073",
+   "name": "pcf_R_r1p5_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 337.968434808933,
+   "peak_at": [
+    4.412826738478494,
+    -8.096657490722805,
+    9.223525676757697
+   ],
+   "u": 0.6719054369958907,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 0.6041866444690007,
+   "equilibrium_error_pct": 1.7672427203900808e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 149.32 N (50.3% > 2% of 296.7 N load, vector (-1.024e-11, -149.3, -9.357e-12) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (370 nodes): carries 53.81 N (18.1% > 2% of 296.7 N load, vector (1.796e-11, -53.81, 6.006e-13) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:37:04"
+  },
+  "pcf_R_r2p0_rear_stop_e40": {
+   "slot": "pcf_R_r2p0_rear_stop_e40",
+   "key": "68e12e4aa8f40f63",
+   "name": "pcf_R_r2p0_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 342.18274634649987,
+   "peak_at": [
+    4.54782992690522,
+    -8.079490315395269,
+    8.93438051454685
+   ],
+   "u": 0.6802837899532801,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 0.2056373366244312,
+   "equilibrium_error_pct": 1.7672427066909627e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 150.39 N (50.7% > 2% of 296.7 N load, vector (-1.896e-12, -150.4, -9.707e-12) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (370 nodes): carries 52.84 N (17.8% > 2% of 296.7 N load, vector (-1.147e-11, -52.84, -8.613e-12) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:37:05"
+  },
+  "pcf_L_r0p75_rear_stop_e40": {
+   "slot": "pcf_L_r0p75_rear_stop_e40",
+   "key": "b6d956949d72294c",
+   "name": "pcf_L_r0p75_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 250.8774303848196,
+   "peak_at": [
+    4.095209153172091,
+    8.089634851695363,
+    9.945867450790782
+   ],
+   "u": 0.4987622870473551,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 0.4279519006329731,
+   "equilibrium_error_pct": 1.767242714844926e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (288 nodes): carries 320.79 N (108.1% > 2% of 296.7 N load, vector (-1.713e-12, 320.8, 1.22e-11) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:37:05"
+  },
+  "pcf_L_r1p25_rear_stop_e40": {
+   "slot": "pcf_L_r1p25_rear_stop_e40",
+   "key": "d9b7b54616110505",
+   "name": "pcf_L_r1p25_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 250.59905429776865,
+   "peak_at": [
+    4.5272285387936115,
+    8.217562699480283,
+    8.988434027973824
+   ],
+   "u": 0.4982088554627607,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 0.32220841235987874,
+   "equilibrium_error_pct": 1.767242715364495e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (288 nodes): carries 320.63 N (108.1% > 2% of 296.7 N load, vector (3.963e-12, 320.6, 2.93e-12) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:37:05"
+  },
+  "pcf_R_r1p25_cb0p35_rear_stop_e40": {
+   "slot": "pcf_R_r1p25_cb0p35_rear_stop_e40",
+   "key": "fe8b66f1c131a335",
+   "name": "pcf_R_r1p25_cb0p35_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 293.15635327701835,
+   "peak_at": [
+    2.5788130722340608,
+    -7.545293949504354,
+    12.911287067960133
+   ],
+   "u": 0.5828158116839331,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": -0.1349457191242417,
+   "equilibrium_error_pct": 1.767242713601012e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 305.2 MPa at (4.35, -8.10, 9.46) mm (dist clamp 12.42 mm, contact n/a) EXCEEDS peak_in 293.2 MPa \u2014 check peak_in selector bounds",
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 215.97 N (72.8% > 2% of 296.7 N load, vector (-1.168e-12, -216, 3.625e-12) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (1326 nodes): carries 12.74 N (4.3% > 2% of 296.7 N load, vector (-4.617e-12, 12.74, -7.709e-12) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-21T23:37:06"
   }
  }
 }

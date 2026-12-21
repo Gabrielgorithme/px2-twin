@@ -69,7 +69,7 @@ def main():
             out["largest_radius"][k][f"gap_{want:g}"] = row
         print(k, json.dumps(out["largest_radius"][k]), {r: {e: v[e]["gap_mm"] for e in edges} for r, v in out["gaps"][k].items()}, flush=True)
     # coating to cut away so the round clears it by 0.3: the round's outline at |y| 8.0 swept over the arc, grown 0.3, over the coating
-    for r in (1.25, 1.5):
+    for r in (1.2, 1.25):
         sw = []
         for lab, da, rp in ps:
             d = np.minimum(d_of(r, 0.1), wid)[:, None]
@@ -89,7 +89,7 @@ def main():
     # cord (d 2.85, centre z_C 19.389) from the tooth's R1.5 round centred |y| 4.40, x_C 0.215: leg angle from full draw's rear stop
     # (0.939, 0.343) to lateral; distance from its axis to the round's end face at the window (x_C, |y| 8.1 - r .. 8.1)
     out["cord"] = {}
-    for r in (1.25, 1.5):
+    for r in (1.2, 1.25):
         q = np.array([[C[0][0] + 0.0, 8.1 - f] for f in np.linspace(0, r, 6)])
         g = []
         for a in np.radians(np.arange(20.1, 90.1, 1.0)):
