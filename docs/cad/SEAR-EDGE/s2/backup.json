@@ -1,0 +1,11 @@
+{
+ "zip": "C:\\Users\\gabri\\OneDrive\\PX2\\_archive\\SEAR-EDGE_before_2026-12-21_s2.zip",
+ "sha256": "88d5f88b5662af016b6a1a914e872611d68391747f6910917fca12d5b5d032a6",
+ "files": {
+  "Components/Sear.SLDPRT": "65772b22c50f00ea96f57ad64777df8937b23209e0c120108700877b6d3d913b",
+  "Assemblies/A. Slider.SLDASM": "32918285c176cb9c5623de228f6268f25049b019db9d410d2f4ddbe9e80ecffe",
+  "Assemblies/PX2.SLDASM": "ff6152211c967c9f6492b20740b7f034d89c764dd94e6071de9b1389d54fc4b0",
+  "SDSliderTest/SliderPlatesAssembly.SLDASM": "f13ded64557a325cf4aec8eeb0b7f3443753893537625cb29ec53fb2151ad404",
+  "SDSliderTest/SliderPlatesAssembly_MS.SLDASM": "4f6e750bda771de81432fde64c540428635e8e7d88e250bbc3fe21014de8d653"
+ }
+}
