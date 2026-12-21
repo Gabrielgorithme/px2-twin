@@ -87,7 +87,7 @@ def test_manifest_entries_and_fields():
     ms = twin.mesh_set_info()
     sha = hashlib.sha256(Path(ms["glb"]).read_bytes()).hexdigest()
     ents = _entries()
-    # the governing case of each solved part has a field (MidPlate2: latched, u 0.47; its cocking case is quoted only)
+    # the governing case of each solved part has a field (MidPlate2: latched, u 0.28 on 460; its cocking case is quoted only)
     assert {e["fe_key"] for e in ents} == {RES["solves"][s]["key"] for s in REGISTERED}
     assert {e["part"] for e in ents} == {"ArmSpacer#1", "SliderBody_MidPlate2#1"}
     top = json.loads((FIELDS / "manifest.json").read_text(encoding="utf-8"))["entries"]
@@ -99,7 +99,7 @@ def test_manifest_entries_and_fields():
         for part in [e["part"], *e.get("mirror_parts", [])]:
             meta = json.loads((FIELDS / twin._safe(part) / f"{e['load_case']}.json").read_text(encoding="utf-8"))
             assert meta["version"] == "1.1" and meta["glb_sha256"] == sha and meta["fe_key"] == e["fe_key"]
-            assert meta["allowable_MPa"] == 276.0
+            assert meta["allowable_MPa"] == (460.0 if part.startswith("SliderBody_MidPlate2") else 276.0)
             vm = np.frombuffer((FIELDS / twin._safe(part) / meta["files"]["vm"]).read_bytes(), "<f2")
             assert len(vm) == meta["n_vertices"] and np.isfinite(vm).all()
             c = meta["check"]

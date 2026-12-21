@@ -63,7 +63,7 @@ Maps every registered study (and any `mirror_parts` mirrored across `y = 0`) fro
 ### Field format `px2.fe_field` v1.1 (backward-compatible with v1.0)
 Additive fields on top of v1.0 (`part`, `mesh_set`, `glb_sha256`, `n_vertices`, `allowable_MPa`, `scales_linearly`, `governing_peak`, `part_max`, `check`, `label: "simulated"`):
 - `case_group`: `"latched" | "shot_peak" | "dry_fire"` so the viewer auto-selects the case for the active twin phase.
-- `allowable_name`: e.g. `"7075-T6 Sy 455 MPa (MID-BR D1)"`.
+- `allowable_name`: e.g. `"7075-T6 Sy 460 MPa (rows.json)"`; the 7075-T6 value itself is `px2_twin/core/allowables.py`.
 - `not_converged`: list of singular/mesh-divergent regions `[{"where": ..., "at_B": [x,y,z], "radius_mm": r, "vertices": [i,...], "values_MPa": [...], "note": ...}]`; if `vertices` is omitted (or `mirror_y=True`), `map_to_twin` / `fe.mask_not_converged` resolves vertex indices within `radius_mm` of `at_B` (mirroring `y -> -y` automatically). Masked vertices are excluded from `governing_peak` and `check` (strict `peak_within_one_element`, zero fallback hacks); if `result["peak_at"]` sat inside a `not_converged` region, `map_to_twin` recomputes the unmasked FE governing peak on that body. You may also pass `not_converged=[...]` directly in `case` to `fe.solve()` so two-density refinement targets the real governing fillet instead of a sharp CAD singularity. The viewer marks these vertices in magenta (`#ff00ff`) and never colours them as a stress value.
 - `bc_regions` (GPU-3, additive; absent = as before): the solve's own held faces, read from the `*NSET, NSET=FIX<i>`
   blocks of the CalculiX deck kept in its cache folder (the deck whose node count matches `fields.npz`; dofs from its
