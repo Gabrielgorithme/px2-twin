@@ -24,8 +24,11 @@ note in one session. Python below means the project's venv python (the one `star
 | `mem_guard.py` | Memory numbers and the top users by program. | `python -I C:/PX2work/main/run2/coord/mem_guard.py --once` |
 | `watch_agent.py` | Follow one worker's session live, in plain text (Claude workers; private reasoning is not in transcripts). | `python C:\PX2work\main\run2\coord\watch_agent.py <TASK-ID>` |
 | `clean_profiles.py` | Removes leftover headless-Edge profiles of the browser tests from the worktrees' scratch (98 GB in four days, 12-12). List only unless `--delete`; deleting needs Gabriel's yes (12-12). | `python -I C:/PX2work/main/run2/coord/clean_profiles.py --before "YYYY-MM-DD HH:MM"`, read the list, then `--delete`. |
-| `winder_sw.py` | Calls Winder's SolidWorks 2025 MCP through the SSH tunnel: any tool with JSON args, `--script` for `sw_run_script`, long jobs polled through `sw_job_result`; `check` / `job-copy` / `fetch` for job folders. Exit 2 = tunnel down, 3 = Winder's MCP not answering. | With the GG-SolidWorks-MCP venv: `.../GG-SolidWorks-MCP/sw2025/.venv/Scripts/python.exe C:/PX2work/main/run2/coord/winder_sw.py sw_ping` |
-| `sw_windows.ps1` | Lists SolidWorks windows: a dialog (class #32770 with a title) versus a frozen or solver-busy process. | From the PowerShell tool (`powershell -File` from Bash is blocked by the execution policy). |
+| `winder_sw.py` | Calls Winder's SolidWorks 2025 MCP through the SSH tunnel: any tool with JSON args, `--script` for `sw_run_script`, long jobs polled through `sw_job_result`; `check` / `job-copy` / `fetch` for job folders; `--read-only` (or `WINDER_SW_READ_ONLY=1`, which run2.py sets for a read-lane task) refuses any script with a save or edit call; `mcp-config` writes the native HTTP MCP entry. Exit 2 = tunnel down, 3 = Winder's MCP not answering, 4 = the tool or the script failed (a traceback is caught even without the MCP's error flag), 5 = refused here. | With the GG-SolidWorks-MCP venv: `.../GG-SolidWorks-MCP/sw2025/.venv/Scripts/python.exe C:/PX2work/main/run2/coord/winder_sw.py sw_ping` |
+| `sw_windows.ps1` | Lists SolidWorks windows: a dialog (class #32770 with a title) versus a frozen or solver-busy process. `-Json`: pid, responding, CPU seconds, title (a ` *` = unsaved document) and windows of SLDWORKS and SLDEXITAPP, for `sw_watchdog.py`. | From the PowerShell tool (`powershell -File` from Bash is blocked by the execution policy). |
+| `sw_watchdog.py` | Gabriel's 12-14 rule as a tool (started by `run2.py run --cad`; first real restart 12-21 15:32, 42 s): every 30 s it restarts a hard-crashed or hung SolidWorks: crash reporter SLDEXITAPP up; or not responding 3 min with flat CPU and silent COM while a task holds the lane; or the 12-17 spin-hang (30 min, no MCP job); or no process while a task holds the lane. Kill by pid, exactly one copy started, wait for COM, then `SW_RESTARTED` in `run2_state/sw_watchdog.log` (the watch reports it) and one line for Gabriel in `run2_state/sw_restarts.md`. Never touches a responding SolidWorks, one with a dialog open, one no task holds (it may be Gabriel's own session), or one with an unsaved document unless dead 30 min; reports `SW_DIALOG`, `SW_HUNG_NOT_TOUCHED`, `SW_MULTI` once. Rules in its docstring, tests `tests/test_sw_watchdog.py`. | `python -I C:/PX2work/main/run2/coord/sw_watchdog.py ensure` (starts the loop detached unless its heartbeat is fresh); `once` for a reading; `loop --dry-run` to watch without acting; `winder` only pings Winder (`WINDER_SW_DOWN` / `_UP`). Stop: create `run2_state/STOP_WATCHDOG`. |
+| `cad_backup.py` | The orchestrator's CAD zip before a needs_sw dispatch, one per CAD state: when the newest zip's fingerprint (`<zip>.fp`) equals the current `cad_fingerprint`, no new zip, that path is the task's `CAD_BACKUP`. Never deletes, moves or overwrites a zip (moving old ones off OneDrive is Gabriel's call). Workers no longer zip a second time (`docs/cad/toolbox/CAD_TOOLBOX.md` step 1). | Called by `run2.py`. `python -I C:/PX2work/main/run2/coord/cad_backup.py status` shows whether the next backup would be reused. |
+| `queue_lint.py` | Lints `QUEUE.json` (read-only): what `run2.py` refuses (fields, deps, cycles, `needs_sw` none / read / edit, `mem_class`, `est_h`, `tests_new`, `test_budget_min`), test paths that do not exist and are not in `tests_new`, a dependency between two non-SolidWorks tasks that share no path and has no `dep_reason`, a CAD edit with no resync queued after it, a `priority` nothing waits on. Exit 0 = no error (warnings printed), 1 = an error, 2 = a file unreadable. | `python -I C:/PX2work/main/run2/coord/queue_lint.py` after every `QUEUE.json` edit, before committing it (`--all` includes done tasks). |
 
 State and logs stay in `C:\PX2work\run2_state` (not in git): `state.json`, `live.json`, `STATUS.md`,
 `NEEDS_GABRIEL.md`, `MAIN_RED.md`, `FOLLOW_UPS.md`, `questions\`, `coord_watch\`, `inbox\`, the run log (it mixes
@@ -87,6 +90,8 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   crashed SLDWORKS by pid; start one with `explorer.exe "C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe"`
   from Bash (a `Start-Process` inside the PowerShell tool dies with the call); release or message the CAD task.
   "Not responding" during an export or a rebuild a task is driving is usually just busy: wait first.
+  `sw_watchdog.py` does all of this by itself (table above); by hand only when it reports SW_RESTART_FAILED, SW_MULTI
+  or SW_HUNG_NOT_TOUCHED, or is not running.
 - Clear the selection before a STEP export, or only the selected item is written; check the exported volume.
 
 ## SolidWorks on Winder (Gabriel 12-20)
@@ -98,6 +103,14 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
 - Copies only, in `C:/PX2work/sw_jobs/<TASK-ID>/` on Winder, made by `winder_sw.py job-copy` (SHA-256 checked against
   this PC's CAD, refuses on any difference); results back with `winder_sw.py fetch`. Never open or save a file inside
   Winder's OneDrive. No deletes on Winder except inside the task's own `sw_jobs` folder. Tunnel down: the task parks.
+- `needs_sw` in `QUEUE.json`: `edit` (or `true`) edits Gabriel's CAD, this PC's SolidWorks only, one task at a time;
+  `read` measures and reads back, never saves (Gabriel 12-21): Winder's SolidWorks when the tunnel answers and Winder
+  is not away (one read task there at a time), else this PC's lane; `none` (or `false`) no SolidWorks. A read task on
+  Winder gets `WINDER_SW_READ_ONLY=1`, so `winder_sw.py` refuses any save or edit call (exit 5). A task that must
+  save anything is `edit`.
+- Native MCP (`winder_sw.py mcp-config`): one persistent HTTP MCP session instead of a process per call. It bypasses
+  `winder_sw.py`'s OneDrive refusal and read-only guard: give it to a task only once Winder's MCP runs with its own
+  read-only mode and deny-paths (`SWMCP_READONLY=1`, `SWMCP_DENY_PATHS`).
 
 ## Winder FE and other notes
 - Winder (Gabriel's second PC) runs the CalculiX solves through `winder_runner.py`; Abaqus Student is capped at 1000
