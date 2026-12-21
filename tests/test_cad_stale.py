@@ -19,6 +19,12 @@ from px2_twin import cad_stale as S  # noqa: E402
 from tools import cad_sync as C  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _no_frozen_parts(monkeypatch):
+    """The temporary CAD folders have no NutV2: the frozen-file check is tested on its own (test_frozen_cad_...)."""
+    monkeypatch.setattr(S, "FROZEN_CAD", {})
+
+
 def _cad(tmp_path: Path) -> Path:
     cad = tmp_path / "PX2"
     (cad / "Components").mkdir(parents=True)
@@ -248,3 +254,25 @@ def test_merge_problems_open_refusal_for_a_touched_part(tmp_path):
     probs = S.merge_problems(["docs/x/sear.json"], cad, m, pend)
     assert len(probs) == 1 and "refusal" in probs[0]
     assert S.merge_problems(["docs/x/trig_faces.json"], cad, m, pend) == []
+
+
+def test_frozen_cad_file_changed_is_red(tmp_path, monkeypatch, capsys):
+    cad = _cad(tmp_path)
+    m = _manifest(tmp_path, cad)
+    want = hashlib.sha256(b"sear v1").hexdigest()
+    monkeypatch.setattr(S, "FROZEN_CAD", {"Components/Sear.SLDPRT": want})
+    assert S.stale_report(cad, m, tmp_path / "pending")["ok"] is True
+    (cad / "Components" / "Sear.SLDPRT").write_bytes(b"sear v2")
+    rep = S.stale_report(cad, m, tmp_path / "pending")
+    assert rep["ok"] is False and rep["frozen_changed"][0]["state"] == "changed"
+    assert S.main(["--cad", str(cad), "--manifest", str(m), "--pending", str(tmp_path / "pending")]) == 1
+    assert "FROZEN FILE CHANGED" in capsys.readouterr().out
+
+
+def test_real_manifest_governing_rows_name_existing_readers():
+    man = S.load_manifest()
+    gov = [r for r in man["rows"] if r.get("governing")]
+    assert gov, "the latch_contact rows carry governing flags (audit 12-21)"
+    for r in gov:
+        for g in r["governing"]:
+            assert (REPO / S._reader_path(g)).exists(), g

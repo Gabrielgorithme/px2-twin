@@ -45,6 +45,9 @@ PENDING_DIR = REPO / "data" / "cad_sync" / "pending"
 ENV_ALLOW = "PX2_ALLOW_STALE_GEOM"
 ENV_CAD = "PX2_ONEDRIVE"
 DEFAULT_CAD = Path(r"C:\Users\gabri\OneDrive\PX2")
+# CAD files frozen by Gabriel: a different hash is a red line and counts in the exit code (audit 12-21, a06 F4).
+# NutV2: ordered from the maker 12-04, frozen as saved 2026-12-03 20:25 (run2/lock/3_trigger.md).
+FROZEN_CAD = {"Components/NutV2.SLDPRT": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"}
 
 
 class StaleGeometry(RuntimeError):
@@ -152,12 +155,27 @@ def stale_report(cad: str | Path | None = None, manifest: Path = MANIFEST, pendi
     pend = open_pending(pending_dir)
     live_stale = [r for r in rows if r["kind"] == "live" and r["state"] != "current"]
     gov = [r for r in rows if r["governing"] and r["state"] != "current"]
+    frozen = frozen_changed(h)
     return {"cad_folder": str(root), "checked": _dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
             "n_rows": len(rows), "stale": live_stale, "governing_stale": gov,
             "current": [r["derived"] for r in rows if r["kind"] == "live" and r["state"] == "current"],
             "pinned": [r for r in rows if r["kind"] == "pinned"],
             "superseded": [r for r in rows if r["kind"] == "superseded"],
-            "pending_refusals": pend, "ok": not live_stale and not pend and not gov}
+            "pending_refusals": pend, "frozen_changed": frozen,
+            "ok": not live_stale and not pend and not gov and not [f for f in frozen if f["state"] == "changed"]}
+
+
+def frozen_changed(h: "_Hasher", frozen: dict | None = None) -> list[dict]:
+    """Frozen CAD files whose hash differs from the frozen one ("changed": red, counts in the exit code), or that are
+    not in this CAD folder ("missing": printed only; another folder, or a rename that cad_sync's inventory reports)."""
+    out = []
+    for rel, want in (FROZEN_CAD if frozen is None else frozen).items():
+        now = h.now(rel)
+        if not now["exists"]:
+            out.append({"cad": rel, "state": "missing", "frozen": want})
+        elif now["sha256"] != want:
+            out.append({"cad": rel, "state": "changed", "frozen": want, "now": now["sha256"], "now_mtime": now["mtime"]})
+    return out
 
 
 def _part_of(cad_rel: str) -> str:
@@ -308,6 +326,9 @@ def _print(rep: dict) -> None:
                 print(f"    read by: {', '.join(r['readers'][:6])}" + (" ..." if len(r["readers"]) > 6 else ""))
     else:
         print("\nNo live derived file is behind its CAD.")
+    for f in rep.get("frozen_changed", []):
+        print(f"\nFROZEN FILE {f['state'].upper()}: {f['cad']}" + (f" (saved {f['now_mtime']})" if f.get("now_mtime")
+              else "") + f"; frozen hash {f['frozen'][:12]}... A frozen part changes only with Gabriel's yes.")
     if rep.get("governing_stale"):
         print(f"\nGOVERNING ({len(rep['governing_stale'])}): a check that decides a margin reads geometry whose CAD "
               "source is not current (pinned or superseded does not excuse it):")

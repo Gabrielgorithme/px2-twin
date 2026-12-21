@@ -2366,6 +2366,9 @@
    "readers": [
     "px2_twin/sims/latch_contact (per-build specs)",
     "docs/sear_bush/*"
+   ],
+   "governing": [
+    "px2_twin/sims/latch_contact (latch, sear and trigger contact sims: break angle, travel, release)"
    ]
   },
   {
@@ -3672,7 +3675,8 @@
    "read_on": "2026-12-21T04:21",
    "readers": [
     "px2_twin/web/3d (p2_sized)",
-    "tools/fe display maps"
+    "tools/fe display maps",
+    "px2_twin/sims/latch_contact/cad_contact.py (TRIG-INSERT: the trigger and sear contact outlines of data/twin/builds/p2_pick_latch_spec.json)"
    ],
    "sources": [
     {
@@ -4743,6 +4747,9 @@
      "mtime": "2026-11-29 16:05",
      "basis": "hashed by the CAD-RESYNC-1220 cad_sync read (record 2026-12-21_resync1220)"
     }
+   ],
+   "governing": [
+    "px2_twin/sims/latch_contact (the sear-trigger contact outlines are cut from this export, TRIG-INSERT)"
    ]
   },
   {
