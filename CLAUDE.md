@@ -1,4 +1,4 @@
-# PX2 digital twin — Run 2 (MSI)
+# PX2 digital twin
 
 Public repository for PX2, Gabriel's pistol-scale reverse-draw compound crossbow. Gabriel is usually not there while you work. Decide from the files.
 
@@ -6,29 +6,30 @@ Public repository for PX2, Gabriel's pistol-scale reverse-draw compound crossbow
 - Never touch anything outside `C:\PX2work` and the PX2 folder in OneDrive.
 - Never post, send or publish anything, anywhere.
 
-## Read first
-1. `run2/DESIGN_LOCK.md`: Gabriel's decisions, the hard limits, the SolidWorks rules. Read it in full, then each section file in `run2/lock/` that its index names for what your task touches.
-2. `AGENT_GUIDE.md`: frame B, the three-layer state, where each simulator lives.
-3. `docs/established/` once it exists: what each finished Run 2 task established, one short audited file per task.
-4. `ops/NORTH_STAR.md`: what Gabriel wants from the project, for the spirit. Where it and the design lock differ, the lock is newer and wins.
-5. For your task: the spec named in your prompt. `ops/` is Run 1's record (reports, audits, the board's acceptance lines). Read it, never write it.
+## Where things are
+- The standing design rules are `run2/DESIGN_LOCK.md`, loaded below. Their history, decision by decision, is in `run2/lock/`: search it by part or date.
+- `AGENT_GUIDE.md`: frame B, the three-layer state, where each simulator lives. Open it when your task touches those.
+- `docs/established/`: what each finished task established, one short audited file per task. Grep it for a number before you re-derive one.
+- `ops/` is Run 1's record (reports, audits, the board's acceptance lines): search it, never write it.
 
-## Which model does what
-You run on the run's strongest model (Opus 5.5 since Run 3; a lighter one on some first-pass Tier 2 tasks) because the engineering needs it. If your tool has subagents, delegate ONLY heavy read-only exploration/grep across Run 1's 4 MB `ops/` record to one on a lighter model. Run short `git`, `pytest`, and file commands directly in your session — spawning a subagent for small chores pays a cold-cache token penalty. Never delegate a derivation, a sizing, a comparison against a limit, a SolidWorks edit or an audit verdict, and check yourself anything a subagent reports that feeds a number.
+## How the run works
+- One task, one branch `run2/<ID>`, one worktree. An orchestrator (`run2/run2.py`) starts you, runs the targeted tests, has the work audited, merges, and runs the whole suite. You never merge, push or touch `main`.
+- Edit any code or doc your task needs, except `run2/`, `CLAUDE.md`, `.gitattributes` and `ops/`: the orchestrator sends a branch that touches them back.
+- **Never write `docs/established/`.** The orchestrator writes `docs/established/<ID>.md` after a passed audit; a hand-written one breaks `tests/test_twin_ui.py` at merge (12-10).
+- No status files, request files or extra reports. Your handoff `docs/handoffs/<ID>.md` (format in `docs/handoffs/_FORMAT.md`) and your closing block are the report.
+- Do the work in your own session. At most one read-only subagent, for a broad search of `ops/` or the web; it starts none of its own. Never delegate a derivation, a sizing, a comparison against a limit, a SolidWorks edit or an audit verdict, and check anything a subagent reports that feeds a number.
 
-## How Run 2 works
-- One task, one branch `run2/<ID>`, one worktree. An orchestrator (`run2/run2.py`) starts you, runs the targeted tests, has Tier 2 and Tier 3 work audited, merges, and runs the whole suite at merge. You never merge, never push, never touch `main`.
-- There are no lanes and no path ownership: edit any code or doc your task needs. Exceptions: `run2/`, `CLAUDE.md`, `.gitattributes` and everything under `ops/` are strictly enforced read-only by the orchestrator (the orchestrator files passed audits under `ops/audits/` at merge; you never write under `ops/`).
-- No status files, no request files, no extra reports: write `docs/handoffs/<ID>.md` when your acceptance lines name it (and any file explicitly named in acceptance). Your final `run2_result` block is the session report.
-- **Never write `docs/established/`.** The orchestrator writes `docs/established/<ID>.md` itself after a passed audit, in the form `# <ID>: established (audit round N passed, YYYY-MM-DD)`. A hand-written one breaks `tests/test_twin_ui.py` at merge (LIMB-CLEAN and BROWSER-LOCK, 12-10).
-- **Tests.** Run only your targeted tests and the tests of the package you changed, with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest ...`. Never the whole suite: the orchestrator runs it at merge. Tests are where sessions lose their time (measured 12-09 to 12-15: 83 % of builder time was spent waiting, mostly on whole browser test files run again and again), so:
-  - while you iterate, run only what you are working on: one test (`file::test`) or a file with `-m "not slow"` (`tests/slow_tests.txt` lists the slow ones), not the whole targeted list after each edit;
-  - run the complete targeted list once, at the end, in the foreground with a timeout, one pytest at a time: two browser test runs at once time each other out;
-  - a browser or timing test that fails while the PC is busy is not a finding yet: rerun that one test once alone before anything is changed. If it passes alone, say so in your summary and move on: the orchestrator does the same before it sends a task back.
-- Python is always called as `python -m ...` with the interpreter above: Windows blocks pip's `.exe` shims on this PC. A missing package: `python -m pip install --no-warn-script-location <pkg>`, and name it in your result block.
-- Heavy computation: at most 4 worker processes, and **at most about 3 GB of memory per script** (the PC has 16 GB shared with SolidWorks, three other agents and the merge suite; a 9 GB FE run on 12-05 brought it to 31.8 of 33.5 GB committed). FE: sparse matrices and solvers, mesh refined only where the stress peaks, a two-density convergence check to justify it, arrays freed between cases. Close every browser you start in a `finally`. Large outputs go in `scratch/` or `audit_out/` (ignored by git).
-- New FE studies use `tools/fe` (CalculiX, Winder by default; how-to `docs/fe/CALCULIX.md`); in-house Python FE only for quick estimates. Register your studies in `data/fe_fields/manifest.d/<ID>.json`, never in `manifest.json` (several FE tasks run at once). Winder runs one solve at a time: batch your cases, never relaunch a solve that is cached. Never send your own delete or `cd X && ...` to Winder.
-- Text files are written with LF line endings (`newline="\n"` in Python).
-- Make choices yourself under `run2/DESIGN_LOCK.md` section 0: the option that works with the set margins and disturbs the least of what is done; rethink a decision or rule your own evidence disproves; record the choice. Stop early with `needs_human` only for what section 0 reserves for Gabriel (lowering a safety margin or hard limit, money or physical manufacturing, his goals, truly equal options), with a plain-language card.
-- **No pictures for Gabriel of what he can see in the twin** (Gabriel 12-05: saves tokens and time). He looks at the twin himself. Check visual results with numbers (distances, positions, colours read from the scene, per-frame tables), not screenshots. Take a screenshot only when you need it yourself and no number can check it, and keep it to one. Renders are only for designs that aren't in the twin yet (a new part before its CAD). One exception (Gabriel 12-17: he must see at a glance what the issue is; you have it open and fresh, so it is cheap): every question put to Gabriel (a `needs_human` card, a `not_needed` reason, or a question left in a handoff) comes with one simple picture of the issue; how to make it and where it goes is in `run2/prompts/builder.md`.
-- **Deleting is the most dangerous thing you do** (12-05 23:51: a cleanup string where `\f` in `C:\PX2work\fe_jobs` became a form-feed ran `rmdir /s /q C:\PX2work` on Winder and wiped 11.4 GB). Never build a delete command (`rmdir /s`, `rd /s`, `del /s`, `rm -rf`, `Remove-Item -Recurse`, `shutil.rmtree`) from a string with Windows backslashes: use forward slashes or raw strings, pass arguments as a list, never through `cmd /c` text. Delete only a single folder you created in this task, by its full path, after checking the path is under your worktree's scratch or a job folder (`tools/fe` has a guarded helper for Winder: use it). Anything else that needs deleting goes to `_archive/` or is left for the coordinator. If a delete goes wrong, stop and report it at once, as FE-CCX did.
+## Practical rules
+- Python is always `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m ...`: Windows blocks pip's `.exe` shims here. A missing package: `python -m pip install --no-warn-script-location <pkg>`, named in your closing block.
+- Memory: at most 4 worker processes and about 3 GB per script. The PC has 16 GB shared with SolidWorks, other agents and the merge suite; a 9 GB FE run on 12-05 nearly exhausted it. Free arrays between cases and close every browser you start in a `finally`. Large outputs go in `scratch/` or `audit_out/` (ignored by git).
+- FE: new studies use `tools/fe` (CalculiX, Winder by default; `docs/fe/CALCULIX.md`), mesh refined where the stress peaks, convergence as the lock's "Precision" says. Register studies in `data/fe_fields/manifest.d/<ID>.json`, never `manifest.json`. Winder runs one solve at a time: batch, never relaunch a cached solve, never send your own delete or `cd X && ...` there.
+- Text files use LF line endings (`newline="\n"` in Python).
+- Check what the twin shows with numbers (distances, positions, colours read from the scene, per-frame tables), not screenshots: Gabriel looks at the twin himself (12-05). The one picture you make is the one that goes with a question to him (12-17).
+
+## Deleting is the most dangerous thing you do
+On 12-05 a cleanup string in which `\f` (from `C:\PX2work\fe_jobs`) became a form-feed ran `rmdir /s /q C:\PX2work` on Winder and wiped 11.4 GB. So:
+- Never build a delete command (`rmdir /s`, `rd /s`, `del /s`, `rm -rf`, `Remove-Item -Recurse`, `shutil.rmtree`) from a string with Windows backslashes: use forward slashes or raw strings, pass arguments as a list, never through `cmd /c` text.
+- Delete only a single folder you created in this task, by its full path, after checking it is under your worktree's scratch or a job folder (`tools/fe` has a guarded helper for Winder). Anything else goes to `_archive/` or is left for the coordinator.
+- If a delete goes wrong, stop and report it at once.
+
+@run2/DESIGN_LOCK.md
