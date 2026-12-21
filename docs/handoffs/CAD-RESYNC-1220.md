@@ -30,7 +30,8 @@
   455 (0.364 of the 369.8 fatigue limit). The registered field (12-17 plate) gave 135.78, and the 12-20 plate 122.51. The
   peak is the same singular groove-edge corner, 200 mm from the slot, where the value follows the mesh. The slot edge
   (HSS flat stop, 408 N) is SLOT-TBONE's converged T-bone solve on the same saved plate: 85.7 MPa average bearing,
-  u 0.23. A second density (h 0.16) of it was queued on Winder.
+  u 0.23. Its second density (h 0.16, solved this session) gives the same average bearing to 0.1 %; only the
+  singular corner peak moves (+18 / +38 %), which is reported and not rated.
 - **Not done yet (next session):** the moving-field station cache for the new plate. It needs ~4 GB in core and the PC
   had 5.5 GB available, so I did not start it (Decision 4). After it come re-registering the field, removing the
   TEMPORARY flags this task owns, and re-recording the pinned test values those flags affect. See `## Next steps`.
@@ -157,7 +158,7 @@ example "Sear" brings in SearRoller and SearRollerAxle). Those copy this read's 
 |---|---|---|---|
 | MidPlateV2 + mirror, MID-BR pick (FE-PLATES-1219's case, station study) | registered 135.78 (`37470a4b`, 12-17 plate); 122.51 (`f6565c52`, 12-20) -> **134.77** (`f0ecc4a2415d80c9`, 12-21 T-bone plate, 207 259 nodes) | 0.298 -> **0.296** of 455; 0.367 -> **0.364** of 369.8 | same groove-edge singular corner (2.33, 6.20, 10.73), 112.4 / 115.9 / 134.8 over three passes, +14.0 % h 0.205 -> 0.103: not converged; the value follows the mesh, as on 12-17 (+19.6 %) and 12-20 (+10.1 %); 200 mm from the slot |
 | same study, unmasked spot outside peak_in (auditor's FE-PLATES-1219 note) | 199.15 (12-20) -> **196.7** at (-180.24, 6.64, 15.00) | 0.53 of 369.8 | 4.35 mm from the held rear hole: a support-region value; unchanged by the slot (25 mm away) |
-| slot edge, HSS flat bearing at the 408 N shot (HSS-FATIGUE's model, SLOT-TBONE's T-bone solve on this saved plate) | old dog-bone slot 319 (s408_h080) -> T-bone **85.7 / 53.9** average bearing on the end flat (minus / plus), peak reported not rated (lock 12-20 ~17:50) | **0.23 / 0.15** of 369.8 | h 0.08 key ccb57ab8263f3536; second density h 0.16 key 0981800124870bf3 (this task, see below) |
+| slot edge, HSS flat bearing at the 408 N shot (HSS-FATIGUE's model, SLOT-TBONE's T-bone solve on this saved plate) | old dog-bone slot 319 (s408_h080) -> T-bone **85.7 / 53.9** average bearing on the end flat (minus / plus), peak reported not rated (lock 12-20 ~17:50) | **0.23 / 0.15** of 369.8 | h 0.16 (0981800124870bf3, this task) -> h 0.08 (ccb57ab8263f3536): wall forces 307.4 / 193.4 N both, average bearing end 85.7 / 53.9 both (0.0 %), back 97.9 -> 98.0 / 60.4 (+0.1 / 0.0 %): **converged**. Corner peak vM 1037.6 -> 1433.2 / 1087.7 -> 1286.7 (singular, not rated) |
 | slot edge at 600 N (static) | T-bone **113.0 / 70.9** | **0.246 / 0.154** of 460 | SLOT-TBONE tb600_h080 ad97c181cbbb4637 |
 
 No u rose. The largest is 0.53 at a support spot, so nothing is near 0.85 (no sensitivity pass needed, rule 2).
@@ -173,13 +174,10 @@ FE-PLATES-1219's list, unchanged, all tied to the MidPlateV2 field `37470a4b`:
 They cannot be removed before the field is re-registered on `f0ecc4a2`, which needs the station cache.
 
 ## Next steps
-1. **Slot density pair**: `python docs/fe/resync1220/solve.py tb408_h160` (Winder, checkpointed; it was queued when this
-   session ended, so re-asking collects it without a second solve). Post-process the sides with HSS-FATIGUE's
-   `slot_fe.side_post(fe.load(key), "408")` and compare with tb408_h080 (85.7 / 53.9 MPa average bearing).
-2. **Station cache v7** (in-house PARDISO, ~4 GB RSS, about 26 min; run it alone with ≥ 8 GB available):
+1. **Station cache v7** (in-house PARDISO, ~4 GB RSS, about 26 min; run it alone with ≥ 8 GB available):
    `python docs/fe/resync1220/stations_midplate1221.py`. It writes `moving_midplate_v7` from the study `f0ecc4a2415d80c9`
    and stops unless its reference reproduces CalculiX within 2 %.
-3. **Re-register** FE-MOVE.json's SliderBody_MidPlateV2#1 entry, following FE-PLATES-1219's `register1220.py` `move3()`
+2. **Re-register** FE-MOVE.json's SliderBody_MidPlateV2#1 entry, following FE-PLATES-1219's `register1220.py` `move3()`
    pattern:
    - set `fe_key` f0ecc4a2415d80c9 and `station_cache` moving_midplate_v7;
    - check the moving field with FE-PLATES' `cycle1220.py` pattern;
@@ -188,7 +186,7 @@ They cannot be removed before the field is re-registered on `f0ecc4a2`, which ne
      FE-PLATES-1219.json) and set FE-PLATES-1219.json's status line to final.
    Then `python -m tools.fe export-all --mesh-set px2_2026-12-21` (the pair is re-exported) and
    `python -m tools.fe.mesh_edges`.
-4. **Remove the flag forms** in the list above, putting back the assertions TWIN-MESH-1220 replaced (`git show 428e8c2c`):
+3. **Remove the flag forms** in the list above, putting back the assertions TWIN-MESH-1220 replaced (`git show 428e8c2c`):
    - `test_fe_dmesh`: `assert chk["max_corner_to_twin_mm"] <= 0.1` again;
    - `test_view_mesh`: position asserted for the pair;
    - `tools/fe/twin.py` `want_dmesh`: back to `not allow_cad_mismatch` if no other entry uses regions
@@ -196,13 +194,13 @@ They cannot be removed before the field is re-registered on `f0ecc4a2`, which ne
    Pinned values to re-record under run2/lock/5_test_edits.md ("Yes, if shown", quote it in the commit, old -> new
    here): `tests/test_fe_move.py` 135.78 / 135.78 / 0.2984; `tests/test_fe_dmesh.py` key 37470a4b, n_full / n_lite
    counts 61450 / 15343 / 122952 / 30738, `SOLVED_ON`; `tests/test_fe_export.py` station_cache v6 -> v7.
-5. **Sear field** (SEAR-EDGE's note): re-register FE-TRIG.json's Sear#1 to `docs/fe/sear_edge/latched.py` stage C
+4. **Sear field** (SEAR-EDGE's note): re-register FE-TRIG.json's Sear#1 to `docs/fe/sear_edge/latched.py` stage C
    (79b21b56fb5a4a75), drop the 22 `not_converged` spheres, and re-export.
-6. **Coordinator notes in the spec**:
+5. **Coordinator notes in the spec**:
    - TWIN-SEAR's block inputs: W and I2 from the saved StopBlock98A, then `docs/twin/TWIN-SEAR-1219/sear_inputs.py`;
    - the coil-to-trigger sweep re-measured on this read (SEAR-MARGIN 0.172 mm against the 0.2 rule).
    The swivel rule for 12-21 needs `swivel_clearance.py --url` on a running server.
-7. Then: `cad_stale` (only the reference row, until the accepts), the inventory again, and the targeted tests.
+6. Then: `cad_stale` (only the reference row, until the accepts), the inventory again, and the targeted tests.
 
 Re-use: record `data/cad_sync/pending/2026-12-21_resync1220.json`; STEP copies in `scratch/cr/steps/` (worktree
 scratch; `docs/cad/CAD-RESYNC-1220/sw_export.py` remakes them read-only); solve keys f0ecc4a2415d80c9 (station),
@@ -238,3 +236,11 @@ scratch; `docs/cad/CAD-RESYNC-1220/sw_export.py` remakes them read-only); solve 
    0.0012 % in volume. The CAD-11 re-read is a dated comparison whose features GAB-CAM-EDIT did not touch.
 8. **hw_geom keeps the superseded paths named in a comment.** `tests/test_cad_stale.py` asserts that hw_geom names the
    CAD-STALE files. The comment says what supersedes what, and no test was edited.
+9. **Two pinned tests moved to the 12-21 set (housekeeping).** `tests/test_fe_export.py` `FINAL` and
+   `tests/test_fe_pick.py`'s p2_sized `mesh_set` pinned px2_2026-12-20, the set p2_sized pointed to before this task.
+   The acceptance asks to repoint p2_sized, so both now read px2_2026-12-21 (old -> new: px2_2026-12-20 ->
+   px2_2026-12-21), as TWIN-MESH-1220 did for 12-20. The coordinator README allows "housekeeping test edits that don't
+   change the safety or intent of the project (12-12)". No threshold or tolerance changed.
+10. **Slot density pair on the average bearing, not on the peak.** The lock (12-20 ~17:50) rates the slot edge on the
+   average bearing over the flat and reports the corner peak only. The average is converged to 0.1 %; the peak is a
+   re-entrant contact-edge singularity that grows as h falls, as in HSS-FATIGUE's s600 pair.

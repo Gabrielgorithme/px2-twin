@@ -23,6 +23,28 @@
     "peak_in blind spot on body 0: unmasked interior peak 196.7 MPa at (-180.24, 6.64, 15.00) mm (dist clamp 4.35 mm, contact n/a) EXCEEDS peak_in 134.8 MPa \u2014 check peak_in selector bounds"
    ],
    "updated_at": "2026-12-21T04:19:52"
+  },
+  "tb408_h160": {
+   "slot": "tb408_h160",
+   "key": "0981800124870bf3",
+   "name": "hssfat_slot_eb250tb_h160_secant200_408",
+   "where": "winder",
+   "peak_vm": 1861.437137865727,
+   "peak_at": [
+    -206.27166748046875,
+    -5.820189665980495,
+    13.611526489257812
+   ],
+   "u": 5.033632065618515,
+   "allowable": 369.8,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 1.0742573654909157e-13,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 2440.3 MPa at (-206.27, 7.40, 13.61) mm (dist clamp 7.61 mm, contact 0.00 mm) EXCEEDS peak_in 1861.4 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-21T04:43:59"
   }
  }
 }

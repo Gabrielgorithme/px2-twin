@@ -72,6 +72,121 @@
     "resolved_12_20_fe_key": "f6565c5271d598c8",
     "peak_12_20_MPa": 122.51
    }
+  },
+  "tb408_h160": {
+   "name": "hssfat_slot_eb250tb_h160_secant200_408",
+   "key": "0981800124870bf3",
+   "n_nodes": 154062,
+   "peak_vm_MPa": 1861.44,
+   "peak_at_B": [
+    -206.272,
+    -5.82,
+    13.612
+   ],
+   "u": 5.0336,
+   "allowable_MPa": 369.8,
+   "converged": null,
+   "change_pct": null,
+   "convergence": "not checked (converge=False): one mesh only",
+   "peaks_by_pass": [
+    {
+     "vm": 1861.437137865727,
+     "at": [
+      -206.27166748046875,
+      -5.820189665980495,
+      13.611526489257812
+     ],
+     "nodes": 154062
+    }
+   ],
+   "not_converged": null,
+   "unmasked_peak": {
+    "node": 7,
+    "at": [
+     -206.27166748046875,
+     7.400000095367432,
+     13.611526489257812
+    ],
+    "vm": 2440.2682959937806,
+    "u": 6.598886684677611,
+    "body": 0,
+    "in_peak_in": false,
+    "dist_to_clamp_mm": 7.612185954061071,
+    "dist_to_contact_mm": 0.0,
+    "exceeds_peak_in": true
+   },
+   "equilibrium_ok": null,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 2440.3 MPa at (-206.27, 7.40, 13.61) mm (dist clamp 7.61 mm, contact 0.00 mm) EXCEEDS peak_in 1861.4 MPa \u2014 check peak_in selector bounds"
+   ],
+   "old": {
+    "pair": "tb408_h080 ccb57ab8263f3536 (SLOT-TBONE)"
+   },
+   "density_pair_vs_h080": {
+    "plus": {
+     "h160": {
+      "vm_MPa": 1087.7,
+      "wall_force_N": {
+       "end": 193.4,
+       "back": 269.6
+      },
+      "avg_nominal_MPa": {
+       "end": 53.9,
+       "back": 60.4
+      },
+      "u_avg_end": 0.146
+     },
+     "h080": {
+      "vm_MPa": 1286.7,
+      "wall_force_N": {
+       "end": 193.4,
+       "back": 269.4
+      },
+      "avg_nominal_MPa": {
+       "end": 53.9,
+       "back": 60.4
+      },
+      "u_avg_end": 0.146
+     },
+     "change_h160_to_h080_pct": {
+      "end": 0.0,
+      "back": 0.0
+     },
+     "vm_change_pct": 18.3
+    },
+    "minus": {
+     "h160": {
+      "vm_MPa": 1037.6,
+      "wall_force_N": {
+       "end": 307.4,
+       "back": 437.1
+      },
+      "avg_nominal_MPa": {
+       "end": 85.7,
+       "back": 97.9
+      },
+      "u_avg_end": 0.232
+     },
+     "h080": {
+      "vm_MPa": 1433.2,
+      "wall_force_N": {
+       "end": 307.4,
+       "back": 437.3
+      },
+      "avg_nominal_MPa": {
+       "end": 85.7,
+       "back": 98.0
+      },
+      "u_avg_end": 0.232
+     },
+     "change_h160_to_h080_pct": {
+      "end": 0.0,
+      "back": 0.1
+     },
+     "vm_change_pct": 38.1
+    }
+   },
+   "_labels": "simulated (CalculiX); average bearing = wall force from the reactions / nominal flat area (slot_table.py method)"
   }
  }
 }
