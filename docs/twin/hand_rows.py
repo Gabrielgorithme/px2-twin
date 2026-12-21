@@ -4,7 +4,7 @@ Parts: midarm (PlateMidarmV2 pair), lever crank (PlateArm pair, crank pin, pivot
 flanks, lever pivot bores), trigger pivot pins. Closed-form rows: stress = k * |load| ** n with n = 1. Every dimension
 is read from a CAD snapshot under data/cad_snapshots by file and key (``snap``); scans of the CAD outlines (midarm and
 lever sections) are recomputed here from the snapshot's own outline data. Allowables: AS-SIZE's material table
-(docs/as_size/hand_checks.py SY: 6061-T6 276, 7075-T6 503, CAD alloy steel 620.4, ISO 8734 dowel 1300, shear
+(docs/as_size/hand_checks.py SY: 6061-T6 276, CAD alloy steel 620.4, ISO 8734 dowel 1300, shear
 0.577 Sy) and the handoffs named per row. Loads: the twin's picked build (px2_twin.twin.build.run_build('p2_pick'),
 carriage_statics and latch_contact, E 35, simulated) for the cases table only; k does not depend on them except the
 lever pivot reaction ratio (from carriage_statics, stated per row).
@@ -32,6 +32,8 @@ ROOT = next(p for p in HERE.parents if (p / "pyproject.toml").exists())
 SNAP = ROOT / "data" / "cad_snapshots"
 OUT = HERE / "hand_rows.json"
 EFFORT = ROOT / "px2_twin" / "effort" / "rows_hand.json"
+sys.path.insert(0, str(ROOT))
+from px2_twin.core.allowables import SY_7075_MPA  # noqa: E402
 
 TZE = "2026-11-30_trigger_zone_envelope.json"
 CAD03 = "2026-12-01_CAD-03_edits.json"
@@ -50,7 +52,8 @@ def _sy() -> dict:
     sys.path.insert(0, str(ROOT / "docs" / "as_size"))
     try:
         import hand_checks  # noqa: PLC0415  (AS-SIZE's material table, not typed twice)
-        return dict(hand_checks.SY)
+        # 7075-T6: the build's one value (px2_twin/core/allowables.py, Gabriel 12-21), not AS-SIZE's typical 503
+        return {**hand_checks.SY, "7075-T6": SY_7075_MPA}
     finally:
         sys.path.remove(str(ROOT / "docs" / "as_size"))
 
@@ -353,7 +356,7 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
     k depends on (stored in hand_rows.json, so k can be re-derived without running the build)."""
     R = []
     geo = {}
-    s7075, s6061, salloy, sdowel = SY["7075-T6"], SY["6061-T6"], SY["alloy steel (CAD library)"], SY["dowel ISO 8734 (hardened)"]
+    s7075, salloy, sdowel = SY["7075-T6"], SY["alloy steel (CAD library)"], SY["dowel ISO 8734 (hardened)"]
 
     # ---------------- midarm (7075-T6), load midarm_N = C shared by the two plates
     tze = _snap(TZE)
@@ -386,7 +389,7 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
                     note=f"plate {wname}, station {w['s']:.2f} mm from the crank pin along the pin line: A {w['A']:.2f} mm2, "
                          f"e {w['e']:.3f} mm, I {w['I']:.1f} mm4, c {w['c']:.3f} mm; y-slab outlines minus every through "
                          "hole of the side faces; stations R3.5 (crank eye, CAD-03) to L - 4.75 (rear eye, CAD-C)")],
-        allowable=s7075, allowable_basis="7075-T6 yield (AS-SIZE material table, assumed)", material="7075-T6",
+        allowable=s7075, allowable_basis="7075-T6 yield 460 MPa (px2_twin/core/allowables.py, assumed)", material="7075-T6",
         tag="hand (assumed model) on simulated loads",
         note="Curvature of the link (curved-beam inner-fibre factor) not included; the lobe sections are deep, the "
              "correction is small at e/depth < 1 (assumed)."))
@@ -402,7 +405,7 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
         load="midarm_N", n=1.0, k=(1.0 / n_pl) * COS_PEAK / (d_rear * t_thin),
         inputs=[split, inp("d pin", d_rear, "mm", s_drear, note="5x33 dowel in line-to-line Ø5.0 carriage plate bores (CAD-C)"),
                 inp("t thin zone", t_thin, "mm", s_ythin, expr="a - b", srcs=[s_ythin, s_ylo])],
-        allowable=s7075, allowable_basis="7075-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+        allowable=s7075, allowable_basis="7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
         material="7075-T6", tag="hand (assumed model) on simulated loads", note=""))
     a_net = (w_rear + far_lig) * t_thin
     R.append(dict(
@@ -416,7 +419,7 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
                          f"({s_bold['key']}); the far side outline (6.2 from the centre) lies outside the R4.75 disc "
                          "CAD-C added, so it is unchanged (derived)"),
                 inp("t thin zone", t_thin, "mm", s_ythin, expr="a - b", srcs=[s_ythin, s_ylo])],
-        allowable=s7075, allowable_basis="7075-T6 yield (AS-SIZE material table, assumed)", material="7075-T6",
+        allowable=s7075, allowable_basis="7075-T6 yield 460 MPa (px2_twin/core/allowables.py, assumed)", material="7075-T6",
         tag="hand (assumed model) on simulated loads",
         note="Mean net-section stress; the elastic peak at the bore edge is about 2-3x (lug Kt), relevant to fatigue."))
     R.append(dict(
@@ -425,7 +428,7 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
         formula="tau = C / n / (2 a t)", load="midarm_N", n=1.0, k=(1.0 / n_pl) / (2 * w_rear * t_thin),
         inputs=[split, inp("a end wall (least wall)", w_rear, "mm", s_wrear),
                 inp("t thin zone", t_thin, "mm", s_ythin, expr="a - b", srcs=[s_ythin, s_ylo])],
-        allowable=round(SHEAR * s7075, 3), allowable_basis="7075-T6 shear yield 0.577 x 503 (AS-SIZE, assumed)",
+        allowable=round(SHEAR * s7075, 3), allowable_basis="7075-T6 shear yield 0.577 x 460 (px2_twin/core/allowables.py, assumed)",
         material="7075-T6", tag="hand (assumed model) on simulated loads", note=""))
 
     d_crank, s_dcrank = snap(DOW, "pins", "A. Arm-1/3x27 Dowel-1", "pin_d_mm")
@@ -437,14 +440,14 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
         load="midarm_N", n=1.0, k=(1.0 / n_pl) * COS_PEAK / (d_crank * t_full),
         inputs=[split, inp("d crank pin", d_crank, "mm", s_dcrank),
                 inp("t full", t_full, "mm", s_yhi, expr="a - b", srcs=[s_yhi, s_ylo])],
-        allowable=s7075, allowable_basis="7075-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+        allowable=s7075, allowable_basis="7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
         material="7075-T6", tag="hand (assumed model) on simulated loads", note=""))
     R.append(dict(
         id="midarm_crank_eye_net", part="midarm", contract_parts=["midarm"], cad_products=["^PlateMidarmV2(_M)?$"],
         check="midarm crank eye: net section through the Ø3.1 bore normal to the pin line, mean",
         formula="sigma = C / n / A_net", load="midarm_N", n=1.0, k=(1.0 / n_pl) / a_crank_net,
         inputs=[split, inp("A_net", a_crank_net, "mm2", s_acn)],
-        allowable=s7075, allowable_basis="7075-T6 yield (AS-SIZE material table, assumed)", material="7075-T6",
+        allowable=s7075, allowable_basis="7075-T6 yield 460 MPa (px2_twin/core/allowables.py, assumed)", material="7075-T6",
         tag="hand (assumed model) on simulated loads", note="Mean net-section stress (lug Kt not applied)."))
     R.append(dict(
         id="midarm_crank_eye_shear_out", part="midarm", contract_parts=["midarm"], cad_products=["^PlateMidarmV2(_M)?$"],
@@ -452,7 +455,7 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
         formula="tau = C / n / (2 a t)", load="midarm_N", n=1.0, k=(1.0 / n_pl) / (2 * lig_crank * t_full),
         inputs=[split, inp("a ligament", lig_crank, "mm", s_ligc),
                 inp("t full", t_full, "mm", s_yhi, expr="a - b", srcs=[s_yhi, s_ylo])],
-        allowable=round(SHEAR * s7075, 3), allowable_basis="7075-T6 shear yield 0.577 x 503 (AS-SIZE, assumed)",
+        allowable=round(SHEAR * s7075, 3), allowable_basis="7075-T6 shear yield 0.577 x 460 (px2_twin/core/allowables.py, assumed)",
         material="7075-T6", tag="hand (assumed model) on simulated loads", note=""))
 
     # ---------------- crank pin (3x27 dowel): simply supported in the lever plates, midarm load over the midarm width
@@ -481,7 +484,7 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
             note=(f"Governs: {DOWEL_LOCK}." if rid.endswith("_dowel") else
                   f"Reference row (inactive, TWIN-CHK): the CAD's library steel, superseded by {DOWEL_LOCK}.")))
 
-    # ---------------- lever (PlateArm pair, 6061-T6)
+    # ---------------- lever (PlateArm pair, 7075-T6 since PLATE-FIX)
     ls = lever_scan()
     g = ls["geom"]
     geo["lever_scan"] = dict(worst={k: round(v, 4) for k, v in ls["worst"].items()},
@@ -503,7 +506,7 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
                          f"c {w['c']:.3f}; two layers: face y {g['t_thick'] + 7.5} outline minus holes x {g['t_thick']} "
                          f"thick (faces {g['i_thick']}, {g['i_outer']}) and the web outside it x {g['t_web']:.1f}"),
                 inp("grip point", g["G"], "mm", s_grip, note=f"radius {g['Rg']:.3f} from the lever pivot")],
-        allowable=s6061, allowable_basis="6061-T6 yield (AS-SIZE material table, assumed)", material="6061-T6",
+        allowable=s7075, allowable_basis="7075-T6 yield 460 MPa (px2_twin/core/allowables.py, assumed)", material="7075-T6",
         tag="hand (assumed model) on simulated loads",
         note="Inboard of the crank pin the midarm's axial component adds C / (2 A) (row lever_inboard_axial)."))
     a_in = ls["least_area_inboard"]["A"]
@@ -513,7 +516,7 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
         formula="sigma = C / 2 / A_min", load="midarm_N", n=1.0, k=0.5 / a_in,
         inputs=[inp("A_min inboard", round(a_in, 4), "mm2", src_scan, label="from CAD (scan)",
                     note=f"at {ls['least_area_inboard']['s']:.1f} mm from the pivot")],
-        allowable=s6061, allowable_basis="6061-T6 yield (AS-SIZE material table, assumed)", material="6061-T6",
+        allowable=s7075, allowable_basis="7075-T6 yield 460 MPa (px2_twin/core/allowables.py, assumed)", material="7075-T6",
         tag="hand (assumed bound) on simulated loads", note="Adds to lever_arm_bending at the crank-pin section."))
     t_src = [{"file": f"data/cad_snapshots/{TZE}",
               "key": ["lever_plates_bonus", "parts", 0, "side_faces_B", i, "level_mm"]} for i in (g["i_outer"], g["i_thick"])]
@@ -524,8 +527,8 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
         inputs=[inp("d crank pin", d_crank, "mm", s_dcrank),
                 inp("t", g["t_thick"], "mm", t_src[0], expr="a - b", srcs=t_src,
                     note="faces y 7.5 and 14.5 both carry the Ø3.0 crank bore")],
-        allowable=s6061, allowable_basis="6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
-        material="6061-T6", tag="hand (assumed model) on simulated loads", note=""))
+        allowable=s7075, allowable_basis="7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
+        material="7075-T6", tag="hand (assumed model) on simulated loads", note=""))
 
     d_piv, s_dpiv = snap(DOW, "pins", "A. Arm-1/3x33 Dowel-1", "pin_d_mm")
     boss_lo, s_blo = snap(TZE, "lever_plates_bonus", "parts", 0, "y_slabs", 1, "y0")  # 12.6
@@ -542,8 +545,8 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
         k=rho["rho"] * 0.5 * COS_PEAK / (d_piv * t_boss),
         inputs=[rho_in, inp("d pivot pin", d_piv, "mm", s_dpiv),
                 inp("t boss", t_boss, "mm", s_bhi, expr="a - b", srcs=[s_bhi, s_blo])],
-        allowable=s6061, allowable_basis="6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
-        material="6061-T6", tag="hand (assumed model) on simulated loads", note=""))
+        allowable=s7075, allowable_basis="7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
+        material="7075-T6", tag="hand (assumed model) on simulated loads", note=""))
     out_y, s_outy = snap(TZE, "neighbours", 2, "y_range_B")  # SliderBody_OutPlateV2-1
     assert _snap(TZE)["neighbours"][2]["name"].startswith("SliderBody_OutPlateV2")
     t_out = out_y[1] - out_y[0]
@@ -576,11 +579,11 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
         inputs=[rho_in, inp("d pivot pin", d_piv, "mm", s_dpiv),
                 inp("t_out", t_out, "mm", at(s_outy, 1), expr="a - b", srcs=[at(s_outy, 1), at(s_outy, 0)],
                     note="SliderBody_OutPlateV2-1")],
-        allowable=s6061, allowable_basis="6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
-        material="6061-T6", tag="hand (assumed bound) on simulated loads",
+        allowable=s7075, allowable_basis="7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
+        material="7075-T6", tag="hand (assumed bound) on simulated loads",
         note="Upper bound: the inner plates (MidPlate2, MidPlateV2) share the load in reality."))
 
-    # ---------------- slotted body plates: slot flank bearing of the W300 sliders on the 6061 flanks
+    # ---------------- slotted body plates: slot flank bearing of the W300 sliders on the 7075 flanks
     flat, s_flat = snap(ASB2, "sliders", "stadium", "flat_length_mm")
     flat_txt, s_flatr = snap(CADC, "sliders_W300", "4.3x0 Oblong Slider")
     flat_r = float(re.search(r"flat ([0-9.]+)", flat_txt).group(1))
@@ -598,14 +601,14 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
         R.append(dict(
             id=rid, part="slotted_body_plates", contract_parts=[],
             cad_products=["^(Mirror)?SliderBody_(MidPlateV2|OutPlateV2)$"],
-            check=f"{nm} pin slot flanks (6061): W300 slider flat bearing on the four slotted plates, K uneven",
+            check=f"{nm} pin slot flanks (7075): W300 slider flat bearing on the four slotted plates, K uneven",
             formula="p = K |N| / (2 flat (t_out + t_mid))", load=load, n=1.0, k=K / (2 * fl * (t_out + t_mid)),
             inputs=[k_unev, fl_in,
                     inp("t_out", t_out, "mm", at(s_outy, 1), expr="a - b", srcs=[at(s_outy, 1), at(s_outy, 0)]),
                     inp("t_mid", t_mid, "mm", at(s_midy, 1), expr="a - b", srcs=[at(s_midy, 1), at(s_midy, 0)],
                         note="SliderBody_MidPlateV2-1")],
-            allowable=s6061, allowable_basis="6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
-            material="6061-T6", tag="hand (assumed model) on simulated loads",
+            allowable=s7075, allowable_basis="7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
+            material="7075-T6", tag="hand (assumed model) on simulated loads",
             note="Same contact pressure as carriage_statics p1 / p2 (the slider side is the carriage_flank row)."))
 
     # ---------------- trigger pivot pins (CAD-D4: Ø3 x 24, through-hardened h6, bonded in H7 plates)
@@ -655,8 +658,9 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
             note="Scaled by the string force on the nut. Fatigue limit 700 MPa pulsating at the real load (TRIG-HW)."
                  + extra))
     for rid, key, fkey, wid, w_in, allow, basis, mat in (
-            ("trigger_sear_bore_bearing", "sear_pin", "sear_N", w_sear_plate, w_plate_in, 655.0,
-             "4140 Q&T yield >= 655 (CAD-D decision 3, assumed)", "4140 (42CrMo4) Q&T"),
+            ("trigger_sear_bore_bearing", "sear_pin", "sear_N", w_sear_plate, w_plate_in, s7075,
+             "7075-T6 yield 460 MPa as the bearing allowable (the sear is all 7075 since Gabriel 12-17; "
+             "px2_twin/core/allowables.py, assumed)", "7075-T6"),
             ("trigger_halves_bore_bearing", "trigger_pin", "trigger_N", 2 * w_trig_half, w_trig_in, 250.0,
              "7075 bearing allowable 250 (TRIG-FIX, DESIGN_LOCK 3)", "7075-T6")):
         F, best = max(((float(k[:-1]), c) for k, c in hw.items()), key=lambda fc: fc[1]["forces_N"][fkey] / fc[0])
@@ -678,12 +682,16 @@ def rows(K_uneven: float, rho: dict) -> tuple[list[dict], dict]:
 
 def main(recorded: bool = False) -> dict:
     """recorded (E37-SWITCH): keep the rows, geometry and E 35 load cases already in hand_rows.json and recompute only
-    the cases from them (no build re-run), so a change of the scaled design case moves nothing else."""
+    the cases from them (no build re-run), so a change of the scaled design case moves nothing else. The judgement text
+    (check, allowable, its basis, material) is taken from rows() below, so an allowable change comes through."""
     if recorded:
         rec = json.loads(OUT.read_text(encoding="utf-8"))
         loads = {"K_uneven": rec["K_uneven"], "source": rec["load_source"], "cases": rec["load_cases"]}
         rho, geo = rec["lever_pivot_ratio"], rec["geometry"]
         R = [dict(r) for r in rec["rows"]]  # key order kept; cases and worst_case are recomputed below
+        now = {r["id"]: r for r in rows(rec["K_uneven"], rho)[0]}
+        for r in R:
+            r.update({k: now[r["id"]][k] for k in ("check", "allowable", "allowable_basis", "material")})
     else:
         loads = build_loads()
         rho = pivot_ratio(loads["points"], lever_geometry())

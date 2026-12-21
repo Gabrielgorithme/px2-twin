@@ -2,17 +2,21 @@
 
 Scaling as E37-SWITCH F1 / BOLT-190 (docs/bolt/bolt_190/rows.json cam_h1): the shot FE is at FE-1212's basis
 (p2_sized E35 old tip, Ts 1404.0 N) and is scaled linearly on Ts to today's E37 + as-built tip shots: 154 gr Ts 1590.8 N,
-190 gr Ts 1404.3 N (twin shot_dynamics, simulated). Allowed peak 358.9 MPa at 25 000 cycles (project 7075 Goodman,
-0 -> max, assumed S-N). Factor = allowed / scaled peak (von Mises used as smax, as F1). Dry fire: linear elastic peak at
-DRY-LOADS b E35 against Sy 503 (above yield a linear peak overstates the real stress; it says "yields", not by how much).
+190 gr Ts 1404.3 N (twin shot_dynamics, simulated). Allowed peak 338 MPa at 25 000 cycles (ALLOWABLE-7075, was
+358.9; 0 -> max, assumed S-N). Factor = allowed / scaled peak (von Mises used as smax, as F1). Dry fire: linear elastic peak at
+DRY-LOADS b E35 against Sy 460 (above yield a linear peak overstates the real stress; it says "yields", not by how much).
 
   python docs/cam_h1_oval/factors.py    -> docs/cam_h1_oval/factors.json, factors.md
 """
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
+sys.path.insert(0, str(REPO))
+from px2_twin.core.allowables import SY_7075_MPA as SY  # noqa: E402
+
 R = json.loads((HERE / "fe_results.json").read_text(encoding="utf-8"))
 if (HERE / "fe_results_oval.json").exists():
     R.update({k: v for k, v in json.loads((HERE / "fe_results_oval.json").read_text(encoding="utf-8")).items() if k.startswith("oval_")})
@@ -20,7 +24,6 @@ B = json.loads((REPO / "docs/bolt/bolt_190/rows.json").read_text(encoding="utf-8
 ALLOW = B["allowed_MPa"]
 TS_FE = R["round_shot"]["loads"]["Ts_N"]
 TS = {g: B["by_bolt"][g]["Ts_N"] for g in ("154", "190")}
-SY = 503.0
 SPOTS = [("h1_root", "H1 root R0.5 (near side, the F1 spot)"), ("h1_far_top", "far side top corner (oval: new R0.5)"),
          ("h1_seat", "cable loop seat floor R1.49"), ("h1_boss_any", "anywhere in the boss + 1 mm"),
          ("hub_step_R05", "R11 hub step R0.5 (neighbour)")]
@@ -28,7 +31,7 @@ SPOTS = [("h1_root", "H1 root R0.5 (near side, the F1 spot)"), ("h1_far_top", "f
 
 def main():
     out = {"allowed_MPa": ALLOW, "Ts_FE_N": TS_FE, "Ts_N": TS, "label": "simulated FE (linear), assumed S-N", "rows": []}
-    lines = ["| spot | shape | shot FE MPa (p0 -> p1, change) | 154 gr smax / factor | 190 gr smax / factor | dry fire MPa (p1) / margin on 503 |",
+    lines = ["| spot | shape | shot FE MPa (p0 -> p1, change) | 154 gr smax / factor | 190 gr smax / factor | dry fire MPa (p1) / margin on 460 |",
              "|---|---|---|---|---|---|"]
     for k, lab in SPOTS:
         for shape in ("round", "oval"):

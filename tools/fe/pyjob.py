@@ -51,6 +51,7 @@ SCRIPT_RE = re.compile(rf"^(docs|tools|px2_twin)(/{SEG})*/{SEG}\.py$")
 ARG_RE = re.compile(r"^[A-Za-z0-9_.=,:+\-/]{0,200}$")         # no space or quote: args pass through PowerShell
 COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 REQ_ID_RE = re.compile(r"^[A-Za-z0-9_\-]{1,64}$")
+SHARED_CODE = "px2_twin/core/allowables.py"               # tools/fe/case.py reads the 7075-T6 yield there
 LOG_NAMES = ("out_manifest.json", "pyjob.log", "pyjob.err")
 
 
@@ -147,7 +148,7 @@ def build_request(script: str, args: list[str], inputs, outputs, code_paths, wor
     for a in args:
         if not ARG_RE.fullmatch(a):
             raise FEError(f"pyjob: argument {a!r} refused (letters, digits and _ . = , : + - / only)")
-    code = sorted({_safe_rel(c, CODE_RE) for c in code_paths} | {script.rsplit("/", 1)[0]})
+    code = sorted({_safe_rel(c, CODE_RE) for c in code_paths} | {script.rsplit("/", 1)[0], SHARED_CODE})
     ins = {}
     for p in inputs:
         lp = Path(p) if Path(p).is_absolute() else worktree / p

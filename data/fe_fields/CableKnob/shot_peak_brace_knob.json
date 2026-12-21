@@ -10,8 +10,8 @@
  "load_case": "shot_peak_brace_knob",
  "case_group": "shot_peak",
  "load_applied": "Ts 1000 N reference along the brace cable direction of knob (b) (0.7533, 0.6577), cord bearing on the groove; M6 head as a rigid bonded seat, underside on the ear (preloaded joint); solved on the twin's own knob mesh (decision 9)",
- "allowable_MPa": 276.0,
- "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -1261,7 +1261,7 @@
    20.67
   ],
   "twin_vm_MPa": 46.36,
-  "twin_u": 0.168,
+  "twin_u": 0.1008,
   "twin_at_B": [
    -195.213,
    34.541,

@@ -10,8 +10,8 @@
  "load_case": "L2_latched_600N_mu030_7075",
  "case_group": "latched",
  "load_applied": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (TRIG-MFG / DESIGN_LOCK)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (TRIG-MFG / DESIGN_LOCK)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -101,7 +101,7 @@
    -3.095
   ],
   "twin_vm_MPa": 200.04,
-  "twin_u": 0.3977,
+  "twin_u": 0.4349,
   "twin_at_B": [
    -200.029,
    -0.0,

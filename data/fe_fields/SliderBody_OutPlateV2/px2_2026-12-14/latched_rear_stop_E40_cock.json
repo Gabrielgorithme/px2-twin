@@ -10,8 +10,8 @@
  "load_case": "latched_rear_stop_E40_cock",
  "case_group": "latched",
  "load_applied": "lever pivot reaction 313.9 N per plate, slot pins N1 478.3 / N2 -191.1 N at share 0.5 per plate with mu 0.2; E40 rear stop",
- "allowable_MPa": 276.0,
- "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -110,7 +110,7 @@
    6.947
   ],
   "twin_vm_MPa": 119.09,
-  "twin_u": 0.4315,
+  "twin_u": 0.2589,
   "twin_at_B": [
    -228.652,
    12.5,

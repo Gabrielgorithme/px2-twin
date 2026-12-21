@@ -19,6 +19,10 @@ Fatigue allowables, R = 0, each row on its original S-N source:
   only: extended to 25 000 cycles with the same Basquin slope b -0.143 (x1.219 on S). Both are shown; the verdict is
   the lower margin (conservative).
 
+ALLOWABLE-7075 (12-21, Gabriel: one 7075-T6 value for the whole build): every "new" limit on a 7075 part is
+px2_twin/core/allowables.py's yield 460 MPa or fatigue 338 MPa (R 0, 25 000 cycles). The "old" column keeps the limit
+the source was judged at; the two S-N models above are now only the source of the old column. Loads are untouched.
+
 Margin classes (this task's, stated in the handoff): FAIL < 1.00 <= TIGHT < 1.10 <= PASS.
 
     python docs/e37_switch/verdicts.py   -> docs/e37_switch/verdicts.json, verdicts.md
@@ -27,9 +31,13 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from px2_twin.core.allowables import FATIGUE_7075_25K_MPA as FAT, SY_7075_MPA as SY  # noqa: E402
+
 RUNS = json.loads((HERE / "twin_runs.json").read_text(encoding="utf-8"))["cases"]
 SU_7075 = 572.0
 B_SLOPE = -0.143
@@ -99,8 +107,8 @@ def row(rid, group, part, check, source, old_case, new_case, old_v, new_v, unit,
                      old_class=cls(mo), new_class=cls(mn), changed=cls(mo) != cls(mn), basis=basis, note=note))
 
 
-def static(rid, part, check, source, v40, unit, limit, note="", group="static / cocking"):
-    row(rid, group, part, check, source, "E40", "E37", v40, v40 * R_STATIC, unit, limit, limit,
+def static(rid, part, check, source, v40, unit, limit, note="", group="static / cocking", limit_new=None):
+    row(rid, group, part, check, source, "E40", "E37", v40, v40 * R_STATIC, unit, limit, limit_new or limit,
         f"x{R_STATIC:.4f} (E37/E40, twin draw_force + carriage_statics, simulated)", note=note)
 
 
@@ -122,7 +130,7 @@ static("S7", "crank pin 3x27", "bending, hardened ISO 8734 dowel 1300 MPa (DESIG
 static("S8", "lever pivot pin", "bending, hardened dowel 1300 MPa", "docs/twin/hand_rows.json lever_pivot_pin_bending_dowel",
        326.14, "MPa", 1300.0)
 static("S9", "lever plates", "in-plane bending at the hand peak", "docs/twin/hand_rows.json lever_arm_bending", 91.81, "MPa",
-       round(91.81 / 0.3326, 1))
+       round(91.81 / 0.3326, 1), limit_new=SY)
 static("S10", "rear pin Ø5", "bending while cocking (mu 0.3, loose bound), limit 500 MPa", "docs/established/CAD-C.md", 243.0, "MPa", 500.0)
 row("S11", "static / cocking", "carriage M2.5x16 12.9 screw", "no-gap margin at the rear stop, oiled (preload band assumed)",
     "DESIGN_LOCK 4 / TWIN-FIX3", "E40", "E37", None, None, "margin", None, None,
@@ -133,23 +141,23 @@ row("S12", "static / cocking", "carriage M2.5x16 12.9 screw", "no-gap margin at 
     f"as S11", old_margin=0.96, new_margin=0.96 / R_STATIC,
     note="the oiled rule (DESIGN_LOCK 4) stays: it is the build sheet's; dry now also keeps the joint closed")
 row("S13", "static / cocking", "MidPlateV2 front bridge (7075)", "static SF on every case, target >= 1.5 at the design case",
-    "docs/established/MID-BR.md", "E40", "E37", None, None, "SF", None, None, f"SF / {R_STATIC:.4f}",
-    old_margin=1.54, new_margin=1.54 / R_STATIC)
+    "docs/established/MID-BR.md", "E40", "E37", None, None, "SF", None, None, f"SF / {R_STATIC:.4f} x {SY:g}/455",
+    old_margin=1.54, new_margin=1.54 / R_STATIC * SY / 455.0)
 row("S14", "static / cocking", "MidPlateV2 stow bridge (CAD-STOW)", "L1 cocking SF", "docs/established/CAD-STOW.md", "E40", "E37",
-    126.0, 126.0 * R_STATIC, "MPa", None, None, f"SF / {R_STATIC:.4f}", old_margin=3.61, new_margin=3.61 / R_STATIC)
+    126.0, 126.0 * R_STATIC, "MPa", None, None, f"SF / {R_STATIC:.4f} x {SY:g}/455", old_margin=3.61, new_margin=3.61 / R_STATIC * SY / 455.0)
 row("S15", "static / cocking", "ArmSpacer", "von Mises at the hand peak", "docs/established/FE-HANDLE.md", "E40", "E37", 2.87,
     2.87 * R_STATIC, "MPa", None, None, f"x{R_STATIC:.4f}", old_margin=1 / 0.010, new_margin=1 / (0.010 * R_STATIC))
-row("S16", "static / cocking", "PlateSliderV3_M window corner r0.75 (7075)", "max principal at the rear stop vs fatigue 25 000 cycles 358.9",
+row("S16", "static / cocking", "PlateSliderV3_M window corner r0.75 (7075)", "max principal at the rear stop vs fatigue 25 000 cycles",
     "docs/established/PLATE-FIX.md (quoted: PLATE-FIX re-judged it at E37)", "E40", "E37", 347.6, 321.6, "MPa",
-    round(P25["goodman"], 1), round(P25["goodman"], 1), "quoted (PLATE-FIX, x37/40)")
+    round(P25["goodman"], 1), FAT, "quoted (PLATE-FIX, x37/40)")
 row("S17", "static / cocking", "SliderBody_OutPlateV2 front slot rear end, in 6061-T6 (FE-MOVE3)", "cycle peak vs Sy 276",
     "docs/established/FE-MOVE3.md", "E40", "E37", 300.6, 278.0, "MPa", 276.0, 276.0, "quoted (FE-MOVE3 cycle_E37)",
     note="fails in 6061 at both; the plate is 7075 since PLATE-FIX (S18)")
-row("S18", "static / cocking", "SliderBody_OutPlateV2 front slot rear end, 7075-T6 (PLATE-FIX)", "cycle peak vs fatigue 25 000 cycles 358.9",
-    "docs/established/PLATE-FIX.md", "E40", "E37", 300.6, 278.0, "MPa", round(P25["goodman"], 1), round(P25["goodman"], 1),
+row("S18", "static / cocking", "SliderBody_OutPlateV2 front slot rear end, 7075-T6 (PLATE-FIX)", "cycle peak vs fatigue 25 000 cycles",
+    "docs/established/PLATE-FIX.md", "E40", "E37", 300.6, 278.0, "MPa", round(P25["goodman"], 1), FAT,
     "quoted (FE-MOVE3 / PLATE-FIX)")
-static("S19", "PlateSliderV3 notch R1.5 (7075)", "von Mises at the string seat, E40 rear stop, vs Sy 503 (STR-16)",
-       "px2_twin/effort/rows.json slider_notch_r15 / plate_slider_notch_round_metrics.json", 234.7, "MPa", 503.0,
+static("S19", "PlateSliderV3 notch R1.5 (7075)", "von Mises at the string seat, E40 rear stop, vs Sy (STR-16)",
+       "px2_twin/effort/rows.json slider_notch_r15 / plate_slider_notch_round_metrics.json", 234.7, "MPa", 503.0, limit_new=SY,
        note="STR-16's worst case is the 600/517 overload (238.3 MPa), unchanged by the switch")
 static("S20", "MidPlateV2 bridge (FE-CCX cross-check)", "vm peak, L1 cocking vs MID-BR design value 147.9", "docs/established/FE-CCX.md",
        78.1, "MPa", 147.9)
@@ -167,23 +175,23 @@ static("S25", "LimbClamp exit edge R1.5", "edge pressure, assumed upper bound, s
 # ---------------------------------------------------------------- a 154 gr shot (E40, old tip -> E37, 73.08 g)
 SHOT = f"x{R_SHOT_TS:.4f} on Ts (E37 + 73.08 g over E40 + 61.43 g, twin shot_dynamics, simulated)"
 SHOT_AX = f"x{R_SHOT_AX:.4f} on the axle load (as SHOT)"
-row("H1", "154 gr shot", "Tensioner #1 (FE-BOW)", "S-root peak vs Sy 503", "docs/established/FE-BOW.md", "E40", "E37+tip",
-    436.0, 436.0 * R_SHOT_TS, "MPa", 503.0, 503.0, SHOT)
-row("H2", "154 gr shot", "Tensioner (TENS-ROOT2), wing at (c)", "peak vs Sy 503", "docs/established/TENS-ROOT2.md", "E40", "E37+tip",
-    445.0, 445.0 * R_SHOT_TS, "MPa", 503.0, 503.0, SHOT)
-row("H3", "154 gr shot", "Tensioner (TENS-ROOT2), N4 root at (c)", "peak vs Sy 503", "docs/handoffs/TENS-ROOT2.md section 7",
-    "E40", "E37+tip", 414.0, 414.0 * R_SHOT_TS, "MPa", 503.0, 503.0, SHOT)
+row("H1", "154 gr shot", "Tensioner #1 (FE-BOW)", "S-root peak vs Sy", "docs/established/FE-BOW.md", "E40", "E37+tip",
+    436.0, 436.0 * R_SHOT_TS, "MPa", 503.0, SY, SHOT)
+row("H2", "154 gr shot", "Tensioner (TENS-ROOT2), wing at (c)", "peak vs Sy", "docs/established/TENS-ROOT2.md", "E40", "E37+tip",
+    445.0, 445.0 * R_SHOT_TS, "MPa", 503.0, SY, SHOT)
+row("H3", "154 gr shot", "Tensioner (TENS-ROOT2), N4 root at (c)", "peak vs Sy", "docs/handoffs/TENS-ROOT2.md section 7",
+    "E40", "E37+tip", 414.0, 414.0 * R_SHOT_TS, "MPa", 503.0, SY, SHOT)
 kn_pre = 33.0 * 8.0
-row("H4", "154 gr shot", "CableKnob thin lip (7075 since CAD-TOUCH)", "peak at 8 kN M6 preload vs Sy 503",
-    "docs/established/AS-SIZE-FE.md", "E40", "E37+tip", 358.0, kn_pre + (358.0 - kn_pre) * R_SHOT_TS, "MPa", 503.0, 503.0,
+row("H4", "154 gr shot", "CableKnob thin lip (7075 since CAD-TOUCH)", "peak at 8 kN M6 preload vs Sy",
+    "docs/established/AS-SIZE-FE.md", "E40", "E37+tip", 358.0, kn_pre + (358.0 - kn_pre) * R_SHOT_TS, "MPa", 503.0, SY,
     f"preload part 33 MPa/kN x 8 kN = {kn_pre:.0f} MPa fixed, cable part {358.0 - kn_pre:.0f} MPa " + SHOT,
     note="in 6061 (as AS-SIZE-FE judged it) 0.77 -> 0.77, FAIL both; the part is 7075 now")
-row("H5", "154 gr shot", "LimbClamp blind-bore corner R0.5", "max tension vs Sy 503", "docs/established/BOW-CAD.md", "E40", "E37+tip",
-    189.4, 189.4 * R_SHOT_AX, "MPa", 503.0, 503.0, SHOT_AX + "; BOW-CAD's 1985 N clamp load is AS-SIZE-FE's E40 (c)")
+row("H5", "154 gr shot", "LimbClamp blind-bore corner R0.5", "max tension vs Sy", "docs/established/BOW-CAD.md", "E40", "E37+tip",
+    189.4, 189.4 * R_SHOT_AX, "MPa", 503.0, SY, SHOT_AX + "; BOW-CAD's 1985 N clamp load is AS-SIZE-FE's E40 (c)")
 cam35 = 352.9
-row("H6", "154 gr shot", "cam H1 boss root, trial 13 (Gabriel's LeftCam)", "part max vs Sy 503 (FE-1212, at Ts 1404 N = E35, old tip)",
+row("H6", "154 gr shot", "cam H1 boss root, trial 13 (Gabriel's LeftCam)", "part max vs Sy (FE-1212, at Ts 1404 N = E35, old tip)",
     "docs/handoffs/FE-1212.md session 16", "E40", "E37+tip",
-    cam35 * c(B40, "shots", "154", "Ts_peak_N") / c(B35, "shots", "154", "Ts_peak_N"), cam35 * R_SHOT_TS_35, "MPa", 503.0, 503.0,
+    cam35 * c(B40, "shots", "154", "Ts_peak_N") / c(B35, "shots", "154", "Ts_peak_N"), cam35 * R_SHOT_TS_35, "MPa", 503.0, SY,
     f"E40 column: x{c(B40, 'shots', '154', 'Ts_peak_N') / c(B35, 'shots', '154', 'Ts_peak_N'):.4f}; E37+tip: x{R_SHOT_TS_35:.4f} on Ts over FE-1212's basis")
 row("H7", "154 gr shot", "CableKnob M6x16 10.9 screw, 8 kN, arm 3.5 mm", "tension + bending margin (AS-SIZE-FE hand)",
     "docs/established/AS-SIZE-FE.md", "E40", "E37+tip", None, None, "margin", None, None,
@@ -191,8 +199,8 @@ row("H7", "154 gr shot", "CableKnob M6x16 10.9 screw, 8 kN, arm 3.5 mm", "tensio
     old_margin=0.92, new_margin=0.92, note="arm 2.5 mm: 1.09 (TIGHT) unchanged; the torque is open (BUILD_READINESS item 3)")
 
 # ---------------------------------------------------------------- dry fire (E40, old tip -> E37, 73.08 g)
-row("D1", "dry fire", "Tensioner T6 wing +2.5 mm at knob C (DRY-FIX)", "peak at EA 270 vs Sy 503", "docs/established/DRY-FIX.md",
-    "E40 EA270", "E37+tip EA270", 494.0, 494.0 * R_DRY270_TS, "MPa", 503.0, 503.0,
+row("D1", "dry fire", "Tensioner T6 wing +2.5 mm at knob C (DRY-FIX)", "peak at EA 270 vs Sy", "docs/established/DRY-FIX.md",
+    "E40 EA270", "E37+tip EA270", 494.0, 494.0 * R_DRY270_TS, "MPa", 503.0, SY,
     f"x{R_DRY270_TS:.4f} on Ts (dry fire EA 270, twin, simulated)")
 row("D2", "dry fire", "riser lip M4 screws holding the Tensioner, 12.9 (HANDLES)", "shear margin, worst unstopped dry fire C EA 270",
     "docs/established/HANDLES.md", "E40 EA270", "E37+tip EA270", None, None, "margin", None, None,
@@ -200,8 +208,8 @@ row("D2", "dry fire", "riser lip M4 screws holding the Tensioner, 12.9 (HANDLES)
 row("D3", "dry fire", "same screws in 8.8", "shear margin", "docs/established/HANDLES.md", "E40 EA270", "E37+tip EA270", None, None,
     "margin", None, None, f"margin / {R_DRY270_TS:.4f} (Ts)", old_margin=1.26, new_margin=1.26 / R_DRY270_TS)
 r_riser = max(R_DRY300_TS, R_DRY300_AX)
-row("D4", "dry fire", "RiserLeft dry-fire slot end (7075, FE-RISER-MAT)", "peak at EA 300 vs Sy 503",
-    "DESIGN_LOCK 2 / docs/established/FE-RISER-MAT.md", "E40 EA300", "E37+tip EA300", 344.7, 344.7 * r_riser, "MPa", 503.0, 503.0,
+row("D4", "dry fire", "RiserLeft dry-fire slot end (7075, FE-RISER-MAT)", "peak at EA 300 vs Sy",
+    "DESIGN_LOCK 2 / docs/established/FE-RISER-MAT.md", "E40 EA300", "E37+tip EA300", 344.7, 344.7 * r_riser, "MPa", 503.0, SY,
     f"x{r_riser:.4f} (larger of Ts and axle, dry fire EA 300, twin, simulated)")
 # the dry-fire capability: the EA at which E37 + 73.08 g reaches E40's EA 270 cable load (linear between EA 270 and 300)
 lim = c(B40, "dry_fire_EA270", "Ts_peak_N")
@@ -217,18 +225,17 @@ def fat(rid, part, check, source, s_old, n_old, s_new, basis, old_model, note=""
     """old: as judged (s_old at n_old cycles on old_model); new: s_new at 25 000 on both models, verdict the lower."""
     if old_model == "assize":
         m_old = (assize_smax(n_old)) / s_old
-        m_new_a, m_new_p = A25 / s_new, P25["goodman"] / s_new
-        lim_o, lim_n = round(assize_smax(n_old), 1), round(min(A25, P25["goodman"]), 1)
+        m_new = FAT / s_new
+        lim_o, lim_n = round(assize_smax(n_old), 1), FAT
         amp = lambda sm, n: (240.0 * (n / 1e5) ** B_SLOPE) / ((sm / 2.0) / (1.0 - sm / (2.0 * SU_7075)))
-        note = (note + f" AS-SIZE extended {m_new_a:.3f} / project 7075 {m_new_p:.3f} (lower used). Margins here are on "
+        note = (note + f" Margins here are on "
                 f"load (smax allowed / smax); on AS-SIZE's own amplitude form (S / equivalent reversed) they read "
                 f"{amp(s_old, n_old):.2f} -> {amp(s_new, 25000):.2f}.").strip()
-        m_new = min(m_new_a, m_new_p)
     else:
         key = old_model  # 'goodman' or 'swt' of the project model
         m_old = project_7075(n_old)[key] / s_old
-        m_new = P25[key] / s_new
-        lim_o, lim_n = round(project_7075(n_old)[key], 1), round(P25[key], 1)
+        m_new = FAT / s_new
+        lim_o, lim_n = round(project_7075(n_old)[key], 1), FAT
     row(rid, "fatigue 25 000 cycles", part, check, source, f"{n_old:,.0f} cycles, {old_basis}", "25 000 cycles, E37 + 73.08 g" if "shot" in check else "25 000 cycles, E37", s_old, s_new, "MPa smax",
         lim_o, lim_n, basis, old_margin=m_old, new_margin=m_new, note=note)
 
@@ -251,23 +258,23 @@ fat("F7", "MidPlateV2 front bridge (MID-BR)", "L1 cocking, max principal 157 MPa
     157.0, 1e5, 157.0 * R_STATIC, f"x{R_STATIC:.4f}", "swt", old_basis="E40",
     note="MID-BR's 1.93 includes its notch allowance; the ratio of allowables is what moves it.")
 ROWS[-1]["old_margin"] = 1.93
-ROWS[-1]["new_margin"] = round(1.93 * P25["swt"] / P1E5["swt"] / R_STATIC, 3)
+ROWS[-1]["new_margin"] = round(1.93 * FAT / P1E5["swt"] / R_STATIC, 3)
 ROWS[-1]["old_class"], ROWS[-1]["new_class"] = cls(1.93), cls(ROWS[-1]["new_margin"])
 ROWS[-1]["changed"] = ROWS[-1]["old_class"] != ROWS[-1]["new_class"]
 row("F8", "fatigue 25 000 cycles", "MidPlateV2 stow bridge (CAD-STOW)", "L1 cocking, SWT", "docs/established/CAD-STOW.md", "100,000 cycles, E40",
-    "25 000 cycles, E37", None, None, "SF", None, None, f"SF x {P25['swt'] / P1E5['swt']:.4f} (allowables) / {R_STATIC:.4f} (load)",
-    old_margin=2.158, new_margin=2.158 * P25["swt"] / P1E5["swt"] / R_STATIC)
+    "25 000 cycles, E37", None, None, "SF", None, None, f"SF x {FAT / P1E5['swt']:.4f} (allowables) / {R_STATIC:.4f} (load)",
+    old_margin=2.158, new_margin=2.158 * FAT / P1E5["swt"] / R_STATIC)
 fat("F9", "PlateSliderV3 notch R1.5 (STR-16)", "E40 rear stop max principal, machined, SWT", "docs/strings/plate_slider_notch_round_metrics.json",
-    239.0, 1e5, 239.0 * R_STATIC, f"x{R_STATIC:.4f}", "swt", old_basis="E40", note="STR-16 judged the 600/517 overload (242.7 MPa) as worst: SWT 1.25 -> 1.52 at 25 000.")
+    239.0, 1e5, 239.0 * R_STATIC, f"x{R_STATIC:.4f}", "swt", old_basis="E40", note="STR-16 judged the 600/517 overload (242.7 MPa) as worst: SWT 1.25 at 1e5.")
 fat("F10", "cam primary post root (AS-SIZE)", "154 gr shot, 0 -> max", "docs/handoffs/AS-SIZE.md 2.1", 172.2, 1e5, 172.2 * R_SHOT_TS_35,
     f"x{R_SHOT_TS_35:.4f} on Ts (E35 old tip -> E37 + 73.08 g)", "assize")
 
 QUOTED = [
-    dict(id="Q1", part="sear in 7075 (SEAR-7075B)", verdict="7075 plates fail at the 5 000-shot life: S9' 486 and S12 473.5 MPa vs Rp0.2 460 at 600 N (static), F5 roller lug 409 vs 369.8 MPa at 25 000 cycles; F3 nose-dowel hole passes 311.5 (u 0.84). The sear stays steel. The 14.8 N pull floor is not fatigue (TRIG-HOLD may raise it).", source="docs/established/SEAR-7075B.md", e_dependent="no (600 N, 517 N)"),
+    dict(id="Q1", part="sear in 7075 (SEAR-7075B)", verdict="7075 plates fail at the 5 000-shot life: S9' 486 and S12 473.5 MPa vs Rp0.2 460 at 600 N (static), F5 roller lug 409 vs 338 MPa at 25 000 cycles; F3 nose-dowel hole passes 311.5 (u 0.92). The sear stays steel. The 14.8 N pull floor is not fatigue (TRIG-HOLD may raise it).", source="docs/established/SEAR-7075B.md", e_dependent="no (600 N, 517 N)"),
     dict(id="Q2", part="sear-stop dowel (TRIG-STOPS2)", verdict="796 MPa vs 992 MPa at 25 000 cycles at 408 N: pass, already judged at 25 000", source="docs/established/TRIG-STOPS2.md", e_dependent="no"),
-    dict(id="Q3", part="release block 7075 (TRIG-NOBLOCK)", verdict="906 MPa contact at 600 N vs the 1162 MPa shakedown limit: a no-ratchet limit at any cycle count, not a life; unchanged", source="DESIGN_LOCK 3", e_dependent="no (600 N)"),
+    dict(id="Q3", part="release block 7075 (TRIG-NOBLOCK)", verdict="906 MPa contact at 600 N vs the 1062 MPa shakedown limit (2.309 x 460; was 1162), u 0.853: a no-ratchet limit at any cycle count, not a life", source="DESIGN_LOCK 3", e_dependent="no (600 N)"),
     dict(id="Q4", part="steel nut riser fillet and blend (TRIG-03)", verdict="763.5 MPa infinite-life Goodman at 517 N, u 0.876: an infinite-life limit, conservative at 25 000; unchanged", source="docs/established/TWIN-4.md", e_dependent="no (517 / 600 N)"),
-    dict(id="Q5", part="latch rows R9a 1.3 mrad, trigger cheek (TWIN-4)", verdict="u 0.961 at 600 N, u 0.884 at N_st 385.4 N: judged at the hard-limit string force, not at an E", source="docs/established/TWIN-4.md", e_dependent="no"),
+    dict(id="Q5", part="latch rows R9a 1.3 mrad, trigger cheek (TWIN-4)", verdict="u 0.961 at 600 N; cheek u 0.967 at N_st 385.4 N (7075 shear yield 265.4 MPa, was 290.4 and u 0.884): judged at the hard-limit string force, not at an E", source="docs/established/TWIN-4.md", e_dependent="no"),
     dict(id="Q6", part="limbs", verdict="0.77 % at full draw, 1e5 cycles x10: unchanged by Gabriel's 12-14 decision; the strain is the same at every E (S21)", source="DESIGN_LOCK 2", e_dependent="no"),
     dict(id="Q7", part="strings and cables", verdict="consumables, replaced on condition (DESIGN_LOCK 2); STR-SIZE strength SF 3.10 / 2.56 unchanged", source="DESIGN_LOCK 2", e_dependent="-"),
 ]
@@ -291,7 +298,7 @@ def energy_table() -> list[dict]:
 def md() -> str:
     L = ["**Design case since BOLT-190 (Gabriel 12-17): the lightest bolt is 190 gr, not 154 gr.** The rows below at a "
          "154 gr shot (H1-H7, F1, F3-F6, F10) are kept as the regression record; each is re-judged at 190 gr, same "
-         "method, in docs/bolt/bolt_190/rows.md (F1 cam H1 root: 0.898 at 154 gr -> 1.017 at 190 gr).", "",
+         "method, in docs/bolt/bolt_190/rows.md (F1 cam H1 root, trial 13).", "",
          "| id | part | check | old case | old | new case | new | unit | limit old / new | margin old -> new | class | basis |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in ROWS:
@@ -306,9 +313,10 @@ def md() -> str:
 def main() -> dict:
     out = dict(task="E37-SWITCH", format="px2_e37_verdicts", version=1,
                classes="FAIL < 1.00 <= TIGHT < 1.10 <= PASS (margin = limit / value)",
-               allowables=dict(project_7075_25000=P25, project_7075_1e5=P1E5, assize_smax_25000=A25, assize_smax_1e5=A1E5,
+               allowables=dict(sy_7075=SY, fatigue_7075_25000=FAT, project_7075_25000=P25, project_7075_1e5=P1E5, assize_smax_25000=A25, assize_smax_1e5=A1E5,
                                note="R = 0 smax; project model: Dowling sf' 1466, b -0.143, ka 0.838 machined; AS-SIZE: "
-                                    "S 240 at 1e5 reversed, Su 572, Goodman, extended with b -0.143; all assumed"),
+                                    "S 240 at 1e5 reversed, Su 572, Goodman, extended with b -0.143; all assumed. Since 12-21 the new column uses the build's one value "
+                                    "(sy_7075, fatigue_7075_25000); these models only give the old column"),
                ratios=RATIOS, rows=ROWS, quoted=QUOTED, energy=energy_table(),
                changed=[r["id"] for r in ROWS if r["changed"]])
     (HERE / "verdicts.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")

@@ -10,8 +10,8 @@
  "load_case": "moving_cocking_outplate_E40",
  "case_group": "latched",
  "load_applied": "FE-COCK's E40 rear stop on OutPlateV2 as reference: front pin on the front slot's lower wall at x -163.52 (N1 478.3 N), rear pin on the rear slot's upper wall at x -183.52 (N2 -191.1 N), share 0.5 per plate, mu 0.2, lever pivot 313.9 N per plate at 31.81 deg; moving: slot pins along the slots, pivot by angle, trigger/sear/nut pins from the latched statics",
- "allowable_MPa": 276.0,
- "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -197,7 +197,7 @@
    23.066
   ],
   "twin_vm_MPa": 151.54,
-  "twin_u": 0.5491,
+  "twin_u": 0.3294,
   "twin_at_B": [
    -188.755,
    -10.5,

@@ -10,8 +10,8 @@
  "load_case": "latched_rear_stop_E40_cock",
  "case_group": "latched",
  "load_applied": "midarm link tension C/2 322.1 N per plate along the pin line; E40 rear stop",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (rows_hand.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -72,7 +72,7 @@
    -0.091
   ],
   "twin_vm_MPa": 125.67,
-  "twin_u": 0.2498,
+  "twin_u": 0.2732,
   "twin_at_B": [
    -33.165,
    2.5,

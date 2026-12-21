@@ -84,7 +84,7 @@
    "material": "7075-T6 (the id keeps FE-TRIG's name '_4140' so the p2_pick variant on px2_2026-12-14 still pairs with it; this field is the 7075-T6 rounded sear of Gabriel's 12-21 CAD, SEAR-EDGE)",
    "load": "latched 600 N mu=0.30, latch twin row l2cad_v-0.52_c2.8_s-10.1_d600_mu030_rest-0.95: N_ns=1040.5 N on the nose dowel plus the moment-balancing friction T_ns=-32.16 N, N_st=417.5 N on the roller axle, cosine bearings on the two cheek holes; pivot bore held as a rigid frictionless pin (FE-SEAR-1219 latched.py)",
    "allowable_MPa": 460.0,
-   "allowable_name": "7075-T6, 460 MPa at 600 N (Gabriel 12-17 all-7075; SEAR-7075D / SEAR-CAD limit; 369.8 MPa at 408 N)",
+   "allowable_name": "7075-T6, 460 MPa at 600 N (Gabriel 12-17 all-7075; SEAR-7075D / SEAR-CAD limit; 338 MPa at 408 N)",
    "source": "SEAR-EDGE stage C (h 0.05, 608 428 nodes) on the rounded 12-21 CAD STEP (docs/fe/sear_edge/latched.py, docs/fe/inputs/Sear_2026-12-21.step), CalculiX C3D10 via tools/fe on Winder, three densities, every one of FE-SEAR-1219's 22 spots converged (largest h 0.1 -> 0.05 change 1.20 %); re-registered by CAD-RESYNC-1220 (old key f059a61ad6cdfcdf, FE-SEAR-1219 sharp 12-20 Sear)",
    "scaling": {
     "mode": "linear",
@@ -112,8 +112,8 @@
    "load_case": "L2_latched_600N_mu030_7075",
    "case_group": "latched",
    "load": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
-   "allowable_MPa": 503.0,
-   "allowable_name": "7075-T6 Sy 503 MPa (TRIG-MFG / DESIGN_LOCK)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (TRIG-MFG / DESIGN_LOCK)",
    "source": "FE-TRIG 3D trigger service sub-model, fine density h_pocket 0.28 mm (docs/fe/trig/sub_trigger.py, trig_600_service)",
    "scaling": {
     "mode": "linear",
@@ -190,8 +190,8 @@
    "load_case": "L2_latched_600N_mu030_7075",
    "case_group": "latched",
    "load": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
-   "allowable_MPa": 503.0,
-   "allowable_name": "7075-T6 Sy 503 MPa (TRIG-MFG / DESIGN_LOCK)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (TRIG-MFG / DESIGN_LOCK)",
    "source": "FE-TRIG 3D trigger service sub-model, fine density h_pocket 0.28 mm (docs/fe/trig/sub_trigger.py, trig_600_service)",
    "scaling": {
     "mode": "linear",
@@ -270,8 +270,8 @@
    "load_case": "L2_latched_600N_mu030_O1_D2",
    "case_group": "latched",
    "load": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
-   "allowable_MPa": 503.0,
-   "allowable_name": "7075-T6 Sy 503 MPa (assumed, handbook ASM / MatWeb typical; docs/fe/trig/loads.py block_static; Gabriel 12-11, TWIN-FIX4)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (standard minimum, one value for the build, Gabriel 12-21; 7075 block: Gabriel 12-11, TWIN-FIX4)",
    "source": "FE-1212: FE-TRIG's 3D trigger service sub-model with the block cut from the 12-12 STEP (docs/fe/fe1212/trig_block_ball.py, fe1212_trig_600_service_b14_block_hole); same balls plus one r 0.35 ball at the hole edge, holds, peak_in; two-density 173.2 -> 179.4 MPa (+3.46 %) against h 0.28 (45c37b05ec1afc56)",
    "scaling": {
     "mode": "linear",

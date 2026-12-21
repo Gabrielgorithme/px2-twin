@@ -10,8 +10,8 @@
  "load_case": "latched_hand_peak_E40_cock",
  "case_group": "latched",
  "load_applied": "midarm pull C/2 217.6 N, hand 52.7 N per plate; E40 hand peak",
- "allowable_MPa": 276.0,
- "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -54,7 +54,7 @@
    -1.634
   ],
   "twin_vm_MPa": 120.52,
-  "twin_u": 0.4367,
+  "twin_u": 0.262,
   "twin_at_B": [
    -134.589,
    -12.925,

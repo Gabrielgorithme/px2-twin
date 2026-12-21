@@ -11,7 +11,7 @@
  "case_group": "latched",
  "load_applied": "latched 600 N mu=0.30, latch twin row l2cad_v-0.52_c2.8_s-10.1_d600_mu030_rest-0.95: N_ns=1040.5 N on the nose dowel plus the moment-balancing friction T_ns=-32.16 N, N_st=417.5 N on the roller axle, cosine bearings on the two cheek holes; pivot bore held as a rigid frictionless pin (FE-SEAR-1219 latched.py)",
  "allowable_MPa": 460.0,
- "allowable_name": "7075-T6, 460 MPa at 600 N (Gabriel 12-17 all-7075; SEAR-7075D / SEAR-CAD limit; 369.8 MPa at 408 N)",
+ "allowable_name": "7075-T6, 460 MPa at 600 N (Gabriel 12-17 all-7075; SEAR-7075D / SEAR-CAD limit; 338 MPa at 408 N)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"

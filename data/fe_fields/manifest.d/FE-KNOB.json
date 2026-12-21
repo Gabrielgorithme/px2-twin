@@ -3,8 +3,8 @@
   {
    "part": "CableKnob#1",
    "body": 0,
-   "allowable_MPa": 276.0,
-   "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "display_mesh": false,
    "not_converged": [
     {
@@ -929,8 +929,8 @@
   {
    "part": "CableKnob#1",
    "body": 0,
-   "allowable_MPa": 276.0,
-   "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "display_mesh": false,
    "not_converged": [
     {
@@ -1855,8 +1855,8 @@
   {
    "part": "CableKnob#1",
    "body": 0,
-   "allowable_MPa": 276.0,
-   "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "display_mesh": false,
    "not_converged": [
     {
@@ -2781,8 +2781,8 @@
   {
    "part": "CableKnob#2",
    "body": 0,
-   "allowable_MPa": 276.0,
-   "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "display_mesh": false,
    "not_converged": [
     {
@@ -3707,8 +3707,8 @@
   {
    "part": "CableKnob#2",
    "body": 0,
-   "allowable_MPa": 276.0,
-   "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "display_mesh": false,
    "not_converged": [
     {
@@ -4633,8 +4633,8 @@
   {
    "part": "CableKnob#2",
    "body": 0,
-   "allowable_MPa": 276.0,
-   "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "display_mesh": false,
    "not_converged": [
     {
@@ -5567,8 +5567,8 @@
    ],
    "display_mesh": false,
    "load": "safety-stop bolt on the bore at the 45 N trigger-pull cap: 200 N on the bolt, 100 N per bush (TRIG-HW s2), cosine bearing along z; outer surface held in the OutPlateV2 hole",
-   "allowable_MPa": 503.0,
-   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "source": "FE-KNOB (docs/fe/knob/fe_knob.py), bush_pull45 [LIMB-TWIN 12-18: re-solved on the 12-17 bush (TRIG-STOCK outer D 6.0), docs/fe/knob/bush1217.py; was 3ff12e6ebd6de54e]",
    "scaling": {
     "mode": "none",

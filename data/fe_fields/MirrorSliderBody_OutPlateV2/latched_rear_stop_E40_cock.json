@@ -10,8 +10,8 @@
  "load_case": "latched_rear_stop_E40_cock",
  "case_group": "latched",
  "load_applied": "lever pivot reaction 313.9 N per plate, slot pins N1 478.3 / N2 -191.1 N at share 0.5 per plate with mu 0.2; E40 rear stop",
- "allowable_MPa": 276.0,
- "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows_hand.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -110,7 +110,7 @@
    7.123
   ],
   "twin_vm_MPa": 114.85,
-  "twin_u": 0.4161,
+  "twin_u": 0.2497,
   "twin_at_B": [
    -228.892,
    -10.5,
@@ -149,15 +149,6 @@
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.538,
   "peak_projection_mode": "fe_node"
- },
- "unmasked_part_max": {
-  "vm_MPa": 130.84,
-  "at_B": [
-   -188.518,
-   -10.5,
-   23.029
-  ],
-  "n_masked_vertices": 14
  },
  "bc_regions": [
   {
@@ -278,7 +269,6 @@
     189,
     190,
     191,
-    200,
     201,
     202,
     203,
@@ -346,7 +336,6 @@
     673,
     674,
     675,
-    676,
     683,
     684,
     685,
@@ -481,7 +470,6 @@
     1227,
     1228,
     1229,
-    1246,
     1247,
     1248,
     1249,
@@ -611,7 +599,6 @@
     1752,
     1753,
     1754,
-    1755,
     1764,
     1765,
     1766,
@@ -731,5 +718,14 @@
     2164
    ]
   }
- ]
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 130.84,
+  "at_B": [
+   -188.518,
+   -10.5,
+   23.029
+  ],
+  "n_masked_vertices": 14
+ }
 }
