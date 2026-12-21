@@ -1,14 +1,16 @@
 # TRIG-STOP-TRIM: the trigger travels far enough that the sear can never jam against it, whatever the build tolerances
 
 ## Why
-HELD: needs Gabriel's yes to G1. TRIG-INSERT (12-21): after the shot the roller needs 19.82 deg of trigger travel and the stop comes at 20.56 deg: 0.74 deg of margin, against a worst build of 1.06 deg. At the bad end the sear stops on the trigger and cannot be re-cocked.
+Approved by Gabriel 12-21 21:10 (G1, through px2-asker): asked "Are you okay for trimming about 0.13 mm off the over-travel side of the stop-bolt window in TriggerLeft and TriggerRight, for purpose of the sear never jamming on the trigger after a shot?", he picked "Yes, trim both halves".
+
+TRIG-INSERT (12-21): after the shot the roller needs 19.82 deg of trigger travel and the stop comes at 20.56 deg: 0.74 deg of margin, against a worst build of 1.06 deg. At the bad end the sear stops on the trigger and cannot be re-cocked.
 
 ## Inputs to use, not re-derive
 - `docs/handoffs/TRIG-INSERT.md` section 4 (stack, option a), `docs/cards/TRIG-INSERT_margin.png`.
 - TRIG-TOL-REAL's recommended rest: a rest set 0.1 deg firmer uses 0.1 deg of this margin.
 
 ## Lock lines
-`run2/lock/3_trigger.md`; `run2/lock/6_solidworks.md`; his answer to G1, quoted here before the task is queued.
+`run2/lock/3_trigger.md`; `run2/lock/6_solidworks.md`; his answer to G1, quoted under Why.
 
 ## Files
 - Read: above
@@ -38,4 +40,4 @@ Stop at 21.5 deg or more, margin above 1.06 deg, rest and latch numbers unchange
 - TRIG-SELFHOLD: it may change the same two trigger halves; re-read the over-travel margin on its result first
 
 ## Out of scope; stop and park if
-No recorded yes from Gabriel to G1: stop at once and park. A wall under 1.5 mm, a changed rest, or an interference: restore the backup and park.
+A wall under 1.5 mm, a changed rest, or an interference: restore the backup and park.

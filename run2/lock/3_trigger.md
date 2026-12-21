@@ -48,3 +48,9 @@ History behind `run2/DESIGN_LOCK.md` (the standing rules, which come first). Mov
   15 N end of the older windows. Simulated today: 11.2 N at the groove's far end, 10.3 N at r 38 mm, and 10.0 N there
   with the rest 0.1 deg light: the worst case sits on the minimum, with no margin. No allowed rest-bush setting
   reaches 15 N. The trigger is unchanged; PULL-CHECK-ALIGN moves the check and names the rest setting.
+- **Trigger over-travel trim approved (Gabriel 12-21 21:10, px2-asker):** asked about trimming about 0.13 mm off the
+  over-travel side of the stop-bolt window in TriggerLeft and TriggerRight so the sear never jams on the trigger after a
+  shot, he picked "Yes, trim both halves". TRIG-STOP-TRIM applies it, after TRIG-SELFHOLD.
+- **Trigger shape for the self-hold, delegated (Gabriel 12-21 21:10, px2-asker):** asked whether an agent may change the
+  shape of TriggerLeft, TriggerRight and the release block in his CAD by itself, only if the right model shows the
+  half-pulled margin is really short, within his shop rules and with the nut frozen: "Yes, apply it and show me after".

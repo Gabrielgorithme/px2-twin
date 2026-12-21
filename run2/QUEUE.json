@@ -453,17 +453,41 @@
    "audit": "full"
   },
   {
+   "id": "TRIG-STOP-TRIM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "TRIG-SELFHOLD"
+   ],
+   "dep_reason": {
+    "TRIG-SELFHOLD": "it may change the same two trigger halves; one CAD edit of them at a time"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py px2_twin/sims/latch_contact/test_cad_contact.py",
+   "title": "Trim about 0.13 mm off the over-travel side of the stop-bolt window in TriggerLeft and TriggerRight so the sear can never jam (Gabriel's G1)",
+   "spec": "run2/specs/TRIG-STOP-TRIM.md",
+   "acceptance": [
+    "Stop angle >= 21.5 deg measured on the meshes, margin > 1.06 deg, rest flank unchanged, both halves read back, backup path noted."
+   ],
+   "est_h": 1.0,
+   "mem_class": "sw",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-NEXT",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
     "KNOB-M6X20-CAD",
-    "TRIG-SELFHOLD"
+    "TRIG-SELFHOLD",
+    "TRIG-STOP-TRIM"
    ],
    "dep_reason": {
     "KNOB-M6X20-CAD": "reads the CAD that task saves",
-    "TRIG-SELFHOLD": "it may save a new trigger shape in his CAD"
+    "TRIG-SELFHOLD": "it may save a new trigger shape in his CAD",
+    "TRIG-STOP-TRIM": "saves both trigger halves"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/sims/latch_contact/test_chk1.py",
    "title": "One CAD resync after this round of saves (his Tensioner fillet, the knob screws, the trigger trim if approved): meshes, references, packs, stop margin",
