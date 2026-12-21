@@ -276,6 +276,12 @@ Nothing is left for this task. For the coordinator:
 - the swivel rule for 12-21 (`swivel_clearance.py --url` on a running server) was not re-run. The handle and arm files
   are unchanged, so it is low value (ideas).
 
+## Tests (session 4, merge fix, one pytest at a time)
+- `tests/test_fe_cam.py` + the two `test_fe_tex.py` held-node tests: 8 passed (both merge failures fixed).
+- `-m "not slow"` tests/test_fe_bow, cock, handle, limb, pick, riser, export, dmesh, live, test_twin_partmap (the other
+  tests reading `mesh_set_info`): all passed. `test_fe_tex.py -m "not slow" -k "not browser"`: 13 passed.
+- Targeted list: **92 passed** (84 s).
+
 ## Tests (session 3, one pytest at a time, after the re-registration)
 - `tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py
   px2_twin/sims/latch_contact/test_chk1.py tests/test_fe_trig.py`: **99 passed** (208 s).
