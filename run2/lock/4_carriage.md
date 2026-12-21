@@ -1,5 +1,5 @@
-# Design lock, section 4 (moved verbatim from `run2/DESIGN_LOCK.md` on 2026-12-18)
-Read the core `run2/DESIGN_LOCK.md` first: Gabriel's own rules, section 0 (how choices get made) and section 1 apply here too.
+# Decision log, section 4: carriage pin and dowels
+History behind `run2/DESIGN_LOCK.md` (the standing rules, which come first). Moved word for word from the old lock on 2026-12-18; entries are dated and name their parts, so `git grep -n -i "<part or MM-DD>" run2/lock` finds them. Short: read it when your task touches the carriage or a dowel.
 
 ## 4. Carriage pin (CAD-16 → TRIG-22)
 - **Rear carriage pin: Ø5 (TRIG-22's option A3, 12-02; drawn by CAD-C 12-03)**, slot rear end kept where it is, every metal wall ≥ 2.0 mm: worst case 397 MPa at 600 N against 500 (`simulated`; Ø4 failed at 517 N, A6 not recommended; `docs/handoffs/TRIG-22.md`, `docs/established/CAD-C.md`). The comparison is finished; its text is in `run2/lock/_archive/2026-12-19_veto_removed.md`.

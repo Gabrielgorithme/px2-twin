@@ -1,5 +1,5 @@
-# Design lock, section 6 (moved verbatim from `run2/DESIGN_LOCK.md` on 2026-12-18)
-Read the core `run2/DESIGN_LOCK.md` first: Gabriel's own rules, section 0 (how choices get made) and section 1 apply here too.
+# Decision log, section 6: SolidWorks, his shop, machinability
+History behind `run2/DESIGN_LOCK.md` (the standing rules, which come first). Moved word for word from the old lock on 2026-12-18; entries are dated and name their parts, so `git grep -n -i "<part or MM-DD>" run2/lock` finds them. How-to rules for CAD work: a `needs_sw: edit` task follows them; a read-only task needs only the lines on SolidWorks not answering and the toolbox recipe's first step.
 
 ## 6. SolidWorks (tasks marked `needs_sw`)
 - **Backup first:** a zip of the CAD folder before the first edit; its path goes in the result block.

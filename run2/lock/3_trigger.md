@@ -1,5 +1,5 @@
-# Design lock, section 3 (moved verbatim from `run2/DESIGN_LOCK.md` on 2026-12-18)
-Read the core `run2/DESIGN_LOCK.md` first: Gabriel's own rules, section 0 (how choices get made) and section 1 apply here too.
+# Decision log, section 3: trigger (nut, sear, release block, pull and hold)
+History behind `run2/DESIGN_LOCK.md` (the standing rules, which come first). Moved word for word from the old lock on 2026-12-18; entries are dated and name their parts, so `git grep -n -i "<part or MM-DD>" run2/lock` finds them. Search it by part or date; read in full only the entries your task touches.
 
 ## 3. Trigger (TRIG-14, TRIG-23 → TRIG-03 → TRIG-CHK1, TRIG-CHK2 → CAD)
 - **Finger groove (12-03 06:05, section 0, TRIG-CHK1 pass 2):** the 15–30 N window is kept. With the finger free over ±4.5 mm, tolerance tails reach 14.1–31.1 N; the groove is narrowed so the finger sits within **±3.0 mm** (arms 26.08–32.16 mm), which passes all 436 tolerance runs. The finger band is `assumed`: Prototype 2 gets a spring-scale pull check on the bench.
