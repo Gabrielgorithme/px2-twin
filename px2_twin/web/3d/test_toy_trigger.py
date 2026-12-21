@@ -111,12 +111,12 @@ def _bake_packs(base: str) -> dict[str, float]:
 B64 = "const b64 = (f) => { const u = new Uint8Array(f.buffer, 0, f.length * 8); let r = ''; for (let i = 0; i < u.length; i += 0x8000) r += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(r); };"
 
 # the four scripts of acceptance 2, as simulate_trigger's event lists (filled with the hold offsets in the test)
-def _scripts(TM, T):
+def _scripts(TM, T, band_deg=3.25):
     def to(deg):
         qc, qf = T.look(deg * TM.D2R, False)
         return deg + ((qc + qf) / T.K) / TM.D2R      # the finger's target that holds the trigger at deg, pulling
 
-    p1, p25, pb = to(1.0), to(2.5), to(3.25)
+    p1, p25, pb = to(1.0), to(2.5), to(band_deg)
     return {
         "pull_1": ([(0.0, 0.0), (0.02, p1), (0.04, p1), (0.04, None)], 0.06),
         "pull_2p5": ([(0.0, 0.0), (0.02, p25), (0.04, p25), (0.04, None)], 0.07),
@@ -216,7 +216,13 @@ def test_play_trigger(twin_server):
         assert c.js("PX2V.toy.TT.scheme") == scheme and c.js("PX2V.toy.TT.h") == TM.DT
 
         # ---------------------------------------------------- 2a. the step: simulate_trigger, four scripts, T-port
-        scripts = _scripts(TM, T)
+        # TRIG-INSERT: the let-go inside the held band is at the band's middle from the pack, not a fixed 3.25 deg (the
+        # CAD's roller and release block moved p2_sized's band to 3.258-3.899 deg; 3.25 fell outside it). Same check.
+        brow = next(q for q in m["return_sweep"] if q["F_N"] == m["string_force_N"] and q["mu_ns"] == m["friction"]["mu_ns"]
+                    and q["mu_st"] == m["friction"]["mu_st"])
+        band_mid = 0.5 * (brow["self_return_below_deg"] + m["build"]["sear_break_deg"])
+        assert 2.5 < brow["self_return_below_deg"] - 0.1
+        scripts = _scripts(TM, T, band_mid)
         scen = [[k, [[t, a] for t, a in ev], te] for k, (ev, te) in scripts.items()]
         sim_js = c.js(SIM_JS.replace("%B64%", B64).replace("%SCEN%", json.dumps(scen)))
         assert sim_js["scheme"] == scheme
@@ -242,7 +248,7 @@ def test_play_trigger(twin_server):
         assert port["pull_1"]["events"][:1] == ["rest"] and port["pull_1"]["end_deg"] == 0.0
         assert port["pull_2p5"]["events"][:1] == ["rest"] and port["pull_2p5"]["end_deg"] == 0.0
         assert port["band_3p25"]["events"] == [] and port["band_3p25"]["end_w"] == 0.0
-        assert abs(port["band_3p25"]["end_deg"] - 3.25) < 0.05
+        assert abs(port["band_3p25"]["end_deg"] - band_mid) < 0.05
         assert "break" in port["slow_break"]["events"]
         report["simulate_trigger"] = port
 
@@ -297,7 +303,9 @@ def test_play_trigger(twin_server):
         sim, state, _res, _curve = TT.latched_sim(inp)
         lt = inp["design"].latch
         F = m["string_force_N"]
-        assert F == float(inp["lc"]["F_string_N"])
+        # the build's latched force, unrounded (TRIG-INSERT: latch_contact reports it rounded to 0.1 N, and a rerun at the
+        # rounded value can land one break tick off; Gabriel 12-20 ~14:55 "if tests become obsolete tweak them")
+        assert F == TT.latched_force(inp) and round(F, 1) == float(inp["lc"]["F_string_N"])
         mode = TT.mode_of_model(m["play_model"])
         r_mm = m["finger_radius_mm"]
         S = TT.Solver(sim, state, lt, F)
@@ -351,14 +359,18 @@ def test_play_trigger(twin_server):
             const r = { hidden: n.hidden, text: n.textContent }; document.getElementById('toy-t-band').click(); t.release('trigger'); t.tstep(20000); return r; })()""")
         assert not note["hidden"] and "assumed" in note["text"] and "stays" in note["text"]
         # Gabriel 12-20 (the sear roller clipped the trigger): uncocked, the open sear's roller holds the trigger back at its
-        # roll floor (the timeline's rest pose: trigger 15.5 deg); the hand pulls it 5 deg further, it returns to the floor
+        # roll floor (the timeline's rest pose); the hand pulls it further, it returns to the floor. TRIG-INSERT: with the
+        # CAD's Ø7 roller the floor is 18.43 deg and the over-travel stop 20.51 deg, so the pull is half the room left to
+        # the stop (at most the former 5 deg) instead of a fixed 5 deg that now runs into the stop (the stop margin is an
+        # open item for the next run, docs/handoffs/TRIG-INSERT.md)
         spring = c.js("""(() => { const t = PX2V.toy; t.pause(true); t.reset('rest'); t.frame(0); t.grab('trigger'); t.tstep(1);
-            const fl = t.rollFloor(-t.sample().poses.sear.angle_deg);
-            t.target('trigger', fl + 5); t.tstep(30000);
-            const p = t.trig(), r = { fl, x: p.x, F: p.tau / t.TT.r_m, latched: p.latched, gauge: t.tgauge(), springN: t.TT.springN, lever: t.state().parts.lever.x };
+            const fl = t.rollFloor(-t.sample().poses.sear.angle_deg), d = Math.min(5, 0.5 * (%STOP% - fl));
+            t.target('trigger', fl + d); t.tstep(30000);
+            const p = t.trig(), r = { fl, d, x: p.x, F: p.tau / t.TT.r_m, latched: p.latched, gauge: t.tgauge(), springN: t.TT.springN, lever: t.state().parts.lever.x };
             t.release('trigger'); let k = 0; while (t.trig().x > fl + 1e-9 && k < 200) { t.tstep(100); k++; }
-            r.back = t.trig().x; return r; })()""")
-        assert spring["latched"] is False and spring["fl"] > 1.0 and spring["x"] > spring["fl"] + 4.9
+            r.back = t.trig().x; return r; })()""".replace("%STOP%", repr(TT.OVERTRAVEL_STOP_DEG)))
+        assert spring["d"] > 0.5 and spring["x"] < TT.OVERTRAVEL_STOP_DEG
+        assert spring["latched"] is False and spring["fl"] > 1.0 and spring["x"] > spring["fl"] + spring["d"] - 0.1
         assert spring["F"] == pytest.approx(spring["springN"], abs=1e-6)          # the spring alone (constant torque)
         assert spring["gauge"]["spring"] and "nothing latched" in spring["gauge"]["text"] and "spring alone" in spring["gauge"]["text"]
         assert spring["back"] == pytest.approx(spring["fl"], abs=1e-9)

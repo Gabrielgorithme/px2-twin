@@ -58,7 +58,7 @@ def bake_trigger_loads(name: str) -> dict[str, Any]:
     from px2_twin.sims.latch_contact.sim import _mu_st
 
     sim, state, _res, _curve = TT.latched_sim(inp)
-    F = float(inp["lc"]["F_string_N"])
+    F = TT.latched_force(inp)   # TRIG-INSERT: the trigger part's force (the build's unrounded latched force)
     if abs(F - tm["string_force_N"]) > 1e-9:
         raise TP.ToyPackRefused(f"latched force {F} N differs from the trigger part's {tm['string_force_N']} N")
     mu = float(lt.mu)
