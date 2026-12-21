@@ -1,0 +1,77 @@
+{
+ "Sear": {
+  "cad": "Components/Sear.SLDPRT",
+  "sha256": "adea466f7b8d51fcd238f094cd31007b1f1e685616a60044381f929b1aae81cb",
+  "mass_props": {
+   "mass_g": 2.676301,
+   "volume_mm3": 952.4203,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    1.24314,
+    -0.55137,
+    5.26625
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Fillet layer step R0.75 +Y lug flank",
+    "volume_mm3": 474.5608
+   },
+   {
+    "name": "Fillet layer steps R0.75 -Y",
+    "volume_mm3": 477.8594
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w3\\scratch\\cr\\steps\\Sear.step",
+  "step_ok": true,
+  "step_sha256": "4583f69880be16b70220c4171bf48aae021eeba982e9c7057462c3d2c7fe4f18"
+ },
+ "SliderBody_MidPlateV2": {
+  "cad": "Components/SliderBody_MidPlateV2.SLDPRT",
+  "sha256": "b04fe3b26e5cc24953a456efbc80e9f9598d279968282fa30968bfef0e21868c",
+  "mass_props": {
+   "mass_g": 35.654099,
+   "volume_mm3": 12688.2913,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -10.71144,
+    127.96659,
+    1.82198
+   ]
+  },
+  "bodies": [
+   {
+    "name": "Cut-StowStep2",
+    "volume_mm3": 12688.2913
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w3\\scratch\\cr\\steps\\SliderBody_MidPlateV2.step",
+  "step_ok": true,
+  "step_sha256": "d6a5fe20ed67ab07659dca9d4391e87ffe2c4d90e6545f4447aa6a1144dd9683"
+ },
+ "MirrorSliderBody_MidPlateV2": {
+  "cad": "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+  "sha256": "6011308b6fbed3aabbb87d103ab5e3318758a284433f701f73195c1c5640be63",
+  "mass_props": {
+   "mass_g": 35.654099,
+   "volume_mm3": 12688.2913,
+   "density_g_cm3": 2.81,
+   "com_mm": [
+    -10.71144,
+    127.96659,
+    -1.82198
+   ]
+  },
+  "bodies": [
+   {
+    "name": "<SliderBody_MidPlateV2>-<Cut-StowStep2>",
+    "volume_mm3": 12688.2913
+   }
+  ],
+  "step": "C:\\PX2work\\wt2\\w3\\scratch\\cr\\steps\\MirrorSliderBody_MidPlateV2.step",
+  "step_ok": true,
+  "step_sha256": "7d928033e00cba5459c3be3dfb644f490e31959145c5fbf80e63ce1e9b0bf28e"
+ },
+ "_cad_identical_after": true,
+ "_changed": []
+}

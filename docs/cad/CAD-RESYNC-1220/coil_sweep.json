@@ -1,0 +1,38 @@
+{
+ "_labels": "simulated 2D (sweep and seated coil); measured (as-drawn coil from the CAD mesh).",
+ "rule_mm": 0.2,
+ "mesh_set": "px2_2026-12-21",
+ "y_extent_B": {
+  "coil": [
+   -0.525,
+   5.075
+  ],
+  "TriggerLeft#1": [
+   -0.0,
+   5.25
+  ],
+  "TriggerRight#1": [
+   -5.25,
+   0.0
+  ]
+ },
+ "seated_model": {
+  "coil_axis_B": [
+   -210.621,
+   11.662
+  ],
+  "to_trigger_sweep_mm": 0.1725
+ },
+ "as_drawn": {
+  "coil_centre_B": [
+   -210.497,
+   12.25
+  ],
+  "coil_outer_r_mm": 3.5,
+  "to_trigger_sweep_mm": 0.7577
+ },
+ "earlier": {
+  "SEAR-CAD 12-19 (seated)": 0.235,
+  "SEAR-MARGIN 12-20 (seated, today's environment files)": 0.172
+ }
+}

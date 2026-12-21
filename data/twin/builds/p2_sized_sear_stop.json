@@ -38,7 +38,7 @@
     ],
     [
      -2.0,
-     34.33
+     34.336
     ],
     [
      -1.5,
@@ -170,7 +170,7 @@
     ],
     [
      14.5,
-     85.436
+     85.451
     ],
     [
      15.0,
@@ -230,11 +230,11 @@
     ],
     [
      22.0,
-     100.611
+     100.629
     ],
     [
      22.5,
-     101.51
+     101.454
     ],
     [
      23.0,
@@ -246,54 +246,78 @@
     ],
     [
      24.0,
-     103.757
+     103.813
     ],
     [
      24.5,
-     104.505
+     104.534
     ],
     [
      25.0,
-     105.217
+     105.245
     ],
     [
      25.5,
-     105.882
+     105.921
     ],
     [
      26.0,
-     106.585
+     106.624
     ],
     [
      26.5,
-     107.112
+     107.208
     ],
     [
      27.0,
-     107.464
+     107.829
     ],
     [
      27.5,
-     107.617
+     108.427
     ],
     [
      28.0,
-     107.483
+     108.984
     ],
     [
      28.5,
-     106.99
+     109.49
     ],
     [
      29.0,
-     105.83
+     110.021
     ],
     [
      29.5,
-     102.578
+     110.53
+    ],
+    [
+     30.0,
+     110.858
+    ],
+    [
+     30.5,
+     111.006
+    ],
+    [
+     31.0,
+     110.895
+    ],
+    [
+     31.5,
+     110.429
+    ],
+    [
+     32.0,
+     109.34
+    ],
+    [
+     32.5,
+     106.54
     ]
    ],
-   "tracked_to_opening_deg": 29.5,
+   "tracked_to_opening_deg": 32.5,
    "beyond": "held at the last tracked value (assumed)",
    "source": "SEAR-CAD's wire model (sear_session4.track at the new coil axis, tune to the latch closing above), simulated 2D on assumed spring data"
   },
@@ -301,7 +325,7 @@
    "T0_Nmm": 68.06,
    "preload_deg": 5.3,
    "free_included_deg": 187.1,
-   "sigma_over_Rm": 0.425
+   "sigma_over_Rm": 0.443
   },
   "old": {
    "twin_latch_Nmm": 15.0,
@@ -311,18 +335,18 @@
   }
  },
  "sear": {
-  "mass_g": 2.663,
-  "mass_source": "Sear.SLDPRT 12-19 (SEAR-CAD s21: 2.663 g in 7075-T6); STEP read-back 947.529 mm3 x 2.81 g/cm3 (CAD-RESYNC-1219), from CAD",
-  "I_body_kg_m2": 8.613293012748284e-08,
-  "I_total_kg_m2": 3.257593324165204e-07,
+  "mass_g": 2.676,
+  "mass_source": "Sear.SLDPRT 12-21 (SEAR-EDGE's rounded Sear); STEP read-back 952.415 mm3 x 2.81 g/cm3 (CAD-RESYNC-1220), from CAD",
+  "I_body_kg_m2": 8.668777380653802e-08,
+  "I_total_kg_m2": 3.263141149738829e-07,
   "parts": [
    {
     "node": "Sear#1",
     "material": "7075-T6",
-    "volume_mm3": 947.529,
-    "mass_g": 2.6626,
+    "volume_mm3": 952.415,
+    "mass_g": 2.6763,
     "com_dist_mm": 1.358,
-    "I_pivot_g_mm2": 86.13
+    "I_pivot_g_mm2": 86.69
    },
    {
     "node": "SearRollerAxle#1",
@@ -356,89 +380,89 @@
     "material": "steel",
     "volume_mm3": 4.511,
     "mass_g": 0.0354,
-    "com_dist_mm": 11.952,
+    "com_dist_mm": 12.245,
     "own_axis_counted": false,
-    "I_pivot_g_mm2": 5.06
+    "I_pivot_g_mm2": 5.31
    },
    {
     "node": "SearNeedle#2",
     "material": "steel",
     "volume_mm3": 4.511,
     "mass_g": 0.0354,
-    "com_dist_mm": 12.467,
+    "com_dist_mm": 12.503,
     "own_axis_counted": false,
-    "I_pivot_g_mm2": 5.5
+    "I_pivot_g_mm2": 5.54
    },
    {
     "node": "SearNeedle#3",
     "material": "steel",
     "volume_mm3": 4.511,
     "mass_g": 0.0354,
-    "com_dist_mm": 12.369,
+    "com_dist_mm": 12.136,
     "own_axis_counted": false,
-    "I_pivot_g_mm2": 5.42
+    "I_pivot_g_mm2": 5.22
    },
    {
     "node": "SearNeedle#4",
     "material": "steel",
     "volume_mm3": 4.511,
     "mass_g": 0.0354,
-    "com_dist_mm": 11.692,
+    "com_dist_mm": 11.272,
     "own_axis_counted": false,
-    "I_pivot_g_mm2": 4.84
+    "I_pivot_g_mm2": 4.5
    },
    {
     "node": "SearNeedle#5",
     "material": "steel",
     "volume_mm3": 4.511,
     "mass_g": 0.0354,
-    "com_dist_mm": 10.685,
+    "com_dist_mm": 10.252,
     "own_axis_counted": false,
-    "I_pivot_g_mm2": 4.04
+    "I_pivot_g_mm2": 3.72
    },
    {
     "node": "SearNeedle#6",
     "material": "steel",
     "volume_mm3": 4.511,
     "mass_g": 0.0354,
-    "com_dist_mm": 9.795,
+    "com_dist_mm": 9.576,
     "own_axis_counted": false,
-    "I_pivot_g_mm2": 3.4
+    "I_pivot_g_mm2": 3.25
    },
    {
     "node": "SearNeedle#7",
     "material": "steel",
     "volume_mm3": 4.511,
     "mass_g": 0.0354,
-    "com_dist_mm": 9.515,
+    "com_dist_mm": 9.649,
     "own_axis_counted": false,
-    "I_pivot_g_mm2": 3.21
+    "I_pivot_g_mm2": 3.3
    },
    {
     "node": "SearNeedle#8",
     "material": "steel",
     "volume_mm3": 4.511,
     "mass_g": 0.0354,
-    "com_dist_mm": 10.025,
+    "com_dist_mm": 10.425,
     "own_axis_counted": false,
-    "I_pivot_g_mm2": 3.56
+    "I_pivot_g_mm2": 3.85
    },
    {
     "node": "SearNeedle#9",
     "material": "steel",
     "volume_mm3": 4.511,
     "mass_g": 0.0354,
-    "com_dist_mm": 11.008,
+    "com_dist_mm": 11.451,
     "own_axis_counted": false,
-    "I_pivot_g_mm2": 4.29
+    "I_pivot_g_mm2": 4.64
    }
   ],
   "pivot_B": [
    -195.4327,
    9.5901
   ],
-  "mesh_set": "px2_2026-12-20",
-  "source": "volume integrals of the px2_2026-12-20 export meshes (trimesh, parallel axis to the sear pivot), scaled to the CAD volume for the body; densities assumed (7075-T6 2.81, steel 7.85 g/cm3); the roller and needles spin free on the axle: mass at their centre only",
+  "mesh_set": "px2_2026-12-21",
+  "source": "volume integrals of the px2_2026-12-21 export meshes (trimesh, parallel axis to the sear pivot), scaled to the CAD volume for the body; densities assumed (7075-T6 2.81, steel 7.85 g/cm3); the roller and needles spin free on the axle: mass at their centre only",
   "old": {
    "I_sear_kg_m2": 2.6255183788338593e-07,
    "source": "docs/trig_stops/release_model.py INPUTS: 5.56 g 4140 sear x rg^2 of the old silhouette (body only, no pins)"
@@ -448,7 +472,7 @@
   "first_contact_open_deg": 33.4,
   "first_contact_source": "SEAR-CAD s17/s18 design (flatface_s17.py A0 -33.4 deg, today's release timing kept); SEAR-ASM measured -33.4 deg in A. Slider (data/cad_snapshots/2026-12-20_SEAR-ASM.json), from CAD",
   "room_end_open_deg": 48.5,
-  "width_mm": 8.1,
+  "width_mm": 7.85,
   "r_mm": [
    6.0,
    6.25,
@@ -468,24 +492,32 @@
    9.75
   ],
   "t_mm": [
-   2.8,
-   3.0,
-   3.15,
-   3.35,
-   3.55,
-   3.7,
-   3.9,
-   4.05,
-   4.25,
-   4.4,
-   4.6,
-   4.75,
-   4.85,
-   4.65,
-   4.5,
-   4.4
+   2.848,
+   3.025,
+   3.202,
+   3.38,
+   3.557,
+   3.734,
+   3.911,
+   4.089,
+   4.266,
+   4.443,
+   4.621,
+   4.798,
+   4.975,
+   5.152,
+   5.33,
+   5.507
   ],
-  "I2_mm2": 58.0093,
+  "I2_mm2": 55.7995,
+  "block_source": "measured on the saved StopBlock98A, mesh set px2_2026-12-21 (CAD-RESYNC-1220 block_measured(): chord along the face normal, W = y overlap of block -5.50..2.60 and lug -5.25..3.50)",
+  "drawn_design": {
+   "width_mm": 8.1,
+   "I2_mm2": 58.0093,
+   "W_I2": 469.88,
+   "source": "SEAR-CAD flatface_s18.json blocks real_b2.5 (the stepped back, block length)"
+  },
+  "W_I2": 438.03,
   "law": "M = E_c W I2 sin(dtheta) about the sear pivot, dtheta = opening past first contact; strain e(r) = r sin(dtheta) / t(r) (SEAR-CAD flatface_s18.py block_rows, linear Winkler layer, estimate)",
   "E_c_MPa": {
    "soft_gent": 42.3,
@@ -580,6 +612,7 @@
     }
    }
   },
+  "check_source": "SEAR-CAD's judged rows on the drawn design profile (real_b2.5, W 8.1), kept as judged",
   "old": {
    "open_deg": 34.69,
    "arm_mm": 5.333810103725109,

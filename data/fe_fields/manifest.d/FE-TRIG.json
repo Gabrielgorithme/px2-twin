@@ -77,15 +77,15 @@
    "display_mesh": false,
    "display_mesh_note": "the twin's Sear#1 GLB keeps each half's own split face (two touching shells, 1241.8 mm2) while the FE body is the fused sear (1090.9 mm2): -12.2 % in area, over the 0.5 % display-mesh limit, so the twin uses the v1.1 twin-vertex field (FE-SEAR-1219)",
    "mirror_parts": [],
-   "fe_key": "f059a61ad6cdfcdf",
+   "fe_key": "79b21b56fb5a4a75",
    "body": 0,
    "load_case": "L2_latched_600N_mu030_4140",
    "case_group": "latched",
-   "material": "7075-T6 (the id keeps FE-TRIG's name '_4140' so the p2_pick variant on px2_2026-12-14 still pairs with it; this field is the 7075-T6 sear of Gabriel's 12-20 CAD, FE-SEAR-1219)",
+   "material": "7075-T6 (the id keeps FE-TRIG's name '_4140' so the p2_pick variant on px2_2026-12-14 still pairs with it; this field is the 7075-T6 rounded sear of Gabriel's 12-21 CAD, SEAR-EDGE)",
    "load": "latched 600 N mu=0.30, latch twin row l2cad_v-0.52_c2.8_s-10.1_d600_mu030_rest-0.95: N_ns=1040.5 N on the nose dowel plus the moment-balancing friction T_ns=-32.16 N, N_st=417.5 N on the roller axle, cosine bearings on the two cheek holes; pivot bore held as a rigid frictionless pin (FE-SEAR-1219 latched.py)",
    "allowable_MPa": 460.0,
    "allowable_name": "7075-T6, 460 MPa at 600 N (Gabriel 12-17 all-7075; SEAR-7075D / SEAR-CAD limit; 369.8 MPa at 408 N)",
-   "source": "FE-SEAR-1219 3D sear on the 12-20 CAD STEP (docs/fe/sear_1219/latched.py, docs/fe/inputs/Sear_2026-12-20.step), CalculiX C3D10 via tools/fe on Winder, two-density check at the peak",
+   "source": "SEAR-EDGE stage C (h 0.05, 608 428 nodes) on the rounded 12-21 CAD STEP (docs/fe/sear_edge/latched.py, docs/fe/inputs/Sear_2026-12-21.step), CalculiX C3D10 via tools/fe on Winder, three densities, every one of FE-SEAR-1219's 22 spots converged (largest h 0.1 -> 0.05 change 1.20 %); re-registered by CAD-RESYNC-1220 (old key f059a61ad6cdfcdf, FE-SEAR-1219 sharp 12-20 Sear)",
    "scaling": {
     "mode": "linear",
     "channel": "N_ns_N",
@@ -99,228 +99,8 @@
     "valid_u_max": 1.0,
     "note": "Linear elastic 7075-T6 sear; scales with N_ns_N while N_st_N/N_ns_N stays within 15% of the reference ratio (mu=0.30)."
    },
-   "not_converged": [
-    {
-     "region": "+y nose-dowel hole (bearing load applied on its face)",
-     "at_B": [
-      -191.8661,
-      4.375,
-      15.0235
-     ],
-     "radius_mm": 2.2,
-     "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; the nose-dowel hole edge is SEAR-CAD's own row F3 (dowel in its hole)"
-    },
-    {
-     "region": "-y nose-dowel hole (bearing load applied on its face)",
-     "at_B": [
-      -191.8661,
-      -4.375,
-      15.0235
-     ],
-     "radius_mm": 2.2,
-     "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges; the nose-dowel hole edge is SEAR-CAD's own row F3 (dowel in its hole)"
-    },
-    {
-     "region": "+y roller-axle hole (bearing load applied on its face)",
-     "at_B": [
-      -202.273,
-      4.375,
-      0.9687
-     ],
-     "radius_mm": 1.9,
-     "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges"
-    },
-    {
-     "region": "-y roller-axle hole (bearing load applied on its face)",
-     "at_B": [
-      -202.273,
-      -4.375,
-      0.9687
-     ],
-     "radius_mm": 1.9,
-     "reason": "load-application hole: the cosine bearing pressure ends at the cheek's hole edges"
-    },
-    {
-     "region": "+y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
-     "at_B": [
-      -193.26,
-      3.5,
-      16.58
-     ],
-     "radius_mm": 1.2,
-     "reason": "sharp re-entrant step where the cheek overhangs the centre layer cut back round the nut: first pass 276.7 MPa at B(-193.30, 3.5, 15.74), +7.5 % from h 0.222 to 0.111 mm and moving 1.6 mm (FE-SEAR-1219 key 9c81bc2993f52d34): singular, not a stress; SEAR-CAD's drawing note (bull-nose cutter >= R0.25 at the layer steps) rounds it"
-    },
-    {
-     "region": "-y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
-     "at_B": [
-      -193.26,
-      -3.5,
-      16.58
-     ],
-     "radius_mm": 1.2,
-     "reason": "sharp re-entrant step where the cheek overhangs the centre layer cut back round the nut: first pass 276.7 MPa at B(-193.30, 3.5, 15.74), +7.5 % from h 0.222 to 0.111 mm and moving 1.6 mm (FE-SEAR-1219 key 9c81bc2993f52d34): singular, not a stress; SEAR-CAD's drawing note (bull-nose cutter >= R0.25 at the layer steps) rounds it"
-    },
-    {
-     "region": "+y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
-     "at_B": [
-      -198.9,
-      3.5,
-      2.5
-     ],
-     "radius_mm": 1.6,
-     "reason": "sharp re-entrant layer step by the roller fork: -y 233.3 MPa, +27.8 % from h 0.386 to 0.193 mm (key e0f013d70e3d5fc8); +y 261.5 MPa, +23.1 % from h 0.30 to 0.15 mm (key 76078da19bdab8ef): singular, not a stress; the drawing note's R0.25 bull-nose rounds it"
-    },
-    {
-     "region": "-y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
-     "at_B": [
-      -198.9,
-      -3.5,
-      2.5
-     ],
-     "radius_mm": 1.6,
-     "reason": "sharp re-entrant layer step by the roller fork: -y 233.3 MPa, +27.8 % from h 0.386 to 0.193 mm (key e0f013d70e3d5fc8); +y 261.5 MPa, +23.1 % from h 0.30 to 0.15 mm (key 76078da19bdab8ef): singular, not a stress; the drawing note's R0.25 bull-nose rounds it"
-    },
-    {
-     "region": "+y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -201.8,
-      3.5,
-      4.6
-     ],
-     "radius_mm": 1.5,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "-y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -201.8,
-      -3.5,
-      4.6
-     ],
-     "radius_mm": 1.5,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "+y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -193.608,
-      3.5,
-      19.071
-     ],
-     "radius_mm": 1.0,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "-y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -193.608,
-      -3.5,
-      19.071
-     ],
-     "radius_mm": 1.0,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "+y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -193.3,
-      3.5,
-      17.8
-     ],
-     "radius_mm": 1.0,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "-y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -193.3,
-      -3.5,
-      17.8
-     ],
-     "radius_mm": 1.0,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "+y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -193.6,
-      3.5,
-      13.865
-     ],
-     "radius_mm": 1.0,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "-y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -193.6,
-      -3.5,
-      13.865
-     ],
-     "radius_mm": 1.0,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "+y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -190.22,
-      3.5,
-      15.83
-     ],
-     "radius_mm": 1.0,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "-y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -190.22,
-      -3.5,
-      15.83
-     ],
-     "radius_mm": 1.0,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "+y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -190.435,
-      3.5,
-      11.345
-     ],
-     "radius_mm": 2.3,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "-y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -190.435,
-      -3.5,
-      11.345
-     ],
-     "radius_mm": 2.3,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "+y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -192.075,
-      3.5,
-      16.853
-     ],
-     "radius_mm": 1.0,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    },
-    {
-     "region": "-y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
-     "at_B": [
-      -192.075,
-      -3.5,
-      16.853
-     ],
-     "radius_mm": 1.0,
-     "reason": "sharp re-entrant centre/cheek layer step (the same feature as the nose-arm and roller-fork steps): the axle-lug step reached 401.4 MPa at B(-202.17, 3.5, 4.77), +60.4 % from h 0.104 to 0.052 mm (key bd002f0adcf8ade5), SEAR-CAD's singular axle-lug step; every other step spot of that pass (127-183 MPa at h 0.2-0.8) rises the same way when refined: singular, not a stress; the drawing note's R0.25 bull-nose rounds them"
-    }
-   ]
+   "peak_to_nearest_vertex": true,
+   "peak_projection_note": "Converged roller-axle bore peak (275.0 MPa, SEAR-EDGE stage C, -0.04 % from h 0.1 to 0.05) lies 0.515 mm from the nearest vertex of the twin's Sear GLB (3682 vertices; FE element 0.065 mm at the peak); vertex sampling read 238.4 MPa (-13.3 %). main's opt-in peak_to_nearest_vertex (FE-CAM) carries the FE peak onto that nearest vertex (conservative, check.peak_projected_to_vertex). CAD-RESYNC-1220."
   },
   {
    "part": "TriggerLeft#1",

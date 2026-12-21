@@ -19,6 +19,12 @@ holds the latch torque) and by the Play toy's release replay (px2_twin/toy/toy_t
           flatface_s18.json blocks real_b2.5, W 8.1 mm), its law M = E_c W sin(dtheta) int r^2/t dr (SEAR-CAD's linear
           Winkler law, estimate), E_c over the 98A band 42.3-200 MPa (SEAR-CAD session 14 / 18), Play shows the nominal
           Gent 66.9 MPa (assumed).
+          CAD-RESYNC-1220 (coordinator note 12-20 ~11:45): W and t(r) are now measured on the saved StopBlock98A in the
+          mesh set (block_measured()): t(r) = the chord through the block's section along the face normal at each
+          radius of the radial front face (r 6.0..9.75 from the pivot), W = the y overlap of the block (-5.5..2.6)
+          with the sear lug at first contact (-5.25..3.5) = 7.85 mm. The same measurement on px2_2026-12-20 gives
+          the drawn stepped profile exactly (I2 58.0085 vs SEAR-CAD's 58.0093); on px2_2026-12-21 the back is
+          SEAR-BACKER's flat line on the HSS bar. The sear body is the 12-21 read (SEAR-EDGE's rounded Sear).
 
     python docs/twin/TWIN-SEAR-1219/sear_inputs.py   -> data/twin/builds/p2_sized_sear_stop.json
 Labels: spring data assumed (stock part, coil formula); geometry measured (CAD read-back, export meshes) or simulated
@@ -33,7 +39,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "data" / "twin" / "builds" / "p2_sized_sear_stop.json"
-MESH_SET = "px2_2026-12-20"
+MESH_SET = "px2_2026-12-21"   # CAD-RESYNC-1220 (was px2_2026-12-20)
 PIVOT_B = (-195.4327, 9.5901)          # sear pivot, frame B (x, z): SEAR-CHK / TRIG-FIX, CAD-RESYNC-1219 sear_profiles.py
 RHO_7075, RHO_STEEL = 2.81e-3, 7.85e-3  # g/mm3, assumed
 PIN_D = (-210.5, 12.25)
@@ -92,7 +98,7 @@ def spring():
 def sear_inertia():
     import trimesh
     sc = trimesh.load(ROOT / "px2_twin" / "web" / "3d" / "meshes" / MESH_SET / "px2.glb", force="scene")
-    cad = json.loads((ROOT / "docs/cad/CAD-RESYNC-1219/sear_cad_profiles_2026-12-20.json").read_text(encoding="utf-8"))
+    cad = json.loads((ROOT / "docs/cad/CAD-RESYNC-1220/sear_cad_profiles_2026-12-21.json").read_text(encoding="utf-8"))
     rows, tot = [], 0.0
 
     def body(node):
@@ -117,8 +123,8 @@ def sear_inertia():
                      "mass_g": round(float(m.volume) * rho, 4), "com_dist_mm": round(math.sqrt(d2), 3),
                      "own_axis_counted": own, "I_pivot_g_mm2": round(I, 2)})
         tot += I
-    return {"mass_g": round(mass, 3), "mass_source": "Sear.SLDPRT 12-19 (SEAR-CAD s21: 2.663 g in 7075-T6); STEP "
-                                                     "read-back 947.529 mm3 x 2.81 g/cm3 (CAD-RESYNC-1219), from CAD",
+    return {"mass_g": round(mass, 3), "mass_source": "Sear.SLDPRT 12-21 (SEAR-EDGE's rounded Sear); STEP read-back "
+                                                     "%.3f mm3 x 2.81 g/cm3 (CAD-RESYNC-1220), from CAD" % cad["step_volume_mm3"],
             "I_body_kg_m2": I_body * 1e-9, "I_total_kg_m2": tot * 1e-9, "parts": rows,
             "pivot_B": list(PIVOT_B), "mesh_set": MESH_SET,
             "source": "volume integrals of the %s export meshes (trimesh, parallel axis to the sear pivot), scaled to "
@@ -129,18 +135,56 @@ def sear_inertia():
                               "(body only, no pins)"}}
 
 
+FACE_B = ((-199.2891, 14.1864), (-201.6996, 17.0591))   # the block's front face in frame B (x, z): r 6.0 .. 9.75, radial
+LUG_Y = (-5.25, 3.5)                                     # sear lug y at first contact (mesh: the sear points on the face)
+
+
+def block_measured(mesh_set=MESH_SET):
+    """CAD-RESYNC-1220: t(r) and the loaded width W of the saved StopBlock98A in ``mesh_set`` (frame B). The block is a
+    prism along y: its section at y_min, the chord along the front face's inward normal at each radius 6.0..9.75 step
+    0.25 (the last a hair inside the corner); W = the y overlap of block and lug."""
+    sys.path.insert(0, str(ROOT))
+    from shapely.geometry import LineString, Point, Polygon
+    from tools.fe import twin
+    V = np.asarray(twin.part_mesh("StopBlock98A#1", mesh_set, merged=True).vertices)
+    y0, y1 = float(V[:, 1].min()), float(V[:, 1].max())
+    sec = V[np.abs(V[:, 1] - y0) < 1e-3][:, [0, 2]]
+    c = sec.mean(0)
+    poly = Polygon(sec[np.argsort(np.arctan2(sec[:, 1] - c[1], sec[:, 0] - c[0]))])
+    assert poly.is_valid
+    pv, A, B = np.array(PIVOT_B), np.array(FACE_B[0]), np.array(FACE_B[1])
+    u = (B - A) / np.linalg.norm(B - A)
+    n = np.array([-u[1], u[0]])
+    if not poly.contains(Point(*(A + 0.5 * u + 0.1 * n))):
+        n = -n
+    assert abs(float(u[0] * (A - pv)[1] - u[1] * (A - pv)[0])) < 1e-3          # the face is radial
+    r = np.arange(6.0, 9.75 + 1e-9, 0.25)
+    t = np.array([LineString([pv + min(x, 9.7495) * u - 0.01 * n, pv + min(x, 9.7495) * u + 20 * n]).intersection(poly).length
+                  for x in r])
+    W = min(y1, LUG_Y[1]) - max(y0, LUG_Y[0])
+    return {"r": r, "t": t, "W": W, "block_y": (y0, y1), "section_area_mm2": float(poly.area)}
+
+
 def stop():
     ff = json.loads((ROOT / "docs/sear_cad/flatface_s18.json").read_text(encoding="utf-8"))
     b = ff["blocks"]["real_b2.5"]
-    r, t = np.array(b["r"]), np.array(b["t"])
+    bm = block_measured()
+    r, t = bm["r"], bm["t"]
     I2 = float(np.trapezoid(r ** 2 / t, r))
+    I2_drawn = float(np.trapezoid(np.array(b["r"]) ** 2 / np.array(b["t"]), np.array(b["r"])))
     E = {k: b[k]["E_c_MPa"] for k in ("soft_gent", "nominal_gent", "stiff_gent", "nominal_secant", "stiff_secant")}
     return {"first_contact_open_deg": 33.4,
             "first_contact_source": "SEAR-CAD s17/s18 design (flatface_s17.py A0 -33.4 deg, today's release timing "
                                     "kept); SEAR-ASM measured -33.4 deg in A. Slider (data/cad_snapshots/"
                                     "2026-12-20_SEAR-ASM.json), from CAD",
-            "room_end_open_deg": 48.5, "width_mm": 8.1, "r_mm": list(b["r"]), "t_mm": list(b["t"]),
-            "I2_mm2": round(I2, 4),
+            "room_end_open_deg": 48.5, "width_mm": round(bm["W"], 4), "r_mm": [round(float(v), 3) for v in r],
+            "t_mm": [round(float(v), 3) for v in t], "I2_mm2": round(I2, 4),
+            "block_source": ("measured on the saved StopBlock98A, mesh set %s (CAD-RESYNC-1220 block_measured(): chord "
+                             "along the face normal, W = y overlap of block %.2f..%.2f and lug %.2f..%.2f)"
+                             % (MESH_SET, bm["block_y"][0], bm["block_y"][1], LUG_Y[0], LUG_Y[1])),
+            "drawn_design": {"width_mm": 8.1, "I2_mm2": round(I2_drawn, 4), "W_I2": round(8.1 * I2_drawn, 2),
+                             "source": "SEAR-CAD flatface_s18.json blocks real_b2.5 (the stepped back, block length)"},
+            "W_I2": round(bm["W"] * I2, 2),
             "law": "M = E_c W I2 sin(dtheta) about the sear pivot, dtheta = opening past first contact; strain "
                    "e(r) = r sin(dtheta) / t(r) (SEAR-CAD flatface_s18.py block_rows, linear Winkler layer, estimate)",
             "E_c_MPa": E, "E_c_play": "nominal_gent",
@@ -148,6 +192,7 @@ def stop():
             "elastic": True,
             "elastic_note": "no restitution loss (the toy replay's undamped contacts, an upper bound on the rebound)",
             "check": {k: {"408": b[k]["408"], "600": b[k]["600"]} for k in E},
+            "check_source": "SEAR-CAD's judged rows on the drawn design profile (real_b2.5, W 8.1), kept as judged",
             "old": {"open_deg": 34.69, "arm_mm": 5.333810103725109, "k_N_per_m": 1.5e7,
                     "source": "TRIG-HW hard Ø2 pin stop with the round sleeve (docs/trig_stops/release_model.py "
                               "INPUTS sear_stop, K_HARD)"}}

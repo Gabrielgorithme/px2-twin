@@ -6,7 +6,7 @@
    {"file": "FE-COCK.json", "part": "SliderBody_OutPlateV2#1", "load_case": "latched_rear_stop_E40_cock", "old_fe_key": "aa3c84f446506585", "fe_key": "24b75513765727be", "status": "final on px2_2026-12-20"},
    {"file": "FE-HANDLE.json", "part": "SliderBody_MidPlate2#1", "load_case": "latched_517_mu030", "old_fe_key": "c9d8dfe195bfe6b2", "fe_key": "55f96d3ee3620c4a", "status": "final on px2_2026-12-20"},
    {"file": "FE-MOVE3.json", "part": "SliderBody_OutPlateV2#1", "load_case": "moving_cocking_outplate_E40", "old_fe_key": "384dd522e1cb3536", "fe_key": "9f3bf5e19c4024a4", "station_cache": "moving_outplate_v4", "status": "final on px2_2026-12-20, TWIN-MESH-1220's TEMPORARY flag removed"},
-   {"file": "FE-MOVE.json", "part": "SliderBody_MidPlateV2#1", "load_case": "L1_cocking_MID_BR_pick_7075", "fe_key": "37470a4bc8f237a4", "resolved_12_20_fe_key": "f6565c5271d598c8", "status": "TEMPORARY, owner CAD-RESYNC-1220 (coordinator 12-20 ~11:30 option B)"}
+   {"file": "FE-MOVE.json", "part": "SliderBody_MidPlateV2#1", "load_case": "L1_cocking_MID_BR_pick_7075", "fe_key": "37470a4bc8f237a4", "resolved_12_20_fe_key": "f6565c5271d598c8", "status": "final: re-registered by CAD-RESYNC-1220 on f0ecc4a2415d80c9 (px2_2026-12-21), TEMPORARY flag removed"}
   ]
  }
 }

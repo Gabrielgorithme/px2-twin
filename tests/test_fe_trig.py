@@ -204,8 +204,12 @@ def test_fe_fields_manifest_and_exported_v11():
         assert (vm >= 0.0).all()
 
         assert meta["fe_key"] == ent["fe_key"]
-        if part in ("NutV2#1", "Sear#1", "TriggerLeft#1", "TriggerRight#1"):
+        if part in ("NutV2#1", "TriggerLeft#1", "TriggerRight#1"):
             assert meta["not_converged"], f"{part} should register sharp corner regions under not_converged"
+        if part == "Sear#1":
+            # SEAR-EDGE rounded all 28 layer steps R0.75; its stage C (79b21b56) converges at every one of FE-SEAR-1219's
+            # 22 spots (largest change 1.20 %), so the field registers none and its peak is a converged one
+            assert not meta["not_converged"] and ent["fe_key"] == "79b21b56fb5a4a75", part
         for nc in meta["not_converged"]:
             assert nc["radius_mm"] > 0.0 and nc["vertices"], f"{part}: not_converged region resolves to no twin vertex"
         c = meta["check"]
