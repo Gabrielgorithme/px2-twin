@@ -1,0 +1,96 @@
+{
+ "label": "simulated (rigid), geometry from the CAD export and the STEP of the block",
+ "roller_half_length_mm": 3.0,
+ "sear_arm_starts_at_y_mm": 3.5,
+ "pocket_half_width_mm": 3.5,
+ "before": {
+  "roller_to_halves_min_mm": 0.277,
+  "at_sear_trigger_deg": [
+   0.0,
+   0.0
+  ],
+  "arm_to_cheek_min_mm": 0.741,
+  "arm_at_sear_trigger_deg": [
+   0.0,
+   0.0
+  ],
+  "free_poses_where_roller_touches_halves": 9,
+  "examples": [
+   [
+    -1.0,
+    19.2,
+    0.001
+   ],
+   [
+    -1.0,
+    19.45,
+    0.0
+   ],
+   [
+    -1.0,
+    19.7,
+    0.0
+   ],
+   [
+    -1.0,
+    19.95,
+    0.0
+   ],
+   [
+    -1.0,
+    20.2,
+    0.0
+   ],
+   [
+    -1.0,
+    20.45,
+    0.0
+   ]
+  ]
+ },
+ "copy": {
+  "roller_to_halves_min_mm": 0.392,
+  "at_sear_trigger_deg": [
+   0.0,
+   0.54
+  ],
+  "arm_to_cheek_min_mm": 0.823,
+  "arm_at_sear_trigger_deg": [
+   0.0,
+   0.54
+  ],
+  "free_poses_where_roller_touches_halves": 9,
+  "examples": [
+   [
+    -1.0,
+    19.2,
+    0.001
+   ],
+   [
+    -1.0,
+    19.45,
+    0.0
+   ],
+   [
+    -1.0,
+    19.7,
+    0.0
+   ],
+   [
+    -1.0,
+    19.95,
+    0.0
+   ],
+   [
+    -1.0,
+    20.2,
+    0.0
+   ],
+   [
+    -1.0,
+    20.45,
+    0.0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,693 @@
+{
+ "labels": "simulated (block alone, frictionless rigid pocket), one density unless two h are listed",
+ "rows": [
+  {
+   "block": "old",
+   "contact": "latched",
+   "N_st_N": 414.9,
+   "h_hole_mm": 0.06,
+   "vm_hole_MPa": 218.5,
+   "at": [
+    18.873,
+    1.318,
+    0.336
+   ],
+   "u_static_460": 0.475,
+   "u_fatigue_338": 0.646,
+   "reactions": {
+    "applied_N": [
+     38.41665992808202,
+     -0.02287771332205621,
+     0.0
+    ],
+    "applied_mag_N": 38.41666674009693,
+    "ref_load_N": 38.41666674009693,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -38.416657028282486,
+     0.02287771696132479,
+     -3.343734e-13
+    ],
+    "total_reaction_mag_N": 38.416663840300075,
+    "equilibrium_residual_N": [
+     2.8997995329405057e-06,
+     3.6392685809349956e-09,
+     -3.343734e-13
+    ],
+    "equilibrium_error_N": 2.8998018165933152e-06,
+    "equilibrium_error_pct": 7.548291048287857e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "back",
+      "dofs": "x",
+      "n_nodes": 184,
+      "stabilizer": false,
+      "force_N": [
+       -38.41666,
+       4.035166e-16,
+       -0.007016918
+      ],
+      "mag_N": 38.416660640830536,
+      "pct_of_applied": 99.99998412338469
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "foot",
+      "dofs": "y",
+      "n_nodes": 86,
+      "stabilizer": false,
+      "force_N": [
+       -3.484048e-14,
+       0.02287771,
+       -0.00853763
+      ],
+      "mag_N": 0.024418860351396416,
+      "pct_of_applied": 0.06356319385177041
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "plane strain",
+      "dofs": "z",
+      "n_nodes": 3838,
+      "stabilizer": false,
+      "force_N": [
+       -4.719175028282485,
+       0.033493816961324786,
+       -3.264056e-13
+      ],
+      "mag_N": 4.719293886095634,
+      "pct_of_applied": 12.284495992386367
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 596.9 MPa at (18.06, 1.38, 0.00) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 218.5 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  {
+   "block": "old",
+   "contact": "half",
+   "N_st_N": 414.9,
+   "h_hole_mm": 0.06,
+   "vm_hole_MPa": 146.4,
+   "at": [
+    19.053,
+    1.308,
+    0.129
+   ],
+   "u_static_460": 0.318,
+   "u_fatigue_338": 0.433,
+   "reactions": {
+    "applied_N": [
+     38.314247000806915,
+     2.8033480306283165,
+     0.0
+    ],
+    "applied_mag_N": 38.41666674009692,
+    "ref_load_N": 38.41666674009692,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -38.314250130638314,
+     -2.803348272642392,
+     3.646933e-13
+    ],
+    "total_reaction_mag_N": 38.41666987924442,
+    "equilibrium_residual_N": [
+     -3.129831398496208e-06,
+     -2.4201407544666154e-07,
+     3.646933e-13
+    ],
+    "equilibrium_error_N": 3.1391743175120368e-06,
+    "equilibrium_error_pct": 8.171386494173796e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "back",
+      "dofs": "x",
+      "n_nodes": 184,
+      "stabilizer": false,
+      "force_N": [
+       -38.31425,
+       2.373e-14,
+       -0.007632252
+      ],
+      "mag_N": 38.31425076017761,
+      "pct_of_applied": 99.73340742805148
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "foot",
+      "dofs": "y",
+      "n_nodes": 86,
+      "stabilizer": false,
+      "force_N": [
+       2.462349e-14,
+       -2.803348,
+       -0.0005024785
+      ],
+      "mag_N": 2.803348045032697,
+      "pct_of_applied": 7.297218324531881
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "plane strain",
+      "dofs": "z",
+      "n_nodes": 3978,
+      "stabilizer": false,
+      "force_N": [
+       -5.071433130638317,
+       -0.2982235726423922,
+       3.341424e-13
+      ],
+      "mag_N": 5.080194021670388,
+      "pct_of_applied": 13.22393235217359
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 562.4 MPa at (18.08, 0.94, 0.00) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 146.4 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  {
+   "block": "old",
+   "contact": "junction",
+   "N_st_N": 414.9,
+   "h_hole_mm": 0.06,
+   "vm_hole_MPa": 80.7,
+   "at": [
+    19.139,
+    1.324,
+    0.234
+   ],
+   "u_static_460": 0.175,
+   "u_fatigue_338": 0.239,
+   "reactions": {
+    "applied_N": [
+     38.04450672110325,
+     5.334397038803859,
+     0.0
+    ],
+    "applied_mag_N": 38.41666674009693,
+    "ref_load_N": 38.41666674009693,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -38.04450409469374,
+     -5.334396710666277,
+     3.622883e-14
+    ],
+    "total_reaction_mag_N": 38.41666409356669,
+    "equilibrium_residual_N": [
+     2.6264095041028668e-06,
+     3.281375819952359e-07,
+     3.622883e-14
+    ],
+    "equilibrium_error_N": 2.646828508981938e-06,
+    "equilibrium_error_pct": 6.889792201100421e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "back",
+      "dofs": "x",
+      "n_nodes": 184,
+      "stabilizer": false,
+      "force_N": [
+       -38.04451,
+       8.541615e-15,
+       -0.0008887691
+      ],
+      "mag_N": 38.0445100103814,
+      "pct_of_applied": 99.03126231061817
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "foot",
+      "dofs": "y",
+      "n_nodes": 86,
+      "stabilizer": false,
+      "force_N": [
+       -1.458621e-16,
+       -5.334397,
+       0.0001070169
+      ],
+      "mag_N": 5.3343970010734685,
+      "pct_of_applied": 13.885632080374524
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "plane strain",
+      "dofs": "z",
+      "n_nodes": 4002,
+      "stabilizer": false,
+      "force_N": [
+       -5.39297309469374,
+       -0.5593197106662773,
+       3.674491e-14
+      ],
+      "mag_N": 5.421899790555925,
+      "pct_of_applied": 14.113405067745981
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 595.9 MPa at (18.09, 0.53, 0.50) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 80.7 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  {
+   "block": "new",
+   "contact": "latched",
+   "N_st_N": 420.3,
+   "h_hole_mm": 0.06,
+   "vm_hole_MPa": 210.4,
+   "at": [
+    18.907,
+    1.312,
+    0.424
+   ],
+   "u_static_460": 0.457,
+   "u_fatigue_338": 0.622,
+   "reactions": {
+    "applied_N": [
+     38.897155734832715,
+     -1.2321631281294354,
+     0.0
+    ],
+    "applied_mag_N": 38.91666674105262,
+    "ref_load_N": 38.91666674105262,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -38.89715844137851,
+     1.2321631607913912,
+     -1.251997e-13
+    ],
+    "total_reaction_mag_N": 38.91666944727561,
+    "equilibrium_residual_N": [
+     -2.7065457928188152e-06,
+     3.266195580664544e-08,
+     -1.251997e-13
+    ],
+    "equilibrium_error_N": 2.70674286403093e-06,
+    "equilibrium_error_pct": 6.955227902845098e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "back",
+      "dofs": "x",
+      "n_nodes": 184,
+      "stabilizer": false,
+      "force_N": [
+       -38.89716,
+       -7.582681e-14,
+       0.005544802
+      ],
+      "mag_N": 38.897160395206605,
+      "pct_of_applied": 99.94987662747221
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "foot",
+      "dofs": "y",
+      "n_nodes": 72,
+      "stabilizer": false,
+      "force_N": [
+       8.61959e-16,
+       1.232163,
+       0.001384173
+      ],
+      "mag_N": 1.232163777467871,
+      "pct_of_applied": 3.166159593437327
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "plane strain",
+      "dofs": "z",
+      "n_nodes": 3774,
+      "stabilizer": false,
+      "force_N": [
+       -4.926619441378506,
+       0.09419086079139105,
+       -1.670799e-13
+      ],
+      "mag_N": 4.9275197654017875,
+      "pct_of_applied": 12.661721000385214
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 612.0 MPa at (18.05, 1.27, 0.50) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 210.4 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  {
+   "block": "new",
+   "contact": "half",
+   "N_st_N": 420.3,
+   "h_hole_mm": 0.06,
+   "vm_hole_MPa": 135.2,
+   "at": [
+    19.051,
+    1.308,
+    0.215
+   ],
+   "u_static_460": 0.294,
+   "u_fatigue_338": 0.4,
+   "reactions": {
+    "applied_N": [
+     38.82230357452736,
+     2.7084488921503054,
+     0.0
+    ],
+    "applied_mag_N": 38.91666674105261,
+    "ref_load_N": 38.91666674105261,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -38.82230650746513,
+     -2.7084489195724117,
+     6.564412e-15
+    ],
+    "total_reaction_mag_N": 38.91666966878721,
+    "equilibrium_residual_N": [
+     -2.9329377682074664e-06,
+     -2.7422106363417242e-08,
+     6.564412e-15
+    ],
+    "equilibrium_error_N": 2.933065959724602e-06,
+    "equilibrium_error_pct": 7.536786177605891e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "back",
+      "dofs": "x",
+      "n_nodes": 184,
+      "stabilizer": false,
+      "force_N": [
+       -38.8223,
+       -4.133822e-14,
+       -0.001874965
+      ],
+      "mag_N": 38.822300045276734,
+      "pct_of_applied": 99.75751598562184
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "foot",
+      "dofs": "y",
+      "n_nodes": 72,
+      "stabilizer": false,
+      "force_N": [
+       9.224834e-15,
+       -2.708449,
+       0.002289545
+      ],
+      "mag_N": 2.708449967715355,
+      "pct_of_applied": 6.959614464766715
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "plane strain",
+      "dofs": "z",
+      "n_nodes": 4060,
+      "stabilizer": false,
+      "force_N": [
+       -5.234844507465132,
+       -0.3215439195724118,
+       -6.495238e-15
+      ],
+      "mag_N": 5.244710431430113,
+      "pct_of_applied": 13.47677196078447
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 643.7 MPa at (18.08, 0.91, 0.00) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 135.2 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  {
+   "block": "new",
+   "contact": "junction",
+   "N_st_N": 420.3,
+   "h_hole_mm": 0.06,
+   "vm_hole_MPa": 76.1,
+   "at": [
+    19.143,
+    1.325,
+    0.078
+   ],
+   "u_static_460": 0.165,
+   "u_fatigue_338": 0.225,
+   "reactions": {
+    "applied_N": [
+     38.41437484348362,
+     6.232395656445638,
+     0.0
+    ],
+    "applied_mag_N": 38.9166667410526,
+    "ref_load_N": 38.9166667410526,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -38.41437087928325,
+     -6.232395437464378,
+     -1.200049e-13
+    ],
+    "total_reaction_mag_N": 38.916662792948365,
+    "equilibrium_residual_N": [
+     3.9642003741846565e-06,
+     2.1898125979191718e-07,
+     -1.200049e-13
+    ],
+    "equilibrium_error_N": 3.970243997391827e-06,
+    "equilibrium_error_pct": 1.0201911751099888e-05,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "back",
+      "dofs": "x",
+      "n_nodes": 184,
+      "stabilizer": false,
+      "force_N": [
+       -38.41437,
+       -1.757323e-14,
+       0.001737955
+      ],
+      "mag_N": 38.414370039314555,
+      "pct_of_applied": 98.70930183954275
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "foot",
+      "dofs": "y",
+      "n_nodes": 72,
+      "stabilizer": false,
+      "force_N": [
+       -1.659164e-15,
+       -6.232396,
+       -3.407994e-05
+      ],
+      "mag_N": 6.232396000093177,
+      "pct_of_applied": 16.01472202530315
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "plane strain",
+      "dofs": "z",
+      "n_nodes": 3956,
+      "stabilizer": false,
+      "force_N": [
+       -5.4575698792832466,
+       -0.6692264374643777,
+       -1.180826e-13
+      ],
+      "mag_N": 5.49844823671743,
+      "pct_of_applied": 14.128774885330044
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 668.6 MPa at (18.11, 0.55, 0.50) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 76.1 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  {
+   "block": "old",
+   "contact": "latched",
+   "N_st_N": 414.9,
+   "h_hole_mm": 0.03,
+   "vm_hole_MPa": 219.0,
+   "at": [
+    18.892,
+    1.314,
+    0.262
+   ],
+   "u_static_460": 0.476,
+   "u_fatigue_338": 0.648,
+   "reactions": {
+    "applied_N": [
+     38.416659928082,
+     -0.02287771332205618,
+     0.0
+    ],
+    "applied_mag_N": 38.41666674009691,
+    "ref_load_N": 38.41666674009691,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -38.41665779893012,
+     0.022877709196245235,
+     6.375298e-13
+    ],
+    "total_reaction_mag_N": 38.416664610942945,
+    "equilibrium_residual_N": [
+     2.1291518805810483e-06,
+     -4.125810946359332e-09,
+     6.375298e-13
+    ],
+    "equilibrium_error_N": 2.1291558780179026e-06,
+    "equilibrium_error_pct": 5.542271255396615e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "back",
+      "dofs": "x",
+      "n_nodes": 214,
+      "stabilizer": false,
+      "force_N": [
+       -38.41666,
+       -8.557786e-14,
+       0.0003014981
+      ],
+      "mag_N": 38.4166600011831,
+      "pct_of_applied": 99.99998245835887
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "foot",
+      "dofs": "y",
+      "n_nodes": 86,
+      "stabilizer": false,
+      "force_N": [
+       -4.112323e-14,
+       0.02287771,
+       -0.003012608
+      ],
+      "mag_N": 0.02307521228083859,
+      "pct_of_applied": 0.06006562838194947
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "plane strain",
+      "dofs": "z",
+      "n_nodes": 7092,
+      "stabilizer": false,
+      "force_N": [
+       -4.476918798930118,
+       0.03847445919624523,
+       6.988299e-13
+      ],
+      "mag_N": 4.47708411985126,
+      "pct_of_applied": 11.654015040243875
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 607.7 MPa at (18.05, 1.42, 0.50) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 219.0 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  {
+   "block": "new",
+   "contact": "latched",
+   "N_st_N": 420.3,
+   "h_hole_mm": 0.03,
+   "vm_hole_MPa": 210.3,
+   "at": [
+    18.95,
+    1.306,
+    0.101
+   ],
+   "u_static_460": 0.457,
+   "u_fatigue_338": 0.622,
+   "reactions": {
+    "applied_N": [
+     38.897155734832715,
+     -1.2321631281294363,
+     0.0
+    ],
+    "applied_mag_N": 38.91666674105262,
+    "ref_load_N": 38.91666674105262,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -38.89715673866394,
+     1.2321630972286137,
+     3.387684e-15
+    ],
+    "total_reaction_mag_N": 38.9166677434022,
+    "equilibrium_residual_N": [
+     -1.003831222590179e-06,
+     -3.090082256740345e-08,
+     3.387684e-15
+    ],
+    "equilibrium_error_N": 1.004306718230161e-06,
+    "equilibrium_error_pct": 2.5806596564724092e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "back",
+      "dofs": "x",
+      "n_nodes": 214,
+      "stabilizer": false,
+      "force_N": [
+       -38.89716,
+       -2.158896e-14,
+       -0.007029434
+      ],
+      "mag_N": 38.89716063517416,
+      "pct_of_applied": 99.94987724409118
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "foot",
+      "dofs": "y",
+      "n_nodes": 79,
+      "stabilizer": false,
+      "force_N": [
+       -4.457445e-14,
+       1.232163,
+       -0.01691581
+      ],
+      "mag_N": 1.2322791092917853,
+      "pct_of_applied": 3.166455949301208
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "plane strain",
+      "dofs": "z",
+      "n_nodes": 7150,
+      "stabilizer": false,
+      "force_N": [
+       -4.844854738663935,
+       0.12823769722861378,
+       2.673382e-14
+      ],
+      "mag_N": 4.846551593220162,
+      "pct_of_applied": 12.453665740359016
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 593.0 MPa at (18.06, 1.25, 0.50) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 210.3 MPa \u2014 check peak_in selector bounds"
+   ]
+  }
+ ]
+}

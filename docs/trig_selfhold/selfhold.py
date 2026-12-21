@@ -127,6 +127,9 @@ def make_spec(o):
         on = np.abs(np.hypot(*(P - c0).T) - d["r"]) < 0.01
         P[on] += np.asarray(o["axle"])
         spec["profiles_rel_B"]["sear"] = P.tolist()
+    if o.get("block") == "copy":                       # the block as SolidWorks exports it (cad_shape.py)
+        import cad_shape
+        cad_shape.apply(spec)
     if o.get("blk"):                                   # block off its place in the trigger (mm B): outline and chain
         b = o["blk"]
         spec["profiles_rel_B"]["trigger"] = [[p[0] + b[0], p[1] + b[1]] for p in spec["profiles_rel_B"]["trigger"]]
@@ -136,7 +139,7 @@ def make_spec(o):
                     prim[k] = [prim[k][0] + b[0], prim[k][1] + b[1]]
     for k, v in (o.get("piv") or {}).items():          # pivot off its place (mm B)
         spec["pivots_B"][k] = [spec["pivots_B"][k][0] + v[0], spec["pivots_B"][k][1] + v[1]]
-    if o.get("block"):
+    if o.get("block") and o["block"] != "copy":
         import shapes
         shapes.apply(spec, o["block"])
     dr = float(o["rest"]) - zero
@@ -233,6 +236,14 @@ def cadcase(name, F, mu, rest, tol=None, **kw):
     return dict(o, nose=n, axle=a)
 
 
+def ver(shape):
+    """Spec cache tag: for the SolidWorks copy, its STEP and the outline code."""
+    if shape != "copy":
+        return 2
+    import cad_shape
+    return hashlib.sha1(cad_shape.STEP.read_bytes() + Path(cad_shape.__file__).read_bytes()).hexdigest()[:10]
+
+
 def tols(n=16, seed=1221):
     """Part tolerances, D12 (chk1.BANDS): pivot holes +-0.04 and 0.008 play (sear, trigger; the nut's pivot and catch
     face +-0.08 are put on the nose dowel, same relative place), dowel and axle seats +-0.02, block +-0.05 along and
@@ -262,7 +273,7 @@ def sets(which):
                 dict(T, name="gap7_sc_rest", geo="searcad", F_geo=331.0, P02=22.5, **CADMAX, ) | {"rest": -0.95}]
     if which.startswith("grid:") or which.startswith("pull:") or which.startswith("tol:"):
         kind, shape = which.split(":")
-        b = {} if shape == "today" else {"block": shape, "v": 2}
+        b = {} if shape == "today" else {"block": shape, "v": ver(shape)}
         if kind == "grid":                               # least hold: the spring ends and roller friction that open most
             return [cadcase(f"grid_{shape}_{F:.0f}_mu{int(mu * 100):03d}_rest{r:+.2f}", F, mu, r, S1=143.7, P02=43.1,
                             mu_st=0.005, **b) for F in (331.0, 408.0) for mu in (0.05, 0.15, 0.30) for r in RESTS]
@@ -278,7 +289,7 @@ def sets(which):
         return out
     if which.startswith("cap:"):                         # strength case 600 N: heaviest pull, block load
         sh = which.split(":")[1]
-        b = {} if sh == "today" else {"block": sh, "v": 2}
+        b = {} if sh == "today" else {"block": sh, "v": ver(sh)}
         return [cadcase(f"cap_{sh}_600_mu030", 600.0, 0.30, -0.80, S1=143.7, P02=40.5, mu_st=0.005, **b)]
     if which == "half":
         return [dict(o, name=o["name"] + "_half", step=0.5) for o in sets("gap") if o["name"][:4] in ("gap2", "gap5")]
