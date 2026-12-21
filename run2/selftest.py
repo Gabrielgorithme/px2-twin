@@ -57,7 +57,7 @@ try:
            "facts_shown": "- established: " in prompt, "main_diff_prompt": "git diff main...HEAD" in prompt,
            "sees": sorted(f for f in os.listdir(".") if f.endswith(".txt")), "multiline": prompt.count("\n") > 5,
            "resume": "--resume" in a, "sid": a[a.index("--resume") + 1] if "--resume" in a else (a[a.index("--session-id") + 1] if "--session-id" in a else ""),
-           "wrapup": "Wrap-up" in first, "own_note": "Its own note:" in prompt, "rework_resume": first.startswith("Rework"),
+           "wrapup": "Wrap-up" in first, "own_note": "Its own note:" in prompt, "rework_resume": first.startswith("Rework"), "passed_note": "Already passed on this commit" in prompt,
            "settings": "--settings" in a, "cache_ttl": os.environ.get("CLAUDE_CODE_PROMPT_CACHE_TTL", ""),
            "hook_role": os.environ.get("PX2_HOOK_ROLE", ""),
            "effort": a[len(a) - a[::-1].index("--effort")] if "--effort" in a else ""}
@@ -82,7 +82,9 @@ if step.get("merge_main"):
 for name in step.get("write", []):
     os.makedirs(os.path.dirname(name) or ".", exist_ok=True)
     open(name, "w", newline="\n").write(tid + " work\n")
-if step.get("write") and (role == "builder" or step.get("commit")) and not step.get("nocommit"):
+for name in step.get("append", []):         # an edit of a file that exists (the auditor's minor fix)
+    open(name, "a", newline="\n").write("fix\n")
+if (step.get("write") or step.get("append")) and (role == "builder" or step.get("commit")) and not step.get("nocommit"):
     g("add", "-A"); g("commit", "-qm", tid + " work")
 if step.get("spawn_child"):
     c = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%d)" % step["spawn_child"]])
@@ -507,11 +509,13 @@ def T23_established_facts_are_shown_to_the_auditor_and_filed_after_a_pass():
 
 @test
 def T24_what_is_merged_is_exactly_what_was_audited():
-    c = Ctx("t24", [task("A", 3)], {"A.builder": [W("a.txt")], "A.auditor": [dict(W("sneaked_in.txt"), commit=True)]})
+    # 12-21 (Gabriel): an auditor commit that is not a minor text fix is set aside and the task goes back to rework
+    c = Ctx("t24", [task("A", 3)], {"A.builder": [W("a.txt")], "A.auditor": [dict(W("sneaked_in.txt"), commit=True), {}]})
     c.run("run", "--workers", "1")
     assert c.st() == {"A": "done"} and "a.txt" in c.on_main(), c.st()
     assert "sneaked_in.txt" not in c.on_main(), "a commit made by the auditor was merged"
     assert git(c.main, "for-each-ref", "refs/run2-kept"), "the auditor's commit was dropped instead of kept aside"
+    assert len(c.calls("A", "auditor")) == 2 and len(c.calls("A", "builder")) == 2, "the auditor's commit did not send it back"
 
 
 @test
@@ -2542,7 +2546,7 @@ def T98_a_merge_skips_the_targeted_rerun_only_when_nothing_moved_since_the_build
     # A branch that moves for real gets a new builder pass and record (T97 covers a stale one).
     for name in ("t98skip", "t98aud", "t98main", "t98off"):
         gate = os.path.join(BASE, name, "go_audit")
-        aud = {"t98aud": [{"write": ["aud.txt"], "commit": True}], "t98main": [{"until": gate}]}.get(name, [{}])
+        aud = {"t98aud": [{"write": ["aud.txt"], "commit": True}, {}], "t98main": [{"until": gate}]}.get(name, [{}])
         c = Ctx(name, [task("A", 2, tests="tests/test_rec_a.py")], {"A.builder": [W("a.txt")], "A.auditor": aud},
                 merge_skip_same_base_targeted=(name != "t98off"))
         recorder(c, "tests/test_rec_a.py")
@@ -2591,6 +2595,10 @@ def C01_worker_hooks_refuse_past_the_test_budget_the_full_targeted_list_and_prot
     out = hook_run("pytest_budget.py", full, env, "pre")
     assert "whole targeted list" in out["hookSpecificOutput"]["permissionDecisionReason"], out
     assert hook_run("pytest_budget.py", full, dict(env, PX2_HOOK_ROLE="auditor"), "pre") == {}, "an auditor was refused the list"
+    late = dict(env, PX2_SESSION_END=str(time.time() + 300), PX2_LONG_TEST_S="900")
+    out = hook_run("pytest_budget.py", dict(ev, session_id="s3"), late, "pre")
+    assert "session ceiling" in out["hookSpecificOutput"]["permissionDecisionReason"], out
+    assert hook_run("pytest_budget.py", dict(ev, session_id="s3"), dict(late, PX2_SESSION_END=str(time.time() + 3600)), "pre") == {}
     wt = os.path.join(d, "wt")
     penv = {"PX2_WT": wt, "PX2_PROTECT": json.dumps([["run2/", "read-only rule"], ["**/frozen_*", "frozen rule"]])}
     edit = lambda rel: {"tool_name": "Edit", "tool_input": {"file_path": os.path.join(wt, *rel.split("/"))}}
@@ -2672,6 +2680,7 @@ def C03_audit_notes_go_to_follow_ups_by_severity_and_an_answer_applies_as_the_un
     assert order and order[0]["cmd"] == "unblock" and order[0]["note"] == "6 mm (Recommended)", order
     assert "not open" in r2.apply_answer("A"), "an answer was applied twice"
     r2.write_question("A", "Again?", ["yes (Recommended)", "no"], "")
+    assert not os.path.exists(q["answer_file"]) and os.listdir(os.path.join(r2.QUESTIONS, "archive")), "the old answer was not archived"
     json.dump({"id": "A", "option": 1, "text": "no, steel"}, open(q["answer_file"], "w"))
     assert "coordinator" in r2.apply_answer("A") and len(os.listdir(r2.INBOX)) == 1, os.listdir(r2.INBOX)
 
@@ -2688,6 +2697,7 @@ def C04_a_rework_resumes_the_builders_own_session_and_falls_back_to_a_fresh_one(
     assert c.st() == {"A": "done"}, c.st()
     b = c.calls("A", "builder")
     assert len(b) == 2 and not b[0]["resume"] and b[1]["resume"] and b[1]["sid"] == b[0]["sid"] and b[1]["rework_resume"], b
+    assert b[1]["passed_note"], "the resume did not list the tests already passed on this commit"
     assert all(x["settings"] and x["cache_ttl"] == "1h" and x["hook_role"] == "builder" for x in b), b
     assert all(x["hook_role"] == "auditor" for x in c.calls("A", "auditor"))
     m = [json.loads(l) for l in open(os.path.join(c.root, "run2_state", "metrics.jsonl"))]
@@ -2727,6 +2737,17 @@ def C05_lock_lines_come_from_the_spec_and_metrics_count_the_whole_session():
                                                                  "usage": {"output_tokens": 7, "cache_read_input_tokens": 100}}}) + "\n")
     st = r2.transcript_stats(tp)
     assert st["turns"] == 2 and st["tool_calls"] == 3 and st["out"] == 14 and st["cache_r"] == 200, st
+
+
+@test
+def C06_an_auditor_text_fix_passes_and_is_merged_and_counted():
+    c = Ctx("c06", [task("A", 3)], {"A.builder": [W("a.txt", "docs/A.md")], "A.auditor": [{"append": ["docs/A.md"], "commit": True}]})
+    c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.st() == {"A": "done"} and len(c.calls("A", "auditor")) == 1 and len(c.calls("A", "builder")) == 1, c.st()
+    assert "fix" in git(c.main, "show", "main:docs/A.md"), "the auditor's minor fix was not merged"
+    m = [json.loads(l) for l in open(os.path.join(c.root, "run2_state", "metrics.jsonl"))]
+    assert [x for x in m if x["role"] == "audit_text_fix"], m
+    assert not git(c.main, "for-each-ref", "refs/run2-kept")
 
 
 def main() -> int:

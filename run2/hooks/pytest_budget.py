@@ -6,7 +6,8 @@
 
 Reads the hook's JSON on stdin. The session's context comes from the environment run2 gives the claude process:
 PX2_HOOK_DIR (tally folder), PX2_HOOK_ROLE (builder / auditor), PX2_TEST_BUDGET_S (0 = no budget),
-PX2_TARGETED (the task's targeted tests, space separated). Measured 12-02..12-21: tests took 38 % of builder wall
+PX2_TARGETED (the task's targeted tests, space separated), PX2_SESSION_END (epoch of the session ceiling) and
+PX2_LONG_TEST_S (no new pytest that close to the ceiling; 0 = off). Measured 12-02..12-21: tests took 38 % of builder wall
 time and a prose rule did not change it (audit a03 F1). A pytest started with run_in_background is not timed.
 Fails open: any error in this script lets the command run. Standard library only.
 """
@@ -72,6 +73,11 @@ def pre(ev: dict) -> int:
         return deny("Refused by run2 (test rule): do not run the whole targeted list (" + targeted + "). run2 runs it "
                     "itself after you report \"ready\", and sends the failures back to you. Run only the single tests "
                     "of the files you changed instead, e.g. `python -m pytest path/to/test_x.py::test_name -q`.")
+    end_t, long_s = float(os.environ.get("PX2_SESSION_END") or 0), float(os.environ.get("PX2_LONG_TEST_S") or 0)
+    if end_t and long_s and time.time() > end_t - long_s:
+        return deny(f"Refused by run2 (session ceiling): about {max(end_t - time.time(), 0) / 60:.0f} min are left "
+                    f"before this session is stopped, and a test file can take {long_s / 60:.0f} min alone. Do not "
+                    "start a test now: commit what you have and report; run2 runs the targeted list itself.")
     path = tally_path(str(ev.get("session_id") or ""))
     budget = float(os.environ.get("PX2_TEST_BUDGET_S") or 0)
     if not path:

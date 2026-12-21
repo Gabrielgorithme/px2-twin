@@ -148,6 +148,21 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
   are also checked after the session like `protected_paths` (kept apart so a QUEUE.json `protected_paths` keeps them).
   Background pytest runs and shell writes are not seen by the hooks.
 - **`CLAUDE_CODE_PROMPT_CACHE_TTL=1h`** is set for every session (`prompt_cache_ttl`, "" = Claude Code's default).
+  Every session also gets `PX2_TEST_TERSE=1` (short pytest output), needs_sw sessions `SWMCP_SESSION_TAG=<ID>` (the
+  SolidWorks MCP call log), and a session on Winder's read-only lane (`session_env` `WINDER_SW_READ_ONLY=1`) gets
+  `--disallowed-tools <local_sw_mcp>` (`mcp__solidworks`): it cannot reach this PC's SolidWorks.
+- **No test started near the ceiling (TRIG-INSERT 12-21).** The pytest hook refuses a new run when less than
+  `long_test_guard_min` (15) minutes are left before the session's ceiling, and a resumed builder is told its stop
+  time, the last time to start a test file, and the targeted tests already passed on its commit. (Chosen over letting
+  a test outlive the ceiling: simpler, and the session ends on time.)
+- **Pre-audit targeted runs leave out `pre_audit_marker` ("not nightly").**
+- **Pass with a minor fix (Gabriel 12-21).** An auditor commit on a PASS / PASS-WITH-NOTES is kept when it is a minor
+  text fix (`auditor_fix_check`): at most `audit_text_fix_lines` (10) added and removed lines, only in .md/.txt/.rst
+  files or comment lines of code, or a test file of the task's list renamed as is (then the targeted tests run once
+  more before the merge); never a protected, frozen or `facts_dir` path, an added or deleted file. Logged and counted
+  in `metrics.jsonl` as role `audit_text_fix`. Any other auditor commit is set aside (`refs/run2-kept/<ID>-auditN`)
+  and the verdict becomes REWORK, with a blocker that points at the kept commit.
+- **Escalated again:** the earlier answer file moves to `questions/archive/` so it cannot answer the new question.
 - **Guards before merge.** `test_weakening_flags`: a skip / xfail / deselect added, a tolerance or assert bound
   whose number changed, an assert removed in test files. It never blocks: the flags go to the auditor's prompt
   (`{GUARD_FLAGS}`, appended when the template has no slot), force the full audit tier, and for Tier 1 go to

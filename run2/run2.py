@@ -1163,14 +1163,19 @@ def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, ti
     hk = (info or {}).get("hook") or {}
     if settings.get("worker_hooks") and hk:
         cmd += ["--settings", worker_settings_file(settings)]
+    if (settings.get("session_env") or {}).get("WINDER_SW_READ_ONLY") == "1" and settings.get("local_sw_mcp"):
+        cmd += ["--disallowed-tools", str(settings["local_sw_mcp"])]      # Winder's read lane: never this PC's SolidWorks
     logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}{'_resume' if resume else ''}.json")
     t0 = time.time()
     # Gabriel 12-05: no agent session goes past ~400k context; compact as if the window were 400k.
     env = dict(compute_env(settings), CLAUDE_CODE_AUTO_COMPACT_WINDOW=str(settings.get("compact_window") or 400000))
     if settings.get("prompt_cache_ttl"):     # builders wait on tests longer than 5 min: keep the 1 h cache explicit
         env["CLAUDE_CODE_PROMPT_CACHE_TTL"] = str(settings["prompt_cache_ttl"])
+    env["PX2_TEST_TERSE"] = "1"                 # short pytest output in worker sessions (tests' conftest plugin)
+    if needs_sw:
+        env["SWMCP_SESSION_TAG"] = tid          # the SolidWorks MCP's call log names the task
     if settings.get("worker_hooks") and hk:
-        env.update(hook_env(settings, hk, sid))
+        env.update(hook_env(settings, hk, sid, time.time() + timeout_s))
     tpath = claude_transcript(sid) if resume else ""
     t_off = os.path.getsize(tpath) if tpath and os.path.isfile(tpath) else 0      # a resume: count only its own part
     test_before = float(hook_tally(sid).get("test_s") or 0)
@@ -1821,11 +1826,11 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
     return res, round(time.time() - t0, 1), (out + err)[-1500:] if res == "pass" else _failed_tests_tail(out + err)
 
 
-def run_targeted(settings: dict, cwd: str, tests: str, timeout_s: int) -> tuple[str, float, str]:
+def run_targeted(settings: dict, cwd: str, tests: str, timeout_s: int, marker: str = "") -> tuple[str, float, str]:
     """A task's targeted tests. With `targeted_retry_alone`, a failure or a timeout is not believed at once: the
     failing tests are run again holding both test locks (no merge suite, no background chunk, no other targeted run),
     and only a second failure counts. A pass on the second run is logged (run2_state/load_sensitive.jsonl)."""
-    res, secs, tail = run_tests(settings, cwd, tests, timeout_s)
+    res, secs, tail = run_tests(settings, cwd, tests, timeout_s, marker=marker)
     if res not in ("fail", "timeout") or not settings.get("targeted_retry_alone"):
         return res, secs, tail
     ids: list[str] = []
@@ -1845,11 +1850,12 @@ def run_targeted(settings: dict, cwd: str, tests: str, timeout_s: int) -> tuple[
     t0 = time.time()
     with _Wanted(TEST_LOCK):
         with TARGETED_LOCK:
-            rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", "-p", "no:cacheprovider", *again],
+            rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                                           *(["-m", marker] if marker else []), *again],
                                           cwd, timeout_s, shared_build_cache(settings, compute_env(settings)), extend=progress_watch(
                                               settings, f"targeted retry alone in {os.path.basename(os.path.normpath(cwd))}",
                                               cwd, again))
-    res2 = flag if flag != "ok" else ("pass" if rc == 0 else "fail")
+    res2 = flag if flag != "ok" else ("pass" if rc == 0 or (marker and rc == 5) else "fail")
     secs = round(secs + time.time() - t0, 1)
     where = os.path.basename(cwd)
     if res2 == "pass":
@@ -3690,6 +3696,17 @@ SESSION_DEFAULTS = {
     "builder_resume": True, "resume_max_context": 240000,
     # The main conversation's prompt-cache lifetime ("5m" or "1h"; "" leaves Claude Code's default).
     "prompt_cache_ttl": "1h",
+    # Sessions on Winder's read-only SolidWorks lane (session_env WINDER_SW_READ_ONLY=1) may not call this PC's
+    # SolidWorks MCP server: its tools are disallowed ("" = not blocked).
+    "local_sw_mcp": "mcp__solidworks",
+    # The pytest hook refuses a new test run when less than this many minutes are left before the session ceiling
+    # (TRIG-INSERT 12-21: the 180 min ceiling killed a browser test that takes 14 min alone). 0 = off.
+    "long_test_guard_min": 15,
+    # A targeted run before audit leaves out these tests (pytest -m; "" = none).
+    "pre_audit_marker": "not nightly",
+    # An auditor's own commit that only fixes text (docs, handoff, comments, a test file renamed to the task's list)
+    # in at most this many added and this many removed lines is a PASS with a minor fix (Gabriel 12-21); 0 = off.
+    "audit_text_fix_lines": 10,
     # Audit tiers (lead's decision 12-21, a measured trial; False = every Tier 2/3 task is audited as before).
     # A Tier 2 task whose changes all match audit_auto_paths, that records no facts, adds no number with a unit to a
     # .md file, is not needs_sw and has no guard flag, merges on tests alone. Every skip is logged (audit_skips.jsonl).
@@ -3759,14 +3776,16 @@ def hook_tally(sid: str) -> dict:
         return {}
 
 
-def hook_env(settings: dict, hk: dict, sid: str) -> dict:
+def hook_env(settings: dict, hk: dict, sid: str, end_t: float = 0.0) -> dict:
     """The environment the worker hooks read. The budget counts from what the session (when resumed) already used."""
     budget_s = 60.0 * float(hk.get("budget_min") if hk.get("budget_min") is not None else settings.get("test_budget_min") or 0)
     used = float(hook_tally(sid).get("test_s") or 0)
     return {"PX2_HOOK_DIR": os.path.join(STATE, "hooks"), "PX2_HOOK_ROLE": str(hk.get("role") or ""),
             "PX2_TEST_BUDGET_S": str(round(used + budget_s, 1) if budget_s > 0 else 0),
             "PX2_TARGETED": str(hk.get("tests") or ""), "PX2_WT": str(hk.get("wt") or ""),
-            "PX2_PROTECT": json.dumps(protect_rules(settings))}
+            "PX2_PROTECT": json.dumps(protect_rules(settings)),
+            "PX2_SESSION_END": str(round(end_t)) if end_t and settings.get("long_test_guard_min") else "0",
+            "PX2_LONG_TEST_S": str(60 * int(settings.get("long_test_guard_min") or 0))}
 
 
 def transcript_stats(path: str, offset: int = 0) -> dict:
@@ -3818,11 +3837,11 @@ def session_context_tokens(sid: str) -> int:
     return last
 
 
-def resume_fields(ts: dict, wt: str, note: str, why: str) -> dict:
+def resume_fields(ts: dict, wt: str, note: str, why: str, passed: list[str] | None = None) -> dict:
     """State fields that let the next builder pass resume this builder's session: valid only while the task's
     rework note is still exactly this note (a handover, an unblock or a reopen writes another note)."""
     return {"resume_sid": ts.get("last_session") or "", "resume_wt": ts.get("last_wt") or wt, "resume_note": note,
-            "resume_why": why}
+            "resume_why": why, "resume_passed": list(passed or [])}
 
 
 def resume_choice(settings: dict, ts: dict, wt: str) -> tuple[str, str]:
@@ -3842,13 +3861,69 @@ def resume_choice(settings: dict, ts: dict, wt: str) -> tuple[str, str]:
     return sid, ""
 
 
-def resume_prompt(task: dict, why: str, notes: str, budget_s: int, started: dt.datetime) -> str:
-    """The message a resumed builder gets (it already has its brief, spec and work in context)."""
+def resume_prompt(task: dict, why: str, notes: str, budget_s: int, started: dt.datetime, passed: list[str] | None = None,
+                  ceiling_s: int = 0, long_min: int = 0) -> str:
+    """The message a resumed builder gets (it already has its brief, spec and work in context): why, the notes, the
+    tests already passed on this commit (TRIG-INSERT 12-21 re-ran them), and when the session ends."""
+    done = (f"\n\nAlready passed on this commit, do not run them again: {', '.join(passed)}." if passed else "")
+    end = started + dt.timedelta(seconds=max(ceiling_s, budget_s))
+    late = (f" Start no test file after {(end - dt.timedelta(minutes=long_min)).strftime('%H:%M')}: a browser test file "
+            f"can take {long_min} min alone; commit and answer instead (run2 runs the targeted list)." if long_min else "")
     return (f"Rework — {task['id']} (Tier {task['tier']}): your work came back to you, in this same session and "
-            f"worktree.\n\nWhy: {why}.\n\n{notes}\n\nFix exactly this. Run only the single tests that cover what you "
-            "change (run2 runs the full targeted list again after you report \"ready\"), commit, and end with the "
+            f"worktree.\n\nWhy: {why}.\n\n{notes}{done}\n\nFix exactly this. Run only the single tests that cover what "
+            "you change (run2 runs the full targeted list again after you report \"ready\"), commit, and end with the "
             "```run2_result``` block exactly as before, as the very last thing you write. Time: "
-            f"{budget_s // 60} min from {started.strftime('%H:%M')}.")
+            f"{budget_s // 60} min from {started.strftime('%H:%M')}; the session is stopped at {end.strftime('%H:%M')}.{late}")
+
+
+def auditor_fix_check(settings: dict, task: dict, tip: str, after: str) -> tuple[bool, str, bool]:
+    """(a minor text fix?, what it is, targeted tests to run again?) for the auditor's commits tip..after. Minor:
+    at most audit_text_fix_lines added and removed lines, only in .md/.txt/.rst files (a fact's wording, a handoff or
+    doc line, a doc number copied from a test), comment lines of code files, or a test file of the task's list
+    renamed as is (then the targeted tests run again). Never a protected, frozen or facts_dir path, an added or
+    deleted file, or a code line."""
+    cap = int(settings.get("audit_text_fix_lines") or 0)
+    if cap <= 0:
+        return False, "auditor fixes are off", False
+    if git_out(MAIN, "merge-base", "--is-ancestor", tip, after)[0] != 0:
+        return False, "the auditor rewrote the branch", False
+    _, ns = git_out(MAIN, "diff", "--name-status", "-M100%", tip, after)
+    tests = {t.split("::", 1)[0] for t in str(task.get("tests") or "").split()}
+    prot = list(settings.get("protected_paths") or []) + [str(settings.get("facts_dir") or "").rstrip("/") + "/"]
+    globs = pattern_list(settings.get("frozen_paths"))
+    files, retest, added, removed = [], False, 0, 0
+    for line in ns.splitlines():
+        bits = line.split("\t")
+        st_, paths = bits[0][:1], bits[1:]
+        if any(p.startswith(tuple(x for x in prot if x and x != "/")) or matches_any(globs, p) for p in paths):
+            return False, f"it changes a protected or frozen path ({paths[-1]})", False
+        if st_ == "R" and bits[0] == "R100" and (paths[0] in tests or paths[-1] in tests):
+            retest = True
+            files.append(paths[-1])
+            continue
+        if st_ != "M":
+            return False, f"it adds, deletes or moves {paths[-1]}", False
+        path = paths[-1]
+        _, diff = git_out(MAIN, "diff", "-U0", "--no-color", tip, after, "--", path)
+        body = [ln for ln in diff.splitlines() if ln[:1] in "+-" and not ln.startswith(("+++", "---"))]
+        added += sum(1 for ln in body if ln.startswith("+"))
+        removed += sum(1 for ln in body if ln.startswith("-"))
+        if not path.lower().endswith((".md", ".txt", ".rst")):
+            comment = lambda t: not t.strip() or t.strip().startswith(("#", "//", "/*", "*", "<!--"))
+            if not all(comment(ln[1:]) for ln in body):
+                return False, f"it changes code in {path}", False
+        files.append(path)
+    if not files:
+        return False, "no file changed", False
+    if added > cap or removed > cap:
+        return False, f"{added} added / {removed} removed lines, over {cap}", False
+    return True, f"{', '.join(files[:4])}: {added} added / {removed} removed lines", retest
+
+
+def passed_files(tests: str, tail: str) -> list[str]:
+    """The targeted test files with no FAILED / ERROR line in a failing run's output ([] when none is named)."""
+    bad = {nid.split("::", 1)[0] for nid in re.findall(r"^(?:FAILED|ERROR) (\S+)", tail or "", re.M)}
+    return [t for t in tests.split() if t.split("::", 1)[0] not in bad] if bad else []
 
 
 def test_weakening_flags(branch: str) -> list[str]:
@@ -4128,7 +4203,9 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     if rsid:
         say(f"{tid}: resuming its builder session {rsid[:8]} ({resume_why})")
         info: dict = {"hook": hk, "purpose": "rework"}
-        kind, res, text = session(settings, "builder", tid, resume_prompt(task, resume_why, ts["rework_notes"], budget_s, started),
+        rp = resume_prompt(task, resume_why, ts["rework_notes"], budget_s, started, ts.get("resume_passed"), ceiling_s,
+                           int(settings.get("long_test_guard_min") or 0))
+        kind, res, text = session(settings, "builder", tid, rp,
                                   wt, ceiling_s, "run2_result", model, needs_sw=bool(task.get("needs_sw")), resume=rsid,
                                   stall_s=stall_s, info=info, effort=task.get("effort", ""), max_tries=0)
         if kind == "infra":
@@ -4228,7 +4305,7 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
             f"{settings['facts_dir']}/<ID>.md after a passed audit)")
     ttests = with_cad_tests(settings, wt, ts["branch"], task["tests"])
     trec = targeted_pass_record(wt, ttests, cad_fingerprint(settings))
-    tres, _, tail = run_targeted(settings, wt, ttests, settings["targeted_timeout_s"])
+    tres, _, tail = run_targeted(settings, wt, ttests, settings["targeted_timeout_s"], settings.get("pre_audit_marker") or "")
     if (tres == "pass" and trec and git_out(wt, "rev-parse", "HEAD")[1].strip() == trec["tip"]
             and cad_fingerprint(settings) == trec["cad"]):         # the CAD did not change during the run either
         update_task(st, tid, targeted_pass=trec)
@@ -4239,8 +4316,8 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     if tres != "pass":
         note = f"Targeted tests {tres} before audit:\n{tail}"
         return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary, rework_notes=note,
-                           **(resume_fields(ts, wt, note, f"the targeted tests {tres}ed after you reported ready")
-                              if tres == "fail" else {}))
+                           **(resume_fields(ts, wt, note, f"the targeted tests {tres}ed after you reported ready",
+                                            passed_files(ttests, tail)) if tres == "fail" else {}))
     facts = {k: [str(x).strip()[:400] for x in (res.get(k) or []) if str(x).strip()][:3] for k in ("established", "superseded")}
     flags = test_weakening_flags(ts["branch"])
     if flags:
@@ -4298,12 +4375,37 @@ def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
         kind = "ok"         # the verdict was given; only a leftover background command kept the session open
     set_aside(wt, f"auditor of {tid}")
     after = git_out(wt, "rev-parse", "HEAD")[1]
-    if after != tip:        # an auditor judges, it does not write: what is merged must be exactly what was audited
-        git_out(MAIN, "update-ref", f"refs/run2-kept/{tid}-audit{rnd}", after)       # kept, never merged
-        git_out(wt, "checkout", ts["branch"])
-        git_out(wt, "reset", "--hard", tip)
-        append_line("IDEAS.md", f"- `{tid}` audit round {rnd}: the auditor committed on the branch; its commits were set aside as refs/run2-kept/{tid}-audit{rnd}")
     verdict = str(aud.get("verdict", "")).upper()
+    if after != tip:
+        # An auditor judges; it may only make a minor text fix and pass (Gabriel 12-21). Anything else it committed is
+        # set aside (never merged) and the work goes back to the builder, who makes the change itself.
+        fix_ok, fix_why, retest = auditor_fix_check(settings, task, tip, after)
+        if fix_ok and kind == "ok" and verdict in ("PASS", "PASS-WITH-NOTES"):
+            say(f"{tid}: audit round {rnd} passes with a minor fix by the auditor ({fix_why})")
+            append_line("metrics.jsonl", json.dumps({"t": now_iso(), "role": "audit_text_fix", "task": tid,
+                                                     "session": ainfo.get("session_id", ""), "why": fix_why,
+                                                     "retest": retest, "wall_s": 0, "cost_usd": 0}))
+            tip = after
+            if retest:      # a test file name changed: the targeted tests run once more on the fixed tip
+                ttests = with_cad_tests(settings, wt, ts["branch"], task["tests"])
+                tres, _, tail = run_targeted(settings, wt, ttests, settings["targeted_timeout_s"],
+                                             settings.get("pre_audit_marker") or "")
+                update_task(st, tid, targeted_pass=targeted_pass_record(wt, ttests, cad_fingerprint(settings))
+                            if tres == "pass" else {})
+                if tres == "stopped":
+                    return update_task(st, tid, status="needs_audit")
+                if tres != "pass":
+                    verdict, aud = "REWORK", dict(aud, c1_blockers=[f"After the auditor's test-file fix the targeted "
+                                                                    f"tests {tres}:\n{tail}"])
+        else:
+            git_out(MAIN, "update-ref", f"refs/run2-kept/{tid}-audit{rnd}", after)       # kept, never merged
+            git_out(wt, "checkout", ts["branch"])
+            git_out(wt, "reset", "--hard", tip)
+            say(f"{tid}: audit round {rnd}: the auditor's commits were set aside as refs/run2-kept/{tid}-audit{rnd} ({fix_why})")
+            if kind == "ok" and verdict in ("PASS", "PASS-WITH-NOTES"):
+                verdict, aud = "REWORK", dict(aud, c1_blockers=list(aud.get("c1_blockers") or []) + [
+                    f"The auditor had to change the branch ({fix_why}); its change is kept as refs/run2-kept/{tid}-audit{rnd}"
+                    f" (`git show refs/run2-kept/{tid}-audit{rnd}`). Make that change yourself, or show why it is wrong."])
     if kind != "ok" or verdict not in ("PASS", "PASS-WITH-NOTES", "REWORK"):
         if kind == "stopped":
             return update_task(st, tid, status="needs_audit")
@@ -4319,8 +4421,10 @@ def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     if rnd >= settings["max_audit_rounds"]:
         update_task(st, tid, audits=rnd, prior_audit=blockers)
         return park(st, tid, f"{tid} failed its Tier {task['tier']} audit {rnd} times", blockers, ["Review the branch", "Adjust the spec", "Take it interactively"], park_from="rework")
+    rec = ts.get("targeted_pass") or {}
     update_task(st, tid, status="rework", audits=rnd, rework_notes=blockers, prior_audit=blockers, audit_pass_tip="",
-                **resume_fields(ts, wt, blockers, "the audit verdict was REWORK"))
+                **resume_fields(ts, wt, blockers, "the audit verdict was REWORK",
+                                task["tests"].split() if rec.get("tip") and rec.get("tip") == tip else []))
 
 
 def write_audit_file(settings: dict, wt: str, tid: str, verdict: str, text: str) -> tuple[bool, str]:
@@ -4932,6 +5036,10 @@ def write_question(tid: str, question: str, options: list[str], picture: str) ->
             time.sleep(0.1)
     card = {k: v for k, v in card.items() if k not in ESCALATION_KEYS}
     path = os.path.join(QUESTIONS, f"{tid}.json")
+    old_answer = os.path.join(QUESTIONS, f"{tid}.answer.json")
+    if os.path.exists(old_answer):          # escalated again: the earlier answer must not apply to the new question
+        os.makedirs(os.path.join(QUESTIONS, "archive"), exist_ok=True)
+        os.replace(old_answer, os.path.join(QUESTIONS, "archive", f"{tid}.{time.strftime('%Y%m%d_%H%M%S')}.answer.json"))
     q = {"id": tid, "status": "open", "asked_at": now_iso(), "question": question, "options": list(options),
          "recommended": 0 if options else None, "picture": pic or str(card.get("picture") or ""), "card": card,
          "answer_file": os.path.join(QUESTIONS, f"{tid}.answer.json")}
