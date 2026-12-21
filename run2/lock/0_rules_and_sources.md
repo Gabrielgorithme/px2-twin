@@ -24,7 +24,7 @@ Every number the run judges PX2 against, with where it comes from and what kind 
 | 33, 34 | His cutters r 0.2 / 0.5 / 0.75, corners ≥ R1.1 (R0.6 min), one set-up; garage work ±0.1 mm | real limit | Gabriel 12-03, 12-13, 12-14 |
 | 3 | Self-hold R6: hold ≤ −2° | real limit, judged at the real band | brief R6, Gabriel 12-14 |
 | 4 | Creep to break ≥ 1.5° (real limit); ≤ 4° (guideline) | mixed | brief R7 |
-| 1 | Trigger-pull floor | judged at the real band; value waits for him | brief R8, lock 3 |
+| 1 | Trigger pull: 10 N hard minimum, 15 N target, judged at the real band (331 N latch, mu 0.05) at the lower finger position (r 38 mm) with the rest setting named | real limit (minimum) + target | Gabriel 12-21 "Yes if 10N is reasonable, I have no idea what a normal trigger pull force is"; 10 N = 2.25 lb, at the light end of published crossbow triggers (about 2.4 to 5.7 lb; from a search summary, not each article); TRIG-REAL-LOAD |
 | 2 | Pull cap 45 N | guideline (feel; "too high is not a problem", 12-03) | brief R8 |
 | 19 | 0.2 mm clearance, in-plane between different moving outlines over the swing | guideline; guided side fits and spring legs are designed fits, stated with their stack, not flagged | agent convention, 12-12 on |
 | 14 | Sear cocking balance ≥ 1.5 | guideline; fails safe, the bench check governs | TRIG-HW, 12-03 |
