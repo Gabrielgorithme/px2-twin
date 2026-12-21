@@ -4868,9 +4868,11 @@ def coord_module(name: str):
         import importlib.util
         spec = importlib.util.spec_from_file_location(f"run2_coord_{name}", path)
         mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = mod             # before exec: @dataclass looks its module up there (12-21 pilot)
         spec.loader.exec_module(mod)
         return mod
     except Exception as exc:
+        sys.modules.pop(f"run2_coord_{name}", None)
         say(f"run2/coord/{name}.py cannot be loaded ({exc!r}); going on without it")
         return None
 

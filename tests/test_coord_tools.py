@@ -252,3 +252,26 @@ def test_land_refuses_a_queue_change_the_lint_refuses(tmp_path, monkeypatch, cap
     (wt / "run2" / "QUEUE.json").write_text(queue("tests/test_a.py::test_a"), encoding="utf-8")
     _git(wt, "commit", "-q", "-am", "fixed")
     assert land.land(A, "coord/q", ready) == 0 and _git(main, "log", "-1", "--format=%s") == "fixed"
+
+
+def test_run2_loads_every_coord_module_it_names():
+    """12-21 pilot: run2 started without its SolidWorks watchdog because coord_module() could not load a module
+    that uses @dataclass. Every module run2 loads this way must load."""
+    import importlib.util
+    import re
+    src = (COORD.parent / "run2.py").read_text(encoding="utf-8")
+    names = sorted(set(re.findall(r'coord_module\("([a-z_]+)"\)', src)))
+    assert "sw_watchdog" in names
+    sys.path.insert(0, str(COORD.parent))
+    try:
+        spec = importlib.util.spec_from_file_location("run2_under_test", COORD.parent / "run2.py")
+        run2 = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = run2
+        spec.loader.exec_module(run2)
+        said = []
+        run2.say = said.append
+        for name in names:
+            assert run2.coord_module(name) is not None, (name, said)
+    finally:
+        sys.path.remove(str(COORD.parent))
+        sys.modules.pop("run2_under_test", None)
