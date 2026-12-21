@@ -18,7 +18,7 @@
   `peak_to_nearest_vertex` opt-in, as the trigger halves in the same file do (Decision 12).
 - FE-mesh overlay: the Sear now passes position (p95 0.014, max 0.063 mm). Still 3 known FAILs (ArmSpacer, MidPlateV2 pair).
 - `tests/test_fe_trig.py`: its "Sear has sharp-corner regions" line now asserts the converged state (Decision 13).
-- Toy tests re-run alone: `test_toy_trigger` 3 passed (cold re-bake). The others: see `## Tests`.
+- Toy tests re-run alone after the re-bake: all pass (`test_play_accuracy` on its rerun alone); see `## Tests`.
 - **Station cache v7 not run again**: free RAM stayed 2.9-4.1 GB all session (commit 31.7-32.9 / 47.8 GB). It needs
   ~4 GB in one process; CLAUDE.md caps a script at about 3 GB. Out-of-core and single-precision PARDISO were tried on
   a toy matrix and do not work with this MKL build (error -10 opening the OOC files; iparm 28 has no effect), so the
@@ -254,6 +254,16 @@ overlay, toy tests re-run (see `## Tests`). Left, in order (one chain, each step
 Re-use: record `data/cad_sync/pending/2026-12-21_resync1220.json`; STEP copies in `scratch/cr/steps/` (worktree
 scratch; `docs/cad/CAD-RESYNC-1220/sw_export.py` remakes them read-only); solve keys f0ecc4a2415d80c9 (station),
 0981800124870bf3 (slot h 0.16), 79b21b56fb5a4a75 (Sear, registered).
+
+## Tests (session 2, one pytest at a time)
+- `tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py tools/fe/test_fe.py
+  px2_twin/sims/latch_contact/test_chk1.py tests/test_fe_trig.py tests/test_fe_pick.py`: **101 passed**.
+- `tests/test_fe_export.py`: 97 passed.
+- Toy tests after the TWIN-SEAR inputs change (cold re-bake): `test_toy_trigger` 3 passed; `test_toy_pack` 11 passed;
+  `test_toy_latch_pack` 7 passed; `test_toy_accuracy` 3 passed + `test_play_accuracy` failed once while the browser lock
+  had waited 260 s on a busy PC, then **passed alone** (791 s). Not a finding.
+- Not run yet (they change with the MidPlateV2 step): `tests/test_fe_move.py`, `tests/test_fe_dmesh.py`,
+  `px2_twin/web/3d/test_view_mesh.py`.
 
 ## Decisions
 1. **Mesh set built before the coordinator's accept, against a scratch reference.** `cad_sync` builds a mesh only after
