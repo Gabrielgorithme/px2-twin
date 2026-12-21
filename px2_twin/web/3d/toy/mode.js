@@ -643,6 +643,24 @@ export async function enterPlay(api) {
   if (api.liveEffort) api.liveEffort({ live: true, samples: [{}], sample_rows: [{}], peaks: {}, peak_rows: {}, governing: null });
   let pl = null;
   let drawn = null; // what is on screen: nothing is re-placed or redrawn while the lever stands still
+  // Gabriel 12-21 (toy looks alive): a lever that slams into the stow stop is DRAWN bouncing off it, 2-3 shrinking
+  // rebounds over ~0.25 s, sized by the impact speed (none for a slow close). Display only: the model's state, every
+  // force, load, FE colour, chip and readout stay the stop's clamp; only the lever, midarm and carriage poses drawn
+  // are offset (no allocation unless bouncing). Restitution and timings are tuned by eye, not physics.
+  const BOUNCE = { on: true, e: 0.5, T0: 0.12, degPerRadS: 0.45, maxDeg: 4, minW: 0.8 };
+  let bT = -1, bAmp = 0; // time since the hit (s, display clock; -1: none) and the first rebound's height (deg)
+  function bounceOff() {
+    if (bT < 0) return 0;
+    let t = bT, T = BOUNCE.T0, h = bAmp;
+    while (t > T) {
+      t -= T;
+      T *= BOUNCE.e;
+      h *= BOUNCE.e * BOUNCE.e;
+      if (h < 0.03) return 0;
+    }
+    const u = t / T;
+    return 4 * h * u * (1 - u);
+  }
   const gaugeV = { F: 0, onHooks: false, qsPull: 0, qsReturn: 0, why: null, note: null };
   const row2 = newRow(hooksT);
   let lastView = null;
@@ -753,13 +771,14 @@ export async function enterPlay(api) {
   function render(alpha = 1, force = true, now = 0, inFrame = false, talpha = 1) {
     const p = core.state.parts.lever, q = core.prev.parts.lever;
     const theta = q.x + (p.x - q.x) * alpha; // drawn: between the last two states
+    const bo = p.held || fired ? 0 : bounceOff(); // Gabriel 12-21: the drawn rebound off the stow stop (display only)
     const lq = core.state.parts.latch;
     const tp = tcore.state.parts.trigger, tq = tcore.prev.parts.trigger;
     const phi = tq.x + (tp.x - tq.x) * talpha; // the trigger drawn between its last two states
     const tRep = fired ? fired.tReplay_ms : -1;
     const sr = shot.run;
     feel(); // TOY-POLISH: the haptic tick at the catch (the latch's events since the last frame)
-    const sig = `${theta}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${!!postShot}|${!!(api.liveFe && api.feOn && api.feOn())}|${!!(api.liveEffort && api.effortOn && api.effortOn())}`; // TOY-ACC: FE or effort switched on with the lever still redraws (loads, markers)
+    const sig = `${theta}|${bo}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${!!postShot}|${!!(api.liveFe && api.feOn && api.feOn())}|${!!(api.liveEffort && api.effortOn && api.effortOn())}`; // TOY-ACC: FE or effort switched on with the lever still redraws (loads, markers)
     lastDrew = false;
     if (!force && sig === drawn) return;
     drawn = sig;
@@ -808,6 +827,17 @@ export async function enterPlay(api) {
       if (effOn || feOn) liveLoads(p, lt, holder, onHooks, share, phi, tp, view, effOn, feOn);
     });
     lastView = view;
+    if (bo > 0) {
+      // the bounce drawn: the three linkage parts' poses at the offset angle (the sample's numbers stay the clamp's)
+      const pd = linkage.place(theta + bo), ps = live.sample.poses;
+      for (const id of ["lever", "midarm", "carriage"]) {
+        const o = ps[id].origin_B, d = pd[id].origin_B;
+        o[0] = d[0];
+        o[1] = d[1];
+        o[2] = d[2];
+        ps[id].angle_deg = pd[id].angle_deg;
+      }
+    }
     placeBoltMesh();
     syncLoad();
     // TOY-PERF: the fast path (only what moved is placed, the bow only when it changed) and, in the frame loop, the
@@ -1016,6 +1046,11 @@ export async function enterPlay(api) {
       const e = ev[evSeen];
       if (e[0] === "stow_stop" && e[2] > 0) {
         const J = e[2];
+        const w = Math.abs(e[3]); // the speed it hit with (rad/s): Gabriel 12-21's drawn bounce
+        if (BOUNCE.on && w >= BOUNCE.minW) {
+          bAmp = Math.min(BOUNCE.maxDeg, BOUNCE.degPerRadS * w);
+          bT = 0;
+        }
         later("toy-chip-stop", () => {
           const c = $("toy-chip-stop");
           c.textContent = `stow stop: arrived with ${J >= 0.01 ? J.toFixed(2) : J.toExponential(1)} J`;
@@ -1141,6 +1176,7 @@ export async function enterPlay(api) {
     }
     const p = core.state.parts.lever;
     const sc = p.held || loop.sleeping ? loop.scale : loop.slow;
+    if (bT >= 0) bT = p.held || fired ? -1 : bT + Math.min(MAX_FRAME_S, Math.max(0, dt)) * sc; // the bounce on Play's lever clock
     const tt = `time ${fmtScale(loop.capped ? loop.realScale : sc)}${loop.capped ? " (slowed: frame cap)" : sc < 1 ? " · slow motion" : ""}`;
     if (tt !== shownTime) {
       shownTime = tt;
@@ -1379,6 +1415,7 @@ export async function enterPlay(api) {
     core.happened.length = 0; // the latch's events too
     hapSeen = 0;
     evSeen = 0;
+    bT = -1;
     loop.acc = 0;
     loop.scale = 1;
     $("toy-chip-stop").hidden = true;
@@ -1507,6 +1544,7 @@ export async function enterPlay(api) {
     core.step(1);
     lm().ev.length = 0;
     evSeen = 0;
+    bT = -1;
     loop.acc = 0;
     loop.scale = 1;
     fired = null;
@@ -1626,6 +1664,7 @@ export async function enterPlay(api) {
       lastStart = STARTS.includes(start) ? start : "rest";
       hapSeen = core.happened.length;
       evSeen = 0;
+      bT = -1;
       { const tq = tcore.state.parts.trigger; trigSynced = tq.x > 0 && !tq.pushed ? tq.x : null; }
       // a session that ends after a break: the shot of its last break starts again from the break
       const ev = tm().ev;
