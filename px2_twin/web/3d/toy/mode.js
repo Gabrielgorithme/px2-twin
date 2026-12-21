@@ -19,8 +19,8 @@
 // TOY-SHOT: past the break the shot fires: Play's clock indexes the shot sim's own baked run for the loaded bolt (toy
 // pack part=shot, replay.js = toy_shot_pack.replay ported; shot_play.js the controller, shot_live.js the sample), in slow
 // motion to the end of the ring-down, then a marked display blend to rest; the state becomes `rest, uncocked` and the
-// lever can cock again. No bolt: the dry fire's run, then a display-only settle marked "not modelled". Lever not stowed
-// at the break: no shot, a marker (no model). "Load bolt" follows the timeline's rule (toy pack part=bolt_rail).
+// lever can cock again. No bolt: the dry fire's run, then a display-only settle marked "not modelled". Lever above
+// CLEAR_DEG at the break: no model, nothing fired, the page says so (PLAY-SHOT-START; also when the pack is not there). "Load bolt" follows the timeline's rule (toy pack part=bolt_rail).
 // TOY-LOADS: with the effort colours on, every drawn frame builds the load vector the models give in the state you hold
 // (loads.js PLAY_LOADS: the model's own load, a marked quasi-static stand-in, or nothing), picks the rows by the contact
 // state (loads.js applies) and evaluates them (u = k |load|^n / allowable, the answer's rows); the peak since the reset

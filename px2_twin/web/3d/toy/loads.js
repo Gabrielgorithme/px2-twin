@@ -244,7 +244,7 @@ export const PLAY_LOADS = [
   ["shot run maxima (peak since reset)", "Tp_N, Ts_N, axle_N, clamp_N", "own", "the shot pack's headline ShotRow peaks, folded in once the replay passes their time (the server's point result)"],
   ["after a shot's run (display blend to rest)", "Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct", "own", "the run's last record (the ring-down's end), as the replayed scalars stay; the blend moves the drawing only"],
   ["after a dry fire's run (display settle)", "all", "none", "the dry fire's model ends there: nothing is fed until the bow is at rest"],
-  ["a break that shot nothing (carriage in the shot's way, or its pack not loaded) or still waits for its pack", "Tp_N, Ts_N, axle_N, clamp_N, nut_string_N, limb_strain_pct", "timeline", "nothing was fired: the nut still holds the string, as before the break; no nut-sear or sear-trigger load until the trigger is back at rest"],
+  ["a break that shot nothing (carriage in the shot's way, or its pack not loaded) or still waits for its pack", "Tp_N, Ts_N, axle_N, clamp_N, nut_string_N, limb_strain_pct", "own", "nothing was fired: the nut still holds the string, as before the break; no nut-sear or sear-trigger load until the trigger is back at rest"],
 ];
 
 // A load vector built in place (one object per Play session, cleared every frame).
