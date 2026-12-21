@@ -91,7 +91,7 @@ def test_finer_steps_and_string_continuity():
     assert len(cs["points"]) >= 250
     assert len(sk["samples"]) >= 350
     assert len(lc["frames"]) >= 100
-    # slider_beam stays a light sim (no solver loop): its own CPU time, best of 3 re-runs on this run's carriage
+    # slider_beam stays a light sim (no solver loop): its own CPU time, the median of 3 re-runs on this run's carriage
     # statics, under 100 ms. CPU time of this thread, not wall time, so a loaded PC (shards, agents, SolidWorks) does
     # not fail it (the wall-time form bounced BOLT-G on 12-05 and had to be skipped whenever PX2_TWIN_CACHE_DIR was
     # set; audit P-D 12-21 made it hold everywhere).
@@ -103,7 +103,7 @@ def test_finer_steps_and_string_continuity():
         t0 = time.thread_time()
         sb.run(design, cad, up)
         cpu.append(time.thread_time() - t0)
-    assert min(cpu) < 0.100, cpu
+    assert sorted(cpu)[1] < 0.100, cpu  # the median: no more lenient than the old single reading
 
     # No 360-deg cam wrap jump between brace and first draw point
     assert abs(df["points"][0]["phi_deg"] - df["brace"]["phi_deg"]) < 5.0
