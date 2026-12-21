@@ -5,6 +5,7 @@ Rules ledger #28 (12-21): the dry-fire rule was judged at a cord stiffness the b
 
 ## Inputs to use, not re-derive
 - Loads: DRYFIRE-EA-LOAD's JSON.
+- Normal shot: TENSIONER-RESOLVE's 190 gr load (Ts 1348.7 N) was run at limb E 35, not E 37 (`docs/tens_resolve/loads.py`; audit note of DRYFIRE-EA-LOAD). Recompute it at E 37 and restate the Tensioner's fatigue u, old -> new.
 - Tensioner: TENSIONER-FILLET-REJUDGE (body, root 134.5 MPa/kN with his 12-21 fillet; its rows used lower scaled loads than DRYFIRE-EA-LOAD's true peaks) and TENSIONER-SLOT-CONTACT (knob slot).
 - Other parts: `docs/margin_sweep/REPORT.md`, `docs/as_size/hand_checks.json`, `docs/handoffs/{DRY-FIX,FE-RISER,FE-CAM,BOW-PAPER}.md`. RearLimbHolder and limb retainers are 6061-T6 (276 MPa).
 - M4 riser screws (TENSIONER-RESOLVE): they slip at the true peak for every grade (2348 N against 1352 N friction for 12.9), then shear margin 2.37 / 2.03 / 1.38 for 12.9 / 10.9 / 8.8 (assumed).
