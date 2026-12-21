@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "ArmSpacer#1",
- "mesh_set": "px2_2026-12-20",
- "glb_sha256": "e9db7c527bfa3c8ec217bc13c838b943139b7b605ae7193ff77beb17729332e6",
+ "mesh_set": "px2_2026-12-21",
+ "glb_sha256": "ffe08d8160b6ed22619c128b1f294eecf03bc63e46379eb05d67633f0c296ebd",
  "n_vertices": 552,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "5f844c57234ae8ca6ee1a43d17fbae9e47698afade8c4215772e005cfa662223",
+ "vertices_sha256": "9c4419d662604a31dd26dc77f30e21cc99bb938acdf068a39a11468b195d3211",
  "load_case": "hand_peak_E40_cock",
  "case_group": "latched",
  "load_applied": "hand force 105.4 N on the top face (fingers pulling the lever), both end faces clamped to the lever plates; carriage_statics p2_pick hand peak, E35 x 40/35",
@@ -214,11 +214,11 @@
   "nearest_vertex_dist_mm": 1.545
  },
  "part_max": {
-  "vm_MPa": 4.87,
+  "vm_MPa": 4.88,
   "at_B": [
    -5.97,
    -4.5,
-   -1.801
+   -1.8
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -238,17 +238,17 @@
   "peak_projected_to_vertex": false,
   "n_matching_points": 50,
   "n_surface_points": 527,
-  "max_rel_diff_pct": 0.04,
-  "p95_rel_diff_pct": 0.04,
+  "max_rel_diff_pct": 0.03,
+  "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.126
  },
  "unmasked_part_max": {
-  "vm_MPa": 4.87,
+  "vm_MPa": 4.88,
   "at_B": [
    -5.97,
    -4.5,
-   -1.801
+   -1.8
   ],
   "n_masked_vertices": 25
  },

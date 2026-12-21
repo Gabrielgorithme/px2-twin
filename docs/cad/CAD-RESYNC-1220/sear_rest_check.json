@@ -1,0 +1,9 @@
+{
+ "area_old_mm2": 123.5529,
+ "area_new_mm2": 123.5797,
+ "sym_diff_mm2": 0.3546,
+ "hausdorff_mm": 0.0136,
+ "nose_hole_found": true,
+ "nose_hole_r_mm": 1.4952,
+ "nose_hole_centre_shift_mm": 0.0003
+}

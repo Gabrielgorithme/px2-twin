@@ -1,0 +1,62 @@
+{
+ "slot_poly_tbone_area_mm2": 11.2811,
+ "plate_sha256_now_vs_SLOT-TBONE": {
+  "SliderBody_MidPlateV2": "b04fe3b26e5c",
+  "MirrorSliderBody_MidPlateV2": "6011308b6fbe"
+ },
+ "plate_volume_mm3_now": {
+  "SliderBody_MidPlateV2": 12688.2913,
+  "MirrorSliderBody_MidPlateV2": 12688.2913
+ },
+ "SliderBody_MidPlateV2-1": {
+  "slot_hole_before_mm2": 13.6042,
+  "slot_hole_after_mm2": 11.2811,
+  "area_before_mm2": 1205.256,
+  "area_after_mm2": 1207.579,
+  "delta_mm2": 2.323
+ },
+ "MirrorSliderBody_MidPlateV2-2": {
+  "slot_hole_before_mm2": 13.6042,
+  "slot_hole_after_mm2": 11.2811,
+  "area_before_mm2": 1205.256,
+  "area_after_mm2": 1207.579,
+  "delta_mm2": 2.323
+ },
+ "sources": [
+  [
+   "Components/SliderBody_MidPlateV2.SLDPRT",
+   "b04fe3b26e5c",
+   "hashed by CAD-RESYNC-122"
+  ],
+  [
+   "Components/MirrorSliderBody_MidPlateV2.SLDPRT",
+   "6011308b6fbe",
+   "hashed by CAD-RESYNC-122"
+  ],
+  [
+   "Components/SliderBody_OutPlateV2.SLDPRT",
+   "251704561b55",
+   "unchanged since SEAR-BAC"
+  ],
+  [
+   "Components/MirrorSliderBody_OutPlateV2.SLDPRT",
+   "6c4ec3a2e184",
+   "unchanged since SEAR-BAC"
+  ],
+  [
+   "Components/SliderBody_MidPlate2.SLDPRT",
+   "075964e10599",
+   "unchanged since SEAR-BAC"
+  ],
+  [
+   "Components/Tensioner.SLDPRT",
+   "c86d93deface",
+   "unchanged since SEAR-BAC"
+  ],
+  [
+   "Components/HandleLeft.SLDPRT",
+   "24df2a2373f2",
+   "unchanged since SEAR-BAC"
+  ]
+ ]
+}
