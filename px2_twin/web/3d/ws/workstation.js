@@ -13,6 +13,7 @@ import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_C
 import { stringRun } from "../animate.js";
 import { kinematicOnly } from "../cycle.js";
 import { decorateLegend } from "../fe_accuracy.js"; // VIEW-BLACK
+import { shownPeak } from "../fe_stress.js"; // PLAY-CONTACT-FREEZE
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -257,8 +258,7 @@ function renderContour(i) {
     } else {
       const refs = W._contourRefs;
       const sc = entry?.scaleInfo || {};
-      const peakU = typeof entry?.uLive === "number" ? entry.uLive : sum?.governing_peak?.twin_u;
-      const peakTxt = fmtU(peakU);
+      const { u: peakU, text: peakTxt } = shownPeak(entry);
       const peakAttr = typeof peakU === "number" ? String(peakU) : "";
       // PERF-5: the peak (text + exact data-u) and the status badge (class + text) each change as ONE node swap,
       // built detached, so a sample step costs at most three mutation records (peak, load, badge; TWIN-GPU spec).

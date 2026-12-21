@@ -51,7 +51,8 @@ import { scriptFrame } from "./perf_play.js";
 import { ShotPlay, shotConstants, shotHudData, keyOf, label as boltLabel, BLOCKED } from "./shot_play.js";
 import { SLOWMO, DEFAULT_SLOWMO, EA_KN } from "../shot.js";
 import { renderHud, checksSummary } from "../hud.js";
-import { liveScales, feSample, timelineHolder, noDataEntry, supPeak, mvPeak, mvSource, mvCandidatesSet, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
+import { liveScales, feSample, timelineHolder, noDataEntry, supPeak, mvPeak, peakPending, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
+import { CandidateBuilder } from "./fe_cand.js"; // PLAY-CONTACT-FREEZE
 import { mvU, mvLines } from "../fe_moving.js";
 import { wireKeys, Hint, Haptic, hapticWanted, store, HAPTIC_KEY, STARTS, SESSION_KIND, SESSION_V, encodeSession, decodeSession, playLink, denom, factorFrom } from "./polish_play.js";
 import { ASSUME, ASSUME_KEYS, activeAssumptions, cardModels, cardHtml } from "./accuracy.js";
@@ -973,47 +974,23 @@ export async function enterPlay(api) {
   };
   feOpts.peakMv = (sum, pins) => {
     const fd = api.feView()?.shownData(sum);
-    return fd?.moving ? mvPeak(fd.moving, fd.flags, sum.scaling, pins, mvLines, mvU) : null;
+    return fd?.moving?._cand ? mvPeak(fd.moving, fd.flags, sum.scaling, pins, mvLines, mvU) : null; // never built here
   };
-  // Gabriel 12-21 ("the very first time the carriage hits the string, the whole twin freezes for 10 sec"): the first
-  // peakMv of a moving record builds its candidate vertices (fe_live.js mvCandidates, about 5 s per record, two records:
-  // the mid and the outer plates). While Play is up with FE colours on, each loaded record not built yet goes to a
-  // worker (toy/fe_cand_worker.js: the same code on copies of the same data) in catalogue order, as liveScales would
-  // first ask for it; its answer is stored as the main thread's own path stores it. A contact before the answer
-  // builds it on the main thread as before (the same result).
-  let mvWorker = null;
-  const mvJobs = new Map(); // job id -> the moving record
-  const mvAsked = new WeakSet();
-  let mvJobId = 0;
+  // Gabriel 12-21 ("the very first time the carriage hits the string, the whole twin freezes for 10 sec", and again that
+  // night): the live peak of a moving record needs its candidate vertices, 3 to 4 s of work per record, two records (the
+  // mid and the outer plates). While Play is up with FE colours on, toy/fe_cand.js builds them for each loaded record, in
+  // catalogue order, off the main thread or in slices of a few ms; until then the peak shows as being prepared.
+  const cand = new CandidateBuilder({ mvLines, mvU, onReady: () => (drawn = null) }); // redrawn: a held lever shows it too
   const warmMv = () => {
     const fe = api.feView();
     if (!fe?.catalog || !(api.feOn && api.feOn())) return; // (the timer stops when Play is left)
+    const list = [];
     for (const sum of fe.catalog.fields) {
       if (sum.scaling?.mode !== "moving") continue;
-      const fd = fe.shownData(sum), mv = fd?.moving;
-      if (!mv?.tex || mv._cand || mvAsked.has(mv)) continue;
-      mvAsked.add(mv);
-      if (!mvWorker) {
-        try {
-          mvWorker = new Worker(new URL("./fe_cand_worker.js", import.meta.url), { type: "module" });
-        } catch (_) {
-          return; // no module workers: the main thread builds it at the first contact, as before
-        }
-        mvWorker.onmessage = (ev) => {
-          const { id, verts, probes, error } = ev.data;
-          const rec = mvJobs.get(id);
-          mvJobs.delete(id);
-          if (rec && !rec._cand && !error) mvCandidatesSet(rec, verts, probes, mvLines);
-          if (!mvJobs.size) {
-            mvWorker.terminate(); // its copies of the records go with it
-            mvWorker = null;
-          }
-        };
-      }
-      const id = ++mvJobId;
-      mvJobs.set(id, mv);
-      mvWorker.postMessage({ id, src: mvSource(mv), flags: fd.flags || null, scaling: sum.scaling });
+      const fd = fe.shownData(sum);
+      if (fd?.moving?.tex) list.push({ mv: fd.moving, flags: fd.flags, scaling: sum.scaling });
     }
+    cand.want(list);
   };
   let mvTimer = 0; // started once Play is up (end of enterPlay)
   const CHAIN_CH = ["hook_N", "midarm_N", "hand_N", "slot_front_N", "slot_rear_N"]; // fe_fields.CARRIAGE_CHANNELS
@@ -1038,6 +1015,13 @@ export async function enterPlay(api) {
     }
     feOpts.dry = dry;
     const scales = liveScales(fe.catalog, s, L, feOpts);
+    for (const f of fe.catalog.fields) {
+      if (f.scaling?.mode !== "moving") continue;
+      const e = scales.fields[f.id].samples[0];
+      if (!e.pins?.length || e.u_peak_live !== null) continue;
+      const ne = peakPending(e, !!fe.shownData(f)?.moving);
+      scales.fields[f.id] = { samples: [ne], peak: ne };
+    }
     // Play's own words where its models, not a range gap of the sims, give no load on the carriage chain
     if (s.string_holder === "carriage") {
       for (const f of fe.catalog.fields) {
@@ -1382,9 +1366,7 @@ export async function enterPlay(api) {
   function leave() {
     cancelAnimationFrame(raf);
     clearInterval(mvTimer); // the moving-record warm-up (first-contact freeze, 12-21)
-    if (mvWorker) mvWorker.terminate();
-    mvWorker = null;
-    mvJobs.clear();
+    cand.close();
     window.removeEventListener("keydown", onAccKey, true); // TOY-ACC
     document.removeEventListener("pointerdown", onAccDown, true);
     unkeys(); // TOY-POLISH: the timeline's keys work again
@@ -1792,6 +1774,7 @@ export async function enterPlay(api) {
     },
     trig: () => clone(tcore.state.parts.trigger),
     trigRead: () => clone(lastTrig),
+    feCand: () => ({ ...cand.built, building: cand.job?.by ?? null, fails: cand.fails }), // PLAY-CONTACT-FREEZE
     fe: () => (lastFe ? clone({ state: lastFe.state, payload: lastFe.payload, scales: lastFe.scales }) : null), // TOY-FE
     effort: () => (lastEff ? clone({ state: lastEff.state, regime: lastEff.regime, loads: lastEff.loads, now: lastEff.block.samples[0], rows: lastEff.block.sample_rows[0], peaks: lastEff.block.peaks, governing: lastEff.block.governing }) : null), // TOY-LOADS
     trigLoads: (phiDeg, sense = "pull") => trigLoads(TT, phiDeg, Flat, sense),
