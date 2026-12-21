@@ -2,7 +2,7 @@
 
 One section (square r x r minus the quarter disc) swept along the CAD chain window -> kink -> R3 arc, as PLATE-FIX's
 fillet_geom.py, cut off at the plate's outline line in front of the head (that is how the real cut runs out), fused on.
-The sweep stops at R3 angle END_DEG, where the floor is about 0.7 mm wide: the last sliver to the arc's end is left
+The sweep stops at R3 angle END_DEG, where the floor is about 1.0 mm wide: the taper to the arc's end is left
 sharp in the FE model only, 4 mm from the peak. The left plate is built from its own STEP (y mirrored section).
 
     python docs/fe/plate_corner_fillet/fillet_geom.py <R|L> <r>   -> scratch/plate_corner_fillet/<side>_r<r>.step
@@ -18,6 +18,7 @@ OUT = REPO / "docs/fe/inputs/plate_corner_fillet"
 P0, P1, P2 = [3.6171, 10.3752], [4.1828, 10.7698], [6.0448, 12.9690]
 O1, O2 = np.array([6.2157, 16.6227]), np.array([9.7561, 11.5467])
 END_DEG, EPS = -6.0, 0.002
+CB_AXIS = np.array([3.95, 14.79])             # M2.5 counterbore axis, frame B x, z (C 6.00, 24.00)
 
 
 def step_path(side, r):
@@ -76,5 +77,27 @@ def build(side: str, r: float) -> dict:
     return info
 
 
+def round_counterbore(r: float, rc: float) -> dict:
+    """The right plate with fillet r, its screw counterbore's sharp floor corner (R2.4 at |y| 7.40) rounded to rc."""
+    import gmsh
+    out = OUT / f"R_r{str(r).replace('.', 'p')}_cb{str(rc).replace('.', 'p')}.step"
+    gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0)
+    occ = gmsh.model.occ
+    V = [x for x in occ.importShapes(str(step_path("R", r))) if x[0] == 3]
+    occ.synchronize(); v0 = occ.getMass(*V[0])
+    e = []
+    for _, c in gmsh.model.getEntities(1):
+        if gmsh.model.getType(1, c) == "Circle":
+            lo, hi = gmsh.model.getParametrizationBounds(1, c)
+            P = np.array(gmsh.model.getValue(1, c, list(np.linspace(lo[0], hi[0], 5)))).reshape(-1, 3)
+            if np.abs(P[:, 1] + 7.4).max() < 0.01 and np.ptp(P[:, 0]) + np.ptp(P[:, 2]) > 2.0 and abs(np.linalg.norm(P[:, [0, 2]] - CB_AXIS, axis=1) - 2.4).max() < 0.05:
+                e.append(c)
+    occ.fillet([V[0][1]], e, [rc]); occ.synchronize()
+    vs = gmsh.model.getEntities(3); vol = sum(occ.getMass(*x) for x in vs)
+    gmsh.write(str(out)); gmsh.finalize()
+    return dict(step=out.relative_to(REPO).as_posix(), edges=e, n_volumes=len(vs), added_mm3=round(vol - v0, 4),
+                added_hand_mm3=round(rc * rc * (1 - math.pi / 4) * 2 * math.pi * 2.35, 4))
+
+
 if __name__ == "__main__":
-    print(json.dumps(build(sys.argv[1], float(sys.argv[2]))))
+    print(json.dumps(round_counterbore(float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else build(sys.argv[1], float(sys.argv[2]))))

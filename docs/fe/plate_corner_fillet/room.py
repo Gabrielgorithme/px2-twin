@@ -1,13 +1,18 @@
 """PLATE-CORNER-FILLET step 1: the room for a floor fillet where the carriage plate's lane meets its head.
 
 The fillet is a rolling-ball round of radius r on the inside corner lane face (|y| 8.1) / head wall, along the CAD chain
-(edges 123, 124, 32 of the right plate STEP; 126, 125, 87 of the left, mirror images). Height above the lane face at
+(edges 123, 124, 32 + 91 of the right plate STEP; the left plate's are its mirror image). Height above the lane face at
 distance d from the wall: f(d) = r - sqrt(r^2 - (r - d)^2). Clipped by the plate outline, like the real cut.
 Every other part of the twin mesh set (his 12-21 CAD, frame B) is swept past it in the carriage's own motion: rear pin on
 z 6.0 from the rear stop (-183.52) to the front, front pin on the R17 stow arc about (-15.2097, 0) (CAD-STOW.md).
 Gap = smallest distance from a sampled point of the round to a part; negative = the point is inside the part.
+IgliCoating-5 (left side, |y| 7.5-8.0) is in the CAD but hidden, so the twin's GLB lacks it: it is the right side's
+coating mirrored (reference.json: same part, same pose, y 8.0 / -7.5). A first pass over every part and the whole travel
+(12-21) showed only the four bodies below come within 2 mm, all on the stow arc, closest past 85 deg; `all` repeats that pass.
 
-    python docs/fe/plate_corner_fillet/room.py     -> room.json
+The largest radius per edge is read in plane by room2d.py.
+
+    python docs/fe/plate_corner_fillet/room.py [all]     -> room.json (room_all.json)
 """
 from __future__ import annotations
 import json, math, sys
@@ -21,8 +26,8 @@ from tools.fe.twin import mesh_set_info, part_mesh, _parts  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 LANE_Y, HEAD_Y = 8.1, 3.9
-# frame B, stowed pose (x, z), read from docs/fe/inputs/PlateSliderV3_M_CARW.step (edges 123, 124, 32; line 86, arc 91)
-P0, P1, P2, P3 = map(np.array, ([3.6171, 10.3752], [4.1828, 10.7698], [6.0448, 12.9690], [6.7168, 15.3801]))
+# frame B, stowed pose (x, z), read from docs/fe/inputs/PlateSliderV3_M_CARW.step (edges 123, 124, 32 + 91, one 3.93 mm R3 arc; line 86)
+P0, P1, P2, P3 = map(np.array, ([3.6171, 10.3752], [4.1828, 10.7698], [6.0448, 12.9690], [6.2157, 16.6227]))
 O1, O2 = np.array([6.2157, 16.6227]), np.array([9.7561, 11.5467])      # the outline line in front of the head
 SLOT_C, R_ARC, Z_REAR = np.array([-15.2097, 0.0]), 17.0, 6.0
 PITCH, PHI_STOW = 22.8254, 104.0001
@@ -92,7 +97,15 @@ def main():
         m = part_mesh(n); b = m.bounds
         if b[0][1] < LANE_Y and b[1][1] > -LANE_Y and max(abs(b[0][1]), abs(b[1][1])) > LANE_Y - 3.0 and b[1][2] > 0 and b[0][2] < 45 and b[1][0] > -215:
             meshes[n] = m
+    c = meshes["IgliCoating#2"].copy(); c.apply_transform(np.diag([1.0, -1.0, 1.0, 1.0]))       # trimesh flips the faces of a mirror
+    meshes["IgliCoating-5 (hidden in CAD)"] = c
+    assert abs(c.bounds[0][1] - 7.5) < 0.01 and c.volume > 0
     r0, ps = poses()
+    full = "all" in sys.argv
+    if not full:
+        meshes = {n: m for n, m in meshes.items() if n.split("#")[0].startswith(("IgliCoating", "FrontSpacer", "SliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2"))}
+        ps = [p for p in ps if p[0].startswith("stow arc") and float(p[0].split()[2]) >= 85]
+    outfile = HERE / ("room_all.json" if full else "room.json")
     out = dict(task="PLATE-CORNER-FILLET", label="simulated sweep on CAD meshes (measured geometry)", units="mm",
                mesh_set=ms["id"], glb_sha256=ms["glb_sha256"], n_poses=len(ps), parts=sorted(meshes),
                floor_width_mm={k: [round(min(w), 3), round(max(w), 3)] for k in ("window 0.69", "kink 2.88", "R3 end 3.93")
@@ -100,7 +113,7 @@ def main():
     print(out["floor_width_mm"], sorted(meshes), flush=True)
     for side, s in (("right", -1), ("left", 1)):
         out["sides"][side] = {}
-        for r in (0.0, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0):
+        for r in (0.0, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0) if full else (0.0, 0.75, 1.0, 1.25, 1.5, 2.0):
             P, tag = round_points(max(r, 1e-6), s)
             if r == 0.0:                                             # the head wall as it is: the gaps that exist today
                 P = np.array([[p[0], s * y, p[1]] for _, p, n in chain() for y in np.linspace(HEAD_Y, LANE_Y, 9)])
@@ -116,7 +129,7 @@ def main():
                     if not k.any():
                         continue
                     g = -trimesh.proximity.signed_distance(m, Q[k])
-                    for t in np.unique(tag[k]):
+                    for t in map(str, np.unique(tag[k])):
                         gi = g[tag[k] == t]; i = int(gi.argmin())
                         if gi[i] < best.get((t, n), (9e9,))[0]:
                             best[(t, n)] = (float(gi[i]), lab, Q[k][tag[k] == t][i].round(2).tolist())
@@ -125,7 +138,7 @@ def main():
                 rows.setdefault(t, {})[n] = dict(gap_mm=round(v[0], 3), pose=v[1], at_B=v[2])
             out["sides"][side][f"r{r:g}"] = rows
             print(side, r, {t: [(n, d["gap_mm"], d["pose"]) for n, d in list(x.items())[:3]] for t, x in rows.items()}, flush=True)
-            (HERE / "room.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
+            outfile.write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

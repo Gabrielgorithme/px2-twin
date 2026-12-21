@@ -45,10 +45,23 @@ def case_of(side, r):
     return name, case
 
 
+def counterbore_case(r, rc, hold=None):
+    """The second hot spot: the screw counterbore's floor corner next to the string window (sharp in the CAD), as the real part
+    comes off an end mill of corner radius rc. The screw holds only the flat its head sits on (radius 2.4 - rc; hold = a smaller
+    held radius, to see how much the support near the corner matters)."""
+    _, case = case_of("R", r)
+    tag = f"r{str(r).replace('.', 'p')}_cb{str(rc).replace('.', 'p')}"
+    case.update(name=f"pcf_R_{tag}" + (f"_hold{hold:g}".replace(".", "p") if hold else "") + "_rear_stop_e40", geometry={"step": f"docs/fe/inputs/plate_corner_fillet/R_{tag}.step"}, h_peak=0.04,
+                peak_in={"box": [[1.4, -8.0, 12.2], [3.6, -7.3, 14.2]]})
+    case["refine"] = case["refine"] + [dict(at=[2.6, -7.45, 12.8], r=1.2, h=0.1)]
+    case["fix"][3] = fe.fix({"plane": ["y", -7.40], "tol": 0.05, "ball": [float(G.CB_AXIS[0]), -7.40, float(G.CB_AXIS[1]), (hold or 2.4 - rc) + 0.01]}, "y")
+    return case["name"], case
+
+
 def main(args):
     for a in args:
-        side, r = a.split(":")[0], float(a.split(":")[1])
-        name, case = case_of(side, r)
+        side, r, *cb = a.split(":"); r = float(r)                  # R:1.25 or, with the counterbore corner rounded, R:1.25:0.2
+        name, case = counterbore_case(r, *map(float, cb)) if cb else case_of(side, r)
         q = fe.checkpoint_solve(CKPT, name, case, where="winder")
         f = q.fields(); X, vm = f["nodes"], f["vm"]
         far = np.linalg.norm(X - np.array([PF.WINDOW_VERTEX_B[0], (-8.1 if side == "R" else 8.1), PF.WINDOW_VERTEX_B[2]]), axis=1) > 3.5
@@ -59,9 +72,11 @@ def main(args):
                    peaks_by_pass_E40=[round(float(p["vm"]), 1) for p in q["peaks_by_pass"]], change_pct=round(q["change_pct"], 2), converged=q["converged"],
                    elsewhere_E37_MPa=round(float(vm[i]) * K, 1), elsewhere_at_B=[round(float(v), 2) for v in X[i]],
                    applied_N=[round(float(v), 2) for v in q["applied"]], equilibrium_error_pct=PF.FC._check_eq(q)[0], mem_GB=round(q["mem_GB"], 2))
+        if cb:
+            w = (np.abs(X - np.array([3.6, -7.3, 10.4])) <= [2.0, 1.3, 2.0]).all(1); row["lane_corner_same_solve_E37_MPa"] = round(float(vm[w].max()) * K, 1)
         res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else dict(
             task="PLATE-CORNER-FILLET", label="simulated", limits_MPa=dict(fatigue=FATIGUE, yield_=YIELD, target=round(0.85 * FATIGUE, 1)), rows={})
-        res["rows"][f"{side}_r{r:g}"] = row
+        res["rows"][f"{side}_r{r:g}" + (f"_counterbore_corner_r{cb[0]}" + (f"_hold{cb[1]}" if len(cb) > 1 else "") if cb else "")] = row
         OUT.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
         print(json.dumps(row), flush=True)
         del f, X, vm; gc.collect()
