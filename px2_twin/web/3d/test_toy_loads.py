@@ -329,8 +329,8 @@ def test_toy_loads(twin_server):
         read("shot_running", frames=(1 / 60,) * 8)
         play["shot_running"]["shot"] = c.js("(() => { const s = PX2V.toy.shot(); return { phase: s.run && s.run.phase, t: s.run && s.run.t }; })()")
         c.js("PX2V.toy.shotCtl.slow0 = 1 / 100")  # the ring-down runs at the shot's own factor (PLAY-RING-SETTLE): 14 s here, not 55
-        for k in range(400):
-            if c.js("(() => { PX2V.toy.frame(0.05); const s = PX2V.toy.shot(); return !s.run || s.run.phase !== 'run'; })()"):
+        for k in range(40):  # ten frames per call (one render each call)
+            if c.js("(() => { for (let j = 0; j < 10; j++) { PX2V.toy.frame(0.05); const s = PX2V.toy.shot(); if (!s.run || s.run.phase !== 'run') return true; } return false; })()"):
                 break
         read("after_shot_run")
         play["after_shot_run"]["shot"] = c.js("(() => { const s = PX2V.toy.shot(); return { phase: s.run && s.run.phase, t: s.run && s.run.t }; })()")

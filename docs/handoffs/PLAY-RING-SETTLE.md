@@ -39,7 +39,8 @@ The timeline and Play wall times differ by one 60 Hz frame at most (where the fi
 - 2026-12-21 Decided: no invented dry-fire wobble; it would be motion no sim gives.
 - 2026-12-21 Test pins that followed the change, old -> new: `test_toy_shot.py` ring-down factor 1/20 -> 1/400, and its
   frames past 12 ms are 0.1 s. `test_toy_loads.py` plays its shot at 1/100 so its 400-frame loop still reaches the end;
-  its assertions are unchanged.
+  its assertions are unchanged. That loop was checked on its own (275 frames to the end of the run); the whole file did not
+  finish in the 500 s left of the session's pytest budget on a busy PC, so its pass is not claimed here.
 - The new check fails on the old code with a bolt (4.9 s against 47.8 s). Dry, it passes on both, because dry already
   matched.
 
