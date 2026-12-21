@@ -20,6 +20,14 @@ row raises :class:`StaleGeometry` unless the caller passes ``allow_stale=True`` 
 Rows with ``pinned`` are kept on the old CAD on purpose (a frozen baseline, drift's dated references: drift itself
 compares them to the CAD); rows with ``superseded_by`` name the newer file that replaced them for current work. Both
 are listed apart and do not count in the exit code.
+
+Governing checks (audit 12-21, a06 F5: the 12-18 stale trigger outline and TRIG-INSERT's hand-made outline 0.8 mm off
+the CAD insert were both found by people, not by this tool). A row's optional ``governing`` lists the readers whose
+result decides a margin or a check (a sim, a study, a test with a limit; path prefixes like the ``readers`` entries).
+Such a row must be current whatever else it says: an ``unknown`` source (no CAD hash recorded), a changed or missing
+one, fails it even when the row is ``pinned`` or ``superseded_by``. These rows are listed under GOVERNING and count in
+the exit code. A governing loader calls ``require_current(path, governing=True)``, which ignores ``allow_stale`` and
+``PX2_ALLOW_STALE_GEOM``. ``merge_problems(changed_paths)`` is the orchestrator's merge check (see its docstring).
 """
 from __future__ import annotations
 
@@ -118,7 +126,8 @@ def row_state(row: dict, h: _Hasher) -> dict:
     return {"derived": row["derived"], "what": row.get("what", ""), "task": row.get("task"),
             "read_on": row.get("read_on"), "readers": row.get("readers", []), "state": state, "kind": kind,
             "behind": bad, "n_sources": len(srcs), "why_unknown": row.get("why_unknown"),
-            "pinned": row.get("pinned"), "superseded_by": row.get("superseded_by")}
+            "pinned": row.get("pinned"), "superseded_by": row.get("superseded_by"),
+            "governing": list(row.get("governing") or [])}
 
 
 def open_pending(pending_dir: Path = PENDING_DIR) -> list[dict]:
@@ -142,12 +151,13 @@ def stale_report(cad: str | Path | None = None, manifest: Path = MANIFEST, pendi
     rows = [row_state(r, h) for r in man["rows"]]
     pend = open_pending(pending_dir)
     live_stale = [r for r in rows if r["kind"] == "live" and r["state"] != "current"]
+    gov = [r for r in rows if r["governing"] and r["state"] != "current"]
     return {"cad_folder": str(root), "checked": _dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
-            "n_rows": len(rows), "stale": live_stale,
+            "n_rows": len(rows), "stale": live_stale, "governing_stale": gov,
             "current": [r["derived"] for r in rows if r["kind"] == "live" and r["state"] == "current"],
             "pinned": [r for r in rows if r["kind"] == "pinned"],
             "superseded": [r for r in rows if r["kind"] == "superseded"],
-            "pending_refusals": pend, "ok": not live_stale and not pend}
+            "pending_refusals": pend, "ok": not live_stale and not pend and not gov}
 
 
 def _part_of(cad_rel: str) -> str:
@@ -169,8 +179,10 @@ def for_parts(rep: dict, parts: list[str]) -> dict:
         hit = [x for x in d.get("refused", []) if x.lower() in want]
         if hit:
             pend.append(dict(d, refused=hit))
-    return dict(rep, parts=sorted(parts, key=str.lower), stale=stale, pending_refusals=pend,
-                ok=not stale and not pend)
+    gov = [dict(r, behind=[b for b in r["behind"] if _part_of(b["cad"]) in want])
+           for r in rep.get("governing_stale", []) if any(_part_of(b["cad"]) in want for b in r["behind"])]
+    return dict(rep, parts=sorted(parts, key=str.lower), stale=stale, pending_refusals=pend, governing_stale=gov,
+                ok=not stale and not pend and not gov)
 
 
 def _row_for(path: str | Path, man: dict) -> dict | None:
@@ -183,15 +195,18 @@ def _row_for(path: str | Path, man: dict) -> dict | None:
 
 
 def require_current(path: str | Path, allow_stale: bool = False, cad: str | Path | None = None,
-                    manifest: Path = MANIFEST) -> dict:
+                    manifest: Path = MANIFEST, governing: bool = False) -> dict:
     """Check a derived file against its CAD before loading it. Returns the row state.
 
     Raises StaleGeometry when the row is stale (changed, unknown or missing source) unless ``allow_stale`` or
     ``PX2_ALLOW_STALE_GEOM=1``. A file with no manifest row is refused the same way (it cannot be checked). With no CAD
     folder on this machine, a row whose sources all have a recorded hash is let through with a warning on stderr (it
     cannot be checked here); an ``unknown`` source is stale anywhere.
+
+    ``governing=True`` (a loader whose result decides a margin or a check): no override; ``allow_stale`` and
+    ``PX2_ALLOW_STALE_GEOM`` are ignored, so a governing check can never run on geometry with no recorded CAD source.
     """
-    allow = allow_stale or os.environ.get(ENV_ALLOW, "") not in ("", "0")
+    allow = not governing and (allow_stale or os.environ.get(ENV_ALLOW, "") not in ("", "0"))
     man = load_manifest(manifest)
     row = _row_for(path, man)
     hint = (f"Re-extract it from the current CAD (python -m px2_twin.cad_stale lists what is behind), or, to reproduce a "
@@ -219,6 +234,59 @@ def require_current(path: str | Path, allow_stale: bool = False, cad: str | Path
     return st
 
 
+def _reader_path(reader: str) -> str:
+    return reader.strip().split(" ", 1)[0].strip("/").replace("\\", "/")
+
+
+def _touches(path: str, prefix: str) -> bool:
+    return bool(prefix) and (path == prefix or path.startswith(prefix.rstrip("/") + "/"))
+
+
+def merge_problems(changed: list[str], cad: str | Path | None = None, manifest: Path = MANIFEST,
+                   pending_dir: Path = PENDING_DIR) -> list[str]:
+    """For the orchestrator's merge (audit 12-21, a06 F5): why this branch must not merge, given the repo paths it
+    changes ([] = nothing against it). Scoped to the branch, so stale rows it does not touch never block it:
+
+    * a derived file it changes that has a manifest row whose sources are not current (a re-extraction that did not
+      record the CAD hash it read, or that read an older CAD) — pinned rows excepted (they cannot change on purpose);
+    * a governing reader it changes (``governing`` prefixes of any row) while that row is not current: the check would
+      decide on geometry with no recorded or an outdated CAD source;
+    * an open committed cad_sync refusal for a part whose rows it changes.
+    With no CAD folder on this machine it cannot check, and says so in one line (the merge runs where the CAD is)."""
+    man = load_manifest(manifest)
+    ch = [c.replace("\\", "/").strip("/") for c in changed if c]
+    root = cad_dir(cad)
+    if not root.is_dir():
+        return [f"cad_stale: CAD folder {root} not found, geometry sources not checked"] if any(
+            _row_for(c, man) for c in ch) else []
+    h = _Hasher(root)
+    out: list[str] = []
+    parts_touched: set[str] = set()
+    for row in man["rows"]:
+        derived = row["derived"].split("#", 1)[0]
+        hit_file = [c for c in ch if c == derived or _touches(c, derived) or c == row.get("derived_part")]
+        hit_gov = [c for c in ch for g in row.get("governing") or [] if _touches(c, _reader_path(g))]
+        if not hit_file and not hit_gov:
+            continue
+        st = row_state(row, h)
+        if hit_file:
+            parts_touched.update(_part_of(s["cad"]) for s in row.get("sources", []))
+        if st["state"] == "current":
+            continue
+        behind = "; ".join(f"{b['cad']} {b['state']}" for b in st["behind"]) or "no CAD source recorded"
+        if hit_file and not row.get("pinned"):
+            out.append(f"{row['derived']} changed on this branch but its CAD source is not current ({behind}): "
+                       "re-extract it from the current CAD and record the hash in data/cad_sync/derived.json")
+        if hit_gov:
+            out.append(f"{', '.join(sorted(set(hit_gov)))} is a governing check on {row['derived']}, whose CAD source "
+                       f"is not current ({behind}): build that geometry from a current CAD export first")
+    for d in open_pending(pending_dir):
+        hit = [x for x in d.get("refused", []) if x.lower() in parts_touched]
+        if hit:
+            out.append(f"open cad_sync refusal {d['file']} for {', '.join(hit)}: accept or resync it before merging")
+    return out
+
+
 # --------------------------------------------------------------------------------------------------------- CLI
 def _print(rep: dict) -> None:
     print(f"CAD folder {rep['cad_folder']}, checked {rep['checked']}: {rep['n_rows']} derived files in "
@@ -240,6 +308,13 @@ def _print(rep: dict) -> None:
                 print(f"    read by: {', '.join(r['readers'][:6])}" + (" ..." if len(r["readers"]) > 6 else ""))
     else:
         print("\nNo live derived file is behind its CAD.")
+    if rep.get("governing_stale"):
+        print(f"\nGOVERNING ({len(rep['governing_stale'])}): a check that decides a margin reads geometry whose CAD "
+              "source is not current (pinned or superseded does not excuse it):")
+        for r in rep["governing_stale"]:
+            print(f"- {r['derived']}  (read {r['read_on']} by {r['task']}), governing: {', '.join(r['governing'][:4])}")
+            for b in r["behind"][:4]:
+                print(f"    {b['cad']}: {b['state']}" + (f" ({b['why']})" if b.get("why") else ""))
     if rep["pending_refusals"]:
         print(f"\nPENDING RESYNC ({len(rep['pending_refusals'])} committed cad_sync refusal(s), parts not accepted yet):")
         for p in rep["pending_refusals"]:

@@ -184,3 +184,67 @@ def test_refusal_is_committed_as_an_open_pending_list_and_listed(tmp_path):
     ok, still = C.close_pending(lst_path, "CAD-RESYNC", reference=refp)
     assert ok and json.loads(lst_path.read_text(encoding="utf-8"))["status"] == "closed"
     assert S.open_pending(pend) == []
+
+
+# ---------------------------------------------------------------- governing checks and the merge check (audit 12-21)
+def _gov_extra(state="unknown", pinned=True):
+    src = dict(cad="Components/TriggerLeft.SLDPRT", sha256="unknown" if state == "unknown" else "0" * 64)
+    row = dict(derived="data/cad_snapshots/old_asbuilt.json", task="T0", read_on="2026-12-01T00:00",
+               readers=["px2_twin/sims/latch_contact"], governing=["px2_twin/sims/latch_contact (trigger/sear sims)"],
+               sources=[src])
+    if pinned:
+        row["pinned"] = "dated reference"
+    return [row]
+
+
+def test_governing_row_with_unknown_source_fails_even_when_pinned(tmp_path, capsys):
+    cad = _cad(tmp_path)
+    m = _manifest(tmp_path, cad, _gov_extra())
+    rep = S.stale_report(cad, m, tmp_path / "pending")
+    assert rep["stale"] == [] and [r["derived"] for r in rep["governing_stale"]] == ["data/cad_snapshots/old_asbuilt.json"]
+    assert rep["ok"] is False
+    assert S.main(["--cad", str(cad), "--manifest", str(m), "--pending", str(tmp_path / "pending")]) == 1
+    assert "GOVERNING" in capsys.readouterr().out
+    # the same pinned row without a governing reader keeps today's behaviour: listed apart, exit 0
+    row = _gov_extra()[0]
+    row.pop("governing")
+    m2 = _manifest(tmp_path, cad, [row])
+    assert S.stale_report(cad, m2, tmp_path / "pending")["ok"] is True
+
+
+def test_require_current_governing_ignores_overrides(tmp_path, monkeypatch):
+    cad = _cad(tmp_path)
+    m = _manifest(tmp_path, cad, _gov_extra())
+    monkeypatch.setenv(S.ENV_ALLOW, "1")
+    assert S.require_current("data/cad_snapshots/old_asbuilt.json", cad=cad, manifest=m)["state"] == "stale"
+    with pytest.raises(S.StaleGeometry):
+        S.require_current("data/cad_snapshots/old_asbuilt.json", allow_stale=True, cad=cad, manifest=m, governing=True)
+    with pytest.raises(S.StaleGeometry):
+        S.require_current("not/listed.json", allow_stale=True, cad=cad, manifest=m, governing=True)
+    assert S.require_current("docs/x/trig_faces.json", cad=cad, manifest=m, governing=True)["state"] == "current"
+
+
+def test_merge_problems_scoped_to_the_branch(tmp_path):
+    cad = _cad(tmp_path)
+    m = _manifest(tmp_path, cad, _gov_extra())
+    pend = tmp_path / "pending"
+    assert S.merge_problems(["px2_twin/viewer/app.js", "docs/x/sear.json"], cad, m, pend) == []
+    probs = S.merge_problems(["px2_twin/sims/latch_contact/sim.py"], cad, m, pend)
+    assert len(probs) == 1 and "governing check" in probs[0] and "unknown" in probs[0]
+    (cad / "Components" / "Sear.SLDPRT").write_bytes(b"sear v2")
+    probs = S.merge_problems(["docs/x/sear.json"], cad, m, pend)
+    assert len(probs) == 1 and "re-extract" in probs[0]
+    # an unrelated stale row never blocks another branch
+    assert S.merge_problems(["px2_twin/viewer/app.js"], cad, m, pend) == []
+
+
+def test_merge_problems_open_refusal_for_a_touched_part(tmp_path):
+    cad = _cad(tmp_path)
+    m = _manifest(tmp_path, cad)
+    pend = tmp_path / "pending"
+    pend.mkdir()
+    (pend / "2026-12-21_T.pending.json").write_text(json.dumps({"status": "open", "refused": ["Sear"], "task": "T"}),
+                                                    encoding="utf-8")
+    probs = S.merge_problems(["docs/x/sear.json"], cad, m, pend)
+    assert len(probs) == 1 and "refusal" in probs[0]
+    assert S.merge_problems(["docs/x/trig_faces.json"], cad, m, pend) == []
