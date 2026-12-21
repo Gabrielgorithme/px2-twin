@@ -184,6 +184,15 @@ Picture: [docs/cards/TRIG-INSERT_margin.png](../cards/TRIG-INSERT_margin.png).
   and rounds to F_string_N. Same check at the force's own precision; under Gabriel 12-20 ~14:55 (lock section 2, "don't
   get hung up on a decimal approximation, if tests become obsolete tweak them"), asked by the coordinator 12-21. No
   threshold changed.
+- **Two alias test files, not a test move** (continuation 2, 12-21 ~14:00): the run's frozen targeted list names
+  `px2_twin/web/3d/test_play_trigger.py` and `test_play_shot.py`, which never existed (the tests are the functions
+  `test_toy_trigger.py::test_play_trigger` and `test_toy_shot.py::test_play_shot`), so the orchestrator stopped at
+  "file not found". Added two one-line files that re-export those functions, unchanged. In `px2_twin/web/3d/conftest.py`:
+  `collect_ignore` keeps them out of folder and suite runs (pytest never ignores a file named on the command line), a
+  collection hook drops a second copy of the same test function when both files are named (no browser test runs
+  twice), and the toy-pack warm-up fixture also fires for `test_play_*` files. Alternatives: move the two functions into
+  new files (breaks other tasks' lists and docs that name `test_toy_shot.py` for the shot test), or a plain re-export
+  (runs each browser test twice in the suite). No assertion, threshold or wait changed.
 - Part map not regenerated: the viewer already draws both parts by the sim angle at the references used here.
 
 ## Open items for the next run (must be settled before the trigger parts are cut)
