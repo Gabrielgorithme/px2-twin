@@ -34,7 +34,7 @@ Two-mesh convergence only where u ≥ 0.6 or the spot decides something. Below t
 - **CAD read-back first (12-18):** geometry for a study, review or margin question is first confirmed against his current CAD.
 - **A sim outline of a CAD part is generated from the CAD export with `px2_twin/cad_outline.py` and tested within 0.05 mm, never drawn by hand** (12-21: TRIG-INSERT's was 0.8 mm off).
 - Approved CAD edits are applied by a worker through SolidWorks, never left as steps for him (12-20: "If there's no reason have a worker do it"). How-to: `run2/lock/6_solidworks.md`.
-- His shop: corner-radius end mills r 0.2, 0.5, 0.75 and the T-cutter, 3-axis; internal corners ≥ R1.1 (R0.6 minimum); plates milled flat in one set-up unless the log names an exception. No anodizing (12-18).
+- His shop: 3-axis; flat end mills with a corner radius, ball end mills and the T-cutter. **A floor-to-wall corner has no upper radius limit** (ball end mills): a stressed corner gets a larger fillet where there is room. The corner-radius sizes listed on 12-13 (r 0.2, 0.5, 0.75) were about the cam and are a lower bound, never a maximum (Gabriel 12-21); internal corners ≥ R1.1 (R0.6 minimum); plates milled flat in one set-up unless the log names an exception. No anodizing (12-18).
 - Bought parts are stock (Amazon.fr, AliExpress, a French or European site; no Amazon.de), nothing made to order, no turning or hardening steel; hardened parts get garage work only, about ±0.1 mm. Screws are listed, not optimised (12-14).
 
 ## Tests: who may change what

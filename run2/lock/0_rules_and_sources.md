@@ -21,7 +21,8 @@ Every number the run judges PX2 against, with where it comes from and what kind 
 | 8 | Nut-sear line contact 3000 MPa | real limit | ISO 76 static 4000 MPa, derated 25 % |
 | 37, 38, 39 | HSS backer, 7075 release-block shakedown, hardened Ø3 dowels | real limits | HSS-FATIGUE, TRIG-NOBLOCK, ISO 8734 (lock 3, 4, 7) |
 | 13 | Solver convergence: step and half step agree, one bisection tick allowed | real limit | Gabriel 12-20 |
-| 33, 34 | His cutters r 0.2 / 0.5 / 0.75, corners ≥ R1.1 (R0.6 min), one set-up; garage work ±0.1 mm | real limit | Gabriel 12-03, 12-13, 12-14 |
+| 33, 34 | Profile corners ≥ R1.1 (R0.6 min), one set-up; garage work ±0.1 mm | real limit | Gabriel 12-03, 12-14 |
+| 33b | Floor-to-wall corner radius: no upper limit (ball end mills); r 0.75 is the smallest corner radius on his flat end mills. The 12-13 list "r 0.2, 0.5 and 0.75 only" was a cam line read as a maximum for every part | not a limit (corrected) | Gabriel 12-21; 12-13 line in lock 2 |
 | 3 | Self-hold R6: hold ≤ −2° | real limit, judged at the real band | brief R6, Gabriel 12-14 |
 | 4 | Creep to break ≥ 1.5° (real limit); ≤ 4° (guideline) | mixed | brief R7 |
 | 1 | Trigger pull: 10 N hard minimum, 15 N target, judged at the real band (331 N latch, mu 0.05) at the lower finger position (r 38 mm) with the rest setting named | real limit (minimum) + target | Gabriel 12-21 "Yes if 10N is reasonable, I have no idea what a normal trigger pull force is"; 10 N = 2.25 lb, at the light end of published crossbow triggers (about 2.4 to 5.7 lb; from a search summary, not each article); TRIG-REAL-LOAD |

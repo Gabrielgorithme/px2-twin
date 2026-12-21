@@ -35,7 +35,10 @@ It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius b
 | r 0.2 / flat | higher than r 0.5 (not solved) | fails | n/a |
 
   Even with r 0.75 the corner sits over the 0.85 design target (u 0.951). Getting under 0.85 needs a geometry change
-  (Gabriel's call; see the PLATE-R075-CHECK handoff), not a different cutter: r 0.75 is the largest he has.
+  (Gabriel's call; see the PLATE-R075-CHECK handoff).
+  **Corrected 12-21 (Gabriel):** r 0.75 is not his largest radius. It is the smallest corner radius on his flat end
+  mills, and with ball end mills a floor fillet has no upper limit. A larger fillet at this corner is open
+  (PLATE-CORNER-FILLET, next queue); until then the r 0.75 numbers above stand as the minimum case.
 - Left plate (PlateSliderV3): same chain, same lengths, same cutter. Not re-solved; FE-COCK had it at about 0.65 x the
   right plate near this corner (estimate u about 0.62 with r 0.75).
 

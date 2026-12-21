@@ -124,6 +124,8 @@ Not queued (his backlog): strings around cams, 0.78 display strain, SK75 modulus
 | STOP-LINE-ENFORCED | A handoff row above the spec's stop line parks the task with a card instead of ending ready | 1 |
 | MERGE-SKIP-DOCS | Let the targeted-test skip see which docs/ files a twin-wide test really reads | 2 |
 | UP-WARNS-WINDER | `coord.py up` warns when the Winder runner's heartbeat is stale or its process is gone | 0.3 |
-| TENSIONER-ROOT-RADIUS, DRYFIRE-EA-LOAD, DRYFIRE-REJUDGE | Cutter radius at the Tensioner's root corner; the dry-fire load; then the question to Gabriel | 3 |
-| PLATE-CORNER-SHAPE | Right carriage plate corner at 0.951 fatigue with the largest cutter: shape options for Gabriel | 1 |
+| TENSIONER-FILLET-REJUDGE | Gabriel added a 3.5 mm fillet at the root corner himself (12-21): read his CAD back, re-export, re-run the five load rows on it | 1.5 |
+| DRYFIRE-EA-LOAD, DRYFIRE-REJUDGE | The dry-fire load; then the question to Gabriel | 2 |
+| PLATE-CORNER-FILLET | Right carriage plate corner at 0.951 fatigue with r 0.75: the floor fillet radius (ball end mill, no upper limit, Gabriel 12-21) that brings it to 0.85 or under, and whether there is room; same corner on the left plate | 1.5 |
+| TOOL-RULE-SWEEP | Find other handoffs and notes that treated r 0.75 as a maximum (grep "largest", "r 0.75") and list the corners whose margin a larger fillet would fix | 1 |
 | PULL-CHECK-ALIGN | Now unblocked: 10 N minimum judged at r 38 mm with the rest setting named | 0.5 |
