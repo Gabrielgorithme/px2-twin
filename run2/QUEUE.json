@@ -131,5 +131,72 @@
   "name": "Run 4",
   "started": "2026-12-21T17:20:54+01:00"
  },
- "tasks": []
+ "tasks": [
+  {
+   "id": "TENSIONER-RESOLVE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_export.py",
+   "title": "The Tensioner's stress numbers are on old geometry (15 747 mm3; the CAD part is 19 773 mm3): converged FE on the part as it is in his CAD, at the 190 gr shot and the dry-fire cases, judged at 7075-T6 460 / 338 MPa",
+   "spec": "run2/specs/TENSIONER-RESOLVE.md",
+   "acceptance": [
+    "The three rows exist on the 19 773 mm3 part, labelled, with old vs new. Shot judged on fatigue (338), dry fire on no yield (460)."
+   ],
+   "est_h": 1.25,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TRIG-REAL-LOAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_cad_contact.py",
+   "title": "Trigger pull, self-hold, creep and jar-off at the bow's real latched force (331 to 408 N, and 517 N for comparison) on both latch models: one table and one bar picture for Gabriel's pull-value decision",
+   "spec": "run2/specs/TRIG-REAL-LOAD.md",
+   "acceptance": [
+    "Judged as the ledger says: floor at 331 N mu 0.05 (reported against 15 N target and 10 N), R6 at 331 N mu 0.30 (<= 0 deg), R7 >= 1.5 deg on the band, 4 deg end reported. The card for G2 carries the chart and the table."
+   ],
+   "est_h": 1.0,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "PLATE-R075-CHECK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Which PlateSliderV3_M corners rely on the r 0.75 cutter: read the CAD (read-only), table of corners with their margin, machining note written, one picture",
+   "spec": "run2/specs/PLATE-R075-CHECK.md",
+   "acceptance": [
+    "The table covers every corner PLATE-FIX or MARGIN-SWEEP rates; the note exists; CAD hash unchanged."
+   ],
+   "est_h": 1.0,
+   "mem_class": "sw",
+   "test_budget_min": 5
+  },
+  {
+   "id": "PLAY-CUSHIONS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_accuracy.py",
+   "title": "In Play the three cushion bodies do not move with the carriage as they do in the timeline: make them follow, and remove the exception that hides it from the agreement walk",
+   "spec": "run2/specs/PLAY-CUSHIONS.md",
+   "acceptance": [
+    "E5 is gone from the exception table and the agreement walk passes; per-frame cushion difference within the walk's existing pose tolerance."
+   ],
+   "est_h": 1.0,
+   "mem_class": "browser",
+   "test_budget_min": 20
+  }
+ ]
 }
