@@ -67,6 +67,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
 ## Memory (the PC has about 16 GB)
 - The usual cause of failed merges and killed solves. One heavy job at a time: a fine FE pass takes 6 to 8 GB.
 - The page file can grow from 16 to 32 GB, so low free commit is a soft limit; low free RAM is the real alarm.
+  Gabriel keeps Fusion 360 open (7.9 GB on 12-08): it is not yours to close.
 - Free your own processes first: the twin server, leftover headless Edge whose `--user-data-dir` is in a worktree's
   scratch (17 of them held 6.5 GB on 12-04). Then consider fewer workers, and tell Gabriel before that step.
 - SolidWorks leaks (18 GB after a CAD session): with no SolidWorks task active, save copies of dirty docs, close all,
@@ -107,7 +108,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
 ## After a PC restart
 1. `start_run.ps1` (above).
 2. Dashboard: `Start-Process` of `python C:\PX2work\dashboard\server.py` (port 8765).
-3. Twin server: from `C:\PX2work\main`, `python -m px2_twin.cli serve --port 8791`, only when free RAM allows.
+3. Twin server: from `C:\PX2work\main`, `python -m px2_twin.cli serve --port 8791`, only when free RAM is above about 3 GB.
 4. `coord.py up`, then the watch.
 5. Tasks whose merge was cut off park as needs_human "git refused the merge": `unblock` them with "re-merge only".
 6. Winder tunnel for SolidWorks on Winder (above), then `winder_sw.py sw_ping`.
