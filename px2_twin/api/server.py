@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 import os
+import threading
 from pathlib import Path
 from contextlib import asynccontextmanager
 from typing import Any, Literal
@@ -475,6 +476,12 @@ def cam_ends() -> dict:
     return _CAM_ENDS
 
 
+# PLAY-SHOT-START: the answer is a copy of a warm build's data, fixed by its cache key, but every request rebuilt the
+# whole design for it (build_design: 8 to 24 s measured 12-21), and Play waits for it. Kept per key.
+_MECH_GEO: dict[tuple[str, str], dict[str, Any]] = {}
+_MECH_LOCK = threading.Lock()
+
+
 @app.get("/api/twin/mechanism_geometry")
 def twin_mechanism_geometry(build: str = DEFAULT_BUILD):
     """TWIN-UI: the 2D inputs of the workstation's mechanism sections (carriage, plates and sliders, lever, slots,
@@ -482,8 +489,15 @@ def twin_mechanism_geometry(build: str = DEFAULT_BUILD):
     from px2_twin.twin.service import SERVICE, NotReady
 
     try:
-        mg = SERVICE.mechanism_geometry(build)
-        return {**mg, "knob_eye": knob_eye(), "cam_ends": cam_ends(), "cushions": cushion_law(build, mg["carriage"])}
+        if SERVICE.state(build) != "ready":
+            SERVICE.mechanism_geometry(build)  # starts the warm-up and raises NotReady (or its own error)
+        key = (build, SERVICE.warm(build).key)
+        with _MECH_LOCK:  # a second request waits for the first one's answer instead of computing its own
+            if key not in _MECH_GEO:
+                mg = SERVICE.mechanism_geometry(build)
+                _MECH_GEO[key] = {**mg, "knob_eye": knob_eye(), "cam_ends": cam_ends(),
+                                  "cushions": cushion_law(build, mg["carriage"])}
+            return _MECH_GEO[key]
     except NotReady as exc:
         return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
                                                       "progress": exc.progress, "retry_after_s": 2})

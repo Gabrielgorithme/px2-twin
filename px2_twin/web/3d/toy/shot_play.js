@@ -10,6 +10,12 @@
 //   (default 1/400), as the timeline's shot clock does (shot.js clock()). PLAY-RING-SETTLE (Gabriel 12-21, "play the end
 //   of shot wobble for longer until it all settles, like the timeline does"): before, the ring-down was sped up to 1/20
 //   (TOY_PLAN D2), so the same 120 ms of wobble lasted 5 s instead of the timeline's 48 s.
+//   PLAY-SHOT-START (Gabriel 12-21, "shooting only affects the trigger mechanism and not string"): a slow frame's whole
+//   time counts, up to FRAME_MAX_S. Cut to 0.1 s as the lever's clock is, a page drawing one frame a second moved the
+//   shot 0.25 ms per frame: the string stood still for tens of seconds.
+// - A break without its pack waits (phase `wait`): the string stays on the nut and mode.js holds the nut and sear, so
+//   all start together when the pack comes. A failed fetch is asked again (TRIES), at the break too. No pack after
+//   that (`failed`) or after WAIT_MAX_S (`late`): the wait ends, nothing was fired.
 // - Seams, all display blends of the drawn geometry, marked: release (draw_force's latched state against the shot's
 //   start, blended inside the sim's own slack interval, release to `taut`); end of the run -> rest (bolt: the end of
 //   the ring-down to the rest state; dry fire: the run's valid end to rest, the bow's motion after it not modelled).
@@ -18,6 +24,11 @@ import { shotTables, replay, bowAt } from "./replay.js";
 import { drawnGeo, blendGeo, setShotSample, BASIS } from "./shot_live.js";
 
 export const SETTLE_WALL_S = 0.8; // wall time of the display blend to rest at the end of a run
+export const FRAME_MAX_S = 2; // the most wall time one frame adds to the shot's clock (a long freeze must not skip the launch)
+export const FIRST_FRAME_S = 0.1; // and the frame a run starts in: most of it was before the start
+export const WAIT_MAX_S = 60; // wall time a break waits for its run
+export const TRIES = 3; // fetches of a pack before it counts as failed
+export const RETRY_S = [1, 3]; // the pause before the second and the third
 export const BLOCKED = "carriage in the string path, no model";
 
 export const smoothstep = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
@@ -110,8 +121,12 @@ export function shotHudData(P, r, b, t) {
 
 // The shot controller. fetchPack(gr, ea) -> Promise<pack JSON> (with .cache: the server's hit | baked).
 export class ShotPlay {
-  constructor({ constants, latched, rest, fetchPack, slow0 }) {
-    this.C = constants; // shotConstants() (null: the timeline has no shot: Play cannot fire)
+  // findConstants() -> Promise<shotConstants() | null>, asked while C is null; sleep(ms) -> Promise (the retries' pause)
+  constructor({ constants, latched, rest, fetchPack, slow0, findConstants = null, sleep = () => Promise.resolve() }) {
+    this.C = constants; // shotConstants() (null: the timeline had no shot when Play opened: findConstants, at the next fetch)
+    this.findConstants = findConstants;
+    this.sleep = sleep;
+    this.failed = new Map(); // key -> why its last fetch failed (asked again at the break or when the bolt is loaded)
     this.latchedGeo = latched ? sampleGeo(latched) : null;
     this.restGeo = rest ? sampleGeo(rest) : null;
     this.fetchPack = fetchPack;
@@ -120,7 +135,7 @@ export class ShotPlay {
     this.log = []; // { key, computing, cache, error } per fetch (tests)
     this.grid = null; // { ea, bolts: [labels] }: the server's background grid for its EA
     this.loaded = null; // { gr, ea, key }: the bolt on the rail
-    this.run = null; // { key, phase: wait | run | settle | blocked, t, w, dry }
+    this.run = null; // { key, phase: wait | run | settle | blocked | failed | late, t, w, dry, wait_s }
     this.slow0 = slow0;
     this.rec = {};
     this.lastSeam = null;
@@ -137,15 +152,33 @@ export class ShotPlay {
     if (this.fetching.has(key)) return this.fetching.get(key).promise;
     // computing: the server bakes it (not on its background grid); null while the grid is not known yet (no pack here)
     const rec = { key, computing: this.grid ? !this.onGrid(gr, ea) : null, cache: null, error: null };
-    const promise = this.fetchPack(gr, ea).then((pack) => {
+    this.failed.delete(key);
+    const once = async () => {
+      const pack = await this.fetchPack(gr, ea);
       rec.cache = pack.cache || null;
       if (rec.computing === null) rec.computing = rec.cache === "baked";
       if (pack.manifest?.grid?.bolts && pack.manifest.grid.ea_kN !== undefined) this.grid = { ea: pack.manifest.grid.ea_kN, bolts: pack.manifest.grid.bolts };
       if (Math.abs(pack.manifest.ea_kN - ea) > 1e-9 || (gr === null ? pack.manifest.mode === "bolt" : pack.manifest.bolt_gr !== gr)) throw new Error(`pack ${pack.manifest.bolt_gr} gr / EA ${pack.manifest.ea_kN} is not the one asked for (${label(gr)}, ${ea})`);
+      if (!this.C && this.findConstants) this.C = await this.findConstants();
+      if (!this.C) throw new Error("the build's timeline has no shot to place the string with");
       this.packs.set(key, preparePack(pack, this.C));
-    }).catch((e) => {
-      rec.error = String(e.message || e);
-    }).finally(() => {
+    };
+    const all = async () => {
+      for (let k = 0; ; k++) {
+        rec.tries = k + 1;
+        try {
+          await once();
+          rec.error = null;
+          return;
+        } catch (e) {
+          rec.error = String(e.message || e);
+          if (e.final || k + 1 >= TRIES) break; // final: the server refuses this request, asking again changes nothing
+        }
+        await this.sleep(RETRY_S[k] * 1e3);
+      }
+      this.failed.set(key, rec.error);
+    };
+    const promise = all().finally(() => {
       this.fetching.delete(key);
       if (this.onArrive) this.onArrive(key);
     });
@@ -168,14 +201,16 @@ export class ShotPlay {
     this.loaded = null;
   }
 
-  // the break: the shot of the loaded bolt (or the dry fire), or blocked (carriage not stowed: no model)
+  // the break: the shot of the loaded bolt (or the dry fire), or blocked (carriage in the string's path: no model). A
+  // pack that is not here is asked for (again, after a failed fetch) and waited for
   start(blocked, ea) {
     if (blocked) {
       this.run = { key: null, phase: "blocked", t: 0, w: 0, dry: !this.loaded };
       return this.run;
     }
     const key = this.loaded ? this.loaded.key : keyOf(null, ea);
-    this.run = { key, phase: this.packs.has(key) ? "run" : "wait", t: 0, w: 0, dry: !this.loaded, bolt: this.loaded ? this.loaded.gr : null };
+    this.want(this.loaded ? this.loaded.gr : null, this.loaded ? this.loaded.ea : ea);
+    this.run = { key, phase: this.packs.has(key) ? "run" : "wait", t: 0, w: 0, dry: !this.loaded, bolt: this.loaded ? this.loaded.gr : null, wait_s: 0, begun: false };
     return this.run;
   }
 
@@ -187,11 +222,29 @@ export class ShotPlay {
     return this.slow0; // one factor from the break to the end of the ring-down
   }
 
-  // advance the clock by a frame of wall time dt (s); returns "done" when the settle to rest has finished
+  // the string is off the nut: the run plays (not while it waits for its pack)
+  released() {
+    return !!this.run && (this.run.phase === "run" || this.run.phase === "settle");
+  }
+
+  // advance the clock by a frame of wall time dt (s, whole: cut here); returns "done" when the settle to rest has
+  // finished, "failed" or "late" when the wait for the pack is over without it
   frame(dt) {
     const r = this.run;
     if (!r) return null;
-    if (r.phase === "wait" && this.packs.has(r.key)) r.phase = "run";
+    if (r.phase === "wait") {
+      if (this.packs.has(r.key)) r.phase = "run";
+      else {
+        r.wait_s += dt;
+        if (!this.fetching.has(r.key)) {
+          r.phase = "failed";
+          r.why = this.failed.get(r.key) || "no answer";
+        } else if (r.wait_s >= WAIT_MAX_S) r.phase = "late";
+        return r.phase;
+      }
+    }
+    dt = Math.min(r.begun ? FRAME_MAX_S : FIRST_FRAME_S, Math.max(0, dt));
+    r.begun = true;
     const P = this.pack();
     if (r.phase === "run") {
       r.t += dt * this.factor();
