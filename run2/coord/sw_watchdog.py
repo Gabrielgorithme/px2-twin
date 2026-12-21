@@ -44,6 +44,7 @@ import collections
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -68,7 +69,8 @@ LIVE_FRESH_S = 600
 LOCK_STALE_S = 900
 HEARTBEAT_STALE_S = 120
 
-DEFAULT_SW_PY = r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe"
+DEFAULT_SW_PY = os.path.join(os.path.expanduser("~"), "Documents", "GitHub", "GG-SolidWorks-MCP", "sw2025", ".venv",
+                             "Scripts", "python.exe")
 DEFAULT_SW_EXE = r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe"
 
 
@@ -106,8 +108,8 @@ def dialog_of(proc: dict) -> str:
 
 def is_dirty(proc: dict) -> bool:
     """SolidWorks marks an unsaved active document with a trailing '*' in its main window title."""
-    t = (proc.get("title") or "").rstrip()
-    return t.endswith("*") or " *]" in t
+    t = (proc.get("title") or "").rstrip()      # e.g. "SOLIDWORKS ... - [A. Cam * [Read-only]]" (seen 12-21)
+    return t.endswith("*") or re.search(r"\s\*(\s|\])", t) is not None
 
 
 def classify(f: Facts) -> Verdict:
@@ -203,19 +205,29 @@ def _epoch(v) -> float | None:
         return None
 
 
-def read_mcp_job_age(now: float) -> float | None:
-    """Age of the oldest running job in the MCP's jobs.json (P-G spec A5), or None. Tolerant of its exact shape:
-    a dict or a list of dicts with t_start (epoch or ISO) and no t_end."""
-    path = os.path.join(os.environ.get("LOCALAPPDATA", ""), "GG-SolidWorks-MCP", "jobs.json")
-    try:
-        with open(path, encoding="utf-8") as fh:
-            data = json.load(fh)
-    except Exception:
-        return None
-    rows = data if isinstance(data, list) else (data.get("jobs") if isinstance(data.get("jobs"), list) else [data])
-    ages = [now - t for r in rows if isinstance(r, dict) and not r.get("t_end")
+def mcp_jobs_path() -> str:
+    data = os.environ.get("SWMCP_DATA_DIR") or os.path.join(os.environ.get("LOCALAPPDATA", ""), "GG-SolidWorks-MCP")
+    return os.path.join(data, "jobs.json")
+
+
+def running_job_age(data, now: float) -> float | None:
+    """Age of the oldest running job in the MCP's jobs.json content, or None. The MCP writes {"server_pid", "t",
+    "jobs": [{"job_id", "label", "t_start" (epoch s), "state": running | queued | done, "first_line"}]}; a row with no
+    state counts as running unless it has t_end."""
+    rows = data if isinstance(data, list) else ((data or {}).get("jobs") if isinstance((data or {}).get("jobs"), list)
+                                                else [data])
+    ages = [now - t for r in rows if isinstance(r, dict)
+            and (r.get("state") == "running" if "state" in r else not r.get("t_end"))
             for t in [_epoch(r.get("t_start"))] if t is not None]
     return max(ages) if ages else None
+
+
+def read_mcp_job_age(now: float) -> float | None:
+    try:
+        with open(mcp_jobs_path(), encoding="utf-8") as fh:
+            return running_job_age(json.load(fh), now)
+    except Exception:
+        return None
 
 
 def com_probe(sw_py: str) -> bool:

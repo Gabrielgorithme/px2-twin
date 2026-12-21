@@ -77,6 +77,8 @@ def test_never_acts_on_a_responding_solidworks():
 def test_dirty_title():
     assert wd.is_dirty(proc(title=DIRTY)) and not wd.is_dirty(proc(title=CLEAN))
     assert wd.is_dirty(proc(title="SOLIDWORKS - Sear.SLDPRT *"))
+    assert wd.is_dirty(proc(title="SOLIDWORKS Student Edition - [A. Cam * [Read-only]]"))
+    assert not wd.is_dirty(proc(title="SOLIDWORKS Student Edition - [A. Cam [Read-only]]"))
 
 
 def test_tracker_rate_and_reset():
@@ -91,3 +93,14 @@ def test_tracker_rate_and_reset():
     assert nr == 0 and rate is None
     nr, _ = tr.update(dict(p, pid=999, responding=True), 2030.0)
     assert nr == 0
+
+
+def test_running_job_age_reads_the_mcp_jobs_file():
+    now = 10_000.0
+    data = {"server_pid": 1, "t": now, "jobs": [
+        {"job_id": 1, "label": "script", "t_start": now - 900, "state": "done"},
+        {"job_id": 2, "label": "script", "t_start": now - 120, "state": "running"},
+        {"job_id": 3, "label": "script", "t_start": now - 5, "state": "queued"}]}
+    assert wd.running_job_age(data, now) == pytest.approx(120)
+    assert wd.running_job_age({"jobs": [{"t_start": now - 900, "state": "done"}]}, now) is None
+    assert wd.running_job_age({"jobs": []}, now) is None

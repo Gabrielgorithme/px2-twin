@@ -20,6 +20,7 @@ READ_OK = [
     "print(interference(asm, 'Sear-1'))\nprint(clearance(asm, 'Sear-1', 'Nut-1'))",
     "x = comp.Name2\nif comp.Name == 'a': pass",
     "# d.Save3(1, 0, 0) in a comment is fine\nprint(dim(d, 'D1@Sketch1'))",
+    "r = sweep(asm, ('dim', 'D1@Angle3'), [0, 5, 10], [('clearance', 'Sear-1', 'Nut-1')])\nprint(r['restored'])",
     "print(inventory(d)); print(fillet_record(d))",
     "import json\nopen('C:/PX2work/sw_jobs/T/out/result.json', 'w').write(json.dumps({'a': 1}))",
 ]
@@ -40,6 +41,8 @@ READ_BAD = [
     "d.EditDelete()",
     "exec(open('x.py').read())",
     "feat.Name = 'NewName'",
+    "rename(d, 'Fillet1', 'R1')",
+    "export_step(d, 'x.step')",
 ]
 
 

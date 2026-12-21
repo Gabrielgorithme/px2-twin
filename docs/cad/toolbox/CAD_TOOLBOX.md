@@ -5,6 +5,13 @@ The helpers live in GG-SolidWorks-MCP `sw2025/cad_tools.py` (branch `cad-toolbox
 - Self-test, on copies only: `exec(open(r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\tests\cad_tools_selftest.py", encoding="utf8").read())`. It needs about 10 min (several `sw_job_result` calls) and passed 26/26 on 12-03.
 - Each helper writes one line per call to `%LOCALAPPDATA%\GG-SolidWorks-MCP\toolbox_calls.jsonl`. `tools/sw/cad_log_review.py` measures the builder transcripts.
 
+**Since the 12-21 audit (GG-SolidWorks-MCP `main`, its `sw2025/README.md` is the reference; read it before your first script):**
+- Every tool returns compact JSON: `ok`, `state` (`done`, `running` with `job_id`: call `sw_job_result(job_id)` once, `queued`), `stdout`, `data` (your script's `result` variable), and on a failure `error.kind` with a `hint` (and the installed `signature` on a type mismatch). Read `error.hint` before retrying; never resend a near-copy of a failed script. `raw=True` gives the old text.
+- `sw_run_script(path=...)` runs a `.py` file; `sw_tree(detail="summary")`; `sw_ping` says what to do next (`next`).
+- Use the toolbox instead of hand-written API code: `comp` (exact component lookup), `dim` / `set_dim`, `mass`, `bodies`, `interference`, `clearance(s)`, `sweep` (pose or dimension sweep, restored and verified), `reload`, `rename`, `dialogs()` (real modal dialogs only; balloon tips no longer count). `FeatureByName` on a document: use `feature(doc, name)`.
+- SolidWorks gone (`error.kind` `sw_gone`, or `sw_ping` `next: sw_not_running`): stop with needs_human, do not start a copy; `run2/coord/sw_watchdog.py` restarts a crashed one.
+- A read-only task (`needs_sw: read`) gets `read_only` / `read_only_server` refusals for saves and edits: that is the lane, not a bug.
+
 ## The standard recipe for a CAD task
 ```python
 # 0. before anything: SolidWorks answers, no dialog waiting, few windows open
@@ -12,7 +19,7 @@ print(dialogs(), open_windows())          # dialogs() must be [] ; keep windows 
 # 1. backup: already made. The orchestrator zips the CAD before it starts a needs_sw task (one zip per CAD state,
 #    run2/coord/cad_backup.py) and gives its path as CAD_BACKUP in your prompt: put that path in your result block.
 #    Do not zip again. Only a task run by hand with no CAD_BACKUP path makes its own, never over an existing zip:
-#    print(backup_zip(r"C:\Users\gabri\OneDrive\PX2", r"C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_<date>_<TASK>_hand.zip"))
+#    print(backup_zip(CAD_FOLDER, CAD_FOLDER + r"\_backups\PX2_backup_<date>_<TASK>_hand.zip"))
 # 2. before the edit, per part you will touch (keep them in `state`)
 d = open_doc(path)                        # or: with opened(path) as d:
 state["inv0"] = inventory(d)              # features, fillet edge counts, radii, volume

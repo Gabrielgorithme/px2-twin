@@ -80,7 +80,9 @@ TOOLS = ("sw_ping", "sw_run_script", "sw_job_result", "sw_tree", "sw_screenshot"
 ENV_READ_ONLY = "WINDER_SW_READ_ONLY"
 
 # Calls a read-only check never makes. Matched as `name(` (methods and toolbox functions) or as a quoted name
-# (getattr), case-sensitive like the COM API. SaveBMP (a picture) and GetSaveFlag (a read) are allowed.
+# (getattr), case-sensitive like the COM API. SaveBMP (a picture) and GetSaveFlag (a read) are allowed, and so are
+# sweep() (restores and verifies, no rebuild) and reload(), as in GG-SolidWorks-MCP's own read-only mode
+# (SWMCP_READONLY=1), which Winder's server should also run with.
 READ_ONLY_CALLS = (
     r"Save(?!BMP)\w*", r"SaveAs\w*", "save_verified", "backup_zip", r"SaveToFile\w*",
     r"ForceRebuild\d*", r"EditRebuild\d*", r"Rebuild\w*",
@@ -90,7 +92,7 @@ READ_ONLY_CALLS = (
     r"EditDelete\w*", r"DeleteSelection\w*", r"Delete\w*Feature\w*", r"AddMate\w*", r"AddComponent\w*",
     r"ReplaceComponents\w*", r"ReplaceReferencedDocument\w*", r"BreakAllExternalFileReferences\w*",
     r"SketchManager", r"FeatureManager", r"Add(?:Dimension|Relation)\w*", r"Create(?:Line|Arc|Circle|Spline)\w*",
-    "sketch_define", "fillet_reapply", "fillet", "cut_extrude", "boss_extrude", "sweep", "reload",
+    "sketch_define", "fillet_reapply", "fillet", "cut_extrude", "boss_extrude", "rename", "save_dirty", "export_step",
     r"SetSuppression\w*", r"Rename\w*", r"Move\w*Component\w*", r"exec", r"eval", r"__import__",
 )
 READ_ONLY_ASSIGN = ("SystemValue", "Transform2", "Name", "Name2", "MaterialPropertyName", "Suppressed")
