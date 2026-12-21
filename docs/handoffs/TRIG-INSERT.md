@@ -232,3 +232,9 @@ stopped unfinished at the coordinator's request (no result, not a failure).
 Left open for the next run (not this task, see "Open items" above): 1. trigger stop margin (0.74 deg nominal vs
 0.86-1.06 deg process-band worst case, card docs/cards/TRIG-INSERT_margin.png); 2. SEAR-BUSH worst-build creep re-run on
 the CAD outlines.
+
+## Next steps (continuation 2, 12-21 14:11)
+
+Done. The full targeted list, exactly as the run names it, ran once in one pytest (13:49-14:11): 11 passed, the alias
+`test_play_trigger.py` deduplicated against `test_toy_trigger.py::test_play_trigger` (one run of it). Nothing else left
+for this task; the two open items above stay for the next run.
