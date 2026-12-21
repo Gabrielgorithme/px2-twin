@@ -9,6 +9,8 @@ Read in the code by the coordinator, not reproduced on a page:
 - **Shot data missing at the break:** the run stays in phase `wait`. `want()` keeps a failed fetch only as `rec.error`; nothing in the run or in `start()` asks again, so a break after one failed fetch (server restarted, 5xx) can wait for ever while the chips say "computing". With no bolt `syncLoad` calls `want()` again; with a bolt loaded it does not.
 - A bolt weight off the server's grid is computed on demand: the string starts only when it arrives.
 
+- **The lever is dead afterwards** (Gabriel 12-21: "When it happens I can't grab the lever anymore"): `leverNodes` is empty while `fired` and not `shotSkippable()`, and that needs a loaded pack in phase run or settle. In `blocked`, and in `wait` without a pack, it stays empty until Reset or Cocked.
+
 ## Lock lines
 DESIGN_LOCK "Gabriel's two rules": honest labels; the look is locked, so use the strip's and notes' existing styles.
 
@@ -24,10 +26,11 @@ DESIGN_LOCK "Gabriel's two rules": honest labels; the look is locked, so use the
 1. Reproduce on the page and list every state in which a break moves the trigger parts and not the string: lever left a little above stow, let go near stow, pulled back again; bolt pack loading, failed, off the grid; string stiffness changed just before; second shot after a cut-short wobble; page left open over a server restart. Output: one table (state, how a user gets there, what the page shows).
 2. Lever: use the stow kinematics to find from which angle the carriage is really clear of the string's whole path. If that is before the stop, let the shot run from there. Check that a lever let go near the stop ends stowed as it should. Where the carriage is in the way, no shot is invented: the page says so where he is looking, in plain words, with what to do ("Push the lever fully home, then shoot").
 3. Data: a failed fetch is asked again, at the break too, and the string runs when it arrives. Trigger parts and string start together: while waiting, hold the release replay and say the shot is loading. If it cannot be had, say that, not "computing".
-4. Tests for each row of the table that was wrong; they fail on today's code.
+4. Lever: from every one of these states he can grab it again without Reset. Where no shot ran, nothing was fired: the string stays on the nut, the trigger goes back to rest and the lever can be pushed home and the shot repeated. A lever let go or frozen part-way never needs a reload.
+5. Tests for each row of the table that was wrong; they fail on today's code.
 
 ## Done when
-From every state in the table a break either moves the string together with the trigger parts, or shows the plain reason and the way out; no state waits for ever; `test_toy_shot.py`, `test_toy_trigger.py` and the grab-again rule pass.
+From every state in the table a break either moves the string together with the trigger parts, or shows the plain reason and the way out; no state waits for ever or leaves the lever dead; `test_toy_shot.py`, `test_toy_trigger.py` and the grab-again rule pass.
 
 ## Size and budget
 - Size: 1.5 agent-hours.

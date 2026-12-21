@@ -634,7 +634,7 @@
    "title": "Play: sometimes the shot moves only the trigger parts and not the string: every break shoots, or says plainly why not (Gabriel 12-21)",
    "spec": "run2/specs/PLAY-SHOT-START.md",
    "acceptance": [
-    "A table of every state where a break left the string still; from each one the string now moves together with the trigger parts, or the page shows the plain reason and the way out; no state waits for ever; tests fail on today's code; no sim number changed."
+    "A table of every state where a break left the string still; from each one the string now moves together with the trigger parts, or the page shows the plain reason and the way out; no state waits for ever or leaves the lever dead; tests fail on today's code; no sim number changed."
    ],
    "est_h": 1.5,
    "mem_class": "browser",
