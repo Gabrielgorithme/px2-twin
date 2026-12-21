@@ -6272,6 +6272,11 @@ def scorecard(last: int) -> str:
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):     # a cp1252 console cannot print every title or log line (status crashed)
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p_run = sub.add_parser("run")

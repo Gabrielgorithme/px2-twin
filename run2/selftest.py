@@ -3411,6 +3411,15 @@ def T111_a_task_with_a_stop_line_parks_above_it_instead_of_going_to_audit():
     assert not r2.check_schedule_fields({"id": "X", "stop_above_u": 0.85})
 
 @test
+def T112_status_prints_on_a_cp1252_console():
+    # Pilot 12-21: `run2.py status` crashed on non-ASCII text unless PYTHONIOENCODING was set
+    c = Ctx("t112", [task("A", title="Tensioner \u2192 u \u2264 0.85 \u2713")], {})
+    base_env = c.env
+    c.env = lambda: dict(base_env(), PYTHONIOENCODING="cp1252", PYTHONUTF8="0")
+    rc, out = c.run("status")
+    assert rc == 0 and "Tensioner" in out and "Traceback" not in out, out[-800:]
+
+@test
 def TPD_the_build_cache_pruner_keeps_or_drops_a_build_key_with_all_its_files():
     # Audit P-D 12-21: the old pruner kept the 20 newest *.json, toy packs included, and evicted main's p2_sized build
     # while its packs stayed. Now whole keys go, newest kept, main's keys and keys being built never; answers/ by age.
