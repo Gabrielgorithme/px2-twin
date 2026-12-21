@@ -27,6 +27,8 @@ CLAUDE_TEMP = os.environ.get("PX2_CLAUDE_TEMP", os.path.join(os.environ.get("TEM
 PROJECTS = os.path.join(os.path.expanduser("~"), ".claude", "projects")
 QDIR = "C:/PX2work/fe_cache/_winder_queue"
 WATCH = os.path.join(STATE, "coord_watch")      # watch markers (watch_once.sh) read by stop_check.sh
+RUNNER_BEAT_S = 4.0                             # winder_runner.py heartbeat_loop writes runner_alive.json every 4 s
+RUNNER_STALE_S = 60.0                           # keep_runner.ps1 restarts a dead runner within 30 s: past this, nobody did
 QUEUE_AUDIT_EVERY = 25                          # merges between queue-level audits (audit 12-21, a04 F5)
 W = 160                                         # line cap
 
@@ -219,6 +221,11 @@ def view_state() -> list:
     away = os.path.exists(os.path.join(QDIR, "winder_away.json"))
     out.append(cap(f"main {main_words(red, live if alive else {})} | Winder runner {hm(hb_age)} old"
                    f"{' | Winder AWAY' if away else ''}"))
+    if hb_age is None or hb_age * 60 > RUNNER_STALE_S:       # pilot 12-21: "3m old" and no warning, the runner was dead
+        out.append(cap(f"WARNING Winder runner DOWN: heartbeat {'missing' if hb_age is None else hm(hb_age) + ' old'} "
+                       f"(beats every {RUNNER_BEAT_S:g} s), keeper dead too; FE jobs wait"))
+        out.append(cap("  start the keeper as start_run.ps1 does: run2/coord/keep_runner.ps1 in a hidden powershell"
+                       " (Start-Process); log run2_state/winder_runner.log"))
     oq, ans = questions()
     if oq or ans:
         out.append(f"questions to Gabriel: {len(oq)} open ({' '.join(oq[:4])}), {len(ans)} answered and need you"

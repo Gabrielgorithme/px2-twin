@@ -183,6 +183,26 @@ def test_state_says_green_only_on_the_quick_tests_while_slow_tests_wait(tmp_path
                                       env=dict(os.environ, PX2_STATE=str(state)))
     assert "main green (quick tests; 2 slow files pending)" in sl.stdout, sl.stdout + sl.stderr
 
+
+def test_state_and_up_warn_when_the_winder_runner_heartbeat_is_stale(tmp_path, monkeypatch):
+    # pilot 12-21: `up` said "Winder runner 3m old" with no warning while the runner process was dead
+    import time
+    state, main = _run(tmp_path)
+    coord = _load("coord")
+    monkeypatch.setattr(coord, "STATE", str(state))
+    monkeypatch.setattr(coord, "MAIN", str(main))
+    qdir = tmp_path / "q"
+    monkeypatch.setattr(coord, "QDIR", str(qdir))
+    _write(qdir / "runner_alive.json", {"pid": 1, "t": time.time() - 5})
+    assert not any("Winder runner DOWN" in x for x in coord.view_state())
+    _write(qdir / "runner_alive.json", {"pid": 1, "t": time.time() - 180})
+    for lines in (coord.view_state(), coord.view_up()):
+        warn = [x for x in lines if x.startswith("WARNING Winder runner DOWN: heartbeat 3m old")]
+        assert warn and "keep_runner.ps1" in lines[lines.index(warn[0]) + 1], lines
+        assert all(len(x) <= coord.W for x in lines)
+    (qdir / "runner_alive.json").unlink()
+    assert any(x.startswith("WARNING Winder runner DOWN: heartbeat missing") for x in coord.view_state())
+
 def _git(cwd, *a):
     import subprocess
     r = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, capture_output=True, text=True)
