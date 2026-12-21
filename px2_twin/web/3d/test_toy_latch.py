@@ -139,7 +139,7 @@ def test_play_latch(twin_server):
         c.call("Runtime.enable")
         c.keep_visible()
         c.goto(f"{twin_server}{PAGE}")
-        c.wait(READY, 300)
+        c.wait(READY, 600)  # page boot into Play (harness time, not a gate): 600 s as test_toy_trigger/_loads/_shot; 300 s was short on a busy PC (P-E 12-21)
         get = lambda part: json.loads(c.js(f"fetch('/api/twin/toy_pack?build={BUILD}&part={part}').then(r => r.text())"))  # noqa: E731
         cpack, lpack, apack = get("cocking"), get("lever"), get("latch")
         lv, am = cpack["manifest"]["lever"], apack["manifest"]

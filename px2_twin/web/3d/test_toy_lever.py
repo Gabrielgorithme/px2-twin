@@ -242,7 +242,7 @@ def test_play_lever(twin_server):
         c.call("Runtime.enable")
         c.keep_visible()
         c.goto(f"{twin_server}{PAGE}")
-        c.wait(READY, 300)
+        c.wait(READY, 600)  # page boot into Play (harness time, not a gate): 600 s as test_toy_trigger/_loads/_shot; 300 s was short on a busy PC (P-E 12-21)
         lpack = json.loads(c.js(f"fetch('/api/twin/toy_pack?build={BUILD}&part=lever').then(r => r.text())"))
         cpack = json.loads(c.js(f"fetch('/api/twin/toy_pack?build={BUILD}&part=cocking').then(r => r.text())"))
         P = L.Tables(lpack)
