@@ -202,9 +202,8 @@ def view_state() -> list:
     if fu:
         out.append(f"follow-ups open: {fu} (run2_state/FOLLOW_UPS.md; read daily, queue or close)")
     m = merges_since_queue_audit(st)
-    if m >= QUEUE_AUDIT_EVERY or m < 0:
-        out.append("queue-level audit due: " + (f"{m} merges since the last one" if m >= 0 else "none recorded yet")
-                   + " (then: coord.py queue-audit-done)")
+    if m >= QUEUE_AUDIT_EVERY:
+        out.append(f"queue-level audit due: {m} merges since the last one (then: coord.py queue-audit-done)")
     return out
 
 
@@ -302,6 +301,11 @@ def view_msg(tid: str) -> list:
 def view_up() -> list:
     out = ["== coord up: " + dt.datetime.now().strftime("%Y-%m-%d %H:%M")]
     out += view_state()
+    if out[1].startswith("run DOWN"):
+        out.append("The run is not live. To start one: start_run.ps1 (run2/coord/README.md, The tools), after the questions"
+                   " in COORDINATOR.md section 2.")
+    if merges_since_queue_audit(tasks_state()) < 0:
+        out.append("No queue-level audit recorded yet: `coord.py queue-audit-done` sets the count from today.")
     markers = glob.glob(os.path.join(WATCH, "watch.*.pid"))
     out.append(f"watch markers: {len(markers)} (a marker can be stale: the Stop hook checks the process)")
     out.append("NEXT: start the watch as a background Bash job (run_in_background), and again after every wake:")

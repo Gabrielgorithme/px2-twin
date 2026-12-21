@@ -74,7 +74,8 @@ def test_task_and_queue_audit(tmp_path, monkeypatch):
     out = "\n".join(coord.view_task("B"))
     assert "waiting on it: 1: C" in out and "R1 or R2" in out and "deps: A(done)" in out
     assert "did you mean" in coord.view_task("b")[0] or coord.view_task("b")[0].startswith("no task")
-    assert any("queue-level audit due" in x for x in coord.view_state())
+    assert not any("queue-level audit due" in x for x in coord.view_state())     # none recorded: not nagged
+    assert any("No queue-level audit recorded" in x for x in coord.view_up())
     coord.queue_audit_done()
     assert json.loads((state / "queue_audit.json").read_text(encoding="utf-8"))["done_at_audit"] == 1
     assert not any("queue-level audit due" in x for x in coord.view_state())
