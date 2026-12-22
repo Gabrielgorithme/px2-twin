@@ -1,5 +1,5 @@
 {
- "status": "open",
+ "status": "closed",
  "date": "2026-12-22",
  "tag": "resyncnext",
  "task": "CAD-RESYNC-NEXT",
@@ -44,5 +44,7 @@
  "clear_by": [
   "re-validate each part (python -m tools.cad_sync sim <part>, or the task its registry recipe names), then: python -m tools.cad_sync accept <parts> --by <task> --record data/cad_sync/pending/2026-12-22_resyncnext.json",
   "python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-22_resyncnext.pending.json --by <task> (closes only when the guard on this record passes against the reference)"
- ]
+ ],
+ "closed_by": "CAD-RESYNC-NEXT",
+ "closed": "2026-12-22"
 }
