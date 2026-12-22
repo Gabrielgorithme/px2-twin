@@ -39,8 +39,8 @@ today's draw_force, latch_contact and shot_energy.
 | bolt p2_sized, 154 / 250 / 400 gr J | 11.93 / 13.12 / 14.32 | 12.84 / 13.88 / 14.64 (limb frame) |
 | bolt tang stress / 7075 yield MPa | 134 / 503 (u 0.27) | 134 / 460 (u 0.29) |
 | guide floor force peak N | 5.76 | 5.52 |
-| 190 gr ring-down, p2_sized | settled 108 ms | identical samples |
-| dry fire past brace, p2_sized, EA 222.5: Tp / Ts N | 1244 / 2717, table edge at 6.84 ms | 1418 / 2906, settled 169 ms (= `ring.json`) |
+| 190 gr ring-down, p2_sized (before = E37-SWITCH's ringdown) | settled 108 ms | identical samples |
+| dry fire past brace, p2_sized, EA 222.5: Tp / Ts N (before = E37-SWITCH's ringdown; the audited commit had none) | 1244 / 2717, table edge at 6.84 ms | 1418 / 2906, settled 169 ms (= `ring.json`) |
 
 | nose lift mm, mu 0.2, hold / rest | before (BOLT-G) | after | half step |
 |---|---|---|---|
@@ -48,7 +48,7 @@ today's draw_force, latch_contact and shot_energy.
 | B250 | 0.239 / 0.130 | 0.289 / 0.162 | 0.289 / 0.162 |
 | B400 | 0.305 / 0.174 | 0.343 / 0.199 | 0.343 / 0.199 |
 
-B250 split: bare rod 0.239, BOLT-VANES 0.297, BOLT-NOCK (lighter fletch, longer rod) 0.289. With today's rod and no
+B250 split, all on today's code: BAL-05's bare rod 0.239, BOLT-VANES' rod 0.297 (a little under 250 gr here), today's 0.289. With today's rod and no
 vanes, 0.274: the shorter rod does most of it.
 
 ## Every change since the audited commits
