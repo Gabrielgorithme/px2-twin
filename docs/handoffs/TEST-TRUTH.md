@@ -9,7 +9,12 @@ Status: ready.
 - **`string_clearance.py`:** the cap was total. No GLB node is watertight as stored (0 of 214 on 12-04, 0 of 237 on 12-21), so "centre inside" was always false and no depth could exceed the string radius.
 - **TWIN-UI2.1's "no contact deeper than 1.000 mm" was that cap.** On its mesh at its 2.0 mm string the deepest contact is **2.21 mm**, and drawn centrelines do lie inside parts (simulated geometry, today's p2_pick payload, not the 12-04 one).
 - **On the current build** (p2_sized, mesh 12-21) the drawn string and cable go into parts by up to 2.33 mm. Not fixed here (spec step 4); see "Real contacts".
-- Not run: `test_line_endings.py` (the four changed code files read as LF in git), and the clearance tests after the last small edit (CAD bolt left out); the pytest budget was used up.
+- `test_line_endings.py` and `test_twin1b.py` passed in run2's own run. After the rework, on the unmodified branch: `test_toy_latch.py` 2 passed, `test_string_clearance.py` 6 passed.
+- **Rework (`p2_sized did not warm`):** not a code fault. My first browser run was killed mid-build and left two empty
+  `.claim` files in `run2_state/twin_build_cache`: `p2_sized_241b86be...` (this branch's build key) and
+  `stages/handover_09c7f89b...`. Every later server waited 300 s on each, which is the whole 600 s warm limit.
+  No live process held them. I moved both (and one more my own diagnosis left) to `scratch/tt/orphan_claims/` and built
+  p2_sized once (242 s); no code changed.
 - Check first: `worst_depth` / `distance_winding` in `string_clearance.py`, and the strip comparison in `test_toy_latch.py`.
 
 ## Mutations
@@ -55,4 +60,5 @@ causes, nor whether real parts touch: this compares the drawn path with the CAD.
 - 2026-12-22 Decided: for the last two browser runs (one mutated, one clean) `test_twin1b.py` was put back to main's text; why: the build key hashes test files too, so the edit makes every Play pack bake again, and a first run timed out waiting for the build.
 
 ## Next steps
-None for this task. The first Play test on this branch bakes the build and its packs again (new build key).
+None for this task. Any server killed mid-build can leave such a claim again: `claim_or_wait` (`px2_twin/core/node_cache.py`)
+never checks whether the claim's owner is alive.
