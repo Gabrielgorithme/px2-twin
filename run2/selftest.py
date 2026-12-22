@@ -3529,6 +3529,44 @@ def T116_background_tests_go_on_after_a_failed_worktree():
 
 
 @test
+def T117_a_hold_stops_a_task_that_already_waits_for_the_merge_lock():
+    # 12-22: land.py --drain held two tasks whose merge threads waited on MERGE_LOCK; both merged all the same.
+    import contextlib, io, threading
+    r2, _ = fast_unit("t117")
+    st = {"tasks": {k: {"status": "merge_queue", "held": False} for k in "ABC"}}
+    trains = []
+
+    def train(settings, st_, tasks):
+        trains.append([t["id"] for t in tasks])
+        return [t["id"] for t in tasks]
+    r2.merge_train, r2.task_docs_only = train, lambda s, t: False
+
+    def go(*ids):
+        ths = [threading.Thread(target=r2.merge_task, args=({"merge_train_max": 4}, st, {"id": k})) for k in ids]
+        with r2.MERGE_LOCK:                         # a train is running: the others wait
+            for th in ths:
+                th.start()
+            end = time.time() + 10
+            while len(r2.MERGE_WAIT) < len(ids) and time.time() < end:
+                time.sleep(0.01)
+            assert sorted(r2.MERGE_WAIT) == sorted(ids), r2.MERGE_WAIT
+            yield
+        for th in ths:
+            th.join(10)
+            assert not th.is_alive(), "a merge thread never came back"
+    with contextlib.redirect_stdout(io.StringIO()):
+        for _ in go("A", "B", "C"):
+            st["tasks"]["A"]["held"] = st["tasks"]["B"]["held"] = True
+        assert trains == [["C"]], trains            # neither drives a train nor rides in one
+        assert not r2.MERGE_WAIT and not r2.MERGE_FRONT and not r2.MERGE_LOCK.locked()
+        assert st["tasks"]["A"]["status"] == "merge_queue", "still ready to merge, only held"
+        st["tasks"]["A"]["held"] = False            # released: it merges at its next start
+        for _ in go("A"):
+            pass
+    assert trains == [["C"], ["A"]], trains
+
+
+@test
 def T111_a_task_with_a_stop_line_parks_above_it_instead_of_going_to_audit():
     # Pilot 12-21: TENSIONER-RESOLVE's spec said park above u 0.85; it ended ready with a row at 0.85-1.02 and no
     # card reached the coordinator. Now QUEUE.json stop_above_u + the block's worst_u park it with a card.

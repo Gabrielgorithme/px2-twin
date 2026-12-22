@@ -3579,6 +3579,15 @@ def light_merge_plan(settings: dict, st: dict, tasks: list[dict]) -> tuple[bool,
 
 
 # ---------------------------------------------------------------- merge
+def leave_held(st: dict) -> None:
+    """Take the tasks held since they began to wait out of MERGE_WAIT (caller holds MERGE_WAIT_LOCK). Their status
+    stays as it was, so a release sends them to merge again. Before 12-22 a hold stopped only a task not yet waiting:
+    land.py --drain held two tasks at 20:09 and both merged at 21:04 all the same."""
+    for k in [k for k in MERGE_WAIT if st["tasks"][k].get("held")]:
+        MERGE_WAIT.pop(k)
+        say(f"{k}: held while it waited to merge: left the merge queue until it is released")
+
+
 def merge_task(settings: dict, st: dict, task: dict) -> None:
     """Merge and test in the merge worktree; `main` then fast-forwards to the tested commit or does not move.
     Merge train: the audited tasks waiting for the merge worktree (up to `merge_train_max`) are merged onto main
@@ -3594,7 +3603,8 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
             say(f"{tid}: merge lock taken after {time.time() - t_wait:.0f} s")     # the merge-lock wait, measured
             while True:
                 with MERGE_WAIT_LOCK:
-                    if tid not in MERGE_WAIT:       # settled by the thread that drove its train
+                    leave_held(st)
+                    if tid not in MERGE_WAIT:       # settled by the thread that drove its train, or held meanwhile
                         return
                     waiting, front = list(MERGE_WAIT.values()), list(MERGE_FRONT)
                 train = pick_train(waiting, front, int(settings.get("merge_train_max") or 1),
