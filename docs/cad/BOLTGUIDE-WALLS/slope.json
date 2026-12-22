@@ -1,0 +1,66 @@
+{
+ "label": "CAD geometry (STEP), string height simulated",
+ "volumes_mm3": {
+  "old": 3147.405,
+  "new": 3139.079,
+  "added": 0,
+  "removed": 7.807,
+  "removed_X": [
+   147.25,
+   161.46
+  ]
+ },
+ "highest_new_minus_old_mm": 0.0,
+ "string_centre_z": 1.392,
+ "old": {
+  "wall_top_mm": 1.78,
+  "hold_at_full_height": {
+   "wall_mm": 1.78,
+   "bolt_g_F_over_W": null,
+   "rolled_F_over_W": 2.25
+  },
+  "cradle_that_stops_the_roll_X": [
+   149.06,
+   158.5
+  ],
+  "its_length_mm": 9.44,
+  "its_middle_B_x": -19.32,
+  "full_height_length_mm": 7.4,
+  "string_going_forward": {
+   "slope_at_first_touch_deg": 49.0,
+   "steepest_deg": 69.0,
+   "rise_mm": 1.34
+  },
+  "string_coming_back": {
+   "slope_at_first_touch_deg": 39.0,
+   "steepest_deg": 39.0,
+   "rise_mm": 1.34
+  }
+ },
+ "new": {
+  "wall_top_mm": 1.78,
+  "hold_at_full_height": {
+   "wall_mm": 1.78,
+   "bolt_g_F_over_W": null,
+   "rolled_F_over_W": 2.25
+  },
+  "cradle_that_stops_the_roll_X": [
+   150.9,
+   156.94
+  ],
+  "its_length_mm": 6.04,
+  "its_middle_B_x": -19.18,
+  "full_height_length_mm": 2.54,
+  "string_going_forward": {
+   "slope_at_first_touch_deg": 20.0,
+   "steepest_deg": 20.0,
+   "rise_mm": 1.34
+  },
+  "string_coming_back": {
+   "slope_at_first_touch_deg": 20.0,
+   "steepest_deg": 20.0,
+   "rise_mm": 1.34
+  }
+ },
+ "hold_passes": true
+}

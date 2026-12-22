@@ -30,6 +30,7 @@ from .design import STRING_R, string_samples
 
 # ---------------------------------------------------------------- design values (assumed, BOLT-G)
 ZONE_B_X = -24.0  # start of the full-height front cradle (dry-fire string front -25.64 at the nock; DRY-PAST case C)
+# 12-22 (BOLTGUIDE-WALLS): in his CAD both ends of zone B now slope 20 deg; walls of 1.35 or more over 6.0 mm, middle x -19.2. Not in this profile.
 D_REAR = 0.30  # zone A top above the trough floor at the rear end, mm
 D_FRONT = 0.15  # ... at ZONE_B_X, mm (straight line between)
 WALL_H = 1.84  # zone B top above the floor: today's wall height (CAD 1.81-1.84), kept for the stow-swing clearance
