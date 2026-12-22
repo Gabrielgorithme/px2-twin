@@ -40,6 +40,7 @@ TOY = V3D / "toy"
 sys.path.insert(0, str(V3D / "checks"))
 from browser_life import Headless  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
+from string_clearance import string_spec  # noqa: E402
 
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
 GPU = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
@@ -612,21 +613,26 @@ STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock
   await cock(250); pull(0); for (let k = 0; k < 600 && !t.grab('lever'); k++) t.frame(1 / 30); t.step(1);   // the wobble cut short
   const L = t.linkage; for (let a = 10; a < L.hi + 3; a += 10) lever(a); lever(L.hi + 3); for (let a = L.hi; a > L.lo; a -= 10) lever(a); lever(5); t.release('lever'); run(0.5);
   pull(0.05); await settle(running); run(1); o.second = see();
+  await cock(null); letGo(8.5); pull(0.05); run(1); o.dry_above = see();   // no bolt: the string's rebound would meet the carriage
+  letGo(5); pull(1); o.dry_home = see();
   t.reset('rest'); t.frame(0); return o; })()"""
 
-# the drawn CAD meshes at CLEAR_DEG, every mesh edge sampled at 0.2 mm: the carriage under the drawn bolt's own outline
-# (its lowest point at each y, swept forward) and against the string's farthest forward x of the runs
+# the drawn CAD meshes, every mesh edge sampled at 0.2 mm. At CLEAR_DEG: the carriage under the drawn bolt's own outline
+# (its lowest point at each y, swept forward) and ahead of the string's farthest forward x of the bolt's run. At
+# CLEAR_DRY_DEG (DRYFIRE-RING: a dry fire's string swings forward over the carriage): the gap between the string's surface
+# and the carriage wherever the string passes, taken against the whole height band the drawn string moves in (a lower bound)
 CLEAR_JS = r"""(async () => { const { t, cock } = PSS, A = PX2V.anim, M = await import('/web/3d/toy/mode.js'), ctl = t.shotCtl;
   await cock(null); await cock(250);
   const V = A.rigid.carriage.nodes[0].mesh.position.constructor, live = { sample: { shapes: {}, poses: {}, scalars: {}, notes: [], forces: [] }, payload: { bowSerial: 0 }, bowOn: null };
-  let xs = -1e9; for (const [key, P] of ctl.packs) { ctl.run = { key, phase: 'run', t: 0, w: 0 }; for (let i = 0; i < 4000; i++) { ctl.run.t = P.tEnd_s * i / 4000; xs = Math.max(xs, ctl.write(live).g.nock_x); } } ctl.end();
+  let xs = -1e9, xd = -1e9; const zb = [1e9, -1e9]; for (const [key, P] of ctl.packs) { const dry = key.startsWith('dry'); ctl.run = { key, phase: 'run', t: 0, w: 0 }; for (let i = 0; i < 4000; i++) { ctl.run.t = P.tEnd_s * i / 4000; const x = ctl.write(live).g.nock_x; if (dry) { xd = Math.max(xd, x); for (const p of live.sample.shapes.string_primary_left.points_B) { zb[0] = Math.min(zb[0], p[2]); zb[1] = Math.max(zb[1], p[2]); } } else xs = Math.max(xs, x); } } ctl.end();
   const edges = (m, f) => { m.updateWorldMatrix(true, false); const P = m.geometry.attributes.position, ix = m.geometry.index, W = [], n = ix ? ix.count : P.count;
     for (let i = 0; i < P.count; i++) W.push(new V().fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld));
     for (let i = 0; i < n; i += 3) for (let k = 0; k < 3; k++) { const a = W[ix ? ix.getX(i + k) : i + k], b = W[ix ? ix.getX(i + (k + 1) % 3) : i + (k + 1) % 3], c = Math.max(1, Math.ceil(a.distanceTo(b) / 0.2));
       for (let j = 0; j < c; j++) f(a.x + (b.x - a.x) * j / c, a.y + (b.y - a.y) * j / c, a.z + (b.z - a.z) * j / c); } };
   const low = new Map(); PX2V.S.shot.bolt.group.traverse((o) => { if (o.isMesh) edges(o, (x, y, z) => { const k = Math.round(y / 0.25); if (!(low.get(k) <= z)) low.set(k, z); }); });
   t.pose(M.CLEAR_DEG); let bolt = 1e9, xmin = 1e9; for (const n of A.rigid.carriage.nodes) edges(n.mesh, (x, y, z) => { xmin = Math.min(xmin, x); const m = low.get(Math.round(y / 0.25)); if (m !== undefined) bolt = Math.min(bolt, m - z); });
-  t.reset('rest'); t.frame(0); return { deg: M.CLEAR_DEG, stop: t.linkage.lo, bolt_mm: bolt, string_mm: xmin - xs, packs: ctl.packs.size }; })()"""
+  t.pose(M.CLEAR_DRY_DEG); let dry = 1e9; for (const n of A.rigid.carriage.nodes) edges(n.mesh, (x, y, z) => { if (x <= xd + %R%) dry = Math.min(dry, Math.max(zb[0] - z, z - zb[1]) - %R%); });
+  t.reset('rest'); t.frame(0); return { deg: M.CLEAR_DEG, stop: t.linkage.lo, bolt_mm: bolt, string_mm: xmin - xs, dry_deg: M.CLEAR_DRY_DEG, dry_string_mm: dry, dry_front_x: xd, packs: ctl.packs.size }; })()"""
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
@@ -645,7 +651,8 @@ def test_every_break_shoots_or_says_why(twin_server):
         c.wait(READY, 600)
         c.js(PSS_JS + "; 0")
         s = c.js(STATES_JS)
-        clear = c.js(CLEAR_JS) if "CLEAR_DEG" in (TOY / "mode.js").read_text(encoding="utf-8") else None
+        r_string = string_spec()["runs"]["string_primary"]["d_mm"] / 2
+        clear = c.js(CLEAR_JS.replace("%R%", repr(r_string))) if "CLEAR_DEG" in (TOY / "mode.js").read_text(encoding="utf-8") else None
     finally:
         hb.close()
     out = REPO / "audit_out"
@@ -665,9 +672,10 @@ def test_every_break_shoots_or_says_why(twin_server):
         return (q["holder"] == "nut" and q["F"] == latch0["F"] and abs(q["string_moved_mm"] - held) < 1e-9 and abs(q["nut"] - latch0["nut"]) < 1
                 and not q["replay_ms"] and q["lever_free"] is True and words in (q["say"] or ""))
 
-    for k in ("stowed", "near_stop", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second"):
+    for k in ("stowed", "near_stop", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second", "dry_home"):
         check(k, shoots(s[k]))
     check("above", nothing_fired(s["above"], "Push the lever fully home, then shoot"))
+    check("dry_above", nothing_fired(s["dry_above"], "Push the lever fully home, then shoot"))
     check("above_break", nothing_fired(s["above_break"], "not fully home"))
     check("down_wait", nothing_fired(s["down_wait"], "Loading this shot"))
     check("wait", nothing_fired(s["wait"], "Loading this shot"))
@@ -683,3 +691,4 @@ def test_every_break_shoots_or_says_why(twin_server):
     assert not bad, json.dumps(bad, indent=1)
     assert clear and clear["packs"] >= 2 and clear["stop"] < clear["deg"], clear
     assert clear["bolt_mm"] >= 1.0 and clear["string_mm"] >= 1.0, clear
+    assert clear["stop"] < clear["dry_deg"] and clear["dry_string_mm"] >= 1.0 and clear["dry_front_x"] > 0, clear
