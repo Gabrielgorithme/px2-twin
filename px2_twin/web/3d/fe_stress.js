@@ -11,7 +11,7 @@ import { tipsify } from "./tri_order.js";
 import { tipsifySteps } from "./tri_order.js"; // the same, in slices
 // TWIN-GAB5: a field that cannot follow the cycle's load says so plainly in the panel
 const FIXED_LOAD_NOTE = " · the colour is for this one fixed load: it does not follow the cycle";
-import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMovingSteps, movingTexels, mvU, setPins, uploadMovingSteps } from "./fe_moving.js";
+import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMovingSteps, movingTexels, mvU, setPins, uploadMovingSteps, uploadTextureSteps } from "./fe_moving.js";
 import { loadBytes } from "./load_bytes.js";
 import { runSteps, slices } from "./slices.js"; // PLAY-FIRST-PULL-SMOOTH: loading work, a few ms per frame
 export { FE_MV_PINS } from "./fe_moving.js";
@@ -344,10 +344,14 @@ export function basisTexture(bases, n) {
 
 // GPU-2: the same texture from the files' raw half-float bits (copied, never converted): raws[k] is the Uint16Array
 // of _basis_<k>(.dmesh).stress.f16, 6 values per vertex in the order xx yy zz xy yz zx (tensor_order), MPa.
-export function basisTextureFromBits(raws, n) {
+export const basisTextureFromBits = (raws, n) => runSteps(basisTextureSteps(raws, n));
+export function* basisTextureSteps(raws, n) { // the same in slices (PLAY-FIRST-PULL-SMOOTH)
   const K = raws.length, W = 2048, H = Math.max(1, Math.ceil((n * 2 * K) / W)), d = new Uint16Array(W * H * 4);
-  for (let v = 0; v < n; v++) for (let k = 0; k < K; k++) { const o = 4 * (v * 2 * K + 2 * k), r = raws[k], a = 6 * v;
-    d[o] = r[a]; d[o + 1] = r[a + 1]; d[o + 2] = r[a + 2]; d[o + 4] = r[a + 3]; d[o + 5] = r[a + 4]; d[o + 6] = r[a + 5]; }
+  for (let v = 0; v < n; v++) {
+    if (v % 4096 === 0) yield;
+    for (let k = 0; k < K; k++) { const o = 4 * (v * 2 * K + 2 * k), r = raws[k], a = 6 * v;
+      d[o] = r[a]; d[o + 1] = r[a + 1]; d[o + 2] = r[a + 2]; d[o + 4] = r[a + 3]; d[o + 5] = r[a + 4]; d[o + 6] = r[a + 5]; }
+  }
   const t = new THREE.DataTexture(d, W, H, THREE.RGBAFormat, THREE.HalfFloatType);
   t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true;
   return { tex: t, W, K, bits: d };
@@ -1209,10 +1213,10 @@ export class FEStressView {
     const len = 12 * nVerts;
     const opts = lvl === "lite" ? { headers: { Range: `bytes=0-${len - 1}` } } : undefined;
     const p = Promise.all(urls.map((u) => this._file(u, opts)))
-      .then((bufs) => {
+      .then(async (bufs) => {
         if (bufs.some((b) => !b || b.byteLength < len)) return null;
         const raws = bufs.map((b) => new Uint16Array(b, 0, 6 * nVerts));
-        const bt = basisTextureFromBits(raws, nVerts);
+        const bt = await slices.run(basisTextureSteps(raws, nVerts));
         const nP = Math.min(256, nVerts), idx = new Uint32Array(nP), probe = new Float32Array(nP * K * 6);
         for (let i = 0; i < nP; i++) {
           const v = Math.floor((i * nVerts) / nP); idx[i] = v;
@@ -1230,6 +1234,11 @@ export class FEStressView {
     if (summary?.scaling?.mode !== "superposition") return;
     this._basisRec(summary, urls, nVerts, lvl).then(async (b) => {
       if (!b) return;
+      const R = typeof window !== "undefined" ? window.PX2V?.S?.looks?.renderer : null;
+      if (this._feActive && !b.uploaded && R?.initTexture) { // else paint() uploads it when it is first shown
+        b.upload ||= slices.run(uploadTextureSteps(R, b.tex)).then(() => (b.uploaded = true));
+        await b.upload.catch(() => null);
+      }
       await this._compiled(summary, rec, 2);
       rec.basis = b;
       if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
