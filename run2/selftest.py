@@ -3567,6 +3567,49 @@ def T117_a_hold_stops_a_task_that_already_waits_for_the_merge_lock():
 
 
 @test
+def T118_a_task_its_train_settled_does_not_wait_for_the_next_train():
+    # 12-22: a merge train sent CAD-RESYNC-NEXT to rework at 21:47; its thread stayed for the lock behind the next
+    # train, so the run counted it as active and no free worker could rebuild it.
+    import contextlib, io, threading
+    r2, _ = fast_unit("t118")
+    st = {"tasks": {k: {"status": "merge_queue", "held": False} for k in "AB"}}
+    gate, second = threading.Event(), threading.Event()
+
+    def train(settings, st_, tasks):
+        if not second.is_set() and len(tasks) == 2:     # first train: the other task is settled, the driver is put off
+            return [k for k in "AB" if k != driver[0]]
+        second.set()
+        gate.wait(20)
+        return [t["id"] for t in tasks]
+    driver, real_pick = [], r2.pick_train
+
+    def pick(waiting, front, n, docs_only):
+        driver[:] = driver or [threading.current_thread().name]
+        return real_pick(waiting, front, n, docs_only)
+    r2.merge_train, r2.pick_train, r2.task_docs_only = train, pick, lambda s, t: False
+    ths = {k: threading.Thread(target=r2.merge_task, name=k, args=({"merge_train_max": 4}, st, {"id": k})) for k in "AB"}
+    with contextlib.redirect_stdout(io.StringIO()):
+        with r2.MERGE_LOCK:
+            for th in ths.values():
+                th.start()
+            end = time.time() + 10
+            while len(r2.MERGE_WAIT) < 2 and time.time() < end:
+                time.sleep(0.01)
+        assert second.wait(10), "the second train never began"
+        other = ths["B" if driver[0] == "A" else "A"]
+        other.join(6)
+        left = not other.is_alive()
+        st["tasks"][driver[0]]["held"] = True           # held while its train is tested: it stays in that train
+        time.sleep(1.5)
+        kept = driver[0] in r2.MERGE_WAIT
+        gate.set()
+        for th in ths.values():
+            th.join(10)
+    assert left, "the settled task's thread waits for the next train"
+    assert kept and not r2.MERGE_WAIT and not r2.MERGE_LOCK.locked()
+
+
+@test
 def T111_a_task_with_a_stop_line_parks_above_it_instead_of_going_to_audit():
     # Pilot 12-21: TENSIONER-RESOLVE's spec said park above u 0.85; it ended ready with a row at 0.85-1.02 and no
     # card reached the coordinator. Now QUEUE.json stop_above_u + the block's worst_u park it with a card.

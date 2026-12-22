@@ -3580,7 +3580,7 @@ def light_merge_plan(settings: dict, st: dict, tasks: list[dict]) -> tuple[bool,
 
 # ---------------------------------------------------------------- merge
 def leave_held(st: dict) -> None:
-    """Take the tasks held since they began to wait out of MERGE_WAIT (caller holds MERGE_WAIT_LOCK). Their status
+    """Take the tasks held since they began to wait out of MERGE_WAIT (caller holds MERGE_LOCK and MERGE_WAIT_LOCK). Their status
     stays as it was, so a release sends them to merge again. Before 12-22 a hold stopped only a task not yet waiting:
     land.py --drain held two tasks at 20:09 and both merged at 21:04 all the same."""
     for k in [k for k in MERGE_WAIT if st["tasks"][k].get("held")]:
@@ -3599,7 +3599,14 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
         MERGE_WAIT[tid] = task
     t_wait = time.time()
     try:
-        with MERGE_LOCK:
+        while not MERGE_LOCK.acquire(timeout=1):
+            # Settled by a train of the thread that holds the lock, or held: leave now. Until 12-22 the thread stayed
+            # for the lock, so a task sent back to rework could not be rebuilt before the next train was over. Only the
+            # lock holder takes tasks out, between two trains: a task held while its train is tested stays in it.
+            with MERGE_WAIT_LOCK:
+                if tid not in MERGE_WAIT:
+                    return
+        try:
             say(f"{tid}: merge lock taken after {time.time() - t_wait:.0f} s")     # the merge-lock wait, measured
             while True:
                 with MERGE_WAIT_LOCK:
@@ -3620,6 +3627,8 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
                             MERGE_FRONT.remove(k)
                 if not settled:     # cannot happen (a task alone always gets a verdict); never spin on it
                     return
+        finally:
+            MERGE_LOCK.release()
     finally:
         with MERGE_WAIT_LOCK:
             MERGE_WAIT.pop(tid, None)
