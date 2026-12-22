@@ -654,9 +654,11 @@ def _lin_uniform(tab: dict[str, Any], col: str, b: float, hold_below: float | No
     return a0 + w * (a1 - a0)
 
 
-def bow_at(pack: dict[str, Any], beta: float) -> dict[str, Any]:
-    """Shapes and poses at beta, as the timeline sample carries them (portable)."""
-    bt = pack["bow"]
+def bow_at(pack: dict[str, Any], beta: float, t: float | None = None) -> dict[str, Any]:
+    """Shapes and poses at beta, as the timeline sample carries them (portable). A dry pack has two tables
+    (DRYFIRE-RING): ``bow_launch`` for times t <= its ``until_s`` (BAL-03's run, linear poses past brace), ``bow`` after."""
+    la = pack.get("bow_launch")
+    bt = la if la and t is not None and t <= la["until_s"] else pack["bow"]
     p, s = bt["poses"], bt["shapes"]
     out = {k: _lin_uniform(p, k, beta) for k in p["columns"]}
     for k in s["columns"]:
@@ -678,7 +680,7 @@ def check_bow(pack: dict[str, Any], samples: list[dict[str, Any]]) -> dict[str, 
     span: dict[str, list[float]] = {k: [math.inf, -math.inf] for k in keys}
     for smp in samples:
         b = float(smp["beta_mm"])
-        g = bow_at(pack, b)
+        g = bow_at(pack, b, float(smp["time_s"]))
         mine = {"axle_xy_B": [g["axle_x_B"], g["axle_y_B"]], "cam_phi_deg": g["cam_phi_deg"], "tip_deg": g["tip_deg"],
                 "limb_xy_B": g["limb_xy_B"], "primary_tangent_xy_B": g["primary_tangent_xy_B"],
                 "secondary_tangent_xy_B": g["secondary_tangent_xy_B"], "limb_sigma_MPa": g["limb_sigma_MPa"],
@@ -777,7 +779,10 @@ def build_pack(raw: dict[str, Any], k: int | None = None, use_load_rates: bool =
             "dt_us": raw["dt_us"], "dt_after_us": ring["summary"].get("dt_after_us"),
             "settle_note": ("the settle time depends on the sim's step (75 / 95 / 125 / 142 ms at 1 / 2 / 0.5 / 0.25 "
                             "us on p2_sized, TWIN-RING); this run uses the twin's own setting, dt_us above; do not "
-                            "read the settle time as sharp"),
+                            "read the settle time as sharp") if not dry else (
+                "the settle time follows from the assumed string damping (zeta 0.05, the run's only loss): the real bow "
+                "settles sooner; at this string stiffness halving the step moves the run's end by less than one sample "
+                "at p2_sized (DRYFIRE-RING)"),
             "seam": {"t_ms": ring["summary"]["audited_end_ms"], "vs_bal03": ring["summary"]["seam_vs_bal03"],
                      "what": ("records up to BAL-03's end are BAL-03's own run; after it, ringdown.py's run of the same "
                               "equations on its wider stretch table (seam measured by ringdown.py: max differences "
@@ -819,9 +824,18 @@ BOW_MARGIN = 0.5   # the bow table is the coarsest whose error against every tim
 def attach_bow(pack: dict[str, Any], raw: dict[str, Any]) -> dict[str, Any]:
     """The bow table of this run, as coarse as T-state allows with a factor 2 to spare, measured against every
     timeline shot sample of this run (sim.timeline at 50 us, and the ring-down's samples); the check is stored."""
-    tl = raw["out"]["dry_fire_timeline"] if raw["bolt_gr"] is None else raw["out"]["timeline"]
-    samples = list(tl) + list(raw["ring"]["samples"])
-    beta = [float(x) for x in raw["r"].history["beta_mm"]] + [float(x) for x in raw["ring_run"].history["beta_mm"]]
+    if raw["bolt_gr"] is None:  # each run on its own past-brace poses, checked against its own samples
+        until = raw["ring"]["summary"]["audited_end_ms"] * 1e-3
+        la = _fit_bow({}, {**raw, "f_bow": raw["f"]}, raw["out"]["dry_fire_timeline"], raw["r"].history["beta_mm"])["bow"]
+        _fit_bow(pack, raw, raw["ring"]["samples"], raw["ring_run"].history["beta_mm"])
+        pack["bow_launch"] = {**la, "until_s": until}
+        return pack
+    return _fit_bow(pack, raw, list(raw["out"]["timeline"]) + list(raw["ring"]["samples"]),
+                    list(raw["r"].history["beta_mm"]) + list(raw["ring_run"].history["beta_mm"]))
+
+
+def _fit_bow(pack: dict[str, Any], raw: dict[str, Any], samples: list[dict[str, Any]], beta: Any) -> dict[str, Any]:
+    beta = [float(x) for x in beta]
     lo, hi = min(beta), max(beta)
     tried = []
 
@@ -894,7 +908,10 @@ class ShotPacks:
         return CACHE_DIR / "toy_shot"
 
     def path(self, name: str, key: str, ea_kN: float, bolt_gr: float | None) -> Path:
-        return self.cache_dir() / f"{name}_{key[:24]}_ea{ea_kN:g}_{TOY_SHOT_VERSION}" / f"{_label(bolt_gr)}.json"
+        # a dry pack's name carries the ring-down's version: one baked before DRYFIRE-RING (6.8 ms long) is not served;
+        # the bolts' packs did not change and keep their names
+        label = _label(bolt_gr) if bolt_gr is not None else f"dry_ring{_sim_versions()['ringdown']}"
+        return self.cache_dir() / f"{name}_{key[:24]}_ea{ea_kN:g}_{TOY_SHOT_VERSION}" / f"{label}.json"
 
     def get(self, name: str, bolt_gr: float | None, ea_kN: float, start_grid: bool = True) -> tuple[str, str]:
         """(pack JSON, 'hit' | 'baked'). Blocks while it bakes (one setting: seconds). Raises NotReady while the

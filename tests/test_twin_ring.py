@@ -92,14 +92,38 @@ def test_summary_states_the_end_and_its_reason(answers):
     assert d["audited_end_ms"] == pytest.approx(answers["dry"][0]["shot"]["row"]["t_exit_ms"])
     for s in (b, d):
         assert s["criterion"].startswith("settled when") and s["run_end_ms"] > s["audited_end_ms"]
-        assert s["seam_vs_bal03"]["Tp_N"] < 0.5
         assert set(s["peaks_after_audited_end"]) == {"Tp_N", "Ts_N", "pin_N", "clamp_N"}
+
+
+    assert b["seam_vs_bal03"]["Tp_N"] < 0.5
+    # DRYFIRE-RING: the dry run is on the solved past-brace poses, BAL-03's launch on the linear ones: the same loads until
+    # the bow reaches brace, a small difference between there and the string's (stated in the summary, not hidden)
+    assert d["seam_to_bow_brace_Tp_N"] < 0.5
+    assert d["seam_vs_bal03"]["nock_x_mm"] < 0.1 and d["seam_vs_bal03"]["beta_mm"] < 0.1
+
+
+def test_dry_fire_runs_past_brace_until_it_settles(answers):
+    """DRYFIRE-RING (Gabriel 12-21): a dry fire used to stop 0.2 ms after the string's first stop (left the stretch table's
+    pose range). It now goes on, slack string and rebounds included, to the bolt's settle test."""
+    p = answers["dry"][0]
+    d = p["shot"]["ringdown"]
+    assert d["stop_reason"] == "settled" and d["settled"], d["stop_reason_text"]
+    assert d["run_end_ms"] > 10 * d["audited_end_ms"]
+    assert d["end_tip_fraction"] <= 0.05 and d["end_nock_fraction"] <= 0.05
+    assert d["energy_residual_max_J"] <= d["residual_tol_J"]
+    rs = [s for s in p["samples"] if s["segment"] == "ring_down" and "past_audited_end" in s["scalars"]]
+    slack = [s for s in rs if s["scalars"]["Tp_N"]["value"] <= 0]
+    assert slack and all(any("drawing" in n for n in s["notes"]) for s in slack)
+    # the settled motion is what the timeline shows at its end: within a tenth of the first swing of the bow at rest
+    assert abs(rs[-1]["scalars"]["beta_mm"]["value"]) < 0.1 * abs(d["beta_min_mm"])
+    assert "damping" in d["not_modelled"] and "assumed" in d["provenance"]
 
 
 @pytest.mark.parametrize("mode", ["bolt", "dry"])
 def test_extrapolated_geometry_marked(answers, mode):
     """Gabriel 12-05: ring-down samples whose bow sits past the past-brace poses audited by BAL-03.1 (beta -1.6 mm)
-    carry scalars.extrapolated_geometry; the dry fire's are all there and carry the open finding (DRY-PAST)."""
+    carry scalars.extrapolated_geometry. DRYFIRE-RING: the dry fire's poses there are solved, so it carries no marker and
+    the finding (DRY-PAST) is closed."""
     p, _ = answers[mode]
     rg = p["shot"]["ringdown"]
     assert rg["beta_audited_mm"] == -1.6
@@ -108,10 +132,10 @@ def test_extrapolated_geometry_marked(answers, mode):
             assert "extrapolated_geometry" not in s["scalars"]
             continue
         flagged = "extrapolated_geometry" in s["scalars"]
-        assert flagged == (s["scalars"]["beta_mm"]["value"] < -1.6)
         if mode == "dry":
-            assert flagged and any("DRY-PAST" in n for n in s["notes"])
+            assert not flagged
+            continue
+        assert flagged == (s["scalars"]["beta_mm"]["value"] < -1.6)
     if mode == "dry":
-        assert "DRY-PAST" in rg["open_finding"] and "DRY-PAST" in p["segments"][-1]["description"]
-    else:
-        assert rg["open_finding"] is None
+        assert rg["past_brace_poses"] == "solved" and rg["beta_min_mm"] >= rg["beta_solved_mm"]
+    assert rg["open_finding"] is None

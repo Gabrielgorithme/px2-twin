@@ -45,7 +45,7 @@ from px2_twin.sims.shot_dynamics.model import (RAIL_MU_NOMINAL, ZETA_NOMINAL, Fi
                                                family_beta)
 from px2_twin.sims.shot_dynamics.past_brace import fields_past_brace, past_wrap_table, solve_past_brace
 
-VERSION = "1.2.0"  # DRYFIRE-RING: the dry fire on solved past-brace poses, to rest; bolts unchanged. TWIN-RING (1.1.0: extrapolated-geometry marker and the dry fire's open finding, Gabriel 12-05)
+VERSION = "1.3.0"  # DRYFIRE-RING: the dry fire on solved past-brace poses, to rest; bolts unchanged. TWIN-RING (1.1.0: extrapolated-geometry marker and the dry fire's open finding, Gabriel 12-05)
 RING_S_MIN_MM = -150.0  # BAL-11's ring-down table (losses_study.S_MIN_RING): nock up to 150 mm forward of brace
 SETTLE_FRAC = 0.05  # settled: limb tip and nock below 5 % of their first swing ...
 SETTLE_QUIET_MS = 20.0  # ... for 20 ms (longer than the slowest swing seen, the nock's ~10-15 ms bounce)
@@ -88,8 +88,9 @@ DRY_OPEN_FINDING = ("open finding (TWIN-RING, Gabriel 12-05): in a dry fire the 
 
 
 # DRYFIRE-RING: the dry fire on the solved past-brace poses
-DRY_S_MIN_MM = -190.0  # nock range forward of brace (a dry fire reaches 121-154 mm at EA 1200-159 kN on p2_sized)
+DRY_S_MIN_MM = -190.0  # nock range forward of brace (a dry fire reaches 121-157 mm, p2_sized and the frozen build)
 DRY_DL_MM = [0.5 * i for i in range(49)]  # longer-string braces solved past brace, as DRYFIRE-EA-LOAD's steps
+DRY_T_AFTER_MS = 600.0  # a dry fire's cap: at the lightest assumed damping it needs more than the bolts' 200 ms at some EA
 DRY_DT_AFTER_US = 1.0  # step after the run's first turn-back; the energy no longer closes at the bolts' 5 us
 DRY_FAST_MPS = 20.0  # samples every 50 us while the nock is faster than this, 200 us below
 DRY_MODEL = ("BAL-03's equations continued (losses.simulate_losses, every BAL-11 term off: lumped string, no limb modes, "
@@ -102,7 +103,7 @@ DRY_ASSUMED = ("assumed: string damping zeta 0.05 (the only loss, so the time to
 DRY_REASONS = dict(REASONS, left_tables=(
     "the model's valid end: the state left the stretch table (the bow past the last solved past-brace pose, or the nock "
     f"more than {-DRY_S_MIN_MM:g} mm forward of brace)"),
-    cap=f"the cap, {T_AFTER_MS:g} ms after the string first turned back, before the settle test was met")
+    cap=f"the cap, {DRY_T_AFTER_MS:g} ms after the string first turned back, before the settle test was met")
 
 
 def ring_table(setup: Any) -> dict:
@@ -197,7 +198,8 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
     z_l = tl[0]["nock_B"][2]
     if dt_after_us is not None and dt_after_us == AUTO:
         dt_after_us = min(DRY_DT_AFTER_US, dt_after_auto(f.ea)) if solved else dt_after_auto(f.ea)
-    opts = LossOptions(t_after_ms=T_AFTER_MS, record_history=True, guard_from_exit=True, settle_frac=SETTLE_FRAC,
+    cap_ms = DRY_T_AFTER_MS if solved else T_AFTER_MS
+    opts = LossOptions(t_after_ms=cap_ms, record_history=True, guard_from_exit=True, settle_frac=SETTLE_FRAC,
                        settle_quiet_ms=SETTLE_QUIET_MS, dt_after_us=dt_after_us)
     r = simulate_losses(f, setup, opts, 0.0 if dry else float(bolt_gr) * GRAIN_G, e_shot, x_l, zeta=ZETA_NOMINAL,
                         rail_mu=RAIL_MU_NOMINAL, dt_us=dt_us, crossbow_mass_g=CROSSBOW_MASS_G,
@@ -249,7 +251,7 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
     summary = {
         "model": DRY_MODEL if solved else MODEL,
         "criterion": CRITERION,
-        "settle_frac": SETTLE_FRAC, "settle_quiet_ms": SETTLE_QUIET_MS, "t_after_cap_ms": T_AFTER_MS,
+        "settle_frac": SETTLE_FRAC, "settle_quiet_ms": SETTLE_QUIET_MS, "t_after_cap_ms": cap_ms,
         "audited_end_ms": t_aud_ms,
         "audited_end_what": ("BAL-03's end of run t_end (its stop rule), the last value it reports" if not dry else
                              "the nock's brace crossing, where BAL-03 stops a dry fire"),

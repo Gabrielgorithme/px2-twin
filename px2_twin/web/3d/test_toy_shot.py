@@ -11,7 +11,7 @@ Model against model, every reference computed here (no number pinned):
    the wobble's end and its time on screen against the timeline's own shot clock, with bolts and dry (RING_JS);
 3. packs: grid bolts start with no wait (no `computing`), another whole-grain value (203 gr) shows `computing` once,
    then is kept; no fetch at the break; 203 gr is its own run (its pack, replayed, against the Python replay);
-4. the dry fire (warning chip, run to the model's valid end, display-only settle with its "not modelled" marker), the
+4. the dry fire (warning chip, run to its settle test, display-only settle with its "not modelled" marker), the
    state after a shot (`rest, uncocked`, trigger live), cocking again without a reset; the blocked break (no model);
 5. "Load bolt" follows the timeline's rule along the returning lever at 10 positions, against the rule computed here
    from the build's stow_kinematics samples and cycle_smooth.BOLT_SHAFT_R_MM; its quiet marker.
@@ -469,7 +469,8 @@ def test_play_shot(twin_server):
             t.frame(0.2);
             out.start = { run: t.shot().run, chips: t.shot().chips, log: t.shot().log.length, logBefore };
             let n = 0, settle = null;
-            while (t.shot().run && n < 3000) { t.frame(1 / 60); n++; const s = t.shot(); if (s.run && s.run.phase === 'settle' && !settle) settle = { t: s.run.t, blend: s.last && s.last.blend }; }
+            while (t.shot().run && n < 9000) { t.frame(1 / 60);  // DRYFIRE-RING: 0.19 s of motion at 1/400 is about 75 s
+               n++; const s = t.shot(); if (s.run && s.run.phase === 'settle' && !settle) settle = { t: s.run.t, blend: s.last && s.last.blend }; }
             for (let k = 0; k < 3; k++) t.frame(0.2);
             const s = t.shot();
             out.end = { restDone: s.restDone.at(-1), chips: s.chips, latch: t.latch(), lever: t.state().parts.lever.x, holder: t.sample().string_holder, trig: t.trig(), settle, postShot: s.postShot,
@@ -490,11 +491,14 @@ def test_play_shot(twin_server):
         assert st["run"]["dry"] and st["run"]["key"].startswith("dry@") and st["log"] == st["logBefore"]
         assert st["chips"]["dry"] and st["chips"]["dryText"] == "DRY FIRE: no bolt on the string"
         dry_end = next(e["t_ms"] for e in packs[None]["events"] if e["name"] == "end")
-        # the model's valid end is the event `end` (ringdown.py stops between two 10 us records); the run's last stored
+        # DRYFIRE-RING: far past the string's first stop (6.8 ms), to the bolt's settle test
+        ring_sum = packs[None]["headline"]["ring_summary"]
+        assert ring_sum["stop_reason"] == "settled" and dry_end > 10 * ring_sum["audited_end_ms"], ring_sum
+        # the run's end is the event `end` (ringdown.py stops between two 10 us records); the run's last stored
         # record is the last one at or before it (no extrapolation past the sim's records): within one record step
         rec_ms = 1e-2  # toy_shot_pack.REC_US
         assert 0 <= dry_end - packs[None]["series"]["t"][-1] * 1e3 < rec_ms + 1e-9
-        assert abs(en["restDone"]["t_end_ms"] - packs[None]["series"]["t"][-1] * 1e3) < 1e-9 and en["restDone"]["dry"]   # to the model's valid end
+        assert abs(en["restDone"]["t_end_ms"] - packs[None]["series"]["t"][-1] * 1e3) < 1e-9 and en["restDone"]["dry"]   # to the run's end
         assert en["settle"]["blend"]["kind"] == "dry_settle" and "not modelled" in en["settle"]["blend"]["text"]
         assert en["chips"]["endMark"] and "not modelled" in dry["endNote"]["text"] and not dry["endNote"]["hidden"]
         assert en["latch"]["latch"] == "open" and en["holder"] == "brace" and not en["latch"]["cocked"] and en["lever"] == pytest.approx(c.js("PX2V.toy.P.th_stow") / math.pi * 180, abs=1e-9)

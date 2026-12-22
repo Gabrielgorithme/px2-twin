@@ -130,7 +130,7 @@ export function setShotSample(live, t, r, b, g, G, meta) {
   s.forces.length = 0;
   s.notes = [`Play: the shot, replayed from the shot sim's own run (${src}) at t = ${(t * 1e3).toFixed(4)} ms after the break`];
   const dry = r.tangent_x_mm !== undefined;
-  if (g.past) s.notes.push(`bow past brace (beta < 0): cam and tip angles from the ${dry ? "solved past-brace poses" : "sim's extrapolation in beta"}; limb shape, tangent points and limb stress held at brace`);
+  if (g.past) s.notes.push(`bow past brace (beta < 0): cam and tip angles from the ${dry && !(t <= meta.launchEnd_s) ? "solved past-brace poses" : "sim's extrapolation in beta"}; limb shape, tangent points and limb stress held at brace`);
   if (dry && r.Tp_N <= 0) s.notes.push("the string is slack here (no tension): drawn straight, a drawing and not a result");
   if (meta.blend) s.notes.push(meta.blend);
   return s;

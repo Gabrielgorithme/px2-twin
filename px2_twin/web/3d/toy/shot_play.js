@@ -267,7 +267,7 @@ export class ShotPlay {
     if (!run || !P || (run.phase !== "run" && run.phase !== "settle")) return null;
     const t = run.t;
     const r = replay(P.R, t, this.rec);
-    const b = bowAt(P.pack, r.beta_mm);
+    const b = bowAt(P.pack, r.beta_mm, t);
     const g0 = drawnGeo(r, b, P.G);
     let g = g0, blend = null;
     if (run.phase === "run" && t < P.tTaut_s && this.latchedGeo) {
@@ -279,7 +279,7 @@ export class ShotPlay {
       g = blendGeo(g0, this.restGeo, w);
       blend = { kind: P.dry ? "dry_settle" : "settle", w, text: P.dry ? `display blend to rest ${w.toFixed(3)}: the dry fire's run ends (${(P.tEnd_s * 1e3).toFixed(1)} ms) -> the rest state (not a sim; hits on parts not modelled)` : `display blend to rest ${w.toFixed(3)}: the ring-down's end (${(P.tEnd_s * 1e3).toFixed(1)} ms) -> the rest state (not a sim)` };
     }
-    setShotSample(live, t, r, b, g, P.G, { src: P.src, bolt: P.dry ? null : P.bolt, blend: blend?.text });
+    setShotSample(live, t, r, b, g, P.G, { src: P.src, bolt: P.dry ? null : P.bolt, blend: blend?.text, launchEnd_s: P.pack.bow_launch?.until_s });
     this.last = { t, r, b, g, g0, blend };
     return this.last;
   }
@@ -288,7 +288,7 @@ export class ShotPlay {
   seam(P = this.pack()) {
     if (!P || !this.latchedGeo) return null;
     const r = replay(P.R, P.R.t0, {});
-    const g = drawnGeo(r, bowAt(P.pack, r.beta_mm), P.G);
+    const g = drawnGeo(r, bowAt(P.pack, r.beta_mm, P.R.t0), P.G);
     const L = this.latchedGeo;
     return { nock_mm: L.nock_x - g.nock_x, cam_deg: L.cam_phi - g.cam_phi, tip_deg: L.tip - g.tip, axle_mm: Math.hypot(L.ax - g.ax, L.ay - g.ay), slack_ms: P.tTaut_s * 1e3 };
   }

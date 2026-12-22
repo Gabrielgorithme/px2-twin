@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
 import pytest
 
 from px2_twin.core.cad_import import load_snapshot
@@ -13,7 +14,8 @@ from px2_twin.core.engine import load_preset
 from px2_twin.sims.shot_dynamics.build import solve_family
 from px2_twin.sims.shot_dynamics.losses import LossOptions, simulate_losses
 from px2_twin.sims.shot_dynamics.model import simulate
-from px2_twin.sims.shot_dynamics.ringdown import (REASONS, SETTLE_FRAC, ring_fields, ring_table, ringdown)
+from px2_twin.sims.shot_dynamics.ringdown import (REASONS, SETTLE_FRAC, dry_fields, dry_table, ring_fields, ring_table,
+                                                  ringdown, string_tangent)
 from px2_twin.sims.shot_dynamics.sim import GRAIN_G, _row, simulate_kwargs, timeline
 
 X_L = -183.135
@@ -83,3 +85,46 @@ def test_dry_fire_ends_inside_the_stretch_table(ctx):
     assert s["audited_end_ms"] == pytest.approx(ctx["base"]["dry_fire"]["t_exit_ms"])
     assert s["beta_min_mm"] >= -6.0 - 0.5
     assert s["stop_reason"] != "cap"
+
+
+# ---------------------------------------------------------------------------------------- DRYFIRE-RING
+@pytest.fixture(scope="module")
+def dry_ctx(ctx):
+    """The dry fire on its own table (solved past-brace poses, string far in front of brace): the twin's step and half of it."""
+    s, cad = ctx["s"], load_snapshot()
+    from px2_twin.sims.draw_force.sim import _build_cam_polylines
+
+    d = load_preset("frozen_2026_11_29")
+    polys = _build_cam_polylines(cad.cam, step=d.solver.cam_polyline_step_mm)
+    f = dry_fields(s, 300e3, dry_table(s, d, cad, polys))
+    half = dict(ctx["base"], dt_us=ctx["base"]["dt_us"] / 2)
+    return {"f": f, "a": ringdown(f, s, ctx["base"], None), "b": ringdown(f, s, half, None, dt_after_us=0.5)}
+
+
+def test_dry_fire_settles_closes_energy_and_half_step_agrees(dry_ctx):
+    a, b = dry_ctx["a"]["summary"], dry_ctx["b"]["summary"]
+    for s in (a, b):
+        assert s["stop_reason"] == "settled" and s["energy_residual_max_J"] <= s["residual_tol_J"], s["stop_reason_text"]
+        assert s["beta_min_mm"] >= s["beta_solved_mm"]  # never past the solved poses
+    assert a["run_end_ms"] == pytest.approx(b["run_end_ms"], rel=0.02)
+    assert a["beta_min_mm"] == pytest.approx(b["beta_min_mm"], rel=0.01)
+    for k, v in a["first_stop_peaks_N"].items():
+        assert v == pytest.approx(b["first_stop_peaks_N"][k], rel=0.01), k
+
+
+def test_dry_fire_first_stop_is_the_load_cases(dry_ctx, ctx):
+    """The first stop is DRYFIRE-EA-LOAD's run (model.simulate past brace on the solved poses): same peaks within 1 %."""
+    r = simulate(dry_ctx["f"], 0.0, E, X_L, dry_fire_past_brace=True, **simulate_kwargs())
+    pk = dry_ctx["a"]["summary"]["first_stop_peaks_N"]
+    row = _row(r, {}, None)
+    for k in ("Tp", "Ts"):
+        assert pk[k] == pytest.approx(row.stop_peaks[k], rel=0.01), k
+
+
+def test_string_tangent_is_the_familys_on_the_static_curve(dry_ctx):
+    """Where the string leaves the cam: at the static draw it is the family's own tangent point."""
+    f = dry_ctx["f"]
+    i = [len(f.beta) // 3, 2 * len(f.beta) // 3]
+    want = [f.fam.pts[k]["primary_tangent_xy"] for k in i]
+    got = string_tangent(f, f.beta[i], np.asarray(f.fam.s, float)[i])
+    assert abs(got - want).max() < 0.3  # drawing tolerance, mm
