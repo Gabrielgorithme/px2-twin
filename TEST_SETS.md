@@ -51,9 +51,27 @@ Python check that the baseline holds every limit the harness reads.
 ## WebGL backend (`px2_twin/web/3d/checks/browser_flags.py`)
 
 `PX2_WEBGL=auto|d3d11|swiftshader` (default auto: d3d11 on the GPU when Windows lists one, else SwiftShader).
-Piloted on `test_viewer3d`, `test_perf`, `test_toy_perf`; every other browser test keeps SwiftShader. The pages pick
-lite detail and no shadows on a software renderer (`polish.js isSoftwareRenderer`), so the backend can change what
-a test exercises, and the twin's look is locked: a file moves to the helper only after the comparison below.
+Used by `test_viewer3d`, `test_perf`, `test_toy_perf` and the Play files in the table below; every other browser test
+keeps SwiftShader. The pages pick lite detail and no shadows on a software renderer (`polish.js isSoftwareRenderer`),
+so the backend can change what a test exercises, and the twin's look is locked: a file moves to the helper only after
+the comparison below. The graphics card is found through DXGI, which also works for programs started over SSH.
+
+Moved 2026-12-22, after a pass on d3d11 on Winder (over SSH). Seconds the browser lock was held, both PCs busy:
+
+| Test | SwiftShader, the suite's own runs 12-22 (median) | d3d11 | Report values, SwiftShader against d3d11 |
+|---|---|---|---|
+| `test_toy_lever::test_play_lever` | 336 (290-431) | 30, 31, 41 | equal but timings |
+| `test_toy_latch::test_play_latch` | 114 (79-146) | 58, 60, 66 | all 582 equal |
+| `test_toy_2d::test_toy_2d` | 163 (118-252) | 14 | equal but one time-driven frame count (206, 204) |
+| `test_toy_polish::test_play_selftest[desktop]` | 490 (383-534) | 20 | writes no report: same assertions pass |
+| `test_toy_accuracy::test_play_accuracy` | 392 (239-813) | 135 | writes no report: same assertions pass |
+| `test_toy_shot::test_play_shot` | 168 (80-472) | 115 | all equal but download times |
+| `test_toy_shell` default page and Play | 117 (90-135) | 12 | writes no report: same assertions pass |
+| `test_toy_shell` first use, empty cache | 100 (85-214) | 74 | writes no report: same assertions pass |
+
+Still on SwiftShader, not compared yet: `test_fe_tex`, `test_toy_fe`, `test_toy_loads`, `test_limb_root_twin`,
+`test_view_mesh` (FE detail is full on a graphics card, lite on SwiftShader), `test_outline_merge`, `test_va_edge`
+(pixels), `test_toy_trigger`, `test_string_wrap`, `test_ws2d` and the `--dump-dom` files.
 
 Stage-2 comparison (idle PC, one pytest at a time, warm build cache, same commit):
 1. For each pilot test, run it twice per backend, alternating: `PX2_WEBGL=swiftshader`, `d3d11`, `swiftshader`, `d3d11`,

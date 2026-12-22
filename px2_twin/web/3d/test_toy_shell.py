@@ -27,13 +27,12 @@ V3D = Path(__file__).resolve().parent
 REPO = V3D.parents[2]
 TOY = V3D / "toy"
 sys.path.insert(0, str(V3D / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from browser_life import Headless  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
-GPU = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
-if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
-    GPU.append("--no-sandbox")
+GPU = gpu_flags("--no-proxy-server")  # PX2_WEBGL: the graphics card, SwiftShader where there is none
 PAGE = "/web/3d/ws_v/a/index.html?build=p2_sized&nodense=1&shadows=0"
 READY = "document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready"
 TOL_MM = 1e-6
