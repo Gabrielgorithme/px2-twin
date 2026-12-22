@@ -8,8 +8,9 @@ Status: @STATUS@.
 - New set `px2_2026-12-22`, `p2_sized` on it: 237 nodes, frame check 0.0002 mm. All changed parts within 0.004 % of SolidWorks' volume;
   6 instances of unchanged parts are not within 0.01 % (Numbers).
 - Latch spec cut from it: R4 block face, sear zero -2.7905 deg, stops 5.31 / 51.6 deg. Every value of TRIG-SELFHOLD's table is met.
+- Pull at 331 / 408 N latched: 11.62 -> **15.59 N** / 13.44 -> **18.35 N**; creep 4.09 -> 3.84 / 3.74 -> 3.60 deg; every pose on the exact roller contact.
 - **Over-travel margin 1.77 deg = 0.57 mm** (0.71 deg = 0.23 mm on the 12-21 set by the same script); worst stack 1.06 deg.
-- `cad_stale`: 7 stale and 2 governing -> 1 stale (`reference.json`, waiting for the accepts) and 0 governing.
+- `cad_stale`: 8 stale and 2 governing -> 1 stale (`reference.json`, waiting for the accepts) and 0 governing.
 - 91 FE fields re-mapped, peaks within 5 %. The Tensioner's three still show the shape before the slot nose (TENSIONER-FIELD is queued).
 - Step 2b (exports for machining): not done, Gabriel 12-22.
 Auditor first: `step_as_saved.py`, the test edit in `test_cad_contact.py`, `overtravel.py` (all scripts in `docs/cad/CAD-RESYNC-NEXT/`).
@@ -48,7 +49,9 @@ Auditor first: `step_as_saved.py`, the test edit in `test_cad_contact.py`, `over
 | Mesh centre vs SolidWorks, worst of 232 nodes | 0.041 mm | - | - | measured | `mesh_check.json` |
 | Block face centre B; dowel rel. sear | (-194.946, -0.704) R4; (-6.412, -8.944) | same | 0 | measured | spec |
 | Rim point beside the arm to the block, least | 0.67 mm | >= 0.5 (Gabriel 12-22) | 0.17 mm | simulated, rigid | `rim_point.json` |
-@LATCH@
+| Pull, 331 / 408 N, mu 0.15 | 15.59 / 18.35 N (old spec 11.62 / 13.44) | >= 10 real, 15 target, <= 45 guideline | 5.59 / 8.35 N | simulated, assumed friction | `latch_old_new.json` |
+| Creep to release, 331 / 408 N | 3.84 / 3.60 deg (old 4.09 / 3.74) | >= 1.5 real, <= 4 guideline | 2.34 / 2.10 deg | same | same |
+| Trigger pack at 368.9 N: pull, creep | 16.94 N, 3.71 deg (old 12.51 N, 3.90 deg) | same | 6.94 N, 2.21 deg | same | build cache |
 The 0.14 deg between the two stop values is the coarser facets of the window wall: the rest angle shifts by the same 0.13 deg.
 
 ## Test edits (old -> new)
