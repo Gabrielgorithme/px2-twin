@@ -3504,6 +3504,31 @@ def T115_what_fails_on_winder_is_settled_here_even_when_its_list_is_dropped():
 
 
 @test
+def T116_background_tests_go_on_after_a_failed_worktree():
+    # 12-22: `git worktree add` failed once in T70; the background tests were over for the whole run.
+    import contextlib, io
+    st = {"tasks": {}, "full_bg": {}}
+    r2, runs, head = bg_unit("t116", {"tests/test_a.py": True}, st)
+    r2.save_state_unlocked = lambda s: None
+    full, git_out, fail = r2.FULL_WT, r2.git_out, [6]
+    r2.FULL_WT = full + "_new"
+
+    def flaky_git(cwd, *a):
+        if a[:2] == ("worktree", "add"):
+            fail[0] -= 1
+            if fail[0] >= 0:
+                return 128, "fatal: hiccup"
+            shutil.copytree(full, r2.FULL_WT)
+            return 0, ""
+        return git_out(cwd, *a)
+    r2.git_out = flaky_git
+    with contextlib.redirect_stdout(io.StringIO()) as out:
+        got = [r2.bg_full_step(BG_S, st) for _ in range(7)]
+    assert got == ["busy"] * 4 + ["error"] * 2 + ["ran"], got
+    assert "cannot make" in out.getvalue() and not r2.TEST_LOCK.locked() and r2.BG_WT_FAILS == [0]
+
+
+@test
 def T111_a_task_with_a_stop_line_parks_above_it_instead_of_going_to_audit():
     # Pilot 12-21: TENSIONER-RESOLVE's spec said park above u 0.85; it ended ready with a row at 0.85-1.02 and no
     # card reached the coordinator. Now QUEUE.json stop_above_u + the block's worst_u park it with a card.

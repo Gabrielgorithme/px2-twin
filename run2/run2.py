@@ -4255,6 +4255,9 @@ def collect_test_files(settings: dict, cwd: str) -> list[str] | None:
     return files if flag == "ok" and rc == 0 and files else None
 
 
+BG_WT_FAILS = [0]       # times in a row FULL_WT could not be made: tried again after 20 s, from the fifth every 10 min
+
+
 def bg_full_step(settings: dict, st: dict) -> str:
     """One chunk of the background full suite on main, in FULL_WT, holding TEST_LOCK (taken only when nobody waits
     for tests). A cycle collects every test file at the main of its start, longest first (the slow files quick merges
@@ -4283,9 +4286,11 @@ def bg_full_step(settings: dict, st: dict) -> str:
     try:
         if not os.path.isdir(FULL_WT):
             rc, out = git_out(MAIN, "worktree", "add", "--detach", FULL_WT, "main")
-            if rc != 0:
-                say(f"background full suite: cannot make {FULL_WT}: {out[-300:]}")
-                return "stopped"
+            if rc != 0:     # one git hiccup must not end the background tests for the whole run (seen in T70, 12-22)
+                BG_WT_FAILS[0] += 1
+                say(f"background full suite: cannot make {FULL_WT} (try {BG_WT_FAILS[0]}): {out[-300:]}")
+                return "busy" if BG_WT_FAILS[0] < 5 else "error"
+            BG_WT_FAILS[0] = 0
         sha = main_sha()
         with STATE_LOCK:
             cyc = dict(st.get("full_bg") or {})
@@ -6208,7 +6213,8 @@ def run_loop(args: argparse.Namespace) -> int:
                     if lane:        # read by sw_users / winder_users and by the builder and auditor steps
                         update_task(st, t["id"], sw_lane=lane)
                     say(f"Dispatching {t['id']} ({st['tasks'][t['id']]['status']}) -> {os.path.basename(wt)}"
-                        + (" (SolidWorks on Winder, read-only)" if lane == "winder" else ""))
+                        + ((" (SolidWorks on Winder, on copies)" if t.get("needs_sw") == SW_DRAFT else " (SolidWorks on Winder, read-only)")
+                           if lane == "winder" else ""))
                     active[t["id"]] = (pool.submit(process_task, settings, st, t, wt), wt)
                     since[t["id"]] = now_iso()
                     idle_said = None
