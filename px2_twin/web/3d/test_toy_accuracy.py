@@ -5,8 +5,9 @@ behind a click, and the proof that Play agrees with the timeline.
    (draw on the hooks curve, latched, trigger angles, shot times at the timeline's bolt and EA, ring-down to 20 ms);
    every scalar, pose and force the two samples share is compared here. Each difference beyond T-state (0.1 % of the
    quantity's scale over the timeline, floors 0.02 mm / 0.02 deg / 0.1 N) must be in the exception table of
-   docs/handoffs/TOY-ACC.md (its segment, its quantity, at most its stated size); any other difference fails, and so
-   does a table row that no difference uses any more (a stale row);
+   docs/handoffs/TOY-ACC.md: the size stated for that one quantity in that one segment (no wildcard, no size shared by
+   unit). Any other difference fails, and so does a stated size that no difference uses any more (a stale one). Two
+   mutations of the walk (5 N on the hand force, 0.3 deg on a cushion) must fail it;
 2. the markers: in each enumerated state the page's quiet markers are exactly the assumptions active in it; each opens
    its note on click; with Play off the page has none of it;
 3. the read-outs: PX2V.toy.readouts() against the DOM in several states: no number on screen without an entry, every
@@ -19,7 +20,6 @@ No number is pinned here: every bound is computed from the page's own timeline o
 
 from __future__ import annotations
 
-import fnmatch
 import json
 import os
 import re
@@ -84,18 +84,29 @@ def test_no_validated_claim_in_play():
 
 
 def _exceptions() -> list[dict]:
-    """The handoff's exception table: | E# | `segment` ... | `quantity glob` ... | size unit; size unit ... | cause |"""
-    txt = HANDOFF.read_text(encoding="utf-8")
-    sec = txt.split("## Exception table", 1)[1].split("\n## ", 1)[0]
-    rows = []
+    """The handoff's exception table, one dict per (quantity, segment). Its rows: | E# | cause | and
+    | E# | `quantity` | `segment` size unit; `segment` size unit ... |. A quantity is one exact key: no wildcard."""
+    sec = HANDOFF.read_text(encoding="utf-8").split("## Exception table", 1)[1].split("\n## ", 1)[0]
+    causes, rows = {}, []
     for ln in sec.splitlines():
         cells = [c.strip() for c in ln.strip().strip("|").split("|")]
-        if len(cells) < 5 or not re.fullmatch(r"E\d+", cells[0]):
+        if not re.fullmatch(r"E\d+", cells[0]):
             continue
-        sizes = {u: float(v) for v, u in re.findall(r"([\d.]+(?:e[-+]?\d+)?)\s*([A-Za-z/%]+)", cells[3])}
-        rows.append({"id": cells[0], "segments": re.findall(r"`([^`]+)`", cells[1]), "keys": re.findall(r"`([^`]+)`", cells[2]),
-                     "sizes": sizes, "cause": cells[4]})
-    return rows
+        if len(cells) == 2:
+            assert cells[0] not in causes, f"two causes for {cells[0]}"
+            causes[cells[0]] = cells[1]
+            continue
+        assert len(cells) == 3, ln
+        key = re.fullmatch(r"`((?:scalar|pose|force|contact)\.[\w.]+)`", cells[1])
+        assert key, f"not one exact quantity: {cells[1]}"
+        for part in cells[2].split(";"):
+            m = re.fullmatch(r"`(\w+/\w+)` (\d+(?:\.\d+)?(?:e[-+]?\d+)?) ([A-Za-z/%]+)", part.strip())
+            assert m, f"not `segment` size unit: {part!r} in {ln}"
+            rows.append({"id": cells[0], "key": key[1], "segment": m[1], "size": float(m[2]), "unit": m[3]})
+    assert {r["id"] for r in rows} == set(causes), "every cause has sizes and every size a cause"
+    seen = [(r["segment"], r["key"]) for r in rows]
+    assert len(set(seen)) == len(seen), f"listed twice: {sorted({k for k in seen if seen.count(k) > 1})}"
+    return [{**r, "cause": causes[r["id"]]} for r in rows]
 
 
 def test_handoff_tables():
@@ -103,9 +114,10 @@ def test_handoff_tables():
     for head in ("## Exception table", "## Marker table", "## Decisions"):
         assert head in txt, head
     ex = _exceptions()
-    assert len(ex) >= 5 and all(r["segments"] and r["keys"] and r["sizes"] and r["cause"] for r in ex), ex
+    assert len({r["id"] for r in ex}) >= 5 and all(r["size"] > 0 and r["cause"] for r in ex), ex
+    assert not [r for r in ex if "cushion" in r["key"]], "Play's cushions follow the timeline's law: no exception"
     # the draw phase's hooks curve against the timeline's nut-seat curve is a row
-    assert any("draw/draw" in r["segments"] and "scalar.string_force_N" in r["keys"] and "hooks" in r["cause"] and "nut" in r["cause"] for r in ex)
+    assert any(r["segment"] == "draw/draw" and r["key"] == "scalar.string_force_N" and "hooks" in r["cause"] and "nut" in r["cause"] for r in ex)
     marks = txt.split("## Marker table", 1)[1].split("\n## ", 1)[0]
     for k in ASSUME:
         assert f"`{k}`" in marks, k
@@ -131,8 +143,10 @@ def _bound(key: str, unit: str, peaks: dict) -> float:
 
 
 def judge(walk: dict, exceptions: list[dict]) -> tuple[list, dict]:
-    """Every difference beyond T-state against the table: (unlisted differences, uses per table row)."""
-    bad, used = [], {r["id"]: 0 for r in exceptions}
+    """Every difference beyond T-state against the table: (unlisted differences, uses per stated size). A difference is
+    listed only by the size stated for its own quantity in its own segment."""
+    table = {(r["segment"], r["key"]): r for r in exceptions}
+    bad, used = [], {f"{r['id']} {r['segment']} {r['key']}": 0 for r in exceptions}
     for row in walk["rows"]:
         seg = f"{row['phase']}/{row['segment']}"
         for k, (a, b) in row["vals"].items():
@@ -140,13 +154,23 @@ def judge(walk: dict, exceptions: list[dict]) -> tuple[list, dict]:
             d = abs(a - b)
             if d <= _bound(k, u, walk["peaks"]):
                 continue
-            hit = [r for r in exceptions if seg in r["segments"] and any(fnmatch.fnmatchcase(k, g) for g in r["keys"])
-                   and u in r["sizes"] and d <= r["sizes"][u]]
-            if hit:
-                used[hit[0]["id"]] += 1
+            r = table.get((seg, k))
+            if r and r["unit"] == u and d <= r["size"]:
+                used[f"{r['id']} {seg} {k}"] += 1
             else:
                 bad.append((row["i"], seg, k, a, b, round(d, 6), u))
     return bad, used
+
+
+def mutated(walk: dict, key: str, delta: float, seg: str) -> dict:
+    """The walk with Play's value of ``key`` off by ``delta`` in segment ``seg``."""
+    rows = [{**r, "vals": {**r["vals"], key: [r["vals"][key][0], r["vals"][key][1] + delta]}}
+            if f"{r['phase']}/{r['segment']}" == seg and key in r["vals"] else r for r in walk["rows"]]
+    return {**walk, "rows": rows}
+
+
+MUTATIONS = {"force.hand_on_lever": 5.0, "pose.cushion_rear.angle_deg": 0.3, "pose.cushion_front.angle_deg": 0.3,
+             "pose.cushion_closer.angle_deg": 0.3}  # N, deg
 
 
 MARKERS_JS = r"""(async () => {
@@ -411,8 +435,17 @@ def test_play_accuracy(twin_server):
         far = [(r["i"], r["reach"]["x"], r["reach"]["th"]) for r in lever_rows if abs(r["reach"]["x"] - r["reach"]["th"]) > 1e-3]
         assert not far, far
         bad, used = judge(walk, ex)
-        print("agreement walk:", len(walk["rows"]), "samples compared,", sum(len(r["vals"]) for r in walk["rows"]), "values;", "exceptions used:", used)
+        print("agreement walk:", len(walk["rows"]), "samples compared,", sum(len(r["vals"]) for r in walk["rows"]), "values;", len(used), "exceptions, used:", used)
         assert not bad, f"{len(bad)} differences beyond T-state not in the handoff's exception table: {bad[:12]}"
-        assert all(used.values()), f"stale exception rows: {[k for k, v in used.items() if not v]}"
+        assert all(used.values()), f"stale exceptions: {[k for k, v in used.items() if not v]}"
+        # the walk can fail: a small error of Play's in one quantity and one segment is not hidden by any stated size
+        for key, delta in MUTATIONS.items():
+            where = sorted({f"{r['phase']}/{r['segment']}" for r in walk["rows"] if key in r["vals"]})
+            assert where, key
+            for seg in where:
+                for d in (delta, -delta):
+                    hit = judge(mutated(walk, key, d, seg), ex)[0]
+                    assert hit and all(h[1:3] == (seg, key) for h in hit), f"{d:+} on {key} in {seg} passes the walk"
+            print("mutation", key, f"+-{delta}", "fails in", where, "e.g.", hit[0])
     finally:
         hb.close()

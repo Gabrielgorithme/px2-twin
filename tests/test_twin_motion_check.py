@@ -284,6 +284,30 @@ def test_cock_check_finds_cushions_carried_rigidly_with_the_carriage():
     assert c["worst_on_path"]["cushion_rear centre"]["mm"] > 0.5  # its centre, ahead of the pin, leaves the slot
 
 
+def test_closer_cushion_has_no_step_at_a_path_vertex():
+    """TOY-ACC-PER-QUANTITY: a carriage on a vertex of the closer-rod path (a stow sample is one), a rounding error to
+    either side of it: the same angle, not the direction of one or the other segment."""
+    arc_x, phis = -15.2097, np.linspace(0.0, 104.0001, 200)
+
+    def closer(ph):
+        rx, t = _carriage_on_arc(ph, arc_x)
+        return cs.cushion_poses((rx, 6.0), t, FRONT_C, CLOSER_C, (arc_x, 0.0), 17.0, path)["cushion_closer"]
+
+    path = []
+    for ph in phis:
+        rx, t = _carriage_on_arc(ph, arc_x)
+        c, s = math.cos(math.radians(t)), math.sin(math.radians(t))
+        path.append((rx + CLOSER_C[0] * c - CLOSER_C[1] * s, 6.0 + CLOSER_C[0] * s + CLOSER_C[1] * c))
+    seg = [math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])) for p, q in zip(path, path[1:])]
+    turns = 0
+    for k in range(1, len(phis) - 1):
+        lo, at, hi = (closer(phis[k] + d)[1] for d in (-1e-6, 0.0, 1e-6))
+        assert abs(hi - lo) < 1e-3 and abs(at - lo) < 1e-3, (k, lo, at, hi)
+        assert at == pytest.approx(0.5 * (seg[k - 1] + seg[k]), abs=1e-3), k  # between its two segments
+        turns += abs(seg[k] - seg[k - 1]) > 0.05
+    assert turns > 100  # the segments do turn at the vertices: a law that picks one of them fails above
+
+
 # ---------------------------------------------------------------------------- TWIN-MEAS: the 2D carriage close-up
 def _panel_geometry():
     import json as _json
