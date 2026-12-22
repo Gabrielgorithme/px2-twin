@@ -135,8 +135,8 @@ the GG-SolidWorks-MCP venv's Python; how to write the edit script: skill `solidw
   save. `cad_rehearse.py check edit.py` says what is wrong with it. Keep it in `docs/cad/<TASK-ID>/`.
 - **`X-DRAFT` task (`needs_sw: draft`):** `cad_rehearse.py rehearse X-DRAFT edit.py`. Fresh copies in
   `sw_jobs/X-DRAFT/r_<time>/`, always in the draft lane (`WINDER_SW_DRAFT`); writes `edit.rehearsal.json` beside the script. Commit both.
-- **`X-CAD` task (`needs_sw: edit`):** put a zip of the files to edit, with their paths and the date in its name, in
-  `OneDrive/PX2/_archive`, close the parts, then `cad_rehearse.py replay X-DRAFT edit.py` (the id the rehearsal ran under). It
+- **`X-CAD` task (`needs_sw: edit`):** the run's own zip in `OneDrive/PX2/_backups` is the backup (a dated zip in
+  `_archive` works too), close the parts, then `cad_rehearse.py replay X-DRAFT edit.py` (the id the rehearsal ran under). It
   refuses if his files, the script or the tool changed since, if no zip there holds exactly those files, if one of them
   is open, or if any document has unsaved changes. It saves only when the result equals the rehearsal (`PX2_TOL`), else
   closes unsaved, and writes `edit.replay.json`: `saved`, `not_saved`, or `check_by_hand` (compare with the zip first;

@@ -308,6 +308,17 @@ def test_replay_refuses_another_solidworks_half(px2, monkeypatch, tmp_path):
     refused(px2, "changed since the rehearsal")
 
 
+def test_the_runs_own_backup_folder_counts_and_other_folders_do_not(px2):
+    old = next((px2.cad / "_archive").glob("*.zip"))
+    start = {PART: sha(px2.cad / PART)}
+    for folder, ok in (("_backups", True), ("elsewhere", False)):
+        (px2.cad / folder).mkdir()
+        z = old.rename(px2.cad / folder / old.name)
+        assert (cr.find_backup(start, [PART]) == str(z)) is ok
+        assert (cr.find_backup(start, [PART], str(z)) == str(z)) is ok
+        old = z
+
+
 def test_replay_needs_a_dated_backup_of_these_very_files(px2):
     px2.rehearsed()
     z = next((px2.cad / "_archive").glob("*.zip"))

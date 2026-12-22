@@ -4,7 +4,7 @@ Gabriel 12-22: "edit on copies and then just re do the same things really fast o
 
     <mcp python> tools/cad_rehearse.py check    edit.py
     <mcp python> tools/cad_rehearse.py rehearse TASK-ID edit.py
-    <mcp python> tools/cad_rehearse.py replay   TASK-ID edit.py [--backup <zip in OneDrive/PX2/_archive>]
+    <mcp python> tools/cad_rehearse.py replay   TASK-ID edit.py [--backup <zip in OneDrive/PX2/_backups or _archive>]
 
 <mcp python> = the GG-SolidWorks-MCP venv's (sw2025/.venv/Scripts/python.exe): the calls need `mcp`.
 
@@ -21,7 +21,7 @@ PCs. `rehearse` copies the files to C:/PX2work/sw_jobs/<TASK-ID>/r_<time>/ on Wi
 equal to this PC's), runs there in the draft lane (WINDER_SW_DRAFT, winder_sw.py's guard) and writes
 <edit>.rehearsal.json: starting hashes, features and dimensions changed, volume, mass, box, rebuild errors, mates.
 `replay` refuses unless the rehearsal passed, the edit script and this tool's SolidWorks half are byte-identical to the
-rehearsed ones, the real files have the rehearsed starting hashes, a dated backup zip in _archive holds exactly those
+rehearsed ones, the real files have the rehearsed starting hashes, a dated backup zip in _backups or _archive holds exactly those
 files, and none of them is open (nor any document unsaved). It runs once, saves only if the result agrees with the
 rehearsal within PX2_TOL (cad_rehearse_sw.py), else closes without saving, and writes <edit>.replay.json.
 
@@ -49,7 +49,7 @@ from tools.cad_sync_sw import cad_file_list  # noqa: E402
 
 SW_HALF = Path(__file__).with_name("cad_rehearse_sw.py")
 MCP_DIR = Path(os.environ.get("GG_SW_MCP", "C:/Users/gabri/Documents/GitHub/GG-SolidWorks-MCP/sw2025"))
-BACKUPS = "_archive"            # under the CAD folder
+BACKUPS = ("_backups", "_archive")     # under the CAD folder: the run's own zips before a CAD task, and a task's
 
 # An edit script that behaves the same on both PCs has no paths of its own, saves nothing, does not lean on what
 # happens to be open, and keeps nothing between runs.
@@ -193,11 +193,12 @@ def rehearse(task: str, script) -> dict:
 
 # ---------------------------------------------------------------- this PC
 def find_backup(start: dict, edits: list[str], named: str = "") -> str:
-    """The newest dated zip in _archive (or the one named) that holds every file to be edited in its starting state."""
-    folder = Path(ws.LOCAL_CAD) / BACKUPS
-    zips = [Path(named)] if named else sorted(folder.glob("*.zip"), key=lambda p: p.stat().st_mtime, reverse=True)
+    """The newest dated zip in _backups or _archive (or the one named) that holds every file to be edited in its starting state."""
+    folders = [Path(ws.LOCAL_CAD) / b for b in BACKUPS]
+    zips = [Path(named)] if named else sorted((z for d in folders for z in d.glob("*.zip")),
+                                              key=lambda p: p.stat().st_mtime, reverse=True)
     for z in zips:
-        if z.resolve().parent != folder.resolve() or not re.search(r"20\d\d-\d\d-\d\d", z.name) or not z.is_file():
+        if z.resolve().parent not in [d.resolve() for d in folders] or not re.search(r"20\d\d-\d\d-\d\d", z.name) or not z.is_file():
             continue
         try:
             with zipfile.ZipFile(z) as f:
@@ -233,7 +234,7 @@ def refusals(task: str, script, script_sha: str, edits: list[str], files: list[s
                 why.append(f"{r}: his file is not the one rehearsed on (SHA-256 differs): rehearse again")
     z = find_backup(start, edits, backup) if set(edits) <= set(start) else ""
     if not z:
-        why.append(f"no zip with a date in its name in {BACKUPS} holds the files to edit in their starting state")
+        why.append(f"no zip with a date in its name in {' or '.join(BACKUPS)} holds the files to edit in their starting state")
     try:
         old = json.loads(beside(script, "replay").read_text(encoding="utf-8")).get("state")
     except (OSError, ValueError):
