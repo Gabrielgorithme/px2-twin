@@ -116,6 +116,9 @@ def test_accuracy_tag(tmp_path, twin_server):
     print("VIEW-BLACK acc:", json.dumps(r))
     assert r["base"]["marks"] == 0 and r["restored"]["marks"] == 0, r  # the check's own marks (main's real tags apart)
     assert r["base"]["real_ok"] and r["tagged"]["real_ok"] and r["restored"]["real_ok"], r  # real marks carry real notes
+    lt = r["light"]  # DMESH-LITE-PEAK: marked on the light level, only the field's own tag in full detail
+    assert "NutV2#1" in lt, lt
+    assert all(x["level"] == "lite" and x["mark"] == x["light"] and x["full"] == x["own"] for x in lt.values()), lt
     assert r["tagged"]["real_marks"] == r["base"]["real_marks"] == r["restored"]["real_marks"], r
     assert r["restored"]["elements"] == r["base"]["elements"], r  # a field without "accuracy" adds no element
     t = r["tagged"]

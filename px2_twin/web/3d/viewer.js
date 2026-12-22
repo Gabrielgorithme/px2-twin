@@ -795,6 +795,7 @@ function panelSig(i) {
     S.feStressOn && !!fe?.hasFields() ? 1 : 0,
     fe?.caseOverride || "auto",
     fe?.scaleMode || "live",
+    S.feStressOn ? fe?.detailLevel?.() : null, // DMESH-LITE-PEAK: the light level has its own ≈ marks
     S._answerGen || 0,
     S._feReadyGen || 0,
     feStaleSig(),
@@ -901,6 +902,7 @@ function legendSig(i) {
     S.feStressOn && !!fe?.hasFields() ? 1 : 0,
     fe?.caseOverride || "auto",
     fe?.scaleMode || "live",
+    S.feStressOn ? fe?.detailLevel?.() : null, // DMESH-LITE-PEAK: the light level has its own ≈ marks
     S._answerGen || 0,
     S._feReadyGen || 0,
     feStaleSig(),

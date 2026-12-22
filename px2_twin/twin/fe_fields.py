@@ -24,6 +24,7 @@ import numpy as np
 from px2_twin.core.paths import DATA_DIR, WEB_DIR
 from px2_twin.twin.defaults import DEFAULT_BUILD
 from px2_twin.twin.effort_timeline import point_loads, sample_loads
+from px2_twin.twin.fe_light import light_accuracy
 from px2_twin.twin.fe_moving import live_u, live_u_peaks, load_moving_encoded
 from px2_twin.twin.plate_loads import DERIVED as DERIVED_SCALARS, derived_scalar
 
@@ -329,6 +330,9 @@ def discover_fe_fields(
                                 "not_converged": meta.get("dmesh_not_converged") or [],
                                 "urls": dm_urls,
                             }
+                            light = light_accuracy(meta, acc)
+                            if light:  # DMESH-LITE-PEAK: the quiet marker while the light (phone) level is drawn
+                                summary["light_accuracy"] = light
                 if isinstance(meta.get("scaling"), dict) and meta["scaling"].get("mode") == "moving":
                     mv_files = meta["scaling"].get("files") or {}
                     mv_urls: dict[str, str] = {}

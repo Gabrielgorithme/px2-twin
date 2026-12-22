@@ -4,7 +4,7 @@
 PY=C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe
 D=$(dirname "$0"); MS="$1"; S=/c/PX2work/run2_state
 ( $PY -I "$D/run_watch.py" --milestone "$MS" 2>&1 \
-    | grep --line-buffered -v -E " (STATE|IDLE_WORKER|SW_CRASH|SW_OK|DASHBOARD_DOWN|WINDER_AWAY)( |$)" \
+    | grep --line-buffered -v -E " (STATE|IDLE_WORKER|SW_CRASH|SW_OK|WINDER_AWAY)( |$)" \
     | sed -u 's/^/RUN /' ) &
 ( L=$S/$(grep -o '"log": *"[^"]*"' $S/live.json 2>/dev/null | sed 's/.*"\([^"]*\)"$/\1/'); [ -f "$L" ] || L=$S/run3.log
   n=$(tr -d '\0' < $L | wc -l)

@@ -901,5 +901,10 @@
   "mesh_set": "px2_2026-12-14",
   "source": "git c3d7971e:data/fe_fields/NutV2/L2_latched_600N_mu030_D2.json",
   "why": "export_all's mapping of this study onto this mesh set, kept for the builds drawn on it (TWIN-FE-PICK; LIMB-TWIN decision 15 moved the main export to p2_sized's set)"
+ },
+ "light_level": {
+  "governing_vm_MPa": 462.83,
+  "light_vm_MPa": 457.25,
+  "reads_low_pct": 1.21
  }
 }
