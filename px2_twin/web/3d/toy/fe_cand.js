@@ -5,12 +5,12 @@
 //      170 ms in one postMessage, measured 12-22) is made and sent COPY_BYTES at a time (PLAY-FIRST-PULL-SMOOTH);
 //   2. a worker that fails (its file, an error it answers) is started once more; one with no answer in WORKER_WAIT_MS is
 //      given up;
-//   3. where no worker works, the same steps run here in slices of SLICE_MS, SLICE_GAP_MS apart (as does the decoding of
+//   3. where no worker works, the same steps run here in slices of SLICE_MS, one per frame (as does the decoding of
 //      the candidates a worker answers).
 // Until a record's candidates are there Play shows its peak as being prepared (mode.js peakMv, liveFe). All three run the
 // same code on the same data: the same candidates, bit for bit (test_toy_loads.py). No DOM, no three.js.
 import { mvCandidateSteps, mvCandidatesSetSteps, mvSource } from "./fe_live.js";
-import { slices } from "../slices.js";
+import { afterFrame, slices } from "../slices.js";
 
 export const WORKER_WAIT_MS = 60000; // a record takes 3 to 4 s in the worker on a quiet PC; 15 times that on a busy one
 export const WORKER_TRIES = 2;
@@ -94,9 +94,9 @@ export class CandidateBuilder {
       let r;
       do r = steps.next(); while (!r.done && performance.now() < end);
       if (r.done) done(r.value);
-      else this.timer = setTimeout(slice, SLICE_GAP_MS);
+      else afterFrame(slice);
     };
-    this.timer = setTimeout(slice, SLICE_GAP_MS);
+    afterFrame(slice);
   }
 
   _newWorker() {

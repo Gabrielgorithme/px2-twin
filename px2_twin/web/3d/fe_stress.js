@@ -12,6 +12,7 @@ import { tipsifySteps } from "./tri_order.js"; // the same, in slices
 // TWIN-GAB5: a field that cannot follow the cycle's load says so plainly in the panel
 const FIXED_LOAD_NOTE = " · the colour is for this one fixed load: it does not follow the cycle";
 import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMovingSteps, movingTexels, mvU, setPins, uploadMovingSteps } from "./fe_moving.js";
+import { loadBytes } from "./load_bytes.js";
 import { runSteps, slices } from "./slices.js"; // PLAY-FIRST-PULL-SMOOTH: loading work, a few ms per frame
 export { FE_MV_PINS } from "./fe_moving.js";
 
@@ -180,13 +181,13 @@ export const FE_HELD_DIM = 0.7; // the fade of held (support) vertices when the 
 // PERF-FE3 (Gabriel 12-12, option b): FE-coloured parts skip their hidden back faces when their mesh is closed and
 // outward-wound (feClosed). Set false to draw every FE part double-sided again (the pre-PERF-FE3 picture).
 export const FE_CULL_BACK = true;
-// PLAY-FIRST-PULL-SMOOTH: the bodies of these requests (null: none), one after the other, into `out`, as they arrive and
+// PLAY-FIRST-PULL-SMOOTH: the bodies of these requests, one after the other, into `out`, as they arrive and
 // READ_SLICE bytes per frame at most: response.arrayBuffer() puts a 45 MB body together in one go on the page's thread
 // (20 to 30 ms, measured 12-22). Returns the bytes received (what does not fit in `out` is dropped), 0 when one failed.
 const READ_SLICE = 2 << 20;
 async function readInto(out, requests) {
   let at = 0, since = 0;
-  const rs = await Promise.all(requests.filter(Boolean));
+  const rs = await Promise.all(requests);
   if (rs.some((r) => !r.ok)) return 0;
   for (const r of rs) {
     const rd = r.body.getReader();
@@ -961,6 +962,13 @@ export class FEStressView {
     return list[0];
   }
 
+  // one file's bytes, null when the request failed; in Play a worker downloads it (load_bytes.js)
+  _file(url, opts) {
+    const own = () => fetch(url, opts).then((r) => (r.ok ? r.arrayBuffer() : null));
+    if (!this.live) return own();
+    return loadBytes([{ url, headers: opts?.headers }], null, null, () => own().then((b) => ({ buffer: b, bytes: b?.byteLength || 0 }))).then((r) => r.buffer);
+  }
+
   ensureDmeshGeometry(part, dm, level) {
     const key = `${part}|${dm.key}|${level}`;
     if (this.dmeshGeoms.has(key)) return Promise.resolve(this.dmeshGeoms.get(key));
@@ -971,8 +979,8 @@ export class FEStressView {
     const isU32 = (level === "lite" ? dm.index_dtype_lite : dm.index_dtype_full) === "u32";
     const posOpts = level === "lite" ? { headers: { Range: `bytes=0-${12 * nVerts - 1}` } } : undefined;
     const p = Promise.all([
-      fetch(dm.urls.pos, posOpts).then((r) => (r.ok ? r.arrayBuffer() : null)),
-      fetch(idxUrl).then((r) => (r.ok ? r.arrayBuffer() : null)),
+      this._file(dm.urls.pos, posOpts),
+      this._file(idxUrl),
     ])
       .then(async ([posBuf, idxBuf]) => {
         if (!posBuf || !idxBuf) return null;
@@ -1061,7 +1069,7 @@ export class FEStressView {
       const pr = Promise.all([
         this.ensureDmeshGeometry(summary.part, dm, lvl),
         fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
-        fetch(dm.urls.u, uOpts).then((r) => (r.ok ? r.arrayBuffer() : null)),
+        this._file(dm.urls.u, uOpts),
       ])
         .then(async ([geomRec, meta, uBuf]) => {
           if (!geomRec || !meta || !uBuf || uBuf.byteLength < nVerts * 2) return null;
@@ -1105,7 +1113,7 @@ export class FEStressView {
     if (priority) this.priorityLoading.add(summary.id);
     const pr = Promise.all([
       fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
-      fetch(summary.urls.u).then((r) => (r.ok ? r.arrayBuffer() : null)),
+      this._file(summary.urls.u),
     ])
       .then(async ([meta, buf]) => {
         if (!meta || !buf) return null;
@@ -1161,18 +1169,22 @@ export class FEStressView {
     const key = `${mvSetKey(urls)}|${lvl}`;
     if (this.mvCache.has(key)) return this.mvCache.get(key);
     const cB = 8 * 2 * ax.n_coarse * n, fB = 8 * 2 * ax.window * rows, rB = 4 * n;
-    const get = (u, len) => (len <= 0 ? null : fetch(u, lvl === "lite" ? { headers: { Range: `bytes=0-${len - 1}` } } : undefined));
+    const opts = (len) => (lvl === "lite" ? { headers: { Range: `bytes=0-${len - 1}` } } : undefined);
     // FE-MOVE2: a fine texture over 45 MB comes as two files (rows split once; the lite prefix lies in the first,
     // checked at export), so full detail reads both and joins them; lite reads its Range prefix of the first.
     // LIMB-TWIN: a coarse texture over 45 MB likewise comes as coarse + coarse2 (split on a vertex; lite prefix in the first).
-    // The bodies are read straight into the texture's own data (readInto).
+    // The bodies go straight into the texture's own data (load_bytes_worker.js in Play, else readInto).
     const read = async (u1, u2, len, texels) => {
-      const data = new Uint16Array(movingTexels(texels));
-      const bytes = await readInto(new Uint8Array(data.buffer, 0, len), [get(u1, len), u2 && lvl !== "lite" ? get(u2, len) : null]);
-      return bytes >= len ? { data, bytes } : null;
+      const size = movingTexels(texels) * 2, us = len <= 0 ? [] : u2 && lvl !== "lite" ? [u1, u2] : [u1];
+      const own = async () => {
+        const buffer = new ArrayBuffer(size);
+        return { buffer, bytes: await readInto(new Uint8Array(buffer, 0, len), us.map((u) => fetch(u, opts(len)))) };
+      };
+      const { buffer, bytes } = await (this.live && us.length ? loadBytes(us.map((url) => ({ url, headers: opts(len)?.headers })), size, len, own) : own());
+      return buffer && bytes >= len ? { data: new Uint16Array(buffer), bytes } : null;
     };
     const p = Promise.all([read(urls.coarse, urls.coarse2, cB, n * 2 * ax.n_coarse), read(urls.fine, urls.fine2, fB, Math.max(1, rows) * 2 * ax.window),
-      get(urls.row, rB).then((r) => (r.ok ? r.arrayBuffer() : null))])
+      this._file(urls.row, opts(rB))])
       .then(([c, f, r]) => {
         if (!c || !f || !r || r.byteLength < rB) return null;
         return slices.run(buildMovingSteps({ meta: { ...ax, n_vertices: n, n_rows: rows }, coarse: c.data, fine: f.data, row: new Float32Array(r, 0, n), invAllow,
@@ -1196,7 +1208,7 @@ export class FEStressView {
     if (this.basisCache.has(key)) return this.basisCache.get(key);
     const len = 12 * nVerts;
     const opts = lvl === "lite" ? { headers: { Range: `bytes=0-${len - 1}` } } : undefined;
-    const p = Promise.all(urls.map((u) => fetch(u, opts).then((r) => (r.ok ? r.arrayBuffer() : null))))
+    const p = Promise.all(urls.map((u) => this._file(u, opts)))
       .then((bufs) => {
         if (bufs.some((b) => !b || b.byteLength < len)) return null;
         const raws = bufs.map((b) => new Uint16Array(b, 0, 6 * nVerts));

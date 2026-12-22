@@ -14,6 +14,18 @@ export const runSteps = (steps) => {
   return r.value;
 };
 
+// go() once, after the next frame's own work; a page that draws no frames (covered, hidden) goes on by the timer
+export function afterFrame(go) {
+  let raf = 0, timer = 0;
+  const run = () => {
+    clearTimeout(timer);
+    if (raf) cancelAnimationFrame(raf);
+    go();
+  };
+  if (typeof requestAnimationFrame === "function") raf = requestAnimationFrame(() => { raf = 0; clearTimeout(timer); timer = setTimeout(run, 0); });
+  timer = setTimeout(run, 100);
+}
+
 export class SliceQueue {
   constructor({ sliceMs = SLICE_MS } = {}) {
     this.sliceMs = sliceMs;
@@ -47,20 +59,14 @@ export class SliceQueue {
   _book() {
     if (this.booked || !this.jobs.length) return;
     this.booked = true;
-    let raf = 0, timer = 0;
-    const go = () => {
-      clearTimeout(timer);
-      if (raf) cancelAnimationFrame(raf);
+    afterFrame(() => {
       this.booked = false;
       const full = this.frameMs > FULL_MS && this.held < HOLD;
       this.frameMs = 0;
       this.held = full ? this.held + 1 : 0;
       if (!full) this._slice();
       this._book();
-    };
-    // after the frame's own work; a page that draws no frames (covered, hidden) goes on by the timer
-    if (typeof requestAnimationFrame === "function") raf = requestAnimationFrame(() => { raf = 0; clearTimeout(timer); timer = setTimeout(go, 0); });
-    timer = setTimeout(go, 100);
+    });
   }
 
   _slice() {
