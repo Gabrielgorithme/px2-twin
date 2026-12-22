@@ -1,0 +1,107 @@
+{
+ "task": "TRIG-STOP-TRIM",
+ "date": "2026-12-22",
+ "label": "measured from CAD (SolidWorks API): both halves read back from disk after the save, then PX2 opened read-only and closed without saving",
+ "approval": "Gabriel 2026-12-21 21:10 (G1, px2-asker): 'Yes, trim both halves'; the 1.46 mm wall accepted by the coordinator (a guideline, 0_rules_and_sources.md)",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-21_TRIG-SELFHOLD_run2_round2.zip",
+  "zip_sha256": "9cd561ad01d99a19b760f8f42bb660c6c331ac54454e643cbaacdbc46eeb71fc"
+ },
+ "inventory": {
+  "files": 230,
+  "identical": 228,
+  "changed": {
+   "Components/TriggerLeft.SLDPRT": [
+    "5c3d7d5da92efa46",
+    "938ab52d002c717d",
+    [
+     536435,
+     552047
+    ]
+   ],
+   "Components/TriggerRight.SLDPRT": [
+    "db2387165e2078f6",
+    "c3b385812257cd41",
+    [
+     401814,
+     401249
+    ]
+   ]
+  },
+  "missing": []
+ },
+ "step": {
+  "STEP/TriggerLeft.step": {
+   "before_sha256": "d08445919a3d1696",
+   "after_sha256": "4a6ffb157cf80f78",
+   "old_kept": "_archive/STEP_2026-12-22_TRIG-STOP-TRIM/TriggerLeft.step"
+  },
+  "STEP/TriggerRight.step": {
+   "before_sha256": "c4fc674c5a099b41",
+   "after_sha256": "f8fadf90d0d50014",
+   "old_kept": "_archive/STEP_2026-12-22_TRIG-STOP-TRIM/TriggerRight.step"
+  }
+ },
+ "unchanged_sha256": {
+  "NutV2": "9614f194cbad90b3",
+  "Sear": "adea466f7b8d51fc",
+  "TriggerReleaseBlock": "267a52c5aa853002",
+  "A. Slider": "bdefac7451b4e8c3",
+  "PX2.SLDASM": "19747efdf4e53dab"
+ },
+ "SlotSketch_mm": {
+  "D4 over-travel end": [
+   1.15062,
+   1.24
+  ],
+  "D1, D2, D3 (outer, inner radius; rest end)": [
+   9.327809,
+   4.927809,
+   0.363628
+  ],
+  "configurations": [
+   "Default",
+   "RightBlank"
+  ]
+ },
+ "TriggerLeft": {
+  "volume_mm3": [
+   3399.314,
+   3396.958
+  ],
+  "mass_g": [
+   9.552,
+   9.545
+  ]
+ },
+ "TriggerRight": {
+  "volume_mm3": [
+   3286.654,
+   3284.298
+  ],
+  "mass_g": [
+   9.235,
+   9.229
+  ]
+ },
+ "rebuild_errors": 0,
+ "underdefined_sketches": 0,
+ "inventory_diff": "clean on both",
+ "flat_mill_check": "0 FAIL, the same 5 WARN per half as TRIG-STOCK",
+ "stop_deg_from_rest": [
+  20.677,
+  21.749
+ ],
+ "rest_deg": [
+  -0.005,
+  -0.005
+ ],
+ "wall_mm": [
+  1.5,
+  1.464
+ ],
+ "PX2_Load": {
+  "whats_wrong": [],
+  "halves": "fully constrained, same place"
+ }
+}

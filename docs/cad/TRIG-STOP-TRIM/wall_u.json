@@ -1,0 +1,86 @@
+{
+ "before_h0.15": {
+  "stop_deg": 20.677,
+  "wall_mm": 1.5,
+  "bolt_arm_mm": 7.204,
+  "bolt_N_both": 669.7,
+  "bolt_N_half": 334.8,
+  "finger_back_N_both": 154.2,
+  "nodes": 21050,
+  "h_mm": 0.15,
+  "loaded_nodes": 79,
+  "finger_nodes": 26,
+  "pin_nodes": 60,
+  "finger_at_B": [
+   -216.68,
+   -25.85
+  ],
+  "wall_vm_MPa": 5.6,
+  "wall_at_B": [
+   -225.02,
+   7.14
+  ],
+  "wall_ends_B": [
+   [
+    -225.21,
+    5.8
+   ],
+   [
+    -226.71,
+    5.77
+   ]
+  ],
+  "window_edge_vm_MPa": 46.6,
+  "window_edge_at_B": [
+   -222.44,
+   1.84
+  ],
+  "max_within_6mm_MPa": 46.6,
+  "max_at_B": [
+   -222.44,
+   1.84
+  ]
+ },
+ "edited_h0.15": {
+  "stop_deg": 21.749,
+  "wall_mm": 1.464,
+  "bolt_arm_mm": 7.204,
+  "bolt_N_both": 669.7,
+  "bolt_N_half": 334.8,
+  "finger_back_N_both": 154.4,
+  "nodes": 20953,
+  "h_mm": 0.15,
+  "loaded_nodes": 66,
+  "finger_nodes": 26,
+  "pin_nodes": 60,
+  "finger_at_B": [
+   -216.68,
+   -25.85
+  ],
+  "wall_vm_MPa": 33.9,
+  "wall_at_B": [
+   -223.85,
+   2.05
+  ],
+  "wall_ends_B": [
+   [
+    -224.59,
+    2.79
+   ],
+   [
+    -225.84,
+    2.02
+   ]
+  ],
+  "window_edge_vm_MPa": 46.7,
+  "window_edge_at_B": [
+   -222.15,
+   1.76
+  ],
+  "max_within_6mm_MPa": 46.7,
+  "max_at_B": [
+   -222.15,
+   1.76
+  ]
+ }
+}

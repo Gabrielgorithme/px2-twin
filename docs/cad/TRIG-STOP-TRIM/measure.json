@@ -1,0 +1,397 @@
+{
+ "label": "simulated (rigid), geometry measured on SolidWorks STEP meshes; angles deg, twin frame; swing: part -> [least gap mm, trigger deg, y mm]",
+ "before": {
+  "TriggerLeft": {
+   "volume_mm3": 3399.323,
+   "watertight": false,
+   "export_volume_mm3": 3400.906,
+   "bounds_off_export_mm": 0.0112,
+   "window_mm2": 24.9125,
+   "stop_deg": 20.677,
+   "rest_deg": -0.005,
+   "spread_deg": 0.0,
+   "wall_min_mm": 1.5
+  },
+  "TriggerRight": {
+   "volume_mm3": 3286.659,
+   "watertight": false,
+   "export_volume_mm3": 3289.225,
+   "bounds_off_export_mm": 0.0112,
+   "window_mm2": 24.9125,
+   "stop_deg": 20.677,
+   "rest_deg": -0.005,
+   "spread_deg": 0.0,
+   "wall_min_mm": 1.5
+  },
+  "margin_deg": 0.857,
+  "margin_over_worst_deg": -0.203,
+  "swing": {
+   "TriggerPivotPin#3": [
+    0.0,
+    0.25,
+    -5.1
+   ],
+   "SafetyStopBolt#1": [
+    0.001,
+    20.67,
+    -5.1
+   ],
+   "SafetyBolt#1": [
+    0.256,
+    0.25,
+    -5.1
+   ],
+   "SearNeedle#8": [
+    1.585,
+    20.67,
+    2.7
+   ],
+   "3x33 Dowel#2": [
+    1.626,
+    20.67,
+    -5.1
+   ],
+   "SearNeedle#9": [
+    1.723,
+    20.67,
+    -2.7
+   ],
+   "SearSpringSpacerB#1": [
+    1.751,
+    0.25,
+    5.1
+   ],
+   "SearSpringSpacerA#1": [
+    1.763,
+    0.25,
+    -5.1
+   ],
+   "SearNeedle#3": [
+    1.854,
+    0.25,
+    2.7
+   ],
+   "SearNeedle#2": [
+    1.862,
+    0.25,
+    -2.7
+   ],
+   "SearNeedle#1": [
+    2.043,
+    0.25,
+    2.7
+   ],
+   "SearNeedle#4": [
+    2.109,
+    0.25,
+    -2.7
+   ],
+   "Tensioner#1": [
+    2.151,
+    20.67,
+    5.1
+   ],
+   "StopPin2x24#1": [
+    2.201,
+    0.25,
+    -5.1
+   ],
+   "SearNeedle#7": [
+    2.413,
+    20.67,
+    -2.7
+   ],
+   "SearNeedle#5": [
+    2.554,
+    0.25,
+    -2.7
+   ],
+   "StopDowel3x24#2": [
+    2.751,
+    0.25,
+    -5.1
+   ],
+   "BackerFlatHSS2x4#1": [
+    3.077,
+    0.25,
+    -5.1
+   ],
+   "SearNeedle#6": [
+    3.43,
+    20.67,
+    2.7
+   ],
+   "M4x30#6": [
+    4.059,
+    20.67,
+    5.1
+   ]
+  }
+ },
+ "edited": {
+  "TriggerLeft": {
+   "volume_mm3": 3396.967,
+   "watertight": false,
+   "export_volume_mm3": 3400.906,
+   "bounds_off_export_mm": 0.0112,
+   "window_mm2": 25.4989,
+   "stop_deg": 21.749,
+   "rest_deg": -0.005,
+   "spread_deg": 0.0,
+   "wall_min_mm": 1.464
+  },
+  "TriggerRight": {
+   "volume_mm3": 3284.303,
+   "watertight": false,
+   "export_volume_mm3": 3289.225,
+   "bounds_off_export_mm": 0.0112,
+   "window_mm2": 25.4989,
+   "stop_deg": 21.749,
+   "rest_deg": -0.005,
+   "spread_deg": 0.0,
+   "wall_min_mm": 1.464
+  },
+  "margin_deg": 1.929,
+  "margin_over_worst_deg": 0.869,
+  "swing": {
+   "TriggerPivotPin#3": [
+    0.0,
+    0.25,
+    -5.1
+   ],
+   "SafetyStopBolt#1": [
+    0.001,
+    21.74,
+    -5.1
+   ],
+   "SafetyBolt#1": [
+    0.256,
+    0.25,
+    -5.1
+   ],
+   "3x33 Dowel#2": [
+    1.426,
+    21.74,
+    -5.1
+   ],
+   "SearNeedle#8": [
+    1.501,
+    21.74,
+    -2.7
+   ],
+   "SearNeedle#9": [
+    1.555,
+    21.74,
+    2.7
+   ],
+   "SearSpringSpacerB#1": [
+    1.751,
+    0.25,
+    5.1
+   ],
+   "SearSpringSpacerA#1": [
+    1.763,
+    0.25,
+    -5.1
+   ],
+   "SearNeedle#3": [
+    1.854,
+    0.25,
+    2.7
+   ],
+   "SearNeedle#2": [
+    1.862,
+    0.25,
+    -2.7
+   ],
+   "SearNeedle#1": [
+    2.043,
+    0.25,
+    2.7
+   ],
+   "Tensioner#1": [
+    2.066,
+    21.74,
+    -5.1
+   ],
+   "SearNeedle#4": [
+    2.109,
+    0.25,
+    -2.7
+   ],
+   "StopPin2x24#1": [
+    2.201,
+    0.25,
+    -5.1
+   ],
+   "SearNeedle#7": [
+    2.376,
+    21.74,
+    2.7
+   ],
+   "SearNeedle#5": [
+    2.554,
+    0.25,
+    -2.7
+   ],
+   "StopDowel3x24#2": [
+    2.751,
+    0.25,
+    -5.1
+   ],
+   "BackerFlatHSS2x4#1": [
+    3.077,
+    0.25,
+    -5.1
+   ],
+   "SearNeedle#6": [
+    3.377,
+    21.74,
+    -2.7
+   ],
+   "M4x30#6": [
+    3.969,
+    21.74,
+    -5.1
+   ],
+   "M3x8 Countersunk#5": [
+    4.944,
+    21.74,
+    0.3
+   ]
+  }
+ },
+ "saved": {
+  "TriggerLeft": {
+   "volume_mm3": 3396.967,
+   "watertight": false,
+   "export_volume_mm3": 3400.906,
+   "bounds_off_export_mm": 0.0112,
+   "window_mm2": 25.4989,
+   "stop_deg": 21.749,
+   "rest_deg": -0.005,
+   "spread_deg": 0.0,
+   "wall_min_mm": 1.464
+  },
+  "TriggerRight": {
+   "volume_mm3": 3284.303,
+   "watertight": false,
+   "export_volume_mm3": 3289.225,
+   "bounds_off_export_mm": 0.0112,
+   "window_mm2": 25.4989,
+   "stop_deg": 21.749,
+   "rest_deg": -0.005,
+   "spread_deg": 0.0,
+   "wall_min_mm": 1.464
+  },
+  "margin_deg": 1.929,
+  "margin_over_worst_deg": 0.869,
+  "swing": {
+   "TriggerPivotPin#3": [
+    0.0,
+    0.25,
+    -5.1
+   ],
+   "SafetyStopBolt#1": [
+    0.001,
+    21.74,
+    -5.1
+   ],
+   "SafetyBolt#1": [
+    0.256,
+    0.25,
+    -5.1
+   ],
+   "3x33 Dowel#2": [
+    1.426,
+    21.74,
+    -5.1
+   ],
+   "SearNeedle#8": [
+    1.501,
+    21.74,
+    -2.7
+   ],
+   "SearNeedle#9": [
+    1.555,
+    21.74,
+    2.7
+   ],
+   "SearSpringSpacerB#1": [
+    1.751,
+    0.25,
+    5.1
+   ],
+   "SearSpringSpacerA#1": [
+    1.763,
+    0.25,
+    -5.1
+   ],
+   "SearNeedle#3": [
+    1.854,
+    0.25,
+    2.7
+   ],
+   "SearNeedle#2": [
+    1.862,
+    0.25,
+    -2.7
+   ],
+   "SearNeedle#1": [
+    2.043,
+    0.25,
+    2.7
+   ],
+   "Tensioner#1": [
+    2.066,
+    21.74,
+    -5.1
+   ],
+   "SearNeedle#4": [
+    2.109,
+    0.25,
+    -2.7
+   ],
+   "StopPin2x24#1": [
+    2.201,
+    0.25,
+    -5.1
+   ],
+   "SearNeedle#7": [
+    2.376,
+    21.74,
+    2.7
+   ],
+   "SearNeedle#5": [
+    2.554,
+    0.25,
+    -2.7
+   ],
+   "StopDowel3x24#2": [
+    2.751,
+    0.25,
+    -5.1
+   ],
+   "BackerFlatHSS2x4#1": [
+    3.077,
+    0.25,
+    -5.1
+   ],
+   "SearNeedle#6": [
+    3.377,
+    21.74,
+    -2.7
+   ],
+   "M4x30#6": [
+    3.969,
+    21.74,
+    -5.1
+   ],
+   "M3x8 Countersunk#5": [
+    4.944,
+    21.74,
+    0.3
+   ]
+  }
+ }
+}
