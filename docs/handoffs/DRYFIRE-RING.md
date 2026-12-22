@@ -44,5 +44,10 @@ Other stiffnesses, p2_sized, all settled: EA 75 / 158.9 / 270.2 / 300 / 1200 kN 
   - `test_toy_shot.py`: the dry loop's frame cap 3000 -> 9000 (76 s instead of 3 s); its assertions stay, one added (settled, far past the first stop).
   - New: `test_dry_fire_runs_past_brace_until_it_settles` (fails on the old code: `left_tables` at 6.84 ms) and three tests in `test_ringdown.py`.
 
+## Tests, as they stand
+Passed: `test_ringdown.py` (its six earlier tests), `test_past_brace.py`, `test_line_endings.py`, `tests/test_twin_ring.py` (8 of 8, before the last text edits).
+Not passed yet: `test_toy_shot.py` stopped in its setup, not on an assertion: a source file saved while its server ran changed the build key. The pytest budget was then spent, so these have not run in their final form: `test_toy_shot.py`, `test_shot.py`, `test_toy_shot_pack.py`, and `test_ringdown.py::test_dry_fire_settles_closes_energy_and_half_step_agrees` (its first version failed on the frozen build's settle time and was rewritten to compare the motion).
+Checked by script instead: that test's quantities (1.84 mm over 100 ms against its 3 mm; both steps settle), and Play's replay and drawing code in headless Edge against the timeline's samples (the numbers above). The whole Play page has not been driven.
+
 ## Next steps
-None for this task.
+For another task: the BoltGuide's front cradle was shaped on the string never passing x -25.6 mm in a dry fire (`sims/bolt/guide_g.py`, zone B); on the rebound it does, at about 91 m/s.
