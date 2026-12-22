@@ -1,0 +1,44 @@
+{
+ "label": "simulated (CalculiX, linear per kN); loads simulated; support and knob load model assumed",
+ "corner_MPa_per_kN": 114.3,
+ "wing_MPa_per_kN": 110.5,
+ "old_corner_MPa_per_kN": 134.5,
+ "rows": [
+  {
+   "load": "shot 190 gr",
+   "Ts_N": 1348.7,
+   "allowable_MPa": 338.0,
+   "old_corner_u": 0.537,
+   "corner_MPa": 154,
+   "corner_u": 0.456,
+   "wing_u": 0.441
+  },
+  {
+   "load": "dry fire EA 222.5",
+   "Ts_N": 3005.0,
+   "allowable_MPa": 460.0,
+   "old_corner_u": 0.879,
+   "corner_MPa": 343,
+   "corner_u": 0.747,
+   "wing_u": 0.722
+  },
+  {
+   "load": "dry fire EA 272",
+   "Ts_N": 3245.0,
+   "allowable_MPa": 460.0,
+   "old_corner_u": 0.949,
+   "corner_MPa": 371,
+   "corner_u": 0.806,
+   "wing_u": 0.78
+  },
+  {
+   "load": "dry fire EA 313",
+   "Ts_N": 3481.0,
+   "allowable_MPa": 460.0,
+   "old_corner_u": 1.018,
+   "corner_MPa": 398,
+   "corner_u": 0.865,
+   "wing_u": 0.836
+  }
+ ]
+}
