@@ -37,9 +37,21 @@ REQUEST = ".github/gh_tests_request.json"
 SHA_RE = re.compile(r"[0-9a-f]{40}")
 FILE_RE = re.compile(r"(?:px2_twin|tests|tools)/(?:\w+/)*test_\w+\.py", re.ASCII)
 NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-SETUP_S = 170.0         # measured 12-22: from the push to the first test on a machine
+SETUP_S = 100.0         # measured 12-22: from the push to the first test on a machine
 # Files that cannot give the full answer there (measured 12-22): why. They stay on the PC.
-NOT_THERE: dict[str, str] = {}
+_FE, _OLD = "needs this PC's FE result cache", "has tests that skip on every machine: not a full answer"
+_LAST = "compares a build with one from the saved twin cache to the last digit; that one came from another processor"
+NOT_THERE = {
+    "tools/fe/test_fe.py": "needs CalculiX", "tests/test_validation.py": "needs the whole git history",
+    "px2_twin/web/3d/test_twin11.py": "needs the main branch beside the checkout",
+    "px2_twin/web/3d/test_viewer3d.py": "needs PX2.STEP from the CAD folder",
+    "px2_twin/web/3d/checks/test_browser_lock.py": "file locking of the machine's temp folder",
+    **{f"tests/test_fe_{n}.py": _FE for n in ("dmesh", "export", "handle", "limb", "bow", "cock", "move", "superposition")},
+    "px2_twin/web/3d/test_fe_tex.py": _FE,
+    **{f: _OLD for f in ("tests/test_cycle_contract.py", "px2_twin/twin/test_twinchk.py", "px2_twin/sims/slider_beam/test_per_slider.py",
+                         "px2_twin/sims/latch_contact/test_trig03_rework4.py", "px2_twin/twin/test_build.py")},
+    **{f: _LAST for f in ("tests/test_twin_api.py", "px2_twin/sims/toy_dynamics/test_lever_model.py")},
+}
 TWIN = ("px2_twin/web/", "px2_twin/twin/", "tests/test_twin_")      # files that ask for a whole twin build
 MAX_JOBS, MAX_FILES = 14, 200         # with the warm-up 15 machines
 WARM = ("from px2_twin.twin.service import TwinService\nimport sys, time\ns = TwinService()\n"
