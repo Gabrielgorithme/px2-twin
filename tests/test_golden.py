@@ -35,9 +35,11 @@ def test_end_to_end_golden_presets():
     #   148.07 deg at the rear stop, past the 135 deg where the lever plates meet the handles in the CAD.
     # - rear_pin_bending_stiff / _loose (TRIG-22, run2/DESIGN_LOCK.md section 5): the Ø3 rear carriage pin bends
     #   644 / 1367 MPa (simulated) against the 500 MPa pin limit under the midarm pull to the rear stop.
+    # - latch_trigger_pull_min (PULL-CHECK-ALIGN, new row; Gabriel 12-21, 10 N hard minimum at 331 N, mu 0.05): the
+    #   Run 1 placeholder springs (30 / 15 N mm) give 2.3 N (simulated); the current build reads 10.3 N.
     fails_f = {c.id for c in res_f.checks if c.status == "FAIL"}
     assert fails_f == {"latch_corner_contact", "latch_hold_angle", "lever_rear_stop_angle",
-                       "rear_pin_bending_stiff", "rear_pin_bending_loose"}, fails_f
+                       "rear_pin_bending_stiff", "rear_pin_bending_loose", "latch_trigger_pull_min"}, fails_f
 
 
 def test_dag_cache_hits_and_mu_sensitivity():
