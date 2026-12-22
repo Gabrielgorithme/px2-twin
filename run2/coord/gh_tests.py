@@ -29,7 +29,6 @@ from winder_suite import read_junit, verdict  # noqa: E402
 REQUEST = ".github/gh_tests_request.json"
 SHA_RE = re.compile(r"[0-9a-f]{40}")
 FILE_RE = re.compile(r"(?:px2_twin|tests|tools)/(?:\w+/)*test_\w+\.py", re.ASCII)
-MARKER = "not nightly"
 TWIN = ("px2_twin/web/", "px2_twin/twin/", "tests/test_twin_")      # files that ask for a whole twin build
 MAX_JOBS, MAX_FILES = 14, 200         # with the warm-up 15 machines
 WARM = ("from px2_twin.twin.service import TwinService\nimport sys, time\ns = TwinService()\n"
@@ -99,6 +98,28 @@ def notice(text: str, title: str = "px2-tests") -> None:
     print(f"::notice title={title}::{text}", flush=True)
 
 
+def pack(rows: list[dict], size: int = 3900, most: int = 10) -> list[str]:
+    """The rows as at most `most` JSON texts of at most `size` characters (GitHub cuts a notice at 4096 and shows ten
+    per step), the passes first; reasons are shortened until everything fits, never a verdict."""
+    rows = sorted(rows, key=lambda r: (r["v"] != "pass", r["file"]))
+    for keep in (500, 300, 150, 60, 0):
+        out, cur = [], []
+        for r in rows:
+            row = {k: v for k, v in r.items() if k in ("file", "v", "s", "n") or v}
+            if "why" in row:
+                row["why"] = row["why"][-keep:] if keep else ""
+            if not keep:
+                row.pop("bad", None)
+            if cur and len(json.dumps(cur + [row], separators=(",", ":"))) > size:
+                out.append(cur)
+                cur = []
+            cur.append(row)
+        out += [cur] if cur else []
+        if len(out) <= most:
+            break
+    return [json.dumps(c, separators=(",", ":")) for c in out[:most]]
+
+
 def output(**kv: str) -> None:
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8", newline="\n") as fh:
         for k, v in kv.items():
@@ -142,7 +163,7 @@ def plan() -> int:
             for d in ("px2_twin", "data")]
     rows = [{"id": 0, "mode": "warm", "files": ""}] if req.get("warm", True) else []
     rows += [{"id": i + 1, "mode": "job", "files": " ".join(g)} for i, g in enumerate(groups)]
-    output(sha=sha, cache="-".join(tree), matrix=json.dumps({"include": rows}))
+    output(sha=sha, nightly="1" if req.get("nightly") is True else "", cache="-".join(tree), matrix=json.dumps({"include": rows}))
     print(f"{len(req['files'])} files of {sha[:10]} on {len(groups)} machines")
     return 0
 
@@ -163,13 +184,15 @@ def job() -> int:
         return 2
     repo, res, tmp = os.environ["PX2_CHECKOUT"], os.environ["RESULTS"], os.environ["RUNNER_TEMP"]
     os.makedirs(res, exist_ok=True)
-    limit = float(os.environ.get("FILE_LIMIT_S") or 2700)
+    limit, night = 3000.0, os.environ.get("NIGHTLY") == "1"
+    env = dict(os.environ, **({"PX2_RUN_NIGHTLY": "1"} if night else {}))
+    mark = [] if night else ["-m", "not nightly"]
     for i, f in enumerate(files):
         x, log = os.path.join(tmp, f"r{i}.xml"), os.path.join(tmp, f"r{i}.log")
         t0, late = time.time(), False
         with open(log, "w", encoding="utf-8") as fh:
-            p = subprocess.Popen([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-m", MARKER,
-                                  f"--junitxml={x}", f], cwd=repo, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+            p = subprocess.Popen([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *mark,
+                                  f"--junitxml={x}", f], cwd=repo, env=env, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
             try:
                 p.wait(limit)
             except subprocess.TimeoutExpired:
@@ -202,8 +225,8 @@ def collect() -> int:
             if n.endswith(".json"):
                 with open(os.path.join(d, n), encoding="utf-8") as fh:
                     rows.append(json.load(fh))
-    for i in range(0, len(rows), 40):       # one notice holds 64 KB, a step shows ten
-        notice(json.dumps({"rows": rows[i:i + 40]}))
+    for part in pack(rows):
+        notice(part)
     print(f"{sum(r['v'] == 'pass' for r in rows)} of {len(rows)} files passed")
     return 0
 
