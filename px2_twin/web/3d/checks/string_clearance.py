@@ -85,7 +85,7 @@ def _closest_on_triangles(p: np.ndarray, A: np.ndarray, B: np.ndarray, C: np.nda
 
 def distance_inside(tri: np.ndarray, pts: np.ndarray, reach: float) -> tuple[np.ndarray, np.ndarray]:
     """Unsigned distance of each point to the triangle soup tri (n, 3, 3) (capped at reach + 1) and whether it is
-    inside (generalised winding number > 0.5; the CAD meshes are closed solids)."""
+    inside (generalised winding number > 0.5: it needs no merged vertices and stands small gaps in a mesh)."""
     A, B, C = tri[:, 0], tri[:, 1], tri[:, 2]
     lo, hi = tri.min(1), tri.max(1)
     dist = np.full(len(pts), reach + 1.0)
@@ -100,6 +100,16 @@ def distance_inside(tri: np.ndarray, pts: np.ndarray, reach: float) -> tuple[np.
         den = la * lb * lc + (a * b).sum(1) * lc + (b * c).sum(1) * la + (c * a).sum(1) * lb
         inside[k] = abs(np.arctan2(num, den).sum() / (2 * np.pi)) > 0.5
     return dist, inside
+
+
+def closed(m) -> bool:
+    """Whether the CAD mesh is a closed solid once the exporter's split vertices are merged (positions only). Unmerged, no
+    part of an export is watertight, and the inside test was skipped for all of them: depths stopped at r (DRYFIRE-RING)."""
+    import trimesh
+
+    q = trimesh.Trimesh(m.vertices, m.faces, process=False)
+    q.merge_vertices(merge_norm=True, merge_tex=True)
+    return bool(q.is_watertight)
 
 
 def fetch(url: str) -> dict:
@@ -139,7 +149,7 @@ def main(argv=None) -> int:
         T, g = sc.graph[n]
         m = sc.geometry[g].copy()
         m.apply_transform(T)
-        meshes[n] = (np.asarray(m.triangles), m.bounds, m.is_watertight)
+        meshes[n] = (np.asarray(m.triangles), m.bounds, closed(m))
     cad_inv = {pid: np.linalg.inv(pose_matrix(p["cad_pose"])) for pid, p in pm["parts"].items() if p.get("animated")}
     role_of = {sid: b["role"] for b in pm["string"]["bodies"] for sid in b["contract_shapes"]}
     hits = []
@@ -155,7 +165,7 @@ def main(argv=None) -> int:
                 continue
             r = (a.d_mm if a.d_mm else spec["runs"][role]["d_mm"]) / 2
             X = densify(np.asarray(sh["points_B"], float), a.step)
-            for n, (m, bb, wt) in meshes.items():
+            for n, (m, bb, solid) in meshes.items():
                 pid = node_part.get(n)
                 if pid and pid not in Minv:
                     continue  # no pose at this sample: the viewer holds or shows the CAD pose; not checked
@@ -165,13 +175,11 @@ def main(argv=None) -> int:
                     continue
                 Yc = Y[inb]
                 d, inside = distance_inside(m, Yc, r)
-                if not wt:
-                    inside[:] = False
                 depth = np.where(inside, r + d, r - d)
                 k = int(np.argmax(depth))
                 if depth[k] > a.tol:
                     hits.append({"i": i, "phase": s["phase"], "segment": s.get("segment"), "shape": sid, "node": n, "part": pid or "static",
-                                 "depth_mm": round(float(depth[k]), 3), "r_mm": r, "centre_inside": bool(inside[k]),
+                                 "depth_mm": round(float(depth[k]), 3), "r_mm": r, "centre_inside": bool(inside[k]), "mesh_closed": solid,
                                  "at_B": [round(float(v), 2) for v in X[inb][k]], "n_pts": int((depth > a.tol).sum()), "basis": sh.get("basis")})
     # one line per (shape, node, segment): the worst sample
     groups = {}
@@ -190,7 +198,7 @@ def main(argv=None) -> int:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(txt, encoding="utf-8", newline="\n")
     for g in rows:
-        print(f"{g['shape']:24s} {g['node']:30s} {g['segment']:14s} depth {g['depth_mm']:6.3f} (r {g['r_mm']:.3f}) centre_inside {g['centre_inside']!s:5s} at {g['at_B']} samples {g['samples']}")
+        print(f"{g['shape']:24s} {g['node']:30s} {g['segment']:14s} depth {g['depth_mm']:6.3f} (r {g['r_mm']:.3f}) centre_inside {g['centre_inside']!s:5s} mesh_closed {g['mesh_closed']!s:5s} at {g['at_B']} samples {g['samples']}")
     print(f"{len(rows)} groups, {len(hits)} sample hits; spec: {spec['source']}", file=sys.stderr)
     return 0
 

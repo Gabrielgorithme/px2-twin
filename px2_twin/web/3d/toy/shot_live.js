@@ -31,7 +31,9 @@ export function drawnGeo(r, b, G) {
   }
   return {
     nock_x: G.xBrace - r.s_mm, bolt_x: G.xBrace - r.bolt_s_mm, cam_phi: b.cam_phi_deg, ax, ay, tip, tx, ty,
-    limb: b.limb_xy_B, ptan: b.primary_tangent_xy_B, stan: b.secondary_tangent_xy_B, past,
+    limb: b.limb_xy_B,
+    // DRYFIRE-RING: a dry fire's pack says where the string leaves the cam (its nock runs far from the static draw)
+    ptan: r.tangent_x_mm === undefined ? b.primary_tangent_xy_B : [r.tangent_x_mm, r.tangent_y_mm], stan: b.secondary_tangent_xy_B, past,
   };
 }
 
@@ -127,7 +129,9 @@ export function setShotSample(live, t, r, b, g, G, meta) {
   // components, not the application points the timeline's arrows use
   s.forces.length = 0;
   s.notes = [`Play: the shot, replayed from the shot sim's own run (${src}) at t = ${(t * 1e3).toFixed(4)} ms after the break`];
-  if (g.past) s.notes.push("bow past brace (beta < 0): cam and tip angles from the sim's extrapolation in beta; limb shape, tangent points and limb stress held at brace");
+  const dry = r.tangent_x_mm !== undefined;
+  if (g.past) s.notes.push(`bow past brace (beta < 0): cam and tip angles from the ${dry && !(t <= meta.launchEnd_s) ? "solved past-brace poses" : "sim's extrapolation in beta"}; limb shape, ${dry ? "cable " : ""}tangent points and limb stress held at brace`);
+  if (dry && r.Tp_N <= 0) s.notes.push("the string is slack here (no tension): drawn straight, a drawing and not a result");
   if (meta.blend) s.notes.push(meta.blend);
   return s;
 }
