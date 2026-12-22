@@ -1,0 +1,926 @@
+{
+ "today_screen": {
+  "key": "2fe4188f36b7ecdf",
+  "hook cable": {
+   "n": 19612,
+   "F_N": [
+    -182.7,
+    -1413.3,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -21.0,
+    57.0
+   ],
+   "z_force_abs_sum_N": 547.1
+  },
+  "hub cable": {
+   "n": 34416,
+   "F_N": [
+    1091.9,
+    347.9,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    195.0,
+    -613.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 9624,
+   "F_N": [
+    -49.4,
+    -645.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -867.0,
+    332.0
+   ],
+   "z_force_abs_sum_N": 582.6
+  },
+  "string track": {
+   "n": 52542,
+   "F_N": [
+    534.1,
+    472.3,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    29.0,
+    498.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -664.0,
+    274.0
+   ]
+  }
+ },
+ "s7_screen": {
+  "key": "485c14a77161a497",
+  "hook cable": {
+   "n": 21244,
+   "F_N": [
+    -185.4,
+    -1401.1,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    1171.0,
+    719.0
+   ],
+   "z_force_abs_sum_N": 755.4
+  },
+  "hub cable": {
+   "n": 34034,
+   "F_N": [
+    1092.1,
+    347.9,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    194.0,
+    -608.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 9638,
+   "F_N": [
+    -49.4,
+    -645.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -797.0,
+    192.0
+   ],
+   "z_force_abs_sum_N": 556.5
+  },
+  "string track": {
+   "n": 51629,
+   "F_N": [
+    532.1,
+    468.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -22.0,
+    486.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    546.0,
+    789.0
+   ]
+  }
+ },
+ "today_mid_a": {
+  "key": "6a73db46c64b89f0",
+  "hook cable": {
+   "n": 44420,
+   "F_N": [
+    -185.7,
+    -1400.1,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -89.0,
+    -96.0
+   ],
+   "z_force_abs_sum_N": 851.4
+  },
+  "hub cable": {
+   "n": 35154,
+   "F_N": [
+    1091.8,
+    347.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    188.0,
+    -581.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 31436,
+   "F_N": [
+    -49.4,
+    -645.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -3.0,
+    7.0
+   ],
+   "z_force_abs_sum_N": 518.7
+  },
+  "string track": {
+   "n": 124122,
+   "F_N": [
+    537.4,
+    459.0,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -28.0,
+    483.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    68.0,
+    -187.0
+   ]
+  }
+ },
+ "today_mid": {
+  "key": "5757cdb4d114a036",
+  "hook cable": {
+   "n": 25672,
+   "F_N": [
+    -182.8,
+    -1413.5,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -224.0,
+    260.0
+   ],
+   "z_force_abs_sum_N": 707.8
+  },
+  "hub cable": {
+   "n": 37495,
+   "F_N": [
+    1091.7,
+    347.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    196.0,
+    -613.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 12131,
+   "F_N": [
+    -49.4,
+    -645.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -194.0,
+    -133.0
+   ],
+   "z_force_abs_sum_N": 442.1
+  },
+  "string track": {
+   "n": 126270,
+   "F_N": [
+    534.4,
+    472.6,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    30.0,
+    499.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -192.0,
+    13.0
+   ]
+  }
+ },
+ "s5_mid": {
+  "key": "1c41a4465e9d861a",
+  "hook cable": {
+   "n": 38214,
+   "F_N": [
+    -185.3,
+    -1401.0,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    2609.0,
+    2582.0
+   ],
+   "z_force_abs_sum_N": 1049.3
+  },
+  "hub cable": {
+   "n": 55287,
+   "F_N": [
+    1091.8,
+    347.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    192.0,
+    -604.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 31462,
+   "F_N": [
+    -49.4,
+    -645.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -2.0,
+    78.0
+   ],
+   "z_force_abs_sum_N": 520.5
+  },
+  "string track": {
+   "n": 122889,
+   "F_N": [
+    532.3,
+    468.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -25.0,
+    484.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    2774.0,
+    2540.0
+   ]
+  }
+ },
+ "s7_mid": {
+  "key": "44feb8a9b79c3ea2",
+  "hook cable": {
+   "n": 27461,
+   "F_N": [
+    -185.3,
+    -1401.0,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    2527.0,
+    2586.0
+   ],
+   "z_force_abs_sum_N": 1034.1
+  },
+  "hub cable": {
+   "n": 71976,
+   "F_N": [
+    1091.9,
+    347.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    190.0,
+    -600.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 31433,
+   "F_N": [
+    -49.4,
+    -645.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -2.0,
+    78.0
+   ],
+   "z_force_abs_sum_N": 520.5
+  },
+  "string track": {
+   "n": 137652,
+   "F_N": [
+    532.1,
+    468.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -25.0,
+    483.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    2690.0,
+    2547.0
+   ]
+  }
+ },
+ "s5_fine": {
+  "key": "c815db6681afbd5c",
+  "hook cable": {
+   "n": 38260,
+   "F_N": [
+    -185.2,
+    -1401.0,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    2779.0,
+    2150.0
+   ],
+   "z_force_abs_sum_N": 1038.5
+  },
+  "hub cable": {
+   "n": 88663,
+   "F_N": [
+    1091.9,
+    347.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    192.0,
+    -598.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 54676,
+   "F_N": [
+    -49.4,
+    -645.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -5.0,
+    19.0
+   ],
+   "z_force_abs_sum_N": 524.5
+  },
+  "string track": {
+   "n": 161185,
+   "F_N": [
+    532.1,
+    468.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -25.0,
+    484.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    2941.0,
+    2055.0
+   ]
+  }
+ },
+ "today_fine": {
+  "key": "d17e614990df7fb6",
+  "hook cable": {
+   "n": 35599,
+   "F_N": [
+    -184.5,
+    -1408.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    4198.0,
+    2375.0
+   ],
+   "z_force_abs_sum_N": 1268.7
+  },
+  "hub cable": {
+   "n": 17699,
+   "F_N": [
+    1091.7,
+    347.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    202.0,
+    -627.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 9449,
+   "F_N": [
+    -49.4,
+    -645.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -109.0,
+    -7.0
+   ],
+   "z_force_abs_sum_N": 394.9
+  },
+  "string track": {
+   "n": 223806,
+   "F_N": [
+    535.3,
+    466.0,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    9.0,
+    489.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    4300.0,
+    2230.0
+   ]
+  }
+ },
+ "s7_fine": {
+  "key": "6c2d0042b098f80f",
+  "hook cable": {
+   "n": 9470,
+   "F_N": [
+    -185.5,
+    -1400.7,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    2154.0,
+    1595.0
+   ],
+   "z_force_abs_sum_N": 995.7
+  },
+  "hub cable": {
+   "n": 51612,
+   "F_N": [
+    1092.0,
+    347.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    189.0,
+    -592.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 4830,
+   "F_N": [
+    -49.4,
+    -645.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -116.0,
+    -85.0
+   ],
+   "z_force_abs_sum_N": 374.1
+  },
+  "string track": {
+   "n": 99144,
+   "F_N": [
+    532.3,
+    468.5,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -27.0,
+    479.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    2200.0,
+    1397.0
+   ]
+  }
+ },
+ "today_dry_mid": {
+  "key": "6152b9710946f8da",
+  "hook cable": {
+   "n": 16548,
+   "F_N": [
+    -395.7,
+    -3029.3,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -82.0,
+    -122.0
+   ],
+   "z_force_abs_sum_N": 1338.4
+  },
+  "hub cable": {
+   "n": 16680,
+   "F_N": [
+    2118.7,
+    573.6,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    296.0,
+    -1105.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 5985,
+   "F_N": [
+    -111.4,
+    -1455.1,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -295.0,
+    36.0
+   ],
+   "z_force_abs_sum_N": 917.3
+  },
+  "string track": {
+   "n": 88948,
+   "F_N": [
+    1188.5,
+    905.1,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    85.0,
+    1094.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    3199.2,
+    -2699.6,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    4.0,
+    -97.0
+   ]
+  }
+ },
+ "camfloor_today_p0": {
+  "key": "83c5711f1abbaa9a",
+  "hook cable": {
+   "n": 7203,
+   "F_N": [
+    -184.1,
+    -1403.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    13.0,
+    8.0
+   ],
+   "z_force_abs_sum_N": 932.3
+  },
+  "hub cable": {
+   "n": 2950,
+   "F_N": [
+    1091.8,
+    347.4,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    210.0,
+    -640.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 1324,
+   "F_N": [
+    -49.5,
+    -645.3,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -648.0,
+    -145.0
+   ],
+   "z_force_abs_sum_N": 484.3
+  },
+  "string track": {
+   "n": 19788,
+   "F_N": [
+    510.9,
+    460.3,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -60.0,
+    525.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.9,
+    -1102.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -485.0,
+    -252.0
+   ]
+  }
+ },
+ "camfloor_today_p1": {
+  "key": "5a9f1be492da5b85",
+  "hook cable": {
+   "n": 37658,
+   "F_N": [
+    -184.1,
+    -1403.5,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    7.0,
+    -2.0
+   ],
+   "z_force_abs_sum_N": 933.9
+  },
+  "hub cable": {
+   "n": 3154,
+   "F_N": [
+    1091.8,
+    347.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    204.0,
+    -676.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 1341,
+   "F_N": [
+    -49.5,
+    -645.3,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -647.0,
+    -145.0
+   ],
+   "z_force_abs_sum_N": 484.3
+  },
+  "string track": {
+   "n": 192167,
+   "F_N": [
+    510.8,
+    460.3,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -61.0,
+    526.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -497.0,
+    -297.0
+   ]
+  }
+ },
+ "camfloor_ramp_p1": {
+  "key": "177f5f030d6a4565",
+  "hook cable": {
+   "n": 37814,
+   "F_N": [
+    -184.0,
+    -1403.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    10.0,
+    -11.0
+   ],
+   "z_force_abs_sum_N": 932.7
+  },
+  "hub cable": {
+   "n": 3175,
+   "F_N": [
+    1091.9,
+    347.5,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    204.0,
+    -676.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 1325,
+   "F_N": [
+    -49.4,
+    -645.4,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -648.0,
+    -145.0
+   ],
+   "z_force_abs_sum_N": 484.3
+  },
+  "string track": {
+   "n": 186705,
+   "F_N": [
+    510.7,
+    460.2,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -61.0,
+    525.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -495.0,
+    -307.0
+   ]
+  }
+ },
+ "h1oval_round_p1": {
+  "key": "1651c4631e6f3b31",
+  "hook cable": {
+   "n": 215505,
+   "F_N": [
+    -185.0,
+    -1401.3,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    12.0,
+    3.0
+   ],
+   "z_force_abs_sum_N": 1161.1
+  },
+  "hub cable": {
+   "n": 22288,
+   "F_N": [
+    1091.7,
+    347.7,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    180.0,
+    -614.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "post string": {
+   "n": 2685,
+   "F_N": [
+    -49.4,
+    -645.4,
+    -0.0
+   ],
+   "Mxy_error_Nmm": [
+    -74.0,
+    -6.0
+   ],
+   "z_force_abs_sum_N": 554.0
+  },
+  "string track": {
+   "n": 79273,
+   "F_N": [
+    516.1,
+    459.3,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    -43.0,
+    524.0
+   ],
+   "z_force_abs_sum_N": 0.0
+  },
+  "total": {
+   "F_N": [
+    1570.8,
+    -1102.8,
+    0.0
+   ],
+   "Mxy_error_Nmm": [
+    75.0,
+    -93.0
+   ]
+  }
+ }
+}

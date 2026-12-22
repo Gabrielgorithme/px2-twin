@@ -1,0 +1,82 @@
+{
+ "label": "simulated (twin p2_sized, shot_dynamics)",
+ "record": "data/cad_exports/2026-12-14_TWIN-MESH_cam/cam_mass_properties.json",
+ "today_occ": {
+  "mass_g": 17.535821550331935,
+  "I_gmm2": 6568.731553281703
+ },
+ "today": {
+  "cam_mass_g": 17.535464,
+  "I_axle_gmm2": 6568.546,
+  "E_shot_J": 15.445962394623562,
+  "bolts": [
+   {
+    "bolt": 154.0,
+    "KE_bolt_J": 11.936482272105575,
+    "Ts_peak_N": 1533.2687792534484,
+    "Tp_peak_N": 699.9687119655408
+   },
+   {
+    "bolt": 190.0,
+    "KE_bolt_J": 12.646722539414347,
+    "Ts_peak_N": 1348.7198751784024,
+    "Tp_peak_N": 615.4840857708688
+   },
+   {
+    "bolt": 250.0,
+    "KE_bolt_J": 13.42626792180222,
+    "Ts_peak_N": 1105.7081883801395,
+    "Tp_peak_N": 503.9582768146707
+   },
+   {
+    "bolt": 400.0,
+    "KE_bolt_J": 14.354901057980621,
+    "Ts_peak_N": 722.3197877941844,
+    "Tp_peak_N": 327.41869689958776
+   }
+  ],
+  "energy_floor_check": {
+   "value": 11.43,
+   "limit": 11.0,
+   "status": "PASS",
+   "detail": null
+  }
+ },
+ "s13": {
+  "cam_mass_g": 17.73929688375892,
+  "I_axle_gmm2": 6615.422891310187,
+  "E_shot_J": 15.445962394623562,
+  "bolts": [
+   {
+    "bolt": 154.0,
+    "KE_bolt_J": 11.92416939495016,
+    "Ts_peak_N": 1533.2758870271578,
+    "Tp_peak_N": 701.4007649949431
+   },
+   {
+    "bolt": 190.0,
+    "KE_bolt_J": 12.63582472114126,
+    "Ts_peak_N": 1349.2892555252258,
+    "Tp_peak_N": 617.0027060032136
+   },
+   {
+    "bolt": 250.0,
+    "KE_bolt_J": 13.417674434781718,
+    "Ts_peak_N": 1106.7530405301763,
+    "Tp_peak_N": 505.46510416618645
+   },
+   {
+    "bolt": 400.0,
+    "KE_bolt_J": 14.350241098598842,
+    "Ts_peak_N": 723.6177811344293,
+    "Tp_peak_N": 328.67157809618243
+   }
+  ],
+  "energy_floor_check": {
+   "value": 11.43,
+   "limit": 11.0,
+   "status": "PASS",
+   "detail": null
+  }
+ }
+}
