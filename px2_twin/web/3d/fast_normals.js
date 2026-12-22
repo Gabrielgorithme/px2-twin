@@ -19,7 +19,10 @@ export function fastVertexNormals(g) {
   if (!idx || g.morphAttributes.position) return g.computeVertexNormals();
   const { arr: P, stride: S, off: O, count } = posView(g);
   let na = g.attributes.normal;
-  if (!na) return g.computeVertexNormals(); // first time: three creates the attribute (no per-frame allocation after)
+  if (!na) { // first time: the attribute as three creates it (no per-frame allocation after)
+    na = new THREE.BufferAttribute(new Float32Array(3 * count), 3);
+    g.setAttribute("normal", na);
+  }
   const N = na.array;
   N.fill(0, 0, 3 * count);
   const I = idx.array, ni = idx.count;

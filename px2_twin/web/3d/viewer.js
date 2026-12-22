@@ -936,7 +936,8 @@ function liveEffort(block) {
   S.effort.setLive(block);
   // TOY-2D: the 2D windows colour with this block too: they follow it at once (Play writes it at its 10 Hz read-out tick)
   const toy = window.PX2V.toy;
-  if (block && S.hooks.live.length && toy?.on && toy.live?.payload) runHooks("live", toy.live.payload);
+  // PLAY-FIRST-PULL-SMOOTH: not when this same frame still draws them (liveWindows below): they were drawn twice then
+  if (block && S.hooks.live.length && toy?.on && toy.live?.payload && !S._windowsDue) runHooks("live", toy.live.payload);
   if (!S.effortOn || !S.payload?.effort) return;
   const changed = S.effort.updateSample(S.cur?.frame ? S.cur.frameIndex : 0);
   markEffortTree(changed);
@@ -964,6 +965,11 @@ function liveFe(block, panel = false) {
   }
   perf.time("toy.fe", () => {
     S.feStress.paint(S.parts, S.look, S.selected, 0, block.payload);
+    if (S._feLanded) { // what applyAppearance does after its paint
+      S._feLanded = false;
+      if (S.limbRoot?.rigs.size) S.limbRoot.applyLook(S.look, S.feStress);
+      markEffortTree(null);
+    }
     if (S.limbRoot?.rigs.size) syncLimbRoot();
   });
 }
@@ -1083,6 +1089,12 @@ function onFeReady() {
     return;
   }
   S._feReadyGen = (S._feReadyGen || 0) + 1;
+  // PLAY-FIRST-PULL-SMOOTH: Play's running loop paints and draws the landed field in its next frame (liveFe below), not
+  // once here and once more there, and it does not place every part again for it
+  if (S.feStress.live && window.PX2V.toy?.redrawNext?.()) {
+    S._feLanded = true;
+    return;
+  }
   refreshEffort();
 }
 
@@ -1583,12 +1595,12 @@ function setU(u) {
 // only when Play is entered (?play=1, or the Play link in More > Modes); without it nothing below runs.
 // TOY-PERF: opts { fast: true } (Play's frame loop): the Animator's fast path (only what moved is placed again, the bow
 // redrawn only when the live sample's bow changed) and the render in this same frame (no frame of latency); without
-// opts, the full update and a queued render, as before.
+// opts, the full update (all parts placed, the bow redrawn) and a queued render.
 function applyLive(payload, opts = null) {
   const fast = !!opts?.fast;
   const frame = perf.time("toy.parts", () => {
     const f = v1Frame(payload.samples[0], 0, 1, null);
-    if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame: f, k: 0, blend: null }, f, fast ? { live: true, shapes: payload.bowSerial } : null);
+    if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame: f, k: 0, blend: null }, f, fast ? { live: true, shapes: payload.bowSerial } : opts?.reference ? null : { live: true, full: true });
     return f;
   });
   perf.time("toy.overlays", () => {
@@ -1598,8 +1610,16 @@ function applyLive(payload, opts = null) {
   shadowDirty();
   if (fast && opts.now) drawNow();
   else draw();
-  if (S.hooks.live.length) perf.time("toy.ws2d", () => runHooks("live", payload)); // TOY-2D: the 2D windows follow
+  S._windowsDue = payload;
+  if (!opts?.windowsLater) liveWindows(); // TOY-2D: the 2D windows follow
   return frame;
+}
+// PLAY-FIRST-PULL-SMOOTH: the 2D windows of the frame applyLive drew last, if not drawn yet. Play's frame calls it after
+// its read-out tick (the tick's effort colours are then in them already).
+function liveWindows() {
+  const payload = S._windowsDue;
+  S._windowsDue = null;
+  if (payload && S.hooks.live.length) perf.time("toy.ws2d", () => runHooks("live", payload));
 }
 // TOY-PERF: Play's lite switch drives the two mechanisms that exist: the FE display's detail level (fe_stress.js
 // setDetailLevel: "lite" while on, its own rule again when off) and the renderer's pixel ratio under PIXEL_RATIO_CAP
@@ -1700,8 +1720,8 @@ async function enterPlayOnce() {
   const wasPlaying = playback.playing; // TOY-POLISH: leaving Play puts the timeline back as it was, playing included
   if (wasPlaying) playback.pause();
   const { enterPlay: enter } = await loadToy();
-  const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
-    useLive: (p) => S.anim.useLive(p), endLive: () => { S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
+  const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, liveWindows, build: BUILD,
+    useLive: (p) => S.anim.useLive(p), endLive: () => { S._windowsDue = null; S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
     liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
     liveFe, feOn: () => !!(S.feStressOn && S.feStress?.hasFields()), feView: () => S.feStress, // TOY-FE
     progress: (text) => playMessage(text), afterLeave: () => wasPlaying && playback.play() });
@@ -1709,7 +1729,7 @@ async function enterPlayOnce() {
   Object.assign(toy, {
     renderNow: drawNow, // TOY-PERF: a render now (tests, frameTime)
     // TOY-PERF (tests): the Animator's own full update of Play's live sample (the timeline's code path)
-    animFullUpdate: () => { applyLive(toy.live.payload); drawNow(); },
+    animFullUpdate: () => { applyLive(toy.live.payload, { reference: true }); drawNow(); }, // three's own methods: what the fast path is checked against
   });
   Object.assign(window.PX2V, { toy, applyLive });
   return toy;

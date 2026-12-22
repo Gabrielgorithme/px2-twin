@@ -1,20 +1,23 @@
 // PLAY-CONTACT-FREEZE (Gabriel 12-21: "In play mode first contact between carriage and string results in a freeze, this
 // used to be a bug that was solved"): who builds the live-peak candidates of the moving plate fields (fe_live.js
 // mvCandidateSteps, 3 to 4 s of work per record), never the main thread in one go:
-//   1. the module worker toy/fe_cand_worker.js, one record at a time;
+//   1. the module worker toy/fe_cand_worker.js, one record at a time; its copy of the record (up to about 50 MB, 50 to
+//      170 ms in one postMessage, measured 12-22) is made and sent COPY_BYTES at a time (PLAY-FIRST-PULL-SMOOTH);
 //   2. a worker that fails (its file, an error it answers) is started once more; one with no answer in WORKER_WAIT_MS is
 //      given up;
-//   3. where no worker works, the same steps run here in slices of SLICE_MS, SLICE_GAP_MS apart (as does the decoding of
+//   3. where no worker works, the same steps run here in slices of SLICE_MS, one per frame (as does the decoding of
 //      the candidates a worker answers).
 // Until a record's candidates are there Play shows its peak as being prepared (mode.js peakMv, liveFe). All three run the
 // same code on the same data: the same candidates, bit for bit (test_toy_loads.py). No DOM, no three.js.
 import { mvCandidateSteps, mvCandidatesSetSteps, mvSource } from "./fe_live.js";
+import { afterFrame, slices } from "../slices.js";
 
 export const WORKER_WAIT_MS = 60000; // a record takes 3 to 4 s in the worker on a quiet PC; 15 times that on a busy one
 export const WORKER_TRIES = 2;
 export const SLICE_MS = 4;
 export const SLICE_GAP_MS = 12;
 export const SLICE_CHUNK = 128; // vertices per step of a slice (the result does not depend on it)
+export const COPY_BYTES = 1 << 20;
 
 const newWorker = () => new Worker(new URL("./fe_cand_worker.js", import.meta.url), { type: "module" });
 
@@ -57,7 +60,7 @@ export class CandidateBuilder {
     if (this.fails < WORKER_TRIES) {
       try {
         this.worker ||= this._newWorker();
-        this.worker.postMessage({ id: job.id, src: mvSource(mv), flags: flags || null, scaling });
+        slices.run(this._sendSteps(job, this.worker), 1).catch(() => { if (this.job === job) this._failed(); });
         return;
       } catch (_) {
         this._endWorker();
@@ -68,6 +71,21 @@ export class CandidateBuilder {
     this._slices(job, mvCandidateSteps(mvSource(mv), flags, scaling, this.mvLines, this.mvU, { chunk: SLICE_CHUNK }), (r) => this._answer(r));
   }
 
+  // the record to the worker, in pieces; the last message starts its work. Stops when another job took over.
+  *_sendSteps(job, w) {
+    const { cBuf, fBuf, ...src } = mvSource(job.mv), bufs = { cBuf, fBuf };
+    w.postMessage({ id: job.id, begin: { cBuf: cBuf.byteLength, fBuf: fBuf.byteLength } });
+    for (const k of Object.keys(bufs)) {
+      for (let a = 0; a < bufs[k].byteLength; a += COPY_BYTES) {
+        yield;
+        if (this.closed || this.job !== job) return;
+        const piece = bufs[k].slice(a, a + COPY_BYTES);
+        w.postMessage({ id: job.id, k, a, piece }, [piece]);
+      }
+    }
+    w.postMessage({ id: job.id, src, flags: job.flags || null, scaling: job.scaling });
+  }
+
   // run a generator in slices while `job` is the one being built, then done(its value)
   _slices(job, steps, done) {
     const slice = () => {
@@ -76,9 +94,9 @@ export class CandidateBuilder {
       let r;
       do r = steps.next(); while (!r.done && performance.now() < end);
       if (r.done) done(r.value);
-      else this.timer = setTimeout(slice, SLICE_GAP_MS);
+      else afterFrame(slice);
     };
-    this.timer = setTimeout(slice, SLICE_GAP_MS);
+    afterFrame(slice);
   }
 
   _newWorker() {

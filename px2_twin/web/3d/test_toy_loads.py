@@ -38,7 +38,7 @@ sys.path.insert(0, str(V3D / "checks"))
 from browser_life import Headless  # noqa: E402
 from browser_flags import gpu_flags  # noqa: E402
 from headless_dump import wait_build  # noqa: E402
-from play_contact_probe import worker_js  # noqa: E402
+from play_contact_probe import main_tasks, trace_start, trace_stop, worker_js  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
@@ -467,6 +467,117 @@ def _first_contact(c, base: str, worker: str) -> dict:
     c.js("for (let j = 0; j < 12; j++) PX2V.toy.frame(1/60, 45)")  # past a read-out tick: the legend is written
     out["at_contact"] = c.js("__pc.read()")
     return out
+
+
+# PLAY-FIRST-PULL-SMOOTH: the loading work that lands during the first pull (the candidate worker's copy of a record, the
+# closed-mesh check of a new display mesh, the moving textures) in steps, never one long one. Judged on the processor
+# time of each task of the page's main thread (the browser's trace), not on the clock: other programs' turns do not
+# count. The test drives Play's frames itself, so the loading tasks stand alone; its own calls are left out.
+STEP_CPU_MS = 50.0
+# the moving textures on the graphics card, read back, against the data they were made from, and that data against the files
+UPLOAD_JS = r"""(async () => {
+  const V = PX2V, R = V.S.looks.renderer, gl = R.getContext(), fe = V.S.feStress, out = [];
+  gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_color_buffer_half_float');
+  const seen = new Set();
+  for (const f of fe.catalog.fields.filter((f) => f.scaling?.mode === 'moving')) {
+    const mv = fe.shownData(f).moving;
+    if (seen.has(mv)) continue;
+    seen.add(mv);
+    const U = f.moving_urls;
+    for (const [k, urls] of [['coarse', [U.coarse, U.coarse2]], ['fine', [U.fine, U.fine2]]]) {
+      const tex = mv.tex[k].tex, { data, width: w, height: h } = tex.image;
+      const files = await Promise.all(urls.filter(Boolean).map(async (u) => new Uint8Array(await (await fetch(u)).arrayBuffer())));
+      const m = mv.meta, used = (k === 'coarse' ? m.n_vertices * 2 * m.n_coarse : m.n_rows * 2 * m.window) * 8;
+      const d8 = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+      let badFile = 0, badCard = 0, at = 0;
+      for (const b of files) { for (let i = 0; i < b.length && at < used; i++, at++) if (b[i] !== d8[at]) badFile++; }
+      const fb = gl.createFramebuffer(), got = new Uint16Array(4 * w * h);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, R.properties.get(tex).__webglTexture, 0);
+      gl.pixelStorei(gl.PACK_ALIGNMENT, 1);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.HALF_FLOAT, got);
+      const err = gl.getError();
+      for (let i = 0; i < got.length; i++) if (got[i] !== data[i]) badCard++;
+      gl.deleteFramebuffer(fb);
+      R.resetState();
+      out.push({ id: f.id, k, w, h, compared: at, used, badFile, badCard, err, uploaded: mv.uploaded });
+    }
+  }
+  return out;
+})()"""
+
+
+# the 2D windows: drawn once in a frame with a read-out tick (they were drawn twice), and in Play's running loop, with every
+# frame made longer than the room the page gives itself, at most one frame late and never left behind the last frame
+WINDOWS_JS = r"""(async () => {
+  const V = PX2V, t = V.toy, hooks = V.S.hooks.live, fe = V.S.feStress, calls = [];
+  let painted = 0; // Play frames that painted (the running loop)
+  const spy = (p) => { if (p) calls.push([painted, p.samples[0].poses.lever.angle_deg]); };
+  hooks.push(spy);
+  const out = { tick: [] };
+  for (let k = 0; k < 6; k++) { const n = calls.length, tk = t.ticks(); t.frame(0.11, 40 - k); out.tick.push([t.ticks() - tk, calls.length - n]); }
+  const paint = fe.paint;
+  fe.paint = function (...a) { painted++; const t0 = performance.now(); while (performance.now() - t0 < 35); return paint.apply(this, a); };
+  const frame = () => new Promise((ok) => requestAnimationFrame(ok));
+  calls.length = 0;
+  const k0 = t.ticks();
+  t.pause(false);
+  for (let k = 0; k < 40; k++) { t.loop.pending = 30 + 10 * Math.sin(k / 5); await frame(); }
+  Object.assign(out, { painted, drawn: calls.length, ticks: t.ticks() - k0 });
+  out.gaps = calls.slice(1).map((c, k) => c[0] - calls[k][0]);
+  for (let k = 0; k < 90; k++) { t.loop.pending = 30; await frame(); }
+  out.last = calls[calls.length - 1][1];
+  out.now = t.sample().poses.lever.angle_deg;
+  t.pause(true);
+  fe.paint = paint;
+  hooks.splice(hooks.indexOf(spy), 1);
+  return out;
+})()"""
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+def test_first_pull_loads_in_steps(twin_server):
+    base = twin_server
+    for part in ("cocking", "lever", "latch", "bolt_rail", "trigger", "trigger_loads"):
+        _get(base, f"/api/twin/toy_pack?build={BUILD}&part={part}")
+    hb = Headless(BROWSER, 1200, 800, gpu_flags("--no-proxy-server"), QUIET_FLAGS, tag="px2toyfp_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        trace_start(c)  # before the page: whatever lands early is judged too
+        c.goto(f"{base}{FE_PAGE}")
+        c.wait(READY, 600)
+        c.js("performance.mark('px2pull'); PX2V.toy.pause(true); PX2V.toy.queueDraw(true)")
+        c.js(CONTACT_JS)
+        c.js("PX2V.toy.reset('rest'); PX2V.toy.grab('lever')")
+        t0, k, done = time.time(), 0, False
+        while time.time() - t0 < 240 and not done:  # pull to 45 deg and hold until every record is loaded and built
+            k += 1
+            c.js(f"PX2V.toy.frame(1/20, {min(45.0, 45.0 * k / PULL_FRAMES)})")
+            done = k > PULL_FRAMES and c.js("__pc.loaded() && __pc.read().every((r) => r.built)")
+            time.sleep(0.05)
+        tasks = main_tasks(trace_stop(c))
+        up = c.js(UPLOAD_JS)
+        cmp_ = c.js("__pc.compare()")
+        workers = c.js("PX2V.toy.feCand()")
+        win = c.js(WINDOWS_JS)
+    finally:
+        hb.close()
+    load = sorted((t for t in tasks if t["start_ms"] >= 0 and not t["evaluate"]), key=lambda t: -t["cpu_ms"])
+    out = REPO / "audit_out" / "toy_first_pull.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps({"tasks": load[:40], "upload": up, "compare": cmp_, "workers": workers, "windows": win}, indent=1), encoding="utf-8", newline="\n")
+    assert done, "the moving records were not all built"
+    assert workers["worker"] >= 2 and workers["slices"] == 0, workers  # the copy to the worker was made in this run
+    assert len(load) > 200, len(load)
+    assert load[0]["cpu_ms"] < STEP_CPU_MS, load[:6]
+    assert up and all(u["err"] == 0 and u["uploaded"] and u["compared"] == u["used"] > 1e6 and u["badFile"] == 0 and u["badCard"] == 0 for u in up), up
+    assert cmp_ and all(x["same"] and (x["uRef"] is None or x["u"] == x["uRef"]) for x in cmp_), cmp_
+    assert any(tk == 1 for tk, _ in win["tick"]) and all(n == 1 for _, n in win["tick"]), win["tick"]
+    assert 10 < win["drawn"] < win["painted"] and max(win["gaps"]) == 2 and win["ticks"] >= 5, win
+    assert win["last"] == win["now"], (win["last"], win["now"])
 
 
 def _until_built(c, timeout: float) -> list:

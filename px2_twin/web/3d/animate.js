@@ -279,49 +279,80 @@ export function cadCentreline(loop, root, tip) {
 // coordinate per point (mm, data/string_look.json u_axis), written as the 4th float of each vertex (TUBE_STRIDE), in the
 // same buffer as the position: the strand and serving detail costs no extra buffer upload.
 const TUBE_STRIDE = 4;
+// PLAY-FIRST-PULL-SMOOTH: numbers in place of a Vector3 per point and step (three's own arithmetic in its order, so the
+// result is the same to the last bit; it was the largest single cost of a Play frame, 3 of 28 ms, measured 12-22).
+let tubeWork = new Float64Array(0); // per point: the segment's direction (0-2) and whether it is real (3), the tangent (4-6)
 function tubePositions(pts, r, radial, out, u = null) {
-  const n = pts.length;
-  const V = pts.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
-  const T = [];
+  const n = pts.length, W = 7;
+  if (tubeWork.length < W * n) tubeWork = new Float64Array(2 * W * n);
+  const w = tubeWork;
   // TWIN-STRINGS: a repeated point (zero-length segment, e.g. the string centre in the return and shot samples) takes
   // the direction of the nearest real segment on each side, so its ring is neither collapsed nor doubled by the mitre.
-  const seg = [];
   for (let i = 0; i + 1 < n; i++) {
-    const d = V[i + 1].clone().sub(V[i]);
-    seg.push(d.lengthSq() > 1e-18 ? d.normalize() : null);
+    const p = pts[i], q = pts[i + 1], x = q[0] - p[0], y = q[1] - p[1], z = q[2] - p[2], l2 = x * x + y * y + z * z;
+    const real = l2 > 1e-18, s = real ? 1 / (Math.sqrt(l2) || 1) : 0, k = W * i;
+    w[k] = x * s; w[k + 1] = y * s; w[k + 2] = z * s; w[k + 3] = real ? 1 : 0;
   }
-  const prevDir = [], nextDir = [];
-  for (let i = 0, last = null; i < n; i++) { prevDir.push(last); if (i < n - 1 && seg[i]) last = seg[i]; }
-  for (let i = n - 1, last = null; i >= 0; i--) { nextDir[i] = last; if (i > 0 && seg[i - 1]) last = seg[i - 1]; }
+  // prev / next: the segment (its offset in w) whose direction arrives at and leaves point i, -1 when there is none
+  const prevOf = (i) => { for (let s = i - 1; s >= 0; s--) if (w[W * s + 3]) return W * s; return -1; };
+  const nextOf = (i) => { for (let s = i; s < n - 1; s++) if (w[W * s + 3]) return W * s; return -1; };
   for (let i = 0; i < n; i++) {
-    const a = prevDir[i], b = nextDir[i];
-    T.push(a && b ? a.clone().add(b).normalize() : (a || b || new THREE.Vector3(1, 0, 0)).clone());
-    if (T[i].lengthSq() < 1e-12) T[i] = (b || a || new THREE.Vector3(1, 0, 0)).clone();
+    const a = prevOf(i), b = nextOf(i), k = W * i + 4;
+    let x = 1, y = 0, z = 0;
+    if (a >= 0 && b >= 0) {
+      x = w[a] + w[b]; y = w[a + 1] + w[b + 1]; z = w[a + 2] + w[b + 2];
+      const s = 1 / (Math.sqrt(x * x + y * y + z * z) || 1);
+      x *= s; y *= s; z *= s;
+      if (x * x + y * y + z * z < 1e-12) { x = w[b]; y = w[b + 1]; z = w[b + 2]; }
+    } else if (a >= 0 || b >= 0) {
+      const c = a >= 0 ? a : b;
+      x = w[c]; y = w[c + 1]; z = w[c + 2];
+    }
+    w[k] = x; w[k + 1] = y; w[k + 2] = z;
+  }
+  const cos = [], sin = [];
+  for (let j = 0; j < radial; j++) {
+    const th = (2 * Math.PI * j) / radial;
+    cos.push(Math.cos(th)); sin.push(Math.sin(th));
   }
   // parallel-transported normal
-  let N = Math.abs(T[0].z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
-  N = N.sub(T[0].clone().multiplyScalar(N.dot(T[0]))).normalize();
+  let Nx = 0, Ny = 0, Nz = 0;
+  const across = (tx, ty, tz) => { // N less its part along the tangent, unit length
+    const d = Nx * tx + Ny * ty + Nz * tz;
+    Nx -= tx * d; Ny -= ty * d; Nz -= tz * d;
+    const s = 1 / (Math.sqrt(Nx * Nx + Ny * Ny + Nz * Nz) || 1);
+    Nx *= s; Ny *= s; Nz *= s;
+  };
+  const start = (tz) => { Nx = Math.abs(tz) < 0.9 ? 0 : 1; Ny = 0; Nz = Math.abs(tz) < 0.9 ? 1 : 0; };
+  start(w[6]);
+  across(w[4], w[5], w[6]);
   let k = 0;
   for (let i = 0; i < n; i++) {
+    const o = W * i + 4, tx = w[o], ty = w[o + 1], tz = w[o + 2];
     if (i > 0) {
-      N.sub(T[i].clone().multiplyScalar(N.dot(T[i])));
-      if (N.lengthSq() < 1e-12) N = Math.abs(T[i].z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
-      N.sub(T[i].clone().multiplyScalar(N.dot(T[i]))).normalize();
+      const d = Nx * tx + Ny * ty + Nz * tz;
+      Nx -= tx * d; Ny -= ty * d; Nz -= tz * d;
+      if (Nx * Nx + Ny * Ny + Nz * Nz < 1e-12) start(tz);
+      across(tx, ty, tz);
     }
-    const Bn = T[i].clone().cross(N).normalize();
+    let bx = ty * Nz - tz * Ny, by = tz * Nx - tx * Nz, bz = tx * Ny - ty * Nx;
+    const bs = 1 / (Math.sqrt(bx * bx + by * by + bz * bz) || 1);
+    bx *= bs; by *= bs; bz *= bs;
     const ri = typeof r === "number" ? r : r[i], ui = u ? u[i] : 0;
     let sc = 1;
-    if (i > 0 && i < n - 1 && prevDir[i] && nextDir[i]) {
-      const a = prevDir[i];
-      const c = Math.abs(a.dot(T[i]));
-      sc = c > 0.5 ? 1 / c : 2;
+    if (i > 0 && i < n - 1) {
+      const a = prevOf(i);
+      if (a >= 0 && nextOf(i) >= 0) {
+        const c = Math.abs(w[a] * tx + w[a + 1] * ty + w[a + 2] * tz);
+        sc = c > 0.5 ? 1 / c : 2;
+      }
     }
+    const p = pts[i];
     for (let j = 0; j < radial; j++) {
-      const th = (2 * Math.PI * j) / radial;
-      const cx = Math.cos(th) * ri * sc, cy = Math.sin(th) * ri * sc;
-      out[k++] = V[i].x + N.x * cx + Bn.x * cy;
-      out[k++] = V[i].y + N.y * cx + Bn.y * cy;
-      out[k++] = V[i].z + N.z * cx + Bn.z * cy;
+      const cx = cos[j] * ri * sc, cy = sin[j] * ri * sc;
+      out[k++] = p[0] + Nx * cx + bx * cy;
+      out[k++] = p[1] + Ny * cx + by * cy;
+      out[k++] = p[2] + Nz * cx + bz * cy;
       out[k++] = ui;
     }
   }
@@ -1109,14 +1140,17 @@ export class Animator {
   // TOY-PERF: opts { live: true, shapes } is Play's frame (toy/mode.js through viewer.js applyLive): parts whose matrix
   // did not change are not placed again, the bow's shapes (limbs, strings, cables, wraps, cords) are not redrawn while
   // `shapes` (the live sample's bow serial) is the one last drawn, and normals / bounds come from fast_normals.js (three's
-  // arithmetic, same result). Without opts (the timeline, and every forced redraw) this is the update as it was.
+  // arithmetic, same result). Without opts (the timeline) this is the update as it was. PLAY-FIRST-PULL-SMOOTH:
+  // opts.full (Play's forced redraw, once per FE field that lands) places and redraws everything, as without opts, with
+  // the same fast normals, bounds and kept geometries: three's cost 15 to 40 ms in each such frame.
   update(cur, drawFrame, opts = null) {
     if (!this.payload || !cur || cur.frameIndex === undefined || cur.frameIndex === null) return this.reset();
     const fast = !!(opts && opts.live && this._timeline);
     this._fast = fast;
-    this._placed = fast ? [] : null;
+    const all = !fast || !!opts.full;
+    this._placed = all ? null : [];
     try {
-      return this.updateInner(cur, drawFrame, fast ? opts : null);
+      return this.updateInner(cur, drawFrame, all ? null : opts);
     } finally {
       this.lastPlaced = this._placed;
       this._placed = null;
