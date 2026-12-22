@@ -43,7 +43,7 @@ import { LiveSample } from "./live_sample.js";
 import { wireGrab } from "./input.js";
 import { Gauge, NOTE_NUT } from "./gauge.js";
 import { latchTables, latchedLeverTables, latchModel, latchView, makeXR, handover } from "./latch.js";
-import { triggerTables, triggerModel, trigLoads, trigPose, replayTables, replayAt, rollFloorDeg, created as trigCreated, DEG as TDEG } from "./trigger.js";
+import { triggerTables, triggerModel, trigLoads, trigLoadsStill, trigPose, replayTables, replayAt, rollFloorDeg, created as trigCreated, DEG as TDEG } from "./trigger.js";
 import { wireTriggerGrab, PRECISION_PX } from "./input.js";
 import { TriggerGauge, FLOOR_N, CAP_N } from "./trigger_gauge.js";
 import { setTriggerPoses, setFinger, clearFinger, REPLAY_SRC } from "./trigger_live.js";
@@ -1003,11 +1003,12 @@ export async function enterPlay(api) {
       const lat = tp.latched && !tp.broken;
       if (lat && phi === 0 && tp.w === 0 && !tp.held) V.fromSample(latchedTs, ["N_ns_N", "N_st_N"]); // at rest: latch_contact's own
       else if (lat) {
-        const sense = tp.w > 0 ? "pull" : tp.w < 0 ? "return" : "pull";
-        const ld = trigLoads(TT, phi, Flat, sense);
-        const o = { mark: tp.w === 0 ? MARK_STATIC_FRICTION : null };
-        V.put("N_ns_N", ld.N_ns, `toy pack part=trigger_loads at ${phi.toFixed(3)} deg, ${sense} sense (latch_contact statics)`, o);
-        V.put("N_st_N", ld.N_st, `toy pack part=trigger at ${phi.toFixed(3)} deg, ${sense} sense (latch_contact statics)`, o);
+        const still = tp.w === 0, sense = tp.w > 0 ? "pull" : "return";
+        const ld = still ? trigLoadsStill(TT, phi, Flat) : trigLoads(TT, phi, Flat, sense);
+        const o = { mark: still ? MARK_STATIC_FRICTION : null };
+        const how = (s) => (still ? `the larger of the pull and return senses (${s})` : `${sense} sense`);
+        V.put("N_ns_N", ld.N_ns, `toy pack part=trigger_loads at ${phi.toFixed(3)} deg, ${how(ld.sense_ns)} (latch_contact statics)`, o);
+        V.put("N_st_N", ld.N_st, `toy pack part=trigger at ${phi.toFixed(3)} deg, ${how(ld.sense_st)} (latch_contact statics)`, o);
       }
     } else if (onHooks) {
       regime = `${holder === "hooks" ? "string on the hooks" : "hand-over (hooks + nut)"}, lever ${leverFree ? "free" : "held"}`;
