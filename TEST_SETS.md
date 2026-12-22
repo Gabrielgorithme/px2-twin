@@ -77,12 +77,22 @@ Moved 2026-12-22, after a pass on d3d11 on Winder (over SSH). Seconds the browse
 | `test_va_look::test_dark_cue_materials_and_remembered`, two browsers | 24 each | 9, 6 | all 38 equal |
 | `test_ws_v_a` desktop, phone | 29, 15 | 6, 6 | equal but three inked-pixel counts by 1 of 3,500-7,000 (asserted: above 0) |
 | `test_animate`, the one browser of the file | 28 | 15 | all 5,512 equal |
+| `test_twin11::test_polish_selftest` desktop, phone | 22, 12 | 8, 8 | all 194 equal but rounding (1e-11) |
+| `test_twin11` shot, effort, viewer at 390 (nightly) | 82, -, - * | 78, 10, 17 | shot: all 124 equal; the other two were run on the card only |
+| `test_string_wrap` (nightly) | 103 * | 20 | equal but timings |
+| `test_toy_trigger` (nightly) | 437 * | 77 | equal but the hand-timed drag (touch 1.97, 2.19 deg: the last move waits for a slow frame) and a step count |
+| `test_effort` strbal, p2_pick (nightly) | 36, - * | 87, 55 | strbal: all 122 equal; p2_pick was run on the card only |
+
+\* Nightly tests: no suite runs on Winder, so one run of 12-22 there. `test_effort`'s seconds are mostly the server's
+first solve, done before the 36 s run; its browser used 21 s of processor time on the card, 208 s on SwiftShader.
+`test_effort_selftest_p2_pick_strbal` fails with both on the figure 0.75: the page shows 0.82, which
+`test_as_size_post_root_at_the_154_gr_stop_peak` in the same file expects since the 7075 yield became 460 MPa.
 
 `test_view_mesh` and `test_limb_root_twin` open their page with `&fedetail=lite`, the page's own switch
 (`fe_stress.js detailLevel`): the light stress detail SwiftShader picks by itself stays what they test on a graphics
 card. `test_toy_loads` shows no stress colours. That the page picks light detail by itself on a software renderer is
 checked by `test_va_black::test_accuracy_tag`, without the switch: that file stays on SwiftShader.
-`test_shot` and `test_animate` open theirs with `&shadows=0`, the page's own switch: SwiftShader draws none by itself.
+`test_shot`, `test_animate`, `test_effort` and `test_twin11` open theirs with `&shadows=0`, the page's own switch: SwiftShader draws none by itself.
 
 Compared, not moved: `test_toy_fe` (39 s on the card, 237 s on SwiftShader). It is red on main with both, and the card
 only changes which assertion is reached first: the model-against-model part, the live peaks and the counters are equal;
@@ -96,8 +106,6 @@ Compared, stay on SwiftShader (the card, Winder 12-22):
 - `test_outline_merge`: passes (25 s, SwiftShader 91 s), but the pixel counts of the two outline paths differ a little
   (289 against 292 pixels of 1.4 million): rule 4 below asks for identical numbers.
 - `test_va_edge`: a pixel test, not run on the card. `test_va_black`: see above.
-
-Not compared yet: `test_toy_trigger`, `test_string_wrap`, `test_effort`, `test_twin11`.
 
 `test_perf` and `test_toy_perf` pass on the card on Winder (114 s, and 25 + 8 s). Their counters (uploads, compiles,
 page changes, draw calls) mean the same there. The millisecond limits: the paired cuts (94 % and 87 %, limits 60 % and

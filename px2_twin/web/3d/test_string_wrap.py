@@ -73,6 +73,7 @@ def _locate(P: np.ndarray, q: np.ndarray) -> tuple[float, float]:
 def test_string_wrap_browser(twin_server):
     import urllib.request
 
+    from browser_flags import gpu_flags
     from browser_life import Headless
     from headless_dump import alive, kill_profile
     from render_checks import BROWSERS, QUIET_FLAGS
@@ -92,8 +93,7 @@ def test_string_wrap_browser(twin_server):
     defn = load_definition("p2_pick")
     polys = cam_polylines(defn, build_design(defn))
     full = {k: np.asarray(p[0] if isinstance(p, tuple) else p)[:, :2] for k, p in zip(("primary", "cable"), polys[:2])}
-    gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-    hb = Headless(browser, 1600, 1000, gpu, QUIET_FLAGS, tag="px2wrap_")
+    hb = Headless(browser, 1600, 1000, gpu_flags(), QUIET_FLAGS, tag="px2wrap_")
     try:
         c = hb.page()
         c.call("Page.enable")
