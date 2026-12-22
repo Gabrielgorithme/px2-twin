@@ -56,7 +56,10 @@
    }
   },
   "M6x16 Countersunk": {
-   "group": "handle: knob screw",
+   "group": "handle: knob screw (M6x20 in his CAD since KNOB-M6X20-CAD, 2026-12-22; same thread, head and grade, so the length-independent hand check still applies)",
+   "also": [
+    "M6x20 Countersunk"
+   ],
    "used_by": [
     "AS-SIZE-FE hand check of the M6 countersunk 10.9 (docs/as_size_fe/hand_xcheck.json)"
    ],
