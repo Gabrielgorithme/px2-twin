@@ -1,0 +1,15 @@
+{
+ "entries": [],
+ "solved_not_exported": {
+  "note": "TENSIONER-CORNER (12-22): the Tensioner with the rear corner R3 and its lower edge rounded R1.5 (docs/fe/inputs/Tensioner_2026-12-22.step), 1 kN of cable at each CableKnob (b), brace direction, linear (scale by Ts). Solved on the study's copy STEP, face for face the same as the saved part's. Not mapped to the twin (TENSIONER-FIELD). Results: docs/tens_resolve/corner/results.json. Replaces TENSIONER-FILLET-REJUDGE's root solve.",
+  "part": "Tensioner#1",
+  "studies": [
+   {
+    "fe_key": "9e4bed245bf73766",
+    "load_case": "b_brace_per_kN_root_corner",
+    "case_group": "shot_peak",
+    "converged": true
+   }
+  ]
+ }
+}

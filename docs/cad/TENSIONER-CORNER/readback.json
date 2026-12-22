@@ -1,0 +1,77 @@
+{
+ "interference_changed_before_after_mm3": {
+  "Load": {
+   "('HandleStock-1', 'Tensioner-1')": [
+    null,
+    0.0357
+   ],
+   "('HandleLeft-1', 'HandleStock-1')": [
+    62601.3937,
+    62600.1122
+   ],
+   "('HandleLeft-1', 'M4x30-6')": [
+    31.4164,
+    31.4169
+   ]
+  },
+  "Preload": {
+   "('M4x30-5', 'SliderBody_MidPlate2-1')": [
+    null,
+    0.0003
+   ],
+   "('HandleStock-1', 'Tensioner-1')": [
+    null,
+    0.0357
+   ],
+   "('M4x30-5', 'SliderBody_MidPlate2-2')": [
+    null,
+    0.0003
+   ],
+   "('HandleLeft-1', 'HandleStock-1')": [
+    62601.7495,
+    62600.1122
+   ]
+  }
+ },
+ "pairs_checked": {
+  "Load": 50,
+  "Preload": 52
+ },
+ "parts": {
+  "HandleLeft": {
+   "volume_mm3": 62599.521,
+   "mass_g": 169.0187,
+   "errors": [],
+   "bodies": 1,
+   "inventory_diff": [],
+   "last_features": [
+    "Sk_TensionerCornerRelief",
+    "Cut_TensionerCornerRelief"
+   ]
+  },
+  "HandleRight": {
+   "volume_mm3": 60570.769,
+   "mass_g": 163.5411,
+   "errors": [],
+   "bodies": 1,
+   "inventory_diff": [],
+   "last_features": [
+    "Sk_TensionerCornerRelief",
+    "Cut_TensionerCornerRelief"
+   ]
+  },
+  "Tensioner": {
+   "volume_mm3": 19766.036,
+   "mass_g": 55.5426,
+   "errors": [],
+   "bodies": 1,
+   "inventory_diff": [
+    "body 0: concave R2.000 faces 2 -> 0"
+   ],
+   "last_features": [
+    "Fillet25",
+    "Fillet_RearCornerEdge"
+   ]
+  }
+ }
+}

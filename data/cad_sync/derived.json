@@ -5238,6 +5238,24 @@
    ],
    "readers": [
     "docs/tens_resolve/fillet/cases.py"
+   ],
+   "superseded_by": "docs/fe/inputs/Tensioner_2026-12-22.step (TENSIONER-CORNER; kept: input of TENSIONER-FILLET-REJUDGE's results, volume 19773.5947 -> 19766.0298 mm3)"
+  },
+  {
+   "derived": "docs/fe/inputs/Tensioner_2026-12-22.step",
+   "what": "Tensioner with the rear corner R3 and Fillet_RearCornerEdge R1.5 (TENSIONER-CORNER), SolidWorks STEP export after the last save; volume 19766.0298 mm3, SolidWorks 19766.036; part frame as the 12-20 copy; same faces as the study's scratch copy r30_e15 (210 faces, difference 0.0)",
+   "task": "TENSIONER-CORNER",
+   "read_on": "2026-12-22T04:08",
+   "sources": [
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "b286aa92291eb9338b370216e2b3785d8a69f79bb94f03a2a3deb532155b8425",
+     "mtime": "2026-12-22 04:03",
+     "basis": "hashed after the save, unchanged after the export (docs/cad/TENSIONER-CORNER/CHANGE_LOG.md)"
+    }
+   ],
+   "readers": [
+    "docs/tens_resolve/corner/cases.py"
    ]
   }
  ]
