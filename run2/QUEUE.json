@@ -581,7 +581,7 @@
    "acceptance": [
     "Both `or True` gone, stow floor pinned to PASS with a positive margin, each check shown to fail under a deliberate mutation."
    ],
-   "est_h": 0.75,
+   "est_h": 1.0,
    "mem_class": "browser",
    "test_budget_min": 20
   },
@@ -806,6 +806,28 @@
    "est_h": 3.0,
    "mem_class": "browser",
    "test_budget_min": 45,
+   "audit": "full"
+  },
+  {
+   "id": "BOLTGUIDE-WALLS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "DRYFIRE-RING"
+   ],
+   "dep_reason": {
+    "DRYFIRE-RING": "the corrected depth and path of the rebounding string"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Bolt guide: front walls cut below the string line in his CAD, so a dry fire's rebound does not hit them (about 1.3 mm today)",
+   "spec": "run2/specs/BOLTGUIDE-WALLS.md",
+   "acceptance": [
+    "The string clears the guide over the whole dry-fire motion, the bolt is held as before, only BoltGuide changed, backup path noted, one simple old-against-new picture."
+   ],
+   "est_h": 0.75,
+   "mem_class": "sw",
+   "test_budget_min": 5,
    "audit": "full"
   },
   {

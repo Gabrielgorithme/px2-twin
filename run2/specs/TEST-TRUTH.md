@@ -13,6 +13,7 @@ Audit follow-ups 2.3 and 2.8 (12-21): two assertions end in `or True`, and the s
 ## Files
 - Read: above
 - Change: those two test files, `docs/handoffs/TEST-TRUTH.md`
+- Change also: `px2_twin/web/3d/checks/string_clearance.py` and a small test for it (step 4)
 - Must not change: product code; any other assertion
 
 ## Numeric rules
@@ -22,13 +23,14 @@ Audit follow-ups 2.3 and 2.8 (12-21): two assertions end in `or True`, and the s
 1. Rewrite each `or True` line as the check its comment intends, or delete it if another assertion covers it. Output: which, and why.
 2. Pin the stow floor: status PASS and margin positive.
 3. Break each checked thing once on purpose. Output: three failures quoted, then restored.
-4. Grep the tests for other `or True` and `assert True`. Output: list, not fixed here.
+4. `px2_twin/web/3d/checks/string_clearance.py` caps every depth at the string radius when a part's raw mesh is not watertight (found by DRYFIRE-RING's audit). If DRYFIRE-RING has not fixed it: merge vertices before the watertight test. Then run it once again for the one claim that rests on it (TWIN-UI2.1: "no contact deeper than 1.000 mm, one string radius", which looks like the cap). Output: old and new depths; a real contact goes in the handoff, not fixed here.
+5. Grep the tests for other `or True` and `assert True`. Output: list, not fixed here.
 
 ## Done when
 No `or True` in the two lines; each of the three checks fails under its mutation.
 
 ## Size and budget
-- Size: 0.75 agent-hours.
+- Size: 1 agent-hours.
 - Test budget: 20 min.
 - Memory class: browser
 - needs_sw: none
