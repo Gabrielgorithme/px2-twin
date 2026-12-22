@@ -543,7 +543,7 @@ export class FEStressView {
     this.catalog = null; // GET /api/fe_fields response
     this.byPart = {}; // part node -> [summary, ...]
     this.byId = {}; // field id -> summary
-    this.data = new Map(); // field id -> { meta, u: Float32Array, flags: Uint8Array, attrU, attrFlag, hist, bases }
+    this.data = new Map(); // field id -> { meta, u: Float32Array, flags: Float32Array (0 to 3), attrU, attrFlag, hist, bases }
     this._dmeshData = new Map(); // `${fieldId}|${level}` -> dmesh field record
     this.dmeshGeoms = new Map(); // `${part}|${key}|${level}` -> { geometry, nVerts, nTris, key, level }
     this.dmeshLoading = new Map(); // `${part}|${key}|${level}` -> Promise
@@ -795,7 +795,9 @@ export class FEStressView {
 
   _buildRecord(meta, uArr, flagArr, bases = null, extra = null) {
     const u = uArr instanceof Float32Array ? uArr : new Float32Array(uArr);
-    const flags = flagArr instanceof Uint8Array ? flagArr : new Uint8Array(u.length);
+    // PLAY-FIRST-PULL-SMOOTH: the flags (0 to 3) as floats, what the shader reads them as. As bytes, Direct3D builds the
+    // field's vertex shader a second time at its first draw, and no frame is drawn for 130 to 170 ms (measured 12-22).
+    const flags = flagArr instanceof Uint8Array ? Float32Array.from(flagArr) : new Float32Array(u.length);
     const ncList = extra?.notConverged ?? meta?.not_converged ?? [];
     // GPU-3: the solve's held faces (exporter bc_regions) -> flag 2, faded by uFeHeldDim; a not-converged vertex keeps
     // flag 1 (hatched). A field without bc_regions loads as before (no flag 2). A non-number value -> flag 3 (dark grey).
