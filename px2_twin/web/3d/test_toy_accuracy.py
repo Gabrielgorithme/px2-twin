@@ -5,8 +5,8 @@ behind a click, and the proof that Play agrees with the timeline.
    (draw on the hooks curve, latched, trigger angles, shot times at the timeline's bolt and EA, ring-down to 20 ms);
    every scalar, pose and force the two samples share is compared here. Each difference beyond T-state (0.1 % of the
    quantity's scale over the timeline, floors 0.02 mm / 0.02 deg / 0.1 N) must be in the exception table of
-   docs/handoffs/TOY-ACC.md: the size stated for that one quantity in that one segment (no wildcard, no size shared by
-   unit). Any other difference fails, and so does a stated size that no difference uses any more (a stale one). Two
+   docs/handoffs/TOY-ACC.md: the size stated for that one quantity in that one segment, on that side of the timeline (no
+   wildcard, no size shared by unit). Any other difference fails, and so does a stated size that no difference uses any more (a stale one). Two
    mutations of the walk (5 N on the hand force, 0.3 deg on a cushion) must fail it;
 2. the markers: in each enumerated state the page's quiet markers are exactly the assumptions active in it; each opens
    its note on click; with Play off the page has none of it;
@@ -85,7 +85,8 @@ def test_no_validated_claim_in_play():
 
 def _exceptions() -> list[dict]:
     """The handoff's exception table, one dict per (quantity, segment). Its rows: | E# | cause | and
-    | E# | `quantity` | `segment` size unit; `segment` size unit ... |. A quantity is one exact key: no wildcard."""
+    | E# | `quantity` | `segment` sizes unit; `segment` sizes unit ... |. A quantity is one exact key: no wildcard. Sizes
+    are signed, Play minus timeline: -a (Play below, at most a), +b (Play above, at most b) or -a/+b."""
     sec = HANDOFF.read_text(encoding="utf-8").split("## Exception table", 1)[1].split("\n## ", 1)[0]
     causes, rows = {}, []
     for ln in sec.splitlines():
@@ -100,9 +101,10 @@ def _exceptions() -> list[dict]:
         key = re.fullmatch(r"`((?:scalar|pose|force|contact)\.[\w.]+)`", cells[1])
         assert key, f"not one exact quantity: {cells[1]}"
         for part in cells[2].split(";"):
-            m = re.fullmatch(r"`(\w+/\w+)` (\d+(?:\.\d+)?(?:e[-+]?\d+)?) ([A-Za-z/%]+)", part.strip())
-            assert m, f"not `segment` size unit: {part!r} in {ln}"
-            rows.append({"id": cells[0], "key": key[1], "segment": m[1], "size": float(m[2]), "unit": m[3]})
+            m = re.fullmatch(r"`(\w+/\w+)` (?=[-+])(?:-(\d+(?:\.\d+)?))?/?(?:\+(\d+(?:\.\d+)?))? ([A-Za-z/%]+)", part.strip())
+            assert m, f"not `segment` signed sizes unit: {part!r} in {ln}"
+            rows.append({"id": cells[0], "key": key[1], "segment": m[1], "unit": m[4],
+                         "sizes": {s: float(v) for s, v in (("-", m[2]), ("+", m[3])) if v}})
     assert {r["id"] for r in rows} == set(causes), "every cause has sizes and every size a cause"
     seen = [(r["segment"], r["key"]) for r in rows]
     assert len(set(seen)) == len(seen), f"listed twice: {sorted({k for k in seen if seen.count(k) > 1})}"
@@ -114,7 +116,7 @@ def test_handoff_tables():
     for head in ("## Exception table", "## Marker table", "## Decisions"):
         assert head in txt, head
     ex = _exceptions()
-    assert len({r["id"] for r in ex}) >= 5 and all(r["size"] > 0 and r["cause"] for r in ex), ex
+    assert len({r["id"] for r in ex}) >= 5 and all(r["sizes"] and all(v > 0 for v in r["sizes"].values()) and r["cause"] for r in ex), ex
     assert not [r for r in ex if "cushion" in r["key"]], "Play's cushions follow the timeline's law: no exception"
     # the draw phase's hooks curve against the timeline's nut-seat curve is a row
     assert any(r["segment"] == "draw/draw" and r["key"] == "scalar.string_force_N" and "hooks" in r["cause"] and "nut" in r["cause"] for r in ex)
@@ -144,9 +146,9 @@ def _bound(key: str, unit: str, peaks: dict) -> float:
 
 def judge(walk: dict, exceptions: list[dict]) -> tuple[list, dict]:
     """Every difference beyond T-state against the table: (unlisted differences, uses per stated size). A difference is
-    listed only by the size stated for its own quantity in its own segment."""
+    listed only by the size stated for its own quantity in its own segment, on its own side (Play above or below)."""
     table = {(r["segment"], r["key"]): r for r in exceptions}
-    bad, used = [], {f"{r['id']} {r['segment']} {r['key']}": 0 for r in exceptions}
+    bad, used = [], {f"{r['id']} {r['segment']} {r['key']} {s}": 0 for r in exceptions for s in r["sizes"]}
     for row in walk["rows"]:
         seg = f"{row['phase']}/{row['segment']}"
         for k, (a, b) in row["vals"].items():
@@ -155,8 +157,9 @@ def judge(walk: dict, exceptions: list[dict]) -> tuple[list, dict]:
             if d <= _bound(k, u, walk["peaks"]):
                 continue
             r = table.get((seg, k))
-            if r and r["unit"] == u and d <= r["size"]:
-                used[f"{r['id']} {seg} {k}"] += 1
+            side = "+" if b > a else "-"
+            if r and r["unit"] == u and d <= r["sizes"].get(side, 0.0):
+                used[f"{r['id']} {seg} {k} {side}"] += 1
             else:
                 bad.append((row["i"], seg, k, a, b, round(d, 6), u))
     return bad, used
