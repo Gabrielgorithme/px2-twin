@@ -2070,6 +2070,9 @@ export async function enterPlay(api) {
   if (params.get("toylite") === "1") setLite(true);
   render();
   applyLinkSettings(params); // TOY-POLISH: a link's start point and settings
+  // the dry fire's pack, asked for now, not first when the string latches: it is about 2 MB since DRYFIRE-RING and was still
+  // arriving when a bolt loaded and shot at once left the nut (syncLoad and setEa ask for it again only if it is not here)
+  shot.want(null, sel.ea);
   raf = requestAnimationFrame(frame);
   mvTimer = setInterval(warmMv, 1000); // first-contact freeze (12-21): moving records built off the main thread
   return toy;
