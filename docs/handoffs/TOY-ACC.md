@@ -12,9 +12,9 @@ why. The numbers that matter:
   nut-seat curve (where the nut will hold it). Both are simulated. The difference is a different geometry, not an
   error of either one.
 - **Hand force on the lever: at most 3.1 N** (same cause).
-- **Finger force on the trigger: at most 0.32 N.** Play uses the trigger's flat statics model. The timeline uses the
+- **Finger force on the trigger: at most 0.339 N.** Play uses the trigger's flat statics model. The timeline uses the
   largest-pull model.
-- **The seam at the break: 0.36° on the cams at t = 0 of the shot.** Play's release replay hands over to the shot
+- **The seam at the break: 0.398° on the cams at t = 0 of the shot.** Play's release replay hands over to the shot
   replay there.
 
 After the break, Play replays the shot sim's own records and agrees within T-state except where the nock speed
@@ -22,7 +22,7 @@ changes fastest: near the stop peak at about 8.4 ms (2.5 N on the string, 0.10 m
 ring-down sample at about 18.8 ms (0.18 m/s). The cause is the resolution of the shot pack (records every 10 µs; the
 timeline's records are every 0.5 µs, 5 µs in the ring-down).
 
-Play also leaves the cushions where they rest (a Play finding, below). The release frames are not compared: each side
+The three cushions follow the carriage within T-state (PLAY-CUSHIONS, TOY-ACC-PER-QUANTITY). The release frames are not compared: each side
 uses a different model of the nut and sear opening.
 
 In Play, a small **accuracy** chip in the state strip opens a card. The card lists, for the current state:
@@ -39,25 +39,73 @@ Each assumption in force shows as one quiet marker at its place; click it for th
 ## Exception table
 
 Every difference beyond T-state in the agreement walk (`test_toy_accuracy.py::test_play_accuracy`, helper
-`px2_twin/web/3d/toy/agree_walk.js`). The test fails on any difference not covered by a row: its segment, its
-quantity, and at most the stated size in that quantity's unit. It also fails on a row no difference uses any more.
+`px2_twin/web/3d/toy/agree_walk.js`). Each size belongs to one quantity in one segment: it is the largest difference
+the walk measured there (simulated), rounded up to 3 figures, and signed as Play minus timeline: `+` where Play is above,
+`-` where it is below, both where both occur. The test fails on any difference not listed or larger
+than its own size, and on a size no difference uses any more. It also checks that the walk can fail: 5 N on the hand
+force or 0.3° on a cushion, in any one segment, fails it (TOY-ACC-PER-QUANTITY, 12-22; before, a size covered every
+quantity of its unit in the row, so the string's 21.5 N also covered the hand force).
 
 T-state is 0.1 % of the quantity's scale over the timeline:
 - for loads, the scale is the largest |value|;
 - for poses, it is the excursion (largest minus smallest value);
 - floors are 0.02 mm, 0.02° and 0.1 N.
 
-| # | segments | quantities | largest | cause |
-|---|---|---|---|---|
-| E1 | `draw/draw` `latch/close` `latch/pull_away` | `scalar.string_force_N` `scalar.Tp_N` `scalar.Ts_N` `force.hand_on_lever` `scalar.string_on_carriage_N` `scalar.limb_energy_J` `scalar.limb_sigma_MPa` `scalar.limb_strain_pct` `scalar.cam_phi_deg` `scalar.limb_tip_deg` `scalar.draw_mm` `pose.cam_*` `pose.limb_tip_*` | 21.5 N; 2.79 deg; 1.33 mm; 5.45 MPa; 0.0156 %; 0.792 J | The draw phase's hooks curve (Play: the cocking pack's hooks table, the string on the hooks) against the timeline's nut-seat curve (the string at the nut seat). Two different simulated geometries, so the bow sits at a slightly different draw for the same lever angle. String force: 5.6 N at mid draw (3.3 %), 18.6 N near the rear stop (the timeline's gap to the rear stop included). Ts: 21.5 N. Hand: 3.06 N. Cams: 2.79°, 1.26 mm. Limb tips: 0.50°. draw_mm 1.32 mm across the hooks+nut hand-over: Play draws at the hand-over's Tp; the timeline uses the TWIN-SNAP held drawing. |
-| E2 | `latch/close` | `pose.sear.angle_deg` `pose.trigger.angle_deg` | 0.126 deg | The sear and trigger between latch_contact's frames while the sear lifts over the nut: the timeline interpolates between its frames, Play evaluates the latch table at its own travel. Size re-measured 12-21 (PLAY-CUSHIONS walk) after TRIG-INSERT rebuilt the trigger outline from CAD and re-ran the trigger and latch tables; was 0.0937 deg. |
-| E3 | `draw/draw` `stow/return_cocked` | `scalar.latch_t_mm` | 104 mm | Display convention: the timeline clamps the latch travel at its 40 mm window; Play reports the travel itself (up to 143 mm). The same quantity, not clamped in Play. |
-| E4 | `return/rest` | `pose.nut.angle_deg` `pose.trigger.angle_deg` | 12.8 deg | The timeline's return loop sweeps nut and trigger back to their start over the rest samples; Play's rest state shows them at rest. |
-| E6 | `trigger_pull/trigger_pull` | `force.trigger_finger` | 0.339 N | Different trigger pull models: the timeline shows the largest-pull model, Play's finger uses the trigger pack's statics_flat model (play_model). Size re-measured 12-21 (PLAY-CUSHIONS walk) after TRIG-INSERT rebuilt the trigger outline from CAD and re-ran the trigger and latch tables; was 0.32 N. |
-| E7 | `launch/launch` `after_shot/after_shot` `after_shot/ring_down` | `pose.nut.angle_deg` `pose.sear.angle_deg` `pose.trigger.angle_deg` | 33.2 deg | After the break the latch is drawn by different models: Play by TRIG-STOPS' release replay with the live trigger, the timeline by latch_contact's release frames. |
-| E8 | `launch/launch` | `pose.cam_*` `pose.limb_tip_*` | 0.398 deg; 0.180 mm | The release seam at the shot's t = 0: Play hands its release replay over to the shot replay there; the timeline starts at the shot sim's first record. Size re-measured 12-21 (PLAY-CUSHIONS walk) after TRIG-INSERT rebuilt the trigger outline from CAD and re-ran the trigger and latch tables; was 0.364 deg; 0.165 mm. |
-| E9 | `after_shot/after_shot` `after_shot/ring_down` | `scalar.Tp_N` `scalar.Ts_N` `scalar.v_nock_mps` | 2.54 N; 0.184 m/s | Where the nock speed changes fastest, the replay sits between the shot pack's records (10 µs apart); the timeline draws the sims' finer records (shot sim 0.5 µs, ring-down 5 µs). Around the stop peak at 8.4 to 8.5 ms: 2.54 N, 0.102 m/s. In the ring-down at about 18.76 ms, where the nock speed falls 2.3 m/s per 10 µs record: 0.184 m/s. The pack itself replays its own 10 µs records within 0.0100 m/s (its manifest's replay_error, bound 0.01). |
-| E10 | `catch/unstow` `stow/tilt` | `pose.cushion_closer.angle_deg` | 0.249 deg | PLAY-CUSHIONS (12-21): not a Play-vs-timeline difference but a tie inside the timeline's own law. The timeline's stow samples put the closer rod on a vertex of stow_kinematics' closer-rod path (vertex 83, 3.6e-7 mm off), where `cycle_smooth.cushion_poses`' nearest segment is a tie between the two neighbouring segments; rounding noise picks one (the timeline itself gives -2.150 deg at sample 24 and -2.231 deg at the same pose at 168). Play's carriage, 2e-5 mm and 1.3e-4 deg from the timeline's, picks the other: 0.0810 deg seen. The size is the law's largest turn between neighbouring path segments, 0.249 deg (median 0.156). Removed when the law's tangent is made continuous at the vertices. |
+| # | cause |
+|---|---|
+| E1 | The draw phase's hooks curve (Play: the cocking pack's hooks table, the string on the hooks) against the timeline's nut-seat curve (the string at the nut seat). Two different simulated geometries, so the bow sits at a slightly different draw for the same lever angle. Near the rear stop the timeline's gap to the rear stop is included. draw_mm across the hooks+nut hand-over: Play draws at the hand-over's Tp; the timeline uses the TWIN-SNAP held drawing. |
+| E2 | The sear and trigger between latch_contact's frames while the sear lifts over the nut: the timeline interpolates between its frames, Play evaluates the latch table at its own travel. |
+| E3 | Display convention: the timeline clamps the latch travel at its 40 mm window; Play reports the travel itself (up to 143 mm). The same quantity, not clamped in Play. |
+| E4 | The timeline's return loop sweeps the nut back to its start over the rest samples; Play's rest state shows it at rest. |
+| E6 | Different trigger pull models: the timeline shows the largest-pull model, Play's finger uses the trigger pack's statics_flat model (play_model). |
+| E7 | After the break the latch is drawn by different models: Play by TRIG-STOPS' release replay with the live trigger, the timeline by latch_contact's release frames. |
+| E8 | The release seam at the shot's t = 0: Play hands its release replay over to the shot replay there; the timeline starts at the shot sim's first record. |
+| E9 | Where the nock speed changes fastest, the replay sits between the shot pack's records (10 µs apart); the timeline draws the sims' finer records (shot sim 0.5 µs, ring-down 5 µs): around the stop peak at 8.4 to 8.5 ms, and in the ring-down at about 18.76 ms, where the nock speed falls 2.3 m/s per 10 µs record. The pack itself replays its own 10 µs records within 0.0100 m/s (its manifest's replay_error, bound 0.01). |
+
+| # | quantity | largest difference (Play minus timeline), segment by segment |
+|---|---|---|
+| E1 | `force.hand_on_lever` | `draw/draw` -0.469/+2.65 N; `latch/close` +3.07 N |
+| E1 | `pose.cam_left.angle_deg` | `draw/draw` -0.967 deg; `latch/close` -2.79 deg; `latch/pull_away` -2.79 deg |
+| E1 | `pose.cam_left.origin_B.x` | `draw/draw` +0.0544 mm; `latch/close` +0.0960 mm |
+| E1 | `pose.cam_left.origin_B.y` | `draw/draw` -0.416 mm; `latch/close` -1.26 mm; `latch/pull_away` -1.26 mm |
+| E1 | `pose.cam_right.angle_deg` | `draw/draw` +0.967 deg; `latch/close` +2.79 deg; `latch/pull_away` +2.79 deg |
+| E1 | `pose.cam_right.origin_B.x` | `draw/draw` +0.0544 mm; `latch/close` +0.0960 mm |
+| E1 | `pose.cam_right.origin_B.y` | `draw/draw` +0.416 mm; `latch/close` +1.26 mm; `latch/pull_away` +1.26 mm |
+| E1 | `pose.limb_tip_left.angle_deg` | `draw/draw` -0.160 deg; `latch/close` -0.503 deg; `latch/pull_away` -0.504 deg |
+| E1 | `pose.limb_tip_left.origin_B.x` | `draw/draw` +0.0351 mm; `latch/close` -0.0440/+0.0522 mm; `latch/pull_away` -0.0440 mm |
+| E1 | `pose.limb_tip_left.origin_B.y` | `draw/draw` -0.391 mm; `latch/close` -1.17 mm; `latch/pull_away` -1.17 mm |
+| E1 | `pose.limb_tip_right.angle_deg` | `draw/draw` +0.160 deg; `latch/close` +0.503 deg; `latch/pull_away` +0.504 deg |
+| E1 | `pose.limb_tip_right.origin_B.x` | `draw/draw` +0.0351 mm; `latch/close` -0.0440/+0.0522 mm; `latch/pull_away` -0.0440 mm |
+| E1 | `pose.limb_tip_right.origin_B.y` | `draw/draw` +0.391 mm; `latch/close` +1.17 mm; `latch/pull_away` +1.17 mm |
+| E1 | `scalar.Tp_N` | `draw/draw` +2.19 N; `latch/close` +7.90 N; `latch/pull_away` +7.93 N |
+| E1 | `scalar.Ts_N` | `draw/draw` +6.04 N; `latch/close` +21.4 N; `latch/pull_away` +21.5 N |
+| E1 | `scalar.cam_phi_deg` | `draw/draw` -0.967 deg; `latch/close` -2.79 deg; `latch/pull_away` -2.79 deg |
+| E1 | `scalar.draw_mm` | `latch/close` +0.719 mm; `latch/pull_away` -1.30/+0.719 mm |
+| E1 | `scalar.limb_energy_J` | `draw/draw` +0.159 J; `latch/close` +0.790 J; `latch/pull_away` +0.792 J |
+| E1 | `scalar.limb_sigma_MPa` | `draw/draw` +1.89 MPa; `latch/close` +5.45 MPa; `latch/pull_away` +5.29 MPa |
+| E1 | `scalar.limb_strain_pct` | `draw/draw` +0.00539 %; `latch/close` +0.0156 %; `latch/pull_away` +0.0151 % |
+| E1 | `scalar.limb_tip_deg` | `draw/draw` -0.160 deg; `latch/close` -0.503 deg; `latch/pull_away` -0.504 deg |
+| E1 | `scalar.string_force_N` | `draw/draw` +5.65 N; `latch/close` +18.5 N; `latch/pull_away` +18.6 N |
+| E1 | `scalar.string_on_carriage_N` | `latch/pull_away` -0.702 N |
+| E2 | `pose.sear.angle_deg` | `latch/close` -0.0626/+0.0937 deg |
+| E2 | `pose.trigger.angle_deg` | `latch/close` -0.126/+0.0213 deg |
+| E3 | `scalar.latch_t_mm` | `draw/draw` +104 mm; `stow/return_cocked` +103 mm |
+| E4 | `pose.nut.angle_deg` | `return/rest` -12.8 deg |
+| E6 | `force.trigger_finger` | `trigger_pull/trigger_pull` -0.339 N |
+| E7 | `pose.nut.angle_deg` | `after_shot/after_shot` -18.5 deg; `after_shot/ring_down` -18.5 deg; `launch/launch` -18.5/+33.1 deg |
+| E7 | `pose.sear.angle_deg` | `after_shot/after_shot` +0.556 deg; `after_shot/ring_down` +0.556 deg; `launch/launch` -30.7/+7.30 deg |
+| E7 | `pose.trigger.angle_deg` | `after_shot/after_shot` +0.296 deg; `after_shot/ring_down` +0.296 deg; `launch/launch` -0.717/+13.7 deg |
+| E8 | `pose.cam_left.angle_deg` | `launch/launch` +0.398 deg |
+| E8 | `pose.cam_left.origin_B.y` | `launch/launch` +0.180 mm |
+| E8 | `pose.cam_right.angle_deg` | `launch/launch` -0.398 deg |
+| E8 | `pose.cam_right.origin_B.y` | `launch/launch` -0.180 mm |
+| E8 | `pose.limb_tip_left.angle_deg` | `launch/launch` +0.0735 deg |
+| E8 | `pose.limb_tip_left.origin_B.y` | `launch/launch` +0.164 mm |
+| E8 | `pose.limb_tip_right.angle_deg` | `launch/launch` -0.0735 deg |
+| E8 | `pose.limb_tip_right.origin_B.y` | `launch/launch` -0.164 mm |
+| E9 | `scalar.Tp_N` | `after_shot/after_shot` +1.18 N |
+| E9 | `scalar.Ts_N` | `after_shot/after_shot` +2.54 N |
+| E9 | `scalar.v_nock_mps` | `after_shot/after_shot` +0.102 m/s; `after_shot/ring_down` +0.184 m/s |
 
 These samples are not compared:
 - the 9 release samples: a different model on each side, as in E7;
@@ -126,8 +174,8 @@ The notes and the card are explanations, not readouts. They are left out of the 
   moved. The marker test found it. The frame signature in `mode.js` now includes the two switches.
 - **The shot replay clock.** `toy.shotAt(t)` now advances the release replay's clock with the shot time, so a shot
   drawn at a time shows the release at that time.
-- **The cushions (E5) are left unfixed** and listed as an exception. Moving them is display work outside this task's
-  scope. Nothing in Play's loads reads them.
+- **The cushions (E5) were left unfixed** here as display work outside this task's scope; PLAY-CUSHIONS (12-21) fixed
+  them. Nothing in Play's loads reads them.
 - **The hand marker** sits next to the part that is held.
 - **`agree_walk.js` lives under `toy/`** as a test-only module. Only the test imports it; it is never loaded by Play
   or the default page.
@@ -159,7 +207,7 @@ Checked in a real browser at 1920×1080 with mouse events (a scratch probe, not 
 
 ## Findings for later
 
-- The cushions do not follow the carriage in Play (E5). Fixed by PLAY-CUSHIONS (12-21): Play places them by the timeline's law; E5 removed from the table.
+- The cushions do not follow the carriage in Play (E5). Fixed by PLAY-CUSHIONS (12-21): Play places them by the timeline's law; E5 removed from the table. Its rounding tie (E10) went with the continuous tangent of TOY-ACC-PER-QUANTITY (12-22).
 - After a Reset, the HUD keeps the last shot's rows until the next shot (stale until redrawn). It is not wrong for the
   shot it names, but it outlives that shot.
 - Packs record no T-port value. Recording one in each pack's manifest would let the card show it.

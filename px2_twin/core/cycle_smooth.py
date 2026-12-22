@@ -33,7 +33,7 @@ from typing import Any
 
 import numpy as np
 
-VERSION = "1.3.0"  # TWIN-COCK: iglidur cushions posed on their pins along the slot. 1.2.0 STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
+VERSION = "1.3.1"  # TOY-ACC-PER-QUANTITY: closer cushion on a tangent continuous at the path's vertices. 1.3.0 TWIN-COCK: iglidur cushions posed on their pins along the slot. 1.2.0 STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
 DENSE_TOL_MM = 1.0  # stated: drawn shot motion within 1 mm of shot_dynamics' native samples (straight-line blend)
 DENSE_ARM_MM = 40.0  # lever arm turning the cam and tip angles into mm for the thinning (assumed part size)
 BOLT_SHAFT_R_MM = 2.5  # BAL-08 Ø5 shaft (px2_twin/sims/bolt/bolts_v1.json shaft.od_mm), assumed design value
@@ -235,7 +235,8 @@ def taut_half(x_hold: float, circles, tangent_xy) -> list[tuple[float, float]]:
 #   rear pin: the straight rear slot (+X);
 #   front pin: the straight front slot (+X), or on stow_kinematics' front arc the clockwise tangent;
 #   closer rod: the straight front slot (+X) while the carriage is upright, else the tangent of stow_kinematics'
-#   closer-rod path (its samples) at the nearest point.
+#   closer-rod path (its samples) at the nearest point: at a vertex the bisector of its two segments, in between the
+#   blend of the segment's two vertex tangents, so the angle has no step at a vertex (TOY-ACC-PER-QUANTITY).
 CUSHIONS = {"cushion_rear": "rear pin", "cushion_front": "front pin", "cushion_closer": "closer rod"}
 ON_ARC_MM = 0.5  # a front pin within this of the arc radius, ahead of the arc centre, is on the stow curve
 
@@ -243,6 +244,26 @@ ON_ARC_MM = 0.5  # a front pin within this of the arc radius, ahead of the arc c
 def _deg(dx: float, dz: float) -> float:
     """RigidPose XZ angle (axis (0,-1,0): from +X toward +Z) of the direction (dx, dz)."""
     return math.degrees(math.atan2(dz, dx))
+
+
+def _path_tangent(ux, uz, L2, segs, j: int, t: float) -> tuple[float, float]:
+    """Direction of a polyline at fraction ``t`` of its segment ``j``, continuous along the path: at a vertex the
+    bisector of the two segments that meet there (at an end, the end segment's own direction), in between the linear
+    blend of the segment's two vertex directions. ``segs``: the indices of the segments of non-zero length, ascending."""
+    def unit(i):
+        n = math.sqrt(float(L2[i]))
+        return float(ux[i]) / n, float(uz[i]) / n
+
+    def bisector(a, b):
+        x, z = a[0] + b[0], a[1] + b[1]
+        n = math.hypot(x, z)
+        return (x / n, z / n) if n > 0.0 else b
+
+    m = int(np.searchsorted(segs, j))
+    e = unit(j)
+    a = bisector(unit(segs[m - 1]), e) if m > 0 else e
+    b = bisector(e, unit(segs[m + 1])) if m + 1 < len(segs) else e
+    return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
 
 
 def cushion_poses(rear_xz, tilt_deg: float, front_c, closer_c, arc_c, arc_r: float,
@@ -274,6 +295,6 @@ def cushion_poses(rear_xz, tilt_deg: float, front_c, closer_c, arc_c, arc_r: flo
                 t = np.clip(((closer[0] - x0) * ux + (closer[1] - z0) * uz) / L2, 0.0, 1.0)
             d = np.where(ok, np.hypot(x0 + t * ux - closer[0], z0 + t * uz - closer[1]), np.inf)
             j = int(np.argmin(d))
-            a_closer = _deg(float(ux[j]), float(uz[j]))
+            a_closer = _deg(*_path_tangent(ux, uz, L2, np.flatnonzero(ok), j, float(t[j])))
     return {"cushion_rear": ((float(rear_xz[0]), float(rear_xz[1])), 0.0),
             "cushion_front": (front, a_front), "cushion_closer": (closer, a_closer)}
