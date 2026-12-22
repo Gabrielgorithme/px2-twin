@@ -554,3 +554,128 @@ def test_play_shot(twin_server):
         out = REPO / "audit_out"
         out.mkdir(exist_ok=True)
         (out / "toy_shot_report.json").write_text(json.dumps(report, indent=1, default=str), encoding="utf-8", newline="\n")
+
+
+# ---------------------------------------------------------------------------------------------- PLAY-SHOT-START
+# Gabriel 12-21: "Sometimes in the twin in play mode, shooting only affects the trigger mechanism and not string". Every
+# state in which a break left the string still: from each, the string goes with the trigger parts, or the page says why
+# not, nothing was fired and the lever answers.
+PSS_JS = r"""// PLAY-SHOT-START: a user's hands on the page (test clock), and a server that can be made to fail
+window.PSS = (() => {
+  const t = PX2V.toy, real = window.fetch, S = { mode: null, calls: 0 };
+  window.fetch = (u, o) => {
+    if (!S.mode || !/part=shot/.test(String(u))) return real(u, o);
+    S.calls++;
+    if (S.mode === 'down') return Promise.reject(new TypeError('Failed to fetch'));
+    if (S.mode === '500') return Promise.resolve(new Response('{}', { status: 500 }));
+    if (S.mode === '202') return Promise.resolve(new Response('{"status":"warming"}', { status: 202 }));
+    return new Promise(() => {}); // hang
+  };
+  const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+  const run = (s, dt = 1 / 60) => { for (let k = 0; k < Math.round(s / dt); k++) t.frame(dt); };
+  const pull = (after = 0.05) => { t.grab('trigger'); for (let k = 1; k <= 40; k++) t.frame(1 / 60, null, 4.2 * k / 40); t.release('trigger'); run(after); };
+  const lever = (deg) => { const st = t.state().parts.lever.x; for (let j = 1; j <= 40; j++) { t.target('lever', st + (deg - st) * j / 40); t.step(100); } t.step(2000); t.frame(0); };
+  const see = () => { const s = t.sample(), f = t.fired(), c = t.shot(), L = t.shotCtl.latchedGeo; t.flushChips(); return { phase: c.run && c.run.phase, t_ms: c.run ? c.run.t * 1e3 : null,
+    refused: f && f.refused, why: f && f.record.shot.why || null, say: t.say ? t.say() : null, chip: c.chips.shotHidden ? null : c.chips.shot, holder: s.string_holder, F: s.scalars.string_force_N?.value ?? null,
+    string_moved_mm: Math.abs(s.shapes.string_primary_left.points_B[0][0] - L.nock_x), replay_ms: f ? f.tReplay_ms : null, nut: -s.poses.nut.angle_deg, sear: -s.poses.sear.angle_deg, trig: t.trig().x, broken: t.trig().broken,
+    lever: t.state().parts.lever.x, lever_free: t.leverNodes ? t.leverNodes() > 0 : null, cocked: t.latch().cocked }; };
+  const settle = async (ok, s = 20) => { for (let k = 0; k < s * 10 && !ok(); k++) { await nap(100); t.frame(0.1); } };
+  // cocked, a bolt (or none) on the rail; wait: until its pack is here
+  const cock = async (gr, wait = true) => { t.reset('cocked'); t.frame(0); if (gr) { t.selectBolt(gr); t.loadBolt(); } t.frame(1 / 60); if (wait) { const w = t.shotWait(gr ? t.shot().loaded.key : 'dry@' + t.shot().sel.ea); if (w) await w; } t.frame(1 / 60); };
+  const forget = (gr) => { const k = (gr ? gr + 'gr' : 'dry') + '@' + t.shot().sel.ea; t.shotCtl.packs.delete(k); t.shotCtl.failed?.delete(k); };
+  return { t, S, nap, run, pull, lever, see, settle, cock, forget };
+})()"""
+
+STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock, forget } = PSS, o = {}; t.pause(true); t.queueDraw(true);
+  const running = () => t.shot().run?.phase === 'run', refused = () => !!t.fired()?.refused;
+  const letGo = (deg) => { t.grab('lever'); t.step(1); lever(deg); t.release('lever'); run(0.5); };
+  const grab = () => { const g = t.grab('lever'); t.step(1); const held = t.state().parts.lever.held; t.release('lever'); t.step(1); return g !== null && held; };
+  await cock(250); o.latched = see();
+  pull(1); o.stowed = see();
+  await cock(250); letGo(8.5); pull(1); o.near_stop = see();                         // let go a little above the stop
+  await cock(250); letGo(12); pull(0); o.above_break = see(); run(2); o.above = see();   // the carriage in the way
+  o.above_grab = grab(); letGo(5); pull(1); o.above_then = see();                    // pushed home, shot again, no Reset
+  t.reset('cocked'); forget(250); S.mode = 'down'; await cock(250, false); S.calls = 0; pull(1); o.down_wait = see();
+  await settle(refused); run(1); o.down = see(); o.down_grab = grab();
+  S.mode = null; pull(0.05); await settle(running); run(1); o.down_then = see();       // the server is back
+  t.reset('cocked'); forget(250); S.mode = '500'; await cock(250, false); pull(0.1); S.mode = null; await settle(running); run(1); o.one_error = see();
+  t.reset('cocked'); forget(250); S.mode = 'hang'; await cock(250, false); pull(0.1); run(70, 0.1); o.late = see(); o.late_grab = grab();
+  t.reset('cocked'); t.shotCtl.fetching.clear(); await cock(250, false); pull(0.1); o.wait = see(); o.wait_grab = grab(); o.wait_after = see();
+  t.shotCtl.fetching.clear(); S.mode = null; run(1); pull(0.05); await settle(running); run(1); o.wait_then = see();
+  await cock(250); const C = t.shotCtl.C; t.reset('cocked'); forget(250); t.shotCtl.C = null; await cock(250); pull(0.05); await settle(running, 5); run(1); o.no_constants = see();
+  t.shotCtl.C = C; t.reset('cocked'); forget(250);
+  await cock(250); t.setEa(t.shot().sel.ea); pull(0); for (let k = 0; k < 4; k++) t.frame(1); o.slow_frames = see(); o.slow_grab = grab(); // one frame a second
+  await cock(250); pull(0); for (let k = 0; k < 600 && !t.grab('lever'); k++) t.frame(1 / 30); t.step(1);   // the wobble cut short
+  const L = t.linkage; for (let a = 10; a < L.hi + 3; a += 10) lever(a); lever(L.hi + 3); for (let a = L.hi; a > L.lo; a -= 10) lever(a); lever(5); t.release('lever'); run(0.5);
+  pull(0.05); await settle(running); run(1); o.second = see();
+  t.reset('rest'); t.frame(0); return o; })()"""
+
+# the drawn CAD meshes at CLEAR_DEG, every mesh edge sampled at 0.2 mm: the carriage under the drawn bolt's own outline
+# (its lowest point at each y, swept forward) and against the string's farthest forward x of the runs
+CLEAR_JS = r"""(async () => { const { t, cock } = PSS, A = PX2V.anim, M = await import('/web/3d/toy/mode.js'), ctl = t.shotCtl;
+  await cock(null); await cock(250);
+  const V = A.rigid.carriage.nodes[0].mesh.position.constructor, live = { sample: { shapes: {}, poses: {}, scalars: {}, notes: [], forces: [] }, payload: { bowSerial: 0 }, bowOn: null };
+  let xs = -1e9; for (const [key, P] of ctl.packs) { ctl.run = { key, phase: 'run', t: 0, w: 0 }; for (let i = 0; i < 4000; i++) { ctl.run.t = P.tEnd_s * i / 4000; xs = Math.max(xs, ctl.write(live).g.nock_x); } } ctl.end();
+  const edges = (m, f) => { m.updateWorldMatrix(true, false); const P = m.geometry.attributes.position, ix = m.geometry.index, W = [], n = ix ? ix.count : P.count;
+    for (let i = 0; i < P.count; i++) W.push(new V().fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld));
+    for (let i = 0; i < n; i += 3) for (let k = 0; k < 3; k++) { const a = W[ix ? ix.getX(i + k) : i + k], b = W[ix ? ix.getX(i + (k + 1) % 3) : i + (k + 1) % 3], c = Math.max(1, Math.ceil(a.distanceTo(b) / 0.2));
+      for (let j = 0; j < c; j++) f(a.x + (b.x - a.x) * j / c, a.y + (b.y - a.y) * j / c, a.z + (b.z - a.z) * j / c); } };
+  const low = new Map(); PX2V.S.shot.bolt.group.traverse((o) => { if (o.isMesh) edges(o, (x, y, z) => { const k = Math.round(y / 0.25); if (!(low.get(k) <= z)) low.set(k, z); }); });
+  t.pose(M.CLEAR_DEG); let bolt = 1e9, xmin = 1e9; for (const n of A.rigid.carriage.nodes) edges(n.mesh, (x, y, z) => { xmin = Math.min(xmin, x); const m = low.get(Math.round(y / 0.25)); if (m !== undefined) bolt = Math.min(bolt, m - z); });
+  t.reset('rest'); t.frame(0); return { deg: M.CLEAR_DEG, stop: t.linkage.lo, bolt_mm: bolt, string_mm: xmin - xs, packs: ctl.packs.size }; })()"""
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+def test_every_break_shoots_or_says_why(twin_server):
+    base = twin_server
+    ea = float(json.loads(_get(base, f"/api/twin/run_info?build={BUILD}")[0])["ea_kN"]["default"])
+    for g in (250, None):
+        _get(base, f"/api/twin/toy_pack?build={BUILD}&part=shot&bolt_gr={_label(g)}&ea_kN={ea}")
+    hb = Headless(BROWSER, 1600, 1000, GPU, QUIET_FLAGS, tag="px2toyss_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        c.goto(f"{base}{PAGE}")
+        c.wait(READY, 600)
+        c.js(PSS_JS + "; 0")
+        s = c.js(STATES_JS)
+        clear = c.js(CLEAR_JS) if "CLEAR_DEG" in (TOY / "mode.js").read_text(encoding="utf-8") else None
+    finally:
+        hb.close()
+    out = REPO / "audit_out"
+    out.mkdir(exist_ok=True)
+    (out / "toy_shot_start_report.json").write_text(json.dumps({"states": s, "clear": clear}, indent=1), encoding="utf-8", newline="\n")
+    held, latch0 = s["latched"]["string_moved_mm"], s["latched"]  # (the drawn string's seat against the latched sample)
+    bad = {}
+
+    def check(name, ok):
+        if not ok:
+            bad[name] = s.get(name)
+
+    def shoots(q):  # the string has left, the nut and sear are open, on one clock
+        return q["phase"] == "run" and q["holder"] == "free" and q["string_moved_mm"] > held + 5 and q["replay_ms"] > 1 and q["nut"] > latch0["nut"] + 10
+
+    def nothing_fired(q, words):  # the string on the nut with its force, the nut not opened, the lever free, the reason said
+        return (q["holder"] == "nut" and q["F"] == latch0["F"] and abs(q["string_moved_mm"] - held) < 1e-9 and abs(q["nut"] - latch0["nut"]) < 1
+                and not q["replay_ms"] and q["lever_free"] is True and words in (q["say"] or ""))
+
+    for k in ("stowed", "near_stop", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second"):
+        check(k, shoots(s[k]))
+    check("above", nothing_fired(s["above"], "Push the lever fully home, then shoot"))
+    check("above_break", nothing_fired(s["above_break"], "not fully home"))
+    check("down_wait", nothing_fired(s["down_wait"], "Loading this shot"))
+    check("wait", nothing_fired(s["wait"], "Loading this shot"))
+    check("down", nothing_fired(s["down"], "could not be loaded") and "Pull the trigger to try again" in (s["down"]["say"] or ""))
+    check("late", nothing_fired(s["late"], "still computing"))
+    for k in ("above", "down", "late"):  # the trigger is back at rest and can break again
+        check(f"{k} trigger", s[k]["trig"] == 0 and s[k]["broken"] is False)
+    for k in ("above_grab", "down_grab", "late_grab", "wait_grab", "slow_grab"):
+        check(k, s[k] is True)
+    check("wait_after", s["wait_after"].get("refused") is None and s["wait_after"]["holder"] == "nut" and s["wait_after"]["say"] is None)
+    # one frame a second: the shot keeps its 1/400 (10 ms in 4 s), so the bolt has left and the lever is free
+    check("slow_frames", s["slow_frames"]["t_ms"] == pytest.approx(10.0, abs=0.3))
+    assert not bad, json.dumps(bad, indent=1)
+    assert clear and clear["packs"] >= 2 and clear["stop"] < clear["deg"], clear
+    assert clear["bolt_mm"] >= 1.0 and clear["string_mm"] >= 1.0, clear

@@ -61,6 +61,16 @@ def test_mechanism_geometry_copies_the_design(client):
     assert len(m["cam"]["primary"]) > 50 and len(m["cam"]["cable"]) > 50
 
 
+def test_mechanism_geometry_is_built_once(client, monkeypatch):
+    """PLAY-SHOT-START: every request rebuilt the design (8-24 s measured 12-21) and Play waits for it."""
+    first = client.get("/api/twin/mechanism_geometry?build=p2_pick").json()
+    calls = []
+    real = svc.build_design
+    monkeypatch.setattr(svc, "build_design", lambda d: calls.append(1) or real(d))
+    assert client.get("/api/twin/mechanism_geometry?build=p2_pick").json() == first
+    assert not calls
+
+
 def test_cam_frame_puts_the_tangent_points_on_the_turned_tracks(client):
     """The page places the cam with point_B = axle_B + R(cam_phi) p: the timeline's string and cable legs must end
     on the tracks so turned (within the track decimation)."""
