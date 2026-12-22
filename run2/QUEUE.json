@@ -1059,6 +1059,28 @@
    "audit": "full"
   },
   {
+   "id": "SAFE-REAL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 10,
+   "deps": [
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "today's trigger outline and break angle"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_sim.py",
+   "title": "The manual safety is checked on today's trigger (its margin used the old break angle), and the bench sheet follows the decisions",
+   "spec": "run2/specs/SAFE-REAL.md",
+   "acceptance": [
+    "Safe-to-break margin on today's CAD, old beside new, nominal, worst and random builds; exact pocket change if short; every bench sheet correction names its lock line or result."
+   ],
+   "est_h": 1.5,
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
    "id": "SEAR-ROUNDS-CAD",
    "tier": 2,
    "mode": "auto",
