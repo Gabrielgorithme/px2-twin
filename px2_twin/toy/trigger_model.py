@@ -17,7 +17,9 @@ energy recorded. The sear and nut follow the pose table (their inertia is neglec
 the pack's manifest).
 
 Steps (``scheme``): "baseline" reads the tables at x and advances x by h v_new; "halfstep" reads them at x + h v / 2
-and advances x by h (v + v_new) / 2. Everything else is identical.
+and advances x by h (v + v_new) / 2. Everything else is identical. "baseline" is first order: whatever the motion, it
+arrives h / 2 early, so its relative error grows as the trigger gets quicker. It therefore takes two half steps per
+substep (SUBSTEPS, CAD-RESYNC-NEXT 12-22); "halfstep", the one the packs ship, is second order and takes one.
 """
 
 from __future__ import annotations
@@ -36,6 +38,7 @@ DT = 10e-6                 # s, the shipped substep (TOY_PLAN: 10 microseconds f
 K_FINGER = 500.0           # N m / rad, the finger's position spring (planner's value: stiffer than the steepest fall of
                            # the pull torque, so the finger can hold any angle up to the break; assumed)
 SCHEMES = ("baseline", "halfstep")
+SUBSTEPS = {"baseline": 2, "halfstep": 1}   # inner steps per substep h (the page's TRIG_SUBSTEPS, toy/trigger.js)
 D2R = math.pi / 180.0
 
 
@@ -118,7 +121,14 @@ def roll_floor(T: TriggerTables, s: State, floor: float | None) -> None:
 
 
 def step(T: TriggerTables, s: State, h: float, target: float | None, scheme: str = "baseline") -> None:
-    """One fixed substep of THE_SCHEME. target: the finger's target angle (rad) or None (released, K = 0)."""
+    """One fixed substep h of THE_SCHEME, taken as SUBSTEPS[scheme] equal inner steps. target: the finger's target angle
+    (rad) or None (released, K = 0)."""
+    n = SUBSTEPS[scheme]
+    for _ in range(n):
+        _inner_step(T, s, h / n, target, scheme)
+
+
+def _inner_step(T: TriggerTables, s: State, h: float, target: float | None, scheme: str) -> None:
     x, v = s.x, s.v
     xl = x + 0.5 * h * v if scheme == "halfstep" else x
     Qc, Qf = T.look(xl, s.broken)
