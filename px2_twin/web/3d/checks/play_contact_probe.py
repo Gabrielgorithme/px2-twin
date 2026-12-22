@@ -136,7 +136,7 @@ def longest_functions(prof: dict, ts0_s: float, now0_ms: float, a_ms: float, b_m
 
 def trace_start(c) -> None:
     c.call("Tracing.start", transferMode="ReportEvents", traceConfig={"includedCategories": [
-        "disabled-by-default-devtools.timeline", "blink.user_timing"], "excludedCategories": ["*"]})
+        "disabled-by-default-devtools.timeline", "devtools.timeline", "blink.user_timing"], "excludedCategories": ["*"]})
 
 
 def trace_stop(c) -> list[dict]:

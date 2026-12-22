@@ -403,8 +403,7 @@ const halfOf = (h) => {
   return s * 2 ** (e - 15) * (1 + f / 1024);
 };
 // every half-float value once: supGram decodes 6 K per vertex when a superposed field lands (PLAY-FIRST-PULL-SMOOTH)
-let halfTable = null;
-const halves = () => (halfTable ||= Float64Array.from({ length: 65536 }, (_, h) => halfOf(h)));
+const half = Float64Array.from({ length: 65536 }, (_, h) => halfOf(h));
 // <a, b>_M with vM^2(s) = s^T M s (fe_fields._M: 1 / -0.5 on the normal block, 3 on the shears)
 const dotM = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 0.5 * (a[0] * b[1] + a[1] * b[0] + a[1] * b[2] + a[2] * b[1] + a[0] * b[2] + a[2] * b[0])
   + 3 * (a[3] * b[3] + a[4] * b[4] + a[5] * b[5]);
@@ -417,7 +416,7 @@ const dotM = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 0.5 * (a[0] * b
 export function supGram(basis, flags) {
   if (basis._gram) return basis._gram;
   const K = basis.K, n = basis.n, d = basis.bits, P = (K * (K + 1)) / 2;
-  const half = halves(), G = new Float32Array(n * P), s = Array.from({ length: K }, () => new Float64Array(6));
+  const G = new Float32Array(n * P), s = Array.from({ length: K }, () => new Float64Array(6));
   let m = 0;
   for (let v = 0; v < n; v++) {
     if (flags && flags[v] === 1) continue; // not converged (flag 2, a held face, stays: the server masks only the listed ones)
