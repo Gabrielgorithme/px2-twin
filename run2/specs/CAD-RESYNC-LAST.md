@@ -13,7 +13,7 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 ## Files
 - Read: his CAD, read-only
 - Change: as CAD-RESYNC-NEXT, for the parts saved since its read; `docs/cad/CAD-RESYNC-LAST/`, `docs/handoffs/CAD-RESYNC-LAST.md`
-- Must not change: any CAD file; older mesh sets; `reference.json` accepts (write the commands, don't run them)
+- Must not change: any CAD file; older mesh sets; `reference.json` accepts (write the commands, don't run them; the coordinator runs them after the audit and before the merge)
 
 ## Numeric rules
 - Ledger #13, #19

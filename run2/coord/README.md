@@ -95,6 +95,10 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   `sw_watchdog.py` does all of this by itself (table above); by hand only when it reports SW_RESTART_FAILED, SW_MULTI
   or SW_HUNG_NOT_TOUCHED, or is not running.
 - Clear the selection before a STEP export, or only the selected item is written; check the exported volume.
+- **Signing off a CAD resync (12-22, both skipped once and each cost a merge):** after its audit passes and BEFORE its merge, on its branch:
+  the handoff's `cad_sync accept` commands, `pending --close`, then copy the accepted read from `data/cad_sync/pending/<date>_<tag>.json` to
+  `data/cad_sync/records/` (`test_cad_sync` wants the reference to hold the newest record). Check `px2_twin.cad_stale.merge_problems` is empty and
+  run the task's own tests with main merged in, then `submit`.
 
 ## SolidWorks on Winder (Gabriel 12-20)
 - Route: this PC `127.0.0.1:8793` -> SSH tunnel -> Winder `127.0.0.1:8792/mcp`, the MCP in Gabriel's desktop session
