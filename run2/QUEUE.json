@@ -1286,6 +1286,30 @@
    "audit": "full"
   },
   {
+   "id": "BOLT-GUIDE-REAL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 9,
+   "deps": [
+    "CAD-RESYNC-NEXT",
+    "SHOT-REGISTRY-REAUDIT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "today's guide mesh",
+    "SHOT-REGISTRY-REAUDIT": "same simulator files"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/sims/bolt",
+   "title": "The bolt stays in its guide: checked on today's guide shape, lifted and pitched, with room for his machining",
+   "spec": "run2/specs/BOLT-GUIDE-REAL.md",
+   "acceptance": [
+    "Guide profile from today's CAD within 0.05 mm; smallest roll-out margin with the bolt lifted and pitched along the whole trough; exact wall change if the margin less his tolerance is short."
+   ],
+   "est_h": 2,
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
    "id": "SEAR-ROUNDS-CAD",
    "tier": 2,
    "mode": "auto",
