@@ -12,7 +12,7 @@ His Tensioner fillet (saved 12-21 19:49), KNOB-M6X20-CAD and possibly TRIG-SELFH
 
 ## Files
 - Read: his CAD, read-only
-- Change: `data/meshes/px2_<read date>/` (new id), `data/cad_sync/`, `data/twin/builds/p2_sized.json` (mesh id), `p2_pick_latch_spec.json` and the sear row of the part map (step 3 only), re-baked packs, `docs/cad/CAD-RESYNC-NEXT/`, `docs/handoffs/CAD-RESYNC-NEXT.md`
+- Change: `OneDrive\PX2\STEP\` (step 2b only), `data/meshes/px2_<read date>/` (new id), `data/cad_sync/`, `data/twin/builds/p2_sized.json` (mesh id), `p2_pick_latch_spec.json` and the sear row of the part map (step 3 only), re-baked packs, `docs/cad/CAD-RESYNC-NEXT/`, `docs/handoffs/CAD-RESYNC-NEXT.md`
 - Must not change: any CAD file; older mesh sets; `reference.json` accepts (write the commands, don't run them)
 
 ## Numeric rules
@@ -22,6 +22,7 @@ His Tensioner fillet (saved 12-21 19:49), KNOB-M6X20-CAD and possibly TRIG-SELFH
 ## Steps
 1. Read his CAD: changed files against the 12-21 read, with what changed. A change nobody listed is named first. Output: table.
 2. Export STEP and meshes under a new id; volumes within 0.01 % of SolidWorks. Point p2_sized at it.
+2b. Machining STEPs: for every part whose CAD is newer than its file in `OneDrive\PX2\STEP`, move the old file to `STEP\_archive\<date>\` and export the new one (known stale: Tensioner 12-04, HandleLeft and HandleRight 12-11; also check the trigger release block, trigger halves, right carriage plate, liner, knob screws). An old handle and the new Tensioner overlap by 0.08 mm, so a stale file is a wrong part. Output: part, old date, new date, volume against SolidWorks.
 3. Apply the whole build-spec table of `docs/handoffs/TRIG-SELFHOLD.md` in one step (block face R4.0 and its centre, `FACE_R_MM`, the `cheek_strip()` step in `cad_contact.py`, the sear turned 3.08 deg, sear and nut stops; without `cheek_strip()` the exact roller contact drops out unseen and the pull reads 1.3 N too high) after checking them on the new meshes, shown old -> new. Re-derive what `px2_twin.cad_stale` lists as behind; re-bake the trigger packs if a trigger file changed. Output: cad_stale before and after.
 4. Measure the trigger over-travel margin on the new meshes (was 0.74 deg). Output: deg and mm.
 
