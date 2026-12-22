@@ -57,4 +57,10 @@ from these contacts. No new CAD read-back was made. Only the default bolt shot w
   drawn half string by at most 0.06 mm. STR-HAND's sensitivity gives +3.7 % on the nut's force midway, nothing at either end.
 
 ## Next steps
-None. To repeat: `python -m docs.string_path_real.measure` (about 8 min), then `python -m docs.string_path_real.picture`.
+None for this task. For the coordinator: `test_limb_root_twin_browser` failed in this task's merge, and **main fails it without this branch**.
+Run alone on main 18cd6945 (12-22 14:49) it gave the same distances to 4 digits as the merge run: p50 0.131-0.141 mm (limit 0.05), max
+16.9-17.5 mm (limit 1.0), all four limbs, the far points at the tip patch. This branch adds only docs. On 12-21 the test failed twice in
+main's suite and passed alone; it no longer passes alone. Cause not found, first bad commit not known (a run on this branch's older
+base timed out with no result, another copy of the test running beside it).
+
+To repeat the study: `python -m docs.string_path_real.measure` (about 8 min), then `python -m docs.string_path_real.picture`.
