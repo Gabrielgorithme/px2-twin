@@ -75,6 +75,14 @@ def remote() -> int:
         gone.set()
     threading.Thread(target=watch_stdin, daemon=True).start()
     os.makedirs(ROOT_W + "/tmp", exist_ok=True)
+    import msvcrt
+    lock = open(ROOT_W + "/tmp/batch.lock", "a+")       # held until this process ends: one batch at a time in the clone
+    try:
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+    except OSError:
+        _emit(error="another batch is running on Winder")
+        return 3
     sha = job["sha"]
 
     def git(*a: str) -> subprocess.CompletedProcess:
