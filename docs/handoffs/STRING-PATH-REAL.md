@@ -12,8 +12,8 @@ Decided: no change to the CAD, the sims or the drawing. All numbers: simulated p
   string goes round the nut, then the tooth's R1.5 round, as in the CAD: meant contact.
 - **3. Cable in the cam after the shot (1.20 mm): drawn line only, and the viewer does show it.** The cam turns 3.3° past rest while the cable's end
   point is kept from rest, up to 1.34 mm off. The real cable lies on its groove floor (1.121 mm from it, its own radius).
-- **Computed values:** cable length, hand-over forces and past clearances do not use the wrong part of these lines. One small effect: the first
-  shot run keeps the cable's direction from rest after the shot, at most 0.48° off, so at most 0.8 % of the cable's pull points sideways.
+- **Computed values:** cable length, hand-over forces and past clearances do not use the wrong part of these lines. One small effect: a bolt
+  shot keeps the cable's direction from rest after the shot, at most 0.48° off with the default 250 gr bolt, so at most 0.8 % of the cable's pull points sideways.
 - Auditor first: `docs/string_path_real/places.png`, then `results.json` (from `measure.py`).
 
 ## Numbers
@@ -35,7 +35,7 @@ In the viewer's answer the checker finds no slider plate contact; the drawn stri
 | String length while the nut takes over: raw line 1.3-2.0 mm short per half | forces come from `string_handover`, which has the detour | no |
 | Cocking force: raw line still drawn on the old plate edge, 10 mm from the centre | the build solves on the CAD tooth (5.9 mm, R1.5) | no |
 | Cam clearances (CAM-FLOOR 1.03 mm, set by the wrapped string) | after-shot cable is 14.2 mm from that floor end | no |
-| Cable direction after the shot | 0.48° at most; ring-down uses solved directions | under 1 % of cable pull |
+| Cable direction after the shot | 0.48° at most (default 250 gr bolt); the bolt's ring-down keeps it too, less far off | under 1 % of cable pull |
 
 Bearing edges (step 4), CAD mesh:
 - Knob groove floor R6 and cam disc R9.5: far above the cable's radius.
@@ -46,7 +46,7 @@ Bearing edges (step 4), CAD mesh:
 - Optional proposal, not needed: R0.5 there, the most the tooth's 0.5 mm of flat allows.
 
 Geometry against today's CAD: the later edits (KNOB-M6X20-CAD, PLATE-ROUNDS-CAD) changed the screw's length and two corners of the right plate, away
-from these contacts. No new CAD read-back was made. Only the default bolt shot was checked, not a dry fire.
+from these contacts. No new CAD read-back was made. Only the default 250 gr bolt was checked, not 190 gr or a dry fire.
 
 ## Decisions
 - 2026-12-22 Decided: leave the after-shot cable line as is; alternative: recompute its tangent point at each cam pose. Why: it is a held point,
