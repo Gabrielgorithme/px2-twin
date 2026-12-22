@@ -1774,6 +1774,7 @@ export async function enterPlay(api) {
     },
     trig: () => clone(tcore.state.parts.trigger),
     trigRead: () => clone(lastTrig),
+    cand,
     feCand: () => ({ ...cand.built, building: cand.job?.by ?? null, fails: cand.fails }), // PLAY-CONTACT-FREEZE
     fe: () => (lastFe ? clone({ state: lastFe.state, payload: lastFe.payload, scales: lastFe.scales }) : null), // TOY-FE
     effort: () => (lastEff ? clone({ state: lastEff.state, regime: lastEff.regime, loads: lastEff.loads, now: lastEff.block.samples[0], rows: lastEff.block.sample_rows[0], peaks: lastEff.block.peaks, governing: lastEff.block.governing }) : null), // TOY-LOADS

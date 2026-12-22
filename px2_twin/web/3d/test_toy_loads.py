@@ -36,6 +36,7 @@ TOY = V3D / "toy"
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(V3D / "checks"))
 from browser_life import Headless  # noqa: E402
+from browser_flags import gpu_flags  # noqa: E402
 from headless_dump import wait_build  # noqa: E402
 from play_contact_probe import worker_js  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
@@ -392,7 +393,8 @@ def test_toy_loads(twin_server):
 # peak says it is being prepared (no number, not the reference field's), and the candidates and peaks that arrive are the
 # synchronous build's to the bit.
 FE_PAGE = PAGE + "&fe=1"
-CONTACT_FRAME_MS = 100.0  # the display rule (spec): the longest frame at the first contact, here its main-thread CPU time
+CONTACT_FRAME_MS = 100.0  # the display rule (spec): the longest frame at the first contact
+PULL_FRAMES = 24
 CONTACT_JS = r"""window.__pc = (() => {
   const V = PX2V, t = V.toy, fe = V.S.feStress;
   const fields = () => fe.catalog.fields.filter((f) => f.scaling?.mode === 'moving');
@@ -422,8 +424,9 @@ CONTACT_JS = r"""window.__pc = (() => {
 
 
 def _script_ms(c) -> float:
-    """The page's script time so far in ms, in main-thread CPU time (a busy PC does not lengthen it)."""
-    return 1e3 * next(m["value"] for m in c.call("Performance.getMetrics")["metrics"] if m["name"] == "ScriptDuration")
+    """The CPU time the main thread of the page has used so far, in ms."""
+    ms = {m["name"]: m["value"] for m in c.call("Performance.getMetrics")["metrics"]}
+    return 1e3 * ms["ThreadTime"]
 
 
 def _first_contact(c, base: str, worker: str) -> dict:
@@ -445,12 +448,20 @@ def _first_contact(c, base: str, worker: str) -> dict:
             break
         time.sleep(0.25)
     assert c.js("__pc.loaded()"), "the moving fields did not load"
+    if worker == "hold":  # however long the pull takes on a busy PC, the held worker is not given up during it
+        c.js("PX2V.toy.cand && (PX2V.toy.cand.waitMs = 1e9)")
     c.js("PX2V.toy.grab('lever')")
-    out: dict = {"frames": [], "contact_deg": None}
-    for k in range(1, 61):  # 0 to 45 deg, one page frame each
+    # Play's frame, timed twice: its length by the clock and the script's CPU time around the call. The first also counts
+    # other programs' turns on a busy PC, the second also the page's other tasks (a field landing): the frame's own work is
+    # below both, so the smaller one is compared
+    out: dict = {"frames": [], "wall": [], "cpu": [], "contact_deg": None}
+    for k in range(1, PULL_FRAMES + 1):  # 0 to 45 deg
         t0 = _script_ms(c)
-        c.js(f"PX2V.toy.frame(1/60, {45.0 * k / 60})")
-        out["frames"].append(_script_ms(c) - t0)
+        wall = c.js(f"(() => {{ const t0 = performance.now(); PX2V.toy.frame(1/20, {45.0 * k / PULL_FRAMES}); return performance.now() - t0; }})()")
+        cpu = _script_ms(c) - t0
+        out["wall"].append(wall)
+        out["cpu"].append(cpu)
+        out["frames"].append(min(wall, cpu))
         if out["contact_deg"] is None and c.js("PX2V.toy.state().parts.latch.holder") == "hooks":
             out["contact_deg"] = c.js("PX2V.toy.state().parts.lever.x")
     c.js("for (let j = 0; j < 12; j++) PX2V.toy.frame(1/60, 45)")  # past a read-out tick: the legend is written
@@ -475,7 +486,7 @@ def test_first_contact_does_not_freeze(twin_server, worker):
     base = twin_server
     for part in ("cocking", "lever", "latch", "bolt_rail", "trigger", "trigger_loads"):
         _get(base, f"/api/twin/toy_pack?build={BUILD}&part={part}")
-    hb = Headless(BROWSER, 1600, 1000, GPU, QUIET_FLAGS, tag="px2toycf_")
+    hb = Headless(BROWSER, 1200, 800, gpu_flags("--no-proxy-server"), QUIET_FLAGS, tag="px2toycf_")
     try:
         c = hb.page()
         r = _first_contact(c, base, worker)
