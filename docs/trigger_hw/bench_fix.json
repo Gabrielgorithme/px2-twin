@@ -1,0 +1,161 @@
+{
+ "labels": "geo computed from the CAD export; sim simulated (2D); spring rate, friction and bands assumed",
+ "strip_pin_to_block_mm_by_rest": {
+  "-0.80": 6.43,
+  "-0.90": 6.396,
+  "-1.00": 6.362,
+  "-1.10": 6.328
+ },
+ "item8": {
+  "roller_lever_mm": 11.005,
+  "over_pin_and_roller_mm": 16.01,
+  "strip_latch_mm": 9.517,
+  "strip_mm_per_deg": 0.183,
+  "closing_per_coil_torque": 0.6169,
+  "jig_65.9_70.1_Nmm_gives_closing_Nmm": [
+   40.7,
+   43.2
+  ],
+  "grams_at_40.5_43.1_Nmm": [
+   375.3,
+   399.4
+  ],
+  "grams_per_deg_of_S2_bend": 73.4,
+  "friction_each_way_Nmm_and_grams_mu0.15": [
+   4.7,
+   43.1
+  ]
+ },
+ "sim_rest-1.00": {
+  "chk_517_mu030": {
+   "break_deg": 3.766,
+   "R6_deg": -2.08,
+   "pull_r38_N": 24.036
+  },
+  "in_sh06_100_mu030": {
+   "break_deg": 8.043,
+   "R6_deg": 2.205,
+   "pull_r38_N": 7.954
+  },
+  "in_sh14_100_mu005": {
+   "break_deg": 5.924,
+   "R6_deg": 1.822,
+   "pull_r38_N": 6.074
+  },
+  "nom_100_mu005": {
+   "break_deg": 6.493,
+   "R6_deg": 1.268,
+   "pull_r38_N": 6.692
+  },
+  "nom_100_mu030": {
+   "break_deg": 7.643,
+   "R6_deg": 2.61,
+   "pull_r38_N": 7.499
+  },
+  "nom_300_mu005": {
+   "break_deg": 3.917,
+   "R6_deg": -1.836,
+   "pull_r38_N": 13.427
+  },
+  "nom_300_mu030": {
+   "break_deg": 4.391,
+   "R6_deg": -1.271,
+   "pull_r38_N": 15.415
+  },
+  "nom_600_mu005": {
+   "break_deg": 3.369,
+   "R6_deg": -2.582,
+   "pull_r38_N": 23.473
+  },
+  "nom_600_mu030": {
+   "break_deg": 3.656,
+   "R6_deg": -2.236,
+   "pull_r38_N": 27.342
+  },
+  "out_100_mu005": {
+   "break_deg": 2.757,
+   "R6_deg": -3.176,
+   "pull_r38_N": 3.181
+  },
+  "out_100_mu030": {
+   "break_deg": 2.861,
+   "R6_deg": -3.051,
+   "pull_r38_N": 3.744
+  },
+  "out_200_mu005": {
+   "break_deg": 2.756,
+   "R6_deg": -3.207,
+   "pull_r38_N": 6.559
+  },
+  "out_200_mu030": {
+   "break_deg": 2.856,
+   "R6_deg": -3.086,
+   "pull_r38_N": 7.706
+  },
+  "out_331_mu005": {
+   "break_deg": 2.767,
+   "R6_deg": -3.232,
+   "pull_r38_N": 10.957
+  },
+  "out_331_mu030": {
+   "break_deg": 2.865,
+   "R6_deg": -3.112,
+   "pull_r38_N": 12.888
+  },
+  "out_517_mu005": {
+   "break_deg": 2.786,
+   "R6_deg": -3.262,
+   "pull_r38_N": 17.191
+  },
+  "out_517_mu030": {
+   "break_deg": 2.885,
+   "R6_deg": -3.143,
+   "pull_r38_N": 20.281
+  },
+  "out_open_100_mu005": {
+   "break_deg": 1.773,
+   "R6_deg": -1.981,
+   "pull_r38_N": 1.995
+  },
+  "out_open_331_mu005": {
+   "break_deg": 1.782,
+   "R6_deg": -2.037,
+   "pull_r38_N": 6.879
+  },
+  "out_open_517_mu005": {
+   "break_deg": 1.802,
+   "R6_deg": -2.067,
+   "pull_r38_N": 10.802
+  },
+  "out_sh06_100_mu030": {
+   "break_deg": 3.237,
+   "R6_deg": -3.512,
+   "pull_r38_N": 4.199
+  },
+  "out_sh06_331_mu030": {
+   "break_deg": 3.241,
+   "R6_deg": -3.574,
+   "pull_r38_N": 14.461
+  },
+  "out_sh06_517_mu030": {
+   "break_deg": 3.26,
+   "R6_deg": -3.605,
+   "pull_r38_N": 22.692
+  },
+  "out_sh14_100_mu005": {
+   "break_deg": 2.235,
+   "R6_deg": -2.544,
+   "pull_r38_N": 2.564
+  },
+  "out_sh14_331_mu005": {
+   "break_deg": 2.245,
+   "R6_deg": -2.599,
+   "pull_r38_N": 8.835
+  },
+  "out_sh14_517_mu005": {
+   "break_deg": 2.264,
+   "R6_deg": -2.629,
+   "pull_r38_N": 13.854
+  }
+ }
+}
