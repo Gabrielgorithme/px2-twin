@@ -30,7 +30,9 @@ once: a worker or Gabriel has to look); when no task holds the lane (it may be G
 SW_HUNG_NOT_TOUCHED; ensure_solidworks restarts a dead one at the next dispatch); with two SLDWORKS processes (SW_MULTI);
 under STOP_NOW; while another restart holds the lock file.
 
-A restart: event line in run2_state/sw_events.jsonl; kill SLDEXITAPP and SLDWORKS by pid (taskkill /PID, never /IM);
+A restart: copy SolidWorks' journals (swxJRNL.swj, .BAK) to run2_state/sw_crash_logs/<stamp>_* (the next start
+overwrites them, and with them the crash stack); event line in run2_state/sw_events.jsonl with those copies and the
+first stack frames; kill SLDEXITAPP and SLDWORKS by pid (taskkill /PID, never /IM);
 wait until those pids are gone, then kill the dead instance's leftover helpers (sldProcMon, swCefSubProc) by pid;
 if any SLDWORKS is still there, stop (never a second copy); start exactly one with `explorer.exe <SLDWORKS.exe>`
 (survives this process); no process after 60 s: one more start (SW_START_RETRY, 12-21 15:39); wait up to 240 s for COM; then one line in
@@ -46,6 +48,7 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -381,6 +384,60 @@ def start_once_seen(start, count_sw, sleep, log) -> tuple[bool, bool]:
     return False, True
 
 
+JOURNALS = ("swxJRNL.swj", "swxJRNL.BAK")     # the running process's journal, and the one before it
+STACK_FRAMES = 6
+_FRAME = re.compile(r"^'\{[^}]*\}\s*(\S.*)$")
+
+
+def journal_dir() -> str:
+    return os.environ.get("SW_JOURNAL_DIR") or os.path.join(os.environ.get("APPDATA", ""), "SolidWorks",
+                                                            "SOLIDWORKS 2025")
+
+
+def last_stack(text: str) -> tuple[list[str], int]:
+    """First STACK_FRAMES frames ("module:function") of the last stack trace in a journal, and how many journal lines
+    follow that trace (0: the process died there; many: it survived that fault and went on). Pure."""
+    lines = text.splitlines()
+    heads = [i for i, ln in enumerate(lines) if ln.startswith("'The stack trace for this error is")]
+    if not heads:
+        return [], 0
+    frames, last = [], heads[-1]
+    for i in range(heads[-1] + 1, len(lines)):
+        m = _FRAME.match(lines[i])
+        if m:
+            frames.append(m.group(1).strip())
+        elif not lines[i].startswith("'Build:"):
+            break
+        last = i
+    return frames[:STACK_FRAMES], sum(1 for ln in lines[last + 1:] if ln.strip())
+
+
+def save_crash_logs() -> dict:
+    """Copy the journals before the kill. {journals, stack, lines_after_stack, journal_error}; never raises: the
+    restart goes on whatever happens here."""
+    out: dict = {"journals": [], "stack": []}
+    errs = []
+    try:
+        dest = os.path.join(STATE, "sw_crash_logs")
+        os.makedirs(dest, exist_ok=True)
+        stamp = time.strftime("%Y-%m-%d_%H%M%S")
+        for name in JOURNALS:
+            try:
+                to = os.path.join(dest, f"{stamp}_{name}")
+                shutil.copyfile(os.path.join(journal_dir(), name), to)
+                out["journals"].append(os.path.basename(to))
+                if name == JOURNALS[0]:       # the .BAK belongs to an older process: its stack is not this crash's
+                    with open(to, encoding="utf-8", errors="replace") as fh:
+                        out["stack"], out["lines_after_stack"] = last_stack(fh.read())
+            except Exception as exc:          # noqa: BLE001
+                errs.append(f"{name}: {exc!r}"[:200])
+    except Exception as exc:                  # noqa: BLE001
+        errs.append(repr(exc)[:200])
+    if errs:
+        out["journal_error"] = "; ".join(errs)
+    return out
+
+
 def _sw_pids() -> list[int]:
     procs = read_procs() or []
     return [int(p["pid"]) for p in procs if str(p.get("name", "")).upper() == "SLDWORKS"]
@@ -404,7 +461,7 @@ def restart(f: Facts, v: Verdict, settings: dict) -> bool:
     kill = list(f.crash_pids) + [int(p["pid"]) for p in f.procs]
     try:
         event("crash_detected", verdict=v.kind, why=v.why, holder=holder, kill_pids=kill,
-              titles=[p.get("title") for p in f.procs])
+              titles=[p.get("title") for p in f.procs], **save_crash_logs())
         log_line("SW_RESTARTING", f"task {holder}: {v.why}; killing pids {kill or 'none'}")
         for pid in kill:
             _run(["taskkill", "/PID", str(pid), "/F"], capture_output=True, timeout=30)
