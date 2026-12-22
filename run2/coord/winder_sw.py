@@ -37,8 +37,9 @@ against a determined script; job-copy / check (this tool's own copy code) still 
 
 DRAFT (Gabriel 12-22: Winder's SolidWorks may edit COPIES of his parts; the final change and save in his CAD stay on
 this PC). WINDER_SW_DRAFT=<TASK-ID> in the environment (set by the orchestrator for a needs_sw "draft" task): a script
-that edits or saves runs only when every absolute path it names is in that task's sw_jobs folder, no document from
-Winder's OneDrive is open there, and it uses no exec / eval / home-folder lookup. The CAD files of Winder's OneDrive\\PX2 are
+that edits or saves runs only when every absolute path it names is in that task's sw_jobs folder and it uses no exec /
+eval / home-folder lookup. Every script, edits or not, is refused while a document from Winder's OneDrive is open there,
+and fails if it made SolidWorks load one (a reference of the copy). The CAD files of Winder's OneDrive\\PX2 are
 compared (size, time) before and after: any change fails the script. A server with sw_guard also refuses the save itself
 (SWMCP_DENY_PATHS while the script runs). job-copy and fetch work as before.
 
@@ -177,6 +178,10 @@ finally:
         _os.environ["SWMCP_DENY_PATHS"] = _old
     _now = _cad()
     _diff = sorted(_os.path.basename(k) for k in set(_before) | set(_now) if _before.get(k) != _now.get(k))
+    _loaded = [_os.path.basename(_p) for _p in _paths() if ("one" + "drive") in _p.lower()]
+    if _loaded and not _diff:
+        raise RuntimeError("draft: SolidWorks loaded " + ", ".join(_loaded[:8]) + " from Gabriel's folder on Winder (a "
+                           "reference of the copy). Nothing was changed there; close it and job-copy that file too")
     if _diff:
         raise RuntimeError("DRAFT CHANGED GABRIEL'S CAD FOLDER ON WINDER (or it synced meanwhile), stop and park: " + ", ".join(_diff[:8]))
 '''
@@ -305,7 +310,7 @@ def call(tool: str, args: dict | None = None, max_wait: float = 3600, out_png: s
                 raise WinderError("refused (read-only lane: checks on Winder never save or edit; edits and saves are "
                                   "done on this PC's SolidWorks): " + "; ".join(bad[:10]), 5)
         task = os.environ.get(ENV_DRAFT, "")
-        if task and not internal and read_only_violations(code):
+        if task and not internal:       # every script: a copy, a delete or a joined path has no telltale call (12-22)
             bad = draft_violations(code, task) if TASK_RE.match(task) else [f"bad task id {task!r}"]
             if bad:
                 raise WinderError(f"refused (draft lane: edits only on copies in {WINDER_JOBS}/{task}/): "

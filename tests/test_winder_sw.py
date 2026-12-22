@@ -144,8 +144,43 @@ def test_draft_lane_wraps_edits_and_refuses_before_any_network(monkeypatch):
     monkeypatch.setattr(ws, "_acall", fake)
     ws.call("sw_run_script", {"code": DRAFT_OK[0]})
     ws.call("sw_run_script", {"code": "print(1)"})
-    assert "SWMCP_DENY_PATHS" in sent[0] and repr(DRAFT_OK[0]) in sent[0] and sent[1] == "print(1)"
-    compile(sent[0], "wrapped", "exec")
+    assert "SWMCP_DENY_PATHS" in sent[0] and repr(DRAFT_OK[0]) in sent[0]
+    assert "SWMCP_DENY_PATHS" in sent[1] and repr("print(1)") in sent[1], "a script without a known edit call is checked too"
+
+
+@pytest.mark.parametrize("code, error", [
+    ("open(CAD + '/a.SLDPRT', 'w').write('changed')", "DRAFT CHANGED"),
+    ("import os\nos.remove(CAD + '/a.SLDPRT')", "DRAFT CHANGED"),
+    ("import shutil\nshutil.copy(CAD + '/a.SLDPRT', CAD + '/b.SLDPRT')\n1/0", "DRAFT CHANGED"),
+    ("swApp.docs.append(CAD + '/a.SLDPRT')", "loaded a.SLDPRT"),
+    ("print(open(CAD + '/a.SLDPRT').read())", ""),
+])
+def test_draft_wrapper_catches_any_change_of_his_folder(monkeypatch, tmp_path, code, error):
+    """Run as Winder's server runs it, with a stand-in home folder and SolidWorks."""
+    class App:
+        docs = []
+
+        def GetDocuments(self):
+            return [type("D", (), {"GetPathName": p})() for p in self.docs]
+    cad = tmp_path / "OneDrive" / "PX2"
+    cad.mkdir(parents=True)
+    (cad / "a.SLDPRT").write_text("his")
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.delenv("SWMCP_DENY_PATHS", raising=False)
+    app = App()
+    app.docs = []
+    ns = {"swApp": app, "CAD": str(cad)}
+    src = compile(ws._DRAFT_WRAP % {"code": code}, "wrapped", "exec")
+    if error:
+        with pytest.raises(RuntimeError, match=error):
+            exec(src, ns)
+    else:
+        exec(src, ns)
+    assert "SWMCP_DENY_PATHS" not in ws.os.environ
+    if app.docs:        # still open: the next script is refused before it runs
+        with pytest.raises(RuntimeError, match="draft refused"):
+            exec(src, ns)
 
 
 @pytest.mark.parametrize("wrap", [lambda t: t, lambda t: json.dumps({"ok": True, "state": "done", "stdout": t})])
