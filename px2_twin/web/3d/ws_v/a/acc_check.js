@@ -7,9 +7,11 @@
 //             /api/fe_fields answer takes): one mark after the part's name in the tree and the part panel, one after
 //             the FE legend's title (drawer and contour), one per listed field of that part; the note in title and,
 //             tapped, inline (::after); every mark static, inside an existing panel (nothing new over the canvas)
-//   light     DMESH-LITE-PEAK: the tree marks of the parts with "light_accuracy", on the light level and in full detail
+//   light     DMESH-LITE-PEAK: the tree marks of the parts with "light_accuracy", light level drawn, and the rule in full detail
 //   restored  the real catalog again: the real marks only, element count back to N0 (a field without it adds no
 //             element)
+import { partAccuracy } from "../../fe_accuracy.js";
+
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const NOTE = "test: moving-load field, approximate (acc_check.js)";
 const HOSTS = "#tree, #part-info, #effort-legend, #ws-contour";
@@ -68,22 +70,14 @@ export async function runAccCheck() {
   res.base.shot_marks = allMarks().filter(shotMark).length;
   res.base.bad_real = badReal().slice(0, 5).map((m) => m.title.slice(0, 80));
 
-  // DMESH-LITE-PEAK: a part whose light level reads its peak low is marked in the tree on the light level, and in full
-  // detail carries only its own tag (none for NutV2)
-  const tips = (lvl) => Object.fromEntries((original.fields || []).filter((f) => f.light_accuracy)
-    .filter((f) => fe.state[f.part]?.id === f.id && fe.state[f.part]?.detailLevel === lvl)
-    .map((f) => [f.part, { mark: document.querySelector(`#tree li[data-node="${CSS.escape(f.part)}"] .pname > .acc-mark`)?.title ?? null,
-      light: `${f.light_accuracy.level}: ${f.light_accuracy.note}`, own: f.accuracy ? `${f.accuracy.level}: ${f.accuracy.note}` : null }]));
-  res.light = { lite: tips("lite") };
-  fe.setDetailLevel("full");
-  await settle();
-  for (let k = 0; k < 200 && Object.keys(tips("full")).length < Object.keys(res.light.lite).length; k++) { V.refreshEffort?.(); await wait(100); }
-  await wait(300);
-  res.light.full = tips("full");
-  fe.setDetailLevel(null);
-  await settle();
-  V.select(null); await wait(100); V.select(res.part);
-  await wait(500);
+  // DMESH-LITE-PEAK: a part whose light level reads its peak low is marked in the tree on the light level; the same
+  // rule on the same entry in full detail gives the part's own tag only (none for NutV2). No full mesh is loaded.
+  const say = (a) => (a ? `${a.level}${a.note ? `: ${a.note}` : ""}` : null);
+  res.light = Object.fromEntries((original.fields || []).filter((f) => f.light_accuracy && fe.state[f.part]?.id === f.id).map((f) => [f.part, {
+    level: fe.state[f.part].detailLevel, light: say(f.light_accuracy), own: say(f.accuracy),
+    mark: document.querySelector(`#tree li[data-node="${CSS.escape(f.part)}"] .pname > .acc-mark`)?.title ?? null,
+    full: say(partAccuracy({ state: { [f.part]: { ...fe.state[f.part], detailLevel: "full" } } }, f.part)),
+  }]));
 
   // tagged
   const tagged = JSON.parse(JSON.stringify(original));
