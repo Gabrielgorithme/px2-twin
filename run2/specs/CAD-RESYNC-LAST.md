@@ -1,7 +1,7 @@
-# CAD-RESYNC-LAST: the twin and the machining files take in the last strength edits (dry-fire gains, stronger cam)
+# CAD-RESYNC-LAST: the twin takes in the last strength edits (dry-fire gains, stronger cam)
 
 ## Why
-DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. The machining files and the twin must show the parts he will cut.
+DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. The twin must show the parts he will cut. No export for machining (Gabriel 12-22).
 
 ## Inputs to use, not re-derive
 - `run2/specs/CAD-RESYNC-NEXT.md` (steps, files, limits) and `docs/handoffs/CAD-RESYNC-NEXT.md` (what it did, its scripts).
@@ -19,7 +19,7 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 
 ## Steps
 1. Read his CAD: what changed since CAD-RESYNC-NEXT's read. A change nobody listed is named first. Output: table.
-2. Its steps 2 and 2b for those parts: STEP, meshes under a new id, old machining files archived. Output: part, dates, volume against SolidWorks.
+2. Its step 2 for those parts: the twin's own STEP and meshes under a new id, in `data/` only. Nothing is written in `OneDrive\PX2\STEP`. Output: part, dates, volume against SolidWorks.
 3. If the cam changed: re-derive what `cad_stale` lists behind it (cam outline, tracks, mass and inertia), bolt energy and string clearance old -> new. Energy stays over 11 J.
 
 ## Done when

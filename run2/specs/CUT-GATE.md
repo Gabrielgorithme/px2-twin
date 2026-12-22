@@ -38,7 +38,7 @@ Every machined part is ready or blocked with one reason and the task or answer t
 ## Order to respect
 - The cams stay blocked until CAM-STRONGER and the CAD edit after it are done.
 - The delivered nut's catch is gauged before the sear's nose-dowel holes are drilled (NUT-CATCH-REAL). If its remedy is ever used (holes about 0.10 mm lower), the wall and stress at that hole are checked first (SEAR-EDGE: u_f 0.745 there).
-- Nothing is machined from `OneDrive\PX2\STEP` before CAD-RESYNC-NEXT step 2b renewed it.
+- The files in `OneDrive\PX2\STEP` are older than his CAD and the run does not renew them (Gabriel 12-22: "Don't export for machining"): the table says "from his CAD, not from the STEP folder" and names the stale files.
 
 ## Depends on
 - CAD-RESYNC-NEXT: the last read of his CAD.

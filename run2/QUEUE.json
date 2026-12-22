@@ -980,7 +980,7 @@
    ],
    "dep_reason": {
     "DRYFIRE-REJUDGE": "the loads and the list of parts over the target",
-    "CAD-RESYNC-NEXT": "the edits so far reach the twin and the machining files first"
+    "CAD-RESYNC-NEXT": "the edits so far reach the twin first"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "Small shape gains for the parts close to the limit in a dry fire (cable knob lip, limb clamp, Tensioner, rear limb holder), in his CAD (Gabriel 12-22)",
@@ -1009,10 +1009,10 @@
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
-   "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin and the machining files",
+   "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
    "spec": "run2/specs/CAD-RESYNC-LAST.md",
    "acceptance": [
-    "cad_stale has no live row behind his CAD except the reference row; machining files newer than every CAD file; accept commands written."
+    "cad_stale has no live row behind his CAD except the reference row; nothing written in OneDrive\\PX2\\STEP; accept commands written."
    ],
    "est_h": 1.5,
    "mem_class": "heavy",
