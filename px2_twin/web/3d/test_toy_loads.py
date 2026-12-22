@@ -14,7 +14,9 @@ holds (toy/loads.js). Model against model, every reference computed here (no num
    the ones loads.js PLAY_LOADS states (none of a model that does not produce it; stand-ins marked ≈); the page's
    live rows equal px2_twin.effort.row_value on the loads the page holds;
 4. the first carriage-string contact never does the plate peaks' seconds of work on the page's main thread, with their
-   worker late or failing (PLAY-CONTACT-FREEZE).
+   worker late or failing (PLAY-CONTACT-FREEZE);
+5. with the trigger still, the nut-sear and sear-trigger loads are the larger of the pack's pull and return senses, at
+   every trigger pack row up to the break (TOY-LOADS-MAX).
 """
 
 from __future__ import annotations
@@ -382,6 +384,79 @@ def test_toy_loads(twin_server):
     # the panel of the selected midarm part: rows with a value while held, none in free flight
     assert any(v is not None for v in P["half_draw_held"]["panel"].values()), P["half_draw_held"]["panel"]
     assert all(v is None for v in P["lever_free_flight"]["panel"].values()), P["lever_free_flight"]["panel"]
+
+
+# ---------------------------------------------------------------------------------------------- the trigger still
+# TOY-LOADS-MAX: Play put at every trigger angle, still (w 0), then moving each way; the loads it feeds the rows.
+STILL_JS = r"""((xs) => {
+  const t = PX2V.toy, D = Math.PI / 180;
+  t.reset('cocked');
+  const at = (x, w) => {
+    Object.assign(t.tcore.state.parts.trigger, { phi: x * D, x, w: w * D, v: w, held: true, target: x * D, ramp: null });
+    t.tcore.prev = JSON.parse(JSON.stringify(t.tcore.state));
+    t.tstep(0); // no step: drawn as it is
+    const e = t.effort(), g = (k) => ({ value: e.loads[k]?.value ?? null, mark: e.loads[k]?.mark ?? null });
+    return { regime: e.regime, ns: g('N_ns_N'), st: g('N_st_N'), u: Math.max(...Object.values(e.now).map((p) => p.u ?? 0)),
+             dowel: e.rows.release_dowel_bending?.u ?? null };
+  };
+  const out = xs.map((x) => ({ x, still: at(x, 0), pull: at(x, 1), ret: at(x, -1) }));
+  t.reset('cocked');
+  t.grab('trigger');
+  for (let k = 0; k < 30; k++) t.frame(1 / 60, null, 2.0);
+  const p = t.trig(), e = t.effort();
+  return { rows: out, hand: { x: p.x, w: p.w, held: p.held, ns: e.loads.N_ns_N, st: e.loads.N_st_N } };
+})(%XS%)"""
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+def test_trigger_still_loads_are_the_larger_sense(twin_server):
+    base = twin_server
+    tp, lp = (json.loads(_get(base, f"/api/twin/toy_pack?build={BUILD}&part={part}")) for part in ("trigger", "trigger_loads"))
+    for part in ("cocking", "lever", "latch", "bolt_rail"):
+        _get(base, f"/api/twin/toy_pack?build={BUILD}&part={part}")
+    m = tp["manifest"]
+    F = m["string_force_N"]
+    brk = next(b["sim_break_deg"] for b in m["breaks"] if b["F_N"] == F)
+    ref = []  # every pack row up to the break: angle, then (nut-sear, sear-trigger) in each sense, from the pack's own columns
+    for k, sg in enumerate(m["segments"]):
+        t, ld = tp["tables"][sg["table"]], lp["tables"][sg["table"]]["columns"]
+        c = {n: v["values"] for n, v in t["columns"].items()}
+        for i, x in enumerate(t["x"]["values"]):
+            if x >= brk or (k + 1 < len(m["segments"]) and x >= sg["hi_deg"]):  # a shared end is the next segment's first row
+                continue
+            ref.append((x, *((ld[f"{s}_nns"]["values"][i] * F, max(c[f"{s}_nst0_N"][i] + c[f"{s}_nst1"][i] * F, 0.0)) for s in ("pull", "return"))))
+    assert len(ref) > 200, len(ref)
+    hb = Headless(BROWSER, 1200, 800, GPU, QUIET_FLAGS, tag="px2toyst_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        c.goto(f"{base}{PAGE}")
+        c.wait(READY, 600)
+        c.js("PX2V.toy.pause(true); PX2V.toy.queueDraw(true)")
+        got = c.js(STILL_JS.replace("%XS%", json.dumps([r[0] for r in ref])))
+    finally:
+        hb.close()
+    out = REPO / "audit_out" / "toy_trigger_still.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps({"F_N": F, "break_deg": brk, "ref": ref, **got}, indent=1), encoding="utf-8", newline="\n")
+    assert len(got["rows"]) == len(ref)
+    bad, higher = [], {"ns": 0, "st": 0}
+    for g, (x, pull, ret) in zip(got["rows"], ref):
+        for j, k in enumerate(("ns", "st")):
+            want = {"still": max(pull[j], ret[j]), "pull": pull[j], "ret": ret[j]}
+            higher[k] += ret[j] > pull[j] * 1.05
+            for state, w in want.items():
+                v = g[state][k]
+                if _rel(v["value"], w) > REL or bool(v["mark"]) != (state == "still"):
+                    bad.append((x, k, state, v, w))
+    assert not bad, (len(bad), bad[:6])
+    assert min(higher.values()) > 50, higher  # the return sense is the larger one on many rows of each contact
+    # held by the finger in Play's own loop: still, so the same bound
+    h = got["hand"]
+    assert h["held"] and h["w"] == 0 and abs(h["x"] - 2.0) < 0.2, h
+    assert h["ns"]["mark"] and h["st"]["mark"] and "(return)" in h["ns"]["source"] and "(pull)" in h["st"]["source"], h
 
 
 # ---------------------------------------------------------------------------------------------- the first contact

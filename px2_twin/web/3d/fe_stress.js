@@ -345,6 +345,7 @@ export function basisTexture(bases, n) {
 // GPU-2: the same texture from the files' raw half-float bits (copied, never converted): raws[k] is the Uint16Array
 // of _basis_<k>(.dmesh).stress.f16, 6 values per vertex in the order xx yy zz xy yz zx (tensor_order), MPa.
 export const basisTextureFromBits = (raws, n) => runSteps(basisTextureSteps(raws, n));
+const LIVE_RANK = -1; // TOY-FE-SHOT: what a landed field needs to follow the live load (basis tensors, moving lines) goes before the other loading work
 export function* basisTextureSteps(raws, n) { // the same in slices (PLAY-FIRST-PULL-SMOOTH)
   const K = raws.length, W = 2048, H = Math.max(1, Math.ceil((n * 2 * K) / W)), d = new Uint16Array(W * H * 4);
   for (let v = 0; v < n; v++) {
@@ -698,12 +699,42 @@ export class FEStressView {
   // The part's highest converged governing u over the whole shown cycle (every sample, the field and scale the view
   // picks there; not-converged spots are not in governing_peak). Computed once per payload / scales / case choice from
   // data the page already has (the payload and /api/fe_fields/scale's samples): no request per frame.
+  // Gabriel 12-22 ("in play mode, weak point fea display, the riser colors don't animate during ringing"): Play's payload is
+  // the one sample of now, so this maximum was the value of now and every part's peak stayed at the top colour. In Play
+  // the maximum is over the cycle Play gives (live.cycle: toy/mode.js), or the value of now where that is higher.
   weakMax(node, payload) {
-    const sig = `${payload?.build ?? ""}|${payload?.samples?.length ?? 0}|${this.scaleMode}|${this.caseOverride}`;
-    if (!this._weakMax || this._weakMax.sig !== sig || this._weakMax.payload !== payload || this._weakMax.scales !== (this.live ? this.live.scales : this.scales)) {
-      this._weakMax = { sig, payload, scales: this.live ? this.live.scales : this.scales, max: new Map() };
+    const live = this.live, cyc = live?.cycle;
+    if (!cyc) return this._cycleMax(node, payload, live ? live.scales : this.scales);
+    let best = this._weakMemo(cyc.payload, cyc).get(node);
+    if (!best) {
+      const own = this.scales;
+      try {
+        this.live = null; // the cycle's samples and scales go through the timeline's own rules
+        this.scales = cyc.scalesOf(this.byPart[node] || []);
+        best = this._cycleMax(node, cyc.payload, cyc);
+      } finally {
+        this.live = live;
+        this.scales = own;
+      }
     }
-    const memo = this._weakMax.max;
+    const sum = this.pickSummary(node, payload, 0);
+    const u = sum && !sum.stale ? this.liveU(node, sum, payload, 0) : null;
+    return typeof u === "number" && u > best.u ? { u, sample: null, at: "now", field: sum.load_case } : best;
+  }
+
+  // node -> its maximum, kept while the payload, the scales (src) and the case choice stay; with Play's cycle as src, kept
+  // on that cycle (a second shot of the same bolt computes nothing)
+  _weakMemo(payload, src) {
+    const sig = `${payload?.build ?? ""}|${payload?.samples?.length ?? 0}|${this.scaleMode}|${this.caseOverride}`;
+    const box = src?.scalesOf ? src : this;
+    if (!box._weakMax || box._weakMax.sig !== sig || box._weakMax.payload !== payload || box._weakMax.scales !== src) {
+      box._weakMax = { sig, payload, scales: src, max: new Map() };
+    }
+    return box._weakMax.max;
+  }
+
+  _cycleMax(node, payload, src) {
+    const memo = this._weakMemo(payload, src);
     if (memo.has(node)) return memo.get(node);
     let best = { u: 0, sample: null, field: null };
     const n = payload?.samples?.length || 0;
@@ -711,11 +742,11 @@ export class FEStressView {
       const sum = this.pickSummary(node, payload, i);
       if (!sum || sum.stale) continue;
       const u = this.liveU(node, sum, payload, i);
-      if (typeof u === "number" && u > best.u) best = { u, sample: i, field: sum.load_case };
+      if (typeof u === "number" && u > best.u) best = { u, sample: i, at: src?.at?.(i), field: sum.load_case };
     }
     // a part drawn with extra patches (the limbs' LIMB-ROOT root and tip, set by the viewer) counts their peaks too
     const ex = typeof this.weakExtra === "function" ? this.weakExtra(node, payload) : 0;
-    if (ex > best.u) best = { u: ex, sample: best.sample, field: `${best.field ?? ""} (root / tip patch)` };
+    if (ex > best.u) best = { u: ex, sample: best.sample, at: best.at, field: `${best.field ?? ""} (root / tip patch)` };
     if (ex !== null) memo.set(node, best);
     return best;
   }
@@ -1149,20 +1180,27 @@ export class FEStressView {
   // of the Range requests short from its cached full file (measured 12-22: 19561 of 59364 bytes, whole when asked
   // again); such a field kept its reference picture for good. Asked again as _retryLater does, up to 6 times.
   _attachMoving(summary, rec, lvl, nVerts, tries = 0) {
+    const wanted = summary?.scaling?.mode === "moving" && !!summary.moving_urls;
+    rec.movingPending = wanted; // TOY-FE-SHOT: paint() in Play waits for it
+    const giveUp = () => { // the reference picture, as before
+      rec.movingPending = false;
+      if (wanted && this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+    };
     this._movingRec(summary, lvl, nVerts).then(async (mv) => {
       if (mv) {
         const R = typeof window !== "undefined" ? window.PX2V?.S?.looks?.renderer : null;
         if (this._feActive && !mv.uploaded && R?.initTexture) { // else paint() uploads it when it is first shown
-          mv.upload ||= slices.run(uploadMovingSteps(R, mv)); // a plate and its mirror share the record
+          mv.upload ||= slices.run(uploadMovingSteps(R, mv), LIVE_RANK); // a plate and its mirror share the record
           await mv.upload.catch(() => null);
         }
-        await this._compiled(summary, rec, 3);
+        await this._compiled(summary, rec, 3, LIVE_RANK);
         rec.moving = mv;
+        rec.movingPending = false;
         if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
-      } else if (tries < 6 && summary?.scaling?.mode === "moving" && summary.moving_urls) {
+      } else if (tries < 6 && wanted) {
         setTimeout(() => this._attachMoving(summary, rec, lvl, nVerts, tries + 1), 1500 * (tries + 1));
-      }
-    });
+      } else giveUp();
+    }).catch(giveUp);
   }
 
   // GPU-MOVE: a moving field's three files at this level (lite: the prefixes, by Range), built once per file set
@@ -1194,7 +1232,7 @@ export class FEStressView {
       .then(([c, f, r]) => {
         if (!c || !f || !r || r.byteLength < rB) return null;
         return slices.run(buildMovingSteps({ meta: { ...ax, n_vertices: n, n_rows: rows }, coarse: c.data, fine: f.data, row: new Float32Array(r, 0, n), invAllow,
-          bytes: { coarse: c.bytes, fine: f.bytes, row: r.byteLength } }));
+          bytes: { coarse: c.bytes, fine: f.bytes, row: r.byteLength } }), LIVE_RANK);
       })
       .catch(() => null);
     this.mvCache.set(key, p);
@@ -1218,7 +1256,7 @@ export class FEStressView {
       .then(async (bufs) => {
         if (bufs.some((b) => !b || b.byteLength < len)) return null;
         const raws = bufs.map((b) => new Uint16Array(b, 0, 6 * nVerts));
-        const bt = await slices.run(basisTextureSteps(raws, nVerts));
+        const bt = await slices.run(basisTextureSteps(raws, nVerts), LIVE_RANK);
         const nP = Math.min(256, nVerts), idx = new Uint32Array(nP), probe = new Float32Array(nP * K * 6);
         for (let i = 0; i < nP; i++) {
           const v = Math.floor((i * nVerts) / nP); idx[i] = v;
@@ -1232,19 +1270,32 @@ export class FEStressView {
     return p;
   }
 
-  _attachBasis(summary, rec, urls, nVerts, lvl) {
+  // TOY-FE-SHOT: a failed or short answer is asked again as _attachMoving does, up to 6 times (before: never, and the part
+  // kept its reference load for good)
+  _attachBasis(summary, rec, urls, nVerts, lvl, tries = 0) {
     if (summary?.scaling?.mode !== "superposition") return;
+    rec.basisPending = true; // TOY-FE-SHOT: paint() in Play waits for it
+    const landed = (b) => {
+      rec.basisPending = false;
+      if (b) rec.basis = b;
+      if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+    };
     this._basisRec(summary, urls, nVerts, lvl).then(async (b) => {
-      if (!b) return;
+      if (!b) {
+        const K = Array.isArray(urls) ? urls.length : 0;
+        if (tries < 6 && K && K <= FE_KMAX && K === (summary.scaling.basis || []).length && typeof summary.superposition_inv_allow === "number") {
+          setTimeout(() => this._attachBasis(summary, rec, urls, nVerts, lvl, tries + 1), 1500 * (tries + 1));
+        } else landed(null); // failed: the reference picture, and the panel says so
+        return;
+      }
       const R = typeof window !== "undefined" ? window.PX2V?.S?.looks?.renderer : null;
       if (this._feActive && !b.uploaded && R?.initTexture) { // else paint() uploads it when it is first shown
-        b.upload ||= slices.run(uploadTextureSteps(R, b.tex)).then(() => (b.uploaded = true));
+        b.upload ||= slices.run(uploadTextureSteps(R, b.tex), LIVE_RANK).then(() => (b.uploaded = true));
         await b.upload.catch(() => null);
       }
-      await this._compiled(summary, rec, 2);
-      rec.basis = b;
-      if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
-    });
+      await this._compiled(summary, rec, 2, LIVE_RANK);
+      landed(b);
+    }).catch(() => landed(null));
   }
 
   // TOY-FE: Play's live entry hook (null gives the timeline's payload and scales back)
@@ -1365,13 +1416,13 @@ export class FEStressView {
   // PLAY-FIRST-PULL-SMOOTH: a field that a part waits for lands when its shader is built: the graphics driver builds it
   // beside the page, while drawing with an unfinished one stopped the page (up to 300 ms, measured 12-22). The material is
   // the one paint() then uses. Resolves in a slice of its own.
-  async _compiled(summary, rec, mode) {
+  async _compiled(summary, rec, mode, rank = 0) {
     const V = typeof window !== "undefined" ? window.PX2V : null, R = V?.S?.looks?.renderer, scene = V?.S?.looks?.scene, cam = V?.camera;
     const p = this._feActive ? this.feParts?.find((x) => x.node === summary.part) : null;
     if (p && this._look && scene && cam && R?.compile && R.properties && this._state[summary.part]?.summary?.id === summary.id) {
       const m = this._partMat(p.node, this._look, mode, rec.isDmesh ? 1 : 0);
       if (!R.properties.get(m).currentProgram) {
-        await slices.turn();
+        await slices.turn(rank);
         const mesh = new THREE.Mesh(rec.dmeshGeom || this.twinGeoms.get(p.node) || p.mesh.geometry, m);
         mesh.receiveShadow = p.mesh.receiveShadow;
         R.compile(mesh, cam, scene);
@@ -1379,7 +1430,7 @@ export class FEStressView {
         while (R.properties.get(m).currentProgram?.isReady?.() === false && performance.now() - t0 < 10000) await new Promise((ok) => setTimeout(ok, 10));
       }
     }
-    await slices.turn();
+    await slices.turn(rank);
   }
 
   // a mesh was found closed after it was painted: its parts skip their back faces from the next draw on
@@ -1483,6 +1534,18 @@ export class FEStressView {
         this._restorePart(p);
         this._noField(p);
         this._state[p.node] = { kind: "refused", summary: sum, usingDmesh: false, noData: true, scaleInfo: sc, reason: sc.reason || "no data at this sample" };
+        continue;
+      }
+      // TOY-FE-SHOT: in Play a multi-load field (riser, rear limb holders) waits for its basis tensors, and a moving field
+      // with live pins (mid and outer plates) for its moving lines, like any field that is still loading. Before, they
+      // showed their reference load meanwhile: for seconds of the first pull or of a shot fired soon after the page
+      // opened (measured 12-22), once that data was loaded in slices. A failed load still shows the reference, said so.
+      const waits = (fd.basisPending && Array.isArray(sc.weights) && sc.status !== "not_scalable")
+        || (fd.movingPending && sc.pins?.length > 0 && sc.pins.length <= FE_MV_PINS);
+      if (live && waits && this.scaleMode === "live") {
+        this._restorePart(p);
+        this._noField(p);
+        this._state[p.node] = { kind: "loading", summary: sum, usingDmesh: false };
         continue;
       }
       // TWIN-GAB4: a display-only allowable (limbs: strain / 0.78 %, Gabriel 12-10) is the server's factor
@@ -1595,7 +1658,7 @@ export class FEStressView {
         dmeshKey: fd.dmeshKey || null,
         moving: !!pins,
         feMode: mode,
-        weak: wm ? { max_u: wm.u, at_sample: wm.sample, case: wm.field, factor: wk } : null, // TWIN-GAB5
+        weak: wm ? { max_u: wm.u, at_sample: wm.sample, at: wm.at, case: wm.field, factor: wk } : null, // TWIN-GAB5
         ...(live?.stateExtra ? live.stateExtra(sum) : null), // TOY-FE: Play's extra per-part entries (toy/mode.js; opaque here)
         notConverged: fd.notConverged || fd.meta.not_converged || [],
         bcRegions: (fd.bcRegions || []).filter((b) => (b.vertices || []).length > 0),
@@ -1758,7 +1821,7 @@ export class FEStressView {
     const val = sum.display_allowable_pct ? `${(w.max_u * sum.display_allowable_pct).toFixed(3)} % strain`
       : `${(uA * Number(sum.allowable_MPa)).toFixed(1)} MPa`;
     return `<div class="fe-weak"><b>Weak point:</b> colour = this part / its maximum over the cycle, ${val} (u ${fmtU(uA)}, ` +
-      `margin ${(1 / uA).toFixed(2)} on ${esc(sum.allowable_name ? sum.allowable_name.split(" (")[0] : "the allowable")}) at sample ${w.at_sample}, ${esc(w.case || "")}</div>`;
+      `margin ${(1 / uA).toFixed(2)} on ${esc(sum.allowable_name ? sum.allowable_name.split(" (")[0] : "the allowable")}) ${w.at ? esc(w.at) : `at sample ${w.at_sample}`}, ${esc(w.case || "")}</div>`;
   }
 
   panelHtml(node, sampleIdx, payload) {

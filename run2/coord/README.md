@@ -21,7 +21,7 @@ note in one session. Python below means the project's venv python (the one `star
 | `land.py` | Lands a coordinator branch on main: waits for a merge gap (live.json train and waiting empty), rebases the branch onto main, fast-forwards main, pushes. Never forces. It syncs the worktree itself: never merge main into a coordinator worktree by hand (Run 3 did it 74 times). Uncommitted changes stop it (LAND_FAIL); a branch with nothing new is fast-forwarded to main (NOTHING_TO_LAND); `--sync` fast-forwards only, to start new work. `--drain` holds the merge-ready tasks while trains run back to back, lands at the gap, releases them. | `python -I C:/PX2work/main/run2/coord/land.py --worktree C:/PX2work/wt2/coord_<short>` in the background. Prints `LANDED <sha>` or `LAND_FAIL`. |
 | `winder_runner.py` | Runs the workers' Winder jobs through `fe_cache\_winder_queue` (req/resp JSON, `runner_alive.json` heartbeat with the busy lanes): CalculiX solves and `tools.fe.pyjob` Python FE jobs. Two lanes: a short job (<= 300 s and <= 6 GB expected, from the request, the last run of that job name or the .inp size) runs beside a long one when both peaks fit 12.5 GB (Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB, read back 12-21); a long job never takes the short lane. With `winder_away.json` (`from`, `kill_at`, `note`) it serves solves on this PC one at a time from `from`, sends pyjobs back to run here, and at `kill_at` it kills what still runs on Winder and redoes solves here. Move the file to `_archive\` when Winder is back. | Started by `start_run.ps1`. Log: `run2_state\winder_runner.log`. To swap a running runner: wait for a "solve done" line and kill the old pid; the keeper starts the new one within 30 s. |
 | `keep_runner.ps1` | Keeps `winder_runner.py` alive and logs each exit in `run2_state\winder_keeper.log`. One keeper at a time. | Started by `start_run.ps1`. To stop it: create `run2_state\STOP_RUNNER`, then stop the runner's pid. |
-| `winder_suite.py` | The waiting slow tests on Winder, beside the workers and through a heavy task's pause (Gabriel 12-22; `winder_suite: true` in QUEUE.json's settings, read at the run's start). A pass there takes the file off the list; a failure, a skip or no answer leaves it to this PC, which alone marks main red. It stops while Winder is marked away. By hand: `winder_suite.py try <file>`. Winder's side: `winder_suite_setup.ps1` + `winder_suite_requirements.txt` (re-run after a package change here) |
+| `winder_suite.py` | The waiting slow tests on Winder, beside the workers and through a heavy task's pause (Gabriel 12-22; `winder_suite: true` in QUEUE.json's settings, read at the run's start). A pass there takes the file off the list; a failure, a skip or no answer leaves it to this PC, which alone marks main red: such a file is run here on the main of the moment before anything else that waits, and after 90 min (`winder_settle_max_wait_s`) it no longer gives way to merges, nor, with 4 GB free, to a heavy task (12-22: three red files stayed unseen for a day). It stops while Winder is marked away. By hand: `winder_suite.py try <file>`. Winder's side: `winder_suite_setup.ps1` + `winder_suite_requirements.txt` (re-run after a package change here) |
 | `gh_tests.py` | The same kind of batch on GitHub's free Windows machines (pilot 12-22, Gabriel: "let's offload to GitHub as much as it will optimize us"), for tests that need only the processor and light page tests; heavy page tests stay on a PC with a graphics card. `NOT_THERE` lists the files that stay here and why. Same pass rule as `winder_suite.py`. The repo is public: only counts, seconds and scrubbed reasons leave the machine; the workflow `.github/workflows/gh_tests.yml` has a read-only token and no secrets. Not wired into `run2.py` yet. By hand: `gh_tests.py try <branch> <commit> <file>` |
 | `winder_pyenv_setup.ps1` | Makes pyjob's Python on Winder: `C:\PX2work\winder_py\python` (python.org 3.12.10 embeddable, MD5 and signature checked; no installer, registry or PATH) with the wheels of `winder_py_requirements.txt` (numpy, scipy, pypardiso and MKL, msi's versions, hash-pinned, from PyPI), installed offline; checks a PARDISO solve. Done 12-21 with the owner's OK (1.07 GB). | Steps at the top of the file (msi downloads, scp, run on Winder). Remove it all: `Remove-Item -LiteralPath C:\PX2work\winder_py -Recurse -Force` on Winder. |
 | `mem_guard.py` | Memory numbers and the top users by program. | `python -I C:/PX2work/main/run2/coord/mem_guard.py --once` |
@@ -117,9 +117,33 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   is not away (one read task there at a time), else this PC's lane; `none` (or `false`) no SolidWorks. A read task on
   Winder gets `WINDER_SW_READ_ONLY=1`, so `winder_sw.py` refuses any save or edit call (exit 5). A task that must
   save anything is `edit`.
+- `draft` (Gabriel 12-22, "Yes anything for efficiency": Winder may edit copies, the final change and save in his CAD only
+  on this PC): the long part of a shape change (draft, margins, iterations) on copies in `sw_jobs/<TASK-ID>/`, while this
+  PC's SolidWorks does something else. Single parts only, no assembly or mate. Cut such a change in two tasks: `X-DRAFT`
+  (`draft`; hands over the source SHA-256, a replay script, STEP before / after, margins) and `X-CAD` (`edit`, depends on
+  it: replays the script on his part, checks it against the draft's STEP, saves). If his part's SHA-256 changed since the
+  draft, the replay is checked again before the save. `winder_sw.py` refuses a draft's edits outside its own folder, or
+  while a document from Winder's OneDrive is open there, and fails the script if his CAD folder on Winder changed.
 - Native MCP (`winder_sw.py mcp-config`): one persistent HTTP MCP session instead of a process per call. It bypasses
   `winder_sw.py`'s OneDrive refusal and read-only guard: give it to a task only once Winder's MCP runs with its own
   read-only mode and deny-paths (`SWMCP_READONLY=1`, `SWMCP_DENY_PATHS`).
+
+## Rehearse on Winder, replay in his CAD (Gabriel 12-22)
+"edit on copies and then just re do the same things really fast on msi once validated". `tools/cad_rehearse.py`, run with
+the GG-SolidWorks-MCP venv's Python; how to write the edit script: skill `solidworks-rehearse-replay` in that repo.
+- **Edit script:** `EDITS = [...]`, optional `NEEDS = [...]`, `def edit(root)`: only the final change, no path of its own, no
+  save. `cad_rehearse.py check edit.py` says what is wrong with it. Keep it in `docs/cad/<TASK-ID>/`.
+- **`X-DRAFT` task (`needs_sw: draft`):** `cad_rehearse.py rehearse X-DRAFT edit.py`. Fresh copies in
+  `sw_jobs/X-DRAFT/r_<time>/`, always in the draft lane (`WINDER_SW_DRAFT`); writes `edit.rehearsal.json` beside the script. Commit both.
+- **`X-CAD` task (`needs_sw: edit`):** the run's own zip in `OneDrive/PX2/_backups` is the backup (a dated zip in
+  `_archive` works too), close the parts, then `cad_rehearse.py replay X-DRAFT edit.py` (the id the rehearsal ran under). It
+  refuses if his files, the script or the tool changed since, if no zip there holds exactly those files, if one of them
+  is open, or if any document has unsaved changes. It saves only when the result equals the rehearsal (`PX2_TOL`), else
+  closes unsaved, and writes `edit.replay.json`: `saved`, `not_saved`, or `check_by_hand` (compare with the zip first;
+  it won't run again).
+- Only the active configuration is compared; colours and annotations are not. Rehearsal proven live on a part
+  (12-22); no assembly has been tried, and the replay on his real files is still unproven: watch the first one.
+- Attempts stay in `sw_jobs/<TASK-ID>/` on Winder; nothing cleans them up yet.
 
 ## Winder FE and other notes
 - Winder (Gabriel's second PC) runs the CalculiX solves through `winder_runner.py`; Abaqus Student is capped at 1000

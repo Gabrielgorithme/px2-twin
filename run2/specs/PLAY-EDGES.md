@@ -11,7 +11,7 @@ A code review on 12-22 traced seven ways the page can go wrong. They were read, 
 
 ## Files
 - Change: `px2_twin/web/3d/` where each cause is, tests for them, `docs/handoffs/PLAY-EDGES.md`
-- Must not change: simulators, data, assertions of existing tests, the look
+- Must not change: simulators, data, existing assertions (step 4 only adds), the look
 
 ## Numeric rules
 None.
@@ -20,6 +20,7 @@ None.
 1. Reproduce each finding on the page by delaying or failing the request it names. Output: table finding / reproduced or not / what is seen. Not reproduced: say so and change nothing for it.
 2. Fix the reproduced ones at their cause; a request that still fails after a few retries says so in plain words on the page. Output: one test per fix that fails before and passes after, sharing one browser and one server.
 3. Play after a late answer, a failed file and a Reset: lever, trigger, string and bolt all work. Output: the same check after each.
+4. `test_toy_fe.py` (TOY-FE-SHOT's auditor, 12-22): `READ_JS` skips a part still 'loading', and `shot_running` is read without `settle()`, so a part that stays grey passes unseen. Add, removing nothing: after `settle()`, RiserLeft#1, RiserRight#1, RearLimbHolder#1 and #2 are present in mode 2 in `shot_running_2`. Output: fails with one part's file blocked, passes without.
 
 ## Done when
 Every finding is fixed with a test, or shown not to happen.

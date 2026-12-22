@@ -1,6 +1,7 @@
 {
  "_note": "Run 2 queue. Frozen once the run starts: no task is added by an agent. A task whose Run 1 branch was merged before Run 1 stopped is closed with `run2.py done <ID>`. Model: every session runs on settings.model unless a task names a cheaper one for its first build (\"model\") or first audit (\"audit_model\"); a rework or a second audit round always goes back to settings.model.",
  "settings": {
+  "gh_suite": true,
   "winder_suite": true,
   "claude_exe": "claude",
   "model": "claude-opus-5-6",
