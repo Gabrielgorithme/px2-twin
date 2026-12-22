@@ -1038,11 +1038,11 @@
    "needs_sw": "edit",
    "priority": 6,
    "deps": [
-    "CAM-STRONGER",
+    "SHOT-FREE-TIP", "CAM-STRONGER",
     "SLIDER-STOP-MATE",
     "CAD-RESYNC-NEXT"
    ],
-   "dep_reason": {
+   "dep_reason": {"SHOT-FREE-TIP": "the shot load the new cam is judged at: one CAD edit, not two", 
     "CAM-STRONGER": "the shape s13, its edit steps and its model",
     "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit",
     "CAD-RESYNC-NEXT": "the edits so far are read into the twin first"
@@ -1078,6 +1078,47 @@
    ],
    "est_h": 1.5,
    "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "SHOT-FREE-TIP",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 12,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/sims/shot_dynamics",
+   "title": "The cable load in a normal shot, from a converged model where limb tip and cam can move: two repo models differ by 32 %",
+   "spec": "run2/specs/SHOT-FREE-TIP.md",
+   "acceptance": [
+    "Reproduces BAL-04's chain result and the lumped one in their limits; peak loads within 5 % over three piece counts at 190 gr, E 37, or the reason they do not converge; each shot-loaded part's u at the result."
+   ],
+   "est_h": 3,
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "TWIN-HONEST",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 11,
+   "deps": [
+    "CAD-RESYNC-NEXT",
+    "TWIN-LABELS"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "rewrites the same rows and references",
+    "TWIN-LABELS": "same labels"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort",
+   "title": "The page never looks safer or faster than the design tables: fatigue rows, knob lip, true dry-fire peaks, best-estimate bolt speed",
+   "spec": "run2/specs/TWIN-HONEST.md",
+   "acceptance": [
+    "Every number named by the review agrees between page and design table or carries a marker saying why not, each with a test; no limit changed."
+   ],
+   "est_h": 2.5,
+   "test_budget_min": 25,
    "audit": "full"
   },
   {
