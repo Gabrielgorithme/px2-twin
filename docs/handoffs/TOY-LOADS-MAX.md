@@ -40,3 +40,14 @@ loads do not feed, so this task does not touch it.
 `test_toy_loads.py -k "still or pure or name_map or default"`: 4 passed. The new test with the pull row alone put back:
 failed, 251 mismatches; code then restored. `test_line_endings.py`: see the closing block. The long `test_toy_loads`,
 first-pull and first-contact tests were not run here (left to the orchestrator).
+
+Rework 1 (merge suite): `test_toy_shell.py::test_toy_warm_starts_the_lever_bake_once` failed once in the merge suite (0 idle
+cores). Run alone on this branch, unchanged: 5 of 5 passed (5 runs cannot exclude a rare failure). It tests the server's
+bake queue (`px2_twin/api/toy_bake.py`), which this branch does not touch. Likely cause: the test waits for the pack file to
+exist, then asks for its status once; if another process holds the new file at that moment (`_readable` names a virus scan),
+the status is "baking" until the next poll. Reproduced by holding the file open on purpose (2 of 2): exists, "baking", one
+bake started; "ready" on release. What held it in the suite was not observed. No code or test changed here.
+
+## Next steps
+None for this task. Proposed to the coordinator: let that test poll the status until "ready" within its 60 s, still
+requiring one bake.
