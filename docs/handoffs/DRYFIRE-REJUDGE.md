@@ -1,17 +1,18 @@
-# DRYFIRE-REJUDGE: at the real cord only the cams, knob screws and knob lip pass yield in a dry fire; at EA 1200 almost every loaded part does
+# DRYFIRE-REJUDGE: Gabriel picked his real cord (EA 313 kN) as the dry-fire load; there only the cams, knob screws and knob lip pass yield
 
-## Result (session 1, 2026-12-22)
-Status: needs_human (G3, Gabriel's load case; the spec's planned end).
+## Result (session 2, 2026-12-22)
+Status: ready. **Gabriel answered G3: his real cord.** Parts keep their size, those close to the limit get small gains (DRYFIRE-GAINS,
+queued), and after any dry fire he checks the cams and replaces the knob screws. On main: ledger #28, `lock/2_build.md`.
 Decided: "real cord" in the picture is EA 313 kN, the top of the cord's band (272) x the sourced 1.15 for shot speed.
 - **Real cord, EA 313, cable 3481 N:** over yield: cams u 1.89, knob screws 1.40 (hand bound), knob lip 1.01. Under: limb clamp
   0.94, Tensioner 0.90, rear limb holder 0.86 (these three miss the 0.85 target), riser 0.75, Tensioner mount 0.47.
 - **EA 1200, 7381 N:** u 1.58-4.9 on cams, knob, screws, Tensioner, clamp, holder and riser; the knob screw bends through (factor 0.63) and the cable is at 1.03 of its assumed
   strength, so something would break. Only the riser clamp and the string keep a real margin.
-- **So "no yield" (ledger #28) is not met at either load.** The cams yield even at EA 222.5 (u 1.63). Gabriel accepted a small permanent
-  mark on 12-13. Nothing is shown to break at the real cord: cam plastic strain 1.22 % at 3443 N (FE-1212, 12-13 cam, yield 503, one density), screw bend-through factor 1.34.
+- **Strictly, "no yield" is not met:** the cams yield even at EA 222.5 (u 1.63). Gabriel accepts the cams' mark and the bent screws
+  (12-13, 12-22); the knob lip (1.01) is DRYFIRE-GAINS' first job. Nothing is shown to break at the real cord: cam plastic strain 1.22 % at 3443 N (FE-1212, 12-13 cam, yield 503, one density), screw bend-through factor 1.34.
 - **Cam margin 1.3 (#26):** lost on all nine spots in a dry fire, 0.53-0.82 at EA 313, 0.61-0.96 at EA 222.5.
 - **Normal 190 gr shot, one load: Ts 1415.7 N at limb E 37.** 1348.7 N was E 35 (reproduced exactly); 1404.3 N was E 37 on the old limb root.
-  **The cam is at its fatigue limit: u 1.00** (339 on 338 MPa), top edge of the R4.5 window corner, part (-1.14, 14.85, 0.6).
+  **The cam is just over its fatigue limit: u 1.00** (339 on 338 MPa), top edge of the R4.5 window corner, part (-1.14, 14.85, 0.6).
   Tensioner fatigue: slot edge 0.50 -> 0.53, rear corner 0.46 -> 0.48.
 - Auditor, check first: `shot_load.json`, the lip and screw functions in `rejudge.py`, the post root (trial 7 geometry).
 
@@ -62,11 +63,11 @@ notes: `docs/dryfire/rejudge/table.md` and `results.json`. Limits: ledger #24; 6
 - 2026-12-22 Decided: geometry checked by file hash and recorded volume, no SolidWorks: the live files match the 12-21 read, or the 12-22 Tensioner save.
 
 ## Next steps
-1. Gabriel's answer (G3), then the coordinator writes the load case in the lock and ledger #28.
-2. CAM-STRONGER should use Ts 1415.7 N. `test_bolt190_cad_cam_fatigue_factor` still uses 1404.3 N; at 1415.7 its factor is 0.998, under its 1.0 line. The
-   test's load is the coordinator's call; nothing was changed here.
-3. If (a): small geometry gains for the parts between 0.85 and 1.01 (see ideas), without asking (12-21 rule).
-
-## Open for Gabriel
-Are you okay for judging a dry fire at your real cord's pull, at its stiffest, instead of a cord about three times stiffer than yours can be, for the purpose of
-strengthening parts against a pull that can really happen? Picture: `docs/cards/DRYFIRE-REJUDGE.png`.
+None here; for the coordinator:
+1. CAM-STRONGER should use Ts 1415.7 N. `test_bolt190_cad_cam_fatigue_factor` still uses 1404.3 N; at 1415.7 its factor is 0.998, under its
+   1.0 line. The test's load is the coordinator's call; nothing was changed here.
+2. The cam bearing's shot figure used the E 35 load too: axle 1728.6 -> 1814 N, so Koyo HK0608 u 0.886 -> 0.93 (C0 1.95 kN) and the SKF
+   spare 0.999 -> 1.05 (simulated load / catalogue rating). `SHOPPING_LIST.md` still has the old figures. The Koyo choice stands (ledger #27);
+   the spare now sits over its static rating at every 190 gr shot.
+3. `SHOPPING_LIST.md` says to replace a knob screw after a dry fire only if it is bent; Gabriel's answer is to replace them. Its M6x20 row also
+   allows 10.9, whose bend-through factor at EA 313 is 1.10-1.17 against 1.34-1.40 for 12.9 (assumed, hand).
