@@ -103,7 +103,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   `ssh -F C:/PX2work/run2_state/winder/ssh_config -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -N -L 127.0.0.1:8793:127.0.0.1:8792 winder`
   The host is resolved through that ssh config; never write its address anywhere.
   Start it outside the app (`Invoke-CimMethod Win32_Process -MethodName Create`, as on 12-22), then `winder_sw.py sw_ping`
-  with the px2-twin venv's Python (the system one lacks `mcp`). The watch says TUNNEL_DOWN when nothing listens on 8793.
+  with the GG-SolidWorks-MCP venv's Python (its docstring; the others lack `mcp`). The watch says TUNNEL_DOWN when nothing listens on 8793.
 - Copies only, in `C:/PX2work/sw_jobs/<TASK-ID>/` on Winder, made by `winder_sw.py job-copy` (SHA-256 checked against
   this PC's CAD, refuses on any difference); results back with `winder_sw.py fetch`. Never open or save a file inside
   Winder's OneDrive. No deletes on Winder except inside the task's own `sw_jobs` folder. Tunnel down: the task parks.
