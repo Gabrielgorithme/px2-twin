@@ -946,6 +946,31 @@
    "audit": "full"
   },
   {
+   "id": "CAM-STRONGER-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [
+    "CAM-STRONGER",
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "CAM-STRONGER": "the shape s13, its edit steps and its model",
+    "CAD-RESYNC-NEXT": "the edits so far are read into the twin first"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Cams: the stronger shape in his CAD, both cams (fatigue u 1.02 today, 0.76 on the copy)",
+   "spec": "run2/specs/CAM-STRONGER-CAD.md",
+   "acceptance": [
+    "Real SolidWorks export solved at two densities with margin >= 1.3 at Ts 1415.75 N, both cams in his CAD with backups noted, cam fatigue test at the right load with old and new pins shown, one simple old-against-new picture."
+   ],
+   "est_h": 2.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "SEAR-ROUNDS-CAD",
    "tier": 2,
    "mode": "auto",
@@ -999,11 +1024,13 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
+    "CAM-STRONGER-CAD",
     "SEAR-ROUNDS-CAD",
     "DRYFIRE-GAINS",
     "CAM-STRONGER"
    ],
    "dep_reason": {
+    "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
     "SEAR-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven"

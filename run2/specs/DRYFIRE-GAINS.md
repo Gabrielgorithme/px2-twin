@@ -13,7 +13,7 @@ Gabriel 2026-12-22, on DRYFIRE-REJUDGE's question: "Yes, my real cord: parts kee
 
 ## Files
 - Read: above
-- Change: `CableKnob`, the limb clamp, the rear limb holder and the Tensioner in his CAD (rounds and wall thickness at the named spots only), `docs/dryfire/gains/`, `docs/cad/DRYFIRE-GAINS/`, `docs/cards/DRYFIRE-GAINS_done.png`, `docs/handoffs/DRYFIRE-GAINS.md`
+- Change: `CableKnob`, the limb clamp, the rear limb holder and the Tensioner in his CAD (rounds and wall thickness at the named spots only), `docs/dryfire/gains/`, `SHOPPING_LIST.md` (step 7), the bench sheet's torque line (step 6), `docs/cad/DRYFIRE-GAINS/`, `docs/cards/DRYFIRE-GAINS_done.png`, `docs/handoffs/DRYFIRE-GAINS.md`
 - Must not change: outer sizes that show, slots and ranges of movement, bought parts, the cams, the nut; `cad_sync` accepts; any limit
 
 ## Numeric rules
@@ -22,11 +22,13 @@ Gabriel 2026-12-22, on DRYFIRE-REJUDGE's question: "Yes, my real cord: parts kee
 
 ## Steps
 1. Room at each spot, and which of his cutters makes the new shape. Output: mm per spot.
-2. Lip first, then clamp, holder, Tensioner: one shape each, two at most, solved in the row's own model with the old shape beside it. Output: MPa and u, old and new; two densities at the final shape.
+2. Lip first, then clamp, holder, Tensioner: one shape each, two at most, solved in the row's own model with the old shape beside it. Output: MPa and u, old and new; two densities at the final shape. The lip on both cord-pressure laws of AS-SIZE-FE (rope wrap as main case, cos law as upper band: today u 1.01 and 1.17-1.20), both reported.
 3. A part whose small change cannot reach 0.85: keep the best small shape, say what is left and why. No new study, no bigger part.
 4. Apply on a copy, then in his CAD: backup, hashes, 0 rebuild errors, read-back, clearance against the nearby parts only (small copies: the check on the full PX2.SLDASM has crashed SolidWorks).
 5. Bolt guide, by hand only: force of the string on the 20 deg slope in a dry fire, on the guide's wall and on the string, as a range. Output: one line with its label.
-6. One picture, old against new, quick style.
+6. Knob screw torque window at 3481 N, with the new lip: 5.0-5.6 N.m was set at a lower dry-fire load (seating the head without friction needs 4432 N, clamp band 4.17-5.83 kN). Output: window, or the friction it relies on, labelled.
+7. `SHOPPING_LIST.md`: knob screws M6x20 in 12.9 only and replaced after any dry fire; axle load 1814 N in the 190 gr shot, so state the Koyo HK0608 at u 0.93 and drop the SKF spare (1.05, over its static rating) unless its data sheet says otherwise.
+8. One picture, old against new, quick style.
 
 ## Done when
 Each of the four has old and new u at 3481 N and its new shape in his CAD, or the reason it stays.
