@@ -65,6 +65,11 @@ def load(path: str):
         return None
 
 
+def is_up(alive: bool, live_age_s: float, stop_asked: bool) -> bool:
+    """A soft stop ends the main loop (live.json is no longer written) while the last sessions finish: not down."""
+    return alive and (live_age_s < 300 or stop_asked)
+
+
 def run_alive() -> bool:
     out = _run(["powershell", "-NoProfile", "-Command",
                           "[bool](Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'run2\\.py.* run ' })"],
@@ -237,7 +242,7 @@ def main() -> None:
             red_m = m
 
             live = load(f"{STATE}/live.json") or {}
-            up = run_alive() and (time.time() - mtime(f"{STATE}/live.json") < 300)
+            up = is_up(run_alive(), time.time() - mtime(f"{STATE}/live.json"), os.path.exists(f"{STATE}/STOP"))
             if up != run_up:
                 say("RUN_UP" if up else "RUN_DOWN run2.py gone or live.json stale for 5 min")
             run_up = up

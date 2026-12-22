@@ -329,3 +329,11 @@ def test_winder_suite_counts_a_file_as_passed_only_when_every_test_ran_and_passe
     assert w.verdict(1, junit("<error/>")) == "fail"
     assert w.verdict(5, junit()) == "none" and w.verdict(5, None) == "none"
     assert w.verdict(0, junit()) == "error" and w.verdict(3, junit("")) == "error" and w.verdict(0, None) == "error"
+
+
+def test_run_watch_soft_stop_is_not_run_down():
+    rw = _load("run_watch")
+    assert rw.is_up(True, 10, False)
+    assert not rw.is_up(True, 400, False)       # a hung loop
+    assert rw.is_up(True, 4000, True)           # soft stop: the last sessions are finishing
+    assert not rw.is_up(False, 10, True) and not rw.is_up(False, 10, False)
