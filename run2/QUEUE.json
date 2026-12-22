@@ -119,7 +119,7 @@
   "merge_frees_worker": true,
   "merge_skip_rerun_targeted": true,
   "merge_skip_same_base_targeted": true,
-  "workers_live": 3,
+  "workers_live": 4,
   "sw_mcp_env": {
    "MCP_TIMEOUT": "120000"
   },
@@ -707,6 +707,28 @@
    ],
    "est_h": 2.0,
    "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-FIRST-PULL-SMOOTH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "PLAY-CONTACT-FREEZE"
+   ],
+   "dep_reason": {
+    "PLAY-CONTACT-FREEZE": "builds on its worker and slices"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_loads.py px2_twin/web/3d/test_toy_lever.py",
+   "title": "Play: the last short stutters of the first lever pull go away (a data copy of up to 0.3 s and a mesh check of up to 0.2 s in one frame)",
+   "spec": "run2/specs/PLAY-FIRST-PULL-SMOOTH.md",
+   "acceptance": [
+    "No page work over 50 ms in one frame during the first pull on three fresh pages, stresses bit-identical, no visual change, the new test red on the old code."
+   ],
+   "est_h": 1.25,
+   "mem_class": "browser",
    "test_budget_min": 10,
    "audit": "full"
   },
