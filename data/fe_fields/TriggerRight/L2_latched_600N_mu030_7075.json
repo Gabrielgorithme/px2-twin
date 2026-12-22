@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "TriggerRight#1",
- "mesh_set": "px2_2026-12-21",
- "glb_sha256": "ffe08d8160b6ed22619c128b1f294eecf03bc63e46379eb05d67633f0c296ebd",
+ "mesh_set": "px2_2026-12-22",
+ "glb_sha256": "29dff5330ca78ba62b8d6fe0c6b233029310a94ffdd8c38b15d881003982330d",
  "n_vertices": 2557,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "73da09db69c2705800b96f62ee1159e2058e679437b0b885814c9dfd2f04c7b3",
+ "vertices_sha256": "4d12374f59cb3d7616136276b08cf8eaf13a29aae1fd273e36d1f8232744373b",
  "load_case": "L2_latched_600N_mu030_7075",
  "case_group": "latched",
  "load_applied": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
@@ -48,6 +48,9 @@
     341,
     342,
     343,
+    1679,
+    1680,
+    1681,
     1682,
     1683,
     1684,
@@ -56,13 +59,10 @@
     1687,
     1688,
     1689,
-    1690,
-    1691,
-    1692,
-    1709,
-    1710,
-    1711,
-    1712
+    1706,
+    1707,
+    1708,
+    1709
    ]
   },
   {
@@ -75,12 +75,12 @@
    "radius_mm": 0.6,
    "reason": "The bonded seat patch ends at |y| = 3.25 mm on the R0.60 K-fillet: boundary-condition corner, 80.0 -> 92.2 MPa (h_pocket 0.56 -> 0.28 mm), not quoted.",
    "vertices": [
-    1420,
-    1578,
-    1580,
-    1582,
-    1609,
-    1610
+    1417,
+    1575,
+    1577,
+    1579,
+    1606,
+    1607
    ]
   }
  ],
@@ -134,7 +134,7 @@
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": true,
   "n_matching_points": 28,
-  "n_surface_points": 2409,
+  "n_surface_points": 2411,
   "max_rel_diff_pct": 0.02,
   "p95_rel_diff_pct": 0.02,
   "median_vertex_to_fe_mm": 0.0,
