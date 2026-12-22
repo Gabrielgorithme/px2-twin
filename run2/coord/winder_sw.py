@@ -35,6 +35,13 @@ for a read-lane task, so the worker cannot drop it), refuses before sending any 
 rename, suppress, delete, rebuild, pose: see READ_ONLY_DENY) or exec/eval. It is a guard against mistakes, not
 against a determined script; job-copy / check (this tool's own copy code) still work.
 
+DRAFT (Gabriel 12-22: Winder's SolidWorks may edit COPIES of his parts; the final change and save in his CAD stay on
+this PC). WINDER_SW_DRAFT=<TASK-ID> in the environment (set by the orchestrator for a needs_sw "draft" task): a script
+that edits or saves runs only when every absolute path it names is in that task's sw_jobs folder, no document from
+Winder's OneDrive is open there, and it uses no exec / eval / home-folder lookup. The CAD files of Winder's OneDrive\\PX2 are
+compared (size, time) before and after: any change fails the script. A server with sw_guard also refuses the save itself
+(SWMCP_DENY_PATHS while the script runs). job-copy and fetch work as before.
+
 Failures: a script that raised comes back as text ("--- ERREUR ---" + traceback, or "ERREUR :" from the tool) without
 the MCP isError flag (8 of 39 failed CAM-FLOOR scripts exited 0 on 12-20). `script_error(text)` finds it and the
 call raises WinderError(code 4): exit 4 with the traceback on stderr. A structured result (GG-SolidWorks-MCP envelope,
@@ -78,6 +85,7 @@ TASK_RE = re.compile(r"^[A-Z0-9][A-Z0-9_.-]{0,63}$")
 
 TOOLS = ("sw_ping", "sw_run_script", "sw_job_result", "sw_tree", "sw_screenshot", "sw_api_lookup")
 ENV_READ_ONLY = "WINDER_SW_READ_ONLY"
+ENV_DRAFT = "WINDER_SW_DRAFT"
 
 # Calls a read-only check never makes. Matched as `name(` (methods and toolbox functions) or as a quoted name
 # (getattr), case-sensitive like the COM API. SaveBMP (a picture) and GetSaveFlag (a read) are allowed, and so are
@@ -118,6 +126,60 @@ def read_only_violations(code: str) -> list[str]:
         for m in READ_ONLY_DENY.finditer(bare):
             hits.append(f"line {n}: {m.group(0).strip()}")
     return hits
+
+
+ABS_PATH = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\"'\n]*|(?<=[\"'])(?:\\\\|//)[^\"'\n]+")
+DRAFT_DENY = re.compile(r"(?<!\w)(?:exec|eval|__import__|expanduser|expandvars|chdir)\s*\(|USERPROFILE|HOMEPATH|(?<!\w)~[\\/]")
+
+
+def draft_violations(code: str, task: str) -> list[str]:
+    """Why an editing script may not run in the draft lane (empty: allowed). A script that only reads is not limited."""
+    if not read_only_violations(code):
+        return []
+    job, hits = f"{WINDER_JOBS}/{task}/".lower(), []
+    for n, line in enumerate(code.splitlines(), 1):
+        hits += [f"line {n}: {m.group(0).strip()}" for m in DRAFT_DENY.finditer(line)]
+        for m in ABS_PATH.finditer(line):
+            path = re.sub(r"[\\/]+", "/", m.group(0)).lower()
+            if ".." in path.split("/") or not (path.rstrip("/") + "/").startswith(job):
+                hits.append(f"line {n}: path outside {WINDER_JOBS}/{task}/")
+    return hits
+
+
+_DRAFT_WRAP = r'''
+import os as _os
+_cloud = _os.path.join(_os.path.expanduser("~"), "One" + "Drive")
+def _paths():
+    out = []
+    for _d in (swApp.GetDocuments() or ()):
+        _p = getattr(_d, "GetPathName", "")
+        out.append(str(_p() if callable(_p) else _p))
+    return out
+def _cad():
+    r = {}
+    for _b, _dirs, _fs in _os.walk(_os.path.join(_cloud, "PX2")):
+        for _f in _fs:
+            if _f.lower().endswith((".sldprt", ".sldasm", ".slddrw")) and not _f.startswith("~"):
+                _s = _os.stat(_os.path.join(_b, _f))
+                r[_os.path.join(_b, _f)] = (_s.st_size, _s.st_mtime_ns)
+    return r
+if any(("one" + "drive") in _p.lower() for _p in _paths()):
+    raise RuntimeError("draft refused: a document from Winder's cloud folder is open in SolidWorks there (Gabriel may be using it)")
+_before = _cad()
+_old = _os.environ.get("SWMCP_DENY_PATHS")
+_os.environ["SWMCP_DENY_PATHS"] = _cloud + (_os.pathsep + _old if _old else "")     # servers that have sw_guard
+try:
+    exec(compile(%(code)r, "<draft script>", "exec"), globals())
+finally:
+    if _old is None:
+        _os.environ.pop("SWMCP_DENY_PATHS", None)
+    else:
+        _os.environ["SWMCP_DENY_PATHS"] = _old
+    _now = _cad()
+    _diff = sorted(_os.path.basename(k) for k in set(_before) | set(_now) if _before.get(k) != _now.get(k))
+    if _diff:
+        raise RuntimeError("DRAFT CHANGED GABRIEL'S CAD FOLDER ON WINDER (or it synced meanwhile), stop and park: " + ", ".join(_diff[:8]))
+'''
 
 
 def script_error(text: str) -> str:
@@ -242,6 +304,13 @@ def call(tool: str, args: dict | None = None, max_wait: float = 3600, out_png: s
             if bad:
                 raise WinderError("refused (read-only lane: checks on Winder never save or edit; edits and saves are "
                                   "done on this PC's SolidWorks): " + "; ".join(bad[:10]), 5)
+        task = os.environ.get(ENV_DRAFT, "")
+        if task and not internal and read_only_violations(code):
+            bad = draft_violations(code, task) if TASK_RE.match(task) else [f"bad task id {task!r}"]
+            if bad:
+                raise WinderError(f"refused (draft lane: edits only on copies in {WINDER_JOBS}/{task}/): "
+                                  + "; ".join(bad[:10]), 5)
+            args["code"] = _DRAFT_WRAP % {"code": code}
         args.setdefault("wait_s", POLL_S)
     args.pop("_internal", None)
     if tool in ("sw_job_result", "sw_tree"):

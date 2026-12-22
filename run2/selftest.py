@@ -3441,6 +3441,69 @@ def T113_slow_tests_go_to_winder_and_only_this_pc_marks_red():
 
 
 @test
+def T114_a_draft_edits_copies_on_winder_and_never_takes_this_pcs_solidworks():
+    # Gabriel 12-22: Winder's SolidWorks may edit copies of his parts; the final change and save stay on this PC.
+    r2, _ = fast_unit("t114")
+    assert r2.SW_NAMES["draft"] == r2.SW_DRAFT == "draft"
+    T = lambda i, sw: {"id": i, "needs_sw": sw}
+    stat = lambda k: "todo"
+    kept, lanes, why = r2.assign_sw_lanes([T("E", True), T("D1", "draft"), T("D2", "draft"), T("R", "read")], stat, False, True, False)
+    assert [t["id"] for t in kept] == ["E", "D1"] and lanes == {"E": "local", "D1": "winder"}, (kept, lanes)
+    assert why == {"D2": "sw_busy", "R": "sw_busy"}, why
+    kept, lanes, why = r2.assign_sw_lanes([T("D1", "draft")], stat, False, False, False)      # Winder down: it waits
+    assert not kept and not lanes and why == {"D1": "winder_down"}, (kept, why)
+    assert "winder_down" in r2.IDLE_CAUSE
+    env = lambda sw: (r2.lane_settings({}, T("D1", sw), {"sw_lane": "winder"}).get("session_env"))
+    assert env("draft") == {"WINDER_SW_DRAFT": "D1"} and env("read") == {"WINDER_SW_READ_ONLY": "1"} and env(True) is None
+    note = r2.sw_lane_note(T("D1", "draft"), {"sw_lane": "winder"})
+    assert "on copies only" in note and "sw_jobs/D1/" in note and "Never call this PC's SolidWorks" in note, note
+    assert r2.on_winder_lane(T("D1", "draft"), {}), "a draft without a lane must not reach this PC's CAD"
+
+
+@test
+def T115_what_fails_on_winder_is_settled_here_even_when_its_list_is_dropped():
+    # 12-22: three test files were red on main all day under "green": they failed on Winder, and this PC's turn at them
+    # kept giving way until their list was dropped.
+    import contextlib, io, types
+    names = {"tests/test_a.py": True, "tests/test_bad.py": False, "tests/test_here_ok.py": True}
+    st = {"tasks": {"H": {"status": "doing"}}, "full_bg": {},
+          "post_merge": [{"sha": "abc1234567" + "0" * 30, "ids": ["P"], "files": sorted(names), "marker": "m", "t": "x"}]}
+    r2, runs, head = bg_unit("t115", names, st)
+    open(os.path.join(r2.STATE, "Q.json"), "w").write(json.dumps({"tasks": [{"id": "H", "mem_class": "heavy"}]}))
+    r2.QUEUE_PATH = os.path.join(r2.STATE, "Q.json")
+    r2.save_state_unlocked = lambda s: None
+    r2.free_memory_gb = lambda: (6.0, 9.0)
+    cfg = dict(BG_S, winder_ssh_config="x", winder_away_file="")
+
+    def batch(c, sha, files, marker, extra, limits, shards, stop, note):
+        for f in files:
+            note({"file": f, "v": "pass" if f == "tests/test_a.py" else "fail"})
+        return [], ""
+    r2.coord_module = lambda n: types.SimpleNamespace(run_batch=batch)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert r2.winder_suite_step(cfg, st, r2.threading.Event()) == "ran"
+        assert set(st["winder_unsettled"]) == {"tests/test_bad.py", "tests/test_here_ok.py"}, st["winder_unsettled"]
+        assert "2 file(s) did not pass on Winder" in r2.main_words(st), r2.main_words(st)
+        st["post_merge"] = []                       # dropped, as on 12-22
+        assert r2.bg_full_pending(st)
+        assert r2.bg_full_step(cfg, st) == "busy" and not runs, "a heavy task runs and the wait is short"
+        for d in st["winder_unsettled"].values():
+            d["t"] = "2026-12-22T00:00:00+01:00"
+        r2.free_memory_gb = lambda: (2.0, 9.0)
+        assert r2.bg_full_step(cfg, st) == "busy" and not runs, "no memory to spare beside a heavy task"
+        r2.free_memory_gb = lambda: (6.0, 9.0)
+        r2.MERGE_NOW["train"] = ["X"]               # waited too long: neither the heavy task nor a merge holds it back
+        assert r2.bg_full_step(cfg, st) == "ran" and runs[-1] == ["tests/test_bad.py"], runs
+        assert st["main_red"] == ["tests/test_bad.py"], st.get("main_red")
+        assert r2.bg_full_step(cfg, st) == "ran" and runs[-1] == ["tests/test_here_ok.py"], runs
+        r2.MERGE_NOW.clear()
+    assert not st["winder_unsettled"] and st["main_red"] == ["tests/test_bad.py"], st
+    log = out.getvalue()
+    assert "tests/test_bad.py did not pass on Winder; here on main" in log and "FAILS" in log, log
+
+
+@test
 def T111_a_task_with_a_stop_line_parks_above_it_instead_of_going_to_audit():
     # Pilot 12-21: TENSIONER-RESOLVE's spec said park above u 0.85; it ended ready with a row at 0.85-1.02 and no
     # card reached the coordinator. Now QUEUE.json stop_above_u + the block's worst_u park it with a card.
