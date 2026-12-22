@@ -530,7 +530,7 @@ export async function enterPlay(api) {
     shownTime = null;
   });
 
-  const gauge = new Gauge(api.host, { limitN: P.tau_max / P.grip_m, handK_N_per_mm: lpack.manifest.constants.hand_K_N_per_mm, qsSrc });
+  const gauge = new Gauge(api.host, { capN: P.tau_max / P.grip_m, handK_N_per_mm: lpack.manifest.constants.hand_K_N_per_mm, qsSrc });
   const tgauge = new TriggerGauge(api.host, { K: TT.K, rMm, breakDeg: TT.breakDeg, band, src: `toy pack part=trigger, latch_contact ${tpack.manifest.sim_versions?.latch_contact || ""} ${tpack.manifest.play_model} at ${Flat} N` });
 
   // ---------------------------------------------------------------- TOY-ACC: the assumption markers and the accuracy card
@@ -648,7 +648,7 @@ export async function enterPlay(api) {
       out.push(ro("gauge", "toy-g-qs", "hand_qs_pull_N", gs.qsPull, "N", gs.qsPull.toFixed(1), "simulated", "table: carriage_statics pulling sense, quasi-static", qsSrc));
       out.push(ro("gauge", "toy-g-qs", "hand_qs_return_N", gs.qsReturn, "N", gs.qsReturn.toFixed(1), "simulated", "table: carriage_statics returning sense, quasi-static", qsSrc));
     }
-    out.push(ro("gauge", "toy-g-lim", "hand_limit_N", gauge.limitN, "N", String(gauge.limitN), "assumed", "a requirement, not a bow quantity: the hand's force limit the gauge shows (LimitsSpec.hand_force_limit_N)", "lever pack constants (tau_max / grip radius)"));
+    out.push(ro("gauge", "toy-g-lim", "hand_limit_N", gauge.limitN, "N", String(gauge.limitN), "assumed", "a requirement, not a bow quantity: the hand's force limit the gauge shows (LimitsSpec.hand_force_target, DESIGN_LOCK)", "gauge.js HAND_LIMIT_N"));
     // the trigger's gauge
     const ts = tgauge.shown;
     if (ts) {

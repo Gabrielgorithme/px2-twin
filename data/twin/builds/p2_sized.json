@@ -180,7 +180,7 @@
   },
   "nut_material_E_MPa": 210000.0,
   "nut_material_name": "hardened tool steel, one piece, 58-61 HRC (D2 bought or O1 made)",
-  "sear_material_name": "4140 steel",
+  "sear_material_name": "7075-T6",
   "nut_sear_contact_limit": {
    "selected": "steel_58_61HRC",
    "options": {
@@ -205,7 +205,7 @@
    "source": "TWIN-1B: half of trigger_v3_candidate's 0.05 mm / 0.125 deg (copy_solver_fields), so that latch_convergence compares half with quarter step. At 0.05 / 0.125 the min push angle has a one-step contact jump (32.93 deg at travel 1.35 mm, nut turn -0.683 deg in one step against -0.45..-0.60 around it) that half and quarter steps do not have (35.826 / 35.828 deg); docs/handoffs/TWIN-1B.md",
    "provenance": "simulated"
   },
-  "source": "Final trigger: TRIG-FIX spec (docs/trigger_fix/trigfix_spec.json) with the nut outline replaced by TRIG-NUT's one-piece steel nut (docs/trigger_nut/tn_latch.py steel_spec(), committed unchanged as p2_pick_latch_spec.json), nut pivot z 16.0 (DESIGN_LOCK 3, does not move). Latch parameters as every TRIG-FIX / TRIG-CHK1 / TRIG-NUT run set them (load_preset('trigger_v3_candidate') latch section and latch solver steps, docs/trigger_chk1/chk1.py run_case), mu_st 0.005 (TRIG-CHK1 band 0.001 / 0.005, tn_latch closing value; DESIGN_LOCK 3 oil on the sear-trigger contact), materials DESIGN_LOCK 3 (nut steel E 210 GPa as TRIG-NUT's FE; sear 4140). Bow-side latch fields (bolt groove 3.0, nock tang 2.5) stay the preset's",
+  "source": "Final trigger: TRIG-FIX spec (docs/trigger_fix/trigfix_spec.json) with the nut outline replaced by TRIG-NUT's one-piece steel nut (docs/trigger_nut/tn_latch.py steel_spec(), committed unchanged as p2_pick_latch_spec.json), nut pivot z 16.0 (DESIGN_LOCK 3, does not move). Latch parameters as every TRIG-FIX / TRIG-CHK1 / TRIG-NUT run set them (load_preset('trigger_v3_candidate') latch section and latch solver steps, docs/trigger_chk1/chk1.py run_case), mu_st 0.005 (TRIG-CHK1 band 0.001 / 0.005, tn_latch closing value; DESIGN_LOCK 3 oil on the sear-trigger contact), materials DESIGN_LOCK 3 (nut steel E 210 GPa as TRIG-NUT's FE; sear 7075-T6, Gabriel 12-17). Bow-side latch fields (bolt groove 3.0, nock tang 2.5) stay the preset's",
   "provenance": "assumed"
  },
  "references": {
