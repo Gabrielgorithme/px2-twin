@@ -1,0 +1,62 @@
+{
+ "label": "simulated string path on CAD geometry",
+ "cad_sha256": "d9d1640df67222874e58a984aa606d4a76758060e502bc0fadf6e3f704127b5b",
+ "mesh": "px2_2026-12-21",
+ "string_d_mm": 1.895,
+ "paths": {
+  "dry_fire": {
+   "farthest_forward_x": 111.7,
+   "z_min": 24.942,
+   "z_max": 24.971,
+   "times_it_goes_past_the_cradle_start": 12
+  },
+  "bolt_190gr": {
+   "farthest_forward_x": -32.65,
+   "z_min": null,
+   "z_max": null,
+   "times_it_goes_past_the_cradle_start": 0
+  },
+  "bolt_250gr": {
+   "farthest_forward_x": -33.56,
+   "z_min": null,
+   "z_max": null,
+   "times_it_goes_past_the_cradle_start": 0
+  }
+ },
+ "at_x": -20.0,
+ "trough_bottom_z": 23.55,
+ "wall_top_z_now": 25.33,
+ "string_underside_z": 23.994,
+ "overlap_now_mm": 1.34,
+ "wall_top_z_needed": 23.794,
+ "hold_now": {
+  "wall_mm": 1.78,
+  "bolt_g_F_over_W": null,
+  "rolled_F_over_W": 2.25
+ },
+ "hold_after": {
+  "wall_mm": 0.24,
+  "bolt_g_F_over_W": 0.48,
+  "rolled_F_over_W": 0.43
+ },
+ "between": [
+  {
+   "wall_mm": 0.44,
+   "bolt_g_F_over_W": 0.69,
+   "rolled_F_over_W": 0.61,
+   "string_overlap_mm": -0.0
+  },
+  {
+   "wall_mm": 0.88,
+   "bolt_g_F_over_W": 1.18,
+   "rolled_F_over_W": 1.0,
+   "string_overlap_mm": 0.44
+  },
+  {
+   "wall_mm": 1.35,
+   "bolt_g_F_over_W": null,
+   "rolled_F_over_W": 1.52,
+   "string_overlap_mm": 0.91
+  }
+ ]
+}
