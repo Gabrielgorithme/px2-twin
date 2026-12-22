@@ -11,6 +11,13 @@
   "bolt": {
    "audits": [
     {
+     "task": "SHOT-REGISTRY-REAUDIT",
+     "audit_report": "ops/audits/SHOT-REGISTRY-REAUDIT.1.md",
+     "commit": "5fe9677b11ac06d8740dbe4d20411d081d0c9526",
+     "merged_as": null,
+     "credited_by": "re-audit named by run2/specs/SHOT-REGISTRY-REAUDIT.md; no sim file changed"
+    },
+    {
      "task": "BAL-05",
      "audit_report": "ops/audits/BAL-05.4.md",
      "commit": "a4eb67e2a3a9821e3c64b0c4012277f24ac8ea72",
@@ -141,40 +148,48 @@
      "task": "BAL-05"
     },
     "px2_twin/sims/bolt/bolts_v1.json": {
-     "sha256": "d8ded9e540afd9a8deb706b7f50a99e25f0c3ffe7d98502e259cd11764737124",
-     "task": "BAL-05"
+     "sha256": "7b9dcd96a37d86468364411a2e7b5ae1e7a52f742543af6cf848346d953fa0d4",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/bolt/design.py": {
-     "sha256": "b42b43a418597a61aa0b4e246f7c1e4fd1211940da7e59e8e088a528d3a18528",
-     "task": "BAL-05"
+     "sha256": "c338d6de3c0e3c1651bf38144a142e6326248a9504e3b96b976e747116e461e6",
+     "task": "SHOT-REGISTRY-REAUDIT"
+    },
+    "px2_twin/sims/bolt/guide_g.py": {
+     "sha256": "efb7e9524b4210f7dc22fdd1e4d28adcec9017cdbc85e3ae096503505281ab11",
+     "task": "SHOT-REGISTRY-REAUDIT"
+    },
+    "px2_twin/sims/bolt/guide_g_study.py": {
+     "sha256": "ffe1633a516637dc4f12029efd099335ec6a9c169d24f867a490c9e5e0cac440",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/bolt/rail.py": {
-     "sha256": "94748b495f409bbef8469c21c5dfdbc487331c31161734f2a703ce91ee4f9066",
-     "task": "BAL-05"
+     "sha256": "12c776c51d576564a7b1094d368cf3df4a23c5f90245ba493331e0b11df46bc9",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/bolt/rail_study.py": {
      "sha256": "6504f2d0702e8800231b1ea288007832d3d5dcc335ed864980c64f5a709f1a84",
      "task": "BAL-05"
     },
     "px2_twin/sims/bolt/schema.py": {
-     "sha256": "d892ae51b237242c9edbf187ade889c9393cbcd0c0620c407ce3b8b6f69d5d07",
-     "task": "BAL-05"
+     "sha256": "4abed6ce25a4a33cfb713b0b5eeaa9ab5006c8ef0cfe09a4898bd29add6e8657",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/bolt/sim.py": {
-     "sha256": "f2677d8d169d72acafb9ed7100c849c7e19b1b487fb1ed1248617cbe873f0f7b",
-     "task": "BAL-05"
+     "sha256": "d2fa096368f6635c40ff7764e944608abd634fd0e8bccb061af4fe06b11dec70",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/bolt/study.py": {
      "sha256": "1a7af89ce5106125da2bde7bbcb9e5f355ff8fd35c977a9964846cb338ec9ae2",
      "task": "BAL-05"
     },
     "px2_twin/sims/bolt/test_rail.py": {
-     "sha256": "843932a929875f131f99fe7b05e04130093809ca68f4280a8854a4cef1d87e5b",
-     "task": "BAL-05"
+     "sha256": "0cf856d8b5c2feb2d34901247c47f4ca12328a7320b7c9456df914edbddea905",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/bolt/test_sim.py": {
-     "sha256": "01a3d14a803c825ccc79dba081399b8e1eac443927c572ae4b3c4d56ad312a5a",
-     "task": "BAL-05"
+     "sha256": "c5ab63c1d08d90e85c9bf0b17c1c5637afb514cec9fafb35f682ba9467a99b9b",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/__init__.py": {
      "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
@@ -207,14 +222,13 @@
      "via": "import"
     },
     "px2_twin/sims/shot_dynamics/build.py": {
-     "sha256": "c341ed6e882bfa8ee20904fdb915d9b0e7c6aac3b686b4bfd742179b8713122a",
-     "task": "BAL-05",
+     "sha256": "a6b226d07d4a4323527147e6921509411fe5f0c9e9667269418f51660bc60981",
+     "task": "SHOT-REGISTRY-REAUDIT",
      "via": "import"
     },
     "px2_twin/sims/shot_dynamics/model.py": {
-     "sha256": null,
-     "task": null,
-     "open": "last changed by d86ca705 merge BAL-05 (audited), which is not an audited commit covering this sim",
+     "sha256": "170e1a80f47dcf0b3e5fbc04c202e852c73898ff74994a16ea528ab4462b52ca",
+     "task": "SHOT-REGISTRY-REAUDIT",
      "via": "import"
     }
    }
@@ -660,31 +674,17 @@
   "shot_dynamics": {
    "audits": [
     {
-     "task": "TWIN-6",
-     "audit_report": "ops/audits/TWIN-6.1.md",
-     "commit": "116ff95226d49a76c5cd524a37c7758071fcecc3",
-     "merged_as": "7c9f1c0fe52441af15f19d9937cefb3de05cff1b",
-     "credited_by": "run2: its audited branch changed these files"
-    },
-    {
-     "task": "TWIN-5",
-     "audit_report": "ops/audits/TWIN-5.1.md",
-     "commit": "07bd041d7fa9d8b0664989179eaaf49005ea8b1a",
-     "merged_as": "3c06448445d692aecabcdc38a6e5af12af8097ba",
-     "credited_by": "run2: its audited branch changed these files"
+     "task": "SHOT-REGISTRY-REAUDIT",
+     "audit_report": "ops/audits/SHOT-REGISTRY-REAUDIT.1.md",
+     "commit": "5fe9677b11ac06d8740dbe4d20411d081d0c9526",
+     "merged_as": null,
+     "credited_by": "re-audit named by run2/specs/SHOT-REGISTRY-REAUDIT.md; no sim file changed"
     },
     {
      "task": "BAL-04",
      "audit_report": "ops/audits/BAL-04.1.md",
      "commit": "9dce4f8a2737186763e82ce0728e3b70269ec581",
      "merged_as": "88bdb5bb9fde0b285398172378a146e9e48ba133",
-     "credited_by": "run2: its audited branch changed these files"
-    },
-    {
-     "task": "STR-03",
-     "audit_report": "ops/audits/STR-03.1.md",
-     "commit": "a5a8851c3a21271d94ba391274dff1bc028b8afe",
-     "merged_as": "dd84e058b5e92069770d8843ed7b1a4ec97926f3",
      "credited_by": "run2: its audited branch changed these files"
     },
     {
@@ -733,29 +733,36 @@
      "task": "BAL-04"
     },
     "px2_twin/sims/shot_dynamics/build.py": {
-     "sha256": "c341ed6e882bfa8ee20904fdb915d9b0e7c6aac3b686b4bfd742179b8713122a",
-     "task": "BAL-05"
+     "sha256": "a6b226d07d4a4323527147e6921509411fe5f0c9e9667269418f51660bc60981",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/shot_dynamics/losses.py": {
-     "sha256": "00a1afbf87b67f468027c24f85ca6f6dd086dfec3b5ff1fe048beca13eccda59",
-     "task": "BAL-11"
+     "sha256": "9b688125f69f83142c8319248c817717d1a6213a19677d5ec9a7cb27b09decfa",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/shot_dynamics/losses_study.py": {
      "sha256": "98bf210b4fdaad9d6abe9038400668d48d76a38a71c1910b6dfc119c16cfa9a3",
      "task": "BAL-11"
     },
     "px2_twin/sims/shot_dynamics/model.py": {
-     "sha256": null,
-     "task": null,
-     "open": "clean three-way merge of the versions audited in BAL-05 and BAL-11 (git merge-file, checked by seed); the merged file was not itself audited"
+     "sha256": "170e1a80f47dcf0b3e5fbc04c202e852c73898ff74994a16ea528ab4462b52ca",
+     "task": "SHOT-REGISTRY-REAUDIT"
+    },
+    "px2_twin/sims/shot_dynamics/past_brace.py": {
+     "sha256": "3f7d810a11495b6e804161e2154dc55d70e794a82a84b495199de1b5d40e81c3",
+     "task": "SHOT-REGISTRY-REAUDIT"
+    },
+    "px2_twin/sims/shot_dynamics/ringdown.py": {
+     "sha256": "6f60fe6faf2cd85c3c5798bd22ee8390d962fba92855ab01b7b6d8c8d983b2ce",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/shot_dynamics/schema.py": {
-     "sha256": "3ac95075e828ea53e97f173e69a6ab6c8cd1e55d6c6a68730f8850c1c72a2d37",
-     "task": "TWIN-5"
+     "sha256": "83d2f6f9b13929ddc9438d4ac9ec8f0a3c01dcabcb80f48e68a92f0dc38ee8d7",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/shot_dynamics/sim.py": {
-     "sha256": "97fa00a00ccc5bb37991092b7a1818182e2ee42cbfe919fb56ad973f59421891",
-     "task": "TWIN-6"
+     "sha256": "b55830489dd767dbb11dfc58f1dbc44db0ae70653002995e94ad7bcb52111111",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/sims/shot_dynamics/study.py": {
      "sha256": "703adb05e07e5c0586f3b4dd2cd7ab2cdadc58042a819206ae1453b624ebe2e7",
@@ -765,9 +772,17 @@
      "sha256": "55e9c0741932f8d8bbc3057c04c97790846d3f69e0e0d818b48df7b4cfd5ec33",
      "task": "BAL-11"
     },
+    "px2_twin/sims/shot_dynamics/test_past_brace.py": {
+     "sha256": "e8f5591e258ac267764586073c6cfd2fc470d6f63d279ddb6381bb8e64ad7c5a",
+     "task": "SHOT-REGISTRY-REAUDIT"
+    },
+    "px2_twin/sims/shot_dynamics/test_ringdown.py": {
+     "sha256": "cc7f6a84bf5b12ec29eb84e8694085e5b69093396b3eb82c6c7cde430fbab179",
+     "task": "SHOT-REGISTRY-REAUDIT"
+    },
     "px2_twin/sims/shot_dynamics/test_sim.py": {
-     "sha256": "9b4baa9ffa09d384c3b1475b361fc664a949482c914f8b30733e89d1b9312fcf",
-     "task": "BAL-05"
+     "sha256": "eff90d6f1c6b48345d5f1bef04f4180877beca6cdd02671efe67af9c0835ad8d",
+     "task": "SHOT-REGISTRY-REAUDIT"
     },
     "px2_twin/__init__.py": {
      "sha256": "b6bab91cd21ef4b6188737a6f9e7905cae1ec530598ba7c3ca68a5fd978d1c50",
@@ -790,8 +805,8 @@
      "via": "import"
     },
     "px2_twin/core/sections.py": {
-     "sha256": "b289c8d733250af1fe9bfe9ba9fc29e50b8a654133b7514cf157ff850ab167f3",
-     "task": "BAL-05",
+     "sha256": "64fddec83b904c33bff7e9a4c7c555d11016f6ce9aab031c7f8f8e41a4d5ce9a",
+     "task": "SHOT-REGISTRY-REAUDIT",
      "via": "import"
     },
     "px2_twin/sims/__init__.py": {
@@ -810,8 +825,8 @@
      "via": "import"
     },
     "px2_twin/sims/carriage_statics/sim.py": {
-     "sha256": "000f09b5f0c2854a83da3409101e0e1337a46606ae7412a45bedb91b5cf134a6",
-     "task": "BAL-05",
+     "sha256": "388c5e81aa0719fb88e4388505dabbd105849c540474349f30d2673b405348f2",
+     "task": "SHOT-REGISTRY-REAUDIT",
      "via": "import"
     },
     "px2_twin/sims/string_opt/__init__.py": {
@@ -820,8 +835,8 @@
      "via": "import"
     },
     "px2_twin/sims/string_opt/build_pick.py": {
-     "sha256": "ec4af5496a08965ad0e555f92562acff7880c0082491433d0faf2810af6667c4",
-     "task": "STR-03",
+     "sha256": "e08ab57b2007cf056377f841283060297c9b3452cd755e9c93bd59bb4684c965",
+     "task": "SHOT-REGISTRY-REAUDIT",
      "via": "import"
     },
     "px2_twin/sims/string_opt/cam_report.py": {
@@ -830,8 +845,8 @@
      "via": "import"
     },
     "px2_twin/sims/string_opt/cam_variants.py": {
-     "sha256": "b777619ccd4e1d709bc12a1a8b0f68bbcf9251fb5d802258afbd701550a739fa",
-     "task": "STR-14",
+     "sha256": "08b8f91347c1e02a48ef5942a257fb87f084a2f75007d1a06bbf4d3bf7cd9300",
+     "task": "SHOT-REGISTRY-REAUDIT",
      "via": "import"
     }
    }
