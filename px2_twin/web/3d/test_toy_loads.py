@@ -507,6 +507,34 @@ UPLOAD_JS = r"""(async () => {
 })()"""
 
 
+# the 2D windows: drawn once in a frame with a read-out tick (they were drawn twice), and in Play's running loop, with every
+# frame made longer than the room the page gives itself, at most one frame late and never left behind the last frame
+WINDOWS_JS = r"""(async () => {
+  const V = PX2V, t = V.toy, hooks = V.S.hooks.live, fe = V.S.feStress, calls = [];
+  let painted = 0; // Play frames that painted (the running loop)
+  const spy = (p) => { if (p) calls.push([painted, p.samples[0].poses.lever.angle_deg]); };
+  hooks.push(spy);
+  const out = { tick: [] };
+  for (let k = 0; k < 6; k++) { const n = calls.length, tk = t.ticks(); t.frame(0.11, 40 - k); out.tick.push([t.ticks() - tk, calls.length - n]); }
+  const paint = fe.paint;
+  fe.paint = function (...a) { painted++; const t0 = performance.now(); while (performance.now() - t0 < 35); return paint.apply(this, a); };
+  const frame = () => new Promise((ok) => requestAnimationFrame(ok));
+  calls.length = 0;
+  const k0 = t.ticks();
+  t.pause(false);
+  for (let k = 0; k < 40; k++) { t.loop.pending = 30 + 10 * Math.sin(k / 5); await frame(); }
+  Object.assign(out, { painted, drawn: calls.length, ticks: t.ticks() - k0 });
+  out.gaps = calls.slice(1).map((c, k) => c[0] - calls[k][0]);
+  for (let k = 0; k < 90; k++) { t.loop.pending = 30; await frame(); }
+  out.last = calls[calls.length - 1][1];
+  out.now = t.sample().poses.lever.angle_deg;
+  t.pause(true);
+  fe.paint = paint;
+  hooks.splice(hooks.indexOf(spy), 1);
+  return out;
+})()"""
+
+
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
 def test_first_pull_loads_in_steps(twin_server):
     base = twin_server
@@ -534,18 +562,22 @@ def test_first_pull_loads_in_steps(twin_server):
         up = c.js(UPLOAD_JS)
         cmp_ = c.js("__pc.compare()")
         workers = c.js("PX2V.toy.feCand()")
+        win = c.js(WINDOWS_JS)
     finally:
         hb.close()
     load = sorted((t for t in tasks if t["start_ms"] >= 0 and not t["evaluate"]), key=lambda t: -t["cpu_ms"])
     out = REPO / "audit_out" / "toy_first_pull.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps({"tasks": load[:40], "upload": up, "compare": cmp_, "workers": workers}, indent=1), encoding="utf-8", newline="\n")
+    out.write_text(json.dumps({"tasks": load[:40], "upload": up, "compare": cmp_, "workers": workers, "windows": win}, indent=1), encoding="utf-8", newline="\n")
     assert done, "the moving records were not all built"
     assert workers["worker"] >= 2 and workers["slices"] == 0, workers  # the copy to the worker was made in this run
     assert len(load) > 200, len(load)
     assert load[0]["cpu_ms"] < STEP_CPU_MS, load[:6]
     assert up and all(u["err"] == 0 and u["uploaded"] and u["compared"] == u["used"] > 1e6 and u["badFile"] == 0 and u["badCard"] == 0 for u in up), up
     assert cmp_ and all(x["same"] and (x["uRef"] is None or x["u"] == x["uRef"]) for x in cmp_), cmp_
+    assert any(tk == 1 for tk, _ in win["tick"]) and all(n == 1 for _, n in win["tick"]), win["tick"]
+    assert 10 < win["drawn"] < win["painted"] and max(win["gaps"]) == 2 and win["ticks"] >= 5, win
+    assert win["last"] == win["now"], (win["last"], win["now"])
 
 
 def _until_built(c, timeout: float) -> list:
