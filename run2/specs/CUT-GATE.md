@@ -35,6 +35,10 @@ Every machined part is ready or blocked with one reason and the task or answer t
 - needs_sw: none
 - Audit tier hint: light
 
+## Order to respect
+- The delivered nut's catch is gauged before the sear's nose-dowel holes are drilled (NUT-CATCH-REAL). If its remedy is ever used (holes about 0.10 mm lower), the wall and stress at that hole are checked first (SEAR-EDGE: u_f 0.745 there).
+- Nothing is machined from `OneDrive\PX2\STEP` before CAD-RESYNC-NEXT step 2b renewed it.
+
 ## Depends on
 - CAD-RESYNC-NEXT: the last read of his CAD.
 - BUILD-DOCS-FIX: the bench sheet the parts are fitted by.

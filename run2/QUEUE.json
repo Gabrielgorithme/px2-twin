@@ -518,9 +518,11 @@
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "NUT-CATCH-REAL",
     "TRIG-TOL-REAL"
    ],
    "dep_reason": {
+    "NUT-CATCH-REAL": "the nut check and its place before the sear holes",
     "TRIG-TOL-REAL": "the rest setting written in section 3"
    },
    "tests": "tests/test_line_endings.py",

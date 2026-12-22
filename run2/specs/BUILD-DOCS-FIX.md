@@ -27,7 +27,8 @@ Audit 12-21 (follow-ups 2.1, 1.2; precut items 3, 5, 6, 12): the bench sheet sti
 2. Item 8: where to press, at what radius, which kg reading passes (from 40.5-43.1 N mm latch closing, SEAR-MARGIN). Output: the line and its arithmetic.
 3. New release block (his CAD since 12-21, `docs/handoffs/TRIG-SELFHOLD.md`): section 3 and tests 1, 2b and 5 still carry the old R6 face. Renew the hold, break and pull figures, the slopes per degree of rest and the "never past -1.0 deg" cap (at 331 N, mu 0.30 the break is 4.05 deg at rest -0.80, up to 4.43 deg over the draws). Output: old -> new.
 4. Test 7: about 18.6 deg instead of 15. Section 3: the rest from TRIG-TOL-REAL, with "never lighter than" and "never past"; it applies only with the trimmed halves (in his CAD since 12-22), say so. TRIG-TOL-REAL: rest -1.00, never lighter than -0.90, never past -1.10. Reword the rule "break past 4 deg at 517 N: turn 7 deg back up" so it never sends the rest lighter than -0.90 (a long-travel build reads 4.15 deg there and is safe). Recompute the bush-mark table for -1.00, -0.90 and -1.10.
-5. Add hand checks: sear swings free after facing, S1 wire clears the lug, coil clears the trigger; StopBlock98A held with a drop of CA glue (it carries no load).
+5. Nut catch check from `docs/handoffs/NUT-CATCH-REAL.md` "Bench line", with its audit's corrections: he measures the hex key first and gets the feeler limits from it (gap = key - 3.54, drawing band +-0.05; a fixed 0.35 mm limit would refuse a good nut with a 3.93 mm key); the rule is held down on the key (the flat is only about 2.3 mm wide and the dowel about 5.6 mm away). It comes BEFORE the sear's nose-dowel holes are drilled: the only remedy for a low catch moves those holes. "Before every cocking: nut rolled fully open."
+6. Add hand checks: sear swings free after facing, S1 wire clears the lug, coil clears the trigger; StopBlock98A held with a drop of CA glue (it carries no load).
 
 ## Done when
 Each size on the sheet matches the lock, the CAD read-back and the shopping list; each new line can be followed with calipers and a kitchen scale.
@@ -40,6 +41,7 @@ Each size on the sheet matches the lock, the CAD read-back and the shopping list
 - Audit tier hint: full
 
 ## Depends on
+- NUT-CATCH-REAL: the nut check and its place in the order.
 - TRIG-TOL-REAL: the rest setting written in section 3.
 
 ## Out of scope; stop and park if
