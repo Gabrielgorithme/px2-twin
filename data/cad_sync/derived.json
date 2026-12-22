@@ -5255,7 +5255,26 @@
     }
    ],
    "readers": [
-    "docs/tens_resolve/corner/cases.py"
+    "docs/tens_resolve/corner/cases.py",
+    "docs/tens_resolve/slot_contact/cases.py"
+   ],
+   "superseded_by": "docs/fe/inputs/Tensioner_2026-12-22_nose.step (TENSIONER-SLOT-NOSE; kept: input of TENSIONER-CORNER's and TENSIONER-SLOT-CONTACT's results, volume 19766.036 -> 21310.371 mm3)"
+  },
+  {
+   "derived": "docs/fe/inputs/Tensioner_2026-12-22_nose.step",
+   "what": "Tensioner with the nose radius round the knob slot 7.45 -> 10 mm (Sketch10 D2, TENSIONER-SLOT-NOSE), SolidWorks STEP export after the save; SolidWorks 21310.371 mm3; part frame as the 12-20 copy; same faces as the study's solved copy r100 (210 faces, difference 0.0)",
+   "task": "TENSIONER-SLOT-NOSE",
+   "read_on": "2026-12-22T12:07",
+   "sources": [
+    {
+     "cad": "Components/Tensioner.SLDPRT",
+     "sha256": "02bd291f2461d8a727a26ab760f507c7a7e37af8a85daf1776105aa07bb451b7",
+     "mtime": "2026-12-22 12:07",
+     "basis": "hashed after the save, unchanged after the export (docs/cad/TENSIONER-SLOT-NOSE/CHANGE_LOG.md)"
+    }
+   ],
+   "readers": [
+    "docs/tens_resolve/slot_nose/cases.py"
    ]
   }
  ]
