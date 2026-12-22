@@ -394,6 +394,15 @@ print("WINDER_JSON " + json.dumps(res))
 '''
 
 
+def script_stdout(text: str) -> str:
+    """What the script printed: the text itself (older server) or the "stdout" of the JSON answer (since 12-22)."""
+    try:
+        d = json.loads(text)
+    except ValueError:
+        return text
+    return str(d.get("stdout") or "") if isinstance(d, dict) and "stdout" in d else text
+
+
 def _remote(task: str, rels: list[str]) -> dict:
     files = []
     for rel in rels:
@@ -403,7 +412,7 @@ def _remote(task: str, rels: list[str]) -> dict:
             raise WinderError(f"{r}: not a file in this PC's {LOCAL_CAD}", 5)
         files.append([r, _sha(lp)])
     code = _REMOTE % {"spec": json.dumps({"task": task, "jobs": WINDER_JOBS, "files": files})}
-    out = call("sw_run_script", {"code": code, "fast": True, "_internal": True}, max_wait=1800)
+    out = script_stdout(call("sw_run_script", {"code": code, "fast": True, "_internal": True}, max_wait=1800))
     m = re.search(r"WINDER_JSON (\{.*\})", out)
     if not m:
         raise WinderError("no result from the Winder script:\n" + out, 4)

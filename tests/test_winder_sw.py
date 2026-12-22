@@ -146,3 +146,14 @@ def test_draft_lane_wraps_edits_and_refuses_before_any_network(monkeypatch):
     ws.call("sw_run_script", {"code": "print(1)"})
     assert "SWMCP_DENY_PATHS" in sent[0] and repr(DRAFT_OK[0]) in sent[0] and sent[1] == "print(1)"
     compile(sent[0], "wrapped", "exec")
+
+
+@pytest.mark.parametrize("wrap", [lambda t: t, lambda t: json.dumps({"ok": True, "state": "done", "stdout": t})])
+def test_job_copy_reads_both_server_answer_formats(monkeypatch, tmp_path, wrap):
+    """12-22: the updated server on Winder answers in JSON; job-copy could not read its own result."""
+    (tmp_path / "a.SLDPRT").write_bytes(b"x")
+    h = ws._sha(str(tmp_path / "a.SLDPRT"))
+    res = {"files": [{"rel": "a.SLDPRT", "winder": h, "here": h, "same": True}], "copied": ["c/a.SLDPRT"], "skipped": []}
+    monkeypatch.setattr(ws, "LOCAL_CAD", str(tmp_path))
+    monkeypatch.setattr(ws, "call", lambda *a, **k: wrap("WINDER_JSON " + json.dumps(res) + "\n"))
+    assert ws.job_copy("T1", ["a.SLDPRT"])["copied"] == ["c/a.SLDPRT"]
