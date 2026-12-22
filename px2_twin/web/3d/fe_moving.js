@@ -14,7 +14,7 @@
 //   mvLines / mvU  the JavaScript copy of decode() for a few vertices (outline contrast and checks only)
 import * as THREE from "three";
 import { mvLines, mvU } from "./fe_moving_math.js";
-import { runSteps } from "./slices.js";
+import { ALONE, runSteps } from "./slices.js";
 
 export { mvLines, mvU }; // fe_moving_math.js (pure: a worker imports it too)
 
@@ -146,10 +146,11 @@ export function* buildMovingSteps({ meta, coarse, fine, row, invAllow, bytes }) 
   return { meta, tex, invAllow, bytes, uploaded: false, attrRow: new THREE.BufferAttribute(row, 1), lines };
 }
 
-// PLAY-FIRST-PULL-SMOOTH: the record's two textures to the graphics card MV_UP_ROWS rows (1 MB) at a time: the same
+// PLAY-FIRST-PULL-SMOOTH: the record's two textures to the graphics card, MV_UP_ROWS rows (4 MB) per frame: the same
 // bytes as renderer.initTexture in one go (21 to 26 ms, measured 12-22). The texture is made empty first. Straight to
 // WebGL: renderer.copyTextureToTexture reads the card's state back, 40 to 300 ms of waiting per call (measured).
-export const MV_UP_ROWS = 64;
+// One step per frame: 24 MB sent within one kept the card busy for 160 to 220 ms (measured).
+export const MV_UP_ROWS = 256;
 export function* uploadMovingSteps(renderer, mv) {
   const gl = renderer.getContext();
   for (const { tex } of [mv.tex.coarse, mv.tex.fine]) {
@@ -157,7 +158,7 @@ export function* uploadMovingSteps(renderer, mv) {
     try { renderer.initTexture(tex); } finally { tex.source.dataReady = true; }
     const { width: W, height: H } = tex.image;
     for (let y = 0; y < H; y += MV_UP_ROWS) {
-      yield;
+      yield ALONE;
       renderer.state.bindTexture(gl.TEXTURE_2D, renderer.properties.get(tex).__webglTexture);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
@@ -165,7 +166,6 @@ export function* uploadMovingSteps(renderer, mv) {
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, W, Math.min(H - y, MV_UP_ROWS), gl.RGBA, gl.HALF_FLOAT, tex.image.data, 4 * W * y);
       renderer.state.unbindTexture();
     }
-    yield;
   }
   mv.uploaded = true;
 }

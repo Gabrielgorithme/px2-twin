@@ -962,6 +962,11 @@ function liveFe(block, panel = false) {
   }
   perf.time("toy.fe", () => {
     S.feStress.paint(S.parts, S.look, S.selected, 0, block.payload);
+    if (S._feLanded) { // what applyAppearance does after its paint
+      S._feLanded = false;
+      if (S.limbRoot?.rigs.size) S.limbRoot.applyLook(S.look, S.feStress);
+      markEffortTree(null);
+    }
     if (S.limbRoot?.rigs.size) syncLimbRoot();
   });
 }
@@ -1081,6 +1086,12 @@ function onFeReady() {
     return;
   }
   S._feReadyGen = (S._feReadyGen || 0) + 1;
+  // PLAY-FIRST-PULL-SMOOTH: Play's running loop paints and draws the landed field in its next frame (liveFe below), not
+  // once here and once more there, and it does not place every part again for it
+  if (S.feStress.live && window.PX2V.toy?.redrawNext?.()) {
+    S._feLanded = true;
+    return;
+  }
   refreshEffort();
 }
 

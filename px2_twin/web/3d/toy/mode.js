@@ -2014,6 +2014,12 @@ export async function enterPlay(api) {
       pending.clear();
     },
     lastDrew: () => lastDrew,
+    // the running loop draws its next frame even if nothing moved (viewer.js onFeReady); false: no loop is running
+    redrawNext: () => {
+      if (paused || document.hidden) return false;
+      drawn = null;
+      return true;
+    },
     setLite: (on) => {
       const r = setLite(on);
       hudTick(testNow, true);

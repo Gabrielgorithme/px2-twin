@@ -14,6 +14,7 @@ start, length, work by the profile's samples, what ran, and the main thread's pr
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import socket
 import subprocess
@@ -147,6 +148,21 @@ def trace_stop(c) -> list[dict]:
             ev += m["params"]["value"]
         elif m.get("method") == "Tracing.tracingComplete":
             return ev
+
+
+def main_tasks(ev: list[dict]) -> list[dict]:
+    """The page's main-thread tasks: start (ms after the mark "px2pull"), length, processor time, and whether the task
+    ran a script sent over the debugging protocol (a test's own call)."""
+    mk = next(e for e in ev if e["name"] == "px2pull" and "blink.user_timing" in e["cat"])
+    mine = [e for e in ev if e["ph"] == "X" and (e["pid"], e["tid"]) == (mk["pid"], mk["tid"]) and e.get("dur")]
+    evals = sorted(e["ts"] for e in mine if e["name"] == "EvaluateScript")
+    out = []
+    for e in mine:
+        if e["name"] == "RunTask":
+            k = bisect.bisect_left(evals, e["ts"])
+            out.append({"start_ms": round((e["ts"] - mk["ts"]) / 1e3, 1), "ms": round(e["dur"] / 1e3, 1), "cpu_ms": round(e.get("tdur", 0) / 1e3, 1),
+                        "evaluate": k < len(evals) and evals[k] <= e["ts"] + e["dur"]})
+    return out
 
 
 def cpu_ms(ev: list[dict], frames: list) -> list[float]:
