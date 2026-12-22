@@ -38,7 +38,7 @@ His Tensioner fillet (saved 12-21 19:49), KNOB-M6X20-CAD and possibly TRIG-SELFH
 
 ## Depends on
 - BOLTGUIDE-WALLS: the new `BoltGuide` shape is taken in here too. It never blocks this task (lock 6): if the link is dropped, note the guide as still to sync.
-- KNOB-M6X20-CAD, TRIG-SELFHOLD, TRIG-STOP-TRIM: reads the CAD those tasks save.
+- KNOB-M6X20-CAD, TRIG-SELFHOLD, TRIG-STOP-TRIM: reads the CAD those tasks save. `M6x16 Countersunk` left his CAD and `M6x20 Countersunk` is new: accept both with the command in `docs/handoffs/KNOB-M6X20-CAD.md`.
 
 ## Out of scope; stop and park if
 His CAD changes during the read, or an unlisted change touches a stressed part: finish the read, then park with the list.
