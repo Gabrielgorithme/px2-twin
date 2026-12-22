@@ -1,15 +1,17 @@
-# SHOT-REGISTRY-REAUDIT: bolt and shot_dynamics re-audited; nose lift redone on the current guide, 0.41 mm
+# SHOT-REGISTRY-REAUDIT: bolt and shot_dynamics re-audited; nose lift on the current guide 0.41 mm
 
-## Result (session 2, rework 1, 2026-12-22)
-Status: needs_human. The coordinator accepted the nose lift on 0.363 mm. That number was run on the 11-30 guide; it is
-corrected here and goes back to the coordinator. Everything else is ready.
+## Result (session 3, 2026-12-22)
+Status: ready. The coordinator accepted the nose lift number (12-22, option a), not a roll-out margin.
 
-- **Nose lift on his current guide: 0.412 mm worst case** (B154, mu 0.2, slack bound "hold"), taken at the front end of
-  the trough floor, x -12.81; exit angle +0.74 deg. Simulated, frozen build. The auditor's own run gives 0.413.
-- **Wall left where the wall is: 1.41 mm at x -20.1**, 1.78 (CAD) less 0.368 of lift there, against the 1.35 mm that stops
-  the bolt rolling out: **margin 0.06 mm**. At that instant 3.2 of the 6.0 mm of cradle still has 1.35 mm or more.
-  Taking the front-end lift against the full wall, which never meet at one x, would leave 0.02 mm.
-  By subtraction: BOLT-G's static roll-out check was not re-run with the bolt lifted.
+- **Nose lift on his current guide: 0.412 mm worst case** (B154, mu 0.2, slack bound "hold"), at the front end of the
+  trough floor, x -12.81; exit angle +0.74 deg. Simulated, frozen build (not p2_sized; 190 gr not run). The auditor's
+  own run gives 0.413.
+- **Wall left beside the lifted bolt, two readings** (simulated lift taken off the CAD wall, 1.78 mm over x -20.14 to -18.21):
+  - this task: **1.41 mm**, wall and lift both at x -20.1 (lift 0.368 there);
+  - auditor: **about 1.37 mm**, the same full wall less the greatest lift, 0.413, which occurs at x -12.75, ahead of the wall.
+  - On the end slopes either side of the full wall, less is left.
+- **No roll-out margin is claimed.** BOLT-G's static check needs 1.35 mm and was not re-run with the bolt lifted and
+  pitched; that is judged in BOLT-GUIDE-REAL.
 - No limit exists for lift or exit angle. The accuracy effect is unknown; paper-tune shots will show it.
 - **Superseded:** BOLT-G's 0.239 / 0.130 mm (B250, hold / rest) is now 0.330 / 0.195; this task's earlier 0.363 is withdrawn.
 - **Speed, energy, peak loads: every move is explained and already reported** (tables below); 190 gr gives 12.6 J on
@@ -55,7 +57,7 @@ read-back), x -171.14 to -12.81, wall top from the STEP of the present file (SHA
 | Today's bolts, current guide, hold / rest | B154 | B250 | B400 |
 |---|---|---|---|
 | lift mm at the cradle middle, x -19.18 | 0.374 / 0.222 | 0.300 / 0.179 | 0.356 / 0.219 |
-| least wall left mm, at x -20.13 (needs 1.35) | **1.41** / 1.56 | 1.48 / 1.60 | 1.43 / 1.56 |
+| wall left at x -20.13, mm, at the worst instant (static check: 1.35) | **1.41** / 1.56 | 1.48 / 1.60 | 1.43 / 1.56 |
 | cradle still at 1.35 mm or more, mm | 3.2 / 4.6 | 4.1 / 5.0 | 3.6 / 4.7 |
 
 Half step gives the same to 0.001 mm; mu 0.1 to 0.3 moves B154 by 0.002 mm. Both the guide (longer, 0.06 mm higher) and the
@@ -94,15 +96,16 @@ mu 0.2 (B154, rest); the 5.52 N above is on the 11-30 guide, which the bolt sim 
   `credited_by` names the spec, and a later full `validation seed` would drop this entry (it credits only changed files or
   board `audits_sims`).
 - 2026-12-22 (coordinator): nose lift accepted at 0.363 mm, as a small quirk that follows from the vanes Gabriel approved, with no
-  limit on lift or exit angle. Reopened by the audit: the number is 0.412 mm on the current guide.
-- 2026-12-22 Decided: wall and lift are compared at the same x and the same instant; alternative, greatest lift less full wall
-  (0.02 mm); why: at x -12.81 there is no wall.
+  limit on lift or exit angle. Reopened by the audit; accepted again at 0.412 mm on the current guide (option a). This accepts
+  the number, not the margin.
+- 2026-12-22 (coordinator): both wall readings are given with where each is measured; the roll-out margin goes to BOLT-GUIDE-REAL.
+- 2026-12-22 Decided: the question's picture moved to `_archive/SHOT-REGISTRY-REAUDIT/`; why: the question is answered and its
+  title ("still just enough") claims the margin that is not accepted.
 
 ## Next steps
-On option (a): set the status to ready; nothing else to run. The orchestrator writes `ops/audits/SHOT-REGISTRY-REAUDIT.1.md`,
-which `test_real_registry_names_passed_audits` needs. Scripts (not in git): `C:/PX2work/wt2/w3/scratch/srr/lift2.py` and
-`lift2_frozen_2026_11_29.json` (this rework), `C:/PX2work/wt2/w2/scratch/srr/` (session 1).
-
-## Open for the coordinator
-Are you okay for accepting 0.41 mm of nose lift (you accepted 0.36), for the purpose of closing this re-audit?
-![wall left](../cards/SHOT-REGISTRY-REAUDIT_nose_lift.png)
+- BOLT-GUIDE-REAL: BOLT-G's roll-out check (`GuideProfile.lateral_escape`) with the bolt lifted and pitched on the current
+  sloped cradle. Its spec is on the coordinator branch
+  `coord/run4-resume-queue`, not yet on main (12-22).
+- The orchestrator writes `ops/audits/SHOT-REGISTRY-REAUDIT.1.md`, which `test_real_registry_names_passed_audits` needs.
+- Scripts (not in git): `C:/PX2work/wt2/w3/scratch/srr/lift2.py` and `lift2_frozen_2026_11_29.json` (nose lift),
+  `C:/PX2work/wt2/w2/scratch/srr/` (session 1).
