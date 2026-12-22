@@ -16,16 +16,20 @@ export const runSteps = (steps) => {
 };
 
 // go() once, after the next frame's own work; a page that draws no frames goes on by the timer: soon when it is hidden,
-// later when it is visible (the picture held up for 0.2 to 0.5 s: slices then would all count to that one frame)
-export function afterFrame(go) {
+// later when it is visible (the picture held up for 0.2 to 0.5 s: slices then would all count to that one frame).
+// go(true) after a frame, go(false) by the timer. ACC-TAG-BASE: `stalled` = the last wait already ended by the timer:
+// a page that has drawn nothing for STALL_MS has no frame to keep smooth, so its steps follow each other until a frame
+// comes (at one step per STALL_MS the FE fields of a page that hardly draws took minutes to show).
+export const STALL_MS = 1000;
+export function afterFrame(go, stalled = false) {
   let raf = 0, timer = 0;
-  const run = () => {
+  const run = (framed) => {
     clearTimeout(timer);
     if (raf) cancelAnimationFrame(raf);
-    go();
+    go(framed);
   };
-  if (typeof requestAnimationFrame === "function") raf = requestAnimationFrame(() => { raf = 0; clearTimeout(timer); timer = setTimeout(run, 0); });
-  timer = setTimeout(run, typeof document === "undefined" || document.hidden ? 100 : 1000);
+  if (typeof requestAnimationFrame === "function") raf = requestAnimationFrame(() => { raf = 0; clearTimeout(timer); timer = setTimeout(run, 0, true); });
+  timer = setTimeout(run, typeof document === "undefined" || document.hidden ? 100 : stalled ? 0 : STALL_MS, false);
 }
 
 export class SliceQueue {
@@ -35,6 +39,7 @@ export class SliceQueue {
     this.booked = false;
     this.frameMs = 0; // the page's own work in the frame just drawn (pageFrame)
     this.held = 0;
+    this.stalled = false; // the last wait for a frame ended without one
     this.stats = { slices: 0, longest_ms: 0 }; // for the tests: the clock time of the longest slice
   }
 
@@ -61,14 +66,23 @@ export class SliceQueue {
   _book() {
     if (this.booked || !this.jobs.length) return;
     this.booked = true;
-    afterFrame(() => {
+    afterFrame((framed) => {
       this.booked = false;
+      if (!framed) this._stall();
       const full = (this.frameMs > FULL_MS && this.held < HOLD) || (this.frameMs > VERY_FULL_MS && this.held < HOLD_LONG);
       this.frameMs = 0;
       this.held = full ? this.held + 1 : 0;
       if (!full) this._slice();
       this._book();
-    });
+    }, this.stalled);
+  }
+
+  // no frame came: go on without waiting, until the next frame the page does draw (a callback of its own: the next
+  // step's timer comes before any frame and would cancel that step's)
+  _stall() {
+    if (this.stalled || typeof requestAnimationFrame !== "function") return;
+    this.stalled = true;
+    requestAnimationFrame(() => { this.stalled = false; });
   }
 
   _slice() {
