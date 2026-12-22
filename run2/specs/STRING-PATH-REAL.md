@@ -21,6 +21,7 @@ TEST-TRUTH un-capped `string_clearance.py`. On p2_sized, mesh px2_2026-12-21, th
 - Must not change: CAD, string lengths, cam laws, loads, any check's limit
 
 ## Steps
+0. First, which drawn path is right. TEST-TRUTH's audit (12-22): the 1.94 mm in the slider plates appears only in the raw timeline answer (string at x -182.83, another wrap). In the cached answers with `smooth: true`, which `tools/twin_motion_check.py` says the viewer requests, the string clears both plates by about 0.31 mm in the same segment. Measure all three places on both answers, say which one the viewer shows and which one matches the plates' real bearing edge. No change to the plates before that.
 1. For each place: the part's real surface there, where a round string of its real diameter must lie on it (tangent, off the surface by its radius), against the drawn line. Output: picture data and mm, per place.
 2. Verdict per place: drawn line only / real contact meant by the design (string bears there: radius of the edge it bears on) / real rub nobody meant.
 3. If only the line: does the wrong line change any computed length, clearance or angle? Output: yes or no with the number.
