@@ -1,0 +1,801 @@
+{
+ "note": "No solve here: each row takes a recorded stress, the load it was solved at and the load that drives it, and scales it to DRYFIRE-EA-LOAD's true peaks (limb E 37, ea_load.json). ``scaling``: \"linear\" = linear model, exact at fixed cord directions; \"contact\" / \"slip\" = the scaled number is an estimate, reason in ``note``. Limits (ledger #24): 7075-T6 460 MPa yield, 338 MPa fatigue; 6061-T6 276 MPa. Everything simulated or assumed, as each row says.",
+ "loads_N": {
+  "222.5": {
+   "Tp": 1469.6112010896475,
+   "Ts": 3004.741296135685,
+   "pin": 3934.515335198251,
+   "clamp": 3284.934602695168
+  },
+  "256": {
+   "Tp": 1542.9132080513152,
+   "Ts": 3172.5492557243174,
+   "pin": 4145.40292501211,
+   "clamp": 3462.9443814653755
+  },
+  "313": {
+   "Tp": 1712.1963009353497,
+   "Ts": 3481.108490825011,
+   "pin": 4534.49707197357,
+   "clamp": 3752.8889331681094
+  },
+  "1200": {
+   "Tp": 3541.6283704039965,
+   "Ts": 7381.444821397994,
+   "pin": 9544.42947781308,
+   "clamp": 7938.94376356281
+  }
+ },
+ "rows": [
+  {
+   "part": "Cam",
+   "spot": "window corner R4.5, top edge",
+   "group": "Cams",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 749.346,
+    "256": 791.196,
+    "313": 868.147,
+    "1200": 1840.844
+   },
+   "u": {
+    "222.5": 1.629,
+    "256": 1.72,
+    "313": 1.887,
+    "1200": 4.002
+   },
+   "geometry": "his CAD cam, saved 12-20 (ff360b5a)",
+   "current": "yes",
+   "label": "simulated, converged",
+   "scaling": "linear",
+   "note": "cam_floor/factors.md"
+  },
+  {
+   "part": "Cam",
+   "spot": "window outline edge",
+   "group": "Cams",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 747.51,
+    "256": 789.257,
+    "313": 866.019,
+    "1200": 1836.333
+   },
+   "u": {
+    "222.5": 1.625,
+    "256": 1.716,
+    "313": 1.883,
+    "1200": 3.992
+   },
+   "geometry": "his CAD cam, saved 12-20 (ff360b5a)",
+   "current": "yes",
+   "label": "simulated, converged",
+   "scaling": "linear",
+   "note": "cam_floor/factors.md"
+  },
+  {
+   "part": "Cam",
+   "spot": "raised floor to lobe, R0.5",
+   "group": "Cams",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 733.192,
+    "256": 774.14,
+    "313": 849.432,
+    "1200": 1801.16
+   },
+   "u": {
+    "222.5": 1.594,
+    "256": 1.683,
+    "313": 1.847,
+    "1200": 3.916
+   },
+   "geometry": "his CAD cam, saved 12-20 (ff360b5a)",
+   "current": "yes",
+   "label": "simulated, +6 % at the last step",
+   "scaling": "linear",
+   "note": "cam_floor/factors.md"
+  },
+  {
+   "part": "Cam",
+   "spot": "ledge fill",
+   "group": "Cams",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 714.208,
+    "256": 754.095,
+    "313": 827.437,
+    "1200": 1754.522
+   },
+   "u": {
+    "222.5": 1.553,
+    "256": 1.639,
+    "313": 1.799,
+    "1200": 3.814
+   },
+   "geometry": "his CAD cam, saved 12-20 (ff360b5a)",
+   "current": "yes",
+   "label": "simulated, one density",
+   "scaling": "linear",
+   "note": "cam_floor/factors.md"
+  },
+  {
+   "part": "Cam",
+   "spot": "floor end, R0.5 foot",
+   "group": "Cams",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 674.172,
+    "256": 711.823,
+    "313": 781.055,
+    "1200": 1656.171
+   },
+   "u": {
+    "222.5": 1.466,
+    "256": 1.547,
+    "313": 1.698,
+    "1200": 3.6
+   },
+   "geometry": "his CAD cam, saved 12-20 (ff360b5a)",
+   "current": "yes",
+   "label": "simulated, +20 % at the last step",
+   "scaling": "linear",
+   "note": "cam_floor/factors.md"
+  },
+  {
+   "part": "Cam",
+   "spot": "string post root, R0.5",
+   "group": "Cams",
+   "limit": 460.0,
+   "load": "Tp",
+   "value": {
+    "222.5": 731.02,
+    "256": 767.483,
+    "313": 851.688,
+    "1200": 1761.692
+   },
+   "u": {
+    "222.5": 1.589,
+    "256": 1.668,
+    "313": 1.851,
+    "1200": 3.83
+   },
+   "geometry": "cam of 12-12 (trial 7), root unchanged since",
+   "current": "same spot",
+   "label": "simulated, converged",
+   "scaling": "linear",
+   "note": "DRY-FIX.md 1.2"
+  },
+  {
+   "part": "Cam",
+   "spot": "H1 cable boss root, R0.5",
+   "group": "Cams",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 712.065,
+    "256": 751.833,
+    "313": 824.955,
+    "1200": 1749.259
+   },
+   "u": {
+    "222.5": 1.548,
+    "256": 1.634,
+    "313": 1.793,
+    "1200": 3.803
+   },
+   "geometry": "cam of 12-14 (trial 18); 12-20 edit is elsewhere",
+   "current": "same spot",
+   "label": "simulated, converged",
+   "scaling": "linear",
+   "note": "CAM-H1-OVAL.md"
+  },
+  {
+   "part": "Cam",
+   "spot": "hub step, R0.5",
+   "group": "Cams",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 604.19,
+    "256": 637.933,
+    "313": 699.977,
+    "1200": 1484.253
+   },
+   "u": {
+    "222.5": 1.313,
+    "256": 1.387,
+    "313": 1.522,
+    "1200": 3.227
+   },
+   "geometry": "cam of 12-14 (trial 18); 12-20 edit is elsewhere",
+   "current": "same spot",
+   "label": "simulated, converged",
+   "scaling": "linear",
+   "note": "CAM-H1-OVAL.md"
+  },
+  {
+   "part": "Cam",
+   "spot": "string post lug",
+   "group": "Cams",
+   "limit": 460.0,
+   "load": "Tp",
+   "value": {
+    "222.5": 481.445,
+    "256": 505.459,
+    "313": 560.916,
+    "1200": 1160.239
+   },
+   "u": {
+    "222.5": 1.047,
+    "256": 1.099,
+    "313": 1.219,
+    "1200": 2.522
+   },
+   "geometry": "cam of 12-12 (trial 7)",
+   "current": "same spot",
+   "label": "simulated, superposed",
+   "scaling": "linear",
+   "note": "DRY-FIX.md 3.1"
+  },
+  {
+   "part": "Tensioner",
+   "spot": "knob slot edge",
+   "group": "Tensioner",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 362.376,
+    "256": 378.038,
+    "313": 412.798,
+    "1200": 875.31
+   },
+   "u": {
+    "222.5": 0.788,
+    "256": 0.822,
+    "313": 0.897,
+    "1200": 1.903
+   },
+   "geometry": "his CAD, saved 12-22 (02bd291f)",
+   "current": "yes",
+   "label": "simulated, one density above 3245 N",
+   "scaling": "contact",
+   "note": "solved at 3005 and 3245 N; 3173 between them, higher loads scaled from 3245 N"
+  },
+  {
+   "part": "Tensioner",
+   "spot": "rear corner, R3",
+   "group": "Tensioner",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 344.043,
+    "256": 363.257,
+    "313": 398.587,
+    "1200": 845.175
+   },
+   "u": {
+    "222.5": 0.748,
+    "256": 0.79,
+    "313": 0.866,
+    "1200": 1.837
+   },
+   "geometry": "his CAD, saved 12-22 (corner shape b286aa92)",
+   "current": "yes",
+   "label": "simulated, converged",
+   "scaling": "linear",
+   "note": "tens_resolve/corner/final.json x slot_nose/root.json"
+  },
+  {
+   "part": "Cable knob",
+   "spot": "lip between groove and countersink",
+   "group": "Cable knobs",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 418.0,
+    "256": 434.017,
+    "313": 463.467,
+    "1200": 893.023
+   },
+   "u": {
+    "222.5": 0.909,
+    "256": 0.944,
+    "313": 1.008,
+    "1200": 1.941
+   },
+   "geometry": "CAD export of 11-30; part unchanged since the 12-05 read",
+   "current": "yes",
+   "label": "simulated, converged; clamp 4.17-5.83 kN assumed",
+   "scaling": "contact",
+   "note": "worst clamp of the band; not valid once the head lifts (EA 1200)"
+  },
+  {
+   "part": "Cable knob",
+   "spot": "cable groove",
+   "group": "Cable knobs",
+   "limit": 460.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 140.412,
+    "256": 148.253,
+    "313": 162.672,
+    "1200": 344.935
+   },
+   "u": {
+    "222.5": 0.305,
+    "256": 0.322,
+    "313": 0.354,
+    "1200": 0.75
+   },
+   "geometry": "twin mesh of 12-04; part unchanged since the 12-05 read",
+   "current": "yes",
+   "label": "simulated, converged",
+   "scaling": "linear",
+   "note": "FE-KNOB.md 3"
+  },
+  {
+   "part": "Knob screw",
+   "spot": "M6x20, 12.9, bending at the wing",
+   "group": "Knob screws",
+   "limit": 1100.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 1374.679,
+    "256": 1433.805,
+    "313": 1542.524,
+    "1200": 5426.643
+   },
+   "u": {
+    "222.5": 1.25,
+    "256": 1.303,
+    "313": 1.402,
+    "1200": 4.933
+   },
+   "geometry": "M6x20 in his CAD since 12-22",
+   "current": "yes",
+   "label": "assumed (hand, upper bound: no help from friction)",
+   "scaling": "contact",
+   "note": "head seated with mu 0.2 on its cone, lifted at EA 1200. Without any friction it lifts from 3270 N at the low clamp: 2559 MPa, u 2.33 at EA 313"
+  },
+  {
+   "part": "Limb clamp",
+   "spot": "axle bore end, R0.5, tension",
+   "group": "Limb clamps",
+   "limit": 460.0,
+   "load": "pin",
+   "value": {
+    "222.5": 375.414,
+    "256": 395.536,
+    "313": 432.662,
+    "1200": 910.688
+   },
+   "u": {
+    "222.5": 0.816,
+    "256": 0.86,
+    "313": 0.941,
+    "1200": 1.98
+   },
+   "geometry": "STEP of 12-14 (R0.5); volume unchanged at the 12-21 read",
+   "current": "yes",
+   "label": "simulated, converged at the shot",
+   "scaling": "contact",
+   "note": "contact patch widens with load: scaling reads high. The pin end also presses a mark into the bore (700 MPa, compression) at every normal shot"
+  },
+  {
+   "part": "Limb clamp",
+   "spot": "wall beside the limb slot",
+   "group": "Limb clamps",
+   "limit": 460.0,
+   "load": "pin",
+   "value": {
+    "222.5": 311.193,
+    "256": 327.873,
+    "313": 358.648,
+    "1200": 754.899
+   },
+   "u": {
+    "222.5": 0.677,
+    "256": 0.713,
+    "313": 0.78,
+    "1200": 1.641
+   },
+   "geometry": "STEP of 12-14 (R0.5); volume unchanged at the 12-21 read",
+   "current": "yes",
+   "label": "simulated, converged",
+   "scaling": "contact",
+   "note": "as above; elastic-plastic solve at 3589 N read 298-305 MPa"
+  },
+  {
+   "part": "Rear limb holder",
+   "spot": "slot corner at the butt lip",
+   "group": "Rear limb holders",
+   "limit": 276.0,
+   "load": "clamp",
+   "value": {
+    "222.5": 207.638,
+    "256": 218.89,
+    "313": 237.217,
+    "1200": 501.815
+   },
+   "u": {
+    "222.5": 0.752,
+    "256": 0.793,
+    "313": 0.859,
+    "1200": 1.818
+   },
+   "geometry": "STEP of 12-05; file not saved since 12-03",
+   "current": "yes",
+   "label": "simulated, converged",
+   "scaling": "slip",
+   "note": "stress linear; its three M4 slip onto the shanks (shear margin 4.5 at EA 313, 2.1 at EA 1200 in 12.9, hand), the model holds them bonded"
+  },
+  {
+   "part": "Riser",
+   "spot": "window end nearest the body",
+   "group": "Risers",
+   "limit": 460.0,
+   "load": "clamp",
+   "value": {
+    "222.5": 301.097,
+    "256": 317.414,
+    "313": 343.99,
+    "1200": 727.684
+   },
+   "u": {
+    "222.5": 0.655,
+    "256": 0.69,
+    "313": 0.748,
+    "1200": 1.582
+   },
+   "geometry": "STEP of 12-05; volume unchanged at the 12-21 read",
+   "current": "yes",
+   "label": "simulated, converged",
+   "scaling": "linear",
+   "note": "FE-RISER2.md; +4.1 % if the 7075 stiffness is counted"
+  },
+  {
+   "part": "Riser clamp",
+   "spot": "central groove",
+   "group": "Riser clamp",
+   "limit": 276.0,
+   "load": "clamp",
+   "value": {
+    "222.5": 37.28,
+    "256": 39.3,
+    "313": 42.59,
+    "1200": 90.096
+   },
+   "u": {
+    "222.5": 0.135,
+    "256": 0.142,
+    "313": 0.154,
+    "1200": 0.326
+   },
+   "geometry": "STEP of 12-05; file not saved since 11-29",
+   "current": "yes",
+   "label": "simulated, converged",
+   "scaling": "linear",
+   "note": "FE-RISER2.md"
+  },
+  {
+   "part": "Tensioner mount",
+   "spot": "two M4x12 12.9 in shear",
+   "group": "Tensioner mount screws",
+   "limit": 1.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 0.406,
+    "256": 0.429,
+    "313": 0.471,
+    "1200": 0.998
+   },
+   "u": {
+    "222.5": 0.406,
+    "256": 0.429,
+    "313": 0.471,
+    "1200": 0.998
+   },
+   "geometry": "his CAD, M4x12 (12-21 read)",
+   "current": "yes",
+   "label": "assumed (hand)",
+   "scaling": "slip",
+   "note": "slips at every dry-fire load, then shear; see the M4 table"
+  },
+  {
+   "part": "Axle pin",
+   "spot": "6 x 25, bending",
+   "group": "Axle pins",
+   "limit": 1300.0,
+   "load": "pin",
+   "value": {
+    "222.5": 603.046,
+    "256": 635.368,
+    "313": 695.005,
+    "1200": 1462.88
+   },
+   "u": {
+    "222.5": 0.464,
+    "256": 0.489,
+    "313": 0.535,
+    "1200": 1.125
+   },
+   "geometry": "CAD read 11-30, span 17.2",
+   "current": "yes",
+   "label": "assumed (hand)",
+   "scaling": "linear",
+   "note": "as_size/hand_checks.json"
+  },
+  {
+   "part": "Cable",
+   "spot": "tension at the eye, N",
+   "group": "Cables",
+   "limit": 7200.0,
+   "load": "Ts",
+   "value": {
+    "222.5": 3004.741,
+    "256": 3172.549,
+    "313": 3481.108,
+    "1200": 7381.445
+   },
+   "u": {
+    "222.5": 0.417,
+    "256": 0.441,
+    "313": 0.483,
+    "1200": 1.025
+   },
+   "geometry": "-",
+   "current": "yes",
+   "label": "assumed (cord strength)",
+   "scaling": "linear",
+   "note": "as_size/hand_checks.json"
+  },
+  {
+   "part": "String",
+   "spot": "tension at the eye, N",
+   "group": "String",
+   "limit": 6000.0,
+   "load": "Tp",
+   "value": {
+    "222.5": 1469.611,
+    "256": 1542.913,
+    "313": 1712.196,
+    "1200": 3541.628
+   },
+   "u": {
+    "222.5": 0.245,
+    "256": 0.257,
+    "313": 0.285,
+    "1200": 0.59
+   },
+   "geometry": "-",
+   "current": "yes",
+   "label": "assumed (cord strength)",
+   "scaling": "linear",
+   "note": "as_size/hand_checks.json"
+  }
+ ],
+ "m4_mount": {
+  "222.5": {
+   "P_per_screw_N": 2263,
+   "bearing_MPa": 141,
+   "u_bearing_on_yield_460": 0.31,
+   "u_bearing_on_1.5_yield": 0.21,
+   "12.9": {
+    "friction_N": 1352,
+    "slips": true,
+    "shear_margin": 2.46
+   },
+   "10.9": {
+    "friction_N": 1155,
+    "slips": true,
+    "shear_margin": 2.1
+   },
+   "8.8": {
+    "friction_N": 787,
+    "slips": true,
+    "shear_margin": 1.43
+   }
+  },
+  "256": {
+   "P_per_screw_N": 2390,
+   "bearing_MPa": 149,
+   "u_bearing_on_yield_460": 0.32,
+   "u_bearing_on_1.5_yield": 0.22,
+   "12.9": {
+    "friction_N": 1352,
+    "slips": true,
+    "shear_margin": 2.33
+   },
+   "10.9": {
+    "friction_N": 1155,
+    "slips": true,
+    "shear_margin": 1.99
+   },
+   "8.8": {
+    "friction_N": 787,
+    "slips": true,
+    "shear_margin": 1.36
+   }
+  },
+  "313": {
+   "P_per_screw_N": 2622,
+   "bearing_MPa": 164,
+   "u_bearing_on_yield_460": 0.36,
+   "u_bearing_on_1.5_yield": 0.24,
+   "12.9": {
+    "friction_N": 1352,
+    "slips": true,
+    "shear_margin": 2.13
+   },
+   "10.9": {
+    "friction_N": 1155,
+    "slips": true,
+    "shear_margin": 1.82
+   },
+   "8.8": {
+    "friction_N": 787,
+    "slips": true,
+    "shear_margin": 1.24
+   }
+  },
+  "1200": {
+   "P_per_screw_N": 5560,
+   "bearing_MPa": 348,
+   "u_bearing_on_yield_460": 0.76,
+   "u_bearing_on_1.5_yield": 0.5,
+   "12.9": {
+    "friction_N": 1352,
+    "slips": true,
+    "shear_margin": 1.0
+   },
+   "10.9": {
+    "friction_N": 1155,
+    "slips": true,
+    "shear_margin": 0.86
+   },
+   "8.8": {
+    "friction_N": 787,
+    "slips": true,
+    "shear_margin": 0.58
+   }
+  }
+ },
+ "shot_190gr": {
+  "E35": {
+   "Ts_N": 1348.7,
+   "Tp_N": 615.5,
+   "pin_N": 1728.6,
+   "u_cam": 0.955,
+   "cam_MPa": 322.7,
+   "u_tensioner_corner": 0.457,
+   "u_tensioner_slot_edge": 0.501
+  },
+  "E37": {
+   "Ts_N": 1415.7,
+   "Tp_N": 645.8,
+   "pin_N": 1814.5,
+   "u_cam": 1.002,
+   "cam_MPa": 338.8,
+   "u_tensioner_corner": 0.48,
+   "u_tensioner_slot_edge": 0.526
+  },
+  "E37 EA 255.875": {
+   "Ts_N": 1438.4,
+   "u_cam": 1.018
+  },
+  "E37 EA 272": {
+   "Ts_N": 1449.0,
+   "u_cam": 1.026
+  }
+ },
+ "knob_screw": {
+  "222.5": {
+   "clamp_needed_to_seat_N": {
+    "mu 0": 3826,
+    "mu 0.2": 2551
+   },
+   "seated_MPa": [
+    1284,
+    1375
+   ],
+   "loose_MPa": 2209,
+   "bend_through_factor": {
+    "12.9": [
+     1.62,
+     1.55
+    ],
+    "10.9": [
+     1.36,
+     1.28
+    ]
+   }
+  },
+  "256": {
+   "clamp_needed_to_seat_N": {
+    "mu 0": 4039,
+    "mu 0.2": 2693
+   },
+   "seated_MPa": [
+    1344,
+    1434
+   ],
+   "loose_MPa": 2332,
+   "bend_through_factor": {
+    "12.9": [
+     1.53,
+     1.47
+    ],
+    "10.9": [
+     1.29,
+     1.21
+    ]
+   }
+  },
+  "313": {
+   "clamp_needed_to_seat_N": {
+    "mu 0": 4432,
+    "mu 0.2": 2955
+   },
+   "seated_MPa": [
+    1452,
+    1543
+   ],
+   "loose_MPa": 2559,
+   "bend_through_factor": {
+    "12.9": [
+     1.4,
+     1.34
+    ],
+    "10.9": [
+     1.17,
+     1.1
+    ]
+   }
+  },
+  "1200": {
+   "clamp_needed_to_seat_N": {
+    "mu 0": 9398,
+    "mu 0.2": 6266
+   },
+   "seated_MPa": [
+    2827,
+    2917
+   ],
+   "loose_MPa": 5427,
+   "bend_through_factor": {
+    "12.9": [
+     0.66,
+     0.63
+    ],
+    "10.9": [
+     0.55,
+     0.52
+    ]
+   }
+  }
+ },
+ "knob_lip_MPa_at_clamp_4167_5833_N": {
+  "222.5": [
+   385,
+   418
+  ],
+  "256": [
+   403,
+   434
+  ],
+  "313": [
+   435,
+   463
+  ],
+  "1200": [
+   880,
+   893
+  ]
+ }
+}
