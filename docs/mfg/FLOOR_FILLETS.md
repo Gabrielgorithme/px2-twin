@@ -48,7 +48,7 @@ should drop, but that is not solved.
 
 | Order | Task | Corners | Why it could work | Needs |
 |---|---|---|---|---|
-| 1 | **A. Cam root blends**: the H1 and post roots get a wide, low blend (like the hub's R4 + R0.2) instead of a plain R0.5 | #2, #4 | At the hub, same 0.6 mm height, changing only the blend's shape took 490 MPa (plain R0.6) to 313 (R5 + R0.3). H1 needs -10 %, the post -8 %. Any ball end mill cuts it | study on a CAD copy, converged FE (about 10 GB per solve, Winder). Check the cable loop and string beside each blend |
+| 1 | **A. Cam root blends**: the H1 and post roots get a wide, low blend (like the hub's R4 + R0.2) instead of a plain R0.5 | #2, #4 | At the hub, same 0.6 mm height, going from a plain R0.6 to R5 + R0.3 took 490 MPa to 313 (coarse mesh screens of successive trials). H1 needs -10 %, the post -8 %. Any ball end mill cuts it | study on a CAD copy, converged FE (about 10 GB per solve, Winder). Check the cable loop and string beside each blend |
 | 2 | **B. Cam floor plate**: floor-to-lobe round 0.75 away from the track, blending back to 0.5 at its end; same study as the plate's thickness | #3 and the window edges | The round alone gives a few %. The window edges (0.955) must move too, or the cam's u stays there | same study as A; string clearance sweep |
 | 3 | **C. Sear-stop case on the rounded sear** | #7 | two rows at 0.837 and 0.865 on the old sharp steps | one solve, no CAD |
 
