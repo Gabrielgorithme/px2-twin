@@ -1,21 +1,20 @@
-# SHOT-REGISTRY-REAUDIT: bolt and shot_dynamics re-audited; every change explained, the bolt's nose lift restated
+# SHOT-REGISTRY-REAUDIT: bolt and shot_dynamics re-audited; nose lift redone on the current guide, 0.41 mm
 
-## Result (session 2, 2026-12-22)
-Status: ready. Session 1 parked on one unreported number; the coordinator accepted it on 12-22 (option a). No new study.
+## Result (session 2, rework 1, 2026-12-22)
+Status: needs_human. The coordinator accepted the nose lift on 0.363 mm. That number was run on the 11-30 guide; it is
+corrected here and goes back to the coordinator. Everything else is ready.
 
-- **Nose lift in the guide: 0.363 mm worst case** (B154, slack bound "hold"; was 0.266), exit angle +0.68 deg (was +0.50).
-  Simulated. BOLT-VANES and BOLT-NOCK caused it (shorter rod, fletch at the back). No limit exists for either; the effect
-  on accuracy is unknown, and paper-tune shots will show it.
-- **Superseded: BOLT-G's 0.239 / 0.130 mm** (B250, hold / rest; `docs/established/BOLT-G.md`). B250 is now 0.289 / 0.162 mm.
-- **Wall left at the worst instant: 1.78 (CAD) - 0.363 = 1.42 mm**, above the 1.35 mm that BOLT-G's check, as applied by
-  BOLTGUIDE-WALLS, needs to stop the bolt rolling out: **margin 0.07 mm**. This is a subtraction. That static check was
-  not re-run with the bolt lifted.
-- **Speed, energy, peak loads: every move is explained and already reported.** On the same upstream sims, today's
-  shot_dynamics equals the audited code bit for bit on the frozen build and p2_pick (one added field, `v_nock_mps`).
-  On p2_sized only the cord radii (STR-SEAT, STR-MODEL) and the limb frame (LIMB-TWIN) move the shot.
-- **Bolt energy, read back (ledger #31):** 12.6 J at 190 gr on p2_sized (limb E 35), 1.65 J over the 11 J limit.
-- **Register:** `data/validation.json` names this task first for both sims; both read `audited`. The chain stays closed on
-  draw_force, latch_contact, stow_kinematics (not in this task). No sim code or test changed.
+- **Nose lift on his current guide: 0.412 mm worst case** (B154, mu 0.2, slack bound "hold"), taken at the front end of
+  the trough floor, x -12.81; exit angle +0.74 deg. Simulated, frozen build. The auditor's own run gives 0.413.
+- **Wall left where the wall is: 1.41 mm at x -20.1**, 1.78 (CAD) less 0.368 of lift there, against the 1.35 mm that stops
+  the bolt rolling out: **margin 0.06 mm**. At that instant 3.2 of the 6.0 mm of cradle still has 1.35 mm or more.
+  Taking the front-end lift against the full wall, which never meet at one x, would leave 0.02 mm.
+  By subtraction: BOLT-G's static roll-out check was not re-run with the bolt lifted.
+- No limit exists for lift or exit angle. The accuracy effect is unknown; paper-tune shots will show it.
+- **Superseded:** BOLT-G's 0.239 / 0.130 mm (B250, hold / rest) is now 0.330 / 0.195; this task's earlier 0.363 is withdrawn.
+- **Speed, energy, peak loads: every move is explained and already reported** (tables below); 190 gr gives 12.6 J on
+  p2_sized (limb E 35), 1.65 J over the 11 J limit (ledger #31).
+- **Register:** `data/validation.json` names this task first for both sims. No sim code or test changed.
 
 Auditor, first: the attribution table, then `git diff main -- data/validation.json`.
 
@@ -44,14 +43,24 @@ today's draw_force, latch_contact and shot_energy.
 | 190 gr ring-down, p2_sized (before = E37-SWITCH's ringdown) | settled 108 ms | identical samples |
 | dry fire past brace, p2_sized, EA 222.5: Tp / Ts N (before = E37-SWITCH's ringdown; the audited commit had none) | 1244 / 2717, table edge at 6.84 ms | 1418 / 2906, settled 169 ms (= `ring.json`) |
 
-| nose lift mm, mu 0.2, hold / rest | before (BOLT-G) | after | half step |
-|---|---|---|---|
-| B154 | 0.266 / 0.143 | 0.363 / 0.202 | 0.363 / 0.202 |
-| B250 | 0.239 / 0.130 | 0.289 / 0.162 | 0.289 / 0.162 |
-| B400 | 0.305 / 0.174 | 0.343 / 0.199 | 0.343 / 0.199 |
+Nose lift, all with today's code, frozen build, mu 0.2, hold / rest. "Current guide": trough floor 23.614 + 0.003196 x (CAD-E
+read-back), x -171.14 to -12.81, wall top from the STEP of the present file (SHA-256 4c4dbd6b..., the hash of his CAD on 12-22).
 
-B250 split, all on today's code: BAL-05's bare rod 0.239, BOLT-VANES' rod 0.297 (a little under 250 gr here), today's 0.289. With today's rod and no
-vanes, 0.274: the shorter rod does most of it.
+| Bolt | 11-30 guide, BOLT-G's bolts (then) | current guide, BOLT-G's bolts | current guide, today's bolts | exit deg |
+|---|---|---|---|---|
+| B154 lift mm at x -12.81 | 0.266 / 0.143 | 0.304 / 0.174 | **0.412 / 0.243** | +0.74 / +0.42 |
+| B250 | 0.239 / 0.130 | 0.273 / 0.158 | 0.330 / 0.195 | +0.58 / +0.32 |
+| B400 | 0.305 / 0.174 | 0.348 / 0.210 | 0.391 / 0.239 | +0.67 / +0.38 |
+
+| Today's bolts, current guide, hold / rest | B154 | B250 | B400 |
+|---|---|---|---|
+| lift mm at the cradle middle, x -19.18 | 0.374 / 0.222 | 0.300 / 0.179 | 0.356 / 0.219 |
+| least wall left mm, at x -20.13 (needs 1.35) | **1.41** / 1.56 | 1.48 / 1.60 | 1.43 / 1.56 |
+| cradle still at 1.35 mm or more, mm | 3.2 / 4.6 | 4.1 / 5.0 | 3.6 / 4.7 |
+
+Half step gives the same to 0.001 mm; mu 0.1 to 0.3 moves B154 by 0.002 mm. Both the guide (longer, 0.06 mm higher) and the
+bolts (shorter rod, fletch at the back) raise the lift. Not run on p2_sized. Peak floor force on the current guide: 5.71 N at
+mu 0.2 (B154, rest); the 5.52 N above is on the 11-30 guide, which the bolt sim still reads.
 
 ## Every change since the audited commits
 | Change | Files | Effect |
@@ -84,10 +93,16 @@ vanes, 0.274: the shorter rod does most of it.
 - 2026-12-22 Decided: `commit` is 5fe9677b, the main commit whose bytes were audited, since no sim file changes here. So
   `credited_by` names the spec, and a later full `validation seed` would drop this entry (it credits only changed files or
   board `audits_sims`).
-- 2026-12-22 Decided (coordinator): the nose lift is accepted as it is; alternative, study a fix; why: a small quirk that
-  follows from the vanes Gabriel approved, with no limit on lift or exit angle. Picture: `docs/cards/SHOT-REGISTRY-REAUDIT_nose_lift.png`.
+- 2026-12-22 (coordinator): nose lift accepted at 0.363 mm, as a small quirk that follows from the vanes Gabriel approved, with no
+  limit on lift or exit angle. Reopened by the audit: the number is 0.412 mm on the current guide.
+- 2026-12-22 Decided: wall and lift are compared at the same x and the same instant; alternative, greatest lift less full wall
+  (0.02 mm); why: at x -12.81 there is no wall.
 
 ## Next steps
-None. The orchestrator writes `ops/audits/SHOT-REGISTRY-REAUDIT.1.md`, which `test_real_registry_names_passed_audits` needs.
-Scripts and outputs of session 1 (not in git): `C:/PX2work/wt2/w2/scratch/srr/` (`cmp.py`, `lift.py`, `ring.py`,
-`register.py`, `guide_new.txt`).
+On option (a): set the status to ready; nothing else to run. The orchestrator writes `ops/audits/SHOT-REGISTRY-REAUDIT.1.md`,
+which `test_real_registry_names_passed_audits` needs. Scripts (not in git): `C:/PX2work/wt2/w3/scratch/srr/lift2.py` and
+`lift2_frozen_2026_11_29.json` (this rework), `C:/PX2work/wt2/w2/scratch/srr/` (session 1).
+
+## Open for the coordinator
+Are you okay for accepting 0.41 mm of nose lift (you accepted 0.36), for the purpose of closing this re-audit?
+![wall left](../cards/SHOT-REGISTRY-REAUDIT_nose_lift.png)
