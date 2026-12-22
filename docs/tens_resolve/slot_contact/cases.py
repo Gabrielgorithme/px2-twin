@@ -130,10 +130,27 @@ def case(name, pos="seated", Ts=1000.0, delta=0.001, mu=0.2, h=0.25, plastic=Fal
 
 
 DRY, SHOT = 3481.0, 1348.7               # the worst true peak (E 37, EA 313) and the 190 gr shot, N; 3005 / 3245 lie between
-TIGHT = dict(delta=0.04, mu=0.2, inc=1.0)      # 6.5 kN of screw tension (`assumed`, measured in "preload_only"), friction 0.2
+# Preload: BOW-PAPER's knob torque 5.0-5.6 N.m = 4.17-5.83 kN (docs/established/BOW-PAPER.md; K 0.16-0.20 `assumed`). The
+# overlap that gives each end is checked with no cable in "preload_low" / "preload_high". The low end is the worst here.
+LOW = dict(delta=0.026, mu=0.2, inc=1.0)
+HIGH = dict(delta=0.036, mu=0.2, inc=1.0)
+TIGHT = dict(delta=0.04, mu=0.2, inc=1.0)      # 6.5 kN: above that window, kept as a sensitivity only
 HOT = [-187.65, 36.45, 16.7, 1.0, 0.15]        # second density: h 0.15 within 1 mm of the slot-edge peak
 CASES = {
     "linear_h25": dict(joint=False),           # the old cosine-bearing model on this half mesh, per kN
+    "preload_low": dict(Ts=1.0, h=0.6, **LOW),                     # the clamp alone (1 N of cable)
+    "preload_high": dict(Ts=1.0, h=0.6, **HIGH),
+    "low_shot": dict(Ts=SHOT, h=0.4, **LOW),
+    "low_2700": dict(Ts=2700.0, h=0.4, **LOW),                     # elastic, below yield: brackets the onset with 3005
+    "low_3005": dict(Ts=3005.0, h=0.4, **LOW),                     # dry fire EA 222.5, elastic
+    "low_3245": dict(Ts=3245.0, h=0.4, **LOW),                     # dry fire EA 272, elastic, two densities
+    "low_3245_fine": dict(Ts=3245.0, h=0.4, hot=HOT, **LOW),
+    "low_3481": dict(Ts=DRY, h=0.4, plastic=True, **LOW),          # dry fire EA 313, elastic-plastic
+    "high_shot": dict(Ts=SHOT, h=0.4, **HIGH),
+    "high_3005": dict(Ts=3005.0, h=0.4, **HIGH),
+    "high_3245": dict(Ts=3245.0, h=0.4, **HIGH),
+    "high_3481": dict(Ts=DRY, h=0.4, plastic=True, **HIGH),
+    # above the specified preload, sensitivity only
     "preload_only": dict(Ts=1.0, h=0.6, **TIGHT),                  # the clamp alone (1 N of cable)
     "tight_shot": dict(Ts=SHOT, **TIGHT),
     "tight_3245": dict(Ts=3245.0, h=0.4, **TIGHT),                 # dry fire EA 272, elastic, two densities
