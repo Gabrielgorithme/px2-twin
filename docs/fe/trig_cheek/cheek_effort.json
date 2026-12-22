@@ -1,0 +1,25 @@
+{
+ "labels": "simulated, assumed: roller friction 0.05, pocket without friction, loosest dowel fit",
+ "mesh_factor_0.1_off_the_wall": 1.056,
+ "mesh_factor_mouth_edge": 1.308,
+ "cases": {
+  "s_420.4_100_5": {
+   "N_st_N": 420.4,
+   "seated_vm_MPa": 178.1,
+   "vm_MPa": {
+    "trigger cheek within 1 mm of the release dowel hole, 0.1 mm off its wall": 188.0
+   },
+   "u_460": 0.409,
+   "mouth_edge_vm_MPa_not_converged": 231.9
+  }
+ },
+ "at_408N_string": {
+  "N_st_N": 285.7,
+  "seated_vm_MPa": 121.2,
+  "vm_MPa": {
+   "trigger cheek within 1 mm of the release dowel hole, 0.1 mm off its wall": 127.9
+  },
+  "u_460": 0.278,
+  "mouth_edge_vm_MPa_not_converged": 160.2
+ }
+}
