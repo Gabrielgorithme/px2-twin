@@ -113,13 +113,19 @@ export function thinColumns(X, D, kind, spanOk = null) {
 const noRaycast = () => {};
 
 // TWIN-GAB5: where each patch's x = 0 sits on the limb: root at the clamp point (s0); the grip band (beam strain from the
-// free length to the tip field) at s 182 (sT); the tip field's a = 0 at the CAD clamp mouth (tip_exit_s_mm, 212.158 on
-// px2_2026-12-12; LIMB-ROOT's original 182 if a pack has none). Past sT the limb rides the tip pose rigidly and
-// cadLimbPoint extends the CAD centreline straight, so the mouth is sT + (exit - 182) in CAD mm.
+// free length to the tip field) at s 182; the tip field's a = 0 at the CAD clamp mouth (tip_exit_s_mm, 212.158 on
+// px2_2026-12-12; LIMB-ROOT's original 182 if a pack has none). cadLimbPoint extends the CAD centreline straight past its
+// end, so both are counted from sT in CAD mm.
+// LIMB-DRAW-OFF: sT is the limb-tip frame's origin, and that sits at s 182 on the mesh sets up to px2_2026-12-14 and at the
+// clamp mouth since px2_2026-12-17 (LIMB-TWIN: TipGrip's frame, the s 212 end). Taken as 182 on both, the default build's
+// grip and tip patches stood 30 mm further out, the tip past the limb's end. The limb's own free length tells which.
+export function tipFrameS(D, lb) {
+  const free = D.free_length_mm, exit = D.tip_exit_s_mm ?? free;
+  return Math.abs(lb.Lcad - exit) < Math.abs(lb.Lcad - free) ? exit : free;
+}
 export function patchBase(D, lb, kind) {
   if (kind === "root") return lb.s0;
-  if (kind === "grip") return lb.sT;
-  return lb.sT + ((D.tip_exit_s_mm ?? D.free_length_mm) - D.free_length_mm);
+  return lb.sT + (kind === "grip" ? D.free_length_mm : D.tip_exit_s_mm ?? D.free_length_mm) - tipFrameS(D, lb);
 }
 export const patchKinds = (D) => (D?.states && Object.values(D.states).every((st) => st.grip) ? ["root", "grip", "tip"] : ["root", "tip"]);
 
@@ -408,9 +414,9 @@ export class LimbRootView {
     // the beam's element stations on the free length between the root and tip fields
     const hasGrip = patchKinds(D).includes("grip");
     const sHi = hasGrip ? D.free_length_mm : D.free_length_mm + D.tip_a_range[0];
-    for (const s of D.mesh.beam_stations_s) if (s > D.root_s_range[1] + 1e-6 && s < sHi - 1e-6) addCol(lb.s0 + s * (lb.Lcad / D.free_length_mm));
+    for (const s of D.mesh.beam_stations_s) if (s > D.root_s_range[1] + 1e-6 && s < sHi - 1e-6) addCol(lb.s0 + s * (lb.Lcad / tipFrameS(D, lb)));
     // TWIN-GAB5: the grip band's beam stations (every 2 mm, s 182 to the tip field)
-    if (hasGrip) for (const x of Object.values(D.states)[0].grip.x) addCol(lb.sT + x);
+    if (hasGrip) for (const x of Object.values(D.states)[0].grip.x) addCol(patchBase(D, lb, "grip") + x);
     const pts = this._points(anim, lb, sign, segs);
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(pts.P0), 3));

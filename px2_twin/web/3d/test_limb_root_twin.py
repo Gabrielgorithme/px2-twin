@@ -93,20 +93,29 @@ JS_STARTUP = r"""
   const { applied, bootLook, look } = await import("/web/3d/ws_v/a/va_look.js");
   const until = async (ok) => { const t0 = performance.now(); while (!ok()) { if (performance.now() - t0 > 8000) throw new Error("no: " + ok); await new Promise((r) => setTimeout(r, 20)); } };
 
-  // a straight limb with the CAD section (5 x 30 mm, R 2.5 ends), 10 mm longer than the patches at both ends
-  const RR = 2.5, HW = 12.5, S0 = 28, ST = 210, U = [Math.cos(0.26), Math.sin(0.26)], O = [-320, 60];
+  // a straight limb with the CAD section (5 x 30 mm, R 2.5 rounds) and its R 2.5 round ends 0.3 mm past the patches; the
+  // limb-tip frame ST at s 182 (the mesh sets up to 12-14) or at the clamp mouth, s 212.158 (since 12-17)
+  const RR = 2.5, HW = 12.5, S0 = 28, ST = S0 + Number(new URLSearchParams(location.search).get("tip")), END = S0 + 212.158 + 17.3, U = [Math.cos(0.26), Math.sin(0.26)], O = [-320, 60];
   const at = (s, n = 0) => [O[0] + s * U[0] - n * U[1], O[1] + s * U[1] + n * U[0]];
   const ring = [];
   for (const [z, a0] of [[HW, 0], [-HW, Math.PI]]) for (let k = 0; k <= 16; k++) { const a = a0 + (Math.PI * k) / 16; ring.push([RR * Math.cos(a), z + RR * Math.sin(a)]); }
   const P = [], st = [], off = [], I = [], m = ring.length;
-  for (let s = -40; s <= 270; s += 2) for (const [n, z] of ring) { P.push(...at(s, n), z); st.push(s); off.push(n); }
+  const S = [-30.3], D = [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 2.5]; // stations: dense in the round ends
+  for (const d of D) S.push(-30.3 + d);
+  for (let s = -27; s < END - 2.6; s += 2) S.push(s);
+  for (const d of [...D].reverse()) S.push(END - d);
+  S.push(END);
+  for (const s of S) {
+    const d = Math.min(s + 30.3, END - s), h = d >= RR ? 1 : Math.sqrt(Math.max(0, RR * RR - (RR - d) ** 2)) / RR;
+    for (const [n, z] of ring) { P.push(...at(s, n * h), z); st.push(s); off.push(n * h); }
+  }
   for (let i = 0; i + 1 < st.length / m; i++) for (let j = 0; j < m; j++) { const a = i * m + j, b = i * m + ((j + 1) % m); I.push(a, a + m, b, b, a + m, b + m); }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(P), 3));
   g.setIndex(I);
   const tip = { M: new THREE.Matrix4() };
   const lb = { sid: "limb", node: "limb#1", zc: 0, P0: Float32Array.from(P), st, off, s0: S0, sT: ST, Lcad: ST - S0, tip,
-    centreline: Array.from({ length: 106 }, (_, k) => at(2 * k)), part: { mesh: new THREE.Mesh(g) } };
+    centreline: Array.from({ length: 106 }, (_, k) => at((ST * k) / 105)), part: { mesh: new THREE.Mesh(g) } };
   const anim = Object.create(Animator.prototype);
   anim.limbs = { limb: lb };
   const bend = (R) => { // the free length on a circle of radius R, the tip riding on its end (Animator's own rule)
@@ -157,6 +166,8 @@ JS_STARTUP = r"""
   document.body.dataset.wsReady = "1";
   await until(() => applied.steps.includes("true|1"));
   res.want = want; res.colour = look.colour;
+  const { patchBase } = await import("/web/3d/fe_limb_root.js");
+  res.base = Object.fromEntries(["root", "grip", "tip"].map((k) => [k, patchBase(view.data, lb, k) - S0]));
   res.after_start = draw(400);
   overlays.setEnabled("fe_stress", false);
   res.off = draw(600);
@@ -204,11 +215,12 @@ def static_page():
         srv.server_close()
 
 
-@pytest.mark.parametrize("saved", ["effort", "fe"])
-def test_patches_follow_the_limb_through_startup(static_page, saved):
-    """LIMB-DRAW-OFF, quick: FE stress switched on while the page still starts stays on when the startup puts the saved
-    colour back, so the patches keep following the limb; switched off, they do not claim to be shown. The page's own
-    modules on a made-up limb: no app server, no FE field but the limb's own file."""
+@pytest.mark.parametrize("saved, tip", [("effort", 182.0), ("fe", 212.158)])
+def test_patches_follow_the_limb_through_startup(static_page, saved, tip):
+    """LIMB-DRAW-OFF, quick: the patches lie on the limb with the limb-tip frame at s 182 and at the clamp mouth. FE stress
+    switched on while the page still starts stays on when the startup puts the saved colour back, so the patches keep
+    following the limb; switched off, they do not claim to be shown. The page's own modules on a made-up limb: no app
+    server, no FE field but the limb's own file."""
     from browser_life import Headless
     from headless_dump import kill_profile
     from render_checks import BROWSERS, QUIET_FLAGS
@@ -221,7 +233,7 @@ def test_patches_follow_the_limb_through_startup(static_page, saved):
         c = hb.page()
         c.call("Page.enable")
         c.call("Runtime.enable")
-        c.goto(f"{static_page}?colour={saved}")
+        c.goto(f"{static_page}?colour={saved}&tip={tip}")
         c.wait("document.readyState === 'complete'", 20)
         res = json.loads(c.js(JS_STARTUP))
     finally:
@@ -237,6 +249,7 @@ def test_patches_follow_the_limb_through_startup(static_page, saved):
         if r["shown"]:  # the browser test's own limits
             d = r["dist"]
             assert d["n"] > 100 and d["p50"] <= 0.05 and d["p95"] <= 0.25 and d["max"] <= 1.0, (k, r)
+    assert res["base"] == pytest.approx({"root": 0.0, "grip": 182.0, "tip": 212.158}, abs=1e-6)  # both limb-tip frames
     assert res["landed"]["shown"] and res["on_again"]["shown"] and not res["off"]["shown"]
     assert res["after_start"]["fe"] is res["want"] and res["after_start"]["shown"] is res["want"], res
     assert (res["colour"] == "fe") is res["want"]
