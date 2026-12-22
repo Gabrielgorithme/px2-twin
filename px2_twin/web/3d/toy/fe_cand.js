@@ -7,7 +7,7 @@
 //   3. where no worker works, the same steps run here in slices of SLICE_MS, SLICE_GAP_MS apart (as does the decoding of
 //      the candidates a worker answers).
 // Until a record's candidates are there Play shows its peak as being prepared (mode.js peakMv, liveFe). All three run the
-// same code on the same data: the same candidates, bit for bit (test_toy_contact.py). No DOM, no three.js.
+// same code on the same data: the same candidates, bit for bit (test_toy_loads.py). No DOM, no three.js.
 import { mvCandidateSteps, mvCandidatesSetSteps, mvSource } from "./fe_live.js";
 
 export const WORKER_WAIT_MS = 60000; // a record takes 3 to 4 s in the worker on a quiet PC; 15 times that on a busy one
