@@ -345,12 +345,14 @@
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "TENSIONER-SLOT-NOSE",
     "TENSIONER-CORNER",
     "DRYFIRE-EA-LOAD",
     "TENSIONER-FILLET-REJUDGE",
     "TENSIONER-SLOT-CONTACT"
    ],
    "dep_reason": {
+    "TENSIONER-SLOT-NOSE": "the Tensioner's dry-fire number on its last shape",
     "TENSIONER-CORNER": "judges the reshaped corner",
     "DRYFIRE-EA-LOAD": "its loads",
     "TENSIONER-FILLET-REJUDGE": "the Tensioner rows on his current part",
@@ -483,11 +485,34 @@
    "audit": "full"
   },
   {
+   "id": "TENSIONER-SLOT-NOSE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "TENSIONER-SLOT-CONTACT"
+   ],
+   "dep_reason": {
+    "TENSIONER-SLOT-CONTACT": "its contact model and the governing spot"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Tensioner: more metal round the end of the knob slot in his CAD, so its edge no longer bends in a dry fire (u 1.07-1.17 today)",
+   "spec": "run2/specs/TENSIONER-SLOT-NOSE.md",
+   "acceptance": [
+    "His Tensioner carries the new nose, 3005 and 3245 N dry fire and the shot old and new, clearances over the knob's range, backup path noted, one simple old-against-new picture."
+   ],
+   "est_h": 2.0,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-NEXT",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
+    "TENSIONER-SLOT-NOSE",
     "BOLTGUIDE-WALLS",
     "TRIG-CHEEK-REJUDGE",
     "PLATE-ROUNDS-CAD",
@@ -497,6 +522,7 @@
     "TRIG-STOP-TRIM"
    ],
    "dep_reason": {
+    "TENSIONER-SLOT-NOSE": "the twin takes his Tensioner once, in its last shape",
     "BOLTGUIDE-WALLS": "one resync takes the guide in too; the coordinator drops this link if the guide is late or parks (lock 6: it never blocks another task)",
     "TRIG-CHEEK-REJUDGE": "it may save his CAD; one resync after the last edit",
     "PLATE-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
