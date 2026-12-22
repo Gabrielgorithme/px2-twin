@@ -1486,6 +1486,11 @@ export class FEStressView {
         if (mv) geom.setAttribute("feRow", mv.attrRow);
         else if (geom.attributes.feRow) geom.deleteAttribute("feRow");
         this.bound.set(p.node, { fieldId: sum.id, geometry: geom, moving: fd.moving });
+        // PLAY-FIRST-PULL-SMOOTH: three (r170) sends a geometry's new attributes to the card once per frame number, and a
+        // frame's shadow pass already counts as the next frame. Without a shadow pass the next frame then draws this part
+        // before its field is there and keeps it so (seen 12-22: one limb in the colour of zero). The pass sends them.
+        const R = typeof window !== "undefined" ? window.PX2V?.S?.looks?.renderer : null;
+        if (R?.shadowMap) R.shadowMap.needsUpdate = true;
       }
       if (mv && !mv.uploaded) {
         // the two textures go to the card when the field is first shown, not on the first sample with a pin load
