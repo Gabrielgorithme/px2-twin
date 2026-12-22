@@ -594,14 +594,20 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "deps": [],
+   "deps": [
+    "TRIG-CHEEK-REJUDGE"
+   ],
+   "dep_reason": {
+    "TRIG-CHEEK-REJUDGE": "its load path for the three dowel rows"
+   },
    "tests": "tests/test_line_endings.py tests/test_drift.py px2_twin/web/3d/test_toy_lever.py",
    "title": "Twin labels: the sear is 7075-T6 (not 4140), Play's hand gauge marks the lock's 120 N limit (not 150 N)",
    "spec": "run2/specs/TWIN-LABELS.md",
    "acceptance": [
-    "Live builds name the sear 7075-T6, the gauge's limit mark reads 120 N with the model's 150 N cap unchanged, KNOWN_RED loses its sear entry or the reason is written."
+    "Live builds name the sear 7075-T6, the gauge's limit mark reads 120 N with the model's 150 N cap unchanged, KNOWN_RED loses its sear entry or the reason is written.",
+    "The three release-dowel strength rows use the seated load (34 N), old values kept as reference."
    ],
-   "est_h": 0.5,
+   "est_h": 0.75,
    "mem_class": "browser",
    "test_budget_min": 20
   },
