@@ -12,6 +12,12 @@ D=$(dirname "$0"); MS="$1"; S=/c/PX2work/run2_state
     if [ "$m" -gt "$n" ]; then tr -d '\0' < $L | sed -n "$((n+1)),${m}p" \
       | grep -a -i -E "pass when run alone|memory|Traceback|error|merged into main|merged together|suite fails|merge.*fail|workers now|timeout extended|hung|Dispatching|MAIN IS RED|main is green|QUESTION_ANSWERED" \
       | cut -c1-220 | sed 's/^/LOG /'; n=$m; fi; sleep 30; done ) &
+# The tunnel to Winder's SolidWorks (README "SolidWorks on Winder"): without it the read tasks take this PC's CAD lane,
+# silently (12-22). One line after two misses in a row, again only after it came back.
+( miss=0; while true; do
+    if netstat -ano | grep -q "127.0.0.1:8793 .*LISTENING"; then miss=0; else miss=$((miss+1)); fi
+    [ "$miss" = "2" ] && echo "SW $(date +%H:%M) TUNNEL_DOWN nothing listens on 127.0.0.1:8793: reopen it (README, SolidWorks on Winder)"
+    sleep 60; done ) &
 if [ -f "$D/sw_watchdog.py" ]; then
   # The SolidWorks watchdog restarts a hard-crashed SolidWorks itself (Gabriel 12-14) and logs what it did; follow its
   # log. After SW_RESTARTED: relay the new line of run2_state/sw_restarts.md to Gabriel and message the holder task.

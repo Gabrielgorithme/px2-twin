@@ -946,6 +946,23 @@
    "audit": "full"
   },
   {
+   "id": "ACC-TAG-BASE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [],
+   "tests": "px2_twin/web/3d/ws_v/a/test_va_black.py",
+   "title": "Page test of the accuracy marks fails on main: find the merge that did it and fix the cause",
+   "spec": "run2/specs/ACC-TAG-BASE.md",
+   "acceptance": [
+    "test_accuracy_tag passes three times in a row with every assertion kept, cause and commit named."
+   ],
+   "est_h": 0.7,
+   "test_budget_min": 10,
+   "audit": "light"
+  },
+  {
    "id": "SLIDER-STOP-MATE",
    "tier": 2,
    "mode": "auto",
