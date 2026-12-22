@@ -486,6 +486,7 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
+    "TRIG-CHEEK-REJUDGE",
     "PLATE-ROUNDS-CAD",
     "TENSIONER-CORNER",
     "KNOB-M6X20-CAD",
@@ -493,6 +494,7 @@
     "TRIG-STOP-TRIM"
    ],
    "dep_reason": {
+    "TRIG-CHEEK-REJUDGE": "it may save his CAD; one resync after the last edit",
     "PLATE-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "TENSIONER-CORNER": "it saves his CAD; one resync after the last edit",
     "KNOB-M6X20-CAD": "reads the CAD that task saves",
@@ -707,6 +709,32 @@
    ],
    "est_h": 2.0,
    "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TRIG-CHEEK-REJUDGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "ALLOWABLE-7075",
+    "TRIG-STOP-TRIM",
+    "TRIG-TOL-REAL"
+   ],
+   "dep_reason": {
+    "ALLOWABLE-7075": "the strength value it judges against",
+    "TRIG-STOP-TRIM": "same trigger halves; one CAD edit at a time",
+    "TRIG-TOL-REAL": "the real latch loads"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py px2_twin/effort/test_effort.py",
+   "title": "Trigger cheek beside the release dowel (u 0.967 by a hand bound): judged with a contact model, and more material in his CAD if it is still over 0.85",
+   "spec": "run2/specs/TRIG-CHEEK-REJUDGE.md",
+   "acceptance": [
+    "One u for the cheek on the saved shape at the 600 N strength case, model and mesh stated, at 0.85 or under or the reason why not; only the intended files changed, backup path noted if his CAD was edited."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
   },
