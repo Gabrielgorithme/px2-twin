@@ -927,5 +927,10 @@
    14.083
   ],
   "n_masked_vertices": 14
+ },
+ "light_level": {
+  "governing_vm_MPa": 462.83,
+  "light_vm_MPa": 457.25,
+  "reads_low_pct": 1.21
  }
 }

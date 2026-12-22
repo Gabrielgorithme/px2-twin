@@ -26,6 +26,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from px2_twin.twin.fe_light import light_level
+
 REPO = Path(__file__).resolve().parents[2]
 FIELDS = REPO / "data" / "fe_fields"
 MESHES = REPO / "px2_twin" / "web" / "3d" / "meshes"
@@ -116,6 +118,9 @@ def materialize(rev: str, mesh_set: str, check_only: bool = False) -> dict:
         (out_dir / name).write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8", newline="\n")
         for r in sorted(set(refs)):
             (out_dir / r).write_bytes(_git("show", f"{rev}:data/fe_fields/{part_dir}/{r}", text=False))
+        if dm and not meta.get("light_level"):  # DMESH-LITE-PEAK: a field exported before the block existed
+            meta["light_level"] = light_level(out_dir, meta, base_dir=FIELDS)
+            (out_dir / name).write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8", newline="\n")
     return {"rev": rev, "mesh_set": mesh_set, "glb_sha256": glb_sha, "written": written, "problems": problems}
 
 

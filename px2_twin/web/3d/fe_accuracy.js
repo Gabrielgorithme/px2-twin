@@ -6,10 +6,18 @@
 // over the 3D view, no colour changes; a field without "accuracy" adds no element. fe_stress.js is not touched:
 // its HTML is decorated after it is written.
 
+// DMESH-LITE-PEAK: on the light (phone) level a display mesh has fewer points and can miss the peak. A field that does
+// arrives with "light_accuracy" too (px2_twin/twin/fe_light.py: how low it reads, then the field's own note); the same
+// mark shows it while that level is the one drawn. Full detail is unchanged.
+
+// the mark of a painted entry: Play's live one, else the light level's while it is drawn, else the field's own
+const entryAccuracy = (st) =>
+  st.liveAccuracy || (st.detailLevel === "lite" && st.summary?.light_accuracy) || st.summary?.accuracy || null;
+
 // the accuracy of the FE field shown on a part (fe.state[node] painted from a field), or null
 export function partAccuracy(fe, node) {
   const st = fe?.state?.[node];
-  return st && st.kind === "fe" ? st.liveAccuracy || st.summary?.accuracy || null : null; // TOY-FE: Play's live marker
+  return st && st.kind === "fe" ? entryAccuracy(st) : null; // TOY-FE: Play's live marker
 }
 
 const tip = (acc) => `${acc.level}${acc.note ? `: ${acc.note}` : ""}`;
@@ -45,12 +53,14 @@ export function syncMark(host, acc) {
 // field row of the drawer's list (its part name)
 export function decorateLegend(el, fe, entry) {
   if (!el) return;
-  const acc = entry && (entry.kind === "fe" || entry.kind === "pending") ? entry.liveAccuracy || entry.summary?.accuracy || null : null;
+  const acc = entry && (entry.kind === "fe" || entry.kind === "pending") ? entryAccuracy(entry) : null;
   const cap = el.querySelector(".fe-leg > .ef-cap") || el.querySelector(":scope > .ct");
   if (cap) syncMark(cap, acc);
   for (const li of el.querySelectorAll(".fe-leg .ef-list li[data-fe-id]")) {
     const f = fe?.byId?.[li.dataset.feId];
-    syncMark(li.querySelector(":scope > b"), f?.accuracy || null);
+    const st = fe?.state?.[f?.part];
+    const light = st?.kind === "fe" && st.id === f?.id && st.detailLevel === "lite" ? f.light_accuracy : null;
+    syncMark(li.querySelector(":scope > b"), light || f?.accuracy || null);
   }
 }
 

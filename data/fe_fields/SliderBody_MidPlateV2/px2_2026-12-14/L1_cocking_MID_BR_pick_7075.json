@@ -1292,5 +1292,12 @@
   "mesh_set": "px2_2026-12-14",
   "source": "git c3d7971e:data/fe_fields/SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075.json",
   "why": "export_all's mapping of this study onto this mesh set, kept for the builds drawn on it (TWIN-FE-PICK; LIMB-TWIN decision 15 moved the main export to p2_sized's set)"
+ },
+ "light_level": {
+  "governing_vm_MPa": 121.27,
+  "light_vm_MPa": 105.62,
+  "reads_low_pct": 12.9,
+  "moving_reads_low_pct_max": 11.87,
+  "n_positions": 387
  }
 }
