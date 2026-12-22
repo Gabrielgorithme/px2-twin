@@ -1,7 +1,7 @@
 """TRIG-INSERT: sear / trigger interpenetration measured on the CAD meshes, posed as the twin draws them.
 
 For each state (sear angle, trigger angle, in the latch sim's degrees: the twin shows -deg about -y, the sear mesh at
-reference 0.2902 deg (part map), the trigger mesh at reference 0), the meshes of the sear (Sear + SearRoller) and of
+reference -2.7905 deg (cad_contact.sear_ref_deg, from the CAD nose dowel; 0.2902 before CAD-RESYNC-NEXT), the trigger mesh at reference 0), the meshes of the sear (Sear + SearRoller) and of
 the trigger (TriggerLeft + TriggerRight + TriggerReleaseBlock) are cut at y layers across the roller's width and the
 trigger's thickness, turned about their pivots, and the deepest penetration of one section into the other is measured
 (largest distance of a vertex of one, inside the other, to the other's boundary). Geometry only, from the export.
