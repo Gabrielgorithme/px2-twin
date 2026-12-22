@@ -141,6 +141,9 @@ CASES = {
     # the same at h 0.4 (first density)
     "tight_shot_h40": dict(Ts=SHOT, delta=0.04, mu=0.2, inc=1.0, h=0.4),
     "tight_dry_h40": dict(Ts=DRY, delta=0.04, mu=0.2, inc=1.0, h=0.4, plastic=True),
+    # the deciding spot (side of the slot end) at the EA 272 true peak, elastic, two densities: h 0.4, then 0.15 in a ball there
+    "tight_3245": dict(Ts=3245.0, delta=0.04, mu=0.2, inc=1.0, h=0.4),
+    "tight_3245_fine": dict(Ts=3245.0, delta=0.04, mu=0.2, inc=1.0, h=0.4, hot=[-187.65, 36.45, 16.7, 1.0, 0.15]),
     "loose_h40": dict(Ts=DRY, mu=0.0, inc=SHOT / DRY, h=0.4, plastic=True),
     # finger-loose screw, no friction: the bound where the slot wall takes all of the cable's pull; first increment = shot
     "loose": dict(Ts=DRY, mu=0.0, inc=SHOT / DRY, plastic=True),
