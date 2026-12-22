@@ -1,6 +1,6 @@
 {
  "_labels": "geometry measured (CAD read-back outline, twin meshes); clearances simulated 2D (other parts not moved).",
- "mesh_set": "None",
+ "mesh_set": "px2_2026-12-21",
  "added_area_mm2": {
   "corner": 0.038,
   "axle": 1.536

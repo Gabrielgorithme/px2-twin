@@ -65,7 +65,7 @@ def main(ms=None):
                 d = {k: round(float(s.distance(g)), 3) for k, s in sw.items()}
                 if min(d["corner"], d["axle"]) < 3.0:
                     rows.append({"part": node, "side": "+y" if side > 0 else "-y", **d})
-    out = {"_labels": " ".join(__doc__.split("Labels: ")[1].split()), "mesh_set": str(info.get("name") or info.get("mesh_set")),
+    out = {"_labels": " ".join(__doc__.split("Labels: ")[1].split()), "mesh_set": Path(info["glb"]).parent.name,
            "added_area_mm2": {k: round(g.area, 3) for k, g in add.items()}, "distance_mm": rows}
     (Path(__file__).parent / "room.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     for r in rows:
