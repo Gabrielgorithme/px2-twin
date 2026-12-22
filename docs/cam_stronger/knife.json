@@ -59,7 +59,7 @@
   ],
   "length_sharp_inside_over_225_mm": 0.0
  },
- "s11_pad": {
+ "s13_pad": {
   "smallest_material_angle_deg": 87.3,
   "at": [
    -12.825,
@@ -72,9 +72,9 @@
    5.57,
    -0.578
   ],
-  "length_sharp_inside_over_225_mm": 9.15
+  "length_sharp_inside_over_225_mm": 8.87
  },
- "s11_lobe": {
+ "s13_lobe": {
   "smallest_material_angle_deg": 11.5,
   "at": [
    -2.851,
@@ -89,7 +89,7 @@
   ],
   "length_sharp_inside_over_225_mm": 3.19
  },
- "s11_post": {
+ "s13_post": {
   "smallest_material_angle_deg": 88.5,
   "at": [
    11.154,
@@ -104,7 +104,7 @@
   ],
   "length_sharp_inside_over_225_mm": 0.0
  },
- "s11_low_end": {
+ "s13_low_end": {
   "smallest_material_angle_deg": 74.0,
   "at": [
    9.287,
