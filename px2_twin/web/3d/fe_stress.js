@@ -491,6 +491,15 @@ export function mvSetKey(urls) {
   return `${urls.coarse}${urls.coarse2 ? `|${urls.coarse2}` : ""}|${urls.fine}|${urls.fine2 || ""}|${urls.row}`;
 }
 
+// PLAY-CONTACT-FREEZE: the peak u a legend shows for an entry: the live one, else the field's governing one; while Play
+// is still preparing a moving field's live peak, words and no number.
+export const PEAK_PENDING = "being prepared";
+export function shownPeak(entry) {
+  if (entry?.scaleInfo?.peak_pending) return { u: null, text: PEAK_PENDING };
+  const u = typeof entry?.uLive === "number" ? entry.uLive : entry?.summary?.governing_peak?.twin_u;
+  return { u, text: fmtU(u) };
+}
+
 export class FEStressView {
   constructor({ onReady = () => {} } = {}) {
     this.onReady = onReady;
@@ -677,6 +686,7 @@ export class FEStressView {
     if (lf && lf.field === sum) return typeof uB === "number" ? uB * lf.scale * dispF : null;
     const sc = this.scaleFor(sum, i);
     if ((sc.no_data === true || sc.status === "no_data")) return null; // TWIN-FE-TIME: no valid value at this sample
+    if (sc.peak_pending) return null; // PLAY-CONTACT-FREEZE: not known yet
     const multi = sum.scaling?.mode === "superposition" || sum.scaling?.mode === "moving";
     if (multi && this.scaleMode === "live" && typeof sc.u_peak_live === "number") return sc.u_peak_live;
     const k = typeof sc.scale === "number" && Number.isFinite(sc.scale) ? sc.scale : 1.0;
@@ -1027,11 +1037,7 @@ export class FEStressView {
           this._attachBasis(summary, rec, dm.urls.basis, nVerts, lvl);
           // GPU-MOVE: the baked field shows at once; the moving lines (lite 10.6 MB, full 42.3 MB) attach when they
           // arrive, and the next paint draws the loaded samples in mode 3.
-          this._movingRec(summary, lvl, nVerts).then((mv) => {
-            if (!mv) return;
-            rec.moving = mv;
-            if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
-          });
+          this._attachMoving(summary, rec, lvl, nVerts);
           if (lvl === this.detailLevel()) this.data.set(summary.id, rec);
           if (priority || this._state[summary.part]?.summary?.id === summary.id) this.onReady();
           return rec;
@@ -1076,6 +1082,20 @@ export class FEStressView {
       });
     this._pending.set(summary.id, pr);
     return pr;
+  }
+
+  // PLAY-CONTACT-FREEZE: going from full to lite detail (Play's automatic lite on a slow PC does), the browser answers some
+  // of the Range requests short from its cached full file (measured 12-22: 19561 of 59364 bytes, whole when asked
+  // again); such a field kept its reference picture for good. Asked again as _retryLater does, up to 6 times.
+  _attachMoving(summary, rec, lvl, nVerts, tries = 0) {
+    this._movingRec(summary, lvl, nVerts).then((mv) => {
+      if (mv) {
+        rec.moving = mv;
+        if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+      } else if (tries < 6 && summary?.scaling?.mode === "moving" && summary.moving_urls) {
+        setTimeout(() => this._attachMoving(summary, rec, lvl, nVerts, tries + 1), 1500 * (tries + 1));
+      }
+    });
   }
 
   // GPU-MOVE: a moving field's three files at this level (lite: the prefixes, by Range), built once per file set
@@ -1403,7 +1423,7 @@ export class FEStressView {
       if (wm && wk === 0) { // no load anywhere in the cycle: neutral (its non-FE colour), not a fake 0
         this._restorePart(p);
         if (this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
-        this._state[p.node] = { kind: "refused", summary: sum, usingDmesh: false, reason: "Weak point: no load on this part in the shown cycle (neutral)" };
+        this._state[p.node] = { kind: "refused", summary: sum, usingDmesh: false, reason: sc.peak_pending ? "Weak point: this part's peak is being prepared (neutral)" : "Weak point: no load on this part in the shown cycle (neutral)" };
         continue;
       }
       U.uFeOver.value.set(this.colourMode === "weak" ? WEAK_TOP : FE_OVER_LIMIT);
@@ -1439,7 +1459,8 @@ export class FEStressView {
       }
 
       const uBaked = fd.meta.governing_peak?.twin_u ?? null;
-      const uLive = pins || bs ? (typeof sc.u_peak_live === "number" ? sc.u_peak_live : null)
+      const uLive = sc.peak_pending ? null // PLAY-CONTACT-FREEZE: no number yet, never the reference one
+        : pins || bs ? (typeof sc.u_peak_live === "number" ? sc.u_peak_live : null)
         : sup ? uBaked
         : typeof uBaked === "number" ? Number((uBaked * scale).toFixed(4)) : null;
       const scInfo = sup && !bs && this.scaleMode === "live" && sc.status !== "no_load" && sc.status !== "not_scalable"
@@ -1532,7 +1553,7 @@ export class FEStressView {
     const loadTxt = refN != null
       ? `baked ${Number(refN).toFixed(1)} N · live ${liveN != null ? `${Number(liveN).toFixed(1)} N` : "—"}`
       : esc(sum.load_applied || "reference load");
-    const peakU = typeof entry.uLive === "number" ? entry.uLive : sum.governing_peak?.twin_u;
+    const { u: peakU, text: peakTxt } = shownPeak(entry);
     const isRefused = entry?.kind === "refused";
     const statusCls = sc.status === "past_yield" ? "fail" : sc.status === "ratio_drift" || sc.status === "approximate" || sc.status === "not_scalable" || sc.status === "interpolated" || sum.stale || isRefused ? "warn" : "ok";
     const statusTxt = sum.stale ? `STALE (${entry.reason || "glb_sha256 mismatch"})` : isRefused ? entry.reason : (sc.reason || sc.status || "exact") + (sc.status === "not_scalable" ? FIXED_LOAD_NOTE : "");
@@ -1543,7 +1564,7 @@ export class FEStressView {
       `<div><b>Load:</b> ${loadTxt}</div>` +
       `<div><b>Scaling:</b> <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span></div>` +
       (entry?.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
-      `<div><b>Governing peak u:</b> <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b>${ncCount ? ` · <span class="fe-nc-note" title="${esc((sum.not_converged || []).map((x) => x.where).filter(Boolean).join("; "))}">${NC_HATCH_NOTE}, not in the peak (${ncCount} region(s): ${esc((sum.not_converged || []).map((x) => x.beam_region || "").filter(Boolean).join(", ") || "singular spots")})</span>` : ""}</div>` +
+      `<div><b>Governing peak u:</b> <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${peakTxt}</b>${ncCount ? ` · <span class="fe-nc-note" title="${esc((sum.not_converged || []).map((x) => x.where).filter(Boolean).join("; "))}">${NC_HATCH_NOTE}, not in the peak (${ncCount} region(s): ${esc((sum.not_converged || []).map((x) => x.beam_region || "").filter(Boolean).join(", ") || "singular spots")})</span>` : ""}</div>` +
       `</div>`;
   }
 
@@ -1557,7 +1578,7 @@ export class FEStressView {
     const entry = this.activeEntry(sampleIdx, payload);
     const sum = entry?.summary;
     const sc = entry?.scaleInfo || {};
-    const peakU = typeof entry?.uLive === "number" ? entry.uLive : sum?.governing_peak?.twin_u;
+    const { u: peakU, text: peakTxt } = shownPeak(entry);
     const isRefused = entry?.kind === "refused";
     const statusCls = sum?.stale || isRefused || sc.status === "ratio_drift" || sc.status === "approximate" || sc.status === "not_scalable" || sc.status === "interpolated" ? "warn" : sc.status === "past_yield" ? "fail" : "ok";
     const statusTxt = sum?.stale ? "STALE (glb_sha256 mismatch)" : isRefused ? entry.reason : (sc.reason || "at reference load") + (sc.status === "not_scalable" ? FIXED_LOAD_NOTE : "");
@@ -1577,7 +1598,7 @@ export class FEStressView {
       `<span class="muted">others: effort colour</span></div>` +
       (Object.values(this._state || {}).some((s) => s?.scaleInfo?.interpolated) ? `<div class="cx"><span class="badge warn fe-interp">interpolated (latching): no sim load at this sample, display fill</span></div>` : "") +
       this._heldLine() +
-      (sum ? `<div class="cmax fe-cmax">peak u <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b> · ${esc(sum.load_case)} · allow ${allow}<br>${loads} · <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span>${entry?.moving ? `<br><span class="muted fe-mv-note">${esc(FE_MV_NOTE)}</span>` : ""}</div>` : `<div class="cmax">no FE field</div>`) +
+      (sum ? `<div class="cmax fe-cmax">peak u <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${peakTxt}</b> · ${esc(sum.load_case)} · allow ${allow}<br>${loads} · <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span>${entry?.moving ? `<br><span class="muted fe-mv-note">${esc(FE_MV_NOTE)}</span>` : ""}</div>` : `<div class="cmax">no FE field</div>`) +
       (this._feDebug() ? this._controlsHtml() : "");
   }
 
@@ -1593,8 +1614,9 @@ export class FEStressView {
     const list = (this.catalog?.fields || []).map((f) => {
       const st = this.state[f.part];
       const uVal = st?.kind === "fe" ? st.uLive : f.governing_peak?.twin_u;
+      const pend = st?.kind === "fe" && st.scaleInfo?.peak_pending;
       return `<li data-fe-id="${esc(f.id)}" data-stale="${f.stale ? "1" : "0"}">` +
-        `<b>${esc(f.part)}</b> · <span class="mono">${esc(f.load_case)}</span> · peak u <span class="v">${fmtU(uVal)}</span>` +
+        `<b>${esc(f.part)}</b> · <span class="mono">${esc(f.load_case)}</span> · peak u <span class="v">${pend ? PEAK_PENDING : fmtU(uVal)}</span>` +
         `${f.stale ? ' <span class="badge warn">stale</span>' : ""}</li>`;
     }).join("");
     return `<div class="fe-leg">` +
@@ -1645,7 +1667,7 @@ export class FEStressView {
     return `<div class="fe-panel">` +
       `<div><b>Case:</b> <span class="mono">${esc(sum.load_case)}</span> <span class="prov prov-simulated">${esc(sum.label || "simulated")}</span></div>` +
       `<div><b>Allowable:</b> ${Number(sum.allowable_MPa).toFixed(0)} MPa (${esc(sum.allowable_name || "")})${sum.display_note ? ` <span class="muted fe-disp" title="${esc(sum.display_note)}">· colour: display only, strain / ${sum.display_allowable_pct} %</span>` : ""}</div>` + // TWIN-GAB4
-      `<div><b>Baked peak:</b> ${sum.governing_peak?.twin_vm_MPa ?? "—"} MPa (u ${fmtU(sum.governing_peak?.twin_u)}) · <b>Live:</b> ${vmLive} (u ${fmtU(st.uLive)})</div>` +
+      `<div><b>Baked peak:</b> ${sum.governing_peak?.twin_vm_MPa ?? "—"} MPa (u ${fmtU(sum.governing_peak?.twin_u)}) · <b>Live:</b> ${vmLive} (u ${sc.peak_pending ? PEAK_PENDING : fmtU(st.uLive)})</div>` +
       `<div><b>Scaling:</b> ${esc(sc.reason || st.reason || "—")}</div>` +
       this._weakLine(st, sum) +
       (st.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +

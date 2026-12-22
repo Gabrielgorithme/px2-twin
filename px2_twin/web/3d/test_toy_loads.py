@@ -12,7 +12,9 @@ holds (toy/loads.js). Model against model, every reference computed here (no num
    after it: the part colours, the Effort legend list, the part tree tags and the part panel follow the live block,
    in mode now and peak since reset; no-model and no-value greys as the timeline's; the loads fed in each regime are
    the ones loads.js PLAY_LOADS states (none of a model that does not produce it; stand-ins marked ≈); the page's
-   live rows equal px2_twin.effort.row_value on the loads the page holds.
+   live rows equal px2_twin.effort.row_value on the loads the page holds;
+4. the first carriage-string contact never does the plate peaks' seconds of work on the page's main thread, with their
+   worker late or failing (PLAY-CONTACT-FREEZE).
 """
 
 from __future__ import annotations
@@ -34,7 +36,9 @@ TOY = V3D / "toy"
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(V3D / "checks"))
 from browser_life import Headless  # noqa: E402
+from browser_flags import gpu_flags  # noqa: E402
 from headless_dump import wait_build  # noqa: E402
+from play_contact_probe import worker_js  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
@@ -380,3 +384,139 @@ def test_toy_loads(twin_server):
     # the panel of the selected midarm part: rows with a value while held, none in free flight
     assert any(v is not None for v in P["half_draw_held"]["panel"].values()), P["half_draw_held"]["panel"]
     assert all(v is None for v in P["lever_free_flight"]["panel"].values()), P["lever_free_flight"]["panel"]
+
+
+# ---------------------------------------------------------------------------------------------- the first contact
+# PLAY-CONTACT-FREEZE (Gabriel 12-21, "In play mode first contact between carriage and string results in a freeze"): the
+# live peaks of the moving plate fields need candidate vertices, seconds of work. With the worker that prepares them held
+# back, and with one that never works, the pull through the contact must not do that work on the page's main thread, the
+# peak says it is being prepared (no number, not the reference field's), and the candidates and peaks that arrive are the
+# synchronous build's to the bit.
+FE_PAGE = PAGE + "&fe=1"
+CONTACT_FRAME_MS = 100.0  # the display rule (spec): the longest frame at the first contact
+PULL_FRAMES = 24
+CONTACT_JS = r"""window.__pc = (() => {
+  const V = PX2V, t = V.toy, fe = V.S.feStress;
+  const fields = () => fe.catalog.fields.filter((f) => f.scaling?.mode === 'moving');
+  const loaded = () => fields().length > 0 && fields().every((f) => fe.shownData(f)?.moving?.tex);
+  const read = () => fields().map((f) => {
+    const e = fe.live?.scales.fields[f.id]?.samples?.[0], st = fe.state[f.part];
+    return { id: f.id, pins: e?.pins?.length || 0, u: e?.u_peak_live ?? null, pending: !!e?.peak_pending, reason: e?.reason ?? null, built: !!fe.shownData(f)?.moving?._cand,
+      state: st?.summary?.id === f.id ? { kind: st.kind, mode: st.feMode, uLive: st.uLive ?? null } : null,
+      legend: document.querySelector(`#effort-legend li[data-fe-id="${f.id}"] .v`)?.textContent ?? null };
+  });
+  // the candidates and the peak of every record against a synchronous build on the same data, made here
+  const compare = async () => {
+    const F = await import('/web/3d/toy/fe_live.js'), M = await import('/web/3d/fe_moving_math.js');
+    const refs = new Map(), out = [];
+    for (const f of fields()) {
+      const fd = fe.shownData(f), mv = fd.moving, e = fe.live.scales.fields[f.id].samples[0];
+      if (!refs.has(mv)) { const c = { ...mv, _cand: null }; F.mvCandidates(c, fd.flags, f.scaling, M.mvLines, M.mvU); refs.set(mv, c); }
+      const ref = refs.get(mv);
+      const bits = (c) => c.lines.map((L) => [L.v, [...L.c], L.chunks.map((k) => [k.j0, [...k.f]])]);
+      out.push({ id: f.id, n: ref._cand.n, same: mv._cand.n === ref._cand.n && mv._cand.probes === ref._cand.probes && JSON.stringify(bits(mv._cand)) === JSON.stringify(bits(ref._cand)),
+        u: e.u_peak_live, uRef: e.pins?.length ? F.pyRound(F.mvPeak(ref, fd.flags, f.scaling, e.pins, M.mvLines, M.mvU), 4) : null });
+    }
+    return out;
+  };
+  return { loaded, read, compare };
+})(), true"""
+
+
+def _script_ms(c) -> float:
+    """The CPU time the main thread of the page has used so far, in ms."""
+    ms = {m["name"]: m["value"] for m in c.call("Performance.getMetrics")["metrics"]}
+    return 1e3 * ms["ThreadTime"]
+
+
+def _first_contact(c, base: str, worker: str) -> dict:
+    """A fresh Play page with the candidate worker held back or broken, pulled through the first contact."""
+    c.call("Page.enable")
+    c.call("Runtime.enable")
+    c.call("Performance.setTimeDomain", timeDomain="threadTicks")
+    c.call("Performance.enable")
+    c.keep_visible()
+    c.call("Page.addScriptToEvaluateOnNewDocument", source=worker_js(worker))
+    c.goto(f"{base}{FE_PAGE}")
+    c.wait(READY, 600)
+    c.js("PX2V.toy.pause(true); PX2V.toy.queueDraw(true); document.body.classList.add('open-left', 'open-right')")
+    c.js(CONTACT_JS)
+    c.js("PX2V.toy.reset('rest')")
+    for _ in range(1200):  # the fields land asynchronously, a frame asks for what it shows
+        c.js("PX2V.toy.frame(0.05)")
+        if c.js("__pc.loaded()"):
+            break
+        time.sleep(0.25)
+    assert c.js("__pc.loaded()"), "the moving fields did not load"
+    if worker == "hold":  # however long the pull takes on a busy PC, the held worker is not given up during it
+        c.js("PX2V.toy.cand && (PX2V.toy.cand.waitMs = 1e9)")
+    c.js("PX2V.toy.grab('lever')")
+    # Play's frame, timed twice: its length by the clock and the script's CPU time around the call. The first also counts
+    # other programs' turns on a busy PC, the second also the page's other tasks (a field landing): the frame's own work is
+    # below both, so the smaller one is compared
+    out: dict = {"frames": [], "wall": [], "cpu": [], "contact_deg": None}
+    for k in range(1, PULL_FRAMES + 1):  # 0 to 45 deg
+        t0 = _script_ms(c)
+        wall = c.js(f"(() => {{ const t0 = performance.now(); PX2V.toy.frame(1/20, {45.0 * k / PULL_FRAMES}); return performance.now() - t0; }})()")
+        cpu = _script_ms(c) - t0
+        out["wall"].append(wall)
+        out["cpu"].append(cpu)
+        out["frames"].append(min(wall, cpu))
+        if out["contact_deg"] is None and c.js("PX2V.toy.state().parts.latch.holder") == "hooks":
+            out["contact_deg"] = c.js("PX2V.toy.state().parts.lever.x")
+    c.js("for (let j = 0; j < 12; j++) PX2V.toy.frame(1/60, 45)")  # past a read-out tick: the legend is written
+    out["at_contact"] = c.js("__pc.read()")
+    return out
+
+
+def _until_built(c, timeout: float) -> list:
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        c.js("PX2V.toy.frame(1/60, 45)")
+        if c.js("__pc.read().every((r) => r.built)"):
+            break
+        time.sleep(0.5)
+    c.js("for (let j = 0; j < 12; j++) PX2V.toy.frame(1/60, 45)")
+    return c.js("__pc.read()")
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+@pytest.mark.parametrize("worker", ["hold", "error"])
+def test_first_contact_does_not_freeze(twin_server, worker):
+    base = twin_server
+    for part in ("cocking", "lever", "latch", "bolt_rail", "trigger", "trigger_loads"):
+        _get(base, f"/api/twin/toy_pack?build={BUILD}&part={part}")
+    hb = Headless(BROWSER, 1200, 800, gpu_flags("--no-proxy-server"), QUIET_FLAGS, tag="px2toycf_")
+    try:
+        c = hb.page()
+        r = _first_contact(c, base, worker)
+        if worker == "hold":
+            c.js("window.__workerGo()")
+        r["after"] = _until_built(c, 240)
+        r["compare"] = c.js("__pc.compare()")
+        r["by"] = c.js("PX2V.toy.feCand ? PX2V.toy.feCand() : null")
+        r["workers"] = c.js("window.__workers")
+    finally:
+        hb.close()
+    out = REPO / "audit_out" / f"toy_contact_{worker}.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(r, indent=1), encoding="utf-8", newline="\n")
+    assert r["contact_deg"] is not None and 25 < r["contact_deg"] < 45, r["contact_deg"]
+    assert max(r["frames"]) < CONTACT_FRAME_MS, sorted(r["frames"])[-5:]
+    live = [x for x in r["at_contact"] if x["pins"]]
+    assert len({x["id"] for x in live}) >= 2, r["at_contact"]
+    if worker == "hold":  # nothing prepared yet: said so, with no number (with "error" the slices may have finished one)
+        assert all(not x["built"] for x in r["at_contact"]), r["at_contact"]
+    for x in live:
+        if not x["built"]:
+            assert x["pending"] and x["u"] is None and "being prepared" in x["reason"], x
+            assert x["state"] is None or (x["state"]["uLive"] is None and x["state"]["mode"] == 3 and x["legend"] == "being prepared"), x
+    # it appears when ready (the lever still held where it was), the same as the synchronous build
+    for x in r["after"]:
+        assert x["built"] and not x["pending"] and (not x["pins"] or isinstance(x["u"], float)), x
+        assert x["state"] is None or x["legend"] == f"{x['state']['uLive']:.2f}", x
+    assert r["compare"] and all(x["same"] and x["n"] > 100 and (x["uRef"] is None or x["u"] == x["uRef"]) for x in r["compare"]), r["compare"]
+    if worker == "hold":
+        assert r["by"]["worker"] >= 2 and r["by"]["slices"] == 0, r["by"]
+    else:
+        assert r["workers"]["made"] == 2 and r["by"]["worker"] == 0 and r["by"]["slices"] >= 2, (r["workers"], r["by"])

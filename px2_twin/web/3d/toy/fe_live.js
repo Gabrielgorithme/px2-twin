@@ -183,6 +183,12 @@ export function movingEntryFromPins(pins, uPeak, validUMax, refVal, uRef) {
     reason: past ? "linear extrapolation past yield" : "moving load: pins at the live positions" };
 }
 
+// PLAY-CONTACT-FREEZE: the entry of a moving field whose pins are live but whose peak cannot be given yet: no number (the
+// page shows "being prepared", fe_stress.js), never the reference field's. drawn: the page holds the field's moving lines,
+// so the colours are already the live ones.
+export const peakPending = (e, drawn) => ({ ...e, peak_pending: true,
+  reason: drawn ? `${e.reason}; the peak is being prepared` : "moving load: the field's moving data has not loaded yet, the colours are its reference picture until then; the peak is being prepared" });
+
 const FREE_HOLDERS = ["brace", "free"];
 export function movingNoPin(entry, sample) {
   if ((entry.pins && entry.pins.length) || !sample) return entry;
@@ -449,22 +455,38 @@ export function supPeak(basis, flags, weights) {
 // Play's first-contact freeze (Gabriel 12-21, "the very first time the carriage hits the string, the whole twin freezes
 // for 10 sec"): this build takes about 5 s per record on the main thread. mvCandidateVerts is the same work on the
 // record's plain data (mvSource), so toy/fe_cand_worker.js runs it off the main thread while Play is up and
-// mvCandidatesSet stores its answer: the same vertices, decoded by the same mvLines, as the synchronous path below.
+// mvCandidatesSetSteps stores its answer: the same vertices, decoded by the same mvLines, as the synchronous path below.
+// PLAY-CONTACT-FREEZE: Play never takes the synchronous path (toy/fe_cand.js: the worker, else mvCandidateSteps in slices
+// of a few ms); it stays for the checks. The vertices do not depend on `chunk`: each probe sees them in rising order.
 export const mvSource = (mv) => ({
   meta: mv.meta, cBuf: mv.tex.coarse.tex.image.data.buffer, fBuf: mv.tex.fine.tex.image.data.buffer, row: mv.attrRow.array,
   outline: mv.lines.map((L) => L.v),
 });
-export function mvCandidatesSet(mv, verts, nProbes, mvLines) {
-  const src = mvSource(mv);
-  mv._cand = { lines: mvLines(src.meta, src.cBuf, src.fBuf, src.row, verts), n: verts.length, probes: nProbes };
+// decoded `chunk` vertices at a time (a generator: about 80 ms in one go on a busy PC); stored when all are there
+export function* mvCandidatesSetSteps(mv, verts, nProbes, mvLines, chunk = 64) {
+  const src = mvSource(mv), lines = [];
+  for (let a = 0; a < verts.length; a += chunk) {
+    for (const L of mvLines(src.meta, src.cBuf, src.fBuf, src.row, verts.slice(a, a + chunk))) lines.push(L);
+    yield;
+  }
+  mv._cand = { lines, n: verts.length, probes: nProbes };
   return mv._cand;
 }
+const runSteps = (steps) => {
+  let r;
+  do r = steps.next(); while (!r.done);
+  return r.value;
+};
 export function mvCandidates(mv, flags, scaling, mvLines, mvU, opts) {
   if (mv._cand) return mv._cand;
   const { verts, probes } = mvCandidateVerts(mvSource(mv), flags, scaling, mvLines, mvU, opts);
-  return mvCandidatesSet(mv, verts, probes, mvLines);
+  return runSteps(mvCandidatesSetSteps(mv, verts, probes, mvLines));
 }
-export function mvCandidateVerts({ meta, cBuf, fBuf, row, outline }, flags, scaling, mvLines, mvU, { stride = 2, top = 24, chunk = 2048 } = {}) {
+export function mvCandidateVerts(src, flags, scaling, mvLines, mvU, opts) {
+  return runSteps(mvCandidateSteps(src, flags, scaling, mvLines, mvU, opts));
+}
+// the same work as a generator: it stops after each chunk's decode and after each probe on a chunk
+export function* mvCandidateSteps({ meta, cBuf, fBuf, row, outline }, flags, scaling, mvLines, mvU, { stride = 2, top = 24, chunk = 2048 } = {}) {
   const n = meta.n_vertices, last = meta.n_fine - 1;
   const probes = [];
   for (const ld of scaling.loads || []) {
@@ -478,8 +500,9 @@ export function mvCandidateVerts({ meta, cBuf, fBuf, row, outline }, flags, scal
     for (let v = a; v < Math.min(n, a + chunk); v++) if (!flags || flags[v] !== 1) verts.push(v);
     if (!verts.length) continue;
     const lines = mvLines(meta, cBuf, fBuf, row, verts);
-    probes.forEach((pins, k) => {
-      const u = mvU(meta, lines, pins, 1.0), b = best[k];
+    yield;
+    for (let k = 0; k < probes.length; k++) {
+      const u = mvU(meta, lines, probes[k], 1.0), b = best[k];
       for (let i = 0; i < u.length; i++) {
         if (b.length === top && u[i] <= b[top - 1][0]) continue;
         let j = b.length < top ? b.length : top - 1;
@@ -487,7 +510,8 @@ export function mvCandidateVerts({ meta, cBuf, fBuf, row, outline }, flags, scal
         while (j > 0 && b[j - 1][0] < u[i]) { b[j] = b[j - 1]; j--; }
         b[j] = [u[i], verts[i]];
       }
-    });
+      yield;
+    }
   }
   const set = new Set(outline.filter((v) => !flags || flags[v] !== 1));
   for (const b of best) for (const [, v] of b) set.add(v);
