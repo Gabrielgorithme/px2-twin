@@ -60,8 +60,7 @@ conservative one).
   4.17-5.83 kN tightening band; a loose CableKnob head in a dry fire 0.40 (BOW-PAPER: the head must stay seated).
 - **Sear rows, owned by SEAR-CAD** (sear, cheeks, trigger halves): R9a nut-sear at 1.3 mrad (u 0.961 at 600 N),
   trigger cheek shear-out (0.884 at 600 N), worst-build creep 3.795 deg vs 4.0 (0.949), R8 / D12 trigger-pull rows, S12.
-- **Not the build setting:** CableKnob position (c) rows (Tensioner wing F3 u 1.09 / root F4 u 1.01 fatigue at 190 gr, H2, H3,
-  hand force S5 0.925, dry-fire D1 at C EA 270); EA 270 / 300 dry-fire cases (the build's strings are EA 222.5: today's
+- **Not the build setting:** CableKnob position (c), hand force S5 0.925; EA 270 / 300 dry-fire cases (the build's strings are EA 222.5: today's
   dry fire peaks at u 0.69 on the cam, simulated).
 - **Superseded:** OutPlateV2 in 6061 (S17, u 1.007; the plate is 7075, PLATE-FIX u 0.775); the 154 gr rows of
   e37_switch (kept as a regression record); PlateSlider CAR-W rear-stop FE (u 1.028 at E40, replaced by PLATE-FIX's r0.75).
@@ -75,17 +74,32 @@ conservative one).
 | cam | H1 boss root R0.5, fatigue | 0.895 (334.3 x 0.9606) | FE-1212 trial 13; CAM-H1-OVAL (queued) studies this boss |
 | cam | floor/lobe R0.5 round, fatigue | 0.892 | FE-1212 trial 13 |
 | PlateSliderV3_M | window corner r0.75, fatigue | 0.896 at E37 x0.925 (e37 S16); 0.81 at today's twin hook load 371.7 N | PLATE-FIX, twin 12-20 |
+| Tensioner (12-22 part, knob (b)) | rear corner, dry fire at EA 313, 3481 N, yield 460 MPa | 0.865 (398 MPa, simulated, converged); 0.747 at the build's EA 222.5 | `docs/tens_resolve/corner/results.json` |
 | NutV2 (frozen, bought) | riser fillet fatigue at 517 N | 0.876-0.892 | TWIN-4, TRIG-NUT |
 | lever / hand | hand force at (b), 120 N | 0.887 | e37_switch S4 |
 | Sear lug / BackerBar7075 / StopBlock98A | lug FE 0.82, backer 0.84 (hand), block strain 0.87 | < 0.90 | SEAR-CAD Part C (SEAR-MARGIN) |
 
 ## Stale rows (never shown as current)
 
-- **Tensioner**: its FE rows (TENS-ROOT2 / FE-BOW) were solved on `docs/fe/inputs/Tensioner.step` (15 747 mm3); his
-  CAD today is 19 773 mm3 (CAD-RESYNC-1219 re-export, the T6 wing). At (b) they read u 0.79 / 0.78 on the old shape.
-  **Stale, not re-derived**: below the line on the old shape, and re-solving it is an FE task (idea in the handoff).
 - **OutPlateV2 / MidPlate2** after SEAR-CAD's pin D move: FE-PLATES-1219 re-solves them (queued); their old rows are
   under 0.80.
+
+## Tensioner rows re-solved (TENSIONER-FIELD, 12-22)
+
+Old rows: solved on superseded shapes (TENS-ROOT2 / FE-BOW), mostly with the knob at (c) or the 154 gr shot. They are
+replaced, not to be quoted. New rows: his part of 12-22 (rear corner R3, lower edge R1.5), knob (b), limb E 37,
+simulated, `docs/tens_resolve/corner/results.json`. Yield 460 MPa, fatigue 338 MPa (assumed, ledger #24).
+
+| check | old u | new u: rear corner | new u: wing |
+|---|---|---|---|
+| fatigue, 190 gr shot, 1349 N, on 338 MPa | knob (b): 0.79 / 0.78; knob (c): wing F3 1.09, root F4 1.01 | **0.456** (154 MPa) | 0.441 |
+| dry fire, EA 222.5 (the build's strings), 3005 N, on 460 MPa | none at this load | **0.747** (343 MPa) | 0.722 |
+| dry fire, EA 272, 3245 N, on 460 MPa | D1, knob (c), EA 270: 1.05 | **0.806** (371 MPa) | 0.780 |
+| dry fire, EA 313, 3481 N, on 460 MPa | none at this load | **0.865** (398 MPa) | 0.836 |
+
+e37_switch H1-H3 (154 gr shot against yield, knob (c)) have no new row: the 190 gr fatigue row governs the shot. The old
+rows used other loads and allowables, so old against new is not the gain of the new shape alone. The wing numbers leave
+out the 4.5 mm around the knob, which TENSIONER-SLOT-CONTACT judges.
 
 ## CAD folder
 
