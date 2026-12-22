@@ -1310,6 +1310,28 @@
    "audit": "full"
   },
   {
+   "id": "MAINRED-MIDPLATE-EXPORT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 45,
+   "deps": [
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "it re-maps the same field files onto the new meshes"
+   },
+   "tests": "tests/test_line_endings.py tests/test_fe_move.py",
+   "title": "Main red: re-export the mid-plate's moving stress file after the 7075 limit went from 455 to 460 MPa",
+   "spec": "run2/specs/MAINRED-MIDPLATE-EXPORT.md",
+   "acceptance": [
+    "tests/test_fe_move.py passes whole, no assertion changed; drawn stress within the exporter's tolerance of the old file."
+   ],
+   "est_h": 0.7,
+   "test_budget_min": 15,
+   "audit": "quick"
+  },
+  {
    "id": "SEAR-ROUNDS-CAD",
    "tier": 2,
    "mode": "auto",
