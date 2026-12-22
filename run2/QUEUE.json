@@ -119,7 +119,7 @@
   "merge_frees_worker": true,
   "merge_skip_rerun_targeted": true,
   "merge_skip_same_base_targeted": true,
-  "workers_live": 3,
+  "workers_live": 4,
   "sw_mcp_env": {
    "MCP_TIMEOUT": "120000"
   },
