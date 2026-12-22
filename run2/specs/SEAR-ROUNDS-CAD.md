@@ -5,6 +5,7 @@ SEAR-STOP-RESOLVE: when the sear hits its stop (408 N, stiffest block) the nose-
 
 ## Inputs to use, not re-derive
 - `docs/handoffs/SEAR-STOP-RESOLVE.md`, its model and `room.json` (axle-lug room reads 0.0 mm with the other parts held at the latch: not a clearance over the swing).
+- PULL-CHECK-ALIGN (audit, 12-22): `CAD_BENCH_REST_DEG = -0.80` in `px2_twin/sims/latch_contact/sim.py` is a fixed label. If the drawn trigger rest or the rest bush moved, set it from the CAD read-back (better: read it from the latch spec) and judge the pull minimum again at 331 N, mu 0.05, r 38 mm: about 0.3 N per 0.1 deg.
 
 ## Lock lines
 `run2/DESIGN_LOCK.md` "A short margin is fixed with geometry first"; ledger #8, #19, #23, #24, #33; `run2/lock/3_trigger.md`; `run2/lock/6_solidworks.md`.
