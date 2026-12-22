@@ -679,14 +679,16 @@ export class LimbRootView {
       `Colour |strain| / 0.78 % (display only).</div>`;
   }
 
+  // LIMB-DRAW-OFF: `shown` and `visible` say what is on the screen. With the FE colours (or the mesh view) off the patches
+  // (or lines) are hidden and no longer follow the limb: their positions are then those of the last sample shown.
   state() {
-    const limbs = {};
+    const limbs = {}, on = this.group.visible, meshOn = this.meshGroup.visible;
     for (const r of this.rigs.values()) {
       const P = {};
       for (const [k, p] of Object.entries(r.patches)) {
         const a = p.positions();
         const at = (i) => (i == null ? null : [a[3 * i], a[3 * i + 1], a[3 * i + 2]].map((v) => Number(v.toFixed(3))));
-        P[k] = { visible: p.visible, n_vertices: p.st.length, drawn: p.drawn ? { state: p.drawn.state, max_pct: p.drawn.max_pct, min_pct: p.drawn.min_pct, at_max: at(p.drawn.iMax), at_min: at(p.drawn.iMin), st_max: p.st[p.drawn.iMax] - patchBase(this.data, r.lb, k), st_min: p.st[p.drawn.iMin] - patchBase(this.data, r.lb, k) } : null,
+        P[k] = { visible: on && p.visible, n_vertices: p.st.length, drawn: p.drawn ? { state: p.drawn.state, max_pct: p.drawn.max_pct, min_pct: p.drawn.min_pct, at_max: at(p.drawn.iMax), at_min: at(p.drawn.iMin), st_max: p.st[p.drawn.iMax] - patchBase(this.data, r.lb, k), st_min: p.st[p.drawn.iMin] - patchBase(this.data, r.lb, k) } : null,
           x0_station: patchBase(this.data, r.lb, k), x_range: [p.X[0], p.X[p.X.length - 1]] };
       }
       const cur = this.anim?.limbs?.[r.sid];
@@ -695,7 +697,7 @@ export class LimbRootView {
         c0: r.lb.centreline[0], cur_s0: cur?.s0 ?? null, cur_c0: cur?.centreline?.[0] ?? null, cur_posed: !!cur?.posed,
         cur_serial: cur?.poseSerial ?? null, part_same: part ? part === r.lb.part : null,
         geom_same: part ? part.mesh.geometry === r.lb.part.mesh.geometry : null };
-      limbs[r.node] = { sid: r.sid, sign: r.sign, serial: r.serial, diag, lines: { visible: r.lines.line.visible, n_segments: r.lines.nSegments }, patches: P, ...this._state[r.node] };
+      limbs[r.node] = { sid: r.sid, sign: r.sign, serial: r.serial, diag, lines: { visible: meshOn && r.lines.line.visible, n_segments: r.lines.nSegments }, patches: P, ...this._state[r.node], shown: on && !!this._state[r.node]?.shown };
     }
     return { loaded: !!this.data, error: this.error, poses: this.poses, lastPoseMs: this.lastPoseMs, tip_exit_s_mm: this.data?.tip_exit_s_mm ?? null, limbs };
   }
