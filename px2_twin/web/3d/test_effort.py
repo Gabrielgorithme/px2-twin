@@ -125,8 +125,9 @@ def _check(res: dict) -> None:
 def test_effort_selftest_p2_pick_strbal(tmp_path, twin_server):
     res = run_effort_selftest(tmp_path, twin_server, "p2_pick_strbal")
     _check(res)
-    # acceptance: at the 154 gr stop peak the cam shows AS-SIZE's post-root utilisation, 0.75
-    assert res["stop154"]["r025_text"] == "0.75"
+    # acceptance: at the 154 gr stop peak the cam shows AS-SIZE's post-root utilisation: 378 MPa / 460 since ALLOWABLE-7075
+    # (0.75 was on 503), as test_as_size_post_root_at_the_154_gr_stop_peak
+    assert res["stop154"]["r025_text"] == "0.82"
     assert res["dry1200"]["peak"]["u"] > 1
 
 
