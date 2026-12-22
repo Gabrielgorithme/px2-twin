@@ -1,0 +1,83 @@
+{
+ "label": "read in SolidWorks from a copy of the saved file, after a SolidWorks restart; z in frame B (assembly z + 23.0)",
+ "before_M6x16": {
+  "length_mm": 16.0,
+  "tip_z": 6.5,
+  "in_nut_mm": 2.4,
+  "tip_above_nut_bottom_mm": 2.6
+ },
+ "after": {
+  "M6x20 Countersunk-1": {
+   "file": "Fasteners/M6/M6x20 Countersunk.SLDPRT",
+   "centre_B_mm": [
+    -190.5,
+    38.5
+   ],
+   "length_mm": 20.0,
+   "head_top_z": 22.5,
+   "washer_z": [
+    8.9,
+    10.4
+   ],
+   "nut_z": [
+    3.9,
+    8.9
+   ],
+   "tip_z": 2.5,
+   "in_nut_mm": 5.0,
+   "tip_below_nut_mm": 1.4,
+   "interference_mm3": {
+    "M6 Nut (modelled thread, was 20.2273 with M6x16)": 42.1824,
+    "Tensioner, washer, CableKnob": 0
+   }
+  },
+  "M6x20 Countersunk-2": {
+   "file": "Fasteners/M6/M6x20 Countersunk.SLDPRT",
+   "centre_B_mm": [
+    -190.5,
+    -38.6
+   ],
+   "length_mm": 20.0,
+   "head_top_z": 22.5,
+   "washer_z": [
+    8.9,
+    10.4
+   ],
+   "nut_z": [
+    3.9,
+    8.9
+   ],
+   "tip_z": 2.5,
+   "in_nut_mm": 5.0,
+   "tip_below_nut_mm": 1.4,
+   "interference_mm3": {
+    "M6 Nut (modelled thread, was 20.2273 with M6x16)": 42.1824,
+    "Tensioner, washer, CableKnob": 0
+   }
+  }
+ },
+ "whats_wrong": {
+  "A. Handles": [],
+  "PX2 Load": [],
+  "PX2 Preload": []
+ },
+ "against_backup_A_Handles": {
+  "components": 37,
+  "moved_or_changed": [],
+  "mates": 64,
+  "mates_changed": [],
+  "features_changed": [],
+  "note": "only the two screws' file and name differ"
+ },
+ "files_hashed": 303,
+ "changed_files": {
+  "Assemblies/A. Handles.SLDASM": {
+   "before": "efeec19cee5a3386890a53245e1c2af78b1a7dc66454c7e14652db8e0d077f7b",
+   "after": "7ca3d73ba85f0598950e9104843bedac3a51eb8cc50c2b7070e3d27c1174f445"
+  },
+  "Fasteners/M6/M6x20 Countersunk.SLDPRT": {
+   "before": null,
+   "after": "cfa526ca09f53a54d06d4aac3a44dccbf68d581e54d77a572f804fcbe2eeee75"
+  }
+ }
+}
