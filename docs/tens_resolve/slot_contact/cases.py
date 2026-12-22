@@ -130,23 +130,17 @@ def case(name, pos="seated", Ts=1000.0, delta=0.001, mu=0.2, h=0.25, plastic=Fal
 
 
 DRY, SHOT = 3481.0, 1348.7               # the worst true peak (E 37, EA 313) and the 190 gr shot, N; 3005 / 3245 lie between
+TIGHT = dict(delta=0.04, mu=0.2, inc=1.0)      # 6.5 kN of screw tension (`assumed`, measured in "preload_only"), friction 0.2
+HOT = [-187.65, 36.45, 16.7, 1.0, 0.15]        # second density: h 0.15 within 1 mm of the slot-edge peak
 CASES = {
-    "linear_h25": dict(joint=False),
-    "try": dict(Ts=1348.7, h=0.4, mu=0.0),
-    # screw tension that `delta` gives with no cable (1 N): coarse mesh
-    "preload_only": dict(Ts=1.0, h=0.6, mu=0.2, delta=0.04, inc=1.0),
-    # tightened joint, friction 0.2; the dry fire elastic-plastic
-    "tight_shot": dict(Ts=SHOT, delta=0.04, mu=0.2, inc=1.0),
-    "tight_dry": dict(Ts=DRY, delta=0.04, mu=0.2, inc=1.0, plastic=True),
-    # the same at h 0.4 (first density)
-    "tight_shot_h40": dict(Ts=SHOT, delta=0.04, mu=0.2, inc=1.0, h=0.4),
-    "tight_dry_h40": dict(Ts=DRY, delta=0.04, mu=0.2, inc=1.0, h=0.4, plastic=True),
-    # the deciding spot (side of the slot end) at the EA 272 true peak, elastic, two densities: h 0.4, then 0.15 in a ball there
-    "tight_3245": dict(Ts=3245.0, delta=0.04, mu=0.2, inc=1.0, h=0.4),
-    "tight_3245_fine": dict(Ts=3245.0, delta=0.04, mu=0.2, inc=1.0, h=0.4, hot=[-187.65, 36.45, 16.7, 1.0, 0.15]),
-    "loose_h40": dict(Ts=DRY, mu=0.0, inc=SHOT / DRY, h=0.4, plastic=True),
+    "linear_h25": dict(joint=False),           # the old cosine-bearing model on this half mesh, per kN
+    "preload_only": dict(Ts=1.0, h=0.6, **TIGHT),                  # the clamp alone (1 N of cable)
+    "tight_shot": dict(Ts=SHOT, **TIGHT),
+    "tight_3245": dict(Ts=3245.0, h=0.4, **TIGHT),                 # dry fire EA 272, elastic, two densities
+    "tight_3245_fine": dict(Ts=3245.0, h=0.4, hot=HOT, **TIGHT),
+    "tight_dry_h40": dict(Ts=DRY, h=0.4, plastic=True, **TIGHT),   # dry fire EA 313, elastic-plastic
     # finger-loose screw, no friction: the bound where the slot wall takes all of the cable's pull; first increment = shot
-    "loose": dict(Ts=DRY, mu=0.0, inc=SHOT / DRY, plastic=True),
+    "loose_h40": dict(Ts=DRY, mu=0.0, inc=SHOT / DRY, h=0.4, plastic=True),
 }
 
 
