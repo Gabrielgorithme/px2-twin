@@ -50,10 +50,11 @@ import { setTriggerPoses, setFinger, clearFinger, REPLAY_SRC } from "./trigger_l
 import { perf as prof } from "../perf.js";
 import { scriptFrame } from "./perf_play.js";
 import { ShotPlay, shotConstants, shotHudData, keyOf, label as boltLabel, BLOCKED } from "./shot_play.js";
+import { replay as replayShot, bowAt } from "./replay.js";
 import { SLOWMO, DEFAULT_SLOWMO, EA_KN } from "../shot.js";
 import { loadTwinTimeline } from "../cycle.js";
 import { renderHud, checksSummary } from "../hud.js";
-import { liveScales, feSample, timelineHolder, noDataEntry, supPeak, mvPeak, peakPending, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
+import { liveScales, feSample, peakInstants, timelineHolder, noDataEntry, supPeak, mvPeak, peakPending, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
 import { CandidateBuilder } from "./fe_cand.js"; // PLAY-CONTACT-FREEZE
 import { mvU, mvLines } from "../fe_moving.js";
 import { wireKeys, Hint, Haptic, hapticWanted, store, HAPTIC_KEY, STARTS, SESSION_KIND, SESSION_V, encodeSession, decodeSession, playLink, denom, factorFrom } from "./polish_play.js";
@@ -974,6 +975,12 @@ export async function enterPlay(api) {
   const W = latchWindow(latchedTs) ?? LP.near; // latch_contact's travel window (loads.js latchWindow)
   const onRow = (r) => r.point_result === "shot_dynamics";
   let lastEff = null;
+  // the bow's loads at one record of the shot's run
+  function putShot(V, r, b, src) {
+    V.put("Tp_N", r.Tp_N, `${src}: Tp`).put("Ts_N", r.Ts_N, `${src}: Ts`);
+    V.put("axle_N", r.pin_N, `${src}: the cam on its axle pin (pin_N)`).put("clamp_N", r.clamp_N, `${src}: the tip on the limb (clamp_N)`);
+    return V.put("limb_strain_pct", b.limb_strain_pct, `${src}: bow table on beta`, { basis: b.past_brace_held ? "held" : "derived" });
+  }
   function liveLoads(p, lt, holder, onHooks, share, phi, tp, view, effOn = true, feOn = false) {
     const E = S.payload.effort;
     const V = LV.clear();
@@ -985,10 +992,7 @@ export async function enterPlay(api) {
       const Pk = shot.pack();
       if (shotNow && Pk && (sr.phase === "run" || !Pk.dry)) {
         regime = sr.phase === "run" ? "shot running" : "shot's last record (display settle to rest)";
-        const r = shotNow.r, b = shotNow.b, src = `toy pack part=shot (${Pk.src})`;
-        V.put("Tp_N", r.Tp_N, `${src}: Tp`).put("Ts_N", r.Ts_N, `${src}: Ts`);
-        V.put("axle_N", r.pin_N, `${src}: the cam on its axle pin (pin_N)`).put("clamp_N", r.clamp_N, `${src}: the tip on the limb (clamp_N)`);
-        V.put("limb_strain_pct", b.limb_strain_pct, `${src}: bow table on beta`, { basis: b.past_brace_held ? "held" : "derived" });
+        putShot(V, shotNow.r, shotNow.b, `toy pack part=shot (${Pk.src})`);
       } else regime = "dry fire's end: display blend to rest";
     } else if (holder === "brace") {
       regime = "string at brace";
@@ -1072,6 +1076,47 @@ export async function enterPlay(api) {
     cand.want(list);
   };
   let mvTimer = 0; // started once Play is up (end of enterPlay)
+  // Weak point's cycle in Play (fe_stress.js weakMax): the page's timeline up to the shot (cocking and latch: the same for
+  // every bolt) and then the run Play shows, or would shoot now (the loaded bolt's; no bolt: the dry fire's), at the
+  // instants where its loads peak (built when Weak point first asks for it). Until that run's pack is here: the page's timeline, its own shot included.
+  const weakCycs = new Map(); // run key -> its cycle, kept while the pack, the timeline and its scales stay
+  function weakCycle(fe) {
+    const key = shot.run?.key || shot.loaded?.key || keyOf(null, sel.ea);
+    const Pk = shot.packs.get(key) || null, tl = S.payload, tlScales = fe.scales;
+    const had = weakCycs.get(key);
+    if (had && had.Pk === Pk && had.tl === tl && had.tlScales === tlScales) return had;
+    const pre = [], runs = [];
+    tl.samples.forEach((s, i) => { if (!Pk || typeof s.scalars?.time_s?.value !== "number") pre.push(i); });
+    if (Pk) {
+      const src = `toy pack part=shot (${Pk.src})`, ts = [...Pk.R.T];
+      for (const q of Pk.R.cols) for (const k of q.knots) ts.push(k[0]);
+      const all = ts.sort((a, b) => a - b).map((t) => {
+        const r = replayShot(Pk.R, t);
+        return { t, L: putShot(new LoadVector(), r, bowAt(Pk.pack, r.beta_mm, t), src).L };
+      });
+      const st = playState({ holder: "nut", t: null, W, searIn: false, fired: true, blocked: false, shotRunning: true, dry: Pk.dry, trigHeld: false, trigDeg: 0 });
+      for (const i of peakInstants(all.map(({ L }) => Object.fromEntries(Object.entries(L).map(([k, v]) => [k, v.value]))))) {
+        const { t, L } = all[i];
+        const s = feSample(st, { limbStrain: L.limb_strain_pct?.value ?? null, dry: Pk.dry, holder: timelineHolder(st.holder) }).samples[0];
+        runs.push({ t, L, s });
+      }
+    }
+    const opts = { ...feOpts, dry: !!Pk?.dry };
+    const cyc = {
+      Pk, tl, tlScales,
+      payload: { build: tl.build, shot: Pk ? { mode: Pk.dry ? "dry_fire" : "shot" } : tl.shot, samples: [...pre.map((i) => tl.samples[i]), ...runs.map((q) => q.s)] },
+      at: (i) => (i < pre.length ? `at the timeline's sample ${pre[i]}` : `${(runs[i - pre.length].t * 1e3).toFixed(2)} ms after the release`),
+      // one part's fields at those samples: the server's entries, then Play's own for the run (as liveFe's)
+      scalesOf: (list) => ({
+        fields: Object.fromEntries(list.map((f) => {
+          const e = tlScales?.fields?.[f.id];
+          return [f.id, { peak: e?.peak, samples: [...pre.map((i) => e?.samples?.[i]), ...runs.map((q) => liveScales({ fields: [f] }, q.s, q.L, opts).fields[f.id].samples[0])] }];
+        })),
+      }),
+    };
+    weakCycs.set(key, cyc);
+    return cyc;
+  }
   const CHAIN_CH = ["hook_N", "midarm_N", "hand_N", "slot_front_N", "slot_rear_N"]; // fe_fields.CARRIAGE_CHANNELS
   const chainAcc = (sum) => (LEVER_CHAIN.includes(sum.part_dir) ? { level: "approximate", note: LEVER_CHAIN_NOTE } : null);
   function liveFe(st, L, holder, isFired, sr) {
@@ -1112,7 +1157,7 @@ export async function enterPlay(api) {
         }
       }
     }
-    lastFe = { state: st, payload, scales, stateExtra: (sum) => ({ liveAccuracy: chainAcc(sum) }) }; // fe_stress.js spreads it into the part's state
+    lastFe = { state: st, payload, scales, get cycle() { return weakCycle(fe); }, stateExtra: (sum) => ({ liveAccuracy: chainAcc(sum) }) }; // fe_stress.js spreads it into the part's state
     api.liveFe(lastFe);
     later("toy-fe", () => api.liveFe(lastFe, true));
   }
