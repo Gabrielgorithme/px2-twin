@@ -70,10 +70,16 @@ class PastPose:
 
 
 def _shooter(design: Any, cad: Any):
-    """draw_force's default limb (no root option, snapshot tip grip): returns shoot(m0, f) -> axle, m_res, traj."""
-    from px2_twin.sims.draw_force.sim import _compute_A, _compute_I
+    """draw_force's limb for this design: returns shoot(m0, f) -> axle, m_res, traj, and root_diag(m0, f, traj).
 
-    ls, sv, lc = design.limbs_strings, design.solver, cad.limb
+    ``root_model`` 'rigid': the clamp at B with the snapshot's tip grip. 'crown_tpu' (LIMB-TWIN, p2_sized since
+    12-17): the crown + TPU root on draw_force's own root table, the free limb from its junction on and the CAD tip
+    grip (``limb_frame_cad``). Until DRYFIRE-EA-LOAD only the rigid limb was here: on p2_sized the poses then
+    belonged to another limb than the family's (limb polylines of 31 and 36 points, axle loads of 170 kN)."""
+    from px2_twin.sims.draw_force.sim import _compute_A, _compute_I, _root_diag_tab, limb_frame_cad, twin_root_option
+
+    crown = getattr(design.limbs_strings, "root_model", "rigid") == "crown_tpu"
+    ls, sv, lc = design.limbs_strings, design.solver, limb_frame_cad(design, cad).limb
     e_mpa = ls.E_GPa * 1000.0
     i1 = _compute_I(ls.limb_width_mm, ls.limb_thickness_mm, ls.section_mode)
     a1 = _compute_A(ls.limb_width_mm, ls.limb_thickness_mm, ls.section_mode)
@@ -84,11 +90,28 @@ def _shooter(design: Any, cad: Any):
     lfree = lc.free_length_mm
     ax_off = np.array(lc.axle_offset_local, float)
     rk_n = max(20, int(sv.elastica_rk4_steps))
-    h = lfree / rk_n
+    t0 = np.array([math.cos(th0), math.sin(th0)])
+    n0 = np.array([-math.sin(th0), math.cos(th0)])
+    s_j, table = 0.0, None
+    if crown:
+        from px2_twin.sims.draw_force.root_table import get_table
+
+        opt = twin_root_option()
+        s_j = float(opt.s_junction)
+        table = get_table(opt, ei, ls.limb_thickness_mm)
+    h = (lfree - s_j) / rk_n
 
     def shoot(m0: float, f_vec: np.ndarray, record: bool = False):
         fx, fy = float(f_vec[0]), float(f_vec[1])
         x, y, th, m = float(clamp[0]), float(clamp[1]), th0, float(m0)
+        if table is not None:
+            r_t = table.eval(float(m0), float(f_vec @ n0), float(-(f_vec @ t0)))
+            if r_t is None:  # outside the table, or beside a grid point with no root solution
+                if record:
+                    raise ValueError("past_brace: the limb root table has no value at a converged pose")
+                return np.array([1e6, 1e6]), 1e9, None
+            p0 = clamp + t0 * (s_j - r_t[0]) + n0 * r_t[1]
+            x, y, th = float(p0[0]), float(p0[1]), th0 + r_t[2]
         rec = [(x, y, th, m)]
 
         def d(th_, m_):
@@ -113,8 +136,21 @@ def _shooter(design: Any, cad: Any):
         m_res = m - (r[0] * fy - r[1] * fx)
         return axle, float(m_res), (np.array(rec) if record else None)
 
+    s_arr = s_j + np.linspace(0.0, lfree - s_j, rk_n + 1)
+
+    def root_diag(m0: float, f_vec: np.ndarray, m_arr: np.ndarray) -> tuple[float, list]:
+        """Energy of the root segment (both sides, J) and its points before the free limb's (draw_force's)."""
+        if table is None:
+            return 0.0, []
+        p_j = float(-(f_vec @ t0))
+        d_t = table.eval_diag(float(m0), float(f_vec @ n0), p_j)
+        if d_t is None:
+            raise ValueError("past_brace: the limb root table has no value at a converged pose")
+        g = _root_diag_tab(d_t, p_j, s_arr, m_arr, ei, ea, ls.limb_thickness_mm, nl, clamp, th0)
+        return g["U_root_J"], g["limb_xy_root"]
+
     return shoot, dict(ei=ei, ea=ea, lfree=lfree, nl=nl, rk_n=rk_n, clamp=clamp, th0=th0, ax_off=ax_off,
-                       t=ls.limb_thickness_mm)
+                       t=ls.limb_thickness_mm, s_arr=s_arr, root_diag=root_diag, crown=crown)
 
 
 def _cable_wrap_mm(sec_t_B: np.ndarray, axle: np.ndarray, phi_deg: float) -> float:
@@ -164,6 +200,8 @@ def solve_past_brace(setup: Any, design: Any, cad: Any, polys: tuple, dl_mm: lis
     ax0 = np.array(b["axle_xy"], float)
     f0 = np.array([b["Fx_N"], b["Fy_N"]], float)
     r0 = ax0 - lim["clamp"]
+    if lim["crown"]:  # the moment at the root's junction, not at the clamp: from the family's first free-limb point
+        r0 = ax0 - np.array(b["limb_xy"][-31], float)
     x = np.array([r0[0] * f0[1] - r0[1] * f0[0], f0[0], f0[1], b["phi_deg"], b["Tp_N"]], float)
     out: list[PastPose] = []
     for dl in dl_mm:
@@ -179,9 +217,9 @@ def solve_past_brace(setup: Any, design: Any, cad: Any, polys: tuple, dl_mm: lis
         ds = _lever_arm(axle, sc["t"], sc["u"])
         # nock held at the family's brace x: the string the cam has taken in (BAL-03's beta, negative)
         l0 = _primary_wrap(p1, s1, tau1, ky, pin_r, axle, phi, xb0 + pin_r)["L"]
-        s_arr = np.linspace(0.0, lim["lfree"], lim["rk_n"] + 1)
         m_arr = traj[:, 3]
-        u_j = float(np.trapezoid(m_arr ** 2 / (2.0 * lim["ei"]), s_arr) * 2.0 / 1000.0)
+        u_root, xy_root = lim["root_diag"](m0, np.array([fx, fy]), m_arr)
+        u_j = float(np.trapezoid(m_arr ** 2 / (2.0 * lim["ei"]), lim["s_arr"]) * 2.0 / 1000.0) + u_root
         idx = np.unique(np.round(np.linspace(0, lim["rk_n"], 31)).astype(int))
         n_ax = -(fx * np.cos(traj[:, 2]) + fy * np.sin(traj[:, 2]))
         # primary tangent along the groove from the fixed point: s_wrap on the track from its start
@@ -194,7 +232,7 @@ def solve_past_brace(setup: Any, design: Any, cad: Any, polys: tuple, dl_mm: lis
             dL_mm=float(dl), beta_mm=float(lp - l0), axle_xy=(float(axle[0]), float(axle[1])), phi_deg=float(phi),
             tip_deg=math.degrees(float(traj[-1, 2])), Tp_N=float(tp), Ts_N=float(-tp * dp / ds), dp_mm=float(dp),
             ds_mm=float(ds), U_J=u_j, brace_x_B=float(pr["brace_x"]),
-            limb_xy=[[float(traj[k, 0]), float(traj[k, 1])] for k in idx],
+            limb_xy=xy_root + [[float(traj[k, 0]), float(traj[k, 1])] for k in idx],
             secondary_tangent_xy=(float(sc["t"][0]), float(sc["t"][1])),
             primary_tangent_xy=(float(pr["t"][0]), float(pr["t"][1])),
             primary_on_groove_mm=float(s1[j]), cable_wrap_mm=_cable_wrap_mm(np.asarray(sc["t"]), axle, phi),
@@ -260,7 +298,8 @@ def fields_past_brace(setup: Any, ea_n: float, table: dict, poses: list[PastPose
     from the fit over both sides), and a step in mu is an impulsive -1/2 mu' beta_dot^2 in the loads (a 10 kN
     spike at beta_dot 19 m/s). So mu and the pose derivatives past brace are blended linearly from the family's
     brace value at beta 0 to the solved value at -seam_mm (C0; the study varies seam_mm). hold_mu: mu held at its
-    brace value past brace, as BAL-03 does (comparison)."""
+    brace value past brace, as BAL-03 does (comparison). free_length_mm: of the limb the poses are on, i.e.
+    ``limb_frame_cad(design, cad).limb.free_length_mm`` (212 on 'crown_tpu', the snapshot's 182 on 'rigid')."""
     fam = setup.family
     f = Fields(fam, float(ea_n), setup.cam_polyline, wrap_table=table)
     pp = sorted([p for p in poses if p.beta_mm < -1e-6], key=lambda q: q.beta_mm)

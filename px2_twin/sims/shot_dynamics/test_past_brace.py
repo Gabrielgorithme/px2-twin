@@ -74,3 +74,37 @@ def test_dry_fire_past_brace_closes_energy(ctx):
     r = simulate(f, 0.0, E, X_L, dry_fire_past_brace=True)
     assert r.energy_residual_max_J <= 1e-3 * E
     assert min(r.history["beta_mm"]) > float(tab["beta"][0])  # the bow stops inside the solved poses
+
+
+def test_poses_on_the_builds_limb_root():
+    """DRYFIRE-EA-LOAD: p2_sized's limb is draw_force's crown + TPU root with the CAD tip grip (LIMB-TWIN). The
+    past-brace poses must be on that same limb: they start on the family's brace with the family's limb points (they
+    had 31 points of a rigid-clamp limb against the family's 36), and obey virtual work with the root's energy."""
+    from px2_twin.sims.draw_force.sim import limb_frame_cad
+    from px2_twin.sims.shot_dynamics.sim import family_setup
+    from px2_twin.twin.build import (_v, build_design, cam_mass_overrides, cam_polylines, load_definition,
+                                     nock_kink)
+
+    defn = load_definition("p2_sized")
+    design = build_design(defn)
+    assert design.limbs_strings.root_model == "crown_tpu"
+    cad = load_snapshot(_v(defn, "cad_snapshot"))
+    polys = cam_polylines(defn, design)
+    nky, nkr = nock_kink(defn)
+    s = family_setup(design, cad, nky, float(_v(defn, "length_kink_y")), cam_mass_overrides(defn, design, cad), polys, nkr)
+    poses = solve_past_brace(s, design, cad, polys, [float(i) for i in range(11)])
+    b, p = s.family.pts[0], poses[0]
+    assert len(poses) == 11
+    assert abs(p.beta_mm) < 1e-6
+    assert math.hypot(p.axle_xy[0] - b["axle_xy"][0], p.axle_xy[1] - b["axle_xy"][1]) < 1e-6
+    assert math.isclose(p.Tp_N, b["Tp_N"], rel_tol=1e-6)
+    np.testing.assert_allclose(np.array(p.limb_xy), np.array(b["limb_xy"]), atol=0.0051)  # the family rounds to 0.01
+    assert math.isclose(p.U_J, s.family.U_brace, rel_tol=1e-4)
+    for a, c in zip(poses, poses[1:]):
+        work = (a.Tp_N + c.Tp_N) * (a.beta_mm - c.beta_mm)
+        assert math.isclose((a.U_J - c.U_J) * 1e3, work, rel_tol=0.03), (a.dL_mm, work)
+    free = limb_frame_cad(design, cad).limb.free_length_mm
+    tab = past_wrap_table(s.family, family_beta(s.family), s.cam_polyline, poses, s_min=-30.0)
+    f = fields_past_brace(s, 222.5e3, tab, poses, free)
+    mu = np.asarray(f.tab.cols[f.ix["mu"]])
+    assert mu.min() > 0.0 and mu.max() < 3.0 * float(mu[np.asarray(f.tab.xu) >= 0.0][0])

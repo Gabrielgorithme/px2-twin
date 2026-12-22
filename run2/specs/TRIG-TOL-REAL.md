@@ -6,7 +6,7 @@ TRIG-REAL-LOAD (12-21): at 331 N and high friction the part-pulled trigger holds
 ## Inputs to use, not re-derive
 - `docs/handoffs/TRIG-REAL-LOAD.md` and `docs/trig_real_load/real_load.py` (method: value interpolated at 50 % of break, springs at the worst accepted ends per friction).
 - Bands: TRIG-INSERT handoff section 4 (pivots +-0.048, seats +-0.02, outlines +-0.02 mm); draws: SEAR-BUSH `docs/sear_bush/mc_summary.json` (judged at 517 N only).
-- Rest limits: set point -0.80 deg, never past -1.0 deg (`docs/trigger_hw/bench_sheet.md` section 3).
+- Rest limits: set point -0.80 deg, never past -1.0 deg (`docs/trigger_hw/bench_sheet.md` section 3; both from the old R6 block: derive the firmest rest again on the new block).
 
 - `docs/handoffs/TRIG-SELFHOLD.md`: run the draws on the model, input values and trigger shape it ends with, against its target for the least hold. The 0.03 deg above is the twin's, on the old shape.
 

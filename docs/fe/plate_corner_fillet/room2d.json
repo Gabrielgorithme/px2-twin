@@ -1,0 +1,831 @@
+{
+ "task": "PLATE-CORNER-FILLET",
+ "label": "simulated sweep on CAD outlines (measured geometry)",
+ "units": "mm",
+ "gaps": {
+  "IgliCoating": {
+   "r0.5": {
+    "window 0.69": {
+     "gap_mm": 0.182,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.74,
+      10.18
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.305,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      5.08,
+      11.47
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.424,
+     "pose": "stow arc 94.0 deg",
+     "at_B_xz": [
+      4.5,
+      19.23
+     ]
+    }
+   },
+   "r0.75": {
+    "window 0.69": {
+     "gap_mm": 0.027,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.84,
+      10.03
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.129,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      5.22,
+      11.36
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.386,
+     "pose": "stow arc 93.0 deg",
+     "at_B_xz": [
+      4.57,
+      19.22
+     ]
+    }
+   },
+   "r1": {
+    "window 0.69": {
+     "gap_mm": -0.138,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.95,
+      9.88
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.059,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      5.36,
+      11.23
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.343,
+     "pose": "stow arc 92.0 deg",
+     "at_B_xz": [
+      4.54,
+      19.32
+     ]
+    }
+   },
+   "r1.1": {
+    "window 0.69": {
+     "gap_mm": -0.206,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      4.0,
+      9.82
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.136,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      5.42,
+      11.18
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.33,
+     "pose": "stow arc 92.0 deg",
+     "at_B_xz": [
+      4.62,
+      19.24
+     ]
+    }
+   },
+   "r1.15": {
+    "window 0.69": {
+     "gap_mm": -0.241,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      4.02,
+      9.78
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.175,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      5.45,
+      11.16
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.316,
+     "pose": "stow arc 92.0 deg",
+     "at_B_xz": [
+      4.7,
+      19.16
+     ]
+    }
+   },
+   "r1.2": {
+    "window 0.69": {
+     "gap_mm": -0.277,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      4.04,
+      9.75
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.215,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      5.45,
+      11.09
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.316,
+     "pose": "stow arc 92.0 deg",
+     "at_B_xz": [
+      4.7,
+      19.16
+     ]
+    }
+   },
+   "r1.25": {
+    "window 0.69": {
+     "gap_mm": -0.314,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      4.06,
+      9.72
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.254,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      5.48,
+      11.07
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.301,
+     "pose": "stow arc 91.0 deg",
+     "at_B_xz": [
+      4.53,
+      19.4
+     ]
+    }
+   },
+   "r1.3": {
+    "window 0.69": {
+     "gap_mm": -0.351,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      4.09,
+      9.69
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.294,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      5.51,
+      11.04
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.301,
+     "pose": "stow arc 91.0 deg",
+     "at_B_xz": [
+      4.53,
+      19.4
+     ]
+    }
+   },
+   "r1.5": {
+    "window 0.69": {
+     "gap_mm": -0.506,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      4.18,
+      9.55
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.456,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      5.63,
+      10.94
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.267,
+     "pose": "stow arc 91.0 deg",
+     "at_B_xz": [
+      4.71,
+      19.22
+     ]
+    }
+   },
+   "r2": {
+    "window 0.69": {
+     "gap_mm": -0.905,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      4.42,
+      9.21
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.855,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      5.34,
+      9.96
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.183,
+     "pose": "stow arc 90.0 deg",
+     "at_B_xz": [
+      4.88,
+      19.14
+     ]
+    }
+   },
+   "r2.5": {
+    "window 0.69": {
+     "gap_mm": -1.313,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      4.66,
+      8.87
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.768,
+     "pose": "stow arc 103.0 deg",
+     "at_B_xz": [
+      5.43,
+      9.95
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.096,
+     "pose": "stow arc 88.0 deg",
+     "at_B_xz": [
+      4.76,
+      19.44
+     ]
+    }
+   }
+  },
+  "MidPlateV2": {
+   "r0.5": {
+    "window 0.69": {
+     "gap_mm": 0.334,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.63,
+      10.34
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.477,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.06,
+      12.93
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.47,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.3,
+      13.26
+     ]
+    }
+   },
+   "r0.75": {
+    "window 0.69": {
+     "gap_mm": 0.322,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.64,
+      10.33
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.462,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.07,
+      12.92
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.455,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.31,
+      13.25
+     ]
+    }
+   },
+   "r1": {
+    "window 0.69": {
+     "gap_mm": 0.271,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.68,
+      10.27
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.393,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.13,
+      12.88
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.386,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.37,
+      13.21
+     ]
+    }
+   },
+   "r1.1": {
+    "window 0.69": {
+     "gap_mm": 0.243,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.7,
+      10.24
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.357,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.15,
+      12.86
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.35,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.4,
+      13.19
+     ]
+    }
+   },
+   "r1.15": {
+    "window 0.69": {
+     "gap_mm": 0.228,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.71,
+      10.23
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.337,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.17,
+      12.84
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.33,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.42,
+      13.18
+     ]
+    }
+   },
+   "r1.2": {
+    "window 0.69": {
+     "gap_mm": 0.212,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.72,
+      10.21
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.316,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.18,
+      12.83
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.309,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.44,
+      13.17
+     ]
+    }
+   },
+   "r1.25": {
+    "window 0.69": {
+     "gap_mm": 0.196,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.73,
+      10.19
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.294,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.2,
+      12.82
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.288,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.45,
+      13.16
+     ]
+    }
+   },
+   "r1.3": {
+    "window 0.69": {
+     "gap_mm": 0.178,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.75,
+      10.18
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.272,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.22,
+      12.8
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.265,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.47,
+      13.15
+     ]
+    }
+   },
+   "r1.5": {
+    "window 0.69": {
+     "gap_mm": 0.094,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.8,
+      10.1
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": 0.177,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.29,
+      12.74
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": 0.17,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.55,
+      13.09
+     ]
+    }
+   },
+   "r2": {
+    "window 0.69": {
+     "gap_mm": -0.145,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      3.96,
+      9.87
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.095,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.5,
+      12.56
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": -0.102,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.78,
+      12.95
+     ]
+    }
+   },
+   "r2.5": {
+    "window 0.69": {
+     "gap_mm": -0.423,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      4.13,
+      9.62
+     ]
+    },
+    "kink 2.88": {
+     "gap_mm": -0.398,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      6.73,
+      12.37
+     ]
+    },
+    "R3 end 3.93": {
+     "gap_mm": -0.405,
+     "pose": "stow arc 104.1 deg",
+     "at_B_xz": [
+      7.04,
+      12.78
+     ]
+    }
+   }
+  }
+ },
+ "largest_radius": {
+  "IgliCoating": {
+   "gap_0": {
+    "window 0.69": 0.79,
+    "kink 2.88": 0.92,
+    "R3 end 3.93": 2.99
+   },
+   "gap_0.2": {
+    "window 0.69": 0.46,
+    "kink 2.88": 0.65,
+    "R3 end 3.93": 1.91
+   },
+   "gap_0.3": {
+    "window 0.69": 0.24,
+    "kink 2.88": 0.5,
+    "R3 end 3.93": 1.3
+   }
+  },
+  "MidPlateV2": {
+   "gap_0": {
+    "window 0.69": 1.7,
+    "kink 2.88": 1.83,
+    "R3 end 3.93": 1.81
+   },
+   "gap_0.2": {
+    "window 0.69": 1.23,
+    "kink 2.88": 1.45,
+    "R3 end 3.93": 1.43
+   },
+   "gap_0.3": {
+    "window 0.69": 0.87,
+    "kink 2.88": 1.23,
+    "R3 end 3.93": 1.22
+   }
+  }
+ },
+ "trim": {
+  "r1.2": {
+   "area_mm2": 1.43,
+   "max_depth_mm": 0.58,
+   "bounds_B_xz": [
+    3.48,
+    9.45,
+    6.03,
+    11.46
+   ],
+   "outline_B_xz": [
+    [
+     [
+      6.034,
+      11.325
+     ],
+     [
+      4.947,
+      10.049
+     ],
+     [
+      4.779,
+      9.899
+     ],
+     [
+      4.162,
+      9.477
+     ],
+     [
+      4.018,
+      9.453
+     ],
+     [
+      3.856,
+      9.516
+     ],
+     [
+      3.482,
+      10.031
+     ],
+     [
+      3.744,
+      9.996
+     ],
+     [
+      3.985,
+      10.023
+     ],
+     [
+      4.214,
+      10.101
+     ],
+     [
+      4.421,
+      10.228
+     ],
+     [
+      4.594,
+      10.397
+     ],
+     [
+      5.314,
+      11.273
+     ],
+     [
+      5.487,
+      11.408
+     ],
+     [
+      5.7,
+      11.456
+     ],
+     [
+      5.812,
+      11.443
+     ],
+     [
+      6.034,
+      11.325
+     ]
+    ]
+   ]
+  },
+  "r1.25": {
+   "area_mm2": 1.54,
+   "max_depth_mm": 0.61,
+   "bounds_B_xz": [
+    3.48,
+    9.42,
+    6.06,
+    11.46
+   ],
+   "outline_B_xz": [
+    [
+     [
+      6.062,
+      11.296
+     ],
+     [
+      4.978,
+      10.023
+     ],
+     [
+      4.802,
+      9.867
+     ],
+     [
+      4.184,
+      9.444
+     ],
+     [
+      4.04,
+      9.42
+     ],
+     [
+      3.878,
+      9.484
+     ],
+     [
+      3.482,
+      10.031
+     ],
+     [
+      3.744,
+      9.996
+     ],
+     [
+      3.985,
+      10.023
+     ],
+     [
+      4.214,
+      10.101
+     ],
+     [
+      4.421,
+      10.228
+     ],
+     [
+      4.594,
+      10.397
+     ],
+     [
+      5.314,
+      11.273
+     ],
+     [
+      5.487,
+      11.408
+     ],
+     [
+      5.7,
+      11.456
+     ],
+     [
+      5.812,
+      11.443
+     ],
+     [
+      6.012,
+      11.347
+     ],
+     [
+      6.062,
+      11.296
+     ]
+    ]
+   ]
+  }
+ },
+ "chain_frame_C_xz": {
+  "window 0.69": [
+   [
+    9.42,
+    21.19
+   ],
+   [
+    9.42,
+    21.88
+   ]
+  ],
+  "kink 2.88": [
+   [
+    9.42,
+    21.88
+   ],
+   [
+    8.67,
+    24.66
+   ]
+  ],
+  "R3 end 3.93": [
+   [
+    8.67,
+    24.66
+   ],
+   [
+    5.77,
+    26.89
+   ]
+  ]
+ },
+ "cord": {
+  "r1.2": {
+   "min_gap_mm": 1.19,
+   "at_leg_angle_deg_from_x": 20.1
+  },
+  "r1.25": {
+   "min_gap_mm": 1.19,
+   "at_leg_angle_deg_from_x": 20.1
+  }
+ }
+}

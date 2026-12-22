@@ -1,6 +1,7 @@
 {
  "_note": "Run 2 queue. Frozen once the run starts: no task is added by an agent. A task whose Run 1 branch was merged before Run 1 stopped is closed with `run2.py done <ID>`. Model: every session runs on settings.model unless a task names a cheaper one for its first build (\"model\") or first audit (\"audit_model\"); a rework or a second audit round always goes back to settings.model.",
  "settings": {
+  "winder_suite": true,
   "claude_exe": "claude",
   "model": "claude-opus-5-6",
   "claude_args": [
@@ -342,11 +343,13 @@
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "TENSIONER-CORNER",
     "DRYFIRE-EA-LOAD",
     "TENSIONER-FILLET-REJUDGE",
     "TENSIONER-SLOT-CONTACT"
    ],
    "dep_reason": {
+    "TENSIONER-CORNER": "judges the reshaped corner",
     "DRYFIRE-EA-LOAD": "its loads",
     "TENSIONER-FILLET-REJUDGE": "the Tensioner rows on his current part",
     "TENSIONER-SLOT-CONTACT": "the knob-slot number the verdict needs"
@@ -483,11 +486,15 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
+    "PLATE-ROUNDS-CAD",
+    "TENSIONER-CORNER",
     "KNOB-M6X20-CAD",
     "TRIG-SELFHOLD",
     "TRIG-STOP-TRIM"
    ],
    "dep_reason": {
+    "PLATE-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
+    "TENSIONER-CORNER": "it saves his CAD; one resync after the last edit",
     "KNOB-M6X20-CAD": "reads the CAD that task saves",
     "TRIG-SELFHOLD": "it may save a new trigger shape in his CAD",
     "TRIG-STOP-TRIM": "saves both trigger halves"
@@ -621,6 +628,110 @@
    "est_h": 1.0,
    "mem_class": "medium",
    "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-SHOT-START",
+   "tier": 2,
+   "priority": 35,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shot.py px2_twin/web/3d/test_toy_trigger.py",
+   "title": "Play: sometimes the shot moves only the trigger parts and not the string: every break shoots, or says plainly why not (Gabriel 12-21)",
+   "spec": "run2/specs/PLAY-SHOT-START.md",
+   "acceptance": [
+    "A table of every state where a break left the string still; from each one the string now moves together with the trigger parts, or the page shows the plain reason and the way out; no state waits for ever or leaves the lever dead; tests fail on today's code; no sim number changed."
+   ],
+   "est_h": 1.5,
+   "mem_class": "browser",
+   "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-CONTACT-FREEZE",
+   "tier": 2,
+   "priority": 35,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_loads.py px2_twin/web/3d/test_toy_lever.py",
+   "title": "Play: the page freezes again at the first carriage-string contact: no main-thread build of the plate peaks, also on a busy PC, with a test (Gabriel 12-21)",
+   "spec": "run2/specs/PLAY-CONTACT-FREEZE.md",
+   "acceptance": [
+    "Longest frame at the first contact under 100 ms from a fresh page, with the worker late or failing too; peaks unchanged to the bit once shown; a test fails on today's code."
+   ],
+   "est_h": 1.5,
+   "mem_class": "browser",
+   "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
+   "id": "PLATE-ROUNDS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "PLATE-CORNER-FILLET"
+   ],
+   "dep_reason": {
+    "PLATE-CORNER-FILLET": "draws the shape that study found, once audited"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Right carriage plate: a 1.2 mm round at the lane-to-head corner and a 0.35 mm round in the screw recess, in his CAD (u 0.984 -> 0.85)",
+   "spec": "run2/specs/PLATE-ROUNDS-CAD.md",
+   "acceptance": [
+    "Both corners at u 0.85 or under on the saved shape, nothing touches folded or cocking, screw seat settled, only the intended files changed, backup path noted, one simple old-against-new picture."
+   ],
+   "est_h": 1.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TENSIONER-CORNER",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "TENSIONER-FILLET-REJUDGE"
+   ],
+   "dep_reason": {
+    "TENSIONER-FILLET-REJUDGE": "starts from its STEP and solve of his current part"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Tensioner rear corner reshaped so a dry fire stays under the design target (u 0.88-1.02 today at the new loads), in his CAD",
+   "spec": "run2/specs/TENSIONER-CORNER.md",
+   "acceptance": [
+    "Shapes compared at the same loads, the smallest edit that meets the target saved in his CAD with nothing touching, only the intended files changed, backup path noted, one simple old-against-new picture."
+   ],
+   "est_h": 2.0,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-RING",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "DRYFIRE-EA-LOAD",
+    "PLAY-SHOT-START"
+   ],
+   "dep_reason": {
+    "DRYFIRE-EA-LOAD": "uses its repaired poses past brace",
+    "PLAY-SHOT-START": "both change shot_play.js"
+   },
+   "tests": "tests/test_line_endings.py tests/test_twin_ring.py px2_twin/sims/shot_dynamics/test_past_brace.py px2_twin/sims/shot_dynamics/test_ringdown.py px2_twin/web/3d/test_toy_shot.py px2_twin/web/3d/test_shot.py",
+   "title": "A dry fire keeps moving until it settles, in the timeline and in Play, from a computed motion (Gabriel 12-21, not a priority)",
+   "spec": "run2/specs/DRYFIRE-RING.md",
+   "acceptance": [
+    "Dry, the timeline and Play run past brace to the settle test, end within one timeline sample of each other and come to rest without a jump; energy closes and half step agrees; bolt-shot numbers and DRYFIRE-EA-LOAD's peaks unchanged; assumed inputs labelled."
+   ],
+   "est_h": 3.0,
+   "mem_class": "browser",
+   "test_budget_min": 45,
    "audit": "full"
   },
   {

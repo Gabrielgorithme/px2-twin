@@ -7,7 +7,8 @@ Model against model, every reference computed here (no number pinned):
 2. Play against the server's timeline (same build, bolt, EA, fetched here with the page's own loadTwinTimeline): exit
    speed, exit time and peak loads in the HUD equal the timeline's point result exactly as stored; at 10 shot times the
    sample's scalars agree within T-state; the release seam is blended inside the sim's slack interval and marked;
-   the slow motion (1/400, eased to 1/20 through the ring-down, shown, changeable); the HUD's provenance;
+   the slow motion (1/400 to the end of the ring-down, as the timeline's, shown, changeable); the HUD's provenance;
+   the wobble's end and its time on screen against the timeline's own shot clock, with bolts and dry (RING_JS);
 3. packs: grid bolts start with no wait (no `computing`), another whole-grain value (203 gr) shows `computing` once,
    then is kept; no fetch at the break; 203 gr is its own run (its pack, replayed, against the Python replay);
 4. the dry fire (warning chip, run to the model's valid end, display-only settle with its "not modelled" marker), the
@@ -220,6 +221,46 @@ TIMELINE_JS = r"""(async (gr, ea) => {
   return { point, rows, row: p.shot && p.shot.row ? { v: p.shot.row.v_bolt_mps, t_exit: p.shot.row.t_exit_ms, eff: p.shot.row.efficiency, KE: p.shot.row.KE_bolt_J } : null, bolt: p.shot && p.shot.bolt_gr, ea: p.shot && p.shot.ea_kN };
 })(%GR%, %EA%)"""
 
+# PLAY-RING-SETTLE (Gabriel 12-21: Play's wobble "until it all settles, like the timeline does"). The timeline side is
+# the page's own ShotMode.clock over the payload's shot samples, stepped at 60 Hz; the Play side the controller's frames.
+RING_JS = r"""(async (gr, ea) => {
+  const C = await import('/web/3d/cycle.js'), SM = await import('/web/3d/shot.js');
+  const p = await C.loadTwinTimeline({ build: %BUILD%, bolt_gr: gr, dry_fire: gr === null, ea_kN: ea, ringdown: C.TWIN_RINGDOWN });
+  const sm = new SM.ShotMode({ build: %BUILD%, scene: null, onPayload: () => {} });
+  sm.buildBolt = () => {}; sm.useTimes(p);
+  const T = sm.T, tEnd = T[T.length - 1].t, dt = 1 / 60;
+  const audEnd = p.shot.ringdown.audited_end_ms / 1e3;
+  let u = sm.uOfTime(audEnd), nT = 0;
+  for (let v; nT < 20000 && (v = sm.clock(u, dt)) !== null; nT++) u = v;
+  const t = PX2V.toy; t.reset('cocked'); t.frame(0);
+  if (gr !== null) { t.selectBolt(gr); t.loadBolt(); }
+  const w = t.shotWait(gr === null ? 'dry@' + ea : t.shot().loaded.key); if (w) await w;
+  t.frame(dt); t.grab('trigger'); for (let k = 1; k <= 40 && !t.fired(); k++) t.frame(dt, null, 4.2 * k / 40); t.release('trigger');
+  // the controller alone (shot_play.js), without the scene's draw: what mode.js calls each frame
+  const ctl = t.shotCtl, live = { sample: { shapes: {}, poses: {}, scalars: {}, notes: [], forces: [] }, payload: { bowSerial: 0 }, bowOn: null };
+  const geo = () => { const g = ctl.write(live).g; return [g.nock_x, g.tx, g.ty, g.cam_phi]; };
+  const out = { tl_end_ms: tEnd * 1e3, tl_step_ms: (tEnd - T[T.length - 2].t) * 1e3, tl_wall_s: nT * dt, stop: p.shot.ringdown.stop_reason };
+  let nR = 0, prev = null, ringStep = 0, settleStep = 0, last = null, settleN = 0, first = null;
+  for (let k = 0; k < 20000; k++) {
+    const st = ctl.frame(dt);
+    if (st === 'done') break;
+    if (ctl.run.phase === 'run' && ctl.run.t < audEnd) continue;
+    const g = geo(), d = prev ? Math.abs(g[0] - prev[0]) : 0;
+    if (ctl.run.phase === 'run') { nR++; ringStep = Math.max(ringStep, d); }
+    else { settleN++; settleStep = Math.max(settleStep, d); first ||= { t_ms: ctl.run.t * 1e3, nock: g[0] - ctl.restGeo.nock_x, cam: g[3] - ctl.restGeo.cam_phi, blend: ctl.last.blend.text }; }
+    prev = g; last = g;
+  }
+  const R = ctl.restGeo;
+  Object.assign(out, { play_end_ms: ctl.run.t * 1e3, play_wall_s: nR * dt, settle_wall_s: settleN * dt, ring_step_mm: ringStep, settle_step_mm: settleStep, at_settle: first,
+    left: { nock_mm: Math.abs(last[0] - R.nock_x), tip_mm: Math.hypot(last[1] - R.tx, last[2] - R.ty), cam_deg: Math.abs(last[3] - R.cam_phi) } });
+  t.reset('rest'); t.frame(0);
+  return out;
+})(%GR%, %EA%)"""
+
+# during the wobble the lever can be grabbed again (Gabriel 12-20): the grab ends the replay, rest and uncocked
+REGRAB_JS = r"""((s) => { const t = PX2V.toy; t.shotAt(s); const before = t.shot().run.phase; t.grab('lever'); t.step(1);
+  const r = { before, run: t.shot().run, fired: t.fired(), held: t.state().parts.lever.held }; t.release('lever'); t.reset('rest'); t.frame(0); return r; })(%T%)"""
+
 FIRE_JS = r"""(async (gr) => {
   const t = PX2V.toy; t.pause(true); t.reset('cocked'); t.frame(0);
   if (gr !== null) { t.selectBolt(gr); t.loadBolt(); const k = t.shot().loaded.key; const w = t.shotWait(k); if (w) await w; }
@@ -348,18 +389,18 @@ def test_play_shot(twin_server):
         assert abs(seam["g"]["nock_x"] - seam["g0"]["nock_x"]) < abs(seam["seam"]["nock_mm"])  # between the two models
         report["seam"] = seam["seam"]
 
-        # slow motion: 1/400 to BAL-03's end, eased to 1/20 through the ring-down; shown; changeable
+        # slow motion: 1/400 to the end of the ring-down (Gabriel 12-21; before, eased to 1/20 there); shown; changeable
         slow = c.js(r"""(() => { const t = PX2V.toy; t.reset('cocked'); t.frame(0); t.selectBolt(154); t.loadBolt(); t.frame(1 / 60);
             t.grab('trigger'); for (let k = 1; k <= 40 && !t.fired(); k++) t.frame(1 / 60, null, 4.2 * k / 40); t.release('trigger');
-            const rows = []; let n = 0;
-            while (t.shot().run && n < 5000) { t.frame(1 / 60); n++; const s = t.shot(); if (s.run) rows.push({ t: s.run.t, f: s.factor, chip: s.chips.stime, ph: s.run.phase }); }
+            const rows = []; let n = 0, wall = 0;  // past 12 ms in 0.1 s frames (the page's longest): 55 s of wobble at 1/400
+            while (t.shot().run && n < 5000) { const dt = rows.length && rows.at(-1).t > 0.012 ? 0.1 : 1 / 60; t.frame(dt); n++; wall += dt; const s = t.shot(); if (s.run) rows.push({ t: s.run.t, f: s.factor, chip: s.chips.stime, ph: s.run.phase }); }
             for (let k = 0; k < 3; k++) t.frame(0.2);
             const s = t.shot();
-            return { first: rows.slice(0, 3), mid: rows.filter((r) => r.t > 0.03 && r.ph === 'run').slice(0, 2), n, end: { restDone: s.restDone, chips: s.chips, loaded: s.loaded },
+            return { first: rows.slice(0, 3), mid: rows.filter((r) => r.t > 0.03 && r.ph === 'run').slice(0, 2), n, wall, end: { restDone: s.restDone, chips: s.chips, loaded: s.loaded },
               latch: t.latch(), lever: t.state().parts.lever.x, holder: t.sample().string_holder, trig: t.trig() }; })()""")
         ev = {e["name"]: e["t_ms"] for e in P["events"]}
         assert all(abs(r["f"] - 1 / 400) < 1e-15 and "1/400×" in r["chip"] for r in slow["first"]), slow["first"]
-        assert all(abs(r["f"] - 1 / 20) < 1e-12 and "1/20×" in r["chip"] for r in slow["mid"]), slow["mid"]
+        assert all(abs(r["f"] - 1 / 400) < 1e-15 and "1/400×" in r["chip"] for r in slow["mid"]) and slow["mid"], slow["mid"]
         t_last = P["series"]["t"][-1] * 1e3  # the baked run's last time (ringdown.py's end, the event 'end')
         assert abs(t_last - ev["end"]) < 1e-6
         assert slow["end"]["restDone"][-1]["key"].startswith("154gr") and abs(slow["end"]["restDone"][-1]["t_end_ms"] - t_last) < 1e-9
@@ -368,7 +409,23 @@ def test_play_shot(twin_server):
         changed = c.js("(() => { document.getElementById('toy-chip-stime').click(); PX2V.toy.frame(1 / 60); PX2V.toy.frame(0.2); const s = PX2V.toy.shot(); document.getElementById('toy-chip-stime').click(); document.getElementById('toy-chip-stime').click(); document.getElementById('toy-chip-stime').click(); document.getElementById('toy-chip-stime').click(); PX2V.toy.frame(0.2); return { f: s.slow0, chip: s.chips.stime, back: PX2V.toy.shot().slow0 }; })()")
         assert abs(changed["f"] - 1 / 1000) < 1e-15 and "1/1000×" in changed["chip"] and abs(changed["back"] - 1 / 400) < 1e-15, changed
         report["slow"] = {"launch_factor": slow["first"][0]["f"], "ring_factor": slow["mid"][0]["f"] if slow["mid"] else None,
-                          "frames_at_60Hz": slow["n"], "wall_s": slow["n"] / 60, "run_end_ms": ev["end"]}
+                          "frames": slow["n"], "wall_s": slow["wall"], "run_end_ms": ev["end"]}
+
+        # the wobble after the shot: Play's end, time on screen and coming to rest against the timeline's
+        report["ring"] = {}
+        for g in (190, 250, None):
+            _get(base, f"/api/twin/toy_pack?build={BUILD}&part=shot&bolt_gr={_label(g)}&ea_kN={ea}")
+            q = c.js(RING_JS.replace("%BUILD%", json.dumps(BUILD)).replace("%GR%", json.dumps(g)).replace("%EA%", json.dumps(ea)))
+            report["ring"][_label(g)] = q
+            assert abs(q["play_end_ms"] - q["tl_end_ms"]) <= q["tl_step_ms"], (g, q)
+            assert q["play_wall_s"] >= q["tl_wall_s"] - 1.5 / 60, (g, q)  # a frame's rounding of the start
+            assert q["left"]["nock_mm"] < 0.1 and q["left"]["tip_mm"] < 0.1 and q["left"]["cam_deg"] < 0.1, (g, q)
+            # no jump: the blend to rest never moves the string faster than the run itself did
+            assert q["settle_step_mm"] <= q["ring_step_mm"], (g, q)
+        c.js(FIRE_JS.replace("%GR%", "190"))
+        rg = c.js(REGRAB_JS.replace("%T%", "0.09"))
+        assert rg["before"] == "run" and rg["run"] is None and rg["fired"] is None and rg["held"], rg
+        report["ring"]["regrab_at_90ms"] = rg
 
         # ---------------------------------------------------- 3. packs: grid, computing once, own run, no fetch at the break
         log = c.js("PX2V.toy.shot().log")

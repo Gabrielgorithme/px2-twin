@@ -312,3 +312,28 @@ def test_run2_loads_every_coord_module_it_names():
     finally:
         sys.path.remove(str(COORD.parent))
         sys.modules.pop("run2_under_test", None)
+
+
+def test_winder_suite_counts_a_file_as_passed_only_when_every_test_ran_and_passed(tmp_path):
+    """Gabriel 12-22: slow tests on Winder. A skip or an empty run there is not a pass; "nothing selected" is, as here."""
+    w = _load("winder_suite")
+
+    def junit(*cases: str) -> dict:
+        x = tmp_path / "r.xml"
+        x.write_text("<testsuites><testsuite>" + "".join(f'<testcase classname="m" name="t{i}">{c}</testcase>'
+                                                         for i, c in enumerate(cases)) + "</testsuite></testsuites>")
+        return w.read_junit(str(x))
+    assert w.verdict(0, junit("", "")) == "pass"
+    assert w.verdict(0, junit("", "<skipped/>")) == "skip"
+    assert w.verdict(1, junit("", "<failure/>")) == "fail"
+    assert w.verdict(1, junit("<error/>")) == "fail"
+    assert w.verdict(5, junit()) == "none" and w.verdict(5, None) == "none"
+    assert w.verdict(0, junit()) == "error" and w.verdict(3, junit("")) == "error" and w.verdict(0, None) == "error"
+
+
+def test_run_watch_soft_stop_is_not_run_down():
+    rw = _load("run_watch")
+    assert rw.is_up(True, 10, False)
+    assert not rw.is_up(True, 400, False)       # a hung loop
+    assert rw.is_up(True, 4000, True)           # soft stop: the last sessions are finishing
+    assert not rw.is_up(False, 10, True) and not rw.is_up(False, 10, False)

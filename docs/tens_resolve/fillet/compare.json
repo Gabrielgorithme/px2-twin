@@ -1,0 +1,51 @@
+{
+ "label": "measured (CAD read-back)",
+ "volume_mm3": {
+  "old": 19772.795,
+  "new": 19773.596
+ },
+ "untouched_faces_area_mm2": {
+  "bspline": {
+   "old": 70.97,
+   "new": 70.984
+  },
+  "cone": {
+   "old": 273.54,
+   "new": 273.54
+  },
+  "cylinder": {
+   "old": 2260.209,
+   "new": 2260.169
+  },
+  "plane": {
+   "old": 5502.001,
+   "new": 5501.999
+  },
+  "sphere": {
+   "old": 19.297,
+   "new": 19.297
+  },
+  "torus": {
+   "old": 55.885,
+   "new": 55.885
+  }
+ },
+ "touched_faces_area_mm2": {
+  "underside plane z 17.9": {
+   "old": 295.714,
+   "new": 288.965
+  },
+  "block sides y 10.5 / -10.6": {
+   "old": 520.889,
+   "new": 517.667
+  },
+  "R2 corners": {
+   "old": 26.844,
+   "new": 29.005
+  }
+ },
+ "Fillet25_faces_area_mm2": [
+  3.502,
+  3.501
+ ]
+}
