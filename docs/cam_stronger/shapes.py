@@ -33,14 +33,22 @@ SHAPES: dict[str, dict] = {
     # s6 with the pad running out over R3 toward the string post (full height up to x 0.4), so that it does not end in a
     # sharp inside corner against the plate's deep part at (1.6, 11.3): 490 MPa there on s5's fine mesh
     "s7": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.4), post="blend", low=dict(y_end=-6.0, r_end=3.0)),
+    # s7 with the post blend at R8 instead of R4 (same 0.5 mm height): the post foot was s7's highest spot
+    "s8": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.4), post="blend", R_post=8.0, low=dict(y_end=-6.0, r_end=3.0)),
+    # s8 with the raised floor's R0.5 round against the lobe wall opened to R1.5 where the wall curls round the hub (y 8.5 to
+    # 13.5, far from the string), fading back to R0.5 at both ends: stiffens the neck over s8's highest spot, the hub step
+    "s9": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.4), post="blend", R_post=8.0, low=dict(y_end=-6.0, r_end=3.0), lobe=1.5),
+    # s9 with the pad running out 0.4 mm later and today's R4 + R0.2 hub blend carried on along the hub to the window's tip:
+    # the run-out of s7 to s9 uncovered a sharp 0.15-0.25 mm step at the hub (337 MPa at (0.58, 11.17, -0.48) once refined)
+    "s10": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.8), post="blend", R_post=8.0, low=dict(y_end=-6.0, r_end=3.0), lobe=1.5, toe=True),
     "s4": dict(pad=dict(z=-0.5, x_end=-15.5, y_end=5.6, r_end=3.0), post="flat", y_flat=-12.5),
 }
 
 
 def step_of(tag: str) -> str:
-    """The trial's file; s5 to s7 are .brep (gmsh's STEP writer crashes on those unions; same solid, OpenCASCADE's own format).
+    """The trial's file; s5 to s10 are .brep (gmsh's STEP writer crashes on those unions; same solid, OpenCASCADE's own format).
     tools/fe hashes the path, not the content: a changed shape needs a new tag."""
-    ext = "brep" if tag in ("s5", "s6", "s7") else "step"
+    ext = "brep" if tag in ("s5", "s6", "s7", "s8", "s9", "s10") else "step"
     return BASE if tag == "today" else f"docs/fe/inputs/LeftCam_STRONGER_{tag}.{ext}"
 
 
@@ -109,13 +117,13 @@ def _low(occ, cam, p):
     return [d for d in out if d[0] == 3]
 
 
-def _post(occ, cam, kind, y_flat=-11.5):
+def _post(occ, cam, kind, y_flat=-11.5, R=4.0):
     z0, z1 = 0.1, 0.6
     if kind == "flat":
         sec = _section(occ, cam, 0.05, 0.0, y_flat, 18.0, 13.5)
         return [d for d in occ.extrude(sec, 0, 0, z1 - 0.05) if d[0] == 3]
-    # R4 tangent to the floor, then R0.2 up to the wall (R4.0 post) at z 0.6, as the hub blend
-    R, r = 4.0, 0.2
+    # R (4, s8: 8) tangent to the floor, then R0.2 up to the wall (R4.0 post) at z 0.6, as the hub blend
+    r = 0.2
     zc, rc = z1, POST_R + r                                  # small arc's centre (radius from the post axis, z)
     ZC = z0 + R
     dz = ZC - zc
@@ -137,6 +145,44 @@ def _post(occ, cam, kind, y_flat=-11.5):
 
 
 POST_R = 4.0
+LOBE_C, LOBE_R = (0.864509, 11.467459), 4.0        # the lobe wall's arc, part frame (from the STEP's own edge)
+
+
+def _toe(occ, cam):
+    """R4 + R0.2 from the plate's underside z 0 to the hub's edge at z -0.6, along that edge's straight part."""
+    R, r, z1 = 4.0, 0.2, -0.6
+    p0, u, L = (-1.0, 10.9591), (math.cos(0.119248), math.sin(0.119248)), 3.2           # hub edge (-1.310, 10.922) - (1.636, 11.275)
+    RC = r + math.sqrt((R - r) ** 2 - (R + z1) ** 2)              # large arc's centre, distance out of the hub edge
+    ux, uz = (r - RC) / (R - r), (z1 + R) / (R - r)
+    def q(o, z):
+        return occ.addPoint(p0[0] - u[1] * o, p0[1] + u[0] * o, z)
+    A, T, D = q(RC, 0), q(RC + R * ux, -R + R * uz), q(0, z1)
+    B, C = q(-0.4, z1), q(-0.4, 0.2)
+    E = q(RC, 0.2)
+    cu = [occ.addCircleArc(A, q(RC, -R), T), occ.addCircleArc(T, q(r, z1), D), occ.addLine(D, B), occ.addLine(B, C), occ.addLine(C, E), occ.addLine(E, A)]
+    f = occ.addPlaneSurface([occ.addCurveLoop(cu)])
+    bar = [d for d in occ.extrude([(2, f)], u[0] * L, u[1] * L, 0) if d[0] == 3]
+    sec = _section(occ, cam, 0.25, -2.0, 10.0, 2.3, 13.5)
+    pr = [d for d in occ.extrude(sec, 0, 0, z1 - 0.25) if d[0] == 3]
+    out, _ = occ.intersect(bar, pr)
+    return [d for d in out if d[0] == 3]
+
+
+def _lobe(occ, R):
+    """Variable round, floor z 0.6 to the lobe wall: R along the arc, R0.45 at the ends (inside today's R0.5 round)."""
+    a0, a1, r0, z0 = math.radians(158.2), math.radians(240.0), 0.45, 0.6
+    wires = []
+    for i in range(13):
+        t = i / 12
+        f = min(1.0, min(t, 1 - t) / 0.3)
+        rr = r0 + (R - r0) * f * f * (3 - 2 * f)
+        a = a0 + t * (a1 - a0)
+        def q(off, z):                      # off = distance out of the wall, toward the arc's centre
+            return occ.addPoint(LOBE_C[0] + (LOBE_R - off) * math.cos(a), LOBE_C[1] + (LOBE_R - off) * math.sin(a), z)
+        A, B, C, D, E = q(-0.4, 0.3), q(rr, 0.3), q(rr, z0), q(0.0, z0 + rr), q(-0.4, z0 + rr)
+        cu = [occ.addLine(A, B), occ.addLine(B, C), occ.addCircleArc(C, q(rr, z0 + rr), D), occ.addLine(D, E), occ.addLine(E, A)]
+        wires.append(occ.addWire(cu))
+    return [d for d in occ.addThruSections(wires, makeSolid=True) if d[0] == 3]
 
 
 def build(tag: str, out: str | None = None, base: str | None = None, parts: str = "pad,post") -> dict:
@@ -152,9 +198,13 @@ def build(tag: str, out: str | None = None, base: str | None = None, parts: str 
         if s.get("pad") and "pad" in parts:
             adds += _pad(occ, cam, s["pad"])
         if s.get("post") and "post" in parts:
-            adds += _post(occ, cam, s["post"], s.get("y_flat", -11.5))
+            adds += _post(occ, cam, s["post"], s.get("y_flat", -11.5), s.get("R_post", 4.0))
         if s.get("low") and "post" in parts:
             adds += _low(occ, cam, s["low"])
+        if s.get("lobe"):
+            adds += _lobe(occ, s["lobe"])
+        if s.get("toe"):
+            adds += _toe(occ, cam)
         av = [round(occ.getMass(*a), 3) for a in adds]
         res, _ = occ.fuse([cam], adds)
         vols = [d for d in res if d[0] == 3]

@@ -1,4 +1,4 @@
-"""CAM-STRONGER: knife edges on the new metal of s7. Material angle at every sharp convex edge of a fine surface mesh, in
+"""CAM-STRONGER: knife edges on the new metal of s8. Material angle at every sharp convex edge of a fine surface mesh, in
 the pad's box and the post blend's box (edge_wedges.py's ring test fails on the .brep). Under 30 deg = knife edge.
   python docs/cam_stronger/knife.py
 """
@@ -15,7 +15,7 @@ sys.path.insert(0, str(REPO))
 from docs.cam_stronger.shapes import step_of  # noqa: E402
 
 out = {}
-for tag in ("today", "s7"):
+for tag in ("today", "s8"):
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     gmsh.model.occ.importShapes(str(REPO / step_of(tag)))

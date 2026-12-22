@@ -241,6 +241,46 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-22T14:02:45"
+  },
+  "camstrB_today_dry_mid": {
+   "slot": "camstrB_today_dry_mid",
+   "key": "17e5cf72c59e6c76",
+   "name": "camstrB_today_dry_mid",
+   "where": "winder",
+   "peak_vm": 754.0229393176953,
+   "peak_at": [
+    -65.35574866536538,
+    70.10900817358406,
+    23.917207
+   ],
+   "u": 1.639180302864555,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.024071351882243876,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T14:22:44"
+  },
+  "camstrB_s9_shot_mid": {
+   "slot": "camstrB_s9_shot_mid",
+   "key": "93c547e985148c9d",
+   "name": "camstrB_s9_shot_mid",
+   "where": "winder",
+   "peak_vm": 337.02514249376117,
+   "peak_at": [
+    -66.71298333428248,
+    73.90128469524342,
+    22.84210557348909
+   ],
+   "u": 0.7326633532473069,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02351664989723009,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T14:39:34"
   }
  }
 }
