@@ -486,6 +486,7 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
+    "BOLTGUIDE-WALLS",
     "TRIG-CHEEK-REJUDGE",
     "PLATE-ROUNDS-CAD",
     "TENSIONER-CORNER",
@@ -494,6 +495,7 @@
     "TRIG-STOP-TRIM"
    ],
    "dep_reason": {
+    "BOLTGUIDE-WALLS": "one resync takes the guide in too; the coordinator drops this link if the guide is late or parks (lock 6: it never blocks another task)",
     "TRIG-CHEEK-REJUDGE": "it may save his CAD; one resync after the last edit",
     "PLATE-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "TENSIONER-CORNER": "it saves his CAD; one resync after the last edit",

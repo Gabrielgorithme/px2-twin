@@ -37,6 +37,7 @@ His Tensioner fillet (saved 12-21 19:49), KNOB-M6X20-CAD and possibly TRIG-SELFH
 - Audit tier hint: full
 
 ## Depends on
+- BOLTGUIDE-WALLS: the new `BoltGuide` shape is taken in here too. It never blocks this task (lock 6): if the link is dropped, note the guide as still to sync.
 - KNOB-M6X20-CAD, TRIG-SELFHOLD, TRIG-STOP-TRIM: reads the CAD those tasks save.
 
 ## Out of scope; stop and park if
