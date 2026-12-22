@@ -36,7 +36,7 @@ Smallest gap with the knob anywhere in its slot, both sides, Load and Preload (`
 | Cable | 12.0 | 3.2, today's place only: the cable follows its knob | 9.6 |
 | Carriage, nearest part (SafetyBolt) | 18.2 | 18.2 | 15.4 |
 | Arm plates | 20.0 | 20.0 | 17.9 |
-| Riser, limbs | over 25 (limb 39.9 from the whole screw at today's place) | over 25 | over 25 |
+| Riser, limbs | over 20 | over 20 (limb 39.9 at today's place) | over 17.9 |
 
 - **Carriage stroke:** the widest carriage or arm part at this height reaches |y| 21.7; the screw starts at |y| 34.6. That
   leaves 12.9 mm in plan wherever the carriage is. (One stray part is left out: see Decisions, last line.)
