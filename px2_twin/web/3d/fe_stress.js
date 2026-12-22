@@ -1037,11 +1037,7 @@ export class FEStressView {
           this._attachBasis(summary, rec, dm.urls.basis, nVerts, lvl);
           // GPU-MOVE: the baked field shows at once; the moving lines (lite 10.6 MB, full 42.3 MB) attach when they
           // arrive, and the next paint draws the loaded samples in mode 3.
-          this._movingRec(summary, lvl, nVerts).then((mv) => {
-            if (!mv) return;
-            rec.moving = mv;
-            if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
-          });
+          this._attachMoving(summary, rec, lvl, nVerts);
           if (lvl === this.detailLevel()) this.data.set(summary.id, rec);
           if (priority || this._state[summary.part]?.summary?.id === summary.id) this.onReady();
           return rec;
@@ -1086,6 +1082,20 @@ export class FEStressView {
       });
     this._pending.set(summary.id, pr);
     return pr;
+  }
+
+  // PLAY-CONTACT-FREEZE: going from full to lite detail (Play's automatic lite on a slow PC does), the browser answers some
+  // of the Range requests short from its cached full file (measured 12-22: 19561 of 59364 bytes, whole when asked
+  // again); such a field kept its reference picture for good. Asked again as _retryLater does, up to 6 times.
+  _attachMoving(summary, rec, lvl, nVerts, tries = 0) {
+    this._movingRec(summary, lvl, nVerts).then((mv) => {
+      if (mv) {
+        rec.moving = mv;
+        if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+      } else if (tries < 6 && summary?.scaling?.mode === "moving" && summary.moving_urls) {
+        setTimeout(() => this._attachMoving(summary, rec, lvl, nVerts, tries + 1), 1500 * (tries + 1));
+      }
+    });
   }
 
   // GPU-MOVE: a moving field's three files at this level (lite: the prefixes, by Range), built once per file set

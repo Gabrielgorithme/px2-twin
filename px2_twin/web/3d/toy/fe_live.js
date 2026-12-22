@@ -187,7 +187,7 @@ export function movingEntryFromPins(pins, uPeak, validUMax, refVal, uRef) {
 // page shows "being prepared", fe_stress.js), never the reference field's. drawn: the page holds the field's moving lines,
 // so the colours are already the live ones.
 export const peakPending = (e, drawn) => ({ ...e, peak_pending: true,
-  reason: drawn ? `${e.reason}; the peak is being prepared` : "moving load: the field's moving data is loading, the colours are its reference picture until then; the peak is being prepared" });
+  reason: drawn ? `${e.reason}; the peak is being prepared` : "moving load: the field's moving data has not loaded yet, the colours are its reference picture until then; the peak is being prepared" });
 
 const FREE_HOLDERS = ["brace", "free"];
 export function movingNoPin(entry, sample) {
