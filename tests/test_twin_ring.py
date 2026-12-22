@@ -139,3 +139,21 @@ def test_extrapolated_geometry_marked(answers, mode):
     if mode == "dry":
         assert rg["past_brace_poses"] == "solved" and rg["beta_min_mm"] >= rg["beta_solved_mm"]
     assert rg["open_finding"] is None
+
+
+def test_string_clearance_sees_a_centreline_inside_a_part(tmp_path):
+    """The dry fire's string where it crosses the BoltGuide's front cradle: its centreline is inside the wall, so the depth
+    is more than the string's radius. The tool skipped its inside test on every part of an export (split vertices, read as
+    not watertight), and the depth stopped at the radius (0.89 mm told for 1.34)."""
+    import importlib
+    import json
+
+    sc = importlib.import_module("px2_twin.web.3d.checks.string_clearance")
+    line = {"points_B": [[-17.5, 0.0, 24.942], [-17.5, 6.0, 24.942]]}
+    pay, out = tmp_path / "p.json", tmp_path / "o.json"
+    pay.write_text(json.dumps({"samples": [{"phase": "after_shot", "segment": "ring_down", "poses": {},
+                                            "shapes": {"string_primary_left": line}}]}), encoding="utf-8")
+    sc.main(["--payload", str(pay), "--mesh", "px2_2026-12-21", "--out", str(out)])
+    g = next(g for g in json.loads(out.read_text(encoding="utf-8"))["groups"] if g["node"] == "BoltGuide#1")
+    assert g["centre_inside"] and g["mesh_closed"]
+    assert g["depth_mm"] == pytest.approx(1.34, abs=0.05) and g["depth_mm"] > g["r_mm"]

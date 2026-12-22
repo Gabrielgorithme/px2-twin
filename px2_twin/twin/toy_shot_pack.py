@@ -105,7 +105,7 @@ DRY_AFTER = ("Dry fire: the baked run goes past the string's first stop, through
              "ringdown.py ends it (its stop reason, served in ring.summary); then a display blend to rest (no sim). In the "
              "run, the string's damping is assumed and is its only loss, so the real bow settles sooner; a slack string is "
              "drawn straight. The string leaving the cam tracks, the string or parts hitting each other (its path crosses "
-             "the BoltGuide's front cradle, 0.9 mm deep) and anything breaking are not modelled.")
+             "the BoltGuide's front cradle, 1.3 mm deep) and anything breaking are not modelled.")
 
 
 def tolerances(full: dict[str, np.ndarray], e_shot: float) -> dict[str, float]:
