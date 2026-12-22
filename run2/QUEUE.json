@@ -946,6 +946,54 @@
    "audit": "full"
   },
   {
+   "id": "DRYFIRE-GAINS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "DRYFIRE-REJUDGE",
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "DRYFIRE-REJUDGE": "the loads and the list of parts over the target",
+    "CAD-RESYNC-NEXT": "the edits so far reach the twin and the machining files first"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Small shape gains for the parts close to the limit in a dry fire (cable knob lip, limb clamp, Tensioner, rear limb holder), in his CAD (Gabriel 12-22)",
+   "spec": "run2/specs/DRYFIRE-GAINS.md",
+   "acceptance": [
+    "Old and new u at 3481 N for each of the four parts, new shape in his CAD or the reason it stays, backup path noted, one simple old-against-new picture."
+   ],
+   "est_h": 2.5,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-RESYNC-LAST",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "deps": [
+    "DRYFIRE-GAINS",
+    "CAM-STRONGER"
+   ],
+   "dep_reason": {
+    "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
+    "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin and the machining files",
+   "spec": "run2/specs/CAD-RESYNC-LAST.md",
+   "acceptance": [
+    "cad_stale has no live row behind his CAD except the reference row; machining files newer than every CAD file; accept commands written."
+   ],
+   "est_h": 1.5,
+   "mem_class": "heavy",
+   "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
    "id": "CUT-GATE",
    "tier": 2,
    "mode": "auto",
@@ -955,6 +1003,7 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
+    "CAD-RESYNC-LAST",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
@@ -964,7 +1013,8 @@
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
-    "CAD-RESYNC-NEXT": "the last read of his CAD",
+    "CAD-RESYNC-NEXT": "the edits up to 12-22 noon",
+    "CAD-RESYNC-LAST": "the last read of his CAD",
     "BUILD-DOCS-FIX": "the bench sheet the parts are fitted by",
     "DRYFIRE-REJUDGE": "the dry-fire margins",
     "PLATE-CORNER-FILLET": "the carriage plates' weak corner",
