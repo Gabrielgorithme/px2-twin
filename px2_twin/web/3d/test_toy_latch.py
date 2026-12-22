@@ -57,7 +57,9 @@ def test_latch_file_is_pure():
     assert not re.search(r"\bimport\(", code)
     for word in ("document", "window", "THREE", "requestAnimationFrame", "performance", "Date", "Math.random"):
         assert not re.search(rf"\b{re.escape(word)}\b", code), f"latch.js uses {word}"
-    assert "trigger.js" not in code and "released" not in re.sub(r"\"[^\"]*\"", "", code).split("TOY-TRIG")[0] or True
+    # the trigger's dynamics and the `released` state belong to toy/trigger.js (TOY-TRIG), in code or in a string
+    for word in ("trigger.js", "released"):
+        assert word not in code, f"latch.js uses {word}"
 
 
 # ---------------------------------------------------------------------------------------------- helpers
@@ -335,7 +337,9 @@ def test_play_latch(twin_server):
     assert not diff, [(k, stow["hand"]["latch"].get(k), stow["preset"]["latch"].get(k)) for k in diff]
     for part in ("poses", "scalars", "shapes", "string_holder", "forces", "contacts"):
         assert stow["hand"]["sample"][part] == stow["preset"]["sample"][part], part
-    assert stow["hand"]["strip"].replace("phys", "") .split("bolt")[0] == stow["preset"]["strip"].split("bolt")[0] or True
+    # the whole strip reads the same, but for the physics time per frame (device timing)
+    strip = {k: re.sub(r"\bphys (–|[\d.]+ ms/frame)", "phys", stow[k]["strip"]) for k in ("hand", "preset")}
+    assert "latch: cocked" in strip["hand"] and strip["hand"] == strip["preset"], strip
     # T-state: the cocked sample against the timeline's latched (stowed) sample
     tl, pl = stow["timeline"], stow["preset"]["sample"]
     tstate = {}
