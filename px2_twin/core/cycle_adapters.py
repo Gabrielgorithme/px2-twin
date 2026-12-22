@@ -1765,7 +1765,7 @@ class CycleModel:
             s.notes.append("bow past brace (beta < 0): " + (
                 "cam axle, cam and tip angles from the solved past-brace poses; the drawing keeps" if t_xy else
                 "shot_dynamics extrapolates the cam axle, cam and tip angles linearly in beta and keeps")
-                           + " the brace limb shape, tangent points and limb stress (held); "
+                           + f" the brace limb shape, {'cable ' if t_xy else ''}tangent points and limb stress (held); "
                            "the limb-tip origin is placed from the axle and the tip angle")
         if t_xy and float(sh["Tp_N"]) <= 0.0:
             s.notes.append("the string is slack here (no tension): drawn straight, a drawing and not a result")
