@@ -1,0 +1,66 @@
+{
+ "verdict": "PASS",
+ "findings": [
+  {
+   "part": "IgliCoating",
+   "registry": "IgliCoating",
+   "kind": "mass_small",
+   "what": "mass",
+   "before": "1.483 g",
+   "after": "1.482 g",
+   "refuse": false,
+   "recipe": "none",
+   "sims": [
+    "drift carriage_gap / carriage_gap_mirror (its y range either side)",
+    "twin part map (static)"
+   ],
+   "message": "IgliCoating: mass 1.483 g -> 1.482 g (-0.080 %, within 1 %)."
+  },
+  {
+   "part": "IgliCoating",
+   "registry": "IgliCoating",
+   "kind": "com",
+   "what": "centre of mass moved",
+   "before": "",
+   "after": "0.074 mm",
+   "refuse": false,
+   "recipe": "none",
+   "sims": [
+    "drift carriage_gap / carriage_gap_mirror (its y range either side)",
+    "twin part map (static)"
+   ],
+   "message": "IgliCoating: centre of mass moved  -> 0.074 mm (reported, not a threshold)."
+  },
+  {
+   "part": "M2.5x16",
+   "registry": "M2.5x16",
+   "kind": "mass_small",
+   "what": "mass",
+   "before": "0.882 g",
+   "after": "0.880 g",
+   "refuse": false,
+   "recipe": "needs a task",
+   "sims": [
+    "CAR-W joint preload (M2.5x16 ISO 4762 12.9)"
+   ],
+   "message": "M2.5x16: mass 0.882 g -> 0.880 g (-0.154 %, within 1 %)."
+  },
+  {
+   "part": "PlateSliderV3_M",
+   "registry": "PlateSliderV3",
+   "kind": "mass_small",
+   "what": "mass",
+   "before": "2.566 g",
+   "after": "2.572 g",
+   "refuse": false,
+   "recipe": "needs a task",
+   "sims": [
+    "CAR-W carriage head / tooth, spacer joint (docs/carriage/CAR-W/)",
+    "STR-SEAT string seats",
+    "carriage_statics hook and pin geometry",
+    "drift asb_carriage_plate_band(_mirror), asb_carriage_plate_t, pack_carriage_plate_band(_mirror), carriage_plate_origin_y, string_seat_axis, string_seat_handoff_C"
+   ],
+   "message": "PlateSliderV3_M: mass 2.566 g -> 2.572 g (+0.258 %, within 1 %)."
+  }
+ ]
+}

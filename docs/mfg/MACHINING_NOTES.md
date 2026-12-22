@@ -10,11 +10,35 @@ per section).
 Source: PLATE-R075-CHECK, 2026-12-21. Both SLDPRT read in SolidWorks, opened read-only, closed unsaved, SHA-256
 identical before and after (`docs/mfg/PLATE-R075-CHECK_corners.json`: edge coordinates, volumes, hashes).
 
-**Head side, lane face around the head: use the r 0.75 corner-radius end mill.** This is the floor where the 1.9 mm
+**Right plate, PlateSliderV3_M: both floor rounds are in the CAD since 12-22 (PLATE-ROUNDS-CAD). Cut them as drawn.** Both corners
+sit just under the 0.85 target, so there is nothing to give away. Cut this plate and the liner relief (IgliCoating, below) as a pair:
+the 1.2 mm round overlaps an uncut inner right liner by 0.28 mm when folded.
+
+| Corner (right plate) | CAD radius | Cutter | Rating (cocking, E37, fatigue 338 MPa, simulated) |
+|---|---|---|---|
+| Lane face to head wall, the three edges from the string window to the R3 end | **1.2** | ball end mill of R1.2 or less, e.g. a D2 ball (R1) stepped over the round; neck at least 4.2 mm free. Rough with the r 0.75 corner-radius mill | 286 MPa, **u 0.846** |
+| Floor of the D4.8 x 2.6 mm screw recess | **0.30** | **D0.6 ball end mill (R0.3), 2 flutes, long neck at least 3 mm free**, one lap at recess radius 2.10 | 283 MPa, **u 0.836** (0.846 on the study shape; mesh scatter about 1 %) |
+
+- The small ball mill is a stock size (listed R0.3, D4 shank, long neck). Gabriel's smallest corner radius on a flat mill is 0.75, too big for
+  this recess: it would leave a D3.3 flat under a D4.5 head. Rough the recess with a flat D2 mill to 0.3 mm above the floor in the outer
+  0.4 mm, so the ball mill takes a light cut. A smaller radius here is not allowed: 0.2 mm reads u 0.96 to 0.98.
+- **Do not widen the recess.** D5.0 with a 0.35 mm round reads u 0.92, because it thins the 0.40 mm wall to the string window (one mesh).
+- Screw M2.5x16 ISO 4762 12.9, no filing: the flat is D4.2 and the standard's bearing ring starts at D4.18 (assumed: CAR-W's table value). A
+  head whose under-edge is broken 0.05 mm or more clears the round; the CAD screw now has that edge. Check at assembly: the head must sit flat, no light under it. If one rocks, take
+  another screw from the bag. Torque stays 0.57 N.m, oiled.
+
+## IgliCoating (plastic liner, W300 0.5 mm)
+
+- New 2.2 mm wide slot at the lower-front edge of the middle pocket, 1.55 mm between centres, same D2 mill as the pocket's R1.1. It is needed
+  on the inner right liner. All four liners share the file, so all four get it: one part number, 1.9 mm2 less plastic each.
+
+## PlateSliderV3 (left plate): lane corner
+
+**Left plate only since 12-22. Head side, lane face around the head: use the r 0.75 corner-radius end mill.** This is the floor where the 1.9 mm
 lane meets the 4.2 mm tall head (the "string-window corner" / "head pocket floor" of PLATE-FIX and MARGIN-SWEEP).
 It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius becomes the round, so:
 
-| Corner (both plates, same shape) | CAD radius | Length mm | Cutter | Rating that depends on it |
+| Corner (left plate) | CAD radius | Length mm | Cutter | Rating that depends on it |
 |---|---|---|---|---|
 | Lane face to head wall, straight edge at the window (the stress peak sits here, 0.1-0.4 mm from the window wall) | 0 (sharp) | 0.69 | r 0.75 corner-radius end mill | see below |
 | Lane face to head wall, second straight edge (14.9 deg kink) | 0 (sharp) | 2.88 | r 0.75 corner-radius end mill | see below |
@@ -25,7 +49,7 @@ It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius b
   the 7.5 mm chain. The lane face is open to the outline, so the tool reaches the whole chain from outside; at the
   R3 end the round simply runs out through the plate outline.
 - Do not finish this floor with the r 0.5 or r 0.2 mill, or a flat end mill. Not even a rest-machining pass.
-- Margin it carries (right plate governs; cocking to the rear stop, every stroke, so fatigue at 25 000 cycles
+- Margin it carried on the right plate before 12-22 (it governed; cocking to the rear stop, every stroke, so fatigue at 25 000 cycles
   against 338 MPa, ledger #24; simulated, PLATE-FIX FE, converged):
 
 | Cutter at this corner | Peak von Mises as PLATE-FIX rates it, E37 (E40 x 37/40) | Fatigue u (target 0.85, fail 1.0) | Yield u (460 MPa) |
@@ -34,25 +58,8 @@ It is sharp in the CAD (one edge chain, no fillet). The cutter's corner radius b
 | r 0.5 | 367.6 MPa | 1.09, **fails** | 0.799 |
 | r 0.2 / flat | higher than r 0.5 (not solved) | fails | n/a |
 
-  Even with r 0.75 the corner sits over the 0.85 design target (u 0.951). Getting under 0.85 needs a geometry change
-  (Gabriel's call; see the PLATE-R075-CHECK handoff).
-  **Corrected 12-21 (Gabriel):** r 0.75 is not his largest radius. It is the smallest corner radius on his flat end
-  mills, and with ball end mills a floor fillet has no upper limit. A larger fillet at this corner is open
-  (PLATE-CORNER-FILLET, next queue); until then the r 0.75 numbers above stand as the minimum case.
-- **Studied 12-21 (PLATE-CORNER-FILLET, waiting for Gabriel; not in the CAD yet).** Right plate, same load and limit,
-  simulated and converged: r 1.0 gives u 0.871, **r 1.2 gives 0.845 (286 MPa)**, r 1.25 0.844, r 1.3 0.849; r 1.5 and
-  2.0 are worse again (0.93, 0.94). Folded, r 1.2 needs the inner plastic liner's pocket edge cut back about 0.7 mm; it
-  clears the body middle plate by 0.21 mm. A round over r 0.79 touches the uncut liner (r 0.75 clears it by 0.03 mm).
-  Drawing: `docs/fe/plate_corner_fillet/fillet_sketch.png`.
 - Left plate (PlateSliderV3): same chain, same cutter. Solved 12-21: **u 0.687** with r 0.75 (232 MPa, simulated,
   converged), so r 0.75 is enough there. It replaces the 0.62 estimate.
-
-**Right plate only, floor corner of the Ø4.8 x 2.6 mm screw counterbore (outer side): this corner is rated since 12-21.**
-It is sharp in the CAD and 0.40 mm from the string window. With a 0.2 mm corner on the cutter and r 0.75 at the lane it
-is the plate's highest stress: **333 MPa, u 0.984** (fatigue, E37, simulated, converged); sharper is worse. With the r 1.25
-lane fillet: 0.2 mm gives u 0.960, 0.35 mm 0.802, 0.5 mm 0.719. A 0.35 mm round leaves a Ø4.1 flat, so the M2.5 screw's
-Ø4.5 head needs its under-edge broken 0.2 mm. Waiting for Gabriel with the fillet above. Never cut this floor with a sharp
-end mill.
 
 Not covered by this note (no rating depends on their cutter today): the small tooth-step face on the head, the window
 slot's R1.8 end and the outline's internal vertical rounds. Normal practice applies (internal vertical corners at or above
