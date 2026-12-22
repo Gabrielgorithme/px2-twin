@@ -37,8 +37,8 @@
     ]
    ],
    "status": "scaled",
-   "u_peak_live": 0.0039,
-   "max_u_f32": 0.003871
+   "u_peak_live": 0.0038,
+   "max_u_f32": 0.003829
   },
   {
    "name": "draw_early_neg_n2",
@@ -60,8 +60,8 @@
     ]
    ],
    "status": "scaled",
-   "u_peak_live": 0.0766,
-   "max_u_f32": 0.076624
+   "u_peak_live": 0.0758,
+   "max_u_f32": 0.075791
   },
   {
    "name": "draw_mid_pos_n2",
@@ -83,8 +83,8 @@
     ]
    ],
    "status": "scaled",
-   "u_peak_live": 0.4071,
-   "max_u_f32": 0.407059
+   "u_peak_live": 0.4026,
+   "max_u_f32": 0.402634
   },
   {
    "name": "latch_approach",
@@ -106,8 +106,8 @@
     ]
    ],
    "status": "scaled",
-   "u_peak_live": 0.5169,
-   "max_u_f32": 0.516922
+   "u_peak_live": 0.5113,
+   "max_u_f32": 0.511303
   },
   {
    "name": "latch_peak_n1",
@@ -129,8 +129,8 @@
     ]
    ],
    "status": "scaled",
-   "u_peak_live": 0.4739,
-   "max_u_f32": 0.473885
+   "u_peak_live": 0.4687,
+   "max_u_f32": 0.468734
   }
  ]
 }
