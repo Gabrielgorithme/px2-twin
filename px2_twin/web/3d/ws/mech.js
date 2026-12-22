@@ -159,7 +159,7 @@ export class CarriageSection extends Section2D {
     const g = this.begin();
     if (!g) return;
     const M = this.M, s = this.s;
-    if (!M || !s) { this.text("carriage section: waiting for the geometry", 10, 20); return; }
+    if (!M || !s) { this.text(this.waiting("carriage section"), 10, 20); return; }
     const cg = M.carriage, ps = M.plates_sliders, lim = M.limits;
     const pose = s.poses?.carriage;
     if (!pose) { this.text("no carriage pose in this sample", 10, 20); return; }
@@ -292,7 +292,7 @@ export class PinSection extends Section2D {
     const g = this.begin();
     if (!g) return;
     const M = this.M, pr = this.pr;
-    if (!M || !pr) { this.text("pin section: waiting for slider_beam's result", 10, 20); return; }
+    if (!M || !pr) { this.text(this.waiting("pin section", "slider_beam's result"), 10, 20); return; }
     const cg = M.carriage, ps = M.plates_sliders, lim = M.limits;
     const zR = cg.zR, zF = cg.zF, hw = ps.slot_width_mm / 2, af = ps.slider_across_flats_mm;
     const yOut = Math.max(ps.out_bore_outer_y_mm, ps.out_inner_y_mm + ps.t_out_mm);
@@ -401,7 +401,7 @@ export class CamSection extends Section2D {
     const g = this.begin();
     if (!g) return;
     const M = this.M, s = this.s;
-    if (!M || !s || !M.cam) { this.text("cam section: waiting for the cam tracks", 10, 20); return; }
+    if (!M || !s || !M.cam) { this.text(this.waiting("cam section", "the cam tracks"), 10, 20); return; }
     const pose = s.poses?.cam_left;
     if (!pose) { this.text("no cam pose in this answer", 10, 20); return; }
     const [ax, ay] = pose.origin_B;
@@ -497,7 +497,7 @@ export class LinkageSection extends Section2D {
     const g = this.begin();
     if (!g) return;
     const M = this.M, s = this.s;
-    if (!M || !s || !this.wbox) { this.text("linkage: waiting for the geometry", 10, 20); return; }
+    if (!M || !s || !this.wbox) { this.text(this.waiting("linkage"), 10, 20); return; }
     const cg = M.carriage, ps = M.plates_sliders, lv = M.lever;
     this.fit(this.wbox, { x: 6, y: 6, w: this.w - 12, h: this.h - 6 - 34 });
     this.clip();
@@ -622,7 +622,7 @@ export class TopSection extends Section2D {
     const g = this.begin();
     if (!g) return;
     const M = this.M, s = this.s;
-    if (!M || !s || !this.wbox) { this.text("top view: waiting for the payload", 10, 20); return; }
+    if (!M || !s || !this.wbox) { this.text(this.geoFailed ? this.waiting("top view") : "top view: waiting for the payload", 10, 20); return; }
     this.fit(this.wbox, { x: 6, y: 6, w: this.w - 12, h: this.h - 6 - 34 });
     this.clip();
     this.grid(20);
@@ -710,5 +710,8 @@ export class PlanAndPins {
   setGeometry(M, SO, str, CO) { this.top.setGeometry(M, SO, str, CO); this.pins.setGeometry(M); }
   setPoint(pr) { this.pins.setPoint(pr); }
   setPayload(P, effAt) { this.top.setPayload(P, effAt); }
+  set geoFailed(v) { this.top.geoFailed = this.pins.geoFailed = v; }
+  get geoFailed() { return !!this.top.geoFailed; }
+  draw() { this.top.draw(); this.pins.draw(); }
   update(s, eff, i) { this.top.update(s, eff, i); this.pins.update(s); }
 }
