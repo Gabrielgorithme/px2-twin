@@ -7,7 +7,7 @@ plus the +y knob joint on its own axis K, dimensions read off the twin (CableKno
   drawn M6x20 (queued CAD change), so the nut is bonded over its full height.
 Contacts, friction mu (`assumed`): knob underside on the wing top (z 18), shank on the slot wall, washer on the wing underside
 (z 10.4). Preload (`assumed`): the washer is drawn `delta` mm too high, and closing that overlap stretches the screw;
-the resulting screw tension is measured in the solve (`post.screw`).
+the resulting screw tension is measured in the solve (`post.screw`) and set to BOW-PAPER's 4.17-5.83 kN (5.0-5.6 N.m).
 Load: Ts on the cable groove (cosine bearing), brace direction, as TENSIONER-RESOLVE. Support: the same cheek clamp.
 Positions: "seated" = loose knob slid to the slot's forward end F, touching along the cable direction; "b" = at (b), 0.53 mm
 behind, touching the outer side wall, where the cable holds it while the screw is tightened.
