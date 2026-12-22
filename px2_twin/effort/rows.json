@@ -1922,8 +1922,8 @@
    "mode": "cases",
    "n": 1.0,
    "cases": {
-    "shot408_98A_stiff_gent": 218.1,
-    "shot408_98A_stiff_secant": 292.4
+    "shot408_98A_stiff_gent": 227.2,
+    "shot408_98A_stiff_secant": 305.0
    },
    "stress_unit": "MPa",
    "allowable": 338.0,
@@ -1931,24 +1931,22 @@
    "source_allowable": 369.8,
    "source_allowable_basis": "7075-T6 at 25 000 cycles, 369.8 MPa (SEAR-7075D's 408 N limit, docs/sear_cad/flatface_fe_s19.json limits_MPa), assumed",
    "material": "7075-T6 (Sear, two halves)",
-   "source_file": "docs/sear_cad/flatface_fe_s19.json",
-   "source_key": "runs[stiff_gent_408_s20, stiff_secant_408_s20].lug_vm_MPa",
-   "tag": "simulated (CalculiX C3D10 on the CAD read-back, Winder) on simulated stop loads (law estimate)",
+   "source_file": "docs/fe/sear_stop/stop.json",
+   "source_key": "governing_vm_MPa_scaled_by_block_force[stiff_gent_408, stiff_secant_408]",
+   "tag": "simulated (CalculiX C3D10 on the CAD STEP, Winder) on simulated stop loads (law estimate)",
    "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
    "active": true,
-   "note": "SEAR-CAD sessions 19-20: the rounded lug (R1.0) as saved 12-19; loads from the 98A law at the band's stiff ends (Gent 111, secant 200 MPa), the soft end loads the lug less. 600 N secant from the converged run (s20f, h 0.15, +0.8 %, u 0.817); the others at h 0.3, their lug-zone maximum on the nose-dowel hole edge (a load-application edge, conservative). Not re-solved here.",
+   "note": "SEAR-STOP-RESOLVE: today's Sear (R0.75 layer-step rounds, SHA-256 adea466f), docs/fe/sear_stop/stop.py. Governing spot the nose-arm corner (R0.75) of the -Y cheek: 305.0 MPa at the 408 N shot, secant 200 MPa, +2.1 % from h 0.1 to 0.05 mm; the other cases are that value times the block force ratio (linear). Replaces SEAR-CAD s20 (218.1 / 292.4 and 287.0 / 375.6 MPa), whose model had its holes 2.79 deg off its outline.",
    "derive": {
     "kind": "cases_json",
     "cases": {
      "shot408_98A_stiff_gent": [
-      "runs",
-      "stiff_gent_408_s20",
-      "lug_vm_MPa"
+      "governing_vm_MPa_scaled_by_block_force",
+      "stiff_gent_408"
      ],
      "shot408_98A_stiff_secant": [
-      "runs",
-      "stiff_secant_408_s20",
-      "lug_vm_MPa"
+      "governing_vm_MPa_scaled_by_block_force",
+      "stiff_secant_408"
      ]
     }
    }
@@ -1967,31 +1965,29 @@
    "mode": "cases",
    "n": 1.0,
    "cases": {
-    "shot600_98A_stiff_gent": 287.0,
-    "shot600_98A_stiff_secant": 375.6
+    "shot600_98A_stiff_gent": 299.3,
+    "shot600_98A_stiff_secant": 401.8
    },
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6 (Sear, two halves)",
-   "source_file": "docs/sear_cad/flatface_fe_s19.json",
-   "source_key": "runs[stiff_gent_600_s20, stiff_secant_600_s20f].lug_vm_MPa",
-   "tag": "simulated (CalculiX C3D10 on the CAD read-back, Winder) on simulated stop loads (law estimate)",
+   "source_file": "docs/fe/sear_stop/stop.json",
+   "source_key": "governing_vm_MPa_scaled_by_block_force[stiff_gent_600, stiff_secant_600]",
+   "tag": "simulated (CalculiX C3D10 on the CAD STEP, Winder) on simulated stop loads (law estimate)",
    "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
    "active": true,
-   "note": "SEAR-CAD sessions 19-20: the rounded lug (R1.0) as saved 12-19; loads from the 98A law at the band's stiff ends (Gent 111, secant 200 MPa), the soft end loads the lug less. 600 N secant from the converged run (s20f, h 0.15, +0.8 %, u 0.817); the others at h 0.3, their lug-zone maximum on the nose-dowel hole edge (a load-application edge, conservative). Not re-solved here.",
+   "note": "SEAR-STOP-RESOLVE: today's Sear (R0.75 layer-step rounds, SHA-256 adea466f), docs/fe/sear_stop/stop.py. Governing spot the nose-arm corner (R0.75) of the -Y cheek: 305.0 MPa at the 408 N shot, secant 200 MPa, +2.1 % from h 0.1 to 0.05 mm; the other cases are that value times the block force ratio (linear). Replaces SEAR-CAD s20 (218.1 / 292.4 and 287.0 / 375.6 MPa), whose model had its holes 2.79 deg off its outline.",
    "derive": {
     "kind": "cases_json",
     "cases": {
      "shot600_98A_stiff_gent": [
-      "runs",
-      "stiff_gent_600_s20",
-      "lug_vm_MPa"
+      "governing_vm_MPa_scaled_by_block_force",
+      "stiff_gent_600"
      ],
      "shot600_98A_stiff_secant": [
-      "runs",
-      "stiff_secant_600_s20f",
-      "lug_vm_MPa"
+      "governing_vm_MPa_scaled_by_block_force",
+      "stiff_secant_600"
      ]
     }
    }
