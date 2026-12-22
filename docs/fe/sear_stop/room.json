@@ -1,0 +1,101 @@
+{
+ "_labels": "geometry measured (CAD read-back outline, twin meshes); clearances simulated 2D (other parts not moved).",
+ "mesh_set": "None",
+ "added_area_mm2": {
+  "corner": 0.038,
+  "axle": 1.536
+ },
+ "distance_mm": [
+  {
+   "part": "3x10 Dowel#5",
+   "side": "-y",
+   "corner": 1.566,
+   "axle": 13.707,
+   "present cheek": 0.0
+  },
+  {
+   "part": "3x10 Dowel#5",
+   "side": "+y",
+   "corner": 1.566,
+   "axle": 13.707,
+   "present cheek": 0.0
+  },
+  {
+   "part": "NutStopSleeve#1",
+   "side": "-y",
+   "corner": 0.59,
+   "axle": 19.221,
+   "present cheek": 0.006
+  },
+  {
+   "part": "NutStopSleeve#1",
+   "side": "+y",
+   "corner": 0.59,
+   "axle": 19.221,
+   "present cheek": 0.006
+  },
+  {
+   "part": "StopBlock98A#1",
+   "side": "-y",
+   "corner": 0.733,
+   "axle": 9.342,
+   "present cheek": 0.0
+  },
+  {
+   "part": "StopDowel3x24#1",
+   "side": "-y",
+   "corner": 2.317,
+   "axle": 20.965,
+   "present cheek": 1.749
+  },
+  {
+   "part": "StopDowel3x24#1",
+   "side": "+y",
+   "corner": 2.317,
+   "axle": 20.965,
+   "present cheek": 1.749
+  },
+  {
+   "part": "Tensioner#1",
+   "side": "-y",
+   "corner": 1.573,
+   "axle": 14.577,
+   "present cheek": 0.548
+  },
+  {
+   "part": "Tensioner#1",
+   "side": "+y",
+   "corner": 1.564,
+   "axle": 14.577,
+   "present cheek": 0.542
+  },
+  {
+   "part": "TriggerBlockDowel#1",
+   "side": "-y",
+   "corner": 17.598,
+   "axle": 0.0,
+   "present cheek": 0.0
+  },
+  {
+   "part": "TriggerBlockDowel#1",
+   "side": "+y",
+   "corner": 17.598,
+   "axle": 0.0,
+   "present cheek": 0.0
+  },
+  {
+   "part": "TriggerLeft#1",
+   "side": "+y",
+   "corner": 10.109,
+   "axle": 0.0,
+   "present cheek": 0.0
+  },
+  {
+   "part": "TriggerRight#1",
+   "side": "-y",
+   "corner": 10.109,
+   "axle": 0.0,
+   "present cheek": 0.0
+  }
+ ]
+}
