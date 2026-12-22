@@ -200,8 +200,8 @@ What the markers mean (click or tap one for the explanation; nothing else is wri
 
 - **≈** beside a chip, a gauge or a HUD row: an assumption or a reduced model is in play right now (the latch's
   "no model" stretches, what plays after the break, the release seam, how far to trust the efficiency).
-- **!** beside the stow-stop energy or after a shot: something there is not modelled (the stop itself, the bow's
-  motion after the end of the sim's run).
+- **!** beside the stow-stop energy or after a shot: something there is not modelled (the stop itself, the display blend
+  to rest after the end of the sim's run).
 - **?** at the end of the chips: what is live in Play, its sources, and the tools above; **?** beside Load bolt: why
   no bolt can go on the rail now.
 - The gauges at the lever's grip and at the trigger: the hand or finger force now (live model), the sims'

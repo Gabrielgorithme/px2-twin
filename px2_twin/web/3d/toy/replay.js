@@ -92,8 +92,10 @@ function linUniform(tab, col, b, holdBelow = null) {
 }
 
 // bow_at: shapes and poses at beta, as the timeline sample carries them (limb_xy_B as [[x, y], ...])
-export function bowAt(pack, beta) {
-  const bt = pack.bow;
+// a dry pack has two tables: bow_launch for times t <= its until_s, bow after it (DRYFIRE-RING)
+export function bowAt(pack, beta, t = null) {
+  const la = pack.bow_launch;
+  const bt = la && t !== null && t <= la.until_s ? la : pack.bow;
   const p = bt.poses, s = bt.shapes;
   const out = {};
   for (const k of Object.keys(p.columns)) out[k] = linUniform(p, k, beta);

@@ -19,8 +19,8 @@
 // TOY-SHOT: past the break the shot fires: Play's clock indexes the shot sim's own baked run for the loaded bolt (toy
 // pack part=shot, replay.js = toy_shot_pack.replay ported; shot_play.js the controller, shot_live.js the sample), in slow
 // motion to the end of the ring-down, then a marked display blend to rest; the state becomes `rest, uncocked` and the
-// lever can cock again. No bolt: the dry fire's run, then a display-only settle marked "not modelled". Lever above
-// CLEAR_DEG at the break: no model, nothing fired, the page says so (PLAY-SHOT-START; also when the pack is not there).
+// lever can cock again. No bolt: the dry fire's run to its settle test, then the same marked display blend. Lever above
+// CLEAR_DEG (no bolt: CLEAR_DRY_DEG) at the break: no model, nothing fired, the page says so (PLAY-SHOT-START; also when the pack is not there).
 // "Load bolt" follows the timeline's rule (toy pack part=bolt_rail).
 // TOY-LOADS: with the effort colours on, every drawn frame builds the load vector the models give in the state you hold
 // (loads.js PLAY_LOADS: the model's own load, a marked quasi-static stand-in, or nothing), picks the rows by the contact
@@ -72,8 +72,11 @@ export const TRIG_RETURN_WALL_S = 0.5; // the trigger's default free-flight fact
 // PLAY-SHOT-START: up to this lever angle (stow stop: 7.0) the carriage is out of the shot's way, so a shot runs. Friction
 // holds a lever let go at rest anywhere, so one left a hair above the stop looked home and refused every shot. From the
 // drawn CAD meshes (test_toy_shot.py measures it): here the carriage is 1.5 mm under the bolt, which it meets at 10.1;
-// the string's farthest forward point (dry fire) stays behind it up to 14 at least
+// with a bolt the string's farthest forward point stays 8 mm behind it
 export const CLEAR_DEG = 9.0;
+// DRYFIRE-RING: a dry fire's string swings forward over the carriage on its rebounds, so the carriage must be lower: 1.2 mm
+// under the string at the stow stop, touched just above 8 (measured on the drawn CAD meshes, same test). No bolt loaded:
+export const CLEAR_DRY_DEG = 7.1;
 export const REPLAY_SLOW = 1 / 400; // the release replay after the break (TOY_PLAN D2: 1/400 for the shot)
 
 function el(tag, attrs = {}, html = "") {
@@ -147,9 +150,8 @@ const NOTE_SEAM = (s) => `The release seam, as on the timeline (TWIN-SMOOTH): tw
   other inside the shot sim's own slack interval (release to the string's first tension, ${s ? s.slack_ms.toFixed(3) : "–"} ms), where
   the string carries no load. Display only: every number shown is the replay's.`;
 const NOTE_END = (dry, P) => dry
-  ? `Dry fire: the baked run ends at ${(P.tEnd_s * 1e3).toFixed(2)} ms, where the model stops being valid
-  (${P.pack.headline.ring_summary?.stop_reason_text || "its stop rule"}). <b>The bow's motion after that point is not modelled</b>:
-  ${String(P.pack.manifest.not_modelled_after_end).replace(/\s*Play holds the last state and marks it\.?/, "")} What you see after it is a display-only blend to the rest state, not a result.`
+  ? `Dry fire: the run ends at ${(P.tEnd_s * 1e3).toFixed(1)} ms (${P.pack.headline.ring_summary?.stop_reason_text || "its stop rule"}).
+  Simulated on assumed inputs. ${P.pack.manifest.not_modelled_after_end}`
   : `The ring-down's run ends at ${(P.tEnd_s * 1e3).toFixed(1)} ms (${P.pack.headline.ring_summary?.stop_reason_text || "its stop rule"}). From
   there to the rest state the drawing is a display blend (not a sim), like the timeline's loop back. ${P.pack.manifest.settle_note}.`;
 const NOTE_EFF = (P) => `Efficiency per shot: the shot sim's own number. BAL-03 is lumped, an <b>upper estimate</b>
@@ -517,7 +519,7 @@ export async function enterPlay(api) {
   });
   $("toy-seam-mark").addEventListener("click", () => toggleNote("seam", NOTE_SEAM(shot.seam(shot.pack() || lastPack)), $("toy-seam-mark")));
   $("toy-end-mark").addEventListener("click", () => toggleNote("end", endMark ? NOTE_END(endMark.dry, endMark.P) : "", $("toy-end-mark")));
-  const outOfWay = () => core.state.parts.latch.cocked || core.state.parts.lever.x <= CLEAR_DEG;
+  const outOfWay = () => core.state.parts.latch.cocked || core.state.parts.lever.x <= (shot.loaded ? CLEAR_DEG : CLEAR_DRY_DEG);
   const off = () => !!fired && shot.released(); // the string is off the nut (not while a break waits for its pack)
   let lastFired = null; // the last break (its marker keeps explaining it after the run)
   let lastPack = null;
@@ -966,7 +968,7 @@ export async function enterPlay(api) {
         V.put("Tp_N", r.Tp_N, `${src}: Tp`).put("Ts_N", r.Ts_N, `${src}: Ts`);
         V.put("axle_N", r.pin_N, `${src}: the cam on its axle pin (pin_N)`).put("clamp_N", r.clamp_N, `${src}: the tip on the limb (clamp_N)`);
         V.put("limb_strain_pct", b.limb_strain_pct, `${src}: bow table on beta`, { basis: b.past_brace_held ? "held" : "derived" });
-      } else regime = "dry fire's end: no model";
+      } else regime = "dry fire's end: display blend to rest";
     } else if (holder === "brace") {
       regime = "string at brace";
       V.fromSample(base, BOW_LOADS);
@@ -2052,6 +2054,9 @@ export async function enterPlay(api) {
   if (params.get("toylite") === "1") setLite(true);
   render();
   applyLinkSettings(params); // TOY-POLISH: a link's start point and settings
+  // the dry fire's pack, asked for now, not first when the string latches: it is about 2 MB since DRYFIRE-RING and was still
+  // arriving when a bolt loaded and shot at once left the nut (syncLoad and setEa ask for it again only if it is not here)
+  shot.want(null, sel.ea);
   raf = requestAnimationFrame(frame);
   mvTimer = setInterval(warmMv, 1000); // first-contact freeze (12-21): moving records built off the main thread
   return toy;

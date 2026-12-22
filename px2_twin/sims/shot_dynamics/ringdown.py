@@ -15,7 +15,19 @@ point to 150 mm forward of brace, mask of computed cells kept). The run goes on 
 
 Whichever comes first ends the run, and the reason is returned. Up to BAL-03's end the run is BAL-03's own (the seam
 against the shot's timeline is measured and returned); only the samples after that end are new, and they are
-simulated, past BAL-03's audited end: no audit covers them. No limb modes, no hysteresis, no axle friction, lumped
+simulated, past BAL-03's audited end: no audit covers them.
+
+Dry fire (DRYFIRE-RING). On the linear past-brace poses above, a dry fire left the table 0.2 ms after the string crossed
+brace. ``dry_table`` / ``dry_fields`` give the same equations what a dry fire needs to run to rest:
+- the solved past-brace poses (``past_brace``, DRYFIRE-EA-LOAD's), so the first stop's peaks are that task's;
+- a stretch table from the family's end to 190 mm forward of brace: the string stops the bow, throws it back, goes
+  slack, flies forward and is caught again with the bow drawn "backwards";
+- the string's nock mass past the family's last draw, extended with its end slope (the table's own end cell gave a mass
+  and a slope that did not belong together, and the energy no longer closed).
+A slack string carries no tension (the model's own rule); drawn straight, it is a drawing, not a result. Damping is
+BAL-03's string damping only (zeta 0.05, assumed). Nothing the string could hit on its way is in the model.
+
+No limb modes, no hysteresis, no axle friction, lumped
 string (BAL-03's model): every loss left out would damp the ringing, so the settle time is an upper estimate of this
 model. Everything is simulated on assumed inputs (masses, EA, damping, rail friction, limb E).
 """
@@ -29,9 +41,11 @@ from typing import Any
 import numpy as np
 
 from px2_twin.sims.shot_dynamics.losses import LossOptions, simulate_losses
-from px2_twin.sims.shot_dynamics.model import RAIL_MU_NOMINAL, ZETA_NOMINAL, Fields, build_wrap_table, family_beta
+from px2_twin.sims.shot_dynamics.model import (RAIL_MU_NOMINAL, ZETA_NOMINAL, Fields, _Tab, build_wrap_table,
+                                               family_beta)
+from px2_twin.sims.shot_dynamics.past_brace import fields_past_brace, past_wrap_table, solve_past_brace
 
-VERSION = "1.1.0"  # TWIN-RING (1.1.0: extrapolated-geometry marker and the dry fire's open finding, Gabriel 12-05)
+VERSION = "1.3.0"  # DRYFIRE-RING: the dry fire on solved past-brace poses, to rest; bolts unchanged. TWIN-RING (1.1.0: extrapolated-geometry marker and the dry fire's open finding, Gabriel 12-05)
 RING_S_MIN_MM = -150.0  # BAL-11's ring-down table (losses_study.S_MIN_RING): nock up to 150 mm forward of brace
 SETTLE_FRAC = 0.05  # settled: limb tip and nock below 5 % of their first swing ...
 SETTLE_QUIET_MS = 20.0  # ... for 20 ms (longer than the slowest swing seen, the nock's ~10-15 ms bounce)
@@ -73,6 +87,25 @@ DRY_OPEN_FINDING = ("open finding (TWIN-RING, Gabriel 12-05): in a dry fire the 
                     "task DRY-PAST rebuilds the past-brace geometry and re-runs the dry fire")
 
 
+# DRYFIRE-RING: the dry fire on the solved past-brace poses
+DRY_S_MIN_MM = -190.0  # nock range forward of brace (a dry fire reaches 121-157 mm, p2_sized and the frozen build)
+DRY_DL_MM = [0.5 * i for i in range(49)]  # longer-string braces solved past brace, as DRYFIRE-EA-LOAD's steps
+DRY_T_AFTER_MS = 600.0  # a dry fire's cap: at the lightest assumed damping it needs more than the bolts' 200 ms at some EA
+DRY_DT_AFTER_US = 1.0  # step after the run's first turn-back; the energy no longer closes at the bolts' 5 us
+DRY_FAST_MPS = 20.0  # samples every 50 us while the nock is faster than this, 200 us below
+DRY_MODEL = ("BAL-03's equations continued (losses.simulate_losses, every BAL-11 term off: lumped string, no limb modes, "
+             "no hysteresis, no axle friction) on the solved past-brace poses (past_brace, DRYFIRE-EA-LOAD); the string "
+             "can go slack (no tension) and catch again, to 190 mm forward of brace")
+DRY_ASSUMED = ("assumed: string damping zeta 0.05 (the only loss, so the time to rest is an upper estimate), string EA, "
+               "masses, limb E; a slack string is drawn straight (a drawing, not a result); the loads after the first "
+               "stop use the static bow's string direction (their peaks within about 10 %); hits on parts are not "
+               "modelled (the string's path crosses the BoltGuide's front cradle, 1.3 mm deep)")
+DRY_REASONS = dict(REASONS, left_tables=(
+    "the model's valid end: the state left the stretch table (the bow past the last solved past-brace pose, or the nock "
+    f"more than {-DRY_S_MIN_MM:g} mm forward of brace)"),
+    cap=f"the cap, {DRY_T_AFTER_MS:g} ms after the string first turned back, before the settle test was met")
+
+
 def ring_table(setup: Any) -> dict:
     """BAL-11's ring-down stretch table on this family (about 45 s): build it once per build and keep it."""
     fam = setup.family
@@ -81,6 +114,54 @@ def ring_table(setup: Any) -> dict:
 
 def ring_fields(setup: Any, ea_n: float, table: dict) -> Fields:
     return Fields(setup.family, float(ea_n), setup.cam_polyline, wrap_table=table)
+
+
+def dry_table(setup: Any, design: Any, cad: Any, polys: tuple) -> dict:
+    """The dry fire's past-brace poses and stretch table on this family (about 1 min): once per build. ``polys``: the
+    build's ((p1, s1, tau1), (p2, s2, tau2)) cam tracks."""
+    from px2_twin.sims.draw_force.sim import limb_frame_cad
+
+    fam = setup.family
+    poses = solve_past_brace(setup, design, cad, polys, DRY_DL_MM)
+    table = past_wrap_table(fam, family_beta(fam), setup.cam_polyline, poses, s_min=DRY_S_MIN_MM, tangents=True)
+    return {"poses": poses, "table": table, "free_length_mm": float(limb_frame_cad(design, cad).limb.free_length_mm)}
+
+
+def dry_fields(setup: Any, ea_n: float, dry: dict) -> Fields:
+    """``past_brace.fields_past_brace`` at this EA, with the string's nock mass extended past the family's last draw
+    (end slope over its last 2 mm, held) so that mass and slope belong together wherever the nock goes."""
+    fam = setup.family
+    f = fields_past_brace(setup, float(ea_n), dry["table"], dry["poses"], dry["free_length_mm"])
+    s_end, m = float(fam.s[-1]), np.asarray(fam.m_str, float)
+    far = max(s_end, -DRY_S_MIN_MM) + 10.0
+    slope = float(m[-1] - np.interp(s_end - 2.0, fam.s, m)) / 2.0
+    f.tab_s = _Tab(np.r_[fam.s, far], [np.r_[m, m[-1] + slope * (far - s_end)]], int(round(far / 0.02)))
+    f.tab_s.cols.append(np.gradient(np.asarray(f.tab_s.cols[0]), f.tab_s.h).tolist())
+    return f
+
+
+def string_tangent(f: Fields, beta: Any, s_mm: Any) -> np.ndarray:
+    """Where the string leaves the cam (frame B, left side) for bow states ``beta`` and nock draws ``s_mm``: linear in
+    the dry table's own grid."""
+    from scipy.interpolate import RegularGridInterpolator
+
+    w = f.wrap
+    if not hasattr(f, "_tangent"):
+        f._tangent = RegularGridInterpolator((w["beta"], w["s"]), w["tangent_xy"], bounds_error=False, fill_value=None)
+    return f._tangent(np.c_[np.atleast_1d(beta), np.atleast_1d(s_mm)])
+
+
+def _pick_dry(t_s: np.ndarray, v_mps: np.ndarray, t_from: float) -> list[int]:
+    """History rows after t_from: every 50 us while the nock is faster than DRY_FAST_MPS, else every 200 us, and the
+    last row (the string crosses brace at up to 100 m/s again and again)."""
+    out: list[int] = []
+    target = t_from + 1e-12
+    for i in np.nonzero(t_s > t_from + 1e-12)[0]:
+        if t_s[i] < target - 1e-9 and i != len(t_s) - 1:
+            continue
+        out.append(int(i))
+        target = t_s[i] + (FINE_STEP_US if abs(v_mps[i]) > DRY_FAST_MPS else STEP_US) * 1e-6
+    return out
 
 
 def _pick(t_s: np.ndarray, t_from: float) -> list[int]:
@@ -103,19 +184,22 @@ def _pick(t_s: np.ndarray, t_from: float) -> list[int]:
 def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
              dt_after_us: float | None = AUTO) -> dict[str, Any]:
     """The run past BAL-03's end for one shot setting of ``base`` (a shot_dynamics output dump: its E_shot_J, latched x,
-    dt_us and the timeline of that setting). ``f``: ``ring_fields`` at the setting's EA. ``bolt_gr`` None: dry fire.
+    dt_us and the timeline of that setting). ``f``: ``ring_fields`` at the setting's EA; for a dry fire that runs to
+    rest, ``dry_fields``. ``bolt_gr`` None: dry fire.
 
     Returns ``{"samples": [TimelineSample dumps after BAL-03's end], "summary": {...}}``."""
     from px2_twin.sims.shot_dynamics.sim import CROSSBOW_MASS_G, timeline
 
     dry = bolt_gr is None
+    solved = dry and bool(getattr(f, "past_poses", None))  # DRYFIRE-RING: dry_fields
     e_shot, x_l, dt_us = float(base["E_shot_J"]), float(base["latched_string_x_B"]), float(base["dt_us"])
     tl = base["dry_fire_timeline"] if dry else base["timeline"]
     row = base["dry_fire"] if dry else next(r for r in base["rows"] if float(r["bolt_gr"]) == float(bolt_gr))
     z_l = tl[0]["nock_B"][2]
     if dt_after_us is not None and dt_after_us == AUTO:
-        dt_after_us = dt_after_auto(f.ea)
-    opts = LossOptions(t_after_ms=T_AFTER_MS, record_history=True, guard_from_exit=True, settle_frac=SETTLE_FRAC,
+        dt_after_us = min(DRY_DT_AFTER_US, dt_after_auto(f.ea)) if solved else dt_after_auto(f.ea)
+    cap_ms = DRY_T_AFTER_MS if solved else T_AFTER_MS
+    opts = LossOptions(t_after_ms=cap_ms, record_history=True, guard_from_exit=True, settle_frac=SETTLE_FRAC,
                        settle_quiet_ms=SETTLE_QUIET_MS, dt_after_us=dt_after_us)
     r = simulate_losses(f, setup, opts, 0.0 if dry else float(bolt_gr) * GRAIN_G, e_shot, x_l, zeta=ZETA_NOMINAL,
                         rail_mu=RAIL_MU_NOMINAL, dt_us=dt_us, crossbow_mass_g=CROSSBOW_MASS_G,
@@ -138,8 +222,11 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
         seam["nock_x_mm"] = max(seam["nock_x_mm"], abs(-h["s_mm"][i] - (smp["nock_B"][0] - setup.family.x_brace)))
         seam["pin_N"] = max(seam["pin_N"], abs(math.hypot(h["pin_x_N"][i], h["pin_y_N"][i])
                                                 - math.hypot(*smp["pin_load_xy_N"])))
-    picks = _pick(t_s, t_aud)
+    picks = _pick_dry(t_s, h["v_nock_mps"], t_aud) if solved else _pick(t_s, t_aud)
     samples = [s.model_dump() for s in timeline(f, SimpleNamespace(history=r.history), z_l, indices=picks)]
+    if solved:  # where the string really leaves the cam: the nock is far from the static draw of this bow state
+        for smp, t_xy in zip(samples, string_tangent(f, h["beta_mm"][picks], h["s_mm"][picks])):
+            smp["string_tangent_xy_B"] = (float(t_xy[0]), float(t_xy[1]))
     # the new window: every 10 us record after BAL-03's end
     m = t_s > t_aud + 1e-12
     peaks: dict[str, Any] = {}
@@ -150,6 +237,7 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
                         "s_mm": float(h["s_mm"][j])}
     fl = r.flags
     reason = fl.get("stop_reason", "cap")
+    reasons = DRY_REASONS if solved else REASONS
     t_end = float(r.t_end_ms)
     tail = (t_s >= t_s[-1] - SETTLE_QUIET_MS * 1e-3) & m if len(t_s) else m  # the run's last quiet window, after the end
     row0 = f.bow(0.0)
@@ -161,16 +249,16 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
     end_tip = float(tip.max()) if tail.any() else None
     end_nock = float(np.abs(h["s_mm"][tail]).max()) if tail.any() else None
     summary = {
-        "model": MODEL,
+        "model": DRY_MODEL if solved else MODEL,
         "criterion": CRITERION,
-        "settle_frac": SETTLE_FRAC, "settle_quiet_ms": SETTLE_QUIET_MS, "t_after_cap_ms": T_AFTER_MS,
+        "settle_frac": SETTLE_FRAC, "settle_quiet_ms": SETTLE_QUIET_MS, "t_after_cap_ms": cap_ms,
         "audited_end_ms": t_aud_ms,
         "audited_end_what": ("BAL-03's end of run t_end (its stop rule), the last value it reports" if not dry else
                              "the nock's brace crossing, where BAL-03 stops a dry fire"),
         "run_end_ms": t_end,
         "window_ms": t_end - t_aud_ms,
         "stop_reason": reason,
-        "stop_reason_text": REASONS.get(reason, reason) + ("" if samples else NO_WINDOW),
+        "stop_reason_text": reasons.get(reason, reason) + ("" if samples else NO_WINDOW),
         "settled": reason == "settled",
         "settled_t_ms": fl.get("settled_t_ms"),
         "first_swing_tip_mm": sw_tip, "first_swing_nock_mm": sw_nock,
@@ -188,10 +276,22 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
         "seam_vs_bal03": {k: (int(v) if k == "n" else float(v)) for k, v in seam.items()},
         "dt_us": dt_us, "dt_after_us": dt_after_us, "ea_N": float(f.ea), "bolt_gr": bolt_gr,
         "n_samples": len(samples), "sample_step_us": [FINE_STEP_US, STEP_US], "fine_ms": FINE_MS,
-        "provenance": ("simulated on assumed inputs, past BAL-03's audited end: no audit covers these samples; past "
+        "provenance": ("simulated on assumed inputs, past BAL-03's audited end; " + DRY_ASSUMED) if solved else (
+                       "simulated on assumed inputs, past BAL-03's audited end: no audit covers these samples; past "
                        "brace (beta < 0) the cam and limb-tip poses are BAL-03's linear extrapolation (audited to "
                        "beta -1.6 mm only)"),
         "beta_audited_mm": BETA_AUDITED_MM,
-        "open_finding": DRY_OPEN_FINDING if dry else None,
+        "open_finding": DRY_OPEN_FINDING if dry and not solved else None,
     }
+    if solved:
+        up = [i for smp in tl if smp["beta_mm"] >= 0.0 and (i := idx.get(int(round(float(smp["time_s"]) * 1e5)))) is not None]
+        ref = {int(round(float(smp["time_s"]) * 1e5)): smp for smp in tl}
+        first = (t_s > t_aud) & (t_s <= t_s[np.argmax((t_s > t_aud) & (h["beta_mm"] > 0.0))])  # the bow back at brace
+        summary.update(
+            past_brace_poses="solved", beta_solved_mm=float(f.wrap["beta"][0]), not_modelled=DRY_ASSUMED,
+            # up to the bow's own arrival at brace the two runs are the same model; after it the poses differ
+            seam_to_bow_brace_Tp_N=max(abs(h["Tp_N"][i] - ref[int(round(t_s[i] * 1e5))]["Tp_N"]) for i in up),
+            first_stop_peaks_N={k: float(v) for k, v in r.stop_peaks.items()},
+            slack_ms=float((h["Tp_N"][m] <= 0.0).sum() * 10e-3), first_stop_end_ms=float(t_s[first][-1] * 1e3),
+            sample_rule=f"every {FINE_STEP_US:g} us while the nock is faster than {DRY_FAST_MPS:g} m/s, else {STEP_US:g} us")
     return {"samples": samples, "summary": summary}

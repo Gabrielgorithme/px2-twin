@@ -912,7 +912,7 @@
    "part": "cable_anchor",
    "contract_parts": [],
    "cad_products": [
-    "^M6x16 Countersunk$"
+    "^M6x(16|20) Countersunk$"
    ],
    "check": "M6 x 16 countersunk 10.9: shear on the minor diameter, 4/3 peak (joint clamped)",
    "load": "Ts_N",
@@ -944,7 +944,7 @@
    "part": "cable_anchor",
    "contract_parts": [],
    "cad_products": [
-    "^M6x16 Countersunk$"
+    "^M6x(16|20) Countersunk$"
    ],
    "check": "M6 x 16: upper bound with no preload, cantilever 2.5, von Mises",
    "load": "Ts_N",
@@ -2427,7 +2427,7 @@
   {
    "part": "General fasteners (M3 / M4 / M5 screws, nuts, washers)",
    "cad_products": [
-    "^(Mirror)?(?!M6x16 Countersunk$)(M\\d+x[\\d.\\-]+( Countersunk)?|M\\d+ (Nut|Washer))$",
+    "^(Mirror)?(?!M6x(?:16|20) Countersunk$)(M\\d+x[\\d.\\-]+( Countersunk)?|M\\d+ (Nut|Washer))$",
     "^M6 (Nut|Washer)$",
     "^M6x16$"
    ],

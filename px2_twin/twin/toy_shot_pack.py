@@ -75,6 +75,20 @@ COLS: dict[str, tuple[str, str, str]] = {
     "contact": ("-", "flag", "1 while the bolt is on the string"),
 }
 LOADS = [k for k, v in COLS.items() if v[1] == "load"]
+# DRYFIRE-RING, dry fire only: the nock runs far from the bow's static draw, so the string is drawn to where it leaves the
+# cam for that nock, not to the static family's tangent point (bow table)
+DRY_COLS: dict[str, tuple[str, str, str]] = {
+    "tangent_x_mm": ("mm", "drawn", "where the string leaves the left cam, x in frame B (up to brace the static family's "
+                                    "tangent point, then the dry-fire run's own)"),
+    "tangent_y_mm": ("mm", "drawn", "where the string leaves the left cam, y in frame B"),
+}
+
+
+def cols_in(full: dict[str, Any]) -> dict[str, tuple[str, str, str]]:
+    """COLS, and DRY_COLS where the run carries them (a dry fire)."""
+    return {**COLS, **{k: v for k, v in DRY_COLS.items() if k in full}}
+
+
 # Hermite: column -> (rate column, scale from the rate column's unit to the column's unit per second)
 HERMITE = {"s_mm": ("v_nock_mps", -1e3), "bolt_s_mm": ("v_bolt_mps", -1e3), "beta_mm": ("beta_dot_mps", 1e3)}
 # the sim's peak names -> columns (ShotRow stop_peaks / stroke_peaks keys)
@@ -87,19 +101,22 @@ NOT_MODELLED = ("BAL-03 is lumped, an upper estimate (SHOT-FLEX, 154 gr, efficie
                 "release: the nut and sear opening (TRIG-STOPS release model) is not coupled to the shot. Past brace "
                 "the cam and tip poses are BAL-03's linear extrapolation in beta (audited to beta -1.6 mm) and the "
                 "limb shape, tangent points and limb stress are held at their brace values.")
-DRY_AFTER = ("Dry fire: the baked run ends where ringdown.py ends it (its stop reason, served in ring.summary). After "
-             "that nothing is modelled: the bow coming to rest after a dry fire, the string leaving the cam tracks, "
-             "parts hitting each other and anything breaking are not in any sim (task TOY-DRYREST). Play holds the "
-             "last state and marks it.")
+DRY_AFTER = ("Dry fire: the baked run goes past the string's first stop, through the slack string's rebounds, to where "
+             "ringdown.py ends it (its stop reason, served in ring.summary); then a display blend to rest (no sim). In the "
+             "run, the string's damping is assumed and is its only loss, so the real bow settles sooner; a slack string is "
+             "drawn straight. The string leaving the cam tracks, the string or parts hitting each other (its path crosses "
+             "the BoltGuide's front cradle, 1.3 mm deep) and anything breaking are not modelled.")
 
 
 def tolerances(full: dict[str, np.ndarray], e_shot: float) -> dict[str, float]:
     """Acceptance tolerances per column (never looser): positions 0.01 mm, speeds 0.01 m/s, loads 0.1 % of their peak
     over the run, string stretch 0.1 % of its peak (floor 0.001 mm), energies 0.1 % of the shot energy."""
     tol = {}
-    for k, (unit, kind, _) in COLS.items():
+    for k, (unit, kind, _) in cols_in(full).items():
         if kind == "position":
             tol[k] = 0.01
+        elif kind == "drawn":
+            tol[k] = 0.1
         elif kind == "speed":
             tol[k] = 0.01
         elif kind == "load":
@@ -141,17 +158,15 @@ def run_setting(service: Any, name: str, bolt_gr: float | None, ea_kN: float) ->
     ``rerun_shot``'s and the run's own rows)."""
     from px2_twin.sims.shot_dynamics.model import simulate
     from px2_twin.sims.shot_dynamics.sim import _row, simulate_kwargs, timeline
-    from px2_twin.sims.shot_dynamics.ringdown import ring_fields
+    from px2_twin.twin.ring import setting_fields
 
     b = service.warm(name)
     base = b.res.sims["shot_dynamics"]
     ea_n = float(ea_kN) * 1e3
     with service._solve:  # the per-build caches (Fields per EA, ring table) are filled under the service's lock
         f = service._fields(b, ea_n)
-        table = service._ring_table(b)
-        if ea_n not in b.ring_fields:
-            b.ring_fields[ea_n] = ring_fields(b.setup, ea_n, table)
-        rf = b.ring_fields[ea_n]
+        table, dry_t = (None, service._dry_table(b)) if bolt_gr is None else (service._ring_table(b), None)
+        rf = setting_fields(b.setup, ea_n, bolt_gr, table, dry_t, b.ring_fields)
     e_shot, x_l = float(base["E_shot_J"]), float(base["latched_string_x_B"])
     tl0 = (base.get("timeline") or base.get("dry_fire_timeline") or [{}])[0]
     z_l = tl0.get("nock_B", [None, None, None])[2]
@@ -175,6 +190,7 @@ def run_setting(service: Any, name: str, bolt_gr: float | None, ea_kN: float) ->
     ring, rr = _ringdown_with_history(rf, b.setup, out, bolt_gr)
     t_ring = time.perf_counter() - t0
     return {"r": r, "row": row, "out": out, "ring": ring, "ring_run": rr, "f": f, "setup": b.setup,
+            "f_bow": rf if bolt_gr is None else f,  # the bow table's Fields: a dry fire's has the solved past-brace poses
             "e_shot": e_shot, "z_l": z_l, "t_sim_s": t_sim, "t_ring_s": t_ring, "ea_kN": float(ea_kN),
             "bolt_gr": bolt_gr, "build": name, "build_key": b.key, "dt_us": float(base["dt_us"])}
 
@@ -197,12 +213,28 @@ def _cols_of(h: dict[str, list[float]], f: Any) -> dict[str, np.ndarray]:
     return c
 
 
+def _tangent_cols(f: Any, c: dict[str, np.ndarray], own: bool) -> dict[str, np.ndarray]:
+    """DRY_COLS of one run's records: the static family's tangent point at beta (the timeline's rule, brace value held
+    past brace), or ``own``: ringdown.string_tangent at (beta, s)."""
+    if own:
+        from px2_twin.sims.shot_dynamics.ringdown import string_tangent
+
+        xy = string_tangent(f, c["beta_mm"], c["s_mm"])
+    else:
+        fam_xy = np.array([p["primary_tangent_xy"] for p in f.fam.pts], float)
+        xy = np.c_[tuple(np.interp(np.maximum(c["beta_mm"], 0.0), f.beta, fam_xy[:, k]) for k in (0, 1))]
+    return {"tangent_x_mm": xy[:, 0], "tangent_y_mm": xy[:, 1]}
+
+
 def full_series(raw: dict[str, Any]) -> dict[str, Any]:
     """The 10 us records, release to the end of the ring-down: BAL-03's history to its end, then the ring-down run's
     records after it. ``seg`` 0 / 1 says which run a record is from (the seam is measured by ringdown.py itself)."""
     r, rr, f = raw["r"], raw["ring_run"], raw["f"]
     a = _cols_of(r.history, f)
-    b_all = _cols_of(rr.history, f)
+    b_all = _cols_of(rr.history, raw["f_bow"])
+    if raw["bolt_gr"] is None:
+        a.update(_tangent_cols(f, a, False))
+        b_all.update(_tangent_cols(raw["f_bow"], b_all, True))
     t_aud = float(raw["ring"]["summary"]["audited_end_ms"]) * 1e-3
     keep_a = a["t_s"] <= t_aud + 1e-12
     keep_b = b_all["t_s"] > max(t_aud, float(a["t_s"][keep_a][-1])) + 1e-12
@@ -437,7 +469,7 @@ def _build_series(full, keep, knots, rates, use_load_rates: bool, tol: dict[str,
     T = full["t_s"][idx]
     pos = {int(j): i for i, j in enumerate(idx)}
     cols: dict[str, Any] = {}
-    for k, (unit, kind, basis) in COLS.items():
+    for k, (unit, kind, basis) in cols_in(full).items():
         dec = decimals_for(tol[k])
         vals = _q(full[k][idx], dec)
         for j, v in (on_record or {}).get(k, ()):
@@ -467,13 +499,14 @@ def _build_series(full, keep, knots, rates, use_load_rates: bool, tol: dict[str,
 def measure(pack_like: dict[str, Any], full: dict[str, np.ndarray], tol: dict[str, float]) -> dict[str, dict]:
     """Replay at every full-rate record against the record: max error per column, where, and the tolerance."""
     ts = full["t_s"]
-    got = replay_many(pack_like, ts, list(COLS))
+    cols = cols_in(full)
+    got = replay_many(pack_like, ts, list(cols))
     out = {}
-    for k in COLS:
+    for k in cols:
         e = np.abs(got[k] - full[k])
         j = int(np.argmax(e))
         out[k] = {"measured": float(e[j]), "bound": float(tol[k]), "at_t_ms": float(ts[j] * 1e3),
-                  "unit": COLS[k][0]}
+                  "unit": cols[k][0]}
     return out
 
 
@@ -488,7 +521,7 @@ def choose_samples(full: dict[str, np.ndarray], raw: dict[str, Any], k: int, use
     keep = _forced(full, raw["ring"], _peak_times_ms(raw))
     keep[::k] = True
     ts = full["t_s"]
-    names = [c for c in COLS if tol[c] > 0] + ["contact"]
+    names = [c for c in cols_in(full) if tol[c] > 0] + ["contact"]
     for _ in range(max_iter):
         ser = _build_series(full, keep, knots, rates, use_load_rates, tol, on_rec)
         got = replay_many({"series": ser}, ts, names)
@@ -545,7 +578,7 @@ def bow_table(raw: dict[str, Any], beta_lo: float, beta_hi: float, h_shape: floa
     strain) resampled on a uniform grid of spacing ``h_shape`` from brace to beta_hi; the timeline interpolates
     those linearly between the family's own points at max(beta, 0): past brace the brace values are held (the
     timeline's rule, marked ``held_below_beta``: 0)."""
-    f = raw["f"]
+    f = raw["f_bow"]
     fam = f.fam
     tab = f.tab
     ix = f.ix
@@ -566,7 +599,8 @@ def bow_table(raw: dict[str, Any], beta_lo: float, beta_hi: float, h_shape: floa
              "source": "shot_dynamics Fields.tab: the table simulate() reads (f.bow), its own nodes",
              "note": ("u_primary as stored here is the family direction (upx, upy); the timeline's u_primary_xy is its "
                       "negative (model.py: u_primary = -(upx, upy)). Past brace the axle, cam and tip columns are the "
-                      "sim's linear extrapolation in beta and the direction columns are held (the sim's ext/hold)"),
+                      + ("solved past-brace poses (dry fire)" if raw["bolt_gr"] is None else
+                         "sim's linear extrapolation in beta and the direction columns are held (the sim's ext/hold)")),
              "columns": cols}
     beta_f = np.asarray(f.beta, float)
     limbs = np.array([np.asarray(p["limb_xy"], float) for p in fam.pts])
@@ -620,9 +654,11 @@ def _lin_uniform(tab: dict[str, Any], col: str, b: float, hold_below: float | No
     return a0 + w * (a1 - a0)
 
 
-def bow_at(pack: dict[str, Any], beta: float) -> dict[str, Any]:
-    """Shapes and poses at beta, as the timeline sample carries them (portable)."""
-    bt = pack["bow"]
+def bow_at(pack: dict[str, Any], beta: float, t: float | None = None) -> dict[str, Any]:
+    """Shapes and poses at beta, as the timeline sample carries them (portable). A dry pack has two tables
+    (DRYFIRE-RING): ``bow_launch`` for times t <= its ``until_s`` (BAL-03's run, linear poses past brace), ``bow`` after."""
+    la = pack.get("bow_launch")
+    bt = la if la and t is not None and t <= la["until_s"] else pack["bow"]
     p, s = bt["poses"], bt["shapes"]
     out = {k: _lin_uniform(p, k, beta) for k in p["columns"]}
     for k in s["columns"]:
@@ -644,7 +680,7 @@ def check_bow(pack: dict[str, Any], samples: list[dict[str, Any]]) -> dict[str, 
     span: dict[str, list[float]] = {k: [math.inf, -math.inf] for k in keys}
     for smp in samples:
         b = float(smp["beta_mm"])
-        g = bow_at(pack, b)
+        g = bow_at(pack, b, float(smp["time_s"]))
         mine = {"axle_xy_B": [g["axle_x_B"], g["axle_y_B"]], "cam_phi_deg": g["cam_phi_deg"], "tip_deg": g["tip_deg"],
                 "limb_xy_B": g["limb_xy_B"], "primary_tangent_xy_B": g["primary_tangent_xy_B"],
                 "secondary_tangent_xy_B": g["secondary_tangent_xy_B"], "limb_sigma_MPa": g["limb_sigma_MPa"],
@@ -735,14 +771,18 @@ def build_pack(raw: dict[str, Any], k: int | None = None, use_load_rates: bool =
                        "end; then shot_dynamics.ringdown.ringdown (TWIN-RING), unchanged, to its own stop rule"),
             "provenance": ("simulated (shot_dynamics BAL-03 + ringdown.py) on assumed inputs (masses, string EA, "
                            "damping, rail friction, limb E); lumped, upper estimate"),
-            "accuracy_card": "lumped, upper estimate. " + NOT_MODELLED,
+            "accuracy_card": "lumped, upper estimate. " + (NOT_MODELLED if not dry else NOT_MODELLED.split(" Past brace ")[0]
+                                                           + " " + DRY_AFTER),
             "not_modelled_after_end": DRY_AFTER if dry else (
                 "After the ring-down's end (its stop reason in ring.summary) the twin holds the last state and blends "
                 "to rest as the timeline does (a display blend, no sim)."),
             "dt_us": raw["dt_us"], "dt_after_us": ring["summary"].get("dt_after_us"),
             "settle_note": ("the settle time depends on the sim's step (75 / 95 / 125 / 142 ms at 1 / 2 / 0.5 / 0.25 "
                             "us on p2_sized, TWIN-RING); this run uses the twin's own setting, dt_us above; do not "
-                            "read the settle time as sharp"),
+                            "read the settle time as sharp") if not dry else (
+                "the settle time follows from the assumed string damping (zeta 0.05, the run's only loss): the real bow "
+                "settles sooner; halving the step moves the run's end by 0.2 ms or less at EA 75-300 kN and 6 ms at 1200 kN "
+                "on p2_sized (DRYFIRE-RING)"),
             "seam": {"t_ms": ring["summary"]["audited_end_ms"], "vs_bal03": ring["summary"]["seam_vs_bal03"],
                      "what": ("records up to BAL-03's end are BAL-03's own run; after it, ringdown.py's run of the same "
                               "equations on its wider stretch table (seam measured by ringdown.py: max differences "
@@ -784,9 +824,18 @@ BOW_MARGIN = 0.5   # the bow table is the coarsest whose error against every tim
 def attach_bow(pack: dict[str, Any], raw: dict[str, Any]) -> dict[str, Any]:
     """The bow table of this run, as coarse as T-state allows with a factor 2 to spare, measured against every
     timeline shot sample of this run (sim.timeline at 50 us, and the ring-down's samples); the check is stored."""
-    tl = raw["out"]["dry_fire_timeline"] if raw["bolt_gr"] is None else raw["out"]["timeline"]
-    samples = list(tl) + list(raw["ring"]["samples"])
-    beta = [float(x) for x in raw["r"].history["beta_mm"]] + [float(x) for x in raw["ring_run"].history["beta_mm"]]
+    if raw["bolt_gr"] is None:  # each run on its own past-brace poses, checked against its own samples
+        until = raw["ring"]["summary"]["audited_end_ms"] * 1e-3
+        la = _fit_bow({}, {**raw, "f_bow": raw["f"]}, raw["out"]["dry_fire_timeline"], raw["r"].history["beta_mm"])["bow"]
+        _fit_bow(pack, raw, raw["ring"]["samples"], raw["ring_run"].history["beta_mm"])
+        pack["bow_launch"] = {**la, "until_s": until}
+        return pack
+    return _fit_bow(pack, raw, list(raw["out"]["timeline"]) + list(raw["ring"]["samples"]),
+                    list(raw["r"].history["beta_mm"]) + list(raw["ring_run"].history["beta_mm"]))
+
+
+def _fit_bow(pack: dict[str, Any], raw: dict[str, Any], samples: list[dict[str, Any]], beta: Any) -> dict[str, Any]:
+    beta = [float(x) for x in beta]
     lo, hi = min(beta), max(beta)
     tried = []
 
@@ -859,7 +908,10 @@ class ShotPacks:
         return CACHE_DIR / "toy_shot"
 
     def path(self, name: str, key: str, ea_kN: float, bolt_gr: float | None) -> Path:
-        return self.cache_dir() / f"{name}_{key[:24]}_ea{ea_kN:g}_{TOY_SHOT_VERSION}" / f"{_label(bolt_gr)}.json"
+        # a dry pack's name carries the ring-down's version: one baked before DRYFIRE-RING (6.8 ms long) is not served;
+        # the bolts' packs did not change and keep their names
+        label = _label(bolt_gr) if bolt_gr is not None else f"dry_ring{_sim_versions()['ringdown']}"
+        return self.cache_dir() / f"{name}_{key[:24]}_ea{ea_kN:g}_{TOY_SHOT_VERSION}" / f"{label}.json"
 
     def get(self, name: str, bolt_gr: float | None, ea_kN: float, start_grid: bool = True) -> tuple[str, str]:
         """(pack JSON, 'hit' | 'baked'). Blocks while it bakes (one setting: seconds). Raises NotReady while the

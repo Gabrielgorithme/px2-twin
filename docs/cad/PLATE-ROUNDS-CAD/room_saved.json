@@ -1,0 +1,156 @@
+{
+ "task": "PLATE-ROUNDS-CAD",
+ "label": "measured on CAD exports",
+ "units": "mm",
+ "inputs": [
+  "PlateSliderV3_M_saved.step",
+  "IgliCoating_saved.step",
+  "midplate_M.step"
+ ],
+ "layers": {
+  "IgliCoating |y| 7.55": {
+   "round": {
+    "gap_mm": 0.432,
+    "pose": "stow arc 95.0 deg",
+    "at_B_xz": [
+     4.76,
+     18.9
+    ]
+   },
+   "whole section": {
+    "gap_mm": 0.328,
+    "pose": "stow arc 103.0 deg",
+    "at_B_xz": [
+     0.42,
+     14.95
+    ]
+   }
+  },
+  "IgliCoating |y| 7.75": {
+   "round": {
+    "gap_mm": 0.393,
+    "pose": "stow arc 94.0 deg",
+    "at_B_xz": [
+     4.78,
+     18.93
+    ]
+   },
+   "whole section": {
+    "gap_mm": 0.328,
+    "pose": "stow arc 103.0 deg",
+    "at_B_xz": [
+     0.43,
+     14.95
+    ]
+   }
+  },
+  "IgliCoating |y| 7.99": {
+   "round": {
+    "gap_mm": 0.318,
+    "pose": "stow arc 93.0 deg",
+    "at_B_xz": [
+     4.98,
+     18.79
+    ]
+   },
+   "whole section": {
+    "gap_mm": 0.318,
+    "pose": "stow arc 93.0 deg",
+    "at_B_xz": [
+     4.98,
+     18.79
+    ]
+   }
+  },
+  "MidPlateV2 |y| 3.95": {
+   "round": {
+    "gap_mm": 0.338,
+    "pose": "stow arc 104.1 deg",
+    "at_B_xz": [
+     3.63,
+     10.34
+    ]
+   },
+   "whole section": {
+    "gap_mm": 0.3,
+    "pose": "stow arc 31.0 deg",
+    "at_B_xz": [
+     -22.46,
+     23.11
+    ]
+   }
+  },
+  "MidPlateV2 |y| 5.5": {
+   "round": {
+    "gap_mm": 0.338,
+    "pose": "stow arc 104.1 deg",
+    "at_B_xz": [
+     3.63,
+     10.34
+    ]
+   },
+   "whole section": {
+    "gap_mm": 0.3,
+    "pose": "stow arc 31.0 deg",
+    "at_B_xz": [
+     -22.46,
+     23.11
+    ]
+   }
+  },
+  "MidPlateV2 |y| 6.5": {
+   "round": {
+    "gap_mm": 0.338,
+    "pose": "stow arc 104.1 deg",
+    "at_B_xz": [
+     3.63,
+     10.34
+    ]
+   },
+   "whole section": {
+    "gap_mm": 0.338,
+    "pose": "stow arc 104.1 deg",
+    "at_B_xz": [
+     3.63,
+     10.34
+    ]
+   }
+  },
+  "MidPlateV2 |y| 7": {
+   "round": {
+    "gap_mm": 0.335,
+    "pose": "stow arc 104.1 deg",
+    "at_B_xz": [
+     3.63,
+     10.34
+    ]
+   },
+   "whole section": {
+    "gap_mm": 0.328,
+    "pose": "stow arc 103.0 deg",
+    "at_B_xz": [
+     0.43,
+     14.95
+    ]
+   }
+  },
+  "MidPlateV2 |y| 7.45": {
+   "round": {
+    "gap_mm": 0.237,
+    "pose": "stow arc 104.1 deg",
+    "at_B_xz": [
+     3.71,
+     10.23
+    ]
+   },
+   "whole section": {
+    "gap_mm": 0.237,
+    "pose": "stow arc 104.1 deg",
+    "at_B_xz": [
+     3.71,
+     10.23
+    ]
+   }
+  }
+ }
+}

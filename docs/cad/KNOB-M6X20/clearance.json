@@ -1,0 +1,600 @@
+{
+ "label": "simulated geometry (CAD tessellation)",
+ "knob_positions_per_side": 29,
+ "slot_centres_B": [
+  [
+   -189.97979999999998,
+   38.43
+  ],
+  [
+   -196.9545,
+   40.0396
+  ],
+  [
+   -201.3928,
+   37.737
+  ]
+ ],
+ "shank": [
+  [
+   0.02,
+   "A. Handles-1/Tensioner-1",
+   "Preload",
+   1,
+   [
+    -189.98,
+    38.38
+   ],
+   [
+    -190.27,
+    35.37,
+    17.0
+   ],
+   "along the slot"
+  ],
+  [
+   0.02,
+   "A. Handles-1/Tensioner-1",
+   "Load",
+   1,
+   [
+    -189.98,
+    38.38
+   ],
+   [
+    -190.27,
+    35.37,
+    10.4
+   ],
+   "along the slot"
+  ],
+  [
+   3.18,
+   "A. Strings-1/PreloadCableM_ext-1",
+   "Preload",
+   -1,
+   [
+    -190.5,
+    -38.6
+   ],
+   [
+    -196.38,
+    -39.91,
+    19.68
+   ],
+   "today's place"
+  ],
+  [
+   3.18,
+   "A. Strings-1/PreloadCableP_ext-1",
+   "Preload",
+   1,
+   [
+    -190.5,
+    38.5
+   ],
+   [
+    -196.38,
+    39.81,
+    19.68
+   ],
+   "today's place"
+  ],
+  [
+   3.18,
+   "A. Strings-1/LoadCableP_ext-1",
+   "Load",
+   1,
+   [
+    -190.5,
+    38.5
+   ],
+   [
+    -196.33,
+    40.03,
+    19.69
+   ],
+   "today's place"
+  ],
+  [
+   3.18,
+   "A. Strings-1/LoadCableM_ext-1",
+   "Load",
+   -1,
+   [
+    -190.5,
+    -38.6
+   ],
+   [
+    -196.32,
+    -40.13,
+    19.69
+   ],
+   "today's place"
+  ],
+  [
+   18.18,
+   "A. Slider-1/SafetyBolt-1",
+   "Preload",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -207.8,
+    17.5,
+    4.5
+   ],
+   "along the slot"
+  ],
+  [
+   18.18,
+   "A. Slider-1/SafetyBolt-1",
+   "Load",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -207.8,
+    17.5,
+    4.5
+   ],
+   "along the slot"
+  ],
+  [
+   19.98,
+   "A. Arm-1/PlateArm-1",
+   "Preload",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -206.39,
+    16.17,
+    -3.4
+   ],
+   "along the slot"
+  ],
+  [
+   19.98,
+   "A. Arm-1/PlateArm-1",
+   "Load",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -206.39,
+    16.17,
+    -3.4
+   ],
+   "along the slot"
+  ],
+  [
+   20.06,
+   "A. Arm-1/PlateArm_ M-1",
+   "Preload",
+   -1,
+   [
+    -201.39,
+    -37.79
+   ],
+   [
+    -206.51,
+    -16.21,
+    -3.4
+   ],
+   "along the slot"
+  ],
+  [
+   20.06,
+   "A. Arm-1/PlateArm_ M-1",
+   "Load",
+   -1,
+   [
+    -201.39,
+    -37.79
+   ],
+   [
+    -206.51,
+    -16.21,
+    -3.4
+   ],
+   "along the slot"
+  ]
+ ],
+ "new tip (z 2.5-6.5)": [
+  [
+   3.9,
+   "A. Handles-1/Tensioner-1",
+   "Preload",
+   1,
+   [
+    -190.5,
+    38.5
+   ],
+   [
+    -189.73,
+    41.45,
+    10.4
+   ],
+   "today's place"
+  ],
+  [
+   3.9,
+   "A. Handles-1/Tensioner-1",
+   "Load",
+   1,
+   [
+    -190.5,
+    38.5
+   ],
+   [
+    -189.73,
+    41.45,
+    10.4
+   ],
+   "today's place"
+  ],
+  [
+   12.02,
+   "A. Strings-1/PreloadCableM_ext-1",
+   "Preload",
+   -1,
+   [
+    -194.63,
+    -39.55
+   ],
+   [
+    -197.71,
+    -40.21,
+    18.52
+   ],
+   "along the slot"
+  ],
+  [
+   12.02,
+   "A. Strings-1/PreloadCableP_ext-1",
+   "Preload",
+   1,
+   [
+    -194.63,
+    39.45
+   ],
+   [
+    -197.71,
+    40.11,
+    18.52
+   ],
+   "along the slot"
+  ],
+  [
+   12.03,
+   "A. Strings-1/LoadCableP_ext-1",
+   "Load",
+   1,
+   [
+    -200.99,
+    37.9
+   ],
+   [
+    -198.06,
+    37.47,
+    18.53
+   ],
+   "along the slot"
+  ],
+  [
+   12.03,
+   "A. Strings-1/LoadCableM_ext-1",
+   "Load",
+   -1,
+   [
+    -200.99,
+    -38.0
+   ],
+   [
+    -198.06,
+    -37.57,
+    18.53
+   ],
+   "along the slot"
+  ],
+  [
+   18.18,
+   "A. Slider-1/SafetyBolt-1",
+   "Preload",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -207.8,
+    17.5,
+    4.5
+   ],
+   "along the slot"
+  ],
+  [
+   18.18,
+   "A. Slider-1/SafetyBolt-1",
+   "Load",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -207.8,
+    17.5,
+    4.5
+   ],
+   "along the slot"
+  ],
+  [
+   19.98,
+   "A. Arm-1/PlateArm-1",
+   "Preload",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -206.39,
+    16.17,
+    -3.4
+   ],
+   "along the slot"
+  ],
+  [
+   19.98,
+   "A. Arm-1/PlateArm-1",
+   "Load",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -206.39,
+    16.17,
+    -3.4
+   ],
+   "along the slot"
+  ],
+  [
+   20.06,
+   "A. Arm-1/PlateArm_ M-1",
+   "Preload",
+   -1,
+   [
+    -201.39,
+    -37.79
+   ],
+   [
+    -206.51,
+    -16.21,
+    -3.4
+   ],
+   "along the slot"
+  ],
+  [
+   20.06,
+   "A. Arm-1/PlateArm_ M-1",
+   "Load",
+   -1,
+   [
+    -201.39,
+    -37.79
+   ],
+   [
+    -206.51,
+    -16.21,
+    -3.4
+   ],
+   "along the slot"
+  ]
+ ],
+ "nut": [
+  [
+   1.5,
+   "A. Handles-1/Tensioner-1",
+   "Preload",
+   -1,
+   [
+    -201.39,
+    -37.79
+   ],
+   [
+    -195.78,
+    -36.43,
+    10.4
+   ],
+   "along the slot"
+  ],
+  [
+   1.5,
+   "A. Handles-1/Tensioner-1",
+   "Load",
+   1,
+   [
+    -190.5,
+    38.5
+   ],
+   [
+    -195.81,
+    36.6,
+    10.4
+   ],
+   "today's place"
+  ],
+  [
+   9.62,
+   "A. Strings-1/PreloadCableM_ext-1",
+   "Preload",
+   -1,
+   [
+    -192.3,
+    -39.02
+   ],
+   [
+    -196.52,
+    -42.9,
+    18.52
+   ],
+   "along the slot"
+  ],
+  [
+   9.62,
+   "A. Strings-1/PreloadCableP_ext-1",
+   "Preload",
+   1,
+   [
+    -192.3,
+    38.92
+   ],
+   [
+    -197.77,
+    37.17,
+    18.52
+   ],
+   "along the slot"
+  ],
+  [
+   9.63,
+   "A. Strings-1/LoadCableP_ext-1",
+   "Load",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -196.92,
+    34.37,
+    18.53
+   ],
+   "along the slot"
+  ],
+  [
+   9.63,
+   "A. Strings-1/LoadCableM_ext-1",
+   "Load",
+   -1,
+   [
+    -201.39,
+    -37.79
+   ],
+   [
+    -197.28,
+    -41.37,
+    18.53
+   ],
+   "along the slot"
+  ],
+  [
+   15.4,
+   "A. Slider-1/SafetyBolt-1",
+   "Preload",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -207.8,
+    17.5,
+    4.5
+   ],
+   "along the slot"
+  ],
+  [
+   15.4,
+   "A. Slider-1/SafetyBolt-1",
+   "Load",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -207.8,
+    17.5,
+    4.5
+   ],
+   "along the slot"
+  ],
+  [
+   17.88,
+   "A. Arm-1/PlateArm-1",
+   "Preload",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -206.39,
+    16.17,
+    -3.4
+   ],
+   "along the slot"
+  ],
+  [
+   17.88,
+   "A. Arm-1/PlateArm-1",
+   "Load",
+   1,
+   [
+    -201.39,
+    37.69
+   ],
+   [
+    -206.39,
+    16.17,
+    -3.4
+   ],
+   "along the slot"
+  ],
+  [
+   17.95,
+   "A. Arm-1/PlateArm_ M-1",
+   "Preload",
+   -1,
+   [
+    -201.39,
+    -37.79
+   ],
+   [
+    -206.51,
+    -16.21,
+    -3.4
+   ],
+   "along the slot"
+  ],
+  [
+   17.95,
+   "A. Arm-1/PlateArm_ M-1",
+   "Load",
+   -1,
+   [
+    -201.39,
+    -37.79
+   ],
+   [
+    -206.51,
+    -16.21,
+    -3.4
+   ],
+   "along the slot"
+  ]
+ ]
+}

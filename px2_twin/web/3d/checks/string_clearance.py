@@ -8,8 +8,9 @@ For each sample, shape and part the depth is how far the tube's surface goes int
     depth = r + d     when the polyline itself is inside the part (the path is wrong there, not only the radius).
 A depth above r means the drawn centreline is inside the part: the payload path, not the drawing, is wrong there.
 
-Inside is the winding number of the merged mesh (`closed_mesh`, `worst_depth`). Until TEST-TRUTH (12-22) the raw GLB
-mesh had to be watertight; no GLB node is (each face carries its own vertices), so every depth was capped at r.
+Inside is the winding number of the merged mesh (`closed_mesh`, `worst_depth`). Until DRYFIRE-RING and
+TEST-TRUTH (12-22) the raw GLB mesh had to be watertight; no GLB node is (each face carries its own vertices), so every
+depth was capped at r.
 
     python -m px2_twin.web.3d.checks.string_clearance --payload scratch/payload.json --out audit_out/string_clearance.json
     python -m px2_twin.web.3d.checks.string_clearance --url http://127.0.0.1:8794   (asks the server for the answer)
@@ -202,7 +203,7 @@ def main(argv=None) -> int:
                 continue
             r = (a.d_mm if a.d_mm else spec["runs"][role]["d_mm"]) / 2
             X = densify(np.asarray(sh["points_B"], float), a.step)
-            for n, (m, bb, wt) in meshes.items():
+            for n, (m, bb, solid) in meshes.items():
                 pid = node_part.get(n)
                 if pid and pid not in Minv:
                     continue  # no pose at this sample: the viewer holds or shows the CAD pose; not checked
@@ -211,10 +212,10 @@ def main(argv=None) -> int:
                 if not inb.any():
                     continue
                 Yc = Y[inb]
-                depth, k, centre_in = worst_depth(m, wt, Yc, r)
+                depth, k, centre_in = worst_depth(m, solid, Yc, r)
                 if depth[k] > a.tol:
                     hits.append({"i": i, "phase": s["phase"], "segment": s.get("segment"), "shape": sid, "node": n, "part": pid or "static",
-                                 "depth_mm": round(float(depth[k]), 3), "r_mm": r, "centre_inside": centre_in,
+                                 "depth_mm": round(float(depth[k]), 3), "r_mm": r, "centre_inside": centre_in, "mesh_closed": solid,
                                  "at_B": [round(float(v), 2) for v in X[inb][k]], "n_pts": int((depth > a.tol).sum()), "basis": sh.get("basis")})
     # one line per (shape, node, segment): the worst sample
     groups = {}
@@ -233,7 +234,7 @@ def main(argv=None) -> int:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(txt, encoding="utf-8", newline="\n")
     for g in rows:
-        print(f"{g['shape']:24s} {g['node']:30s} {g['segment']:14s} depth {g['depth_mm']:6.3f} (r {g['r_mm']:.3f}) centre_inside {g['centre_inside']!s:5s} at {g['at_B']} samples {g['samples']}")
+        print(f"{g['shape']:24s} {g['node']:30s} {g['segment']:14s} depth {g['depth_mm']:6.3f} (r {g['r_mm']:.3f}) centre_inside {g['centre_inside']!s:5s} mesh_closed {g['mesh_closed']!s:5s} at {g['at_B']} samples {g['samples']}")
     print(f"{len(rows)} groups, {len(hits)} sample hits; spec: {spec['source']}", file=sys.stderr)
     return 0
 

@@ -268,10 +268,12 @@
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "CAD-RESYNC-NEXT",
     "TENSIONER-FILLET-REJUDGE",
     "ALLOWABLE-7075"
    ],
    "dep_reason": {
+    "CAD-RESYNC-NEXT": "the twin mesh must be his 12-22 Tensioner first: the exporter refuses the old one, 1.01 mm off",
     "TENSIONER-FILLET-REJUDGE": "exports that task's solve",
     "ALLOWABLE-7075": "both write the 7075 allowables of the twin's fields and rows"
    },
@@ -343,12 +345,14 @@
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "TENSIONER-SLOT-NOSE",
     "TENSIONER-CORNER",
     "DRYFIRE-EA-LOAD",
     "TENSIONER-FILLET-REJUDGE",
     "TENSIONER-SLOT-CONTACT"
    ],
    "dep_reason": {
+    "TENSIONER-SLOT-NOSE": "the Tensioner's dry-fire number on its last shape",
     "TENSIONER-CORNER": "judges the reshaped corner",
     "DRYFIRE-EA-LOAD": "its loads",
     "TENSIONER-FILLET-REJUDGE": "the Tensioner rows on his current part",
@@ -481,11 +485,34 @@
    "audit": "full"
   },
   {
+   "id": "TENSIONER-SLOT-NOSE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "TENSIONER-SLOT-CONTACT"
+   ],
+   "dep_reason": {
+    "TENSIONER-SLOT-CONTACT": "its contact model and the governing spot"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Tensioner: more metal round the end of the knob slot in his CAD, so its edge no longer bends in a dry fire (u 1.07-1.17 today)",
+   "spec": "run2/specs/TENSIONER-SLOT-NOSE.md",
+   "acceptance": [
+    "His Tensioner carries the new nose, 3005 and 3245 N dry fire and the shot old and new, clearances over the knob's range, backup path noted, one simple old-against-new picture."
+   ],
+   "est_h": 2.0,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-NEXT",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
+    "TENSIONER-SLOT-NOSE",
     "BOLTGUIDE-WALLS",
     "TRIG-CHEEK-REJUDGE",
     "PLATE-ROUNDS-CAD",
@@ -495,6 +522,7 @@
     "TRIG-STOP-TRIM"
    ],
    "dep_reason": {
+    "TENSIONER-SLOT-NOSE": "the twin takes his Tensioner once, in its last shape",
     "BOLTGUIDE-WALLS": "one resync takes the guide in too; the coordinator drops this link if the guide is late or parks (lock 6: it never blocks another task)",
     "TRIG-CHEEK-REJUDGE": "it may save his CAD; one resync after the last edit",
     "PLATE-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
@@ -592,14 +620,20 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "deps": [],
+   "deps": [
+    "TRIG-CHEEK-REJUDGE"
+   ],
+   "dep_reason": {
+    "TRIG-CHEEK-REJUDGE": "its load path for the three dowel rows"
+   },
    "tests": "tests/test_line_endings.py tests/test_drift.py px2_twin/web/3d/test_toy_lever.py",
    "title": "Twin labels: the sear is 7075-T6 (not 4140), Play's hand gauge marks the lock's 120 N limit (not 150 N)",
    "spec": "run2/specs/TWIN-LABELS.md",
    "acceptance": [
-    "Live builds name the sear 7075-T6, the gauge's limit mark reads 120 N with the model's 150 N cap unchanged, KNOWN_RED loses its sear entry or the reason is written."
+    "Live builds name the sear 7075-T6, the gauge's limit mark reads 120 N with the model's 150 N cap unchanged, KNOWN_RED loses its sear entry or the reason is written.",
+    "The three release-dowel strength rows use the seated load (34 N), old values kept as reference."
    ],
-   "est_h": 0.5,
+   "est_h": 0.75,
    "mem_class": "browser",
    "test_budget_min": 20
   },
@@ -825,11 +859,72 @@
    "title": "Bolt guide: front walls cut below the string line in his CAD, so a dry fire's rebound does not hit them (about 1.3 mm today)",
    "spec": "run2/specs/BOLTGUIDE-WALLS.md",
    "acceptance": [
-    "The string clears the guide over the whole dry-fire motion, the bolt is held as before, only BoltGuide changed, backup path noted, one simple old-against-new picture."
+    "The bolt is held as BOLT-G asks and both ends of the front cradle are sloped so a dry fire's string meets no square edge, only BoltGuide changed, backup path noted, one simple old-against-new picture; or the guide kept as it is with the reason."
    ],
    "est_h": 0.75,
    "mem_class": "sw",
    "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "CAM-STRONGER",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "TOOL-RULE-SWEEP"
+   ],
+   "dep_reason": {
+    "TOOL-RULE-SWEEP": "its ranked corners and room are the start"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Cam: more metal at the corners and window edges that sit at u 0.92-0.955 in fatigue, proved on a copy on Winder (wide blends, thicker raised floor)",
+   "spec": "run2/specs/CAM-STRONGER.md",
+   "acceptance": [
+    "On a copy: old and new u at every cam spot over 0.80 (two densities), string clearance, bolt energy, tool per face and edit steps; his CAD hashes unchanged; one simple old-against-new picture."
+   ],
+   "est_h": 3.0,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "SEAR-STOP-RESOLVE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Sear hitting its stop, solved once on today's rounded sear (u 0.865 and 0.837 on the shape before the rounds)",
+   "spec": "run2/specs/SEAR-STOP-RESOLVE.md",
+   "acceptance": [
+    "Old and new stress at the nose-dowel hole edge and the nose-arm corner, 408 and 600 N, governing spot converged; no CAD edit."
+   ],
+   "est_h": 0.75,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "STRING-PATH-REAL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "TEST-TRUTH"
+   ],
+   "dep_reason": {
+    "TEST-TRUTH": "the clearance check that shows the true depth"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "String and cable are drawn up to 2.3 mm inside the knob screw, the slider plates and the cam: real contact, or only the drawn line",
+   "spec": "run2/specs/STRING-PATH-REAL.md",
+   "acceptance": [
+    "One verdict per place (drawn line only, meant contact, or real rub) with its number, and whether any computed length or clearance changes."
+   ],
+   "est_h": 1.0,
+   "mem_class": "light",
+   "test_budget_min": 10,
    "audit": "full"
   },
   {
@@ -838,6 +933,8 @@
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "STRING-PATH-REAL",
+    "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
     "BUILD-DOCS-FIX",
@@ -846,6 +943,8 @@
     "ALLOWABLE-7075"
    ],
    "dep_reason": {
+    "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
+    "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
     "CAD-RESYNC-NEXT": "the last read of his CAD",
     "BUILD-DOCS-FIX": "the bench sheet the parts are fitted by",

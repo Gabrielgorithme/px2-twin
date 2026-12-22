@@ -26,6 +26,8 @@ His Tensioner fillet (saved 12-21 19:49), KNOB-M6X20-CAD and possibly TRIG-SELFH
 3. Apply the whole build-spec table of `docs/handoffs/TRIG-SELFHOLD.md` in one step (block face R4.0 and its centre, `FACE_R_MM`, the `cheek_strip()` step in `cad_contact.py`, the sear turned 3.08 deg, sear and nut stops; without `cheek_strip()` the exact roller contact drops out unseen and the pull reads 1.3 N too high) after checking them on the new meshes, shown old -> new. Re-derive what `px2_twin.cad_stale` lists as behind; re-bake the trigger packs if a trigger file changed. Output: cad_stale before and after.
 4. Measure the trigger over-travel margin on the new meshes (was 0.74 deg). Output: deg and mm.
 
+- Also: `data/cad_exports/tools/build_cad11.py:432` has `fc[0] == "cone" or True`: make that PlateSliderV3_M countersink check real, break it once to show it fails, and confirm the extra faces on the _M plate are the countersink and PLATE-ROUNDS-CAD's two rounds.
+
 ## Done when
 `cad_stale` shows no live row behind the CAD except the reference row waiting on accepts; the twin shows the new parts; accept commands written and checked on a copy.
 
@@ -38,7 +40,7 @@ His Tensioner fillet (saved 12-21 19:49), KNOB-M6X20-CAD and possibly TRIG-SELFH
 
 ## Depends on
 - BOLTGUIDE-WALLS: the new `BoltGuide` shape is taken in here too. It never blocks this task (lock 6): if the link is dropped, note the guide as still to sync.
-- KNOB-M6X20-CAD, TRIG-SELFHOLD, TRIG-STOP-TRIM: reads the CAD those tasks save.
+- KNOB-M6X20-CAD, TRIG-SELFHOLD, TRIG-STOP-TRIM: reads the CAD those tasks save. `M6x16 Countersunk` left his CAD and `M6x20 Countersunk` is new: accept both with the command in `docs/handoffs/KNOB-M6X20-CAD.md`.
 
 ## Out of scope; stop and park if
 His CAD changes during the read, or an unlisted change touches a stressed part: finish the read, then park with the list.
