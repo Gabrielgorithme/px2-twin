@@ -906,11 +906,34 @@
    "audit": "full"
   },
   {
+   "id": "STRING-PATH-REAL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "TEST-TRUTH"
+   ],
+   "dep_reason": {
+    "TEST-TRUTH": "the clearance check that shows the true depth"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "String and cable are drawn up to 2.3 mm inside the knob screw, the slider plates and the cam: real contact, or only the drawn line",
+   "spec": "run2/specs/STRING-PATH-REAL.md",
+   "acceptance": [
+    "One verdict per place (drawn line only, meant contact, or real rub) with its number, and whether any computed length or clearance changes."
+   ],
+   "est_h": 1.0,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CUT-GATE",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "STRING-PATH-REAL",
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
@@ -920,6 +943,7 @@
     "ALLOWABLE-7075"
    ],
    "dep_reason": {
+    "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
     "CAD-RESYNC-NEXT": "the last read of his CAD",
