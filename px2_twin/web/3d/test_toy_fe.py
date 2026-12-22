@@ -460,11 +460,11 @@ def test_toy_fe(twin_server):
     co = P["cocked"]["parts"]
     assert co["Sear#1"]["entry"]["status"] in ("scaled", "exact"), co.get("Sear#1")
     th = P["trigger_held_2deg"]["parts"]
+    assert _shot_parts_missing(P["shot_running_2"]["parts"]) == {}, _shot_parts_missing(P["shot_running_2"]["parts"])
     assert th["Sear#1"]["entry"]["scale"] != co["Sear#1"]["entry"]["scale"], (th["Sear#1"], co["Sear#1"])
     sr = P["shot_running_2"]["parts"]
     assert sr["RiserLeft#1"]["mode"] == 2 and sr["RiserLeft#1"]["entry"]["status"] in ("scaled", "past_yield"), sr.get("RiserLeft#1")
     assert sr["Sear#1"]["entry"]["status"] == "unloaded", sr.get("Sear#1")
-    assert _shot_parts_missing(sr) == {}, _shot_parts_missing(sr)
     # the counters: no FE program added, no compile, no texture upload per frame
     k = report["counts"]
     assert k["paints"] == k["n"] and k["compiles"] == 0 and k["tex"] == 0 and k["programs"] == 0 and k["textures"] == 0, k

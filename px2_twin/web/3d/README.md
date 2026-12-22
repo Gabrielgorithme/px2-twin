@@ -20,6 +20,7 @@ No network access: three.js r170 and its addons are vendored in `vendor/three/` 
 | `viewcube.js` | TWIN-CLEAN-UI: the view cube (faces, edges and corners give their views; home = hero), replaces the camera buttons except Trigger |
 | `overlays.js` | overlay registry and the default overlays (below) |
 | `cycle.js` | contract v1 reader (`readV1`, `V1_READS` field list), the VIS-01 draft adapter (fallback), timeline lookup |
+| `retry.js` | PLAY-EDGES: a failed request asked again (6 more times, about half a minute), then one plain line on the page |
 | `playback.js` | play / pause, speed, loop, keyboard; blend between two samples for drawing only |
 | `animate.js` | TWIN-7: moves the CAD meshes with the contract (rigid parts, bent limbs, string tubes) by the part map |
 | `twin/partmap_<mesh>.json` | TWIN-3 part map: CAD nodes to contract parts, each part's `cad_pose` in the mesh |
