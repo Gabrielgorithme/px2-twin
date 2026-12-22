@@ -23,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO))
 
+from px2_twin.core.allowables import SY_7075_MPA  # noqa: E402
 from px2_twin.sims.carriage_statics import fe_tet10 as tet10  # noqa: E402
 from px2_twin.twin import fe_moving as MV  # noqa: E402
 from tools import fe  # noqa: E402
@@ -30,7 +31,8 @@ from tools.fe.case import settings  # noqa: E402
 from tools.fe.twin import fe_surface, interpolate, part_mesh  # noqa: E402
 
 PART = "SliderBody_MidPlateV2#1"
-ALLOWABLE_MPA = 455.0
+ALLOWABLE_MPA = SY_7075_MPA
+KEY_ALLOWABLE_MPA = 455.0  # inside the case dicts of the cached solves only (part of their key); tools/fe quotes 460
 E_PLATE = 71700.0
 NU_PLATE = 0.33
 IGLIDUR_W300 = {"name": "iglidur-W300", "E": 3500.0, "nu": 0.38, "Sy": 60.0}
@@ -120,7 +122,7 @@ def _front_slider_case(n1_N: float, ux_slide: float = -0.02) -> dict:
         name=f"femove_contact_N1_{round(n1_N, 1):.1f}".replace(".", "p"),
         geometry={"part": PART, "also": [{"stl": stl_rel}]},
         material=["7075-T6", IGLIDUR_W300],
-        allowable=[ALLOWABLE_MPA, 60.0],
+        allowable=[KEY_ALLOWABLE_MPA, 60.0],
         h=3.0,
         first_inc=1.0,
         converge=False,
@@ -474,7 +476,7 @@ def _ccx_unit_case(name: str, wall: str, p: float, unit_vec: list[float],
         name=name,
         geometry={"part": PART},
         material="7075-T6",
-        allowable=ALLOWABLE_MPA,
+        allowable=KEY_ALLOWABLE_MPA,
         h=2.5,
         converge=False,
         refine=[dict(at=[-8.0, 5.5, 15.0], r=14.0, h=0.6), dict(at=ref_pt, r=2.5, h=0.5)],
@@ -596,7 +598,7 @@ def run_stations(where: str = "local", force: bool = False) -> dict:
         name="ccx_exact_base",
         geometry={"part": PART},
         material="7075-T6",
-        allowable=ALLOWABLE_MPA,
+        allowable=KEY_ALLOWABLE_MPA,
         h=2.5,
         converge=False,
         fix=[fe.fix(holes)],
@@ -863,7 +865,7 @@ def _slow_slide_case(tag: str, xF: float, n1: float, xR: float, n2: float,
         name=f"femove_ss2_{tag}",
         geometry={"part": PART, "also": [{"stl": stl_f_rel}, {"stl": stl_r_rel}]},
         material=["7075-T6", IGLIDUR_W300, IGLIDUR_W300],
-        allowable=[ALLOWABLE_MPA, 60.0, 60.0],
+        allowable=[KEY_ALLOWABLE_MPA, 60.0, 60.0],
         h=2.5,
         refine=[
             {"at": [-8.0, 5.5, 15.0], "r": 14.0, "h": 0.6},

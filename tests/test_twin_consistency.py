@@ -418,7 +418,10 @@ def test_bc_effort_at_the_shot_peak_is_as_size_table2(client, case):
         assert row["as_size_table2_match"] in line[0]
         m = re.match(r"\**\s*([\d.]+)\s*/\s*([\d.]+)", line[CASE_COL[case]])
         assert _prints_as(got["stress"], m.group(1)), (row["id"], case, got["stress"], m.group(1))
-        assert _prints_as(got["margin"], m.group(2)), (row["id"], case, got["margin"], m.group(2))
+        # ALLOWABLE-7075: the row is judged at the build's one 7075 value; AS-SIZE's margin is on its own allowable
+        assert got["allowable"] == row["allowable"]
+        as_size = row.get("source_allowable", row["allowable"]) / got["stress"]
+        assert _prints_as(as_size, m.group(2)), (row["id"], case, as_size, m.group(2))
         checked += 1
     assert checked == 27
     # the part colours at the peak are those rows' maxima (active rows only)
@@ -430,13 +433,13 @@ def test_bc_effort_at_the_shot_peak_is_as_size_table2(client, case):
 
 def test_bc_cam_rows_as_drawn_are_the_edited_cam_figures(client):
     """TWIN-REVIEW-FIX (was CAD-A's R0.2 figures 410 / 1.23, 388 / 1.30, 518 / 0.97, the cam before Gabriel's 12-13 edit):
-    the rows come from the solve the twin's cam FE field shows (FE-1212 trial 13): post root 340 / 1.48 and H1 boss root
-    312 / 1.61 at 154 gr; post root 430 MPa (margin 1.17) at the nominal dry fire EA 300 (AS-SIZE hand-check Tp 858.4 N; at DRY-PAST (b)
+    the rows come from the solve the twin's cam FE field shows (FE-1212 trial 13): post root 340 / 1.35 and H1 boss root
+    312 / 1.47 at 154 gr (yield 460 MPa, ALLOWABLE-7075; 1.48 and 1.61 on 503); post root 430 MPa (margin 1.07) at the nominal dry fire EA 300 (AS-SIZE hand-check Tp 858.4 N; at DRY-PAST (b)
     Tp 1757 N the edited cam yields: FE-1212 plastic solve 35d7c685, post root 559.8 MPa, PEEQ 1.2 %). These are the cams' colours at the peaks."""
-    want = {(154.0, 300.0): {"cam_post_root": ("340", "1.48"), "cam_h1_boss_root": ("312", "1.61")},
-            (250.0, 300.0): {"cam_post_root": (None, "2.25"), "cam_h1_boss_root": (None, "2.43")},
-            (400.0, 300.0): {"cam_post_root": (None, "3.72"), "cam_h1_boss_root": (None, "3.86")},
-            (None, 300.0): {"cam_post_root": ("430", "1.17")}}
+    want = {(154.0, 300.0): {"cam_post_root": ("340", "1.35"), "cam_h1_boss_root": ("312", "1.47")},
+            (250.0, 300.0): {"cam_post_root": (None, "2.05"), "cam_h1_boss_root": (None, "2.22")},
+            (400.0, 300.0): {"cam_post_root": (None, "3.40"), "cam_h1_boss_root": (None, "3.53")},
+            (None, 300.0): {"cam_post_root": ("430", "1.07")}}
     for (gr, ea), rows in want.items():
         pt = _shot_point(_answer(client, "p2_pick_strbal", gr, ea, 241))
         by_id = {r["id"]: r for r in pt["rows"]}

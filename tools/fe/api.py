@@ -12,6 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
+from px2_twin.core.allowables import SY_7075_MPA
+
 from . import ccx
 from .case import REPO, FEError, cache_key, materials_of, normalise, settings
 from .mesh import build_mesh, face_mask, fix_nodes_or_fail, local_mesh_stats, node_mask
@@ -44,6 +46,18 @@ def _ensure_audit_fields(r: dict) -> dict:
             fix_meta=None, applied_effort=float(np.linalg.norm(r["applied"])),
         )
         r["reaction_audit"] = audit
+    return _requote_7075(r)
+
+
+def _requote_7075(r: dict) -> dict:
+    """A cached result was judged at the 7075-T6 allowable of its day (503 or 455 MPa): quote it at today's one value
+    (px2_twin/core/allowables.py). Only the allowable and u move, never a stress; nothing is written to the cache."""
+    if str(r.get("peak_material", "")).startswith("7075-T6") and r.get("allowable") in (503.0, 455.0):
+        r["allowable"] = SY_7075_MPA
+        r["u"] = float(r["peak_vm"]) / SY_7075_MPA
+        up = r.get("unmasked_peak")
+        if isinstance(up, dict) and up.get("u") is not None:
+            up["u"] = float(up["vm"]) / SY_7075_MPA
     return r
 
 

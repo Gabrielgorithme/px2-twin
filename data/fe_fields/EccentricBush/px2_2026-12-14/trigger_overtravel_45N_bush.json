@@ -10,8 +10,8 @@
  "load_case": "trigger_overtravel_45N_bush",
  "case_group": "shot_peak",
  "load_applied": "safety-stop bolt on the bore at the 45 N trigger-pull cap: 200 N on the bolt, 100 N per bush (TRIG-HW s2), cosine bearing along z; outer surface held in the OutPlateV2 hole",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -810,7 +810,7 @@
    8.718
   ],
   "twin_vm_MPa": 6.08,
-  "twin_u": 0.0121,
+  "twin_u": 0.0132,
   "twin_at_B": [
    -222.53,
    11.7,

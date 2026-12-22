@@ -13,8 +13,8 @@
    "load_case": "shot_peak_154gr_E40_c_leg2",
    "case_group": "shot_peak",
    "load": "cable Ts 1829.835 N at c+2mm leg2 brace direction [0.7703, 0.6377], couple arm 4.55 mm on top/bottom M6 flange+washer (E40 (c) 154 gr shot peak; E35 p2_pick shot 1321.8 N)",
-   "allowable_MPa": 503.0,
-   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "source": "FE-BOW Tensioner 3D STEP cross-check of TENS-ROOT2 (docs/fe/crosscheck/fe_bow.py, febow_tens_c_leg2_shot_E40) [LIMB-TWIN 12-18: re-solved on the 12-17 Tensioner (BOW-CAD T6 wing), docs/fe/crosscheck/fe_bow1217.py febow1217_tens_c_leg2_shot_E40, washer plane z 10.4; was 8ce0ce4f3f2ee819]",
    "scaling": {
     "mode": "linear",
@@ -37,8 +37,8 @@
    "load_case": "latched_rear_stop_E40_c",
    "case_group": "latched",
    "load": "cable Ts 804.816 N at C rear stop direction [0.9334, 0.3588] (E40 (c) full-draw latched; E35 p2_pick latched 493.5 N)",
-   "allowable_MPa": 503.0,
-   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "source": "FE-BOW Tensioner 3D STEP cross-check of TENS-ROOT2 (docs/fe/crosscheck/fe_bow.py, febow_tens_c_latched_E40) [LIMB-TWIN 12-18: re-solved on the 12-17 Tensioner (BOW-CAD T6 wing), docs/fe/crosscheck/fe_bow1217.py febow1217_tens_c_latched_E40, washer plane z 10.4; was e1b4d0d0de9915da]",
    "scaling": {
     "mode": "linear",
@@ -61,8 +61,8 @@
    "load_case": "dry_fire_2300N_ep_c_leg2",
    "case_group": "dry_fire",
    "load": "cable Ts 2300.0 N elastoplastic 7075-T6-ep reference above Sy 503 MPa onset (~2111 N) and below Su 572 MPa plastic hinge collapse (~2575-3209 N)",
-   "allowable_MPa": 503.0,
-   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "source": "FE-BOW Tensioner 3D STEP nonlinear EP solve (docs/fe/crosscheck/fe_bow.py, febow_tens_c_leg2_dryfire_2300N_ep) [LIMB-TWIN 12-18: re-solved on the 12-17 Tensioner (BOW-CAD T6 wing), docs/fe/crosscheck/fe_bow1217.py febow1217_tens_c_leg2_dryfire_2300N_ep, washer plane z 10.4; was 727a516f032a305c]",
    "scaling": {
     "mode": "none",
@@ -192,8 +192,8 @@
    "load_case": "shot_peak_154gr_E40_c_assembly",
    "case_group": "shot_peak",
    "load": "clamp_N 1985.0 N total (992.5 N per clamp) at brace 154 gr E40 (c), self-equilibrating 3-body assembly: 6X25 steel pin contact + bolted ExtLimbClamp (two M3 ties) + split-face contact (100 % load through pin)",
-   "allowable_MPa": 503.0,
-   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
    "source": "FE-BOW LimbClamp 3-body assembly contact FE (docs/fe/crosscheck/fe_bow.py, febow_clamp_assembly_e40; rigid baseline 4332e028aa28a700)",
    "scaling": {
     "mode": "none",

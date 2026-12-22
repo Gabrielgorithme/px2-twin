@@ -10,8 +10,8 @@
  "load_case": "latched_E35_p2_sized",
  "case_group": "latched",
  "load_applied": "simulated (p2_sized draw_force nut seat, E 35 GPa): Tp 196.5 N wrapped primary track + post, Ts 564.9 N wrapped R11 cable groove + H1 boss, axle 761.3 N; frictionless radial pin on the bore",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -153,7 +153,7 @@
    23.376
   ],
   "twin_vm_MPa": 131.17,
-  "twin_u": 0.2608,
+  "twin_u": 0.2852,
   "twin_at_B": [
    -60.17,
    71.133,

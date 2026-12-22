@@ -10,8 +10,8 @@
  "load_case": "latched_rear_stop_E40_cock",
  "case_group": "latched",
  "load_applied": "tooth seat Fx 221.4 N forward, Fy 197.5 N inward per side; E40 rear stop",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -98,7 +98,7 @@
    8.704
   ],
   "twin_vm_MPa": 239.88,
-  "twin_u": 0.4769,
+  "twin_u": 0.5215,
   "twin_at_B": [
    4.633,
    8.1,

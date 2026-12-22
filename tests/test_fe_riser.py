@@ -79,9 +79,9 @@ def test_every_solve_in_equilibrium_and_quoted_peaks_converged():
         if name.startswith("riser_RiserLeftAsmRear_"):  # the singular-corner check: u is not a stress, see below
             continue
         # FE-RISER-MAT (Gabriel 12-09: "In this case I'll make it 7075"): the riser bodies are quoted at 7075-T6
-        # Sy 503 MPa; the dry-fire slot end (344.7 MPa) is u 0.685, so FE-RISER's failing-spot exemption is gone
+        # Sy 460 MPa (ALLOWABLE-7075; 503 before); the dry-fire slot end (344.7 MPa) is u 0.749, so FE-RISER's failing-spot exemption is gone
         if is_riser_body(c["part"]):
-            assert c["allowable_MPa"] == ALLOW_7075 == 503.0 and abs(c["u"] - c["peak_vm"] / 503.0) < 1e-9, name
+            assert c["allowable_MPa"] == ALLOW_7075 == 460.0 and abs(c["u"] - c["peak_vm"] / 460.0) < 1e-9, name
         assert 0.0 < c["u"] < 1.0, name
     # every solve's peak passes the two-density check (the session-1 front-holder solve, whose peak sat on the sharp
     # seat-step corner, was re-run with those corners in not_converged)
@@ -307,19 +307,19 @@ def test_riser_right_is_the_tagged_mirror():
 
 def test_riser_bodies_7075_other_parts_6061():
     """FE-RISER-MAT (Gabriel 12-09: "In this case I'll make it 7075"): every RiserLeft/RiserRight field is quoted at
-    7075-T6 Sy 503 MPa; the retainers, limb holders and RiserClamp stay 6061-T6 Sy 276 MPa."""
+    7075-T6 Sy 460 MPa; the retainers, limb holders and RiserClamp stay 6061-T6 Sy 276 MPa."""
     ents = _riser_entries()
     riser = [e for e in ents if e["part"] in ("RiserLeft#1", "RiserRight#1")]
     assert len(riser) >= 4 and {e["part"] for e in riser} == {"RiserLeft#1", "RiserRight#1"}
     for e in ents:
-        want = (503.0, "7075-T6") if e in riser else (276.0, "6061-T6")
+        want = (460.0, "7075-T6") if e in riser else (276.0, "6061-T6")
         assert e["allowable_MPa"] == want[0] and e["allowable_name"].startswith(want[1]), (e["part"], e["load_case"])
 
 
 def test_fe_riser2_dry_fire_riser_and_fields():
     """FE-RISER2: the whole-riser dry-fire solve on Winder replaces the held-back 606b230d42945f75 record; if it passed
     the two-density check its RiserLeft (and mirrored RiserRight) dry-fire fields are registered in FE-RISER2.json at
-    7075-T6 Sy 503 MPa, each passing the twin check; FE-RISER2.json never repeats an FE-RISER.json entry."""
+    7075-T6 Sy 460 MPa, each passing the twin check; FE-RISER2.json never repeats an FE-RISER.json entry."""
     import sys
     sys.path.insert(0, str(REPO))
     from docs.fe.riser.run_fe_riser import GLOBAL_DRY_KEY
@@ -327,7 +327,7 @@ def test_fe_riser2_dry_fire_riser_and_fields():
     cases = _cases()
     g = cases["riser_RiserLeftAsm_dry_fire_EA300_E40"]
     assert g["fe_key"] != GLOBAL_DRY_KEY and g["replaces"]["fe_key"] == GLOBAL_DRY_KEY
-    assert g["eq_ok"] and abs(g["eq_err_pct"]) < 1.0 and g["allowable_MPa"] == 503.0
+    assert g["eq_ok"] and abs(g["eq_err_pct"]) < 1.0 and g["allowable_MPa"] == 460.0
     if not MANIFEST_D2.is_file():
         assert not g["converged"]
         return
@@ -338,9 +338,9 @@ def test_fe_riser2_dry_fire_riser_and_fields():
     for e in new:
         c = keys[e["fe_key"]]
         assert c["converged"] is True and abs(c["change_pct"]) <= 5.0 and 0.0 < c["u"] < 1.0
-        assert e["allowable_MPa"] == 503.0 and e["part"] in ("RiserLeft#1", "RiserRight#1")
+        assert e["allowable_MPa"] == 460.0 and e["part"] in ("RiserLeft#1", "RiserRight#1")
         meta = _j(FIELDS / _safe(e["part"]) / f"{e['load_case']}.json")
-        assert meta["fe_key"] == e["fe_key"] and meta["allowable_MPa"] == 503.0
+        assert meta["fe_key"] == e["fe_key"] and meta["allowable_MPa"] == 460.0
         assert meta["check"]["peak_within_one_element"] and meta["check"]["peak_value_within_5pct"]
 
 

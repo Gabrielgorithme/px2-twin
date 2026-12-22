@@ -21,6 +21,14 @@ from px2_twin.effort import LOAD_NAMES, load_rows, load_table, parts_without_mod
 REPO = Path(__file__).resolve().parents[2]
 ROWS = load_rows()
 BY_ID = {r["id"]: r for r in ROWS}
+
+
+def as_source(row: dict) -> dict:
+    """The row at the allowable its handoff judged it at. ALLOWABLE-7075 (Gabriel 12-21) re-judges every 7075 row at the
+    build's one value; the handoffs are history and keep theirs, so a handoff's margin is reproduced with this one."""
+    return {**row, "allowable": row.get("source_allowable", row["allowable"])}
+
+
 AS_SIZE_CASES = ["154 gr", "250 gr", "400 gr", "dry fire EA 300", "dry fire EA 1200"]
 
 
@@ -250,6 +258,7 @@ def test_as_size_table2_five_cases(row):
     assert row["as_size_table2_match"] in line[0], (row["id"], line[0])
     hc = _json("docs/as_size/hand_checks.json")["loads"]
     load_key = {"Tp_N": "Tp", "Ts_N": "Ts", "axle_N": "axle", "clamp_N": "clamp"}[row["load"]]
+    row = as_source(row)
     k, rel = derive_k(row)
     # the allowable is the handoff's (table column 8)
     allow_cell = line[7].split("(")[0].replace("N", "").strip()
@@ -266,6 +275,7 @@ def test_as_size_hand_rows_json_precision():
     for row in ROWS:
         if row["derive"]["kind"] != "hand_rows":
             continue
+        row = as_source(row)
         d = row["derive"]
         j = _json(row["source_file"])
         k, rel = derive_k(row)
@@ -284,8 +294,9 @@ def test_cam_roots_on_the_edited_cam():
     """TWIN-REVIEW-FIX (replaces CAD-A's R0.2 figures 410 / 1.23 and 388 / 1.30, which were the cam before Gabriel's
     12-13 edit): the two governing cam rows come from the solve the twin's cam FE field shows (FE-1212 trial 13, 154 gr
     shot, pass 1): H1 root 334.34 MPa at Ts 1404.0 N, post root 326.5 MPa at Tp 652.0 N. On AS-SIZE's hand-check loads:
-    post root 340 / 1.48 and H1 boss root 312 / 1.61 at 154 gr, margins 2.25 / 3.72 and 2.43 / 3.86 at 250 / 400 gr,
-    post root 430 MPa (margin 1.17) at the nominal dry fire EA 300."""
+    post root 340 / 1.35 and H1 boss root 312 / 1.47 at 154 gr, margins 2.05 / 3.40 and 2.22 / 3.53 at 250 / 400 gr,
+    post root 430 MPa (margin 1.07) at the nominal dry fire EA 300 (yield 460 MPa, ALLOWABLE-7075; on 503 they were
+    1.48, 1.61, 2.25 / 3.72, 2.43 / 3.86 and 1.17)."""
     src = _json("docs/twin_review/cam_effort_trial13.json")
     assert src["cases"]["shot_154gr_E35_p2_sized"]["fe_key"] == _json("docs/fe/fe1212/cam_twin_fields.json")["cases"][
         "shot_154gr_E35_p2_sized"]["fe_key"]
@@ -294,27 +305,28 @@ def test_cam_roots_on_the_edited_cam():
     assert _prints_as(row_value(boss, {"Ts_N": 1403.9984819227923})["stress"], "334.34", 1.5e-4)
     assert _prints_as(row_value(post, {"Tp_N": 652.0011340348245})["stress"], "326.5", 1.5e-4)
     r = row_value(post, {"Tp_N": hc["154 gr"]["Tp"]})
-    assert _prints_as(r["stress"], "340", 0) and _prints_as(r["margin"], "1.48", 0)
-    assert _prints_as(row_value(post, {"Tp_N": hc["250 gr"]["Tp"]})["margin"], "2.25", 0)
-    assert _prints_as(row_value(post, {"Tp_N": hc["400 gr"]["Tp"]})["margin"], "3.72", 0)
+    assert _prints_as(r["stress"], "340", 0) and _prints_as(r["margin"], "1.35", 0)
+    assert _prints_as(row_value(post, {"Tp_N": hc["250 gr"]["Tp"]})["margin"], "2.05", 0)
+    assert _prints_as(row_value(post, {"Tp_N": hc["400 gr"]["Tp"]})["margin"], "3.40", 0)
     r = row_value(post, {"Tp_N": hc["dry fire EA 300"]["Tp"]})
-    assert _prints_as(r["stress"], "430", 0) and _prints_as(r["margin"], "1.17", 0)
+    assert _prints_as(r["stress"], "430", 0) and _prints_as(r["margin"], "1.07", 0)
     r = row_value(boss, {"Ts_N": hc["154 gr"]["Ts"]})
-    assert _prints_as(r["stress"], "312", 0) and _prints_as(r["margin"], "1.61", 0)
-    assert _prints_as(row_value(boss, {"Ts_N": hc["250 gr"]["Ts"]})["margin"], "2.43", 0)
-    assert _prints_as(row_value(boss, {"Ts_N": hc["400 gr"]["Ts"]})["margin"], "3.86", 0)
+    assert _prints_as(r["stress"], "312", 0) and _prints_as(r["margin"], "1.47", 0)
+    assert _prints_as(row_value(boss, {"Ts_N": hc["250 gr"]["Ts"]})["margin"], "2.22", 0)
+    assert _prints_as(row_value(boss, {"Ts_N": hc["400 gr"]["Ts"]})["margin"], "3.53", 0)
 
 
 # ---------------------------------------------------------------------------------------------------------
 # The other handoffs' printed numbers
 # ---------------------------------------------------------------------------------------------------------
 def test_str16_notch_and_spacer():
-    """STR-16: R1.5 notch 238.3 MPa worst case, SF 2.11 on 503; E 40 peak 234.7. SliderSpacer 338.4 MPa, SF 1.486."""
+    """STR-16: R1.5 notch 238.3 MPa worst case, SF 1.93 on 460 (2.11 on 503); E 40 peak 234.7. SliderSpacer 338.4 MPa,
+    SF 1.359 (1.486)."""
     j = _json("docs/strings/plate_slider_notch_round_metrics.json")
     notch, spacer = BY_ID["slider_notch_r15"], BY_ID["slider_spacer_bearing"]
     worst = j["loads"]["overload_600_517_E35_rear_stop"]["hook_N"]
     r = row_value(notch, {"hook_N": worst})
-    assert _prints_as(r["stress"], "238.3", 0) and _prints_as(r["margin"], "2.11", 0)
+    assert _prints_as(r["stress"], "238.3", 0) and _prints_as(r["margin"], "1.93", 0)
     assert _prints_as(row_value(notch, {"hook_N": j["loads"]["E40_rear_stop"]["hook_N"]})["stress"], "234.7", 0)
     for key, v in j["summary"]["safety_factors"]["7075-T6"].items():
         case, rad, seat = key.split("|")
@@ -375,16 +387,17 @@ def test_r9a_rows():
 
 
 def test_trig_mfg_dowel_rows():
-    """TRIG-MFG: at full N_st 385.4 N, cheek shear-out 256.6 vs 290.4 (12 %), cheek bearing 192.7 vs 250,
+    """TRIG-MFG: at full N_st 385.4 N, cheek shear-out 256.6 vs 290.4 (12 %; 3 % on the build's 265.4,
+    ALLOWABLE-7075), cheek bearing 192.7 vs 250,
     dowel shear 245.4 vs 600, dowel bending 1226.8 vs 1500."""
     lim = _dowel_check()["limits"]
     expect = {"trigger_cheek_shear_out": ("256.6", lim["shear_7075"]), "trigger_cheek_bearing": ("192.7", lim["bearing"]),
               "release_dowel_shear": ("245.4", lim["pin_shear"]), "release_dowel_bending": ("1226.8", lim["pin_bending"])}
     for rid, (s, a) in expect.items():
         r = row_value(BY_ID[rid], {"N_st_N": 385.4})
-        assert BY_ID[rid]["allowable"] == a
+        assert as_source(BY_ID[rid])["allowable"] == a
         assert _prints_as(r["stress"], s, 0), rid
-    assert round(100 * (1 - row_value(BY_ID["trigger_cheek_shear_out"], {"N_st_N": 385.4})["u"])) == 12
+    assert round(100 * (1 - row_value(BY_ID["trigger_cheek_shear_out"], {"N_st_N": 385.4})["u"])) == 3
 
 
 def test_str08_crown_and_limb():
@@ -433,7 +446,7 @@ def test_utilisation_governing_and_reference_rows():
     hc = _json("docs/as_size/hand_checks.json")["loads"]["dry fire EA 300"]
     out = utilisation({"Tp_N": hc["Tp"], "Ts_N": hc["Ts"], "axle_N": hc["axle"], "clamp_N": hc["clamp"]})
     cams = out["cams"]
-    assert cams["governing_row"] == "cam_post_root" and cams["u"] == pytest.approx(429.9 / 503, abs=2e-3)  # TWIN-REVIEW-FIX: edited cam (was 517.7)
+    assert cams["governing_row"] == "cam_post_root" and cams["u"] == pytest.approx(429.9 / 460, abs=2e-3)  # TWIN-REVIEW-FIX: edited cam (was 517.7)
     # superseded AS-SIZE R0.25 rows are reported but never govern
     assert {r["id"] for r in cams["reference_rows"]} >= {"cam_post_root_r025", "cam_h1_boss_root_r025"}
     assert out["tensioner"]["u"] is None and len(out["tensioner"]["reference_rows"]) == 3
@@ -465,10 +478,11 @@ def test_parts_without_model():
 
 
 def test_table_has_no_threshold_of_its_own():
-    """Every allowable is one of the handoffs' (listed), nothing invented."""
-    allowed = {503.0, 290.231, 276.0, 159.252, 200.0, 620.4, 1300.0, 542.38, 940.0, 840.0, 6000.0, 7200.0, 0.77,
-               60.0, 500.0, 1000.0, 763.5, 3000.0, 290.4, 250.0, 600.0, 1500.0,
-               369.8, 460.0, 0.4, 0.6,   # TWIN-SEAR-1219: SEAR-CAD's sear-stop limits (7075 25k / yield, 98A strain caps)
+    """Every allowable is one of the handoffs' (listed), nothing invented; 7075-T6 has the build's one value (460 yield,
+    265.42 shear, 338 fatigue at 25 000 cycles, 768 line contact; px2_twin/core/allowables.py)."""
+    allowed = {460.0, 265.42, 338.0, 768.0, 276.0, 159.252, 200.0, 620.4, 1300.0, 542.38, 940.0, 840.0, 6000.0, 7200.0, 0.77,
+               60.0, 500.0, 1000.0, 763.5, 3000.0, 250.0, 600.0, 1500.0,
+               0.4, 0.6,   # TWIN-SEAR-1219: SEAR-CAD's 98A strain caps
                951.6,   # HSS-FATIGUE: sourced HSS backer fatigue allowable, R 0 25k (docs/hss_fatigue/allowable.json)
                None}
     for r in ROWS:

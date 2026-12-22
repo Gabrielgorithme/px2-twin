@@ -10,8 +10,8 @@
  "load_case": "latched_rear_stop_E40_c",
  "case_group": "latched",
  "load_applied": "cable Ts 804.816 N at C rear stop direction [0.9334, 0.3588] (E40 (c) full-draw latched; E35 p2_pick latched 493.5 N)",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -49,7 +49,7 @@
    18.146
   ],
   "twin_vm_MPa": 221.49,
-  "twin_u": 0.4403,
+  "twin_u": 0.4815,
   "twin_at_B": [
    -219.043,
    -11.687,

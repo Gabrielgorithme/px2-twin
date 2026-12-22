@@ -10,8 +10,8 @@
  "load_case": "shot_154gr_E35_p2_sized",
  "case_group": "shot_peak",
  "load_applied": "simulated (p2_sized 154 gr shot peak, limb E35, run_build shot_dynamics on main after TWIN-FIX4): Tp 652.0 N wrapped primary track + post, Ts 1404.0 N wrapped R11 cable groove + H1 boss, axle 1798.5 N; frictionless radial pin on the bore, D'Alembert spin-up torque",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -152,7 +152,7 @@
    23.376
   ],
   "twin_vm_MPa": 334.34,
-  "twin_u": 0.6647,
+  "twin_u": 0.7268,
   "twin_at_B": [
    -60.439,
    -71.013,

@@ -208,8 +208,8 @@
      "note": "plate PlateMidarmV2-2, station 110.85 mm from the crank pin along the pin line: A 52.79 mm2, e -9.111 mm, I 310.8 mm4, c 5.026 mm; y-slab outlines minus every through hole of the side faces; stations R3.5 (crank eye, CAD-03) to L - 4.75 (rear eye, CAD-C)"
     }
    ],
-   "allowable": 503.0,
-   "allowable_basis": "7075-T6 yield (AS-SIZE material table, assumed)",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa (px2_twin/core/allowables.py, assumed)",
    "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "Curvature of the link (curved-beam inner-fibre factor) not included; the lobe sections are deep, the correction is small at e/depth < 1 (assumed).",
@@ -217,32 +217,32 @@
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 45.631,
-     "u": 0.0907,
-     "margin": 11.023
+     "u": 0.0992,
+     "margin": 10.081
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 46.933,
-     "u": 0.0933,
-     "margin": 10.717
+     "u": 0.102,
+     "margin": 9.801
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 31.7,
-     "u": 0.063,
-     "margin": 15.868
+     "u": 0.0689,
+     "margin": 14.511
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 49.615,
-     "u": 0.0986,
-     "margin": 10.138
+     "u": 0.1079,
+     "margin": 9.271
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 33.511,
-     "u": 0.0666,
-     "margin": 15.01
+     "u": 0.0729,
+     "margin": 13.727
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -326,8 +326,8 @@
      }
     }
    ],
-   "allowable": 503.0,
-   "allowable_basis": "7075-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
    "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "",
@@ -335,32 +335,32 @@
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 27.954,
-     "u": 0.0556,
-     "margin": 17.994
+     "u": 0.0608,
+     "margin": 16.456
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 28.752,
-     "u": 0.0572,
-     "margin": 17.495
+     "u": 0.0625,
+     "margin": 15.999
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 19.42,
-     "u": 0.0386,
-     "margin": 25.902
+     "u": 0.0422,
+     "margin": 23.687
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 30.394,
-     "u": 0.0604,
-     "margin": 16.549
+     "u": 0.0661,
+     "margin": 15.134
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 20.529,
-     "u": 0.0408,
-     "margin": 24.502
+     "u": 0.0446,
+     "margin": 22.407
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -486,8 +486,8 @@
      }
     }
    ],
-   "allowable": 503.0,
-   "allowable_basis": "7075-T6 yield (AS-SIZE material table, assumed)",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa (px2_twin/core/allowables.py, assumed)",
    "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "Mean net-section stress; the elastic peak at the bore edge is about 2-3x (lug Kt), relevant to fatigue.",
@@ -495,32 +495,32 @@
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 18.765,
-     "u": 0.0373,
-     "margin": 26.805
+     "u": 0.0408,
+     "margin": 24.514
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 19.3,
-     "u": 0.0384,
-     "margin": 26.062
+     "u": 0.042,
+     "margin": 23.834
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 13.036,
-     "u": 0.0259,
-     "margin": 38.585
+     "u": 0.0283,
+     "margin": 35.287
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 20.403,
-     "u": 0.0406,
-     "margin": 24.653
+     "u": 0.0444,
+     "margin": 22.545
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 13.781,
-     "u": 0.0274,
-     "margin": 36.5
+     "u": 0.03,
+     "margin": 33.38
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -602,8 +602,8 @@
      }
     }
    ],
-   "allowable": 290.231,
-   "allowable_basis": "7075-T6 shear yield 0.577 x 503 (AS-SIZE, assumed)",
+   "allowable": 265.42,
+   "allowable_basis": "7075-T6 shear yield 0.577 x 460 (px2_twin/core/allowables.py, assumed)",
    "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "",
@@ -611,32 +611,32 @@
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 24.949,
-     "u": 0.086,
-     "margin": 11.633
+     "u": 0.094,
+     "margin": 10.639
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 25.661,
-     "u": 0.0884,
-     "margin": 11.31
+     "u": 0.0967,
+     "margin": 10.343
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 17.332,
-     "u": 0.0597,
-     "margin": 16.745
+     "u": 0.0653,
+     "margin": 15.314
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 27.127,
-     "u": 0.0935,
-     "margin": 10.699
+     "u": 0.1022,
+     "margin": 9.784
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 18.322,
-     "u": 0.0631,
-     "margin": 15.84
+     "u": 0.069,
+     "margin": 14.486
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -719,8 +719,8 @@
      }
     }
    ],
-   "allowable": 503.0,
-   "allowable_basis": "7075-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
    "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "",
@@ -728,32 +728,32 @@
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 18.058,
-     "u": 0.0359,
-     "margin": 27.855
+     "u": 0.0393,
+     "margin": 25.473
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 18.573,
-     "u": 0.0369,
-     "margin": 27.082
+     "u": 0.0404,
+     "margin": 24.767
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 12.545,
-     "u": 0.0249,
-     "margin": 40.096
+     "u": 0.0273,
+     "margin": 36.668
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 19.635,
-     "u": 0.039,
-     "margin": 25.618
+     "u": 0.0427,
+     "margin": 23.428
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 13.262,
-     "u": 0.0264,
-     "margin": 37.928
+     "u": 0.0288,
+     "margin": 34.686
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -797,8 +797,8 @@
      ]
     }
    ],
-   "allowable": 503.0,
-   "allowable_basis": "7075-T6 yield (AS-SIZE material table, assumed)",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa (px2_twin/core/allowables.py, assumed)",
    "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "Mean net-section stress (lug Kt not applied).",
@@ -806,32 +806,32 @@
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 11.008,
-     "u": 0.0219,
-     "margin": 45.693
+     "u": 0.0239,
+     "margin": 41.787
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 11.322,
-     "u": 0.0225,
-     "margin": 44.425
+     "u": 0.0246,
+     "margin": 40.627
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 7.647,
-     "u": 0.0152,
-     "margin": 65.773
+     "u": 0.0166,
+     "margin": 60.151
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 11.969,
-     "u": 0.0238,
-     "margin": 42.024
+     "u": 0.026,
+     "margin": 38.431
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 8.084,
-     "u": 0.0161,
-     "margin": 62.218
+     "u": 0.0176,
+     "margin": 56.899
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -914,8 +914,8 @@
      }
     }
    ],
-   "allowable": 290.231,
-   "allowable_basis": "7075-T6 shear yield 0.577 x 503 (AS-SIZE, assumed)",
+   "allowable": 265.42,
+   "allowable_basis": "7075-T6 shear yield 0.577 x 460 (px2_twin/core/allowables.py, assumed)",
    "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "",
@@ -923,32 +923,32 @@
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 10.91,
-     "u": 0.0376,
-     "margin": 26.603
+     "u": 0.0411,
+     "margin": 24.329
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 11.221,
-     "u": 0.0387,
-     "margin": 25.865
+     "u": 0.0423,
+     "margin": 23.654
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 7.579,
-     "u": 0.0261,
-     "margin": 38.294
+     "u": 0.0286,
+     "margin": 35.02
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 11.862,
-     "u": 0.0409,
-     "margin": 24.467
+     "u": 0.0447,
+     "margin": 22.375
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 8.012,
-     "u": 0.0276,
-     "margin": 36.224
+     "u": 0.0302,
+     "margin": 33.127
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -1286,41 +1286,41 @@
      "note": "radius 216.778 from the lever pivot"
     }
    ],
-   "allowable": 276.0,
-   "allowable_basis": "6061-T6 yield (AS-SIZE material table, assumed)",
-   "material": "6061-T6",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa (px2_twin/core/allowables.py, assumed)",
+   "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "Inboard of the crank pin the midarm's axial component adds C / (2 A) (row lever_inboard_axial).",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 61.87,
      "stress": 53.812,
-     "u": 0.195,
-     "margin": 5.129
+     "u": 0.117,
+     "margin": 8.548
     },
     "rear_stop_E35": {
      "load": 53.828,
      "stress": 46.817,
-     "u": 0.1696,
-     "margin": 5.895
+     "u": 0.1018,
+     "margin": 9.825
     },
     "hand_peak_hooks_E35": {
      "load": 92.36,
      "stress": 80.331,
-     "u": 0.2911,
-     "margin": 3.436
+     "u": 0.1746,
+     "margin": 5.726
     },
     "rear_stop_E37x": {
      "load": 56.904,
      "stress": 49.493,
-     "u": 0.1793,
-     "margin": 5.577
+     "u": 0.1076,
+     "margin": 9.294
     },
     "hand_peak_hooks_E37x": {
      "load": 97.637,
      "stress": 84.921,
-     "u": 0.3077,
-     "margin": 3.25
+     "u": 0.1846,
+     "margin": 5.417
     }
    },
    "worst_case": "hand_peak_hooks_E37x"
@@ -1355,41 +1355,41 @@
      "note": "at 42.1 mm from the pivot"
     }
    ],
-   "allowable": 276.0,
-   "allowable_basis": "6061-T6 yield (AS-SIZE material table, assumed)",
-   "material": "6061-T6",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa (px2_twin/core/allowables.py, assumed)",
+   "material": "7075-T6",
    "tag": "hand (assumed bound) on simulated loads",
    "note": "Adds to lever_arm_bending at the crank-pin section.",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 12.66,
-     "u": 0.0459,
-     "margin": 21.8
+     "u": 0.0275,
+     "margin": 36.334
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 13.022,
-     "u": 0.0472,
-     "margin": 21.196
+     "u": 0.0283,
+     "margin": 35.326
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 8.795,
-     "u": 0.0319,
-     "margin": 31.381
+     "u": 0.0191,
+     "margin": 52.302
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 13.766,
-     "u": 0.0499,
-     "margin": 20.05
+     "u": 0.0299,
+     "margin": 33.417
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 9.298,
-     "u": 0.0337,
-     "margin": 29.685
+     "u": 0.0202,
+     "margin": 49.475
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -1465,41 +1465,41 @@
      "note": "faces y 7.5 and 14.5 both carry the \u00d83.0 crank bore"
     }
    ],
-   "allowable": 276.0,
-   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
-   "material": "6061-T6",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 16.639,
-     "u": 0.0603,
-     "margin": 16.587
+     "u": 0.0362,
+     "margin": 27.646
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 17.114,
-     "u": 0.062,
-     "margin": 16.127
+     "u": 0.0372,
+     "margin": 26.879
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 11.559,
-     "u": 0.0419,
-     "margin": 23.877
+     "u": 0.0251,
+     "margin": 39.795
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 18.092,
-     "u": 0.0656,
-     "margin": 15.255
+     "u": 0.0393,
+     "margin": 25.426
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 12.22,
-     "u": 0.0443,
-     "margin": 22.586
+     "u": 0.0266,
+     "margin": 37.644
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -1586,41 +1586,41 @@
      }
     }
    ],
-   "allowable": 276.0,
-   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
-   "material": "6061-T6",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 26.396,
-     "u": 0.0956,
-     "margin": 10.456
+     "u": 0.0574,
+     "margin": 17.427
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 27.15,
-     "u": 0.0984,
-     "margin": 10.166
+     "u": 0.059,
+     "margin": 16.943
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 18.338,
-     "u": 0.0664,
-     "margin": 15.051
+     "u": 0.0399,
+     "margin": 25.085
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 28.701,
-     "u": 0.104,
-     "margin": 9.616
+     "u": 0.0624,
+     "margin": 16.027
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 19.385,
-     "u": 0.0702,
-     "margin": 14.237
+     "u": 0.0421,
+     "margin": 23.729
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -1964,41 +1964,41 @@
      "note": "SliderBody_OutPlateV2-1"
     }
    ],
-   "allowable": 276.0,
-   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
-   "material": "6061-T6",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "7075-T6",
    "tag": "hand (assumed bound) on simulated loads",
    "note": "Upper bound: the inner plates (MidPlate2, MidPlateV2) share the load in reality.",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 548.872,
      "stress": 56.752,
-     "u": 0.2056,
-     "margin": 4.863
+     "u": 0.1234,
+     "margin": 8.105
     },
     "rear_stop_E35": {
      "load": 564.534,
      "stress": 58.372,
-     "u": 0.2115,
-     "margin": 4.728
+     "u": 0.1269,
+     "margin": 7.881
     },
     "hand_peak_hooks_E35": {
      "load": 381.303,
      "stress": 39.426,
-     "u": 0.1428,
-     "margin": 7.0
+     "u": 0.0857,
+     "margin": 11.667
     },
     "rear_stop_E37x": {
      "load": 596.794,
      "stress": 61.707,
-     "u": 0.2236,
-     "margin": 4.473
+     "u": 0.1341,
+     "margin": 7.455
     },
     "hand_peak_hooks_E37x": {
      "load": 403.091,
      "stress": 41.679,
-     "u": 0.151,
-     "margin": 6.622
+     "u": 0.0906,
+     "margin": 11.037
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -2010,7 +2010,7 @@
    "cad_products": [
     "^(Mirror)?SliderBody_(MidPlateV2|OutPlateV2)$"
    ],
-   "check": "front pin slot flanks (6061): W300 slider flat bearing on the four slotted plates, K uneven",
+   "check": "front pin slot flanks (7075): W300 slider flat bearing on the four slotted plates, K uneven",
    "formula": "p = K |N| / (2 flat (t_out + t_mid))",
    "load": "slot_front_N",
    "n": 1.0,
@@ -2114,41 +2114,41 @@
      "note": "SliderBody_MidPlateV2-1"
     }
    ],
-   "allowable": 276.0,
-   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
-   "material": "6061-T6",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "Same contact pressure as carriage_statics p1 / p2 (the slider side is the carriage_flank row).",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 399.681,
      "stress": 12.212,
-     "u": 0.0442,
-     "margin": 22.6
+     "u": 0.0265,
+     "margin": 37.666
     },
     "rear_stop_E35": {
      "load": 419.141,
      "stress": 12.807,
-     "u": 0.0464,
-     "margin": 21.551
+     "u": 0.0278,
+     "margin": 35.918
     },
     "hand_peak_hooks_E35": {
      "load": 243.874,
      "stress": 7.452,
-     "u": 0.027,
-     "margin": 37.039
+     "u": 0.0162,
+     "margin": 61.731
     },
     "rear_stop_E37x": {
      "load": 443.092,
      "stress": 13.539,
-     "u": 0.0491,
-     "margin": 20.386
+     "u": 0.0294,
+     "margin": 33.976
     },
     "hand_peak_hooks_E37x": {
      "load": 257.809,
      "stress": 7.878,
-     "u": 0.0285,
-     "margin": 35.036
+     "u": 0.0171,
+     "margin": 58.394
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -2160,7 +2160,7 @@
    "cad_products": [
     "^(Mirror)?SliderBody_(MidPlateV2|OutPlateV2)$"
    ],
-   "check": "rear pin slot flanks (6061): W300 slider flat bearing on the four slotted plates, K uneven",
+   "check": "rear pin slot flanks (7075): W300 slider flat bearing on the four slotted plates, K uneven",
    "formula": "p = K |N| / (2 flat (t_out + t_mid))",
    "load": "slot_rear_N",
    "n": 1.0,
@@ -2275,41 +2275,41 @@
      "note": "SliderBody_MidPlateV2-1"
     }
    ],
-   "allowable": 276.0,
-   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
-   "material": "6061-T6",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "7075-T6",
    "tag": "hand (assumed model) on simulated loads",
    "note": "Same contact pressure as carriage_statics p1 / p2 (the slider side is the carriage_flank row).",
    "cases": {
     "full_draw_hooks_E35": {
      "load": 126.239,
      "stress": 3.857,
-     "u": 0.014,
-     "margin": 71.552
+     "u": 0.0084,
+     "margin": 119.254
     },
     "rear_stop_E35": {
      "load": 167.506,
      "stress": 5.118,
-     "u": 0.0185,
-     "margin": 53.925
+     "u": 0.0111,
+     "margin": 89.875
     },
     "hand_peak_hooks_E35": {
      "load": 14.995,
      "stress": 0.458,
-     "u": 0.0017,
-     "margin": 602.391
+     "u": 0.001,
+     "margin": 1003.985
     },
     "rear_stop_E37x": {
      "load": 177.077,
      "stress": 5.411,
-     "u": 0.0196,
-     "margin": 51.01
+     "u": 0.0118,
+     "margin": 85.017
     },
     "hand_peak_hooks_E37x": {
      "load": 15.852,
      "stress": 0.484,
-     "u": 0.0018,
-     "margin": 569.829
+     "u": 0.0011,
+     "margin": 949.715
     }
    },
    "worst_case": "rear_stop_E37x"
@@ -2727,29 +2727,29 @@
      "note": "sear centre plate"
     }
    ],
-   "allowable": 655.0,
-   "allowable_basis": "4140 Q&T yield >= 655 (CAD-D decision 3, assumed)",
-   "material": "4140 (42CrMo4) Q&T",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa as the bearing allowable (the sear is all 7075 since Gabriel 12-17; px2_twin/core/allowables.py, assumed)",
+   "material": "7075-T6",
    "tag": "hand (assumed model) on simulated latch statics",
    "note": "Sear: the 7.0 centre plate only (cheeks not counted).",
    "cases": {
     "latched_build_E35": {
      "load": 333.9,
      "stress": 44.232,
-     "u": 0.0675,
-     "margin": 14.808
+     "u": 0.0962,
+     "margin": 10.4
     },
     "latch_517N": {
      "load": 517.0,
      "stress": 68.488,
-     "u": 0.1046,
-     "margin": 9.564
+     "u": 0.1489,
+     "margin": 6.716
     },
     "latch_600N": {
      "load": 600.0,
      "stress": 79.483,
-     "u": 0.1213,
-     "margin": 8.241
+     "u": 0.1728,
+     "margin": 5.787
     }
    },
    "worst_case": "latch_600N"

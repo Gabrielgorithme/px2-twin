@@ -10,8 +10,8 @@
  "load_case": "dry_fire_2300N_ep_c_leg2",
  "case_group": "dry_fire",
  "load_applied": "cable Ts 2300.0 N elastoplastic 7075-T6-ep reference above Sy 503 MPa onset (~2111 N) and below Su 572 MPa plastic hinge collapse (~2575-3209 N)",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -47,7 +47,7 @@
    17.857
   ],
   "twin_vm_MPa": 539.99,
-  "twin_u": 1.0735,
+  "twin_u": 1.1739,
   "twin_at_B": [
    -217.611,
    -13.026,

@@ -2,10 +2,10 @@
  "task": "PLATE-FIX",
  "allowables": {
   "sy_6061": 276.0,
-  "sy_7075": 503.0,
-  "fatigue_7075_25k_R0_goodman": 358.9,
+  "sy_7075": 460.0,
+  "fatigue_7075_25k_R0_goodman": 338.0,
   "shear_6061": 160.0,
-  "shear_7075": 290.0
+  "shear_7075": 265.42
  },
  "rows": [
   {
@@ -17,9 +17,9 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 0.99,
    "old_verdict": "FAIL",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 1.29,
-   "new_margin_static_Sy503": 1.81,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 1.22,
+   "new_margin_static_Sy": 1.65,
    "new_verdict": "pass",
    "source": "FE-MOVE3 move3.json cycle_E37; CalculiX c2f3396323157938 x 37/35, converged +2.0 %",
    "label": "simulated stress; allowables assumed"
@@ -33,9 +33,9 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 1.75,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 2.28,
-   "new_margin_static_Sy503": 3.19,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 2.15,
+   "new_margin_static_Sy": 2.92,
    "new_verdict": "pass",
    "source": "FE-MOVE3 move3.json cycle_E37 peak_E37_derived_share",
    "label": "simulated stress; allowables assumed"
@@ -49,14 +49,14 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 0.92,
    "old_verdict": "FAIL",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 1.19,
-   "new_margin_static_Sy503": 1.67,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 1.12,
+   "new_margin_static_Sy": 1.53,
    "new_verdict": "pass",
    "source": "FE-MOVE3 move3.json cycle_E40",
    "label": "simulated stress; allowables assumed",
    "stress_E37_MPa": 278.1,
-   "new_margin_E37": 1.29
+   "new_margin_E37": 1.22
   },
   {
    "part": "SliderBody_OutPlateV2 (+ mirror)",
@@ -67,14 +67,14 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 2.0,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 2.6,
-   "new_margin_static_Sy503": 3.65,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 2.45,
+   "new_margin_static_Sy": 3.34,
    "new_verdict": "pass",
    "source": "FE-COCK 33468b247a7614d1, converged +0.1 %",
    "label": "simulated stress; allowables assumed",
    "stress_E37_MPa": 127.6,
-   "new_margin_E37": 2.81
+   "new_margin_E37": 2.65
   },
   {
    "part": "SliderBody_OutPlateV2 (+ mirror)",
@@ -85,14 +85,14 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 2.28,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 2.97,
-   "new_margin_static_Sy503": 4.16,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 2.79,
+   "new_margin_static_Sy": 3.8,
    "new_verdict": "pass",
    "source": "FE-COCK 0ca7486e43f399f7, converged +1.1 %",
    "label": "simulated stress; allowables assumed",
    "stress_E37_MPa": 111.9,
-   "new_margin_E37": 3.21
+   "new_margin_E37": 3.02
   },
   {
    "part": "PlateArm",
@@ -103,14 +103,14 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 2.24,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 2.91,
-   "new_margin_static_Sy503": 4.08,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 2.74,
+   "new_margin_static_Sy": 3.73,
    "new_verdict": "pass",
    "source": "FE-COCK cdf17f8e71e36ed7, converged +2.0 %",
    "label": "simulated stress; allowables assumed",
    "stress_E37_MPa": 114.1,
-   "new_margin_E37": 3.14
+   "new_margin_E37": 2.96
   },
   {
    "part": "PlateArm_ M",
@@ -121,14 +121,14 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 2.2,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 2.87,
-   "new_margin_static_Sy503": 4.02,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 2.7,
+   "new_margin_static_Sy": 3.67,
    "new_verdict": "pass",
    "source": "FE-COCK b5d27170fc9dd727, converged +3.6 %",
    "label": "simulated stress; allowables assumed",
    "stress_E37_MPa": 115.8,
-   "new_margin_E37": 3.1
+   "new_margin_E37": 2.92
   },
   {
    "part": "PlateArm",
@@ -139,14 +139,14 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 3.28,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 4.27,
-   "new_margin_static_Sy503": 5.98,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 4.02,
+   "new_margin_static_Sy": 5.47,
    "new_verdict": "pass",
    "source": "FE-COCK f23f79a14a8851f9, converged +0.3 %",
    "label": "simulated stress; allowables assumed",
    "stress_E37_MPa": 77.8,
-   "new_margin_E37": 4.61
+   "new_margin_E37": 4.34
   },
   {
    "part": "SliderBody_MidPlate2 (x2)",
@@ -157,9 +157,9 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 2.11,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 2.74,
-   "new_margin_static_Sy503": 3.84,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 2.58,
+   "new_margin_static_Sy": 3.51,
    "new_verdict": "pass",
    "source": "FE-HANDLE 73f635ec9622edba (STEP 9103446f747316f5), converged -0.2 %",
    "label": "simulated stress; allowables assumed"
@@ -173,9 +173,9 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 1.82,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 Sy 503",
-   "new_margin": 3.31,
-   "new_margin_static_Sy503": 3.31,
+   "new_allowable": "7075-T6 Sy 460",
+   "new_margin": 3.03,
+   "new_margin_static_Sy": 3.03,
    "new_verdict": "pass",
    "source": "FE-HANDLE, linear scale",
    "label": "simulated stress; allowables assumed"
@@ -189,14 +189,14 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 3.01,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 3.91,
-   "new_margin_static_Sy503": 5.48,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 3.68,
+   "new_margin_static_Sy": 5.01,
    "new_verdict": "pass",
    "source": "TWIN-12 / px2_twin/effort/rows_hand.json",
    "label": "simulated stress; allowables assumed",
    "stress_E37_MPa": 84.9,
-   "new_margin_E37": 4.23
+   "new_margin_E37": 3.98
   },
   {
    "part": "SliderBody_OutPlateV2 (hand row)",
@@ -207,14 +207,14 @@
    "old_allowable": "6061-T6 Sy 276",
    "old_margin": 4.14,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 fatigue 25 000 cycles (Goodman) 358.9",
-   "new_margin": 5.38,
-   "new_margin_static_Sy503": 7.54,
+   "new_allowable": "7075-T6 fatigue 25 000 cycles 338.0",
+   "new_margin": 5.07,
+   "new_margin_static_Sy": 6.9,
    "new_verdict": "pass",
    "source": "TWIN-12 / px2_twin/effort/rows_hand.json",
    "label": "simulated stress; allowables assumed",
    "stress_E37_MPa": 61.7,
-   "new_margin_E37": 5.82
+   "new_margin_E37": 5.48
   },
   {
    "part": "SliderBody_MidPlateV2 (+ mirror; 7075 since CAD-STOW 12-06, judged at 6061)",
@@ -225,12 +225,12 @@
    "old_allowable": "6061-T6 shear yield 160",
    "old_margin": 1.45,
    "old_verdict": "pass",
-   "new_allowable": "7075-T6 shear yield 290 (0.577 Sy)",
-   "new_margin": 2.64,
+   "new_allowable": "7075-T6 shear yield 265.42 (0.577 Sy)",
+   "new_margin": 2.41,
    "new_verdict": "pass",
    "source": "SAFE-SOURCE (assumed hand model)",
    "label": "assumed (hand model); allowables assumed"
   }
  ],
- "min_new_margin": 1.19
+ "min_new_margin": 1.12
 }

@@ -7,13 +7,14 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+from px2_twin.core.allowables import SY_7075_MPA
 from px2_twin.sims.bolt.design import Bolt, bolts_from, euler_linear, load_designs
 from px2_twin.sims.bolt.rail import (ShotHistory, TautString, Trough, bolt_body, flex, pitch_run, wall_support)
 
 
 def _rod(L=200.0, od=5.0, E=71.7, rho=2.81) -> Bolt:
     """A plain round rod: no tang, no cone."""
-    return Bolt("rod", "7075-T6", rho, E, 503.0, od, L, 2.5, 4.0, 0.0, 0.0)
+    return Bolt("rod", "7075-T6", rho, E, SY_7075_MPA, od, L, 2.5, 4.0, 0.0, 0.0)
 
 
 def test_rod_mass_inertia_frequency_and_buckling():

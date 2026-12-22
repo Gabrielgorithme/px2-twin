@@ -10,8 +10,8 @@
  "load_case": "shot_peak_154gr_E40_c_leg2",
  "case_group": "shot_peak",
  "load_applied": "cable Ts 1829.835 N at c+2mm leg2 brace direction [0.7703, 0.6377], couple arm 4.55 mm on top/bottom M6 flange+washer (E40 (c) 154 gr shot peak; E35 p2_pick shot 1321.8 N)",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -49,7 +49,7 @@
    18.184
   ],
   "twin_vm_MPa": 348.05,
-  "twin_u": 0.6919,
+  "twin_u": 0.7566,
   "twin_at_B": [
    -219.284,
    11.221,

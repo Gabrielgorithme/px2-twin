@@ -6,14 +6,18 @@ Run after `run_fe_cam.py --stage main`, then `python -m tools.fe export-all` (no
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO))
+from px2_twin.core.allowables import SY_7075_MPA, SY_7075_NAME  # noqa: E402
+
 RESULTS = REPO / "docs" / "fe" / "cam" / "results.json"
 OUT = REPO / "data" / "fe_fields" / "manifest.d" / "FE-CAM.json"
 
-ALLOW = 503.0
-ALLOW_NAME = "7075-T6 Sy 503 MPa (rows.json)"
+ALLOW = SY_7075_MPA
+ALLOW_NAME = f"{SY_7075_NAME} (rows.json)"
 
 # (results case, manifest load_case, case_group, scaling mode)
 FIELD_CASES = (

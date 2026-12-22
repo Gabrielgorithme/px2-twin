@@ -3,8 +3,8 @@ same method: each audited stress scaled by the ratio of the load that drives it 
 the twin's own shot (docs/bolt/bolt_190/twin_runs.json: p2_sized, E 37, as-built tip 73.08 g, EA 222.5 kN, simulated).
 
 - F1 (cam H1 root fatigue) exactly as E37-SWITCH F1: smax = FE-1212's 352.9 MPa (at Ts 1404.6 N, E35 old tip)
-  x Ts(gr, E37 + 73.08 g) / Ts(154 gr, E35 old tip); allowed = the lower of AS-SIZE extended (387.2) and the
-  project 7075 Goodman (358.9) at 25 000 cycles. The twin's FE field (FE-CAM manifest, mode linear on Ts_N) scales the
+  x Ts(gr, E37 + 73.08 g) / Ts(154 gr, E35 old tip); allowed = 338 MPa at 25 000 cycles, the build's one
+  7075 value (ALLOWABLE-7075, 12-21; was 358.9). The twin's FE field (FE-CAM manifest, mode linear on Ts_N) scales the
   same way, so its colour moves by the same ratio.
 - Every other row: the E37-SWITCH value at 154 gr x Ts(190)/Ts(154) (or the axle ratio for the LimbClamp rows);
   the CableKnob lip keeps its 264 MPa preload part fixed (as E37-SWITCH H4).
@@ -35,7 +35,7 @@ R_TS = S[NEW]["Ts_peak_N"] / S[OLD]["Ts_peak_N"]
 R_AX = S[NEW]["axle_peak_N"] / S[OLD]["axle_peak_N"]
 TS35_154 = V.c(V.B35, "shots", "154", "Ts_peak_N")  # FE-1212's basis (E35, old tip), 1404.6 N
 assert abs(S[OLD]["Ts_peak_N"] - V.c(V.T37, "shots", "154", "Ts_peak_N")) < 1e-6, "today's 154 gr shot must equal E37-SWITCH's"
-ALLOW = min(V.A25, V.P25["goodman"])
+ALLOW = V.FAT  # the build's one 7075 fatigue value (px2_twin/core/allowables.py), was min(387.2, 358.9)
 CAM35 = 352.9
 
 
@@ -59,8 +59,8 @@ cam = {
                     "factor_limbpath_+1.5%": round(ALLOW / (1.015 * f1(r["Ts_peak_N"])), 3)} for g, r in S.items()},
     "mass_for_factor_1_gr": round(mass_for(ts_one), 1),
     "mass_for_factor_1_with_limbpath_+1.5%_gr": round(mass_for(ts_one / 1.015), 1),
-    "basis": "E37-SWITCH F1: 352.9 MPa (FE-1212 trial 13, part max) x Ts / 1404.6 N; allowed min(AS-SIZE extended "
-             f"{V.A25:.1f}, project 7075 Goodman {V.P25['goodman']:.1f}) at 25 000 cycles; simulated loads, assumed S-N",
+    "basis": "E37-SWITCH F1: 352.9 MPa (FE-1212 trial 13, part max) x Ts / 1404.6 N; allowed "
+             f"{V.FAT:g} MPa at 25 000 cycles; simulated loads, assumed S-N",
 }
 
 # ---------------------------------------------------------------- the E37-SWITCH rows judged at a 154 gr shot
@@ -80,14 +80,14 @@ def add(rid, file, what, old, new, unit, limit, scale_note, old_margin=None, new
 VF = "docs/e37_switch/verdicts.md"
 for rid in ("H1", "H2", "H3"):
     r = E37[rid]
-    add(rid, VF, f"{r['part']}: {r['check']}", r["new_value"], r["new_value"] * R_TS, "MPa", 503.0, f"x{R_TS:.4f} on Ts")
+    add(rid, VF, f"{r['part']}: {r['check']}", r["new_value"], r["new_value"] * R_TS, "MPa", V.SY, f"x{R_TS:.4f} on Ts")
 r = E37["H4"]
-add("H4", VF, f"{r['part']}: {r['check']}", r["new_value"], 264.0 + (r["new_value"] - 264.0) * R_TS, "MPa", 503.0,
+add("H4", VF, f"{r['part']}: {r['check']}", r["new_value"], 264.0 + (r["new_value"] - 264.0) * R_TS, "MPa", V.SY,
     f"preload part 264 MPa fixed, cable part x{R_TS:.4f}")
 r = E37["H5"]
-add("H5", VF, f"{r['part']}: {r['check']}", r["new_value"], r["new_value"] * R_AX, "MPa", 503.0, f"x{R_AX:.4f} on the axle load")
-add("H6", VF, "cam H1 boss root, trial 13: part max vs Sy 503", f1(S[OLD]["Ts_peak_N"]), f1(S[NEW]["Ts_peak_N"]), "MPa",
-    503.0, "as F1")
+add("H5", VF, f"{r['part']}: {r['check']}", r["new_value"], r["new_value"] * R_AX, "MPa", V.SY, f"x{R_AX:.4f} on the axle load")
+add("H6", VF, "cam H1 boss root, trial 13: part max vs Sy", f1(S[OLD]["Ts_peak_N"]), f1(S[NEW]["Ts_peak_N"]), "MPa",
+    V.SY, "as F1")
 r = E37["H7"]
 add("H7", VF, f"{r['part']}: {r['check']}", None, None, "margin", None,
     "not re-derived (preload-dominated, E37-SWITCH decision 8); the cable share falls 12 %, so the margin can only rise",
@@ -100,7 +100,7 @@ for rid in ("F3", "F4", "F5", "F10"):
         round(ALLOW, 1), f"x{R_TS:.4f} on Ts")
 r = E37["F6"]
 add("F6", VF, f"{r['part']}: fatigue 25 000 cycles", r["new_value"], r["new_value"] * R_AX, "MPa smax",
-    round(V.P25["goodman"], 1), f"x{R_AX:.4f} on the axle load")
+    V.FAT, f"x{R_AX:.4f} on the axle load")
 
 # ---------------------------------------------------------------- shopping list rows at the 154 gr E37 shot
 bp_src = (ROOT / "docs/bow_paper/bow_paper.py").read_text(encoding="utf-8")
@@ -113,7 +113,7 @@ for lab, ts in (("154", ts_bp), ("190", ts_bp * R_TS)):
     knob[lab] = {"Ts_N": round(ts, 1),
                  "margin_10.9_arm3.5_torsion": round(ns["SY"] / ns["screw_vm"](P_HI, ts, 3.5, ns["residual_torsion"](P_HI)), 3),
                  "margin_12.9_arm3.5_torsion": round(ns["SY129"] / ns["screw_vm"](P_HI, ts, 3.5, ns["residual_torsion"](P_HI)), 3),
-                 "lip_7075_margin": round(503.0 / (115.0 * ts / 1000 + 33.0 * P_HI / 1000), 3)}
+                 "lip_7075_margin": round(V.SY / (115.0 * ts / 1000 + 33.0 * P_HI / 1000), 3)}
 SL = "docs/procurement/SHOPPING_LIST.md + shopping_list.csv"
 add("SL-F07a", SL, "CableKnob M6 screw at the band top 5.83 kN, arm 3.5, torsion kept, 10.9 (BOW-PAPER model)",
     None, None, "margin", None, f"BOW-PAPER's shot Ts {ts_bp:.1f} N (E37 (c) scaled) x{R_TS:.4f}",

@@ -1,0 +1,53 @@
+{
+ "what": "p2_sized (E 37) peak load and stress of the active 7075 effort rows, from the twin's timeline answer, 12-21; simulated; kept: rows over u 0.7 at 190 and 250 gr shots (EA 222.5) and dry fires (EA 270.2, 300)",
+ "rows": [
+  {
+   "case": "dry fire, string EA 270.2 kN",
+   "row": "cam_h1_boss_root",
+   "load_N": 1654.7,
+   "stress_MPa": 394.0
+  },
+  {
+   "case": "dry fire, string EA 270.2 kN",
+   "row": "cam_h1_lobe",
+   "load_N": 1654.7,
+   "stress_MPa": 365.3
+  },
+  {
+   "case": "dry fire, string EA 270.2 kN",
+   "row": "cam_post_lug",
+   "load_N": 757.1,
+   "stress_MPa": 339.0
+  },
+  {
+   "case": "dry fire, string EA 270.2 kN",
+   "row": "cam_post_root",
+   "load_N": 757.1,
+   "stress_MPa": 379.1
+  },
+  {
+   "case": "dry fire, string EA 300.0 kN",
+   "row": "cam_h1_boss_root",
+   "load_N": 1764.4,
+   "stress_MPa": 420.2
+  },
+  {
+   "case": "dry fire, string EA 300.0 kN",
+   "row": "cam_h1_lobe",
+   "load_N": 1764.4,
+   "stress_MPa": 389.5
+  },
+  {
+   "case": "dry fire, string EA 300.0 kN",
+   "row": "cam_post_lug",
+   "load_N": 808.0,
+   "stress_MPa": 361.8
+  },
+  {
+   "case": "dry fire, string EA 300.0 kN",
+   "row": "cam_post_root",
+   "load_N": 808.0,
+   "stress_MPa": 404.6
+  }
+ ]
+}

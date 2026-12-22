@@ -10,8 +10,8 @@
  "load_case": "L1_cocking_MID_BR_pick_7075",
  "case_group": "latched",
  "load_applied": "carriage pins on MidPlateV2 on the px2_2026-12-21 plates (T-bone slot) (CAD stow groove; STOPS-CAD holes; MID-BR pick point string_x_B -130.14, share 1.0 on MidPlateV2, tied to OutPlateV2 at the two front screws, front screw rings held in y, rear holes held): front [-15.032, -75.162] N (|N1| 150.32 N) at x -107.34, rear [-1.173, -5.865] N (|N2| 11.73 N) at x -127.34; string 140.7 N at E40",
- "allowable_MPa": 455.0,
- "allowable_name": "7075-T6 Sy 455 MPa (MID-BR D1)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (MID-BR D1)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -131,7 +131,7 @@
    10.734
   ],
   "twin_vm_MPa": 134.77,
-  "twin_u": 0.2962,
+  "twin_u": 0.293,
   "twin_at_B": [
    2.409,
    -6.2,

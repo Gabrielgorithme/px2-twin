@@ -5,10 +5,10 @@ E 68.9 -> 71.7 GPa stiffness change moves a statically determinate plate's stres
 parallel with another plate by at most +4 %, FE-RISER-MAT's bound, stated per row where it applies).
 Allowables (assumed, SolidWorks library / the project's 7075 model):
   - 6061-T6 Sy 276 MPa (the old verdicts), 6061 shear yield 160 MPa (SAFE-SOURCE)
-  - 7075-T6 Sy 503 MPa (static, one-off loads: rear stop over-travel bound, 600 N latch limit, yank abuse)
-  - 7075-T6 fatigue, 25 000 cycles (5 000 shots x 5, DESIGN_LOCK 12-14), R = 0, machined: sigma_max 358.9 MPa
-    (Goodman; SWT 369.8), BOW-CAD's model (Basquin sigma_f' 1466 MPa, b -0.143, Dowling, Marin ka 0.838)
-  - 7075-T6 shear yield 0.577 x 503 = 290 MPa (von Mises), bearing 250 MPa (the project's 7075 bearing allowable, TRIG-FIX)
+  - 7075-T6 Sy 460 MPa (static, one-off loads: rear stop over-travel bound, 600 N latch limit, yank abuse)
+  - 7075-T6 fatigue, 25 000 cycles (5 000 shots x 5, DESIGN_LOCK 12-14), R = 0, machined: sigma_max 338 MPa
+    (px2_twin/core/allowables.py, ALLOWABLE-7075 12-21; was 358.9)
+  - 7075-T6 shear yield 0.577 x 460 = 265 MPa (von Mises), bearing 250 MPa (the project's 7075 bearing allowable, TRIG-FIX)
 Design case E37 (Gabriel 12-14): rows solved at E40 are scaled by 37/40 (every carriage, lever and latch force is linear
 in the limb modulus, FE-MOVE3 session 13); E40 is kept as the conservative row where the source gives it.
 
@@ -17,10 +17,14 @@ in the limb modulus, FE-MOVE3 session 13); E40 is kept as the conservative row w
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SY61, SY75, FAT75, TAU61, TAU75 = 276.0, 503.0, 358.9, 160.0, 290.0
+sys.path.insert(0, str(HERE.parents[2]))
+from px2_twin.core.allowables import FATIGUE_7075_25K_MPA, SHEAR_7075_MPA, SY_7075_MPA  # noqa: E402
+
+SY61, SY75, FAT75, TAU61, TAU75 = 276.0, SY_7075_MPA, FATIGUE_7075_25K_MPA, 160.0, SHEAR_7075_MPA
 E37 = 37.0 / 40.0
 
 # part, spot, load case, stress MPa, kind ("cyclic": every shot or cocking stroke -> 7075 fatigue governs;
@@ -62,8 +66,8 @@ def row(part, spot, case, s, kind, old, src):
     new = FAT75 if kind == "cyclic" else SY75
     r = dict(part=part, spot=spot, case=case, stress_MPa=round(s, 1), kind=kind,
              old_allowable=f"6061-T6 Sy {old:g}", old_margin=round(old / s, 2), old_verdict="pass" if s < old else "FAIL",
-             new_allowable=("7075-T6 fatigue 25 000 cycles (Goodman) %.1f" % FAT75) if kind == "cyclic" else "7075-T6 Sy 503",
-             new_margin=round(new / s, 2), new_margin_static_Sy503=round(SY75 / s, 2),
+             new_allowable=("7075-T6 fatigue 25 000 cycles %.1f" % FAT75) if kind == "cyclic" else "7075-T6 Sy %g" % SY75,
+             new_margin=round(new / s, 2), new_margin_static_Sy=round(SY75 / s, 2),
              new_verdict="pass" if s < new else "FAIL", source=src, label="simulated stress; allowables assumed")
     if e40:
         r["stress_E37_MPa"] = round(s * E37, 1)

@@ -24,6 +24,7 @@ REPO = Path(__file__).resolve().parents[3]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from px2_twin.core.allowables import SY_7075_MPA  # noqa: E402
 from tools import fe  # noqa: E402
 from docs.fe.riser.loads import B, N0, Z_LOWER, Z_UPPER, load_cases  # noqa: E402
 
@@ -35,10 +36,10 @@ ALLOW_6061 = 276.0
 # FE-RISER-MAT: the riser bodies (RiserLeft#1, RiserRight#1) are 7075-T6 (Gabriel 12-09: "In this case I'll make it
 # 7075"; CAD material to change at the next CAD pass). The solves keep their 6061-T6 case dicts (material and
 # allowable are part of the cache key: changing them would re-solve the same stresses); every riser-body record is
-# re-quoted at Sy 503 MPa by requote_riser_bodies (stage 'mat7075'). Stiffness effect of E 68.9 -> 71.7 GPa on the
+# re-quoted at Sy 460 MPa (503 before ALLOWABLE-7075) by requote_riser_bodies (stage 'mat7075'). Stiffness effect of E 68.9 -> 71.7 GPa on the
 # riser bodies alone: stresses move 0 to +4.1 % (bound), inside the 5 % two-density band; see the FE-RISER-MAT handoff.
-ALLOW_7075 = 503.0
-RISER_BODY_MATERIAL = ("7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change "
+ALLOW_7075 = SY_7075_MPA
+RISER_BODY_MATERIAL = ("7075-T6 Sy 460 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change "
                        "at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the "
                        "riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)")
 RISER_BODIES = ("RiserLeft#1", "RiserRight#1")
@@ -50,7 +51,7 @@ def is_riser_body(part: str) -> bool:
 
 
 def requote_riser_bodies(res: dict) -> int:
-    """Re-quote every riser-body record of results.json at the 7075-T6 allowable: u = peak_vm / 503, the 6061-T6
+    """Re-quote every riser-body record of results.json at the 7075-T6 allowable: u = peak_vm / 460, the 6061-T6
     value kept as u_6061 (history). No solve; idempotent. Returns the number of records changed."""
     n = 0
     for c in res["cases"].values():

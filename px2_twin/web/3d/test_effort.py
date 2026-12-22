@@ -97,12 +97,13 @@ def test_sample_rows_are_the_effort_rows_on_the_sample_loads(answer154):
 
 
 def test_as_size_post_root_at_the_154_gr_stop_peak(answer154):
-    """The figure the panel shows at the 154 gr stop peak: AS-SIZE's R0.25 post root, u 0.751 (378 MPa / 503)."""
+    """The figure the panel shows at the 154 gr stop peak: AS-SIZE's R0.25 post root, u 0.822 (378 MPa / 460, the build's one
+    7075-T6 yield since ALLOWABLE-7075; 0.751 on 503)."""
     pk = answer154["effort"]["peaks"]["cams"]
     assert pk["at"]["kind"] == "point_result"
     pt = next(p for p in answer154["effort"]["points"] if p["sim"] == "shot_dynamics")
     r = next(x for x in pt["rows"] if x["id"] == "cam_post_root_r025")
-    assert round(r["u"], 2) == 0.75 and round(r["stress"]) == 378
+    assert round(r["u"], 2) == 0.82 and round(r["stress"]) == 378
 
 
 def _check(res: dict) -> None:

@@ -714,7 +714,7 @@ export async function runScale15Real(THREE_ref, renderer, opts = {}) {
         U.uFeBasis.value = bt.tex;
         U.uFeK.value = 3;
         U.uFeTexW.value = bt.W;
-        U.uFeInvAllow.value = 1 / 455;
+        U.uFeInvAllow.value = 1 / 460;
         U.uFeW.value.set([0.7, 0.3, 0.2]);
         return { material: m, setScale: (s) => { U.uFeW.value[0] = s; } };
       },

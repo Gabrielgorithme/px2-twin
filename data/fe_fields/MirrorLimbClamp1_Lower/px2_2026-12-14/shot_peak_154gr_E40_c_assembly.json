@@ -10,8 +10,8 @@
  "load_case": "shot_peak_154gr_E40_c_assembly",
  "case_group": "shot_peak",
  "load_applied": "clamp_N 1985.0 N total (992.5 N per clamp) at brace 154 gr E40 (c), self-equilibrating 3-body assembly: 6X25 steel pin contact + bolted ExtLimbClamp (two M3 ties) + split-face contact (100 % load through pin)",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -78,7 +78,7 @@
    8.806
   ],
   "twin_vm_MPa": 184.57,
-  "twin_u": 0.3669,
+  "twin_u": 0.4012,
   "twin_at_B": [
    -69.39,
    -83.325,

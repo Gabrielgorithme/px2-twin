@@ -3,8 +3,8 @@
 Basis (simulated): the FE runs at FE-1212's 154 gr basis (Ts 1404.0 N). The 190 gr design case is taken from today's twin
 (MARGIN-SWEEP, p2_sized at 190 gr: Ts 1348.7 N), i.e. the FE stress x 0.9606 (today's cable ratio, MARGIN-SWEEP decision
 3). The other basis on main, BOLT-190's Ts 1404.3 N (CAM-H1-OVAL's), is x 1404.3 / 1404.0 = 1.0002: its u is given in one
-column too. Fatigue allowed 358.9 MPa at 25 000 cycles (BOW-CAD, 0 -> max, von Mises as smax, the F1 rule); u = scaled
-peak / 358.9. Dry fire: the FE stress against Sy 503 MPa (u = vm / 503; above 1 means a linear peak above yield, i.e. a
+column too. Fatigue allowed 338 MPa at 25 000 cycles (ALLOWABLE-7075, was 358.9; 0 -> max, von Mises as smax, the F1 rule); u = scaled
+peak / 338. Dry fire: the FE stress against Sy 460 MPa (u = vm / 460; above 1 means a linear peak above yield, i.e. a
 small local yield, not by how much). Values from the finest pass run (pass 2 if present, else pass 1).
 
   python docs/cam_floor/factors.py   -> docs/cam_floor/factors.json, factors.md
@@ -12,11 +12,13 @@ small local yield, not by how much). Values from the finest pass run (pass 2 if 
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-S_ALLOW = 358.9
-SY = 503.0
+sys.path.insert(0, str(HERE.parents[1]))
+from px2_twin.core.allowables import FATIGUE_7075_25K_MPA as S_ALLOW, SY_7075_MPA as SY  # noqa: E402
+
 K_TWIN = 0.9606
 K_BOLT190 = 1404.3 / 1403.9984819227923
 CLEAR = {"today": 1.032, "ramp_cad": 1.074, "ramp_full_R02": 1.032, "limit": 1.0}
@@ -55,7 +57,7 @@ def main() -> None:
         fe="FE-1212 154 gr basis Ts 1404.0 N (shot), DRY-LOADS b E35 Ts 2749.17 N (dry)",
         design="190 gr, today's twin (MARGIN-SWEEP): x 0.9606", other="BOLT-190 Ts 1404.3 N: x 1.0002",
         allow_MPa=S_ALLOW, sy_MPa=SY), rows=[])
-    lines = ["| spot | shape | shot FE MPa (passes) | change last 2 passes | 190 gr smax (twin) | u fatigue (twin) | u (BOLT-190 basis) | dry fire MPa | u on Sy 503 |",
+    lines = ["| spot | shape | shot FE MPa (passes) | change last 2 passes | 190 gr smax (twin) | u fatigue (twin) | u (BOLT-190 basis) | dry fire MPa | u on Sy 460 |",
              "|---|---|---|---|---|---|---|---|---|"]
     for k, lab in SPOTS:
         for shape in ("today", "ramp"):
@@ -93,7 +95,7 @@ def main() -> None:
 
     out["ramp_convergence_pair"] = pair
     out["clearance_mm"] = CLEAR
-    out["card_title"] = "190 gr shot, simulated: fatigue share (allowed 358.9 MPa) and string gap (min 1.0 mm)"
+    out["card_title"] = "190 gr shot, simulated: fatigue share (allowed 338 MPa) and string gap (min 1.0 mm)"
     out["card_rows"] = [
         dict(label="floor end, fatigue", old=u("floor_end", "today"), new=u("floor_end", "ramp")),
         dict(label="R4.5 corner top edge, fatigue", old=u("r45_top_edge", "today"), new=u("r45_top_edge", "ramp")),

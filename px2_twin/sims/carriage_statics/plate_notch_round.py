@@ -559,8 +559,6 @@ def summarise(raw: dict) -> dict:
         rows = {}
         for k, v in cases.items():
             rows[k] = dict(SF=round(y["Sy"] / v["vm_notch_peak_MPa"], 3))
-            if "Sy_B209_plate_min" in y:
-                rows[k]["SF_B209_min"] = round(y["Sy_B209_plate_min"] / v["vm_notch_peak_MPa"], 3)
         sf[mat] = rows
     worst_p1 = {rad: max(v["p1_notch_peak_MPa"] for k, v in cases.items() if f"|r{rad}|" in k) for rad in RADII}
     sens = {}

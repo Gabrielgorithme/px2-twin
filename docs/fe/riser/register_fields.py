@@ -63,7 +63,7 @@ ALLOW = 276.0
 ALLOW_NAME = "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)"
 # FE-RISER-MAT: the riser bodies are 7075-T6 (Gabriel 12-09); the retainers, holders and RiserClamp stay 6061-T6
 ALLOW_RISER = ALLOW_7075
-ALLOW_NAME_RISER = ("7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at "
+ALLOW_NAME_RISER = ("7075-T6 Sy 460 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at "
                     "the next CAD pass; solved at E 68.9 GPa, E 71.7 GPa moves the stresses 0 to +4.1 %)")
 # Right-side parts: NOT mirrored in session 1. The right half of the riser sits 0.10 mm further in -y than a true
 # mirror, so a mirrored field has no FE node coinciding with a twin vertex (tools/fe/test_fe.py needs 20): they get

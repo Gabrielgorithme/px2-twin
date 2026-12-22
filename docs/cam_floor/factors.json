@@ -4,8 +4,8 @@
   "fe": "FE-1212 154 gr basis Ts 1404.0 N (shot), DRY-LOADS b E35 Ts 2749.17 N (dry)",
   "design": "190 gr, today's twin (MARGIN-SWEEP): x 0.9606",
   "other": "BOLT-190 Ts 1404.3 N: x 1.0002",
-  "allow_MPa": 358.9,
-  "sy_MPa": 503.0
+  "allow_MPa": 338.0,
+  "sy_MPa": 460.0
  },
  "rows": [
   {
@@ -32,15 +32,15 @@
    "change_pct": 0.109,
    "converged": true,
    "smax_190_MPa": 333.1,
-   "u_fatigue": 0.928,
-   "u_fatigue_bolt190": 0.966,
+   "u_fatigue": 0.985,
+   "u_fatigue_bolt190": 1.026,
    "dry_vm_MPa": 703.43,
    "dry_at_part": [
     -1.405,
     16.171,
     0.411
    ],
-   "u_dry": 1.398,
+   "u_dry": 1.529,
    "dry_change_pct": 12.727
   },
   {
@@ -67,15 +67,15 @@
    "change_pct": 0.225,
    "converged": true,
    "smax_190_MPa": 290.7,
-   "u_fatigue": 0.81,
-   "u_fatigue_bolt190": 0.843,
+   "u_fatigue": 0.86,
+   "u_fatigue_bolt190": 0.895,
    "dry_vm_MPa": 616.83,
    "dry_at_part": [
     -1.536,
     16.161,
     0.669
    ],
-   "u_dry": 1.226,
+   "u_dry": 1.341,
    "dry_change_pct": 19.952
   },
   {
@@ -102,15 +102,15 @@
    "change_pct": 0.019,
    "converged": true,
    "smax_190_MPa": 320.0,
-   "u_fatigue": 0.892,
-   "u_fatigue_bolt190": 0.928,
+   "u_fatigue": 0.947,
+   "u_fatigue_bolt190": 0.986,
    "dry_vm_MPa": 679.63,
    "dry_at_part": [
     -1.156,
     14.924,
     0.6
    ],
-   "u_dry": 1.351,
+   "u_dry": 1.477,
    "dry_change_pct": 0.855
   },
   {
@@ -137,15 +137,15 @@
    "change_pct": 0.069,
    "converged": true,
    "smax_190_MPa": 322.1,
-   "u_fatigue": 0.897,
-   "u_fatigue_bolt190": 0.934,
+   "u_fatigue": 0.953,
+   "u_fatigue_bolt190": 0.992,
    "dry_vm_MPa": 683.93,
    "dry_at_part": [
     -1.156,
     14.924,
     0.6
    ],
-   "u_dry": 1.36,
+   "u_dry": 1.487,
    "dry_change_pct": 1.331
   },
   {
@@ -172,15 +172,15 @@
    "change_pct": 0.019,
    "converged": true,
    "smax_190_MPa": 321.1,
-   "u_fatigue": 0.895,
-   "u_fatigue_bolt190": 0.932,
+   "u_fatigue": 0.95,
+   "u_fatigue_bolt190": 0.989,
    "dry_vm_MPa": 681.91,
    "dry_at_part": [
     -1.134,
     14.836,
     0.6
    ],
-   "u_dry": 1.356,
+   "u_dry": 1.482,
    "dry_change_pct": 0.855
   },
   {
@@ -207,15 +207,15 @@
    "change_pct": 0.009,
    "converged": true,
    "smax_190_MPa": 322.7,
-   "u_fatigue": 0.899,
-   "u_fatigue_bolt190": 0.936,
+   "u_fatigue": 0.955,
+   "u_fatigue_bolt190": 0.994,
    "dry_vm_MPa": 685.61,
    "dry_at_part": [
     -1.137,
     14.847,
     0.6
    ],
-   "u_dry": 1.363,
+   "u_dry": 1.49,
    "dry_change_pct": 1.331
   },
   {
@@ -242,15 +242,15 @@
    "change_pct": 0.079,
    "converged": true,
    "smax_190_MPa": 315.2,
-   "u_fatigue": 0.878,
-   "u_fatigue_bolt190": 0.914,
+   "u_fatigue": 0.932,
+   "u_fatigue_bolt190": 0.971,
    "dry_vm_MPa": 667.51,
    "dry_at_part": [
     -1.667,
     14.731,
     0.604
    ],
-   "u_dry": 1.327,
+   "u_dry": 1.451,
    "dry_change_pct": 8.937
   },
   {
@@ -277,15 +277,15 @@
    "change_pct": 0.371,
    "converged": true,
    "smax_190_MPa": 316.7,
-   "u_fatigue": 0.882,
-   "u_fatigue_bolt190": 0.919,
+   "u_fatigue": 0.937,
+   "u_fatigue_bolt190": 0.976,
    "dry_vm_MPa": 670.83,
    "dry_at_part": [
     -1.671,
     14.753,
     0.606
    ],
-   "u_dry": 1.334,
+   "u_dry": 1.458,
    "dry_change_pct": 6.117
   },
   {
@@ -312,15 +312,15 @@
    "change_pct": 0.589,
    "converged": true,
    "smax_190_MPa": 316.6,
-   "u_fatigue": 0.882,
-   "u_fatigue_bolt190": 0.919,
+   "u_fatigue": 0.937,
+   "u_fatigue_bolt190": 0.975,
    "dry_vm_MPa": 662.7,
    "dry_at_part": [
     -1.755,
     15.655,
     -0.021
    ],
-   "u_dry": 1.317,
+   "u_dry": 1.441,
    "dry_change_pct": 7.544
   },
   {
@@ -347,15 +347,15 @@
    "change_pct": -0.084,
    "converged": true,
    "smax_190_MPa": 310.2,
-   "u_fatigue": 0.864,
-   "u_fatigue_bolt190": 0.9,
+   "u_fatigue": 0.918,
+   "u_fatigue_bolt190": 0.956,
    "dry_vm_MPa": 653.46,
    "dry_at_part": [
     -1.742,
     15.636,
     -0.018
    ],
-   "u_dry": 1.299,
+   "u_dry": 1.421,
    "dry_change_pct": 7.512
   },
   {
@@ -382,15 +382,15 @@
    "change_pct": 0.109,
    "converged": true,
    "smax_190_MPa": 333.1,
-   "u_fatigue": 0.928,
-   "u_fatigue_bolt190": 0.966,
+   "u_fatigue": 0.985,
+   "u_fatigue_bolt190": 1.026,
    "dry_vm_MPa": 703.43,
    "dry_at_part": [
     -1.405,
     16.171,
     0.411
    ],
-   "u_dry": 1.398,
+   "u_dry": 1.529,
    "dry_change_pct": 12.727
   },
   {
@@ -417,15 +417,15 @@
    "change_pct": 0.009,
    "converged": true,
    "smax_190_MPa": 322.7,
-   "u_fatigue": 0.899,
-   "u_fatigue_bolt190": 0.936,
+   "u_fatigue": 0.955,
+   "u_fatigue_bolt190": 0.994,
    "dry_vm_MPa": 685.61,
    "dry_at_part": [
     -1.137,
     14.847,
     0.6
    ],
-   "u_dry": 1.363,
+   "u_dry": 1.49,
    "dry_change_pct": 1.331
   },
   {
@@ -452,15 +452,15 @@
    "change_pct": 0.109,
    "converged": true,
    "smax_190_MPa": 333.1,
-   "u_fatigue": 0.928,
-   "u_fatigue_bolt190": 0.966,
+   "u_fatigue": 0.985,
+   "u_fatigue_bolt190": 1.026,
    "dry_vm_MPa": 703.43,
    "dry_at_part": [
     -1.405,
     16.171,
     0.411
    ],
-   "u_dry": 1.398,
+   "u_dry": 1.529,
    "dry_change_pct": 12.727
   },
   {
@@ -487,15 +487,15 @@
    "change_pct": 0.009,
    "converged": true,
    "smax_190_MPa": 322.7,
-   "u_fatigue": 0.899,
-   "u_fatigue_bolt190": 0.936,
+   "u_fatigue": 0.955,
+   "u_fatigue_bolt190": 0.994,
    "dry_vm_MPa": 685.61,
    "dry_at_part": [
     -1.137,
     14.847,
     0.6
    ],
-   "u_dry": 1.363,
+   "u_dry": 1.49,
    "dry_change_pct": 1.331
   }
  ],
@@ -542,22 +542,22 @@
   "ramp_full_R02": 1.032,
   "limit": 1.0
  },
- "card_title": "190 gr shot, simulated: fatigue share (allowed 358.9 MPa) and string gap (min 1.0 mm)",
+ "card_title": "190 gr shot, simulated: fatigue share (allowed 338 MPa) and string gap (min 1.0 mm)",
  "card_rows": [
   {
    "label": "floor end, fatigue",
-   "old": 0.928,
-   "new": 0.81
+   "old": 0.985,
+   "new": 0.86
   },
   {
    "label": "R4.5 corner top edge, fatigue",
-   "old": 0.895,
-   "new": 0.899
+   "old": 0.95,
+   "new": 0.955
   },
   {
    "label": "whole cam max, fatigue",
-   "old": 0.928,
-   "new": 0.899
+   "old": 0.985,
+   "new": 0.955
   },
   {
    "label": "string gap (1.0 / gap)",

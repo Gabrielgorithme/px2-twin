@@ -3,7 +3,7 @@
  "step": "docs/fe/inputs/Sear_2026-12-21.step",
  "step_sha256": "2c8d34051c30e74307dfa16e003f1c4b246f05e17bf33480a1a7c496a5f9658c",
  "limit_static_MPa": 460.0,
- "limit_fatigue_MPa": 369.8,
+ "limit_fatigue_MPa": 338.0,
  "fatigue_scale": 0.68,
  "latch_row": "l2cad_v-0.52_c2.8_s-10.1_d600_mu030_rest-0.95",
  "stages": {
@@ -1175,7 +1175,7 @@
    "change_B_to_C_pct": -0.19,
    "converged": true,
    "u_static_600N": 0.587,
-   "u_fatigue_408N": 0.497
+   "u_fatigue_408N": 0.544
   },
   {
    "region": "-y nose-dowel hole (bearing load applied on its face)",
@@ -1191,7 +1191,7 @@
    "change_B_to_C_pct": -0.15,
    "converged": true,
    "u_static_600N": 0.583,
-   "u_fatigue_408N": 0.493
+   "u_fatigue_408N": 0.54
   },
   {
    "region": "+y roller-axle hole (bearing load applied on its face)",
@@ -1207,7 +1207,7 @@
    "change_B_to_C_pct": -0.04,
    "converged": true,
    "u_static_600N": 0.598,
-   "u_fatigue_408N": 0.506
+   "u_fatigue_408N": 0.553
   },
   {
    "region": "-y roller-axle hole (bearing load applied on its face)",
@@ -1223,7 +1223,7 @@
    "change_B_to_C_pct": -0.22,
    "converged": true,
    "u_static_600N": 0.597,
-   "u_fatigue_408N": 0.505
+   "u_fatigue_408N": 0.552
   },
   {
    "region": "+y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
@@ -1239,7 +1239,7 @@
    "change_B_to_C_pct": 0.31,
    "converged": true,
    "u_static_600N": 0.498,
-   "u_fatigue_408N": 0.421
+   "u_fatigue_408N": 0.461
   },
   {
    "region": "-y nose-arm centre/cheek layer step (sharp, unrounded in the CAD)",
@@ -1255,7 +1255,7 @@
    "change_B_to_C_pct": 0.04,
    "converged": true,
    "u_static_600N": 0.495,
-   "u_fatigue_408N": 0.419
+   "u_fatigue_408N": 0.458
   },
   {
    "region": "+y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
@@ -1271,7 +1271,7 @@
    "change_B_to_C_pct": 0.3,
    "converged": true,
    "u_static_600N": 0.364,
-   "u_fatigue_408N": 0.308
+   "u_fatigue_408N": 0.337
   },
   {
    "region": "-y roller-fork centre/cheek layer step (sharp, unrounded in the CAD)",
@@ -1287,7 +1287,7 @@
    "change_B_to_C_pct": 0.48,
    "converged": true,
    "u_static_600N": 0.364,
-   "u_fatigue_408N": 0.308
+   "u_fatigue_408N": 0.337
   },
   {
    "region": "+y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
@@ -1303,7 +1303,7 @@
    "change_B_to_C_pct": 0.24,
    "converged": true,
    "u_static_600N": 0.37,
-   "u_fatigue_408N": 0.313
+   "u_fatigue_408N": 0.342
   },
   {
    "region": "-y centre/cheek layer step at B(-201.8, 4.6) (sharp, unrounded in the CAD)",
@@ -1319,7 +1319,7 @@
    "change_B_to_C_pct": -0.12,
    "converged": true,
    "u_static_600N": 0.369,
-   "u_fatigue_408N": 0.312
+   "u_fatigue_408N": 0.341
   },
   {
    "region": "+y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
@@ -1335,7 +1335,7 @@
    "change_B_to_C_pct": 0.14,
    "converged": true,
    "u_static_600N": 0.153,
-   "u_fatigue_408N": 0.129
+   "u_fatigue_408N": 0.141
   },
   {
    "region": "-y centre/cheek layer step at B(-193.608, 19.071) (sharp, unrounded in the CAD)",
@@ -1351,7 +1351,7 @@
    "change_B_to_C_pct": -0.32,
    "converged": true,
    "u_static_600N": 0.136,
-   "u_fatigue_408N": 0.115
+   "u_fatigue_408N": 0.126
   },
   {
    "region": "+y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
@@ -1367,7 +1367,7 @@
    "change_B_to_C_pct": 0.58,
    "converged": true,
    "u_static_600N": 0.378,
-   "u_fatigue_408N": 0.32
+   "u_fatigue_408N": 0.35
   },
   {
    "region": "-y centre/cheek layer step at B(-193.3, 17.8) (sharp, unrounded in the CAD)",
@@ -1383,7 +1383,7 @@
    "change_B_to_C_pct": 0.59,
    "converged": true,
    "u_static_600N": 0.371,
-   "u_fatigue_408N": 0.314
+   "u_fatigue_408N": 0.343
   },
   {
    "region": "+y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
@@ -1399,7 +1399,7 @@
    "change_B_to_C_pct": 0.94,
    "converged": true,
    "u_static_600N": 0.417,
-   "u_fatigue_408N": 0.353
+   "u_fatigue_408N": 0.386
   },
   {
    "region": "-y centre/cheek layer step at B(-193.6, 13.865) (sharp, unrounded in the CAD)",
@@ -1415,7 +1415,7 @@
    "change_B_to_C_pct": 1.2,
    "converged": true,
    "u_static_600N": 0.417,
-   "u_fatigue_408N": 0.352
+   "u_fatigue_408N": 0.385
   },
   {
    "region": "+y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
@@ -1431,7 +1431,7 @@
    "change_B_to_C_pct": 0.22,
    "converged": true,
    "u_static_600N": 0.582,
-   "u_fatigue_408N": 0.492
+   "u_fatigue_408N": 0.539
   },
   {
    "region": "-y centre/cheek layer step at B(-190.22, 15.83) (sharp, unrounded in the CAD)",
@@ -1447,7 +1447,7 @@
    "change_B_to_C_pct": 0.11,
    "converged": true,
    "u_static_600N": 0.575,
-   "u_fatigue_408N": 0.486
+   "u_fatigue_408N": 0.532
   },
   {
    "region": "+y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
@@ -1463,7 +1463,7 @@
    "change_B_to_C_pct": 0.07,
    "converged": true,
    "u_static_600N": 0.292,
-   "u_fatigue_408N": 0.247
+   "u_fatigue_408N": 0.27
   },
   {
    "region": "-y centre/cheek layer step at B(-190.435, 11.345) (sharp, unrounded in the CAD)",
@@ -1479,7 +1479,7 @@
    "change_B_to_C_pct": 0.15,
    "converged": true,
    "u_static_600N": 0.287,
-   "u_fatigue_408N": 0.242
+   "u_fatigue_408N": 0.265
   },
   {
    "region": "+y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
@@ -1495,7 +1495,7 @@
    "change_B_to_C_pct": 0.96,
    "converged": true,
    "u_static_600N": 0.455,
-   "u_fatigue_408N": 0.385
+   "u_fatigue_408N": 0.421
   },
   {
    "region": "-y centre/cheek layer step at B(-192.075, 16.853) (sharp, unrounded in the CAD)",
@@ -1511,7 +1511,7 @@
    "change_B_to_C_pct": 0.29,
    "converged": true,
    "u_static_600N": 0.448,
-   "u_fatigue_408N": 0.379
+   "u_fatigue_408N": 0.415
   }
  ]
 }

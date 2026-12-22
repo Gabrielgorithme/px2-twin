@@ -10,8 +10,8 @@
  "load_case": "dry_fire_EA300_b_plastic",
  "case_group": "dry_fire",
  "load_applied": "simulated (DRY-PAST case b EA 300 kN, E 35 GPa): Tp 1756.7 N wrapped primary track + post, Ts 3442.8 N wrapped R11 cable groove + H1 boss, axle 4504.8 N; frictionless radial pin on the bore, D'Alembert spin-up torque",
- "allowable_MPa": 503.0,
- "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -145,7 +145,7 @@
    23.45
   ],
   "twin_vm_MPa": 573.31,
-  "twin_u": 1.1398,
+  "twin_u": 1.2463,
   "twin_at_B": [
    -69.926,
    -95.59,

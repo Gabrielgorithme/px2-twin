@@ -12,6 +12,8 @@ import os
 import re
 from pathlib import Path
 
+from px2_twin.core.allowables import SY_7075_MPA
+
 VERSION = "1.0"  # part of the cache key: bump when a change in tools/fe changes results
 REPO = Path(__file__).resolve().parents[2]
 
@@ -20,10 +22,11 @@ class FEError(Exception):
     """One plain line saying what to fix."""
 
 
-# E (MPa), nu, Sy (MPa). The Sy values are the project's allowables for static yield (docs/as_size_fe/common.py).
+# E (MPa), nu, Sy (MPa). The Sy values are the project's allowables for static yield. A material named by its string is
+# not expanded in the cache key, so its Sy can change without a re-solve; a cached result keeps the u of its day.
 MATERIALS = {
     "6061-T6": dict(E=68900.0, nu=0.33, Sy=276.0),
-    "7075-T6": dict(E=71700.0, nu=0.33, Sy=503.0),
+    "7075-T6": dict(E=71700.0, nu=0.33, Sy=SY_7075_MPA),
     "steel": dict(E=210000.0, nu=0.30, Sy=None),
 }
 

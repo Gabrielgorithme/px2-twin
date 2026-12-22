@@ -11419,8 +11419,8 @@
        "two_sided_b_eq_2L": 0.6474786345112958
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 0.7105530939368495,
-       "two_sided_b_eq_2L": 0.35527654696842476
+       "one_sided_b_eq_L": 0.776974361413555,
+       "two_sided_b_eq_2L": 0.3884871807067775
       }
      },
      "t_mm": 1.9
@@ -11475,8 +11475,8 @@
        "two_sided_b_eq_2L": 0.6966273495832982
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 0.7644896560039376,
-       "two_sided_b_eq_2L": 0.3822448280019688
+       "one_sided_b_eq_L": 0.8359528194999578,
+       "two_sided_b_eq_2L": 0.4179764097499789
       }
      },
      "t_mm": 1.9
@@ -11531,8 +11531,8 @@
        "two_sided_b_eq_2L": 0.6994611974675575
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 0.7675995646164846,
-       "two_sided_b_eq_2L": 0.3837997823082423
+       "one_sided_b_eq_L": 0.839353436961069,
+       "two_sided_b_eq_2L": 0.4196767184805345
       }
      },
      "t_mm": 1.9
@@ -11587,8 +11587,8 @@
        "two_sided_b_eq_2L": 0.6821872103467421
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 0.7486428232831047,
-       "two_sided_b_eq_2L": 0.37432141164155236
+       "one_sided_b_eq_L": 0.8186246524160906,
+       "two_sided_b_eq_2L": 0.4093123262080453
       }
      },
      "t_mm": 1.9
@@ -11645,8 +11645,8 @@
        "two_sided_b_eq_2L": 0.7553917402631809
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 0.8289786095929937,
-       "two_sided_b_eq_2L": 0.41448930479649687
+       "one_sided_b_eq_L": 0.9064700883158171,
+       "two_sided_b_eq_2L": 0.45323504415790855
       }
      },
      "t_mm": 1.9
@@ -11701,8 +11701,8 @@
        "two_sided_b_eq_2L": 0.8127319078471833
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 0.8919045986712627,
-       "two_sided_b_eq_2L": 0.44595229933563135
+       "one_sided_b_eq_L": 0.9752782894166199,
+       "two_sided_b_eq_2L": 0.48763914470830994
       }
      },
      "t_mm": 1.9
@@ -11757,8 +11757,8 @@
        "two_sided_b_eq_2L": 0.8160380637121414
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 0.8955328253858889,
-       "two_sided_b_eq_2L": 0.4477664126929444
+       "one_sided_b_eq_L": 0.9792456764545697,
+       "two_sided_b_eq_2L": 0.48962283822728486
       }
      },
      "t_mm": 1.9
@@ -11813,8 +11813,8 @@
        "two_sided_b_eq_2L": 0.7958850787373106
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 0.8734166271630128,
-       "two_sided_b_eq_2L": 0.4367083135815064
+       "one_sided_b_eq_L": 0.9550620944847728,
+       "two_sided_b_eq_2L": 0.4775310472423864
       }
      },
      "t_mm": 1.9
@@ -11871,8 +11871,8 @@
        "two_sided_b_eq_2L": 0.8633048460150631
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 0.9474041252491349,
-       "two_sided_b_eq_2L": 0.47370206262456743
+       "one_sided_b_eq_L": 1.0359658152180757,
+       "two_sided_b_eq_2L": 0.5179829076090379
       }
      },
      "t_mm": 1.9
@@ -11927,8 +11927,8 @@
        "two_sided_b_eq_2L": 0.9288364661110626
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 1.0193195413385816,
-       "two_sided_b_eq_2L": 0.5096597706692908
+       "one_sided_b_eq_L": 1.1146037593332752,
+       "two_sided_b_eq_2L": 0.5573018796666376
       }
      },
      "t_mm": 1.9
@@ -11983,8 +11983,8 @@
        "two_sided_b_eq_2L": 0.9326149299567388
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 1.0234660861553078,
-       "two_sided_b_eq_2L": 0.5117330430776539
+       "one_sided_b_eq_L": 1.1191379159480865,
+       "two_sided_b_eq_2L": 0.5595689579740433
       }
      },
      "t_mm": 1.9
@@ -12039,15 +12039,15 @@
        "two_sided_b_eq_2L": 0.9095829471282689
       },
       "7075-T6": {
-       "one_sided_b_eq_L": 0.9981904310433488,
-       "two_sided_b_eq_2L": 0.4990952155216744
+       "one_sided_b_eq_L": 1.0914995365539226,
+       "two_sided_b_eq_2L": 0.5457497682769613
       }
      },
      "t_mm": 1.9
     }
    }
   },
-  "model": "Edge load P normal to the plate at its free edge; cantilever strip of span L and width b = k L\n(45 deg spread one side k=1, both sides k=2). sigma = 6 P L / (b t^2) = 6P/(k t^2), independent of L;\ntip deflection = P L^3 / (3 E b t^3 / 12) = 4 P L^2 / (k E t^3). Assumed model (hand formula).",
+  "model": "Edge load P normal to the plate at its free edge; cantilever strip of span L and width b = k L\n    (45 deg spread one side k=1, both sides k=2). sigma = 6 P L / (b t^2) = 6P/(k t^2), independent of L;\n    tip deflection = P L^3 / (3 E b t^3 / 12) = 4 P L^2 / (k E t^3). Assumed model (hand formula).",
   "spans_mm": {
    "body_top_channel_bottom": 1.669,
    "body_top_handoff_seat": 2.5,
@@ -12075,9 +12075,9 @@
     "typ": 276.0
    },
    "7075-T6": {
-    "min": 455.0,
-    "src": "ASM / MatWeb 7075-T6 typical 503 MPa; ASTM B209 7075-T651 plate (6.35-12.7 mm) minimum about 455 MPa",
-    "typ": 503.0
+    "min": 460.0,
+    "src": "the build's one 7075-T6 yield, 460 MPa, plate-standard minimum (px2_twin/core/allowables.py, Gabriel 12-21)",
+    "typ": 460.0
    }
   }
  },
