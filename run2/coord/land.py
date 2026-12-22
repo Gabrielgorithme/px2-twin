@@ -128,18 +128,14 @@ def queue_lint_fails(wt):
 def line_ending_fails(wt):
     """CR bytes in a text file the branch changes, where main's copy has none, else "". Every merge runs
     tests/test_line_endings.py: on 12-22 one landed note with CR endings turned all of them red."""
+    def blob(ref):          # as committed: git may write CR endings into the working copy by itself
+        return subprocess.run(["git", "-C", wt, "show", ref], capture_output=True).stdout
     rc, out = git(wt, "diff", "--name-only", "--diff-filter=AMR", "main...HEAD")
     bad = []
     for f in out.splitlines() if rc == 0 else []:
-        try:
-            with open(os.path.join(wt, f), "rb") as fh:
-                b = fh.read()
-        except OSError:
-            continue
-        if b"\r\n" in b and b"\0" not in b:
-            old = subprocess.run(["git", "-C", wt, "show", f"main:{f}"], capture_output=True).stdout
-            if b"\r\n" not in old:
-                bad.append(f)
+        b = blob(f"HEAD:{f}")
+        if b"\r\n" in b and b"\0" not in b and b"\r\n" not in blob(f"main:{f}"):
+            bad.append(f)
     return ", ".join(bad)
 
 
