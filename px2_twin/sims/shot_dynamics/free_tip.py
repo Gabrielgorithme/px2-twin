@@ -120,6 +120,8 @@ def _nock_leg(cx: float, cy: float, px: float, py: float, r: float) -> tuple[flo
     """model.leg_geometry: arc + leg from the nock circle to a point, and its unit direction."""
     dx, dy = px - cx, py - cy
     d = math.hypot(dx, dy)
+    if d <= 1.001 * r:  # a slack string's node inside the arc: no pull (its piece is shorter than its rest length)
+        return d, dx / d, dy / d
     th = math.atan2(dy, dx) - math.asin(r / d)
     arc = r * (0.5 * math.pi - th) if r > 0.0 else 0.0
     return math.sqrt(d * d - r * r) + arc, math.cos(th), math.sin(th)
