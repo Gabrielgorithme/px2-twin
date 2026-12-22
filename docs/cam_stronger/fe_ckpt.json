@@ -162,25 +162,85 @@
    "warnings": [],
    "updated_at": "2026-12-22T13:04:42"
   },
-  "camstr_s7_shot_mid": {
-   "slot": "camstr_s7_shot_mid",
-   "key": "44feb8a9b79c3ea2",
-   "name": "camstr_s7_shot_mid",
+  "camstr_today_shot_fine_r90": {
+   "slot": "camstr_today_shot_fine_r90",
+   "key": "d17e614990df7fb6",
+   "name": "camstr_today_shot_fine_r90",
    "where": "winder",
-   "peak_vm": 296.27730813486863,
+   "peak_vm": 317.429235926844,
    "peak_at": [
-    -65.06411739148629,
-    68.73384237046704,
-    24.095352834897316
+    -76.83832996881955,
+    81.71301217452668,
+    23.43122880119734
    ],
-   "u": 0.6440811046410188,
+   "u": 0.6900635563627043,
    "allowable": 460.0,
    "converged": null,
    "change_pct": null,
-   "equilibrium_error_pct": 0.02413610442726929,
+   "equilibrium_error_pct": 0.022542000184620027,
    "equilibrium_ok": true,
    "warnings": [],
-   "updated_at": "2026-12-22T13:27:35"
+   "updated_at": "2026-12-22T13:40:17"
+  },
+  "camstr_today_dry_mid": {
+   "slot": "camstr_today_dry_mid",
+   "key": "6152b9710946f8da",
+   "name": "camstr_today_dry_mid",
+   "where": "winder",
+   "peak_vm": 1131.424502744982,
+   "peak_at": [
+    -58.72509156171422,
+    56.46925445545297,
+    21.217207000000002
+   ],
+   "u": 2.459618484228222,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.023845248127371047,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T13:44:25"
+  },
+  "camstr_s7_dry_mid": {
+   "slot": "camstr_s7_dry_mid",
+   "key": "77f70aa74379728d",
+   "name": "camstr_s7_dry_mid",
+   "where": "winder",
+   "peak_vm": 611.3374917412804,
+   "peak_at": [
+    -76.68895632201064,
+    82.31416168502007,
+    23.47569271359841
+   ],
+   "u": 1.3289945472636528,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02464632421993927,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T13:47:09"
+  },
+  "camstrB_s7_shot_mid": {
+   "slot": "camstrB_s7_shot_mid",
+   "key": "40d593c9bbbed792",
+   "name": "camstrB_s7_shot_mid",
+   "where": "winder",
+   "peak_vm": 274.3296225643204,
+   "peak_at": [
+    -76.67824204665261,
+    82.3322623438965,
+    23.472280234255408
+   ],
+   "u": 0.5963687447050443,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.022624147301822942,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T14:02:45"
   }
  }
 }

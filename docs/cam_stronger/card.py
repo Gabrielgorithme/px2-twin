@@ -1,5 +1,6 @@
 """CAM-STRONGER: the one picture for Gabriel. Grey = his cam today, orange = the added metal (s7 minus today).
   python docs/cam_stronger/card.py "95 %" "82 %"     -> docs/cards/CAM-STRONGER.png
+Without numbers: the shape only.
 """
 import sys
 from pathlib import Path
@@ -62,12 +63,13 @@ ax.set_ylim(-36, 34)
 ax.set_aspect("equal")
 ax.axis("off")
 ax.set_title("Your cam: a little more metal where it works hardest", fontsize=24, loc="left", pad=12, color="#1f2328")
-old, neu = sys.argv[1], sys.argv[2]
-ax.text(23, 17, "Hottest spot, at each shot", fontsize=15, color="#444")
-ax.text(23, 8, old, fontsize=46, color="#5f6670", weight="bold")
-ax.text(23, 4.5, "of its limit, today", fontsize=15, color="#444")
-ax.text(23, -6, neu, fontsize=46, color="#c4620a", weight="bold")
-ax.text(23, -9.5, "with the orange metal", fontsize=15, color="#444")
+if len(sys.argv) > 2:
+    old, neu = sys.argv[1], sys.argv[2]
+    ax.text(23, 17, "Hottest spot, at each shot", fontsize=15, color="#444")
+    ax.text(23, 8, old, fontsize=46, color="#5f6670", weight="bold")
+    ax.text(23, 4.5, "of its limit, today", fontsize=15, color="#444")
+    ax.text(23, -6, neu, fontsize=46, color="#c4620a", weight="bold")
+    ax.text(23, -9.5, "with the orange metal", fontsize=15, color="#444")
 ax.text(23, -20, "Orange: about 0.5 mm thicker.\nSame outline, same tracks.", fontsize=14, color="#444", va="top")
 (REPO / "docs/cards").mkdir(exist_ok=True)
 fig.savefig(REPO / "docs/cards/CAM-STRONGER.png", bbox_inches="tight", facecolor="white")
