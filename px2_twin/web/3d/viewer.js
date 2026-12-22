@@ -934,7 +934,8 @@ function liveEffort(block) {
   S.effort.setLive(block);
   // TOY-2D: the 2D windows colour with this block too: they follow it at once (Play writes it at its 10 Hz read-out tick)
   const toy = window.PX2V.toy;
-  if (block && S.hooks.live.length && toy?.on && toy.live?.payload) runHooks("live", toy.live.payload);
+  // PLAY-FIRST-PULL-SMOOTH: not when this same frame still draws them (liveWindows below): they were drawn twice then
+  if (block && S.hooks.live.length && toy?.on && toy.live?.payload && !S._windowsDue) runHooks("live", toy.live.payload);
   if (!S.effortOn || !S.payload?.effort) return;
   const changed = S.effort.updateSample(S.cur?.frame ? S.cur.frameIndex : 0);
   markEffortTree(changed);
@@ -1607,8 +1608,16 @@ function applyLive(payload, opts = null) {
   shadowDirty();
   if (fast && opts.now) drawNow();
   else draw();
-  if (S.hooks.live.length) perf.time("toy.ws2d", () => runHooks("live", payload)); // TOY-2D: the 2D windows follow
+  S._windowsDue = payload;
+  if (!opts?.windowsLater) liveWindows(); // TOY-2D: the 2D windows follow
   return frame;
+}
+// PLAY-FIRST-PULL-SMOOTH: the 2D windows of the frame applyLive drew last, if not drawn yet. Play's frame calls it after
+// its read-out tick (the tick's effort colours are then in them already).
+function liveWindows() {
+  const payload = S._windowsDue;
+  S._windowsDue = null;
+  if (payload && S.hooks.live.length) perf.time("toy.ws2d", () => runHooks("live", payload));
 }
 // TOY-PERF: Play's lite switch drives the two mechanisms that exist: the FE display's detail level (fe_stress.js
 // setDetailLevel: "lite" while on, its own rule again when off) and the renderer's pixel ratio under PIXEL_RATIO_CAP
@@ -1709,8 +1718,8 @@ async function enterPlayOnce() {
   const wasPlaying = playback.playing; // TOY-POLISH: leaving Play puts the timeline back as it was, playing included
   if (wasPlaying) playback.pause();
   const { enterPlay: enter } = await loadToy();
-  const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
-    useLive: (p) => S.anim.useLive(p), endLive: () => { S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
+  const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, liveWindows, build: BUILD,
+    useLive: (p) => S.anim.useLive(p), endLive: () => { S._windowsDue = null; S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
     liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
     liveFe, feOn: () => !!(S.feStressOn && S.feStress?.hasFields()), feView: () => S.feStress, // TOY-FE
     progress: (text) => playMessage(text), afterLeave: () => wasPlaying && playback.play() });

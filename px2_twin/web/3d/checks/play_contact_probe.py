@@ -202,7 +202,10 @@ def busy_ms(prof: dict, ts0_s: float, now0_ms: float, frames: list) -> list[floa
     return out
 
 
-def run_case(c, base: str, case: dict) -> dict:
+NO_PROFILE = {"nodes": [], "samples": [], "timeDeltas": [], "startTime": 0}  # --no-profile
+
+
+def run_case(c, base: str, case: dict, profile: bool = True) -> dict:
     c.call("Page.enable")
     c.call("Runtime.enable")
     c.call("Performance.enable")
@@ -218,15 +221,16 @@ def run_case(c, base: str, case: dict) -> dict:
             c.call("Emulation.setCPUThrottlingRate", rate=case["throttle"])
         out = {"fe_on": c.js("!!PX2V.S.feStressOn")}
         for pull in case.get("pulls", ["first"]):
-            c.call("Profiler.enable")
-            c.call("Profiler.setSamplingInterval", interval=1000)
-            c.call("Profiler.start")
+            if profile:
+                c.call("Profiler.enable")
+                c.call("Profiler.setSamplingInterval", interval=1000)
+                c.call("Profiler.start")
             trace_start(c)
             now0 = c.js("performance.now()")
             ts0 = next(m["value"] for m in c.call("Performance.getMetrics")["metrics"] if m["name"] == "Timestamp")
             r = c.js(RUN_JS.replace("%OPT%", json.dumps({"seconds": case.get("seconds", 12), "pull_s": case.get("pull_s", 1.2)})))
             cpu, load = cpu_ms(trace_stop(c), r["frames"])
-            prof = c.call("Profiler.stop")["profile"]
+            prof = c.call("Profiler.stop")["profile"] if profile else NO_PROFILE
             fr = sorted(r["frames"], key=lambda f: -f[1])
             d = [f[1] for f in r["frames"]]
             tc = next((t for k, t in r["ev"] if k == "contact"), None)
@@ -239,6 +243,7 @@ def run_case(c, base: str, case: dict) -> dict:
                          "work_over_50": [[round(f[0] - r["t0"]), round(f[1], 1), round(b, 1), longest_functions(prof, ts0, now0, f[0], f[0] + f[1], 22), round(p, 1)]
                                           for f, b, p in sorted(zip(r["frames"], busy, cpu), key=lambda x: -x[2])[:12] if max(b, p) > 40],
                          "cpu_longest_ms": round(max(cpu), 1), "cpu_median_ms": round(sorted(cpu)[len(cpu) // 2], 1), "cpu_over_50": sum(p > 50 for p in cpu),
+                         "cpu_top": [[round(f[0] - r["t0"]), round(f[1], 1), round(p, 1), round(q, 1)] for f, p, q in sorted(zip(r["frames"], cpu, load), key=lambda x: -x[1])[:12]],
                          "load_longest_ms": round(max(load), 1), "load_over_10": sum(p > 10 for p in load),
                          "own_longest_ms": round(max(p - q for p, q in zip(cpu, load)), 1), "own_over_50": sum(p - q > 50 for p, q in zip(cpu, load)),
                          "over_100": [[round(a - r["t0"]), round(b, 1), longest_functions(prof, ts0, now0, a, a + b)] for a, b in fr[:5] if b > 100],
@@ -270,6 +275,7 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--case", nargs="*", default=None)
     ap.add_argument("--repeat", type=int, default=1, help="fresh pages per case")
+    ap.add_argument("--no-profile", action="store_true", help="only the trace: the profiler's own work is in the page's processor time")
     a = ap.parse_args()
     exe = next(b for b in BROWSERS if Path(b).exists())
     with socket.socket() as s:
@@ -290,7 +296,7 @@ def main() -> int:
             hb = Headless(exe, 1600, 1000, gpu_flags("--no-proxy-server"), QUIET_FLAGS, tag="px2contact_")  # a fresh browser: cold caches
             try:
                 t0 = time.time()
-                res[name] = run_case(hb.page(), base, CASES[name.split("#")[0]])
+                res[name] = run_case(hb.page(), base, CASES[name.split("#")[0]], not a.no_profile)
             except Exception as exc:  # noqa: BLE001  (one case's failure does not lose the table)
                 res[name] = {"error": repr(exc)[:600]}
             finally:

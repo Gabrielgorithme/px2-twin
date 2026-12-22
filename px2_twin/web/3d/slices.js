@@ -5,6 +5,8 @@
 // bit (runSteps). A hidden page has no frames to keep smooth: there a job runs through. No DOM beyond the clock.
 export const SLICE_MS = 4;
 export const ALONE = "alone";
+export const FULL_MS = 28; // a page frame that worked longer than this gets no slice, HOLD frames in a row at most
+export const HOLD = 2;
 
 export const runSteps = (steps) => {
   let r;
@@ -17,6 +19,8 @@ export class SliceQueue {
     this.sliceMs = sliceMs;
     this.jobs = []; // sorted by rank, first come first served within one
     this.booked = false;
+    this.frameMs = 0; // the page's own work in the frame just drawn (pageFrame)
+    this.held = 0;
     this.stats = { slices: 0, longest_ms: 0 }; // for the tests: the clock time of the longest slice
   }
 
@@ -28,6 +32,11 @@ export class SliceQueue {
       this.jobs.splice(k, 0, { steps, rank, ok, fail });
       this._book();
     });
+  }
+
+  // Play's loop says what its frame took: a slice on top of a full one would make that frame the stutter
+  pageFrame(ms) {
+    this.frameMs = ms;
   }
 
   // the caller's next step in a slice of its own: `await slices.turn()`
@@ -43,7 +52,10 @@ export class SliceQueue {
       clearTimeout(timer);
       if (raf) cancelAnimationFrame(raf);
       this.booked = false;
-      this._slice();
+      const full = this.frameMs > FULL_MS && this.held < HOLD;
+      this.frameMs = 0;
+      this.held = full ? this.held + 1 : 0;
+      if (!full) this._slice();
       this._book();
     };
     // after the frame's own work; a page that draws no frames (covered, hidden) goes on by the timer

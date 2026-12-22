@@ -60,6 +60,7 @@ import { wireKeys, Hint, Haptic, hapticWanted, store, HAPTIC_KEY, STARTS, SESSIO
 import { ASSUME, ASSUME_KEYS, activeAssumptions, cardModels, cardHtml } from "./accuracy.js";
 import { auditState } from "../cycle.js";
 import { fmtU } from "../effort.js";
+import { slices } from "../slices.js";
 import { LoadVector, LivePeaks, latchWindow, BOW_LOADS, putBowRow, playState, rowsOn, evaluate, liveBlock, shotPointLoads, MARK_FLIGHT, MARK_HELD, MARK_STATIC_FRICTION } from "./loads.js";
 
 export const LEVER_H_S = 50e-6; // the lever's fixed substep (TOY_PLAN section 5; the lever pack's constants.h_s)
@@ -765,9 +766,28 @@ export async function enterPlay(api) {
     const hr = api.host.getBoundingClientRect();
     return [r.x1 - hr.left, (r.y0 + r.y1) / 2 - hr.top];
   };
+  // PLAY-FIRST-PULL-SMOOTH: a frame of the running loop that has already worked FRAME_ROOM_MS leaves the read-out tick (at
+  // most TICK_HOLD frames) and the 2D windows (one frame) to the next one. The same writes and drawings, a frame later; a
+  // frame driven from outside (tests, renderNow) does everything at once.
+  const FRAME_ROOM_MS = 28, TICK_HOLD = 3;
+  let frameT0 = null, tickHeld = 0, windowsHeld = false; // frameT0: the start of the running loop's frame, else null
+  const frameFull = () => frameT0 !== null && performance.now() - frameT0 > FRAME_ROOM_MS;
+  function windows() {
+    if (!windowsHeld && frameFull()) {
+      windowsHeld = true;
+      return;
+    }
+    windowsHeld = false;
+    api.liveWindows?.();
+  }
   function hudTick(now, force) {
     if (!force && now - lastTick < 100) return false;
     if (!force && !pending.size && !hud) return false;
+    if (!force && frameFull() && (windowsHeld || tickHeld < TICK_HOLD)) {
+      tickHeld++;
+      return false;
+    }
+    tickHeld = 0;
     lastTick = now;
     ticks++;
     if (hud) {
@@ -899,12 +919,13 @@ export async function enterPlay(api) {
     syncLoad();
     // TOY-PERF: the fast path (only what moved is placed, the bow only when it changed) and, in the frame loop, the
     // render in this same frame; a forced redraw after something else changed the scene takes the full update
-    api.applyLive(live.payload, fullNext ? null : { fast: true, now: inFrame && !queueDraw });
+    api.applyLive(live.payload, fullNext ? null : { fast: true, now: inFrame && !queueDraw, windowsLater: true });
     fullNext = false;
     // Gabriel 12-20 showcase: after the break the latch part keeps its cocked record (the sample is left as it wrote
     // it), so the chip followed that and still read "cocked"; once fired it says so
     hud = { theta, held: p.held, holder, latch: off() ? "fired (uncocked)" : lt.cocked ? "cocked" : lt.latch, marks: view.marks };
     prof.time("toy.hud", () => hudTick(now, force));
+    windows();
   }
 
   // TOY-TRIG: the trigger into the live sample (poses, finger force) and its read-out. Untouched at rest with nothing
@@ -1339,6 +1360,7 @@ export async function enterPlay(api) {
     showEvents();
     render(r.alpha, false, now, true, tr.alpha);
     if (!lastDrew) prof.time("toy.hud", () => hudTick(now, false)); // chips waiting for the tick while nothing moves
+    if (!lastDrew && windowsHeld) windows(); // left by the frame before
     // The frame the lever's loop falls asleep (e.g. it just hit the stop): chips still waiting (the stop chip that
     // showEvents queued) are written now, in one forced tick, not left for a 10 Hz tick that a stopped loop may
     // never reach. The write stays inside hudTick (TOY-PERF: no DOM writes outside the tick).
@@ -1384,7 +1406,13 @@ export async function enterPlay(api) {
     const dt = lastT === null ? 0 : (now - lastT) / 1000;
     if (lastT !== null) autoLite(now - lastT, now);
     lastT = now;
-    doFrame(dt, now);
+    frameT0 = performance.now();
+    try {
+      doFrame(dt, now);
+    } finally {
+      slices.pageFrame(performance.now() - frameT0);
+      frameT0 = null;
+    }
   }
   const onHidden = () => (lastT = null); // a tab in the background draws nothing: that time is not the shot's
   document.addEventListener("visibilitychange", onHidden);
@@ -1971,6 +1999,7 @@ export async function enterPlay(api) {
     pause(on = true) {
       paused = on;
       lastT = null;
+      if (windowsHeld) windows();
     },
     queueDraw(on = true) {
       queueDraw = !!on;

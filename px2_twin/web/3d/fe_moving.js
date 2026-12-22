@@ -146,13 +146,34 @@ export function* buildMovingSteps({ meta, coarse, fine, row, invAllow, bytes }) 
   return { meta, tex, invAllow, bytes, uploaded: false, attrRow: new THREE.BufferAttribute(row, 1), lines };
 }
 
-// PLAY-FIRST-PULL-SMOOTH: the record's two textures to the graphics card, one per frame (both in one paint took 21 to
-// 26 ms on top of it, measured 12-22). Each goes whole: sent in bands, the browser first fills the empty texture with
-// zeros, one task of 150 ms on the graphics process, and the page's next frame waits for it (measured).
-export function* uploadMovingSteps(renderer, mv) {
-  for (const { tex } of [mv.tex.coarse, mv.tex.fine]) {
-    yield ALONE;
-    renderer.initTexture(tex);
+// PLAY-FIRST-PULL-SMOOTH: a texture to the graphics card, MV_UP_ROWS rows (4 MB) per frame: the same bytes as
+// renderer.initTexture, which sends 45 to 78 MB in one go (30 to 46 ms of the page's work; a band under 2, measured
+// 12-22, read back bit for bit). The texture is made empty first. Straight to WebGL: renderer.copyTextureToTexture reads
+// the card's state back, 40 to 300 ms of waiting per call (measured).
+export const MV_UP_ROWS = 256;
+export function* uploadTextureSteps(renderer, tex) {
+  const gl = renderer.getContext(), { width: W, height: H, data } = tex.image;
+  yield ALONE;
+  tex.source.dataReady = false;
+  try { renderer.initTexture(tex); } finally { tex.source.dataReady = true; }
+  let y = 0;
+  try {
+    for (; y < H; y += MV_UP_ROWS) {
+      yield ALONE;
+      renderer.state.activeTexture(gl.TEXTURE0);
+      renderer.state.bindTexture(gl.TEXTURE_2D, renderer.properties.get(tex).__webglTexture);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, tex.unpackAlignment);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, W, Math.min(H - y, MV_UP_ROWS), gl.RGBA, gl.HALF_FLOAT, data, 4 * W * y);
+      renderer.state.unbindTexture();
+    }
+  } finally {
+    if (y < H) tex.needsUpdate = true; // broken off: three sends it whole at its first use
   }
+}
+export function* uploadMovingSteps(renderer, mv) {
+  yield* uploadTextureSteps(renderer, mv.tex.coarse.tex);
+  yield* uploadTextureSteps(renderer, mv.tex.fine.tex);
   mv.uploaded = true;
 }
