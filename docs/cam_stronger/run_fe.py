@@ -4,9 +4,10 @@ Model: CAM-FLOOR's (docs/cam_floor/run_fe.py: FE-CAM's full wrapped string + cab
 linear, C3D10, CalculiX on Winder). Loads (simulated):
   shot: Tp 652.0 / Ts 1404.0 N, the 154 gr basis of FE-1212 and CAM-FLOOR (= BOLT-190's Ts; x 0.9606 = today's 190 gr shot);
   dry:  DRYFIRE-EA-LOAD's true peak on today's build, Tp 1470 / Ts 3005 N (EA 222.5, E 37), dry_fire_EA300_b directions.
-Mesh: screen = h 0.2 mm in every hot zone (ZONES). mid = the same + balls r 0.45 / h 0.06 on each spot's screen peak and
-on the peaks earlier studies found (KNOWN, the R0.5 roots a 0.2 mm mesh reads low). fine = the same + balls r 0.25 /
-h 0.03 on each spot's mid peak. Spots are the hottest node in each zone, wherever the shape puts it, plus the part maximum.
+Mesh: screen = h 0.2 mm in every hot zone (ZONES). mid = the same + balls r 0.45 / h 0.06 on the screen's 8 highest local
+maxima and on the peaks earlier studies found (KNOWN, the R0.5 roots a 0.2 mm mesh reads low). fine = zones at h 0.3 + balls
+r 0.25 / h 0.03 on every mid-mesh local maximum over 0.72 x the part's. Dry fire: the fine recipe with
+h 0.06 (mid) and h 0.03 (fine) in the balls, at the shot's places. Spots are the hottest node in each zone, wherever the shape puts it, plus the part maximum.
 
   python docs/cam_stronger/run_fe.py screen|mid|fine shot|dry today,s1,s2
 """
@@ -53,7 +54,8 @@ ZONES = {
 # converged peaks of the earlier studies on today's cam: post root and hub blend (FE-1212 trial 18), H1 root (CAM-H1-OVAL),
 # R4.5 edge, floor round, ledge fill, floor end (CAM-FLOOR)
 KNOWN = [[11.382, 4.357, 0.117], [-2.159, 12.045, -0.056], [-6.222, 13.181, -0.018], [-1.137, 14.847, 0.6],
-         [-1.671, 14.753, 0.606], [-1.742, 15.636, -0.018], [-1.536, 16.161, 0.669]]
+         [-1.671, 14.753, 0.606], [-1.742, 15.636, -0.018], [-1.536, 16.161, 0.669],
+         [5.827, -9.915, 0.0]]          # the 0.1 mm thin edge at the pocket's lower end, found here on s5
 
 
 def load_case(tag: str) -> dict:
@@ -82,6 +84,7 @@ def masks(X: np.ndarray) -> dict[str, np.ndarray]:
         "post_root": (dp > 3.9) & (dp < 6.2) & (z > 0.05) & (z < 0.62),
         "post_groove": (dp < 4.1) & (z >= 0.62),
         "pad_ends": (z > -0.65) & (z < 0.02) & (((x < -15) & (y > 9) & (y < 24)) | ((y < 6.5) & (x < -8.5) & (y > 3))),
+        "low_edge": (x > 4.5) & (x < 8.5) & (y > -12) & (y < -7) & (z > -0.75) & (z < 0.65),   # pocket's lower end
         "part_max": np.ones(len(x), bool),
     }
 
@@ -105,11 +108,20 @@ def make(name: str, shape: str, lc: dict, h: float, balls: list[dict]):
                 first_inc=0.25, mesh_threads=1), tf
 
 
+def strip(X: np.ndarray) -> np.ndarray:
+    """The 0.02 mm flat between the two R1.49 floor rounds of the 3.0 mm grooves (z +-2.1). Outside the refined places its
+    tets are 0.02 x 1 mm slivers whose nodes read noise (511 MPa beside 120 and 213, 0.01 mm away; CAM-H1-OVAL converged
+    147 on that floor). Left out of every maximum."""
+    return np.abs(np.abs(X[:, 2]) - 2.1) < 0.0125
+
+
 def spots(r) -> dict:
     f = r.fields()
     X = B_to_part(f["nodes"])
     out = {}
+    bad = strip(X)
     for k, m in masks(X).items():
+        m = m & ~bad
         i = np.nonzero(m)[0]
         if not len(i):
             continue
@@ -129,25 +141,47 @@ def _balls(P, r, h):
     return [dict(at=part_to_B(p).tolist(), r=r, h=h) for p in out]
 
 
+def peaks(r, n=16, d=1.0) -> list:
+    """The part's n highest local maxima, at least d mm apart: nothing outside the named zones is missed."""
+    f = r.fields()
+    X, vm, out = B_to_part(f["nodes"]), np.where(strip(B_to_part(f["nodes"])), 0.0, f["vm"]), []
+    for _ in range(n):
+        j = int(vm.argmax())
+        out.append(dict(vm_MPa=round(float(vm[j]), 1), at_part=[round(float(v), 3) for v in X[j]]))
+        vm[np.linalg.norm(X - X[j], axis=1) < d] = 0
+    return out
+
+
 def solve(level: str, tag: str, shape: str, res: dict) -> None:
     lc = load_case(tag)
     balls = []
-    if level != "screen":
-        src = res[f"{shape}_shot_screen"]["spots"]                       # peak places from the shot screen, both loads
-        P = [v["at_part"] for k, v in src.items() if v["vm_MPa"] > 0.45 * src["window_edge"]["vm_MPa"]] + KNOWN
+    lean = level == "fine" or tag == "dry"                               # zones at h 0.3, balls at the shot peaks only
+    if level == "mid" and not lean:                                      # places from the shot screen, both loads
+        P = [v["at_part"] for v in res[f"{shape}_shot_screen"]["peaks"][:8]] + KNOWN
         balls = _balls(P, 0.45, 0.06)
-    if level == "fine":
-        src = res[f"{shape}_{tag}_mid"]["spots"]
-        balls += _balls([v["at_part"] for k, v in src.items() if v["vm_MPa"] > 0.45 * src["part_max"]["vm_MPa"]], 0.25, 0.03)
-    c, tf = make(f"camstr_{shape}_{tag}_{'scr' if level == 'screen' else level}", shape, lc, 0.2, balls)
+    if lean:                                                             # places from the shot mid mesh, both loads
+        mid = res[f"{shape}_shot_mid"]["peaks"]
+        fine = _balls([v["at_part"] for v in mid if v["vm_MPa"] > 0.72 * mid[0]["vm_MPa"]], 0.25, 0.03 if level == "fine" else 0.06)
+        balls = fine                                                     # zones at h 0.3: 429 000 nodes (h 0.2 plus the
+                                                                         # mid balls) swapped Winder for 18 min
     t0 = time.time()
-    r = fe.checkpoint_solve(CKPT, c["name"], c, where="winder", timeout_s=7200, quiet=True)
+    for f in (1.0, 0.9, 1.1, 0.8):               # gmsh can leave a flat tet at a CAD sliver: same h, other ball radii
+        c, tf = make(f"camstr_{shape}_{tag}_{'scr' if level == 'screen' else level}" + ("" if f == 1 else f"_r{int(100 * f)}"),
+                     shape, lc, 0.3 if lean else 0.2, [dict(b, r=round(b["r"] * f, 4)) for b in balls])
+        try:
+            r = fe.checkpoint_solve(CKPT, c["name"], c, where="winder", timeout_s=7200, quiet=True)
+            break
+        except fe.FEError as e:
+            if "flat element" not in str(e) or f == 0.8:
+                raise
+            print(f"[{c['name']}] {e}", flush=True)
     sp = spots(r)
     eq = C.check_equilibrium(r, tf, lc, c["loads"], fix_mode="frictionless_pin")
     k = K190 / FAT if tag == "shot" else 1 / SY
     for v in sp.values():
         v["u"] = round(v["vm_MPa"] * k, 3)
-    res[f"{shape}_{tag}_{level}"] = dict(key=r["key"], n_nodes=r["n_nodes"], mem_GB=r.get("mem_GB"), spots=sp, equilibrium=eq, label="simulated")
+    res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}      # another chain may have written
+    res[f"{shape}_{tag}_{level}"] = dict(key=r["key"], ball_r_factor=f, peaks=peaks(r), n_nodes=r["n_nodes"], mem_GB=r.get("mem_GB"), spots=sp, equilibrium=eq, label="simulated")
     OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     print(time.strftime("%H:%M:%S"), f"[{shape} {tag} {level}] n {r['n_nodes']} {time.time() - t0:.0f}s "
           + ", ".join(f"{a} {v['vm_MPa']}/{v['u']} {v['at_part']}" for a, v in sp.items()), flush=True)

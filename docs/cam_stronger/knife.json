@@ -29,7 +29,22 @@
   ],
   "length_sharp_inside_over_225_mm": 0.0
  },
- "s5_pad": {
+ "today_low_end": {
+  "smallest_material_angle_deg": 88.0,
+  "at": [
+   6.099,
+   -9.362,
+   0.1
+  ],
+  "sharpest_inside_corner_deg": 186.3,
+  "at_inside": [
+   4.745,
+   -6.477,
+   0.457
+  ],
+  "length_sharp_inside_over_225_mm": 0.0
+ },
+ "s7_pad": {
   "smallest_material_angle_deg": 87.3,
   "at": [
    -12.825,
@@ -42,9 +57,9 @@
    5.57,
    -0.578
   ],
-  "length_sharp_inside_over_225_mm": 8.45
+  "length_sharp_inside_over_225_mm": 8.88
  },
- "s5_post": {
+ "s7_post": {
   "smallest_material_angle_deg": 87.1,
   "at": [
    11.154,
@@ -58,5 +73,20 @@
    0.103
   ],
   "length_sharp_inside_over_225_mm": 0.0
+ },
+ "s7_low_end": {
+  "smallest_material_angle_deg": 74.0,
+  "at": [
+   9.287,
+   -5.894,
+   0.536
+  ],
+  "sharpest_inside_corner_deg": 282.6,
+  "at_inside": [
+   4.923,
+   -5.98,
+   0.587
+  ],
+  "length_sharp_inside_over_225_mm": 1.43
  }
 }

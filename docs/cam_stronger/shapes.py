@@ -28,14 +28,19 @@ SHAPES: dict[str, dict] = {
     "s2": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0), post="blend"),
     "s3": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0), post="flat", y_flat=-12.5),
     "s5": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0), post="blend"),
+    # s5 + the lower end of the string floor filled to z 0.6 (y <= -6, clear of the string's leg): the 0.1 mm thin edge there
+    "s6": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0), post="blend", low=dict(y_end=-6.0, r_end=3.0)),
+    # s6 with the pad running out over R3 toward the string post (full height up to x 0.4), so that it does not end in a
+    # sharp inside corner against the plate's deep part at (1.6, 11.3): 490 MPa there on s5's fine mesh
+    "s7": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.4), post="blend", low=dict(y_end=-6.0, r_end=3.0)),
     "s4": dict(pad=dict(z=-0.5, x_end=-15.5, y_end=5.6, r_end=3.0), post="flat", y_flat=-12.5),
 }
 
 
 def step_of(tag: str) -> str:
-    """The trial's file; s5 is a .brep (gmsh's STEP writer crashes on that union; same solid, OpenCASCADE's own format).
+    """The trial's file; s5 to s7 are .brep (gmsh's STEP writer crashes on those unions; same solid, OpenCASCADE's own format).
     tools/fe hashes the path, not the content: a changed shape needs a new tag."""
-    ext = "brep" if tag == "s5" else "step"
+    ext = "brep" if tag in ("s5", "s6", "s7") else "step"
     return BASE if tag == "today" else f"docs/fe/inputs/LeftCam_STRONGER_{tag}.{ext}"
 
 
@@ -74,12 +79,33 @@ def _pad(occ, cam, p):
         p_ = [pt(c - run, 0, o), pt(c, z, o), pt(far, z, o), pt(far, top + 1, o), pt(c - run, top + 1, o)]
         s_ = [(0, 1, pt(c - run, -r, o)), (1, 2, None), (2, 3, None), (3, 4, None), (4, 0, None)]
         return _profile(occ, dict(p=p_, s=s_), (0, 60, 0) if along == "y" else (60, 0, 0))
-    a = prof(x0, 20.0, "y")
+    if p.get("x_right") is None:
+        a = prof(x0, 20.0, "y")
+    else:                                    # third run-out, toward +x
+        xr = p["x_right"]
+        q = lambda x, zz: (x, -10.0, zz)  # noqa: E731
+        a = _profile(occ, dict(p=[q(x0 - run, 0), q(x0, z), q(xr, z), q(xr + run, 0), q(xr + run, top + 1), q(x0 - run, top + 1)],
+                               s=[(0, 1, q(x0 - run, -r)), (1, 2, None), (2, 3, q(xr + run, -r)), (3, 4, None), (4, 5, None), (5, 0, None)]),
+                     (0, 60, 0))
     b = prof(y0, 40.0, "x")
     if len(prism) > 1:
         prism = occ.fuse(prism[:1], prism[1:])[0]
     out, _ = occ.intersect(prism, a)
     out, _ = occ.intersect(out, b)
+    return [d for d in out if d[0] == 3]
+
+
+def _low(occ, cam, p):
+    """String floor z 0.1 -> 0.6 for y <= y_end, running out over an R3 arc toward the post."""
+    r, h, y1 = p["r_end"], 0.5, p["y_end"]
+    run = math.sqrt(2 * r * h - h * h)
+    sec = _section(occ, cam, 0.05, 3.0, -12.5, 12.0, y1 + run)
+    pr = [d for d in occ.extrude(sec, 0, 0, 0.55) if d[0] == 3]
+    def q(y, z):
+        return (0.0, y, z)
+    a = _profile(occ, dict(p=[q(y1 + run, 0.1), q(y1, 0.6), q(-14, 0.6), q(-14, 0.0), q(y1 + run, 0.0)],
+                           s=[(0, 1, q(y1 + run, 0.1 + r)), (1, 2, None), (2, 3, None), (3, 4, None), (4, 0, None)]), (14, 0, 0))
+    out, _ = occ.intersect(pr, a)
     return [d for d in out if d[0] == 3]
 
 
@@ -127,6 +153,8 @@ def build(tag: str, out: str | None = None, base: str | None = None, parts: str 
             adds += _pad(occ, cam, s["pad"])
         if s.get("post") and "post" in parts:
             adds += _post(occ, cam, s["post"], s.get("y_flat", -11.5))
+        if s.get("low") and "post" in parts:
+            adds += _low(occ, cam, s["low"])
         av = [round(occ.getMass(*a), 3) for a in adds]
         res, _ = occ.fuse([cam], adds)
         vols = [d for d in res if d[0] == 3]

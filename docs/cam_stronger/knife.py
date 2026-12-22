@@ -1,4 +1,4 @@
-"""CAM-STRONGER: knife edges on the new metal of s5. Material angle at every sharp convex edge of a fine surface mesh, in
+"""CAM-STRONGER: knife edges on the new metal of s7. Material angle at every sharp convex edge of a fine surface mesh, in
 the pad's box and the post blend's box (edge_wedges.py's ring test fails on the .brep). Under 30 deg = knife edge.
   python docs/cam_stronger/knife.py
 """
@@ -15,7 +15,7 @@ sys.path.insert(0, str(REPO))
 from docs.cam_stronger.shapes import step_of  # noqa: E402
 
 out = {}
-for tag in ("today", "s5"):
+for tag in ("today", "s7"):
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     gmsh.model.occ.importShapes(str(REPO / step_of(tag)))
@@ -30,7 +30,7 @@ for tag in ("today", "s5"):
     mid = m.vertices[m.face_adjacency_edges].mean(1)
     L = np.linalg.norm(np.diff(m.vertices[m.face_adjacency_edges], axis=1)[:, 0], axis=1)
     ok = m.area_faces[m.face_adjacency].min(1) > 1e-5
-    for name, b in (("pad", (-18, 6, 3, 25, -0.75, 0.05)), ("post", (6.5, 13, 3, 13.5, 0.05, 0.65))):
+    for name, b in (("pad", (-18, 6, 3, 25, -0.75, 0.05)), ("post", (6.5, 13, 3, 13.5, 0.05, 0.65)), ("low_end", (4.5, 11, -12.5, -3.5, 0.05, 0.65))):
         w = ok & (mid[:, 0] > b[0]) & (mid[:, 0] < b[1]) & (mid[:, 1] > b[2]) & (mid[:, 1] < b[3]) & (mid[:, 2] > b[4]) & (mid[:, 2] < b[5])
         mat = 180 - ang[w & conv]
         i = int(np.argmin(mat))

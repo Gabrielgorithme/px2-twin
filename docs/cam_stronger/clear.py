@@ -1,14 +1,15 @@
 """CAM-STRONGER: string and cable against the added metal of a shape, every sample of the twin's draw, latch, shot and dry fire.
 
 New surface = the added faces: the pad's face (z -0.6, outside the hub's r 11.05 and the H1 boss's r 8.05) with its two
-end arcs, and the string floor (z 0.6 between the hub, the string post and the outline; today that floor is at z 0.1). Cords: the twin's own
+end arcs; on the string side the blend at the string post's foot and the fill at the pocket's lower end (or, on s3, the
+whole floor at z 0.6). Cords: the twin's own
 polylines (scratch/clr/tl_shot.json, tl_dry.json: docs/fe/fe1212/clearance/timeline.py), centre line minus the cord
 radius (served string 2.845 / 2, cable 2.522 / 2 mm, upper band). For each cord the same distance to today's cam (whole
 surface) is given, since both cords lie on the groove walls by design: the pad and the floor are flush with those walls.
 Also: the lateral gap of the string to metal standing above the track floor (z > 0.605) round the raised floor, FE-1212's
 1.0 mm guideline, for both shapes.
 
-  python docs/cam_stronger/clear.py s3 [timeline folder]
+  python docs/cam_stronger/clear.py s7 [timeline folder]
 """
 import json
 import sys
@@ -53,10 +54,10 @@ def main():
     pad = SHAPES[shape]["pad"]
     x, y, z = N.T
     r, d1, dp = np.hypot(x, y), np.hypot(x - H1[0], y - H1[1]), np.hypot(x - POST[0], y - POST[1])
-    out = (r > 11.05) & (d1 > 8.05) & (y > pad["y_end"] - 1.9) & (y < 24) & (x > pad["x_end"] - 1.9) & (x < 2.4) & (z < -0.005)
-    flat = (np.abs(z - 0.6) < 1e-3) & (x > 0.0) & (r > 7.65) & (dp > 4.05) & (y > -11.0) & (y < 13)
-    # leave out the track floor beside the straight run below the hub (x < 5.8 there): it is at z 0.6 today
-    flat &= ~((y < -4) & (x < 5.9))
+    out = (r > 11.05) & (d1 > 8.05) & (y > pad["y_end"] - 1.9) & (y < 24) & (x > pad["x_end"] - 1.9) & (x < 1.95) & (z < -0.005) & (z > -0.605)
+    far = cKDTree(T).query(N)[0] > 0.1                                       # not on today's surface (points 0.12 mm apart)
+    string = far & (z > 0.105) & (z < 0.605) & (x > 0.0) & (r > 7.65) & (dp > 4.02) & (y > -12.0) & (y < 13)
+    flat = string
     new = N[out | flat]
     sets = {"new metal, cable side": new[new[:, 2] < 0.02], "new metal, string side": new[new[:, 2] > 0.05],
             "today, cable side z -0.75..0": T[box(T) & (T[:, 2] < 0.02)], "today, string side z 0..0.6": T[box(T) & (T[:, 2] > 0.05) & (T[:, 2] < 0.605)]}

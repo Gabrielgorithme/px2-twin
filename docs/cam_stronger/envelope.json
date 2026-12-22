@@ -17,7 +17,7 @@
    {
     "part": "A. Strings-1/LoadPrimaryString_ext-1",
     "r_min_mm": 11.76,
-    "r_max_mm": 202.66
+    "r_max_mm": 202.6
    }
   ]
  },
@@ -30,13 +30,13 @@
    },
    {
     "part": "A. Strings-1/PreloadCableP_ext-1",
-    "r_min_mm": 11.1,
-    "r_max_mm": 34.68
+    "r_min_mm": 11.18,
+    "r_max_mm": 34.75
    },
    {
     "part": "A. Strings-1/PreloadPrimaryString_ext-1",
-    "r_min_mm": 12.47,
-    "r_max_mm": 37.4
+    "r_min_mm": 12.23,
+    "r_max_mm": 37.48
    }
   ],
   "string floor z -0.1..0.8": [
@@ -47,13 +47,13 @@
    },
    {
     "part": "A. Strings-1/PreloadPrimaryString_ext-1",
-    "r_min_mm": 9.21,
-    "r_max_mm": 34.36
+    "r_min_mm": 9.22,
+    "r_max_mm": 34.62
    },
    {
     "part": "A. Strings-1/PreloadCableP_ext-1",
     "r_min_mm": 10.93,
-    "r_max_mm": 32.22
+    "r_max_mm": 32.23
    }
   ]
  }
