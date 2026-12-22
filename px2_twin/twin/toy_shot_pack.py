@@ -781,8 +781,8 @@ def build_pack(raw: dict[str, Any], k: int | None = None, use_load_rates: bool =
                             "us on p2_sized, TWIN-RING); this run uses the twin's own setting, dt_us above; do not "
                             "read the settle time as sharp") if not dry else (
                 "the settle time follows from the assumed string damping (zeta 0.05, the run's only loss): the real bow "
-                "settles sooner; at this string stiffness halving the step moves the run's end by less than one sample "
-                "at p2_sized (DRYFIRE-RING)"),
+                "settles sooner; halving the step moves the run's end by 0.2 ms or less at EA 75-300 kN and 6 ms at 1200 kN "
+                "on p2_sized (DRYFIRE-RING)"),
             "seam": {"t_ms": ring["summary"]["audited_end_ms"], "vs_bal03": ring["summary"]["seam_vs_bal03"],
                      "what": ("records up to BAL-03's end are BAL-03's own run; after it, ringdown.py's run of the same "
                               "equations on its wider stretch table (seam measured by ringdown.py: max differences "
