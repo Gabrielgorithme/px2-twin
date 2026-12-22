@@ -19,7 +19,7 @@
 // TOY-SHOT: past the break the shot fires: Play's clock indexes the shot sim's own baked run for the loaded bolt (toy
 // pack part=shot, replay.js = toy_shot_pack.replay ported; shot_play.js the controller, shot_live.js the sample), in slow
 // motion to the end of the ring-down, then a marked display blend to rest; the state becomes `rest, uncocked` and the
-// lever can cock again. No bolt: the dry fire's run, then a display-only settle marked "not modelled". Lever above
+// lever can cock again. No bolt: the dry fire's run to its settle test, then the same marked display blend. Lever above
 // CLEAR_DEG at the break: no model, nothing fired, the page says so (PLAY-SHOT-START; also when the pack is not there).
 // "Load bolt" follows the timeline's rule (toy pack part=bolt_rail).
 // TOY-LOADS: with the effort colours on, every drawn frame builds the load vector the models give in the state you hold
@@ -146,9 +146,8 @@ const NOTE_SEAM = (s) => `The release seam, as on the timeline (TWIN-SMOOTH): tw
   other inside the shot sim's own slack interval (release to the string's first tension, ${s ? s.slack_ms.toFixed(3) : "–"} ms), where
   the string carries no load. Display only: every number shown is the replay's.`;
 const NOTE_END = (dry, P) => dry
-  ? `Dry fire: the baked run ends at ${(P.tEnd_s * 1e3).toFixed(2)} ms, where the model stops being valid
-  (${P.pack.headline.ring_summary?.stop_reason_text || "its stop rule"}). <b>The bow's motion after that point is not modelled</b>:
-  ${String(P.pack.manifest.not_modelled_after_end).replace(/\s*Play holds the last state and marks it\.?/, "")} What you see after it is a display-only blend to the rest state, not a result.`
+  ? `Dry fire: the run ends at ${(P.tEnd_s * 1e3).toFixed(1)} ms (${P.pack.headline.ring_summary?.stop_reason_text || "its stop rule"}).
+  Simulated on assumed inputs. ${P.pack.manifest.not_modelled_after_end}`
   : `The ring-down's run ends at ${(P.tEnd_s * 1e3).toFixed(1)} ms (${P.pack.headline.ring_summary?.stop_reason_text || "its stop rule"}). From
   there to the rest state the drawing is a display blend (not a sim), like the timeline's loop back. ${P.pack.manifest.settle_note}.`;
 const NOTE_EFF = (P) => `Efficiency per shot: the shot sim's own number. BAL-03 is lumped, an <b>upper estimate</b>
@@ -965,7 +964,7 @@ export async function enterPlay(api) {
         V.put("Tp_N", r.Tp_N, `${src}: Tp`).put("Ts_N", r.Ts_N, `${src}: Ts`);
         V.put("axle_N", r.pin_N, `${src}: the cam on its axle pin (pin_N)`).put("clamp_N", r.clamp_N, `${src}: the tip on the limb (clamp_N)`);
         V.put("limb_strain_pct", b.limb_strain_pct, `${src}: bow table on beta`, { basis: b.past_brace_held ? "held" : "derived" });
-      } else regime = "dry fire's end: no model";
+      } else regime = "dry fire's end: display blend to rest";
     } else if (holder === "brace") {
       regime = "string at brace";
       V.fromSample(base, BOW_LOADS);

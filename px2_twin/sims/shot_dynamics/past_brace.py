@@ -242,9 +242,11 @@ def solve_past_brace(setup: Any, design: Any, cad: Any, polys: tuple, dl_mm: lis
 
 def past_wrap_table(fam: Any, beta: np.ndarray, cam_polyline: tuple, poses: list[PastPose],
                     s_min: float = -40.0, s_step_near: float = 1.0, s_step_far: float = 2.0,
-                    pose_every: int = 3) -> dict:
+                    pose_every: int = 3, tangents: bool = False) -> dict:
     """``model.build_wrap_table`` with the solved past-brace poses in place of the linear ones (every grid point
-    computed, mask kept, no band). The family's poses are the same as build_wrap_table's."""
+    computed, mask kept, no band). The family's poses are the same as build_wrap_table's. ``tangents``
+    (DRYFIRE-RING): also ``tangent_xy``, where the string leaves the cam for that nock (frame B; NaN where not
+    computed), for drawing a string whose nock is far from the bow's static draw."""
     from px2_twin.sims.draw_force.sim import _primary_wrap
 
     p1, s1, tau1 = cam_polyline
@@ -256,11 +258,13 @@ def past_wrap_table(fam: Any, beta: np.ndarray, cam_polyline: tuple, poses: list
     s_grid = np.r_[np.arange(float(s_min), 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far),
                    float(s[-1])]
     dl = np.full((len(rows), len(s_grid)), np.nan)
+    tan = np.full((len(rows), len(s_grid), 2), np.nan)
     for a, (_b, axle, phi) in enumerate(rows):
         for j, sn in enumerate(s_grid):
             try:
-                dl[a, j] = _primary_wrap(p1, s1, tau1, fam.kink_y, fam.pin_r, axle, phi,
-                                         fam.x_brace - float(sn) + fam.pin_r)["L"] - fam.Lp
+                w = _primary_wrap(p1, s1, tau1, fam.kink_y, fam.pin_r, axle, phi, fam.x_brace - float(sn) + fam.pin_r)
+                dl[a, j] = w["L"] - fam.Lp
+                tan[a, j] = w["t"]
             except Exception:  # noqa: BLE001
                 pass
     computed = ~np.isnan(dl)
@@ -271,9 +275,12 @@ def past_wrap_table(fam: Any, beta: np.ndarray, cam_polyline: tuple, poses: list
             continue
         g = np.where(good)[0]
         row[~good] = np.interp(s_grid[~good], s_grid[g], row[g])
-    return {"beta": np.array([r[0] for r in rows]), "s": s_grid, "delta": dl, "filled": int((~computed).sum()),
-            "skipped": 0, "band_mm": None, "pose_every": pose_every, "computed": computed,
-            "geometry": "DRY-PAST solved past-brace poses"}
+    out = {"beta": np.array([r[0] for r in rows]), "s": s_grid, "delta": dl, "filled": int((~computed).sum()),
+           "skipped": 0, "band_mm": None, "pose_every": pose_every, "computed": computed,
+           "geometry": "DRY-PAST solved past-brace poses"}
+    if tangents:
+        out["tangent_xy"] = tan
+    return out
 
 
 SEAM_MM = 1.0  # past-brace columns blended to the family's brace values over this much beta (see fields_past_brace)

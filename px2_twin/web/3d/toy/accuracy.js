@@ -55,8 +55,9 @@ export const ASSUME = {
   dry_settle: {
     label: "dry-fire settle",
     where: "the end marker",
-    note: () => `The dry fire's run ends where its model stops being valid; the bow's motion after that is not modelled. What
-      you see after it is a display blend to rest, not a result.`,
+    note: () => `The dry fire's run goes on until the bow and string have settled, on an assumed string damping (its only loss:
+      the real bow settles sooner). The string or parts hitting each other are not modelled. What you see after the run's end
+      is a display blend to rest, not a result.`,
   },
   lever_chain: {
     label: "lever-chain stress not direction-true",
