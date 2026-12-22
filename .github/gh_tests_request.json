@@ -1,0 +1,36 @@
+{
+ "sha": "e158573179792e06437a70cdcb3eca8fc838cd02",
+ "jobs": 12,
+ "files": [
+  "px2_twin/web/3d/test_ws2d.py",
+  "px2_twin/web/3d/ws_v/a/test_va_theme.py",
+  "px2_twin/web/3d/test_viewer3d.py",
+  "px2_twin/web/3d/test_toy_2d.py",
+  "px2_twin/web/3d/test_fe_tex.py",
+  "px2_twin/web/3d/test_toy_latch.py",
+  "px2_twin/sims/latch_contact/test_trig12.py",
+  "px2_twin/sims/shot_dynamics/test_sim.py",
+  "px2_twin/sims/carriage_statics/test_plate_notch_fe.py",
+  "tests/test_validation.py",
+  "tests/test_px2ops_identity.py",
+  "px2_twin/twin/test_toy_shot_pack.py",
+  "tests/test_cad_stale.py",
+  "tests/test_fe_dmesh.py"
+ ],
+ "seconds": {
+  "px2_twin/web/3d/test_ws2d.py": 190.51,
+  "px2_twin/web/3d/ws_v/a/test_va_theme.py": 44.55,
+  "px2_twin/web/3d/test_viewer3d.py": 260.22,
+  "px2_twin/web/3d/test_toy_2d.py": 195.15,
+  "px2_twin/web/3d/test_fe_tex.py": 1047.01,
+  "px2_twin/web/3d/test_toy_latch.py": 150.71,
+  "px2_twin/sims/latch_contact/test_trig12.py": 190.91,
+  "px2_twin/sims/shot_dynamics/test_sim.py": 214.98,
+  "px2_twin/sims/carriage_statics/test_plate_notch_fe.py": 128.92,
+  "tests/test_validation.py": 199.72,
+  "tests/test_px2ops_identity.py": 227.53,
+  "px2_twin/twin/test_toy_shot_pack.py": 73.76,
+  "tests/test_cad_stale.py": 0.23,
+  "tests/test_fe_dmesh.py": 343.46
+ }
+}

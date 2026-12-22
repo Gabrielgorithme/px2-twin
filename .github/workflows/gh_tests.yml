@@ -1,0 +1,121 @@
+# Waiting slow tests on GitHub's machines (pilot, 2026-12-22). What it does and prints: run2/coord/gh_tests.py.
+# Public repository: read-only token, no secrets, no pull-request or fork trigger, GitHub's own actions by commit id.
+name: gh-tests
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: full id of a pushed commit
+        required: true
+      files:
+        description: test files, separated by spaces
+        required: true
+      jobs:
+        description: machines (at most 14)
+        default: "12"
+  push:                             # pilot: a push of a new request file on this one branch starts a run
+    branches: [coord/gh-tests]
+    paths: [.github/gh_tests_request.json]
+permissions:
+  contents: read
+concurrency:
+  group: gh-tests
+  cancel-in-progress: true          # a new request stops the old one
+env:
+  PYTHONUTF8: "1"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.plan.outputs.sha }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      cache: ${{ steps.plan.outputs.cache }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: tool
+          persist-credentials: false
+          sparse-checkout: |
+            run2/coord
+            .github
+      - id: plan
+        working-directory: tool
+        env:
+          IN_SHA: ${{ inputs.sha }}
+          IN_FILES: ${{ inputs.files }}
+          IN_JOBS: ${{ inputs.jobs }}
+        run: python3 run2/coord/gh_tests.py plan
+
+  tests:
+    needs: plan
+    runs-on: windows-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PX2_CHECKOUT: ${{ github.workspace }}\px2
+      PX2_TWIN_CACHE_DIR: ${{ github.workspace }}\twin_cache
+      RESULTS: ${{ github.workspace }}\results
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: tool
+          persist-credentials: false
+          sparse-checkout: run2/coord
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          path: px2
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tool/run2/coord/winder_suite_requirements.txt
+      - run: python -m pip install -q --disable-pip-version-check --no-warn-script-location -r tool/run2/coord/winder_suite_requirements.txt
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: twin_cache
+          key: twin-${{ needs.plan.outputs.cache }}
+          restore-keys: twin-
+      - env:
+          FILES: ${{ matrix.files }}
+          MODE: ${{ matrix.mode }}
+        run: python tool/run2/coord/gh_tests.py $env:MODE
+      - if: matrix.mode == 'warm'   # for the next runs; this run's tests do not wait for it
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: twin_cache
+          key: twin-${{ needs.plan.outputs.cache }}
+      - if: always() && matrix.mode == 'job'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results-${{ matrix.id }}
+          path: results/*.json
+          retention-days: 5
+          if-no-files-found: ignore
+
+  collect:
+    needs: [plan, tests]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: tool
+          persist-credentials: false
+          sparse-checkout: run2/coord
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: results-*
+          path: results
+      - env:
+          RESULTS: ${{ github.workspace }}/results
+        run: python3 tool/run2/coord/gh_tests.py collect
