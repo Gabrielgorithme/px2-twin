@@ -1,7 +1,7 @@
 # BOLTGUIDE-WALLS: the bolt guide's front walls go below the string line, so a dry fire's rebound does not cut into them
 
 ## Why
-Allowed by the lock already (`run2/lock/6_solidworks.md`: "BoltGuide walls cut below the string line (BAL-05): allowed, low stakes, done last"). New reason: DRYFIRE-RING computed the motion past brace. The front cradle was shaped on a string never passing x -25.6 mm; on the rebound the nock reaches x +112 mm and the string crosses the cradle walls about 1.3 mm deep. An edit, not a study.
+Allowed by the lock already (`run2/lock/6_solidworks.md`: "BoltGuide walls cut below the string line (BAL-05): allowed, low stakes, done last"). New reason: DRYFIRE-RING computed the motion past brace. The front cradle was shaped on a string never passing x -25.6 mm; on the rebound the nock reaches x +112 mm and the string crosses the cradle walls 1.34 mm deep (simulated; x -25.1 to -12.9, y about +-4.2; not the 0.89 of the first round). An edit, not a study.
 
 ## Inputs to use, not re-derive
 - `docs/handoffs/DRYFIRE-RING.md` (depth, x range, string path); `px2_twin/sims/bolt/guide_g.py` (zone B, `ZONE_B_X = -24`); `docs/handoffs/BOLT-G.md` (what the cradle does for the bolt).
