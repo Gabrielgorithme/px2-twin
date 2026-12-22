@@ -441,6 +441,26 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-22T16:06:10"
+  },
+  "camstrB_s13_dry_mid": {
+   "slot": "camstrB_s13_dry_mid",
+   "key": "9c9c2614864b3179",
+   "name": "camstrB_s13_dry_mid",
+   "where": "winder",
+   "peak_vm": 566.2734266798328,
+   "peak_at": [
+    -76.67755869766411,
+    82.3333669918334,
+    23.52726421275582
+   ],
+   "u": 1.231029188434419,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.023754584602785137,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T16:31:10"
   }
  }
 }
