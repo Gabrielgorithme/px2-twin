@@ -906,6 +906,24 @@
    "audit": "full"
   },
   {
+   "id": "LIMB-DRAW-OFF",
+   "tier": 2,
+   "priority": 60,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_limb_root_twin.py px2_twin/web/3d/test_toy_loads.py",
+   "title": "The limbs' stress patches are drawn off the limb (0.14 mm typical, 17.5 mm worst): find the merge of 12-22 that did it, fix it, guard it with a quick test",
+   "spec": "run2/specs/LIMB-DRAW-OFF.md",
+   "acceptance": [
+    "test_limb_root_twin passes on its own limits; a quick test fails on today's code; first pull's longest frame still 50 ms or less."
+   ],
+   "est_h": 1.0,
+   "mem_class": "browser",
+   "test_budget_min": 30,
+   "audit": "full"
+  },
+  {
    "id": "STRING-PATH-REAL",
    "tier": 2,
    "mode": "auto",
