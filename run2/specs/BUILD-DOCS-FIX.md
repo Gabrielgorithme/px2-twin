@@ -26,7 +26,7 @@ Audit 12-21 (follow-ups 2.1, 1.2; precut items 3, 5, 6, 12): the bench sheet sti
 1. Correct pin sizes, spacers and P29. Output: old -> new with the source of each.
 2. Item 8: where to press, at what radius, which kg reading passes (from 40.5-43.1 N mm latch closing, SEAR-MARGIN). Output: the line and its arithmetic.
 3. New release block (his CAD since 12-21, `docs/handoffs/TRIG-SELFHOLD.md`): section 3 and tests 1, 2b and 5 still carry the old R6 face. Renew the hold, break and pull figures, the slopes per degree of rest and the "never past -1.0 deg" cap (at 331 N, mu 0.30 the break is 4.05 deg at rest -0.80, up to 4.43 deg over the draws). Output: old -> new.
-4. Test 7: about 18.6 deg instead of 15. Section 3: the rest from TRIG-TOL-REAL, with "never lighter than" and "never past"; if that rest needs the trigger trim, say it applies only after the trim.
+4. Test 7: about 18.6 deg instead of 15. Section 3: the rest from TRIG-TOL-REAL, with "never lighter than" and "never past"; it applies only with the trimmed halves (in his CAD since 12-22), say so. TRIG-TOL-REAL: rest -1.00, never lighter than -0.90, never past -1.10. Reword the rule "break past 4 deg at 517 N: turn 7 deg back up" so it never sends the rest lighter than -0.90 (a long-travel build reads 4.15 deg there and is safe). Recompute the bush-mark table for -1.00, -0.90 and -1.10.
 5. Add hand checks: sear swings free after facing, S1 wire clears the lug, coil clears the trigger; StopBlock98A held with a drop of CA glue (it carries no load).
 
 ## Done when

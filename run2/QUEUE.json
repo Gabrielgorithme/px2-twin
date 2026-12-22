@@ -713,6 +713,28 @@
    "audit": "full"
   },
   {
+   "id": "NUT-CATCH-REAL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "TRIG-TOL-REAL"
+   ],
+   "dep_reason": {
+    "TRIG-TOL-REAL": "uses its draws and tools"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "A nut catch 0.10 mm proud squeezes the string and hangs the release in the simulation: real or artefact, from which height, and one check on the delivered nut",
+   "spec": "run2/specs/NUT-CATCH-REAL.md",
+   "acceptance": [
+    "Real or artefact settled with two step sizes, the failing catch height per friction, one caliper check with a pass value and one remedy that leaves the nut alone."
+   ],
+   "est_h": 1.5,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "TRIG-CHEEK-REJUDGE",
    "tier": 2,
    "mode": "auto",
@@ -790,6 +812,7 @@
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
@@ -797,6 +820,7 @@
     "ALLOWABLE-7075"
    ],
    "dep_reason": {
+    "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
     "CAD-RESYNC-NEXT": "the last read of his CAD",
     "BUILD-DOCS-FIX": "the bench sheet the parts are fitted by",
     "DRYFIRE-REJUDGE": "the dry-fire margins",
