@@ -1776,7 +1776,7 @@
    "source_file": "docs/fe/trig_cheek/cheek_effort.json",
    "source_key": "cases[*].vm_MPa['trigger cheek within 1 mm of the release dowel hole, 0.1 mm off its wall'] / cases[*].N_st_N",
    "tag": "simulated (3D C3D10 CalculiX contact FE on the saved CAD, assumed friction)",
-   "valid_for": "block latched and seated, roller turning (friction 0.05 assumed), pocket without friction: 8 % of N_st reaches the dowel. A seized roller (0.30) needs pocket friction of about 0.08 or more to stay at u 0.85 (TRIG-CHEEK-REJUDGE).",
+   "valid_for": "trigger pull (latch_contact N_st); solved at the latch pose, the worst one: 8 % of N_st reaches the dowel there, none from half pull on. Block seated, roller turning (friction 0.05 assumed), pocket without friction. A seized roller (0.30) needs pocket friction of about 0.08 or more to stay at u 0.85 (TRIG-CHEEK-REJUDGE).",
    "active": true,
    "note": "TRIG-CHEEK-REJUDGE: u 0.41 at 600 N string (N_st 420.4 N). The sharp hole-mouth edge reads higher (232 MPa, +31 % on the finer mesh, not converged) and is not quoted.",
    "derive": {
@@ -1811,7 +1811,7 @@
    "tag": "assumed (hand bound) on simulated N_st",
    "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
    "active": false,
-   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %). Superseded (TRIG-CHEEK-REJUDGE, 12-22) by trigger_cheek_seated_fe: the roller presses the block into its pocket, so N_st never reaches the dowel. Kept as the consistency reference; on the saved halves (ligament 0.395) and today's N_st 420.4 N the same hand formula reads 266 MPa, u 1.00.",
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %). Superseded (TRIG-CHEEK-REJUDGE, 12-22) by trigger_cheek_seated_fe: the roller presses the block into its pocket, so only 8 % of N_st reaches the dowel. Kept as the consistency reference; on the saved halves (ligament 0.395) and today's N_st 420.4 N the same hand formula reads 266 MPa, u 1.00.",
    "derive": {
     "kind": "dowel_check",
     "field": "cheek_shear_out_MPa"

@@ -1,6 +1,6 @@
 # TRIG-CHEEK-REJUDGE: the cheek beside the release dowel is at u 0.41 with the block in its pocket; no CAD change
 
-## Result (session 1, 2026-12-22)
+## Result (session 2, 2026-12-22)
 Status: ready.
 - **u 0.41 at the 600 N string** (188 MPa against 460, N_st 420.4 N on the block saved 12-21), 0.28 at 408 N, 0.23 at 331 N. Contact FE of
   TriggerLeft, dowel and release block from their saved STEPs. His CAD is unchanged.
@@ -12,6 +12,8 @@ Status: ready.
 - **Not covered by the 0.41:** (1) the sharp edge of the hole mouth, 232 MPa and +31 % on the finer mesh, not converged; (2) a seized roller
   (friction 0.30) with a slippery pocket: 483 MPa, u 1.05. It needs pocket friction of about 0.08 to be back at 0.85.
 - `rows.json`: new active row `trigger_cheek_seated_fe`; the old row stays as a reference row. No test was edited.
+- **Session 2 (merge failure):** the new row's `valid_for` matched no phase of the twin's `PHASE_MAP`, so the timeline answered 400. It now starts
+  "trigger pull (latch_contact N_st)" like the row it replaces. Stress, limit and u unchanged.
 
 Auditor first: `cheek_fe.py` `seated()` and `roller_force()` (the load path), then the mesh limits below.
 
@@ -36,7 +38,9 @@ All simulated, CalculiX, frictionless pocket, loosest fit (hole 1.010, dowel 1.0
 - **Mesh:** the seated model has one mesh (0.10 mm at the hole, 26 052 nodes); finer ones lost contact and did not solve. Convergence comes from a dowel-only model at 0.12 and
   0.07 mm (16 899 / 22 754 nodes): 0.1 mm off the wall +5.6 % per newton, just over the 5 % rule, so the 188 MPa includes that factor. The mouth edge rises 31 %.
 - **Why the dowel gets so little:** at the latch the contact normal points into the pocket back, 1.8 deg up it (3 % of N_st). The force lands inside the backed length for
-  every friction from -0.30 to +0.30, so the block does not tip and nothing lifts it toward the thin edge. Further into the pull the push turns toward the foot.
+  every friction from -0.30 to +0.30, so the block does not tip and nothing lifts it toward the thin edge. Further into the pull the push turns toward the
+  foot: with friction 0.05, 8 % of N_st up the back at the latch, 2 % toward the foot at half pull, 11 % at the end (`fe_block.contacts`). So the
+  latch is the worst pose for the dowel, and the row is safe to use through the pull.
 - **Friction is on the safe side:** 0.05 on a needle roller is 10 times TRIG-SELFHOLD's assumed 0.005, and the pocket is given none.
 - A higher reading, 331 MPa (u 0.72), sits on the pocket's sharp floor corner under the block's end, 1.4 mm from the hole wall: a modelling corner, one density, not this check.
 
@@ -46,6 +50,8 @@ All simulated, CalculiX, frictionless pocket, loosest fit (hole 1.010, dowel 1.0
 - 2026-12-22 Decided: quote the stress 0.1 mm off the hole wall; why: the mouth is a sharp edge whose stress grows with the mesh.
 - 2026-12-22 Decided: no CAD edit; why: step 3 applies only above 0.85.
 - 2026-12-22 Decided: keep the old row as an inactive reference; alternative overwrite it; why: its test still checks TRIG-MFG's numbers.
+- 2026-12-22 Decided: place the row in the trigger pull and release, by its text; alternative a new `PHASE_MAP` entry that also colours the latched phases; why: same phases as the
+  row it replaces, and `test_effort_timeline.py` holds the trigger rows to the pull.
 
 ## Next steps
 None for the cheek. The three sibling rows (`trigger_cheek_bearing`, `release_dowel_shear`, `release_dowel_bending`) still use the bound; at 420.4 N the bending row reads u 0.89.
