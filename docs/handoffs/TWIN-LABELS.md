@@ -6,7 +6,7 @@ Status: ready.
   name (`git grep sear_material_name`: schema, build copy, drift only). `p2_sized` re-run cold with the old and
   the new name: of 264 545 result values only the name and its source text differ (simulated).
 - **Gauge:** the limit row reads 120 N and the bar is full at 120 N (was 150). The hand model's cap is still 150 N; the "virtual hand" note now calls
-  it the model's cap. Read from `gauge.js` on a test page: limit row "limit 120 N", bar title
+  it the model's cap. `test_play_lever` passes on the real Play page (120 N at 20 lever angles). Read from `gauge.js` on a test page: limit row "limit 120 N", bar title
   "0 to 120 N", bar half full at 60 N and full from 120 N, note "harder than 150 N (the model's cap, not the 120 N design limit)".
 - **`KNOWN_RED` keeps its sear entry**, with the reason beside it: that test compares the 11-30 / 12-01 presets, kept as merged, with the
   12-01 CAD snapshot, where the sear was 6061-T6. It does not read the live builds, and a 7075 label there would be red too.
@@ -42,4 +42,5 @@ At N_st 420.4 N (600 N string). Dowel load simulated (contact FE, one density, r
 
 ## Next steps
 None. For the merge: the new label re-keys the build cache (names are part of the key), so the first browser run on the merged tree rebuilds
-`p2_sized`, `p2_pick` and Play's packs. On the busy PC that took 3 to 32 min per build and longer than the test server's 10 min wait once.
+`p2_sized`, `p2_pick` and Play's packs. On the busy PC a build took 3 to 32 min; my first two
+runs of `test_play_lever` ended in that warm-up (one server timeout, one stopped at my time limit), the third passed in 13 min with everything cached.
