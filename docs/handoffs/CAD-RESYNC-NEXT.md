@@ -1,21 +1,20 @@
 # CAD-RESYNC-NEXT: the twin is on the CAD of 12-22; over-travel margin 1.77 deg on the new meshes
 
-## Result (session 1, 2026-12-22)
-Status: ready, with one known red test outside the targeted list:
-`test_fe_export.py::test_tensioner_and_limbclamp_sit_on_the_final_cad` (2.63 mm against 0.5 mm). It is right to fail: the Tensioner's three
-stress fields are of the shape before the slot nose. TENSIONER-FIELD replaces them but waits for this task: coordinator, see Next steps.
-- **Unlisted finding, first: rebuilding PX2 in `Load` throws the sear's stop block and its steel backer 240 mm away.** The saved file
-  has both in place, so this is not a design change. Cause and values: "Stop block" below. The read and the STEP use the saved places.
-- Read of 12-22 (120 parts, What's Wrong empty): every other change belongs to a listed task. No SolidWorks file changed during the task.
-- New set `px2_2026-12-22`, `p2_sized` on it: 237 nodes, frame check 0.0002 mm. All changed parts within 0.004 % of SolidWorks' volume;
-  6 instances of unchanged parts are not within 0.01 % (Numbers).
-- Latch spec cut from it: R4 block face, sear zero -2.7905 deg, stops 5.31 / 51.6 deg. Every value of TRIG-SELFHOLD's table is met.
-- Pull at 331 / 408 N latched: 11.62 -> **15.59 N** / 13.44 -> **18.35 N**; creep 4.09 -> 3.84 / 3.74 -> 3.60 deg; every pose on the exact roller contact.
-- **Over-travel margin 1.77 deg = 0.57 mm** (0.71 deg = 0.23 mm on the 12-21 set by the same script); worst stack 1.06 deg.
-- `cad_stale`: 8 stale and 2 governing -> 1 stale (`reference.json`, waiting for the accepts) and 0 governing.
-- 91 FE fields re-mapped, peaks within 5 %. Viewer: 237 parts, 0 missing, pose 0.099 mm (limit 1.0).
+## Result (session 2, 2026-12-23, main merged in)
+Status: ready. The seven failures of the merge try are fixed. Affected set on the merged state: 818 passed, 5 skipped, 0 failed (106 of 110
+files, `not slow and not nightly`; the other 4 are the targeted ones, the orchestrator's).
+- **Not seen passing** (test minutes spent): the new test in `test_build.py`, and the slow `test_play_trigger`, cut off at 560 s without a
+  result. The page's trigger step was compared with the Python one directly instead: 8 runs, both schemes, equal to the last bit.
+- **Read first: the build cache could hand one worktree's trigger shape to another.** A cached build names the latch spec by the absolute path
+  of the checkout that computed it (`wt2/merge`, back on main's R6 block): a pack baked here from it read 12.51 N and 3.899 deg, not
+  16.94 N and 3.712. `run_build` now points a cache hit at its own checkout's file. This re-keys every build once.
+- `cad_stale`: no live row behind the CAD, the reference row included (accepts done). Set `px2_2026-12-22`, `p2_sized` on it.
+- Trigger model: checks failed because the approved R4 block returns the trigger faster; model fixed, limits untouched (Numbers).
+- **Over-travel margin 1.77 deg = 0.57 mm** (0.71 deg = 0.23 mm on the 12-21 set); worst stack 1.06 deg.
+- Pull at 331 / 408 N: 11.62 -> **15.59 N** / 13.44 -> **18.35 N**; creep 3.84 / 3.60 deg.
+- **Rebuilding PX2 in `Load` throws the sear's stop block and backer 240 mm away** ("Stop block" below).
 - Step 2b (exports for machining): not done, Gabriel 12-22.
-Auditor first: `step_as_saved.py`, the test edit in `test_cad_contact.py`, `overtravel.py` (all scripts in `docs/cad/CAD-RESYNC-NEXT/`).
+Auditor first: `run_build`'s cache hit; `lattice_break`, `SUBSTEPS` in `px2_twin/toy/`; the exemption in `test_fe_bow.py`.
 
 ## Changes in the CAD since the 12-21 read (SHA-256 equal to each task's change log)
 | File | Task |
@@ -54,7 +53,20 @@ Auditor first: `step_as_saved.py`, the test edit in `test_cad_contact.py`, `over
 | Pull, 331 / 408 N, mu 0.15 | 15.59 / 18.35 N (old spec 11.62 / 13.44) | >= 10 real, 15 target, <= 45 guideline | 5.59 / 8.35 N | simulated, assumed friction | `latch_old_new.json` |
 | Creep to release, 331 / 408 N | 3.84 / 3.60 deg (old 4.09 / 3.74) | >= 1.5 real, <= 4 guideline | 2.34 / 2.10 deg | same | same |
 | Trigger pack at 368.9 N: pull, creep | 16.94 N, 3.71 deg (old 12.51 N, 3.90 deg) | same | 6.94 N, 2.21 deg | same | build cache |
+| Trigger's return force at rest, 368.9 N | 9.59 -> 13.4 N (R6 -> R4 block, approved) | - | - | simulated, assumed friction | trigger pack |
+| Return time from 1 deg | 1.09 -> 0.929 ms | - | - | same | same |
+| Step error, comparison scheme "baseline" | 0.456 -> 0.534 (failed) -> **0.269 %** with two inner steps | 0.5 % | 0.231 | simulated | `scheme_study` |
+| Step error, "halfstep", the one Play ships | 0.0018 -> 0.0047 % | 0.5 % | 0.495 | simulated | same |
+| Break on the lattice, pack / build | 3.7122 / 3.7119 (failed) -> 3.7119 / 3.7119 deg | equal | 0 | simulated | `return_sweep` |
+| Trigger inertia, 12-12 -> 12-22 set | 9.405e-6 -> 9.307e-6 kg m2 (-1.0 %) | - | - | assumed densities | same |
+| Swivel rule, 12-21 -> 12-22 set | 266 rows, largest difference 0 deg | - | - | geometry | `swivel_rule_px2_2026-12-22.json` |
+| Mid-plate moving field: key, rows, peak | dc49c374c7a8, 19489 -> b02e68e24c81, 19362; 134.77 MPa, u 0.293 both | u <= 0.85 | 0.557 | simulated | field JSON |
+| Its five check samples, largest change in u | 0.00083 (0.38 MPa) | - | - | simulated | `_check/` |
 The 0.14 deg between the two stop values is the coarser facets of the window wall: the rest angle shifts by the same 0.13 deg.
+
+**Why the break differed:** it lies 1.8e-8 deg above a lattice angle, and the pack rounded a value interpolated over a 1/64 deg cell. Now the
+exact pose at that lattice angle decides, as in the sim. **Why the step error grew:** a first-order step arrives h/2 = 5 us early whatever the
+motion, so a quicker return means a larger share. Both come from the approved block, not from main.
 
 ## Test edits (old -> new)
 - `test_cad_contact.py`, block radii: [6.0, 1.5] -> [4.0, 1.5] (approved R4 face).
@@ -62,19 +74,10 @@ The 0.14 deg between the two stop values is the coarser facets of the window wal
   R4 face turned the contact normal 1.8 deg and brought it into the 25.8 deg cone (27.5 -> 25.7 deg off). **Gabriel 12-22 18:08
   (ROLLER-CHECK-2): "Yes: leave that point out, and check instead that the trigger block stays at least 0.5 mm away from it".**
   Selected before: rim -38.57, -25.71, -12.86, 0, +12.86. Now: the same without +12.86, plus the distance check. Cone and 0.05 mm unchanged.
+- `test_fe_bow.py`, Tensioner#1 only: 0.5 -> 2.65 mm while `manifest.d/TENSIONER-FIELD.json` does not exist (coordinator 12-22, same form as in
+  `test_fe_export.py`, e0f5c320). Measured 2.639 mm.
+- `test_build.py`: new test, a cached build names this checkout's latch spec.
 - Set names 12-21 -> 12-22: `test_fe_export.py`, `test_fe_pick.py`. `build_cad11.py`'s countersink check is real now: broken twice, it failed twice.
-
-## Accept commands (for the coordinator; not run; order replayed by `accept_order_check.py`, guard then passes)
-```
-R=data/cad_sync/pending/2026-12-22_resyncnext.json
-python -m tools.cad_sync accept Tensioner TriggerLeft TriggerRight TriggerReleaseBlock --by CAD-RESYNC-NEXT --record $R
-python -m tools.cad_sync accept "M6x16 Countersunk" "M6x20 Countersunk" --by CAD-RESYNC-NEXT --record $R
-python -m tools.cad_sync accept SearNeedle M4x14 --by CAD-RESYNC-NEXT --record $R
-python -m tools.cad_sync accept BoltGuide HandleLeft HandleRight IgliCoating PlateSliderV3_M M2.5x16 --by CAD-RESYNC-NEXT --record $R
-python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-22_resyncnext.pending.json --by CAD-RESYNC-NEXT
-python docs/cad/CAD-RESYNC-NEXT/reference_row_after_accept.py
-```
-SearNeedle (0.146 mm) and M4x14 (5.6e-4 turn) re-solve each time the assembly opens; cosmetic. The others were validated by their own tasks.
 
 ## Decisions
 - 2026-12-22 Decided: go on, not park, on the moved stop block; why: the saved CAD is unchanged, only SolidWorks' rebuild moves it.
@@ -82,18 +85,17 @@ SearNeedle (0.146 mm) and M4x14 (5.6e-4 turn) re-solve each time the assembly op
 - 2026-12-22 Decided: keep the side-view sear outline; a cut at the roller's width would drop arm that stands within the block's width.
 - 2026-12-22 Decided: leave the toy's 20.51 deg clamp; why: it errs on the short side and changing it voids the packs just baked.
 - 2026-12-22 Decided: `cad_sync` writes its STEP in the repo and reads without redraw (coordinator).
-
-## Session notes
-- The first read was stopped by me and left a STEP in `OneDrive/PX2/STEP` (the coordinator removes it). The second ended in a SolidWorks crash;
-  my stop may have caused it. The third, used here, ran before the no-redraw guard existed, so **that guard is tested offline only**.
-- Not in any mesh set, before or now: two of the four IgliCoating liners and HandleStock (the STEP export leaves them out).
-- Baked: packs trigger and trigger_loads; latch, cocking and lever bake on the first Play. `reference.json` was not touched.
-- Fields still of an older shape, within 0.5 mm: PlateSliderV3_M (0.38 mm; the newer solve 4187590c626daff2 is not registered). The fields of
-  TriggerLeft, TriggerRight and TriggerReleaseBlock are also solves of the shape before their edits; no test sees it.
+- 2026-12-22 Decided: heal the path when the cached build is read, not in the toy bake; why: every reader of a cached build is covered.
+- 2026-12-22 Decided: the "baseline" trigger step takes two inner steps; alternatives: 5 us for both schemes (twice the work in Play, and the
+  check reads 10 us), a looser limit (not allowed); why: Play ships "halfstep", so nothing it shows changes from this.
+- 2026-12-22 Decided: trigger inertia from the 12-22 set (it still read 12-12); why: -1.0 %, far inside its +-20 % band, but it is his current CAD.
+- 2026-12-22 Decided: leave the unreferenced `mv_*` files of older sets; why: never delete; listed under Next steps.
 
 ## Next steps
-- Coordinator: the red Tensioner test. Either a temporary exemption with TENSIONER-FIELD as the task that removes it (rule of 12-16), or
-  TENSIONER-FIELD before the merge. Its spec names TENSIONER-FILLET-REJUDGE's solves, whose shape TENSIONER-SLOT-NOSE has since replaced.
-- Coordinator: the accept commands above, after the merge.
-- The toy trigger's over-travel clamp is a constant, 20.51 deg (`px2_twin/toy/toy_trigger.py:47`, assumed); the CAD's stop is now 21.6 to 21.75.
-- SLIDER-STOP-MATE: SolidWorks work here is finished, no document open, nothing saved.
+- Coordinator: `run2/specs/TENSIONER-FIELD.md` step on the exemption must also name `tests/test_fe_bow.py` (it names only `test_fe_export.py`).
+- Coordinator: MAINRED-MIDPLATE-EXPORT is done here. No other moving field needs a re-export: the outer plate's was made fresh in session 1 and
+  the two `px2_2026-12-14` variants stay as they are (finer than needed, no red test).
+- Seven `data/fe_fields/mv_*` sets are read by nothing (05d3, 1e69, 742e, 9dc8, c1d5, dc49, fdfa): old exports kept in the repo.
+- The toy trigger's over-travel clamp is a constant, 20.51 deg (`px2_twin/toy/toy_trigger.py`, assumed); the CAD's stop is now 21.6 to 21.75.
+- SLIDER-STOP-MATE: replace the mate that moves the stop block.
+Session history, and the accept commands as run: `_log/CAD-RESYNC-NEXT.md`.
