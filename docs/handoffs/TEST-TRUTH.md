@@ -1,6 +1,6 @@
 # TEST-TRUTH: the three checks that could not fail now fail when the thing breaks; the string-clearance check was capped, and its old claim is false
 
-## Result (session 1, 2026-12-22)
+## Result (session 2, 2026-12-22)
 Status: ready.
 - **`test_toy_latch.py`, static test:** latch.js may not contain `trigger.js` or `released`, in code or in a string (comments are stripped first).
 - **`test_toy_latch.py`, Play test:** after `reset('cocked')` the whole Play strip must read the same as after cocking by hand, except the physics ms/frame (device timing).
@@ -9,12 +9,10 @@ Status: ready.
 - **`string_clearance.py`:** the cap was total. No GLB node is watertight as stored (0 of 214 on 12-04, 0 of 237 on 12-21), so "centre inside" was always false and no depth could exceed the string radius.
 - **TWIN-UI2.1's "no contact deeper than 1.000 mm" was that cap.** On its mesh at its 2.0 mm string the deepest contact is **2.21 mm**, and drawn centrelines do lie inside parts (simulated geometry, today's p2_pick payload, not the 12-04 one).
 - **On the current build** (p2_sized, mesh 12-21) the drawn string and cable go into parts by up to 2.33 mm. Not fixed here (spec step 4); see "Real contacts".
-- `test_line_endings.py` and `test_twin1b.py` passed in run2's own run. After the rework, on the unmodified branch: `test_toy_latch.py` 2 passed, `test_string_clearance.py` 6 passed.
-- **Rework (`p2_sized did not warm`):** not a code fault. My first browser run was killed mid-build and left two empty
-  `.claim` files in `run2_state/twin_build_cache`: `p2_sized_241b86be...` (this branch's build key) and
-  `stages/handover_09c7f89b...`. Every later server waited 300 s on each, which is the whole 600 s warm limit.
-  No live process held them. I moved both (and one more my own diagnosis left) to `scratch/tt/orphan_claims/` and built
-  p2_sized once (242 s); no code changed.
+- On the merged tree, all passed: `test_toy_latch.py` 2, `test_twin1b.py` 6, `test_line_endings.py` 4, `test_string_clearance.py` 6, `test_twin_motion_check.py` 14, DRYFIRE-RING's string test 1.
+- **Merge with main (rework 2):** DRYFIRE-RING had un-capped the same check. Kept: this task's depth rule (unknown on an
+  open mesh, hidden CAD bolt left out) and DRYFIRE-RING's `mesh_closed` output; its `closed()` duplicated `closed_mesh()` and is gone.
+  Its own test (BoltGuide front cradle, 1.34 mm, simulated path) passes on the merged file.
 - Check first: `worst_depth` / `distance_winding` in `string_clearance.py`, and the strip comparison in `test_toy_latch.py`.
 
 ## Mutations
@@ -58,7 +56,8 @@ causes, nor whether real parts touch: this compares the drawn path with the CAD.
 - 2026-12-22 Decided: the winding number is carried along points far from any face; why: one run did not finish in 10 min before, about 2 min on 4 processes now. Tested against the direct computation.
 - 2026-12-22 Decided: the CAD's own bolt is left out of the clearance check, as the viewer hides it; why: it gave false contacts of 3.27 mm (p2_pick, mesh 12-14), left out of the table above.
 - 2026-12-22 Decided: for the last two browser runs (one mutated, one clean) `test_twin1b.py` was put back to main's text; why: the build key hashes test files too, so the edit makes every Play pack bake again, and a first run timed out waiting for the build.
+- 2026-12-22 Decided: on the merge, a mesh too open to tell inside from outside stays "unknown" (`centre_inside` null) instead of main's plain winding > 0.5; why: it does not claim an answer the mesh cannot give; closed parts read the same.
 
 ## Next steps
-None for this task. Any server killed mid-build can leave such a claim again: `claim_or_wait` (`px2_twin/core/node_cache.py`)
-never checks whether the claim's owner is alive.
+None for this task. A server killed mid-build leaves an empty `.claim` in `run2_state/twin_build_cache`, and every later server
+waits 300 s on it ("p2_sized did not warm" on 12-22): `claim_or_wait` (`px2_twin/core/node_cache.py`) never checks whether the owner is alive.
