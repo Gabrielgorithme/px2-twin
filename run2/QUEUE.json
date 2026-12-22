@@ -946,6 +946,29 @@
    "audit": "full"
   },
   {
+   "id": "SLIDER-STOP-MATE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 40,
+   "deps": [
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "it found the fault and holds the right and wrong places"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Slider: the sear's stop block and its backer stay in place when PX2 is rebuilt (one mate solves them 240 mm away)",
+   "spec": "run2/specs/SLIDER-STOP-MATE.md",
+   "acceptance": [
+    "Both parts within 0.01 mm of their saved place after three rebuilds in Load and Preload, no other component moved, 0 mate errors, backup path noted."
+   ],
+   "est_h": 1,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
    "id": "CAM-STRONGER-CAD",
    "tier": 2,
    "mode": "auto",
@@ -953,10 +976,12 @@
    "priority": 6,
    "deps": [
     "CAM-STRONGER",
+    "SLIDER-STOP-MATE",
     "CAD-RESYNC-NEXT"
    ],
    "dep_reason": {
     "CAM-STRONGER": "the shape s13, its edit steps and its model",
+    "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit",
     "CAD-RESYNC-NEXT": "the edits so far are read into the twin first"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
@@ -977,10 +1002,12 @@
    "needs_sw": "edit",
    "deps": [
     "SEAR-STOP-RESOLVE",
+    "SLIDER-STOP-MATE",
     "CAD-RESYNC-NEXT"
    ],
    "dep_reason": {
     "SEAR-STOP-RESOLVE": "its model and the trial shape",
+    "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit",
     "CAD-RESYNC-NEXT": "the current sear pose and trigger outlines for the clearance over the swing"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
@@ -1001,10 +1028,12 @@
    "needs_sw": "edit",
    "deps": [
     "DRYFIRE-REJUDGE",
+    "SLIDER-STOP-MATE",
     "CAD-RESYNC-NEXT"
    ],
    "dep_reason": {
     "DRYFIRE-REJUDGE": "the loads and the list of parts over the target",
+    "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit",
     "CAD-RESYNC-NEXT": "the edits so far reach the twin first"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
