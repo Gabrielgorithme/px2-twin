@@ -946,6 +946,30 @@
    "audit": "full"
   },
   {
+   "id": "SEAR-ROUNDS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "SEAR-STOP-RESOLVE",
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "SEAR-STOP-RESOLVE": "its model and the trial shape",
+    "CAD-RESYNC-NEXT": "the current sear pose and trigger outlines for the clearance over the swing"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Sear: two slightly larger rounds in his CAD, so the hit on its stop stays under the design target (u 0.90 and 0.86 today)",
+   "spec": "run2/specs/SEAR-ROUNDS-CAD.md",
+   "acceptance": [
+    "Both spots old and new at two densities, smallest clearance over the coupled swing, his sear carries the rounds that fit, backup path noted, one simple old-against-new picture."
+   ],
+   "est_h": 1.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "DRYFIRE-GAINS",
    "tier": 2,
    "mode": "auto",
@@ -975,10 +999,12 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
+    "SEAR-ROUNDS-CAD",
     "DRYFIRE-GAINS",
     "CAM-STRONGER"
    ],
    "dep_reason": {
+    "SEAR-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven"
    },
