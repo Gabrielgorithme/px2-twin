@@ -19,7 +19,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: gh-tests
+  group: gh-tests-${{ github.ref }}
   cancel-in-progress: true          # a new request stops the old one
 env:
   PYTHONUTF8: "1"

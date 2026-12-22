@@ -9,6 +9,11 @@ A file counts as passed there by the rule of winder_suite.py: at least one test 
     gh_tests.py warm     build the twin's default builds and toy packs into PX2_TWIN_CACHE_DIR (saved for later runs)
     gh_tests.py job      run this machine's files one after the other, one result file per test file
     gh_tests.py collect  put every result into one public notice, readable without a login
+  on the run PC: run_batch(...) sends one request and returns the rows, like winder_suite.run_batch. The request is a
+    small commit on a branch of its own (git push, the login the run already uses); progress is read without a login
+    (60 calls an hour for this address), so it asks rarely. No answer, a lost run or a used-up hour gives no rows:
+    those files stay with the PC.
+    By hand: gh_tests.py try <branch> <commit> <file> [<file> ...]
 The request comes in through environment variables or .github/gh_tests_request.json, never through a shell line.
 """
 
@@ -20,7 +25,9 @@ import re
 import socket
 import subprocess
 import sys
+import tempfile
 import time
+import urllib.request
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +36,10 @@ from winder_suite import read_junit, verdict  # noqa: E402
 REQUEST = ".github/gh_tests_request.json"
 SHA_RE = re.compile(r"[0-9a-f]{40}")
 FILE_RE = re.compile(r"(?:px2_twin|tests|tools)/(?:\w+/)*test_\w+\.py", re.ASCII)
+NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+SETUP_S = 170.0         # measured 12-22: from the push to the first test on a machine
+# Files that cannot give the full answer there (measured 12-22): why. They stay on the PC.
+NOT_THERE: dict[str, str] = {}
 TWIN = ("px2_twin/web/", "px2_twin/twin/", "tests/test_twin_")      # files that ask for a whole twin build
 MAX_JOBS, MAX_FILES = 14, 200         # with the warm-up 15 machines
 WARM = ("from px2_twin.twin.service import TwinService\nimport sys, time\ns = TwinService()\n"
@@ -96,6 +107,94 @@ def skip_reasons(path: str) -> list[str]:
 def notice(text: str, title: str = "px2-tests") -> None:
     text = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
     print(f"::notice title={title}::{text}", flush=True)
+
+
+def expected_s(files: list[str], seconds: dict, jobs: int) -> float:
+    """From the push to all results, by the seconds each file took there."""
+    return SETUP_S + max(sum(float(seconds.get(f, 60)) for f in g) for g in split(files, seconds, jobs))
+
+
+def request_commit(repo: str, tool: str, branch: str, sha: str, req: dict) -> str:
+    """The commit that carries `req`: the tree of `tool` (a pushed commit with the workflow) plus the request file.
+    Its parents are the branch's last request and `sha`, so one plain push also brings the commit under test."""
+    def git(*a: str, env: dict | None = None, text: str | None = None) -> str:
+        r = subprocess.run(["git", "-C", repo, *a], input=text, capture_output=True, text=True, env=env, timeout=120, creationflags=NOWIN)
+        if r.returncode:
+            raise RuntimeError(f"git {a[0]}: {r.stderr.strip()[-160:]}")
+        return r.stdout.strip()
+    old = git("ls-remote", "origin", f"refs/heads/{branch}").split()
+    if old:
+        git("fetch", "-q", "--no-tags", "origin", old[0])
+    with tempfile.TemporaryDirectory(prefix="px2gh_") as d:
+        env = dict(os.environ, GIT_INDEX_FILE=os.path.join(d, "index"))
+        git("read-tree", tool, env=env)
+        blob = git("hash-object", "-w", "--stdin", text=json.dumps(req, indent=1) + "\n")
+        git("update-index", "--add", "--cacheinfo", f"100644,{blob},{REQUEST}", env=env)
+        tree = git("write-tree", env=env)
+    parents = [x for p in ([old[0]] if old else []) + [sha] for x in ("-p", p)]
+    return git("commit-tree", tree, *parents, "-m", f"test request: {len(req['files'])} file(s) of {sha[:10]}")
+
+
+def _api(slug: str, path: str):
+    q = urllib.request.Request(f"https://api.github.com/repos/{slug}{path}",
+                               headers={"User-Agent": "test-poll", "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(q, timeout=30) as r:
+        return json.load(r)
+
+
+def read_rows(notes: list[dict], files: list[str]) -> list[dict]:
+    """The rows in the notices of the `collect` job, only for files that were asked for; a broken notice counts for nothing."""
+    rows = []
+    for a in notes:
+        if a.get("title") != "px2-tests":
+            continue
+        try:
+            rows += [r for r in json.loads(a.get("message") or "") if isinstance(r, dict) and r.get("file") in files and r.get("v")]
+        except (ValueError, TypeError):
+            continue
+    return rows
+
+
+def run_batch(repo: str, sha: str, files: list[str], branch: str, tool: str = "origin/main", seconds: dict | None = None,
+              jobs: int = 14, nightly: bool = False, stop=lambda: False, api=_api, wait=time.sleep) -> tuple[list[dict], str]:
+    """Run `files` at commit `sha` on GitHub. Returns (rows as winder_suite's, an error text or "")."""
+    files, seconds = [f for f in files if f not in NOT_THERE], seconds or {}
+    if not files:
+        return [], ""
+    req = {"sha": sha, "jobs": jobs, "nightly": nightly, "files": files, "seconds": {f: round(float(seconds.get(f, 60))) for f in files}}
+    try:
+        url = subprocess.run(["git", "-C", repo, "remote", "get-url", "origin"], capture_output=True, text=True, creationflags=NOWIN).stdout
+        slug = re.search(r"github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?\s*$", url)[1]
+        c = request_commit(repo, tool, branch, sha, req)
+        p = subprocess.run(["git", "-C", repo, "push", "-q", "origin", f"{c}:refs/heads/{branch}"], capture_output=True, text=True,
+                           timeout=300, creationflags=NOWIN)
+        if p.returncode:
+            return [], "push refused: " + p.stderr.strip()[-160:]
+    except (RuntimeError, OSError, subprocess.TimeoutExpired, TypeError) as e:
+        return [], f"cannot send the request ({e})"[:200]
+    want = expected_s(files, seconds, jobs)
+    t0, nxt, run, misses = time.time(), 0.8 * want, None, 0
+    while time.time() - t0 < 2.5 * want + 1200:
+        if stop():
+            return [], "stopped"
+        if time.time() - t0 < nxt:
+            wait(0.5)
+            continue
+        nxt = time.time() - t0 + 60
+        try:
+            runs = api(slug, f"/actions/runs?head_sha={c}&per_page=1")["workflow_runs"]
+            run = runs[0] if runs else None
+            if run and run["status"] == "completed":
+                js = api(slug, f"/actions/runs/{run['id']}/jobs?per_page=100")["jobs"]
+                col = next((j for j in js if j["name"] == "collect"), None)
+                notes = api(slug, f"/check-runs/{col['id']}/annotations?per_page=50") if col else []
+                rows = read_rows(notes, files)
+                return rows, "" if len(rows) == len(files) else f"{len(files) - len(rows)} file(s) without an answer"
+        except (OSError, ValueError, KeyError, TypeError) as e:     # URLError and HTTPError are OSErrors
+            misses += 1
+            if getattr(e, "code", 0) in (403, 429) or misses > 5:
+                return [], f"GitHub does not answer ({getattr(e, 'code', '') or type(e).__name__})"
+    return [], "no result in time"
 
 
 def pack(rows: list[dict], size: int = 3900, most: int = 10) -> list[str]:
@@ -232,6 +331,14 @@ def collect() -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["try"] and len(sys.argv) > 4:
+        here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        t_ = time.time()
+        got, why_ = run_batch(here, sys.argv[3], sys.argv[4:], sys.argv[2], tool="HEAD")
+        for g_ in got:
+            print(json.dumps(g_))
+        print(f"{sum(g_['v'] == 'pass' for g_ in got)} of {len(sys.argv) - 4} passed in {(time.time() - t_) / 60:.1f} min. {why_}")
+        sys.exit(0 if not why_ else 1)
     modes = {"plan": plan, "warm": warm, "job": job, "collect": collect}
     if len(sys.argv) != 2 or sys.argv[1] not in modes:
         print(__doc__)
