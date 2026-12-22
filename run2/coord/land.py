@@ -125,6 +125,24 @@ def queue_lint_fails(wt):
     return "" if r.returncode == 0 else ((r.stdout + r.stderr).strip() or f"queue_lint exit {r.returncode}")
 
 
+def line_ending_fails(wt):
+    """CR bytes in a text file the branch changes, where main's copy has none, else "". Every merge runs
+    tests/test_line_endings.py: on 12-22 one landed note with CR endings turned all of them red."""
+    rc, out = git(wt, "diff", "--name-only", "--diff-filter=AMR", "main...HEAD")
+    bad = []
+    for f in out.splitlines() if rc == 0 else []:
+        try:
+            with open(os.path.join(wt, f), "rb") as fh:
+                b = fh.read()
+        except OSError:
+            continue
+        if b"\r\n" in b and b"\0" not in b:
+            old = subprocess.run(["git", "-C", wt, "show", f"main:{f}"], capture_output=True).stdout
+            if b"\r\n" not in old:
+                bad.append(f)
+    return ", ".join(bad)
+
+
 def land(a, br, ready):
     d = dirty(a.worktree)
     if d:
@@ -143,10 +161,17 @@ def land(a, br, ready):
         bad = queue_lint_fails(a.worktree)
         if bad:
             print("LAND_FAIL queue_lint (fix run2/QUEUE.json on the branch):", bad[-600:]); return 1
+        cr = line_ending_fails(a.worktree)
+        if cr:
+            print("LAND_FAIL line endings (write with newline='\\n'; every merge runs this test):", cr[-400:]); return 1
         if not ready(check_only=True):  # a merge started while rebasing: wait again
             continue
+        base = git(MAIN, "rev-parse", "main")[1]
         rc, out = git(MAIN, "merge", "--ff-only", br)
         if rc:
+            if git(MAIN, "merge-base", "--is-ancestor", base, br)[0] or git(MAIN, "rev-parse", "main")[1] != base:
+                print("main moved during the landing: waiting for the next gap", flush=True)     # two landings, one gap (12-22)
+                continue
             print("LAND_FAIL ff:", out[-300:]); return 1
         rc, out = git(MAIN, "push", "-q", "origin", "HEAD")
         print("LANDED", git(MAIN, "log", "--oneline", "-1")[1], "push ok" if rc == 0 else "PUSH_FAIL " + out[-200:])
