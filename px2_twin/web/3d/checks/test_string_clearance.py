@@ -53,5 +53,15 @@ def test_hairline_open_cad_part_still_tells_inside():
     n = np.cross(c[1] - c[0], c[2] - c[0])
     p = c.mean(0)
     n = n / np.linalg.norm(n)
-    got = {SC.centre_inside(tri, wt, p + s * 0.3 * n) for s in (1.0, -1.0)}
+    got = {SC.worst_depth(tri, wt, (p + s * 0.3 * n)[None], R)[2] for s in (1.0, -1.0)}
     assert got == {True, False}
+
+
+def test_winding_carried_along_a_line_equals_computed():
+    """The shortcut (a point far from every face keeps its neighbour's answer) against each point on its own."""
+    tri, _ = SC.closed_mesh(_split_box())
+    pts = np.c_[np.arange(-15.0, 15.0, 0.25), np.full(120, 1.0), np.full(120, 2.0)]
+    pts = np.r_[pts, pts[::40]]  # and jumps
+    _, w = SC.distance_winding(tri, pts, R)
+    assert w == pytest.approx([SC.winding(tri, p) for p in pts], abs=1e-9)
+    assert 0 < int((np.abs(w) > 0.5).sum()) < len(pts)
