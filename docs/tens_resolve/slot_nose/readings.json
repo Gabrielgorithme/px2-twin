@@ -1,0 +1,160 @@
+{
+ "faces": {
+  "new": 210,
+  "solved": 210,
+  "old": 210
+ },
+ "new_vs_solved_max_difference": 0.0,
+ "faces_changed_vs_old": 106,
+ "lowest_abs_y_of_a_changed_face": 3.26,
+ "slot_wall_faces": {
+  "n": 18,
+  "max_difference_to_old": 0.0
+ },
+ "Load": {
+  "parts_measured": [
+   65,
+   69
+  ],
+  "distance_changed_mm": {
+   "A. Riser-1/25mm Limb-2": [
+    35.29,
+    33.6046
+   ],
+   "A. Riser-1/25mm Limb-4": [
+    35.29,
+    33.6046
+   ],
+   "A. Riser-1/BottomCylLimbRetainer-1": [
+    null,
+    50.0977
+   ],
+   "A. Riser-1/BottomCylLimbRetainer-2": [
+    null,
+    50.0977
+   ],
+   "A. Riser-1/TopCylLimbRetainer-1": [
+    null,
+    50.1816
+   ],
+   "A. Riser-1/TopCylLimbRetainer-3": [
+    null,
+    50.1816
+   ],
+   "A. Slider-1/IgliCoating-1": [
+    14.4318,
+    14.0755
+   ],
+   "A. Slider-1/IgliCoating-5": [
+    15.8386,
+    15.7308
+   ],
+   "A. Slider-1/IgliCoating-6": [
+    14.4881,
+    14.1417
+   ],
+   "A. Slider-1/IgliCoating-7": [
+    15.8948,
+    15.7971
+   ],
+   "A. Slider-1/StopDowel3x24-2": [
+    4.8509,
+    5.0686
+   ],
+   "A. Slider-1/TriggerPivotPin-1": [
+    9.6327,
+    9.534
+   ],
+   "A. Slider-1/TriggerPivotPin-2": [
+    5.4585,
+    5.4534
+   ],
+   "A. Strings-1/LoadPrimaryString_ext-1": [
+    16.699,
+    16.9248
+   ]
+  },
+  "cable_mm": [
+   [
+    0.5213,
+    0.5213
+   ],
+   [
+    0.5213,
+    0.5213
+   ]
+  ],
+  "overlap_changed_mm3": {}
+ },
+ "Preload": {
+  "parts_measured": [
+   63,
+   67
+  ],
+  "distance_changed_mm": {
+   "A. Riser-1/25mm Limb Preload-3": [
+    41.9009,
+    41.0786
+   ],
+   "A. Riser-1/25mm Limb Preload-4": [
+    41.9009,
+    41.0786
+   ],
+   "A. Riser-1/BottomCylLimbRetainer-1": [
+    null,
+    50.0977
+   ],
+   "A. Riser-1/BottomCylLimbRetainer-2": [
+    null,
+    50.0977
+   ],
+   "A. Riser-1/TopCylLimbRetainer-1": [
+    null,
+    50.1816
+   ],
+   "A. Riser-1/TopCylLimbRetainer-3": [
+    null,
+    50.1816
+   ],
+   "A. Slider-1/IgliCoating-1": [
+    14.4318,
+    14.0755
+   ],
+   "A. Slider-1/IgliCoating-5": [
+    15.8386,
+    15.7308
+   ],
+   "A. Slider-1/IgliCoating-6": [
+    14.4881,
+    14.1417
+   ],
+   "A. Slider-1/IgliCoating-7": [
+    15.8948,
+    15.7971
+   ],
+   "A. Slider-1/StopDowel3x24-2": [
+    4.8509,
+    5.0686
+   ],
+   "A. Slider-1/TriggerPivotPin-1": [
+    9.6327,
+    9.534
+   ],
+   "A. Slider-1/TriggerPivotPin-2": [
+    5.4585,
+    5.4534
+   ]
+  },
+  "cable_mm": [
+   [
+    0.5215,
+    0.5215
+   ],
+   [
+    0.5215,
+    0.5215
+   ]
+  ],
+  "overlap_changed_mm3": {}
+ }
+}
