@@ -733,7 +733,8 @@ def run(m: Any, q: np.ndarray, m_bolt_g: float) -> FreeTipResult:
         q = q + dt / 6.0 * (v + 2 * v2 + 2 * v3 + v4)
         v = v + dt / 6.0 * (k1 + 2 * k2 + 2 * k3 + k4)
         if not math.isfinite(float(v[0])) or abs(float(v[0])) > 1e4:
-            raise FloatingPointError(f"unstable at {t * 1e3:.3f} ms: step {o.dt_us} us is too long for these pieces")
+            raise FloatingPointError(f"unstable at {t * 1e3:.3f} ms: step {o.dt_us} us too long, or pieces so short that a slack "
+                                     "node falls on the nock arc (32 pieces of 4.1 mm do, 24 of 5.6 mm do not)")
         if not contact and mb > 0.0:
             if vb < 0.0:
                 vn = min(0.0, vb + f_fr / mb * dt)

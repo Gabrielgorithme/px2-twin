@@ -74,7 +74,6 @@ def groups() -> dict[str, list[dict]]:
         ("locked", dict(n=8, end="cam", recover="end")), ("free", dict(n=8, split_ea=False)),
         ("free", dict(n=16, split_ea=False)))]
     conv = [dict(kind="free", n=n) for n in (1, 4, 6, 8, 12, 16, 24)]
-    conv += [dict(kind="free", n=32, dt=0.06)]  # the wave damping limits the step: 0.125 us is unstable at 32 pieces
     conv += [dict(kind="free", n=n, dt=dt) for n in (8, 16) for dt in (0.5, 0.125) if (n, dt) != (16, 0.5)]
     conv += [dict(kind="free", n=n, n_limb=24) for n in (8, 16)]
     conv += [dict(kind="free", n=16, n_cable=8), dict(kind="free", n=8, n_cable=16)]
@@ -83,6 +82,7 @@ def groups() -> dict[str, list[dict]]:
         dict(bearing_mu=0.0), dict(bearing_mu=0.15), dict(limb_eta=0.005), dict(limb_eta=0.05), dict(start="nock"),
         dict(tip=0.97), dict(tip=1.03))]
     sens += [dict(kind="free", n=16, ea=ea, zeta=0.025) for ea in (170.0, 250.0)]  # the two largest one-at-a-time effects together
+    sens += [dict(kind="free", n=n, ea=170.0, zeta=0.025) for n in (8, 24)]  # that corner is the highest: is it converged
     sens += [dict(kind="lumped", zeta=z) for z in (0.0, 0.025, 0.1)]
     loads = []
     for case, ea in (("E37", 222.5), ("E37", 170.0), ("E37", 209.0), ("E37", 250.0), ("E35", 222.5), ("E35", 170.0), ("E35", 250.0)):

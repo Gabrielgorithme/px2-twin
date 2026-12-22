@@ -42,7 +42,9 @@ On BAL-04's build the same change takes 1709 to 1282 N. The 32 % was that end co
 <!--/CONV-->
 
 Time step: 0.5, 0.25 and 0.125 us agree within 0.1 % at 8 pieces, 0.25 and 0.125 us at 16. Limb pieces 12 and 24 agree within
-0.2 %. The wave damping limits the step: 32 pieces are unstable at 0.125 us and 48 at 0.06 us (48 was not pursued).
+0.2 %. **24 pieces is the finest this model runs.** With 32 (4.1 mm each) or 48 the run blows up at any step: 0.13 ms after
+release the string is slack for a moment and its first node falls onto the nock's 2.6 mm arc, where the model has no contact.
+The convergence claim rests on 8, 16 and 24 pieces (spread 3.8 % on the cable; 1.3 % from 12 up).
 
 ## 3. Bolt mass, cord stiffness, limb stiffness (16 pieces against the lumped model)
 
@@ -72,7 +74,7 @@ Time step: 0.5, 0.25 and 0.125 us agree within 0.1 % at 8 pieces, 0.25 and 0.125
 | 35 | 250 | 400 | 289 | 612 | 779 | 771 | 719 | 0.85 | 0.85 |
 <!--/LOADS-->
 
-## 4. What moves the 190 gr value (16 pieces, one input at a time)
+## 4. What moves the 190 gr value (16 pieces)
 
 <!--SENS-->
 | Change | Tp | Ts | Axle | Limb tips |
@@ -89,33 +91,45 @@ Time step: 0.5, 0.25 and 0.125 us agree within 0.1 % at 8 pieces, 0.25 and 0.125
 | limb loss factor 0.005 | 560 | 1295 | 1581 | 1317 |
 | limb loss factor 0.05 | 554 | 1289 | 1572 | 1327 |
 | tip assembly mass x 0.97 | 552 | 1271 | 1551 | 1301 |
+| released from the nock, not the nut | 567 | 1287 | 1591 | 1345 |
+| string damping zeta 0.025, EA 250 | 616 | 1299 | 1582 | 1337 |
+| tip assembly mass x 1.03 | 560 | 1312 | 1601 | 1343 |
+| string damping zeta 0.025, EA 170 | 561 | 1431 | 1662 | 1427 |
 <!--/SENS-->
 
-String damping is the input that matters and it is assumed (zeta 0.05, as BAL-02). With none at all the cable load would
-pass today's 1416 N; the lumped model barely sees it (1436 N at zeta 0).
+String damping and cord stiffness together matter most, and the damping is assumed (zeta 0.05, as BAL-02). The softest cord with
+half the damping gives the top of the range, 1431 N at 16 pieces (1372 and 1420 at 8 and 24),
+1 % above today's 1416.
+With no damping at all, which no cord reaches, the cable load is 1478 N (one run, not checked at other piece counts); the lumped
+model gives 1436 N there.
 
 ## 5. Parts
 
 <!--PARTS-->
 | Part | Spot | Load | u today | u, free tip | u, top of range | Target u | Load at target, N | Passes | Label | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Cam, today's CAD | worst spot | Ts | 1.02 | **0.93** | 0.97 | 0.77 | 1065 | **no** | simulated | docs/cam_stronger/fe_balanced.json |
-| Cam, stronger shape s13 | worst spot | Ts | 0.76 | **0.69** | 0.72 | 0.77 | 1431 | yes | simulated | docs/cam_stronger/fe_balanced.json |
-| Cable knob | lip, worst clamp | Ts | 0.79 | **0.77** | 0.77 | 0.85 | 1621 | yes | simulated, clamp assumed | docs/as_size_fe/report.json |
-| Cable knob | groove | Ts | 0.20 | **0.18** | 0.18 | 0.85 | 6148 | yes | simulated | docs/handoffs/FE-KNOB.md |
-| Knob screw M6x20 12.9 | one shot, on yield | Ts | 0.74 | **0.70** | 0.72 | 0.85 | 1757 | yes | assumed (hand, upper bound) | docs/dryfire/rejudge/rejudge.py |
-| Knob screw M6x20 12.9 | fatigue, bending | Ts | 0.91 | **0.83** | 0.86 | 0.85 | 1327 | at the value, not at the top | assumed (hand, upper bound) | docs/reviews/LOADPATH_2026-12-22.md item 4 |
-| Tensioner | knob slot edge | Ts | 0.53 | **0.48** | 0.50 | 0.85 | 2289 | yes | simulated | docs/dryfire/rejudge/rejudge.py |
-| Tensioner | rear corner R3 | Ts | 0.48 | **0.44** | 0.45 | 0.85 | 2509 | yes | simulated | docs/tens_resolve/corner/final.json |
+| Cam, today's CAD | worst spot | Ts | 1.02 | **0.93** | 1.03 | 0.77 | 1065 | **no** | simulated | docs/cam_stronger/fe_balanced.json |
+| Cam, stronger shape s13 | worst spot | Ts | 0.76 | **0.69** | 0.77 | 0.77 | 1431 | yes | simulated | docs/cam_stronger/fe_balanced.json |
+| Cable knob | lip, worst clamp | Ts | 0.79 | **0.77** | 0.80 | 0.85 | 1621 | yes | simulated, clamp assumed | docs/as_size_fe/report.json |
+| Cable knob | groove | Ts | 0.20 | **0.18** | 0.20 | 0.85 | 6148 | yes | simulated | docs/handoffs/FE-KNOB.md |
+| Knob screw M6x20 12.9 | one shot, on yield | Ts | 0.74 | **0.70** | 0.75 | 0.85 | 1757 | yes | assumed (hand, upper bound) | docs/dryfire/rejudge/rejudge.py |
+| Knob screw M6x20 12.9 | fatigue, bending | Ts | 0.91 | **0.83** | 0.92 | 0.85 | 1327 | at the value, not at the top | assumed (hand, upper bound) | docs/reviews/LOADPATH_2026-12-22.md item 4 |
+| Tensioner | knob slot edge | Ts | 0.53 | **0.48** | 0.53 | 0.85 | 2289 | yes | simulated | docs/dryfire/rejudge/rejudge.py |
+| Tensioner | rear corner R3 | Ts | 0.48 | **0.44** | 0.48 | 0.85 | 2509 | yes | simulated | docs/tens_resolve/corner/final.json |
 | Limb clamp | axle bore end | pin | 0.51 | **0.45** | 0.47 | 0.85 | 3011 | yes | simulated | docs/dryfire/rejudge/rejudge.py |
 | Limb clamp | wall beside the limb slot | pin | 0.42 | **0.37** | 0.39 | 0.85 | 3632 | yes | simulated | docs/dryfire/rejudge/rejudge.py |
 | Axle pin 6x25 | bending, on yield | pin | 0.21 | **0.19** | 0.20 | 0.85 | 7209 | yes | assumed (hand) | docs/as_size/hand_checks.json |
-| Bearing HK0608 (Koyo) | static rating 1950 N | pin | 0.93 | **0.81** | 0.85 | 0.85 | 1657 | yes | simulated load, maker's rating | docs/reviews/CAM_BEARING_2026-12-14.md |
-| Bearing HK0608 (SKF) | static rating 1730 N | pin | 1.05 | **0.91** | 0.96 | 0.85 | 1470 | **no** | simulated load, maker's rating | docs/reviews/CAM_BEARING_2026-12-14.md |
-| Tensioner M4x12 12.9 | shear, cable pull only | Ts | 0.19 | **0.17** | 0.18 | 0.85 | 6288 | yes | assumed (hand) | docs/dryfire/rejudge/rejudge.py |
-| Tensioner M4x12 12.9 | with twist, 4 M4x18 per half | Ts | 0.46 | **0.44** | 0.45 | 0.85 | 4306 | yes | assumed (hand, upper bound) | docs/reviews/LOADPATH_CHECK_2026-12-22.md item 1 |
-| Tensioner M4x12 12.9 | with twist, inner 2 M4x18 only | Ts | 0.58 | **0.56** | 0.57 | 0.85 | 3407 | yes | assumed (hand, upper bound) | docs/reviews/LOADPATH_CHECK_2026-12-22.md item 1 |
+| Bearing HK0608 (Koyo, his choice) | static rating 1950 N | pin | 0.93 | **0.81** | 0.85 | 0.85 | 1657 | at the value, not at the top | simulated load, maker's rating | docs/reviews/CAM_BEARING_2026-12-14.md |
+| Bearing HK0608 (SKF, not the chosen make) | static rating 1730 N | pin | 1.05 | **0.91** | 0.96 | 0.85 | 1470 | **no** | simulated load, maker's rating | docs/reviews/CAM_BEARING_2026-12-14.md |
+| Tensioner M4x12 12.9 | shear, cable pull only | Ts | 0.19 | **0.17** | 0.19 | 0.85 | 6288 | yes | assumed (hand) | docs/dryfire/rejudge/rejudge.py |
+| Tensioner M4x12 12.9 | with twist, 4 M4x18 per half | Ts | 0.46 | **0.44** | 0.46 | 0.85 | 4306 | yes | assumed (hand, upper bound) | docs/reviews/LOADPATH_CHECK_2026-12-22.md item 1 |
+| Tensioner M4x12 12.9 | with twist, inner 2 M4x18 only | Ts | 0.58 | **0.56** | 0.58 | 0.85 | 3407 | yes | assumed (hand, upper bound) | docs/reviews/LOADPATH_CHECK_2026-12-22.md item 1 |
 <!--/PARTS-->
+
+"Top of range" is the worst 190 gr run of section 4 without the zeta 0 row. The cam's target is his margin of 1.3 (rule row 26,
+kept). The bearing's static rating is a guideline closed by his choice of the Koyo (row 27). The knob screw's fatigue figure is
+a hand upper bound without friction. Twist share on each Tensioner M4x12: 1493 N with four M4x18 per half, 2170 N with the inner
+two only, from 87 N m per half held at today's value (not scaled down).
 
 ## What this does not settle
 - Bolt speed reads 48.4 m/s against the lumped 46.4. It is a side result, not checked against anything; do not use it.
