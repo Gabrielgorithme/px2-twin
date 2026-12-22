@@ -3424,6 +3424,8 @@ def T113_slow_tests_go_to_winder_and_only_this_pc_marks_red():
         assert r2.winder_suite_step(cfg, st, ev) == "ran"           # a heavy task runs here: Winder works on
         assert seen == [("abc1234567" + "0" * 30, sorted(names), "not quick")] and during == ["busy"] and not runs, (seen, during, runs)
         assert not st.get("main_red"), "Winder marked main red"
+        kept = [json.loads(ln) for ln in open(os.path.join(r2.STATE, "winder_suite.jsonl"), encoding="utf-8")]
+        assert [r["v"] for r in kept] == ["pass", "fail", "skip", "none"] and kept[0]["sha"] == "abc1234567", kept
         assert r2.slow_pending(st)["files"] == 2, r2.slow_pending(st)
         assert r2.winder_suite_step(cfg, st, ev) == "idle", "a file it tried went back to Winder"
         st["tasks"]["H"]["status"] = "done"

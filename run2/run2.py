@@ -4023,6 +4023,11 @@ def winder_suite_step(settings: dict, st: dict, stop: threading.Event) -> str:
 
     def note(row: dict) -> None:
         seen.append(row)
+        try:        # what failed there and why: Winder's own logs are overwritten by the next batch
+            with open(os.path.join(STATE, "winder_suite.jsonl"), "a", encoding="utf-8", newline="\n") as fh:
+                fh.write(json.dumps({"t": now_iso(), "sha": sha[:10], **row}) + "\n")
+        except OSError:
+            pass
         with STATE_LOCK:
             live = {winder_key(st, j) for j in (st.get("post_merge") or [])} | {winder_key(st, None), key}
             w = {k: v for k, v in (st.get("winder_suite") or {}).items() if k in live}
