@@ -68,10 +68,20 @@ Moved 2026-12-22, after a pass on d3d11 on Winder (over SSH). Seconds the browse
 | `test_toy_shot::test_play_shot` | 168 (80-472) | 115 | all equal but download times |
 | `test_toy_shell` default page and Play | 117 (90-135) | 12 | writes no report: same assertions pass |
 | `test_toy_shell` first use, empty cache | 100 (85-214) | 74 | writes no report: same assertions pass |
+| `test_view_mesh::test_view_mesh_browser` | 150 (135-190) | 16 | equal but timings |
+| `test_limb_root_twin::test_limb_root_twin_browser` | 255 (222-307) | 15 | equal but timings |
+| `test_toy_loads::test_toy_loads` | 173 (75-276) | 57 | all 634 equal |
 
-Still on SwiftShader, not compared yet: `test_fe_tex`, `test_toy_fe`, `test_toy_loads`, `test_limb_root_twin`,
-`test_view_mesh` (FE detail is full on a graphics card, lite on SwiftShader), `test_outline_merge`, `test_va_edge`
-(pixels), `test_toy_trigger`, `test_string_wrap`, `test_ws2d` and the `--dump-dom` files.
+`test_view_mesh` and `test_limb_root_twin` open their page with `&fedetail=lite`, the page's own switch
+(`fe_stress.js detailLevel`): the light stress detail SwiftShader picks by itself stays what they test on a graphics
+card. `test_toy_loads` shows no stress colours. That the page picks light detail by itself on a software renderer is
+checked by `test_va_black::test_accuracy_tag`, without the switch: that file stays on SwiftShader.
+
+Compared, not moved: `test_toy_fe` (39 s on the card, 237 s on SwiftShader). It is red on main with both, and the card
+only changes which assertion is reached first: the model-against-model part, the live peaks and the counters are equal;
+in Play the parts' second files land later on SwiftShader. Move it, with `&fedetail=lite`, once it is green.
+Still on SwiftShader, not compared yet: `test_fe_tex`, `test_outline_merge`, `test_va_edge` (pixels),
+`test_toy_trigger`, `test_string_wrap`, `test_ws2d` and the `--dump-dom` files.
 
 Stage-2 comparison (idle PC, one pytest at a time, warm build cache, same commit):
 1. For each pilot test, run it twice per backend, alternating: `PX2_WEBGL=swiftshader`, `d3d11`, `swiftshader`, `d3d11`,

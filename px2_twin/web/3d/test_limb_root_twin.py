@@ -377,6 +377,7 @@ window.__lr = null; window.__lrStage = "start";
 
 
 def test_limb_root_twin_browser(twin_server):
+    from browser_flags import gpu_flags
     from browser_life import Headless
     from headless_dump import alive, kill_profile
     from render_checks import BROWSERS, QUIET_FLAGS
@@ -393,14 +394,14 @@ def test_limb_root_twin_browser(twin_server):
     )
     with urllib.request.urlopen(warm, timeout=180) as r:
         assert r.status == 200
-    gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-    hb = Headless(browser, 1600, 1000, gpu, QUIET_FLAGS, tag="px2limbroot_")
+    hb = Headless(browser, 1600, 1000, gpu_flags(), QUIET_FLAGS, tag="px2limbroot_")
     try:
         c = hb.page()
         c.call("Page.enable")
         c.call("Runtime.enable")
         c.keep_visible()
-        c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&theme=light")
+        # fedetail=lite: the light stress detail SwiftShader picks by itself, kept on a graphics card (fe_stress.js)
+        c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&theme=light&fedetail=lite")
         c.wait("!!(window.PX2V && window.PX2V.ready === true && window.PX2V.limbRoot)", 600)
         c.js(JS_RUN, await_promise=False)
         c.wait("!!window.__lr", 1500)
