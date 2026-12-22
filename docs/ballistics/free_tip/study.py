@@ -74,7 +74,7 @@ def groups() -> dict[str, list[dict]]:
         ("locked", dict(n=8, end="cam", recover="end")), ("free", dict(n=8, split_ea=False)),
         ("free", dict(n=16, split_ea=False)))]
     conv = [dict(kind="free", n=n) for n in (1, 4, 6, 8, 12, 16, 24)]
-    conv += [dict(kind="free", n=32, dt=0.125), dict(kind="free", n=48, dt=0.06)]
+    conv += [dict(kind="free", n=32, dt=0.06)]  # the wave damping limits the step: 0.125 us is unstable at 32 pieces
     conv += [dict(kind="free", n=n, dt=dt) for n in (8, 16) for dt in (0.5, 0.125) if (n, dt) != (16, 0.5)]
     conv += [dict(kind="free", n=n, n_limb=24) for n in (8, 16)]
     conv += [dict(kind="free", n=16, n_cable=8), dict(kind="free", n=8, n_cable=16)]
@@ -82,6 +82,8 @@ def groups() -> dict[str, list[dict]]:
         dict(zeta_wave=0.02), dict(zeta_wave=0.15), dict(zeta=0.0), dict(zeta=0.025), dict(zeta=0.1), dict(split_ea=False),
         dict(bearing_mu=0.0), dict(bearing_mu=0.15), dict(limb_eta=0.005), dict(limb_eta=0.05), dict(start="nock"),
         dict(tip=0.97), dict(tip=1.03))]
+    sens += [dict(kind="free", n=16, ea=ea, zeta=0.025) for ea in (170.0, 250.0)]  # the two largest one-at-a-time effects together
+    sens += [dict(kind="lumped", zeta=z) for z in (0.0, 0.025, 0.1)]
     loads = []
     for case, ea in (("E37", 222.5), ("E37", 170.0), ("E37", 209.0), ("E37", 250.0), ("E35", 222.5), ("E35", 170.0), ("E35", 250.0)):
         for gr in (190.0, 250.0, 400.0):
@@ -125,7 +127,7 @@ def one(j: dict) -> dict:
                         psi = (psi + np.pi) % (2 * np.pi) - np.pi
                         w["delta"][a, c] -= 2e3 * r * max(-psi, 0.0)
             f = Fields(fam, ea, k["polys"][0], wrap_table=w)
-        r = simulate(f, g, k["e_shot"], k["x_l"], dt_us=0.5)
+        r = simulate(f, g, k["e_shot"], k["x_l"], dt_us=0.5, **{a: j[a] for a in ("zeta",) if a in j})
         pk = dict(Tp=r.Tp_peak_N, Ts=r.Ts_peak_N, pin=r.axle_peak_N, clamp=r.clamp_peak_N)
         out = dict(v=r.v_bolt_mps, KE=r.KE_bolt_J, t_exit=r.t_exit_ms, res_mJ=1e3 * r.energy_residual_max_J, peaks=pk, t_Ts=r.Ts_peak_t_ms)
     elif kind == "bal11":
@@ -181,6 +183,8 @@ def main(args: list[str]) -> None:
             p = r["peaks"]
             print(key(j), f"v {r['v']:.2f} Tp {p['Tp']:.0f} Ts {p['Ts']:.0f} pin {p['pin']:.0f} clamp {p['clamp']:.0f}",
                   f"tTs {r['t_Ts']:.2f} tx {r['t_exit']:.2f} res {r['res_mJ']:.2f} {r['secs']}s", flush=True)
+            if OUT.exists():  # another batch may have written meanwhile
+                db = json.loads(OUT.read_text(encoding="utf-8")) | db
             OUT.write_text(json.dumps(db, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
 
 

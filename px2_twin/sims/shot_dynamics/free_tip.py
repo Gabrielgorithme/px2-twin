@@ -449,14 +449,23 @@ class FreeTip:
             y[idx] = z * xs[idx]
             return y
 
-        r = least_squares(lambda z: (sub.forces(full(z), zero, kink)["Q"] / scl)[idx], z0[idx] / xs[idx], x_scale="jac",
-                          xtol=1e-14, ftol=1e-14, gtol=1e-12, max_nfev=400)
-        worst = float(np.abs(r.fun).max())
-        if worst > 0.05:
-            raise ValueError(f"static state not found: worst residual {worst:.3g} N")
-        z = full(r.x)
+        worst = math.inf
+        for dphi in (0.0, -0.01, 0.01, -0.02):  # a guess with a slack cord can run to the unstrung bow: turn the cam a little
+            z0[5] = q[5] + dphi
+            sub.al = [None, None]
+            try:
+                r = least_squares(lambda z: (sub.forces(full(z), zero, kink)["Q"] / scl)[idx], z0[idx] / xs[idx],
+                                  x_scale="jac", xtol=1e-14, ftol=1e-14, gtol=1e-12, max_nfev=400)
+            except ValueError:  # no tangent
+                continue
+            z = full(r.x)
+            st = sub.forces(z, zero, kink)
+            worst = float(np.abs(r.fun).max())
+            if worst <= 0.05 and st["tp"][0] > 0.0 and st["ts"][0] > 0.0:
+                break
+        else:
+            raise ValueError(f"static state not found: worst residual {worst:.3g} N, or a slack cord")
         q[:6], q[self.il] = z[:6], z[6:]
-        st = sub.forces(z, zero, kink)
         self.static_info = dict(Tp=float(st["tp"][0]), Ts=float(st["ts"][0]), U_J=2 * st["U"], Ulimb_J=2 * st["Ulimb"],
                                 hook_N=float(-2 * st["Q"][0]), root_M_Nm=float(st["root_M"]), P_N=st["P"], res_N=worst)
         ky, rk, _, axle, cen = self._place(q, kink)
