@@ -1,0 +1,109 @@
+{
+ "task": "PLATE-ROUNDS-CAD",
+ "date": "2026-12-22",
+ "label": "measured from CAD (SolidWorks API): the three files read back from disk after the save, then PX2 opened read-only and closed without saving",
+ "approval": "Gabriel's standing rule 12-19 / 12-21 (geometry margin without asking); spec run2/specs/PLATE-ROUNDS-CAD.md",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-22_PLATE-ROUNDS-CAD_run2.zip",
+  "zip_sha256": "86656b7571bbe3deb69266b792470cec93e1a29283b2154902fde9651bd8bb9e"
+ },
+ "inventory": {
+  "files": 230,
+  "identical": 227,
+  "changed": {
+   "Components/PlateSliderV3_M.SLDPRT": [
+    "2ea9d6a4c5b12004",
+    "efde1ad9d2c9bcec"
+   ],
+   "Components/IgliCoating.SLDPRT": [
+    "0fd5b442e2b461a1",
+    "e3873e6f7767f3e5"
+   ],
+   "Fasteners/M2.5/M2.5x16.SLDPRT": [
+    "f9e605f97f1144e4",
+    "be1fa3ac8c756ee1"
+   ]
+  }
+ },
+ "parts": {
+  "Components/PlateSliderV3_M.SLDPRT": {
+   "volume_mm3": [
+    913.031,
+    915.382
+   ],
+   "mass_g": 2.572,
+   "new_features": [
+    {
+     "name": "Fillet_LaneToHead_R1.2",
+     "dims": {
+      "D1": 1.2
+     }
+    },
+    {
+     "name": "Fillet_RecessFloor_R0.3",
+     "dims": {
+      "D1": 0.3
+     }
+    }
+   ]
+  },
+  "Components/IgliCoating.SLDPRT": {
+   "volume_mm3": [
+    1196.046,
+    1195.086
+   ],
+   "mass_g": 1.482,
+   "new_features": [
+    {
+     "name": "LinerRelief",
+     "dims": {
+      "R_mill": 1.1,
+      "SlotLength": 1.55,
+      "FromBowl_z": 0.5559,
+      "FromBowl_x": 0.3058
+     }
+    },
+    {
+     "name": "Cut-LinerRelief",
+     "dims": {
+      "R_mill": 1.1,
+      "SlotLength": 1.55,
+      "FromBowl_z": 0.5559,
+      "FromBowl_x": 0.3058
+     }
+    }
+   ]
+  },
+  "Fasteners/M2.5/M2.5x16.SLDPRT": {
+   "volume_mm3": [
+    114.49,
+    114.313
+   ],
+   "mass_g": 0.88,
+   "new_features": [
+    {
+     "name": "Chamfer_BearingEdge_dw4.18",
+     "dims": {
+      "D1": 0.16,
+      "D2": 785.3982
+     }
+    }
+   ]
+  }
+ },
+ "unchanged_sha256": {
+  "NutV2": "9614f194cbad90b3",
+  "PlateSliderV3": "d0f6faed293fe3a2",
+  "MirrorSliderBody_MidPlateV2": "6011308b6fbed3aa",
+  "A. Slider": "bdefac7451b4e8c3",
+  "PX2.SLDASM": "19747efdf4e53dab"
+ },
+ "rebuild_errors": 0,
+ "underdefined_sketches": 0,
+ "inventory_diff": "clean on all three",
+ "PX2": {
+  "Load_whats_wrong": [],
+  "Preload_whats_wrong": [],
+  "max_component_move_mm": 0.0
+ }
+}
