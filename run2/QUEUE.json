@@ -268,10 +268,12 @@
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "CAD-RESYNC-NEXT",
     "TENSIONER-FILLET-REJUDGE",
     "ALLOWABLE-7075"
    ],
    "dep_reason": {
+    "CAD-RESYNC-NEXT": "the twin mesh must be his 12-22 Tensioner first: the exporter refuses the old one, 1.01 mm off",
     "TENSIONER-FILLET-REJUDGE": "exports that task's solve",
     "ALLOWABLE-7075": "both write the 7075 allowables of the twin's fields and rows"
    },
