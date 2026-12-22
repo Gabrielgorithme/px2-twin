@@ -20,6 +20,7 @@ DESIGN_LOCK "Precision", rule 1, rule 2 (look locked); `lock/3_trigger.md`.
 1. Which of the three parts' solves exist for today's shape. Output: part / solve / shape hash.
 2. Solve what is missing at the same load cases (600 N strength case; latched 331 N), block contact at two densities. Output: MPa, u, old beside new.
 3. Export; superseded fields to `_archive/`. Output: manifest entry.
+   Until a part's field is of today's shape, the twin's quiet marker says "older shape" on it: PlateSliderV3_M too (0.38 mm off; its newer solve 4187590c626daff2 is not registered: register it here). Output: parts marked, parts done.
 4. A test that a field's source shape is the part now shown (volume or hash), for every part, listing today's exceptions with the task that ends each. Output: the list.
 
 ## Done when
