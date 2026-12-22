@@ -142,5 +142,25 @@
    },
    "step_volume_mm3": 3284.303
   }
+ },
+ "envelope": {
+  "Tensioner": {
+   "method_check_old_mesh_vs_old_file_mm2": 145.536,
+   "area_mm2": [
+    462.673,
+    624.742
+   ],
+   "added_mm2": 165.013,
+   "removed_mm2": 2.944
+  },
+  "HandleLeft": {
+   "method_check_old_mesh_vs_old_file_mm2": 2.815,
+   "area_mm2": [
+    225.645,
+    227.396
+   ],
+   "added_mm2": 2.707,
+   "removed_mm2": 0.956
+  }
  }
 }

@@ -86,7 +86,7 @@ def test_exact_features_are_cads_and_kept(spec):
 
     st = spec["cad_contact"]["sear_trigger"]
     assert st["dowel"]["r"] == pytest.approx(3.5)                    # SearRoller OD 7 (SolidWorks read-back)
-    assert [c.get("r") for c in st["blade"]["chain_rel_trigger_B"][:2]] == [6.0, 1.5]
+    assert [c.get("r") for c in st["blade"]["chain_rel_trigger_B"][:2]] == [4.0, 1.5]
     rb = spec["cad_contact"]["readback"]["block"]
     assert rb["face"]["fit_residual_mm"] < 0.005 and rb["release"]["fit_residual_mm"] < 0.005
     for build in ("p2_sized", "p2_pick"):

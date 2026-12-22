@@ -32,7 +32,7 @@ gd = cs.guard(cs.read_json(rec_path)["parts"], ref, reg)
 print("guard on scratch reference:", gd["verdict"], [f["message"] for f in gd["findings"] if f["refuse"]])
 if gd["verdict"] != "PASS":
     sys.exit(1)
-rc = cs.main(["cosmetic", "--record", rec_path, "--mesh-id", mesh_id, "--task", "CAD-RESYNC-NEXT"])
+rc = cs.main(["cosmetic", "--record", rec_path, "--mesh-id", mesh_id, "--task", "CAD-RESYNC-NEXT", "--no-viewer"])
 assert cs.sha256(REPO / "data" / "cad_sync" / "reference.json") == committed_hash, "committed reference changed!"
 print("committed reference unchanged:", committed_hash)
 sys.exit(rc)
