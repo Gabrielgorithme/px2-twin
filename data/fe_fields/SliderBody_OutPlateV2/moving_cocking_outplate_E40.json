@@ -2289,5 +2289,12 @@
     61282
    ]
   }
- ]
+ ],
+ "light_level": {
+  "governing_vm_MPa": 151.54,
+  "light_vm_MPa": 151.5,
+  "reads_low_pct": 0.03,
+  "moving_reads_low_pct_max": 6.89,
+  "n_positions": 462
+ }
 }

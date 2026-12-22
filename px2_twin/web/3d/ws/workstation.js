@@ -229,7 +229,8 @@ function renderContour(i) {
     const sum = entry?.summary;
     const frameSig = `fe|${W.payloadGen}|${fe.caseOverride}|${fe.scaleMode}|${!!fe.scales}|${fe.data?.size ?? 0}|${BANDS}`;
     const interp = Object.values(fe.state || {}).some((s) => s?.scaleInfo?.interpolated); // LATCH-FILL legend line
-    const structSig = `${frameSig}|${sum?.id || ""}|${!!sum?.stale}|${interp}`;
+    const light = entry?.detailLevel === "lite" && !!sum?.light_accuracy; // DMESH-LITE-PEAK: ≈ of the light level
+    const structSig = `${frameSig}|${sum?.id || ""}|${!!sum?.stale}|${interp}|${light}`;
     if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "fe") {
       const fieldOnly = W._contourRefs?.mode === "fe" && W.lastContourFrameSig === frameSig;
       W.lastContourStructSig = structSig;
