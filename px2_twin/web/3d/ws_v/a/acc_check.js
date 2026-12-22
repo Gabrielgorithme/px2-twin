@@ -38,6 +38,8 @@ export async function runAccCheck() {
       await wait(50);
       if (Object.values(fe.state).some((x) => x.kind === "fe")) break;
     }
+    // ACC-TAG-BASE: fields land one after the other (slices.js): the counts below are taken once all shown ones have
+    for (let k = 0; k < 400 && fe.priorityLoading.size; k++) await wait(50);
     V.setSample(101); await wait(150); V.setSample(100);
     V.refreshEffort?.();
     await wait(400);

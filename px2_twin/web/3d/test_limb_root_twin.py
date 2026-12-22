@@ -83,6 +83,178 @@ def test_twin_file_served_and_not_a_field():
     assert "twin_limb_root" not in json.dumps(discover_fe_fields())
 
 
+# ------------------------------------------------------------------------------------------------ browser, no app server
+JS_STARTUP = r"""
+(async () => {
+  const THREE = await import("three");
+  const { Animator } = await import("/web/3d/animate.js");
+  const { LimbRootView } = await import("/web/3d/fe_limb_root.js");
+  const { OverlayRegistry } = await import("/web/3d/overlays.js");
+  const { applied, bootLook, look } = await import("/web/3d/ws_v/a/va_look.js");
+  const until = async (ok) => { const t0 = performance.now(); while (!ok()) { if (performance.now() - t0 > 8000) throw new Error("no: " + ok); await new Promise((r) => setTimeout(r, 20)); } };
+
+  // a straight limb with the CAD section (5 x 30 mm, R 2.5 rounds) and its R 2.5 round ends 0.3 mm past the patches; the
+  // limb-tip frame ST at s 182 (the mesh sets up to 12-14) or at the clamp mouth, s 212.158 (since 12-17)
+  const RR = 2.5, HW = 12.5, S0 = 28, ST = S0 + Number(new URLSearchParams(location.search).get("tip")), END = S0 + 212.158 + 17.3, U = [Math.cos(0.26), Math.sin(0.26)], O = [-320, 60];
+  const at = (s, n = 0) => [O[0] + s * U[0] - n * U[1], O[1] + s * U[1] + n * U[0]];
+  const ring = [];
+  for (const [z, a0] of [[HW, 0], [-HW, Math.PI]]) for (let k = 0; k <= 16; k++) { const a = a0 + (Math.PI * k) / 16; ring.push([RR * Math.cos(a), z + RR * Math.sin(a)]); }
+  const P = [], st = [], off = [], I = [], m = ring.length;
+  const S = [-30.3], D = [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 2.5]; // stations: dense in the round ends
+  for (const d of D) S.push(-30.3 + d);
+  for (let s = -27; s < END - 2.6; s += 2) S.push(s);
+  for (const d of [...D].reverse()) S.push(END - d);
+  S.push(END);
+  for (const s of S) {
+    const d = Math.min(s + 30.3, END - s), h = d >= RR ? 1 : Math.sqrt(Math.max(0, RR * RR - (RR - d) ** 2)) / RR;
+    for (const [n, z] of ring) { P.push(...at(s, n * h), z); st.push(s); off.push(n * h); }
+  }
+  for (let i = 0; i + 1 < st.length / m; i++) for (let j = 0; j < m; j++) { const a = i * m + j, b = i * m + ((j + 1) % m); I.push(a, a + m, b, b, a + m, b + m); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(P), 3));
+  g.setIndex(I);
+  const tip = { M: new THREE.Matrix4() };
+  const lb = { sid: "limb", node: "limb#1", zc: 0, P0: Float32Array.from(P), st, off, s0: S0, sT: ST, Lcad: ST - S0, tip,
+    centreline: Array.from({ length: 106 }, (_, k) => at((ST * k) / 105)), part: { mesh: new THREE.Mesh(g) } };
+  const anim = Object.create(Animator.prototype);
+  anim.limbs = { limb: lb };
+  const bend = (R) => { // the free length on a circle of radius R, the tip riding on its end (Animator's own rule)
+    const L = ST - S0, on = (s) => { const x = R * Math.sin(s / R), y = R * (1 - Math.cos(s / R)), p = at(S0); return [p[0] + x * U[0] - y * U[1], p[1] + x * U[1] + y * U[0]]; };
+    const e = on(L), c = at(ST);
+    tip.M.makeTranslation(e[0], e[1], 0).multiply(new THREE.Matrix4().makeRotationZ(L / R)).multiply(new THREE.Matrix4().makeTranslation(-c[0], -c[1], 0));
+    anim.deformLimb(lb, Array.from({ length: 41 }, (_, k) => on((L * k) / 40)));
+  };
+
+  // the page's own parts: the switch behind PX2V.setFeStress, the patches, the startup steps
+  const overlays = new OverlayRegistry(new THREE.Scene(), document.body);
+  overlays.register({ key: "stress", defaultOn: true });
+  overlays.register({ key: "fe_stress" });
+  const V = window.PX2V = { ready: false, S: {}, overlays }, feOn = () => overlays.state.fe_stress.enabled;
+  const view = new LimbRootView(new THREE.Scene());
+  view.data = await (await fetch("/twin_limb_root.json")).json();
+  const mat = new THREE.MeshStandardMaterial({ flatShading: true });
+  const feStress = { overlayMaterial: () => mat, pickSummary: () => ({ load_case: "latched_E35" }) };
+  const draw = (R) => {
+    bend(R);
+    view.sync({ anim, feOn: feOn(), mesh: null, feStress, payload: null, sampleIdx: 0, look: "" });
+    const r = view.rigs.get("limb"), l = view.state().limbs["limb#1"], out = { fe: feOn(), shown: !!l?.shown, visible: !!l?.patches.root.visible, dist: null };
+    if (!r) return out;
+    const q = new THREE.Vector3(), c = new THREE.Vector3(), t = new THREE.Triangle(), pos = g.attributes.position, d = [];
+    for (const p of Object.values(r.patches)) {
+      const a = p.positions();
+      for (let i = 0; i < p.st.length; i += 7) {
+        let best = Infinity;
+        q.fromArray(a, 3 * i);
+        for (let f = 0; f < I.length; f += 3) { t.setFromAttributeAndIndices(pos, I[f], I[f + 1], I[f + 2]); best = Math.min(best, q.distanceToSquared(t.closestPointToPoint(q, c))); }
+        d.push(Math.sqrt(best));
+      }
+    }
+    d.sort((x, y) => x - y);
+    out.dist = { p50: d[Math.floor(d.length / 2)], p95: d[Math.floor(0.95 * d.length)], max: d[d.length - 1], n: d.length };
+    return out;
+  };
+
+  const res = {};
+  bootLook();
+  V.ready = true;
+  await until(() => applied.steps.includes("true|"));
+  res.at_start = { fe: feOn() };
+  const want = !feOn(); // the other state than the saved one, asked for while the page still starts
+  overlays.setEnabled("fe_stress", true);
+  res.landed = draw(900);
+  overlays.setEnabled("fe_stress", want);
+  document.body.dataset.wsReady = "1";
+  await until(() => applied.steps.includes("true|1"));
+  res.want = want; res.colour = look.colour;
+  const { patchBase } = await import("/web/3d/fe_limb_root.js");
+  res.base = Object.fromEntries(["root", "grip", "tip"].map((k) => [k, patchBase(view.data, lb, k) - S0]));
+  res.after_start = draw(400);
+  overlays.setEnabled("fe_stress", false);
+  res.off = draw(600);
+  overlays.setEnabled("fe_stress", true);
+  res.on_again = draw(300);
+  return JSON.stringify(res);
+})()
+"""
+
+
+@pytest.fixture
+def static_page():
+    """The viewer's files and an empty page with its import map; no app server, no build."""
+    import re
+    import threading
+    from functools import partial
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+    index = (V3D / "ws_v" / "a" / "index.html").read_text(encoding="utf-8")
+    html = "<!doctype html><html><head>" + re.search(r'<script type="importmap">.*?</script>', index, re.S).group(0) + "</head><body></body></html>"
+    bodies = {"/page.html": ("text/html", html.encode()), "/twin_limb_root.json": ("application/json", (SRC / "twin_limb_root.json").read_bytes())}
+
+    class H(SimpleHTTPRequestHandler):
+        extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".js": "text/javascript"}
+
+        def do_GET(self):
+            hit = bodies.get(self.path.split("?")[0])
+            if not hit:
+                return super().do_GET()
+            self.send_response(200)
+            self.send_header("Content-Type", hit[0])
+            self.send_header("Content-Length", str(len(hit[1])))
+            self.end_headers()
+            self.wfile.write(hit[1])
+
+        def log_message(self, *a):
+            pass
+
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(H, directory=str(REPO / "px2_twin")))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        yield f"http://127.0.0.1:{srv.server_address[1]}/page.html"
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+@pytest.mark.parametrize("saved, tip", [("effort", 182.0), ("fe", 212.158)])
+def test_patches_follow_the_limb_through_startup(static_page, saved, tip):
+    """LIMB-DRAW-OFF, quick: the patches lie on the limb with the limb-tip frame at s 182 and at the clamp mouth. FE stress
+    switched on while the page still starts stays on when the startup puts the saved colour back, so the patches keep
+    following the limb; switched off, they do not claim to be shown. The page's own modules on a made-up limb: no app
+    server, no FE field but the limb's own file."""
+    from browser_life import Headless
+    from headless_dump import kill_profile
+    from render_checks import BROWSERS, QUIET_FLAGS
+
+    browser = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
+    if not browser:
+        pytest.skip("no headless browser")
+    hb = Headless(browser, 400, 300, [], QUIET_FLAGS, tag="px2limbstart_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.goto(f"{static_page}?colour={saved}&tip={tip}")
+        c.wait("document.readyState === 'complete'", 20)
+        res = json.loads(c.js(JS_STARTUP))
+    finally:
+        try:
+            hb.close()
+        finally:
+            kill_profile(hb.prof)
+    print("limb patches through startup:", json.dumps(res))
+    assert res["at_start"]["fe"] is (saved == "fe") and res["want"] is (saved != "fe")
+    for k in ("landed", "after_start", "off", "on_again"):
+        r = res[k]
+        assert r["shown"] is r["visible"], (k, r)
+        if r["shown"]:  # the browser test's own limits
+            d = r["dist"]
+            assert d["n"] > 100 and d["p50"] <= 0.05 and d["p95"] <= 0.25 and d["max"] <= 1.0, (k, r)
+    assert res["base"] == pytest.approx({"root": 0.0, "grip": 182.0, "tip": 212.158}, abs=1e-6)  # both limb-tip frames
+    assert res["landed"]["shown"] and res["on_again"]["shown"] and not res["off"]["shown"]
+    assert res["after_start"]["fe"] is res["want"] and res["after_start"]["shown"] is res["want"], res
+    assert (res["colour"] == "fe") is res["want"]
+
+
 # ------------------------------------------------------------------------------------------------ browser
 JS_RUN = r"""
 window.__lr = null; window.__lrStage = "start";
@@ -205,6 +377,7 @@ window.__lr = null; window.__lrStage = "start";
 
 
 def test_limb_root_twin_browser(twin_server):
+    from browser_flags import gpu_flags
     from browser_life import Headless
     from headless_dump import alive, kill_profile
     from render_checks import BROWSERS, QUIET_FLAGS
@@ -221,14 +394,14 @@ def test_limb_root_twin_browser(twin_server):
     )
     with urllib.request.urlopen(warm, timeout=180) as r:
         assert r.status == 200
-    gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-    hb = Headless(browser, 1600, 1000, gpu, QUIET_FLAGS, tag="px2limbroot_")
+    hb = Headless(browser, 1600, 1000, gpu_flags(), QUIET_FLAGS, tag="px2limbroot_")
     try:
         c = hb.page()
         c.call("Page.enable")
         c.call("Runtime.enable")
         c.keep_visible()
-        c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&theme=light")
+        # fedetail=lite: the light stress detail SwiftShader picks by itself, kept on a graphics card (fe_stress.js)
+        c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&theme=light&fedetail=lite")
         c.wait("!!(window.PX2V && window.PX2V.ready === true && window.PX2V.limbRoot)", 600)
         c.js(JS_RUN, await_promise=False)
         c.wait("!!window.__lr", 1500)

@@ -113,13 +113,19 @@ export function thinColumns(X, D, kind, spanOk = null) {
 const noRaycast = () => {};
 
 // TWIN-GAB5: where each patch's x = 0 sits on the limb: root at the clamp point (s0); the grip band (beam strain from the
-// free length to the tip field) at s 182 (sT); the tip field's a = 0 at the CAD clamp mouth (tip_exit_s_mm, 212.158 on
-// px2_2026-12-12; LIMB-ROOT's original 182 if a pack has none). Past sT the limb rides the tip pose rigidly and
-// cadLimbPoint extends the CAD centreline straight, so the mouth is sT + (exit - 182) in CAD mm.
+// free length to the tip field) at s 182; the tip field's a = 0 at the CAD clamp mouth (tip_exit_s_mm, 212.158 on
+// px2_2026-12-12; LIMB-ROOT's original 182 if a pack has none). cadLimbPoint extends the CAD centreline straight past its
+// end, so both are counted from sT in CAD mm.
+// LIMB-DRAW-OFF: sT is the limb-tip frame's origin, and that sits at s 182 on the mesh sets up to px2_2026-12-14 and at the
+// clamp mouth since px2_2026-12-17 (LIMB-TWIN: TipGrip's frame, the s 212 end). Taken as 182 on both, the default build's
+// grip and tip patches stood 30 mm further out, the tip past the limb's end. The limb's own free length tells which.
+export function tipFrameS(D, lb) {
+  const free = D.free_length_mm, exit = D.tip_exit_s_mm ?? free;
+  return Math.abs(lb.Lcad - exit) < Math.abs(lb.Lcad - free) ? exit : free;
+}
 export function patchBase(D, lb, kind) {
   if (kind === "root") return lb.s0;
-  if (kind === "grip") return lb.sT;
-  return lb.sT + ((D.tip_exit_s_mm ?? D.free_length_mm) - D.free_length_mm);
+  return lb.sT + (kind === "grip" ? D.free_length_mm : D.tip_exit_s_mm ?? D.free_length_mm) - tipFrameS(D, lb);
 }
 export const patchKinds = (D) => (D?.states && Object.values(D.states).every((st) => st.grip) ? ["root", "grip", "tip"] : ["root", "tip"]);
 
@@ -408,9 +414,9 @@ export class LimbRootView {
     // the beam's element stations on the free length between the root and tip fields
     const hasGrip = patchKinds(D).includes("grip");
     const sHi = hasGrip ? D.free_length_mm : D.free_length_mm + D.tip_a_range[0];
-    for (const s of D.mesh.beam_stations_s) if (s > D.root_s_range[1] + 1e-6 && s < sHi - 1e-6) addCol(lb.s0 + s * (lb.Lcad / D.free_length_mm));
+    for (const s of D.mesh.beam_stations_s) if (s > D.root_s_range[1] + 1e-6 && s < sHi - 1e-6) addCol(lb.s0 + s * (lb.Lcad / tipFrameS(D, lb)));
     // TWIN-GAB5: the grip band's beam stations (every 2 mm, s 182 to the tip field)
-    if (hasGrip) for (const x of Object.values(D.states)[0].grip.x) addCol(lb.sT + x);
+    if (hasGrip) for (const x of Object.values(D.states)[0].grip.x) addCol(patchBase(D, lb, "grip") + x);
     const pts = this._points(anim, lb, sign, segs);
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(pts.P0), 3));
@@ -679,14 +685,16 @@ export class LimbRootView {
       `Colour |strain| / 0.78 % (display only).</div>`;
   }
 
+  // LIMB-DRAW-OFF: `shown` and `visible` say what is on the screen. With the FE colours (or the mesh view) off the patches
+  // (or lines) are hidden and no longer follow the limb: their positions are then those of the last sample shown.
   state() {
-    const limbs = {};
+    const limbs = {}, on = this.group.visible, meshOn = this.meshGroup.visible;
     for (const r of this.rigs.values()) {
       const P = {};
       for (const [k, p] of Object.entries(r.patches)) {
         const a = p.positions();
         const at = (i) => (i == null ? null : [a[3 * i], a[3 * i + 1], a[3 * i + 2]].map((v) => Number(v.toFixed(3))));
-        P[k] = { visible: p.visible, n_vertices: p.st.length, drawn: p.drawn ? { state: p.drawn.state, max_pct: p.drawn.max_pct, min_pct: p.drawn.min_pct, at_max: at(p.drawn.iMax), at_min: at(p.drawn.iMin), st_max: p.st[p.drawn.iMax] - patchBase(this.data, r.lb, k), st_min: p.st[p.drawn.iMin] - patchBase(this.data, r.lb, k) } : null,
+        P[k] = { visible: on && p.visible, n_vertices: p.st.length, drawn: p.drawn ? { state: p.drawn.state, max_pct: p.drawn.max_pct, min_pct: p.drawn.min_pct, at_max: at(p.drawn.iMax), at_min: at(p.drawn.iMin), st_max: p.st[p.drawn.iMax] - patchBase(this.data, r.lb, k), st_min: p.st[p.drawn.iMin] - patchBase(this.data, r.lb, k) } : null,
           x0_station: patchBase(this.data, r.lb, k), x_range: [p.X[0], p.X[p.X.length - 1]] };
       }
       const cur = this.anim?.limbs?.[r.sid];
@@ -695,7 +703,7 @@ export class LimbRootView {
         c0: r.lb.centreline[0], cur_s0: cur?.s0 ?? null, cur_c0: cur?.centreline?.[0] ?? null, cur_posed: !!cur?.posed,
         cur_serial: cur?.poseSerial ?? null, part_same: part ? part === r.lb.part : null,
         geom_same: part ? part.mesh.geometry === r.lb.part.mesh.geometry : null };
-      limbs[r.node] = { sid: r.sid, sign: r.sign, serial: r.serial, diag, lines: { visible: r.lines.line.visible, n_segments: r.lines.nSegments }, patches: P, ...this._state[r.node] };
+      limbs[r.node] = { sid: r.sid, sign: r.sign, serial: r.serial, diag, lines: { visible: meshOn && r.lines.line.visible, n_segments: r.lines.nSegments }, patches: P, ...this._state[r.node], shown: on && !!this._state[r.node]?.shown };
     }
     return { loaded: !!this.data, error: this.error, poses: this.poses, lastPoseMs: this.lastPoseMs, tip_exit_s_mm: this.data?.tip_exit_s_mm ?? null, limbs };
   }

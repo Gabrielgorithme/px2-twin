@@ -1,4 +1,6 @@
-# TOY-SAFE: OPTIONAL, held: the cross-bolt safety in Play: a Safe / Fire switch that stops the trigger where SAFE-NEW's geometry stops it
+# TOY-SAFE: the cross-bolt safety in Play: a Safe / Fire switch that stops the trigger where SAFE-NEW's geometry stops it
+
+**Coordinator 12-22: no longer held.** Use SAFE-REAL's stop angle, not SAFE-NEW's. The safety bolt's 3.0 mm slide is part of the task (its CAD part exists), in Play and as a short timeline step.
 
 Gabriel 12-14, his words: "Instead of a linear timeline, have it actually be a playable 'toy' model. You pull the
 lever and release it midway, it snaps back. You can test the trigger getting pushed back by the string force until a

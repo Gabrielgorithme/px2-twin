@@ -119,7 +119,7 @@
   "merge_frees_worker": true,
   "merge_skip_rerun_targeted": true,
   "merge_skip_same_base_targeted": true,
-  "workers_live": 3,
+  "workers_live": 4,
   "sw_mcp_env": {
    "MCP_TIMEOUT": "120000"
   },
@@ -264,6 +264,7 @@
   },
   {
    "id": "TENSIONER-FIELD",
+   "priority": 45,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -946,17 +947,430 @@
    "audit": "full"
   },
   {
+   "id": "ACC-TAG-BASE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [],
+   "tests": "px2_twin/web/3d/ws_v/a/test_va_black.py",
+   "title": "Page test of the accuracy marks fails on main: find the merge that did it and fix the cause",
+   "spec": "run2/specs/ACC-TAG-BASE.md",
+   "acceptance": [
+    "test_accuracy_tag passes three times in a row with every assertion kept, cause and commit named."
+   ],
+   "est_h": 0.7,
+   "test_budget_min": 10,
+   "audit": "light"
+  },
+  {
+   "id": "PLAY-EDGES",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 15,
+   "deps": [
+    "TOY-FE-SHOT",
+    "TWIN-LABELS"
+   ],
+   "dep_reason": {
+    "TOY-FE-SHOT": "same Play colour code",
+    "TWIN-LABELS": "same Play page files"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py",
+   "title": "Twin page: a late answer, a failed download or a playback started before Play no longer leaves the 3D view or Play half working",
+   "spec": "run2/specs/PLAY-EDGES.md",
+   "acceptance": [
+    "Each review finding is reproduced and fixed with a test that fails before and passes after, or shown not to happen; no existing assertion changed."
+   ],
+   "est_h": 2,
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "TOY-FE-SHOT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [
+    "LIMB-DRAW-OFF"
+   ],
+   "dep_reason": {
+    "LIMB-DRAW-OFF": "it changes the same FE drawing code"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_fe.py",
+   "title": "Play: the riser's and rear holder's stress colours are not scaled during the shot, or the test is behind: settle which and fix it",
+   "spec": "run2/specs/TOY-FE-SHOT.md",
+   "acceptance": [
+    "test_toy_fe passes with every assertion kept (or the recorded change that made it obsolete is quoted and parked), cause and commit named, test_play_accuracy judged on a quiet PC."
+   ],
+   "est_h": 1.5,
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "SLIDER-STOP-MATE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 40,
+   "deps": [
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "it found the fault and holds the right and wrong places"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Slider: the sear's stop block and its backer stay in place when PX2 is rebuilt (one mate solves them 240 mm away)",
+   "spec": "run2/specs/SLIDER-STOP-MATE.md",
+   "acceptance": [
+    "Both parts within 0.01 mm of their saved place after three rebuilds in Load and Preload, no other component moved, 0 mate errors, backup path noted."
+   ],
+   "est_h": 1,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "light"
+  },
+  {
+   "id": "CAM-STRONGER-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [
+    "SHOT-FREE-TIP", "CAM-STRONGER",
+    "SLIDER-STOP-MATE",
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {"SHOT-FREE-TIP": "the shot load the new cam is judged at: one CAD edit, not two", 
+    "CAM-STRONGER": "the shape s13, its edit steps and its model",
+    "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit",
+    "CAD-RESYNC-NEXT": "the edits so far are read into the twin first"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Cams: the stronger shape in his CAD, both cams (fatigue u 1.02 today, 0.76 on the copy)",
+   "spec": "run2/specs/CAM-STRONGER-CAD.md",
+   "acceptance": [
+    "Real SolidWorks export solved at two densities with margin >= 1.3 at Ts 1415.75 N, both cams in his CAD with backups noted, cam fatigue test at the right load with old and new pins shown, one simple old-against-new picture."
+   ],
+   "est_h": 2.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SAFE-REAL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 10,
+   "deps": [
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "today's trigger outline and break angle"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_sim.py",
+   "title": "The manual safety is checked on today's trigger (its margin used the old break angle), and the bench sheet follows the decisions",
+   "spec": "run2/specs/SAFE-REAL.md",
+   "acceptance": [
+    "Safe-to-break margin on today's CAD, old beside new, nominal, worst and random builds; exact pocket change if short; every bench sheet correction names its lock line or result."
+   ],
+   "est_h": 1.5,
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "SHOT-FREE-TIP",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 12,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/sims/shot_dynamics",
+   "title": "The cable load in a normal shot, from a converged model where limb tip and cam can move: two repo models differ by 32 %",
+   "spec": "run2/specs/SHOT-FREE-TIP.md",
+   "acceptance": [
+    "Reproduces BAL-04's chain result and the lumped one in their limits; peak loads within 5 % over three piece counts at 190 gr, E 37, or the reason they do not converge; each shot-loaded part's u at the result."
+   ],
+   "est_h": 3,
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "TWIN-HONEST",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 11,
+   "deps": [
+    "CAD-RESYNC-NEXT",
+    "TWIN-LABELS"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "rewrites the same rows and references",
+    "TWIN-LABELS": "same labels"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort",
+   "title": "The page never looks safer or faster than the design tables: fatigue rows, knob lip, true dry-fire peaks, best-estimate bolt speed",
+   "spec": "run2/specs/TWIN-HONEST.md",
+   "acceptance": [
+    "Every number named by the review agrees between page and design table or carries a marker saying why not, each with a test; no limit changed."
+   ],
+   "est_h": 2.5,
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "TRIGGER-FIELD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CAD-RESYNC-NEXT",
+    "TENSIONER-FIELD"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "today's trigger meshes",
+    "TENSIONER-FIELD": "same export code and manifest"
+   },
+   "tests": "tests/test_line_endings.py tests/test_fe_export.py",
+   "title": "The twin's trigger stresses come from today's trigger parts, and a test catches a field solved on an older shape",
+   "spec": "run2/specs/TRIGGER-FIELD.md",
+   "acceptance": [
+    "TriggerLeft, TriggerRight and the release block show solves of today's shapes, old u beside new; a test compares every field's source shape with the part shown."
+   ],
+   "est_h": 2,
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "CUSHIONS-BACK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 35,
+   "deps": [
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "the mesh set and part map now served"
+   },
+   "tests": "tests/test_line_endings.py tests/test_twin_ui.py",
+   "title": "The carriage's plastic sliders follow their slots again (a fixed bug that came back with the last CAD resyncs)",
+   "spec": "run2/specs/CUSHIONS-BACK.md",
+   "acceptance": [
+    "Every slider within 1 deg of its slot through the draw in both modes; a test red on the old map; the resync steps run the tool."
+   ],
+   "est_h": 0.75,
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "SMALL-MOVERS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 25,
+   "deps": [
+    "CUSHIONS-BACK"
+   ],
+   "dep_reason": {
+    "CUSHIONS-BACK": "same part map"
+   },
+   "tests": "tests/test_line_endings.py tests/test_twin_ui.py",
+   "title": "Bolt-hold arm, trigger plunger and springs move as on the real bow, in the timeline and in Play",
+   "spec": "run2/specs/SMALL-MOVERS.md",
+   "acceptance": [
+    "Overlap at most 0.1 mm for arm, plunger and spring leg over the whole cycle in both modes; same rule in both; marked as display rules."
+   ],
+   "est_h": 2,
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "TIMELINE-GAPS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 18,
+   "deps": [
+    "SMALL-MOVERS"
+   ],
+   "dep_reason": {
+    "SMALL-MOVERS": "same choreography files"
+   },
+   "tests": "tests/test_line_endings.py tests/test_twin_ui.py tests/test_twin_ring.py",
+   "title": "The timeline shows string, limb and hand forces at the rear stop, and releases nut and string together",
+   "spec": "run2/specs/TIMELINE-GAPS.md",
+   "acceptance": [
+    "Forces continuous through the rear stop (joins within 1 %); nut and string on one clock at release with no jump."
+   ],
+   "est_h": 2,
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-LOAD-FORCES",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 8,
+   "deps": [
+    "SMALL-MOVERS",
+    "PLAY-EDGES"
+   ],
+   "dep_reason": {
+    "SMALL-MOVERS": "the bolt-hold arm lifts first",
+    "PLAY-EDGES": "same Play files"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_loads.py",
+   "title": "Play: the bolt slides in under the arm, and string, nut, sear and cable forces are drawn",
+   "spec": "run2/specs/PLAY-LOAD-FORCES.md",
+   "acceptance": [
+    "Bolt slides in without overlap; each arrow within 1 % of the timeline at the same state; lever pull no slower."
+   ],
+   "est_h": 1.5,
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-DECOCK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "SAFE-REAL",
+    "TIMELINE-GAPS",
+    "PLAY-EDGES"
+   ],
+   "dep_reason": {
+    "SAFE-REAL": "where the safety stops today's trigger",
+    "TIMELINE-GAPS": "the release model shared by both modes",
+    "PLAY-EDGES": "same Play files"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py px2_twin/sims/latch_contact/test_sim.py",
+   "title": "De-cocking in Play: take the string back on the carriage, open the sear, ease it forward",
+   "spec": "run2/specs/PLAY-DECOCK.md",
+   "acceptance": [
+    "A cocked bow comes to rest without a shot, energy accounted for within 1 %, hand force shown, the friction at which it hangs stated."
+   ],
+   "est_h": 4,
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "TOY-SAFE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 7,
+   "deps": [
+    "SAFE-REAL",
+    "PLAY-EDGES"
+   ],
+   "dep_reason": {
+    "SAFE-REAL": "where the safety stops today's trigger",
+    "PLAY-EDGES": "same Play files"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py",
+   "title": "The cross-bolt safety in Play: a Safe / Fire switch that slides the bolt and stops the trigger where the real one does",
+   "spec": "run2/specs/TOY-SAFE.md",
+   "acceptance": [
+    "On Safe the trigger stops at SAFE-REAL's angle and cannot fire at the hand's limit; the bolt slides 3.0 mm; Fire is unchanged."
+   ],
+   "est_h": 2,
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "BOLT-GUIDE-REAL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 9,
+   "deps": [
+    "CAD-RESYNC-NEXT",
+    "SHOT-REGISTRY-REAUDIT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "today's guide mesh",
+    "SHOT-REGISTRY-REAUDIT": "same simulator files"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/sims/bolt",
+   "title": "The bolt stays in its guide: checked on today's guide shape, lifted and pitched, with room for his machining",
+   "spec": "run2/specs/BOLT-GUIDE-REAL.md",
+   "acceptance": [
+    "Guide profile from today's CAD within 0.05 mm; smallest roll-out margin with the bolt lifted and pitched along the whole trough; exact wall change if the margin less his tolerance is short."
+   ],
+   "est_h": 2,
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "MAINRED-MIDPLATE-EXPORT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 45,
+   "deps": [
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "it re-maps the same field files onto the new meshes"
+   },
+   "tests": "tests/test_line_endings.py tests/test_fe_move.py",
+   "title": "Main red: re-export the mid-plate's moving stress file after the 7075 limit went from 455 to 460 MPa",
+   "spec": "run2/specs/MAINRED-MIDPLATE-EXPORT.md",
+   "acceptance": [
+    "tests/test_fe_move.py passes whole, no assertion changed; drawn stress within the exporter's tolerance of the old file."
+   ],
+   "est_h": 0.7,
+   "test_budget_min": 15,
+   "audit": "quick"
+  },
+  {
+   "id": "SEAR-ROUNDS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "SEAR-STOP-RESOLVE",
+    "SLIDER-STOP-MATE",
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "SEAR-STOP-RESOLVE": "its model and the trial shape",
+    "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit",
+    "CAD-RESYNC-NEXT": "the current sear pose and trigger outlines for the clearance over the swing"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Sear: two slightly larger rounds in his CAD, so the hit on its stop stays under the design target (u 0.90 and 0.86 today)",
+   "spec": "run2/specs/SEAR-ROUNDS-CAD.md",
+   "acceptance": [
+    "Both spots old and new at two densities, smallest clearance over the coupled swing, his sear carries the rounds that fit, backup path noted, one simple old-against-new picture."
+   ],
+   "est_h": 1.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "DRYFIRE-GAINS",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
    "deps": [
     "DRYFIRE-REJUDGE",
+    "SLIDER-STOP-MATE",
     "CAD-RESYNC-NEXT"
    ],
    "dep_reason": {
     "DRYFIRE-REJUDGE": "the loads and the list of parts over the target",
-    "CAD-RESYNC-NEXT": "the edits so far reach the twin and the machining files first"
+    "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit",
+    "CAD-RESYNC-NEXT": "the edits so far reach the twin first"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "Small shape gains for the parts close to the limit in a dry fire (cable knob lip, limb clamp, Tensioner, rear limb holder), in his CAD (Gabriel 12-22)",
@@ -975,18 +1389,22 @@
    "mode": "auto",
    "needs_sw": "read",
    "deps": [
+    "CAM-STRONGER-CAD",
+    "SEAR-ROUNDS-CAD",
     "DRYFIRE-GAINS",
     "CAM-STRONGER"
    ],
    "dep_reason": {
+    "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
+    "SEAR-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
-   "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin and the machining files",
+   "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
    "spec": "run2/specs/CAD-RESYNC-LAST.md",
    "acceptance": [
-    "cad_stale has no live row behind his CAD except the reference row; machining files newer than every CAD file; accept commands written."
+    "cad_stale has no live row behind his CAD except the reference row; nothing written in OneDrive\\PX2\\STEP; accept commands written."
    ],
    "est_h": 1.5,
    "mem_class": "heavy",

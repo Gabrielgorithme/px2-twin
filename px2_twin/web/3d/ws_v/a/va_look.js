@@ -97,8 +97,9 @@ export function setColour(c, remember = false) {
   if (remember) store.set(KEY_COLOUR, look.colour);
   const V = window.PX2V;
   if (!V?.overlays) return;
-  V.overlays.setEnabled("stress", look.colour === "effort" || look.colour === "fe");
-  if (V.overlays.state.fe_stress) V.overlays.setEnabled("fe_stress", look.colour === "fe");
+  const by = { startup: !remember };
+  V.overlays.setEnabled("stress", look.colour === "effort" || look.colour === "fe", by);
+  if (V.overlays.state.fe_stress) V.overlays.setEnabled("fe_stress", look.colour === "fe", by);
   // TWIN-GAB4: the FE mesh follows the mode (overlays.js followsMode): show its new state on the Mesh row
   const meshNow = V.overlays.state.fe_mesh?.enabled ? "on" : "off";
   if (meshNow !== look.mesh) { look.mesh = meshNow; markMesh(); }
@@ -258,6 +259,10 @@ export function bootLook() {
         // the FE mesh follows the colour mode (overlays.js followsMode): read its state from the viewer
         look.mesh = V.overlays?.state?.fe_mesh?.enabled ? "on" : "off";
         if (meshParam === "1" || meshParam === "0") look.mesh = meshParam === "1" ? "on" : "off";
+        // LIMB-DRAW-OFF: FE stress switched on or off since the page opened (PX2V.setFeStress) stays so: the saved colour
+        // put back at the workstation's step turned it off again, up to a minute later
+        const fe = V.overlays?.asked?.fe_stress;
+        if (fe !== undefined && fe !== (look.colour === "fe")) look.colour = fe ? "fe" : "effort";
       }
       applyAll();
       applied.steps.push(s);

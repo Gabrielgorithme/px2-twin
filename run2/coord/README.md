@@ -22,6 +22,7 @@ note in one session. Python below means the project's venv python (the one `star
 | `winder_runner.py` | Runs the workers' Winder jobs through `fe_cache\_winder_queue` (req/resp JSON, `runner_alive.json` heartbeat with the busy lanes): CalculiX solves and `tools.fe.pyjob` Python FE jobs. Two lanes: a short job (<= 300 s and <= 6 GB expected, from the request, the last run of that job name or the .inp size) runs beside a long one when both peaks fit 12.5 GB (Winder: i7-8750H, 6 cores / 12 threads, 15.9 GB, read back 12-21); a long job never takes the short lane. With `winder_away.json` (`from`, `kill_at`, `note`) it serves solves on this PC one at a time from `from`, sends pyjobs back to run here, and at `kill_at` it kills what still runs on Winder and redoes solves here. Move the file to `_archive\` when Winder is back. | Started by `start_run.ps1`. Log: `run2_state\winder_runner.log`. To swap a running runner: wait for a "solve done" line and kill the old pid; the keeper starts the new one within 30 s. |
 | `keep_runner.ps1` | Keeps `winder_runner.py` alive and logs each exit in `run2_state\winder_keeper.log`. One keeper at a time. | Started by `start_run.ps1`. To stop it: create `run2_state\STOP_RUNNER`, then stop the runner's pid. |
 | `winder_suite.py` | The waiting slow tests on Winder, beside the workers and through a heavy task's pause (Gabriel 12-22; `winder_suite: true` in QUEUE.json's settings, read at the run's start). A pass there takes the file off the list; a failure, a skip or no answer leaves it to this PC, which alone marks main red. It stops while Winder is marked away. By hand: `winder_suite.py try <file>`. Winder's side: `winder_suite_setup.ps1` + `winder_suite_requirements.txt` (re-run after a package change here) |
+| `gh_tests.py` | The same kind of batch on GitHub's free Windows machines (pilot 12-22, Gabriel: "let's offload to GitHub as much as it will optimize us"), for tests that need only the processor and light page tests; heavy page tests stay on a PC with a graphics card. `NOT_THERE` lists the files that stay here and why. Same pass rule as `winder_suite.py`. The repo is public: only counts, seconds and scrubbed reasons leave the machine; the workflow `.github/workflows/gh_tests.yml` has a read-only token and no secrets. Not wired into `run2.py` yet. By hand: `gh_tests.py try <branch> <commit> <file>` |
 | `winder_pyenv_setup.ps1` | Makes pyjob's Python on Winder: `C:\PX2work\winder_py\python` (python.org 3.12.10 embeddable, MD5 and signature checked; no installer, registry or PATH) with the wheels of `winder_py_requirements.txt` (numpy, scipy, pypardiso and MKL, msi's versions, hash-pinned, from PyPI), installed offline; checks a PARDISO solve. Done 12-21 with the owner's OK (1.07 GB). | Steps at the top of the file (msi downloads, scp, run on Winder). Remove it all: `Remove-Item -LiteralPath C:\PX2work\winder_py -Recurse -Force` on Winder. |
 | `mem_guard.py` | Memory numbers and the top users by program. | `python -I C:/PX2work/main/run2/coord/mem_guard.py --once` |
 | `watch_agent.py` | Follow one worker's session live, in plain text (Claude workers; private reasoning is not in transcripts). | `python C:\PX2work\main\run2\coord\watch_agent.py <TASK-ID>` |
@@ -95,6 +96,10 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   `sw_watchdog.py` does all of this by itself (table above); by hand only when it reports SW_RESTART_FAILED, SW_MULTI
   or SW_HUNG_NOT_TOUCHED, or is not running.
 - Clear the selection before a STEP export, or only the selected item is written; check the exported volume.
+- **Signing off a CAD resync (12-22, both skipped once and each cost a merge):** after its audit passes and BEFORE its merge, on its branch:
+  the handoff's `cad_sync accept` commands, `pending --close`, then copy the accepted read from `data/cad_sync/pending/<date>_<tag>.json` to
+  `data/cad_sync/records/` (`test_cad_sync` wants the reference to hold the newest record). Check `px2_twin.cad_stale.merge_problems` is empty and
+  run the task's own tests with main merged in, then `submit`.
 
 ## SolidWorks on Winder (Gabriel 12-20)
 - Route: this PC `127.0.0.1:8793` -> SSH tunnel -> Winder `127.0.0.1:8792/mcp`, the MCP in Gabriel's desktop session
@@ -102,6 +107,8 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
 - The coordinator keeps the tunnel open in the background:
   `ssh -F C:/PX2work/run2_state/winder/ssh_config -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -N -L 127.0.0.1:8793:127.0.0.1:8792 winder`
   The host is resolved through that ssh config; never write its address anywhere.
+  Start it outside the app (`Invoke-CimMethod Win32_Process -MethodName Create`, as on 12-22), then `winder_sw.py sw_ping`
+  with the GG-SolidWorks-MCP venv's Python (its docstring; the others lack `mcp`). The watch says TUNNEL_DOWN when nothing listens on 8793.
 - Copies only, in `C:/PX2work/sw_jobs/<TASK-ID>/` on Winder, made by `winder_sw.py job-copy` (SHA-256 checked against
   this PC's CAD, refuses on any difference); results back with `winder_sw.py fetch`. Never open or save a file inside
   Winder's OneDrive. No deletes on Winder except inside the task's own `sw_jobs` folder. Tunnel down: the task parks.

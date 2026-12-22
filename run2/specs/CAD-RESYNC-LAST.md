@@ -1,10 +1,11 @@
-# CAD-RESYNC-LAST: the twin and the machining files take in the last strength edits (dry-fire gains, stronger cam)
+# CAD-RESYNC-LAST: the twin takes in the last strength edits (dry-fire gains, stronger cam)
 
 ## Why
-DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. The machining files and the twin must show the parts he will cut.
+DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. The twin must show the parts he will cut. No export for machining (Gabriel 12-22).
 
 ## Inputs to use, not re-derive
 - `run2/specs/CAD-RESYNC-NEXT.md` (steps, files, limits) and `docs/handoffs/CAD-RESYNC-NEXT.md` (what it did, its scripts).
+- PULL-CHECK-ALIGN (audit, 12-22): `CAD_BENCH_REST_DEG = -0.80` in `px2_twin/sims/latch_contact/sim.py` is a fixed label. If the drawn trigger rest or the rest bush moved, set it from the CAD read-back (better: read it from the latch spec) and judge the pull minimum again at 331 N, mu 0.05, r 38 mm: about 0.3 N per 0.1 deg.
 
 ## Lock lines
 `run2/lock/6_solidworks.md`; DESIGN_LOCK "CAD read-back first".
@@ -12,14 +13,14 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 ## Files
 - Read: his CAD, read-only
 - Change: as CAD-RESYNC-NEXT, for the parts saved since its read; `docs/cad/CAD-RESYNC-LAST/`, `docs/handoffs/CAD-RESYNC-LAST.md`
-- Must not change: any CAD file; older mesh sets; `reference.json` accepts (write the commands, don't run them)
+- Must not change: any CAD file; older mesh sets; `reference.json` accepts (write the commands, don't run them; the coordinator runs them after the audit and before the merge)
 
 ## Numeric rules
 - Ledger #13, #19
 
 ## Steps
 1. Read his CAD: what changed since CAD-RESYNC-NEXT's read. A change nobody listed is named first. Output: table.
-2. Its steps 2 and 2b for those parts: STEP, meshes under a new id, old machining files archived. Output: part, dates, volume against SolidWorks.
+2. Its step 2 for those parts: the twin's own STEP and meshes under a new id, in `data/` only. Nothing is written in `OneDrive\PX2\STEP`. Output: part, dates, volume against SolidWorks.
 3. If the cam changed: re-derive what `cad_stale` lists behind it (cam outline, tracks, mass and inertia), bolt energy and string clearance old -> new. Energy stays over 11 J.
 
 ## Done when

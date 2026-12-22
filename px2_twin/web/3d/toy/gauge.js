@@ -5,17 +5,21 @@
 //   - the hand force now: the lever model's hand torque / grip radius (simulated, reduced model; + = pulling);
 //   - the sims' quasi-static hand force at this angle, pulling and letting back (simulated, carriage_statics through
 //     the toy pack's cocking table);
-//   - the 150 N limit (requirement: LimitsSpec.hand_force_limit_N, the hand model's force cap).
+//   - the 120 N limit at the ArmSpacer grip (requirement: run2/DESIGN_LOCK.md, LimitsSpec.hand_force_target), the bar's
+//     full width. The hand model's own force cap (150 N, LimitsSpec.hand_force_limit_N) is another number: the virtual
+//     hand can pull past the limit, and its note names the cap.
 // From stowed to the catch the string is off the hooks: the gauge reads no load and says that no model of the hand
 // load exists there. A quiet "virtual hand" marker explains, on click, that the lever follows the cursor through an
 // assumed spring-damper.
 
 import { provChip } from "../overlays.js";
 
-const NOTE_HAND = (K, lim) => `The lever is not glued to the cursor: a virtual hand pulls it towards the cursor with a
-  spring of ${K.toFixed(0)} N/mm at the grip, critically damped, that can never pull or push harder than ${lim} N
-  (the hand-force limit). So the lever lags the cursor when the bow pushes back, and stops short when the limit is
-  reached. The spring and its damping are <b>assumed</b> (the hand is you, not the bow); the forces it meets are the
+export const HAND_LIMIT_N = 120;
+
+const NOTE_HAND = (K, cap, lim) => `The lever is not glued to the cursor: a virtual hand pulls it towards the cursor with a
+  spring of ${K.toFixed(0)} N/mm at the grip, critically damped, that can never pull or push harder than ${cap} N
+  (the model's cap, not the ${lim} N design limit). So the lever lags the cursor when the bow pushes back, and stops
+  short when the cap is reached. The spring and its damping are <b>assumed</b> (the hand is you, not the bow); the forces it meets are the
   sims'.`;
 const NOTE_STOW = `From the stowed lever to the catch the string is off the hooks: the hand only moves the lever, the
   midarm and the carriage (their weight and slot friction are not in the sims). No model of the hand load exists
@@ -49,7 +53,7 @@ export function besidePoint(el, host, xy, dx, dy) {
 }
 
 export class Gauge {
-  constructor(host, { limitN, handK_N_per_mm, qsSrc }) {
+  constructor(host, { limitN = HAND_LIMIT_N, capN, handK_N_per_mm, qsSrc }) {
     this.limitN = limitN;
     const el = document.createElement("div");
     el.id = "toy-gauge";
@@ -57,7 +61,7 @@ export class Gauge {
     el.innerHTML = `<div class="toy-g-bar" title="0 to ${limitN} N"><i class="toy-g-now"></i><i class="toy-g-qs"></i></div>
       <div class="toy-g-row" id="toy-g-now">hand now <b>–</b></div>
       <div class="toy-g-row" id="toy-g-qs">sims here <b>–</b></div>
-      <div class="toy-g-row" id="toy-g-lim">limit <b>${limitN} N</b> <span class="muted">requirement (LimitsSpec.hand_force_limit_N)</span></div>
+      <div class="toy-g-row" id="toy-g-lim">limit <b>${limitN} N</b> <span class="muted">requirement (LimitsSpec.hand_force_target)</span></div>
       <button type="button" class="toy-mark" id="toy-g-hand" aria-expanded="false" title="how the lever follows the cursor">virtual hand ${provChip("assumed")}</button>
       <div class="toy-note toy-g-note" id="toy-g-note" hidden></div>`;
     host.append(el);
@@ -71,7 +75,7 @@ export class Gauge {
     this.$("toy-g-hand").addEventListener("click", (e) => {
       e.stopPropagation();
       const open = note.hidden || note.dataset.what !== "hand";
-      note.innerHTML = NOTE_HAND(handK_N_per_mm, limitN);
+      note.innerHTML = NOTE_HAND(handK_N_per_mm, capN, limitN);
       note.dataset.what = "hand";
       note.hidden = !open;
       this.$("toy-g-hand").setAttribute("aria-expanded", String(open));
