@@ -94,7 +94,8 @@ def test_lever_as_drawn_and_rule_box_kept(res, ctx):
     box = {x.id: x for x in checks}["stow_lever_floor"]
     # the rule box. TWIN-1 reported it FAIL with the stow arc derived from the brace, 4.64 mm behind the cut slot; on
     # the slot as machined (TWIN-COCK, stow.arc_centre_x_B) the front pin is higher under the lever and it passes
-    assert box.limit == design.stow.lever_top_z_B and box.status == ("PASS" if box.value >= box.limit else "FAIL")
+    assert box.limit == design.stow.lever_top_z_B and box.status == "PASS"
+    assert box.value - box.limit > 0.0 and box.margin > 0.0, (box.value, box.limit, box.margin)
     assert box.value == pytest.approx(res.sims["stow_kinematics"]["slot_bottom_min_z_under_lever_B"], abs=0.006)
 
 

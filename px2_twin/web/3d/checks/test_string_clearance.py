@@ -1,0 +1,57 @@
+"""TEST-TRUTH: string_clearance's depth is not capped at the string's radius on a mesh as the GLB stores it (every face
+with its own vertices), and a mesh too open to tell inside from outside says so (None) instead of "outside"."""
+
+from __future__ import annotations
+
+from importlib import import_module
+
+import numpy as np
+import pytest
+import trimesh
+
+SC = import_module("px2_twin.web.3d.checks.string_clearance")
+R = 1.0
+
+
+def _split_box(drop: int = 0) -> trimesh.Trimesh:
+    """A 20 mm cube as the GLB stores it: three own vertices per triangle; `drop` triangles left out."""
+    m = trimesh.creation.box((20.0, 20.0, 20.0))
+    tri = np.asarray(m.triangles)[: len(m.faces) - drop]
+    return trimesh.Trimesh(tri.reshape(-1, 3), np.arange(3 * len(tri)).reshape(-1, 3), process=False)
+
+
+@pytest.mark.parametrize(("z", "want", "inside"), [
+    (10.5, 0.5, False),  # centre 0.5 mm outside the face: r - d
+    (9.5, 1.5, True),    # 0.5 mm inside: r + d
+    (6.0, 5.0, True),    # 4 mm inside, beyond the search reach: still the true depth
+])
+def test_depth_is_not_capped_on_a_split_mesh(z, want, inside):
+    raw = _split_box()
+    assert not raw.is_watertight  # as every node of the CAD GLB: the old gate read it as "never inside"
+    tri, wt = SC.closed_mesh(raw)
+    assert wt
+    depth, k, centre_in = SC.worst_depth(tri, wt, np.array([[1.0, 2.0, z]]), R)
+    assert depth[k] == pytest.approx(want, abs=1e-9) and centre_in is inside
+
+
+def test_open_mesh_says_unknown_not_outside():
+    tri, wt = SC.closed_mesh(_split_box(drop=2))  # one whole face missing
+    assert not wt
+    depth, k, centre_in = SC.worst_depth(tri, wt, np.array([[0.0, 0.0, 0.0]]), R)
+    assert centre_in is None and depth[k] <= R
+
+
+def test_hairline_open_cad_part_still_tells_inside():
+    """PlateSliderV3 stays open at one edge after the merge: its winding number is still a whole number."""
+    sc = trimesh.load(SC.REPO / "data" / "meshes" / "px2_2026-12-14" / "px2.glb", force="scene")
+    T, g = sc.graph["PlateSliderV3#1"]
+    m = sc.geometry[g].copy()
+    m.apply_transform(T)
+    tri, wt = SC.closed_mesh(m)
+    assert not wt
+    c = tri[int(np.argmax(np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1)))]  # biggest face
+    n = np.cross(c[1] - c[0], c[2] - c[0])
+    p = c.mean(0)
+    n = n / np.linalg.norm(n)
+    got = {SC.centre_inside(tri, wt, p + s * 0.3 * n) for s in (1.0, -1.0)}
+    assert got == {True, False}
