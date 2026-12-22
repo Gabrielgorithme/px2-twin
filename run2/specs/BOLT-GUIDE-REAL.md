@@ -5,6 +5,7 @@ SHOT-REGISTRY-REAUDIT's auditor, 12-22: the bolt simulation still reads the guid
 
 ## Inputs to use, not re-derive
 - SHOT-REGISTRY-REAUDIT handoff and audit; `docs/established/BOLT-G.md` (`GuideProfile.lateral_escape`); BOLTGUIDE-WALLS (today's walls); `px2_twin/cad_outline.py`.
+- SHOT-REGISTRY-REAUDIT's rework of 12-22 20:53: worst lift 0.412 mm and exit +0.74 deg on today's guide (floor 23.614 + 0.003196 x); wall left 1.41 mm by the builder, about 1.37 by the auditor: settle which and where.
 
 ## Lock lines
 DESIGN_LOCK "CAD read-back first"; "A sim outline of a CAD part is generated from the CAD export"; "A short margin is fixed with geometry first ... without asking"; the look locked.
