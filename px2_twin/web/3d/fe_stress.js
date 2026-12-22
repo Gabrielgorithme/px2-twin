@@ -345,7 +345,7 @@ export function basisTexture(bases, n) {
 // GPU-2: the same texture from the files' raw half-float bits (copied, never converted): raws[k] is the Uint16Array
 // of _basis_<k>(.dmesh).stress.f16, 6 values per vertex in the order xx yy zz xy yz zx (tensor_order), MPa.
 export const basisTextureFromBits = (raws, n) => runSteps(basisTextureSteps(raws, n));
-const BASIS_RANK = -1; // TOY-FE-SHOT: a multi-load field has no live colour until its basis lands: before the other loading work
+const LIVE_RANK = -1; // TOY-FE-SHOT: what a landed field needs to follow the live load (basis tensors, moving lines) goes before the other loading work
 export function* basisTextureSteps(raws, n) { // the same in slices (PLAY-FIRST-PULL-SMOOTH)
   const K = raws.length, W = 2048, H = Math.max(1, Math.ceil((n * 2 * K) / W)), d = new Uint16Array(W * H * 4);
   for (let v = 0; v < n; v++) {
@@ -1150,20 +1150,27 @@ export class FEStressView {
   // of the Range requests short from its cached full file (measured 12-22: 19561 of 59364 bytes, whole when asked
   // again); such a field kept its reference picture for good. Asked again as _retryLater does, up to 6 times.
   _attachMoving(summary, rec, lvl, nVerts, tries = 0) {
+    const wanted = summary?.scaling?.mode === "moving" && !!summary.moving_urls;
+    rec.movingPending = wanted; // TOY-FE-SHOT: paint() in Play waits for it
+    const giveUp = () => { // the reference picture, as before
+      rec.movingPending = false;
+      if (wanted && this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+    };
     this._movingRec(summary, lvl, nVerts).then(async (mv) => {
       if (mv) {
         const R = typeof window !== "undefined" ? window.PX2V?.S?.looks?.renderer : null;
         if (this._feActive && !mv.uploaded && R?.initTexture) { // else paint() uploads it when it is first shown
-          mv.upload ||= slices.run(uploadMovingSteps(R, mv)); // a plate and its mirror share the record
+          mv.upload ||= slices.run(uploadMovingSteps(R, mv), LIVE_RANK); // a plate and its mirror share the record
           await mv.upload.catch(() => null);
         }
-        await this._compiled(summary, rec, 3);
+        await this._compiled(summary, rec, 3, LIVE_RANK);
         rec.moving = mv;
+        rec.movingPending = false;
         if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
-      } else if (tries < 6 && summary?.scaling?.mode === "moving" && summary.moving_urls) {
+      } else if (tries < 6 && wanted) {
         setTimeout(() => this._attachMoving(summary, rec, lvl, nVerts, tries + 1), 1500 * (tries + 1));
-      }
-    });
+      } else giveUp();
+    }).catch(giveUp);
   }
 
   // GPU-MOVE: a moving field's three files at this level (lite: the prefixes, by Range), built once per file set
@@ -1195,7 +1202,7 @@ export class FEStressView {
       .then(([c, f, r]) => {
         if (!c || !f || !r || r.byteLength < rB) return null;
         return slices.run(buildMovingSteps({ meta: { ...ax, n_vertices: n, n_rows: rows }, coarse: c.data, fine: f.data, row: new Float32Array(r, 0, n), invAllow,
-          bytes: { coarse: c.bytes, fine: f.bytes, row: r.byteLength } }));
+          bytes: { coarse: c.bytes, fine: f.bytes, row: r.byteLength } }), LIVE_RANK);
       })
       .catch(() => null);
     this.mvCache.set(key, p);
@@ -1219,7 +1226,7 @@ export class FEStressView {
       .then(async (bufs) => {
         if (bufs.some((b) => !b || b.byteLength < len)) return null;
         const raws = bufs.map((b) => new Uint16Array(b, 0, 6 * nVerts));
-        const bt = await slices.run(basisTextureSteps(raws, nVerts), BASIS_RANK);
+        const bt = await slices.run(basisTextureSteps(raws, nVerts), LIVE_RANK);
         const nP = Math.min(256, nVerts), idx = new Uint32Array(nP), probe = new Float32Array(nP * K * 6);
         for (let i = 0; i < nP; i++) {
           const v = Math.floor((i * nVerts) / nP); idx[i] = v;
@@ -1253,10 +1260,10 @@ export class FEStressView {
       }
       const R = typeof window !== "undefined" ? window.PX2V?.S?.looks?.renderer : null;
       if (this._feActive && !b.uploaded && R?.initTexture) { // else paint() uploads it when it is first shown
-        b.upload ||= slices.run(uploadTextureSteps(R, b.tex), BASIS_RANK).then(() => (b.uploaded = true));
+        b.upload ||= slices.run(uploadTextureSteps(R, b.tex), LIVE_RANK).then(() => (b.uploaded = true));
         await b.upload.catch(() => null);
       }
-      await this._compiled(summary, rec, 2, BASIS_RANK);
+      await this._compiled(summary, rec, 2, LIVE_RANK);
       landed(b);
     }).catch(() => landed(null));
   }
@@ -1499,10 +1506,13 @@ export class FEStressView {
         this._state[p.node] = { kind: "refused", summary: sum, usingDmesh: false, noData: true, scaleInfo: sc, reason: sc.reason || "no data at this sample" };
         continue;
       }
-      // TOY-FE-SHOT: in Play a multi-load field (riser, rear limb holders) waits for its basis tensors like any field that
-      // is still loading. Before, it showed its reference load meanwhile: for 3.5 to 4.7 s of a shot fired soon after the
-      // page opened (measured 12-22), once its tensors were loaded in slices. A failed load still shows the reference, said so.
-      if (live && fd.basisPending && this.scaleMode === "live" && Array.isArray(sc.weights) && sc.status !== "not_scalable") {
+      // TOY-FE-SHOT: in Play a multi-load field (riser, rear limb holders) waits for its basis tensors, and a moving field
+      // with live pins (mid and outer plates) for its moving lines, like any field that is still loading. Before, they
+      // showed their reference load meanwhile: for seconds of the first pull or of a shot fired soon after the page
+      // opened (measured 12-22), once that data was loaded in slices. A failed load still shows the reference, said so.
+      const waits = (fd.basisPending && Array.isArray(sc.weights) && sc.status !== "not_scalable")
+        || (fd.movingPending && sc.pins?.length > 0 && sc.pins.length <= FE_MV_PINS);
+      if (live && waits && this.scaleMode === "live") {
         this._restorePart(p);
         this._noField(p);
         this._state[p.node] = { kind: "loading", summary: sum, usingDmesh: false };
