@@ -8,6 +8,7 @@ import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, SCALE_STOPS_255, scaleBandX
 import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
 import { FE_LIMB_KEY_PCT, limbFieldAt } from "./limb_load.js";
 import { tipsify } from "./tri_order.js";
+import { tipsifySteps } from "./tri_order.js"; // the same, in slices
 // TWIN-GAB5: a field that cannot follow the cycle's load says so plainly in the panel
 const FIXED_LOAD_NOTE = " · the colour is for this one fixed load: it does not follow the cycle";
 import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMovingSteps, movingTexels, mvU, setPins, uploadMovingSteps } from "./fe_moving.js";
@@ -980,16 +981,18 @@ export class FEStressView {
         const fileIdx = isU32 ? new Uint32Array(idxBuf, 0, nTris * 3) : new Uint16Array(idxBuf, 0, nTris * 3);
         // TWIN-SPEED: the same triangles in vertex-cache order (2.78 -> 0.61 vertex shadings per triangle, the FE
         // frame's extra cost over the materials view from 10 to 1.5 ms in SwiftShader, 12-17); the picture is unchanged
-        await slices.turn();
+        const make = (idxArr) => {
+          const geom = new THREE.BufferGeometry();
+          geom.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+          geom.setIndex(new THREE.BufferAttribute(idxArr, 1));
+          geom.computeBoundingSphere();
+          const rec = { geometry: geom, nVerts, nTris, key: dm.key, level };
+          this.dmeshGeoms.set(key, rec);
+          return rec;
+        };
+        if (this.live) return make(await slices.run(tipsifySteps(fileIdx, nVerts))); // Play: a lever may be moving
         const idxArr = tipsify(fileIdx, nVerts);
-        await slices.turn();
-        const geom = new THREE.BufferGeometry();
-        geom.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-        geom.setIndex(new THREE.BufferAttribute(idxArr, 1));
-        geom.computeBoundingSphere();
-        const rec = { geometry: geom, nVerts, nTris, key: dm.key, level };
-        this.dmeshGeoms.set(key, rec);
-        return rec;
+        return make(idxArr);
       })
       .catch(() => null)
       .finally(() => this.dmeshLoading.delete(key));

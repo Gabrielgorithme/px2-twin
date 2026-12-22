@@ -151,34 +151,38 @@ def trace_stop(c) -> list[dict]:
 
 
 def main_tasks(ev: list[dict]) -> list[dict]:
-    """The page's main-thread tasks: start (ms after the mark "px2pull"), length, processor time, and whether the task
-    ran a script sent over the debugging protocol (a test's own call)."""
+    """The page's main-thread tasks: start (ms after the mark "px2pull"), length, processor time, whether the task
+    ran a script sent over the debugging protocol (a test's own call), and whether it was an animation frame."""
     mk = next(e for e in ev if e["name"] == "px2pull" and "blink.user_timing" in e["cat"])
     mine = [e for e in ev if e["ph"] == "X" and (e["pid"], e["tid"]) == (mk["pid"], mk["tid"]) and e.get("dur")]
     evals = sorted(e["ts"] for e in mine if e["name"] == "EvaluateScript")
+    rafs = sorted(e["ts"] for e in mine if e["name"] == "FireAnimationFrame")
     out = []
     for e in mine:
         if e["name"] == "RunTask":
-            k = bisect.bisect_left(evals, e["ts"])
-            out.append({"start_ms": round((e["ts"] - mk["ts"]) / 1e3, 1), "ms": round(e["dur"] / 1e3, 1), "cpu_ms": round(e.get("tdur", 0) / 1e3, 1),
-                        "evaluate": k < len(evals) and evals[k] <= e["ts"] + e["dur"]})
+            k, j = bisect.bisect_left(evals, e["ts"]), bisect.bisect_left(rafs, e["ts"])
+            out.append({"start_ms": round((e["ts"] - mk["ts"]) / 1e3, 1), "ms": e["dur"] / 1e3, "cpu_ms": round(e.get("tdur", 0) / 1e3, 3),
+                        "evaluate": k < len(evals) and evals[k] <= e["ts"] + e["dur"],
+                        "frame": j < len(rafs) and rafs[j] <= e["ts"] + e["dur"]})
     return out
 
 
-def cpu_ms(ev: list[dict], frames: list) -> list[float]:
+def cpu_ms(ev: list[dict], frames: list) -> tuple[list[float], list[float]]:
     """Per frame: the processor time of the main thread's tasks in it (trace RunTask tdur, shared out by overlap), so
-    other programs' turns on a busy PC do not count. The mark "px2pull" (RUN_JS) puts both clocks together."""
+    other programs' turns on a busy PC do not count; and the part of it outside the animation-frame tasks (the loading
+    work: Play's own frame is one animation-frame task). The mark "px2pull" (RUN_JS) puts both clocks together."""
     mk = next(e for e in ev if e["name"] == "px2pull" and "blink.user_timing" in e["cat"])
     t0_ms = mk["args"]["data"]["startTime"] if "data" in mk["args"] else mk["args"]["startTime"]
-    tasks = sorted((t0_ms + (e["ts"] - mk["ts"]) / 1e3, e["dur"] / 1e3, e.get("tdur", 0) / 1e3) for e in ev
-                   if e["name"] == "RunTask" and e["ph"] == "X" and (e["pid"], e["tid"]) == (mk["pid"], mk["tid"]) and e.get("dur"))
-    out = [0.0] * len(frames)
-    for a, d, cpu in tasks:
+    out, load = [0.0] * len(frames), [0.0] * len(frames)
+    for t in main_tasks(ev):
+        a, d = t0_ms + t["start_ms"], t["ms"]
         for k, (f, n) in enumerate(frames):
             lap = min(a + d, f + n) - max(a, f)
             if lap > 0:
-                out[k] += cpu * lap / d
-    return out
+                out[k] += t["cpu_ms"] * lap / d
+                if not t["frame"]:
+                    load[k] += t["cpu_ms"] * lap / d
+    return out, load
 
 
 def busy_ms(prof: dict, ts0_s: float, now0_ms: float, frames: list) -> list[float]:
@@ -221,7 +225,7 @@ def run_case(c, base: str, case: dict) -> dict:
             now0 = c.js("performance.now()")
             ts0 = next(m["value"] for m in c.call("Performance.getMetrics")["metrics"] if m["name"] == "Timestamp")
             r = c.js(RUN_JS.replace("%OPT%", json.dumps({"seconds": case.get("seconds", 12), "pull_s": case.get("pull_s", 1.2)})))
-            cpu = cpu_ms(trace_stop(c), r["frames"])
+            cpu, load = cpu_ms(trace_stop(c), r["frames"])
             prof = c.call("Profiler.stop")["profile"]
             fr = sorted(r["frames"], key=lambda f: -f[1])
             d = [f[1] for f in r["frames"]]
@@ -235,6 +239,8 @@ def run_case(c, base: str, case: dict) -> dict:
                          "work_over_50": [[round(f[0] - r["t0"]), round(f[1], 1), round(b, 1), longest_functions(prof, ts0, now0, f[0], f[0] + f[1], 22), round(p, 1)]
                                           for f, b, p in sorted(zip(r["frames"], busy, cpu), key=lambda x: -x[2])[:12] if max(b, p) > 40],
                          "cpu_longest_ms": round(max(cpu), 1), "cpu_median_ms": round(sorted(cpu)[len(cpu) // 2], 1), "cpu_over_50": sum(p > 50 for p in cpu),
+                         "load_longest_ms": round(max(load), 1), "load_over_10": sum(p > 10 for p in load),
+                         "own_longest_ms": round(max(p - q for p, q in zip(cpu, load)), 1), "own_over_50": sum(p - q > 50 for p, q in zip(cpu, load)),
                          "over_100": [[round(a - r["t0"]), round(b, 1), longest_functions(prof, ts0, now0, a, a + b)] for a, b in fr[:5] if b > 100],
                          "events_ms": [[k, round(t - r["t0"])] for k, t in r["ev"]], "workers": r["workers"],
                          "longest_did": longest_functions(prof, ts0, now0, fr[0][0], fr[0][0] + fr[0][1])}
