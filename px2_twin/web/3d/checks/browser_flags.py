@@ -9,7 +9,7 @@ picks the backend from one environment variable:
     PX2_WEBGL=swiftshader  the CPU rasteriser, always (the old behaviour)
 
 Only the files that call ``gpu_flags()`` follow it: test_viewer3d, test_perf, test_toy_perf (pilot) and, since 12-22,
-the Play files listed in TEST_SETS.md with their comparison. Every other browser test keeps its own SwiftShader flags
+the files listed in TEST_SETS.md with their comparison. Every other browser test keeps its own SwiftShader flags
 until stage 2 has shown its results identical on d3d11 (the twin's look is locked, and the pages pick lite detail and
 no shadows on a software renderer: polish.js isSoftwareRenderer, so a backend change can change what a test exercises).
 The stage-2 comparison is in TEST_SETS.md at the repo root.
