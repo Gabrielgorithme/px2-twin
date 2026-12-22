@@ -281,6 +281,66 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-22T14:39:34"
+  },
+  "camstrB_s10_shot_mid": {
+   "slot": "camstrB_s10_shot_mid",
+   "key": "a0ae093bfbb134c4",
+   "name": "camstrB_s10_shot_mid",
+   "where": "winder",
+   "peak_vm": 255.1135458510018,
+   "peak_at": [
+    -63.58828538340602,
+    74.38839952782305,
+    22.684283101281558
+   ],
+   "u": 0.5545946648934822,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.023170637263391466,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T14:49:30"
+  },
+  "camstrB_s10_shot_fine": {
+   "slot": "camstrB_s10_shot_fine",
+   "key": "bc99b53e8ad6b3bc",
+   "name": "camstrB_s10_shot_fine",
+   "where": "winder",
+   "peak_vm": 261.537524616832,
+   "peak_at": [
+    -67.04110785735372,
+    73.89512380386742,
+    22.793152425229323
+   ],
+   "u": 0.5685598361235479,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02323576579337523,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T15:03:42"
+  },
+  "camstrB_s11_shot_mid": {
+   "slot": "camstrB_s11_shot_mid",
+   "key": "7e3dec0e92b57e19",
+   "name": "camstrB_s11_shot_mid",
+   "where": "winder",
+   "peak_vm": 254.38420181781788,
+   "peak_at": [
+    -63.8222469469875,
+    74.34365053357863,
+    22.687585602171033
+   ],
+   "u": 0.5530091343865606,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02329709195782115,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T15:18:12"
   }
  }
 }

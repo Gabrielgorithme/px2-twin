@@ -40,15 +40,18 @@ SHAPES: dict[str, dict] = {
     "s9": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.4), post="blend", R_post=8.0, low=dict(y_end=-6.0, r_end=3.0), lobe=1.5),
     # s9 with the pad running out 0.4 mm later and today's R4 + R0.2 hub blend carried on along the hub to the window's tip:
     # the run-out of s7 to s9 uncovered a sharp 0.15-0.25 mm step at the hub (337 MPa at (0.58, 11.17, -0.48) once refined)
-    "s10": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.8), post="blend", R_post=8.0, low=dict(y_end=-6.0, r_end=3.0), lobe=1.5, toe=True),
+    "s10": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.8), post="blend", R_post=8.0, low=dict(y_end=-6.0, r_end=3.0), lobe=1.5, toe=0.2),
+    # s10 with a gentler run-out toward the window's tip (R10) and R4 + R0.4 at the hub there: s10 read 222 then 262 MPa at
+    # (0.91, 11.20, -0.52) on the two meshes, where its steep R3 run-out crosses the R0.2
+    "s11": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.8, r_right=10.0), post="blend", R_post=8.0, low=dict(y_end=-6.0, r_end=3.0), lobe=1.5, toe=0.4),
     "s4": dict(pad=dict(z=-0.5, x_end=-15.5, y_end=5.6, r_end=3.0), post="flat", y_flat=-12.5),
 }
 
 
 def step_of(tag: str) -> str:
-    """The trial's file; s5 to s10 are .brep (gmsh's STEP writer crashes on those unions; same solid, OpenCASCADE's own format).
+    """The trial's file; s5 to s11 are .brep (gmsh's STEP writer crashes on those unions; same solid, OpenCASCADE's own format).
     tools/fe hashes the path, not the content: a changed shape needs a new tag."""
-    ext = "brep" if tag in ("s5", "s6", "s7", "s8", "s9", "s10") else "step"
+    ext = "brep" if tag in ("s5", "s6", "s7", "s8", "s9", "s10", "s11") else "step"
     return BASE if tag == "today" else f"docs/fe/inputs/LeftCam_STRONGER_{tag}.{ext}"
 
 
@@ -91,9 +94,11 @@ def _pad(occ, cam, p):
         a = prof(x0, 20.0, "y")
     else:                                    # third run-out, toward +x
         xr = p["x_right"]
+        rr = p.get("r_right", r)
+        run_r = math.sqrt(2 * rr * h - h * h)
         q = lambda x, zz: (x, -10.0, zz)  # noqa: E731
-        a = _profile(occ, dict(p=[q(x0 - run, 0), q(x0, z), q(xr, z), q(xr + run, 0), q(xr + run, top + 1), q(x0 - run, top + 1)],
-                               s=[(0, 1, q(x0 - run, -r)), (1, 2, None), (2, 3, q(xr + run, -r)), (3, 4, None), (4, 5, None), (5, 0, None)]),
+        a = _profile(occ, dict(p=[q(x0 - run, 0), q(x0, z), q(xr, z), q(xr + run_r, 0), q(xr + run_r, top + 1), q(x0 - run, top + 1)],
+                               s=[(0, 1, q(x0 - run, -r)), (1, 2, None), (2, 3, q(xr + run_r, -rr)), (3, 4, None), (4, 5, None), (5, 0, None)]),
                      (0, 60, 0))
     b = prof(y0, 40.0, "x")
     if len(prism) > 1:
@@ -148,9 +153,9 @@ POST_R = 4.0
 LOBE_C, LOBE_R = (0.864509, 11.467459), 4.0        # the lobe wall's arc, part frame (from the STEP's own edge)
 
 
-def _toe(occ, cam):
-    """R4 + R0.2 from the plate's underside z 0 to the hub's edge at z -0.6, along that edge's straight part."""
-    R, r, z1 = 4.0, 0.2, -0.6
+def _toe(occ, cam, r):
+    """R4 + r (0.2, 0.4) from the plate's underside z 0 to the hub's edge at z -0.6, along that edge's straight part."""
+    R, z1 = 4.0, -0.6
     p0, u, L = (-1.0, 10.9591), (math.cos(0.119248), math.sin(0.119248)), 3.2           # hub edge (-1.310, 10.922) - (1.636, 11.275)
     RC = r + math.sqrt((R - r) ** 2 - (R + z1) ** 2)              # large arc's centre, distance out of the hub edge
     ux, uz = (r - RC) / (R - r), (z1 + R) / (R - r)
@@ -204,7 +209,7 @@ def build(tag: str, out: str | None = None, base: str | None = None, parts: str 
         if s.get("lobe"):
             adds += _lobe(occ, s["lobe"])
         if s.get("toe"):
-            adds += _toe(occ, cam)
+            adds += _toe(occ, cam, s["toe"])
         av = [round(occ.getMass(*a), 3) for a in adds]
         res, _ = occ.fuse([cam], adds)
         vols = [d for d in res if d[0] == 3]

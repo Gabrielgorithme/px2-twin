@@ -1,13 +1,13 @@
 {
- "shape": "s8",
+ "shape": "s10",
  "label": "simulated poses (twin timelines), geometry from the STEPs",
  "n": {
-  "new metal, cable side": 10856,
+  "new metal, cable side": 10887,
   "new metal, string side": 2457,
   "today, cable side z -0.75..0": 26617,
   "today, string side z 0..0.6": 19663,
   "raised-floor rounds above z 0.605, today": 678,
-  "raised-floor rounds above z 0.605, new": 667
+  "raised-floor rounds above z 0.605, new": 754
  },
  "gaps": {
   "shot | free string | new metal, cable side": {
@@ -176,7 +176,7 @@
    ]
   },
   "shot | free cable | raised-floor rounds above z 0.605, new": {
-   "gap_mm": 14.174,
+   "gap_mm": 14.168,
    "phase": "after_shot",
    "sample": 1794,
    "cord_pt": [
@@ -185,9 +185,9 @@
     -1.989
    ],
    "surf_pt": [
-    -1.179,
-    8.04,
-    1.002
+    -1.125,
+    8.003,
+    1.03
    ]
   },
   "shot | wrapped string | new metal, cable side": {
@@ -269,15 +269,15 @@
    ]
   },
   "shot | wrapped cable | new metal, cable side": {
-   "gap_mm": 0.303,
+   "gap_mm": 0.302,
    "cord_pt": [
-    1.44,
-    10.519,
+    0.661,
+    10.596,
     -2.1
    ],
    "surf_pt": [
-    1.514,
-    10.954,
+    0.692,
+    11.032,
     -0.6
    ]
   },
@@ -334,16 +334,16 @@
    ]
   },
   "shot | wrapped cable | raised-floor rounds above z 0.605, new": {
-   "gap_mm": 1.543,
+   "gap_mm": 1.454,
    "cord_pt": [
-    -1.844,
-    10.46,
+    -1.685,
+    10.485,
     -2.1
    ],
    "surf_pt": [
-    -2.518,
-    10.224,
-    0.611
+    -1.659,
+    10.473,
+    0.615
    ]
   },
   "dry | free string | new metal, cable side": {
@@ -512,7 +512,7 @@
    ]
   },
   "dry | free cable | raised-floor rounds above z 0.605, new": {
-   "gap_mm": 14.142,
+   "gap_mm": 14.136,
    "phase": "launch",
    "sample": 1760,
    "cord_pt": [
@@ -521,9 +521,9 @@
     -1.989
    ],
    "surf_pt": [
-    -1.179,
-    8.04,
-    1.002
+    -1.125,
+    8.003,
+    1.03
    ]
   },
   "dry | wrapped string | new metal, cable side": {
@@ -605,15 +605,15 @@
    ]
   },
   "dry | wrapped cable | new metal, cable side": {
-   "gap_mm": 0.303,
+   "gap_mm": 0.302,
    "cord_pt": [
-    1.44,
-    10.519,
+    0.661,
+    10.596,
     -2.1
    ],
    "surf_pt": [
-    1.514,
-    10.954,
+    0.692,
+    11.032,
     -0.6
    ]
   },
@@ -670,16 +670,16 @@
    ]
   },
   "dry | wrapped cable | raised-floor rounds above z 0.605, new": {
-   "gap_mm": 1.543,
+   "gap_mm": 1.454,
    "cord_pt": [
-    -1.844,
-    10.46,
+    -1.685,
+    10.485,
     -2.1
    ],
    "surf_pt": [
-    -2.518,
-    10.224,
-    0.611
+    -1.659,
+    10.473,
+    0.615
    ]
   }
  }

@@ -3,7 +3,7 @@ its groove (above and below the cord's centre plane, part z -2.1). run_fe.py put
 that lands up to 80 % of it on one wall, a false tilt moment of up to 4200 N mm (load_check.json). Here each half carries
 half the force, with equal and opposite wedge forces along z (0.485 of the in-plane force, what the balanced decks show).
 Every deck's hook moment is checked BEFORE it is solved; over MAX_M (scaled with the load) it is not solved.
-mid = h 0.06 mm in balls r 0.25 at the uncorrected shot's peaks and KNOWN (s8 to s10: the shape before's, plus a row up the wider post blend and, s9, the wider lobe round);
+mid = h 0.06 mm in balls r 0.25 at the uncorrected shot's peaks and KNOWN (s8 to s11: the shape before's, plus a row up the wider post blend and, s9, the wider lobe round);
 fine = h 0.04 mm in balls r 0.18 on the hottest node of every spot of the corrected mid shot with u >= 0.6.
   python docs/cam_stronger/run_fe_bal.py mid|fine shot|dry today,s8 [check]     -> fe_balanced.json
 """
@@ -55,16 +55,17 @@ def split(loads):
 def places(s, level):
     if level == "fine":
         sp = json.loads(OUT.read_text(encoding="utf-8"))[f"{s}_shot_mid"]["spots"]
-        return [v["at_part"] for k, v in sp.items() if v["u"] >= 0.6 and k != "part_max"]
-    pk = json.loads((OUT if s in ("s9", "s10") else R.OUT).read_text(encoding="utf-8"))[f"{dict(s8='s7', s9='s8', s10='s9').get(s, s)}_shot_mid"]["peaks"]
-    P = [v["at_part"] for v in pk if v["vm_MPa"] > 0.72 * min(pk[0]["vm_MPa"], 343.0 if s != "s10" else 261.0)] + R.KNOWN
-    if s in ("s8", "s9", "s10"):                          # the R8 post blend, toward the hub where s7 peaked
+        P = [v["at_part"] for k, v in sp.items() if v["u"] >= 0.6 and k != "part_max"]
+        return P + ([[0.91, 11.2, -0.55], [1.2, 11.24, -0.52]] if s == "s11" else [])     # where s10's two meshes disagreed
+    pk = json.loads((OUT if s in ("s9", "s10", "s11") else R.OUT).read_text(encoding="utf-8"))[f"{dict(s8='s7', s9='s8', s10='s9', s11='s10').get(s, s)}_shot_mid"]["peaks"]
+    P = [v["at_part"] for v in pk if v["vm_MPa"] > 0.72 * (261.0 if s == "s10" else pk[0]["vm_MPa"])] + R.KNOWN
+    if s in ("s8", "s9", "s10", "s11"):                          # the R8 post blend, toward the hub where s7 peaked
         d = np.array([-1.287, -4.851]) / 5.019
         for rp, z in ((4.5, 0.32), (4.85, 0.245), (5.2, 0.18), (5.55, 0.139), (5.9, 0.112)):
             P.append([*(R.POST + rp * d).tolist(), z])
-    if s in ("s9", "s10"):                          # foot of the R1.5 lobe round
+    if s in ("s9", "s10", "s11"):                          # foot of the R1.5 lobe round
         P += [[LOBE_C[0] + 2.6 * math.cos(a), LOBE_C[1] + 2.6 * math.sin(a), 0.602] for a in (2.85, 3.2, 3.55, 3.9)]
-    if s == "s10":                         # the pad's run-out against the hub blend, up to the window's tip
+    if s in ("s10", "s11"):                         # the pad's run-out against the hub blend, up to the window's tip
         P += [[0.85, 11.18, -0.59], [1.05, 11.23, -0.51], [1.3, 11.27, -0.48], [1.62, 11.29, -0.5], [1.72, 11.42, -0.35]]
     return P
 
