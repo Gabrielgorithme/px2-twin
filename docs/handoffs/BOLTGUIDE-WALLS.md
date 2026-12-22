@@ -1,39 +1,37 @@
-# BOLTGUIDE-WALLS: not cut; clearing the string would take away the bolt's sideways hold
+# BOLTGUIDE-WALLS: both ends of the bolt guide's front cradle now slope at 20 degrees; the bolt is still held
 
-## Result (session 1, 2026-12-22)
-Status: needs_human. **His CAD is untouched and no copy was edited**: the spec's stop condition applies ("the bolt would lose its sideways hold: stop before the edit").
-- The rebounding string passes at one height over the whole front cradle: its underside is at z 23.99, the wall top at z 25.33, so it overlaps 1.34 mm (simulated path on current CAD). This reproduces DRYFIRE-RING.
-- To clear it by 0.2 mm the walls go from **1.78 to 0.24 mm** above the trough bottom, over the cradle's whole length. The bolt then rolls out sideways at 0.48 times its own weight (BOLT-G's check). Today the walls stop that roll.
-- BOLT-G's hold needs walls of at least 1.35 mm; the string still goes 0.91 mm into those. Even walls that just touch the string (0.44 mm) let the bolt out at 0.69 times its weight. No height does both.
-- In a shot the bolt's nose lifts 0.13-0.31 mm (BOLT-G, simulated), as much as the 0.24 mm wall that would be left.
-- Shots with a bolt never bring the string to the cradle: it stops at x -32.6 (190 gr) and -33.6 (250 gr), the cradle starts at about x -25.5. Only a dry fire does, about 12 times before it settles.
-Auditor first: `docs/cad/BOLTGUIDE-WALLS/height.py` (1 min, no SolidWorks), then `height.json`.
+## Result (session 2, 2026-12-22)
+Status: ready.
+Decided (coordinator, option (a) widened): keep the wall height in the middle, slope both ends, remove metal only. Done in his CAD.
+- **The string still touches the guide in a dry fire** and still has to rise 1.34 mm over it (simulated path). What changed is what it meets: going forward it met a face at 49 deg that steepened to 69 deg, now 20 deg all the way; coming back 39 deg, now 20 deg.
+- **The bolt's hold passes BOLT-G's check.** The wall is still 1.78 mm at its top. The length of cradle that stops the bolt rolling out (wall 1.35 mm or more) goes from 9.4 to 6.0 mm, with its middle 0.1 mm from where it was.
+- Only `BoltGuide.SLDPRT` changed (the 208 other CAD files equal the backup); no metal added; 0 rebuild errors; `A. Slider`'s mates to the guide hold and nothing interferes with it.
+- Backup: `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-22_TRIG-CHEEK-REJUDGE_run2_round2.zip`.
+- Not computed: the force of the string on the slope, its up-and-down vibration, and wear. A dry fire can still mark guide and string.
+- The twin and `STEP/BoltGuide.step` show the old guide until CAD-RESYNC-NEXT.
+Auditor first: `docs/cad/BOLTGUIDE-WALLS.md`, then `docs/cad/BOLTGUIDE-WALLS/check_slope.py` (it needs a STEP of the old and of the new guide). `height.py` is session 1's: it now stops on its CAD-hash check, as it should.
+
+Picture, old against new: `docs/cards/BOLTGUIDE-WALLS_done.png`.
 
 ## Numbers
-At x -20, frame B. The string path is p2_sized, EA 222.5 kN, string 1.895 mm.
-
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-| Wall above trough bottom, now | 1.78 mm | - | - | CAD export, hash equal to his file | `height.json` |
-| String into the wall, now | 1.34 mm | 0.2 mm clear (guideline, ledger #19) | crosses | simulated | same |
-| Wall that clears by 0.2 mm | 0.24 mm | bolt held as before | hold lost | simulated | same |
-| Side force over bolt weight that rolls it out, now | none (wall reaches the shaft's side); 2.25 if already leaning on the wall | as today | - | simulated, frictionless | same |
-| Same, wall 0.24 mm | 0.48 (0.43 leaning) | as today | lost | simulated, frictionless | same |
-| Same, wall 0.88 mm | 1.18 (1.00 leaning) | as today | string 0.44 mm in | simulated, frictionless | same |
-| Lowest wall that passes BOLT-G's check | 1.35 mm | as today | string 0.91 mm in | simulated | same |
-| `BoltGuide.SLDPRT` SHA-256 | d9d1640d... | unchanged | equal to the 12-21 read | read | same |
-
-Not modelled: the string's up-and-down vibration, and what the contact does to string or guide.
+| Side force over bolt weight that rolls it out, full wall | none before, none after (2.25 if already leaning on the wall, both) | as before | same | simulated, frictionless | `slope.json` |
+| Cradle length with wall 1.35 mm or more | 9.44 -> 6.04 mm | more than 0 | passes | CAD geometry | same |
+| Cradle length at full height | 7.4 -> 2.5 mm | - | - | CAD geometry | same |
+| Slope the string meets, going forward (first / steepest) | 49 / 69 -> 20 / 20 deg | no square edge | met | string height simulated | same |
+| Same, coming back | 39 / 39 -> 20 / 20 deg | no square edge | met | same | same |
+| Rise of the string over the guide | 1.34 mm, unchanged | - | touches | simulated | same |
+| Foot of the front slope below the string | 0.24 mm | 0.2 mm (guideline, ledger #19) | 0.04 mm | string height simulated | same, `height.json` |
+| Volume | 3147.4 -> 3139.1 mm3, none added | removes only | met | cad_read | `docs/cad/BOLTGUIDE-WALLS.md` |
 
 ## Decisions
-- 2026-12-22 Decided: stop before the edit, copy included; alternative cut to 0.24 mm on the lock's "walls cut below the string line: allowed"; why: the acceptance also asks that the bolt be held as before, and the two exclude each other.
-- 2026-12-22 Decided: geometry from the mesh set `px2_2026-12-21`, whose recorded CAD hash matches his file today, instead of a new SolidWorks read. The documents KNOB-M6X20-CAD left open in SolidWorks were neither closed nor saved.
-- Backup, unused: `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-22_BOLTGUIDE-WALLS_run2.zip`.
+- 2026-12-22 (session 1, superseded) Decided: stop before cutting the walls to 0.24 mm, the bolt's sideways hold would be lost. The coordinator chose the slopes instead.
+- 2026-12-22 Decided: 20 deg at both ends; alternative 15 deg; why: 15 deg leaves under 1 mm of full wall between the slopes, and the hold comes first.
+- 2026-12-22 Decided: both slopes in the guide's own top-cut sketch, with his R5 and R2 fillets moved to the new edges; alternative a separate cut; why: the lock's "edit the original sketch". His 0.3 mm chamfer went with the edge it was on.
+- 2026-12-22 Decided: the rear slope starts at X 147.6, not 147.5: at 147.5 it would have added up to 0.02 mm of metal at its foot.
+- 2026-12-22 Decided: `guide_g.py` gets a comment only; its profile is BOLT-G's design study.
+- 2026-12-22 SolidWorks had no document loaded at the start (KNOB-M6X20-CAD's were already gone), so his file could be saved alone.
 
 ## Next steps
-- (a) Slope: in the zone A to B step's own sketch and fillet, replace the square step by a ramp that only removes metal, for example from z 23.79 at x -25.5 to the wall top at x -18 (about 12 deg); this leaves about 5 mm of full cradle. It is a proposal, not checked: check the bolt's hold on the shorter cradle, the string's way back over the front end, and the string's load on the ramp. It does not meet this task's "string clears", so the acceptance line changes with it.
-- (b) Cut: lower the zone B top to z 23.79 over its whole length, remove the step and its fillet, then set `WALL_H` in `guide_g.py` and re-run BOLT-G's checks.
-- (a) and (b): save only once SolidWorks is clean of the other task's documents; then a cad_sync read.
-
-## Open for Gabriel
-Are you okay for keeping the bolt guide's front walls and giving them a sloped rear edge, for the purpose of holding the bolt while a dry fire's string slides over instead of hitting a square edge? Picture: `docs/cards/BOLTGUIDE-WALLS_hold.png`.
+None for this task. CAD-RESYNC-NEXT reads the new guide (mesh, STEP, hash).

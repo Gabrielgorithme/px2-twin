@@ -1,0 +1,16 @@
+{
+ "task": "BOLTGUIDE-WALLS",
+ "date": "2026-12-22",
+ "frame": "part frame, mm: X along the bar from the origin, z above the trough bottom; frame B x = X - 173.096",
+ "label": "cad_read",
+ "file": "Components/BoltGuide.SLDPRT",
+ "sha256_before": "d9d1640df67222874e58a984aa606d4a76758060e502bc0fadf6e3f704127b5b",
+ "sha256": "4c4dbd6bd02827dba8e491ed621ad82f08a5a22c2f0255dfb94fd7ebb3c96bf0",
+ "volume_mm3": 3139.071,
+ "mass_g": 8.475,
+ "material": "6061-T6 (SS)",
+ "clean": true,
+ "underdefined_sketches": [],
+ "Sketch_ZoneA": {"rear_slope_start_X": 147.6, "slope_deg": 20.0, "front_slope_low_z": 0.2, "front_round_R": 5.0, "front_round_centre_Xz": [156.46, -3.22]},
+ "fillets": {"Fillet1": {"R": 5.0, "edges": 4}, "Fillet2": {"R": 2.0, "edges": 2}, "Fillet3": {"R": 1.0, "edges": 3}}
+}
