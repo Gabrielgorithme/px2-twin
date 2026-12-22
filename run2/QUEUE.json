@@ -963,6 +963,30 @@
    "audit": "light"
   },
   {
+   "id": "PLAY-EDGES",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 15,
+   "deps": [
+    "TOY-FE-SHOT",
+    "TWIN-LABELS"
+   ],
+   "dep_reason": {
+    "TOY-FE-SHOT": "same Play colour code",
+    "TWIN-LABELS": "same Play page files"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py",
+   "title": "Twin page: a late answer, a failed download or a playback started before Play no longer leaves the 3D view or Play half working",
+   "spec": "run2/specs/PLAY-EDGES.md",
+   "acceptance": [
+    "Each review finding is reproduced and fixed with a test that fails before and passes after, or shown not to happen; no existing assertion changed."
+   ],
+   "est_h": 2,
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
    "id": "TOY-FE-SHOT",
    "tier": 2,
    "mode": "auto",
