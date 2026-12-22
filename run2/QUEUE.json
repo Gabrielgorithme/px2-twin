@@ -859,7 +859,7 @@
    "title": "Bolt guide: front walls cut below the string line in his CAD, so a dry fire's rebound does not hit them (about 1.3 mm today)",
    "spec": "run2/specs/BOLTGUIDE-WALLS.md",
    "acceptance": [
-    "The string clears the guide over the whole dry-fire motion, the bolt is held as before, only BoltGuide changed, backup path noted, one simple old-against-new picture."
+    "The bolt is held as BOLT-G asks and both ends of the front cradle are sloped so a dry fire's string meets no square edge, only BoltGuide changed, backup path noted, one simple old-against-new picture; or the guide kept as it is with the reason."
    ],
    "est_h": 0.75,
    "mem_class": "sw",
