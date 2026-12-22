@@ -5,8 +5,9 @@
 // bit (runSteps). A hidden page has no frames to keep smooth: there a job runs through. No DOM beyond the clock.
 export const SLICE_MS = 4;
 export const ALONE = "alone";
-export const FULL_MS = 28; // a page frame that worked longer than this gets no slice, HOLD frames in a row at most
-export const HOLD = 2;
+// a page frame that worked longer than FULL_MS gets no slice, HOLD frames in a row at most; one over VERY_FULL_MS none,
+// HOLD_LONG frames in a row at most (a PC that never draws faster still loads)
+export const FULL_MS = 24, HOLD = 2, VERY_FULL_MS = 34, HOLD_LONG = 30;
 
 export const runSteps = (steps) => {
   let r;
@@ -14,7 +15,8 @@ export const runSteps = (steps) => {
   return r.value;
 };
 
-// go() once, after the next frame's own work; a page that draws no frames (covered, hidden) goes on by the timer
+// go() once, after the next frame's own work; a page that draws no frames goes on by the timer: soon when it is hidden,
+// later when it is visible (the picture held up for 0.2 to 0.5 s: slices then would all count to that one frame)
 export function afterFrame(go) {
   let raf = 0, timer = 0;
   const run = () => {
@@ -23,7 +25,7 @@ export function afterFrame(go) {
     go();
   };
   if (typeof requestAnimationFrame === "function") raf = requestAnimationFrame(() => { raf = 0; clearTimeout(timer); timer = setTimeout(run, 0); });
-  timer = setTimeout(run, 100);
+  timer = setTimeout(run, typeof document === "undefined" || document.hidden ? 100 : 1000);
 }
 
 export class SliceQueue {
@@ -61,7 +63,7 @@ export class SliceQueue {
     this.booked = true;
     afterFrame(() => {
       this.booked = false;
-      const full = this.frameMs > FULL_MS && this.held < HOLD;
+      const full = (this.frameMs > FULL_MS && this.held < HOLD) || (this.frameMs > VERY_FULL_MS && this.held < HOLD_LONG);
       this.frameMs = 0;
       this.held = full ? this.held + 1 : 0;
       if (!full) this._slice();

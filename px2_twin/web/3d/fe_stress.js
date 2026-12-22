@@ -1079,6 +1079,7 @@ export class FEStressView {
           if (!geomRec || !meta || !uBuf || uBuf.byteLength < nVerts * 2) return null;
           await slices.turn(); // one field lands per frame
           const u = decodeFloat16(uBuf, nVerts);
+          await slices.turn();
           const flags = new Uint8Array(nVerts);
           const ncList = meta?.dmesh_not_converged ?? dm.not_converged ?? [];
           const rec = this._buildRecord(meta, u, flags, null, {
@@ -1123,6 +1124,7 @@ export class FEStressView {
         if (!meta || !buf) return null;
         await slices.turn();
         const u = decodeFloat16(buf);
+        await slices.turn();
         const flags = new Uint8Array(u.length);
         const rec = this._buildRecord(meta, u, flags, null, { isDmesh: false });
         await this._compiled(summary, rec, 1);

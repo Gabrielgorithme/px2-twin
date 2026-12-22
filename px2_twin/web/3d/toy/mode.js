@@ -769,7 +769,7 @@ export async function enterPlay(api) {
   // PLAY-FIRST-PULL-SMOOTH: a frame of the running loop that has already worked FRAME_ROOM_MS leaves the read-out tick (at
   // most TICK_HOLD frames) and the 2D windows (one frame) to the next one. The same writes and drawings, a frame later; a
   // frame driven from outside (tests, renderNow) does everything at once.
-  const FRAME_ROOM_MS = 28, TICK_HOLD = 3;
+  const FRAME_ROOM_MS = 24, TICK_HOLD = 3;
   let frameT0 = null, tickHeld = 0, windowsHeld = false; // frameT0: the start of the running loop's frame, else null
   const frameFull = () => frameT0 !== null && performance.now() - frameT0 > FRAME_ROOM_MS;
   function windows() {
