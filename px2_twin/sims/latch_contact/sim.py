@@ -2169,7 +2169,7 @@ class _LatchSim:
         """PULL-CHECK-ALIGN: (break deg, peak pull N) of a second pull from the latched pose the last auto_test
         solved, at another string force, friction (lt.mu, lt.mu_st) and spring set. The latched pose is geometric (no
         force enters it), so this is auto_test's own _static_pull without the carriage travel: the same numbers as a
-        full auto_test at that load. None = the run did not latch. Moves the bodies and logs events: call it after
+        full auto_test at that load with cfg["mu"] = lt.mu (auto_test takes its nut-sear friction from the cfg). None = the run did not latch. Moves the bodies and logs events: call it after
         the run's results are read."""
         ref = getattr(self, "latched_ref", None)
         if ref is None:

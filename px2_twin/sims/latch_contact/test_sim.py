@@ -137,6 +137,21 @@ def test_latch_geometry_frame_b_alignment_and_phase_continuity():
 
 # --- PULL-CHECK-ALIGN: 10 N minimum, 15 N target (Gabriel 12-21), judged at 331 N, mu 0.05, r 38 mm ---------------
 
+def _latch_run(f_string, lt, step):
+    """A full latch run of the current build's geometry with latch spec lt: (results, design, sim). auto_test takes the
+    nut-sear friction from the cfg, not from lt, so both are set."""
+    from px2_twin.twin.build import _v, build_design, load_definition
+
+    defn = load_definition("p2_sized")
+    design = build_design(defn)
+    cfg = LS._build_latch_cfg(design, load_snapshot(_v(defn, "cad_snapshot")))
+    cfg["mu"] = float(lt.mu)
+    sim = LS._LatchSim(cfg)
+    res, _, _ = sim.auto_test(travel_step=float(design.solver.latch_travel_step_mm), f_string=f_string, lt_spec=lt,
+                              trigger_step_deg=step)
+    return res, design, sim
+
+
 @pytest.fixture(scope="module")
 def current_latch():
     """The current build's latch (p2_sized: CAD trigger, bench rest -0.80 deg), latched once."""
@@ -144,11 +159,9 @@ def current_latch():
 
     defn = load_definition("p2_sized")
     design = build_design(defn)
-    sim = LS._LatchSim(LS._build_latch_cfg(design, load_snapshot(_v(defn, "cad_snapshot"))))
     lt = LS._judged_pull_spec(design.latch)
     step = float(design.solver.latch_trigger_step_deg)
-    res, _, _ = sim.auto_test(travel_step=float(design.solver.latch_travel_step_mm), f_string=LS.PULL_JUDGED_F_N,
-                              lt_spec=design.latch, trigger_step_deg=step)
+    res, _, sim = _latch_run(LS.PULL_JUDGED_F_N, design.latch, step)
     assert res["captured"] and res["released"]
     return sim, lt, step
 
@@ -160,18 +173,23 @@ def test_pull_minimum_at_the_judged_case(current_latch):
     judged = sim.pull_from_latched(LS.PULL_JUDGED_F_N, lt, step)
     c = LS._pull_min_check("latch_contact", lt, judged)
     assert judged[1] >= 10.0 and c.status == "WARN" and c.limit == 10.0
-    # docs/trig_real_load/real_load.json, twin grid 331 N mu 0.05: a full auto_test at this load (simulated)
-    assert judged[1] == pytest.approx(10.338, abs=0.01) and judged[0] == pytest.approx(3.639, abs=0.005)
+    # the second pull is a full latch run at the judged case (331 N, mu 0.05, its springs), not an approximation of it
+    full, _, _ = _latch_run(LS.PULL_JUDGED_F_N, lt, step)
+    assert judged == pytest.approx((full["sear_break_deg"], full["peak_trigger_pull"]), abs=1e-6)
     for word in ("331 N", "mu 0.05", "r 38 mm", "bench rest -0.80 deg", "FAIL under 10 N", "15 N target"):
         assert word in c.note, (word, c.note)
 
 
 def test_pull_minimum_breaks_when_the_trigger_is_too_light(current_latch):
-    """The same solve with a trigger spring 20 N mm softer (about 0.5 N at r 38 mm) is under the floor: FAIL."""
+    """A softer trigger spring lightens the pull by its torque over the finger radius; a trigger whose solved pull is
+    9.5 N (same solve, finger further out) is under the minimum: FAIL. Holds for any CAD trigger shape."""
     sim, lt, step = current_latch
-    light = lt.model_copy(update={"trigger_spring_torque_Nmm": lt.trigger_spring_torque_Nmm - 20.0})
+    pull = sim.pull_from_latched(LS.PULL_JUDGED_F_N, lt, step)[1]
+    soft = lt.model_copy(update={"trigger_spring_torque_Nmm": lt.trigger_spring_torque_Nmm - 20.0})
+    assert pull - sim.pull_from_latched(LS.PULL_JUDGED_F_N, soft, step)[1] == pytest.approx(20.0 / 38.0, abs=0.01)
+    light = lt.model_copy(update={"trigger_finger_radius_mm": 38.0 * pull / 9.5})
     c = LS._pull_min_check("latch_contact", light, sim.pull_from_latched(LS.PULL_JUDGED_F_N, light, step))
-    assert 9.0 < c.value < 10.0 and c.status == "FAIL" and c.margin < 0.0
+    assert c.value == pytest.approx(9.5, abs=0.051) and c.status == "FAIL" and c.margin < 0.0
 
 
 @pytest.mark.parametrize("pull,status", [(9.99, "FAIL"), (10.0, "WARN"), (14.99, "WARN"), (15.0, "PASS"), (46.0, "PASS")])
