@@ -963,6 +963,28 @@
    "audit": "light"
   },
   {
+   "id": "TOY-FE-SHOT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 20,
+   "deps": [
+    "LIMB-DRAW-OFF"
+   ],
+   "dep_reason": {
+    "LIMB-DRAW-OFF": "it changes the same FE drawing code"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_fe.py",
+   "title": "Play: the riser's and rear holder's stress colours are not scaled during the shot, or the test is behind: settle which and fix it",
+   "spec": "run2/specs/TOY-FE-SHOT.md",
+   "acceptance": [
+    "test_toy_fe passes with every assertion kept (or the recorded change that made it obsolete is quoted and parked), cause and commit named, test_play_accuracy judged on a quiet PC."
+   ],
+   "est_h": 1.5,
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
    "id": "SLIDER-STOP-MATE",
    "tier": 2,
    "mode": "auto",
