@@ -3500,7 +3500,7 @@ def T115_what_fails_on_winder_is_settled_here_even_when_its_list_is_dropped():
         r2.MERGE_NOW.clear()
     assert not st["winder_unsettled"] and st["main_red"] == ["tests/test_bad.py"], st
     log = out.getvalue()
-    assert "tests/test_bad.py did not pass on Winder; here on main" in log and "FAILS" in log, log
+    assert "tests/test_bad.py did not pass on Winder or GitHub; here on main" in log and "FAILS" in log, log
 
 
 @test
@@ -3607,6 +3607,68 @@ def T118_a_task_its_train_settled_does_not_wait_for_the_next_train():
             th.join(10)
     assert left, "the settled task's thread waits for the next train"
     assert kept and not r2.MERGE_WAIT and not r2.MERGE_LOCK.locked()
+
+
+@test
+def T119_slow_tests_go_to_github_from_pushed_commits_only_and_only_passes_count():
+    # Gabriel 12-22: tests offloaded to GitHub as far as it speeds the run up. Same lists as Winder; the two and this
+    # PC never run a file of a list at the same time.
+    import contextlib, inspect, io, types
+    names = {f"tests/test_{c}.py": c != "b" for c in "abcdefg"}
+    A, B, C, D, E, F, G = sorted(names)
+    sha, pushed = "abc1234567" + "0" * 30, [False]
+    st = {"tasks": {}, "full_bg": {}, "post_merge": [{"sha": sha, "ids": ["P"], "files": sorted(names), "marker": "", "t": "x"}]}
+    r2, runs, head = bg_unit("t119", names, st)
+    r2.save_state_unlocked = lambda s: None
+    r2.git_out = lambda cwd, *a: (0 if pushed[0] or a[0] != "merge-base" else 1, "")
+    off = dict(BG_S, winder_ssh_config="x", winder_away_file="", gh_suite_min_files=5)
+    cfg = dict(off, gh_suite=True)
+    real = r2.coord_module("gh_tests")
+    assert real and real.NOT_THERE and all(real.FILE_RE.fullmatch(f) for f in real.NOT_THERE), "gh_tests.py changed"
+    sent, on_winder, during, answer = [], [], [], [None]
+
+    def winder(c, sha_, files, marker, extra, limits, shards, stop, note):
+        on_winder.append(list(files))
+        return [], ""
+
+    def github(*a, **kw):
+        inspect.signature(real.run_batch).bind(*a, **kw)        # the call fits the real tool
+        sent.append((a[1], list(a[2]), a[3], kw["tool"]))
+        during.append(r2.bg_full_step(cfg, st))                 # here: G alone is free, GitHub cannot run it
+        r2.winder_suite_step(cfg, st, ev)
+        return answer[0]
+    fake = {"gh_tests": types.SimpleNamespace(run_batch=github, NOT_THERE={G: "why"}), "winder_suite": types.SimpleNamespace(run_batch=winder)}
+    r2.coord_module = fake.get
+    ev, out = r2.threading.Event(), io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert r2.winder_pick(cfg, st)[2][0] == G and r2.winder_pick(off, st)[2][0] == A, "Winder first takes what GitHub cannot"
+        assert r2.gh_suite_step(cfg, st, ev) == "idle" and not sent, "a commit not on origin/main was sent"
+        pushed[0] = True
+        assert r2.gh_suite_step(dict(cfg, gh_suite_min_files=7), st, ev) == "idle" and not sent, "too few files: not worth it"
+        r2.WINDER_NOW.update(key=r2.winder_key(st, st["post_merge"][0]), files={F})
+        answer[0] = [{"file": f, "v": v, "why": "x"} for f, v in ((A, "pass"), (B, "fail"), (C, "none"), (D, "pass"), (G, "pass"))], "1 file(s) without an answer"
+        real_winder, r2.winder_suite_step = r2.winder_suite_step, lambda *a: "idle"     # Winder is busy with F
+        assert r2.gh_suite_step(cfg, st, ev) == "ran"
+        r2.WINDER_NOW.clear()
+        r2.winder_suite_step = real_winder
+        assert sent == [(sha, [A, B, C, D, E], "gh-tests/slow", "origin/main")], sent
+        assert during == ["ran"] and runs == [[G]], (during, runs)
+        assert not st.get("main_red") and not r2.GH_NOW, "GitHub marked main red"
+        w = st["winder_suite"][r2.winder_key(st, st["post_merge"][0])]
+        assert w["ok"] == [A, D] and w["tried"] == [A, B, C, D] and w["gh_none"] == [E], w
+        assert sorted(st["winder_unsettled"]) == [B, C], st["winder_unsettled"]
+        answer[0] = [{"file": F, "v": "pass"}], ""
+        assert r2.gh_suite_step(dict(cfg, gh_suite_min_files=1), st, ev) == "ran" and sent[-1][1] == [F], sent
+        while st.get("post_merge") or st.get("winder_unsettled"):
+            assert r2.bg_full_step(cfg, st) == "ran"
+        assert st["main_red"] == [B], (runs, st.get("main_red"))
+        assert not {A, D, F} & {f for r in runs for f in r}, "a pass on GitHub ran here again"
+        st["post_merge"] = [{"sha": sha, "ids": ["Q"], "files": [A, C, D, E, F], "marker": "", "t": "x"}]
+        answer[0] = [], "GitHub does not answer (403)"
+        assert r2.gh_suite_step(cfg, st, ev) == "error" and not r2.GH_NOW
+        assert r2.winder_left(st, r2.winder_key(st, st["post_merge"][0]), [A, C]) == [A, C], "no answer changes nothing"
+    kept = [json.loads(ln) for ln in open(os.path.join(r2.STATE, "gh_suite.jsonl"), encoding="utf-8")]
+    assert [r["v"] for r in kept][:4] == ["pass", "fail", "none", "pass"], kept
 
 
 @test

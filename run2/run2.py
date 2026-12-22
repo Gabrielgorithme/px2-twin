@@ -185,6 +185,9 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # The waiting slow tests also run on Winder (coord/winder_suite.py; Gabriel 12-22), beside the workers and
             # through a heavy task's pause. Only passes count there; this PC judges the rest.
             "winder_suite": False, "winder_suite_shards": 3, "winder_suite_batch": 24,
+            # The same lists on GitHub's machines (coord/gh_tests.py; Gabriel 12-22), pushed commits only, from
+            # gh_suite_min_files waiting files on: a batch takes about 9 min however small it is.
+            "gh_suite": False, "gh_suite_min_files": 5,
             # a file that did not pass there is run here within this wait, even past a merge or (memory free) a heavy task
             "winder_settle_max_wait_s": 5400, "winder_settle_min_free_gb": 4,
             "winder_ssh_config": os.path.join(ROOT, "run2_state", "winder", "ssh_config"),
@@ -3983,6 +3986,13 @@ def heavy_running(st: dict) -> bool:
 
 
 WINDER_NOW: dict = {}               # {"key", "files": set} of the batch on Winder: this PC leaves those files alone
+GH_NOW: dict = {}                   # the same for the batch on GitHub
+GH_BRANCH = "gh-tests/slow"         # its request commits; .github/workflows/gh_tests.yml starts on a push there
+
+
+def away_now(key: str, but: dict | None = None) -> set[str]:
+    """The files of a waiting list running on Winder or GitHub now (`but`: not counting this one of the two)."""
+    return {f for now in (WINDER_NOW, GH_NOW) if now is not but and now.get("key") == key for f in now.get("files") or ()}
 
 
 def winder_key(st: dict, job: dict | None) -> str:
@@ -3991,32 +4001,41 @@ def winder_key(st: dict, job: dict | None) -> str:
 
 
 def winder_note(st: dict, key: str, what: str) -> set[str]:
-    """The files of a waiting list that passed on Winder (what "ok"), or that it ran at all ("tried")."""
+    """The files of a waiting list that passed on Winder or GitHub (what "ok"), or that one of them ran at all
+    ("tried"), or that GitHub gave no answer for ("gh_none": it does not get them again)."""
     return set((((st.get("winder_suite") or {}).get(key)) or {}).get(what) or [])
 
 
 def winder_left(st: dict, key: str, files: list[str]) -> list[str]:
-    """`files` without those that passed on Winder; the ones it tried and did not pass come first."""
+    """`files` without those that passed on Winder or GitHub; the ones tried there that did not pass come first."""
     ok, tried = winder_note(st, key, "ok"), winder_note(st, key, "tried")
     return sorted((f for f in files if f not in ok), key=lambda f: f not in tried)
 
 
 def winder_free(key: str, files: list[str]) -> list[str]:
-    """`files` without those running on Winder now."""
-    return [f for f in files if not (WINDER_NOW.get("key") == key and f in WINDER_NOW.get("files", ()))]
+    """`files` without those running on Winder or GitHub now."""
+    busy = away_now(key)
+    return [f for f in files if f not in busy]
 
 
-def winder_pick(settings: dict, st: dict) -> tuple[str, str, list[str], str] | None:
-    """(list key, commit, files, marker) of the next batch for Winder: the oldest post-merge job, then the cycle.
-    Files already red on main stay here."""
-    red = set(st.get("main_red") or [])
+def waiting_lists(settings: dict, st: dict) -> list[tuple[str, str, list[str], str]]:
+    """(list key, commit, files, marker) of every list of waiting tests: the post-merge jobs, oldest first, then the
+    cycle."""
     night = str(settings.get("nightly_marker") or "")
     lists = [(winder_key(st, j), j["sha"], j["files"], j["marker"]) for j in (st.get("post_merge") or [])]
     if (st.get("full_bg") or {}).get("todo"):
         lists.append((winder_key(st, None), main_sha(), st["full_bg"]["todo"], f"not {night}" if night else ""))
-    for key, sha, files, marker in lists:
-        tried, busy = winder_note(st, key, "tried"), set(BG_FULL.get("names") or [])
+    return lists
+
+
+def winder_pick(settings: dict, st: dict) -> tuple[str, str, list[str], str] | None:
+    """(list key, commit, files, marker) of the next batch for Winder: the oldest post-merge job, then the cycle.
+    Files already red on main stay here. With GitHub on, the files it cannot run go to Winder first."""
+    red, here = set(st.get("main_red") or []), gh_not_there(settings)
+    for key, sha, files, marker in waiting_lists(settings, st):
+        tried, busy = winder_note(st, key, "tried"), set(BG_FULL.get("names") or []) | away_now(key, but=WINDER_NOW)
         todo = [f for f in files if f not in tried and f not in red and f not in busy]
+        todo.sort(key=lambda f: bool(here) and f not in here)
         if todo and sha:
             return key, sha, todo[:max(int(settings.get("winder_suite_batch") or 24), 1)], marker
     return None
@@ -4029,6 +4048,36 @@ def winder_is_away(settings: dict) -> bool:
             return time.time() >= dt.datetime.fromisoformat(json.load(f)["from"]).timestamp()
     except (OSError, ValueError, KeyError, TypeError):
         return False
+
+
+def suite_note(st: dict, key: str, sha: str, row: dict, now: dict, log: str, good: tuple[str, ...]) -> None:
+    """One file's result from Winder or GitHub: a verdict in `good` takes it off its waiting list, any other one
+    leaves it for this PC to judge."""
+    try:        # what failed there and why: Winder's own logs are overwritten by the next batch
+        with open(os.path.join(STATE, log), "a", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps({"t": now_iso(), "sha": sha[:10], **row}) + "\n")
+    except OSError:
+        pass
+    with STATE_LOCK:
+        suite_mark(st, key, ["tried"] + (["ok"] if row["v"] in good else []), [row["file"]])
+        now["files"] = set(now.get("files") or ()) - {row["file"]}
+        if row["v"] not in good:
+            w = dict(st.get("winder_unsettled") or {})
+            w[row["file"]] = {"t": (w.get(row["file"]) or {}).get("t") or now_iso(), "v": row["v"], "sha": sha[:10]}
+            st["winder_unsettled"] = w
+        save_state_unlocked(st)
+
+
+def suite_mark(st: dict, key: str, what: list[str], files: list[str]) -> None:
+    """Add `files` to the notes `what` of a waiting list; the notes of lists that are gone are dropped (caller holds
+    STATE_LOCK and saves)."""
+    live = {winder_key(st, j) for j in (st.get("post_merge") or [])} | {winder_key(st, None), key}
+    w = {k: v for k, v in (st.get("winder_suite") or {}).items() if k in live}
+    d = {k: list(v) for k, v in (w.get(key) or {}).items()}
+    for k in what:
+        d[k] = sorted(set(d.get(k) or []) | set(files))
+    w[key] = d
+    st["winder_suite"] = w
 
 
 def winder_suite_step(settings: dict, st: dict, stop: threading.Event) -> str:
@@ -4047,25 +4096,7 @@ def winder_suite_step(settings: dict, st: dict, stop: threading.Event) -> str:
 
     def note(row: dict) -> None:
         seen.append(row)
-        try:        # what failed there and why: Winder's own logs are overwritten by the next batch
-            with open(os.path.join(STATE, "winder_suite.jsonl"), "a", encoding="utf-8", newline="\n") as fh:
-                fh.write(json.dumps({"t": now_iso(), "sha": sha[:10], **row}) + "\n")
-        except OSError:
-            pass
-        with STATE_LOCK:
-            live = {winder_key(st, j) for j in (st.get("post_merge") or [])} | {winder_key(st, None), key}
-            w = {k: v for k, v in (st.get("winder_suite") or {}).items() if k in live}
-            d = {k: list(v) for k, v in (w.get(key) or {}).items()}
-            for k in ["tried"] + (["ok"] if row["v"] in ("pass", "none") else []):
-                d[k] = sorted(set(d.get(k) or []) | {row["file"]})
-            w[key] = d
-            st["winder_suite"] = w
-            WINDER_NOW["files"] = set(WINDER_NOW.get("files") or ()) - {row["file"]}
-            if row["v"] not in ("pass", "none"):
-                w = dict(st.get("winder_unsettled") or {})
-                w[row["file"]] = {"t": (w.get(row["file"]) or {}).get("t") or now_iso(), "v": row["v"], "sha": sha[:10]}
-                st["winder_unsettled"] = w
-            save_state_unlocked(st)
+        suite_note(st, key, sha, row, WINDER_NOW, "winder_suite.jsonl", ("pass", "none"))
 
     def stopping() -> bool:
         if time.time() - looked[0] > 10:
@@ -4102,6 +4133,80 @@ def winder_suite_loop(settings: dict, st: dict, stop: threading.Event) -> None:
         stop.wait({"ran": 3, "idle": 30}.get(r, 600))
 
 
+GH_NOT_THERE: dict = {}             # {"files": set}, read once from coord/gh_tests.py
+
+
+def gh_not_there(settings: dict) -> set[str]:
+    """The test files GitHub's machines cannot run in full (coord/gh_tests.py NOT_THERE); empty with gh_suite off."""
+    if not settings.get("gh_suite"):
+        return set()
+    if "files" not in GH_NOT_THERE:
+        GH_NOT_THERE["files"] = set(getattr(coord_module("gh_tests"), "NOT_THERE", None) or ())
+    return GH_NOT_THERE["files"]
+
+
+def gh_pick(settings: dict, st: dict) -> tuple[str, str, list[str]] | None:
+    """(list key, commit, files) of the next batch for GitHub: the oldest waiting list with enough files it can run,
+    on a commit already on origin/main (nothing else is ever sent there)."""
+    red, here = set(st.get("main_red") or []), gh_not_there(settings)
+    for key, sha, files, _ in waiting_lists(settings, st):
+        skip = (winder_note(st, key, "tried") | winder_note(st, key, "gh_none") | set(BG_FULL.get("names") or [])
+                | away_now(key, but=GH_NOW) | red | here)
+        todo = [f for f in files if f not in skip]
+        if sha and len(todo) >= max(int(settings.get("gh_suite_min_files") or 1), 1) \
+                and git_out(MAIN, "merge-base", "--is-ancestor", sha, "origin/main")[0] == 0:
+            return key, sha, todo[:200]
+    return None
+
+
+def gh_suite_step(settings: dict, st: dict, stop: threading.Event) -> str:
+    """One batch of waiting slow tests on GitHub, as winder_suite_step: a pass there takes the file off its list,
+    anything else is judged on this PC, and this thread never marks main red. A file without an answer goes to Winder
+    or this PC. Returns idle / ran / error."""
+    with STATE_LOCK:
+        got = gh_pick(settings, st)
+        if got:
+            GH_NOW.update(key=got[0], files=set(got[2]))
+    if not got:
+        return "idle"
+    key, sha, files = got
+    t0 = time.time()
+
+    def stopping() -> bool:
+        return stop.is_set() or os.path.exists(STOP) or os.path.exists(STOP_NOW)
+    try:
+        times = load_suite_times()
+        rows, err = coord_module("gh_tests").run_batch(MAIN, sha, files, GH_BRANCH, tool="origin/main",
+                                                       seconds={f: times[f] for f in files if f in times}, stop=stopping)
+        rows = [r for r in rows if r.get("file") in files]
+        for r in rows:
+            suite_note(st, key, sha, r, GH_NOW, "gh_suite.jsonl", ("pass",))
+        if rows:        # it answered: what it left out does not go there again
+            with STATE_LOCK:
+                suite_mark(st, key, ["gh_none"], [f for f in files if f not in {r["file"] for r in rows}])
+                save_state_unlocked(st)
+    finally:
+        GH_NOW.clear()
+    rest = [f"{r['file']} ({r['v']})" for r in rows if r["v"] != "pass"]
+    if rows or err != "stopped":
+        say(f"slow tests on GitHub: {len(rows) - len(rest)} of {len(files)} file(s) of {sha[:10]} passed in "
+            f"{(time.time() - t0) / 60:.0f} min" + (f"; this PC judges {', '.join(rest)}" if rest else "")
+            + (f"; {err}" if err else ""))
+    return "error" if err and err != "stopped" and not rows else "ran"
+
+
+def gh_suite_loop(settings: dict, st: dict, stop: threading.Event) -> None:
+    """GitHub's thread: a batch whenever enough slow tests wait, until the run stops."""
+    while not (stop.is_set() or os.path.exists(STOP) or os.path.exists(STOP_NOW)):
+        try:
+            r = gh_suite_step(settings, st, stop)
+        except Exception:
+            import traceback
+            say("slow tests on GitHub: error (it pauses 30 min):\n" + traceback.format_exc()[-1500:])
+            r = "error"
+        stop.wait({"ran": 3, "idle": 30}.get(r, 1800))
+
+
 def slow_pending(st: dict) -> dict:
     """What the background tests have not run yet on main: {"files": test files waiting (post-merge jobs and the
     full cycle's chunks), "since": the oldest commit they wait on (10 chars), "nightly": the nightly-only tests wait}.
@@ -4131,7 +4236,7 @@ def main_words(st: dict) -> str:
         return f"RED ({len(red)} test file(s), MAIN_RED.md)"
     p = slow_pending(st)
     bad = len(st.get("winder_unsettled") or {})
-    doubt = f"; {bad} file(s) did not pass on Winder and wait for this PC's verdict" if bad else ""
+    doubt = f"; {bad} file(s) did not pass on Winder or GitHub and wait for this PC's verdict" if bad else ""
     if not p["files"] and not p["nightly"]:
         return "green" + doubt
     what = f"{p['files']} files" + (" and the nightly-only tests" if p["nightly"] else "") if p["files"] else "the nightly-only tests"
@@ -4247,7 +4352,7 @@ def settle_step(settings: dict, st: dict, f: str, sha: str, abort: threading.Eve
                 if f in (d.get("tried") or []):
                     d["ok"] = sorted(set(d.get("ok") or []) | {f})
         save_state_unlocked(st)
-    say(f"{f} did not pass on Winder; here on main {sha[:10]} it " + (f"FAILS ({res})" if still else
+    say(f"{f} did not pass on Winder or GitHub; here on main {sha[:10]} it " + (f"FAILS ({res})" if still else
         "passes" + (" when run alone" if flaky else "")) + f"; {len(w)} more to settle")
     return "ran"
 
@@ -6174,6 +6279,9 @@ def run_loop(args: argparse.Namespace) -> int:
     if bg_on and settings.get("winder_suite"):
         threading.Thread(target=winder_suite_loop, args=(settings, st, bg_stop), daemon=True).start()
         say("slow tests also run on Winder (run2/coord/winder_suite.py)")
+    if bg_on and settings.get("gh_suite"):
+        threading.Thread(target=gh_suite_loop, args=(settings, st, bg_stop), daemon=True).start()
+        say("slow tests also run on GitHub (run2/coord/gh_tests.py)")
     mpool = ThreadPoolExecutor(max_workers=8) if settings.get("merge_frees_worker") else None
     idle_said: tuple | None = None
     idle_line_said: list = [None]       # (free slots, idle_groups) last logged
