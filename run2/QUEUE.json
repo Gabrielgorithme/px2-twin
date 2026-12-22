@@ -264,6 +264,7 @@
   },
   {
    "id": "TENSIONER-FIELD",
+   "priority": 45,
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
@@ -1119,6 +1120,29 @@
    ],
    "est_h": 2.5,
    "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "TRIGGER-FIELD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CAD-RESYNC-NEXT",
+    "TENSIONER-FIELD"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "today's trigger meshes",
+    "TENSIONER-FIELD": "same export code and manifest"
+   },
+   "tests": "tests/test_line_endings.py tests/test_fe_export.py",
+   "title": "The twin's trigger stresses come from today's trigger parts, and a test catches a field solved on an older shape",
+   "spec": "run2/specs/TRIGGER-FIELD.md",
+   "acceptance": [
+    "TriggerLeft, TriggerRight and the release block show solves of today's shapes, old u beside new; a test compares every field's source shape with the part shown."
+   ],
+   "est_h": 2,
+   "test_budget_min": 20,
    "audit": "full"
   },
   {
