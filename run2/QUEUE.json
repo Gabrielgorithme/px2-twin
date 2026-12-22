@@ -841,11 +841,51 @@
    "audit": "full"
   },
   {
+   "id": "CAM-STRONGER",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "TOOL-RULE-SWEEP"
+   ],
+   "dep_reason": {
+    "TOOL-RULE-SWEEP": "its ranked corners and room are the start"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Cam: more metal at the corners and window edges that sit at u 0.92-0.955 in fatigue, proved on a copy on Winder (wide blends, thicker raised floor)",
+   "spec": "run2/specs/CAM-STRONGER.md",
+   "acceptance": [
+    "On a copy: old and new u at every cam spot over 0.80 (two densities), string clearance, bolt energy, tool per face and edit steps; his CAD hashes unchanged; one simple old-against-new picture."
+   ],
+   "est_h": 3.0,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "SEAR-STOP-RESOLVE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Sear hitting its stop, solved once on today's rounded sear (u 0.865 and 0.837 on the shape before the rounds)",
+   "spec": "run2/specs/SEAR-STOP-RESOLVE.md",
+   "acceptance": [
+    "Old and new stress at the nose-dowel hole edge and the nose-arm corner, 408 and 600 N, governing spot converged; no CAD edit."
+   ],
+   "est_h": 0.75,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CUT-GATE",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
    "deps": [
+    "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
     "BUILD-DOCS-FIX",
@@ -854,6 +894,7 @@
     "ALLOWABLE-7075"
    ],
    "dep_reason": {
+    "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
     "CAD-RESYNC-NEXT": "the last read of his CAD",
     "BUILD-DOCS-FIX": "the bench sheet the parts are fitted by",

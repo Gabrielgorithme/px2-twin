@@ -36,6 +36,7 @@ Every machined part is ready or blocked with one reason and the task or answer t
 - Audit tier hint: light
 
 ## Order to respect
+- The cams stay blocked until CAM-STRONGER and the CAD edit after it are done.
 - The delivered nut's catch is gauged before the sear's nose-dowel holes are drilled (NUT-CATCH-REAL). If its remedy is ever used (holes about 0.10 mm lower), the wall and stress at that hole are checked first (SEAR-EDGE: u_f 0.745 there).
 - Nothing is machined from `OneDrive\PX2\STEP` before CAD-RESYNC-NEXT step 2b renewed it.
 
