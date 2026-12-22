@@ -2,7 +2,8 @@
 
 One section per part. Each line names a corner that a stress rating counts on, the cutter that must cut it, and the
 margin that rides on it. A corner drawn sharp in the CAD gets the cutter's corner radius; when a rating assumed a
-radius, that cutter is required, not a choice. Read these before CAM. Geometry read from his CAD, read-only (source
+radius, that radius is the minimum: never cut the corner smaller. Larger is fine where there is room (ball end mills, no
+upper limit; Gabriel 12-21). `FLOOR_FILLETS.md` ranks the corners a larger round would help. Read these before CAM. Geometry read from his CAD, read-only (source
 per section).
 
 ## PlateSliderV3_M (right carriage plate) and PlateSliderV3 (left), 7075-T6
@@ -57,3 +58,8 @@ end mill.
 Not covered by this note (no rating depends on their cutter today): the small tooth-step face on the head, the window
 slot's R1.8 end and the outline's internal vertical rounds. Normal practice applies (internal vertical corners at or above
 the CAD radius, lock 6 "Machinable internal corners").
+
+## Sear, 7075-T6: the 28 steps between centre and cheeks
+
+Drawn R0.75 in the CAD (SEAR-EDGE, 12-21). Cut them with the r 0.75 corner-radius end mill or a ball end mill of R0.75 or less,
+stepped over the round. Never sharp: the sharp steps had no finite stress. Highest step u 0.498 (600 N latched, simulated, converged).
