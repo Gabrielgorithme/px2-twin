@@ -1819,6 +1819,37 @@
    "k_rel_uncertainty": 0.00019
   },
   {
+   "id": "trigger_cheek_bearing_seated",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^Trigger(Left|Right)$"
+   ],
+   "check": "trigger halves: 7075 cheek bearing on the Ø1 dowel, engagement 1.00, block seated in its pocket",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 0.04084206,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 250.0,
+   "allowable_basis": "7075 bearing allowable 250 MPa (TRIG-FIX), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/fe/trig_cheek/cheek_fe.json",
+   "source_key": "2 x ['s_420.4_100_5'].fixed_end_N[1] / N_st_N (half model: dowel load / N_st) x docs/trigger_mfg/block_geom.py dowel_check() cheek_bearing_MPa per N on the dowel",
+   "tag": "assumed (hand formula) on the simulated dowel load (contact FE) and simulated N_st",
+   "valid_for": "trigger pull (latch_contact N_st); block seated in its pocket, roller turning (friction 0.05 assumed), pocket without friction: 8 % of N_st reaches the dowel at the latch, the worst pose, none from half pull on. A seized roller (0.30) puts 33 % there (TRIG-CHEEK-REJUDGE).",
+   "active": true,
+   "note": "TWIN-LABELS: 17.2 MPa, u 0.069 at 600 N string (N_st 420.4 N, 34 N on the dowel); the whole-N_st bound it replaces reads u 0.84 there.",
+   "derive": {
+    "kind": "dowel_check_seated",
+    "field": "cheek_bearing_MPa",
+    "case": "s_420.4_100_5"
+   },
+   "k_rel_uncertainty": 0.00055
+  },
+  {
    "id": "trigger_cheek_bearing",
    "part": "trigger",
    "contract_parts": [
@@ -1840,13 +1871,44 @@
    "source_key": "dowel_check()['loads'][N]['cheek_bearing_MPa'] (no JSON: the function is TRIG-MFG's source)",
    "tag": "assumed (hand bound) on simulated N_st",
    "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
-   "active": true,
-   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "active": false,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %). Superseded (TWIN-LABELS, 12-22) by trigger_cheek_bearing_seated: with the block seated only 8 % of N_st reaches the dowel. Kept as the consistency reference.",
    "derive": {
     "kind": "dowel_check",
     "field": "cheek_bearing_MPa"
    },
    "k_rel_uncertainty": 0.00026
+  },
+  {
+   "id": "release_dowel_shear_seated",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerBlockDowel$"
+   ],
+   "check": "release-block dowel Ø1: double shear, block seated in its pocket",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 0.05201162,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 600.0,
+   "allowable_basis": "hardened dowel shear 600 MPa, assumed",
+   "material": "hardened steel dowel",
+   "source_file": "docs/fe/trig_cheek/cheek_fe.json",
+   "source_key": "2 x ['s_420.4_100_5'].fixed_end_N[1] / N_st_N (half model: dowel load / N_st) x docs/trigger_mfg/block_geom.py dowel_check() pin_shear_double_MPa per N on the dowel",
+   "tag": "assumed (hand formula) on the simulated dowel load (contact FE) and simulated N_st",
+   "valid_for": "trigger pull (latch_contact N_st); block seated in its pocket, roller turning (friction 0.05 assumed), pocket without friction: 8 % of N_st reaches the dowel at the latch, the worst pose, none from half pull on. A seized roller (0.30) puts 33 % there (TRIG-CHEEK-REJUDGE).",
+   "active": true,
+   "note": "TWIN-LABELS: 21.9 MPa, u 0.036 at 600 N string (N_st 420.4 N, 34 N on the dowel); the whole-N_st bound it replaces reads u 0.45 there.",
+   "derive": {
+    "kind": "dowel_check_seated",
+    "field": "pin_shear_double_MPa",
+    "case": "s_420.4_100_5"
+   },
+   "k_rel_uncertainty": 0.00049
   },
   {
    "id": "release_dowel_shear",
@@ -1870,13 +1932,44 @@
    "source_key": "dowel_check()['loads'][N]['pin_shear_double_MPa'] (no JSON: the function is TRIG-MFG's source)",
    "tag": "assumed (hand bound) on simulated N_st",
    "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
-   "active": true,
-   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "active": false,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %). Superseded (TWIN-LABELS, 12-22) by release_dowel_shear_seated: with the block seated only 8 % of N_st reaches the dowel. Kept as the consistency reference.",
    "derive": {
     "kind": "dowel_check",
     "field": "pin_shear_double_MPa"
    },
    "k_rel_uncertainty": 0.0002
+  },
+  {
+   "id": "release_dowel_bending_seated",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerBlockDowel$"
+   ],
+   "check": "release-block dowel Ø1: bending, arm 0.625 (upper bound), block seated in its pocket",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 0.2600157,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1500.0,
+   "allowable_basis": "0.75 x UTS 2000 at 58-62 HRC, assumed",
+   "material": "hardened steel dowel",
+   "source_file": "docs/fe/trig_cheek/cheek_fe.json",
+   "source_key": "2 x ['s_420.4_100_5'].fixed_end_N[1] / N_st_N (half model: dowel load / N_st) x docs/trigger_mfg/block_geom.py dowel_check() pin_bending_MPa per N on the dowel",
+   "tag": "assumed (hand formula) on the simulated dowel load (contact FE) and simulated N_st",
+   "valid_for": "trigger pull (latch_contact N_st); block seated in its pocket, roller turning (friction 0.05 assumed), pocket without friction: 8 % of N_st reaches the dowel at the latch, the worst pose, none from half pull on. A seized roller (0.30) puts 33 % there (TRIG-CHEEK-REJUDGE).",
+   "active": true,
+   "note": "TWIN-LABELS: 109 MPa, u 0.073 at 600 N string (N_st 420.4 N, 34 N on the dowel); the whole-N_st bound it replaces reads u 0.89 there. The FE itself peaks at 144 MPa von Mises in the dowel, contact spot included (simulated, one density).",
+   "derive": {
+    "kind": "dowel_check_seated",
+    "field": "pin_bending_MPa",
+    "case": "s_420.4_100_5"
+   },
+   "k_rel_uncertainty": 0.00033
   },
   {
    "id": "release_dowel_bending",
@@ -1900,8 +1993,8 @@
    "source_key": "dowel_check()['loads'][N]['pin_bending_MPa'] (no JSON: the function is TRIG-MFG's source)",
    "tag": "assumed (hand bound) on simulated N_st",
    "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
-   "active": true,
-   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "active": false,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %). Superseded (TWIN-LABELS, 12-22) by release_dowel_bending_seated: with the block seated only 8 % of N_st reaches the dowel. Kept as the consistency reference.",
    "derive": {
     "kind": "dowel_check",
     "field": "pin_bending_MPa"

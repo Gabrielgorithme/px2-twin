@@ -79,8 +79,8 @@ function thresholds() {
     return k && typeof k.limit === "number" ? { y: k.limit, label: `${word} ${fmtv(k.limit)} ${unit}`, check: id } : null;
   };
   return {
-    // Gabriel 12-20: the hand line is the design target (check hand_force_target), not the 150 N fail limit
-    // (LimitsSpec.hand_force_limit_N) Play's gauge shows: say "target" so the two numbers don't read as one limit
+    // Gabriel 12-20: the hand line is the design target (check hand_force_target), the number Play's gauge marks
+    // as its limit; "target" keeps it apart from the twin's older 150 N fail limit (LimitsSpec.hand_force_limit_N)
     hand: lim("hand_force_target", (v) => fmt(v, 0), "N", "target"),
     strain: lim("limb_strain_target", (v) => fmt(v, 2), "%"),
     finger: lim("latch_trigger_pull", (v) => fmt(v, 0), "N"),
