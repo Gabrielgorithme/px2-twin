@@ -641,6 +641,11 @@ export class Animator {
     this.gaps = [];
   }
 
+  // Play's live payload while Play is on, else null
+  livePayload() {
+    return this._timeline ? this.payload : null;
+  }
+
   endLive() {
     if (!this._timeline) return;
     Object.assign(this, this._timeline);

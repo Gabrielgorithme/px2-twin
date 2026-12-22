@@ -125,7 +125,7 @@ export class TriggerSection extends Section2D {
   draw() {
     const g = this.begin();
     if (!g) return;
-    if (!this.geo || !this.sample) { this._viewReady = false; this.text("trigger section: waiting for the latch geometry", 10, 20); return; }
+    if (!this.geo || !this.sample) { this._viewReady = false; this.text(this.waiting("trigger section", "the latch geometry"), 10, 20); return; }
     const s = this.sample;
     const stackW = this.layers ? 104 : 0;
     this.fit(this.wbox, { x: 6, y: 6, w: this.w - stackW - 12, h: this.h - 6 - 34 });

@@ -299,6 +299,15 @@ def _rel(a, b) -> float:
     return abs(a - b) / max(1.0, abs(b))
 
 
+# PLAY-EDGES (TOY-FE-SHOT's auditor, 12-22): READ_JS leaves out a part still loading, so a part that stays grey through the
+# shot was not seen. After settle() the four parts the shot loads through several cases are there, drawn from all of them
+SHOT_PARTS = ("RiserLeft#1", "RiserRight#1", "RearLimbHolder#1", "RearLimbHolder#2")
+
+
+def _shot_parts_missing(parts: dict) -> dict:
+    return {n: parts[n]["mode"] if n in parts else "not painted" for n in SHOT_PARTS if n not in parts or parts[n]["mode"] != 2}
+
+
 def _play_check(name: str, rd: dict) -> list[str]:
     errs = []
     if not rd["live"]:
@@ -455,6 +464,7 @@ def test_toy_fe(twin_server):
     sr = P["shot_running_2"]["parts"]
     assert sr["RiserLeft#1"]["mode"] == 2 and sr["RiserLeft#1"]["entry"]["status"] in ("scaled", "past_yield"), sr.get("RiserLeft#1")
     assert sr["Sear#1"]["entry"]["status"] == "unloaded", sr.get("Sear#1")
+    assert _shot_parts_missing(sr) == {}, _shot_parts_missing(sr)
     # the counters: no FE program added, no compile, no texture upload per frame
     k = report["counts"]
     assert k["paints"] == k["n"] and k["compiles"] == 0 and k["tex"] == 0 and k["programs"] == 0 and k["textures"] == 0, k

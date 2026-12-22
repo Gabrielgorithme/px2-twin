@@ -2,6 +2,7 @@
 // backend-supplied linear scaling factors from POST /api/fe_fields/scale).
 // Rule: the page computes no stress and no allowable; it only multiplies stored u by backend-supplied scale
 // and maps u through FE_STOPS / FE_OVER_LIMIT (below).
+import { answerJSON } from "./retry.js";
 import * as THREE from "three";
 import { NO_VALUE, effortBands, fmtU } from "./effort.js";
 import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, SCALE_STOPS_255, scaleBandX, scaleColour } from "./colour_scale.js";
@@ -775,12 +776,13 @@ export class FEStressView {
     const q = new URLSearchParams();
     if (meshSet) q.set("mesh_set", meshSet);
     if (build) q.set("build", build);
+    const url = `/api/fe_fields${q.toString() ? `?${q}` : ""}`;
+    this.catalogError = null;
     try {
-      const r = await fetch(`/api/fe_fields${q.toString() ? `?${q}` : ""}`);
-      if (!r.ok) return null;
-      this.setCatalog(await r.json());
+      this.setCatalog(await answerJSON(await fetch(url), url));
       return this.catalog;
-    } catch (_) {
+    } catch (e) {
+      this.catalogError = e; // PLAY-EDGES: the page asks again (viewer.js loadFeCatalogue)
       return null;
     }
   }

@@ -2,6 +2,7 @@
 // window: viewer.js calls the frame hook after each cursor move and the payload hook after each twin answer.
 // The windows draw payload values only (rule TWIN-PLAN 3.2): curves are the payload's samples (the dense answer for
 // the traces), the cursor values are the one payload sample under the cursor, the same the read-out shows.
+import { answerJSON, withRetry, pageNotice } from "../retry.js";
 import * as THREE from "three";
 import { readChannels, sampleValue, pairs, fmt, CHANNELS, measuredOf } from "./series.js";
 import { Plot, C } from "./plot.js";
@@ -64,10 +65,12 @@ if (present !== null) document.body.classList.add("present", present === "45" ? 
 
 async function getJSON(url, opts) {
   for (let k = 0; k < 120; k++) {
-    const r = await fetch(url, opts);
-    if (r.status === 202) { await new Promise((res) => setTimeout(res, 2000)); continue; }
-    if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-    return r.json();
+    const got = await withRetry(async () => { // PLAY-EDGES: a failed request asked again
+      const r = await fetch(url, opts);
+      return r.status === 202 ? null : { j: await answerJSON(r, url) };
+    });
+    if (got) return got.j;
+    await new Promise((res) => setTimeout(res, 2000));
   }
   throw new Error(`${url}: still warming`);
 }
@@ -576,7 +579,12 @@ async function boot() {
   if (S.hooks.live) S.hooks.live.push((p) => onLive(p)); // TOY-2D
   const q = `build=${encodeURIComponent(build)}`;
   const [map, audits, info, geo, mech] = await Promise.all([getJSON("/web/3d/ws/subsystems.json"), getJSON("/api/twin/audits"),
-    getJSON(`/api/twin/run_info?${q}`), getJSON(`/api/twin/latch_geometry?${q}`), getJSON(`/api/twin/mechanism_geometry?${q}`)]);
+    getJSON(`/api/twin/run_info?${q}`), getJSON(`/api/twin/latch_geometry?${q}`), getJSON(`/api/twin/mechanism_geometry?${q}`)])
+    .catch((err) => { // PLAY-EDGES: said on the page, and in every window that was waiting for it
+      for (const sec of Object.values(W.sec)) if (sec) { sec.geoFailed = true; sec.draw(); }
+      pageNotice("ws2d", "The 2D views did not load: the server did not answer. Reload the page.");
+      throw err;
+    });
   Object.assign(W.extra, { map, audits, checks: info.checks, geo, mech });
   // TWIN-CLEAN-UI: wait for the run and the viewer as long as they take (was 30 s each: on a slow start the panels
   // then booted without a payload and failed); stop only if the viewer reports an error
