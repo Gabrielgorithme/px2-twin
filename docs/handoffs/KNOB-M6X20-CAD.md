@@ -11,7 +11,8 @@ Decided: a new part file `Fasteners/M6/M6x20 Countersunk.SLDPRT` replaces both M
   `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-22_TRIG-CHEEK-REJUDGE_run2.zip`. Hashes: `docs/cad/KNOB-M6X20/CHANGE_LOG.md`.
 - SolidWorks crashed at 10:09, after the save. No file was damaged (hashes equal, then read back).
 - **cad_sync does not pass yet:** the next CAD-RESYNC has to accept `M6x16 Countersunk` as removed (command below).
-- **Left open in SolidWorks, unsaved:** PX2 and two scratch copies. They hold nothing to keep: close them without saving.
+- **Left open in SolidWorks, unsaved:** PX2 and two scratch copies. I made no edit in them
+  after the save. Auto mode blocked a script that closed all documents without saving, so closing them is left to Gabriel.
 - Auditor, check first: `docs/cad/KNOB-M6X20/readback.json`, `clearance.json`.
 
 ## Numbers
