@@ -3,9 +3,10 @@ its groove (above and below the cord's centre plane, part z -2.1). run_fe.py put
 that lands up to 80 % of it on one wall, a false tilt moment of up to 4200 N mm (load_check.json). Here each half carries
 half the force, with equal and opposite wedge forces along z (0.485 of the in-plane force, what the balanced decks show).
 Every deck's hook moment is checked BEFORE it is solved; over MAX_M (scaled with the load) it is not solved.
-mid = h 0.06 mm in balls r 0.25 at the uncorrected shot's peaks and KNOWN (s8 to s11: the shape before's, plus a row up the wider post blend and, s9, the wider lobe round);
-fine = h 0.04 mm in balls r 0.18 on the hottest node of every spot of the corrected mid shot with u >= 0.6.
-  python docs/cam_stronger/run_fe_bal.py mid|fine shot|dry today,s8 [check]     -> fe_balanced.json
+mid = h 0.06 mm in balls r 0.25 at the uncorrected shot's peaks and KNOWN (s8 to s13: an earlier shape's, plus a row up the wider post blend and, s9, the wider lobe round);
+fine = h 0.04 mm in balls r 0.18 on the hottest node of every spot of the corrected mid shot with u >= 0.6 (s12, s13: s11's);
+tip = h 0.025 mm at the pad's run-out by the window's tip only: read that spot (window_under) from it and nothing else.
+  python docs/cam_stronger/run_fe_bal.py mid|fine|tip shot|dry today,s13 [check]     -> fe_balanced.json
 """
 import json
 import math
@@ -53,20 +54,29 @@ def split(loads):
 
 
 def places(s, level):
+    TIP = [[0.88, 11.19, -0.59], [1.03, 11.23, -0.54], [1.25, 11.28, -0.5], [1.6, 11.31, -0.5]]        # along the run-out's foot
+    if s == "s13":
+        TIP = [[1.2, 11.23, -0.58], [1.32, 11.25, -0.53], [1.6, 11.3, -0.49]]
+    if level == "tip" and s in ("s12", "s13"):
+        return TIP
+    if level == "tip":                     # h 0.025 mm at the one spot where the two meshes still differed
+        return [json.loads(OUT.read_text(encoding="utf-8"))[f"{s}_shot_fine"]["spots"]["window_under"]["at_part"]]
     if level == "fine":
-        sp = json.loads(OUT.read_text(encoding="utf-8"))[f"{s}_shot_mid"]["spots"]
+        sp = json.loads(OUT.read_text(encoding="utf-8"))[f"{'s11' if s in ('s12', 's13') else s}_shot_mid"]["spots"]
         P = [v["at_part"] for k, v in sp.items() if v["u"] >= 0.6 and k != "part_max"]
-        return P + ([[0.91, 11.2, -0.55], [1.2, 11.24, -0.52]] if s == "s11" else [])     # where s10's two meshes disagreed
-    pk = json.loads((OUT if s in ("s9", "s10", "s11") else R.OUT).read_text(encoding="utf-8"))[f"{dict(s8='s7', s9='s8', s10='s9', s11='s10').get(s, s)}_shot_mid"]["peaks"]
+        return P + ([[0.91, 11.2, -0.55], [1.2, 11.24, -0.52]] if s == "s11" else TIP if s in ("s12", "s13") else [])     # where s10's two meshes disagreed
+    pk = json.loads((OUT if s in ("s9", "s10", "s11", "s12", "s13") else R.OUT).read_text(encoding="utf-8"))[f"{dict(s8='s7', s9='s8', s10='s9', s11='s10', s12='s11', s13='s11').get(s, s)}_shot_mid"]["peaks"]
     P = [v["at_part"] for v in pk if v["vm_MPa"] > 0.72 * (261.0 if s == "s10" else pk[0]["vm_MPa"])] + R.KNOWN
-    if s in ("s8", "s9", "s10", "s11"):                          # the R8 post blend, toward the hub where s7 peaked
+    if s in ("s8", "s9", "s10", "s11", "s12", "s13"):                          # the R8 post blend, toward the hub where s7 peaked
         d = np.array([-1.287, -4.851]) / 5.019
         for rp, z in ((4.5, 0.32), (4.85, 0.245), (5.2, 0.18), (5.55, 0.139), (5.9, 0.112)):
             P.append([*(R.POST + rp * d).tolist(), z])
-    if s in ("s9", "s10", "s11"):                          # foot of the R1.5 lobe round
+    if s in ("s9", "s10", "s11", "s12", "s13"):                          # foot of the R1.5 lobe round
         P += [[LOBE_C[0] + 2.6 * math.cos(a), LOBE_C[1] + 2.6 * math.sin(a), 0.602] for a in (2.85, 3.2, 3.55, 3.9)]
-    if s in ("s10", "s11"):                         # the pad's run-out against the hub blend, up to the window's tip
+    if s in ("s10", "s11", "s12", "s13"):                         # the pad's run-out against the hub blend, up to the window's tip
         P += [[0.85, 11.18, -0.59], [1.05, 11.23, -0.51], [1.3, 11.27, -0.48], [1.62, 11.29, -0.5], [1.72, 11.42, -0.35]]
+    if s == "s13":
+        P += TIP
     return P
 
 
@@ -74,7 +84,7 @@ def main():
     level, tag, shapes = sys.argv[1], sys.argv[2], sys.argv[3].split(",")
     for s in shapes:
         lc = R.load_case(tag)
-        balls = R._balls(places(s, level), *((0.18, 0.04) if level == "fine" else (0.25, 0.06)))
+        balls = R._balls(places(s, level), *dict(tip=(0.2, 0.025), fine=(0.18, 0.04)).get(level, (0.25, 0.06)))
         for f in (1.0, 0.9, 1.1, 0.8):
             c, tf = R.make(f"camstrB_{s}_{tag}_{level}" + ("" if f == 1 else f"_r{int(100 * f)}"), s, lc, 0.3,
                            [dict(b, r=round(b["r"] * f, 4)) for b in balls])

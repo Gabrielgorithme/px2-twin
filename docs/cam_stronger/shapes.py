@@ -44,14 +44,20 @@ SHAPES: dict[str, dict] = {
     # s10 with a gentler run-out toward the window's tip (R10) and R4 + R0.4 at the hub there: s10 read 222 then 262 MPa at
     # (0.91, 11.20, -0.52) on the two meshes, where its steep R3 run-out crosses the R0.2
     "s11": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.8, r_right=10.0), post="blend", R_post=8.0, low=dict(y_end=-6.0, r_end=3.0), lobe=1.5, toe=0.4),
+    # s11 with a plain R4 at the hub there (r 0: it leaves the hub's edge at 32 deg, not square): s11 kept climbing with the mesh
+    # at (0.95, 11.2, -0.55), 207 / 242 / 266 MPa at h 0.06 / 0.04 / 0.025: a sharp valley between the run-out and the small round
+    "s12": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=0.8, r_right=10.0), post="blend", R_post=8.0, low=dict(y_end=-6.0, r_end=3.0), lobe=1.5, toe=0.0),
+    # s12 put 499 MPa into the square end of the cable groove at (1.61, 11.27, -0.6), like s5: the metal must be off z -0.6 there.
+    # s13 = s11's R4 + R0.4 foot, R3 run-out, starting at x 1.15, nearer the window's tip where less load passes
+    "s13": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0, x_right=1.15), post="blend", R_post=8.0, low=dict(y_end=-6.0, r_end=3.0), lobe=1.5, toe=0.4),
     "s4": dict(pad=dict(z=-0.5, x_end=-15.5, y_end=5.6, r_end=3.0), post="flat", y_flat=-12.5),
 }
 
 
 def step_of(tag: str) -> str:
-    """The trial's file; s5 to s11 are .brep (gmsh's STEP writer crashes on those unions; same solid, OpenCASCADE's own format).
+    """The trial's file; s5 to s13 are .brep (gmsh's STEP writer crashes on those unions; same solid, OpenCASCADE's own format).
     tools/fe hashes the path, not the content: a changed shape needs a new tag."""
-    ext = "brep" if tag in ("s5", "s6", "s7", "s8", "s9", "s10", "s11") else "step"
+    ext = "brep" if tag in ("s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13") else "step"
     return BASE if tag == "today" else f"docs/fe/inputs/LeftCam_STRONGER_{tag}.{ext}"
 
 
@@ -154,7 +160,7 @@ LOBE_C, LOBE_R = (0.864509, 11.467459), 4.0        # the lobe wall's arc, part f
 
 
 def _toe(occ, cam, r):
-    """R4 + r (0.2, 0.4) from the plate's underside z 0 to the hub's edge at z -0.6, along that edge's straight part."""
+    """R4 (+ r at the hub, 0 = none) from the plate's underside z 0 to the hub's edge at z -0.6, along that edge's straight part."""
     R, z1 = 4.0, -0.6
     p0, u, L = (-1.0, 10.9591), (math.cos(0.119248), math.sin(0.119248)), 3.2           # hub edge (-1.310, 10.922) - (1.636, 11.275)
     RC = r + math.sqrt((R - r) ** 2 - (R + z1) ** 2)              # large arc's centre, distance out of the hub edge
@@ -164,7 +170,8 @@ def _toe(occ, cam, r):
     A, T, D = q(RC, 0), q(RC + R * ux, -R + R * uz), q(0, z1)
     B, C = q(-0.4, z1), q(-0.4, 0.2)
     E = q(RC, 0.2)
-    cu = [occ.addCircleArc(A, q(RC, -R), T), occ.addCircleArc(T, q(r, z1), D), occ.addLine(D, B), occ.addLine(B, C), occ.addLine(C, E), occ.addLine(E, A)]
+    cu = [occ.addCircleArc(A, q(RC, -R), D)] if r == 0 else [occ.addCircleArc(A, q(RC, -R), T), occ.addCircleArc(T, q(r, z1), D)]
+    cu += [occ.addLine(D, B), occ.addLine(B, C), occ.addLine(C, E), occ.addLine(E, A)]
     f = occ.addPlaneSurface([occ.addCurveLoop(cu)])
     bar = [d for d in occ.extrude([(2, f)], u[0] * L, u[1] * L, 0) if d[0] == 3]
     sec = _section(occ, cam, 0.25, -2.0, 10.0, 2.3, 13.5)
@@ -208,7 +215,7 @@ def build(tag: str, out: str | None = None, base: str | None = None, parts: str 
             adds += _low(occ, cam, s["low"])
         if s.get("lobe"):
             adds += _lobe(occ, s["lobe"])
-        if s.get("toe"):
+        if s.get("toe") is not None:
             adds += _toe(occ, cam, s["toe"])
         av = [round(occ.getMass(*a), 3) for a in adds]
         res, _ = occ.fuse([cam], adds)

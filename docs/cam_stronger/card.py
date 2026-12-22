@@ -1,5 +1,5 @@
-"""CAM-STRONGER: the one picture for Gabriel. Grey = his cam today, orange = the added metal (s7 minus today).
-  python docs/cam_stronger/card.py "95 %" "82 %"     -> docs/cards/CAM-STRONGER.png
+"""CAM-STRONGER: the one picture for Gabriel. Grey = his cam today, orange = the added metal (s13 minus today).
+  python docs/cam_stronger/card.py "102 %" "76 %"     -> docs/cards/CAM-STRONGER.png
 Without numbers: the shape only.
 """
 import sys
@@ -26,7 +26,7 @@ def sections(tag, zs):
     gmsh.model.occ.importShapes(str(REPO / step_of(tag)))
     gmsh.model.occ.synchronize()
     gmsh.option.setNumber("Mesh.MeshSizeMax", 0.6)
-    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 60)
+    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 24)
     gmsh.model.mesh.generate(2)
     gmsh.write(str(REPO / "scratch/cs/card.stl"))
     gmsh.finalize()
@@ -51,10 +51,10 @@ def draw(ax, g, **kw):
         ax.add_patch(PathPatch(MP(v, c), **kw))
 
 
-Z = [-0.3, 0.3]
-A, B = sections("today", Z), sections("s7", Z)
+Z = [-0.3, 0.3, 0.8]
+A, B = sections("today", Z), sections("s13", Z)
 full = unary_union(sections("today", [0.02, 0.3, 2.0, -2.0]))
-new = unary_union([b.difference(a.buffer(0.01)).buffer(-0.02).buffer(0.02) for a, b in zip(A, B)])
+new = unary_union([b.difference(a.buffer(0.01)).buffer(-0.03).buffer(0.03) for a, b in zip(A, B)])
 fig, ax = plt.subplots(figsize=(12, 9.4), dpi=100)
 draw(ax, full, fc="#d5d8dc", ec="#5f6670", lw=1.2)
 draw(ax, new, fc="#f28c28", ec="#b85f0c", lw=1.0)

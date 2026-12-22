@@ -341,6 +341,106 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-22T15:18:12"
+  },
+  "camstrB_s11_shot_fine": {
+   "slot": "camstrB_s11_shot_fine",
+   "key": "aaebcc68e04b0d02",
+   "name": "camstrB_s11_shot_fine",
+   "where": "winder",
+   "peak_vm": 255.15640175956784,
+   "peak_at": [
+    -63.26101921067378,
+    74.44311550169665,
+    22.683854043912426
+   ],
+   "u": 0.554687829912104,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.023473514749098555,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T15:23:57"
+  },
+  "camstrB_s11_shot_tip": {
+   "slot": "camstrB_s11_shot_tip",
+   "key": "888a66cb409bb7d3",
+   "name": "camstrB_s11_shot_tip",
+   "where": "winder",
+   "peak_vm": 265.6201405030701,
+   "peak_at": [
+    -67.088811889102,
+    73.89717571179638,
+    22.771565122454
+   ],
+   "u": 0.5774350880501524,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02298616958470789,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T15:33:55"
+  },
+  "camstrB_s12_shot_mid": {
+   "slot": "camstrB_s12_shot_mid",
+   "key": "406a6723fa702601",
+   "name": "camstrB_s12_shot_mid",
+   "where": "winder",
+   "peak_vm": 538.0703459844912,
+   "peak_at": [
+    -67.79135777299746,
+    73.89104021330559,
+    22.717268603192675
+   ],
+   "u": 1.169718143444546,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.023861746006492383,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T15:47:30"
+  },
+  "camstrB_s13_shot_fine": {
+   "slot": "camstrB_s13_shot_fine",
+   "key": "df3a17ea6ce226d7",
+   "name": "camstrB_s13_shot_fine",
+   "where": "winder",
+   "peak_vm": 253.89433556498955,
+   "peak_at": [
+    -63.5287280859525,
+    74.41475122432387,
+    22.68080529637525
+   ],
+   "u": 0.5519442077499773,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02290389666407295,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T15:57:43"
+  },
+  "camstrB_s13_shot_tip": {
+   "slot": "camstrB_s13_shot_tip",
+   "key": "45abce6919ba3199",
+   "name": "camstrB_s13_shot_tip",
+   "where": "winder",
+   "peak_vm": 251.9297970865074,
+   "peak_at": [
+    -63.095059897361864,
+    74.49918845826141,
+    22.675346500864887
+   ],
+   "u": 0.54767347192719,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.022576978775788847,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-22T16:06:10"
   }
  }
 }
