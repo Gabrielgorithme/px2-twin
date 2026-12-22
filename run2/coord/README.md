@@ -128,6 +128,23 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
   `winder_sw.py`'s OneDrive refusal and read-only guard: give it to a task only once Winder's MCP runs with its own
   read-only mode and deny-paths (`SWMCP_READONLY=1`, `SWMCP_DENY_PATHS`).
 
+## Rehearse on Winder, replay in his CAD (Gabriel 12-22)
+"edit on copies and then just re do the same things really fast on msi once validated". `tools/cad_rehearse.py`, run with
+the GG-SolidWorks-MCP venv's Python; how to write the edit script: skill `solidworks-rehearse-replay` in that repo.
+- **Edit script:** `EDITS = [...]`, optional `NEEDS = [...]`, `def edit(root)`: only the final change, no path of its own, no
+  save. `cad_rehearse.py check edit.py` says what is wrong with it. Keep it in `docs/cad/<TASK-ID>/`.
+- **`X-DRAFT` task (`needs_sw: draft`):** `cad_rehearse.py rehearse X-DRAFT edit.py`. Fresh copies in
+  `sw_jobs/X-DRAFT/r_<time>/`, always in the draft lane (`WINDER_SW_DRAFT`); writes `edit.rehearsal.json` beside the script. Commit both.
+- **`X-CAD` task (`needs_sw: edit`):** put a zip of the files to edit, with their paths and the date in its name, in
+  `OneDrive/PX2/_archive`, close the parts, then `cad_rehearse.py replay X-DRAFT edit.py` (the id the rehearsal ran under). It
+  refuses if his files, the script or the tool changed since, if no zip there holds exactly those files, if one of them
+  is open, or if any document has unsaved changes. It saves only when the result equals the rehearsal (`PX2_TOL`), else
+  closes unsaved, and writes `edit.replay.json`: `saved`, `not_saved`, or `check_by_hand` (compare with the zip first;
+  it won't run again).
+- Only the active configuration is compared; colours and annotations are not. Rehearsal proven live on a part
+  (12-22); no assembly has been tried, and the replay on his real files is still unproven: watch the first one.
+- Attempts stay in `sw_jobs/<TASK-ID>/` on Winder; nothing cleans them up yet.
+
 ## Winder FE and other notes
 - Winder (Gabriel's second PC) runs the CalculiX solves through `winder_runner.py`; Abaqus Student is capped at 1000
   nodes, so CalculiX is the project's solver (`C:\PX2work\tools_ext\README.md`, `docs/fe/CALCULIX.md`).

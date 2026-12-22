@@ -429,11 +429,12 @@ def check(rels: list[str]) -> dict:
     return _remote("", rels)
 
 
-def job_copy(task: str, rels: list[str]) -> dict:
-    """Hash-check, then copy into C:/PX2work/sw_jobs/<task>/<rel> on Winder. Raises WinderError(5) on any mismatch."""
+def job_copy(task: str, rels: list[str], sub: str = "") -> dict:
+    """Hash-check, then copy into C:/PX2work/sw_jobs/<task>/[<sub>/]<rel> on Winder (`sub`: a fresh folder per attempt,
+    tools/cad_rehearse.py). Raises WinderError(5) on any mismatch."""
     if not TASK_RE.match(task):
         raise WinderError(f"bad task id {task!r}", 5)
-    res = _remote(task, rels)
+    res = _remote(f"{task}/{_norm_rel(sub)}" if sub else task, rels)
     diff = [r["rel"] for r in res["files"] if not r["same"]]
     if diff:
         raise WinderError("hash mismatch, nothing copied (OneDrive lag on Winder, or the file changed here): "
