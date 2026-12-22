@@ -429,7 +429,13 @@ for nm in ("Fillet1", "Fillet4", "Fillet3", "Fillet5"):
 no_break = all(abs(abs(f["axis_part"][2]) - 1) < 1e-9 for f in plate_fillets)
 check("no_edge_break_on_plate_face_edges_V3", no_break, fillets=[(f["feature"], f["r"], f["axis_part"]) for f in plate_fillets])
 m_extra = [f for f in pm["features"] if f[0] in ("Cut-Extrude1", "Chamfer1")]
-check("PlateSliderV3_M_adds_only_screw_countersink", len(m_extra) == 2 and all(fc[0] == "cone" or True for fc in m_extra),
+# the features after the derived stock are the through cut and its chamfer, and the only face they own is the countersink
+# cone on the D3 hole (features rows: name, type, suppressed, parents, extrude, dims, faces)
+i_stock = [f[1] for f in pm["features"]].index("Stock")
+m_after = [f[0] for f in pm["features"][i_stock + 1:] if f[1] != "ProfileFeature"]
+m_faces = [fc for f in pm["features"][i_stock + 1:] for fc in f[6]]
+check("PlateSliderV3_M_adds_only_screw_countersink",
+      m_after == ["Cut-Extrude1", "Chamfer1"] and [fc["k"] for fc in m_faces] == ["cone"] and abs(m_faces[0]["r"] - 1.5) < 1e-6,
       extra=[(f[0], f[5]) for f in m_extra])
 
 # face y levels in B (Load) for both plates; and edge positions

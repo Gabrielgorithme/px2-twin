@@ -19,7 +19,7 @@ $PY = "C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe"
 What it does, in order:
 
 1. **SolidWorks (read-only, 3–5 min):** opens PX2 in Load, rebuilds it, compares the rebuild errors with the known
-   list (a new error stops it: fix the CAD first), exports `OneDrive\PX2\STEP\PX2_<date>.STEP` (never overwrites:
+   list (a new error stops it: fix the CAD first), exports `data/cad_exports/<date>_CAD-SYNC_raw/PX2_<date>.STEP` in the repo (never overwrites:
    `_b`, `_c`...), measures the cam axle, reads every part (mass, material, centre of mass, size, bores and slot ends,
    positions), closes PX2 without saving, and checks the CAD file list is identical.
 2. **The guard:** every part against the reference (`data/cad_sync/reference.json`: the CAD the simulations were

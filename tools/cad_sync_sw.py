@@ -11,6 +11,7 @@ Units: the SolidWorks API is in metres and kilograms; everything this module ret
 """
 from __future__ import annotations
 
+import contextlib
 import math
 import os
 import time
@@ -65,6 +66,71 @@ def connect():
     return cast(sw, "ISldWorks")
 
 
+def _set_draw(sw, on: bool) -> list[str]:
+    """Drawing on or off for every document that has a window: its views (EnableGraphicsUpdate) and its feature tree
+    (EnableFeatureTree). Fresh pointers each time, each flag on its own; returns what could not be set, never raises."""
+    errs = []
+
+    def put(get, iface, name):
+        try:
+            obj = cast(get(), iface)
+            if obj is not None:
+                setattr(obj, name, on)
+        except Exception as exc:  # noqa: BLE001
+            errs.append(f"{name}: {type(exc).__name__}: {str(exc)[:120]}")
+
+    try:
+        docs = [cast(d, "IModelDoc2") for d in sw.GetDocuments() or ()]
+    except Exception as exc:  # noqa: BLE001
+        return [f"GetDocuments: {type(exc).__name__}: {str(exc)[:120]}"]
+    for doc in docs:
+        try:
+            if not doc.Visible:
+                continue
+            views = list(cast(doc.Extension, "IModelDocExtension").GetModelViews() or ())
+        except Exception as exc:  # noqa: BLE001
+            errs.append(f"views: {type(exc).__name__}: {str(exc)[:120]}")
+            views = []
+        for v in views:
+            put(lambda v=v: v, "IModelView", "EnableGraphicsUpdate")
+        put(lambda doc=doc: doc.FeatureManager, "IFeatureManager", "EnableFeatureTree")
+    return errs
+
+
+_QUIET = False      # inside no_redraw(): an opened or activated document is frozen too
+
+
+@contextlib.contextmanager
+def no_redraw(sw):
+    """No viewport and no feature-tree redraw during a read (SolidWorks has crashed while repainting: 12-22 11:22; the
+    logic of GG-SolidWorks-MCP sw2025/sw_nodraw.py, which this module's direct COM calls do not go through). The first
+    paint inside OpenDoc6 is not covered. Restoring never raises, so it never hides the error of the read."""
+    global _QUIET
+
+    def command(flag):
+        try:
+            sw.CommandInProgress = flag
+        except Exception as exc:  # noqa: BLE001
+            print(f"  (CommandInProgress = {flag} failed: {str(exc)[:120]})")
+
+    command(True)
+    _QUIET = True
+    try:
+        _set_draw(sw, False)
+        yield
+    finally:
+        _QUIET = False
+        errs = _set_draw(sw, True)
+        command(False)
+        if errs:
+            print(f"  (drawing not switched back on everywhere: {errs[:3]})")
+
+
+def _opened(sw):
+    if _QUIET:
+        _set_draw(sw, False)
+
+
 def open_documents(sw) -> list[dict]:
     """The documents open in the session, with their unsaved flag."""
     out = []
@@ -80,10 +146,13 @@ def open_px2(sw, config: str = "Load", path: Path = PX2_ASM):
     if doc is None:
         raise RuntimeError(f"SolidWorks could not open {path} (error code {err})")
     doc = cast(doc, "IModelDoc2")
+    _opened(sw)
     sw.ActivateDoc3(doc.GetTitle(), False, 0, 0)
+    _opened(sw)
     cm = cast(doc.ConfigurationManager, "IConfigurationManager")
     if cast(cm.ActiveConfiguration, "IConfiguration").Name != config:
         doc.ShowConfiguration2(config)
+        _opened(sw)
     ok = bool(doc.EditRebuild3())
     return doc, int(err), int(warn), ok
 
@@ -92,6 +161,7 @@ def open_part(sw, path: Path):
     doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_PART, OPEN_SILENT | OPEN_READONLY, "", 0, 0)
     if doc is None:
         raise RuntimeError(f"SolidWorks could not open {path} (error code {err})")
+    _opened(sw)
     return cast(doc, "IModelDoc2")
 
 
@@ -100,6 +170,7 @@ def import_step(sw, path: Path):
     doc, err = sw.LoadFile4(str(Path(path).resolve()), "r", None, 0)
     if doc is None:
         raise RuntimeError(f"SolidWorks could not import {path} (error code {err})")
+    _opened(sw)
     return cast(doc, "IModelDoc2")
 
 
