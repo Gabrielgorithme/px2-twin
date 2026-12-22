@@ -35,6 +35,8 @@ Auditor, check first: `CLEAR_DEG` (decision 1) and the note under the state tabl
 | Second shot after a cut-short wobble | lever grabbed in the ring-down | shoots | shoots |
 
 String stiffness (EA) changed just before the break takes the same path as a pack not there; it has no test row of its own.
+The failures were induced on the page (fetches made to fail, constants removed); which of these causes he met is not known.
+The new test fails on 036f5d6f's page and passes now, `test_play_shot` passes; `test_toy_trigger.py` was not run here.
 "Before" waits were watched for 20 s (70 s for the hung server), and the code has no exit from them.
 
 ## Numbers
