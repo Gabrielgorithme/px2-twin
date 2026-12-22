@@ -337,3 +337,25 @@ def test_run_watch_soft_stop_is_not_run_down():
     assert not rw.is_up(True, 400, False)       # a hung loop
     assert rw.is_up(True, 4000, True)           # soft stop: the last sessions are finishing
     assert not rw.is_up(False, 10, True) and not rw.is_up(False, 10, False)
+
+
+def test_land_waits_for_a_merge_live_json_does_not_show_yet(tmp_path, monkeypatch):
+    import time
+    land = _load("land")
+    live, state = tmp_path / "live.json", tmp_path / "state.json"
+    monkeypatch.setattr(land, "LIVE", str(live))
+    monkeypatch.setattr(land, "STATE", str(state))
+    _write(live, {"live": True, "merge": {}})
+    def tasks(**t):
+        _write(state, {"tasks": {"A": {"status": "done"}, "B": t}})
+    tasks(status="merge_queue")                                 # 12-22 03:42: its merge had just begun
+    assert not land.merge_idle()
+    tasks(status="merge_queue", held=True)
+    assert land.merge_idle()
+    tasks(status="merge_retry", retry_after=time.time() + 600)  # a retry minutes away leaves room
+    assert land.merge_idle()
+    tasks(status="merge_retry", retry_after=time.time() + 30)
+    assert not land.merge_idle()
+    _write(live, {"live": True, "merge": {"train": ["C"]}})
+    tasks(status="doing")
+    assert not land.merge_idle()

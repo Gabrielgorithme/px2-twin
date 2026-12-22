@@ -3,14 +3,15 @@
 Usage: python -I C:/PX2work/main/run2/coord/land.py [--branch coord/timeouts] [--worktree C:/PX2work/wt2/coord_run3]
                                                      [--drain] [--sync]
 
-Waits until live.json shows no merge train and nothing waiting, rebases the branch onto main in its worktree, then
+Waits until live.json shows no merge train and state.json no task about to merge, rebases the branch onto main in its worktree, then
 fast-forwards main and pushes. Exits 0 when landed, 1 on a rebase or ff conflict (nothing is forced).
 
 How the run merges (run2.py merge_train, checked 12-17): live.json `merge` is the train in the merge worktree, and
 its `waiting` is that train's own roster, not a queue: `train` empty with `waiting` set is a train joining its first
 task on top of main it has already checked out. Back-to-back trains leave no visible gap. If main moves during a train,
 the train's `merge --ff-only` fails and its tasks go to merge_retry (one merge try, 10 min wait, retested): nothing is
-lost, but the train's test run is wasted, so landing only ever happens with no train at all.
+lost, but the train's test run is wasted, so landing only ever happens with no train at all. When merges follow each
+other without a gap, use --drain.
 It syncs the worktree itself (audit 12-21: 74 hand-made `git merge` of main in coord_run3 in Run 3): an uncommitted
 change in the worktree stops it with a clear LAND_FAIL before anything else; a branch with nothing new is fast-forwarded
 to main (NOTHING_TO_LAND); after a landing the worktree sits on the new main. `--sync` only does that fast-forward, to
@@ -44,9 +45,20 @@ def read_json(path):
     return None
 
 
+def merge_due():
+    """Tasks that merge now or next, from state.json, which the run writes at each status change. live.json is up to
+    15 s old: on 12-22 a landing took a merge 12 s old for a gap, and that merge's 60 min of tests were wasted."""
+    st = read_json(STATE)
+    if st is None:
+        return ["(state.json not readable)"]
+    soon = time.time() + 120
+    return [t for t, v in (st.get("tasks") or {}).items() if v.get("status") in MERGE_STATES and not v.get("held")
+            and not (v.get("status") == "merge_retry" and float(v.get("retry_after") or 0) > soon)]
+
+
 def merge_idle():
     d = read_json(LIVE)
-    if d is None:
+    if d is None or merge_due():
         return False
     m = d.get("merge") or {}
     return not m.get("train") and not m.get("waiting")
