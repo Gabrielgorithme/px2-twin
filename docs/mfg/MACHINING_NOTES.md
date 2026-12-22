@@ -23,9 +23,17 @@ the 1.2 mm round overlaps an uncut inner right liner by 0.28 mm when folded.
   this recess: it would leave a D3.3 flat under a D4.5 head. Rough the recess with a flat D2 mill to 0.3 mm above the floor in the outer
   0.4 mm, so the ball mill takes a light cut. A smaller radius here is not allowed: 0.2 mm reads u 0.96 to 0.98.
 - **Do not widen the recess.** D5.0 with a 0.35 mm round reads u 0.92, because it thins the 0.40 mm wall to the string window (one mesh).
-- Screw M2.5x16 ISO 4762 12.9, no filing: the flat is D4.2 and the standard's bearing ring starts at D4.18 (assumed: CAR-W's table value). A
-  head whose under-edge is broken 0.05 mm or more clears the round; the CAD screw now has that edge. Check at assembly: the head must sit flat, no light under it. If one rocks, take
-  another screw from the bag. Torque stays 0.57 N.m, oiled.
+- **Screw M2.5x16 ISO 4762 12.9: select it, or break its edge. The flat ring under the head must be D4.1 to D4.2.** The recess flat is D4.2; a wider
+  ring rides on the round, at the plate's u 0.836 corner. The standard gives D4.18 as a *minimum* for this ring, with no useful maximum (the head goes up
+  to D4.5), so a good screw can still be too wide.
+  1. Measure the flat ring under the head (calipers or a magnified photo), not the head's outside. D4.1 to D4.2: use it as it is.
+  2. Wider: break the under-edge at 45 deg until the ring is D4.2. On a full D4.5 head that is **0.15 mm**; 0.05 mm is not enough. Below D4.1: take
+     another screw (at D4.1 the pressure under the head is already about 272 MPa against the 250 guideline; yield 460).
+  3. Centre the head in the recess while tightening (same gap all round, 0.15 mm for a D4.5 head: a strip of shim or paper helps). The D2.7 hole lets
+     it sit 0.1 mm off, and then even a D4.2 ring climbs the round by 0.017 mm on one side.
+  4. Check with marker ink on the recess floor and its round: tighten lightly, remove. The ink must be rubbed on the flat only. Any rub on the round:
+     re-centre or break the edge a little more. Looking for light under the head does not work, the gap is too small to see.
+  Torque stays 0.57 N.m, oiled.
 
 ## IgliCoating (plastic liner, W300 0.5 mm)
 

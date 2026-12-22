@@ -7,7 +7,7 @@ Three files saved, no assembly saved.
 |---|---|---|
 | `Components/PlateSliderV3_M` | `Fillet_LaneToHead_R1.2` on the three lane-to-head edges; `Fillet_RecessFloor_R0.3` on the floor of the D4.8 screw recess | 913.031 -> 915.382 |
 | `Components/IgliCoating` | sketch `LinerRelief` + `Cut-LinerRelief`: slot R1.1, 1.55 mm between centres, parallel to the pocket's lower-front wall, placed from the pocket's R1.1 centre (0.556, 0.306 mm) | 1196.046 -> 1195.086 |
-| `Fasteners/M2.5/M2.5x16` | `Chamfer_BearingEdge_dw4.18`, 0.16 x 45 deg: the drawn head had a sharp D4.5 under-edge, ISO 4762's bearing ring starts at D4.18 | 114.490 -> 114.313 |
+| `Fasteners/M2.5/M2.5x16` | `Chamfer_BearingEdge_dw4.18`, 0.16 x 45 deg: the drawn head had a sharp D4.5 under-edge, now drawn at the smallest bearing face ISO 4762 allows (dw min 4.18). A bought screw can be wider: see `docs/mfg/MACHINING_NOTES.md` | 114.490 -> 114.313 |
 
 - The liner cut is a separate feature because the pocket sketch belongs to `SliderBody_SlotMaster`, which also cuts MidPlateV2 (must not
   change). The file is used for all four liners, so all four get the slot; only the inner right one needs it.
