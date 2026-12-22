@@ -1146,6 +1146,146 @@
    "audit": "full"
   },
   {
+   "id": "CUSHIONS-BACK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 35,
+   "deps": [
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-NEXT": "the mesh set and part map now served"
+   },
+   "tests": "tests/test_line_endings.py tests/test_twin_ui.py",
+   "title": "The carriage's plastic sliders follow their slots again (a fixed bug that came back with the last CAD resyncs)",
+   "spec": "run2/specs/CUSHIONS-BACK.md",
+   "acceptance": [
+    "Every slider within 1 deg of its slot through the draw in both modes; a test red on the old map; the resync steps run the tool."
+   ],
+   "est_h": 0.75,
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "SMALL-MOVERS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 25,
+   "deps": [
+    "CUSHIONS-BACK"
+   ],
+   "dep_reason": {
+    "CUSHIONS-BACK": "same part map"
+   },
+   "tests": "tests/test_line_endings.py tests/test_twin_ui.py",
+   "title": "Bolt-hold arm, trigger plunger and springs move as on the real bow, in the timeline and in Play",
+   "spec": "run2/specs/SMALL-MOVERS.md",
+   "acceptance": [
+    "Overlap at most 0.1 mm for arm, plunger and spring leg over the whole cycle in both modes; same rule in both; marked as display rules."
+   ],
+   "est_h": 2,
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "TIMELINE-GAPS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 18,
+   "deps": [
+    "SMALL-MOVERS"
+   ],
+   "dep_reason": {
+    "SMALL-MOVERS": "same choreography files"
+   },
+   "tests": "tests/test_line_endings.py tests/test_twin_ui.py tests/test_twin_ring.py",
+   "title": "The timeline shows string, limb and hand forces at the rear stop, and releases nut and string together",
+   "spec": "run2/specs/TIMELINE-GAPS.md",
+   "acceptance": [
+    "Forces continuous through the rear stop (joins within 1 %); nut and string on one clock at release with no jump."
+   ],
+   "est_h": 2,
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-LOAD-FORCES",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 8,
+   "deps": [
+    "SMALL-MOVERS",
+    "PLAY-EDGES"
+   ],
+   "dep_reason": {
+    "SMALL-MOVERS": "the bolt-hold arm lifts first",
+    "PLAY-EDGES": "same Play files"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_loads.py",
+   "title": "Play: the bolt slides in under the arm, and string, nut, sear and cable forces are drawn",
+   "spec": "run2/specs/PLAY-LOAD-FORCES.md",
+   "acceptance": [
+    "Bolt slides in without overlap; each arrow within 1 % of the timeline at the same state; lever pull no slower."
+   ],
+   "est_h": 1.5,
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-DECOCK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "SAFE-REAL",
+    "TIMELINE-GAPS",
+    "PLAY-EDGES"
+   ],
+   "dep_reason": {
+    "SAFE-REAL": "where the safety stops today's trigger",
+    "TIMELINE-GAPS": "the release model shared by both modes",
+    "PLAY-EDGES": "same Play files"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py px2_twin/sims/latch_contact/test_sim.py",
+   "title": "De-cocking in Play: take the string back on the carriage, open the sear, ease it forward",
+   "spec": "run2/specs/PLAY-DECOCK.md",
+   "acceptance": [
+    "A cocked bow comes to rest without a shot, energy accounted for within 1 %, hand force shown, the friction at which it hangs stated."
+   ],
+   "est_h": 4,
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "TOY-SAFE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 7,
+   "deps": [
+    "SAFE-REAL",
+    "PLAY-EDGES"
+   ],
+   "dep_reason": {
+    "SAFE-REAL": "where the safety stops today's trigger",
+    "PLAY-EDGES": "same Play files"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py",
+   "title": "The cross-bolt safety in Play: a Safe / Fire switch that slides the bolt and stops the trigger where the real one does",
+   "spec": "run2/specs/TOY-SAFE.md",
+   "acceptance": [
+    "On Safe the trigger stops at SAFE-REAL's angle and cannot fire at the hand's limit; the bolt slides 3.0 mm; Fire is unchanged."
+   ],
+   "est_h": 2,
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
    "id": "SEAR-ROUNDS-CAD",
    "tier": 2,
    "mode": "auto",

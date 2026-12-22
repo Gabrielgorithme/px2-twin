@@ -21,7 +21,7 @@ DESIGN_LOCK "Design target and limits" (design case limb E 37, 190 gr, 250 and 4
 1. Model: limb tip free (tip mass on the limb's stiffness), cam free to turn, string and cables as chains, real bearing friction. With tip and cam locked to the slow path it must give BAL-04's chain result, with one string piece the lumped one. Output: both checks.
 2. Converged in string pieces and time step at 190 gr, limb E 37: Ts, Tp, axle load. Output: table over at least three piece counts; peaks within 5 %.
 3. 250 and 400 gr, cord EA at 222.5 and at its shot-speed value, E 35 beside 37. Output: loads against today's, ratio.
-4. Each shot-loaded part (cam, knob and its screw, Tensioner, limb clamp, axle, bearing): u today times the ratio. Output: one table, which part passes 0.85 or falls under the cam's 1.3, with the load that would size it.
+4. Each shot-loaded part (cam, knob and its screw, Tensioner, limb clamp, axle, bearing, and the two Tensioner M4x12 screws with the riser half's twist added, `docs/reviews/LOADPATH_CHECK_2026-12-22.md` item 1): u today times the ratio. Output: one table, which part passes 0.85 or falls under the cam's 1.3, with the load that would size it.
 
 ## Done when
 The shot cable load is stated with a converged value and a range, or the exact reason it cannot converge, and each part's u at it.

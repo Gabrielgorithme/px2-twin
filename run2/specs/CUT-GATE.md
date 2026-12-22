@@ -6,6 +6,8 @@ Precut item 10 and audit 12-21: parts are cut only when the twin matches the CAD
 ## Inputs to use, not re-derive
 - CAD-RESYNC-NEXT's result; `python -m px2_twin.cad_stale`; `data/cad_sync/pending/`; `C:/PX2work/run2_state/FOLLOW_UPS.md`; the handoffs of this queue; `docs/mfg/`.
 
+- `docs/reviews/LOADPATH_CHECK_2026-12-22.md`: the cam bore has no bearing fit yet (maker R6, 9.975 to 9.984 mm, against the lock's ">= dia 10" for his expanding pin); all eight riser M4x18 in 12.9 at about 3 N·m with a witness line.
+
 ## Lock lines
 DESIGN_LOCK "Design target and limits"; `run2/lock/7_order_and_later.md`.
 
