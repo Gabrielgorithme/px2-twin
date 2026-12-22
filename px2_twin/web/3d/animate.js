@@ -1109,14 +1109,17 @@ export class Animator {
   // TOY-PERF: opts { live: true, shapes } is Play's frame (toy/mode.js through viewer.js applyLive): parts whose matrix
   // did not change are not placed again, the bow's shapes (limbs, strings, cables, wraps, cords) are not redrawn while
   // `shapes` (the live sample's bow serial) is the one last drawn, and normals / bounds come from fast_normals.js (three's
-  // arithmetic, same result). Without opts (the timeline, and every forced redraw) this is the update as it was.
+  // arithmetic, same result). Without opts (the timeline) this is the update as it was. PLAY-FIRST-PULL-SMOOTH:
+  // opts.full (Play's forced redraw, once per FE field that lands) places and redraws everything, as without opts, with
+  // the same fast normals, bounds and kept geometries: three's cost 15 to 40 ms in each such frame.
   update(cur, drawFrame, opts = null) {
     if (!this.payload || !cur || cur.frameIndex === undefined || cur.frameIndex === null) return this.reset();
     const fast = !!(opts && opts.live && this._timeline);
     this._fast = fast;
-    this._placed = fast ? [] : null;
+    const all = !fast || !!opts.full;
+    this._placed = all ? null : [];
     try {
-      return this.updateInner(cur, drawFrame, fast ? opts : null);
+      return this.updateInner(cur, drawFrame, all ? null : opts);
     } finally {
       this.lastPlaced = this._placed;
       this._placed = null;

@@ -396,12 +396,15 @@ const vm6 = (t) => {
   const d0 = t[0] - t[1], d1 = t[1] - t[2], d2 = t[2] - t[0];
   return Math.sqrt(0.5 * (d0 * d0 + d1 * d1 + d2 * d2) + 3 * (t[3] * t[3] + t[4] * t[4] + t[5] * t[5]));
 };
-const half = (h) => {
+const halfOf = (h) => {
   const s = h & 0x8000 ? -1 : 1, e = (h & 0x7c00) >> 10, f = h & 0x03ff;
   if (e === 0) return s * 6.103515625e-5 * (f / 1024);
   if (e === 31) return f ? NaN : s * Infinity;
   return s * 2 ** (e - 15) * (1 + f / 1024);
 };
+// every half-float value once: supGram decodes 6 K per vertex when a superposed field lands (PLAY-FIRST-PULL-SMOOTH)
+let halfTable = null;
+const halves = () => (halfTable ||= Float64Array.from({ length: 65536 }, (_, h) => halfOf(h)));
 // <a, b>_M with vM^2(s) = s^T M s (fe_fields._M: 1 / -0.5 on the normal block, 3 on the shears)
 const dotM = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 0.5 * (a[0] * b[1] + a[1] * b[0] + a[1] * b[2] + a[2] * b[1] + a[0] * b[2] + a[2] * b[0])
   + 3 * (a[3] * b[3] + a[4] * b[4] + a[5] * b[5]);
@@ -414,14 +417,14 @@ const dotM = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 0.5 * (a[0] * b
 export function supGram(basis, flags) {
   if (basis._gram) return basis._gram;
   const K = basis.K, n = basis.n, d = basis.bits, P = (K * (K + 1)) / 2;
-  const G = new Float32Array(n * P), s = Array.from({ length: K }, () => new Float64Array(6));
+  const half = halves(), G = new Float32Array(n * P), s = Array.from({ length: K }, () => new Float64Array(6));
   let m = 0;
   for (let v = 0; v < n; v++) {
     if (flags && flags[v] === 1) continue; // not converged (flag 2, a held face, stays: the server masks only the listed ones)
     let ok = true;
     for (let k = 0; k < K && ok; k++) {
       const o = 4 * (v * 2 * K + 2 * k);
-      for (let c = 0; c < 3; c++) { s[k][c] = half(d[o + c]); s[k][3 + c] = half(d[o + 4 + c]); }
+      for (let c = 0; c < 3; c++) { s[k][c] = half[d[o + c]]; s[k][3 + c] = half[d[o + 4 + c]]; }
       for (let c = 0; c < 6; c++) if (!Number.isFinite(s[k][c])) ok = false;
     }
     if (!ok) continue;

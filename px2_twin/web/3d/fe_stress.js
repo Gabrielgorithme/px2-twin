@@ -10,7 +10,8 @@ import { FE_LIMB_KEY_PCT, limbFieldAt } from "./limb_load.js";
 import { tipsify } from "./tri_order.js";
 // TWIN-GAB5: a field that cannot follow the cycle's load says so plainly in the panel
 const FIXED_LOAD_NOTE = " · the colour is for this one fixed load: it does not follow the cycle";
-import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMoving, mvU, setPins } from "./fe_moving.js";
+import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMovingSteps, movingTexels, mvU, setPins, uploadMovingSteps } from "./fe_moving.js";
+import { runSteps, slices } from "./slices.js"; // PLAY-FIRST-PULL-SMOOTH: loading work, a few ms per frame
 export { FE_MV_PINS } from "./fe_moving.js";
 
 export const NOT_CONVERGED_COLOUR = "#3a3a3a"; // distinct mark for vertices with no valid value (flag 3; never a value colour).
@@ -178,26 +179,53 @@ export const FE_HELD_DIM = 0.7; // the fade of held (support) vertices when the 
 // PERF-FE3 (Gabriel 12-12, option b): FE-coloured parts skip their hidden back faces when their mesh is closed and
 // outward-wound (feClosed). Set false to draw every FE part double-sided again (the pre-PERF-FE3 picture).
 export const FE_CULL_BACK = true;
+// PLAY-FIRST-PULL-SMOOTH: the bodies of these requests (null: none), one after the other, into `out`, as they arrive and
+// READ_SLICE bytes per frame at most: response.arrayBuffer() puts a 45 MB body together in one go on the page's thread
+// (20 to 30 ms, measured 12-22). Returns the bytes received (what does not fit in `out` is dropped), 0 when one failed.
+const READ_SLICE = 2 << 20;
+async function readInto(out, requests) {
+  let at = 0, since = 0;
+  const rs = await Promise.all(requests.filter(Boolean));
+  if (rs.some((r) => !r.ok)) return 0;
+  for (const r of rs) {
+    const rd = r.body.getReader();
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      if (at < out.length) out.set(at + value.length > out.length ? value.subarray(0, out.length - at) : value, at);
+      at += value.length;
+      if ((since += value.length) >= READ_SLICE) { since = 0; await slices.turn(); }
+    }
+  }
+  return at;
+}
 // FE parts kept double-sided even when closed (the PERF-FE3 per-part pixel check found their cull reaching past the rim)
 export const FE_CULL_KEEP = new Set([]);
-const closedCache = new WeakMap();
+const closedCache = new WeakMap(); // geometry -> true / false, or null while its check is running
 const FE_CLOSED_TOL = 1e-6; // vertices closer than this fraction of the part's largest box side are one vertex
 // closed = the mesh bounds a solid with outward winding, which is what makes skipping back faces lossless: every
 // edge (vertices merged by position) is walked as often in one direction as in the other (edges where two lumps touch
 // may carry 4 or 6 triangles), an edge left unmatched is a T-junction crack (it lies along unmatched edges walked the
 // other way, so the crack has no width), and the enclosed signed volume is positive; null for an empty geometry
-export const feClosedInfo = (geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) => {
-  const pos = geom.attributes.position, idx = geom.index, nT = idx ? idx.count / 3 : pos.count / 3;
+export const feClosedInfo = (geom, tol, crackTol) => runSteps(feClosedSteps(geom, tol, crackTol));
+// the same check as a generator (PLAY-FIRST-PULL-SMOOTH: 20 to 150 ms per mesh in one go, measured 12-22)
+const FE_CLOSED_CHUNK = 256; // vertices, triangles or edges per step (the result does not depend on it)
+export function* feClosedSteps(geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) {
+  const idx = geom.index, nT = idx ? idx.count / 3 : geom.attributes.position.count / 3;
   if (!nT) return null;
   geom.computeBoundingBox();
+  const pos = geom.attributes.position.clone(); // one pose throughout: a limb's vertices move between two steps
+  yield;
   const bb = geom.boundingBox, size = Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z), q = size * tol || 1e-9;
   const ids = new Map(), vid = new Int32Array(pos.count), P = [];
   for (let i = 0; i < pos.count; i++) {
     const k = `${Math.round(pos.getX(i) / q)},${Math.round(pos.getY(i) / q)},${Math.round(pos.getZ(i) / q)}`;
     let v = ids.get(k); if (v === undefined) { v = ids.size; ids.set(k, v); P.push([pos.getX(i), pos.getY(i), pos.getZ(i)]); } vid[i] = v;
+    if (i % FE_CLOSED_CHUNK === 0) yield;
   }
   const nV = ids.size, dir = new Map(); let degenerate = 0, vol = 0;
   for (let t = 0; t < nT; t++) {
+    if (t % FE_CLOSED_CHUNK === 0) yield;
     const i0 = idx ? idx.getX(3 * t) : 3 * t, i1 = idx ? idx.getX(3 * t + 1) : 3 * t + 1, i2 = idx ? idx.getX(3 * t + 2) : 3 * t + 2;
     const a = vid[i0], b = vid[i1], c = vid[i2];
     if (a === b || b === c || a === c) { degenerate++; continue; }
@@ -205,8 +233,9 @@ export const feClosedInfo = (geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) => {
     vol += (ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)) / 6;
     for (const [u, w] of [[a, b], [b, c], [c, a]]) { const k = u * nV + w; dir.set(k, (dir.get(k) || 0) + 1); }
   }
-  let nonManifold = 0, flipped = 0; const loose = []; // unmatched directed edges [u, w] (one per unmatched walk)
+  let nonManifold = 0, flipped = 0, nE = 0; const loose = []; // unmatched directed edges [u, w] (one per unmatched walk)
   for (const [k, n] of dir) {
+    if (nE++ % FE_CLOSED_CHUNK === 0) yield;
     const u = Math.floor(k / nV), w = k - u * nV, back = dir.get(w * nV + u) || 0;
     if (n > 1 || back > 1) nonManifold++;
     if (n > back) { for (let j = 0; j < n - back; j++) loose.push([u, w]); if (back) flipped++; }
@@ -216,6 +245,7 @@ export const feClosedInfo = (geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) => {
   const eps = size * crackTol; let cracks = 0, open = 0;
   const sub = (A, B) => [A[0] - B[0], A[1] - B[1], A[2] - B[2]], dot = (A, B) => A[0] * B[0] + A[1] * B[1] + A[2] * B[2];
   for (const [u, w] of loose) {
+    yield;
     const A = P[u], D = sub(P[w], A), L2 = dot(D, D), L = Math.hypot(D[0], D[1], D[2]), iv = [];
     const onLine = (X) => { const r = sub(X, A), t = dot(r, D) / L2, e = sub(r, D.map((d) => d * t)); return dot(e, e) <= eps * eps ? t : null; };
     for (const [u2, w2] of loose) {
@@ -229,7 +259,7 @@ export const feClosedInfo = (geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) => {
     if (reach * L >= L - eps) cracks++; else open++;
   }
   return { tris: nT, verts: nV, degenerate, open, cracks, nonManifold, flipped, volume: vol, closed: open === 0 && vol > 0 };
-};
+}
 // The FE materials stay DoubleSide, so their shader programs (keyed on side) are the same with or without the cull and
 // whether or not a part is closed. A culled part's material turns to FrontSide only around its own draw call, once its
 // program exists: three.js reads side for the face-culling state after it has picked the program, and a front face
@@ -252,10 +282,16 @@ function feRecompile(mats) {
 function feCullAfter(renderer, scene, camera, geometry, material) {
   if (material && material.userData?.feStress) material.side = THREE.DoubleSide;
 }
-export const feClosed = (geom) => {
-  let c = closedCache.get(geom);
-  if (c === undefined) { c = !!feClosedInfo(geom)?.closed; closedCache.set(geom, c); }
-  return c;
+// PLAY-FIRST-PULL-SMOOTH: true once the mesh is known to be closed. The first call starts the check in slices, and until
+// it is done the part is drawn double-sided (the same picture: the cull only saves the graphics card work); then
+// onClosed() runs if the mesh is closed.
+export const feClosed = (geom, onClosed) => {
+  const c = closedCache.get(geom);
+  if (c === undefined) {
+    closedCache.set(geom, null);
+    slices.run(feClosedSteps(geom), 2).then((i) => { closedCache.set(geom, !!i?.closed); if (i?.closed) onClosed?.(); }, () => closedCache.set(geom, false));
+  }
+  return c === true;
 };
 // The check flag: a *check=1 page (the exact-pixel self-checks) draws band edges hard (uFeEdgeAA 0).
 export const feCheckPage = () => typeof location !== "undefined" && [...new URLSearchParams(location.search).keys()].some((k) => /check$/.test(k));
@@ -935,7 +971,7 @@ export class FEStressView {
       fetch(dm.urls.pos, posOpts).then((r) => (r.ok ? r.arrayBuffer() : null)),
       fetch(idxUrl).then((r) => (r.ok ? r.arrayBuffer() : null)),
     ])
-      .then(([posBuf, idxBuf]) => {
+      .then(async ([posBuf, idxBuf]) => {
         if (!posBuf || !idxBuf) return null;
         if (posBuf.byteLength < nVerts * 12) return null;
         const elemBytes = isU32 ? 4 : 2;
@@ -944,7 +980,9 @@ export class FEStressView {
         const fileIdx = isU32 ? new Uint32Array(idxBuf, 0, nTris * 3) : new Uint16Array(idxBuf, 0, nTris * 3);
         // TWIN-SPEED: the same triangles in vertex-cache order (2.78 -> 0.61 vertex shadings per triangle, the FE
         // frame's extra cost over the materials view from 10 to 1.5 ms in SwiftShader, 12-17); the picture is unchanged
+        await slices.turn();
         const idxArr = tipsify(fileIdx, nVerts);
+        await slices.turn();
         const geom = new THREE.BufferGeometry();
         geom.setAttribute("position", new THREE.BufferAttribute(pos, 3));
         geom.setIndex(new THREE.BufferAttribute(idxArr, 1));
@@ -1020,8 +1058,9 @@ export class FEStressView {
         fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
         fetch(dm.urls.u, uOpts).then((r) => (r.ok ? r.arrayBuffer() : null)),
       ])
-        .then(([geomRec, meta, uBuf]) => {
+        .then(async ([geomRec, meta, uBuf]) => {
           if (!geomRec || !meta || !uBuf || uBuf.byteLength < nVerts * 2) return null;
+          await slices.turn(); // one field lands per frame
           const u = decodeFloat16(uBuf, nVerts);
           const flags = new Uint8Array(nVerts);
           const ncList = meta?.dmesh_not_converged ?? dm.not_converged ?? [];
@@ -1033,6 +1072,7 @@ export class FEStressView {
             notConverged: ncList,
             bcRegions: meta?.dmesh_bc_regions ?? [],
           });
+          await this._compiled(summary, rec, 1);
           this._dmeshData.set(ck, rec);
           this._attachBasis(summary, rec, dm.urls.basis, nVerts, lvl);
           // GPU-MOVE: the baked field shows at once; the moving lines (lite 10.6 MB, full 42.3 MB) attach when they
@@ -1062,11 +1102,13 @@ export class FEStressView {
       fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
       fetch(summary.urls.u).then((r) => (r.ok ? r.arrayBuffer() : null)),
     ])
-      .then(([meta, buf]) => {
+      .then(async ([meta, buf]) => {
         if (!meta || !buf) return null;
+        await slices.turn();
         const u = decodeFloat16(buf);
         const flags = new Uint8Array(u.length);
         const rec = this._buildRecord(meta, u, flags, null, { isDmesh: false });
+        await this._compiled(summary, rec, 1);
         this.data.set(summary.id, rec);
         this._attachBasis(summary, rec, summary.urls?.basis, u.length, "twin");
         if (priority || this._state[summary.part]?.summary?.id === summary.id) this.onReady();
@@ -1088,8 +1130,14 @@ export class FEStressView {
   // of the Range requests short from its cached full file (measured 12-22: 19561 of 59364 bytes, whole when asked
   // again); such a field kept its reference picture for good. Asked again as _retryLater does, up to 6 times.
   _attachMoving(summary, rec, lvl, nVerts, tries = 0) {
-    this._movingRec(summary, lvl, nVerts).then((mv) => {
+    this._movingRec(summary, lvl, nVerts).then(async (mv) => {
       if (mv) {
+        const R = typeof window !== "undefined" ? window.PX2V?.S?.looks?.renderer : null;
+        if (this._feActive && !mv.uploaded && R?.initTexture) { // else paint() uploads it when it is first shown
+          mv.upload ||= slices.run(uploadMovingSteps(R, mv)); // a plate and its mirror share the record
+          await mv.upload.catch(() => null);
+        }
+        await this._compiled(summary, rec, 3);
         rec.moving = mv;
         if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
       } else if (tries < 6 && summary?.scaling?.mode === "moving" && summary.moving_urls) {
@@ -1108,25 +1156,22 @@ export class FEStressView {
     const key = `${mvSetKey(urls)}|${lvl}`;
     if (this.mvCache.has(key)) return this.mvCache.get(key);
     const cB = 8 * 2 * ax.n_coarse * n, fB = 8 * 2 * ax.window * rows, rB = 4 * n;
-    const get = (u, len) => (len <= 0 ? Promise.resolve(new ArrayBuffer(0))
-      : fetch(u, lvl === "lite" ? { headers: { Range: `bytes=0-${len - 1}` } } : undefined).then((r) => (r.ok ? r.arrayBuffer() : null)));
+    const get = (u, len) => (len <= 0 ? null : fetch(u, lvl === "lite" ? { headers: { Range: `bytes=0-${len - 1}` } } : undefined));
     // FE-MOVE2: a fine texture over 45 MB comes as two files (rows split once; the lite prefix lies in the first,
     // checked at export), so full detail reads both and joins them; lite reads its Range prefix of the first.
     // LIMB-TWIN: a coarse texture over 45 MB likewise comes as coarse + coarse2 (split on a vertex; lite prefix in the first).
-    const getTwo = (u1, u2, len) => (!u2 || lvl === "lite" ? get(u1, len)
-      : Promise.all([fetch(u1), fetch(u2)])
-        .then((rs) => (rs.every((r) => r.ok) ? Promise.all(rs.map((r) => r.arrayBuffer())) : null))
-        .then((bs) => {
-          if (!bs) return null;
-          const u8 = new Uint8Array(bs[0].byteLength + bs[1].byteLength);
-          u8.set(new Uint8Array(bs[0]), 0); u8.set(new Uint8Array(bs[1]), bs[0].byteLength);
-          return u8.buffer;
-        }));
-    const p = Promise.all([getTwo(urls.coarse, urls.coarse2, cB), getTwo(urls.fine, urls.fine2, fB), get(urls.row, rB)])
+    // The bodies are read straight into the texture's own data (readInto).
+    const read = async (u1, u2, len, texels) => {
+      const data = new Uint16Array(movingTexels(texels));
+      const bytes = await readInto(new Uint8Array(data.buffer, 0, len), [get(u1, len), u2 && lvl !== "lite" ? get(u2, len) : null]);
+      return bytes >= len ? { data, bytes } : null;
+    };
+    const p = Promise.all([read(urls.coarse, urls.coarse2, cB, n * 2 * ax.n_coarse), read(urls.fine, urls.fine2, fB, Math.max(1, rows) * 2 * ax.window),
+      get(urls.row, rB).then((r) => (r.ok ? r.arrayBuffer() : null))])
       .then(([c, f, r]) => {
-        if (!c || !f || !r || c.byteLength < cB || f.byteLength < fB || r.byteLength < rB) return null;
-        return buildMoving({ meta: { ...ax, n_vertices: n, n_rows: rows }, coarse: c, fine: f, row: new Float32Array(r, 0, n), invAllow,
-          bytes: { coarse: c.byteLength, fine: f.byteLength, row: r.byteLength } });
+        if (!c || !f || !r || r.byteLength < rB) return null;
+        return slices.run(buildMovingSteps({ meta: { ...ax, n_vertices: n, n_rows: rows }, coarse: c.data, fine: f.data, row: new Float32Array(r, 0, n), invAllow,
+          bytes: { coarse: c.bytes, fine: f.bytes, row: r.byteLength } }));
       })
       .catch(() => null);
     this.mvCache.set(key, p);
@@ -1166,8 +1211,9 @@ export class FEStressView {
 
   _attachBasis(summary, rec, urls, nVerts, lvl) {
     if (summary?.scaling?.mode !== "superposition") return;
-    this._basisRec(summary, urls, nVerts, lvl).then((b) => {
+    this._basisRec(summary, urls, nVerts, lvl).then(async (b) => {
       if (!b) return;
+      await this._compiled(summary, rec, 2);
       rec.basis = b;
       if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
     });
@@ -1277,12 +1323,52 @@ export class FEStressView {
     return m;
   }
 
+  _partMat(node, look, mode, flat) {
+    const key = `${node}|${look}|${mode}|${flat}`;
+    let m = this.mats.get(key);
+    if (!m) {
+      m = this._newMat(look, mode, flat);
+      m.onBeforeRender = feCullBefore;
+      this.mats.set(key, m);
+    }
+    return m;
+  }
+
+  // PLAY-FIRST-PULL-SMOOTH: a field that a part waits for lands when its shader is built: the graphics driver builds it
+  // beside the page, while drawing with an unfinished one stopped the page (up to 300 ms, measured 12-22). The material is
+  // the one paint() then uses. Resolves in a slice of its own.
+  async _compiled(summary, rec, mode) {
+    const V = typeof window !== "undefined" ? window.PX2V : null, R = V?.S?.looks?.renderer, scene = V?.S?.looks?.scene, cam = V?.camera;
+    const p = this._feActive ? this.feParts?.find((x) => x.node === summary.part) : null;
+    if (p && this._look && scene && cam && R?.compile && R.properties && this._state[summary.part]?.summary?.id === summary.id) {
+      const m = this._partMat(p.node, this._look, mode, rec.isDmesh ? 1 : 0);
+      if (!R.properties.get(m).currentProgram) {
+        await slices.turn();
+        const mesh = new THREE.Mesh(rec.dmeshGeom || this.twinGeoms.get(p.node) || p.mesh.geometry, m);
+        mesh.receiveShadow = p.mesh.receiveShadow;
+        R.compile(mesh, cam, scene);
+        const t0 = performance.now();
+        while (R.properties.get(m).currentProgram?.isReady?.() === false && performance.now() - t0 < 10000) await new Promise((ok) => setTimeout(ok, 10));
+      }
+    }
+    await slices.turn();
+  }
+
+  // a mesh was found closed after it was painted: its parts skip their back faces from the next draw on
+  _culled(geom) {
+    for (const p of this.feParts || []) {
+      const u = p.mesh.material?.userData;
+      if (p.mesh.geometry === geom && u?.feStress && "feCull" in u && !FE_CULL_KEEP.has(p.node)) u.feCull = 1;
+    }
+  }
+
   paint(parts, look, selected, sampleIdx, payload) {
     const live = this.live; // TOY-FE: read once, not per part (null outside Play)
     if (live) [sampleIdx, payload] = [0, live.payload]; // TOY-FE: Play's one live sample
     const t0 = performance.now();
     this._state = {};
     this._feActive = true;
+    this._look = look;
     if (!this.feParts || this._fePartsSrc !== parts) {
       this.feParts = parts.filter((p) => this.byPart[p.node]?.length);
       this._fePartsSrc = parts;
@@ -1387,15 +1473,9 @@ export class FEStressView {
         && sc.weights.length === fd.basis.K ? fd.basis : null;
       const mode = pins ? 3 : bs ? 2 : 1;
       const flat = fd.isDmesh ? 1 : 0;
-      const cull = FE_CULL_BACK && !FE_CULL_KEEP.has(p.node) && feClosed(geom) ? 1 : 0;
-      const key = `${p.node}|${look}|${mode}|${flat}|${cull}`;
-      let m = this.mats.get(key);
-      if (!m) {
-        m = this._newMat(look, mode, flat);
-        m.userData.feCull = cull;
-        m.onBeforeRender = feCullBefore;
-        this.mats.set(key, m);
-      }
+      const cull = FE_CULL_BACK && !FE_CULL_KEEP.has(p.node) && feClosed(geom, () => this._culled(geom)) ? 1 : 0;
+      const m = this._partMat(p.node, look, mode, flat);
+      m.userData.feCull = cull;
       const b = this.bound.get(p.node);
       if (!b || b.fieldId !== sum.id || b.geometry !== geom || b.moving !== fd.moving) {
         geom.setAttribute("feU", fd.attrU);

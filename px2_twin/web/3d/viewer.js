@@ -1581,12 +1581,12 @@ function setU(u) {
 // only when Play is entered (?play=1, or the Play link in More > Modes); without it nothing below runs.
 // TOY-PERF: opts { fast: true } (Play's frame loop): the Animator's fast path (only what moved is placed again, the bow
 // redrawn only when the live sample's bow changed) and the render in this same frame (no frame of latency); without
-// opts, the full update and a queued render, as before.
+// opts, the full update (all parts placed, the bow redrawn) and a queued render.
 function applyLive(payload, opts = null) {
   const fast = !!opts?.fast;
   const frame = perf.time("toy.parts", () => {
     const f = v1Frame(payload.samples[0], 0, 1, null);
-    if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame: f, k: 0, blend: null }, f, fast ? { live: true, shapes: payload.bowSerial } : null);
+    if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame: f, k: 0, blend: null }, f, fast ? { live: true, shapes: payload.bowSerial } : opts?.reference ? null : { live: true, full: true });
     return f;
   });
   perf.time("toy.overlays", () => {
@@ -1707,7 +1707,7 @@ async function enterPlayOnce() {
   Object.assign(toy, {
     renderNow: drawNow, // TOY-PERF: a render now (tests, frameTime)
     // TOY-PERF (tests): the Animator's own full update of Play's live sample (the timeline's code path)
-    animFullUpdate: () => { applyLive(toy.live.payload); drawNow(); },
+    animFullUpdate: () => { applyLive(toy.live.payload, { reference: true }); drawNow(); }, // three's own methods: what the fast path is checked against
   });
   Object.assign(window.PX2V, { toy, applyLive });
   return toy;

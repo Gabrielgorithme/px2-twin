@@ -5,7 +5,10 @@ Each case opens a fresh page in Play, lets the page's own frame clock run, pulls
 profile). The moving-record worker (toy/fe_cand_worker.js) can be held back or made to fail before the page loads.
 Not collected by pytest; test_toy_loads.py's first-contact test uses worker_js().
 
-    python px2_twin/web/3d/checks/play_contact_probe.py --out audit_out/contact_before.json [--case at_once ...]
+    python px2_twin/web/3d/checks/play_contact_probe.py --out audit_out/contact_before.json [--case at_once ...] [--repeat 3]
+
+PLAY-FIRST-PULL-SMOOTH: "work_over_50" lists every frame of the pull in which the page itself worked more than 40 ms:
+start, length, work by the profile's samples, what ran, and the main thread's processor time ("cpu_*", from the trace).
 """
 
 from __future__ import annotations
@@ -71,6 +74,7 @@ def worker_js(mode: str, late_ms: int = 20000) -> str:
 # moving fields' entries (pins drawn, peak shown) with its time.
 RUN_JS = r"""(async (opt) => {
   const V = PX2V, t = V.toy, out = { frames: [], ev: [], long: [], t0: performance.now() };
+  performance.mark('px2pull');
   const ids = () => (V.S.feStress?.catalog?.fields || []).filter((f) => f.scaling?.mode === 'moving').map((f) => f.id);
   let po = null;
   try { po = new PerformanceObserver((l) => l.getEntries().forEach((e) => out.long.push([e.startTime, e.duration]))); po.observe({ entryTypes: ['longtask'] }); } catch (_) { /* no long tasks */ }
@@ -129,6 +133,38 @@ def longest_functions(prof: dict, ts0_s: float, now0_ms: float, a_ms: float, b_m
     return [[k, round(v, 1)] for k, v in sorted(incl.items(), key=lambda kv: -kv[1])[:top]]
 
 
+def trace_start(c) -> None:
+    c.call("Tracing.start", transferMode="ReportEvents", traceConfig={"includedCategories": [
+        "disabled-by-default-devtools.timeline", "blink.user_timing"], "excludedCategories": ["*"]})
+
+
+def trace_stop(c) -> list[dict]:
+    c.call("Tracing.end")
+    ev: list[dict] = []
+    while True:
+        m = json.loads(c.ws.recv())
+        if m.get("method") == "Tracing.dataCollected":
+            ev += m["params"]["value"]
+        elif m.get("method") == "Tracing.tracingComplete":
+            return ev
+
+
+def cpu_ms(ev: list[dict], frames: list) -> list[float]:
+    """Per frame: the processor time of the main thread's tasks in it (trace RunTask tdur, shared out by overlap), so
+    other programs' turns on a busy PC do not count. The mark "px2pull" (RUN_JS) puts both clocks together."""
+    mk = next(e for e in ev if e["name"] == "px2pull" and "blink.user_timing" in e["cat"])
+    t0_ms = mk["args"]["data"]["startTime"] if "data" in mk["args"] else mk["args"]["startTime"]
+    tasks = sorted((t0_ms + (e["ts"] - mk["ts"]) / 1e3, e["dur"] / 1e3, e.get("tdur", 0) / 1e3) for e in ev
+                   if e["name"] == "RunTask" and e["ph"] == "X" and (e["pid"], e["tid"]) == (mk["pid"], mk["tid"]) and e.get("dur"))
+    out = [0.0] * len(frames)
+    for a, d, cpu in tasks:
+        for k, (f, n) in enumerate(frames):
+            lap = min(a + d, f + n) - max(a, f)
+            if lap > 0:
+                out[k] += cpu * lap / d
+    return out
+
+
 def busy_ms(prof: dict, ts0_s: float, now0_ms: float, frames: list) -> list[float]:
     """Per frame [start, length] (performance.now ms): the ms the page's main thread worked in it (neither idle nor
     outside the page's code: on a busy PC the rest of a long frame is other programs' or the graphics process' time)."""
@@ -165,9 +201,11 @@ def run_case(c, base: str, case: dict) -> dict:
             c.call("Profiler.enable")
             c.call("Profiler.setSamplingInterval", interval=1000)
             c.call("Profiler.start")
+            trace_start(c)
             now0 = c.js("performance.now()")
             ts0 = next(m["value"] for m in c.call("Performance.getMetrics")["metrics"] if m["name"] == "Timestamp")
             r = c.js(RUN_JS.replace("%OPT%", json.dumps({"seconds": case.get("seconds", 12), "pull_s": case.get("pull_s", 1.2)})))
+            cpu = cpu_ms(trace_stop(c), r["frames"])
             prof = c.call("Profiler.stop")["profile"]
             fr = sorted(r["frames"], key=lambda f: -f[1])
             d = [f[1] for f in r["frames"]]
@@ -178,6 +216,9 @@ def run_case(c, base: str, case: dict) -> dict:
             out[pull] = {"busy_longest_ms": round(max(busy), 1), "busy_longest_at_contact_ms": round(max(cw, default=0), 1),
                          "cand": c.js("PX2V.toy.feCand ? PX2V.toy.feCand() : null"), "longest_ms": round(fr[0][1], 1), "median_ms": round(sorted(d)[len(d) // 2], 1), "n_frames": len(d),
                          "longest_at_contact_ms": round(max((f[1] for f in near), default=0), 1),
+                         "work_over_50": [[round(f[0] - r["t0"]), round(f[1], 1), round(b, 1), longest_functions(prof, ts0, now0, f[0], f[0] + f[1], 22), round(p, 1)]
+                                          for f, b, p in sorted(zip(r["frames"], busy, cpu), key=lambda x: -x[2])[:12] if max(b, p) > 40],
+                         "cpu_longest_ms": round(max(cpu), 1), "cpu_median_ms": round(sorted(cpu)[len(cpu) // 2], 1), "cpu_over_50": sum(p > 50 for p in cpu),
                          "over_100": [[round(a - r["t0"]), round(b, 1), longest_functions(prof, ts0, now0, a, a + b)] for a, b in fr[:5] if b > 100],
                          "events_ms": [[k, round(t - r["t0"])] for k, t in r["ev"]], "workers": r["workers"],
                          "longest_did": longest_functions(prof, ts0, now0, fr[0][0], fr[0][0] + fr[0][1])}
@@ -206,6 +247,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--case", nargs="*", default=None)
+    ap.add_argument("--repeat", type=int, default=1, help="fresh pages per case")
     a = ap.parse_args()
     exe = next(b for b in BROWSERS if Path(b).exists())
     with socket.socket() as s:
@@ -222,11 +264,11 @@ def main() -> int:
         for part in ("cocking", "lever", "latch", "bolt_rail", "trigger", "trigger_loads"):
             wait_toy_pack(base, BUILD, part, srv=srv)
         print("server warm", flush=True)
-        for name in a.case or CASES:
+        for name in [f"{n}#{k + 1}" if a.repeat > 1 else n for n in a.case or CASES for k in range(a.repeat)]:
             hb = Headless(exe, 1600, 1000, gpu_flags("--no-proxy-server"), QUIET_FLAGS, tag="px2contact_")  # a fresh browser: cold caches
             try:
                 t0 = time.time()
-                res[name] = run_case(hb.page(), base, CASES[name])
+                res[name] = run_case(hb.page(), base, CASES[name.split("#")[0]])
             except Exception as exc:  # noqa: BLE001  (one case's failure does not lose the table)
                 res[name] = {"error": repr(exc)[:600]}
             finally:

@@ -40,11 +40,11 @@ export function tipsify(idx, nVerts, cache = TRI_ORDER_CACHE) {
   for (let t = 0; t < nT; t++) for (let j = 0; j < 3; j++) adj[fill[idx[3 * t + j]]++] = t;
   const stamp = new Int32Array(nVerts); // time a vertex last entered the cache
   const emitted = new Uint8Array(nT);
-  const dead = [];
+  const dead = new Int32Array(3 * nT); // a stack of nDead vertices
+  let nDead = 0;
   let s = cache + 1, o = 0, cursor = 0, f = 0;
-  const cand = [];
   while (f >= 0) {
-    cand.length = 0;
+    const o0 = o;
     for (let p = off[f]; p < off[f + 1]; p++) {
       const t = adj[p];
       if (emitted[t]) continue;
@@ -52,22 +52,22 @@ export function tipsify(idx, nVerts, cache = TRI_ORDER_CACHE) {
       for (let j = 0; j < 3; j++) {
         const v = idx[3 * t + j];
         out[o++] = v;
-        dead.push(v);
-        cand.push(v);
+        dead[nDead++] = v;
         live[v]--;
         if (s - stamp[v] > cache) stamp[v] = s++;
       }
     }
     // next fanning vertex: the candidate still in cache after its remaining triangles, oldest first
     let best = -1, next = -1;
-    for (const v of cand) {
+    for (let i = o0; i < o; i++) { // the vertices just emitted
+      const v = out[i];
       if (live[v] <= 0) continue;
       const age = s - stamp[v];
       const pr = age + 2 * live[v] <= cache ? age : 0;
       if (pr > best) { best = pr; next = v; }
     }
     if (next < 0) {
-      while (dead.length) { const v = dead.pop(); if (live[v] > 0) { next = v; break; } }
+      while (nDead) { const v = dead[--nDead]; if (live[v] > 0) { next = v; break; } }
       if (next < 0) {
         while (cursor < nVerts && live[cursor] <= 0) cursor++;
         next = cursor < nVerts ? cursor : -1;
