@@ -1,0 +1,169 @@
+"""CAM-STRONGER: the trial shapes, built with OpenCASCADE (gmsh) on the STEP of Gabriel's current LeftCam.
+
+Base: docs/fe/inputs/LeftCam_FLOOR_rampdown.step, proved equal to his saved LeftCam (sha ff360b5a...) face for face by
+GAB-CAM-EDIT. Part frame, mm, axle at (0, 0), +z = string side.
+
+Cable pad (`pad`): the plate's cable-side face, z 0 today, comes down to z_pad between the hub and the H1 boss. At -0.6
+it is flush with the upper wall of the two cable grooves, so the 0.6 mm steps at the H1 root and at the hub vanish. Its
+two open ends (x_end toward the big window, y_end beside the hub) run out in an arc r_end (a ball or a round mill).
+String floor (`post`): "flat" fills the string-side pocket, z 0.1 today, to z 0.6 (the track floor's plane); "blend"
+leaves it and puts a wide low blend R4 + R0.2 round the string post.
+
+  python docs/cam_stronger/shapes.py            writes the STEPs of SHAPES to docs/fe/inputs/LeftCam_STRONGER_<tag>.step
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+BASE = "docs/fe/inputs/LeftCam_FLOOR_rampdown.step"
+H1 = (-8.1149, 21.3320)
+POST = (12.5805, 8.5594)
+
+SHAPES: dict[str, dict] = {
+    "s1": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0), post="flat"),
+    "s2": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0), post="blend"),
+    "s3": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0), post="flat", y_flat=-12.5),
+    "s5": dict(pad=dict(z=-0.6, x_end=-15.5, y_end=5.6, r_end=3.0), post="blend"),
+    "s4": dict(pad=dict(z=-0.5, x_end=-15.5, y_end=5.6, r_end=3.0), post="flat", y_flat=-12.5),
+}
+
+
+def step_of(tag: str) -> str:
+    """The trial's file; s5 is a .brep (gmsh's STEP writer crashes on that union; same solid, OpenCASCADE's own format).
+    tools/fe hashes the path, not the content: a changed shape needs a new tag."""
+    ext = "brep" if tag == "s5" else "step"
+    return BASE if tag == "today" else f"docs/fe/inputs/LeftCam_STRONGER_{tag}.{ext}"
+
+
+def _section(occ, cam, z, x0, y0, x1, y1):
+    """The plate's own cross-section at height z inside a rectangle: planar faces with the exact CAD outline."""
+    r = occ.addRectangle(x0, y0, z, x1 - x0, y1 - y0)
+    out, _ = occ.intersect([(2, r)], [cam], removeObject=True, removeTool=False)
+    return [d for d in out if d[0] == 2]
+
+
+def _profile(occ, pts_lines, axis_vec):
+    """Solid from a closed (points, segments) profile extruded along axis_vec; a segment is a line or (centre) arc."""
+    P = [occ.addPoint(*p) for p in pts_lines["p"]]
+    cu = []
+    for a, b, c in pts_lines["s"]:
+        cu.append(occ.addLine(P[a], P[b]) if c is None else occ.addCircleArc(P[a], occ.addPoint(*c), P[b]))
+    f = occ.addPlaneSurface([occ.addCurveLoop(cu)])
+    return [d for d in occ.extrude([(2, f)], *axis_vec) if d[0] == 3]
+
+
+def _pad(occ, cam, p):
+    z, r = p["z"], p["r_end"]
+    h = -z
+    run = math.sqrt(2 * r * h - h * h)     # the arc is tangent to z 0 and rises to the pad's face over this length
+    x0, y0 = p["x_end"], p["y_end"]         # where the full-height pad starts
+    # the plate's outline: at z 0.25 on the string window's side (raised floor), at z 1.2 on the big window's side, whose
+    # R1 edge round (z 0..1) is filled there; the CAD puts the same round on the pad's edge
+    top = 1.2
+    s1 = _section(occ, cam, 0.25, x0 - run, y0 - run, 6.0, 24.0)
+    s2 = _section(occ, cam, top, x0 - run, y0 - run, -5.0, 24.0)
+    prism = [d for d in occ.extrude(s1, 0, 0, z - 0.25) + occ.extrude(s2, 0, 0, z - top) if d[0] == 3]
+    def prof(c, far, along):
+        def pt(s, zz, o):
+            return (s, o, zz) if along == "y" else (o, s, zz)
+        o = -10.0 if along == "y" else -30.0
+        p_ = [pt(c - run, 0, o), pt(c, z, o), pt(far, z, o), pt(far, top + 1, o), pt(c - run, top + 1, o)]
+        s_ = [(0, 1, pt(c - run, -r, o)), (1, 2, None), (2, 3, None), (3, 4, None), (4, 0, None)]
+        return _profile(occ, dict(p=p_, s=s_), (0, 60, 0) if along == "y" else (60, 0, 0))
+    a = prof(x0, 20.0, "y")
+    b = prof(y0, 40.0, "x")
+    if len(prism) > 1:
+        prism = occ.fuse(prism[:1], prism[1:])[0]
+    out, _ = occ.intersect(prism, a)
+    out, _ = occ.intersect(out, b)
+    return [d for d in out if d[0] == 3]
+
+
+def _post(occ, cam, kind, y_flat=-11.5):
+    z0, z1 = 0.1, 0.6
+    if kind == "flat":
+        sec = _section(occ, cam, 0.05, 0.0, y_flat, 18.0, 13.5)
+        return [d for d in occ.extrude(sec, 0, 0, z1 - 0.05) if d[0] == 3]
+    # R4 tangent to the floor, then R0.2 up to the wall (R4.0 post) at z 0.6, as the hub blend
+    R, r = 4.0, 0.2
+    zc, rc = z1, POST_R + r                                  # small arc's centre (radius from the post axis, z)
+    ZC = z0 + R
+    dz = ZC - zc
+    RC = rc + math.sqrt((R - r) ** 2 - dz ** 2)              # large arc's centre: R - r from the small one (inner tangent)
+    ux, uz = (rc - RC) / (R - r), (zc - ZC) / (R - r)
+    T = (RC + R * ux, ZC + R * uz)                           # tangent point
+    def q(rr, zz):
+        return (POST[0] + rr, POST[1], zz)
+    prof = dict(p=[q(RC, z0), q(*T), q(POST_R, zc), q(3.6, zc), q(3.6, 0.05), q(RC, 0.05)],
+                s=[(0, 1, q(RC, ZC)), (1, 2, q(rc, zc)), (2, 3, None), (3, 4, None), (4, 5, None), (5, 0, None)])
+    P = [occ.addPoint(*p) for p in prof["p"]]
+    cu = [occ.addLine(P[a], P[b]) if c is None else occ.addCircleArc(P[a], occ.addPoint(*c), P[b]) for a, b, c in prof["s"]]
+    f = occ.addPlaneSurface([occ.addCurveLoop(cu)])
+    ring = [d for d in occ.revolve([(2, f)], POST[0], POST[1], 0, 0, 0, 1, 2 * math.pi) if d[0] == 3]
+    sec = _section(occ, cam, 0.05, 0.0, -11.5, 18.0, 13.5)
+    pr = [d for d in occ.extrude(sec, 0, 0, z1 - 0.05) if d[0] == 3]
+    out, _ = occ.intersect(ring, pr)
+    return [d for d in out if d[0] == 3]
+
+
+POST_R = 4.0
+
+
+def build(tag: str, out: str | None = None, base: str | None = None, parts: str = "pad,post") -> dict:
+    import gmsh
+    s = SHAPES[tag]
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    try:
+        occ = gmsh.model.occ
+        cam = occ.importShapes(str(REPO / (base or BASE)))[0]
+        v0 = occ.getMass(*cam)
+        adds = []
+        if s.get("pad") and "pad" in parts:
+            adds += _pad(occ, cam, s["pad"])
+        if s.get("post") and "post" in parts:
+            adds += _post(occ, cam, s["post"], s.get("y_flat", -11.5))
+        av = [round(occ.getMass(*a), 3) for a in adds]
+        res, _ = occ.fuse([cam], adds)
+        vols = [d for d in res if d[0] == 3]
+        occ.synchronize()
+        b = {d for k in (2, 1, 0) for d in gmsh.model.getBoundary(vols, oriented=False, combined=False)} if vols else set()
+        faces = {abs(t) for _, t in b}
+        for d in gmsh.model.getEntities(2):                 # helper faces, curves, points: only the solid is exported
+            if d[1] not in faces:
+                occ.remove([d], recursive=True)
+        occ.synchronize()
+        used = {d for d in gmsh.model.getBoundary(gmsh.model.getBoundary(vols, oriented=False, combined=False), oriented=False, combined=False)}
+        for d in gmsh.model.getEntities(1):
+            if d not in used:
+                occ.remove([d], recursive=True)
+        pts = set(gmsh.model.getBoundary(vols, oriented=False, combined=False, recursive=True))
+        for d in gmsh.model.getEntities(0):
+            if d not in pts:
+                occ.remove([d])
+        occ.synchronize()
+        info = dict(tag=tag, bodies=len(vols), volume_mm3=round(sum(occ.getMass(*d) for d in vols), 3), base_mm3=round(v0, 3),
+                    added_solids_mm3=av, faces=len(gmsh.model.getBoundary(vols, oriented=False)))
+        I = occ.getMatrixOfInertia(*vols[0])
+        com = occ.getCenterOfMass(*vols[0])
+        rho = 2.81e-3
+        m = info["volume_mm3"] * rho
+        info.update(mass_g=round(m, 4), Izz_axle_gmm2=round(I[8] * rho + m * (com[0] ** 2 + com[1] ** 2), 2),
+                    com_mm=[round(c, 4) for c in com], bbox=[round(v, 3) for v in occ.getBoundingBox(*vols[0])])
+        gmsh.write(str(REPO / (out or step_of(tag))))
+        return info
+    finally:
+        gmsh.finalize()
+
+
+if __name__ == "__main__":
+    f = Path(__file__).with_name("shapes.json")
+    res = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    for t in (sys.argv[1].split(",") if len(sys.argv) > 1 else SHAPES):
+        res[t] = build(t)
+        print(json.dumps(res[t]), flush=True)
+        f.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
