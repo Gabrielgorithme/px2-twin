@@ -58,7 +58,8 @@ def test_target_rows_next_to_existing_rows(runs):
     r = out["asbuilt_2026_11_30"]
     hf, hf_old = _row(r, "hand_force_target"), _row(r, "carriage_hand_force")
     assert hf.limit == 100.0 and hf_old.limit == 150.0
-    assert math.isclose(hf.value, 108.68, abs_tol=0.01)
+    # TWIN-HONEST: the string on the hooks (121.10 N), the lock's "hook-held value"; the nut-seat value was 108.68
+    assert math.isclose(hf.value, 121.10, abs_tol=0.01) and "on the nut seat 108.7 N" in hf.note
     assert hf.status == "WARN" and hf_old.status == "PASS"
     st, st_old = _row(r, "limb_strain_target"), _row(r, "draw_strain")
     assert st.limit == 1.0 and st_old.limit == 1.5
@@ -76,10 +77,10 @@ def test_target_never_fails_and_fail_limit_still_fails(runs):
 def test_target_replaced_in_one_place_changes_the_row(runs):
     eng, cad, _ = runs
     d = apply_overrides(load_preset("asbuilt_2026_11_30"),
-                        {"limits.limb_strain_target.value": 0.77, "limits.hand_force_target.value": 120.0})
+                        {"limits.limb_strain_target.value": 0.77, "limits.hand_force_target.value": 125.0})  # TWIN-HONEST: above this old preset's 121.10 N on the hooks (was 120)
     r = eng.run(d, cad=cad, targets=["carriage_statics"])
     assert _row(r, "limb_strain_target").limit == 0.77
-    assert _row(r, "hand_force_target").status == "PASS"
+    assert _row(r, "hand_force_target").limit == 125.0 and _row(r, "hand_force_target").status == "PASS"
     assert _row(r, "draw_strain").limit == 1.5  # the fail limit does not move with the target
 
 

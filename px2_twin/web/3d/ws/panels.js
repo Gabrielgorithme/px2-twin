@@ -6,18 +6,21 @@ import { syncMark } from "../fe_accuracy.js";
 // TWIN-REVIEW-FIX (Gabriel 12-13: caveats are small markers explained on click): the bolt speed and bolt energy are
 // the time-domain shot's, an upper estimate. The note names the audited efficiency band and the one floor check;
 // it is text only (no number computed here: the floor check's value comes from the answer).
-export function shotEstimateNote(row, checks) {
+const rng = (b, k, d) => `${fmt(b[k], d)} (${fmt(b[`${k}_low`], d)} to ${fmt(b[`${k}_high`], d)})`;
+export function shotEstimateNote(row, checks, best) {
   const fl = (checks || []).find((x) => x.id === "bolt_energy_floor_target");
   const eff = row && typeof row.efficiency === "number" ? `${fmt(100 * row.efficiency, 1)} % of the shot energy here` : "";
   return {
     level: "upper estimate",
-    note: `the shot model has no limb vibration, hysteresis or rail friction${eff ? ` (${eff})` : ""}. Best estimate at 154 gr: ` +
-      "74 % efficiency, band 66-80 % (SHOT-FLEX, audited 12-12)" +
+    note: `the shot model has no limb vibration, hysteresis or rail friction${eff ? ` (${eff})` : ""}. ` +
+      (best ? `Best estimate for this ${fmt(best.bolt_gr, 0)} gr bolt: ${rng(best, "v_bolt_mps", 1)} m/s, ${rng(best, "KE_bolt_J", 1)} J, ` +
+        `${fmt(100 * best.eta, 0)} % efficiency (assumed; needle bearings in the cams; ${best.source})`
+        : "No best estimate for this bolt weight (solved from 154 to 400 gr)") +
       (fl ? `; the 11 J floor check on it: ${fmt(fl.value, 2)} J, ${fl.status}` : "") + ". Only a chronograph settles it.",
   };
 }
-export function markShotEstimate(host, row, checks) {
-  return syncMark(host, row ? shotEstimateNote(row, checks) : null);
+export function markShotEstimate(host, row, checks, best) {
+  return syncMark(host, row ? shotEstimateNote(row, checks, best) : null);
 }
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -66,6 +69,7 @@ export function renderEnergy(el, P, checks, mech) {
   const cxb = c("shot_dynamics_vs_energy_balance");
   const cen = c("shot_dynamics_energy_conserved");
   const floor = c("bolt_energy_floor_target"); // TWIN-REVIEW-FIX: the one floor check (best-estimate efficiency)
+  const best = P.shot.best_estimate; // TWIN-HONEST: beside the upper estimate
   const st = (k) => (k ? `<span class="wsst wsst-${k.status.toLowerCase()}">${k.status}</span>` : "");
   el.innerHTML = `
   <div class="wshead">Where the shot energy goes <span class="muted">· ${fmt(P.shot.bolt_gr, 0)} gr bolt, string EA ${fmt(P.shot.ea_kN, 0)} kN · split at bolt exit, t ${fmt(row.t_exit_ms, 2)} ms</span></div>
@@ -81,11 +85,11 @@ export function renderEnergy(el, P, checks, mech) {
     </table>
     <div class="xnote">${cxb ? `check: speeds agree within ${fmt(cxb.limit, 0)} % ${st(cxb)}` : ""}<br>
     energy kept to ${row.energy_residual_max_J.toExponential(1)} J over the run ${cen ? `(limit ${fmt(cen.limit, 3)} J) ${st(cen)}` : ""}<br>
-    <span id="ws-bolt-energy">bolt gets ${fmt(row.KE_bolt_J, 2)} J = ${fmt(100 * row.efficiency, 1)} % of E shot</span>${floor ? `; 11 J floor at the best-estimate efficiency: ${fmt(floor.value, 2)} J ${st(floor)}` : ""}</div>
+    <span id="ws-bolt-energy">bolt gets ${fmt(row.KE_bolt_J, 2)} J = ${fmt(100 * row.efficiency, 1)} % of E shot</span>${best ? `<br><span id="ws-bolt-best">best estimate ${rng(best, "KE_bolt_J", 1)} J, ${rng(best, "v_bolt_mps", 1)} m/s ${chip(best.provenance)}</span>` : ""}${floor ? `; 11 J floor at the best-estimate efficiency: ${fmt(floor.value, 2)} J ${st(floor)}` : ""}</div>
     ${sliderCrossTable(mech?.slider_beam?.per_slider)}
    </div>
   </div>`;
-  markShotEstimate(el.querySelector("#ws-bolt-energy"), row, checks);
+  markShotEstimate(el.querySelector("#ws-bolt-energy"), row, checks, P.shot.best_estimate);
 }
 
 // Validation matrix: one row per subsystem. Columns: checks (run_build), peak effort (effort.peaks), analysis audits

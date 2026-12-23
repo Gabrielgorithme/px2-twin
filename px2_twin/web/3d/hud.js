@@ -7,7 +7,10 @@
 //             E_shot), each with source / provenance / basis;
 //   row     - payload.shot.row (the ShotRow) for the per-shot values the point result does not carry
 //             (kinetic energy, efficiency, first-taut time), labelled with the shot's own provenance.
-// Nothing is computed from other numbers. The only arithmetic is a display unit conversion (DISPLAY
+//   best    - payload.shot.best_estimate (TWIN-HONEST, px2_twin/core/bolt_estimate.py): the likely bolt speed and energy
+//             with their range, beside the shot model's upper estimate; labelled assumed.
+// Nothing is computed from other numbers, but for one distance: `axles`, cam axle to cam axle, between the two cam
+// poses of the sample (TWIN-HONEST, Gabriel's bench dimension). The only other arithmetic is a display unit conversion (DISPLAY
 // below: time s -> ms, efficiency fraction -> %), listed in docs/handoffs/TWIN-9.md; the raw payload
 // value is kept next to the shown one in readouts(). The checks summary counts the run's checks by status.
 
@@ -24,6 +27,10 @@ export const DISPLAY = {
 //   { from: "force", name }          sample force value_N (left side: the sim's own; right is its mirror)
 //   { from: "point", name, t }       shot_dynamics point result value (t: the point value holding its time)
 //   { from: "row", name, unit }      payload.shot.row field
+//   { from: "best", name, unit }     payload.shot.best_estimate field, its range (name_low, name_high) in the tag
+//   { from: "axles" }                distance between the sample's cam_left and cam_right pose origins
+// `ring`: in a dry fire the highest load comes after the brace crossing, at the string's first stop: the key of the
+// run's true peak in payload.shot.ringdown.first_stop_peaks_N (TWIN-HONEST; the point result stops at the crossing).
 // `dry`: label / field used in a dry-fire answer, where the sim names the nock's speed, not a bolt's.
 export const HUD_ROWS = [
   { key: "draw_force", label: "Draw force (string on hooks)", now: { from: "scalar", name: "string_force_N" } },
@@ -46,13 +53,16 @@ export const HUD_ROWS = [
       peakTag: "at the brace crossing",
     },
   },
+  { key: "best_speed", label: "Bolt speed, best estimate", peak: { from: "best", name: "v_bolt_mps", unit: "m/s", tag: "at exit" } },
   { key: "kinetic_energy", label: "Bolt kinetic energy", peak: { from: "row", name: "KE_bolt_J", unit: "J", tag: "at exit" } },
+  { key: "best_energy", label: "Bolt energy, best estimate", peak: { from: "best", name: "KE_bolt_J", unit: "J", tag: "at exit" } },
   { key: "efficiency", label: "Efficiency", peak: { from: "row", name: "efficiency", unit: "-", display: "fraction_to_pct", tag: "per shot" } },
-  { key: "Tp", label: "Tp, string tension per half", now: { from: "scalar", name: "Tp_N" }, peak: { from: "point", name: "Tp_peak_N", t: "Tp_peak_t_ms", tag: "peak" } },
-  { key: "Ts", label: "Ts, cable tension per half", now: { from: "scalar", name: "Ts_N" }, peak: { from: "point", name: "Ts_peak_N", t: "Ts_peak_t_ms", tag: "peak" } },
-  { key: "axle", label: "Axle load (cam on pin, left)", now: { from: "force", name: "pin_load_left" }, peak: { from: "point", name: "axle_peak_N", t: "axle_peak_t_ms", tag: "peak" } },
-  { key: "tip", label: "Tip load (on the limbs, left)", now: { from: "force", name: "tip_on_limb_left" }, peak: { from: "point", name: "clamp_peak_N", t: "clamp_peak_t_ms", tag: "peak" } },
+  { key: "Tp", label: "Tp, string tension per half", now: { from: "scalar", name: "Tp_N" }, peak: { from: "point", name: "Tp_peak_N", t: "Tp_peak_t_ms", tag: "peak", ring: "Tp" } },
+  { key: "Ts", label: "Ts, cable tension per half", now: { from: "scalar", name: "Ts_N" }, peak: { from: "point", name: "Ts_peak_N", t: "Ts_peak_t_ms", tag: "peak", ring: "Ts" } },
+  { key: "axle", label: "Axle load (cam on pin, left)", now: { from: "force", name: "pin_load_left" }, peak: { from: "point", name: "axle_peak_N", t: "axle_peak_t_ms", tag: "peak", ring: "pin" } },
+  { key: "tip", label: "Tip load (on the limbs, left)", now: { from: "force", name: "tip_on_limb_left" }, peak: { from: "point", name: "clamp_peak_N", t: "clamp_peak_t_ms", tag: "peak", ring: "clamp" } },
   { key: "strain", label: "Limb strain", now: { from: "scalar", name: "limb_strain_pct" } },
+  { key: "axles", label: "Cam axle to cam axle", now: { from: "axles" } },
 ];
 
 const fmt = (v) => (typeof v === "number" ? (Math.abs(v) >= 100 ? v.toFixed(1) : Math.abs(v) >= 10 ? v.toFixed(2) : v.toFixed(3)) : String(v));
@@ -92,6 +102,14 @@ function pick(spec, sample, payload) {
     const v = payload?.shot?.row?.[spec.name];
     if (typeof v !== "number") return { absent: payload?.shot ? `no ${spec.name} in the shot row` : "no shot in this payload" };
     o = { value: v, unit: spec.unit, provenance: rowProv(payload), basis: "sim", source: "shot_dynamics (shot row, per shot)", from: `shot.row.${spec.name}` };
+  } else if (spec.from === "best") {
+    const b = payload?.shot?.best_estimate;
+    if (!b || typeof b[spec.name] !== "number") return { absent: payload?.shot?.mode === "dry_fire" ? "no bolt in a dry fire" : "no best estimate for this bolt (solved from 154 to 400 gr)" };
+    o = { value: b[spec.name], unit: spec.unit, provenance: b.provenance, basis: "derived", source: `${b.method}. Axle: ${b.axle}. ${b.source}`, from: `shot.best_estimate.${spec.name}`, range: [b[`${spec.name}_low`], b[`${spec.name}_high`]] };
+  } else if (spec.from === "axles") {
+    const l = sample?.poses?.cam_left, r = sample?.poses?.cam_right;
+    if (!l?.origin_B || !r?.origin_B) return { absent: `no cam pose at this sample (${sample?.phase}.${sample?.segment})` };
+    o = { value: Math.hypot(l.origin_B[0] - r.origin_B[0], l.origin_B[1] - r.origin_B[1], l.origin_B[2] - r.origin_B[2]), unit: "mm", provenance: l.provenance, basis: l.basis, source: l.source, from: "sample poses cam_left and cam_right, distance between their origins" };
   }
   const d = spec.display ? DISPLAY[spec.display] : null;
   o.shown = d ? o.value * d.factor : o.value; // display unit conversion only (DISPLAY)
@@ -99,7 +117,27 @@ function pick(spec, sample, payload) {
   o.display = spec.display || null;
   o.text = `${fmt(o.shown)}${o.shownUnit && o.shownUnit !== "-" ? ` ${o.shownUnit}` : ""}`;
   if (o.at) o.atText = `${fmt(o.at.value)} ${o.at.unit}`;
+  if (o.range) o.rangeText = `${fmt(o.range[0])} to ${fmt(o.range[1])}`;
   return o;
+}
+
+// TWIN-HONEST: the peak of a dry fire. The shot's point result ends at the brace crossing; the string then stops short
+// and the loads about double. `ring`: the run's summary (shot_dynamics ringdown), `k` its load. Returns { o, tag }: the
+// true peak copied from first_stop_peaks_N, or the point's value labelled "at the brace crossing" with no ring-down.
+export function dryPeak(o, ring, k) {
+  if (!o || o.absent) return { o, tag: null };
+  const v = ring?.first_stop_peaks_N?.[k];
+  if (typeof v !== "number") return { o, tag: "at the brace crossing" };
+  if (v < o.value) return { o, tag: "peak" };
+  const t = ring.peaks_after_audited_end?.[`${k}_N`]?.t_ms;
+  const out = { ...o, value: v, shown: v, text: `${fmt(v)} N`, from: `shot.ringdown.first_stop_peaks_N.${k}`, source: "shot_dynamics ring-down: the string's first stop after the brace crossing" };
+  delete out.at;
+  delete out.atText;
+  if (typeof t === "number") {
+    out.at = { value: t, unit: "ms", from: `shot.ringdown.peaks_after_audited_end.${k}_N.t_ms` };
+    out.atText = `${fmt(t)} ms`;
+  }
+  return { o: out, tag: "peak" };
 }
 
 export function checksSummary(checks) {
@@ -115,8 +153,10 @@ export function hudData(sample, idx, payload, checks) {
   for (const r of HUD_ROWS) {
     const alt = dry && r.dry ? r.dry : null;
     const now = alt && "now" in alt ? (alt.now ? pick(alt.now, sample, payload) : { absent: alt.nowAbsent }) : pick(r.now, sample, payload);
-    const peak = pick(r.peak, sample, payload);
-    rows[r.key] = { label: alt?.label || r.label, now, peak, peakTag: alt?.peakTag || r.peak?.tag || null };
+    let peak = pick(r.peak, sample, payload);
+    let peakTag = alt?.peakTag || r.peak?.tag || null;
+    if (dry && r.peak?.ring) ({ o: peak, tag: peakTag } = dryPeak(peak, payload.shot.ringdown, r.peak.ring));
+    rows[r.key] = { label: alt?.label || r.label, now, peak, peakTag };
   }
   return { sampleIndex: idx, dry, rows, checks: checksSummary(checks), n_checks: (checks || []).length };
 }
@@ -131,7 +171,7 @@ function cell(o) {
 export function renderHud(el, data) {
   const rows = HUD_ROWS.map((r) => {
     const d = data.rows[r.key];
-    const pk = d.peak && !d.peak.absent && d.peakTag ? `<span class="muted">${esc(d.peakTag)}${d.peak.atText ? ` t ${esc(d.peak.atText)}` : ""}</span>` : "";
+    const pk = d.peak && !d.peak.absent && d.peakTag ? `<span class="muted">${esc(d.peakTag)}${d.peak.atText ? ` t ${esc(d.peak.atText)}` : ""}${d.peak.rangeText ? `, range ${esc(d.peak.rangeText)}` : ""}</span>` : "";
     return `<tr data-hud="${r.key}"><th>${esc(d.label)}</th>${cell(d.now)}${cell(d.peak)}<td class="tag">${pk}</td></tr>`;
   }).join("");
   const c = data.checks;

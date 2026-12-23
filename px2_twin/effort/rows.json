@@ -2602,7 +2602,7 @@
     "limb_tip_right"
    ],
    "cad_products": [
-    "^(Mirror)?(Ext)?LimbClamp$"
+    "^(Mirror)?(Ext)?LimbClamp1?(_Lower)?$"
    ],
    "check": "axle bore end, R0.5, tension, yield",
    "load": "axle_N",
@@ -2633,7 +2633,7 @@
     "limb_tip_right"
    ],
    "cad_products": [
-    "^(Mirror)?(Ext)?LimbClamp$"
+    "^(Mirror)?(Ext)?LimbClamp1?(_Lower)?$"
    ],
    "check": "axle bore end, R0.5, tension, fatigue over 25 000 shots",
    "load": "axle_N",

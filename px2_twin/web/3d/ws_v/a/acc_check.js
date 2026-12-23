@@ -60,7 +60,7 @@ export async function runAccCheck() {
   const original = fe.catalog;
   // the real tags on main: every real mark must carry the note of a field that has "accuracy" in the real catalog
   // DMESH-LITE-PEAK: or the light level's own tag ("light_accuracy"), drawn here because the test browser has no GPU
-  const realTips = new Set((original.fields || []).flatMap((f) => [f.accuracy, f.light_accuracy]).filter(Boolean).map((a) => `${a.level}${a.note ? `: ${a.note}` : ""}`));
+  const realTips = new Set((original.fields || []).flatMap((f) => [f.accuracy, f.light_accuracy, f.judged]).filter(Boolean).map((a) => `${a.level}${a.note ? `: ${a.note}` : ""}`));
   // TWIN-REVIEW-FIX: the shot model's "upper estimate" marks (bolt speed, bolt energy; ws/panels.js shotEstimateNote)
   // are real marks too, outside the FE hosts; every other real mark must carry a real field's note
   const shotMark = (m) => m.dataset.level === "upper estimate" && !m.closest(HOSTS) && m.title.startsWith("upper estimate: the shot model");

@@ -188,6 +188,46 @@ def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dic
     return out
 
 
+def judged_notes() -> dict[str, dict[str, str]]:
+    """TWIN-HONEST: {CAD product: {"level", "note"}}: what a shot-loaded 7075 part's stress picture does not say. Its colours
+    compare with yield; the part is judged on fatigue and at the design case's loads (the effort table's rows). The knob's
+    picture also leaves out its worst spot. Every number is ``effort_timeline.design_case``'s."""
+    from px2_twin.twin.effort_timeline import design_case
+
+    dc = design_case()
+    shot, dry = dc["shot"], dc["dry_fire"]
+    out: dict[str, dict[str, str]] = {}
+    for part, products in JUDGED_PRODUCTS.items():
+        s, d = shot["parts"][part], dry["parts"][part]
+        there = (f"u {s['u']:.2f} in the shot ({shot['label']}, 338 MPa over 25 000 shots), u {d['u']:.2f} in a dry fire "
+                 f"({dry['label'].removeprefix('dry fire, ')}, yield). Simulated; rows {s['row']} and {d['row']} of the Effort colours.")
+        if part == "cable_anchor":
+            a = {"level": "lip left out", "note": "this solve glues the screw head to the knob, so the thin lip beside it, the "
+                 f"knob's worst spot, never bends here. The lip's own numbers: {there}"}
+        else:
+            a = {"level": "judged on yield", "note": "the colours compare this bow's own loads with yield, 460 MPa. Judged at "
+                 f"the design loads, the part's worst spot is at {there}"}
+        out.update({p: a for p in products})
+    return out
+
+
+JUDGED_PRODUCTS = {
+    "cams": ("LeftCam", "MirrorLeftCam"),
+    "tensioner": ("Tensioner",),
+    "limb_tips": ("LimbClamp", "LimbClamp_Lower", "MirrorLimbClamp", "MirrorLimbClamp1_Lower"),
+    "riser": ("RiserLeft", "RiserRight"),
+    "cable_anchor": ("CableKnob",),
+}
+
+
+def judged_note(meta: dict[str, Any], notes: dict[str, dict[str, str]]) -> dict[str, str] | None:
+    """The note of one field: its part's (``judged_notes``), or a limb case named E35 but solved at the design limb E 37."""
+    if "_E35" in str(meta.get("load_case")) and "E37" in str(meta.get("load_applied")):
+        return {"level": "limb E 37", "note": f"the case is named {meta['load_case']}, but it was solved at the design limb, "
+                "E 37 GPa, and is judged at that limb's stress for 0.77 % strain."}
+    return notes.get(str(meta["part"]).split("#")[0])
+
+
 def discover_fe_fields(
     mesh_set: str | None = None,
     build: str | None = None,
@@ -200,6 +240,7 @@ def discover_fe_fields(
     fields: list[dict[str, Any]] = []
     by_part: dict[str, list[dict[str, Any]]] = {}
     accuracy = registry_accuracy(base)
+    judged = judged_notes()
 
     if base.is_dir():
         for part_dir in sorted(base.iterdir()):
@@ -278,6 +319,9 @@ def discover_fe_fields(
                 acc = meta.get("accuracy") or (None if variant else accuracy.get((meta["part"], meta.get("load_case", stem))))
                 if acc:  # VIEW-BLACK: only a field that carries it gets the key (others unchanged)
                     summary["accuracy"] = acc
+                jn = judged_note(meta, judged)
+                if jn:  # TWIN-HONEST: shown by the same quiet mark where the field has no accuracy tag
+                    summary["judged"] = jn
                 dfac = display_factor(meta)
                 if dfac:  # TWIN-GAB4: display-only allowable (limbs 0.78 %); allowable_MPa still the judged one
                     summary["u_display_factor"], summary["display_note"] = round(dfac[0], 6), dfac[1]

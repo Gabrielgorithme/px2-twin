@@ -3164,6 +3164,11 @@ async function selftestShot() {
       if (spec.from === "scalar") return typeof smp.scalars[spec.name]?.value === "number" ? smp.scalars[spec.name].value : null;
       if (spec.from === "force") return smp.forces.find((f) => f.id === spec.name)?.value_N ?? null;
       if (spec.from === "point") return pr[spec.name]?.value ?? null;
+      if (spec.from === "best") return A.shot.best_estimate?.[spec.name] ?? null;
+      if (spec.from === "axles") {
+        const l = smp.poses.cam_left?.origin_B, r = smp.poses.cam_right?.origin_B;
+        return l && r ? Math.hypot(l[0] - r[0], l[1] - r[1], l[2] - r[2]) : null;
+      }
       return A.shot.row[spec.name] ?? null;
     };
     res.readouts = [];

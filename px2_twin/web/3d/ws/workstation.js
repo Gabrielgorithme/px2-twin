@@ -470,7 +470,7 @@ function renderHead() {
    <div class="hl"><span class="k">simulations</span><span class="v">${nSims}</span><span class="u">coupled</span></div>
    <div class="hl" title="${ms.tip}"><span class="k">measured</span><span class="v">${ms.n}</span><span class="u">${ms.n ? ms.names.join(", ") : "nothing measured yet"}</span></div>`;
   // TWIN-REVIEW-FIX: the bolt speed is the shot model's upper estimate: the quiet "≈", its note on click (not in dry fire)
-  markShotEstimate(el.children[1]?.querySelector(".u"), W.P.shot?.mode === "dry_fire" ? null : row, ch);
+  markShotEstimate(el.children[1]?.querySelector(".u"), W.P.shot?.mode === "dry_fire" ? null : row, ch, W.P.shot?.best_estimate);
 }
 
 function renderStatic() {

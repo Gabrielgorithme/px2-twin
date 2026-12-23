@@ -21,6 +21,7 @@
 //   the ring-down to the rest state; dry fire the same, DRYFIRE-RING: its run goes on past brace to the settle test).
 
 import { shotTables, replay, bowAt } from "./replay.js";
+import { dryPeak } from "../hud.js";
 import { drawnGeo, blendGeo, setShotSample, BASIS } from "./shot_live.js";
 
 export const SETTLE_WALL_S = 0.8; // wall time of the display blend to rest at the end of a run
@@ -99,6 +100,19 @@ export function shotHudData(P, r, b, t) {
     }
     return o;
   };
+  // TWIN-HONEST: as hud.js: a dry fire's peaks are the run's first stop, the bolt's best estimate stands beside the upper one
+  const top = (name, at, k) => {
+    const o = per(name, "N", at);
+    if (!P.dry) return { peak: o, peakTag: "peak" };
+    const d = dryPeak(o, P.pack.headline.ring_summary, k);
+    return { peak: d.o, peakTag: d.tag };
+  };
+  const best = (name, unit) => {
+    const e = P.pack.headline.best_estimate;
+    if (!e || typeof e[name] !== "number") return { absent: P.dry ? "no bolt in a dry fire" : "no best estimate for this bolt (solved from 154 to 400 gr)" };
+    const o = now(e[name], unit, `headline best_estimate.${name}`);
+    return { ...o, provenance: e.provenance, basis: "derived", source: `${e.method}. Axle: ${e.axle}. ${e.source}`, range: [e[`${name}_low`], e[`${name}_high`]], rangeText: `${fmt(e[`${name}_low`])} to ${fmt(e[`${name}_high`])}` };
+  };
   const absent = { absent: "not a quantity of the shot (Play: the string is off the nut)" };
   const rows = {
     draw_force: { label: "Draw force (string on hooks)", now: absent, peak: null, peakTag: null },
@@ -109,13 +123,16 @@ export function shotHudData(P, r, b, t) {
     bolt_speed: P.dry
       ? { label: "Nock speed (dry fire, no bolt)", now: now(r.v_nock_mps, "m/s", "v_nock_mps"), peak: per("v_bolt_mps", "m/s", "t_exit_ms"), peakTag: "at the brace crossing" }
       : { label: "Bolt speed", now: now(r.v_bolt_mps, "m/s", "v_bolt_mps"), peak: per("v_bolt_mps", "m/s", "t_exit_ms"), peakTag: "at exit" },
+    best_speed: { label: "Bolt speed, best estimate", now: null, peak: best("v_bolt_mps", "m/s"), peakTag: "at exit" },
     kinetic_energy: { label: "Bolt kinetic energy", now: null, peak: per("KE_bolt_J", "J"), peakTag: "at exit" },
+    best_energy: { label: "Bolt energy, best estimate", now: null, peak: best("KE_bolt_J", "J"), peakTag: "at exit" },
     efficiency: { label: "Efficiency", now: null, peak: per("efficiency", "-", null, row.efficiency * 100, "%"), peakTag: "per shot" },
-    Tp: { label: "Tp, string tension per half", now: now(r.Tp_N, "N", "Tp_N"), peak: per("Tp_peak_N", "N", "Tp_peak_t_ms"), peakTag: "peak" },
-    Ts: { label: "Ts, cable tension per half", now: now(r.Ts_N, "N", "Ts_N"), peak: per("Ts_peak_N", "N", "Ts_peak_t_ms"), peakTag: "peak" },
-    axle: { label: "Axle load (cam on pin, left)", now: now(r.pin_N, "N", "pin_N"), peak: per("axle_peak_N", "N", "axle_peak_t_ms"), peakTag: "peak" },
-    tip: { label: "Tip load (on the limbs, left)", now: now(r.clamp_N, "N", "clamp_N"), peak: per("clamp_peak_N", "N", "clamp_peak_t_ms"), peakTag: "peak" },
+    Tp: { label: "Tp, string tension per half", now: now(r.Tp_N, "N", "Tp_N"), ...top("Tp_peak_N", "Tp_peak_t_ms", "Tp") },
+    Ts: { label: "Ts, cable tension per half", now: now(r.Ts_N, "N", "Ts_N"), ...top("Ts_peak_N", "Ts_peak_t_ms", "Ts") },
+    axle: { label: "Axle load (cam on pin, left)", now: now(r.pin_N, "N", "pin_N"), ...top("axle_peak_N", "axle_peak_t_ms", "pin") },
+    tip: { label: "Tip load (on the limbs, left)", now: now(r.clamp_N, "N", "clamp_N"), ...top("clamp_peak_N", "clamp_peak_t_ms", "clamp") },
     strain: { label: "Limb strain", now: now(b.limb_strain_pct, "%", b.past_brace_held ? "limb_strain_pct (brace value, held past brace)" : "limb_strain_pct"), peak: null, peakTag: null },
+    axles: { label: "Cam axle to cam axle", now: now(2 * Math.abs(b.axle_y_B), "mm", "2 x |axle_y_B| (the right side is the mirror)"), peak: null, peakTag: null },
   };
   return { dry: P.dry, rows, play: true, t_s: t };
 }
