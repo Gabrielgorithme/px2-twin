@@ -25,6 +25,7 @@ V3D = REPO / "px2_twin" / "web" / "3d"
 WEB = REPO / "px2_twin" / "web"
 sys.path.insert(0, str(V3D))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from headless_dump import dump_dom, warm_run  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from test_shot import BROWSER  # noqa: E402  (same browsers as TWIN-9)
@@ -105,10 +106,10 @@ def server(request):
 
 def page_selftest(base: str, tmp_path: Path, query: str, size: tuple[int, int], budget_ms: int = 180000) -> dict:
     out = dump_dom(
-        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+        [BROWSER, "--headless=new", *gpu_flags(),
          "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
          f"--user-data-dir={tmp_path / 'prof'}", f"--window-size={size[0]},{size[1]}", f"--virtual-time-budget={budget_ms}",
-         "--dump-dom", f"{base}/web/3d/index.html?{query}"],
+         "--dump-dom", f"{base}/web/3d/index.html?{query}&shadows=0"],  # shadows=0: as SwiftShader, which draws none by itself
         tmp_path / "prof", timeout=600,
     )
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)

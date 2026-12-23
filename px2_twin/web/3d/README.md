@@ -85,7 +85,7 @@ cursor, using the part map of the mesh set (`twin/partmap_<mesh>.json`, built by
 | What | How |
 |---|---|
 | rigid parts (lever, midarm, carriage, nut, sear, trigger, both cams, both limb-tip groups) | nodes move by `T = pose(u) ∘ cad_pose⁻¹`, the conventions of `cycle.place_rigid`; `partMatrix(id)` returns T |
-| limbs (4) | per vertex, once on load: station and signed offset on the CAD limb's own centreline (mid-height section, midpoints across the 5.0 mm thickness). Per frame: station ≤ the contract's first limb point (the clamp exit) = root, static; between it and the start of the CAD's straight 50 mm tip = re-placed on the contract's limb shape at the same arc length (CAD free length 181.99 mm, contract 182.00 mm) with the same offset; beyond = rides the limb-tip pose. Normals recomputed |
+| limbs (4) | per vertex, once on load: station and signed offset on the CAD limb's own centreline (mid-height section, midpoints across the 5.0 mm thickness). Per frame: station ≤ the contract's first limb point (the clamp exit) = root, static (bent with the simulated root on a crown + TPU build, `rootBend`); between it and the start of the CAD's straight 50 mm tip = re-placed on the contract's limb shape at the same arc length (CAD free length 181.99 mm, contract 182.00 mm) with the same offset; beyond = rides the limb-tip pose. Normals recomputed |
 | primary string halves, secondary cables (4) | CAD bodies hidden (tree mark `tube`); tubes of the CAD cord diameter (2.996 / 2.994 mm) along the contract shapes |
 | `animated: false` in the map | stays at its CAD pose; tree mark `not animated` with the reason |
 | everything else | static |

@@ -24,6 +24,7 @@ sys.path.insert(0, str(REPO))
 V3D = REPO / "px2_twin" / "web" / "3d"
 sys.path.insert(0, str(V3D))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from headless_dump import dump_dom, wait_build  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from test_shot import BROWSER  # noqa: E402  (same browsers as TWIN-9)
@@ -34,10 +35,10 @@ def run_effort_selftest(tmp_path: Path, base: str, build: str) -> dict:
     ``base`` (the folder's one server, conftest.py ``twin_server``), headless dump."""
     wait_build(base, build)
     out = dump_dom(
-        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+        [BROWSER, "--headless=new", *gpu_flags(),
          "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
          f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=180000",
-         "--dump-dom", f"{base}/web/3d/index.html?build={build}&selftest=effort"],
+         "--dump-dom", f"{base}/web/3d/index.html?build={build}&selftest=effort&shadows=0"],  # shadows=0: as SwiftShader, which draws none by itself
         tmp_path / "prof", timeout=500,
     )
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)
@@ -124,8 +125,9 @@ def _check(res: dict) -> None:
 def test_effort_selftest_p2_pick_strbal(tmp_path, twin_server):
     res = run_effort_selftest(tmp_path, twin_server, "p2_pick_strbal")
     _check(res)
-    # acceptance: at the 154 gr stop peak the cam shows AS-SIZE's post-root utilisation, 0.75
-    assert res["stop154"]["r025_text"] == "0.75"
+    # acceptance: at the 154 gr stop peak the cam shows AS-SIZE's post-root utilisation: 378 MPa / 460 since ALLOWABLE-7075
+    # (0.75 was on 503), as test_as_size_post_root_at_the_154_gr_stop_peak
+    assert res["stop154"]["r025_text"] == "0.82"
     assert res["dry1200"]["peak"]["u"] > 1
 
 
