@@ -253,6 +253,23 @@ def py_callable(spec: str):
         raise FEError(f"bad geometry: cannot import '{spec}' ({type(e).__name__}: {e})") from None
 
 
+def _arg_files(args) -> list[Path]:
+    """The files a "py" geometry's args name (absolute, or relative to the repository). Their content is part of the key:
+    on 12-23 a changed export under an old name brought back the old shape's result (CAM-DRYPROOF-CAD)."""
+    if isinstance(args, dict):
+        return [p for k in sorted(args) for p in _arg_files(args[k])]
+    if isinstance(args, (list, tuple)):
+        return [p for v in args for p in _arg_files(v)]
+    if isinstance(args, (str, Path)) and 0 < len(str(args)) < 260 and Path(str(args)).suffix:
+        p = Path(str(args))
+        p = p if p.is_absolute() else Path(__file__).resolve().parents[2] / p
+        try:
+            return [p] if p.is_file() else []
+        except OSError:
+            return []
+    return []
+
+
 def geometry_fingerprint(g: dict) -> str:
     """What the geometry depends on besides the dict itself: the content of the files behind it."""
     if "step" in g:
@@ -262,9 +279,12 @@ def geometry_fingerprint(g: dict) -> str:
         return _file_hash(p)
     if "py" in g:
         f = py_callable(g["py"])
+        files = _arg_files(g.get("args"))
         if "cache_tag" in g:
-            return hashlib.sha256(json.dumps([str(g["cache_tag"]), g.get("args")], sort_keys=True).encode()).hexdigest()
-        return _file_hash(Path(importlib.import_module(f.__module__).__file__))
+            own = hashlib.sha256(json.dumps([str(g["cache_tag"]), g.get("args")], sort_keys=True).encode()).hexdigest()
+        else:
+            own = _file_hash(Path(importlib.import_module(f.__module__).__file__))
+        return "|".join([own] + [_file_hash(p) for p in files])
     if "part" in g:
         from .twin import _sha, mesh_set_info
         minus = list(g.get("minus", [])) + [p for a in g.get("also", []) for p in a.get("minus", [])]
