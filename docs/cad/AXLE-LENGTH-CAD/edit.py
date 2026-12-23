@@ -1,5 +1,5 @@
 """AXLE-LENGTH-CAD: cam axle 25 -> 26.1 long (mid-plane extrusion, so it stays centred on the cam), end rounds R0.5 -> R1.
-Mirror6X25 is derived from 6X25: rebuilt and saved after it. NOT APPLIED: see docs/handoffs/AXLE-LENGTH-CAD.md."""
+Mirror6X25 is derived from 6X25: rebuilt and saved after it. Result: CHANGE_LOG.md."""
 EDITS = ["Bearings/6X25.SLDPRT", "Bearings/Mirror6X25.SLDPRT"]
 WANT = {"D1@Boss-Extrude1": (25.0, 26.1), "D1@Fillet1": (0.5, 1.0)}
 V_OLD = 704.911
