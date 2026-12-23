@@ -1730,6 +1730,47 @@
    "audit": "full"
   },
   {
+   "id": "HANDLE-CONCEPT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 6,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, the mechanics: parts, thicknesses, how it snaps shut and stays snug",
+   "spec": "run2/specs/HANDLE-CONCEPT.md",
+   "acceptance": [
+    "Every job of the parts it replaces is kept; each structural part has its load, needed and chosen thickness and margin; latch and stops in both positions without play, compared and one recommended; one picture for him."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, the design: two directions in the bow's own look, for Gabriel to validate",
+   "spec": "run2/specs/HANDLE-DESIGN.md",
+   "acceptance": [
+    "Two directions as real 3D shapes in the bow's look, checked against the concept's thicknesses and the arm's sweep; stills, a motion and the question for him; no CAD."
+   ],
+   "est_h": 5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CAD-SKETCH-SWEEP",
    "tier": 2,
    "mode": "auto",
