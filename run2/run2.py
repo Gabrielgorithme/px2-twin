@@ -3851,19 +3851,20 @@ def clear_main_red(st: dict, files: list[str], sha: str) -> None:
     write_main_red(st)
 
 
-def bg_red_recheck(settings: dict, st: dict, sha: str, due: list[str]) -> str:
+def bg_red_recheck(settings: dict, st: dict, sha: str, due: list[str], abort: threading.Event | None = None) -> str:
     """Main moved since these red files were judged: they alone run on it (FULL_WT, TEST_LOCK held) before the cycle
     goes on. A file that passes is off the red list; one that fails (or a run that ends otherwise) stays red, judged
-    at `sha`, and is not run again until main moves again."""
+    at `sha`, and is not run again until main moves again. `abort` (a merge or a test run waits): the re-check stops and
+    judges nothing, so the files stay due (12-23: a slow red file held every merge up for 28 min)."""
     here = [f for f in due if os.path.isfile(os.path.join(FULL_WT, *f.split("/")))]
     cyc = st.get("full_bg") or {}
     BG_FULL.update(sha=sha[:10], files=len(here), left=len(cyc.get("todo") or []), of=cyc.get("n", 0), since=now_iso(),
                    recheck=True)
     failed: list[str] = []
     res, _, _ = ("pass", 0.0, "") if not here else run_tests(
-        settings, FULL_WT, None, settings["suite_timeout_s"], failed, only_files=here, lock_held=True)
+        settings, FULL_WT, None, settings["suite_timeout_s"], failed, only_files=here, lock_held=True, abort=abort)
     if res == "stopped":
-        return "stopped"
+        return "busy" if abort is not None and abort.is_set() and not os.path.exists(STOP_NOW) else "stopped"
     still = [] if res == "pass" else [f for f in (failed or here) if f in here] if res == "fail" else here
     if still:
         with STATE_LOCK:
@@ -4423,7 +4424,7 @@ def bg_full_step(settings: dict, st: dict) -> str:
         at = st.get("main_red_at") or {}
         due = [f for f in (st.get("main_red") or []) if at.get(f) != sha]
         if cyc.get("todo") and due:     # main moved since they were judged: the red files first (a new cycle starts with them)
-            return bg_red_recheck(settings, st, sha, due)
+            return bg_red_recheck(settings, st, sha, due, abort)
         if settle:
             r = settle_step(settings, st, settle, sha, abort, low)
             return "busy" if r == "yield" else r

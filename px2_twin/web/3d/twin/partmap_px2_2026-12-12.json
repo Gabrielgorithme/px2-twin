@@ -696,7 +696,7 @@
     ],
     "angle_deg": 0.0
    },
-   "method": "TWIN-COCK (tools/twin_cushions.py): origin = the carriage's rear pin placed with the carriage cad_pose; angle = long axis of the oblong's mesh vertices in XZ (mean over the nodes), the end nearest the slot's forward tangent",
+   "method": "TWIN-COCK (tools/twin_cushions.py): origin = the carriage's rear pin placed with the carriage cad_pose; angle = the oblong's two flat flanks in XZ (slot_axis, mean over the nodes), the end nearest the slot's forward tangent",
    "reference_points": [
     {
      "point": "2x2 Oblong Slider_RearPin_D5#1 long axis",
@@ -750,6 +750,7 @@
    "residual_mm": 0.0,
    "reason": null,
    "ride_with": "carriage",
+   "display_rule": "the slider sits on its carriage pin and lies along its slot there (the slot's tangent, from the carriage pose and the stow path); its turning on the pin is not simulated",
    "slot_tangent_at_cad_pose_deg": 0.0,
    "slot_tangent_source": "straight rear slot, +X"
   },
@@ -775,7 +776,7 @@
     ],
     "angle_deg": -104.0
    },
-   "method": "TWIN-COCK (tools/twin_cushions.py): origin = the carriage's front pin placed with the carriage cad_pose; angle = long axis of the oblong's mesh vertices in XZ (mean over the nodes), the end nearest the slot's forward tangent",
+   "method": "TWIN-COCK (tools/twin_cushions.py): origin = the carriage's front pin placed with the carriage cad_pose; angle = the oblong's two flat flanks in XZ (slot_axis, mean over the nodes), the end nearest the slot's forward tangent",
    "reference_points": [
     {
      "point": "2x1 Oblong Slider#1 long axis",
@@ -829,6 +830,7 @@
    "residual_mm": 0.0,
    "reason": null,
    "ride_with": "carriage",
+   "display_rule": "the slider sits on its carriage pin and lies along its slot there (the slot's tangent, from the carriage pose and the stow path); its turning on the pin is not simulated",
    "slot_tangent_at_cad_pose_deg": -104.0001,
    "slot_tangent_source": "clockwise tangent of the stow arc about (-15.2097, 0.0) R 17.0"
   },
@@ -850,16 +852,16 @@
      -1.0,
      0.0
     ],
-    "angle_deg": -95.9895
+    "angle_deg": -90.0
    },
-   "method": "TWIN-COCK (tools/twin_cushions.py): origin = the carriage's closer pin placed with the carriage cad_pose; angle = long axis of the oblong's mesh vertices in XZ (mean over the nodes), the end nearest the slot's forward tangent",
+   "method": "TWIN-COCK (tools/twin_cushions.py): origin = the carriage's closer pin placed with the carriage cad_pose; angle = the oblong's two flat flanks in XZ (slot_axis, mean over the nodes), the end nearest the slot's forward tangent",
    "reference_points": [
     {
      "point": "2x1 Oblong Slider Trimmed#1 long axis",
      "feature": "2x1 Oblong Slider Trimmed#1",
-     "angle_deg": -95.9895,
+     "angle_deg": -90.0,
      "slot_tangent_deg": -60.074,
-     "off_tangent_deg": -35.9155,
+     "off_tangent_deg": -29.926,
      "centroid_B": [
       -7.019,
       4.8499,
@@ -869,9 +871,9 @@
     {
      "point": "Mirror2x1 Oblong Slider Trimmed#1 long axis",
      "feature": "Mirror2x1 Oblong Slider Trimmed#1",
-     "angle_deg": -95.9895,
+     "angle_deg": -90.0,
      "slot_tangent_deg": -60.074,
-     "off_tangent_deg": -35.9155,
+     "off_tangent_deg": -29.926,
      "centroid_B": [
       -7.019,
       -4.8499,
@@ -882,6 +884,7 @@
    "residual_mm": 0.0,
    "reason": null,
    "ride_with": "carriage",
+   "display_rule": "the slider sits on its carriage pin and lies along its slot there (the slot's tangent, from the carriage pose and the stow path); its turning on the pin is not simulated",
    "slot_tangent_at_cad_pose_deg": -60.074,
    "slot_tangent_source": "the closer rod's path at the CAD pose (stow arc construction), forward"
   }

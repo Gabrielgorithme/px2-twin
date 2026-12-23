@@ -42,7 +42,10 @@ Read first: `docs/cad/CAD_SYNC.md` (guard, pending refusals, the stale command),
    folder has the script). Update the row with the SHA-256 and mtime of the CAD files at your read (the record's
    `cad_files.files`), the read time and `CAD-RESYNC-<ID>`. Re-run the readers the row lists when the numbers move.
    A mesh set is rebuilt by `cad_sync cosmetic` only after a guard PASS: if that waits on the coordinator's accept,
-   say so and keep its row as it is.
+   say so and keep its row as it is. The new set's run must print "plastic sliders along their slots: yes", and
+   `tests/test_twin_cushions.py` must pass with the set in `meshes/index.json`. Then write the set's rule for the
+   bolt-hold arm, the trigger plunger and the springs (`python px2_twin/web/3d/checks/small_movers.py --mesh <id>`;
+   `px2_twin/web/3d/test_small_movers.py`).
 6. **End**: `& $PY -m px2_twin.cad_stale --parts <parts> --json` again. Ready only when `"stale"` is `[]` for those
    parts and every open refusal left on them carries its accept commands in the handoff. Otherwise end
    `needs_human` with what is left: each row or part, why it cannot be done here (for example: the mesh set waits on
@@ -53,4 +56,5 @@ Read first: `docs/cad/CAD_SYNC.md` (guard, pending refusals, the stale command),
   outputs, shortened); the before/after numbers; the accept commands; the CAD inventory diff (empty); `## Decisions`.
 - Commit `data/cad_sync/` (records, pending, derived.json) and the re-extracted files. No CAD snapshot is needed
   unless a re-extraction is one.
-- Targeted tests: `tests/test_line_endings.py tests/test_cad_stale.py tests/test_cad_sync.py tests/test_cad_resync.py`.
+- Targeted tests: `tests/test_line_endings.py tests/test_cad_stale.py tests/test_cad_sync.py tests/test_cad_resync.py`,
+  plus `tests/test_twin_cushions.py` when a mesh set was made.

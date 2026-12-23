@@ -585,6 +585,8 @@ export class Animator {
     this.gaps = []; // { id, kind, i0, i1, u0, u1 }: samples where the contract gives no pose / shape
     this.state = { idx: null, held: [], notSim: [], cadPose: [] };
     this.rules = {}; // TWIN-UI4-C: parts turned by a stated display rule (not a sim): id -> { nodes, pivot, table, M, deg }
+    this.movers = {}; // SMALL-MOVERS: the small parts on their contact rule: id -> { ...rule, nodes, M, value }
+    this.boltX = null; // SMALL-MOVERS: () => x of the drawn bolt's rear face (mm), or null with no bolt drawn (viewer.js)
     this.tubeRadial = 16;
     this.look = "realistic";
     this.wrapGeo = null; // TWIN-GAB4: mechanism_geometry cam tracks (cam frame) + knob_eye (CAD-STR); null = no wrap drawn
@@ -597,7 +599,7 @@ export class Animator {
       const nodes = p.nodes.map((n) => byNode[n]).filter(Boolean);
       const plane = Math.abs(p.cad_pose?.axis_B?.[2] ?? 0) > 0.5 ? "XY" : "XZ";
       // TWIN-COCK: ride_with (the iglidur cushions): with no pose of its own in the answer, the part moves with that part
-      this.rigid[id] = { id, plane, cad: p.cad_pose, nodes, animated: p.animated === true, reason: p.reason || null, M: new THREE.Matrix4(), basis: "cad", held: false, rideWith: p.ride_with || null };
+      this.rigid[id] = { id, plane, cad: p.cad_pose, nodes, animated: p.animated === true, reason: p.reason || null, M: new THREE.Matrix4(), basis: "cad", held: false, rideWith: p.ride_with || null, displayRule: p.display_rule || null };
       for (const q of nodes) q.mesh.matrixAutoUpdate = false;
     }
     this.missingNodes = Object.values(map.parts).flatMap((p) => p.nodes).filter((n) => !byNode[n]);
@@ -673,7 +675,7 @@ export class Animator {
 
   // TOY-PERF: Play's fast path remembers what it placed; anything else that places a part makes it place it again
   forgetPlaced() {
-    for (const r of [...Object.values(this.rigid), ...Object.values(this.rules)]) r._pm = null;
+    for (const r of [...Object.values(this.rigid), ...Object.values(this.rules), ...Object.values(this.movers)]) r._pm = null;
     this._liveShapes = undefined;
   }
 
@@ -681,6 +683,7 @@ export class Animator {
   poseSigs() {
     const o = {};
     for (const r of [...Object.values(this.rigid), ...Object.values(this.rules)]) o[r.id ?? r.key] = Array.from(r.M.elements).join(",");
+    for (const d of Object.values(this.movers)) o[d.id] = `${Array.from(d.M.elements).join(",")}|${d.sig ?? ""}`;
     return o;
   }
 
@@ -1231,6 +1234,7 @@ export class Animator {
       this.applyRigid(r);
     }
     for (const d of Object.values(this.rules)) this.applyRule(d);
+    this.applyMovers();
     const skipShapes = !!opts && opts.shapes !== undefined && opts.shapes === this._liveShapes && this._shapeState;
     this._liveShapes = opts ? opts.shapes : undefined;
     if (skipShapes) {
@@ -1606,6 +1610,7 @@ export class Animator {
       this.applyRigid(r);
     }
     for (const d of Object.values(this.rules)) this.applyRule(d);
+    this.applyMovers();
     for (const lb of Object.values(this.limbs)) this.restoreLimb(lb);
     for (const tb of Object.values(this.tubes)) tb.mesh.visible = tb.line.visible = false;
     for (const w of Object.values(this.wraps)) w.mesh.visible = false;
@@ -1670,9 +1675,93 @@ export class Animator {
     this.applyRigid(d);
   }
 
+  // ---------------------------------------------------------------- SMALL-MOVERS: parts that rest on a moving part
+  // file: twin/movers_rule_<mesh>.json (checks/small_movers.py): the bolt-hold arm, the trigger plunger and the springs,
+  // each placed so that it touches what it rests on and never enters it. Not a simulation: marked "display rule". The
+  // drivers are read from the parts as drawn in this frame, so the timeline and Play share this one rule.
+  addMovers(file) {
+    this.movers = {};
+    for (const rule of file.rules) {
+      const nodes = rule.nodes.map((n) => this.byNode[n]).filter(Boolean);
+      if (nodes.length !== rule.nodes.length) continue;
+      for (const q of nodes) q.mesh.matrixAutoUpdate = false;
+      // the rule places these nodes, not the body the part map lists them with
+      for (const r of Object.values(this.rigid)) r.nodes = r.nodes.filter((q) => !nodes.includes(q));
+      const d = { ...rule, id: rule.part, nodes, M: new THREE.Matrix4(), value: 0 };
+      if (rule.kind === "twist") {
+        const g = nodes[0].mesh.geometry;
+        d.P0 = Float32Array.from(g.attributes.position.array);
+        d.N0 = g.attributes.normal ? Float32Array.from(g.attributes.normal.array) : null;
+      }
+      this.movers[d.id] = d;
+    }
+    return Object.keys(this.movers).length > 0;
+  }
+
+  // What the rules read, from the drawn matrices: a turn is about axis -Y from the CAD pose (deg).
+  moverDriver(name) {
+    if (name === "bolt_x") return this.boltX ? this.boltX() : null;
+    if (name === "carriage_x") {
+      const r = this.rigid.carriage;
+      return r ? new THREE.Vector3(...r.cad.origin_B).applyMatrix4(r.M).x : null;
+    }
+    const e = this.rigid[name === "sear_turn" ? "sear" : "trigger"]?.M.elements;
+    return e ? THREE.MathUtils.radToDeg(Math.atan2(e[2], e[0])) : null;
+  }
+
+  applyMovers() {
+    for (const d of Object.values(this.movers)) {
+      const from = d.follows ? this.movers[d.follows]?.value ?? 0 : 0;
+      if (d.tables) {
+        d.drivers = d.tables.map((t) => this.moverDriver(t.driver));
+        d.value = Math.max(...d.tables.map((t, k) => (d.drivers[k] === null ? -Infinity : this.ruleAngle(t, d.drivers[k]))));
+        if (!Number.isFinite(d.value)) d.value = 0;
+      }
+      if (d.kind === "turn") d.M.copy(deltaMatrix({ ...d.pivot, angle_deg: d.value }, { ...d.pivot, angle_deg: 0 }));
+      else if (d.kind === "slide") {
+        const [x, y, z] = d.axis.dir_B;
+        d.M.makeTranslation(x * d.value, y * d.value, z * d.value).premultiply(this.rigid[d.rides].M);
+      } else if (d.kind === "stretch") {
+        // I + (k - 1) dir dir^T about the channel floor, then with the part it rides in
+        d.value = d.length_mm + from;
+        const k = d.value / d.drawn_length_mm - 1, a = d.axis.dir_B, o = d.axis.origin_B;
+        const c = a[0] * o[0] + a[1] * o[1] + a[2] * o[2];
+        const m = (i, j) => (i === j ? 1 : 0) + k * a[i] * a[j];
+        d.M.set(m(0, 0), m(0, 1), m(0, 2), -k * a[0] * c, m(1, 0), m(1, 1), m(1, 2), -k * a[1] * c, m(2, 0), m(2, 1), m(2, 2), -k * a[2] * c, 0, 0, 0, 1)
+          .premultiply(this.rigid[d.rides].M);
+      } else if (d.kind === "twist") {
+        d.value = d.ends.map((e) => (e.follows ? this.movers[e.follows]?.value ?? 0 : e.driver ? this.ruleAngle({ x: e.x, y: e.y_deg }, this.moverDriver(e.driver) ?? 0) : e.deg));
+        this.twist(d);
+      }
+      this.applyRigid(d);
+    }
+  }
+
+  // A torsion spring: the leg at each end (up to its y) turned as a whole about the coil axis, the coil between shared
+  // out along y. The outline indexes the same position buffer, so it follows.
+  twist(d) {
+    const sig = d.value.join(",");
+    if (sig === d.sig) return;
+    d.sig = sig;
+    if (this._placed) this._placed.push(d.id);
+    const g = d.nodes[0].mesh.geometry, P = g.attributes.position, N = d.N0 ? g.attributes.normal : null;
+    const [a, b] = d.ends, [va, vb] = d.value, [ox, , oz] = d.pivot.origin_B;
+    for (let i = 0; i < P.count; i++) {
+      const x = d.P0[3 * i] - ox, y = d.P0[3 * i + 1], z = d.P0[3 * i + 2] - oz;
+      const w = Math.min(1, Math.max(0, (y - a.y) / (b.y - a.y)));
+      const t = THREE.MathUtils.degToRad(va + (vb - va) * w), c = Math.cos(t), s = Math.sin(t);
+      P.setXYZ(i, ox + c * x - s * z, y, oz + s * x + c * z);
+      if (N) N.setXYZ(i, c * d.N0[3 * i] - s * d.N0[3 * i + 2], d.N0[3 * i + 1], s * d.N0[3 * i] + c * d.N0[3 * i + 2]);
+    }
+    P.needsUpdate = true;
+    if (N) N.needsUpdate = true;
+    g.computeBoundingSphere();
+    g.computeBoundingBox();
+  }
+
   // Matrix applied to a rigid part's nodes (row-major, 16 numbers), null for parts that bend.
   partMatrix(id) {
-    const r = this.rigid[id] || this.rules[id];
+    const r = this.rigid[id] || this.rules[id] || this.movers[id];
     if (!r) return null;
     return new THREE.Matrix4().copy(r.M).transpose().elements.slice();
   }
@@ -1683,10 +1772,11 @@ export class Animator {
     const out = {};
     for (const r of Object.values(this.rigid)) {
       for (const p of r.nodes) {
-        out[p.node] = r.animated ? { kind: "rigid", part: r.id } : r.display ? { kind: "display", part: r.id, reason: r.display.note } : { kind: "static_na", part: r.id, reason: r.reason };
+        out[p.node] = r.animated && r.displayRule ? { kind: "rule", part: r.id, reason: r.displayRule } : r.animated ? { kind: "rigid", part: r.id } : r.display ? { kind: "display", part: r.id, reason: r.display.note } : { kind: "static_na", part: r.id, reason: r.reason };
       }
     }
     for (const d of Object.values(this.rules)) for (const p of d.nodes) out[p.node] = { kind: "rule", part: d.id, reason: d.rule.rule };
+    for (const d of Object.values(this.movers)) for (const p of d.nodes) out[p.node] = { kind: "rule", part: d.id, reason: d.rule };
     for (const lb of Object.values(this.limbs)) out[lb.node] = { kind: "bends", part: lb.sid };
     for (const tb of Object.values(this.tubes)) {
       const o = out[tb.node] || { kind: "tube", part: [] };

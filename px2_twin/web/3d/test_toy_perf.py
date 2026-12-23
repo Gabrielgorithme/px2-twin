@@ -2,9 +2,10 @@
 with counters, never milliseconds (the test machine renders in software, SwiftShader).
 
 Per Play frame of a scripted session (pull, hold, release, snap-back; toy/perf_play.js), after one warm-up period:
-- GPU uploads: only the limb and string vertex buffers (every buffer whose contents changed in the frame belongs to a
-  limb mesh or a string / cable tube, wrap, end or cord), no texture upload, and no more buffer uploads than such
-  buffers changed; 0 shader compiles; 0 new geometries, textures or materials;
+- GPU uploads: only the limb, string and twisted-spring vertex buffers (every buffer whose contents changed in the frame
+  belongs to a limb mesh, a string / cable tube, wrap, end or cord, or is the position or normal of a small spring the
+  movers rule twists, SMALL-MOVERS, drawn by that spring and its outline alone), no texture upload, and no more
+  buffer uploads than such buffers changed; 0 shader compiles; 0 new geometries, textures or materials;
 - DOM: 0 mutations of the read-out elements (strip, gauge, read-out panel, tree) outside the 10 Hz read-out tick;
 - parts that did not move are not re-placed (the Animator's own list of what it placed this frame);
 - draw calls in Play at the phone size (390 x 844), counted and reported (target 150; the handoff says what stands
@@ -86,13 +87,28 @@ JS_COUNT = r"""(async () => {
     }
     return g;
   };
+  // SMALL-MOVERS: the springs that twist by their vertices (movers of kind 'twist'). Their outline draws the same position
+  // buffer, so these go by buffer, not by geometry: position and normal -> the only objects that may draw them
+  const springBufs = () => {
+    const m = new Map();
+    for (const d of Object.values(S.anim.movers)) {
+      if (d.kind !== 'twist') continue;
+      for (const p of d.nodes) for (const k of ['position', 'normal']) {
+        const a = p.mesh.geometry.attributes[k];
+        if (a) m.set(a.data || a, new Set([p.mesh, p.edges]));
+      }
+    }
+    return m;
+  };
+  // one record per buffer: the last geometry seen with it, and every object that draws it (users)
   const attrs = () => {
     const m = new Map();
+    const put = (b, o, g, k) => m.set(b, { v: b.version, g, k, name: o.name || o.type, users: [...(m.get(b)?.users || []), o] });
     S.looks.scene.traverse((o) => {
       const g = o.geometry;
       if (!g || !g.attributes) return;
-      for (const [k, a] of Object.entries(g.attributes)) { const b = a.data || a; m.set(b, { v: b.version, g, k, name: o.name || o.type }); }
-      if (g.index) m.set(g.index, { v: g.index.version, g, k: 'index', name: o.name || o.type });
+      for (const [k, a] of Object.entries(g.attributes)) put(a.data || a, o, g, k);
+      if (g.index) put(g.index, o, g, 'index');
     });
     return m;
   };
@@ -120,12 +136,13 @@ JS_COUNT = r"""(async () => {
     const dom = perf.domCounts();
     const after = attrs();
     const changed = [], foreign = [];
-    const ok = allowedGeo();
+    const ok = allowedGeo(), springs = springBufs();
     for (const [b, a] of after) {
       if (!seenBuf.has(b)) { foreign.push(`new buffer ${a.name}.${a.k}`); continue; }
       if (seenBuf.get(b) === b.version) continue;
       changed.push(`${a.name}.${a.k}`);
-      if (!ok.has(a.g)) foreign.push(`${a.name}.${a.k}`);
+      const own = springs.get(b);
+      if (!ok.has(a.g) && !(own && a.users.every((o) => own.has(o)))) foreign.push(`${a.name}.${a.k}`);
     }
     const newMats = [];
     S.looks.scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!seenMat.has(m)) newMats.push(m.type); }); });
@@ -259,9 +276,9 @@ def test_play_frame_counters(twin_server):
     drew = [f for f in frames if f["drew"]]
     assert len(drew) >= 40, f"the scripted period draws a moving lever in most frames ({len(drew)} of {len(frames)})"
     for f in frames:
-        assert f["foreign"] == [], f"frame {f['k']}: buffers changed beyond the limb and string vertex buffers: {f['foreign']}"
+        assert f["foreign"] == [], f"frame {f['k']}: buffers changed beyond the limb, string and twisted-spring vertex buffers: {f['foreign']}"
         assert f["tex"] == 0, f"frame {f['k']}: texture uploads {f['tex']}"
-        assert f["uploads"] <= f["changed"], f"frame {f['k']}: {f['uploads']} buffer uploads for {f['changed']} changed limb/string buffers"
+        assert f["uploads"] <= f["changed"], f"frame {f['k']}: {f['uploads']} buffer uploads for {f['changed']} changed limb/string/spring buffers"
         assert f["compiles"] == 0 and f["programs"] == 0, f"frame {f['k']}: shader compiles {f['compiles']}, new programs {f['programs']}"
         assert f["geometries"] == 0 and f["textures"] == 0 and f["newMats"] == 0, f"frame {f['k']}: new geometries {f['geometries']}, textures {f['textures']}, materials {f['newMats']}"
         assert f["placed_not_moved"] == [], f"frame {f['k']}: re-placed without moving: {f['placed_not_moved']}"

@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -32,15 +33,24 @@ def manifest_entries(manifest_path: Path | None = None) -> list[dict]:
     """Every registered FE study: the entries of manifest.json, then those of manifest.d/*.json next to it (sorted by
     file name; each file holds {"entries": [...]} or one entry). New studies go in their own manifest.d/<TASK>.json,
     so FE tasks built in parallel never edit the same file (Run 3, coordinator 12-08). Same (part, load_case) twice
-    is an error: one study, one place."""
+    is an error: one study, one place. A manifest.d file may also retire studies of an older shape without editing the
+    file that lists them: {"supersedes": [{"part", "load_case", "why"}]} takes those out of the list (their fields go to
+    data/fe_fields/_archive). Naming a study that is not registered is an error (TENSIONER-FIELD 12-23)."""
     mp = Path(manifest_path) if manifest_path else MANIFEST
     if not mp.exists():
         raise FEError(f"FE manifest not found: {mp}")
     entries = list(json.loads(mp.read_text(encoding="utf-8")).get("entries", []))
     d = mp.parent / "manifest.d"
+    retired: dict[tuple, str] = {}
     for f in sorted(d.glob("*.json")) if d.is_dir() else []:
         data = json.loads(f.read_text(encoding="utf-8"))
         entries += list(data.get("entries", [data] if "part" in data else []))
+        retired.update({(q["part"], q["load_case"]): f.name for q in data.get("supersedes", [])})
+    known = {(e.get("part"), e.get("load_case")) for e in entries}
+    for k, src in retired.items():
+        if k not in known:
+            raise FEError(f"FE manifest: {src} supersedes {k[0]} / {k[1]}, which is not registered")
+    entries = [e for e in entries if (e.get("part"), e.get("load_case")) not in retired]
     seen: dict[tuple, int] = {}
     for i, e in enumerate(entries):
         k = (e.get("part"), e.get("load_case"))
@@ -1387,6 +1397,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
         if nc_vert_mask[nearest_twin] and float(np.linalg.norm(X_q[nearest_twin] - p_fe)) <= h_peak0:
             fe_peak_masked = True
 
+    if result.get("peak_body") is not None and int(result["peak_body"]) != int(body):
+        fe_peak_masked = True   # several bodies: the solve's own peak sits on another part (a steel screw), not on this one
+
     if fe_peak_masked:
         p_fe, fe_peak_vm, h_peak = _unmasked_fe_governing_peak(
             result, f, nodes, tets, vm, used, nc_fe_mask, mirror_y=mirror_y, mirror_z=mirror_z, mirror_y0=mirror_y0,
@@ -1939,6 +1952,14 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
     return True
 
 
+def _first_open(p: Path) -> None:
+    try:
+        with open(p, "rb"):
+            pass
+    except OSError:
+        pass   # the check itself says what is wrong with it
+
+
 def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, out_root: Path | None = None,
                force: bool = False, quiet: bool = False) -> dict:
     """Map every registered study in data/fe_fields/manifest.json from the FE cache onto the active twin mesh set.
@@ -1950,6 +1971,10 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
     loaded: dict[str, dict] = {}
     moving_cache: dict = {}
     exported, skipped = [], []
+    # On Windows the first open of a freshly written file waits (about 20 ms on a busy PC, probably the virus scanner):
+    # ~125 of them in a row were 2.5 to 3.3 s of a 0.2 s check (measured 12-23). Opened side by side here first.
+    with ThreadPoolExecutor(16) as pool:
+        list(pool.map(_first_open, [] if force else root.glob("*/*.json")))
     for entry in entries:
         # "twin_part" (TWIN-MESH, 12-14): the twin node the field goes on when the CAD renumbered the occurrence after
         # the solve (a suppressed instance shifts the #n of the ones after it). "part" stays the solve's name, and so

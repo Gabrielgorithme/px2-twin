@@ -22,6 +22,7 @@ None new: a range is information, never a pass or fail.
 3. Combined range for latch force, stored energy, bolt speed and energy, hand force, limb strain. Output: value, low, high, largest contributor.
 4. On click on each readout: the range and its largest contributor. Output: before / after picture.
 5. A small file format for measured points and their overlay on the draw curve, hidden while the file is empty. Output: format, test with an example file kept in the tests.
+6. The Play trigger gauge still calls 15 N the floor (`toy/trigger_gauge.js` `FLOOR_N`, its label, tooltip and comments; `toy/mode.js` pull_floor_N). His rule since 12-21: 10 N minimum, 15 N target (`0_rules_and_sources.md` row 1). Mark at 10 N, text "min 10 N, target 15 N, cap 45 N", source renamed; `test_toy_trigger.py` checks all three. Output: before / after crop.
 
 ## Done when
 Each of the main outputs explains its range on click, and a scale or chronograph reading has a place to go.

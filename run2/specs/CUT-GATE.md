@@ -25,6 +25,7 @@ DESIGN_LOCK "Design target and limits"; `run2/lock/7_order_and_later.md`.
 ## Steps
 1. `cad_stale` and open refusals. Output: both lists, expected empty.
 2. Table of machined parts: CAD hash, governing u with its load case, machining note, what blocks. Output: ready / blocked per part.
+   - Machining note for the safety (SAFE-REAL): hole in the plate and pocket in TriggerLeft to +-0.05 mm; at +-0.1 Safe refuses in about 18 % of builds. Bench test 7a before the bow is used.
 3. The questions still with Gabriel. Output: one line each, plain words.
 
 ## Done when

@@ -99,7 +99,7 @@ def main(argv: list[str]) -> None:
     out = args[1] if len(args) > 1 else "docs/ballistics/bolt_guide_g"
     quick = "--quick" in argv
     t_start = time.time()
-    C = Chain(preset)
+    C = Chain(preset, guide="2026-11-30")  # BOLT-G's record: the part it redesigned
     g = C.guide
     res: dict = {"preset": preset, "provenance": "simulated on assumed inputs (BAL-05 rail model); geometry from CAD "
                  "(2026-11-30_v1 BoltGuide mesh) and BOLT-G design values (assumed)",

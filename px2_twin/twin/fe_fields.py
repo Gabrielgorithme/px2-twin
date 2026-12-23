@@ -137,6 +137,18 @@ def mesh_set_variant(part_dir: Path, stem: str, mesh_set: str | None, glb_sha256
     return jp, meta
 
 
+def mesh_set_own(part_dir: Path, mesh_set: str | None, glb_sha256: str | None) -> list[Path]:
+    """TENSIONER-FIELD's gap (12-23): the main names of a part's fields that exist on ``mesh_set`` only
+    (``<part_dir>/<mesh_set>/<stem>.json`` with no main ``<stem>.json``), as main paths. When a part is redrawn, its
+    new studies replace the main fields under new names; the builds drawn on an older set keep the old shape and its own
+    fields. Nothing here when the set's hash or format does not match (``mesh_set_variant``)."""
+    if not mesh_set or not (part_dir / mesh_set).is_dir():
+        return []
+    stems = (p.stem for p in sorted((part_dir / mesh_set).glob("*.json")) if not p.name.startswith(("_", ".")))
+    return [part_dir / f"{s}.json" for s in stems
+            if not (part_dir / f"{s}.json").exists() and mesh_set_variant(part_dir, s, mesh_set, glb_sha256)]
+
+
 def _accuracy_region(reg: Any) -> dict[str, Any] | None:
     """FE-MOVE3: the optional place an approximate field is approximate, ``{"center_B_mm": [x, y, z], "radius_mm": r}``
     in the study frame of the entry's part (frame B; a mirror part carries the same corner mirrored). Kept only when
@@ -246,11 +258,12 @@ def discover_fe_fields(
         for part_dir in sorted(base.iterdir()):
             if not part_dir.is_dir() or part_dir.name.startswith("_") or part_dir.name.startswith("."):
                 continue
-            for jp in sorted(part_dir.glob("*.json")):
+            own = mesh_set_own(part_dir, ms_info["mesh_set"], active_sha)
+            for jp in sorted([*part_dir.glob("*.json"), *own]):
                 if jp.name.startswith("_") or jp.name.startswith("."):
                     continue
                 try:
-                    meta = json.loads(jp.read_text(encoding="utf-8"))
+                    meta = json.loads((part_dir / ms_info["mesh_set"] / jp.name if jp in own else jp).read_text(encoding="utf-8"))
                 except (ValueError, OSError):
                     continue
                 if meta.get("format") != "px2.fe_field":
@@ -259,11 +272,13 @@ def discover_fe_fields(
                 stale = bool(active_sha and meta.get("glb_sha256") and meta.get("glb_sha256") != active_sha)
                 # TWIN-FE-PICK: a field stale on the active set is served from that set's own export when there is one
                 fdir, frel, variant = part_dir, part_dir.name, None
-                if stale:
+                if stale or jp in own:
                     variant = mesh_set_variant(part_dir, stem, ms_info["mesh_set"], active_sha)
                     if variant:
                         jp, meta = variant
                         fdir, frel, stale = jp.parent, f"{part_dir.name}/{jp.parent.name}", False
+                    elif own:  # solved on another shape of a part this set has its own fields for
+                        continue
 
                 def _url(fn: str, _r: str = frel) -> str:
                     return _url_with_k_rel(base, f"{_r}/{fn}")

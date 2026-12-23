@@ -20,8 +20,8 @@ list, and nothing goes to the queue.
   or a shorter draw lowers them, and both cost stored energy. No geometry fix proposed.
 - His CAD is untouched: the SHA-256 inventory of 204 CAD files is identical before and after. Every kept row's part
   hash matches the hash recorded when its number was made, and `python -m px2_twin.cad_stale` reports nothing stale.
-  The Tensioner's FE rows are on an older shape. They are under the line there, so they are marked stale and not
-  re-derived.
+  The Tensioner's FE rows were on an older shape; TENSIONER-FIELD replaced them on 12-22 (REPORT.md, "Tensioner rows
+  re-solved").
 
 ## How the numbers were made
 
