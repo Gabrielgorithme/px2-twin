@@ -53,7 +53,7 @@ import { ShotPlay, shotConstants, shotHudData, keyOf, label as boltLabel, BLOCKE
 import { replay as replayShot, bowAt } from "./replay.js";
 import { SLOWMO, DEFAULT_SLOWMO, EA_KN } from "../shot.js";
 import { loadTwinTimeline } from "../cycle.js";
-import { renderHud, checksSummary } from "../hud.js";
+import { renderHud, checksSummary, dryPeak } from "../hud.js";
 import { liveScales, feSample, peakInstants, timelineHolder, noDataEntry, supPeak, mvPeak, peakPending, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
 import { CandidateBuilder } from "./fe_cand.js"; // PLAY-CONTACT-FREEZE
 import { mvU, mvLines } from "../fe_moving.js";
@@ -899,7 +899,7 @@ export async function enterPlay(api) {
       shotNow = fired ? shot.write(live) : null;
       if (shotNow) {
         const P = shot.pack();
-        shud = shotHudData(P, shotNow.r, shotNow.b, shotNow.t);
+        shud = shotHudData(P, shotNow.r, shotNow.b, shotNow.t, dryPeak);
       }
       thud = trigLive(phi, tp, view);
       const effOn = !!(api.liveEffort && api.effortOn()), feOn = !!(api.liveFe && api.feOn());

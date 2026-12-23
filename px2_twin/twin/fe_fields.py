@@ -21,6 +21,7 @@ from typing import Any
 
 import numpy as np
 
+from px2_twin.core.allowables import FATIGUE_7075_25K_MPA
 from px2_twin.core.paths import DATA_DIR, WEB_DIR
 from px2_twin.twin.defaults import DEFAULT_BUILD
 from px2_twin.twin.effort_timeline import point_loads, sample_loads
@@ -202,7 +203,7 @@ def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dic
 
 def judged_notes() -> dict[str, dict[str, str]]:
     """TWIN-HONEST: {CAD product: {"level", "note"}}: what a shot-loaded 7075 part's stress picture does not say. Its colours
-    compare with yield; the part is judged on fatigue and at the design case's loads (the effort table's rows). The knob's
+    compare with yield (``judged_note`` corrects the ones on fatigue); the part is judged on fatigue and at the design case's loads (the effort table's rows). The knob's
     picture also leaves out its worst spot. Every number is ``effort_timeline.design_case``'s."""
     from px2_twin.twin.effort_timeline import design_case
 
@@ -233,11 +234,16 @@ JUDGED_PRODUCTS = {
 
 
 def judged_note(meta: dict[str, Any], notes: dict[str, dict[str, str]]) -> dict[str, str] | None:
-    """The note of one field: its part's (``judged_notes``), or a limb case named E35 but solved at the design limb E 37."""
+    """The note of one field: its part's (``judged_notes``), said for
+    the allowable its own colours use, or a limb case named E35 but solved at the design limb E 37."""
     if "_E35" in str(meta.get("load_case")) and "E37" in str(meta.get("load_applied")):
         return {"level": "limb E 37", "note": f"the case is named {meta['load_case']}, but it was solved at the design limb, "
                 "E 37 GPa, and is judged at that limb's stress for 0.77 % strain."}
-    return notes.get(str(meta["part"]).split("#")[0])
+    a = notes.get(str(meta["part"]).split("#")[0])
+    if a and a["level"] == "judged on yield" and meta.get("allowable_MPa") == FATIGUE_7075_25K_MPA:
+        # TENSIONER-FIELD's shot and latched pictures are coloured on fatigue already: only the loads differ
+        return {"level": "judged at the design loads", "note": a["note"].replace("yield, 460 MPa", "fatigue, 338 MPa", 1)}
+    return a
 
 
 def discover_fe_fields(

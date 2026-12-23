@@ -21,7 +21,6 @@
 //   the ring-down to the rest state; dry fire the same, DRYFIRE-RING: its run goes on past brace to the settle test).
 
 import { shotTables, replay, bowAt } from "./replay.js";
-import { dryPeak } from "../hud.js";
 import { drawnGeo, blendGeo, setShotSample, BASIS } from "./shot_live.js";
 
 export const SETTLE_WALL_S = 0.8; // wall time of the display blend to rest at the end of a run
@@ -84,7 +83,8 @@ export function preparePack(pack, C) {
 }
 
 // The HUD's rows (hud.js HUD_ROWS keys and layout) for the shot at the replay record r, time t (s)
-export function shotHudData(P, r, b, t) {
+// dryPeak: hud.js's own (mode.js hands it over: this file imports only its neighbours)
+export function shotHudData(P, r, b, t, dryPeak) {
   const row = P.row;
   const pv = { provenance: "simulated", basis: BASIS };
   const fmt = (v) => (Math.abs(v) >= 100 ? v.toFixed(1) : Math.abs(v) >= 10 ? v.toFixed(2) : v.toFixed(3));

@@ -69,6 +69,7 @@ At EA 75 the solver's own energy error is up to 0.10 J at 154 gr (0.06 J at 190 
 Step 5 and finding 7:
 - Cam axle to cam axle: new read-out, 256.0 mm at brace, simulated; also in Play.
 - Design case: a ≈ in the effort legend and on each part's panel gives its loads and u; a ≈ on the stress pictures of cams, clamps, risers, Tensioner.
+  It names the limit the picture's own colours use: yield 460 MPa, but fatigue 338 MPa on the Tensioner's shot and latched pictures.
 - Hand force: from the hooks curve. "Limb E assumed" in the floor note now reads the build's own label. Limb pictures named `_E35` say E 37 in a ≈.
 - `docs/established/STR-MODEL.md` (317.6 N, 14.55 J, 48.47 m/s) is not mine to edit: listed as superseded. "E assumed" stays inside the
   simulators' own output strings. The 1880.8 g mass is not shown on the page.

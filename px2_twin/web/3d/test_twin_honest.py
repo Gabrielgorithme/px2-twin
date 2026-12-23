@@ -137,12 +137,16 @@ def test_stress_pictures_say_what_they_leave_out():
     for f in fs:
         name = f["part"].split("#")[0]
         if name in products:
-            assert f["judged"]["level"] == ("lip left out" if name == "CableKnob" else "judged on yield"), f["id"]
+            fatigue = f["allowable_MPa"] == 338.0
+            assert f["judged"]["level"] == ("lip left out" if name == "CableKnob" else "judged at the design loads" if fatigue else "judged on yield"), f["id"]
             assert "338 MPa" in f["judged"]["note"]
+            if name != "CableKnob":  # the note names the limit this picture's own colours use
+                assert ("own loads with fatigue, 338 MPa." if fatigue else "own loads with yield, 460 MPa.") in f["judged"]["note"], f["id"]
         elif name == "25mm Limb" and "_E35" in f["load_case"]:
             assert "E 37" in f["judged"]["note"]
         else:
             assert "judged" not in f, f["id"]
+    assert {f["id"] for f in fs if "judged" in f and f["allowable_MPa"] == 338.0} == {"Tensioner/shot_190gr_1349N_b", "Tensioner/latched_578N_b"}
     lip = next(f for f in fs if f["part"].startswith("CableKnob"))["judged"]["note"]
     assert "u 0.79" in lip and "u 1.01" in lip
 
