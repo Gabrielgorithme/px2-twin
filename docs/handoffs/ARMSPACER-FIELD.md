@@ -21,7 +21,7 @@ Hand force 105.4 N (E 40 hand peak), 6061-T6, 276 MPa yield. Files: `docs/fe/han
 
 | Quantity | Old bar | Today's bar | u today, target 0.85 | Label |
 |---|---|---|---|---|
-| Whole bar outside the pocket's floor corner | 2.57 MPa, clamped lip | 2.66 MPa, pocket rim | 0.0096 | simulated, +0.1 % / +2.7 % between densities |
+| Whole bar outside the pocket's floor corner and the clamped end edges (solver skips 1 mm there) | 2.57 MPa, clamped lip | 2.66 MPa, pocket rim | 0.0096 | simulated, +0.1 % / +2.7 % between densities |
 | Inside the field's window (the registered field) | 2.31 MPa | 2.25 MPa, pocket wall | 0.0081 | simulated, +2.3 % / +0.3 % |
 | Same window, load patch as in FE-HANDLE | 2.87 MPa | 4.24 MPa | 0.015 | simulated, loaded area set by the mesh: not used |
 | Pocket floor corner, sharp in the model | 1.8 MPa | up to 4.8 MPa, still rising | 0.017 | simulated, not converged |
