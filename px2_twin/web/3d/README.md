@@ -219,7 +219,8 @@ python -m pytest -q px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_toy
 Files: `toy/` (loaded only in Play): `core.js` (clock, events, replay), `lever.js`, `latch.js`, `trigger.js` (the live
 models), `tables.js`, `linkage.js`, `live_sample.js`, `input.js` (grab, the 44 px pad), `mode.js` (enter / leave,
 strip, frame loop, `PX2V.toy`), `polish_play.js` (keys, hint, haptic, session, link), `gauge.js`,
-`trigger_gauge.js`, `shot_play.js` / `replay.js` / `shot_live.js` (the shot), `loads.js` (effort rows), `toy.css`.
+`trigger_gauge.js`, `shot_play.js` / `replay.js` / `shot_live.js` (the shot), `loads.js` (effort rows), `arrows.js` (the
+timeline's string, cable, nut and latch arrows in Play), `toy.css`.
 `PX2V.toy` adds for TOY-POLISH: `session()` (the session as JSON text), `replaySession(text, { apply })` (null per
 core = bit for bit), `link()`, `settings()`, `hitTest(x, y)`, `hint()`, `haptic`.
 
