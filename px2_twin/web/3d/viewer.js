@@ -2836,18 +2836,32 @@ async function selftestAnim(res) {
   }
 
   // 4. strings: CAD bodies hidden, tubes on the contract shapes, assumed shapes marked
+  // (the string wraps come after the page is ready: the cables are checked as they stay drawn, with their knob eyes)
+  for (let k = 0; k < 300 && S._wrapBuild && !A.wrapGeo && !S.wrapError; k++) await new Promise((ok) => setTimeout(ok, 100));
   setSample(named.full_draw);
   a.cad_string_hidden = S.partmap.string.nodes.every((nd) => S.byNode[nd] && S.byNode[nd].mesh.visible === false);
   a.tubes = {};
   for (const tb of Object.values(A.tubes)) {
     const sh = P.samples[named.full_draw].shapes[tb.sid];
     let dmax = 0;
-    if (sh && tb.points && tb.points.length === sh.points_B.length) for (let k = 0; k < sh.points_B.length; k++) dmax = Math.max(dmax, Math.hypot(...[0, 1, 2].map((j) => tb.points[k][j] - sh.points_B[k][j])));
+    // TWIN-FIX4 (Gabriel 12-11): with the knob eye drawn, a cable leg starts at the eye's throat instead of the contract's
+    // cable post (tb.simPost keeps the post). The post is then held to the contract, and the drawn start to the throat's
+    // definition, worked out here: on the line knob centre -> cam tangent point, throat_mm from the centre, at the eye's z.
+    let start = null;
+    const drawn = tb.points ? tb.points.map((p) => p) : null;
+    if (drawn && tb.simPost) {
+      const E = A.wrapGeo.knob, K = A.knobCentre(tb.sid.endsWith("_left") ? "left" : "right"), F = drawn[0], T = drawn[drawn.length - 1];
+      const L = Math.hypot(T[0] - K[0], T[1] - K[1]), t = E.throat_mm / L;
+      start = Math.hypot(F[0] - (K[0] + t * (T[0] - K[0])), F[1] - (K[1] + t * (T[1] - K[1])), F[2] - (typeof E.z_mm === "number" ? E.z_mm : tb.simPost[2] + (E.dz_mm || 0)));
+      drawn[0] = tb.simPost;
+    }
+    if (sh && drawn && drawn.length === sh.points_B.length) for (let k = 0; k < sh.points_B.length; k++) dmax = Math.max(dmax, Math.hypot(...[0, 1, 2].map((j) => drawn[k][j] - sh.points_B[k][j])));
     else dmax = Infinity;
-    a.tubes[tb.sid] = { basis: tb.basis, shape_basis: sh?.basis ?? null, visible: tb.mesh.visible, dashed: tb.line.visible, translucent: tb.mesh.material.transparent === true, diameter_mm: tb.diameter, cad_diameter_mm: tb.cadDiameter, placeholder: tb.placeholder, points_vs_shape_mm: dmax };
+    a.tubes[tb.sid] = { basis: tb.basis, shape_basis: sh?.basis ?? null, visible: tb.mesh.visible, dashed: tb.line.visible, translucent: tb.mesh.material.transparent === true, diameter_mm: tb.diameter, cad_diameter_mm: tb.cadDiameter, placeholder: tb.placeholder, points_vs_shape_mm: dmax,
+      eye_start_mm: start, start_moved_mm: start === null ? 0 : Math.hypot(...[0, 1, 2].map((j) => tb.points[0][j] - sh.points_B[0][j])) };
   }
   const simB = (b) => b === "sim" || b === "derived";
-  a.tubes_ok = Object.keys(a.tubes).length === 4 && Object.values(a.tubes).every((t) => t.visible && t.points_vs_shape_mm < 1e-9 && t.dashed === !simB(t.shape_basis) && t.translucent === !simB(t.shape_basis)) &&
+  a.tubes_ok = Object.keys(a.tubes).length === 4 && Object.values(a.tubes).every((t) => t.visible && t.points_vs_shape_mm < 1e-9 && (t.eye_start_mm ?? 0) < 1e-9 && t.dashed === !simB(t.shape_basis) && t.translucent === !simB(t.shape_basis)) &&
     Object.values(a.tubes).some((t) => t.dashed);
   a.status_text = $("anim-status").innerText;
   a.status_marks_mirrored = /mirrored/.test(a.status_text);
