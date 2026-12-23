@@ -1418,6 +1418,74 @@
    "audit": "full"
   },
   {
+   "id": "STOP-BLOCK-KEEP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The sear's printed stop block holds itself on its bar, not only by glue",
+   "spec": "run2/specs/STOP-BLOCK-KEEP.md",
+   "acceptance": [
+    "The block holds itself on the bar in his CAD with a backup and one old-against-new picture, landing face unchanged, or the measured reason it cannot."
+   ],
+   "est_h": 1.0,
+   "mem_class": "sw",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "BOW-JUMP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_timeline_gaps.py px2_twin/web/3d/test_toy_accuracy.py px2_twin/web/3d/test_toy_decock.py",
+   "title": "The drawn bow no longer jumps when the carriage hooks let the string go",
+   "spec": "run2/specs/BOW-JUMP.md",
+   "acceptance": [
+    "Step across the hand-over within the spec's rule in Play and on the timeline, both ways, with a test; no other number or picture moved."
+   ],
+   "est_h": 2.5,
+   "mem_class": "browser",
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-SMALL-FAULTS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_animate.py px2_twin/web/3d/test_toy_fe.py",
+   "title": "The page's animation self-test green on both builds, and no stress program first built during a shot",
+   "spec": "run2/specs/PLAY-SMALL-FAULTS.md",
+   "acceptance": [
+    "selftest=anim passes on both builds with its limits unchanged, zero programs first built after the break, both covered by tests the run executes."
+   ],
+   "est_h": 2.0,
+   "mem_class": "browser",
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "BUILD-STRINGS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "One page: how to twist, serve and bed the home-made strings so they match the twin",
+   "spec": "run2/specs/BUILD-STRINGS.md",
+   "acceptance": [
+    "One page he can work from, every number labelled and sourced, pointers from the shopping list and the bench sheet."
+   ],
+   "est_h": 1.0,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-LAST",
    "tier": 2,
    "mode": "auto",
@@ -1430,7 +1498,8 @@
     "SAFE-POCKET-CAD",
     "BOLT-GUIDE-WALL-CAD",
     "ROLLER-TILT",
-    "CLAMP-BORE"
+    "CLAMP-BORE",
+    "STOP-BLOCK-KEEP"
    ],
    "dep_reason": {
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
@@ -1440,7 +1509,8 @@
     "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit",
     "BOLT-GUIDE-WALL-CAD": "it saves his CAD; one resync after the last edit",
     "ROLLER-TILT": "it may ask for one more shape change of the release block before the last resync",
-    "CLAMP-BORE": "it may save the limb clamps once more; one resync after the last edit"
+    "CLAMP-BORE": "it may save the limb clamps once more; one resync after the last edit",
+    "STOP-BLOCK-KEEP": "it saves his CAD; one resync after the last edit"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
    "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
