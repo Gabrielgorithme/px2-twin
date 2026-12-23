@@ -1588,6 +1588,29 @@
    "audit": "full"
   },
   {
+   "id": "CAM-FLOW",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 5,
+   "deps": [
+    "CAM-DRYPROOF-CAD"
+   ],
+   "dep_reason": {
+    "CAM-DRYPROOF-CAD": "the saved cam, its loads and its solves"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The dry-fire cams redrawn as one smooth shape, with every inside corner millable",
+   "spec": "run2/specs/CAM-FLOW.md",
+   "acceptance": [
+    "No sharp vertical inside corner on the export (script with a test), outline one coherent flow, dry fire and shot as strong as the saved cam on two densities, 3D stills shown to Gabriel and his yes before his CAD is changed."
+   ],
+   "est_h": 3.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-LAST",
    "tier": 2,
    "mode": "auto",
@@ -1604,9 +1627,11 @@
     "STOP-BLOCK-KEEP",
     "CUSHION-ONE-OP",
     "CAM-DRYPROOF-CAD",
-    "AXLE-LENGTH-CAD"
+    "AXLE-LENGTH-CAD",
+    "CAM-FLOW"
    ],
    "dep_reason": {
+    "CAM-FLOW": "it saves his cams again; one resync after the last edit",
     "AXLE-LENGTH-CAD": "it saves both cam axles; one resync after the last edit",
     "CAM-DRYPROOF-CAD": "it saves his cams again; one resync after the last edit",
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
