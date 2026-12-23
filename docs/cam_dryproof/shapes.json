@@ -304,26 +304,27 @@
    "rib_r": 2.0,
    "rib_arc": 3.57,
    "rib_tan": true,
+   "holes": true,
    "window": 0.8,
    "clear_leg": true
   },
   "added_mm3": {
-   "neckwall": 220.19,
+   "neckwall": 215.37,
    "arm": 93.48,
-   "low2": 157.67,
+   "low2": 152.93,
    "window": 119.44,
-   "rib2": 62.49,
+   "rib2": 62.12,
    "blend": 1.31
   },
-  "volume_mm3": 6966.36,
+  "volume_mm3": 6956.43,
   "base_mm3": 6311.78,
-  "mass_g": 19.575,
-  "I_axle_gmm2": 7030.7,
+  "mass_g": 19.548,
+  "I_axle_gmm2": 7024.1,
   "com_mm": [
-   -5.9262,
-   1.547,
-   0.8094
+   -5.9336,
+   1.5359,
+   0.8092
   ],
-  "faces": 248
+  "faces": 234
  }
 }

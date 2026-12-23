@@ -401,6 +401,46 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-23T18:09:06"
+  },
+  "cdp_cad_own_scr": {
+   "slot": "cdp_cad_own_scr",
+   "key": "cf7eecf0817fdae1",
+   "name": "cdp_cad_own_scr",
+   "where": "local",
+   "peak_vm": 463.0035404840883,
+   "peak_at": [
+    -77.3745853055135,
+    75.3505874978592,
+    25.417206999999998
+   ],
+   "u": 1.0065294358349746,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.012705401966934416,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T20:23:36"
+  },
+  "cdp_cad_own_mid": {
+   "slot": "cdp_cad_own_mid",
+   "key": "4fc2d5c936f02d1a",
+   "name": "cdp_cad_own_mid",
+   "where": "local",
+   "peak_vm": 449.79989779038857,
+   "peak_at": [
+    -78.73472770651456,
+    75.14397585197774,
+    25.417206999999998
+   ],
+   "u": 0.9778258647617143,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.01430017874712306,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T20:25:53"
   }
  }
 }

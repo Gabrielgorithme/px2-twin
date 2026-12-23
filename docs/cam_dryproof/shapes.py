@@ -35,11 +35,15 @@ SHAPES: dict[str, dict] = {
     "d11": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=1.25, rib_r=2.5, window=0.8, clear_leg=True),
     "d12": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.75, rib_r=2.0, rib_arc=3.47, window=0.8, clear_leg=True),
     # CAM-DRYPROOF-CAD: d12 with the rib tip and its R2.0 round further off the groove cutter's head: 0.07 mm to the side all round (d12: -0.10 at 284 deg)
-    "d13": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.75, rib_r=2.0, rib_arc=3.57, rib_tan=True, window=0.8, clear_leg=True),
+    # holes: the outlines' overlap points moved into solid metal; d12's cross the axle bore (0.4 mm in at z 0..4.2, a 0.05 mm film at
+    # z -0.6) and the cable post's hole
+    "d13": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.75, rib_r=2.0, rib_arc=3.57, rib_tan=True, holes=True, window=0.8, clear_leg=True),
 }
 
 
 def step_of(tag: str) -> str:
+    if tag == "cad":                                                   # CAM-DRYPROOF-CAD: SolidWorks' own export of the edited cam
+        return "docs/fe/inputs/LeftCam_2026-12-23_dp4.step"
     return BASE if tag == "today" else f"docs/cam_dryproof/geom/{tag}.brep"
 
 
@@ -123,7 +127,7 @@ def _neckwall(occ, s, gmsh):
         x = P[0] + d[0] * (arm(x) - P[1]) / d[1]
     c = (x, arm(x))
     a, b = _fil((c[0] + 6, arm(c[0] + 6)), c, P, s.get("neck_r", 3.0))
-    NECK = [(-6.0, 14.0), (-3.0, 8.0), (4.0, 8.0), (a[0], a[1] - 2.0), a, b, P, (-6.0, 22.0)]
+    NECK = [(-6.0, 14.0), (-3.0, 8.0), (4.0, 8.0), (a[0], a[1] - 2.0), a, b, P, *([(-2.1, 21.3), (-5.1, 16.1)] if s.get("holes") else [(-6.0, 22.0)])]
     neck = _poly(occ, NECK, -0.6, 0.6)
     R, cx = s.get("wall_R", 9.0), 1.0
     p = lambda q: (POST[0] + R * math.cos(math.radians(q)), POST[1] + R * math.sin(math.radians(q)))  # noqa: E731
@@ -157,7 +161,8 @@ def _neckwall(occ, s, gmsh):
 
 def _low2(occ, s):
     # full height to x 7.75 (string's tail 1.7 mm away), the thin shelf under it straight from the hub's corner to the string's dead end
-    return (_poly(occ, [(5.0, 0.0), (7.2, -0.4), (7.75, -4.0), (7.75, -8.0), (7.2, -14.6), (5.0, -14.0), (1.5, -8.0)], 0.0, 4.2)
+    hub = [(2.2875, -6.2), (4.6, -3.2), (5.55, -0.1)] if s.get("holes") else [(5.0, 0.0)]
+    return (_poly(occ, [*hub, (7.2, -0.4), (7.75, -4.0), (7.75, -8.0), (7.2, -14.6), (5.0, -14.0), (1.5, -8.0)], 0.0, 4.2)
             + _poly(occ, [(5.0, -3.0), (9.0, -5.0), (9.55, -5.4), (9.35, -18.3), (7.0, -18.0), (5.0, -14.0)], 0.0, 0.6))
 
 
@@ -222,7 +227,8 @@ def _rib2(occ, s, gmsh):
     box = occ.addBox(-13, 3, -4.3, 26, 15, 3.7 + 0.05)
     out, _ = occ.intersect(body, [(3, box)])
     if s.get("neckwall"):
-        plate = _poly(occ, [(-12.0, 4.0), (12.0, 4.0), (12.0, 11.9), (6.0, 11.9), (4.3, 12.3), (3.9, 12.9), (3.0, 15.5), (-12.0, 15.5)], -4.3, 0.0)
+        y0 = 6.2 if s.get("holes") else 4.0
+        plate = _poly(occ, [(-12.0, y0), (12.0, y0), (12.0, 11.9), (6.0, 11.9), (4.3, 12.3), (3.9, 12.9), (3.0, 15.5), (-12.0, 15.5)], -4.3, 0.0)
         out, _ = occ.intersect(out, plate)
     return [d for d in out if d[0] == 3]
 

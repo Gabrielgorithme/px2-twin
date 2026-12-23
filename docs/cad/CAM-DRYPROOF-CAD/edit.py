@@ -289,7 +289,7 @@ with quiet():
         boss(sketch("Top Plane", "Sketch_NeckWall", [loop("neckwall", 1)]), "Boss_NeckWall_z42", 0.0, 4.2, [body_near((3.0, 12.0, 0.0))])      # bodies are looked up after the sketch: a pointer from before it no longer selects
         nb = body_near((3.0, 12.0, 0.5))
         a1, top = L["neckwall"][1]["loop"][3], L["neckwall"][1]["loop"][5]
-        concave(nb, "Fillet_NeckWall_R07", .7, lambda a, b: abs(a[2] - .6) < 1e-3 and abs(b[2] - .6) < 1e-3 and min(a[1], b[1]) > a1[1] - .01 and max(a[1], b[1]) < top[1] + .01 and max(a[0], b[0]) < a1[0] + .01
+        concave(nb, "Fillet_NeckWall_R075", .75, lambda a, b: abs(a[2] - .6) < 1e-3 and abs(b[2] - .6) < 1e-3 and min(a[1], b[1]) > a1[1] - .01 and max(a[1], b[1]) < top[1] + .01 and max(a[0], b[0]) < a1[0] + .01
                 and min(a[0], b[0]) > -2.0)
         q = lambda r_, h: (POST[0] - r_, POST[1], h)  # noqa: E731
         sk = sketch("Plane_PostAxis", "Sketch_NeckWallPocket", [[(q(0, .1), None, None), (q(7.5, .1), q(7.5, 1.6), None), (q(9, 1.6), None, None), (q(9, 5), None, None), (q(0, 5), None, None)]])

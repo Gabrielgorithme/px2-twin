@@ -111,7 +111,7 @@ if __name__ == "__main__":
         res = json.loads(f.read_text(encoding="utf-8"))
         for t in sys.argv[2:]:
             m = mesh_of(step_of(t), 0.4)
-            for k, lead in (("string post", (True, True)), ("cable post", (not {"rib", "rib2"} & set(SHAPES.get(t, {})), True))):
+            for k, lead in (("string post", (True, True)), ("cable post", (t != "cad" and not {"rib", "rib2"} & set(SHAPES.get(t, {})), True))):
                 res.setdefault(t, {}).setdefault(k, {})["head_3D"] = bite(m, POSTS[k], lead)
                 print(t, k, res[t][k]["head_3D"], flush=True)
         f.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -121,7 +121,7 @@ if __name__ == "__main__":
     for t in sys.argv[1:]:
         m = mesh_of(step_of(t))
         res[t] = {"string post": room(m, POSTS["string post"]),
-                  "cable post": room(m, POSTS["cable post"], (not {"rib", "rib2"} & set(SHAPES.get(t, {})), True))}    # rib: that leg's run-out is an end mill slot from the cable side
+                  "cable post": room(m, POSTS["cable post"], (t != "cad" and not {"rib", "rib2"} & set(SHAPES.get(t, {})), True))}    # rib: that leg's run-out is an end mill slot from the cable side
         print(t, json.dumps(res[t]), flush=True)
     res["label"] = "geometry; his cutter D6 R1.5 shank 2.7, so the head is 3.0 mm thick; rows with shank_to_own_flange 0.05 are on the earlier 2.9 shank"
     f.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
