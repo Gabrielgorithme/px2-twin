@@ -39,6 +39,11 @@ export const placeUV = (uv, a, b, ang = 0) => {
 };
 
 export class Section2D {
+  // PLAY-EDGES: what a section without its geometry says: on its way, or not coming (workstation.js boot)
+  waiting(name, what = "the geometry") {
+    return this.geoFailed ? `${name}: ${what} did not load, reload the page` : `${name}: waiting for ${what}`;
+  }
+
   constructor(host, { footer = 2, pad = 8 } = {}) {
     this.host = host;
     host.classList.add("wssec");

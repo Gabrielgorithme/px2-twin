@@ -6,8 +6,8 @@
 //     conventions: right-handed rotation angle_deg about axis_B through origin_B);
 //   - limbs: every vertex keeps its arc-length station on the CAD limb's own centreline and its
 //     offset from it; the free length is re-placed on the contract's limb shape, the clamped root
-//     (station <= the contract's first point) stays where it is, the straight tip beyond the
-//     elastica end rides the limb-tip pose;
+//     (station <= the contract's first point) stays where it is (on a build simulated on the crown + TPU root it bends
+//     with the simulated root instead: rootBend), the straight tip beyond the elastica end rides the limb-tip pose;
 //   - strings and cables: the CAD bodies are hidden; tubes are drawn along the contract shapes with
 //     the strings' real diameters (TWIN-UI2: stringRun() below, from GET /api/twin/string_spec, i.e.
 //     data/string_spec.json or its marked Ø2.0 placeholder). The CAD cord diameter is kept for reference only.
@@ -167,12 +167,30 @@ function along(pts, L, T, s) {
 // toward the TPU pad, by a raised-cosine offset of arc length s from the clamp exit (0 at s_start, amp from s_full to
 // s_hold, back to 0 at s_end). amp = the worst crown penetration over every p2_sized / p2_pick sample (0.932 mm) + 0.03 mm.
 // Checked at every sample by docs/cad_touch/twin_limb_overlap.py (crown 0 mm at every sample).
+// Only for the builds on the rigid clamp. Since LIMB-TWIN (12-18) p2_sized is simulated on the crown + TPU root (build
+// definition limb_root "crown_tpu"): its shape already bears on the crown, and the offset on top of it drew the limb
+// 0.96 mm off its seat, bent back to the shape by s 60 (coord/limb-root 12-23, Gabriel 12-22: "they warp a bit at rest").
 export const LIMB_CROWN_OFFSET = { amp_mm: 0.96, s_start: 2.5, s_full: 15.0, s_hold: 28.0, s_end: 60.0 };
 export function limbCrownOffset(s) {
   const o = LIMB_CROWN_OFFSET;
   const up = Math.min(1, Math.max(0, (s - o.s_start) / (o.s_full - o.s_start)));
   const dn = Math.min(1, Math.max(0, (o.s_end - s) / (o.s_end - o.s_hold)));
   return o.amp_mm * Math.min(0.5 - 0.5 * Math.cos(Math.PI * up), 0.5 - 0.5 * Math.cos(Math.PI * dn));
+}
+
+// The limb behind the clamp exit on the crown + TPU root (draw_force/root.py). It is not clamped there: it rests on the
+// rear holder at one line, 41.5 mm (full draw) to 42.5 mm (brace) behind the clamp exit, and on the crown past it, and
+// bends in between with the load. The contract's shape starts at the clamp exit and the CAD limb is drawn at full draw,
+// so the root is moved from the CAD's bend to the sample's by the beam's own solution: no load between the rear holder
+// and the clamp exit, no moment at the rear holder, so the change is a x + b x^3 (x from the rear holder), straight
+// behind it; a and b from the place and slope of the shape's first point. Within 0.025 mm of RootModel's own deflection (brace, mid-draw, full draw).
+export const LIMB_REAR_CONTACT_MM = 42;
+export function rootBend(cad, C0, T0, L = LIMB_REAR_CONTACT_MM) {
+  const [x0, y0, nx, ny] = cad; // the CAD centreline's point and left normal at the clamp exit; tangent (ny, -nx)
+  const d = (C0[0] - x0) * nx + (C0[1] - y0) * ny;
+  const g = (T0[0] * nx + T0[1] * ny) / (T0[0] * ny - T0[1] * nx);
+  const b = (g * L - d) / (2 * L * L * L);
+  return { x0, y0, nx, ny, L, a: d / L - b * L * L, b };
 }
 
 // Mesh section by the plane z = zc: segments chained into loops, the longest returned (2D).
@@ -641,6 +659,11 @@ export class Animator {
     this.gaps = [];
   }
 
+  // Play's live payload while Play is on, else null
+  livePayload() {
+    return this._timeline ? this.payload : null;
+  }
+
   endLive() {
     if (!this._timeline) return;
     Object.assign(this, this._timeline);
@@ -733,6 +756,7 @@ export class Animator {
         rootGap: pr.d, tipGap: pt.d, rootDrift, thickness: cl.thickness, centreline: C, tip,
         nRoot: Array.from(st).filter((s) => s <= pr.s).length, nTip: Array.from(st).filter((s) => s >= pt.s).length,
         basis: "cad", held: false, Lsim: null,
+        crownRoot: this.payload.build?.definition?.limb_root?.value === "crown_tpu", // simulated on the crown + TPU root
       };
       p.mesh.matrixAutoUpdate = false;
     }
@@ -1293,7 +1317,8 @@ export class Animator {
     const n0 = C.length - 1;
     const tx0 = C[1][0] - C[0][0], ty0 = C[1][1] - C[0][1];
     const tx1 = C[n0][0] - C[n0 - 1][0], ty1 = C[n0][1] - C[n0 - 1][1];
-    lb.posed.crownSign = -Math.sign(tx0 * ty1 - ty0 * tx1) || 0;
+    lb.posed.crownSign = lb.crownRoot ? 0 : -Math.sign(tx0 * ty1 - ty0 * tx1) || 0;
+    lb.posed.root = lb.crownRoot ? rootBend(this.cadLimbPoint(lb, lb.s0, 0), C[0], lb.posed.T[0]) : null;
     lb.poseSerial = (lb.poseSerial || 0) + 1;
     const pos = lb.part.mesh.geometry.attributes.position;
     this.poseLimbPoints(lb, lb.P0, lb.st, lb.off, pos.array);
@@ -1312,7 +1337,8 @@ export class Animator {
   }
 
   // The limb rule on any points given at the CAD pose by station st (on the CAD centreline) and offset off:
-  // root (st <= s0) stays, tip (st >= sT) rides the limb-tip pose, the free length is re-placed on the shape.
+  // root (st <= s0) stays (crown + TPU root: rootBend), tip (st >= sT) rides the limb-tip pose, the free length is
+  // re-placed on the shape.
   // LIMB-ROOT-TWIN: the limb mesh and the root / tip overlays (fe_limb_root.js) go through this one rule.
   poseLimbPoints(lb, P0, st, off, a) {
     const ps = lb.posed;
@@ -1320,7 +1346,7 @@ export class Animator {
       a.set(P0);
       return;
     }
-    const { C, LS, T, k, crownSign } = ps;
+    const { C, LS, T, k, crownSign, root } = ps;
     const Mt = lb.tip?.M;
     const e = Mt ? Mt.elements : null;
     for (let v = 0; v < st.length; v++) {
@@ -1330,6 +1356,13 @@ export class Animator {
         a[3 * v] = x0;
         a[3 * v + 1] = y0;
         a[3 * v + 2] = z0;
+        if (root) {
+          const dx = x0 - root.x0, dy = y0 - root.y0, { nx, ny } = root;
+          const x = root.L + dx * ny - dy * nx, bent = x > 0 ? root.b * x * x : 0;
+          const n = (root.a + bent) * x, t = -(root.a + 3 * bent) * (dx * nx + dy * ny); // the section turns with the slope
+          a[3 * v] += n * nx + t * ny;
+          a[3 * v + 1] += n * ny - t * nx;
+        }
       } else if (s >= lb.sT && e) {
         a[3 * v] = e[0] * x0 + e[4] * y0 + e[8] * z0 + e[12];
         a[3 * v + 1] = e[1] * x0 + e[5] * y0 + e[9] * z0 + e[13];

@@ -18,6 +18,8 @@ W=$!; WIN=$(cat /proc/$W/winpid 2>/dev/null)
 # A stopped job must not leave run_watch.py behind: kill the whole watch tree on TERM/INT/HUP too.
 trap '[ -n "$WIN" ] && taskkill //T //F //PID "$WIN" >/dev/null 2>&1; rm -f "$OUT" "$PIDF"; exit 0' TERM INT HUP
 DROP=" Dispatching | REWORK | MERGE_RETRY |load-sensitive, not red|pass when run alone|QUEUE.json reloaded| WINDER_RUNNER_(STALE|OK)|merged together, one test run|waits for the next train|tested again without it|timeout extended: "
+# WATCH_DROP: extra signs to drop this time (a regex), e.g. HELD_IDLE while a hold is on purpose (12-23: woke every minute).
+[ -n "$WATCH_DROP" ] && DROP="$DROP|$WATCH_DROP"
 t=0; lim=$((MAX_M*60))
 while [ $t -lt $lim ]; do
   if grep -a -v -E "$DROP" "$OUT" | grep -q .; then sleep 20; break; fi

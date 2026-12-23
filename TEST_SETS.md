@@ -51,7 +51,7 @@ Python check that the baseline holds every limit the harness reads.
 ## WebGL backend (`px2_twin/web/3d/checks/browser_flags.py`)
 
 `PX2_WEBGL=auto|d3d11|swiftshader` (default auto: d3d11 on the GPU when Windows lists one, else SwiftShader).
-Used by `test_viewer3d`, `test_perf`, `test_toy_perf` and the Play files in the table below; every other browser test
+Used by `test_viewer3d`, `test_perf`, `test_toy_perf` and the files in the table below; every other browser test
 keeps SwiftShader. The pages pick lite detail and no shadows on a software renderer (`polish.js isSoftwareRenderer`),
 so the backend can change what a test exercises, and the twin's look is locked: a file moves to the helper only after
 the comparison below. The graphics card is found through DXGI, which also works for programs started over SSH.
@@ -71,17 +71,47 @@ Moved 2026-12-22, after a pass on d3d11 on Winder (over SSH). Seconds the browse
 | `test_view_mesh::test_view_mesh_browser` | 150 (135-190) | 16 | equal but timings |
 | `test_limb_root_twin::test_limb_root_twin_browser` | 255 (222-307) | 15 | equal but timings |
 | `test_toy_loads::test_toy_loads` | 173 (75-276) | 57 | all 634 equal |
+| `test_shot::test_shot_selftest_in_headless_browser` | 181 | 75 | all 124 equal |
+| `test_ws2d::test_ws2d_browser_selftest` | 83 | 32 | equal but timings (hook time cut 65 % on both, limit 40 %) |
+| `test_motion` workstation, smooth | 44, 21 | 19, 8 | all 108 equal |
+| `test_va_look::test_dark_cue_materials_and_remembered`, two browsers | 24 each | 9, 6 | all 38 equal |
+| `test_ws_v_a` desktop, phone | 29, 15 | 6, 6 | equal but three inked-pixel counts by 1 of 3,500-7,000 (asserted: above 0) |
+| `test_animate`, the one browser of the file | 28 | 15 | all 5,512 equal |
+| `test_twin11::test_polish_selftest` desktop, phone | 22, 12 | 8, 8 | all 194 equal but rounding (1e-11) |
+| `test_twin11` shot, effort, viewer at 390 (nightly) | 82, -, - * | 78, 10, 17 | shot: all 124 equal; the other two were run on the card only |
+| `test_string_wrap` (nightly) | 103 * | 20 | equal but timings |
+| `test_toy_trigger` (nightly) | 437 * | 77 | equal but the hand-timed drag (touch 1.97, 2.19 deg: the last move waits for a slow frame) and a step count |
+| `test_effort` strbal, p2_pick (nightly) | 36, - * | 87, 55 | strbal: all 122 equal; p2_pick was run on the card only |
+
+\* Nightly tests: no suite runs on Winder, so one run of 12-22 there. `test_effort`'s seconds are mostly the server's
+first solve, done before the 36 s run; its browser used 21 s of processor time on the card, 208 s on SwiftShader.
+`test_effort_selftest_p2_pick_strbal` fails with both on the figure 0.75: the page shows 0.82, which
+`test_as_size_post_root_at_the_154_gr_stop_peak` in the same file expects since the 7075 yield became 460 MPa.
 
 `test_view_mesh` and `test_limb_root_twin` open their page with `&fedetail=lite`, the page's own switch
 (`fe_stress.js detailLevel`): the light stress detail SwiftShader picks by itself stays what they test on a graphics
 card. `test_toy_loads` shows no stress colours. That the page picks light detail by itself on a software renderer is
 checked by `test_va_black::test_accuracy_tag`, without the switch: that file stays on SwiftShader.
+`test_shot`, `test_animate`, `test_effort` and `test_twin11` open theirs with `&shadows=0`, the page's own switch: SwiftShader draws none by itself.
 
 Compared, not moved: `test_toy_fe` (39 s on the card, 237 s on SwiftShader). It is red on main with both, and the card
 only changes which assertion is reached first: the model-against-model part, the live peaks and the counters are equal;
 in Play the parts' second files land later on SwiftShader. Move it, with `&fedetail=lite`, once it is green.
-Still on SwiftShader, not compared yet: `test_fe_tex`, `test_outline_merge`, `test_va_edge` (pixels),
-`test_toy_trigger`, `test_string_wrap`, `test_ws2d` and the `--dump-dom` files.
+
+Compared, stay on SwiftShader (the card, Winder 12-22):
+- `test_fe_tex` (63-70 s, SwiftShader 516 s): on the card one of two runs broke `dmesh.sample_step_ratio <= 1.15`
+  (1.031, then 1.304). A step takes 30 ms there instead of 650 ms, so the ratio follows the PC's load, not the shader.
+- `test_va_boot`: the dark background's middle pixel is `#1e2228` on the card, the test's reference is `#1e2227`.
+- `test_va_theme`: passes (8 s, SwiftShader 34 s), but the plots' measured paper colours and shares differ.
+- `test_outline_merge`: passes (25 s, SwiftShader 91 s), but the pixel counts of the two outline paths differ a little
+  (289 against 292 pixels of 1.4 million): rule 4 below asks for identical numbers.
+- `test_va_edge`: a pixel test, not run on the card. `test_va_black`: see above.
+
+`test_perf` and `test_toy_perf` pass on the card on Winder (114 s, and 25 + 8 s). Their counters (uploads, compiles,
+page changes, draw calls) mean the same there. The millisecond limits: the paired cuts (94 % and 87 %, limits 60 % and
+70 %) and the overlay stage against the PERF-0 medians (0.2 ms, limit about 1.2 ms) time the page's own script and
+keep their meaning. The two step ratios (0.92, limit 1.15; 1.12, limit 1.30) do not say what a shader costs there:
+a step is 36-40 ms, 26-34 ms of it script, and single steps spread from 23 to 58 ms, so they can fail by load alone.
 
 Stage-2 comparison (idle PC, one pytest at a time, warm build cache, same commit):
 1. For each pilot test, run it twice per backend, alternating: `PX2_WEBGL=swiftshader`, `d3d11`, `swiftshader`, `d3d11`,

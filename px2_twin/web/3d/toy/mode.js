@@ -1425,7 +1425,7 @@ export async function enterPlay(api) {
   function setLite(on, auto = false) {
     lite.on = !!on;
     lite.auto = !!on && auto;
-    const r = api.setLiteRender ? api.setLiteRender(lite.on) : null;
+    const r = api.setLiteRender ? api.setLiteRender(lite.on) : null; // (leave() turns it off with Play)
     lite.pixelRatio = r?.pixelRatio ?? null;
     lite.feDetail = r?.feDetail ?? null;
     const t = lite.on ? (lite.auto ? "lite on (auto: frames over 20 ms)" : "lite on") : "lite off";
@@ -1462,7 +1462,10 @@ export async function enterPlay(api) {
       frameT0 = null;
     }
   }
-  const onHidden = () => (lastT = null); // a tab in the background draws nothing: that time is not the shot's
+  const onHidden = () => { // a tab in the background draws nothing: that time is not the shot's, nor a slow frame's
+    lastT = null;
+    lite.slowSince = null;
+  };
   document.addEventListener("visibilitychange", onHidden);
 
   // ---------------------------------------------------------------- input
@@ -1573,6 +1576,8 @@ export async function enterPlay(api) {
     api.endLive();
     if (api.liveEffort) api.liveEffort(null); // TOY-LOADS: the timeline's effort block again
     if (api.liveFe) api.liveFe(null); // TOY-FE: the timeline's FE scales again
+    if (lite.on && api.setLiteRender) api.setLiteRender(false); // PLAY-EDGES: light drawing is Play's, as its only switch is
+    shot.dropWaiting(); // no request goes out after Play
     if (S.shot?.bolt) {
       S.shot.buildBolt(); // TOY-SHOT: the timeline's own bolt design again (Play may have drawn another)
       if (S.shot.bolt) S.shot.bolt.group.visible = false;
@@ -1588,6 +1593,8 @@ export async function enterPlay(api) {
     toy.on = false;
   }
   const doReset = (name) => {
+    grab.cancel(); // PLAY-EDGES: a reset with the mouse on the lever or the trigger lets go of it, as Escape does
+    tgrab.cancel();
     lastStart = name; // TOY-POLISH: the start point a link carries
     peaks.reset(); // TOY-LOADS: the peak since reset
     live.payload.resetGen = (live.payload.resetGen || 0) + 1; // TOY-2D: the 2D plots' trails start again
@@ -1687,9 +1694,10 @@ export async function enterPlay(api) {
     c.classList.toggle("warn", comp);
     c.classList.toggle("computing", comp);
   }
-  function loadBolt() {
+  // settle: the weight or the EA is being changed: the server is asked once the changes stop (shot_play.js want)
+  function loadBolt(settle = false) {
     if (refused && refused.kind !== "blocked") dropRefused(); // another shot is asked for
-    const pr = shot.load(sel.gr, sel.ea);
+    const pr = shot.load(sel.gr, sel.ea, settle);
     if (pr) pr.then(() => (loadShown = null));
     loadShown = null;
     drawn = null;
@@ -1711,14 +1719,14 @@ export async function enterPlay(api) {
     sel.gr = Math.round(gr);
     $("toy-bolt-gr").value = String(sel.gr);
     $("toy-bolt-out").textContent = `${sel.gr} gr`;
-    if (shot.loaded && !fired) loadBolt(); // the bolt on the rail is the chosen one: its own run, fetched now
+    if (shot.loaded && !fired) loadBolt(true); // the bolt on the rail is the chosen one: its own run
     render();
   }
   function setEa(ea) {
     sel.ea = ea;
     $("toy-chip-ea").textContent = `EA ${ea} kN`;
-    shot.want(null, ea);
-    if (shot.loaded && !fired) loadBolt();
+    shot.want(null, ea, true);
+    if (shot.loaded && !fired) loadBolt(true);
     render();
   }
   // the bolt mesh (the shot tray's drawing, shot.js placeBolt): on the rail at the latched string while loaded, then the
@@ -1736,7 +1744,7 @@ export async function enterPlay(api) {
       x = shot.latchedGeo ? shot.latchedGeo.bolt_x : shot.C.xLatched;
     }
     if (gr === null) {
-      if (sm.bolt && boltShown !== null) sm.bolt.group.visible = false;
+      if (sm.bolt) sm.bolt.group.visible = false; // PLAY-EDGES: the timeline's too, shown again by an answer that landed late
       boltShown = null;
       return;
     }

@@ -20,6 +20,7 @@ import pytest
 HERE = Path(__file__).resolve().parent
 V3D = HERE.parents[1]
 sys.path.insert(0, str(V3D / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from headless_dump import dump_dom  # noqa: E402
 
 BROWSERS = [
@@ -93,7 +94,7 @@ def test_lf_and_no_external_urls():
 
 def _look(tmp_path, base: str, mode: str, size: str = "1600,1000") -> dict:
     out = dump_dom(
-        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+        [BROWSER, "--headless=new", *gpu_flags(),
          "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
          f"--user-data-dir={tmp_path / 'prof'}", f"--window-size={size}", "--virtual-time-budget=90000",
          "--dump-dom", f"{base}/web/3d/ws_v/a/index.html?build=p2_pick&lookcheck={mode}&nodense=1&shadows=0"],
