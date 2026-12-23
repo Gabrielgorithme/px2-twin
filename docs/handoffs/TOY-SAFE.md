@@ -41,6 +41,7 @@ judge the part by.
 - **Failed, not from this task:** `test_toy_accuracy.py::test_play_accuracy`, 85 differences between Play and the timeline. Winder's
   suite got the same 85 on main at `0d60943b` and `a21d8f5c`, before this branch, and passed at `633c3d6d` (`winder_suite.jsonl`):
   CAD-RESYNC-NEXT's merge broke it. It is missing from `MAIN_RED.md`.
+  TIMELINE-GAPS (merged since) reworked that agreement; the test was not run again here.
 - **No result:** `test_outline_merge.py`, cut off at 200 s here (it takes about 260 s). The slide moves one outlined part, so it
   should be read in the suite at merge.
 
@@ -62,6 +63,9 @@ Checked at the bake by cutting `TriggerLeft#1` at y 4.1 against a Ø4 bolt at th
   re-key every build. It adds one checkbox inside the More menu.
 - 2026-12-23 Decided: one new file baked with the toy code, so the latch, trigger, trigger-load and bolt-rail packs were baked again
   (shared cache; their numbers do not change).
+
+- 2026-12-23 Decided (merge with main): PLAY-LOAD-FORCES' "Load bolt" slide and its marker sit beside the safety switch; both
+  files had a constant `SLIDE_S` (0.5 s crossbow bolt, 0.15 s safety), so the safety's is imported as `SAFE_SLIDE_S`. No value changed.
 
 ## Next steps
 None.
