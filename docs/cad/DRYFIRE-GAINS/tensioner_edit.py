@@ -1,5 +1,5 @@
 """DRYFIRE-GAINS: Tensioner. Rear corner of the plate R3 -> R3.25 (R3.3 and up breaks Fillet25), one dimension of his sketch.
-Outer size unchanged. The 1 mm wider nose round the knob slot is `tensioner_nose_edit.py`, used instead of this one, not after it."""
+Outer size unchanged."""
 EDITS = ["Components/Tensioner.SLDPRT"]
 KEEP = {"D2@Sketch10": 10.0, "D3@Sketch10": 10.45, "D1@Sketch7": 3.05, "D4@Sketch7": 7.158, "D1@Fillet25": 3.5, "D1@Fillet_RearCornerEdge": 1.5}
 

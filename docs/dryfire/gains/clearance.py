@@ -52,6 +52,7 @@ def to_B(part, p):
 
 def main():
     import trimesh
+    from scipy.spatial import cKDTree
     from docs.dryfire.gains.cases import step
     from tools import fe
     from tools.fe.twin import part_mesh
@@ -69,7 +70,10 @@ def main():
         part, shape = a.split(":")
         old, new = surf(step(model[part], "old")), surf(step(model[part], shape))
         p = np.r_[new.vertices, new.triangles_center]
-        d = -trimesh.proximity.signed_distance(old, p)
+        # faces both shapes share mesh identically: only points with no twin on the old shape are measured, 300 at a time (memory)
+        p = p[cKDTree(np.r_[old.vertices, old.triangles_center]).query(p)[0] > 1e-6]
+        print(a, len(p), "points", flush=True)
+        d = np.concatenate([-trimesh.proximity.signed_distance(old, p[i:i + 300]) for i in range(0, len(p), 300)])
         q = p[d > 0.03]
         b = to_B(part, q)
         own = min(M, key=lambda n: np.abs(np.array(M[n].bounds) - np.array([to_B(part, new.vertices).min(0), to_B(part, new.vertices).max(0)])).max())
@@ -77,7 +81,7 @@ def main():
         for n, m in M.items():
             if n == own or (m.bounds[0] > b.max(0) + 8).any() or (m.bounds[1] < b.min(0) - 8).any():
                 continue
-            _, dd, _ = trimesh.proximity.closest_point(m, b)
+            dd = np.concatenate([trimesh.proximity.closest_point(m, b[i:i + 300])[1] for i in range(0, len(b), 300)])
             i = int(np.argmin(dd))
             inside = bool(m.is_watertight and m.contains(b[[i]])[0])
             rows.append([n, round(float(-dd[i] if inside else dd[i]), 2), b[i].round(2).tolist()])

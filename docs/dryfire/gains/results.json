@@ -202,6 +202,22 @@
      -5.58,
      -8.99
     ]
+   ],
+   "limb slot's face over the bore, tension": [
+    503.6,
+    [
+     10.58,
+     -2.55,
+     -10.09
+    ]
+   ],
+   "limb slot's face over the bore, von Mises": [
+    472.2,
+    [
+     10.91,
+     -2.55,
+     -9.99
+    ]
    ]
   }
  },
@@ -377,6 +393,367 @@
      -194.63,
      -36.42,
      11.25
+    ]
+   ]
+  }
+ },
+ "clamp:g1": {
+  "key": "ad94f111564a627b",
+  "step_sha256": "cb452eceb17b56619c58f77d89305a685c6bf5254d242c27b3ad8cfcdd0784f1",
+  "n_nodes": 115907,
+  "limit_MPa": 460.0,
+  "solver_peak": 337.7262739738944,
+  "converged": null,
+  "change_pct": null,
+  "equilibrium_ok": true,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 1638.6 MPa at (-67.66, 83.37, 35.42) mm (dist clamp 0.42 mm, contact 0.00 mm) EXCEEDS peak_in 337.7 MPa \u2014 check peak_in selector bounds",
+   "stabilizer reaction leakage on FIX2 (61 nodes): carries 78.97 N (3.5% > 2% of 2267.2 N load, vector (-1.05e-13, 3.73e-12, -78.97) N) \u2014 primary load path is shorted to ground"
+  ],
+  "spots_MPa": {
+   "round and floor, tension (z > -9.52)": [
+    312.1,
+    [
+     11.96,
+     -5.45,
+     -9.33
+    ]
+   ],
+   "bore wall, tension (z < -9.52)": [
+    265.3,
+    [
+     8.14,
+     -5.36,
+     -12.1
+    ]
+   ],
+   "round and pin-end edge, von Mises (mostly compression)": [
+    1638.6,
+    [
+     12.42,
+     -5.93,
+     -9.49
+    ]
+   ],
+   "wall by the limb slot, von Mises": [
+    337.7,
+    [
+     10.88,
+     -5.55,
+     -1.21
+    ]
+   ],
+   "wall by the limb slot, z -9..-7, von Mises": [
+    436.8,
+    [
+     12.85,
+     -5.43,
+     -9.0
+    ]
+   ],
+   "limb slot's face over the bore, tension": [
+    495.4,
+    [
+     10.66,
+     -2.55,
+     -9.78
+    ]
+   ],
+   "limb slot's face over the bore, von Mises": [
+    468.4,
+    [
+     10.66,
+     -2.55,
+     -9.78
+    ]
+   ]
+  }
+ },
+ "slot:old": {
+  "key": "8e7c91c5cb3da72d",
+  "step_sha256": "706941b5fda2225008cda312eeb879df58b847fc592329d17b34a8f7258cc673",
+  "n_nodes": 39256,
+  "limit_MPa": 460.0,
+  "solver_peak": 1065.9941268734785,
+  "converged": null,
+  "change_pct": null,
+  "equilibrium_ok": true,
+  "warnings": [],
+  "spots_MPa": {
+   "slot wall": [
+    407.0,
+    [
+     -187.98,
+     36.09,
+     17.0
+    ]
+   ],
+   "slot bottom rim": [
+    209.3,
+    [
+     -193.64,
+     42.36,
+     10.4
+    ]
+   ],
+   "slot chamfer": [
+    385.6,
+    [
+     -187.83,
+     36.06,
+     17.12
+    ]
+   ],
+   "within 4.5 mm": [
+    407.0,
+    [
+     -187.98,
+     36.09,
+     17.0
+    ]
+   ],
+   "wing outside 4.5 mm (old mask)": [
+    313.3,
+    [
+     -186.74,
+     35.97,
+     18.0
+    ]
+   ],
+   "top face": [
+    348.5,
+    [
+     -187.75,
+     35.02,
+     18.0
+    ]
+   ],
+   "bottom face": [
+    209.3,
+    [
+     -193.64,
+     42.36,
+     10.4
+    ]
+   ],
+   "at the old peak": [
+    407.0,
+    [
+     -187.61,
+     36.46,
+     16.79
+    ]
+   ],
+   "slot edge, highest tension (s1)": [
+    414.0,
+    [
+     -187.84,
+     36.22,
+     16.68
+    ]
+   ],
+   "wing beyond 8.5 mm of F": [
+    228.7,
+    [
+     -203.48,
+     39.67,
+     17.0
+    ]
+   ],
+   "root and leg start, y 9-21": [
+    409.7,
+    [
+     -218.39,
+     12.3,
+     18.34
+    ]
+   ],
+   "nose outer side (r > 5.5, z 10.4-18)": [
+    248.3,
+    [
+     -188.59,
+     32.92,
+     18.0
+    ]
+   ],
+   "screw": {
+    "tension_N": 4487,
+    "shear_N": 865
+   }
+  }
+ },
+ "slot:t110_325": {
+  "key": "24895cc1195f9c52",
+  "step_sha256": "c8deaf92a031e21f0dc2f95c43c507e1226f9b05a3a8e6ac91f54cfd61177c8a",
+  "n_nodes": 39023,
+  "limit_MPa": 460.0,
+  "solver_peak": 1071.6685167418466,
+  "converged": null,
+  "change_pct": null,
+  "equilibrium_ok": true,
+  "warnings": [],
+  "spots_MPa": {
+   "slot wall": [
+    417.0,
+    [
+     -188.1,
+     40.77,
+     17.0
+    ]
+   ],
+   "slot bottom rim": [
+    239.7,
+    [
+     -193.64,
+     42.36,
+     10.4
+    ]
+   ],
+   "slot chamfer": [
+    349.7,
+    [
+     -187.83,
+     36.06,
+     17.12
+    ]
+   ],
+   "within 4.5 mm": [
+    417.0,
+    [
+     -188.1,
+     40.77,
+     17.0
+    ]
+   ],
+   "wing outside 4.5 mm (old mask)": [
+    294.7,
+    [
+     -186.74,
+     35.97,
+     18.0
+    ]
+   ],
+   "top face": [
+    330.5,
+    [
+     -187.75,
+     35.02,
+     18.0
+    ]
+   ],
+   "bottom face": [
+    239.7,
+    [
+     -193.64,
+     42.36,
+     10.4
+    ]
+   ],
+   "at the old peak": [
+    369.5,
+    [
+     -187.61,
+     36.46,
+     16.79
+    ]
+   ],
+   "slot edge, highest tension (s1)": [
+    376.3,
+    [
+     -187.84,
+     36.22,
+     16.68
+    ]
+   ],
+   "wing beyond 8.5 mm of F": [
+    217.4,
+    [
+     -203.48,
+     39.67,
+     17.0
+    ]
+   ],
+   "root and leg start, y 9-21": [
+    374.6,
+    [
+     -218.24,
+     12.73,
+     18.33
+    ]
+   ],
+   "nose outer side (r > 5.5, z 10.4-18)": [
+    233.3,
+    [
+     -189.47,
+     32.77,
+     18.0
+    ]
+   ],
+   "screw": {
+    "tension_N": 4502,
+    "shear_N": 833
+   }
+  }
+ },
+ "corner:t105_325": {
+  "key": "2be2f02f08af4598",
+  "step_sha256": "bc3446f839e760807232e4d1bbd12f334d33b63a4a461ad46e96f5a207171294",
+  "n_nodes": 315594,
+  "limit_MPa": 460.0,
+  "solver_peak": 104.23444664826258,
+  "converged": null,
+  "change_pct": null,
+  "equilibrium_ok": true,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 121.1 MPa at (-194.60, 36.32, 10.72) mm (dist clamp 40.08 mm, contact n/a) EXCEEDS peak_in 104.2 MPa \u2014 check peak_in selector bounds"
+  ],
+  "spots_MPa": {
+   "corner +y": [
+    362.7,
+    [
+     -218.78,
+     11.89,
+     18.51
+    ]
+   ],
+   "corner -y": [
+    361.7,
+    [
+     -218.77,
+     -12.01,
+     18.52
+    ]
+   ],
+   "root elsewhere +y": [
+    338.4,
+    [
+     -195.22,
+     19.68,
+     18.83
+    ]
+   ],
+   "root elsewhere -y": [
+    345.3,
+    [
+     -215.74,
+     -20.55,
+     18.1
+    ]
+   ],
+   "wing +y": [
+    421.6,
+    [
+     -194.6,
+     36.32,
+     10.72
+    ]
+   ],
+   "wing -y": [
+    392.0,
+    [
+     -194.6,
+     -36.42,
+     10.72
     ]
    ]
   }

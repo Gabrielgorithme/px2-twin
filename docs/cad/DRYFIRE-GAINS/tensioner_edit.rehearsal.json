@@ -1,8 +1,8 @@
 {
  "task": "DRYFIRE-GAINS-DRAFT",
- "made": "2026-12-23T05:36:31",
+ "made": "2026-12-23T06:04:30",
  "script": "tensioner_edit.py",
- "script_sha256": "d64be3e7e6178b28fa58adc8ba109d59a1cd1d144fed2a95adeec4bba05e1532",
+ "script_sha256": "40960386b249575c005f03e995b79b1c2cfab3f1dd595d3d1a4311f774cfbbe8",
  "sw_half_sha256": "b843d33d97a325fc0be606e0483f47ff1dca7a61d1c791e6963810e6bad8c3d8",
  "edits": [
   "Components/Tensioner.SLDPRT"
@@ -10,7 +10,7 @@
  "start": {
   "Components/Tensioner.SLDPRT": "02bd291f2461d8a727a26ab760f507c7a7e37af8a85daf1776105aa07bb451b7"
  },
- "job_dir": "C:/PX2work/sw_jobs/DRYFIRE-GAINS-DRAFT/r_20261223_053506",
+ "job_dir": "C:/PX2work/sw_jobs/DRYFIRE-GAINS-DRAFT/r_20261223_060325",
  "ok": true,
  "why": [],
  "saved": [
@@ -373,6 +373,6 @@
   "slot_wall_faces": 6
  },
  "end": {
-  "Components/Tensioner.SLDPRT": "8f55da53b469114d7b48b371de59f423db1620dcce394b8727806053a2f7b5be"
+  "Components/Tensioner.SLDPRT": "4894a64b23bff5fcd9a3be2e4287847acc6b10c95a6ae325a848c5fbc4a683e0"
  }
 }

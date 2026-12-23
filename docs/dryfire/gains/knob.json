@@ -1,7 +1,7 @@
 {
  "L1 d0 rh5.9": {
   "n_tet": 84736,
-  "secs": 534.7,
+  "secs": 635.5,
   "peak_mem_GB": 1.73,
   "cases": {
    "dry 3481 | eye | preload 4.167 kN": {
@@ -12,9 +12,51 @@
      3.614
     ],
     "u": 0.966,
+    "groove_side": [
+     406.75,
+     [
+      -6.349,
+      0.0,
+      2.962
+     ]
+    ],
+    "under_head": [
+     444.4,
+     [
+      -5.633,
+      1.802,
+      3.614
+     ]
+    ],
     "lower_ring_MPa": 415.32,
     "groove_MPa": 183.75,
-    "cone_open": 0.0
+    "cone_open": 0.0,
+    "surface": {
+     "groove flank": [
+      389.4,
+      [
+       -6.38,
+       0.0,
+       3.0
+      ]
+     ],
+     "cone, clear of the head rim": [
+      195.3,
+      [
+       -2.77,
+       3.35,
+       2.05
+      ]
+     ],
+     "cone, at the head rim": [
+      393.4,
+      [
+       -5.66,
+       1.76,
+       3.63
+      ]
+     ]
+    }
    },
    "dry 3481 | eye_cos | preload 4.167 kN": {
     "MPa": 521.34,
@@ -24,9 +66,51 @@
      3.614
     ],
     "u": 1.133,
+    "groove_side": [
+     507.58,
+     [
+      -6.349,
+      0.0,
+      2.962
+     ]
+    ],
+    "under_head": [
+     521.34,
+     [
+      -5.633,
+      1.802,
+      3.614
+     ]
+    ],
     "lower_ring_MPa": 495.06,
     "groove_MPa": 223.22,
-    "cone_open": 0.0
+    "cone_open": 0.0,
+    "surface": {
+     "groove flank": [
+      485.6,
+      [
+       -6.32,
+       0.0,
+       2.92
+      ]
+     ],
+     "cone, clear of the head rim": [
+      229.5,
+      [
+       -4.3,
+       0.15,
+       2.01
+      ]
+     ],
+     "cone, at the head rim": [
+      474.9,
+      [
+       -5.89,
+       0.74,
+       3.63
+      ]
+     ]
+    }
    },
    "dry 3481 | eye | preload 5.833 kN": {
     "MPa": 480.33,
@@ -36,9 +120,51 @@
      3.614
     ],
     "u": 1.044,
+    "groove_side": [
+     417.12,
+     [
+      -6.349,
+      0.0,
+      2.962
+     ]
+    ],
+    "under_head": [
+     480.33,
+     [
+      -5.633,
+      1.802,
+      3.614
+     ]
+    ],
     "lower_ring_MPa": 511.86,
     "groove_MPa": 223.04,
-    "cone_open": 0.0
+    "cone_open": 0.0,
+    "surface": {
+     "groove flank": [
+      400.6,
+      [
+       -6.38,
+       0.0,
+       3.0
+      ]
+     ],
+     "cone, clear of the head rim": [
+      249.6,
+      [
+       -4.02,
+       1.58,
+       2.01
+      ]
+     ],
+     "cone, at the head rim": [
+      427.0,
+      [
+       -5.66,
+       1.76,
+       3.63
+      ]
+     ]
+    }
    },
    "dry 3481 | eye_cos | preload 5.833 kN": {
     "MPa": 556.86,
@@ -48,9 +174,51 @@
      3.614
     ],
     "u": 1.211,
+    "groove_side": [
+     517.01,
+     [
+      -6.349,
+      0.0,
+      2.962
+     ]
+    ],
+    "under_head": [
+     556.86,
+     [
+      -5.633,
+      1.802,
+      3.614
+     ]
+    ],
     "lower_ring_MPa": 593.89,
     "groove_MPa": 259.78,
-    "cone_open": 0.0
+    "cone_open": 0.0,
+    "surface": {
+     "groove flank": [
+      495.1,
+      [
+       -6.38,
+       0.0,
+       3.0
+      ]
+     ],
+     "cone, clear of the head rim": [
+      283.7,
+      [
+       -4.3,
+       0.15,
+       2.01
+      ]
+     ],
+     "cone, at the head rim": [
+      507.3,
+      [
+       -5.89,
+       0.74,
+       3.63
+      ]
+     ]
+    }
    },
    "shot 1416 | eye | preload 4.167 kN": {
     "MPa": 235.75,
@@ -60,9 +228,51 @@
      3.614
     ],
     "u": 0.697,
+    "groove_side": [
+     183.9,
+     [
+      -6.349,
+      0.0,
+      2.962
+     ]
+    ],
+    "under_head": [
+     235.75,
+     [
+      -5.633,
+      1.802,
+      3.614
+     ]
+    ],
     "lower_ring_MPa": 314.23,
     "groove_MPa": 133.69,
-    "cone_open": 0.0
+    "cone_open": 0.0,
+    "surface": {
+     "groove flank": [
+      178.7,
+      [
+       -6.33,
+       0.21,
+       2.94
+      ]
+     ],
+     "cone, clear of the head rim": [
+      160.6,
+      [
+       -4.02,
+       1.58,
+       2.01
+      ]
+     ],
+     "cone, at the head rim": [
+      211.7,
+      [
+       -5.66,
+       1.76,
+       3.63
+      ]
+     ]
+    }
    },
    "shot 1416 | eye_cos | preload 4.167 kN": {
     "MPa": 266.33,
@@ -72,9 +282,51 @@
      3.614
     ],
     "u": 0.788,
+    "groove_side": [
+     223.03,
+     [
+      -6.349,
+      0.0,
+      2.962
+     ]
+    ],
+    "under_head": [
+     266.33,
+     [
+      -5.633,
+      1.802,
+      3.614
+     ]
+    ],
     "lower_ring_MPa": 348.82,
     "groove_MPa": 148.48,
-    "cone_open": 0.0
+    "cone_open": 0.0,
+    "surface": {
+     "groove flank": [
+      215.0,
+      [
+       -6.38,
+       0.0,
+       3.0
+      ]
+     ],
+     "cone, clear of the head rim": [
+      173.9,
+      [
+       -4.3,
+       0.15,
+       2.01
+      ]
+     ],
+     "cone, at the head rim": [
+      243.0,
+      [
+       -5.89,
+       0.74,
+       3.63
+      ]
+     ]
+    }
    },
    "shot 1416 | eye | preload 5.833 kN": {
     "MPa": 274.7,
@@ -84,9 +336,51 @@
      3.614
     ],
     "u": 0.813,
+    "groove_side": [
+     200.48,
+     [
+      -6.349,
+      0.0,
+      2.962
+     ]
+    ],
+    "under_head": [
+     274.7,
+     [
+      -5.633,
+      1.802,
+      3.614
+     ]
+    ],
     "lower_ring_MPa": 414.33,
     "groove_MPa": 173.94,
-    "cone_open": 0.0
+    "cone_open": 0.0,
+    "surface": {
+     "groove flank": [
+      197.6,
+      [
+       -6.33,
+       0.21,
+       2.94
+      ]
+     ],
+     "cone, clear of the head rim": [
+      215.6,
+      [
+       -4.02,
+       1.58,
+       2.01
+      ]
+     ],
+     "cone, at the head rim": [
+      249.2,
+      [
+       -5.89,
+       0.31,
+       3.6
+      ]
+     ]
+    }
    },
    "shot 1416 | eye_cos | preload 5.833 kN": {
     "MPa": 304.76,
@@ -96,9 +390,51 @@
      3.614
     ],
     "u": 0.902,
+    "groove_side": [
+     237.85,
+     [
+      -6.349,
+      0.0,
+      2.962
+     ]
+    ],
+    "under_head": [
+     304.76,
+     [
+      -5.633,
+      1.802,
+      3.614
+     ]
+    ],
     "lower_ring_MPa": 448.91,
     "groove_MPa": 188.62,
-    "cone_open": 0.0
+    "cone_open": 0.0,
+    "surface": {
+     "groove flank": [
+      232.1,
+      [
+       -6.33,
+       0.21,
+       2.94
+      ]
+     ],
+     "cone, clear of the head rim": [
+      228.4,
+      [
+       -4.3,
+       0.15,
+       2.01
+      ]
+     ],
+     "cone, at the head rim": [
+      280.9,
+      [
+       -5.89,
+       0.31,
+       3.6
+      ]
+     ]
+    }
    }
   }
  },

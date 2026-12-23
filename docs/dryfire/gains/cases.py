@@ -8,7 +8,7 @@ docs/dryfire/rejudge/table.md names, at the real cord's dry-fire peak (EA 313 kN
 - slot:   TENSIONER-SLOT-NOSE's contact model of the knob slot at 3481 N, elastic;
 - corner: TENSIONER-CORNER's linear model of the rear corner, per kN.
 
-    python -m docs.dryfire.gains.cases <model>:<shape>[:fine] ...     -> results.json
+    python -m docs.dryfire.gains.cases <model>:<shape>[:2] ...   (:2 = second mesh density)     -> results.json
 """
 from __future__ import annotations
 
@@ -84,7 +84,8 @@ def build_clamp(gmsh, shape="old"):
 
 def clamp(shape, fine=False):
     from docs.bow_cad import clamp_r05_fe as C
-    c = C.case(PIN, 0.10 if fine else 0.12, False, f"DG_clamp_{shape}" + ("_fine" if fine else ""))
+    """h 0.12 mm in the blind bore's end (the row's mesh); the second density is a coarser 0.18 (0.08 not run, for time)."""
+    c = C.case(PIN, 0.18 if fine else 0.12, False, f"DG_clamp_{shape}" + ("_h018" if fine else ""))
     c["geometry"] = {"py": "docs.dryfire.gains.cases:build_clamp", "args": {"shape": shape}, "cache_tag": tag("clamp", shape)}
     return c
 
