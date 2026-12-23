@@ -1,0 +1,40 @@
+{
+ "status": "open",
+ "date": "2026-12-23",
+ "tag": "slidermate",
+ "task": "SLIDER-STOP-MATE",
+ "record": "data/cad_sync/pending/2026-12-23_slidermate.json",
+ "refused": [
+  "BackerFlatHSS2x4",
+  "M4x14",
+  "SearNeedle",
+  "StopBlock98A"
+ ],
+ "registry_entries": [
+  "3x10 Dowel",
+  "Sear",
+  "TriggerSpring"
+ ],
+ "findings": [
+  "BackerFlatHSS2x4: placement of A. Slider-1/BackerFlatHSS2x4-1 in Load  -> moved 0.0003 mm, rotation 7.06e-06. No automatic re-validation: needs a task (re-run TRIG-HW's latch twin (docs/trigger_hw/) with the new stop positions / spring geometry).",
+  "M4x14: placement of A. Cam-1/M4x14-1 in Load  -> moved 0.0000 mm, rotation 2.64e-05. No automatic re-validation: needs a task (re-check TIP-PIN's pin and CAD-GAB2B's screw engagement with the new hardware).",
+  "M4x14: placement of A. Cam-1/M4x14-2 in Load  -> moved 0.0000 mm, rotation 2.64e-05. No automatic re-validation: needs a task (re-check TIP-PIN's pin and CAD-GAB2B's screw engagement with the new hardware).",
+  "M4x14: placement of A. Cam-1/M4x14-3 in Load  -> moved 0.0000 mm, rotation 2.64e-05. No automatic re-validation: needs a task (re-check TIP-PIN's pin and CAD-GAB2B's screw engagement with the new hardware).",
+  "M4x14: placement of A. Cam-1/M4x14-4 in Load  -> moved 0.0000 mm, rotation 2.64e-05. No automatic re-validation: needs a task (re-check TIP-PIN's pin and CAD-GAB2B's screw engagement with the new hardware).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-1 in Load  -> moved 2.8764 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-2 in Load  -> moved 2.8764 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-3 in Load  -> moved 2.8764 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-4 in Load  -> moved 2.8764 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-5 in Load  -> moved 2.8764 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-6 in Load  -> moved 2.8764 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-7 in Load  -> moved 2.8764 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-8 in Load  -> moved 2.8764 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-9 in Load  -> moved 2.8764 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "StopBlock98A: placement of A. Slider-1/StopBlock98A-1 in Load  -> moved 0.0003 mm, rotation 7.06e-06. No automatic re-validation: needs a task (re-run TRIG-HW's latch twin (docs/trigger_hw/) with the new stop positions / spring geometry)."
+ ],
+ "todo": [],
+ "clear_by": [
+  "re-validate each part (python -m tools.cad_sync sim <part>, or the task its registry recipe names), then: python -m tools.cad_sync accept <parts> --by <task> --record data/cad_sync/pending/2026-12-23_slidermate.json",
+  "python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-23_slidermate.pending.json --by <task> (closes only when the guard on this record passes against the reference)"
+ ]
+}
