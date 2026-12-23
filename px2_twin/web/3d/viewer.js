@@ -1239,12 +1239,16 @@ function computeExtraForces(frLive = null, sampleLive = null) {
 function renderForceFamilies() {
   const el = $("force-families");
   if (!el) return;
-  const fr = S.cur?.frame;
-  const present = new Set([...(fr?.forces || []).map((f) => familyOf(f.key)), ...S.extraForces.map((x) => x.family), ...(fr?.valueOnly || []).map((f) => familyOf(f.key))]);
+  const fr = shownFrame();
+  const present = new Set([...(fr?.forces || []).map((f) => familyOf(f.key)), ...shownExtra().map((x) => x.family), ...(fr?.valueOnly || []).map((f) => familyOf(f.key))]);
   const fams = [...FORCE_FAMILIES, OTHER_FAMILY].filter((f) => f !== OTHER_FAMILY || present.has("other"));
   el.innerHTML = fams.map((f) => `<label class="ff ${present.has(f.key) ? "" : "absent"}" title="${present.has(f.key) ? "" : "none at this sample"}"><input type="checkbox" data-family="${f.key}" ${S.forceFamiliesOff.has(f.key) ? "" : "checked"}> ${f.label}</label>`).join("");
   el.querySelectorAll("input[data-family]").forEach((cb) => cb.addEventListener("change", () => setForceFamily(cb.dataset.family, cb.checked)));
 }
+
+// PLAY-LOAD-FORCES: the frame and the placed arrows on screen: Play's while it is on, else the timeline's
+const shownFrame = () => S.toyFrame || S.cur?.frame || null;
+const shownExtra = () => (S.toyFrame ? S.toyExtraForces : S.extraForces);
 
 function setForceFamily(key, on) {
   if (on) S.forceFamiliesOff.delete(key);
@@ -1282,8 +1286,8 @@ renderer.domElement.addEventListener("pointermove", (e) => {
     return;
   }
   const fk = pickForceAt(e.clientX, e.clientY);
-  const f = fk && S.cur?.frame?.forces?.find((x) => x.key === fk);
-  const x = fk && !f && S.extraForces.find((q) => q.key === fk);
+  const f = fk && shownFrame()?.forces?.find((x) => x.key === fk);
+  const x = fk && !f && shownExtra().find((q) => q.key === fk);
   if (!f && !x) {
     tip.hidden = true;
     return;
@@ -1382,8 +1386,8 @@ function buildOverlayToggles() {
 function overlayCtx() {
   return {
     contract: S.contract,
-    frame: S.cur?.frame || null,
-    drawFrame: S.drawFrame || S.cur?.frame || null,
+    frame: shownFrame(),
+    drawFrame: S.toyFrame || S.drawFrame || S.cur?.frame || null,
     groundZ: bbox.min.z - 2,
     look: S.look,
     forceScale: S.forceScale,
@@ -1396,7 +1400,7 @@ function overlayCtx() {
     onFeStress: onFeStressOverlay,
     onFeMesh: onFeMeshOverlay,
     forceFamiliesOff: S.forceFamiliesOff,
-    extraForces: S.extraForces,
+    extraForces: shownExtra(),
   };
 }
 
@@ -1651,8 +1655,13 @@ function applyLive(payload, opts = null) {
     return f;
   });
   perf.time("toy.overlays", () => {
+    if (payload.arrows) { // PLAY-LOAD-FORCES: string, cable, nut and latch forces (toy/arrows.js)
+      frame.forces.push(...payload.arrows.forces);
+      frame.contacts.push(...payload.arrows.contacts);
+    }
     S.toyExtraForces = computeExtraForces(frame, payload.samples[0]); // the hand arrow, placed from the live sample
-    overlays.update({ ...overlayCtx(), frame, drawFrame: frame, extraForces: S.toyExtraForces });
+    S.toyFrame = frame;
+    overlays.update(overlayCtx());
   });
   shadowDirty();
   if (fast && opts.now) drawNow();
@@ -1776,7 +1785,7 @@ async function enterPlayOnce() {
   };
   const { enterPlay: enter } = await loadToy();
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, liveWindows, build: BUILD,
-    useLive, endLive: () => { S._windowsDue = null; S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
+    useLive, endLive: () => { S._windowsDue = null; S.toyFrame = null; S.toyExtraForces = []; S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
     liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
     liveFe, feOn: () => !!(S.feStressOn && S.feStress?.hasFields()), feView: () => S.feStress, // TOY-FE
     progress: (text) => playMessage(text), afterLeave: () => wasPlaying && playback.play() });

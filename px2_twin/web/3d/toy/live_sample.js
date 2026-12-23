@@ -263,8 +263,8 @@ LiveSample.prototype.setHand = function setHand({ F, gripMm, qsPull, qsReturn, q
 // TOY-LATCH: the latch in the live sample. Nut, sear and trigger poses as the timeline writes them (origin at the
 // pivot, axis [0, -1, 0], contract angle = - latch_contact angle), from latch.js latchView (the toy pack part=latch,
 // latch_contact's states); the hand-over forces as the timeline's scalars (string_on_carriage_N, string_on_nut_N,
-// string_handover_phase); the holder. The contact points (nut_sear, sear_trigger) and the bushing outlines are not in
-// the latch pack: listed as missing while the latch is live (no invented geometry).
+// string_handover_phase); the holder. The bushing outlines are not in the latch pack: listed as missing while the
+// latch is live (no invented geometry). The two contacts are drawn by toy/arrows.js.
 const LATCH_SRC = "toy pack part=latch (TOY-LATCH-TAB: latch_contact states on carriage travel; reversal rule)";
 const HO_SRC = "toy pack part=latch (STR-HAND hand-over split, px2_twin.core.string_handover)";
 
@@ -298,8 +298,8 @@ LiveSample.prototype.setLatch = function setLatch(v, { holder, hoPhase, tmm, src
     delete sc.string_on_carriage_N;
     delete sc.string_on_nut_N;
   }
-  if (!s.missing.some((m) => m.item === "latch contacts")) {
-    s.missing.push({ item: "latch contacts", reason: "nut_sear / sear_trigger contact points and the carriage bushing outlines are not in the toy pack part=latch (poses and the closer bushing's nearest point only); not drawn in Play", owner: "TOY-LATCH" });
+  if (!s.missing.some((m) => m.item === "carriage bushing outlines")) {
+    s.missing.push({ item: "carriage bushing outlines", reason: "not in the toy pack part=latch (poses and the closer bushing's nearest point only); not drawn in Play. The nut-sear and sear-trigger contacts are drawn from the timeline's samples (toy/arrows.js)", owner: "TOY-LATCH" });
   }
 };
 
@@ -309,6 +309,7 @@ LiveSample.prototype.setBowHeld = function setBowHeld(ts, why) {
   const s = this.sample;
   if (this.bowOn === "held") return;
   this.bowOn = "held";
+  this.payload.bowSerial++; // PLAY-LOAD-FORCES: the drawn string moves too (it stayed at brace after "Cocked")
   const tag = (o) => ({ ...JSON.parse(JSON.stringify(o)), basis: "held", source: `${o.source || "timeline"} (held: ${why})` });
   for (const id of ["cam_left", "cam_right", "limb_tip_left", "limb_tip_right"]) if (ts.poses[id]) s.poses[id] = tag(ts.poses[id]);
   for (const k of Object.keys(s.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) delete s.shapes[k];
