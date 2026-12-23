@@ -1,0 +1,663 @@
+{
+ "task": "SEAR-ROUNDS-DRAFT",
+ "made": "2026-12-23T03:07:17",
+ "script": "edit.py",
+ "script_sha256": "8872619c706e0455ad3ef559e5231489accde3447e1c4fa8e1a0863c5a4f861b",
+ "sw_half_sha256": "b843d33d97a325fc0be606e0483f47ff1dca7a61d1c791e6963810e6bad8c3d8",
+ "edits": [
+  "Components/Sear.SLDPRT"
+ ],
+ "start": {
+  "Components/Sear.SLDPRT": "adea466f7b8d51fcd238f094cd31007b1f1e685616a60044381f929b1aae81cb"
+ },
+ "job_dir": "C:/PX2work/sw_jobs/SEAR-ROUNDS-DRAFT/r_20261223_030631",
+ "ok": true,
+ "why": [],
+ "saved": [
+  "Components/Sear.SLDPRT"
+ ],
+ "revision": "33.5.0",
+ "files": {
+  "Components/Sear.SLDPRT": {
+   "changes": {
+    "dims": {
+     "D13@CheekSketch@Sear.Part": [
+      0.75,
+      1.5
+     ],
+     "D15@CheekSketch@Sear.Part": [
+      1.135549,
+      1.355154
+     ],
+     "D19@CheekSketch@Sear.Part": [
+      1.275445,
+      1.537165
+     ],
+     "D22@CheekSketch@Sear.Part": [
+      2.0,
+      2.2
+     ],
+     "D24@Sketch1@Sear.Part": [
+      0.506228,
+      0.379847
+     ],
+     "D25@Sketch1@Sear.Part": [
+      0.063048,
+      0.088085
+     ],
+     "D26@Sketch1@Sear.Part": [
+      0.267075,
+      0.292112
+     ],
+     "D29@Sketch1@Sear.Part": [
+      0.755957,
+      0.882339
+     ],
+     "D32@Sketch1@Sear.Part": [
+      0.079816,
+      0.104853
+     ],
+     "D7@Sketch1@Sear.Part": [
+      2.0,
+      2.2
+     ],
+     "SpringFlank@CheekSketch@Sear.Part": [
+      null,
+      2.0
+     ],
+     "SpringFlank@Sketch1@Sear.Part": [
+      null,
+      2.0
+     ]
+    },
+    "volume_mm3": [
+     952.42,
+     959.171
+    ],
+    "mass_g": [
+     2.6763,
+     2.6953
+    ],
+    "box_mm": [
+     [
+      -6.598999,
+      -10.269853,
+      -0.18,
+      8.4122,
+      10.9442,
+      10.68
+     ],
+     [
+      -6.598999,
+      -10.269855,
+      -0.18,
+      8.6122,
+      11.1442,
+      10.68
+     ]
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "7075-T6 (SN)": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "Sketch1": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Extrude1": [
+      "Extrusion",
+      false
+     ],
+     "Sketch2": [
+      "ProfileFeature",
+      true
+     ],
+     "Cut-Extrude1": [
+      "Cut",
+      true
+     ],
+     "Sketch3": [
+      "ProfileFeature",
+      true
+     ],
+     "Sear mid plane": [
+      "RefPlane",
+      false
+     ],
+     "CheekSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Cheek-Extrude": [
+      "ICE",
+      false
+     ],
+     "Cheek-Mirror": [
+      "MirrorSolid",
+      false
+     ],
+     "ForkSlotSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Sketch_LobeStep": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-LobeStep": [
+      "ICE",
+      false
+     ],
+     "Combine plates": [
+      "CombineBodies",
+      false
+     ],
+     "Split at sear mid plane": [
+      "Split",
+      false
+     ],
+     "Pivot boss +Y sketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Pivot boss +Y": [
+      "ICE",
+      false
+     ],
+     "Pivot boss -Y sketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Pivot boss -Y": [
+      "ICE",
+      false
+     ],
+     "LockPin optionA sketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-LockPin optionA": [
+      "ICE",
+      false
+     ],
+     "Sketch_StopLug": [
+      "ProfileFeature",
+      false
+     ],
+     "Lug -Y": [
+      "ICE",
+      false
+     ],
+     "Lug +Y": [
+      "ICE",
+      false
+     ],
+     "Sketch_StopLug<2>": [
+      "ProfileFeature",
+      false
+     ],
+     "Combine lug -Y": [
+      "CombineBodies",
+      false
+     ],
+     "Combine lug +Y": [
+      "CombineBodies",
+      false
+     ],
+     "Fillet lug root R1 +Y": [
+      "Fillet",
+      false
+     ],
+     "Fillet lug outer R1 +Y": [
+      "Fillet",
+      false
+     ],
+     "Fillet lug root centre R1 -Y": [
+      "Fillet",
+      false
+     ],
+     "Fillet lug root cheek R1 -Y": [
+      "Fillet",
+      false
+     ],
+     "Fillet lug outer centre R1 -Y": [
+      "Fillet",
+      false
+     ],
+     "Fillet lug outer cheek R1 -Y": [
+      "Fillet",
+      false
+     ],
+     "Sketch_LugZone": [
+      "ProfileFeature",
+      false
+     ],
+     "LugZone cheek level": [
+      "ICE",
+      false
+     ],
+     "Centre outline at cheek level": [
+      "ICE",
+      false
+     ],
+     "Sketch1<2>": [
+      "ProfileFeature",
+      false
+     ],
+     "Common centre in lug zone": [
+      "CombineBodies",
+      false
+     ],
+     "Combine cheek one contour -Y": [
+      "CombineBodies",
+      false
+     ],
+     "Sketch_FootR15": [
+      "ProfileFeature",
+      false
+     ],
+     "Foot R1.5 -Y": [
+      "ICE",
+      false
+     ],
+     "Foot R1.5 +Y": [
+      "ICE",
+      false
+     ],
+     "Sketch_FootR15<2>": [
+      "ProfileFeature",
+      false
+     ],
+     "Combine foot R1.5 -Y": [
+      "CombineBodies",
+      false
+     ],
+     "Combine foot R1.5 +Y": [
+      "CombineBodies",
+      false
+     ],
+     "Fillet layer steps R0.75 +Y": [
+      "Fillet",
+      false
+     ],
+     "Fillet layer steps R0.75 +Y nose": [
+      "Fillet",
+      false
+     ],
+     "Fillet layer step R0.75 +Y lug flank": [
+      "Fillet",
+      false
+     ],
+     "Fillet layer steps R0.75 -Y": [
+      "Fillet",
+      false
+     ]
+    },
+    "dims": {
+     "D1@Sketch1@Sear.Part": 3.0,
+     "D4@Sketch1@Sear.Part": 9.4,
+     "D5@Sketch1@Sear.Part": 3.05,
+     "D6@Sketch1@Sear.Part": 2.3,
+     "D8@Sketch1@Sear.Part": 1.05,
+     "D9@Sketch1@Sear.Part": 0.1,
+     "D10@Sketch1@Sear.Part": 1.470687,
+     "D11@Sketch1@Sear.Part": 4.040678,
+     "D14@Sketch1@Sear.Part": 10.690148,
+     "D15@Sketch1@Sear.Part": 6.412657,
+     "D16@Sketch1@Sear.Part": 3.3,
+     "D17@Sketch1@Sear.Part": 1.1,
+     "D18@Sketch1@Sear.Part": 1.1,
+     "D19@Sketch1@Sear.Part": 0.5,
+     "D20@Sketch1@Sear.Part": 0.5,
+     "D21@Sketch1@Sear.Part": 0.5,
+     "D22@Sketch1@Sear.Part": 0.5,
+     "D23@Sketch1@Sear.Part": 6.391298,
+     "D24@Sketch1@Sear.Part": 0.379847,
+     "D25@Sketch1@Sear.Part": 0.088085,
+     "D26@Sketch1@Sear.Part": 0.292112,
+     "D27@Sketch1@Sear.Part": 0.591418,
+     "D28@Sketch1@Sear.Part": 0.521031,
+     "D29@Sketch1@Sear.Part": 0.882339,
+     "D30@Sketch1@Sear.Part": 4.523001,
+     "D31@Sketch1@Sear.Part": 2.6889,
+     "D32@Sketch1@Sear.Part": 0.104853,
+     "D33@Sketch1@Sear.Part": 0.429832,
+     "D34@Sketch1@Sear.Part": 0.062418,
+     "D7@Sketch1@Sear.Part": 2.2,
+     "D12@Sketch1@Sear.Part": 8.9442,
+     "D13@Sketch1@Sear.Part": 6.4122,
+     "D35@Sketch1@Sear.Part": 3.8,
+     "SpringFlank@Sketch1@Sear.Part": 2.0,
+     "D1@Boss-Extrude1@Sear.Part": 7.0,
+     "D1@Sketch2@Sear.Part": 1.6,
+     "D2@Sketch2@Sear.Part": 1.0,
+     "D1@Cut-Extrude1@Sear.Part": 2.5,
+     "D1@Sketch3@Sear.Part": 3.0,
+     "D2@Sketch3@Sear.Part": 2.5,
+     "D3@Sketch3@Sear.Part": 1.5,
+     "D1@Sear mid plane@Sear.Part": 5.25,
+     "D1@CheekSketch@Sear.Part": 3.0,
+     "D2@CheekSketch@Sear.Part": 3.0,
+     "D4@CheekSketch@Sear.Part": 3.3,
+     "D5@CheekSketch@Sear.Part": 3.05,
+     "D6@CheekSketch@Sear.Part": 2.3,
+     "D7@CheekSketch@Sear.Part": 1.05,
+     "D8@CheekSketch@Sear.Part": 1.470687,
+     "D9@CheekSketch@Sear.Part": 4.040678,
+     "D11@CheekSketch@Sear.Part": 3.298999,
+     "D10@CheekSketch@Sear.Part": 5.60059,
+     "D12@CheekSketch@Sear.Part": 3.3,
+     "D16@CheekSketch@Sear.Part": 1.050562,
+     "D17@CheekSketch@Sear.Part": 2.261446,
+     "D18@CheekSketch@Sear.Part": 0.754186,
+     "D20@CheekSketch@Sear.Part": 0.497724,
+     "D21@CheekSketch@Sear.Part": 0.266486,
+     "D13@CheekSketch@Sear.Part": 1.5,
+     "D14@CheekSketch@Sear.Part": 0.5,
+     "D15@CheekSketch@Sear.Part": 1.355154,
+     "D19@CheekSketch@Sear.Part": 1.537165,
+     "D22@CheekSketch@Sear.Part": 2.2,
+     "D23@CheekSketch@Sear.Part": 2.0,
+     "D24@CheekSketch@Sear.Part": 8.9442,
+     "D25@CheekSketch@Sear.Part": 6.4122,
+     "D26@CheekSketch@Sear.Part": 1.05,
+     "D27@CheekSketch@Sear.Part": 9.4,
+     "D28@CheekSketch@Sear.Part": 10.690148,
+     "D29@CheekSketch@Sear.Part": 6.412657,
+     "D30@CheekSketch@Sear.Part": 0.1,
+     "D31@CheekSketch@Sear.Part": 1.49007,
+     "SpringFlank@CheekSketch@Sear.Part": 2.0,
+     "D1@Cheek-Extrude@Sear.Part": 1.75,
+     "D1@ForkSlotSketch@Sear.Part": 8.938993,
+     "D2@ForkSlotSketch@Sear.Part": 6.431552,
+     "D3@ForkSlotSketch@Sear.Part": 3.3,
+     "D4@ForkSlotSketch@Sear.Part": 8.0,
+     "D5@ForkSlotSketch@Sear.Part": 6.0,
+     "D1@Sketch_LobeStep@Sear.Part": 4.951351,
+     "D2@Sketch_LobeStep@Sear.Part": 3.45,
+     "D3@Sketch_LobeStep@Sear.Part": 4.571015,
+     "D4@Sketch_LobeStep@Sear.Part": 3.314395,
+     "D5@Sketch_LobeStep@Sear.Part": 4.4,
+     "D6@Sketch_LobeStep@Sear.Part": 1.197957,
+     "D7@Sketch_LobeStep@Sear.Part": 7.0,
+     "D19@Cut-LobeStep@Sear.Part": 1.75,
+     "D1@Pivot boss +Y sketch@Sear.Part": 6.0,
+     "D2@Pivot boss +Y sketch@Sear.Part": 3.0,
+     "D1@Pivot boss +Y@Sear.Part": 0.18,
+     "D1@Pivot boss -Y sketch@Sear.Part": 6.0,
+     "D2@Pivot boss -Y sketch@Sear.Part": 3.0,
+     "D1@Pivot boss -Y@Sear.Part": 0.18,
+     "D1@LockPin optionA sketch@Sear.Part": 1.5,
+     "D2@LockPin optionA sketch@Sear.Part": 2.98,
+     "D3@LockPin optionA sketch@Sear.Part": 2.51,
+     "D1@Cut-LockPin optionA@Sear.Part": 11.0,
+     "D1@Sketch_StopLug@Sear.Part": 9.75,
+     "D2@Sketch_StopLug@Sear.Part": 5.3,
+     "D3@Sketch_StopLug@Sear.Part": 12.0,
+     "D4@Sketch_StopLug@Sear.Part": 9.388,
+     "D1@Lug -Y@Sear.Part": 5.25,
+     "D1@Lug +Y@Sear.Part": 3.5,
+     "D1@Fillet lug root R1 +Y@Sear.Part": 1.0,
+     "D1@Fillet lug outer R1 +Y@Sear.Part": 1.0,
+     "D1@Fillet lug root centre R1 -Y@Sear.Part": 1.0,
+     "D1@Fillet lug root cheek R1 -Y@Sear.Part": 1.0,
+     "D1@Fillet lug outer centre R1 -Y@Sear.Part": 1.0,
+     "D1@Fillet lug outer cheek R1 -Y@Sear.Part": 1.0,
+     "D1@Sketch_LugZone@Sear.Part": 3.314,
+     "D2@Sketch_LugZone@Sear.Part": 2.6,
+     "D3@Sketch_LugZone@Sear.Part": 12.0,
+     "D4@Sketch_LugZone@Sear.Part": 2.0,
+     "D5@Sketch_LugZone@Sear.Part": 1.2,
+     "D6@Sketch_LugZone@Sear.Part": 2.822,
+     "D7@Sketch_LugZone@Sear.Part": 3.678,
+     "D8@Sketch_LugZone@Sear.Part": 3.4,
+     "D9@Sketch_LugZone@Sear.Part": 1.0,
+     "D1@LugZone cheek level@Sear.Part": 1.75,
+     "D19@LugZone cheek level@Sear.Part": 3.5,
+     "D1@Centre outline at cheek level@Sear.Part": 1.75,
+     "D19@Centre outline at cheek level@Sear.Part": 8.75,
+     "D1@Sketch_FootR15@Sear.Part": 1.5,
+     "D1@Foot R1.5 -Y@Sear.Part": 5.25,
+     "D1@Foot R1.5 +Y@Sear.Part": 3.5,
+     "D1@Fillet layer steps R0.75 +Y@Sear.Part": 0.75,
+     "D1@Fillet layer steps R0.75 +Y nose@Sear.Part": 0.75,
+     "D1@Fillet layer step R0.75 +Y lug flank@Sear.Part": 0.75,
+     "D1@Fillet layer steps R0.75 -Y@Sear.Part": 0.75
+    },
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 959.171,
+    "mass_g": 2.6953,
+    "com_mm": [
+     1.2726,
+     -0.4827,
+     5.2661
+    ],
+    "material": "7075-T6 (SN)",
+    "box_mm": [
+     -6.598999,
+     -10.269855,
+     -0.18,
+     8.6122,
+     11.1442,
+     10.68
+    ]
+   }
+  }
+ },
+ "edit_returned": {
+  "volume_mm3": 959.171,
+  "faces": [
+   132,
+   132
+  ],
+  "bores_mm2": {
+   "pivot +Y": 51.18,
+   "pivot -Y": 51.18,
+   "nose dowel +Y": 17.22,
+   "nose dowel -Y": 17.22,
+   "roller axle +Y": 11.0,
+   "roller axle -Y": 11.0,
+   "lock pin +Y": 24.74,
+   "lock pin -Y": 24.74
+  },
+  "surfaces_new": [
+   [
+    "+Y",
+    "cylinder",
+    -1.89,
+    2.336,
+    0.1,
+    0.197
+   ],
+   [
+    "+Y",
+    "cylinder",
+    -2.726,
+    -10.366,
+    1.5,
+    2.179
+   ],
+   [
+    "+Y",
+    "cylinder",
+    2.593,
+    7.666,
+    0.1,
+    0.197
+   ],
+   [
+    "+Y",
+    "cylinder",
+    6.412,
+    8.944,
+    2.2,
+    9.775
+   ],
+   [
+    "+Y",
+    "plane",
+    0.765,
+    -0.644,
+    0.0,
+    -3.05,
+    2.996
+   ],
+   [
+    "+Y",
+    "plane",
+    0.765,
+    -0.644,
+    0.0,
+    -3.05,
+    7.348
+   ],
+   [
+    "-Y",
+    "cylinder",
+    -1.89,
+    2.336,
+    0.1,
+    0.197
+   ],
+   [
+    "-Y",
+    "cylinder",
+    -2.726,
+    -10.366,
+    1.5,
+    2.179
+   ],
+   [
+    "-Y",
+    "cylinder",
+    2.593,
+    7.666,
+    0.1,
+    0.197
+   ],
+   [
+    "-Y",
+    "cylinder",
+    6.412,
+    8.944,
+    2.2,
+    9.775
+   ],
+   [
+    "-Y",
+    "plane",
+    0.765,
+    -0.644,
+    0.0,
+    -3.05,
+    2.996
+   ],
+   [
+    "-Y",
+    "plane",
+    0.765,
+    -0.644,
+    0.0,
+    -3.05,
+    7.348
+   ]
+  ]
+ },
+ "end": {
+  "Components/Sear.SLDPRT": "5a13b69d213a45b848b14af73fbfff905aad141838baaa56af15ab91882a5a02"
+ }
+}
