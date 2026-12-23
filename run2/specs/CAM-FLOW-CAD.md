@@ -10,7 +10,8 @@ CAM-FLOW finds the shape; this task draws it. Gabriel 12-23: "keep it coherent a
 `run2/lock/6_solidworks.md` "Added metal follows the part", "Sketches a person can edit" (12-23); `run2/lock/2_build.md` cam lines.
 
 ## Steps
-1. **Only with Gabriel's yes to the look** (in CAM-FLOW's handoff or the lock). None there: park, saying so.
+0. The shape is the one CAM-TRACKS hands over (f4 with the unnecessary groove filled), not f4.
+1. **Gabriel said yes to the look on 12-23 ~23:15 ("Smoother cam : looks good"), with CAM-TRACKS' check first.** The older rule was: only with Gabriel's yes to the look (in CAM-FLOW's handoff or the lock). None there: park, saying so.
 2. On a copy: correct his original cam sketches (outline, windows, posts) to the new shape and remove every patch feature of 12-13 to 12-23 it replaces; nothing stacked at the end of the tree; few named features, named round dimensions, sketches from the bore and post centres. Edit test. The mirror cam follows.
 2a. **Two leftovers visible on the cable side of f4** (`docs/cards/CAM-FLOW_shape.png`, lower right): the small chip at the hub-side corner of the first window, and the short step line between the cable post and that window. Find which feature makes each; smooth it into the neighbouring surface, or say why it must stay. Then the solve check of step 3 covers it.
 2b. **Grooves cut by the cutter itself** (Gabriel 12-23 ~22:20: "they should make it as it will come out of the machine from the rounded T slot end mill passes, right now it's an approximation"): a tool body (D6, R1.5 edge, 3.0 thick, shank D2.7) in named dimensions and a solid-sweep cut along the cutter's centre path from CAM-FLOW, instead of today's approximated groove features (`Cut-Sweep2`, `Cut-Revolve1/2/3`). The path sketch is offset from the existing track sketch, so the track still drives it. If SolidWorks refuses the solid sweep, say so and use the closest native features with the largest difference in mm.
