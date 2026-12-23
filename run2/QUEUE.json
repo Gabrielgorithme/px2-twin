@@ -1363,7 +1363,7 @@
    "mem_class": "heavy",
    "test_budget_min": 10,
    "audit": "full",
-   "priority": 0
+   "priority": 1
   },
   {
    "id": "DRYFIRE-GAINS",
