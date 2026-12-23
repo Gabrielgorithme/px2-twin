@@ -1618,10 +1618,10 @@
    "priority": 6,
    "deps": [],
    "tests": "tests/test_line_endings.py",
-   "title": "Agents draw SolidWorks parts he can edit: named round dimensions, checked by a tool",
+   "title": "Agents correct the original sketch instead of stacking features, checked by a tool",
    "spec": "run2/specs/SKETCH-INTENT.md",
    "acceptance": [
-    "sketch_quality tells an editable sketch from a merely fully defined one, the draw-from-intent method and edit test work on a demo cam built from an empty part, a second agent succeeds with the skill alone, and the prompts and audit require it."
+    "patch_audit finds stacked patches and the fold recipe works on a copy of LeftCam, sketch_quality tells an editable sketch from a merely fully defined one, the draw-from-intent method and edit test work on a demo cam built from an empty part, a second agent succeeds with the skill alone, and the prompts and audit require it."
    ],
    "est_h": 4,
    "mem_class": "light",
@@ -1666,10 +1666,10 @@
     "SKETCH-INTENT": "its check and its way of drawing"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
-   "title": "Every part gone over so its sketches can be edited by hand",
+   "title": "Stacked patch features folded back into the original sketches, part by part",
    "spec": "run2/specs/CAD-SKETCH-SWEEP.md",
    "acceptance": [
-    "Every part is in the table; agent-made sketches on parts he machines are editable or named with a reason; no margin or clearance worse; assemblies rebuild with 0 errors."
+    "Every part is in the table with features before and after; on parts he machines no patch is left that an earlier sketch could carry, or it is named with a reason; no margin or clearance worse; assemblies rebuild with 0 errors."
    ],
    "est_h": 6,
    "mem_class": "light",
