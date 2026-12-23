@@ -3154,5 +3154,30 @@
    "moment_equilibrium_err_pct": 0.722
   },
   "label": "simulated, linear"
+ },
+ "d11_own_ep": {
+  "key": "60a10ce5e462c0b0",
+  "n_nodes": 106528,
+  "Tp_N": 1705.6,
+  "Ts_N": 3434.2,
+  "peeq": {
+   "whole cam": {
+    "peeq_pct": 0.0,
+    "at_part": [
+     -30.582,
+     11.825,
+     4.2
+    ]
+   },
+   "floor flat |z| 2.1 (sliver mesh)": {
+    "peeq_pct": 0.0,
+    "at_part": [
+     5.697,
+     -14.19,
+     2.11
+    ]
+   }
+  },
+  "label": "simulated, elastic-plastic, one density"
  }
 }

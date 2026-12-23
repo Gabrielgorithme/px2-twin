@@ -241,6 +241,26 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-23T17:08:45"
+  },
+  "cdp_d11_own_ep": {
+   "slot": "cdp_d11_own_ep",
+   "key": "60a10ce5e462c0b0",
+   "name": "cdp_d11_own_ep",
+   "where": "local",
+   "peak_vm": 463.4735170002507,
+   "peak_at": [
+    -78.54079121630227,
+    75.11508803193097,
+    25.22290383162796
+   ],
+   "u": 1.0075511239135884,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014430204676125756,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:20:06"
   }
  }
 }

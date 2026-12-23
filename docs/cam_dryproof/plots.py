@@ -60,21 +60,21 @@ def card(R):
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set(xlim=(0, 12), ylim=(0, 7))
     ax.axis("off")
-    ax.text(.5, 6.4, "A cam that only just survives a dry fire costs almost no shot energy", fontsize=20, weight="bold", color=INK, va="center")
+    ax.text(.5, 6.4, "A cam that a dry fire can barely mark costs almost no shot energy", fontsize=20, weight="bold", color=INK, va="center")
     x0, w = 4.0, 3.7                                                    # bar length of the "starts to bend" line
     ax.text(x0, 5.6, "Stress in a dry fire", fontsize=14, color=GREY, va="center")
     ax.text(10.6, 5.6, "Shot energy kept", fontsize=14, color=GREY, ha="center", va="center")
     for y, tag, name, sub in ((4.6, "today", "Today's cam", "bends a little, small mark stays"), (3.05, "m1", "Middle", "+1.1 g per cam, small mark still likely"),
-                              (1.5, "d11", "Dry-fire proof", "+1.9 g per cam, just no bending")):
+                              (1.5, "d11", "Strongest", "+1.9 g per cam, right at the limit")):
         u = r[tag]["u_own_load"]
-        ax.barh(y, w * u, .62, left=x0, color=GREEN if u < 1 else "#f4a3a3" if tag == "m1" else RED)
+        ax.barh(y, w * u, .62, left=x0, color=GREEN if tag == "d11" else "#f4a3a3" if tag == "m1" else RED)
         ax.text(.5, y + .16, name, fontsize=18, weight="bold", color=INK, va="center")
         ax.text(.5, y - .24, sub, fontsize=12.5, color=GREY, va="center")
         k = r[tag]["E_best_estimate_J"] / r["today"]["E_best_estimate_J"]
         ax.text(10.6, y, f"{100 * k:.1f} %".replace("100.0", "100"), fontsize=26, weight="bold", color=INK, ha="center", va="center")
     ax.plot([x0 + w] * 2, [.95, 5.15], color=INK, lw=2)
     ax.text(x0 + w, .72, "metal starts to bend", fontsize=13, color=INK, ha="center", va="center")
-    ax.text(.5, .25, "Simulated. The proof cam ends right at the line, with almost no spare. Nothing in your CAD changed.", fontsize=12, color=GREY, va="center")
+    ax.text(.5, .25, "Simulated. The strongest cam ends right at the line, with nothing to spare. Nothing in your CAD changed.", fontsize=12, color=GREY, va="center")
     fig.savefig(HERE.parents[0] / "cards/CAM-DRYPROOF.png")
 
 
