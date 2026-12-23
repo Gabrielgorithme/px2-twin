@@ -117,8 +117,10 @@ def test_handoff_tables():
     ex = _exceptions()
     assert len({r["id"] for r in ex}) >= 5 and all(r["sizes"] and all(v > 0 for v in r["sizes"].values()) and r["cause"] for r in ex), ex
     assert not [r for r in ex if "cushion" in r["key"]], "Play's cushions follow the timeline's law: no exception"
-    # the draw phase's hooks curve against the timeline's nut-seat curve is a row
-    assert any(r["segment"] == "draw/draw" and r["key"] == "scalar.string_force_N" and "hooks" in r["cause"] and "nut" in r["cause"] for r in ex)
+    # since TIMELINE-GAPS the timeline cocks on Play's own hooks table: no bow or lever load may differ while drawing or
+    # closing (TOY-ACC's spec: with D4 taken, T-state is demanded there too)
+    loads = ("force.", "contact.", "scalar.string_force_N", "scalar.Tp_N", "scalar.Ts_N", "scalar.limb_", "scalar.cam_", "pose.cam_", "pose.limb_")
+    assert not [r for r in ex if r["segment"] in ("draw/draw", "latch/close") and r["key"].startswith(loads)]
     marks = txt.split("## Marker table", 1)[1].split("\n## ", 1)[0]
     for k in ASSUME:
         assert f"`{k}`" in marks, k
