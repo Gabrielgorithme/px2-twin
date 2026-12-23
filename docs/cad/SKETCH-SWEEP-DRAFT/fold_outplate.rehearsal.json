@@ -1,0 +1,650 @@
+{
+ "task": "SKETCH-SWEEP-DRAFT",
+ "made": "2026-12-24T00:34:38",
+ "script": "fold_outplate.py",
+ "script_sha256": "be59284c541c99a6d81318519e0567f16eea6ba0ab03ec2b1e61abe3655901f3",
+ "sw_half_sha256": "b843d33d97a325fc0be606e0483f47ff1dca7a61d1c791e6963810e6bad8c3d8",
+ "edits": [
+  "Components/SliderBody_OutPlateV2.SLDPRT"
+ ],
+ "start": {
+  "Components/SliderBody_OutPlateV2.SLDPRT": "251704561b55c373d37b77767e6fb2d4ef9cca70f41d2b6c02a7d9b6785e47b5",
+  "Components/SliderBody_SlotMaster.SLDPRT": "d12f431fb0a288966216c6d9a0da9c4da9d8ae29987cdf23dfc7e2af9318fe69"
+ },
+ "job_dir": "C:/PX2work/sw_jobs/SKETCH-SWEEP-DRAFT/r_20261224_003345",
+ "ok": true,
+ "why": [],
+ "saved": [
+  "Components/SliderBody_OutPlateV2.SLDPRT"
+ ],
+ "revision": "33.5.0",
+ "files": {
+  "Components/SliderBody_OutPlateV2.SLDPRT": {
+   "changes": {
+    "features": {
+     "Boss-NutStopBoss": [
+      [
+       "ICE",
+       false
+      ],
+      null
+     ],
+     "Fillet-NutStopBoss": [
+      [
+       "Fillet",
+       false
+      ],
+      null
+     ],
+     "Fillet4": [
+      [
+       "Fillet",
+       false
+      ],
+      null
+     ],
+     "Fillet5": [
+      [
+       "Fillet",
+       false
+      ],
+      null
+     ]
+    },
+    "dims": {
+     "Corner_R@Sketch4@SliderBody_OutPlateV2.Part": [
+      null,
+      5.5
+     ],
+     "Cut_Side_X@Sketch4@SliderBody_OutPlateV2.Part": [
+      null,
+      23.2
+     ],
+     "D1@Boss-NutStopBoss@SliderBody_OutPlateV2.Part": [
+      2.0,
+      null
+     ],
+     "D1@Fillet-NutStopBoss@SliderBody_OutPlateV2.Part": [
+      1.1,
+      null
+     ],
+     "D1@Fillet4@SliderBody_OutPlateV2.Part": [
+      3.5,
+      null
+     ],
+     "D1@Fillet5@SliderBody_OutPlateV2.Part": [
+      5.5,
+      null
+     ],
+     "FootRound_R@Sketch4@SliderBody_OutPlateV2.Part": [
+      null,
+      1.1
+     ],
+     "InnerRound_R@Sketch4@SliderBody_OutPlateV2.Part": [
+      null,
+      3.5
+     ],
+     "InnerRound_Y@Sketch4@SliderBody_OutPlateV2.Part": [
+      null,
+      35.2
+     ],
+     "NutStop_R@Sketch1@SliderBody_OutPlateV2.Part": [
+      null,
+      3.0
+     ],
+     "NutStop_Round_R@Sketch1@SliderBody_OutPlateV2.Part": [
+      null,
+      1.1
+     ],
+     "NutStop_X@Sketch1@SliderBody_OutPlateV2.Part": [
+      null,
+      22.4
+     ],
+     "NutStop_Y@Sketch1@SliderBody_OutPlateV2.Part": [
+      null,
+      43.8867
+     ],
+     "Wall_X@Sketch4@SliderBody_OutPlateV2.Part": [
+      null,
+      17.6
+     ]
+    }
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "7075-T6, Plate (SS)": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "Sketch1": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Extrude1": [
+      "Extrusion",
+      false
+     ],
+     "Sketch2": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-Extrude1": [
+      "Cut",
+      false
+     ],
+     "Sketch3": [
+      "ProfileFeature",
+      false
+     ],
+     "Sketch4": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-Extrude3": [
+      "Cut",
+      false
+     ],
+     "Sketch5": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Extrude2": [
+      "ICE",
+      false
+     ],
+     "Fillet3": [
+      "Fillet",
+      false
+     ],
+     "Sketch6": [
+      "ProfileFeature",
+      false
+     ],
+     "Chamfer1": [
+      "Chamfer",
+      false
+     ],
+     "Sketch_NutStopBoss": [
+      "ProfileFeature",
+      false
+     ],
+     "Sketch7": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-Extrude4": [
+      "Cut",
+      false
+     ],
+     "Fillet6": [
+      "Fillet",
+      false
+     ],
+     "Sketch9": [
+      "ProfileFeature",
+      false
+     ],
+     "MidPocket-SliderBody_SlotMaster": [
+      "ProfileFeature",
+      false
+     ],
+     "Slots-SliderBody_SlotMaster": [
+      "ProfileFeature",
+      false
+     ],
+     "SlotsMidOnly-SliderBody_SlotMaster": [
+      "ProfileFeature",
+      false
+     ],
+     "FrontOutline-SliderBody_SlotMaster": [
+      "ProfileFeature",
+      false
+     ],
+     "PinPaths-SliderBody_SlotMaster": [
+      "ProfileFeature",
+      false
+     ],
+     "FrontBolts-SliderBody_SlotMaster": [
+      "ProfileFeature",
+      false
+     ],
+     "FrontBlock-SliderBody_SlotMaster": [
+      "ProfileFeature",
+      false
+     ],
+     "MidRearRelief-SliderBody_SlotMaster": [
+      "ProfileFeature",
+      false
+     ],
+     "SliderBody_SlotMaster": [
+      "Stock",
+      false
+     ],
+     "Surface Bodies1": [
+      "FeatSurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies1": [
+      "FeatSolidBodyFolder",
+      false
+     ],
+     "Axes1": [
+      "RefAxisFtrFolder",
+      false
+     ],
+     "Axes1___EndTag___": [
+      "FtrFolder",
+      false
+     ],
+     "Planes1": [
+      "RefPlaneFtrFolder",
+      false
+     ],
+     "Planes1___EndTag___": [
+      "FtrFolder",
+      false
+     ],
+     "Sketches1": [
+      "ProfileFtrFolder",
+      false
+     ],
+     "Sketches1___EndTag___": [
+      "FtrFolder",
+      false
+     ],
+     "Folder4": [
+      "RefPointFtrFolder",
+      false
+     ],
+     "Folder4___EndTag___": [
+      "FtrFolder",
+      false
+     ],
+     "Boss-FrontOutline": [
+      "ICE",
+      false
+     ],
+     "FrontOutline-SliderBody_SlotMaster<2>": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-Slots": [
+      "ICE",
+      false
+     ],
+     "Slots-SliderBody_SlotMaster<2>": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-FrontBolts": [
+      "ICE",
+      false
+     ],
+     "FrontBolts-SliderBody_SlotMaster<2>": [
+      "ProfileFeature",
+      false
+     ],
+     "PinPathsLocal": [
+      "ProfileFeature",
+      false
+     ],
+     "Sketch_RearStopRelief": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-RearStopRelief": [
+      "ICE",
+      false
+     ],
+     "DetentAnchorSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "DetentGrooveSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "SafetyDetentAnchorSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Safety detent anchor hole": [
+      "ICE",
+      false
+     ],
+     "SafetyDetentGrooveSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Safety detent groove": [
+      "ICE",
+      false
+     ],
+     "Fillet7": [
+      "Fillet",
+      false
+     ]
+    },
+    "dims": {
+     "D4@Sketch1@SliderBody_OutPlateV2.Part": 6.0,
+     "D9@Sketch1@SliderBody_OutPlateV2.Part": 3.0,
+     "D13@Sketch1@SliderBody_OutPlateV2.Part": 3.0,
+     "D14@Sketch1@SliderBody_OutPlateV2.Part": 3.0,
+     "D15@Sketch1@SliderBody_OutPlateV2.Part": 20.0,
+     "D16@Sketch1@SliderBody_OutPlateV2.Part": 6.0,
+     "D19@Sketch1@SliderBody_OutPlateV2.Part": 43.9,
+     "D10@Sketch1@SliderBody_OutPlateV2.Part": 236.0,
+     "D24@Sketch1@SliderBody_OutPlateV2.Part": 16.0,
+     "D3@Sketch1@SliderBody_OutPlateV2.Part": 7.0,
+     "D5@Sketch1@SliderBody_OutPlateV2.Part": 10.0,
+     "D6@Sketch1@SliderBody_OutPlateV2.Part": 8.0,
+     "D7@Sketch1@SliderBody_OutPlateV2.Part": 13.6,
+     "D8@Sketch1@SliderBody_OutPlateV2.Part": 2.727922,
+     "D11@Sketch1@SliderBody_OutPlateV2.Part": 68.827922,
+     "D12@Sketch1@SliderBody_OutPlateV2.Part": 10.0,
+     "D17@Sketch1@SliderBody_OutPlateV2.Part": 80.28,
+     "NutStop_R@Sketch1@SliderBody_OutPlateV2.Part": 3.0,
+     "NutStop_Round_R@Sketch1@SliderBody_OutPlateV2.Part": 1.1,
+     "NutStop_X@Sketch1@SliderBody_OutPlateV2.Part": 22.4,
+     "NutStop_Y@Sketch1@SliderBody_OutPlateV2.Part": 43.8867,
+     "D1@Boss-Extrude1@SliderBody_OutPlateV2.Part": 2.0,
+     "D1@Sketch2@SliderBody_OutPlateV2.Part": 3.0,
+     "D2@Sketch2@SliderBody_OutPlateV2.Part": 9.5901,
+     "D3@Sketch2@SliderBody_OutPlateV2.Part": 40.454,
+     "D1@Cut-Extrude1@SliderBody_OutPlateV2.Part": 10.0,
+     "D1@Sketch3@SliderBody_OutPlateV2.Part": 5.75,
+     "D2@Sketch3@SliderBody_OutPlateV2.Part": 10.0,
+     "D3@Sketch3@SliderBody_OutPlateV2.Part": 3.1,
+     "D4@Sketch3@SliderBody_OutPlateV2.Part": 4.0,
+     "D5@Sketch3@SliderBody_OutPlateV2.Part": 3.1,
+     "D1@Sketch4@SliderBody_OutPlateV2.Part": 10.0,
+     "Wall_X@Sketch4@SliderBody_OutPlateV2.Part": 17.6,
+     "Cut_Side_X@Sketch4@SliderBody_OutPlateV2.Part": 23.2,
+     "InnerRound_Y@Sketch4@SliderBody_OutPlateV2.Part": 35.2,
+     "InnerRound_R@Sketch4@SliderBody_OutPlateV2.Part": 3.5,
+     "Corner_R@Sketch4@SliderBody_OutPlateV2.Part": 5.5,
+     "FootRound_R@Sketch4@SliderBody_OutPlateV2.Part": 1.1,
+     "D1@Cut-Extrude3@SliderBody_OutPlateV2.Part": 10.0,
+     "D1@Sketch5@SliderBody_OutPlateV2.Part": 96.776183,
+     "D2@Sketch5@SliderBody_OutPlateV2.Part": 12.845898,
+     "D3@Sketch5@SliderBody_OutPlateV2.Part": 38.0,
+     "D1@Fillet3@SliderBody_OutPlateV2.Part": 4.5,
+     "D1@Sketch6@SliderBody_OutPlateV2.Part": 5.2,
+     "D2@Sketch6@SliderBody_OutPlateV2.Part": 33.0,
+     "D1@Chamfer1@SliderBody_OutPlateV2.Part": 10.0,
+     "D2@Chamfer1@SliderBody_OutPlateV2.Part": 45.0,
+     "D1@Sketch_NutStopBoss@SliderBody_OutPlateV2.Part": 6.0,
+     "D2@Sketch_NutStopBoss@SliderBody_OutPlateV2.Part": 43.8867,
+     "D3@Sketch_NutStopBoss@SliderBody_OutPlateV2.Part": 22.4,
+     "D1@Sketch7@SliderBody_OutPlateV2.Part": 6.0,
+     "D3@Sketch7@SliderBody_OutPlateV2.Part": 2.0,
+     "D4@Sketch7@SliderBody_OutPlateV2.Part": 3.0,
+     "D6@Sketch7@SliderBody_OutPlateV2.Part": 6.5,
+     "D7@Sketch7@SliderBody_OutPlateV2.Part": 12.99,
+     "D8@Sketch7@SliderBody_OutPlateV2.Part": 6.7,
+     "D9@Sketch7@SliderBody_OutPlateV2.Part": 6.8967,
+     "D10@Sketch7@SliderBody_OutPlateV2.Part": 12.25,
+     "D11@Sketch7@SliderBody_OutPlateV2.Part": 5.5,
+     "D16@Sketch7@SliderBody_OutPlateV2.Part": 4.0,
+     "D17@Sketch7@SliderBody_OutPlateV2.Part": 4.5,
+     "D18@Sketch7@SliderBody_OutPlateV2.Part": 26.39,
+     "D2@Sketch7@SliderBody_OutPlateV2.Part": 3.0,
+     "D5@Sketch7@SliderBody_OutPlateV2.Part": 1.93,
+     "D12@Sketch7@SliderBody_OutPlateV2.Part": 8.0,
+     "D13@Sketch7@SliderBody_OutPlateV2.Part": 3.0,
+     "D14@Sketch7@SliderBody_OutPlateV2.Part": 10.15,
+     "D15@Sketch7@SliderBody_OutPlateV2.Part": 18.5,
+     "D1@Fillet6@SliderBody_OutPlateV2.Part": 6.0,
+     "D1@Sketch9@SliderBody_OutPlateV2.Part": 1.8,
+     "D2@Sketch9@SliderBody_OutPlateV2.Part": 4.2,
+     "D3@Sketch9@SliderBody_OutPlateV2.Part": 16.2,
+     "D4@Sketch9@SliderBody_OutPlateV2.Part": 14.1,
+     "D5@Sketch9@SliderBody_OutPlateV2.Part": 13.1,
+     "D6@Sketch9@SliderBody_OutPlateV2.Part": 2.9,
+     "D7@Sketch9@SliderBody_OutPlateV2.Part": 60.0,
+     "D8@Sketch9@SliderBody_OutPlateV2.Part": 146.0,
+     "D9@Sketch9@SliderBody_OutPlateV2.Part": 9.134321,
+     "D10@Sketch9@SliderBody_OutPlateV2.Part": 10.545787,
+     "D11@Sketch9@SliderBody_OutPlateV2.Part": 155.68,
+     "D12@Sketch9@SliderBody_OutPlateV2.Part": 8.034,
+     "D1@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 30.700757,
+     "D2@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 30.038879,
+     "D4@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 3.3,
+     "D11@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 4.122936,
+     "D12@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 4.388252,
+     "D3@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 1.1,
+     "D5@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 3.1,
+     "D6@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 122.0,
+     "D9@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 153.0,
+     "D14@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 50.583878,
+     "D15@MidPocket-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 14.174034,
+     "D1@Slots-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 6.2,
+     "D2@Slots-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 4.2,
+     "D3@Slots-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 19.166048,
+     "D4@Slots-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 14.9,
+     "D6@Slots-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 168.76,
+     "D7@Slots-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 6.0,
+     "D8@Slots-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 19.0,
+     "D9@Slots-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 167.24,
+     "D10@Slots-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 3.0,
+     "D11@Slots-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 4.823169,
+     "D1@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 4.2,
+     "D2@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 177.84258,
+     "D3@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 86.368868,
+     "D4@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 65.722986,
+     "D5@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 61.587338,
+     "D6@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 53.146316,
+     "D7@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 37.674711,
+     "D8@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 36.489394,
+     "D9@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 34.93205,
+     "D10@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 31.576494,
+     "D11@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 29.80925,
+     "D12@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 27.129011,
+     "D13@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 23.896957,
+     "D14@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 22.751753,
+     "D15@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 16.956866,
+     "D16@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 16.932703,
+     "D17@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 14.16692,
+     "D18@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 13.753537,
+     "D19@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 12.118348,
+     "D20@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 2.143251,
+     "D23@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 19.65,
+     "D24@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 129.0,
+     "D25@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 2.561494,
+     "D26@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 99.720837,
+     "D27@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 72.343763,
+     "D28@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 126.401339,
+     "D29@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 3.261489,
+     "D30@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 3.79158,
+     "D31@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 4.2,
+     "D32@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 2.1,
+     "D33@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 4.677407,
+     "D34@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 2.469087,
+     "D35@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 0.017865,
+     "D36@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 0.457771,
+     "D37@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 0.473508,
+     "D38@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 1.175566,
+     "D39@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 0.069296,
+     "D40@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 2.086679,
+     "D41@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 0.464018,
+     "D42@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 1.700339,
+     "D43@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 4.133,
+     "D44@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 1.845915,
+     "D45@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 0.784992,
+     "D46@SlotsMidOnly-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 0.316604,
+     "D1@FrontOutline-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 11.9,
+     "D2@FrontOutline-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 5.133024,
+     "D3@FrontOutline-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 5.0,
+     "D4@FrontOutline-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 3.0,
+     "D6@FrontOutline-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 14.21,
+     "D7@FrontOutline-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 23.0,
+     "D8@FrontOutline-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 15.0,
+     "D9@FrontOutline-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 3.852061,
+     "D10@FrontOutline-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 2.833807,
+     "D1@PinPaths-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 17.0,
+     "D3@PinPaths-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 6.0,
+     "D4@PinPaths-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 164.34,
+     "D5@PinPaths-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 168.31,
+     "D6@PinPaths-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 20.0,
+     "D7@PinPaths-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 4.112672,
+     "D1@FrontBolts-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 3.2,
+     "D2@FrontBolts-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 3.2,
+     "D5@FrontBolts-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 0.8,
+     "D6@FrontBolts-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 17.0,
+     "D1@FrontBlock-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 5.8,
+     "D2@FrontBlock-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 5.0,
+     "D3@FrontBlock-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 3.0,
+     "D6@FrontBlock-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 4.2,
+     "D7@FrontBlock-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 8.0,
+     "D8@FrontBlock-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 11.8,
+     "D9@FrontBlock-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 23.032121,
+     "D10@FrontBlock-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 16.388359,
+     "D4@MidRearRelief-SliderBody_SlotMaster@SliderBody_OutPlateV2.Part": 140.5,
+     "D1@Boss-FrontOutline@SliderBody_OutPlateV2.Part": 2.0,
+     "D1@PinPathsLocal@SliderBody_OutPlateV2.Part": 1.0,
+     "D1@Sketch_RearStopRelief@SliderBody_OutPlateV2.Part": 0.3,
+     "D1@DetentAnchorSketch@SliderBody_OutPlateV2.Part": 0.8,
+     "D2@DetentAnchorSketch@SliderBody_OutPlateV2.Part": 17.8867,
+     "D3@DetentAnchorSketch@SliderBody_OutPlateV2.Part": 9.5,
+     "D1@DetentGrooveSketch@SliderBody_OutPlateV2.Part": 1.2,
+     "D2@DetentGrooveSketch@SliderBody_OutPlateV2.Part": 17.8867,
+     "D3@DetentGrooveSketch@SliderBody_OutPlateV2.Part": 9.5,
+     "D4@DetentGrooveSketch@SliderBody_OutPlateV2.Part": 2.1,
+     "D5@DetentGrooveSketch@SliderBody_OutPlateV2.Part": 4.0,
+     "D6@DetentGrooveSketch@SliderBody_OutPlateV2.Part": 0.6,
+     "D1@SafetyDetentAnchorSketch@SliderBody_OutPlateV2.Part": 0.9,
+     "D2@SafetyDetentAnchorSketch@SliderBody_OutPlateV2.Part": 38.39,
+     "D3@SafetyDetentAnchorSketch@SliderBody_OutPlateV2.Part": 5.6,
+     "D1@SafetyDetentGrooveSketch@SliderBody_OutPlateV2.Part": 1.6,
+     "D2@SafetyDetentGrooveSketch@SliderBody_OutPlateV2.Part": 38.39,
+     "D3@SafetyDetentGrooveSketch@SliderBody_OutPlateV2.Part": 5.6,
+     "D4@SafetyDetentGrooveSketch@SliderBody_OutPlateV2.Part": 26.39,
+     "D5@SafetyDetentGrooveSketch@SliderBody_OutPlateV2.Part": 6.57,
+     "D1@Safety detent groove@SliderBody_OutPlateV2.Part": 0.9,
+     "D1@Fillet7@SliderBody_OutPlateV2.Part": 1.5
+    },
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 7867.484,
+    "mass_g": 22.1076,
+    "com_mm": [
+     -10.6847,
+     118.3217,
+     1.0012
+    ],
+    "material": "7075-T6, Plate (SS)",
+    "box_mm": [
+     -25.4,
+     -29.786969,
+     0.0,
+     10.646659,
+     249.887,
+     2.0
+    ]
+   }
+  }
+ },
+ "edit_returned": {
+  "features": [
+   20,
+   16
+  ],
+  "max_gap_mm": 0.0,
+  "volume_change_mm3": -0.0,
+  "faces_kept": 49
+ },
+ "end": {
+  "Components/SliderBody_OutPlateV2.SLDPRT": "a5caf8c5daf94497e8e5c38e3595a8e1bfbae87d565f12c59447a0b23b3afccb",
+  "Components/SliderBody_SlotMaster.SLDPRT": "d12f431fb0a288966216c6d9a0da9c4da9d8ae29987cdf23dfc7e2af9318fe69"
+ }
+}

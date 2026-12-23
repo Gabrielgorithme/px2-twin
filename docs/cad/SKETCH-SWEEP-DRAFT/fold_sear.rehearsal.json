@@ -1,8 +1,8 @@
 {
  "task": "SKETCH-SWEEP-DRAFT",
- "made": "2026-12-23T23:59:19",
+ "made": "2026-12-24T00:33:44",
  "script": "fold_sear.py",
- "script_sha256": "a0390a2f0cec58f622dc6215a885c8e04b67ac845d4ae5402e593af9a69fec80",
+ "script_sha256": "4f9fb4135ff3a403fb33545f024a6acf7e7a2b6ea72ea8a0b43f67db298b75bb",
  "sw_half_sha256": "b843d33d97a325fc0be606e0483f47ff1dca7a61d1c791e6963810e6bad8c3d8",
  "edits": [
   "Components/Sear.SLDPRT"
@@ -10,7 +10,7 @@
  "start": {
   "Components/Sear.SLDPRT": "9fd1d52d12097b29d84c416ca7ac856c4700e2959d3578c3a5e096e12a9f9f92"
  },
- "job_dir": "C:/PX2work/sw_jobs/SKETCH-SWEEP-DRAFT/r_20261223_235631",
+ "job_dir": "C:/PX2work/sw_jobs/SKETCH-SWEEP-DRAFT/r_20261224_003023",
  "ok": true,
  "why": [],
  "saved": [
@@ -119,7 +119,21 @@
       ],
       null
      ],
+     "Sketch_FootR15": [
+      [
+       "ProfileFeature",
+       false
+      ],
+      null
+     ],
      "Sketch_FootR15<2>": [
+      [
+       "ProfileFeature",
+       false
+      ],
+      null
+     ],
+     "Sketch_StopLug": [
       [
        "ProfileFeature",
        false
@@ -179,6 +193,14 @@
       5.25,
       null
      ],
+     "D1@Sketch_FootR15@Sear.Part": [
+      1.5,
+      null
+     ],
+     "D1@Sketch_StopLug@Sear.Part": [
+      9.75,
+      null
+     ],
      "D23@Sketch1@Sear.Part": [
       6.391298,
       null
@@ -187,8 +209,20 @@
       0.379847,
       null
      ],
+     "D2@Sketch_StopLug@Sear.Part": [
+      5.3,
+      null
+     ],
      "D34@Sketch1@Sear.Part": [
       0.062418,
+      null
+     ],
+     "D3@Sketch_StopLug@Sear.Part": [
+      12.0,
+      null
+     ],
+     "D4@Sketch_StopLug@Sear.Part": [
+      9.388,
       null
      ],
      "Lug_Axis_L@Sketch1@Sear.Part": [
@@ -396,10 +430,6 @@
       "ICE",
       false
      ],
-     "Sketch_StopLug": [
-      "ProfileFeature",
-      false
-     ],
      "Sketch_LugZone": [
       "ProfileFeature",
       false
@@ -422,10 +452,6 @@
      ],
      "Combine cheek one contour -Y": [
       "CombineBodies",
-      false
-     ],
-     "Sketch_FootR15": [
-      "ProfileFeature",
       false
      ],
      "Fillet layer steps R0.75 +Y": [
@@ -546,10 +572,6 @@
      "D2@LockPin optionA sketch@Sear.Part": 2.98,
      "D3@LockPin optionA sketch@Sear.Part": 2.51,
      "D1@Cut-LockPin optionA@Sear.Part": 11.0,
-     "D1@Sketch_StopLug@Sear.Part": 9.75,
-     "D2@Sketch_StopLug@Sear.Part": 5.3,
-     "D3@Sketch_StopLug@Sear.Part": 12.0,
-     "D4@Sketch_StopLug@Sear.Part": 9.388,
      "D1@Sketch_LugZone@Sear.Part": 3.314,
      "D2@Sketch_LugZone@Sear.Part": 2.6,
      "D3@Sketch_LugZone@Sear.Part": 12.0,
@@ -563,7 +585,6 @@
      "D19@LugZone cheek level@Sear.Part": 3.5,
      "D1@Centre outline at cheek level@Sear.Part": 1.75,
      "D19@Centre outline at cheek level@Sear.Part": 8.75,
-     "D1@Sketch_FootR15@Sear.Part": 1.5,
      "D1@Fillet layer steps R0.75 +Y@Sear.Part": 0.75,
      "D1@Fillet layer steps R0.75 +Y nose@Sear.Part": 0.75,
      "D1@Fillet layer step R0.75 +Y lug flank@Sear.Part": 0.75,
@@ -601,6 +622,6 @@
   "faces_kept": 123
  },
  "end": {
-  "Components/Sear.SLDPRT": "41fde2f607d73d04069fabb8e4a95ceefbea5a3f61bc7b1ef42c5e253ba379da"
+  "Components/Sear.SLDPRT": "e933ca768f7128f78956bb3f3245f735e0fee88775f23cf41d1c23cbc0465ec7"
  }
 }
