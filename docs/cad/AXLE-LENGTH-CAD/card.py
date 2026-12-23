@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle as R, FancyBboxPatch as F
 
 fig, ax = plt.subplots(figsize=(12, 6.6), dpi=100)
-for y, L, r, col, name, gap in ((9, 25.0, .5, "#c0504d", "Now: 25 mm", "0.6 mm"), (-9, 26.1, 1., "#3a8a4d", "New: 26.1 mm", "0.05 mm")):
+for y, L, r, col, name, gap in ((9, 25.0, .5, "#c0504d", "Before: 25 mm", "0.6 mm"), (-9, 26.1, 1., "#3a8a4d", "New: 26.1 mm", "0.05 mm")):
     for s in (-1, 1):
         ax.add_patch(R((min(s*4.6, s*17), y-5), 12.4, 10, fc="#c9ced6", ec="#555"))
         ax.add_patch(R((min(s*4.6, s*13.1), y-3.025), 8.5, 6.05, fc="white", ec="#555"))

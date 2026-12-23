@@ -1,0 +1,158 @@
+{
+ "Assemblies/A. Cam.SLDASM": {
+  "errors": [],
+  "axle_ends_mm": [
+   -13.05,
+   13.05
+  ],
+  "clamp_floors_mm": {
+   "LimbClamp-2": [
+    -13.09999999999987
+   ],
+   "LimbClamp-1": [
+    13.09999999999987
+   ]
+  },
+  "axle_volume_mm3": 730.472,
+  "axle_closest": [
+   {
+    "b": "HK0608-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "LimbClamp-2",
+    "distance_mm": 0.025,
+    "interferes": false
+   },
+   {
+    "b": "ExtLimbClamp-2",
+    "distance_mm": 0.025,
+    "interferes": false
+   },
+   {
+    "b": "ExtLimbClamp-1",
+    "distance_mm": 0.025,
+    "interferes": false
+   },
+   {
+    "b": "LimbClamp-1",
+    "distance_mm": 0.025,
+    "interferes": false
+   },
+   {
+    "b": "M3x8 Countersunk-3",
+    "distance_mm": 1.9927,
+    "interferes": false
+   },
+   {
+    "b": "M3x8 Countersunk-2",
+    "distance_mm": 1.9927,
+    "interferes": false
+   },
+   {
+    "b": "LeftCam-1",
+    "distance_mm": 2.0,
+    "interferes": false
+   }
+  ],
+  "axle_overlap_pairs": [],
+  "all_overlaps_mm3": {
+   "M4 Nut-3 | M4x14-4": 10.3561,
+   "M4 Washer-4 | M4x14-4": 3.01,
+   "M4 Nut-4 | M4x14-3": 10.3561,
+   "M4 Washer-3 | M4x14-3": 3.01,
+   "LimbClamp-2 | M3x8 Countersunk-4": 4.4277,
+   "LimbClamp-2 | M3x8 Countersunk-3": 4.4277,
+   "ExtLimbClamp-2 | M3x8 Countersunk-3": 0.0745,
+   "M4 Nut-2 | M4x14-2": 10.3561,
+   "M4 Washer-2 | M4x14-2": 3.01,
+   "LimbClamp-1 | M3x8 Countersunk-2": 4.4277,
+   "ExtLimbClamp-1 | M3x8 Countersunk-2": 0.0745,
+   "M4 Nut-1 | M4x14-1": 10.3561,
+   "M4 Washer-1 | M4x14-1": 3.01,
+   "LimbClamp-1 | M3x8 Countersunk-1": 4.4277
+  }
+ },
+ "Assemblies/MirrorA. Cam.SLDASM": {
+  "errors": [],
+  "axle_ends_mm": [
+   -13.05,
+   13.05
+  ],
+  "clamp_floors_mm": {
+   "MirrorLimbClamp1-3": [
+    -13.100000363772637
+   ],
+   "MirrorLimbClamp-1": [
+    13.099999999999998
+   ]
+  },
+  "axle_volume_mm3": 730.472,
+  "axle_closest": [
+   {
+    "b": "HK0608-1",
+    "distance_mm": 0.0,
+    "interferes": true
+   },
+   {
+    "b": "MirrorExtLimbClamp-2",
+    "distance_mm": 0.025,
+    "interferes": false
+   },
+   {
+    "b": "MirrorLimbClamp1-3",
+    "distance_mm": 0.025,
+    "interferes": false
+   },
+   {
+    "b": "MirrorLimbClamp-1",
+    "distance_mm": 0.025,
+    "interferes": false
+   },
+   {
+    "b": "MirrorExtLimbClamp-1",
+    "distance_mm": 0.025,
+    "interferes": false
+   },
+   {
+    "b": "MirrorM3x8 Countersunk-3",
+    "distance_mm": 1.9927,
+    "interferes": false
+   },
+   {
+    "b": "MirrorM3x8 Countersunk-2",
+    "distance_mm": 1.9927,
+    "interferes": false
+   },
+   {
+    "b": "MirrorLeftCam-1",
+    "distance_mm": 2.0,
+    "interferes": false
+   }
+  ],
+  "axle_overlap_pairs": [],
+  "all_overlaps_mm3": {
+   "M4x14-26 | MirrorM4 Nut-2": 10.3561,
+   "M4x14-26 | MirrorM4 Washer-2": 3.01,
+   "MirrorLimbClamp1-3 | MirrorM3x8 Countersunk-3": 4.4277,
+   "MirrorExtLimbClamp-2 | MirrorM3x8 Countersunk-3": 0.0744,
+   "MirrorLimbClamp-1 | MirrorM3x8 Countersunk-1": 4.4277,
+   "MirrorLimbClamp-1 | MirrorM3x8 Countersunk-2": 4.4277,
+   "MirrorExtLimbClamp-1 | MirrorM3x8 Countersunk-2": 0.0744,
+   "M4x14-27 | MirrorM4 Nut-4": 10.3561,
+   "M4x14-27 | MirrorM4 Washer-3": 3.01,
+   "MirrorLimbClamp1-3 | MirrorM3x8 Countersunk-4": 4.4277,
+   "M4x14-28 | MirrorM4 Nut-3": 10.3561,
+   "M4x14-28 | MirrorM4 Washer-4": 3.01,
+   "M4x14-25 | MirrorM4 Nut-1": 10.3561,
+   "M4x14-25 | MirrorM4 Washer-1": 3.01
+  }
+ },
+ "sha256": {
+  "Bearings/6X25.SLDPRT": "215a80ed8f3bd4dbf6512bfc4cca96f8137f73c4a91711cb1e986be3ed5ca81c",
+  "Bearings/Mirror6X25.SLDPRT": "d1c10e610ae6053b9c2d715cd09ddd392a3b7131cb055143f8c6b17dff1af45c",
+  "Assemblies/A. Cam.SLDASM": "bd202978865bf92f15317b4c93b8a15fec73d0476081a87f44a941b5184d8e0f",
+  "Assemblies/MirrorA. Cam.SLDASM": "24d2af4814132a2fc2dbc0f2487b1089ff747242a3fde1ddf7d5eb8351c4c7b4"
+ }
+}
