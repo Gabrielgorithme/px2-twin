@@ -22,7 +22,7 @@ import numpy as np
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, load_preset
 from px2_twin.sims.bolt.design import (GRAIN_G, STRING_R, STRING_Z_CAD_SKETCH, GuideClearance, bolts_from, length_for_mass,
-                                       load_designs, read_guide)
+                                       load_designs, read_guide, string_z_at_nock)
 from px2_twin.sims.bolt.rail import (Spring, TautString, Trough, bolt_body, flex, history_from_bal03, pitch_run, string_leg_U,
                                      wall_support)
 from px2_twin.sims.bolt.sim import SIM as BOLT
@@ -48,7 +48,12 @@ EA_BAND = (150e3, 300e3, 600e3)  # string EA, N (assumed band, BAL-02 section 1 
 
 
 class Chain:
-    def __init__(self, preset: str):
+    """guide: "today" (BOLT-GUIDE-REAL, the default) cuts the BoltGuide from today's CAD export (`guide_real`);
+    "2026-11-30" is the old part, for reproducing docs/ballistics/bolt_rail* and bolt_guide_g* only."""
+
+    def __init__(self, preset: str, guide: str = "today"):
+        if guide not in ("today", "2026-11-30"):
+            raise ValueError(f"guide must be 'today' or '2026-11-30', not {guide!r}")
         t0 = time.time()
         self.design, self.cad = load_preset(preset), load_snapshot()
         df, _ = DRAW.run(self.design, self.cad, {})
@@ -59,8 +64,13 @@ class Chain:
         self.doc = load_designs()
         self.bolts = bolts_from(self.doc)
         self.exp = latest_cad_export()
-        self.guide = read_guide(self.exp)
-        self.gc = GuideClearance(self.exp)
+        if guide == "today":
+            from px2_twin.sims.bolt import guide_real
+
+            real = guide_real.load()
+            self.guide, self.gc = real.as_read_guide(), guide_real.RealClearance(real)
+        else:
+            self.guide, self.gc = read_guide(self.exp), GuideClearance(self.exp)
         nk = res.nock
         self.x_l = float(se.latched_string_x_B)
         self.x_r0 = nk.rear_face_x_B
@@ -79,6 +89,11 @@ class Chain:
         self.st_axis = np.array([q.axis_z_B for q in san])
         self.zs_drawn = np.array([q.z_band_B[0] for q in san])
         self.zs_cut = np.array([q.z_band_walls_cut_B[0] for q in san])
+        if guide == "today":  # the plugin's axis and walls-drawn z are on the old part
+            xr = self.x_l + self.st_tr + STRING_R
+            self.st_axis = self.trough.z(xr) + 0.5 * self.bolts[0].od
+            self.zs_drawn = np.array([max(z, string_z_at_nock(self.gc, x, self.a, self.tgt(x - STRING_R), self.r_c)[0])
+                                      for x, z in zip(xr, self.zs_cut)])
         self.t_setup = time.time() - t0
         t0 = time.time()
         self.family = solve_family(self.design, self.cad, self.kink, self.len_kink)
@@ -173,7 +188,7 @@ def main(argv: list[str]) -> None:
     if "--dt-us" in argv:
         dt_pitch = float(argv[argv.index("--dt-us") + 1])
     t_start = time.time()
-    C = Chain(preset)
+    C = Chain(preset, guide="2026-11-30")  # this study's record is on the part of that day
     L: list[str] = []
     p = L.append
     p(f"BAL-05 bolt on the rail, preset {preset}. Frame B, mm, N, J, deg. simulated on assumed inputs; mu, spring and "
