@@ -1,6 +1,7 @@
 """BOLT-GUIDE-REAL study: does the front of today's BoltGuide hold the bolt while the shot lifts and pitches it?
 
-    python -m px2_twin.sims.bolt.guide_real_study          (about 20 min; writes docs/bolt/guide_real/)
+    python -m px2_twin.sims.bolt.guide_real_study          (about 30 min; writes docs/bolt/guide_real/)
+    ... --check                                             (two cases against the written results)
 
 1. Guide: today's CAD export against the 11-30 part the sim used to read (floor, wall, length).
 2. Nose lift, pitch and exit angle on `rail.pitch_run` (BAL-05's model, unchanged), at the design case: p2_sized,
@@ -8,12 +9,13 @@
    regression row; both slack bounds; friction 0.1 / 0.2 / 0.3. Also the frozen build (SHOT-REGISTRY-REAUDIT's basis).
 3. Roll-out: wall left beside the lifted, pitched shaft at every x of the trough and every instant (`guide_real.roll_out`).
 4. The higher wall that leaves 0.2 mm over the rule after 0.05 mm of machining error.
-Everything simulated on assumed inputs. Single process, under 1 GB.
+Everything simulated on assumed inputs. Single process; --check peaks at 1.2 GB (measured), and each further case keeps about 3 MB.
 """
 from __future__ import annotations
 
 import json
 import math
+import sys
 import time
 from dataclasses import replace
 
@@ -136,7 +138,9 @@ def main() -> None:
         k = tr <= tr[cov[:, int(np.argmin(np.abs(XS - x_held)))]].max()
         env = np.where(cov[k], np.maximum(gap[k], 0.0), 0.0).max(0)  # greatest lift at each x while the cradle holds
         rows.append(row)
-        lifts.append((row, gap, cov, tr, env))
+        # only the cradle is needed again (the rear part's 0.3 mm strip never decides): 2 MB a case, not 60
+        lifts.append((row, gap[:, CRADLE].astype(np.float32), cov[:, CRADLE], tr, env))
+        del gap, cov
         n = row["now"]
         print(f"{tag:22s} {b.id:10s} L {b.length:5.1f} mu {mu} {sb:4s} v {row['v_mps']:5.2f} KE {row['KE_J']:5.2f} nose {row['nose_lift_mm']:.3f} "
               f"tail {row['tail_lift_mm']:.3f} exit {row['exit_angle_deg']:+.2f} | left {n['left']:.3f} at x {n['x']:.2f} "
@@ -150,6 +154,16 @@ def main() -> None:
                               for x, y in _string(C, t))}
     print(res["design_case"], round(time.time() - t0), flush=True)
     bolts = {b.id: b for b in design_bolts(C)}
+    if "--check" in sys.argv:  # two cases against the written results, nothing written
+        old_rows = json.loads((OUT / "results.json").read_text(encoding="utf-8"))["rows"]
+        for i in ("B190-short", "B400"):
+            run(C, "design", bolts[i], 0.1, "hold")
+            o = next(r for r in old_rows if (r["case"], r["bolt"], r["mu"], r["slack"]) == ("design", i, 0.1, "hold"))
+            w2 = gr.raised(G, 0.2, XS[CRADLE])
+            print(i, "margin written", o["now"]["margin"], "now", rows[-1]["now"]["margin"], "from the kept arrays",
+                  gr.roll_out(wall[CRADLE], XS[CRADLE], lifts[-1][1], lifts[-1][2], x_held)["margin"], "raised 0.2",
+                  gr.roll_out(w2, XS[CRADLE], lifts[-1][1], lifts[-1][2], x_held)["margin"], flush=True)
+        return
     for i, b in bolts.items():
         for mu in (0.1, 0.2, 0.3):
             for sb in SLACK_BOUNDS:
@@ -180,7 +194,7 @@ def main() -> None:
         while worst - TOL < SPARE and dz < 0.6:
             dz = round(dz + 0.05, 2)
             w2 = np.where(CRADLE, gr.raised(G, dz, XS), wall)
-            worst = min(gr.roll_out(w2, XS, lifts[i][1], lifts[i][2], x_held)["margin"] for i in sel)
+            worst = min(gr.roll_out(w2[CRADLE], XS[CRADLE], lifts[i][1], lifts[i][2], x_held)["margin"] for i in sel)
         f2 = XS[w2 > w2.max() - 0.01]
         res["raise_" + name] = {"by_mm": dz, "wall_top_mm": float(w2.max()), "full_wall_x": [float(f2[0]), float(f2[-1])],
                                 "worst": min((rows[i] for i in sel), key=lambda r: r["now"]["margin"]),
