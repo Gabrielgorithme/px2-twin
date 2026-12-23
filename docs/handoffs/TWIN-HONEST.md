@@ -1,7 +1,7 @@
 # TWIN-HONEST: the page now shows the worse of yield and fatigue, the knob's lip, the true dry-fire peaks and a likely bolt speed
 
-## Result (session 3, 2026-12-23)
-Status: ready. No limit, allowable or simulator result changed.
+## Result (session 4, 2026-12-23)
+Status: ready. No limit, allowable or simulator result changed. Session 4 only merged main (TIMELINE-GAPS; conflict in `hud.js`); no test finished after it, see Not seen passing.
 - **The cam reads u 0.97 at the page's own 190 gr shot (0.70 before) and is named at u 1.02 in the design case** (simulated; 7075 over 25 000
   shots, 338 MPa). It is really over: his CAD cam, waiting for CAM-STRONGER's shape. Reported, not softened.
 - In the design dry fire (cord EA 313) three spots are over 1: cam **1.89**, knob screw **1.40** (assumed, upper bound), knob lip **1.01**.
@@ -93,7 +93,14 @@ Step 5 and finding 7:
   one accuracy tag adds still holds; `test_toy_shot` expects the two best-estimate rows to say "assumed", all others "simulated" as before.
 - Left as it was: the axle pin reads u 1.12 in the design dry fire on the CAD's softer steel (620 MPa); the design table judges a hardened dowel (0.53).
 
+## Next steps
+- Look first at `test_twin_honest.py`, `test_timeline_gaps.py` and `test_shot.py` in the merge's affected run: both tasks touch the same page answers.
+
 ## Not seen passing
+- Session 4 (main merged, TIMELINE-GAPS): three pytest runs of `test_twin_honest.py` (two with `test_shot.py`, one with `test_timeline_gaps.py`) were
+  stopped at 580, 840 and 240 s with no result: cold build key, PC at 100 % CPU. The numbers above were not re-read on the merged tree.
+  Seen, headless browser, made-up sample: the merged `hudData` gives the dry fire's 1418 / 2906 / 3802 / 3175 N tagged "peak", bolt shots
+  unchanged, the cam axle distance, and at the rear stop the strain from `limb_strain_overtravel_pct` (main's change).
 - Session 3 (rework 8a41178a, main already merged in): `test_toy_shot.py` without its slow tests 3 passed, with `test_shot_files_are_pure`, the merge's
   one failure; `test_stress_pictures_say_what_they_leave_out` passed. `shotHudData` with `dryPeak` handed over, run once in a headless browser on a
   made-up pack: 1418 / 2906 / 3802 / 3175 N tagged "peak", "at the brace crossing" without a ring-down, bolt shots unchanged.
