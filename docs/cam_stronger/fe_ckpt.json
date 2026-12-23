@@ -561,6 +561,66 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-23T08:42:27"
+  },
+  "camstrB_cad_shot_tip2_loc": {
+   "slot": "camstrB_cad_shot_tip2_loc",
+   "key": "c3ad158821aac2fc",
+   "name": "camstrB_cad_shot_tip2_loc",
+   "where": "local",
+   "peak_vm": 257.6640663229547,
+   "peak_at": [
+    -67.39419063555928,
+    73.8835641777614,
+    22.793454604036405
+   ],
+   "u": 0.5601392746151189,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.0241670302990802,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T09:07:53"
+  },
+  "camstrB_cad_shot_tip3_loc": {
+   "slot": "camstrB_cad_shot_tip3_loc",
+   "key": "6c727fcd8c8a4112",
+   "name": "camstrB_cad_shot_tip3_loc",
+   "where": "local",
+   "peak_vm": 410.50330412023476,
+   "peak_at": [
+    -67.49880375674655,
+    73.87184817727983,
+    22.86086561268074
+   ],
+   "u": 0.8923984872179016,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.023579177020289714,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T09:20:57"
+  },
+  "camstrB_cad_r02_shot_tip2_loc": {
+   "slot": "camstrB_cad_r02_shot_tip2_loc",
+   "key": "3026348c57e5c1f7",
+   "name": "camstrB_cad_r02_shot_tip2_loc",
+   "where": "local",
+   "peak_vm": 234.49320549733784,
+   "peak_at": [
+    -63.97881913794323,
+    74.27942440209142,
+    22.67464546822461
+   ],
+   "u": 0.509767838037691,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02388014556310455,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T09:24:04"
   }
  }
 }

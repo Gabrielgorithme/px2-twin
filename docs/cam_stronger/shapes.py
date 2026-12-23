@@ -54,11 +54,16 @@ SHAPES: dict[str, dict] = {
 }
 
 
+SHAPES["cad"] = SHAPES["cad_r03"] = SHAPES["cad_r02"] = dict(SHAPES["s13"])          # CAM-STRONGER-CAD: s13 as SolidWorks features; its file is the export of his LeftCam
+
+
 def step_of(tag: str) -> str:
     """The trial's file; s5 to s13 are .brep (gmsh's STEP writer crashes on those unions; same solid, OpenCASCADE's own format).
     tools/fe hashes the path, not the content: a changed shape needs a new tag."""
     if tag == "cad":                                    # the SolidWorks export of CAM-STRONGER-CAD, not built here
         return "docs/fe/inputs/LeftCam_2026-12-23.step"
+    if tag in ("cad_r03", "cad_r02"):                   # the same with a R0.3 / R0.2 round on the run-out's sharp inside corner
+        return f"docs/fe/inputs/LeftCam_2026-12-23_{tag[4:]}.step"
     ext = "brep" if tag in ("s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13") else "step"
     return BASE if tag == "today" else f"docs/fe/inputs/LeftCam_STRONGER_{tag}.{ext}"
 

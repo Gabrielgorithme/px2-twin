@@ -7,7 +7,8 @@ mid = h 0.06 mm in balls r 0.25 at the uncorrected shot's peaks and KNOWN (s8 to
 fine = h 0.04 mm in balls r 0.18 on the hottest node of every spot of the corrected mid shot with u >= 0.6 (s12, s13: s11's);
 tip = h 0.025 mm at the pad's run-out by the window's tip only: read that spot (window_under) from it and nothing else.
 tip2, tip3 = h 0.025 and 0.016 mm centred on that spot's crease, a second opinion on tip (CAM-STRONGER-CAD).
-  python docs/cam_stronger/run_fe_bal.py mid|fine|tip|tip2|tip3 shot|dry today,s13 [check] [local]     -> fe_balanced.json
+  python docs/cam_stronger/run_fe_bal.py mid|fine|tip|tip2|tip3|top6|top4 shot|dry today,s13 [check] [local]     -> fe_balanced.json
+top6, top4 = h 0.06 and 0.04 mm at the final shape's hub, post foot, floor end and cable groove (cad_r02 / cad_r03).
 local = on this PC behind tools/fe/memgate.py, zones at h 0.6 instead of 0.3 to stay under 3 GB (12-23, Winder off limits); slot name + "_loc".
 """
 import json
@@ -57,6 +58,14 @@ def split(loads):
 
 
 def places(s, level):
+    if s.startswith("cad_r"):              # the round on that crease: along it and at the cable groove's end beside it; tip3: tip2's hottest three
+        if level in ("top6", "top4"):      # the final shape's other hot spots, where the unrounded export's mid and fine meshes read them
+            d = json.loads(OUT.read_text(encoding="utf-8"))
+            return [d[f"cad_shot_{m}"]["spots"][k]["at_part"] for k in ("hub", "post_root", "floor_end", "cable_grooves") for m in ("mid", "fine")]
+        if level == "tip3":
+            f = json.loads(OUT.read_text(encoding="utf-8"))[f"{s}_shot_tip2_loc"]["round_peaks"]
+            return [v["at_part"] for v in f[:3]]
+        return [[1.636, 11.275, -0.6], [1.749, 11.289, -0.6], [1.45, 11.36, -0.56], [1.6, 11.38, -0.47], [1.76, 11.43, -0.32], [1.55, 11.58, -0.35]]
     if level in ("tip2", "tip3"):          # the crease between run-out and foot, centred on tip's one 272 MPa node (cad)
         return [[1.3, 11.262, -0.495], [1.477, 11.318, -0.387], [1.6, 11.385, -0.325]]
     if s == "cad":                         # the SolidWorks export: s13's places, plus its own hot spots on the fine mesh
@@ -96,7 +105,7 @@ def main():
     sfx = "_loc" if local else ""
     for s in shapes:
         lc = R.load_case(tag)
-        balls = R._balls(places(s, level), *dict(tip=(0.2, 0.025), tip2=(0.16, 0.025), tip3=(0.11 if local else 0.13, 0.016), fine=(0.18, 0.04)).get(level, (0.25, 0.06)))
+        balls = R._balls(places(s, level), *dict(tip=(0.2, 0.025), tip2=(0.16, 0.025), tip3=(0.11 if local else 0.13, 0.016), fine=(0.18, 0.04), top6=(0.25, 0.06), top4=(0.18, 0.04)).get(level, (0.25, 0.06)))
         for f in (1.0, 0.9, 1.1, 0.8):
             c, tf = R.make(f"camstrB_{s}_{tag}_{level}{sfx}" + ("" if f == 1 else f"_r{int(100 * f)}"), s, lc, 0.6 if local else 0.3,
                            [dict(b, r=round(b["r"] * f, 4)) for b in balls])
@@ -126,9 +135,18 @@ def main():
         k = K190 / R.FAT if tag == "shot" else 1 / R.SY
         for v in sp.values():
             v["u"] = round(v["vm_MPa"] * k, 3)
+        near = None
+        if s.startswith("cad_r"):          # the round's own local maxima, 0.1 mm apart, within 0.7 mm of it
+            X, vm, near = R.B_to_part(r.fields()["nodes"]), r.fields()["vm"].copy(), []
+            vm[(np.linalg.norm(X - [1.6, 11.4, -0.45], axis=1) > 0.7) | (X[:, 2] < -0.75)] = 0
+            for _ in range(6):
+                j = int(vm.argmax())
+                near.append(dict(vm_MPa=round(float(vm[j]), 1), u=round(float(vm[j]) * k, 3), at_part=X[j].round(3).tolist()))
+                vm[np.linalg.norm(X - X[j], axis=1) < 0.1] = 0
+            print("  round", near, flush=True)
         eq = R.C.check_equilibrium(r, tf, lc, c["loads"], fix_mode="frictionless_pin")
         res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-        res[f"{s}_{tag}_{level}{sfx}"] = dict(key=r["key"], where=r["where"], mem_GB=r.get("mem_GB"), ball_r_factor=f, n_nodes=r["n_nodes"], loads=g, spots=sp, peaks=R.peaks(r), equilibrium=eq, label="simulated")
+        res[f"{s}_{tag}_{level}{sfx}"] = dict(key=r["key"], where=r["where"], mem_GB=r.get("mem_GB"), ball_r_factor=f, n_nodes=r["n_nodes"], loads=g, spots=sp, peaks=R.peaks(r), equilibrium=eq, label="simulated", **({"round_peaks": near} if near else {}))
         OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
         print(time.strftime("%H:%M:%S"), f"[{s} {tag} {level}] {r['key']} " + ", ".join(f"{a} {v['vm_MPa']}/{v['u']}" for a, v in sp.items()), flush=True)
 
