@@ -15,6 +15,7 @@ import { stringRun } from "../animate.js";
 import { kinematicOnly } from "../cycle.js";
 import { decorateLegend } from "../fe_accuracy.js"; // VIEW-BLACK
 import { shownPeak } from "../fe_stress.js"; // PLAY-CONTACT-FREEZE
+import { loadRanges, drawPoints } from "../ranges.js"; // TWIN-RANGES: measured points on the draw curve
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -56,6 +57,7 @@ function shownSample(i) {
   return { ...s, scalars: { ...s.scalars, ...hs } };
 }
 window.PX2WS = W;
+W.fillPhys = () => fillPhys(); // TWIN-RANGES: tests redraw the curves with example readings
 
 const rec = params.has("record");
 const present = rec ? (params.get("record") === "45" ? "45" : "") : params.get("present");
@@ -164,7 +166,7 @@ function fillPhys() {
   const pd = (k) => pairs(ch, "draw", k, drawPhases);
   if (W.plots["ws-p-draw"]) {
     const p = pd("F");
-    W.plots["ws-p-draw"].setData({ series: [{ x: p.x, y: p.y, basis: p.basis, color: COL.F, fill: "rgba(0,114,189,0.10)" }], note: "shaded: work stored in the limbs" });
+    W.plots["ws-p-draw"].setData({ series: [{ x: p.x, y: p.y, basis: p.basis, color: COL.F, fill: "rgba(0,114,189,0.10)" }], points: drawPoints(), note: "shaded: work stored in the limbs" });
   }
   if (W.plots["ws-p-hand"]) {
     const p = pd("hand");
@@ -444,7 +446,7 @@ function renderReadouts(i) {
     let unit = CHANNELS[k][2];
     if (k === "t" && r) { val = r.value * 1000; unit = "ms"; } // display: s -> ms
     const held = r && r.basis !== "sim";
-    return `<div class="ro${held ? " held" : ""}${r ? "" : " none"}" title="${r ? `${CHANNELS[k][3]} · ${r.source} · ${r.provenance} · basis ${r.basis}` : "not in this sample"}"><span class="k">${lab}</span><span class="v" style="--c:${COL[k] || "transparent"}">${r ? fmt(val, k === "strain" ? 3 : null) : "—"}</span><span class="u">${unit}${held ? ` · ${r.basis}` : ""}</span></div>`;
+    return `<div class="ro${held ? " held" : ""}${r ? "" : " none"}" data-k="${k}" title="${r ? `${CHANNELS[k][3]} · ${r.source} · ${r.provenance} · basis ${r.basis}` : "not in this sample"}"><span class="k">${lab}</span><span class="v" style="--c:${COL[k] || "transparent"}">${r ? fmt(val, k === "strain" ? 3 : null) : "—"}</span><span class="u">${unit}${held ? ` · ${r.basis}` : ""}</span></div>`;
   }).join("");
 }
 
@@ -586,6 +588,7 @@ async function boot() {
       throw err;
     });
   Object.assign(W.extra, { map, audits, checks: info.checks, geo, mech });
+  loadRanges(build).then(() => { if (W.P && drawPoints().length) fillPhys(); }); // TWIN-RANGES: readings taken on the real bow
   // TWIN-CLEAN-UI: wait for the run and the viewer as long as they take (was 30 s each: on a slow start the panels
   // then booted without a payload and failed); stop only if the viewer reports an error
   const viewerFailed = () => !!(window.PX2V && window.PX2V.error);

@@ -12,7 +12,7 @@ Model against model, every reference computed here from the packs the page itsel
    on every state after every step; the same four gestures through the page's frame loop at 60 Hz and 30 Hz, every
    substep replayed by trigger_model.step on the targets the page used (T-port), with the reference's end state
    (rest / stays where left, within T-grid of the reference's angle / break);
-3. the gauge: finger now, the sim's value, the 15 N floor and 45 N cap with provenances; the finger arrow scales with
+3. the gauge: finger now, the sim's value, the 10 N minimum, 15 N target and 45 N cap with provenances; the finger arrow scales with
    the live force; with nothing latched the trigger has its spring alone and the gauge says so; the band's marker;
 4. the break: a `break` event with the full state; nut and sear play the release replay (the dry fire's shot pack, release,
    interpolated here at the page's replay time); the lever, latch and string do not respond; the strip says the shot
@@ -336,7 +336,7 @@ def test_play_trigger(twin_server):
             assert row["extra"] and row["extra"][0] == pytest.approx(row["F"], abs=1e-12)
             g = row["gauge"]
             assert g["visible"] and g["F"] == pytest.approx(row["F"], abs=1e-9) and g["qsPull"] == pytest.approx(row["Fqs"], abs=1e-9)
-            assert "15 N" in g["text"] and "45 N" in g["text"] and "requirement" in g["text"] and "simulated" in g["text"] and "assumed" in g["text"]
+            assert "min 10 N, target 15 N, cap 45 N" in g["text"] and "requirement" in g["text"] and "simulated" in g["text"] and "assumed" in g["text"]
         report["creep"] = {"rows": rows, "bounds": {"F_N": FLOORS["N"], "N_ns_N": b_nns, "N_st_N": b_nst,
                                                    "pose_deg": {k: pose_err[k]["bound"] for k in ("nut_deg", "sear_deg", "trigger_body_deg")}},
                            "worst": {k: max(abs(rw[k]) for rw in rows) for k in ("nut", "sear", "trig")} |
