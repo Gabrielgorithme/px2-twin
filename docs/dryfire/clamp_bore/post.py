@@ -3,7 +3,7 @@
 Values are element means (mean of the element's ten nodes), beside the single-node peak, which is extrapolated and follows the mesh.
 An element counts as "in tension" where its mean stress (s1+s2+s3)/3 is positive or its s1 is larger than |s3|.
 
-    python -m docs.dryfire.clamp_bore.post <shape>:<mesh>[:r<end round>][:el] ...     -> bore.json
+    python -m docs.dryfire.clamp_bore.post <shape>:<mesh>[:r<end round>][:el][:part] ...     -> bore.json
 """
 from __future__ import annotations
 
@@ -82,6 +82,18 @@ def move(f, L):
     return np.linalg.lstsq(A, u.ravel(), rcond=None)[0]
 
 
+def dent(f, L, q):
+    """How deep the axle's end stays pressed into the clamp: the bore surface's move along the push, less the clamp's rigid move (um)."""
+    n = np.unique(f["tets"][f["body"] == 0])
+    rr = np.hypot(L[n, 0] - B.PX, L[n, 1] - B.PY)
+    k = n[(np.abs(rr - B.RB) < 0.003) & (L[n, 1] > -7.4) & (L[n, 2] < -9.0)]
+    r = L[k] - np.array([B.PX, B.PY, -13.0])
+    u = f["disp"][k] @ BG.R_CLAMP.T - q[:3] - np.cross(q[3:], r)
+    v = np.einsum("ij,ij->i", u[:, :2], r[:, :2]) / B.RB        # outwards = into the metal
+    i = np.argmax(v)
+    return dict(um=rd(1e3 * v[i]), at=L[k[i]].round(2).tolist(), um_by_z={f"{a}": rd(1e3 * v[np.abs(L[k, 2] - a) < 0.3].max(), 2) for a in (-9.5, -10.5, -11.5, -12.5, -14.5)})
+
+
 def post(r):
     f = r.fields()
     L = (f["nodes"] - BG.T_CLAMP) @ BG.R_CLAMP.T
@@ -97,6 +109,11 @@ def post(r):
     face = n[(np.abs(L[n, 1] + 2.45) < 0.02) & (L[n, 0] > 4) & (L[n, 0] < 17.4) & (L[n, 2] < -6) & (L[n, 2] > -12.4)]
     i = face[np.argmax(v[face])]
     out["slot_face_over_bore"] = dict(vm_MPa=round(float(v[i])), at=L[i].round(2).tolist(), peeq_pct=rd(100 * f["peeq"][face].max()) if "peeq" in f else None)
+    if "peeq" in f:                                             # the slot face over the bore: permanent strain in tension, by depth
+        T = f["tets"][f["body"] == 0]
+        c, pq = L[T].mean(1), f["peeq"][T].mean(1)
+        k = (c[:, 0] > 4) & (c[:, 0] < 17.4) & (c[:, 2] > -12.4) & (c[:, 2] < -6) & (c[:, 1] > -3.6) & (c[:, 1] < -2.45)
+        out["slot_face_over_bore"].update(peeq_element_pct=rd(100 * pq[k].max()), deepest_over_0p02pct_mm=rd((-2.45 - c[k & (pq > 2e-4)][:, 1]).max(), 2) if (k & (pq > 2e-4)).any() else 0.0)
     m = own[1][(L[own[1], 2] > -21) & (L[own[1], 2] < -10.5)]
     s = np.linalg.eigvalsh(tensors(f["stress"][m]))
     zz = np.argmax(s[:, 2])
@@ -111,7 +128,7 @@ def main():
     for a in sys.argv[1:]:
         q = a.split(":")
         r_end = next((float(x[1:]) for x in q[2:] if x[0] == "r"), 0.5)
-        c = B.case(q[0], q[1], r_end, "el" not in q)
+        c = B.case(q[0], q[1], r_end, "el" not in q, part="part" in q)
         r = fe.load(fe.case_key(c, where=B.WHERE))
         ra = r["reaction_audit"]
         d[a] = dict(key=r["key"], label="simulated", h_mm=B.MESH[q[1]], axle_end_round_mm=r_end, n_nodes=r["n_nodes"], axle_N=B.G.PIN, yield_MPa=460,

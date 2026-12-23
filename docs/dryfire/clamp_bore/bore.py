@@ -9,7 +9,7 @@ What changed from DRYFIRE-GAINS' clamp_ep.py (same clamp STEP as his CAD, same l
 - cap and clamp are one body joined under the two screws, instead of two bodies with ties and a sliding split face (which let the cap rock);
 - the mesh is fine along the whole arc where the axle's end presses, not in one ball.
 
-    python -m docs.dryfire.clamp_bore.bore <shape>:<mesh>[:r<end round>][:el] ...     -> bore.json
+    python -m docs.dryfire.clamp_bore.bore <shape>:<mesh>[:r<end round>][:el][:part] ...     -> bore.json
 """
 from __future__ import annotations
 
@@ -81,7 +81,8 @@ def ring(h, z, side, rho, tmin):
     return f"{h} + 0.3*Max(0, Sqrt((Sqrt({x}^2+{y}^2)-{RB})^2+({zz}-({z}))^2+Max(0,{tmin}-{t})^2)-{rho})"
 
 
-def case(shape="s31", mesh="a", r_end=0.5, ep=True, F=G.PIN):
+def case(shape="s31", mesh="a", r_end=0.5, ep=True, F=G.PIN, part=False):
+    """part: the first solves let the cap touch the axle only up to z -11.4 (:part); the full length is right, its flank bears at the blind end too."""
     c = S.case("s31", "m1")
     h = MESH[mesh]
     c["name"] = f"CB_{shape}_{mesh}_r{int(round(r_end * 100)):03d}" + ("" if ep else "_el")
@@ -101,7 +102,7 @@ def case(shape="s31", mesh="a", r_end=0.5, ep=True, F=G.PIN):
         c["contacts"][0]["slave"]["tol"] = 0.12
     c["contacts"][1]["slave"]["body"] = 0
     c["ties"] = []
-    c["contacts"][1]["slave"]["box"] = _box_loc([6.5, -11.0, -17.01], [13.5, -7.9, -11.4], 0.05)
+    c["contacts"][1]["slave"]["box"] = _box_loc([6.5, -11.0, -17.01], [13.5, -7.9, -11.4 if part else -8.99], 0.05)
     c["fix"] = [fe.fix({"box": _box_loc([5, -12, Z_MID - 0.05], [15, -3, Z_MID + 0.05], 0.0), "body": 1}, "xyz"), c["fix"][2],
                 {**fe.stabilize(at(HOLD), "x", body=0), "rect": [BG.clamp_vec_B([*E, 0]).tolist(), [0.0, 0.0, 1.0]]}]
     k0 = F / G.PIN
@@ -116,8 +117,8 @@ def case(shape="s31", mesh="a", r_end=0.5, ep=True, F=G.PIN):
 def main():
     for a in sys.argv[1:]:
         q = a.split(":")
-        r_end = next((float(x[1:]) for x in q[2:] if x[0] == "r"), 0.5)
-        c = case(q[0], q[1], r_end, "el" not in q)
+        r_end = next((float(x[1:]) for x in q[2:] if x[0] == "r" and x != "roll"), 0.5)
+        c = case(q[0], q[1], r_end, "el" not in q, part="part" in q)
         if "mesh" in q:
             from tools.fe.case import normalise
             from tools.fe.mesh import build_mesh
