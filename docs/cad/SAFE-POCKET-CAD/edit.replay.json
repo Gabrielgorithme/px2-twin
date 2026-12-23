@@ -1,0 +1,539 @@
+{
+ "task": "SAFE-POCKET-CAD",
+ "made": "2026-12-23T06:48:12",
+ "script": "edit.py",
+ "script_sha256": "f856692bf66d97162107b91a518abf1fe7f5286a0b7c52fdeb65a0ad1a7e7d95",
+ "backup": "PX2_backup_2026-12-23_SAFE-POCKET-CAD_run2.zip",
+ "state": "saved",
+ "ok": true,
+ "why": [],
+ "saved": [
+  "Components/TriggerLeft.SLDPRT"
+ ],
+ "revision": "33.5.0",
+ "files": {
+  "Components/TriggerLeft.SLDPRT": {
+   "changes": {
+    "dims": {
+     "D4@SafetyKeyholeSketch@TriggerLeft.Part": [
+      1.6,
+      1.3
+     ],
+     "D5@SafetyKeyholeSketch@TriggerLeft.Part": [
+      0.1,
+      null
+     ],
+     "D7@SafetyKeyholeSketch@TriggerLeft.Part": [
+      2.08,
+      2.15
+     ]
+    },
+    "volume_mm3": [
+     3396.958,
+     3395.035
+    ],
+    "mass_g": [
+     9.5455,
+     9.54
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Configuration Comments": [
+      "ConfigCommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "7075-T6 (SN)": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "Sketch1": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Extrude1": [
+      "Extrusion",
+      false
+     ],
+     "Chamfer1": [
+      "Chamfer",
+      false
+     ],
+     "Sketch5": [
+      "ProfileFeature",
+      false
+     ],
+     "Tap Drill for M3 Tap1": [
+      "HoleWzd",
+      false
+     ],
+     "Sketch6": [
+      "ProfileFeature",
+      false
+     ],
+     "Sketch9": [
+      "ProfileFeature",
+      false
+     ],
+     "Recess floor plane": [
+      "RefPlane",
+      false
+     ],
+     "RecessSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Block recess": [
+      "ICE",
+      false
+     ],
+     "DowelHoleSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Dowel hole": [
+      "ICE",
+      false
+     ],
+     "Cut-Extrude5": [
+      "ICE",
+      false
+     ],
+     "Fillet7": [
+      "Fillet",
+      false
+     ],
+     "Chamfer4": [
+      "Chamfer",
+      false
+     ],
+     "VarFillet1": [
+      "VarFillet",
+      false
+     ],
+     "SlotSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "TriggerLeft slot": [
+      "ICE",
+      false
+     ],
+     "ChannelSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Spring channel": [
+      "ICE",
+      false
+     ],
+     "SafetyKeyholeSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Safety keyhole": [
+      "ICE",
+      false
+     ],
+     "SafetySlotSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "Safety slot": [
+      "ICE",
+      true
+     ]
+    },
+    "dims": {
+     "RD1@Annotations@TriggerLeft.Part": 3.0,
+     "D1@Sketch1@TriggerLeft.Part": 3.0,
+     "D4@Sketch1@TriggerLeft.Part": 4.0,
+     "D6@Sketch1@TriggerLeft.Part": 5.0,
+     "D9@Sketch1@TriggerLeft.Part": 10.0,
+     "D3@Sketch1@TriggerLeft.Part": 46.0,
+     "D10@Sketch1@TriggerLeft.Part": 2.0,
+     "D14@Sketch1@TriggerLeft.Part": 1.8,
+     "D8@Sketch1@TriggerLeft.Part": 2.0,
+     "D13@Sketch1@TriggerLeft.Part": 47.0,
+     "D12@Sketch1@TriggerLeft.Part": 31.0,
+     "D15@Sketch1@TriggerLeft.Part": 18.0,
+     "D17@Sketch1@TriggerLeft.Part": 26.0,
+     "D18@Sketch1@TriggerLeft.Part": 26.0,
+     "D20@Sketch1@TriggerLeft.Part": 5.85,
+     "D25@Sketch1@TriggerLeft.Part": 3.294491,
+     "D26@Sketch1@TriggerLeft.Part": 1.35,
+     "D27@Sketch1@TriggerLeft.Part": 1.1,
+     "D28@Sketch1@TriggerLeft.Part": 0.5,
+     "D30@Sketch1@TriggerLeft.Part": 0.1,
+     "D31@Sketch1@TriggerLeft.Part": 16.928086,
+     "D47@Sketch1@TriggerLeft.Part": 0.195392,
+     "D51@Sketch1@TriggerLeft.Part": 0.027395,
+     "D52@Sketch1@TriggerLeft.Part": 0.000464,
+     "D54@Sketch1@TriggerLeft.Part": 1.671109,
+     "D56@Sketch1@TriggerLeft.Part": 0.054239,
+     "D60@Sketch1@TriggerLeft.Part": 0.709812,
+     "D61@Sketch1@TriggerLeft.Part": 17.143999,
+     "D62@Sketch1@TriggerLeft.Part": 0.491867,
+     "D63@Sketch1@TriggerLeft.Part": 1.768739,
+     "D65@Sketch1@TriggerLeft.Part": 0.011601,
+     "D66@Sketch1@TriggerLeft.Part": 0.182234,
+     "D68@Sketch1@TriggerLeft.Part": 0.35215,
+     "D69@Sketch1@TriggerLeft.Part": 3.962433,
+     "D11@Sketch1@TriggerLeft.Part": 40.0,
+     "D57@Sketch1@TriggerLeft.Part": 10.827809,
+     "D70@Sketch1@TriggerLeft.Part": 3.7,
+     "D72@Sketch1@TriggerLeft.Part": 9.546999,
+     "D75@Sketch1@TriggerLeft.Part": 24.562,
+     "D76@Sketch1@TriggerLeft.Part": 0.107616,
+     "D77@Sketch1@TriggerLeft.Part": 0.156062,
+     "D78@Sketch1@TriggerLeft.Part": 0.388,
+     "D79@Sketch1@TriggerLeft.Part": 0.024435,
+     "D80@Sketch1@TriggerLeft.Part": 5.155715,
+     "D16@Sketch1@TriggerLeft.Part": 1.1,
+     "D32@Sketch1@TriggerLeft.Part": 5.0,
+     "D34@Sketch1@TriggerLeft.Part": 1.7,
+     "D35@Sketch1@TriggerLeft.Part": 1.05,
+     "D71@Sketch1@TriggerLeft.Part": 1.563532,
+     "D83@Sketch1@TriggerLeft.Part": 5.442,
+     "D19@Sketch1@TriggerLeft.Part": 1.1,
+     "D21@Sketch1@TriggerLeft.Part": 1.1,
+     "D22@Sketch1@TriggerLeft.Part": 3.821816,
+     "D23@Sketch1@TriggerLeft.Part": 5.556344,
+     "D24@Sketch1@TriggerLeft.Part": 13.399033,
+     "D29@Sketch1@TriggerLeft.Part": 3.813225,
+     "D33@Sketch1@TriggerLeft.Part": 5.320317,
+     "D36@Sketch1@TriggerLeft.Part": 13.109479,
+     "D37@Sketch1@TriggerLeft.Part": 10.770674,
+     "D38@Sketch1@TriggerLeft.Part": 0.120388,
+     "D39@Sketch1@TriggerLeft.Part": 0.417627,
+     "D40@Sketch1@TriggerLeft.Part": 3.792944,
+     "D41@Sketch1@TriggerLeft.Part": 1.501382,
+     "D42@Sketch1@TriggerLeft.Part": 14.05293,
+     "D43@Sketch1@TriggerLeft.Part": 1.1,
+     "D44@Sketch1@TriggerLeft.Part": 1.1,
+     "D45@Sketch1@TriggerLeft.Part": 2.464759,
+     "D46@Sketch1@TriggerLeft.Part": 0.693348,
+     "D48@Sketch1@TriggerLeft.Part": 0.334421,
+     "D49@Sketch1@TriggerLeft.Part": 0.162927,
+     "D50@Sketch1@TriggerLeft.Part": 0.543839,
+     "D53@Sketch1@TriggerLeft.Part": 0.212398,
+     "D55@Sketch1@TriggerLeft.Part": 20.011,
+     "D58@Sketch1@TriggerLeft.Part": 0.460916,
+     "D59@Sketch1@TriggerLeft.Part": 0.531905,
+     "D64@Sketch1@TriggerLeft.Part": 0.133054,
+     "D67@Sketch1@TriggerLeft.Part": 1.416735,
+     "D1@Boss-Extrude1@TriggerLeft.Part": 5.25,
+     "D1@Chamfer1@TriggerLeft.Part": 0.5,
+     "D2@Chamfer1@TriggerLeft.Part": 45.0,
+     "D1@Sketch5@TriggerLeft.Part": 3.0,
+     "D2@Sketch5@TriggerLeft.Part": 3.0,
+     "D3@Sketch5@TriggerLeft.Part": 40.0,
+     "D4@Sketch5@TriggerLeft.Part": 3.220263,
+     "D5@Sketch5@TriggerLeft.Part": 18.040249,
+     "D6@Sketch5@TriggerLeft.Part": 0.546974,
+     "D7@Sketch5@TriggerLeft.Part": 1.328174,
+     "D8@Sketch5@TriggerLeft.Part": 6.704836,
+     "D9@Sketch5@TriggerLeft.Part": 2.741594,
+     "Thru Hole Dia.@Sketch6@TriggerLeft.Part": 2.5,
+     "Thru Hole Depth@Sketch6@TriggerLeft.Part": 5.25,
+     "Near C'Sink Dia.@Sketch6@TriggerLeft.Part": 2.55,
+     "Near C'Sink Angle@Sketch6@TriggerLeft.Part": 90.0,
+     "D1@Sketch9@TriggerLeft.Part": 5.588742,
+     "D2@Sketch9@TriggerLeft.Part": 45.0,
+     "D3@Sketch9@TriggerLeft.Part": 3.220263,
+     "D4@Sketch9@TriggerLeft.Part": 18.040249,
+     "D5@Sketch9@TriggerLeft.Part": 0.08019,
+     "D6@Sketch9@TriggerLeft.Part": 13.628719,
+     "D7@Sketch9@TriggerLeft.Part": 3.844587,
+     "D8@Sketch9@TriggerLeft.Part": 14.037925,
+     "D9@Sketch9@TriggerLeft.Part": 12.713765,
+     "D1@Recess floor plane@TriggerLeft.Part": 1.75,
+     "D1@RecessSketch@TriggerLeft.Part": 5.85,
+     "D2@RecessSketch@TriggerLeft.Part": 3.294491,
+     "D3@RecessSketch@TriggerLeft.Part": 1.35,
+     "D4@RecessSketch@TriggerLeft.Part": 1.1,
+     "D5@RecessSketch@TriggerLeft.Part": 0.6,
+     "D6@RecessSketch@TriggerLeft.Part": 5.263981,
+     "D7@RecessSketch@TriggerLeft.Part": 22.258761,
+     "D8@RecessSketch@TriggerLeft.Part": 135.0,
+     "D9@RecessSketch@TriggerLeft.Part": 45.0,
+     "D10@RecessSketch@TriggerLeft.Part": 1.380096,
+     "D11@RecessSketch@TriggerLeft.Part": 5.369057,
+     "D12@RecessSketch@TriggerLeft.Part": 0.580946,
+     "D13@RecessSketch@TriggerLeft.Part": 5.058886,
+     "D14@RecessSketch@TriggerLeft.Part": 0.039559,
+     "D15@RecessSketch@TriggerLeft.Part": 1.0,
+     "D16@RecessSketch@TriggerLeft.Part": 0.126366,
+     "D17@RecessSketch@TriggerLeft.Part": 0.130625,
+     "D18@RecessSketch@TriggerLeft.Part": 0.473902,
+     "D19@RecessSketch@TriggerLeft.Part": 0.384143,
+     "D1@DowelHoleSketch@TriggerLeft.Part": 1.0,
+     "D2@DowelHoleSketch@TriggerLeft.Part": 7.330384,
+     "D3@DowelHoleSketch@TriggerLeft.Part": 17.620914,
+     "D1@Dowel hole@TriggerLeft.Part": 1.2,
+     "D1@Cut-Extrude5@TriggerLeft.Part": 1.5,
+     "D1@Fillet7@TriggerLeft.Part": 20.0,
+     "D1@Chamfer4@TriggerLeft.Part": 0.5,
+     "D2@Chamfer4@TriggerLeft.Part": 45.0,
+     "D02@VarFillet1@TriggerLeft.Part": 0.0,
+     "D01@VarFillet1@TriggerLeft.Part": 1.0,
+     "D0@VarFillet1@TriggerLeft.Part": 1.0,
+     "D1@SlotSketch@TriggerLeft.Part": 9.327809,
+     "D2@SlotSketch@TriggerLeft.Part": 4.927809,
+     "D3@SlotSketch@TriggerLeft.Part": 0.363628,
+     "D4@SlotSketch@TriggerLeft.Part": 1.24,
+     "D1@ChannelSketch@TriggerLeft.Part": 1.1,
+     "D2@ChannelSketch@TriggerLeft.Part": 6.977739,
+     "D3@ChannelSketch@TriggerLeft.Part": 7.834691,
+     "D4@ChannelSketch@TriggerLeft.Part": 2.089927,
+     "D5@ChannelSketch@TriggerLeft.Part": 0.205437,
+     "D6@ChannelSketch@TriggerLeft.Part": 3.1,
+     "D7@ChannelSketch@TriggerLeft.Part": 7.5,
+     "D8@ChannelSketch@TriggerLeft.Part": 1.327155,
+     "D9@ChannelSketch@TriggerLeft.Part": 7.5,
+     "D10@ChannelSketch@TriggerLeft.Part": 0.107616,
+     "D11@ChannelSketch@TriggerLeft.Part": 0.107616,
+     "D12@ChannelSketch@TriggerLeft.Part": 0.6,
+     "D13@ChannelSketch@TriggerLeft.Part": 0.173141,
+     "D14@ChannelSketch@TriggerLeft.Part": 3.085131,
+     "D15@ChannelSketch@TriggerLeft.Part": 1.9,
+     "D1@Spring channel@TriggerLeft.Part": 2.15,
+     "D1@SafetyKeyholeSketch@TriggerLeft.Part": 6.39,
+     "D2@SafetyKeyholeSketch@TriggerLeft.Part": 1.5,
+     "D3@SafetyKeyholeSketch@TriggerLeft.Part": 1.534556,
+     "D4@SafetyKeyholeSketch@TriggerLeft.Part": 1.3,
+     "D6@SafetyKeyholeSketch@TriggerLeft.Part": 22.6,
+     "D7@SafetyKeyholeSketch@TriggerLeft.Part": 2.15,
+     "D8@SafetyKeyholeSketch@TriggerLeft.Part": 1.5,
+     "D9@SafetyKeyholeSketch@TriggerLeft.Part": 0.3,
+     "D1@SafetySlotSketch@TriggerLeft.Part": 6.39,
+     "D2@SafetySlotSketch@TriggerLeft.Part": 1.5,
+     "D3@SafetySlotSketch@TriggerLeft.Part": 1.534556,
+     "D4@SafetySlotSketch@TriggerLeft.Part": 1.6,
+     "D5@SafetySlotSketch@TriggerLeft.Part": 22.6,
+     "D6@SafetySlotSketch@TriggerLeft.Part": 3.0,
+     "D7@SafetySlotSketch@TriggerLeft.Part": 1.5
+    },
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 3395.035,
+    "mass_g": 9.54,
+    "com_mm": [
+     -1.6187,
+     16.699,
+     -2.7351
+    ],
+    "material": "7075-T6 (SN)",
+    "box_mm": [
+     -17.710258,
+     -4.225968,
+     -5.25,
+     21.646386,
+     49.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "edit_returned": {
+  "status": 3,
+  "status_after": 3,
+  "segments": {
+   "Arc3": {
+    "r": 0.3,
+    "centre_part": [
+     8.35094,
+     0.46179
+    ],
+    "ends_part": [
+     [
+      8.10078,
+      0.62738
+     ],
+     [
+      8.0514,
+      0.44522
+     ]
+    ]
+   },
+   "Arc4": {
+    "r": 8.0637,
+    "centre_part": [
+     0.0,
+     -0.0
+    ],
+    "ends_part": [
+     [
+      8.0514,
+      0.44522
+     ],
+     [
+      7.98804,
+      -1.10203
+     ]
+    ]
+   },
+   "Arc5": {
+    "r": 1.5,
+    "centre_part": [
+     6.50211,
+     -0.89703
+    ],
+    "ends_part": [
+     [
+      7.98804,
+      -1.10203
+     ],
+     [
+      5.01618,
+      -0.69203
+     ]
+    ]
+   },
+   "Arc6": {
+    "r": 5.0637,
+    "centre_part": [
+     0.0,
+     -0.0
+    ],
+    "ends_part": [
+     [
+      5.01618,
+      -0.69203
+     ],
+     [
+      5.06285,
+      -0.09268
+     ]
+    ]
+   },
+   "Arc7": {
+    "r": 0.3,
+    "centre_part": [
+     4.7629,
+     -0.08719
+    ],
+    "ends_part": [
+     [
+      5.06285,
+      -0.09268
+     ],
+     [
+      4.95209,
+      0.14563
+     ]
+    ]
+   },
+   "Arc10": {
+    "r": 2.15,
+    "centre_part": [
+     6.308,
+     1.81416
+    ],
+    "ends_part": [
+     [
+      4.95209,
+      0.14563
+     ],
+     [
+      8.10078,
+      0.62738
+     ]
+    ]
+   }
+  }
+ },
+ "end": {
+  "Components/TriggerLeft.SLDPRT": "ee2a74637ab0bedf414ad2e42cc5a8c89e7f8ab548d7bd1f00ff7a427f859f80"
+ }
+}

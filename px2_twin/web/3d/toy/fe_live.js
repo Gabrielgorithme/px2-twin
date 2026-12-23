@@ -579,12 +579,11 @@ export function peakInstants(rows, even = 48) {
   for (let k = 0; k < even && n; k++) keep.add(Math.round(((n - 1) * k) / Math.max(1, even - 1)));
   return [...keep].sort((a, b) => a - b);
 }
-// the rear-stop reading of a timeline sample in contact terms: the string on the hooks, no solved string force on them
-// (draw_force's range ends at full draw) and the over-travel strain present
+// the rear-stop reading of a timeline sample: the string on the hooks, drawn past full draw (the over-travel strain
+// present; since TIMELINE-GAPS the string force on the hooks is there too)
 export function rearStopOfSample(s) {
   const onHooks = s.string_holder === "carriage";
-  const hookForce = (s.forces || []).some((f) => f.id === "string_on_hooks");
-  return onHooks && !hookForce && s.scalars?.limb_strain_overtravel_pct != null;
+  return onHooks && s.scalars?.limb_strain_overtravel_pct != null;
 }
 // the string holder in the timeline's words, from Play's holder (loads.js playState's)
 export const timelineHolder = (h) => (h === "hooks" || h === "hooks+nut" ? "carriage" : h);
