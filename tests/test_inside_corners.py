@@ -47,3 +47,8 @@ def test_saved_dry_fire_cam_has_the_six_corners_gabriel_saw():
     res = inside_corners(REPO / "docs/fe/inputs/LeftCam_2026-12-23_dp4.step")
     for p in ((10.84, -1.89), (-7.46, 8.08), (4.30, 12.30), (3.83, 6.45), (7.75, -4.38), (-1.11, 17.31)):
         assert any(abs(q["at"][0] - p[0]) < 0.02 and abs(q["at"][1] - p[1]) < 0.02 for q in res["sharp"]), p
+
+
+def test_redrawn_cam_has_no_corner_a_cutter_cannot_make():
+    res = inside_corners(REPO / "docs/cam_flow/geom/f4.step")
+    assert not res["sharp"] and not res["small"] and not res["named"], res

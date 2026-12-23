@@ -1,5 +1,5 @@
 """CAM-FLOW: 3D stills rendered from the STEP exports (pyvista), saved cam and new one, same view and light, both faces.
-  python -m docs.cam_flow.stills out.png tag [tag ...]"""
+  python -m docs.cam_flow.stills out.png tag [tag ...]  |  card out.png  |  groove out.png"""
 import sys
 
 import numpy as np
@@ -48,6 +48,34 @@ def shot(m, back, size=(900, 1000), zoom=1.0, focus=(-8.0, -1.5, 0.0)):
     return im
 
 
+def card(out, tags=("cad", "f4")):
+    """The picture for Gabriel: saved cam left, new one right, both faces."""
+    from PIL import ImageDraw, ImageFont
+    F = lambda n: ImageFont.truetype("arial.ttf", n)  # noqa: E731
+    rows = [mesh(t) for t in tags]
+    im = Image.fromarray(np.vstack([np.hstack([shot(m, b, (700, 780)) for m in rows]) for b in (False, True)]))
+    c = Image.new("RGB", (1400, 1560 + 170), "white")
+    c.paste(im, (0, 170))
+    d = ImageDraw.Draw(c)
+    d.text((700, 20), "The cam as one smooth shape you can mill", font=F(46), fill="#111", anchor="ma")
+    for x, t in ((350, "Today"), (1050, "New")):
+        d.text((x, 100), t, font=F(42), fill="#111", anchor="ma")
+    for y, t in ((190, "string side"), (970, "cable side")):
+        d.text((20, y), t, font=F(26), fill="#666")
+    d.line((700, 110, 700, 1720), fill="#ccc", width=2)
+    c.save(out)
+
+
+def groove(out, tags=("f2", "f4")):
+    """Close-up of the cable groove's end by the arm: as drawn, and as the cutter leaves it."""
+    Image.fromarray(np.hstack([shot(mesh(t), True, (800, 800), 3.2, (10.0, -3.5, -2.0)) for t in tags])).save(out)
+
+
 if __name__ == "__main__":
-    rows = [mesh(t) for t in sys.argv[2:]]
-    Image.fromarray(np.vstack([np.hstack([shot(m, b) for m in rows]) for b in (False, True)])).save(sys.argv[1])
+    if sys.argv[1] == "card":
+        card(sys.argv[2])
+    elif sys.argv[1] == "groove":
+        groove(sys.argv[2])
+    else:
+        rows = [mesh(t) for t in sys.argv[2:]]
+        Image.fromarray(np.vstack([np.hstack([shot(m, b) for m in rows]) for b in (False, True)])).save(sys.argv[1])

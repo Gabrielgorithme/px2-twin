@@ -107,5 +107,59 @@
     ]
    }
   }
+ },
+ "f4": {
+  "string post": {
+   "shank_to_own_flange_mm": 0.15,
+   "leg_runs_cut_by_it": [
+    true,
+    true
+   ],
+   "shank": {
+    "gap_mm": 0.249,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 4.15
+   },
+   "head": {
+    "gap_mm": 0.082,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 0.63
+   },
+   "head_3D": {
+    "penetration_mm": -0.003,
+    "at": "leg from 195 deg, 3.0 mm",
+    "metal": [
+     6.64,
+     3.49,
+     0.6
+    ]
+   }
+  },
+  "cable post": {
+   "shank_to_own_flange_mm": 0.15,
+   "leg_runs_cut_by_it": [
+    false,
+    true
+   ],
+   "shank": {
+    "gap_mm": 2.165,
+    "at": "arc 313 deg",
+    "z": -4.15
+   },
+   "head": {
+    "gap_mm": 0.5,
+    "at": "arc 313 deg",
+    "z": -0.63
+   },
+   "head_3D": {
+    "penetration_mm": 0.0,
+    "at": "arc 338 deg",
+    "metal": [
+     -0.59,
+     18.54,
+     -0.6
+    ]
+   }
+  }
  }
 }
