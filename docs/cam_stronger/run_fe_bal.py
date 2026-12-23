@@ -6,7 +6,8 @@ Every deck's hook moment is checked BEFORE it is solved; over MAX_M (scaled with
 mid = h 0.06 mm in balls r 0.25 at the uncorrected shot's peaks and KNOWN (s8 to s13: an earlier shape's, plus a row up the wider post blend and, s9, the wider lobe round);
 fine = h 0.04 mm in balls r 0.18 on the hottest node of every spot of the corrected mid shot with u >= 0.6 (s12, s13: s11's);
 tip = h 0.025 mm at the pad's run-out by the window's tip only: read that spot (window_under) from it and nothing else.
-  python docs/cam_stronger/run_fe_bal.py mid|fine|tip shot|dry today,s13 [check]     -> fe_balanced.json
+tip2, tip3 = h 0.025 and 0.016 mm centred on that spot's crease, a second opinion on tip (CAM-STRONGER-CAD).
+  python docs/cam_stronger/run_fe_bal.py mid|fine|tip|tip2|tip3 shot|dry today,s13 [check]     -> fe_balanced.json
 """
 import json
 import math
@@ -54,6 +55,8 @@ def split(loads):
 
 
 def places(s, level):
+    if level in ("tip2", "tip3"):          # the crease between run-out and foot, centred on tip's one 272 MPa node (cad)
+        return [[1.3, 11.262, -0.495], [1.477, 11.318, -0.387], [1.6, 11.385, -0.325]]
     if s == "cad":                         # the SolidWorks export: s13's places, plus its own hot spots on the fine mesh
         P = places("s13", level)
         if level == "fine":
@@ -89,7 +92,7 @@ def main():
     level, tag, shapes = sys.argv[1], sys.argv[2], sys.argv[3].split(",")
     for s in shapes:
         lc = R.load_case(tag)
-        balls = R._balls(places(s, level), *dict(tip=(0.2, 0.025), fine=(0.18, 0.04)).get(level, (0.25, 0.06)))
+        balls = R._balls(places(s, level), *dict(tip=(0.2, 0.025), tip2=(0.16, 0.025), tip3=(0.13, 0.016), fine=(0.18, 0.04)).get(level, (0.25, 0.06)))
         for f in (1.0, 0.9, 1.1, 0.8):
             c, tf = R.make(f"camstrB_{s}_{tag}_{level}" + ("" if f == 1 else f"_r{int(100 * f)}"), s, lc, 0.3,
                            [dict(b, r=round(b["r"] * f, 4)) for b in balls])

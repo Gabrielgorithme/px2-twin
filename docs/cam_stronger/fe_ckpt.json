@@ -481,6 +481,86 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-23T08:15:53"
+  },
+  "camstrB_cad_shot_fine": {
+   "slot": "camstrB_cad_shot_fine",
+   "key": "18f6b69a752ec9a4",
+   "name": "camstrB_cad_shot_fine",
+   "where": "winder",
+   "peak_vm": 252.93608140966526,
+   "peak_at": [
+    -63.62027340929814,
+    74.3718220095985,
+    22.68712678499606
+   ],
+   "u": 0.5498610465427506,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.022691154056230334,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T08:20:55"
+  },
+  "camstrB_cad_shot_tip": {
+   "slot": "camstrB_cad_shot_tip",
+   "key": "92fd821e4e5bd7fd",
+   "name": "camstrB_cad_shot_tip",
+   "where": "winder",
+   "peak_vm": 271.74971697381767,
+   "peak_at": [
+    -67.62017059791111,
+    73.83376686746107,
+    22.930492505757883
+   ],
+   "u": 0.590760254290908,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.023081818840535187,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T08:24:26"
+  },
+  "camstrB_cad_dry_mid": {
+   "slot": "camstrB_cad_dry_mid",
+   "key": "04d3e2a2e234ca85",
+   "name": "camstrB_cad_dry_mid",
+   "where": "winder",
+   "peak_vm": 566.315404508221,
+   "peak_at": [
+    -76.66290490256038,
+    82.3579433275127,
+    23.522582120342754
+   ],
+   "u": 1.2311204445830892,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.023248194724022928,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T08:30:37"
+  },
+  "camstrB_cad_shot_tip2": {
+   "slot": "camstrB_cad_shot_tip2",
+   "key": "31bc8c2216654316",
+   "name": "camstrB_cad_shot_tip2",
+   "where": "winder",
+   "peak_vm": 249.42681007609485,
+   "peak_at": [
+    -63.0683019124482,
+    74.51485429671621,
+    22.67219659772806
+   ],
+   "u": 0.5422321958175975,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02281605423935938,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T08:42:27"
   }
  }
 }
