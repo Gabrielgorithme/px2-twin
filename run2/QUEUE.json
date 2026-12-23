@@ -1628,6 +1628,52 @@
    "mem_class": "light",
    "test_budget_min": 5,
    "audit": "full"
+  },
+  {
+   "id": "ROLLER-TILT",
+   "tier": 2,
+   "mode": "auto",
+   "priority": 11,
+   "deps": [
+    "TRIGGER-FIELD"
+   ],
+   "dep_reason": {
+    "TRIGGER-FIELD": "the aligned contact on today's block"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The sear's roller on today's rounder release block with a slightly tilted axle: does the aluminium stand it",
+   "spec": "run2/specs/ROLLER-TILT.md",
+   "acceptance": [
+    "Pressure before and after run-in at 0, 0.69, 1.3 and 2.0 mrad on the R4 block, TRIG-NOBLOCK's case reproduced first, latch rules with the dent, a verdict by its Decision D4."
+   ],
+   "est_h": 0.75,
+   "mem_class": "light",
+   "test_budget_min": 3,
+   "audit": "light"
+  },
+  {
+   "id": "ARMSPACER-FIELD",
+   "tier": 2,
+   "mode": "auto",
+   "deps": [
+    "TRIGGER-FIELD"
+   ],
+   "dep_reason": {
+    "TRIGGER-FIELD": "the shape test and its exception"
+   },
+   "tests": "tests/test_line_endings.py tests/test_field_shape.py",
+   "title": "Hand bar stress colours solved on today's bar, and the test's exception removed",
+   "spec": "run2/specs/ARMSPACER-FIELD.md",
+   "acceptance": [
+    "The field is solved on today's ArmSpacer, the old one archived, tests/test_field_shape.py has no exception left."
+   ],
+   "est_h": 0.5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "light",
+   "tests_new": [
+    "tests/test_field_shape.py"
+   ]
   }
  ]
 }
