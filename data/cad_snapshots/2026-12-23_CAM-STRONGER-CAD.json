@@ -1,0 +1,80 @@
+{
+ "task": "CAM-STRONGER-CAD",
+ "date": "2026-12-23",
+ "label": "measured in CAD (read back from disk after save, local SolidWorks 2025)",
+ "approval": "Gabriel 12-21: geometry that buys strength, not much harder to machine, is done without asking and shown after (run2/DESIGN_LOCK.md)",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-23_CAM-STRONGER-CAD_run2.zip",
+  "zip_sha256": "c31771ca1ba2d8e800de37ea0c899722f8ebbedf7842b1c0a51b5f5b47666403",
+  "note": "the CAD before any of this edit (LeftCam ff360b5a..., 12-20). The later ..._run2_round2.zip already holds the first save of the edited LeftCam: do not restore from it"
+ },
+ "read_back_before": {
+  "LeftCam": {
+   "sha256": "ff360b5a9e8a5257a40108df2a369cfd5d8b2346c257f96d08c0f2fd325e89ae",
+   "volume_mm3": 6240.453,
+   "mass_g": 17.536
+  },
+  "MirrorLeftCam": {
+   "sha256": "5da382c8493b253254637732dabd756aabc4d13f19f502c991a4b58906dde897",
+   "volume_mm3": 6240.446,
+   "mass_g": 17.536
+  }
+ },
+ "steps": {
+  "1": "docs/cad/CAM-STRONGER-CAD/edit.py: shape s13 as features (saved 08:38, LeftCam 6311.708 mm3)",
+  "2": "docs/cad/CAM-STRONGER-CAD/crease_round.py: Fillet_RunoutCrease_R02, R0.2 on the run-out's sharp inside corner (+0.003 mm3)",
+  "3": "MirrorLeftCam rebuilt (LeftCam_Mirrored follows) and saved"
+ },
+ "read_back_after": {
+  "LeftCam": {
+   "sha256": "94c8d9398e5f6278fa35f9e38ecffd99c8a983d3ab1a5bae7b2d589dfef645c3",
+   "volume_mm3": 6311.711,
+   "mass_g": 17.7359,
+   "com_mm": [
+    -6.9086,
+    1.8031,
+    0.7897
+   ],
+   "bodies": 1,
+   "faces": 242,
+   "rebuild_errors": 0,
+   "fillet4_edges": 14,
+   "sketches_not_fully_defined": 0
+  },
+  "MirrorLeftCam": {
+   "sha256": "f5aa14cc1d874db6da1f3ef545fb817515b837b2cfa0b54a5ab4d24c43a24242",
+   "volume_mm3": 6311.703,
+   "mass_g": 17.7359,
+   "com_mm": [
+    -6.9086,
+    1.803,
+    -0.7897
+   ],
+   "bodies": 1,
+   "rebuild_errors": 0
+  }
+ },
+ "export_comparison": {
+  "fe_shape": "cad_r02",
+  "reference": "docs/fe/inputs/LeftCam_2026-12-23_r02.step",
+  "reference_sha256": "265419396a9ca74027b906acdd57dc829d12ed2fc8607a1a3f5abe4146d37b16",
+  "what": "every face's area and centroid (gmsh/OCC), export of the saved file against the STEP the FE solved",
+  "faces": [
+   288,
+   288
+  ],
+  "worst_diff_LeftCam": 0.0,
+  "worst_diff_MirrorLeftCam_z_flipped": 0.007,
+  "verdict": "same"
+ },
+ "assemblies": {
+  "A. Cam / MirrorA. Cam": "opened, 0 errors, 0 interferences with the cam, nearest clamp 0.4 mm on both sides as before; closed without saving"
+ },
+ "cad_folder_inventory": {
+  "files": 241,
+  "changed": [
+   "Components/LeftCam.SLDPRT",
+   "Components/MirrorLeftCam.SLDPRT"
+  ]
+ }
+}

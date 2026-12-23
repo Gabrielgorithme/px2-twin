@@ -1,0 +1,686 @@
+{
+ "shape": "cad_r02",
+ "label": "simulated poses (twin timelines), geometry from the STEPs",
+ "n": {
+  "new metal, cable side": 10624,
+  "new metal, string side": 2447,
+  "today, cable side z -0.75..0": 26617,
+  "today, string side z 0..0.6": 19663,
+  "raised-floor rounds above z 0.605, today": 678,
+  "raised-floor rounds above z 0.605, new": 665
+ },
+ "gaps": {
+  "shot | free string | new metal, cable side": {
+   "gap_mm": 5.092,
+   "phase": "launch",
+   "sample": 1626,
+   "cord_pt": [
+    -11.758,
+    28.269,
+    2.231
+   ],
+   "surf_pt": [
+    -15.795,
+    23.888,
+    -0.405
+   ]
+  },
+  "shot | free string | new metal, string side": {
+   "gap_mm": 9.728,
+   "phase": "draw",
+   "sample": 636,
+   "cord_pt": [
+    14.149,
+    22.949,
+    2.229
+   ],
+   "surf_pt": [
+    11.025,
+    12.401,
+    0.408
+   ]
+  },
+  "shot | free string | today, cable side z -0.75..0": {
+   "gap_mm": 1.915,
+   "phase": "draw",
+   "sample": 633,
+   "cord_pt": [
+    -0.237,
+    27.18,
+    2.231
+   ],
+   "surf_pt": [
+    -0.894,
+    24.775,
+    0.011
+   ]
+  },
+  "shot | free string | today, string side z 0..0.6": {
+   "gap_mm": 1.408,
+   "phase": "draw",
+   "sample": 637,
+   "cord_pt": [
+    -0.34,
+    27.211,
+    2.231
+   ],
+   "surf_pt": [
+    -1.002,
+    24.994,
+    0.6
+   ]
+  },
+  "shot | free string | raised-floor rounds above z 0.605, today": {
+   "gap_mm": 8.74,
+   "phase": "draw",
+   "sample": 637,
+   "cord_pt": [
+    1.579,
+    26.646,
+    2.23
+   ],
+   "surf_pt": [
+    -1.249,
+    16.956,
+    1.053
+   ]
+  },
+  "shot | free string | raised-floor rounds above z 0.605, new": {
+   "gap_mm": 8.743,
+   "phase": "draw",
+   "sample": 637,
+   "cord_pt": [
+    1.579,
+    26.646,
+    2.23
+   ],
+   "surf_pt": [
+    -1.247,
+    16.96,
+    1.0
+   ]
+  },
+  "shot | free cable | new metal, cable side": {
+   "gap_mm": 8.824,
+   "phase": "after_shot",
+   "sample": 1794,
+   "cord_pt": [
+    -7.435,
+    -5.749,
+    -1.989
+   ],
+   "surf_pt": [
+    -10.427,
+    3.722,
+    -0.242
+   ]
+  },
+  "shot | free cable | new metal, string side": {
+   "gap_mm": 0.92,
+   "phase": "launch",
+   "sample": 1693,
+   "cord_pt": [
+    5.894,
+    -9.779,
+    -1.989
+   ],
+   "surf_pt": [
+    5.888,
+    -9.79,
+    0.192
+   ]
+  },
+  "shot | free cable | today, cable side z -0.75..0": {
+   "gap_mm": -0.013,
+   "phase": "launch",
+   "sample": 1783,
+   "cord_pt": [
+    -8.006,
+    -6.478,
+    -1.989
+   ],
+   "surf_pt": [
+    -8.022,
+    -6.546,
+    -0.743
+   ]
+  },
+  "shot | free cable | today, string side z 0..0.6": {
+   "gap_mm": 0.795,
+   "phase": "launch",
+   "sample": 1705,
+   "cord_pt": [
+    5.781,
+    -10.413,
+    -1.989
+   ],
+   "surf_pt": [
+    5.765,
+    -10.376,
+    0.067
+   ]
+  },
+  "shot | free cable | raised-floor rounds above z 0.605, today": {
+   "gap_mm": 14.173,
+   "phase": "after_shot",
+   "sample": 1794,
+   "cord_pt": [
+    -7.435,
+    -5.749,
+    -1.989
+   ],
+   "surf_pt": [
+    -1.115,
+    8.025,
+    0.932
+   ]
+  },
+  "shot | free cable | raised-floor rounds above z 0.605, new": {
+   "gap_mm": 14.168,
+   "phase": "after_shot",
+   "sample": 1794,
+   "cord_pt": [
+    -7.435,
+    -5.749,
+    -1.989
+   ],
+   "surf_pt": [
+    -1.129,
+    8.014,
+    0.989
+   ]
+  },
+  "shot | wrapped string | new metal, cable side": {
+   "gap_mm": 0.608,
+   "cord_pt": [
+    -17.069,
+    23.805,
+    2.022
+   ],
+   "surf_pt": [
+    -17.075,
+    23.811,
+    -0.008
+   ]
+  },
+  "shot | wrapped string | new metal, string side": {
+   "gap_mm": 10.176,
+   "cord_pt": [
+    -0.839,
+    18.423,
+    2.022
+   ],
+   "surf_pt": [
+    8.484,
+    11.773,
+    0.181
+   ]
+  },
+  "shot | wrapped string | today, cable side z -0.75..0": {
+   "gap_mm": 0.591,
+   "cord_pt": [
+    -0.284,
+    21.534,
+    2.022
+   ],
+   "surf_pt": [
+    -0.117,
+    21.534,
+    0.016
+   ]
+  },
+  "shot | wrapped string | today, string side z 0..0.6": {
+   "gap_mm": -0.004,
+   "cord_pt": [
+    -15.996,
+    24.773,
+    2.022
+   ],
+   "surf_pt": [
+    -16.03,
+    24.791,
+    0.605
+   ]
+  },
+  "shot | wrapped string | raised-floor rounds above z 0.605, today": {
+   "gap_mm": 0.383,
+   "cord_pt": [
+    -0.839,
+    18.423,
+    2.022
+   ],
+   "surf_pt": [
+    -1.249,
+    16.956,
+    1.053
+   ]
+  },
+  "shot | wrapped string | raised-floor rounds above z 0.605, new": {
+   "gap_mm": 0.409,
+   "cord_pt": [
+    -0.839,
+    18.423,
+    2.022
+   ],
+   "surf_pt": [
+    -1.247,
+    16.96,
+    1.0
+   ]
+  },
+  "shot | wrapped cable | new metal, cable side": {
+   "gap_mm": 0.3,
+   "cord_pt": [
+    -0.747,
+    10.592,
+    -2.1
+   ],
+   "surf_pt": [
+    -0.746,
+    11.025,
+    -0.6
+   ]
+  },
+  "shot | wrapped cable | new metal, string side": {
+   "gap_mm": 1.024,
+   "cord_pt": [
+    7.427,
+    7.586,
+    -2.1
+   ],
+   "surf_pt": [
+    7.474,
+    7.635,
+    0.184
+   ]
+  },
+  "shot | wrapped cable | today, cable side z -0.75..0": {
+   "gap_mm": 0.122,
+   "cord_pt": [
+    -8.214,
+    -6.726,
+    -2.1
+   ],
+   "surf_pt": [
+    -8.022,
+    -6.546,
+    -0.743
+   ]
+  },
+  "shot | wrapped cable | today, string side z 0..0.6": {
+   "gap_mm": 0.939,
+   "cord_pt": [
+    1.75,
+    10.474,
+    -2.1
+   ],
+   "surf_pt": [
+    1.75,
+    10.47,
+    0.1
+   ]
+  },
+  "shot | wrapped cable | raised-floor rounds above z 0.605, today": {
+   "gap_mm": 1.537,
+   "cord_pt": [
+    -1.844,
+    10.46,
+    -2.1
+   ],
+   "surf_pt": [
+    -2.507,
+    10.232,
+    0.608
+   ]
+  },
+  "shot | wrapped cable | raised-floor rounds above z 0.605, new": {
+   "gap_mm": 1.452,
+   "cord_pt": [
+    -1.632,
+    10.493,
+    -2.1
+   ],
+   "surf_pt": [
+    -1.651,
+    10.5,
+    0.613
+   ]
+  },
+  "dry | free string | new metal, cable side": {
+   "gap_mm": 5.092,
+   "phase": "launch",
+   "sample": 1626,
+   "cord_pt": [
+    -11.758,
+    28.269,
+    2.231
+   ],
+   "surf_pt": [
+    -15.795,
+    23.888,
+    -0.405
+   ]
+  },
+  "dry | free string | new metal, string side": {
+   "gap_mm": 9.728,
+   "phase": "draw",
+   "sample": 636,
+   "cord_pt": [
+    14.149,
+    22.949,
+    2.229
+   ],
+   "surf_pt": [
+    11.025,
+    12.401,
+    0.408
+   ]
+  },
+  "dry | free string | today, cable side z -0.75..0": {
+   "gap_mm": 1.915,
+   "phase": "draw",
+   "sample": 633,
+   "cord_pt": [
+    -0.237,
+    27.18,
+    2.231
+   ],
+   "surf_pt": [
+    -0.894,
+    24.775,
+    0.011
+   ]
+  },
+  "dry | free string | today, string side z 0..0.6": {
+   "gap_mm": 1.408,
+   "phase": "draw",
+   "sample": 637,
+   "cord_pt": [
+    -0.34,
+    27.211,
+    2.231
+   ],
+   "surf_pt": [
+    -1.002,
+    24.994,
+    0.6
+   ]
+  },
+  "dry | free string | raised-floor rounds above z 0.605, today": {
+   "gap_mm": 8.74,
+   "phase": "draw",
+   "sample": 637,
+   "cord_pt": [
+    1.579,
+    26.646,
+    2.23
+   ],
+   "surf_pt": [
+    -1.249,
+    16.956,
+    1.053
+   ]
+  },
+  "dry | free string | raised-floor rounds above z 0.605, new": {
+   "gap_mm": 8.743,
+   "phase": "draw",
+   "sample": 637,
+   "cord_pt": [
+    1.579,
+    26.646,
+    2.23
+   ],
+   "surf_pt": [
+    -1.247,
+    16.96,
+    1.0
+   ]
+  },
+  "dry | free cable | new metal, cable side": {
+   "gap_mm": 8.815,
+   "phase": "launch",
+   "sample": 1760,
+   "cord_pt": [
+    -7.401,
+    -5.729,
+    -1.989
+   ],
+   "surf_pt": [
+    -10.427,
+    3.722,
+    -0.242
+   ]
+  },
+  "dry | free cable | new metal, string side": {
+   "gap_mm": 0.921,
+   "phase": "launch",
+   "sample": 1688,
+   "cord_pt": [
+    5.923,
+    -9.804,
+    -1.989
+   ],
+   "surf_pt": [
+    5.888,
+    -9.79,
+    0.192
+   ]
+  },
+  "dry | free cable | today, cable side z -0.75..0": {
+   "gap_mm": -0.013,
+   "phase": "launch",
+   "sample": 1757,
+   "cord_pt": [
+    -8.076,
+    -6.529,
+    -1.989
+   ],
+   "surf_pt": [
+    -8.022,
+    -6.546,
+    -0.743
+   ]
+  },
+  "dry | free cable | today, string side z 0..0.6": {
+   "gap_mm": 0.795,
+   "phase": "latch",
+   "sample": 853,
+   "cord_pt": [
+    5.734,
+    -10.387,
+    -1.989
+   ],
+   "surf_pt": [
+    5.765,
+    -10.376,
+    0.067
+   ]
+  },
+  "dry | free cable | raised-floor rounds above z 0.605, today": {
+   "gap_mm": 14.141,
+   "phase": "launch",
+   "sample": 1760,
+   "cord_pt": [
+    -7.401,
+    -5.729,
+    -1.989
+   ],
+   "surf_pt": [
+    -1.115,
+    8.025,
+    0.932
+   ]
+  },
+  "dry | free cable | raised-floor rounds above z 0.605, new": {
+   "gap_mm": 14.136,
+   "phase": "launch",
+   "sample": 1760,
+   "cord_pt": [
+    -7.401,
+    -5.729,
+    -1.989
+   ],
+   "surf_pt": [
+    -1.129,
+    8.014,
+    0.989
+   ]
+  },
+  "dry | wrapped string | new metal, cable side": {
+   "gap_mm": 0.608,
+   "cord_pt": [
+    -17.069,
+    23.805,
+    2.022
+   ],
+   "surf_pt": [
+    -17.075,
+    23.811,
+    -0.008
+   ]
+  },
+  "dry | wrapped string | new metal, string side": {
+   "gap_mm": 10.176,
+   "cord_pt": [
+    -0.839,
+    18.423,
+    2.022
+   ],
+   "surf_pt": [
+    8.484,
+    11.773,
+    0.181
+   ]
+  },
+  "dry | wrapped string | today, cable side z -0.75..0": {
+   "gap_mm": 0.591,
+   "cord_pt": [
+    -0.284,
+    21.534,
+    2.022
+   ],
+   "surf_pt": [
+    -0.117,
+    21.534,
+    0.016
+   ]
+  },
+  "dry | wrapped string | today, string side z 0..0.6": {
+   "gap_mm": -0.004,
+   "cord_pt": [
+    -15.996,
+    24.773,
+    2.022
+   ],
+   "surf_pt": [
+    -16.03,
+    24.791,
+    0.605
+   ]
+  },
+  "dry | wrapped string | raised-floor rounds above z 0.605, today": {
+   "gap_mm": 0.383,
+   "cord_pt": [
+    -0.839,
+    18.423,
+    2.022
+   ],
+   "surf_pt": [
+    -1.249,
+    16.956,
+    1.053
+   ]
+  },
+  "dry | wrapped string | raised-floor rounds above z 0.605, new": {
+   "gap_mm": 0.409,
+   "cord_pt": [
+    -0.839,
+    18.423,
+    2.022
+   ],
+   "surf_pt": [
+    -1.247,
+    16.96,
+    1.0
+   ]
+  },
+  "dry | wrapped cable | new metal, cable side": {
+   "gap_mm": 0.3,
+   "cord_pt": [
+    -0.747,
+    10.592,
+    -2.1
+   ],
+   "surf_pt": [
+    -0.746,
+    11.025,
+    -0.6
+   ]
+  },
+  "dry | wrapped cable | new metal, string side": {
+   "gap_mm": 1.024,
+   "cord_pt": [
+    7.427,
+    7.586,
+    -2.1
+   ],
+   "surf_pt": [
+    7.474,
+    7.635,
+    0.184
+   ]
+  },
+  "dry | wrapped cable | today, cable side z -0.75..0": {
+   "gap_mm": 0.122,
+   "cord_pt": [
+    -8.214,
+    -6.726,
+    -2.1
+   ],
+   "surf_pt": [
+    -8.022,
+    -6.546,
+    -0.743
+   ]
+  },
+  "dry | wrapped cable | today, string side z 0..0.6": {
+   "gap_mm": 0.939,
+   "cord_pt": [
+    1.75,
+    10.474,
+    -2.1
+   ],
+   "surf_pt": [
+    1.75,
+    10.47,
+    0.1
+   ]
+  },
+  "dry | wrapped cable | raised-floor rounds above z 0.605, today": {
+   "gap_mm": 1.537,
+   "cord_pt": [
+    -1.844,
+    10.46,
+    -2.1
+   ],
+   "surf_pt": [
+    -2.507,
+    10.232,
+    0.608
+   ]
+  },
+  "dry | wrapped cable | raised-floor rounds above z 0.605, new": {
+   "gap_mm": 1.452,
+   "cord_pt": [
+    -1.632,
+    10.493,
+    -2.1
+   ],
+   "surf_pt": [
+    -1.651,
+    10.5,
+    0.613
+   ]
+  }
+ }
+}
