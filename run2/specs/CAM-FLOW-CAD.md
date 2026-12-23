@@ -12,6 +12,7 @@ CAM-FLOW finds the shape; this task draws it. Gabriel 12-23: "keep it coherent a
 ## Steps
 1. **Only with Gabriel's yes to the look** (in CAM-FLOW's handoff or the lock). None there: park, saying so.
 2. On a copy: correct his original cam sketches (outline, windows, posts) to the new shape and remove every patch feature of 12-13 to 12-23 it replaces; nothing stacked at the end of the tree; few named features, named round dimensions, sketches from the bore and post centres. Edit test. The mirror cam follows.
+2b. **Grooves cut by the cutter itself** (Gabriel 12-23 ~22:20: "they should make it as it will come out of the machine from the rounded T slot end mill passes, right now it's an approximation"): a tool body (D6, R1.5 edge, 3.0 thick, shank D2.7) in named dimensions and a solid-sweep cut along the cutter's centre path from CAM-FLOW, instead of today's approximated groove features (`Cut-Sweep2`, `Cut-Revolve1/2/3`). The path sketch is offset from the existing track sketch, so the track still drives it. If SolidWorks refuses the solid sweep, say so and use the closest native features with the largest difference in mm.
 3. The copy's export against CAM-FLOW's solved shape: volume and largest distance; over 0.02 mm: re-solve dry fire and shot on the export.
 4. His files: backup, both cams, 0 rebuild errors, assemblies rebuilt, read-back, clearances, corner script clean, pins by the test's own path.
 
