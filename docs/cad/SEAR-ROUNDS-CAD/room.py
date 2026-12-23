@@ -95,6 +95,19 @@ def main(new=NEW):
     rol = CC._mesh(sc, "SearRoller#1")
     c0 = 0.5 * (rol.bounds[0] + rol.bounds[1])[[0, 2]]
     block = [unary_union([k for n in CC.TRIGGER_NODES if (k := cut(CC._mesh(sc, n), y)) is not None]) for y in (-2.9, -1.5, 0.001, 1.5, 2.9)]
+    def is_free(op, t):
+        return unary_union([turn(b, t) for b in block]).distance(rot(Point(c0), op)) > 3.5 - 0.03        # 0.03: the facets
+
+    def fine(g, k, b):
+        """The least distance within 1.5 deg of the coarse grid's closest state, in 0.1 deg steps, reachable states only."""
+        for t in np.arange(max(0.0, b[3] - 1.5), min(22.0, b[3] + 1.5) + 0.01, 0.1):
+            kt = turn(k, t)
+            for op in np.arange(max(-3.5, b[2] - 1.5), min(48.5, b[2] + 1.5) + 0.01, 0.1):
+                d = rot(g, op).distance(kt)
+                if d < b[0] and is_free(op, t):
+                    b = (d, b[1], float(op), float(t))
+        return b
+
     free = np.zeros((len(ops), len(ts)), bool)
     for j, t in enumerate(ts):
         g = unary_union([turn(b, t) for b in block])
@@ -140,10 +153,18 @@ def main(new=NEW):
                 else:
                     for op in ops:
                         best = min(best, (rot(Z[y], op).distance(k), y, float(op)))
+            if node in WITH_TRIGGER and best[0] < 6:
+                y = best[1]
+                best = fine(Z[y], cut(m, y).intersection(Point(SEAR).buffer(45)), best)
             row[zone] = [round(float(v), 3) for v in best]
         if node in WITH_TRIGGER or min(row["corner"][0], row["lugs and flanks"][0]) < 6:
             res["parts"][node] = row
             print(node, row, flush=True)
+    # side by side: the block ends at |y| 3.5, where the cheeks begin. Their in-plane gap, whatever the level:
+    kb, z = cut(CC._mesh(sc, CC.BLOCK_NODE), 3.2), zones["lugs and flanks"][4.0]
+    b = min((rot(z, ops[i]).distance(turn(kb, t)), 4.0, float(ops[i]), float(t)) for j, t in enumerate(ts) for i in np.flatnonzero(free[:, j]))
+    res["cheek_lug_beside_release_block_in_plane_mm"] = [round(float(v), 3) for v in fine(z, kb, b)]
+    print("beside the block", res["cheek_lug_beside_release_block_in_plane_mm"])
     (HERE / "room.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(res["states_reachable"], res["added_area_mm2_by_y"], res["removed_area_mm2_by_y"])
 
