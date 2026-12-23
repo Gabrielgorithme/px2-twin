@@ -9,8 +9,8 @@
 Mode `cosmetic` (Gabriel touched up the CAD: fillets, chamfers, a nicer outline):
  1. SolidWorks, read-only (tools/cad_sync_sw.py): the CAD file list is taken, PX2 is opened from disk in Load,
     rebuilt (EditRebuild3), What's Wrong compared with the list known at the reference (a new error stops it), a dated
-    STEP copy exported to OneDrive\\PX2\\STEP, the cam axle measured, every part read (material, mass, volume, centre
-    of mass, box; bores / slot ends / positions / named dimensions for the parts the registry probes), everything
+    STEP copy exported to data/cad_exports/<date>_CAD-SYNC_raw/ (never his folder), the cam axle measured, every
+    part read (material, mass, volume, centre of mass, box; bores / slot ends / positions / named dimensions for the parts the registry probes), everything
     closed without saving, and the file list compared: identical or it stops.
  2. The guard: every part against data/cad_sync/reference.json (the CAD the twin's sims were validated on). It
     refuses, in plain words, when a part's mass moves by more than 1 % (or its material changes), when a value drift
@@ -310,49 +310,55 @@ def sw_export_and_read(date: str, tag: str, reg: dict, export_assembly: bool = T
                          "yourself first (this tool never saves), or rerun with --discard-open to drop them.")
     if opened:
         sw.CloseAllDocuments(True)  # nothing unsaved (checked above, or the user said to discard): open from disk
-    asm = None
-    try:
-        print("SolidWorks: opening PX2 (Load) from disk and rebuilding ...", flush=True)
-        asm, oerr, owarn, ok = S.open_px2(sw, "Load")
-        rec["open"] = dict(errors=oerr, warnings=owarn, rebuild_ok=ok)
-        rec["whats_wrong"] = S.whats_wrong(asm)
-        print(f"  rebuild {'OK' if ok else 'reported a failure'}; What's Wrong: {rec['whats_wrong'] or 'nothing'}")
-        rec["axle"] = S.axle_reference(asm)
-        print(f"  cam axle (A. Cam-1/6X25-1) at B {rec['axle'] and rec['axle']['axle_B']} mm")
-        print("SolidWorks: reading every part (mass, material, box; bores and positions of the registry parts) ...",
-              flush=True)
-        t_read = _dt.datetime.now()
-        rec["parts"] = S.read_parts(asm, deep_parts(reg))
-        rec["read_minutes"] = round((_dt.datetime.now() - t_read).total_seconds() / 60, 1)
-        sdir = Path(step_dir) if step_dir else (S.PX2_DIR / "STEP")
-        if export_assembly:
-            p = sdir / f"PX2_{date}.STEP"
-            for suf in "bcdefgh":
-                if not p.exists():
-                    break
-                p = sdir / f"PX2_{date}_{suf}.STEP"
-            print(f"SolidWorks: exporting {p} (STEP AP214 copy) ...", flush=True)
-            if not S.export_step(sw, asm, p):
-                raise SystemExit(f"STOP: the STEP export to {p} failed")
-            rec["step"] = dict(path=str(p), bytes=p.stat().st_size, sha256=sha256(p))
-        rec["part_steps"] = {}
-        for prod in part_steps:
-            ppath = S.PX2_DIR / rec["parts"][prod]["file"] if prod in rec["parts"] else None
-            if ppath is None:
-                raise SystemExit(f"STOP: {prod} is not a part of PX2 in this CAD")
-            out = EXPORTS_DIR / f"{date}_CAD-SYNC_raw" / f"{prod}_{date}{'_' + tag if tag != 'sync' else ''}.step"
-            if out.exists():
-                out = out.with_name(out.stem + f"_{_dt.datetime.now():%H%M%S}.step")
-            d = S.open_part(sw, ppath)  # already loaded by PX2: the same document, read-only
-            print(f"SolidWorks: exporting {prod} to {rel(out)} ...", flush=True)
-            if not S.export_step(sw, d, out):
-                raise SystemExit(f"STOP: the STEP export of {prod} failed")
-            rec["part_steps"][prod] = dict(path=rel(out), sha256=sha256(out))
-            classify(out.parent.name, "exports", "not read by drift: CAD-SYNC STEP copies of single parts for their "
-                     "re-validation (tools/cad_sync.py sim; docs/tens_root/sync_fe.py); holds no mass_properties.json")
-    finally:
-        if asm is not None:
-            S.close_doc(sw, asm)  # PX2 and what it loaded, without saving (the rebuild flags them modified)
+    with S.no_redraw(sw):
+        asm = None
+        try:
+            print("SolidWorks: opening PX2 (Load) from disk and rebuilding ...", flush=True)
+            asm, oerr, owarn, ok = S.open_px2(sw, "Load")
+            rec["open"] = dict(errors=oerr, warnings=owarn, rebuild_ok=ok)
+            rec["whats_wrong"] = S.whats_wrong(asm)
+            print(f"  rebuild {'OK' if ok else 'reported a failure'}; What's Wrong: {rec['whats_wrong'] or 'nothing'}")
+            rec["axle"] = S.axle_reference(asm)
+            print(f"  cam axle (A. Cam-1/6X25-1) at B {rec['axle'] and rec['axle']['axle_B']} mm")
+            print("SolidWorks: reading every part (mass, material, box; bores and positions of the registry parts) ...",
+                  flush=True)
+            t_read = _dt.datetime.now()
+            rec["parts"] = S.read_parts(asm, deep_parts(reg))
+            rec["read_minutes"] = round((_dt.datetime.now() - t_read).total_seconds() / 60, 1)
+            # never OneDrive\\PX2\\STEP (Gabriel 12-22): the twin's STEP stays with the repo's other exports
+            sdir = Path(step_dir) if step_dir else EXPORTS_DIR / f"{date}_CAD-SYNC_raw"
+            if export_assembly:
+                sdir.mkdir(parents=True, exist_ok=True)
+                p = sdir / f"PX2_{date}.STEP"
+                for suf in "bcdefgh":
+                    if not p.exists():
+                        break
+                    p = sdir / f"PX2_{date}_{suf}.STEP"
+                print(f"SolidWorks: exporting {p} (STEP AP214 copy) ...", flush=True)
+                if not S.export_step(sw, asm, p):
+                    raise SystemExit(f"STOP: the STEP export to {p} failed")
+                rec["step"] = dict(path=str(p), bytes=p.stat().st_size, sha256=sha256(p))
+                if p.parent.parent == EXPORTS_DIR:
+                    classify(p.parent.name, "exports", "not read by drift: cad_sync's whole-assembly STEP copy, the source of "
+                             "the twin's mesh set (tools/mesh_pipeline.py); holds no mass_properties.json")
+            rec["part_steps"] = {}
+            for prod in part_steps:
+                ppath = S.PX2_DIR / rec["parts"][prod]["file"] if prod in rec["parts"] else None
+                if ppath is None:
+                    raise SystemExit(f"STOP: {prod} is not a part of PX2 in this CAD")
+                out = EXPORTS_DIR / f"{date}_CAD-SYNC_raw" / f"{prod}_{date}{'_' + tag if tag != 'sync' else ''}.step"
+                if out.exists():
+                    out = out.with_name(out.stem + f"_{_dt.datetime.now():%H%M%S}.step")
+                d = S.open_part(sw, ppath)  # already loaded by PX2: the same document, read-only
+                print(f"SolidWorks: exporting {prod} to {rel(out)} ...", flush=True)
+                if not S.export_step(sw, d, out):
+                    raise SystemExit(f"STOP: the STEP export of {prod} failed")
+                rec["part_steps"][prod] = dict(path=rel(out), sha256=sha256(out))
+                classify(out.parent.name, "exports", "not read by drift: CAD-SYNC STEP copies of single parts for their "
+                         "re-validation (tools/cad_sync.py sim; docs/tens_root/sync_fe.py); holds no mass_properties.json")
+        finally:
+            if asm is not None:
+                S.close_doc(sw, asm)  # PX2 and what it loaded, without saving (the rebuild flags them modified)
     after = S.cad_file_list()
     changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
     rec["cad_files"]["identical_after"] = not changed

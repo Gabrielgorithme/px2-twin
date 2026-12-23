@@ -2655,6 +2655,15 @@ def _resolve_ns_exact(design: DesignSpec) -> dict[str, Any] | None:
     return _exact_from_features(f.get("nut_sear"), "chain_rel_nut_B", prof["nut"], rings)
 
 
+def _spec_stops(design: DesignSpec) -> dict[str, float]:
+    """The CAD's sear close stop and nut open stop (deg) when the profile spec carries them (cad_contact.py STOPS_DEG);
+    empty for every other spec, which keeps the sim's own 2.0 deg and the design's nut_th_max_deg."""
+    if not design.latch.profile_spec_file:
+        return {}
+    raw, _ = _spec_geometry(design.latch.profile_spec_file)
+    return {k: float(v) for k, v in ((raw.get("cad_contact") or {}).get("stops_deg") or {}).items()}
+
+
 def _nut_outline_pivot_z_b(design: DesignSpec) -> float:
     """B z of the pivot the nut outline is drawn about (TRIG-23): the spec's pivots_B["nut"] when the latch runs on a
     profile spec (outline relative to it), else the design's nut_pivot_B. A design pivot offset on top of it (the
@@ -2725,6 +2734,7 @@ def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
             bushings.append({"name": "closer bushing", "pin": 2, "follow": "plate", "hitsNut": True, "poly": bush_upper_plate_n})
         bushings.append({"name": "rear bushing", "pin": 0, "follow": "track", "hitsNut": True, "poly": bush_lower_track_n})
 
+    stops = _spec_stops(design)
     return {
         "name": design.name,
         "travelMax": lt.travel_max_mm,
@@ -2736,14 +2746,14 @@ def _build_latch_cfg(design: DesignSpec, cad: CadSnapshot) -> dict[str, Any]:
             "cad_seat_arm_mm": cad_seat_arm_mm(_nut_outline_pivot_z_b(design)),
             "poly": nut_poly_n,
             "thMin": lt.nut_th_min_deg,
-            "thMax": lt.nut_th_max_deg,
+            "thMax": stops.get("nut_open", lt.nut_th_max_deg),
             "bias": "none",
             "start": "open",
             "startAngle": 0.0,
         },
         "sear": {"enabled": False, "engageAt": 0.0},
         "parts": {
-            "sear": {"pivot": sear_pivot_n, "poly": sear_poly_n, "poly_vs_nut": sear_vs_nut_n, "min": -45.0, "max": 2.0, "spring": 1.0},
+            "sear": {"pivot": sear_pivot_n, "poly": sear_poly_n, "poly_vs_nut": sear_vs_nut_n, "min": -45.0, "max": stops.get("sear_close", 2.0), "spring": 1.0},
             "trigger": {"pivot": trig_pivot_n, "poly": trig_poly_n, "min": 0.0, "max": 45.0, "spring": -1.0, "pullTo": 12.0},
             "st_exact": _resolve_st_exact(design),
             "ns_exact": _resolve_ns_exact(design),

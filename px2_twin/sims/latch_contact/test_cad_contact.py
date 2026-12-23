@@ -48,6 +48,34 @@ def _place(P, origin, deg):
     return (np.asarray(P, float) - origin) @ R.T
 
 
+def _least_to_block(sc, point, roller_c, pivots_B):
+    """Least distance (mm) of a point of the roller's rim (CAD pose) to the release block, within the roller's width, over the
+    states the parts can reach: sear from 2.5 deg past the CAD pose to 45 deg open, trigger 0 to 21.6 deg pulled, roller
+    not inside the trigger group (0.03 mm: the facets). Computed from the meshes (docs/cad/CAD-RESYNC-NEXT/rim_point.py)."""
+    from shapely import affinity
+    from shapely.geometry import Point
+    from shapely.ops import unary_union
+
+    S, T = tuple(pivots_B["sear"]), tuple(pivots_B["trigger"])
+    ys = (-2.9, 0.001, 2.9)
+    meshes = {n: CC._mesh(sc, n) for n in CC.TRIGGER_NODES}
+    cuts = {y: {n: CC._cut_y(m, y) for n, m in meshes.items() if m.bounds[0][1] < y < m.bounds[1][1]} for y in ys}
+    block = [cuts[y][CC.BLOCK_NODE] for y in ys]
+    group = [unary_union(list(cuts[y].values())) for y in ys]
+    opens = np.concatenate([np.arange(-2.5, 8.0, 0.5), np.arange(8.0, 45.1, 2.0)])
+    assert 0.0 in opens
+    least, latch = math.inf, False
+    for t in np.arange(0.0, 21.61, 1.0):
+        gs, bs = ([affinity.rotate(g, -t, origin=T) for g in q] for q in (group, block))        # pull: clockwise in B (x, z)
+        for op in opens:
+            c, p = (affinity.rotate(Point(q), op, origin=S) for q in (roller_c, point))         # the sear opens the other way
+            if min(g.distance(c) for g in gs) - CC.ROLLER_R_MM > -0.03:
+                latch |= bool(op == 0.0 and t == 0.0)
+                least = min(least, *(b.distance(p) for b in bs))
+    assert latch, "the latched pose is not among the states checked"
+    return least
+
+
 @pytest.mark.parametrize("part,node,ref_key", [("trigger", CC.BLOCK_NODE, "trigger_ref_deg"),
                                                ("sear", CC.ROLLER_NODE, "sear_ref_deg")])
 def test_contact_parts_vertices_on_outline(spec, part, node, ref_key):
@@ -75,6 +103,14 @@ def test_contact_parts_vertices_on_outline(spec, part, node, ref_key):
         towards = np.asarray(rb["block"]["face"]["c_B"]) - c          # the contact normal at latch (centre line)
         u = (VB - c) / np.hypot(*(VB - c).T)[:, None]
         on = (np.abs(np.hypot(*(VB - c).T) - CC.ROLLER_R_MM) < 0.02) & (u @ (towards / np.hypot(*towards)) > 0.9)
+        # Gabriel 2026-12-22 (ROLLER-CHECK-2): "Yes: leave that point out, and check instead that the trigger block stays
+        # at least 0.5 mm away from it". The point is bare roller rim beside the sear's arm; the sim outline is the side
+        # view, where the arm (|y| 3.4 to 5.2) covers it. Chosen from the CAD mesh of the Sear, never from the outline.
+        sear = CC._mesh(sc, "Sear#1")
+        beside_arm = on & np.array([all(CC._cut_y(sear, y).contains(Point(v)) for y in (-4.0, 4.0)) for v in VB])
+        assert beside_arm.sum() == 1, f"{beside_arm.sum()} rim vertices beside the arm, not the one Gabriel left out"
+        assert _least_to_block(sc, VB[beside_arm][0], c, spec["pivots_B"]) >= 0.5
+        on &= ~beside_arm
     assert on.sum() >= 4, "no contact-surface vertices selected"
     W = _place(VB[on], origin, -spec["cad_contact"][ref_key])
     assert max(poly.exterior.distance(Point(v)) for v in W) <= CC.TOL_MM
@@ -86,7 +122,7 @@ def test_exact_features_are_cads_and_kept(spec):
 
     st = spec["cad_contact"]["sear_trigger"]
     assert st["dowel"]["r"] == pytest.approx(3.5)                    # SearRoller OD 7 (SolidWorks read-back)
-    assert [c.get("r") for c in st["blade"]["chain_rel_trigger_B"][:2]] == [6.0, 1.5]
+    assert [c.get("r") for c in st["blade"]["chain_rel_trigger_B"][:2]] == [4.0, 1.5]
     rb = spec["cad_contact"]["readback"]["block"]
     assert rb["face"]["fit_residual_mm"] < 0.005 and rb["release"]["fit_residual_mm"] < 0.005
     for build in ("p2_sized", "p2_pick"):

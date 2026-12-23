@@ -141,8 +141,14 @@ export function rollFloorDeg(T, searDeg) {
 // trigger_model.step: one fixed substep. target: the finger's target (rad) or null (released, K = 0). Events go to
 // ev (or nowhere): ["rest", t, v, E_J], ["overtravel", t, v, E_J], ["break", t, x, v], the reference's fields in order.
 // s.latched = false: the spring alone and no break (nothing latched: Play only, the reference has no such case).
+// "baseline" (first order) takes two inner steps per substep, "halfstep" (the packs' choice) one: trigger_model.SUBSTEPS.
+export const TRIG_SUBSTEPS = { baseline: 2, halfstep: 1 };
 export function trigStep(T, s, h, target, scheme = null, ev = null) {
   if (scheme === null) scheme = T.scheme;
+  const n = TRIG_SUBSTEPS[scheme];
+  for (let i = 0; i < n; i++) trigInnerStep(T, s, h / n, target, scheme, ev);
+}
+function trigInnerStep(T, s, h, target, scheme, ev) {
   const x = s.phi, v = s.w;
   const xl = scheme === "halfstep" ? x + 0.5 * h * v : x;
   trigLook(T, xl, s.broken || !s.latched);
