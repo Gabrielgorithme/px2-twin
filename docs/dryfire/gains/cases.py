@@ -103,6 +103,8 @@ def post_clamp(r):
            "round and pin-end edge, von Mises (mostly compression)": (near, vm[n0]),
            "wall by the limb slot, von Mises": ((L[:, 0] > 4) & (L[:, 1] > -5.6) & (L[:, 1] < -2.5) & (L[:, 2] > -7) & (L[:, 2] < 14.8), vm[n0]),
            "wall by the limb slot, z -9..-7, von Mises": ((rr > 3.4) & (L[:, 0] > 4) & (L[:, 1] > -5.6) & (L[:, 1] < -2.5) & (L[:, 2] > -9) & (L[:, 2] <= -7), vm[n0])}
+    web = (np.abs(L[:, 1] + 2.55) < 0.02) & (L[:, 0] > 4) & (L[:, 0] < 17.4) & (L[:, 2] < -6) & (L[:, 2] > -12.4)
+    reg["limb slot's face over the bore, tension"], reg["limb slot's face over the bore, von Mises"] = (web, s1), (web, vm[n0])
     return {k: [round(float(v[m].max()), 1), L[m][np.argmax(v[m])].round(2).tolist()] for k, (m, v) in reg.items()}
 
 

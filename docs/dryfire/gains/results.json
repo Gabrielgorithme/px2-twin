@@ -204,5 +204,181 @@
     ]
    ]
   }
+ },
+ "slot:t105_325": {
+  "key": "d0210eaee53a0a16",
+  "step_sha256": "bc3446f839e760807232e4d1bbd12f334d33b63a4a461ad46e96f5a207171294",
+  "n_nodes": 39074,
+  "limit_MPa": 460.0,
+  "solver_peak": 1070.414692442102,
+  "converged": null,
+  "change_pct": null,
+  "equilibrium_ok": true,
+  "warnings": [],
+  "spots_MPa": {
+   "slot wall": [
+    398.5,
+    [
+     -187.81,
+     40.52,
+     17.0
+    ]
+   ],
+   "slot bottom rim": [
+    236.9,
+    [
+     -193.64,
+     42.36,
+     10.4
+    ]
+   ],
+   "slot chamfer": [
+    361.9,
+    [
+     -188.12,
+     35.81,
+     17.12
+    ]
+   ],
+   "within 4.5 mm": [
+    398.5,
+    [
+     -187.81,
+     40.52,
+     17.0
+    ]
+   ],
+   "wing outside 4.5 mm (old mask)": [
+    304.0,
+    [
+     -186.74,
+     35.97,
+     18.0
+    ]
+   ],
+   "top face": [
+    336.7,
+    [
+     -187.75,
+     35.02,
+     18.0
+    ]
+   ],
+   "bottom face": [
+    236.9,
+    [
+     -193.64,
+     42.36,
+     10.4
+    ]
+   ],
+   "at the old peak": [
+    385.2,
+    [
+     -187.61,
+     36.46,
+     16.79
+    ]
+   ],
+   "slot edge, highest tension (s1)": [
+    395.4,
+    [
+     -187.98,
+     36.09,
+     17.0
+    ]
+   ],
+   "wing beyond 8.5 mm of F": [
+    227.2,
+    [
+     -203.48,
+     39.67,
+     17.0
+    ]
+   ],
+   "root and leg start, y 9-21": [
+    354.6,
+    [
+     -218.24,
+     12.73,
+     18.33
+    ]
+   ],
+   "nose outer side (r > 5.5, z 10.4-18)": [
+    240.5,
+    [
+     -188.51,
+     33.07,
+     18.0
+    ]
+   ],
+   "screw": {
+    "tension_N": 4500,
+    "shear_N": 849
+   }
+  }
+ },
+ "corner:old": {
+  "key": "897cec9f66ad254f",
+  "step_sha256": "706941b5fda2225008cda312eeb879df58b847fc592329d17b34a8f7258cc673",
+  "n_nodes": 314120,
+  "limit_MPa": 460.0,
+  "solver_peak": 108.00778195870285,
+  "converged": null,
+  "change_pct": null,
+  "equilibrium_ok": true,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 126.8 MPa at (-194.40, 36.27, 11.11) mm (dist clamp 40.17 mm, contact n/a) EXCEEDS peak_in 108.0 MPa \u2014 check peak_in selector bounds"
+  ],
+  "spots_MPa": {
+   "corner +y": [
+    376.0,
+    [
+     -218.8,
+     11.9,
+     18.61
+    ]
+   ],
+   "corner -y": [
+    376.3,
+    [
+     -218.84,
+     -11.89,
+     18.56
+    ]
+   ],
+   "root elsewhere +y": [
+    336.3,
+    [
+     -217.49,
+     12.89,
+     17.9
+    ]
+   ],
+   "root elsewhere -y": [
+    339.4,
+    [
+     -215.74,
+     -20.55,
+     18.1
+    ]
+   ],
+   "wing +y": [
+    415.6,
+    [
+     -194.49,
+     36.0,
+     10.76
+    ]
+   ],
+   "wing -y": [
+    331.4,
+    [
+     -194.63,
+     -36.42,
+     11.25
+    ]
+   ]
+  }
  }
 }
