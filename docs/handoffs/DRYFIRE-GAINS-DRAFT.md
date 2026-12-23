@@ -1,4 +1,4 @@
-# DRYFIRE-GAINS-DRAFT: four small shape gains for a dry fire, solved and rehearsed on copies; knob and rear holder now meet 0.85, clamp and Tensioner each keep one spot above it
+# DRYFIRE-GAINS-DRAFT: four small shape gains for a dry fire, solved and rehearsed on copies; the holder and the knob (rope-wrap case) meet 0.85, clamp and Tensioner each keep a spot above it
 
 ## Result (session 1, 2026-12-23)
 Status: ready.
