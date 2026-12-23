@@ -755,7 +755,7 @@ export function registerDefaultOverlays(reg) {
     available: (ctx) =>
       ctx.feAvailable
         ? { ok: true }
-        : { ok: false, reason: "no FE fields discovered under data/fe_fields/" },
+        : { ok: false, reason: ctx.feWhy || "no FE fields discovered under data/fe_fields/" },
     update: () => {},
     onToggle: (on, ctx) => ctx.onFeStress?.(on),
   });
@@ -771,7 +771,7 @@ export function registerDefaultOverlays(reg) {
     available: (ctx) =>
       ctx.feAvailable
         ? { ok: true }
-        : { ok: false, reason: "no FE fields discovered under data/fe_fields/" },
+        : { ok: false, reason: ctx.feWhy || "no FE fields discovered under data/fe_fields/" },
     update: () => {},
     onToggle: (on, ctx) => ctx.onFeMesh?.(on),
   });

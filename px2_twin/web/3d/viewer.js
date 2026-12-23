@@ -17,6 +17,7 @@ import { LimbRootView } from "./fe_limb_root.js"; // LIMB-ROOT-TWIN
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH, v1Frame, kinematicOnly } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
+import { answerJSON, withRetry, pageNotice } from "./retry.js";
 import { Animator } from "./animate.js";
 import { limbCrownOffset } from "./animate.js"; // MAINRED-ANIM: the limb check follows CAD-TOUCH's drawn offset
 import { ShotMode, SHOT_PHASES, REF_BOLTS_GR } from "./shot.js";
@@ -374,7 +375,7 @@ async function loadGeometry() {
   shadowDirty();
   looks.buildEdges(S.parts);
   S.feStress = new FEStressView({ onReady: onFeReady });
-  await S.feStress.loadCatalog(id, BUILD);
+  await loadFeCatalogue(id);
   S.feMesh = new FEMeshView(scene, { onReady: () => draw() }); // VIEW-MESH: fetches nothing until the overlay is on
   S.limbRoot = new LimbRootView(scene, { onReady: () => draw() }); // LIMB-ROOT-TWIN: fetches nothing until FE or mesh is on
   // TWIN-GAB5 Weak point: a limb's maximum includes its root / tip patches (null: not loaded yet, asked again later)
@@ -386,6 +387,37 @@ async function loadGeometry() {
   $("geom-badge").textContent = `CAD: ${S.manifest.source.file} (${S.manifest.source.step_header_time?.slice(0, 10) ?? "?"}) · ${S.parts.length} parts · frame ${S.manifest.frame} ${S.manifest.frame_check.status}`;
   $("geom-badge").className = `badge ${S.manifest.frame_check.status === "PASS" ? "ok" : "fail"}`;
   $("geom-badge").title = `${S.manifest.frame_check.what}: ${S.manifest.frame_check.distance_mm} mm (tol ${S.manifest.frame_check.tolerance_mm}). Mesh set ${id}.`;
+}
+
+// PLAY-EDGES: the FE catalogue, asked again in the background when its one request at load failed (the page goes on
+// loading meanwhile). When it comes late, what the page does at load with a catalogue is done then.
+async function loadFeCatalogue(id) {
+  const fe = S.feStress;
+  if (await fe.loadCatalog(id, BUILD)) return;
+  S.feWhy = "the FE stress list has not loaded yet: asking the server again";
+  const again = async () => {
+    if (!(await fe.loadCatalog(id, BUILD))) throw fe.catalogError;
+  };
+  (fe.catalogError?.final ? Promise.reject(fe.catalogError) : withRetry(again, 1)).then(() => {
+    S.feWhy = null;
+    if (S.payload?.twin_request && fe.hasFields()) fe.loadScales(S.payload.twin_request, S.payload.fe_scales);
+  }, (e) => {
+    S.feWhy = "the FE stress list did not load (the server did not answer): reload the page";
+    pageNotice("fe", "The FE stress colours did not load: the server did not answer. Reload the page.");
+    console.warn(`FE catalogue: ${e?.message || e}`);
+  }).then(() => {
+    if (!timelineWired || !S.cur) return; // still loading: the page's own first draw takes it
+    S.lastIdx = null; // the overlay list says it too
+    redrawAll();
+  });
+}
+
+// PLAY-EDGES: everything drawn again after something landed late: the timeline at its cursor, and while Play is on Play's
+// own state over it (setU's frame hook makes Play place every part again at its next frame; a hidden or paused Play now)
+function redrawAll() {
+  setU(S.u);
+  const toy = window.PX2V.toy;
+  if (toy?.on && toy.live?.payload) applyLive(toy.live.payload);
 }
 
 // TWIN-7: the part map of this mesh set (TWIN-3) drives the motion. No map: parts stay static.
@@ -1348,6 +1380,7 @@ function overlayCtx() {
     effort: !!S.payload?.effort,
     onEffort: onEffortOverlay,
     feAvailable: !!S.feStress?.hasFields(),
+    feWhy: S.feWhy || null, // PLAY-EDGES: why there are none, when the list itself did not load
     onFeStress: onFeStressOverlay,
     onFeMesh: onFeMeshOverlay,
     forceFamiliesOff: S.forceFamiliesOff,
@@ -1717,11 +1750,19 @@ function enterPlay() {
   return playEntering;
 }
 async function enterPlayOnce() {
-  const wasPlaying = playback.playing; // TOY-POLISH: leaving Play puts the timeline back as it was, playing included
+  let wasPlaying = playback.playing; // TOY-POLISH: leaving Play puts the timeline back as it was, playing included
   if (wasPlaying) playback.pause();
+  const useLive = (p) => {
+    // PLAY-EDGES: started again while Play was preparing (its buttons stay until now): it would run on under Play
+    if (playback.playing) {
+      wasPlaying = true;
+      playback.pause();
+    }
+    S.anim.useLive(p);
+  };
   const { enterPlay: enter } = await loadToy();
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, liveWindows, build: BUILD,
-    useLive: (p) => S.anim.useLive(p), endLive: () => { S._windowsDue = null; S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
+    useLive, endLive: () => { S._windowsDue = null; S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
     liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
     liveFe, feOn: () => !!(S.feStressOn && S.feStress?.hasFields()), feView: () => S.feStress, // TOY-FE
     progress: (text) => playMessage(text), afterLeave: () => wasPlaying && playback.play() });
@@ -1925,25 +1966,31 @@ async function loadWrapGeometry(p) {
   const b = p?.twin_request?.build;
   if (!S.anim || !b || S._wrapBuild === b) return;
   S._wrapBuild = b;
+  const url = `/api/twin/mechanism_geometry?build=${encodeURIComponent(b)}`;
   try {
     for (let k = 0; k < 90; k++) {
-      const r = await fetch(`/api/twin/mechanism_geometry?build=${encodeURIComponent(b)}`);
+      const { r, mg } = await withRetry(async () => { // PLAY-EDGES: a failed request asked again
+        const a = await fetch(url);
+        return { r: a, mg: a.status === 202 ? null : await answerJSON(a, url) };
+      });
       if (r.status === 202) {
         await new Promise((ok) => setTimeout(ok, 2000));
         continue;
       }
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const mg = await r.json();
       if (S._wrapBuild !== b) return;
+      pageNotice("wrap", null);
       S.anim.setWrapGeometry(mg);
       S.wrapError = S.anim.wrapGeo ? null : "no cam tracks for this build";
-      if (S.cur && S.anim.payload && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame);
+      const toy = window.PX2V.toy;
+      if (toy?.on && toy.live?.payload) applyLive(toy.live.payload); // PLAY-EDGES: Play's bow, not the timeline's, gets them
+      else if (S.cur && S.anim.payload && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame);
       shadowDirty();
       return;
     }
     throw new Error("still warming");
   } catch (e) {
     S.wrapError = `string wrap not drawn: ${e.message}`;
+    pageNotice("wrap", "The string on the cams did not load, so it is drawn ending at the cams' edge: the server did not answer. Reload the page.");
     S._wrapBuild = null;
   }
 }
@@ -1958,14 +2005,18 @@ function applyPayload(p) {
   S._cockSign = undefined;
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
   if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request, p.fe_scales);
+  // PLAY-EDGES: an answer that lands while Play is on becomes the timeline Play leaves to; the parts stay Play's
+  const live = S.anim?.livePayload() || null;
+  if (live) S.anim.endLive();
   if (S.anim) S.anim.usePayload(p);
   mergeOutlines(); // TOY-OUTLINE
+  if (live) S.anim.useLive(live);
   loadWrapGeometry(p);
   shadowDirty();
   runHooks("payload", p);
   if (timelineWired) {
     renderBands();
-    setU(S.u);
+    redrawAll();
   }
 }
 

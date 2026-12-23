@@ -98,3 +98,97 @@ def test_job_detection():
 def test_mcp_config_is_loopback_only():
     cfg = ws.mcp_config()["mcpServers"]["solidworks_winder"]
     assert cfg["type"] == "http" and cfg["url"].startswith("http://127.0.0.1:") and cfg["url"].endswith("/mcp")
+
+
+JOB = "C:/PX2work/sw_jobs/CAM-X"
+DRAFT_OK = [
+    f"d = open_doc(r'{JOB}/Components/LeftCam.SLDPRT')\nset_dim(d, 'D1@Sketch1', value_mm=2)\nsave_verified(d)",
+    "d = open_doc('C:\\\\PX2work\\\\sw_jobs\\\\CAM-X\\\\Components\\\\LeftCam.SLDPRT')\nd.Save3(1, 0, 0)",
+    "print(open(r'C:/elsewhere/notes.txt').read())",         # reads are not limited
+]
+DRAFT_BAD = [
+    "d = open_doc(r'C:/PX2work/sw_jobs/OTHER/Components/LeftCam.SLDPRT')\nd.Save3(1, 0, 0)",
+    f"d.Extension.SaveAs3(r'{JOB}/../OTHER/x.SLDPRT', 0, 1, None, None, 0, 0)",
+    "d = open_doc(r'D:/cad/LeftCam.SLDPRT')\nd.EditRebuild3()",
+    "d = open_doc(r'C:/PX2work/sw_jobs/CAM-XY/a.SLDPRT')\nd.Save3(1, 0, 0)",
+    "import os\np = os.path.expanduser('~')\nd.Save3(1, 0, 0)",
+    "exec(open('x.py').read())",
+    r"d.Extension.SaveAs3('\\\\server\\share\\x.SLDPRT', 0, 1, None, None, 0, 0)",
+]
+
+
+@pytest.mark.parametrize("code", DRAFT_OK)
+def test_draft_lane_allows_edits_on_the_tasks_own_copies(code):
+    assert ws.draft_violations(code, "CAM-X") == []
+
+
+@pytest.mark.parametrize("code", DRAFT_BAD)
+def test_draft_lane_refuses_edits_anywhere_else(code):
+    assert ws.draft_violations(code, "CAM-X"), code
+
+
+def test_draft_lane_wraps_edits_and_refuses_before_any_network(monkeypatch):
+    """Gabriel 12-22: Winder edits copies only; his CAD is changed on this PC."""
+    monkeypatch.setenv(ws.ENV_DRAFT, "CAM-X")
+    monkeypatch.setattr(ws, "tunnel_up", lambda: pytest.fail("network touched"))
+    for code in (DRAFT_BAD[0], "d = open_doc(r'C:/Users/x/OneDrive/PX2/a.SLDPRT')\nd.Save3(1, 0, 0)"):
+        with pytest.raises(ws.WinderError) as e:
+            ws.call("sw_run_script", {"code": code})
+        assert e.value.code == 5
+    sent = []
+
+    async def fake(tool, args, max_wait, out_png=""):
+        sent.append(args["code"])
+        return "ok", False
+    monkeypatch.setattr(ws, "tunnel_up", lambda: True)
+    monkeypatch.setattr(ws, "_acall", fake)
+    ws.call("sw_run_script", {"code": DRAFT_OK[0]})
+    ws.call("sw_run_script", {"code": "print(1)"})
+    assert "SWMCP_DENY_PATHS" in sent[0] and repr(DRAFT_OK[0]) in sent[0]
+    assert "SWMCP_DENY_PATHS" in sent[1] and repr("print(1)") in sent[1], "a script without a known edit call is checked too"
+
+
+@pytest.mark.parametrize("code, error", [
+    ("open(CAD + '/a.SLDPRT', 'w').write('changed')", "DRAFT CHANGED"),
+    ("import os\nos.remove(CAD + '/a.SLDPRT')", "DRAFT CHANGED"),
+    ("import shutil\nshutil.copy(CAD + '/a.SLDPRT', CAD + '/b.SLDPRT')\n1/0", "DRAFT CHANGED"),
+    ("swApp.docs.append(CAD + '/a.SLDPRT')", "loaded a.SLDPRT"),
+    ("print(open(CAD + '/a.SLDPRT').read())", ""),
+])
+def test_draft_wrapper_catches_any_change_of_his_folder(monkeypatch, tmp_path, code, error):
+    """Run as Winder's server runs it, with a stand-in home folder and SolidWorks."""
+    class App:
+        docs = []
+
+        def GetDocuments(self):
+            return [type("D", (), {"GetPathName": p})() for p in self.docs]
+    cad = tmp_path / "OneDrive" / "PX2"
+    cad.mkdir(parents=True)
+    (cad / "a.SLDPRT").write_text("his")
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.delenv("SWMCP_DENY_PATHS", raising=False)
+    app = App()
+    app.docs = []
+    ns = {"swApp": app, "CAD": str(cad)}
+    src = compile(ws._DRAFT_WRAP % {"code": code}, "wrapped", "exec")
+    if error:
+        with pytest.raises(RuntimeError, match=error):
+            exec(src, ns)
+    else:
+        exec(src, ns)
+    assert "SWMCP_DENY_PATHS" not in ws.os.environ
+    if app.docs:        # still open: the next script is refused before it runs
+        with pytest.raises(RuntimeError, match="draft refused"):
+            exec(src, ns)
+
+
+@pytest.mark.parametrize("wrap", [lambda t: t, lambda t: json.dumps({"ok": True, "state": "done", "stdout": t})])
+def test_job_copy_reads_both_server_answer_formats(monkeypatch, tmp_path, wrap):
+    """12-22: the updated server on Winder answers in JSON; job-copy could not read its own result."""
+    (tmp_path / "a.SLDPRT").write_bytes(b"x")
+    h = ws._sha(str(tmp_path / "a.SLDPRT"))
+    res = {"files": [{"rel": "a.SLDPRT", "winder": h, "here": h, "same": True}], "copied": ["c/a.SLDPRT"], "skipped": []}
+    monkeypatch.setattr(ws, "LOCAL_CAD", str(tmp_path))
+    monkeypatch.setattr(ws, "call", lambda *a, **k: wrap("WINDER_JSON " + json.dumps(res) + "\n"))
+    assert ws.job_copy("T1", ["a.SLDPRT"])["copied"] == ["c/a.SLDPRT"]

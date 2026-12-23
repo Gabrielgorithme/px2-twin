@@ -1,0 +1,27 @@
+{
+ "sha": "e2bdd1e732ee9f89f1cc4134ecd097b7c2fe57cb",
+ "jobs": 14,
+ "nightly": false,
+ "files": [
+  "px2_twin/web/3d/checks/test_profile_clean.py",
+  "px2_twin/web/3d/checks/test_string_clearance.py",
+  "px2_twin/web/3d/ws_v/a/test_va_black.py",
+  "px2_twin/web/3d/ws_v/a/test_va_boot.py",
+  "px2_twin/web/3d/ws_v/a/test_va_edge.py",
+  "px2_twin/web/3d/ws_v/a/test_va_look.py",
+  "px2_twin/web/3d/ws_v/a/test_va_theme.py",
+  "px2_twin/web/3d/ws_v/a/test_ws_v_a.py",
+  "px2_twin/web/3d/ws_v/b/test_ws_v_b.py"
+ ],
+ "seconds": {
+  "px2_twin/web/3d/checks/test_profile_clean.py": 2,
+  "px2_twin/web/3d/checks/test_string_clearance.py": 60,
+  "px2_twin/web/3d/ws_v/a/test_va_black.py": 107,
+  "px2_twin/web/3d/ws_v/a/test_va_boot.py": 235,
+  "px2_twin/web/3d/ws_v/a/test_va_edge.py": 114,
+  "px2_twin/web/3d/ws_v/a/test_va_look.py": 136,
+  "px2_twin/web/3d/ws_v/a/test_va_theme.py": 45,
+  "px2_twin/web/3d/ws_v/a/test_ws_v_a.py": 130,
+  "px2_twin/web/3d/ws_v/b/test_ws_v_b.py": 0
+ }
+}

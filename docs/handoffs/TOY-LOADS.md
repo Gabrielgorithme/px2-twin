@@ -120,7 +120,7 @@ load, so the row has no value ("no value here", grey, never zero). Generated fro
 | hand-over (hooks + nut) | N_ns_N, N_st_N | none | latch_contact's nut-sear equilibrium is not in the latch pack during the hand-over |
 | nut holds the string (cocked, lever anywhere) | Tp_N, Ts_N, axle_N, clamp_N, limb_strain_pct, nut_string_N | own | the build's latched state (the timeline's last stow sample, held: the bow does not move) |
 | nut holds the string, trigger moving or held | N_ns_N, N_st_N | own | trigger pack at the trigger angle in the friction sense of its motion (the trigger model's nut and sear are massless: these are its own contact loads) |
-| nut holds the string, trigger still | N_ns_N, N_st_N | mark | trigger pack at the trigger angle, pull sense (static friction: anywhere in its band) |
+| nut holds the string, trigger still | N_ns_N, N_st_N | mark | trigger pack at the trigger angle, pull sense (static friction: anywhere in its band) [corrected 12-22, TOY-LOADS-MAX: the pull sense was not the bound; now the larger of the two senses] |
 | nut holds the string | hook_N, midarm_N, hand_N, slot_front_N, slot_rear_N | none | no string on the hooks: carriage_statics does not apply (as the timeline's stow samples) |
 | shot running (replay of the shot sim) | Tp_N, Ts_N, axle_N (pin_N), clamp_N, limb_strain_pct | own | the shot pack: shot_dynamics' own series (limb strain from the bow table on beta, held at brace past brace) |
 | shot running | hook_N, nut_string_N, N_ns_N, N_st_N, midarm_N, hand_N, slot_front_N, slot_rear_N | none | the shot sim has no carriage or latch loads; the release replay (TRIG-STOPS) gives no contact loads |

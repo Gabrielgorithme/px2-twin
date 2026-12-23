@@ -215,11 +215,11 @@ def test_land_syncs_the_worktree_itself(tmp_path, monkeypatch, capsys):
     main, wt = tmp_path / "main", tmp_path / "wt"
     main.mkdir()
     _git(main, "init", "-q", "-b", "main")
-    (main / "a.txt").write_text("1\n", encoding="utf-8")
+    (main / "a.txt").write_text("1\n", encoding="utf-8", newline="\n")
     _git(main, "add", "a.txt")
     _git(main, "commit", "-q", "-m", "one")
     _git(main, "worktree", "add", "-q", str(wt), "-b", "coord/x")
-    (main / "b.txt").write_text("2\n", encoding="utf-8")       # main moves on
+    (main / "b.txt").write_text("2\n", encoding="utf-8", newline="\n")       # main moves on
     _git(main, "add", "b.txt")
     _git(main, "commit", "-q", "-m", "two")
     monkeypatch.setattr(land, "MAIN", str(main))
@@ -235,16 +235,54 @@ def test_land_syncs_the_worktree_itself(tmp_path, monkeypatch, capsys):
     assert "NOTHING_TO_LAND" in capsys.readouterr().out
     assert (wt / "b.txt").exists()
     # an uncommitted change stops it before anything else
-    (wt / "a.txt").write_text("changed\n", encoding="utf-8")
+    (wt / "a.txt").write_text("changed\n", encoding="utf-8", newline="\n")
     assert land.land(A, "coord/x", ready) == 1
     assert "uncommitted changes" in capsys.readouterr().out
     _git(wt, "commit", "-q", "-am", "work")
-    (main / "c.txt").write_text("3\n", encoding="utf-8")       # main moves again: land rebases, no hand merge
+    (main / "c.txt").write_text("3\n", encoding="utf-8", newline="\n")       # main moves again: land rebases, no hand merge
     _git(main, "add", "c.txt")
     _git(main, "commit", "-q", "-m", "three")
     assert land.land(A, "coord/x", ready) == 0                  # the push fails (no remote): reported, still landed
     out = capsys.readouterr().out
     assert "LANDED" in out and _git(main, "log", "-1", "--format=%s") == "work" and (wt / "c.txt").exists()
+
+
+def test_land_waits_again_when_main_moved_and_refuses_new_cr_endings(tmp_path, monkeypatch, capsys):
+    """12-22: two landings took one gap (the second gave up); a note with CR endings turned every merge red."""
+    from types import SimpleNamespace
+    land = _load("land")
+    main, wt = tmp_path / "main", tmp_path / "wt"
+    main.mkdir()
+    _git(main, "init", "-q", "-b", "main")
+    for k, v in (("user.name", "t"), ("user.email", "t@t"), ("core.autocrlf", "false")):
+        _git(main, "config", k, v)
+    (main / "old.txt").write_bytes(b"a\r\n")
+    _git(main, "add", "-A")
+    _git(main, "commit", "-qm", "one")
+    _git(main, "worktree", "add", "-q", "-b", "coord/y", str(wt))
+    monkeypatch.setattr(land, "MAIN", str(main))
+    A = SimpleNamespace(worktree=str(wt))
+    (wt / "note.md").write_bytes(b"x\r\n")
+    _git(wt, "add", "-A")
+    _git(wt, "commit", "-qm", "note")
+    assert land.land(A, "coord/y", lambda check_only=False: True) == 1
+    assert "note.md" in capsys.readouterr().out
+    (wt / "note.md").write_bytes(b"x\n")
+    (wt / "old.txt").write_bytes(b"a\r\nb\r\n")          # CR in main's copy already: not this branch's doing
+    _git(wt, "commit", "-qam", "note fixed")
+    moved = []
+
+    def ready(check_only=False):
+        if check_only and not moved:                        # another landing wins this gap after our rebase
+            (main / "other.txt").write_bytes(b"1\n")
+            _git(main, "add", "-A")
+            _git(main, "commit", "-qm", "other landing")
+            moved.append(1)
+        return True
+    assert land.land(A, "coord/y", ready) == 0
+    out = capsys.readouterr().out
+    assert "main moved during the landing" in out and "LANDED" in out
+    assert _git(main, "log", "-1", "--format=%s") == "note fixed" and (main / "other.txt").exists()
 
 
 def test_land_refuses_a_queue_change_the_lint_refuses(tmp_path, monkeypatch, capsys):
@@ -258,10 +296,10 @@ def test_land_refuses_a_queue_change_the_lint_refuses(tmp_path, monkeypatch, cap
         if mod.name != "selftest.py":
             shutil.copy(mod, main / "run2" / mod.name)
     shutil.copy(COORD / "queue_lint.py", main / "run2" / "coord" / "queue_lint.py")
-    (main / "tests" / "test_a.py").write_text("def test_a():\n    pass\n", encoding="utf-8")
+    (main / "tests" / "test_a.py").write_text("def test_a():\n    pass\n", encoding="utf-8", newline="\n")
     base = {"tier": 2, "mode": "auto", "deps": [], "title": "t", "acceptance": []}
     queue = lambda tests: json.dumps({"settings": {}, "tasks": [dict(base, id="A", tests=tests)]})
-    (main / "run2" / "QUEUE.json").write_text(queue("tests/test_a.py"), encoding="utf-8")
+    (main / "run2" / "QUEUE.json").write_text(queue("tests/test_a.py"), encoding="utf-8", newline="\n")
     _git(main, "init", "-q", "-b", "main")
     _git(main, "add", "-A")
     _git(main, "commit", "-q", "-m", "one")
@@ -275,18 +313,18 @@ def test_land_refuses_a_queue_change_the_lint_refuses(tmp_path, monkeypatch, cap
     class A:
         worktree = str(wt)
     ready = lambda check_only=False: True
-    (wt / "notes.md").write_text("x\n", encoding="utf-8")      # QUEUE.json untouched: no lint, lands
+    (wt / "notes.md").write_text("x\n", encoding="utf-8", newline="\n")      # QUEUE.json untouched: no lint, lands
     _git(wt, "add", "-A")
     _git(wt, "commit", "-q", "-m", "notes")
     assert land.queue_lint_fails(str(wt)) == ""
     assert land.land(A, "coord/q", ready) == 0 and "LANDED" in capsys.readouterr().out
-    (wt / "run2" / "QUEUE.json").write_text(queue("tests/test_a.py tests/test_gone.py::test_x"), encoding="utf-8")
+    (wt / "run2" / "QUEUE.json").write_text(queue("tests/test_a.py tests/test_gone.py::test_x"), encoding="utf-8", newline="\n")
     _git(wt, "commit", "-q", "-am", "a test path that does not exist")
     assert land.land(A, "coord/q", ready) == 1
     out = capsys.readouterr().out
     assert "LAND_FAIL queue_lint" in out and "tests/test_gone.py" in out, out
     assert _git(main, "log", "-1", "--format=%s") == "notes", "main moved on a refused queue"
-    (wt / "run2" / "QUEUE.json").write_text(queue("tests/test_a.py::test_a"), encoding="utf-8")
+    (wt / "run2" / "QUEUE.json").write_text(queue("tests/test_a.py::test_a"), encoding="utf-8", newline="\n")
     _git(wt, "commit", "-q", "-am", "fixed")
     assert land.land(A, "coord/q", ready) == 0 and _git(main, "log", "-1", "--format=%s") == "fixed"
 

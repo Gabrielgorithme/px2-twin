@@ -1,6 +1,7 @@
 {
  "_note": "Run 2 queue. Frozen once the run starts: no task is added by an agent. A task whose Run 1 branch was merged before Run 1 stopped is closed with `run2.py done <ID>`. Model: every session runs on settings.model unless a task names a cheaper one for its first build (\"model\") or first audit (\"audit_model\"); a rework or a second audit round always goes back to settings.model.",
  "settings": {
+  "gh_suite": true,
   "winder_suite": true,
   "claude_exe": "claude",
   "model": "claude-opus-5-6",
@@ -1039,11 +1040,13 @@
    "needs_sw": "edit",
    "priority": 6,
    "deps": [
-    "SHOT-FREE-TIP", "CAM-STRONGER",
+    "SHOT-FREE-TIP",
+    "CAM-STRONGER",
     "SLIDER-STOP-MATE",
     "CAD-RESYNC-NEXT"
    ],
-   "dep_reason": {"SHOT-FREE-TIP": "the shot load the new cam is judged at: one CAD edit, not two", 
+   "dep_reason": {
+    "SHOT-FREE-TIP": "the shot load the new cam is judged at: one CAD edit, not two",
     "CAM-STRONGER": "the shape s13, its edit steps and its model",
     "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit",
     "CAD-RESYNC-NEXT": "the edits so far are read into the twin first"
@@ -1339,12 +1342,14 @@
    "deps": [
     "SEAR-STOP-RESOLVE",
     "SLIDER-STOP-MATE",
-    "CAD-RESYNC-NEXT"
+    "CAD-RESYNC-NEXT",
+    "SEAR-ROUNDS-DRAFT"
    ],
    "dep_reason": {
     "SEAR-STOP-RESOLVE": "its model and the trial shape",
     "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit",
-    "CAD-RESYNC-NEXT": "the current sear pose and trigger outlines for the clearance over the swing"
+    "CAD-RESYNC-NEXT": "the current sear pose and trigger outlines for the clearance over the swing",
+    "SEAR-ROUNDS-DRAFT": "the shape, its solves and the rehearsed edit script: this task replays it"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "Sear: two slightly larger rounds in his CAD, so the hit on its stop stays under the design target (u 0.90 and 0.86 today)",
@@ -1352,7 +1357,7 @@
    "acceptance": [
     "Both spots old and new at two densities, smallest clearance over the coupled swing, his sear carries the rounds that fit, backup path noted, one simple old-against-new picture."
    ],
-   "est_h": 1.5,
+   "est_h": 0.75,
    "mem_class": "heavy",
    "test_budget_min": 10,
    "audit": "full"
@@ -1365,12 +1370,14 @@
    "deps": [
     "DRYFIRE-REJUDGE",
     "SLIDER-STOP-MATE",
-    "CAD-RESYNC-NEXT"
+    "CAD-RESYNC-NEXT",
+    "DRYFIRE-GAINS-DRAFT"
    ],
    "dep_reason": {
     "DRYFIRE-REJUDGE": "the loads and the list of parts over the target",
     "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit",
-    "CAD-RESYNC-NEXT": "the edits so far reach the twin first"
+    "CAD-RESYNC-NEXT": "the edits so far reach the twin first",
+    "DRYFIRE-GAINS-DRAFT": "the shape, its solves and the rehearsed edit script: this task replays it"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "Small shape gains for the parts close to the limit in a dry fire (cable knob lip, limb clamp, Tensioner, rear limb holder), in his CAD (Gabriel 12-22)",
@@ -1378,7 +1385,7 @@
    "acceptance": [
     "Old and new u at 3481 N for each of the four parts, new shape in his CAD or the reason it stays, backup path noted, one simple old-against-new picture."
    ],
-   "est_h": 2.5,
+   "est_h": 0.75,
    "mem_class": "heavy",
    "test_budget_min": 5,
    "audit": "full"
@@ -1447,6 +1454,98 @@
    "est_h": 0.5,
    "mem_class": "light",
    "test_budget_min": 5
+  },
+  {
+   "id": "SEAR-ROUNDS-DRAFT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "draft",
+   "priority": 30,
+   "deps": [
+    "SEAR-STOP-RESOLVE",
+    "CAD-RESYNC-NEXT"
+   ],
+   "dep_reason": {
+    "SEAR-STOP-RESOLVE": "its model and the trial shape",
+    "CAD-RESYNC-NEXT": "the current sear pose and trigger outlines"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Sear's two larger rounds: shape, solves and edit script on copies on Winder",
+   "spec": "run2/specs/SEAR-ROUNDS-DRAFT.md",
+   "acceptance": [
+    "Room over the swing, both spots old and new at two densities, a rehearsed edit script with the source hash; nothing saved in his CAD."
+   ],
+   "est_h": 1.25,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-GAINS-DRAFT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "draft",
+   "priority": 30,
+   "deps": [
+    "DRYFIRE-REJUDGE"
+   ],
+   "dep_reason": {
+    "DRYFIRE-REJUDGE": "the loads and the list of parts over the target"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The four small dry-fire shape gains: shapes, solves and edit scripts on copies on Winder",
+   "spec": "run2/specs/DRYFIRE-GAINS-DRAFT.md",
+   "acceptance": [
+    "Old and new u at 3481 N for each of the four parts, one rehearsed edit script per part with its source hash; nothing saved in his CAD."
+   ],
+   "est_h": 2,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "TWIN-RANGES",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "TWIN-HONEST"
+   ],
+   "dep_reason": {
+    "TWIN-HONEST": "same readouts and labels"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Each main output of the twin shows its likely range on click, and a measured point has a place to go",
+   "spec": "run2/specs/TWIN-RANGES.md",
+   "acceptance": [
+    "Ranges with sources and largest contributor for the main outputs, shown on click only; measured-point file format with a test; nominal values unchanged."
+   ],
+   "est_h": 2.5,
+   "mem_class": "medium",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "DRAW-STRETCH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "SHOT-FREE-TIP"
+   ],
+   "dep_reason": {
+    "SHOT-FREE-TIP": "same string and tip model"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "How much the strings' stretch changes the draw curve, as an option beside today's",
+   "spec": "run2/specs/DRAW-STRETCH.md",
+   "acceptance": [
+    "Option off is bit identical; force, energy and limb strain old beside new at EA 145, 170 and 195; a proposal for the default."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 15,
+   "audit": "full"
   }
  ]
 }

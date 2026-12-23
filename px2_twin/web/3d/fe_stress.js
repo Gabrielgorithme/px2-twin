@@ -2,6 +2,7 @@
 // backend-supplied linear scaling factors from POST /api/fe_fields/scale).
 // Rule: the page computes no stress and no allowable; it only multiplies stored u by backend-supplied scale
 // and maps u through FE_STOPS / FE_OVER_LIMIT (below).
+import { answerJSON } from "./retry.js";
 import * as THREE from "three";
 import { NO_VALUE, effortBands, fmtU } from "./effort.js";
 import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, SCALE_STOPS_255, scaleBandX, scaleColour } from "./colour_scale.js";
@@ -699,12 +700,42 @@ export class FEStressView {
   // The part's highest converged governing u over the whole shown cycle (every sample, the field and scale the view
   // picks there; not-converged spots are not in governing_peak). Computed once per payload / scales / case choice from
   // data the page already has (the payload and /api/fe_fields/scale's samples): no request per frame.
+  // Gabriel 12-22 ("in play mode, weak point fea display, the riser colors don't animate during ringing"): Play's payload is
+  // the one sample of now, so this maximum was the value of now and every part's peak stayed at the top colour. In Play
+  // the maximum is over the cycle Play gives (live.cycle: toy/mode.js), or the value of now where that is higher.
   weakMax(node, payload) {
-    const sig = `${payload?.build ?? ""}|${payload?.samples?.length ?? 0}|${this.scaleMode}|${this.caseOverride}`;
-    if (!this._weakMax || this._weakMax.sig !== sig || this._weakMax.payload !== payload || this._weakMax.scales !== (this.live ? this.live.scales : this.scales)) {
-      this._weakMax = { sig, payload, scales: this.live ? this.live.scales : this.scales, max: new Map() };
+    const live = this.live, cyc = live?.cycle;
+    if (!cyc) return this._cycleMax(node, payload, live ? live.scales : this.scales);
+    let best = this._weakMemo(cyc.payload, cyc).get(node);
+    if (!best) {
+      const own = this.scales;
+      try {
+        this.live = null; // the cycle's samples and scales go through the timeline's own rules
+        this.scales = cyc.scalesOf(this.byPart[node] || []);
+        best = this._cycleMax(node, cyc.payload, cyc);
+      } finally {
+        this.live = live;
+        this.scales = own;
+      }
     }
-    const memo = this._weakMax.max;
+    const sum = this.pickSummary(node, payload, 0);
+    const u = sum && !sum.stale ? this.liveU(node, sum, payload, 0) : null;
+    return typeof u === "number" && u > best.u ? { u, sample: null, at: "now", field: sum.load_case } : best;
+  }
+
+  // node -> its maximum, kept while the payload, the scales (src) and the case choice stay; with Play's cycle as src, kept
+  // on that cycle (a second shot of the same bolt computes nothing)
+  _weakMemo(payload, src) {
+    const sig = `${payload?.build ?? ""}|${payload?.samples?.length ?? 0}|${this.scaleMode}|${this.caseOverride}`;
+    const box = src?.scalesOf ? src : this;
+    if (!box._weakMax || box._weakMax.sig !== sig || box._weakMax.payload !== payload || box._weakMax.scales !== src) {
+      box._weakMax = { sig, payload, scales: src, max: new Map() };
+    }
+    return box._weakMax.max;
+  }
+
+  _cycleMax(node, payload, src) {
+    const memo = this._weakMemo(payload, src);
     if (memo.has(node)) return memo.get(node);
     let best = { u: 0, sample: null, field: null };
     const n = payload?.samples?.length || 0;
@@ -712,11 +743,11 @@ export class FEStressView {
       const sum = this.pickSummary(node, payload, i);
       if (!sum || sum.stale) continue;
       const u = this.liveU(node, sum, payload, i);
-      if (typeof u === "number" && u > best.u) best = { u, sample: i, field: sum.load_case };
+      if (typeof u === "number" && u > best.u) best = { u, sample: i, at: src?.at?.(i), field: sum.load_case };
     }
     // a part drawn with extra patches (the limbs' LIMB-ROOT root and tip, set by the viewer) counts their peaks too
     const ex = typeof this.weakExtra === "function" ? this.weakExtra(node, payload) : 0;
-    if (ex > best.u) best = { u: ex, sample: best.sample, field: `${best.field ?? ""} (root / tip patch)` };
+    if (ex > best.u) best = { u: ex, sample: best.sample, at: best.at, field: `${best.field ?? ""} (root / tip patch)` };
     if (ex !== null) memo.set(node, best);
     return best;
   }
@@ -775,12 +806,13 @@ export class FEStressView {
     const q = new URLSearchParams();
     if (meshSet) q.set("mesh_set", meshSet);
     if (build) q.set("build", build);
+    const url = `/api/fe_fields${q.toString() ? `?${q}` : ""}`;
+    this.catalogError = null;
     try {
-      const r = await fetch(`/api/fe_fields${q.toString() ? `?${q}` : ""}`);
-      if (!r.ok) return null;
-      this.setCatalog(await r.json());
+      this.setCatalog(await answerJSON(await fetch(url), url));
       return this.catalog;
-    } catch (_) {
+    } catch (e) {
+      this.catalogError = e; // PLAY-EDGES: the page asks again (viewer.js loadFeCatalogue)
       return null;
     }
   }
@@ -1628,7 +1660,7 @@ export class FEStressView {
         dmeshKey: fd.dmeshKey || null,
         moving: !!pins,
         feMode: mode,
-        weak: wm ? { max_u: wm.u, at_sample: wm.sample, case: wm.field, factor: wk } : null, // TWIN-GAB5
+        weak: wm ? { max_u: wm.u, at_sample: wm.sample, at: wm.at, case: wm.field, factor: wk } : null, // TWIN-GAB5
         ...(live?.stateExtra ? live.stateExtra(sum) : null), // TOY-FE: Play's extra per-part entries (toy/mode.js; opaque here)
         notConverged: fd.notConverged || fd.meta.not_converged || [],
         bcRegions: (fd.bcRegions || []).filter((b) => (b.vertices || []).length > 0),
@@ -1791,7 +1823,7 @@ export class FEStressView {
     const val = sum.display_allowable_pct ? `${(w.max_u * sum.display_allowable_pct).toFixed(3)} % strain`
       : `${(uA * Number(sum.allowable_MPa)).toFixed(1)} MPa`;
     return `<div class="fe-weak"><b>Weak point:</b> colour = this part / its maximum over the cycle, ${val} (u ${fmtU(uA)}, ` +
-      `margin ${(1 / uA).toFixed(2)} on ${esc(sum.allowable_name ? sum.allowable_name.split(" (")[0] : "the allowable")}) at sample ${w.at_sample}, ${esc(w.case || "")}</div>`;
+      `margin ${(1 / uA).toFixed(2)} on ${esc(sum.allowable_name ? sum.allowable_name.split(" (")[0] : "the allowable")}) ${w.at ? esc(w.at) : `at sample ${w.at_sample}`}, ${esc(w.case || "")}</div>`;
   }
 
   panelHtml(node, sampleIdx, payload) {
