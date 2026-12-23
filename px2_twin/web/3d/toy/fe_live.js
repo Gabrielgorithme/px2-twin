@@ -396,12 +396,14 @@ const vm6 = (t) => {
   const d0 = t[0] - t[1], d1 = t[1] - t[2], d2 = t[2] - t[0];
   return Math.sqrt(0.5 * (d0 * d0 + d1 * d1 + d2 * d2) + 3 * (t[3] * t[3] + t[4] * t[4] + t[5] * t[5]));
 };
-const half = (h) => {
+const halfOf = (h) => {
   const s = h & 0x8000 ? -1 : 1, e = (h & 0x7c00) >> 10, f = h & 0x03ff;
   if (e === 0) return s * 6.103515625e-5 * (f / 1024);
   if (e === 31) return f ? NaN : s * Infinity;
   return s * 2 ** (e - 15) * (1 + f / 1024);
 };
+// every half-float value once: supGram decodes 6 K per vertex when a superposed field lands (PLAY-FIRST-PULL-SMOOTH)
+const half = Float64Array.from({ length: 65536 }, (_, h) => halfOf(h));
 // <a, b>_M with vM^2(s) = s^T M s (fe_fields._M: 1 / -0.5 on the normal block, 3 on the shears)
 const dotM = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] - 0.5 * (a[0] * b[1] + a[1] * b[0] + a[1] * b[2] + a[2] * b[1] + a[0] * b[2] + a[2] * b[0])
   + 3 * (a[3] * b[3] + a[4] * b[4] + a[5] * b[5]);
@@ -421,7 +423,7 @@ export function supGram(basis, flags) {
     let ok = true;
     for (let k = 0; k < K && ok; k++) {
       const o = 4 * (v * 2 * K + 2 * k);
-      for (let c = 0; c < 3; c++) { s[k][c] = half(d[o + c]); s[k][3 + c] = half(d[o + 4 + c]); }
+      for (let c = 0; c < 3; c++) { s[k][c] = half[d[o + c]]; s[k][3 + c] = half[d[o + 4 + c]]; }
       for (let c = 0; c < 6; c++) if (!Number.isFinite(s[k][c])) ok = false;
     }
     if (!ok) continue;
@@ -551,6 +553,31 @@ export function feSample(st, { limbStrain = null, rearStop = false, dry = false,
     shot: { mode: dry ? "dry_fire" : "shot" },
     samples: [{ phase: st.shot ? "launch" : "latch", string_holder: holder, scalars, fe_live: true }],
   };
+}
+
+// Weak point in Play (Gabriel 12-22): the instants of a shot's run at which a part's stress can be highest over the run.
+// Every field's u grows with its loads (a scale on one load, or a superposition of limb strain and clamp_N, convex in
+// both), so its maximum is on the outline of the run's (|strain|, |clamp_N|) points or at another load's own peak: those
+// instants, and `even` evenly spaced ones for the limbs' nearest-state rule. rows: { load: value } per instant.
+export function peakInstants(rows, even = 48) {
+  const keep = new Set(), n = rows.length;
+  const top = (f) => {
+    let b = -1, v = -Infinity;
+    for (let i = 0; i < n; i++) { const x = f(rows[i]); if (x > v) [b, v] = [i, x]; }
+    if (b >= 0) keep.add(b);
+    return v;
+  };
+  const mag = (k) => (r) => (typeof r[k] === "number" ? Math.abs(r[k]) : -Infinity);
+  for (const k of Object.keys(rows[0] || {})) top(mag(k));
+  const E = top(mag("limb_strain_pct")), C = top(mag("clamp_N"));
+  if (E > 0 && C > 0) {
+    for (let a = 0; a < 360; a += 5) {
+      const x = Math.cos((a * Math.PI) / 180) / E, y = Math.sin((a * Math.PI) / 180) / C;
+      top((r) => x * Math.abs(r.limb_strain_pct) + y * Math.abs(r.clamp_N));
+    }
+  }
+  for (let k = 0; k < even && n; k++) keep.add(Math.round(((n - 1) * k) / Math.max(1, even - 1)));
+  return [...keep].sort((a, b) => a - b);
 }
 // the rear-stop reading of a timeline sample in contact terms: the string on the hooks, no solved string force on them
 // (draw_force's range ends at full draw) and the over-travel strain present

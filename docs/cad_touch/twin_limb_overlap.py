@@ -124,7 +124,9 @@ def main(argv=None):
     svc.warm(a.build)
     tl = json.loads(svc.timeline(a.build, n=a.n, include_shapes=True))
     S = tl["samples"]
-    off = read_js_offset() if a.offset else None
+    # animate.js draws the offset on the rigid clamp's builds only (crownRoot, 12-23)
+    rigid = (tl["build"]["definition"].get("limb_root") or {}).get("value") != "crown_tpu"
+    off = read_js_offset() if a.offset and rigid else None
     res = {"build": a.build, "n": len(S), "mesh": MESH.name, "offset": off, "limbs": {}}
     for sid, rec in sec.items():
         rows = []

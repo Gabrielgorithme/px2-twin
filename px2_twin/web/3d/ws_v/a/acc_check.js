@@ -7,8 +7,11 @@
 //             /api/fe_fields answer takes): one mark after the part's name in the tree and the part panel, one after
 //             the FE legend's title (drawer and contour), one per listed field of that part; the note in title and,
 //             tapped, inline (::after); every mark static, inside an existing panel (nothing new over the canvas)
+//   light     DMESH-LITE-PEAK: the tree marks of the parts with "light_accuracy", light level drawn, and the rule in full detail
 //   restored  the real catalog again: the real marks only, element count back to N0 (a field without it adds no
 //             element)
+import { partAccuracy } from "../../fe_accuracy.js";
+
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const NOTE = "test: moving-load field, approximate (acc_check.js)";
 const HOSTS = "#tree, #part-info, #effort-legend, #ws-contour";
@@ -35,6 +38,8 @@ export async function runAccCheck() {
       await wait(50);
       if (Object.values(fe.state).some((x) => x.kind === "fe")) break;
     }
+    // ACC-TAG-BASE: fields land one after the other (slices.js): the counts below are taken once all shown ones have
+    for (let k = 0; k < 400 && fe.priorityLoading.size; k++) await wait(50);
     V.setSample(101); await wait(150); V.setSample(100);
     V.refreshEffort?.();
     await wait(400);
@@ -54,7 +59,8 @@ export async function runAccCheck() {
   const marks = () => allMarks().filter(isTest); // the marks this check adds
   const original = fe.catalog;
   // the real tags on main: every real mark must carry the note of a field that has "accuracy" in the real catalog
-  const realTips = new Set((original.fields || []).filter((f) => f.accuracy).map((f) => `${f.accuracy.level}${f.accuracy.note ? `: ${f.accuracy.note}` : ""}`));
+  // DMESH-LITE-PEAK: or the light level's own tag ("light_accuracy"), drawn here because the test browser has no GPU
+  const realTips = new Set((original.fields || []).flatMap((f) => [f.accuracy, f.light_accuracy]).filter(Boolean).map((a) => `${a.level}${a.note ? `: ${a.note}` : ""}`));
   // TWIN-REVIEW-FIX: the shot model's "upper estimate" marks (bolt speed, bolt energy; ws/panels.js shotEstimateNote)
   // are real marks too, outside the FE hosts; every other real mark must carry a real field's note
   const shotMark = (m) => m.dataset.level === "upper estimate" && !m.closest(HOSTS) && m.title.startsWith("upper estimate: the shot model");
@@ -65,6 +71,15 @@ export async function runAccCheck() {
   res.base = { marks: marks().length, real_marks: allMarks().length, real_ok: realOk(), elements: count() };
   res.base.shot_marks = allMarks().filter(shotMark).length;
   res.base.bad_real = badReal().slice(0, 5).map((m) => m.title.slice(0, 80));
+
+  // DMESH-LITE-PEAK: a part whose light level reads its peak low is marked in the tree on the light level; the same
+  // rule on the same entry in full detail gives the part's own tag only (none for NutV2). No full mesh is loaded.
+  const say = (a) => (a ? `${a.level}${a.note ? `: ${a.note}` : ""}` : null);
+  res.light = Object.fromEntries((original.fields || []).filter((f) => f.light_accuracy && fe.state[f.part]?.id === f.id).map((f) => [f.part, {
+    level: fe.state[f.part].detailLevel, light: say(f.light_accuracy), own: say(f.accuracy),
+    mark: document.querySelector(`#tree li[data-node="${CSS.escape(f.part)}"] .pname > .acc-mark`)?.title ?? null,
+    full: say(partAccuracy({ state: { [f.part]: { ...fe.state[f.part], detailLevel: "full" } } }, f.part)),
+  }]));
 
   // tagged
   const tagged = JSON.parse(JSON.stringify(original));

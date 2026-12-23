@@ -3441,6 +3441,237 @@ def T113_slow_tests_go_to_winder_and_only_this_pc_marks_red():
 
 
 @test
+def T114_a_draft_edits_copies_on_winder_and_never_takes_this_pcs_solidworks():
+    # Gabriel 12-22: Winder's SolidWorks may edit copies of his parts; the final change and save stay on this PC.
+    r2, _ = fast_unit("t114")
+    assert r2.SW_NAMES["draft"] == r2.SW_DRAFT == "draft"
+    T = lambda i, sw: {"id": i, "needs_sw": sw}
+    stat = lambda k: "todo"
+    kept, lanes, why = r2.assign_sw_lanes([T("E", True), T("D1", "draft"), T("D2", "draft"), T("R", "read")], stat, False, True, False)
+    assert [t["id"] for t in kept] == ["E", "D1"] and lanes == {"E": "local", "D1": "winder"}, (kept, lanes)
+    assert why == {"D2": "sw_busy", "R": "sw_busy"}, why
+    kept, lanes, why = r2.assign_sw_lanes([T("D1", "draft")], stat, False, False, False)      # Winder down: it waits
+    assert not kept and not lanes and why == {"D1": "winder_down"}, (kept, why)
+    assert "winder_down" in r2.IDLE_CAUSE
+    env = lambda sw: (r2.lane_settings({}, T("D1", sw), {"sw_lane": "winder"}).get("session_env"))
+    assert env("draft") == {"WINDER_SW_DRAFT": "D1"} and env("read") == {"WINDER_SW_READ_ONLY": "1"} and env(True) is None
+    note = r2.sw_lane_note(T("D1", "draft"), {"sw_lane": "winder"})
+    assert "on copies only" in note and "sw_jobs/D1/" in note and "Never call this PC's SolidWorks" in note, note
+    assert r2.on_winder_lane(T("D1", "draft"), {}), "a draft without a lane must not reach this PC's CAD"
+
+
+@test
+def T115_what_fails_on_winder_is_settled_here_even_when_its_list_is_dropped():
+    # 12-22: three test files were red on main all day under "green": they failed on Winder, and this PC's turn at them
+    # kept giving way until their list was dropped.
+    import contextlib, io, types
+    names = {"tests/test_a.py": True, "tests/test_bad.py": False, "tests/test_here_ok.py": True}
+    st = {"tasks": {"H": {"status": "doing"}}, "full_bg": {},
+          "post_merge": [{"sha": "abc1234567" + "0" * 30, "ids": ["P"], "files": sorted(names), "marker": "m", "t": "x"}]}
+    r2, runs, head = bg_unit("t115", names, st)
+    open(os.path.join(r2.STATE, "Q.json"), "w").write(json.dumps({"tasks": [{"id": "H", "mem_class": "heavy"}]}))
+    r2.QUEUE_PATH = os.path.join(r2.STATE, "Q.json")
+    r2.save_state_unlocked = lambda s: None
+    r2.free_memory_gb = lambda: (6.0, 9.0)
+    cfg = dict(BG_S, winder_ssh_config="x", winder_away_file="")
+
+    def batch(c, sha, files, marker, extra, limits, shards, stop, note):
+        for f in files:
+            note({"file": f, "v": "pass" if f == "tests/test_a.py" else "fail"})
+        return [], ""
+    r2.coord_module = lambda n: types.SimpleNamespace(run_batch=batch)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert r2.winder_suite_step(cfg, st, r2.threading.Event()) == "ran"
+        assert set(st["winder_unsettled"]) == {"tests/test_bad.py", "tests/test_here_ok.py"}, st["winder_unsettled"]
+        assert "2 file(s) did not pass on Winder" in r2.main_words(st), r2.main_words(st)
+        st["post_merge"] = []                       # dropped, as on 12-22
+        assert r2.bg_full_pending(st)
+        assert r2.bg_full_step(cfg, st) == "busy" and not runs, "a heavy task runs and the wait is short"
+        for d in st["winder_unsettled"].values():
+            d["t"] = "2026-12-22T00:00:00+01:00"
+        r2.free_memory_gb = lambda: (2.0, 9.0)
+        assert r2.bg_full_step(cfg, st) == "busy" and not runs, "no memory to spare beside a heavy task"
+        r2.free_memory_gb = lambda: (6.0, 9.0)
+        r2.MERGE_NOW["train"] = ["X"]               # waited too long: neither the heavy task nor a merge holds it back
+        assert r2.bg_full_step(cfg, st) == "ran" and runs[-1] == ["tests/test_bad.py"], runs
+        assert st["main_red"] == ["tests/test_bad.py"], st.get("main_red")
+        assert r2.bg_full_step(cfg, st) == "ran" and runs[-1] == ["tests/test_here_ok.py"], runs
+        r2.MERGE_NOW.clear()
+    assert not st["winder_unsettled"] and st["main_red"] == ["tests/test_bad.py"], st
+    log = out.getvalue()
+    assert "tests/test_bad.py did not pass on Winder or GitHub; here on main" in log and "FAILS" in log, log
+
+
+@test
+def T116_background_tests_go_on_after_a_failed_worktree():
+    # 12-22: `git worktree add` failed once in T70; the background tests were over for the whole run.
+    import contextlib, io
+    st = {"tasks": {}, "full_bg": {}}
+    r2, runs, head = bg_unit("t116", {"tests/test_a.py": True}, st)
+    r2.save_state_unlocked = lambda s: None
+    full, git_out, fail = r2.FULL_WT, r2.git_out, [6]
+    r2.FULL_WT = full + "_new"
+
+    def flaky_git(cwd, *a):
+        if a[:2] == ("worktree", "add"):
+            fail[0] -= 1
+            if fail[0] >= 0:
+                return 128, "fatal: hiccup"
+            shutil.copytree(full, r2.FULL_WT)
+            return 0, ""
+        return git_out(cwd, *a)
+    r2.git_out = flaky_git
+    with contextlib.redirect_stdout(io.StringIO()) as out:
+        got = [r2.bg_full_step(BG_S, st) for _ in range(7)]
+    assert got == ["busy"] * 4 + ["error"] * 2 + ["ran"], got
+    assert "cannot make" in out.getvalue() and not r2.TEST_LOCK.locked() and r2.BG_WT_FAILS == [0]
+
+
+@test
+def T117_a_hold_stops_a_task_that_already_waits_for_the_merge_lock():
+    # 12-22: land.py --drain held two tasks whose merge threads waited on MERGE_LOCK; both merged all the same.
+    import contextlib, io, threading
+    r2, _ = fast_unit("t117")
+    st = {"tasks": {k: {"status": "merge_queue", "held": False} for k in "ABC"}}
+    trains = []
+
+    def train(settings, st_, tasks):
+        trains.append([t["id"] for t in tasks])
+        return [t["id"] for t in tasks]
+    r2.merge_train, r2.task_docs_only = train, lambda s, t: False
+
+    def go(*ids):
+        ths = [threading.Thread(target=r2.merge_task, args=({"merge_train_max": 4}, st, {"id": k})) for k in ids]
+        with r2.MERGE_LOCK:                         # a train is running: the others wait
+            for th in ths:
+                th.start()
+            end = time.time() + 10
+            while len(r2.MERGE_WAIT) < len(ids) and time.time() < end:
+                time.sleep(0.01)
+            assert sorted(r2.MERGE_WAIT) == sorted(ids), r2.MERGE_WAIT
+            yield
+        for th in ths:
+            th.join(10)
+            assert not th.is_alive(), "a merge thread never came back"
+    with contextlib.redirect_stdout(io.StringIO()):
+        for _ in go("A", "B", "C"):
+            st["tasks"]["A"]["held"] = st["tasks"]["B"]["held"] = True
+        assert trains == [["C"]], trains            # neither drives a train nor rides in one
+        assert not r2.MERGE_WAIT and not r2.MERGE_FRONT and not r2.MERGE_LOCK.locked()
+        assert st["tasks"]["A"]["status"] == "merge_queue", "still ready to merge, only held"
+        st["tasks"]["A"]["held"] = False            # released: it merges at its next start
+        for _ in go("A"):
+            pass
+    assert trains == [["C"], ["A"]], trains
+
+
+@test
+def T118_a_task_its_train_settled_does_not_wait_for_the_next_train():
+    # 12-22: a merge train sent CAD-RESYNC-NEXT to rework at 21:47; its thread stayed for the lock behind the next
+    # train, so the run counted it as active and no free worker could rebuild it.
+    import contextlib, io, threading
+    r2, _ = fast_unit("t118")
+    st = {"tasks": {k: {"status": "merge_queue", "held": False} for k in "AB"}}
+    gate, second = threading.Event(), threading.Event()
+
+    def train(settings, st_, tasks):
+        if not second.is_set() and len(tasks) == 2:     # first train: the other task is settled, the driver is put off
+            return [k for k in "AB" if k != driver[0]]
+        second.set()
+        gate.wait(20)
+        return [t["id"] for t in tasks]
+    driver, real_pick = [], r2.pick_train
+
+    def pick(waiting, front, n, docs_only):
+        driver[:] = driver or [threading.current_thread().name]
+        return real_pick(waiting, front, n, docs_only)
+    r2.merge_train, r2.pick_train, r2.task_docs_only = train, pick, lambda s, t: False
+    ths = {k: threading.Thread(target=r2.merge_task, name=k, args=({"merge_train_max": 4}, st, {"id": k})) for k in "AB"}
+    with contextlib.redirect_stdout(io.StringIO()):
+        with r2.MERGE_LOCK:
+            for th in ths.values():
+                th.start()
+            end = time.time() + 10
+            while len(r2.MERGE_WAIT) < 2 and time.time() < end:
+                time.sleep(0.01)
+        assert second.wait(10), "the second train never began"
+        other = ths["B" if driver[0] == "A" else "A"]
+        other.join(6)
+        left = not other.is_alive()
+        st["tasks"][driver[0]]["held"] = True           # held while its train is tested: it stays in that train
+        time.sleep(1.5)
+        kept = driver[0] in r2.MERGE_WAIT
+        gate.set()
+        for th in ths.values():
+            th.join(10)
+    assert left, "the settled task's thread waits for the next train"
+    assert kept and not r2.MERGE_WAIT and not r2.MERGE_LOCK.locked()
+
+
+@test
+def T119_slow_tests_go_to_github_from_pushed_commits_only_and_only_passes_count():
+    # Gabriel 12-22: tests offloaded to GitHub as far as it speeds the run up. Same lists as Winder; the two and this
+    # PC never run a file of a list at the same time.
+    import contextlib, inspect, io, types
+    names = {f"tests/test_{c}.py": c != "b" for c in "abcdefg"}
+    A, B, C, D, E, F, G = sorted(names)
+    sha, pushed = "abc1234567" + "0" * 30, [False]
+    st = {"tasks": {}, "full_bg": {}, "post_merge": [{"sha": sha, "ids": ["P"], "files": sorted(names), "marker": "", "t": "x"}]}
+    r2, runs, head = bg_unit("t119", names, st)
+    r2.save_state_unlocked = lambda s: None
+    r2.git_out = lambda cwd, *a: (0 if pushed[0] or a[0] != "merge-base" else 1, "")
+    off = dict(BG_S, winder_ssh_config="x", winder_away_file="", gh_suite_min_files=5)
+    cfg = dict(off, gh_suite=True)
+    real = r2.coord_module("gh_tests")
+    assert real and real.NOT_THERE and all(real.FILE_RE.fullmatch(f) for f in real.NOT_THERE), "gh_tests.py changed"
+    sent, on_winder, during, answer = [], [], [], [None]
+
+    def winder(c, sha_, files, marker, extra, limits, shards, stop, note):
+        on_winder.append(list(files))
+        return [], ""
+
+    def github(*a, **kw):
+        inspect.signature(real.run_batch).bind(*a, **kw)        # the call fits the real tool
+        sent.append((a[1], list(a[2]), a[3], kw["tool"]))
+        during.append(r2.bg_full_step(cfg, st))                 # here: G alone is free, GitHub cannot run it
+        r2.winder_suite_step(cfg, st, ev)
+        return answer[0]
+    fake = {"gh_tests": types.SimpleNamespace(run_batch=github, NOT_THERE={G: "why"}), "winder_suite": types.SimpleNamespace(run_batch=winder)}
+    r2.coord_module = fake.get
+    ev, out = r2.threading.Event(), io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert r2.winder_pick(cfg, st)[2][0] == G and r2.winder_pick(off, st)[2][0] == A, "Winder first takes what GitHub cannot"
+        assert r2.gh_suite_step(cfg, st, ev) == "idle" and not sent, "a commit not on origin/main was sent"
+        pushed[0] = True
+        assert r2.gh_suite_step(dict(cfg, gh_suite_min_files=7), st, ev) == "idle" and not sent, "too few files: not worth it"
+        r2.WINDER_NOW.update(key=r2.winder_key(st, st["post_merge"][0]), files={F})
+        answer[0] = [{"file": f, "v": v, "why": "x"} for f, v in ((A, "pass"), (B, "fail"), (C, "none"), (D, "pass"), (G, "pass"))], "1 file(s) without an answer"
+        real_winder, r2.winder_suite_step = r2.winder_suite_step, lambda *a: "idle"     # Winder is busy with F
+        assert r2.gh_suite_step(cfg, st, ev) == "ran"
+        r2.WINDER_NOW.clear()
+        r2.winder_suite_step = real_winder
+        assert sent == [(sha, [A, B, C, D, E], "gh-tests/slow", "origin/main")], sent
+        assert during == ["ran"] and runs == [[G]], (during, runs)
+        assert not st.get("main_red") and not r2.GH_NOW, "GitHub marked main red"
+        w = st["winder_suite"][r2.winder_key(st, st["post_merge"][0])]
+        assert w["ok"] == [A, D] and w["tried"] == [A, B, C, D] and w["gh_none"] == [E], w
+        assert sorted(st["winder_unsettled"]) == [B, C], st["winder_unsettled"]
+        answer[0] = [{"file": F, "v": "pass"}], ""
+        assert r2.gh_suite_step(dict(cfg, gh_suite_min_files=1), st, ev) == "ran" and sent[-1][1] == [F], sent
+        while st.get("post_merge") or st.get("winder_unsettled"):
+            assert r2.bg_full_step(cfg, st) == "ran"
+        assert st["main_red"] == [B], (runs, st.get("main_red"))
+        assert not {A, D, F} & {f for r in runs for f in r}, "a pass on GitHub ran here again"
+        st["post_merge"] = [{"sha": sha, "ids": ["Q"], "files": [A, C, D, E, F], "marker": "", "t": "x"}]
+        answer[0] = [], "GitHub does not answer (403)"
+        assert r2.gh_suite_step(cfg, st, ev) == "error" and not r2.GH_NOW
+        assert r2.winder_left(st, r2.winder_key(st, st["post_merge"][0]), [A, C]) == [A, C], "no answer changes nothing"
+    kept = [json.loads(ln) for ln in open(os.path.join(r2.STATE, "gh_suite.jsonl"), encoding="utf-8")]
+    assert [r["v"] for r in kept][:4] == ["pass", "fail", "none", "pass"], kept
+
+
+@test
 def T111_a_task_with_a_stop_line_parks_above_it_instead_of_going_to_audit():
     # Pilot 12-21: TENSIONER-RESOLVE's spec said park above u 0.85; it ended ready with a row at 0.85-1.02 and no
     # card reached the coordinator. Now QUEUE.json stop_above_u + the block's worst_u park it with a card.

@@ -4,7 +4,7 @@ Every number the run judges PX2 against, with where it comes from and what kind 
 
 **Before you report a breach of a numeric rule** (Gabriel 12-21, for builders, auditors and spec writers): trace where the number comes from and whether it is a real limit or a guideline, and quote its row here. A **real limit** is his decision, a published source or a physical derivation: a miss is a finding, and lowering it is his. A **guideline** is an agent's default: a design may depart from it with a stated reason, and a miss is reported as "below the default, designed" or "not designed", never as a breach. Specs don't list guidelines among his limits.
 
-**Load case for minimums.** 517 N and 600 N come from the 11-29 target build. The bow as built latches at 331-408 N (simulated, TRIG-REVIEW-CHK 12-14). 600 N stays the strength case. A minimum that scales with string force is judged at the real band: the trigger-pull floor at the lowest force (331 N) and lowest friction (μ 0.05); the self-hold R6 also at 331 N with μ 0.30. The pull floor's value and the dry-fire string stiffness wait for Gabriel's answer: until then, use the values in the log (lock 2, 3) and say which load case you used.
+**Load case for minimums.** 517 N and 600 N come from the 11-29 target build. The bow as built latches at 331-408 N (simulated, TRIG-REVIEW-CHK 12-14). 600 N stays the strength case. A minimum that scales with string force is judged at the real band: the trigger-pull floor at the lowest force (331 N) and lowest friction (μ 0.05); the self-hold R6 also at 331 N with μ 0.30. The pull floor's value (10 N, 12-21) and the dry-fire cord stiffness (EA 313 kN, 12-22) are his: rows 1 and 28.
 
 | # | Rule | Kind | Source |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Every number the run judges PX2 against, with where it comes from and what kind 
 | 31 | More than 11 J at the bolt | real limit (goal) | Gabriel, NORTH_STAR |
 | 22 | Hand force ≤ 120 N at the ArmSpacer grip; crank 140°; over-travel 1.8 mm | real limit | held as his (lock 2) |
 | 25 | Metal fatigue at 25 000 cycles: 5 000 shots his, scatter 5 a guideline | real limit + guideline | Gabriel 12-14 |
-| 28 | One accidental dry fire: no yield, no fracture | real limit; load case waits for him | Gabriel 12-03, 12-13 |
+| 28 | One accidental dry fire: no yield, no fracture, at his real cord's stiffest: EA 313 kN (top of its band 272 x 1.15 for shot speed), cable 3481 N true peak. Accepted: the cams keep a small permanent mark, the knob screws may bend and are replaced after a dry fire | real limit; load simulated on a sourced, not measured, cord stiffness | Gabriel 12-03, 12-13, 12-22; DRYFIRE-REJUDGE |
 | 15 | Sear soft stop, 98A block ≥ x1.25 at the soft end | real limit | Gabriel 12-19 |
 | 23 | u ≤ 0.85, static and fatigue | design target; u < 1 is the tests' fail line | Gabriel 12-21 |
 | 26 | Cam margin ≥ 1.3 | kept for the part hardest to remake | Gabriel 12-21 |

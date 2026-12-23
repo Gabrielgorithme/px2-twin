@@ -1738,6 +1738,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
             at_B=[round(float(v), 3) for v in X[ig_unmasked]],
             n_masked_vertices=int(nc_vert_mask.sum()),
         )
+    if meta.get("display_mesh"):   # DMESH-LITE-PEAK: how low the light (phone) level reads, from the files just written
+        from px2_twin.twin.fe_light import light_level
+        meta["light_level"] = light_level(d, meta)
     (d / f"{name}.json").write_text(json.dumps(meta, indent=1), encoding="utf-8", newline="\n")
     if not quiet:
         c = meta["check"]
@@ -1905,7 +1908,7 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
         return True
     dm_rel = meta.get("display_mesh")
     files = meta.get("files") or {}
-    if not dm_rel or not files.get("dmesh_vm") or not files.get("dmesh_u"):
+    if not dm_rel or not files.get("dmesh_vm") or not files.get("dmesh_u") or not meta.get("light_level"):
         return False
     dm_path = out_dir / dm_rel
     if not (dm_path.is_file() and (out_dir / files["dmesh_vm"]).is_file() and (out_dir / files["dmesh_u"]).is_file()):

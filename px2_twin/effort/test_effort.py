@@ -106,6 +106,11 @@ def source_pairs(row: dict) -> list[tuple[float, float, float]]:
     if kind == "dowel_check":
         dc = _dowel_check()
         return [(float(n), v[d["field"]], 0.05 / v[d["field"]]) for n, v in dc["loads"].items()]
+    if kind == "dowel_check_seated":    # TWIN-LABELS: the same hand formulas on the dowel load of the seated contact FE
+        c = _json(src)[d["case"]]
+        half = c["fixed_end_N"][1]      # half model: the push up the pocket back, which only the dowel takes
+        share, rel = 2 * half / c["N_st_N"], 0.005 / half
+        return [(float(n) / share, v[d["field"]], 0.05 / v[d["field"]] + rel) for n, v in _dowel_check()["loads"].items()]
     raise KeyError(kind)
 
 
@@ -398,6 +403,20 @@ def test_trig_mfg_dowel_rows():
         assert as_source(BY_ID[rid])["allowable"] == a
         assert _prints_as(r["stress"], s, 0), rid
     assert round(100 * (1 - row_value(BY_ID["trigger_cheek_shear_out"], {"N_st_N": 385.4})["u"])) == 3
+
+
+def test_seated_dowel_rows():
+    """TWIN-LABELS: the active dowel rows put TRIG-CHEEK-REJUDGE's 34 N (8 % of N_st 420.4 N, 600 N string) on the dowel;
+    the whole-N_st rows stay as inactive references with the same allowables."""
+    c = _json("docs/fe/trig_cheek/cheek_fe.json")["s_420.4_100_5"]
+    on_dowel = 2 * c["fixed_end_N"][1]
+    assert round(on_dowel) == 34 and c["N_st_N"] == 420.4
+    for rid in ("trigger_cheek_bearing", "release_dowel_shear", "release_dowel_bending"):
+        old, new = BY_ID[rid], BY_ID[rid + "_seated"]
+        assert (old["active"], new["active"]) == (False, True) and new["allowable"] == old["allowable"]
+        a, b = row_value(new, {"N_st_N": 420.4})["stress"], row_value(old, {"N_st_N": on_dowel})["stress"]
+        assert a == pytest.approx(b, rel=1e-3), rid
+    assert utilisation({"N_st_N": 420.4})["trigger"]["governing_row"] == "trigger_cheek_seated_fe"
 
 
 def test_str08_crown_and_limb():

@@ -912,7 +912,7 @@
    "part": "cable_anchor",
    "contract_parts": [],
    "cad_products": [
-    "^M6x16 Countersunk$"
+    "^M6x(16|20) Countersunk$"
    ],
    "check": "M6 x 16 countersunk 10.9: shear on the minor diameter, 4/3 peak (joint clamped)",
    "load": "Ts_N",
@@ -944,7 +944,7 @@
    "part": "cable_anchor",
    "contract_parts": [],
    "cad_products": [
-    "^M6x16 Countersunk$"
+    "^M6x(16|20) Countersunk$"
    ],
    "check": "M6 x 16: upper bound with no preload, cantilever 2.5, von Mises",
    "load": "Ts_N",
@@ -1756,6 +1756,37 @@
    }
   },
   {
+   "id": "trigger_cheek_seated_fe",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^Trigger(Left|Right)$"
+   ],
+   "check": "trigger halves: 7075 cheek around the release dowel, block seated in its pocket (von Mises, 0.1 mm off the hole wall)",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 0.4471931,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/fe/trig_cheek/cheek_effort.json",
+   "source_key": "cases[*].vm_MPa['trigger cheek within 1 mm of the release dowel hole, 0.1 mm off its wall'] / cases[*].N_st_N",
+   "tag": "simulated (3D C3D10 CalculiX contact FE on the saved CAD, assumed friction)",
+   "valid_for": "trigger pull (latch_contact N_st); solved at the latch pose, the worst one: 8 % of N_st reaches the dowel there, none from half pull on. Block seated, roller turning (friction 0.05 assumed), pocket without friction. A seized roller (0.30) needs pocket friction of about 0.08 or more to stay at u 0.85 (TRIG-CHEEK-REJUDGE).",
+   "active": true,
+   "note": "TRIG-CHEEK-REJUDGE: u 0.41 at 600 N string (N_st 420.4 N). The sharp hole-mouth edge reads higher (232 MPa, +31 % on the finer mesh, not converged) and is not quoted.",
+   "derive": {
+    "kind": "fe_cases",
+    "region": "trigger cheek within 1 mm of the release dowel hole, 0.1 mm off its wall",
+    "load_field": "N_st_N"
+   },
+   "k_rel_uncertainty": 0.000266
+  },
+  {
    "id": "trigger_cheek_shear_out",
    "part": "trigger",
    "contract_parts": [
@@ -1779,13 +1810,44 @@
    "source_key": "dowel_check()['loads'][N]['cheek_shear_out_MPa'] (no JSON: the function is TRIG-MFG's source)",
    "tag": "assumed (hand bound) on simulated N_st",
    "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
-   "active": true,
-   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "active": false,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %). Superseded (TRIG-CHEEK-REJUDGE, 12-22) by trigger_cheek_seated_fe: the roller presses the block into its pocket, so only 8 % of N_st reaches the dowel. Kept as the consistency reference; on the saved halves (ligament 0.395) and today's N_st 420.4 N the same hand formula reads 266 MPa, u 1.00.",
    "derive": {
     "kind": "dowel_check",
     "field": "cheek_shear_out_MPa"
    },
    "k_rel_uncertainty": 0.00019
+  },
+  {
+   "id": "trigger_cheek_bearing_seated",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^Trigger(Left|Right)$"
+   ],
+   "check": "trigger halves: 7075 cheek bearing on the Ø1 dowel, engagement 1.00, block seated in its pocket",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 0.04084206,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 250.0,
+   "allowable_basis": "7075 bearing allowable 250 MPa (TRIG-FIX), assumed",
+   "material": "7075-T6",
+   "source_file": "docs/fe/trig_cheek/cheek_fe.json",
+   "source_key": "2 x ['s_420.4_100_5'].fixed_end_N[1] / N_st_N (half model: dowel load / N_st) x docs/trigger_mfg/block_geom.py dowel_check() cheek_bearing_MPa per N on the dowel",
+   "tag": "assumed (hand formula) on the simulated dowel load (contact FE) and simulated N_st",
+   "valid_for": "trigger pull (latch_contact N_st); block seated in its pocket, roller turning (friction 0.05 assumed), pocket without friction: 8 % of N_st reaches the dowel at the latch, the worst pose, none from half pull on. A seized roller (0.30) puts 33 % there (TRIG-CHEEK-REJUDGE).",
+   "active": true,
+   "note": "TWIN-LABELS: 17.2 MPa, u 0.069 at 600 N string (N_st 420.4 N, 34 N on the dowel); the whole-N_st bound it replaces reads u 0.84 there.",
+   "derive": {
+    "kind": "dowel_check_seated",
+    "field": "cheek_bearing_MPa",
+    "case": "s_420.4_100_5"
+   },
+   "k_rel_uncertainty": 0.00055
   },
   {
    "id": "trigger_cheek_bearing",
@@ -1809,13 +1871,44 @@
    "source_key": "dowel_check()['loads'][N]['cheek_bearing_MPa'] (no JSON: the function is TRIG-MFG's source)",
    "tag": "assumed (hand bound) on simulated N_st",
    "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
-   "active": true,
-   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "active": false,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %). Superseded (TWIN-LABELS, 12-22) by trigger_cheek_bearing_seated: with the block seated only 8 % of N_st reaches the dowel. Kept as the consistency reference.",
    "derive": {
     "kind": "dowel_check",
     "field": "cheek_bearing_MPa"
    },
    "k_rel_uncertainty": 0.00026
+  },
+  {
+   "id": "release_dowel_shear_seated",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerBlockDowel$"
+   ],
+   "check": "release-block dowel Ø1: double shear, block seated in its pocket",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 0.05201162,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 600.0,
+   "allowable_basis": "hardened dowel shear 600 MPa, assumed",
+   "material": "hardened steel dowel",
+   "source_file": "docs/fe/trig_cheek/cheek_fe.json",
+   "source_key": "2 x ['s_420.4_100_5'].fixed_end_N[1] / N_st_N (half model: dowel load / N_st) x docs/trigger_mfg/block_geom.py dowel_check() pin_shear_double_MPa per N on the dowel",
+   "tag": "assumed (hand formula) on the simulated dowel load (contact FE) and simulated N_st",
+   "valid_for": "trigger pull (latch_contact N_st); block seated in its pocket, roller turning (friction 0.05 assumed), pocket without friction: 8 % of N_st reaches the dowel at the latch, the worst pose, none from half pull on. A seized roller (0.30) puts 33 % there (TRIG-CHEEK-REJUDGE).",
+   "active": true,
+   "note": "TWIN-LABELS: 21.9 MPa, u 0.036 at 600 N string (N_st 420.4 N, 34 N on the dowel); the whole-N_st bound it replaces reads u 0.45 there.",
+   "derive": {
+    "kind": "dowel_check_seated",
+    "field": "pin_shear_double_MPa",
+    "case": "s_420.4_100_5"
+   },
+   "k_rel_uncertainty": 0.00049
   },
   {
    "id": "release_dowel_shear",
@@ -1839,13 +1932,44 @@
    "source_key": "dowel_check()['loads'][N]['pin_shear_double_MPa'] (no JSON: the function is TRIG-MFG's source)",
    "tag": "assumed (hand bound) on simulated N_st",
    "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
-   "active": true,
-   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "active": false,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %). Superseded (TWIN-LABELS, 12-22) by release_dowel_shear_seated: with the block seated only 8 % of N_st reaches the dowel. Kept as the consistency reference.",
    "derive": {
     "kind": "dowel_check",
     "field": "pin_shear_double_MPa"
    },
    "k_rel_uncertainty": 0.0002
+  },
+  {
+   "id": "release_dowel_bending_seated",
+   "part": "trigger",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerBlockDowel$"
+   ],
+   "check": "release-block dowel Ø1: bending, arm 0.625 (upper bound), block seated in its pocket",
+   "load": "N_st_N",
+   "mode": "scaled",
+   "k": 0.2600157,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1500.0,
+   "allowable_basis": "0.75 x UTS 2000 at 58-62 HRC, assumed",
+   "material": "hardened steel dowel",
+   "source_file": "docs/fe/trig_cheek/cheek_fe.json",
+   "source_key": "2 x ['s_420.4_100_5'].fixed_end_N[1] / N_st_N (half model: dowel load / N_st) x docs/trigger_mfg/block_geom.py dowel_check() pin_bending_MPa per N on the dowel",
+   "tag": "assumed (hand formula) on the simulated dowel load (contact FE) and simulated N_st",
+   "valid_for": "trigger pull (latch_contact N_st); block seated in its pocket, roller turning (friction 0.05 assumed), pocket without friction: 8 % of N_st reaches the dowel at the latch, the worst pose, none from half pull on. A seized roller (0.30) puts 33 % there (TRIG-CHEEK-REJUDGE).",
+   "active": true,
+   "note": "TWIN-LABELS: 109 MPa, u 0.073 at 600 N string (N_st 420.4 N, 34 N on the dowel); the whole-N_st bound it replaces reads u 0.89 there. The FE itself peaks at 144 MPa von Mises in the dowel, contact spot included (simulated, one density).",
+   "derive": {
+    "kind": "dowel_check_seated",
+    "field": "pin_bending_MPa",
+    "case": "s_420.4_100_5"
+   },
+   "k_rel_uncertainty": 0.00033
   },
   {
    "id": "release_dowel_bending",
@@ -1869,8 +1993,8 @@
    "source_key": "dowel_check()['loads'][N]['pin_bending_MPa'] (no JSON: the function is TRIG-MFG's source)",
    "tag": "assumed (hand bound) on simulated N_st",
    "valid_for": "trigger pull (latch_contact N_st); a bound: the full N_st on the dowel, which carries 0 N in service (block seated on its floor)",
-   "active": true,
-   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %).",
+   "active": false,
+   "note": "TRIG-MFG section 4 / established: cheek shear-out 256.6 vs 290.4 at N_st 385.4 (12 %). Superseded (TWIN-LABELS, 12-22) by release_dowel_bending_seated: with the block seated only 8 % of N_st reaches the dowel. Kept as the consistency reference.",
    "derive": {
     "kind": "dowel_check",
     "field": "pin_bending_MPa"
@@ -1891,8 +2015,8 @@
    "mode": "cases",
    "n": 1.0,
    "cases": {
-    "shot408_98A_stiff_gent": 218.1,
-    "shot408_98A_stiff_secant": 292.4
+    "shot408_98A_stiff_gent": 227.2,
+    "shot408_98A_stiff_secant": 305.0
    },
    "stress_unit": "MPa",
    "allowable": 338.0,
@@ -1900,24 +2024,22 @@
    "source_allowable": 369.8,
    "source_allowable_basis": "7075-T6 at 25 000 cycles, 369.8 MPa (SEAR-7075D's 408 N limit, docs/sear_cad/flatface_fe_s19.json limits_MPa), assumed",
    "material": "7075-T6 (Sear, two halves)",
-   "source_file": "docs/sear_cad/flatface_fe_s19.json",
-   "source_key": "runs[stiff_gent_408_s20, stiff_secant_408_s20].lug_vm_MPa",
-   "tag": "simulated (CalculiX C3D10 on the CAD read-back, Winder) on simulated stop loads (law estimate)",
+   "source_file": "docs/fe/sear_stop/stop.json",
+   "source_key": "governing_vm_MPa_scaled_by_block_force[stiff_gent_408, stiff_secant_408]",
+   "tag": "simulated (CalculiX C3D10 on the CAD STEP, Winder) on simulated stop loads (law estimate)",
    "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
    "active": true,
-   "note": "SEAR-CAD sessions 19-20: the rounded lug (R1.0) as saved 12-19; loads from the 98A law at the band's stiff ends (Gent 111, secant 200 MPa), the soft end loads the lug less. 600 N secant from the converged run (s20f, h 0.15, +0.8 %, u 0.817); the others at h 0.3, their lug-zone maximum on the nose-dowel hole edge (a load-application edge, conservative). Not re-solved here.",
+   "note": "SEAR-STOP-RESOLVE: today's Sear (R0.75 layer-step rounds, SHA-256 adea466f), docs/fe/sear_stop/stop.py. Governing spot the nose-arm corner (R0.75) of the -Y cheek: 305.0 MPa at the 408 N shot, secant 200 MPa, +2.1 % from h 0.1 to 0.05 mm; the other cases are that value times the block force ratio (linear). Replaces SEAR-CAD s20 (218.1 / 292.4 and 287.0 / 375.6 MPa), whose model had its holes 2.79 deg off its outline.",
    "derive": {
     "kind": "cases_json",
     "cases": {
      "shot408_98A_stiff_gent": [
-      "runs",
-      "stiff_gent_408_s20",
-      "lug_vm_MPa"
+      "governing_vm_MPa_scaled_by_block_force",
+      "stiff_gent_408"
      ],
      "shot408_98A_stiff_secant": [
-      "runs",
-      "stiff_secant_408_s20",
-      "lug_vm_MPa"
+      "governing_vm_MPa_scaled_by_block_force",
+      "stiff_secant_408"
      ]
     }
    }
@@ -1936,31 +2058,29 @@
    "mode": "cases",
    "n": 1.0,
    "cases": {
-    "shot600_98A_stiff_gent": 287.0,
-    "shot600_98A_stiff_secant": 375.6
+    "shot600_98A_stiff_gent": 299.3,
+    "shot600_98A_stiff_secant": 401.8
    },
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6 (Sear, two halves)",
-   "source_file": "docs/sear_cad/flatface_fe_s19.json",
-   "source_key": "runs[stiff_gent_600_s20, stiff_secant_600_s20f].lug_vm_MPa",
-   "tag": "simulated (CalculiX C3D10 on the CAD read-back, Winder) on simulated stop loads (law estimate)",
+   "source_file": "docs/fe/sear_stop/stop.json",
+   "source_key": "governing_vm_MPa_scaled_by_block_force[stiff_gent_600, stiff_secant_600]",
+   "tag": "simulated (CalculiX C3D10 on the CAD STEP, Winder) on simulated stop loads (law estimate)",
    "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
    "active": true,
-   "note": "SEAR-CAD sessions 19-20: the rounded lug (R1.0) as saved 12-19; loads from the 98A law at the band's stiff ends (Gent 111, secant 200 MPa), the soft end loads the lug less. 600 N secant from the converged run (s20f, h 0.15, +0.8 %, u 0.817); the others at h 0.3, their lug-zone maximum on the nose-dowel hole edge (a load-application edge, conservative). Not re-solved here.",
+   "note": "SEAR-STOP-RESOLVE: today's Sear (R0.75 layer-step rounds, SHA-256 adea466f), docs/fe/sear_stop/stop.py. Governing spot the nose-arm corner (R0.75) of the -Y cheek: 305.0 MPa at the 408 N shot, secant 200 MPa, +2.1 % from h 0.1 to 0.05 mm; the other cases are that value times the block force ratio (linear). Replaces SEAR-CAD s20 (218.1 / 292.4 and 287.0 / 375.6 MPa), whose model had its holes 2.79 deg off its outline.",
    "derive": {
     "kind": "cases_json",
     "cases": {
      "shot600_98A_stiff_gent": [
-      "runs",
-      "stiff_gent_600_s20",
-      "lug_vm_MPa"
+      "governing_vm_MPa_scaled_by_block_force",
+      "stiff_gent_600"
      ],
      "shot600_98A_stiff_secant": [
-      "runs",
-      "stiff_secant_600_s20f",
-      "lug_vm_MPa"
+      "governing_vm_MPa_scaled_by_block_force",
+      "stiff_secant_600"
      ]
     }
    }
@@ -2427,7 +2547,7 @@
   {
    "part": "General fasteners (M3 / M4 / M5 screws, nuts, washers)",
    "cad_products": [
-    "^(Mirror)?(?!M6x16 Countersunk$)(M\\d+x[\\d.\\-]+( Countersunk)?|M\\d+ (Nut|Washer))$",
+    "^(Mirror)?(?!M6x(?:16|20) Countersunk$)(M\\d+x[\\d.\\-]+( Countersunk)?|M\\d+ (Nut|Washer))$",
     "^M6 (Nut|Washer)$",
     "^M6x16$"
    ],

@@ -47,6 +47,9 @@ AS_BUILT = "asbuilt_2026_12_01"  # CORE-09: the as-built preset that reads CAD-0
 
 # Rows that are red on every as-built preset on purpose (CORE-09 acceptance): string-holding materials until TRIG-09/10 and
 # CAD-05, and the Load primary string against the twin's zero until STR-11 has run the CAD string.
+# The sear entry stays (TWIN-LABELS, 12-22): the live builds say 7075-T6, but these rows compare the as-built presets of
+# 11-30 / 12-01 (kept as merged, twin "4140 steel") with CAD-02's snapshot of 12-01, where the sear was still 6061-T6. A
+# 7075-T6 label in the preset would be red too.
 KNOWN_RED = {"latch.nut_material_name", "latch.sear_material_name", "derived:string_primary_half", "derived:string_primary_parts",
              "derived:string_primary_kink_centre", "derived:string_primary_z", "derived:string_primary_cam_point"}
 

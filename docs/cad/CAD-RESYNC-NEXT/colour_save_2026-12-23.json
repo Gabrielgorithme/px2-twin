@@ -1,0 +1,1516 @@
+{
+ "what": "Gabriel's save of 2026-12-23 00:37 against the accepted read 2026-12-22_resyncnext (colour_save_check.py)",
+ "cad_files": {
+  "n": 179,
+  "same_list": true,
+  "changed": {
+   "Assemblies/A. Cam.SLDASM": {
+    "read": "b1dfcff5902171d4f7578cc6a218f851d413904224320d0bdf4f8ee2ac6a13a2",
+    "now": "b719e5290bb48ab508db008daf83fdf0dd6ca480a299eac8b0aaf3d6dc23cbb6"
+   },
+   "Assemblies/A. Handles.SLDASM": {
+    "read": "7ca3d73ba85f0598950e9104843bedac3a51eb8cc50c2b7070e3d27c1174f445",
+    "now": "9f8b0e846064c67128bcb806a8e34e7d50b0a889a5a00f458c560fa2129c5eb1"
+   },
+   "Assemblies/A. Slider.SLDASM": {
+    "read": "bdefac7451b4e8c338b71002e04564fcd29e26aa530c6d7a239a14bb0290176a",
+    "now": "35069f93326d304bc549e5419a9b2d825014db58ee111828359d47c8843951a2"
+   },
+   "Assemblies/MirrorA. Cam.SLDASM": {
+    "read": "5878db6c86b27649f21b9c57333ea485fed5006d3fef67538be6002557137edc",
+    "now": "9b66544a75c3cd082d840aa66fd46a3a656054b95f8facea88ef7584e5c8d6c3"
+   },
+   "Assemblies/PX2.SLDASM": {
+    "read": "19747efdf4e53dab0dfc05714939db88ef54e6cefc44c56f583a548cd9ad6423",
+    "now": "236b357ac48ee01d2015521676b78299806b3ca08bd54d2c43bac7f5994b085a"
+   }
+  }
+ },
+ "accepted_read_vs_new_load": {
+  "instances": 240,
+  "same_instances": true,
+  "over_0p001_mm": {
+   "A. Slider-1/SearNeedle-1": 1.73133,
+   "A. Slider-1/SearNeedle-2": 2.12613,
+   "A. Slider-1/SearNeedle-3": 1.52608,
+   "A. Slider-1/SearNeedle-4": 2.12155,
+   "A. Slider-1/SearNeedle-5": 1.76145,
+   "A. Slider-1/SearNeedle-6": 2.05251,
+   "A. Slider-1/SearNeedle-7": 1.9433,
+   "A. Slider-1/SearNeedle-8": 1.92111,
+   "A. Slider-1/SearNeedle-9": 2.0661,
+   "A. Slider-1/BackerFlatHSS2x4-1": 217.57068,
+   "A. Slider-1/StopBlock98A-1": 217.57068
+  }
+ },
+ "pairs": {
+  "old_preload -> new_preload": {
+   "config": [
+    "Preload",
+    "Preload"
+   ],
+   "components": [
+    263,
+    263
+   ],
+   "names_equal": true,
+   "moved": {
+    "A. Arm-1": [
+     0.0,
+     1.47e-06,
+     "active"
+    ],
+    "A. Arm-1/ArmSpacer-1": [
+     0.00016,
+     1.47e-06,
+     "active"
+    ],
+    "A. Arm-1/PlateArm-1": [
+     0.00016,
+     1.47e-06,
+     "active"
+    ],
+    "A. Arm-1/PlateArm_ M-1": [
+     0.00016,
+     1.47e-06,
+     "active"
+    ],
+    "A. Arm-1/PlateMidarmV2-2": [
+     5e-05,
+     1.11e-06,
+     "active"
+    ],
+    "A. Arm-1/PlateMidarmV2_M-1": [
+     4e-05,
+     1.11e-06,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-1": [
+     1e-05,
+     0.00326612,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-2": [
+     1e-05,
+     0.00326612,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-3": [
+     0.0,
+     0.00326612,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-4": [
+     0.0,
+     0.00326612,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-1": [
+     1e-05,
+     0.00325063,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-2": [
+     1e-05,
+     0.00325063,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-3": [
+     0.0,
+     0.00325063,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-4": [
+     0.0,
+     0.00325063,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-1": [
+     1e-05,
+     0.00314737,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-2": [
+     1e-05,
+     0.00314737,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-3": [
+     0.0,
+     0.00314737,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-4": [
+     0.0,
+     0.00314737,
+     "active"
+    ],
+    "A. Cam-1/M4x14-1": [
+     1e-05,
+     0.00322287,
+     "active"
+    ],
+    "A. Cam-1/M4x14-2": [
+     1e-05,
+     0.00322287,
+     "active"
+    ],
+    "A. Cam-1/M4x14-3": [
+     0.0,
+     0.00322287,
+     "active"
+    ],
+    "A. Cam-1/M4x14-4": [
+     0.0,
+     0.00322287,
+     "active"
+    ],
+    "A. Handles-1/M4x30-1": [
+     1e-05,
+     0.00518163,
+     "active"
+    ],
+    "A. Handles-1/M4x30-3": [
+     1e-05,
+     0.00518163,
+     "active"
+    ],
+    "A. Handles-1/M4x30-4": [
+     1e-05,
+     0.00518163,
+     "active"
+    ],
+    "A. Handles-1/M4x30-5": [
+     1e-05,
+     0.00518163,
+     "active"
+    ],
+    "A. Handles-1/M6x16-1": [
+     1e-05,
+     1.33e-06,
+     "active"
+    ],
+    "A. Handles-1/M6x16-2": [
+     1e-05,
+     1.33e-06,
+     "active"
+    ],
+    "A. Handles-1/M6x16-3": [
+     1e-05,
+     1.33e-06,
+     "active"
+    ],
+    "A. Slider-1/BackerFlatHSS2x4-1": [
+     132.4405,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-1": [
+     1.99426,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-2": [
+     1.96709,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-3": [
+     1.84526,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-4": [
+     2.06887,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-5": [
+     1.64019,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-6": [
+     2.10779,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-7": [
+     1.58914,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-8": [
+     2.08267,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-9": [
+     1.80555,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearSpring-1": [
+     2.5,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearSpringSpacerA-1": [
+     2.5,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearSpringSpacerB-1": [
+     2.5,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/StopBlock98A-1": [
+     132.4405,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/StopDowel3x24-4": [
+     2.5,
+     0.0,
+     "active"
+    ]
+   },
+   "state": {},
+   "colour": null,
+   "feature_diff": {},
+   "max_mm": 132.44049982867395,
+   "max_rot": 0.005181634995222395,
+   "n_placed": 263,
+   "assemblies": {
+    "A. Arm.SLDASM": [
+     63,
+     63,
+     1,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Cam.SLDASM": [
+     93,
+     93,
+     6,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Handles.SLDASM": [
+     141,
+     141,
+     6,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Riser.SLDASM": [
+     182,
+     182,
+     8,
+     0,
+     [
+      "Preload",
+      "Preload"
+     ]
+    ],
+    "A. Slider.SLDASM": [
+     289,
+     289,
+     26,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Strings.SLDASM": [
+     29,
+     29,
+     0,
+     0,
+     [
+      "Preload",
+      "Preload"
+     ]
+    ],
+    "MirrorA. Cam.SLDASM": [
+     80,
+     80,
+     2,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "PX2.SLDASM": [
+     64,
+     64,
+     5,
+     0,
+     [
+      "Preload",
+      "Preload"
+     ]
+    ]
+   },
+   "same": false,
+   "colour_compared": false
+  },
+  "old_preload_rebuilt -> new_preload": {
+   "config": [
+    "Preload",
+    "Preload"
+   ],
+   "components": [
+    263,
+    263
+   ],
+   "names_equal": true,
+   "moved": {
+    "A. Arm-1": [
+     0.0,
+     1.38e-06,
+     "active"
+    ],
+    "A. Arm-1/ArmSpacer-1": [
+     0.00014,
+     1.38e-06,
+     "active"
+    ],
+    "A. Arm-1/PlateArm-1": [
+     0.00015,
+     1.38e-06,
+     "active"
+    ],
+    "A. Arm-1/PlateArm_ M-1": [
+     0.00015,
+     1.38e-06,
+     "active"
+    ],
+    "A. Arm-1/PlateMidarmV2-2": [
+     4e-05,
+     1.04e-06,
+     "active"
+    ],
+    "A. Arm-1/PlateMidarmV2_M-1": [
+     3e-05,
+     1.04e-06,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-1": [
+     1e-05,
+     0.00320876,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-2": [
+     1e-05,
+     0.00320876,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-3": [
+     0.0,
+     0.00320876,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-4": [
+     0.0,
+     0.00320876,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-1": [
+     1e-05,
+     0.00319353,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-2": [
+     1e-05,
+     0.00319353,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-3": [
+     0.0,
+     0.00319353,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-4": [
+     0.0,
+     0.00319353,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-1": [
+     1e-05,
+     0.00309207,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-2": [
+     1e-05,
+     0.00309207,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-3": [
+     0.0,
+     0.00309207,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-4": [
+     0.0,
+     0.00309207,
+     "active"
+    ],
+    "A. Cam-1/M4x14-1": [
+     1e-05,
+     0.00316628,
+     "active"
+    ],
+    "A. Cam-1/M4x14-2": [
+     1e-05,
+     0.00316628,
+     "active"
+    ],
+    "A. Cam-1/M4x14-3": [
+     0.0,
+     0.00316628,
+     "active"
+    ],
+    "A. Cam-1/M4x14-4": [
+     0.0,
+     0.00316628,
+     "active"
+    ],
+    "A. Handles-1/M4x30-1": [
+     1e-05,
+     0.00518163,
+     "active"
+    ],
+    "A. Handles-1/M4x30-3": [
+     1e-05,
+     0.00518163,
+     "active"
+    ],
+    "A. Handles-1/M4x30-4": [
+     1e-05,
+     0.00518163,
+     "active"
+    ],
+    "A. Handles-1/M4x30-5": [
+     1e-05,
+     0.00518163,
+     "active"
+    ],
+    "A. Handles-1/M6x16-1": [
+     1e-05,
+     1.33e-06,
+     "active"
+    ],
+    "A. Handles-1/M6x16-2": [
+     1e-05,
+     1.33e-06,
+     "active"
+    ],
+    "A. Handles-1/M6x16-3": [
+     1e-05,
+     1.33e-06,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-1": [
+     1.99319,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-2": [
+     1.96661,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-3": [
+     1.84412,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-4": [
+     2.06821,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-5": [
+     1.63901,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-6": [
+     2.10696,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-7": [
+     1.58905,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-8": [
+     2.0817,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-9": [
+     1.80525,
+     0.0,
+     "active"
+    ]
+   },
+   "state": {},
+   "colour": null,
+   "feature_diff": {},
+   "max_mm": 2.1069648725577372,
+   "max_rot": 0.005181634995222395,
+   "n_placed": 263,
+   "assemblies": {
+    "A. Arm.SLDASM": [
+     63,
+     63,
+     1,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Cam.SLDASM": [
+     93,
+     93,
+     6,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Handles.SLDASM": [
+     141,
+     141,
+     6,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Riser.SLDASM": [
+     182,
+     182,
+     8,
+     0,
+     [
+      "Preload",
+      "Preload"
+     ]
+    ],
+    "A. Slider.SLDASM": [
+     289,
+     289,
+     26,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Strings.SLDASM": [
+     29,
+     29,
+     0,
+     0,
+     [
+      "Preload",
+      "Preload"
+     ]
+    ],
+    "MirrorA. Cam.SLDASM": [
+     80,
+     80,
+     2,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "PX2.SLDASM": [
+     64,
+     64,
+     5,
+     0,
+     [
+      "Preload",
+      "Preload"
+     ]
+    ]
+   },
+   "same": false,
+   "colour_compared": false
+  },
+  "old_load -> new_load": {
+   "config": [
+    "Load",
+    "Load"
+   ],
+   "components": [
+    263,
+    263
+   ],
+   "names_equal": true,
+   "moved": {
+    "A. Cam-1/M3x8 Countersunk-1": [
+     0.0,
+     4.64e-06,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-2": [
+     0.0,
+     4.64e-06,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-3": [
+     0.0,
+     4.64e-06,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-4": [
+     0.0,
+     4.64e-06,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-1": [
+     0.0,
+     5.09e-06,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-2": [
+     0.0,
+     5.09e-06,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-3": [
+     0.0,
+     5.09e-06,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-4": [
+     0.0,
+     5.09e-06,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-1": [
+     0.0,
+     5.51e-06,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-2": [
+     0.0,
+     5.51e-06,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-3": [
+     0.0,
+     5.51e-06,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-4": [
+     0.0,
+     5.51e-06,
+     "active"
+    ],
+    "A. Cam-1/M4x14-1": [
+     0.0,
+     4.27e-06,
+     "active"
+    ],
+    "A. Cam-1/M4x14-2": [
+     0.0,
+     4.27e-06,
+     "active"
+    ],
+    "A. Cam-1/M4x14-3": [
+     0.0,
+     4.27e-06,
+     "active"
+    ],
+    "A. Cam-1/M4x14-4": [
+     0.0,
+     4.27e-06,
+     "active"
+    ],
+    "A. Handles-1/M4x30-1": [
+     1e-05,
+     0.00033396,
+     "active"
+    ],
+    "A. Handles-1/M4x30-3": [
+     1e-05,
+     0.00033396,
+     "active"
+    ],
+    "A. Handles-1/M4x30-4": [
+     1e-05,
+     0.00033396,
+     "active"
+    ],
+    "A. Handles-1/M4x30-5": [
+     1e-05,
+     0.00033396,
+     "active"
+    ],
+    "A. Slider-1/BackerFlatHSS2x4-1": [
+     217.57068,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-1": [
+     1.73133,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-2": [
+     2.12612,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-3": [
+     1.52608,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-4": [
+     2.12155,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-5": [
+     1.76145,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-6": [
+     2.05251,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-7": [
+     1.9433,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-8": [
+     1.92111,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-9": [
+     2.0661,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/StopBlock98A-1": [
+     217.57068,
+     0.0,
+     "active"
+    ]
+   },
+   "state": {},
+   "colour": {},
+   "feature_diff": {},
+   "max_mm": 217.5706766258746,
+   "max_rot": 0.00033395942397512757,
+   "n_placed": 263,
+   "assemblies": {
+    "A. Arm.SLDASM": [
+     63,
+     63,
+     1,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Cam.SLDASM": [
+     93,
+     93,
+     6,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Handles.SLDASM": [
+     141,
+     141,
+     6,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Riser.SLDASM": [
+     182,
+     182,
+     8,
+     0,
+     [
+      "Load",
+      "Load"
+     ]
+    ],
+    "A. Slider.SLDASM": [
+     289,
+     289,
+     26,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Strings.SLDASM": [
+     29,
+     29,
+     0,
+     0,
+     [
+      "Load",
+      "Load"
+     ]
+    ],
+    "MirrorA. Cam.SLDASM": [
+     80,
+     80,
+     2,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "PX2.SLDASM": [
+     64,
+     64,
+     5,
+     0,
+     [
+      "Load",
+      "Load"
+     ]
+    ]
+   },
+   "same": false,
+   "colour_compared": true
+  },
+  "old_load_switched -> new_load": {
+   "config": [
+    "Load",
+    "Load"
+   ],
+   "components": [
+    263,
+    263
+   ],
+   "names_equal": true,
+   "moved": {
+    "A. Cam-1/M3x8 Countersunk-1": [
+     0.0,
+     0.18299398,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-2": [
+     0.0,
+     0.18299398,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-3": [
+     0.0,
+     0.18299437,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-4": [
+     0.0,
+     0.18299437,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-1": [
+     0.0,
+     0.19657037,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-2": [
+     0.0,
+     0.19657037,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-3": [
+     0.0,
+     0.19657067,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-4": [
+     0.0,
+     0.19657067,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-1": [
+     0.0,
+     0.20834015,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-2": [
+     0.0,
+     0.20834015,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-3": [
+     0.0,
+     0.20834033,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-4": [
+     0.0,
+     0.20834033,
+     "active"
+    ],
+    "A. Cam-1/M4x14-1": [
+     0.0,
+     0.17124808,
+     "active"
+    ],
+    "A. Cam-1/M4x14-2": [
+     0.0,
+     0.17124808,
+     "active"
+    ],
+    "A. Cam-1/M4x14-3": [
+     0.0,
+     0.17124853,
+     "active"
+    ],
+    "A. Cam-1/M4x14-4": [
+     0.0,
+     0.17124853,
+     "active"
+    ],
+    "A. Handles-1/M4x30-1": [
+     1e-05,
+     0.00124994,
+     "active"
+    ],
+    "A. Handles-1/M4x30-3": [
+     1e-05,
+     0.00124994,
+     "active"
+    ],
+    "A. Handles-1/M4x30-4": [
+     1e-05,
+     0.00124994,
+     "active"
+    ],
+    "A. Handles-1/M4x30-5": [
+     1e-05,
+     0.00124994,
+     "active"
+    ],
+    "A. Handles-1/M6x16-1": [
+     0.0,
+     6.3e-06,
+     "active"
+    ],
+    "A. Handles-1/M6x16-2": [
+     0.0,
+     6.3e-06,
+     "active"
+    ],
+    "A. Handles-1/M6x16-3": [
+     0.0,
+     6.3e-06,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-1": [
+     2.94032,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-2": [
+     2.33726,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-3": [
+     2.99704,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-4": [
+     2.25447,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-5": [
+     2.96269,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-6": [
+     2.56331,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-7": [
+     2.83832,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-8": [
+     2.79427,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-9": [
+     2.62771,
+     0.0,
+     "active"
+    ]
+   },
+   "state": {},
+   "colour": {},
+   "feature_diff": {
+    "A. Riser.SLDASM": [
+     [
+      "features",
+      [
+       "[1, 'Coincident15', 'MateCoincident', False]",
+       "[1, 'Coincident27', 'MateCoincident', True]",
+       "[1, 'Concentric32', 'MateConcentric', True]",
+       "[1, 'Concentric33', 'MateConcentric', True]",
+       "[1, 'Coincident40', 'MateCoincident', True]",
+       "[1, 'LimbInnerEdge_Load', 'MateTangent', True]",
+       "[1, 'LimbInnerEdge_Preload', 'MateTangent', False]",
+       "[1, 'LimbMidPlane_Load', 'MateDistanceDim', True]",
+       "[1, 'LimbMidPlane_Preload', 'MateDistanceDim', False]"
+      ],
+      [
+       "[1, 'Coincident15', 'MateCoincident', True]",
+       "[1, 'Coincident27', 'MateCoincident', False]",
+       "[1, 'Concentric32', 'MateConcentric', False]",
+       "[1, 'Concentric33', 'MateConcentric', False]",
+       "[1, 'Coincident40', 'MateCoincident', False]",
+       "[1, 'LimbInnerEdge_Load', 'MateTangent', False]",
+       "[1, 'LimbInnerEdge_Preload', 'MateTangent', True]",
+       "[1, 'LimbMidPlane_Load', 'MateDistanceDim', False]",
+       "[1, 'LimbMidPlane_Preload', 'MateDistanceDim', True]"
+      ],
+      ""
+     ]
+    ]
+   },
+   "max_mm": 2.997038922273015,
+   "max_rot": 0.2083403270964093,
+   "n_placed": 263,
+   "assemblies": {
+    "A. Arm.SLDASM": [
+     63,
+     63,
+     1,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Cam.SLDASM": [
+     93,
+     93,
+     6,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Handles.SLDASM": [
+     141,
+     141,
+     6,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Riser.SLDASM": [
+     182,
+     182,
+     8,
+     0,
+     [
+      "Preload",
+      "Load"
+     ]
+    ],
+    "A. Slider.SLDASM": [
+     289,
+     289,
+     26,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Strings.SLDASM": [
+     29,
+     29,
+     0,
+     0,
+     [
+      "Load",
+      "Load"
+     ]
+    ],
+    "MirrorA. Cam.SLDASM": [
+     80,
+     80,
+     2,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "PX2.SLDASM": [
+     64,
+     64,
+     5,
+     0,
+     [
+      "Load",
+      "Load"
+     ]
+    ]
+   },
+   "same": false,
+   "colour_compared": true
+  },
+  "old_load -> old_load_switched": {
+   "config": [
+    "Load",
+    "Load"
+   ],
+   "components": [
+    263,
+    263
+   ],
+   "names_equal": true,
+   "moved": {
+    "A. Cam-1/M3x8 Countersunk-1": [
+     0.0,
+     0.18299862,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-2": [
+     0.0,
+     0.18299862,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-3": [
+     0.0,
+     0.18299901,
+     "active"
+    ],
+    "A. Cam-1/M3x8 Countersunk-4": [
+     0.0,
+     0.18299901,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-1": [
+     0.0,
+     0.19657546,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-2": [
+     0.0,
+     0.19657546,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-3": [
+     0.0,
+     0.19657576,
+     "active"
+    ],
+    "A. Cam-1/M4 Nut-4": [
+     0.0,
+     0.19657576,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-1": [
+     0.0,
+     0.20834566,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-2": [
+     0.0,
+     0.20834566,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-3": [
+     0.0,
+     0.20834584,
+     "active"
+    ],
+    "A. Cam-1/M4 Washer-4": [
+     0.0,
+     0.20834584,
+     "active"
+    ],
+    "A. Cam-1/M4x14-1": [
+     0.0,
+     0.17125236,
+     "active"
+    ],
+    "A. Cam-1/M4x14-2": [
+     0.0,
+     0.17125236,
+     "active"
+    ],
+    "A. Cam-1/M4x14-3": [
+     0.0,
+     0.1712528,
+     "active"
+    ],
+    "A. Cam-1/M4x14-4": [
+     0.0,
+     0.1712528,
+     "active"
+    ],
+    "A. Handles-1/M4x30-1": [
+     1e-05,
+     0.00091598,
+     "active"
+    ],
+    "A. Handles-1/M4x30-3": [
+     1e-05,
+     0.00091598,
+     "active"
+    ],
+    "A. Handles-1/M4x30-4": [
+     1e-05,
+     0.00091598,
+     "active"
+    ],
+    "A. Handles-1/M4x30-5": [
+     1e-05,
+     0.00091598,
+     "active"
+    ],
+    "A. Handles-1/M6x16-1": [
+     0.0,
+     6.3e-06,
+     "active"
+    ],
+    "A. Handles-1/M6x16-2": [
+     0.0,
+     6.3e-06,
+     "active"
+    ],
+    "A. Handles-1/M6x16-3": [
+     0.0,
+     6.3e-06,
+     "active"
+    ],
+    "A. Slider-1/BackerFlatHSS2x4-1": [
+     217.57068,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-1": [
+     1.82819,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-2": [
+     2.1776,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-3": [
+     1.59048,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-4": [
+     2.18776,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-5": [
+     1.76136,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-6": [
+     2.13144,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-7": [
+     1.96111,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-8": [
+     2.01036,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/SearNeedle-9": [
+     2.10128,
+     0.0,
+     "active"
+    ],
+    "A. Slider-1/StopBlock98A-1": [
+     217.57068,
+     0.0,
+     "active"
+    ]
+   },
+   "state": {},
+   "colour": {},
+   "feature_diff": {
+    "A. Riser.SLDASM": [
+     [
+      "features",
+      [
+       "[1, 'Coincident15', 'MateCoincident', True]",
+       "[1, 'Coincident27', 'MateCoincident', False]",
+       "[1, 'Concentric32', 'MateConcentric', False]",
+       "[1, 'Concentric33', 'MateConcentric', False]",
+       "[1, 'Coincident40', 'MateCoincident', False]",
+       "[1, 'LimbInnerEdge_Load', 'MateTangent', False]",
+       "[1, 'LimbInnerEdge_Preload', 'MateTangent', True]",
+       "[1, 'LimbMidPlane_Load', 'MateDistanceDim', False]",
+       "[1, 'LimbMidPlane_Preload', 'MateDistanceDim', True]"
+      ],
+      [
+       "[1, 'Coincident15', 'MateCoincident', False]",
+       "[1, 'Coincident27', 'MateCoincident', True]",
+       "[1, 'Concentric32', 'MateConcentric', True]",
+       "[1, 'Concentric33', 'MateConcentric', True]",
+       "[1, 'Coincident40', 'MateCoincident', True]",
+       "[1, 'LimbInnerEdge_Load', 'MateTangent', True]",
+       "[1, 'LimbInnerEdge_Preload', 'MateTangent', False]",
+       "[1, 'LimbMidPlane_Load', 'MateDistanceDim', True]",
+       "[1, 'LimbMidPlane_Preload', 'MateDistanceDim', False]"
+      ],
+      ""
+     ]
+    ]
+   },
+   "max_mm": 217.57067662587482,
+   "max_rot": 0.20834583660625713,
+   "n_placed": 263,
+   "assemblies": {
+    "A. Arm.SLDASM": [
+     63,
+     63,
+     1,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Cam.SLDASM": [
+     93,
+     93,
+     6,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Handles.SLDASM": [
+     141,
+     141,
+     6,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Riser.SLDASM": [
+     182,
+     182,
+     8,
+     0,
+     [
+      "Load",
+      "Preload"
+     ]
+    ],
+    "A. Slider.SLDASM": [
+     289,
+     289,
+     26,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "A. Strings.SLDASM": [
+     29,
+     29,
+     0,
+     0,
+     [
+      "Load",
+      "Load"
+     ]
+    ],
+    "MirrorA. Cam.SLDASM": [
+     80,
+     80,
+     2,
+     0,
+     [
+      "Default",
+      "Default"
+     ]
+    ],
+    "PX2.SLDASM": [
+     64,
+     64,
+     5,
+     0,
+     [
+      "Load",
+      "Load"
+     ]
+    ]
+   },
+   "same": false,
+   "colour_compared": true
+  }
+ }
+}

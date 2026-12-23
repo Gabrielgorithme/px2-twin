@@ -14,6 +14,7 @@
 //   mvLines / mvU  the JavaScript copy of decode() for a few vertices (outline contrast and checks only)
 import * as THREE from "three";
 import { mvLines, mvU } from "./fe_moving_math.js";
+import { ALONE, runSteps } from "./slices.js";
 
 export { mvLines, mvU }; // fe_moving_math.js (pure: a worker imports it too)
 
@@ -83,13 +84,19 @@ export const FE_MV_VERT_MAIN = `
   vec3 d = sn - sn.yzx;
   vFeU = sqrt(0.5 * dot(d, d) + 3.0 * dot(ss, ss)) * uFeInvAllow;`;
 
+// The length of a moving texture's data (Uint16) for this many texels: whole rows of FE_MV_TEXW.
+export const movingTexels = (texels) => FE_MV_TEXW * Math.max(1, Math.ceil(texels / FE_MV_TEXW)) * 4;
+
 // The files are the textures: RGBA half floats in vertex (or row) order (reference, unchanged).
 export function movingTextures(THREE_, meta, coarseBuf, fineBuf, nVertices = meta.n_vertices, nRows = meta.n_rows) {
   const make = (buf, texels) => {
     const W = FE_MV_TEXW, H = Math.max(1, Math.ceil(texels / W)), need = W * H * 4;
-    const src = new Uint16Array(buf, 0, Math.min(texels * 4, Math.floor(buf.byteLength / 2)));
-    let data = src;
-    if (src.length !== need) { data = new Uint16Array(need); data.set(src); }
+    let data = buf; // a Uint16Array: the whole texture already (movingTexels)
+    if (!(buf instanceof Uint16Array)) {
+      const src = new Uint16Array(buf, 0, Math.min(texels * 4, Math.floor(buf.byteLength / 2)));
+      data = src;
+      if (src.length !== need) { data = new Uint16Array(need); data.set(src); }
+    }
     const t = new THREE_.DataTexture(data, W, H, THREE_.RGBAFormat, THREE_.HalfFloatType);
     t.minFilter = t.magFilter = THREE_.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
     return { tex: t, W, bytes: need * 2 };
@@ -124,13 +131,49 @@ export function bindMoving(U, mv) {
 export const MV_OUTLINE_N = 256;
 
 // The three files (as downloaded: full, or the lite prefix) -> one record shared by a plate and its mirror.
-export function buildMoving({ meta, coarse, fine, row, invAllow, bytes }) {
+// coarse, fine: the file's ArrayBuffer, or the texture's whole data as a Uint16Array (movingTexels long, rest zero).
+export const buildMoving = (files) => runSteps(buildMovingSteps(files));
+export function* buildMovingSteps({ meta, coarse, fine, row, invAllow, bytes }) {
   const n = meta.n_vertices, tex = movingTextures(THREE, meta, coarse, fine, n, meta.n_rows);
+  const c = tex.coarse.tex.image.data, f = tex.fine.tex.image.data;
   const step = Math.max(1, n / MV_OUTLINE_N), verts = [];
   for (let i = 0; i < Math.min(MV_OUTLINE_N, n); i++) verts.push(Math.min(n - 1, Math.floor(i * step)));
-  return {
-    meta, tex, invAllow, bytes, uploaded: false,
-    attrRow: new THREE.BufferAttribute(row, 1),
-    lines: mvLines(meta, coarse, fine, row, verts),
-  };
+  const lines = [];
+  for (let a = 0; a < verts.length; a += 16) {
+    for (const L of mvLines(meta, c.buffer, f.buffer, row, verts.slice(a, a + 16))) lines.push(L);
+    yield;
+  }
+  return { meta, tex, invAllow, bytes, uploaded: false, attrRow: new THREE.BufferAttribute(row, 1), lines };
+}
+
+// PLAY-FIRST-PULL-SMOOTH: a texture to the graphics card, MV_UP_ROWS rows (4 MB) per frame: the same bytes as
+// renderer.initTexture, which sends 45 to 78 MB in one go (30 to 46 ms of the page's work; a band under 2, measured
+// 12-22, read back bit for bit). The texture is made empty first. Straight to WebGL: renderer.copyTextureToTexture reads
+// the card's state back, 40 to 300 ms of waiting per call (measured).
+export const MV_UP_ROWS = 256;
+export function* uploadTextureSteps(renderer, tex) {
+  const gl = renderer.getContext(), { width: W, height: H, data } = tex.image;
+  yield ALONE;
+  tex.source.dataReady = false;
+  try { renderer.initTexture(tex); } finally { tex.source.dataReady = true; }
+  let y = 0;
+  try {
+    for (; y < H; y += MV_UP_ROWS) {
+      yield ALONE;
+      renderer.state.activeTexture(gl.TEXTURE0);
+      renderer.state.bindTexture(gl.TEXTURE_2D, renderer.properties.get(tex).__webglTexture);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, tex.unpackAlignment);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, W, Math.min(H - y, MV_UP_ROWS), gl.RGBA, gl.HALF_FLOAT, data, 4 * W * y);
+      renderer.state.unbindTexture();
+    }
+  } finally {
+    if (y < H) tex.needsUpdate = true; // broken off: three sends it whole at its first use
+  }
+}
+export function* uploadMovingSteps(renderer, mv) {
+  yield* uploadTextureSteps(renderer, mv.tex.coarse.tex);
+  yield* uploadTextureSteps(renderer, mv.tex.fine.tex);
+  mv.uploaded = true;
 }

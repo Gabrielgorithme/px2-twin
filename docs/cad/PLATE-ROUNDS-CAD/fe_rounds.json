@@ -1,0 +1,206 @@
+{
+ "task": "PLATE-ROUNDS-CAD",
+ "label": "simulated",
+ "limits_MPa": {
+  "fatigue": 338.0,
+  "yield_": 460.0,
+  "target": 287.3
+ },
+ "rows": {
+  "4.8:0.35": {
+   "recess_d": 4.8,
+   "floor_round": 0.35,
+   "flat_d": 4.1,
+   "fe_key": "1466046dc687eb4b",
+   "n_nodes": 129738,
+   "recess": {
+    "MPa": 271.7,
+    "u": 0.804,
+    "at_B": [
+     2.57,
+     -7.54,
+     12.92
+    ]
+   },
+   "recess_peak_converged_MPa": 271.7,
+   "recess_change_pct": 0.59,
+   "converged": true,
+   "lane": {
+    "MPa": 278.9,
+    "u": 0.825,
+    "at_B": [
+     4.32,
+     -8.1,
+     9.51
+    ]
+   },
+   "elsewhere": {
+    "MPa": 240.7,
+    "u": 0.712,
+    "at_B": [
+     4.6,
+     -8.62,
+     8.77
+    ]
+   },
+   "eq_err_pct": 2e-05,
+   "mem_GB": 3.73
+  },
+  "q5.0:0.35": {
+   "recess_d": 5.0,
+   "floor_round": 0.35,
+   "flat_d": 4.3,
+   "fe_key": "89d1e091adf825a9",
+   "n_nodes": 154494,
+   "recess": {
+    "MPa": 309.1,
+    "u": 0.915,
+    "at_B": [
+     2.45,
+     -7.6,
+     12.83
+    ]
+   },
+   "recess_peak_converged_MPa": 309.1,
+   "recess_change_pct": null,
+   "converged": null,
+   "lane": {
+    "MPa": 296.1,
+    "u": 0.876,
+    "at_B": [
+     4.3,
+     -8.07,
+     9.71
+    ]
+   },
+   "elsewhere": {
+    "MPa": 252.2,
+    "u": 0.746,
+    "at_B": [
+     2.48,
+     -9.61,
+     12.03
+    ]
+   },
+   "eq_err_pct": 2e-05,
+   "mem_GB": 5.0
+  },
+  "4.8:0.3": {
+   "recess_d": 4.8,
+   "floor_round": 0.3,
+   "flat_d": 4.2,
+   "fe_key": "5dd0cd107bc2db23",
+   "n_nodes": 128397,
+   "recess": {
+    "MPa": 286.0,
+    "u": 0.846,
+    "at_B": [
+     2.5,
+     -7.56,
+     12.93
+    ]
+   },
+   "recess_peak_converged_MPa": 286.0,
+   "recess_change_pct": 1.17,
+   "converged": true,
+   "lane": {
+    "MPa": 279.5,
+    "u": 0.827,
+    "at_B": [
+     4.32,
+     -8.1,
+     9.51
+    ]
+   },
+   "elsewhere": {
+    "MPa": 240.6,
+    "u": 0.712,
+    "at_B": [
+     4.56,
+     -8.62,
+     8.9
+    ]
+   },
+   "eq_err_pct": 2e-05,
+   "mem_GB": 3.62
+  },
+  "saved_coarse": {
+   "recess_d": 4.8,
+   "floor_round": 0.3,
+   "flat_d": 4.2,
+   "fe_key": "a1e7a025f7f5677d",
+   "n_nodes": 126337,
+   "recess": {
+    "MPa": 285.7,
+    "u": 0.845,
+    "at_B": [
+     2.65,
+     -7.53,
+     12.85
+    ]
+   },
+   "recess_peak_converged_MPa": 285.7,
+   "recess_change_pct": null,
+   "converged": null,
+   "lane": {
+    "MPa": 285.1,
+    "u": 0.843,
+    "at_B": [
+     4.3,
+     -8.08,
+     9.63
+    ]
+   },
+   "elsewhere": {
+    "MPa": 238.7,
+    "u": 0.706,
+    "at_B": [
+     4.59,
+     -8.65,
+     8.82
+    ]
+   },
+   "eq_err_pct": 2e-05,
+   "mem_GB": 3.48
+  },
+  "saved": {
+   "recess_d": 4.8,
+   "floor_round": 0.3,
+   "flat_d": 4.2,
+   "fe_key": "4187590c626daff2",
+   "n_nodes": 161804,
+   "recess": {
+    "MPa": 282.5,
+    "u": 0.836,
+    "at_B": [
+     2.54,
+     -7.52,
+     12.94
+    ]
+   },
+   "recess_peak_converged_MPa": 282.5,
+   "recess_change_pct": 0.44,
+   "converged": true,
+   "lane": {
+    "MPa": 285.8,
+    "u": 0.846,
+    "at_B": [
+     4.29,
+     -8.09,
+     9.61
+    ]
+   },
+   "elsewhere": {
+    "MPa": 240.3,
+    "u": 0.711,
+    "at_B": [
+     4.58,
+     -8.6,
+     8.84
+    ]
+   },
+   "eq_err_pct": 2e-05,
+   "mem_GB": 4.89
+  }
+ }
+}

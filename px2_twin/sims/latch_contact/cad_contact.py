@@ -12,14 +12,16 @@ This module cuts, from the CAD mesh export (data/meshes/<set>/px2.glb, frame B, 
   exactly, relative to the trigger pivot at trigger angle 0 = the CAD body as exported (the twin draws the trigger
   mesh at reference angle 0, viewer.js TRIGGER_REF_DEG);
 - the sear outline: the projection of Sear + the exact Ø7 roller circle (fitted to the roller's vertices), turned by
-  -ref about the sear pivot, ref = the part map's fitted angle (cad_pose.angle_deg) at which the twin draws the sear
-  mesh; so the sim's outlines are the drawn meshes at every sim angle;
+  -ref about the sear pivot. ref comes from the CAD nose dowel (sear_ref_from_nose): the one turn that puts it on the
+  dowel of the sear's nut-side rings, so one sear angle holds for both contacts (TRIG-SELFHOLD, CAD-RESYNC-NEXT; the
+  part map's outline fit used before was 3.08 deg off). The part map is made from this outline, so the twin draws the
+  sear mesh at the same angle;
 - the exact sear-trigger contact features (roller circle on the block chain face / release arc / spine), in the
   format of trigger_v3.contact_features()["sear_trigger"].
 
 The nut and the sear's nut-side rings (sear_vs_nut) are not touched. Geometry only: labels "measured (CAD export)".
 
-    python -m px2_twin.sims.latch_contact.cad_contact --mesh px2_2026-12-21 --write data/twin/builds/p2_pick_latch_spec.json
+    python -m px2_twin.sims.latch_contact.cad_contact --mesh px2_2026-12-22 --write data/twin/builds/p2_pick_latch_spec.json
 """
 
 from __future__ import annotations
@@ -34,16 +36,23 @@ from typing import Any
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-MESH_SET = "px2_2026-12-21"
+MESH_SET = "px2_2026-12-22"
 TRIGGER_NODES = ("TriggerLeft#1", "TriggerRight#1", "TriggerReleaseBlock#1")
 BLOCK_NODE = "TriggerReleaseBlock#1"
 SEAR_NODES = ("Sear#1",)
 ROLLER_NODE = "SearRoller#1"
 TRIGGER_REF_DEG = 0.0          # viewer.js TRIGGER_REF_DEG: the trigger mesh is drawn as exported at sim angle 0
 # SolidWorks read-back (TRIG-INSERT, 12-21, read-only): SearRoller convex R3.5 (+ R0.3 edge fillets);
-# TriggerReleaseBlock convex R6.0 (face), R1.5 (release arc), 2 x R0.1 (breaks), concave R0.55 (dowel hole)
+# TriggerReleaseBlock convex R4.0 (face, leaned 1.5 deg: TRIG-SELFHOLD 12-21, was R6.0), R1.5 (release arc),
+# 2 x R0.1 (breaks), concave R0.55 (dowel hole)
 ROLLER_R_MM = 3.5
-FACE_R_MM = 6.0
+FACE_R_MM = 4.0
+NOSE_NODE = "3x10 Dowel#5"     # the sear's nose cross dowel (D3), the part that meets the nut
+NOSE_R_MM = 1.5
+POCKET_HALF_Y_MM = 3.5         # the block's pocket; the roller (|y| <= 3) turns between the sear arms, inside it
+# SEAR-CAD's stops as drawn in the CAD: the sear closes on the 0.25 pad (latch 2.8 + 2.51 deg, docs/sear_cad/
+# design_point.py A_CLOSE); the nut opens to the pin stop (docs/established/TRIG-HW.md). The sim had 2.0 and 46 (assumed)
+STOPS_DEG = {"sear_close": 5.31, "nut_open": 51.6}
 RELEASE_R_MM = 1.5
 ARC_SAG_MM = 2e-4              # sampling of the exact arcs
 SIMPLIFY_MM = 2e-3             # chord tolerance of the written outlines
@@ -170,6 +179,44 @@ def roller_exact(sc) -> dict[str, Any]:
             "y_span_B": [float(m.bounds[0][1]), float(m.bounds[1][1])]}
 
 
+def _cut_y(m, y: float):
+    """Section of a mesh at y (frame B x, z)."""
+    from shapely.geometry import MultiLineString
+    from shapely.ops import polygonize, unary_union
+
+    s = m.section(plane_origin=[0, y, 0], plane_normal=[0, 1, 0])
+    return unary_union(list(polygonize(unary_union(MultiLineString([d[:, [0, 2]] for d in s.discrete])))))
+
+
+def cheek_strip(sc):
+    """What the trigger halves show in front of the block's face only outside the pocket (|y| > 3.5). The 6 mm roller
+    never meets it, but a projection along y would put it on the face, and the sim would then drop the exact roller
+    contact without a word and read the pull about 1.3 N too high (TRIG-SELFHOLD)."""
+    from shapely.geometry import box
+    from shapely.ops import unary_union
+
+    halves = [_mesh(sc, n) for n in TRIGGER_NODES[:2]]
+    y = POCKET_HALF_Y_MM - 0.05
+    mid = [_cut_y(m, v) for m, v in zip(halves, (y, -y))]
+    out = unary_union([_silhouette(m) for m in halves]).difference(unary_union(mid).buffer(1e-4))
+    return out.intersection(box(-199.4, -1.95, -197.0, 2.2))
+
+
+def sear_ref_from_nose(sc, S: np.ndarray, parameters: dict[str, Any]) -> dict[str, Any]:
+    """Sear angle (deg) at which the exported body lies: the turn between the CAD nose dowel and the dowel of the sear's
+    nut-side rings (generator contact_features), both about the sear pivot."""
+    from px2_twin.sims.latch_contact import trigger_v3 as G
+
+    V = np.unique(np.round(_mesh(sc, NOSE_NODE).vertices[:, [0, 2]], 6), axis=0)
+    c0 = (V.min(0) + V.max(0)) / 2
+    c, res = _fit_centre(V[np.abs(np.hypot(*(V - c0).T) - NOSE_R_MM) < 0.02], NOSE_R_MM)
+    nose = c - S
+    sim = np.asarray(G.contact_features(parameters)["nut_sear"]["dowel"]["c_rel_sear_B"], float)
+    ref = math.degrees(math.atan2(nose[1], nose[0]) - math.atan2(sim[1], sim[0]))
+    return {"sear_ref_deg": round((ref + 180.0) % 360.0 - 180.0, 4), "nose_c_B": c.tolist(), "fit_residual_mm": res,
+            "nose_radius_cad_mm": float(np.hypot(*nose)), "nose_radius_sim_mm": float(np.hypot(*sim))}
+
+
 def _rot(P, origin, deg):
     a = math.radians(deg)
     R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
@@ -194,14 +241,17 @@ def extract(mesh_set: str = MESH_SET, pivots_B: dict[str, Any] | None = None) ->
 
     sc = _scene(mesh_set)
     glb = REPO / "data" / "meshes" / mesh_set / "px2.glb"
-    pm = json.loads((REPO / "px2_twin" / "web" / "3d" / "twin" / f"partmap_{mesh_set}.json").read_text(encoding="utf-8"))
-    sear_ref = float(pm["parts"]["sear"]["cad_pose"]["angle_deg"])
-    piv = pivots_B or json.loads((REPO / "data/twin/builds/p2_pick_latch_spec.json").read_text(encoding="utf-8"))["pivots_B"]
+    spec = json.loads((REPO / "data/twin/builds/p2_pick_latch_spec.json").read_text(encoding="utf-8"))
+    piv = pivots_B or spec["pivots_B"]
     T = np.asarray(piv["trigger"], float)
     S = np.asarray(piv["sear"], float)
+    nose = sear_ref_from_nose(sc, S, spec["parameters"])
+    sear_ref = nose["sear_ref_deg"]
     blk = block_exact(sc)
     rol = roller_exact(sc)
     trig = unary_union([_silhouette(_mesh(sc, n)) for n in TRIGGER_NODES] + [blk["polygon"]])
+    trig = trig.difference(cheek_strip(sc).difference(blk["polygon"]).buffer(1e-3, join_style=2)).union(blk["polygon"])
+    trig = trig.buffer(2e-3, join_style=2).buffer(-2e-3, join_style=2)      # closes the hair-thin leftovers of the cut
     trig = affinity.rotate(trig, -TRIGGER_REF_DEG, origin=tuple(T))
     nr = int(math.ceil(2 * math.pi / (2 * math.acos(1 - ARC_SAG_MM / ROLLER_R_MM))))
     th = np.linspace(0.0, 2 * math.pi, nr, endpoint=False)
@@ -229,12 +279,13 @@ def extract(mesh_set: str = MESH_SET, pivots_B: dict[str, Any] | None = None) ->
         "mesh_set": mesh_set, "glb_sha256": sha,
         "trigger_ref_deg": TRIGGER_REF_DEG, "sear_ref_deg": sear_ref,
         "frames": "relative to the spec pivots_B, B axes; trigger angle 0 = CAD body as exported (twin reference 0); "
-                  "sear angle 0 = CAD body turned by -sear_ref_deg (the part map's angle the twin draws it at)",
+                  "sear angle 0 = CAD body turned by -sear_ref_deg (from the CAD nose dowel)",
+        "stops_deg": dict(STOPS_DEG),
         "pivots_B": {"trigger": T.tolist(), "sear": S.tolist()},
-        "profiles_rel_B": {"trigger": _ring(trig, T), "sear": _ring(sear, S)},
+        "profiles_rel_B": {"trigger": _ring(trig, T, 5e-4), "sear": _ring(sear, S)},
         "sear_trigger": {"dowel": {"c_rel_sear_B": (roller_c_sim - S).tolist(), "r": ROLLER_R_MM},
                          "blade": {"chain_rel_trigger_B": chain}},
-        "readback": {"roller": rol, "block": {k: v for k, v in blk.items() if k != "polygon"},
+        "readback": {"nose_dowel": nose, "roller": rol, "block": {k: v for k, v in blk.items() if k != "polygon"},
                      "trigger_pivot_pin_B": _pin_centre(sc, "TriggerPivotPin#3"),
                      "sear_pivot_pin_B": _pin_centre(sc, "TriggerPivotPin#2")},
     }

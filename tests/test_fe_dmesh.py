@@ -156,6 +156,8 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         pk_node_is_corner = int(win_idx[np.argmax(f_study["vm"][surf_nodes][win_idx])]) < n_lite
         if pk_node_is_corner:
             assert abs(win_max_lite - fe_pk) / fe_pk < 0.001
+        else:  # DMESH-LITE-PEAK: a light level that misses the peak says so (every field: test_light_level_... below)
+            assert meta["light_level"]["reads_low_pct"] == pytest.approx(100 * (1 - win_max_lite / fe_pk), abs=0.01)
 
         for fp in (jp, vm_p, u_p, dm_vm_p, dm_u_p, dm_meta_p, pos_p, lite_p, full_p):
             all_files_mtime[fp] = fp.stat().st_mtime_ns
@@ -326,3 +328,70 @@ def test_api_catalogue_range_206_lite_ratio_and_v11_fallback(tmp_path):
     d_old = discover_fe_fields(base_dir=tmp_path)
     assert len(d_old["fields"]) == 1
     assert "display_mesh" not in d_old["fields"][0]
+
+
+def _dmesh_fields() -> list[tuple[str, str]]:
+    """(part dir[/mesh set], case) of every exported field that has a light level: the main set and the older one."""
+    root = twin.FIELDS
+    out = []
+    for jp in sorted([*root.glob("[!_.]*/*.json"), *root.glob("[!_.]*/px2_*/*.json")]):
+        meta = json.loads(jp.read_text(encoding="utf-8"))
+        if meta.get("format") == "px2.fe_field" and meta.get("display_mesh"):
+            out.append((jp.parent.relative_to(root).as_posix(), jp.stem))
+    return out
+
+
+@pytest.mark.parametrize("rel,case", _dmesh_fields())
+def test_light_level_shows_the_governing_peak_or_is_marked(rel, case):
+    """DMESH-LITE-PEAK: within 0.1 % of the governing peak on the light (phone) level, or the served field carries the
+    marker with how low it reads. The gap is recomputed here from the exported arrays, not read from the JSON."""
+    from px2_twin.twin.fe_fields import discover_fe_fields
+    from px2_twin.twin.fe_moving import decode, load_moving_encoded, vm6
+
+    d = twin.FIELDS / rel
+    meta = json.loads((d / f"{case}.json").read_text(encoding="utf-8"))
+    dm = json.loads((d / meta["display_mesh"]).read_text(encoding="utf-8"))
+    n_lite, gp = dm["n_lite"], meta["governing_peak"]
+    vm = np.fromfile(d / meta["files"]["dmesh_vm"], "<f2").astype(float)
+    pos = np.fromfile(d / dm["files"]["pos"], "<f4").reshape(-1, 3).astype(float)
+    near = np.linalg.norm(pos - np.array(gp["fe_at_B"]), axis=1) <= 1.0
+    peak = gp["fe_vm_MPa"]
+    assert abs(vm[near].max() / peak - 1) < 0.001  # the full level shows it
+    low = 100 * (1 - vm[:n_lite][near[:n_lite]].max() / peak)
+    assert low > -0.1, "a light vertex reads above the governing peak beside it"
+
+    worst = 0.0  # moving loads: the part's highest value, one load at a time, every 8th station
+    sc = meta.get("scaling") or {}
+    if sc.get("mode") == "moving":
+        assert not any(nc.get("vertices") for nc in meta.get("dmesh_not_converged") or [])  # nothing masked below
+        f = {k: (d / v if (d / v).is_file() else twin.FIELDS / v) for k, v in sc["files"].items()}
+        enc = load_moving_encoded(f["coarse"], f["fine"], f["row"], sc["axis"])
+        for ld in sc["loads"]:
+            for q in range(ld["path"]["station0"], ld["path"]["station0"] + ld["path"]["n"], 8):
+                v = vm6(decode(enc, q))
+                if v.max() > 0:
+                    worst = max(worst, 100 * float(1 - v[:n_lite].max() / v.max()))
+        assert worst <= meta["light_level"]["moving_reads_low_pct_max"] + 0.01
+
+    cat = discover_fe_fields(mesh_set=meta["mesh_set"])
+    f = next(x for x in cat["fields"] if x["id"] == f"{rel.split('/')[0]}/{case}")
+    assert f["display_mesh"]["key"] == dm["key"]  # the served field is this file, not another set's
+    mark = f.get("light_accuracy")
+    if max(low, worst) > 0.1:
+        assert mark, f"light level reads {max(low, worst):.1f} % low and nothing says so"
+        if low > 0.1:
+            assert f"({low:.1f} % low)" in mark["note"]
+        if worst > 0.1:
+            assert f"up to {meta['light_level']['moving_reads_low_pct_max']:.1f} % low" in mark["note"]
+        if f.get("accuracy"):  # the field's own caveat stays in the same mark
+            assert mark["level"] == f["accuracy"]["level"] and mark["note"].endswith(f["accuracy"]["note"].strip())
+    else:
+        assert mark is None
+
+
+def test_no_light_marker_without_a_light_level():
+    """A field drawn on the twin's own vertices has one level. That the page shows the marker on the light level only
+    is checked in the browser (px2_twin/web/3d/ws_v/a/test_va_black.py::test_accuracy_tag, "light")."""
+    from px2_twin.twin.fe_fields import discover_fe_fields
+
+    assert all("light_accuracy" not in f for f in discover_fe_fields()["fields"] if not f.get("display_mesh"))

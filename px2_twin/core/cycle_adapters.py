@@ -393,7 +393,8 @@ class ShotTracks:
     stops at the nock's brace crossing, so every sample is launch and after_shot has none.
     ``ring_keys`` (TWIN-RING): when the output carries the run past BAL-03's end (``ringdown`` for the timeline bolt,
     ``dry_fire_ringdown``), its samples, all after BAL-03's audited end, appended to the same track; ``ring`` its
-    summary. Empty / None otherwise (as before).
+    summary. Empty / None otherwise (as before). DRYFIRE-RING: a dry fire's ring samples also carry
+    ``string_tangent_xy_B``, where the string leaves the cam for that nock.
     """
 
     mode: str
@@ -841,8 +842,9 @@ class CycleModel:
             st.notes.append(f"past BAL-03's audited end (t {rg['audited_end_ms']:.4f} ms): {rg['model']}; "
                             f"{rg['provenance']}")
             # Gabriel 12-05: a sample whose bow sits past the audited past-brace poses is extrapolated geometry
+            # (DRYFIRE-RING: not on solved past-brace poses)
             b_aud = float(rg.get("beta_audited_mm", -1.6))
-            if float(st.shot["beta_mm"]) < b_aud:
+            if float(st.shot["beta_mm"]) < b_aud and rg.get("past_brace_poses") != "solved":
                 st.extra["extrapolated_geometry"] = Scalar(
                     value=True, source=(f"shot_dynamics ringdown: beta {float(st.shot['beta_mm']):.2f} mm, past the "
                                         f"past-brace poses audited to beta {b_aud:g} mm (BAL-03.1): linear "
@@ -927,9 +929,9 @@ class CycleModel:
                 table[("after_shot", "after_shot")] = (
                     "progress", "-", 0.0, 1.0, [], False, [0.0, 1.0],
                     s_unsim("after_shot", "BAL-04", "dry fire: shot_dynamics stops at the nock's brace crossing; "
-                            "the stop past brace has BAL-04's peak values only (shot_dynamics dry_fire row), "
-                            "no timeline"),
-                    "Dry fire past the brace crossing. Not simulated as a timeline (BAL-04 peaks only).")
+                            "the motion after it is the ring-down run's (ask for the timeline with ringdown)"),
+                    "Dry fire past the brace crossing: not in this answer (the ring-down run carries it, ringdown: "
+                    "true).")
         if shot is not None and shot.ring_keys:
             rg, rk = shot.ring, shot.ring_keys
             t0 = (shot.after_keys or shot.launch_keys)[-1]
@@ -1758,10 +1760,15 @@ class CycleModel:
         dpv = _pv("derived")
         past = float(sh["beta_mm"]) < 0.0
         held_pv = _pv("held")
+        t_xy = sh.get("string_tangent_xy_B")  # DRYFIRE-RING: a dry fire past the brace crossing
         if past:
-            s.notes.append("bow past brace (beta < 0): shot_dynamics extrapolates the cam axle, cam and tip angles "
-                           "linearly in beta and keeps the brace limb shape, tangent points and limb stress (held); "
+            s.notes.append("bow past brace (beta < 0): " + (
+                "cam axle, cam and tip angles from the solved past-brace poses; the drawing keeps" if t_xy else
+                "shot_dynamics extrapolates the cam axle, cam and tip angles linearly in beta and keeps")
+                           + f" the brace limb shape, {'cable ' if t_xy else ''}tangent points and limb stress (held); "
                            "the limb-tip origin is placed from the axle and the tip angle")
+        if t_xy and float(sh["Tp_N"]) <= 0.0:
+            s.notes.append("the string is slack here (no tension): drawn straight, a drawing and not a result")
         S["time_s"] = Scalar(value=sh["time_s"], unit="s", source=src)
         for k, unit, name in (("Tp_N", "N", "Tp_N"), ("Ts_N", "N", "Ts_N"), ("beta_mm", "mm", "beta_mm"),
                               ("tip_deg", "deg", "limb_tip_deg"), ("cam_phi_deg", "deg", "cam_phi_deg")):
@@ -1813,18 +1820,27 @@ class CycleModel:
         zp, zs2 = cad.cam.primary_track_z_B, cad.cam.secondary_track_z_B
         post = dsg.limbs_strings.secondary_post_B
         spv_ = held_pv if past else dpv
+        u_p, u_what = tuple(sh["u_primary_xy"]) if sh.get("u_primary_xy") else None, None
+        if t_xy and ptan is not None:
+            ptan = tuple(t_xy)
+            d = (x - ptan[0], ky - ptan[1])
+            u_p = (d[0] / math.hypot(*d), d[1] / math.hypot(*d))
+            u_what = (" (value; drawn along the string: the cam loads use the static bow's string direction, their peaks "
+                      "within about 10 %)")
         if ptan is not None and stan is not None:
             note = (f"nock centre (y 0) -> nock kink (y {ky:g}, shot_dynamics' nock) -> the static family's cam "
                     "tangent point at this beta; cam wrap not drawn; the string's stretch is in Tp, not in the shape"
-                    + ("; past brace the tangent point is the brace one (held)" if past else ""))
+                    + ("; past brace the tangent point is the brace one (held)" if past else "")) if not t_xy else (
+                    f"nock centre (y 0) -> nock kink (y {ky:g}) -> where the string leaves the cam for this nock and bow "
+                    "state; drawn straight, slack included; cam wrap not drawn")
             for side, sg, pv_s, ssrc in (("left", 1.0, spv_, src), ("right", -1.0, mpv, mir)):
                 Sh[f"string_primary_{side}"] = Shape(
                     points_B=[(x, 0.0, z), (x, sg * ky, z), (ptan[0], sg * ptan[1], zp)], source=ssrc, note=note,
                     **pv_s)
                 Sh[f"cable_secondary_{side}"] = Shape(
                     points_B=[(post[0], sg * post[1], zs2), (stan[0], sg * stan[1], zs2)], source=ssrc, **pv_s)
-            tsrc2 = src + " (value and direction: the u_primary / u_secondary its loads use)"
-            self._tension_forces(s, float(sh["Tp_N"]), float(sh["Ts_N"]), tuple(ptan), tuple(sh["u_primary_xy"]),
+            tsrc2 = src + (u_what or " (value and direction: the u_primary / u_secondary its loads use)")
+            self._tension_forces(s, float(sh["Tp_N"]), float(sh["Ts_N"]), tuple(ptan), u_p,
                                  tuple(stan), tuple(sh["u_secondary_xy"]), tsrc2, pv, mir)
         else:
             s.missing.append(Missing(item="string legs, string_tension, cable_tension arrows",
@@ -2104,7 +2120,7 @@ class CycleModel:
             msg = (f"bolt leaves the string at t {r['t_exit_ms']:.4f} ms (shot_dynamics t_exit_ms, last of "
                    f"{r['separations']} separations), {r['v_bolt_mps']:.2f} m/s" if self.shot.mode == "timeline" else
                    f"dry fire: the nock crosses brace at t {r['t_exit_ms']:.4f} ms, {r['v_bolt_mps']:.2f} m/s; "
-                   "shot_dynamics stops there")
+                   + ("the ring-down run goes on from there" if self.shot.ring_keys else "shot_dynamics stops there"))
             events.append(CycleEvent(u=lau.meta.u1, phase="launch", source="shot_dynamics", msg=msg))
         events.sort(key=lambda e: e.u)
         if not include_shapes:

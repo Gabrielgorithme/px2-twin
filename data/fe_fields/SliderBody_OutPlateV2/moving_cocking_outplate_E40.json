@@ -2,8 +2,8 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "SliderBody_OutPlateV2#1",
- "mesh_set": "px2_2026-12-21",
- "glb_sha256": "ffe08d8160b6ed22619c128b1f294eecf03bc63e46379eb05d67633f0c296ebd",
+ "mesh_set": "px2_2026-12-22",
+ "glb_sha256": "29dff5330ca78ba62b8d6fe0c6b233029310a94ffdd8c38b15d881003982330d",
  "n_vertices": 2312,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "44b7148553e77e5f8b1e831dfb9eaf20cbece77dd14fcc3ceb1282b82339af05",
@@ -30,25 +30,25 @@
   "valid_u_max": 1.0,
   "station_cache": "moving_outplate_v4",
   "max_live_force_N": 379.3,
-  "eps_MPa": 0.00242552,
-  "content_key": "1e69b1645bcb",
+  "eps_MPa": 0.00404253,
+  "content_key": "15392a79f091",
   "axis": {
    "ratio": 8,
    "n_fine": 505,
    "n_coarse": 64,
    "window": 32,
-   "n_rows": 152038,
-   "n_rows_lite": 38129,
+   "n_rows": 114518,
+   "n_rows_lite": 28486,
    "max_windows": 12,
    "n_vertices": 61976,
    "n_lite": 15473
   },
   "files": {
-   "coarse": "mv_1e69b1645bcb.coarse.rgba16f",
-   "fine": "mv_1e69b1645bcb.fine.rgba16f",
-   "row": "mv_1e69b1645bcb.row.f32",
-   "fine2": "mv_1e69b1645bcb.fine2.rgba16f",
-   "coarse2": "mv_1e69b1645bcb.coarse2.rgba16f"
+   "coarse": "mv_15392a79f091.coarse.rgba16f",
+   "fine": "mv_15392a79f091.fine.rgba16f",
+   "row": "mv_15392a79f091.row.f32",
+   "fine2": "mv_15392a79f091.fine2.rgba16f",
+   "coarse2": "mv_15392a79f091.coarse2.rgba16f"
   },
   "loads": [
    {
@@ -169,12 +169,12 @@
    }
   ],
   "check": {
-   "max_dec_err_comp_MPa_per_N": 0.002076,
-   "max_dec_err_vm_MPa_per_N": 0.002023,
-   "limit_2eps_MPa_per_N": 0.004851,
+   "max_dec_err_comp_MPa_per_N": 0.003392,
+   "max_dec_err_vm_MPa_per_N": 0.003339,
+   "limit_2eps_MPa_per_N": 0.008085,
    "ref_peak_mv_MPa": 150.957,
    "ref_peak_existing_MPa": 151.544,
-   "ref_peak_diff_pct": -0.3876
+   "ref_peak_diff_pct": -0.3877
   },
   "ref_load_N": 478.2946362855977,
   "note": "Linear elastic OutPlateV2 moving-load influence lines along the front lower, rear lower and rear upper slot walls (387 stations, slider pressure profile, share 0.5, mu 0.2), the lever pivot as a bearing path in angle (49 stations, 7.5 deg) and the trigger, sear and nut pins as fixed loads (FE-MOVE3); 12-20 plate, station study 9f3bf5e19c4024a4 (FE-PLATES-1219)."
@@ -2289,5 +2289,12 @@
     61282
    ]
   }
- ]
+ ],
+ "light_level": {
+  "governing_vm_MPa": 151.54,
+  "light_vm_MPa": 151.5,
+  "reads_low_pct": 0.03,
+  "moving_reads_low_pct_max": 6.89,
+  "n_positions": 462
+ }
 }

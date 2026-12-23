@@ -34,13 +34,12 @@ V3D = Path(__file__).resolve().parent
 REPO = V3D.parents[2]
 TOY = V3D / "toy"
 sys.path.insert(0, str(V3D / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from browser_life import Headless  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
-GPU = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
-if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
-    GPU.append("--no-sandbox")
+GPU = gpu_flags("--no-proxy-server")  # PX2_WEBGL: the graphics card, SwiftShader where there is none
 BUILD = "p2_sized"
 PAGE = f"/web/3d/ws_v/a/index.html?build={BUILD}&nodense=1&shadows=0&play=1"
 READY = "document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready && PX2V.toy && PX2V.toy.on"
@@ -57,7 +56,9 @@ def test_latch_file_is_pure():
     assert not re.search(r"\bimport\(", code)
     for word in ("document", "window", "THREE", "requestAnimationFrame", "performance", "Date", "Math.random"):
         assert not re.search(rf"\b{re.escape(word)}\b", code), f"latch.js uses {word}"
-    assert "trigger.js" not in code and "released" not in re.sub(r"\"[^\"]*\"", "", code).split("TOY-TRIG")[0] or True
+    # the trigger's dynamics and the `released` state belong to toy/trigger.js (TOY-TRIG), in code or in a string
+    for word in ("trigger.js", "released"):
+        assert word not in code, f"latch.js uses {word}"
 
 
 # ---------------------------------------------------------------------------------------------- helpers
@@ -335,7 +336,9 @@ def test_play_latch(twin_server):
     assert not diff, [(k, stow["hand"]["latch"].get(k), stow["preset"]["latch"].get(k)) for k in diff]
     for part in ("poses", "scalars", "shapes", "string_holder", "forces", "contacts"):
         assert stow["hand"]["sample"][part] == stow["preset"]["sample"][part], part
-    assert stow["hand"]["strip"].replace("phys", "") .split("bolt")[0] == stow["preset"]["strip"].split("bolt")[0] or True
+    # the whole strip reads the same, but for the physics time per frame (device timing)
+    strip = {k: re.sub(r"\bphys (–|[\d.]+ ms/frame)", "phys", stow[k]["strip"]) for k in ("hand", "preset")}
+    assert "latch: cocked" in strip["hand"] and strip["hand"] == strip["preset"], strip
     # T-state: the cocked sample against the timeline's latched (stowed) sample
     tl, pl = stow["timeline"], stow["preset"]["sample"]
     tstate = {}

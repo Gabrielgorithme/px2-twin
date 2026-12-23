@@ -17,6 +17,7 @@ import { LimbRootView } from "./fe_limb_root.js"; // LIMB-ROOT-TWIN
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH, v1Frame, kinematicOnly } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
+import { answerJSON, withRetry, pageNotice } from "./retry.js";
 import { Animator } from "./animate.js";
 import { limbCrownOffset } from "./animate.js"; // MAINRED-ANIM: the limb check follows CAD-TOUCH's drawn offset
 import { ShotMode, SHOT_PHASES, REF_BOLTS_GR } from "./shot.js";
@@ -374,7 +375,7 @@ async function loadGeometry() {
   shadowDirty();
   looks.buildEdges(S.parts);
   S.feStress = new FEStressView({ onReady: onFeReady });
-  await S.feStress.loadCatalog(id, BUILD);
+  await loadFeCatalogue(id);
   S.feMesh = new FEMeshView(scene, { onReady: () => draw() }); // VIEW-MESH: fetches nothing until the overlay is on
   S.limbRoot = new LimbRootView(scene, { onReady: () => draw() }); // LIMB-ROOT-TWIN: fetches nothing until FE or mesh is on
   // TWIN-GAB5 Weak point: a limb's maximum includes its root / tip patches (null: not loaded yet, asked again later)
@@ -386,6 +387,37 @@ async function loadGeometry() {
   $("geom-badge").textContent = `CAD: ${S.manifest.source.file} (${S.manifest.source.step_header_time?.slice(0, 10) ?? "?"}) · ${S.parts.length} parts · frame ${S.manifest.frame} ${S.manifest.frame_check.status}`;
   $("geom-badge").className = `badge ${S.manifest.frame_check.status === "PASS" ? "ok" : "fail"}`;
   $("geom-badge").title = `${S.manifest.frame_check.what}: ${S.manifest.frame_check.distance_mm} mm (tol ${S.manifest.frame_check.tolerance_mm}). Mesh set ${id}.`;
+}
+
+// PLAY-EDGES: the FE catalogue, asked again in the background when its one request at load failed (the page goes on
+// loading meanwhile). When it comes late, what the page does at load with a catalogue is done then.
+async function loadFeCatalogue(id) {
+  const fe = S.feStress;
+  if (await fe.loadCatalog(id, BUILD)) return;
+  S.feWhy = "the FE stress list has not loaded yet: asking the server again";
+  const again = async () => {
+    if (!(await fe.loadCatalog(id, BUILD))) throw fe.catalogError;
+  };
+  (fe.catalogError?.final ? Promise.reject(fe.catalogError) : withRetry(again, 1)).then(() => {
+    S.feWhy = null;
+    if (S.payload?.twin_request && fe.hasFields()) fe.loadScales(S.payload.twin_request, S.payload.fe_scales);
+  }, (e) => {
+    S.feWhy = "the FE stress list did not load (the server did not answer): reload the page";
+    pageNotice("fe", "The FE stress colours did not load: the server did not answer. Reload the page.");
+    console.warn(`FE catalogue: ${e?.message || e}`);
+  }).then(() => {
+    if (!timelineWired || !S.cur) return; // still loading: the page's own first draw takes it
+    S.lastIdx = null; // the overlay list says it too
+    redrawAll();
+  });
+}
+
+// PLAY-EDGES: everything drawn again after something landed late: the timeline at its cursor, and while Play is on Play's
+// own state over it (setU's frame hook makes Play place every part again at its next frame; a hidden or paused Play now)
+function redrawAll() {
+  setU(S.u);
+  const toy = window.PX2V.toy;
+  if (toy?.on && toy.live?.payload) applyLive(toy.live.payload);
 }
 
 // TWIN-7: the part map of this mesh set (TWIN-3) drives the motion. No map: parts stay static.
@@ -795,6 +827,7 @@ function panelSig(i) {
     S.feStressOn && !!fe?.hasFields() ? 1 : 0,
     fe?.caseOverride || "auto",
     fe?.scaleMode || "live",
+    S.feStressOn ? fe?.detailLevel?.() : null, // DMESH-LITE-PEAK: the light level has its own ≈ marks
     S._answerGen || 0,
     S._feReadyGen || 0,
     feStaleSig(),
@@ -901,6 +934,7 @@ function legendSig(i) {
     S.feStressOn && !!fe?.hasFields() ? 1 : 0,
     fe?.caseOverride || "auto",
     fe?.scaleMode || "live",
+    S.feStressOn ? fe?.detailLevel?.() : null, // DMESH-LITE-PEAK: the light level has its own ≈ marks
     S._answerGen || 0,
     S._feReadyGen || 0,
     feStaleSig(),
@@ -934,7 +968,8 @@ function liveEffort(block) {
   S.effort.setLive(block);
   // TOY-2D: the 2D windows colour with this block too: they follow it at once (Play writes it at its 10 Hz read-out tick)
   const toy = window.PX2V.toy;
-  if (block && S.hooks.live.length && toy?.on && toy.live?.payload) runHooks("live", toy.live.payload);
+  // PLAY-FIRST-PULL-SMOOTH: not when this same frame still draws them (liveWindows below): they were drawn twice then
+  if (block && S.hooks.live.length && toy?.on && toy.live?.payload && !S._windowsDue) runHooks("live", toy.live.payload);
   if (!S.effortOn || !S.payload?.effort) return;
   const changed = S.effort.updateSample(S.cur?.frame ? S.cur.frameIndex : 0);
   markEffortTree(changed);
@@ -962,6 +997,11 @@ function liveFe(block, panel = false) {
   }
   perf.time("toy.fe", () => {
     S.feStress.paint(S.parts, S.look, S.selected, 0, block.payload);
+    if (S._feLanded) { // what applyAppearance does after its paint
+      S._feLanded = false;
+      if (S.limbRoot?.rigs.size) S.limbRoot.applyLook(S.look, S.feStress);
+      markEffortTree(null);
+    }
     if (S.limbRoot?.rigs.size) syncLimbRoot();
   });
 }
@@ -1081,6 +1121,12 @@ function onFeReady() {
     return;
   }
   S._feReadyGen = (S._feReadyGen || 0) + 1;
+  // PLAY-FIRST-PULL-SMOOTH: Play's running loop paints and draws the landed field in its next frame (liveFe below), not
+  // once here and once more there, and it does not place every part again for it
+  if (S.feStress.live && window.PX2V.toy?.redrawNext?.()) {
+    S._feLanded = true;
+    return;
+  }
   refreshEffort();
 }
 
@@ -1334,6 +1380,7 @@ function overlayCtx() {
     effort: !!S.payload?.effort,
     onEffort: onEffortOverlay,
     feAvailable: !!S.feStress?.hasFields(),
+    feWhy: S.feWhy || null, // PLAY-EDGES: why there are none, when the list itself did not load
     onFeStress: onFeStressOverlay,
     onFeMesh: onFeMeshOverlay,
     forceFamiliesOff: S.forceFamiliesOff,
@@ -1581,12 +1628,12 @@ function setU(u) {
 // only when Play is entered (?play=1, or the Play link in More > Modes); without it nothing below runs.
 // TOY-PERF: opts { fast: true } (Play's frame loop): the Animator's fast path (only what moved is placed again, the bow
 // redrawn only when the live sample's bow changed) and the render in this same frame (no frame of latency); without
-// opts, the full update and a queued render, as before.
+// opts, the full update (all parts placed, the bow redrawn) and a queued render.
 function applyLive(payload, opts = null) {
   const fast = !!opts?.fast;
   const frame = perf.time("toy.parts", () => {
     const f = v1Frame(payload.samples[0], 0, 1, null);
-    if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame: f, k: 0, blend: null }, f, fast ? { live: true, shapes: payload.bowSerial } : null);
+    if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame: f, k: 0, blend: null }, f, fast ? { live: true, shapes: payload.bowSerial } : opts?.reference ? null : { live: true, full: true });
     return f;
   });
   perf.time("toy.overlays", () => {
@@ -1596,8 +1643,16 @@ function applyLive(payload, opts = null) {
   shadowDirty();
   if (fast && opts.now) drawNow();
   else draw();
-  if (S.hooks.live.length) perf.time("toy.ws2d", () => runHooks("live", payload)); // TOY-2D: the 2D windows follow
+  S._windowsDue = payload;
+  if (!opts?.windowsLater) liveWindows(); // TOY-2D: the 2D windows follow
   return frame;
+}
+// PLAY-FIRST-PULL-SMOOTH: the 2D windows of the frame applyLive drew last, if not drawn yet. Play's frame calls it after
+// its read-out tick (the tick's effort colours are then in them already).
+function liveWindows() {
+  const payload = S._windowsDue;
+  S._windowsDue = null;
+  if (payload && S.hooks.live.length) perf.time("toy.ws2d", () => runHooks("live", payload));
 }
 // TOY-PERF: Play's lite switch drives the two mechanisms that exist: the FE display's detail level (fe_stress.js
 // setDetailLevel: "lite" while on, its own rule again when off) and the renderer's pixel ratio under PIXEL_RATIO_CAP
@@ -1695,11 +1750,19 @@ function enterPlay() {
   return playEntering;
 }
 async function enterPlayOnce() {
-  const wasPlaying = playback.playing; // TOY-POLISH: leaving Play puts the timeline back as it was, playing included
+  let wasPlaying = playback.playing; // TOY-POLISH: leaving Play puts the timeline back as it was, playing included
   if (wasPlaying) playback.pause();
+  const useLive = (p) => {
+    // PLAY-EDGES: started again while Play was preparing (its buttons stay until now): it would run on under Play
+    if (playback.playing) {
+      wasPlaying = true;
+      playback.pause();
+    }
+    S.anim.useLive(p);
+  };
   const { enterPlay: enter } = await loadToy();
-  const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
-    useLive: (p) => S.anim.useLive(p), endLive: () => { S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
+  const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, liveWindows, build: BUILD,
+    useLive, endLive: () => { S._windowsDue = null; S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
     liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
     liveFe, feOn: () => !!(S.feStressOn && S.feStress?.hasFields()), feView: () => S.feStress, // TOY-FE
     progress: (text) => playMessage(text), afterLeave: () => wasPlaying && playback.play() });
@@ -1707,7 +1770,7 @@ async function enterPlayOnce() {
   Object.assign(toy, {
     renderNow: drawNow, // TOY-PERF: a render now (tests, frameTime)
     // TOY-PERF (tests): the Animator's own full update of Play's live sample (the timeline's code path)
-    animFullUpdate: () => { applyLive(toy.live.payload); drawNow(); },
+    animFullUpdate: () => { applyLive(toy.live.payload, { reference: true }); drawNow(); }, // three's own methods: what the fast path is checked against
   });
   Object.assign(window.PX2V, { toy, applyLive });
   return toy;
@@ -1903,25 +1966,31 @@ async function loadWrapGeometry(p) {
   const b = p?.twin_request?.build;
   if (!S.anim || !b || S._wrapBuild === b) return;
   S._wrapBuild = b;
+  const url = `/api/twin/mechanism_geometry?build=${encodeURIComponent(b)}`;
   try {
     for (let k = 0; k < 90; k++) {
-      const r = await fetch(`/api/twin/mechanism_geometry?build=${encodeURIComponent(b)}`);
+      const { r, mg } = await withRetry(async () => { // PLAY-EDGES: a failed request asked again
+        const a = await fetch(url);
+        return { r: a, mg: a.status === 202 ? null : await answerJSON(a, url) };
+      });
       if (r.status === 202) {
         await new Promise((ok) => setTimeout(ok, 2000));
         continue;
       }
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const mg = await r.json();
       if (S._wrapBuild !== b) return;
+      pageNotice("wrap", null);
       S.anim.setWrapGeometry(mg);
       S.wrapError = S.anim.wrapGeo ? null : "no cam tracks for this build";
-      if (S.cur && S.anim.payload && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame);
+      const toy = window.PX2V.toy;
+      if (toy?.on && toy.live?.payload) applyLive(toy.live.payload); // PLAY-EDGES: Play's bow, not the timeline's, gets them
+      else if (S.cur && S.anim.payload && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame);
       shadowDirty();
       return;
     }
     throw new Error("still warming");
   } catch (e) {
     S.wrapError = `string wrap not drawn: ${e.message}`;
+    pageNotice("wrap", "The string on the cams did not load, so it is drawn ending at the cams' edge: the server did not answer. Reload the page.");
     S._wrapBuild = null;
   }
 }
@@ -1936,14 +2005,18 @@ function applyPayload(p) {
   S._cockSign = undefined;
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
   if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request, p.fe_scales);
+  // PLAY-EDGES: an answer that lands while Play is on becomes the timeline Play leaves to; the parts stay Play's
+  const live = S.anim?.livePayload() || null;
+  if (live) S.anim.endLive();
   if (S.anim) S.anim.usePayload(p);
   mergeOutlines(); // TOY-OUTLINE
+  if (live) S.anim.useLive(live);
   loadWrapGeometry(p);
   shadowDirty();
   runHooks("payload", p);
   if (timelineWired) {
     renderBands();
-    setU(S.u);
+    redrawAll();
   }
 }
 
@@ -2054,7 +2127,7 @@ function finishRun() {
   if (S.anim && S.contract.kind === "v1") {
     const lbs = Object.values(S.anim.limbs);
     notes.push(`Geometry is the CAD export (Load pose) moved by the contract: ${Object.values(S.anim.rigid).filter((r) => r.animated).length} rigid parts by pose(u) ∘ cad_pose⁻¹ (part map ${S.partmap.mesh.id}), ` +
-      `${lbs.length} limbs bent onto the contract's centreline (clamped root static, straight tip on the limb-tip pose), CAD string bodies hidden and drawn as ${Object.keys(S.anim.tubes).length} tubes along the contract shapes (the sims' centrelines), ${stringNote()}. ` +
+      `${lbs.length} limbs bent onto the contract's centreline (${lbs[0]?.crownRoot ? "root bent on the rear holder and the crown as simulated" : "clamped root static"}, straight tip on the limb-tip pose), CAD string bodies hidden and drawn as ${Object.keys(S.anim.tubes).length} tubes along the contract shapes (the sims' centrelines), ${stringNote()}. ` +
       `Poses the contract does not give are held from the last sample (amber on the timeline). Outlines are the CAD's.`);
   } else {
     notes.push(`Geometry is the CAD export, static in its exported pose (Load)${S.partmapError ? `: ${esc(S.partmapError)}` : ": the draft reader has no poses"}; overlays are drawn at simulated positions.`);
@@ -2534,6 +2607,50 @@ async function selftestAnimOnly() {
   return res;
 }
 
+// A crown + TPU build's limb root is not static: it bends with the simulated root (animate.js rootBend). At this sample,
+// at the limb's mid-width, in the root frame (s along the 15 deg axis from the clamp exit, n to the tension side), every
+// mm: the drawn mid-plane off the simulated one, the gaps to the retainer crown and the rear holder's flat, and the bend
+// over 8 mm. Same measures and limits as test_limb_root_twin.py test_drawn_root_is_the_simulated_root.
+const ROOT_LIMITS = { off_sim_mm: 0.05, crown_gap_mm: 0.15, holder_gap_mm: 0.15, bend_per_mm: 0.0081 / 2.5 + (4 * 0.02) / 64 };
+function drawnRoot(lb, i) {
+  const c = Math.cos(Math.PI / 12), s = Math.sin(Math.PI / 12), sg = Math.sign(lb.P0[1]), zc = lb.zc + 0.013, S0 = -56, N = 117;
+  const frame = (x, y) => [(x + 286.43) * c + (sg * y - 72.74) * s, -(x + 286.43) * s + (sg * y - 72.74) * c];
+  const faces = (mesh) => {
+    const g = mesh.geometry, P = g.attributes.position, I = g.index, lo = new Array(N).fill(Infinity), hi = new Array(N).fill(-Infinity);
+    for (let f = 0; f < (I ? I.count : P.count); f += 3) {
+      const v = [0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(P, I ? I.getX(f + k) : f + k).applyMatrix4(mesh.matrixWorld)), q = [];
+      for (let k = 0; k < 3; k++) {
+        const a = v[k], b = v[(k + 1) % 3];
+        if (a.z < zc !== b.z < zc) { const w = a.clone().lerp(b, (zc - a.z) / (b.z - a.z)); q.push(frame(w.x, w.y)); }
+      }
+      if (q.length < 2) continue;
+      const [a, b] = q[0][0] < q[1][0] ? q : [q[1], q[0]];
+      if (b[0] - a[0] < 1e-9) continue;
+      for (let j = Math.max(0, Math.ceil(a[0]) - S0); j < N && S0 + j <= b[0]; j++) {
+        const n = a[1] + ((b[1] - a[1]) * (S0 + j - a[0])) / (b[0] - a[0]);
+        lo[j] = Math.min(lo[j], n); hi[j] = Math.max(hi[j], n);
+      }
+    }
+    return { lo, hi };
+  };
+  const near = (re) => faces(S.parts.find((p) => re.test(p.product) && Math.sign(p.info.bbox_B[0][1]) === sg && p.info.bbox_B[0][2] < zc && p.info.bbox_B[1][2] > zc).mesh);
+  const L = faces(lb.part.mesh), crown = near(/LimbRetainer/).hi, holder = near(/^RearLimbHolder/).lo;
+  const mid = L.lo.map((x, j) => (x + L.hi[j]) / 2), sim = S.payload.samples[i].shapes[lb.sid].points_B.map((p) => frame(p[0], p[1]));
+  const o = { off_sim_mm: 0, crown_gap_mm: Infinity, holder_gap_mm: Infinity, bend_per_mm: 0 };
+  for (let j = 0, k = 0; j < N; j++) {
+    const x = S0 + j;
+    if (x >= 1) {
+      while (sim[k + 1][0] < x) k++;
+      const n = sim[k][1] + ((sim[k + 1][1] - sim[k][1]) * (x - sim[k][0])) / (sim[k + 1][0] - sim[k][0]);
+      o.off_sim_mm = Math.max(o.off_sim_mm, Math.abs(mid[j] - n));
+    }
+    if (Number.isFinite(crown[j])) o.crown_gap_mm = Math.min(o.crown_gap_mm, L.lo[j] - crown[j]);
+    if (x <= -43 && Number.isFinite(L.hi[j])) o.holder_gap_mm = Math.min(o.holder_gap_mm, holder[j] - L.hi[j]);
+    if (x >= -40 && x <= 50) o.bend_per_mm = Math.max(o.bend_per_mm, Math.abs(mid[j - 8] - 2 * mid[j] + mid[j + 8]) / 64);
+  }
+  return o;
+}
+
 async function selftestAnim(res) {
   const a = {};
   res.anim = a;
@@ -2617,12 +2734,14 @@ async function selftestAnim(res) {
   a.cam_brace = camAngle(named.brace, "cam_left");
   a.cam_right_brace = camAngle(named.brace, "cam_right");
 
-  // 3. limbs: clamped root static, mid-surface on the sim centreline at full draw, thickness kept
+  // 3. limbs: clamped root static (crown + TPU root: drawn as simulated), mid-surface on the sim centreline at full draw, thickness kept
   a.limb = {};
   for (const lb of Object.values(A.limbs)) {
     let rootMove = 0;
-    for (const i of Object.values(named)) {
+    const rootDrawn = lb.crownRoot ? {} : null; // crown + TPU root: the drawn root against the simulated one
+    for (const [name, i] of Object.entries(named)) {
       setSample(i);
+      if (rootDrawn) rootDrawn[name] = drawnRoot(lb, i);
       const arr = lb.part.mesh.geometry.attributes.position.array;
       for (let v = 0; v < lb.st.length; v++) {
         if (lb.st[v] > lb.s0) continue;
@@ -2680,7 +2799,9 @@ async function selftestAnim(res) {
       thMax = Math.max(thMax, dp + dm);
     }
     a.limb[lb.sid] = {
-      node: lb.node, root_static_max_mm: rootMove, n_root_vertices: lb.nRoot, n_tip_vertices: lb.nTip,
+      node: lb.node, root_static_max_mm: rootMove, root_drawn: rootDrawn,
+      root_ok: rootDrawn ? Object.values(rootDrawn).every((o) => Object.entries(ROOT_LIMITS).every(([q, lim]) => Math.abs(o[q]) <= lim)) : rootMove <= 0.05,
+      n_root_vertices: lb.nRoot, n_tip_vertices: lb.nTip,
       cad_centreline_to_contract_root_mm: lb.rootGap, cad_centreline_to_tip_start_mm: lb.tipGap, contract_root_drift_mm: lb.rootDrift,
       cad_free_length_mm: lb.Lcad, sim_length_mm: lb.Lsim, thickness_cad_mm: lb.thickness,
       full_draw_midsurface_max_mm: errMax, full_draw_thickness_mm: [thMin, thMax], basis: lb.basis,
@@ -2824,7 +2945,7 @@ async function selftestAnim(res) {
   setU(uOfFrame(S.bands, "draw", S.bands.find((b) => b.key === "draw").n - 1));
   a.pass = a.rigid_parts.length >= 10 && a.mesh_vs_partMatrix_max < 1e-9 && a.features_max_mm <= 0.5 &&
     Math.abs(a.cam_brace.diff_deg) < 1e-6 && Math.abs(a.cam_right_brace.diff_deg) < 1e-6 &&
-    a.limbs.length === 4 && Object.values(a.limb).every((l) => l.root_static_max_mm <= 0.05 && l.full_draw_midsurface_max_mm <= 0.5 && l.n_root_vertices > 0) &&
+    a.limbs.length === 4 && Object.values(a.limb).every((l) => l.root_ok && l.full_draw_midsurface_max_mm <= 0.5 && l.n_root_vertices > 0) &&
     a.cad_string_hidden && a.tubes_ok && a.status_marks_mirrored && a.badge_ok && a.static_ok && a.na_marked &&
     a.unexplained_jumps.length === 0 && a.blend_ok && a.console_errors.length === 0;
 }

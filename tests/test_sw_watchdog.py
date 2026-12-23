@@ -1,5 +1,6 @@
 """sw_watchdog.classify: when the watchdog restarts SolidWorks and when it must not (pure, no process touched)."""
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -161,3 +162,70 @@ def test_never_more_than_one_retry():
     s = _Sim([None, None])
     assert wd.start_once_seen(s.start, s.count, s.sleep, s.log) == (False, True)
     assert s.starts == 2
+
+
+STACK = """boolstatus = Part.ForceRebuild3(True)
+'The stack trace for this error is:
+'Build: d250926.005.WZO sw2025_SP05
+'{d3d11:7FF9B65169E1:001969E1}\td3d11:D3DKMTOpenResource
+'{nvoglv64:7FF92D360B3A:00A30B3A}\tnvoglv64:DrvPresentBuffers
+"""
+
+
+def test_last_stack():
+    frames = ["d3d11:D3DKMTOpenResource", "nvoglv64:DrvPresentBuffers"]
+    assert wd.last_stack(STACK) == (frames, 0)
+    survived = STACK.replace("d3d11", "old") + "swApp.ActivateDoc2 x\n" + STACK + "\nPart.Save\nPart.Save\n"
+    assert wd.last_stack(survived) == (frames, 2)       # the last trace, and the journal went on after it
+    assert wd.last_stack("' MSGBOX\n") == ([], 0)
+    assert len(wd.last_stack(STACK + "'{a:1:2}\ta:b\n" * 20)[0]) == wd.STACK_FRAMES
+
+
+def _fake_restart(monkeypatch, tmp_path):
+    """restart() with every process, clock and COM call faked. Returns the ordered list of what it did."""
+    state = tmp_path / "state"
+    state.mkdir()
+    did = []
+    exe = tmp_path / "SLDWORKS.exe"
+    exe.write_text("")
+    monkeypatch.setattr(wd, "STATE", str(state))
+    monkeypatch.setattr(wd, "_run", lambda cmd, **k: did.append(" ".join(cmd[:3])))
+    monkeypatch.setattr(wd, "_sw_pids", lambda: [])
+    monkeypatch.setattr(wd, "read_children", lambda: [])
+    monkeypatch.setattr(wd, "start_once_seen", lambda *a: did.append("start") or (True, False))
+    monkeypatch.setattr(wd, "com_probe", lambda py: True)
+    monkeypatch.setattr(wd.time, "sleep", lambda s: None)
+    ok = wd.restart(F(crash_pids=[7]), wd.Verdict("crash", "reporter up"), {"sw_exe": str(exe), "sw_python": "py"})
+    rows = [json.loads(x) for x in (state / "sw_events.jsonl").read_text().splitlines()]
+    return ok, did, next(r for r in rows if r["kind"] == "crash_detected"), state / "sw_crash_logs"
+
+
+def test_restart_saves_the_journals_before_the_kill(monkeypatch, tmp_path):
+    src = tmp_path / "jrnl"
+    src.mkdir()
+    (src / "swxJRNL.swj").write_bytes(b"' caf\xe9\r\n" + STACK.replace("\n", "\r\n").encode())
+    (src / "swxJRNL.BAK").write_text("older")
+    monkeypatch.setenv("SW_JOURNAL_DIR", str(src))
+    order = []
+    copy = wd.shutil.copyfile
+    monkeypatch.setattr(wd.shutil, "copyfile", lambda a, b: order.append("copy") or copy(a, b))
+    ok, did, ev, logs = _fake_restart(monkeypatch, tmp_path)
+    assert ok and did == ["taskkill /PID 7", "taskkill /PID 100", "start"] and order == ["copy", "copy"]
+    assert ev["stack"] == ["d3d11:D3DKMTOpenResource", "nvoglv64:DrvPresentBuffers"] and ev["lines_after_stack"] == 0
+    assert sorted(p.name for p in logs.iterdir()) == sorted(ev["journals"]) and len(ev["journals"]) == 2
+    assert "journal_error" not in ev
+
+
+@pytest.mark.parametrize("how", ["no journals", "copy denied", "no folder"])
+def test_a_failed_copy_never_stops_the_restart(monkeypatch, tmp_path, how):
+    monkeypatch.setenv("SW_JOURNAL_DIR", str(tmp_path / "nowhere"))
+
+    def boom(*a, **k):
+        raise PermissionError("locked")
+    if how == "copy denied":
+        monkeypatch.setattr(wd.shutil, "copyfile", boom)
+    if how == "no folder":
+        monkeypatch.setattr(wd.os, "makedirs", boom)
+    ok, did, ev, _logs = _fake_restart(monkeypatch, tmp_path)
+    assert ok and did[-1] == "start"
+    assert ev["stack"] == [] and ev["journal_error"]

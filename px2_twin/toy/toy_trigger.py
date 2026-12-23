@@ -36,7 +36,7 @@ import numpy as np
 
 from px2_twin.twin import toy_pack as TP
 
-TRIGGER_PART_VERSION = "1.2.1"   # 1.2.1 TRIG-INSERT: rerun at the build's unrounded latched force, roll floor scanned up from the break; 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
+TRIGGER_PART_VERSION = "1.2.2"   # 1.2.2 CAD-RESYNC-NEXT: lattice breaks solved on the lattice, two inner steps in the baseline scheme, inertia of the 12-22 CAD; 1.2.1 TRIG-INSERT: rerun at the build's unrounded latched force, roll floor scanned up from the break; 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
 H_DEG = 2.0 ** -6            # pose and force table spacing: the sim's hold-scan lattice (nested in the break lattice)
 PHI_MAX_DEG = 5.0            # tables run to here (or to the last pose the sim can solve): every break below lies inside
 CHECK_FORCES_N = (331.0, 517.0, 600.0)
@@ -47,7 +47,7 @@ SENSES = ("pull", "return")
 OVERTRAVEL_STOP_DEG = 20.51  # hardware (TRIG-STOPS, not in the sim), assumed
 FINGER_MAX_N = 45.0          # the finger pushes only, 0..45 N (R8 cap), assumed
 REPO = Path(__file__).resolve().parents[2]
-MESH_SET = "px2_2026-12-12"
+MESH_SET = "px2_2026-12-22"   # the inertia's CAD export: p2_sized's own set (was 12-12 until CAD-RESYNC-NEXT)
 TRIGGER_BODIES = (("TriggerLeft#1", 2.81e-6), ("TriggerRight#1", 2.81e-6), ("TriggerReleaseBlock#1", 2.81e-6),
                   ("TriggerBlockDowel#1", 7.85e-6), ("TriggerPlunger#1", 7.85e-6))  # node, density kg/mm^3
 
@@ -407,6 +407,19 @@ def lattice_up(x: float | None, q: float) -> float | None:
     return None if x is None else math.ceil(x / q - 1e-12) * q
 
 
+def lattice_break(S: Solver, x: float | None, q: float, fr: dict[str, Any], f_string: float, r: float) -> float | None:
+    """The break on the sim's lattice. ``x`` is the crossing interpolated in a pose cell (good to about 1e-6 deg), so
+    within 0.05 lattice step (1.2e-5 deg) of a lattice angle it cannot decide which way to round. There the exact pose at
+    that lattice angle decides, as in the sim's own search (_held_at): lost there, it is the break; held, the next one."""
+    up = lattice_up(x, q)
+    if x is None or abs(x / q - round(x / q)) > 0.05:
+        return up
+    k = round(x / q)
+    c = statics_curves(S, [k * q], fr, f_string, r)
+    held = c["ln_pull"][0] < 0.0 and c["pull"][0] >= 0.0
+    return (k + 1) * q if held else k * q
+
+
 def statics_curves(S: Solver, xs, fr: dict[str, Any], f_string: float, r: float) -> dict[str, np.ndarray]:
     """Pull and return finger force (N) and the pull-sense nut lever on exact poses at xs, with each angle's own
     slip senses."""
@@ -439,7 +452,7 @@ def return_band(S: Solver, xs, fr: dict[str, Any], f_string: float, r: float, q:
     neu_cross = crossing(xs, -np.array(neu))
     return {"F_N": f_string, "mu_ns": fr["mu"], "mu_st": fr["mu_st"],
             "self_return_below_deg": ret, "self_return_below_lattice_deg": lattice_up(ret, q),
-            "break_deg": brk, "break_lattice_deg": lattice_up(brk, q),
+            "break_deg": brk, "break_lattice_deg": lattice_break(S, brk, q, fr, f_string, r),
             "held_band_deg": None if ret is None or brk is None else [ret, brk],
             "neutral_crosses_zero_deg": neu_cross, "neutral_at_rest_deg": neu[0],
             "return_force_at_rest_N": float(c["return"][0]), "pull_force_at_rest_N": float(c["pull"][0])}
@@ -1106,7 +1119,7 @@ def scheme_study(T, I: float) -> dict[str, Any]:
     pick = ("halfstep" if (stab["halfstep"]["finite_inside_stops"] and err10["halfstep"] < err10["baseline"])
             else "baseline")
     return {"sweep": sweep, "stability": stab, "max_abs_err_pct_at_10us": err10, "scheme": pick,
-            "t_step_limit_pct": 0.5}
+            "inner_steps_per_substep": dict(TM.SUBSTEPS), "t_step_limit_pct": 0.5}
 
 
 def bake_trigger(name: str) -> dict[str, Any]:

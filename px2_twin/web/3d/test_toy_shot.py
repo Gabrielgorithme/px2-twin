@@ -11,7 +11,7 @@ Model against model, every reference computed here (no number pinned):
    the wobble's end and its time on screen against the timeline's own shot clock, with bolts and dry (RING_JS);
 3. packs: grid bolts start with no wait (no `computing`), another whole-grain value (203 gr) shows `computing` once,
    then is kept; no fetch at the break; 203 gr is its own run (its pack, replayed, against the Python replay);
-4. the dry fire (warning chip, run to the model's valid end, display-only settle with its "not modelled" marker), the
+4. the dry fire (warning chip, run to its settle test, display-only settle with its "not modelled" marker), the
    state after a shot (`rest, uncocked`, trigger live), cocking again without a reset; the blocked break (no model);
 5. "Load bolt" follows the timeline's rule along the returning lever at 10 positions, against the rule computed here
    from the build's stow_kinematics samples and cycle_smooth.BOLT_SHAFT_R_MM; its quiet marker.
@@ -38,13 +38,13 @@ V3D = Path(__file__).resolve().parent
 REPO = V3D.parents[2]
 TOY = V3D / "toy"
 sys.path.insert(0, str(V3D / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from browser_life import Headless  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
+from string_clearance import string_spec  # noqa: E402
 
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
-GPU = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
-if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
-    GPU.append("--no-sandbox")
+GPU = gpu_flags("--no-proxy-server")  # PX2_WEBGL: the graphics card, SwiftShader where there is none
 BUILD = "p2_sized"
 PAGE = f"/web/3d/ws_v/a/index.html?build={BUILD}&nodense=1&shadows=0&play=1"
 READY = "document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready && PX2V.toy && PX2V.toy.on"
@@ -469,7 +469,8 @@ def test_play_shot(twin_server):
             t.frame(0.2);
             out.start = { run: t.shot().run, chips: t.shot().chips, log: t.shot().log.length, logBefore };
             let n = 0, settle = null;
-            while (t.shot().run && n < 3000) { t.frame(1 / 60); n++; const s = t.shot(); if (s.run && s.run.phase === 'settle' && !settle) settle = { t: s.run.t, blend: s.last && s.last.blend }; }
+            while (t.shot().run && n < 9000) { t.frame(1 / 60);  // DRYFIRE-RING: 0.19 s of motion at 1/400 is about 75 s
+               n++; const s = t.shot(); if (s.run && s.run.phase === 'settle' && !settle) settle = { t: s.run.t, blend: s.last && s.last.blend }; }
             for (let k = 0; k < 3; k++) t.frame(0.2);
             const s = t.shot();
             out.end = { restDone: s.restDone.at(-1), chips: s.chips, latch: t.latch(), lever: t.state().parts.lever.x, holder: t.sample().string_holder, trig: t.trig(), settle, postShot: s.postShot,
@@ -490,11 +491,14 @@ def test_play_shot(twin_server):
         assert st["run"]["dry"] and st["run"]["key"].startswith("dry@") and st["log"] == st["logBefore"]
         assert st["chips"]["dry"] and st["chips"]["dryText"] == "DRY FIRE: no bolt on the string"
         dry_end = next(e["t_ms"] for e in packs[None]["events"] if e["name"] == "end")
-        # the model's valid end is the event `end` (ringdown.py stops between two 10 us records); the run's last stored
+        # DRYFIRE-RING: far past the string's first stop (6.8 ms), to the bolt's settle test
+        ring_sum = packs[None]["headline"]["ring_summary"]
+        assert ring_sum["stop_reason"] == "settled" and dry_end > 10 * ring_sum["audited_end_ms"], ring_sum
+        # the run's end is the event `end` (ringdown.py stops between two 10 us records); the run's last stored
         # record is the last one at or before it (no extrapolation past the sim's records): within one record step
         rec_ms = 1e-2  # toy_shot_pack.REC_US
         assert 0 <= dry_end - packs[None]["series"]["t"][-1] * 1e3 < rec_ms + 1e-9
-        assert abs(en["restDone"]["t_end_ms"] - packs[None]["series"]["t"][-1] * 1e3) < 1e-9 and en["restDone"]["dry"]   # to the model's valid end
+        assert abs(en["restDone"]["t_end_ms"] - packs[None]["series"]["t"][-1] * 1e3) < 1e-9 and en["restDone"]["dry"]   # to the run's end
         assert en["settle"]["blend"]["kind"] == "dry_settle" and "not modelled" in en["settle"]["blend"]["text"]
         assert en["chips"]["endMark"] and "not modelled" in dry["endNote"]["text"] and not dry["endNote"]["hidden"]
         assert en["latch"]["latch"] == "open" and en["holder"] == "brace" and not en["latch"]["cocked"] and en["lever"] == pytest.approx(c.js("PX2V.toy.P.th_stow") / math.pi * 180, abs=1e-9)
@@ -608,21 +612,26 @@ STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock
   await cock(250); pull(0); for (let k = 0; k < 600 && !t.grab('lever'); k++) t.frame(1 / 30); t.step(1);   // the wobble cut short
   const L = t.linkage; for (let a = 10; a < L.hi + 3; a += 10) lever(a); lever(L.hi + 3); for (let a = L.hi; a > L.lo; a -= 10) lever(a); lever(5); t.release('lever'); run(0.5);
   pull(0.05); await settle(running); run(1); o.second = see();
+  await cock(null); letGo(8.5); pull(0.05); run(1); o.dry_above = see();   // no bolt: the string's rebound would meet the carriage
+  letGo(5); pull(1); o.dry_home = see();
   t.reset('rest'); t.frame(0); return o; })()"""
 
-# the drawn CAD meshes at CLEAR_DEG, every mesh edge sampled at 0.2 mm: the carriage under the drawn bolt's own outline
-# (its lowest point at each y, swept forward) and against the string's farthest forward x of the runs
+# the drawn CAD meshes, every mesh edge sampled at 0.2 mm. At CLEAR_DEG: the carriage under the drawn bolt's own outline
+# (its lowest point at each y, swept forward) and ahead of the string's farthest forward x of the bolt's run. At
+# CLEAR_DRY_DEG (DRYFIRE-RING: a dry fire's string swings forward over the carriage): the gap between the string's surface
+# and the carriage wherever the string passes, taken against the whole height band the drawn string moves in (a lower bound)
 CLEAR_JS = r"""(async () => { const { t, cock } = PSS, A = PX2V.anim, M = await import('/web/3d/toy/mode.js'), ctl = t.shotCtl;
   await cock(null); await cock(250);
   const V = A.rigid.carriage.nodes[0].mesh.position.constructor, live = { sample: { shapes: {}, poses: {}, scalars: {}, notes: [], forces: [] }, payload: { bowSerial: 0 }, bowOn: null };
-  let xs = -1e9; for (const [key, P] of ctl.packs) { ctl.run = { key, phase: 'run', t: 0, w: 0 }; for (let i = 0; i < 4000; i++) { ctl.run.t = P.tEnd_s * i / 4000; xs = Math.max(xs, ctl.write(live).g.nock_x); } } ctl.end();
+  let xs = -1e9, xd = -1e9; const zb = [1e9, -1e9]; for (const [key, P] of ctl.packs) { const dry = key.startsWith('dry'); ctl.run = { key, phase: 'run', t: 0, w: 0 }; for (let i = 0; i < 4000; i++) { ctl.run.t = P.tEnd_s * i / 4000; const x = ctl.write(live).g.nock_x; if (dry) { xd = Math.max(xd, x); for (const p of live.sample.shapes.string_primary_left.points_B) { zb[0] = Math.min(zb[0], p[2]); zb[1] = Math.max(zb[1], p[2]); } } else xs = Math.max(xs, x); } } ctl.end();
   const edges = (m, f) => { m.updateWorldMatrix(true, false); const P = m.geometry.attributes.position, ix = m.geometry.index, W = [], n = ix ? ix.count : P.count;
     for (let i = 0; i < P.count; i++) W.push(new V().fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld));
     for (let i = 0; i < n; i += 3) for (let k = 0; k < 3; k++) { const a = W[ix ? ix.getX(i + k) : i + k], b = W[ix ? ix.getX(i + (k + 1) % 3) : i + (k + 1) % 3], c = Math.max(1, Math.ceil(a.distanceTo(b) / 0.2));
       for (let j = 0; j < c; j++) f(a.x + (b.x - a.x) * j / c, a.y + (b.y - a.y) * j / c, a.z + (b.z - a.z) * j / c); } };
   const low = new Map(); PX2V.S.shot.bolt.group.traverse((o) => { if (o.isMesh) edges(o, (x, y, z) => { const k = Math.round(y / 0.25); if (!(low.get(k) <= z)) low.set(k, z); }); });
   t.pose(M.CLEAR_DEG); let bolt = 1e9, xmin = 1e9; for (const n of A.rigid.carriage.nodes) edges(n.mesh, (x, y, z) => { xmin = Math.min(xmin, x); const m = low.get(Math.round(y / 0.25)); if (m !== undefined) bolt = Math.min(bolt, m - z); });
-  t.reset('rest'); t.frame(0); return { deg: M.CLEAR_DEG, stop: t.linkage.lo, bolt_mm: bolt, string_mm: xmin - xs, packs: ctl.packs.size }; })()"""
+  t.pose(M.CLEAR_DRY_DEG); let dry = 1e9; for (const n of A.rigid.carriage.nodes) edges(n.mesh, (x, y, z) => { if (x <= xd + %R%) dry = Math.min(dry, Math.max(zb[0] - z, z - zb[1]) - %R%); });
+  t.reset('rest'); t.frame(0); return { deg: M.CLEAR_DEG, stop: t.linkage.lo, bolt_mm: bolt, string_mm: xmin - xs, dry_deg: M.CLEAR_DRY_DEG, dry_string_mm: dry, dry_front_x: xd, packs: ctl.packs.size }; })()"""
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
@@ -641,7 +650,8 @@ def test_every_break_shoots_or_says_why(twin_server):
         c.wait(READY, 600)
         c.js(PSS_JS + "; 0")
         s = c.js(STATES_JS)
-        clear = c.js(CLEAR_JS) if "CLEAR_DEG" in (TOY / "mode.js").read_text(encoding="utf-8") else None
+        r_string = string_spec()["runs"]["string_primary"]["d_mm"] / 2
+        clear = c.js(CLEAR_JS.replace("%R%", repr(r_string))) if "CLEAR_DEG" in (TOY / "mode.js").read_text(encoding="utf-8") else None
     finally:
         hb.close()
     out = REPO / "audit_out"
@@ -661,9 +671,10 @@ def test_every_break_shoots_or_says_why(twin_server):
         return (q["holder"] == "nut" and q["F"] == latch0["F"] and abs(q["string_moved_mm"] - held) < 1e-9 and abs(q["nut"] - latch0["nut"]) < 1
                 and not q["replay_ms"] and q["lever_free"] is True and words in (q["say"] or ""))
 
-    for k in ("stowed", "near_stop", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second"):
+    for k in ("stowed", "near_stop", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second", "dry_home"):
         check(k, shoots(s[k]))
     check("above", nothing_fired(s["above"], "Push the lever fully home, then shoot"))
+    check("dry_above", nothing_fired(s["dry_above"], "Push the lever fully home, then shoot"))
     check("above_break", nothing_fired(s["above_break"], "not fully home"))
     check("down_wait", nothing_fired(s["down_wait"], "Loading this shot"))
     check("wait", nothing_fired(s["wait"], "Loading this shot"))
@@ -679,3 +690,4 @@ def test_every_break_shoots_or_says_why(twin_server):
     assert not bad, json.dumps(bad, indent=1)
     assert clear and clear["packs"] >= 2 and clear["stop"] < clear["deg"], clear
     assert clear["bolt_mm"] >= 1.0 and clear["string_mm"] >= 1.0, clear
+    assert clear["stop"] < clear["dry_deg"] and clear["dry_string_mm"] >= 1.0 and clear["dry_front_x"] > 0, clear

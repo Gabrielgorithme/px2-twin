@@ -141,8 +141,14 @@ export function rollFloorDeg(T, searDeg) {
 // trigger_model.step: one fixed substep. target: the finger's target (rad) or null (released, K = 0). Events go to
 // ev (or nowhere): ["rest", t, v, E_J], ["overtravel", t, v, E_J], ["break", t, x, v], the reference's fields in order.
 // s.latched = false: the spring alone and no break (nothing latched: Play only, the reference has no such case).
+// "baseline" (first order) takes two inner steps per substep, "halfstep" (the packs' choice) one: trigger_model.SUBSTEPS.
+export const TRIG_SUBSTEPS = { baseline: 2, halfstep: 1 };
 export function trigStep(T, s, h, target, scheme = null, ev = null) {
   if (scheme === null) scheme = T.scheme;
+  const n = TRIG_SUBSTEPS[scheme];
+  for (let i = 0; i < n; i++) trigInnerStep(T, s, h / n, target, scheme, ev);
+}
+function trigInnerStep(T, s, h, target, scheme, ev) {
   const x = s.phi, v = s.w;
   const xl = scheme === "halfstep" ? x + 0.5 * h * v : x;
   trigLook(T, xl, s.broken || !s.latched);
@@ -282,6 +288,14 @@ export function trigLoads(T, phiDeg, F, sense = "pull") {
   else if (nst < 0.0) finger = T.springN;
   else finger = lk(`${sense}_a_N`) + lk(`${sense}_b`) * F;
   return { finger_N: finger, N_st: Math.max(nst, 0.0), N_st_raw: nst, N_ns: nns, ln_mm: ln, spring_only: nst < 0.0 };
+}
+
+// The contact loads with the trigger still: static friction is anywhere between the two senses, so each contact's bound is
+// its larger one. Which sense that is differs per contact and swaps along the travel (TOY-LOADS-MAX).
+export function trigLoadsStill(T, phiDeg, F) {
+  const p = trigLoads(T, phiDeg, F, "pull"), r = trigLoads(T, phiDeg, F, "return");
+  const ns = r.N_ns > p.N_ns ? "return" : "pull", st = r.N_st > p.N_st ? "return" : "pull";
+  return { N_ns: ns === "return" ? r.N_ns : p.N_ns, N_st: st === "return" ? r.N_st : p.N_st, sense_ns: ns, sense_st: st };
 }
 
 // The release replay (TRIG-STOPS release model, the pack's manifest.release_replay) at replay time tMs: nut and sear

@@ -63,7 +63,8 @@ class _Build:
         self.dry: dict[float, Any] = {}  # dry-fire ShotResult per EA (N)
         # TWIN-RING: BAL-11's ring-down stretch table (built once, disk-cached), its Fields per EA, the runs per setting
         self.ring_table: dict | None = None
-        self.ring_fields: dict[float, Any] = {}
+        self.ring_fields: dict[Any, Any] = {}
+        self.dry_table: dict | None = None  # DRYFIRE-RING: the dry fire's past-brace poses and table (disk-cached)
         self.ring: dict[tuple[float | None, float], dict[str, Any]] = {}
         self.validation: dict[str, Any] | None = None
 
@@ -334,8 +335,8 @@ class TwinService:
         b = self._builds[name]
         key = (bolt_gr, ea_kN)
         if key not in b.ring:
-            self._ring_table(b)
-            b.ring[key] = ring_run(b.setup, ea_kN * 1e3, b.ring_table, b.ring_fields, sd, bolt_gr)
+            table, dry = (None, self._dry_table(b)) if bolt_gr is None else (self._ring_table(b), None)
+            b.ring[key] = ring_run(b.setup, ea_kN * 1e3, table, b.ring_fields, sd, bolt_gr, dry)
         return b.ring[key]
 
     def _family(self, b: _Build, compute: Any) -> Any:
@@ -370,6 +371,16 @@ class TwinService:
             path = CACHE_DIR / f"{b.name}_{b.key}_ring_table_{RING_VERSION}.pkl"
             b.ring_table = load_ring_table(b.setup, path if self.disk_cache else None)
         return b.ring_table
+
+    def _dry_table(self, b: _Build) -> dict:
+        """DRYFIRE-RING: the dry fire's solved past-brace poses and stretch table, built at the first dry fire asked for
+        (1-3 min), kept on disk next to the ring-down table."""
+        from px2_twin.twin.ring import RING_VERSION, load_dry_table
+
+        if b.dry_table is None:
+            path = CACHE_DIR / f"{b.name}_{b.key}_dry_table_{RING_VERSION}.pkl"
+            b.dry_table = load_dry_table(b.setup, b.defn, b.cad, path if self.disk_cache else None)
+        return b.dry_table
 
     def cycle_model(self, name: str, bolt_gr: float | None, ea_kN: float, ringdown: bool = False,
                     smooth: bool = False) -> Any:

@@ -57,8 +57,8 @@ Gabriel 12-19 ~20:55, "Yes, apply all (Recommended)" to SEAR-CAD's edits (`docs/
 - **New P41: 7075-T6 plate 3 x 100 x 100, 2 pieces**, Amazon.fr B0D5CCXY71, **18.00 €**, for the 2.5 mm BackerBar7075
   (no 2.5 mm plate on Amazon.fr: face the 3 mm plate to 2.5).
 - **P14: one 3 x 24 dowel fewer** (the sear stop's StopDowel3x24 left the stop). Pack and price unchanged.
-- **P34 spacers:** the 1.4 mm coil is 5.6 long (was 4.8), so the two spacers together are 0.8 shorter; their split is set
-  when SEAR-ASM places the coil.
+- **P34 spacers:** the 1.4 mm coil is 5.6 long (was 4.8), so the two spacers together are 0.8 shorter: **A 4.975,
+  B 0.425** (Gabriel 12-20, SEAR-BACKER).
 - Order B: 64.04 → **92.96 €** (+28.58 − 17.66 + 18.00). New order F: 26.26 € + shipping. Counted total 130.80 →
   **185.98 €**.
 - Bench sheet (`docs/trigger_hw/bench_sheet.md`): Part D items 7-10 added; the sear-sleeve items and its 54.3-65 MPa
@@ -129,7 +129,7 @@ Nothing from this run is machined yet: the HK0608s in your old prototypes stay t
   spares), price not read. It must not be longer than about 25.1 (the axle end sits 0.1 mm from the clamp's blind-bore
   floor): don't take a 6 x 25.8. The 6 x 26 dowel pack is out of order C: **77.25 → 66.76 €**.
 - Without the Ø6 pack, the AliExpress Starflash basket for order C (3 x 40 + 5 x 50) would be 63.66 €, 3.10 € under
-  order C, if the store charges one shipping. Order C is kept: the M2.5 rod (P29) is planned there and order C's
+  order C, if the store charges one shipping. Order C is kept: its
   20.00 € shipping is itself assumed, so the gap is inside the uncertainty.
 
 ## What changed for the safety bolt (SAFE-SOURCE, 12-14)
@@ -200,7 +200,7 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 | D | 123roulement.com (France) | cam bearings Koyo (JTEKT) HK0608 (P30, 2, quote ref HK0608-JTEKT; the 4 SKF HK 0608 already bought are the spares, P30S), needle rollers Ø6 x 25 (P17, 4), Ø3 x 23.8 (P10, 6), Ø3 x 9.8 (P27, 4) and Ø1 x 5.8 (P23, 12), Loctite 641 10 ml (C01) | **needed, not counted**: Koyo cam bearings on quote (no price shown, 12-20; the SKF 40.96 € is already spent), the other prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each (P23 13.08 €); shipping 5.49 € assumed |
 | F | filament2print.com (Spain) | Flexfill TPU 98A filament for the sear stop block (P40) | **26.26 €** + shipping not read (free from 99 €) |
 | E | norelem.fr (France) | sear roller: DIN 179 A 4 x 7 x 8 drill bush (P36, 2) | **needed, not counted**: price not read (the DIN 179 page shows from 3.49 €) |
-| not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod (P29, add to order C) | prices not read, not counted |
+| not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod, 8.8 only (P29, eBay lead) | prices not read, not counted |
 | out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
 All orders: 94.22 + 66.76 + 26.26 = **187.24 €** (shipping on C assumed, on F not read; was 185.98 € before HW-LIST6, 130.80 € before HW-LIST5), plus order D (the Koyo cam bearings on quote), order E (the sear roller bush P36, not read) and the safety bolt stock P28, P29 (not read).
@@ -405,9 +405,9 @@ Total: **26.26 €** + shipping (not read).
 
 | ID | Part | Purpose | Spec | Qty need / make |
 |---|---|---|---|---|
-| P33 | Printed stops: NutStopSleeve (TPU 95A, unchanged) and **StopBlock98A** (Flexfill 98A, HW-LIST5; replaces the SearStopSleeve) | **StopBlock98A** (SEAR-CAD 12-19): the sear's flat stop lug lands on it; it sits keyed on the HSS backer flat (P42, HW-LIST6; was the 7075 bar from P41) between the two MidPlateV2. NutStopSleeve: the nut's tail lands on it at 42.85°, unchanged. | StopBlock98A: from the P40 reel only if the Part D item 7 coupon reads E_c 40.3-200 MPa; 100 % infill, printed in the same job and settings as the coupon; front r 6.00-9.75, 2.8-4.85 thick, 8.1 wide (StopBlock98A.SLDPRT). NutStopSleeve: as below, unchanged. **The SearStopSleeve below is replaced** (not made any more) | 1 + 1 / 3 + 3 (2 spare each) |
+| P33 | Printed stops: NutStopSleeve (TPU 95A, unchanged) and **StopBlock98A** (Flexfill 98A, HW-LIST5; replaces the SearStopSleeve) | **StopBlock98A** (SEAR-CAD 12-19): the sear's flat stop lug lands on it; it sits on the HSS backer flat (P42, HW-LIST6; was the 7075 bar from P41), held by a drop of CA glue that carries no load, between the two MidPlateV2. NutStopSleeve: the nut's tail lands on it at 42.85°, unchanged. | StopBlock98A: from the P40 reel only if the Part D item 7 coupon reads E_c 40.3-200 MPa; 100 % infill, printed in the same job and settings as the coupon; front r 6.00-9.75, 2.8-4.85 thick, 8.1 wide (StopBlock98A.SLDPRT). NutStopSleeve: as below, unchanged. **The SearStopSleeve below is replaced** (not made any more) | 1 + 1 / 3 + 3 (2 spare each) |
 | P33 (record) | ~~TPU 95A stop sleeves: NutStopSleeve, SearStopSleeve~~ the NutStopSleeve part of this row stands | The nut's tail lands on the nut sleeve at 42.85°, the sear's head on the sear sleeve at −33.9°: they take the release impact the old hard Ø2 pins broke under. | From the reel bench test 0b accepts (54.3-143.5 MPa), printed standing, 100 % infill. Nut: OD 6.5 ± 0.1, ID 3.0, 10.6 long. Sear: OD 6.5 ± 0.1, bore 2.9 (press fit) **0.40 off the OD centre** (walls 2.15 / 1.35), 8.35 long, 0.3 x 45° chamfer and a mark notch on the +y end at the thick side; fit it with the mark toward the sear's head, up and forward at 52° from +x (±15°) | 2 / 4 (2 spare) |
-| P34 | PETG sear-spring spacers A and B | Place the sear spring's coil on pin D so leg S1 runs on the sear's +y rib. | ID 3.1, OD 5.0; A 5.675 long (−y side), B 0.525 long (+y side): trim B at assembly so the coil has no end play. HW-LIST5: the 1.4 mm coil is 5.6 long (was 4.8), so A + B are 0.8 shorter in all; the split is set when SEAR-ASM places the coil | 2 / 4 (2 spare) |
+| P34 | PETG sear-spring spacers A and B | Place the sear spring's coil on pin D so leg S1 runs on the sear's +y rib. | ID 3.1, OD 5.0; **A 4.975 long** (−y side), **B 0.425 long** (+y side) (Gabriel 12-20, SEAR-BACKER; were 5.675 / 0.525): the 5.6 mm coil fills the room between them; trim B at assembly if it binds | 2 / 4 (2 spare) |
 
 ## Already on hand (no cost, out of the totals)
 
@@ -471,7 +471,7 @@ product page (amazon.fr refused automated reads on 12-14), so neither line is in
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
 | P28 | Precision steel tube Ø4 x 1 | Sleeves S0-S3 of the safety bolt: S2 enters the trigger in Safe and stops it; chamfered sleeve ends form the detent grooves. | EN 10305-1 **E235+C** (cold drawn, "BK") or E355+C, Ø4 x 1. **Not E235+N** (normalised hydraulic tube, too soft at the 150 N yank). **Outside Ø of S1 and S2 3.98-4.00, measured** | 0.03 m / 0.5 m | lead: [eBay.de E235+C 500 mm](https://www.ebay.de/itm/375093699069) (4x1 in the size list) | 500 mm | not read |
-| P29 | Threaded rod M2.5 | Core of the safety bolt; its bare thread is the neck the trigger slot passes over in Fire. | DIN 976-1 M2.5, A2 or 8.8, cut to 31.0 | 31 mm / 1 m | [Schraubenluchs DIN 976-1 A2](https://www.schraubenluchs.de/Gewindestange-DIN-976-1-Edelstahl-A2-1-m) (add to order C) | 1 m | not read ("ab 1,06 €" for the range) |
+| P29 | Threaded rod M2.5 | Core of the safety bolt; its bare thread is the neck the trigger slot passes over in Fire. | DIN 976-1 M2.5, **steel 8.8 only, not A2** (snapping the bolt over pulses the neck: 8.8 passes, A2 is marginal at 0.9-1.8, SAFE-GLUE), cut to 31.0. Same job: a fully threaded M2.5 screw of grade 8.8 or higher, thread at least 32 long, head cut off | 31 mm / 1 rod or 1 screw | **lead:** [eBay.de, M2.5 x 35 full-thread socket screw sold as 12.9, 30 pcs](https://www.ebay.de/itm/196152462812) (unbranded, from China, the grade is the seller's word; delivery January; read 12-22). No rod in 8.8 found (12-22: Schraubenluchs' M2.5 rod is A2 only, its 8.8 rods start at M5) | - | not read |
 
 Also used, already listed: the M2.5 tap (TOOLS T04, tap drill = the tube's Ø2.0 bore), blue threadlocker C02, the
 Ø0.8 wire P05. Substitute for P28: 11SMnPb30+C bright rod Ø4 h9, drilled Ø2.05 through (same section; same OD check).

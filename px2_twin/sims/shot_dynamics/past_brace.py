@@ -240,11 +240,30 @@ def solve_past_brace(setup: Any, design: Any, cad: Any, polys: tuple, dl_mm: lis
     return out
 
 
+def _unwound(track_start: np.ndarray, pin_y: float, pin_r: float, axle: np.ndarray, phi_deg: float, pin_x: float) -> dict:
+    """The string with no tangent point left on the cam's track: fully unwound, straight from the nock to the start of
+    the track (arc length 0, its fixed end). ``_primary_wrap``'s length, continuous with it where the wrap reaches 0."""
+    rad = math.radians(phi_deg)
+    c, s = math.cos(rad), math.sin(rad)
+    t = np.array([axle[0] + track_start[0] * c - track_start[1] * s, axle[1] + track_start[0] * s + track_start[1] * c])
+    pc = np.array([pin_x, pin_y], float)
+    u = np.array([-1.0, 0.0])
+    for _ in range(6):
+        q = pc + pin_r * np.array([u[1], -u[0]])
+        span = float(np.hypot(*(q - t)))
+        u = (q - t) / span
+    return {"L": float(pin_y + pin_r * math.acos(float(np.clip(-u[1], -1.0, 1.0))) + span), "t": t}
+
+
 def past_wrap_table(fam: Any, beta: np.ndarray, cam_polyline: tuple, poses: list[PastPose],
                     s_min: float = -40.0, s_step_near: float = 1.0, s_step_far: float = 2.0,
-                    pose_every: int = 3) -> dict:
+                    pose_every: int = 3, tangents: bool = False) -> dict:
     """``model.build_wrap_table`` with the solved past-brace poses in place of the linear ones (every grid point
-    computed, mask kept, no band). The family's poses are the same as build_wrap_table's."""
+    computed, mask kept, no band). The family's poses are the same as build_wrap_table's. ``tangents``
+    (DRYFIRE-RING): also ``tangent_xy``, where the string leaves the cam for that nock (frame B; NaN where not
+    computed), for drawing a string whose nock is far from the bow's static draw; and where a row's wrap runs out going
+    forward (a half-drawn bow with its nock far in front of brace: the string is off the track), ``_unwound``'s length,
+    accepted only if it joins the row's last wrapped length within the nock's own step (counted in ``unwound``)."""
     from px2_twin.sims.draw_force.sim import _primary_wrap
 
     p1, s1, tau1 = cam_polyline
@@ -256,13 +275,26 @@ def past_wrap_table(fam: Any, beta: np.ndarray, cam_polyline: tuple, poses: list
     s_grid = np.r_[np.arange(float(s_min), 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far),
                    float(s[-1])]
     dl = np.full((len(rows), len(s_grid)), np.nan)
+    tan = np.full((len(rows), len(s_grid), 2), np.nan)
     for a, (_b, axle, phi) in enumerate(rows):
         for j, sn in enumerate(s_grid):
             try:
-                dl[a, j] = _primary_wrap(p1, s1, tau1, fam.kink_y, fam.pin_r, axle, phi,
-                                         fam.x_brace - float(sn) + fam.pin_r)["L"] - fam.Lp
+                w = _primary_wrap(p1, s1, tau1, fam.kink_y, fam.pin_r, axle, phi, fam.x_brace - float(sn) + fam.pin_r)
+                dl[a, j] = w["L"] - fam.Lp
+                tan[a, j] = w["t"]
             except Exception:  # noqa: BLE001
                 pass
+    unwound = 0
+    if tangents:
+        for a, (_b, axle, phi) in enumerate(rows):
+            g = np.where(~np.isnan(dl[a]))[0]
+            for j in range(int(g[0]) - 1, -1, -1) if len(g) else ():
+                w = _unwound(np.asarray(p1[0], float), fam.kink_y, fam.pin_r, axle, phi,
+                             fam.x_brace - float(s_grid[j]) + fam.pin_r)
+                if abs(w["L"] - fam.Lp - dl[a, j + 1]) > 1.05 * float(s_grid[j + 1] - s_grid[j]):
+                    break  # not the same string: left as not computed
+                dl[a, j], tan[a, j] = w["L"] - fam.Lp, w["t"]
+                unwound += 1
     computed = ~np.isnan(dl)
     for a in range(len(rows)):
         row = dl[a]
@@ -271,9 +303,12 @@ def past_wrap_table(fam: Any, beta: np.ndarray, cam_polyline: tuple, poses: list
             continue
         g = np.where(good)[0]
         row[~good] = np.interp(s_grid[~good], s_grid[g], row[g])
-    return {"beta": np.array([r[0] for r in rows]), "s": s_grid, "delta": dl, "filled": int((~computed).sum()),
-            "skipped": 0, "band_mm": None, "pose_every": pose_every, "computed": computed,
-            "geometry": "DRY-PAST solved past-brace poses"}
+    out = {"beta": np.array([r[0] for r in rows]), "s": s_grid, "delta": dl, "filled": int((~computed).sum()),
+           "skipped": 0, "band_mm": None, "pose_every": pose_every, "computed": computed,
+           "geometry": "DRY-PAST solved past-brace poses"}
+    if tangents:
+        out["tangent_xy"], out["unwound"] = tan, unwound
+    return out
 
 
 SEAM_MM = 1.0  # past-brace columns blended to the family's brace values over this much beta (see fields_past_brace)

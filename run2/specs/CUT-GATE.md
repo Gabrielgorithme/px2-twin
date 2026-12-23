@@ -6,6 +6,8 @@ Precut item 10 and audit 12-21: parts are cut only when the twin matches the CAD
 ## Inputs to use, not re-derive
 - CAD-RESYNC-NEXT's result; `python -m px2_twin.cad_stale`; `data/cad_sync/pending/`; `C:/PX2work/run2_state/FOLLOW_UPS.md`; the handoffs of this queue; `docs/mfg/`.
 
+- `docs/reviews/LOADPATH_CHECK_2026-12-22.md`: the cam bore has no bearing fit yet (maker R6, 9.975 to 9.984 mm, against the lock's ">= dia 10" for his expanding pin); all eight riser M4x18 in 12.9 at about 3 N·m with a witness line.
+
 ## Lock lines
 DESIGN_LOCK "Design target and limits"; `run2/lock/7_order_and_later.md`.
 
@@ -36,8 +38,9 @@ Every machined part is ready or blocked with one reason and the task or answer t
 - Audit tier hint: light
 
 ## Order to respect
+- The cams stay blocked until CAM-STRONGER and the CAD edit after it are done.
 - The delivered nut's catch is gauged before the sear's nose-dowel holes are drilled (NUT-CATCH-REAL). If its remedy is ever used (holes about 0.10 mm lower), the wall and stress at that hole are checked first (SEAR-EDGE: u_f 0.745 there).
-- Nothing is machined from `OneDrive\PX2\STEP` before CAD-RESYNC-NEXT step 2b renewed it.
+- The files in `OneDrive\PX2\STEP` are older than his CAD and the run does not renew them (Gabriel 12-22: "Don't export for machining"): the table says "from his CAD, not from the STEP folder" and names the stale files.
 
 ## Depends on
 - CAD-RESYNC-NEXT: the last read of his CAD.

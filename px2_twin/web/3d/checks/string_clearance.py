@@ -1,12 +1,16 @@
 """TWIN-UI2: does a drawn string go into a part? Every string and cable shape of a twin answer, drawn as the viewer draws
 it (a tube of the string's diameter on the payload polyline), against every CAD part posed as the viewer poses it
-(rigid parts: T = pose(u) o cad_pose^-1, px2_twin/web/3d/animate.js; static parts at their CAD pose; the bent limbs
-and the hidden CAD string bodies are left out).
+(rigid parts: T = pose(u) o cad_pose^-1, px2_twin/web/3d/animate.js; static parts at their CAD pose; the bent limbs,
+the hidden CAD string bodies and the hidden CAD bolt are left out).
 
 For each sample, shape and part the depth is how far the tube's surface goes into the part:
     depth = r - d     when the polyline (the drawn centreline) is outside the part, d its distance to the surface;
     depth = r + d     when the polyline itself is inside the part (the path is wrong there, not only the radius).
 A depth above r means the drawn centreline is inside the part: the payload path, not the drawing, is wrong there.
+
+Inside is the winding number of the merged mesh (`closed_mesh`, `worst_depth`). Until DRYFIRE-RING and
+TEST-TRUTH (12-22) the raw GLB mesh had to be watertight; no GLB node is (each face carries its own vertices), so every
+depth was capped at r.
 
     python -m px2_twin.web.3d.checks.string_clearance --payload scratch/payload.json --out audit_out/string_clearance.json
     python -m px2_twin.web.3d.checks.string_clearance --url http://127.0.0.1:8794   (asks the server for the answer)
@@ -21,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 import time
 import urllib.request
@@ -83,23 +88,65 @@ def _closest_on_triangles(p: np.ndarray, A: np.ndarray, B: np.ndarray, C: np.nda
     return np.linalg.norm(p - Q, axis=1)
 
 
-def distance_inside(tri: np.ndarray, pts: np.ndarray, reach: float) -> tuple[np.ndarray, np.ndarray]:
-    """Unsigned distance of each point to the triangle soup tri (n, 3, 3) (capped at reach + 1) and whether it is
-    inside (generalised winding number > 0.5; the CAD meshes are closed solids)."""
+CAD_BOLT = re.compile(r"Bolt_B\d+|BoltFletch")  # the CAD's own bolt: the viewer hides it (animate.js hideCadBolt), shot.js draws the bolt
+OPEN_TOL = 0.05  # how far from a whole number the winding number may be before "inside" is called unknown
+
+
+def closed_mesh(m) -> tuple[np.ndarray, bool]:
+    """Triangles of the mesh with its duplicate vertices merged, and whether it is then watertight. A GLB splits the
+    vertices at every face border (own normals), so an unmerged CAD solid never tests watertight."""
+    m = m.copy()
+    m.merge_vertices(merge_tex=True, merge_norm=True)
+    return np.asarray(m.triangles), bool(m.is_watertight)
+
+
+def winding(tri: np.ndarray, p: np.ndarray) -> float:
+    """Generalised winding number of the triangles (n, 3, 3) about point p: 0 outside, +-1 inside a closed solid."""
+    a, b, c = tri[:, 0] - p, tri[:, 1] - p, tri[:, 2] - p
+    la, lb, lc = np.linalg.norm(a, axis=1), np.linalg.norm(b, axis=1), np.linalg.norm(c, axis=1)
+    num = (a * np.cross(b, c)).sum(1)
+    den = la * lb * lc + (a * b).sum(1) * lc + (b * c).sum(1) * la + (c * a).sum(1) * lb
+    return float(np.arctan2(num, den).sum() / (2 * np.pi))
+
+
+def distance_winding(tri: np.ndarray, pts: np.ndarray, reach: float) -> tuple[np.ndarray, np.ndarray]:
+    """Unsigned distance of each point to the triangle soup tri (n, 3, 3) (capped at reach + 1) and its winding number.
+    A point with no triangle within reach, less than reach from a previous such point, has the same winding number (no
+    surface between them): it is carried over, not computed again."""
     A, B, C = tri[:, 0], tri[:, 1], tri[:, 2]
     lo, hi = tri.min(1), tri.max(1)
     dist = np.full(len(pts), reach + 1.0)
-    inside = np.zeros(len(pts), bool)
+    w = np.zeros(len(pts))
+    far = None  # index of the previous point when it had no triangle within reach
     for k, p in enumerate(pts):
         near = np.all((lo <= p + reach) & (hi >= p - reach), axis=1)
         if near.any():
             dist[k] = _closest_on_triangles(p, A[near], B[near], C[near]).min()
-        a, b, c = A - p, B - p, C - p
-        la, lb, lc = np.linalg.norm(a, axis=1), np.linalg.norm(b, axis=1), np.linalg.norm(c, axis=1)
-        num = (a * np.cross(b, c)).sum(1)
-        den = la * lb * lc + (a * b).sum(1) * lc + (b * c).sum(1) * la + (c * a).sum(1) * lb
-        inside[k] = abs(np.arctan2(num, den).sum() / (2 * np.pi)) > 0.5
-    return dist, inside
+            w[k], far = winding(tri, p), None
+        else:
+            w[k] = w[far] if far is not None and np.linalg.norm(p - pts[far]) < reach else winding(tri, p)
+            far = k
+    return dist, w
+
+
+def distance_inside(tri: np.ndarray, pts: np.ndarray, reach: float) -> tuple[np.ndarray, np.ndarray]:
+    """distance_winding's distance, and whether each point is inside (winding number > 0.5: a closed solid)."""
+    dist, w = distance_winding(tri, pts, reach)
+    return dist, np.abs(w) > 0.5
+
+
+def worst_depth(tri: np.ndarray, watertight: bool, pts: np.ndarray, r: float) -> tuple[np.ndarray, int, bool | None]:
+    """Depth of a tube of radius r about each point into the part, the deepest point's index and whether its centre is
+    inside. On a mesh still open after merging (hairline slits at a few edges) the winding number answers where it is
+    a whole number within OPEN_TOL; None where it is not: the depth is then a lower bound."""
+    d, w = distance_winding(tri, pts, r)
+    known = np.full(len(pts), True) if watertight else np.abs(w - np.round(w)) <= OPEN_TOL
+    inside = known & (np.abs(w) > 0.5)
+    for k in np.flatnonzero(inside & (d > r)):  # beyond its reach the distance is capped or too large
+        d[k] = _closest_on_triangles(pts[k], tri[:, 0], tri[:, 1], tri[:, 2]).min()
+    depth = np.where(inside, r + d, r - d)
+    k = int(np.argmax(depth))
+    return depth, k, (bool(inside[k]) if known[k] else None)
 
 
 def fetch(url: str) -> dict:
@@ -134,12 +181,13 @@ def main(argv=None) -> int:
     node_part = {n: pid for pid, p in pm["parts"].items() if p.get("animated") for n in p["nodes"]}
     meshes = {}
     for n in sc.graph.nodes_geometry:
-        if n in string_nodes or n in limb_nodes:
+        if n in string_nodes or n in limb_nodes or CAD_BOLT.match(n):
             continue
         T, g = sc.graph[n]
         m = sc.geometry[g].copy()
         m.apply_transform(T)
-        meshes[n] = (np.asarray(m.triangles), m.bounds, m.is_watertight)
+        tri, wt = closed_mesh(m)
+        meshes[n] = (tri, m.bounds, wt)
     cad_inv = {pid: np.linalg.inv(pose_matrix(p["cad_pose"])) for pid, p in pm["parts"].items() if p.get("animated")}
     role_of = {sid: b["role"] for b in pm["string"]["bodies"] for sid in b["contract_shapes"]}
     hits = []
@@ -155,7 +203,7 @@ def main(argv=None) -> int:
                 continue
             r = (a.d_mm if a.d_mm else spec["runs"][role]["d_mm"]) / 2
             X = densify(np.asarray(sh["points_B"], float), a.step)
-            for n, (m, bb, wt) in meshes.items():
+            for n, (m, bb, solid) in meshes.items():
                 pid = node_part.get(n)
                 if pid and pid not in Minv:
                     continue  # no pose at this sample: the viewer holds or shows the CAD pose; not checked
@@ -164,14 +212,10 @@ def main(argv=None) -> int:
                 if not inb.any():
                     continue
                 Yc = Y[inb]
-                d, inside = distance_inside(m, Yc, r)
-                if not wt:
-                    inside[:] = False
-                depth = np.where(inside, r + d, r - d)
-                k = int(np.argmax(depth))
+                depth, k, centre_in = worst_depth(m, solid, Yc, r)
                 if depth[k] > a.tol:
                     hits.append({"i": i, "phase": s["phase"], "segment": s.get("segment"), "shape": sid, "node": n, "part": pid or "static",
-                                 "depth_mm": round(float(depth[k]), 3), "r_mm": r, "centre_inside": bool(inside[k]),
+                                 "depth_mm": round(float(depth[k]), 3), "r_mm": r, "centre_inside": centre_in, "mesh_closed": solid,
                                  "at_B": [round(float(v), 2) for v in X[inb][k]], "n_pts": int((depth > a.tol).sum()), "basis": sh.get("basis")})
     # one line per (shape, node, segment): the worst sample
     groups = {}
@@ -190,7 +234,7 @@ def main(argv=None) -> int:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(txt, encoding="utf-8", newline="\n")
     for g in rows:
-        print(f"{g['shape']:24s} {g['node']:30s} {g['segment']:14s} depth {g['depth_mm']:6.3f} (r {g['r_mm']:.3f}) centre_inside {g['centre_inside']!s:5s} at {g['at_B']} samples {g['samples']}")
+        print(f"{g['shape']:24s} {g['node']:30s} {g['segment']:14s} depth {g['depth_mm']:6.3f} (r {g['r_mm']:.3f}) centre_inside {g['centre_inside']!s:5s} mesh_closed {g['mesh_closed']!s:5s} at {g['at_B']} samples {g['samples']}")
     print(f"{len(rows)} groups, {len(hits)} sample hits; spec: {spec['source']}", file=sys.stderr)
     return 0
 

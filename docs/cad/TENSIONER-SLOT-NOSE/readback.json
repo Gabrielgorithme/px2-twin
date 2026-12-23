@@ -1,0 +1,25 @@
+{
+ "volume_mm3": 21310.371,
+ "mass_g": 59.882,
+ "bodies": 1,
+ "feature_errors": [],
+ "whats_wrong": [],
+ "underdefined_sketches": [],
+ "material": "7075-T6 (SN)",
+ "dims_mm": {
+  "D2@Sketch10": 10.0,
+  "D3@Sketch10": 10.45,
+  "D7@Sketch10": 51.987,
+  "D1@Sketch7": 3.05,
+  "D4@Sketch7": 7.158,
+  "D5@Sketch7": 5.0,
+  "D12@Sketch6": 3.0,
+  "D1@Fillet_RearCornerEdge": 1.5,
+  "D1@Fillet25": 3.5,
+  "D1@Fillet_RootIn": 1.5,
+  "D1@Fillet_RootOut": 1.5
+ },
+ "inventory_diff": [
+  "body 0: convex R7.450 faces 4 -> 0"
+ ]
+}

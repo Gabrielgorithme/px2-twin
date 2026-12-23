@@ -1,0 +1,1465 @@
+{
+ "governing_vm_MPa_scaled_by_block_force": {
+  "stiff_gent_408": 227.2,
+  "stiff_gent_600": 299.3,
+  "stiff_secant_408": 305.0,
+  "stiff_secant_600": 401.8,
+  "nominal_secant_408": 254.3,
+  "nominal_secant_600": 334.9
+ },
+ "_labels": "geometry measured (CAD STEP); loads simulated (Winkler law, estimate) and assumed (width split, inertia shares); stresses simulated (CalculiX C3D10, tools/fe).",
+ "steps": {
+  "rounded": [
+   "docs/fe/inputs/Sear_2026-12-21.step",
+   "2c8d34051c30e74307dfa16e003f1c4b246f05e17bf33480a1a7c496a5f9658c"
+  ],
+  "control": [
+   "docs/fe/inputs/Sear_2026-12-20.step",
+   "2bab70a7d77d961f4c03f30593c5de5eec36fe3a8d416ff228202f3f29003c3c"
+  ]
+ },
+ "limits_MPa": {
+  "408": 338.0,
+  "600": 460.0
+ },
+ "old_keys_sear_cad_s20": {
+  "408": "c4aeac22202afe5a",
+  "600": "6181aa05c48e66c9",
+  "600_fine": "b464a1eccd8ae697"
+ },
+ "new": {
+  "408": {
+   "face foot R1.5": {
+    "vm_MPa": 239.5,
+    "at_B": [
+     -196.287,
+     -1.149,
+     14.618
+    ],
+    "u": 0.709
+   },
+   "nose-arm corner": {
+    "vm_MPa": 305.0,
+    "at_B": [
+     -192.725,
+     -3.499,
+     18.326
+    ],
+    "u": 0.902
+   },
+   "nose-dowel bore": {
+    "vm_MPa": 262.6,
+    "at_B": [
+     -193.063,
+     -3.45,
+     14.121
+    ],
+    "u": 0.777
+   },
+   "outer junction": {
+    "vm_MPa": 56.7,
+    "at_B": [
+     -195.485,
+     -3.5,
+     19.371
+    ],
+    "u": 0.168
+   },
+   "pivot bore": {
+    "vm_MPa": 102.7,
+    "at_B": [
+     -196.861,
+     0.0,
+     10.048
+    ],
+    "u": 0.304
+   },
+   "roller-axle bore": {
+    "vm_MPa": 290.1,
+    "at_B": [
+     -201.28,
+     -3.893,
+     1.087
+    ],
+    "u": 0.858
+   },
+   "axle-lug layer step": {
+    "vm_MPa": 189.9,
+    "at_B": [
+     -202.113,
+     -3.404,
+     4.374
+    ],
+    "u": 0.562
+   },
+   "lock-pin bore": {
+    "vm_MPa": 91.7,
+    "at_B": [
+     -197.393,
+     -0.656,
+     7.026
+    ],
+    "u": 0.271
+   }
+  },
+  "600": {
+   "face foot R1.5": {
+    "vm_MPa": 316.1,
+    "at_B": [
+     -196.273,
+     -1.255,
+     14.642
+    ],
+    "u": 0.687
+   },
+   "nose-arm corner": {
+    "vm_MPa": 394.5,
+    "at_B": [
+     -192.719,
+     -3.498,
+     18.325
+    ],
+    "u": 0.858
+   },
+   "nose-dowel bore": {
+    "vm_MPa": 342.4,
+    "at_B": [
+     -193.1,
+     -3.425,
+     14.173
+    ],
+    "u": 0.744
+   },
+   "outer junction": {
+    "vm_MPa": 80.6,
+    "at_B": [
+     -195.485,
+     -3.5,
+     19.371
+    ],
+    "u": 0.175
+   },
+   "pivot bore": {
+    "vm_MPa": 135.0,
+    "at_B": [
+     -196.861,
+     0.0,
+     10.048
+    ],
+    "u": 0.293
+   },
+   "roller-axle bore": {
+    "vm_MPa": 382.1,
+    "at_B": [
+     -201.291,
+     -3.904,
+     1.153
+    ],
+    "u": 0.831
+   },
+   "axle-lug layer step": {
+    "vm_MPa": 250.1,
+    "at_B": [
+     -202.113,
+     -3.404,
+     4.374
+    ],
+    "u": 0.544
+   },
+   "lock-pin bore": {
+    "vm_MPa": 122.0,
+    "at_B": [
+     -197.4,
+     -0.092,
+     7.038
+    ],
+    "u": 0.265
+   }
+  }
+ },
+ "convergence_408": {
+  "rounded": {
+   "face foot R1.5": {
+    "A": 238.8,
+    "B": 240.5,
+    "C": 239.5,
+    "B_to_C_pct": -0.42
+   },
+   "nose-arm corner": {
+    "A": 296.2,
+    "B": 298.7,
+    "C": 305.0,
+    "B_to_C_pct": 2.11
+   },
+   "nose-dowel bore": {
+    "A": 261.2,
+    "B": 259.1,
+    "C": 262.6,
+    "B_to_C_pct": 1.35
+   },
+   "outer junction": {
+    "A": 56.2,
+    "B": 59.4,
+    "C": 56.7,
+    "B_to_C_pct": -4.55
+   },
+   "pivot bore": {
+    "A": 102.7,
+    "B": 103.0,
+    "C": 102.7,
+    "B_to_C_pct": -0.29
+   },
+   "roller-axle bore": {
+    "A": 287.3,
+    "B": 291.1,
+    "C": 290.1,
+    "B_to_C_pct": -0.34
+   },
+   "axle-lug layer step": {
+    "A": 194.3,
+    "B": 194.2,
+    "C": 189.9,
+    "B_to_C_pct": -2.21
+   },
+   "lock-pin bore": {
+    "A": 93.5,
+    "B": 92.8,
+    "C": 91.7,
+    "B_to_C_pct": -1.19
+   }
+  },
+  "control": {
+   "face foot R1.5": {
+    "A": 242.5
+   },
+   "nose-arm corner": {
+    "A": 254.1
+   },
+   "nose-dowel bore": {
+    "A": 305.7
+   },
+   "outer junction": {
+    "A": 62.1
+   },
+   "pivot bore": {
+    "A": 102.2
+   },
+   "roller-axle bore": {
+    "A": 285.5
+   },
+   "axle-lug layer step": {
+    "A": 256.6
+   },
+   "lock-pin bore": {
+    "A": 93.2
+   }
+  }
+ },
+ "runs": {
+  "rounded_408_A": {
+   "loads": {
+    "F_face_half": [
+     557.6408394449559,
+     64.52124650862052
+    ],
+    "F_total": 866.1,
+    "lever": 7.86202517030366,
+    "T_all": -6809.3,
+    "T_half": -4413.435185185187,
+    "I_total": 3.295948280254777e-07,
+    "T_own": 788.1594458245087,
+    "F_axle": [
+     166.17764634502683,
+     -131.84691051266438
+    ],
+    "F_nose": [
+     -31.98088940367412,
+     20.992939991008356
+    ],
+    "F_lock": [
+     195.92739887840406,
+     -182.0546709544554
+    ],
+    "T_lock": 1042.080972924034
+   },
+   "key": "6d8579962e3f5527",
+   "n_nodes": 171783,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (tangential stabilizer) (1 nodes): carries 24.65 N (2.7% > 2% of 916.7 N load, vector (24.64, 4.441e-16, -0.8109) N) \u2014 primary load path is shorted to ground"
+   ],
+   "reaction_audit": {
+    "applied_N": [
+     887.7649952647125,
+     -3.365638007819718e-11,
+     -228.38739496740484
+    ],
+    "applied_mag_N": 916.6719636802211,
+    "ref_load_N": 916.6719636802211,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -887.7021239673288,
+     0.06651812,
+     228.49110414720926
+    ],
+    "total_reaction_mag_N": 916.6369237572627,
+    "equilibrium_residual_N": [
+     0.06287129738370822,
+     0.06651811996634362,
+     0.10370917980441163
+    ],
+    "equilibrium_error_N": 0.1383222841564993,
+    "equilibrium_error_pct": 0.015089616529905427,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "pivot pin (radial)",
+      "dofs": "x",
+      "n_nodes": 2006,
+      "stabilizer": false,
+      "force_N": [
+       -887.7025728035219,
+       -0.409326,
+       228.49114179978417
+      ],
+      "mag_N": 916.6374567901617,
+      "pct_of_applied": 99.99623563374614
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "split face (axial)",
+      "dofs": "z",
+      "n_nodes": 4095,
+      "stabilizer": false,
+      "force_N": [
+       -9.109625389453873,
+       0.06651812,
+       2.8050122500812686
+      ],
+      "mag_N": 9.531935434085616,
+      "pct_of_applied": 1.0398414931135398
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "tangential stabilizer",
+      "dofs": "y",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       24.64087066796636,
+       4.440892e-16,
+       -0.8109159252303761
+      ],
+      "mag_N": 24.654210429726547,
+      "pct_of_applied": 2.6895346870592314
+     }
+    },
+    "leaking_stabilizers": [
+     "FIX2"
+    ]
+   },
+   "bore_share_selected": {
+    "pivot": 1.0,
+    "nose": 1.0,
+    "axle": 1.0,
+    "lock": 1.0
+   },
+   "spots": {
+    "face foot R1.5": {
+     "vm_MPa": 238.8,
+     "at_B": [
+      -196.299,
+      -1.865,
+      14.594
+     ]
+    },
+    "nose-arm corner": {
+     "vm_MPa": 296.2,
+     "at_B": [
+      -192.752,
+      -3.494,
+      18.341
+     ]
+    },
+    "nose-dowel bore": {
+     "vm_MPa": 261.2,
+     "at_B": [
+      -193.088,
+      -3.434,
+      14.155
+     ]
+    },
+    "outer junction": {
+     "vm_MPa": 56.2,
+     "at_B": [
+      -195.459,
+      -3.5,
+      19.378
+     ]
+    },
+    "pivot bore": {
+     "vm_MPa": 102.7,
+     "at_B": [
+      -196.861,
+      0.0,
+      10.048
+     ]
+    },
+    "roller-axle bore": {
+     "vm_MPa": 287.3,
+     "at_B": [
+      -201.282,
+      -4.288,
+      1.104
+     ]
+    },
+    "axle-lug layer step": {
+     "vm_MPa": 194.3,
+     "at_B": [
+      -202.146,
+      -3.441,
+      4.309
+     ]
+    },
+    "lock-pin bore": {
+     "vm_MPa": 93.5,
+     "at_B": [
+      -197.399,
+      -0.848,
+      7.038
+     ]
+    }
+   },
+   "local_peaks": [
+    {
+     "vm_MPa": 296.2,
+     "at_B": [
+      -192.752,
+      -3.494,
+      18.341
+     ]
+    },
+    {
+     "vm_MPa": 287.3,
+     "at_B": [
+      -201.282,
+      -4.288,
+      1.104
+     ]
+    },
+    {
+     "vm_MPa": 261.2,
+     "at_B": [
+      -193.088,
+      -3.434,
+      14.155
+     ]
+    },
+    {
+     "vm_MPa": 238.8,
+     "at_B": [
+      -196.299,
+      -1.865,
+      14.594
+     ]
+    },
+    {
+     "vm_MPa": 237.8,
+     "at_B": [
+      -196.228,
+      -0.259,
+      14.751
+     ]
+    },
+    {
+     "vm_MPa": 236.4,
+     "at_B": [
+      -196.264,
+      -2.929,
+      14.664
+     ]
+    },
+    {
+     "vm_MPa": 234.9,
+     "at_B": [
+      -196.222,
+      -3.971,
+      14.753
+     ]
+    },
+    {
+     "vm_MPa": 225.8,
+     "at_B": [
+      -201.288,
+      -5.25,
+      0.824
+     ]
+    }
+   ]
+  },
+  "rounded_408_B": {
+   "loads": {
+    "F_face_half": [
+     557.6408394449559,
+     64.52124650862052
+    ],
+    "F_total": 866.1,
+    "lever": 7.86202517030366,
+    "T_all": -6809.3,
+    "T_half": -4413.435185185187,
+    "I_total": 3.295948280254777e-07,
+    "T_own": 788.1594458245087,
+    "F_axle": [
+     166.17764634502683,
+     -131.84691051266438
+    ],
+    "F_nose": [
+     -31.98088940367412,
+     20.992939991008356
+    ],
+    "F_lock": [
+     195.92739887840406,
+     -182.0546709544554
+    ],
+    "T_lock": 1042.080972924034
+   },
+   "key": "b13dd3974818c72c",
+   "n_nodes": 197450,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (tangential stabilizer) (1 nodes): carries 24.77 N (2.7% > 2% of 916.7 N load, vector (24.77, -1.332e-15, -0.06425) N) \u2014 primary load path is shorted to ground"
+   ],
+   "reaction_audit": {
+    "applied_N": [
+     887.7649952647133,
+     -3.368617833136335e-11,
+     -228.38739496757884
+    ],
+    "applied_mag_N": 916.6719636802651,
+    "ref_load_N": 916.6719636802651,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -887.7027520934408,
+     0.06651812,
+     228.48598818224383
+    ],
+    "total_reaction_mag_N": 916.636256807762,
+    "equilibrium_residual_N": [
+     0.06224317127248469,
+     0.06651811996631382,
+     0.09859321466498727
+    ],
+    "equilibrium_error_N": 0.13423671119289626,
+    "equilibrium_error_pct": 0.014643920236630907,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "pivot pin (radial)",
+      "dofs": "x",
+      "n_nodes": 2734,
+      "stabilizer": false,
+      "force_N": [
+       -887.7027627043274,
+       -0.3910625,
+       228.48600292390074
+      ],
+      "mag_N": 916.636351763836,
+      "pct_of_applied": 99.99611508611149
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "split face (axial)",
+      "dofs": "z",
+      "n_nodes": 4201,
+      "stabilizer": false,
+      "force_N": [
+       -9.218966568904355,
+       0.06651812,
+       2.954302686414246
+      ],
+      "mag_N": 9.680995487129353,
+      "pct_of_applied": 1.0561024958439855
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "tangential stabilizer",
+      "dofs": "y",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       24.774569974514748,
+       -1.332268e-15,
+       -0.06424716617380351
+      ],
+      "mag_N": 24.774653279521168,
+      "pct_of_applied": 2.7026738311113614
+     }
+    },
+    "leaking_stabilizers": [
+     "FIX2"
+    ]
+   },
+   "bore_share_selected": {
+    "pivot": 1.0,
+    "nose": 1.0,
+    "axle": 1.0,
+    "lock": 1.0
+   },
+   "spots": {
+    "face foot R1.5": {
+     "vm_MPa": 240.5,
+     "at_B": [
+      -196.255,
+      -1.204,
+      14.682
+     ]
+    },
+    "nose-arm corner": {
+     "vm_MPa": 298.7,
+     "at_B": [
+      -192.76,
+      -3.496,
+      18.34
+     ]
+    },
+    "nose-dowel bore": {
+     "vm_MPa": 259.1,
+     "at_B": [
+      -193.1,
+      -3.425,
+      14.172
+     ]
+    },
+    "outer junction": {
+     "vm_MPa": 59.4,
+     "at_B": [
+      -195.485,
+      -3.5,
+      19.371
+     ]
+    },
+    "pivot bore": {
+     "vm_MPa": 103.0,
+     "at_B": [
+      -196.861,
+      0.0,
+      10.048
+     ]
+    },
+    "roller-axle bore": {
+     "vm_MPa": 291.1,
+     "at_B": [
+      -201.282,
+      -3.968,
+      1.102
+     ]
+    },
+    "axle-lug layer step": {
+     "vm_MPa": 194.2,
+     "at_B": [
+      -202.131,
+      -3.419,
+      4.346
+     ]
+    },
+    "lock-pin bore": {
+     "vm_MPa": 92.8,
+     "at_B": [
+      -197.386,
+      -0.474,
+      7.009
+     ]
+    }
+   },
+   "local_peaks": [
+    {
+     "vm_MPa": 298.7,
+     "at_B": [
+      -192.76,
+      -3.496,
+      18.34
+     ]
+    },
+    {
+     "vm_MPa": 291.1,
+     "at_B": [
+      -201.282,
+      -3.968,
+      1.102
+     ]
+    },
+    {
+     "vm_MPa": 282.8,
+     "at_B": [
+      -201.294,
+      -4.968,
+      1.174
+     ]
+    },
+    {
+     "vm_MPa": 259.1,
+     "at_B": [
+      -193.1,
+      -3.425,
+      14.172
+     ]
+    },
+    {
+     "vm_MPa": 240.5,
+     "at_B": [
+      -196.255,
+      -1.204,
+      14.682
+     ]
+    },
+    {
+     "vm_MPa": 238.8,
+     "at_B": [
+      -196.286,
+      -2.294,
+      14.62
+     ]
+    },
+    {
+     "vm_MPa": 234.1,
+     "at_B": [
+      -196.278,
+      -3.376,
+      14.634
+     ]
+    },
+    {
+     "vm_MPa": 231.0,
+     "at_B": [
+      -196.258,
+      -0.129,
+      14.675
+     ]
+    }
+   ]
+  },
+  "rounded_408_C": {
+   "loads": {
+    "F_face_half": [
+     557.6408394449559,
+     64.52124650862052
+    ],
+    "F_total": 866.1,
+    "lever": 7.86202517030366,
+    "T_all": -6809.3,
+    "T_half": -4413.435185185187,
+    "I_total": 3.295948280254777e-07,
+    "T_own": 788.1594458245087,
+    "F_axle": [
+     166.17764634502683,
+     -131.84691051266438
+    ],
+    "F_nose": [
+     -31.98088940367412,
+     20.992939991008356
+    ],
+    "F_lock": [
+     195.92739887840406,
+     -182.0546709544554
+    ],
+    "T_lock": 1042.080972924034
+   },
+   "key": "ba172913a380944d",
+   "n_nodes": 259173,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (tangential stabilizer) (1 nodes): carries 25.09 N (2.7% > 2% of 916.7 N load, vector (24.68, -3.331e-16, 4.495) N) \u2014 primary load path is shorted to ground"
+   ],
+   "reaction_audit": {
+    "applied_N": [
+     887.7649952647088,
+     -4.4452265497284694e-11,
+     -228.38739496747456
+    ],
+    "applied_mag_N": 916.6719636802347,
+    "ref_load_N": 916.6719636802347,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -887.7031137740835,
+     0.06651812,
+     228.48211602446375
+    ],
+    "total_reaction_mag_N": 916.6356418838841,
+    "equilibrium_residual_N": [
+     0.061881490625296465,
+     0.06651811995554774,
+     0.09472105698918654
+    ],
+    "equilibrium_error_N": 0.13124807732526222,
+    "equilibrium_error_pct": 0.014317889335060525,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "pivot pin (radial)",
+      "dofs": "x",
+      "n_nodes": 4046,
+      "stabilizer": false,
+      "force_N": [
+       -887.7030533440484,
+       -0.381367,
+       228.4821437548167
+      ],
+      "mag_N": 916.6356671938594,
+      "pct_of_applied": 99.99604040618526
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "split face (axial)",
+      "dofs": "z",
+      "n_nodes": 4210,
+      "stabilizer": false,
+      "force_N": [
+       -9.097631039178673,
+       0.06651812,
+       2.7180095842209178
+      ],
+      "mag_N": 9.495203593669402,
+      "pct_of_applied": 1.0358344064051292
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "tangential stabilizer",
+      "dofs": "y",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       24.680430002489754,
+       -3.330669e-16,
+       4.494911171641918
+      ],
+      "mag_N": 25.086407705144783,
+      "pct_of_applied": 2.73668320829061
+     }
+    },
+    "leaking_stabilizers": [
+     "FIX2"
+    ]
+   },
+   "bore_share_selected": {
+    "pivot": 1.0,
+    "nose": 1.0,
+    "axle": 1.0,
+    "lock": 1.0
+   },
+   "spots": {
+    "face foot R1.5": {
+     "vm_MPa": 239.5,
+     "at_B": [
+      -196.287,
+      -1.149,
+      14.618
+     ]
+    },
+    "nose-arm corner": {
+     "vm_MPa": 305.0,
+     "at_B": [
+      -192.725,
+      -3.499,
+      18.326
+     ]
+    },
+    "nose-dowel bore": {
+     "vm_MPa": 262.6,
+     "at_B": [
+      -193.063,
+      -3.45,
+      14.121
+     ]
+    },
+    "outer junction": {
+     "vm_MPa": 56.7,
+     "at_B": [
+      -195.485,
+      -3.5,
+      19.371
+     ]
+    },
+    "pivot bore": {
+     "vm_MPa": 102.7,
+     "at_B": [
+      -196.861,
+      0.0,
+      10.048
+     ]
+    },
+    "roller-axle bore": {
+     "vm_MPa": 290.1,
+     "at_B": [
+      -201.28,
+      -3.893,
+      1.087
+     ]
+    },
+    "axle-lug layer step": {
+     "vm_MPa": 189.9,
+     "at_B": [
+      -202.113,
+      -3.404,
+      4.374
+     ]
+    },
+    "lock-pin bore": {
+     "vm_MPa": 91.7,
+     "at_B": [
+      -197.393,
+      -0.656,
+      7.026
+     ]
+    }
+   },
+   "local_peaks": [
+    {
+     "vm_MPa": 305.0,
+     "at_B": [
+      -192.725,
+      -3.499,
+      18.326
+     ]
+    },
+    {
+     "vm_MPa": 290.1,
+     "at_B": [
+      -201.28,
+      -3.893,
+      1.087
+     ]
+    },
+    {
+     "vm_MPa": 278.7,
+     "at_B": [
+      -201.282,
+      -4.969,
+      1.089
+     ]
+    },
+    {
+     "vm_MPa": 262.6,
+     "at_B": [
+      -193.063,
+      -3.45,
+      14.121
+     ]
+    },
+    {
+     "vm_MPa": 239.5,
+     "at_B": [
+      -196.287,
+      -1.149,
+      14.618
+     ]
+    },
+    {
+     "vm_MPa": 238.4,
+     "at_B": [
+      -196.283,
+      -2.436,
+      14.624
+     ]
+    },
+    {
+     "vm_MPa": 236.8,
+     "at_B": [
+      -196.224,
+      -0.158,
+      14.749
+     ]
+    },
+    {
+     "vm_MPa": 233.8,
+     "at_B": [
+      -196.251,
+      -3.764,
+      14.69
+     ]
+    }
+   ]
+  },
+  "rounded_600_B": {
+   "loads": {
+    "F_face_half": [
+     734.5715664735599,
+     84.99283009084998
+    ],
+    "F_total": 1140.9,
+    "lever": 7.862476991848539,
+    "T_all": -8970.3,
+    "T_half": -5814.083333333332,
+    "I_total": 3.295948280254777e-07,
+    "T_own": 1038.2897914439943,
+    "F_axle": [
+     218.91579766037543,
+     -173.6898567212127
+    ],
+    "F_nose": [
+     -42.13034705737417,
+     27.655261128360078
+    ],
+    "F_lock": [
+     258.1069340694259,
+     -239.83155608693193
+    ],
+    "T_lock": 1372.7958749681216
+   },
+   "key": "f7ad2291130dc146",
+   "n_nodes": 187702,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (tangential stabilizer) (1 nodes): carries 32.73 N (2.7% > 2% of 1207.5 N load, vector (32.72, -3.27e-15, -0.5535) N) \u2014 primary load path is shorted to ground"
+   ],
+   "reaction_audit": {
+    "applied_N": [
+     1169.4639511459895,
+     -4.1382882960249584e-11,
+     -300.8733215889571
+    ],
+    "applied_mag_N": 1207.5473856847032,
+    "ref_load_N": 1207.5473856847032,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -1169.3827207229597,
+     0.08762832,
+     301.00225278268437
+    ],
+    "total_reaction_mag_N": 1207.5008535750212,
+    "equilibrium_residual_N": [
+     0.08123042302986505,
+     0.08762831995861711,
+     0.1289311937272828
+    ],
+    "equilibrium_error_N": 0.17578497319259895,
+    "equilibrium_error_pct": 0.014557190490121049,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "pivot pin (radial)",
+      "dofs": "x",
+      "n_nodes": 2670,
+      "stabilizer": false,
+      "force_N": [
+       -1169.3822523346828,
+       -0.5545191,
+       301.0023093548131
+      ],
+      "mag_N": 1207.5005382208733,
+      "pct_of_applied": 99.99612044509513
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "split face (axial)",
+      "dofs": "z",
+      "n_nodes": 4067,
+      "stabilizer": false,
+      "force_N": [
+       -11.930458164340429,
+       0.08762832,
+       3.675232806530203
+      ],
+      "mag_N": 12.484023666900791,
+      "pct_of_applied": 1.0338330250967422
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "tangential stabilizer",
+      "dofs": "y",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       32.72050996435834,
+       -3.269954e-15,
+       -0.5535229578527928
+      ],
+      "mag_N": 32.72519151957011,
+      "pct_of_applied": 2.7100544382375755
+     }
+    },
+    "leaking_stabilizers": [
+     "FIX2"
+    ]
+   },
+   "bore_share_selected": {
+    "pivot": 1.0,
+    "nose": 1.0,
+    "axle": 1.0,
+    "lock": 1.0
+   },
+   "spots": {
+    "face foot R1.5": {
+     "vm_MPa": 316.1,
+     "at_B": [
+      -196.273,
+      -1.255,
+      14.642
+     ]
+    },
+    "nose-arm corner": {
+     "vm_MPa": 394.5,
+     "at_B": [
+      -192.719,
+      -3.498,
+      18.325
+     ]
+    },
+    "nose-dowel bore": {
+     "vm_MPa": 342.4,
+     "at_B": [
+      -193.1,
+      -3.425,
+      14.173
+     ]
+    },
+    "outer junction": {
+     "vm_MPa": 80.6,
+     "at_B": [
+      -195.485,
+      -3.5,
+      19.371
+     ]
+    },
+    "pivot bore": {
+     "vm_MPa": 135.0,
+     "at_B": [
+      -196.861,
+      0.0,
+      10.048
+     ]
+    },
+    "roller-axle bore": {
+     "vm_MPa": 382.1,
+     "at_B": [
+      -201.291,
+      -3.904,
+      1.153
+     ]
+    },
+    "axle-lug layer step": {
+     "vm_MPa": 250.1,
+     "at_B": [
+      -202.113,
+      -3.404,
+      4.374
+     ]
+    },
+    "lock-pin bore": {
+     "vm_MPa": 122.0,
+     "at_B": [
+      -197.4,
+      -0.092,
+      7.038
+     ]
+    }
+   },
+   "local_peaks": [
+    {
+     "vm_MPa": 394.5,
+     "at_B": [
+      -192.719,
+      -3.498,
+      18.325
+     ]
+    },
+    {
+     "vm_MPa": 382.1,
+     "at_B": [
+      -201.291,
+      -3.904,
+      1.153
+     ]
+    },
+    {
+     "vm_MPa": 366.7,
+     "at_B": [
+      -201.275,
+      -4.937,
+      1.04
+     ]
+    },
+    {
+     "vm_MPa": 342.4,
+     "at_B": [
+      -193.1,
+      -3.425,
+      14.173
+     ]
+    },
+    {
+     "vm_MPa": 316.1,
+     "at_B": [
+      -196.273,
+      -1.255,
+      14.642
+     ]
+    },
+    {
+     "vm_MPa": 312.4,
+     "at_B": [
+      -196.287,
+      -2.275,
+      14.617
+     ]
+    },
+    {
+     "vm_MPa": 311.7,
+     "at_B": [
+      -196.24,
+      0.0,
+      14.711
+     ]
+    },
+    {
+     "vm_MPa": 309.6,
+     "at_B": [
+      -196.251,
+      -3.389,
+      14.691
+     ]
+    }
+   ]
+  },
+  "control_408_A": {
+   "loads": {
+    "F_face_half": [
+     557.6408394449559,
+     64.52124650862052
+    ],
+    "F_total": 866.1,
+    "lever": 7.86202517030366,
+    "T_all": -6809.3,
+    "T_half": -4413.435185185187,
+    "I_total": 3.295948280254777e-07,
+    "T_own": 788.1594458245087,
+    "F_axle": [
+     166.17764634502683,
+     -131.84691051266438
+    ],
+    "F_nose": [
+     -31.98088940367412,
+     20.992939991008356
+    ],
+    "F_lock": [
+     195.92739887840406,
+     -182.0546709544554
+    ],
+    "T_lock": 1042.080972924034
+   },
+   "key": "911bae40f2ffb9dc",
+   "n_nodes": 156663,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (tangential stabilizer) (1 nodes): carries 24.68 N (2.7% > 2% of 916.7 N load, vector (24.68, 1.554e-15, -0.5922) N) \u2014 primary load path is shorted to ground"
+   ],
+   "reaction_audit": {
+    "applied_N": [
+     887.7649952647147,
+     -3.3587687440748403e-11,
+     -228.3873949675155
+    ],
+    "applied_mag_N": 916.6719636802507,
+    "ref_load_N": 916.6719636802507,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     -887.701600099528,
+     0.06651812,
+     228.49315470398136
+    ],
+    "total_reaction_mag_N": 916.6369275730168,
+    "equilibrium_residual_N": [
+     0.06339516518664823,
+     0.06651811996641231,
+     0.10575973646587045
+    ],
+    "equilibrium_error_N": 0.14010256639419139,
+    "equilibrium_error_pct": 0.015283828015390391,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "pivot pin (radial)",
+      "dofs": "x",
+      "n_nodes": 2006,
+      "stabilizer": false,
+      "force_N": [
+       -887.7020316443983,
+       -0.4997893,
+       228.49323395373574
+      ],
+      "mag_N": 916.6374990897838,
+      "pct_of_applied": 99.99624024822047
+     },
+     "FIX1": {
+      "index": 1,
+      "label": "split face (axial)",
+      "dofs": "z",
+      "n_nodes": 4095,
+      "stabilizer": false,
+      "force_N": [
+       -9.087746690431926,
+       0.06651812,
+       2.8385959630606776
+      ],
+      "mag_N": 9.520986903218024,
+      "pct_of_applied": 1.0386471148297376
+     },
+     "FIX2": {
+      "index": 2,
+      "label": "tangential stabilizer",
+      "dofs": "y",
+      "n_nodes": 1,
+      "stabilizer": true,
+      "force_N": [
+       24.6778123595377,
+       1.554312e-15,
+       -0.592222192539724
+      ],
+      "mag_N": 24.684917459410073,
+      "pct_of_applied": 2.692884525485559
+     }
+    },
+    "leaking_stabilizers": [
+     "FIX2"
+    ]
+   },
+   "bore_share_selected": {
+    "pivot": 1.0,
+    "nose": 1.0,
+    "axle": 1.0,
+    "lock": 1.0
+   },
+   "spots": {
+    "face foot R1.5": {
+     "vm_MPa": 242.5,
+     "at_B": [
+      -196.268,
+      -1.625,
+      14.653
+     ]
+    },
+    "nose-arm corner": {
+     "vm_MPa": 254.1,
+     "at_B": [
+      -192.644,
+      -3.699,
+      18.302
+     ]
+    },
+    "nose-dowel bore": {
+     "vm_MPa": 305.7,
+     "at_B": [
+      -193.31,
+      -3.5,
+      14.621
+     ]
+    },
+    "outer junction": {
+     "vm_MPa": 62.1,
+     "at_B": [
+      -195.485,
+      -3.5,
+      19.371
+     ]
+    },
+    "pivot bore": {
+     "vm_MPa": 102.2,
+     "at_B": [
+      -196.861,
+      0.0,
+      10.048
+     ]
+    },
+    "roller-axle bore": {
+     "vm_MPa": 285.5,
+     "at_B": [
+      -201.293,
+      -4.731,
+      1.156
+     ]
+    },
+    "axle-lug layer step": {
+     "vm_MPa": 256.6,
+     "at_B": [
+      -202.047,
+      -3.5,
+      4.678
+     ]
+    },
+    "lock-pin bore": {
+     "vm_MPa": 93.2,
+     "at_B": [
+      -197.4,
+      -0.092,
+      7.038
+     ]
+    }
+   },
+   "local_peaks": [
+    {
+     "vm_MPa": 372.0,
+     "at_B": [
+      -193.386,
+      -3.5,
+      14.47
+     ]
+    },
+    {
+     "vm_MPa": 285.5,
+     "at_B": [
+      -201.293,
+      -4.731,
+      1.156
+     ]
+    },
+    {
+     "vm_MPa": 276.4,
+     "at_B": [
+      -201.292,
+      -3.725,
+      1.15
+     ]
+    },
+    {
+     "vm_MPa": 256.6,
+     "at_B": [
+      -202.047,
+      -3.5,
+      4.678
+     ]
+    },
+    {
+     "vm_MPa": 254.1,
+     "at_B": [
+      -192.644,
+      -3.699,
+      18.302
+     ]
+    },
+    {
+     "vm_MPa": 242.5,
+     "at_B": [
+      -196.268,
+      -1.625,
+      14.653
+     ]
+    },
+    {
+     "vm_MPa": 242.5,
+     "at_B": [
+      -196.257,
+      -0.143,
+      14.677
+     ]
+    },
+    {
+     "vm_MPa": 239.1,
+     "at_B": [
+      -196.243,
+      -2.665,
+      14.705
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -96,6 +96,10 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
     # Tensioner checks: 3 load cases, valid Ts_N scaling / cad_glb_mismatch note
     tens_metas = {s["load_case"]: s for s in disc["parts"]["Tensioner#1"]}
     assert set(tens_metas) >= {"shot_peak_154gr_E40_c_leg2", "latched_rear_stop_E40_c", "dry_fire_2300N_ep_c_leg2"}
+    # Temporary (coordinator 12-22, as in test_fe_export.py; Gabriel's 12-16 rule on temporary exemptions): the twin has his
+    # 12-22 Tensioner, its fields are still solves of the shape before the slot nose. Ends by itself when TENSIONER-FIELD
+    # writes its manifest entry; that task also deletes these lines.
+    tensioner_waits = not (FIELDS_DIR / "manifest.d" / "TENSIONER-FIELD.json").exists()
     for lc, s in tens_metas.items():
         meta = json.loads((FIELDS_DIR / "Tensioner" / f"{lc}.json").read_bytes())
         assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
@@ -106,7 +110,8 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         assert meta["check"]["median_vertex_to_fe_mm"] <= 0.05
         assert meta["check"]["max_rel_diff_pct"] <= 5.0
         # FE-EXPORT: px2_2026-12-07_final carries the post-CAD-A3 Tensioner: the twin sits on the FE solid (no mismatch)
-        assert not meta["check"].get("cad_glb_mismatch") and meta["check"]["max_vertex_to_fe_mm"] <= 0.5
+        assert not meta["check"].get("cad_glb_mismatch")
+        assert meta["check"]["max_vertex_to_fe_mm"] <= (2.65 if tensioner_waits else 0.5)
         vm = np.frombuffer((FIELDS_DIR / "Tensioner" / f"{lc}.vm.f16").read_bytes(), "<f2")
         u = np.frombuffer((FIELDS_DIR / "Tensioner" / f"{lc}.u.f16").read_bytes(), "<f2")
         assert len(vm) == len(u) == meta["n_vertices"] == len(twin.part_mesh("Tensioner#1", merged=False).vertices)

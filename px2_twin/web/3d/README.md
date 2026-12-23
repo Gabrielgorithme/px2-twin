@@ -20,6 +20,7 @@ No network access: three.js r170 and its addons are vendored in `vendor/three/` 
 | `viewcube.js` | TWIN-CLEAN-UI: the view cube (faces, edges and corners give their views; home = hero), replaces the camera buttons except Trigger |
 | `overlays.js` | overlay registry and the default overlays (below) |
 | `cycle.js` | contract v1 reader (`readV1`, `V1_READS` field list), the VIS-01 draft adapter (fallback), timeline lookup |
+| `retry.js` | PLAY-EDGES: a failed request asked again (6 more times, about half a minute), then one plain line on the page |
 | `playback.js` | play / pause, speed, loop, keyboard; blend between two samples for drawing only |
 | `animate.js` | TWIN-7: moves the CAD meshes with the contract (rigid parts, bent limbs, string tubes) by the part map |
 | `twin/partmap_<mesh>.json` | TWIN-3 part map: CAD nodes to contract parts, each part's `cad_pose` in the mesh |
@@ -84,7 +85,7 @@ cursor, using the part map of the mesh set (`twin/partmap_<mesh>.json`, built by
 | What | How |
 |---|---|
 | rigid parts (lever, midarm, carriage, nut, sear, trigger, both cams, both limb-tip groups) | nodes move by `T = pose(u) ∘ cad_pose⁻¹`, the conventions of `cycle.place_rigid`; `partMatrix(id)` returns T |
-| limbs (4) | per vertex, once on load: station and signed offset on the CAD limb's own centreline (mid-height section, midpoints across the 5.0 mm thickness). Per frame: station ≤ the contract's first limb point (the clamp exit) = root, static; between it and the start of the CAD's straight 50 mm tip = re-placed on the contract's limb shape at the same arc length (CAD free length 181.99 mm, contract 182.00 mm) with the same offset; beyond = rides the limb-tip pose. Normals recomputed |
+| limbs (4) | per vertex, once on load: station and signed offset on the CAD limb's own centreline (mid-height section, midpoints across the 5.0 mm thickness). Per frame: station ≤ the contract's first limb point (the clamp exit) = root, static (bent with the simulated root on a crown + TPU build, `rootBend`); between it and the start of the CAD's straight 50 mm tip = re-placed on the contract's limb shape at the same arc length (CAD free length 181.99 mm, contract 182.00 mm) with the same offset; beyond = rides the limb-tip pose. Normals recomputed |
 | primary string halves, secondary cables (4) | CAD bodies hidden (tree mark `tube`); tubes of the CAD cord diameter (2.996 / 2.994 mm) along the contract shapes |
 | `animated: false` in the map | stays at its CAD pose; tree mark `not animated` with the reason |
 | everything else | static |
@@ -200,8 +201,8 @@ What the markers mean (click or tap one for the explanation; nothing else is wri
 
 - **≈** beside a chip, a gauge or a HUD row: an assumption or a reduced model is in play right now (the latch's
   "no model" stretches, what plays after the break, the release seam, how far to trust the efficiency).
-- **!** beside the stow-stop energy or after a shot: something there is not modelled (the stop itself, the bow's
-  motion after the end of the sim's run).
+- **!** beside the stow-stop energy or after a shot: something there is not modelled (the stop itself, the display blend
+  to rest after the end of the sim's run).
 - **?** at the end of the chips: what is live in Play, its sources, and the tools above; **?** beside Load bolt: why
   no bolt can go on the rail now.
 - The gauges at the lever's grip and at the trigger: the hand or finger force now (live model), the sims'

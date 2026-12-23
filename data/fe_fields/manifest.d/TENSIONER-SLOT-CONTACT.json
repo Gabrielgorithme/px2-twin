@@ -1,0 +1,14 @@
+{
+ "entries": [],
+ "solved_not_exported": {
+  "note": "TENSIONER-SLOT-CONTACT (12-22): +y half of the Tensioner (docs/fe/inputs/Tensioner_2026-12-22.step) with the knob, screw, nut and washer in contact with its slot. Contact solves: they do not scale with Ts. Not mapped to the twin (TENSIONER-FIELD). Results: docs/tens_resolve/slot_contact/results.json.",
+  "part": "Tensioner#1",
+  "studies": [
+   {"fe_key": "3500bc8928c56957", "load_case": "low_shot_190gr_1349N_clamp4.2kN", "case_group": "shot_peak"},
+   {"fe_key": "7e69e9e0cae2c638", "load_case": "low_dry_EA222_3005N_elastic_clamp4.2kN", "case_group": "dry_fire"},
+   {"fe_key": "758f60ef296793f2", "load_case": "low_dry_EA272_3245N_elastic_clamp4.2kN", "case_group": "dry_fire", "converged": true},
+   {"fe_key": "5eb8a11f9248514b", "load_case": "low_dry_EA313_3481N_plastic_clamp4.2kN", "case_group": "dry_fire"},
+   {"fe_key": "f4e67f3eb8637044", "load_case": "loose_dry_EA313_3481N_plastic", "case_group": "dry_fire"}
+  ]
+ }
+}

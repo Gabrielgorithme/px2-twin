@@ -27,13 +27,12 @@ V3D = Path(__file__).resolve().parent
 REPO = V3D.parents[2]
 TOY = V3D / "toy"
 sys.path.insert(0, str(V3D / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from browser_life import Headless  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
-GPU = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
-if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
-    GPU.append("--no-sandbox")
+GPU = gpu_flags("--no-proxy-server")  # PX2_WEBGL: the graphics card, SwiftShader where there is none
 PAGE = "/web/3d/ws_v/a/index.html?build=p2_sized&nodense=1&shadows=0"
 READY = "document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready"
 TOL_MM = 1e-6
@@ -678,3 +677,278 @@ def test_play_first_use_from_empty_toy_cache(twin_server, tmp_path):
         if hb is not None:
             hb.close()
         kill_tree(srv)
+
+
+# ---------------------------------------------------------------------------------------------- PLAY-EDGES
+# Going into and out of Play, and a failed download (docs/twin/REVIEW_TWINCODE_2026-12-22.md findings 1, 2, 4 to 7). One
+# browser for all of them; the page's own fetch is wrapped before any page script runs, so a test can fail, hold or
+# answer the one request a finding names. Nothing else is replaced: real server, real page, real clicks.
+NET_JS = r"""(() => {
+  const real = window.fetch.bind(window), N = window.__net = { rules: %RULES%, sent: [], held: [] };
+  // rule: { re, mode: fail (n times, null: always) | hold (until free()) | pack (a shot pack of the asked weight, held) }
+  window.fetch = async (u, o) => {
+    const url = String(u?.url ?? u), r = N.rules.find((q) => new RegExp(q.re).test(url) && q.n !== 0);
+    N.sent.push(url);
+    if (!r) return real(u, o);
+    if (typeof r.n === 'number') r.n--;
+    if (r.mode === 'fail') throw new TypeError('Failed to fetch');
+    if (r.mode === '500') return new Response('{}', { status: 500 });
+    await new Promise((ok) => N.held.push({ url, ok }));
+    if (r.mode !== 'pack') return real(u, o);
+    const gr = Number(/bolt_gr=(\d+)/.exec(url)[1]);
+    const j = await (await real(url.replace(/bolt_gr=\d+/, 'bolt_gr=250'))).json();
+    j.manifest.bolt_gr = gr; // the 250 gr run under the asked weight: the page's requests are tested, not a number
+    return new Response(JSON.stringify(j), { status: 200, headers: { 'X-Toy-Shot-Cache': 'baked' } });
+  };
+  N.free = (re = '.') => { const q = N.held.filter((h) => new RegExp(re).test(h.url)); N.held = N.held.filter((h) => !q.includes(h)); q.forEach((h) => h.ok()); return q.length; };
+  N.bolts = (from = 0) => N.sent.slice(from).map((s) => /part=shot&bolt_gr=(\d+)/.exec(s)?.[1]).filter(Boolean).map(Number);
+})()"""
+# the same check after each fault: the lever, the string, the trigger and the bolt are DRAWN moving (mesh matrices and the
+# string's drawn vertices, not Play's numbers), on the test clock
+HANDS_JS = r"""(async () => {
+  const t = PX2V.toy, A = PX2V.anim, S = PX2V.S, nap = (ms) => new Promise((r) => setTimeout(r, ms));
+  t.pause(true); t.queueDraw(true);
+  const M = (id) => A.rigid[id].nodes[0].mesh.matrix.elements.slice();
+  // the drawn string's first vertex, at the nock (the tube is rebuilt with another vertex count as its shape changes)
+  const str = () => Array.from(A.tubes[Object.keys(A.tubes).find((k) => /string_primary_left/.test(k))].mesh.geometry.attributes.position.array.slice(0, 3));
+  const far = (a, b) => a.reduce((m, x, i) => Math.max(m, Math.abs(x - b[i])), a.length === b.length ? 0 : Infinity);
+  const out = { live: A.payload === t.live.payload };
+  t.reset('rest'); t.frame(0);
+  const l0 = M('lever'), s0 = str();
+  t.grab('lever'); for (let j = 1; j <= 40; j++) { t.target('lever', t.linkage.lo + (110 - t.linkage.lo) * j / 40); t.step(100); } t.step(2000); t.frame(0);
+  out.lever = far(M('lever'), l0); out.string_draw_mm = far(str(), s0); out.holder = t.sample().string_holder;
+  t.release('lever'); t.reset('cocked'); t.frame(0); t.selectBolt(250); t.loadBolt();
+  const w = t.shotWait(t.shot().loaded.key); if (w) await w; t.frame(1 / 60);
+  const g = S.shot.bolt.group, b0 = g.matrix.elements[12], t0 = M('trigger'), s1 = str(); out.bolt_shown = g.visible;
+  t.grab('trigger'); for (let k = 1; k <= 40; k++) { t.frame(1 / 60, null, 4.2 * k / 40); if (k === 20) out.trigger = far(M('trigger'), t0); } t.release('trigger');
+  for (let k = 0; k < 90; k++) t.frame(1 / 60);
+  out.phase = t.shot().run?.phase ?? null; out.bolt_mm = Math.abs(S.shot.bolt.group.matrix.elements[12] - b0); out.string_shot_mm = far(str(), s1);
+  t.reset('rest'); t.frame(0); out.back = far(M('lever'), l0) + far(str(), s0);
+  t.queueDraw(false); t.pause(false); return out; })()"""
+
+
+def _hands(c, what: str) -> dict:
+    h = c.js(HANDS_JS)
+    print(f"PLAY-EDGES {what}: {json.dumps(h)}")
+    assert h["live"] and h["lever"] > 0.1 and h["holder"] == "carriage" and h["string_draw_mm"] > 5, (what, h)
+    assert h["trigger"] > 1e-3 and h["phase"] == "run" and h["bolt_shown"], (what, h)
+    assert h["bolt_mm"] > 1 and h["string_shot_mm"] > 1 and h["back"] < 1e-3, (what, h)
+    return h
+
+
+class _Edges:
+    """One browser; open(rules) loads the page with these fetch rules in force from its first request."""
+
+    def __init__(self, base: str):
+        self.base, self.hb, self.script = base, _browser("px2edges_"), None
+        self.c = self.hb.page()
+        self.c.call("Page.enable")
+        self.c.call("Runtime.enable")
+        self.c.keep_visible()
+
+    def open(self, rules=(), extra: str = ""):
+        if self.script:
+            self.c.call("Page.removeScriptToEvaluateOnNewDocument", identifier=self.script)
+        self.script = self.c.call("Page.addScriptToEvaluateOnNewDocument", source=NET_JS.replace("%RULES%", json.dumps(list(rules))))["identifier"]
+        self.c.goto("about:blank")
+        self.c.goto(f"{self.base}{PAGE}{extra}")
+        self.c.wait("window.PX2V && PX2V.ready", 300)
+        return self.c
+
+    def timeline(self):
+        """The page, ready, on the timeline with no rule in force (loaded once, kept between the tests)."""
+        if not self.script or not self.c.js("!!(window.PX2V && PX2V.ready && window.__net)"):
+            self.open()
+        self.c.js("(__net.rules = [], __net.free(), PX2V.toy?.on && PX2V.toy.leave(), PX2V.playback.pause())")
+        self.c.wait("!PX2V.S.shot.pending", 120)
+        return self.c
+
+    def play(self):
+        c = self.timeline()
+        c.js("document.getElementById('va-play-link').click()")
+        c.wait("PX2V.toy && PX2V.toy.on", 120)
+        return c
+
+
+@pytest.fixture(scope="module")
+def edges(twin_server):
+    if BROWSER is None:
+        pytest.skip("no Edge/Chrome for the headless test")
+    e = _Edges(twin_server)
+    try:
+        yield e
+    finally:
+        e.hb.close()
+
+
+NOTICES = "[...document.querySelectorAll('.page-notice')].map((e) => e.textContent)"
+
+
+def test_edges_one_failed_request_is_asked_again(edges):
+    """Finding 2: the FE catalogue, a 2D geometry file and the string's wrap geometry each fail once at page load; all
+    three arrive a little later on their own, the FE colours that were asked for come on, and nothing is said."""
+    c = edges.open([{"re": r"/api/fe_fields(\?|$)", "mode": "fail", "n": 1}, {"re": "latch_geometry", "mode": "500", "n": 1},
+                    {"re": "mechanism_geometry", "mode": "fail", "n": 2}], "&fe=1")
+    try:
+        c.wait("PX2V.S.feStressOn && PX2V.S.feStress.hasFields() && !!PX2V.S.feStress.scales && PX2V.anim.wrapGeo && window.PX2WS.extra.geo && document.body.dataset.wsReady === '1'", 45)
+    except TimeoutError:
+        raise AssertionError(c.js("({ fe: PX2V.S.feStressOn, fields: PX2V.S.feStress.hasFields(), wraps: !!PX2V.anim.wrapGeo, geo: !!PX2WS.extra.geo, ws: document.body.dataset.wsReady })")) from None
+    c.wait("Object.values(PX2V.S.feStress.state).some((s) => s.kind === 'fe')", 60)
+    assert c.js("Object.values(PX2V.anim.wraps).some((w) => w.n > 0)"), "the wrapped string is drawn"
+    assert c.js("PX2WS.sec.trigger.geo && PX2WS.sec.carriage.M") and c.js(NOTICES) == []
+    edges.play()
+    _hands(c, "after files that failed once")
+
+
+def test_edges_a_request_that_keeps_failing_says_so(edges):
+    """Finding 2: the same three requests fail for good: after the retries the page says each in plain words, no window
+    goes on 'waiting', and once the server is back Play works."""
+    c = edges.open([{"re": r"/api/fe_fields(\?|$)|latch_geometry|mechanism_geometry", "mode": "fail", "n": None}], "&fe=1")
+    try:
+        c.wait(f"{NOTICES}.length >= 3", 60)
+    except TimeoutError:
+        raise AssertionError(f"notices: {c.js(NOTICES)}") from None
+    said = c.js(NOTICES)
+    assert len(said) == 3 and all("did not load" in s and "reload the page" in s.lower() for s in said), said
+    why = c.js("PX2V.overlays.state.fe_stress.reason")
+    assert "did not load" in why and "discovered" not in why, why
+    assert c.js("[PX2WS.sec.trigger, PX2WS.sec.carriage, PX2WS.sec.cam].every((s) => s.geoFailed)")
+    assert c.js("(() => { const e = document.querySelector('.page-notice'); e.click(); return document.querySelectorAll('.page-notice').length; })()") == 2
+    edges.play()
+    _hands(c, "after files that never came")
+    c.js("PX2V.toy.leave()")
+
+
+def test_edges_late_answer_leaves_play_its_parts(edges):
+    """Finding 1: a new bolt's answer is on its way when Play opens and lands after: the drawn parts still follow the
+    hand, the outlines' groups are the timeline's, and leaving Play shows the NEW answer's motion."""
+    c = edges.timeline()
+    # the cursor on a sample whose bolt is drawn: the timeline's bolt must not come back into Play with the answer
+    c.js("PX2V.setSample(PX2V.S.payload.samples.findIndex((s) => s.phase === 'trigger_pull' && s.poses.bolt))")
+    assert c.js("PX2V.S.shot.bolt.group.visible")
+    c.js("(__net.rules = [{ re: '/api/twin/timeline', mode: 'hold', n: 1 }], window.__p0 = PX2V.S.payload, window.__m0 = JSON.stringify(PX2V.S.outlineMerge.bodies), PX2V.S.shot.request({ bolt_gr: PX2V.S.shot.req.bolt_gr === 190 ? 250 : 190 }), 1)")
+    c.wait("__net.held.length === 1", 10)
+    c.js("document.getElementById('va-play-link').click()")
+    c.wait("PX2V.toy && PX2V.toy.on", 120)
+    assert c.js("PX2V.S.payload === __p0 && PX2V.anim.payload === PX2V.toy.live.payload")
+    c.js("__net.free()")
+    c.wait("PX2V.S.payload !== __p0 && !PX2V.S.shot.pending", 120)
+    assert c.js("PX2V.S.outlineMerge.samples === PX2V.S.payload.samples.length && JSON.stringify(PX2V.S.outlineMerge.bodies) === __m0")
+    c.js("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(1))))")
+    assert c.js("PX2V.S.shot.bolt ? PX2V.S.shot.bolt.group.visible : false") is False, "no bolt on the rail at rest in Play"
+    _hands(c, "after a late answer")
+    c.js("PX2V.toy.leave()")
+    assert c.js("PX2V.anim.payload === PX2V.S.payload && PX2V.anim.payload !== __p0")
+
+
+def test_edges_leaving_play_ends_light_drawing(edges):
+    """Finding 4: Play's light drawing ends with Play, and a hidden tab does not count towards turning it on."""
+    c = edges.play()
+    r = c.js("""(async () => { const t = PX2V.toy, raf = () => new Promise((r) => requestAnimationFrame(r));
+        for (let k = 0; k < 30 && t.lite().slowSince === null && !t.lite().on; k++) { const e = performance.now() + 40; while (performance.now() < e); await raf(); }
+        const before = t.lite(); document.dispatchEvent(new Event('visibilitychange')); return { before, after: t.lite() }; })()""")
+    if not c.js("/swiftshader|software|basic render/i.test((() => { const g = PX2V.S.looks.renderer.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; })())"):
+        assert r["before"]["slowSince"] is not None and r["after"]["slowSince"] is None, r
+    c.js("PX2V.toy.setLite(true)")
+    assert c.js("PX2V.S.feStress.detailOverride") == "lite"
+    c.js("PX2V.toy.leave()")
+    assert c.js("PX2V.S.feStress.detailOverride") is None
+    edges.play()
+    _hands(c, "after light drawing")
+
+
+def test_edges_only_the_last_bolt_weight_is_asked(edges):
+    """Finding 5: passing over several weights asks the server for the last one only; while one is computed the latest
+    waits and the ones between are never asked; a weight of the server's own grid and a pulled trigger do not wait."""
+    c = edges.play()
+    c.js("(async () => { const t = PX2V.toy; t.reset('cocked'); t.frame(0); t.selectBolt(250); t.loadBolt(); const w = t.shotWait(t.shot().loaded.key); if (w) await w; __net.rules = [{ re: 'part=shot&bolt_gr=\\\\d', mode: 'pack', n: null }]; window.__n0 = __net.sent.length; })()")
+    c.js("(async () => { for (const g of [207, 213, 217, 223]) { PX2V.toy.selectBolt(g); await new Promise((r) => setTimeout(r, 100)); } })()")
+    time.sleep(1.2)
+    assert c.js("__net.bolts(__n0)") == [223]
+    for g in (227, 233):
+        c.js(f"PX2V.toy.selectBolt({g})")
+        time.sleep(0.9)
+    assert c.js("__net.bolts(__n0)") == [223], "one computing, the latest waits"
+    c.js("PX2V.toy.selectBolt(260)")
+    time.sleep(0.9)
+    assert c.js("PX2V.toy.shot().grid.bolts.includes('260gr')") and c.js("__net.bolts(__n0)") == [223, 260], "the grid's own weight does not wait"
+    c.js("PX2V.toy.selectBolt(233)")
+    time.sleep(0.9)
+    c.js("__net.free()")
+    c.wait("__net.bolts(__n0).length === 3 && __net.held.length === 1", 20)
+    assert c.js("__net.bolts(__n0)") == [223, 260, 233]
+    c.js("__net.free()")
+    c.wait("PX2V.toy.shotCtl.packs.has(PX2V.toy.shot().loaded.key)", 20)
+    # the trigger pulled right after a change: asked at once, and it shoots when the run comes
+    sent = c.js("""(() => { const t = PX2V.toy; t.pause(true); t.frame(1 / 60); t.selectBolt(237);
+        t.grab('trigger'); for (let k = 1; k <= 40 && !t.fired(); k++) t.frame(1 / 60, null, 4.2 * k / 40); t.release('trigger');
+        return { bolts: __net.bolts(__n0), run: t.shot().run }; })()""")
+    assert sent["run"]["phase"] == "wait" and sent["bolts"] == [223, 260, 233, 237], sent
+    c.wait("__net.held.length === 1", 10)
+    c.js("(PX2V.toy.pause(false), __net.free())")
+    c.wait("PX2V.toy.shot().run?.phase === 'run'", 20)
+    c.js("(__net.rules = [], PX2V.toy.reset('rest'))")
+    _hands(c, "after several weights and a Reset")
+
+
+def test_edges_playback_started_while_play_prepares(edges):
+    """Finding 6: the timeline's Play button pressed while 'Play: preparing' shows: Play opens with the timeline still,
+    and leaving Play lets it run on."""
+    c = edges.timeline()
+    c.js("(__net.rules = [{ re: 'toy_pack.*part=lever', mode: 'hold', n: 1 }], document.getElementById('va-play-link').click())")
+    c.wait("__net.held.length === 1", 30)
+    c.js("document.getElementById('tl-play').click()")
+    c.wait("PX2V.playback.playing", 10)
+    c.js("(__net.rules = [], __net.free())")
+    c.wait("PX2V.toy && PX2V.toy.on", 120)
+    a = c.js("({ playing: PX2V.playback.playing, u: PX2V.S.u })")
+    time.sleep(1.0)
+    b = c.js("({ playing: PX2V.playback.playing, u: PX2V.S.u })")
+    assert a["playing"] is False and b == a, (a, b)
+    _hands(c, "after a playback started while preparing")
+    c.js("PX2V.toy.leave()")
+    assert c.js("PX2V.playback.playing") is True
+    c.js("PX2V.playback.pause()")
+
+
+def test_edges_reset_while_the_mouse_holds_the_lever(edges):
+    """Finding 7: R while the mouse holds the lever lets go of it: the view can be turned again, the moving mouse sends
+    nothing more to the lever, and the next press takes it."""
+    c = edges.play()
+    grip = """(async () => { const t = PX2V.toy, L = t.linkage, r = PX2V.S.looks.renderer.domElement.getBoundingClientRect();
+        t.reset('rest'); for (let k = 0; k < 3; k++) await new Promise((ok) => requestAnimationFrame(ok));
+        const a = -t.state().parts.lever.x * Math.PI / 180, V = PX2V.camera.position;
+        for (let R = L.grip; R > 20; R -= 4) for (const y of [0, 8, -8, 14, -14]) {
+          const v = V.clone().set(L.pivot[0] + R * Math.cos(a), y, L.pivot[1] + R * Math.sin(a)).project(PX2V.camera);
+          const x = r.left + (v.x + 1) / 2 * r.width, yy = r.top + (1 - v.y) / 2 * r.height, el = document.elementFromPoint(x, yy);
+          if (t.hitTest(x, yy) === 'lever' && el && document.getElementById('view').contains(el)) return [x, yy]; }
+        return null; })()"""
+
+    def pull(g, n0, n1):
+        for k in range(n0, n1):
+            c.mouse("mouseMoved", g[0] - 18 * k, g[1] + 10 * k, 1, "left")
+            time.sleep(0.03)
+
+    g = c.js(grip)
+    assert g, "no screen point on the lever"
+    c.mouse("mouseMoved", *g)
+    c.mouse("mousePressed", *g, 1, "left")
+    pull(g, 1, 7)
+    c.wait("PX2V.toy.state().parts.lever.held", 10)
+    c.call("Input.dispatchKeyEvent", type="keyDown", key="r", code="KeyR")
+    c.call("Input.dispatchKeyEvent", type="keyUp", key="r", code="KeyR")
+    after = c.js("({ held: PX2V.toy.state().parts.lever.held, orbit: PX2V.controls.enabled })")
+    n = c.js("PX2V.toy.events().log.length")
+    pull(g, 7, 12)
+    more = c.js("PX2V.toy.events().log.length")
+    c.mouse("mouseReleased", g[0] - 200, g[1] + 110, 0, "left")
+    assert after == {"held": False, "orbit": True}, after
+    assert more == n and c.js("PX2V.toy.events().log.length") == n, "nothing reaches the lever after the reset"
+    g = c.js(grip)
+    c.mouse("mouseMoved", *g)
+    c.mouse("mousePressed", *g, 1, "left")
+    pull(g, 1, 7)
+    c.wait("PX2V.toy.state().parts.lever.held && PX2V.toy.reach().max - PX2V.toy.reach().start > 1", 10)
+    c.mouse("mouseReleased", g[0] - 108, g[1] + 60, 0, "left")
+    assert c.js("PX2V.toy.replayCheck()") is None
+    _hands(c, "after a Reset with the lever held")

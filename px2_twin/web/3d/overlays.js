@@ -42,6 +42,7 @@ export class OverlayRegistry {
     this._apool = {}; // key -> pool name -> [arrow groups]
     this._mode = {}; // key -> "update" | "sync": what filled the group last
     this._sig = {}; // key -> signature of the last `update` build
+    this.asked = {}; // key -> the last state anybody asked for; the page's startup (setEnabled's opts) does not count
     this.held = new Set(); // TWIN-GAB4: keys held off against their followsMode (holdOff)
   }
 
@@ -57,8 +58,10 @@ export class OverlayRegistry {
     this.defs.push(def);
   }
 
-  setEnabled(key, on) {
+  // LIMB-DRAW-OFF: opts.startup: the page applies its saved settings (ws_v/a/va_look.js), nobody asked for this now
+  setEnabled(key, on, opts = null) {
     if (!(key in this.state)) return;
+    if (!opts?.startup) this.asked[key] = !!on;
     const changed = this.state[key].enabled !== !!on;
     this.state[key].enabled = !!on;
     // TWIN-GAB4 (Gabriel 12-11): an overlay with `followsMode: k` is set to k's new state whenever k changes (a view
@@ -752,7 +755,7 @@ export function registerDefaultOverlays(reg) {
     available: (ctx) =>
       ctx.feAvailable
         ? { ok: true }
-        : { ok: false, reason: "no FE fields discovered under data/fe_fields/" },
+        : { ok: false, reason: ctx.feWhy || "no FE fields discovered under data/fe_fields/" },
     update: () => {},
     onToggle: (on, ctx) => ctx.onFeStress?.(on),
   });
@@ -768,7 +771,7 @@ export function registerDefaultOverlays(reg) {
     available: (ctx) =>
       ctx.feAvailable
         ? { ok: true }
-        : { ok: false, reason: "no FE fields discovered under data/fe_fields/" },
+        : { ok: false, reason: ctx.feWhy || "no FE fields discovered under data/fe_fields/" },
     update: () => {},
     onToggle: (on, ctx) => ctx.onFeMesh?.(on),
   });

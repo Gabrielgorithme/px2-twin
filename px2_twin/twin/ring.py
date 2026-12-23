@@ -12,7 +12,7 @@ import pickle
 from pathlib import Path
 from typing import Any
 
-from px2_twin.sims.shot_dynamics.ringdown import VERSION, ring_fields, ring_table, ringdown
+from px2_twin.sims.shot_dynamics.ringdown import VERSION, dry_fields, dry_table, ring_fields, ring_table, ringdown
 
 RING_VERSION = VERSION
 
@@ -22,7 +22,10 @@ def load_ring_table(setup: Any, path: Path | None) -> dict:
     there (``path`` None: built, not kept). The file name should carry RING_VERSION."""
     if path is not None and path.exists():
         return pickle.loads(path.read_bytes())
-    table = ring_table(setup)
+    return _keep(ring_table(setup), path)
+
+
+def _keep(table: dict, path: Path | None) -> dict:
     if path is not None:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
@@ -31,10 +34,29 @@ def load_ring_table(setup: Any, path: Path | None) -> dict:
     return table
 
 
-def ring_run(setup: Any, ea_n: float, table: dict, fields_cache: dict[float, Any], sd: dict[str, Any],
-             bolt_gr: float | None) -> dict[str, Any]:
+def load_dry_table(setup: Any, defn: dict[str, Any], cad: Any, path: Path | None) -> dict:
+    """DRYFIRE-RING: the dry fire's solved past-brace poses and stretch table (``ringdown.dry_table``, 1-3 min) of a
+    build definition, kept like the ring table."""
+    from px2_twin.twin.build import build_design, cam_polylines
+
+    if path is not None and path.exists():
+        return pickle.loads(path.read_bytes())
+    design = build_design(defn)
+    return _keep(dry_table(setup, design, cad, cam_polylines(defn, design)), path)
+
+
+def setting_fields(setup: Any, ea_n: float, bolt_gr: float | None, table: dict, dry: dict | None,
+                   fields_cache: dict[Any, Any]) -> Any:
+    """The ring-down's Fields for one setting, kept in ``fields_cache``: per EA with a bolt, ("dry", EA) for the dry
+    fire (``dry``: load_dry_table's)."""
+    key = ("dry", ea_n) if bolt_gr is None else ea_n
+    if key not in fields_cache:
+        fields_cache[key] = dry_fields(setup, ea_n, dry) if bolt_gr is None else ring_fields(setup, ea_n, table)
+    return fields_cache[key]
+
+
+def ring_run(setup: Any, ea_n: float, table: dict | None, fields_cache: dict[Any, Any], sd: dict[str, Any],
+             bolt_gr: float | None, dry: dict | None = None) -> dict[str, Any]:
     """shot_dynamics.ringdown for one setting (``sd``: its shot_dynamics output); the Fields per EA are kept in
     ``fields_cache``."""
-    if ea_n not in fields_cache:
-        fields_cache[ea_n] = ring_fields(setup, ea_n, table)
-    return ringdown(fields_cache[ea_n], setup, sd, bolt_gr)
+    return ringdown(setting_fields(setup, ea_n, bolt_gr, table, dry, fields_cache), setup, sd, bolt_gr)
