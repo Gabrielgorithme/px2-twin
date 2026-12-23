@@ -1,0 +1,281 @@
+{
+ "task": "DRYFIRE-GAINS-DRAFT",
+ "made": "2026-12-23T11:32:14",
+ "script": "clamp_edit.py",
+ "script_sha256": "5b0a30915c3fa29b1a36e207513dac67ce3964b95195fc455b74779538439d6f",
+ "backup": "PX2_backup_2026-12-23_DRYFIRE-GAINS_run2.zip",
+ "state": "saved",
+ "ok": true,
+ "why": [],
+ "saved": [
+  "Components/LimbClamp.SLDPRT"
+ ],
+ "revision": "33.5.0",
+ "files": {
+  "Components/LimbClamp.SLDPRT": {
+   "changes": {
+    "dims": {
+     "D1@Cut-Extrude1@LimbClamp.Part": [
+      8.0,
+      8.5
+     ],
+     "D1@Fillet1@LimbClamp.Part": [
+      3.0,
+      8.0
+     ]
+    },
+    "volume_mm3": [
+     4474.239,
+     4502.861
+    ],
+    "mass_g": [
+     12.5726,
+     12.653
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Configuration Comments": [
+      "ConfigCommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "7075-T6 (SN)": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "Sketch1": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Extrude1": [
+      "Extrusion",
+      false
+     ],
+     "Fillet1": [
+      "Fillet",
+      false
+     ],
+     "Sketch2": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-Extrude1": [
+      "ICE",
+      false
+     ],
+     "Sketch3": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-Extrude2": [
+      "ICE",
+      false
+     ],
+     "Fillet2": [
+      "Fillet",
+      false
+     ],
+     "Sketch4": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-Extrude3": [
+      "ICE",
+      false
+     ],
+     "Chamfer1": [
+      "Chamfer",
+      false
+     ],
+     "Chamfer2": [
+      "Chamfer",
+      false
+     ],
+     "EndWallSketch": [
+      "ProfileFeature",
+      false
+     ],
+     "EndWall": [
+      "ICE",
+      false
+     ],
+     "ExitEdgeR1.5": [
+      "Fillet",
+      false
+     ],
+     "EndWallLower": [
+      "ICE",
+      true
+     ],
+     "EndWallSketch<2>": [
+      "ProfileFeature",
+      false
+     ],
+     "ExitEdgeR1.5Lower": [
+      "Fillet",
+      true
+     ],
+     "BlindBoreCornerR0.5": [
+      "Fillet",
+      false
+     ]
+    },
+    "dims": {
+     "D1@Sketch1@LimbClamp.Part": 30.0,
+     "D2@Sketch1@LimbClamp.Part": 5.1,
+     "D4@Sketch1@LimbClamp.Part": 8.0,
+     "D5@Sketch1@LimbClamp.Part": 8.0,
+     "D6@Sketch1@LimbClamp.Part": 1.95,
+     "D3@Sketch1@LimbClamp.Part": 3.0,
+     "D7@Sketch1@LimbClamp.Part": 2.0,
+     "D1@Boss-Extrude1@LimbClamp.Part": 20.0,
+     "D1@Fillet1@LimbClamp.Part": 8.0,
+     "D1@Sketch2@LimbClamp.Part": 6.05,
+     "D2@Sketch2@LimbClamp.Part": 0.25,
+     "D1@Cut-Extrude1@LimbClamp.Part": 8.5,
+     "D1@Sketch3@LimbClamp.Part": 4.0,
+     "D2@Sketch3@LimbClamp.Part": 12.0,
+     "D3@Sketch3@LimbClamp.Part": 4.1,
+     "D4@Sketch3@LimbClamp.Part": 3.0,
+     "D1@Fillet2@LimbClamp.Part": 4.0,
+     "D1@Sketch4@LimbClamp.Part": 2.5,
+     "D2@Sketch4@LimbClamp.Part": 2.5,
+     "D1@Cut-Extrude3@LimbClamp.Part": 4.0,
+     "D1@Chamfer1@LimbClamp.Part": 0.5,
+     "D2@Chamfer1@LimbClamp.Part": 45.0,
+     "D1@Chamfer2@LimbClamp.Part": 0.5,
+     "D2@Chamfer2@LimbClamp.Part": 45.0,
+     "D1@EndWallSketch@LimbClamp.Part": 5.1,
+     "D2@EndWallSketch@LimbClamp.Part": 24.9,
+     "D3@EndWallSketch@LimbClamp.Part": 12.45,
+     "D4@EndWallSketch@LimbClamp.Part": 2.0,
+     "D5@EndWallSketch@LimbClamp.Part": 0.5,
+     "D1@EndWall@LimbClamp.Part": 3.0,
+     "D1@ExitEdgeR1.5@LimbClamp.Part": 1.5,
+     "D1@EndWallLower@LimbClamp.Part": 3.0,
+     "D19@EndWallLower@LimbClamp.Part": 17.0,
+     "D1@ExitEdgeR1.5Lower@LimbClamp.Part": 1.5,
+     "D1@BlindBoreCornerR0.5@LimbClamp.Part": 0.5
+    },
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 4502.861,
+    "mass_g": 12.653,
+    "com_mm": [
+     9.1511,
+     -1.2455,
+     0.4325
+    ],
+    "material": "7075-T6 (SN)",
+    "box_mm": [
+     0.0,
+     -7.5,
+     -17.0,
+     20.0,
+     4.55,
+     22.583073
+    ]
+   }
+  }
+ },
+ "edit_returned": {
+  "volume_mm3": [
+   4474.239,
+   4502.861
+  ],
+  "bore_faces": 1
+ },
+ "end": {
+  "Components/LimbClamp.SLDPRT": "0354373e825a7294a659b8b5beb1d968ed967d550f5bb61b8ed58b1a689927e8"
+ }
+}
