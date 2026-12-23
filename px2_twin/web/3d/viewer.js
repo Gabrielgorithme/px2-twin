@@ -3028,7 +3028,8 @@ async function selftestMotion() {
     const lastOf = (ph) => P.samples.reduce((j, x, i) => (x.phase === ph ? i : j), -1);
     let rear = 0;
     P.samples.forEach((x, i) => { if ((x.poses?.lever?.angle_deg ?? 0) < (P.samples[rear].poses?.lever?.angle_deg ?? 0)) rear = i; });
-    const named = { safe: firstOf("trigger_pull") - 1, fire: firstOf("release"), release: lastOf("release"), rear_stop: rear };
+    // TIMELINE-GAPS (12-23): the release segment is the instant of the break; nut, sear and trigger swing during the launch
+    const named = { safe: firstOf("trigger_pull") - 1, fire: firstOf("release"), release: lastOf("launch"), rear_stop: rear };
     res.named = named;
     res.trigger_kind = A.rigid.trigger.animated ? "rigid" : A.rigid.trigger.display ? "sim_angle" : "static";
     res.trigger_mark = document.querySelector(`#tree li[data-node="${A.rigid.trigger.nodes[0]?.node}"] .amark`)?.textContent ?? null;
