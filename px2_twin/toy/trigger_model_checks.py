@@ -395,3 +395,73 @@ def test_api_serves_the_trigger_part():
     r = TestClient(app).get("/api/twin/toy_pack", params={"build": NAME, "part": "trigger"})
     assert r.status_code == 200, r.text[:300]
     assert r.json()["manifest"]["part"] == "trigger"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# TOY-SAFE: the cross-bolt safety
+
+def test_safety_block_is_safe_reals_stop_on_the_drawn_pocket(pack):
+    sf = pack["manifest"]["safety"]
+    sr = json.loads((TT.REPO / "docs" / "safe_new" / "safe_real.json").read_text(encoding="utf-8"))
+    v = sr["variants"][sf["shape"]]
+    assert sf["available"] and sf["mesh_set"] == TT.MESH_SET
+    # SAFE-REAL counts from the frame zero, the pack from the drawn pose: the same offset at both ends of the window
+    assert sf["stop_deg"] - sf["frame_zero_deg"] == pytest.approx(v["stop_abs_deg"], abs=1e-9)
+    assert sf["window_deg"][0] - sf["frame_zero_deg"] == pytest.approx(v["safe_engages"]["window_abs_deg"][0], abs=1e-9)
+    assert abs(sf["mesh_window_deg"][1] - sf["stop_deg"]) < 0.05          # the pocket the twin draws, cut here
+    assert sf["slide_mm"] == pytest.approx(3.0, abs=0.05)                # CAD-SAFE's push, off the bolt's own grooves
+    assert sf["window_deg"][0] < pack["manifest"]["rest_deg"] < sf["stop_deg"]
+    assert sf["band_deg"][0] < sf["stop_deg"] < sf["band_deg"][1]
+    assert sf["stop_deg"] < min(b["sim_break_deg"] for b in pack["manifest"]["breaks"])
+
+
+def test_safety_without_a_computed_stop_is_refused(pack, tables):
+    from px2_twin.toy.toy_safety import check_below_break
+
+    sf = pack["manifest"]["safety"]
+    late = check_below_break(sf, sf["stop_deg"])
+    assert late["available"] is False and late["why"]
+    T = M.tables_from_pack({**pack, "manifest": {**pack["manifest"], "safety": late}})
+    s = M.State()
+    assert T.x_safe is None and M.set_safety(T, s, True) is False and s.safe is False
+    s = M.State(x=tables.x_safe * 1.001)                                  # past the stop the bolt meets the trigger
+    assert M.set_safety(tables, s, True) is False and s.safe is False
+
+
+@pytest.mark.parametrize("scheme", M.SCHEMES)
+def test_on_safe_the_hands_limit_stops_at_the_pocket(tables, scheme):
+    r_m = tables.tau_max / 45.0
+    r = M.simulate_trigger(tables, [(0.0, 0.0), (0.05, 20.0)], t_end=0.1, scheme=scheme, safe=True)
+    s = r["state"]
+    assert s.x == tables.x_safe and s.v == 0.0 and not s.broken
+    assert s.tau / r_m == pytest.approx(45.0, abs=1e-9)                   # the gauge shows the cap
+    assert [e["event"] for e in s.events] == ["safe_stop"] and s.events[0]["E_J"] > 0.0
+    assert max(r["phi_deg"]) <= tables.x_safe / M.D2R + 1e-12
+    assert s.created(tables.I) < 1e-9
+    # the same pull on Fire breaks
+    assert "break" in [e["event"] for e in M.simulate_trigger(tables, [(0.0, 0.0), (0.05, 20.0)], t_end=0.1, scheme=scheme)["events"]]
+    # a finger only just past the stop presses with its spring alone
+    past = 0.05
+    q = M.simulate_trigger(tables, [(0.0, 0.0), (0.1, tables.x_safe / M.D2R + past)], t_end=0.15, scheme=scheme, safe=True)
+    assert q["state"].tau == pytest.approx(tables.K * past * M.D2R, rel=1e-9)
+    # let go on the stop: back to rest in the time of a release from that angle
+    n = len(s.events)
+    t0 = s.t
+    while len(s.events) == n and s.t < t0 + 0.05:
+        M.step(tables, s, M.DT, None, scheme)
+    assert s.events[-1]["event"] == "rest"
+    assert s.events[-1]["t"] - t0 == pytest.approx(M.release_time(tables, tables.x_safe / M.D2R, scheme=scheme), rel=1e-9)
+
+
+@pytest.mark.parametrize("fps", [60.0, 30.0])
+def test_on_safe_the_frame_rate_does_not_matter(tables, fps):
+    r = M.frame_loop(tables, lambda t: min(20.0, 200.0 * t), fps, 0.2, scheme=tables.meta["scheme"], safe=True)
+    assert r["state"].x == tables.x_safe and not r["state"].broken
+    assert [e["event"] for e in r["events"]] == ["safe_stop"]
+
+
+def test_on_fire_nothing_changes(tables):
+    ev = [(0.0, 0.0), (0.05, 2.5), (0.06, 2.5), (0.06 + 1e-9, None), (0.08, 0.0), (0.2, 6.0)]
+    a = M.simulate_trigger(tables, ev, t_end=0.22)
+    b = M.simulate_trigger(replace(tables, x_safe=None), ev, t_end=0.22)
+    assert np.array_equal(a["phi_deg"], b["phi_deg"]) and np.array_equal(a["finger_N"], b["finger_N"]) and a["events"] == b["events"]
