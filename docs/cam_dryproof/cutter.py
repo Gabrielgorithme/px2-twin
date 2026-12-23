@@ -1,10 +1,10 @@
-"""CAM-DRYPROOF step 1: room for his groove cutter (head 6 mm, shank 2.9 mm, Gabriel 12-23) round the cam's two posts.
+"""CAM-DRYPROOF step 1: room for his groove cutter (D6 R1.5, shank 2.7 mm, Gabriel 12-23; 2.9 before CAM-DRYPROOF-CAD) round the cam's two posts.
 
 Same slices as docs/dryfire/cutter_envelope.py, with his real cutter: the head reaches the groove root, so its axis runs on
-the circle rho = flange R + 1.5 round the post, and the shank passes the post's own flange by 1.5 - 1.45 = 0.05 mm. The head is
-3 mm thick with full-radius R1.5 edges (assumed). Read at each angle of the arc the eye needs (the seated half, from one leg's
+the circle rho = flange R + 1.5 round the post, and the shank passes the post's own flange by 1.5 - 1.35 = 0.15 mm. The head is
+3 mm thick: two full R1.5 edges need 3.0, and the grooves are 3.0 wide. Read at each angle of the arc the eye needs (the seated half, from one leg's
 tangent point round to the other, + the run where the leg leaves the flange circle):
-  shank gap = distance from the axis to other metal in the shank's layer - 1.45;  head gap = the same over the head's height.
+  shank gap = distance from the axis to other metal in the shank's layer - 1.35;  head gap = the same over the head's height.
 Eye throats: 12.0 mm from the string post's centre (STR-14), 12.2 mm from the cable post's (loop length 53.2 mm, STR-SIZE;
 the CAD's drawn cable has 12.6): FE-CAM's 20 mm throat is the cable's hub tangent point, not the eye's.
   python -m docs.cam_dryproof.cutter today cp3        (tags of shapes.py) -> cutter.json;  ... cutter bite <tags>: the head's 3D penetration only
@@ -22,7 +22,7 @@ from shapely.ops import polygonize, unary_union
 
 from docs.cam_dryproof.shapes import REPO, SHAPES, step_of
 
-SHANK_R, HEAD_R = 1.45, 3.0
+SHANK_R, HEAD_R = 1.35, 3.0
 POSTS = {   # centre, flange R, throat distance and pull direction (deg), cord radius, groove z, shank layer z
     "string post": dict(c=(12.5805, 8.5594), R=4.0, D=12.0, pull=266.1, rc=1.4225, z=(0.6, 3.6), zs=(3.65, 3.9, 4.15)),
     "cable post": dict(c=(-8.1149, 21.3320), R=8.0, D=12.2, pull=262.9, rc=1.261, z=(-3.6, -0.6), zs=(-3.65, -3.9, -4.15)),
@@ -123,5 +123,5 @@ if __name__ == "__main__":
         res[t] = {"string post": room(m, POSTS["string post"]),
                   "cable post": room(m, POSTS["cable post"], (not {"rib", "rib2"} & set(SHAPES.get(t, {})), True))}    # rib: that leg's run-out is an end mill slot from the cable side
         print(t, json.dumps(res[t]), flush=True)
-    res["label"] = "geometry; head thickness 3 mm assumed"
+    res["label"] = "geometry; his cutter D6 R1.5 shank 2.7, so the head is 3.0 mm thick; rows with shank_to_own_flange 0.05 are on the earlier 2.9 shank"
     f.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")

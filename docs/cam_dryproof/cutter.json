@@ -35,7 +35,7 @@
    }
   }
  },
- "label": "geometry; head thickness 3 mm assumed",
+ "label": "geometry; his cutter D6 R1.5 shank 2.7, so the head is 3.0 mm thick; rows with shank_to_own_flange 0.05 are on the earlier 2.9 shank",
  "today": {
   "string post": {
    "shank_to_own_flange_mm": 0.05,
@@ -290,13 +290,13 @@
  },
  "d12": {
   "string post": {
-   "shank_to_own_flange_mm": 0.05,
+   "shank_to_own_flange_mm": 0.15,
    "leg_runs_cut_by_it": [
     true,
     true
    ],
    "shank": {
-    "gap_mm": 0.15,
+    "gap_mm": 0.25,
     "at": "leg from 195 deg, 3.0 mm",
     "z": 4.15
    },
@@ -316,13 +316,13 @@
    }
   },
   "cable post": {
-   "shank_to_own_flange_mm": 0.05,
+   "shank_to_own_flange_mm": 0.15,
    "leg_runs_cut_by_it": [
     false,
     true
    ],
    "shank": {
-    "gap_mm": 1.998,
+    "gap_mm": 2.098,
     "at": "arc 313 deg",
     "z": -4.15
    },
@@ -362,6 +362,60 @@
      -3.84,
      8.7,
      -2.19
+    ]
+   }
+  }
+ },
+ "d13": {
+  "string post": {
+   "shank_to_own_flange_mm": 0.15,
+   "leg_runs_cut_by_it": [
+    true,
+    true
+   ],
+   "shank": {
+    "gap_mm": 0.25,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 4.15
+   },
+   "head": {
+    "gap_mm": 0.087,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 3.57
+   },
+   "head_3D": {
+    "penetration_mm": -0.003,
+    "at": "leg from 195 deg, 3.0 mm",
+    "metal": [
+     6.65,
+     3.46,
+     0.6
+    ]
+   }
+  },
+  "cable post": {
+   "shank_to_own_flange_mm": 0.15,
+   "leg_runs_cut_by_it": [
+    false,
+    true
+   ],
+   "shank": {
+    "gap_mm": 2.165,
+    "at": "arc 313 deg",
+    "z": -3.65
+   },
+   "head": {
+    "gap_mm": 0.126,
+    "at": "arc 313 deg",
+    "z": -0.63
+   },
+   "head_3D": {
+    "penetration_mm": 0.0,
+    "at": "arc 313 deg",
+    "metal": [
+     -1.94,
+     14.63,
+     -0.6
     ]
    }
   }

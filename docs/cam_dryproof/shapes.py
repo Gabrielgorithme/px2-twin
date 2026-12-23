@@ -34,6 +34,8 @@ SHAPES: dict[str, dict] = {
     "d10": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.7, rib_r=1.5, window=0.8, clear_leg=True),
     "d11": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=1.25, rib_r=2.5, window=0.8, clear_leg=True),
     "d12": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.75, rib_r=2.0, rib_arc=3.47, window=0.8, clear_leg=True),
+    # CAM-DRYPROOF-CAD: d12 with the rib tip and its R2.0 round further off the groove cutter's head: 0.07 mm to the side all round (d12: -0.10 at 284 deg)
+    "d13": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.75, rib_r=2.0, rib_arc=3.57, rib_tan=True, window=0.8, clear_leg=True),
 }
 
 
@@ -201,7 +203,10 @@ def _rib2(occ, s, gmsh):
     q, o = (-1.5, 11.25), (-1.5, 14.5)
     if s.get("rib_arc"):                                                # d12: the wall stands off the cutter's true last axis position, far enough for the round
         o = (H1[0] + 9.5 * math.cos(math.radians(313.0)), H1[1] + 9.5 * math.sin(math.radians(313.0)))
-        q, e = [(o[0] + s["rib_arc"] * math.cos(w), o[1] + s["rib_arc"] * math.sin(w)) for w in (math.radians(272.0), th)]
+        w0 = math.radians(272.0)
+        if s.get("rib_tan"):                                            # the wall on to the arm leaves that arc tangent, so nothing of it comes nearer
+            w0 = math.atan2(11.55 - o[1], 1.4 - o[0]) - math.acos(s["rib_arc"] / math.hypot(1.4 - o[0], 11.55 - o[1]))
+        q, e = [(o[0] + s["rib_arc"] * math.cos(w), o[1] + s["rib_arc"] * math.sin(w)) for w in (w0, th)]
     u, v = _fil(e, t(e[1] - 0.1), b, s.get("rib_tip", 0.7))
     low = _poly(occ, [(-6.0, 5.5), (0.0, 8.0), (10.0, 8.0), (10.0, arm(10.0) - 0.05), (1.4, 11.55), q, (*e, *o), u, v, b], -4.2, -0.6)
     slab = _poly(occ, [(-12.0, 4.0), (12.0, 4.0), (12.0, 17.0), (-12.0, 17.0)], -0.6, 0.0)
