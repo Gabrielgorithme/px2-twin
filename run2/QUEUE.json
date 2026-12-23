@@ -1588,6 +1588,285 @@
    "audit": "full"
   },
   {
+   "id": "CAM-FLOW",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "CAM-DRYPROOF-CAD"
+   ],
+   "dep_reason": {
+    "CAM-DRYPROOF-CAD": "the saved cam, its loads and its solves"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The dry-fire cams redrawn as one smooth shape, with every inside corner millable",
+   "spec": "run2/specs/CAM-FLOW.md",
+   "acceptance": [
+    "No sharp vertical inside corner on the export (script with a test), outline one coherent flow, dry fire and shot as strong as the saved cam on two densities, 3D stills shown to Gabriel and his yes before his CAD is changed."
+   ],
+   "est_h": 3.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SKETCH-INTENT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Agents correct the original sketch instead of stacking features, checked by a tool",
+   "spec": "run2/specs/SKETCH-INTENT.md",
+   "acceptance": [
+    "patch_audit finds stacked patches and the fold recipe works on a copy of LeftCam, sketch_quality tells an editable sketch from a merely fully defined one, the draw-from-intent method and edit test work on a demo cam built from an empty part, a second agent succeeds with the skill alone, and the prompts and audit require it."
+   ],
+   "est_h": 4,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAM-TRACKS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 7,
+   "deps": [
+    "CAM-FLOW"
+   ],
+   "dep_reason": {
+    "CAM-FLOW": "the shape and cutter paths it checks"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The smooth cam: groove only where the string or cable needs it",
+   "spec": "run2/specs/CAM-TRACKS.md",
+   "acceptance": [
+    "Every stretch of groove has a named reason, the unnecessary ones are filled, cords clear by 0.2 mm in every pose, dry fire and shot at least as strong as f4 on two densities, one picture for him."
+   ],
+   "est_h": 2.5,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "CAM-FLOW-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [
+    "CAM-FLOW",
+    "CAM-TRACKS",
+    "SKETCH-INTENT"
+   ],
+   "dep_reason": {
+    "CAM-FLOW": "the shape Gabriel says yes to",
+    "SKETCH-INTENT": "the way to draw it so he can edit it",
+    "CAM-TRACKS": "the final shape, with groove only where it is needed"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The smooth cams drawn in his CAD with few, named dimensions",
+   "spec": "run2/specs/CAM-FLOW-CAD.md",
+   "acceptance": [
+    "With his yes to the look: both cams saved with editable sketches, no sharp inside corner, the solved shape within 0.02 mm or solved again."
+   ],
+   "est_h": 3,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TWINCODE-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_ws2d.py",
+   "title": "The next bugs he would hit in the twin, found and fixed",
+   "spec": "run2/specs/TWINCODE-2.md",
+   "acceptance": [
+    "Unread twin code and all changes since 12-22 reviewed; each finding fixed with a test that failed before, or written down with why not."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "GH-TESTS-GREEN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 4,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_small_movers.py",
+   "title": "The browser tests that only fail on GitHub pass there too",
+   "spec": "run2/specs/GH-TESTS-GREEN.md",
+   "acceptance": [
+    "Two GitHub runs green for the listed files without a widened limit or dropped check, or each file left named with its reason."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 20
+  },
+  {
+   "id": "RUN-SMOOTH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 3,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "The run's own known snags fixed",
+   "spec": "run2/specs/RUN-SMOOTH.md",
+   "acceptance": [
+    "Each listed snag fixed with a test or named as left; the full selftest passes."
+   ],
+   "est_h": 4,
+   "mem_class": "light",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "SKETCH-SWEEP-DRAFT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "draft",
+   "priority": 5,
+   "deps": [
+    "SKETCH-INTENT"
+   ],
+   "dep_reason": {
+    "SKETCH-INTENT": "its patch finder and fold recipe"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Feature clean-up tried out on copies on Winder, part by part",
+   "spec": "run2/specs/SKETCH-SWEEP-DRAFT.md",
+   "acceptance": [
+    "Every part in the patch table; proven fold scripts for at least the sear, both trigger halves and the outer plate, same shape and 0 rebuild errors on copies."
+   ],
+   "est_h": 5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-CONCEPT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 6,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, the mechanics: several ways, with thicknesses, how it snaps shut and stays snug",
+   "spec": "run2/specs/HANDLE-CONCEPT.md",
+   "acceptance": [
+    "Every job of the parts it replaces is kept; each structural part has its load, needed and chosen thickness and margin; at least three complete mechanisms on one shared interface, latch and stops without play in both positions, compared; one picture for him."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-1",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 1: stays closest to today",
+   "spec": "run2/specs/HANDLE-DESIGN-1.md",
+   "acceptance": [
+    "One finished option as real 3D shapes in the bow's look, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 2: wood grip, metal bones",
+   "spec": "run2/specs/HANDLE-DESIGN-2.md",
+   "acceptance": [
+    "One finished option as real 3D shapes in the bow's look, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-3",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 3: the boldest improvement",
+   "spec": "run2/specs/HANDLE-DESIGN-3.md",
+   "acceptance": [
+    "One finished option as real 3D shapes in the bow's look, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-SKETCH-SWEEP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 4,
+   "deps": [
+    "SKETCH-INTENT",
+    "SKETCH-SWEEP-DRAFT"
+   ],
+   "dep_reason": {
+    "SKETCH-INTENT": "its check and its way of drawing",
+    "SKETCH-SWEEP-DRAFT": "the proven scripts it replays"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Stacked patch features folded back into the original sketches, part by part",
+   "spec": "run2/specs/CAD-SKETCH-SWEEP.md",
+   "acceptance": [
+    "Every part is in the table with features before and after; on parts he machines no patch is left that an earlier sketch could carry, or it is named with a reason; no margin or clearance worse; assemblies rebuild with 0 errors."
+   ],
+   "est_h": 2.5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-LAST",
    "tier": 2,
    "mode": "auto",
@@ -1604,9 +1883,13 @@
     "STOP-BLOCK-KEEP",
     "CUSHION-ONE-OP",
     "CAM-DRYPROOF-CAD",
-    "AXLE-LENGTH-CAD"
+    "AXLE-LENGTH-CAD",
+    "CAM-FLOW-CAD",
+    "CAD-SKETCH-SWEEP"
    ],
    "dep_reason": {
+    "CAM-FLOW-CAD": "it saves his cams again; one resync after the last edit",
+    "CAD-SKETCH-SWEEP": "it saves his parts again",
     "AXLE-LENGTH-CAD": "it saves both cam axles; one resync after the last edit",
     "CAM-DRYPROOF-CAD": "it saves his cams again; one resync after the last edit",
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",

@@ -1,0 +1,31 @@
+# HANDLE-DESIGN-2: the folding handle, option 2: wood grip, metal bones
+
+## Why
+Gabriel 12-23 ~22:57: "incorporating the folding handle ... to avoid having the handleSwivel thing and the rear cocking handle which is too small. The idea I chose is having the handle fold back and up". Then: "First , a concept with the structural parts and mechanical needs laid out; what needs to be what thickness to be strong enough, how it snaps shut and stays snug etc. Then a design that keeps the current aesthetic and maybe improves on it. Then I validate. Then cad and so on". And: "Until I validate, develop in parallel several options so i can pick and select" (Gabriel 12-23 ~23:05). This is the second step, one of three options drawn at the same time. **It ends with his validation: no CAD, no twin work follows by itself.**
+
+## Inputs to use, not re-derive
+- HANDLE-CONCEPT: `docs/handles/fold/CONCEPT.md` (parts, thicknesses, latch, stops): the structure stays; what he said on it, if anything, in `docs/handoffs/HANDLE-CONCEPT.md` or the lock.
+- Today's look: HandleLeft/Right, HandleMiddle, TopHandle, Tensioner, risers, plates and limbs in the newest export; the twin's materials and colours.
+
+## Lock lines
+DESIGN_LOCK rule 2 (looks are his); `run2/lock/6_solidworks.md` "Added metal follows the part"; "His shop"; internal corners R1.1 or more.
+
+## Steps
+1. Read the bow's own design language and write it in five lines: its curves, edge rounds, window shapes, line directions, how parts meet, the scalloped finger loop, black, aluminium and wood. Pictures of today's rear end from the angles used later.
+2. Design the handle in it: a new handle that looks as if it had always been there, down and folded; the outline flows into the cheeks and the riser; the pivot, latch and thumb release are part of the shape, not blocks hung on it (the blue ears of 12-13 are what to avoid). Real grip shape for a hand. Parts may be merged if the concept's thicknesses hold.
+3. **This task's direction: wooden grip on a visible metal spine.** The grip in wood (his 12-13 idea: "It would look good and save on machining time and cost"), the metal parts drawn as fine lines of the bow. Start from the mechanism that suits a wood grip with sleeves. Wood where the concept allows it, metal where it says so.
+   Two other agents draw the other directions (HANDLE-DESIGN-1: stays closest to today, HANDLE-DESIGN-3: the boldest improvement): don't look for a compromise, make this one as good as it can be. One finished design, on the concept's shared interface, so he can combine parts of the three. You may change to another of the concept's mechanisms if it serves the shape better; say so. Machinable in his shop, set-ups counted; checked in 3D along the whole motion against the arm's sweep and the hand room.
+4. Check what the styling changed: thinnest section of each structural part against the concept, and solve again where it got thinner.
+5. For him: clean 3D stills in the bow's real materials (rear three-quarter down and folded, side, a close-up of the latch, one with the hand), and a short motion of folding and locking, beside today's rear end. Little text. **Same cameras, light, size and names for all three options**: use `docs/handles/fold/render.py` (from HANDLE-CONCEPT), so the coordinator can put them side by side. The coordinator asks him.
+
+## Output
+`docs/handles/fold/option2/`: `DESIGN.md` (one page), solids (STEP) built from named round dimensions so the later CAD is easy, the pictures and motion.
+
+## Done when
+The option is shown with real shapes, checked against the concept and the arm's sweep, with its good and bad points in three lines. The coordinator asks it; CAD tasks are written only after his answer.
+
+## Size and budget
+- Size: 3.5 agent-hours. Test budget: 5 min. Memory class: light. needs_sw: none. Audit tier hint: full
+
+## Out of scope; stop and park if
+His CAD, the twin, buying.
