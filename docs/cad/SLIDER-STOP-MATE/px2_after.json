@@ -1,0 +1,199 @@
+{
+ "steps": [
+  {
+   "step": "as opened",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 4e-05,
+    "BackerFlatHSS2x4-1": 4e-05
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 2
+   }
+  },
+  {
+   "step": "Preload rebuild 1",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0035,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 2
+   }
+  },
+  {
+   "step": "Preload rebuild 2",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0036,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 2
+   }
+  },
+  {
+   "step": "Preload rebuild 3",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0036,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 3
+   },
+   "whats_wrong": "[]"
+  },
+  {
+   "step": "switched to Load",
+   "config": "Load",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 3
+   }
+  },
+  {
+   "step": "Load rebuild 1",
+   "config": "Load",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 3
+   }
+  },
+  {
+   "step": "Load rebuild 2",
+   "config": "Load",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 3
+   }
+  },
+  {
+   "step": "Load rebuild 3",
+   "config": "Load",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 3
+   },
+   "whats_wrong": "[]"
+  },
+  {
+   "step": "switched to Preload",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0036,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 3
+   }
+  },
+  {
+   "step": "Preload rebuild 1",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0036,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 3
+   }
+  },
+  {
+   "step": "Preload rebuild 2",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0036,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 3
+   }
+  },
+  {
+   "step": "Preload rebuild 3",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 0.00033,
+    "BackerFlatHSS2x4-1": 0.00033
+   },
+   "turn": 6.6e-06,
+   "others_moved": {},
+   "others_max_mm": 0.0036,
+   "others_turned": {},
+   "constraint_status": {
+    "A. Slider-1": 3,
+    "A. Arm-1": 3
+   },
+   "whats_wrong": "[]"
+  }
+ ]
+}
