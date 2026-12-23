@@ -1,0 +1,25 @@
+{
+ "task": "DRYFIRE-GAINS-DRAFT",
+ "made": "2026-12-23T05:04:26",
+ "script": "tensioner_edit.py",
+ "script_sha256": "e68341ff08959db24546141136a6061c8333b21aa5482b33531e14a63b33a98e",
+ "sw_half_sha256": "b843d33d97a325fc0be606e0483f47ff1dca7a61d1c791e6963810e6bad8c3d8",
+ "edits": [
+  "Components/Tensioner.SLDPRT"
+ ],
+ "start": {
+  "Components/Tensioner.SLDPRT": "02bd291f2461d8a727a26ab760f507c7a7e37af8a85daf1776105aa07bb451b7"
+ },
+ "job_dir": "C:/PX2work/sw_jobs/DRYFIRE-GAINS-DRAFT/r_20261223_050407",
+ "ok": false,
+ "why": [
+  "AssertionError: [{'fonction': 'Chamfer1', 'code': 1, 'nom': 'swFeatureErrorUnknown', 'avertissement': False}, {'fonction': 'Fillet_RearCornerEdge', 'code': 12, 'nom': 'swFeatureErrorFilletInvalidRadius', 'avertissement': False}]"
+ ],
+ "saved": [],
+ "revision": "33.5.0",
+ "files": {},
+ "traceback": "Traceback (most recent call last):\n  File \"<draft script>\", line 184, in px2_run\n  File \"<draft script>\", line 18, in edit\nAssertionError: [{'fonction': 'Chamfer1', 'code': 1, 'nom': 'swFeatureErrorUnknown', 'avertissement': False}, {'fonction': 'Fillet_RearCornerEdge', 'code': 12, 'nom': 'swFeatureErrorFilletInvalidRadius', 'avertissement': False}]\n",
+ "end": {
+  "Components/Tensioner.SLDPRT": "02bd291f2461d8a727a26ab760f507c7a7e37af8a85daf1776105aa07bb451b7"
+ }
+}

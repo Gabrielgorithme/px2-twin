@@ -35,5 +35,174 @@
     ]
    ]
   }
+ },
+ "holder:h19": {
+  "key": "3e3629dec5f2293c",
+  "step_sha256": "d521c74238557a07d7801051a2db394145514050f924631194c44ad0ea4fa166",
+  "n_nodes": 140904,
+  "limit_MPa": 276.0,
+  "solver_peak": 234.81830298900255,
+  "converged": true,
+  "change_pct": 0.9459719778311135,
+  "equilibrium_ok": true,
+  "warnings": [],
+  "spots_MPa": {
+   "inner corner (x > 27, slot side)": [
+    422.9,
+    [
+     28.86,
+     -0.15,
+     -6.61
+    ]
+   ],
+   "outer round": [
+    161.6,
+    [
+     29.79,
+     0.61,
+     5.61
+    ]
+   ],
+   "rest": [
+    291.5,
+    [
+     26.91,
+     -0.25,
+     -6.65
+    ]
+   ]
+  }
+ },
+ "holder:o5": {
+  "key": "68a657b0e2718fd1",
+  "step_sha256": "e6960a328eb43a71c12d2505aa9c7ee10cc5b6487bff0c503deeee85dfade6c7",
+  "n_nodes": 144107,
+  "limit_MPa": 276.0,
+  "solver_peak": 218.39687469460844,
+  "converged": true,
+  "change_pct": -0.10596366737362072,
+  "equilibrium_ok": true,
+  "warnings": [],
+  "spots_MPa": {
+   "inner corner (x > 27, slot side)": [
+    425.3,
+    [
+     28.64,
+     -0.14,
+     -6.64
+    ]
+   ],
+   "outer round": [
+    152.9,
+    [
+     29.69,
+     0.57,
+     -6.17
+    ]
+   ],
+   "rest": [
+    239.7,
+    [
+     26.91,
+     -0.25,
+     -6.65
+    ]
+   ]
+  }
+ },
+ "holder:s25": {
+  "key": "e285a793c791e102",
+  "step_sha256": "ac64779e0c2d71b2d88e865711b74fdc4914e9e09e152f980fd0694c20350acc",
+  "n_nodes": 143352,
+  "limit_MPa": 276.0,
+  "solver_peak": 215.47247977778161,
+  "converged": false,
+  "change_pct": 0.2976695784265728,
+  "equilibrium_ok": true,
+  "warnings": [
+   "fake convergence blocked: local mesh near (-341.58, 59.47, 30.57) mm did not refine (tets 279->272, nodes 479->463, local h 0.366->0.369 mm)"
+  ],
+  "spots_MPa": {
+   "inner corner (x > 27, slot side)": [
+    384.3,
+    [
+     27.94,
+     -0.17,
+     6.61
+    ]
+   ],
+   "outer round": [
+    144.3,
+    [
+     28.37,
+     0.51,
+     -6.42
+    ]
+   ],
+   "rest": [
+    284.7,
+    [
+     26.87,
+     -0.27,
+     6.65
+    ]
+   ]
+  }
+ },
+ "clamp:old": {
+  "key": "c3adcb57b0c4f1be",
+  "step_sha256": "928c9fc9acd90b53de7d16f5bbff3e9612c1e881a2d0afcf38d8d0e6a6834377",
+  "n_nodes": 117726,
+  "limit_MPa": 460.0,
+  "solver_peak": 386.443154080377,
+  "converged": null,
+  "change_pct": null,
+  "equilibrium_ok": true,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 1720.4 MPa at (-67.38, 82.99, 35.42) mm (dist clamp 0.44 mm, contact 0.00 mm) EXCEEDS peak_in 386.4 MPa \u2014 check peak_in selector bounds",
+   "stabilizer reaction leakage on FIX2 (64 nodes): carries 84.91 N (3.7% > 2% of 2267.2 N load, vector (-7.163e-14, -1.834e-12, -84.91) N) \u2014 primary load path is shorted to ground"
+  ],
+  "spots_MPa": {
+   "round and floor, tension (z > -9.52)": [
+    502.1,
+    [
+     12.75,
+     -6.54,
+     -9.35
+    ]
+   ],
+   "bore wall, tension (z < -9.52)": [
+    270.2,
+    [
+     8.32,
+     -5.23,
+     -12.19
+    ]
+   ],
+   "round and pin-end edge, von Mises (mostly compression)": [
+    1720.4,
+    [
+     12.1,
+     -5.58,
+     -9.5
+    ]
+   ],
+   "wall by the limb slot, von Mises": [
+    358.4,
+    [
+     14.48,
+     -5.59,
+     -6.68
+    ]
+   ],
+   "wall by the limb slot, z -9..-7, von Mises": [
+    458.9,
+    [
+     12.78,
+     -5.58,
+     -8.99
+    ]
+   ]
+  }
  }
 }

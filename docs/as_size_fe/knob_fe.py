@@ -97,7 +97,8 @@ def build(h_far, h_lip, h_corner=None, half=False, lip_ball=None, d=0.0):
     return m
 
 
-def run(level, r_head=5.9, d=0.0, pairs=None):
+def run(level, r_head=5.9, d=0.0, pairs=None, save=None):
+    """save: .npz path for the nodes, tets and per-kN nodal stresses of the three basis loads."""
     t0 = time.time()
     h_far, h_lip, h_corner, half = LEVELS[level]
     FT = 500.0 if half else 1000.0  # load on the model per kN of total (half model: half of it)
@@ -198,6 +199,8 @@ def run(level, r_head=5.9, d=0.0, pairs=None):
             combos[key] = dict(regions={k: peaks(X, vm, m, n=1)[0] for k, m in regions.items()},
                                cone_area_open_fraction=round(float(Acone[pc < 0].sum() / Acone.sum()), 3))
     res["combos"] = combos
+    if save:
+        np.savez(save, X=X, tets=mesh.tets, **S)
     res["secs"] = round(time.time() - t0, 1)
     res["mem_GB"] = mem
     res["peak_mem_GB"] = peak_gb()

@@ -1,0 +1,260 @@
+{
+ "task": "DRYFIRE-GAINS-DRAFT",
+ "made": "2026-12-23T05:04:05",
+ "script": "holder_edit.py",
+ "script_sha256": "022004b66ffd8d5b06702ed761800bdcd0246f4e4bc2589e076a2077ff9db18c",
+ "sw_half_sha256": "b843d33d97a325fc0be606e0483f47ff1dca7a61d1c791e6963810e6bad8c3d8",
+ "edits": [
+  "Components/RearLimbHolder.SLDPRT"
+ ],
+ "start": {
+  "Components/RearLimbHolder.SLDPRT": "75bf09594fab2a283b16c04fe9ad801afaad44cbfe4335b46a06fff87a91c2b5"
+ },
+ "job_dir": "C:/PX2work/sw_jobs/DRYFIRE-GAINS-DRAFT/r_20261223_050313",
+ "ok": true,
+ "why": [],
+ "saved": [
+  "Components/RearLimbHolder.SLDPRT"
+ ],
+ "revision": "33.5.0",
+ "files": {
+  "Components/RearLimbHolder.SLDPRT": {
+   "changes": {
+    "dims": {
+     "D1@Fillet3@RearLimbHolder.Part": [
+      6.0,
+      5.0
+     ]
+    },
+    "volume_mm3": [
+     10087.771,
+     10246.013
+    ],
+    "mass_g": [
+     27.237,
+     27.6642
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "6061-T6 (SS)": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "Sketch1": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Extrude1": [
+      "Extrusion",
+      false
+     ],
+     "Sketch2": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Extrude2": [
+      "ICE",
+      false
+     ],
+     "Fillet2": [
+      "Fillet",
+      false
+     ],
+     "Mirror1": [
+      "MirrorSolid",
+      false
+     ],
+     "Fillet3": [
+      "Fillet",
+      false
+     ],
+     "Fillet4": [
+      "Fillet",
+      false
+     ],
+     "Sketch3": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-Extrude1": [
+      "Cut",
+      false
+     ],
+     "Plane1": [
+      "RefPlane",
+      false
+     ],
+     "Sketch5": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-Extrude2": [
+      "Cut",
+      false
+     ],
+     "Fillet5": [
+      "Fillet",
+      false
+     ],
+     "Fillet6": [
+      "Fillet",
+      false
+     ],
+     "Fillet7": [
+      "Fillet",
+      false
+     ],
+     "Fillet8": [
+      "Fillet",
+      false
+     ]
+    },
+    "dims": {
+     "D1@Sketch1@RearLimbHolder.Part": 6.65,
+     "D4@Sketch1@RearLimbHolder.Part": 1.5,
+     "D5@Sketch1@RearLimbHolder.Part": 5.0,
+     "D2@Sketch1@RearLimbHolder.Part": 27.5,
+     "D3@Sketch1@RearLimbHolder.Part": 2.5,
+     "D7@Sketch1@RearLimbHolder.Part": 2.5,
+     "D6@Sketch1@RearLimbHolder.Part": 0.5,
+     "D1@Boss-Extrude1@RearLimbHolder.Part": 30.0,
+     "D1@Sketch2@RearLimbHolder.Part": 3.0,
+     "D1@Boss-Extrude2@RearLimbHolder.Part": 9.35,
+     "D1@Fillet2@RearLimbHolder.Part": 4.0,
+     "D2@Fillet2@RearLimbHolder.Part": 15.0,
+     "D1@Fillet3@RearLimbHolder.Part": 5.0,
+     "D1@Fillet4@RearLimbHolder.Part": 2.0,
+     "D2@Sketch3@RearLimbHolder.Part": 15.0,
+     "D3@Sketch3@RearLimbHolder.Part": 11.5,
+     "D1@Sketch3@RearLimbHolder.Part": 11.5,
+     "D4@Sketch3@RearLimbHolder.Part": 4.1,
+     "D1@Sketch5@RearLimbHolder.Part": 7.5,
+     "D1@Cut-Extrude2@RearLimbHolder.Part": 1.0,
+     "D1@Fillet5@RearLimbHolder.Part": 1.0,
+     "D1@Fillet6@RearLimbHolder.Part": 1.7,
+     "D1@Fillet7@RearLimbHolder.Part": 1.0,
+     "D1@Fillet8@RearLimbHolder.Part": 1.5
+    },
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 10246.013,
+    "mass_g": 27.6642,
+    "com_mm": [
+     18.2225,
+     0.7506,
+     0.0006
+    ],
+    "material": "6061-T6 (SS)",
+    "box_mm": [
+     0.0,
+     -5.85,
+     -34.15,
+     33.0,
+     3.5,
+     34.15
+    ]
+   }
+  }
+ },
+ "edit_returned": {
+  "volume_mm3": [
+   10087.771,
+   10246.013
+  ],
+  "inner_corner_faces": 4
+ },
+ "end": {
+  "Components/RearLimbHolder.SLDPRT": "0d7dbe6ac0275f8f23982a7b33bf6ce2c19c3e6d47a95c47f32c00eeeb289d45"
+ }
+}
