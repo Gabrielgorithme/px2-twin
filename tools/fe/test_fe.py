@@ -837,6 +837,12 @@ def test_manifest_d_adds_studies_and_refuses_duplicates(tmp_path):
     (d / "C-TASK.json").write_text(json.dumps({"part": "P#1", "fe_key": "k9", "load_case": "c0"}), encoding="utf-8")
     with pytest.raises(FEError, match="registered twice"):
         twin.manifest_entries(tmp_path / "manifest.json")
+    # TENSIONER-FIELD: a task retires a study of an older shape without editing the file that lists it
+    (d / "C-TASK.json").write_text(json.dumps({"entries": [], "supersedes": [{"part": "P#1", "load_case": "c0"}]}), encoding="utf-8")
+    assert [e["load_case"] for e in twin.manifest_entries(tmp_path / "manifest.json")] == ["c1", "c2"]
+    (d / "C-TASK.json").write_text(json.dumps({"entries": [], "supersedes": [{"part": "P#1", "load_case": "typo"}]}), encoding="utf-8")
+    with pytest.raises(FEError, match="not registered"):
+        twin.manifest_entries(tmp_path / "manifest.json")
 
 
 def test_repo_manifest_loads():

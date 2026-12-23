@@ -1,0 +1,336 @@
+{
+ "entries": [
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "display_mesh": false,
+   "display_mesh_note": "Half model (cut at y -0.05): no display mesh; the twin-vertex field is drawn on both halves, as for the fields it replaces.",
+   "fe_key": "2847deae36bfb8b2",
+   "body": 0,
+   "load_case": "shot_190gr_1349N_b",
+   "case_group": "shot_peak",
+   "load": "cable Ts 1348.7 N, direction [0.753, 0.658], 190 gr shot, limb E 37; knob at (b) in contact with its slot, screw clamp 4.17 kN, friction 0.2 (assumed)",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "source": "TENSIONER-SLOT-NOSE's contact model on his part of 2026-12-22 (nose R10, SHA-256 02bd291f), finer mesh away from the joint; docs/tens_resolve/slot_nose/field.json shot; one density. SLOT-NOSE's own mesh: 169 MPa at the slot edge.",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 1348.7,
+    "ref_source": "DRYFIRE-EA-LOAD, 190 gr shot, E 37",
+    "valid_u_max": 1.0,
+    "note": "Contact and a clamped screw: solved at 1348.7 N only, not proportional to the cable load. At other loads the twin scales it by the live cable load and marks it approximate; the screw's own steady clamp stress round the slot does not fade with the cable, so low loads read low there."
+   },
+   "not_converged": [
+    {
+     "where": "slot's upper rim under the clamped knob (1 of 3), +y side",
+     "at_B": [
+      -189.98,
+      38.38,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      223.9
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    },
+    {
+     "where": "slot's upper rim under the clamped knob (1 of 3), -y side",
+     "at_B": [
+      -189.98,
+      -38.48,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      223.9
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    },
+    {
+     "where": "slot's upper rim under the clamped knob (2 of 3), +y side",
+     "at_B": [
+      -193.468,
+      39.185,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      223.9
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    },
+    {
+     "where": "slot's upper rim under the clamped knob (2 of 3), -y side",
+     "at_B": [
+      -193.468,
+      -39.285,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      223.9
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    },
+    {
+     "where": "slot's upper rim under the clamped knob (3 of 3), +y side",
+     "at_B": [
+      -196.955,
+      39.99,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      223.9
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    },
+    {
+     "where": "slot's upper rim under the clamped knob (3 of 3), -y side",
+     "at_B": [
+      -196.955,
+      -40.09,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      223.9
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    }
+   ],
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "display_mesh": false,
+   "display_mesh_note": "Half model (cut at y -0.05): no display mesh; the twin-vertex field is drawn on both halves, as for the fields it replaces.",
+   "fe_key": "852fec2692c7640f",
+   "body": 0,
+   "load_case": "dry_fire_3245N_b",
+   "case_group": "dry_fire",
+   "load": "cable Ts 3245 N, direction [0.753, 0.658], dry fire at string EA 272 kN, limb E 37 (the highest load solved on this shape); knob at (b) in contact with its slot, screw clamp 4.17 kN, friction 0.2 (assumed)",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (rows.json)",
+   "source": "TENSIONER-SLOT-NOSE's contact model on his part of 2026-12-22 (nose R10, SHA-256 02bd291f), finer mesh away from the joint; docs/tens_resolve/slot_nose/field.json dry_3245; one density. SLOT-NOSE's own meshes: 385 and 373 MPa at the slot edge.",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 3245.0,
+    "ref_source": "DRYFIRE-EA-LOAD, true peak at EA 272, E 37",
+    "valid_u_max": 1.0,
+    "note": "Contact and a clamped screw: solved at 3245 N only, not proportional to the cable load. At other loads the twin scales it by the live cable load and marks it approximate; the screw's own steady clamp stress round the slot does not fade with the cable, so low loads read low there."
+   },
+   "not_converged": [
+    {
+     "where": "slot's upper rim under the clamped knob (1 of 3), +y side",
+     "at_B": [
+      -189.98,
+      38.38,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      330.6
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    },
+    {
+     "where": "slot's upper rim under the clamped knob (1 of 3), -y side",
+     "at_B": [
+      -189.98,
+      -38.48,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      330.6
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    },
+    {
+     "where": "slot's upper rim under the clamped knob (2 of 3), +y side",
+     "at_B": [
+      -193.468,
+      39.185,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      330.6
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    },
+    {
+     "where": "slot's upper rim under the clamped knob (2 of 3), -y side",
+     "at_B": [
+      -193.468,
+      -39.285,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      330.6
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    },
+    {
+     "where": "slot's upper rim under the clamped knob (3 of 3), +y side",
+     "at_B": [
+      -196.955,
+      39.99,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      330.6
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    },
+    {
+     "where": "slot's upper rim under the clamped knob (3 of 3), -y side",
+     "at_B": [
+      -196.955,
+      -40.09,
+      28.0
+     ],
+     "radius_mm": 11.0,
+     "values_MPa": [
+      330.6
+     ],
+     "note": "contact edge: the knob pressed on the slot's sharp upper rim (z 18), in compression, mostly from the screw's steady clamp. The value there depends on the mesh, so it is not judged (TENSIONER-SLOT-CONTACT). The ball's centre lies above the part so that it holds the rim and not the slot's edge at z 17."
+    }
+   ],
+   "peak_to_nearest_vertex": "fe_node"
+  },
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "display_mesh": false,
+   "display_mesh_note": "Half model (cut at y -0.05): no display mesh; the twin-vertex field is drawn on both halves, as for the fields it replaces.",
+   "fe_key": "6939fee2a2bbd973",
+   "body": 0,
+   "load_case": "latched_578N_b",
+   "case_group": "latched",
+   "load": "cable Ts 577.8 N, direction [0.904, 0.427], bow latched (twin p2_sized, 190 gr); knob at (b) in contact with its slot, screw clamp 4.17 kN, friction 0.2 (assumed)",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "source": "TENSIONER-SLOT-NOSE's contact model on his part of 2026-12-22 (nose R10, SHA-256 02bd291f), finer mesh away from the joint; docs/tens_resolve/slot_nose/field.json latched; one density. Peak read at the rear corner, the highest stress the cable makes.",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 577.8,
+    "ref_source": "twin p2_sized, latch.pull_away",
+    "valid_u_max": 1.0,
+    "note": "Contact and a clamped screw: solved at 577.8 N only, not proportional to the cable load. At other loads the twin scales it by the live cable load and marks it approximate; the screw's own steady clamp stress round the slot does not fade with the cable, so low loads read low there."
+   },
+   "not_converged": [
+    {
+     "where": "knob joint, steady screw clamp (1 of 3), +y side",
+     "at_B": [
+      -189.98,
+      38.38,
+      14.2
+     ],
+     "radius_mm": 8.0,
+     "values_MPa": [
+      126.7,
+      131.4
+     ],
+     "note": "set by the screw's steady clamp, not by the cable: away from the slot's sharp rims 127 MPa with no cable (coarser mesh, nose before R10) and 131 MPa latched. The clamped rims read 168 (lower) and 180 MPa (upper) here, contact edges that depend on the mesh. The shot field judges the slot's edge."
+    },
+    {
+     "where": "knob joint, steady screw clamp (1 of 3), -y side",
+     "at_B": [
+      -189.98,
+      -38.48,
+      14.2
+     ],
+     "radius_mm": 8.0,
+     "values_MPa": [
+      126.7,
+      131.4
+     ],
+     "note": "set by the screw's steady clamp, not by the cable: away from the slot's sharp rims 127 MPa with no cable (coarser mesh, nose before R10) and 131 MPa latched. The clamped rims read 168 (lower) and 180 MPa (upper) here, contact edges that depend on the mesh. The shot field judges the slot's edge."
+    },
+    {
+     "where": "knob joint, steady screw clamp (2 of 3), +y side",
+     "at_B": [
+      -193.468,
+      39.185,
+      14.2
+     ],
+     "radius_mm": 8.0,
+     "values_MPa": [
+      126.7,
+      131.4
+     ],
+     "note": "set by the screw's steady clamp, not by the cable: away from the slot's sharp rims 127 MPa with no cable (coarser mesh, nose before R10) and 131 MPa latched. The clamped rims read 168 (lower) and 180 MPa (upper) here, contact edges that depend on the mesh. The shot field judges the slot's edge."
+    },
+    {
+     "where": "knob joint, steady screw clamp (2 of 3), -y side",
+     "at_B": [
+      -193.468,
+      -39.285,
+      14.2
+     ],
+     "radius_mm": 8.0,
+     "values_MPa": [
+      126.7,
+      131.4
+     ],
+     "note": "set by the screw's steady clamp, not by the cable: away from the slot's sharp rims 127 MPa with no cable (coarser mesh, nose before R10) and 131 MPa latched. The clamped rims read 168 (lower) and 180 MPa (upper) here, contact edges that depend on the mesh. The shot field judges the slot's edge."
+    },
+    {
+     "where": "knob joint, steady screw clamp (3 of 3), +y side",
+     "at_B": [
+      -196.955,
+      39.99,
+      14.2
+     ],
+     "radius_mm": 8.0,
+     "values_MPa": [
+      126.7,
+      131.4
+     ],
+     "note": "set by the screw's steady clamp, not by the cable: away from the slot's sharp rims 127 MPa with no cable (coarser mesh, nose before R10) and 131 MPa latched. The clamped rims read 168 (lower) and 180 MPa (upper) here, contact edges that depend on the mesh. The shot field judges the slot's edge."
+    },
+    {
+     "where": "knob joint, steady screw clamp (3 of 3), -y side",
+     "at_B": [
+      -196.955,
+      -40.09,
+      14.2
+     ],
+     "radius_mm": 8.0,
+     "values_MPa": [
+      126.7,
+      131.4
+     ],
+     "note": "set by the screw's steady clamp, not by the cable: away from the slot's sharp rims 127 MPa with no cable (coarser mesh, nose before R10) and 131 MPa latched. The clamped rims read 168 (lower) and 180 MPa (upper) here, contact edges that depend on the mesh. The shot field judges the slot's edge."
+    }
+   ],
+   "peak_to_nearest_vertex": "fe_node"
+  }
+ ],
+ "supersedes": [
+  {
+   "part": "Tensioner#1",
+   "load_case": "shot_peak_154gr_E40_c_leg2",
+   "why": "old shape (12-17 part, before his fillet, the R3 rear corner and the R10 nose), knob (c)"
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "latched_rear_stop_E40_c",
+   "why": "old shape (12-17 part, before his fillet, the R3 rear corner and the R10 nose), knob (c)"
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "dry_fire_2300N_ep_c_leg2",
+   "why": "old shape (12-17 part, before his fillet, the R3 rear corner and the R10 nose), knob (c)"
+  }
+ ]
+}
