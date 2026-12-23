@@ -1,0 +1,70 @@
+{
+ "t1": {
+  "tag": "t1",
+  "parameters": {
+   "string_end": 65.0,
+   "dead_end": 1.1,
+   "spare": 5.0,
+   "hub_end": 305.5,
+   "exit_deg": -60.0,
+   "slab_r": 25.0,
+   "blend_r": 0.2
+  },
+  "change_mm3": {
+   "f4: old ramp off": -0.99,
+   "f4: window by the dead end filled": 733.04,
+   "f4: waist": 210.66,
+   "f4: waist wedge": 0.02,
+   "f4: waist foot": 0.39,
+   "f4: waist under": 0.16,
+   "f4: arm": 44.3,
+   "f4: neck": 288.86,
+   "f4: neck plate": 17.02,
+   "f4: neck foot": 0.54,
+   "f4: cable groove round the hub filled": 168.79,
+   "f4: hub": 9.56,
+   "post foot": 0.89,
+   "fill: string groove, cable post": 21.34,
+   "fill: string groove, dead end": 7.09,
+   "fill: string post between the legs": 27.43,
+   "fill: cable post between the legs": 40.5,
+   "window filled": 639.02,
+   "thin step added": 1.8,
+   "thin step taken off": -140.99,
+   "window cut": -502.26,
+   "window rounds": -19.01,
+   "cut: string run-out, cable post": -10.31,
+   "cut: string run-out, dead end": -14.78,
+   "cut: string post, leg 1": -7.84,
+   "cut: string post, leg 2": -12.44,
+   "cut: string post, far side": -3.62,
+   "cut: cable post, left leg": -10.35,
+   "cut: cable post, left leg's end": 0.0,
+   "cut: cable post, far side": -0.0,
+   "cut: cable post to hub": -25.07,
+   "cut: hub": -117.05,
+   "cut: hub, out along the tangent": -12.22,
+   "cut: hub, end": 0.0,
+   "f4: window by the dead end cut": -729.65,
+   "f4: window by the dead end, rounds": -21.77
+  },
+  "seconds": 61.8,
+  "volume_mm3": 6894.84,
+  "mass_g": 19.375,
+  "I_axle_gmm2": 6977.3,
+  "com_mm": [
+   -5.9908,
+   1.9723,
+   0.8487
+  ],
+  "faces": 273,
+  "box": [
+   -36.417,
+   -36.364,
+   -4.2,
+   18.045,
+   31.129,
+   4.2
+  ]
+ }
+}
