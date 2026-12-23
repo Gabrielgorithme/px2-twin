@@ -61,7 +61,7 @@
   "suite_shard_commit_gb": 1.2,
   "suite_commit_reserve_gb": 4.0,
   "suite_browser_one_shard": true,
-  "merge_train_max": 4,
+  "merge_train_max": 6,
   "suite_twin_cache": true,
   "suite_persist_builds": true,
   "light_merge_paths": [
@@ -403,7 +403,8 @@
    "est_h": 0.5,
    "mem_class": "light",
    "test_budget_min": 15,
-   "audit": "full"
+   "audit": "full",
+   "priority": 0
   },
   {
    "id": "TRIG-TOL-REAL",
@@ -1106,7 +1107,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 11,
+   "priority": 0,
    "deps": [
     "CAD-RESYNC-NEXT",
     "TWIN-LABELS"
@@ -1146,7 +1147,8 @@
    ],
    "est_h": 2,
    "test_budget_min": 20,
-   "audit": "full"
+   "audit": "full",
+   "priority": 0
   },
   {
    "id": "CUSHIONS-BACK",
@@ -1243,7 +1245,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 5,
+   "priority": 0,
    "deps": [
     "SAFE-REAL",
     "TIMELINE-GAPS",
@@ -1269,7 +1271,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 7,
+   "priority": 0,
    "deps": [
     "SAFE-REAL",
     "PLAY-EDGES"
@@ -1360,7 +1362,8 @@
    "est_h": 0.75,
    "mem_class": "heavy",
    "test_budget_min": 10,
-   "audit": "full"
+   "audit": "full",
+   "priority": 0
   },
   {
    "id": "DRYFIRE-GAINS",
@@ -1397,7 +1400,6 @@
    "needs_sw": "read",
    "deps": [
     "CAM-STRONGER-CAD",
-    "SEAR-ROUNDS-CAD",
     "DRYFIRE-GAINS",
     "CAM-STRONGER",
     "SAFE-POCKET-CAD",
@@ -1406,7 +1408,6 @@
    ],
    "dep_reason": {
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
-    "SEAR-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven",
     "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit",
@@ -1514,12 +1515,8 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "deps": [
-    "TWIN-HONEST"
-   ],
-   "dep_reason": {
-    "TWIN-HONEST": "same readouts and labels"
-   },
+   "deps": [],
+   "dep_reason": {},
    "tests": "tests/test_line_endings.py",
    "title": "Each main output of the twin shows its likely range on click, and a measured point has a place to go",
    "spec": "run2/specs/TWIN-RANGES.md",
@@ -1560,15 +1557,11 @@
    "needs_sw": "none",
    "deps": [
     "DRAW-STRETCH",
-    "PULL-CHECK-ALIGN",
-    "SAFE-REAL",
-    "TWIN-HONEST"
+    "SAFE-REAL"
    ],
    "dep_reason": {
     "DRAW-STRETCH": "the option",
-    "PULL-CHECK-ALIGN": "today's trigger pull and its check",
-    "SAFE-REAL": "today's break angle",
-    "TWIN-HONEST": "same labels and references"
+    "SAFE-REAL": "today's break angle"
    },
    "tests": "tests/test_line_endings.py",
    "title": "The twin's draw, shot and hand-over count the strings' stretch by default (latched force 2.5 % lower)",
@@ -1636,12 +1629,8 @@
    "tier": 2,
    "mode": "auto",
    "priority": 11,
-   "deps": [
-    "TRIGGER-FIELD"
-   ],
-   "dep_reason": {
-    "TRIGGER-FIELD": "the aligned contact on today's block"
-   },
+   "deps": [],
+   "dep_reason": {},
    "tests": "tests/test_line_endings.py",
    "title": "The sear's roller on today's rounder release block with a slightly tilted axle: does the aluminium stand it",
    "spec": "run2/specs/ROLLER-TILT.md",
@@ -1657,12 +1646,8 @@
    "id": "ARMSPACER-FIELD",
    "tier": 2,
    "mode": "auto",
-   "deps": [
-    "TRIGGER-FIELD"
-   ],
-   "dep_reason": {
-    "TRIGGER-FIELD": "the shape test and its exception"
-   },
+   "deps": [],
+   "dep_reason": {},
    "tests": "tests/test_line_endings.py tests/test_field_shape.py",
    "title": "Hand bar stress colours solved on today's bar, and the test's exception removed",
    "spec": "run2/specs/ARMSPACER-FIELD.md",
