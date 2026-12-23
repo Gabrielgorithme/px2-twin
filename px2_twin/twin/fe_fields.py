@@ -185,6 +185,17 @@ def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dic
                     part = part.get("part")
                 if isinstance(part, str) and part and e.get("load_case"):
                     out[(part, e["load_case"])] = tag
+    # TRIGGER-FIELD: a field solved on an older shape of its part (tools/fe/field_shape.py) says so in the same quiet mark
+    try:
+        shapes = json.loads((base / "field_shapes.json").read_text(encoding="utf-8")).get("rows", [])
+    except (ValueError, OSError):
+        shapes = []
+    for r in shapes:
+        if r.get("older"):
+            k = (r["part"], r["load_case"])
+            was = out.get(k)
+            note = str(r["older"].get("note", ""))
+            out[k] = {**(was or {}), "level": "older shape", "note": f"{note}. {was['note']}" if was and was["note"] else note}
     return out
 
 

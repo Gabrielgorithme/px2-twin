@@ -10,7 +10,7 @@
   "mid_dist_p95_mm": 0.25,
   "mid_dist_max_mm": 1.0
  },
- "total_bytes": 14529604,
+ "total_bytes": 14721488,
  "meshes": {
   "00fc41ee4cd9": {
    "id": "00fc41ee4cd9",
@@ -185,58 +185,6 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)"
-  },
-  "1014d4f8c130": {
-   "id": "1014d4f8c130",
-   "pos": "fmesh_1014d4f8c130.pos.f32",
-   "edge": "fmesh_1014d4f8c130.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 1487,
-   "n_edges": 4461,
-   "n_faces": 2974,
-   "bytes": 35688,
-   "n_border_edges": 0,
-   "n_nonmanifold_excess": 0,
-   "edges_expected": 4461,
-   "fe_key": "60548a50f21a299b",
-   "body": 2,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": [
-    0.088161,
-    0.0,
-    0.249879
-   ],
-   "rotate_B": {
-    "R": [
-     [
-      0.999902511,
-      0.0,
-      -0.013963116
-     ],
-     [
-      0.0,
-      1.0,
-      0.0
-     ],
-     [
-      0.013963116,
-      0.0,
-      0.999902511
-     ]
-    ],
-    "about": [
-     -198.035355,
-     0.0,
-     -0.438771
-    ],
-    "deg": 0.8001,
-    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (100 % of vertices): 0.800 deg, residual median 0.00000 mm (SEAR-BUSH Angle4 turn of the trigger group)"
-   },
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "FE-1212: FE-TRIG's 3D trigger service sub-model with the block cut from the 12-12 STEP (docs/fe/fe1212/trig_block_ball.py, fe1212_trig_600_service_b14_block_hole); same balls plus one r 0.35 ball at the hole edge, holds, peak_in; two-density 173.2 -> 179.4 MPa (+3.46 %) against h 0.28 (45c37b05ec1afc56)"
   },
   "112b7b09d452": {
    "id": "112b7b09d452",
@@ -492,63 +440,63 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)"
   },
-  "3bc1594ef0c9": {
-   "id": "3bc1594ef0c9",
-   "pos": "fmesh_3bc1594ef0c9.pos.f32",
-   "edge": "fmesh_3bc1594ef0c9.edge.u16",
+  "351a32d2c886": {
+   "id": "351a32d2c886",
+   "pos": "fmesh_351a32d2c886.pos.f32",
+   "edge": "fmesh_351a32d2c886.edge.u16",
    "edge_dtype": "u16",
-   "n_nodes": 4830,
-   "n_edges": 14337,
-   "n_faces": 9498,
-   "bytes": 115308,
-   "n_border_edges": 180,
+   "n_nodes": 3972,
+   "n_edges": 11934,
+   "n_faces": 7956,
+   "bytes": 95400,
+   "n_border_edges": 0,
    "n_nonmanifold_excess": 0,
-   "edges_expected": 14337,
+   "edges_expected": 11934,
    "clipped_to_twin": {
     "within_mm": 0.5,
-    "faces_kept": 9498,
-    "faces_solved": 10494,
+    "faces_kept": 7956,
+    "faces_solved": 7956,
     "why": "FE body is FE-TRIG's trigger before TRIG-STOCK cut the channel and keyhole (LIMB-TWIN decision 20): the faces off the 12-17 trigger are dropped"
    },
-   "fe_key": "fee6cff77ef5c0de",
+   "fe_key": "754bc439d6efb00c",
    "body": 0,
-   "mirror_y": true,
+   "mirror_y": false,
    "mirror_y0": 0.0,
    "mirror_z": null,
    "translate_B": [
-    0.279488,
+    -3e-05,
     0.0,
-    0.039038
+    0.0
    ],
    "rotate_B": {
     "R": [
      [
-      0.999902521,
-      3.83e-07,
-      -0.013962389
+      0.999902513,
+      0.0,
+      -0.013962948
      ],
      [
-      -3.8e-07,
+      0.0,
       1.0,
-      2.46e-07
+      0.0
      ],
      [
-      0.013962389,
-      -2.41e-07,
-      0.999902521
+      0.013962948,
+      0.0,
+      0.999902513
      ]
     ],
     "about": [
-     -213.230866,
-     -2.731033,
-     -14.035472
+     -215.8867,
+     0.0,
+     6.0
     ],
     "deg": 0.8,
-    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (72 % of vertices): 0.800 deg, residual median 0.00001 mm (SEAR-BUSH Angle4 turn of the trigger group; TRIG-STOCK reshaped the trigger (spring channel, keyhole slot): 23 % of its 12-17 vertices lie > 0.1 mm off the earlier trigger, the nearest 2.06 mm from the governing peak)"
+    "fit": "FE-TRIG's solve frame to the part's place in the CAD record data/cad_sync/reference.json (rigid)"
    },
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
-   "source": "FE-TRIG 3D trigger service sub-model, fine density h_pocket 0.28 mm (docs/fe/trig/sub_trigger.py, trig_600_service)"
+   "source": "TRIGGER-FIELD: FE-TRIG's service model on the parts saved in the CAD 12-21/12-22 (docs/fe/trig_field/solve.py); peak 226.7 MPa, +2.7 % between two densities"
   },
   "425995cb5442": {
    "id": "425995cb5442",
@@ -1068,6 +1016,58 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-COCK (docs/fe/cocking/fe_cock.py), platearm_rear_stop_e40"
   },
+  "8806d379d54f": {
+   "id": "8806d379d54f",
+   "pos": "fmesh_8806d379d54f.pos.f32",
+   "edge": "fmesh_8806d379d54f.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 7721,
+   "n_edges": 23163,
+   "n_faces": 15442,
+   "bytes": 185304,
+   "n_border_edges": 0,
+   "n_nonmanifold_excess": 0,
+   "edges_expected": 23163,
+   "fe_key": "754bc439d6efb00c",
+   "body": 2,
+   "mirror_y": false,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": [
+    -3e-05,
+    0.0,
+    0.0
+   ],
+   "rotate_B": {
+    "R": [
+     [
+      0.999902513,
+      0.0,
+      -0.013962948
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.013962948,
+      0.0,
+      0.999902513
+     ]
+    ],
+    "about": [
+     -215.8867,
+     0.0,
+     6.0
+    ],
+    "deg": 0.8,
+    "fit": "FE-TRIG's solve frame to the part's place in the CAD record data/cad_sync/reference.json (rigid)"
+   },
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "TRIGGER-FIELD: FE-TRIG's service model on the parts saved in the CAD 12-21/12-22 (docs/fe/trig_field/solve.py); peak 183.6 MPa, +4.4 % between two densities"
+  },
   "8bce39cb2ac1": {
    "id": "8bce39cb2ac1",
    "pos": "fmesh_8bce39cb2ac1.pos.f32",
@@ -1292,6 +1292,86 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet3_latched_E40)"
   },
+  "c266f2e97823": {
+   "id": "c266f2e97823",
+   "pos": "fmesh_c266f2e97823.pos.f32",
+   "edge": "fmesh_c266f2e97823.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 9799,
+   "n_edges": 29415,
+   "n_faces": 19610,
+   "bytes": 235248,
+   "n_border_edges": 0,
+   "n_nonmanifold_excess": 0,
+   "edges_expected": 29415,
+   "fe_key": "4187590c626daff2",
+   "body": 0,
+   "mirror_y": false,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": null,
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "PLATE-ROUNDS-CAD: the plate as saved 12-22 (lane round R1.2, recess round 0.35), docs/cad/PLATE-ROUNDS-CAD/fe_rounds.json 'saved', two densities; at the design limb (E 37) 285.8 MPa, u 0.846"
+  },
+  "cdd7af396bab": {
+   "id": "cdd7af396bab",
+   "pos": "fmesh_cdd7af396bab.pos.f32",
+   "edge": "fmesh_cdd7af396bab.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 3953,
+   "n_edges": 11877,
+   "n_faces": 7918,
+   "bytes": 94944,
+   "n_border_edges": 0,
+   "n_nonmanifold_excess": 0,
+   "edges_expected": 11877,
+   "clipped_to_twin": {
+    "within_mm": 0.5,
+    "faces_kept": 7918,
+    "faces_solved": 7918,
+    "why": "FE body is FE-TRIG's trigger before TRIG-STOCK cut the channel and keyhole (LIMB-TWIN decision 20): the faces off the 12-17 trigger are dropped"
+   },
+   "fe_key": "754bc439d6efb00c",
+   "body": 1,
+   "mirror_y": false,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": [
+    -3e-05,
+    0.0,
+    0.0
+   ],
+   "rotate_B": {
+    "R": [
+     [
+      0.999902513,
+      0.0,
+      -0.013962948
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.013962948,
+      0.0,
+      0.999902513
+     ]
+    ],
+    "about": [
+     -215.8867,
+     0.0,
+     6.0
+    ],
+    "deg": 0.8,
+    "fit": "FE-TRIG's solve frame to the part's place in the CAD record data/cad_sync/reference.json (rigid)"
+   },
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "TRIGGER-FIELD: FE-TRIG's service model on the parts saved in the CAD 12-21/12-22 (docs/fe/trig_field/solve.py); peak 227.0 MPa, +0.3 % between two densities"
+  },
   "d24ddcf276a6": {
    "id": "d24ddcf276a6",
    "pos": "fmesh_d24ddcf276a6.pos.f32",
@@ -1341,86 +1421,6 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-1212 on the 12-12 relieved midarm (CAD-GAB3), FE-COCK's case (docs/fe/fe1212/run_fe1212.py, fe1212_midarm_v2_rear_stop_e40)"
-  },
-  "dbaad12a8150": {
-   "id": "dbaad12a8150",
-   "pos": "fmesh_dbaad12a8150.pos.f32",
-   "edge": "fmesh_dbaad12a8150.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 6236,
-   "n_edges": 18726,
-   "n_faces": 12484,
-   "bytes": 149736,
-   "n_border_edges": 0,
-   "n_nonmanifold_excess": 0,
-   "edges_expected": 18726,
-   "fe_key": "3c714946efad1a3e",
-   "body": 0,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": null,
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), plateslider_carw_R_rear_stop_e40"
-  },
-  "ddc3569f69d9": {
-   "id": "ddc3569f69d9",
-   "pos": "fmesh_ddc3569f69d9.pos.f32",
-   "edge": "fmesh_ddc3569f69d9.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 4939,
-   "n_edges": 14753,
-   "n_faces": 9806,
-   "bytes": 118280,
-   "n_border_edges": 88,
-   "n_nonmanifold_excess": 0,
-   "edges_expected": 14753,
-   "clipped_to_twin": {
-    "within_mm": 0.5,
-    "faces_kept": 9806,
-    "faces_solved": 10494,
-    "why": "FE body is FE-TRIG's trigger before TRIG-STOCK cut the channel and keyhole (LIMB-TWIN decision 20): the faces off the 12-17 trigger are dropped"
-   },
-   "fe_key": "fee6cff77ef5c0de",
-   "body": 0,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": [
-    0.239458,
-    0.0,
-    0.036648
-   ],
-   "rotate_B": {
-    "R": [
-     [
-      0.999902527,
-      1.55e-07,
-      -0.013961999
-     ],
-     [
-      -1.53e-07,
-      1.0,
-      1.25e-07
-     ],
-     [
-      0.013961999,
-      -1.23e-07,
-      0.999902527
-     ]
-    ],
-    "about": [
-     -213.384044,
-     2.726601,
-     -11.168194
-    ],
-    "deg": 0.8,
-    "fit": "rigid fit px2_2026-12-14 -> px2_2026-12-17 twin mesh on the unchanged faces (79 % of vertices): 0.800 deg, residual median 0.00003 mm (SEAR-BUSH Angle4 turn of the trigger group; TRIG-STOCK reshaped the trigger (spring channel, keyhole slot): 18 % of its 12-17 vertices lie > 0.1 mm off the earlier trigger, the nearest 2.06 mm from the governing peak)"
-   },
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "FE-TRIG 3D trigger service sub-model, fine density h_pocket 0.28 mm (docs/fe/trig/sub_trigger.py, trig_600_service)"
   },
   "de71289c62a7": {
    "id": "de71289c62a7",
@@ -1759,7 +1759,7 @@
    "latched_rear_stop_E40_cock": "7f8deff339ec"
   },
   "PlateSliderV3_M#1": {
-   "latched_rear_stop_E40_cock": "dbaad12a8150"
+   "latched_rear_stop_E40_rounds_1222": "c266f2e97823"
   },
   "RearLimbHolder#1": {
    "dry_fire_EA300_E40": "f13225a4270f",
@@ -1813,13 +1813,13 @@
    "shot_154gr_E40": "c072e91582d6"
   },
   "TriggerLeft#1": {
-   "L2_latched_600N_mu030_7075": "ddc3569f69d9"
+   "latched_600N_mu030_saved_1222": "351a32d2c886"
   },
   "TriggerReleaseBlock#1": {
-   "L2_latched_600N_mu030_O1_D2": "1014d4f8c130"
+   "latched_600N_mu030_saved_1222": "8806d379d54f"
   },
   "TriggerRight#1": {
-   "L2_latched_600N_mu030_7075": "3bc1594ef0c9"
+   "latched_600N_mu030_saved_1222": "cdd7af396bab"
   }
  },
  "no_mesh": {
@@ -2241,16 +2241,16 @@
   ],
   "PlateSliderV3_M#1": [
    {
-    "mesh": "dbaad12a8150",
-    "n_edges": 18726,
-    "n_edges_read_back_unique": 18726,
-    "edges_expected": 18726,
+    "mesh": "c266f2e97823",
+    "n_edges": 29415,
+    "n_edges_read_back_unique": 29415,
+    "edges_expected": 29415,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0001,
-    "mid_dist_p95_mm": 0.022,
-    "mid_dist_max_mm": 0.5055,
+    "mid_dist_p50_mm": 0.0005,
+    "mid_dist_p95_mm": 0.0149,
+    "mid_dist_max_mm": 0.0539,
     "position_ok": true
    }
   ],
@@ -2579,46 +2579,46 @@
   ],
   "TriggerLeft#1": [
    {
-    "mesh": "ddc3569f69d9",
-    "n_edges": 14753,
-    "n_edges_read_back_unique": 14753,
-    "edges_expected": 14753,
-    "n_border_edges": 88,
+    "mesh": "351a32d2c886",
+    "n_edges": 11934,
+    "n_edges_read_back_unique": 11934,
+    "edges_expected": 11934,
+    "n_border_edges": 0,
     "clipped": true,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.2,
-    "mid_dist_max_mm": 0.4901,
+    "mid_dist_p95_mm": 0.0222,
+    "mid_dist_max_mm": 0.3586,
     "position_ok": true
    }
   ],
   "TriggerReleaseBlock#1": [
    {
-    "mesh": "1014d4f8c130",
-    "n_edges": 4461,
-    "n_edges_read_back_unique": 4461,
-    "edges_expected": 4461,
+    "mesh": "8806d379d54f",
+    "n_edges": 23163,
+    "n_edges_read_back_unique": 23163,
+    "edges_expected": 23163,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0012,
-    "mid_dist_p95_mm": 0.17,
-    "mid_dist_max_mm": 0.1988,
+    "mid_dist_p50_mm": 0.002,
+    "mid_dist_p95_mm": 0.004,
+    "mid_dist_max_mm": 0.0401,
     "position_ok": true
    }
   ],
   "TriggerRight#1": [
    {
-    "mesh": "3bc1594ef0c9",
-    "n_edges": 14337,
-    "n_edges_read_back_unique": 14337,
-    "edges_expected": 14337,
-    "n_border_edges": 180,
+    "mesh": "cdd7af396bab",
+    "n_edges": 11877,
+    "n_edges_read_back_unique": 11877,
+    "edges_expected": 11877,
+    "n_border_edges": 0,
     "clipped": true,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.2011,
-    "mid_dist_max_mm": 0.49,
+    "mid_dist_p95_mm": 0.0248,
+    "mid_dist_max_mm": 0.2876,
     "position_ok": true
    }
   ]

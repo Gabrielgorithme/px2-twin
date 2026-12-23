@@ -33,7 +33,6 @@ KNOWN_GEOMETRY_DIFF = {
     "MirrorSliderBody_OutPlateV2#1": "as SliderBody_OutPlateV2#1",
     "SliderBody_MidPlate2#1": "FE corners off the final CAD plate by up to 1.62 mm (FE-EXPORT)",
     "SliderBody_MidPlate2#2": "as SliderBody_MidPlate2#1",
-    "TriggerRight#1": "FE body +1 % area vs the px2_2026-12-04 GLB TriggerRight (FE-EXPORT)",
 }
 
 
