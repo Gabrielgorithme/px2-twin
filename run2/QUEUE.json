@@ -1421,7 +1421,7 @@
    "id": "AXLE-BEND",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "read",
+   "needs_sw": "none",
    "deps": [],
    "tests": "tests/test_line_endings.py",
    "title": "What the cam axle really carries in bending, and the cheapest way to give it margin",

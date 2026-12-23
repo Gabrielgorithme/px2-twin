@@ -19,7 +19,7 @@ DESIGN_LOCK "Design target and limits", "CAD read-back first", "Precision", "Bef
 - Must not change: his CAD, limits, allowables; no purchase.
 
 ## Steps
-1. Read the real lengths back from his CAD: axle, bores, gap between the clamps, where each limb's middle is, how the two limbs of a side are tied (or not) to each other near the tip. Output: one sketch with numbers.
+1. Real lengths from today's exports of his CAD (the clamp STEP that `docs/dryfire/gains/cases.py` `step("clamp", "s31")` gives, CLAMP-BORE's read-back, `data/cad_exports/2026-12-22_*`; compare file dates and hashes in `OneDrive\PX2\Components`, SolidWorks is not needed; name any length you could not confirm): axle, bores, gap between the clamps, where each limb's middle is, how the two limbs of a side are tied (or not) to each other near the tip. Output: one sketch with numbers.
 2. Free-body by hand, then one model of the half joint (axle, clamp and cap, a limb with its real twist stiffness over its free length and its root held as in the bow; symmetry at the cam's middle). Check it against the hand result with the twist stiffness set to zero. Output: axle bending at mid-length, limb twist angle, clamp lean, at rest, full draw, 190 gr shot, dry fire.
 3. Strength: a sourced bending yield, bending fracture and fatigue strength for a through-hardened bearing-steel needle roller of 58-65 HRC, 6 mm (maker, handbook or paper, with the link); say how wide the band is. Give u for dry fire (yield, fracture) and for 25 000 cycles.
 4. What follows from the bending: extra strain in the limbs from the twist against the 0.77 % limit at full draw, edge load and misalignment of the HK0608 against the maker's limit, the cam's room to the clamps on the side they lean to.
@@ -33,7 +33,7 @@ The axle has honest numbers at the four loads with a sourced strength, the side 
 - Size: 3 agent-hours.
 - Test budget: 10 min
 - Memory class: light (this PC only, under 3 GB, one solve at a time through `tools/fe/memgate.py`; Winder is Gabriel's until he gives it back: do not use it)
-- needs_sw: read
+- needs_sw: none (the lane is busy; step 1 works from today's exports)
 - Audit tier hint: full
 
 ## Depends on
