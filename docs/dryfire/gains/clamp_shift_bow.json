@@ -1,0 +1,63 @@
+{
+ "old": {
+  "axle_offset": 7.76,
+  "brace_x_B": -42.53090928747428,
+  "brace_axle": [
+   -71.14742788185801,
+   127.99996063460945
+  ],
+  "brace_Tp_N": 29.7662526536984,
+  "brace_Ts_N": 80.20032678269938,
+  "stroke_mm": 141.1120907125257,
+  "full_draw_x": -183.643,
+  "peak_hook_N": 372.2288451581826,
+  "full_hook_N": 372.2288451581826,
+  "energy_J": 15.634007618200076,
+  "strain_pct": 0.7295837223405964,
+  "cam_rotation_deg": 98.66802069961312,
+  "not_ok": [
+   "draw_strain",
+   "draw_brace_tension",
+   "draw_brace_cable_tension",
+   "draw_work_energy"
+  ]
+ },
+ "new": {
+  "axle_offset": 7.86,
+  "brace_x_B": -42.52461812157006,
+  "brace_axle": [
+   -71.13912288611877,
+   127.99384986245481
+  ],
+  "brace_Tp_N": 30.041767239191138,
+  "brace_Ts_N": 80.93695014694052,
+  "stroke_mm": 141.11838187842994,
+  "full_draw_x": -183.643,
+  "peak_hook_N": 373.28614675149583,
+  "full_hook_N": 373.28614675149583,
+  "energy_J": 15.698780086645229,
+  "strain_pct": 0.7314988838323656,
+  "cam_rotation_deg": 98.68224319851683,
+  "not_ok": [
+   "draw_strain",
+   "draw_brace_tension",
+   "draw_brace_cable_tension",
+   "draw_work_energy"
+  ]
+ },
+ "E_GPa": 35.0,
+ "label": "simulated",
+ "change": {
+  "axle_offset": 0.1,
+  "brace_x_B": 0.0063,
+  "brace_Tp_N": 0.2755,
+  "brace_Ts_N": 0.7366,
+  "stroke_mm": 0.0063,
+  "full_draw_x": 0.0,
+  "peak_hook_N": 1.0573,
+  "full_hook_N": 1.0573,
+  "energy_J": 0.0648,
+  "strain_pct": 0.0019,
+  "cam_rotation_deg": 0.0142
+ }
+}

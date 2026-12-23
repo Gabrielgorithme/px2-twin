@@ -1,0 +1,328 @@
+{
+ "s31:m2": {
+  "key": "ded7ac00d3dae788",
+  "label": "simulated, elastic",
+  "n_nodes": 124253,
+  "mem_GB": 4.1833038330078125,
+  "h_mm": [
+   0.18,
+   0.15
+  ],
+  "axle_N": 4534.5,
+  "yield_MPa": 460,
+  "equilibrium_error_pct": 1.8046937562550806e-05,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 1430.4 MPa at (-67.13, 82.73, 35.40) mm (dist clamp 0.46 mm, contact 0.00 mm) EXCEEDS peak_in 328.6 MPa \u2014 check peak_in selector bounds",
+   "stabilizer reaction leakage on FIX2 (61 nodes): carries 92.16 N (4.1% > 2% of 2267.2 N load, vector (-4.388e-13, 1.147e-13, -92.16) N) \u2014 primary load path is shorted to ground"
+  ],
+  "spots_MPa": {
+   "bore end round and floor, tension": [
+    299.5,
+    [
+     11.72,
+     -5.36,
+     -9.33
+    ]
+   ],
+   "bore wall, tension": [
+    253.5,
+    [
+     7.94,
+     -5.64,
+     -12.24
+    ]
+   ],
+   "wall by the slot, z -9..-7": [
+    433.0,
+    [
+     12.65,
+     -5.5,
+     -9.0
+    ]
+   ],
+   "wall by the slot, z > -7": [
+    328.6,
+    [
+     10.88,
+     -5.65,
+     -1.21
+    ]
+   ],
+   "slot face over the bore": [
+    449.1,
+    [
+     10.75,
+     -2.55,
+     -9.86
+    ]
+   ],
+   "slot face over the bore, tension": [
+    469.2,
+    [
+     10.53,
+     -2.55,
+     -9.92
+    ]
+   ],
+   "far wall and slot bottom (y > -2.5)": [
+    218.4,
+    [
+     13.45,
+     -2.36,
+     -13.42
+    ]
+   ],
+   "rest of the clamp, more than 1.5 mm from the bore wall": [
+    449.1,
+    [
+     10.75,
+     -2.55,
+     -9.86
+    ]
+   ]
+  }
+ },
+ "g1:h012": {
+  "key": "ad94f111564a627b",
+  "label": "simulated, elastic",
+  "n_nodes": 115907,
+  "mem_GB": 4.012744903564453,
+  "h_mm": "h012",
+  "axle_N": 4534.5,
+  "yield_MPa": 460,
+  "equilibrium_error_pct": 1.804693731260369e-05,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 1638.6 MPa at (-67.66, 83.37, 35.42) mm (dist clamp 0.42 mm, contact 0.00 mm) EXCEEDS peak_in 337.7 MPa \u2014 check peak_in selector bounds",
+   "stabilizer reaction leakage on FIX2 (61 nodes): carries 78.97 N (3.5% > 2% of 2267.2 N load, vector (-1.05e-13, 3.73e-12, -78.97) N) \u2014 primary load path is shorted to ground"
+  ],
+  "spots_MPa": {
+   "bore end round and floor, tension": [
+    312.1,
+    [
+     11.96,
+     -5.45,
+     -9.33
+    ]
+   ],
+   "bore wall, tension": [
+    265.3,
+    [
+     8.14,
+     -5.36,
+     -12.1
+    ]
+   ],
+   "wall by the slot, z -9..-7": [
+    437.9,
+    [
+     12.96,
+     -5.6,
+     -8.98
+    ]
+   ],
+   "wall by the slot, z > -7": [
+    337.7,
+    [
+     10.88,
+     -5.55,
+     -1.21
+    ]
+   ],
+   "slot face over the bore": [
+    468.4,
+    [
+     10.66,
+     -2.55,
+     -9.78
+    ]
+   ],
+   "slot face over the bore, tension": [
+    495.4,
+    [
+     10.66,
+     -2.55,
+     -9.78
+    ]
+   ],
+   "far wall and slot bottom (y > -2.5)": [
+    224.1,
+    [
+     13.2,
+     -2.29,
+     -13.56
+    ]
+   ],
+   "rest of the clamp, more than 1.5 mm from the bore wall": [
+    468.4,
+    [
+     10.66,
+     -2.55,
+     -9.78
+    ]
+   ]
+  }
+ },
+ "g1:h018": {
+  "key": "f07232a8103197e3",
+  "label": "simulated, elastic",
+  "n_nodes": 93510,
+  "mem_GB": 2.6668853759765625,
+  "h_mm": "h018",
+  "axle_N": 4534.5,
+  "yield_MPa": 460,
+  "equilibrium_error_pct": 1.8046937315165143e-05,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 1514.4 MPa at (-67.78, 83.60, 35.44) mm (dist clamp 0.48 mm, contact 0.00 mm) EXCEEDS peak_in 337.7 MPa \u2014 check peak_in selector bounds",
+   "stabilizer reaction leakage on FIX2 (61 nodes): carries 70.12 N (3.1% > 2% of 2267.2 N load, vector (-3.097e-13, -1.91e-12, -70.12) N) \u2014 primary load path is shorted to ground"
+  ],
+  "spots_MPa": {
+   "bore end round and floor, tension": [
+    342.8,
+    [
+     12.67,
+     -6.33,
+     -9.34
+    ]
+   ],
+   "bore wall, tension": [
+    271.8,
+    [
+     8.24,
+     -5.29,
+     -12.02
+    ]
+   ],
+   "wall by the slot, z -9..-7": [
+    449.0,
+    [
+     13.0,
+     -5.66,
+     -8.99
+    ]
+   ],
+   "wall by the slot, z > -7": [
+    337.7,
+    [
+     10.88,
+     -5.55,
+     -1.21
+    ]
+   ],
+   "slot face over the bore": [
+    452.1,
+    [
+     11.0,
+     -2.55,
+     -9.7
+    ]
+   ],
+   "slot face over the bore, tension": [
+    490.3,
+    [
+     10.67,
+     -2.55,
+     -9.79
+    ]
+   ],
+   "far wall and slot bottom (y > -2.5)": [
+    227.0,
+    [
+     12.81,
+     -2.3,
+     -13.54
+    ]
+   ],
+   "rest of the clamp, more than 1.5 mm from the bore wall": [
+    452.1,
+    [
+     11.0,
+     -2.55,
+     -9.7
+    ]
+   ]
+  }
+ },
+ "s31:m1": {
+  "key": "60af7ede7fb31ab0",
+  "label": "simulated, elastic",
+  "n_nodes": 125277,
+  "mem_GB": 4.646537780761719,
+  "h_mm": [
+   0.12,
+   0.25
+  ],
+  "axle_N": 4534.5,
+  "yield_MPa": 460,
+  "equilibrium_error_pct": 1.80469374754447e-05,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 1644.9 MPa at (-67.05, 82.66, 35.41) mm (dist clamp 0.44 mm, contact 0.00 mm) EXCEEDS peak_in 327.0 MPa \u2014 check peak_in selector bounds",
+   "stabilizer reaction leakage on FIX2 (61 nodes): carries 79.94 N (3.5% > 2% of 2267.2 N load, vector (2.376e-13, -2.572e-13, -79.94) N) \u2014 primary load path is shorted to ground"
+  ],
+  "spots_MPa": {
+   "bore end round and floor, tension": [
+    341.4,
+    [
+     12.16,
+     -5.74,
+     -9.38
+    ]
+   ],
+   "bore wall, tension": [
+    270.8,
+    [
+     13.13,
+     -7.23,
+     -9.62
+    ]
+   ],
+   "wall by the slot, z -9..-7": [
+    437.2,
+    [
+     12.74,
+     -5.62,
+     -9.0
+    ]
+   ],
+   "wall by the slot, z > -7": [
+    327.0,
+    [
+     10.88,
+     -5.65,
+     -1.21
+    ]
+   ],
+   "slot face over the bore": [
+    449.4,
+    [
+     10.68,
+     -2.55,
+     -9.94
+    ]
+   ],
+   "slot face over the bore, tension": [
+    471.8,
+    [
+     10.68,
+     -2.55,
+     -9.94
+    ]
+   ],
+   "far wall and slot bottom (y > -2.5)": [
+    221.5,
+    [
+     13.36,
+     -2.29,
+     -13.56
+    ]
+   ],
+   "rest of the clamp, more than 1.5 mm from the bore wall": [
+    449.4,
+    [
+     10.68,
+     -2.55,
+     -9.94
+    ]
+   ]
+  }
+ }
+}
