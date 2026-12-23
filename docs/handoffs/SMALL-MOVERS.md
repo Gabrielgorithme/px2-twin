@@ -1,7 +1,7 @@
 # SMALL-MOVERS: the bolt-hold arm, the trigger plunger and the springs rest on what they touch, in the timeline and in Play
 
-## Result (session 1, 2026-12-23)
-Status: ready, with one nightly test to update (below, the coordinator's).
+## Result (session 2, 2026-12-23)
+Status: ready; the merge failure was main's own red test (below).
 Decided: one rule for both modes, "the part touches what it rests on and never enters it", as tables worked out on the CAD
 mesh (`px2_twin/web/3d/checks/small_movers.py` writes `twin/movers_rule_<mesh>.json`) and read from the parts as drawn.
 - **Worst overlap of these parts with any neighbour: 0.005 mm** (limit 0.1), over 743 timeline and 606 Play poses of p2_sized
@@ -11,11 +11,13 @@ mesh (`px2_twin/web/3d/checks/small_movers.py` writes `twin/movers_rule_<mesh>.j
 - **Plunger** stays on the stop bolt; the trigger spring goes 24.66 -> 22.22 mm over the trigger's travel.
 - **Sear spring**: forward leg follows the sear's lobe (about 11 deg over the cycle), rear leg lies under pin C.
 - Each is marked "display rule", with its rule in the part panel on click. Colours, materials, camera, server answers: unchanged.
-- **Not done, for the coordinator:** the nightly `test_toy_perf.py::test_play_frame_counters` lists the only meshes whose vertices may
-  change in Play (limbs, strings). The two twisted springs now change theirs too, so it is expected to fail (not run). I did not edit it.
-  Proposed line in its `allowedGeo`: `for (const d of Object.values(A.movers)) if (d.kind === 'twist') g.add(d.nodes[0].mesh.geometry);`
-- **Browser tests not confirmed on this change** (test budget spent; that run was cut off with no output): the outline-merge, motion
-  and animate self-tests. `test_small_movers.py` passed (3 tests); it was then thinned to every third pose for speed and not re-run.
+- **Merge failure of 04:35 is main's own**: `test_fe_tex.py::test_fe_fields_endpoint_auto_discovers_and_serves` (338 against 460) fails on
+  main 8ab1fe90 alone and passes here; it expects 460 MPa on Tensioner fields that TENSIONER-FIELD judges at 338. Being fixed on `coord/fe-tex`.
+  The unnamed failure of 04:38 is read as the same test: main alone, `.F...`, and it is second in that file (inferred).
+- **`test_toy_perf.py` (nightly) changed**: the coordinator's 7ac2bd21, cherry-picked, lets the two twisted springs' vertices change in
+  Play, drawn by that spring and its outline alone. Not run here.
+- **Browser tests:** `test_small_movers.py` re-run as thinned to every third pose: 3 passed. test_animate, test_motion and
+  test_outline_merge: passed, by the coordinator's report.
 Auditor first: `applyMovers` in `animate.js`; `Drawn` and `depth` in `small_movers.py`; `test_small_movers.py`.
 
 ## Numbers
@@ -46,5 +48,5 @@ The review's 5.07 mm was measured another way (not re-measured here); this table
 - Screws in their threads and coils on their own pins count as assembled, not as neighbours (`ASSEMBLED` in `small_movers.py`).
 
 ## Next steps
-None beyond the nightly test above. A new mesh set needs `python px2_twin/web/3d/checks/small_movers.py --mesh <id>` (in HOWTO and
+Merge after `coord/fe-tex`; the nightly run confirms `test_toy_perf.py`. A new mesh set needs `python px2_twin/web/3d/checks/small_movers.py --mesh <id>` (in HOWTO and
 CAD-RESYNC); `test_small_movers.py` fails for a served set without it.
