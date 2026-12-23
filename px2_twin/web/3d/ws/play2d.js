@@ -18,6 +18,8 @@
 //   - the strip lanes (a time axis of the timeline): no cursor.
 // Per frame nothing is created in the DOM and the plots redraw only their cursor layer.
 import { CHANNELS, fmt } from "./series.js";
+import { provChip } from "../overlays.js";
+import { toggleNoteAt } from "../ranges.js";
 
 // fields the live sample carries under its own name (toy/live_sample.js setHand, toy/trigger_live.js setFinger)
 export const LIVE_FIELD = { hand: "hand_force_N", finger: "trigger_finger_N" };
@@ -63,6 +65,17 @@ const RO_LIVE = [
 ];
 const HOLDER = { brace: "string at brace", hooks: "string on the hooks", "hooks+nut": "hooks + nut", nut: "nut holds the string", free: "string free (shot)" };
 
+// OLD-BOW-MARK: gap = { build, off_by, seat_mm } of a build whose two cocking calculations do not meet
+const CURRENT_BUILD = "p2_sized";
+function bowGapNote(gap) {
+  const old = gap.build !== CURRENT_BUILD;
+  return `<div class="rg-t">${old ? "This is an older bow version: its cocking forces are out of date." : "This bow's two cocking calculations do not agree."}</div>
+    <div>While you cock it, the string and hand force come from a table made with the string resting ${fmt(gap.seat_mm, 1)} mm
+    off centre on the carriage. The passage to the nut is worked out separately, on the carriage's teeth. Where the two meet,
+    their string forces differ by ${fmt(100 * gap.off_by, 1)} % ${provChip("simulated")}, so the drawn bow also jumps there.</div>
+    ${old ? `<div>The current bow is <b>${CURRENT_BUILD}</b>.</div>` : ""}`;
+}
+
 // ctx: { W, COL, thresholds, fillPhys, $ }
 export class Play2D {
   constructor(ctx) {
@@ -99,7 +112,7 @@ export class Play2D {
         const v = d.querySelector(".v"), u = d.querySelector(".u");
         return { k: d.dataset.k, d, v: v.firstChild, u: u.firstChild || u.appendChild(document.createTextNode("")), title: "" };
       });
-      if (payload.bowGap) for (const r of this.ro) if (r.k === "F" || r.k === "hand") r.d.querySelector(".k").append(this.gapMark());
+      if (payload.bowGap) for (const r of this.ro) if (r.k === "F" || r.k === "hand") r.d.querySelector(".k").append(this.gapMark(r.d, payload.bowGap));
     }
     // the contour legend: effort max from the live block; the FE legend is a timeline sample's: hidden
     const ce = this.c.$("ws-contour");
@@ -122,19 +135,19 @@ export class Play2D {
   }
 
   // OLD-BOW-MARK: the page's quiet "≈" on a read-out whose cocking table does not meet the hand-over's (the pack's gate);
-  // the reason opens in Play's own note (the read-out cell is too narrow for it), a second click closes it
-  gapMark() {
+  // a click opens the reason in the numbers' own note (ranges.js), another click, a click elsewhere or Escape closes it
+  gapMark(cell, gap) {
     const m = document.createElement("span");
     m.className = "acc-mark";
+    m.dataset.rg = "1";
     m.tabIndex = 0;
     m.setAttribute("role", "button");
-    m.setAttribute("aria-expanded", "false");
     m.setAttribute("aria-label", "this force is out of date: why");
     m.title = "out of date on this bow version (click: why)";
     m.textContent = "≈";
-    const open = (e) => { e.stopPropagation(); window.PX2V?.toy?.bowGapNote(m); };
-    m.addEventListener("click", open);
-    m.addEventListener("keydown", (e) => { if (e.key === "Enter") open(e); });
+    const flip = (e) => { e.stopPropagation(); toggleNoteAt(cell, "bow-gap", () => bowGapNote(gap)); };
+    m.addEventListener("click", flip);
+    m.addEventListener("keydown", (e) => { if (e.key === "Enter") flip(e); });
     return m;
   }
 

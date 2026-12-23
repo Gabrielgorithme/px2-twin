@@ -964,7 +964,7 @@ MARKS_JS = """(() => { const ro = document.getElementById('ws-readouts'), cell =
   const h = () => ['F', 'hand'].map((k) => cell(k).getBoundingClientRect().height), m = [...ro.querySelectorAll('.acc-mark')], withMark = h();
   m.forEach((x) => (x.style.display = 'none')); const without = h(); m.forEach((x) => (x.style.display = ''));
   return { at: m.map((x) => x.closest('.ro').dataset.k), text: m.map((x) => x.textContent), seen: m.every((x) => x.getBoundingClientRect().width > 0),
-    withMark, without, labels: ['F', 'hand'].map((k) => cell(k).querySelector('.k').textContent), note: PX2V.toy.note() }; })()"""
+    withMark, without, labels: ['F', 'hand'].map((k) => cell(k).querySelector('.k').textContent), note: document.querySelector('.rg-note')?.textContent ?? null }; })()"""
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
@@ -995,8 +995,7 @@ def test_out_of_date_cocking_forces_are_marked(twin_server, build):
         for k in m["at"]:
             for _ in range(2):  # open, close
                 c.js(f"document.querySelector('#ws-readouts .ro[data-k=\"{k}\"] .acc-mark').click()")
-                notes.append(c.js("PX2V.toy.note()"))
-        range_note = c.js("!!document.querySelector('.rg-note')")
+                notes.append(c.js("document.querySelector('.rg-note')?.textContent ?? null"))
         # the marks stay while the numbers beside them change
         c.js("(PX2V.toy.reset('half_draw'), 1)")
         c.wait("/\\d/.test(document.querySelector('#ws-readouts .ro[data-k=\"hand\"] .v').textContent)", 30)
@@ -1010,11 +1009,11 @@ def test_out_of_date_cocking_forces_are_marked(twin_server, build):
     want = [] if gate["joined"] else ["F", "hand"]
     assert m["at"] == want and moved["at"] == want and m["seen"], (m, moved)
     assert before == 0 and after == 0 and errors == [], (before, after, errors)
-    assert m["note"]["hidden"], "nothing is said before a click"
+    assert m["note"] is None, "nothing is said before a click"
     assert m["withMark"] == m["without"], "the mark takes no height"
     if gate["joined"]:
         assert m["labels"] == ["draw force", "hand force"], m["labels"]
         return
-    assert m["text"] == ["≈", "≈"] and [n["hidden"] for n in notes] == [False, True] * 2 and not range_note, notes
-    text = " ".join(notes[0]["text"].split())
+    assert m["text"] == ["≈", "≈"] and [n is None for n in notes] == [False, True] * 2, notes
+    text = " ".join(notes[0].split())
     assert f"differ by {100 * gate['off_by']:.1f} %" in text and "older bow version" in text and "current bow is p2_sized" in text, text
