@@ -44,4 +44,6 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 A changed computed value that is not explained by the edits.
 
 ## Added 12-23 16:55 (coordinator)
+- AXLE-LENGTH-CAD: the cam axles are 26.1 mm (was 25), harder steel: shape and mass (+0.3 g) follow.
+- CAM-DRYPROOF-CAD: both cams heavier by about 1.9 g: shape, mass, inertia and stress colours follow; bolt energy old against new (about -0.06 J), above 11 J.
 - CUSHION-ONE-OP: the carriage cushions' flanges are longer; export their meshes and check that the cushions still follow their slots (CUSHIONS-BACK).

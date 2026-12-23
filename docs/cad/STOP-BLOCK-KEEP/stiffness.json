@@ -1,0 +1,33 @@
+{
+ "_label": "simulated, one density (h 0.5 mm); E and nu assumed, use the ratios only",
+ "stopblock_old_free_50": {
+  "fe_key": "fddf864db9c421bf",
+  "force_N": 413.0,
+  "vs_old_pct": 0.0
+ },
+ "stopblock_new_free_50": {
+  "fe_key": "034f7c6e11859214",
+  "force_N": 416.7,
+  "vs_old_pct": 0.89
+ },
+ "stopblock_new_free_held_50": {
+  "fe_key": "9a64781ced6b2142",
+  "force_N": 419.7,
+  "vs_old_pct": 1.61
+ },
+ "stopblock_old_grip_50": {
+  "fe_key": "5dafe78274e0fb8b",
+  "force_N": 516.1,
+  "vs_old_pct": 0.0
+ },
+ "stopblock_new_grip_50": {
+  "fe_key": "26ceb56dab93c619",
+  "force_N": 518.9,
+  "vs_old_pct": 0.54
+ },
+ "stopblock_new_grip_held_50": {
+  "fe_key": "e6013ac74a54f9dc",
+  "force_N": 522.2,
+  "vs_old_pct": 1.17
+ }
+}

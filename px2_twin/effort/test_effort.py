@@ -540,6 +540,7 @@ def test_table_has_no_threshold_of_its_own():
                1100.0,  # TWIN-HONEST: 12.9 screw yield, the dry-fire design table's own limit (docs/dryfire/rejudge/rejudge.py GRADES)
                256.0,   # TWIN-HONEST: rolled 12.9 thread, amplitude at 25 000 cycles (docs/ballistics/free_tip/parts.py FAT_THREAD)
                951.6,   # HSS-FATIGUE: sourced HSS backer fatigue allowable, R 0 25k (docs/hss_fatigue/allowable.json)
+               3150.0,  # AXLE-BEND: ASP23 bend yield at 62 HRC, cam axle steel approved by Gabriel 12-23 (docs/axle_bend/SOURCES.md)
                None}
     for r in ROWS:
         a = r["allowable"] if r["allowable"] is None else round(r["allowable"], 3)

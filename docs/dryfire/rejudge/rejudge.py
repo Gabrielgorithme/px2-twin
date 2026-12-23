@@ -111,7 +111,8 @@ ROWS = [
     ("Riser", "window end nearest the body", "Risers", 347.3, "clamp", 3789.0, SY, "STEP of 12-05; volume unchanged at the 12-21 read", "yes", "simulated, converged", "linear", "FE-RISER2.md; +4.1 % if the 7075 stiffness is counted"),
     ("Riser clamp", "central groove", "Riser clamp", 43.0, "clamp", 3789.0, SY61, "STEP of 12-05; file not saved since 11-29", "yes", "simulated, converged", "linear", "FE-RISER2.md"),
     ("Tensioner mount", "two M4x12 12.9 in shear", "Tensioner mount screws", None, "Ts", None, 1.0, "his CAD, M4x12 (12-21 read)", "yes", "assumed (hand)", "slip", "slips at every dry-fire load, then shear; see the M4 table"),
-    ("Axle pin", "6 x 25, bending", "Axle pins", 0.1532706, "pin", 1.0, 1300.0, "CAD read 11-30, span 17.2", "yes", "assumed (hand)", "linear", "as_size/hand_checks.json"),
+    ("Axle pin", "6 x 25, bending", "Axle pins", 0.1532706, "pin", 1.0, 1300.0, "CAD read 11-30, span 17.2", "yes", "assumed (hand)", "linear", "superseded 12-23 by the next row (AXLE-BEND): the span is between the limbs, not the bores; as_size/hand_checks.json"),
+    ("Axle pin", "bending between the limbs", "Axle pins", 1696.2, "pin", 4534.5, 3150.0, "saved clamp and cam of 12-23; axle 26.1 long as it will be cut (his CAD still 25)", "yes", "simulated (beam and rod model in time)", "contact", "axle_bend/results.json; solved at EA 313, scaled elsewhere. Limit since 12-23: ASP23 at 62 HRC, bend yield read off the steel maker's plot, +-100 (axle_bend/SOURCES.md). Was the needle roller on 1300 MPa (assumed): 1686 MPa, u 1.30 at EA 313"),
     ("Cable", "tension at the eye, N", "Cables", 1.0, "Ts", 1.0, 7200.0, "-", "yes", "assumed (cord strength)", "linear", "as_size/hand_checks.json"),
     ("String", "tension at the eye, N", "String", 1.0, "Tp", 1.0, 6000.0, "-", "yes", "assumed (cord strength)", "linear", "as_size/hand_checks.json"),
 ]
