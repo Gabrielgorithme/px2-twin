@@ -151,7 +151,7 @@ export class CarriageSection extends Section2D {
       }
     }
     const ax = ["cushion_rear", "cushion_front", "cushion_closer"].map((k) => s.poses?.[k]?.angle_deg ?? "").join(",");
-    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[2]},${pose.angle_deg}|${ax}|${SL.mode}|${p1 ?? ""},${p2 ?? ""}|${h1 ?? ""},${h2 ?? ""}|${onCar ? 1 : 0}:${sx ?? ""},${sz ?? ""}|${sc(s, "draw_mm") ?? ""}${fs}`;
+    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[2]},${pose.angle_deg}|${ax}|${SL.mode}|${p1 ?? ""},${p2 ?? ""}|${h1 ?? ""},${h2 ?? ""}|${onCar ? 1 : 0}:${sx ?? ""},${sz ?? ""}|${sc(s, "draw_mm") ?? ""}|${u(this.eff, "carriage") ?? ""}${fs}`;
   }
 
   update(sample, eff) {
@@ -391,7 +391,7 @@ export class CamSection extends Section2D {
     const tip = s.poses?.limb_tip_left?.origin_B;
     const fa = force(s, "pin_load_left");
     const faKey = fa && fa.direction_B && fa.value_N > 0.5 ? `${fa.direction_B[0]},${fa.direction_B[1]}:${fa.value_N}` : "";
-    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[1]},${pose.angle_deg}|${held ?? ""}|${u(eff, "limbs") ?? ""}|${pts2(s.shapes?.limb_left_upper?.points_B)}|${tail2(s.shapes?.string_primary_left?.points_B)}|${tail2(s.shapes?.cable_secondary_left?.points_B)}|${tip ? `${tip[0]},${tip[1]}` : ""}|${faKey}|${sc(s, "Tp_N") ?? ""},${sc(s, "Ts_N") ?? ""},${sc(s, "limb_tip_deg") ?? ""}`;
+    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[1]},${pose.angle_deg}|${held ?? ""}|${u(eff, "limbs") ?? ""},${u(eff, "cams") ?? ""}|${pts2(s.shapes?.limb_left_upper?.points_B)}|${tail2(s.shapes?.string_primary_left?.points_B)}|${tail2(s.shapes?.cable_secondary_left?.points_B)}|${tip ? `${tip[0]},${tip[1]}` : ""}|${faKey}|${sc(s, "Tp_N") ?? ""},${sc(s, "Ts_N") ?? ""},${sc(s, "limb_tip_deg") ?? ""}`;
   }
 
   update(sample, eff, i) {
@@ -612,7 +612,7 @@ export class TopSection extends Section2D {
       pinKey += `:${SL.pins.front ?? ""},${SL.pins.rear ?? ""}`;
     }
     const fa = force(s, "pin_load_left");
-    return `${this.baseSig()}|${held ?? ""}|${u(eff, "limbs") ?? ""}${sides}|${carKey}|${pinKey}|${sc(s, "limb_tip_deg") ?? ""},${sc(s, "Tp_N") ?? ""},${sc(s, "Ts_N") ?? ""},${fa?.value_N ?? ""}`;
+    return `${this.baseSig()}|${held ?? ""}|${u(eff, "limbs") ?? ""},${u(eff, "cams") ?? ""}${sides}|${carKey}|${pinKey}|${sc(s, "limb_tip_deg") ?? ""},${sc(s, "Tp_N") ?? ""},${sc(s, "Ts_N") ?? ""},${fa?.value_N ?? ""}`;
   }
 
   update(sample, eff, i) {

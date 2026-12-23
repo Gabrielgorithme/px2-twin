@@ -6,8 +6,8 @@
    the lever angle, hand and finger forces the live sample has; the carriage and pins windows do not say the string is off
    the hooks while it is on them;
 3. Play's force panel follows Play's arrows, and the timeline's again after leaving;
-4. the string shared by hooks and nut: the arrows are the two shares (letting down), and the nut's stress picture
-   follows its share instead of reading "unloaded" (page and server, one rule).
+4. letting the bow down, hooks and nut share the string: the arrows are the two shares.
+The nut's stress picture in the same states: test_nut_share.py.
 """
 
 from __future__ import annotations
@@ -22,8 +22,6 @@ V3D = Path(__file__).resolve().parent
 sys.path.insert(0, str(V3D))
 from test_toy_2d import BROWSER, BUILD, GPU, QUIET_FLAGS, READY, Headless  # noqa: E402
 from test_toy_decock import LIB  # noqa: E402
-
-from px2_twin.twin import fe_fields as F  # noqa: E402
 
 USES_TOY_PACKS = True
 PAGE = f"/web/3d/ws_v/a/index.html?build={BUILD}&shadows=0"
@@ -83,7 +81,6 @@ PLAY_JS = r"""(async () => { const K = DK, t = K.t, W = PX2WS, S = PX2V.S, out =
   const arrows = () => { const g = PX2V.overlays.groups.forces; return !g.visible ? {} : Object.fromEntries(g.children.filter((c) => c.userData.forceKey).map((c) => [c.userData.forceKey, c.userData.N])); };
   const fam = () => { const f = S.toyFrame; const keys = Object.keys(arrows()); return { keys, n: f.forces.length }; };
   // the string on the hooks, the hand pulling
-  out.tl0 = panel();
   K.start('rest'); K.lever(K.L.lo + 0.6 * (K.L.hi - K.L.lo));
   out.hooks = { sc: sc(), theta: K.L.place(t.state().parts.lever.x).theta, link: title(W.sec.link), carriage: words(W.sec.carriage), pins: words(W.sec.pins), top: W.sec.pins.top ? words(W.sec.pins.top) : null, panel: panel(), fam: fam() };
   // the trigger pulled a little
@@ -106,7 +103,7 @@ PLAY_JS = r"""(async () => { const K = DK, t = K.t, W = PX2WS, S = PX2V.S, out =
   out.shots = [await shoot(), await shoot()];
   t.reset('rest'); t.frame(1 / 60);
   t.leave(); await new Promise((r) => setTimeout(r, 300));
-  out.tl1 = panel();
+  out.after = panel(); S.lastIdx = null; PX2V.setU(S.u); out.fresh = panel(); // fresh: the panel written anew for the timeline's sample
   return out; })()"""
 
 
@@ -149,8 +146,9 @@ def test_carriage_windows_know_the_string_is_on_the_hooks(play):
 def test_force_panel_follows_play(play):
     h = play["hooks"]
     assert {"string_tension_left", "string_on_hooks"} <= set(h["fam"]["keys"]), h["fam"]
-    assert {"string", "hand"} <= set(h["panel"]["on"]) and not h["panel"]["na"] and h["panel"]["legend"].startswith("One scale"), h["panel"]
-    assert play["tl1"] == play["tl0"], (play["tl0"], play["tl1"])
+    assert h["panel"]["on"] == ["hand", "hook_nut", "string"], h["panel"]  # the timeline's sample has axle, slot... too
+    assert not h["panel"]["na"] and h["panel"]["legend"].startswith("One scale"), h["panel"]
+    assert play["after"] == play["fresh"] and "axle" in play["fresh"]["on"], (play["after"], play["fresh"])
 
 
 def test_letting_down_draws_both_shares(play):
@@ -158,45 +156,3 @@ def test_letting_down_draws_both_shares(play):
     assert len(rows) >= 5 and max(r["Fn"] for r in rows) > 20, play["down"][:5]
     for r in rows:
         assert r["a"].get("string_on_hooks") == pytest.approx(r["Fc"], rel=1e-9) and r["a"].get("string_on_nut") == pytest.approx(r["Fn"], rel=1e-9), r
-
-
-# ---------------------------------------------------------------------------------------------- 4. the nut's share
-NUT = {"part": "NutV2", "scales_linearly": False, "governing_peak": {"twin_u": 0.6},
-       "scaling": {"mode": "none", "channel": "nut_string_N", "ref_load_N": 600.0, "valid_u_max": 1.0}}
-PLATE = {"part": "p", "scales_linearly": True, "governing_peak": {"twin_u": 0.4},
-         "scaling": {"mode": "linear", "channel": "nut_string_N", "ref_load_N": 517.0, "valid_u_max": 1.0}}
-MOVING = {"loads": [{"id": "nut_pin", "force": {"scalar": "nut_string_N", "sign": "positive", "scale": 1.5}, "path": {"station0": 40, "n": 1}}]}
-CASES = [("carriage", 300.0, True), ("carriage", 0.0, False), ("carriage", None, False), ("nut", 300.0, True), ("free", 300.0, False)]
-
-
-def _said(e: dict) -> tuple:
-    return e["status"], e["live_load_N"], round(e["u_peak_live"], 4)
-
-
-def test_nut_stress_follows_its_share_server():
-    for holder, n, on in CASES:
-        loads = {} if n is None else {"nut_string_N": {"value": n}}
-        s = {"string_holder": holder}
-        for m, ref, u in ((NUT, 600.0, 0.6), (PLATE, 517.0, 0.4)):
-            st, live, got = _said(F.evaluate_field_scale(m, loads, sample=s))
-            assert (st != "unloaded") is on and (live, got) == ((n, round(u * n / ref, 4)) if on else (0.0, 0.0)), (holder, n, m["part"])
-        assert F._moving_pins_for_sample(MOVING, s, loads) == ([(40.0, 450.0)] if on else []), (holder, n)
-
-
-@needs_browser
-def test_nut_stress_follows_its_share_page(twin_server):
-    """Play's port of the rule gives the server's answers."""
-    hb = Headless(BROWSER, 800, 600, GPU, QUIET_FLAGS, tag="px2tc2c_")
-    try:
-        c = _open(hb, f"{twin_server}/web/3d/toy/toy.css", "true")
-        got = c.js("""(async () => { const L = await import('/web/3d/toy/fe_live.js'); const [nut, plate, mv, cases] = %s;
-          return cases.map(([h, n]) => { const l = n === null ? {} : { nut_string_N: { value: n } }, s = { string_holder: h };
-            return [L.evaluateLinear(nut, l, s), L.evaluateLinear(plate, l, s), L.movingPins(mv, s, l)]; }); })()""" % json.dumps([NUT, PLATE, MOVING, CASES]))
-    finally:
-        hb.close()
-    for (holder, n, _on), (a, b, pins) in zip(CASES, got):
-        loads = {} if n is None else {"nut_string_N": {"value": n}}
-        s = {"string_holder": holder}
-        for m, e in ((NUT, a), (PLATE, b)):
-            assert _said(e) == _said(F.evaluate_field_scale(m, loads, sample=s)), (holder, n, m["part"])
-        assert [tuple(p) for p in pins] == F._moving_pins_for_sample(MOVING, s, loads), (holder, n)
