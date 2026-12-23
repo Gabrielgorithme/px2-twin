@@ -1,7 +1,7 @@
 # SAFE-POCKET-CAD: one round, slightly larger safety pocket in TriggerLeft, in his CAD
 
 ## Why
-SAFE-REAL (12-23): with Safe on, the trigger stops 1.54 deg before the release (nominal), 0.68 deg on SAFE-NEW's tolerance stack, and Safe can refuse to go in (pocket too narrow in 16 % of random builds). One round pocket gives 2.12 and 1.26 deg, and 0.3 % refusals. His standing rule: geometry that buys margin and is not harder to machine is done without asking, shown after.
+SAFE-REAL (12-23): with Safe on, the trigger stops 1.54 deg before the release (nominal), 0.68 deg on SAFE-NEW's tolerance stack, and Safe can refuse to go in (6 % of random builds, 1 in 17). One round pocket gives 2.12 and 1.26 deg, and 0.24 % refusals. His standing rule: geometry that buys margin and is not harder to machine is done without asking, shown after.
 
 ## Inputs to use, not re-derive
 - `docs/handoffs/SAFE-REAL.md`, table "The pocket in the CAD" (radius, centre, check value 1.29 deg), its audit notes; `docs/safe_new/safe_real.py`.

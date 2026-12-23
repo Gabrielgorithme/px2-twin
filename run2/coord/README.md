@@ -99,7 +99,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
 - **Signing off a CAD resync (12-22, both skipped once and each cost a merge):** after its audit passes and BEFORE its merge, on its branch:
   the handoff's `cad_sync accept` commands, `pending --close`, then copy the accepted read from `data/cad_sync/pending/<date>_<tag>.json` to
   `data/cad_sync/records/` (`test_cad_sync` wants the reference to hold the newest record). Check `px2_twin.cad_stale.merge_problems` is empty and
-  run the task's own tests with main merged in, then `submit`.
+  run the task's own tests with main merged in, then `release` (`submit` would send it to a second audit).
 
 ## SolidWorks on Winder (Gabriel 12-20)
 - Route: this PC `127.0.0.1:8793` -> SSH tunnel -> Winder `127.0.0.1:8792/mcp`, the MCP in Gabriel's desktop session

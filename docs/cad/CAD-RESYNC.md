@@ -43,7 +43,9 @@ Read first: `docs/cad/CAD_SYNC.md` (guard, pending refusals, the stale command),
    `cad_files.files`), the read time and `CAD-RESYNC-<ID>`. Re-run the readers the row lists when the numbers move.
    A mesh set is rebuilt by `cad_sync cosmetic` only after a guard PASS: if that waits on the coordinator's accept,
    say so and keep its row as it is. The new set's run must print "plastic sliders along their slots: yes", and
-   `tests/test_twin_cushions.py` must pass with the set in `meshes/index.json`.
+   `tests/test_twin_cushions.py` must pass with the set in `meshes/index.json`. Then write the set's rule for the
+   bolt-hold arm, the trigger plunger and the springs (`python px2_twin/web/3d/checks/small_movers.py --mesh <id>`;
+   `px2_twin/web/3d/test_small_movers.py`).
 6. **End**: `& $PY -m px2_twin.cad_stale --parts <parts> --json` again. Ready only when `"stale"` is `[]` for those
    parts and every open refusal left on them carries its accept commands in the handoff. Otherwise end
    `needs_human` with what is left: each row or part, why it cannot be done here (for example: the mesh set waits on

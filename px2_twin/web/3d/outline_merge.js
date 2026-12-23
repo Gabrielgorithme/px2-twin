@@ -86,6 +86,8 @@ export function staticOverPayload(parts, anim) {
         else if (moving[p.node]?.startsWith("rigid")) delete moving[p.node];
       }
     }
+    // SMALL-MOVERS: each of them moves somewhere in the cycle (and its rule reads other drawn parts): never static
+    for (const d of Object.values(anim.movers)) for (const p of d.nodes) moving[p.node] = `mover ${d.id} moves it`;
     for (const lb of Object.values(anim.limbs)) moving[lb.node] = `bends (${lb.sid})`;
     for (const tb of Object.values(anim.tubes)) moving[tb.node] = `tube (${tb.sid})`;
   }
@@ -111,6 +113,7 @@ export function outlineGroups(parts, anim, bodies = true) {
   };
   for (const r of Object.values(anim.rigid)) add(`rigid:${r.id}`, r.nodes, `rigid ${r.id} `);
   for (const d of Object.values(anim.rules)) add(`rule:${d.id}`, d.nodes, `rule ${d.id} `);
+  for (const d of Object.values(anim.movers)) add(`mover:${d.id}`, d.nodes, `mover ${d.id} `);
   return out;
 }
 
