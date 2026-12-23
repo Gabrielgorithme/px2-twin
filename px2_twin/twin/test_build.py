@@ -307,34 +307,40 @@ def test_bolt190_cam_h1_root_factor_recorded():
 
 
 def test_bolt190_cad_cam_fatigue_factor():
-    """ALLOWABLE-7075: the cam in Gabriel's CAD (ramped floor end, 12-20) keeps a 190 gr fatigue factor >= 1.0 at the
-    higher of the two recorded loads, BOLT-190's Ts, recomputed from CAM-FLOOR's FE peak anywhere on the part.
+    """ALLOWABLE-7075, CAM-STRONGER-CAD (12-23): the cam in Gabriel's CAD (the stronger neck, "s13") keeps a 190 gr fatigue
+    factor >= 1.0 at the real shot load, DRYFIRE-REJUDGE's Ts at the design limb E 37 (1415.7 N; BOLT-190's 1404.3 N was
+    the old limb root), from the highest FE peak on the final SolidWorks export at two mesh densities.
 
-    The FE cam is tied to the CAD by hash: GAB-CAM-EDIT found the saved LeftCam the same as the STEP the FE solved, and
-    every current row of data/cad_sync/derived.json (the p2_sized mesh set among them) was read from that same file. A
-    changed cam turns this red until its own FE is in; re-solve it then, do not re-pin the hash."""
+    The FE cam is tied to the CAD by hash: the saved LeftCam's export is the STEP the FE solved. Every current row of
+    data/cad_sync/derived.json (the p2_sized mesh set among them) was read from one and the same cam: this one, or, until
+    CAD-RESYNC-LAST reads his CAD again, the cam this edit started from. A third cam turns this red until its own FE is
+    in; re-solve it then, do not re-pin the hash."""
     from px2_twin.core.allowables import FATIGUE_7075_25K_MPA
     from tools.fe.twin import mesh_set_info
 
     load = lambda *q: json.loads(REPO.joinpath(*q).read_text(encoding="utf-8"))
-    edit = load("data", "cad_snapshots", "2026-12-20_GAB-CAM-EDIT.json")
-    fe = load("docs", "cam_floor", "fe_results.json")
-    assert edit["copy_comparison"]["reference"] == fe["shapes"]["ramp"]["step"]
-    assert edit["copy_comparison"]["verdict"].startswith("same")
-    solved = edit["read_back_after"]["LeftCam"]["sha256"]
+    edit = load("data", "cad_snapshots", "2026-12-23_CAM-STRONGER-CAD.json")
+    fe = load("docs", "cam_stronger", "fe_balanced.json")
+    assert edit["export_comparison"]["verdict"].startswith("same")
+    assert edit["export_comparison"]["fe_shape"] == "cad_r02"
+    solved, before = (edit[k]["LeftCam"]["sha256"] for k in ("read_back_after", "read_back_before"))
     current = {r["derived"]: s["sha256"] for r in load("data", "cad_sync", "derived.json")["rows"]
                for s in r["sources"]
                if s["cad"] == "Components/LeftCam.SLDPRT" and not r.get("pinned") and not r.get("superseded_by")}
     assert f"data/meshes/{mesh_set_info()['id']}" in current
-    assert set(current.values()) == {solved}, current
+    assert set(current.values()) in ({solved}, {before}), current
 
-    shot = fe["ramp_shot"]
-    ts = _bolt190_run()["shots"]["190"]["Ts_peak_N"]
-    assert ts > 1348.7  # the other recorded 190 gr load, MARGIN-SWEEP's
-    peak = max(v["vm_MPa"] for v in shot["spots_p1"].values()) * ts / shot["loads"]["Ts_N"]
+    shot = next(r for r in load("docs", "dryfire", "rejudge", "shot_load.json")["rows"]
+                if r["limb_E_GPa"] == 37.0 and r["EA_kN"] == 222.5)
+    ts = shot["Ts"]
+    assert ts > _bolt190_run()["shots"]["190"]["Ts_peak_N"]  # the higher of the recorded 190 gr loads
+    # h 0.06 / 0.04 mm on every hot spot; the cable groove's end corner (sharp in the CAD, no converged stress) with R0.1
+    peak = max([v["vm_MPa"] for q in ("top6", "top4") for v in fe[f"cad_r02_shot_{q}_loc"]["spots"].values()]
+               + [fe[f"cad_r02g_shot_{q}_loc"]["spots"]["window_under"]["vm_MPa"] for q in ("tip2", "tip3")])
+    peak *= ts / 1404.0  # the FE's shot, Ts 1404.0 N, linear
     factor = FATIGUE_7075_25K_MPA / peak
     assert factor >= 1.0, factor
-    assert abs(1.0 / factor - 0.994) < 1e-3  # u, as docs/cam_floor/factors.json records it
+    assert abs(1.0 / factor - 0.760) < 1e-3  # u, as docs/handoffs/CAM-STRONGER-CAD.md records it
 
 
 def test_cached_build_names_this_checkouts_latch_spec(tmp_path, monkeypatch):

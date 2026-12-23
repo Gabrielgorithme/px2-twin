@@ -58,6 +58,8 @@ def split(loads):
 
 
 def places(s, level):
+    if s == "cad_r02g":                    # study copy: also R0.1 on the cable groove's end corner (sharp in the CAD, his cutter leaves a radius)
+        return [[1.58, 10.89, -0.6], [1.593, 10.98, -0.6], [1.605, 11.07, -0.6], [1.618, 11.16, -0.6], [1.634, 11.262, -0.6], [1.41, 11.34, -0.47]]
     if s.startswith("cad_r"):              # the round on that crease: along it and at the cable groove's end beside it; tip3: tip2's hottest three
         if level in ("top6", "top4"):      # the final shape's other hot spots, where the unrounded export's mid and fine meshes read them
             d = json.loads(OUT.read_text(encoding="utf-8"))
@@ -105,7 +107,7 @@ def main():
     sfx = "_loc" if local else ""
     for s in shapes:
         lc = R.load_case(tag)
-        balls = R._balls(places(s, level), *dict(tip=(0.2, 0.025), tip2=(0.16, 0.025), tip3=(0.11 if local else 0.13, 0.016), fine=(0.18, 0.04), top6=(0.25, 0.06), top4=(0.18, 0.04)).get(level, (0.25, 0.06)))
+        balls = R._balls(places(s, level), *dict(tip=(0.2, 0.025), tip2=(0.16, 0.025), tip3=((0.08 if s == "cad_r02g" else 0.11) if local else 0.13, 0.016), fine=(0.18, 0.04), top6=(0.25, 0.06), top4=(0.18, 0.04)).get(level, (0.25, 0.06)))
         for f in (1.0, 0.9, 1.1, 0.8):
             c, tf = R.make(f"camstrB_{s}_{tag}_{level}{sfx}" + ("" if f == 1 else f"_r{int(100 * f)}"), s, lc, 0.6 if local else 0.3,
                            [dict(b, r=round(b["r"] * f, 4)) for b in balls])

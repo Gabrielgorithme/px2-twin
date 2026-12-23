@@ -28,15 +28,25 @@ def load(p):
     return trimesh.load(f), round(vol, 3)
 
 
-def dist(P, Y, k=30):
-    """Exact distance to the nearest of the k triangles whose centroids are closest."""
-    t = cKDTree(Y.triangles_center)
-    out = []
-    for q in np.array_split(P, len(P) // 4000 + 1):
-        i = t.query(q, k=k)[1]
-        c = trimesh.triangles.closest_point(Y.triangles[i.ravel()], np.repeat(q, k, 0))
-        out.append(np.linalg.norm(c - np.repeat(q, k, 0), axis=1).reshape(-1, k).min(1))
-    return np.concatenate(out)
+def dist(P, Y):
+    """Exact distance to the surface: every triangle whose centroid could still be the nearest one is tried (the nearest-30 search
+    used first read a false 0.29 mm on the raised floor, where slivers crowd out the triangle the point lies on)."""
+    V = Y.triangles
+    c, size = V.mean(1), np.linalg.norm(V - V.mean(1)[:, None], axis=2).max(1)
+    best = cKDTree(Y.vertices).query(P)[0]                       # upper bound
+    edge = np.r_[0, np.quantile(size, [.5, .8, .95]), size.max() + 1e-9]
+    for lo, hi in zip(edge, edge[1:]):
+        w = (size >= lo) & (size < hi)
+        T, t = V[w], cKDTree(c[w])
+        for o in range(0, len(P), 2000):
+            q = P[o:o + 2000]
+            L = t.query_ball_point(q, best[o:o + len(q)] + hi)
+            n = np.array([len(x) for x in L])
+            if n.sum():
+                j, r = np.concatenate([x for x in L if x]).astype(int), np.repeat(np.arange(len(q)), n)
+                d = np.linalg.norm(trimesh.triangles.closest_point(T[j], q[r]) - q[r], axis=1)
+                np.minimum.at(best, o + r, d)
+    return best
 
 
 (A, va), (B, vb) = load(sys.argv[1]), load(sys.argv[2])

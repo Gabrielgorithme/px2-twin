@@ -1,13 +1,13 @@
 {
- "shape": "cad",
+ "shape": "cad_r02",
  "label": "simulated poses (twin timelines), geometry from the STEPs",
  "n": {
-  "new metal, cable side": 10612,
+  "new metal, cable side": 10624,
   "new metal, string side": 2447,
   "today, cable side z -0.75..0": 26617,
   "today, string side z 0..0.6": 19663,
   "raised-floor rounds above z 0.605, today": 678,
-  "raised-floor rounds above z 0.605, new": 654
+  "raised-floor rounds above z 0.605, new": 665
  },
  "gaps": {
   "shot | free string | new metal, cable side": {
@@ -269,15 +269,15 @@
    ]
   },
   "shot | wrapped cable | new metal, cable side": {
-   "gap_mm": 0.302,
+   "gap_mm": 0.3,
    "cord_pt": [
-    0.921,
-    10.578,
+    -0.747,
+    10.592,
     -2.1
    ],
    "surf_pt": [
-    0.932,
-    11.017,
+    -0.746,
+    11.025,
     -0.6
    ]
   },
@@ -605,15 +605,15 @@
    ]
   },
   "dry | wrapped cable | new metal, cable side": {
-   "gap_mm": 0.302,
+   "gap_mm": 0.3,
    "cord_pt": [
-    0.921,
-    10.578,
+    -0.747,
+    10.592,
     -2.1
    ],
    "surf_pt": [
-    0.932,
-    11.017,
+    -0.746,
+    11.025,
     -0.6
    ]
   },
