@@ -113,7 +113,9 @@ def _dump_once(args: list[str], profile: str | Path, timeout: float) -> str:
         except subprocess.TimeoutExpired:
             pass
         finally:
-            kill_profile(profile)
+            # a browser that printed its page is closing by itself and still writing its profile (the saved settings a
+            # second visit reads, test_va_look / _boot): 3 s cut that off on a loaded machine
+            kill_profile(profile, 30.0 if out else 3.0)
             if proc.poll() is None:
                 proc.kill()
             if not out:
@@ -207,7 +209,7 @@ def wait_toy_pack(base: str, build: str, part: str = "lever", timeout: float = T
 PAGE_BOLT_GR = 250  # the bolt and the answer's options the page opens with (shot.js ShotControl.req, cycle.js loadTwinTimeline)
 
 
-def warm_page(base: str, build: str, timeout: float = 900.0) -> str:
+def warm_page(base: str, build: str, timeout: float = 1800.0) -> str:
     """GH-TESTS-GREEN (12-23): ask the server once for the answer the page of ``build`` opens with, before its browser
     starts, as warm_run does for a run and wait_toy_pack for Play. A cold answer is a shot solve of minutes on a machine
     with few cores (246 s measured on 4 threads), and a page wait then timed the solve instead of the page. Returns the

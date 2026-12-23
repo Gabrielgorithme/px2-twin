@@ -27,6 +27,7 @@ BROWSERS = [
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
 ]
+PAGE_BUILDS = ("p2_pick",)  # conftest: the page's answer is solved before the browser's clock starts
 BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
 
 
