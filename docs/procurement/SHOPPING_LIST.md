@@ -419,6 +419,7 @@ Total: **26.26 €** + shipping (not read).
 
 ## Assembly notes (BOW-PAPER, 12-14; PINS-SIMPLE, 12-15)
 
+- **String and cables:** make, twist, bed and measure them with the one-page sheet `docs/strings/BUILD_STRINGS.md` before they go on the bow.
 - **Release-block pin (P06 wire, PINS-SIMPLE):** cut 9.2 ±0.1 from the Ø1.0 wire with a cut-off wheel, square both ends
   on the diamond plate, break the edges. Lay it on the calipers' jaws flat: across the piece it must read ≤ 1.05 (a
   bowed piece would push the block sideways in its Ø1.10 hole). Push the block onto its pocket end wall, then drop the
