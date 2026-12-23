@@ -134,9 +134,9 @@
     },
     {
      "cad": "Assemblies/A. Slider.SLDASM",
-     "sha256": "35069f93326d304bc549e5419a9b2d825014db58ee111828359d47c8843951a2",
-     "mtime": "2026-12-23 00:37",
-     "basis": "hashed by the CAD-RESYNC-NEXT cad_sync read (record 2026-12-22_resyncnext); guard PASS 120/120 parts against the reference after the accepts; hash re-stamped 2026-12-23 after Gabriel's save of 00:37: parts byte-identical, mates and dimensions unchanged, Load solves to the same places but the free-rolling sear needles, stop block fault as before (docs/cad/CAD-RESYNC-NEXT/colour_save_2026-12-23.json)"
+     "sha256": "29f59964b909e3fb55a07ca49b9e961e09ada54a184bccd6a2de827a410c5fa7",
+     "mtime": "2026-12-23 03:58",
+     "basis": "hashed by the CAD-RESYNC-NEXT cad_sync read (record 2026-12-22_resyncnext); guard PASS 120/120 parts against the reference after the accepts; hash re-stamped 2026-12-23 after Gabriel's save of 00:37: parts byte-identical, mates and dimensions unchanged, Load solves to the same places but the free-rolling sear needles, stop block fault as before (docs/cad/CAD-RESYNC-NEXT/colour_save_2026-12-23.json); re-stamped after SLIDER-STOP-MATE (one mate replaced, part files byte-identical, stop block and backer within 0.0003 mm: docs/cad/SLIDER-STOP-MATE/)"
     },
     {
      "cad": "Assemblies/A. Strings.SLDASM",
@@ -5323,9 +5323,9 @@
     },
     {
      "cad": "Assemblies/A. Slider.SLDASM",
-     "sha256": "35069f93326d304bc549e5419a9b2d825014db58ee111828359d47c8843951a2",
-     "mtime": "2026-12-23 00:37",
-     "basis": "hashed by the CAD-RESYNC-NEXT cad_sync read (record 2026-12-22_resyncnext); hash re-stamped 2026-12-23 after Gabriel's save of 00:37: parts byte-identical, mates and dimensions unchanged, Load solves to the same places but the free-rolling sear needles, stop block fault as before (docs/cad/CAD-RESYNC-NEXT/colour_save_2026-12-23.json)"
+     "sha256": "29f59964b909e3fb55a07ca49b9e961e09ada54a184bccd6a2de827a410c5fa7",
+     "mtime": "2026-12-23 03:58",
+     "basis": "hashed by the CAD-RESYNC-NEXT cad_sync read (record 2026-12-22_resyncnext); hash re-stamped 2026-12-23 after Gabriel's save of 00:37: parts byte-identical, mates and dimensions unchanged, Load solves to the same places but the free-rolling sear needles, stop block fault as before (docs/cad/CAD-RESYNC-NEXT/colour_save_2026-12-23.json); re-stamped after SLIDER-STOP-MATE (one mate replaced, part files byte-identical, stop block and backer within 0.0003 mm: docs/cad/SLIDER-STOP-MATE/)"
     },
     {
      "cad": "Assemblies/A. Strings.SLDASM",
