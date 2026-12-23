@@ -48,3 +48,9 @@ Each of the four has old and new u at 3481 N and its new shape in his CAD, or th
 
 ## Out of scope; stop and park if
 A gain clearly harder to machine, one that changes the look, or a bigger part: leave it out and say so.
+
+## Added from DRYFIRE-GAINS-DRAFT's audit (12-23)
+- **Limb clamp, limb slot's face over the axle bore:** the new shape is still at 468 MPa, u 1.02 (tension 495) at 3481 N. "One dry fire with no yield" is a real limit and only Gabriel lowers it. First look for a cheap shape gain there (geometry first). If none fits, run one elastic-plastic solve of the final shape and report the permanent strain and its depth, then park with `needs_human` for his decision: the solve informs him, it does not pass the limit by itself. His 12-13 acceptance of a small permanent mark was about the cams.
+- **Cable knob, bottom edge of the countersink:** the smaller mouth raises it from 578/654 to 731/855 MPa at the high clamp (5.83 kN), contact edge with a rigid head, not converged. Set the torque window with this edge in view (bedding-in, loss of clamp), not from the lip alone. Add "check the knob seat" to the after-a-dry-fire inspection.
+- **Clearances not measured yet:** `clearance.json` has no CableKnob entry and `clearance.py` cannot place it. After the edit, measure in CAD: cable 1.00 mm, Tensioner 4.05 mm, M6x20 past the nut by 1.0 mm, and the screw head, which sits 0.4 mm higher.
+- **Compute:** Winder is off limits until Gabriel has looked at it (blue screen 12-23 06:48). Solve here behind `tools/fe/memgate.py`, peak under 3 GB, or wait.
