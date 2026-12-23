@@ -6,7 +6,8 @@
    pack part=cocking: draw_force solved with the string on the carriage hooks, brace to rear stop). The whole stroke
    uses it, not the last 1.7 mm only: the curve the timeline had (the string on the nut's seat) is 3.8 % lower at full
    draw, so switching there would put a step at the join; at brace both are 0 N. On the way back the split between
-   teeth and nut is the build's own hand-over table (px2_twin.core.string_handover), as in Play.
+   teeth and nut is the build's own hand-over table (px2_twin.core.string_handover), as in Play; the cams, limbs and
+   cables are drawn there from the pack's own solve of the shared string (px2_twin.twin.handover_bow, BOW-JUMP).
    The carriage forces are carriage_statics' equations at every sample (return_stroke.solve_point_sense) on the force
    the teeth carry, friction against the motion. At the rear stop the hand eases off before the lever moves: the slot
    friction turns from against pulling to against returning with the carriage still (segment latch.ease_off, each sample
@@ -32,7 +33,7 @@ from typing import Any
 from px2_twin.core import string_handover as SH
 from px2_twin.core.cycle import Contact, Force, LineContact, Missing, Scalar
 
-VERSION = "1.1.0"   # 1.1.0: nut and sear driven by each shot's own string
+VERSION = "1.2.0"   # 1.2.0: the bow's own pose through the hand-over (BOW-JUMP). 1.1.0: nut and sear driven by each shot's own string
 MODELS_MEET = 0.02     # the hooks table and the hand-over table may differ by this at the rear stop (the task's park limit)
 EASE_SHARE = 0.15      # part of pull_away's u span given to ease_off, the hand easing off on the rear stop (display only)
 RELEASE_SHARE = 0.25   # part of the release segment's u span it keeps (nothing moves in it now); the shot gets the rest
@@ -40,6 +41,7 @@ NUT_ARM_MM, SEAR_ARM_MM = 10.0, 20.0   # lever arms turning angles into mm for t
 RELEASE_TOL_MM = 0.5   # drawn nut / sear motion within this of the release model between two samples
 REPO = Path(__file__).resolve().parents[2]
 SRC_BOW = "toy pack part=cocking (draw_force, string on the carriage hooks; linear between table points)"
+SRC_POSE = "; cams, limbs and cables: the same pack's handover_bow (string_handover solved on the hooks table's seat)"
 SRC_CAR = "carriage_statics' equations (return_stroke.solve_point_sense) on the string force the teeth carry"
 SRC_HO = "px2_twin.core.string_handover (latch_contact.handover table)"
 SRC_REL = "release model (docs/trig_stops/release_model.py) driven by this shot's string, as Play, at this sample's shot time"
@@ -65,6 +67,9 @@ class CockingTable:
         if any(b >= a for a, b in zip(tp, tp[1:])):
             raise ValueError("cocking table: Tp does not fall along x (the hand-over needs it to)")
         self._neg_tp = [-float(v) for v in tp]
+        hb = (pack.get("handover_bow") or {}).get("table")
+        self.bow = None if hb is None else ([float(v) for v in hb["x"]["values"]],
+                                            {k: c["values"] for k, c in hb["columns"].items()})
 
     def _at(self, col: str, i: int, f: float) -> Any:
         a, b = self.cols[col][i], self.cols[col][i + 1]
@@ -89,6 +94,25 @@ class CockingTable:
                 "Fx_N": g("axle_load_x_N"), "Fy_N": g("axle_load_y_N"), "limb_xy": pairs(g("limb_left_xy")),
                 "primary_tangent_xy": tuple(g("primary_tangent_xy")),
                 "secondary_tangent_xy": tuple(g("secondary_tangent_xy")), "u_primary": ((bx - ax) / n, (by - ay) / n)}
+
+    def shared_pose(self, x: float) -> dict[str, Any]:
+        """The bow's own pose while teeth and nut share the string at rear-pin x, as entries of ``row`` (empty: this
+        build has no such table). Poses only: forces and strains stay the row's."""
+        if self.bow is None:
+            return {}
+        xs, cols = self.bow
+        x = min(xs[-1], max(xs[0], x))
+        i = min(len(xs) - 2, max(0, bisect.bisect_right(xs, x) - 1))
+        f = (x - xs[i]) / (xs[i + 1] - xs[i])
+        q = {k: [a + (b - a) * f for a, b in zip(v[i], v[i + 1])] if isinstance(v[i], (list, tuple))
+             else v[i] + (v[i + 1] - v[i]) * f for k, v in cols.items()}
+        bx, by, ax, ay = q["string_primary_left_xy"][-4:]
+        n = math.hypot(bx - ax, by - ay) or 1.0
+        limb = q["limb_left_xy"]
+        return {"tip_deg": q["limb_tip_deg"], "phi_deg": q["cam_phi_deg"], "axle_xy": (q["axle_x_mm"], q["axle_y_mm"]),
+                "limb_xy": [limb[k:k + 2] for k in range(0, len(limb), 2)],
+                "primary_tangent_xy": tuple(q["primary_tangent_xy"]),
+                "secondary_tangent_xy": tuple(q["secondary_tangent_xy"]), "u_primary": ((bx - ax) / n, (by - ay) / n)}
 
     def x_at_tp(self, tp: float) -> float:
         """Rear-pin x where the table's Tp is tp (Play's rule for the bow while teeth and nut share the string)."""
@@ -263,6 +287,8 @@ class TimelineGaps:
             if xc >= tr["nut_touch_x_B"]:
                 ho = SH.at(cm.ho, xc)
         row = self.table.row(x if ho is None else self.table.x_at_tp(ho["Tp_N"]))
+        if ho is not None:
+            row.update(self.table.shared_pose(x))
         f_car = float(row["hook_N"]) if ho is None else float(ho["F_carriage_N"])
         f_nut = 0.0 if ho is None else float(ho["F_nut_N"])
         sense = 1.0 - 2.0 * float(s.coord_value) if s.segment == "ease_off" else -1.0 if back else 1.0
@@ -286,7 +312,8 @@ class TimelineGaps:
         sz = float(S["string_z_B"].value) if "string_z_B" in S else float(cm.design.carriage.zs)
         from px2_twin.core.string_seat import seat_for
 
-        src = SRC_BOW if ho is None else SRC_BOW + ", at the draw where its Tp is the hand-over's (as Play)"
+        src = SRC_BOW if ho is None else SRC_BOW + ", at the draw where its Tp is the hand-over's (as Play)" + (
+            SRC_POSE if self.table.bow else "")
         cm._draw_state(s, sx, sz, "carriage", "derived", hooks_from_draw_force=False,
                        seat=seat_for(s.phase, "carriage") if cm._on_seats() else None, row=row, row_src=src)
         S["string_x_B"] = Scalar(value=sx if ho is None else float(ho["centre_x_B"]), unit="mm",
