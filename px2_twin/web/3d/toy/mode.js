@@ -55,6 +55,7 @@ import { replay as replayShot, bowAt } from "./replay.js";
 import { SLOWMO, DEFAULT_SLOWMO, EA_KN } from "../shot.js";
 import { loadTwinTimeline } from "../cycle.js";
 import { renderHud, checksSummary, dryPeak } from "../hud.js";
+import { provChip } from "../overlays.js";
 import { liveScales, feSample, peakInstants, timelineHolder, noDataEntry, supPeak, mvPeak, peakPending, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
 import { CandidateBuilder } from "./fe_cand.js"; // PLAY-CONTACT-FREEZE
 import { mvU, mvLines } from "../fe_moving.js";
@@ -91,6 +92,13 @@ function el(tag, attrs = {}, html = "") {
 }
 
 const fmtScale = (f) => (f >= 1 ? "1×" : `1/${Math.round(1 / f)}×`);
+
+// OLD-BOW-MARK: a build whose cocking table and hand-over table do not meet (the cocking pack's own gate, handover_bow)
+const CURRENT_BUILD = "p2_sized";
+const NOTE_BOW_GAP = (g) => `${g.build && g.build !== CURRENT_BUILD ? `<b>This is an older bow version, and its cocking forces are out of date.</b>` : `<b>This bow's two cocking calculations do not agree.</b>`}
+  While you cock it, the string and hand force come from a table made with the string resting ${g.seat_mm.toFixed(1)} mm off
+  centre on the carriage. The passage to the nut is worked out separately, on the carriage's teeth. Where the two meet,
+  their string forces differ by ${(100 * g.off_by).toFixed(1)} % ${provChip("simulated")}, so the drawn bow also jumps there.${g.build && g.build !== CURRENT_BUILD ? ` The current bow is <b>${CURRENT_BUILD}</b>.` : ""}`;
 
 const NOTE_WHY = `Play, step 3: drag the lever and let go. The lever is a live model (one coordinate, fixed 50 µs steps)
   on tables baked from the sims: inertia of lever, midarm, carriage and the bow referred to the hooks; the string's
@@ -284,6 +292,8 @@ export async function enterPlay(api) {
   // BOW-JUMP: the bow's own pose while teeth and nut share the string (null: this build's two force tables do not meet)
   const hb = pack.handover_bow?.table ? cockingTable(pack.handover_bow.table) : null;
   const hbBow = hb && { T: hb, row: newRow(hb), src: `toy pack part=cocking handover_bow (${hb.cols.cam_phi_deg.source})` };
+  const hbGate = pack.handover_bow;
+  const bowGap = hbGate && !hbGate.joined && typeof hbGate.off_by === "number" ? { build: api.build || "", off_by: hbGate.off_by, seat_mm: pack.manifest.seat.kink_y_B } : null;
   const qsSrc = hooksT.cols.pull_hand_N.source;
   const gripMm = lever.grip_radius_mm;
   // half draw: the lever angle at half the full draw's rear-pin travel (bisection on the linkage, straight slots)
@@ -309,6 +319,7 @@ export async function enterPlay(api) {
   const base = S.payload.samples[0]; // the timeline's rest sample (lever stowed, string at brace)
   const live = new LiveSample(base);
   live.useCushions(mgeo.cushions);
+  if (bowGap) live.payload.bowGap = bowGap; // OLD-BOW-MARK: ws/play2d.js marks the draw and hand force read-outs
   live.initBow(hooksT, `${pack.manifest.sim_versions?.draw_force ? `draw_force ${pack.manifest.sim_versions.draw_force}` : "draw_force"}; carriage_statics`);
   const models = () => {
     const la = latchModel(LP, { lever, latchedP: PL, decockP: PD, freeP: P, heldE, catchRad: P.th_catch, stowRad: P.th_stow, rearRad: P.th_rear });
@@ -2213,6 +2224,7 @@ export async function enterPlay(api) {
     selectBolt: (gr) => selectBolt(gr),
     setEa: (ea) => setEa(ea),
     shotWait: (key) => shot.fetching.get(key)?.promise ?? null,
+    bowGapNote: (btn) => bowGap && toggleNote("bow-gap", NOTE_BOW_GAP(bowGap), btn), // OLD-BOW-MARK
     note: () => ({ hidden: note.hidden, what: note.dataset.what, text: note.textContent }),
     hudText: () => document.getElementById("hud-body")?.innerText ?? null,
     tgauge: () => ({ ...tgauge.shown, text: tgauge.el.textContent, visible: tgauge.el.style.visibility !== "hidden" }),

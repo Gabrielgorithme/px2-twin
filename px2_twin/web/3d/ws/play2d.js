@@ -99,6 +99,7 @@ export class Play2D {
         const v = d.querySelector(".v"), u = d.querySelector(".u");
         return { k: d.dataset.k, d, v: v.firstChild, u: u.firstChild || u.appendChild(document.createTextNode("")), title: "" };
       });
+      if (payload.bowGap) for (const r of this.ro) if (r.k === "F" || r.k === "hand") r.d.querySelector(".k").append(this.gapMark());
     }
     // the contour legend: effort max from the live block; the FE legend is a timeline sample's: hidden
     const ce = this.c.$("ws-contour");
@@ -118,6 +119,23 @@ export class Play2D {
     this.shotTr = null;
     this.shotAxes = null;
     this.latchSet = false;
+  }
+
+  // OLD-BOW-MARK: the page's quiet "≈" on a read-out whose cocking table does not meet the hand-over's (the pack's gate);
+  // the reason opens in Play's own note (the read-out cell is too narrow for it), a second click closes it
+  gapMark() {
+    const m = document.createElement("span");
+    m.className = "acc-mark";
+    m.tabIndex = 0;
+    m.setAttribute("role", "button");
+    m.setAttribute("aria-expanded", "false");
+    m.setAttribute("aria-label", "this force is out of date: why");
+    m.title = "out of date on this bow version (click: why)";
+    m.textContent = "≈";
+    const open = (e) => { e.stopPropagation(); window.PX2V?.toy?.bowGapNote(m); };
+    m.addEventListener("click", open);
+    m.addEventListener("keydown", (e) => { if (e.key === "Enter") open(e); });
+    return m;
   }
 
   // the latch plot against the trigger angle (once the toy object is reachable: it is assigned after Play's first frame)
