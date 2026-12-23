@@ -122,7 +122,9 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         # shown peak = solved peak within 0.1 %: the written colours, outside the regions marked not judged
         row, skip = solved[of[lc]], [v for n in meta["not_converged"] for v in n["vertices"]]
         assert meta["fe_key"] == row["key"] and meta["scaling"]["ref_load_N"] == row["Ts_N"]
-        assert meta["governing_peak"]["fe_vm_MPa"] == pytest.approx(row["slot_edge_MPa"], abs=0.06)
+        # shot and dry fire peak at the slot's edge; latched, the joint is steady screw clamp and the cable's peak is the corner
+        peak = row["rear_corner_MPa"][0] if lc.startswith("latched") else row["slot_edge_MPa"]
+        assert meta["governing_peak"]["fe_vm_MPa"] == pytest.approx(peak, abs=0.06)
         assert np.delete(vm.astype(float), skip).max() == pytest.approx(meta["governing_peak"]["fe_vm_MPa"], rel=1e-3)
 
     # LimbClamp checks: all 4 mirrored/lower nodes, median dist ~0, strict 5% match & peak checks, blind-end corner in not_converged

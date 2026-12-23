@@ -10,7 +10,7 @@
   "mid_dist_p95_mm": 0.25,
   "mid_dist_max_mm": 1.0
  },
- "total_bytes": 14751408,
+ "total_bytes": 14529604,
  "meshes": {
   "00fc41ee4cd9": {
    "id": "00fc41ee4cd9",
@@ -33,6 +33,28 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)"
+  },
+  "039bfb5c59df": {
+   "id": "039bfb5c59df",
+   "pos": "fmesh_039bfb5c59df.pos.f32",
+   "edge": "fmesh_039bfb5c59df.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 10140,
+   "n_edges": 30468,
+   "n_faces": 20312,
+   "bytes": 243552,
+   "n_border_edges": 0,
+   "n_nonmanifold_excess": 0,
+   "edges_expected": 30468,
+   "fe_key": "852fec2692c7640f",
+   "body": 0,
+   "mirror_y": false,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": null,
+   "sym_y": -0.05,
+   "n_sym_plane_faces_dropped": 448,
+   "source": "TENSIONER-SLOT-NOSE's contact model on his part of 2026-12-22 (nose R10, SHA-256 02bd291f), finer mesh away from the joint; docs/tens_resolve/slot_nose/field.json dry_3245; one density. SLOT-NOSE's own meshes: 385 and 373 MPa at the slot edge."
   },
   "073dffeb7322": {
    "id": "073dffeb7322",
@@ -113,6 +135,28 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)"
+  },
+  "0a1333681708": {
+   "id": "0a1333681708",
+   "pos": "fmesh_0a1333681708.pos.f32",
+   "edge": "fmesh_0a1333681708.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 10188,
+   "n_edges": 30612,
+   "n_faces": 20408,
+   "bytes": 244704,
+   "n_border_edges": 0,
+   "n_nonmanifold_excess": 0,
+   "edges_expected": 30612,
+   "fe_key": "6939fee2a2bbd973",
+   "body": 0,
+   "mirror_y": false,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": null,
+   "sym_y": -0.05,
+   "n_sym_plane_faces_dropped": 448,
+   "source": "TENSIONER-SLOT-NOSE's contact model on his part of 2026-12-22 (nose R10, SHA-256 02bd291f), finer mesh away from the joint; docs/tens_resolve/slot_nose/field.json latched; one density. "
   },
   "0f30072482db": {
    "id": "0f30072482db",
@@ -346,28 +390,6 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-1212 on Gabriel's edited LeftCam (12-13 17:02 = trial 13 STEP docs/fe/inputs/LeftCam_2026-12-12_trial13.step), FE-CAM's latched case (docs/fe/fe1212/cam_twin_fields.py, fe1212_cam13_latched_E35_p1); two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)"
   },
-  "183a7b5c44c4": {
-   "id": "183a7b5c44c4",
-   "pos": "fmesh_183a7b5c44c4.pos.f32",
-   "edge": "fmesh_183a7b5c44c4.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 15054,
-   "n_edges": 45210,
-   "n_faces": 30140,
-   "bytes": 361488,
-   "n_border_edges": 0,
-   "n_nonmanifold_excess": 0,
-   "edges_expected": 45210,
-   "fe_key": "d57d0e713542cc66",
-   "body": 0,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": null,
-   "sym_y": -0.05,
-   "n_sym_plane_faces_dropped": 384,
-   "source": "FE-BOW Tensioner 3D STEP cross-check of TENS-ROOT2 (docs/fe/crosscheck/fe_bow.py, febow_tens_c_leg2_shot_E40) [LIMB-TWIN 12-18: re-solved on the 12-17 Tensioner (BOW-CAD T6 wing), docs/fe/crosscheck/fe_bow1217.py febow1217_tens_c_leg2_shot_E40, washer plane z 10.4; was 8ce0ce4f3f2ee819]"
-  },
   "1e4f5d13245c": {
    "id": "1e4f5d13245c",
    "pos": "fmesh_1e4f5d13245c.pos.f32",
@@ -469,28 +491,6 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)"
-  },
-  "2d06d4bd987c": {
-   "id": "2d06d4bd987c",
-   "pos": "fmesh_2d06d4bd987c.pos.f32",
-   "edge": "fmesh_2d06d4bd987c.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 9570,
-   "n_edges": 28757,
-   "n_faces": 19172,
-   "bytes": 229868,
-   "n_border_edges": 0,
-   "n_nonmanifold_excess": 2,
-   "edges_expected": 28757,
-   "fe_key": "e2fa116574412f34",
-   "body": 0,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": null,
-   "sym_y": -0.05,
-   "n_sym_plane_faces_dropped": 214,
-   "source": "FE-BOW Tensioner 3D STEP nonlinear EP solve (docs/fe/crosscheck/fe_bow.py, febow_tens_c_leg2_dryfire_2300N_ep) [LIMB-TWIN 12-18: re-solved on the 12-17 Tensioner (BOW-CAD T6 wing), docs/fe/crosscheck/fe_bow1217.py febow1217_tens_c_leg2_dryfire_2300N_ep, washer plane z 10.4; was 727a516f032a305c]"
   },
   "3bc1594ef0c9": {
    "id": "3bc1594ef0c9",
@@ -1094,6 +1094,28 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-KNOB (docs/fe/knob/fe_knob.py), knobtwin_rear_2"
   },
+  "8d313aed4166": {
+   "id": "8d313aed4166",
+   "pos": "fmesh_8d313aed4166.pos.f32",
+   "edge": "fmesh_8d313aed4166.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 10150,
+   "n_edges": 30498,
+   "n_faces": 20332,
+   "bytes": 243792,
+   "n_border_edges": 0,
+   "n_nonmanifold_excess": 0,
+   "edges_expected": 30498,
+   "fe_key": "2847deae36bfb8b2",
+   "body": 0,
+   "mirror_y": false,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": null,
+   "sym_y": -0.05,
+   "n_sym_plane_faces_dropped": 450,
+   "source": "TENSIONER-SLOT-NOSE's contact model on his part of 2026-12-22 (nose R10, SHA-256 02bd291f), finer mesh away from the joint; docs/tens_resolve/slot_nose/field.json shot; one density. SLOT-NOSE's own mesh: 169 MPa at the slot edge."
+  },
   "91a9b8a58e14": {
    "id": "91a9b8a58e14",
    "pos": "fmesh_91a9b8a58e14.pos.f32",
@@ -1225,28 +1247,6 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-COCK (docs/fe/cocking/fe_cock.py), outplate_v2_glb_rear_stop_e40 [LIMB-TWIN 12-18: re-solved on the px2_2026-12-17 plate, docs/fe/cocking/plates1217.py slot outplate_v2_glb_rear_stop_e40_1217; was e6f80d901bc044cb] [FE-PLATES-1219 12-20: re-solved on the px2_2026-12-20 plate (pin D moved 2.5 mm, its held hole with it), docs/fe/plates1219/plates1219.py slot outplate_glb; was aa3c84f446506585]"
-  },
-  "aee18a8b11c7": {
-   "id": "aee18a8b11c7",
-   "pos": "fmesh_aee18a8b11c7.pos.f32",
-   "edge": "fmesh_aee18a8b11c7.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 15096,
-   "n_edges": 45336,
-   "n_faces": 30224,
-   "bytes": 362496,
-   "n_border_edges": 0,
-   "n_nonmanifold_excess": 0,
-   "edges_expected": 45336,
-   "fe_key": "8c8c95f4080f4101",
-   "body": 0,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": null,
-   "sym_y": -0.05,
-   "n_sym_plane_faces_dropped": 384,
-   "source": "FE-BOW Tensioner 3D STEP cross-check of TENS-ROOT2 (docs/fe/crosscheck/fe_bow.py, febow_tens_c_latched_E40) [LIMB-TWIN 12-18: re-solved on the 12-17 Tensioner (BOW-CAD T6 wing), docs/fe/crosscheck/fe_bow1217.py febow1217_tens_c_latched_E40, washer plane z 10.4; was e1b4d0d0de9915da]"
   },
   "bac312f04082": {
    "id": "bac312f04082",
@@ -1798,9 +1798,9 @@
    "moving_cocking_outplate_E40": "aab8a2715a82"
   },
   "Tensioner#1": {
-   "dry_fire_2300N_ep_c_leg2": "2d06d4bd987c",
-   "latched_rear_stop_E40_c": "aee18a8b11c7",
-   "shot_peak_154gr_E40_c_leg2": "183a7b5c44c4"
+   "dry_fire_3245N_b": "039bfb5c59df",
+   "latched_578N_b": "0a1333681708",
+   "shot_190gr_1349N_b": "8d313aed4166"
   },
   "TopCylLimbRetainer#1": {
    "dry_fire_EA300_E40": "de71289c62a7",
@@ -2508,43 +2508,43 @@
   ],
   "Tensioner#1": [
    {
-    "mesh": "183a7b5c44c4",
-    "n_edges": 45210,
-    "n_edges_read_back_unique": 45210,
-    "edges_expected": 45210,
+    "mesh": "039bfb5c59df",
+    "n_edges": 30468,
+    "n_edges_read_back_unique": 30468,
+    "edges_expected": 30468,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.3669,
-    "mid_dist_max_mm": 2.5905,
-    "position_ok": false
+    "mid_dist_p95_mm": 0.0445,
+    "mid_dist_max_mm": 0.2657,
+    "position_ok": true
    },
    {
-    "mesh": "2d06d4bd987c",
-    "n_edges": 28757,
-    "n_edges_read_back_unique": 28757,
-    "edges_expected": 28757,
+    "mesh": "0a1333681708",
+    "n_edges": 30612,
+    "n_edges_read_back_unique": 30612,
+    "edges_expected": 30612,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.4345,
-    "mid_dist_max_mm": 2.6002,
-    "position_ok": false
+    "mid_dist_p95_mm": 0.0446,
+    "mid_dist_max_mm": 0.2677,
+    "position_ok": true
    },
    {
-    "mesh": "aee18a8b11c7",
-    "n_edges": 45336,
-    "n_edges_read_back_unique": 45336,
-    "edges_expected": 45336,
+    "mesh": "8d313aed4166",
+    "n_edges": 30498,
+    "n_edges_read_back_unique": 30498,
+    "edges_expected": 30498,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.4695,
-    "mid_dist_max_mm": 2.5826,
-    "position_ok": false
+    "mid_dist_p95_mm": 0.0446,
+    "mid_dist_max_mm": 0.2657,
+    "position_ok": true
    }
   ],
   "TopCylLimbRetainer#1": [

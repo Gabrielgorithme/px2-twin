@@ -74,7 +74,7 @@ conservative one).
 | cam | H1 boss root R0.5, fatigue | 0.895 (334.3 x 0.9606) | FE-1212 trial 13; CAM-H1-OVAL (queued) studies this boss |
 | cam | floor/lobe R0.5 round, fatigue | 0.892 | FE-1212 trial 13 |
 | PlateSliderV3_M | window corner r0.75, fatigue | 0.896 at E37 x0.925 (e37 S16); 0.81 at today's twin hook load 371.7 N | PLATE-FIX, twin 12-20 |
-| Tensioner (12-22 part, knob (b)) | rear corner, dry fire at EA 313, 3481 N, yield 460 MPa | 0.865 (398 MPa, simulated, converged); 0.747 at the build's EA 222.5 | `docs/tens_resolve/corner/results.json` |
+| Tensioner (nose R10, 02bd291f, knob (b)) | knob slot's edge, dry fire at EA 313, 3481 N, yield 460 MPa | 0.90 (about 413 MPa, scaled from the 3245 N solve, not solved); 0.79 at the build's EA 222.5 (362 MPa, simulated, one density) | `docs/tens_resolve/slot_nose/results.json` |
 | NutV2 (frozen, bought) | riser fillet fatigue at 517 N | 0.876-0.892 | TWIN-4, TRIG-NUT |
 | lever / hand | hand force at (b), 120 N | 0.887 | e37_switch S4 |
 | Sear lug / BackerBar7075 / StopBlock98A | lug FE 0.82, backer 0.84 (hand), block strain 0.87 | < 0.90 | SEAR-CAD Part C (SEAR-MARGIN) |
@@ -84,22 +84,29 @@ conservative one).
 - **OutPlateV2 / MidPlate2** after SEAR-CAD's pin D move: FE-PLATES-1219 re-solves them (queued); their old rows are
   under 0.80.
 
-## Tensioner rows re-solved (TENSIONER-FIELD, 12-22)
+## Tensioner rows re-solved (TENSIONER-FIELD, 12-23)
 
-Old rows: solved on superseded shapes (TENS-ROOT2 / FE-BOW), mostly with the knob at (c) or the 154 gr shot. They are
-replaced, not to be quoted. New rows: his part of 12-22 (rear corner R3, lower edge R1.5), knob (b), limb E 37,
-simulated, `docs/tens_resolve/corner/results.json`. Yield 460 MPa, fatigue 338 MPa (assumed, ledger #24).
+The rows of superseded shapes (TENS-ROOT2 / FE-BOW, knob (c), 154 gr; the R7.45 nose) are replaced, not to be quoted. New rows:
+his part of 12-22 (nose round the knob slot R10, rear corner R3 / R1.5, SHA-256 02bd291f), knob (b), limb E 37, screw clamp
+4.17 kN. Simulated; clamp, friction and supports assumed. Yield 460 MPa, fatigue 338 MPa (ledger #24). Slot edge:
+`docs/tens_resolve/slot_nose/results.json` (contact model, one density, checked at 3245 N: -3 % on a finer mesh). Rear corner:
+converged 114.3 MPa per kN (`corner/results.json`) x 1.002 for the new nose (`slot_nose/root.json`).
 
-| check | old u | new u: rear corner | new u: wing |
-|---|---|---|---|
-| fatigue, 190 gr shot, 1349 N, on 338 MPa | knob (b): 0.79 / 0.78; knob (c): wing F3 1.09, root F4 1.01 | **0.456** (154 MPa) | 0.441 |
-| dry fire, EA 222.5 (the build's strings), 3005 N, on 460 MPa | none at this load | **0.747** (343 MPa) | 0.722 |
-| dry fire, EA 272, 3245 N, on 460 MPa | D1, knob (c), EA 270: 1.05 | **0.806** (371 MPa) | 0.780 |
-| dry fire, EA 313, 3481 N, on 460 MPa | none at this load | **0.865** (398 MPa) | 0.836 |
+| check | first sweep, old shapes (u) | R7.45 nose (u), 12-22 | **now: slot edge** | now: rear corner |
+|---|---|---|---|---|
+| fatigue, 190 gr shot, 1349 N, on 338 MPa | knob (b): 0.79 / 0.78; knob (c): wing F3 1.09, root F4 1.01 | 0.52 | **0.50** (169 MPa) | 0.46 |
+| dry fire, EA 222.5 (the build's strings), 3005 N, on 460 MPa | none at this load | 1.07 | **0.79** (362 MPa) | 0.75 |
+| dry fire, EA 272, 3245 N, on 460 MPa | D1, knob (c), EA 270: 1.05 | 1.17 | **0.84** (385 MPa) | 0.81 |
+| dry fire, EA 313, 3481 N, on 460 MPa | none at this load | yields | **0.90** (about 413 MPa, scaled, not solved) | 0.87 |
 
-e37_switch H1-H3 (154 gr shot against yield, knob (c)) have no new row: the 190 gr fatigue row governs the shot. The old
-rows used other loads and allowables, so old against new is not the gain of the new shape alone. The wing numbers leave
-out the 4.5 mm around the knob, which TENSIONER-SLOT-CONTACT judges.
+The twin's fields (`docs/tens_resolve/slot_nose/field.json`, same model, finer mesh away from the joint) read 166 MPa at the
+shot and 377 MPa at 3245 N; the table keeps SLOT-NOSE's slightly higher values. Bow latched, 578 N: rear corner 107.5 MPa, u 0.32
+on 338 (simulated, one density).
+
+The slot's edge governs at every load. The first version of this section (12-22) gave the rear corner and a wing value that
+left out the 4.5 mm round the knob; the contact model replaces both. The 0.90 row is over the 0.85 target, under yield; whether
+that load case counts is Gabriel's (G3). e37_switch H1-H3 (154 gr shot against yield, knob (c)) have no new row: the 190 gr
+fatigue row governs the shot. The first sweep used other loads and allowables, so its gap to the new rows is not all shape.
 
 ## CAD folder
 
