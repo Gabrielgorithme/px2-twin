@@ -300,6 +300,12 @@ export class ShotMode {
     this.bolt.drawn.matrixWorldNeedsUpdate = true;
   }
 
+  // SMALL-MOVERS: x of the drawn bolt's rear face (mm, frame B), null with no bolt drawn
+  drawnBoltX() {
+    if (!this.bolt?.group.visible) return null;
+    return new THREE.Matrix4().multiplyMatrices(this.bolt.group.matrix, this.bolt.drawn.matrix).elements[12];
+  }
+
   // ---------------------------------------------------------------- UI
   wire(playback, setU) {
     this.playback = playback;

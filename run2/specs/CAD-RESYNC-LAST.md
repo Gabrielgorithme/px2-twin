@@ -23,6 +23,8 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 2. Its step 2 for those parts: the twin's own STEP and meshes under a new id, in `data/` only. Nothing is written in `OneDrive\PX2\STEP`. Output: part, dates, volume against SolidWorks.
 3. If the cam changed: re-derive what `cad_stale` lists behind it (cam outline, tracks, mass and inertia), bolt energy and string clearance old -> new. Energy stays over 11 J.
 
+4. `px2_twin/twin/test_build.py::test_bolt190_cad_cam_fatigue_factor` temporarily accepts the twin's rows on the 12-20 cam beside the new one (`{before}`, CAM-STRONGER-CAD). Once the twin reads the new cam, remove `{before}` so the test accepts today's cam only. If DRYFIRE-GAINS rounded the groove's end corner, the new cam is that one, not 94c8d939.
+
 ## Done when
 `cad_stale` shows no live row behind the CAD except the reference row waiting on accepts.
 

@@ -16,7 +16,9 @@ holds (toy/loads.js). Model against model, every reference computed here (no num
 4. the first carriage-string contact never does the plate peaks' seconds of work on the page's main thread, with their
    worker late or failing (PLAY-CONTACT-FREEZE);
 5. with the trigger still, the nut-sear and sear-trigger loads are the larger of the pack's pull and return senses, at
-   every trigger pack row up to the break (TOY-LOADS-MAX).
+   every trigger pack row up to the break (TOY-LOADS-MAX);
+6. Play's force arrows are the timeline's at the same state, "Load bolt" slides the bolt in under the hold arm without
+   entering a part (PLAY-LOAD-FORCES).
 """
 
 from __future__ import annotations
@@ -704,3 +706,111 @@ def test_first_contact_does_not_freeze(twin_server, worker):
         assert r["by"]["worker"] >= 2 and r["by"]["slices"] == 0, r["by"]
     else:
         assert r["workers"]["made"] == 2 and r["by"]["worker"] == 0 and r["by"]["slices"] >= 2, (r["workers"], r["by"])
+
+
+# ------------------------------------------------------------------------------------------- 6. PLAY-LOAD-FORCES
+ARROWS_JS = r"""(async () => { const t = PX2V.toy, S = PX2V.S, L = t.linkage, tl = S.payload.samples, V = S.parts[0].mesh.position.constructor, rows = [];
+  t.pause(true); t.queueDraw(true);
+  const all = () => { const g = PX2V.overlays.groups.forces; return !g.visible ? [] : [...g.children.filter((c) => c.userData.forceKey), ...(g.getObjectByName('force-extra')?.children || [])]; };
+  const drawn = () => Object.fromEntries(all().map((c) => [c.userData.forceKey || c.userData.extraKey, { N: c.userData.N, at: c.position.toArray(), dir: new V(0, 1, 0).applyQuaternion(c.quaternion).toArray() }]));
+  const rec = (state, i) => { const q = t.sample(), v = (k) => q.scalars[k]?.value ?? null; rows.push({ state, i, play: drawn(), holder: q.string_holder, own: { F: v('string_force_N'), Tp: v('Tp_N'), Ts: v('Ts_N') },
+    tube_mm: Math.hypot(...[0, 1, 2].map((c) => PX2V.anim.tubes.string_primary_left.points[0][c] - q.shapes.string_primary_left.points_B[0][c])),
+    tl: Object.fromEntries([...tl[i].forces.filter((f) => f.point_B).map((f) => [f.id, { N: f.value_N, at: f.point_B, dir: f.direction_B }]), ...tl[i].contacts.filter((c) => c.active && c.evaluated && c.normal_B && c.normal_force_N > 0).map((c) => [c.id, { N: c.normal_force_N, at: c.point_B, dir: c.normal_B }])]) }); };
+  const lever = (i) => { const x = tl[i].poses.carriage.origin_B[0]; let a = L.lo, b = L.hi; for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if (L.place(m).carriage.origin_B[0] > x) a = m; else b = m; }
+    const q0 = t.state().parts.lever.x; for (let j = 1; j <= 60; j++) { t.target('lever', q0 + (a - q0) * j / 60); t.step(60); }
+    let q = a; for (let m = 0; m < 10; m++) { t.step(2500); q += a - t.state().parts.lever.x; t.target('lever', q); } t.step(3000); t.frame(0); };
+  const pick = (f, n) => { const k = tl.map((s, i) => i).filter((i) => f(tl[i])); return Array.from({ length: n }, (_, j) => k[Math.round(j * (k.length - 1) / Math.max(1, n - 1))]); };
+  t.reset('rest'); t.frame(0); rec('brace', 0);
+  t.grab('lever'); for (const i of pick((s) => s.phase === 'draw' && s.forces.some((f) => f.id === 'string_on_hooks' && f.value_N > 20), 4)) { lever(i); rec('hooks', i); }
+  t.release('lever'); t.reset('cocked'); t.frame(0); rec('cocked', tl.findLastIndex((s) => s.phase === 'stow'));
+  // the switch and a family: Play's arrows follow the timeline's own
+  const n0 = all().length; PX2V.overlays.setEnabled('forces', false); t.frame(0); const off = all().length; PX2V.overlays.setEnabled('forces', true); t.frame(0); const on = all().length;
+  // ------------------------------------------------ the bolt slides in
+  if (S.payload.shot.ea_kN) t.setEa(S.payload.shot.ea_kN); t.selectBolt(S.payload.shot.bolt_gr);
+  document.getElementById('toy-load').click();
+  const M = () => { const m = PX2V.anim.movers.bolt_hold.nodes[0].mesh; m.updateWorldMatrix(true, false); const e = m.matrixWorld.elements; return [0, 1, 2, 3].flatMap((i) => [0, 1, 2, 3].map((j) => e[4 * j + i])); };
+  const slide = [{ x: S.shot.drawnBoltX(), arm: M() }]; for (let k = 1; k <= 40; k++) { t.frame(1 / 60); slide.push({ x: S.shot.drawnBoltX(), arm: M(), on: !!t.slide() }); }
+  const mk = document.getElementById('toy-slide-mark'), shown = getComputedStyle(mk).display !== 'none'; mk.click(); const note = t.note(); mk.click();
+  t.loadBolt(); const gone = mk.hidden; t.loadBolt(); t.frame(0); const direct = S.shot.drawnBoltX();
+  const w = t.shotWait(t.shot().loaded.key); if (w) await w; t.frame(1 / 60);
+  // ------------------------------------------------ the trigger, held at a timeline sample's angle, then the shot
+  t.grab('trigger');
+  for (const i of pick((s) => s.phase === 'trigger_pull', 4).slice(1, 3)) { const a = -tl[i].poses.trigger.angle_deg; let q = a; for (let m = 0; m < 12; m++) { for (let k = 0; k < 60; k++) t.frame(1 / 60, null, q); q += a - t.trig().x; } rec('trigger', i); }
+  for (let k = 1; k <= 60 && !t.fired(); k++) t.frame(1 / 60, null, 2 + 3 * k / 40);
+  t.release('trigger'); const fired = !!t.fired();
+  tl.forEach((s, i) => { const ts = s.scalars?.time_s?.value; if (['launch', 'after_shot'].includes(s.phase) && ts > 0 && ts <= 0.02) { t.shotAt(ts); rec('shot', i); } });
+  t.reset('rest'); t.frame(0);
+  return { rows, n0, off, on, slide, shown, note, gone, direct, fired, mesh: S.partmap.mesh.id }; })()"""
+DRAWN = re.compile(r"^(string|cable)_tension_(left|right)$|^string_on_(hooks|nut)$|^(nut_sear|sear_trigger)$")
+ARROW_REL = 0.01  # the task's acceptance
+MIN_N = 5.0  # below it an arrow is under 0.1 mm long (0.02 mm/N): not drawn
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+def test_play_arrows_and_the_bolt_sliding_in(twin_server):
+    """Each arrow drawn in Play against the timeline's at the same state: 1 % in N, 0.1 mm at its point, 0.5 deg in direction.
+    While the hooks hold the string the two sites draw two different simulated curves (TOY_DECISIONS D4, TOY-ACC E1): there
+    each arrow is Play's own force to 1e-9 and the gap to the timeline is printed, not judged."""
+    import numpy as np
+    from shapely import affinity
+
+    import small_movers as sm
+
+    base = twin_server
+    info = json.loads(_get(base, f"/api/twin/run_info?build={BUILD}"))
+    for part in ("cocking", "lever", "latch", "bolt_rail", "trigger", "trigger_loads"):
+        _get(base, f"/api/twin/toy_pack?build={BUILD}&part={part}")
+    _get(base, f"/api/twin/toy_pack?build={BUILD}&part=shot&bolt_gr=250&ea_kN={float(info['ea_kN']['default'])}")
+    hb = Headless(BROWSER, 1200, 800, GPU, QUIET_FLAGS, tag="px2toyar_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        c.goto(f"{base}{PAGE}")
+        c.wait(READY, 600)
+        d = c.js(ARROWS_JS)
+    finally:
+        hb.close()
+    worst, bad = {}, []
+    for r in d["rows"]:
+        play, tl = ({k: v for k, v in r[w].items() if DRAWN.match(k)} for w in ("play", "tl"))
+        where = f"{r['state']} #{r['i']}"
+        assert r["tube_mm"] < 1e-3, f"{where}: the drawn string is not at the sample's ({r['tube_mm']} mm)"
+        if {k for k, v in tl.items() if v["N"] >= MIN_N} - set(play) or set(play) - set(tl):
+            bad.append(f"{where}: Play draws {sorted(play)}, the timeline {sorted(tl)}")
+        for k in set(play) & set(tl):
+            if tl[k]["N"] < MIN_N:
+                continue
+            e = abs(play[k]["N"] / tl[k]["N"] - 1)
+            worst[(r["state"], k)] = max(worst.get((r["state"], k), 0.0), e)
+            if r["state"] == "hooks":
+                own = r["own"]["F" if k == "string_on_hooks" else "Tp" if k.startswith("string") else "Ts"]
+                if _rel(play[k]["N"], own) > REL:
+                    bad.append(f"{where} {k}: {play[k]['N']} N drawn, Play's own force is {own} N")
+                continue
+            u = np.array(tl[k]["dir"], float)
+            ang = math.degrees(math.acos(min(1.0, float(np.dot(u / np.linalg.norm(u), play[k]["dir"])))))
+            off = float(np.linalg.norm(np.subtract(play[k]["at"], tl[k]["at"])))
+            if e > ARROW_REL or off > 0.1 or ang > 0.5:
+                bad.append(f"{where} {k}: {play[k]['N']:.2f} N against {tl[k]['N']:.2f}, {off:.3f} mm, {ang:.2f} deg")
+    print("PLAY-LOAD-FORCES worst gap to the timeline (%):", {f"{a} {b}": round(100 * v, 2) for (a, b), v in sorted(worst.items())})
+    assert not bad, bad[:10]
+    assert d["fired"] and {r["state"] for r in d["rows"]} == {"brace", "hooks", "cocked", "trigger", "shot"}
+    assert d["n0"] >= 7 and d["off"] == 0 and d["on"] == d["n0"], "the arrow switch"
+
+    # the slide: from ahead of the arm back to the nocked place, never forward, about half a second
+    x = [q["x"] for q in d["slide"]]
+    n = sum(q.get("on", False) for q in d["slide"])
+    assert all(b <= a + 1e-9 for a, b in zip(x, x[1:])) and x[0] - x[-1] > 50 and x[-1] == pytest.approx(d["direct"], abs=1e-6), x
+    assert 0.4 <= n / 60 <= 0.6, f"{n / 60:.2f} s"
+    assert d["shown"] and "Display rule" in d["note"]["text"] and d["gone"], "the slide's marker"
+    G = sm.Geo(d["mesh"])
+    worst_mm = {}
+    for q in d["slide"]:
+        bolt = sm.bolt_outline(q["x"])
+        arm = affinity.affine_transform(G.section(sm.ARM, 0.0), sm._xz(q["arm"]))
+        for name, g in [(sm.ARM, arm), ("BoltGuide#1", G.section("BoltGuide#1", 0.0))]:
+            worst_mm[name] = max(worst_mm.get(name, 0.0), sm.depth(bolt, g))
+    print("overlap over the slide (mm):", worst_mm)
+    assert max(worst_mm.values()) <= 0.02, worst_mm

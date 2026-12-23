@@ -67,6 +67,7 @@ class _Build:
         self.dry_table: dict | None = None  # DRYFIRE-RING: the dry fire's past-brace poses and table (disk-cached)
         self.ring: dict[tuple[float | None, float], dict[str, Any]] = {}
         self.validation: dict[str, Any] | None = None
+        self.gaps: Any = None  # TIMELINE-GAPS: the cocking table and the release model (built once per build)
 
 
 def ea_allowed(defn: dict[str, Any]) -> tuple[float, ...]:
@@ -382,6 +383,18 @@ class TwinService:
             b.dry_table = load_dry_table(b.setup, b.defn, b.cad, path if self.disk_cache else None)
         return b.dry_table
 
+    def _gaps(self, b: _Build) -> Any:
+        """TIMELINE-GAPS: what the smooth timeline takes from Play's cocking table and release model, per build."""
+        if b.gaps is None:
+            from px2_twin.twin import timeline_gaps as TG
+            from px2_twin.twin.build import rear_pin
+            from px2_twin.twin.toy_pack import get_pack
+
+            path = CACHE_DIR / f"{b.name}_{b.key}_release_{TG.inputs_fingerprint()}.json"
+            b.gaps = TG.TimelineGaps(get_pack(b.name, "cocking"),
+                                     TG.release_model(b.res, b.cad, path if self.disk_cache else None), rear_pin(b.defn))
+        return b.gaps
+
     def cycle_model(self, name: str, bolt_gr: float | None, ea_kN: float, ringdown: bool = False,
                     smooth: bool = False) -> Any:
         """ringdown (TWIN-RING): the shot output carries the run past BAL-03's end (``ringdown`` for a bolt,
@@ -398,7 +411,7 @@ class TwinService:
         sims["shot_dynamics"] = sd
         res = b.res.model_copy(update={"sims": sims})
         cm = CycleModel.from_result(res, cad=b.cad, engine=b.engine, shot="dry_fire" if bolt_gr is None else "timeline",
-                                  smooth=smooth)
+                                  smooth=smooth, gaps=self._gaps(b) if smooth else None)
         cm.shot_is_build_run = own
         return cm
 
@@ -421,6 +434,9 @@ class TwinService:
             from px2_twin.core.cycle_smooth import VERSION as SMOOTH_VERSION
 
             req["smooth"] = SMOOTH_VERSION
+            from px2_twin.twin.timeline_gaps import inputs_fingerprint
+
+            req["gaps"] = inputs_fingerprint()
         return hashlib.sha256(json.dumps(req, sort_keys=True).encode("utf-8")).hexdigest()[:32]
 
     def _timeline_body(self, build: str = DEFAULT_BUILD, bolt_gr: float | None = None, dry_fire: bool = False,

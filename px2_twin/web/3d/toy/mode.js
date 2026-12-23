@@ -46,6 +46,7 @@ import { latchTables, latchedLeverTables, latchModel, latchView, makeXR, handove
 import { triggerTables, triggerModel, trigLoads, trigLoadsStill, trigPose, replayTables, replayAt, rollFloorDeg, created as trigCreated, DEG as TDEG } from "./trigger.js";
 import { wireTriggerGrab, PRECISION_PX } from "./input.js";
 import { TriggerGauge, FLOOR_N, CAP_N } from "./trigger_gauge.js";
+import { LiveArrows } from "./arrows.js"; // PLAY-LOAD-FORCES
 import { setTriggerPoses, setFinger, clearFinger, REPLAY_SRC } from "./trigger_live.js";
 import { perf as prof } from "../perf.js";
 import { scriptFrame } from "./perf_play.js";
@@ -61,7 +62,7 @@ import { wireKeys, Hint, Haptic, hapticWanted, store, HAPTIC_KEY, STARTS, SESSIO
 import { ASSUME, ASSUME_KEYS, activeAssumptions, cardModels, cardHtml } from "./accuracy.js";
 import { auditState } from "../cycle.js";
 import { fmtU } from "../effort.js";
-import { SLIDE_S, placeSafetyBolt } from "../safety_bolt.js";
+import { SLIDE_S as SAFE_SLIDE_S, placeSafetyBolt } from "../safety_bolt.js";
 import { slices } from "../slices.js";
 import { LoadVector, LivePeaks, latchWindow, BOW_LOADS, putBowRow, playState, rowsOn, evaluate, liveBlock, shotPointLoads, MARK_FLIGHT, MARK_HELD, MARK_STATIC_FRICTION } from "./loads.js";
 
@@ -161,6 +162,18 @@ const NOTE_EFF = (P) => `Efficiency per shot: the shot sim's own number. BAL-03 
   (SHOT-FLEX: limb modes, distributed string, axle friction, hysteresis; best estimate 0.04-0.08 lower; nothing measured).
   The sim releases the string instantly; the latch's opening (TRIG-STOPS' release model) is estimated to cost about
   -0.010 of efficiency (assumed), not included. ${P ? `Pack: ${P.src}.` : ""}`;
+// PLAY-LOAD-FORCES: "Load bolt" slides the bolt in from SLIDE_MM ahead of its nocked place, along its own rest line, in
+// SLIDE_S of wall time: the rear face starts ahead of the bolt-hold arm's foot (x -154.8), which lifts as the tang passes
+// under it (the SMALL-MOVERS rule reads the drawn bolt)
+export const SLIDE_S = 0.5, SLIDE_MM = 60;
+export const slideAhead = (t) => {
+  const w = Math.min(1, Math.max(0, t / SLIDE_S));
+  return SLIDE_MM * (1 - w * w * (3 - 2 * w));
+};
+const NOTE_SLIDE = `<b>Display rule, not a simulation.</b> When you load it, the bolt slides ${SLIDE_MM} mm back along the
+  guide in ${SLIDE_S} s and stops at the string; the hold arm lifts just enough to let it pass. Your hand's push, the friction
+  and the time are not modelled. For the shot the bolt counts as loaded from the click.`;
+
 const NOTE_LOAD = (L) => !L.latched
   ? `No bolt can go on the rail: the bow is not cocked (the string is not held by the nut). Cock it first.`
   : L.clr === null
@@ -365,6 +378,8 @@ export async function enterPlay(api) {
   // PLAY-SHOT-START: a break that shot nothing. The string stays on the nut, the lever and the trigger stay live
   let refused = null; // { step, record, latchAt, tReplay_ms: 0, kind: blocked | failed | late }
   let postShot = null; // nut and sear where the release replay left them after a shot, until the lever is grabbed again
+  const arrows = new LiveArrows({ samples: S.payload.samples, rest: base, latched: latchedTs }); // PLAY-LOAD-FORCES
+  let slide = null; // the bolt sliding in: { t } wall time since "Load bolt" (s), null once nocked
   let shotNow = null; // what the last drawn frame showed of the shot
   let endMark = null; // { dry, key }: the end marker of the last run (kept until Reset / Cocked / the next break)
   const restDone = []; // a record per finished shot (tests)
@@ -403,6 +418,7 @@ export async function enterPlay(api) {
     <button type="button" class="toy-why toy-mark" id="toy-load-mark" hidden aria-expanded="false" title="why no bolt can go on the rail now">?</button>
     <button type="button" class="va-ib" id="toy-safe" role="switch" aria-checked="false" title="the cross-bolt safety: on Safe the trigger stops before it can fire (click: Safe / Fire)">Safety: Fire</button>
     <button type="button" class="toy-why toy-mark" id="toy-safe-mark" hidden aria-expanded="false" title="the safety: how sure, or why not">?</button>
+    <button type="button" class="toy-why toy-mark" id="toy-slide-mark" hidden aria-expanded="false" title="how the bolt slides in (display rule)">≈</button>
     <input type="range" id="toy-bolt-gr" min="100" max="600" step="1" value="250" title="bolt weight in whole grains (154 / 250 / 400: the designed bolts); each weight is its own run of the shot sim" style="width:84px;vertical-align:middle">
     <span class="badge" id="toy-bolt-out" title="the chosen bolt (whole grains)">250 gr</span>
     <button type="button" class="badge" id="toy-chip-ea" title="string EA of the shot (assumed; click: change it)">EA</button>
@@ -493,7 +509,8 @@ export async function enterPlay(api) {
   });
   $("toy-shot-mark").addEventListener("click", () => toggleNote("shot", NOTE_SHOT(lastFired, RR), $("toy-shot-mark")));
   // TOY-SHOT: the bolt, the EA, the shot's time scale and its markers
-  $("toy-load").addEventListener("click", () => toggleLoad());
+  $("toy-load").addEventListener("click", () => toggleLoad(true));
+  $("toy-slide-mark").addEventListener("click", () => toggleNote("slide", NOTE_SLIDE, $("toy-slide-mark")));
   $("toy-load-mark").addEventListener("click", () => toggleNote("load", NOTE_LOAD(loadRule()), $("toy-load-mark")));
   $("toy-safe").addEventListener("click", () => setSafe(!tcore.state.parts.trigger.safe));
   $("toy-safe-mark").addEventListener("click", () => toggleNote("safe", safeNote(), $("toy-safe-mark")));
@@ -881,7 +898,7 @@ export async function enterPlay(api) {
     const tRep = fired ? fired.tReplay_ms : -1;
     const sr = shot.run;
     feel(); // TOY-POLISH: the haptic tick at the catch (the latch's events since the last frame)
-    const sig = `${theta}|${bo}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${safeMm}|${tp.safe}|${!!postShot}|${refused?.kind}|${!!(api.liveFe && api.feOn && api.feOn())}|${!!(api.liveEffort && api.effortOn && api.effortOn())}`; // TOY-ACC: FE or effort switched on with the lever still redraws (loads, markers)
+    const sig = `${theta}|${bo}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${slide?.t}|${safeMm}|${tp.safe}|${!!postShot}|${refused?.kind}|${!!(api.liveFe && api.feOn && api.feOn())}|${!!(api.liveEffort && api.effortOn && api.effortOn())}`; // TOY-ACC: FE or effort switched on with the lever still redraws (loads, markers)
     lastDrew = false;
     if (!force && sig === drawn) return;
     drawn = sig;
@@ -926,6 +943,9 @@ export async function enterPlay(api) {
         shud = shotHudData(P, shotNow.r, shotNow.b, shotNow.t);
       }
       thud = trigLive(phi, tp, view);
+      const Sp = shotNow && shot.pack();
+      arrows.set(live, { holder, phi, latched: lt.searIn && !fired && (phi === 0 || lastTrig.latched), carriage_x: pl.carriage.origin_B[0],
+        shot: shotNow ? { r: shotNow.r, b: shotNow.b, dry: Sp.dry, src: Sp.src, settle: shot.run.phase === "settle" } : null });
       const effOn = !!(api.liveEffort && api.effortOn()), feOn = !!(api.liveFe && api.feOn());
       if (effOn || feOn) liveLoads(p, lt, holder, onHooks, share, phi, tp, view, effOn, feOn);
     });
@@ -1363,6 +1383,7 @@ export async function enterPlay(api) {
       tr = tloop.frame(dt);
     });
     if (tr.n > 0) checkBreak();
+    if (slide && (fired || (slide.t += Math.min(MAX_FRAME_S, Math.max(0, dt))) >= SLIDE_S)) slide = null;
     let done = false;
     if (fired) {
       const waited = shot.run.phase === "wait", ph = shot.frame(Math.max(0, dt)); // the frame's whole time (shot_play.js FRAME_MAX_S)
@@ -1646,6 +1667,7 @@ export async function enterPlay(api) {
     postShot = null;
     endMark = null;
     shotNow = null;
+    slide = null;
     clearShotSample();
     shot.unload();
     $("toy-chip-dry").hidden = true;
@@ -1746,11 +1768,11 @@ export async function enterPlay(api) {
     $("toy-safe-mark").hidden = !on && !safeRefused;
     $("toy-safe-mark").textContent = safeRefused ? "?" : "≈";
   }
-  // the drawn slide: toward where the switch is, SLIDE_S for the whole of it, on the wall clock
+  // the drawn slide: toward where the switch is, SAFE_SLIDE_S for the whole of it, on the wall clock
   function slideSafe(dt) {
     const to = tcore.state.parts.trigger.safe ? SAFE_MM : 0;
     if (safeMm !== to) {
-      const d = (SAFE_MM * Math.max(0, dt)) / SLIDE_S;
+      const d = (SAFE_MM * Math.max(0, dt)) / SAFE_SLIDE_S;
       safeMm = safeMm < to ? Math.min(to, safeMm + d) : Math.max(to, safeMm - d);
     }
   }
@@ -1773,6 +1795,12 @@ export async function enterPlay(api) {
     btn.textContent = loaded && !fired ? "Unload bolt" : "Load bolt";
     btn.dataset.ok = String(L.ok);
     $("toy-load-mark").hidden = loaded || !!fired || L.ok;
+    $("toy-slide-mark").hidden = !loaded || !!fired;
+    if ($("toy-slide-mark").hidden && note.dataset.what === "slide") {
+      note.hidden = true;
+      note.dataset.what = "";
+      $("toy-slide-mark").setAttribute("aria-expanded", "false");
+    }
     const c = $("toy-chip-bolt");
     c.textContent = !loaded ? "bolt: none" : `bolt: ${shot.loaded.gr} gr${comp ? " · computing…" : ready ? "" : failed ? " · not loaded (asked again when you shoot)" : " · loading"}`;
     c.dataset.state = !loaded ? "none" : comp ? "computing" : ready ? "ready" : failed ? "failed" : "loading";
@@ -1788,13 +1816,18 @@ export async function enterPlay(api) {
     drawn = null;
     return pr;
   }
-  function toggleLoad() {
+  // slideIn: the button's: the bolt slides in along the guide (a drawing: it is loaded at once, a shot can break
+  // meanwhile); without it (the Ready start, scripts) it is put in place
+  function toggleLoad(slideIn = false) {
     if (fired) return false;
+    slide = null;
     if (shot.loaded) {
       if (refused && refused.kind !== "blocked") dropRefused();
       shot.unload();
-    } else if (loadRule().ok) loadBolt();
-    else return false;
+    } else if (loadRule().ok) {
+      loadBolt();
+      if (slideIn) slide = { t: 0 };
+    } else return false;
     loadShown = null;
     drawn = null;
     render();
@@ -1827,6 +1860,7 @@ export async function enterPlay(api) {
     } else if (shot.loaded && !off()) {
       gr = shot.loaded.gr;
       x = shot.latchedGeo ? shot.latchedGeo.bolt_x : shot.C.xLatched;
+      if (slide) x += slideAhead(slide.t);
     }
     if (gr === null) {
       if (sm.bolt) sm.bolt.group.visible = false; // PLAY-EDGES: the timeline's too, shown again by an answer that landed late
@@ -2109,12 +2143,13 @@ export async function enterPlay(api) {
       render();
       return clone(live.sample);
     },
-    loadBolt: () => toggleLoad(),
     // TOY-SAFE: safety(true | false) switches (and says whether it is on Safe); without an argument its state
     safety: (on) => {
       if (on !== undefined) setSafe(on);
       return { safe: tcore.state.parts.trigger.safe, refused: safeRefused, drawn_mm: safeMm, block: SF };
     },
+    loadBolt: (slideIn = false) => toggleLoad(slideIn),
+    slide: () => (slide ? { t: slide.t, ahead_mm: slideAhead(slide.t) } : null), // PLAY-LOAD-FORCES
     selectBolt: (gr) => selectBolt(gr),
     setEa: (ea) => setEa(ea),
     shotWait: (key) => shot.fetching.get(key)?.promise ?? null,

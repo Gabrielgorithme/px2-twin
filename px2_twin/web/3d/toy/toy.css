@@ -35,7 +35,7 @@
 /* TOY-MIN (Gabriel 12-20 ~22:35, "do a purge : this is a minimalistic interface"): the bar shows sim speed, bolt weight,
    load a bolt, reset and back to timeline (plus the dry-fire warning and the why-no-bolt mark when they apply); the other
    chips stay in the DOM for the code and the tests, not drawn */
-.toy-strip > :not(.toy-speed, #toy-bolt-gr, #toy-bolt-out, #toy-load, #toy-load-mark, #toy-safe, #toy-safe-mark, #toy-chip-dry, .toy-sp, #toy-reset, #toy-leave, .toy-note) { display: none !important; }
+.toy-strip > :not(.toy-speed, #toy-bolt-gr, #toy-bolt-out, #toy-load, #toy-load-mark, #toy-slide-mark, #toy-safe, #toy-safe-mark, #toy-chip-dry, .toy-sp, #toy-reset, #toy-leave, .toy-note) { display: none !important; }
 .toy-strip { white-space: nowrap; }
 .toy-strip .toy-speed select { font-size: inherit; }
 @media (max-width: 767px) {

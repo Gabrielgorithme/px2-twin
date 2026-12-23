@@ -1,0 +1,151 @@
+{
+ "steps": [
+  {
+   "step": "as opened",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 4e-05,
+    "BackerFlatHSS2x4-1": 4e-05
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {}
+  },
+  {
+   "step": "Preload rebuild 1",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 4e-05,
+    "BackerFlatHSS2x4-1": 4e-05
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {}
+  },
+  {
+   "step": "Preload rebuild 2",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 4e-05,
+    "BackerFlatHSS2x4-1": 4e-05
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {}
+  },
+  {
+   "step": "Preload rebuild 3",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 4e-05,
+    "BackerFlatHSS2x4-1": 4e-05
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {},
+   "whats_wrong": "[]"
+  },
+  {
+   "step": "switched to Load",
+   "config": "Load",
+   "from_right_mm": {
+    "StopBlock98A-1": 217.57064,
+    "BackerFlatHSS2x4-1": 217.57064
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {}
+  },
+  {
+   "step": "Load rebuild 1",
+   "config": "Load",
+   "from_right_mm": {
+    "StopBlock98A-1": 217.57064,
+    "BackerFlatHSS2x4-1": 217.57064
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {}
+  },
+  {
+   "step": "Load rebuild 2",
+   "config": "Load",
+   "from_right_mm": {
+    "StopBlock98A-1": 217.57064,
+    "BackerFlatHSS2x4-1": 217.57064
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {}
+  },
+  {
+   "step": "Load rebuild 3",
+   "config": "Load",
+   "from_right_mm": {
+    "StopBlock98A-1": 217.57064,
+    "BackerFlatHSS2x4-1": 217.57064
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {},
+   "whats_wrong": "[]"
+  },
+  {
+   "step": "switched to Preload",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 4e-05,
+    "BackerFlatHSS2x4-1": 4e-05
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {}
+  },
+  {
+   "step": "Preload rebuild 1",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 4e-05,
+    "BackerFlatHSS2x4-1": 4e-05
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {}
+  },
+  {
+   "step": "Preload rebuild 2",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 4e-05,
+    "BackerFlatHSS2x4-1": 4e-05
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {}
+  },
+  {
+   "step": "Preload rebuild 3",
+   "config": "Preload",
+   "from_right_mm": {
+    "StopBlock98A-1": 4e-05,
+    "BackerFlatHSS2x4-1": 4e-05
+   },
+   "turn": 5e-07,
+   "others_moved": {},
+   "others_max_mm": 0.0,
+   "others_turned": {},
+   "whats_wrong": "[]"
+  }
+ ]
+}

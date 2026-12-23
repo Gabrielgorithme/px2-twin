@@ -1400,14 +1400,18 @@
     "SEAR-ROUNDS-CAD",
     "DRYFIRE-GAINS",
     "CAM-STRONGER",
-    "SAFE-POCKET-CAD"
+    "SAFE-POCKET-CAD",
+    "BOLT-GUIDE-WALL-CAD",
+    "ROLLER-TILT"
    ],
    "dep_reason": {
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
     "SEAR-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven",
-    "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit"
+    "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit",
+    "BOLT-GUIDE-WALL-CAD": "it saves his CAD; one resync after the last edit",
+    "ROLLER-TILT": "it may ask for one more shape change of the release block before the last resync"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
    "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
@@ -1599,6 +1603,99 @@
    ],
    "est_h": 0.75,
    "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "BOLT-GUIDE-WALL-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 14,
+   "deps": [
+    "BOLT-GUIDE-REAL",
+    "SLIDER-STOP-MATE"
+   ],
+   "dep_reason": {
+    "BOLT-GUIDE-REAL": "the shape and the model",
+    "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Bolt guide: wall 0.2 mm higher in his CAD, once the dry-fire string is shown to pass over it",
+   "spec": "run2/specs/BOLT-GUIDE-WALL-CAD.md",
+   "acceptance": [
+    "The dry-fire string passes the higher wall both ways, or no edit is made and the reason is given; else his BoltGuide has the 1.98 mm wall, nothing else changed; margins recomputed from its export; backup path noted; one simple old-against-new picture."
+   ],
+   "est_h": 0.75,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "ROLLER-TILT",
+   "tier": 2,
+   "mode": "auto",
+   "priority": 11,
+   "deps": [
+    "TRIGGER-FIELD"
+   ],
+   "dep_reason": {
+    "TRIGGER-FIELD": "the aligned contact on today's block"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The sear's roller on today's rounder release block with a slightly tilted axle: does the aluminium stand it",
+   "spec": "run2/specs/ROLLER-TILT.md",
+   "acceptance": [
+    "Pressure before and after run-in at 0, 0.69, 1.3 and 2.0 mrad on the R4 block, TRIG-NOBLOCK's case reproduced first, latch rules with the dent, a verdict by its Decision D4."
+   ],
+   "est_h": 0.75,
+   "mem_class": "light",
+   "test_budget_min": 3,
+   "audit": "light"
+  },
+  {
+   "id": "ARMSPACER-FIELD",
+   "tier": 2,
+   "mode": "auto",
+   "deps": [
+    "TRIGGER-FIELD"
+   ],
+   "dep_reason": {
+    "TRIGGER-FIELD": "the shape test and its exception"
+   },
+   "tests": "tests/test_line_endings.py tests/test_field_shape.py",
+   "title": "Hand bar stress colours solved on today's bar, and the test's exception removed",
+   "spec": "run2/specs/ARMSPACER-FIELD.md",
+   "acceptance": [
+    "The field is solved on today's ArmSpacer, the old one archived, tests/test_field_shape.py has no exception left."
+   ],
+   "est_h": 0.5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "light",
+   "tests_new": [
+    "tests/test_field_shape.py"
+   ]
+  },
+  {
+   "id": "CAM-DRYPROOF",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CAM-STRONGER-CAD"
+   ],
+   "dep_reason": {
+    "CAM-STRONGER-CAD": "today's cam and the solve route that fits this PC"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Study: a cam that survives a dry fire without bending, and what it costs in bolt energy; and grooves his 6 mm T-cutter can cut without the shank rubbing",
+   "spec": "run2/specs/CAM-DRYPROOF.md",
+   "acceptance": [
+    "Curve of dry-fire u (3481 N, own load per candidate) against bolt energy with today's cam and the 11 J line; best candidate on two densities or the reason none exists; a chosen fix for the 6 mm cutter with edit steps; one simple picture; his CAD unchanged."
+   ],
+   "est_h": 4.0,
+   "mem_class": "heavy",
    "test_budget_min": 5,
    "audit": "full"
   }

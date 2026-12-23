@@ -125,8 +125,8 @@ export function setShotSample(live, t, r, b, g, G, meta) {
     sc.bolt_gr = { value: meta.bolt, unit: "gr", source: `${src} (the bolt the run was made for)`, provenance: "assumed", basis: "input" };
   } else for (const k of ["v_bolt_mps", "bolt_x_B", "bolt_on_string", "bolt_gr"]) delete sc[k];
   delete sc.string_force_N; // the nut-held value of the latched state: not a quantity of the free string
-  // the loads are scalars here (pin_load_N, clamp_load_N, the HUD's rows); no arrow: the pack carries their magnitudes and
-  // components, not the application points the timeline's arrows use
+  // the loads are scalars here (pin_load_N, clamp_load_N, the HUD's rows); the string's and the cables' arrows are
+  // toy/arrows.js's (PLAY-LOAD-FORCES)
   s.forces.length = 0;
   s.notes = [`Play: the shot, replayed from the shot sim's own run (${src}) at t = ${(t * 1e3).toFixed(4)} ms after the break`];
   const dry = r.tangent_x_mm !== undefined;

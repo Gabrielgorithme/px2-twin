@@ -12,8 +12,9 @@
 // - trigger pull: the cocked bow, the trigger pulled by the virtual finger to the sample's angle (pulling sense);
 // - shot and ring-down: the same bolt and EA as the timeline, fired by the trigger, the replay drawn at the sample's
 //   shot time (PX2V.toy.shotAt), to the end of the window the caller gives (20 ms).
-// The release segment (nut and sear opening) is not reached: the timeline draws latch_contact's release frames, Play
-// replays TRIG-STOPS' release model (a different model); the handoff's exception table says so.
+// Not reached: the release segment (the instant of the break, before the shot's clock runs), and latch.ease_off after its
+// first sample (the lever still on the rear stop with the slot friction part-way round: the walk parks at the edges of the
+// friction band; the first sample is the pulling edge).
 
 export function flat(s) {
   const o = {};
@@ -118,6 +119,11 @@ export async function walk({ shotEnd_s = 0.02, only = null } = {}) {
   const lever = tl.map((s, i) => [s, i]).filter(([s]) => ["return", "catch", "draw", "latch", "stow"].includes(s.phase));
   let prevTh = null;
   for (const [s, i] of lever) {
+    if (s.segment === "ease_off" && s.coord_value > 0) {
+      prevTh = -s.poses.lever.angle_deg;
+      out.skipped.push({ i, why: "ease_off: friction part-way round, between the two edges the walk parks at" });
+      continue;
+    }
     const th = -s.poses.lever.angle_deg;
     const brace = s.string_holder === "brace";
     let reach;
@@ -152,7 +158,7 @@ export async function walk({ shotEnd_s = 0.02, only = null } = {}) {
     }
     if (want(s)) out.rows.push(row(i, s, t.sample(), { reach: { ...reach, phi, F: t.trig().tau / t.TT.r_m } }));
   }
-  for (const [s, i] of tl.map((s, i) => [s, i]).filter(([s]) => s.phase === "release")) out.skipped.push({ i, why: "release: a different model in each (timeline: latch_contact release frames; Play: TRIG-STOPS release replay)" });
+  for (const [s, i] of tl.map((s, i) => [s, i]).filter(([s]) => s.phase === "release")) out.skipped.push({ i, why: "release: the instant of the break, no time in it" });
   // ------------------------------------------------ the shot, same bolt and EA, to shotEnd_s
   t.release("trigger");
   t.reset("cocked");
