@@ -13,7 +13,8 @@ the trigger goes back to rest where T_ret > 0 and stays exactly where it was lef
 break (pack: the sim's break angle for the latched force) a flag hands over to the shot and the tables are replaced
 by the trigger spring alone. The finger is a position spring to the cursor's target (implicit in the step), 0..45 N
 at the finger radius, pushes only (assumed). Stops (rest 0, overtravel 20.51 deg) are clamps with the arriving
-energy recorded. The sear and nut follow the pose table (their inertia is neglected before the break: bounded in
+energy recorded; with the cross-bolt safety on (``State.safe``, TOY-SAFE) the upper stop is the pack's Safe angle
+instead of the overtravel one. The sear and nut follow the pose table (their inertia is neglected before the break: bounded in
 the pack's manifest).
 
 Steps (``scheme``): "baseline" reads the tables at x and advances x by h v_new; "halfstep" reads them at x + h v / 2
@@ -32,7 +33,7 @@ import numpy as np
 
 __all__ = ["DT", "K_FINGER", "SCHEMES", "Segment", "TriggerTables", "State", "step", "simulate_trigger",
            "tables_from_pack", "tables_from_curves", "frame_loop", "release_time", "reference_release_time",
-           "release_outcome"]
+           "release_outcome", "set_safety"]
 
 DT = 10e-6                 # s, the shipped substep (TOY_PLAN: 10 microseconds for the trigger)
 K_FINGER = 500.0           # N m / rad, the finger's position spring (planner's value: stiffer than the steepest fall of
@@ -61,6 +62,7 @@ class TriggerTables:
     tau_spring: float              # N m: the trigger spring after the break (constant, as the sim)
     tau_max: float                 # N m: finger 45 N at the finger radius
     K: float = K_FINGER
+    x_safe: float | None = None    # rad: the stop with the safety on (pack `safety`; None: the pack has none)
     meta: dict[str, Any] = field(default_factory=dict)
 
     def look(self, x: float, broken: bool) -> tuple[float, float]:
@@ -95,6 +97,7 @@ class State:
     E_stop: float = 0.0       # J, kinetic energy taken by the stops
     E_stored: float = 0.0     # J, integral of Qc over the path (spring + string through the latch)
     tau: float = 0.0          # N m, finger torque of the last step
+    safe: bool = False        # the cross-bolt safety is on Safe
     W_sear: float = 0.0       # J, work of the sear's roller pushing the trigger after the break (roll_floor)
     events: list = field(default_factory=list)
 
@@ -118,6 +121,15 @@ def roll_floor(T: TriggerTables, s: State, floor: float | None) -> None:
     s.x = floor
     if s.v < 0.0:
         s.v = 0.0
+
+
+def set_safety(T: TriggerTables, s: State, on: bool) -> bool:
+    """The cross-bolt to Safe or Fire; True when it went. Safe is refused where the bolt cannot go in: no stop angle in
+    the pack, or the trigger already past it."""
+    if on and (T.x_safe is None or s.x > T.x_safe):
+        return False
+    s.safe = on
+    return True
 
 
 def step(T: TriggerTables, s: State, h: float, target: float | None, scheme: str = "baseline") -> None:
@@ -170,13 +182,15 @@ def _inner_step(T: TriggerTables, s: State, h: float, target: float | None, sche
             s.events.append({"event": "rest", "t": s.t + h * f, "v": v_new, "E_J": e_arr})
             s.E_stop += e_arr
         x_new, v_new = 0.0, 0.0
-    elif x_new >= T.x_over:                  # overtravel stop (after the break)
-        if x < T.x_over:
-            dxc = T.x_over - x
+    elif x_new >= (hi := T.x_safe if s.safe else T.x_over):   # the safety, or the overtravel stop (after the break)
+        if x < hi:
+            dxc = hi - x
             e_arr = 0.5 * I * v * v + (Q + tau) * dxc - Qf * abs(dxc)
-            s.events.append({"event": "overtravel", "t": t_new, "v": v_new, "E_J": e_arr})
+            s.events.append({"event": "safe_stop" if s.safe else "overtravel", "t": t_new, "v": v_new, "E_J": e_arr})
             s.E_stop += e_arr
-        x_new, v_new = T.x_over, 0.0
+        elif s.safe and target is not None:  # standing on the safety: the finger spring's static force, 0..45 N
+            tau = min(max(T.K * (target - x), 0.0), T.tau_max)
+        x_new, v_new = hi, 0.0
     dx = x_new - x
     s.W_hand += tau * dx
     s.E_fric += Qf * abs(dx)
@@ -193,7 +207,7 @@ def _inner_step(T: TriggerTables, s: State, h: float, target: float | None, sche
 
 def tables_from_curves(segs: list[dict[str, Any]], I: float, x_break_deg: float, tau_spring_Nmm: float,
                        r_mm: float, over_deg: float = 20.51, f_max_N: float = 45.0,
-                       meta: dict[str, Any] | None = None) -> TriggerTables:
+                       meta: dict[str, Any] | None = None, safe_deg: float | None = None) -> TriggerTables:
     """segs: [{lo_deg, hi_deg, xs_deg (uniform), pull_N, return_N}] finger forces at the nodes (N at r_mm)."""
     out = []
     k = r_mm * 1e-3
@@ -207,7 +221,8 @@ def tables_from_curves(segs: list[dict[str, Any]], I: float, x_break_deg: float,
                            inv=(len(xs) - 1) / float(xs[-1] - xs[0]), Qc=0.5 * (tp + tr),
                            Qf=np.maximum(0.5 * (tp - tr), 0.0)))
     return TriggerTables(segments=out, I=I, x_break=x_break_deg * D2R, x_over=over_deg * D2R,
-                         tau_spring=tau_spring_Nmm * 1e-3, tau_max=f_max_N * k, meta=meta or {})
+                         tau_spring=tau_spring_Nmm * 1e-3, tau_max=f_max_N * k, meta=meta or {},
+                         x_safe=None if safe_deg is None else safe_deg * D2R)
 
 
 def _node_force(cols: dict[str, list], sense: str, i: int, F: float, spring_N: float) -> float:
@@ -239,9 +254,11 @@ def tables_from_pack(pack: dict[str, Any], I: float | None = None, F: float | No
         pull = [p if math.isfinite(p) else -1e3 for p in pull]
         ret = [q if math.isfinite(q) else -1e3 for q in ret]
         segs.append({"lo_deg": sg["lo_deg"], "hi_deg": sg["hi_deg"], "xs_deg": xs, "pull_N": pull, "return_N": ret})
+    sf = m.get("safety") or {}
     return tables_from_curves(segs, m["inertia"]["I_kg_m2"] if I is None else I, br["sim_break_deg"],
                               m["springs"]["trigger_Nmm"], m["finger_radius_mm"], m["stops"]["overtravel_deg"],
-                              m["finger"]["max_N"], meta={"F_N": F, "scheme": (m.get("constants") or {}).get("scheme")})
+                              m["finger"]["max_N"], meta={"F_N": F, "scheme": (m.get("constants") or {}).get("scheme")},
+                              safe_deg=sf["stop_deg"] if sf.get("available") else None)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -249,7 +266,7 @@ def tables_from_pack(pack: dict[str, Any], I: float | None = None, F: float | No
 
 def simulate_trigger(pack_or_tables, events: list[tuple[float, float | None]], dt: float = DT,
                      scheme: str | None = None, t_end: float | None = None, x0_deg: float = 0.0,
-                     record_every: int = 1) -> dict[str, Any]:
+                     record_every: int = 1, safe: bool = False) -> dict[str, Any]:
     """Run the model from rest (or x0_deg, at rest speed) through a finger schedule.
 
     events: [(t_s, target_deg or None), ...] sorted by time. Between two events with targets the finger's target
@@ -261,6 +278,8 @@ def simulate_trigger(pack_or_tables, events: list[tuple[float, float | None]], d
     ev = sorted(events, key=lambda e: e[0])
     t_end = (ev[-1][0] if ev else 0.0) if t_end is None else t_end
     s = State(x=x0_deg * D2R)
+    if safe and not set_safety(T, s, True):
+        raise ValueError("the safety cannot go in here")
     n = int(round(t_end / dt))
     r_m = T.tau_max / 45.0 if T.tau_max else 1.0
     out_t, out_x, out_v, out_f = [0.0], [s.x / D2R], [0.0], [0.0]
@@ -290,10 +309,12 @@ def simulate_trigger(pack_or_tables, events: list[tuple[float, float | None]], d
 
 
 def frame_loop(T: TriggerTables, cursor: Callable[[float], float | None], fps: float, t_end: float,
-               time_scale: float = 1.0, h: float = DT, scheme: str = "baseline") -> dict[str, Any]:
+               time_scale: float = 1.0, h: float = DT, scheme: str = "baseline", safe: bool = False) -> dict[str, Any]:
     """The browser's loop: per frame, accumulate frame time x time scale, run whole substeps, ramp the finger's target
     linearly from the last frame's cursor to this frame's across them. cursor(t) -> target deg or None (released)."""
     s = State()
+    if safe and not set_safety(T, s, True):
+        raise ValueError("the safety cannot go in here")
     acc = 0.0
     prev = cursor(0.0)
     frame = 1.0 / fps

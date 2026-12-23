@@ -36,7 +36,7 @@ import numpy as np
 
 from px2_twin.twin import toy_pack as TP
 
-TRIGGER_PART_VERSION = "1.2.2"   # 1.2.2 CAD-RESYNC-NEXT: lattice breaks solved on the lattice, two inner steps in the baseline scheme, inertia of the 12-22 CAD; 1.2.1 TRIG-INSERT: rerun at the build's unrounded latched force, roll floor scanned up from the break; 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
+TRIGGER_PART_VERSION = "1.3.0"   # 1.3.0 TOY-SAFE: the `safety` block; 1.2.2 CAD-RESYNC-NEXT: lattice breaks solved on the lattice, two inner steps in the baseline scheme, inertia of the 12-22 CAD; 1.2.1 TRIG-INSERT: rerun at the build's unrounded latched force, roll floor scanned up from the break; 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
 H_DEG = 2.0 ** -6            # pose and force table spacing: the sim's hold-scan lattice (nested in the break lattice)
 PHI_MAX_DEG = 5.0            # tables run to here (or to the last pose the sim can solve): every break below lies inside
 CHECK_FORCES_N = (331.0, 517.0, 600.0)
@@ -935,6 +935,8 @@ def _manifest(raw: dict[str, Any], m0: dict[str, Any], tables: dict[str, Any]) -
         if g is not None and x <= build_brk:
             refl = max(refl, I_s * (g["ds"] / g["dt"]) ** 2 + I_n * (g["dn"] / g["dt"]) ** 2)
     cross = trig_hold_crosscheck(raw, I, scheme)
+    from px2_twin.toy.toy_safety import check_below_break, safety_block
+
     out = {
         "created": TP.datetime.now(TP.timezone.utc).isoformat(timespec="seconds"),
         "string_force_N": f_lat, "finger_radius_mm": r,
@@ -981,6 +983,7 @@ def _manifest(raw: dict[str, Any], m0: dict[str, Any], tables: dict[str, Any]) -
         "roll_limit": roll,
         "stops": {"rest_deg": 0.0, "overtravel_deg": OVERTRAVEL_STOP_DEG,
                   "overtravel_note": "hardware stop (TRIG-STOPS), not in the sim; assumed"},
+        "safety": check_below_break(safety_block(MESH_SET), build_brk),   # TOY-SAFE
         "finger": {"max_N": FINGER_MAX_N, "pushes_only": True, "provenance": "assumed (R8 cap 45 N)"},
         "assumed": ["friction mu_ns, mu_st (design.latch)", "springs as the sim's constant torques",
                     "trigger inertia from CAD volume x assumed densities", "finger 0..45 N, pushes only",
