@@ -1,0 +1,39 @@
+{
+ "holder:old": {
+  "key": "4477c038713f2904",
+  "step_sha256": "61edbd500a142a4fe48e529a892a1bca1fccb43f06a9036238bb670688531a44",
+  "n_nodes": 142368,
+  "limit_MPa": 276.0,
+  "solver_peak": 240.3735815876468,
+  "converged": true,
+  "change_pct": -0.12134304527727405,
+  "equilibrium_ok": true,
+  "warnings": [],
+  "spots_MPa": {
+   "inner corner (x > 27, slot side)": [
+    436.9,
+    [
+     28.87,
+     -0.16,
+     6.6
+    ]
+   ],
+   "outer round": [
+    167.1,
+    [
+     29.73,
+     0.56,
+     -5.88
+    ]
+   ],
+   "rest": [
+    253.5,
+    [
+     26.91,
+     -0.25,
+     -6.65
+    ]
+   ]
+  }
+ }
+}

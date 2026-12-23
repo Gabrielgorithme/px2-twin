@@ -46,7 +46,8 @@ LIP_BALL = {2: (-6.35, 0.0, 2.96, 0.6, 0.05)}
 SECTOR = "Max(0, Max(x, Abs(y) - 1.19*Abs(x)))"  # 0 inside the back sector, distance-like outside
 
 
-def build(h_far, h_lip, h_corner=None, half=False, lip_ball=None):
+def build(h_far, h_lip, h_corner=None, half=False, lip_ball=None, d=0.0):
+    """d: the countersink (and the head in it) d mm higher than the CAD of 11-30 (DRYFIRE-GAINS-DRAFT)."""
     import gmsh
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
@@ -57,7 +58,7 @@ def build(h_far, h_lip, h_corner=None, half=False, lip_ball=None):
     pts = [occ.addPoint(x, 0, z) for x, z in P]
     c = occ.addPoint(GROOVE_C[0], 0, GROOVE_C[1])
     top_g = occ.addPoint(7.22, 0, 3.474)
-    rest = [(7.5, 3.75), (7.5, 4.0), (6.3, 4.0), (3.2, 0.9)]
+    rest = [(7.5, 3.75), (7.5, 4.0), (6.3 - d, 4.0), (3.2, 0.9 + d)]
     pts2 = [occ.addPoint(x, 0, z) for x, z in rest]
     L = [occ.addLine(pts[0], pts[1]), occ.addLine(pts[1], pts[2]), occ.addLine(pts[2], pts[3]),
          occ.addCircleArc(pts[3], c, top_g), occ.addLine(top_g, pts2[0]), occ.addLine(pts2[0], pts2[1]),
@@ -81,7 +82,7 @@ def build(h_far, h_lip, h_corner=None, half=False, lip_ball=None):
         ids.append(e3)
     if h_corner:
         e2 = f.add("MathEval")
-        f.setString(e2, "F", f"Min({h_far}, {h_corner} + 0.3*Max(0, Sqrt((Sqrt(x*x+y*y)-3.2)^2+(z-0.9)^2) - 0.6) + 0.3*{sec})")
+        f.setString(e2, "F", f"Min({h_far}, {h_corner} + 0.3*Max(0, Sqrt((Sqrt(x*x+y*y)-3.2)^2+(z-{0.9 + d})^2) - 0.6) + 0.3*{sec})")
         ids.append(e2)
     e1 = f.add("Min")
     f.setNumbers(e1, "FieldsList", ids)
@@ -96,18 +97,18 @@ def build(h_far, h_lip, h_corner=None, half=False, lip_ball=None):
     return m
 
 
-def run(level, r_head=5.9):
+def run(level, r_head=5.9, d=0.0, pairs=None):
     t0 = time.time()
     h_far, h_lip, h_corner, half = LEVELS[level]
     FT = 500.0 if half else 1000.0  # load on the model per kN of total (half model: half of it)
-    mesh = build(h_far, h_lip, h_corner, half, LIP_BALL.get(level))
+    mesh = build(h_far, h_lip, h_corner, half, LIP_BALL.get(level), d)
     X = mesh.nodes
     faces = fe.boundary_faces(mesh)
     xc = fe3d.face_centroids(mesh, faces)
     n = face_normals(mesh, faces)
     rc = np.hypot(xc[:, 0], xc[:, 1])
     # countersink cone: r = z + 2.3, normal at 45 deg (pointing to the axis and up)
-    cone = (np.abs(rc - xc[:, 2] - 2.3) < 0.03) & (xc[:, 2] > 0.9) & (rc <= r_head)
+    cone = (np.abs(rc - xc[:, 2] - 2.3 + d) < 0.03) & (xc[:, 2] > 0.9 + d) & (rc <= r_head)
     bottom = (np.abs(xc[:, 2]) < 1e-6) & (n[:, 2] < -0.99)
     dg = np.hypot(rc - GROOVE_C[0], xc[:, 2] - GROOVE_C[1])
     groove = (np.abs(dg - GROOVE_R) < 0.03) & (rc < 7.25)
@@ -152,6 +153,9 @@ def run(level, r_head=5.9):
         "groove floor and lower flank (z <= 2.0, r > 5.5)": (X[:, 2] <= 2.0) & (rr > 5.5),
         "bore and lower ring (r <= 5.5, z <= 2.0)": (X[:, 2] <= 2.0) & (rr <= 5.5),
         "top face edge (z 4.0)": X[:, 2] >= 3.999,
+        # the same lip split in two (DRYFIRE-GAINS-DRAFT): the groove side, and the cone under the rigid head and its rim
+        "lip, groove side": (X[:, 2] > 2.0) & (X[:, 2] < 3.999) & (rr > X[:, 2] + 2.3 - d + 0.35) & (rr > 4.3),
+        "cone under the head (contact)": (X[:, 2] > 2.0) & (X[:, 2] < 3.999) & (rr <= X[:, 2] + 2.3 - d + 0.35),
     }
     S, P_cone = {}, {}
     for name in ("eye", "eye_cos", "preload"):
@@ -183,15 +187,16 @@ def run(level, r_head=5.9):
     # combined: eye x Ts + preload x P, at this task's loads (E40, setting (c); loads.py)
     Acone = 0.5 * np.linalg.norm(np.cross(X[faces[cone][:, 1]] - X[faces[cone][:, 0]], X[faces[cone][:, 2]] - X[faces[cone][:, 0]]), axis=1)
     combos = {}
-    for P in (0.0, 1.0, 2.0, 3.0, 5.0, 8.0):
-        for Ts, tag in ((1.830, "154 gr E40"), (1.701, "dry fire EA 271")):
-            for ek in ("eye", "eye_cos"):
-                s_ = Ts * S[ek] + P * S["preload"]
-                vm = fe.von_mises(s_)
-                pc = Ts * P_cone[ek] + P * P_cone["preload"]
-                key = f"{tag} | {ek} | preload {P:.0f} kN"
-                combos[key] = dict(regions={k: peaks(X, vm, m, n=1)[0] for k, m in regions.items()},
-                                   cone_area_open_fraction=round(float(Acone[pc < 0].sum() / Acone.sum()), 3))
+    pairs = pairs or [(P, Ts, tag) for P in (0.0, 1.0, 2.0, 3.0, 5.0, 8.0)
+                      for Ts, tag in ((1.830, "154 gr E40"), (1.701, "dry fire EA 271"))]
+    for P, Ts, tag in pairs:
+        for ek in ("eye", "eye_cos"):
+            s_ = Ts * S[ek] + P * S["preload"]
+            vm = fe.von_mises(s_)
+            pc = Ts * P_cone[ek] + P * P_cone["preload"]
+            key = f"{tag} | {ek} | preload {P:g} kN"
+            combos[key] = dict(regions={k: peaks(X, vm, m, n=1)[0] for k, m in regions.items()},
+                               cone_area_open_fraction=round(float(Acone[pc < 0].sum() / Acone.sum()), 3))
     res["combos"] = combos
     res["secs"] = round(time.time() - t0, 1)
     res["mem_GB"] = mem
