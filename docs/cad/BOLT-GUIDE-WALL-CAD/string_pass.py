@@ -149,7 +149,7 @@ def main() -> None:
     print("crest", old.max(), new.max(), "string r", R, "z", m["z_nock"][-1], STRING_Z_CAD_SKETCH, basis)
     z = float(m["z_nock"][-1])
     # what a string meets at any arrival height: steepest climb of its centre, per direction, and where the shapes differ
-    d = np.abs(new - old) > 0.01
+    d = (np.abs(new - old) > 0.01) & (old > G.floor(X) + 0.2)  # not the end face: two meshes of one steep round
     diff = {"x": [float(X[d][0]), float(X[d][-1])], "lowest_changed_metal_above_trough_mm": float((old - G.floor(X))[d].min()),
             "steepest_changed_top_deg": float(np.degrees(np.arctan(np.abs(np.gradient(new, DX)[d][2:-2]))).max())}
     out = {"label": "simulated: twin dry fire, one-way string-on-guide contact model; assumed string mass", "new_shape": basis,
