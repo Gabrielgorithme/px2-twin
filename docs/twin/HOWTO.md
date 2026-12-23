@@ -213,7 +213,8 @@ page shows nothing; no simulation reads the file. Reload the page after a change
 - `hand_force`: the highest force on the lever, at the ArmSpacer grip. `bolt_speed`: one bolt weight, m/s.
 - `note` is free text; `build` is needed only for another build than `p2_sized`. A scale reading in kg: multiply by 9.81.
 - Click the draw force, hand force or bolt speed on the page: the note lists the readings with their difference from the
-  page's value. A line that breaks the format is left out and named there.
+  page's value. A draw force read past about 103 mm (where the page's draw phase ends) is drawn on the curve, but its
+  difference is not given yet. A line that breaks the format is left out and named there.
 
 The same click shows each main output's likely range. After a change to the build, the note says the ranges are out of
 date: `python -m docs.twin.RANGES.study` works them out again (move the old `docs/twin/RANGES/runs.json` to `_archive/`
