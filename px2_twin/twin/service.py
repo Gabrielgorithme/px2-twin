@@ -27,6 +27,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from px2_twin.core.bolt_estimate import best_estimate
 from px2_twin.twin.measured import measured_inputs
 from px2_twin.twin.slot_geometry import carriage_slots
 from px2_twin.twin.build import (CACHE_DIR, _v, build_design, cache_key, cam_mass_overrides, cam_polylines, list_builds, nock_kink,
@@ -556,6 +557,9 @@ class TwinService:
                        "shot_dynamics.sim.rerun_shot: simulate() on the build's cached family and fields at this EA"),
             "provenance": sd["provenance"],
         }
+        best = best_estimate(bolt_gr, sd["E_shot_J"], ea_kN, cm.shot.row["efficiency"])  # TWIN-HONEST: beside the upper estimate
+        if best:
+            body["shot"]["best_estimate"] = best
         if ringdown:
             body["shot"]["ringdown"] = cm.shot.ring
         bs = b.res.summary.get("build", {})

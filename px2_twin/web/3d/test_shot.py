@@ -82,6 +82,12 @@ def test_answer_has_every_field_the_hud_reads(answers):
             elif frm == "point":
                 v = pr["values"][name]
                 assert isinstance(v["value"], (int, float)) and v["provenance"] == "simulated" and v["unit"], name
+            elif frm == "best":  # TWIN-HONEST: the best estimate and its range, for a bolt only
+                b = p["shot"].get("best_estimate")
+                assert (b is None) == (mode == "dry")
+                if b:
+                    assert b[f"{name}_low"] < b[name] < b[f"{name}_high"] and b["provenance"] == "assumed", name
+                    assert b[name] < p["shot"]["row"][name], name
             else:
                 assert isinstance(p["shot"]["row"][name], (int, float)), name
         # shot.js: mode, bolt, EA, the shot's provenance word, events, the timed shot samples, bolt pose

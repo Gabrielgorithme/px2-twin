@@ -10,9 +10,13 @@
 // arrives with "light_accuracy" too (px2_twin/twin/fe_light.py: how low it reads, then the field's own note); the same
 // mark shows it while that level is the one drawn. Full detail is unchanged.
 
+// TWIN-HONEST: a field of a shot-loaded 7075 part arrives with "judged" (fe_fields.py judged_notes): its colours compare
+// with yield, the part is judged on fatigue at the design loads, or its worst spot is left out (the cable knob's lip). The
+// same mark says so where nothing else does.
+
 // the mark of a painted entry: Play's live one, else the light level's while it is drawn, else the field's own
 const entryAccuracy = (st) =>
-  st.liveAccuracy || (st.detailLevel === "lite" && st.summary?.light_accuracy) || st.summary?.accuracy || null;
+  st.liveAccuracy || (st.detailLevel === "lite" && st.summary?.light_accuracy) || st.summary?.accuracy || st.summary?.judged || null;
 
 // the accuracy of the FE field shown on a part (fe.state[node] painted from a field), or null
 export function partAccuracy(fe, node) {
@@ -60,7 +64,7 @@ export function decorateLegend(el, fe, entry) {
     const f = fe?.byId?.[li.dataset.feId];
     const st = fe?.state?.[f?.part];
     const light = st?.kind === "fe" && st.id === f?.id && st.detailLevel === "lite" ? f.light_accuracy : null;
-    syncMark(li.querySelector(":scope > b"), light || f?.accuracy || null);
+    syncMark(li.querySelector(":scope > b"), light || f?.accuracy || f?.judged || null);
   }
 }
 

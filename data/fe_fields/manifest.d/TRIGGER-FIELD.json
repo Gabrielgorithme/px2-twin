@@ -1,0 +1,241 @@
+{
+ "supersedes": [
+  {
+   "part": "TriggerLeft#1",
+   "load_case": "L2_latched_600N_mu030_7075",
+   "why": "solved on an older shape of the part; replaced by the entry below (TRIGGER-FIELD, 12-23)"
+  },
+  {
+   "part": "TriggerRight#1",
+   "load_case": "L2_latched_600N_mu030_7075",
+   "why": "solved on an older shape of the part; replaced by the entry below (TRIGGER-FIELD, 12-23)"
+  },
+  {
+   "part": "TriggerReleaseBlock#1",
+   "load_case": "L2_latched_600N_mu030_O1_D2",
+   "why": "solved on an older shape of the part; replaced by the entry below (TRIGGER-FIELD, 12-23)"
+  },
+  {
+   "part": "PlateSliderV3_M#1",
+   "load_case": "latched_rear_stop_E40_cock",
+   "why": "solved on an older shape of the part; replaced by the entry below (TRIGGER-FIELD, 12-23)"
+  }
+ ],
+ "entries": [
+  {
+   "part": "TriggerLeft#1",
+   "mirror_parts": [],
+   "fe_key": "754bc439d6efb00c",
+   "body": 0,
+   "load_case": "latched_600N_mu030_saved_1222",
+   "case_group": "latched",
+   "load": "latched at the 600 N string, mu 0.30: roller push N_st 420.4 N on the block's R4 face, balanced by the finger pull in the groove; pivot pin held at |y| >= 5.5 mm, block bonded to its pocket at three patches",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (px2_twin/core/allowables.py)",
+   "source": "TRIGGER-FIELD: FE-TRIG's service model on the parts saved in the CAD 12-21/12-22 (docs/fe/trig_field/solve.py); peak 226.7 MPa, +2.7 % between two densities",
+   "scaling": {
+    "mode": "linear",
+    "channel": "N_st_N",
+    "ref_load_N": 420.4,
+    "ref_source": "600 N string, mu 0.30, R4 block (TRIG-SELFHOLD)",
+    "valid_u_max": 1.0,
+    "note": "Linear elastic: scales with the roller's push N_st."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin's own vertices, as the field it replaces (FE-EXPORT Decision 12)",
+   "peak_to_nearest_vertex": true,
+   "rotate_B": {
+    "R": [
+     [
+      0.999902513,
+      0.0,
+      -0.013962948
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.013962948,
+      0.0,
+      0.999902513
+     ]
+    ],
+    "about": [
+     -215.8867,
+     0.0,
+     6.0
+    ],
+    "deg": 0.8,
+    "fit": "FE-TRIG's solve frame to the part's place in the CAD record data/cad_sync/reference.json (rigid)"
+   },
+   "translate_B": [
+    -3e-05,
+    0.0,
+    0.0
+   ],
+   "not_converged": [
+    {
+     "region": "pocket fillet at the end of the bonded seat patch",
+     "at_B": [
+      -198.92,
+      3.28,
+      -1.8
+     ],
+     "radius_mm": 0.6,
+     "reason": "The block is bonded to its pocket at patches that end here: a corner of the model, not of the part."
+    }
+   ]
+  },
+  {
+   "part": "TriggerRight#1",
+   "mirror_parts": [],
+   "fe_key": "754bc439d6efb00c",
+   "body": 1,
+   "load_case": "latched_600N_mu030_saved_1222",
+   "case_group": "latched",
+   "load": "latched at the 600 N string, mu 0.30: roller push N_st 420.4 N on the block's R4 face, balanced by the finger pull in the groove; pivot pin held at |y| >= 5.5 mm, block bonded to its pocket at three patches",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (px2_twin/core/allowables.py)",
+   "source": "TRIGGER-FIELD: FE-TRIG's service model on the parts saved in the CAD 12-21/12-22 (docs/fe/trig_field/solve.py); peak 227.0 MPa, +0.3 % between two densities",
+   "scaling": {
+    "mode": "linear",
+    "channel": "N_st_N",
+    "ref_load_N": 420.4,
+    "ref_source": "600 N string, mu 0.30, R4 block (TRIG-SELFHOLD)",
+    "valid_u_max": 1.0,
+    "note": "Linear elastic: scales with the roller's push N_st."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin's own vertices, as the field it replaces (FE-EXPORT Decision 12)",
+   "peak_to_nearest_vertex": true,
+   "rotate_B": {
+    "R": [
+     [
+      0.999902513,
+      0.0,
+      -0.013962948
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.013962948,
+      0.0,
+      0.999902513
+     ]
+    ],
+    "about": [
+     -215.8867,
+     0.0,
+     6.0
+    ],
+    "deg": 0.8,
+    "fit": "FE-TRIG's solve frame to the part's place in the CAD record data/cad_sync/reference.json (rigid)"
+   },
+   "translate_B": [
+    -3e-05,
+    0.0,
+    0.0
+   ],
+   "not_converged": [
+    {
+     "region": "pocket fillet at the end of the bonded seat patch",
+     "at_B": [
+      -198.92,
+      -3.28,
+      -1.8
+     ],
+     "radius_mm": 0.6,
+     "reason": "The block is bonded to its pocket at patches that end here: a corner of the model, not of the part."
+    }
+   ]
+  },
+  {
+   "part": "TriggerReleaseBlock#1",
+   "mirror_parts": [],
+   "fe_key": "754bc439d6efb00c",
+   "body": 2,
+   "load_case": "latched_600N_mu030_saved_1222",
+   "case_group": "latched",
+   "load": "latched at the 600 N string, mu 0.30: roller push N_st 420.4 N on the block's R4 face, balanced by the finger pull in the groove; pivot pin held at |y| >= 5.5 mm, block bonded to its pocket at three patches",
+   "allowable_MPa": 460.0,
+   "allowable_name": "7075-T6 Sy 460 MPa (px2_twin/core/allowables.py)",
+   "source": "TRIGGER-FIELD: FE-TRIG's service model on the parts saved in the CAD 12-21/12-22 (docs/fe/trig_field/solve.py); peak 183.6 MPa, +4.4 % between two densities",
+   "scaling": {
+    "mode": "linear",
+    "channel": "N_st_N",
+    "ref_load_N": 420.4,
+    "ref_source": "600 N string, mu 0.30, R4 block (TRIG-SELFHOLD)",
+    "valid_u_max": 1.0,
+    "note": "Linear elastic: scales with the roller's push N_st."
+   },
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin's own vertices, as the field it replaces (FE-EXPORT Decision 12)",
+   "peak_to_nearest_vertex": true,
+   "rotate_B": {
+    "R": [
+     [
+      0.999902513,
+      0.0,
+      -0.013962948
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.013962948,
+      0.0,
+      0.999902513
+     ]
+    ],
+    "about": [
+     -215.8867,
+     0.0,
+     6.0
+    ],
+    "deg": 0.8,
+    "fit": "FE-TRIG's solve frame to the part's place in the CAD record data/cad_sync/reference.json (rigid)"
+   },
+   "translate_B": [
+    -3e-05,
+    0.0,
+    0.0
+   ],
+   "not_converged": [],
+   "accuracy": {
+    "level": "approximate",
+    "note": "coarse twin model (238 vertices): 6 of 20 check points coincide (exact). The colours under-show the small hot spot in the dowel hole: 184 MPa there, 114 MPa at the highest vertex. The roller's contact pressure is not in the colours: u 0.84 at the 600 N string (docs/fe/trig_field/contact.json)"
+   }
+  },
+  {
+   "part": "PlateSliderV3_M#1",
+   "body": 0,
+   "case_group": "latched",
+   "scaling": {
+    "mode": "linear",
+    "channel": "hook_N",
+    "ref_load_N": 442.7819025032715,
+    "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "tooth load is the string on the hooks per side"
+   },
+   "display_mesh": false,
+   "peak_to_nearest_vertex": "fe_node",
+   "load": "tooth seat Fx 221.4 N forward, Fy 197.5 N inward per side; E40 rear stop",
+   "fe_key": "4187590c626daff2",
+   "load_case": "latched_rear_stop_E40_rounds_1222",
+   "allowable_MPa": 338.0,
+   "allowable_name": "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)",
+   "source": "PLATE-ROUNDS-CAD: the plate as saved 12-22 (lane round R1.2, recess round 0.35), docs/cad/PLATE-ROUNDS-CAD/fe_rounds.json 'saved', two densities; at the design limb (E 37) 285.8 MPa, u 0.846",
+   "display_mesh_note": "drawn on the twin's own vertices, as the field it replaces",
+   "not_converged": []
+  }
+ ]
+}

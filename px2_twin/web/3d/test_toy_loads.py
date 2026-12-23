@@ -151,7 +151,7 @@ TIMELINE_JS = r"""(async (req, spot) => {
 
 def _timeline_check(c, req: dict) -> dict:
     from px2_twin.effort import all_rows, row_value
-    from px2_twin.twin.effort_timeline import placement
+    from px2_twin.twin.effort_timeline import answers, placement
 
     spot = [0, 60, 100, 135, 160, 195, 210, 225]
     got = c.js(TIMELINE_JS.replace("%REQ%", json.dumps(req)).replace("%SPOT%", json.dumps(spot)))
@@ -159,7 +159,7 @@ def _timeline_check(c, req: dict) -> dict:
     # 2. the contact state picks the server's rows at every sample
     gate_bad = []
     for st, on in zip(got["states"], got["on"]):
-        ref = sorted(rid for rid, r in rows.items() if st["phase"] in placement(r)[0])
+        ref = sorted(rid for rid, r in rows.items() if st["phase"] in placement(r)[0] and answers(r, bool(req.get("dry_fire"))))
         if on != ref:
             gate_bad.append((st["i"], st["phase"], sorted(set(on) ^ set(ref))))
     # Python's own row_value on the page's loads at a few samples

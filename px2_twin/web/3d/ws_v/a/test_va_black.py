@@ -117,6 +117,10 @@ def test_accuracy_tag(tmp_path, twin_server):
     assert "base" in r, f"acc_check.js stopped early: {r.get('error')} (part {r.get('part')}, {r.get('entry_kind')})"
     assert r["base"]["marks"] == 0 and r["restored"]["marks"] == 0, r  # the check's own marks (main's real tags apart)
     assert r["base"]["real_ok"] and r["tagged"]["real_ok"] and r["restored"]["real_ok"], r  # real marks carry real notes
+    # TWIN-HONEST: a cam's own "judged on yield" mark, in the tree, the part panel and the legend's title
+    if "Cam" in r["part"]:
+        j = r["judged"]
+        assert j["note"].startswith("judged on yield: ") and j["tree"] and j["panel"] and j["legend"], j
     lt = r["light"]  # DMESH-LITE-PEAK: marked on the light level, only the field's own tag in full detail
     assert "NutV2#1" in lt, lt
     assert all(x["level"] == "lite" and x["mark"] == x["light"] and x["full"] == x["own"] for x in lt.values()), lt

@@ -111,7 +111,32 @@ def source_pairs(row: dict) -> list[tuple[float, float, float]]:
         half = c["fixed_end_N"][1]      # half model: the push up the pocket back, which only the dowel takes
         share, rel = 2 * half / c["N_st_N"], 0.005 / half
         return [(float(n) / share, v[d["field"]], 0.05 / v[d["field"]] + rel) for n, v in _dowel_check()["loads"].items()]
+    if kind == "json_point":            # TWIN-HONEST: one solve, its stress and its load each at a key path of a file
+        s, load = (_at(*d[k]) for k in ("stress", "load"))
+        return [(load, s, 0.05 / s)]
+    if kind == "rejudge_row":           # TWIN-HONEST: a row of the dry-fire design table (stress at its own solved load)
+        (r,) = [x for x in _rejudge().ROWS if (x[0], x[1]) == (d["part"], d["spot"])]
+        return [(r[5], r[3], 0.05 / r[3])]
+    if kind == "rejudge_line":          # TWIN-HONEST: the design table's own function at the worst clamp of its band
+        R = _rejudge()
+        return [(t, max(getattr(R, d["fn"])(t, c) for c in R.CLAMP), 1e-6) for t in d["at"]]
+    if kind == "free_tip_part":         # TWIN-HONEST: a row of the free-tip parts table (its u at the load, times its limit)
+        from docs.ballistics.free_tip import parts  # noqa: PLC0415
+        (u,) = [x[3] for x in parts.rows(1.0) if (x[0], x[1]) == (d["part"], d["spot"])]
+        return [(d["at"], u(d["at"]) * parts.FAT_THREAD, 1e-6)]
     raise KeyError(kind)
+
+
+def _rejudge():
+    from docs.dryfire.rejudge import rejudge  # noqa: PLC0415  (stdlib only until its picture is drawn)
+    return rejudge
+
+
+def _at(rel: str, path: list):
+    v = _json(rel)
+    for k in path:
+        v = v[k]
+    return float(v)
 
 
 def derive_k(row: dict) -> tuple[float, float]:
@@ -121,6 +146,10 @@ def derive_k(row: dict) -> tuple[float, float]:
         return 1.0, 0.0
     if kind in ("cases_tn_latch", "cases_crown", "cases_json"):
         raise ValueError("cases rows have no k")
+    if "offset" in row:                 # TWIN-HONEST: the line through the source's first and last pair
+        (a, fa, _), *_mid, (b, fb, _) = source_pairs(row)
+        assert row["n"] == 1.0 and row["offset"] == pytest.approx(fa - (fb - fa) / (b - a) * a, abs=1e-3)
+        return (fb - fa) / (b - a), 1e-6
     n = float(row["n"])
     L, s, rel = min(source_pairs(row), key=lambda p: p[2])
     return s / L ** n, rel
@@ -463,12 +492,15 @@ def test_missing_load_gives_no_value_never_zero():
 
 def test_utilisation_governing_and_reference_rows():
     hc = _json("docs/as_size/hand_checks.json")["loads"]["dry fire EA 300"]
-    out = utilisation({"Tp_N": hc["Tp"], "Ts_N": hc["Ts"], "axle_N": hc["axle"], "clamp_N": hc["clamp"]})
+    # a dry fire: without the bolt shots' fatigue rows (TWIN-HONEST), as the twin's own answer
+    out = utilisation({"Tp_N": hc["Tp"], "Ts_N": hc["Ts"], "axle_N": hc["axle"], "clamp_N": hc["clamp"]},
+                      rows=[r for r in ROWS if not r.get("bolt_only")])
     cams = out["cams"]
     assert cams["governing_row"] == "cam_post_root" and cams["u"] == pytest.approx(429.9 / 460, abs=2e-3)  # TWIN-REVIEW-FIX: edited cam (was 517.7)
     # superseded AS-SIZE R0.25 rows are reported but never govern
     assert {r["id"] for r in cams["reference_rows"]} >= {"cam_post_root_r025", "cam_h1_boss_root_r025"}
-    assert out["tensioner"]["u"] is None and len(out["tensioner"]["reference_rows"]) == 3
+    # TWIN-HONEST: the Tensioner has its slot edge rows; AS-SIZE's three hand rows still never govern
+    assert out["tensioner"]["governing_row"] == "tensioner_slot_edge" and len(out["tensioner"]["reference_rows"]) == 3
     # only some loads given: the other parts get no value
     out = utilisation({"N_ns_N": 895.8})
     assert out["nut"]["governing_row"] == "nut_riser_fatigue" and out["cams"]["u"] is None
@@ -477,8 +509,11 @@ def test_utilisation_governing_and_reference_rows():
 def test_parts_without_model():
     grey = parts_without_model()
     names = " | ".join(g["part"].lower() for g in grey)
-    for must in ("midarm", "lever", "slotted body plates", "riser", "limb pocket", "boltguide", "bolt", "tensioner"):
+    for must in ("midarm", "lever", "slotted body plates", "riser", "limb pocket", "boltguide", "bolt"):
         assert must in names, must
+    assert "tensioner" not in names  # TWIN-HONEST: it has rows, as the riser halves do
+    grey_products = [p for g in grey for p in g["cad_products"]]
+    assert not any(re.search(p, n) for p in grey_products for n in ("Tensioner", "RiserLeft", "RiserRight"))
     assert all(g["reason"] for g in grey)
     # with the CAD's product list, every product is either coloured by an active row or listed grey
     pm = _json("px2_twin/web/3d/twin/partmap_px2_2026-11-15.json")
@@ -502,6 +537,8 @@ def test_table_has_no_threshold_of_its_own():
     allowed = {460.0, 265.42, 338.0, 768.0, 276.0, 159.252, 200.0, 620.4, 1300.0, 542.38, 940.0, 840.0, 6000.0, 7200.0, 0.77,
                60.0, 500.0, 1000.0, 763.5, 3000.0, 250.0, 600.0, 1500.0,
                0.4, 0.6,   # TWIN-SEAR-1219: SEAR-CAD's 98A strain caps
+               1100.0,  # TWIN-HONEST: 12.9 screw yield, the dry-fire design table's own limit (docs/dryfire/rejudge/rejudge.py GRADES)
+               256.0,   # TWIN-HONEST: rolled 12.9 thread, amplitude at 25 000 cycles (docs/ballistics/free_tip/parts.py FAT_THREAD)
                951.6,   # HSS-FATIGUE: sourced HSS backer fatigue allowable, R 0 25k (docs/hss_fatigue/allowable.json)
                None}
     for r in ROWS:
@@ -509,3 +546,90 @@ def test_table_has_no_threshold_of_its_own():
         assert a in allowed, (r["id"], a)
     assert set(load_table()["loads"]) >= {"Tp_N", "Ts_N", "axle_N", "clamp_N", "limb_strain_pct", "hook_N",
                                           "nut_string_N", "N_ns_N", "N_st_N", "midarm_N", "hand_N"}
+
+
+# ---------------------------------------------------------------------------------------------------------
+# TWIN-HONEST: the page's rows against the design tables
+# ---------------------------------------------------------------------------------------------------------
+# effort part -> the (part, spot) rows of docs/dryfire/rejudge/results.json that it stands for
+DESIGN_SPOTS = {
+    "cams": [("Cam", None)],
+    "tensioner": [("Tensioner", None)],
+    "cable_anchor": [("Cable knob", None)],
+    "knob_screw": [("Knob screw", None)],
+    "limb_tips": [("Limb clamp", None)],
+    "riser": [("Riser", None)],
+    "axle_pin": [("Axle pin", None)],
+}
+
+
+@pytest.mark.parametrize("ea", ["222.5", "313"])
+@pytest.mark.parametrize("part", sorted(DESIGN_SPOTS))
+def test_dry_fire_rows_are_not_below_the_design_table(part, ea):
+    """At the design table's own dry-fire loads, each part's u on the page's rows is the table's worst spot: never lower
+    (0.5 % for the table's rounding), and at most 3 % higher (a line taken on the safe side)."""
+    j = _json("docs/dryfire/rejudge/results.json")
+    L = j["loads_N"][ea]
+    loads = {"Tp_N": L["Tp"], "Ts_N": L["Ts"], "axle_N": L["pin"], "clamp_N": L["clamp"]}
+    rows = [r for r in ROWS if not r.get("bolt_only")]
+    table = max(r["u"][ea] for r in j["rows"] for p, _s in DESIGN_SPOTS[part] if r["part"] == p)
+    got = utilisation(loads, rows=rows)[part]["u"]
+    assert got >= table * 0.995, (part, ea, got, table)
+    if part != "axle_pin":  # the page also shows the CAD's softer steel for the pin: higher than the table's dowel
+        assert got <= table * 1.03, (part, ea, got, table)
+
+
+def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
+    """One 338 MPa row per shot-loaded 7075 part, driven by a shot load; at 190 gr, limb E 37 the part's u is its worse of
+    yield and fatigue: cam 1.02 (CAM-STRONGER), knob lip 0.79, Tensioner 0.53, limb clamp 0.51, riser 0.41 (simulated)."""
+    from px2_twin.twin.effort_timeline import design_case
+    fat = {r["part"]: r for r in ROWS if r.get("bolt_only") and r["material"].startswith("7075")}
+    assert set(fat) == {"cams", "tensioner", "limb_tips", "riser", "cable_anchor"}
+    shot_7075 = {r["part"] for r in ROWS if r["active"] and r["material"].startswith("7075")
+                 and r["load"] in ("Tp_N", "Ts_N", "axle_N", "clamp_N")}
+    assert shot_7075 == set(fat)
+    assert all(r["allowable"] == 338.0 for r in fat.values())
+    dc = design_case()
+    s = dc["shot"]["parts"]
+    assert {p: round(s[p]["u"], 2) for p in fat} == {"cams": 1.02, "cable_anchor": 0.79, "tensioner": 0.53, "limb_tips": 0.51,
+                                                      "riser": 0.41}
+    assert s["cams"]["u"] == pytest.approx(_json("docs/cam_stronger/fe_balanced.json")["today_shot_mid"]["spots"]["part_max"]["u"], abs=0.001)
+    for p in fat:
+        assert s[p]["row"] == fat[p]["id"], p  # fatigue is the worse one for each of them
+    d = dc["dry_fire"]["parts"]
+    assert round(d["cams"]["u"], 2) == 1.89 and round(d["cable_anchor"]["u"], 2) == 1.01 and round(d["knob_screw"]["u"], 2) == 1.4
+    assert not any(BY_ID[v["row"]].get("bolt_only") for v in d.values() if v["row"] in BY_ID)
+
+
+def test_knob_screw_fatigue_is_the_parts_table():
+    """The knob screw's fatigue row: the parts table's u (0.91 at today's 1416 N, 0.83 at 1290 N; hand, assumed), under the
+    page's worse-of-both rule for a bolt, silent in a dry fire, no 7075 limit borrowed."""
+    from px2_twin.twin.effort_timeline import answers, design_case
+    r = BY_ID["knob_screw_fatigue"]
+    assert r["tag"].startswith("assumed (hand, upper bound") and answers(r, dry=False) and not answers(r, dry=True)
+    assert [round(row_value(r, {"Ts_N": t})["u"], 2) for t in (1415.7, 1290.0)] == [0.91, 0.83]
+    assert {x["id"] for x in ROWS if x.get("bolt_only") and not x["material"].startswith("7075")} == {r["id"]}
+    dc = design_case()
+    assert dc["shot"]["parts"]["knob_screw"]["row"] == r["id"] and dc["dry_fire"]["parts"]["knob_screw"]["row"] == "knob_screw_bending"
+
+
+def test_design_case_loads_are_the_design_tables():
+    dc = load_table()["design_case"]
+    (s,) = [r for r in _json("docs/dryfire/rejudge/shot_load.json")["rows"]
+            if (r["limb_E_GPa"], r["EA_kN"], r["dt_us"]) == (37.0, 222.5, 0.5)]
+    for case, src in (("shot", s), ("dry_fire", _json("docs/dryfire/rejudge/results.json")["loads_N"]["313"])):
+        for load, k in (("Tp_N", "Tp"), ("Ts_N", "Ts"), ("axle_N", "pin"), ("clamp_N", "clamp")):
+            assert dc[case]["loads"][load] == pytest.approx(src[k], abs=0.051), (case, load)
+
+
+def test_lip_rows_cover_the_load_range_on_the_safe_side():
+    """The two lip lines are the source's own function on their segments, and the page's worse one is never more than
+    0.1 % under it between a normal shot and the stiffest real cord."""
+    R = _rejudge()
+    a, b = BY_ID["cableknob_lip_fatigue"], BY_ID["cableknob_lip"]
+    for t in range(1340, 3550, 10):
+        true = max(R.lip(t, c) for c in R.CLAMP)
+        best = max(row_value(r, {"Ts_N": t})["stress"] for r in (a, b))
+        assert best >= true * 0.999, (t, best, true)
+        if t >= 2140:
+            assert row_value(b, {"Ts_N": t})["stress"] == pytest.approx(true, rel=1e-3)

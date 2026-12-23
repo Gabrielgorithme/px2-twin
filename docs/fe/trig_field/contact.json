@@ -1,0 +1,65 @@
+{
+ "labels": "simulated, contact, plane strain, elastic; limit 2.31 x 460 MPa (assumed, hand rule)",
+ "limit_MPa": 1062.6,
+ "hertz_hand_MPa": 890.0,
+ "change_pct_coarse_to_fine": -0.53,
+ "rows": [
+  {
+   "key": "3d8462dae3fa1dc2",
+   "nodes": 16586,
+   "h_mm": 0.012,
+   "travel_mm": 0.0055,
+   "N_per_mm": 81.72,
+   "cpress_MPa": 916.5,
+   "at": [
+    17.958,
+    1.302,
+    0.078
+   ],
+   "half_width_mm": 0.068,
+   "p0_at_420.4N_MPa": 894.5,
+   "u_shakedown": 0.842,
+   "block_vm_MPa": 492.3,
+   "scale": 0.9761,
+   "penetration_mm": 6.109700188972056e-05
+  },
+  {
+   "key": "dff1805b611e94f2",
+   "nodes": 16595,
+   "h_mm": 0.012,
+   "travel_mm": 0.00525,
+   "N_per_mm": 77.33,
+   "cpress_MPa": 890.0,
+   "at": [
+    17.958,
+    1.307,
+    0.05
+   ],
+   "half_width_mm": 0.0645,
+   "p0_at_420.4N_MPa": 893.0,
+   "u_shakedown": 0.84,
+   "block_vm_MPa": 492.1,
+   "scale": 1.0034,
+   "penetration_mm": 5.9334499383112416e-05
+  },
+  {
+   "key": "0a3b932f601afa8f",
+   "nodes": 34359,
+   "h_mm": 0.008,
+   "travel_mm": 0.00528,
+   "N_per_mm": 77.91,
+   "cpress_MPa": 888.7,
+   "at": [
+    17.958,
+    1.305,
+    0.043
+   ],
+   "half_width_mm": 0.0632,
+   "p0_at_420.4N_MPa": 888.3,
+   "u_shakedown": 0.836,
+   "block_vm_MPa": 489.9,
+   "scale": 0.9996,
+   "penetration_mm": 5.9245099691906944e-05
+  }
+ ]
+}
