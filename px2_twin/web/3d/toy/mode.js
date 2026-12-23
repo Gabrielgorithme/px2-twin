@@ -281,6 +281,9 @@ export async function enterPlay(api) {
   if (Math.abs(P.h - LEVER_H_S) > 1e-15) throw new Error(`lever pack substep ${P.h} s, Play runs ${LEVER_H_S} s`);
   const hooksT = cockingTable(pack.tables.hooks);
   const row = newRow(hooksT);
+  // BOW-JUMP: the bow's own pose while teeth and nut share the string (null: this build's two force tables do not meet)
+  const hb = pack.handover_bow?.table ? cockingTable(pack.handover_bow.table) : null;
+  const hbBow = hb && { T: hb, row: newRow(hb), src: `toy pack part=cocking handover_bow (${hb.cols.cam_phi_deg.source})` };
   const qsSrc = hooksT.cols.pull_hand_N.source;
   const gripMm = lever.grip_radius_mm;
   // half draw: the lever angle at half the full draw's rear-pin travel (bisection on the linkage, straight slots)
@@ -956,8 +959,10 @@ export async function enterPlay(api) {
         sampleRow(hooksT, pl.xR, row);
         if (holder === "hooks+nut") share = (view.F_carriage_N ?? 0) / row[hooksT.cols.string_force_N.off];
         if (holder === "hooks+nut") {
-          // shared by the teeth and the nut: the bow at the draw where draw_force's Tp equals the hand-over's Tp
-          live.setBow(sampleRow(hooksT, xAtTp(handover(LP, lt.t).Tp), row2));
+          // shared by the teeth and the nut: forces at the draw where draw_force's Tp equals the hand-over's Tp, the
+          // bow's pose from its own solve there (without one: that draw's)
+          if (hbBow) sampleRow(hb, LP.rs + lt.t, hbBow.row);
+          live.setBow(sampleRow(hooksT, xAtTp(handover(LP, lt.t).Tp), row2), hbBow);
         } else live.setBow(row);
         if (lt.dec) { // PLAY-DECOCK: the nut takes view.F_nut_N of the string, the hooks the rest
           const Fs = row[hooksT.cols.string_force_N.off];
