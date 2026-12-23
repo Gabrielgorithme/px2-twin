@@ -42,5 +42,7 @@ if __name__ == "__main__":
     elif what == "fe":
         run_fe.step_of = run_fe.R.step_of = step_of
         run_fe.HERE, run_fe.OUT, run_fe.CKPT = HERE, HERE / "fe.json", HERE / "fe_ckpt.json"
+        solve, run_fe.MAX_NODES, run_fe.wait_for_memory = run_fe.fe.checkpoint_solve, 250_000, lambda gb: None       # solved on Winder
+        run_fe.fe.checkpoint_solve = lambda *a, **k: solve(*a, **dict(k, where="winder"))
         for t in tags[2:]:
             run_fe.solve(tags[0], tags[1], t)

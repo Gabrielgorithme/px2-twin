@@ -30,6 +30,7 @@ ARM = lambda x: (11.0 - x * math.cos(math.radians(ARM_N))) / math.sin(math.radia
 
 SHAPES = {
     "f2": dict(plate_r=5.0, arm_r=4.0, arm_deg=-10.0, foot_r=1.49, tip_deg=105.0, web=3.0, ring=13.0),
+    "f4": dict(plate_r=5.0, arm_r=4.0, arm_deg=-10.0, foot_r=1.5, web=3.0, ring=13.0, nose_r=5.0, nose_deg=105.0, exit_deg=-60.0),      # cable groove by the real cutter, one line
 }
 
 
@@ -160,19 +161,78 @@ def _arm(occ, s):
     return _poly(occ, [POST, a, b, (*U(s["arm_deg"], 11.0), *c), U(s["arm_deg"], 8.0), (6.0, 6.0)], -4.2, 0.1)
 
 
+HUB_END = math.degrees(math.atan2(-2.4814, 9.17))                       # his cable floor line ends here, by the arm
+
+
+def cable_path(s):
+    """The groove cutter's centre line on the cable side, one tangent line: round the cable post, over to the hub on a nose, along the hub to
+    the end of his floor line, out. Elements ("arc", centre, axis radius, from deg, to deg, which side the hub lies: -1 inside) and ("line", from, to)."""
+    rp, rh, rn = 6.5 + 3.0, 9.5 + 3.0, s["nose_r"] + 3.0
+    D, w = math.hypot(*H1), math.radians(deg(O, H1) - s["nose_deg"])    # nose centre: on its angle, its arc touching the pass round the post
+    h = D * math.cos(w) - math.sqrt((rn + rp) ** 2 - (D * math.sin(w)) ** 2)
+    c = U(s["nose_deg"], h)
+    a = deg(c, H1)                                                      # nose and post passes touch here
+    b = s["nose_deg"] + math.degrees(math.acos(-(rn - rh) / h)) if h > rh - rn else None        # common normal of nose and hub passes
+    return [("arc", H1, rp, a + 180 + 360, a + 180), ("arc", c, rn, a, b), ("line", U(b, rn, c), U(b, rh)), ("arc", O, rh, b, 360 + HUB_END),
+            ("line", U(HUB_END, rh), tuple(np.add(U(HUB_END, rh), U(s["exit_deg"], 14.0))))]
+
+
+def _tool(occ, x0, x1, p, n):
+    """Half section of his cutter (D6, edge R1.49, 3.0 thick, shank 2.7; cable side) in the plane through p and the unit direction n, from the
+    axis out. The real edge is R1.5: R1.49 as in his CAD keeps a 0.01 flat instead of a knife edge, 0.004 mm of difference at most."""
+    q = lambda d, z: occ.addPoint(p[0] + d * n[0], p[1] + d * n[1], z)  # noqa: E731
+    r, z0, z1 = 1.49, -3.6, -0.6
+    A, B, C, E, F, G, H, K = q(0, z1), q(3 - r, z1), q(3, z1 - r), q(3, z0 + r), q(3 - r, z0), q(1.35, z0), q(1.35, -5.0), q(0, -5.0)
+    return occ.addPlaneSurface([occ.addCurveLoop([occ.addLine(A, B), occ.addCircleArc(B, q(3 - r, z1 - r), C), occ.addLine(C, E), occ.addCircleArc(E, q(3 - r, z0 + r), F),
+                                                  occ.addLine(F, G), occ.addLine(G, H), occ.addLine(H, K), occ.addLine(K, A)])])
+
+
+def _cut_cable(occ, s):
+    """The cutter swept along cable_path. Round the post only its outer half is swept, and only past the hub: his groove there already is that pass."""
+    out, P = [], cable_path(s)
+    solid = lambda t: [d for d in t if d[0] == 3]  # noqa: E731
+    _, c, r, _, a1 = P[0]
+    f = _tool(occ, 0, 0, U(a1 - 25, r, c), U(a1 - 25))
+    out += solid(occ.revolve([(2, f)], *c, 0, 0, 0, 1, math.radians(75)))
+    for e in P[1:4]:
+        if e[0] == "arc":
+            _, c, r, a0, a1 = e
+            f = _tool(occ, 0, 0, U(a0, r, c), U(a0 + 180))
+            out += solid(occ.revolve([(2, f)], *c, 0, 0, 0, 1, math.radians(a1 - a0)))
+        else:
+            _, p, q = e
+            n = U(P[1][4] + 180)
+            out += solid(occ.extrude([(2, _tool(occ, 0, 0, p, n))], q[0] - p[0], q[1] - p[1], 0))
+    p, q = P[4][1], P[4][2]
+    out += solid(occ.revolve([(2, _tool(occ, 0, 0, p, U(HUB_END + 180)))], *p, 0, 0, 0, 1, 2 * math.pi))       # the round end the head leaves
+    for w in (90, -90):
+        out += solid(occ.extrude([(2, _tool(occ, 0, 0, p, U(s["exit_deg"] + w)))], q[0] - p[0], q[1] - p[1], 0))
+    return out
+
+
+def _hub_round(occ):
+    """His hub's cable groove filled out to its R11, all the way round: the cutter passes make the new one."""
+    a, b = occ.addCylinder(0, 0, -4.2, 0, 0, 3.6, 11.0), occ.addCylinder(0, 0, -4.2, 0, 0, 3.6, 8.0)
+    return [d for d in occ.cut([(3, a)], [(3, b)])[0] if d[0] == 3]
+
+
 def _hub(occ, s, plate, gmsh):
-    t, R = s["tip_deg"], 5.0                                            # R11 to there, then an R5 nose and a straight run down to the groove's root
+    t, R = s.get("tip_deg", 105.0), 5.0                                            # R11 to there, then an R5 nose and a straight run down to the groove's root
     c = U(t, 11.0 - R)
     ph = math.degrees(math.acos((9.5 - R) / (11.0 - R)))
     m = ARM_N
-    low = _poly(occ, [(9.0, ARM(9.0)), U(m, 11.0), (*U(t, 11.0), *O), (*U(t + ph, R, c), *c), U(t + ph, 9.5), U(t + ph, 7.5), (0.0, 7.5), (9.0, 7.5)], -4.2, -0.6)
+    if "nose_r" in s:                                                   # full R11 to 148 deg; the nose is what the cutter leaves
+        t, ph = 148.0, 0.0
+        low = _poly(occ, [(9.0, ARM(9.0)), U(m, 11.0), (*U(t, 11.0), *O), U(t, 7.5), (0.0, 7.5), (9.0, 7.5)], -4.2, -0.6)
+    else:
+        low = _poly(occ, [(9.0, ARM(9.0)), U(m, 11.0), (*U(t, 11.0), *O), (*U(t + ph, R, c), *c), U(t + ph, 9.5), U(t + ph, 7.5), (0.0, 7.5), (9.0, 7.5)], -4.2, -0.6)
     slab = _poly(occ, [(-13.0, 3.0), (13.0, 3.0), (13.0, 17.0), (-13.0, 17.0)], -0.6, 0.0)
     body, _ = occ.fuse(low, slab)
     occ.synchronize()
     E = []
     for _, k in gmsh.model.getBoundary(gmsh.model.getBoundary([body[0]], oriented=False), combined=False, oriented=False):
         q = occ.getBoundingBox(1, abs(k))
-        end = max(abs(q[0] - U(t + ph, 9.5)[0]), abs(q[1] - U(t + ph, 7.5)[1])) < 1e-2      # the radial closing edge, inside the hub
+        end = max(abs(q[0] - U(t + ph, 11.0 if "nose_r" in s else 9.5)[0]), abs(q[1] - U(t + ph, 7.5)[1])) < 1e-2      # the radial closing edge, inside the hub
         if abs(q[2] + 0.6) < 1e-3 and abs(q[5] + 0.6) < 1e-3 and q[4] > 7.6 and q[0] > -9.4 and q[3] < 9.01 and not end and q[4] - q[1] < 4 and abs(k) not in E:
             if q[4] > 8.0 and not (abs(q[0] - 9) < 1e-3):
                 E.append(abs(k))
@@ -249,7 +309,11 @@ def build(tag):
         floor = _poly(occ, [(0.0, 0.0), (0.0, 13.0), plate[1], plate[2], plate[3], (12.0, ARM(12.0)), (12.0, 0.0)], 0.0, 1.0)
         feet = _foot(occ, POST, R_POST, 0.1, TH_N + 180, TH_H + 180, out=-1) + _straight_foot(occ, b, plate[2], U(TH_N))
         step("neck foot", [d for d in occ.intersect(feet, floor)[0] if d[0] == 3])
+        if "nose_r" in s:
+            step("cable groove filled", _hub_round(occ))
         step("hub", _hub(occ, s, plate, gmsh))
+        if "nose_r" in s:
+            step("cable groove, cutter passes", _cut_cable(occ, s), "cut")
         step("post foot", _blend(occ, cam))
         occ.synchronize()
         step("window cut", _window(occ, s), "cut")

@@ -81,6 +81,46 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-23T22:17:22"
+  },
+  "cdp_f2_shot_mid": {
+   "slot": "cdp_f2_shot_mid",
+   "key": "7b428dc1a049448e",
+   "name": "cdp_f2_shot_mid",
+   "where": "local",
+   "peak_vm": 175.74500739415018,
+   "peak_at": [
+    -63.45218288051063,
+    72.96180359593326,
+    22.66840638371037
+   ],
+   "u": 0.3820543639003265,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013136168220526002,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T22:19:42"
+  },
+  "cdp_f2_shot_fine": {
+   "slot": "cdp_f2_shot_fine",
+   "key": "18f2a7322c935005",
+   "name": "cdp_f2_shot_fine",
+   "where": "local",
+   "peak_vm": 175.29955706889595,
+   "peak_at": [
+    -63.196386943207585,
+    73.06493057335692,
+    22.649918916385257
+   ],
+   "u": 0.3810859936280347,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013599112293370323,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T22:21:46"
   }
  }
 }
