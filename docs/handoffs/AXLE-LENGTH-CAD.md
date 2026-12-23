@@ -4,7 +4,7 @@
 Status: needs_human. **His CAD is unchanged: both axles are still 25 mm** (SHA-256 of `6X25`, `Mirror6X25` and both cam assemblies same before and after my reads).
 - The coordinator said yes to changing the shared `6X25`. The edit has to be rehearsed on Winder first, and Winder cannot do it: it restarted
   today at 16:00 (its clock), no `SLDWORKS.exe` runs there and nothing listens on its bridge port 8792. The SSH tunnel was down too; I reopened it
-  for this session, `winder_sw.py sw_ping` then gave exit 3 three times, and I closed it again.
+  for this session, the rehearsal and two `winder_sw.py sw_ping` then all gave exit 3 (no answer), and I closed it again.
 - `winder_sw.py` says for this case: park, never fall back to the local SolidWorks. `cad_rehearse.py replay` also refuses without a passed rehearsal.
   I did not work around either.
 - Done meanwhile: the fit-at-assembly note is in `docs/procurement/SHOPPING_LIST.md`, "Assembly notes"; `docs/cad/AXLE-LENGTH-CAD/readback.py`
