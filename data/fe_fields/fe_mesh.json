@@ -156,7 +156,7 @@
    "translate_B": null,
    "sym_y": -0.05,
    "n_sym_plane_faces_dropped": 448,
-   "source": "TENSIONER-SLOT-NOSE's contact model on his part of 2026-12-22 (nose R10, SHA-256 02bd291f), finer mesh away from the joint; docs/tens_resolve/slot_nose/field.json latched; one density. "
+   "source": "TENSIONER-SLOT-NOSE's contact model on his part of 2026-12-22 (nose R10, SHA-256 02bd291f), finer mesh away from the joint; docs/tens_resolve/slot_nose/field.json latched; one density. Peak read at the rear corner, the highest stress the cable makes."
   },
   "0f30072482db": {
    "id": "0f30072482db",
