@@ -5,9 +5,12 @@ Axle and the clamp's place along it: the twin meshes of his CAD of 12-22 (the 12
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import gmsh
+
+from px2_twin.sims.carriage_statics.plate_notch_round import _restore_process_env
 
 HERE = Path(__file__).resolve().parent
 CORNER = 0.5                          # torus faces at the floor: curvature 2 /mm
@@ -15,7 +18,8 @@ CAD = HERE.parents[1] / "docs/cad/DRYFIRE-GAINS"
 
 
 def faces(step):
-    gmsh.initialize()
+    env0 = dict(os.environ)
+    gmsh.initialize()               # rewrites the Windows PATH behind os.environ's back: git is then not found
     try:
         gmsh.option.setNumber("General.Terminal", 0)
         gmsh.model.occ.importShapes(str(step))
@@ -23,6 +27,7 @@ def faces(step):
         return [(gmsh.model.getType(2, t), gmsh.model.getBoundingBox(2, t), gmsh.model.occ.getMass(2, t)) for _, t in gmsh.model.getEntities(2)]
     finally:
         gmsh.finalize()
+        _restore_process_env(env0)
 
 
 def clamp_depth():

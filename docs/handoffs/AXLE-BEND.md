@@ -1,7 +1,7 @@
 # AXLE-BEND: a dry fire bends the cam axle at about 1700 MPa; cut from a hard punch it holds at u 0.54, and it must be 26.1 long, not 25, to keep the clamps off the cam
 
-## Result (session 2, rework 1, 2026-12-23)
-Status: ready. No question left. **His CAD still has the 25 mm axle: one small CAD edit to queue** (Next steps). Nothing ordered.
+## Result (session 2, rework 2, 2026-12-23)
+Status: ready. No question left. **His CAD still has the 25 mm axle: the edit is queued as AXLE-LENGTH-CAD**. Nothing ordered.
 - **Correction:** the first version used the clamp of 12-22 (bore 8.0 deep). His saved clamp is 8.5 deep, which leaves 0.6 mm past each axle end, not 0.1. The axle's ends are what stop the clamps
   sliding onto the cam. Lengths now come from the saved parts' exports, with a test.
 - **With the 25 mm axle the clamps touch the cam** (room 0.40 mm, `simulated`): resting on it at full draw, about 240 N at the 190 gr shot, 2.2 kN in a dry fire.
@@ -56,12 +56,13 @@ The push on the cam depends on an assumed contact stiffness; that it touches doe
 - 2026-12-23 Decided (Gabriel, "Ok if it can reasonably be bought"): P17 is the ASP23 punch. The 100 mm rather than the 71: 6.41 EUR more buys the spare.
 - 2026-12-23 Decided: 17 mm by the head is thrown away, not 10. The maker gives the head as 45-55 HRC and 2.2 mm long but not how far the soft zone runs; three cuts need 83 mm.
 - 2026-12-23 Decided: axle row 1300 -> 3150 MPa, the low end of the hardness band. 3150 is added to the approved allowables listed in `test_table_has_no_threshold_of_its_own`, with its source,
-  as HSS-FATIGUE did for 951.6: the note for this session orders the value. No check is loosened; the coordinator should confirm this line.
+  as HSS-FATIGUE did for 951.6: the note for this session orders the value. No check is loosened; confirmed by the coordinator 12-23.
 - 2026-12-23 Decided: the superseded value is kept in the row's note, not as a second row: the page must show the worst "Axle pin" row, and that would be the old steel.
 - 2026-12-23 Decided (rework): axle 26.1 +-0.1 instead of 25, ends rounded R1. Alternatives: bores back to 8.0 deep (undoes DRYFIRE-GAINS), washers in the bores (more parts). The axle isn't cut
   yet, so its length costs nothing. R1 keeps the end of its straight part at 12.05 mm from the cam's middle, as in CLAMP-BORE's solve (12.0), so the dent he accepted stands; no new solve.
 - 2026-12-23 Decided (rework): his CAD is not edited here (the spec forbids it). The length is geometry that adds margin (lock, Gabriel 12-21: done without asking), so it goes to a CAD worker.
+- 2026-12-23 Decided (rework 2): `geometry.py` puts the Windows PATH back after gmsh (the repo's existing helper), with a test: gmsh had left later tests in the same process without git. No number changed.
 
 ## Next steps
-For the coordinator: queue one CAD edit, `6X25` and `Mirror6X25`: length 25 -> 26.1, kept centred on the cam, end rounds R0.5 -> R1. Free space at the new ends: 0.5 mm to the cap, 2.7 to the limb.
+AXLE-LENGTH-CAD (queued by the coordinator): `6X25` and `Mirror6X25`: length 25 -> 26.1, kept centred on the cam, end rounds R0.5 -> R1. Free space at the new ends: 0.5 mm to the cap, 2.7 to the limb.
 After the merge the Excel copy in OneDrive can be rebuilt: `python docs/procurement/make_xlsx.py` (a trial copy matched every price, total 209.79).
