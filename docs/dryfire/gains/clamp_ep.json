@@ -164,5 +164,110 @@
    ],
    "n_over_1pct": 346
   }
+ },
+ "DGG_clamp_g1_el": {
+  "key": "43e14d22002fecbc",
+  "n_nodes": 50425,
+  "label": "simulated, one density",
+  "yield_MPa": null,
+  "cable_N": 3481.1,
+  "axle_N": 4534.5,
+  "equilibrium_ok": true,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 1525.1 MPa at (-67.90, 83.84, 35.38) mm (dist clamp 0.48 mm, contact 0.00 mm) EXCEEDS peak_in 337.0 MPa \u2014 check peak_in selector bounds"
+  ],
+  "by_depth": [
+   {
+    "depth_mm": [
+     -0.02,
+     0.02
+    ],
+    "n": 1506,
+    "vm": 473.0,
+    "at": [
+     10.64,
+     -2.55,
+     -9.92
+    ]
+   },
+   {
+    "depth_mm": [
+     0.02,
+     0.15
+    ],
+    "n": 455,
+    "vm": 418.1,
+    "at": [
+     10.53,
+     -2.69,
+     -9.89
+    ]
+   },
+   {
+    "depth_mm": [
+     0.15,
+     0.3
+    ],
+    "n": 832,
+    "vm": 413.4,
+    "at": [
+     10.58,
+     -2.7,
+     -9.76
+    ]
+   },
+   {
+    "depth_mm": [
+     0.3,
+     0.5
+    ],
+    "n": 1008,
+    "vm": 363.5,
+    "at": [
+     10.73,
+     -2.86,
+     -9.67
+    ]
+   },
+   {
+    "depth_mm": [
+     0.5,
+     0.8
+    ],
+    "n": 1302,
+    "vm": 335.8,
+    "at": [
+     10.32,
+     -3.06,
+     -9.88
+    ]
+   },
+   {
+    "depth_mm": [
+     0.8,
+     1.2
+    ],
+    "n": 1688,
+    "vm": 385.8,
+    "at": [
+     10.64,
+     -3.74,
+     -10.0
+    ]
+   },
+   {
+    "depth_mm": [
+     1.2,
+     2.2
+    ],
+    "n": 3296,
+    "vm": 887.8,
+    "at": [
+     10.84,
+     -4.69,
+     -9.75
+    ]
+   }
+  ]
  }
 }
