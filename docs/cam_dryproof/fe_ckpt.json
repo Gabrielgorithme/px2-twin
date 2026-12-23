@@ -1,0 +1,406 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "cdp_today_dry_scr": {
+   "slot": "cdp_today_dry_scr",
+   "key": "47d7732ea4f81f52",
+   "name": "cdp_today_dry_scr",
+   "where": "winder",
+   "peak_vm": 658.1932978141224,
+   "peak_at": [
+    -76.6603843540002,
+    82.36234421773037,
+    23.521762758279642
+   ],
+   "u": 1.4308549952480922,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.011550109830453984,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T15:35:05"
+  },
+  "cdp_c1_dry_scr": {
+   "slot": "cdp_c1_dry_scr",
+   "key": "cf2a7236f18f9d1b",
+   "name": "cdp_c1_dry_scr",
+   "where": "winder",
+   "peak_vm": 571.4407315394135,
+   "peak_at": [
+    -78.65052588555325,
+    75.13458266249111,
+    25.417206999999998
+   ],
+   "u": 1.24226245986829,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.010731972209504037,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T15:39:12"
+  },
+  "cdp_c4_dry_scr": {
+   "slot": "cdp_c4_dry_scr",
+   "key": "868d8cbb0a3d12e8",
+   "name": "cdp_c4_dry_scr",
+   "where": "winder",
+   "peak_vm": 958.3416532737778,
+   "peak_at": [
+    -62.10742059316084,
+    72.2326545875509,
+    22.551588507705123
+   ],
+   "u": 2.0833514201603864,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.00980226483856639,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T15:45:32"
+  },
+  "cdp_d5_dry_scr": {
+   "slot": "cdp_d5_dry_scr",
+   "key": "0471a8394b5fb3b3",
+   "name": "cdp_d5_dry_scr",
+   "where": "local",
+   "peak_vm": 588.842479350401,
+   "peak_at": [
+    -79.0791571173723,
+    75.21318517171737,
+    25.417206999999998
+   ],
+   "u": 1.2800923464139153,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.011262364780045626,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:04:10"
+  },
+  "cdp_d8_dry_scr": {
+   "slot": "cdp_d8_dry_scr",
+   "key": "9378b28440b1ac51",
+   "name": "cdp_d8_dry_scr",
+   "where": "local",
+   "peak_vm": 554.296319375377,
+   "peak_at": [
+    -78.21475734278746,
+    75.13160533429537,
+    25.417206999999998
+   ],
+   "u": 1.204991998642124,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.010339214027575096,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:19:24"
+  },
+  "cdp_d9_dry_scr": {
+   "slot": "cdp_d9_dry_scr",
+   "key": "758d178282def248",
+   "name": "cdp_d9_dry_scr",
+   "where": "local",
+   "peak_vm": 592.0565611677102,
+   "peak_at": [
+    -79.0791571173723,
+    75.21318517171737,
+    25.417206999999998
+   ],
+   "u": 1.2870794807993702,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.010381469759537435,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:22:45"
+  },
+  "cdp_m1_dry_scr": {
+   "slot": "cdp_m1_dry_scr",
+   "key": "43ef6a697c0d677b",
+   "name": "cdp_m1_dry_scr",
+   "where": "local",
+   "peak_vm": 554.3218319784517,
+   "peak_at": [
+    -78.21475734278746,
+    75.13160533429537,
+    25.417206999999998
+   ],
+   "u": 1.205047460822721,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.012393629901795421,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:34:04"
+  },
+  "cdp_d10_own_mid": {
+   "slot": "cdp_d10_own_mid",
+   "key": "fb172ddc20332c2d",
+   "name": "cdp_d10_own_mid",
+   "where": "local",
+   "peak_vm": 463.61739541147665,
+   "peak_at": [
+    -62.24085888763494,
+    72.2105785208476,
+    22.650279706752258
+   ],
+   "u": 1.0078639030684275,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013506618216459538,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:44:00"
+  },
+  "cdp_d11_own_scr": {
+   "slot": "cdp_d11_own_scr",
+   "key": "91a4358d6b1e370a",
+   "name": "cdp_d11_own_scr",
+   "where": "local",
+   "peak_vm": 532.2772984912496,
+   "peak_at": [
+    -78.21475734278746,
+    75.13160533429537,
+    25.417206999999998
+   ],
+   "u": 1.157124561937499,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.012146656370649073,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:47:56"
+  },
+  "cdp_d11_own_mid": {
+   "slot": "cdp_d11_own_mid",
+   "key": "29c75062b808cc7b",
+   "name": "cdp_d11_own_mid",
+   "where": "local",
+   "peak_vm": 458.0137159617166,
+   "peak_at": [
+    -79.76663049802552,
+    75.52001983877628,
+    25.417206999999998
+   ],
+   "u": 0.9956819912211231,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013356236851507084,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:51:21"
+  },
+  "cdp_d11_shot_mid": {
+   "slot": "cdp_d11_shot_mid",
+   "key": "035b486aaae9ec67",
+   "name": "cdp_d11_shot_mid",
+   "where": "local",
+   "peak_vm": 173.44072089632672,
+   "peak_at": [
+    -79.76663049802552,
+    75.52001983877628,
+    25.417206999999998
+   ],
+   "u": 0.37704504542679723,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.011144259173662104,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:02:28"
+  },
+  "cdp_d11_own_fine": {
+   "slot": "cdp_d11_own_fine",
+   "key": "2db21ff22c27ca80",
+   "name": "cdp_d11_own_fine",
+   "where": "local",
+   "peak_vm": 463.4735170002507,
+   "peak_at": [
+    -78.54079121630227,
+    75.11508803193097,
+    25.22290383162796
+   ],
+   "u": 1.0075511239135884,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014430204676125682,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:08:45"
+  },
+  "cdp_d11_own_ep": {
+   "slot": "cdp_d11_own_ep",
+   "key": "60a10ce5e462c0b0",
+   "name": "cdp_d11_own_ep",
+   "where": "local",
+   "peak_vm": 463.4735170002507,
+   "peak_at": [
+    -78.54079121630227,
+    75.11508803193097,
+    25.22290383162796
+   ],
+   "u": 1.0075511239135884,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014430204676125756,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:20:06"
+  },
+  "cdp_d12_own_scr": {
+   "slot": "cdp_d12_own_scr",
+   "key": "cb47f1f945ea4f2b",
+   "name": "cdp_d12_own_scr",
+   "where": "local",
+   "peak_vm": 574.3892055110144,
+   "peak_at": [
+    -79.0791571173723,
+    75.21318517171737,
+    25.417206999999998
+   ],
+   "u": 1.2486721858935097,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.012111196632086499,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:36:31"
+  },
+  "cdp_d12_own_mid": {
+   "slot": "cdp_d12_own_mid",
+   "key": "6225b0cedafb30e1",
+   "name": "cdp_d12_own_mid",
+   "where": "local",
+   "peak_vm": 458.4636084751111,
+   "peak_at": [
+    -79.76663049802552,
+    75.52001983877628,
+    25.417206999999998
+   ],
+   "u": 0.9966600184241545,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013191370660515301,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:39:43"
+  },
+  "cdp_d12_own_fine": {
+   "slot": "cdp_d12_own_fine",
+   "key": "53367d2d6924bcae",
+   "name": "cdp_d12_own_fine",
+   "where": "local",
+   "peak_vm": 463.64542180011904,
+   "peak_at": [
+    -78.54079121630227,
+    75.11508803193097,
+    25.22290383162796
+   ],
+   "u": 1.0079248300002588,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014246429094541746,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:48:14"
+  },
+  "cdp_d12_own_fine2": {
+   "slot": "cdp_d12_own_fine2",
+   "key": "643e60ad8ddbdb70",
+   "name": "cdp_d12_own_fine2",
+   "where": "local",
+   "peak_vm": 501.1200614896793,
+   "peak_at": [
+    -80.15110682741427,
+    75.82404861964424,
+    25.417206999999998
+   ],
+   "u": 1.0893914380210419,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013899047221415288,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:57:04"
+  },
+  "cdp_d12core_own_fine": {
+   "slot": "cdp_d12core_own_fine",
+   "key": "1da3a78011fff877",
+   "name": "cdp_d12core_own_fine",
+   "where": "local",
+   "peak_vm": 418.98085802587474,
+   "peak_at": [
+    -61.92279449856848,
+    72.05054144819229,
+    22.658072526383986
+   ],
+   "u": 0.9108279522301624,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014363162566515715,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:59:28"
+  },
+  "cdp_d12_shot_mid": {
+   "slot": "cdp_d12_shot_mid",
+   "key": "13332f7139751439",
+   "name": "cdp_d12_shot_mid",
+   "where": "local",
+   "peak_vm": 173.61249292219438,
+   "peak_at": [
+    -79.76663049802552,
+    75.52001983877628,
+    25.417206999999998
+   ],
+   "u": 0.3774184628743356,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.010999746736784416,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T18:02:13"
+  },
+  "cdp_d12_own_ep": {
+   "slot": "cdp_d12_own_ep",
+   "key": "6427199d69b2c8b7",
+   "name": "cdp_d12_own_ep",
+   "where": "local",
+   "peak_vm": 463.64542180011904,
+   "peak_at": [
+    -78.54079121630227,
+    75.11508803193097,
+    25.22290383162796
+   ],
+   "u": 1.0079248300002588,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014246429094541562,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T18:09:06"
+  }
+ }
+}
