@@ -422,17 +422,17 @@
      1.0
     ]
    ],
-   "read_s": 1.02,
+   "read_s": 3.64,
    "instances": [
     {
      "name": "A. Cam-1/M4x14-1",
      "transform": [
-      -0.72382783,
-      0.07313737,
-      -0.68609343,
-      -0.68261768,
-      0.06897315,
-      0.72751344,
+      -0.72435065,
+      0.07319019,
+      -0.6855358,
+      -0.68206287,
+      0.06891709,
+      0.72803892,
       0.10053044,
       0.99493398,
       1.7e-07,
@@ -444,12 +444,12 @@
     {
      "name": "A. Cam-1/M4x14-2",
      "transform": [
-      -0.72382783,
-      0.07313737,
-      -0.68609343,
-      -0.68261768,
-      0.06897315,
-      0.72751344,
+      -0.72435065,
+      0.07319019,
+      -0.6855358,
+      -0.68206287,
+      0.06891709,
+      0.72803892,
       0.10053044,
       0.99493398,
       1.7e-07,
@@ -461,12 +461,12 @@
     {
      "name": "A. Cam-1/M4x14-3",
      "transform": [
-      0.72383022,
-      -0.07313737,
-      -0.68609091,
-      -0.68261515,
-      0.06897315,
-      -0.72751581,
+      0.72435303,
+      -0.07319019,
+      -0.68553328,
+      -0.68206035,
+      0.06891709,
+      -0.72804129,
       0.10053044,
       0.99493398,
       1.7e-07,
@@ -478,12 +478,12 @@
     {
      "name": "A. Cam-1/M4x14-4",
      "transform": [
-      0.72383022,
-      -0.07313737,
-      -0.68609091,
-      -0.68261515,
-      0.06897315,
-      -0.72751581,
+      0.72435303,
+      -0.07319019,
+      -0.68553328,
+      -0.68206035,
+      0.06891709,
+      -0.72804129,
       0.10053044,
       0.99493398,
       1.7e-07,
@@ -561,7 +561,7 @@
      ]
     }
    ],
-   "source": "2026-12-21 resync1220 read, accepted by CAD-RESYNC-1220"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "MirrorExtLimbClamp": {
    "file": "Components/MirrorExtLimbClamp.SLDPRT",
@@ -1268,19 +1268,19 @@
    "file": "Components/IgliCoating.SLDPRT",
    "config": "Default",
    "material": "iglidur W300",
-   "mass_g": 1.483097,
-   "volume_mm3": 1196.0459,
+   "mass_g": 1.481906,
+   "volume_mm3": 1195.0859,
    "density_g_cm3": 1.24,
    "com_mm": [
-    -11.6107,
-    148.01801,
+    -11.61176,
+    147.94367,
     0.25
    ],
    "box_mm": [
     [
      -23.0,
      53.4,
-     -0.0
+     0.0
     ],
     [
      10.6467,
@@ -1294,8 +1294,8 @@
      -17.0,
      56.237,
      0.0,
-     0.0,
-     0.0,
+     -0.0,
+     -0.0,
      1.0
     ],
     [
@@ -1303,8 +1303,8 @@
      5.5136,
      236.7929,
      0.0,
-     0.0,
-     0.0,
+     -0.0,
+     -0.0,
      1.0
     ],
     [
@@ -1312,8 +1312,8 @@
      -6.6837,
      229.536,
      0.0,
-     0.0,
-     0.0,
+     -0.0,
+     -0.0,
      1.0
     ],
     [
@@ -1321,12 +1321,12 @@
      -6.0,
      219.157,
      0.0,
-     0.0,
-     0.0,
+     -0.0,
+     -0.0,
      1.0
     ]
    ],
-   "read_s": 4.83,
+   "read_s": 18.58,
    "instances": [
     {
      "name": "A. Slider-1/IgliCoating-1",
@@ -1397,7 +1397,7 @@
      ]
     }
    ],
-   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "M3 4mm Thick Spacer": {
    "file": "Fasteners/M3/M3 4mm Thick Spacer.SLDPRT",
@@ -1493,13 +1493,13 @@
    "file": "Components/PlateSliderV3_M.SLDPRT",
    "config": "Default",
    "material": "7075-T6, Plate (SS)",
-   "mass_g": 2.565616,
-   "volume_mm3": 913.0306,
+   "mass_g": 2.572223,
+   "volume_mm3": 915.3819,
    "density_g_cm3": 2.81,
    "com_mm": [
-    8.34109,
-    -36.4353,
-    0.89944
+    8.31979,
+    -36.44113,
+    0.89872
    ],
    "box_mm": [
     [
@@ -1587,27 +1587,27 @@
      1.0
     ]
    ],
-   "read_s": 9.12,
+   "read_s": 13.55,
    "instances": [
     {
      "name": "A. Slider-1/PlateSliderV3_M-2",
      "transform": [
-      -0.98749613,
+      -0.98749615,
       -0.0,
-      -0.15764326,
-      0.15764326,
+      -0.15764315,
+      0.15764315,
       -0.0,
-      -0.98749613,
+      -0.98749615,
       0.0,
       -1.0,
       0.0,
-      11.77047,
+      11.77046,
       -7.16498,
       -25.26588
      ]
     }
    ],
-   "source": "2026-12-20 resync1219 read, accepted by CAD-RESYNC-1219"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "M3x4": {
    "file": "Fasteners/M3/M3x4.SLDPRT",
@@ -1714,13 +1714,13 @@
    "file": "Fasteners/M2.5/M2.5x16.SLDPRT",
    "config": "Default",
    "material": "Alloy Steel",
-   "mass_g": 0.881574,
-   "volume_mm3": 114.4901,
+   "mass_g": 0.880213,
+   "volume_mm3": 114.3134,
    "density_g_cm3": 7.7,
    "com_mm": [
     0.0,
     0.0,
-    -5.11877
+    -5.12676
    ],
    "box_mm": [
     [
@@ -1754,6 +1754,7 @@
      1.0
     ]
    ],
+   "read_s": 1.67,
    "instances": [
     {
      "name": "A. Slider-1/M2.5x16-1",
@@ -1762,18 +1763,18 @@
       -0.0,
       -0.93581042,
       0.93581042,
-      -0.0,
+      0.0,
       -0.35250371,
-      -0.0,
+      0.0,
       -1.0,
       0.0,
-      3.94039,
+      3.94022,
       -7.4,
-      14.80686
+      14.80693
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "SliderBody_MidPlate2": {
    "file": "Components/SliderBody_MidPlate2.SLDPRT",
@@ -2479,13 +2480,13 @@
    "file": "Components/BoltGuide.SLDPRT",
    "config": "Default",
    "material": "6061-T6 (SS)",
-   "mass_g": 8.498028,
-   "volume_mm3": 3147.4177,
+   "mass_g": 8.475491,
+   "volume_mm3": 3139.0707,
    "density_g_cm3": 2.7,
    "com_mm": [
-    81.57026,
-    -0.0,
-    -1.22815
+    81.38504,
+    0.0,
+    -1.23389
    ],
    "box_mm": [
     [
@@ -2494,13 +2495,13 @@
      -2.68
     ],
     [
-     161.46,
+     161.4308,
      3.9,
      1.78
     ]
    ],
    "cylinders": [],
-   "read_s": 4.94,
+   "read_s": 12.38,
    "instances": [
     {
      "name": "A. Slider-1/BoltGuide-1",
@@ -2520,7 +2521,7 @@
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-boltguide"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "SliderBody_OutPlateV2": {
    "file": "Components/SliderBody_OutPlateV2.SLDPRT",
@@ -2922,13 +2923,13 @@
    "file": "Components/TriggerRight.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 9.235498,
-   "volume_mm3": 3286.6539,
+   "mass_g": 9.228877,
+   "volume_mm3": 3284.2978,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -1.48201,
-    16.07564,
-    -7.75097
+    -1.47861,
+    16.08479,
+    -7.75054
    ],
    "box_mm": [
     [
@@ -2990,8 +2991,8 @@
     ],
     [
      2.2,
-     -6.9308,
-     1.6643,
+     -6.8985,
+     1.7936,
      0.0,
      -0.0,
      -0.0,
@@ -3016,7 +3017,7 @@
      1.0
     ]
    ],
-   "read_s": 9.22,
+   "read_s": 15.12,
    "instances": [
     {
      "name": "A. Slider-1/TriggerRight-1",
@@ -3036,7 +3037,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by TRIG-STOCK (docs/handoffs/TRIG-STOCK.md l.21-22, docs/cad/TRIG-STOCK.md l.11-19, 28: detent wire deleted, bush D1 6.5->6.0, stop bolt plain 4x24, trigger channel/keyhole, plunger, spring); placements SEAR-BUSH Angle4/Angle15-16 (docs/cad/SEAR-BUSH.md l.26); LIMB-TWIN"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "Sear": {
    "file": "Components/Sear.SLDPRT",
@@ -3629,13 +3630,13 @@
    "file": "Components/TriggerLeft.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 9.552073,
-   "volume_mm3": 3399.3142,
+   "mass_g": 9.545452,
+   "volume_mm3": 3396.9581,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -1.61764,
-    16.68186,
-    -2.73461
+    -1.61445,
+    16.69113,
+    -2.73501
    ],
    "box_mm": [
     [
@@ -3697,15 +3698,15 @@
     ],
     [
      2.2,
-     -6.9308,
-     1.6643,
+     -6.8985,
+     1.7936,
      0.0,
      -0.0,
      -0.0,
      1.0
     ]
    ],
-   "read_s": 21.3,
+   "read_s": 21.65,
    "instances": [
     {
      "name": "A. Slider-1/TriggerLeft-1",
@@ -3725,7 +3726,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by TRIG-STOCK (docs/handoffs/TRIG-STOCK.md l.21-22, docs/cad/TRIG-STOCK.md l.11-19, 28: detent wire deleted, bush D1 6.5->6.0, stop bolt plain 4x24, trigger channel/keyhole, plunger, spring); placements SEAR-BUSH Angle4/Angle15-16 (docs/cad/SEAR-BUSH.md l.26); LIMB-TWIN"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "M3x6": {
    "file": "Fasteners/M3/M3x6.SLDPRT",
@@ -3776,17 +3777,17 @@
    "file": "Components/TriggerReleaseBlock.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 0.110925,
-   "volume_mm3": 39.4751,
+   "mass_g": 0.107643,
+   "volume_mm3": 38.3071,
    "density_g_cm3": 2.81,
    "com_mm": [
-    17.85164,
-    6.56605,
-    -0.0
+    17.88946,
+    6.53322,
+    0.0
    ],
    "box_mm": [
     [
-     16.4893,
+     16.6506,
      4.9243,
      -3.5
     ],
@@ -3797,7 +3798,7 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 1.41,
+   "read_s": 6.84,
    "instances": [
     {
      "name": "A. Slider-1/TriggerReleaseBlock-1",
@@ -3817,7 +3818,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by SEAR-BUSH (docs/cad/SEAR-BUSH.md l.21-26, 94-97: sear axle hole Arc25 deleted, roller OD 6->7 x 6, needles 5.8, axle 10.3, M2 washers new, Angle18 sear, Angle4 trigger, Angle3 nut placement only); Sear mass also STOPS-CAD +11.75 %; LIMB-TWIN"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "TriggerBlockDowel": {
    "file": "Components/TriggerBlockDowel.SLDPRT",
@@ -3844,7 +3845,7 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 0.29,
+   "read_s": 0.51,
    "instances": [
     {
      "name": "A. Slider-1/TriggerBlockDowel-1",
@@ -3864,7 +3865,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by SEAR-BUSH (docs/cad/SEAR-BUSH.md l.21-26, 94-97: sear axle hole Arc25 deleted, roller OD 6->7 x 6, needles 5.8, axle 10.3, M2 washers new, Angle18 sear, Angle4 trigger, Angle3 nut placement only); Sear mass also STOPS-CAD +11.75 %; LIMB-TWIN"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "TriggerPivotPin": {
    "file": "Components/TriggerPivotPin.SLDPRT",
@@ -4038,163 +4039,163 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 0.34,
+   "read_s": 0.49,
    "instances": [
     {
      "name": "A. Slider-1/SearNeedle-1",
      "transform": [
       1.0,
-      -0.0,
+      0.0,
       0.0,
       0.0,
       -0.0,
       -1.0,
-      0.0,
+      -0.0,
       1.0,
       -0.0,
-      -203.72055,
-      -0.0,
-      0.57619
+      -203.75187,
+      0.0,
+      0.71891
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-2",
      "transform": [
       0.76604444,
-      -0.0,
-      0.64278761,
-      0.64278761,
-      -0.0,
-      -0.76604444,
       0.0,
+      0.64278761,
+      0.64278761,
+      0.0,
+      -0.76604444,
+      -0.0,
       1.0,
-      -0.0,
-      -203.12953,
-      -0.0,
-      -0.26256
+      0.0,
+      -203.24526,
+      0.0,
+      -0.17337
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-3",
      "transform": [
       0.17364818,
-      -0.0,
+      0.0,
       0.98480775,
       0.98480775,
-      -0.0,
+      0.0,
       -0.17364818,
-      0.0,
-      1.0,
-      0.0,
-      -202.13765,
       -0.0,
-      -0.52518
+      1.0,
+      -0.0,
+      -202.28364,
+      0.0,
+      -0.53125
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-4",
      "transform": [
       -0.5,
-      -0.0,
+      0.0,
       0.8660254,
       0.8660254,
-      -0.0,
+      0.0,
       0.5,
-      0.0,
-      1.0,
-      0.0,
-      -201.20902,
       -0.0,
-      -0.0888
+      1.0,
+      -0.0,
+      -201.31695,
+      0.0,
+      -0.18728
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-5",
      "transform": [
       -0.93969262,
-      -0.0,
-      0.34202014,
-      0.34202014,
-      -0.0,
-      0.93969262,
-      -0.0,
-      1.0,
       0.0,
-      -200.77814,
+      0.34202014,
+      0.34202014,
+      0.0,
+      0.93969262,
+      0.0,
+      1.0,
       -0.0,
-      0.84241
+      -200.79752,
+      0.0,
+      0.69759
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-6",
      "transform": [
       -0.93969262,
-      -0.0,
-      -0.34202014,
-      -0.34202014,
-      -0.0,
-      0.93969262,
-      -0.0,
-      1.0,
       0.0,
-      -201.04665,
+      -0.34202014,
+      -0.34202014,
+      0.0,
+      0.93969262,
+      0.0,
+      1.0,
       -0.0,
-      1.83272
+      -200.9684,
+      0.0,
+      1.70932
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-7",
      "transform": [
       -0.5,
-      -0.0,
-      -0.8660254,
-      -0.8660254,
-      -0.0,
-      0.5,
-      -0.0,
-      1.0,
       0.0,
-      -201.88889,
+      -0.8660254,
+      -0.8660254,
+      0.0,
+      0.5,
+      0.0,
+      1.0,
       -0.0,
-      2.41875
+      -201.74963,
+      0.0,
+      2.37452
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-8",
      "transform": [
       0.17364818,
-      -0.0,
+      0.0,
       -0.98480775,
       -0.98480775,
-      -0.0,
+      0.0,
       -0.17364818,
-      -0.0,
+      0.0,
       1.0,
-      -0.0,
-      -202.91077,
-      -0.0,
-      2.32629
+      0.0,
+      -202.77567,
+      0.0,
+      2.38192
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-9",
      "transform": [
       0.76604444,
-      -0.0,
+      0.0,
       -0.64278761,
       -0.64278761,
-      -0.0,
+      0.0,
       -0.76604444,
-      -0.0,
+      0.0,
       1.0,
-      -0.0,
-      -203.63415,
-      -0.0,
-      1.59861
+      0.0,
+      -203.56641,
+      0.0,
+      1.72807
      ]
     }
    ],
-   "source": "2026-12-21 resync1220 read, accepted by CAD-RESYNC-1220"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "SearRoller": {
    "file": "Components/SearRoller.SLDPRT",
@@ -5371,46 +5372,47 @@
    "file": "Components/HandleRight.SLDPRT",
    "config": "Default",
    "material": "6061-T6 (SS)",
-   "mass_g": 164.268757,
-   "volume_mm3": 60840.2802,
+   "mass_g": 163.541076,
+   "volume_mm3": 60570.769,
    "density_g_cm3": 2.7,
    "com_mm": [
-    19.43064,
-    -36.8636,
-    -42.15498
+    19.41114,
+    -36.73625,
+    -42.3173
    ],
    "box_mm": [
     [
-     13.6488,
-     -130.0008,
-     -134.2261
+     13.8603,
+     -105.3494,
+     -133.911
     ],
     [
-     35.0603,
-     -1.8046,
-     15.3299
+     26.8603,
+     -1.8432,
+     15.317
     ]
    ],
+   "read_s": 0.33,
    "instances": [
     {
      "name": "A. Handles-1/HandleRight-1",
      "transform": [
-      0.0,
+      -0.0,
       1.0,
       -0.0,
       -1.0,
-      0.0,
-      -1.16e-06,
-      -1.16e-06,
+      -0.0,
+      -1.74e-06,
+      -1.74e-06,
       0.0,
       1.0,
-      -326.50905,
+      -326.50907,
       -37.46028,
-      7.6829
+      7.68287
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "HandleMiddle": {
    "file": "Components/HandleMiddle.SLDPRT",
@@ -5461,46 +5463,47 @@
    "file": "Components/HandleLeft.SLDPRT",
    "config": "Default",
    "material": "6061-T6 (SS)",
-   "mass_g": 169.763924,
-   "volume_mm3": 62875.5273,
+   "mass_g": 169.018707,
+   "volume_mm3": 62599.5211,
    "density_g_cm3": 2.7,
    "com_mm": [
-    20.62207,
-    4.60718,
-    -53.33294
+    20.64104,
+    4.73251,
+    -53.48875
    ],
    "box_mm": [
     [
-     12.6739,
-     -88.4856,
-     -146.3529
+     13.2212,
+     -63.8342,
+     -146.0806
     ],
     [
-     26.3086,
-     39.7105,
-     3.1603
+     26.2212,
+     39.6719,
+     3.1473
     ]
    ],
+   "read_s": 0.32,
    "instances": [
     {
      "name": "A. Handles-1/HandleLeft-1",
      "transform": [
-      0.0,
-      1.0,
-      0.0,
-      -1.0,
-      0.0,
-      -1.74e-06,
-      -1.74e-06,
       -0.0,
       1.0,
-      -284.9939,
+      -0.0,
+      -1.0,
+      -0.0,
+      -1.74e-06,
+      -1.74e-06,
+      0.0,
+      1.0,
+      -284.99392,
       -2.72116,
-      19.8526
+      19.85258
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "M6 Washer": {
    "file": "Fasteners/M6/M6 Washer.SLDPRT",
@@ -5683,79 +5686,6 @@
       -376.66723,
       0.0,
       -17.63698
-     ]
-    }
-   ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
-  },
-  "M6x16 Countersunk": {
-   "file": "Fasteners/M6/M6x16 Countersunk.SLDPRT",
-   "config": "Default",
-   "material": "Alloy Steel",
-   "mass_g": 4.329986,
-   "volume_mm3": 562.3358,
-   "density_g_cm3": 7.7,
-   "com_mm": [
-    0.0,
-    0.0,
-    -6.62506
-   ],
-   "box_mm": [
-    [
-     -6.0929,
-     -6.0929,
-     -16.0
-    ],
-    [
-     6.0929,
-     6.0929,
-     0.0
-    ]
-   ],
-   "cylinders": [
-    [
-     3.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "instances": [
-    {
-     "name": "A. Handles-1/M6x16 Countersunk-1",
-     "transform": [
-      0.32314088,
-      -0.94635087,
-      5.6e-07,
-      0.94635087,
-      0.32314088,
-      1.64e-06,
-      -1.74e-06,
-      -0.0,
-      1.0,
-      -190.4962,
-      38.49918,
-      22.50017
-     ]
-    },
-    {
-     "name": "A. Handles-1/M6x16 Countersunk-2",
-     "transform": [
-      -0.32314088,
-      -0.94635087,
-      -5.6e-07,
-      0.94635087,
-      -0.32314088,
-      1.64e-06,
-      -1.74e-06,
-      -0.0,
-      1.0,
-      -190.4962,
-      -38.59918,
-      22.50017
      ]
     }
    ],
@@ -6051,24 +5981,24 @@
    "file": "Components/Tensioner.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 55.561546,
-   "volume_mm3": 19772.792,
+   "mass_g": 59.882143,
+   "volume_mm3": 21310.3713,
    "density_g_cm3": 2.81,
    "com_mm": [
-    35.04041,
-    -6.50753,
-    3e-05
+    36.83541,
+    -6.67344,
+    1e-05
    ],
    "box_mm": [
     [
      -3.2,
      -12.6,
-     -48.187
+     -50.0396
     ],
     [
-     64.957,
+     67.507,
      0.0,
-     48.187
+     50.0396
     ]
    ],
    "cylinders": [
@@ -6172,18 +6102,18 @@
      0.0
     ]
    ],
-   "read_s": 510.22,
+   "read_s": 62.61,
    "instances": [
     {
      "name": "A. Handles-1/Tensioner-1",
      "transform": [
       1.0,
-      -0.0,
+      0.0,
       1.74e-06,
       -1.74e-06,
       0.0,
       1.0,
-      -0.0,
+      0.0,
       -1.0,
       0.0,
       -247.48679,
@@ -6192,7 +6122,7 @@
      ]
     }
    ],
-   "source": "2026-12-17 limbpath read, accepted by BOW-CAD (docs/handoffs/BOW-CAD.md l.29, section 1, decision 6: spacers PLA -> POM 0.779 -> 0.873 g; Tensioner T6 = DRY-FIX wing +2.5 / R10.45, 55.56 g, DRY-FIX FE margin 1.02 at C E40 as upper bound by containment); LIMB-TWIN"
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   },
   "M6 Nut": {
    "file": "Fasteners/M6/M6 Nut.SLDPRT",
@@ -10426,7 +10356,81 @@
     }
    ],
    "source": "2026-12-21 resync1220 read, accepted by CAD-RESYNC-1220"
+  },
+  "M6x20 Countersunk": {
+   "file": "Fasteners/M6/M6x20 Countersunk.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 5.200835,
+   "volume_mm3": 675.4331,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -8.52973
+   ],
+   "box_mm": [
+    [
+     -6.0929,
+     -6.0929,
+     -20.0
+    ],
+    [
+     6.0929,
+     6.0929,
+     0.0
+    ]
+   ],
+   "cylinders": [
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 1.73,
+   "instances": [
+    {
+     "name": "A. Handles-1/M6x20 Countersunk-1",
+     "transform": [
+      0.32314088,
+      -0.94635087,
+      5.6e-07,
+      0.94635087,
+      0.32314088,
+      1.64e-06,
+      -1.74e-06,
+      0.0,
+      1.0,
+      -190.49622,
+      38.49918,
+      22.50015
+     ]
+    },
+    {
+     "name": "A. Handles-1/M6x20 Countersunk-2",
+     "transform": [
+      -0.32314088,
+      -0.94635087,
+      -5.6e-07,
+      0.94635087,
+      -0.32314088,
+      1.64e-06,
+      -1.74e-06,
+      0.0,
+      1.0,
+      -190.49622,
+      -38.59918,
+      22.50015
+     ]
+    }
+   ],
+   "source": "2026-12-22 resyncnext read, accepted by CAD-RESYNC-NEXT"
   }
  },
- "updated": "2026-12-21"
+ "updated": "2026-12-22"
 }

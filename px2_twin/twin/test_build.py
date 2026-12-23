@@ -335,3 +335,18 @@ def test_bolt190_cad_cam_fatigue_factor():
     factor = FATIGUE_7075_25K_MPA / peak
     assert factor >= 1.0, factor
     assert abs(1.0 / factor - 0.994) < 1e-3  # u, as docs/cam_floor/factors.json records it
+
+
+def test_cached_build_names_this_checkouts_latch_spec(tmp_path, monkeypatch):
+    """CAD-RESYNC-NEXT 12-22: a build cached by another worktree carried that worktree's latch spec path, and the trigger
+    pack was baked on its old shape. A cache hit points at this checkout's file, whatever path is stored."""
+    res = B.run_build("p2_pick").model_copy(deep=True)
+    res.design.latch.profile_spec_file = r"C:\elsewhere\merge\data\twin\builds\p2_pick_latch_spec.json"
+    monkeypatch.setattr(B, "CACHE_DIR", tmp_path)
+    defn = B.load_definition("p2_pick")
+    path = B.cache_path("p2_pick", B.cache_key("p2_pick", defn, B.TwinEngine()))
+    assert path.parent == tmp_path
+    path.write_text(res.model_dump_json(), encoding="utf-8", newline="\n")
+    again = B.run_build("p2_pick")
+    assert all(again.cache_hits.values())
+    assert Path(again.design.latch.profile_spec_file) == B._spec_path(defn)

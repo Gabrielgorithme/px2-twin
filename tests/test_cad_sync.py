@@ -372,3 +372,85 @@ def test_short_fe_run_through_the_recipe_does_not_pass(monkeypatch):
     assert [r["verdict"] for r in rows] == ["NOT CONVERGED"]
     # run_sync updates the reference only when every row is PASS or INFO
     assert not all(r["verdict"] in ("PASS", "INFO") for r in rows)
+
+
+# ------------------------------------------------------------------------------- no redraw during the SolidWorks read
+class _Doc:
+    """A fake document that is its own Extension, FeatureManager and only view."""
+
+    def __init__(self, visible=True):
+        self.Visible = visible
+        self.EnableGraphicsUpdate = self.EnableFeatureTree = True
+        self.Extension = self.FeatureManager = self
+
+    def GetModelViews(self):
+        return (self,)
+
+    def GetTitle(self):
+        return "part"
+
+    def flags(self):
+        return self.EnableGraphicsUpdate, self.EnableFeatureTree
+
+
+class _SW:
+    def __init__(self):
+        self.CommandInProgress = False
+        self.docs = [_Doc(), _Doc(visible=False)]
+
+    def GetDocuments(self):
+        return tuple(self.docs)
+
+    def OpenDoc6(self, *a):
+        self.docs.append(_Doc())
+        return self.docs[-1], 0, 0
+
+
+@pytest.fixture
+def fake_sw(monkeypatch):
+    from tools import cad_sync_sw as S
+    monkeypatch.setattr(S, "cast", lambda obj, iface: obj)
+    return S, _SW()
+
+
+def test_no_redraw_freezes_and_restores(fake_sw):
+    S, sw = fake_sw
+    with S.no_redraw(sw):
+        assert sw.CommandInProgress is True and sw.docs[0].flags() == (False, False)
+        assert sw.docs[1].flags() == (True, True)              # no window: left alone
+        S.open_part(sw, Path("x.SLDPRT"))
+        assert sw.docs[2].flags() == (False, False)            # opened inside: frozen too
+    assert sw.CommandInProgress is False and all(d.flags() == (True, True) for d in sw.docs)
+    S.open_part(sw, Path("y.SLDPRT"))
+    assert sw.docs[3].flags() == (True, True)                  # outside: draws as usual
+
+
+def test_no_redraw_restores_after_an_error_and_never_hides_it(fake_sw):
+    S, sw = fake_sw
+    with pytest.raises(ValueError, match="the read failed"):
+        with S.no_redraw(sw):
+            raise ValueError("the read failed")
+    assert sw.CommandInProgress is False and sw.docs[0].flags() == (True, True)
+
+    class Stuck(_Doc):                                         # one flag cannot be set: the other still is
+        EnableGraphicsUpdate = property(lambda self: False, lambda self, v: (_ for _ in ()).throw(OSError("stuck")))
+
+        def __init__(self):
+            self.Visible, self.EnableFeatureTree = True, True
+            self.Extension = self.FeatureManager = self
+
+    sw.docs = [Stuck()]
+    with S.no_redraw(sw):
+        assert sw.docs[0].EnableFeatureTree is False
+    assert sw.docs[0].EnableFeatureTree is True
+
+    class Dead:                                                # SolidWorks gone in the middle of the read
+        def __getattr__(self, name):
+            raise OSError("The RPC server is unavailable.")
+
+        def __setattr__(self, name, value):
+            raise OSError("The RPC server is unavailable.")
+
+    with pytest.raises(ValueError, match="real cause"):
+        with S.no_redraw(Dead()):
+            raise ValueError("real cause")
