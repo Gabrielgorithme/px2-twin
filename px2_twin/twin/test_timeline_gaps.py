@@ -98,8 +98,10 @@ def test_forces_join_within_one_percent(model):
     hx, tr = float(cm.ho["hx"]), cm.ho["transitions"]
     pairs = {"draw -> latch": (cm.sample_segment(seg["draw"], seg["draw"].meta.coord_end),
                                cm.sample_segment(seg["close"], seg["close"].meta.coord_start)),
-             "rear stop": (cm.sample_segment(seg["close"], seg["close"].meta.coord_end),
-                           cm.sample_segment(seg["pull_away"], seg["pull_away"].meta.coord_start))}
+             "onto the rear stop": (cm.sample_segment(seg["close"], seg["close"].meta.coord_end),
+                                    cm.sample_segment(seg["ease_off"], 0.0)),
+             "off the rear stop": (cm.sample_segment(seg["ease_off"], 1.0),
+                                   cm.sample_segment(seg["pull_away"], seg["pull_away"].meta.coord_start))}
     for k in ("nut_touch_x_B", "nut_on_sear_x_B", "teeth_release_x_B"):
         pairs[k] = tuple(_at_rear_pin(cm, tr[k] - hx + d) for d in (-1e-4, 1e-4))
     pairs["pull-away -> return"] = (cm.sample_segment(seg["pull_away"], seg["pull_away"].meta.coord_end),
@@ -136,10 +138,13 @@ def test_carriage_is_in_balance_at_every_sample(answers):
             assert sum(f[i]["value_N"] * f[i]["direction_B"][ax] for i in ids) == pytest.approx(0.0, abs=0.05), s["u"]
 
 
-def test_display_rule_and_missing_hand_force_are_said(answers):
+def test_hand_eases_off_on_the_stop_and_the_missing_hand_force_is_said(answers):
     S = answers["bolt"]["samples"]
-    turning = [s for s in S if any("display rule: at the rear stop" in n for n in s["notes"])]
-    assert turning and all(s["segment"] == "pull_away" for s in turning)
+    ease = [s for s in S if s["segment"] == "ease_off"]
+    assert len(ease) >= 2 and all(any("the hand eases off" in n for n in s["notes"]) for s in ease)
+    assert len({s["poses"]["lever"]["angle_deg"] for s in ease}) == 1, "the lever stands still"
+    hand = [_val(s, "carriage_hand_N") for s in ease]
+    assert all(b < a for a, b in zip(hand, hand[1:]))
     off = [s for s in S if s["segment"] in ("pull_away", "return_cocked", "tilt") and s["string_holder"] == "nut"]
     assert off
     for s in off:

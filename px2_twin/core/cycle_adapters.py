@@ -624,10 +624,11 @@ class CycleModel:
         self.gaps = gaps if smooth and self.shot is not None else None
         spans = list(spans or DEFAULT_SPANS)
         if self.gaps is not None:
+            self.gaps.prepare(self)
             spans = self.gaps.spans(spans)
         self.segs = self._build_segments(self._ring_spans(spans))
         if self.gaps is not None:
-            self.gaps.describe(self)
+            self.gaps.describe(self.segs)
         # TWIN-SMOOTH (opt-in, display only, px2_twin/core/cycle_smooth.py): no jumps between stages, the bolt on the
         # rail before the shot and in flight after it. Needs a shot; off = every sample as before, byte for byte.
         self.smooth = bool(smooth) and self.shot is not None
@@ -951,6 +952,8 @@ class CycleModel:
                 f"{rg['run_end_ms']:.2f} ms: limbs, cams, string and cables ringing down, simulated, not audited. "
                 f"Ended by {rg['stop_reason_text']}; {settled}. {rg['model']}."
                 + (f" {rg['open_finding'][0].upper()}{rg['open_finding'][1:]}." if rg.get("open_finding") else ""))
+        if self.gaps is not None:
+            self.gaps.add_segments(table)
         total = sum(w for _, _, w in spans)
         u = 0.0
         segs: list[_Seg] = []
@@ -1664,7 +1667,7 @@ class CycleModel:
         if not self.ho:
             return
         seg = str(getattr(s, "segment", "") or "")
-        if "pull_away" in seg:
+        if "pull_away" in seg or seg == "ease_off":  # ease_off: TIMELINE-GAPS, the carriage still on the rear stop
             r = SH.at(self.ho, xc)
         elif s.phase in ("stow", "trigger_pull"):
             r = self.ho["poses"][-1]

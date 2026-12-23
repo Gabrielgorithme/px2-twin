@@ -8,9 +8,9 @@
    draw, so switching there would put a step at the join; at brace both are 0 N. On the way back the split between
    teeth and nut is the build's own hand-over table (px2_twin.core.string_handover), as in Play.
    The carriage forces are carriage_statics' equations at every sample (return_stroke.solve_point_sense) on the force
-   the teeth carry, friction against the motion. At the rear stop friction turns round: a DISPLAY RULE spreads that
-   over the first REVERSAL_MM of the way back (partly mobilised friction, a state the statics allow; each sample is in
-   balance). Off the teeth the string puts no load on the lever; weight and sliding drag have no model, and the sample
+   the teeth carry, friction against the motion. At the rear stop the hand eases off before the lever moves: the slot
+   friction turns from against pulling to against returning with the carriage still (segment latch.ease_off, each sample
+   in balance; how friction is shared on the way, evenly by both pins, is assumed). Off the teeth the string puts no load on the lever; weight and sliding drag have no model, and the sample
    says so.
 2. The release. The nut, sear and string start together at t = 0 of the shot: nut and sear from Play's release model
    (docs/trig_stops/release_model.py through px2_twin.toy.toy_trigger.release_replay), read at the shot sim's own
@@ -31,11 +31,10 @@ from typing import Any
 
 from px2_twin.core import string_handover as SH
 from px2_twin.core.cycle import Contact, Force, LineContact, Missing, Scalar
-from px2_twin.core.cycle_smooth import smoothstep
 
 VERSION = "1.0.0"
 MODELS_MEET = 0.02     # the hooks table and the hand-over table may differ by this at the rear stop (the task's park limit)
-REVERSAL_MM = 1.0      # display rule: forward travel off the rear stop over which the slot friction turns round (assumed)
+EASE_SHARE = 0.15      # part of pull_away's u span given to ease_off, the hand easing off on the rear stop (display only)
 RELEASE_SHARE = 0.25   # part of the release segment's u span it keeps (nothing moves in it now); the shot gets the rest
 NUT_ARM_MM, SEAR_ARM_MM = 10.0, 20.0   # lever arms turning angles into mm for the extra release samples (assumed size)
 RELEASE_TOL_MM = 0.5   # drawn nut / sear motion within this of the release model between two samples
@@ -184,14 +183,27 @@ class TimelineGaps:
                     "draw_force's latched state to the shot's own first sample")
 
     @staticmethod
-    def spans(spans: list[tuple[str, str, float]]) -> list[tuple[str, str, float]]:
-        """The release segment keeps RELEASE_SHARE of its u, launch gets the rest; every other span as given."""
+    def add_segments(table: dict[tuple[str, str], tuple]) -> None:
+        """latch.ease_off: the rear-stop pose of pull_away's first frame, held while the hand eases off."""
+        _, _, c0, _, _, _, _, state, _ = table[("latch", "pull_away")]
+        table[("latch", "ease_off")] = (
+            "friction_turned", "-", 0.0, 1.0, ["carriage_statics", "draw_force", "latch_contact"], True, [0.0, 0.5, 1.0],
+            lambda _c: state(c0), "On the rear stop, nothing moves: the hand eases off until the slot friction has turned "
+            "from holding against the pull to holding against the string.")
+
+    def spans(self, spans: list[tuple[str, str, float]]) -> list[tuple[str, str, float]]:
+        """The release segment keeps RELEASE_SHARE of its u, launch gets the rest; ease_off takes
+        EASE_SHARE of pull_away's; every other span as given."""
         w = {n: v for _, n, v in spans}
+        if self.joined:
+            i = next(k for k, v in enumerate(spans) if v[1] == "pull_away")
+            p, n, v = spans[i]
+            spans = [*spans[:i], (p, "ease_off", v * EASE_SHARE), (p, n, v * (1.0 - EASE_SHARE)), *spans[i + 1:]]
         give = w.get("release", 0.0) * (1.0 - RELEASE_SHARE) if "launch" in w else 0.0
         return [(p, n, v - give if n == "release" else v + give if n == "launch" else v) for p, n, v in spans]
 
-    def describe(self, cm: Any) -> None:
-        """Checks that this build's two tables meet (the spec's park limit), and says in the segments what is played."""
+    def prepare(self, cm: Any) -> None:
+        """Checks that this build's two tables meet (the spec's park limit), before its segments are built."""
         self.off_by = None
         if cm.ho:
             # the table's pose at nut_on_sear is the fully latched state (the solver's nut-only answer at that single x)
@@ -201,7 +213,10 @@ class TimelineGaps:
             r = SH.at(cm.ho, float(cm.design.carriage.rear_stop_x_B) + float(cm.ho["hx"]))
             self.off_by = abs(self.table.row(float(cm.design.carriage.rear_stop_x_B))["hook_N"] / r["F_carriage_N"] - 1.0)
         self.joined = self.off_by is not None and self.off_by <= MODELS_MEET
-        for g in cm.segs:
+
+    def describe(self, segs: list[Any]) -> None:
+        """What the segments play now, in their own words."""
+        for g in segs:
             if g.meta.name == "release":
                 g.meta.sources = ["latch_contact", "draw_force", "shot_dynamics"]
                 g.meta.description = ("The instant the sear breaks: all parts latched, the drawing passes from draw_force's "
@@ -229,10 +244,9 @@ class TimelineGaps:
 
     def cocking(self, cm: Any, s: Any) -> None:
         """Rewrite the bow and carriage loads of one draw, latch or stow sample (before the display layer draws it)."""
-        cg = cm.design.carriage
         car = s.poses["carriage"].origin_B
         x = float(car[0])
-        back = s.segment == "pull_away"
+        back = s.segment in ("ease_off", "pull_away")
         if s.phase == "stow":
             self._off_the_teeth(s)
             return
@@ -248,15 +262,14 @@ class TimelineGaps:
         row = self.table.row(x if ho is None else self.table.x_at_tp(ho["Tp_N"]))
         f_car = float(row["hook_N"]) if ho is None else float(ho["F_carriage_N"])
         f_nut = 0.0 if ho is None else float(ho["F_nut_N"])
-        travel = x - float(cg.rear_stop_x_B)
-        sense = 1.0 - 2.0 * smoothstep(travel / REVERSAL_MM) if back else 1.0
+        sense = 1.0 - 2.0 * float(s.coord_value) if s.segment == "ease_off" else -1.0 if back else 1.0
         self._bow(cm, s, row, x, ho)
         self._string_supports(cm, s, x, f_car, f_nut, ho)
         self._carriage(cm, s, x, f_car, sense)
-        if back and travel < REVERSAL_MM:
-            s.notes.append(f"display rule: at the rear stop the slot friction turns round over the first {REVERSAL_MM:g} "
-                           f"mm of the way back (here {sense:+.2f} of its full value, + = against pulling); on the real "
-                           "bow the lever stands still while the hand eases off")
+        if s.segment == "ease_off":
+            s.notes.append(f"on the rear stop, lever still: the hand eases off and the slot friction turns round (here "
+                           f"{sense:+.2f} of its full value, + = against pulling); both pins turn evenly (assumed), and "
+                           "how long it takes is a display choice")
 
     def _bow(self, cm: Any, s: Any, row: dict[str, Any], x: float, ho: dict | None) -> None:
         S = s.scalars
@@ -308,7 +321,7 @@ class TimelineGaps:
             else:
                 continue
             c.source, c.provenance, c.basis = src, "simulated", "derived"
-        if s.segment != "pull_away":
+        if s.segment not in ("ease_off", "pull_away"):
             return
         # nut -> sear -> trigger: latch_contact solves it latched under the whole string force; until then it follows
         # the string's torque on the nut
