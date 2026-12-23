@@ -10,9 +10,9 @@ still speaks of the sear sleeve, its stop dowel or the 198.6° spring jig, those
 kept for the record; the nut sleeve and everything else stand.
 
 **Corrected 12-23 (SAFE-REAL).** Each changed line carries its source in brackets. "Unbonded" below means no Loctite yet; it does not mean
-ungreased. **Don't cut the trigger halves before the safety's pocket in TriggerLeft is redrawn** (one round Ø4.30 pocket,
-`docs/handoffs/SAFE-REAL.md`): with today's drawing about one build in 17 gets a pocket too tight for the safety bolt, and Safe stops the
-trigger closer to the release (`simulated`, assumed tolerances).
+ungreased. **Cut the trigger halves only from the CAD saved 12-23 06:49 or later**: since then
+the safety's pocket in TriggerLeft is one round Ø4.30 pocket (`docs/handoffs/SAFE-POCKET-CAD.md`). With the older drawing about one build in 17
+gets a pocket too tight for the safety bolt, and Safe stops the trigger closer to the release (`simulated`, assumed tolerances).
 
 ## 1. Before cutting the real plates: calibration coupon (7075, same tools, same CAM)
 1. Mill a coupon with: two Ø3 holes 50.00 apart; the three pivot spacings (nut–sear, sear–trigger, trigger–bolt bush) drilled 0.15 under and reamed H7; one Ø6 H7 bush hole; one release-block pocket.
