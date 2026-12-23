@@ -1004,3 +1004,17 @@ def test_a_solve_too_big_for_winder_is_refused_before_it_is_sent(tmp_path, monke
     ccx._winder_size_check(ccx.WINDER_MAX_NODES)
     monkeypatch.setenv("PX2_FE_MAX_NODES", "500000")
     ccx._winder_size_check(447_000)
+
+
+def test_a_changed_file_behind_a_py_geometry_changes_the_key(tmp_path):
+    """12-23, CAM-DRYPROOF-CAD: the shape file named in a py geometry's args was re-exported under the same name and the cache
+    gave the old shape's result back. With no file in the args the key is what it was."""
+    from tools.fe.case import geometry_fingerprint
+    f = tmp_path / "part.step"
+    for extra in ({}, {"cache_tag": "t"}):
+        g = {"py": "tools.fe.adapt_cases:step_geo", "args": {"step": str(f), "d": 4.0}, **extra}
+        f.write_text("one"); a = geometry_fingerprint(g)
+        assert geometry_fingerprint(g) == a
+        f.write_text("two")
+        assert geometry_fingerprint(g) != a
+        assert "|" not in geometry_fingerprint({"py": "tools.fe.adapt_cases:step_geo", "args": {"r": 1.0, "tag": "s1.5"}, **extra})
