@@ -164,7 +164,7 @@ def solve(rows: list[dict]) -> list[dict]:
     have = {(r["input"], r["change"]) for r in rows}
     jobs = [("nominal", 0.0)] + [(k, d) for k, v in INPUTS.items() for d in v["runs"]]
     jobs = [j for j in jobs if j not in have]
-    with ProcessPoolExecutor(3) as ex:
+    with ProcessPoolExecutor(3, max_tasks_per_child=1) as ex:  # a fresh process per run: no run sees another's changes
         rows = rows + list(ex.map(run_case, jobs))
     want, got = outputs(nominal), next(r for r in rows if r["input"] == "nominal")["outputs"]
     bad = {k: (v, got[k]) for k, v in want.items() if abs(got[k] - v) > 1e-9 * abs(v)}
