@@ -26,6 +26,7 @@ import { ViewCube } from "./viewcube.js"; // TWIN-CLEAN-UI
 import { CameraRig, MOVE_MS, CAM_PRESETS, cutawayNodes, stageLights, LoadCard, plainError, wirePanels, measureFrameTime, isSmallScreen, isSoftwareRenderer, PIXEL_RATIO_CAP } from "./polish.js";
 import { perf } from "./perf.js";
 import { outlineGroups } from "./outline_merge.js"; // TOY-OUTLINE
+import { loadRanges, wireRanges } from "./ranges.js"; // TWIN-RANGES: a number's likely range, on click
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -3690,6 +3691,13 @@ async function boot() {
     if (S.shot) {
       S.shot.wire(playback, setU);
       renderBands();
+    }
+    if (BUILD) {
+      loadRanges(BUILD);
+      wireRanges(() => { // the answer on the page; in Play, with the bolt and cord chosen there
+        const sel = window.PX2V.toy?.on ? window.PX2V.toy.shotSel() : null;
+        return sel ? { ...S.payload, shot: { ...S.payload.shot, mode: sel.gr === null ? "dry_fire" : "bolt", bolt_gr: sel.gr, ea_kN: sel.ea } } : S.payload;
+      });
     }
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
     document.querySelectorAll("[data-cam]").forEach((b) => b.addEventListener("click", () => camPreset(b.dataset.cam)));

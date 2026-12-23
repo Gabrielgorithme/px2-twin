@@ -196,6 +196,29 @@ A build is one JSON file in `data/twin/builds/` that `px2_twin/twin/build.py` (`
 4. If the build must reproduce a handoff, add a test next to `px2_twin/twin/test_build.py` that reads the handoff's
    numbers from its file (never typed in) and compares.
 
+## Measured points
+
+Readings taken on the real bow go in `data/twin/measured_points.json`, one line per reading. While the list is empty the
+page shows nothing; no simulation reads the file. Reload the page after a change.
+
+```json
+{"points": [
+  {"kind": "draw_force", "draw_mm": 100, "force_N": 300, "way": "pull", "date": "2027-01-10", "tool": "luggage scale"},
+  {"kind": "hand_force", "force_N": 92, "date": "2027-01-10", "tool": "luggage scale"},
+  {"kind": "bolt_speed", "bolt_gr": 190, "speed_mps": 43.2, "date": "2027-01-10", "tool": "chronograph"}]}
+```
+
+- `draw_force`: the pull on the string, with the string `draw_mm` behind its rest position. Shown on the draw curve: a dot
+  while drawing (`"way": "pull"`), a ring while letting down (`"let_down"`).
+- `hand_force`: the highest force on the lever, at the ArmSpacer grip. `bolt_speed`: one bolt weight, m/s.
+- `note` is free text; `build` is needed only for another build than `p2_sized`. A scale reading in kg: multiply by 9.81.
+- Click the draw force, hand force or bolt speed on the page: the note lists the readings with their difference from the
+  page's value. A line that breaks the format is left out and named there.
+
+The same click shows each main output's likely range. After a change to the build, the note says the ranges are out of
+date: `python -m docs.twin.RANGES.study` works them out again (move the old `docs/twin/RANGES/runs.json` to `_archive/`
+first; about 15 builds, half an hour).
+
 ## Checks
 
 ```

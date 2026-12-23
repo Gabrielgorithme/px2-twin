@@ -45,7 +45,7 @@ import { Gauge, NOTE_NUT } from "./gauge.js";
 import { latchTables, latchedLeverTables, decockLeverTables, heldBowEnergy, energyNow, latchModel, latchView, makeXR, handover } from "./latch.js";
 import { triggerTables, triggerModel, trigLoads, trigLoadsStill, trigPose, replayTables, replayAt, rollFloorDeg, created as trigCreated, DEG as TDEG } from "./trigger.js";
 import { wireTriggerGrab, PRECISION_PX } from "./input.js";
-import { TriggerGauge, FLOOR_N, CAP_N } from "./trigger_gauge.js";
+import { TriggerGauge, MIN_N, TARGET_N, CAP_N } from "./trigger_gauge.js";
 import { LiveArrows } from "./arrows.js"; // PLAY-LOAD-FORCES
 import { setTriggerPoses, setFinger, clearFinger, REPLAY_SRC } from "./trigger_live.js";
 import { perf as prof } from "../perf.js";
@@ -701,8 +701,9 @@ export async function enterPlay(api) {
       }
       out.push(ro("tgauge", "toy-t-ang", "trigger_angle_deg", ts.x, "deg", ts.x.toFixed(2), "simulated", "reduced model (toy trigger model, live)", "toy trigger model (trigger pack)"));
     }
-    out.push(ro("tgauge", "toy-t-lim", "pull_floor_N", FLOOR_N, "N", String(FLOOR_N), "assumed", "a requirement, not a bow quantity: the pull window's floor (DESIGN_LOCK section 3)", "trigger_gauge.js FLOOR_N"));
-    out.push(ro("tgauge", "toy-t-lim", "pull_cap_N", CAP_N, "N", String(CAP_N), "assumed", "a requirement, not a bow quantity: the pull window's cap (DESIGN_LOCK section 3)", "trigger_gauge.js CAP_N"));
+    out.push(ro("tgauge", "toy-t-lim", "pull_min_N", MIN_N, "N", String(MIN_N), "assumed", "a requirement, not a bow quantity: the trigger pull's minimum (0_rules_and_sources row 1, Gabriel 12-21)", "trigger_gauge.js MIN_N"));
+    out.push(ro("tgauge", "toy-t-lim", "pull_target_N", TARGET_N, "N", String(TARGET_N), "assumed", "a requirement, not a bow quantity: the trigger pull's target (0_rules_and_sources row 1, Gabriel 12-21)", "trigger_gauge.js TARGET_N"));
+    out.push(ro("tgauge", "toy-t-lim", "pull_cap_N", CAP_N, "N", String(CAP_N), "assumed", "a requirement, not a bow quantity: the trigger pull's cap (0_rules_and_sources row 2, a guideline)", "trigger_gauge.js CAP_N"));
     out.push(ro("tgauge", "toy-t-band", "band_lo_deg", band.lo, "deg", band.lo.toFixed(2), "assumed", "where the returning finger force crosses zero: latch_contact statics with friction assumed", tgauge.src));
     out.push(ro("tgauge", "toy-t-band", "band_hi_deg", band.hi, "deg", band.hi.toFixed(2), "assumed", "the break: latch_contact statics with friction assumed", tgauge.src));
     // the HUD (the shot's rows, as last rendered) and the build's checks under it
@@ -2092,6 +2093,7 @@ export async function enterPlay(api) {
       });
     },
     loadRule: () => loadRule(),
+    shotSel: () => ({ ...sel }), // TWIN-RANGES: the bolt (null: dry fire) and cord chosen in Play
     // the running shot drawn at toy time t (s) after the break (tests: Play against the timeline at the same shot time)
     shotAt(tS) {
       if (!fired || !shot.run || !shot.pack()) return null;
