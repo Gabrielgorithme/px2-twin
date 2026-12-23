@@ -284,6 +284,9 @@ export async function enterPlay(api) {
   // BOW-JUMP: the bow's own pose while teeth and nut share the string (null: this build's two force tables do not meet)
   const hb = pack.handover_bow?.table ? cockingTable(pack.handover_bow.table) : null;
   const hbBow = hb && { T: hb, row: newRow(hb), src: `toy pack part=cocking handover_bow (${hb.cols.cam_phi_deg.source})` };
+  // OLD-BOW-MARK: that gate's own answer, for the mark on the draw and hand force read-outs (ws/play2d.js)
+  const hbGate = pack.handover_bow;
+  const bowGap = hbGate && !hbGate.joined && typeof hbGate.off_by === "number" ? { build: api.build || "", off_by: hbGate.off_by, seat_mm: pack.manifest.seat.kink_y_B } : null;
   const qsSrc = hooksT.cols.pull_hand_N.source;
   const gripMm = lever.grip_radius_mm;
   // half draw: the lever angle at half the full draw's rear-pin travel (bisection on the linkage, straight slots)
@@ -309,6 +312,7 @@ export async function enterPlay(api) {
   const base = S.payload.samples[0]; // the timeline's rest sample (lever stowed, string at brace)
   const live = new LiveSample(base);
   live.useCushions(mgeo.cushions);
+  if (bowGap) live.payload.bowGap = bowGap;
   live.initBow(hooksT, `${pack.manifest.sim_versions?.draw_force ? `draw_force ${pack.manifest.sim_versions.draw_force}` : "draw_force"}; carriage_statics`);
   const models = () => {
     const la = latchModel(LP, { lever, latchedP: PL, decockP: PD, freeP: P, heldE, catchRad: P.th_catch, stowRad: P.th_stow, rearRad: P.th_rear });
