@@ -1,0 +1,57 @@
+{
+ "label": "assumed (hand) on simulated bending",
+ "rest": {
+  "slope_at_needles_end_mrad": 0.13,
+  "against_NTN_1_2000": 0.3,
+  "sag_over_half_needle_um": 0.2,
+  "needle_squeeze_um": 0.6,
+  "load_at_needle_end_over_mean": 1.23,
+  "u_C0_mean": 0.06
+ },
+ "full draw": {
+  "slope_at_needles_end_mrad": 0.84,
+  "against_NTN_1_2000": 1.7,
+  "sag_over_half_needle_um": 1.3,
+  "needle_squeeze_um": 3.4,
+  "load_at_needle_end_over_mean": 1.24,
+  "u_C0_mean": 0.42
+ },
+ "190 gr shot": {
+  "slope_at_needles_end_mrad": 2.19,
+  "against_NTN_1_2000": 4.4,
+  "sag_over_half_needle_um": 3.3,
+  "needle_squeeze_um": 7.0,
+  "load_at_needle_end_over_mean": 1.31,
+  "u_C0_mean": 0.93
+ },
+ "dry fire": {
+  "slope_at_needles_end_mrad": 7.16,
+  "against_NTN_1_2000": 14.3,
+  "sag_over_half_needle_um": 10.7,
+  "needle_squeeze_um": 16.0,
+  "load_at_needle_end_over_mean": 1.45,
+  "u_C0_mean": 2.33
+ },
+ "dry fire, bent for good if yield is 1400 MPa": {
+  "surface_strain_pct": 0.83,
+  "curvature_left_per_m": 0.085,
+  "bow_over_the_8_mm_cup_um": 0.7,
+  "lean_left_each_side_mrad_upper": 0.39
+ },
+ "dry fire, bent for good if yield is 1600 MPa": {
+  "surface_strain_pct": 0.81,
+  "curvature_left_per_m": 0.004,
+  "bow_over_the_8_mm_cup_um": 0.0,
+  "lean_left_each_side_mrad_upper": 0.02
+ },
+ "dry fire, bent for good if yield is 2030 MPa": {
+  "surface_strain_pct": 0.81,
+  "curvature_left_per_m": 0.0,
+  "bow_over_the_8_mm_cup_um": 0.0,
+  "lean_left_each_side_mrad_upper": 0.0
+ },
+ "dry fire, string and cable couple": {
+  "extra_per_side_N": 113,
+  "rise_of_peak_moment_Nmm": 401
+ }
+}

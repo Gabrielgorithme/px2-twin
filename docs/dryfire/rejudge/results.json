@@ -529,7 +529,31 @@
    "current": "yes",
    "label": "assumed (hand)",
    "scaling": "linear",
-   "note": "as_size/hand_checks.json"
+   "note": "superseded 12-23 by the next row (AXLE-BEND): the span is between the limbs, not the bores; as_size/hand_checks.json"
+  },
+  {
+   "part": "Axle pin",
+   "spot": "bending between the limbs",
+   "group": "Axle pins",
+   "limit": 3150.0,
+   "load": "pin",
+   "value": {
+    "222.5": 1471.766,
+    "256": 1550.652,
+    "313": 1696.199,
+    "1200": 3570.242
+   },
+   "u": {
+    "222.5": 0.467,
+    "256": 0.492,
+    "313": 0.538,
+    "1200": 1.133
+   },
+   "geometry": "saved clamp and cam of 12-23; axle 26.1 long as it will be cut (his CAD still 25)",
+   "current": "yes",
+   "label": "simulated (beam and rod model in time)",
+   "scaling": "contact",
+   "note": "axle_bend/results.json; solved at EA 313, scaled elsewhere. Limit since 12-23: ASP23 at 62 HRC, bend yield read off the steel maker's plot, +-100 (axle_bend/SOURCES.md). Was the needle roller on 1300 MPa (assumed): 1686 MPa, u 1.30 at EA 313"
   },
   {
    "part": "Cable",
