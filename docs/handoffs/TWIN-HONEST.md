@@ -1,6 +1,6 @@
 # TWIN-HONEST: the page now shows the worse of yield and fatigue, the knob's lip, the true dry-fire peaks and a likely bolt speed
 
-## Result (session 2, 2026-12-23)
+## Result (session 3, 2026-12-23)
 Status: ready. No limit, allowable or simulator result changed.
 - **The cam reads u 0.97 at the page's own 190 gr shot (0.70 before) and is named at u 1.02 in the design case** (simulated; 7075 over 25 000
   shots, 338 MPa). It is really over: his CAD cam, waiting for CAM-STRONGER's shape. Reported, not softened.
@@ -94,6 +94,10 @@ Step 5 and finding 7:
 - Left as it was: the axle pin reads u 1.12 in the design dry fire on the CAD's softer steel (620 MPa); the design table judges a hardened dowel (0.53).
 
 ## Not seen passing
-`test_toy_loads`, `test_toy_shot`, `test_shot` and `test_twin_consistency` were edited in session 1 but not run. In session 2, with the merge suite
-running beside it, `tests/test_targets.py` (stopped at 200 s) and `test_page_readouts` (stopped at 330 s) gave no result; since then only the "no best
-estimate" wording changed on the page side. The floor check on p2_sized passed (11.80 J, unchanged).
+- Session 3 (rework 8a41178a, main already merged in): `test_toy_shot.py` without its slow tests 3 passed, with `test_shot_files_are_pure`, the merge's
+  one failure; `test_stress_pictures_say_what_they_leave_out` passed. `shotHudData` with `dryPeak` handed over, run once in a headless browser on a
+  made-up pack: 1418 / 2906 / 3802 / 3175 N tagged "peak", "at the brace crossing" without a ring-down, bolt shots unchanged.
+- `test_page_readouts` has never been seen passing: 330 s in session 2 without a result; in session 3 it stopped at setup, "p2_pick did not warm"
+  (server warm-up, PC at 100 % CPU), before the page opened. `test_play_shot` and `test_every_break_shoots_or_says_why` (slow, Play) were not run.
+- `test_toy_loads`, `test_shot`, `test_twin_consistency` (edited in session 1) and `tests/test_targets.py` (stopped at 200 s) have no result from these
+  sessions. The merge's affected run of 12-23 07:45 reported one failure only, the one fixed here; its log does not list every file it ran.
