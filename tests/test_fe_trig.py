@@ -8,6 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.fe import twin
+
 REPO = Path(__file__).resolve().parents[1]
 TRIG_DIR = REPO / "docs" / "fe" / "trig"
 FE_FIELDS_DIR = REPO / "data" / "fe_fields"
@@ -16,9 +18,10 @@ NUT_STEP_SHA256 = "26183262b974b765f7555e08bdeffcbc21c23fff48278a43d63b650b4b55c
 EXPECTED_TRIG_PARTS = (
     ("NutV2#1", "L2_latched_600N_mu030_D2", 1000.0, False, "none"),
     ("Sear#1", "L2_latched_600N_mu030_4140", 460.0, True, "linear"),   # 7075-T6 at 600 N (FE-SEAR-1219; id kept, manifest says 7075-T6)
-    ("TriggerLeft#1", "L2_latched_600N_mu030_7075", 460.0, True, "linear"),
-    ("TriggerRight#1", "L2_latched_600N_mu030_7075", 460.0, True, "linear"),
-    ("TriggerReleaseBlock#1", "L2_latched_600N_mu030_O1_D2", 460.0, True, "linear"),  # 7075-T6 (Gabriel 12-11, TWIN-FIX4)
+    # TRIGGER-FIELD 12-23: solves of the shapes saved 12-21/12-22 (were L2_latched_600N_mu030_7075 x2 and ..._O1_D2)
+    ("TriggerLeft#1", "latched_600N_mu030_saved_1222", 460.0, True, "linear"),
+    ("TriggerRight#1", "latched_600N_mu030_saved_1222", 460.0, True, "linear"),
+    ("TriggerReleaseBlock#1", "latched_600N_mu030_saved_1222", 460.0, True, "linear"),  # 7075-T6 (Gabriel 12-11, TWIN-FIX4)
 )
 
 
@@ -176,7 +179,7 @@ def test_fe_fields_manifest_and_exported_v11():
     assert manifest["format"] == "px2.fe_manifest"
     main_parts = {e["part"] for e in manifest["entries"]}
     assert not main_parts & {p for p, *_ in EXPECTED_TRIG_PARTS}, "FE-TRIG studies belong in manifest.d/FE-TRIG.json"
-    entries = {e["part"]: e for e in _load_json(FE_FIELDS_DIR / "manifest.d" / "FE-TRIG.json")["entries"]}
+    entries = {e["part"]: e for e in twin.manifest_entries() if e["part"] in {p for p, *_ in EXPECTED_TRIG_PARTS}}  # superseded ones out
     for part, lcase, allow, lin, mode in EXPECTED_TRIG_PARTS:
         assert part in entries, f"missing manifest entry for {part}"
         ent = entries[part]
@@ -220,9 +223,10 @@ def test_fe_fields_manifest_and_exported_v11():
             # Gabriel 12-08, option (a): registered as approximate; the 20-point coincidence check keeps its limit and
             # its shortfall stays recorded. FE-1212 one-ball block (Gabriel 12-13: "Is it still a somewhat accurate and
             # honest representation? If so it's fine"): 6 of 20, exact; peak 179.05 vs 179.4 MPa FE.
+            # TRIGGER-FIELD 12-23, R4 block at N_st 420.4 N: 179.4 -> 183.6 MPa FE, still 6 of 20.
             assert ent["accuracy"]["level"] == "approximate" and "6 of 20" in ent["accuracy"]["note"]
             assert c["n_matching_points"] == 6
-            assert abs(meta["governing_peak"]["twin_vm_MPa"] / 179.4 - 1) < 0.05
+            assert abs(meta["governing_peak"]["twin_vm_MPa"] / 183.6 - 1) < 0.05
         else:
             assert "accuracy" not in ent
             assert c["n_matching_points"] >= 20

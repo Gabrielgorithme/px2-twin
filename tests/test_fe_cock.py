@@ -89,14 +89,16 @@ def test_spot_table_gaps_explained():
 def test_manifest_entries_and_fields():
     ms = twin.mesh_set_info()
     sha = hashlib.sha256(Path(ms["glb"]).read_bytes()).hexdigest()
-    ents = _entries()
+    live = {(e["part"], e["load_case"]) for e in twin.manifest_entries()}
+    ents = [e for e in _entries() if (e["part"], e["load_case"]) in live]   # without the studies a later task superseded
     keys = {RES["solves"][s]["key"] for s in (*STUDIES, *FIELD_ONLY)}
     assert {e["fe_key"] for e in ents} <= keys
     # CAR-W carriage registered at FE-EXPORT on px2_2026-12-07_final: PlateSliderV3 L/R; the SliderSpacer field fails
     # the twin peak check there (-12.8 %) and waits for Gabriel's approximate tag (export_cock.py SPACER_FIELD_OK)
-    assert {e["part"] for e in ents} == {"SliderBody_OutPlateV2#1", "PlateSliderV3#1", "PlateSliderV3_M#1", "PlateArm#1",
+    # TRIGGER-FIELD 12-23, old -> new: 7 -> 6, PlateSliderV3_M#1 out (its solve is of the plate before the 12-22 rounds)
+    assert {e["part"] for e in ents} == {"SliderBody_OutPlateV2#1", "PlateSliderV3#1", "PlateArm#1",
                                          "PlateArm_ M#1", "PlateMidarmV2#1", "PlateMidarmV2_M#1"}
-    assert len(ents) == 7
+    assert len(ents) == 6
     top = json.loads((FIELDS / "manifest.json").read_text(encoding="utf-8"))["entries"]
     assert not {e["fe_key"] for e in top} & {e["fe_key"] for e in ents}, "FE-COCK entries belong in manifest.d only"
     for e in ents:

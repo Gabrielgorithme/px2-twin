@@ -1,0 +1,124 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "TriggerReleaseBlock#1",
+ "mesh_set": "px2_2026-12-22",
+ "glb_sha256": "29dff5330ca78ba62b8d6fe0c6b233029310a94ffdd8c38b15d881003982330d",
+ "n_vertices": 238,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "63944eed36bc633ddaa16c58c544ebba2c2f0540b4e30533f795ec590a1fc630",
+ "load_case": "latched_600N_mu030_saved_1222",
+ "case_group": "latched",
+ "load_applied": "latched at the 600 N string, mu 0.30: roller push N_st 420.4 N on the block's R4 face, balanced by the finger pull in the groove; pivot pin held at |y| >= 5.5 mm, block bonded to its pocket at three patches",
+ "allowable_MPa": 460.0,
+ "allowable_name": "7075-T6 Sy 460 MPa (px2_twin/core/allowables.py)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "latched_600N_mu030_saved_1222.vm.f16",
+  "u": "latched_600N_mu030_saved_1222.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "Linear elastic: scales with the roller's push N_st.",
+ "scaling": {
+  "mode": "linear",
+  "channel": "N_st_N",
+  "ref_load_N": 420.4,
+  "ref_source": "600 N string, mu 0.30, R4 block (TRIG-SELFHOLD)",
+  "valid_u_max": 1.0,
+  "note": "Linear elastic: scales with the roller's push N_st."
+ },
+ "not_converged": [],
+ "tensor_order": [
+  "xx",
+  "yy",
+  "zz",
+  "xy",
+  "yz",
+  "zx"
+ ],
+ "tensor_units": "MPa",
+ "governing_peak": {
+  "fe_vm_MPa": 183.57,
+  "fe_at_B": [
+   -197.869,
+   1.493,
+   -0.069
+  ],
+  "twin_vm_MPa": 183.46,
+  "twin_u": 0.3988,
+  "twin_at_B": [
+   -197.87,
+   1.493,
+   -0.072
+  ],
+  "sampling": "surface_point",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
+  "nearest_vertex_vm_MPa": 42.04,
+  "nearest_vertex_dist_mm": 2.008
+ },
+ "part_max": {
+  "vm_MPa": 114.15,
+  "at_B": [
+   -197.556,
+   -3.5,
+   -0.954
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "TRIGGER-FIELD: FE-TRIG's service model on the parts saved in the CAD 12-21/12-22 (docs/fe/trig_field/solve.py); peak 183.6 MPa, +4.4 % between two densities",
+ "fe_case": "trigfield_600_h70",
+ "fe_key": "754bc439d6efb00c",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 2.008,
+  "peak_gap_mm": 0.003,
+  "peak_surface_dist_mm": 0.0032,
+  "element_size_at_peak_mm": 0.079,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -0.06,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 6,
+  "n_surface_points": 234,
+  "max_rel_diff_pct": 0.0,
+  "p95_rel_diff_pct": 0.0,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.058
+ },
+ "translate_B": [
+  -3e-05,
+  0.0,
+  0.0
+ ],
+ "rotate_B": {
+  "R": [
+   [
+    0.999902513,
+    0.0,
+    -0.013962948
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.013962948,
+    0.0,
+    0.999902513
+   ]
+  ],
+  "about": [
+   -215.8867,
+   0.0,
+   6.0
+  ],
+  "deg": 0.8,
+  "fit": "FE-TRIG's solve frame to the part's place in the CAD record data/cad_sync/reference.json (rigid)"
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "labels": "simulated, linear; N_st 420.4 N at the 600 N string, 235.5 N at 331 N",
+ "contact_solve_frame_xz": [
+  -198.92858236992123,
+  -0.05146754468800108
+ ],
+ "push_xz": [
+  0.9717160626487312,
+  -0.23615226780712206
+ ],
+ "steps": {
+  "TriggerLeft": "docs/cad/TRIG-STOP-TRIM/TriggerLeft_saved.step",
+  "TriggerRight": "docs/cad/TRIG-STOP-TRIM/TriggerRight_saved.step",
+  "TriggerReleaseBlock": "docs/cad/TRIG-SELFHOLD/TriggerReleaseBlock_saved.step"
+ },
+ "change_pct_coarse_to_fine": {
+  "TriggerLeft": 2.72,
+  "TriggerRight": 0.31,
+  "TriggerReleaseBlock": 4.44
+ },
+ "cases": {
+  "trigfield_600_h140": {
+   "h_hole_mm": 0.14,
+   "h_neck_mm": 0.28,
+   "key": "241b6d9e9f27568b",
+   "nodes": 85426,
+   "mem_GB": 2.4,
+   "parts": {
+    "TriggerLeft": {
+     "peak": {
+      "vm_MPa": 220.7,
+      "at": [
+       -200.12,
+       1.444,
+       -3.105
+      ]
+     },
+     "anywhere": {
+      "vm_MPa": 220.7,
+      "at": [
+       -200.12,
+       1.444,
+       -3.105
+      ]
+     },
+     "u_600N": 0.48,
+     "u_331N_fatigue_338": 0.366
+    },
+    "TriggerRight": {
+     "peak": {
+      "vm_MPa": 226.3,
+      "at": [
+       -200.181,
+       -0.883,
+       -3.123
+      ]
+     },
+     "anywhere": {
+      "vm_MPa": 226.3,
+      "at": [
+       -200.181,
+       -0.883,
+       -3.123
+      ]
+     },
+     "u_600N": 0.492,
+     "u_331N_fatigue_338": 0.375
+    },
+    "TriggerReleaseBlock": {
+     "peak": {
+      "vm_MPa": 175.8,
+      "at": [
+       -197.977,
+       -0.402,
+       -0.315
+      ]
+     },
+     "anywhere": {
+      "vm_MPa": 205.3,
+      "at": [
+       -197.615,
+       1.42,
+       -1.15
+      ]
+     },
+     "u_600N": 0.382,
+     "u_331N_fatigue_338": 0.291
+    }
+   },
+   "equilibrium": {
+    "applied_N": [
+     379.14,
+     0.0,
+     -99.28
+    ],
+    "reaction_N": [
+     -379.14,
+     -0.0,
+     99.28
+    ],
+    "net_residual_N": [
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "rear_hold_x_N": 0.65,
+   "applied_N": [
+    [
+     408.51,
+     0.0,
+     -99.28
+    ],
+    [
+     -14.68,
+     0.0,
+     0.0
+    ],
+    [
+     -14.68,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "trigfield_600_h70": {
+   "h_hole_mm": 0.07,
+   "h_neck_mm": 0.2,
+   "key": "754bc439d6efb00c",
+   "nodes": 210045,
+   "mem_GB": 6.31,
+   "parts": {
+    "TriggerLeft": {
+     "peak": {
+      "vm_MPa": 226.7,
+      "at": [
+       -200.212,
+       0.953,
+       -3.13
+      ]
+     },
+     "anywhere": {
+      "vm_MPa": 226.7,
+      "at": [
+       -200.212,
+       0.953,
+       -3.13
+      ]
+     },
+     "u_600N": 0.493,
+     "u_331N_fatigue_338": 0.376
+    },
+    "TriggerRight": {
+     "peak": {
+      "vm_MPa": 227.0,
+      "at": [
+       -200.068,
+       -0.651,
+       -3.086
+      ]
+     },
+     "anywhere": {
+      "vm_MPa": 227.0,
+      "at": [
+       -200.068,
+       -0.651,
+       -3.086
+      ]
+     },
+     "u_600N": 0.493,
+     "u_331N_fatigue_338": 0.376
+    },
+    "TriggerReleaseBlock": {
+     "peak": {
+      "vm_MPa": 183.6,
+      "at": [
+       -197.956,
+       1.493,
+       -0.32
+      ]
+     },
+     "anywhere": {
+      "vm_MPa": 220.7,
+      "at": [
+       -197.633,
+       1.062,
+       -1.18
+      ]
+     },
+     "u_600N": 0.399,
+     "u_331N_fatigue_338": 0.304
+    }
+   },
+   "equilibrium": {
+    "applied_N": [
+     379.14,
+     0.0,
+     -99.28
+    ],
+    "reaction_N": [
+     -379.14,
+     0.0,
+     99.28
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "rear_hold_x_N": 1.46,
+   "applied_N": [
+    [
+     408.51,
+     0.0,
+     -99.28
+    ],
+    [
+     -14.68,
+     0.0,
+     0.0
+    ],
+    [
+     -14.68,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ }
+}

@@ -62,6 +62,12 @@ Maps every registered study (and any `mirror_parts` mirrored across `y = 0`) fro
 
 A study of a superseded shape is retired from there too, without editing the file that lists it: `"supersedes": [{"part", "load_case", "why"}]` in your `manifest.d` file takes it out of the list; move its field files to `data/fe_fields/_archive/`. When a solve has several bodies and its own peak sits on another one (a steel screw), the exporter reads the peak of the exported body inside the case's `peak_in`.
 
+**Shape of each field (`data/fe_fields/field_shapes.json`, TRIGGER-FIELD).** Every registered field has a row with the shape it was solved
+on; `tests/test_field_shape.py` compares it with the part the twin shows. After registering a new solve:
+`python -m tools.fe.field_shape confirm PART LOAD_CASE --step <solved STEP>` (or `--mesh-set <ID>` for a solve of a twin mesh); it refuses a
+STEP that is not the CAD's current part. After a CAD resync, `python -m tools.fe.field_shape check` names the fields to re-solve. One that
+must wait gets `"older": {"note", "until": <task>}` in its row, and the page's quiet marker then says "older shape".
+
 ### Field format `px2.fe_field` v1.1 (backward-compatible with v1.0)
 Additive fields on top of v1.0 (`part`, `mesh_set`, `glb_sha256`, `n_vertices`, `allowable_MPa`, `scales_linearly`, `governing_peak`, `part_max`, `check`, `label: "simulated"`):
 - `case_group`: `"latched" | "shot_peak" | "dry_fire"` so the viewer auto-selects the case for the active twin phase.
