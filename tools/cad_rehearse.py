@@ -25,6 +25,10 @@ rehearsed ones, the real files have the rehearsed starting hashes, a dated backu
 files, and none of them is open (nor any document unsaved). It runs once, saves only if the result agrees with the
 rehearsal within PX2_TOL (cad_rehearse_sw.py), else closes without saving, and writes <edit>.replay.json.
 
+While Winder is away (fe_cache/_winder_queue/winder_away.json, its "from" passed) `rehearse` works the same way on
+copies in this PC's own C:/PX2work/sw_jobs/<TASK-ID>/r_<time>/, in this PC's SolidWorks: only for a task that holds the
+SolidWorks lane here, so it is refused in the draft and read lanes. His own files are hashed before and after.
+
 Exit codes: 0 done, 1 it ran and did not pass, 5 refused before running; winder_sw.py's own codes for Winder.
 """
 from __future__ import annotations
@@ -37,6 +41,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import zipfile
@@ -49,6 +54,8 @@ from tools.cad_sync_sw import cad_file_list  # noqa: E402
 
 SW_HALF = Path(__file__).with_name("cad_rehearse_sw.py")
 MCP_DIR = Path(os.environ.get("GG_SW_MCP", "C:/Users/gabri/Documents/GitHub/GG-SolidWorks-MCP/sw2025"))
+AWAY = Path(os.environ.get("PX2_ROOT", "C:/PX2work")) / "fe_cache" / "_winder_queue" / "winder_away.json"
+LOCAL_JOBS = Path(os.environ.get("PX2_ROOT", "C:/PX2work")) / "sw_jobs"
 BACKUPS = ("_backups", "_archive")     # under the CAD folder: the run's own zips before a CAD task, and a task's
 
 # An edit script that behaves the same on both PCs has no paths of its own, saves nothing, does not lean on what
@@ -171,9 +178,60 @@ def now() -> str:
     return dt.datetime.now().isoformat(timespec="seconds")
 
 
-# ---------------------------------------------------------------- Winder
+# ---------------------------------------------------------------- rehearsal
+def winder_away() -> bool:
+    """Gabriel has Winder for now: the FE runner's away file, read as run2.py's winder_is_away does."""
+    try:
+        return time.time() >= dt.datetime.fromisoformat(json.loads(AWAY.read_text(encoding="utf-8"))["from"]).timestamp()
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+def local_copy(task: str, files: list[str], sub: str) -> dict:
+    """What ws.job_copy does on Winder, on this PC: a fresh folder of copies, each with its original's SHA-256."""
+    if not ws.TASK_RE.match(task):
+        raise Refused(f"bad task id {task!r}")
+    job, rows = LOCAL_JOBS / task / sub, []
+    if job.exists():
+        raise Refused(f"{job.as_posix()} exists already: try again in a second")
+    for r in files:
+        src, dst = Path(ws.LOCAL_CAD) / r, job / r
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+        rows.append({"rel": r, "here": sha(src)})
+        if sha(dst) != rows[-1]["here"]:
+            raise Refused(f"{r}: the copy differs from his file (it changed meanwhile): try again")
+    return {"files": rows, "job_dir": job.as_posix()}
+
+
+def rehearse_here(task: str, src: str, edits: list[str], files: list[str]) -> tuple[dict, dict]:
+    """(the copies, px2_run's result) in this PC's SolidWorks. px2_run saves nothing once a file from outside the
+    copies is loaded (an assembly that finds his own part); his CAD folder is compared before and after as well."""
+    lane = [v for v in (ws.ENV_READ_ONLY, ws.ENV_DRAFT) if os.environ.get(v, "") not in ("", "0")]
+    if lane:
+        raise Refused(f"Winder is away and {lane[0]} is set: this lane never uses this PC's SolidWorks. Wait for Winder")
+    listing = cad_file_list(Path(ws.LOCAL_CAD))
+    copied = local_copy(task, files, time.strftime("r_%Y%m%d_%H%M%S"))
+    start = {r["rel"]: r["here"] for r in copied["files"]}
+    spec = {"root": copied["job_dir"], "edits": edits, "files": files, "start": start, "expect": None}
+    try:
+        res = outcome(run_local(compose(src, spec), task))
+    except Exception as e:  # noqa: BLE001 - his files are still checked below
+        res = {"ok": False, "why": [f"the call to this PC's SolidWorks failed: {type(e).__name__}: {e}"]}
+    after = cad_file_list(Path(ws.LOCAL_CAD))
+    touched = {r for r in set(listing) | set(after) if listing.get(r) != after.get(r)}
+    touched |= {r for r in files if sha(Path(ws.LOCAL_CAD) / r) != start[r]}
+    if touched:
+        res["ok"] = False
+        res["why"].append(f"his own CAD files changed during the rehearsal, look at them first: {sorted(touched)}")
+    return copied, res
+
+
 def rehearse(task: str, script) -> dict:
     src, script_sha, edits, files = read_edit(script)
+    if winder_away():
+        copied, res = rehearse_here(task, src, edits, files)
+        return record_rehearsal(task, script, script_sha, edits, copied, res, "this PC (Winder away)")
     if os.environ.setdefault(ws.ENV_DRAFT, task) != task:       # the guard's switch: always on for a rehearsal
         raise Refused(f"{ws.ENV_DRAFT} is {os.environ[ws.ENV_DRAFT]}, not {task}")
     copied = ws.job_copy(task, files, sub=time.strftime("r_%Y%m%d_%H%M%S"))
@@ -185,8 +243,13 @@ def rehearse(task: str, script) -> dict:
         if e.code != 4:             # nothing ran (tunnel, bridge, refused): no result to write
             raise
         res = {"ok": False, "why": [str(e)[-800:]]}
+    return record_rehearsal(task, script, script_sha, edits, copied, res, "Winder")
+
+
+def record_rehearsal(task: str, script, script_sha: str, edits: list[str], copied: dict, res: dict, where: str) -> dict:
+    start = {r["rel"]: r["here"] for r in copied["files"]}
     rec = {"task": task, "made": now(), "script": Path(script).name, "script_sha256": script_sha,
-           "sw_half_sha256": sha(SW_HALF), "edits": edits, "start": start, "job_dir": copied["job_dir"], **res}
+           "sw_half_sha256": sha(SW_HALF), "edits": edits, "start": start, "where": where, "job_dir": copied["job_dir"], **res}
     write(beside(script, "rehearsal"), rec)
     return rec
 
