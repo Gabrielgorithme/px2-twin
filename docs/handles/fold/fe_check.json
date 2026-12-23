@@ -1,0 +1,30 @@
+{
+ "hc_bone_pin": {
+  "key": "8b06f7f76488c164",
+  "peak_vm_MPa": 340.5,
+  "u_yield_460": 0.74,
+  "peak_at_B": [
+   -308.7,
+   -3.1,
+   -23.9
+  ],
+  "converged": true,
+  "change_pct": 2.812976868638251,
+  "max_disp_mm": 0.68,
+  "warnings": []
+ },
+ "hc_plate_rocker": {
+  "key": "f8c9b3bfada976ec",
+  "peak_vm_MPa": 258.3,
+  "u_yield_460": 0.562,
+  "peak_at_B": [
+   -308.7,
+   -10.2,
+   -23.9
+  ],
+  "converged": true,
+  "change_pct": 2.6632364365960974,
+  "max_disp_mm": 0.441,
+  "warnings": []
+ }
+}

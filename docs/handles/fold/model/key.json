@@ -1,0 +1,94 @@
+{
+ "title": "key",
+ "pivot": [
+  -334.0,
+  -16.0
+ ],
+ "fold_deg": 150.0,
+ "parts": [
+  {
+   "mesh": "key.glb",
+   "node": "base",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "base foot left",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "base foot right",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "hub",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "folding pin",
+   "group": "fixed",
+   "material": "steel"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "plate left",
+   "group": "moving",
+   "material": "al7075"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "plate right",
+   "group": "moving",
+   "material": "al7075"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "key",
+   "group": "moving",
+   "material": "al7075"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "dowel 1",
+   "group": "moving",
+   "material": "steel"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "dowel 2",
+   "group": "moving",
+   "material": "steel"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "catch",
+   "group": "latch",
+   "material": "steel",
+   "release": {
+    "shift": [
+     0.0,
+     5.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "mesh": "key.glb",
+   "node": "grip",
+   "group": "moving",
+   "material": "wood"
+  }
+ ],
+ "pull": [
+  1.3891854213354433,
+  0,
+  -7.878462024097664
+ ]
+}

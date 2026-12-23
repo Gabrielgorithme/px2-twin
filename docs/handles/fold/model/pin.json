@@ -1,0 +1,71 @@
+{
+ "title": "pin",
+ "pivot": [
+  -334.0,
+  -16.0
+ ],
+ "fold_deg": 150.0,
+ "parts": [
+  {
+   "mesh": "pin.glb",
+   "node": "base",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "ear left",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "ear right",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "folding pin",
+   "group": "fixed",
+   "material": "steel"
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "bone",
+   "group": "moving",
+   "material": "al7075"
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "tapered pin",
+   "group": "latch",
+   "material": "steel",
+   "release": {
+    "shift": [
+     0.0,
+     -9.3,
+     0.0
+    ]
+   }
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "spring cap",
+   "group": "moving",
+   "material": "al7075"
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "grip left",
+   "group": "moving",
+   "material": "wood"
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "grip right",
+   "group": "moving",
+   "material": "wood"
+  }
+ ]
+}

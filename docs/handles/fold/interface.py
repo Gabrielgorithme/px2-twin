@@ -32,7 +32,7 @@ CACHE = ROOT / "scratch" / "handle_fold"
 PIVOT = (-334.0, -16.0)      # (x, z) of the folding pin, along y
 FOLD = 150.0                 # turn from down to folded, rearward and up
 FACE_N = (-0.9205, 0.3907)   # outward normal of today's inclined rear face (HandleLeft / Middle / Right)
-FACE_D = 290.45              # n . (x, z) on that face
+FACE_D = 290.65              # n . (x, z) on that face
 FACE_Z = (-10.0, 23.0)       # the face runs over these heights, |y| <= 23.5
 M6_Y = (-15.0, 0.0, 15.0)    # the three M6 holes of today's TopHandle
 CHEEK_CUT_Z = -24.0          # HandleLeft, HandleRight and the tip of HandleMiddle are cut flat here: the down stop
@@ -215,6 +215,14 @@ def loads(st):
     pk = max(rows, key=lambda r: r[2])
     cap = max(((al, -torque(lever_hand(al) - P, pull_dir(al) * HAND_CAP)) for al, h, _ in rows if h > 5),
               key=lambda r: r[1])
+    c = np.array(fold(Point(g(HAND_U0 + HAND_BREADTH / 2, DEPTH / 2))).coords[0])     # middle of the holding hand
+    wrist = max(-torque(lever_hand(al) - c, pull_dir(al) * h) for al, h, _ in rows)
+    old = max(-torque(lever_hand(al) - np.array([-360.0, 0.0]), pull_dir(al) * h) for al, h, _ in rows)
+    line = []                                      # the same lever turned by pulling straight towards the other hand
+    for al, h, _ in rows:
+        d = (c - lever_hand(al)) / np.linalg.norm(c - lever_hand(al))
+        f = h / float(np.dot(d, pull_dir(al)))
+        line.append((al, f, torque(c - P, -d * f)))
     ax_f = np.array([math.cos(math.radians(252 - FOLD)), math.sin(math.radians(252 - FOLD))])   # up the folded grip
     hold = [(al, *(-pull_dir(al) * h), float(np.dot(-pull_dir(al) * h, ax_f)) + 19.5 * ax_f[1]) for al, h, _ in rows]
     # the arm meets a grip that was left down
@@ -231,6 +239,10 @@ def loads(st):
         "cocking_unfold_torque_same_stroke_at_120N_peak_Nm": round(pk[2] * scale, 1),
         "lever_stuck_120N_worst_angle_Nm": [round(v, 1) for v in cap],
         "cocking_unfold_torque_min_Nm": round(min(r[2] for r in rows if r[1] > 5), 2),
+        "wrist_torque_if_the_lever_is_pulled_square_Nm": round(wrist, 1), "same_at_todays_loop_Nm": round(old, 1),
+        "hands_pulled_towards_each_other": {"largest_force_N": round(max(r[1] for r in line), 0),
+                                            "unfold_torque_range_Nm": [round(min(r[2] for r in line), 1), round(max(r[2] for r in line), 1)],
+                                            "at_the_88_N_peak": [round(v, 1) for v in max(zip(line, rows), key=lambda q: q[1][1])[0]]},
         "holding_hand_force_x_z_and_along_grip_N": [[round(x, 1) for x in hold[i]] for i in
                                                     (0, len(hold) // 4, len(hold) // 2, 3 * len(hold) // 4, -1)],
         "aim_torque_Nm": round(AIM * float(np.linalg.norm(mid - P)) / 1000, 1),

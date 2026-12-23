@@ -18,6 +18,20 @@
    33.1
   ],
   "cocking_unfold_torque_min_Nm": 1.4,
+  "wrist_torque_if_the_lever_is_pulled_square_Nm": 19.1,
+  "same_at_todays_loop_Nm": 17.0,
+  "hands_pulled_towards_each_other": {
+   "largest_force_N": 134.0,
+   "unfold_torque_range_Nm": [
+    -0.1,
+    6.4
+   ],
+   "at_the_88_N_peak": [
+    103.1,
+    129.6,
+    6.0
+   ]
+  },
   "holding_hand_force_x_z_and_along_grip_N": [
    [
     32.0,
