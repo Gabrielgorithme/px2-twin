@@ -8,6 +8,7 @@ Gabriel 12-23 ~21:55, looking at a cam an agent had drawn with raw lines: "None 
 ## Inputs to use, not re-derive
 - **SKETCH-SWEEP-DRAFT's proven scripts, one per part: replay them on his files (step 4); steps 1 to 3 are done there.**
 - SKETCH-INTENT's `sketch_quality`, method and edit test. First count of all parts on copies, 12-23 (sketches made since 11-29 against older ones): `docs/cad/sketch_method/scan_2026-12-23.json`.
+- **A "yes" row in `patch_audit` is a suspect, not a safe fold** (SKETCH-INTENT audit): `Boss_HubNotch_z42` folded into `Sketch_NeckWall` moved the shape 2.73 mm; its home was `Sketch1`. One fold at a time, in the home sketch the audit names, `shape_compare` after each, never in a batch. In an old sketch you fold into, name and round what you add; clean the rest only where it changes no geometry.
 
 ## Lock lines
 `run2/lock/6_solidworks.md` "Sketches a person can edit" (12-23); `OneDrive/PX2/CLAUDE.md` 11-17 (rule 14: his own experimental parts stay as they are).
