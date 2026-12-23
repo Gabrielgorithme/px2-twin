@@ -37,12 +37,12 @@
 
 import { ToyCore, FrameLoop, firstDifference, clone } from "./core.js";
 import { leverTables, cockingTable, newRow, sampleRow } from "./tables.js";
-import { leverDynModel, ledgerResidual, newState as newLeverState, DEG } from "./lever.js";
+import { leverDynModel, ledgerResidual, potential as leverPotential, newState as newLeverState, DEG } from "./lever.js";
 import { makeLinkage } from "./linkage.js";
 import { LiveSample } from "./live_sample.js";
 import { wireGrab } from "./input.js";
 import { Gauge, NOTE_NUT } from "./gauge.js";
-import { latchTables, latchedLeverTables, latchModel, latchView, makeXR, handover } from "./latch.js";
+import { latchTables, latchedLeverTables, decockLeverTables, heldBowEnergy, energyNow, latchModel, latchView, makeXR, handover } from "./latch.js";
 import { triggerTables, triggerModel, trigLoads, trigLoadsStill, trigPose, replayTables, replayAt, rollFloorDeg, created as trigCreated, DEG as TDEG } from "./trigger.js";
 import { wireTriggerGrab, PRECISION_PX } from "./input.js";
 import { TriggerGauge, FLOOR_N, CAP_N } from "./trigger_gauge.js";
@@ -101,7 +101,10 @@ const NOTE_WHY = `Play, step 3: drag the lever and let go. The lever is a live m
   sear (latch_contact's statics, friction assumed), with nothing latched it has its spring alone. Past the break the nut
   and sear replay TRIG-STOPS' release model (a separate model). Past the break the shot fires: the shot sim's own run for
   the loaded bolt (toy pack part=shot: BAL-03 shot_dynamics, then ringdown.py), replayed in slow motion; no bolt is a dry
-  fire. After the run the bow comes to rest (a marked display blend), the bow is uncocked and the lever can cock again.`;
+  fire. After the run the bow comes to rest (a marked display blend), the bow is uncocked and the lever can cock again.
+  To let a cocked bow down without a shot: pull the lever to the rear stop again (the hooks take the string back), hold
+  the trigger past its break and ease the lever forward (toy pack part=decock).`;
+const DECOCK_SRC = "toy pack part=decock (px2_twin/decock: latch_contact with the trigger held; forces by moment balances, friction and springs assumed)";
 const LATCH_NOTES = {
   sweep: `Turned back before the sear got in front of the nut: the string, coming back with the carriage, pushes the nut
     open again (the toy pack's reversal rule, from runs of latch_contact). While the nut sweeps the sear (and the
@@ -115,11 +118,27 @@ const LATCH_NOTES = {
     result. The trigger is where your hand holds it (assumed); the sear's pose with the trigger held is not in the pack
     (no model).`,
   trigger_held: (L, d) => `Trigger held at ${d.toFixed(2)}°: below ${L.catchesUpTo}° the sear still gets in front of the
-    nut (latch_contact's geometry). Whether it would then hold the load is the trigger's break, not modelled here. The
-    sear's pose with the trigger held is not in the pack (no model).`,
+    nut (latch_contact's geometry). It holds the load only below the trigger's break (${L.breakDeg.toFixed(2)}°): from there
+    on, easing the lever forward lets the string down. The sear's pose with the trigger held is not in the pack (no
+    model).`,
+  decock: (L, d, dc) => {
+    const h = L.decM.hang, b = L.decM.by_mu.find((q) => q.mu === L.decM.mu), l = dc.ledger;
+    return `Letting the string down: the trigger is past its break and the hooks have the string, so going forward the string
+    pushes the nut open. The nut takes up to ${b.peak_nut_N.toFixed(0)} N of it on the way, ${b.at_travel_mm.toFixed(1)} mm from the rear stop, the hooks the
+    rest (simulated; friction ${L.decM.mu} at the nut, the sear and their pins, and the springs, are assumed).
+    <b>Where it can hang:</b> let down slowly, the nut jams on the sear at a friction of ${h.same_everywhere.mu.toFixed(2)} or more (all contacts
+    alike; ${h.pivots_dry_030.mu.toFixed(2)} with dry pins at 0.30), with the string left on the nut and nothing but friction holding it. Then pull
+    back to the rear stop. Play uses ${L.decM.mu} and does not show the jam; part tolerances move the limit and are not in it.
+    <br>Energy since the start (simulated): bow ${l.start_J.toFixed(2)} J + hand ${l.W_hand_J.toFixed(2)} J = friction ${l.friction_J.toFixed(2)} + nut
+    ${l.nut_J.toFixed(2)} + stops, catch and rounding ${(l.stops_J + l.step_loss_J).toFixed(2)} + still in the bow and lever ${l.now_J.toFixed(2)}${l.drop_J > 0 ? ` + string falling onto the hooks ${l.drop_J.toFixed(2)}` : ""};
+    ${(100 * Math.abs(l.residual_J) / L.decM.stored_J).toFixed(1)} % of the cocked bow's energy is not accounted for.${l.drop_J > 0 ? ` The trigger was pulled
+    while the nut still had part of the string: it falls onto the hooks, and that knock is counted as lost, not
+    modelled (assumed).` : ""} While the hooks have any of the string the trigger is shown on its spring alone. Going back towards
+    the stop the parts stay as they are until the closer reaches the nut (a display rule, no model).`;
+  },
 };
-function latchNote(marks, lt, L) {
-  return marks.map((m) => (typeof LATCH_NOTES[m] === "function" ? LATCH_NOTES[m](L, lt.trig ?? 0) : LATCH_NOTES[m])).filter(Boolean).join("<br>");
+function latchNote(marks, lt, L, dc) {
+  return marks.map((m) => (typeof LATCH_NOTES[m] === "function" ? LATCH_NOTES[m](L, lt.trig ?? 0, dc) : LATCH_NOTES[m])).filter(Boolean).join("<br>");
 }
 const NOTE_STOP = `The stop itself is not modelled: the lever arrives at the stow stop and is clamped there (angle at the
   stop, speed set to zero). The energy it arrives with is shown; where it goes (the stop's give, a rebound, the load on
@@ -220,9 +239,10 @@ export async function enterPlay(api) {
   };
   const pk = (part, what) => getPack(`/api/twin/toy_pack?build=${b}&part=${part}`, what, onWait);
   // PLAY-CUSHIONS: mechanism_geometry's `cushions`, the inputs of the timeline's cushion law (the build is warm by now)
-  const [pack, lpack, latchPack, tpack, tlpack, railPack, mgeo] = await Promise.all([pk("cocking", "cocking"), pk("lever", "lever"),
+  const [pack, lpack, latchPack, tpack, tlpack, railPack, mgeo, decPack] = await Promise.all([pk("cocking", "cocking"), pk("lever", "lever"),
     pk("latch", "latch"), pk("trigger", "trigger"), pk("trigger_loads", "trigger load"), pk("bolt_rail", "bolt rail"),
-    getPack(`/api/twin/mechanism_geometry?build=${b}`, "mechanism geometry", onWait)]);
+    getPack(`/api/twin/mechanism_geometry?build=${b}`, "mechanism geometry", onWait),
+    pk("decock", "letting-down").catch((e) => (console.warn(`Play: no letting down on this build (${e.message})`), null))]);
   const lever = pack.manifest.lever;
   const linkage = makeLinkage(lever, pack.tables.stow);
   const P = leverTables(lpack);
@@ -240,9 +260,13 @@ export async function enterPlay(api) {
     else hi = m;
   }
   const halfDeg = 0.5 * (lo + hi);
-  const LP = latchTables(latchPack);
+  const TT = triggerTables(tpack, tlpack);
+  const LP = latchTables(latchPack, decPack, TT.breakDeg);
   const xRof = makeXR(lever);
   const PL = latchedLeverTables(P, lpack, LP, xRof);
+  const PD = decockLeverTables(P, lpack, LP, xRof); // PLAY-DECOCK: the lever while the string is let down (null: no pack)
+  const heldE = heldBowEnergy(P, PL, LP, xRof);
+  const leverSets = PD ? { latched: PL, decock: PD } : { latched: PL };
   const presets = { rest: { th: P.th_stow, held: false }, half_draw: { th: halfDeg * DEG, held: true }, cocked: { th: P.th_stow, held: false, set: "latched" } };
   // the build's latched state as the timeline holds it through its stow segment (the nut holds the string; the bow
   // and the latch parts are held there, only the carriage tilts)
@@ -252,8 +276,8 @@ export async function enterPlay(api) {
   live.useCushions(mgeo.cushions);
   live.initBow(hooksT, `${pack.manifest.sim_versions?.draw_force ? `draw_force ${pack.manifest.sim_versions.draw_force}` : "draw_force"}; carriage_statics`);
   const models = () => {
-    const la = latchModel(LP, { lever, latchedP: PL, catchRad: P.th_catch, stowRad: P.th_stow, rearRad: P.th_rear });
-    return [leverDynModel(P, { lo: linkage.lo, hi: linkage.hi, presets, sets: { latched: PL }, follower: la }), la];
+    const la = latchModel(LP, { lever, latchedP: PL, decockP: PD, freeP: P, heldE, catchRad: P.th_catch, stowRad: P.th_stow, rearRad: P.th_rear });
+    return [leverDynModel(P, { lo: linkage.lo, hi: linkage.hi, presets, sets: leverSets, follower: la }), la];
   };
   const core = new ToyCore({ h: LEVER_H_S, models: models() });
   const lm = () => core.model("lever");
@@ -261,7 +285,6 @@ export async function enterPlay(api) {
   const u0 = S.u;
 
   // ---------------------------------------------------------------- TOY-TRIG: the trigger's own core and frame loop
-  const TT = triggerTables(tpack, tlpack);
   if (Math.abs(TT.h - TRIG_H_S) > 1e-15) throw new Error(`trigger pack substep ${TT.h} s, Play runs ${TRIG_H_S} s`);
   const RR = replayTables(tpack);
   const tPresets = { rest: {}, half_draw: {}, cocked: { latched: true } };
@@ -464,7 +487,7 @@ export async function enterPlay(api) {
     const y = Math.max(4, Math.min(api.host.clientHeight - sayEl.offsetHeight - 4, xy[1] - 70));
     sayEl.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
   }
-  $("toy-latch-mark").addEventListener("click", () => toggleNote("latch", latchNote(latchMarks, core.state.parts.latch, LP), $("toy-latch-mark")));
+  $("toy-latch-mark").addEventListener("click", () => toggleNote("latch", latchNote(latchMarks, core.state.parts.latch, LP, decock()), $("toy-latch-mark")));
   $("toy-chip-ttime").addEventListener("click", () => {
     const i = TRIG_SLOWS.indexOf(tloop.slow);
     tloop.setSlow(TRIG_SLOWS[(i + 1) % TRIG_SLOWS.length]);
@@ -887,14 +910,20 @@ export async function enterPlay(api) {
           // shared by the teeth and the nut: the bow at the draw where draw_force's Tp equals the hand-over's Tp
           live.setBow(sampleRow(hooksT, xAtTp(handover(LP, lt.t).Tp), row2));
         } else live.setBow(row);
+        if (lt.dec) { // PLAY-DECOCK: the nut takes view.F_nut_N of the string, the hooks the rest
+          const Fs = row[hooksT.cols.string_force_N.off];
+          view.F_carriage_N = Fs - view.F_nut_N;
+          share = Fs > 0 ? view.F_carriage_N / Fs : 1;
+        }
       } else live.setBow(null);
       const F = p.tau / P.grip_m; // the hand now (the state, not interpolated: a force has no in-between)
       gaugeV.F = F;
       gaugeV.onHooks = onHooks;
       gaugeV.qsPull = onHooks ? row[hooksT.cols.pull_hand_N.off] * share : 0;
       gaugeV.qsReturn = onHooks ? row[hooksT.cols.return_hand_N.off] * share : 0;
-      live.setHand({ F, gripMm, qsPull: gaugeV.qsPull, qsReturn: gaugeV.qsReturn, qsSrc: share === 1 ? qsSrc : `${qsSrc} x the hand-over's carriage share (statics linear in the load)`, onHooks });
-      live.setLatch(view, { holder: holder === "nut" ? "nut" : holder === "brace" ? "brace" : "carriage", hoPhase: lt.searIn ? (holder === "hooks" ? "carriage" : holder === "hooks+nut" ? "carriage+nut" : "nut") : null, tmm: lt.t });
+      live.setHand({ F, gripMm, qsPull: gaugeV.qsPull, qsReturn: gaugeV.qsReturn, qsSrc: share === 1 ? qsSrc : `${qsSrc} x the ${lt.dec ? "hooks' share while the string is let down" : "hand-over's carriage share"} (statics linear in the load)`, onHooks });
+      live.setLatch(view, { holder: holder === "nut" ? "nut" : holder === "brace" ? "brace" : "carriage", hoPhase: lt.dec ? (holder === "hooks" ? (view.F_nut_N > 0 ? "carriage+nut" : "carriage") : null) : lt.searIn ? (holder === "hooks" ? "carriage" : holder === "hooks+nut" ? "carriage+nut" : "nut") : null, tmm: lt.t,
+        ...(lt.dec ? { src: DECOCK_SRC, hoSrc: DECOCK_SRC } : {}) });
       // TOY-SHOT: from the break on (shot running or settling) the bow, string and bolt are the replay's
       shotNow = fired ? shot.write(live) : null;
       if (shotNow) {
@@ -918,6 +947,7 @@ export async function enterPlay(api) {
       }
       live.placeCushions(); // PLAY-CUSHIONS: the cushions ride the drawn carriage
     }
+    if (lt.dec && shot.loaded) shot.unload(); // PLAY-DECOCK: no bolt rides the string down
     placeBoltMesh();
     syncLoad();
     // TOY-PERF: the fast path (only what moved is placed, the bow only when it changed) and, in the frame loop, the
@@ -926,7 +956,7 @@ export async function enterPlay(api) {
     fullNext = false;
     // Gabriel 12-20 showcase: after the break the latch part keeps its cocked record (the sample is left as it wrote
     // it), so the chip followed that and still read "cocked"; once fired it says so
-    hud = { theta, held: p.held, holder, latch: off() ? "fired (uncocked)" : lt.cocked ? "cocked" : lt.latch, marks: view.marks };
+    hud = { theta, held: p.held, holder, latch: off() ? "fired (uncocked)" : lt.cocked ? "cocked" : lt.dec && holder === "hooks" ? "letting down" : lt.latch, marks: view.marks };
     prof.time("toy.hud", () => hudTick(now, force));
     windows();
   }
@@ -1014,7 +1044,10 @@ export async function enterPlay(api) {
       regime = `${holder === "hooks" ? "string on the hooks" : "hand-over (hooks + nut)"}, lever ${leverFree ? "free" : "held"}`;
       const mark = leverFree ? MARK_FLIGHT : null;
       putBowRow(V, hooksT, holder === "hooks+nut" ? row2 : row, `toy pack part=cocking at the ${holder === "hooks+nut" ? "hand-over's Tp" : "rear-pin x"}`, mark);
-      if (holder === "hooks") V.put("hook_N", row[hooksT.cols.string_force_N.off], "toy pack part=cocking: string on the hooks", { mark });
+      if (lt.dec) {
+        V.put("hook_N", view.F_carriage_N, "toy pack parts cocking and decock: the string less the nut's share", { mark });
+        V.put("nut_string_N", view.F_nut_N, "toy pack part=decock: what the string needs to turn the nut", { mark });
+      } else if (holder === "hooks") V.put("hook_N", row[hooksT.cols.string_force_N.off], "toy pack part=cocking: string on the hooks", { mark });
       else {
         V.put("hook_N", view.F_carriage_N, "toy pack part=latch: STR-HAND split, carriage share");
         V.put("nut_string_N", view.F_nut_N, "toy pack part=latch: STR-HAND split, nut share");
@@ -1230,8 +1263,20 @@ export async function enterPlay(api) {
     const held = tp.x > 0 && !tp.pushed ? tp.x : null; // a trigger the sear's roller holds back is not held by the hand
     if (!fired && !lat && held !== trigSynced) {
       trigSynced = held;
-      core.push({ kind: "trigger", part: "latch", value: held });
+      core.push({ kind: "trigger", part: "latch", value: held, broken: !!tp.broken });
     }
+  }
+  // PLAY-DECOCK: the energy since the last start point. The bow's energy cocked is draw_force's own (the pack's stored_J),
+  // what comes out is the lever's tables': the residual is what the two disagree by, plus the steps' rounding
+  function decock() {
+    if (!PD) return null;
+    const lv = core.state.parts.lever, lt = core.state.parts.latch;
+    const start = core.log.findLast((e) => e.kind === "reset")?.name;
+    const start_J = start === "cocked" ? LP.decM.stored_J : start === "half_draw" ? leverPotential(P, presets.half_draw.th) : 0;
+    const now_J = energyNow({ ...leverSets, free: P }, heldE, lv, lt);
+    const L = { start_J, W_hand_J: lv.W_hand, friction_J: lv.E_fric, nut_J: lt.W_nut, drop_J: lt.E_drop, stops_J: lv.E_stop + lv.E_bow + lv.E_pick, step_loss_J: lv.E_num, now_J };
+    L.residual_J = start_J + lv.W_hand - lv.E_fric - lt.W_nut - lt.E_drop - L.stops_J - lv.E_num - now_J;
+    return { dec: lt.dec, atRest: lt.dec && lt.decRest, stored_J: LP.decM.stored_J, ledger: L, hang: LP.decM.hang, by_mu: LP.decM.by_mu, mu: LP.decM.mu };
   }
   // TOY-TRIG: the break, read from the trigger model's events: logged with the full state, the latch and the lever
   // frozen there, the release replay started
@@ -2047,6 +2092,8 @@ export async function enterPlay(api) {
     },
     LP,
     PL,
+    PD,
+    decock: () => decock(),
     xRof,
     latch: () => clone(core.state.parts.latch),
     latchView: () => clone(lastView),

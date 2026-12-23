@@ -1732,7 +1732,7 @@ function warmPlaySoon() {
     // 5 s, for at most 15 min; any answer other than 202 ends that part
     (async () => {
       const t0 = performance.now();
-      for (const part of ["cocking", "lever", "latch", "trigger", "trigger_loads", "bolt_rail"]) {
+      for (const part of ["cocking", "lever", "latch", "trigger", "trigger_loads", "bolt_rail", "decock"]) {
         for (;;) {
           if (window.PX2V.toy?.on || performance.now() - t0 > 900e3) return; // Play is up (it asks for itself)
           const r = await fetch(`/api/twin/toy_pack?build=${b}&part=${part}`, { priority: "low" }).catch(() => null);

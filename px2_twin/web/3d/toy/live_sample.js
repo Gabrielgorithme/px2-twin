@@ -268,7 +268,7 @@ LiveSample.prototype.setHand = function setHand({ F, gripMm, qsPull, qsReturn, q
 const LATCH_SRC = "toy pack part=latch (TOY-LATCH-TAB: latch_contact states on carriage travel; reversal rule)";
 const HO_SRC = "toy pack part=latch (STR-HAND hand-over split, px2_twin.core.string_handover)";
 
-LiveSample.prototype.setLatch = function setLatch(v, { holder, hoPhase, tmm, src = LATCH_SRC }) {
+LiveSample.prototype.setLatch = function setLatch(v, { holder, hoPhase, tmm, src = LATCH_SRC, hoSrc = HO_SRC }) {
   const s = this.sample;
   for (const [part, key] of [["nut", "nut_deg"], ["sear", "sear_deg"], ["trigger", "trigger_deg"]]) {
     const p = s.poses[part];
@@ -287,12 +287,12 @@ LiveSample.prototype.setLatch = function setLatch(v, { holder, hoPhase, tmm, src
   if (tmm !== null && tmm < 1e6) sc.latch_t_mm = { value: tmm, unit: "mm", source: src, provenance: "simulated", basis: "derived" };
   else delete sc.latch_t_mm;
   if (v.F_nut_N !== undefined && hoPhase) {
-    sc.string_handover_phase = { value: hoPhase, source: HO_SRC, provenance: "simulated", basis: "derived" };
+    sc.string_handover_phase = { value: hoPhase, source: hoSrc, provenance: "simulated", basis: "derived" };
     // TOY-ACC: F_carriage_N null is latch_state's "the cocking pack's hooks force" (the closing direction, at the rear
     // stop with the sear just in): the whole string is on the hooks, the string force setBow wrote (was 0 N here)
     const fc = v.F_carriage_N ?? (hoPhase === "carriage" ? sc.string_force_N?.value ?? 0 : 0);
-    sc.string_on_carriage_N = { value: fc, unit: "N", source: v.F_carriage_N === null ? `${HO_SRC}; the hooks force (cocking pack) while closing` : HO_SRC, provenance: "simulated", basis: "derived" };
-    sc.string_on_nut_N = { value: v.F_nut_N, unit: "N", source: HO_SRC, provenance: "simulated", basis: "derived" };
+    sc.string_on_carriage_N = { value: fc, unit: "N", source: v.F_carriage_N === null ? `${HO_SRC}; the hooks force (cocking pack) while closing` : hoSrc, provenance: "simulated", basis: "derived" };
+    sc.string_on_nut_N = { value: v.F_nut_N, unit: "N", source: hoSrc, provenance: "simulated", basis: "derived" };
   } else {
     delete sc.string_handover_phase;
     delete sc.string_on_carriage_N;
