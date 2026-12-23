@@ -7,7 +7,8 @@ mid = h 0.06 mm in balls r 0.25 at the uncorrected shot's peaks and KNOWN (s8 to
 fine = h 0.04 mm in balls r 0.18 on the hottest node of every spot of the corrected mid shot with u >= 0.6 (s12, s13: s11's);
 tip = h 0.025 mm at the pad's run-out by the window's tip only: read that spot (window_under) from it and nothing else.
 tip2, tip3 = h 0.025 and 0.016 mm centred on that spot's crease, a second opinion on tip (CAM-STRONGER-CAD).
-  python docs/cam_stronger/run_fe_bal.py mid|fine|tip|tip2|tip3 shot|dry today,s13 [check]     -> fe_balanced.json
+  python docs/cam_stronger/run_fe_bal.py mid|fine|tip|tip2|tip3 shot|dry today,s13 [check] [local]     -> fe_balanced.json
+local = on this PC behind tools/fe/memgate.py, zones at h 0.6 instead of 0.3 to stay under 3 GB (12-23, Winder off limits); slot name + "_loc".
 """
 import json
 import math
@@ -26,6 +27,7 @@ from docs.cam_stronger.shapes import LOBE_C  # noqa: E402
 from docs.fe.cam.cam_loads import Z_B0, h1_groove_selector  # noqa: E402
 from tools import fe  # noqa: E402
 from tools.fe import case as K, ccx, mesh as M  # noqa: E402
+from tools.fe.memgate import wait_for_memory  # noqa: E402
 
 OUT = R.HERE / "fe_balanced.json"
 K190 = 1415.75 / 1404.0            # today's 190 gr shot at the design limb E 37 (DRYFIRE-REJUDGE shot_load.json; E 35: 1348.7)
@@ -90,11 +92,13 @@ def places(s, level):
 
 def main():
     level, tag, shapes = sys.argv[1], sys.argv[2], sys.argv[3].split(",")
+    local = "local" in sys.argv
+    sfx = "_loc" if local else ""
     for s in shapes:
         lc = R.load_case(tag)
-        balls = R._balls(places(s, level), *dict(tip=(0.2, 0.025), tip2=(0.16, 0.025), tip3=(0.13, 0.016), fine=(0.18, 0.04)).get(level, (0.25, 0.06)))
+        balls = R._balls(places(s, level), *dict(tip=(0.2, 0.025), tip2=(0.16, 0.025), tip3=(0.11 if local else 0.13, 0.016), fine=(0.18, 0.04)).get(level, (0.25, 0.06)))
         for f in (1.0, 0.9, 1.1, 0.8):
-            c, tf = R.make(f"camstrB_{s}_{tag}_{level}" + ("" if f == 1 else f"_r{int(100 * f)}"), s, lc, 0.3,
+            c, tf = R.make(f"camstrB_{s}_{tag}_{level}{sfx}" + ("" if f == 1 else f"_r{int(100 * f)}"), s, lc, 0.6 if local else 0.3,
                            [dict(b, r=round(b["r"] * f, 4)) for b in balls])
             c["loads"] = split(c["loads"])
             c["fields"] = c["fields"] + [hook_field()]
@@ -115,14 +119,16 @@ def main():
         if e > MAX_M * lc["Ts_N"] / 1404 or "check" in sys.argv:
             print("  not solved, hook moment", round(e), flush=True)
             continue
-        r = fe.checkpoint_solve(R.CKPT, c["name"], c, where="winder", timeout_s=7200, quiet=True)
+        if local:
+            print(wait_for_memory(3.0), flush=True)
+        r = fe.checkpoint_solve(R.CKPT, c["name"], c, where="local" if local else "winder", timeout_s=7200, quiet=True)
         sp = R.spots(r)
         k = K190 / R.FAT if tag == "shot" else 1 / R.SY
         for v in sp.values():
             v["u"] = round(v["vm_MPa"] * k, 3)
         eq = R.C.check_equilibrium(r, tf, lc, c["loads"], fix_mode="frictionless_pin")
         res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-        res[f"{s}_{tag}_{level}"] = dict(key=r["key"], ball_r_factor=f, n_nodes=r["n_nodes"], loads=g, spots=sp, peaks=R.peaks(r), equilibrium=eq, label="simulated")
+        res[f"{s}_{tag}_{level}{sfx}"] = dict(key=r["key"], where=r["where"], mem_GB=r.get("mem_GB"), ball_r_factor=f, n_nodes=r["n_nodes"], loads=g, spots=sp, peaks=R.peaks(r), equilibrium=eq, label="simulated")
         OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
         print(time.strftime("%H:%M:%S"), f"[{s} {tag} {level}] {r['key']} " + ", ".join(f"{a} {v['vm_MPa']}/{v['u']}" for a, v in sp.items()), flush=True)
 
