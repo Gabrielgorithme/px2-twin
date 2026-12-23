@@ -1400,14 +1400,16 @@
     "SEAR-ROUNDS-CAD",
     "DRYFIRE-GAINS",
     "CAM-STRONGER",
-    "SAFE-POCKET-CAD"
+    "SAFE-POCKET-CAD",
+    "BOLT-GUIDE-WALL-CAD"
    ],
    "dep_reason": {
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
     "SEAR-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven",
-    "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit"
+    "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit",
+    "BOLT-GUIDE-WALL-CAD": "it saves his CAD; one resync after the last edit"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
    "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
@@ -1596,6 +1598,31 @@
    "spec": "run2/specs/SAFE-POCKET-CAD.md",
    "acceptance": [
     "His TriggerLeft has the R2.15 pocket at the given centre, nothing else changed; margins recomputed from its export; backup path noted; one simple old-against-new picture."
+   ],
+   "est_h": 0.75,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "BOLT-GUIDE-WALL-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 14,
+   "deps": [
+    "BOLT-GUIDE-REAL",
+    "SLIDER-STOP-MATE"
+   ],
+   "dep_reason": {
+    "BOLT-GUIDE-REAL": "the shape and the model",
+    "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Bolt guide: wall 0.2 mm higher in his CAD, once the dry-fire string is shown to pass over it",
+   "spec": "run2/specs/BOLT-GUIDE-WALL-CAD.md",
+   "acceptance": [
+    "The dry-fire string passes the higher wall both ways, or no edit is made and the reason is given; else his BoltGuide has the 1.98 mm wall, nothing else changed; margins recomputed from its export; backup path noted; one simple old-against-new picture."
    ],
    "est_h": 0.75,
    "mem_class": "light",
