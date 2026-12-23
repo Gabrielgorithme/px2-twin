@@ -1,8 +1,8 @@
 {
  "task": "SKETCH-SWEEP-DRAFT",
- "made": "2026-12-24T00:33:44",
+ "made": "2026-12-24T00:57:27",
  "script": "fold_sear.py",
- "script_sha256": "4f9fb4135ff3a403fb33545f024a6acf7e7a2b6ea72ea8a0b43f67db298b75bb",
+ "script_sha256": "8d98a0ec8003c0fb8264496d53854869664ee1a918c4a765627419c24b71bba7",
  "sw_half_sha256": "b843d33d97a325fc0be606e0483f47ff1dca7a61d1c791e6963810e6bad8c3d8",
  "edits": [
   "Components/Sear.SLDPRT"
@@ -10,7 +10,7 @@
  "start": {
   "Components/Sear.SLDPRT": "9fd1d52d12097b29d84c416ca7ac856c4700e2959d3578c3a5e096e12a9f9f92"
  },
- "job_dir": "C:/PX2work/sw_jobs/SKETCH-SWEEP-DRAFT/r_20261224_003023",
+ "job_dir": "C:/PX2work/sw_jobs/SKETCH-SWEEP-DRAFT/r_20261224_005520",
  "ok": true,
  "why": [],
  "saved": [
@@ -149,8 +149,68 @@
      ]
     },
     "dims": {
+     "ArmBack_Blend_R@Sketch1@Sear.Part": [
+      null,
+      0.1
+     ],
+     "ArmBack_R@Sketch1@Sear.Part": [
+      null,
+      9.4
+     ],
+     "ArmBack_X@Sketch1@Sear.Part": [
+      null,
+      6.412657
+     ],
+     "ArmBack_Y@Sketch1@Sear.Part": [
+      null,
+      10.690148
+     ],
+     "Barrel_R@Sketch1@Sear.Part": [
+      null,
+      3.05
+     ],
+     "Blend_BarrelEnd_Y@Sketch1@Sear.Part": [
+      null,
+      0.292112
+     ],
+     "D10@Sketch1@Sear.Part": [
+      1.470687,
+      null
+     ],
+     "D11@Sketch1@Sear.Part": [
+      4.040678,
+      null
+     ],
+     "D12@Sketch1@Sear.Part": [
+      8.9442,
+      null
+     ],
+     "D13@Sketch1@Sear.Part": [
+      6.4122,
+      null
+     ],
+     "D14@Sketch1@Sear.Part": [
+      10.690148,
+      null
+     ],
+     "D15@Sketch1@Sear.Part": [
+      6.412657,
+      null
+     ],
      "D16@Sketch1@Sear.Part": [
       3.3,
+      null
+     ],
+     "D17@Sketch1@Sear.Part": [
+      1.1,
+      null
+     ],
+     "D18@Sketch1@Sear.Part": [
+      1.1,
+      null
+     ],
+     "D19@Sketch1@Sear.Part": [
+      0.5,
       null
      ],
      "D1@Fillet lug outer R1 +Y@Sear.Part": [
@@ -193,12 +253,28 @@
       5.25,
       null
      ],
+     "D1@Sketch1@Sear.Part": [
+      3.0,
+      null
+     ],
      "D1@Sketch_FootR15@Sear.Part": [
       1.5,
       null
      ],
      "D1@Sketch_StopLug@Sear.Part": [
       9.75,
+      null
+     ],
+     "D20@Sketch1@Sear.Part": [
+      0.5,
+      null
+     ],
+     "D21@Sketch1@Sear.Part": [
+      0.5,
+      null
+     ],
+     "D22@Sketch1@Sear.Part": [
+      0.5,
       null
      ],
      "D23@Sketch1@Sear.Part": [
@@ -209,21 +285,145 @@
       0.379847,
       null
      ],
+     "D25@Sketch1@Sear.Part": [
+      0.088085,
+      null
+     ],
+     "D26@Sketch1@Sear.Part": [
+      0.292112,
+      null
+     ],
+     "D27@Sketch1@Sear.Part": [
+      0.591418,
+      null
+     ],
+     "D28@Sketch1@Sear.Part": [
+      0.521031,
+      null
+     ],
+     "D29@Sketch1@Sear.Part": [
+      0.882339,
+      null
+     ],
      "D2@Sketch_StopLug@Sear.Part": [
       5.3,
+      null
+     ],
+     "D30@Sketch1@Sear.Part": [
+      4.523001,
+      null
+     ],
+     "D31@Sketch1@Sear.Part": [
+      2.6889,
+      null
+     ],
+     "D32@Sketch1@Sear.Part": [
+      0.104853,
+      null
+     ],
+     "D33@Sketch1@Sear.Part": [
+      0.429832,
       null
      ],
      "D34@Sketch1@Sear.Part": [
       0.062418,
       null
      ],
+     "D35@Sketch1@Sear.Part": [
+      3.8,
+      null
+     ],
      "D3@Sketch_StopLug@Sear.Part": [
       12.0,
+      null
+     ],
+     "D4@Sketch1@Sear.Part": [
+      9.4,
       null
      ],
      "D4@Sketch_StopLug@Sear.Part": [
       9.388,
       null
+     ],
+     "D5@Sketch1@Sear.Part": [
+      3.05,
+      null
+     ],
+     "D6@Sketch1@Sear.Part": [
+      2.3,
+      null
+     ],
+     "D7@Sketch1@Sear.Part": [
+      2.2,
+      null
+     ],
+     "D8@Sketch1@Sear.Part": [
+      1.05,
+      null
+     ],
+     "D9@Sketch1@Sear.Part": [
+      0.1,
+      null
+     ],
+     "LegBack_L@Sketch1@Sear.Part": [
+      null,
+      2.6889
+     ],
+     "LegBack_LowRound_R@Sketch1@Sear.Part": [
+      null,
+      0.5
+     ],
+     "LegBack_LowRound_dX@Sketch1@Sear.Part": [
+      null,
+      0.104853
+     ],
+     "LegBack_RootRound_R@Sketch1@Sear.Part": [
+      null,
+      1.1
+     ],
+     "LegBack_RootRound_dX@Sketch1@Sear.Part": [
+      null,
+      0.591418
+     ],
+     "LegBack_RootToTop@Sketch1@Sear.Part": [
+      null,
+      4.523001
+     ],
+     "LegBack_ToBlend@Sketch1@Sear.Part": [
+      null,
+      0.088085
+     ],
+     "LegBack_TopRound_R@Sketch1@Sear.Part": [
+      null,
+      0.5
+     ],
+     "LegFront_RootRound_R@Sketch1@Sear.Part": [
+      null,
+      1.1
+     ],
+     "LegFront_RootRound_dX@Sketch1@Sear.Part": [
+      null,
+      0.521031
+     ],
+     "LegFront_RootRound_dY@Sketch1@Sear.Part": [
+      null,
+      0.882339
+     ],
+     "Lobe_ArmRound_R@Sketch1@Sear.Part": [
+      null,
+      1.05
+     ],
+     "Lobe_R@Sketch1@Sear.Part": [
+      null,
+      2.3
+     ],
+     "Lobe_X@Sketch1@Sear.Part": [
+      null,
+      4.040678
+     ],
+     "Lobe_Y@Sketch1@Sear.Part": [
+      null,
+      1.470687
      ],
      "Lug_Axis_L@Sketch1@Sear.Part": [
       null,
@@ -245,13 +445,45 @@
       null,
       9.75
      ],
+     "Nose_Centre_R@Sketch1@Sear.Part": [
+      null,
+      9.7666
+     ],
+     "Nose_R@Sketch1@Sear.Part": [
+      null,
+      0.5
+     ],
      "Nose_X@Sketch1@Sear.Part": [
       null,
       0.3182
      ],
-     "Nose_Y@Sketch1@Sear.Part": [
+     "PivotBore_D@Sketch1@Sear.Part": [
       null,
-      9.7614
+      3.0
+     ],
+     "RollerBoss_R@Sketch1@Sear.Part": [
+      null,
+      2.2
+     ],
+     "RollerClear_R@Sketch1@Sear.Part": [
+      null,
+      3.8
+     ],
+     "Roller_X@Sketch1@Sear.Part": [
+      null,
+      6.4122
+     ],
+     "Roller_Y@Sketch1@Sear.Part": [
+      null,
+      8.9442
+     ],
+     "Toe_Round_R@Sketch1@Sear.Part": [
+      null,
+      0.5
+     ],
+     "Toe_dX@Sketch1@Sear.Part": [
+      null,
+      0.429832
      ]
     }
    },
@@ -472,35 +704,35 @@
      ]
     },
     "dims": {
-     "D1@Sketch1@Sear.Part": 3.0,
-     "D4@Sketch1@Sear.Part": 9.4,
-     "D5@Sketch1@Sear.Part": 3.05,
-     "D6@Sketch1@Sear.Part": 2.3,
-     "D8@Sketch1@Sear.Part": 1.05,
-     "D9@Sketch1@Sear.Part": 0.1,
-     "D10@Sketch1@Sear.Part": 1.470687,
-     "D11@Sketch1@Sear.Part": 4.040678,
-     "D14@Sketch1@Sear.Part": 10.690148,
-     "D15@Sketch1@Sear.Part": 6.412657,
-     "D17@Sketch1@Sear.Part": 1.1,
-     "D18@Sketch1@Sear.Part": 1.1,
-     "D19@Sketch1@Sear.Part": 0.5,
-     "D20@Sketch1@Sear.Part": 0.5,
-     "D21@Sketch1@Sear.Part": 0.5,
-     "D22@Sketch1@Sear.Part": 0.5,
-     "D25@Sketch1@Sear.Part": 0.088085,
-     "D26@Sketch1@Sear.Part": 0.292112,
-     "D27@Sketch1@Sear.Part": 0.591418,
-     "D28@Sketch1@Sear.Part": 0.521031,
-     "D29@Sketch1@Sear.Part": 0.882339,
-     "D30@Sketch1@Sear.Part": 4.523001,
-     "D31@Sketch1@Sear.Part": 2.6889,
-     "D32@Sketch1@Sear.Part": 0.104853,
-     "D33@Sketch1@Sear.Part": 0.429832,
-     "D7@Sketch1@Sear.Part": 2.2,
-     "D12@Sketch1@Sear.Part": 8.9442,
-     "D13@Sketch1@Sear.Part": 6.4122,
-     "D35@Sketch1@Sear.Part": 3.8,
+     "PivotBore_D@Sketch1@Sear.Part": 3.0,
+     "ArmBack_R@Sketch1@Sear.Part": 9.4,
+     "Barrel_R@Sketch1@Sear.Part": 3.05,
+     "Lobe_R@Sketch1@Sear.Part": 2.3,
+     "Lobe_ArmRound_R@Sketch1@Sear.Part": 1.05,
+     "ArmBack_Blend_R@Sketch1@Sear.Part": 0.1,
+     "Lobe_Y@Sketch1@Sear.Part": 1.470687,
+     "Lobe_X@Sketch1@Sear.Part": 4.040678,
+     "ArmBack_Y@Sketch1@Sear.Part": 10.690148,
+     "ArmBack_X@Sketch1@Sear.Part": 6.412657,
+     "LegBack_RootRound_R@Sketch1@Sear.Part": 1.1,
+     "LegFront_RootRound_R@Sketch1@Sear.Part": 1.1,
+     "Toe_Round_R@Sketch1@Sear.Part": 0.5,
+     "LegBack_TopRound_R@Sketch1@Sear.Part": 0.5,
+     "LegBack_LowRound_R@Sketch1@Sear.Part": 0.5,
+     "Nose_R@Sketch1@Sear.Part": 0.5,
+     "LegBack_ToBlend@Sketch1@Sear.Part": 0.088085,
+     "Blend_BarrelEnd_Y@Sketch1@Sear.Part": 0.292112,
+     "LegBack_RootRound_dX@Sketch1@Sear.Part": 0.591418,
+     "LegFront_RootRound_dX@Sketch1@Sear.Part": 0.521031,
+     "LegFront_RootRound_dY@Sketch1@Sear.Part": 0.882339,
+     "LegBack_RootToTop@Sketch1@Sear.Part": 4.523001,
+     "LegBack_L@Sketch1@Sear.Part": 2.6889,
+     "LegBack_LowRound_dX@Sketch1@Sear.Part": 0.104853,
+     "Toe_dX@Sketch1@Sear.Part": 0.429832,
+     "RollerBoss_R@Sketch1@Sear.Part": 2.2,
+     "Roller_Y@Sketch1@Sear.Part": 8.9442,
+     "Roller_X@Sketch1@Sear.Part": 6.4122,
+     "RollerClear_R@Sketch1@Sear.Part": 3.8,
      "SpringFlank@Sketch1@Sear.Part": 2.0,
      "Lug_Tip_R@Sketch1@Sear.Part": 9.75,
      "Lug_Foot_R@Sketch1@Sear.Part": 1.5,
@@ -508,7 +740,7 @@
      "Lug_Axis_L@Sketch1@Sear.Part": 4.0,
      "Lug_Front_A@Sketch1@Sear.Part": 9.388,
      "Nose_X@Sketch1@Sear.Part": 0.3182,
-     "Nose_Y@Sketch1@Sear.Part": 9.7614,
+     "Nose_Centre_R@Sketch1@Sear.Part": 9.7666,
      "D1@Boss-Extrude1@Sear.Part": 7.0,
      "D1@Sketch2@Sear.Part": 1.6,
      "D2@Sketch2@Sear.Part": 1.0,
@@ -617,11 +849,11 @@
    31,
    17
   ],
-  "max_gap_mm": 0.00013,
+  "max_gap_mm": 0.00014,
   "volume_change_mm3": -0.0004,
   "faces_kept": 123
  },
  "end": {
-  "Components/Sear.SLDPRT": "e933ca768f7128f78956bb3f3245f735e0fee88775f23cf41d1c23cbc0465ec7"
+  "Components/Sear.SLDPRT": "383a80a0fa65dd311f631f46694485057ba66efe3ebc6ed672b4d076b5585939"
  }
 }

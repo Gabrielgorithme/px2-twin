@@ -9,6 +9,14 @@ NEEDS = ["Components/SliderBody_SlotMaster.SLDPRT"]
 PATCHES = ["Fillet-NutStopBoss", "Boss-NutStopBoss", "Fillet5", "Fillet4"]
 X = -22.4
 Y = 43.8867                     # the bump's centre: the nut stop pin
+# the other dimensions of Sketch1, Sketch4 and Sketch6 get a name, and the odd ones a reason: no value changes
+NAMES = {"D4@Sketch1": "RearHole_Y", "D9@Sketch1": "RearHole_D", "D13@Sketch1": "NutPivot_D", "D14@Sketch1": "TriggerPivot_D",
+         "D15@Sketch1": "TriggerPivot_Y", "D16@Sketch1": "TriggerPivot_X", "D19@Sketch1": "RearHole_ToNutPivot_Y", "D10@Sketch1": "Plate_L",
+         "D24@Sketch1": "NutPivot_X", "D3@Sketch1": "NutPivot_ToEdge", "D5@Sketch1": "RearHole_ToNutPivot_X",
+         "D6@Sketch1": "LoosePointA_X", "D7@Sketch1": "LoosePointA_Y", "D8@Sketch1": "LoosePointB_X", "D11@Sketch1": "LoosePointB_Y",
+         "D12@Sketch1": "LoosePointC_X", "D17@Sketch1": "LoosePointC_Y", "D1@Sketch4": "Cut_Rear_W",
+         "D1@Sketch6": "Layout_W", "D2@Sketch6": "Layout_L"}
+LOOSE = "a loose point of the first layout: no edge hangs on it"
 PIN = "the nut stop pin's place, from the solved stop angle"
 
 
@@ -128,6 +136,8 @@ def edit(root):
     assert drop_dangling(d, "Sketch6") == 1        # his layout sketch hung on the old edge: same edge, drawn in two pieces now
     r = sketch_edit(d, "Sketch6", refs={"Edge": (-23, 100, 0)}, relations=[("coincident", "Line3.end", "Edge")])
     assert r["status"] == 3 and not r["relations_not_added"], r
+    for old, new in NAMES.items():
+        dim_rename(d, old, new, why=LOOSE if new.startswith("LoosePoint") else None)
     bad = rebuild(d) or whats_wrong(d)
     q = shape_compare(snap, d)
     assert q["ok"] and not bad, (q, bad)
