@@ -28,12 +28,15 @@ def tensors(s):
     return np.asarray(s, float)[:, [0, 3, 5, 3, 1, 4, 5, 4, 2]].reshape(-1, 3, 3)
 
 
-def zone(f, L, body, surf):
+CLAMP, CAP = (lambda c: (c[:, 1] > -7.5) & (c[:, 2] > -13.5)), (lambda c: c[:, 1] < -7.5)      # where the axle bears: blind end, mouth
+
+
+def zone(f, L, body, surf, where):
     """Permanent strain against distance from the surface nodes `surf`, elements of one body within 2.5 mm of them."""
     T = f["tets"][f["body"] == body]
     c = L[T].mean(1)
     d, _ = cKDTree(L[surf]).query(c)
-    k = d < 2.5
+    k = (d < 2.5) & where(c)
     T, c, d = T[k], c[k], d[k]
     X = L[T[:, :4]]
     vol = np.abs(np.linalg.det(X[:, 1:] - X[:, :1])) / 6
@@ -84,12 +87,11 @@ def post(r):
     L = (f["nodes"] - BG.T_CLAMP) @ BG.R_CLAMP.T
     rr = np.hypot(L[:, 0] - B.PX, L[:, 1] - B.PY)
     out = {}
-    own = {b: np.unique(f["tets"][f["body"] == b]) for b in (0, 1, 2)}
+    own = {b: np.unique(f["tets"][f["body"] == b]) for b in (0, 1)}
     if "peeq" in f:
         n = own[0]
-        out["clamp_bore"] = zone(f, L, 0, n[(rr[n] < B.RB + 0.003) & (L[n, 2] < -8.49)])
-        n = own[2]
-        out["cap_bore"] = zone(f, L, 2, n[rr[n] < B.RB + 0.003])
+        out["clamp_bore"] = zone(f, L, 0, n[(rr[n] < B.RB + 0.003) & (L[n, 2] < -8.49) & (L[n, 1] > -7.51)], CLAMP)
+        out["cap_bore"] = zone(f, L, 0, n[(rr[n] < B.RB + 0.003) & (L[n, 1] < -7.99)], CAP)
     n = own[0]
     v = f["vm"]
     face = n[(np.abs(L[n, 1] + 2.45) < 0.02) & (L[n, 0] > 4) & (L[n, 0] < 17.4) & (L[n, 2] < -6) & (L[n, 2] > -12.4)]
@@ -113,7 +115,7 @@ def main():
         r = fe.load(fe.case_key(c, where=B.WHERE))
         ra = r["reaction_audit"]
         d[a] = dict(key=r["key"], label="simulated", h_mm=B.MESH[q[1]], axle_end_round_mm=r_end, n_nodes=r["n_nodes"], axle_N=B.G.PIN, yield_MPa=460,
-                    equilibrium_error_pct=ra["equilibrium_error_pct"], **post(r))
+                    equilibrium_error_pct=ra["equilibrium_error_pct"], reactions_N=r["reactions"], **post(r))
         B.OUT.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
         print(a, json.dumps(d[a], default=float), flush=True)
 

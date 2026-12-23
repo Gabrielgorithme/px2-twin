@@ -6,6 +6,7 @@ What changed from DRYFIRE-GAINS' clamp_ep.py (same clamp STEP as his CAD, same l
 - its blind end is FREE. The old model held that end face to ground in x and y, and ground took 4674 N there (2267 N applied);
 - it runs on to the middle of the cam (z -21.6, plane of symmetry between the two clamps) and is held there;
 - its end round is a parameter: ISO 3096 table 3 allows 0.1 to 0.9 (radial) / 1.0 (axial) for this size; his CAD draws R0.5;
+- cap and clamp are one body joined under the two screws, instead of two bodies with ties and a sliding split face (which let the cap rock);
 - the mesh is fine along the whole arc where the axle's end presses, not in one ball.
 
     python -m docs.dryfire.clamp_bore.bore <shape>:<mesh>[:r<end round>][:el] ...     -> bore.json
@@ -34,29 +35,41 @@ _Re, _Rf, _n = clamp_split("brace")
 D = np.array([_n, _Re + _Rf]) / np.hypot(_n, _Re + _Rf)       # the way the axle's blind end pushes into the clamp (part x, y)
 WHERE, PEAK_GB = "local", 2.5       # this PC, one solve at a time: Winder off limits from 12-23 15:55
 MESH = {"t": 0.4, "a": 0.22, "b": 0.14, "c": 0.10}
+# shapes: radial clearance of the axle, and a slight taper opening the bore's inner end (z where it starts, depth at z -9)
+SHAPES = {"s31": {}, "fit": {"clr": 0.01}, "roll": {"roll": [-10.4, 0.05]}}
 PRESS = 0.002          # the drawn axle bites 2 um at each end, so that contact holds the clamp from the first iteration (else it is a free body)
 E = [-float(D[1]), float(D[0])]                               # across the push: the limb's load is balanced there
 HOLD = [19.9, 4.6, 12.0]     # one node held along E only: stops the clamp from turning round the axle (frictionless); its force is reported
 
 
-def build(gmsh, shape="s31", r_end=0.5):
+def build(gmsh, shape="s31", r_end=0.5, clr=None, roll=None):
+    """clr: a closer bore is drawn as a thicker axle in the 6.05 bore (the same contact, no sliver of metal to mesh)."""
     occ = gmsh.model.occ
+    rp = RB - clr if clr else RP
     part = occ.importShapes(str(G.step("clamp", "s31")))
     vols, _ = occ.fuse(part, [(3, occ.addBox(0.5, -2.6, 15.2, 19.0, 5.2, 6.8))])
     occ.translate(vols, 0, 0.1, 0)
+    if roll:
+        z0, dep = roll
+        vols, _ = occ.cut(vols, [(3, occ.addCone(PX, PY, z0, 0, 0, -9.0 - z0, RB, RB + dep))])
     zc = Z_END - r_end
-    pin = occ.addCylinder(0, 0, Z_MID, 0, 0, Z_END - Z_MID, RP)
+    pin = occ.addCylinder(0, 0, Z_MID, 0, 0, Z_END - Z_MID, rp)
     occ.synchronize()
     top = [t for d, t in gmsh.model.getEntitiesInBoundingBox(-3.1, -3.1, Z_END - 0.01, 3.1, 3.1, Z_END + 0.01, 1)]
     pin_v = occ.fillet([pin], top, [r_end], removeVolume=True)
-    c = RB - RP + PRESS
+    c = RB - rp + PRESS
     tilt = 2 * c / (zc - Z_MOUTH)                              # across the clearance between mouth and blind end
     occ.rotate(pin_v, 0, 0, Z_MOUTH, -D[1], D[0], 0, tilt)     # z axis leans towards +D
     occ.translate(pin_v, PX - c * D[0], PY - c * D[1], 0)
+    # cap: joined to the clamp under the two screws (r 3.2, tight screws), 0.5 mm clear of it elsewhere (the faces part under this load)
     blk = occ.addBox(0.0, -13.5, -17.0, 20.0, 6.0, 8.0)
-    cut = [(3, occ.addCylinder(PX, PY, -17.5, 0, 0, 9.0, RB))] + [(3, occ.addCylinder(x, -14.0, -13.0, 0, 7.0, 0, 1.25)) for x in (3.493, 16.507)]
+    gap, _ = occ.cut([(3, occ.addBox(-0.1, -8.0, -17.1, 20.2, 0.6, 8.2))], [(3, occ.addCylinder(x, -9.0, -13.0, 0, 3.0, 0, 3.2)) for x in (3.493, 16.507)])
+    cut = [(3, occ.addCylinder(PX, PY, -17.5, 0, 0, 9.0, RB))] + gap
     ext, _ = occ.cut([(3, blk)], cut)
-    occ.affineTransform(list(vols) + list(pin_v) + list(ext), BG._occ_affine_4x4())
+    vols, _ = occ.fuse(vols, ext)
+    old, pin_v = pin_v, occ.copy(pin_v)                        # the axle after the clamp: body 0 is the clamp, body 1 the axle
+    occ.remove(old, recursive=True)
+    occ.affineTransform(list(vols) + list(pin_v), BG._occ_affine_4x4())
     occ.synchronize()
 
 
@@ -72,7 +85,7 @@ def case(shape="s31", mesh="a", r_end=0.5, ep=True, F=G.PIN):
     c = S.case("s31", "m1")
     h = MESH[mesh]
     c["name"] = f"CB_{shape}_{mesh}_r{int(round(r_end * 100)):03d}" + ("" if ep else "_el")
-    c["geometry"] = {"py": "docs.dryfire.clamp_bore.bore:build", "args": {"shape": shape, "r_end": r_end}, "cache_tag": "cb3_" + G.tag("clamp", "s31")}
+    c["geometry"] = {"py": "docs.dryfire.clamp_bore.bore:build", "args": {"shape": shape, "r_end": r_end, **SHAPES[shape]}, "cache_tag": "cb4_" + G.tag("clamp", "s31")}
     at = lambda p: BG.clamp_to_B(p).tolist()  # noqa: E731
     c["h"], c["high_order_optimize"] = 2.2, 1
     c["refine"] = [dict(at=at([12.0, -4.0, -4.0]), r=6.0, h=1.2), dict(at=at([PX, PY, -13.0]), r=5.0, h=0.9),
@@ -82,13 +95,20 @@ def case(shape="s31", mesh="a", r_end=0.5, ep=True, F=G.PIN):
     for k in (0, 1):
         c["contacts"][k].update(master=pin)
     c["contacts"][0]["slave"]["box"] = _box_loc([6.5, -7.6, -14.6], [13.5, -4.6, -8.99], 0.05)      # each half touches at its own end only
-    c["contacts"][1]["slave"]["box"] = _box_loc([6.5, -11.0, -17.01], [13.5, -7.45, -11.4], 0.05)
+    c["contacts"] = c["contacts"][:2]
+    if "roll" in SHAPES[shape]:                                 # the tapered wall is no longer on the bore's cylinder
+        c["high_order_optimize"] = 0                           # gmsh hangs there on the taper
+        c["contacts"][0]["slave"]["tol"] = 0.12
+    c["contacts"][1]["slave"]["body"] = 0
+    c["ties"] = []
+    c["contacts"][1]["slave"]["box"] = _box_loc([6.5, -11.0, -17.01], [13.5, -7.9, -11.4], 0.05)
     c["fix"] = [fe.fix({"box": _box_loc([5, -12, Z_MID - 0.05], [15, -3, Z_MID + 0.05], 0.0), "body": 1}, "xyz"), c["fix"][2],
                 {**fe.stabilize(at(HOLD), "x", body=0), "rect": [BG.clamp_vec_B([*E, 0]).tolist(), [0.0, 0.0, 1.0]]}]
     k0 = F / G.PIN
     for ld in c["loads"]:
         ld["force"] = [v * k0 for v in ld["force"]]
-    c["material"] = [EP460, "steel", EP460] if ep else ["7075-T6", "steel", "7075-T6"]
+    c["material"] = [EP460, "steel"] if ep else ["7075-T6", "steel"]
+    c["allowable"] = [460.0, 1300.0]
     c["first_inc"] = 0.1
     return c
 
@@ -106,7 +126,7 @@ def main():
             m = build_mesh(normalise(c), c["h"], c["refine"])
             m = m[0] if isinstance(m, tuple) else m
             L = (m.nodes - BG.T_CLAMP) @ BG.R_CLAMP.T
-            for b in range(3):
+            for b in range(2):
                 n = np.unique(m.tets[m.body == b])
                 print(b, len(n), L[n].min(0).round(3), L[n].max(0).round(3), flush=True)
             print("secs", time.time() - t)

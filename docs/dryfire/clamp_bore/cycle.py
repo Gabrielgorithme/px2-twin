@@ -1,6 +1,6 @@
-"""CLAMP-BORE: load, unload to 2 %, load again, unload: what stays after one dry fire and what a second one adds.
+"""CLAMP-BORE: load, unload to 2 %, load again: what stays after one dry fire and what a second one adds.
 
-tools/fe writes one load step; this takes the deck of a finished bore.py solve (same mesh, contacts, material), adds three steps and sends it
+tools/fe writes one load step; this takes the deck of a finished bore.py solve (same mesh, contacts, material), adds two steps and sends it
 through tools/fe's own runner. 2 % of the load stays on so that the contact keeps the clamp in place.
 
     python -m docs.dryfire.clamp_bore.cycle <shape>:<mesh>[:r<end round>]     -> cycle.json
@@ -32,8 +32,8 @@ def deck(text):
     rows = [x.split(",") for x in step[i:j].strip().splitlines()]
     one = lambda k: step[:i] + "".join(f"{n},{d},{float(v) * k:.9g}\n" for n, d, v in rows) + step[j:]  # noqa: E731
     out = head
-    for k in (1.0, LOW, 1.0, LOW):
-        s = one(k).replace("*NODE FILE\n", "*NODE FILE, FREQUENCY=1000\n").replace("*EL FILE\n", "*EL FILE, FREQUENCY=1000\n").replace("*CONTACT FILE\n", "*CONTACT FILE, FREQUENCY=1000\n")
+    for j_, k in enumerate((1.0, LOW, 1.0)):
+        s = (one(k) if j_ == 0 else one(k).replace("\n0.1,1.0\n", "\n0.5,1.0\n")).replace("*NODE FILE\n", "*NODE FILE, FREQUENCY=1000\n").replace("*EL FILE\n", "*EL FILE, FREQUENCY=1000\n").replace("*CONTACT FILE\n", "*CONTACT FILE, FREQUENCY=1000\n")
         out += s
     return out
 
@@ -75,14 +75,14 @@ def main():
         f = r.fields()
         L = (f["nodes"] - BG.T_CLAMP) @ BG.R_CLAMP.T
         S = steps(inp.with_suffix(".frd"), len(L))
-        assert len(S) == 4, len(S)
+        assert len(S) == 3, len(S)
         rr = np.hypot(L[:, 0] - B.PX, L[:, 1] - B.PY)
         n = np.unique(f["tets"][f["body"] == 0])
-        surf = n[(rr[n] < B.RB + 0.003) & (L[n, 2] < -8.49)]
+        surf = n[(rr[n] < B.RB + 0.003) & (L[n, 2] < -8.49) & (L[n, 1] > -7.51)]
         row = dict(key=r["key"], label="simulated, one density", low_load=LOW)
-        for nm, s in zip(("fire 1", "after 1", "fire 2", "after 2"), S):
+        for nm, s in zip(("fire 1", "after 1", "fire 2"), S):
             g = dict(f, peeq=s["PE" if "PE" in s else "PEEQ"][:, :1].ravel(), stress=s["STRESS"], disp=s["DISP"])
-            z = P.zone(g, L, 0, surf)
+            z = P.zone(g, L, 0, surf, P.CLAMP)
             m = P.move(g, L)
             row[nm] = dict(peeq_pct=max(x["peeq_pct"] for x in z["by_depth"]), **{k: v for k, v in z.items() if k != "by_depth"},
                            clamp_move=dict(mm=m[:3].round(4).tolist(), mrad=(1e3 * m[3:]).round(2).tolist()))
