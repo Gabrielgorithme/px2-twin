@@ -535,7 +535,7 @@
    "part": "Axle pin",
    "spot": "6 x 25, bending between the limbs",
    "group": "Axle pins",
-   "limit": 1300.0,
+   "limit": 3150.0,
    "load": "pin",
    "value": {
     "222.5": 1463.35,
@@ -544,16 +544,16 @@
     "1200": 3549.825
    },
    "u": {
-    "222.5": 1.126,
-    "256": 1.186,
-    "313": 1.297,
-    "1200": 2.731
+    "222.5": 0.465,
+    "256": 0.489,
+    "313": 0.535,
+    "1200": 1.127
    },
    "geometry": "his CAD, STEP of 12-22, clamp of 12-23",
    "current": "yes",
    "label": "simulated (beam and rod model in time)",
    "scaling": "contact",
-   "note": "axle_bend/results.json; solved at EA 313, scaled elsewhere. Yield sources read 1400-2200 MPa"
+   "note": "axle_bend/results.json; solved at EA 313, scaled elsewhere. Limit since 12-23: ASP23 at 62 HRC, bend yield read off the steel maker's plot, +-100 (axle_bend/SOURCES.md). Was the needle roller on 1300 MPa (assumed): u 1.13 / 1.19 / 1.30 / 2.73"
   },
   {
    "part": "Cable",

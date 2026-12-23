@@ -15,6 +15,16 @@ plate: line P35 under "Already on hand"), release block (7075, milled), eccentri
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
 
+## What changed for the cam axle (AXLE-BEND, 12-23)
+
+Gabriel 12-23: "Ok if it can reasonably be bought". It can. Nothing ordered.
+- **P17 is now one hard punch, Ø6.00 h6 x 100 in ASP23, No. 63814, 22.55 €** at [Scholz Mechanik](https://shop.scholz-mechanik.de/en/Cutting-punch-DIN-9861-D-SM-1009/10285) (Germany, sells to
+  private buyers, 5 days; price with VAT read 12-23, shipping not shown). One punch gives both axles and a spare.
+- **Why:** a dry fire bends the axle at 1690 MPa (simulated). The needle roller may stay bent (u 0.83 to 1.20); this steel uses 0.54.
+- **How to cut it:** cut from the plain (tip) end: three pieces of about 25.6 with a 0.8-1 mm cut-off wheel, wet and in short touches so the steel doesn't heat, then square each to 24.8-25.0 on a diamond plate and round both ends about R0.5. About 80 of the 100 mm is used; the last 20 mm with the head is scrap (the head is only 45-55 HRC and flares over its last 2.2 mm). Don't touch the ground Ø6: the needles roll on it.
+- **Fallback, P17F:** the old NRB 6 x 25 needle roller (order D). Same size, no cutting, but check it for a bend after a dry fire.
+- New order G, 22.55 € + shipping. Counted total 187.24 → **209.79 €**. The bearing P30 doesn't change.
+
 ## What changed for the sear backer bar and the cam bearing (HW-LIST6, 12-20)
 
 Gabriel 12-20 ~09:05: "Steel bar + new slot (Recommended)" (`run2/lock/7_order_and_later.md`) and "Re-shape + Koyo
@@ -125,7 +135,7 @@ Nothing from this run is machined yet: the HK0608s in your old prototypes stay t
   HK 0608, 4 (2 + 2 spares), 10.24 € each = 40.96 €** at 123roulement (seen 12-14, 15 in stock). SKF rates it C0 1.73
   kN (+5 % over INA). **Ask 123roulement for a quote on HK0608-JTEKT in the same order**: if it comes at a fair price,
   take the Koyo instead (a bearing dealer, so genuine: high confidence).
-- **P17 cam axle is now the NRB 6 x 25 needle roller** (your 12-14 correction), in order D with P10 and P27, 4 (2 + 2
+- (Replaced 12-23 by the ASP23 punch, AXLE-BEND; now the fallback P17F.) **P17 cam axle is now the NRB 6 x 25 needle roller** (your 12-14 correction), in order D with P10 and P27, 4 (2 + 2
   spares), price not read. It must not be longer than about 25.1 (the axle end sits 0.1 mm from the clamp's blind-bore
   floor): don't take a 6 x 25.8. The 6 x 26 dowel pack is out of order C: **77.25 → 66.76 €**.
 - Without the Ø6 pack, the AliExpress Starflash basket for order C (3 x 40 + 5 x 50) would be 63.66 €, 3.10 € under
@@ -197,13 +207,14 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 |---|---|---|---|
 | B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1.5 and Ø2 dowels, threadlocker, HSS flat for the backer bar | **94.22 €** (free delivery on every line; HW-LIST6: P41 out, P42 HSS flat in; PINS-SIMPLE: P19, P20, F03 out; TRIG-STOCK: P04, P24 out; HW-LIST5: P02 the 1.4 mm spring, P41 added); + 8.99 € optional (H01; P07 not needed since HW-LIST5) |
 | C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3 dowel and the trigger plunger), 5 x 36; the Ø4 x 24 stop bolt (P37, price not read, not counted) | **66.76 €** (46.76 € items + 20.00 € shipping, assumed: the France rate is not published) |
-| D | 123roulement.com (France) | cam bearings Koyo (JTEKT) HK0608 (P30, 2, or 4 with spares, quote ref HK0608-JTEKT; the 4 SKF HK 0608 already bought are not to be fitted, P30S), needle rollers Ø6 x 25 (P17, 4), Ø3 x 23.8 (P10, 6), Ø3 x 9.8 (P27, 4) and Ø1 x 5.8 (P23, 12), Loctite 641 10 ml (C01) | **needed, not counted**: Koyo cam bearings on quote (no price shown, 12-20; the SKF 40.96 € is already spent), the other prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each (P23 13.08 €); shipping 5.49 € assumed |
+| D | 123roulement.com (France) | cam bearings Koyo (JTEKT) HK0608 (P30, 2, or 4 with spares, quote ref HK0608-JTEKT; the 4 SKF HK 0608 already bought are not to be fitted, P30S), needle rollers Ø3 x 23.8 (P10, 6), Ø3 x 9.8 (P27, 4) and Ø1 x 5.8 (P23, 12), Loctite 641 10 ml (C01) | **needed, not counted**: Koyo cam bearings on quote (no price shown, 12-20; the SKF 40.96 € is already spent), the other prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each (P23 13.08 €); shipping 5.49 € assumed |
 | F | filament2print.com (Spain) | Flexfill TPU 98A filament for the sear stop block (P40) | **26.26 €** + shipping not read (free from 99 €) |
+| G | Scholz Mechanik (Germany) | cam axles: one ASP23 punch Ø6.00 x 100, No. 63814 (P17, AXLE-BEND) | **22.55 €** + shipping not shown |
 | E | norelem.fr (France) | sear roller: DIN 179 A 4 x 7 x 8 drill bush (P36, 2) | **needed, not counted**: price not read (the DIN 179 page shows from 3.49 €) |
 | not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod, 8.8 only (P29, eBay lead) | prices not read, not counted |
 | out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
-All orders: 94.22 + 66.76 + 26.26 = **187.24 €** (shipping on C assumed, on F not read; was 185.98 € before HW-LIST6, 130.80 € before HW-LIST5), plus order D (the Koyo cam bearings on quote), order E (the sear roller bush P36, not read) and the safety bolt stock P28, P29 (not read).
+All orders: 94.22 + 66.76 + 26.26 + 22.55 = **209.79 €** (shipping on C assumed, on F and G not read; was 187.24 € before AXLE-BEND, 185.98 € before HW-LIST6, 130.80 € before HW-LIST5), plus order D (the Koyo cam bearings on quote), order E (the sear roller bush P36, not read) and the safety bolt stock P28, P29 (not read).
 
 Tools (separate list, `TOOLS_LIST.md`): 132.55 € for all seven, 54.09 € for the two that can't be skipped (T02, the Ø6.5 reamer, out: TRIG-STOCK).
 
@@ -350,8 +361,8 @@ is too short to cut from its stock (the longest Ø3, 33, leaves 6 mm after the 1
 | 2 | 2 x 25, 10 pcs (Amazon) | 25 as bought (1, pin C, PINS-SIMPLE), 10 (1), 10.3 (1, P22 sear roller axle, SEAR-BUSH) | 3 of 10 | 2 (no grinding) | 14.80 → **7.40** |
 | 3 | 3 x 40, 500 pcs (Schraubenluchs) | 33 (2), 27 (1), 24 (2: nut stop, pin D; the sear stop's left, HW-LIST5), 10 (4), 7.5 (2), 6.5 (1, plunger, TRIG-STOCK) | 12 of 500 | 12 | 56.93 (today 57.35) → **35.82** |
 | 5 | 5 x 36, 100 pcs (Schraubenluchs) | 33 (1) | 1 of 100 | 1 (or grind 3 mm) | 15.78 (Amazon.de) → **10.94** |
-| 6 | none: the cam axles are NRB 6 x 25 needle rollers (P17, order D, HW-LIST4) | - | - | - | 10.40 → 0 |
-| | | | | **17 cuts** | **112.71 → 79.45** (68.96 since HW-LIST4: no Ø6 pack; 61.56 since PINS-SIMPLE: the Ø1 pin comes from P06) |
+| 6 | ASP23 punch 6.00 x 100 (P17, order G, AXLE-BEND) | 25 (2, + 1 spare) | 1 of 1 | 3 | 10.40 → 0 → **22.55** |
+| | | | | **20 cuts** | **112.71 → 79.45** (before AXLE-BEND's 22.55; 68.96 since HW-LIST4: no Ø6 pack; 61.56 since PINS-SIMPLE: the Ø1 pin comes from P06) |
 
 Cheaper than the first pass for Ø2 and Ø3; Ø1, Ø1.5, Ø5 and Ø6 already had one length each. The Ø3 one-length option
 wins because the 3 x 40 pack of 500 (the only one sold) was already needed for the two 3 x 33 pins. Today's re-read
@@ -371,7 +382,8 @@ price: the Koyo is a quote, asked with this order.
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
 | P30 | **Cam bearing Koyo (JTEKT) HK0608** (HW-LIST6, Gabriel 12-20 "Re-shape + Koyo") | One pressed in each cam's Ø10 bore; the cam turns on its needles round the Ø6 needle-roller axle (P17). | Koyo (JTEKT) HK0608, 6 x 10 x 8, C0 1.95 kN, Cr 2.34 kN (read on the page 12-20): ask the quote, ref HK0608-JTEKT (genuine only; no unbranded HK lot). At the 190 gr design-case shot the axle peak is 1814 N (DRYFIRE-REJUDGE, simulated load / catalogue rating): **u 0.93**; dry fire C0/F 0.43 (axle 4534 N). Kept under the inspection rule below. Spares: ask for 2 more Koyo in the quote; the SKF HK 0608 already bought are over their rating (P30S) | 2 / 2 | [HK0608-JTEKT](https://www.123roulement.com/roulement-palier/roulement-aiguilles/douille/hk0608-jtekt) (quote only) | per piece | not read (quote only) |
-| P17 | **Needle roller 6 x 25 (cam axle)** | Held in the two LimbClamp blind bores; the cam bearing rolls on it (its inner raceway). | ISO 3096 NRB 6 x 25 (your ref NRB-6X25), Ø6 0/−0.010, ≥ 58 HRC, used as bought; not longer than about 25.1 (no 6 x 25.8) | 2 / 4 (2 spare) | same page as P10 | per piece | not read |
+| P17 | **Cam axle 6 x 25, cut from one ASP23 punch** (order G, AXLE-BEND) | Held in the two LimbClamp blind bores; the cam bearing rolls on it (its inner raceway). | DIN 9861 form D, SM 1009, Ø6.00 h6 x 100, **ASP23** (not HSS), No. 63814, shank 64 ± 2 HRC. Cut to 24.8-25.0 from the tip end, wet; keep the last 20 mm by the head out; ends rounded about R0.5; never longer than 25.1 | 2 / 1 punch (3 axles) | [Scholz SM 1009](https://shop.scholz-mechanik.de/en/Cutting-punch-DIN-9861-D-SM-1009/10285) | 1 | **22.55** + shipping |
+| P17F | Fallback for P17: needle roller 6 x 25 | Same place, no cutting. May stay slightly bent after a dry fire (u 0.83 to 1.20, simulated). | ISO 3096 NRB 6 x 25 (your ref NRB-6X25), Ø6 0/−0.010, ≥ 58 HRC, used as bought; not longer than about 25.1 (no 6 x 25.8) | 0 / 0 (4 if P17 can't be had) | same page as P10 | per piece | not read |
 | P10 | Needle roller 3 x 23.8 | Pivot pins of the nut, sear and trigger, bonded into the plates; the parts turn on them. | ISO 3096 / DIN 5402-3 NRB-3X23.80, Ø3 0/−0.010, ≥ 58 HRC, used as bought | 3 / 6 | [aiguilles](https://www.123roulement.com/accessoire/bille-aiguille/aiguille) (listed as AIGUILLE NRB-3X23.80-INA) | per piece | not read |
 | P27 | Needle roller 3 x 9.8 | Sear nose dowel: the latch contact the nut's catch pushes on. Pressed into an R7 nose hole (sear drawing, follow-up); until that drawing note exists, use an m6 dowel from P14 | ISO 3096 NRB-3X9.80, Ø3 0/−0.010, ≥ 58 HRC | 1 / 4 | same page | per piece | not read |
 | P32 | Plain bush CuSn8 6/10 x 8 (optional) | Fallback for the HK0608 (P30) if the cam pivots get notchy: pressed into each cam's Ø10 bore instead of the needle bearing; the cam turns on the Ø6 needle-roller axle. | solid CuSn8 (not sintered, not wrapped), d 6 x D 10 x L 8; bearing margin 3.29 at a 154 gr shot E40 (3.45 at L 8.4, AS-SIZE-FE) | 2 / 2 | [bagues bronze](https://www.123roulement.com/accessoire/bague/bronze) | per piece | not read, not in the total (no 6 x 10 x 8 price found 12-14) |
@@ -452,13 +464,13 @@ Total: **26.26 €** + shipping (not read).
   after the first shooting session (POM settles). Not more: at a full M4 hand torque the spacer sees up to 76 MPa.
   Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.
 - **Cam bearings Koyo HK0608 (P30; don't fit the SKF HK 0608, P30S):** press one into each new cam's Ø10 bore, stamped end against a stepped press pin,
-  flush with or just under the hub face (the cam has only 0.4 mm to the clamp each side). Then slide the needle-roller
-  axle (P17, NRB 6 x 25) through by hand: it should turn freely with no play you can feel; if it binds, try another
+  flush with or just under the hub face (the cam has only 0.4 mm to the clamp each side). Then slide the
+  axle (P17, cut from the ASP23 punch) through by hand: it should turn freely with no play you can feel; if it binds, try another
   axle. **After each shooting session and after any dry fire**, unload the bow and turn each cam by hand: it must turn
   smoothly. A notchy feel means dented needles and axle (every shot loads the bearing close to its static
   rating: the Koyo HK0608 is the build bearing, u 0.93 at the 190 gr shot (axle 1814 N, simulated
   load / catalogue rating); a dry fire goes past it (C0/F 0.43); Schaeffler asks C0/F 3; kept
-  under this inspection rule, BOW-PAPER): turn the 6 mm needle-roller axle a quarter turn (fresh raceway) or replace
+  under this inspection rule, BOW-PAPER): turn the 6 mm axle a quarter turn (fresh raceway) or replace
   it, and replace the cup with a spare Koyo. If it comes back notchy quickly, swap to the CuSn8 bush (P32, optional).
 
 ## Being redesigned for stock hardware (out of the totals)
