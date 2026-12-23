@@ -1565,6 +1565,29 @@
    "audit": "full"
   },
   {
+   "id": "AXLE-LENGTH-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 4,
+   "deps": [
+    "AXLE-BEND"
+   ],
+   "dep_reason": {
+    "AXLE-BEND": "the length, the end rounds and P17"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The cam axle 1.1 mm longer in his CAD, so the limb clamps can't press on the cam",
+   "spec": "run2/specs/AXLE-LENGTH-CAD.md",
+   "acceptance": [
+    "Both axles 26.1 mm with R1 ends in his CAD with a backup, gaps to the four bore floors read back, 0 interferences, the fit-at-assembly note in the build sheet."
+   ],
+   "est_h": 0.7,
+   "mem_class": "sw",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-LAST",
    "tier": 2,
    "mode": "auto",
@@ -1580,9 +1603,11 @@
     "CLAMP-BORE",
     "STOP-BLOCK-KEEP",
     "CUSHION-ONE-OP",
-    "CAM-DRYPROOF-CAD"
+    "CAM-DRYPROOF-CAD",
+    "AXLE-LENGTH-CAD"
    ],
    "dep_reason": {
+    "AXLE-LENGTH-CAD": "it saves both cam axles; one resync after the last edit",
     "CAM-DRYPROOF-CAD": "it saves his cams again; one resync after the last edit",
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
     "SEAR-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
