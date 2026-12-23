@@ -1,0 +1,146 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "cdp_today_dry_scr": {
+   "slot": "cdp_today_dry_scr",
+   "key": "47d7732ea4f81f52",
+   "name": "cdp_today_dry_scr",
+   "where": "winder",
+   "peak_vm": 658.1932978141224,
+   "peak_at": [
+    -76.6603843540002,
+    82.36234421773037,
+    23.521762758279642
+   ],
+   "u": 1.4308549952480922,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.011550109830453984,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T15:35:05"
+  },
+  "cdp_c1_dry_scr": {
+   "slot": "cdp_c1_dry_scr",
+   "key": "cf2a7236f18f9d1b",
+   "name": "cdp_c1_dry_scr",
+   "where": "winder",
+   "peak_vm": 571.4407315394135,
+   "peak_at": [
+    -78.65052588555325,
+    75.13458266249111,
+    25.417206999999998
+   ],
+   "u": 1.24226245986829,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.010731972209504037,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T15:39:12"
+  },
+  "cdp_c4_dry_scr": {
+   "slot": "cdp_c4_dry_scr",
+   "key": "868d8cbb0a3d12e8",
+   "name": "cdp_c4_dry_scr",
+   "where": "winder",
+   "peak_vm": 958.3416532737778,
+   "peak_at": [
+    -62.10742059316084,
+    72.2326545875509,
+    22.551588507705123
+   ],
+   "u": 2.0833514201603864,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.00980226483856639,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T15:45:32"
+  },
+  "cdp_d5_dry_scr": {
+   "slot": "cdp_d5_dry_scr",
+   "key": "0471a8394b5fb3b3",
+   "name": "cdp_d5_dry_scr",
+   "where": "local",
+   "peak_vm": 588.842479350401,
+   "peak_at": [
+    -79.0791571173723,
+    75.21318517171737,
+    25.417206999999998
+   ],
+   "u": 1.2800923464139153,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.011262364780045626,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:04:10"
+  },
+  "cdp_d8_dry_scr": {
+   "slot": "cdp_d8_dry_scr",
+   "key": "9378b28440b1ac51",
+   "name": "cdp_d8_dry_scr",
+   "where": "local",
+   "peak_vm": 554.296319375377,
+   "peak_at": [
+    -78.21475734278746,
+    75.13160533429537,
+    25.417206999999998
+   ],
+   "u": 1.204991998642124,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.010339214027575096,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:19:24"
+  },
+  "cdp_d9_dry_scr": {
+   "slot": "cdp_d9_dry_scr",
+   "key": "758d178282def248",
+   "name": "cdp_d9_dry_scr",
+   "where": "local",
+   "peak_vm": 592.0565611677102,
+   "peak_at": [
+    -79.0791571173723,
+    75.21318517171737,
+    25.417206999999998
+   ],
+   "u": 1.2870794807993702,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.010381469759537435,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:22:45"
+  },
+  "cdp_m1_dry_scr": {
+   "slot": "cdp_m1_dry_scr",
+   "key": "43ef6a697c0d677b",
+   "name": "cdp_m1_dry_scr",
+   "where": "local",
+   "peak_vm": 554.3218319784517,
+   "peak_at": [
+    -78.21475734278746,
+    75.13160533429537,
+    25.417206999999998
+   ],
+   "u": 1.205047460822721,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.012393629901795421,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:34:04"
+  }
+ }
+}

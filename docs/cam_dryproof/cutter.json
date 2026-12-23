@@ -1,0 +1,183 @@
+{
+ "c4": {
+  "string post": {
+   "shank_to_own_flange_mm": 0.05,
+   "leg_runs_cut_by_it": [
+    true,
+    true
+   ],
+   "shank": {
+    "gap_mm": 0.148,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 3.9
+   },
+   "head": {
+    "gap_mm": 0.092,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 3.57
+   }
+  },
+  "cable post": {
+   "shank_to_own_flange_mm": 0.05,
+   "leg_runs_cut_by_it": [
+    false,
+    true
+   ],
+   "shank": {
+    "gap_mm": 1.679,
+    "at": "arc 313 deg",
+    "z": -4.15
+   },
+   "head": {
+    "gap_mm": 0.131,
+    "at": "arc 313 deg",
+    "z": -2.1
+   }
+  }
+ },
+ "label": "geometry; head thickness 3 mm assumed",
+ "today": {
+  "string post": {
+   "shank_to_own_flange_mm": 0.05,
+   "leg_runs_cut_by_it": [
+    true,
+    true
+   ],
+   "shank": {
+    "gap_mm": 0.151,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 3.9
+   },
+   "head": {
+    "gap_mm": 0.088,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 0.63
+   }
+  },
+  "cable post": {
+   "shank_to_own_flange_mm": 0.05,
+   "leg_runs_cut_by_it": [
+    true,
+    true
+   ],
+   "shank": {
+    "gap_mm": -0.149,
+    "at": "leg from 313 deg, 4.6 mm",
+    "z": -3.9
+   },
+   "head": {
+    "gap_mm": -0.21,
+    "at": "leg from 313 deg, 4.6 mm",
+    "z": -3.57
+   }
+  }
+ },
+ "d1": {
+  "string post": {
+   "shank_to_own_flange_mm": 0.05,
+   "leg_runs_cut_by_it": [
+    true,
+    true
+   ],
+   "shank": {
+    "gap_mm": 0.15,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 3.9
+   },
+   "head": {
+    "gap_mm": 0.088,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 0.63
+   }
+  },
+  "cable post": {
+   "shank_to_own_flange_mm": 0.05,
+   "leg_runs_cut_by_it": [
+    false,
+    true
+   ],
+   "shank": {
+    "gap_mm": 1.679,
+    "at": "arc 313 deg",
+    "z": -4.15
+   },
+   "head": {
+    "gap_mm": 0.132,
+    "at": "arc 313 deg",
+    "z": -2.1
+   }
+  }
+ },
+ "d9": {
+  "string post": {
+   "shank_to_own_flange_mm": 0.05,
+   "leg_runs_cut_by_it": [
+    true,
+    true
+   ],
+   "shank": {
+    "gap_mm": 0.15,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 4.15
+   },
+   "head": {
+    "gap_mm": -0.224,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 2.1
+   }
+  },
+  "cable post": {
+   "shank_to_own_flange_mm": 0.05,
+   "leg_runs_cut_by_it": [
+    false,
+    true
+   ],
+   "shank": {
+    "gap_mm": 1.702,
+    "at": "arc 313 deg",
+    "z": -3.65
+   },
+   "head": {
+    "gap_mm": 0.13,
+    "at": "arc 313 deg",
+    "z": -0.63
+   }
+  }
+ },
+ "m1": {
+  "string post": {
+   "shank_to_own_flange_mm": 0.05,
+   "leg_runs_cut_by_it": [
+    true,
+    true
+   ],
+   "shank": {
+    "gap_mm": 0.15,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 4.15
+   },
+   "head": {
+    "gap_mm": -0.224,
+    "at": "leg from 195 deg, 3.0 mm",
+    "z": 2.1
+   }
+  },
+  "cable post": {
+   "shank_to_own_flange_mm": 0.05,
+   "leg_runs_cut_by_it": [
+    false,
+    true
+   ],
+   "shank": {
+    "gap_mm": 1.702,
+    "at": "arc 313 deg",
+    "z": -3.65
+   },
+   "head": {
+    "gap_mm": 0.13,
+    "at": "arc 313 deg",
+    "z": -0.63
+   }
+  }
+ }
+}
