@@ -1,5 +1,5 @@
 """DRYFIRE-GAINS: the two pictures, cut from the CAD exports.
-    python -m docs.dryfire.gains.cards    -> docs/cards/DRYFIRE-GAINS_done.png (knob lip, old against new), DRYFIRE-GAINS_clamp.png"""
+    python -m docs.dryfire.gains.cards    -> docs/cards/DRYFIRE-GAINS_done.png (knob lip, old against new), DRYFIRE-GAINS_clamp.png (limb clamp, old against new)"""
 from pathlib import Path
 
 import gmsh
@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle, PathPatch
+from matplotlib.patches import PathPatch
 from matplotlib.path import Path as P
 
 REPO = Path(__file__).resolve().parents[3]
@@ -62,17 +62,17 @@ def done():
 
 
 def clamp():
-    t = cut(CAD / "LimbClamp_g1.step", "x", 10.66)
+    old, new = (cut(CAD / f"LimbClamp_{k}.step", "x", 10.66) for k in ("g1", "s31"))
     fig, ax = plt.subplots(figsize=(12, 7), dpi=100)
-    draw(ax, t, 2, 1, fc="#aab4be")
-    ax.add_patch(plt.Rectangle((-17, -10.75), 7.9, 6.0, fc="#dfe5ea", ec="#7c8894"))
-    ax.text(-13.0, -7.6, "cam axle", fontsize=18, ha="center", va="center", color="#44505c")
-    ax.text(2, 0.0, "limb goes in this slot", fontsize=18, ha="center", va="center", color="#44505c")
-    ax.add_patch(Circle((-9.9, -2.62), 0.55, fc="#d62728", ec="none"))
-    ax.annotate("here", (-9.5, -2.2), (-5.5, 1.3), fontsize=26, weight="bold", color="#a61b1c", ha="center", arrowprops=dict(arrowstyle="-|>", color="#a61b1c", lw=2))
-    ax.set(xlim=(-18.5, 17), ylim=(-11.2, 5.2), aspect="equal")
+    draw(ax, new, 2, 1, fc="#e67e22")
+    draw(ax, old, 2, 1, fc="#aab4be")
+    ax.text(-13.6, -5.7, "cam axle goes here", fontsize=18, ha="center", va="center", color="#44505c")
+    ax.text(-10.0, -1.3, "limb goes in this slot", fontsize=18, ha="center", va="center", color="#44505c")
+    ax.text(-12.6, -3.4, "old (grey)", fontsize=18, ha="center", va="center", color="#20262c")
+    ax.annotate("new metal\n0.1 mm", (-10.6, -4.77), (-12.2, -6.95), fontsize=26, weight="bold", color="#b34f08", ha="center", va="center", arrowprops=dict(arrowstyle="-|>", color="#b34f08", lw=2))
+    ax.set(xlim=(-16.6, -3.4), ylim=(-7.75, -0.6), aspect="equal")
     ax.axis("off")
-    fig.suptitle("Limb clamp, cut open: one dry fire leaves this spot\nstretched by 0.1 %, up to 0.3 mm deep. By calculation, nothing breaks.", fontsize=21)
+    fig.suptitle("Done: 0.1 mm more metal between the limb and the cam axle.\nBy calculation, a dry fire no longer stretches the clamp there.", fontsize=21)
     fig.savefig(REPO / "docs/cards/DRYFIRE-GAINS_clamp.png", facecolor="white")
 
 

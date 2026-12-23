@@ -1,5 +1,27 @@
 # DRYFIRE-GAINS: the dry-fire shape gains, in his CAD since 2026-12-23
 
+## Session 2 (2026-12-23 14:34-14:50): limb slot 0.10 mm further from the cam axle, and the lower clamps caught up
+
+Backup: `C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-23_DRYFIRE-GAINS_run2_round2.zip`. Five files differ from it: `LimbClamp`,
+`MirrorLimbClamp`, `SDSliderTest/MirrorLimbClamp1`, `A. Cam`, `MirrorA. Cam`. All 0 rebuild errors, sketches fully defined, no broken mate. Hashes: `readback.json`.
+
+- `clamp_shift_edit.py`: `LimbClamp` `D3@Sketch1` 3.0 -> 3.1, 4502.861 -> 4577.968 mm3. The slot stays put in the part; the outer face on the axle's side,
+  the bore and the cap's seat move 0.1 mm away from it. Axle centre to limb centre plane 7.75 -> 7.85.
+- **Error of session 1, fixed:** `LimbClamp` has two configurations, `Default` (upper clamps) and `Lower` (lower clamps). Session 1 changed `Default` only,
+  so two of the four clamps still had the old bore and fillet, and `MirrorLimbClamp1` (the lower right clamp, in `SDSliderTest`) was never rebuilt.
+  `clamp_lower_edit.py` gives `Lower` all three values: 4474.313 -> 4578.042 mm3. `Lower` is `Default` mirrored about x = 10 (checked by boolean), so one
+  solve covers both. The knob, holder, Tensioner and cams have one configuration each: not affected.
+- `MirrorLimbClamp` 4502.793 -> 4577.900, `MirrorLimbClamp1` 4474.171 -> 4577.900 (`Lower` 4577.904), both rebuilt and saved.
+- `MirrorA. Cam`: eight components are fixed, not mated (`MirrorLimbClamp1-3`, `MirrorLimbClampSpacer-2`, washers 2-4, nuts 2-4). Moved +0.1 mm in y with the
+  clamp and fixed again; without it the lower clamp cut 0.1 mm into its cap and the axle. `A. Cam` follows its mates. Both **saved**, so that the new positions are on file.
+- The full PX2 was not opened. Its mates (read 12-07) hold the clamp's slot on the limb, so the cam group follows by 0.1 mm.
+- Rehearsal: on local copies (Winder's SolidWorks was not running); the solved STEP equals the saved shape (boolean difference 0.0 mm3).
+- Clearances: cam to clamp 0.40 and cam to cap 0.40 (axial, unchanged), axle to bore 0.025, M4 nut 0.75, bearing 0.60, as before. Hits: screw threads and the
+  0.07 mm3 countersink only, as before. Limb in the slot: 5.00 in 5.10, unchanged. Cam group to the rest (`axle_group.py`): limb 2.42, string 1.83, cable
+  1.35 mm, none smaller. The M4x14 grip grows 0.1 mm; the tip pin sits 0.2 mm below the far face (0.1 before).
+
+## Session 1
+
 **Applied 2026-12-23 11:25-11:50, 0 rebuild errors.** Backup: `C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-23_DRYFIRE-GAINS_run2.zip`.
 Against it, 7 of 208 CAD files differ: the four parts below, `MirrorLimbClamp`, `LeftCam`, `MirrorLeftCam`. New hashes, volumes and dimensions
 read from the saved files: `readback.json`. Assemblies `A. Handles`, `A. Cam`, `MirrorA. Cam`, `A. Riser` opened, rebuilt (0 errors, no broken mate) and

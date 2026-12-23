@@ -1,8 +1,11 @@
 {
  "label": "CAD read-back of the saved files, 2026-12-23, SolidWorks 33.5.0; every part 0 rebuild errors, no under-defined sketch",
  "CableKnob": {"sha256": "46afc14e1a9803d4f1f11911dbdc55e6eb41b4f40ab5ad86ba45aab86b3f5f6a", "volume_mm3": 328.77, "Near C'Sink Dia.@Sketch3": 11.8},
- "LimbClamp": {"sha256": "0354373e825a7294a659b8b5beb1d968ed967d550f5bb61b8ed58b1a689927e8", "volume_mm3": 4502.861, "D1@Cut-Extrude1": 8.5, "D1@Fillet1": 8.0},
- "MirrorLimbClamp": {"sha256": "87e6e32da50493ac904923c069cc2556f7eeb1b1285f8be2f9086e1ab83b62cc", "volume_mm3": 4502.793},
+ "LimbClamp": {"sha256": "d8b72cd8287239e49433c43a5a27e4ddff40de441137f08b856dba827ad63f67", "Default": {"volume_mm3": 4577.968, "D1@Cut-Extrude1": 8.5, "D1@Fillet1": 8.0, "D3@Sketch1": 3.1}, "Lower": {"volume_mm3": 4578.042, "D1@Cut-Extrude1": 8.5, "D1@Fillet1": 8.0, "D3@Sketch1": 3.1}},
+ "MirrorLimbClamp": {"sha256": "a9ffa3297ba79c4a67097092f6d72bfd30b6d6bd550feac7170e847721e42b3a", "volume_mm3": 4577.9},
+ "SDSliderTest/MirrorLimbClamp1": {"sha256": "a31d2ec2171d7b89f90bdac623182275dd340734f802371c45ded0f3ddee18a1", "volume_mm3": {"Default": 4577.9, "Lower": 4577.904}},
+ "A. Cam": {"sha256": "bd202978865bf92f15317b4c93b8a15fec73d0476081a87f44a941b5184d8e0f", "clamp_to_axle_mm": 7.85},
+ "MirrorA. Cam": {"sha256": "24d2af4814132a2fc2dbc0f2487b1089ff747242a3fde1ddf7d5eb8351c4c7b4", "clamp_to_axle_mm": 7.85},
  "RearLimbHolder": {"sha256": "172024659f297654352e39a6f7c0aee70f84e47526390b932de4baeddeb53882", "volume_mm3": 10246.013, "D1@Fillet3": 5.0},
  "Tensioner": {"sha256": "b1686a72be64ebfde8e0203cb2e320601ab6aa07c6b54ffbc6c214db094175e2", "volume_mm3": 21312.323, "D12@Sketch6": 3.25},
  "LeftCam": {"sha256": "21f2ec8e7b1ef6eea253fcf26f1cb84938c0c8785abe75ad7b40bad11eae39b2", "volume_mm3": 6311.718, "D1@Fillet_GrooveEnd_R02": 0.2},
