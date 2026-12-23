@@ -2,7 +2,7 @@
 
 ## Why
 Gabriel 2026-12-23: "Wondering if it's possible to study cams that would survivre a dry fire, at the price of energy efficiency maybe due to added mass". The stronger cam (CAM-STRONGER-CAD) still reaches u 1.42 on yield at the real cord's dry fire: a small permanent mark, accepted 12-13. This is a study: his CAD, the 11 J floor and the accepted mark do not change; he picks from the result.
-Second point, same message: his T-cutter's head is **6 mm**, shank 3 mm (his words). Every cam groove is 1.5 mm deep, so the shank has no room to the outer rim beside it (gap -0.01 to 0.00 mm over all free cutter positions, both sides; 0.19 with the 6.4 mm head DRY-LOADS assumed). Script: `C:/PX2work/run2_state/coord_watch/cam_cutter/depth6.py` (copy it into `docs/cam_dryproof/`).
+His T-cutter (12-23): head 6 mm, shank "actually 2.9mm or something it's fine". So the grooves stay as drawn, 1.5 mm deep; the shank passes the outer rim with about 0.05 mm. No groove or rim fix is wanted.
 
 ## Inputs to use, not re-derive
 - Shape today: the export of the saved cam (`docs/cad/CAM-STRONGER-CAD/`, `docs/handoffs/CAM-STRONGER-CAD.md`), its FE route `docs/cam_stronger/run_fe_bal.py` and copy-shape route `docs/cam_stronger/shapes.py`, energy route `docs/cam_stronger/energy.py`, clearances `clear.py`, `envelope.py`.
@@ -20,12 +20,11 @@ Ledger #23, #24, #26, #28, #33, #33b; `run2/lock/2_build.md` "Dry fire" (12-12, 
 
 ## Numeric rules
 - Survives: no yield at 460 MPa (7075-T6; Ti and steel on their own sourced yield) at cable 3481 N, on two mesh densities. Report the 0.85 target beside it.
-- Every face reachable with his tools: T-cutter head 6 mm, shank 3 mm, full-radius edge (3 mm thick is assumed, say so); corner-radius end mills r 0.2, 0.5, 0.75; ball end mills; 3-axis.
+- Every face reachable with his tools: T-cutter head 6 mm, shank 2.9 mm, full-radius edge (3 mm thick is assumed, say so); no groove deeper and no rim wider than today; corner-radius end mills r 0.2, 0.5, 0.75; ball end mills; 3-axis.
 - 0.2 mm between moving outlines (guideline); string and cable tracks (shape and radius) unchanged.
-- Room for the cable and string in a groove: state the rim depth left if a rim is trimmed.
 
 ## Steps
-1. **The 6 mm cutter.** Two fixes on a copy: the shank-side rim 0.2 mm smaller (the outline of the outer flange only), or grooves 0.2 mm shallower with the track radius kept. For each: gap for the shank, cord support left (cord radii 1.34 served, 1.12 cable), effect on the look from outside, on stress at the grooves and posts. Pick one and write its edit steps for LeftCam and MirrorLeftCam. Output: one line and a table.
+1. **Cutter model.** `docs/dryfire/cutter_envelope.py` with head 6 mm and shank 2.9 mm: free gap round both posts on today's cam, as the baseline every candidate is compared with. Output: two numbers.
 2. **Where the metal is short.** Every spot over u 0.8 at 3481 N on today's cam, and which kind of lever each follows (plate thickness, local pad, post foot, window size). Output: ranked table.
 3. **7075 with more mass.** A family of about four shapes from light to heavy: thicker middle plate and pads, smaller or fewer windows, thicker outer faces, post foot up to what the cutter allows, metal taken back where stress is low. Room first: overall thickness against the limb clamps (0.4 mm today), strings, plates; name what else would have to move. Screen coarse, linear. Output: u, mass, inertia per shape.
 4. **Other routes, one line to one screen each:** steel pin in the string post (his own 12-13 idea), Ti-6Al-4V with the new shape, 7075 cam with a steel insert at the worst spot. What it costs to make, whether his mill does it.
@@ -34,7 +33,7 @@ Ledger #23, #24, #26, #28, #33, #33b; `run2/lock/2_build.md` "Dry fire" (12-12, 
 7. One picture, quick style: energy kept against dry-fire survival, three choices at most in plain words (keep today's cam, middle, dry-fire proof).
 
 ## Done when
-Gabriel can read what a dry-fire-proof cam costs in joules, grams and machining, or why none exists within his tools and the room; and the 6 mm cutter has a chosen fix with edit steps.
+Gabriel can read what a dry-fire-proof cam costs in joules, grams and machining, or why none exists within his tools and the room.
 
 ## Size and budget
 - Size: 4 agent-hours.

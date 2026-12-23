@@ -1689,10 +1689,10 @@
     "CAM-STRONGER-CAD": "today's cam and the solve route that fits this PC"
    },
    "tests": "tests/test_line_endings.py",
-   "title": "Study: a cam that survives a dry fire without bending, and what it costs in bolt energy; and grooves his 6 mm T-cutter can cut without the shank rubbing",
+   "title": "Study: a cam that survives a dry fire without bending, and what it costs in bolt energy",
    "spec": "run2/specs/CAM-DRYPROOF.md",
    "acceptance": [
-    "Curve of dry-fire u (3481 N, own load per candidate) against bolt energy with today's cam and the 11 J line; best candidate on two densities or the reason none exists; a chosen fix for the 6 mm cutter with edit steps; one simple picture; his CAD unchanged."
+    "Curve of dry-fire u (3481 N, own load per candidate) against bolt energy with today's cam and the 11 J line; best candidate on two densities or the reason none exists; one simple picture; his CAD unchanged."
    ],
    "est_h": 4.0,
    "mem_class": "heavy",
