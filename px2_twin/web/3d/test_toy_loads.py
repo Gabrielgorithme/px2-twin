@@ -628,10 +628,11 @@ def test_first_pull_loads_in_steps(twin_server):
         c.js(CONTACT_JS)
         c.js("PX2V.toy.reset('rest'); PX2V.toy.grab('lever')")
         t0, k, done = time.time(), 0, False
-        while time.time() - t0 < 240 and not done:  # pull to 45 deg and hold until every record is loaded and built
+        while time.time() - t0 < 240 and not done:  # pull to 45 deg and hold until every record is loaded, built and drawn
             k += 1
             c.js(f"PX2V.toy.frame(1/20, {min(45.0, 45.0 * k / PULL_FRAMES)})")
-            done = k > PULL_FRAMES and c.js("__pc.loaded() && __pc.read().every((r) => r.built)")
+            # built, and drawn since: a record built after the last frame has its peak only in the next one (peak pending)
+            done = k > PULL_FRAMES and c.js("__pc.loaded() && __pc.read().every((r) => r.built && !r.pending)")
             time.sleep(0.05)
         tasks = main_tasks(trace_stop(c))
         up = c.js(UPLOAD_JS)

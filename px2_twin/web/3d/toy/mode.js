@@ -152,8 +152,8 @@ const NOTE_SHOT = (f, R) => f && f.record.blocked ? `The trigger reached its bre
   carriage), so nothing was fired: the string stays on the nut and the trigger goes back to rest. Push the lever fully
   home, then shoot.` : f && f.record.shot && f.record.shot.started === false ? `The trigger reached its break, but no shot was fired:
   ${esc(f.record.shot.why)}. The string stays on the nut and the trigger goes back to rest. Shoot again; the lever is free.` : `The sear has let the nut go (the break). The nut
-  and sear opening is a <b>separate model</b>: TRIG-STOPS' release model (nut, sear and string, rigid bodies, frictionless,
-  ${R.rr.bolt_gr} gr bolt assumed), played on the shot's clock: the sear reaches its stop ${R.events.sear_stop_ms.toFixed(2)} ms and
+  and sear opening is a <b>separate model</b>: TRIG-STOPS' release model (nut and sear, rigid bodies, frictionless),
+  driven by this shot's own string and played on the shot's clock: the sear reaches its stop ${R.events.sear_stop_ms.toFixed(2)} ms and
   the nut ${R.events.nut_stop_ms.toFixed(2)} ms after the break. The shot sim releases the string instantly; the release model
   estimates the opening's own cost at about -0.010 of efficiency (assumed), not in the shot's numbers. From the break on
   the lever and the latch do not respond until the bolt has left; the trigger itself stays live against its spring.`;
@@ -318,7 +318,15 @@ export async function enterPlay(api) {
 
   // ---------------------------------------------------------------- TOY-TRIG: the trigger's own core and frame loop
   if (Math.abs(TT.h - TRIG_H_S) > 1e-15) throw new Error(`trigger pack substep ${TT.h} s, Play runs ${TRIG_H_S} s`);
-  const RR = replayTables(tpack);
+  // the release of a shot: its own pack's (nut and sear driven by that shot's string); with no shot pack, the trigger
+  // pack's (TRIG-STOPS' run with a string of its own), which nothing draws
+  const RR0 = replayTables(tpack.manifest.release_replay), releases = new WeakMap();
+  const releaseOf = (P) => {
+    if (!P) return RR0;
+    if (!releases.has(P)) releases.set(P, replayTables(P.pack.release));
+    return releases.get(P);
+  };
+  const RR = () => releaseOf(shot.pack());
   const tPresets = { rest: {}, half_draw: {}, cocked: { latched: true } };
   const tmodels = () => [triggerModel(TT, { presets: tPresets })];
   const tcore = new ToyCore({ h: TRIG_H_S, models: tmodels() });
@@ -530,7 +538,7 @@ export async function enterPlay(api) {
     tloop.setSlow(TRIG_SLOWS[(i + 1) % TRIG_SLOWS.length]);
     shownTTime = null;
   });
-  $("toy-shot-mark").addEventListener("click", () => toggleNote("shot", NOTE_SHOT(lastFired, RR), $("toy-shot-mark")));
+  $("toy-shot-mark").addEventListener("click", () => toggleNote("shot", NOTE_SHOT(lastFired, releaseOf(shot.pack() || lastPack)), $("toy-shot-mark")));
   // TOY-SHOT: the bolt, the EA, the shot's time scale and its markers
   $("toy-load").addEventListener("click", () => toggleLoad(true));
   $("toy-slide-mark").addEventListener("click", () => toggleNote("slide", NOTE_SLIDE, $("toy-slide-mark")));
@@ -635,7 +643,7 @@ export async function enterPlay(api) {
     const lt = core.state.parts.latch, tp = tcore.state.parts.trigger, p = core.state.parts.lever;
     const P0 = shot.pack();
     return { holder: lt.holder, xR: pl ? pl.xR : null, theta: p.x, latch: lt.latch, latchT: lt.t, phi: tp.x, trigLatched: !!tp.latched && !tp.broken,
-      fired: off(), replay_ms: fired ? fired.tReplay_ms : null, replayEnd_ms: RR.end, shot_ms: shot.run ? shot.run.t * 1e3 : null,
+      fired: off(), replay_ms: fired ? fired.tReplay_ms : null, replayEnd_ms: RR().end, shot_ms: shot.run ? shot.run.t * 1e3 : null,
       shotEnd_ms: P0 ? P0.tEnd_s * 1e3 : null, dry: !!shot.run?.dry };
   }
   function accModels() {
@@ -1021,7 +1029,7 @@ export async function enterPlay(api) {
     // (the replay's sear opens fast): the drawn trigger is held at the floor of the sear drawn with it
     const onFloor = (sd) => Math.max(phi, rollFloorDeg(TT, sd) ?? -Infinity);
     if (off()) {
-      const r = replayAt(RR, fired.tReplay_ms);
+      const r = replayAt(RR(), fired.tReplay_ms);
       const sd = fired.latchAt.sear_deg - r.sear_open;
       setTriggerPoses(live, { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: sd, trigger_deg: onFloor(sd), pushed: tp.pushed }, "replay");
     } else if (postShot && core.state.parts.latch.holder === "brace") setTriggerPoses(live, { nut_deg: postShot.nut_deg, sear_deg: postShot.sear_deg, trigger_deg: onFloor(postShot.sear_deg), pushed: tp.pushed }, "replay");
@@ -1411,7 +1419,7 @@ export async function enterPlay(api) {
     const lt = core.state.parts.latch, ps = live.sample.poses?.sear;
     // the sear caught (searIn: in front of the nut, through the hand-over and latched) holds no floor: the trigger is
     // free of the roller there (and on the latched tables once the nut holds the string)
-    const sd = off() ? fired.latchAt.sear_deg - replayAt(RR, fired.tReplay_ms).sear_open
+    const sd = off() ? fired.latchAt.sear_deg - replayAt(RR(), fired.tReplay_ms).sear_open
       : !lt.searIn && ps && typeof ps.angle_deg === "number" ? -ps.angle_deg : null;
     const f = sd === null ? null : rollFloorDeg(TT, sd);
     const v = f === null ? null : f * TDEG;
@@ -1437,7 +1445,7 @@ export async function enterPlay(api) {
       else if (waited && ph !== "wait") say(null);
     }
     // the nut and sear's release replay on the shot's clock (both start at the break, or when the pack arrives)
-    if (off()) fired.tReplay_ms = Math.min(RR.end, Math.max(fired.tReplay_ms, shot.run.t * 1e3));
+    if (off()) fired.tReplay_ms = Math.min(RR().end, Math.max(fired.tReplay_ms, shot.run.t * 1e3));
     if (refused) {
       const lt = core.state.parts.latch;
       if (lt.holder !== "nut" || (refused.kind === "blocked" && outOfWay())) dropRefused(); // the reason is gone
@@ -1933,7 +1941,7 @@ export async function enterPlay(api) {
   // model's rest; nut and sear where the release replay left them; the trigger untouched, live against its spring)
   function finishShot() {
     const run = shot.run, P = shot.pack();
-    const r = replayAt(RR, RR.end);
+    const rel = releaseOf(P), r = replayAt(rel, rel.end);
     postShot = { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: fired.latchAt.sear_deg - r.sear_open };
     endMark = { dry: run.dry, P, key: run.key };
     lastPack = P;
@@ -2128,7 +2136,7 @@ export async function enterPlay(api) {
     tcore,
     tloop,
     TT,
-    RR,
+    releaseOf,
     band,
     tstep(n = 1) {
       syncTrigger();
@@ -2183,7 +2191,7 @@ export async function enterPlay(api) {
       if (!fired || !shot.run || !shot.pack()) return null;
       shot.run.t = tS;
       shot.run.phase = "run";
-      fired.tReplay_ms = Math.min(RR.end, Math.max(fired.tReplay_ms, tS * 1e3)); // the release replay on the shot's clock, as doFrame
+      fired.tReplay_ms = Math.min(RR().end, tS * 1e3); // the release replay at the same time, whatever the frame of the break added at the chosen speed
       drawn = null;
       render();
       return clone(live.sample);

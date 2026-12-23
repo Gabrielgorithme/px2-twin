@@ -163,21 +163,23 @@ def test_nut_and_string_leave_together(answers, service, shot):
             assert s["poses"][part]["angle_deg"] == rel[0]["poses"][part]["angle_deg"]
     assert abs(rel[0]["poses"]["nut"]["angle_deg"] - held["poses"]["nut"]["angle_deg"]) < 0.1
     shot_s = [s for s in S if s["phase"] in ("launch", "after_shot")]
-    rm = service._builds[BUILD].gaps.release
+    ea = p["twin_request"]["ea_kN"]
+    rm = service._builds[BUILD].gaps.release(service.cycle_model(BUILD, 250.0 if shot == "bolt" else None, ea, smooth=True))
     n0, x0 = rel[0]["poses"]["nut"]["angle_deg"], _val(shot_s[0], "string_x_B")
     assert _val(shot_s[0], "time_s") == 0.0 and shot_s[0]["poses"]["nut"]["angle_deg"] == pytest.approx(n0, abs=1e-6)
     for s in shot_s:
         t = _val(s, "time_s") * 1e3
         assert n0 - s["poses"]["nut"]["angle_deg"] == pytest.approx(rm.at(t)[0], abs=1e-6)
     # the string the release model turns the nut with, against the shot's, for as long as the nut holds it: never left
-    # behind by more than the cord's play in the nut groove, never ahead by more than the served cord's radius (the dry
-    # fire: its string starts faster than the release model's, which carries Play's 154 gr bolt)
+    # behind by more than the cord's play in the nut groove, never ahead by more than the served cord's radius
     cord_r = 2.25 - SH.GROOVE_PLAY_MM
     for s in shot_s:
         t = _val(s, "time_s") * 1e3
         if t <= rm.events["string_clear_ms"]:
             behind = rm.string_x(t) - (_val(s, "string_x_B") - x0)
             assert -cord_r <= behind <= SH.GROOVE_PLAY_MM, (t, behind)
+            # and the drawn string is never through the nut's front horn (0.3 mm: the contact spring's own give is 0.21)
+            assert _val(s, "string_x_B") - x0 <= rm.horn_x(n0 - s["poses"]["nut"]["angle_deg"]) + 0.3, t
 
 
 def test_answers_without_the_display_layer_do_not_use_it(service, answers):

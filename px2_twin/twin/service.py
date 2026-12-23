@@ -68,6 +68,7 @@ class _Build:
         self.dry_table: dict | None = None  # DRYFIRE-RING: the dry fire's past-brace poses and table (disk-cached)
         self.ring: dict[tuple[float | None, float], dict[str, Any]] = {}
         self.validation: dict[str, Any] | None = None
+        self.release_poses: Any = None  # toy_shot_pack.release: the latch's pose at the break and open (once per build)
         self.gaps: Any = None  # TIMELINE-GAPS: the cocking table and the release model (built once per build)
 
 
@@ -393,7 +394,7 @@ class TwinService:
 
             path = CACHE_DIR / f"{b.name}_{b.key}_release_{TG.inputs_fingerprint()}.json"
             b.gaps = TG.TimelineGaps(get_pack(b.name, "cocking"),
-                                     TG.release_model(b.res, b.cad, path if self.disk_cache else None), rear_pin(b.defn))
+                                     TG.release_inputs(b.res, b.cad, path if self.disk_cache else None), rear_pin(b.defn))
         return b.gaps
 
     def cycle_model(self, name: str, bolt_gr: float | None, ea_kN: float, ringdown: bool = False,

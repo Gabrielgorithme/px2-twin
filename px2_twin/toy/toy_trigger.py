@@ -535,20 +535,99 @@ def sear_stop_setup(M) -> dict[str, Any]:
     return {"kw": kw, "meta": meta, "block_M_per_sin_Nmm": k_M, "inputs": S}
 
 
-def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100) -> dict[str, Any]:
+SETTLE_MS = 0.5   # drawn time from the end of the release run (still bouncing) to the open rest pose, assumed
+
+
+def release_poses(sim, lc: dict[str, Any]) -> dict[str, Any]:
+    """What release_replay needs of a build: ``latched`` (nut_on_open_sear from latch_contact's last pose before the
+    break) and ``rest`` (its first frame, the latch open and at rest). Play's trigger pack and the timeline
+    (twin/timeline_gaps) both take it from here, so both replay the same release."""
+    brk = [f for f in lc["frames"] if f["phase"] == "trigger_pull"][-1]
+    far = lc["frames"][0]
+    return {"latched": nut_on_open_sear(sim, float(brk["nut_deg"]), float(brk["sear_deg"])),
+            "rest": {"nut_deg": float(far["nut_deg"]), "sear_deg": float(far["sear_deg"])}}
+
+
+def nut_on_open_sear(sim, nut_deg: float, sear_deg: float) -> list[list[float]]:
+    """Where the nut rests on the sear between the pose at the build's break (nut_deg, sear_deg) and latch_contact's
+    zero: [nut deg, sear opening deg] pairs in latch_contact's frame (0 = its zero), the sear opened in 0.25 deg steps,
+    latch_contact's own contact (_nut_on_sear: the two outlines only). The first pair is the break's."""
+    snap = _snap(sim)
+    sg = sim._sear_open_sign()
+    open0 = sg * sear_deg
+    pts = [[nut_deg, open0]]
+    ref, so = pts[0][0], open0
+    while pts[-1][0] < 0.0 and so < open0 + 8.0:
+        so += 0.25
+        sim.searB.set(sg * so)
+        n = sim._nut_on_sear(ref)
+        if n is None:
+            break
+        ref = float(n)
+        if ref > pts[-1][0]:
+            pts.append([ref, so])
+    _restore(sim, snap)
+    return pts
+
+
+def release_from_latched(M, latched: list[list[float]]) -> dict[str, Any]:
+    """The release model ``M`` (a fresh module) started at the build's own latched pose. TRIG-STOPS drew its geometry with
+    the latched nut and sear at latch_contact's zero; since the sear's zero is read on the CAD nose dowel
+    (CAD-RESYNC-NEXT, 12-22) the build latches past it (nut -1.75 deg, sear 2.88 deg closed at the break), so opening
+    angles counted from zero and added to the latched pose stopped both parts short by that much. Here the model's tables
+    are counted from the first pair of ``latched`` (nut_on_open_sear): below zero the string follows the horn's slope at
+    zero and the sear latch_contact's nut-sear contact, above it TRIG-STOPS' tables as they are. Its stops stay where they
+    are in latch_contact's frame. Returns {"start", "nut_stop"}: the pose, and run()'s nut stop from it."""
+    from scipy.interpolate import PchipInterpolator
+
+    P = np.array(latched, dtype=float)
+    th0 = float(P[0, 0]) * M.D2R
+    th = M._TH + th0                                                   # latch_contact's nut angle at each table node
+    up, dn = np.clip(th, 0.0, 60.0 * M.D2R), np.minimum(th, 0.0)
+    so_ext = dso = np.zeros_like
+    if th0 < 0.0:
+        if len(P) < 2 or P[-1, 0] < 0.0:
+            raise TP.ToyPackRefused(f"release replay: no nut-sear contact from the latched pose {latched[0]} to zero")
+        f = PchipInterpolator(P[:, 0] * M.D2R, P[:, 1] * M.D2R)
+        dso = f.derivative()
+
+        def so_ext(a):
+            return f(a) - f(0.0)
+    clear = np.minimum(up, M.TH_CLEAR)
+    g = M.G(clear) + M.DG(0.0) * dn
+    p = M.P(up) + so_ext(dn)
+    dp = np.where(th < 0.0, dso(dn), np.where(th > 60.0 * M.D2R, 0.0, M.DP(up)))
+    ph0 = float(p[0])
+    M.TG, M.TDG = g - g[0], np.where(th < 0.0, M.DG(0.0), M.DG(clear))
+    M.TP, M.TDP = p - ph0, dp
+    M.TH_CLEAR = M.TH_CLEAR - th0
+    ns = M.INPUTS["nut_stop"]
+    return {"start": {"nut_deg": th0 / M.D2R, "sear_open_deg": ph0 / M.D2R},
+            "nut_stop": (float(ns["theta_deg"]) - th0 / M.D2R, float(ns["arm_mm"]))}
+
+
+def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100,
+                   latched: list[list[float]] | None = None, rest: dict[str, float] | None = None) -> dict[str, Any]:
     """docs/trig_stops/release_model.run (model "bow", TRIG-HW's hard nut stop K_HARD, the sear on the approved stop:
     TWIN-SEAR-1219's ``sear_stop_setup``, undamped contacts, 1e-7 s) at F0, with its state recorded every ``every``
-    steps. The stepping below is run()'s loop unchanged plus the recorder; its summary must equal run()'s own (checked
+    steps. ``latched``: the build's latched pose (nut_on_open_sear), the pose the recorded opening angles are counted
+    from and Play adds them to (release_from_latched); None: latch_contact's zero. ``rest``: latch_contact's open pose
+    {nut_deg, sear_deg}: the run ends with both parts still bouncing (its contacts are undamped), so one last row puts
+    them where they come to rest, SETTLE_MS later (drawn, not simulated). The stepping below is run()'s loop unchanged plus the recorder; its summary must equal run()'s own (checked
     here, bit for bit)."""
     M = _release_module()
     k_stop = M.K_HARD
     ss = sear_stop_setup(M)
+    latched = [[0.0, 0.0]] if latched is None else latched
+    at = release_from_latched(M, latched)
+    ss["kw"]["sear_stop"] = (ss["kw"]["sear_stop"][0] - at["start"]["sear_open_deg"], ss["kw"]["sear_stop"][1])
+    ss["kw"]["nut_stop"] = at["nut_stop"]
     ref = M.run(F0, bolt_gr, k_stop, **ss["kw"])
     I_n, I_s = M.INPUTS["I_nut_kg_m2"]["value"], ss["kw"]["I_sear"]
     cs = ss["kw"]["curve_sear"]
     ks = M.INPUTS["k_str_N_per_mm"]["value"] * 1e3
     m = M.INPUTS["m_str_g"]["value"] * 1e-3 + bolt_gr * M.GRAIN_G * 1e-3
-    th_ns, a_ns = M.INPUTS["nut_stop"]["theta_deg"] * M.D2R, M.INPUTS["nut_stop"]["arm_mm"] * 1e-3
+    th_ns, a_ns = ss["kw"]["nut_stop"][0] * M.D2R, ss["kw"]["nut_stop"][1] * 1e-3
     ph_ss, a_ss = ss["kw"]["sear_stop"][0] * M.D2R, ss["kw"]["sear_stop"][1] * 1e-3
     Kns = M.K_NS_CONTACT * (5e-3) ** 2
     c_str = 2 * M.ZETA_CONTACT * math.sqrt(M.K_STRING_CONTACT * m)
@@ -634,17 +713,22 @@ def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100) -> dict[
         raise TP.ToyPackRefused(f"release replay does not reproduce release_model.run at {F0} N: {events} vs "
                                 f"{ref['nut'].get('t_contact_ms')}, {ref['sear'].get('t_contact_ms')}, "
                                 f"{ref['string_clear_ms']}, {ref['t_end_ms']}")
+    if rest is not None:
+        rows.append([rows[-1][0] + SETTLE_MS, rows[-1][1], rest["nut_deg"] - at["start"]["nut_deg"],
+                     -rest["sear_deg"] - at["start"]["sear_open_deg"]])
     return {"F0_N": F0, "bolt_gr": bolt_gr, "k_stop_N_per_m": k_stop, "model": "bow", "dt_s": dt,
-            "every_steps": every, "columns": ["t_ms", "string_x_mm", "nut_open_deg", "sear_open_deg"],
+            "every_steps": every, "latched": latched, "start": at["start"], "rest": rest,
+            "settle_ms": None if rest is None else SETTLE_MS, "columns": ["t_ms", "string_x_mm", "nut_open_deg", "sear_open_deg"],
             "rows": rows, "events": events,
             "run_summary": {"nut": ref["nut"], "sear": ref["sear"], "string_clear_ms": ref["string_clear_ms"],
                             "t_end_ms": ref["t_end_ms"]},
             "label": ("simulated, docs/trig_stops/release_model.py (TRIG-STOPS): a SEPARATE model, not coupled to the "
                       "shot (shot_dynamics releases the string at once); rigid bodies, penalty contacts, no friction "
                       "(energies are upper bounds), the trigger not modelled after the break; nut and sear angles "
-                      "are opening angles from the latched pose (nut + = opening, sear + = opening = - twin sear "
-                      "angle), string x forward from the latched seat; bolt %.0f gr assumed; sear on the approved "
-                      "stop (TWIN-SEAR-1219: 98A block law, sear inertia from CAD, stock 1.4 mm spring)" % bolt_gr),
+                      "are opening angles from the latched pose at the build's break, `start` in latch_contact's frame "
+                      "(nut + = opening, sear + = opening = - twin sear angle), string x forward from the latched seat; bolt %.0f gr assumed; sear on the approved "
+                      "stop (TWIN-SEAR-1219: 98A block law, sear inertia from CAD, stock 1.4 mm spring); the last row is "
+                      "latch_contact's open rest pose, drawn %.1f ms after the run's end (assumed)" % (bolt_gr, SETTLE_MS)),
             "sear_stop": _sear_stop_result(ref, ss),
             "reproduces_run": True}
 
@@ -701,6 +785,102 @@ def roll_limit(sim, state: dict[str, Any], sear_break_deg: float, open_max_deg: 
             "open_sign": float(sg),
             "note": ("kinematic: the sear (driven by the string through the nut) is taken as stronger than the finger "
                      "(<= 45 N); the release replay does not include the trigger's push back on the sear")}
+
+
+ROLL_OPEN_DEG = 52.0   # the roller limit reaches at least this sear opening: a shot's own release opens it further than TRIG-STOPS'
+
+
+def release_from_string(t_s: list[float], x_mm: list[float], v_mm_s: list[float], latched: list[list[float]],
+                        rest: dict[str, float], every: int = 100) -> dict[str, Any]:
+    """The release model's nut and sear driven by one shot's own string: ``x_mm`` forward of latched at ``t_s`` with its
+    speed ``v_mm_s`` (the shot sim's samples, cubic Hermite between them). release_replay turns the nut with a string of
+    its own, at full pull from t = 0; the shot's stands slack first (its nock is narrower than the nut), so the drawn nut
+    ran ahead of the drawn string. Here the string moves as the shot says (the nut does not slow it) and pushes the front
+    horn, one way: the hook is open behind the string (CAD NutV2 outline), so a nut thrown ahead by the sear runs free.
+    Same tables, contacts, inertias, stops, step and end rule as release_replay, from the same latched pose, with the
+    same drawn last row. Both Play (the shot pack's ``release``) and the timeline (twin/timeline_gaps) call this on the
+    same samples."""
+    M = _release_module()
+    ss = sear_stop_setup(M)
+    at = release_from_latched(M, latched)
+    I_n, I_s = M.INPUTS["I_nut_kg_m2"]["value"], ss["kw"]["I_sear"]
+    cs = ss["kw"]["curve_sear"]
+    th_ns, a_ns = at["nut_stop"][0] * M.D2R, at["nut_stop"][1] * 1e-3
+    ph_ss, a_ss = (ss["kw"]["sear_stop"][0] - at["start"]["sear_open_deg"]) * M.D2R, ss["kw"]["sear_stop"][1] * 1e-3
+    Kns, Ks, clear = M.K_NS_CONTACT * (5e-3) ** 2, M.K_STRING_CONTACT, float(M.TH_CLEAR)
+    TG, TDG, TP_, TDP, TS = (a.tolist() for a in (M.TG, M.TDG, M.TP, M.TDP, M.TSEAR))
+    ph_lo, _lk = float(M._PH[0]), M._lk
+    dt, t_end = 1e-7, 8e-3
+    T = np.asarray(t_s, float)
+    ts = np.arange(int(t_end / dt)) * dt
+    ts = ts[ts <= T[-1]]
+    i = np.clip(np.searchsorted(T, ts, side="right") - 1, 0, len(T) - 2)
+    X, V = np.asarray(x_mm, float) * 1e-3, np.asarray(v_mm_s, float) * 1e-3
+    h = T[i + 1] - T[i]
+    u = (ts - T[i]) / h
+    xs = ((2 * u**3 - 3 * u**2 + 1) * X[i] + (u**3 - 2 * u**2 + u) * h * V[i] + (-2 * u**3 + 3 * u**2) * X[i + 1]
+          + (u**3 - u**2) * h * V[i + 1]).tolist()
+    th = thd = phd = 0.0
+    ph = _lk(TP_, 0.0)
+    rows: list[list[float]] = []
+    events: dict[str, float] = {}
+    nut_done = sear_done = False
+    press = lead = 0.0
+    for k, x in enumerate(xs):
+        t = k * dt * 1e3
+        if k % every == 0:
+            rows.append([t, x * 1e3, th / M.D2R, ph / M.D2R])
+        Tn, Ts = 0.0, -_lk(TS, ph, ph_lo)
+        if th < clear:
+            pen = x - _lk(TG, th)
+            press, lead = max(press, pen), max(lead, -pen)
+            if pen > 0.0:
+                Tn += Ks * pen * _lk(TDG, th)
+        elif "string_clear_ms" not in events:
+            events["string_clear_ms"] = t
+        pen = _lk(TP_, th) - ph
+        if pen > 0.0:
+            Ts += Kns * pen
+            Tn -= Kns * pen * _lk(TDP, th)
+        if th > th_ns:
+            events.setdefault("nut_stop_ms", t)
+            Tn -= M.K_HARD * ((th - th_ns) * a_ns) * a_ns
+        elif "nut_stop_ms" in events:
+            nut_done = True
+        if ph > ph_ss:
+            events.setdefault("sear_stop_ms", t)
+            Ts -= cs((ph - ph_ss) * a_ss) * a_ss
+        elif "sear_stop_ms" in events:
+            sear_done = True
+        if nut_done and sear_done:
+            break
+        thd += Tn / I_n * dt
+        phd += Ts / I_s * dt
+        th += thd * dt
+        ph += phd * dt
+    if not (nut_done and sear_done and "string_clear_ms" in events):
+        raise TP.ToyPackRefused(f"release driven by the shot's string: the latch does not open in {xs and ts[-1] * 1e3:.2f} ms ({events})")
+    if t > rows[-1][0]:
+        rows.append([t, x * 1e3, th / M.D2R, ph / M.D2R])
+    rows.append([rows[-1][0] + SETTLE_MS, rows[-1][1], rest["nut_deg"] - at["start"]["nut_deg"],
+                 -rest["sear_deg"] - at["start"]["sear_open_deg"]])
+    n = max(2, int(clear / M.H_TAB / 20))
+    horn = [[float(a / M.D2R), _lk(TG, float(a)) * 1e3] for a in np.linspace(0.0, clear, n)]
+    return {"rows": rows, "columns": ["t_ms", "string_x_mm", "nut_open_deg", "sear_open_deg"], "events": events,
+            "start": at["start"], "settle_ms": SETTLE_MS, "dt_s": dt, "every_steps": every, "horn_x_mm": horn,
+            "string_into_horn_mm": press * 1e3, "nut_ahead_mm": lead * 1e3,
+            "label": ("simulated, docs/trig_stops/release_model.py's nut and sear driven by this shot's own string: a SEPARATE "
+                      "model, the shot does not feel it (it releases the string at once); rigid bodies, penalty contacts, no "
+                      "friction, the string not slowed by the nut (speeds are upper bounds, not for sizing the stops); the "
+                      "last row is latch_contact's open rest pose, drawn %.1f ms after the run's end (assumed)" % SETTLE_MS)}
+
+
+def release_from_shot(samples: list[dict[str, Any]], poses: dict[str, Any]) -> dict[str, Any]:
+    """release_from_string on a shot_dynamics timeline (nock_B, v_nock_mps, time_s), with ``release_poses``' poses."""
+    s = [r for r in samples if float(r["time_s"]) <= 9e-3]
+    x0 = float(s[0]["nock_B"][0])
+    return release_from_string([float(r["time_s"]) for r in s], [float(r["nock_B"][0]) - x0 for r in s],
+                               [1e3 * float(r["v_nock_mps"]) for r in s], poses["latched"], poses["rest"])
 
 
 def _sear_stop_result(ref: dict[str, Any], ss: dict[str, Any]) -> dict[str, Any]:
@@ -907,9 +1087,9 @@ def _manifest(raw: dict[str, Any], m0: dict[str, Any], tables: dict[str, Any]) -
                      "old evaluator, settling-sense friction); the build reports the largest as its peak pull") % (
                          fr["model"])}
     inertia = trigger_inertia()
-    rel = release_replay(f_lat)
     g_brk = raw["S"](max(float(x) for x in raw["xs"] if x <= build_brk and raw["S"](x) is not None))   # cached node
-    roll = roll_limit(raw["S"].sim, raw["S"].state, g_brk["sear_deg"], max(r_[3] for r_ in rel["rows"]),
+    rel = release_replay(f_lat, **release_poses(raw["S"].sim, lc))
+    roll = roll_limit(raw["S"].sim, raw["S"].state, g_brk["sear_deg"], max(ROLL_OPEN_DEG, *(r_[3] for r_ in rel["rows"])),
                       trig_from_deg=g_brk["deg"])
     from dataclasses import replace
 

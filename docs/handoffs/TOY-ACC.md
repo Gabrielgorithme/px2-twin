@@ -3,7 +3,7 @@
 ## In plain words
 
 Play is close to the full sims wherever it holds the same thing as the timeline. The test walks Play through the
-whole cycle and stops at every timeline sample it can reach: 263 samples (all but the 2 release samples, 3 at the rear stop and the ring-down after 20 ms), 17 152 values side by side.
+whole cycle and stops at every timeline sample it can reach: 265 samples (all but the 2 release samples, 3 at the rear stop and the ring-down after 20 ms), 17 284 values side by side.
 Most values agree within T-state (0.1 % of the quantity's range). Where they don't, the table below says how much and
 why. The numbers that matter:
 
@@ -11,7 +11,7 @@ why. The numbers that matter:
   cocks on Play's own hooks table (before: 18.6 N on the string and 3.1 N on the hand near the rear stop).
 - **Finger force on the trigger: at most 0.548 N.** Play uses the trigger's flat statics model. The timeline uses the
   largest-pull model. (0.339 N before CAD-RESYNC-NEXT's trigger model.)
-- **Nut, sear and trigger after the break: the same release model on both sides;** only the first sample differs (E7).
+- **Nut, sear and trigger after the break: the same release model on both sides;** only the trigger differs, until the nut starts to turn (E7).
 
 After the break, Play replays the shot sim's own records and agrees within T-state except where the nock speed
 changes fastest: near the stop peak at about 8.4 ms (2.5 N on the string, 0.10 m/s on the nock speed) and at one
@@ -52,9 +52,9 @@ T-state is 0.1 % of the quantity's scale over the timeline:
 | E1 | The string's load on the hooks at the rear stop: Play reads its hooks table, the timeline's channel the hand-over table's first pose. Two solves of the same state, 0.17 % apart. (Until TIMELINE-GAPS, 2026-12-23, this row was the hooks curve against the timeline's nut-seat curve, up to 5 %: the timeline now cocks on Play's hooks table.) |
 | E2 | The sear and trigger between latch_contact's frames while the sear lifts over the nut: the timeline interpolates between its frames, Play evaluates the latch table at its own travel. |
 | E3 | Display convention: the timeline clamps the latch travel at its 40 mm window; Play reports the travel itself (up to 143 mm). The same quantity, not clamped in Play. |
-| E4 | The timeline's return loop sweeps nut, sear and trigger from their last pose after the shot back to their start over the rest samples; Play's rest state shows them at rest. |
+| E4 | The timeline's return loop sweeps the trigger from its last pose after the shot (resting on the open sear's roller, by the outlines) back to its start over the rest samples; Play's rest state shows latch_contact's open pose. |
 | E6 | Different trigger pull models: the timeline shows the largest-pull model, Play's finger uses the trigger pack's statics_flat model (play_model). |
-| E7 | The first shot sample only (t = 0): Play's break comes one step of its live trigger later than latch_contact's break frame, with the finger still pulling. From there on both sides play the same release model on the shot's clock (TIMELINE-GAPS). |
+| E7 | The shot samples before the string moves the nut (t = 0 and 0.09 ms): Play's trigger is live, and the finger has pulled it a little further by the end of the frame in which it breaks. Nut and sear agree there (the same table, driven by the shot's string). |
 | E9 | Where the nock speed changes fastest, the replay sits between the shot pack's records (10 µs apart); the timeline draws the sims' finer records (shot sim 0.5 µs, ring-down 5 µs): around the stop peak at 8.4 to 8.5 ms, once late in the power stroke (6.57 ms, string load rising 1.7 N per record), and in the ring-down at about 18.76 ms, where the nock speed falls 2.3 m/s per 10 µs record. The pack itself replays its own 10 µs records within 0.0100 m/s (its manifest's replay_error, bound 0.01). |
 
 | # | quantity | largest difference (Play minus timeline), segment by segment |
@@ -63,13 +63,9 @@ T-state is 0.1 % of the quantity's scale over the timeline:
 | E2 | `pose.sear.angle_deg` | `latch/close` -0.0626/+0.0937 deg |
 | E2 | `pose.trigger.angle_deg` | `latch/close` +2.39 deg |
 | E3 | `scalar.latch_t_mm` | `draw/draw` +104 mm; `stow/return_cocked` +103 mm |
-| E4 | `pose.nut.angle_deg` | `return/rest` -1.79 deg |
-| E4 | `pose.sear.angle_deg` | `return/rest` +2.56 deg |
-| E4 | `pose.trigger.angle_deg` | `return/rest` +0.701 deg |
+| E4 | `pose.trigger.angle_deg` | `return/rest` -0.0813 deg |
 | E6 | `force.trigger_finger` | `trigger_pull/trigger_pull` -0.548 N |
-| E7 | `pose.nut.angle_deg` | `launch/launch` -0.126 deg |
-| E7 | `pose.sear.angle_deg` | `launch/launch` +0.242 deg |
-| E7 | `pose.trigger.angle_deg` | `launch/launch` -1.19 deg |
+| E7 | `pose.trigger.angle_deg` | `launch/launch` -0.0581 deg |
 | E9 | `scalar.Tp_N` | `after_shot/after_shot` +1.18 N |
 | E9 | `scalar.Ts_N` | `launch/launch` +1.73 N; `after_shot/after_shot` +2.54 N |
 | E9 | `scalar.v_nock_mps` | `after_shot/after_shot` +0.102 m/s; `after_shot/ring_down` +0.184 m/s |
@@ -81,6 +77,22 @@ These samples are not compared:
 - the shot samples after 20 ms of ring-down: outside the window the acceptance names.
 
 The walk compares the shot at the timeline's own bolt (250 gr) and EA, read from the page's timeline.
+
+## Sizes re-measured with the release fix (12-23)
+
+After a shot both sides drew the sear 2.6° and the nut 1.8° short of their open stops: the release replay counted from
+the latched pose of before CAD-RESYNC-NEXT (`toy_trigger.release_poses`, `release_from_latched`). Fixed at the source, on
+both sides; the replay ends at the open rest. Sizes simulated, from the walk; the others did not move.
+
+| # | old | new | why |
+|---|---|---|---|
+| E4 | nut -1.79°, sear +2.56° | gone | the last pose after the shot is now the open rest |
+| E4 | trigger +0.701° | -0.0813° | the same; what is left is the outlines' roller contact against latch_contact's pose |
+| E7 | nut -0.126°, sear +0.242°, trigger -1.19° | nut and sear gone, trigger -0.0581° | not Play: the walk's `shotAt(0)` left the replay where the break's frame had put it, 0.042 ms in at 1/400 and 0.167 ms at the 1/100 the test itself selects (there 1.38°, 2.24° and 6.57°); it now draws the replay at the time asked for, and the walk gives the same sizes at both speeds |
+
+Later the same day each shot got its own release, driven by its own string (TIMELINE-GAPS.md, Decisions). No size moved:
+E4 -0.0813°, E6 -0.548 N, E7 -0.0581° as before. E7 now shows at two samples instead of one, because the nut stands still
+until the string is taut at about 0.28 ms. The timeline has 4 more shot samples (nut and sear move faster), so 265 are compared.
 
 ## Marker table
 

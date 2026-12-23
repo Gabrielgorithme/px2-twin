@@ -2101,7 +2101,7 @@ class CycleModel:
             keys = [k for k in seg.keys if k in row_of]
             take = cs_mod.thin_keys(keys, [row_of[k] for k in keys])
             if self.gaps is not None:  # TIMELINE-GAPS: and the ones the opening nut and sear need
-                take = sorted(set(take) | set(self.gaps.extra_keys(keys)))
+                take = sorted(set(take) | set(self.gaps.extra_keys(self, keys)))
             for c in take:
                 s = self.sample_segment(seg, c)
                 if round(s.u, 9) not in have and seg.meta.u0 <= s.u < seg.meta.u1:

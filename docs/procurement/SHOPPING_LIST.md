@@ -445,6 +445,8 @@ Total: **26.26 €** + shipping (not read).
 - **After any dry fire:** throw both knob screws away and fit new 12.9 ones (Gabriel 12-22). **Check the knob seat** before you do: the cone
   in the knob, above all its lower edge, and the thin lip beside the cable groove. A light ring is normal; a raised burr, a crack
   or a head that sits lower than before means a new knob. Check the cams too.
+  **Check the four limb clamps:** the slot face over the axle bore and the wall of the bore where the axle's end presses. The axle must
+  still slide in and out; a crack or an axle that sticks means a new clamp (DRYFIRE-GAINS: 0.98 of yield at the slot face, a local mark in the bore, simulated).
 - **Limb-clamp M4 x 14 (8, two per clamp, through the black POM spacers):** 1.0 N·m, then re-tighten to 1.0 N·m once
   after the first shooting session (POM settles). Not more: at a full M4 hand torque the spacer sees up to 76 MPa.
   Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.

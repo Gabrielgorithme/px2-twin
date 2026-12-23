@@ -57,7 +57,7 @@ def test_fe_tex_files_lf_and_no_external_urls():
 # repeated every shot), as task TENSIONER-FIELD was specified (12-23). Every other 7075 field is judged on yield, 460 MPa.
 FATIGUE_7075_FIELDS = {"Tensioner/shot_190gr_1349N_b", "Tensioner/latched_578N_b",
                        "PlateSliderV3_M/latched_rear_stop_E40_rounds_1222"}
-NOT_MERGED_YET = {"PlateSliderV3_M/latched_rear_stop_E40_rounds_1222"}  # TRIGGER-FIELD brings it; empty this set after its merge
+NOT_MERGED_YET: set[str] = set()  # ids a waiting task brings (TRIGGER-FIELD merged 12-23)
 
 
 def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):

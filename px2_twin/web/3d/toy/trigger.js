@@ -307,10 +307,10 @@ export function trigLoadsStill(T, phiDeg, F) {
   return { N_ns: ns === "return" ? r.N_ns : p.N_ns, N_st: st === "return" ? r.N_st : p.N_st, sense_ns: ns, sense_st: st };
 }
 
-// The release replay (TRIG-STOPS release model, the pack's manifest.release_replay) at replay time tMs: nut and sear
-// opening angles (deg, + = opening) and the string's x from its latched seat (mm). Linear between the recorded rows.
-export function replayTables(pack) {
-  const rr = pack.manifest.release_replay;
+// The release replay (TRIG-STOPS release model driven by the running shot's string: the shot pack's `release`, the
+// timeline's own table) at replay time tMs: nut and sear opening angles (deg, + = opening) and the string's x from its
+// latched seat (mm). Linear between the recorded rows.
+export function replayTables(rr) {
   const rows = rr.rows;
   const n = rows.length;
   const t = new Float64Array(n), nut = new Float64Array(n), sear = new Float64Array(n), sx = new Float64Array(n);

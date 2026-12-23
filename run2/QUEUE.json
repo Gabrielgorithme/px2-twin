@@ -1396,6 +1396,28 @@
    "audit": "full"
   },
   {
+   "id": "CLAMP-BORE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "DRYFIRE-GAINS"
+   ],
+   "dep_reason": {
+    "DRYFIRE-GAINS": "today's clamp and its solve route"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The limb clamp's axle bore in a dry fire: how big the pressed mark really is, and a cheap shape against it",
+   "spec": "run2/specs/CLAMP-BORE.md",
+   "acceptance": [
+    "Permanent strain in the bore wall on two densities with the real axle end, tension apart from compression; the mark is gone, reduced in his CAD with a backup, or put to Gabriel in plain words with one simple picture."
+   ],
+   "est_h": 1.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-LAST",
    "tier": 2,
    "mode": "auto",
@@ -1407,7 +1429,8 @@
     "CAM-STRONGER",
     "SAFE-POCKET-CAD",
     "BOLT-GUIDE-WALL-CAD",
-    "ROLLER-TILT"
+    "ROLLER-TILT",
+    "CLAMP-BORE"
    ],
    "dep_reason": {
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
@@ -1416,7 +1439,8 @@
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven",
     "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit",
     "BOLT-GUIDE-WALL-CAD": "it saves his CAD; one resync after the last edit",
-    "ROLLER-TILT": "it may ask for one more shape change of the release block before the last resync"
+    "ROLLER-TILT": "it may ask for one more shape change of the release block before the last resync",
+    "CLAMP-BORE": "it may save the limb clamps once more; one resync after the last edit"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
    "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
@@ -1700,7 +1724,7 @@
     "Curve of dry-fire u (3481 N, own load per candidate) against bolt energy with today's cam and the 11 J line; best candidate on two densities or the reason none exists; one simple picture; his CAD unchanged."
    ],
    "est_h": 4.0,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 5,
    "audit": "full"
   }

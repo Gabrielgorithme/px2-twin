@@ -177,8 +177,12 @@ def run_batch(repo: str, sha: str, files: list[str], branch: str, tool: str = "o
               jobs: int = 14, nightly: bool = False, stop=lambda: False, api=_api, wait=time.sleep) -> tuple[list[dict], str]:
     """Run `files` at commit `sha` on GitHub. Returns (rows as winder_suite's, an error text or "")."""
     files, seconds = [f for f in files if f not in NOT_THERE], seconds or {}
+    # a folder in a task's `tests` is no test file: the plan job refuses the whole request for one such name (12-23:
+    # `px2_twin/effort` cost 110 files). It goes to this PC as a file without a result.
+    odd = [{"file": f, "v": "none", "s": 0.0, "n": 0} for f in files if not FILE_RE.fullmatch(f)]
+    files = [f for f in files if FILE_RE.fullmatch(f)]
     if not files:
-        return [], ""
+        return odd, ""
     req = {"sha": sha, "jobs": jobs, "nightly": nightly, "files": files, "seconds": {f: round(float(seconds.get(f, 60))) for f in files}}
     try:
         url = subprocess.run(["git", "-C", repo, "remote", "get-url", "origin"], capture_output=True, text=True, creationflags=NOWIN).stdout
@@ -207,7 +211,7 @@ def run_batch(repo: str, sha: str, files: list[str], branch: str, tool: str = "o
                 col = next((j for j in js if j["name"] == "collect"), None)
                 notes = api(slug, f"/check-runs/{col['id']}/annotations?per_page=50") if col else []
                 rows = read_rows(notes, files)
-                return rows, "" if len(rows) == len(files) else f"{len(files) - len(rows)} file(s) without an answer"
+                return rows + odd, "" if len(rows) == len(files) else f"{len(files) - len(rows)} file(s) without an answer"
         except (OSError, ValueError, KeyError, TypeError) as e:     # URLError and HTTPError are OSErrors
             misses += 1
             if getattr(e, "code", 0) in (403, 429) or misses > 5:

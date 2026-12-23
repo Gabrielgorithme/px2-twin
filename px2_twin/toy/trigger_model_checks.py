@@ -379,10 +379,18 @@ def test_trig_hold_crosscheck_lists_every_case(pack):
 def test_release_replay_reproduces_release_model(pack):
     m = pack["manifest"]
     rel = m["release_replay"]
-    again = TT.release_replay(rel["F0_N"], rel["bolt_gr"], rel["every_steps"])
+    again = TT.release_replay(rel["F0_N"], rel["bolt_gr"], rel["every_steps"], rel["latched"], rel["rest"])
     assert again["rows"] == rel["rows"] and again["events"] == rel["events"]
     assert rel["reproduces_run"] and "not coupled to the shot" in rel["label"]
     assert rel["F0_N"] == m["string_force_N"]
+    # the opening angles are counted from the build's own latched pose: Play's pose at the break plus the last row is
+    # latch_contact's open pose, the nut on its stop and the sear on the nut (CAD-RESYNC-NEXT moved the latched pose
+    # 1.8 and 2.9 deg off the zero the release model was drawn at, and Play stopped both short by that much)
+    pt = pack["tables"]["pose"]
+    x, brk = np.array(pt["x"]["values"]), m["build"]["sear_break_deg"]
+    at = {k: float(np.interp(brk, x, pt["columns"][k]["values"])) for k in ("nut_deg", "sear_deg")}
+    assert abs(at["nut_deg"] + rel["rows"][-1][2] - rel["rest"]["nut_deg"]) < 0.05
+    assert abs(at["sear_deg"] - rel["rows"][-1][3] - rel["rest"]["sear_deg"]) < 0.05
     t = [r[0] for r in rel["rows"]]
     assert all(b > a for a, b in zip(t, t[1:]))
 
