@@ -144,6 +144,8 @@ CAD nodes are the lever, carriage, cams and so on and where each one sits in the
    python -m tools.twin_partmap --mesh <id> --preset <preset>  # when the export is another build than cad_baseline
    python -m tools.twin_partmap --mesh <id> --check            # exit 1 if the committed map is stale
    ```
+   With `--build <build>` the map also gets the carriage's plastic sliders as parts of their own, along their slots
+   (`tools/twin_cushions.py`); it stops with an error if it finds none.
    Renamed parts in the new export: edit `NAME_TABLE` in `tools/twin_partmap.py` (the only place CAD names live).
    A part the tool cannot place within its tolerance is written `animated: false` with the reason and shows
    `not animated` in the tree; it does not fail.

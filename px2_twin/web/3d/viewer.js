@@ -724,6 +724,7 @@ function select(node) {
     const b = p.bbox_B;
     const sz = [0, 1, 2].map((k) => (b[1][k] - b[0][k]).toFixed(2));
     const r = realAppearance(p.product, p.material_class); // TWIN-UI4-B: the CAD material's appearance
+    const role = S.anim?.nodeRoles()[S.selected]; // CUSHIONS-BACK: a part placed by a display rule says so on click
     info.innerHTML = `
       <div class="pi-name">${p.node}</div>
       <table>
@@ -734,7 +735,8 @@ function select(node) {
         <tr><th>size x y z</th><td class="mono">${sz.join(" × ")} mm</td></tr>
         <tr><th>Material</th><td>${p.material_class}${p.sldmat_material ? ` (${p.sldmat_material})` : ""} ${provChip(p.material_provenance)}</td></tr>
         <tr><th>Look</th><td class="muted">realistic: ${r.cad} · ${r.source}</td></tr>
-        <tr><th>Faces</th><td>${p.faces}</td></tr>
+        <tr><th>Faces</th><td>${p.faces}</td></tr>${role?.kind === "rule" ? `
+        <tr><th>Placement</th><td class="muted" data-rule>display rule, not a simulation: ${esc(role.reason)}</td></tr>` : ""}
       </table><div id="effort-panel">${effortPanel()}</div>`;
     syncMark(info.querySelector(".pi-name"), S.feStressOn ? partAccuracy(S.feStress, S.selected) : null); // VIEW-BLACK
     const i = S.cur?.frame ? S.cur.frameIndex : 0;

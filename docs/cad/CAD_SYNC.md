@@ -33,7 +33,9 @@ What it does, in order:
    Adding a fillet, a chamfer, rounding a corner or trimming a part where nothing is measured passes.
 3. **Only if it passes:** the new mesh set for the 3D view (frame check), the part map (every animated part within
    0.5 mm), and a headless check of the viewer (the new set is drawn, its badge says it matches the build, the
-   simulated axle is within 1 mm of the CAD axle). It ends with the list of files to commit and the tests to run.
+   simulated axle is within 1 mm of the CAD axle). The part map step also makes the carriage's ten plastic sliders
+   parts of their own, turned along their slots; the run prints "plastic sliders along their slots: yes", or what is
+   wrong and exits 1 (CUSHIONS-BACK: the sets of 12-20 to 12-22 had lost them). It ends with the list of files to commit and the tests to run.
 
 If you changed a part **no simulation reads** (the registry says "no load model", e.g. the IgliCoating liner) and
 the guard refuses only because its mass moved more than 1 %, you can accept it yourself:
@@ -68,7 +70,7 @@ what has to be re-run ("needs a task"). Send it to the coordinator.
 ## 3. Then
 
 ```powershell
-& $PY -m pytest tests/test_line_endings.py tests/test_twin_partmap.py tests/test_drift.py tests/test_cad_sync.py px2_twin/web/3d -q
+& $PY -m pytest tests/test_line_endings.py tests/test_twin_partmap.py tests/test_twin_cushions.py tests/test_drift.py tests/test_cad_sync.py px2_twin/web/3d -q
 git add data/meshes/px2_<date> px2_twin/web/3d/meshes px2_twin/web/3d/twin data/cad_snapshots data/cad_sync data/cad_exports
 git commit -m "CAD-SYNC: <what you changed>"
 ```
