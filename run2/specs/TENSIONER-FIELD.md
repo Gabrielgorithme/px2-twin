@@ -5,7 +5,7 @@ MARGIN-SWEEP lists the twin's Tensioner rows as stale (old 15 747 mm3 shape, kno
 
 ## Inputs to use, not re-derive
 - **Solves of his current part only: TENSIONER-SLOT-NOSE** (`docs/fe/inputs/Tensioner_2026-12-22_nose.step`, 21310.4 mm3, `docs/tens_resolve/slot_nose/results.json`), on CAD-RESYNC-NEXT's mesh. FILLET-REJUDGE's and TENSIONER-CORNER's solves are older shapes (coordinator 12-22).
-- Delete the temporary Tensioner lines in `tests/test_fe_export.py::test_tensioner_and_limbclamp_sit_on_the_final_cad` (coordinator 12-22): the 0.5 mm limit applies again.
+- Delete the temporary Tensioner lines in `tests/test_fe_export.py::test_tensioner_and_limbclamp_sit_on_the_final_cad` (coordinator 12-22) and the 2.65 mm Tensioner exemption in `tests/test_fe_bow.py`: the 0.5 mm limit applies again.
 - `docs/margin_sweep/REPORT.md` "Stale rows"; `data/fe_fields/manifest.d/TENSIONER-RESOLVE.json` (`solved_not_exported`).
 
 ## Lock lines
