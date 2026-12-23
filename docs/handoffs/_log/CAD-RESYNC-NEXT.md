@@ -55,5 +55,5 @@ SearNeedle (0.146 mm) and M4x14 (5.6e-4 turn) re-solve each time the assembly op
   (22.138, -94.056, 9.59). The backup does the same after Preload -> Load. The places stored for Load cannot be read without that solve.
 - Beyond 0.001 mm in the new Load: those two and the nine sear needles (1.5 to 2.1 mm, still on their 1.5 mm circle; the backup's roll as much).
 - cad_sync asks for Load by name, so what it reads does not depend on the saved configuration; it rebuilds, so it meets the stop block fault either way.
-- Not re-stamped, because more than colour changed: `python docs/cad/CAD-RESYNC-NEXT/colour_save_restamp.py --write` does it. Tried and undone:
+- Re-stamped by the coordinator, 12-23 01:25 (parts byte-identical, mates and dimensions unchanged, Preload places now the right ones; `cad_sync` reads Load by name). The check first left it open, because more than colour changed: `python docs/cad/CAD-RESYNC-NEXT/colour_save_restamp.py --write` does it. Tried and undone:
   merge_problems [], test_cad_sync, test_cad_stale, test_drift, test_line_endings pass.

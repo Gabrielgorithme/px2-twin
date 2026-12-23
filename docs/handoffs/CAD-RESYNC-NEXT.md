@@ -16,6 +16,10 @@ files, `not slow and not nightly`; the other 4 are the targeted ones, the orches
 - Step 2b (exports for machining): not done, Gabriel 12-22.
 Auditor first: `run_build`'s cache hit; `lattice_break`, `SUBSTEPS` in `px2_twin/toy/`; the exemption in `test_fe_bow.py`.
 
+Coordinator, 12-23 01:25: Gabriel saved PX2 and four subassemblies at 00:37. Compared with the 12-22 backup (hashes of this read): every part
+byte-identical, mates and dimensions unchanged; source hashes re-stamped, evidence in `docs/cad/CAD-RESYNC-NEXT/colour_save_*` and `_log/`.
+Winder's SolidWorks is busy tonight with SLIDER-STOP-MATE's rehearsal: an audit of this task reads the record and the exports instead.
+
 ## Changes in the CAD since the 12-21 read (SHA-256 equal to each task's change log)
 | File | Task |
 |---|---|
