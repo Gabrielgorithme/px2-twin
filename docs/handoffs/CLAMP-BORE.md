@@ -5,9 +5,9 @@ Status: needs_human (accept the dent, or start a longer axle seat). CAD unchange
 Dry fire at the real cord: cable 3481 N, axle 4534.5 N, yield 460 MPa. All `simulated`.
 - **The mark:** over 1 % permanent strain down to 0.7 / 0.8 mm (two meshes), 1.9 / 2.0 mm3. Over 3.5 % only within 0.2 mm of the wall.
   The strain at the wall itself follows the mesh (7 / 13 %): it sits at the edge of the axle's contact.
-- **All of it is compression.** Tension with permanent strain in the bore's metal: 0.02 % or less. So a dent, not a crack risk.
+- **All of it is compression.** Tension with permanent strain in the bore's metal: 0.02 % or less. Unloaded, up to 175 MPa of tension stays there. So a dent, not a crack risk.
 - **What it does to the bow** (one density): dent about 0.02 mm, clamp left leaning about 4 mrad, inside the bore's 0.05 mm clearance.
-  The axle should still come out. Second dry fire: @@FIRE2@@
+  The axle should still come out. A second dry fire adds 0.2 points of strain and no depth.
 - **Shapes:** a bore of 6.02 instead of 6.05 takes a third off the crushed volume, not its depth, and 0.03 mm is finer than his 0.05. A taper
   meshed but was not solved. Nothing applied.
 - **The old model was wrong at this spot:** it held the axle's inner end to ground, which took 4674 N where the clamp gets 2267 N.
