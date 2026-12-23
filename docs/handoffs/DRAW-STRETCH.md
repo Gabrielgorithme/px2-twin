@@ -22,7 +22,7 @@ Status: ready.
 | Bolt energy 190 gr, EA 222.5 / 145 | 13.18 / 12.21 J, was 13.25 / 12.26 | > 11 J | +2.2 / +1.2 J | simulated, without BAL-11's extra losses | same |
 | Page's E 35: latched force, energy | 359.9 N, 15.17 J, was 368.9 N, 15.45 J | | | simulated | same |
 
-Steps: draw 0.5 against 0.25 mm, no difference; limb and cam steps refined twice, 0.0002 N; shot 0.5 against 0.25 us, under 0.02 N.
+Steps: draw 0.5 against 0.25 mm, no difference; limb and cam steps refined twice, 0.0002 N; shot 0.5 against 0.25 us, under 0.04 N.
 Tables, the curve to compare with a scale, and the proposal: `docs/strings/DRAW-STRETCH/README.md`.
 
 ## Decisions
@@ -30,4 +30,4 @@ Tables, the curve to compare with a scale, and the proposal: `docs/strings/DRAW-
 - 2026-12-23 Decided: one EA for string and cable, as the shot model has; alternative each string's own strand count; why: the two differ by 0.1 N at the latch.
 - 2026-12-23 Decided: the option's extra output is a subclass, not new fields; why: the default output stays byte-identical.
 - 2026-12-23 Decided: the shot's effect is computed in the study only, `shot_dynamics` unchanged; why: the spec asks for the effect, and the shot start should switch together with the default.
-- 2026-12-23 Decided: `U_J` of a point stays the limbs' energy and `stored_energy_J` is limbs + strings; why: the limb plots and stresses read `U_J` as the limbs'.
+- 2026-12-23 Decided: `U_J` of a point stays the limbs' energy and `stored_energy_J` is limbs + strings; why: `U_J` is documented and computed as the limbs' energy; the strings' part is in `string_stretch.energy_J`.

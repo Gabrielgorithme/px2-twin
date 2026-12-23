@@ -7,7 +7,7 @@ Build p2_sized, limb E 37 unless said. Everything is simulated on assumed inputs
 
 - Off: the whole output is byte-identical to main (p2_sized at E 35 and 37 on two holders, and four presets, one SHA-256 each).
 - EA 1e9 kN gives today's curve within 2e-6 N.
-- Hand work = limb + string energy within 2.2 mJ, as with fixed lengths.
+- Hand work = limb + string energy within 3 mJ, as with fixed lengths.
 - Draw step 0.5 against 0.25 mm: same to 11 digits (each point is solved on its own). Twice the limb steps and half the cam outline step: 0.0002 N, 0.0007 J.
 
 ## Draw curve and limits
@@ -24,7 +24,7 @@ Build p2_sized, limb E 37 unless said. Everything is simulated on assumed inputs
 | Highest hand force, N | 93.4 | 91.0 | 91.4 | 91.6 | 120 |
 | Stretch from brace to latched, string half / cable, mm | 0 | 0.28 / 0.58 | 0.24 / 0.50 | 0.21 / 0.44 | |
 
-Every limit gets a little more room. The EA range moves the latched force by 2.9 N in all.
+Every limit gets a little more room. The EA range moves the latched force by 2.8 N in all.
 
 What else could move it (latched N / energy J / highest hand force N):
 
@@ -65,7 +65,7 @@ Today's shot model already has springy strings, but it starts them unstretched w
 
 - The bolt loses 0.05 to 0.07 J (0.5 %), not the draw's 1.9 %: the energy in the stretched string comes back during the shot. It stays above 11 J in this model, which leaves out BAL-11's extra losses.
 - The cable peak falls 4 to 5 %. It is the same lumped model as today's 1416 N, so it does not replace SHOT-FREE-TIP's 1290 N.
-- Shot step 0.5 against 0.25 us: under 0.02 N and 0.0001 J.
+- Shot step 0.5 against 0.25 us: under 0.04 N and 0.0001 J.
 - A cord is stiffer in the shot (about 209 kN) than in the draw (170). No row mixes the two.
 
 ## Proposal for the default
