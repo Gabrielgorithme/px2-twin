@@ -13,14 +13,14 @@
     "sha256": "5552115a8ec59b0c0aa143ac7bd8440862151b96232da0f63c6e5a022ba13098"
    },
    "Assemblies/A. Cam.SLDASM": {
-    "size": 585470,
-    "mtime_ns": 1797878979343945300,
-    "sha256": "b1dfcff5902171d4f7578cc6a218f851d413904224320d0bdf4f8ee2ac6a13a2"
+    "size": 586686,
+    "mtime_ns": 1797982639962237400,
+    "sha256": "b719e5290bb48ab508db008daf83fdf0dd6ca480a299eac8b0aaf3d6dc23cbb6"
    },
    "Assemblies/A. Handles.SLDASM": {
-    "size": 1264662,
-    "mtime_ns": 1797930531930252900,
-    "sha256": "7ca3d73ba85f0598950e9104843bedac3a51eb8cc50c2b7070e3d27c1174f445"
+    "size": 1266832,
+    "mtime_ns": 1797982640294463500,
+    "sha256": "9f8b0e846064c67128bcb806a8e34e7d50b0a889a5a00f458c560fa2129c5eb1"
    },
    "Assemblies/A. Riser.SLDASM": {
     "size": 1746472,
@@ -28,9 +28,9 @@
     "sha256": "f8f758b03305c5a5796bec9d18f649d187a1f520b7d9b4eeddb05ed2e7252b11"
    },
    "Assemblies/A. Slider.SLDASM": {
-    "size": 1101928,
-    "mtime_ns": 1797878978842091200,
-    "sha256": "bdefac7451b4e8c338b71002e04564fcd29e26aa530c6d7a239a14bb0290176a"
+    "size": 1110693,
+    "mtime_ns": 1797982640940935300,
+    "sha256": "35069f93326d304bc549e5419a9b2d825014db58ee111828359d47c8843951a2"
    },
    "Assemblies/A. Strings.SLDASM": {
     "size": 294908,
@@ -38,14 +38,14 @@
     "sha256": "7aca89b32fae8e9bd7f573120546b75efde30b3360601807ae78a4615fc4af44"
    },
    "Assemblies/MirrorA. Cam.SLDASM": {
-    "size": 611803,
-    "mtime_ns": 1797544945836388500,
-    "sha256": "5878db6c86b27649f21b9c57333ea485fed5006d3fef67538be6002557137edc"
+    "size": 612594,
+    "mtime_ns": 1797982640508199900,
+    "sha256": "9b66544a75c3cd082d840aa66fd46a3a656054b95f8facea88ef7584e5c8d6c3"
    },
    "Assemblies/PX2.SLDASM": {
-    "size": 5650729,
-    "mtime_ns": 1797879008875879200,
-    "sha256": "19747efdf4e53dab0dfc05714939db88ef54e6cefc44c56f583a548cd9ad6423"
+    "size": 5687506,
+    "mtime_ns": 1797982642865832100,
+    "sha256": "236b357ac48ee01d2015521676b78299806b3ca08bd54d2c43bac7f5994b085a"
    },
    "Bearings/2x1 Oblong Slider Trimmed.SLDPRT": {
     "size": 63166,
@@ -903,7 +903,34 @@
     "sha256": "cfa526ca09f53a54d06d4aac3a44dccbf68d581e54d77a572f804fcbe2eeee75"
    }
   },
-  "identical_after": true
+  "identical_after": true,
+  "before_colour_save": {
+   "Assemblies/A. Cam.SLDASM": {
+    "size": 585470,
+    "mtime_ns": 1797878979343945300,
+    "sha256": "b1dfcff5902171d4f7578cc6a218f851d413904224320d0bdf4f8ee2ac6a13a2"
+   },
+   "Assemblies/A. Handles.SLDASM": {
+    "size": 1264662,
+    "mtime_ns": 1797930531930252900,
+    "sha256": "7ca3d73ba85f0598950e9104843bedac3a51eb8cc50c2b7070e3d27c1174f445"
+   },
+   "Assemblies/A. Slider.SLDASM": {
+    "size": 1101928,
+    "mtime_ns": 1797878978842091200,
+    "sha256": "bdefac7451b4e8c338b71002e04564fcd29e26aa530c6d7a239a14bb0290176a"
+   },
+   "Assemblies/MirrorA. Cam.SLDASM": {
+    "size": 611803,
+    "mtime_ns": 1797544945836388500,
+    "sha256": "5878db6c86b27649f21b9c57333ea485fed5006d3fef67538be6002557137edc"
+   },
+   "Assemblies/PX2.SLDASM": {
+    "size": 5650729,
+    "mtime_ns": 1797879008875879200,
+    "sha256": "19747efdf4e53dab0dfc05714939db88ef54e6cefc44c56f583a548cd9ad6423"
+   }
+  }
  },
  "open": {
   "errors": 0,
