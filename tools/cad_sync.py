@@ -56,8 +56,8 @@ PY = sys.executable
 KNOWN_ISSUES_TWIN13 = [dict(feature="LoadPrimaryString^PX2-1", kind="error"),
                        dict(feature="LoadSecondaryString^PX2-1", kind="warning"),
                        dict(feature="MirrorA. Cam-3", kind="warning")]
-TESTS = ("tests/test_line_endings.py tests/test_twin_partmap.py tests/test_drift.py tests/test_cad_sync.py "
-         "px2_twin/web/3d")
+TESTS = ("tests/test_line_endings.py tests/test_twin_partmap.py tests/test_twin_cushions.py "
+         "tests/test_drift.py tests/test_cad_sync.py px2_twin/web/3d")
 
 
 # ----------------------------------------------------------------------------------------------- small helpers
@@ -506,7 +506,7 @@ TWIN_BUILD = "p2_sized"
 
 
 def mesh_and_map(rec: dict, date: str, mesh_id: str, cam_faces: str) -> dict:
-    from tools import mesh_pipeline, twin_partmap
+    from tools import mesh_pipeline, twin_cushions, twin_partmap
     snap = write_export_snapshot(rec, date)
     rc = mesh_pipeline.main(["--step", rec["step"]["path"], "--id", mesh_id, "--snapshot", str(snap),
                              "--build", TWIN_BUILD])
@@ -522,6 +522,7 @@ def mesh_and_map(rec: dict, date: str, mesh_id: str, cam_faces: str) -> dict:
     out["partmap"] = {p: dict(residual_mm=pm["parts"][p]["residual_mm"], animated=pm["parts"][p]["animated"])
                       for p in twin_partmap.RIGID_PARTS}
     out["unassigned_nodes"] = pm["unassigned"]["n_nodes"]
+    out["slider_faults"] = twin_cushions.faults(pm, [p["node"] for p in man["parts"]])  # CUSHIONS-BACK
     return out
 
 
@@ -757,13 +758,14 @@ def run_sync(args, mode: str) -> int:
     for p, q in mm["partmap"].items():
         print(f"  {p:15s} residual {q['residual_mm']} mm animated {q['animated']}")
     print(f"  unassigned nodes {mm['unassigned_nodes']}, material classes unassigned {mm['unassigned_material']}")
+    print(f"  plastic sliders along their slots: {mm['slider_faults'] or 'yes'}")
     v = {} if args.no_viewer else viewer_check(mesh_id)
     print(f"Viewer: {v}")
     print("\nCommit: data/meshes/{0}/, px2_twin/web/3d/meshes/{0}/, px2_twin/web/3d/meshes/index.json, "
           "px2_twin/web/3d/twin/partmap_{0}.json, data/cad_snapshots/{1}_CAD-SYNC_export.json, "
           "data/cad_snapshots/classification.json, data/cad_sync/".format(mesh_id, date))
     print(f"Tests: python -m pytest {TESTS}")
-    ok = mm["unassigned_nodes"] == 0 and (v.get("ok", True) is not False)
+    ok = mm["unassigned_nodes"] == 0 and not mm["slider_faults"] and (v.get("ok", True) is not False)
     return 0 if ok else 1
 
 

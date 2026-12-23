@@ -597,7 +597,7 @@ export class Animator {
       const nodes = p.nodes.map((n) => byNode[n]).filter(Boolean);
       const plane = Math.abs(p.cad_pose?.axis_B?.[2] ?? 0) > 0.5 ? "XY" : "XZ";
       // TWIN-COCK: ride_with (the iglidur cushions): with no pose of its own in the answer, the part moves with that part
-      this.rigid[id] = { id, plane, cad: p.cad_pose, nodes, animated: p.animated === true, reason: p.reason || null, M: new THREE.Matrix4(), basis: "cad", held: false, rideWith: p.ride_with || null };
+      this.rigid[id] = { id, plane, cad: p.cad_pose, nodes, animated: p.animated === true, reason: p.reason || null, M: new THREE.Matrix4(), basis: "cad", held: false, rideWith: p.ride_with || null, displayRule: p.display_rule || null };
       for (const q of nodes) q.mesh.matrixAutoUpdate = false;
     }
     this.missingNodes = Object.values(map.parts).flatMap((p) => p.nodes).filter((n) => !byNode[n]);
@@ -1683,7 +1683,7 @@ export class Animator {
     const out = {};
     for (const r of Object.values(this.rigid)) {
       for (const p of r.nodes) {
-        out[p.node] = r.animated ? { kind: "rigid", part: r.id } : r.display ? { kind: "display", part: r.id, reason: r.display.note } : { kind: "static_na", part: r.id, reason: r.reason };
+        out[p.node] = r.animated && r.displayRule ? { kind: "rule", part: r.id, reason: r.displayRule } : r.animated ? { kind: "rigid", part: r.id } : r.display ? { kind: "display", part: r.id, reason: r.display.note } : { kind: "static_na", part: r.id, reason: r.reason };
       }
     }
     for (const d of Object.values(this.rules)) for (const p of d.nodes) out[p.node] = { kind: "rule", part: d.id, reason: d.rule.rule };

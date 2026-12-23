@@ -29,7 +29,7 @@ DRYFIRE-GAINS only has to replay the scripts, read back, check clearance and do 
 ## Size and budget
 - Size: 2 agent-hours.
 - Test budget: 5 min.
-- Memory class: heavy
+- Memory class: medium (solves on Winder; any script here over 3 GB goes through `tools.fe.pyjob`)
 - needs_sw: draft
 - Audit tier hint: full
 

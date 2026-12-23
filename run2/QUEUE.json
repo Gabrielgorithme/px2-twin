@@ -1476,7 +1476,7 @@
     "Room over the swing, both spots old and new at two densities, a rehearsed edit script with the source hash; nothing saved in his CAD."
    ],
    "est_h": 1.25,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 5,
    "audit": "full"
   },
@@ -1499,7 +1499,7 @@
     "Old and new u at 3481 N for each of the four parts, one rehearsed edit script per part with its source hash; nothing saved in his CAD."
    ],
    "est_h": 2,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 5,
    "audit": "full"
   },
