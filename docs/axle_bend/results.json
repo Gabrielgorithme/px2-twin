@@ -1,0 +1,834 @@
+{
+ "label": "simulated (beam and rod model) on assumed G12, needle length, damping",
+ "section_30x5": {
+  "A": 144.6,
+  "I_edge": 10129.9,
+  "I_flat": 291.1,
+  "J": 1033.1
+ },
+ "hand_check": {
+  "190 gr shot": {
+   "model_no_limb_stiffness": {
+    "F_axle_N": 1814.5,
+    "G12_MPa": 3800.0,
+    "M_mid_Nmm": 18236,
+    "sigma_MPa": 859.9,
+    "M_free_limb_Nmm": 18236,
+    "lean_mrad": 25.14,
+    "slope_needle_end_mrad": 3.99
+   },
+   "hand_M_Nmm": 18236
+  },
+  "dry fire": {
+   "model_no_limb_stiffness": {
+    "F_axle_N": 4534.5,
+    "G12_MPa": 3800.0,
+    "M_mid_Nmm": 45572,
+    "sigma_MPa": 2149.0,
+    "M_free_limb_Nmm": 45572,
+    "lean_mrad": 49.24,
+    "slope_needle_end_mrad": 9.97
+   },
+   "hand_M_Nmm": 45572
+  }
+ },
+ "static_large_turns_shot": {
+  "F_axle_N": 1814.5,
+  "G12_MPa": 3800.0,
+  "M_mid_Nmm": 11624,
+  "sigma_MPa": 548.1,
+  "M_free_limb_Nmm": 18236,
+  "lean_mrad": 17.54,
+  "slope_needle_end_mrad": 2.11,
+  "limb_twist_deg": 0.95,
+  "limb_side_lean_deg": 0.32,
+  "slide_out_mm": -0.7376,
+  "limb_shear_MPa": 2.0,
+  "edge_bend_strain_pct": 0.0448,
+  "edge_bend_at_s_mm": 106.0,
+  "edge_bend_strain_at_root_pct": 0.0438,
+  "moment_perp_Nmm": -6164,
+  "limb_couple_Nmm": 8381,
+  "face_to_cam_mm": -0.151
+ },
+ "today": {
+  "rest": {
+   "M_peak_Nmm": 654,
+   "sigma_peak_MPa": 30.8,
+   "t_peak_ms": null,
+   "F_then_N": 108,
+   "lean_peak_mrad": 4.5,
+   "end_push_N": 0,
+   "F_peak_N": 108,
+   "face_to_cam_mm": -0.11,
+   "edge_strain_pct_max": 0.0045,
+   "edge_strain_pct_root": 0.0045,
+   "z_range_mm": [
+    -0.04,
+    -0.01
+   ],
+   "drift_pct": 0.0
+  },
+  "full draw": {
+   "M_peak_Nmm": 4347,
+   "sigma_peak_MPa": 205.0,
+   "t_peak_ms": null,
+   "F_then_N": 823,
+   "lean_peak_mrad": 6.2,
+   "end_push_N": 277,
+   "F_peak_N": 823,
+   "face_to_cam_mm": -0.15,
+   "edge_strain_pct_max": 0.0184,
+   "edge_strain_pct_root": 0.0063,
+   "z_range_mm": [
+    -0.05,
+    -0.02
+   ],
+   "drift_pct": 0.068
+  },
+  "190 gr shot": {
+   "M_peak_Nmm": 11318,
+   "sigma_peak_MPa": 533.7,
+   "t_peak_ms": 7.93,
+   "F_then_N": 1811,
+   "lean_peak_mrad": 16.6,
+   "end_push_N": 268,
+   "F_peak_N": 1814,
+   "face_to_cam_mm": -0.21,
+   "edge_strain_pct_max": 0.0477,
+   "edge_strain_pct_root": 0.0317,
+   "z_range_mm": [
+    -0.08,
+    0.04
+   ]
+  },
+  "dry fire": {
+   "M_peak_Nmm": 35764,
+   "sigma_peak_MPa": 1686.5,
+   "t_peak_ms": 6.81,
+   "F_then_N": 4097,
+   "lean_peak_mrad": 42.9,
+   "end_push_N": 990,
+   "F_peak_N": 4535,
+   "face_to_cam_mm": -0.35,
+   "edge_strain_pct_max": 0.1297,
+   "edge_strain_pct_root": 0.1297,
+   "z_range_mm": [
+    -0.07,
+    0.37
+   ]
+  }
+ },
+ "variations": {
+  "G12 2800": {
+   "full draw": {
+    "sigma_peak_MPa": 205.5,
+    "lean_peak_mrad": 6.4,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_root": 0.007,
+    "edge_strain_pct_max": 0.0184,
+    "end_push_N": 283
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 525.0,
+    "lean_peak_mrad": 16.3,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.026,
+    "edge_strain_pct_max": 0.0465,
+    "end_push_N": 285
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1695.8,
+    "lean_peak_mrad": 43.2,
+    "face_to_cam_mm": -0.35,
+    "edge_strain_pct_root": 0.129,
+    "edge_strain_pct_max": 0.129,
+    "end_push_N": 990
+   }
+  },
+  "G12 4800": {
+   "full draw": {
+    "sigma_peak_MPa": 203.6,
+    "lean_peak_mrad": 6.1,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_root": 0.0058,
+    "edge_strain_pct_max": 0.0184,
+    "end_push_N": 272
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 528.9,
+    "lean_peak_mrad": 15.9,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.029,
+    "edge_strain_pct_max": 0.0469,
+    "end_push_N": 186
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1677.6,
+    "lean_peak_mrad": 42.7,
+    "face_to_cam_mm": -0.35,
+    "edge_strain_pct_root": 0.1302,
+    "edge_strain_pct_max": 0.1302,
+    "end_push_N": 991
+   }
+  },
+  "limb E 35": {
+   "full draw": {
+    "sigma_peak_MPa": 204.7,
+    "lean_peak_mrad": 6.3,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_root": 0.0068,
+    "edge_strain_pct_max": 0.0194,
+    "end_push_N": 278
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 536.6,
+    "lean_peak_mrad": 16.6,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.0307,
+    "edge_strain_pct_max": 0.0505,
+    "end_push_N": 262
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1687.1,
+    "lean_peak_mrad": 42.9,
+    "face_to_cam_mm": -0.35,
+    "edge_strain_pct_root": 0.1363,
+    "edge_strain_pct_max": 0.1363,
+    "end_push_N": 988
+   }
+  },
+  "limb E 40": {
+   "full draw": {
+    "sigma_peak_MPa": 204.4,
+    "lean_peak_mrad": 6.2,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_root": 0.0057,
+    "edge_strain_pct_max": 0.017,
+    "end_push_N": 277
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 532.3,
+    "lean_peak_mrad": 16.3,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.0274,
+    "edge_strain_pct_max": 0.0437,
+    "end_push_N": 170
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1685.7,
+    "lean_peak_mrad": 43.0,
+    "face_to_cam_mm": -0.35,
+    "edge_strain_pct_root": 0.1208,
+    "edge_strain_pct_max": 0.1208,
+    "end_push_N": 991
+   }
+  },
+  "root held at s -20": {
+   "full draw": {
+    "sigma_peak_MPa": 205.2,
+    "lean_peak_mrad": 6.2,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_root": 0.0085,
+    "edge_strain_pct_max": 0.0184,
+    "end_push_N": 244
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 529.3,
+    "lean_peak_mrad": 16.3,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.0291,
+    "edge_strain_pct_max": 0.0476,
+    "end_push_N": 231
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1676.9,
+    "lean_peak_mrad": 42.5,
+    "face_to_cam_mm": -0.36,
+    "edge_strain_pct_root": 0.1378,
+    "edge_strain_pct_max": 0.1378,
+    "end_push_N": 1008
+   }
+  },
+  "root held at s 22": {
+   "full draw": {
+    "sigma_peak_MPa": 204.7,
+    "lean_peak_mrad": 6.2,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_root": 0.006,
+    "edge_strain_pct_max": 0.0184,
+    "end_push_N": 283
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 529.4,
+    "lean_peak_mrad": 16.3,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.0312,
+    "edge_strain_pct_max": 0.0472,
+    "end_push_N": 310
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1681.9,
+    "lean_peak_mrad": 42.9,
+    "face_to_cam_mm": -0.35,
+    "edge_strain_pct_root": 0.1258,
+    "edge_strain_pct_max": 0.1258,
+    "end_push_N": 987
+   }
+  },
+  "no damping": {
+   "190 gr shot": {
+    "sigma_peak_MPa": 541.6,
+    "lean_peak_mrad": 16.5,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.0363,
+    "edge_strain_pct_max": 0.0477,
+    "end_push_N": 231
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1713.1,
+    "lean_peak_mrad": 43.7,
+    "face_to_cam_mm": -0.35,
+    "edge_strain_pct_root": 0.1399,
+    "edge_strain_pct_max": 0.1399,
+    "end_push_N": 996
+   }
+  },
+  "damping 10 %": {
+   "190 gr shot": {
+    "sigma_peak_MPa": 527.7,
+    "lean_peak_mrad": 16.1,
+    "face_to_cam_mm": -0.2,
+    "edge_strain_pct_root": 0.0256,
+    "edge_strain_pct_max": 0.0447,
+    "end_push_N": 178
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1599.9,
+    "lean_peak_mrad": 40.5,
+    "face_to_cam_mm": -0.34,
+    "edge_strain_pct_root": 0.1118,
+    "edge_strain_pct_max": 0.114,
+    "end_push_N": 937
+   }
+  },
+  "needles 5.5 mm": {
+   "full draw": {
+    "sigma_peak_MPa": 207.2,
+    "lean_peak_mrad": 6.2,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_root": 0.0063,
+    "edge_strain_pct_max": 0.0184,
+    "end_push_N": 277
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 537.8,
+    "lean_peak_mrad": 16.6,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.0317,
+    "edge_strain_pct_max": 0.0477,
+    "end_push_N": 269
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1695.2,
+    "lean_peak_mrad": 43.0,
+    "face_to_cam_mm": -0.35,
+    "edge_strain_pct_root": 0.1297,
+    "edge_strain_pct_max": 0.1297,
+    "end_push_N": 989
+   }
+  },
+  "needles' load at their ends": {
+   "full draw": {
+    "sigma_peak_MPa": 188.2,
+    "lean_peak_mrad": 6.2,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_root": 0.0063,
+    "edge_strain_pct_max": 0.0184,
+    "end_push_N": 277
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 501.5,
+    "lean_peak_mrad": 16.5,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.032,
+    "edge_strain_pct_max": 0.0476,
+    "end_push_N": 265
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1617.5,
+    "lean_peak_mrad": 42.7,
+    "face_to_cam_mm": -0.35,
+    "edge_strain_pct_root": 0.1297,
+    "edge_strain_pct_max": 0.1297,
+    "end_push_N": 990
+   }
+  },
+  "bore clearance 0.01": {
+   "full draw": {
+    "sigma_peak_MPa": 203.4,
+    "lean_peak_mrad": 4.8,
+    "face_to_cam_mm": -0.14,
+    "edge_strain_pct_root": 0.0066,
+    "edge_strain_pct_max": 0.0187,
+    "end_push_N": 273
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 540.2,
+    "lean_peak_mrad": 13.0,
+    "face_to_cam_mm": -0.19,
+    "edge_strain_pct_root": 0.0266,
+    "edge_strain_pct_max": 0.044,
+    "end_push_N": 176
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1734.3,
+    "lean_peak_mrad": 38.0,
+    "face_to_cam_mm": -0.34,
+    "edge_strain_pct_root": 0.1316,
+    "edge_strain_pct_max": 0.1316,
+    "end_push_N": 993
+   }
+  },
+  "bore clearance 0.04": {
+   "full draw": {
+    "sigma_peak_MPa": 206.1,
+    "lean_peak_mrad": 7.5,
+    "face_to_cam_mm": -0.16,
+    "edge_strain_pct_root": 0.0062,
+    "edge_strain_pct_max": 0.0181,
+    "end_push_N": 283
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 534.7,
+    "lean_peak_mrad": 19.0,
+    "face_to_cam_mm": -0.22,
+    "edge_strain_pct_root": 0.0309,
+    "edge_strain_pct_max": 0.0451,
+    "end_push_N": 177
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1661.2,
+    "lean_peak_mrad": 48.0,
+    "face_to_cam_mm": -0.36,
+    "edge_strain_pct_root": 0.1259,
+    "edge_strain_pct_max": 0.1259,
+    "end_push_N": 985
+   }
+  },
+  "bed half as stiff": {
+   "full draw": {
+    "sigma_peak_MPa": 201.0,
+    "lean_peak_mrad": 7.8,
+    "face_to_cam_mm": -0.16,
+    "edge_strain_pct_root": 0.0064,
+    "edge_strain_pct_max": 0.0187,
+    "end_push_N": 289
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 527.3,
+    "lean_peak_mrad": 21.9,
+    "face_to_cam_mm": -0.24,
+    "edge_strain_pct_root": 0.0319,
+    "edge_strain_pct_max": 0.0452,
+    "end_push_N": 170
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1720.7,
+    "lean_peak_mrad": 59.5,
+    "face_to_cam_mm": -0.4,
+    "edge_strain_pct_root": 0.1258,
+    "edge_strain_pct_max": 0.1258,
+    "end_push_N": 1002
+   }
+  },
+  "no end stop": {
+   "full draw": {
+    "sigma_peak_MPa": 210.6,
+    "lean_peak_mrad": 9.4,
+    "face_to_cam_mm": -0.94,
+    "edge_strain_pct_root": 0.0363,
+    "edge_strain_pct_max": 0.0363,
+    "end_push_N": 0
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 579.7,
+    "lean_peak_mrad": 19.2,
+    "face_to_cam_mm": -0.87,
+    "edge_strain_pct_root": 0.0378,
+    "edge_strain_pct_max": 0.0451,
+    "end_push_N": 0
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1872.7,
+    "lean_peak_mrad": 47.2,
+    "face_to_cam_mm": -1.64,
+    "edge_strain_pct_root": 0.226,
+    "edge_strain_pct_max": 0.226,
+    "end_push_N": 0
+   }
+  },
+  "no load softening": {
+   "full draw": {
+    "sigma_peak_MPa": 204.7,
+    "lean_peak_mrad": 6.2,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_root": 0.0063,
+    "edge_strain_pct_max": 0.0183,
+    "end_push_N": 276
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 531.4,
+    "lean_peak_mrad": 16.4,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.0291,
+    "edge_strain_pct_max": 0.0472,
+    "end_push_N": 265
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1661.6,
+    "lean_peak_mrad": 42.3,
+    "face_to_cam_mm": -0.35,
+    "edge_strain_pct_root": 0.1236,
+    "edge_strain_pct_max": 0.1236,
+    "end_push_N": 983
+   }
+  },
+  "load +10 %": {
+   "full draw": {
+    "sigma_peak_MPa": 224.5,
+    "lean_peak_mrad": 6.6,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_root": 0.0073,
+    "edge_strain_pct_max": 0.0203,
+    "end_push_N": 291
+   },
+   "190 gr shot": {
+    "sigma_peak_MPa": 590.0,
+    "lean_peak_mrad": 17.7,
+    "face_to_cam_mm": -0.22,
+    "edge_strain_pct_root": 0.0324,
+    "edge_strain_pct_max": 0.051,
+    "end_push_N": 188
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1857.0,
+    "lean_peak_mrad": 46.3,
+    "face_to_cam_mm": -0.36,
+    "edge_strain_pct_root": 0.1321,
+    "edge_strain_pct_max": 0.1321,
+    "end_push_N": 944
+   }
+  },
+  "no limb": {
+   "190 gr shot": {
+    "sigma_peak_MPa": 941.1,
+    "lean_peak_mrad": 27.2,
+    "face_to_cam_mm": -0.29,
+    "edge_strain_pct_root": 0.0,
+    "edge_strain_pct_max": 13.3387,
+    "end_push_N": 177
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 2918.1,
+    "lean_peak_mrad": 68.6,
+    "face_to_cam_mm": -0.85,
+    "edge_strain_pct_root": 0.0,
+    "edge_strain_pct_max": 41.5558,
+    "end_push_N": 694
+   }
+  },
+  "step halved": {
+   "190 gr shot": {
+    "sigma_peak_MPa": 535.2,
+    "lean_peak_mrad": 16.5,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_root": 0.0282,
+    "edge_strain_pct_max": 0.0469,
+    "end_push_N": 194
+   },
+   "dry fire": {
+    "sigma_peak_MPa": 1684.1,
+    "lean_peak_mrad": 42.9,
+    "face_to_cam_mm": -0.34,
+    "edge_strain_pct_root": 0.1262,
+    "edge_strain_pct_max": 0.1262,
+    "end_push_N": 940
+   }
+  }
+ },
+ "options": {
+  "HSS axle, E 230": {
+   "rest": {
+    "M_peak_Nmm": 654,
+    "sigma_peak_MPa": 30.8,
+    "t_peak_ms": null,
+    "F_then_N": 108,
+    "lean_peak_mrad": 4.5,
+    "end_push_N": 0,
+    "F_peak_N": 108,
+    "face_to_cam_mm": -0.11,
+    "edge_strain_pct_max": 0.0045,
+    "edge_strain_pct_root": 0.0045,
+    "z_range_mm": [
+     -0.04,
+     -0.01
+    ],
+    "drift_pct": 0.0
+   },
+   "full draw": {
+    "M_peak_Nmm": 4355,
+    "sigma_peak_MPa": 205.3,
+    "t_peak_ms": null,
+    "F_then_N": 823,
+    "lean_peak_mrad": 6.1,
+    "end_push_N": 277,
+    "F_peak_N": 823,
+    "face_to_cam_mm": -0.15,
+    "edge_strain_pct_max": 0.0183,
+    "edge_strain_pct_root": 0.0063,
+    "z_range_mm": [
+     -0.05,
+     -0.02
+    ],
+    "drift_pct": 0.122
+   },
+   "190 gr shot": {
+    "M_peak_Nmm": 11326,
+    "sigma_peak_MPa": 534.1,
+    "t_peak_ms": 7.94,
+    "F_then_N": 1807,
+    "lean_peak_mrad": 16.1,
+    "end_push_N": 256,
+    "F_peak_N": 1814,
+    "face_to_cam_mm": -0.21,
+    "edge_strain_pct_max": 0.0476,
+    "edge_strain_pct_root": 0.0332,
+    "z_range_mm": [
+     -0.08,
+     0.04
+    ]
+   },
+   "dry fire": {
+    "M_peak_Nmm": 35768,
+    "sigma_peak_MPa": 1686.7,
+    "t_peak_ms": 6.81,
+    "F_then_N": 4097,
+    "lean_peak_mrad": 41.4,
+    "end_push_N": 988,
+    "F_peak_N": 4535,
+    "face_to_cam_mm": -0.35,
+    "edge_strain_pct_max": 0.1301,
+    "edge_strain_pct_root": 0.1301,
+    "z_range_mm": [
+     -0.09,
+     0.35
+    ]
+   }
+  },
+  "8 mm axle": {
+   "rest": {
+    "M_peak_Nmm": 656,
+    "sigma_peak_MPa": 13.0,
+    "t_peak_ms": null,
+    "F_then_N": 108,
+    "lean_peak_mrad": 4.4,
+    "end_push_N": 0,
+    "F_peak_N": 108,
+    "face_to_cam_mm": -0.11,
+    "edge_strain_pct_max": 0.0045,
+    "edge_strain_pct_root": 0.0045,
+    "z_range_mm": [
+     -0.04,
+     -0.01
+    ],
+    "drift_pct": 0.0
+   },
+   "full draw": {
+    "M_peak_Nmm": 4431,
+    "sigma_peak_MPa": 88.1,
+    "t_peak_ms": null,
+    "F_then_N": 823,
+    "lean_peak_mrad": 5.3,
+    "end_push_N": 269,
+    "F_peak_N": 823,
+    "face_to_cam_mm": -0.14,
+    "edge_strain_pct_max": 0.0179,
+    "edge_strain_pct_root": 0.0061,
+    "z_range_mm": [
+     -0.06,
+     -0.03
+    ],
+    "drift_pct": 0.203
+   },
+   "190 gr shot": {
+    "M_peak_Nmm": 11385,
+    "sigma_peak_MPa": 226.5,
+    "t_peak_ms": 7.92,
+    "F_then_N": 1814,
+    "lean_peak_mrad": 12.7,
+    "end_push_N": 183,
+    "F_peak_N": 1814,
+    "face_to_cam_mm": -0.19,
+    "edge_strain_pct_max": 0.0461,
+    "edge_strain_pct_root": 0.0269,
+    "z_range_mm": [
+     -0.08,
+     0.01
+    ]
+   },
+   "dry fire": {
+    "M_peak_Nmm": 36773,
+    "sigma_peak_MPa": 731.6,
+    "t_peak_ms": 6.765,
+    "F_then_N": 4088,
+    "lean_peak_mrad": 31.4,
+    "end_push_N": 1671,
+    "F_peak_N": 4535,
+    "face_to_cam_mm": -0.31,
+    "edge_strain_pct_max": 0.128,
+    "edge_strain_pct_root": 0.128,
+    "z_range_mm": [
+     -0.06,
+     0.21
+    ]
+   }
+  },
+  "clamps tied, 1e6 N mm/rad": {
+   "rest": {
+    "M_peak_Nmm": 513,
+    "sigma_peak_MPa": 24.2,
+    "t_peak_ms": null,
+    "F_then_N": 108,
+    "lean_peak_mrad": 0.7,
+    "end_push_N": 0,
+    "F_peak_N": 108,
+    "face_to_cam_mm": -0.02,
+    "edge_strain_pct_max": 0.0007,
+    "edge_strain_pct_root": 0.0007,
+    "z_range_mm": [
+     -0.01,
+     -0.0
+    ],
+    "drift_pct": 0.0
+   },
+   "full draw": {
+    "M_peak_Nmm": 3789,
+    "sigma_peak_MPa": 178.7,
+    "t_peak_ms": null,
+    "F_then_N": 823,
+    "lean_peak_mrad": 3.5,
+    "end_push_N": 124,
+    "F_peak_N": 823,
+    "face_to_cam_mm": -0.13,
+    "edge_strain_pct_max": 0.0103,
+    "edge_strain_pct_root": 0.0027,
+    "z_range_mm": [
+     -0.07,
+     -0.05
+    ],
+    "drift_pct": 0.186
+   },
+   "190 gr shot": {
+    "M_peak_Nmm": 8960,
+    "sigma_peak_MPa": 422.5,
+    "t_peak_ms": 7.93,
+    "F_then_N": 1811,
+    "lean_peak_mrad": 8.4,
+    "end_push_N": 91,
+    "F_peak_N": 1814,
+    "face_to_cam_mm": -0.16,
+    "edge_strain_pct_max": 0.0233,
+    "edge_strain_pct_root": 0.0088,
+    "z_range_mm": [
+     -0.08,
+     -0.03
+    ]
+   },
+   "dry fire": {
+    "M_peak_Nmm": 23952,
+    "sigma_peak_MPa": 1129.5,
+    "t_peak_ms": 6.731,
+    "F_then_N": 4248,
+    "lean_peak_mrad": 24.6,
+    "end_push_N": 688,
+    "F_peak_N": 4535,
+    "face_to_cam_mm": -0.23,
+    "edge_strain_pct_max": 0.081,
+    "edge_strain_pct_root": 0.081,
+    "z_range_mm": [
+     -0.05,
+     0.23
+    ]
+   }
+  },
+  "clamps tied, 4e6 N mm/rad": {
+   "rest": {
+    "M_peak_Nmm": 395,
+    "sigma_peak_MPa": 18.6,
+    "t_peak_ms": null,
+    "F_then_N": 108,
+    "lean_peak_mrad": 0.2,
+    "end_push_N": 0,
+    "F_peak_N": 108,
+    "face_to_cam_mm": -0.01,
+    "edge_strain_pct_max": 0.0002,
+    "edge_strain_pct_root": 0.0002,
+    "z_range_mm": [
+     -0.0,
+     -0.0
+    ],
+    "drift_pct": 0.001
+   },
+   "full draw": {
+    "M_peak_Nmm": 2933,
+    "sigma_peak_MPa": 138.3,
+    "t_peak_ms": null,
+    "F_then_N": 823,
+    "lean_peak_mrad": 1.5,
+    "end_push_N": 126,
+    "F_peak_N": 823,
+    "face_to_cam_mm": -0.12,
+    "edge_strain_pct_max": 0.005,
+    "edge_strain_pct_root": 0.005,
+    "z_range_mm": [
+     -0.09,
+     -0.05
+    ],
+    "drift_pct": 0.009
+   },
+   "190 gr shot": {
+    "M_peak_Nmm": 6764,
+    "sigma_peak_MPa": 319.0,
+    "t_peak_ms": 7.94,
+    "F_then_N": 1807,
+    "lean_peak_mrad": 3.7,
+    "end_push_N": 109,
+    "F_peak_N": 1814,
+    "face_to_cam_mm": -0.13,
+    "edge_strain_pct_max": 0.0106,
+    "edge_strain_pct_root": 0.0086,
+    "z_range_mm": [
+     -0.07,
+     -0.01
+    ]
+   },
+   "dry fire": {
+    "M_peak_Nmm": 16603,
+    "sigma_peak_MPa": 782.9,
+    "t_peak_ms": 6.68,
+    "F_then_N": 4482,
+    "lean_peak_mrad": 9.4,
+    "end_push_N": 707,
+    "F_peak_N": 4535,
+    "face_to_cam_mm": -0.17,
+    "edge_strain_pct_max": 0.0398,
+    "edge_strain_pct_root": 0.0398,
+    "z_range_mm": [
+     -0.04,
+     0.06
+    ]
+   }
+  }
+ }
+}

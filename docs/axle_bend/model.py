@@ -8,7 +8,7 @@ One half of the joint (mirror plane z_B 23.4 through the cam's middle):
   twist G J, edgewise E I, held at the root, carrying half the axle force and what the axle's bending hands it.
 The limb's in-plane shape is in equilibrium with the same force (its free shape is set so). Everything simulated on assumed G12.
 
-    python -m docs.axle_bend.model      -> docs/axle_bend/results.json
+dyn.py puts the same joint in time; study.py runs both -> results.json
 """
 from __future__ import annotations
 
@@ -45,14 +45,14 @@ SEC = section()
 
 
 # ---------------------------------------------------------------- axle in its bore
-def axle(F, m, d=D_AX, E=E_AX, clr=CLR, kbed=47e3, needle=L_NEEDLE, n=120):
+def axle(F, m, d=D_AX, E_ax=E_AX, clr=CLR, kbed=47e3, needle=L_NEEDLE, n=61):
     """Half axle: up-force F spread over the needles' half length, clamp rigid with force F down and moment m on the axle about the bore's
     middle. m > 0 relieves the bending. Returns the clamp's lean (rad), the moment at the cam's middle, the slope at the needles' end."""
     I = math.pi * d**4 / 64
     z = np.linspace(0, Z_BORE1, n)
     h = z[1] - z[0]
     K = np.zeros((2 * n + 2, 2 * n + 2))           # w, slope per node; clamp shift, lean
-    k = E * I / h**3 * np.array([[12, 6 * h, -12, 6 * h], [6 * h, 4 * h * h, -6 * h, 2 * h * h], [-12, -6 * h, 12, -6 * h], [6 * h, 2 * h * h, -6 * h, 4 * h * h]])
+    k = E_ax * I / h**3 * np.array([[12, 6 * h, -12, 6 * h], [6 * h, 4 * h * h, -6 * h, 2 * h * h], [-12, -6 * h, 12, -6 * h], [6 * h, 2 * h * h, -6 * h, 4 * h * h]])
     for i in range(n - 1):
         K[2 * i:2 * i + 4, 2 * i:2 * i + 4] += k
     f = np.zeros(2 * n + 2)
@@ -193,34 +193,14 @@ GAP_END = 0.1                         # axle end to the bore's floor, his CAD
 FACE = [(x - 10.0, y + 7.743) for x in (0.0, 20.0) for y in (-13.5, -2.5)]
 
 
-def joint(state, F_axle, ang_deg, stop=True, **kw):
-    """The clamp slides towards the cam until the axle's end meets the bore's floor (stop), which then pushes along z."""
-    if not (stop and kw.get("limb", True)):
-        return _joint(state, F_axle, ang_deg, **kw)
-    r = _joint(state, F_axle, ang_deg, **kw)
-    if r["slide_out_mm"] >= -GAP_END:
-        return r
-    g = lambda fz: _joint(state, F_axle, ang_deg, fz=fz, start=r["_start"], **kw)  # noqa: E731
-    x0, x1, r0 = 0.0, -60.0 * (r["slide_out_mm"] + GAP_END), r
-    for _ in range(12):
-        r1 = g(x1)
-        e0, e1 = r0["slide_out_mm"] + GAP_END, r1["slide_out_mm"] + GAP_END
-        if abs(e1) < 5e-3:
-            return r1
-        x0, x1, r0 = x1, x1 - e1 * (x1 - x0) / (e1 - e0), r1
-    raise RuntimeError("axle end stop did not settle")
-
-
-def _joint(state, F_axle, ang_deg, G12=3800.0, limb=True, tie=0.0, fz=0.0, start=None, **ax):
-    """tie: turning stiffness (N mm/rad, per clamp, about the lean axis) of anything that joins the two clamps of a side."""
+def joint(state, F_axle, ang_deg, G12=3800.0, limb=True, **ax):
+    """Static, large turns, no end stop: the check of dyn.py's limb. limb=False is the hand case (no twist stiffness)."""
     lk = {k: ax.pop(k) for k in ("s_root", "E", "n") if k in ax}
     d = ax.get("d", D_AX)
     F2 = F_axle / 2
     a = math.radians(ang_deg)
     f, b = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
     L = Limb(state, F2, ang_deg, G12, **lk) if limb else None
-    if L is not None:
-        L.f = L.f + np.array([0, 0, fz])
     q = [None]
 
     grid = np.linspace(-16, 16, 65) * F2                # the axle's side, tabulated: lean about b for a couple about b
@@ -231,13 +211,8 @@ def _joint(state, F_axle, ang_deg, G12=3800.0, limb=True, tie=0.0, fz=0.0, start
         c = (np.interp(mb - 0.5 * F2, grid, tab) - np.interp(mb + 0.5 * F2, grid, tab)) / F2
         return np.array([np.interp(mb, grid, tab), -c * mf]), axle(F2, -mb, **ax) if full else None
 
-    def couple(v, p):                                   # what the limb gets: the axle's couple less the tie's share
-        return v[0] * b + v[1] * f + tie * (p[0] * b + p[1] * f)
-
     if L is None:                                       # the clamp's moments balance about the limb's centre
         v = np.array([(Z_LIMB - ZC) * F2, 0.0])
-        if tie:
-            v[0] = brentq(lambda x: x + tie * lean(np.array(x * b))[0][0] - (Z_LIMB - ZC) * F2, -(Z_LIMB - ZC) * F2, (Z_LIMB - ZC) * F2)
         p, a0 = lean(v[0] * b, True)
     else:
         def turn(c):
@@ -246,17 +221,15 @@ def _joint(state, F_axle, ang_deg, G12=3800.0, limb=True, tie=0.0, fz=0.0, start
             return np.array([r @ b, r @ f])
 
         c = np.array([(Z_LIMB - ZC) * F2, 0.0])
-        if start is not None:
-            c, q[0] = start
         for _ in range(12):                              # the limb's turn is made linear about the last couple; the axle in its bore is not
             r0, step = turn(c), max(0.02 * F2, 1.0)
             J = np.c_[[(turn(c + step * e) - r0) / step for e in np.eye(2)]].T
 
             def side(vb):                               # f balance solved for its couple, b balance left over
                 pb, pf1 = lean(vb * b + f)[0]
-                db = vb + tie * pb - c[0]
-                vf = (r0[1] + J[1, 0] * db - J[1, 1] * c[1]) / (pf1 - J[1, 1] * (1 + tie * pf1))
-                return pb - r0[0] - J[0, 0] * db - J[0, 1] * (vf * (1 + tie * pf1) - c[1]), vf
+                db = vb - c[0]
+                vf = (r0[1] + J[1, 0] * db - J[1, 1] * c[1]) / (pf1 - J[1, 1])
+                return pb - r0[0] - J[0, 0] * db - J[0, 1] * (vf - c[1]), vf
 
             xs = np.linspace(-15, 15, 121) * F2
             ys = np.array([side(x)[0] for x in xs])
@@ -265,7 +238,7 @@ def _joint(state, F_axle, ang_deg, G12=3800.0, limb=True, tie=0.0, fz=0.0, start
             vb = brentq(lambda x: side(x)[0], xs[k], xs[k + 1])
             v = np.array([vb, side(vb)[1]])
             p, a0 = lean(v[0] * b + v[1] * f, True)
-            c_new = v + tie * p
+            c_new = v
             done = np.abs(c_new - c).max() < 0.02 * F2
             c = c_new
             if done:
@@ -278,16 +251,15 @@ def _joint(state, F_axle, ang_deg, G12=3800.0, limb=True, tie=0.0, fz=0.0, start
     out = dict(F_axle_N=F_axle, G12_MPa=G12, M_mid_Nmm=round(Mm), sigma_MPa=round(Mm / (math.pi * d**3 / 32), 1), M_free_limb_Nmm=round(F2 * (Z_LIMB - ax.get("needle", L_NEEDLE) / 4)),
                lean_mrad=round(1e3 * float(np.hypot(*p)), 2), slope_needle_end_mrad=round(1e3 * abs(a0["slope_needle_end"]), 2))
     if L is not None:
-        _, Mb = L.residual(q[0], couple(v, p), ZC - Z_LIMB)
+        _, Mb = L.residual(q[0], v[0] * b + v[1] * f, ZC - Z_LIMB)
         R, x = L.shape(q[0])
         s = np.r_[np.linspace(lk.get("s_root", 15.0), 212.0, L.n + 1)]
         tau = np.abs(Mb[:, 0]) * T / SEC["J"]
         edge = np.abs(Mb[:, 1]) * (B / 2) / SEC["I_edge"]
         rt = L.R0[-1].T @ q[0][-1]
-        out.update(limb_twist_deg=round(math.degrees(abs(rt[0])), 2), limb_side_lean_deg=round(math.degrees(abs(rt[1])), 2), slide_out_mm=round(float((x[-1] + R[-1] @ (L.arm + [0, 0, ZC - Z_LIMB]))[2]) - (ZC - Z_LIMB), 4), end_push_N=round(fz),
+        out.update(limb_twist_deg=round(math.degrees(abs(rt[0])), 2), limb_side_lean_deg=round(math.degrees(abs(rt[1])), 2), slide_out_mm=round(float((x[-1] + R[-1] @ (L.arm + [0, 0, ZC - Z_LIMB]))[2]) - (ZC - Z_LIMB), 4),
                    limb_shear_MPa=round(float(tau.max()), 1), edge_bend_strain_pct=round(float(edge.max()) / E_LIMB * 100, 4), edge_bend_at_s_mm=round(float(s[np.argmax(edge)]), 0),
                    edge_bend_strain_at_root_pct=round(float(edge[0]) / E_LIMB * 100, 4), moment_perp_Nmm=round(v[1]), limb_couple_Nmm=round((Z_LIMB - ZC) * F2 - v[0]))
-        out["_start"] = (c, q[0])
         t, nn = L.R0[-1][:, 0], L.R0[-1][:, 1]
         turn_c = p[0] * b + p[1] * f
         out["face_to_cam_mm"] = round(min(float(np.cross(turn_c, i * t + j * -nn)[2]) for i, j in FACE), 3)

@@ -529,7 +529,31 @@
    "current": "yes",
    "label": "assumed (hand)",
    "scaling": "linear",
-   "note": "as_size/hand_checks.json"
+   "note": "superseded 12-23 by the next row (AXLE-BEND): the span is between the limbs, not the bores; as_size/hand_checks.json"
+  },
+  {
+   "part": "Axle pin",
+   "spot": "6 x 25, bending between the limbs",
+   "group": "Axle pins",
+   "limit": 1300.0,
+   "load": "pin",
+   "value": {
+    "222.5": 1463.35,
+    "256": 1541.785,
+    "313": 1686.499,
+    "1200": 3549.825
+   },
+   "u": {
+    "222.5": 1.126,
+    "256": 1.186,
+    "313": 1.297,
+    "1200": 2.731
+   },
+   "geometry": "his CAD, STEP of 12-22, clamp of 12-23",
+   "current": "yes",
+   "label": "simulated (beam and rod model in time)",
+   "scaling": "contact",
+   "note": "axle_bend/results.json; solved at EA 313, scaled elsewhere. Yield sources read 1400-2200 MPa"
   },
   {
    "part": "Cable",

@@ -755,8 +755,8 @@
    "source_key": "rows[part='6x25 axle pin (alloy steel (CAD library))', check='bending, simply supported at the bore centres (span 17.2), cam load over 8.4']",
    "tag": "hand",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "Both pin rows are active: the CAD's library steel governs until the BOM's hardened dowel (AS-SIZE 3.3, recommended) is confirmed.",
+   "active": false,
+   "note": "Superseded 12-23 (AXLE-BEND): the axle bends between the two limbs' centres (43.2 mm), not between the bore centres (17.2 mm). Kept as a reference row.",
    "derive": {
     "kind": "hand_rows",
     "part": "6x25 axle pin (alloy steel (CAD library))",
@@ -790,8 +790,8 @@
    "source_key": "rows[part='6x25 axle pin (dowel ISO 8734 (hardened))', check='bending, simply supported at the bore centres (span 17.2), cam load over 8.4']",
    "tag": "hand",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "",
+   "active": false,
+   "note": "Superseded 12-23 (AXLE-BEND): the axle bends between the two limbs' centres (43.2 mm), not between the bore centres (17.2 mm). Kept as a reference row.",
    "derive": {
     "kind": "hand_rows",
     "part": "6x25 axle pin (dowel ISO 8734 (hardened))",
@@ -801,6 +801,37 @@
    "k_rel_uncertainty": 6.8e-05,
    "as_size_table2_row": 14,
    "as_size_table2_match": "hardened dowel"
+  },
+  {
+   "id": "axle_pin_limbs",
+   "part": "axle_pin",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?6X25$"
+   ],
+   "check": "6 x 25 axle: bending between the two limbs, yield",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.3719263,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1300.0,
+   "allowable_basis": "hardened pin yield (assumed, AS-SIZE's value kept; sources for 52100 steel read 1400-2200 MPa, docs/axle_bend/SOURCES.md)",
+   "material": "needle roller ISO 3096, bearing steel, at least 670 HV",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "ROWS 'Axle pin' / '6 x 25, bending between the limbs': 1686.5 MPa at axle 4534.5 N (docs/axle_bend/results.json)",
+   "tag": "simulated (beam and rod model in time, limbs' twist included; on assumed limb shear stiffness and damping)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "AXLE-BEND 12-23: replaces the 17.2 mm span rows. Set at the dry fire: at the 190 gr shot the model reads 534 MPa and at full draw 205 MPa, where this line gives 675 and 306 (safe side). The bending in a dry fire is u 0.83 on 2030 MPa (yield at 60 HRC, catalogue) and 1.20 on 1400 MPa (lowest sourced).",
+   "derive": {
+    "kind": "rejudge_row",
+    "part": "Axle pin",
+    "spot": "6 x 25, bending between the limbs"
+   }
   },
   {
    "id": "limbclamp_half_bore",

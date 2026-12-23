@@ -84,8 +84,8 @@ def softening(L, ang_deg):
     return Kg
 
 
-def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, scale=1.0, slow=1.0, dt=1e-6, stop=True, limb=True, soft=True, **ax):
-    """slow > 1 stretches the load in time (slow = 50: the static answer, a check)."""
+def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, scale=1.0, slow=1.0, dt=1e-6, stop=True, limb=True, soft=True, tie=0.0, **ax):
+    """slow > 1 stretches the load in time (a check). tie: turning stiffness, N mm/rad per clamp, of a part joining the two clamps."""
     L, K, Ms = limb_matrices(state, G12, E, s_root)
     if not limb:
         K = K * 1e-6
@@ -107,8 +107,8 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
     Fx, Fy, Fc = (np.array(trace[k]) * scale for k in ("Fx", "Fy", "clamp"))
     # the axle's side: lean about b against the couple on the clamp, for a range of forces
     top = 0.55 * np.hypot(Fx, Fy).max()
-    Fg = np.linspace(top / 40, top, 24)
-    cg_ = np.linspace(-16, 20, 73) * top
+    Fg = np.linspace(top / 40, top, 16)
+    cg_ = np.linspace(-16, 20, 55) * top
     key = (round(top, 1), json.dumps(ax, sort_keys=True))
     if key not in _TAB:
         _TAB[key] = np.array([[M.axle(F, -c, **ax)["lean"] for c in cg_] for F in Fg])
@@ -124,7 +124,7 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
     A = Ms + 0.5 * dt * a1 * K + 0.25 * dt * dt * K
     Ai = np.linalg.inv(A)
     u, v, acc = np.zeros(N), np.zeros(N), np.zeros(N)
-    out = []
+    out, us = [], []
     n_ramp = int(1.0e-3 / dt) if slow == 1.0 else int(8e-3 / dt)
     nt = int((t1 - t0) * 1e-3 * slow / dt)
     Fd = lambda x: np.array([np.interp(x, tt, Fx), np.interp(x, tt, Fy)])  # noqa: E731
@@ -147,6 +147,7 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
         z = float(zrow @ u[-3:])
         fz = STOP_K * max(0.0, -M.GAP_END - z) if stop else 0.0
         mom = -(M.Z_LIMB - M.ZC) * F2 * b - zc * lost * b + mb * b + mf * fh
+        mom -= tie * pb * b
         cv = 2 * damp * math.sqrt((I_CL + M_CL * zc**2) / cc)       # damping of the clamp's rocking on the axle
         mom -= cv * np.array([v[-2], v[-1], 0.0])
         fd[-3:] = fz * zrow
@@ -160,12 +161,18 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
         v = vp + 0.5 * dt * acc
         if i >= 0:
             Mm = np.array([F2 * (M.ZC - ax.get("needle", M.L_NEEDLE) / 4) + mb, mf])
-            out.append((x * 1e3, 2 * F2, float(np.hypot(*Mm)), pb, pf, fz, float(u[-3])))
+            out.append((x * 1e3, 2 * F2, float(np.hypot(*Mm)), pb, pf, fz, float(u[-3]), z + min(float(np.cross(pb * b + pf * fh, i_ * t + j_ * -nn)[2]) for i_, j_ in M.FACE)))
+            us.append(u.copy())
     o = np.array(out)
     k = int(np.argmax(o[:, 2]))
     W = math.pi * d**3 / 32
+    U = np.array(us)
+    ed = np.array([abs((np.diff(U[k_].reshape(-1, 3)[:, 1:], axis=0) * L.R0[:-1, :2, 1]).sum(1) / L.len) for k_ in range(0, len(U), 5)])      # edgewise curvature
+    sm = np.linspace(s_root, 212.0, L.n + 1)[:-1] + 0.5 * L.ds[0]
+    root = ed[:, sm <= max(24.0, s_root + 4.0)].max()
     return dict(M_peak_Nmm=round(float(o[k, 2])), sigma_peak_MPa=round(float(o[k, 2]) / W, 1), t_peak_ms=round(float(o[k, 0]), 3), F_then_N=round(float(o[k, 1])),
                 lean_peak_mrad=round(1e3 * float(np.hypot(o[:, 3], o[:, 4]).max()), 1), end_push_N=round(float(o[:, 5].max())), F_peak_N=round(float(o[:, 1].max())),
+                face_to_cam_mm=round(float(o[:, 7].min()), 2), edge_strain_pct_max=round(float(ed.max()) * M.B / 2 * 100, 4), edge_strain_pct_root=round(float(root) * M.B / 2 * 100, 4),
                 z_range_mm=[round(float(o[:, 6].min()), 2), round(float(o[:, 6].max()), 2)]), o
 
 
