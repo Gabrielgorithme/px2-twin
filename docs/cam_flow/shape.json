@@ -1,0 +1,50 @@
+{
+ "f2": {
+  "tag": "f2",
+  "parameters": {
+   "plate_r": 5.0,
+   "arm_r": 4.0,
+   "arm_deg": -10.0,
+   "foot_r": 1.49,
+   "tip_deg": 105.0,
+   "web": 3.0,
+   "ring": 13.0
+  },
+  "change_mm3": {
+   "old ramp off": -0.99,
+   "window filled": 733.04,
+   "waist": 210.66,
+   "waist groove": -73.38,
+   "waist wedge": 0.02,
+   "waist foot": 0.39,
+   "waist under": 0.16,
+   "arm": 44.3,
+   "neck": 288.86,
+   "neck groove": -74.0,
+   "neck plate": 17.02,
+   "neck foot": 0.54,
+   "hub": 33.97,
+   "post foot": 0.89,
+   "window cut": -729.65,
+   "window rounds": -21.77
+  },
+  "volume_mm3": 6741.83,
+  "base_mm3": 6311.78,
+  "mass_g": 18.945,
+  "I_axle_gmm2": 6876.2,
+  "com_mm": [
+   -6.2804,
+   1.9308,
+   0.826
+  ],
+  "faces": 241,
+  "box": [
+   -36.418,
+   -36.364,
+   -4.2,
+   18.045,
+   31.129,
+   4.2
+  ]
+ }
+}

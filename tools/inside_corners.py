@@ -1,0 +1,160 @@
+"""Inside corners a cutter cannot make, read from a STEP export of a plate part (Gabriel 12-23: no sharp vertical inside corner on a
+milled part, checked by script and not by eye).
+
+The cutter stands along `axis` (z by default). Two lists come back, part mm:
+  sharp   straight edges along the axis where the two walls meet at an inside angle (more than `tol_deg` off tangent)
+  small   concave rounds standing along the axis with a radius under `r_min` (default 1.1; the lock's strict minimum is 0.6)
+Closed holes (a full turn of the same radius on one axis) are drilled, not profiled: they go to `holes`, never to `small`.
+A corner made by a named tool is passed in `allow` as (x, y, reason): it moves to `named` with its reason, it is not dropped.
+
+  python -m tools.inside_corners part.step [--axis z] [--r-min 1.1]      exit code 1 when anything is left in sharp or small
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+
+def _read(gmsh, axis, tol_deg, r_min):
+    k = "xyz".index(axis)
+    a = np.eye(3)[k]
+    ij = [i for i in range(3) if i != k]
+    model, cos = gmsh.model, math.cos(math.radians(tol_deg))
+    sharp, small, holes = [], [], []
+
+    side: dict[tuple, float] = {}
+
+    def outward(vol, f):
+        """+1 or -1: what turns the surface's own normal into the outward one. Read well inside the face, away from its edges."""
+        if (vol, f) not in side:
+            lo, hi = model.getParametrizationBounds(2, f)
+            votes = 0
+            for u in (0.5, 0.37, 0.63, 0.21, 0.79, 0.11, 0.89, 0.04, 0.96):
+                for v in (0.5, 0.33, 0.71, 0.13, 0.87, 0.04, 0.96):
+                    uv = [lo[0] + u * (hi[0] - lo[0]), lo[1] + v * (hi[1] - lo[1])]
+                    if not model.isInside(2, f, uv, True):
+                        continue
+                    p, n = np.array(model.getValue(2, f, uv)), np.array(model.getNormal(f, uv))
+                    inside = [model.isInside(3, vol, list(p + s * 1e-3 * n)) for s in (1, -1)]
+                    votes += (inside[1] > 0) - (inside[0] > 0)
+                if abs(votes) > 2:
+                    break
+            side[vol, f] = float(np.sign(votes))
+        return side[vol, f]
+
+    def on_face(f, p):
+        q = np.array(model.getClosestPoint(2, f, list(p))[0])
+        return np.linalg.norm(q - p) < 2e-3 and bool(model.isInside(2, f, list(q)))
+
+    def along_wall(f, p):
+        """Unit vector from the edge point p into wall f, square to the axis; None when it cannot be told."""
+        t = np.cross(a, np.array(model.getNormal(f, model.getParametrization(2, f, p))))
+        for s in (2e-3, 1e-2, 5e-2):
+            on = [on_face(f, p + q * s * t) for q in (1, -1)]
+            if on[0] != on[1]:
+                return t if on[0] else -t
+        return None
+
+    for _, vol in model.getEntities(3):
+        faces = [t for _, t in model.getBoundary([(3, vol)], oriented=False)]
+        by_edge: dict[int, list[int]] = {}
+        for f in faces:
+            for _, e in model.getBoundary([(2, f)], oriented=False):
+                by_edge.setdefault(abs(e), []).append(f)
+        for e, fs in by_edge.items():
+            lo, hi = model.getParametrizationBounds(1, e)
+            P = np.array(model.getValue(1, e, [lo[0], (lo[0] + hi[0]) / 2, hi[0]])).reshape(3, 3)
+            d = P[2] - P[0]
+            L = float(np.linalg.norm(d))
+            if L < 0.02 or len(set(fs)) != 2 or abs(d @ a) < 0.9999 * L or np.linalg.norm(P[1] - (P[0] + P[2]) / 2) > 1e-3 * L + 1e-6:
+                continue
+            p = P[1]
+            row = dict(at=[round(float(p[i]), 3) for i in ij], along=[round(float(v), 3) for v in sorted((P[0][k], P[2][k]))])
+            t = [along_wall(f, p) for f in fs]
+            if t[0] is None or t[1] is None:
+                sharp.append(dict(row, why="walls could not be read: look at it"))
+                continue
+            c = float(np.clip(t[0] @ t[1], -1, 1))
+            if c < -cos:                                                # one wall runs on into the other
+                continue
+            w = (t[0] + t[1]) / np.linalg.norm(t[0] + t[1])             # between the two walls: air there = inside corner
+            if not model.isInside(3, vol, list(p + 3e-3 * w)):
+                sharp.append(dict(row, opening_deg=round(math.degrees(math.acos(c)), 1)))
+        cyl: dict[tuple, dict] = {}
+        for f in faces:
+            if model.getType(2, f) == "Plane":
+                continue
+            lo, hi = model.getParametrizationBounds(2, f)
+            uv = [lo[i] + w * (hi[i] - lo[i]) for w in (0.35, 0.5, 0.65) for i in (0, 1)]
+            n = np.array(model.getNormal(f, uv)).reshape(-1, 3)
+            if np.abs(n @ a).max() > 1e-4:                              # not a wall standing along the axis
+                continue
+            c = float(np.max(model.getCurvature(2, f, uv)))
+            if c < 1e-6 or 1 / c >= r_min:
+                continue
+            R, p = 1 / c, np.array(model.getValue(2, f, uv[2:4]))
+            o = next((q for q in (p + R * n[1], p - R * n[1]) if model.getType(2, f) != "Cylinder" or _on_axis(model, f, q, R, a, lo, hi)), p + R * n[1])
+            s = outward(vol, f)
+            if s and s * n[1] @ (o - p) < 0:                            # metal on the axis side: an outside round
+                continue
+            area = model.occ.getMass(2, f)
+            b = model.getBoundingBox(2, f)
+            key = (*np.round(o[ij], 2), round(R, 3))
+            q = cyl.setdefault(key, dict(area=0.0, z=[b[k], b[k + 3]], p=p))
+            q["area"] += area
+            q["z"] = [min(q["z"][0], b[k]), max(q["z"][1], b[k + 3])]
+        for (x, y, R), q in cyl.items():
+            turn = q["area"] / (R * max(q["z"][1] - q["z"][0], 1e-6))
+            row = dict(at=[round(float(q["p"][i]), 3) for i in ij], centre=[float(x), float(y)], r=float(R), along=[round(float(v), 3) for v in q["z"]])
+            (holes if turn > 2 * math.pi * 0.98 else small).append(row)
+    return sharp, small, holes
+
+
+def _on_axis(model, f, o, R, a, lo, hi):
+    """Is o on the axis of cylinder f (every wall point R away from it)?"""
+    P = np.array(model.getValue(2, f, [lo[0], lo[1], hi[0], hi[1], lo[0] * .8 + hi[0] * .2, lo[1] * .8 + hi[1] * .2])).reshape(-1, 3) - o
+    return bool(np.abs(np.linalg.norm(P - np.outer(P @ a, a), axis=1) - R).max() < 1e-3 * max(R, 1))
+
+
+def inside_corners(step, axis: str = "z", r_min: float = 1.1, tol_deg: float = 3.0, allow=(), near: float = 0.3) -> dict:
+    """See the module text. `step`: path of a STEP (or BREP) file with one or more solids, mm."""
+    import gmsh
+    mine = not gmsh.isInitialized()
+    if mine:
+        gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    gmsh.model.add("inside_corners")
+    try:
+        gmsh.model.occ.importShapes(str(step))
+        gmsh.model.occ.synchronize()
+        assert gmsh.model.getEntities(3), f"no solid in {step}"
+        sharp, small, holes = _read(gmsh, axis, tol_deg, r_min)
+    finally:
+        gmsh.model.remove()
+        if mine:
+            gmsh.finalize()
+    named, out = [], dict(sharp=[], small=[])
+    for k, rows in (("sharp", sharp), ("small", small)):
+        for r in rows:
+            why = next((w for x, y, w in allow if math.hypot(r["at"][0] - x, r["at"][1] - y) < near), None)
+            (named if why else out[k]).append(dict(r, kind=k, tool=why) if why else r)
+    return dict(out, named=named, holes=holes)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", type=Path)
+    ap.add_argument("--axis", default="z", choices="xyz")
+    ap.add_argument("--r-min", type=float, default=1.1)
+    q = ap.parse_args()
+    res = inside_corners(q.step, q.axis, q.r_min)
+    for k, v in res.items():
+        print(k, len(v))
+        for r in v:
+            print("  ", json.dumps(r))
+    sys.exit(1 if res["sharp"] or res["small"] else 0)

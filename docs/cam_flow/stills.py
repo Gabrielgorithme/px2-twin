@@ -1,0 +1,53 @@
+"""CAM-FLOW: 3D stills rendered from the STEP exports (pyvista), saved cam and new one, same view and light, both faces.
+  python -m docs.cam_flow.stills out.png tag [tag ...]"""
+import sys
+
+import numpy as np
+import pyvista as pv
+from PIL import Image
+
+from docs.cam_flow.run import step_of
+from docs.cam_flow.shape import REPO
+
+
+def mesh(tag):
+    import gmsh
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    try:
+        gmsh.model.occ.importShapes(str(REPO / step_of(tag)))
+        gmsh.model.occ.synchronize()
+        gmsh.option.setNumber("Mesh.MeshSizeMax", 0.8)
+        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 70)
+        gmsh.model.mesh.generate(2)
+        tag_, X, _ = gmsh.model.mesh.getNodes()
+        ix = np.zeros(int(tag_.max()) + 1, int)
+        ix[tag_.astype(int)] = np.arange(len(tag_))
+        T = ix[np.concatenate(gmsh.model.mesh.getElements(2)[2]).astype(int)].reshape(-1, 3)
+        E = [ix[gmsh.model.mesh.getElements(1, k)[2][0].astype(int)].reshape(-1, 2) for _, k in gmsh.model.getEntities(1) if gmsh.model.mesh.getElements(1, k)[2]]
+        return X.reshape(-1, 3), T, np.vstack(E)
+    finally:
+        gmsh.finalize()
+
+
+def shot(m, back, size=(900, 1000), zoom=1.0, focus=(-8.0, -1.5, 0.0)):
+    X, T, _ = m
+    s = pv.PolyData(X, np.c_[np.full(len(T), 3), T].ravel()).compute_normals(split_vertices=True, feature_angle=25, auto_orient_normals=True)
+    p = pv.Plotter(off_screen=True, window_size=size)
+    p.set_background("white")
+    p.add_mesh(s, color="#b9c0c9", smooth_shading=True, ambient=0.25, diffuse=0.75, specular=0.25, specular_power=20)
+    p.add_mesh(s.extract_feature_edges(20, boundary_edges=False, non_manifold_edges=False), color="#30343a", line_width=1.5)
+    d = np.array([0.30, -0.28, -1.0 if back else 1.0])
+    p.camera.focal_point = focus
+    p.camera.position = np.array(focus) + 150 * d / np.linalg.norm(d)
+    p.camera.up = (0, 1, 0)
+    p.camera.parallel_projection = True
+    p.camera.parallel_scale = 36 / zoom
+    im = p.screenshot(return_img=True)
+    p.close()
+    return im
+
+
+if __name__ == "__main__":
+    rows = [mesh(t) for t in sys.argv[2:]]
+    Image.fromarray(np.vstack([np.hstack([shot(m, b) for m in rows]) for b in (False, True)])).save(sys.argv[1])
