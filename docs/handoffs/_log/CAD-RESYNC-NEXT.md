@@ -44,3 +44,16 @@ python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-22_resync
 python docs/cad/CAD-RESYNC-NEXT/reference_row_after_accept.py
 ```
 SearNeedle (0.146 mm) and M4x14 (5.6e-4 turn) re-solve each time the assembly opens; cosmetic. The others were validated by their own tasks.
+
+# Save of 2026-12-23 00:37 (coordinator's check, read-only; colour_save_*.py and .json in docs/cad/CAD-RESYNC-NEXT/)
+- Against the 12-22 backup (its CAD files hash equal to the accepted read): 174 of 179 files byte-identical, every part among them. In the five
+  re-saved assemblies: same 263 components, files, configurations, suppression, assembly features, mates and dimensions.
+- Not only colour: the file is now saved in Preload, and its Preload places are solved. In the backup, opened in Preload, StopBlock98A and
+  BackerFlatHSS2x4 sit 132.44 mm off and SearSpring, its two spacers and StopDowel3x24-4 2.5 mm off; one rebuild of the backup copy gives the new places.
+- No colour difference was found: same appearances in Load in both files, both display states, and the same picture from the same camera.
+- Load: opening the new file in Load makes SolidWorks solve it, which throws the stop block and backer to (22.138, -98.856, 9.59) and
+  (22.138, -94.056, 9.59). The backup does the same after Preload -> Load. The places stored for Load cannot be read without that solve.
+- Beyond 0.001 mm in the new Load: those two and the nine sear needles (1.5 to 2.1 mm, still on their 1.5 mm circle; the backup's roll as much).
+- cad_sync asks for Load by name, so what it reads does not depend on the saved configuration; it rebuilds, so it meets the stop block fault either way.
+- Not re-stamped, because more than colour changed: `python docs/cad/CAD-RESYNC-NEXT/colour_save_restamp.py --write` does it. Tried and undone:
+  merge_problems [], test_cad_sync, test_cad_stale, test_drift, test_line_endings pass.
