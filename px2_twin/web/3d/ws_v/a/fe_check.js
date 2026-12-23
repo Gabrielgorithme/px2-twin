@@ -1039,8 +1039,16 @@ export async function runFeCheck() {
 
   mark("before_2");
   // 2. Switch to FE stress via More -> Colour -> FE stress, compile both looks, count programs & 60-step uploads
+  // Every part's field must land before anything below is read. This waited for all of them to be painted, which never
+  // came (the two eccentric bushes have no data at this sample, by design), so it always ran out after 200 turns of 50 ms,
+  // on a PC at 90-100 % CPU with fields still loading (12-23: no plate field, or its mirror's not yet). It is harness
+  // time, not a limit on the page: FE_LAND_S by the clock, and what has not landed by then fails by name.
+  const tFe = performance.now(), FE_LAND_S = 180;
+  const noData = (p) => fe.state[p.node]?.kind === "refused" && fe.state[p.node].noData === true;
+  const notLanded = () => (fe.feParts || []).filter((p) => fe.state[p.node]?.kind !== "fe" && !noData(p));
+  let landed = false;
   document.querySelector('#va-colour [data-colour="fe"]')?.click();
-  for (let k = 0; k < 200; k++) {
+  while (!landed && performance.now() - tFe < FE_LAND_S * 1000) {
     await wait(50);
     if (
       S.feStressOn &&
@@ -1049,11 +1057,15 @@ export async function runFeCheck() {
       fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" &&
       fe.data.get(fe.state["SliderBody_MidPlateV2#1"].id)?.moving && // GPU-MOVE: moving lines attached (they load after the baked field)
       fe.feParts?.length > 0 &&
-      fe.feParts.every((p) => fe.state[p.node]?.kind === "fe")
+      notLanded().length === 0
     ) {
-      break;
+      landed = true;
     }
   }
+  res.fe_landed = { all: landed, parts: fe.feParts?.length || 0, seconds: +((performance.now() - tFe) / 1000).toFixed(1),
+    no_data: (fe.feParts || []).filter(noData).map((p) => p.node),
+    not_landed: notLanded().map((p) => `${p.node}: ${fe.state[p.node]?.kind || "none"}`) };
+  if (!landed) throw new Error(`FE fields not all shown after ${FE_LAND_S} s: ${JSON.stringify(res.fe_landed)}`);
   await wait(80);
   res.fe_on = S.feStressOn;
   res.colour_remembered = (() => { try { return localStorage.getItem("px2.va.colour"); } catch { return null; } })();
