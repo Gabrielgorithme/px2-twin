@@ -141,6 +141,106 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-23T16:34:04"
+  },
+  "cdp_d10_own_mid": {
+   "slot": "cdp_d10_own_mid",
+   "key": "fb172ddc20332c2d",
+   "name": "cdp_d10_own_mid",
+   "where": "local",
+   "peak_vm": 463.61739541147665,
+   "peak_at": [
+    -62.24085888763494,
+    72.2105785208476,
+    22.650279706752258
+   ],
+   "u": 1.0078639030684275,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013506618216459538,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:44:00"
+  },
+  "cdp_d11_own_scr": {
+   "slot": "cdp_d11_own_scr",
+   "key": "91a4358d6b1e370a",
+   "name": "cdp_d11_own_scr",
+   "where": "local",
+   "peak_vm": 532.2772984912496,
+   "peak_at": [
+    -78.21475734278746,
+    75.13160533429537,
+    25.417206999999998
+   ],
+   "u": 1.157124561937499,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.012146656370649073,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:47:56"
+  },
+  "cdp_d11_own_mid": {
+   "slot": "cdp_d11_own_mid",
+   "key": "29c75062b808cc7b",
+   "name": "cdp_d11_own_mid",
+   "where": "local",
+   "peak_vm": 458.0137159617166,
+   "peak_at": [
+    -79.76663049802552,
+    75.52001983877628,
+    25.417206999999998
+   ],
+   "u": 0.9956819912211231,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013356236851507084,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T16:51:21"
+  },
+  "cdp_d11_shot_mid": {
+   "slot": "cdp_d11_shot_mid",
+   "key": "035b486aaae9ec67",
+   "name": "cdp_d11_shot_mid",
+   "where": "local",
+   "peak_vm": 173.44072089632672,
+   "peak_at": [
+    -79.76663049802552,
+    75.52001983877628,
+    25.417206999999998
+   ],
+   "u": 0.37704504542679723,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.011144259173662104,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:02:28"
+  },
+  "cdp_d11_own_fine": {
+   "slot": "cdp_d11_own_fine",
+   "key": "2db21ff22c27ca80",
+   "name": "cdp_d11_own_fine",
+   "where": "local",
+   "peak_vm": 463.4735170002507,
+   "peak_at": [
+    -78.54079121630227,
+    75.11508803193097,
+    25.22290383162796
+   ],
+   "u": 1.0075511239135884,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014430204676125682,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T17:08:45"
   }
  }
 }

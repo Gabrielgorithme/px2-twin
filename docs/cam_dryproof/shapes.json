@@ -223,5 +223,38 @@
    0.8071
   ],
   "faces": 244
+ },
+ "d11": {
+  "tag": "d11",
+  "features": {
+   "arm": true,
+   "neckwall": true,
+   "low2": true,
+   "rib2": true,
+   "rib_deg": 250.0,
+   "rib_tip": 2.0,
+   "rib_gap": 1.25,
+   "rib_r": 2.5,
+   "window": 0.8,
+   "clear_leg": true
+  },
+  "added_mm3": {
+   "neckwall": 220.19,
+   "arm": 93.48,
+   "low2": 157.67,
+   "window": 119.44,
+   "rib2": 67.67,
+   "blend": 1.31
+  },
+  "volume_mm3": 6971.54,
+  "base_mm3": 6311.78,
+  "mass_g": 19.59,
+  "I_axle_gmm2": 7033.1,
+  "com_mm": [
+   -5.9186,
+   1.5563,
+   0.8079
+  ],
+  "faces": 244
  }
 }

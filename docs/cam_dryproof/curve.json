@@ -1,0 +1,57 @@
+[
+ {
+  "tag": "today",
+  "name": "today's cam",
+  "u_own_load": 1.427,
+  "u_at_3481N": 1.431,
+  "own_cable_peak_N": 3471.0,
+  "mass_g": 17.736,
+  "E_upper_J": 12.636,
+  "E_best_estimate_J": 11.24,
+  "fe": "today_dry_scr"
+ },
+ {
+  "tag": "c1",
+  "name": "wider arm",
+  "u_own_load": 1.228,
+  "u_at_3481N": 1.234,
+  "own_cable_peak_N": 3465.2,
+  "mass_g": 18.005,
+  "E_upper_J": 12.628,
+  "E_best_estimate_J": 11.23,
+  "fe": "c1_dry_scr"
+ },
+ {
+  "tag": "m1",
+  "name": "wider arm + wall + rib",
+  "u_own_load": 1.058,
+  "u_at_3481N": 1.074,
+  "own_cable_peak_N": 3430.1,
+  "mass_g": 18.854,
+  "E_upper_J": 12.586,
+  "E_best_estimate_J": 11.19,
+  "fe": "m1_dry_scr"
+ },
+ {
+  "tag": "d11",
+  "name": "all of it (best)",
+  "u_own_load": 0.986,
+  "u_at_3481N": 0.999,
+  "own_cable_peak_N": 3434.2,
+  "mass_g": 19.632,
+  "E_upper_J": 12.58,
+  "E_best_estimate_J": 11.18,
+  "fe": "d11_own_mid"
+ },
+ {
+  "tag": "ti",
+  "name": "today's shape in titanium",
+  "u_own_load": 0.742,
+  "u_at_3481N": 0.795,
+  "own_cable_peak_N": 3248.5,
+  "mass_g": 27.961,
+  "E_upper_J": 12.19,
+  "E_best_estimate_J": 10.79,
+  "fe": "today_dry_scr"
+ }
+]

@@ -3,11 +3,11 @@ wrapped string and cable loads, hook load split over its groove, frictionless pi
 
 Loads (simulated): dry = the real cord's true peak, Tp 1712 / Ts 3481 N (docs/dryfire/ea_load/ea_load.json, EA 313 kN, limb E 37), or a
 candidate's own peak from price.json; shot = Tp 646 / Ts 1415.7 N (docs/dryfire/rejudge/shot_load.json).
-Meshes: scr = h 0.95 mm (today, c1, c4: 0.7) over the whole loaded middle of the cam; mid / fine = h 1.05 there + balls (r 0.30, h 0.07 / r 0.22, h 0.045) on
+Meshes: scr = h 0.95 mm (today, c1, c4: 0.7) over the whole loaded middle of the cam; mid / fine = h 1.05 / 1.15 there + balls (r 0.22, h 0.10 / r 0.18, h 0.05) on
 the hottest places the earlier meshes of the same shape found.
 Memory: no deck over MAX_NODES is solved. Estimate 19.3 GB x (nodes / 447 000)^(4/3), from the one uniform mesh of this study that
 was stopped at 19.3 GB; the 60 past solves of 230 000 to 340 000 nodes used 5.7 to 11.3 GB (tools/fe results).
-  python -m docs.cam_dryproof.run_fe scr|mid|fine dry|shot|own c1 c2    -> fe.json
+  python -m docs.cam_dryproof.run_fe scr|mid|fine|ep dry|shot|own c1 c2    -> fe.json
 """
 import json
 import sys
@@ -29,11 +29,12 @@ from tools.fe.memgate import wait_for_memory  # noqa: E402
 HERE = Path(__file__).resolve().parent
 OUT, CKPT = HERE / "fe.json", HERE / "fe_ckpt.json"
 SY, FAT = 460.0, 338.0
+EP = {"name": "7075-T6-ep460", "E": 71700.0, "nu": 0.33, "Sy": 460.0, "plastic": [[460.0, 0.0], [529.0, 0.05]]}     # DRY-FIX's hardening slope from 460
 MAX_NODES = 112_000                # this PC, under 3 GB (12-23: Winder off limits; cad_r02's decks of 107 000 to 120 000 nodes took 2.2 to 2.9 GB)
 R.step_of = step_of
 DRY = dict(Tp_N=1712.20, Ts_N=3481.11, axle_sim_N=4534.5)
 SHOT = dict(Tp_N=645.85, Ts_N=1415.75, axle_sim_N=1814.0)
-SAME = {"d10": "d9"}               # d10 is d9 with one corner of the wall pulled back 0.2 mm off the groove cutter: d9's hot places serve
+SAME = {"d10": "d9", "d11": "d9"}               # d10 is d9 with one corner of the wall pulled back 0.2 mm off the groove cutter: d9's hot places serve
 BOX = (-14.0, 17.5, -15.0, 18.0, -4.3, 4.3)
 
 
@@ -55,20 +56,23 @@ def box_field(h, box, slope=0.9):
 
 
 def solve(level, tag, s):
+    ep, level = level == "ep", "fine" if level == "ep" else level      # ep: the fine mesh, elastic-plastic
     lc = load_case(tag, s)
     res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     P = []
     if level != "scr":
         for k, v in res.items():
-            if k.startswith((s + "_", SAME.get(s, s) + "_")) and (level == "fine" or k.endswith("scr")):
+            if k.startswith((s + "_", (SAME.get(s, s) if s == "d10" else s) + "_")) and "_shot_" not in k and k.endswith("scr" if level == "mid" else "mid"):
                 pk = v["peaks"]
-                P += [q["at_part"] for q in pk if q["vm_MPa"] > 0.86 * pk[0]["vm_MPa"]]
-    r0, h0 = dict(scr=(1, 1), mid=(0.30, 0.07), fine=(0.22, 0.045))[level]
-    balls = R._balls(P, r0, h0) if P else []
+                P += [q["at_part"] for q in pk if q["vm_MPa"] > (0.86 if level == "mid" else 0.92) * pk[0]["vm_MPa"]]
+    r0, h0 = dict(scr=(1, 1), mid=(0.22, 0.10), fine=(0.18, 0.05))[level]
+    balls = R._balls(P, r0, h0)[:9 if level == "mid" else 7] if P else []
     for f in (1.0, 0.9, 1.1, 0.8, 1.2):
-        c, tf = R.make(f"cdp_{s}_{tag}_{level}" + ("" if f == 1 else f"_r{int(100 * f)}"), s, lc, 0.3, [dict(b, r=round(b["r"] * f, 4)) for b in balls])
-        c["fields"] = [box_field(round((0.95 if level == "scr" else 1.05) * f, 3), BOX), B.hook_field(0.35)]
+        c, tf = R.make(f"cdp_{s}_{tag}_{'ep' if ep else level}" + ("" if f == 1 else f"_r{int(100 * f)}"), s, lc, 0.3, [dict(b, r=round(b["r"] * f, 4)) for b in balls])
+        c["fields"] = [box_field(round(dict(scr=0.95, mid=1.05, fine=1.15)[level] * f, 3), BOX), B.hook_field(0.35)]
         c["loads"] = B.split(c["loads"])
+        if ep:
+            c["material"] = EP
         try:
             n = K.normalise(c)
             m, _ = M.build_mesh(n, n["h"], n["refine"])
@@ -96,6 +100,17 @@ def solve(level, tag, s):
         q["u"] = round(q["vm_MPa"] / sig, 3)
     eq = R.C.check_equilibrium(r, tf, lc, c["loads"], fix_mode="frictionless_pin")
     res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    if ep:
+        f = r.fields()
+        X, pe = R.B_to_part(f["nodes"]), f["peeq"]
+        out = {}
+        for name, m in (("whole cam", ~R.strip(X)), ("floor flat |z| 2.1 (sliver mesh)", R.strip(X))):
+            j = np.nonzero(m)[0][int(np.argmax(pe[m]))]
+            out[name] = dict(peeq_pct=round(100 * float(pe[j]), 4), at_part=[round(float(v), 3) for v in X[j]])
+        res[f"{s}_{tag}_ep"] = dict(key=r["key"], n_nodes=r["n_nodes"], Tp_N=lc["Tp_N"], Ts_N=lc["Ts_N"], peeq=out, label="simulated, elastic-plastic, one density")
+        OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+        print(out, flush=True)
+        return
     res[f"{s}_{tag}_{level}"] = dict(key=r["key"], n_nodes=r["n_nodes"], mem_GB=r.get("mem_GB"), Tp_N=lc["Tp_N"], Ts_N=lc["Ts_N"], limit_MPa=sig,
                                     hook_moment_error_Nmm=round(e, 1), peaks=pk, equilibrium=eq, label="simulated, linear")
     OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")

@@ -32,6 +32,7 @@ SHAPES: dict[str, dict] = {
     "m1": dict(arm=True, neckwall=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.7, rib_r=1.5),
     "d9": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.7, rib_r=1.5, window=0.8),
     "d10": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.7, rib_r=1.5, window=0.8, clear_leg=True),
+    "d11": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=1.25, rib_r=2.5, window=0.8, clear_leg=True),
 }
 
 
