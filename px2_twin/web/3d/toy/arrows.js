@@ -101,12 +101,14 @@ export class LiveArrows {
       }
     } else {
       const both = st.holder === "hooks+nut", at = s.shapes.string_primary_left?.points_B[0];
-      const src = both ? "toy pack part=latch (STR-HAND hand-over split)" : live.bowSrc;
+      const src = both ? "toy pack part=latch (STR-HAND hand-over split)" : sc.string_on_nut_N?.value > 0 ? sc.string_on_nut_N.source : live.bowSrc;
       this.tensions(s.shapes, sc.Tp_N?.value, sc.Ts_N?.value, live.bowSrc);
-      const Fc = both ? sc.string_on_carriage_N?.value : sc.string_force_N?.value;
+      // TWINCODE-2: letting the bow down, holder "hooks", the nut takes a share too (toy pack part=decock)
+      const Fn = sc.string_on_nut_N?.value ?? 0, shared = both || Fn > 0;
+      const Fc = shared ? sc.string_on_carriage_N?.value : sc.string_force_N?.value;
       const put = (key, on, N) => N > 0 && at && o.forces.push({ key, on, N, sim: src, ...PV, note: "at the centre of the drawn string", at_B: at, dir_B: [1, 0, 0] });
       put("string_on_hooks", "carriage", Fc);
-      if (both) put("string_on_nut", "nut", sc.string_on_nut_N?.value);
+      if (shared) put("string_on_nut", "nut", Fn);
     }
     return o;
   }

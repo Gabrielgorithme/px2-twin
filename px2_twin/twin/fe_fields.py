@@ -491,6 +491,15 @@ def _sample_scalar(sample: dict[str, Any] | None, loads: dict[str, Any], name: s
     return None
 
 
+def _off_the_nut(sample: dict[str, Any] | None, loads: dict[str, dict[str, Any]]) -> bool:
+    """True when the string puts no load on the nut at this sample. While hooks and nut share it (holder ``carriage`` with
+    a force on the nut: the hand-over on the way back from the rear stop) the nut's share is its load (TWINCODE-2)."""
+    holder = (sample or {}).get("string_holder")
+    if holder in (None, "nut"):
+        return False
+    return not (holder == "carriage" and float((loads.get("nut_string_N") or {}).get("value") or 0.0) > 0.0)
+
+
 def _moving_pins_for_sample(
     scaling: dict[str, Any],
     sample: dict[str, Any] | None,
@@ -499,7 +508,7 @@ def _moving_pins_for_sample(
     pins: list[tuple[float, float]] = []
     for ld in scaling.get("loads") or []:
         f_spec = ld.get("force") or {}
-        if f_spec.get("scalar") == "nut_string_N" and sample is not None                 and sample.get("string_holder") not in (None, "nut"):
+        if f_spec.get("scalar") == "nut_string_N" and _off_the_nut(sample, loads):
             continue  # TWIN-FE-TIME: a latch-chain pin is off once the string leaves the nut (as the latch fields)
         val = _sample_scalar(sample, loads, f_spec.get("scalar"))
         if val is None or val == 0.0:
@@ -850,7 +859,7 @@ def _latch_unloaded(ch: str, loads: dict, sample: dict | None) -> str | None:
         return None
     if ch not in loads:
         return f"latch unloaded: no {ch} in this phase (sear not holding the nut) - rest colour"
-    if ch == "nut_string_N" and sample is not None and sample.get("string_holder") not in (None, "nut"):
+    if ch == "nut_string_N" and _off_the_nut(sample, loads):
         return f"latch unloaded: the string is off the nut (string holder '{sample.get('string_holder')}') - rest colour"
     return None
 

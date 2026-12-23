@@ -140,12 +140,19 @@ export function sampleScalar(sample, loads, name) {
   return null;
 }
 
+// off_the_nut: the string puts no load on the nut. While hooks and nut share it (holder "carriage", hand-over and letting
+// down) the nut's share is its load (TWINCODE-2)
+function offTheNut(sample, loads) {
+  const h = sample?.string_holder;
+  return h !== null && h !== undefined && h !== "nut" && !(h === "carriage" && Number(loads.nut_string_N?.value ?? 0) > 0);
+}
+
 // _moving_pins_for_sample: [[q, force], ...] (unrounded)
 export function movingPins(scaling, sample, loads) {
   const pins = [];
   for (const ld of scaling.loads || []) {
     const f = ld.force || {};
-    if (f.scalar === "nut_string_N" && sample && sample.string_holder !== null && sample.string_holder !== undefined && sample.string_holder !== "nut") continue;
+    if (f.scalar === "nut_string_N" && offTheNut(sample, loads)) continue;
     const val = sampleScalar(sample, loads, f.scalar);
     if (val === null || val === 0.0) continue;
     const sign = f.sign ?? "positive";
@@ -250,7 +257,7 @@ const LATCH_CHANNELS = ["N_ns_N", "N_st_N", "nut_string_N"];
 export function latchUnloaded(ch, loads, sample) {
   if (!LATCH_CHANNELS.includes(ch)) return null;
   if (!(ch in loads)) return `latch unloaded: no ${ch} in this phase (sear not holding the nut) - rest colour`;
-  if (ch === "nut_string_N" && sample && sample.string_holder !== null && sample.string_holder !== undefined && sample.string_holder !== "nut") {
+  if (ch === "nut_string_N" && offTheNut(sample, loads)) {
     return `latch unloaded: the string is off the nut (string holder '${sample.string_holder}') - rest colour`;
   }
   return null;
