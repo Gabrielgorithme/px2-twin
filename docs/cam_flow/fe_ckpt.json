@@ -1,0 +1,86 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "cdp_f2_own_scr": {
+   "slot": "cdp_f2_own_scr",
+   "key": "0d0a992a790ef420",
+   "name": "cdp_f2_own_scr",
+   "where": "local",
+   "peak_vm": 483.1472388876208,
+   "peak_at": [
+    -78.21475734278745,
+    75.13160533429537,
+    25.417206999999998
+   ],
+   "u": 1.050320084538306,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013694423953489543,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T22:10:31"
+  },
+  "cdp_f2_own_mid": {
+   "slot": "cdp_f2_own_mid",
+   "key": "38152ca64b88e77c",
+   "name": "cdp_f2_own_mid",
+   "where": "local",
+   "peak_vm": 453.8893634582806,
+   "peak_at": [
+    -78.40937305155026,
+    75.10606616675233,
+    25.17873274933153
+   ],
+   "u": 0.9867160075180014,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.015805151310328364,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T22:13:15"
+  },
+  "cdp_f2_own_fine": {
+   "slot": "cdp_f2_own_fine",
+   "key": "d15d617037df37e4",
+   "name": "cdp_f2_own_fine",
+   "where": "local",
+   "peak_vm": 457.4243286347515,
+   "peak_at": [
+    -78.50827603216969,
+    75.11370362536897,
+    25.22386589780609
+   ],
+   "u": 0.9944007144233727,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.016352210879891804,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T22:15:17"
+  },
+  "cdp_f2_own_fine2": {
+   "slot": "cdp_f2_own_fine2",
+   "key": "ad0ded8d56290879",
+   "name": "cdp_f2_own_fine2",
+   "where": "local",
+   "peak_vm": 475.0585642716169,
+   "peak_at": [
+    -78.09079521457222,
+    75.14471546518024,
+    25.417206999999998
+   ],
+   "u": 1.0327360092861237,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.015807729692399467,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T22:17:22"
+  }
+ }
+}

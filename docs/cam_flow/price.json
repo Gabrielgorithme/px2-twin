@@ -1,0 +1,27 @@
+{
+ "f2": {
+  "mass_g": 18.945,
+  "I_axle_gmm2": 6876.2,
+  "label": "simulated on assumed inputs",
+  "shot_190gr": {
+   "E35": {
+    "KE_bolt_J": 12.59,
+    "Tp": 623.3,
+    "Ts": 1353.6,
+    "pin": 1729.1
+   },
+   "E37": {
+    "KE_bolt_J": 13.188,
+    "Tp": 653.8,
+    "Ts": 1420.2,
+    "pin": 1814.2
+   }
+  },
+  "dry_fire_EA313": {
+   "Tp": 1706.6,
+   "Ts": 3433.5,
+   "pin": 4455.6,
+   "clamp": 3706.1
+  }
+ }
+}
