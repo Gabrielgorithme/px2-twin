@@ -1,0 +1,72 @@
+{
+ "_label": "simulated, rigid, 2D cuts every 0.5 mm; mm; [least gap, at deg]",
+ "clip_area_mm2": 8.611,
+ "3x10 Dowel-1": [
+  6.284,
+  48.5
+ ],
+ "M2 Washer-1": [
+  5.952,
+  -5.0
+ ],
+ "Sear-1": [
+  1.534,
+  48.5
+ ],
+ "SearNeedle-1": [
+  7.7,
+  -5.0
+ ],
+ "SearNeedle-2": [
+  8.693,
+  -5.0
+ ],
+ "SearNeedle-3": [
+  9.335,
+  -5.0
+ ],
+ "SearNeedle-4": [
+  9.406,
+  -5.0
+ ],
+ "SearNeedle-5": [
+  8.887,
+  -5.0
+ ],
+ "SearNeedle-6": [
+  7.946,
+  -5.0
+ ],
+ "SearNeedle-7": [
+  6.961,
+  -5.0
+ ],
+ "SearNeedle-8": [
+  6.458,
+  -5.0
+ ],
+ "SearNeedle-9": [
+  6.779,
+  -5.0
+ ],
+ "SearRoller-1": [
+  4.953,
+  -5.0
+ ],
+ "SearRollerAxle-1": [
+  7.453,
+  -5.0
+ ],
+ "TriggerBlockDowel-1": [
+  11.717,
+  -1.1
+ ],
+ "TriggerReleaseBlock-1": [
+  10.397,
+  -1.1
+ ],
+ "TriggerRight-1": [
+  1.654,
+  -1.1
+ ]
+}

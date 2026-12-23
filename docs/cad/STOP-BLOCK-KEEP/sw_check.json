@@ -1,0 +1,526 @@
+{
+ "block_file": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\StopBlock98A.SLDPRT",
+ "whats_wrong": "[]",
+ "drawn": [
+  {
+   "b": "BackerFlatHSS2x4-1",
+   "distance_mm": 0.0,
+   "interferes": true
+  },
+  {
+   "b": "MirrorSliderBody_MidPlateV2-2",
+   "distance_mm": 0.0,
+   "interferes": true
+  },
+  {
+   "b": "SearSpringSpacerA-1",
+   "distance_mm": 0.0657,
+   "interferes": false
+  },
+  {
+   "b": "SearSpring-1",
+   "distance_mm": 0.325,
+   "interferes": false
+  },
+  {
+   "b": "Sear-1",
+   "distance_mm": 0.9,
+   "interferes": false
+  },
+  {
+   "b": "StopDowel3x24-4",
+   "distance_mm": 1.0657,
+   "interferes": false
+  },
+  {
+   "b": "TriggerRight-1",
+   "distance_mm": 1.8358,
+   "interferes": false
+  },
+  {
+   "b": "SliderBody_MidPlate2-2",
+   "distance_mm": 2.0,
+   "interferes": false
+  },
+  {
+   "b": "TriggerLeft-1",
+   "distance_mm": 2.023,
+   "interferes": false
+  },
+  {
+   "b": "SliderBody_MidPlateV2-1",
+   "distance_mm": 2.9,
+   "interferes": false
+  },
+  {
+   "b": "SearSpringSpacerB-1",
+   "distance_mm": 3.3477,
+   "interferes": false
+  },
+  {
+   "b": "SafetyBolt-1",
+   "distance_mm": 4.4748,
+   "interferes": false
+  },
+  {
+   "b": "TriggerPivotPin-2",
+   "distance_mm": 4.5,
+   "interferes": false
+  },
+  {
+   "b": "SearRoller-1",
+   "distance_mm": 5.7295,
+   "interferes": false
+  },
+  {
+   "b": "NutStopSleeve-1",
+   "distance_mm": 7.6136,
+   "interferes": false
+  }
+ ],
+ "trigger_pull": {
+  "-1.1": {
+   "TriggerLeft-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerLeft-1",
+    "distance_mm": 1.8593,
+    "point_a_mm": [
+     -337.4799,
+     -0.85,
+     9.9817
+    ],
+    "point_b_mm": [
+     -337.8984,
+     -0.0,
+     8.3818
+    ],
+    "interferes": false
+   },
+   "TriggerRight-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerRight-1",
+    "distance_mm": 1.6537,
+    "point_a_mm": [
+     -337.4799,
+     -0.85,
+     9.9817
+    ],
+    "point_b_mm": [
+     -337.8984,
+     -0.85,
+     8.3818
+    ],
+    "interferes": false
+   }
+  },
+  "0": {
+   "TriggerLeft-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerLeft-1",
+    "distance_mm": 2.023,
+    "point_a_mm": [
+     -337.4826,
+     -0.85,
+     9.9824
+    ],
+    "point_b_mm": [
+     -337.9472,
+     -0.0,
+     8.2064
+    ],
+    "interferes": false
+   },
+   "TriggerRight-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerRight-1",
+    "distance_mm": 1.8358,
+    "point_a_mm": [
+     -337.4826,
+     -0.85,
+     9.9824
+    ],
+    "point_b_mm": [
+     -337.9472,
+     -0.85,
+     8.2064
+    ],
+    "interferes": false
+   }
+  },
+  "5": {
+   "TriggerLeft-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerLeft-1",
+    "distance_mm": 2.7939,
+    "point_a_mm": [
+     -337.5377,
+     -0.85,
+     9.9968
+    ],
+    "point_b_mm": [
+     -338.2112,
+     -0.0,
+     7.422
+    ],
+    "interferes": false
+   },
+   "TriggerRight-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerRight-1",
+    "distance_mm": 2.6614,
+    "point_a_mm": [
+     -337.5377,
+     -0.85,
+     9.9968
+    ],
+    "point_b_mm": [
+     -338.2112,
+     -0.85,
+     7.422
+    ],
+    "interferes": false
+   }
+  },
+  "10": {
+   "TriggerLeft-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerLeft-1",
+    "distance_mm": 3.5813,
+    "point_a_mm": [
+     -337.6621,
+     -0.85,
+     10.0293
+    ],
+    "point_b_mm": [
+     -338.5425,
+     -0.0,
+     6.6636
+    ],
+    "interferes": false
+   },
+   "TriggerRight-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerRight-1",
+    "distance_mm": 3.479,
+    "point_a_mm": [
+     -337.6621,
+     -0.85,
+     10.0293
+    ],
+    "point_b_mm": [
+     -338.5425,
+     -0.85,
+     6.6636
+    ],
+    "interferes": false
+   }
+  },
+  "15": {
+   "TriggerLeft-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerLeft-1",
+    "distance_mm": 4.3658,
+    "point_a_mm": [
+     -337.855,
+     -0.85,
+     10.0798
+    ],
+    "point_b_mm": [
+     -338.9387,
+     -0.0,
+     5.9369
+    ],
+    "interferes": false
+   },
+   "TriggerRight-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerRight-1",
+    "distance_mm": 4.2822,
+    "point_a_mm": [
+     -337.855,
+     -0.85,
+     10.0798
+    ],
+    "point_b_mm": [
+     -338.9387,
+     -0.85,
+     5.9369
+    ],
+    "interferes": false
+   }
+  },
+  "21.75": {
+   "TriggerLeft-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerLeft-1",
+    "distance_mm": 5.4004,
+    "point_a_mm": [
+     -338.2214,
+     -0.85,
+     10.1756
+    ],
+    "point_b_mm": [
+     -339.571,
+     -0.0,
+     5.0161
+    ],
+    "interferes": false
+   },
+   "TriggerRight-1": {
+    "a": "StopBlock98A-1",
+    "b": "TriggerRight-1",
+    "distance_mm": 5.3331,
+    "point_a_mm": [
+     -338.2214,
+     -0.85,
+     10.1756
+    ],
+    "point_b_mm": [
+     -339.571,
+     -0.85,
+     5.0161
+    ],
+    "interferes": false
+   }
+  }
+ },
+ "sear_open": {
+  "-5": {
+   "Sear-1": {
+    "a": "StopBlock98A-1",
+    "b": "Sear-1",
+    "distance_mm": 0.7119,
+    "point_a_mm": [
+     -333.9114,
+     2.6,
+     12.3559
+    ],
+    "point_b_mm": [
+     -333.8266,
+     2.6,
+     11.649
+    ],
+    "interferes": false
+   },
+   "SearRoller-1": {
+    "a": "StopBlock98A-1",
+    "b": "SearRoller-1",
+    "distance_mm": 4.9512,
+    "point_a_mm": [
+     -337.1037,
+     -0.85,
+     9.8833
+    ],
+    "point_b_mm": [
+     -336.1282,
+     -0.85,
+     5.0291
+    ],
+    "interferes": false
+   }
+  },
+  "0": {
+   "Sear-1": {
+    "a": "StopBlock98A-1",
+    "b": "Sear-1",
+    "distance_mm": 0.9,
+    "point_a_mm": [
+     -332.8911,
+     2.6,
+     13.2121
+    ],
+    "point_b_mm": [
+     -332.8911,
+     3.5,
+     13.2121
+    ],
+    "interferes": false
+   },
+   "SearRoller-1": {
+    "a": "StopBlock98A-1",
+    "b": "SearRoller-1",
+    "distance_mm": 5.7295,
+    "point_a_mm": [
+     -337.1037,
+     -0.85,
+     9.8833
+    ],
+    "point_b_mm": [
+     -335.6198,
+     -0.85,
+     4.3493
+    ],
+    "interferes": false
+   }
+  },
+  "10": {
+   "Sear-1": {
+    "a": "StopBlock98A-1",
+    "b": "Sear-1",
+    "distance_mm": 0.9412,
+    "point_a_mm": [
+     -333.7219,
+     2.6,
+     12.5149
+    ],
+    "point_b_mm": [
+     -333.5449,
+     3.5,
+     12.304
+    ],
+    "interferes": false
+   },
+   "SearRoller-1": {
+    "a": "StopBlock98A-1",
+    "b": "SearRoller-1",
+    "distance_mm": 7.2405,
+    "point_a_mm": [
+     -337.1037,
+     -0.85,
+     9.8833
+    ],
+    "point_b_mm": [
+     -334.413,
+     -0.85,
+     3.1613
+    ],
+    "interferes": false
+   }
+  },
+  "20": {
+   "Sear-1": {
+    "a": "StopBlock98A-1",
+    "b": "Sear-1",
+    "distance_mm": 1.2004,
+    "point_a_mm": [
+     -333.9114,
+     2.6,
+     12.3559
+    ],
+    "point_b_mm": [
+     -333.4639,
+     3.5,
+     11.6997
+    ],
+    "interferes": false
+   },
+   "SearRoller-1": {
+    "a": "StopBlock98A-1",
+    "b": "SearRoller-1",
+    "distance_mm": 8.6779,
+    "point_a_mm": [
+     -337.1037,
+     -0.85,
+     9.8833
+    ],
+    "point_b_mm": [
+     -333.0052,
+     -0.85,
+     2.2342
+    ],
+    "interferes": false
+   }
+  },
+  "30": {
+   "Sear-1": {
+    "a": "StopBlock98A-1",
+    "b": "Sear-1",
+    "distance_mm": 0.3561,
+    "point_a_mm": [
+     -331.73,
+     -1.7397,
+     14.1864
+    ],
+    "point_b_mm": [
+     -331.444,
+     -1.7397,
+     14.3987
+    ],
+    "interferes": false
+   },
+   "SearRoller-1": {
+    "a": "StopBlock98A-1",
+    "b": "SearRoller-1",
+    "distance_mm": 10.0281,
+    "point_a_mm": [
+     -337.1037,
+     -0.85,
+     9.8833
+    ],
+    "point_b_mm": [
+     -331.457,
+     -0.85,
+     1.5961
+    ],
+    "interferes": false
+   }
+  },
+  "33": {
+   "Sear-1": {
+    "a": "StopBlock98A-1",
+    "b": "Sear-1",
+    "distance_mm": 0.0422,
+    "point_a_mm": [
+     -331.73,
+     -2.0016,
+     14.1864
+    ],
+    "point_b_mm": [
+     -331.6975,
+     -2.0016,
+     14.2132
+    ],
+    "interferes": false
+   },
+   "SearRoller-1": {
+    "a": "StopBlock98A-1",
+    "b": "SearRoller-1",
+    "distance_mm": 10.4143,
+    "point_a_mm": [
+     -337.1037,
+     -0.85,
+     9.8833
+    ],
+    "point_b_mm": [
+     -330.9742,
+     -0.85,
+     1.4638
+    ],
+    "interferes": false
+   }
+  }
+ },
+ "restored_max_diff": 5.204170427930421e-16,
+ "interference_drawn": [
+  [
+   "Sear-1",
+   "SearSpring-1",
+   0.4108
+  ],
+  [
+   "MirrorSliderBody_MidPlateV2-2",
+   "BackerFlatHSS2x4-1",
+   0.0007
+  ],
+  [
+   "BackerFlatHSS2x4-1",
+   "StopBlock98A-1",
+   0.0001
+  ],
+  [
+   "MirrorSliderBody_MidPlateV2-2",
+   "BackerFlatHSS2x4-1",
+   0.0
+  ],
+  [
+   "BackerFlatHSS2x4-1",
+   "StopBlock98A-1",
+   0.0
+  ],
+  [
+   "StopDowel3x24-4",
+   "SearSpring-1",
+   0.0
+  ]
+ ]
+}
