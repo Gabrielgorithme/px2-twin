@@ -461,6 +461,26 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-22T16:31:10"
+  },
+  "camstrB_cad_shot_mid": {
+   "slot": "camstrB_cad_shot_mid",
+   "key": "d5610c008056c799",
+   "name": "camstrB_cad_shot_mid",
+   "where": "winder",
+   "peak_vm": 254.02591496447266,
+   "peak_at": [
+    -63.468116102123105,
+    74.43942584592074,
+    22.677091693771644
+   ],
+   "u": 0.5522302499227667,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.0225417031884924,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-23T08:15:53"
   }
  }
 }

@@ -54,6 +54,11 @@ def split(loads):
 
 
 def places(s, level):
+    if s == "cad":                         # the SolidWorks export: s13's places, plus its own hot spots on the fine mesh
+        P = places("s13", level)
+        if level == "fine":
+            P = [v["at_part"] for k, v in json.loads(OUT.read_text(encoding="utf-8"))["cad_shot_mid"]["spots"].items() if v["u"] >= 0.6 and k != "part_max"] + P
+        return P
     TIP = [[0.88, 11.19, -0.59], [1.03, 11.23, -0.54], [1.25, 11.28, -0.5], [1.6, 11.31, -0.5]]        # along the run-out's foot
     if s == "s13":
         TIP = [[1.2, 11.23, -0.58], [1.32, 11.25, -0.53], [1.6, 11.3, -0.49]]

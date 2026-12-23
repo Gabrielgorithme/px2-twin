@@ -1,0 +1,86 @@
+{
+ "a": "docs/fe/inputs/LeftCam_2026-12-23.step",
+ "b": "docs/fe/inputs/LeftCam_STRONGER_s13.brep",
+ "volume_a_mm3": 6311.775,
+ "volume_b_mm3": 6313.044,
+ "a_to_b": {
+  "R1 round on the pad's edge": {
+   "max_mm": 0.293,
+   "at": [
+    -14.22,
+    7.96,
+    -0.31
+   ]
+  },
+  "lobe round": {
+   "max_mm": 0.027,
+   "at": [
+    -1.51,
+    8.54,
+    0.84
+   ]
+  },
+  "everywhere else": {
+   "max_mm": 0.1389,
+   "at": [
+    -17.3,
+    24.0,
+    -0.0
+   ]
+  },
+  "over 0.02": [
+   [
+    0.139,
+    [
+     -17.3,
+     24.0,
+     -0.0
+    ]
+   ],
+   [
+    0.048,
+    [
+     1.91,
+     11.37,
+     -0.39
+    ]
+   ]
+  ]
+ },
+ "b_to_a": {
+  "R1 round on the pad's edge": {
+   "max_mm": 0.418,
+   "at": [
+    -13.73,
+    6.84,
+    -0.6
+   ]
+  },
+  "lobe round": {
+   "max_mm": 0.029,
+   "at": [
+    -2.81,
+    12.27,
+    0.81
+   ]
+  },
+  "everywhere else": {
+   "max_mm": 0.0572,
+   "at": [
+    1.91,
+    11.31,
+    -0.35
+   ]
+  },
+  "over 0.02": [
+   [
+    0.057,
+    [
+     1.91,
+     11.31,
+     -0.35
+    ]
+   ]
+  ]
+ }
+}
