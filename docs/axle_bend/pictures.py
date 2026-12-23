@@ -14,17 +14,18 @@ INK, GREY = "#222222", "#8a8f98"
 def lengths():
     fig, ax = plt.subplots(figsize=(12, 6), dpi=100)
     for s in (-1, 1):
-        ax.add_patch(Rectangle((min(s * 4.6, s * 12.6), -6), 8, 12, fc="#cfd8e6", ec=INK))
+        ax.add_patch(Rectangle((min(s * 4.6, s * 14.6), -6), 10, 12, fc="#cfd8e6", ec=INK))
         ax.add_patch(Rectangle((min(s * 6.6, s * 36.6), -13.5), 30, 5, fc="#d9c7a3", ec=INK))
         ax.annotate("", (s * 21.6, -8.5), (s * 21.6, -1.5), arrowprops=dict(arrowstyle="<-", lw=3, color="#2a78d6"))
         ax.text(s * 21.6, -16, "limb, 30 wide", ha="center", va="top", fontsize=12)
         ax.text(s * 23, -4, "half the pull", color="#2a78d6", fontsize=12, ha="left" if s > 0 else "right")
         ax.text(s * 10.5, 7, "clamp", ha="center", fontsize=12)
     ax.add_patch(Rectangle((-4.2, -9), 8.4, 18, fc="#f0d6c8", ec=INK))
-    ax.add_patch(Rectangle((-12.5, -3), 25, 6, fc="#f7f7f7", ec=INK, zorder=3))
-    ax.text(0, 0, "axle 6 x 25", ha="center", va="center", fontsize=12, zorder=4)
+    ax.add_patch(Rectangle((-13.1, -3.05), 26.2, 6.1, fc="white", ec=INK, zorder=2))
+    ax.add_patch(Rectangle((-13.05, -3), 26.1, 6, fc="#e4e8ee", ec=INK, zorder=3))
+    ax.text(0, 0, "axle 6 x 26.1 (25 in his CAD today)", ha="center", va="center", fontsize=11, zorder=4)
     ax.text(0, 9.6, "cam 8.4 wide", ha="center", fontsize=12)
-    for y, a, b, t in ((-21, -21.6, 21.6, "43.2 between the limbs' middles (what bends the axle)"), (14, -8.6, 8.6, "17.2 between the bores' middles (the old table)"), (18, -12.6, 12.6, "bores: 4.6 to 12.6 from the middle, floors 0.1 past the axle's ends"),
+    for y, a, b, t in ((-21, -21.6, 21.6, "43.2 between the limbs' middles (what bends the axle)"), (14, -8.6, 8.6, "17.2, the span the old table used"), (18, -13.1, 13.1, "26.2 between the bores' floors (8.5 deep, saved 12-23): 0.05 past each end; 0.6 with the 25 axle"),
                        (22, 4.2, 4.6, "0.4 between cam and clamp, each side")):
         ax.annotate("", (a, y), (b, y), arrowprops=dict(arrowstyle="<->", color=INK))
         ax.text((a + b) / 2, y + 0.6, t, ha="center", fontsize=12)

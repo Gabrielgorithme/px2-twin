@@ -23,11 +23,11 @@ def set_after(Mm, sy, d=6.0):
 
 
 def main():
-    r = json.loads((M.HERE / "results.json").read_text(encoding="utf-8"))["today"]
+    r = json.loads((M.HERE / "results.json").read_text(encoding="utf-8"))["chosen"]
     out = {"label": "assumed (hand) on simulated bending"}
     for c, q in r.items():
         F2 = q["F_then_N"] / 2
-        a = M.axle(F2, F2 * (M.ZC - M.L_NEEDLE / 4) - q["M_peak_Nmm"])
+        a = M.axle(F2, F2 * (M.ZC - M.L_NEEDLE / 4) - q["M_peak_Nmm"], E_ax=230e3)
         sl = abs(a["slope_needle_end"])
         sag = sl * (M.L_NEEDLE / 2) / 2
         Q = 4.08 * q["F_peak_N"] / Z_N

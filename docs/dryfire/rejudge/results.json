@@ -533,27 +533,27 @@
   },
   {
    "part": "Axle pin",
-   "spot": "6 x 25, bending between the limbs",
+   "spot": "bending between the limbs",
    "group": "Axle pins",
    "limit": 3150.0,
    "load": "pin",
    "value": {
-    "222.5": 1463.35,
-    "256": 1541.785,
-    "313": 1686.499,
-    "1200": 3549.825
+    "222.5": 1471.766,
+    "256": 1550.652,
+    "313": 1696.199,
+    "1200": 3570.242
    },
    "u": {
-    "222.5": 0.465,
-    "256": 0.489,
-    "313": 0.535,
-    "1200": 1.127
+    "222.5": 0.467,
+    "256": 0.492,
+    "313": 0.538,
+    "1200": 1.133
    },
-   "geometry": "his CAD, STEP of 12-22, clamp of 12-23",
+   "geometry": "saved clamp and cam of 12-23; axle 26.1 long as it will be cut (his CAD still 25)",
    "current": "yes",
    "label": "simulated (beam and rod model in time)",
    "scaling": "contact",
-   "note": "axle_bend/results.json; solved at EA 313, scaled elsewhere. Limit since 12-23: ASP23 at 62 HRC, bend yield read off the steel maker's plot, +-100 (axle_bend/SOURCES.md). Was the needle roller on 1300 MPa (assumed): u 1.13 / 1.19 / 1.30 / 2.73"
+   "note": "axle_bend/results.json; solved at EA 313, scaled elsewhere. Limit since 12-23: ASP23 at 62 HRC, bend yield read off the steel maker's plot, +-100 (axle_bend/SOURCES.md). Was the needle roller on 1300 MPa (assumed): 1686 MPa, u 1.30 at EA 313"
   },
   {
    "part": "Cable",

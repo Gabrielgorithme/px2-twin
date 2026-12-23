@@ -3,7 +3,8 @@ about 3 ms, the clamp rocking on the axle about 0.5 ms, so the static answer is 
 
 Limb: straight beam elements along its brace curve, out-of-plane motion only (z, twist, edgewise), small displacements, softened by the load it carries (softening());
 clamp group: rigid, mass and inertia from his CAD; axle in its bore: model.axle, tabulated; loads: traces.json. The axle's end meets the
-bore's floor after 0.1 mm. The clamp's own inertia in the bow's plane acts at its centre of mass.
+bore's floor after `gap`, the clamp's inner face
+meets the cam's flat face after `cam` (the cam is held by the other side: mirror plane). The clamp's own inertia in the bow's plane acts at its centre of mass.
 
     python -m docs.axle_bend.dyn      -> prints; study.py writes the results
 """
@@ -84,7 +85,7 @@ def softening(L, ang_deg):
     return Kg
 
 
-def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, scale=1.0, slow=1.0, dt=1e-6, stop=True, limb=True, soft=True, tie=0.0, **ax):
+def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, scale=1.0, slow=1.0, dt=1e-6, stop=True, limb=True, soft=True, tie=0.0, gap=M.GAP_END, cam=M.CAM_GAP, **ax):
     """slow > 1 stretches the load in time (a check). tie: turning stiffness, N mm/rad per clamp, of a part joining the two clamps."""
     L, K, Ms = limb_matrices(state, G12, E, s_root)
     if not limb:
@@ -125,6 +126,8 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
     Ai = np.linalg.inv(A)
     u, v, acc = np.zeros(N), np.zeros(N), np.zeros(N)
     out, us = [], []
+    cr = np.array([i_ * t + j_ * -nn for i_, j_ in M.FACE])                  # corners of the inner face, from the axle
+    crow = np.array([zrow + np.array([0.0, c_[1], -c_[0]]) for c_ in cr])     # their z travel (first order, as zrow)
     n_ramp = int(1.0e-3 / dt) if slow == 1.0 else int(8e-3 / dt)
     nt = int((t1 - t0) * 1e-3 * slow / dt)
     Fd = lambda x: np.array([np.interp(x, tt, Fx), np.interp(x, tt, Fy)])  # noqa: E731
@@ -145,12 +148,13 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
         cc = abs((1 - w) * C[j] + w * C[j + 1])
         mf = -pf / cc
         z = float(zrow @ u[-3:])
-        fz = STOP_K * max(0.0, -M.GAP_END - z) if stop else 0.0
+        fz = STOP_K * max(0.0, -gap - z) if stop else 0.0
         mom = -(M.Z_LIMB - M.ZC) * F2 * b - zc * lost * b + mb * b + mf * fh
         mom -= tie * pb * b
         cv = 2 * damp * math.sqrt((I_CL + M_CL * zc**2) / cc)       # damping of the clamp's rocking on the axle
         mom -= cv * np.array([v[-2], v[-1], 0.0])
-        fd[-3:] = fz * zrow
+        fc = STOP_K * np.clip(-cam - crow @ u[-3:], 0.0, None) if cam is not None else np.zeros(4)
+        fd[-3:] = fz * zrow + fc @ crow
         fd[-2:] += mom[:2]
         if Kg is not None:
             fd = np.r_[np.zeros(N - 3), fd[-3:]] - (F2 - lost) * (Kg @ (u + 0.5 * dt * v))
@@ -161,7 +165,7 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
         v = vp + 0.5 * dt * acc
         if i >= 0:
             Mm = np.array([F2 * (M.ZC - ax.get("needle", M.L_NEEDLE) / 4) + mb, mf])
-            out.append((x * 1e3, 2 * F2, float(np.hypot(*Mm)), pb, pf, fz, float(u[-3]), z + min(float(np.cross(pb * b + pf * fh, i_ * t + j_ * -nn)[2]) for i_, j_ in M.FACE)))
+            out.append((x * 1e3, 2 * F2, float(np.hypot(*Mm)), pb, pf, fz, float(u[-3]), z + min(float(np.cross(pb * b + pf * fh, c_)[2]) for c_ in cr), float(fc.sum()), z))
             us.append(u.copy())
     o = np.array(out)
     k = int(np.argmax(o[:, 2]))
@@ -171,7 +175,7 @@ def run(state, trace, t0, t1, G12=3800.0, E=M.E_LIMB, s_root=15.0, damp=0.02, sc
     sm = np.linspace(s_root, 212.0, L.n + 1)[:-1] + 0.5 * L.ds[0]
     root = ed[:, sm <= max(24.0, s_root + 4.0)].max()
     return dict(M_peak_Nmm=round(float(o[k, 2])), sigma_peak_MPa=round(float(o[k, 2]) / W, 1), t_peak_ms=round(float(o[k, 0]), 3), F_then_N=round(float(o[k, 1])),
-                lean_peak_mrad=round(1e3 * float(np.hypot(o[:, 3], o[:, 4]).max()), 1), end_push_N=round(float(o[:, 5].max())), F_peak_N=round(float(o[:, 1].max())),
+                lean_peak_mrad=round(1e3 * float(np.hypot(o[:, 3], o[:, 4]).max()), 1), end_push_N=round(float(o[:, 5].max())), cam_push_N=round(float(o[:, 8].max())), slide_mm=round(float(o[:, 9].min()), 2), F_peak_N=round(float(o[:, 1].max())),
                 face_to_cam_mm=round(float(o[:, 7].min()), 2), edge_strain_pct_max=round(float(ed.max()) * M.B / 2 * 100, 4), edge_strain_pct_root=round(float(root) * M.B / 2 * 100, 4),
                 z_range_mm=[round(float(o[:, 6].min()), 2), round(float(o[:, 6].max()), 2)]), o
 

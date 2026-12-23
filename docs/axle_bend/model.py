@@ -21,7 +21,8 @@ from scipy.optimize import brentq
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-# lengths, mm from the cam's middle plane (his CAD: PX2_2026-12-22_as_saved.STEP bounding boxes, readback.json)
+# lengths, mm from the cam's middle plane (geometry.json, written by geometry.py from the exports of his saved parts)
+GEO = json.loads((HERE / "geometry.json").read_text(encoding="utf-8"))
 Z_BORE0, Z_BORE1 = 4.6, 12.0          # bore edge at the cam side; end of the axle's straight part (its end 12.5 less the R0.5 round)
 Z_LIMB = 21.6                         # limb strip centre
 L_NEEDLE = 6.0                        # needles' length in the 8 mm cup, assumed (5.5-6.5)
@@ -188,7 +189,8 @@ class Limb:
 ZC = 0.5 * (Z_BORE0 + Z_BORE1)
 
 
-GAP_END = 0.1                         # axle end to the bore's floor, his CAD
+GAP_END = GEO["gap_axle_end_to_floor_mm"]        # axle end to the bore's floor, his CAD today (0.6)
+CAM_GAP = GEO["gap_clamp_to_cam_mm"]              # clamp's inner face to the cam's flat face (0.4)
 # corners of the clamp's and the cap's inner face, from the axle: along the limb (t) and along its normal (n), CLAMP-BORE's part frame
 FACE = [(x - 10.0, y + 7.743) for x in (0.0, 20.0) for y in (-13.5, -2.5)]
 

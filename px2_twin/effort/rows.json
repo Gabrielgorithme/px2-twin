@@ -812,25 +812,25 @@
    "cad_products": [
     "^(Mirror)?6X25$"
    ],
-   "check": "6 x 25 axle: bending between the two limbs, yield",
+   "check": "6 x 26.1 axle: bending between the two limbs, yield",
    "load": "axle_N",
    "mode": "scaled",
-   "k": 0.3719263,
+   "k": 0.3740655,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 3150.0,
    "allowable_basis": "bend yield at 62 HRC, the low end of the punch's 64 +-2 (catalogue: read off Uddeholm's Vanadis 23 plot, +-100 MPa, docs/axle_bend/SOURCES.md)",
    "material": "ASP23 powder high-speed steel, 64 +-2 HRC, cut from a DIN 9861 punch",
    "source_file": "docs/dryfire/rejudge/rejudge.py",
-   "source_key": "ROWS 'Axle pin' / '6 x 25, bending between the limbs': 1686.5 MPa at axle 4534.5 N (docs/axle_bend/results.json)",
+   "source_key": "ROWS 'Axle pin' / 'bending between the limbs': 1696.2 MPa at axle 4534.5 N (docs/axle_bend/results.json)",
    "tag": "simulated (beam and rod model in time, limbs' twist included; on assumed limb shear stiffness and damping)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
    "active": true,
-   "note": "AXLE-BEND 12-23: replaces the 17.2 mm span rows. Set at the dry fire: at the 190 gr shot the model reads 534 MPa and at full draw 205 MPa, where this line gives 675 and 306 (safe side). Steel changed 12-23 (Gabriel): was the ISO 3096 needle roller on 1300 MPa (assumed), u 1.30 in a dry fire; now 0.54. With the fallback roller a dry fire is u 0.83 to 1.20 on sourced yields (2030 to 1400 MPa).",
+   "note": "AXLE-BEND 12-23: replaces the 17.2 mm span rows. Set at the dry fire: at the 190 gr shot the model reads 526 MPa and at full draw 204 MPa, where this line gives 679 and 308 (safe side). Steel changed 12-23 (Gabriel): was the ISO 3096 needle roller on 1300 MPa (assumed), u 1.30 in a dry fire; now 0.54. With the fallback roller a dry fire is u 0.84 to 1.21 on sourced yields (2030 to 1400 MPa).",
    "derive": {
     "kind": "rejudge_row",
     "part": "Axle pin",
-    "spot": "6 x 25, bending between the limbs"
+    "spot": "bending between the limbs"
    }
   },
   {

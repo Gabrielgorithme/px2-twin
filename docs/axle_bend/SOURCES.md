@@ -22,8 +22,8 @@ One cutting punch DIN 9861 form D, SM 1009, d 6.00 h6 x 100, ASP23 (= Vanadis 23
 consumers). The 6.00 x 71 is No. 19901, 16.14 EUR. Prices, numbers and delivery read by the coordinator on 12-23; a plain fetch of the page shows only "from 9.47 EUR" and 1-3 days.
 - [Scholz catalogue sheet SM 1009](https://shop.scholz-mechanik.de/docs/104642.pdf), p. 87 (PDF read 12-23): shank 64 +-2 HRC, head 50 +-5 HRC, ground h6 (0/-0.008 at 6 mm) up to the head; d 6.00 has a head
   8 wide and 2.23 (+0.2) long with r 1.0-1.5, overall length 100 (+0.5). How far the softer zone runs below the head is **not stated**.
-- Length: 3 x (25.6 + 1.0 cut) = 80 mm from the tip end, so 20 mm by the head is thrown away, against the 10 mm asked. From the 71, two axles leave 18 mm.
+- Length: 26.1 +-0.1 (geometry.json: 26.2 between the bores' floors). 3 x (26.7 + 1.0 cut) = 83 mm from the tip end, so 17 mm by the head is thrown away, against the 10 mm asked.
 - Strength at 62 HRC, the low end of the shank's band (Uddeholm plot, four-point bending, 5 mm round, re-read 12-23): bend yield about 3200, **3150 used**; bend fracture about 5350 MPa.
 - Fatigue, 25 000 cycles from 0 to maximum: **951.6 MPa**, `docs/hss_fatigue/allowable.json` (audited; M2 high-speed steel at about 63 HRC, ground surface, effective size 2.3 mm; a 6 mm round that
-  doesn't turn has 2.2). ASP23 is the powder grade of the same family. No figure for ASP23 itself was found; that it does as well is `assumed`. The shot's 534 MPa gives u 0.56, its highest variation (590) 0.62.
+  doesn't turn has 2.2). ASP23 is the powder grade of the same family. No figure for ASP23 itself was found; that it does as well is `assumed`. The shot's 526 MPa gives u 0.55, its highest variation (575) 0.60.
   The [2024 review](https://www.mdpi.com/2075-4701/14/10/1159) gives 1538 MPa for another powder tool steel, with no load ratio or cycle count: not used.
