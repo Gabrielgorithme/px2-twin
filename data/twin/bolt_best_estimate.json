@@ -1,0 +1,38 @@
+{
+ "task": "TWIN-HONEST",
+ "build": "p2_sized",
+ "label": "assumed",
+ "method": "best = the shot with SHOT-FLEX's four simulated losses (limb modes, string mass, axle friction, hysteresis) at cord EA 222.5 kN, less the losses no model has (0.045 at 154 gr, assumed, smaller for heavier bolts); low = those losses at their worst (0.120); high = none of them, on the stiffest cord (EA 270.2 kN)",
+ "axle": "HK0608 needle bearing, friction 0.0025 (assumed, shot_dynamics/free_tip.py); SHOT-FLEX had a plain pin, 0.15",
+ "source": "docs/ballistics/best_speed/runs.json; docs/handoffs/SHOT-FLEX.md section 3",
+ "bolts": {
+  "154": {
+   "eta": 0.7138,
+   "eta_low": 0.6388,
+   "eta_high": 0.7832,
+   "eta_simulated_losses": 0.7588,
+   "eta_missing_assumed": 0.045
+  },
+  "190": {
+   "eta": 0.7639,
+   "eta_low": 0.7002,
+   "eta_high": 0.8224,
+   "eta_simulated_losses": 0.8022,
+   "eta_missing_assumed": 0.0382
+  },
+  "250": {
+   "eta": 0.8257,
+   "eta_low": 0.7807,
+   "eta_high": 0.8693,
+   "eta_simulated_losses": 0.8527,
+   "eta_missing_assumed": 0.027
+  },
+  "400": {
+   "eta": 0.9019,
+   "eta_low": 0.8756,
+   "eta_high": 0.931,
+   "eta_simulated_losses": 0.9176,
+   "eta_missing_assumed": 0.0158
+  }
+ }
+}
