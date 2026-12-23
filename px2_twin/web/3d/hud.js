@@ -52,7 +52,7 @@ export const HUD_ROWS = [
   { key: "Ts", label: "Ts, cable tension per half", now: { from: "scalar", name: "Ts_N" }, peak: { from: "point", name: "Ts_peak_N", t: "Ts_peak_t_ms", tag: "peak" } },
   { key: "axle", label: "Axle load (cam on pin, left)", now: { from: "force", name: "pin_load_left" }, peak: { from: "point", name: "axle_peak_N", t: "axle_peak_t_ms", tag: "peak" } },
   { key: "tip", label: "Tip load (on the limbs, left)", now: { from: "force", name: "tip_on_limb_left" }, peak: { from: "point", name: "clamp_peak_N", t: "clamp_peak_t_ms", tag: "peak" } },
-  { key: "strain", label: "Limb strain", now: { from: "scalar", name: "limb_strain_pct" } },
+  { key: "strain", label: "Limb strain", now: { from: "scalar", name: "limb_strain_pct", alt: "limb_strain_overtravel_pct" } }, // alt: past full draw, to the rear stop (TIMELINE-GAPS)
 ];
 
 const fmt = (v) => (typeof v === "number" ? (Math.abs(v) >= 100 ? v.toFixed(1) : Math.abs(v) >= 10 ? v.toFixed(2) : v.toFixed(3)) : String(v));
@@ -74,8 +74,9 @@ function pick(spec, sample, payload) {
   if (!spec) return null;
   let o = null;
   if (spec.from === "scalar") {
-    const x = sample?.scalars?.[spec.name];
-    if (x && typeof x.value === "number") o = { value: x.value, unit: x.unit, provenance: x.provenance, basis: x.basis, source: x.source, from: `sample scalar ${spec.name}` };
+    const name = spec.alt && sample?.scalars?.[spec.name] == null && sample?.scalars?.[spec.alt] ? spec.alt : spec.name;
+    const x = sample?.scalars?.[name];
+    if (x && typeof x.value === "number") o = { value: x.value, unit: x.unit, provenance: x.provenance, basis: x.basis, source: x.source, from: `sample scalar ${name}` };
     else return { absent: x ? `${spec.name} has no value at this sample` : `no ${spec.name} at this sample (${sample?.phase}.${sample?.segment})` };
   } else if (spec.from === "force") {
     const f = (sample?.forces || []).find((y) => y.id === spec.name);
