@@ -1,0 +1,266 @@
+{
+ "label": "simulated geometry (CAD tessellation, points at most 0.25 mm apart)",
+ "left_out": "own pin and spacer (touching by design), plate face it slides on, the strings; parts over 4 mm away are not listed",
+ "poses": 507,
+ "rear_pin_x_mm": [
+  -183.52,
+  -19.178
+ ],
+ "rows": [
+  {
+   "cushion": "2x1",
+   "side": "+y",
+   "part": "A. Slider-1/BoltGuide-1",
+   "moves_with": "static",
+   "old_mm": 0.41,
+   "new_mm": 0.41,
+   "at_rear_pin_x_tilt_point": [
+    -183.52,
+    0.0,
+    [
+     -163.54,
+     2.52,
+     20.41
+    ]
+   ]
+  },
+  {
+   "cushion": "2x1",
+   "side": "-y",
+   "part": "A. Slider-1/BoltGuide-1",
+   "moves_with": "static",
+   "old_mm": 0.41,
+   "new_mm": 0.41,
+   "at_rear_pin_x_tilt_point": [
+    -183.52,
+    0.0,
+    [
+     -163.53,
+     -3.16,
+     20.41
+    ]
+   ]
+  },
+  {
+   "cushion": "2x1",
+   "side": "+y",
+   "part": "A. Slider-1/FrontLock-1",
+   "moves_with": "static",
+   "old_mm": 1.61,
+   "new_mm": 1.61,
+   "at_rear_pin_x_tilt_point": [
+    -20.23,
+    -44.1,
+    [
+     6.4,
+     2.52,
+     -0.0
+    ]
+   ]
+  },
+  {
+   "cushion": "2x1",
+   "side": "-y",
+   "part": "A. Slider-1/FrontLock-1",
+   "moves_with": "static",
+   "old_mm": 1.61,
+   "new_mm": 1.61,
+   "at_rear_pin_x_tilt_point": [
+    -20.23,
+    -44.1,
+    [
+     6.4,
+     -3.39,
+     -0.0
+    ]
+   ]
+  },
+  {
+   "cushion": "2x2 Default",
+   "side": "-y",
+   "part": "A. Slider-1/M3 Nut-2",
+   "moves_with": "static",
+   "old_mm": 1.61,
+   "new_mm": 1.61,
+   "at_rear_pin_x_tilt_point": [
+    -20.48,
+    -41.7,
+    [
+     6.37,
+     -14.39,
+     1.09
+    ]
+   ]
+  },
+  {
+   "cushion": "2x2 Default",
+   "side": "+y",
+   "part": "A. Slider-1/M3x25-2",
+   "moves_with": "static",
+   "old_mm": 1.98,
+   "new_mm": 1.98,
+   "at_rear_pin_x_tilt_point": [
+    -20.4,
+    -42.5,
+    [
+     6.76,
+     12.5,
+     0.79
+    ]
+   ]
+  },
+  {
+   "cushion": "2x2 Default",
+   "side": "+y",
+   "part": "A. Arm-1/PlateArm-1",
+   "moves_with": "lever",
+   "old_mm": 2.73,
+   "new_mm": 2.73,
+   "at_rear_pin_x_tilt_point": [
+    -19.18,
+    -55.1,
+    [
+     -4.44,
+     12.5,
+     -3.9
+    ]
+   ]
+  },
+  {
+   "cushion": "2x2 Default",
+   "side": "-y",
+   "part": "A. Arm-1/PlateArm_ M-1",
+   "moves_with": "lever",
+   "old_mm": 2.73,
+   "new_mm": 2.73,
+   "at_rear_pin_x_tilt_point": [
+    -19.18,
+    -55.1,
+    [
+     -4.44,
+     -12.5,
+     -3.9
+    ]
+   ]
+  },
+  {
+   "cushion": "2x1",
+   "side": "+y",
+   "part": "A. Arm-1/ArmSpacer-1",
+   "moves_with": "lever",
+   "old_mm": 2.74,
+   "new_mm": 2.74,
+   "at_rear_pin_x_tilt_point": [
+    -19.18,
+    -55.1,
+    [
+     -4.45,
+     3.37,
+     -3.96
+    ]
+   ]
+  },
+  {
+   "cushion": "2x1",
+   "side": "-y",
+   "part": "A. Arm-1/ArmSpacer-1",
+   "moves_with": "lever",
+   "old_mm": 2.74,
+   "new_mm": 2.74,
+   "at_rear_pin_x_tilt_point": [
+    -19.18,
+    -55.1,
+    [
+     -4.45,
+     -3.38,
+     -3.96
+    ]
+   ]
+  },
+  {
+   "cushion": "2x1",
+   "side": "+y",
+   "part": "A. Arm-1/PlateArm-1",
+   "moves_with": "lever",
+   "old_mm": 2.91,
+   "new_mm": 2.91,
+   "at_rear_pin_x_tilt_point": [
+    -19.18,
+    -55.1,
+    [
+     -4.44,
+     4.5,
+     -3.9
+    ]
+   ]
+  },
+  {
+   "cushion": "2x1",
+   "side": "-y",
+   "part": "A. Arm-1/PlateArm_ M-1",
+   "moves_with": "lever",
+   "old_mm": 2.91,
+   "new_mm": 2.91,
+   "at_rear_pin_x_tilt_point": [
+    -19.18,
+    -55.1,
+    [
+     -4.44,
+     -4.5,
+     -3.9
+    ]
+   ]
+  },
+  {
+   "cushion": "2x2 Default",
+   "side": "-y",
+   "part": "A. Slider-1/M3x25-2",
+   "moves_with": "static",
+   "old_mm": 3.23,
+   "new_mm": 3.23,
+   "at_rear_pin_x_tilt_point": [
+    -20.4,
+    -42.5,
+    [
+     8.0,
+     -12.5,
+     0.89
+    ]
+   ]
+  },
+  {
+   "cushion": "2x2 RearPin_D5",
+   "side": "+y",
+   "part": "A. Arm-1/PlateArm-1",
+   "moves_with": "lever",
+   "old_mm": 3.75,
+   "new_mm": 3.75,
+   "at_rear_pin_x_tilt_point": [
+    -19.18,
+    -55.1,
+    [
+     -19.17,
+     12.51,
+     -1.75
+    ]
+   ]
+  },
+  {
+   "cushion": "2x2 RearPin_D5",
+   "side": "-y",
+   "part": "A. Arm-1/PlateArm_ M-1",
+   "moves_with": "lever",
+   "old_mm": 3.75,
+   "new_mm": 3.75,
+   "at_rear_pin_x_tilt_point": [
+    -19.18,
+    -55.1,
+    [
+     -19.17,
+     -12.5,
+     -1.75
+    ]
+   ]
+  }
+ ]
+}
