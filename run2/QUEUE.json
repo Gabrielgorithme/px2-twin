@@ -1546,6 +1546,34 @@
    "mem_class": "light",
    "test_budget_min": 15,
    "audit": "full"
+  },
+  {
+   "id": "STRETCH-ON",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "DRAW-STRETCH",
+    "PULL-CHECK-ALIGN",
+    "SAFE-REAL",
+    "TWIN-HONEST"
+   ],
+   "dep_reason": {
+    "DRAW-STRETCH": "the option",
+    "PULL-CHECK-ALIGN": "today's trigger pull and its check",
+    "SAFE-REAL": "today's break angle",
+    "TWIN-HONEST": "same labels and references"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The twin's draw, shot and hand-over count the strings' stretch by default (latched force 2.5 % lower)",
+   "spec": "run2/specs/STRETCH-ON.md",
+   "acceptance": [
+    "Worst-case trigger pull at the new low latched force first; one draw curve everywhere, energy balance closes, every limit re-read, pins old against new, frozen presets untouched."
+   ],
+   "est_h": 2.5,
+   "mem_class": "medium",
+   "test_budget_min": 25,
+   "audit": "full"
   }
  ]
 }
