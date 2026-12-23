@@ -6,6 +6,9 @@ CAD-RESYNC-NEXT found that any rebuild of PX2's Load configuration throws StopBl
 ## Inputs to use, not re-derive
 - `docs/handoffs/CAD-RESYNC-NEXT.md` (right and wrong transforms, how to reproduce), `docs/cad/SEAR-ASM.md` and `docs/handoffs/SEAR-ASM.md` (why Lock mates: two 0.05 mm face-distance mates over-defined the flexible slider), `docs/cad/SEAR-BACKER.md`, `docs/handoffs/CAD-D5.md` items 12-14 (Lock mates were already replaced once for this reason, and with what).
 
+- Gabriel's save of 12-23 00:37: PX2 now opens in Preload with both parts right; opened in Load they are thrown at once, so take the right places from the table, never from Load as opened (`docs/cad/CAD-RESYNC-NEXT/colour_save_2026-12-23.json`).
+- A rehearsal on copies on Winder (coordinator's agent, 12-23): `C:/PX2work/run2_state/rehearsals/SLIDER-STOP-MATE/README.md`, if it is there: mates, script, positions table. Check it, replay it, and skip steps 1 and 2 as far as it covers them.
+
 ## Lock lines
 `run2/lock/3_trigger.md` SEAR-ASM / SEAR-BACKER; `run2/lock/6_solidworks.md`; `run2/DESIGN_LOCK.md` "CAD and hardware".
 

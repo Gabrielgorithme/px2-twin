@@ -99,19 +99,12 @@ def test_midplate_on_the_post_groove_study():
 
 
 def test_tensioner_and_limbclamp_sit_on_the_final_cad():
-    # Temporary (coordinator 12-22, under Gabriel's 12-16 rule on temporary exemptions): the twin has his 12-22 Tensioner,
-    # its fields are still solves of the shape before the slot nose. Ends by itself when TENSIONER-FIELD writes its
-    # manifest entry; that task also deletes these lines.
-    tensioner_waits = not (twin.FIELDS / "manifest.d" / "TENSIONER-FIELD.json").exists()
     for e in twin.manifest_entries():
         if e["part"] in ("Tensioner#1", "LimbClamp#1"):
             assert not e.get("allow_cad_mismatch")
             parts = [e["part"]] + [m if isinstance(m, str) else m["part"] for m in e.get("mirror_parts", [])]
             for p in parts:
                 meta = json.loads((twin.FIELDS / twin._safe(p) / f"{e['load_case']}.json").read_text(encoding="utf-8"))
-                if e["part"] == "Tensioner#1" and tensioner_waits:
-                    assert meta["check"]["max_vertex_to_fe_mm"] <= 2.65     # measured 2.633 mm, CAD-RESYNC-NEXT
-                    continue
                 assert meta["check"]["max_vertex_to_fe_mm"] <= 0.5
                 assert not meta["check"].get("cad_glb_mismatch")
 

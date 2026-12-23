@@ -15,6 +15,7 @@ from px2_twin.core.schema import CadSnapshot, CamGeometry, CheckResult, DesignSp
 from px2_twin.core.sections import limb_second_moment
 from px2_twin.sims.draw_force.root import RootModel, RootOption, TipGrip
 from px2_twin.sims.draw_force.schema import BraceState, DrawForceOutput, DrawPoint
+from px2_twin.sims.draw_force.stretch import StretchedDrawForceOutput, StretchState, StringStretch
 
 # STR-12 rework 3: process-wide memo of DrawForceSim._solve without root / tip (deterministic solve; deep copies out)
 _SOLVE_MEMO: OrderedDict = OrderedDict()
@@ -212,7 +213,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.5.0"  # STR-SEAT: seat arc radius per holder (kink_r, points_seat, hook_seat arguments, px2_twin.core.string_seat); defaults bit-identical; kink_r_mm fields added. 1.4.0 STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
+    version = "1.6.0"  # DRAW-STRETCH: stretch argument (strings that stretch, stretch.py), default None bit-identical. 1.5.0 STR-SEAT: seat arc radius per holder (kink_r, points_seat, hook_seat arguments, px2_twin.core.string_seat); defaults bit-identical; kink_r_mm fields added. 1.4.0 STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
@@ -257,21 +258,23 @@ class DrawForceSim(SimModule):
         kink_r: float | None = None,
         points_seat: tuple[float, float] | None = None,
         hook_seat: tuple[float, float] | None = None,
+        stretch: StringStretch | None = None,
     ):
         """STR-10: run with the two-support root and/or the CAD tip grip (options; None = the default model,
         identical to run()). Returns (out, checks, probes, extras). extras is None without the root option;
         with it, it holds for the brace, every point, every over-travel point and every probe the root
         diagnostics (reactions, contact positions, root rotation, strain in the holder, lift-off under the
-        M3x6 head). See px2_twin/sims/draw_force/root.py. kink_y and length_kink_y (STR-11) as in
-        solve_at_string_x."""
+        M3x6 head). See px2_twin/sims/draw_force/root.py. kink_y, length_kink_y (STR-11) and stretch
+        (DRAW-STRETCH) as in solve_at_string_x."""
         return self._solve(design, cad, probe_string_xs=probe_string_xs, kink_y=kink_y,
                            length_kink_y=length_kink_y, root=root, tip=tip, kink_r=kink_r, points_seat=points_seat,
-                           hook_seat=hook_seat)
+                           hook_seat=hook_seat, stretch=stretch)
 
     def solve_at_string_x(
         self, design: DesignSpec, cad: CadSnapshot, string_xs: list[float], kink_y: float | None = None,
         length_kink_y: float | None = None, cam_polylines=None, kink_r: float | None = None,
         points_seat: tuple[float, float] | None = None, hook_seat: tuple[float, float] | None = None,
+        stretch: StringStretch | None = None,
     ) -> tuple[DrawForceOutput, list[DrawPoint | None]]:
         """Run the sim, then solve the whole system exactly at each requested string x (STR-09).
 
@@ -299,19 +302,22 @@ class DrawForceSim(SimModule):
         plates_sliders.plate_y_band with hook_pin_r_mm, as before). Both None = bit-identical to before. The string
         lengths always stay those of the length path (length_kink_y with hook_pin_r_mm).
 
+        stretch (DRAW-STRETCH, px2_twin.sims.draw_force.stretch) lets the strings stretch with their tension; the
+        output is then a StretchedDrawForceOutput. None = strings of fixed length (default, bit-identical).
+
         Each probe is marched from the nearest solved point of the sweep. A probe that does not
         converge, or lies outside [over-travel end, brace], returns None.
         """
         out, _, probes, _ = self._solve(design, cad, probe_string_xs=list(string_xs), kink_y=kink_y,
                                         length_kink_y=length_kink_y, cam_polylines=cam_polylines, kink_r=kink_r,
-                                        points_seat=points_seat, hook_seat=hook_seat)
+                                        points_seat=points_seat, hook_seat=hook_seat, stretch=stretch)
         return out, probes
 
     def _solve(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
                kink_y: float | None = None, length_kink_y: float | None = None,
                root: RootOption | None = None, tip: TipGrip | None = None, cam_polylines=None,
                kink_r: float | None = None, points_seat: tuple[float, float] | None = None,
-               hook_seat: tuple[float, float] | None = None):
+               hook_seat: tuple[float, float] | None = None, stretch: StringStretch | None = None):
         """Memoised front of _solve_raw (STR-12 rework 3: the merge's full suite timed out after hook_points
         doubled the cost of a run). The solve is deterministic in (design, cad, arguments), so a repeat within
         the process returns deep copies of the first result: bit-identical, and nothing a caller mutates leaks
@@ -321,7 +327,7 @@ class DrawForceSim(SimModule):
         string_opt.mesh_track swaps _build_cam_polylines, which no content key sees, so then no memo at all."""
         if root is not None or tip is not None or cam_polylines is not None or not _module_pristine():
             return self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, root, tip, cam_polylines,
-                                   kink_r, points_seat, hook_seat)
+                                   kink_r, points_seat, hook_seat, stretch)
         seats = (kink_r, points_seat, hook_seat)
         key = hashlib.sha256("".join((
             design.model_dump_json(), cad.model_dump_json(),
@@ -332,11 +338,12 @@ class DrawForceSim(SimModule):
                 None if kink_r is None else float(kink_r),
                 None if points_seat is None else tuple(float(v) for v in points_seat),
                 None if hook_seat is None else tuple(float(v) for v in hook_seat))),
+            "" if stretch is None else repr(stretch),
         )).encode("utf-8")).hexdigest()
         hit = _SOLVE_MEMO.get(key)
         if hit is None:
             hit = self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, None, None, None,
-                                  kink_r, points_seat, hook_seat)
+                                  kink_r, points_seat, hook_seat, stretch)
             _SOLVE_MEMO[key] = hit
             while len(_SOLVE_MEMO) > _SOLVE_MEMO_MAX:
                 _SOLVE_MEMO.popitem(last=False)
@@ -350,7 +357,7 @@ class DrawForceSim(SimModule):
                    kink_y: float | None = None, length_kink_y: float | None = None,
                    root: RootOption | None = None, tip: TipGrip | None = None, cam_polylines=None,
                    kink_r: float | None = None, points_seat: tuple[float, float] | None = None,
-                   hook_seat: tuple[float, float] | None = None):
+                   hook_seat: tuple[float, float] | None = None, stretch: StringStretch | None = None):
         warnings.filterwarnings("ignore")
         ls = design.limbs_strings
         sv = design.solver
@@ -530,6 +537,9 @@ class DrawForceSim(SimModule):
         if kink_y is None and points_seat is not None:
             ky_sweep, r_sweep = float(points_seat[0]), float(points_seat[1])
 
+        str_st: StretchState | None = None  # DRAW-STRETCH: set once the fixed-length brace is solved (section 2b)
+        str_on = 0.0  # share of the compliance applied (continuation 0 -> 1)
+
         def eqs(x_vec, pin_x: float | None, lp: float, ls_len: float, post: np.ndarray, ky: float = pin_y,
                 r: float = pin_r):
             m0, fx, fy, phi, tp = x_vec
@@ -546,6 +556,9 @@ class DrawForceSim(SimModule):
                 return [1e3] * 5
             ts = -tp * dp / ds
             fs = tp * pr["u"] + ts * sc["u"]
+            if str_st is not None:
+                e_p, e_s = str_st.stretch_mm(tp, ts)
+                lp, ls_len = lp + str_on * e_p, ls_len + str_on * e_s
             return [mres / 1e3, fx - fs[0], fy - fs[1], pr["L"] - lp, sc["L"] - ls_len]
 
         def eval_state(x_vec, pin_x: float | None, post: np.ndarray, ky: float = pin_y, r: float = pin_r) -> dict:
@@ -741,6 +754,22 @@ class DrawForceSim(SimModule):
                         xb = cand
                         break
 
+        # 2b. DRAW-STRETCH: from here on the strings stretch. The brace and the full-draw start of the sweep are carried
+        # from fixed lengths to the full compliance in steps; everything after solves with it.
+        if stretch is not None:
+            st_b = eval_state(xb, None, post_tgt)
+            tp_0, ts_0 = stretch.reference_tensions(st_b["tp"], st_b["ts"])
+            str_st = StretchState(ea_primary_N=float(stretch.ea_primary_N), ea_cable_N=stretch.ea_cable,
+                                  lengths_at=str(stretch.lengths_at), Tp0_N=tp_0, Ts0_N=ts_0, Lp0_mm=float(lp_tgt),
+                                  Ls0_mm=float(ls_tgt))
+            px_f = float(load_pin_x) if r_sweep == pin_r else float(load_pin_x) - pin_r + r_sweep
+            for str_on in (0.25, 0.5, 0.75, 1.0):
+                xb, info, ier, _ = fsolve(eqs, xb, args=(None, lp_tgt, ls_tgt, post_tgt), full_output=True)
+                x_cur, info_f, ier_f, _ = fsolve(eqs, x_cur, args=(px_f, lp_tgt, ls_tgt, post_tgt, ky_sweep, r_sweep),
+                                                 full_output=True)
+                if not (converged(info, ier) and converged(info_f, ier_f)):
+                    raise RuntimeError(f"draw_force: no solution with stretching strings ({stretch})")
+
         b_st = eval_state(xb, None, post_tgt)
         brace_x = float(b_st["primary"]["brace_x"])
         brace = BraceState(
@@ -806,6 +835,9 @@ class DrawForceSim(SimModule):
         hooks = np.array([r.hook_N for r in pts_sorted], dtype=float)
         work_hook_j = float(np.trapezoid(hooks, draws) / 1000.0)
         stored_energy_j = float(pts_sorted[-1].U_J - brace.U_J)
+        if str_st is not None:  # the strings' strain energy is part of what the draw stores
+            stored_energy_j += (str_st.energy_J(pts_sorted[-1].Tp_N, pts_sorted[-1].Ts_N)
+                                - str_st.energy_J(brace.Tp_N, brace.Ts_N))
         work_diff = abs(work_hook_j - stored_energy_j)
         peak_hook = float(hooks.max())
         peak_strain = float(max(r.strain_pct for r in pts_sorted))
@@ -989,6 +1021,8 @@ class DrawForceSim(SimModule):
             kink_r_mm=r_sweep,
             overtravel_kink_r_mm=r_ov,
         )
+        if str_st is not None:
+            out = StretchedDrawForceOutput(**dict(out), string_stretch=str_st)
 
         lim = design.limits
         strain_status = (
@@ -1008,7 +1042,8 @@ class DrawForceSim(SimModule):
                 status=strain_status,
                 validation_level="simulated",
                 fix_id="#32",
-                note="Geometry-only strain; independent of E.",
+                note=("Geometry-only strain; independent of E." if stretch is None else
+                      "Strings stretch (DRAW-STRETCH option): the strain depends a little on E and on the strings' EA."),
             ),
             CheckResult(
                 id="draw_brace_tension",

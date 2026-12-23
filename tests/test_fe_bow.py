@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 REPO = Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
@@ -95,27 +96,36 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
 
     # Tensioner checks: 3 load cases, valid Ts_N scaling / cad_glb_mismatch note
     tens_metas = {s["load_case"]: s for s in disc["parts"]["Tensioner#1"]}
-    assert set(tens_metas) >= {"shot_peak_154gr_E40_c_leg2", "latched_rear_stop_E40_c", "dry_fire_2300N_ep_c_leg2"}
-    # Temporary (coordinator 12-22, as in test_fe_export.py; Gabriel's 12-16 rule on temporary exemptions): the twin has his
-    # 12-22 Tensioner, its fields are still solves of the shape before the slot nose. Ends by itself when TENSIONER-FIELD
-    # writes its manifest entry; that task also deletes these lines.
-    tensioner_waits = not (FIELDS_DIR / "manifest.d" / "TENSIONER-FIELD.json").exists()
+    # TENSIONER-FIELD 12-23: solves of his 12-22 part (nose R10), knob (b); the old shape's three fields are in _archive.
+    # Allowable per ledger #24: fatigue 338 MPa for the loads of every shot, yield 460 MPa for the one-off dry fire.
+    allow = {"shot_190gr_1349N_b": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
+             "latched_578N_b": (338.0, "7075-T6 fatigue 338 MPa, 25 000 cycles (px2_twin/core/allowables.py)"),
+             "dry_fire_3245N_b": (460.0, "7075-T6 Sy 460 MPa (rows.json)")}
+    assert set(tens_metas) == set(allow)
+    solved = json.loads((REPO / "docs/tens_resolve/slot_nose/field.json").read_text(encoding="utf-8"))
+    of = {"shot_190gr_1349N_b": "shot", "latched_578N_b": "latched", "dry_fire_3245N_b": "dry_3245"}
     for lc, s in tens_metas.items():
         meta = json.loads((FIELDS_DIR / "Tensioner" / f"{lc}.json").read_bytes())
         assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
         assert meta["glb_sha256"] == glb_sha
-        assert meta["allowable_MPa"] == 460.0
-        assert meta["allowable_name"] == "7075-T6 Sy 460 MPa (rows.json)"
+        assert (meta["allowable_MPa"], meta["allowable_name"]) == allow[lc]
         assert meta["scaling"]["channel"] == "Ts_N"
         assert meta["check"]["median_vertex_to_fe_mm"] <= 0.05
         assert meta["check"]["max_rel_diff_pct"] <= 5.0
         # FE-EXPORT: px2_2026-12-07_final carries the post-CAD-A3 Tensioner: the twin sits on the FE solid (no mismatch)
         assert not meta["check"].get("cad_glb_mismatch")
-        assert meta["check"]["max_vertex_to_fe_mm"] <= (2.65 if tensioner_waits else 0.5)
+        assert meta["check"]["max_vertex_to_fe_mm"] <= 0.5
         vm = np.frombuffer((FIELDS_DIR / "Tensioner" / f"{lc}.vm.f16").read_bytes(), "<f2")
         u = np.frombuffer((FIELDS_DIR / "Tensioner" / f"{lc}.u.f16").read_bytes(), "<f2")
         assert len(vm) == len(u) == meta["n_vertices"] == len(twin.part_mesh("Tensioner#1", merged=False).vertices)
         assert np.isfinite(vm).all() and np.isfinite(u).all()
+        # shown peak = solved peak within 0.1 %: the written colours, outside the regions marked not judged
+        row, skip = solved[of[lc]], [v for n in meta["not_converged"] for v in n["vertices"]]
+        assert meta["fe_key"] == row["key"] and meta["scaling"]["ref_load_N"] == row["Ts_N"]
+        # shot and dry fire peak at the slot's edge; latched, the joint is steady screw clamp and the cable's peak is the corner
+        peak = row["rear_corner_MPa"][0] if lc.startswith("latched") else row["slot_edge_MPa"]
+        assert meta["governing_peak"]["fe_vm_MPa"] == pytest.approx(peak, abs=0.06)
+        assert np.delete(vm.astype(float), skip).max() == pytest.approx(meta["governing_peak"]["fe_vm_MPa"], rel=1e-3)
 
     # LimbClamp checks: all 4 mirrored/lower nodes, median dist ~0, strict 5% match & peak checks, blind-end corner in not_converged
     for part in CLAMP_PARTS:
