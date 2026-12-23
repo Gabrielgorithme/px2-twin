@@ -22,6 +22,8 @@ SHAPES = {"2x1": (3.0, [(-1.5, 2.05), (1.5, 2.05)], (2.5, 3.5), "front"),
           "2x2 Default": (3.0, [(-1.5, 2.05), (1.5, 2.05)], (12.5, 14.5), "front"),
           "2x2 RearPin_D5": (4.0, [(-2.5, 3.05), (0.5, 3.05)], (12.5, 14.5), "rear")}
 
+OWN = {"front": ("3x33 Dowel", "M3 4mm"), "rear": ("5x33 Dowel", "M5 4mm")}
+
 
 def on_arc(deg):
     p = math.radians(deg)
@@ -108,7 +110,7 @@ rows = []
 for shape, (R, ends, (ya, yb), pin) in SHAPES.items():
     for n in Z.files:
         g = group(n)
-        if g is None:
+        if g is None or n.split("~")[-1].startswith(OWN[pin]):      # its own pin, and the spacer stacked on its end face: touching, as before
             continue
         P = sample(Z[n], ya - 1.0, yb + 1.0)
         if "SliderBody_" in n and len(P):           # the plate face the flange slides on, and what lies behind it
@@ -133,7 +135,7 @@ for shape, (R, ends, (ya, yb), pin) in SHAPES.items():
                     gap = np.where(d2 > 0, np.hypot(np.maximum(d2, 0), dy[near]), np.where(dy[near] > 0, dy[near], d2))
                     i = int(gap.argmin())
                     if gap[i] < best[k][0]:
-                        best[k] = (float(gap[i]), (round(rx, 2), round(tilt, 1), Q[near][i].round(2).tolist()))
+                        best[k] = (float(gap[i]), (round(float(rx), 2), round(tilt, 1), Q[near][i].round(2).tolist()))
             if best["new"][0] < NEAR:
                 rows.append(dict(cushion=shape, side="+y" if side > 0 else "-y", part=n.replace("~", "/"), moves_with=g,
                                  old_mm=round(best["old"][0], 2), new_mm=round(best["new"][0], 2),
@@ -141,5 +143,6 @@ for shape, (R, ends, (ya, yb), pin) in SHAPES.items():
                 print(rows[-1], flush=True)
 rows.sort(key=lambda r: r["new_mm"])
 Path(__file__).with_name("room.json").write_text(json.dumps(
-    {"label": "simulated geometry (CAD tessellation, points at most 0.25 mm apart)", "poses": len(poses), "rear_pin_x_mm": [STOP, round(path[-1][0], 3)],
+    {"label": "simulated geometry (CAD tessellation, points at most 0.25 mm apart)", "left_out": "own pin and spacer (touching by design), plate face it slides on, the strings; parts over 4 mm away are not listed",
+     "poses": len(poses), "rear_pin_x_mm": [STOP, round(path[-1][0], 3)],
      "rows": rows}, indent=1) + "\n", encoding="utf-8", newline="\n")

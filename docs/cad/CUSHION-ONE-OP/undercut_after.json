@@ -1,0 +1,176 @@
+[
+ {
+  "part": "2x1 Oblong Slider",
+  "config": "Default",
+  "undercut_mm2": 0,
+  "undercut_from_other_side_mm2": 6.005,
+  "levels_z_mm": [
+   -1.0,
+   0.0,
+   4.0
+  ],
+  "box_mm": [
+   -3.0,
+   -3.55,
+   -1.0,
+   3.0,
+   3.55,
+   4.0
+  ],
+  "bores": [
+   1.5
+  ],
+  "outer_radii": [
+   2.05,
+   3.0
+  ],
+  "other": [],
+  "volume_mm3": 98.175,
+  "wrong": []
+ },
+ {
+  "part": "2x2 Oblong Slider",
+  "config": "Default",
+  "undercut_mm2": 0,
+  "undercut_from_other_side_mm2": 6.005,
+  "levels_z_mm": [
+   -2.0,
+   0.0,
+   2.0
+  ],
+  "box_mm": [
+   -3.0,
+   -3.55,
+   -2.0,
+   3.0,
+   3.55,
+   2.0
+  ],
+  "bores": [
+   1.5
+  ],
+  "outer_radii": [
+   2.05,
+   3.0
+  ],
+  "other": [],
+  "volume_mm3": 85.746,
+  "wrong": []
+ },
+ {
+  "part": "2x2 Oblong Slider",
+  "config": "RearPin_D5",
+  "undercut_mm2": 0,
+  "undercut_from_other_side_mm2": 11.134,
+  "levels_z_mm": [
+   -2.0,
+   0.0,
+   2.0
+  ],
+  "box_mm": [
+   -4.0,
+   -5.55,
+   -2.0,
+   4.0,
+   4.0,
+   2.0
+  ],
+  "bores": [
+   2.5
+  ],
+  "outer_radii": [
+   3.05,
+   4.0
+  ],
+  "other": [],
+  "volume_mm3": 133.827,
+  "wrong": []
+ },
+ {
+  "part": "4.3x0 Oblong Slider",
+  "config": "Default",
+  "undercut_mm2": 0,
+  "undercut_from_other_side_mm2": 0,
+  "levels_z_mm": [
+   -0.3,
+   4.0
+  ],
+  "box_mm": [
+   -4.0,
+   -4.0,
+   -0.3,
+   4.0,
+   5.55,
+   4.0
+  ],
+  "bores": [
+   2.5
+  ],
+  "outer_radii": [
+   3.05
+  ],
+  "other": [],
+  "volume_mm3": 119.926,
+  "wrong": []
+ },
+ {
+  "part": "2x1 Oblong Slider Trimmed",
+  "config": "Default",
+  "undercut_mm2": 0,
+  "undercut_from_other_side_mm2": 5.274,
+  "levels_z_mm": [
+   -1.0,
+   0.0,
+   4.0
+  ],
+  "box_mm": [
+   -3.0,
+   -3.0,
+   -1.0,
+   3.0,
+   3.0,
+   4.0
+  ],
+  "bores": [
+   1.5
+  ],
+  "outer_radii": [
+   0.5,
+   2.05,
+   3.0
+  ],
+  "other": [],
+  "volume_mm3": 72.844,
+  "wrong": []
+ },
+ {
+  "part": "Mirror2x1 Oblong Slider Trimmed",
+  "config": "Default",
+  "undercut_mm2": 0,
+  "undercut_from_other_side_mm2": 5.274,
+  "levels_z_mm": [
+   -4.0,
+   0.0,
+   1.0
+  ],
+  "box_mm": [
+   -2.05,
+   -3.0,
+   -4.0,
+   3.0,
+   3.0,
+   1.0
+  ],
+  "bores": [
+   1.5
+  ],
+  "outer_radii": [
+   0.5,
+   2.05,
+   3.0
+  ],
+  "other": [],
+  "volume_mm3": 72.844,
+  "wrong": []
+ }
+]
