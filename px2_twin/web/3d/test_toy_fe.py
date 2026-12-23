@@ -37,6 +37,7 @@ REPO = V3D.parents[2]
 TOY = V3D / "toy"
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(V3D / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from browser_life import Headless  # noqa: E402
 from headless_dump import wait_build  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
@@ -655,3 +656,126 @@ def test_fe_programs_do_not_depend_on_the_load_order(static_page):
         assert r["both"] == 0, (order, r["both"])  # nor in the first picture after a build or a switch: its rim pixels differ
     assert got["draw"]["keys"] == got["check"]["keys"]
     assert len(set(got["draw"]["picture"])) > 10 and got["draw"]["picture"] == got["check"]["picture"]
+
+
+# PLAY-SMALL-FAULTS (12-23): one part with a one-load field (shown while latched, no bolt) and a two-load one (shown in the
+# shot). The second is loaded ahead while the first is shown: its program must be there before it is first drawn.
+AHEAD_JS = r"""(async () => {
+  const THREE = await import("three"), { FEStressView } = await import("/web/3d/fe_stress.js");
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const renderer = new THREE.WebGLRenderer(), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+  camera.position.set(3, 4, 9);
+  camera.lookAt(0, 0, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 1), new THREE.DirectionalLight(0xffffff, 2));
+  window.PX2V = { camera, S: { looks: { renderer, scene } } };
+  const box = new THREE.BoxGeometry(2, 2, 2), n = box.attributes.position.count;
+  const half = (m) => Uint16Array.from({ length: m }, (_, k) => THREE.DataUtils.toHalfFloat((k % 7) / 7)).buffer;
+  window.fetch = async (url) => new Response(url === "/fe/meta" ? "{}" : half(url === "/fe/u" ? n : 6 * n));
+  const urls = { meta: "/fe/meta", u: "/fe/u" };
+  const view = new FEStressView();
+  view.setCatalog({ fields: [
+    { id: "one", part: "A#1", case_group: "latched", urls, scaling: { mode: "linear" } },
+    { id: "two", part: "A#1", case_group: "shot_peak", urls: { ...urls, basis: ["/fe/b0", "/fe/b1"] }, scaling: { mode: "superposition", basis: [0, 1] }, superposition_inv_allow: 0.1 },
+  ] });
+  view.scales = { fields: { two: { samples: [{ scale: 1, weights: [1, 0.5], status: "scaled", u_peak_live: 0.5 }] } } };
+  const mesh = new THREE.Mesh(box, new THREE.MeshStandardMaterial()), parts = [{ node: "A#1", mesh }];
+  scene.add(mesh);
+  const latched = { shot: { mode: "dry_fire" }, samples: [{ phase: "latch" }] }, shot = { samples: [{ phase: "launch" }] };
+  const draw = (payload) => { view.paint(parts, "realistic", null, 0, payload); renderer.render(scene, camera); };
+  const progs = () => renderer.info.programs.filter((p) => /px2-fe-/.test(p.cacheKey)).map((p) => `${p.id} ${/px2-fe-\w+/.exec(p.cacheKey)[0]}`).sort();
+  const ahead = () => view.data.get("two")?.basis && view.state["A#1"]?.kind === "fe";
+  for (let k = 0; k < 500 && !ahead(); k++) { draw(latched); await wait(10); }
+  const out = { ahead: !!ahead(), mode0: view.state["A#1"].feMode, before: progs() };
+  draw(shot); // the shot's first picture
+  Object.assign(out, { mode1: view.state["A#1"].feMode, after: progs() });
+  renderer.dispose();
+  return out;
+})()"""
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+def test_fe_program_of_a_field_loaded_ahead_is_built_before_it_is_drawn(static_page):
+    hb = Headless(BROWSER, 400, 300, GPU, QUIET_FLAGS, tag="px2toyfeahead_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        c.goto(static_page)
+        c.wait("document.readyState === 'complete'", 30)
+        r = c.js(AHEAD_JS)
+    finally:
+        hb.close()
+    assert r["ahead"] and (r["mode0"], r["mode1"]) == (1, 2), r
+    assert [p.split()[1] for p in r["before"]] == ["px2-fe-1", "px2-fe-2"] and r["after"] == r["before"], r
+
+
+# PLAY-SMALL-FAULTS (12-23): a shot in Play with the page's real fields. The hard case: cocked with no bolt, the risers show
+# their one-load latched field and their two-load shot field (px2-fe-2) is loaded ahead without being shown; then a bolt is
+# loaded and shot before a picture is drawn. Every program three.js holds has its own id, so a freed and rebuilt one counts.
+SHOT_PROGRAMS_JS = r"""(async (gr) => {
+  const t = PX2V.toy, fe = PX2V.S.feStress, R = PX2V.S.looks.renderer, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const T0 = performance.now(), ms = {}, mark = (k) => { ms[k] = Math.round(performance.now() - T0); window.__shotAt = [k, ms]; };
+  const progs = () => new Map(R.info.programs.filter((p) => /px2-fe-/.test(p.cacheKey || "")).map((p) => [p.id, /px2-fe-\w+/.exec(p.cacheKey)[0]]));
+  const modes = () => Object.values(fe.state).filter((s) => s.kind === "fe").map((s) => s.feMode);
+  const twoLoad = Object.values(fe.byId).filter((f) => f.scaling?.mode === "superposition");
+  t.pause(true); t.queueDraw(true); t.reset("cocked");
+  const ahead = () => twoLoad.length && twoLoad.every((f) => fe.shownData(f)?.basis) && Object.values(fe.state).every((s) => s.kind !== "loading");
+  for (let k = 0; k < 1200 && !ahead(); k++) { t.frame(0.02); t.renderNow(); await wait(50); }
+  mark("ahead");
+  const out = { two_load: twoLoad.length, ahead: ahead(), modes_cocked: [...new Set(modes())].sort(), cocked: [...progs().values()].sort() };
+  if (gr !== null) { t.selectBolt(gr); t.loadBolt(); const w = t.shotWait(t.shot().loaded.key); if (w) await w; }
+  t.grab("trigger");
+  for (let j = 1; j <= 60 && !t.fired(); j++) t.frame(1 / 60, null, 4.2 * j / 40);
+  mark("break");
+  const before = progs(), after = new Map();
+  out.fired = t.fired() !== null;
+  out.modes_shot = new Set();
+  t.release("trigger");
+  for (let k = 0; k < 90; k++) { // launch and ring-down in slow motion, then a jump to the rest
+    t.frame(k < 60 ? 1 / 30 : 0.5);
+    t.renderNow();
+    for (const [id, key] of progs()) if (!before.has(id)) after.set(id, key);
+    for (const m of modes()) out.modes_shot.add(m);
+    if (k % 10 === 0) await wait(0);
+  }
+  out.modes_shot = [...out.modes_shot].sort();
+  out.built_after_break = [...after.values()];
+  out.end = [...progs().values()].sort();
+  t.queueDraw(false);
+  mark("end");
+  out.ms = ms;
+  return out;
+})(%GR%)"""
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+def test_no_fe_program_is_first_built_during_a_shot(twin_server):
+    import urllib.request
+
+    base = twin_server
+    ea = float(json.loads(urllib.request.urlopen(f"{base}/api/twin/run_info?build={BUILD}", timeout=600).read())["ea_kN"]["default"])
+    for gr in ("250", "dry"):
+        urllib.request.urlopen(f"{base}/api/twin/toy_pack?build={BUILD}&part=shot&bolt_gr={gr}&ea_kN={ea}", timeout=3600).read()
+    got = {}
+    hb = Headless(BROWSER, 900, 600, gpu_flags("--no-proxy-server"), QUIET_FLAGS, tag="px2toyfeshot_")  # counts only, no picture
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        for gr in (250, None):  # a fresh page each: programs are kept for a page's life
+            c.goto(f"{base}{PAGE}&play=1")
+            c.wait(PLAY_READY, 900)
+            c.wait("PX2V.S.feStress && PX2V.S.feStress.hasFields() && PX2V.S.feStressOn", 300)
+            got[str(gr)] = c.js(SHOT_PROGRAMS_JS.replace("%GR%", json.dumps(gr)))
+    finally:
+        hb.close()
+    print(json.dumps(got))
+    for gr, r in got.items():
+        assert r["two_load"] >= 4 and r["ahead"] and r["fired"], (gr, r)
+        assert 2 not in r["modes_cocked"], (gr, r)  # the two-load field was not drawn before the shot
+        assert r["cocked"] == ["px2-fe-1", "px2-fe-1m", "px2-fe-2"], (gr, r)  # built before the bolt is loaded
+        assert r["built_after_break"] == [], (gr, r)
+        assert len(r["end"]) <= 4, (gr, r)
+    assert 2 in got["250"]["modes_shot"], got["250"]  # and the shot does draw it
