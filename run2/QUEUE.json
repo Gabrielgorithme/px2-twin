@@ -1401,7 +1401,8 @@
     "DRYFIRE-GAINS",
     "CAM-STRONGER",
     "SAFE-POCKET-CAD",
-    "BOLT-GUIDE-WALL-CAD"
+    "BOLT-GUIDE-WALL-CAD",
+    "ROLLER-TILT"
    ],
    "dep_reason": {
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
@@ -1409,7 +1410,8 @@
     "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven",
     "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit",
-    "BOLT-GUIDE-WALL-CAD": "it saves his CAD; one resync after the last edit"
+    "BOLT-GUIDE-WALL-CAD": "it saves his CAD; one resync after the last edit",
+    "ROLLER-TILT": "it may ask for one more shape change of the release block before the last resync"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
    "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
