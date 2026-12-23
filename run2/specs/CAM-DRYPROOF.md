@@ -38,7 +38,7 @@ Gabriel can read what a dry-fire-proof cam costs in joules, grams and machining,
 ## Size and budget
 - Size: 4 agent-hours.
 - Test budget: 5 min.
-- Memory class: heavy (Winder is off limits until Gabriel has looked at it: solve here behind `tools/fe/memgate.py`, peak under 3 GB, as CAM-STRONGER-CAD did)
+- Memory class: heavy (Winder is back since 12-23 noon: solve there through `tools/fe`, each solve under about 10 GB, one large one at a time; if it drops out, here behind `tools/fe/memgate.py`, peak under 3 GB)
 - needs_sw: none
 - Audit tier hint: full
 
