@@ -38,6 +38,8 @@ from typing import Any
 
 import numpy as np
 
+from px2_twin.core.bolt_estimate import best_estimate
+
 TOY_SHOT_VERSION = "1.0.0"
 GRAIN_G = 0.06479891
 GRID_GR = tuple(float(g) for g in range(100, 601, 10))
@@ -800,6 +802,7 @@ def build_pack(raw: dict[str, Any], k: int | None = None, use_load_rates: bool =
             "bake_s": None, "bake_sim_s": round(raw["t_sim_s"], 3), "bake_ring_s": round(raw["t_ring_s"], 3),
         },
         "headline": {"row": row, "ring_summary": ring["summary"], "E_shot_J": raw["e_shot"],
+                     "best_estimate": best_estimate(raw["bolt_gr"], raw["e_shot"], raw["ea_kN"], row["efficiency"]),
                      "basis": "the sim's own numbers (ShotRow of _row(simulate(...)), ringdown's summary), copied"},
         "events": _events(raw, full),
         "series": ser,

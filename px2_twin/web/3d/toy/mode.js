@@ -54,7 +54,7 @@ import { ShotPlay, shotConstants, shotHudData, keyOf, label as boltLabel, BLOCKE
 import { replay as replayShot, bowAt } from "./replay.js";
 import { SLOWMO, DEFAULT_SLOWMO, EA_KN } from "../shot.js";
 import { loadTwinTimeline } from "../cycle.js";
-import { renderHud, checksSummary } from "../hud.js";
+import { renderHud, checksSummary, dryPeak } from "../hud.js";
 import { liveScales, feSample, peakInstants, timelineHolder, noDataEntry, supPeak, mvPeak, peakPending, LEVER_CHAIN, LEVER_CHAIN_NOTE } from "./fe_live.js";
 import { CandidateBuilder } from "./fe_cand.js"; // PLAY-CONTACT-FREEZE
 import { mvU, mvLines } from "../fe_moving.js";
@@ -916,7 +916,7 @@ export async function enterPlay(api) {
       shotNow = fired ? shot.write(live) : null;
       if (shotNow) {
         const P = shot.pack();
-        shud = shotHudData(P, shotNow.r, shotNow.b, shotNow.t);
+        shud = shotHudData(P, shotNow.r, shotNow.b, shotNow.t, dryPeak);
       }
       thud = trigLive(phi, tp, view);
       const Sp = shotNow && shot.pack();
@@ -1058,7 +1058,7 @@ export async function enterPlay(api) {
     if (shotClock && shot.pack()) {
       const Pk = shot.pack();
       const pt = shotPointLoads(Pk.pack.headline.row, shotNow ? shotNow.t * 1e3 : 0, `toy pack part=shot (${Pk.src})`);
-      if (Object.keys(pt).length) peaks.keep(evaluate(E, pt, onRow), { kind: "play", what: `shot_dynamics run maxima (${Pk.src})`, sim: "shot_dynamics" });
+      if (Object.keys(pt).length) peaks.keep(evaluate(E, pt, (r) => onRow(r) && !(sr?.dry && r.bolt_only)), { kind: "play", what: `shot_dynamics run maxima (${Pk.src})`, sim: "shot_dynamics" });
     }
     lastEff = { state: st, regime, loads: V.L, block: liveBlock(res, peaks, st) };
     later("toy-effort", () => api.liveEffort(lastEff.block));

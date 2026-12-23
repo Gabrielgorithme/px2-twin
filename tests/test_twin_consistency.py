@@ -446,7 +446,8 @@ def test_bc_cam_rows_as_drawn_are_the_edited_cam_figures(client):
         for rid, (s, m) in rows.items():
             assert s is None or _prints_as(by_id[rid]["stress"], s), (gr, rid, by_id[rid]["stress"])
             assert _prints_as(by_id[rid]["margin"], m), (gr, rid, by_id[rid]["margin"])
-        assert pt["effort"]["cams"]["row"] == "cam_post_root"
+        # TWIN-HONEST: with a bolt the window corner's fatigue row (338 MPa, 25 000 cycles) is the worse one
+        assert pt["effort"]["cams"]["row"] == ("cam_post_root" if gr is None else "cam_window_corner_fatigue")
 
 
 def test_bc_peak_loads_are_as_size_loads(client):
@@ -488,7 +489,7 @@ def test_d_no_effort_without_a_row(client, build, gr, ea, n):
     assert parts == {r["part"] for r in rows.values() if r["active"]}
     no_model = {g["part"] for g in eff["no_model"]}
     assert no_model and not (no_model & parts)
-    assert {"Riser and limb pocket, limb retainers and their screws", "Tensioner", "BoltGuide", "Bolt"} <= no_model
+    assert {"Riser and limb pocket, limb retainers and their screws", "BoltGuide", "Bolt"} <= no_model
     assert eff["no_model"] == parts_without_model(include_hand_rows=True)
     assert len(eff["samples"]) == len(p["samples"])
     n_val = 0
@@ -497,7 +498,8 @@ def test_d_no_effort_without_a_row(client, build, gr, ea, n):
         assert set(e) == parts, i
         loads = _loads_from_map(s, eff["name_map"])
         for part, v in e.items():
-            valid = [r for r in rows.values() if r["part"] == part and r["active"] and s["phase"] in r["phases"]]
+            valid = [r for r in rows.values() if r["part"] == part and r["active"] and s["phase"] in r["phases"]
+                     and not (gr is None and r.get("bolt_only"))]  # TWIN-HONEST: fatigue rows judge shots, not a dry fire
             fed = [r for r in valid if r["mode"] == "scaled" and r["load"] in loads]
             if v["u"] is None:
                 assert not fed, (i, part)

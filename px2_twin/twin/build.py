@@ -43,6 +43,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from px2_twin.core import bolt_estimate
 from px2_twin.core import node_cache
 from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, _build_summary, load_preset
@@ -352,6 +353,7 @@ def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
         "sims": {n: s.version for n, s in sorted(engine.sims.items())},
         "string_spec": (hashlib.sha256((REPO / "data" / "string_spec.json").read_bytes()).hexdigest()
                         if defn.get("string_model") else None),
+        "bolt_best_estimate": bolt_estimate.data_sha(),  # TWIN-HONEST: read by the floor check and the shot answer
         **({"sear_stop_inputs": hashlib.sha256(_repo_path(ss["inputs_file"]).read_bytes()).hexdigest()}
            if (ss := (defn.get("latch") or {}).get("sear_spring") or {}).get("inputs_file") else {}),
     })

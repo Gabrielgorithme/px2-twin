@@ -65,3 +65,16 @@ def test_point_results_carry_the_shot_maxima():
     assert e["governing"]["part"] == "cams" and e["peaks"]["cams"]["at"]["kind"] == "point_result"
     ref = next(r for r in pt["rows"] if r["id"] == "cam_post_root_r025")
     assert round(ref["stress"]) == 378  # AS-SIZE table 2, 154 gr, R0.25 (a reference row: shown, never colours)
+
+
+def test_fatigue_rows_answer_for_a_bolt_and_not_for_a_dry_fire():
+    """TWIN-HONEST: the same loads as a bolt shot and as a dry fire: the 338 MPa rows answer only in the first, the
+    yield rows (the lip's and the window corner's among them) in both."""
+    s = _sample("after_shot", {"Tp_N": 640.0, "Ts_N": 1400.0}, {"pin_load_left": 1800.0, "tip_on_limb_left": 1500.0})
+    fat = {r["id"] for r in all_rows() if r.get("bolt_only")}
+    bolt, dry = (effort_block({"samples": [s], "point_results": [], "shot": {"mode": m}}) for m in ("bolt", "dry_fire"))
+    assert fat <= set(bolt["sample_rows"][0]) and not fat & set(dry["sample_rows"][0])
+    assert {"cam_window_corner", "cableknob_lip", "knob_screw_bending"} <= set(dry["sample_rows"][0])
+    assert bolt["samples"][0]["cams"]["row"] == "cam_window_corner_fatigue"
+    assert dry["samples"][0]["cams"]["row"] == "cam_window_corner"
+    assert bolt["design_case"]["shot"]["parts"]["cams"]["u"] > bolt["samples"][0]["cams"]["u"]
