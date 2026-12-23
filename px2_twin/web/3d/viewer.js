@@ -486,6 +486,14 @@ async function useDisplayDrivers(id) {
   } catch (_) {
     S.swivelRule = null;
   }
+  // SMALL-MOVERS: the bolt-hold arm, the trigger plunger and the springs, on their contact rule (checks/small_movers.py)
+  S.anim.boltX = () => S.shot?.drawnBoltX() ?? null;
+  try {
+    const r = await fetch(`/web/3d/twin/movers_rule_${id}.json`);
+    if (r.ok) S.anim.addMovers(await r.json());
+  } catch (_) {
+    /* no rule file for this mesh set: these parts stay where the part map puts them */
+  }
 }
 
 // TWIN-UI4-C: the swivel's state now, and the CAD clash it cannot avoid (rule file, measured on the CAD export).
@@ -590,6 +598,8 @@ function renderAnimStatus() {
     parts.push(`HandleSwivel by display rule (not a sim): ${sw.swivel_deg === null ? "at its CAD pose" : `${sw.swivel_deg.toFixed(1)}° at lever ${sw.lever_deg.toFixed(1)}°`} ${provChip("assumed")}`);
     if (sw.clash) parts.push(`<span class="held">CAD clash: the arm plates cut the HandleSwivel boss at its pivot from lever ${sw.onset_deg}° (${sw.rear ? `${sw.rear.arm_interference_mm3} mm³ at ${sw.rear.lever_deg}°, ` : ""}whatever the swivel angle)</span>`);
   }
+  const mv = Object.keys(S.anim.movers);
+  if (mv.length) parts.push(`placed by display rule (not a sim), on what they touch: ${mv.map((k) => k.replaceAll("_", " ")).join(", ")} ${provChip("assumed")}`);
   if (st.notSim.length) parts.push(`drawn by assumption: ${st.notSim.join(", ")} ${provChip("assumed")}`);
   if (st.held.length) parts.push(`<span class="held">held (no pose in the contract here, last one shown): ${st.held.join(", ")}</span> ${provChip("assumed")}`);
   if (st.cadPose.length) parts.push(`at CAD pose (none yet): ${st.cadPose.join(", ")}`);
@@ -1588,6 +1598,9 @@ function setU(u) {
   const { band, frame } = S.cur;
   const bl = S.cur.blend;
   S.drawFrame = frame && bl ? blendFrame(frame, bl.a, bl.b, bl.t) : frame;
+  perf.time("setU.bolt", () => {
+    if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none); before the parts: the bolt-hold arm rests on it
+  });
   perf.time("setU.anim", () => {
     if (S.anim) {
       if (S.contract.kind === "v1" && frame) S.anim.update(S.cur, S.drawFrame);
@@ -1596,7 +1609,6 @@ function setU(u) {
     }
   });
   perf.time("setU.boltCam", () => {
-    if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none)
     if (rig.follow) rig.onBolt(boltPoint()); // TWIN-11: the camera rides with the bolt (holds where there is none)
   });
   $("tl-cursor").style.left = `${S.u * 100}%`;
