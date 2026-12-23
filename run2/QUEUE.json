@@ -1591,7 +1591,7 @@
    "id": "CAM-FLOW",
    "tier": 2,
    "mode": "auto",
-   "needs_sw": "edit",
+   "needs_sw": "none",
    "priority": 5,
    "deps": [
     "CAM-DRYPROOF-CAD"
@@ -1607,6 +1607,72 @@
    ],
    "est_h": 3.5,
    "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SKETCH-INTENT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Agents draw SolidWorks parts he can edit: named round dimensions, checked by a tool",
+   "spec": "run2/specs/SKETCH-INTENT.md",
+   "acceptance": [
+    "sketch_quality tells an editable sketch from a merely fully defined one, the draw-from-intent method and edit test work on a demo cam built from an empty part, a second agent succeeds with the skill alone, and the prompts and audit require it."
+   ],
+   "est_h": 4,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAM-FLOW-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 5,
+   "deps": [
+    "CAM-FLOW",
+    "SKETCH-INTENT"
+   ],
+   "dep_reason": {
+    "CAM-FLOW": "the shape Gabriel says yes to",
+    "SKETCH-INTENT": "the way to draw it so he can edit it"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The smooth cams drawn in his CAD with few, named dimensions",
+   "spec": "run2/specs/CAM-FLOW-CAD.md",
+   "acceptance": [
+    "With his yes to the look: both cams saved with editable sketches, no sharp inside corner, the solved shape within 0.02 mm or solved again."
+   ],
+   "est_h": 3,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-SKETCH-SWEEP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 4,
+   "deps": [
+    "SKETCH-INTENT"
+   ],
+   "dep_reason": {
+    "SKETCH-INTENT": "its check and its way of drawing"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Every part gone over so its sketches can be edited by hand",
+   "spec": "run2/specs/CAD-SKETCH-SWEEP.md",
+   "acceptance": [
+    "Every part is in the table; agent-made sketches on parts he machines are editable or named with a reason; no margin or clearance worse; assemblies rebuild with 0 errors."
+   ],
+   "est_h": 6,
+   "mem_class": "light",
    "test_budget_min": 10,
    "audit": "full"
   },
@@ -1628,10 +1694,12 @@
     "CUSHION-ONE-OP",
     "CAM-DRYPROOF-CAD",
     "AXLE-LENGTH-CAD",
-    "CAM-FLOW"
+    "CAM-FLOW-CAD",
+    "CAD-SKETCH-SWEEP"
    ],
    "dep_reason": {
-    "CAM-FLOW": "it saves his cams again; one resync after the last edit",
+    "CAM-FLOW-CAD": "it saves his cams again; one resync after the last edit",
+    "CAD-SKETCH-SWEEP": "it saves his parts again",
     "AXLE-LENGTH-CAD": "it saves both cam axles; one resync after the last edit",
     "CAM-DRYPROOF-CAD": "it saves his cams again; one resync after the last edit",
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",

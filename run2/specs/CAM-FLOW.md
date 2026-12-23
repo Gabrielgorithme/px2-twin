@@ -14,14 +14,16 @@ Gabriel 12-23 ~21:40, on the picture of the cams CAM-DRYPROOF-CAD saved: **"Addi
 2. Every vertical inside corner R1.1 or more (larger where it is free, R2 to R3 on the outline), except where the cutter that makes the wall leaves its own radius and that is named (T-cutter D6 R1.5, shank 2.7). Every floor-to-wall corner a radius he has (ball mills d 3, 4; corner radius). Test it with a script on the export: list of sharp vertical inside edges = empty, list of inside rounds under R1.1 = empty or each named with its tool. The script goes in `tools/` with a test, for every later milled part.
 3. Must not change: both string tracks, bore, post positions and flanges, thickness, what touches another part. Cords, clamps, limbs and bearing keep today's room (`clear.py`, 0.2 mm guideline; string eye to new metal back to 0.2 or more).
 4. Solve the export: dry fire at the shape's own load, two densities at the hot spots: u at the post neck about 1.00 as he accepted, better if the smoother shape gives it for free; the 190 gr shot margin >= 1.3; mass and inertia; bolt energy within 0.05 J of today's cam and over 11 J.
-5. **Show him before saving:** one picture, 3D stills of today's saved cam and the new one side by side from both faces, same view and light (SolidWorks stills of the copy, or rendered from the STEP). Park with "Are you okay for changing the cams to this smoother shape, for making them millable and in one flow?" Looks are his (rule 2 of the lock). At most two candidate shapes.
-6. On his yes: both cams in his CAD, ordinary defined features (few and named; remove the patch features it replaces instead of stacking on them), backup, hashes, 0 rebuild errors, read-back, pins by the test's own path.
+5. **Round numbers from the start:** radii, centres and widths of the outline are round values (0.05 mm or coarser) before the solve, given as a table with a name each (`PostArm_Width`, `WindowCorner_R`), so CAM-FLOW-CAD can draw it from about that many named dimensions and he can edit it. Odd values only where a track or a fit fixes them.
+6. **Show him:** one picture, 3D stills rendered from the STEP of today's saved cam and the new one, both faces, same view and light. Put the question in the handoff's "Questions for Gabriel" for the coordinator: "Are you okay for changing the cams to this smoother shape, for making them millable and in one flow?" Finish the task; don't park. At most two candidate shapes.
+
+No SolidWorks in this task (split 12-23 ~22:05): CAM-FLOW-CAD draws the shape after his yes.
 
 ## Done when
-Both cams carry the shape he said yes to, the corner script is clean, the solve is on the real export.
+The shape's STEP, its table of named round dimensions, the clean corner script with its test, solves on that STEP and the picture for him are in the handoff.
 
 ## Size and budget
-- Size: 3.5 agent-hours. Test budget: 10 min. Memory class: heavy (this PC while Winder is Gabriel's: at most about 112 000 nodes, behind `tools/fe/memgate.py`). needs_sw: edit. Audit tier hint: full
+- Size: 3.5 agent-hours. Test budget: 10 min. Memory class: heavy (this PC while Winder is Gabriel's: at most about 112 000 nodes, behind `tools/fe/memgate.py`). needs_sw: none. Audit tier hint: full
 
 ## Depends on
 - CAM-DRYPROOF-CAD: the saved cam and its solves. Starts after the coordinator's SolidWorks demo (held until then).
