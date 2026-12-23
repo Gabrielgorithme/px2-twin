@@ -331,7 +331,7 @@
  },
  "cad": {
   "label": "geometry; cord poses simulated",
-  "new_metal_points": 13367,
+  "new_metal_points": 12544,
   "gaps": {
    "string eye": {
     "gap_mm": 0.193,
@@ -373,16 +373,16 @@
     ]
    },
    "cable from its eye to the hub": {
-    "gap_mm": 0.239,
+    "gap_mm": 0.686,
     "cord": [
-     -10.25,
-     4.5,
+     -9.62,
+     9.23,
      -2.1
     ],
     "metal": [
-     -10.24,
-     4.49,
-     -0.6
+     -8.16,
+     9.3,
+     -0.82
     ]
    },
    "free string, shot": {
