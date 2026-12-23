@@ -114,11 +114,16 @@ export function closeNote() {
 }
 
 function openNote(host, key, P) {
+  if (data) toggleNoteAt(host, key, () => noteHtml(key, data, P));
+  else closeNote();
+}
+// the note beside `host`, or none if it is the one showing
+export function toggleNoteAt(host, key, html) {
   const same = note?.dataset.key === key && note.dataset.at === hostId(host);
   closeNote();
-  if (same || !data) return;
+  if (same) return;
   if (!document.getElementById("rg-css")) document.head.append(Object.assign(document.createElement("style"), { id: "rg-css", textContent: CSS }));
-  note = Object.assign(document.createElement("div"), { className: "rg-note", innerHTML: noteHtml(key, data, P) });
+  note = Object.assign(document.createElement("div"), { className: "rg-note", innerHTML: html() });
   note.setAttribute("role", "note");
   note.dataset.key = key;
   note.dataset.at = hostId(host);
@@ -133,7 +138,7 @@ const hostId = (h) => h.id || h.dataset.hud || h.dataset.k || `hl${[...h.parentE
 // getPayload: the answer the page shows now (Play's own while Play is on)
 export function wireRanges(getPayload) {
   document.addEventListener("click", (e) => {
-    if (e.target.closest(".rg-note")) return;
+    if (e.target.closest(".rg-note, .acc-mark[data-rg]")) return; // a mark with data-rg opens and closes this note itself
     const t = e.target.closest("a, button, .acc-mark") ? null : outputOf(e.target); // links and the ≈ marks keep their own click
     if (t) openNote(t.host, t.key, getPayload());
     else closeNote();

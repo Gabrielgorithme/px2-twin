@@ -19,6 +19,7 @@ import os
 import re
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 import pytest
@@ -952,3 +953,67 @@ def test_edges_reset_while_the_mouse_holds_the_lever(edges):
     c.mouse("mouseReleased", g[0] - 108, g[1] + 60, 0, "left")
     assert c.js("PX2V.toy.replayCheck()") is None
     _hands(c, "after a Reset with the lever held")
+
+
+# ---------------------------------------------------------------------------------------------- OLD-BOW-MARK
+# p2_pick's page gets its own cocking pack (the one the mark is read from); Play's other packs are answered with
+# p2_sized's, which are baked for the other tests: p2_pick's own would add some 15 min of cold bakes and carry no mark
+OTHER_PACKS_JS = r"""(() => { const real = window.fetch.bind(window);
+  window.fetch = (u, o) => real(typeof u === 'string' && /toy_pack\?build=p2_pick&part=(?!cocking)/.test(u) ? u.replace('build=p2_pick', 'build=p2_sized') : u, o); })()"""
+MARKS_JS = """(() => { const ro = document.getElementById('ws-readouts'), cell = (k) => ro.querySelector(`.ro[data-k="${k}"]`);
+  const h = () => ['F', 'hand'].map((k) => cell(k).getBoundingClientRect().height), m = [...ro.querySelectorAll('.acc-mark')], withMark = h();
+  m.forEach((x) => (x.style.display = 'none')); const without = h(); m.forEach((x) => (x.style.display = ''));
+  return { at: m.map((x) => x.closest('.ro').dataset.k), text: m.map((x) => x.textContent), seen: m.every((x) => x.getBoundingClientRect().width > 0),
+    withMark, without, labels: ['F', 'hand'].map((k) => cell(k).querySelector('.k').textContent), note: document.querySelector('.rg-note')?.textContent ?? null }; })()"""
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+@pytest.mark.parametrize("build", ["p2_sized", "p2_pick"])
+def test_out_of_date_cocking_forces_are_marked(twin_server, build):
+    """Where the cocking pack's own check says its two force tables do not meet, Play puts the quiet mark on the draw
+    and hand force read-outs, explained on click; where they meet there is no mark. p2_pick fails it, p2_sized passes."""
+    from headless_dump import wait_toy_pack
+
+    wait_toy_pack(twin_server, build, "cocking")
+    with urllib.request.urlopen(f"{twin_server}/api/twin/toy_pack?build={build}&part=cocking", timeout=60) as r:
+        gate = json.loads(r.read())["handover_bow"]
+    assert gate["joined"] is (build == "p2_sized"), gate["why"]
+    hb = _browser("px2oldbow_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        c.call("Page.addScriptToEvaluateOnNewDocument", source=OTHER_PACKS_JS)
+        c.goto(f"{twin_server}{PAGE.replace('p2_sized', build)}")
+        c.wait(READY, 300)
+        before = c.js("document.querySelectorAll('#ws-readouts .acc-mark').length")
+        c.js("document.getElementById('va-play-link').click()")
+        c.wait("PX2V.toy && PX2V.toy.on && document.querySelector('#ws-readouts .ro[data-k=\"phase\"] .v')?.textContent === 'live'", 120)
+        m = c.js(MARKS_JS)
+        notes = []
+        for k in m["at"]:
+            for _ in range(2):  # open, close
+                c.js(f"document.querySelector('#ws-readouts .ro[data-k=\"{k}\"] .acc-mark').click()")
+                notes.append(c.js("document.querySelector('.rg-note')?.textContent ?? null"))
+        # the marks stay while the numbers beside them change
+        c.js("(PX2V.toy.reset('half_draw'), 1)")
+        c.wait("/\\d/.test(document.querySelector('#ws-readouts .ro[data-k=\"hand\"] .v').textContent)", 30)
+        moved = c.js(MARKS_JS)
+        c.js("PX2V.toy.leave()")
+        after = c.js("document.querySelectorAll('#ws-readouts .acc-mark').length")
+        errors = c.js("PX2V.S.consoleErrors.slice()")
+    finally:
+        hb.close()
+    print(f"OLD-BOW-MARK {build}: {json.dumps([m, notes, moved])}")
+    want = [] if gate["joined"] else ["F", "hand"]
+    assert m["at"] == want and moved["at"] == want and m["seen"], (m, moved)
+    assert before == 0 and after == 0 and errors == [], (before, after, errors)
+    assert m["note"] is None, "nothing is said before a click"
+    assert m["withMark"] == m["without"], "the mark takes no height"
+    if gate["joined"]:
+        assert m["labels"] == ["draw force", "hand force"], m["labels"]
+        return
+    assert m["text"] == ["≈", "≈"] and [n is None for n in notes] == [False, True] * 2, notes
+    text = " ".join(notes[0].split())
+    assert f"differ by {100 * gate['off_by']:.1f} %" in text and "older bow version" in text and "current bow is p2_sized" in text, text

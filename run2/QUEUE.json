@@ -1418,6 +1418,23 @@
    "audit": "full"
   },
   {
+   "id": "AXLE-BEND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "What the cam axle really carries in bending, and the cheapest way to give it margin",
+   "spec": "run2/specs/AXLE-BEND.md",
+   "acceptance": [
+    "Axle bending at rest, full draw, 190 gr shot and dry fire with the limbs' real twist, against a sourced strength; limb strain, bearing and cam room checked with it; it holds with its margin or Gabriel gets one clear choice with one simple picture."
+   ],
+   "est_h": 3.0,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CUSHION-ONE-OP",
    "tier": 2,
    "mode": "auto",

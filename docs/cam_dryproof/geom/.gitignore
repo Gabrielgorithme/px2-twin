@@ -1,0 +1,2 @@
+# rebuilt in about a minute each: python -m docs.cam_dryproof.shapes <tag>
+*.brep

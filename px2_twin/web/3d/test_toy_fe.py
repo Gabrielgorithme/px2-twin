@@ -408,12 +408,14 @@ def test_toy_fe(twin_server):
         c.call("Page.enable")
         c.call("Runtime.enable")
         c.keep_visible()
-        # ---------------------------------------------------- default view: no toy file, no marker
+        # ---------------------------------------------------- default view: Play is off, no marker, no shot pack
+        # (the page's idle warm-up, Gabriel 12-20 ~21:00, may have imported Play's code by now: on a busy PC it had, 12-23;
+        # same rule as test_toy_shell.py)
         c.goto(f"{base}{PAGE}")
         c.wait(READY, 600)
         c.wait("PX2V.S.feStress && PX2V.S.feStress.hasFields() && PX2V.S.feStressOn", 300)
         report["default"] = c.js("""(() => ({
-          toy: performance.getEntriesByType('resource').map((r) => r.name).filter((n) => /\\/toy\\//.test(n)),
+          toy: performance.getEntriesByType('resource').map((r) => r.name).filter((n) => /toy_pack/.test(n) && /part=shot/.test(n)), on: !!PX2V.toy?.on,
           live: PX2V.S.feStress.live, marks: [...document.querySelectorAll('#tree li')].filter((li) => li.querySelector('.pname > .acc-mark')).map((li) => li.dataset.node),
           accParts: Object.entries(PX2V.S.feStress.state).filter(([n, s]) => s.liveAccuracy).map(([n]) => n) }))()""")
         # ---------------------------------------------------- 1 + 2 + 3: every timeline sample
@@ -485,7 +487,7 @@ def test_toy_fe(twin_server):
 
     # default view untouched
     d = report["default"]
-    assert d["toy"] == [] and d["live"] is None and d["marks"] == [] and d["accParts"] == [], d
+    assert d["toy"] == [] and d["on"] is False and d["live"] is None and d["marks"] == [] and d["accParts"] == [], d
     # 1. the port equals the server's entries, 2. the contact state picks the same fields
     for key in (BUILD, f"{BUILD}_dry"):
         r = report[key]

@@ -1,0 +1,294 @@
+{
+ "c1": {
+  "tag": "c1",
+  "features": {
+   "arm": true
+  },
+  "added_mm3": {
+   "arm": 94.29,
+   "blend": 1.32
+  },
+  "volume_mm3": 6407.39,
+  "base_mm3": 6311.78,
+  "mass_g": 18.005,
+  "I_axle_gmm2": 6664.1,
+  "com_mm": [
+   -6.6089,
+   1.8105,
+   0.7478
+  ],
+  "faces": 243
+ },
+ "c2": {
+  "tag": "c2",
+  "features": {
+   "arm": true,
+   "neck": true,
+   "wall": true
+  },
+  "added_mm3": {
+   "arm": 94.29,
+   "neck": 16.04,
+   "wall": 161.45,
+   "blend": 1.31
+  },
+  "volume_mm3": 6584.87,
+  "base_mm3": 6311.78,
+  "mass_g": 18.503,
+  "I_axle_gmm2": 6727.1,
+  "com_mm": [
+   -6.4148,
+   2.053,
+   0.785
+  ],
+  "faces": 224
+ },
+ "c3": {
+  "tag": "c3",
+  "features": {
+   "arm": true,
+   "neck": true,
+   "wall": true,
+   "low": true,
+   "rib": true
+  },
+  "added_mm3": {
+   "arm": 94.29,
+   "neck": 16.04,
+   "wall": 161.45,
+   "low": 132.39,
+   "rib": 62.81,
+   "blend": 1.31
+  },
+  "volume_mm3": 6780.08,
+  "base_mm3": 6311.78,
+  "mass_g": 19.052,
+  "I_axle_gmm2": 6791.5,
+  "com_mm": [
+   -6.1467,
+   1.922,
+   0.7846
+  ],
+  "faces": 234
+ },
+ "c4": {
+  "tag": "c4",
+  "features": {
+   "arm": true,
+   "neck": true,
+   "wall": true,
+   "low": true,
+   "rib": true,
+   "prop": true
+  },
+  "added_mm3": {
+   "arm": 94.29,
+   "neck": 16.04,
+   "wall": 161.45,
+   "low": 132.39,
+   "rib": 62.81,
+   "blend": 1.31,
+   "prop": 19.87
+  },
+  "volume_mm3": 6799.95,
+  "base_mm3": 6311.78,
+  "mass_g": 19.108,
+  "I_axle_gmm2": 6801.0,
+  "com_mm": [
+   -6.0929,
+   1.9289,
+   0.7882
+  ],
+  "faces": 244
+ },
+ "d8": {
+  "tag": "d8",
+  "features": {
+   "arm": true,
+   "neckwall": true,
+   "low2": true,
+   "rib2": true,
+   "rib_deg": 246.0,
+   "rib_tip": 1.5,
+   "window": 0.8
+  },
+  "added_mm3": {
+   "neckwall": 237.2,
+   "arm": 93.48,
+   "low2": 157.67,
+   "window": 119.44,
+   "rib2": 67.73,
+   "blend": 1.31
+  },
+  "volume_mm3": 6988.61,
+  "base_mm3": 6311.78,
+  "mass_g": 19.638,
+  "I_axle_gmm2": 7033.6,
+  "com_mm": [
+   -5.9068,
+   1.5589,
+   0.8086
+  ],
+  "faces": 245
+ },
+ "d9": {
+  "tag": "d9",
+  "features": {
+   "arm": true,
+   "neckwall": true,
+   "low2": true,
+   "rib2": true,
+   "rib_deg": 250.0,
+   "rib_tip": 2.0,
+   "rib_gap": 0.7,
+   "rib_r": 1.5,
+   "window": 0.8
+  },
+  "added_mm3": {
+   "neckwall": 237.2,
+   "arm": 93.48,
+   "low2": 157.67,
+   "window": 119.44,
+   "rib2": 65.75,
+   "blend": 1.31
+  },
+  "volume_mm3": 6986.63,
+  "base_mm3": 6311.78,
+  "mass_g": 19.632,
+  "I_axle_gmm2": 7032.9,
+  "com_mm": [
+   -5.9047,
+   1.5572,
+   0.8102
+  ],
+  "faces": 246
+ },
+ "m1": {
+  "tag": "m1",
+  "features": {
+   "arm": true,
+   "neckwall": true,
+   "rib2": true,
+   "rib_deg": 250.0,
+   "rib_tip": 2.0,
+   "rib_gap": 0.7,
+   "rib_r": 1.5
+  },
+  "added_mm3": {
+   "neckwall": 237.2,
+   "arm": 93.48,
+   "rib2": 65.76,
+   "blend": 1.31
+  },
+  "volume_mm3": 6709.52,
+  "base_mm3": 6311.78,
+  "mass_g": 18.854,
+  "I_axle_gmm2": 6781.8,
+  "com_mm": [
+   -6.3102,
+   2.223,
+   0.758
+  ],
+  "faces": 270
+ },
+ "d10": {
+  "tag": "d10",
+  "features": {
+   "arm": true,
+   "neckwall": true,
+   "low2": true,
+   "rib2": true,
+   "rib_deg": 250.0,
+   "rib_tip": 2.0,
+   "rib_gap": 0.7,
+   "rib_r": 1.5,
+   "window": 0.8,
+   "clear_leg": true
+  },
+  "added_mm3": {
+   "neckwall": 220.19,
+   "arm": 93.48,
+   "low2": 157.67,
+   "window": 119.44,
+   "rib2": 65.75,
+   "blend": 1.31
+  },
+  "volume_mm3": 6969.62,
+  "base_mm3": 6311.78,
+  "mass_g": 19.585,
+  "I_axle_gmm2": 7031.8,
+  "com_mm": [
+   -5.9251,
+   1.5513,
+   0.8071
+  ],
+  "faces": 244
+ },
+ "d11": {
+  "tag": "d11",
+  "features": {
+   "arm": true,
+   "neckwall": true,
+   "low2": true,
+   "rib2": true,
+   "rib_deg": 250.0,
+   "rib_tip": 2.0,
+   "rib_gap": 1.25,
+   "rib_r": 2.5,
+   "window": 0.8,
+   "clear_leg": true
+  },
+  "added_mm3": {
+   "neckwall": 220.19,
+   "arm": 93.48,
+   "low2": 157.67,
+   "window": 119.44,
+   "rib2": 67.67,
+   "blend": 1.31
+  },
+  "volume_mm3": 6971.54,
+  "base_mm3": 6311.78,
+  "mass_g": 19.59,
+  "I_axle_gmm2": 7033.1,
+  "com_mm": [
+   -5.9186,
+   1.5563,
+   0.8079
+  ],
+  "faces": 244
+ },
+ "d12": {
+  "tag": "d12",
+  "features": {
+   "arm": true,
+   "neckwall": true,
+   "low2": true,
+   "rib2": true,
+   "rib_deg": 250.0,
+   "rib_tip": 2.0,
+   "rib_gap": 0.75,
+   "rib_r": 2.0,
+   "rib_arc": 3.47,
+   "window": 0.8,
+   "clear_leg": true
+  },
+  "added_mm3": {
+   "neckwall": 220.19,
+   "arm": 93.48,
+   "low2": 157.67,
+   "window": 119.44,
+   "rib2": 64.59,
+   "blend": 1.31
+  },
+  "volume_mm3": 6968.46,
+  "base_mm3": 6311.78,
+  "mass_g": 19.581,
+  "I_axle_gmm2": 7031.5,
+  "com_mm": [
+   -5.925,
+   1.5499,
+   0.8085
+  ],
+  "faces": 244
+ }
+}

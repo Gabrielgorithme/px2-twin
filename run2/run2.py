@@ -3002,6 +3002,12 @@ def cad_lock_files(cad_dir: str) -> list[str]:
     return locks
 
 
+# RevisionNumber is a method with pywin32's generated wrappers and a plain string without them (its cache index in
+# %TEMP%\gen_py was emptied 12-23 16:34): the call then failed and a healthy SolidWorks was killed twice.
+SW_PROBE = ("import win32com.client; r = win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber; "
+            "print(r() if callable(r) else r)")
+
+
 def ensure_solidworks(settings: dict) -> tuple[bool, str]:
     """Ensure SolidWorks is open, answering COM, and within sw_max_mem_gb before a needs_sw build or audit.
 
@@ -3010,7 +3016,7 @@ def ensure_solidworks(settings: dict) -> tuple[bool, str]:
     sw_py = settings.get("sw_python") or r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe"
     sw_exe = settings.get("sw_exe") or r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe"
     max_gb = float(settings.get("sw_max_mem_gb") or 0)
-    probe = [sw_py, "-c", "import win32com.client; print(win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber())"]
+    probe = [sw_py, "-c", SW_PROBE]
     com_rev = ""
     try:
         p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
