@@ -21,6 +21,7 @@ Gabriel 2026-12-22, on DRYFIRE-REJUDGE's question: "Yes, my real cord: parts kee
 - 0.2 mm between moving outlines (#19).
 
 ## Steps
+0. `DRYFIRE-GAINS-DRAFT` did the room, shapes, solves and rehearsal on copies: take them from its handoff, do not redo them. Replay its script(s) with `cad_rehearse.py replay DRYFIRE-GAINS-DRAFT ...`, then only the steps left.
 1. Room at each spot, and which of his cutters makes the new shape. Output: mm per spot.
 2. Lip first, then clamp, holder, Tensioner: one shape each, two at most, solved in the row's own model with the old shape beside it. Output: MPa and u, old and new; two densities at the final shape. The lip on both cord-pressure laws of AS-SIZE-FE (rope wrap as main case, cos law as upper band: today u 1.01 and 1.17-1.20), both reported.
 3. A part whose small change cannot reach 0.85: keep the best small shape, say what is left and why. No new study, no bigger part.
@@ -41,6 +42,7 @@ Each of the four has old and new u at 3481 N and its new shape in his CAD, or th
 - Audit tier hint: full
 
 ## Depends on
+- DRYFIRE-GAINS-DRAFT: shape, solves and rehearsed script.
 - DRYFIRE-REJUDGE: the table and loads.
 - CAD-RESYNC-NEXT: the edits so far are read into the twin first.
 
