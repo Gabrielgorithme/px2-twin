@@ -329,6 +329,14 @@ function setupShowAll() {
   sync();
 }
 
+// GH-TESTS-GREEN: boot() opens the page after at most 60 s, loaded or not. On a machine without a graphics card the load
+// takes longer, and a self-check started then read a page with no run in it. A self-check waits for the load itself; how
+// long it may take stays the test's own limit. Only with a self-check in the URL: the page a person opens is unchanged.
+const SELF_CHECKS = ["vacheck", "lookcheck", "themecheck", "edgecheck", "fecheck", "acccheck", "w2dcheck", "perfcheck"];
+async function pageLoaded() {
+  while (!(window.PX2V?.ready && body.dataset.wsReady === "1") && !window.PX2V?.error) await new Promise((r) => setTimeout(r, 50));
+}
+
 async function boot() {
   for (let k = 0; k < 1200 && !(window.PX2V?.ready && body.dataset.wsReady === "1"); k++) await new Promise((r) => setTimeout(r, 50));
   relayout();
@@ -340,6 +348,7 @@ async function boot() {
   }
   if (params.has("tab")) setTab(params.get("tab"));
   body.dataset.vaReady = "1";
+  if (SELF_CHECKS.some((k) => params.has(k))) await pageLoaded(); // GH-TESTS-GREEN
   if (params.has("vacheck")) await selfCheck();
   if (params.has("lookcheck")) await lookCheck(params.get("lookcheck")); // TWIN-UI4-B
   if (params.has("themecheck")) await themeCheck(); // TWIN-EDGE
