@@ -1,0 +1,202 @@
+{
+ "s31:t": {
+  "key": "4e233496216e13fd",
+  "label": "simulated, one density",
+  "low_load": 0.15,
+  "fire 1": {
+   "peeq_pct": 5.73,
+   "volume_over_0p1pct_mm3": 11.3,
+   "volume_over_1pct_mm3": 1.65,
+   "deepest_over_0p1pct_mm": 1.5,
+   "deepest_tension_over_0p1pct_mm": 0.0,
+   "deepest_over_1pct_mm": 0.61,
+   "deepest_tension_over_1pct_mm": 0.0,
+   "deepest_over_3p5pct_mm": 0.16,
+   "deepest_tension_over_3p5pct_mm": 0.0,
+   "worst_in_tension": {
+    "peeq_pct": 0.0147,
+    "depth_mm": 1.4,
+    "at": [
+     11.62,
+     -3.58,
+     -10.32
+    ],
+    "s1_s3_MPa": [
+     167,
+     -246
+    ]
+   },
+   "box_over_0p1pct": [
+    [
+     8.6,
+     -7.16,
+     -10.84
+    ],
+    [
+     14.02,
+     -3.77,
+     -8.75
+    ]
+   ],
+   "node_peak_pct": 10.6,
+   "s1_max_MPa": 435,
+   "dent": {
+    "um": 54.1,
+    "at": [
+     12.77,
+     -6.54,
+     -9.49
+    ],
+    "um_by_z": {
+     "-9.5": 54.0,
+     "-10.5": 41.0,
+     "-11.5": 23.0,
+     "-12.5": 15.0,
+     "-14.5": 7.2
+    }
+   },
+   "clamp_move": {
+    "mm": [
+     -0.077,
+     -0.1098,
+     -0.193
+    ],
+    "mrad": [
+     42.41,
+     -19.62,
+     33.61
+    ]
+   }
+  },
+  "after 1": {
+   "peeq_pct": 5.73,
+   "volume_over_0p1pct_mm3": 11.3,
+   "volume_over_1pct_mm3": 1.65,
+   "deepest_over_0p1pct_mm": 1.5,
+   "deepest_tension_over_0p1pct_mm": 0.26,
+   "deepest_over_1pct_mm": 0.61,
+   "deepest_tension_over_1pct_mm": 0.093,
+   "deepest_over_3p5pct_mm": 0.16,
+   "deepest_tension_over_3p5pct_mm": 0.0,
+   "worst_in_tension": {
+    "peeq_pct": 1.14,
+    "depth_mm": 0.093,
+    "at": [
+     12.92,
+     -6.68,
+     -9.02
+    ],
+    "s1_s3_MPa": [
+     120,
+     -76
+    ]
+   },
+   "box_over_0p1pct": [
+    [
+     8.6,
+     -7.16,
+     -10.84
+    ],
+    [
+     14.02,
+     -3.77,
+     -8.75
+    ]
+   ],
+   "node_peak_pct": 10.6,
+   "s1_max_MPa": 175,
+   "dent": {
+    "um": 21.7,
+    "at": [
+     12.87,
+     -6.81,
+     -9.51
+    ],
+    "um_by_z": {
+     "-9.5": 22.0,
+     "-10.5": 10.0,
+     "-11.5": 3.7,
+     "-12.5": 2.6,
+     "-14.5": 1.5
+    }
+   },
+   "clamp_move": {
+    "mm": [
+     -0.0145,
+     -0.0139,
+     -0.0451
+    ],
+    "mrad": [
+     9.25,
+     -4.94,
+     5.57
+    ]
+   }
+  },
+  "fire 2": {
+   "peeq_pct": 5.91,
+   "volume_over_0p1pct_mm3": 11.4,
+   "volume_over_1pct_mm3": 1.65,
+   "deepest_over_0p1pct_mm": 1.5,
+   "deepest_tension_over_0p1pct_mm": 0.0,
+   "deepest_over_1pct_mm": 0.61,
+   "deepest_tension_over_1pct_mm": 0.0,
+   "deepest_over_3p5pct_mm": 0.16,
+   "deepest_tension_over_3p5pct_mm": 0.0,
+   "worst_in_tension": {
+    "peeq_pct": 0.0147,
+    "depth_mm": 1.4,
+    "at": [
+     11.62,
+     -3.58,
+     -10.32
+    ],
+    "s1_s3_MPa": [
+     165,
+     -243
+    ]
+   },
+   "box_over_0p1pct": [
+    [
+     8.6,
+     -7.16,
+     -10.84
+    ],
+    [
+     14.02,
+     -3.77,
+     -8.7
+    ]
+   ],
+   "node_peak_pct": 11.1,
+   "s1_max_MPa": 430,
+   "dent": {
+    "um": 53.7,
+    "at": [
+     12.77,
+     -6.54,
+     -9.49
+    ],
+    "um_by_z": {
+     "-9.5": 54.0,
+     "-10.5": 41.0,
+     "-11.5": 23.0,
+     "-12.5": 15.0,
+     "-14.5": 7.1
+    }
+   },
+   "clamp_move": {
+    "mm": [
+     -0.0775,
+     -0.1085,
+     -0.1908
+    ],
+    "mrad": [
+     41.77,
+     -19.55,
+     32.51
+    ]
+   }
+  }
+ }
+}
