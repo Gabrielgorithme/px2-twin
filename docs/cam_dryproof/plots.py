@@ -19,12 +19,12 @@ CUT = 1.4                 # J: 12.6 upper to 11.2 best estimate at the cord's wo
 
 def rows():
     out = []
-    for tag, name, src, price in (("today", "today's cam", "today_dry_scr", "today"), ("c1", "wider arm", "c1_dry_scr", "c1"),
-                                  ("m1", "wider arm + wall + rib", "m1_dry_scr", "m1"), ("d11", "all of it (best)", None, "d9"),
+    for tag, name, src, price in (("today", "today's cam", "today_dry_scr", "today"), ("c1", "wider arm*", "c1_dry_scr", "c1"),
+                                  ("m1", "wider arm + wall + rib*", "m1_dry_scr", "m1"), ("d12", "all of it (best)", None, "d9"),
                                   ("ti", "today's shape in titanium", "today_dry_scr", "ti_today")):
         p = PR[price]
         if src is None:
-            src = "d11_own_fine" if "d11_own_fine" in FE else "d11_own_mid"
+            src = "d12_own_fine"
         f = FE[src]
         Ts = p["dry_fire_EA313"]["Ts"]
         u = f["peaks"][0]["u"] * Ts / f["Ts_N"] * (460 / 828 if tag == "ti" else 1)
@@ -46,8 +46,9 @@ def curve(R):
         ax.plot([r[k] for r in R[:4]], [r["u_own_load"] for r in R[:4]], "-", color=BLUE, lw=2, alpha=1 if mk == "o" else .45)
         ax.plot([r[k] for r in R], [r["u_own_load"] for r in R], mk, color=BLUE, ms=8, mec="white", alpha=1 if mk == "o" else .45, label=lab)
     for r in R:
-        ax.annotate(f"{r['name']}, {r['mass_g']:.1f} g", (r["E_best_estimate_J"], r["u_own_load"]), (9, -12 if r["tag"] == "d11" else 4), textcoords="offset points", color=INK, fontsize=9)
+        ax.annotate(f"{r['name']}, {r['mass_g']:.1f} g", (r["E_best_estimate_J"], r["u_own_load"]), (9, -12 if r["tag"] == "d12" else 4), textcoords="offset points", color=INK, fontsize=9)
     ax.set(xlim=(10.7, 12.9), ylim=(0.6, 1.6), xlabel="bolt energy, 190 gr (J)", ylabel="dry fire: highest stress / yield, own load")
+    ax.text(11.3, 0.64, "* one coarse mesh, can read low. Titanium: scaled by hand from today's cam.", color=GREY, fontsize=9)
     ax.legend(frameon=False, loc="upper right")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
@@ -64,17 +65,17 @@ def card(R):
     x0, w = 4.0, 3.7                                                    # bar length of the "starts to bend" line
     ax.text(x0, 5.6, "Stress in a dry fire", fontsize=14, color=GREY, va="center")
     ax.text(10.6, 5.6, "Shot energy kept", fontsize=14, color=GREY, ha="center", va="center")
-    for y, tag, name, sub in ((4.6, "today", "Today's cam", "bends a little, small mark stays"), (3.05, "m1", "Middle", "+1.1 g per cam, small mark still likely"),
-                              (1.5, "d11", "Strongest", "+1.9 g per cam, right at the limit")):
+    for y, tag, name, sub in ((4.6, "today", "Today's cam", "bends a little, small mark stays"), (3.05, "m1", "Middle", "+1.1 g per cam, small mark likely*"),
+                              (1.5, "d12", "Strongest", "+1.9 g per cam, right at the limit")):
         u = r[tag]["u_own_load"]
-        ax.barh(y, w * u, .62, left=x0, color=GREEN if tag == "d11" else "#f4a3a3" if tag == "m1" else RED)
+        ax.barh(y, w * u, .62, left=x0, color=GREEN if tag == "d12" else "#f4a3a3" if tag == "m1" else RED)
         ax.text(.5, y + .16, name, fontsize=18, weight="bold", color=INK, va="center")
         ax.text(.5, y - .24, sub, fontsize=12.5, color=GREY, va="center")
         k = r[tag]["E_best_estimate_J"] / r["today"]["E_best_estimate_J"]
         ax.text(10.6, y, f"{100 * k:.1f} %".replace("100.0", "100"), fontsize=26, weight="bold", color=INK, ha="center", va="center")
     ax.plot([x0 + w] * 2, [.95, 5.15], color=INK, lw=2)
     ax.text(x0 + w, .72, "metal starts to bend", fontsize=13, color=INK, ha="center", va="center")
-    ax.text(.5, .25, "Simulated. The strongest cam ends right at the line, with nothing to spare. Nothing in your CAD changed.", fontsize=12, color=GREY, va="center")
+    ax.text(.5, .3, "Simulated. The strongest cam ends right at the line, with nothing to spare. Nothing in your CAD changed.\n* One coarse calculation only: it can read too low.", fontsize=12, color=GREY, va="center")
     fig.savefig(HERE.parents[0] / "cards/CAM-DRYPROOF.png")
 
 

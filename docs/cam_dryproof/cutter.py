@@ -7,7 +7,7 @@ tangent point round to the other, + the run where the leg leaves the flange circ
   shank gap = distance from the axis to other metal in the shank's layer - 1.45;  head gap = the same over the head's height.
 Eye throats: 12.0 mm from the string post's centre (STR-14), 12.2 mm from the cable post's (loop length 53.2 mm, STR-SIZE;
 the CAD's drawn cable has 12.6): FE-CAM's 20 mm throat is the cable's hub tangent point, not the eye's.
-  python -m docs.cam_dryproof.cutter today cp3        (tags of shapes.py) -> cutter.json
+  python -m docs.cam_dryproof.cutter today cp3        (tags of shapes.py) -> cutter.json;  ... cutter bite <tags>: the head's 3D penetration only
 """
 import json
 import math
@@ -85,7 +85,37 @@ def room(m, p, leads=(True, True)):
     return out
 
 
+def bite(m, p, leads=(True, True)):
+    """Deepest point of the cam inside the head (3D): the head is a disc of radius 1.5 rounded by 1.5, so a point's depth is
+    1.5 - its distance to that disc. All surface points 0.03 mm apart near the path; the post itself (flange R + 0.02) left out."""
+    zm, c = sum(p["z"]) / 2, np.array(p["c"])
+    T = m.triangles
+    T = T[(np.abs(T[:, :, 2] - zm).min(1) < 1.7) & (np.linalg.norm(T[:, :, :2] - c, axis=2).min(1) < p["R"] + 8)]
+    A = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2
+    n = np.random.default_rng(0).choice(len(T), int(A.sum() / 0.03 ** 2), p=A / A.sum())
+    w = np.random.default_rng(1).dirichlet((1, 1, 1), len(n))
+    X = np.vstack([(T[n] * w[:, :, None]).sum(1), T.reshape(-1, 3)])
+    X = X[np.linalg.norm(X[:, :2] - c, axis=1) > p["R"] + 0.02]
+    best = (-99.0, None, None)
+    for t, q in path(p, leads):
+        d = 1.5 - np.hypot(np.maximum(np.linalg.norm(X[:, :2] - q, axis=1) - 1.5, 0), X[:, 2] - zm)
+        j = int(d.argmax())
+        if d[j] > best[0]:
+            best = (float(d[j]), t, X[j].round(2).tolist())
+    return dict(penetration_mm=round(best[0], 3), at=best[1], metal=best[2])
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "bite":                                           # 3D penetration only, added to the stored rows
+        f = Path(__file__).with_name("cutter.json")
+        res = json.loads(f.read_text(encoding="utf-8"))
+        for t in sys.argv[2:]:
+            m = mesh_of(step_of(t), 0.4)
+            for k, lead in (("string post", (True, True)), ("cable post", (not {"rib", "rib2"} & set(SHAPES.get(t, {})), True))):
+                res.setdefault(t, {}).setdefault(k, {})["head_3D"] = bite(m, POSTS[k], lead)
+                print(t, k, res[t][k]["head_3D"], flush=True)
+        f.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
+        raise SystemExit
     f = Path(__file__).with_name("cutter.json")
     res = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     for t in sys.argv[1:]:

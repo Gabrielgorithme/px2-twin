@@ -33,6 +33,7 @@ SHAPES: dict[str, dict] = {
     "d9": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.7, rib_r=1.5, window=0.8),
     "d10": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.7, rib_r=1.5, window=0.8, clear_leg=True),
     "d11": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=1.25, rib_r=2.5, window=0.8, clear_leg=True),
+    "d12": dict(arm=True, neckwall=True, low2=True, rib2=True, rib_deg=250.0, rib_tip=2.0, rib_gap=0.75, rib_r=2.0, rib_arc=3.47, window=0.8, clear_leg=True),
 }
 
 
@@ -197,8 +198,12 @@ def _rib2(occ, s, gmsh):
     arm = lambda x: 11.275 + math.tan(0.119248) * (x - 1.636)  # noqa: E731
     th = math.radians(s.get("rib_deg", 238.0))
     e = (-1.5 + 3.25 * math.cos(th), 14.5 + 3.25 * math.sin(th))        # the groove cutter's head at the leg's tangent point, + 0.25 mm
+    q, o = (-1.5, 11.25), (-1.5, 14.5)
+    if s.get("rib_arc"):                                                # d12: the wall stands off the cutter's true last axis position, far enough for the round
+        o = (H1[0] + 9.5 * math.cos(math.radians(313.0)), H1[1] + 9.5 * math.sin(math.radians(313.0)))
+        q, e = [(o[0] + s["rib_arc"] * math.cos(w), o[1] + s["rib_arc"] * math.sin(w)) for w in (math.radians(272.0), th)]
     u, v = _fil(e, t(e[1] - 0.1), b, s.get("rib_tip", 0.7))
-    low = _poly(occ, [(-6.0, 5.5), (0.0, 8.0), (10.0, 8.0), (10.0, arm(10.0) - 0.05), (1.4, 11.55), (-1.5, 11.25), (*e, -1.5, 14.5), u, v, b], -4.2, -0.6)
+    low = _poly(occ, [(-6.0, 5.5), (0.0, 8.0), (10.0, 8.0), (10.0, arm(10.0) - 0.05), (1.4, 11.55), q, (*e, *o), u, v, b], -4.2, -0.6)
     slab = _poly(occ, [(-12.0, 4.0), (12.0, 4.0), (12.0, 17.0), (-12.0, 17.0)], -0.6, 0.0)
     body, _ = occ.fuse(low, slab)
     occ.synchronize()
@@ -302,6 +307,22 @@ def build(tag: str) -> dict:
 
 
 PICK: dict = {}
+
+
+def build_core_B(gmsh, step: str, d: float = 4.0) -> None:
+    """A shape in frame B with a bonded steel core of diameter d right through the string post and the arm under it (one conformal
+    mesh, two bodies): Gabriel's pin idea, same construction as DRY-FIX's core4 (docs/dryfire/dry_fix_variants_geom.py)."""
+    from docs.fe.cam.cam_geom import R_PART_TO_B, T_PART_TO_B
+    occ = gmsh.model.occ
+    cam = [v for v in occ.importShapes(str(REPO / step)) if v[0] == 3]
+    core, _ = occ.intersect(cam, [(3, occ.addCylinder(*POST, -5, 0, 0, 10, d / 2))], removeObject=False, removeTool=True)
+    occ.fragment(cam, core)
+    occ.synchronize()
+    vols = gmsh.model.getEntities(3)
+    assert len(vols) == 2, vols
+    occ.rotate(vols, 0, 0, 0, 0, 0, 1, math.atan2(R_PART_TO_B[0, 1], R_PART_TO_B[0, 0]))
+    occ.translate(vols, *[float(t) for t in T_PART_TO_B])
+    occ.synchronize()
 
 if __name__ == "__main__":
     f = Path(__file__).with_name("shapes.json")

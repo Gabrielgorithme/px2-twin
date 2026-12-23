@@ -1,0 +1,35 @@
+{
+ "key": "1da3a78011fff877",
+ "nodes": 724,
+ "label": "simulated, one density, perfect bond",
+ "bands": {
+  "z -4 to 0": {
+   "shear_max_MPa": 58.1,
+   "shear_p90": 44.8,
+   "shear_mean": 20.7,
+   "pull_max_MPa": 46.6,
+   "pull_mean": -4.6
+  },
+  "z 0 to 0.6": {
+   "shear_max_MPa": 73.1,
+   "shear_p90": 67.3,
+   "shear_mean": 48.6,
+   "pull_max_MPa": 45.8,
+   "pull_mean": -17.4
+  },
+  "z 0.6 to 3.6": {
+   "shear_max_MPa": 82.8,
+   "shear_p90": 75.0,
+   "shear_mean": 42.9,
+   "pull_max_MPa": 37.3,
+   "pull_mean": -66.9
+  },
+  "z 3.6 to 4": {
+   "shear_max_MPa": 55.0,
+   "shear_p90": 52.4,
+   "shear_mean": 42.2,
+   "pull_max_MPa": -23.5,
+   "pull_mean": -70.3
+  }
+ }
+}

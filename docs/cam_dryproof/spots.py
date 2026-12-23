@@ -23,7 +23,7 @@ def lever(p):
     x, y, z = p
     r = np.hypot(x - 12.5805, y - 8.5594)
     if r < 5.2 and z > 0.0:
-        return "string post groove (frozen track): none" if r < 3.75 and z > 0.75 else "post foot: wider arm outline under it"
+        return "string post groove (frozen track): none on this shape" if r < 3.75 and z > 0.75 else "post foot: wider arm outline under it"
     if y < -13:
         return "rim beside a lightening window: smaller window"
     if y < -3:
@@ -38,10 +38,10 @@ def lever(p):
 if __name__ == "__main__":
     fe = json.loads((HERE / "fe.json").read_text(encoding="utf-8"))
     X, vm = load(fe["today_dry_scr"]["key"])
-    Xb, vb = load(fe["d11_own_mid"]["key"])
+    Xb, vb = load(fe["d12_own_mid"]["key"])
     L = ["# Today's cam in a dry fire (3481 N): every place over u 0.8 (simulated, linear, one coarse density)", "",
-         "u = von Mises / 460 MPa; places at least 1.2 mm apart. Last column: best cam d11 at its own load, highest within 1.2 mm.", "",
-         "| # | place, part frame (mm) | u today | follows | u on d11 |", "|---|---|---|---|---|"]
+         "u = von Mises / 460 MPa; places at least 1.2 mm apart. Last column: best cam d12 at its own load, highest within 1.2 mm.", "",
+         "| # | place, part frame (mm) | u today | follows | u on d12 |", "|---|---|---|---|---|"]
     n = 0
     while vm.max() > 0.8:
         n += 1
