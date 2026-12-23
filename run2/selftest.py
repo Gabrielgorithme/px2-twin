@@ -1763,6 +1763,35 @@ def T71_red_files_are_re_checked_alone_as_soon_as_main_moves():
 
 
 @test
+def T71B_a_red_re_check_gives_way_to_a_merge():
+    st = {"main_red": ["tests/test_broken.py"], "main_red_at": {"tests/test_broken.py": "sha0"}, "main_red_sha": "sha0",
+          "full_bg": {"sha0": "sha0", "n": 2, "todo": ["tests/test_c.py"], "red": [], "flaky": [],
+                      "last_sha": "", "chunks": 1, "t0": time.time()}}
+    r2, runs, head = bg_unit("t71b", {"tests/test_broken.py": False, "tests/test_c.py": True}, st)
+    r2.STOP_NOW = os.path.join(r2.STATE, "STOP_NOW")
+    plain, waited = r2.run_tests, []
+
+    def slow_tests(*a, abort=None, **kw):       # a merge arrives while the red file runs
+        runs.append(list(kw["only_files"]))
+        with r2.MERGE_WAIT_LOCK:
+            r2.MERGE_WAIT["X"] = {}
+        waited.append(abort is not None and abort.wait(10))
+        return "stopped", 1.0, ""
+    r2.run_tests = slow_tests
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        r = r2.bg_full_step(BG_S, st)
+    assert waited == [True] and r == "busy", (waited, r)
+    assert st["main_red"] == ["tests/test_broken.py"] and st["main_red_at"] == {"tests/test_broken.py": "sha0"}, st
+    assert not r2.TEST_LOCK.locked(), "the merge can take the test lock"
+    r2.MERGE_WAIT.clear()
+    r2.run_tests = plain                        # the merge is over: the file is still due and is judged
+    with contextlib.redirect_stdout(io.StringIO()):
+        r2.bg_full_step(BG_S, st)
+    assert runs[1:] == [["tests/test_broken.py"]] and st["main_red_at"] == {"tests/test_broken.py": head[0]}, (runs, st)
+
+
+@test
 def T72_no_re_check_while_main_has_not_moved():
     sha = "sha1" + "0" * 36
     st = {"main_red": ["tests/test_broken.py"], "main_red_at": {"tests/test_broken.py": sha},
