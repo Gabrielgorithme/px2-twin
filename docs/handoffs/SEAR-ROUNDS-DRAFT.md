@@ -4,7 +4,8 @@
 Status: ready. Nothing saved in his CAD; all edits were on copies in Winder's `sw_jobs/SEAR-ROUNDS-DRAFT/`.
 - **Nose-arm corner R0.75 -> R1.5: 305 -> 258 MPa at the 408 N shot, u 0.90 -> 0.76.**
 - **Axle lugs R2.0 -> R2.2: axle bore 290 -> 266 MPa, u 0.86 -> 0.79.** Both converged (h 0.1 to 0.05: +0.7 %, +0.4 %).
-  At 600 N: u 0.73 and 0.76. No other spot got worse by more than 3 %, and none of those is above u 0.30.
+  At 600 N: u 0.73 and 0.76. Slightly up: only low spots (outer junction 57 -> 62 MPa, u 0.18; lock-pin
+  bore 92 -> 94 MPa, u 0.28).
 - **Room over the swing: smallest 0.40 mm** (lug to release block, trigger at rest, sear about latched), 0.55 mm to both trigger
   halves, 1.47 mm to the block dowel; corner 0.69 mm to the nut stop sleeve. Guideline #19 is 0.2 mm.
 - **Two differences from the spec's wording** (Decisions 1 to 3): the corner grows on both cheeks, because one mirrored
