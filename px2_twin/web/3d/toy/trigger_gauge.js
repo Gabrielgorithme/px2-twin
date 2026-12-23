@@ -6,15 +6,17 @@
 //   - the sim's value at this angle: the finger force that holds the trigger there, pulling and letting back
 //     (simulated, latch_contact's pull statics through the toy pack part=trigger at the build's latched force); with
 //     nothing latched, the trigger spring alone (the sim's constant torque), and the gauge says so;
-//   - the 15 N floor and 45 N cap of the trigger pull window as marks on the bar (requirement, run2/DESIGN_LOCK.md
-//     section 3: "Trigger pull window 15-45 N", Gabriel 12-03; the 45 N cap is also the finger model's limit);
+//   - the 10 N minimum and 45 N cap of the trigger pull as marks on the bar, and the 15 N target in words (requirement,
+//     run2/lock/0_rules_and_sources.md rows 1 and 2: minimum and target Gabriel 12-21, cap a guideline of 12-03; the
+//     45 N cap is also the finger model's limit);
 //   - an angle bar with the friction-held band (where a released trigger stays): a quiet marker explains it on click
 //     (friction assumed).
 
 import { provChip } from "../overlays.js";
 import { besidePoint } from "./gauge.js";
 
-export const FLOOR_N = 15;
+export const MIN_N = 10;
+export const TARGET_N = 15;
 export const CAP_N = 45;
 const BAR_N = 50; // the force bar spans 0..50 N so that the cap mark sits inside it
 
@@ -42,10 +44,10 @@ export class TriggerGauge {
     this.span = span;
     const apct = (d) => `${Math.max(0, Math.min(100, (100 * d) / span))}%`;
     el.innerHTML = `<div class="toy-g-bar" title="finger force, 0 to ${BAR_N} N"><i class="toy-g-now"></i><i class="toy-g-qs"></i>
-        <i class="toy-g-lim" style="left:${pct(FLOOR_N)}" title="${FLOOR_N} N floor"></i><i class="toy-g-lim" style="left:${pct(CAP_N)}" title="${CAP_N} N cap"></i></div>
+        <i class="toy-g-lim" style="left:${pct(MIN_N)}" title="${MIN_N} N minimum, ${TARGET_N} N target"></i><i class="toy-g-lim" style="left:${pct(CAP_N)}" title="${CAP_N} N cap"></i></div>
       <div class="toy-g-row" id="toy-t-now">finger now <b>–</b></div>
       <div class="toy-g-row" id="toy-t-qs">sim here <b>–</b></div>
-      <div class="toy-g-row" id="toy-t-lim">floor <b>${FLOOR_N} N</b> · cap <b>${CAP_N} N</b> <span class="muted" title="run2/DESIGN_LOCK.md section 3, Gabriel 12-03">requirement (pull window)</span></div>
+      <div class="toy-g-row" id="toy-t-lim">min <b>${MIN_N} N</b>, target <b>${TARGET_N} N</b>, cap <b>${CAP_N} N</b> <span class="muted" title="run2/lock/0_rules_and_sources.md rows 1 and 2: minimum and target Gabriel 12-21, cap 12-03">requirement (trigger pull)</span></div>
       <div class="toy-g-bar toy-t-ang" title="trigger angle, 0 to ${span.toFixed(1)}°"><i class="toy-g-band" style="left:${apct(band.lo)};width:calc(${apct(band.hi)} - ${apct(band.lo)})"></i><i class="toy-g-qs toy-t-x"></i><i class="toy-g-lim" style="left:${apct(breakDeg)}" title="break ${breakDeg.toFixed(3)}°"></i></div>
       <div class="toy-g-row" id="toy-t-ang">angle <b>–</b></div>
       <button type="button" class="toy-mark" id="toy-t-band" aria-expanded="false" title="the band where a released trigger stays">stays ${band.lo.toFixed(2)}–${band.hi.toFixed(2)}° ${provChip("assumed")}</button>

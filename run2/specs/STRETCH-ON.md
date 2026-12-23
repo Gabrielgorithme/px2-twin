@@ -6,6 +6,8 @@ Gabriel 12-22: "what's needed for the twin to be accurate". DRAW-STRETCH found 2
 ## Inputs to use, not re-derive
 - `docs/handoffs/DRAW-STRETCH.md`, `docs/strings/DRAW-STRETCH/README.md` (the proposal and what moves), its audit notes.
 - PULL-CHECK-ALIGN and SAFE-REAL handoffs: today's pull and break.
+- TWIN-RANGES (audit, 12-23), fix here because this task changes the same draw curve: `px2_twin/web/3d/ranges.js` `curveAt()` uses only the page's 'draw' phase, which ends at 103.3 mm; a measured draw force between there and full draw (140.6 mm), the latch force included, gets its dot but silently no difference. Include the 'latch' phase up to the first bracket on the way out, say in the note which curve is compared (hook curve or nut curve differ at 140.5 mm), and let the browser test assert its own 120 mm example.
+- The likely ranges of TWIN-RANGES (`docs/twin/RANGES/`) are a study on the build before this switch: run it again after it, and report the 190 gr bolt's likely energy and low end beside Gabriel's 11 J (11.4 and 10.0 J on 12-23, `assumed` bands).
 
 ## Lock lines
 DESIGN_LOCK rule 1, "Design target and limits", "Frozen and protected" (frozen presets keep their fixed-length strings); ledger rows for the trigger pull (10 N minimum, 15 N target) in `run2/lock/0_rules_and_sources.md`.

@@ -37,6 +37,7 @@ export class Plot {
     this.series = [];
     this.limits = [];
     this.marks = [];
+    this.points = []; // TWIN-RANGES: measured points [{x, y, hollow}], none by default
     this.cursor = null;
     new ResizeObserver(() => this.layout()).observe(host);
     onTheme(() => this.layout());
@@ -44,10 +45,11 @@ export class Plot {
     if (this.o.zoom !== false) attachZoom(host, this, () => this.layout());
   }
 
-  setData({ series = [], limits = [], marks = [], bands = null, x = undefined, y = undefined, note = null }) {
+  setData({ series = [], limits = [], marks = [], points = [], bands = null, x = undefined, y = undefined, note = null }) {
     this.series = series;
     this.limits = limits;
     this.marks = marks;
+    this.points = points;
     this.note = note;
     if (bands) this.o.bands = bands;
     if (x !== undefined) this.o.x = x;
@@ -65,6 +67,10 @@ export class Plot {
         if (fx) { x0 = Math.min(x0, s.x[i]); x1 = Math.max(x1, s.x[i]); }
         if (fy && (!this.o.x || (s.x[i] >= this.o.x[0] && s.x[i] <= this.o.x[1]))) { y0 = Math.min(y0, s.y[i]); y1 = Math.max(y1, s.y[i]); }
       }
+    }
+    for (const q of this.points) {
+      if (fx) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); }
+      if (fy) { y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
     }
     if (fy) {
       for (const l of this.limits) if (l.show !== "edge") { y0 = Math.min(y0, l.y); y1 = Math.max(y1, l.y); }
@@ -203,6 +209,14 @@ export class Plot {
       g.globalAlpha = 1; g.setLineDash([]);
     }
     g.restore();
+    // measured points: a dot (pulling) or a ring (letting down) in the ink colour
+    for (const q of this.points) {
+      const x = this.X(q.x), y = this.Y(q.y);
+      if (x < L || x > R || y < T || y > B) continue;
+      g.beginPath(); g.arc(x, y, 3.5, 0, 2 * Math.PI);
+      g.fillStyle = q.hollow ? K.bg : K.ink; g.fill();
+      g.strokeStyle = K.ink; g.lineWidth = 1.4; g.stroke();
+    }
     // event marks (vertical hairlines with a short label)
     for (const m of this.marks) {
       const x = this.X(m.x);

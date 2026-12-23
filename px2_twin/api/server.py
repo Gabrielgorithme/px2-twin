@@ -286,6 +286,14 @@ def twin_run_info(build: str = DEFAULT_BUILD):
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
+@app.get("/api/twin/ranges")
+def twin_ranges(build: str = DEFAULT_BUILD):
+    """TWIN-RANGES: the likely range of each main output and the readings taken on the real bow (px2_twin/api/ranges.py)."""
+    from px2_twin.api.ranges import ranges
+
+    return ranges(build)
+
+
 @app.get("/api/twin/latch_geometry")
 def twin_latch_geometry(build: str = DEFAULT_BUILD):
     """TWIN-UI: the latch sim's 2D outlines of the build (nut, sear with the rings the nut meets, trigger); 202 while

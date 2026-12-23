@@ -1,0 +1,10 @@
+{
+ "note": "Made-up numbers, for the test of the format only (TWIN-RANGES). Nothing here was measured.",
+ "points": [
+  {"kind": "draw_force", "draw_mm": 60, "force_N": 60, "date": "2027-01-10", "tool": "luggage scale", "note": "example"},
+  {"kind": "draw_force", "draw_mm": 100, "force_N": 170, "way": "pull", "date": "2027-01-10", "tool": "luggage scale"},
+  {"kind": "draw_force", "draw_mm": 120, "force_N": 200, "way": "let_down", "date": "2027-01-10", "tool": "luggage scale"},
+  {"kind": "bolt_speed", "bolt_gr": 190, "speed_mps": 43.2, "date": "2027-01-10", "tool": "chronograph"},
+  {"kind": "hand_force", "force_N": 92, "date": "2027-01-10", "tool": "luggage scale"}
+ ]
+}
