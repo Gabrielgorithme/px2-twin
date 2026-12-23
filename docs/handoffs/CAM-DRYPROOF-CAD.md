@@ -1,7 +1,8 @@
 # CAM-DRYPROOF-CAD: both cams in his CAD now just hold in a dry fire (u 1.01, no permanent strain); shot margin 1.93
 
-## Result (session 1, 2026-12-23)
+## Result (sessions 1 and 2, 2026-12-23)
 Status: ready. Decided: shape d13 = d12 with three small corrections (Decisions 1 to 3); both cams saved, 0 rebuild errors.
+Session 2 only added the missing entry for this task's snapshot in `data/cad_snapshots/classification.json` (`test_drift.py` failed without it).
 
 - **Dry fire at its own load (cable 3434 N, string 1706 N per side), real SolidWorks export (simulated):** post neck u 0.978 / 1.007 on yield 460 MPa
   (two densities), rib round 0.901 / 0.900. Elastic-plastic: zero permanent strain. The finer mesh reads 463 MPa at the surface, so
