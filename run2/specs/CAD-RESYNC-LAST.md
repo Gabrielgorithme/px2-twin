@@ -5,7 +5,7 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 
 ## Inputs to use, not re-derive
 - `run2/specs/CAD-RESYNC-NEXT.md` (steps, files, limits) and `docs/handoffs/CAD-RESYNC-NEXT.md` (what it did, its scripts).
-- PULL-CHECK-ALIGN (audit, 12-22): `CAD_BENCH_REST_DEG = -0.80` in `px2_twin/sims/latch_contact/sim.py` is a fixed label. If the drawn trigger rest or the rest bush moved, set it from the CAD read-back (better: read it from the latch spec) and judge the pull minimum again at 331 N, mu 0.05, r 38 mm: about 0.3 N per 0.1 deg.
+- PULL-CHECK-ALIGN (audit, 12-22): `CAD_BENCH_REST_DEG = -0.80` in `px2_twin/sims/latch_contact/sim.py` is a fixed label. If the drawn trigger rest or the rest bush moved, set it from the CAD read-back (better: read it from the latch spec) and judge the pull minimum again at 331 N, mu 0.05, r 38 mm: about 0.3 N per 0.1 deg. PULL-CHECK-ALIGN is finished and audited but merges after this task (12-23): put the read-back rest angle in your handoff; its own rework sets it.
 - TOY-SAFE (audit, 12-23): once SAFE-POCKET-CAD's R2.15 pocket is read in, check that Play's trigger pack reports `safety.available` true, shape 'pick' and stop 1.29 deg (Play draws the 12-22 pocket and stops at 1.87 deg until then). If the new mesh misses the 0.2 deg shape match, the switch refuses Safe instead of guessing: fix the pack, not the match limit.
 
 ## Lock lines

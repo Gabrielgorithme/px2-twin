@@ -393,7 +393,9 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "deps": [],
+   "deps": [
+    "CAD-RESYNC-LAST"
+   ],
    "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_sim.py px2_twin/sims/latch_contact/test_cad_contact.py",
    "title": "The twin's trigger-pull check: fail under 10 N, warn under 15 N, judged at 331 N, mu 0.05, r 38 mm with the rest setting named (Gabriel 12-21)",
    "spec": "run2/specs/PULL-CHECK-ALIGN.md",
@@ -403,7 +405,10 @@
    "est_h": 0.5,
    "mem_class": "light",
    "test_budget_min": 15,
-   "audit": "full"
+   "audit": "full",
+   "dep_reason": {
+    "CAD-RESYNC-LAST": "its check needs the trigger, sear and string height of today's CAD (the merge refused it 12-23: nine parts changed since the 12-22 read)"
+   }
   },
   {
    "id": "TRIG-TOL-REAL",
