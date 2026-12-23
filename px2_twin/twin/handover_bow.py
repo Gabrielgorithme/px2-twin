@@ -115,7 +115,9 @@ def handover_bow(name: str, pack: dict[str, Any]) -> dict[str, Any]:
                         "force": pose.F_carriage_N + pose.F_nut_N})
         return out
 
-    a, b = tr["nut_on_sear_x_B"] + ON_MM, tr["teeth_release_x_B"]
+    # the table ends where the teeth leave the cord on this seat; from there the state is the latched one and stands still
+    # (clamped), so no cell straddles that corner
+    a, b = tr["nut_on_sear_x_B"] + ON_MM, min(tr["teeth_release_x_B"], hm.transitions()["teeth_release_x_B"] - hx)
     xs = np.linspace(a, b, int(math.ceil((b - a) / H_MM)) + 1)
     mid = 0.5 * (xs[:-1] + xs[1:])
     nodes, checks = rows(xs), rows(mid)
@@ -123,7 +125,8 @@ def handover_bow(name: str, pack: dict[str, Any]) -> dict[str, Any]:
     src = f"draw_force {sv['draw_force']} through string_handover {ho['version']}"
     tab = TP.make_table("rear_pin_x_B", xs, _columns(src), nodes, mid, checks,
                         f"{src} solved at the {len(mid)} midpoints")
-    held = [SH.at({**ho, "poses": [p for p in ho["poses"] if p["phase"] != "nut" or p["carriage_x_B"] - hx > b - 1e-9]},
+    held = [SH.at({**ho, "poses": [p for p in ho["poses"] if p["phase"] != "nut" or p["carriage_x_B"] - hx
+                                            > tr["teeth_release_x_B"] - 1e-9]},
                   float(x) + hx) for x in xs]
     off_all = max(abs(r["force"] / (h["F_carriage_N"] + h["F_nut_N"]) - 1.0) for r, h in zip(nodes, held))
     return {"joined": True, "off_by": max(off, off_all), "table": tab,
