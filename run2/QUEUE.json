@@ -1542,6 +1542,29 @@
    "audit": "full"
   },
   {
+   "id": "CAM-DRYPROOF-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 5,
+   "deps": [
+    "CAM-DRYPROOF"
+   ],
+   "dep_reason": {
+    "CAM-DRYPROOF": "the shape d12 and its model"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Cams: the shape that just survives a dry fire, in his CAD, both cams",
+   "spec": "run2/specs/CAM-DRYPROOF-CAD.md",
+   "acceptance": [
+    "Real SolidWorks export solved at two densities, dry fire about u 1.00 and shot margin >= 1.3, cutter re-checked with his D6 R1.5 shank 2.7, both cams in his CAD with backups noted, one simple old-against-new picture."
+   ],
+   "est_h": 2.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-LAST",
    "tier": 2,
    "mode": "auto",
@@ -1556,9 +1579,11 @@
     "ROLLER-TILT",
     "CLAMP-BORE",
     "STOP-BLOCK-KEEP",
-    "CUSHION-ONE-OP"
+    "CUSHION-ONE-OP",
+    "CAM-DRYPROOF-CAD"
    ],
    "dep_reason": {
+    "CAM-DRYPROOF-CAD": "it saves his cams again; one resync after the last edit",
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
     "SEAR-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
