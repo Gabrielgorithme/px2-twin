@@ -11,8 +11,8 @@ Status: ready.
 - **On the timeline:** a short step, off by default (More > Timeline > "show the safety", or `?safety=1`): while the lever is stowed the
   bolt goes to Safe and back to Fire before the trigger is pulled.
 - **1.87° is SAFE-REAL's 1.07°**: Play counts from the pose the CAD is drawn in, SAFE-REAL from the frame zero, 0.80° apart.
-- **It follows the CAD:** the bake cuts the twin's own trigger mesh and takes the SAFE-REAL result for that pocket. After
-  SAFE-POCKET-CAD and a resync it becomes 1.29° by itself; a pocket SAFE-REAL never ran gives no stop, and the switch says so.
+- **It follows the CAD:** the bake cuts the twin's own trigger mesh and takes the SAFE-REAL result for that pocket. His CAD now
+  has SAFE-POCKET-CAD's R2.15 pocket; after a resync the stop becomes 1.29° by itself; a pocket SAFE-REAL never ran gives no stop, and the switch says so.
 - **Honest limit:** nominal stop only. SAFE-REAL's "everything at its worst" build is -0.90°: it would fire on Safe. The note says it.
 
 Auditor first: `px2_twin/toy/toy_safety.py` (the 0.80° offset, the shape match), then the stop branch in `trigger_model.py` / `trigger.js`.
@@ -56,7 +56,7 @@ Checked at the bake by cutting `TriggerLeft#1` at y 4.1 against a Ø4 bolt at th
 
 ## Decisions
 - 2026-12-23 Decided: the stop is SAFE-REAL's number, the mesh only picks which pocket; why: the STEP cut is finer than the mesh.
-- 2026-12-23 Decided: today's pocket (1.87°), not the approved-to-be R2.15 one; why: SAFE-POCKET-CAD has not run, the twin shows his CAD.
+- 2026-12-23 Decided: the 12-22 pocket (1.87°), not the R2.15 one; why: the twin draws the 12-22 CAD export. SAFE-POCKET-CAD has since put R2.15 in his CAD; Play follows at the next resync.
 - 2026-12-23 Decided: Safe also needs the sear in; why: with the latch open the roller holds the trigger past the pocket. The spec's
   window (-1.6 to +0.10) is replaced by SAFE-REAL's nominal one, -1.50 to 1.87 from the drawn pose.
 - 2026-12-23 Decided: Fire is always allowed, even with the finger pressing; why: no model of the bolt's friction. The stop
