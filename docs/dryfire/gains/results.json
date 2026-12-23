@@ -757,5 +757,140 @@
     ]
    ]
   }
+ },
+ "clamp:g1:2": {
+  "key": "f07232a8103197e3",
+  "step_sha256": "cb452eceb17b56619c58f77d89305a685c6bf5254d242c27b3ad8cfcdd0784f1",
+  "n_nodes": 93510,
+  "limit_MPa": 460.0,
+  "solver_peak": 337.7195341647043,
+  "converged": null,
+  "change_pct": null,
+  "equilibrium_ok": true,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 1514.4 MPa at (-67.78, 83.60, 35.44) mm (dist clamp 0.48 mm, contact 0.00 mm) EXCEEDS peak_in 337.7 MPa \u2014 check peak_in selector bounds",
+   "stabilizer reaction leakage on FIX2 (61 nodes): carries 70.12 N (3.1% > 2% of 2267.2 N load, vector (-3.097e-13, -1.91e-12, -70.12) N) \u2014 primary load path is shorted to ground"
+  ],
+  "spots_MPa": {
+   "round and floor, tension (z > -9.52)": [
+    342.8,
+    [
+     12.67,
+     -6.33,
+     -9.34
+    ]
+   ],
+   "bore wall, tension (z < -9.52)": [
+    271.8,
+    [
+     8.24,
+     -5.29,
+     -12.02
+    ]
+   ],
+   "round and pin-end edge, von Mises (mostly compression)": [
+    1514.4,
+    [
+     12.56,
+     -6.14,
+     -9.48
+    ]
+   ],
+   "wall by the limb slot, von Mises": [
+    337.7,
+    [
+     10.88,
+     -5.55,
+     -1.21
+    ]
+   ],
+   "wall by the limb slot, z -9..-7, von Mises": [
+    444.9,
+    [
+     12.89,
+     -5.5,
+     -8.99
+    ]
+   ],
+   "limb slot's face over the bore, tension": [
+    490.3,
+    [
+     10.67,
+     -2.55,
+     -9.79
+    ]
+   ],
+   "limb slot's face over the bore, von Mises": [
+    452.1,
+    [
+     11.0,
+     -2.55,
+     -9.7
+    ]
+   ]
+  }
+ },
+ "corner:c325:fine": {
+  "key": "3e34d9c3029e38f6",
+  "step_sha256": "ef48885ab31c36bdd074449e91c8ddfbf73268bb5a1d27830d99e321884d7dcc",
+  "n_nodes": 461508,
+  "limit_MPa": 460.0,
+  "solver_peak": null,
+  "converged": null,
+  "change_pct": null,
+  "equilibrium_ok": null,
+  "warnings": [
+   "first pass only, read from its .frd: Winder crashed (06:48) during the adaptive second pass, which was dropped; reactions 1506.6 N on 1506.6 N applied"
+  ],
+  "spots_MPa": {
+   "corner +y": [
+    365.5,
+    [
+     -218.76,
+     12.14,
+     18.73
+    ]
+   ],
+   "corner -y": [
+    362.7,
+    [
+     -219.07,
+     -11.85,
+     18.76
+    ]
+   ],
+   "root elsewhere +y": [
+    340.8,
+    [
+     -217.44,
+     12.5,
+     17.94
+    ]
+   ],
+   "root elsewhere -y": [
+    341.8,
+    [
+     -215.74,
+     -20.55,
+     18.1
+    ]
+   ],
+   "wing +y": [
+    349.9,
+    [
+     -194.53,
+     36.3,
+     10.72
+    ]
+   ],
+   "wing -y": [
+    347.8,
+    [
+     -194.74,
+     -36.45,
+     10.4
+    ]
+   ]
+  }
  }
 }

@@ -1,13 +1,13 @@
 # DRYFIRE-GAINS-DRAFT: four small shape gains for a dry fire, solved and rehearsed on copies; knob and rear holder now meet 0.85, clamp and Tensioner each keep one spot above it
 
 ## Result (session 1, 2026-12-23)
-Status: @STATUS@
+Status: ready.
 Decided: one shape per part, all inside today's outer sizes. All numbers at the real cord's dry fire (cable 3481 N), on each part's own yield, `simulated`.
 - **Cable knob:** countersink mouth 12.6 -> 11.8 mm. Lip u 1.01 -> 0.77 (rope wrap), 1.20 -> 0.95 (cos law, upper band). The screw head sits 0.4 mm higher.
 - **Rear limb holder:** outer round R6 -> R5. u 0.87 -> 0.79.
-- **Limb clamp:** axle bore 8.0 -> 8.5 mm deep, outer fillet R3 -> R8. Bore end u 1.09 -> 0.68, wall beside the slot 1.00 -> 0.95.
+- **Limb clamp:** axle bore 8.0 -> 8.5 mm deep, outer fillet R3 -> R8. Bore end u 1.09 -> 0.68-0.75 (two meshes), wall beside the slot 1.00 -> 0.95.
   **Still over yield, by calculation:** the limb slot's face over the bore, u 1.03 -> 1.02, a spot no earlier row had. At 0.3 mm depth it is 0.83.
-- **Tensioner:** rear corner R3 -> R3.25, u 0.87 -> @CORU@. **The knob slot's edge stays at 0.88**; a longer nose does not help (today's R10 407, R10.5 399, R11 417 MPa).
+- **Tensioner:** rear corner R3 -> R3.25, u 0.87 -> 0.79. **The knob slot's edge stays at 0.88**; a longer nose does not help (today's R10 407, R10.5 399, R11 417 MPa).
 - Four edit scripts, each rehearsed alone on a copy: passed, zero rebuild errors. Nothing saved in his CAD on either PC.
 Check first: the clamp's new spot, and the choice to leave the Tensioner's slot edge.
 
@@ -20,10 +20,10 @@ Old beside new in the same model at 3481 N. Yield 460 MPa (7075-T6), 276 (holder
 | Same, read on the surface off flat elements: wrap / cos | 428 / 509 | 273 / 317 (0.59 / 0.69) | simulated, one density | same, `surface` |
 | Knob, bottom edge of the cone under the rigid head | 578 / 654 | 731 / 855 | simulated, not converged (contact edge) | same, `lower_ring_MPa` |
 | Rear holder, inner corner beside the limb | 240, 0.87 | 218, **0.79** | simulated, converged | `docs/dryfire/gains/results.json` |
-| Clamp, bore end, tension | 502, 1.09 | 312, **0.68** | simulated; @G1TWO@ | same |
-| Clamp, wall by the slot, z -9..-7 / z > -7 | 459 / 358, 1.00 / 0.78 | 437 / 338, **0.95 / 0.73** | simulated, one density | same |
-| Clamp, limb slot's face over the bore | 472, 1.03 | 468, **1.02** | simulated; @WEBTWO@ | same |
-| Tensioner, rear corner | 398, 0.87 | @COR@ | simulated, @CORTWO@ | same |
+| Clamp, bore end, tension | 502, 1.09 | 312, **0.68** (0.75 on the coarser mesh) | simulated, two meshes (new 343 / 312, not within 5 %) | same |
+| Clamp, wall by the slot, z -9..-7 / z > -7 | 459 / 358, 1.00 / 0.78 | 437 / 338, **0.95 / 0.73** | simulated, two meshes (new 445 / 437) | same |
+| Clamp, limb slot's face over the bore | 472, 1.03 | 468, **1.02** | simulated; two meshes (new 452 / 468) | same |
+| Tensioner, rear corner | 398, 0.87 | 366, **0.79** | simulated; old converged, new on two meshes (363 / 366, the coarser one on the trial with the same corner and an R10.5 nose) | same |
 | Tensioner, knob slot edge | 407, **0.88** | same metal, no change | simulated; the 18 faces the corner edit touches end 24 mm from the slot | same, `slot:old`; two meshes 3 % apart at 3245 N (`docs/established/TENSIONER-SLOT-NOSE.md`) |
 
 Room and cutters (mesh distances in the export pose, `simulated`, `docs/dryfire/gains/clearance.json`):
@@ -47,6 +47,8 @@ glued riser edge (up to 437) are left out the same way as in FE-RISER, old and n
 - 2026-12-23 Decided: no longer nose on the Tensioner. It shows, and at R11 the peak only moves to the slot's other flank (417 MPa).
 - 2026-12-23 Decided: Tensioner corner stops at R3.25; R3.3 breaks Fillet25.
 - 2026-12-23 Decided: `docs/as_size_fe/knob_fe.py` got optional arguments (cone height, load pairs, field save), outside the spec's file list; its defaults still give the old row (463 MPa).
+
+- 2026-12-23 Decided: the Tensioner corner's last adaptive pass was dropped. Winder crashed at 06:48 while running it (cause not known; the coordinator saw it hold 18.6 GB after the restart). Its first pass had finished and is what is quoted. All four rehearsals passed before the crash.
 
 ## Next steps
 For DRYFIRE-GAINS (scripts, hashes, volumes: `docs/cad/DRYFIRE-GAINS/CHANGE_LOG.md`):
