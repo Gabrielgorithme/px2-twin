@@ -64,3 +64,13 @@ TOY-ACC exception table (Play against the timeline), regenerated from the test's
   demands that no such row exists while drawing or closing. This is stricter, and is what TOY-ACC's spec asks once D4 is taken.
 - 2026-12-23 Decided: the agreement walk skips the 3 `ease_off` samples inside the friction band: Play's scripted hand
   parks at its edges, and both edges are compared.
+
+## Tests
+- Passed: `px2_twin/twin/test_timeline_gaps.py` (9) and `test_motion.py::test_smooth_answer_has_no_jump_at_any_stage_change`.
+- **Not finished:** a run of `test_toy_fe.py`, `test_small_movers.py` and `test_limb_load.py` was cut off by its time limit
+  during `test_toy_fe.py`, with no result, and the session's test minutes were then used up. `fe_live.js` (one condition)
+  and the sear's and trigger's new motion after the break are what those files would check.
+- `test_play_accuracy` was not run as a test. Its walk was run on a live server, and its own judge and mutations then
+  passed on that walk with the new table. Its card, read-out and marker parts were not run.
+- One step inside `latch.pull_away` is now flagged by `tools/twin_motion_check.py` (sear 0.67 mm in one sample, the sear
+  settling in latch_contact's own frames); none at a stage change.
