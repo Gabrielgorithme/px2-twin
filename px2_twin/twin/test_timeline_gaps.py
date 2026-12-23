@@ -5,6 +5,7 @@ only limits are the task's (joins within 1 %) and the nut groove's own play."""
 from __future__ import annotations
 
 import json
+import math
 
 import pytest
 
@@ -116,6 +117,43 @@ def test_forces_join_within_one_percent(model):
             assert abs(va - vb) <= limit, (name, k, va, vb)
         for k in ("string_force_N", "Tp_N", "Ts_N"):
             assert b.scalars[k].value == pytest.approx(a.scalars[k].value, rel=JOIN), (name, k)
+
+
+STEP_MM = 0.1  # BOW-JUMP's rule: the drawn bow's step across the hand-over, beyond the steps just before and after it
+
+
+def _drawn_bow(s):
+    """Limb line, limb tip, cable, and 36 points on a circle of the cam's own size (r 40 mm holds its outline), mm."""
+    cam, tip = s.poses["cam_left"], s.poses["limb_tip_left"]
+    a = [math.radians(cam.angle_deg + 10 * k) for k in range(36)]
+    return {"cam": [(cam.origin_B[0] + 40 * math.cos(q), cam.origin_B[1] + 40 * math.sin(q), 0.0) for q in a],
+            "limb tip": [tip.origin_B], "limb": s.shapes["limb_left_upper"].points_B,
+            "cable": s.shapes["cable_secondary_left"].points_B}
+
+
+def _step(a, b):
+    a, b = _drawn_bow(a), _drawn_bow(b)
+    return {k: max(math.dist(p, q) for p, q in zip(a[k], b[k])) for k in a}
+
+
+@pytest.mark.parametrize("build", [BUILD, "p2_pick"])
+def test_the_drawn_bow_does_not_jump_at_the_hand_over(build, service, model):
+    """0.02 mm of carriage travel across the nut's touch, its landing on the sear and the teeth letting go, against the
+    same travel just before and just after. The poses hang on the position alone, so both ways are the same samples."""
+    if build != BUILD:
+        service.warm(build)
+    cm = model if build == BUILD else service.cycle_model(build, 250.0, 300.0, smooth=True)
+    hb = get_pack(build, "cocking")["handover_bow"]
+    assert hb["joined"] == (hb["table"] is not None) == (hb["off_by"] <= 0.01) == (build == BUILD), hb["why"]
+    d, hx, tr = 0.01, float(cm.ho["hx"]), cm.ho["transitions"]
+    t0, t1, t2 = (tr[k] - hx for k in ("nut_touch_x_B", "nut_on_sear_x_B", "teeth_release_x_B"))
+    for lo, hi in ((t0 - d, t1 + d), (t2 - d, t2 + d)):
+        w = hi - lo
+        P = [_at_rear_pin(cm, x) for x in (lo - w, lo, hi, hi + w)]
+        before, across, after = (_step(a, b) for a, b in zip(P, P[1:]))
+        print(build, round(lo, 3), {k: round(v, 4) for k, v in across.items()})
+        for k, v in across.items():
+            assert v <= max(before[k], after[k]) + STEP_MM, (build, lo, k, before[k], v, after[k])
 
 
 def test_the_load_passes_to_the_nut_one_way(model):

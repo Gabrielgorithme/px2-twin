@@ -69,8 +69,59 @@ def test_play_decock(twin_server):
         c.goto(f"{twin_server}{PAGE}")
         c.wait(READY, 600)
         run_checks(c)
+        no_jump_checks(c)
     finally:
         hb.close()
+
+
+# BOW-JUMP: the bow as drawn (the cam's own mesh vertices, limb line, limb tip, cable, string) with the lever parked at each
+# travel in turn, the hand pulling (sense 1) or holding back (-1)
+PARK_JS = r"""(async (runs) => {
+  const M = await import('/web/3d/toy/agree_walk.js'), K = window.DK, t = K.t, out = {};
+  const drawn = () => { const s = t.sample(), S = s.shapes, me = PX2V.anim.rigid.cam_left.nodes[0].mesh, p = me.geometry.attributes.position, cam = [];
+    me.updateMatrixWorld(true);
+    for (let i = 0; i < p.count; i += 7) cam.push(me.position.clone().fromBufferAttribute(p, i).applyMatrix4(me.matrixWorld).toArray());
+    const str = S.string_primary_left.points_B, lt = t.latch();
+    return { t: lt.t, holder: lt.holder, dec: lt.dec, cam, 'limb tip': [s.poses.limb_tip_left.origin_B], limb: S.limb_left_upper.points_B, cable: S.cable_secondary_left.points_B, string: [str[0], str[str.length - 1]] }; };
+  const step = (a, b) => { const o = { t: [a.t, b.t], holder: [a.holder, b.holder], dec: b.dec };
+    for (const k of ['cam', 'limb tip', 'limb', 'cable', 'string']) o[k] = Math.max(...a[k].map((p, i) => Math.hypot(...p.map((v, j) => v - b[k][i][j])))); return o; };
+  for (const [name, stop, trig, sense, ths] of runs) {
+    K.start('cocked');
+    if (stop) K.lever(K.L.hi + 3);
+    if (trig) K.trig(8);
+    let prev = null; out[name] = [];
+    for (const th of ths) { M.leverTo(t, th, sense); t.frame(0); const d = drawn(); if (prev) out[name].push(step(prev, d)); prev = d; }
+    if (trig) t.release('trigger');
+  }
+  t.release('lever'); t.reset('rest'); t.frame(0);
+  return out;
+})(%s)"""
+
+
+def no_jump_checks(c) -> dict:
+    """0.03 mm of carriage travel across each hand-over, against the same travel just before and just after it: the bow
+    goes no further, by 0.1 mm at most (BOW-JUMP). Forward and back, and with the bow let down on a held trigger."""
+    get = lambda part: json.loads(c.js(f"fetch('/api/twin/toy_pack?build={BUILD}&part={part}').then(r => r.text())"))  # noqa: E731
+    lv, m = get("cocking")["manifest"]["lever"], get("latch")["manifest"]
+    rs, tr = m["rear_stop_x_B"], m["handover"]["transitions_rear_pin_x_B"]
+    touch, land, teeth = (tr[k] - rs for k in ("nut_touch_x_B", "nut_on_sear_x_B", "teeth_release_x_B"))
+    w = 0.03
+    a, b = 0.5 * (touch + land) - w / 2, teeth - w / 2
+    ts = [a - w, a, a + w, a + 2 * w, b - w, b, b + w, b + 2 * w]  # steps 1 and 5 cross
+    th = [_theta_of_t(lv, rs, t) for t in ts]
+    got = c.js(PARK_JS % json.dumps([["forward", True, False, -1, th], ["back", False, False, 1, th[::-1]],
+                                     ["let down", True, True, -1, th]]))
+    for name, S in got.items():
+        for i in (1, 5):
+            across = S[i]
+            print(name, across["holder"], {k: round(across[k], 4) for k in ("cam", "limb tip", "limb", "cable", "string")})
+            for k in ("cam", "limb tip", "limb", "cable", "string"):
+                assert across[k] <= max(S[i - 1][k], S[i + 1][k]) + 0.1, (name, i, k, S[i - 1][k], across[k], S[i + 1][k])
+    hold = lambda n, i: got[n][i]["holder"]  # noqa: E731
+    assert hold("forward", 1) == ["hooks", "hooks+nut"] == hold("back", 5)[::-1]  # the steps did cross
+    assert hold("forward", 5) == ["hooks+nut", "nut"] == hold("back", 1)[::-1]
+    assert all(s["dec"] and s["holder"] == ["hooks", "hooks"] for s in got["let down"])
+    return got
 
 
 def run_checks(c) -> dict:

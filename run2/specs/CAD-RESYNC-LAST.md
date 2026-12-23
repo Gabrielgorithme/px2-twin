@@ -42,3 +42,6 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 
 ## Out of scope; stop and park if
 A changed computed value that is not explained by the edits.
+
+## Added 12-23 16:55 (coordinator)
+- CUSHION-ONE-OP: the carriage cushions' flanges are longer; export their meshes and check that the cushions still follow their slots (CUSHIONS-BACK).

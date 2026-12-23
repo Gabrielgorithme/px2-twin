@@ -155,8 +155,11 @@ LiveSample.prototype.initBow = function initBow(T, packSrc) {
 
 // row: the cocking table's interpolated row at the rear-pin x (string on the hooks), or null (stow range: the string
 // at brace, off the hooks: the rest sample's bow, held, string force 0)
-LiveSample.prototype.setBow = function setBow(row) {
-  const s = this.sample, T = this.bowT, G = this.bowGeo, b = this._base;
+// bow: { T, row, src } while teeth and nut share the string (BOW-JUMP: the pack's handover_bow): the poses and shapes come
+// from it, the forces and strains stay the hooks row's
+LiveSample.prototype.setBow = function setBow(row, bow = null) {
+  const s = this.sample, G = this.bowGeo, b = this._base;
+  let T = this.bowT;
   if (!row) {
     if (this.bowOn === false) return;
     this.bowOn = false;
@@ -183,6 +186,7 @@ LiveSample.prototype.setBow = function setBow(row) {
   if (this.bowOn !== true) {
     if (this.bowOn === "held") for (const k of Object.keys(s.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) delete s.shapes[k];
     this.bowOn = true;
+    this.bowOwn = null;
     for (const [k, unit] of BOW_SCALARS) s.scalars[k] = { value: 0, unit, ...L };
     for (const id of ["cam_left", "limb_tip_left"]) s.poses[id] = { origin_B: [0, 0, G.zAxle], axis_B: [0, 0, 1], angle_deg: 0, ...L };
     for (const id of ["cam_right", "limb_tip_right"]) s.poses[id] = { origin_B: [0, 0, G.zAxle], axis_B: [0, 0, 1], angle_deg: 0, ...R };
@@ -198,6 +202,13 @@ LiveSample.prototype.setBow = function setBow(row) {
     s.string_holder = "carriage";
   }
   for (const [k] of BOW_SCALARS) s.scalars[k].value = c(k);
+  if (bow || this.bowOwn) this.setPoseSource(bow ? bow.src : null);
+  if (bow) {
+    T = bow.T;
+    row = bow.row;
+    s.scalars.cam_phi_deg.value = c("cam_phi_deg");
+    s.scalars.limb_tip_deg.value = c("limb_tip_deg");
+  }
   const ax = c("axle_x_mm"), ay = c("axle_y_mm"), phi = c("cam_phi_deg"), tip = c("limb_tip_deg");
   const lo = T.cols.limb_left_xy.off, nl = T.cols.limb_left_xy.w / 2;
   const tx = row[lo + 2 * nl - 2], ty = row[lo + 2 * nl - 1];
@@ -235,6 +246,17 @@ LiveSample.prototype.setBow = function setBow(row) {
     buf[3] = row[co + 2]; buf[4] = sg * row[co + 3]; buf[5] = G.zCable;
     setPts(s.shapes[`cable_secondary_${sg > 0 ? "left" : "right"}`], buf.subarray(0, 6));
   }
+};
+
+// the source text on the bow's poses and shapes: the hand-over's own solve (src), or the hooks table's again (null)
+LiveSample.prototype.setPoseSource = function setPoseSource(src) {
+  if (this.bowOwn === src) return;
+  this.bowOwn = src;
+  const s = this.sample, L = src || this.bowSrc;
+  const put = (o, right) => { o.source = right ? `${L} (mirrored: left/right symmetry assumed)` : L; };
+  for (const id of ["cam_left", "cam_right", "limb_tip_left", "limb_tip_right"]) put(s.poses[id], /right/.test(id));
+  for (const k of Object.keys(s.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) put(s.shapes[k], /_right/.test(k));
+  for (const k of ["cam_phi_deg", "limb_tip_deg"]) s.scalars[k].source = L;
 };
 
 // The hand: the live force at the grip (the lever model's hand torque / grip radius, + = pulling) as the contract's
