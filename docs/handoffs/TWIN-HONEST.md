@@ -1,16 +1,20 @@
 # TWIN-HONEST: the page now shows the worse of yield and fatigue, the knob's lip, the true dry-fire peaks and a likely bolt speed
 
-## Result (session 1, 2026-12-23)
+## Result (session 2, 2026-12-23)
 Status: ready. No limit, allowable or simulator result changed.
 - **The cam reads u 0.97 at the page's own 190 gr shot (0.70 before) and is named at u 1.02 in the design case** (simulated; 7075 over 25 000
   shots, 338 MPa). It is really over: his CAD cam, waiting for CAM-STRONGER's shape. Reported, not softened.
 - In the design dry fire (cord EA 313) three spots are over 1: cam **1.89**, knob screw **1.40** (assumed, upper bound), knob lip **1.01**.
   They are the numbers of `docs/dryfire/rejudge/table.md`; the page now carries them.
 - Dry-fire "peak" loads are the run's true ones: cable 2906 N where the page said 1466 N (simulated).
-- Bolt speed at 190 gr: likely **43.8 m/s, 11.8 J** (range 41.9 to 45.4 m/s, 10.8 to 12.7 J; assumed) beside the upper estimate 45.3 m/s.
+- **Rework: the best estimate now follows the cord EA chosen**, on the page and in Play: the upper estimate at that EA less the losses solved
+  at that same EA. It is under the upper one at all 6 cord values offered. Soft cord, EA 75: likely 9.46 J, **under the 11 J floor** (it said 11.8).
+- **Added (coordinator): the knob screw's fatigue row**, u **0.91** in the design case, 0.86 at the page's 190 gr shot (assumed, hand, upper bound).
+  Over the 0.85 target, under 1; already judged a pass on an upper bound (LOADPATH_CHECK finding 4).
+- Bolt speed at 190 gr, EA 222.5 (unchanged): likely **43.8 m/s, 11.8 J** (range 41.9 to 45.4 m/s, 10.8 to 12.7 J; assumed) beside the upper estimate 45.3 m/s.
   The low end is under the 11 J floor; only a chronograph settles it.
 - Hand force target reads the string on the hooks: 88.4 N of 120 (was 85.4 N on the nut seat).
-- Auditor, first: the new rows in `px2_twin/effort/rows.json` (`derive` names each source), and the three old pins changed (Decisions).
+- Auditor, first: `px2_twin/core/bolt_estimate.py`, `data/twin/bolt_best_estimate.json` and `knob_screw_fatigue`; then the new rows in `px2_twin/effort/rows.json` (`derive` names each source), and the three old pins changed (Decisions).
 
 ## Numbers
 Step 1, highest u per part. "Page" = this bow, limb E 35, cord EA 222.5. Design = 190 gr, limb E 37 (cable 1416 N); dry fire at EA 313 (3481 N).
@@ -20,7 +24,7 @@ All simulated except the screw (assumed, hand).
 |---|---|---|---|---|---|---|---|
 | Cams | 0.70 | 0.97 | **1.02** | 1.54 | 1.57 | **1.89** | cam_window_corner(_fatigue) |
 | Cable knob | 0.38 (its screw) | 0.78 | 0.79 | 0.82 (its screw) | 0.89 | **1.01** | cableknob_lip(_fatigue) |
-| Knob screw M6x20 | not apart | 0.72 | 0.74 | not apart | 1.22 | **1.40** | knob_screw_bending |
+| Knob screw M6x20 | not apart | 0.86 | 0.91 | not apart | 1.22 | **1.40** | knob_screw_fatigue (bolt), knob_screw_bending |
 | Tensioner | grey | 0.50 | 0.53 | grey | 0.76 | 0.91 | tensioner_slot_edge(_fatigue) |
 | Limb clamps | 0.27 | 0.49 | 0.51 | 0.49 | 0.79 | 0.94 | limbclamp_bore_end(_fatigue) |
 | Risers | grey | 0.40 | 0.41 | grey | 0.63 | 0.75 | riser_window_end(_fatigue) |
@@ -45,8 +49,22 @@ Step 4, bolt speed at exit (shot energy 15.45 J). Upper: simulated. Best estimat
 | 250 gr | 40.7 m/s, 13.4 J | 39.7 m/s, 12.8 J | 38.6 to 40.7 m/s, 12.1 to 13.4 J |
 | 400 gr | 33.3 m/s, 14.4 J | 32.8 m/s, 13.9 J | 32.3 to 33.3 m/s, 13.5 to 14.4 J |
 
-Best = SHOT-FLEX's four simulated losses with needle bearings (friction 0.0025, assumed; it had a plain pin at 0.15), less an assumed 0.045 (at 154 gr,
-smaller for heavier bolts) for losses no model has. Low = that share at 0.120. High = none, on the stiffest cord (EA 270).
+Best = the upper estimate less SHOT-FLEX's four simulated losses with needle bearings (friction 0.0025, assumed; it had a plain pin at 0.15) and an
+assumed 0.045 (at 154 gr, smaller for heavier bolts) for losses no model has. Low = that share at 0.120. High = none of it; at EA 222.5 also on
+the stiffest cord of the band (270.2).
+
+By cord EA, 190 gr (upper simulated, best and range assumed; the other bolts are in the data file, all under their upper estimate):
+
+| Cord EA, kN | Upper estimate | Best estimate | Range |
+|---|---|---|---|
+| 75 | 41.1 m/s, 10.4 J | 39.2 m/s, 9.46 J | 8.47 to 10.1 J |
+| 158.9 | 44.1 m/s, 12.0 J | 42.6 m/s, 11.2 J | 10.2 to 11.7 J |
+| 222.5 (the build's) | 45.3 m/s, 12.6 J | 43.8 m/s, 11.8 J | 10.8 to 12.7 J |
+| 270.2 | 45.9 m/s, 13.0 J | 44.4 m/s, 12.1 J | 11.1 to 12.7 J |
+| 300 | 46.2 m/s, 13.1 J | 44.6 m/s, 12.3 J | 11.3 to 12.9 J |
+| 1200 | 48.5 m/s, 14.5 J | 46.8 m/s, 13.5 J | 12.5 to 14.1 J |
+
+At EA 75 the solver's own energy error is up to 0.10 J at 154 gr (0.06 J at 190 gr), in both runs alike; small beside the range.
 
 Step 5 and finding 7:
 - Cam axle to cam axle: new read-out, 256.0 mm at brace, simulated; also in Play.
@@ -62,6 +80,11 @@ Step 5 and finding 7:
   comparison builds keep SHOT-FLEX's 0.74. Limit unchanged.
 - 12-23 Decided: two new HUD rows and one energy-panel line show the best estimate beside the upper one, as the spec asks; all else is a ≈ on click.
 - 12-23 Decided: sear, trigger, plates, midarm and lever get no 338 MPa row: the shot does not load them (cocking does). See ideas.
+- 12-23 Decided (rework): losses solved at each EA the page offers (36 more runs), not one loss gap reused: the gap runs from 0.013 to 0.028 at
+  190 gr. It comes off the efficiency of the shot on the page, so the estimate cannot pass it. An EA nobody solved gives no estimate.
+- 12-23 Decided (rework): old answers and packs are not served, since the build key holds the hash of the data file and of the code (tested).
+- 12-23 Decided (rework): `knob_screw_fatigue` compares half the stress swing with the thread's +-256 MPa (`docs/ballistics/free_tip/parts.py`); the
+  existing scaled-row form fits, no new mechanism. No screw or limit change. The 7075 fatigue test now names its material, and the screw has its own test.
 - Test edits, old -> new: `test_targets` 108.68 -> 121.10 N and `test_gabriel_limits` 114.04 PASS -> 127.07 N WARN (12-01 presets, now judged on
   the hooks; stricter), override 120 -> 125 N in the test that a replaced target moves the row; `test_effort` and `test_twin_consistency`: Tensioner
   no longer "no model", governing cam row, fatigue rows left out of dry fires, 1100 MPa (12.9 yield, the design table's) in the allowable list.
@@ -70,5 +93,6 @@ Step 5 and finding 7:
 - Left as it was: the axle pin reads u 1.12 in the design dry fire on the CAD's softer steel (620 MPa); the design table judges a hardened dowel (0.53).
 
 ## Not seen passing
-`test_toy_loads`, `test_toy_shot`, `test_shot` and `test_twin_consistency` were edited but not run (test minutes). A script compared the page's row
-evaluation with the server's at every sample instead: 190 gr (375 samples) and dry fire (464), 38 502 row values, no difference.
+`test_toy_loads`, `test_toy_shot`, `test_shot` and `test_twin_consistency` were edited in session 1 but not run. In session 2, with the merge suite
+running beside it, `tests/test_targets.py` (stopped at 200 s) and `test_page_readouts` (stopped at 330 s) gave no result; since then only the "no best
+estimate" wording changed on the page side. The floor check on p2_sized passed (11.80 J, unchanged).

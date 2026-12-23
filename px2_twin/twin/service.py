@@ -541,7 +541,7 @@ class TwinService:
                        "shot_dynamics.sim.rerun_shot: simulate() on the build's cached family and fields at this EA"),
             "provenance": sd["provenance"],
         }
-        best = best_estimate(bolt_gr, sd["E_shot_J"])  # TWIN-HONEST: beside the upper estimate of ``row``
+        best = best_estimate(bolt_gr, sd["E_shot_J"], ea_kN, cm.shot.row["efficiency"])  # TWIN-HONEST: beside the upper estimate
         if best:
             body["shot"]["best_estimate"] = best
         if ringdown:

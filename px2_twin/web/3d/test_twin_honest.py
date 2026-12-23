@@ -15,19 +15,50 @@ V3D = REPO / "px2_twin" / "web" / "3d"
 sys.path[:0] = [str(REPO), str(V3D / "checks")]
 
 
-def test_best_estimate_is_the_study_and_stays_under_the_upper_estimate():
-    from px2_twin.core.bolt_estimate import best_estimate, table
+def _runs():
+    rows = json.loads((REPO / "docs/ballistics/best_speed/runs.json").read_text(encoding="utf-8"))["rows"]
+    return {(r["bolt_gr"], r["ea_kN"], r["axle"][:6]): r for r in rows}
 
-    runs = {(r["bolt_gr"], r["axle"][:6]): r for r in json.loads(
-        (REPO / "docs/ballistics/best_speed/runs.json").read_text(encoding="utf-8"))["rows"] if r["ea_kN"] == 222.5}
-    e = 15.445962
+
+def _offered(build):
+    from px2_twin.twin.build import load_definition
+    from px2_twin.twin.service import ea_allowed
+
+    return ea_allowed(load_definition(build))
+
+
+@pytest.mark.parametrize("build", ["p2_sized", "p2_pick", "p2_pick_strbal"])
+def test_best_estimate_is_the_study_and_stays_under_the_upper_estimate_at_every_ea(build):
+    from px2_twin.core.bolt_estimate import best_estimate, losses
+
+    runs, e = _runs(), 15.445962
+    for ea in _offered(build):
+        for gr in (154, 190, 250, 400):
+            need, up = runs[gr, ea, "needle"], runs[gr, ea, "upper "]
+            b = best_estimate(gr, e, ea, up["eta"])
+            assert need["eta"] < up["eta"], (ea, gr)  # solved losses at this same EA
+            assert b["eta_low"] < b["eta"] < need["eta"] <= b["eta_high"] + 1e-4 and b["provenance"] == "assumed", (ea, gr)
+            assert b["v_bolt_mps"] < up["v_mps"] and b["KE_bolt_J"] < up["KE_J"], (ea, gr)
+            assert b["v_bolt_mps_low"] < b["v_bolt_mps"] < b["v_bolt_mps_high"], (ea, gr)
+        assert all(0 < losses(g, ea)["loss"] < losses(g, ea)["loss_low"] for g in range(154, 401)), ea  # every weight between
     for gr in (154, 190, 250, 400):
-        b, need, pin, up = best_estimate(gr, e), runs[gr, "needle"], runs[gr, "plain_"], runs[gr, "upper "]
-        assert table()["bolts"][str(gr)]["eta_simulated_losses"] == pytest.approx(need["eta"], abs=1e-3)
-        assert pin["eta"] < need["eta"] < up["eta"]  # a needle bearing loses less than a plain pin, more than nothing
-        assert b["eta_low"] < b["eta"] < need["eta"] and b["provenance"] == "assumed"
-        assert b["v_bolt_mps"] < up["v_mps"] and b["v_bolt_mps_low"] < b["v_bolt_mps"] < b["v_bolt_mps_high"]
-    assert best_estimate(220, e)["between_solved_bolts"] and best_estimate(120, e) is None and best_estimate(None, e) is None
+        assert runs[gr, 222.5, "plain_"]["eta"] < runs[gr, 222.5, "needle"]["eta"]  # a needle bearing loses less than a plain pin
+    assert best_estimate(220, e, 222.5, 0.84)["between_solved_bolts"]
+    assert best_estimate(120, e, 222.5, 0.7) is None and best_estimate(None, e, 222.5, None) is None
+    assert best_estimate(190, e, 200.0, 0.8) is None  # an EA nobody solved: no number, never another cord's
+
+
+def test_a_new_study_drops_the_cached_answers_and_packs(monkeypatch, tmp_path):
+    from px2_twin.core import bolt_estimate
+    from px2_twin.twin import build as B
+    from px2_twin.core.engine import TwinEngine
+    from px2_twin.twin.toy_shot_pack import ShotPacks
+
+    defn, eng, packs = B.load_definition("p2_sized"), TwinEngine(), ShotPacks(None, tmp_path)
+    old = B.cache_key("p2_sized", defn, eng)
+    monkeypatch.setattr(bolt_estimate, "data_sha", lambda: "another study")
+    new = B.cache_key("p2_sized", defn, eng)
+    assert new != old and packs.path("p2_sized", new, 75.0, 190.0) != packs.path("p2_sized", old, 75.0, 190.0)
 
 
 @pytest.fixture(scope="module")
@@ -39,6 +70,26 @@ def answers():
     out = {"190": ask(bolt_gr=190), "dry": ask(dry_fire=True)}
     out["checks"] = {c.id: c for c in SERVICE._builds["p2_sized"].res.checks}
     return out
+
+
+def test_best_estimate_follows_the_cord_on_the_page_and_in_play(answers):
+    """The page's answer at every cord EA it offers, and Play's pack at the softest one: likely under upper, on both."""
+    from px2_twin.twin.service import SERVICE
+    from px2_twin.twin.toy_shot_pack import bake
+
+    seen = {}
+    for ea in _offered("p2_sized"):
+        shot = json.loads(SERVICE.timeline("p2_sized", bolt_gr=190, ea_kN=ea, n=None, include_shapes=False))["shot"]
+        b, row = shot["best_estimate"], shot["row"]
+        assert b["ea_kN"] == ea == shot["ea_kN"] and b["KE_bolt_J_low"] < b["KE_bolt_J"] < row["KE_bolt_J"], ea
+        assert b["v_bolt_mps"] < row["v_bolt_mps"], ea
+        assert row["efficiency"] == pytest.approx(_runs()[190, ea, "upper "]["eta"], abs=2e-3), ea  # the study's shot is the page's
+        seen[ea] = b
+    print("TWIN-HONEST 190 gr by EA:", {k: (round(v["v_bolt_mps"], 2), round(v["KE_bolt_J"], 2)) for k, v in seen.items()})
+    assert seen[75.0]["KE_bolt_J"] < 11.0 < seen[222.5]["KE_bolt_J"]  # the soft cord is on the wrong side of the floor
+    head = bake(SERVICE, "p2_sized", 190.0, 75.0)["headline"]
+    assert head["best_estimate"]["KE_bolt_J"] == pytest.approx(seen[75.0]["KE_bolt_J"], rel=1e-3)
+    assert head["best_estimate"]["v_bolt_mps"] < head["row"]["v_bolt_mps"]
 
 
 def test_floor_check_and_hand_force_read_what_the_page_shows(answers):

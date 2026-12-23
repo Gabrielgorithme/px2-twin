@@ -2,37 +2,213 @@
  "task": "TWIN-HONEST",
  "build": "p2_sized",
  "label": "assumed",
- "method": "best = the shot with SHOT-FLEX's four simulated losses (limb modes, string mass, axle friction, hysteresis) at cord EA 222.5 kN, less the losses no model has (0.045 at 154 gr, assumed, smaller for heavier bolts); low = those losses at their worst (0.120); high = none of them, on the stiffest cord (EA 270.2 kN)",
+ "method": "best = the upper estimate at this cord EA, less SHOT-FLEX's four simulated losses solved at the same EA (limb modes, string mass, axle friction, hysteresis) and the losses no model has (0.045 at 154 gr, assumed, smaller for heavier bolts); low = those at their worst (0.120); high = none of those; at the build's own EA 222.5 kN the high end also takes the stiffest cord of its band (270.2 kN)",
  "axle": "HK0608 needle bearing, friction 0.0025 (assumed, shot_dynamics/free_tip.py); SHOT-FLEX had a plain pin, 0.15",
  "source": "docs/ballistics/best_speed/runs.json; docs/handoffs/SHOT-FLEX.md section 3",
- "bolts": {
-  "154": {
-   "eta": 0.7138,
-   "eta_low": 0.6388,
-   "eta_high": 0.7832,
-   "eta_simulated_losses": 0.7588,
-   "eta_missing_assumed": 0.045
+ "ea_kN": {
+  "75": {
+   "154": {
+    "eta_upper": 0.62075,
+    "loss_simulated": 0.0103,
+    "loss_missing_assumed": 0.045,
+    "loss": 0.0553,
+    "loss_low": 0.1303,
+    "loss_high": 0.0103
+   },
+   "190": {
+    "eta_upper": 0.67226,
+    "loss_simulated": 0.02164,
+    "loss_missing_assumed": 0.03825,
+    "loss": 0.05989,
+    "loss_low": 0.12364,
+    "loss_high": 0.02164
+   },
+   "250": {
+    "eta_upper": 0.73745,
+    "loss_simulated": 0.01891,
+    "loss_missing_assumed": 0.027,
+    "loss": 0.04591,
+    "loss_low": 0.09091,
+    "loss_high": 0.01891
+   },
+   "400": {
+    "eta_upper": 0.83646,
+    "loss_simulated": 0.01222,
+    "loss_missing_assumed": 0.01575,
+    "loss": 0.02797,
+    "loss_low": 0.05422,
+    "loss_high": 0.01222
+   }
   },
-  "190": {
-   "eta": 0.7639,
-   "eta_low": 0.7002,
-   "eta_high": 0.8224,
-   "eta_simulated_losses": 0.8022,
-   "eta_missing_assumed": 0.0382
+  "158.9": {
+   "154": {
+    "eta_upper": 0.72532,
+    "loss_simulated": 0.01164,
+    "loss_missing_assumed": 0.045,
+    "loss": 0.05664,
+    "loss_low": 0.13164,
+    "loss_high": 0.01164
+   },
+   "190": {
+    "eta_upper": 0.77372,
+    "loss_simulated": 0.013,
+    "loss_missing_assumed": 0.03825,
+    "loss": 0.05125,
+    "loss_low": 0.115,
+    "loss_high": 0.013
+   },
+   "250": {
+    "eta_upper": 0.83137,
+    "loss_simulated": 0.01309,
+    "loss_missing_assumed": 0.027,
+    "loss": 0.04009,
+    "loss_low": 0.08509,
+    "loss_high": 0.01309
+   },
+   "400": {
+    "eta_upper": 0.90724,
+    "loss_simulated": 0.01245,
+    "loss_missing_assumed": 0.01575,
+    "loss": 0.0282,
+    "loss_low": 0.05445,
+    "loss_high": 0.01245
+   }
   },
-  "250": {
-   "eta": 0.8257,
-   "eta_low": 0.7807,
-   "eta_high": 0.8693,
-   "eta_simulated_losses": 0.8527,
-   "eta_missing_assumed": 0.027
+  "222.5": {
+   "154": {
+    "eta_upper": 0.77279,
+    "loss_simulated": 0.014,
+    "loss_missing_assumed": 0.045,
+    "loss": 0.059,
+    "loss_low": 0.134,
+    "loss_high": -0.01037
+   },
+   "190": {
+    "eta_upper": 0.81877,
+    "loss_simulated": 0.01657,
+    "loss_missing_assumed": 0.03825,
+    "loss": 0.05482,
+    "loss_low": 0.11857,
+    "loss_high": -0.0036
+   },
+   "250": {
+    "eta_upper": 0.86924,
+    "loss_simulated": 0.01651,
+    "loss_missing_assumed": 0.027,
+    "loss": 0.04351,
+    "loss_low": 0.08851,
+    "loss_high": -5e-05
+   },
+   "400": {
+    "eta_upper": 0.92936,
+    "loss_simulated": 0.01172,
+    "loss_missing_assumed": 0.01575,
+    "loss": 0.02747,
+    "loss_low": 0.05372,
+    "loss_high": -0.00164
+   }
   },
-  "400": {
-   "eta": 0.9019,
-   "eta_low": 0.8756,
-   "eta_high": 0.931,
-   "eta_simulated_losses": 0.9176,
-   "eta_missing_assumed": 0.0158
+  "270.2": {
+   "154": {
+    "eta_upper": 0.79726,
+    "loss_simulated": 0.0141,
+    "loss_missing_assumed": 0.045,
+    "loss": 0.0591,
+    "loss_low": 0.1341,
+    "loss_high": 0.0141
+   },
+   "190": {
+    "eta_upper": 0.84076,
+    "loss_simulated": 0.01839,
+    "loss_missing_assumed": 0.03825,
+    "loss": 0.05664,
+    "loss_low": 0.12039,
+    "loss_high": 0.01839
+   },
+   "250": {
+    "eta_upper": 0.88838,
+    "loss_simulated": 0.01909,
+    "loss_missing_assumed": 0.027,
+    "loss": 0.04609,
+    "loss_low": 0.09109,
+    "loss_high": 0.01909
+   },
+   "400": {
+    "eta_upper": 0.93883,
+    "loss_simulated": 0.00782,
+    "loss_missing_assumed": 0.01575,
+    "loss": 0.02357,
+    "loss_low": 0.04982,
+    "loss_high": 0.00782
+   }
+  },
+  "300": {
+   "154": {
+    "eta_upper": 0.81008,
+    "loss_simulated": 0.01471,
+    "loss_missing_assumed": 0.045,
+    "loss": 0.05971,
+    "loss_low": 0.13471,
+    "loss_high": 0.01471
+   },
+   "190": {
+    "eta_upper": 0.85117,
+    "loss_simulated": 0.01871,
+    "loss_missing_assumed": 0.03825,
+    "loss": 0.05696,
+    "loss_low": 0.12071,
+    "loss_high": 0.01871
+   },
+   "250": {
+    "eta_upper": 0.89648,
+    "loss_simulated": 0.01967,
+    "loss_missing_assumed": 0.027,
+    "loss": 0.04667,
+    "loss_low": 0.09167,
+    "loss_high": 0.01967
+   },
+   "400": {
+    "eta_upper": 0.94452,
+    "loss_simulated": 0.00699,
+    "loss_missing_assumed": 0.01575,
+    "loss": 0.02274,
+    "loss_low": 0.04899,
+    "loss_high": 0.00699
+   }
+  },
+  "1200": {
+   "154": {
+    "eta_upper": 0.91905,
+    "loss_simulated": 0.02224,
+    "loss_missing_assumed": 0.045,
+    "loss": 0.06724,
+    "loss_low": 0.14224,
+    "loss_high": 0.02224
+   },
+   "190": {
+    "eta_upper": 0.93772,
+    "loss_simulated": 0.02801,
+    "loss_missing_assumed": 0.03825,
+    "loss": 0.06626,
+    "loss_low": 0.13001,
+    "loss_high": 0.02801
+   },
+   "250": {
+    "eta_upper": 0.95456,
+    "loss_simulated": 0.02028,
+    "loss_missing_assumed": 0.027,
+    "loss": 0.04728,
+    "loss_low": 0.09228,
+    "loss_high": 0.02028
+   },
+   "400": {
+    "eta_upper": 0.96848,
+    "loss_simulated": 0.00771,
+    "loss_missing_assumed": 0.01575,
+    "loss": 0.02346,
+    "loss_low": 0.04971,
+    "loss_high": 0.00771
+   }
   }
  }
 }

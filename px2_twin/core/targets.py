@@ -74,8 +74,8 @@ ETA_BEST_154 = 0.74
 ETA_BAND_154 = (0.66, 0.80)
 ETA_SOURCE = ("SHOT-FLEX (audited 12-12, docs/established/SHOT-FLEX.md): best-estimate 154 gr efficiency 0.74, band "
               "0.66-0.80, on p2_sized = BAL-11's four losses on the shot (0.7835) less 0.045 assumed for unmodelled terms")
-ETA_190_SOURCE = ("data/twin/bolt_best_estimate.json (TWIN-HONEST, assumed): the 190 gr shot with SHOT-FLEX's four "
-                  "simulated losses and needle bearings in the cams, less an assumed share for unmodelled losses")
+ETA_190_SOURCE = ("data/twin/bolt_best_estimate.json (TWIN-HONEST, assumed): the 190 gr shot less SHOT-FLEX's four "
+                  "simulated losses and needle bearings in the cams, and an assumed share for unmodelled losses")
 GABRIEL_BOLTS_GR = (190.0, 250.0, 400.0)  # DESIGN_LOCK section 2 (Gabriel 12-17, BOLT-190): 190, 250, about 400 gr
 LEGACY_BOLTS_GR = (154.0, 250.0, 400.0)   # the set before 12-17: BAL-04's comparison builds run only these
 
@@ -243,7 +243,7 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
         # other two bases are named.
         low = min(rows_sd, key=lambda r: float(r.KE_bolt_J))
         ke_sd, e_shot = float(low.KE_bolt_J), float(sd.E_shot_J)
-        s = shares(float(low.bolt_gr)) if bolts == GABRIEL_BOLTS_GR else None
+        s = shares(float(low.bolt_gr), float(sd.ea_N) / 1e3, float(low.efficiency)) if bolts == GABRIEL_BOLTS_GR else None
         eta, eta_lo, eta_hi, eta_src = ((s["eta"], s["eta_low"], s["eta_high"], ETA_190_SOURCE) if s else
                                         (ETA_BEST_154, *ETA_BAND_154, ETA_SOURCE))
         ke, lo, hi = eta * e_shot, eta_lo * e_shot, eta_hi * e_shot

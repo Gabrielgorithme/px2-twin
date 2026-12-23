@@ -802,7 +802,7 @@ def build_pack(raw: dict[str, Any], k: int | None = None, use_load_rates: bool =
             "bake_s": None, "bake_sim_s": round(raw["t_sim_s"], 3), "bake_ring_s": round(raw["t_ring_s"], 3),
         },
         "headline": {"row": row, "ring_summary": ring["summary"], "E_shot_J": raw["e_shot"],
-                     "best_estimate": best_estimate(raw["bolt_gr"], raw["e_shot"]),
+                     "best_estimate": best_estimate(raw["bolt_gr"], raw["e_shot"], raw["ea_kN"], row["efficiency"]),
                      "basis": "the sim's own numbers (ShotRow of _row(simulate(...)), ringdown's summary), copied"},
         "events": _events(raw, full),
         "series": ser,

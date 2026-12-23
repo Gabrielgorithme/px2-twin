@@ -109,7 +109,7 @@ export function shotHudData(P, r, b, t) {
   };
   const best = (name, unit) => {
     const e = P.pack.headline.best_estimate;
-    if (!e || typeof e[name] !== "number") return { absent: P.dry ? "no bolt in a dry fire" : "no best estimate for this bolt (solved from 154 to 400 gr)" };
+    if (!e || typeof e[name] !== "number") return { absent: P.dry ? "no bolt in a dry fire" : "no best estimate for this bolt and cord (solved from 154 to 400 gr, at the cord stiffnesses offered)" };
     const o = now(e[name], unit, `headline best_estimate.${name}`);
     return { ...o, provenance: e.provenance, basis: "derived", source: `${e.method}. Axle: ${e.axle}. ${e.source}`, range: [e[`${name}_low`], e[`${name}_high`]], rangeText: `${fmt(e[`${name}_low`])} to ${fmt(e[`${name}_high`])}` };
   };

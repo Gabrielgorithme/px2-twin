@@ -120,6 +120,10 @@ def source_pairs(row: dict) -> list[tuple[float, float, float]]:
     if kind == "rejudge_line":          # TWIN-HONEST: the design table's own function at the worst clamp of its band
         R = _rejudge()
         return [(t, max(getattr(R, d["fn"])(t, c) for c in R.CLAMP), 1e-6) for t in d["at"]]
+    if kind == "free_tip_part":         # TWIN-HONEST: a row of the free-tip parts table (its u at the load, times its limit)
+        from docs.ballistics.free_tip import parts  # noqa: PLC0415
+        (u,) = [x[3] for x in parts.rows(1.0) if (x[0], x[1]) == (d["part"], d["spot"])]
+        return [(d["at"], u(d["at"]) * parts.FAT_THREAD, 1e-6)]
     raise KeyError(kind)
 
 
@@ -534,6 +538,7 @@ def test_table_has_no_threshold_of_its_own():
                60.0, 500.0, 1000.0, 763.5, 3000.0, 250.0, 600.0, 1500.0,
                0.4, 0.6,   # TWIN-SEAR-1219: SEAR-CAD's 98A strain caps
                1100.0,  # TWIN-HONEST: 12.9 screw yield, the dry-fire design table's own limit (docs/dryfire/rejudge/rejudge.py GRADES)
+               256.0,   # TWIN-HONEST: rolled 12.9 thread, amplitude at 25 000 cycles (docs/ballistics/free_tip/parts.py FAT_THREAD)
                951.6,   # HSS-FATIGUE: sourced HSS backer fatigue allowable, R 0 25k (docs/hss_fatigue/allowable.json)
                None}
     for r in ROWS:
@@ -578,7 +583,7 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     """One 338 MPa row per shot-loaded 7075 part, driven by a shot load; at 190 gr, limb E 37 the part's u is its worse of
     yield and fatigue: cam 1.02 (CAM-STRONGER), knob lip 0.79, Tensioner 0.53, limb clamp 0.51, riser 0.41 (simulated)."""
     from px2_twin.twin.effort_timeline import design_case
-    fat = {r["part"]: r for r in ROWS if r.get("bolt_only")}
+    fat = {r["part"]: r for r in ROWS if r.get("bolt_only") and r["material"].startswith("7075")}
     assert set(fat) == {"cams", "tensioner", "limb_tips", "riser", "cable_anchor"}
     shot_7075 = {r["part"] for r in ROWS if r["active"] and r["material"].startswith("7075")
                  and r["load"] in ("Tp_N", "Ts_N", "axle_N", "clamp_N")}
@@ -594,6 +599,18 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     d = dc["dry_fire"]["parts"]
     assert round(d["cams"]["u"], 2) == 1.89 and round(d["cable_anchor"]["u"], 2) == 1.01 and round(d["knob_screw"]["u"], 2) == 1.4
     assert not any(BY_ID[v["row"]].get("bolt_only") for v in d.values() if v["row"] in BY_ID)
+
+
+def test_knob_screw_fatigue_is_the_parts_table():
+    """The knob screw's fatigue row: the parts table's u (0.91 at today's 1416 N, 0.83 at 1290 N; hand, assumed), under the
+    page's worse-of-both rule for a bolt, silent in a dry fire, no 7075 limit borrowed."""
+    from px2_twin.twin.effort_timeline import answers, design_case
+    r = BY_ID["knob_screw_fatigue"]
+    assert r["tag"].startswith("assumed (hand, upper bound") and answers(r, dry=False) and not answers(r, dry=True)
+    assert [round(row_value(r, {"Ts_N": t})["u"], 2) for t in (1415.7, 1290.0)] == [0.91, 0.83]
+    assert {x["id"] for x in ROWS if x.get("bolt_only") and not x["material"].startswith("7075")} == {r["id"]}
+    dc = design_case()
+    assert dc["shot"]["parts"]["knob_screw"]["row"] == r["id"] and dc["dry_fire"]["parts"]["knob_screw"]["row"] == "knob_screw_bending"
 
 
 def test_design_case_loads_are_the_design_tables():

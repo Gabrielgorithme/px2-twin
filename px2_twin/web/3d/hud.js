@@ -104,7 +104,7 @@ function pick(spec, sample, payload) {
     o = { value: v, unit: spec.unit, provenance: rowProv(payload), basis: "sim", source: "shot_dynamics (shot row, per shot)", from: `shot.row.${spec.name}` };
   } else if (spec.from === "best") {
     const b = payload?.shot?.best_estimate;
-    if (!b || typeof b[spec.name] !== "number") return { absent: payload?.shot?.mode === "dry_fire" ? "no bolt in a dry fire" : "no best estimate for this bolt (solved from 154 to 400 gr)" };
+    if (!b || typeof b[spec.name] !== "number") return { absent: payload?.shot?.mode === "dry_fire" ? "no bolt in a dry fire" : "no best estimate for this bolt and cord (solved from 154 to 400 gr, at the cord stiffnesses offered)" };
     o = { value: b[spec.name], unit: spec.unit, provenance: b.provenance, basis: "derived", source: `${b.method}. Axle: ${b.axle}. ${b.source}`, from: `shot.best_estimate.${spec.name}`, range: [b[`${spec.name}_low`], b[`${spec.name}_high`]] };
   } else if (spec.from === "axles") {
     const l = sample?.poses?.cam_left, r = sample?.poses?.cam_right;
