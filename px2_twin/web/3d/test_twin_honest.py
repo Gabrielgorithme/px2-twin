@@ -139,7 +139,8 @@ def test_page_readouts(answers, twin_server):
     assert bolt["mode"] == "bolt" and dry["mode"] == "dry_fire" and not errors, errors
     b, r = answers["190"]["shot"]["best_estimate"], bolt["rows"]
     # 4. both speeds of the bolt, the best estimate with its range, in the read-outs, the headline's mark and the energy panel
-    assert r["best_speed"]["peak"]["value"] == pytest.approx(b["v_bolt_mps"], rel=1e-9) < r["bolt_speed"]["peak"]["value"]
+    assert r["best_speed"]["peak"]["value"] == pytest.approx(b["v_bolt_mps"], rel=1e-9)
+    assert r["best_speed"]["peak"]["value"] < r["bolt_speed"]["peak"]["value"]
     assert "assumed" in r["best_speed"]["text"] and f"{b['v_bolt_mps_low']:.2f} to {b['v_bolt_mps_high']:.2f}" in r["best_speed"]["text"]
     for t in (bolt["head"], bolt["energy"]):
         assert f"{b['v_bolt_mps']:.1f} ({b['v_bolt_mps_low']:.1f} to {b['v_bolt_mps_high']:.1f}) m/s" in t, t

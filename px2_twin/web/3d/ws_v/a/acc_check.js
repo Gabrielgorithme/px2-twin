@@ -57,6 +57,23 @@ export async function runAccCheck() {
   const allMarks = () => [...document.querySelectorAll(".acc-mark")];
   const isTest = (m) => (m.dataset.note || "").includes(NOTE);
   const marks = () => allMarks().filter(isTest); // the marks this check adds
+  // TWIN-HONEST: the active part (a cam) now carries a real mark of its own, "judged" (fe_fields.py judged_notes). It is
+  // checked first, on the served catalog; then it is left off this part, so that the check below still counts what one
+  // "accuracy" tag adds to a part with no mark, and what is left when it goes.
+  const served = fe.catalog;
+  const own = (served.fields || []).find((f) => f.part === res.part && f.judged)?.judged;
+  if (own) {
+    const title = `${own.level}: ${own.note}`;
+    const there = (q) => document.querySelector(q)?.title === title;
+    res.judged = { note: title, tree: there(`#tree li[data-node="${CSS.escape(res.part)}"] .pname > .acc-mark`), panel: there("#part-info .pi-name > .acc-mark"),
+      legend: there("#effort-legend .ef-cap > .acc-mark") || there("#ws-contour > .ct > .acc-mark") };
+    const plain = JSON.parse(JSON.stringify(served));
+    for (const list of [plain.fields, ...Object.values(plain.parts || {})]) for (const f of list) if (f.part === res.part) delete f.judged;
+    fe.setCatalog(plain);
+    await settle();
+    V.select(null); await wait(100); V.select(res.part);
+    await wait(500);
+  }
   const original = fe.catalog;
   // the real tags on main: every real mark must carry the note of a field that has "accuracy" in the real catalog
   // DMESH-LITE-PEAK: or the light level's own tag ("light_accuracy"), drawn here because the test browser has no GPU

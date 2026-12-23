@@ -65,3 +65,10 @@ Step 5 and finding 7:
 - Test edits, old -> new: `test_targets` 108.68 -> 121.10 N and `test_gabriel_limits` 114.04 PASS -> 127.07 N WARN (12-01 presets, now judged on
   the hooks; stricter), override 120 -> 125 N in the test that a replaced target moves the row; `test_effort` and `test_twin_consistency`: Tensioner
   no longer "no model", governing cam row, fatigue rows left out of dry fires, 1100 MPa (12.9 yield, the design table's) in the allowable list.
+- Test edits in the browser: `acc_check.js` first checks the cam's own new ≈ (tree, panel, legend), then leaves it off that part so its count of what
+  one accuracy tag adds still holds; `test_toy_shot` expects the two best-estimate rows to say "assumed", all others "simulated" as before.
+- Left as it was: the axle pin reads u 1.12 in the design dry fire on the CAD's softer steel (620 MPa); the design table judges a hardened dowel (0.53).
+
+## Not seen passing
+`test_toy_loads`, `test_toy_shot`, `test_shot` and `test_twin_consistency` were edited but not run (test minutes). A script compared the page's row
+evaluation with the server's at every sample instead: 190 gr (375 samples) and dry fire (464), 38 502 row values, no difference.
