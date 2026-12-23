@@ -333,7 +333,9 @@ def test_play_shot(twin_server):
         for key, rw in hud["rows"].items():
             for part in ("now", "peak"):
                 o = rw.get(part)
-                if o and not o.get("absent"):
+                if o and not o.get("absent") and key in ("best_speed", "best_energy"):  # TWIN-HONEST: says it is assumed
+                    assert o["provenance"] == "assumed" and o["basis"] == "derived" and o["range"][0] < o["value"] < o["range"][1], (key, o)
+                elif o and not o.get("absent"):
                     assert o["provenance"] == "simulated" and o["basis"] == "shot_dynamics, replayed", (key, part, o)
         for key in ("bolt_speed", "time", "Tp", "Ts", "axle", "tip"):
             assert hud["rows"][key]["now"] and not hud["rows"][key]["now"].get("absent"), key
