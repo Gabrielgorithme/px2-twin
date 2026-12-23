@@ -40,6 +40,7 @@ sys.path.insert(0, str(V3D / "checks"))
 from browser_life import Headless  # noqa: E402
 from headless_dump import wait_build  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
+from test_limb_root_twin import static_page  # noqa: E402, F401  (the viewer's files and an empty page, no app server)
 
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
 GPU = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
@@ -549,3 +550,108 @@ def test_toy_fe(twin_server):
 # on its 12-17 re-solve (LIMB-TWIN; sample 56, u 0.089 vs 0.111, a low-u sample: largest absolute gap 0.027, OutPlateV2).
 # Restated 12-19 with that measurement (handoff Decision 12)
 PEAK_BOUND = {"superposition": 0.002, "moving": 0.25}
+
+
+# PLAY-PROGRAMS (12-23): the page's own FEStressView on a made-up closed box, a few seconds, no app server. ORDER "check":
+# the mesh is known to be closed before its field is first drawn; "draw": the field is drawn first (the check held back).
+ORDER_JS = r"""(async (order) => {
+  const THREE = await import("three"), { slices } = await import("/web/3d/slices.js");
+  const { FEStressView, feClosed } = await import("/web/3d/fe_stress.js");
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms)), run = slices.run.bind(slices), held = [];
+  if (order === "draw") slices.run = (steps, rank = 0) => (rank === 2 ? new Promise((ok) => held.push(() => ok(run(steps, rank)))) : run(steps, rank));
+  const renderer = new THREE.WebGLRenderer({ preserveDrawingBuffer: true }), scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+  renderer.setSize(120, 120, false);
+  camera.position.set(3, 4, 9);
+  camera.lookAt(0, 0, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 1), new THREE.DirectionalLight(0xffffff, 2));
+  window.PX2V = { camera, S: { looks: { renderer, scene } } };
+  // three parts: baked (mode 1), two loads (mode 2, its tensors land last) and a display mesh (flat shaded, mode 1)
+  const box = new THREE.BoxGeometry(1.4, 1.4, 1.4), n = box.attributes.position.count, nT = box.index.count / 3;
+  const half = (a) => Uint16Array.from(a, (x) => THREE.DataUtils.toHalfFloat(x)).buffer;
+  const files = { "/fe/meta": "{}", "/fe/u": half(Array.from({ length: n }, (_, v) => v / n)), "/fe/pos": box.attributes.position.array.slice().buffer,
+    "/fe/idx": Uint16Array.from(box.index.array).buffer, "/fe/b0": half(Array.from({ length: 6 * n }, (_, k) => k % 7)), "/fe/b1": half(new Array(6 * n).fill(2)) };
+  let basis = null;
+  const late = new Promise((r) => { basis = r; });
+  window.fetch = async (url) => { if (/\/b\d$/.test(url)) await late; return new Response(files[url]); };
+  const urls = { meta: "/fe/meta", u: "/fe/u" }, idx = { n_full: n, n_lite: n, n_tri_full: nT, n_tri_lite: nT, index_dtype_full: "u16", index_dtype_lite: "u16" };
+  const fields = [
+    { id: "a", part: "A#1", urls, scaling: { mode: "linear" } },
+    { id: "b", part: "B#1", urls: { ...urls, basis: ["/fe/b0", "/fe/b1"] }, scaling: { mode: "superposition", basis: [0, 1] }, superposition_inv_allow: 0.1 },
+    { id: "c", part: "C#1", urls, scaling: { mode: "linear" }, display_mesh: { key: "k", ...idx, urls: { pos: "/fe/pos", full: "/fe/idx", lite: "/fe/idx", u: "/fe/u" } } },
+  ];
+  const parts = fields.map((f, k) => {
+    const mesh = new THREE.Mesh(box.clone(), new THREE.MeshStandardMaterial());
+    mesh.position.x = 2 * (k - 1);
+    scene.add(mesh);
+    return { node: f.part, mesh };
+  });
+  const view = new FEStressView();
+  view.setCatalog({ fields });
+  view.scales = { fields: { b: { samples: [{ scale: 1, weights: [1, 0.5], status: "scaled", u_peak_live: 0.5 }] } } };
+  const sides = new Map(), draw0 = renderer.renderBufferDirect;
+  let both = 0; // draws with the back faces too
+  renderer.renderBufferDirect = function (cam, sc, geom, m, ...rest) { if (m.userData.feStress) { sides.set(m, m.side); both += m.side === THREE.DoubleSide ? 1 : 0; } return draw0.call(this, cam, sc, geom, m, ...rest); };
+  const paint = () => view.paint(parts, "realistic", null, 0, { samples: [{}] });
+  const frame = async () => { paint(); renderer.render(scene, camera); await wait(10); };
+  const keys = () => renderer.info.programs.map((p) => p.cacheKey).filter((k) => /px2-fe-/.test(k)).sort();
+  const until = async (ok) => { for (let k = 0; k < 1000 && !ok(); k++) { paint(); await wait(10); } if (!ok()) throw new Error("no: " + ok); };
+  const closed = () => parts.every((p) => feClosed(p.mesh.geometry));
+  const landed = (nodes) => nodes.every((k) => view.state[k]?.kind === "fe");
+  if (order === "check") { // nothing drawn until every mesh is known to be closed
+    await until(() => landed(["A#1", "B#1", "C#1"]) && closed());
+    basis();
+    await until(() => view.state["B#1"].feMode === 2);
+  } else {
+    basis();
+    await until(() => landed(["A#1", "B#1", "C#1"]) && view.state["B#1"].feMode === 2);
+    for (let k = 0; k < 3; k++) await frame();
+    held.forEach((f) => f());
+    await until(closed);
+    both = 0;
+  }
+  for (let k = 0; k < 4; k++) await frame();
+  const out = { modes: parts.map((p) => view.state[p.node].feMode), keys: keys(), culled: parts.map((p) => sides.get(p.mesh.material) === THREE.FrontSide) };
+  const gl = renderer.getContext(), px = new Uint8Array(4 * 120 * 120);
+  gl.readPixels(0, 0, 120, 120, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  out.picture = Array.from(px);
+  for (const set of ["setLegendTrue", "setEdgeAA"]) { // More menu: on, drawn, off, drawn
+    view[set](true);
+    for (let k = 0; k < 3; k++) await frame();
+    out[set] = keys();
+    view[set](false);
+    for (let k = 0; k < 3; k++) await frame();
+  }
+  out.after = keys();
+  out.both = both;
+  renderer.dispose();
+  return out;
+})(%ORDER%)"""
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+def test_fe_programs_do_not_depend_on_the_load_order(static_page):
+    """A part's field builds one shader program per drawing mode, whether its mesh is known to be closed before the field
+    is first drawn or after: a program more is a stop in Play. Same picture both ways, back faces skipped both ways."""
+    hb = Headless(BROWSER, 400, 300, GPU, QUIET_FLAGS, tag="px2toyfeprog_")
+    got = {}
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        for order in ("draw", "check"):
+            c.goto(f"{static_page}?order={order}")
+            c.wait("document.readyState === 'complete'", 30)
+            got[order] = c.js(ORDER_JS.replace("%ORDER%", json.dumps(order)))
+    finally:
+        hb.close()
+    built = {f"{order} {k}": [re.search(r"px2-fe-\d+m?", q.rsplit(",", 1)[1])[0] for q in r[k]]
+             for order, r in got.items() for k in ("keys", "setLegendTrue", "setEdgeAA", "after")}
+    assert {k: v for k, v in built.items() if v != ["px2-fe-1", "px2-fe-1m", "px2-fe-2"]} == {}
+    for order, r in got.items():
+        assert r["modes"] == [1, 2, 1] and r["culled"] == [True] * 3, (order, r["modes"], r["culled"])
+        assert r["after"] == r["keys"], order
+        assert r["both"] == 0, (order, r["both"])  # nor in the first picture after a build or a switch: its rim pixels differ
+    assert got["draw"]["keys"] == got["check"]["keys"]
+    assert len(set(got["draw"]["picture"])) > 10 and got["draw"]["picture"] == got["check"]["picture"]

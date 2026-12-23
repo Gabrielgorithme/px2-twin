@@ -265,10 +265,20 @@ export function* feClosedSteps(geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) {
 }
 // The FE materials stay DoubleSide, so their shader programs (keyed on side) are the same with or without the cull and
 // whether or not a part is closed. A culled part's material turns to FrontSide only around its own draw call, once its
-// program exists: three.js reads side for the face-culling state after it has picked the program, and a front face
+// program is picked: three.js reads side for the face-culling state after it has picked the program, and a front face
 // shades the same in the DOUBLE_SIDED program (face direction +1).
+// PLAY-PROGRAMS (12-23): "picked" is __version === version, not "has a program". three picks the program again at a
+// material's first draw, even after renderer.compile (which does not note the version it compiled), and with FrontSide
+// set it built a second program of that mode there: up to 3 more, by whether the closed check had ended before the draw.
 function feCullBefore(renderer, scene, camera, geometry, object) {
-  if (this.userData.feCull && renderer.properties.get(this).currentProgram) { this.side = THREE.FrontSide; object.onAfterRender = feCullAfter; }
+  const p = renderer.properties.get(this);
+  if (this.userData.feCull && p.currentProgram && p.__version === this.version) { this.side = THREE.FrontSide; object.onAfterRender = feCullAfter; }
+}
+// renderer.compile for an FE mesh, noting the version as three's own draw does: the first draw takes this program and
+// skips the back faces already (the rim pixels of a double-sided first picture differ: fe_check.js 10c)
+function feCompile(R, mesh, cam, scene) {
+  R.compile(mesh, cam, scene);
+  R.properties.get(mesh.material).__version = mesh.material.version;
 }
 // TWIN-FE-TIME: dispose the FE materials whose switch changed (three.js keeps every program a material compiled until
 // dispose), then compile their new program at once, mesh by mesh with the scene's lights, so the next frame already has
@@ -280,7 +290,7 @@ function feRecompile(mats) {
   const drawn = new Set(ok ? [...mats].filter((m) => R.properties.get(m).currentProgram !== undefined) : []); // compiled before: re-made now
   for (const m of mats) m.dispose();
   if (!drawn.size) return;
-  scene.traverseVisible((o) => { if (o.isMesh && drawn.has(o.material) && R.properties.get(o.material).currentProgram === undefined) R.compile(o, cam, scene); });
+  scene.traverseVisible((o) => { if (o.isMesh && drawn.has(o.material) && R.properties.get(o.material).currentProgram === undefined) feCompile(R, o, cam, scene); });
 }
 function feCullAfter(renderer, scene, camera, geometry, material) {
   if (material && material.userData?.feStress) material.side = THREE.DoubleSide;
@@ -1427,7 +1437,7 @@ export class FEStressView {
         await slices.turn(rank);
         const mesh = new THREE.Mesh(rec.dmeshGeom || this.twinGeoms.get(p.node) || p.mesh.geometry, m);
         mesh.receiveShadow = p.mesh.receiveShadow;
-        R.compile(mesh, cam, scene);
+        feCompile(R, mesh, cam, scene);
         const t0 = performance.now();
         while (R.properties.get(m).currentProgram?.isReady?.() === false && performance.now() - t0 < 10000) await new Promise((ok) => setTimeout(ok, 10));
       }

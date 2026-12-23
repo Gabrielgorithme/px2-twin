@@ -393,7 +393,9 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "deps": [],
+   "deps": [
+    "CAD-RESYNC-LAST"
+   ],
    "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_sim.py px2_twin/sims/latch_contact/test_cad_contact.py",
    "title": "The twin's trigger-pull check: fail under 10 N, warn under 15 N, judged at 331 N, mu 0.05, r 38 mm with the rest setting named (Gabriel 12-21)",
    "spec": "run2/specs/PULL-CHECK-ALIGN.md",
@@ -404,7 +406,9 @@
    "mem_class": "light",
    "test_budget_min": 15,
    "audit": "full",
-   "priority": 0
+   "dep_reason": {
+    "CAD-RESYNC-LAST": "its check needs the trigger, sear and string height of today's CAD (the merge refused it 12-23: nine parts changed since the 12-22 read)"
+   }
   },
   {
    "id": "TRIG-TOL-REAL",
@@ -1107,7 +1111,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 0,
+   "priority": 11,
    "deps": [
     "CAD-RESYNC-NEXT",
     "TWIN-LABELS"
@@ -1147,8 +1151,7 @@
    ],
    "est_h": 2,
    "test_budget_min": 20,
-   "audit": "full",
-   "priority": 0
+   "audit": "full"
   },
   {
    "id": "CUSHIONS-BACK",
@@ -1245,7 +1248,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 0,
+   "priority": 5,
    "deps": [
     "SAFE-REAL",
     "TIMELINE-GAPS",
@@ -1271,7 +1274,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 0,
+   "priority": 7,
    "deps": [
     "SAFE-REAL",
     "PLAY-EDGES"
@@ -1362,8 +1365,7 @@
    "est_h": 0.75,
    "mem_class": "heavy",
    "test_budget_min": 10,
-   "audit": "full",
-   "priority": 1
+   "audit": "full"
   },
   {
    "id": "DRYFIRE-GAINS",
@@ -1400,6 +1402,7 @@
    "needs_sw": "read",
    "deps": [
     "CAM-STRONGER-CAD",
+    "SEAR-ROUNDS-CAD",
     "DRYFIRE-GAINS",
     "CAM-STRONGER",
     "SAFE-POCKET-CAD",
@@ -1408,6 +1411,7 @@
    ],
    "dep_reason": {
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
+    "SEAR-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven",
     "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit",
@@ -1515,8 +1519,12 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "deps": [],
-   "dep_reason": {},
+   "deps": [
+    "TWIN-HONEST"
+   ],
+   "dep_reason": {
+    "TWIN-HONEST": "same readouts and labels"
+   },
    "tests": "tests/test_line_endings.py",
    "title": "Each main output of the twin shows its likely range on click, and a measured point has a place to go",
    "spec": "run2/specs/TWIN-RANGES.md",
@@ -1557,11 +1565,15 @@
    "needs_sw": "none",
    "deps": [
     "DRAW-STRETCH",
-    "SAFE-REAL"
+    "PULL-CHECK-ALIGN",
+    "SAFE-REAL",
+    "TWIN-HONEST"
    ],
    "dep_reason": {
     "DRAW-STRETCH": "the option",
-    "SAFE-REAL": "today's break angle"
+    "PULL-CHECK-ALIGN": "today's trigger pull and its check",
+    "SAFE-REAL": "today's break angle",
+    "TWIN-HONEST": "same labels and references"
    },
    "tests": "tests/test_line_endings.py",
    "title": "The twin's draw, shot and hand-over count the strings' stretch by default (latched force 2.5 % lower)",
@@ -1629,8 +1641,12 @@
    "tier": 2,
    "mode": "auto",
    "priority": 11,
-   "deps": [],
-   "dep_reason": {},
+   "deps": [
+    "TRIGGER-FIELD"
+   ],
+   "dep_reason": {
+    "TRIGGER-FIELD": "the aligned contact on today's block"
+   },
    "tests": "tests/test_line_endings.py",
    "title": "The sear's roller on today's rounder release block with a slightly tilted axle: does the aluminium stand it",
    "spec": "run2/specs/ROLLER-TILT.md",
@@ -1646,8 +1662,12 @@
    "id": "ARMSPACER-FIELD",
    "tier": 2,
    "mode": "auto",
-   "deps": [],
-   "dep_reason": {},
+   "deps": [
+    "TRIGGER-FIELD"
+   ],
+   "dep_reason": {
+    "TRIGGER-FIELD": "the shape test and its exception"
+   },
    "tests": "tests/test_line_endings.py tests/test_field_shape.py",
    "title": "Hand bar stress colours solved on today's bar, and the test's exception removed",
    "spec": "run2/specs/ARMSPACER-FIELD.md",
