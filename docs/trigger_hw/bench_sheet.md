@@ -11,7 +11,7 @@ kept for the record; the nut sleeve and everything else stand.
 
 **Corrected 12-23 (SAFE-REAL).** Each changed line carries its source in brackets. "Unbonded" below means no Loctite yet; it does not mean
 ungreased. **Don't cut the trigger halves before the safety's pocket in TriggerLeft is redrawn** (one round Ø4.30 pocket,
-`docs/handoffs/SAFE-REAL.md`): with today's drawing one build in six gets a pocket too tight for the safety bolt, and Safe stops the
+`docs/handoffs/SAFE-REAL.md`): with today's drawing about one build in 17 gets a pocket too tight for the safety bolt, and Safe stops the
 trigger closer to the release (`simulated`, assumed tolerances).
 
 ## 1. Before cutting the real plates: calibration coupon (7075, same tools, same CAM)

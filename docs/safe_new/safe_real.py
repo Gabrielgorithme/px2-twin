@@ -143,17 +143,48 @@ def worst_inputs(F):
     return {k: -math.copysign(B.T.BAND[k], br[k] - st[k]) for k in br}
 
 
-@functools.lru_cache(None)
-def table(mat):
-    """free() on a grid of (rad, rho), for the random builds."""
-    rad, rho = np.linspace(-0.36, 0.36, 25), np.linspace(1.968, 2.022, 7)
-    f = [[free(mat, a, b) or (np.nan, np.nan) for b in rho] for a in rad]
-    return rad, rho, np.array(f)
+def free_many(mat, rad, rho):
+    """free() for arrays of builds: (fits, closed end, stop), solved for every build. A build fits if its bolt is thinner than
+    the largest one the pocket takes at that rad, wherever along the arc; the ends are bisected. A tight build
+    can fit in each of the pocket's two ends and not between: then the first closed end and the last stop are given (free() gives
+    one of the two places), the least margin."""
+    from shapely.geometry import Point
+    wall = mat.intersection(Point(Q).buffer(3.5, 64)).boundary      # only the wall the bolt can reach; its axis stays in the cut
+    shapely.prepare(wall)
+
+    def dist(a, r):                             # bolt axis to the nearest wall
+        w, k = np.radians(a), 1 + r / R_ARM
+        c, s = np.cos(w), np.sin(w)
+        return shapely.distance(wall, shapely.points(P[0] + k * (c * D[0] - s * D[1]), P[1] + k * (s * D[0] + c * D[1])))
+    R = np.linspace(rad.min(), rad.max(), 301)
+    A = np.arange(-5.0, 4.5, 0.05)
+    G = dist(A[None, :], R[:, None])
+    at = A[np.argmax(G, axis=1)]
+    for h in (0.005, 0.0005):
+        a = at[:, None] + h * np.arange(-10, 11)
+        g = dist(a, R[:, None])
+        at, cap = a[np.arange(len(R)), np.argmax(g, axis=1)], g.max(axis=1)
+    near = np.rint((rad - R[0]) / (R[1] - R[0])).astype(int)
+    mid = at[near]
+    fits = np.maximum(np.interp(rad, R, cap), dist(mid, rad)) > rho
+    ends = []
+    ok = G[near] > rho[:, None]
+    first, last = A[ok.argmax(axis=1)], A[len(A) - 1 - ok[:, ::-1].argmax(axis=1)]
+    for far, start in ((A[0], first), (A[-1], last)):
+        i, o = np.where(dist(start, rad) > rho, start, mid), np.full(len(rad), far)
+        for _ in range(14):                     # to 0.0006 deg
+            m = 0.5 * (i + o)
+            ok = dist(m, rad) > rho
+            i, o = np.where(ok, m, i), np.where(ok, o, m)
+        ends.append(np.where(fits, i, np.nan))
+    return fits, ends[0], ends[1]
+
+
+_SOLVED = {}
 
 
 def mc(F, mat, band, n=100000, seed=1223):
     """Random builds: uniform bands, TRIG-TOL-REAL's for the latch (break linear in them), the safety's own beside them."""
-    from scipy.interpolate import RegularGridInterpolator
     g = np.random.default_rng(seed)
     u = lambda a: g.uniform(-a, a, n)
     T, (br, _) = B.T, slopes(F)
@@ -165,18 +196,19 @@ def mc(F, mat, band, n=100000, seed=1223):
     er, tn = D / R_ARM, TAN
     rr = rad - er[0] * x["trig_x"] - er[1] * x["trig_z"]
     tt = pos - tn[0] * x["trig_x"] - tn[1] * x["trig_z"]
-    A, C, f = table(mat)
-    lo, hi = (RegularGridInterpolator((A, C), f[:, :, i])((rr, od / 2 - off)) for i in (0, 1))
+    key = (mat, band, n, seed)                  # the same builds at every load
+    if key not in _SOLVED:
+        _SOLVED[key] = free_many(mat, rr, od / 2 - off)
+    fits, lo, hi = _SOLVED[key]
     deg = lambda mm: np.degrees(mm / R_ARM)
     m = brk - (hi + deg(tt + (hole - od) / 2))
     r = REST_SET - REST_CAD + u(REST_TOL) + np.degrees((x["trig_z"] + x["blk_t"] - x["sear_z"]) / ARM_BLOCK)
     room = np.minimum(hi + deg(tt) - r, r - lo - deg(tt))
-    tight = np.isnan(hi)
     q = lambda v, p: round(float(np.quantile(v, p)), 2)
-    m, room = m[~tight], room[~tight]
+    m, room = m[fits], room[fits]
     return {"n": n, "median": q(m, .5), "p1": q(m, .01), "p0.1": q(m, .001), "least": round(float(m.min()), 2),
             "share_below_0": float((m < 0).mean()), "share_below_0.85": float((m < 0.85).mean()),
-            "share_safe_too_narrow": float(tight.mean()), "share_safe_refuses_by_angle": float((room < 0).mean())}
+            "share_safe_too_narrow": float((~fits).mean()), "share_safe_refuses_by_angle": float((room < 0).mean())}
 
 
 def variant(c=(0.0, 0.0, 2.08), band=0.05):
