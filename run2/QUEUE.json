@@ -1418,6 +1418,23 @@
    "audit": "full"
   },
   {
+   "id": "CUSHION-ONE-OP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Every iglidur cushion of the carriage can be milled in one set-up",
+   "spec": "run2/specs/CUSHION-ONE-OP.md",
+   "acceptance": [
+    "No carriage cushion has a face undercut from its machining side, in his CAD with a backup; body, bore and flange thickness unchanged; room checked through the travel; one old-against-new picture."
+   ],
+   "est_h": 1.0,
+   "mem_class": "sw",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "STOP-BLOCK-KEEP",
    "tier": 2,
    "mode": "auto",
@@ -1499,7 +1516,8 @@
     "BOLT-GUIDE-WALL-CAD",
     "ROLLER-TILT",
     "CLAMP-BORE",
-    "STOP-BLOCK-KEEP"
+    "STOP-BLOCK-KEEP",
+    "CUSHION-ONE-OP"
    ],
    "dep_reason": {
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
@@ -1510,7 +1528,8 @@
     "BOLT-GUIDE-WALL-CAD": "it saves his CAD; one resync after the last edit",
     "ROLLER-TILT": "it may ask for one more shape change of the release block before the last resync",
     "CLAMP-BORE": "it may save the limb clamps once more; one resync after the last edit",
-    "STOP-BLOCK-KEEP": "it saves his CAD; one resync after the last edit"
+    "STOP-BLOCK-KEEP": "it saves his CAD; one resync after the last edit",
+    "CUSHION-ONE-OP": "it saves his cushions; one resync after the last edit"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
    "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
