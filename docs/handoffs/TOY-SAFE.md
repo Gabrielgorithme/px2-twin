@@ -34,7 +34,11 @@ Play's margin to release (1.84°) is larger than SAFE-REAL's 1.54° because Play
 judge the part by.
 
 ## Checks
-- Passed: `trigger_model_checks` safety tests (8, 60 and 30 Hz, JS port 1e-9 in the browser test), `test_toy_safety.py` (2),
+- **After the merge with main: no test has a result yet.** Two runs hit their time limit (first the new packs' bake, then another
+  session holding the browser lock). Checked instead: the merged `mode.js` parses as a module in the browser, and the version with
+  the clashing `SLIDE_S` does not. The packs for the merged code are baked. To read at merge: `test_toy_safety.py`,
+  `test_toy_loads.py::test_play_arrows_and_the_bolt_sliding_in`, and the targeted tests.
+- Passed before the merge: `trigger_model_checks` safety tests (8, 60 and 30 Hz, JS port 1e-9 in the browser test), `test_toy_safety.py` (2),
   `test_line_endings.py` (4), `test_toy_shell.py::test_default_unchanged_and_play_mode`. The rest of `test_toy_shell.py` was not run.
 - Old packs against new: latch and trigger-load numbers identical; trigger differs only by version, times and the `safety` block.
   Bolt-rail not compared.
