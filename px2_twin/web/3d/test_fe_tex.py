@@ -55,7 +55,9 @@ def test_fe_tex_files_lf_and_no_external_urls():
 
 # The 7075 fields judged on fatigue, 338 MPa at 25 000 cycles (ledger #24: yield for one-off loads, fatigue for loads
 # repeated every shot), as task TENSIONER-FIELD was specified (12-23). Every other 7075 field is judged on yield, 460 MPa.
-FATIGUE_7075_FIELDS = {"Tensioner/shot_190gr_1349N_b", "Tensioner/latched_578N_b"}
+FATIGUE_7075_FIELDS = {"Tensioner/shot_190gr_1349N_b", "Tensioner/latched_578N_b",
+                       "PlateSliderV3_M/latched_rear_stop_E40_rounds_1222"}
+NOT_MERGED_YET = {"PlateSliderV3_M/latched_rear_stop_E40_rounds_1222"}  # TRIGGER-FIELD brings it; empty this set after its merge
 
 
 def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
@@ -70,7 +72,7 @@ def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
     ids = {f["id"] for f in cat["fields"]}
     assert "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075" in ids
     assert "MirrorSliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075" in ids
-    assert (SY_7075_MPA, FATIGUE_7075_25K_MPA) == (460.0, 338.0) and FATIGUE_7075_FIELDS <= ids
+    assert (SY_7075_MPA, FATIGUE_7075_25K_MPA) == (460.0, 338.0) and FATIGUE_7075_FIELDS - NOT_MERGED_YET <= ids
     for f in cat["fields"]:
         assert f["stale"] is False
         rm = client.get(f["urls"]["meta"])
