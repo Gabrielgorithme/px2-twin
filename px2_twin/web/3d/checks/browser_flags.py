@@ -4,15 +4,15 @@ Every browser test used to pass ``--use-angle=swiftshader``: WebGL rendered on t
 During a live SolidWorks task one such browser took 72 % of all 12 threads (audit area 9, finding 1). This helper
 picks the backend from one environment variable:
 
-    PX2_WEBGL=auto         (default) d3d11 on the GPU when Windows lists a real display adapter, else SwiftShader
+    PX2_WEBGL=auto         (default) d3d11 on the GPU when Windows lists a real graphics card, else SwiftShader
     PX2_WEBGL=d3d11        the GPU, always
     PX2_WEBGL=swiftshader  the CPU rasteriser, always (the old behaviour)
 
-Only the files that call ``gpu_flags()`` follow it. The pilot files are test_viewer3d, test_perf and test_toy_perf;
-every other browser test keeps its own SwiftShader flags until stage 2 has shown its results identical on d3d11
-(the twin's look is locked, and the pages pick lite detail and no shadows on a software renderer:
-polish.js isSoftwareRenderer, so a backend change can change what a test exercises). The stage-2 comparison is
-in tests/TEST_SETS.md.
+Only the files that call ``gpu_flags()`` follow it: test_viewer3d, test_perf, test_toy_perf (pilot) and, since 12-22,
+the files listed in TEST_SETS.md with their comparison. Every other browser test keeps its own SwiftShader flags
+until stage 2 has shown its results identical on d3d11 (the twin's look is locked, and the pages pick lite detail and
+no shadows on a software renderer: polish.js isSoftwareRenderer, so a backend change can change what a test exercises).
+The stage-2 comparison is in TEST_SETS.md at the repo root.
 """
 
 from __future__ import annotations
@@ -22,45 +22,65 @@ import sys
 
 SWIFTSHADER = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
 D3D11 = ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"]  # as ws_stills.py / ws_record.py / va_shots.py
-# Windows adapters that are not a GPU: with only these, d3d11 would be WARP or fail, so SwiftShader is the fallback
+# DXGI adapters that are not a GPU, beside those DXGI itself flags as software: d3d11 would be WARP or fail on them
 _NOT_A_GPU = ("microsoft basic display", "microsoft basic render", "microsoft remote display", "microsoft hyper-v video",
               "citrix", "vmware svga", "virtualbox")
 
 _cached: bool | None = None
 
 
+def dxgi_adapters() -> list[tuple[str, bool]]:
+    """(name, is_software) of every adapter DXGI lists: the same list Edge's D3D11 backend picks from. It works in every
+    Windows session. EnumDisplayDevicesW, used here until 12-22, lists nothing in the session SSH starts programs in, so
+    the suite on Winder fell back to SwiftShader although its browser reaches the graphics card."""
+    import ctypes
+    from ctypes import wintypes
+
+    class GUID(ctypes.Structure):
+        _fields_ = [("a", wintypes.DWORD), ("b", wintypes.WORD), ("c", wintypes.WORD), ("d", ctypes.c_ubyte * 8)]
+
+    class DESC1(ctypes.Structure):  # DXGI_ADAPTER_DESC1
+        _fields_ = [("Description", wintypes.WCHAR * 128), ("VendorId", wintypes.UINT), ("DeviceId", wintypes.UINT),
+                    ("SubSysId", wintypes.UINT), ("Revision", wintypes.UINT), ("DedicatedVideoMemory", ctypes.c_size_t),
+                    ("DedicatedSystemMemory", ctypes.c_size_t), ("SharedSystemMemory", ctypes.c_size_t),
+                    ("LuidLow", wintypes.DWORD), ("LuidHigh", wintypes.LONG), ("Flags", wintypes.UINT)]
+
+    def method(obj, index, *argtypes):  # one COM call by its place in the interface's table
+        table = ctypes.cast(obj, ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p))).contents
+        return ctypes.WINFUNCTYPE(ctypes.c_long, ctypes.c_void_p, *argtypes)(table[index])
+
+    iid = GUID(0x770AAE78, 0xF26F, 0x4DBA, (ctypes.c_ubyte * 8)(0xA8, 0x29, 0x25, 0x3C, 0x83, 0xD1, 0xB3, 0x87))  # IDXGIFactory1
+    factory, out = ctypes.c_void_p(), []
+    if ctypes.WinDLL("dxgi").CreateDXGIFactory1(ctypes.byref(iid), ctypes.byref(factory)) < 0 or not factory:
+        return out
+    try:
+        for i in range(32):
+            ad = ctypes.c_void_p()
+            if method(factory, 12, wintypes.UINT, ctypes.POINTER(ctypes.c_void_p))(factory, i, ctypes.byref(ad)) != 0:
+                break  # EnumAdapters1: DXGI_ERROR_NOT_FOUND after the last one
+            try:
+                d = DESC1()
+                if method(ad, 10, ctypes.POINTER(DESC1))(ad, ctypes.byref(d)) == 0:  # GetDesc1
+                    out.append((d.Description.strip(), bool(d.Flags & 2)))  # 2: DXGI_ADAPTER_FLAG_SOFTWARE
+            finally:
+                method(ad, 2)(ad)  # Release
+    finally:
+        method(factory, 2)(factory)
+    return out
+
+
 def has_gpu() -> bool:
-    """True when Windows lists at least one display adapter that is a real GPU (EnumDisplayDevicesW, no subprocess)."""
+    """True when DXGI lists at least one adapter that is a real GPU (no subprocess; works over SSH too)."""
     global _cached
-    if _cached is not None:
-        return _cached
-    found = False
-    if sys.platform == "win32":
-        try:
-            import ctypes
-            from ctypes import wintypes
-
-            class DISPLAY_DEVICEW(ctypes.Structure):
-                _fields_ = [("cb", wintypes.DWORD), ("DeviceName", wintypes.WCHAR * 32),
-                            ("DeviceString", wintypes.WCHAR * 128), ("StateFlags", wintypes.DWORD),
-                            ("DeviceID", wintypes.WCHAR * 128), ("DeviceKey", wintypes.WCHAR * 128)]
-
-            enum = ctypes.windll.user32.EnumDisplayDevicesW
-            i = 0
-            while i < 32:
-                dd = DISPLAY_DEVICEW()
-                dd.cb = ctypes.sizeof(dd)
-                if not enum(None, i, ctypes.byref(dd), 0):
-                    break
-                name = dd.DeviceString.strip().lower()
-                if name and not name.startswith(_NOT_A_GPU):
-                    found = True
-                    break
-                i += 1
-        except (OSError, AttributeError, ValueError):
-            found = False
-    _cached = found
-    return found
+    if _cached is None:
+        found = False
+        if sys.platform == "win32":
+            try:
+                found = any(name and not soft and not name.lower().startswith(_NOT_A_GPU) for name, soft in dxgi_adapters())
+            except (OSError, AttributeError, ValueError):
+                found = False
+        _cached = found
+    return _cached
 
 
 def backend() -> str:

@@ -603,6 +603,12 @@ def run_build(name: str = DEFAULT_BUILD, use_cache: bool = True, engine: TwinEng
     if use_cache and path.exists():
         res = TwinResult.model_validate_json(path.read_text(encoding="utf-8"))
         res.cache_hits = {n: True for n in res.cache_hits}
+        # The cache is shared by main and the worktrees, and the stored design names the latch spec by the absolute path of
+        # the checkout that computed it. A rerun of the latch from this result (the toy packs) must read this checkout's
+        # file, the one the key was hashed on: the other checkout may be on another shape by now (CAD-RESYNC-NEXT 12-22).
+        sp = _spec_path(defn)
+        if sp is not None:
+            res.design.latch.profile_spec_file = str(sp)
         try:
             os.utime(path)  # last use: prune_build_cache keeps the most recently used keys
         except OSError:

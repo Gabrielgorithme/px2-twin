@@ -554,6 +554,31 @@ export function feSample(st, { limbStrain = null, rearStop = false, dry = false,
     samples: [{ phase: st.shot ? "launch" : "latch", string_holder: holder, scalars, fe_live: true }],
   };
 }
+
+// Weak point in Play (Gabriel 12-22): the instants of a shot's run at which a part's stress can be highest over the run.
+// Every field's u grows with its loads (a scale on one load, or a superposition of limb strain and clamp_N, convex in
+// both), so its maximum is on the outline of the run's (|strain|, |clamp_N|) points or at another load's own peak: those
+// instants, and `even` evenly spaced ones for the limbs' nearest-state rule. rows: { load: value } per instant.
+export function peakInstants(rows, even = 48) {
+  const keep = new Set(), n = rows.length;
+  const top = (f) => {
+    let b = -1, v = -Infinity;
+    for (let i = 0; i < n; i++) { const x = f(rows[i]); if (x > v) [b, v] = [i, x]; }
+    if (b >= 0) keep.add(b);
+    return v;
+  };
+  const mag = (k) => (r) => (typeof r[k] === "number" ? Math.abs(r[k]) : -Infinity);
+  for (const k of Object.keys(rows[0] || {})) top(mag(k));
+  const E = top(mag("limb_strain_pct")), C = top(mag("clamp_N"));
+  if (E > 0 && C > 0) {
+    for (let a = 0; a < 360; a += 5) {
+      const x = Math.cos((a * Math.PI) / 180) / E, y = Math.sin((a * Math.PI) / 180) / C;
+      top((r) => x * Math.abs(r.limb_strain_pct) + y * Math.abs(r.clamp_N));
+    }
+  }
+  for (let k = 0; k < even && n; k++) keep.add(Math.round(((n - 1) * k) / Math.max(1, even - 1)));
+  return [...keep].sort((a, b) => a - b);
+}
 // the rear-stop reading of a timeline sample in contact terms: the string on the hooks, no solved string force on them
 // (draw_force's range ends at full draw) and the over-travel strain present
 export function rearStopOfSample(s) {

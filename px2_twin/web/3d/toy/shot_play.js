@@ -29,6 +29,7 @@ export const FIRST_FRAME_S = 0.1; // and the frame a run starts in: most of it w
 export const WAIT_MAX_S = 60; // wall time a break waits for its run
 export const TRIES = 3; // fetches of a pack before it counts as failed
 export const RETRY_S = [1, 3]; // the pause before the second and the third
+export const SETTLE_S = 0.5; // PLAY-EDGES: a changed weight or EA is asked for this long after the last change
 export const BLOCKED = "carriage in the string path, no model";
 
 export const smoothstep = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
@@ -131,7 +132,7 @@ export class ShotPlay {
     this.restGeo = rest ? sampleGeo(rest) : null;
     this.fetchPack = fetchPack;
     this.packs = new Map(); // key -> preparePack()
-    this.fetching = new Map(); // key -> { promise, computing }
+    this.fetching = new Map(); // key -> { promise, computing, dry, grid, sent, due, go(), drop() }: asked, or waiting to be
     this.log = []; // { key, computing, cache, error } per fetch (tests)
     this.grid = null; // { ea, bolts: [labels] }: the server's background grid for its EA
     this.loaded = null; // { gr, ea, key }: the bolt on the rail
@@ -145,9 +146,29 @@ export class ShotPlay {
     return !!this.grid && this.grid.ea === ea && this.grid.bolts.includes(label(gr));
   }
 
-  // fetch a pack once (kept); returns the promise or null when already here
-  want(gr, ea) {
+  // PLAY-EDGES: the server computes one bolt at a time (10-50 s each), so weights passed over must not queue there before
+  // the last one. One request at a time is out for the bolts and one for the dry fires; behind it only the latest waits,
+  // the ones between are dropped unasked. A run of the server's own grid (it bakes it anyway, and mostly has it) goes at
+  // once, and so does the one a break needs (start()).
+  dropWaiting(dry = null, keep = null) {
+    for (const [k, f] of [...this.fetching]) {
+      if (f.sent || k === keep || k === this.run?.key || (dry !== null && f.dry !== dry)) continue;
+      this.fetching.delete(k);
+      f.drop();
+    }
+  }
+
+  sendDue() {
+    for (const f of [...this.fetching.values()]) {
+      if (f.sent || !f.due) continue;
+      if (f.grid || ![...this.fetching.values()].some((o) => o.sent && !o.grid && o.dry === f.dry)) f.go();
+    }
+  }
+
+  // fetch a pack once (kept); returns the promise or null when already here. settle: wait SETTLE_S for a later change
+  want(gr, ea, settle = false) {
     const key = keyOf(gr, ea);
+    this.dropWaiting(gr === null, key);
     if (this.packs.has(key)) return null;
     if (this.fetching.has(key)) return this.fetching.get(key).promise;
     // computing: the server bakes it (not on its background grid); null while the grid is not known yet (no pack here)
@@ -178,13 +199,28 @@ export class ShotPlay {
       }
       this.failed.set(key, rec.error);
     };
-    const promise = all().finally(() => {
-      this.fetching.delete(key);
-      if (this.onArrive) this.onArrive(key);
+    const f = { computing: rec.computing, dry: gr === null, sent: false, due: !settle };
+    Object.defineProperty(f, "grid", { get: () => this.onGrid(gr, ea) }); // known once the first pack is here
+    f.promise = new Promise((done) => {
+      f.drop = done;
+      f.go = () => {
+        f.sent = true;
+        this.log.push(rec);
+        all().finally(() => {
+          if (this.fetching.get(key) === f) this.fetching.delete(key);
+          if (this.onArrive) this.onArrive(key);
+          this.sendDue();
+          done();
+        });
+      };
     });
-    this.fetching.set(key, { promise, computing: rec.computing });
-    this.log.push(rec);
-    return promise;
+    this.fetching.set(key, f);
+    if (settle) this.sleep(SETTLE_S * 1e3).then(() => {
+      f.due = true;
+      this.sendDue();
+    });
+    else this.sendDue();
+    return f.promise;
   }
 
   computing(key) {
@@ -192,9 +228,9 @@ export class ShotPlay {
     return !!f && f.computing;
   }
 
-  load(gr, ea) {
+  load(gr, ea, settle = false) {
     this.loaded = { gr, ea, key: keyOf(gr, ea) };
-    return this.want(gr, ea);
+    return this.want(gr, ea, settle);
   }
 
   unload() {
@@ -210,6 +246,8 @@ export class ShotPlay {
     }
     const key = this.loaded ? this.loaded.key : keyOf(null, ea);
     this.want(this.loaded ? this.loaded.gr : null, this.loaded ? this.loaded.ea : ea);
+    const f = this.fetching.get(key);
+    if (f && !f.sent) f.go(); // the string waits for this one
     this.run = { key, phase: this.packs.has(key) ? "run" : "wait", t: 0, w: 0, dry: !this.loaded, bolt: this.loaded ? this.loaded.gr : null, wait_s: 0, begun: false };
     return this.run;
   }

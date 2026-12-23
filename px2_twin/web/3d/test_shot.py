@@ -24,6 +24,7 @@ REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 V3D = REPO / "px2_twin" / "web" / "3d"
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from headless_dump import dump_dom  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 HANDOFF = REPO / "docs" / "handoffs" / "TWIN-9.md"
 
@@ -160,10 +161,10 @@ def run_shot_selftest(tmp_path: Path, base: str, query: str = "build=p2_pick&sel
     """``base``: a running app server (the folder's one server, conftest.py ``twin_server``)."""
     _wait_twin_ready(base)
     out = dump_dom(
-        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+        [BROWSER, "--headless=new", *gpu_flags(),
          "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
          f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=120000",
-         "--dump-dom", f"{base}/web/3d/index.html?{query}"],
+         "--dump-dom", f"{base}/web/3d/index.html?{query}&shadows=0"],  # shadows=0: as SwiftShader, which draws none by itself
         tmp_path / "prof", timeout=400,
     )
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)

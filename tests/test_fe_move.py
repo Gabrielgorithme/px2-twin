@@ -370,7 +370,8 @@ def test_real_midplate_moving_export_shared_urls_and_check_file(tmp_path):
     # the FE peak node (MAINRED-1219). Re-recorded under Gabriel's 12-13 "Yes, if shown" (run2/lock/5_test_edits.md).
     assert orig["governing_peak"]["fe_vm_MPa"] == 134.77
     assert orig["governing_peak"]["twin_vm_MPa"] == 134.77
-    assert orig["governing_peak"]["twin_u"] == 0.2962
+    # u 0.2962 -> 0.293: same stress, divided by 460 MPa instead of 455 (ALLOWABLE-7075, one source for 7075-T6)
+    assert orig["governing_peak"]["twin_u"] == 0.293
     chk = orig["scaling"]["check"]
     assert chk["max_dec_err_comp_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]
     assert chk["max_dec_err_vm_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]

@@ -2,8 +2,8 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "ArmSpacer#1",
- "mesh_set": "px2_2026-12-21",
- "glb_sha256": "ffe08d8160b6ed22619c128b1f294eecf03bc63e46379eb05d67633f0c296ebd",
+ "mesh_set": "px2_2026-12-22",
+ "glb_sha256": "29dff5330ca78ba62b8d6fe0c6b233029310a94ffdd8c38b15d881003982330d",
  "n_vertices": 552,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "9c4419d662604a31dd26dc77f30e21cc99bb938acdf068a39a11468b195d3211",
@@ -243,15 +243,6 @@
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.126
  },
- "unmasked_part_max": {
-  "vm_MPa": 4.88,
-  "at_B": [
-   -5.97,
-   -4.5,
-   -1.8
-  ],
-  "n_masked_vertices": 25
- },
  "bc_regions": [
   {
    "kind": "held",
@@ -341,8 +332,6 @@
     99,
     100,
     101,
-    102,
-    103,
     104,
     105,
     106,
@@ -460,13 +449,9 @@
     218,
     219,
     220,
-    221,
-    222,
     223,
     224,
     225,
-    226,
-    227,
     228,
     229,
     230,
@@ -499,7 +484,6 @@
     257,
     258,
     259,
-    260,
     261,
     262,
     263,
@@ -555,7 +539,6 @@
     313,
     314,
     315,
-    316,
     317,
     318,
     319,
@@ -592,8 +575,6 @@
     350,
     351,
     352,
-    353,
-    354,
     355,
     356,
     357,
@@ -713,5 +694,14 @@
     551
    ]
   }
- ]
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 4.88,
+  "at_B": [
+   -5.97,
+   -4.5,
+   -1.8
+  ],
+  "n_masked_vertices": 25
+ }
 }

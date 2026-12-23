@@ -60,6 +60,8 @@ Register studies in `data/fe_fields/manifest.json` (`format: "px2.fe_manifest"`,
 **A new study goes in its own file, `data/fe_fields/manifest.d/<TASK-ID>.json`** (`{"entries": [...]}`, same entry format), never in `manifest.json`: several FE tasks run at once and would otherwise all edit one file and collide at merge (Run 3). `export-all` reads `manifest.json` and then every `manifest.d/*.json` in name order, and refuses a `(part, load_case)` registered twice: to replace an older study, remove its entry from the file that holds it in the same commit.
 Maps every registered study (and any `mirror_parts` mirrored across `y = 0`) from `C:\PX2work\fe_cache\<key>` onto the active twin mesh set without invoking `fe.solve()`. Incremental and idempotent: skips fields whose `version == "1.1"`, `glb_sha256`, `fe_key`, allowable, and `scaling` already match.
 
+A study of a superseded shape is retired from there too, without editing the file that lists it: `"supersedes": [{"part", "load_case", "why"}]` in your `manifest.d` file takes it out of the list; move its field files to `data/fe_fields/_archive/`. When a solve has several bodies and its own peak sits on another one (a steel screw), the exporter reads the peak of the exported body inside the case's `peak_in`.
+
 ### Field format `px2.fe_field` v1.1 (backward-compatible with v1.0)
 Additive fields on top of v1.0 (`part`, `mesh_set`, `glb_sha256`, `n_vertices`, `allowable_MPa`, `scales_linearly`, `governing_peak`, `part_max`, `check`, `label: "simulated"`):
 - `case_group`: `"latched" | "shot_peak" | "dry_fire"` so the viewer auto-selects the case for the active twin phase.

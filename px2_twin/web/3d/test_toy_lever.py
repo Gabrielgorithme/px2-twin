@@ -34,13 +34,12 @@ V3D = Path(__file__).resolve().parent
 REPO = V3D.parents[2]
 TOY = V3D / "toy"
 sys.path.insert(0, str(V3D / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from browser_life import Headless  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
 BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
-GPU = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
-if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
-    GPU.append("--no-sandbox")
+GPU = gpu_flags("--no-proxy-server")  # PX2_WEBGL: the graphics card, SwiftShader where there is none
 BUILD = "p2_sized"
 PAGE = f"/web/3d/ws_v/a/index.html?build={BUILD}&nodense=1&shadows=0&play=1"
 READY = "document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready && PX2V.toy && PX2V.toy.on"
@@ -234,6 +233,11 @@ def _xR_of_theta(lv, th_deg):
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
 def test_play_lever(twin_server):
     from px2_twin.sims.toy_dynamics import lever_model as L
+    from px2_twin.twin.build import build_design, load_definition
+
+    lims = build_design(load_definition(BUILD)).limits
+    HAND_LIMIT, HAND_CAP = lims.hand_force_target.value, L.HAND_LIMIT_N  # the design limit the gauge marks; the hand model's own cap
+    assert (HAND_LIMIT, HAND_CAP) == (120.0, 150.0)  # DESIGN_LOCK: 120 N at the ArmSpacer grip (TWIN-LABELS)
 
     hb = Headless(BROWSER, 1600, 1000, GPU, QUIET_FLAGS, tag="px2toylv_")
     try:
@@ -485,7 +489,8 @@ def test_play_lever(twin_server):
         assert len(ds) >= len(r["shapes"]["str"]) and all(math.dist(a_, b_) < 1e-9 for a_, b_ in zip(ds, r["shapes"]["str"])), (ds[:3], r["shapes"]["str"][:3])
         # the gauge and the arrow follow the live hand force
         F = r["F"]
-        assert r["gauge"]["onHooks"] and r["gauge"]["F"] == pytest.approx(F, abs=1e-12) and "150 N" in r["gauge"]["text"]
+        assert r["gauge"]["onHooks"] and r["gauge"]["F"] == pytest.approx(F, abs=1e-12) and f"limit {HAND_LIMIT:.0f} N" in r["gauge"]["text"]
+        assert f"{HAND_CAP:.0f} N" not in r["gauge"]["text"], "the model's cap is not the gauge's limit"
         assert "simulated" in r["gauge"]["text"] and "requirement" in r["gauge"]["text"] and "assumed" in r["gauge"]["text"]
         hand = [f for f in r["forces"] if f["id"] == "hand_on_lever"]
         ex = [f for f in r["extra"] if f["key"] == "hand_on_lever"]
@@ -508,6 +513,7 @@ def test_play_lever(twin_server):
     assert not stow_view["gauge"]["onHooks"] and "no load" in stow_view["gauge"]["text"] and "no model here" in stow_view["gauge"]["text"]
     assert stow_view["holder"] == "brace" and "string: brace" in stow_view["strip"] and stow_view["F"] == 0 and stow_view["forces"] == 0
     assert not hand_note["hidden"] and "assumed" in hand_note["text"]
+    assert f"harder than {HAND_CAP:.0f} N" in hand_note["text"] and f"not the {HAND_LIMIT:.0f} N design limit" in hand_note["text"]
     # ---- 6. release
     assert rel["scale0"] == pytest.approx(1 / 20) and "1/20×" in rel["chip0"] and "slow motion" in rel["chip0"], rel["chip0"]
     assert rel["x"] == rel["lo"] and rel["w"] == 0.0 and rel["holder"] == "brace"

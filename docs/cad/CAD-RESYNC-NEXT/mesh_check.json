@@ -1,0 +1,1398 @@
+{
+ "Bolt_B250_B250": "no SolidWorks part of this name",
+ "BoltFletch#1": {
+  "instance": "BoltFletch-1",
+  "sw_mm3": 556.0998,
+  "mesh_mm3": 556.627,
+  "com_dist_mm": 0.0036
+ },
+ "LoadPrimaryString_ext#1": {
+  "instance": "A. Strings-1/LoadPrimaryString_ext-1",
+  "sw_mm3": 2802.2424,
+  "mesh_mm3": 2771.327,
+  "com_dist_mm": 0.0354
+ },
+ "LoadCableP_ext#1": {
+  "instance": "A. Strings-1/LoadCableP_ext-1",
+  "sw_mm3": 1212.6813,
+  "mesh_mm3": 1201.115,
+  "com_dist_mm": 0.0161
+ },
+ "LoadCableM_ext#1": {
+  "instance": "A. Strings-1/LoadCableM_ext-1",
+  "sw_mm3": 1212.5129,
+  "mesh_mm3": 1201.031,
+  "com_dist_mm": 0.0164
+ },
+ "Mirror6X25#1": {
+  "instance": "MirrorA. Cam-3/Mirror6X25-1",
+  "sw_mm3": 704.9111,
+  "mesh_mm3": 698.012,
+  "com_dist_mm": 0.0
+ },
+ "MirrorLeftCam#1": {
+  "instance": "MirrorA. Cam-3/MirrorLeftCam-1",
+  "sw_mm3": 6240.4461,
+  "mesh_mm3": 6247.428,
+  "com_dist_mm": 0.0031
+ },
+ "MirrorExtLimbClamp#1": {
+  "instance": "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+  "sw_mm3": 701.4547,
+  "mesh_mm3": 704.109,
+  "com_dist_mm": 0.0006
+ },
+ "MirrorExtLimbClamp#2": {
+  "instance": "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+  "sw_mm3": 701.4547,
+  "mesh_mm3": 704.11,
+  "com_dist_mm": 0.0006
+ },
+ "MirrorLimbClamp#1": {
+  "instance": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "sw_mm3": 4474.1706,
+  "mesh_mm3": 4475.614,
+  "com_dist_mm": 0.0044
+ },
+ "MirrorM4 Nut#1": {
+  "instance": "MirrorA. Cam-3/MirrorM4 Nut-1",
+  "sw_mm3": 92.0635,
+  "mesh_mm3": 92.269,
+  "com_dist_mm": 0.0001
+ },
+ "MirrorM4 Nut#2": {
+  "instance": "MirrorA. Cam-3/MirrorM4 Nut-2",
+  "sw_mm3": 92.0635,
+  "mesh_mm3": 92.269,
+  "com_dist_mm": 0.0001
+ },
+ "MirrorM4 Nut#3": {
+  "instance": "MirrorA. Cam-3/MirrorM4 Nut-3",
+  "sw_mm3": 92.0635,
+  "mesh_mm3": 92.269,
+  "com_dist_mm": 0.0001
+ },
+ "MirrorM4 Nut#4": {
+  "instance": "MirrorA. Cam-3/MirrorM4 Nut-4",
+  "sw_mm3": 92.0635,
+  "mesh_mm3": 92.269,
+  "com_dist_mm": 0.0001
+ },
+ "MirrorM4 Washer#1": {
+  "instance": "MirrorA. Cam-3/MirrorM4 Washer-1",
+  "sw_mm3": 22.4486,
+  "mesh_mm3": 22.269,
+  "com_dist_mm": 0.0
+ },
+ "MirrorM4 Washer#2": {
+  "instance": "MirrorA. Cam-3/MirrorM4 Washer-2",
+  "sw_mm3": 22.4486,
+  "mesh_mm3": 22.269,
+  "com_dist_mm": 0.0
+ },
+ "MirrorM4 Washer#3": {
+  "instance": "MirrorA. Cam-3/MirrorM4 Washer-3",
+  "sw_mm3": 22.4486,
+  "mesh_mm3": 22.269,
+  "com_dist_mm": 0.0
+ },
+ "MirrorM4 Washer#4": {
+  "instance": "MirrorA. Cam-3/MirrorM4 Washer-4",
+  "sw_mm3": 22.4486,
+  "mesh_mm3": 22.269,
+  "com_dist_mm": 0.0
+ },
+ "M4x14#1": {
+  "instance": "MirrorA. Cam-3/M4x14-25",
+  "sw_mm3": 314.2788,
+  "mesh_mm3": 311.283,
+  "com_dist_mm": 0.0004
+ },
+ "M4x14#2": {
+  "instance": "MirrorA. Cam-3/M4x14-26",
+  "sw_mm3": 314.2788,
+  "mesh_mm3": 311.283,
+  "com_dist_mm": 0.0004
+ },
+ "M4x14#3": {
+  "instance": "MirrorA. Cam-3/M4x14-27",
+  "sw_mm3": 314.2788,
+  "mesh_mm3": 311.283,
+  "com_dist_mm": 0.0004
+ },
+ "M4x14#4": {
+  "instance": "MirrorA. Cam-3/M4x14-28",
+  "sw_mm3": 314.2788,
+  "mesh_mm3": 311.283,
+  "com_dist_mm": 0.0004
+ },
+ "M4x14#5": {
+  "instance": "A. Cam-1/M4x14-1",
+  "sw_mm3": 314.2788,
+  "mesh_mm3": 311.283,
+  "com_dist_mm": 0.0004
+ },
+ "M4x14#6": {
+  "instance": "A. Cam-1/M4x14-2",
+  "sw_mm3": 314.2788,
+  "mesh_mm3": 311.283,
+  "com_dist_mm": 0.0004
+ },
+ "M4x14#7": {
+  "instance": "A. Cam-1/M4x14-3",
+  "sw_mm3": 314.2788,
+  "mesh_mm3": 311.283,
+  "com_dist_mm": 0.0004
+ },
+ "M4x14#8": {
+  "instance": "A. Cam-1/M4x14-4",
+  "sw_mm3": 314.2788,
+  "mesh_mm3": 311.283,
+  "com_dist_mm": 0.0004
+ },
+ "MirrorLimbClampSpacer#1": {
+  "instance": "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+  "sw_mm3": 628.2354,
+  "mesh_mm3": 629.58,
+  "com_dist_mm": 0.0081
+ },
+ "MirrorLimbClampSpacer#2": {
+  "instance": "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+  "sw_mm3": 628.2354,
+  "mesh_mm3": 629.58,
+  "com_dist_mm": 0.0081
+ },
+ "MirrorM3x8 Countersunk#1": {
+  "instance": "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "MirrorM3x8 Countersunk#2": {
+  "instance": "MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "MirrorM3x8 Countersunk#3": {
+  "instance": "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "MirrorM3x8 Countersunk#4": {
+  "instance": "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "MirrorLimbClamp1_Lower": "no SolidWorks part of this name",
+ "3x10 Dowel#1": {
+  "instance": "MirrorA. Cam-3/3x10 Dowel-1",
+  "sw_mm3": 70.6858,
+  "mesh_mm3": 70.0,
+  "com_dist_mm": 0.0
+ },
+ "3x10 Dowel#2": {
+  "instance": "MirrorA. Cam-3/3x10 Dowel-2",
+  "sw_mm3": 70.6858,
+  "mesh_mm3": 70.0,
+  "com_dist_mm": 0.0
+ },
+ "3x10 Dowel#3": {
+  "instance": "A. Cam-1/3x10 Dowel-1",
+  "sw_mm3": 70.6858,
+  "mesh_mm3": 70.0,
+  "com_dist_mm": 0.0
+ },
+ "3x10 Dowel#4": {
+  "instance": "A. Cam-1/3x10 Dowel-2",
+  "sw_mm3": 70.6858,
+  "mesh_mm3": 70.0,
+  "com_dist_mm": 0.0
+ },
+ "3x10 Dowel#5": {
+  "instance": "A. Slider-1/3x10 Dowel-1",
+  "sw_mm3": 70.6858,
+  "mesh_mm3": 70.0,
+  "com_dist_mm": 0.0
+ },
+ "HK0608#1": {
+  "instance": "MirrorA. Cam-3/HK0608-1",
+  "sw_mm3": 402.1239,
+  "mesh_mm3": 400.29,
+  "com_dist_mm": 0.0
+ },
+ "HK0608#2": {
+  "instance": "A. Cam-1/HK0608-1",
+  "sw_mm3": 402.1239,
+  "mesh_mm3": 400.29,
+  "com_dist_mm": 0.0
+ },
+ "6X25#1": {
+  "instance": "A. Cam-1/6X25-1",
+  "sw_mm3": 704.9111,
+  "mesh_mm3": 698.012,
+  "com_dist_mm": 0.0
+ },
+ "LeftCam#1": {
+  "instance": "A. Cam-1/LeftCam-1",
+  "sw_mm3": 6240.4531,
+  "mesh_mm3": 6247.521,
+  "com_dist_mm": 0.0038
+ },
+ "ExtLimbClamp#1": {
+  "instance": "A. Cam-1/ExtLimbClamp-1",
+  "sw_mm3": 701.4547,
+  "mesh_mm3": 704.11,
+  "com_dist_mm": 0.0006
+ },
+ "ExtLimbClamp#2": {
+  "instance": "A. Cam-1/ExtLimbClamp-2",
+  "sw_mm3": 701.4547,
+  "mesh_mm3": 704.11,
+  "com_dist_mm": 0.0006
+ },
+ "LimbClamp#1": {
+  "instance": "A. Cam-1/LimbClamp-1",
+  "sw_mm3": 4474.2391,
+  "mesh_mm3": 4475.618,
+  "com_dist_mm": 0.0044
+ },
+ "M4 Nut#1": {
+  "instance": "A. Cam-1/M4 Nut-1",
+  "sw_mm3": 92.065,
+  "mesh_mm3": 92.271,
+  "com_dist_mm": 0.0001
+ },
+ "M4 Nut#2": {
+  "instance": "A. Cam-1/M4 Nut-2",
+  "sw_mm3": 92.065,
+  "mesh_mm3": 92.271,
+  "com_dist_mm": 0.0001
+ },
+ "M4 Nut#3": {
+  "instance": "A. Cam-1/M4 Nut-3",
+  "sw_mm3": 92.065,
+  "mesh_mm3": 92.271,
+  "com_dist_mm": 0.0001
+ },
+ "M4 Nut#4": {
+  "instance": "A. Cam-1/M4 Nut-4",
+  "sw_mm3": 92.065,
+  "mesh_mm3": 92.271,
+  "com_dist_mm": 0.0001
+ },
+ "M4 Nut#5": {
+  "instance": "A. Handles-1/M4 Nut-1",
+  "sw_mm3": 92.065,
+  "mesh_mm3": 92.271,
+  "com_dist_mm": 0.0001
+ },
+ "M4 Washer#1": {
+  "instance": "A. Cam-1/M4 Washer-1",
+  "sw_mm3": 22.4486,
+  "mesh_mm3": 22.269,
+  "com_dist_mm": 0.0
+ },
+ "M4 Washer#2": {
+  "instance": "A. Cam-1/M4 Washer-2",
+  "sw_mm3": 22.4486,
+  "mesh_mm3": 22.269,
+  "com_dist_mm": 0.0
+ },
+ "M4 Washer#3": {
+  "instance": "A. Cam-1/M4 Washer-3",
+  "sw_mm3": 22.4486,
+  "mesh_mm3": 22.269,
+  "com_dist_mm": 0.0
+ },
+ "M4 Washer#4": {
+  "instance": "A. Cam-1/M4 Washer-4",
+  "sw_mm3": 22.4486,
+  "mesh_mm3": 22.269,
+  "com_dist_mm": 0.0
+ },
+ "LimbClampSpacer#1": {
+  "instance": "A. Cam-1/LimbClampSpacer-1",
+  "sw_mm3": 628.2354,
+  "mesh_mm3": 629.58,
+  "com_dist_mm": 0.0081
+ },
+ "LimbClampSpacer#2": {
+  "instance": "A. Cam-1/LimbClampSpacer-2",
+  "sw_mm3": 628.2354,
+  "mesh_mm3": 629.58,
+  "com_dist_mm": 0.0081
+ },
+ "M3x8 Countersunk#1": {
+  "instance": "A. Cam-1/M3x8 Countersunk-1",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "M3x8 Countersunk#2": {
+  "instance": "A. Cam-1/M3x8 Countersunk-2",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "M3x8 Countersunk#3": {
+  "instance": "A. Cam-1/M3x8 Countersunk-3",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "M3x8 Countersunk#4": {
+  "instance": "A. Cam-1/M3x8 Countersunk-4",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "M3x8 Countersunk#5": {
+  "instance": "A. Handles-1/M3x8 Countersunk-1",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "M3x8 Countersunk#6": {
+  "instance": "A. Handles-1/M3x8 Countersunk-4",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "M3x8 Countersunk#7": {
+  "instance": "A. Handles-1/M3x8 Countersunk-5",
+  "sw_mm3": 61.2014,
+  "mesh_mm3": 60.43,
+  "com_dist_mm": 0.0062
+ },
+ "LimbClamp_Lower": "no SolidWorks part of this name",
+ "RiserLeft#1": {
+  "instance": "A. Riser-1/RiserLeft-1",
+  "sw_mm3": 34540.8184,
+  "mesh_mm3": 34583.135,
+  "com_dist_mm": 0.006
+ },
+ "RiserRight#1": {
+  "instance": "A. Riser-1/RiserRight-1",
+  "sw_mm3": 34541.13,
+  "mesh_mm3": 34583.073,
+  "com_dist_mm": 0.0058
+ },
+ "TopCylLimbRetainer#1": {
+  "instance": "A. Riser-1/TopCylLimbRetainer-1",
+  "sw_mm3": 4259.861,
+  "mesh_mm3": 4267.487,
+  "com_dist_mm": 0.0192
+ },
+ "TopCylLimbRetainer#2": {
+  "instance": "A. Riser-1/TopCylLimbRetainer-3",
+  "sw_mm3": 4259.861,
+  "mesh_mm3": 4267.486,
+  "com_dist_mm": 0.0192
+ },
+ "BottomCylLimbRetainer#1": {
+  "instance": "A. Riser-1/BottomCylLimbRetainer-1",
+  "sw_mm3": 4697.7076,
+  "mesh_mm3": 4702.691,
+  "com_dist_mm": 0.0128
+ },
+ "BottomCylLimbRetainer#2": {
+  "instance": "A. Riser-1/BottomCylLimbRetainer-2",
+  "sw_mm3": 4697.7076,
+  "mesh_mm3": 4702.692,
+  "com_dist_mm": 0.0128
+ },
+ "FrontLimbHolder#1": {
+  "instance": "A. Riser-1/FrontLimbHolder-1",
+  "sw_mm3": 2340.0432,
+  "mesh_mm3": 2339.404,
+  "com_dist_mm": 0.0001
+ },
+ "FrontLimbHolder#2": {
+  "instance": "A. Riser-1/FrontLimbHolder-2",
+  "sw_mm3": 2340.0432,
+  "mesh_mm3": 2339.404,
+  "com_dist_mm": 0.0001
+ },
+ "RearLimbHolder#1": {
+  "instance": "A. Riser-1/RearLimbHolder-1",
+  "sw_mm3": 10087.7708,
+  "mesh_mm3": 10070.898,
+  "com_dist_mm": 0.0035
+ },
+ "RearLimbHolder#2": {
+  "instance": "A. Riser-1/RearLimbHolder-2",
+  "sw_mm3": 10087.7708,
+  "mesh_mm3": 10070.895,
+  "com_dist_mm": 0.0035
+ },
+ "RiserClamp#1": {
+  "instance": "A. Riser-1/RiserClamp-1",
+  "sw_mm3": 15180.6092,
+  "mesh_mm3": 15180.948,
+  "com_dist_mm": 0.0027
+ },
+ "LimbCushion#1": {
+  "instance": "A. Riser-1/LimbCushion-1",
+  "sw_mm3": 1486.9325,
+  "mesh_mm3": 1480.748,
+  "com_dist_mm": 0.0096
+ },
+ "LimbCushion#2": {
+  "instance": "A. Riser-1/LimbCushion-2",
+  "sw_mm3": 1486.9325,
+  "mesh_mm3": 1480.748,
+  "com_dist_mm": 0.0096
+ },
+ "LimbCushion#3": {
+  "instance": "A. Riser-1/LimbCushion-3",
+  "sw_mm3": 1486.9325,
+  "mesh_mm3": 1480.748,
+  "com_dist_mm": 0.0096
+ },
+ "LimbCushion#4": {
+  "instance": "A. Riser-1/LimbCushion-4",
+  "sw_mm3": 1486.9325,
+  "mesh_mm3": 1480.748,
+  "com_dist_mm": 0.0096
+ },
+ "M4x8#1": {
+  "instance": "A. Riser-1/M4x8-1",
+  "sw_mm3": 238.8805,
+  "mesh_mm3": 236.616,
+  "com_dist_mm": 0.0
+ },
+ "M4x8#2": {
+  "instance": "A. Riser-1/M4x8-2",
+  "sw_mm3": 238.8805,
+  "mesh_mm3": 236.616,
+  "com_dist_mm": 0.0
+ },
+ "M4x8#3": {
+  "instance": "A. Riser-1/M4x8-3",
+  "sw_mm3": 238.8805,
+  "mesh_mm3": 236.616,
+  "com_dist_mm": 0.0
+ },
+ "M4x8#4": {
+  "instance": "A. Riser-1/M4x8-4",
+  "sw_mm3": 238.8805,
+  "mesh_mm3": 236.616,
+  "com_dist_mm": 0.0001
+ },
+ "M4x8#5": {
+  "instance": "A. Riser-1/M4x8-5",
+  "sw_mm3": 238.8805,
+  "mesh_mm3": 236.616,
+  "com_dist_mm": 0.0001
+ },
+ "M4x8#6": {
+  "instance": "A. Riser-1/M4x8-6",
+  "sw_mm3": 238.8805,
+  "mesh_mm3": 236.616,
+  "com_dist_mm": 0.0
+ },
+ "M4x8#7": {
+  "instance": "A. Riser-1/M4x8-7",
+  "sw_mm3": 238.8805,
+  "mesh_mm3": 236.616,
+  "com_dist_mm": 0.0
+ },
+ "M4x8#8": {
+  "instance": "A. Riser-1/M4x8-8",
+  "sw_mm3": 238.8805,
+  "mesh_mm3": 236.616,
+  "com_dist_mm": 0.0001
+ },
+ "M4x8#9": {
+  "instance": "A. Riser-1/M4x8-9",
+  "sw_mm3": 238.8805,
+  "mesh_mm3": 236.616,
+  "com_dist_mm": 0.0
+ },
+ "M4x8#10": {
+  "instance": "A. Riser-1/M4x8-10",
+  "sw_mm3": 238.8805,
+  "mesh_mm3": 236.616,
+  "com_dist_mm": 0.0001
+ },
+ "M4x18#1": {
+  "instance": "A. Riser-1/M4x18-1",
+  "sw_mm3": 364.5443,
+  "mesh_mm3": 361.061,
+  "com_dist_mm": 0.0006
+ },
+ "M4x18#2": {
+  "instance": "A. Riser-1/M4x18-2",
+  "sw_mm3": 364.5443,
+  "mesh_mm3": 361.061,
+  "com_dist_mm": 0.0006
+ },
+ "M4x18#3": {
+  "instance": "A. Riser-1/M4x18-3",
+  "sw_mm3": 364.5443,
+  "mesh_mm3": 361.061,
+  "com_dist_mm": 0.0006
+ },
+ "M4x18#4": {
+  "instance": "A. Riser-1/M4x18-4",
+  "sw_mm3": 364.5443,
+  "mesh_mm3": 361.061,
+  "com_dist_mm": 0.0006
+ },
+ "M4x18#5": {
+  "instance": "A. Riser-1/M4x18-5",
+  "sw_mm3": 364.5443,
+  "mesh_mm3": 361.061,
+  "com_dist_mm": 0.0006
+ },
+ "M4x18#6": {
+  "instance": "A. Riser-1/M4x18-6",
+  "sw_mm3": 364.5443,
+  "mesh_mm3": 361.061,
+  "com_dist_mm": 0.0006
+ },
+ "M4x18#7": {
+  "instance": "A. Riser-1/M4x18-7",
+  "sw_mm3": 364.5443,
+  "mesh_mm3": 361.061,
+  "com_dist_mm": 0.0006
+ },
+ "M4x18#8": {
+  "instance": "A. Riser-1/M4x18-8",
+  "sw_mm3": 364.5443,
+  "mesh_mm3": 361.061,
+  "com_dist_mm": 0.0006
+ },
+ "M3x16#1": {
+  "instance": "A. Riser-1/M3x16-1",
+  "sw_mm3": 173.5469,
+  "mesh_mm3": 171.757,
+  "com_dist_mm": 0.0041
+ },
+ "M3x16#2": {
+  "instance": "A. Riser-1/M3x16-2",
+  "sw_mm3": 173.5469,
+  "mesh_mm3": 171.758,
+  "com_dist_mm": 0.0041
+ },
+ "M3x16#3": {
+  "instance": "A. Riser-1/M3x16-3",
+  "sw_mm3": 173.5469,
+  "mesh_mm3": 171.758,
+  "com_dist_mm": 0.0041
+ },
+ "M3x16#4": {
+  "instance": "A. Riser-1/M3x16-4",
+  "sw_mm3": 173.5469,
+  "mesh_mm3": 171.757,
+  "com_dist_mm": 0.0041
+ },
+ "M3x16#5": {
+  "instance": "A. Riser-1/M3x16-5",
+  "sw_mm3": 173.5469,
+  "mesh_mm3": 171.758,
+  "com_dist_mm": 0.0041
+ },
+ "M3x16#6": {
+  "instance": "A. Riser-1/M3x16-6",
+  "sw_mm3": 173.5469,
+  "mesh_mm3": 171.758,
+  "com_dist_mm": 0.0041
+ },
+ "M5x50#1": {
+  "instance": "A. Riser-1/M5x50-1",
+  "sw_mm3": 1161.2417,
+  "mesh_mm3": 1152.549,
+  "com_dist_mm": 0.0099
+ },
+ "M5x50#2": {
+  "instance": "A. Riser-1/M5x50-2",
+  "sw_mm3": 1161.2417,
+  "mesh_mm3": 1152.55,
+  "com_dist_mm": 0.0099
+ },
+ "M3x8#1": {
+  "instance": "A. Riser-1/M3x8-1",
+  "sw_mm3": 116.9982,
+  "mesh_mm3": 115.758,
+  "com_dist_mm": 0.0029
+ },
+ "M3x8#2": {
+  "instance": "A. Riser-1/M3x8-2",
+  "sw_mm3": 116.9982,
+  "mesh_mm3": 115.758,
+  "com_dist_mm": 0.0029
+ },
+ "M3x8#3": {
+  "instance": "A. Riser-1/M3x8-3",
+  "sw_mm3": 116.9982,
+  "mesh_mm3": 115.758,
+  "com_dist_mm": 0.0029
+ },
+ "M3x8#4": {
+  "instance": "A. Riser-1/M3x8-4",
+  "sw_mm3": 116.9982,
+  "mesh_mm3": 115.758,
+  "com_dist_mm": 0.0029
+ },
+ "M3x8#5": {
+  "instance": "A. Arm-1/M3x8-1",
+  "sw_mm3": 116.9982,
+  "mesh_mm3": 115.758,
+  "com_dist_mm": 0.0029
+ },
+ "M3x8#6": {
+  "instance": "A. Arm-1/M3x8-2",
+  "sw_mm3": 116.9982,
+  "mesh_mm3": 115.758,
+  "com_dist_mm": 0.0029
+ },
+ "25mm Limb#1": {
+  "instance": "A. Riser-1/25mm Limb-1",
+  "sw_mm3": 41446.5274,
+  "mesh_mm3": 41391.623,
+  "com_dist_mm": 0.0051
+ },
+ "25mm Limb#2": {
+  "instance": "A. Riser-1/25mm Limb-2",
+  "sw_mm3": 41446.5274,
+  "mesh_mm3": 41391.623,
+  "com_dist_mm": 0.0051
+ },
+ "25mm Limb#3": {
+  "instance": "A. Riser-1/25mm Limb-3",
+  "sw_mm3": 41446.5274,
+  "mesh_mm3": 41391.617,
+  "com_dist_mm": 0.0051
+ },
+ "25mm Limb#4": {
+  "instance": "A. Riser-1/25mm Limb-4",
+  "sw_mm3": 41446.5274,
+  "mesh_mm3": 41391.617,
+  "com_dist_mm": 0.0051
+ },
+ "M3 Washer#1": {
+  "instance": "A. Riser-1/M3 Washer-1",
+  "sw_mm3": 14.9658,
+  "mesh_mm3": 14.846,
+  "com_dist_mm": 0.0
+ },
+ "M3 Washer#2": {
+  "instance": "A. Riser-1/M3 Washer-2",
+  "sw_mm3": 14.9658,
+  "mesh_mm3": 14.846,
+  "com_dist_mm": 0.0
+ },
+ "M3 Washer#3": {
+  "instance": "A. Riser-1/M3 Washer-3",
+  "sw_mm3": 14.9658,
+  "mesh_mm3": 14.846,
+  "com_dist_mm": 0.0
+ },
+ "M3 Nut#1": {
+  "instance": "A. Riser-1/M3 Nut-1",
+  "sw_mm3": 50.1583,
+  "mesh_mm3": 50.242,
+  "com_dist_mm": 0.0001
+ },
+ "M3 Nut#2": {
+  "instance": "A. Riser-1/M3 Nut-2",
+  "sw_mm3": 50.1583,
+  "mesh_mm3": 50.242,
+  "com_dist_mm": 0.0001
+ },
+ "M3 Nut#3": {
+  "instance": "A. Riser-1/M3 Nut-3",
+  "sw_mm3": 50.1583,
+  "mesh_mm3": 50.242,
+  "com_dist_mm": 0.0001
+ },
+ "M3 Nut#4": {
+  "instance": "A. Slider-1/M3 Nut-1",
+  "sw_mm3": 50.1583,
+  "mesh_mm3": 50.242,
+  "com_dist_mm": 0.0001
+ },
+ "M3 Nut#5": {
+  "instance": "A. Slider-1/M3 Nut-2",
+  "sw_mm3": 50.1583,
+  "mesh_mm3": 50.242,
+  "com_dist_mm": 0.0001
+ },
+ "M4x12 Countersunk#1": {
+  "instance": "A. Riser-1/M4x12 Countersunk-1",
+  "sw_mm3": 183.9301,
+  "mesh_mm3": 181.846,
+  "com_dist_mm": 0.0053
+ },
+ "M4x12 Countersunk#2": {
+  "instance": "A. Riser-1/M4x12 Countersunk-2",
+  "sw_mm3": 183.9301,
+  "mesh_mm3": 181.846,
+  "com_dist_mm": 0.0053
+ },
+ "HandleMiddle#1": {
+  "instance": "A. Handles-1/HandleMiddle-1",
+  "sw_mm3": 34877.7103,
+  "mesh_mm3": 34896.855,
+  "com_dist_mm": 0.0013
+ },
+ "HandleLeft#1": {
+  "instance": "A. Handles-1/HandleLeft-1",
+  "sw_mm3": 62599.5211,
+  "mesh_mm3": 62556.153,
+  "com_dist_mm": 0.0181
+ },
+ "HandleRight#1": {
+  "instance": "A. Handles-1/HandleRight-1",
+  "sw_mm3": 60570.769,
+  "mesh_mm3": 60536.185,
+  "com_dist_mm": 0.0218
+ },
+ "M4x30#1": {
+  "instance": "A. Handles-1/M4x30-1",
+  "sw_mm3": 515.3407,
+  "mesh_mm3": 510.393,
+  "com_dist_mm": 0.001
+ },
+ "M4x30#2": {
+  "instance": "A. Handles-1/M4x30-3",
+  "sw_mm3": 515.3407,
+  "mesh_mm3": 510.393,
+  "com_dist_mm": 0.001
+ },
+ "M4x30#3": {
+  "instance": "A. Handles-1/M4x30-4",
+  "sw_mm3": 515.3407,
+  "mesh_mm3": 510.394,
+  "com_dist_mm": 0.001
+ },
+ "M4x30#4": {
+  "instance": "A. Handles-1/M4x30-5",
+  "sw_mm3": 515.3407,
+  "mesh_mm3": 510.393,
+  "com_dist_mm": 0.001
+ },
+ "M4x30#5": {
+  "instance": "A. Handles-1/M4x30-6",
+  "sw_mm3": 515.3407,
+  "mesh_mm3": 510.393,
+  "com_dist_mm": 0.001
+ },
+ "M4x30#6": {
+  "instance": "A. Handles-1/M4x30-7",
+  "sw_mm3": 515.3407,
+  "mesh_mm3": 510.394,
+  "com_dist_mm": 0.001
+ },
+ "M6x16#1": {
+  "instance": "A. Handles-1/M6x16-1",
+  "sw_mm3": 858.6763,
+  "mesh_mm3": 851.264,
+  "com_dist_mm": 0.0053
+ },
+ "M6x16#2": {
+  "instance": "A. Handles-1/M6x16-2",
+  "sw_mm3": 858.6763,
+  "mesh_mm3": 851.264,
+  "com_dist_mm": 0.0053
+ },
+ "M6x16#3": {
+  "instance": "A. Handles-1/M6x16-3",
+  "sw_mm3": 858.6763,
+  "mesh_mm3": 851.264,
+  "com_dist_mm": 0.0053
+ },
+ "TopHandle#1": {
+  "instance": "A. Handles-1/TopHandle-1",
+  "sw_mm3": 30315.8391,
+  "mesh_mm3": 30271.506,
+  "com_dist_mm": 0.0087
+ },
+ "Tensioner#1": {
+  "instance": "A. Handles-1/Tensioner-1",
+  "sw_mm3": 21310.3713,
+  "mesh_mm3": 21310.425,
+  "com_dist_mm": 0.0051
+ },
+ "CableKnob#1": {
+  "instance": "A. Handles-1/CableKnob-1",
+  "sw_mm3": 294.862,
+  "mesh_mm3": 296.688,
+  "com_dist_mm": 0.0066
+ },
+ "CableKnob#2": {
+  "instance": "A. Handles-1/CableKnob-2",
+  "sw_mm3": 294.862,
+  "mesh_mm3": 296.688,
+  "com_dist_mm": 0.0066
+ },
+ "M6x20 Countersunk#1": {
+  "instance": "A. Handles-1/M6x20 Countersunk-1",
+  "sw_mm3": 675.4331,
+  "mesh_mm3": 668.924,
+  "com_dist_mm": 0.0014
+ },
+ "M6x20 Countersunk#2": {
+  "instance": "A. Handles-1/M6x20 Countersunk-2",
+  "sw_mm3": 675.4331,
+  "mesh_mm3": 668.924,
+  "com_dist_mm": 0.0014
+ },
+ "M6 Washer#1": {
+  "instance": "A. Handles-1/M6 Washer-1",
+  "sw_mm3": 122.8873,
+  "mesh_mm3": 122.481,
+  "com_dist_mm": 0.0
+ },
+ "M6 Washer#2": {
+  "instance": "A. Handles-1/M6 Washer-2",
+  "sw_mm3": 122.8873,
+  "mesh_mm3": 122.481,
+  "com_dist_mm": 0.0
+ },
+ "M6 Nut#1": {
+  "instance": "A. Handles-1/M6 Nut-1",
+  "sw_mm3": 332.5996,
+  "mesh_mm3": 333.497,
+  "com_dist_mm": 0.0
+ },
+ "M6 Nut#2": {
+  "instance": "A. Handles-1/M6 Nut-2",
+  "sw_mm3": 332.5996,
+  "mesh_mm3": 333.497,
+  "com_dist_mm": 0.0
+ },
+ "HandleSwivel#1": {
+  "instance": "A. Handles-1/HandleSwivel-1",
+  "sw_mm3": 35463.6871,
+  "mesh_mm3": 35446.04,
+  "com_dist_mm": 0.0095
+ },
+ "BoltHoldBracket#1": {
+  "instance": "A. Handles-1/BoltHoldBracket-1",
+  "sw_mm3": 1222.8818,
+  "mesh_mm3": 1224.03,
+  "com_dist_mm": 0.0033
+ },
+ "BoltHoldArm#1": {
+  "instance": "A. Handles-1/BoltHoldArm-1",
+  "sw_mm3": 636.6009,
+  "mesh_mm3": 636.491,
+  "com_dist_mm": 0.0048
+ },
+ "M2x4 SetScrew#1": {
+  "instance": "A. Handles-1/M2x4 SetScrew-1",
+  "sw_mm3": 9.9976,
+  "mesh_mm3": 9.881,
+  "com_dist_mm": 0.0015
+ },
+ "BoltHoldSpring#1": {
+  "instance": "A. Handles-1/BoltHoldSpring-1",
+  "sw_mm3": 32.5139,
+  "mesh_mm3": 31.632,
+  "com_dist_mm": 0.0413
+ },
+ "2x10 Dowel#1": {
+  "instance": "A. Handles-1/2x10 Dowel-2",
+  "sw_mm3": 30.556,
+  "mesh_mm3": 30.259,
+  "com_dist_mm": 0.0
+ },
+ "M2x10#1": {
+  "instance": "A. Handles-1/M2x10-1",
+  "sw_mm3": 53.0846,
+  "mesh_mm3": 52.536,
+  "com_dist_mm": 0.0026
+ },
+ "SliderBody_MidPlate2#1": {
+  "instance": "A. Slider-1/SliderBody_MidPlate2-1",
+  "sw_mm3": 8125.0475,
+  "mesh_mm3": 8129.061,
+  "com_dist_mm": 0.008
+ },
+ "SliderBody_MidPlate2#2": {
+  "instance": "A. Slider-1/SliderBody_MidPlate2-2",
+  "sw_mm3": 8125.0475,
+  "mesh_mm3": 8129.061,
+  "com_dist_mm": 0.008
+ },
+ "SliderBody_MidPlateV2#1": {
+  "instance": "A. Slider-1/SliderBody_MidPlateV2-1",
+  "sw_mm3": 12688.2913,
+  "mesh_mm3": 12690.603,
+  "com_dist_mm": 0.0167
+ },
+ "SliderBody_OutPlateV2#1": {
+  "instance": "A. Slider-1/SliderBody_OutPlateV2-1",
+  "sw_mm3": 7867.4841,
+  "mesh_mm3": 7870.013,
+  "com_dist_mm": 0.0184
+ },
+ "FrontSpacer#1": {
+  "instance": "A. Slider-1/FrontSpacer-1",
+  "sw_mm3": 455.03,
+  "mesh_mm3": 455.312,
+  "com_dist_mm": 0.0043
+ },
+ "FrontSpacer#2": {
+  "instance": "A. Slider-1/FrontSpacer-2",
+  "sw_mm3": 455.03,
+  "mesh_mm3": 455.312,
+  "com_dist_mm": 0.0043
+ },
+ "BoltGuide#1": {
+  "instance": "A. Slider-1/BoltGuide-1",
+  "sw_mm3": 3139.0707,
+  "mesh_mm3": 3141.345,
+  "com_dist_mm": 0.0027
+ },
+ "2x2 Oblong Slider#1": {
+  "instance": "A. Slider-1/2x2 Oblong Slider-1",
+  "sw_mm3": 79.2794,
+  "mesh_mm3": 78.95,
+  "com_dist_mm": 0.0029
+ },
+ "2x2 Oblong Slider#2": {
+  "instance": "A. Slider-1/2x2 Oblong Slider-3",
+  "sw_mm3": 79.2794,
+  "mesh_mm3": 78.95,
+  "com_dist_mm": 0.0029
+ },
+ "2x2 Oblong Slider_RearPin_D5": "no SolidWorks part of this name",
+ "FrontLock#1": {
+  "instance": "A. Slider-1/FrontLock-1",
+  "sw_mm3": 1302.514,
+  "mesh_mm3": 1303.266,
+  "com_dist_mm": 0.0042
+ },
+ "PlateSliderV3#1": {
+  "instance": "A. Slider-1/PlateSliderV3-4",
+  "sw_mm3": 959.9656,
+  "mesh_mm3": 959.789,
+  "com_dist_mm": 0.006
+ },
+ "3x33 Dowel#1": {
+  "instance": "A. Slider-1/3x33 Dowel-1",
+  "sw_mm3": 280.1305,
+  "mesh_mm3": 277.838,
+  "com_dist_mm": 0.0083
+ },
+ "3x33 Dowel#2": {
+  "instance": "A. Arm-1/3x33 Dowel-1",
+  "sw_mm3": 280.1305,
+  "mesh_mm3": 277.838,
+  "com_dist_mm": 0.0083
+ },
+ "5x33 Dowel#1": {
+  "instance": "A. Slider-1/5x33 Dowel-2",
+  "sw_mm3": 784.1047,
+  "mesh_mm3": 777.861,
+  "com_dist_mm": 0.0032
+ },
+ "2x1 Oblong Slider Trimmed#1": {
+  "instance": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+  "sw_mm3": 72.8438,
+  "mesh_mm3": 72.509,
+  "com_dist_mm": 0.0031
+ },
+ "4.3x0 Oblong Slider#1": {
+  "instance": "A. Slider-1/4.3x0 Oblong Slider-2",
+  "sw_mm3": 119.9258,
+  "mesh_mm3": 119.526,
+  "com_dist_mm": 0.0045
+ },
+ "4.3x0 Oblong Slider#2": {
+  "instance": "A. Slider-1/4.3x0 Oblong Slider-3",
+  "sw_mm3": 119.9258,
+  "mesh_mm3": 119.526,
+  "com_dist_mm": 0.0045
+ },
+ "MirrorSliderBody_OutPlateV2#1": {
+  "instance": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+  "sw_mm3": 7867.4841,
+  "mesh_mm3": 7870.013,
+  "com_dist_mm": 0.0184
+ },
+ "Mirror2x1 Oblong Slider Trimmed#1": {
+  "instance": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+  "sw_mm3": 72.8438,
+  "mesh_mm3": 72.509,
+  "com_dist_mm": 0.0031
+ },
+ "MirrorSliderBody_MidPlateV2#1": {
+  "instance": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+  "sw_mm3": 12688.2913,
+  "mesh_mm3": 12690.604,
+  "com_dist_mm": 0.0167
+ },
+ "M3x25#1": {
+  "instance": "A. Slider-1/M3x25-1",
+  "sw_mm3": 237.1642,
+  "mesh_mm3": 234.757,
+  "com_dist_mm": 0.0049
+ },
+ "M3x25#2": {
+  "instance": "A. Slider-1/M3x25-2",
+  "sw_mm3": 237.1642,
+  "mesh_mm3": 234.757,
+  "com_dist_mm": 0.0049
+ },
+ "M3x25#3": {
+  "instance": "A. Arm-1/M3x25-1",
+  "sw_mm3": 237.1642,
+  "mesh_mm3": 234.757,
+  "com_dist_mm": 0.0049
+ },
+ "M3x25#4": {
+  "instance": "A. Arm-1/M3x25-2",
+  "sw_mm3": 237.1642,
+  "mesh_mm3": 234.757,
+  "com_dist_mm": 0.0049
+ },
+ "TriggerRight#1": {
+  "instance": "A. Slider-1/TriggerRight-1",
+  "sw_mm3": 3284.2978,
+  "mesh_mm3": 3286.902,
+  "com_dist_mm": 0.0054
+ },
+ "TriggerLeft#1": {
+  "instance": "A. Slider-1/TriggerLeft-1",
+  "sw_mm3": 3396.9581,
+  "mesh_mm3": 3398.584,
+  "com_dist_mm": 0.0086
+ },
+ "Sear#1": {
+  "instance": "A. Slider-1/Sear-1",
+  "sw_mm3": 952.4203,
+  "mesh_mm3": 954.466,
+  "com_dist_mm": 0.0094
+ },
+ "NutV2#1": {
+  "instance": "A. Slider-1/NutV2-1",
+  "sw_mm3": 745.0369,
+  "mesh_mm3": 744.362,
+  "com_dist_mm": 0.0015
+ },
+ "M3x6#1": {
+  "instance": "A. Slider-1/M3x6-1",
+  "sw_mm3": 102.8611,
+  "mesh_mm3": 101.758,
+  "com_dist_mm": 0.0025
+ },
+ "M3x4#1": {
+  "instance": "A. Slider-1/M3x4-1",
+  "sw_mm3": 88.7239,
+  "mesh_mm3": 87.758,
+  "com_dist_mm": 0.002
+ },
+ "PlateSliderV3_M#1": {
+  "instance": "A. Slider-1/PlateSliderV3_M-2",
+  "sw_mm3": 915.3819,
+  "mesh_mm3": 915.713,
+  "com_dist_mm": 0.011
+ },
+ "M2.5x16#1": {
+  "instance": "A. Slider-1/M2.5x16-1",
+  "sw_mm3": 114.3134,
+  "mesh_mm3": 113.167,
+  "com_dist_mm": 0.0023
+ },
+ "SliderSpacer#1": {
+  "instance": "A. Slider-1/SliderSpacer-1",
+  "sw_mm3": 177.6537,
+  "mesh_mm3": 177.147,
+  "com_dist_mm": 0.0017
+ },
+ "IgliCoating#1": {
+  "instance": "A. Slider-1/IgliCoating-1",
+  "sw_mm3": 1195.0859,
+  "mesh_mm3": 1195.205,
+  "com_dist_mm": 0.0038
+ },
+ "IgliCoating#2": {
+  "instance": "A. Slider-1/IgliCoating-7",
+  "sw_mm3": 1195.0859,
+  "mesh_mm3": 1195.205,
+  "com_dist_mm": 0.0038
+ },
+ "M3 4mm Thick Spacer#1": {
+  "instance": "A. Slider-1/M3 4mm Thick Spacer-1",
+  "sw_mm3": 82.9066,
+  "mesh_mm3": 82.102,
+  "com_dist_mm": 0.0
+ },
+ "M5 4mm Thick Spacer#1": {
+  "instance": "A. Slider-1/M5 4mm Thick Spacer-2",
+  "sw_mm3": 119.3491,
+  "mesh_mm3": 118.675,
+  "com_dist_mm": 0.0
+ },
+ "3x7.5 Dowel#1": {
+  "instance": "A. Slider-1/3x7.5 Dowel-1",
+  "sw_mm3": 53.0144,
+  "mesh_mm3": 52.5,
+  "com_dist_mm": 0.0
+ },
+ "3x7.5 Dowel#2": {
+  "instance": "A. Slider-1/3x7.5 Dowel-2",
+  "sw_mm3": 53.0144,
+  "mesh_mm3": 52.5,
+  "com_dist_mm": 0.0
+ },
+ "2x1 Oblong Slider#1": {
+  "instance": "A. Slider-1/2x1 Oblong Slider-4",
+  "sw_mm3": 94.9416,
+  "mesh_mm3": 94.717,
+  "com_dist_mm": 0.0021
+ },
+ "2x1 Oblong Slider#2": {
+  "instance": "A. Slider-1/2x1 Oblong Slider-5",
+  "sw_mm3": 94.9416,
+  "mesh_mm3": 94.717,
+  "com_dist_mm": 0.0021
+ },
+ "TriggerPivotPin#1": {
+  "instance": "A. Slider-1/TriggerPivotPin-1",
+  "sw_mm3": 168.8543,
+  "mesh_mm3": 167.215,
+  "com_dist_mm": 0.0
+ },
+ "TriggerPivotPin#2": {
+  "instance": "A. Slider-1/TriggerPivotPin-2",
+  "sw_mm3": 168.8543,
+  "mesh_mm3": 167.215,
+  "com_dist_mm": 0.0
+ },
+ "TriggerPivotPin#3": {
+  "instance": "A. Slider-1/TriggerPivotPin-3",
+  "sw_mm3": 168.8543,
+  "mesh_mm3": 167.216,
+  "com_dist_mm": 0.0
+ },
+ "SearRollerAxle#1": {
+  "instance": "A. Slider-1/SearRollerAxle-1",
+  "sw_mm3": 32.3584,
+  "mesh_mm3": 32.044,
+  "com_dist_mm": 0.0
+ },
+ "SearRoller#1": {
+  "instance": "A. Slider-1/SearRoller-1",
+  "sw_mm3": 154.6756,
+  "mesh_mm3": 153.446,
+  "com_dist_mm": 0.0
+ },
+ "SearNeedle#1": {
+  "instance": "A. Slider-1/SearNeedle-1",
+  "sw_mm3": 4.5553,
+  "mesh_mm3": 4.511,
+  "com_dist_mm": 0.0
+ },
+ "SearNeedle#2": {
+  "instance": "A. Slider-1/SearNeedle-2",
+  "sw_mm3": 4.5553,
+  "mesh_mm3": 4.511,
+  "com_dist_mm": 0.0
+ },
+ "SearNeedle#3": {
+  "instance": "A. Slider-1/SearNeedle-3",
+  "sw_mm3": 4.5553,
+  "mesh_mm3": 4.511,
+  "com_dist_mm": 0.0
+ },
+ "SearNeedle#4": {
+  "instance": "A. Slider-1/SearNeedle-4",
+  "sw_mm3": 4.5553,
+  "mesh_mm3": 4.511,
+  "com_dist_mm": 0.0
+ },
+ "SearNeedle#5": {
+  "instance": "A. Slider-1/SearNeedle-5",
+  "sw_mm3": 4.5553,
+  "mesh_mm3": 4.511,
+  "com_dist_mm": 0.0
+ },
+ "SearNeedle#6": {
+  "instance": "A. Slider-1/SearNeedle-6",
+  "sw_mm3": 4.5553,
+  "mesh_mm3": 4.511,
+  "com_dist_mm": 0.0
+ },
+ "SearNeedle#7": {
+  "instance": "A. Slider-1/SearNeedle-7",
+  "sw_mm3": 4.5553,
+  "mesh_mm3": 4.511,
+  "com_dist_mm": 0.0
+ },
+ "SearNeedle#8": {
+  "instance": "A. Slider-1/SearNeedle-8",
+  "sw_mm3": 4.5553,
+  "mesh_mm3": 4.511,
+  "com_dist_mm": 0.0
+ },
+ "SearNeedle#9": {
+  "instance": "A. Slider-1/SearNeedle-9",
+  "sw_mm3": 4.5553,
+  "mesh_mm3": 4.511,
+  "com_dist_mm": 0.0
+ },
+ "TriggerReleaseBlock#1": {
+  "instance": "A. Slider-1/TriggerReleaseBlock-1",
+  "sw_mm3": 38.3071,
+  "mesh_mm3": 38.161,
+  "com_dist_mm": 0.0053
+ },
+ "TriggerBlockDowel#1": {
+  "instance": "A. Slider-1/TriggerBlockDowel-1",
+  "sw_mm3": 7.2257,
+  "mesh_mm3": 7.156,
+  "com_dist_mm": 0.0
+ },
+ "StopDowel3x24#1": {
+  "instance": "A. Slider-1/StopDowel3x24-2",
+  "sw_mm3": 168.8543,
+  "mesh_mm3": 167.216,
+  "com_dist_mm": 0.0
+ },
+ "StopDowel3x24#2": {
+  "instance": "A. Slider-1/StopDowel3x24-4",
+  "sw_mm3": 168.8543,
+  "mesh_mm3": 167.216,
+  "com_dist_mm": 0.0
+ },
+ "StopPin2x24#1": {
+  "instance": "A. Slider-1/StopPin2x24-3",
+  "sw_mm3": 78.3052,
+  "mesh_mm3": 77.545,
+  "com_dist_mm": 0.0
+ },
+ "EccentricBush#1": {
+  "instance": "A. Slider-1/EccentricBush-1",
+  "sw_mm3": 102.1678,
+  "mesh_mm3": 101.382,
+  "com_dist_mm": 0.0003
+ },
+ "EccentricBush#2": {
+  "instance": "A. Slider-1/EccentricBush-2",
+  "sw_mm3": 102.1678,
+  "mesh_mm3": 101.382,
+  "com_dist_mm": 0.0003
+ },
+ "SafetyStopBolt#1": {
+  "instance": "A. Slider-1/SafetyStopBolt-1",
+  "sw_mm3": 298.7131,
+  "mesh_mm3": 295.814,
+  "com_dist_mm": 0.0
+ },
+ "TriggerPlunger#1": {
+  "instance": "A. Slider-1/TriggerPlunger-1",
+  "sw_mm3": 45.8536,
+  "mesh_mm3": 45.409,
+  "com_dist_mm": 0.0
+ },
+ "TriggerSpring#1": {
+  "instance": "A. Slider-1/TriggerSpring-1",
+  "sw_mm3": 178.9596,
+  "mesh_mm3": 177.223,
+  "com_dist_mm": 0.0
+ },
+ "SearSpring#1": {
+  "instance": "A. Slider-1/SearSpring-1",
+  "sw_mm3": 164.5172,
+  "mesh_mm3": 163.622,
+  "com_dist_mm": 0.0034
+ },
+ "SafetyBolt#1": {
+  "instance": "A. Slider-1/SafetyBolt-1",
+  "sw_mm3": 310.6098,
+  "mesh_mm3": 307.605,
+  "com_dist_mm": 0.0001
+ },
+ "SafetyDetentWire#1": {
+  "instance": "A. Slider-1/SafetyDetentWire-1",
+  "sw_mm3": 6.9212,
+  "mesh_mm3": 6.864,
+  "com_dist_mm": 0.0016
+ },
+ "NutStopSleeve#1": {
+  "instance": "A. Slider-1/NutStopSleeve-1",
+  "sw_mm3": 276.8136,
+  "mesh_mm3": 274.127,
+  "com_dist_mm": 0.0
+ },
+ "SearSpringSpacerA#1": {
+  "instance": "A. Slider-1/SearSpringSpacerA-1",
+  "sw_mm3": 60.1342,
+  "mesh_mm3": 59.551,
+  "com_dist_mm": 0.0
+ },
+ "SearSpringSpacerB#1": {
+  "instance": "A. Slider-1/SearSpringSpacerB-1",
+  "sw_mm3": 5.1371,
+  "mesh_mm3": 5.087,
+  "com_dist_mm": 0.0
+ },
+ "M2 Washer#1": {
+  "instance": "A. Slider-1/M2 Washer-1",
+  "sw_mm3": 4.7501,
+  "mesh_mm3": 4.704,
+  "com_dist_mm": 0.0
+ },
+ "M2 Washer#2": {
+  "instance": "A. Slider-1/M2 Washer-2",
+  "sw_mm3": 4.7501,
+  "mesh_mm3": 4.704,
+  "com_dist_mm": 0.0
+ },
+ "BackerFlatHSS2x4#1": {
+  "instance": "A. Slider-1/BackerFlatHSS2x4-1",
+  "sw_mm3": 118.4,
+  "mesh_mm3": 118.4,
+  "com_dist_mm": 0.0
+ },
+ "StopBlock98A#1": {
+  "instance": "A. Slider-1/StopBlock98A-1",
+  "sw_mm3": 126.8855,
+  "mesh_mm3": 126.885,
+  "com_dist_mm": 0.0
+ },
+ "PlateArm#1": {
+  "instance": "A. Arm-1/PlateArm-1",
+  "sw_mm3": 15420.0317,
+  "mesh_mm3": 15411.14,
+  "com_dist_mm": 0.0038
+ },
+ "ArmSpacer#1": {
+  "instance": "A. Arm-1/ArmSpacer-1",
+  "sw_mm3": 1096.7926,
+  "mesh_mm3": 1099.843,
+  "com_dist_mm": 0.0064
+ },
+ "PlateArm_ M#1": {
+  "instance": "A. Arm-1/PlateArm_ M-1",
+  "sw_mm3": 15199.725,
+  "mesh_mm3": 15193.06,
+  "com_dist_mm": 0.011
+ },
+ "PlateMidarmV2#1": {
+  "instance": "A. Arm-1/PlateMidarmV2-2",
+  "sw_mm3": 7775.0041,
+  "mesh_mm3": 7762.887,
+  "com_dist_mm": 0.0195
+ },
+ "PlateMidarmV2_M#1": {
+  "instance": "A. Arm-1/PlateMidarmV2_M-1",
+  "sw_mm3": 7575.7061,
+  "mesh_mm3": 7566.431,
+  "com_dist_mm": 0.0185
+ },
+ "3x27 Dowel#1": {
+  "instance": "A. Arm-1/3x27 Dowel-1",
+  "sw_mm3": 190.8518,
+  "mesh_mm3": 189.0,
+  "com_dist_mm": 0.0
+ }
+}

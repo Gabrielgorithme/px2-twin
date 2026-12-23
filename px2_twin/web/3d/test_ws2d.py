@@ -11,6 +11,7 @@ import pytest
 
 V3D = Path(__file__).resolve().parent
 sys.path.insert(0, str(V3D / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from browser_life import Headless  # noqa: E402
 from headless_dump import alive, kill_profile  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
@@ -38,8 +39,7 @@ def test_w2d_files_lf_and_no_external_urls():
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-check")
 def test_ws2d_browser_selftest(twin_server):
-    gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-    hb = Headless(BROWSER, 1600, 1000, gpu, QUIET_FLAGS, tag="px2w2d_")
+    hb = Headless(BROWSER, 1600, 1000, gpu_flags(), QUIET_FLAGS, tag="px2w2d_")
     try:
         c = hb.page()
         c.call("Page.enable")

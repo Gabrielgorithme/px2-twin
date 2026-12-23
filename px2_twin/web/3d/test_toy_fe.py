@@ -15,7 +15,10 @@ same FEStressView.paint. Model against model, every reference computed here (no 
 4. in Play (p2_sized, ?fe=1): the colours follow the lever, the latch, the trigger and the replayed shot through the
    live scales (the material uniforms equal the live entries), the lever-chain parts carry the quiet approximate
    marker, and a scripted Play session adds no FE shader program, compiles nothing and uploads no texture after its
-   warm-up; the default view (no ?play) requests no fe_live.js and shows no such marker.
+   warm-up; the default view (no ?play) requests no fe_live.js and shows no such marker;
+5. Weak point in Play (Gabriel 12-22, "the riser colors don't animate during ringing"): during the ring-down of a shot
+   and of a dry fire the risers' drawn peak, as a share of the part's cycle maximum, moves with clamp_N and the limb
+   strain as the timeline's does at the same instants (WEAK_RING_JS).
 """
 
 from __future__ import annotations
@@ -292,11 +295,67 @@ COUNT_JS = r"""(async () => {
            plateArmScales: scales.size, feMs: (perf.report().stages || {})['toy.fe'] || null };
 })()"""
 
+# 5. Weak point during the ring-down: what Play draws on the risers (the peak's place on the colour scale, from the
+# material's own uniforms) beside the timeline's, at the timeline's own samples after the bolt has left / the string's
+# first stop. gr null: the dry fire.
+WEAK_RING_JS = r"""(async (build, gr, ea) => {
+  const C = await import('/web/3d/cycle.js'), FS = await import('/web/3d/fe_stress.js');
+  const t = PX2V.toy, fe = PX2V.S.feStress, N = ['RiserLeft#1', 'RiserRight#1'];
+  const p = await C.loadTwinTimeline({ build, bolt_gr: gr, dry_fire: gr === null, ea_kN: ea, ringdown: C.TWIN_RINGDOWN });
+  const T = new FS.FEStressView(); T.setCatalog(fe.catalog); T.scales = FS.expandScales(p.fe_scales);
+  t.reset('cocked'); t.frame(0);
+  if (gr !== null) { t.selectBolt(gr); t.loadBolt(); }
+  const w = t.shotWait(gr === null ? 'dry@' + ea : t.shot().loaded.key); if (w) await w;
+  t.frame(1 / 60); t.grab('trigger');
+  for (let k = 1; k <= 40 && !t.fired(); k++) t.frame(1 / 60, null, 4.2 * k / 40);
+  t.release('trigger');
+  const t0 = p.shot.ringdown.audited_end_ms / 1e3;
+  const ring = p.samples.map((s, i) => [i, s.scalars?.time_s?.value]).filter((q) => typeof q[1] === 'number' && q[1] >= t0);
+  const pick = Array.from({ length: 24 }, (_, k) => ring[Math.round((ring.length - 1) * k / 23)]);
+  t.shotAt(pick[0][1]);
+  for (let k = 0; k < 600 && N.some((n) => fe.state[n]?.kind !== 'fe'); k++) { await new Promise((r) => setTimeout(r, 100)); t.shotAt(pick[0][1] + k * 1e-9); }
+  t.shotAt(pick[0][1]);
+  PX2V.setFeColourMode('weak'); // as the More menu does, Play standing still: the first picture is right too
+  const still = fe.state[N[0]].weak?.max_u ?? null;
+  const rows = [];
+  for (const [i, ts] of pick) {
+    t.shotAt(ts);
+    const { r, b } = t.shotCtl.last;
+    const row = { t_ms: ts * 1e3, clamp_N: r.clamp_N, strain: b.limb_strain_pct, parts: {} };
+    for (const n of N) {
+      const st = fe.state[n], U = PX2V.S.parts.find((q) => q.node === n)?.mesh?.material?.userData?.fe;
+      const sum = T.pickSummary(n, p, i), e = T.scaleFor(sum, i), u = T.liveU(n, sum, p, i), max = T.weakMax(n, p).u;
+      const basis = fe.shownData(st.summary)?.basis;
+      const k = st.feMode === 2 ? U.uFeInvAllow.value / basis.invAllow : U.uFeScale.value / (st.scale * st.displayFactor);
+      row.parts[n] = { kind: st.kind, id: st.summary.id, weights: st.weights, scale: st.scale, drawn: st.uLive * k, max_u: st.weak?.max_u ?? null,
+        tl: { id: sum.id, weights: e.weights ?? null, scale: e.scale, drawn: u / max, max_u: max } };
+    }
+    rows.push(row);
+  }
+  const panel = fe.panelHtml(N[0]);
+  PX2V.setFeColourMode('margin');
+  t.reset('rest'); t.frame(0);
+  return { rows, panel, still };
+})(%BUILD%, %GR%, %EA%)"""
+
+# Play replays the shot sim's run, the timeline holds it at its samples: its samples pass beside the run's highest load
+# (measured 12-22: riser maximum u 0.2427 on the timeline, 0.2469 in the run, 1.7 %)
+WEAK_TOL = 0.03
+
 
 def _rel(a, b) -> float:
     if a is None or b is None:
         return 0.0 if a is None and b is None else math.inf
     return abs(a - b) / max(1.0, abs(b))
+
+
+# PLAY-EDGES (TOY-FE-SHOT's auditor, 12-22): READ_JS leaves out a part still loading, so a part that stays grey through the
+# shot was not seen. After settle() the four parts the shot loads through several cases are there, drawn from all of them
+SHOT_PARTS = ("RiserLeft#1", "RiserRight#1", "RearLimbHolder#1", "RearLimbHolder#2")
+
+
+def _shot_parts_missing(parts: dict) -> dict:
+    return {n: parts[n]["mode"] if n in parts else "not painted" for n in SHOT_PARTS if n not in parts or parts[n]["mode"] != 2}
 
 
 def _play_check(name: str, rd: dict) -> list[str]:
@@ -408,6 +467,9 @@ def test_toy_fe(twin_server):
         read("shot_running", frames=(1 / 60,) * 8)
         settle()
         read("shot_running_2", frames=(1 / 600,) * 2)
+        # ---------------------------------------------------- 5: Weak point during the ring-down
+        report["weak_ring"] = {k: c.js(WEAK_RING_JS.replace("%BUILD%", json.dumps(BUILD)).replace("%GR%", json.dumps(g))
+                                       .replace("%EA%", json.dumps(ea))) for k, g in (("250gr", 250), ("dry", None))}
         report["play"] = play
         report["play_errors"] = errs[:40]
         c.js("PX2V.toy.queueDraw(false)")
@@ -451,10 +513,28 @@ def test_toy_fe(twin_server):
     co = P["cocked"]["parts"]
     assert co["Sear#1"]["entry"]["status"] in ("scaled", "exact"), co.get("Sear#1")
     th = P["trigger_held_2deg"]["parts"]
+    assert _shot_parts_missing(P["shot_running_2"]["parts"]) == {}, _shot_parts_missing(P["shot_running_2"]["parts"])
     assert th["Sear#1"]["entry"]["scale"] != co["Sear#1"]["entry"]["scale"], (th["Sear#1"], co["Sear#1"])
     sr = P["shot_running_2"]["parts"]
     assert sr["RiserLeft#1"]["mode"] == 2 and sr["RiserLeft#1"]["entry"]["status"] in ("scaled", "past_yield"), sr.get("RiserLeft#1")
     assert sr["Sear#1"]["entry"]["status"] == "unloaded", sr.get("Sear#1")
+    # 5. Weak point during the ring-down: the risers' drawn state is the timeline's at the same instant and swings with it
+    for run, q in report["weak_ring"].items():
+        for n in ("RiserLeft#1", "RiserRight#1"):
+            drawn, ref = [], []
+            for r in q["rows"]:
+                p, tl = r["parts"][n], r["parts"][n]["tl"]
+                at = (run, n, r)
+                assert p["kind"] == "fe" and p["id"] == tl["id"], at
+                live, want = (p["weights"], tl["weights"]) if tl["weights"] else ([p["scale"]], [tl["scale"]])
+                assert max(abs(a - b) for a, b in zip(live, want, strict=True)) <= 0.01, at  # clamp_N and the limb strain
+                assert abs(p["drawn"] - tl["drawn"]) <= WEAK_TOL, at
+                drawn.append(p["drawn"])
+                ref.append(tl["drawn"])
+            assert max(ref) - min(ref) > 5 * WEAK_TOL, (run, n, ref)  # the reference itself moves
+            assert abs((max(drawn) - min(drawn)) - (max(ref) - min(ref))) <= WEAK_TOL, (run, n, drawn, ref)
+        assert q["still"] == q["rows"][1]["parts"]["RiserLeft#1"]["max_u"], (run, q["still"])  # switched on with Play still
+        assert "after the release" in q["panel"], (run, q["panel"])  # the panel says when the maximum is
     # the counters: no FE program added, no compile, no texture upload per frame
     k = report["counts"]
     assert k["paints"] == k["n"] and k["compiles"] == 0 and k["tex"] == 0 and k["programs"] == 0 and k["textures"] == 0, k

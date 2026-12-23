@@ -23,6 +23,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from headless_dump import dump_dom  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from px2_twin.core.cycle import RigidPose, place_rigid  # noqa: E402
@@ -149,10 +150,10 @@ def page_run(tmp_path_factory, request):
     picks = sorted(set(range(0, n, 12)) | {n - 1} | set(gap[:1] + gap[len(gap) // 2:len(gap) // 2 + 1] + gap[-1:]))
     prof = tmp_path_factory.mktemp("prof")
     out = dump_dom(
-        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-sync",
+        [BROWSER, "--headless=new", *gpu_flags(), "--disable-sync",
          "--disable-extensions", "--disable-features=msImplicitSignin", f"--user-data-dir={prof}",
          "--window-size=1400,900", "--virtual-time-budget=60000", "--dump-dom",
-         f"{base}/web/3d/index.html?selftest=anim&anim_samples={','.join(map(str, picks))}"],
+         f"{base}/web/3d/index.html?selftest=anim&anim_samples={','.join(map(str, picks))}&shadows=0"],  # shadows=0: as SwiftShader, which draws none by itself
         prof, timeout=400,
     )
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)

@@ -1,0 +1,3265 @@
+{
+ "task": "DRAW-STRETCH",
+ "label": "simulated on assumed inputs (p2_sized; string EA, limb thickness, masses)",
+ "script": "docs/strings/DRAW-STRETCH/study.py",
+ "curve": {
+  "draw_from_brace_mm": [
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130,
+   140
+  ],
+  "rigid_curve": [
+   10.68878,
+   17.91207,
+   27.28933,
+   39.59421,
+   55.61735,
+   76.08079,
+   101.54078,
+   132.31845,
+   168.51212,
+   210.12789,
+   259.03258,
+   317.71355,
+   385.4443
+  ],
+  "rigid_curve_hooks": [
+   10.84317,
+   18.20628,
+   27.80192,
+   40.44061,
+   56.95442,
+   78.10529,
+   104.47851,
+   136.40574,
+   173.97606,
+   217.1768,
+   268.35015,
+   329.51847,
+   399.36813
+  ],
+  "ea145_curve": [
+   10.67831,
+   17.8744,
+   27.19083,
+   39.37847,
+   55.19567,
+   75.3214,
+   100.25934,
+   130.2737,
+   165.41075,
+   205.64492,
+   252.2081,
+   308.18536,
+   374.11133
+  ],
+  "ea145_curve_hooks": [
+   10.83239,
+   18.1674,
+   27.69994,
+   40.21645,
+   56.51452,
+   77.30965,
+   103.13013,
+   134.24555,
+   170.68804,
+   212.4088,
+   261.06003,
+   319.30327,
+   387.21768
+  ],
+  "ea170_curve": [
+   10.67984,
+   17.87988,
+   27.20516,
+   39.40982,
+   55.25688,
+   75.43147,
+   100.44474,
+   130.56891,
+   165.85735,
+   206.28874,
+   253.18456,
+   309.5361,
+   375.72609
+  ],
+  "ea170_curve_hooks": [
+   10.83396,
+   18.17305,
+   27.71477,
+   40.24903,
+   56.57837,
+   77.42497,
+   103.32521,
+   134.55732,
+   171.1612,
+   213.09241,
+   262.0979,
+   320.74932,
+   388.92904
+  ],
+  "ea195_curve": [
+   10.68097,
+   17.88397,
+   27.21584,
+   39.43322,
+   55.30257,
+   75.51368,
+   100.58329,
+   130.78966,
+   166.19144,
+   206.77076,
+   253.9155,
+   310.55148,
+   376.93353
+  ],
+  "ea195_curve_hooks": [
+   10.83513,
+   18.17727,
+   27.72584,
+   40.27333,
+   56.62604,
+   77.51111,
+   103.47097,
+   134.79042,
+   171.51533,
+   213.60444,
+   262.8769,
+   321.83659,
+   390.22082
+  ]
+ },
+ "ea_huge_max_dF_N": 0.0,
+ "step_0.5_vs_0.25_max_rel": 0.0,
+ "fine_vs_nominal": {
+  "rigid": {
+   "latch_F": 0.00014,
+   "latch_dU": -0.00065,
+   "latch_strain": -0.0,
+   "rear_F": 0.00018,
+   "rear_dU": -0.00067,
+   "rear_strain": -0.0
+  },
+  "ea170": {
+   "latch_F": 5e-05,
+   "latch_dU": -0.00064,
+   "latch_strain": -0.0,
+   "rear_F": 0.00019,
+   "rear_dU": -0.00066,
+   "rear_strain": -0.0
+  }
+ },
+ "cases": {
+  "rigid": {
+   "case": "rigid",
+   "E_GPa": 37.0,
+   "EA_kN": null,
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.531,
+    "Tp": 31.43653,
+    "Ts": 84.70071,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 389.66577,
+    "Tp": 211.03062,
+    "Ts": 606.55533,
+    "dU_limb": 16.32182,
+    "strain": 0.72538,
+    "strain_total": 0.73283,
+    "phi": 175.60368,
+    "dU_strings": 0.0,
+    "dU": 16.32182
+   },
+   "full": {
+    "x": -183.643,
+    "F": 393.25402,
+    "Tp": 212.68599,
+    "Ts": 610.88082,
+    "dU_limb": 16.52068,
+    "strain": 0.72912,
+    "strain_total": 0.73662,
+    "phi": 174.93088,
+    "dU_strings": 0.0,
+    "dU": 16.52068
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 407.51841,
+    "Tp": 218.59737,
+    "Ts": 627.22377,
+    "dU_limb": 17.06358,
+    "strain": 0.73889,
+    "strain_total": 0.7466,
+    "phi": 173.11615,
+    "dU_strings": 0.0,
+    "dU": 17.06358
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 426.63202,
+    "Tp": 227.4693,
+    "Ts": 649.50573,
+    "dU_limb": 18.11258,
+    "strain": 0.75776,
+    "strain_total": 0.76578,
+    "phi": 169.69648,
+    "dU_strings": 0.0,
+    "dU": 18.11258
+   },
+   "stored_J": 16.52068,
+   "work_energy_diff_J": 0.00203,
+   "peak_hook_N": 393.25402,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 90.20632,
+    "worst_hand_overtravel_N": 67.34273,
+    "worst_hand_hook_N": 93.42292,
+    "hand_peak_whole_travel_N": 93.42292,
+    "hand_peak_xR_B": -156.93515,
+    "hand_peak_draw_mm": 117.04273,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.96,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     72.0,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     90.2,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     14.08,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     78.2,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     67.3,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.758,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     93.4,
+     150.0,
+     "PASS"
+    ]
+   }
+  },
+  "rigid_half": {
+   "case": "rigid_half",
+   "E_GPa": 37.0,
+   "EA_kN": null,
+   "lengths_at": "brace",
+   "draw_step_mm": 0.25,
+   "brace": {
+    "x": -42.531,
+    "Tp": 31.43653,
+    "Ts": 84.70071,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 389.66577,
+    "Tp": 211.03062,
+    "Ts": 606.55533,
+    "dU_limb": 16.32182,
+    "strain": 0.72538,
+    "strain_total": 0.73283,
+    "phi": 175.60368,
+    "dU_strings": 0.0,
+    "dU": 16.32182
+   },
+   "full": {
+    "x": -183.643,
+    "F": 393.25402,
+    "Tp": 212.68599,
+    "Ts": 610.88082,
+    "dU_limb": 16.52068,
+    "strain": 0.72912,
+    "strain_total": 0.73662,
+    "phi": 174.93088,
+    "dU_strings": 0.0,
+    "dU": 16.52068
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 407.51841,
+    "Tp": 218.59737,
+    "Ts": 627.22377,
+    "dU_limb": 17.06358,
+    "strain": 0.73889,
+    "strain_total": 0.7466,
+    "phi": 173.11615,
+    "dU_strings": 0.0,
+    "dU": 17.06358
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 426.63202,
+    "Tp": 227.4693,
+    "Ts": 649.50573,
+    "dU_limb": 18.11258,
+    "strain": 0.75776,
+    "strain_total": 0.76578,
+    "phi": 169.69648,
+    "dU_strings": 0.0,
+    "dU": 18.11258
+   },
+   "stored_J": 16.52068,
+   "work_energy_diff_J": 0.00214,
+   "peak_hook_N": 393.25402,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 90.20619,
+    "worst_hand_overtravel_N": 67.34273,
+    "worst_hand_hook_N": 93.42266,
+    "hand_peak_whole_travel_N": 93.42266,
+    "hand_peak_xR_B": -156.93515,
+    "hand_peak_draw_mm": 117.04273,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.96,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     72.0,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     90.2,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     14.08,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     78.2,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     67.3,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.758,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     93.4,
+     150.0,
+     "PASS"
+    ]
+   }
+  },
+  "ea145": {
+   "case": "ea145",
+   "E_GPa": 37.0,
+   "EA_kN": [
+    145.0,
+    145.0
+   ],
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.531,
+    "Tp": 31.43653,
+    "Ts": 84.70071,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 378.15269,
+    "Tp": 205.54225,
+    "Ts": 590.03567,
+    "dU_limb": 15.51127,
+    "strain": 0.70984,
+    "strain_total": 0.71707,
+    "phi": 175.25666,
+    "stretch_primary_mm": 0.27625,
+    "stretch_cable_mm": 0.58147,
+    "dU_strings": 0.45781,
+    "dU": 15.96907
+   },
+   "full": {
+    "x": -183.643,
+    "F": 381.57314,
+    "Tp": 207.12204,
+    "Ts": 594.08891,
+    "dU_limb": 15.69755,
+    "strain": 0.7134,
+    "strain_total": 0.72068,
+    "phi": 174.58337,
+    "stretch_primary_mm": 0.27876,
+    "stretch_cable_mm": 0.58614,
+    "dU_strings": 0.46436,
+    "dU": 16.16192
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 395.02815,
+    "Tp": 212.67759,
+    "Ts": 609.31065,
+    "dU_limb": 16.19314,
+    "strain": 0.72255,
+    "strain_total": 0.73004,
+    "phi": 172.78502,
+    "stretch_primary_mm": 0.28757,
+    "stretch_cable_mm": 0.60365,
+    "dU_strings": 0.48914,
+    "dU": 16.68228
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 413.40306,
+    "Tp": 221.23083,
+    "Ts": 630.37255,
+    "dU_limb": 17.17386,
+    "strain": 0.74078,
+    "strain_total": 0.74855,
+    "phi": 169.36422,
+    "stretch_primary_mm": 0.30114,
+    "stretch_cable_mm": 0.62789,
+    "dU_strings": 0.52507,
+    "dU": 17.69893
+   },
+   "stored_J": 16.16192,
+   "work_energy_diff_J": 0.00216,
+   "peak_hook_N": 381.57314,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 88.10202,
+    "worst_hand_overtravel_N": 65.27871,
+    "worst_hand_hook_N": 91.04734,
+    "hand_peak_whole_travel_N": 91.04734,
+    "hand_peak_xR_B": -155.04736,
+    "hand_peak_draw_mm": 115.15494,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.57,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     69.8,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     88.1,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     13.64,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     75.8,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     65.3,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.741,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     91.0,
+     150.0,
+     "PASS"
+    ]
+   },
+   "shot": {
+    "EA_kN": 145.0,
+    "E_latch_today_J": 16.32182,
+    "dt_us": {
+     "0.5": {
+      "today": {
+       "v": 44.63134,
+       "KE": 12.26228,
+       "eff": 0.75128,
+       "Tp": 597.20705,
+       "Ts": 1316.04113,
+       "pin": 1686.8683,
+       "clamp": 1424.46605,
+       "T_release": 71.97721,
+       "residual_J": 0.0002,
+       "partition": {
+        "bolt_J": 12.26255,
+        "nock_string_KE_J": 0.40138,
+        "bow_KE_J": 0.52952,
+        "bow_PE_above_brace_J": -0.12888,
+        "string_stretch_J": 2.6048,
+        "damping_and_limb_loss_J": 0.22229,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.43023
+       }
+      },
+      "stretch": {
+       "v": 44.54014,
+       "KE": 12.21222,
+       "eff": 0.78731,
+       "Tp": 576.53971,
+       "Ts": 1248.99038,
+       "pin": 1601.99802,
+       "clamp": 1341.50318,
+       "T_release": 69.0772,
+       "residual_J": 7e-05,
+       "partition": {
+        "bolt_J": 12.21249,
+        "nock_string_KE_J": 0.39974,
+        "bow_KE_J": 0.32051,
+        "bow_PE_above_brace_J": -0.13312,
+        "string_stretch_J": 2.59424,
+        "damping_and_limb_loss_J": 0.16059,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": -0.04327
+       }
+      },
+      "today_EA222.5": {
+       "v": 46.3924,
+       "KE": 13.24906,
+       "eff": 0.81174,
+       "Tp": 645.8523,
+       "Ts": 1415.74862,
+       "pin": 1814.4947,
+       "clamp": 1529.85391,
+       "T_release": 0.0,
+       "residual_J": 4e-05,
+       "partition": {
+        "bolt_J": 13.24932,
+        "nock_string_KE_J": 0.43368,
+        "bow_KE_J": 0.21003,
+        "bow_PE_above_brace_J": -0.13289,
+        "string_stretch_J": 2.11723,
+        "damping_and_limb_loss_J": 0.12671,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.31777
+       }
+      },
+      "static_check": {
+       "model_T_N": 199.22408,
+       "draw_force_T_N": 199.4026,
+       "model_E_J": 15.3596,
+       "draw_force_E_J": 15.36109
+      }
+     },
+     "0.25": {
+      "today": {
+       "v": 44.63133,
+       "KE": 12.26227,
+       "eff": 0.75128,
+       "Tp": 597.20155,
+       "Ts": 1316.02899,
+       "pin": 1686.85304,
+       "clamp": 1424.45296,
+       "T_release": 71.97721,
+       "residual_J": 0.00019,
+       "partition": {
+        "bolt_J": 12.26254,
+        "nock_string_KE_J": 0.40138,
+        "bow_KE_J": 0.53061,
+        "bow_PE_above_brace_J": -0.1289,
+        "string_stretch_J": 2.60372,
+        "damping_and_limb_loss_J": 0.22223,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.43023
+       }
+      },
+      "stretch": {
+       "v": 44.54017,
+       "KE": 12.21223,
+       "eff": 0.78731,
+       "Tp": 576.54441,
+       "Ts": 1249.00058,
+       "pin": 1602.01113,
+       "clamp": 1341.51413,
+       "T_release": 69.0772,
+       "residual_J": 7e-05,
+       "partition": {
+        "bolt_J": 12.21251,
+        "nock_string_KE_J": 0.39974,
+        "bow_KE_J": 0.32143,
+        "bow_PE_above_brace_J": -0.13312,
+        "string_stretch_J": 2.59341,
+        "damping_and_limb_loss_J": 0.16056,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": -0.04327
+       }
+      },
+      "today_EA222.5": {
+       "v": 46.39239,
+       "KE": 13.24905,
+       "eff": 0.81174,
+       "Tp": 645.84568,
+       "Ts": 1415.73433,
+       "pin": 1814.47635,
+       "clamp": 1529.83834,
+       "T_release": 0.0,
+       "residual_J": 3e-05,
+       "partition": {
+        "bolt_J": 13.24932,
+        "nock_string_KE_J": 0.43368,
+        "bow_KE_J": 0.21081,
+        "bow_PE_above_brace_J": -0.13288,
+        "string_stretch_J": 2.11642,
+        "damping_and_limb_loss_J": 0.12668,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.31777
+       }
+      },
+      "static_check": {
+       "model_T_N": 199.22408,
+       "draw_force_T_N": 199.4026,
+       "model_E_J": 15.3596,
+       "draw_force_E_J": 15.36109
+      }
+     }
+    }
+   }
+  },
+  "ea170": {
+   "case": "ea170",
+   "E_GPa": 37.0,
+   "EA_kN": [
+    170.0,
+    170.0
+   ],
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.531,
+    "Tp": 31.43653,
+    "Ts": 84.70071,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 379.77688,
+    "Tp": 206.31664,
+    "Ts": 592.3714,
+    "dU_limb": 15.62589,
+    "strain": 0.71205,
+    "strain_total": 0.71931,
+    "phi": 175.30631,
+    "stretch_primary_mm": 0.23667,
+    "stretch_cable_mm": 0.49825,
+    "dU_strings": 0.39362,
+    "dU": 16.01951
+   },
+   "full": {
+    "x": -183.643,
+    "F": 383.2174,
+    "Tp": 207.90514,
+    "Ts": 596.45753,
+    "dU_limb": 15.8139,
+    "strain": 0.71562,
+    "strain_total": 0.72294,
+    "phi": 174.63308,
+    "stretch_primary_mm": 0.23882,
+    "stretch_cable_mm": 0.50226,
+    "dU_strings": 0.39928,
+    "dU": 16.21318
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 396.79965,
+    "Tp": 213.51812,
+    "Ts": 611.85791,
+    "dU_limb": 16.31604,
+    "strain": 0.72489,
+    "strain_total": 0.73241,
+    "phi": 172.83236,
+    "stretch_primary_mm": 0.24642,
+    "stretch_cable_mm": 0.51738,
+    "dU_strings": 0.42075,
+    "dU": 16.73678
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 415.27689,
+    "Tp": 222.1153,
+    "Ts": 633.0888,
+    "dU_limb": 17.30626,
+    "strain": 0.74321,
+    "strain_total": 0.75102,
+    "phi": 169.41165,
+    "stretch_primary_mm": 0.25806,
+    "stretch_cable_mm": 0.53822,
+    "dU_strings": 0.45176,
+    "dU": 17.75801
+   },
+   "stored_J": 16.21318,
+   "work_energy_diff_J": 0.00208,
+   "peak_hook_N": 383.2174,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 88.39554,
+    "worst_hand_overtravel_N": 65.57145,
+    "worst_hand_hook_N": 91.36953,
+    "hand_peak_whole_travel_N": 91.36953,
+    "hand_peak_xR_B": -155.51931,
+    "hand_peak_draw_mm": 115.62689,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.63,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     70.1,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     88.4,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     13.71,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     76.2,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     65.6,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.743,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     91.4,
+     150.0,
+     "PASS"
+    ]
+   },
+   "shot": {
+    "EA_kN": 170.0,
+    "E_latch_today_J": 16.32182,
+    "dt_us": {
+     "0.5": {
+      "today": {
+       "v": 45.34793,
+       "KE": 12.6592,
+       "eff": 0.7756,
+       "Tp": 616.97211,
+       "Ts": 1356.60896,
+       "pin": 1738.81768,
+       "clamp": 1467.35922,
+       "T_release": 48.21036,
+       "residual_J": 1e-05,
+       "partition": {
+        "bolt_J": 12.65947,
+        "nock_string_KE_J": 0.41437,
+        "bow_KE_J": 0.39151,
+        "bow_PE_above_brace_J": -0.13453,
+        "string_stretch_J": 2.42823,
+        "damping_and_limb_loss_J": 0.16883,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.39395
+       }
+      },
+      "stretch": {
+       "v": 45.23773,
+       "KE": 12.59775,
+       "eff": 0.80621,
+       "Tp": 595.84127,
+       "Ts": 1291.31482,
+       "pin": 1656.05011,
+       "clamp": 1387.60487,
+       "T_release": 46.23752,
+       "residual_J": 0.00011,
+       "partition": {
+        "bolt_J": 12.59803,
+        "nock_string_KE_J": 0.41236,
+        "bow_KE_J": 0.23641,
+        "bow_PE_above_brace_J": -0.1353,
+        "string_stretch_J": 2.40342,
+        "damping_and_limb_loss_J": 0.12276,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": -0.0119
+       }
+      },
+      "today_EA222.5": {
+       "v": 46.3924,
+       "KE": 13.24906,
+       "eff": 0.81174,
+       "Tp": 645.8523,
+       "Ts": 1415.74862,
+       "pin": 1814.4947,
+       "clamp": 1529.85391,
+       "T_release": 0.0,
+       "residual_J": 4e-05,
+       "partition": {
+        "bolt_J": 13.24932,
+        "nock_string_KE_J": 0.43368,
+        "bow_KE_J": 0.21003,
+        "bow_PE_above_brace_J": -0.13289,
+        "string_stretch_J": 2.11723,
+        "damping_and_limb_loss_J": 0.12671,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.31777
+       }
+      },
+      "static_check": {
+       "model_T_N": 200.0381,
+       "draw_force_T_N": 200.16724,
+       "model_E_J": 15.40696,
+       "draw_force_E_J": 15.40836
+      }
+     },
+     "0.25": {
+      "today": {
+       "v": 45.34793,
+       "KE": 12.6592,
+       "eff": 0.7756,
+       "Tp": 616.96984,
+       "Ts": 1356.60397,
+       "pin": 1738.81134,
+       "clamp": 1467.354,
+       "T_release": 48.21036,
+       "residual_J": 2e-05,
+       "partition": {
+        "bolt_J": 12.65947,
+        "nock_string_KE_J": 0.41437,
+        "bow_KE_J": 0.3925,
+        "bow_PE_above_brace_J": -0.13454,
+        "string_stretch_J": 2.42726,
+        "damping_and_limb_loss_J": 0.16879,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.39395
+       }
+      },
+      "stretch": {
+       "v": 45.23777,
+       "KE": 12.59777,
+       "eff": 0.80621,
+       "Tp": 595.85071,
+       "Ts": 1291.33529,
+       "pin": 1656.07647,
+       "clamp": 1387.62681,
+       "T_release": 46.23752,
+       "residual_J": 4e-05,
+       "partition": {
+        "bolt_J": 12.59804,
+        "nock_string_KE_J": 0.41236,
+        "bow_KE_J": 0.23642,
+        "bow_PE_above_brace_J": -0.1353,
+        "string_stretch_J": 2.4035,
+        "damping_and_limb_loss_J": 0.12276,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": -0.0119
+       }
+      },
+      "today_EA222.5": {
+       "v": 46.39239,
+       "KE": 13.24905,
+       "eff": 0.81174,
+       "Tp": 645.84568,
+       "Ts": 1415.73433,
+       "pin": 1814.47635,
+       "clamp": 1529.83834,
+       "T_release": 0.0,
+       "residual_J": 3e-05,
+       "partition": {
+        "bolt_J": 13.24932,
+        "nock_string_KE_J": 0.43368,
+        "bow_KE_J": 0.21081,
+        "bow_PE_above_brace_J": -0.13288,
+        "string_stretch_J": 2.11642,
+        "damping_and_limb_loss_J": 0.12668,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.31777
+       }
+      },
+      "static_check": {
+       "model_T_N": 200.0381,
+       "draw_force_T_N": 200.16724,
+       "model_E_J": 15.40696,
+       "draw_force_E_J": 15.40836
+      }
+     }
+    }
+   }
+  },
+  "ea170_half": {
+   "case": "ea170_half",
+   "E_GPa": 37.0,
+   "EA_kN": [
+    170.0,
+    170.0
+   ],
+   "lengths_at": "brace",
+   "draw_step_mm": 0.25,
+   "brace": {
+    "x": -42.531,
+    "Tp": 31.43653,
+    "Ts": 84.70071,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 379.77688,
+    "Tp": 206.31664,
+    "Ts": 592.3714,
+    "dU_limb": 15.62589,
+    "strain": 0.71205,
+    "strain_total": 0.71931,
+    "phi": 175.30631,
+    "stretch_primary_mm": 0.23667,
+    "stretch_cable_mm": 0.49825,
+    "dU_strings": 0.39362,
+    "dU": 16.01951
+   },
+   "full": {
+    "x": -183.643,
+    "F": 383.2174,
+    "Tp": 207.90514,
+    "Ts": 596.45753,
+    "dU_limb": 15.8139,
+    "strain": 0.71562,
+    "strain_total": 0.72294,
+    "phi": 174.63308,
+    "stretch_primary_mm": 0.23882,
+    "stretch_cable_mm": 0.50226,
+    "dU_strings": 0.39928,
+    "dU": 16.21318
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 396.79965,
+    "Tp": 213.51812,
+    "Ts": 611.85791,
+    "dU_limb": 16.31604,
+    "strain": 0.72489,
+    "strain_total": 0.73241,
+    "phi": 172.83236,
+    "stretch_primary_mm": 0.24642,
+    "stretch_cable_mm": 0.51738,
+    "dU_strings": 0.42075,
+    "dU": 16.73678
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 415.27689,
+    "Tp": 222.1153,
+    "Ts": 633.0888,
+    "dU_limb": 17.30626,
+    "strain": 0.74321,
+    "strain_total": 0.75102,
+    "phi": 169.41165,
+    "stretch_primary_mm": 0.25806,
+    "stretch_cable_mm": 0.53822,
+    "dU_strings": 0.45176,
+    "dU": 17.75801
+   },
+   "stored_J": 16.21318,
+   "work_energy_diff_J": 0.00218,
+   "peak_hook_N": 383.2174,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 88.39525,
+    "worst_hand_overtravel_N": 65.57145,
+    "worst_hand_hook_N": 91.36939,
+    "hand_peak_whole_travel_N": 91.36939,
+    "hand_peak_xR_B": -155.51931,
+    "hand_peak_draw_mm": 115.62689,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.63,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     70.1,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     88.4,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     13.71,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     76.2,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     65.6,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.743,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     91.4,
+     150.0,
+     "PASS"
+    ]
+   }
+  },
+  "rigid_fine": {
+   "case": "rigid_fine",
+   "E_GPa": 37.0,
+   "EA_kN": null,
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.53099,
+    "Tp": 31.43653,
+    "Ts": 84.70065,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 389.6659,
+    "Tp": 211.03069,
+    "Ts": 606.55515,
+    "dU_limb": 16.32117,
+    "strain": 0.72538,
+    "strain_total": 0.73283,
+    "phi": 175.60367,
+    "dU_strings": 0.0,
+    "dU": 16.32117
+   },
+   "full": {
+    "x": -183.643,
+    "F": 393.25411,
+    "Tp": 212.68603,
+    "Ts": 610.88069,
+    "dU_limb": 16.52003,
+    "strain": 0.72912,
+    "strain_total": 0.73662,
+    "phi": 174.93087,
+    "dU_strings": 0.0,
+    "dU": 16.52003
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 407.51844,
+    "Tp": 218.59738,
+    "Ts": 627.2237,
+    "dU_limb": 17.06293,
+    "strain": 0.73889,
+    "strain_total": 0.7466,
+    "phi": 173.11614,
+    "dU_strings": 0.0,
+    "dU": 17.06293
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 426.6322,
+    "Tp": 227.46939,
+    "Ts": 649.50552,
+    "dU_limb": 18.11191,
+    "strain": 0.75776,
+    "strain_total": 0.76578,
+    "phi": 169.69648,
+    "dU_strings": 0.0,
+    "dU": 18.11191
+   },
+   "stored_J": 16.52003,
+   "work_energy_diff_J": 0.00138,
+   "peak_hook_N": 393.25411,
+   "Ls_mm": 166.84687,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 90.20633,
+    "worst_hand_overtravel_N": 67.34274,
+    "worst_hand_hook_N": 93.42293,
+    "hand_peak_whole_travel_N": 93.42293,
+    "hand_peak_xR_B": -156.93515,
+    "hand_peak_draw_mm": 117.04274,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.96,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     72.0,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     90.2,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     14.08,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     78.2,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     67.3,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.758,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     93.4,
+     150.0,
+     "PASS"
+    ]
+   }
+  },
+  "ea170_fine": {
+   "case": "ea170_fine",
+   "E_GPa": 37.0,
+   "EA_kN": [
+    170.0,
+    170.0
+   ],
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.53099,
+    "Tp": 31.43653,
+    "Ts": 84.70065,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 379.77693,
+    "Tp": 206.31666,
+    "Ts": 592.37131,
+    "dU_limb": 15.62525,
+    "strain": 0.71205,
+    "strain_total": 0.71931,
+    "phi": 175.3063,
+    "stretch_primary_mm": 0.23667,
+    "stretch_cable_mm": 0.49825,
+    "dU_strings": 0.39362,
+    "dU": 16.01888
+   },
+   "full": {
+    "x": -183.643,
+    "F": 383.21748,
+    "Tp": 207.90518,
+    "Ts": 596.45741,
+    "dU_limb": 15.81326,
+    "strain": 0.71562,
+    "strain_total": 0.72294,
+    "phi": 174.63307,
+    "stretch_primary_mm": 0.23882,
+    "stretch_cable_mm": 0.50226,
+    "dU_strings": 0.39928,
+    "dU": 16.21255
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 396.79978,
+    "Tp": 213.51818,
+    "Ts": 611.85776,
+    "dU_limb": 16.31539,
+    "strain": 0.72489,
+    "strain_total": 0.73241,
+    "phi": 172.83235,
+    "stretch_primary_mm": 0.24642,
+    "stretch_cable_mm": 0.51738,
+    "dU_strings": 0.42075,
+    "dU": 16.73614
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 415.27707,
+    "Tp": 222.1154,
+    "Ts": 633.08858,
+    "dU_limb": 17.3056,
+    "strain": 0.74321,
+    "strain_total": 0.75102,
+    "phi": 169.41165,
+    "stretch_primary_mm": 0.25806,
+    "stretch_cable_mm": 0.53822,
+    "dU_strings": 0.45176,
+    "dU": 17.75736
+   },
+   "stored_J": 16.21255,
+   "work_energy_diff_J": 0.00144,
+   "peak_hook_N": 383.21748,
+   "Ls_mm": 166.84687,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 88.39556,
+    "worst_hand_overtravel_N": 65.57147,
+    "worst_hand_hook_N": 91.36956,
+    "hand_peak_whole_travel_N": 91.36956,
+    "hand_peak_xR_B": -155.51931,
+    "hand_peak_draw_mm": 115.6269,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.63,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     70.1,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     88.4,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     13.71,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     76.2,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     65.6,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.743,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     91.4,
+     150.0,
+     "PASS"
+    ]
+   }
+  },
+  "ea195": {
+   "case": "ea195",
+   "E_GPa": 37.0,
+   "EA_kN": [
+    195.0,
+    195.0
+   ],
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.531,
+    "Tp": 31.43653,
+    "Ts": 84.70071,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 380.99656,
+    "Tp": 206.89794,
+    "Ts": 594.12401,
+    "dU_limb": 15.7121,
+    "strain": 0.7137,
+    "strain_total": 0.72098,
+    "phi": 175.34353,
+    "stretch_primary_mm": 0.20702,
+    "stretch_cable_mm": 0.43588,
+    "dU_strings": 0.34522,
+    "dU": 16.05732
+   },
+   "full": {
+    "x": -183.643,
+    "F": 384.4566,
+    "Tp": 208.49541,
+    "Ts": 598.24174,
+    "dU_limb": 15.90142,
+    "strain": 0.7173,
+    "strain_total": 0.72464,
+    "phi": 174.67034,
+    "stretch_primary_mm": 0.2089,
+    "stretch_cable_mm": 0.4394,
+    "dU_strings": 0.35021,
+    "dU": 16.25163
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 398.13079,
+    "Tp": 214.14949,
+    "Ts": 613.77066,
+    "dU_limb": 16.40852,
+    "strain": 0.72664,
+    "strain_total": 0.73419,
+    "phi": 172.86785,
+    "stretch_primary_mm": 0.21557,
+    "stretch_cable_mm": 0.45269,
+    "dU_strings": 0.36913,
+    "dU": 16.77765
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 416.68573,
+    "Tp": 222.78012,
+    "Ts": 635.12961,
+    "dU_limb": 17.40592,
+    "strain": 0.74503,
+    "strain_total": 0.75286,
+    "phi": 169.44724,
+    "stretch_primary_mm": 0.22576,
+    "stretch_cable_mm": 0.47096,
+    "dU_strings": 0.3964,
+    "dU": 17.80233
+   },
+   "stored_J": 16.25163,
+   "work_energy_diff_J": 0.00204,
+   "peak_hook_N": 384.4566,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 88.61754,
+    "worst_hand_overtravel_N": 65.79142,
+    "worst_hand_hook_N": 91.61529,
+    "hand_peak_whole_travel_N": 91.61529,
+    "hand_peak_xR_B": -155.51931,
+    "hand_peak_draw_mm": 115.62689,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.67,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     70.4,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     88.6,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     13.75,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     76.4,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     65.8,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.745,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     91.6,
+     150.0,
+     "PASS"
+    ]
+   },
+   "shot": {
+    "EA_kN": 195.0,
+    "E_latch_today_J": 16.32182,
+    "dt_us": {
+     "0.5": {
+      "today": {
+       "v": 45.89921,
+       "KE": 12.96886,
+       "eff": 0.79457,
+       "Tp": 632.86742,
+       "Ts": 1389.23917,
+       "pin": 1780.58375,
+       "clamp": 1501.86341,
+       "T_release": 24.4435,
+       "residual_J": 0.00013,
+       "partition": {
+        "bolt_J": 12.96913,
+        "nock_string_KE_J": 0.42451,
+        "bow_KE_J": 0.29495,
+        "bow_PE_above_brace_J": -0.13512,
+        "string_stretch_J": 2.27063,
+        "damping_and_limb_loss_J": 0.14019,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.35766
+       }
+      },
+      "stretch": {
+       "v": 45.78365,
+       "KE": 12.90364,
+       "eff": 0.82126,
+       "Tp": 611.6906,
+       "Ts": 1325.9918,
+       "pin": 1700.33146,
+       "clamp": 1425.34135,
+       "T_release": 23.17419,
+       "residual_J": 7e-05,
+       "partition": {
+        "bolt_J": 12.90391,
+        "nock_string_KE_J": 0.42237,
+        "bow_KE_J": 0.176,
+        "bow_PE_above_brace_J": -0.13409,
+        "string_stretch_J": 2.23728,
+        "damping_and_limb_loss_J": 0.1037,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.00286
+       }
+      },
+      "today_EA222.5": {
+       "v": 46.3924,
+       "KE": 13.24906,
+       "eff": 0.81174,
+       "Tp": 645.8523,
+       "Ts": 1415.74862,
+       "pin": 1814.4947,
+       "clamp": 1529.85391,
+       "T_release": 0.0,
+       "residual_J": 4e-05,
+       "partition": {
+        "bolt_J": 13.24932,
+        "nock_string_KE_J": 0.43368,
+        "bow_KE_J": 0.21003,
+        "bow_PE_above_brace_J": -0.13289,
+        "string_stretch_J": 2.11723,
+        "damping_and_limb_loss_J": 0.12671,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.31777
+       }
+      },
+      "static_check": {
+       "model_T_N": 200.62965,
+       "draw_force_T_N": 200.73359,
+       "model_E_J": 15.44246,
+       "draw_force_E_J": 15.44377
+      }
+     },
+     "0.25": {
+      "today": {
+       "v": 45.89917,
+       "KE": 12.96884,
+       "eff": 0.79457,
+       "Tp": 632.85514,
+       "Ts": 1389.2122,
+       "pin": 1780.54915,
+       "clamp": 1501.8344,
+       "T_release": 24.4435,
+       "residual_J": 3e-05,
+       "partition": {
+        "bolt_J": 12.9691,
+        "nock_string_KE_J": 0.42451,
+        "bow_KE_J": 0.29493,
+        "bow_PE_above_brace_J": -0.13512,
+        "string_stretch_J": 2.27054,
+        "damping_and_limb_loss_J": 0.14018,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.35766
+       }
+      },
+      "stretch": {
+       "v": 45.78367,
+       "KE": 12.90365,
+       "eff": 0.82126,
+       "Tp": 611.69648,
+       "Ts": 1326.00453,
+       "pin": 1700.34781,
+       "clamp": 1425.35501,
+       "T_release": 23.17419,
+       "residual_J": 8e-05,
+       "partition": {
+        "bolt_J": 12.90392,
+        "nock_string_KE_J": 0.42237,
+        "bow_KE_J": 0.17601,
+        "bow_PE_above_brace_J": -0.13409,
+        "string_stretch_J": 2.23732,
+        "damping_and_limb_loss_J": 0.10371,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.00286
+       }
+      },
+      "today_EA222.5": {
+       "v": 46.39239,
+       "KE": 13.24905,
+       "eff": 0.81174,
+       "Tp": 645.84568,
+       "Ts": 1415.73433,
+       "pin": 1814.47635,
+       "clamp": 1529.83834,
+       "T_release": 0.0,
+       "residual_J": 3e-05,
+       "partition": {
+        "bolt_J": 13.24932,
+        "nock_string_KE_J": 0.43368,
+        "bow_KE_J": 0.21081,
+        "bow_PE_above_brace_J": -0.13288,
+        "string_stretch_J": 2.11642,
+        "damping_and_limb_loss_J": 0.12668,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.31777
+       }
+      },
+      "static_check": {
+       "model_T_N": 200.62965,
+       "draw_force_T_N": 200.73359,
+       "model_E_J": 15.44246,
+       "draw_force_E_J": 15.44377
+      }
+     }
+    }
+   }
+  },
+  "ea222": {
+   "case": "ea222",
+   "E_GPa": 37.0,
+   "EA_kN": [
+    222.5,
+    222.5
+   ],
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.531,
+    "Tp": 31.43653,
+    "Ts": 84.70071,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 382.03117,
+    "Tp": 207.39098,
+    "Ts": 595.60962,
+    "dU_limb": 15.7852,
+    "strain": 0.7151,
+    "strain_total": 0.7224,
+    "phi": 175.37501,
+    "stretch_primary_mm": 0.18194,
+    "stretch_cable_mm": 0.38312,
+    "dU_strings": 0.30409,
+    "dU": 16.08929
+   },
+   "full": {
+    "x": -183.643,
+    "F": 385.51093,
+    "Tp": 208.99779,
+    "Ts": 599.75891,
+    "dU_limb": 15.97566,
+    "strain": 0.71872,
+    "strain_total": 0.72608,
+    "phi": 174.70186,
+    "stretch_primary_mm": 0.1836,
+    "stretch_cable_mm": 0.38623,
+    "dU_strings": 0.3085,
+    "dU": 16.28417
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 399.25913,
+    "Tp": 214.68454,
+    "Ts": 615.39059,
+    "dU_limb": 16.48699,
+    "strain": 0.72813,
+    "strain_total": 0.73569,
+    "phi": 172.89788,
+    "stretch_primary_mm": 0.18948,
+    "stretch_cable_mm": 0.39795,
+    "dU_strings": 0.32524,
+    "dU": 16.81223
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 417.88025,
+    "Tp": 223.34368,
+    "Ts": 636.85881,
+    "dU_limb": 17.4905,
+    "strain": 0.74657,
+    "strain_total": 0.75443,
+    "phi": 169.47735,
+    "stretch_primary_mm": 0.19844,
+    "stretch_cable_mm": 0.41405,
+    "dU_strings": 0.34932,
+    "dU": 17.83982
+   },
+   "stored_J": 16.28417,
+   "work_energy_diff_J": 0.00202,
+   "peak_hook_N": 385.51093,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 88.80588,
+    "worst_hand_overtravel_N": 65.97788,
+    "worst_hand_hook_N": 91.82769,
+    "hand_peak_whole_travel_N": 91.82769,
+    "hand_peak_xR_B": -155.99125,
+    "hand_peak_draw_mm": 116.09884,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.7,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     70.6,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     88.8,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     13.79,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     76.6,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     66.0,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.747,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     91.8,
+     150.0,
+     "PASS"
+    ]
+   },
+   "shot": {
+    "EA_kN": 222.5,
+    "E_latch_today_J": 16.32182,
+    "dt_us": {
+     "0.5": {
+      "today": {
+       "v": 46.3924,
+       "KE": 13.24906,
+       "eff": 0.81174,
+       "Tp": 645.8523,
+       "Ts": 1415.74862,
+       "pin": 1814.4947,
+       "clamp": 1529.85391,
+       "T_release": 0.0,
+       "residual_J": 4e-05,
+       "partition": {
+        "bolt_J": 13.24932,
+        "nock_string_KE_J": 0.43368,
+        "bow_KE_J": 0.21003,
+        "bow_PE_above_brace_J": -0.13289,
+        "string_stretch_J": 2.11723,
+        "damping_and_limb_loss_J": 0.12671,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.31777
+       }
+      },
+      "stretch": {
+       "v": 46.27164,
+       "KE": 13.18017,
+       "eff": 0.83497,
+       "Tp": 625.05521,
+       "Ts": 1355.23637,
+       "pin": 1737.65643,
+       "clamp": 1457.19059,
+       "T_release": 0.0,
+       "residual_J": 7e-05,
+       "partition": {
+        "bolt_J": 13.18044,
+        "nock_string_KE_J": 0.43143,
+        "bow_KE_J": 0.1268,
+        "bow_PE_above_brace_J": -0.13079,
+        "string_stretch_J": 2.0737,
+        "damping_and_limb_loss_J": 0.09715,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.0064
+       }
+      },
+      "today_EA222.5": {
+       "v": 46.3924,
+       "KE": 13.24906,
+       "eff": 0.81174,
+       "Tp": 645.8523,
+       "Ts": 1415.74862,
+       "pin": 1814.4947,
+       "clamp": 1529.85391,
+       "T_release": 0.0,
+       "residual_J": 4e-05,
+       "partition": {
+        "bolt_J": 13.24932,
+        "nock_string_KE_J": 0.43368,
+        "bow_KE_J": 0.21003,
+        "bow_PE_above_brace_J": -0.13289,
+        "string_stretch_J": 2.11723,
+        "damping_and_limb_loss_J": 0.12671,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.31777
+       }
+      },
+      "static_check": {
+       "model_T_N": 201.11931,
+       "draw_force_T_N": 201.20881,
+       "model_E_J": 15.47247,
+       "draw_force_E_J": 15.47371
+      }
+     },
+     "0.25": {
+      "today": {
+       "v": 46.39239,
+       "KE": 13.24905,
+       "eff": 0.81174,
+       "Tp": 645.84568,
+       "Ts": 1415.73433,
+       "pin": 1814.47635,
+       "clamp": 1529.83834,
+       "T_release": 0.0,
+       "residual_J": 3e-05,
+       "partition": {
+        "bolt_J": 13.24932,
+        "nock_string_KE_J": 0.43368,
+        "bow_KE_J": 0.21081,
+        "bow_PE_above_brace_J": -0.13288,
+        "string_stretch_J": 2.11642,
+        "damping_and_limb_loss_J": 0.12668,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.31777
+       }
+      },
+      "stretch": {
+       "v": 46.27168,
+       "KE": 13.18019,
+       "eff": 0.83497,
+       "Tp": 625.06367,
+       "Ts": 1355.25431,
+       "pin": 1737.67945,
+       "clamp": 1457.21007,
+       "T_release": 0.0,
+       "residual_J": 5e-05,
+       "partition": {
+        "bolt_J": 13.18046,
+        "nock_string_KE_J": 0.43143,
+        "bow_KE_J": 0.12743,
+        "bow_PE_above_brace_J": -0.13078,
+        "string_stretch_J": 2.07314,
+        "damping_and_limb_loss_J": 0.09714,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.0064
+       }
+      },
+      "today_EA222.5": {
+       "v": 46.39239,
+       "KE": 13.24905,
+       "eff": 0.81174,
+       "Tp": 645.84568,
+       "Ts": 1415.73433,
+       "pin": 1814.47635,
+       "clamp": 1529.83834,
+       "T_release": 0.0,
+       "residual_J": 3e-05,
+       "partition": {
+        "bolt_J": 13.24932,
+        "nock_string_KE_J": 0.43368,
+        "bow_KE_J": 0.21081,
+        "bow_PE_above_brace_J": -0.13288,
+        "string_stretch_J": 2.11642,
+        "damping_and_limb_loss_J": 0.12668,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.31777
+       }
+      },
+      "static_check": {
+       "model_T_N": 201.11931,
+       "draw_force_T_N": 201.20881,
+       "model_E_J": 15.47247,
+       "draw_force_E_J": 15.47371
+      }
+     }
+    }
+   }
+  },
+  "ea_huge": {
+   "case": "ea_huge",
+   "E_GPa": 37.0,
+   "EA_kN": [
+    1000000000.0,
+    1000000000.0
+   ],
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.531,
+    "Tp": 31.43653,
+    "Ts": 84.70071,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 389.66577,
+    "Tp": 211.03062,
+    "Ts": 606.55532,
+    "dU_limb": 16.32182,
+    "strain": 0.72538,
+    "strain_total": 0.73283,
+    "phi": 175.60368,
+    "stretch_primary_mm": 0.0,
+    "stretch_cable_mm": 0.0,
+    "dU_strings": 0.0,
+    "dU": 16.32182
+   },
+   "full": {
+    "x": -183.643,
+    "F": 393.25402,
+    "Tp": 212.68599,
+    "Ts": 610.88082,
+    "dU_limb": 16.52068,
+    "strain": 0.72912,
+    "strain_total": 0.73662,
+    "phi": 174.93088,
+    "stretch_primary_mm": 0.0,
+    "stretch_cable_mm": 0.0,
+    "dU_strings": 0.0,
+    "dU": 16.52068
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 407.51841,
+    "Tp": 218.59737,
+    "Ts": 627.22377,
+    "dU_limb": 17.06358,
+    "strain": 0.73889,
+    "strain_total": 0.7466,
+    "phi": 173.11615,
+    "stretch_primary_mm": 0.0,
+    "stretch_cable_mm": 0.0,
+    "dU_strings": 0.0,
+    "dU": 17.06358
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 426.63202,
+    "Tp": 227.4693,
+    "Ts": 649.50573,
+    "dU_limb": 18.11258,
+    "strain": 0.75776,
+    "strain_total": 0.76578,
+    "phi": 169.69648,
+    "stretch_primary_mm": 0.0,
+    "stretch_cable_mm": 0.0,
+    "dU_strings": 0.0,
+    "dU": 18.11258
+   },
+   "stored_J": 16.52068,
+   "work_energy_diff_J": 0.00203,
+   "peak_hook_N": 393.25402,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 90.20632,
+    "worst_hand_overtravel_N": 67.34273,
+    "worst_hand_hook_N": 93.42292,
+    "hand_peak_whole_travel_N": 93.42292,
+    "hand_peak_xR_B": -156.93515,
+    "hand_peak_draw_mm": 117.04273,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.96,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     72.0,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     90.2,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     14.08,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     78.2,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     67.3,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.758,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     93.4,
+     150.0,
+     "PASS"
+    ]
+   }
+  },
+  "ea170_slack": {
+   "case": "ea170_slack",
+   "E_GPa": 37.0,
+   "EA_kN": [
+    170.0,
+    170.0
+   ],
+   "lengths_at": "slack",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.53693,
+    "Tp": 31.09796,
+    "Ts": 83.86166,
+    "strain": 0.16359
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 378.17891,
+    "Tp": 205.55449,
+    "Ts": 590.07753,
+    "dU_limb": 15.52974,
+    "strain": 0.70988,
+    "strain_total": 0.71711,
+    "phi": 175.26243,
+    "stretch_primary_mm": 0.27819,
+    "stretch_cable_mm": 0.57913,
+    "dU_strings": 0.3907,
+    "dU": 15.92044
+   },
+   "full": {
+    "x": -183.643,
+    "F": 381.61265,
+    "Tp": 207.14059,
+    "Ts": 594.15012,
+    "dU_limb": 15.71698,
+    "strain": 0.71345,
+    "strain_total": 0.72074,
+    "phi": 174.58947,
+    "stretch_primary_mm": 0.28033,
+    "stretch_cable_mm": 0.58313,
+    "dU_strings": 0.39632,
+    "dU": 16.1133
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 395.12116,
+    "Tp": 212.72144,
+    "Ts": 609.44912,
+    "dU_limb": 16.21622,
+    "strain": 0.72268,
+    "strain_total": 0.73016,
+    "phi": 172.79231,
+    "stretch_primary_mm": 0.28789,
+    "stretch_cable_mm": 0.59815,
+    "dU_strings": 0.41757,
+    "dU": 16.63379
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 413.57092,
+    "Tp": 221.30972,
+    "Ts": 630.6219,
+    "dU_limb": 17.20239,
+    "strain": 0.741,
+    "strain_total": 0.74878,
+    "phi": 169.37286,
+    "stretch_primary_mm": 0.29951,
+    "stretch_cable_mm": 0.61893,
+    "dU_strings": 0.44838,
+    "dU": 17.65077
+   },
+   "stored_J": 16.1133,
+   "work_energy_diff_J": 0.00214,
+   "peak_hook_N": 381.61265,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 87.91117,
+    "worst_hand_overtravel_N": 65.29408,
+    "worst_hand_hook_N": 90.85919,
+    "hand_peak_whole_travel_N": 90.85919,
+    "hand_peak_xR_B": -155.04845,
+    "hand_peak_draw_mm": 115.1501,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.57,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     69.9,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     87.9,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     13.65,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     75.8,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     65.3,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.741,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     90.9,
+     150.0,
+     "PASS"
+    ]
+   }
+  },
+  "strands13": {
+   "case": "strands13",
+   "E_GPa": 37.0,
+   "EA_kN": [
+    130.0,
+    182.0
+   ],
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.531,
+    "Tp": 31.43653,
+    "Ts": 84.70071,
+    "strain": 0.16527
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 379.85265,
+    "Tp": 206.34539,
+    "Ts": 592.59543,
+    "dU_limb": 15.6345,
+    "strain": 0.71221,
+    "strain_total": 0.71948,
+    "phi": 175.4525,
+    "stretch_primary_mm": 0.30955,
+    "stretch_cable_mm": 0.46561,
+    "dU_strings": 0.38896,
+    "dU": 16.02346
+   },
+   "full": {
+    "x": -183.643,
+    "F": 383.28964,
+    "Tp": 207.93156,
+    "Ts": 596.68768,
+    "dU_limb": 15.82258,
+    "strain": 0.71579,
+    "strain_total": 0.72311,
+    "phi": 174.78061,
+    "stretch_primary_mm": 0.31236,
+    "stretch_cable_mm": 0.46936,
+    "dU_strings": 0.39458,
+    "dU": 16.21717
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 396.87071,
+    "Tp": 213.54287,
+    "Ts": 612.10711,
+    "dU_limb": 16.32511,
+    "strain": 0.72506,
+    "strain_total": 0.73258,
+    "phi": 172.98435,
+    "stretch_primary_mm": 0.32229,
+    "stretch_cable_mm": 0.4835,
+    "dU_strings": 0.41586,
+    "dU": 16.74097
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 415.32057,
+    "Tp": 222.12329,
+    "Ts": 633.36849,
+    "dU_limb": 17.3156,
+    "strain": 0.74338,
+    "strain_total": 0.75119,
+    "phi": 169.571,
+    "stretch_primary_mm": 0.33747,
+    "stretch_cable_mm": 0.50299,
+    "dU_strings": 0.44675,
+    "dU": 17.76234
+   },
+   "stored_J": 16.21717,
+   "work_energy_diff_J": 0.00208,
+   "peak_hook_N": 383.28964,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 88.42575,
+    "worst_hand_overtravel_N": 65.58319,
+    "worst_hand_hook_N": 91.40284,
+    "hand_peak_whole_travel_N": 91.40284,
+    "hand_peak_xR_B": -155.51931,
+    "hand_peak_draw_mm": 115.62689,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.63,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     70.2,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     88.4,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     13.71,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     76.2,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     65.6,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.743,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     91.4,
+     150.0,
+     "PASS"
+    ]
+   }
+  },
+  "ea170_tuned": {
+   "case": "ea170_tuned",
+   "E_GPa": 37.0,
+   "EA_kN": [
+    170.0,
+    170.0
+   ],
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "cable_change_mm": -0.59443,
+   "brace": {
+    "x": -42.58901,
+    "Tp": 33.55495,
+    "Ts": 89.63855,
+    "strain": 0.17541
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 389.6231,
+    "Tp": 210.98976,
+    "Ts": 606.821,
+    "dU_limb": 16.22439,
+    "strain": 0.7255,
+    "strain_total": 0.73294,
+    "phi": 176.06078,
+    "stretch_primary_mm": 0.24013,
+    "stretch_cable_mm": 0.50578,
+    "dU_strings": 0.41098,
+    "dU": 16.63537
+   },
+   "full": {
+    "x": -183.643,
+    "F": 393.11312,
+    "Tp": 212.5966,
+    "Ts": 611.03763,
+    "dU_limb": 16.41726,
+    "strain": 0.72912,
+    "strain_total": 0.73662,
+    "phi": 175.38607,
+    "stretch_primary_mm": 0.24231,
+    "stretch_cable_mm": 0.50991,
+    "dU_strings": 0.41692,
+    "dU": 16.83419
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 407.02606,
+    "Tp": 218.33957,
+    "Ts": 626.93097,
+    "dU_limb": 16.93718,
+    "strain": 0.73846,
+    "strain_total": 0.74617,
+    "phi": 173.56371,
+    "stretch_primary_mm": 0.25008,
+    "stretch_cable_mm": 0.52545,
+    "dU_strings": 0.43951,
+    "dU": 17.37669
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 425.58879,
+    "Tp": 226.94342,
+    "Ts": 648.59894,
+    "dU_limb": 17.95204,
+    "strain": 0.75674,
+    "strain_total": 0.76475,
+    "phi": 170.13695,
+    "stretch_primary_mm": 0.26172,
+    "stretch_cable_mm": 0.54664,
+    "dU_strings": 0.47173,
+    "dU": 18.42377
+   },
+   "stored_J": 16.83419,
+   "work_energy_diff_J": 0.00207,
+   "peak_hook_N": 393.11312,
+   "Ls_mm": 166.25243,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 91.5292,
+    "worst_hand_overtravel_N": 67.26137,
+    "worst_hand_hook_N": 94.7308,
+    "hand_peak_whole_travel_N": 94.7308,
+    "hand_peak_xR_B": -156.00154,
+    "hand_peak_draw_mm": 116.05111,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.95,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     72.0,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     91.5,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     14.05,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     78.0,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     67.3,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.757,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     94.7,
+     150.0,
+     "PASS"
+    ]
+   },
+   "shot": {
+    "EA_kN": 170.0,
+    "E_latch_today_J": 16.94811,
+    "dt_us": {
+     "0.5": {
+      "today": {
+       "v": 46.02609,
+       "KE": 13.04066,
+       "eff": 0.76945,
+       "Tp": 643.37679,
+       "Ts": 1405.05155,
+       "pin": 1803.63781,
+       "clamp": 1520.25064,
+       "T_release": 51.21793,
+       "residual_J": 3e-05,
+       "partition": {
+        "bolt_J": 13.04092,
+        "nock_string_KE_J": 0.42623,
+        "bow_KE_J": 0.45075,
+        "bow_PE_above_brace_J": -0.13727,
+        "string_stretch_J": 2.57248,
+        "damping_and_limb_loss_J": 0.18477,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.41019
+       }
+      },
+      "stretch": {
+       "v": 45.92625,
+       "KE": 12.98415,
+       "eff": 0.80029,
+       "Tp": 622.04491,
+       "Ts": 1337.38616,
+       "pin": 1717.87496,
+       "clamp": 1436.7224,
+       "T_release": 49.22941,
+       "residual_J": 2e-05,
+       "partition": {
+        "bolt_J": 12.98442,
+        "nock_string_KE_J": 0.42439,
+        "bow_KE_J": 0.26922,
+        "bow_PE_above_brace_J": -0.13942,
+        "string_stretch_J": 2.56456,
+        "damping_and_limb_loss_J": 0.13479,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": -0.01359
+       }
+      },
+      "today_EA222.5": {
+       "v": 47.11614,
+       "KE": 13.66566,
+       "eff": 0.80632,
+       "Tp": 675.19838,
+       "Ts": 1469.7196,
+       "pin": 1886.57139,
+       "clamp": 1588.59423,
+       "T_release": 0.76184,
+       "residual_J": 4e-05,
+       "partition": {
+        "bolt_J": 13.66592,
+        "nock_string_KE_J": 0.44666,
+        "bow_KE_J": 0.2498,
+        "bow_PE_above_brace_J": -0.13898,
+        "string_stretch_J": 2.25495,
+        "damping_and_limb_loss_J": 0.13743,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.33233
+       }
+      },
+      "static_check": {
+       "model_T_N": 204.62087,
+       "draw_force_T_N": 204.74376,
+       "model_E_J": 16.00266,
+       "draw_force_E_J": 16.00374
+      }
+     },
+     "0.25": {
+      "today": {
+       "v": 46.02609,
+       "KE": 13.04065,
+       "eff": 0.76945,
+       "Tp": 643.37607,
+       "Ts": 1405.05009,
+       "pin": 1803.6362,
+       "clamp": 1520.24894,
+       "T_release": 51.21793,
+       "residual_J": 4e-05,
+       "partition": {
+        "bolt_J": 13.04092,
+        "nock_string_KE_J": 0.42623,
+        "bow_KE_J": 0.45074,
+        "bow_PE_above_brace_J": -0.13727,
+        "string_stretch_J": 2.57247,
+        "damping_and_limb_loss_J": 0.18477,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.41019
+       }
+      },
+      "stretch": {
+       "v": 45.92626,
+       "KE": 12.98415,
+       "eff": 0.80029,
+       "Tp": 622.04607,
+       "Ts": 1337.38866,
+       "pin": 1717.87817,
+       "clamp": 1436.72517,
+       "T_release": 49.22941,
+       "residual_J": 2e-05,
+       "partition": {
+        "bolt_J": 12.98442,
+        "nock_string_KE_J": 0.42439,
+        "bow_KE_J": 0.26922,
+        "bow_PE_above_brace_J": -0.13942,
+        "string_stretch_J": 2.56457,
+        "damping_and_limb_loss_J": 0.13479,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": -0.01359
+       }
+      },
+      "today_EA222.5": {
+       "v": 47.11614,
+       "KE": 13.66566,
+       "eff": 0.80632,
+       "Tp": 675.19699,
+       "Ts": 1469.71634,
+       "pin": 1886.5672,
+       "clamp": 1588.59089,
+       "T_release": 0.76184,
+       "residual_J": 3e-05,
+       "partition": {
+        "bolt_J": 13.66593,
+        "nock_string_KE_J": 0.44666,
+        "bow_KE_J": 0.25068,
+        "bow_PE_above_brace_J": -0.13898,
+        "string_stretch_J": 2.25408,
+        "damping_and_limb_loss_J": 0.13739,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.33233
+       }
+      },
+      "static_check": {
+       "model_T_N": 204.62087,
+       "draw_force_T_N": 204.74376,
+       "model_E_J": 16.00266,
+       "draw_force_E_J": 16.00374
+      }
+     }
+    }
+   }
+  },
+  "rigid_E35": {
+   "case": "rigid_E35",
+   "E_GPa": 35.0,
+   "EA_kN": null,
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.53091,
+    "Tp": 29.76625,
+    "Ts": 80.20033,
+    "strain": 0.16547
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 368.87592,
+    "Tp": 199.7724,
+    "Ts": 574.19595,
+    "dU_limb": 15.44596,
+    "strain": 0.72593,
+    "strain_total": 0.73338,
+    "phi": 175.60378,
+    "dU_strings": 0.0,
+    "dU": 15.44596
+   },
+   "full": {
+    "x": -183.643,
+    "F": 372.25058,
+    "Tp": 201.32741,
+    "Ts": 578.25607,
+    "dU_limb": 15.63411,
+    "strain": 0.72963,
+    "strain_total": 0.73713,
+    "phi": 174.93098,
+    "dU_strings": 0.0,
+    "dU": 15.63411
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 385.72941,
+    "Tp": 206.91032,
+    "Ts": 593.68953,
+    "dU_limb": 16.14788,
+    "strain": 0.73935,
+    "strain_total": 0.74707,
+    "phi": 173.11627,
+    "dU_strings": 0.0,
+    "dU": 16.14788
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 403.81585,
+    "Tp": 215.30517,
+    "Ts": 614.77216,
+    "dU_limb": 17.14079,
+    "strain": 0.75823,
+    "strain_total": 0.76625,
+    "phi": 169.69663,
+    "dU_strings": 0.0,
+    "dU": 17.14079
+   },
+   "stored_J": 15.63411,
+   "work_energy_diff_J": 0.00246,
+   "peak_hook_N": 372.25058,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 85.38114,
+    "worst_hand_overtravel_N": 63.74208,
+    "worst_hand_hook_N": 88.38718,
+    "hand_peak_whole_travel_N": 88.38718,
+    "hand_peak_xR_B": -156.46319,
+    "hand_peak_draw_mm": 116.57086,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     12.26,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     68.1,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     85.4,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     13.33,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     74.1,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     63.7,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.758,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     88.4,
+     150.0,
+     "PASS"
+    ]
+   }
+  },
+  "ea170_E35": {
+   "case": "ea170_E35",
+   "E_GPa": 35.0,
+   "EA_kN": [
+    170.0,
+    170.0
+   ],
+   "lengths_at": "brace",
+   "draw_step_mm": 0.5,
+   "brace": {
+    "x": -42.53091,
+    "Tp": 29.76625,
+    "Ts": 80.20033,
+    "strain": 0.16547
+   },
+   "latch": {
+    "x": -183.135,
+    "F": 359.94641,
+    "Tp": 195.51222,
+    "Ts": 561.38279,
+    "dU_limb": 14.82094,
+    "strain": 0.71318,
+    "strain_total": 0.72045,
+    "phi": 175.3219,
+    "stretch_primary_mm": 0.22431,
+    "stretch_cable_mm": 0.47226,
+    "dU_strings": 0.35353,
+    "dU": 15.17447
+   },
+   "full": {
+    "x": -183.643,
+    "F": 363.26823,
+    "Tp": 197.05088,
+    "Ts": 565.35286,
+    "dU_limb": 14.99953,
+    "strain": 0.71688,
+    "strain_total": 0.72421,
+    "phi": 174.64865,
+    "stretch_primary_mm": 0.22639,
+    "stretch_cable_mm": 0.47615,
+    "dU_strings": 0.35873,
+    "dU": 15.35826
+   },
+   "full_hooks": {
+    "x": -183.643,
+    "F": 376.15066,
+    "Tp": 202.37441,
+    "Ts": 579.96449,
+    "dU_limb": 15.47682,
+    "strain": 0.72616,
+    "strain_total": 0.73369,
+    "phi": 172.84724,
+    "stretch_primary_mm": 0.2336,
+    "stretch_cable_mm": 0.49049,
+    "dU_strings": 0.37804,
+    "dU": 15.85486
+   },
+   "rear": {
+    "x": -186.15858,
+    "F": 393.62711,
+    "Tp": 210.50157,
+    "Ts": 600.04316,
+    "dU_limb": 16.41685,
+    "strain": 0.74443,
+    "strain_total": 0.75226,
+    "phi": 169.42661,
+    "stretch_primary_mm": 0.2446,
+    "stretch_cable_mm": 0.5102,
+    "dU_strings": 0.40583,
+    "dU": 16.82268
+   },
+   "stored_J": 15.35826,
+   "work_energy_diff_J": 0.00261,
+   "peak_hook_N": 363.26823,
+   "Ls_mm": 166.84686,
+   "checks": {
+    "draw_strain": "PASS",
+    "draw_brace_tension": "PASS",
+    "draw_brace_cable_tension": "PASS",
+    "draw_work_energy": "PASS"
+   },
+   "hand": {
+    "worst_hand_N": 83.75397,
+    "worst_hand_overtravel_N": 62.15919,
+    "worst_hand_hook_N": 86.58648,
+    "hand_peak_whole_travel_N": 86.58648,
+    "hand_peak_xR_B": -155.51929,
+    "hand_peak_draw_mm": 115.62696,
+    "hand_peak_kink_y_B": 4.4
+   },
+   "cs_checks": {
+    "carriage_flank_pressure": [
+     11.97,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending": [
+     66.5,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force": [
+     83.8,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam": [
+     true,
+     true,
+     "PASS"
+    ],
+    "lever_full_draw_angle": [
+     134.0,
+     112.0,
+     "WARN"
+    ],
+    "carriage_flank_pressure_rear_stop": [
+     12.99,
+     60.0,
+     "PASS"
+    ],
+    "carriage_pin_bending_rear_stop": [
+     72.2,
+     500.0,
+     "PASS"
+    ],
+    "carriage_hand_force_rear_stop": [
+     62.2,
+     150.0,
+     "PASS"
+    ],
+    "carriage_no_jam_rear_stop": [
+     true,
+     true,
+     "PASS"
+    ],
+    "draw_strain_rear_stop": [
+     0.744,
+     1.5,
+     "PASS"
+    ],
+    "carriage_hand_force_hooks": [
+     86.6,
+     150.0,
+     "PASS"
+    ]
+   },
+   "shot": {
+    "EA_kN": 170.0,
+    "E_latch_today_J": 15.44596,
+    "dt_us": {
+     "0.5": {
+      "today": {
+       "v": 44.33914,
+       "KE": 12.10224,
+       "eff": 0.78352,
+       "Tp": 589.9334,
+       "Ts": 1296.50386,
+       "pin": 1661.74402,
+       "clamp": 1402.17613,
+       "T_release": 36.85442,
+       "residual_J": 3e-05,
+       "partition": {
+        "bolt_J": 12.10251,
+        "nock_string_KE_J": 0.39614,
+        "bow_KE_J": 0.33463,
+        "bow_PE_above_brace_J": -0.12803,
+        "string_stretch_J": 2.23392,
+        "damping_and_limb_loss_J": 0.14689,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.3599
+       }
+      },
+      "stretch": {
+       "v": 44.22865,
+       "KE": 12.042,
+       "eff": 0.8125,
+       "Tp": 569.91401,
+       "Ts": 1235.50824,
+       "pin": 1584.39305,
+       "clamp": 1327.93875,
+       "T_release": 35.28001,
+       "residual_J": 0.00011,
+       "partition": {
+        "bolt_J": 12.04228,
+        "nock_string_KE_J": 0.39417,
+        "bow_KE_J": 0.1998,
+        "bow_PE_above_brace_J": -0.12795,
+        "string_stretch_J": 2.20954,
+        "damping_and_limb_loss_J": 0.10736,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": -0.00429
+       }
+      },
+      "today_EA222.5": {
+       "v": 45.32558,
+       "KE": 12.64672,
+       "eff": 0.81877,
+       "Tp": 615.48409,
+       "Ts": 1348.71988,
+       "pin": 1728.54412,
+       "clamp": 1457.32301,
+       "T_release": 0.0,
+       "residual_J": 5e-05,
+       "partition": {
+        "bolt_J": 12.64699,
+        "nock_string_KE_J": 0.41396,
+        "bow_KE_J": 0.17475,
+        "bow_PE_above_brace_J": -0.12426,
+        "string_stretch_J": 1.93298,
+        "damping_and_limb_loss_J": 0.11673,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.28478
+       }
+      },
+      "static_check": {
+       "model_T_N": 189.4019,
+       "draw_force_T_N": 189.52003,
+       "model_E_J": 14.59357,
+       "draw_force_E_J": 14.59483
+      }
+     },
+     "0.25": {
+      "today": {
+       "v": 44.33913,
+       "KE": 12.10224,
+       "eff": 0.78352,
+       "Tp": 589.93188,
+       "Ts": 1296.50067,
+       "pin": 1661.73974,
+       "clamp": 1402.17252,
+       "T_release": 36.85442,
+       "residual_J": 3e-05,
+       "partition": {
+        "bolt_J": 12.10251,
+        "nock_string_KE_J": 0.39614,
+        "bow_KE_J": 0.33463,
+        "bow_PE_above_brace_J": -0.12803,
+        "string_stretch_J": 2.23391,
+        "damping_and_limb_loss_J": 0.14689,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.3599
+       }
+      },
+      "stretch": {
+       "v": 44.22867,
+       "KE": 12.04201,
+       "eff": 0.8125,
+       "Tp": 569.91728,
+       "Ts": 1235.51524,
+       "pin": 1584.402,
+       "clamp": 1327.94644,
+       "T_release": 35.28001,
+       "residual_J": 0.0001,
+       "partition": {
+        "bolt_J": 12.04229,
+        "nock_string_KE_J": 0.39417,
+        "bow_KE_J": 0.20052,
+        "bow_PE_above_brace_J": -0.12795,
+        "string_stretch_J": 2.20887,
+        "damping_and_limb_loss_J": 0.10735,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": -0.00429
+       }
+      },
+      "today_EA222.5": {
+       "v": 45.32558,
+       "KE": 12.64673,
+       "eff": 0.81877,
+       "Tp": 615.48714,
+       "Ts": 1348.72622,
+       "pin": 1728.55226,
+       "clamp": 1457.32985,
+       "T_release": 0.0,
+       "residual_J": 5e-05,
+       "partition": {
+        "bolt_J": 12.64699,
+        "nock_string_KE_J": 0.41396,
+        "bow_KE_J": 0.17475,
+        "bow_PE_above_brace_J": -0.12426,
+        "string_stretch_J": 1.933,
+        "damping_and_limb_loss_J": 0.11673,
+        "rail_friction_free_J": 0.0,
+        "recontact_loss_J": 0.0,
+        "released_at_release_J": 0.28478
+       }
+      },
+      "static_check": {
+       "model_T_N": 189.4019,
+       "draw_force_T_N": 189.52003,
+       "model_E_J": 14.59357,
+       "draw_force_E_J": 14.59483
+      }
+     }
+    }
+   }
+  }
+ }
+}

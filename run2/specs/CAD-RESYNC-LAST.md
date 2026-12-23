@@ -5,6 +5,7 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 
 ## Inputs to use, not re-derive
 - `run2/specs/CAD-RESYNC-NEXT.md` (steps, files, limits) and `docs/handoffs/CAD-RESYNC-NEXT.md` (what it did, its scripts).
+- PULL-CHECK-ALIGN (audit, 12-22): `CAD_BENCH_REST_DEG = -0.80` in `px2_twin/sims/latch_contact/sim.py` is a fixed label. If the drawn trigger rest or the rest bush moved, set it from the CAD read-back (better: read it from the latch spec) and judge the pull minimum again at 331 N, mu 0.05, r 38 mm: about 0.3 N per 0.1 deg.
 
 ## Lock lines
 `run2/lock/6_solidworks.md`; DESIGN_LOCK "CAD read-back first".
@@ -12,7 +13,7 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 ## Files
 - Read: his CAD, read-only
 - Change: as CAD-RESYNC-NEXT, for the parts saved since its read; `docs/cad/CAD-RESYNC-LAST/`, `docs/handoffs/CAD-RESYNC-LAST.md`
-- Must not change: any CAD file; older mesh sets; `reference.json` accepts (write the commands, don't run them)
+- Must not change: any CAD file; older mesh sets; `reference.json` accepts (write the commands, don't run them; the coordinator runs them after the audit and before the merge)
 
 ## Numeric rules
 - Ledger #13, #19

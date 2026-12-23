@@ -21,6 +21,9 @@ segment) and the contract's own reference geometry (the same preset and CAD snap
 the mesh features; a part whose worst point is off by more than ``TOL_MM`` is written ``animated: false`` with
 the reason (the tool does not fail).
 
+A twin build's map (``--build``) also gets the carriage's plastic sliders as three parts of their own, turned along
+their slots (``tools/twin_cushions.py``; CUSHIONS-BACK).
+
 Name rules: ``NAME_TABLE`` below is the only place where CAD names appear. A new export with renamed parts
 needs an edit of that table and nothing else (``tests/test_twin_partmap.py`` shows it on a renamed copy).
 
@@ -749,7 +752,7 @@ def build_map(mesh_id: str, preset: str = "cad_baseline", table=NAME_TABLE, mesh
 
     counts = {g: len(members[g]) for g in GROUPS}
     listed = sum(counts.values())
-    return {
+    pm = {
         "format": "px2.twin.partmap",
         "version": TOOL_VERSION,
         "tool": "tools/twin_partmap.py",
@@ -781,6 +784,11 @@ def build_map(mesh_id: str, preset: str = "cad_baseline", table=NAME_TABLE, mesh
                      "complete": listed == len(parts) and len(set(cls)) == len(parts)},
         "name_table": [{"assembly": a, "product": p, "group": g, "role": r} for a, p, g, r in table],
     }
+    if build:  # CUSHIONS-BACK: the sliders as their own parts in every map of a twin build, never a separate step
+        from tools import twin_cushions  # noqa: PLC0415
+
+        pm = twin_cushions.patch(pm, mesh_id, build, mesh_root=Path(mesh_root))
+    return pm
 
 
 def _dumps(d: dict) -> str:
@@ -849,6 +857,8 @@ def main(argv: list[str] | None = None) -> int:
         q = fresh["parts"][p]
         print(f"  {p:15s} nodes {q['n_nodes']:3d}  residual {q['residual_mm']} mm  animated {q['animated']}"
               + ("" if q["animated"] else f"  ({q['reason']})"))
+    for p in sorted(set(fresh["parts"]) - set(RIGID_PARTS)):
+        print(f"  {p:15s} nodes {fresh['parts'][p]['n_nodes']:3d}  (slider, along its slot)")
     for g in ("limbs", "string", "static", "unassigned"):
         print(f"  {g:15s} nodes {fresh[g]['n_nodes']:3d}")
     return 0

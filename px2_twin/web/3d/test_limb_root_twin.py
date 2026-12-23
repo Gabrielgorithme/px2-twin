@@ -6,6 +6,8 @@ FE-LIMB limb case maps to a LIMB-ROOT state except dry fire (no LIMB-ROOT state:
 Browser check: with the FE colours on, every limb draws its root and tip patches with the state beside its FE-LIMB case,
 the drawn peaks equal the tables, the patches lie on the posed limb at three samples, the mesh view draws the limbs'
 element lines, and the frame time with and without the patches is stated.
+Root shape (coord/limb-root, 12-23): the drawn limb's first 60 mm on p2_sized against the simulated shape, the retainer
+crown and the rear holder, at rest and at full draw.
 """
 
 from __future__ import annotations
@@ -377,6 +379,7 @@ window.__lr = null; window.__lrStage = "start";
 
 
 def test_limb_root_twin_browser(twin_server):
+    from browser_flags import gpu_flags
     from browser_life import Headless
     from headless_dump import alive, kill_profile
     from render_checks import BROWSERS, QUIET_FLAGS
@@ -393,14 +396,14 @@ def test_limb_root_twin_browser(twin_server):
     )
     with urllib.request.urlopen(warm, timeout=180) as r:
         assert r.status == 200
-    gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-    hb = Headless(browser, 1600, 1000, gpu, QUIET_FLAGS, tag="px2limbroot_")
+    hb = Headless(browser, 1600, 1000, gpu_flags(), QUIET_FLAGS, tag="px2limbroot_")
     try:
         c = hb.page()
         c.call("Page.enable")
         c.call("Runtime.enable")
         c.keep_visible()
-        c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&theme=light")
+        # fedetail=lite: the light stress detail SwiftShader picks by itself, kept on a graphics card (fe_stress.js)
+        c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&theme=light&fedetail=lite")
         c.wait("!!(window.PX2V && window.PX2V.ready === true && window.PX2V.limbRoot)", 600)
         c.js(JS_RUN, await_promise=False)
         c.wait("!!window.__lr", 1500)
@@ -433,3 +436,101 @@ def test_limb_root_twin_browser(twin_server):
     for n, m in res["mesh"].items():
         assert m["visible"] and m["n_segments"] > 5000, n
     assert res["mesh_off_hides"] is True
+
+
+# ------------------------------------------------------------------------------------------------ the drawn root's shape
+JS_ROOT = r"""
+window.__root = null;
+(async () => {
+  const V = window.PX2V, S = V.S, out = { build: S.payload.build.name, samples: {} };
+  // each part cut at the limb's mid-width, in the limb's root frame: s along its 15 deg axis from the clamp exit
+  // B(-286.43, +-72.74), n to the tension side (draw_force/root.py). Per station: the lowest and highest n of the cut
+  const C15 = Math.cos(Math.PI / 12), S15 = Math.sin(Math.PI / 12), ST = [];
+  for (let s = -56; s <= 60; s++) ST.push(s);
+  const frame = (x, y, sg) => { const dx = x + 286.43, dy = sg * y - 72.74; return [dx * C15 + dy * S15, -dx * S15 + dy * C15]; };
+  const faces = (mesh, zc, sg) => {
+    const P = mesh.geometry.attributes.position.array, I = mesh.geometry.index.array, e = mesh.matrixWorld.elements;
+    const lo = ST.map(() => null), hi = ST.map(() => null);
+    const at = (v) => { const x = P[3 * v], y = P[3 * v + 1], z = P[3 * v + 2]; return [0, 1, 2].map((k) => e[k] * x + e[4 + k] * y + e[8 + k] * z + e[12 + k]); };
+    for (let f = 0; f < I.length; f += 3) {
+      const v = [at(I[f]), at(I[f + 1]), at(I[f + 2])], c = [];
+      for (let k = 0; k < 3; k++) {
+        const a = v[k], b = v[(k + 1) % 3], da = a[2] - zc, db = b[2] - zc;
+        if ((da < 0) !== (db < 0)) { const t = da / (da - db); c.push(frame(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, sg)); }
+      }
+      if (c.length < 2 || Math.abs(c[0][0] - c[1][0]) < 1e-9) continue;
+      const [a, b] = c[0][0] < c[1][0] ? c : [c[1], c[0]];
+      for (let i = Math.max(0, Math.ceil(a[0]) + 56); i < ST.length && ST[i] <= b[0]; i++) {
+        const n = a[1] + ((b[1] - a[1]) * (ST[i] - a[0])) / (b[0] - a[0]);
+        lo[i] = lo[i] == null ? n : Math.min(lo[i], n); hi[i] = hi[i] == null ? n : Math.max(hi[i], n);
+      }
+    }
+    return { lo, hi };
+  };
+  for (const [name, i] of [["rest", 0], ["full_draw", V.namedSamples().full_draw]]) {
+    V.setSample(i); V.draw();
+    const row = (out.samples[name] = {});
+    for (const lb of Object.values(S.anim.limbs)) {
+      const sg = Math.sign(lb.P0[1]), zc = lb.zc + 0.013; // off the mesh's own vertices
+      const near = (re) => S.parts.find((p) => re.test(p.product) && Math.sign(p.info.bbox_B[0][1]) === sg && p.info.bbox_B[0][2] < zc && p.info.bbox_B[1][2] > zc);
+      row[lb.sid] = { limb: faces(lb.part.mesh, zc, sg), crown: faces(near(/LimbRetainer/).mesh, zc, sg).hi, holder: faces(near(/^RearLimbHolder/).mesh, zc, sg).lo,
+        sim: S.payload.samples[i].shapes[lb.sid].points_B.map((p) => frame(p[0], p[1], sg)) };
+    }
+  }
+  return JSON.stringify(out);
+})().then((r) => { window.__root = r; }, (e) => { window.__root = JSON.stringify({ error: String(e) + " " + (e.stack || "") }); });
+"""
+
+
+def test_drawn_root_is_the_simulated_root(twin_server):
+    """Gabriel 12-22: the limbs "warp a bit at rest against the retainer". p2_sized is simulated on the crown + TPU root,
+    so its shape already bears on the crown; the twin still added the rigid clamp's 0.96 mm crown offset, and kept the root
+    at the CAD's full-draw bend (a 0.36 mm step at the clamp exit at rest). Limits: the mesh's own accuracy (its rows every
+    few mm and the contract's 0.01 mm rounding, 0.024 mm at most) rounded up to 0.05 mm; on the crown and the holder
+    0.1 mm more, the CAD's right half sitting 0.1 mm off the mirrored simulation."""
+    import numpy as np
+    from browser_flags import gpu_flags
+    from browser_life import Headless
+    from headless_dump import kill_profile
+    from render_checks import BROWSERS, QUIET_FLAGS
+
+    browser = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
+    if not browser:
+        pytest.skip("no headless browser")
+    hb = Headless(browser, 800, 500, gpu_flags(), QUIET_FLAGS, tag="px2limbseat_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_sized&nodense=1&shadows=0")
+        c.wait("!!(window.PX2V && PX2V.ready === true && PX2V.S.payload && Object.keys(PX2V.S.anim?.limbs || {}).length === 4)", 600)
+        c.js(JS_ROOT, await_promise=False)
+        c.wait("!!window.__root", 120)
+        res = json.loads(c.js("window.__root"))
+    finally:
+        try:
+            hb.close()
+        finally:
+            kill_profile(hb.prof)
+    assert "error" not in res, res.get("error")
+    assert res["build"] == "p2_sized"
+    st, bad = np.arange(-56, 61), []
+    for name, limbs in res["samples"].items():
+        assert len(limbs) == 4
+        for sid, r in limbs.items():
+            lo, hi, crown, holder = (np.array(a, float) for a in (r["limb"]["lo"], r["limb"]["hi"], r["crown"], r["holder"]))
+            mid, sim = (lo + hi) / 2, np.array(r["sim"])
+            k = st >= 1
+            off = np.abs(mid[k] - np.interp(st[k], sim[:, 0], sim[:, 1])).max()  # the drawn mid-plane on the simulated one
+            seat = np.nanmin(lo - crown)  # the limb bears on the crown: neither through it nor off it
+            rear = np.nanmin((holder - hi)[st <= -43])  # and on the rear holder's flat
+            # no kink: the bend over 8 mm, every mm, clamp exit included, is one the limb can take (0.81 %, its cocking
+            # peak, on c = 2.5 mm) plus the 0.02 mm mesh accuracy
+            j = (st[8:-8] >= -40) & (st[8:-8] <= 50)
+            bend = np.abs(mid[:-16] - 2 * mid[8:-8] + mid[16:])[j].max() / 64
+            row = dict(off_sim_mm=off, crown_gap_mm=seat, holder_gap_mm=rear, bend_per_mm=bend)
+            print("limb root:", name, sid, {a: round(float(b), 4) for a, b in row.items()})
+            if not (off <= 0.05 and abs(seat) <= 0.15 and abs(rear) <= 0.15 and bend <= 0.0081 / 2.5 + 4 * 0.02 / 64):
+                bad.append((name, sid, row))
+    assert not bad, bad

@@ -5,6 +5,7 @@ SEAR-STOP-RESOLVE: when the sear hits its stop (408 N, stiffest block) the nose-
 
 ## Inputs to use, not re-derive
 - `docs/handoffs/SEAR-STOP-RESOLVE.md`, its model and `room.json` (axle-lug room reads 0.0 mm with the other parts held at the latch: not a clearance over the swing).
+- PULL-CHECK-ALIGN (audit, 12-22): `CAD_BENCH_REST_DEG = -0.80` in `px2_twin/sims/latch_contact/sim.py` is a fixed label. If the drawn trigger rest or the rest bush moved, set it from the CAD read-back (better: read it from the latch spec) and judge the pull minimum again at 331 N, mu 0.05, r 38 mm: about 0.3 N per 0.1 deg.
 
 ## Lock lines
 `run2/DESIGN_LOCK.md` "A short margin is fixed with geometry first"; ledger #8, #19, #23, #24, #33; `run2/lock/3_trigger.md`; `run2/lock/6_solidworks.md`.
@@ -18,6 +19,7 @@ SEAR-STOP-RESOLVE: when the sear hits its stop (408 N, stiffest block) the nose-
 - u <= 0.85 (#23) at both spots. 0.2 mm between moving outlines (#19), both triggers and TriggerBlockDowel included.
 
 ## Steps
+0. `SEAR-ROUNDS-DRAFT` did the room, shapes, solves and rehearsal on copies: take them from its handoff, do not redo them. Replay its script(s) with `cad_rehearse.py replay SEAR-ROUNDS-DRAFT ...`, then only the steps left.
 1. Room for both rounds with every part moving together over the whole coupled swing (rest, latch, break, over-travel, reset). Output: smallest mm per neighbour and where. No room for the lugs: keep R2.0 there and do only the corner.
 2. The final shape on a copy, solved at two densities at both spots, old beside new. Output: MPa, u.
 3. His CAD: backup, hashes, 0 rebuild errors, read-back, clearance with the nearby trigger parts only.
@@ -34,6 +36,7 @@ His sear carries the rounds that fit, with old and new u at both spots and the s
 - Audit tier hint: full
 
 ## Depends on
+- SEAR-ROUNDS-DRAFT: shape, solves and rehearsed script.
 - SEAR-STOP-RESOLVE: the model.
 - CAD-RESYNC-NEXT: the current sear pose and trigger outlines.
 

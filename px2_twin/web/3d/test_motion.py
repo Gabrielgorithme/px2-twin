@@ -20,6 +20,7 @@ import pytest
 
 V3D = Path(__file__).resolve().parent
 sys.path.insert(0, str(V3D / "checks"))
+from browser_flags import gpu_flags  # noqa: E402
 from headless_dump import dump_dom  # noqa: E402
 
 # The mesh set the workstation opens build p2_pick on (meshes/index.json "builds"), not a hard-coded id.
@@ -59,7 +60,7 @@ def test_swivel_rule_is_a_stated_display_rule(mesh):
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
 def test_motion_selftest_on_the_workstation(tmp_path, twin_server):
     out = dump_dom(
-        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+        [BROWSER, "--headless=new", *gpu_flags(),
          "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
          f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1920,1080", "--virtual-time-budget=120000",
          "--dump-dom", f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&selftest=motion&nodense=1&shadows=0"],
@@ -139,7 +140,7 @@ def test_default_answer_is_unchanged_without_smooth(twin_server):
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
 def test_smooth_selftest_in_headless_browser(tmp_path, twin_server):
     out = dump_dom(
-        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+        [BROWSER, "--headless=new", *gpu_flags(),
          "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
          f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=120000",
          "--dump-dom", f"{twin_server}/web/3d/index.html?build=p2_pick&selftest=smooth&shadows=0"],
