@@ -17,6 +17,7 @@ import { LimbRootView } from "./fe_limb_root.js"; // LIMB-ROOT-TWIN
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH, v1Frame, kinematicOnly } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
+import { SLIDE_MM, placeSafetyBolt, stowStep } from "./safety_bolt.js"; // TOY-SAFE
 import { answerJSON, withRetry, pageNotice } from "./retry.js";
 import { Animator } from "./animate.js";
 import { limbCrownOffset } from "./animate.js"; // MAINRED-ANIM: the limb check follows CAD-TOUCH's drawn offset
@@ -1594,6 +1595,8 @@ function setU(u) {
       else S.anim.reset();
       renderAnimStatus();
     }
+    // TOY-SAFE: the safety's slide, an option (?safety=1, or More > Timeline), off by default; else the bolt at its CAD pose
+    placeSafetyBolt(S, S.safetyStep && S.contract.kind === "v1" ? SLIDE_MM * stowStep(S.payload, S.u) : 0);
   });
   perf.time("setU.boltCam", () => {
     if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none)
@@ -3671,6 +3674,16 @@ async function boot() {
       rig.setFollow(e.target.checked);
       if (e.target.checked) rig.onBolt(boltPoint());
     });
+    // TOY-SAFE: the timeline's safety step
+    S.safetyStep = params.get("safety") === "1";
+    const sfOpt = $("safety-step");
+    if (sfOpt) {
+      sfOpt.checked = S.safetyStep;
+      sfOpt.addEventListener("change", () => {
+        S.safetyStep = sfOpt.checked;
+        if (!window.PX2V.toy?.on) setU(S.u); // Play has its own switch; leaving it sets the timeline again
+      });
+    }
     wirePanels({ onResize: resize });
     document.addEventListener("click", (e) => {
       if (e.target.closest(".drawer-btn, #btn-left, #btn-right, #scrim")) flushDrawers();
