@@ -58,7 +58,7 @@ Measure on the same pins under a **light load: string 3 kg, cable 8 kg** (their 
 - With a Ø13 pin in the cable's cam eye (the real boss size), the cable aim is 177.3 to 179.3 [C].
 - **String a little long: twist in. A little short: twist out.** Stay between 8 and 15 turns: that moves it from 1.0 longer to 1.7 shorter than at 11 turns [C]. Outside that, make it again. More twist leaves the centre strands idle (3).
 - **Cable a little long: leave the twist, use the Tensioner.** Slide the knob back along its slot: 1.0 of slot takes up 0.77 of cable, so 2 mm of cable is 2.6 of slot (6) [S]. The knob starts 0.5 from the slot's front end, which can only give back 0.4 of cable.
-- **Cable too short is the one to avoid:** 1 mm short adds 0.023 % limb strain, to 0.76 % of the 0.77 % allowed (5) [S]. Take one turn out (+0.4), or make it again.
+- **Cable too short is the one to avoid:** 1 mm short adds 0.023 % limb strain, to 0.76 % of the 0.77 % allowed (5) [S]. With the string still on the carriage hooks at full draw it is about 0.770 %, so nothing is left there (from the slope, not solved) [S]. Take one turn out (+0.4), or make it again.
 - The two cables should match within 0.3 [A], so both cams turn together.
 - After any change of twist: two more pulls, then measure again.
 
@@ -75,7 +75,7 @@ Measure on the same pins under a **light load: string 3 kg, cable 8 kg** (their 
 - Finish with two pulls to the section 3 load and one last length check.
 
 ## 6. In the bow: check and correct
-- **Best check: ruler from cam axle to cam axle, uncocked: 256.0** (5) [S]. Take it before the first shot, after shot 20, then every 200.
+- **Best check: ruler from cam axle to cam axle, uncocked: 256.0** (5) [S]. Take it before the first shot, after shot 20, then every 200. **Never tighten the Tensioner to less than 256.0:** that bends the limbs as much as a short cable does.
 
 | 1 mm too long | Axle to axle | Force on the nut, latched | Energy stored |
 |---|---|---|---|
