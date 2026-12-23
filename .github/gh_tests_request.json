@@ -4,7 +4,6 @@
  "nightly": false,
  "files": [
   "tests/test_line_endings.py",
-  "px2_twin/effort",
   "px2_twin/sims/latch_contact/test_sim.py",
   "tests/test_twin_ui.py",
   "px2_twin/effort/test_effort.py",
@@ -116,7 +115,6 @@
  ],
  "seconds": {
   "tests/test_line_endings.py": 1,
-  "px2_twin/effort": 60,
   "px2_twin/sims/latch_contact/test_sim.py": 149,
   "tests/test_twin_ui.py": 57,
   "px2_twin/effort/test_effort.py": 4,

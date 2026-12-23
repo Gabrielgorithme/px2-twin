@@ -3654,6 +3654,8 @@ def T119_slow_tests_go_to_github_from_pushed_commits_only_and_only_passes_count(
     cfg = dict(off, gh_suite=True)
     real = r2.coord_module("gh_tests")
     assert real and real.NOT_THERE and all(real.FILE_RE.fullmatch(f) for f in real.NOT_THERE), "gh_tests.py changed"
+    rows, err = real.run_batch(".", sha, ["px2_twin/effort"], "b")       # a folder in a task's tests: no request, no lost batch (12-23)
+    assert [(r["file"], r["v"]) for r in rows] == [("px2_twin/effort", "none")] and not err, (rows, err)
     sent, on_winder, during, answer = [], [], [], [None]
 
     def winder(c, sha_, files, marker, extra, limits, shards, stop, note):

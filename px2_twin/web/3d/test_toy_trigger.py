@@ -14,7 +14,7 @@ Model against model, every reference computed here from the packs the page itsel
    (rest / stays where left, within T-grid of the reference's angle / break);
 3. the gauge: finger now, the sim's value, the 15 N floor and 45 N cap with provenances; the finger arrow scales with
    the live force; with nothing latched the trigger has its spring alone and the gauge says so; the band's marker;
-4. the break: a `break` event with the full state; nut and sear play the release replay (pack manifest.release_replay,
+4. the break: a `break` event with the full state; nut and sear play the release replay (the dry fire's shot pack, release,
    interpolated here at the page's replay time); the lever, latch and string do not respond; the strip says the shot
    is not in this build yet; reset('cocked') restores the latched state field by field; a break with the lever not
    stowed is flagged blocked.
@@ -449,7 +449,7 @@ def test_play_trigger(twin_server):
         assert rec["kind"] == "break" and rec["blocked"] is None and rec["cocked"] is True
         assert abs(rec["phi_deg"] - brk) <= FLOORS["deg"]
         assert [h["kind"] for h in brk_js["happened"]] == ["break"]
-        R = m["release_replay"]
+        R = get(f"shot&bolt_gr=dry&ea_kN={c.js('PX2V.toy.shot().sel.ea')}")["release"]  # no bolt: the dry fire's own release
         rr = np.array(R["rows"])
         lat = brk_js["f"]["latchAt"]
         worst_rep = 0.0

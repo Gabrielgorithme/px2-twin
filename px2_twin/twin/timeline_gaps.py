@@ -12,9 +12,9 @@
    friction turns from against pulling to against returning with the carriage still (segment latch.ease_off, each sample
    in balance; how friction is shared on the way, evenly by both pins, is assumed). Off the teeth the string puts no load on the lever; weight and sliding drag have no model, and the sample
    says so.
-2. The release. The nut, sear and string start together at t = 0 of the shot: nut and sear from Play's release model
-   (docs/trig_stops/release_model.py through px2_twin.toy.toy_trigger.release_replay), read at the shot sim's own
-   time_s; string, cams, limbs and bolt stay shot_dynamics' samples. The release segment is the instant of the break:
+2. The release. The nut, sear and string start together at t = 0 of the shot: nut and sear from the release model
+   (docs/trig_stops/release_model.py) driven by this shot's own string (px2_twin.toy.toy_trigger.release_from_shot, the
+   table Play's shot pack carries), read at the shot sim's own time_s; string, cams, limbs and bolt stay shot_dynamics' samples. The release segment is the instant of the break:
    everything held latched while the drawing passes from draw_force's latched state to the shot's t = 0 (marked blend).
 """
 
@@ -32,7 +32,7 @@ from typing import Any
 from px2_twin.core import string_handover as SH
 from px2_twin.core.cycle import Contact, Force, LineContact, Missing, Scalar
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"   # 1.1.0: nut and sear driven by each shot's own string
 MODELS_MEET = 0.02     # the hooks table and the hand-over table may differ by this at the rear stop (the task's park limit)
 EASE_SHARE = 0.15      # part of pull_away's u span given to ease_off, the hand easing off on the rear stop (display only)
 RELEASE_SHARE = 0.25   # part of the release segment's u span it keeps (nothing moves in it now); the shot gets the rest
@@ -42,7 +42,7 @@ REPO = Path(__file__).resolve().parents[2]
 SRC_BOW = "toy pack part=cocking (draw_force, string on the carriage hooks; linear between table points)"
 SRC_CAR = "carriage_statics' equations (return_stroke.solve_point_sense) on the string force the teeth carry"
 SRC_HO = "px2_twin.core.string_handover (latch_contact.handover table)"
-SRC_REL = "release model (docs/trig_stops/release_model.py, as Play) at this sample's shot time"
+SRC_REL = "release model (docs/trig_stops/release_model.py) driven by this shot's string, as Play, at this sample's shot time"
 BOW_FORCES = ("strings_on_axle_", "string_tension_", "cable_tension_", "pin_load_", "tip_on_limb_", "string_on_nut",
               "string_on_hooks")
 CARRIAGE_FORCES = ("midarm_on_carriage", "hand_on_lever", "front_pin_slot", "rear_pin_slot")
@@ -109,9 +109,9 @@ class ReleaseModel:
         self.t = [float(r[0]) for r in replay["rows"]]  # ms
         self.nut = [float(r[2]) for r in replay["rows"]]
         self.sear = [float(r[3]) for r in replay["rows"]]
-        self.x = [float(r[1]) - float(replay["rows"][0][1]) for r in replay["rows"]]  # its own string, mm from latched
+        self.x = [float(r[1]) - float(replay["rows"][0][1]) for r in replay["rows"]]  # the string on it, mm from latched
+        self.horn = replay["horn_x_mm"]  # [nut opening deg, how far forward the horn lets the string be, mm]
         self.events = {k: float(v) for k, v in replay["events"].items()}
-        self.bolt_gr = float(replay["bolt_gr"])
         self.so = [float(v) for v in roll["sear_open_deg"]]
         self.floor = [float(v) for v in roll["trigger_min_deg"]]
 
@@ -128,36 +128,38 @@ class ReleaseModel:
         """Travel of the string the release model turns the nut with, mm forward of latched."""
         return self._lin(self.t, self.x, t_ms)
 
+    def horn_x(self, nut_open_deg: float) -> float:
+        """How far forward of latched the nut's front horn lets the string be at this opening, mm."""
+        return self._lin([r[0] for r in self.horn], [r[1] for r in self.horn], nut_open_deg)
+
     def at(self, t_ms: float) -> tuple[float, float, float]:
         """(nut opening, sear opening, smallest trigger angle the sear's roller leaves), deg."""
         sear = self._lin(self.t, self.sear, t_ms)
         return self._lin(self.t, self.nut, t_ms), sear, self._lin(self.so, self.floor, sear)
 
 
-def release_model(res: Any, cad: Any, cache: Path | None = None) -> ReleaseModel:
-    """Play's release model at this build's latched force, and the roller limit of its latch outlines (seconds; kept in
-    ``cache``, whose name carries the build key and ``inputs_fingerprint``)."""
+def release_inputs(res: Any, cad: Any, cache: Path | None = None) -> dict[str, Any]:
+    """What every shot's release takes from the build: the latch's pose at the break and open (``poses``) and the roller
+    limit of its latch outlines (``roll``) (seconds; kept in ``cache``, whose name carries the build key and
+    ``inputs_fingerprint``)."""
     if cache is not None and cache.exists():
-        kept = json.loads(cache.read_text(encoding="utf-8"))
-        return ReleaseModel(kept["replay"], kept["roll"])
+        return json.loads(cache.read_text(encoding="utf-8"))
     from px2_twin.sims.latch_contact.sim import _build_latch_cfg, _LatchSim
     from px2_twin.toy import toy_trigger as TT
 
     lc = res.sims["latch_contact"]
-    replay = TT.release_replay(TT.latched_force({"lc": lc, "res": res}))
-    brk = [f for f in lc["frames"] if f["phase"] == "trigger_pull"][-1]
     sim = _LatchSim(_build_latch_cfg(res.design, cad))
-    roll = TT.roll_limit(sim, {}, float(brk["sear_deg"]), max(float(r[3]) for r in replay["rows"]),
+    brk = [f for f in lc["frames"] if f["phase"] == "trigger_pull"][-1]
+    roll = TT.roll_limit(sim, {}, float(brk["sear_deg"]), TT.ROLL_OPEN_DEG,
                          trig_from_deg=float(brk["trigger_deg"]))
-    kept = {"replay": {"rows": [[float(v) for v in r[:4]] for r in replay["rows"]], "bolt_gr": float(replay["bolt_gr"]),
-                       "events": {k: float(v) for k, v in replay["events"].items()}},
+    kept = {"poses": TT.release_poses(sim, lc),
             "roll": {k: [float(v) for v in roll[k]] for k in ("sear_open_deg", "trigger_min_deg")}}
     if cache is not None:
         cache.parent.mkdir(parents=True, exist_ok=True)
         tmp = cache.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_text(json.dumps(kept, separators=(",", ":")), encoding="utf-8", newline="\n")
         tmp.replace(cache)
-    return ReleaseModel(kept["replay"], kept["roll"])
+    return kept
 
 
 def inputs_fingerprint() -> str:
@@ -172,9 +174,10 @@ def inputs_fingerprint() -> str:
 
 
 class TimelineGaps:
-    def __init__(self, cocking_pack: dict[str, Any], release: ReleaseModel, rear_pin: dict | None = None) -> None:
+    def __init__(self, cocking_pack: dict[str, Any], release: dict[str, Any], rear_pin: dict | None = None) -> None:
         self.table = CockingTable(cocking_pack)
-        self.release = release
+        self.release_in = release  # release_inputs
+        self._releases: dict[str, ReleaseModel] = {}
         self.rear_pin = rear_pin
         self._flanks: Any = None
 
@@ -225,7 +228,7 @@ class TimelineGaps:
                 g.meta.description += (" Bow loads and poses from the hooks table Play cocks on; lever loads by "
                                        "carriage_statics' equations at each sample.")
             elif g.meta.name in ("launch", "after_shot", "ring_down") and g.meta.coord_name == "time_s":
-                g.meta.description += " Nut, sear and trigger from Play's release model on the same clock."
+                g.meta.description += " Nut, sear and trigger from the release model driven by this shot's string, on the same clock."
 
     def apply(self, cm: Any, s: Any) -> None:
         """One assembled sample, before the display layer draws it."""
@@ -416,15 +419,26 @@ class TimelineGaps:
 
     # ---- 2. the release ----------------------------------------------------------------------------------------
 
+    def release(self, cm: Any) -> ReleaseModel:
+        """Nut and sear of this model's shot, driven by its string (about a second per shot, kept per build)."""
+        from px2_twin.toy import toy_trigger as TT
+
+        rows = cm.shot.out["dry_fire_timeline" if cm.shot.mode == "dry_fire" else "timeline"]
+        key = repr([(r["time_s"], r["nock_B"][0]) for r in rows if r["time_s"] <= 9e-3])
+        if key not in self._releases:
+            self._releases[key] = ReleaseModel(TT.release_from_shot(rows, self.release_in["poses"]), self.release_in["roll"])
+        return self._releases[key]
+
     def opening(self, cm: Any, s: Any) -> None:
         """Nut, sear and trigger of one shot sample, on the shot's clock from the latched pose at the break."""
         t = s.scalars.get("time_s")
         if t is None:
             return
-        nut, sear, floor = self.release.at(float(t.value) * 1e3)
+        rel = self.release(cm)
+        nut, sear, floor = rel.at(float(t.value) * 1e3)
         ref = self._latched(cm)
-        note = (f"nut and sear: {SRC_REL}; not coupled to the shot (it lets the string go at once), run with a "
-                f"{self.release.bolt_gr:g} gr bolt, no friction; it ends at {self.release.t[-1]:.2f} ms, the last pose is held")
+        note = (f"nut and sear: {SRC_REL}; the shot does not feel them (it lets the string go at once), no friction; it "
+                f"ends at {rel.t[-1]:.2f} ms, the last pose is held")
         for part, a, src in (("nut", ref["nut"].angle_deg - nut, SRC_REL), ("sear", ref["sear"].angle_deg + sear, SRC_REL),
                              ("trigger", min(ref["trigger"].angle_deg, -floor),
                               "display rule: the trigger stays where the finger broke the shot, or as far back as the "
@@ -443,11 +457,12 @@ class TimelineGaps:
                                                         rel.state(rel.meta.coord_start)).poses
         return cm._sm_cache["gaps_latched"]
 
-    def extra_keys(self, keys: list[float]) -> list[float]:
+    def extra_keys(self, cm: Any, keys: list[float]) -> list[float]:
         """The shot sim's own sample times that the nut and sear need while they open (straight lines between two kept
         samples stay within RELEASE_TOL_MM of the release model at every native time between them)."""
-        ks = [k for k in keys if k * 1e3 <= self.release.t[-1]] + [k for k in keys if k * 1e3 > self.release.t[-1]][:1]
-        ang = [self.release.at(k * 1e3) for k in ks]
+        rel = self.release(cm)
+        ks = [k for k in keys if k * 1e3 <= rel.t[-1]] + [k for k in keys if k * 1e3 > rel.t[-1]][:1]
+        ang = [rel.at(k * 1e3) for k in ks]
         Y = [(math.radians(a) * NUT_ARM_MM, math.radians(b) * SEAR_ARM_MM, math.radians(c) * SEAR_ARM_MM) for a, b, c in ang]
         keep, k = [0] if ks else [], 0
         while k < len(ks) - 1:
@@ -461,4 +476,4 @@ class TimelineGaps:
         return [ks[i] for i in keep]
 
 
-__all__ = ["CockingTable", "ReleaseModel", "TimelineGaps", "inputs_fingerprint", "release_model"]
+__all__ = ["CockingTable", "ReleaseModel", "TimelineGaps", "inputs_fingerprint", "release_inputs"]

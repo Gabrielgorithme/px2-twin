@@ -55,6 +55,16 @@ TOY-ACC exception table (Play against the timeline), regenerated from the test's
 - 2026-12-23 Decided: nut and sear follow Play's release model with its 154 gr bolt; alternative: rerun it at 250 gr,
   which moves the nut by about 0.1 mm while it holds the string but makes the timeline differ from Play. Known error:
   with the heavier bolt the nut would open more slowly after the string has left (31 against 43 deg at 1.9 ms, simulated).
+- 2026-12-23 Replaced (coord/play-accuracy-2): nut and sear are now driven by each shot's own string, every bolt and the
+  dry fire (`toy_trigger.release_from_shot`), the same table in Play (shot pack `release`) and the timeline. The release
+  model's own string leaves at full pull at t = 0, the shot's stands slack for 0.28 ms first: two motions, so the nut was
+  drawn 0.99 mm ahead of the string at 0.52 ms (250 gr). The string is prescribed (the nut does not slow it), so the
+  speeds are upper bounds and are not for sizing the stops.
+- 2026-12-23 Finding: the string hook of NutV2 is open to the rear (CAD outline in the build), it has no back lip. The
+  0.914 mm in the test is the served cord's radial play in the r2.25 groove, not a gap to a rear lip. Past 1.1 ms the sear's
+  rebound throws the nut ahead of the string; nothing on the nut holds it back.
+- 2026-12-23 That thrown lead, up to 4.0 mm (100 to 430 gr and dry), is simulated with a string that the nut does not slow: an upper bound.
+- 2026-12-23 The sear's first swing is now 47.7 deg from latched (41.8 before), simulated, for the same reason an upper bound.
 - 2026-12-23 Decided: the release stage keeps a quarter of its length (nothing moves in it now); launch gets the rest.
 - 2026-12-23 Decided: limb strain past full draw stays under its own name, so the 0.77 % rule is still judged at full draw.
 - 2026-12-23 Decided: the hand-over table's pose at `nut_on_sear` is skipped in the timeline. It is the fully latched
@@ -66,6 +76,12 @@ TOY-ACC exception table (Play against the timeline), regenerated from the test's
   parks at its edges, and both edges are compared.
 
 ## Tests
+- 2026-12-23 Edit (coord/play-accuracy-2, allowed by the coordinator): `test_nut_and_string_leave_together` reads the
+  release of its own shot (`gaps.release(cm)`) instead of the shared one. Same 1e-6 and same 0.914 / 1.336 mm limits. Added:
+  the drawn string is never more than 0.3 mm into the nut's front horn (measured 0.21, the contact spring's give).
+- 2026-12-23 Edit (coord/play-accuracy-2, the coordinator's OK of 12-23: which file a check reads): `test_play_trigger`
+  (`test_toy_trigger.py` line 452) reads the dry fire's own release (shot pack `release`) instead of the trigger pack's
+  shared one. Same limits: Play replays its source to 1e-9, and is at most 2.5 ms in after a second.
 - Passed: `px2_twin/twin/test_timeline_gaps.py` (9) and `test_motion.py::test_smooth_answer_has_no_jump_at_any_stage_change`.
 - **Not finished:** a run of `test_toy_fe.py`, `test_small_movers.py` and `test_limb_load.py` was cut off by its time limit
   during `test_toy_fe.py`, with no result, and the session's test minutes were then used up. `fe_live.js` (one condition)

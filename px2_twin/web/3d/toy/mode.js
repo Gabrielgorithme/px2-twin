@@ -62,6 +62,7 @@ import { wireKeys, Hint, Haptic, hapticWanted, store, HAPTIC_KEY, STARTS, SESSIO
 import { ASSUME, ASSUME_KEYS, activeAssumptions, cardModels, cardHtml } from "./accuracy.js";
 import { auditState } from "../cycle.js";
 import { fmtU } from "../effort.js";
+import { SLIDE_S as SAFE_SLIDE_S, placeSafetyBolt } from "../safety_bolt.js";
 import { slices } from "../slices.js";
 import { LoadVector, LivePeaks, latchWindow, BOW_LOADS, putBowRow, playState, rowsOn, evaluate, liveBlock, shotPointLoads, MARK_FLIGHT, MARK_HELD, MARK_STATIC_FRICTION } from "./loads.js";
 
@@ -151,8 +152,8 @@ const NOTE_SHOT = (f, R) => f && f.record.blocked ? `The trigger reached its bre
   carriage), so nothing was fired: the string stays on the nut and the trigger goes back to rest. Push the lever fully
   home, then shoot.` : f && f.record.shot && f.record.shot.started === false ? `The trigger reached its break, but no shot was fired:
   ${esc(f.record.shot.why)}. The string stays on the nut and the trigger goes back to rest. Shoot again; the lever is free.` : `The sear has let the nut go (the break). The nut
-  and sear opening is a <b>separate model</b>: TRIG-STOPS' release model (nut, sear and string, rigid bodies, frictionless,
-  ${R.rr.bolt_gr} gr bolt assumed), played on the shot's clock: the sear reaches its stop ${R.events.sear_stop_ms.toFixed(2)} ms and
+  and sear opening is a <b>separate model</b>: TRIG-STOPS' release model (nut and sear, rigid bodies, frictionless),
+  driven by this shot's own string and played on the shot's clock: the sear reaches its stop ${R.events.sear_stop_ms.toFixed(2)} ms and
   the nut ${R.events.nut_stop_ms.toFixed(2)} ms after the break. The shot sim releases the string instantly; the release model
   estimates the opening's own cost at about -0.010 of efficiency (assumed), not in the shot's numbers. From the break on
   the lever and the latch do not respond until the bolt has left; the trigger itself stays live against its spring.`;
@@ -200,6 +201,24 @@ const NOTE_LOAD = (L) => !L.latched
     : `The carriage is in the bolt's place: its plate is ${L.clr.toFixed(2)} mm from the string at brace here, less than the
       bolt shaft's radius ${L.R} mm (stow_kinematics' clearance and cycle_smooth.BOLT_SHAFT_R_MM, the timeline's rule). Push
       the lever further toward the stow stop.`;
+
+// TOY-SAFE: the safety switch's marker: why it will not go to Safe, or how sure its stop is
+const SAFE_WHY = {
+  none: (F) => `The safety has no stop angle here: ${F?.why || "the trigger tables carry none"}.`,
+  shot: () => `The trigger has just released: it is past the pocket, and the bolt would meet it.`,
+  open: () => `The latch is open: the sear's roller holds the trigger pulled back, so the bolt meets the trigger instead of its
+    pocket. Cock the bow first (the real safety also goes in only then).`,
+  pulled: (F, x) => `The trigger is pulled to ${x.toFixed(2)}°, past the pocket (it ends at ${F.stop_deg.toFixed(2)}°): the bolt meets the
+    trigger. Let the trigger go first.`,
+  rest: (F) => `The trigger's rest is outside the pocket (${F.window_deg.map((a) => a.toFixed(2)).join(" to ")}°): the bolt does not go in.`,
+};
+const NOTE_SAFE = (F, brk) => `On Safe the cross-bolt stops the trigger at <b>${F.stop_deg.toFixed(2)}°</b> of pull; this build releases at
+  ${brk.toFixed(2)}°. The stop is geometry, cut from the CAD (SAFE-REAL). With the hole and the pocket each
+  ${F.position_band_mm} mm off (assumed) it lies anywhere from ${F.band_deg.map((a) => a.toFixed(2)).join(" to ")}°. At the bow's 408 N SAFE-REAL leaves
+  ${F.margin_408N_deg.nominal.toFixed(2)}° before the release, ${F.margin_408N_deg.hole_and_pocket_late.toFixed(2)}° with those two errors, and
+  ${F.margin_408N_deg.everything_worst.toFixed(2)}° with every error at its worst at once${F.margin_408N_deg.everything_worst < 0 ? ": that bow would fire on Safe, so the real parts are checked on the bench first" : ""}.
+  <b>The bolt's own motion is not modelled</b>: it is drawn sliding ${F.slide_mm.toFixed(1)} mm (its two detent grooves), without its
+  push or its friction.`;
 
 // TOY-PLAY-FIX: a pack the server bakes in the background answers 202 {status: "baking", elapsed_s, expected_s,
 // retry_after_s} until it is on disk: ask again, say how far it is (progress), and give up with a clear error after
@@ -299,7 +318,15 @@ export async function enterPlay(api) {
 
   // ---------------------------------------------------------------- TOY-TRIG: the trigger's own core and frame loop
   if (Math.abs(TT.h - TRIG_H_S) > 1e-15) throw new Error(`trigger pack substep ${TT.h} s, Play runs ${TRIG_H_S} s`);
-  const RR = replayTables(tpack);
+  // the release of a shot: its own pack's (nut and sear driven by that shot's string); with no shot pack, the trigger
+  // pack's (TRIG-STOPS' run with a string of its own), which nothing draws
+  const RR0 = replayTables(tpack.manifest.release_replay), releases = new WeakMap();
+  const releaseOf = (P) => {
+    if (!P) return RR0;
+    if (!releases.has(P)) releases.set(P, replayTables(P.pack.release));
+    return releases.get(P);
+  };
+  const RR = () => releaseOf(shot.pack());
   const tPresets = { rest: {}, half_draw: {}, cocked: { latched: true } };
   const tmodels = () => [triggerModel(TT, { presets: tPresets })];
   const tcore = new ToyCore({ h: TRIG_H_S, models: tmodels() });
@@ -420,6 +447,8 @@ export async function enterPlay(api) {
     <span class="badge" id="toy-chip-bolt" title="bolt on the rail">bolt: none</span>
     <button type="button" class="va-ib" id="toy-load" title="put the chosen bolt on the rail (only where the carriage is out of its way: the timeline's rule); click again to take it off">Load bolt</button>
     <button type="button" class="toy-why toy-mark" id="toy-load-mark" hidden aria-expanded="false" title="why no bolt can go on the rail now">?</button>
+    <button type="button" class="va-ib" id="toy-safe" role="switch" aria-checked="false" title="the cross-bolt safety: on Safe the trigger stops before it can fire (click: Safe / Fire)">Safety: Fire</button>
+    <button type="button" class="toy-why toy-mark" id="toy-safe-mark" hidden aria-expanded="false" title="the safety: how sure, or why not">?</button>
     <button type="button" class="toy-why toy-mark" id="toy-slide-mark" hidden aria-expanded="false" title="how the bolt slides in (display rule)">≈</button>
     <input type="range" id="toy-bolt-gr" min="100" max="600" step="1" value="250" title="bolt weight in whole grains (154 / 250 / 400: the designed bolts); each weight is its own run of the shot sim" style="width:84px;vertical-align:middle">
     <span class="badge" id="toy-bolt-out" title="the chosen bolt (whole grains)">250 gr</span>
@@ -509,11 +538,13 @@ export async function enterPlay(api) {
     tloop.setSlow(TRIG_SLOWS[(i + 1) % TRIG_SLOWS.length]);
     shownTTime = null;
   });
-  $("toy-shot-mark").addEventListener("click", () => toggleNote("shot", NOTE_SHOT(lastFired, RR), $("toy-shot-mark")));
+  $("toy-shot-mark").addEventListener("click", () => toggleNote("shot", NOTE_SHOT(lastFired, releaseOf(shot.pack() || lastPack)), $("toy-shot-mark")));
   // TOY-SHOT: the bolt, the EA, the shot's time scale and its markers
   $("toy-load").addEventListener("click", () => toggleLoad(true));
   $("toy-slide-mark").addEventListener("click", () => toggleNote("slide", NOTE_SLIDE, $("toy-slide-mark")));
   $("toy-load-mark").addEventListener("click", () => toggleNote("load", NOTE_LOAD(loadRule()), $("toy-load-mark")));
+  $("toy-safe").addEventListener("click", () => setSafe(!tcore.state.parts.trigger.safe));
+  $("toy-safe-mark").addEventListener("click", () => toggleNote("safe", safeNote(), $("toy-safe-mark")));
   $("toy-bolt-gr").value = String(sel.gr);
   $("toy-bolt-out").textContent = `${sel.gr} gr`;
   $("toy-bolt-gr").addEventListener("input", () => ($("toy-bolt-out").textContent = `${$("toy-bolt-gr").value} gr`));
@@ -612,7 +643,7 @@ export async function enterPlay(api) {
     const lt = core.state.parts.latch, tp = tcore.state.parts.trigger, p = core.state.parts.lever;
     const P0 = shot.pack();
     return { holder: lt.holder, xR: pl ? pl.xR : null, theta: p.x, latch: lt.latch, latchT: lt.t, phi: tp.x, trigLatched: !!tp.latched && !tp.broken,
-      fired: off(), replay_ms: fired ? fired.tReplay_ms : null, replayEnd_ms: RR.end, shot_ms: shot.run ? shot.run.t * 1e3 : null,
+      fired: off(), replay_ms: fired ? fired.tReplay_ms : null, replayEnd_ms: RR().end, shot_ms: shot.run ? shot.run.t * 1e3 : null,
       shotEnd_ms: P0 ? P0.tEnd_s * 1e3 : null, dry: !!shot.run?.dry };
   }
   function accModels() {
@@ -740,6 +771,7 @@ export async function enterPlay(api) {
   // TOY-LOADS: Play's effort block from here on (empty until the first drawn frame evaluates it: grey, never the timeline's)
   if (api.liveEffort) api.liveEffort({ live: true, samples: [{}], sample_rows: [{}], peaks: {}, peak_rows: {}, governing: null });
   let pl = null;
+  let safeMm = 0; // TOY-SAFE: how far toward Safe the cross-bolt is drawn
   let drawn = null; // what is on screen: nothing is re-placed or redrawn while the lever stands still
   // Gabriel 12-21 (toy looks alive): a lever that slams into the stow stop is DRAWN bouncing off it, 2-3 shrinking
   // rebounds over ~0.25 s, sized by the impact speed (none for a slow close). Display only: the model's state, every
@@ -897,7 +929,7 @@ export async function enterPlay(api) {
     const tRep = fired ? fired.tReplay_ms : -1;
     const sr = shot.run;
     feel(); // TOY-POLISH: the haptic tick at the catch (the latch's events since the last frame)
-    const sig = `${theta}|${bo}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${slide?.t}|${!!postShot}|${refused?.kind}|${!!(api.liveFe && api.feOn && api.feOn())}|${!!(api.liveEffort && api.effortOn && api.effortOn())}`; // TOY-ACC: FE or effort switched on with the lever still redraws (loads, markers)
+    const sig = `${theta}|${bo}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}|${phi}|${tp.held}|${tp.tau}|${tp.latched}|${tRep}|${sr ? `${sr.phase}|${sr.t}|${sr.w}` : "-"}|${shot.loaded?.key}|${slide?.t}|${safeMm}|${tp.safe}|${!!postShot}|${refused?.kind}|${!!(api.liveFe && api.feOn && api.feOn())}|${!!(api.liveEffort && api.effortOn && api.effortOn())}`; // TOY-ACC: FE or effort switched on with the lever still redraws (loads, markers)
     lastDrew = false;
     if (!force && sig === drawn) return;
     drawn = sig;
@@ -969,7 +1001,9 @@ export async function enterPlay(api) {
     }
     if (lt.dec && shot.loaded) shot.unload(); // PLAY-DECOCK: no bolt rides the string down
     placeBoltMesh();
+    placeSafetyBolt(S, safeMm);
     syncLoad();
+    syncSafe();
     // TOY-PERF: the fast path (only what moved is placed, the bow only when it changed) and, in the frame loop, the
     // render in this same frame; a forced redraw after something else changed the scene takes the full update
     api.applyLive(live.payload, fullNext ? null : { fast: true, now: inFrame && !queueDraw, windowsLater: true });
@@ -995,7 +1029,7 @@ export async function enterPlay(api) {
     // (the replay's sear opens fast): the drawn trigger is held at the floor of the sear drawn with it
     const onFloor = (sd) => Math.max(phi, rollFloorDeg(TT, sd) ?? -Infinity);
     if (off()) {
-      const r = replayAt(RR, fired.tReplay_ms);
+      const r = replayAt(RR(), fired.tReplay_ms);
       const sd = fired.latchAt.sear_deg - r.sear_open;
       setTriggerPoses(live, { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: sd, trigger_deg: onFloor(sd), pushed: tp.pushed }, "replay");
     } else if (postShot && core.state.parts.latch.holder === "brace") setTriggerPoses(live, { nut_deg: postShot.nut_deg, sear_deg: postShot.sear_deg, trigger_deg: onFloor(postShot.sear_deg), pushed: tp.pushed }, "replay");
@@ -1013,7 +1047,7 @@ export async function enterPlay(api) {
     if (active) setFinger(live, { F: Fnow, rMm, qs: ld ? ld.finger_N : null, latched: lat, phiDeg: phi });
     else clearFinger(live);
     const vel = tp.w;
-    const state = tp.pushed ? "pushed by the sear roller" : off() ? (tp.held ? "finger · after the break" : "free · after the break") : tp.held ? "finger" : phi === 0 ? "rest" : vel === 0 ? "held by friction" : vel < 0 ? "coming back" : "free";
+    const state = tp.pushed ? "pushed by the sear roller" : off() ? (tp.held ? "finger · after the break" : "free · after the break") : tp.held ? (tp.safe && tp.phi >= TT.x_safe ? "finger · stopped by the safety" : "finger") : phi === 0 ? "rest" : vel === 0 ? "held by friction" : vel < 0 ? "coming back" : "free";
     lastTrig = { phi, F: Fnow, loads: ld, loadsReturn: lr, latched: lat, broken: tp.broken, state };
     return { show: active, g: { F: Fnow, latched: tp.latched, broken: tp.broken, qsPull: ld ? ld.finger_N : null, qsReturn: lr ? lr.finger_N : null, springN: TT.springN, x: phi, state } };
   }
@@ -1385,7 +1419,7 @@ export async function enterPlay(api) {
     const lt = core.state.parts.latch, ps = live.sample.poses?.sear;
     // the sear caught (searIn: in front of the nut, through the hand-over and latched) holds no floor: the trigger is
     // free of the roller there (and on the latched tables once the nut holds the string)
-    const sd = off() ? fired.latchAt.sear_deg - replayAt(RR, fired.tReplay_ms).sear_open
+    const sd = off() ? fired.latchAt.sear_deg - replayAt(RR(), fired.tReplay_ms).sear_open
       : !lt.searIn && ps && typeof ps.angle_deg === "number" ? -ps.angle_deg : null;
     const f = sd === null ? null : rollFloorDeg(TT, sd);
     const v = f === null ? null : f * TDEG;
@@ -1411,7 +1445,7 @@ export async function enterPlay(api) {
       else if (waited && ph !== "wait") say(null);
     }
     // the nut and sear's release replay on the shot's clock (both start at the break, or when the pack arrives)
-    if (off()) fired.tReplay_ms = Math.min(RR.end, Math.max(fired.tReplay_ms, shot.run.t * 1e3));
+    if (off()) fired.tReplay_ms = Math.min(RR().end, Math.max(fired.tReplay_ms, shot.run.t * 1e3));
     if (refused) {
       const lt = core.state.parts.latch;
       if (lt.holder !== "nut" || (refused.kind === "blocked" && outOfWay())) dropRefused(); // the reason is gone
@@ -1472,6 +1506,7 @@ export async function enterPlay(api) {
       });
     }
     showEvents();
+    slideSafe(dt);
     render(r.alpha, false, now, true, tr.alpha);
     if (!lastDrew) prof.time("toy.hud", () => hudTick(now, false)); // chips waiting for the tick while nothing moves
     if (!lastDrew && windowsHeld) windows(); // left by the frame before
@@ -1717,6 +1752,9 @@ export async function enterPlay(api) {
     $("toy-stop-mark").hidden = true;
     $("toy-latch-mark").hidden = true;
     loadShown = null;
+    safeRefused = null;
+    safeMm = 0;
+    if (note.dataset.what === "safe" && !note.hidden) toggleNote("safe", "", $("toy-safe-mark"));
     render();
     if (ready) toggleLoad();
   };
@@ -1737,6 +1775,61 @@ export async function enterPlay(api) {
     const latched = lt.holder === "nut";
     return { ok: !fired && latched && clr !== null && clr >= rail.R, latched, xR, clr, R: rail.R, fired: !!fired, theta: core.state.parts.lever.x };
   }
+  // TOY-SAFE: the cross-bolt. The real one goes in only with its pocket in front of it: the pack's window holds the
+  // trigger's rest and its angle now, and the sear is in (open, its roller holds the trigger back). The stop is the trigger
+  // model's; the switch and the drawn slide are all there is here. Reset draws it on Fire, as the CAD does.
+  const SF = tpack.manifest.safety ?? null;
+  const SAFE_MM = SF?.slide_mm ?? 0;
+  function safeWhy() {
+    const rest = tpack.manifest.rest_deg;
+    if (TT.x_safe === null) return "none";
+    if (fired) return "shot";
+    if (!core.state.parts.latch.searIn) return "open";
+    if (rest < SF.window_deg[0] || rest > SF.window_deg[1]) return "rest";
+    return tcore.state.parts.trigger.phi > TT.x_safe ? "pulled" : null;
+  }
+  let safeRefused = null, safeShown = null;
+  const safeNote = () => (safeRefused ? SAFE_WHY[safeRefused](SF, tcore.state.parts.trigger.x) : NOTE_SAFE(SF, TT.breakDeg));
+  function setSafe(on) {
+    safeRefused = on ? safeWhy() : null;
+    if (!safeRefused) {
+      tcore.push({ kind: "safe", part: "trigger", on: !!on });
+      tcore.step(1); // now, not at the next frame: the switch and the stop go together
+      tloop.acc -= tcore.h;
+      checkBreak();
+    }
+    const showing = !note.hidden && note.dataset.what === "safe";
+    drawn = null;
+    render(); // the marker shows or goes
+    if (safeRefused || showing) {
+      if (showing) toggleNote("safe", "", $("toy-safe-mark"));
+      if (safeRefused) toggleNote("safe", safeNote(), $("toy-safe-mark"));
+    }
+    return tcore.state.parts.trigger.safe;
+  }
+  function syncSafe() {
+    const on = tcore.state.parts.trigger.safe;
+    if (safeRefused && (on || safeWhy() !== safeRefused)) { // the reason is gone, and its note with it
+      safeRefused = null;
+      if (!note.hidden && note.dataset.what === "safe") toggleNote("safe", "", $("toy-safe-mark"));
+    }
+    const sig = `${on}|${safeRefused}`;
+    if (sig === safeShown) return;
+    safeShown = sig;
+    $("toy-safe").setAttribute("aria-checked", String(on));
+    $("toy-safe").textContent = `Safety: ${on ? "Safe" : "Fire"}`;
+    $("toy-safe-mark").hidden = !on && !safeRefused;
+    $("toy-safe-mark").textContent = safeRefused ? "?" : "≈";
+  }
+  // the drawn slide: toward where the switch is, SAFE_SLIDE_S for the whole of it, on the wall clock
+  function slideSafe(dt) {
+    const to = tcore.state.parts.trigger.safe ? SAFE_MM : 0;
+    if (safeMm !== to) {
+      const d = (SAFE_MM * Math.max(0, dt)) / SAFE_SLIDE_S;
+      safeMm = safeMm < to ? Math.min(to, safeMm + d) : Math.max(to, safeMm - d);
+    }
+  }
+
   let loadShown = null;
   function syncLoad() {
     const L = loadRule();
@@ -1848,7 +1941,7 @@ export async function enterPlay(api) {
   // model's rest; nut and sear where the release replay left them; the trigger untouched, live against its spring)
   function finishShot() {
     const run = shot.run, P = shot.pack();
-    const r = replayAt(RR, RR.end);
+    const rel = releaseOf(P), r = replayAt(rel, rel.end);
     postShot = { nut_deg: fired.latchAt.nut_deg + r.nut_open, sear_deg: fired.latchAt.sear_deg - r.sear_open };
     endMark = { dry: run.dry, P, key: run.key };
     lastPack = P;
@@ -1987,6 +2080,7 @@ export async function enterPlay(api) {
       checkBreak();
       drawn = null;
       fullNext = true;
+      safeMm = tcore.state.parts.trigger.safe ? SAFE_MM : 0;
       showEvents();
       render();
     } finally {
@@ -2042,7 +2136,7 @@ export async function enterPlay(api) {
     tcore,
     tloop,
     TT,
-    RR,
+    releaseOf,
     band,
     tstep(n = 1) {
       syncTrigger();
@@ -2097,10 +2191,15 @@ export async function enterPlay(api) {
       if (!fired || !shot.run || !shot.pack()) return null;
       shot.run.t = tS;
       shot.run.phase = "run";
-      fired.tReplay_ms = Math.min(RR.end, Math.max(fired.tReplay_ms, tS * 1e3)); // the release replay on the shot's clock, as doFrame
+      fired.tReplay_ms = Math.min(RR().end, tS * 1e3); // the release replay at the same time, whatever the frame of the break added at the chosen speed
       drawn = null;
       render();
       return clone(live.sample);
+    },
+    // TOY-SAFE: safety(true | false) switches (and says whether it is on Safe); without an argument its state
+    safety: (on) => {
+      if (on !== undefined) setSafe(on);
+      return { safe: tcore.state.parts.trigger.safe, refused: safeRefused, drawn_mm: safeMm, block: SF };
     },
     loadBolt: (slideIn = false) => toggleLoad(slideIn),
     slide: () => (slide ? { t: slide.t, ahead_mm: slideAhead(slide.t) } : null), // PLAY-LOAD-FORCES

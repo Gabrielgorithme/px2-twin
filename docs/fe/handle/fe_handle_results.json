@@ -93,49 +93,49 @@
   "solves": {
     "armspacer_hand_peak_e40": {
       "name": "armspacer_hand_peak_e40",
-      "key": "7b301857758bf6e8",
+      "key": "2192cd5bfa3fc648",
       "where": "winder",
-      "n_nodes": 28425,
+      "n_nodes": 39427,
       "h": 1.0,
-      "h_at_peak": 0.1409,
-      "peak_vm_MPa": 3.06,
+      "h_at_peak": 0.1318,
+      "peak_vm_MPa": 2.66,
       "peak_at_B": [
-        -4.191,
-        -3.496,
-        -2.981
+        -6.904,
+        -0.747,
+        -1.815
       ],
       "allowable_MPa": 276.0,
-      "u": 0.0111,
-      "converged": false,
-      "change_pct": -8.27,
-      "convergence": "-8.3 % from local h 0.24 to 0.12 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+      "u": 0.0096,
+      "converged": true,
+      "change_pct": 2.72,
+      "convergence": "+2.7 % from local h 0.24 to 0.12 mm -> converged; the peak moved 0.76 mm",
       "peaks_by_pass": [
         {
-          "vm": 3.4623255395284542,
+          "vm": 2.5415501143453594,
           "at": [
-            -4.127886928221965,
-            3.481799663732795,
-            -2.6570069635159923
+            -6.840359740448312,
+            -0.23729332312391493,
+            -1.7450742655464213
           ],
-          "nodes": 12676
+          "nodes": 33604
         },
         {
-          "vm": 3.3079472739072173,
+          "vm": 2.5865207860934767,
           "at": [
-            -4.098117122738369,
-            -3.4775232006066226,
-            -2.4076441517212612
+            -6.811663075562453,
+            0.0009497615876334908,
+            -1.745080683665778
           ],
-          "nodes": 14463
+          "nodes": 35427
         },
         {
-          "vm": 3.0552942590431185,
+          "vm": 2.658874932217204,
           "at": [
-            -4.190879255113483,
-            -3.4961364367066774,
-            -2.981099455350142
+            -6.903715439109167,
+            -0.7473450472123987,
+            -1.8152598123223962
           ],
-          "nodes": 28425
+          "nodes": 39427
         }
       ],
       "applied_N": [
@@ -153,70 +153,153 @@
       "warnings": [],
       "spots": {
         "mid_span": {
-          "vm_MPa": 3.06,
+          "vm_MPa": 2.66,
           "at_B": [
-            -4.191,
-            -3.496,
-            -2.981
+            -6.904,
+            -0.747,
+            -1.815
           ],
-          "n_nodes": 16970
+          "n_nodes": 20730
         },
         "holes": {
-          "vm_MPa": 1.45,
+          "vm_MPa": 1.55,
           "at_B": [
-            -7.207,
-            -3.362,
-            -6.985
+            -13.411,
+            -0.466,
+            -6.423
           ],
-          "n_nodes": 1857
+          "n_nodes": 2945
+        }
+      },
+      "mesh_set": "px2_2026-12-22",
+      "source": "ARMSPACER-FIELD 12-23: docs/fe/handle/armspacer_1223.py",
+      "superseded_12_09": {
+        "name": "armspacer_hand_peak_e40",
+        "key": "7b301857758bf6e8",
+        "where": "winder",
+        "n_nodes": 28425,
+        "h": 1.0,
+        "h_at_peak": 0.1409,
+        "peak_vm_MPa": 3.06,
+        "peak_at_B": [
+          -4.191,
+          -3.496,
+          -2.981
+        ],
+        "allowable_MPa": 276.0,
+        "u": 0.0111,
+        "converged": false,
+        "change_pct": -8.27,
+        "convergence": "-8.3 % from local h 0.24 to 0.12 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+        "peaks_by_pass": [
+          {
+            "vm": 3.4623255395284542,
+            "at": [
+              -4.127886928221965,
+              3.481799663732795,
+              -2.6570069635159923
+            ],
+            "nodes": 12676
+          },
+          {
+            "vm": 3.3079472739072173,
+            "at": [
+              -4.098117122738369,
+              -3.4775232006066226,
+              -2.4076441517212612
+            ],
+            "nodes": 14463
+          },
+          {
+            "vm": 3.0552942590431185,
+            "at": [
+              -4.190879255113483,
+              -3.4961364367066774,
+              -2.981099455350142
+            ],
+            "nodes": 28425
+          }
+        ],
+        "applied_N": [
+          -4.953,
+          0.0,
+          -105.303
+        ],
+        "eq_err_pct": 0.0,
+        "eq_residual_N": [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "linear": true,
+        "warnings": [],
+        "spots": {
+          "mid_span": {
+            "vm_MPa": 3.06,
+            "at_B": [
+              -4.191,
+              -3.496,
+              -2.981
+            ],
+            "n_nodes": 16970
+          },
+          "holes": {
+            "vm_MPa": 1.45,
+            "at_B": [
+              -7.207,
+              -3.362,
+              -6.985
+            ],
+            "n_nodes": 1857
+          }
         }
       }
     },
     "armspacer_hand_peak_e40_mid": {
       "name": "armspacer_hand_peak_e40_mid",
-      "key": "5d5f23a7d4a1ecb8",
+      "key": "2973110bd05f0a7a",
       "where": "winder",
-      "n_nodes": 26315,
+      "n_nodes": 41732,
       "h": 1.0,
-      "h_at_peak": 0.1561,
-      "peak_vm_MPa": 4.67,
+      "h_at_peak": 0.1053,
+      "peak_vm_MPa": 2.68,
       "peak_at_B": [
-        -6.814,
-        -0.02,
-        -1.841
+        -6.812,
+        -0.0,
+        -1.92
       ],
       "allowable_MPa": 276.0,
-      "u": 0.0169,
+      "u": 0.0097,
       "converged": false,
-      "change_pct": 38.15,
-      "convergence": "+38.1 % from local h 0.24 to 0.12 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+      "change_pct": 7.87,
+      "convergence": "+7.9 % from local h 0.24 to 0.12 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
       "peaks_by_pass": [
         {
-          "vm": 2.926667122562756,
+          "vm": 2.5694274877682926,
           "at": [
-            -4.176789591836378,
-            -2.979111073447103,
-            -2.8750860248902677
+            -6.901626110076904,
+            0.7418785095214844,
+            -1.7450605630874634
           ],
-          "nodes": 12738
+          "nodes": 33764
         },
         {
-          "vm": 2.8912151650957214,
+          "vm": 2.4701458555320466,
           "at": [
-            -6.811547756195068,
-            5.551115123125783e-14,
-            -1.7450807094573975
+            -6.81623445051827,
+            0.03859925996916225,
+            -1.7450796612602053
           ],
-          "nodes": 14661
+          "nodes": 35721
         },
         {
-          "vm": 4.67445468832617,
+          "vm": 2.681140096683885,
           "at": [
-            -6.813956461184485,
-            -0.019657159859439305,
-            -1.8406118737726134
+            -6.811633435714876,
+            -0.0003148561039635392,
+            -1.920026215620625
           ],
-          "nodes": 26315
+          "nodes": 41732
         }
       ],
       "applied_N": [
@@ -227,77 +310,160 @@
       "eq_err_pct": 0.0,
       "eq_residual_N": [
         0.0,
-        -0.0,
+        0.0,
         -0.0
       ],
       "linear": true,
       "warnings": [],
       "spots": {
         "mid_span": {
-          "vm_MPa": 4.67,
+          "vm_MPa": 2.68,
           "at_B": [
-            -6.814,
-            -0.02,
-            -1.841
+            -6.812,
+            -0.0,
+            -1.92
           ],
-          "n_nodes": 20406
+          "n_nodes": 23176
         },
         "holes": {
-          "vm_MPa": 1.97,
+          "vm_MPa": 1.55,
           "at_B": [
-            -7.207,
-            -3.362,
-            -6.985
+            -13.414,
+            0.197,
+            -6.413
           ],
-          "n_nodes": 1864
+          "n_nodes": 2942
+        }
+      },
+      "mesh_set": "px2_2026-12-22",
+      "source": "ARMSPACER-FIELD 12-23: docs/fe/handle/armspacer_1223.py",
+      "superseded_12_09": {
+        "name": "armspacer_hand_peak_e40_mid",
+        "key": "5d5f23a7d4a1ecb8",
+        "where": "winder",
+        "n_nodes": 26315,
+        "h": 1.0,
+        "h_at_peak": 0.1561,
+        "peak_vm_MPa": 4.67,
+        "peak_at_B": [
+          -6.814,
+          -0.02,
+          -1.841
+        ],
+        "allowable_MPa": 276.0,
+        "u": 0.0169,
+        "converged": false,
+        "change_pct": 38.15,
+        "convergence": "+38.1 % from local h 0.24 to 0.12 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+        "peaks_by_pass": [
+          {
+            "vm": 2.926667122562756,
+            "at": [
+              -4.176789591836378,
+              -2.979111073447103,
+              -2.8750860248902677
+            ],
+            "nodes": 12738
+          },
+          {
+            "vm": 2.8912151650957214,
+            "at": [
+              -6.811547756195068,
+              5.551115123125783e-14,
+              -1.7450807094573975
+            ],
+            "nodes": 14661
+          },
+          {
+            "vm": 4.67445468832617,
+            "at": [
+              -6.813956461184485,
+              -0.019657159859439305,
+              -1.8406118737726134
+            ],
+            "nodes": 26315
+          }
+        ],
+        "applied_N": [
+          -4.953,
+          0.0,
+          -105.303
+        ],
+        "eq_err_pct": 0.0,
+        "eq_residual_N": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "linear": true,
+        "warnings": [],
+        "spots": {
+          "mid_span": {
+            "vm_MPa": 4.67,
+            "at_B": [
+              -6.814,
+              -0.02,
+              -1.841
+            ],
+            "n_nodes": 20406
+          },
+          "holes": {
+            "vm_MPa": 1.97,
+            "at_B": [
+              -7.207,
+              -3.362,
+              -6.985
+            ],
+            "n_nodes": 1864
+          }
         }
       }
     },
     "armspacer_hand_peak_e40_body": {
       "name": "armspacer_hand_peak_e40_body",
-      "key": "b1ef0131fe187b3f",
+      "key": "b643d51c3a687421",
       "where": "winder",
-      "n_nodes": 21134,
+      "n_nodes": 51450,
       "h": 1.0,
-      "h_at_peak": 0.1486,
-      "peak_vm_MPa": 2.87,
+      "h_at_peak": 0.1398,
+      "peak_vm_MPa": 2.25,
       "peak_at_B": [
-        -4.22,
-        -2.999,
-        -3.121
+        -12.224,
+        2.062,
+        -2.944
       ],
       "allowable_MPa": 276.0,
-      "u": 0.0104,
+      "u": 0.0081,
       "converged": true,
-      "change_pct": 1.02,
-      "convergence": "+1.0 % from local h 0.24 to 0.12 mm -> converged",
+      "change_pct": 0.29,
+      "convergence": "+0.3 % from local h 0.24 to 0.12 mm -> converged",
       "peaks_by_pass": [
         {
-          "vm": 2.9443653991542917,
+          "vm": 2.2077426794123904,
           "at": [
-            -4.176789591836379,
-            -2.9791110734471022,
-            -2.875086024890268
+            -8.010945538206778,
+            -2.4251510265579226,
+            -2.8629656833155126
           ],
-          "nodes": 12689
+          "nodes": 33755
         },
         {
-          "vm": 2.840155469976325,
+          "vm": 2.2422451534511123,
           "at": [
-            -4.2045357291439895,
-            -2.9947454874036454,
-            -3.0468421805855774
+            -12.181546428089703,
+            2.1005878792717776,
+            -3.069425275725712
           ],
-          "nodes": 14730
+          "nodes": 35080
         },
         {
-          "vm": 2.869289426711908,
+          "vm": 2.24884914742719,
           "at": [
-            -4.219951846429698,
-            -2.998923627667252,
-            -3.121055887626474
+            -12.223576365333972,
+            2.0623445175426514,
+            -2.9438901924735226
           ],
-          "nodes": 21134
+          "nodes": 51450
         }
       ],
       "applied_N": [
@@ -313,26 +479,111 @@
       ],
       "linear": true,
       "warnings": [
-        "peak_in blind spot on body 0: unmasked interior peak 3.3 MPa at (-4.11, 3.42, -2.49) mm (dist clamp 1.10 mm, contact n/a) EXCEEDS peak_in 2.9 MPa — check peak_in selector bounds"
+        "peak_in blind spot on body 0: unmasked interior peak 2.5 MPa at (-6.89, -0.58, -2.20) mm (dist clamp 3.92 mm, contact n/a) EXCEEDS peak_in 2.2 MPa \u2014 check peak_in selector bounds"
       ],
       "spots": {
         "mid_span": {
-          "vm_MPa": 3.29,
+          "vm_MPa": 3.09,
           "at_B": [
-            -4.108,
-            3.424,
-            -2.489
+            -12.77,
+            1.144,
+            -4.416
           ],
-          "n_nodes": 15075
+          "n_nodes": 32404
         },
         "holes": {
-          "vm_MPa": 1.58,
+          "vm_MPa": 1.59,
           "at_B": [
-            -7.163,
-            -3.185,
-            -6.637
+            -13.021,
+            -0.173,
+            -5.336
           ],
-          "n_nodes": 1869
+          "n_nodes": 3316
+        }
+      },
+      "mesh_set": "px2_2026-12-22",
+      "source": "ARMSPACER-FIELD 12-23: docs/fe/handle/armspacer_1223.py",
+      "superseded_12_09": {
+        "name": "armspacer_hand_peak_e40_body",
+        "key": "b1ef0131fe187b3f",
+        "where": "winder",
+        "n_nodes": 21134,
+        "h": 1.0,
+        "h_at_peak": 0.1486,
+        "peak_vm_MPa": 2.87,
+        "peak_at_B": [
+          -4.22,
+          -2.999,
+          -3.121
+        ],
+        "allowable_MPa": 276.0,
+        "u": 0.0104,
+        "converged": true,
+        "change_pct": 1.02,
+        "convergence": "+1.0 % from local h 0.24 to 0.12 mm -> converged",
+        "peaks_by_pass": [
+          {
+            "vm": 2.9443653991542917,
+            "at": [
+              -4.176789591836379,
+              -2.9791110734471022,
+              -2.875086024890268
+            ],
+            "nodes": 12689
+          },
+          {
+            "vm": 2.840155469976325,
+            "at": [
+              -4.2045357291439895,
+              -2.9947454874036454,
+              -3.0468421805855774
+            ],
+            "nodes": 14730
+          },
+          {
+            "vm": 2.869289426711908,
+            "at": [
+              -4.219951846429698,
+              -2.998923627667252,
+              -3.121055887626474
+            ],
+            "nodes": 21134
+          }
+        ],
+        "applied_N": [
+          -4.953,
+          0.0,
+          -105.303
+        ],
+        "eq_err_pct": 0.0,
+        "eq_residual_N": [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "linear": true,
+        "warnings": [
+          "peak_in blind spot on body 0: unmasked interior peak 3.3 MPa at (-4.11, 3.42, -2.49) mm (dist clamp 1.10 mm, contact n/a) EXCEEDS peak_in 2.9 MPa \u2014 check peak_in selector bounds"
+        ],
+        "spots": {
+          "mid_span": {
+            "vm_MPa": 3.29,
+            "at_B": [
+              -4.108,
+              3.424,
+              -2.489
+            ],
+            "n_nodes": 15075
+          },
+          "holes": {
+            "vm_MPa": 1.58,
+            "at_B": [
+              -7.163,
+              -3.185,
+              -6.637
+            ],
+            "n_nodes": 1869
+          }
         }
       }
     },
@@ -1044,124 +1295,194 @@
   "not_converged": {
     "armspacer_hand_peak_e40_body": [
       {
-        "where": "ArmSpacer clamped end-face edge (fixed support at y -4.5, a support singularity)",
-        "source_study": "armspacer_hand_peak_e40",
+        "where": "ArmSpacer round pocket, sharp floor corner, rear end (a sharp corner of the model: singular)",
+        "source_study": "armspacer_hand_peak_e40_body",
         "at_B": [
-          -4.191,
-          -3.496,
-          -2.981
+          -12.449,
+          -1.778,
+          -4.54
         ],
-        "radius_mm": 1.5,
+        "radius_mm": 1.1,
         "values_MPa": [
           {
-            "vm": 3.4623255395284542,
-            "at": [
-              -4.127886928221965,
-              3.481799663732795,
-              -2.6570069635159923
-            ],
-            "nodes": 12676
+            "vm": 2.42,
+            "nodes": 33755
           },
           {
-            "vm": 3.3079472739072173,
-            "at": [
-              -4.098117122738369,
-              -3.4775232006066226,
-              -2.4076441517212612
-            ],
-            "nodes": 14463
+            "vm": 2.38,
+            "nodes": 35080
           },
           {
-            "vm": 3.0552942590431185,
-            "at": [
-              -4.190879255113483,
-              -3.4961364367066774,
-              -2.981099455350142
-            ],
-            "nodes": 28425
+            "vm": 2.29,
+            "nodes": 51450
           }
         ],
-        "note": "-8.3 % between densities; not a stress"
+        "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
       },
       {
-        "where": "ArmSpacer clamped end-face edge, other end (y +4.5), same support singularity",
-        "source_study": "armspacer_hand_peak_e40",
+        "where": "ArmSpacer round pocket, sharp floor corner, rear end (a sharp corner of the model: singular)",
+        "source_study": "armspacer_hand_peak_e40_body",
         "at_B": [
-          -4.191,
-          3.496,
-          -2.981
+          -13.01,
+          0.0,
+          -4.54
         ],
-        "radius_mm": 1.5,
+        "radius_mm": 1.1,
         "values_MPa": [
           {
-            "vm": 3.4623255395284542,
-            "at": [
-              -4.127886928221965,
-              3.481799663732795,
-              -2.6570069635159923
-            ],
-            "nodes": 12676
+            "vm": 2.53,
+            "nodes": 33755
           },
           {
-            "vm": 3.3079472739072173,
-            "at": [
-              -4.098117122738369,
-              -3.4775232006066226,
-              -2.4076441517212612
-            ],
-            "nodes": 14463
+            "vm": 2.55,
+            "nodes": 35080
           },
           {
-            "vm": 3.0552942590431185,
-            "at": [
-              -4.190879255113483,
-              -3.4961364367066774,
-              -2.981099455350142
-            ],
-            "nodes": 28425
+            "vm": 2.99,
+            "nodes": 51450
           }
         ],
-        "note": "mirror of the y -4.5 region"
+        "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
       },
       {
-        "where": "ArmSpacer top face, edge of the hand-load patch (uniform traction ends at the face edge: singular)",
+        "where": "ArmSpacer round pocket, sharp floor corner, rear end (a sharp corner of the model: singular)",
+        "source_study": "armspacer_hand_peak_e40_body",
+        "at_B": [
+          -12.449,
+          1.778,
+          -4.54
+        ],
+        "radius_mm": 1.1,
+        "values_MPa": [
+          {
+            "vm": 2.39,
+            "nodes": 33755
+          },
+          {
+            "vm": 2.39,
+            "nodes": 35080
+          },
+          {
+            "vm": 3.09,
+            "nodes": 51450
+          }
+        ],
+        "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
+      },
+      {
+        "where": "ArmSpacer round pocket, sharp floor corner, front end (a sharp corner of the model: singular)",
+        "source_study": "armspacer_hand_peak_e40_body",
+        "at_B": [
+          -7.371,
+          -1.778,
+          -4.54
+        ],
+        "radius_mm": 1.1,
+        "values_MPa": [
+          {
+            "vm": 1.82,
+            "nodes": 33755
+          },
+          {
+            "vm": 1.82,
+            "nodes": 35080
+          },
+          {
+            "vm": 1.85,
+            "nodes": 51450
+          }
+        ],
+        "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
+      },
+      {
+        "where": "ArmSpacer round pocket, sharp floor corner, front end (a sharp corner of the model: singular)",
+        "source_study": "armspacer_hand_peak_e40_body",
+        "at_B": [
+          -6.81,
+          0.0,
+          -4.54
+        ],
+        "radius_mm": 1.1,
+        "values_MPa": [
+          {
+            "vm": 1.85,
+            "nodes": 33755
+          },
+          {
+            "vm": 1.48,
+            "nodes": 35080
+          },
+          {
+            "vm": 1.73,
+            "nodes": 51450
+          }
+        ],
+        "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
+      },
+      {
+        "where": "ArmSpacer round pocket, sharp floor corner, front end (a sharp corner of the model: singular)",
+        "source_study": "armspacer_hand_peak_e40_body",
+        "at_B": [
+          -7.371,
+          1.778,
+          -4.54
+        ],
+        "radius_mm": 1.1,
+        "values_MPa": [
+          {
+            "vm": 1.85,
+            "nodes": 33755
+          },
+          {
+            "vm": 1.74,
+            "nodes": 35080
+          },
+          {
+            "vm": 1.82,
+            "nodes": 51450
+          }
+        ],
+        "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes"
+      },
+      {
+        "where": "ArmSpacer top face, rim of the round pocket (edge of the hand-load patch: singular)",
         "source_study": "armspacer_hand_peak_e40_mid",
         "at_B": [
-          -6.814,
-          -0.02,
-          -1.841
+          -6.812,
+          -0.0,
+          -1.92
         ],
         "radius_mm": 1.5,
         "values_MPa": [
           {
-            "vm": 2.926667122562756,
+            "vm": 2.5694274877682926,
             "at": [
-              -4.176789591836378,
-              -2.979111073447103,
-              -2.8750860248902677
+              -6.901626110076904,
+              0.7418785095214844,
+              -1.7450605630874634
             ],
-            "nodes": 12738
+            "nodes": 33764
           },
           {
-            "vm": 2.8912151650957214,
+            "vm": 2.4701458555320466,
             "at": [
-              -6.811547756195068,
-              5.551115123125783e-14,
-              -1.7450807094573975
+              -6.81623445051827,
+              0.03859925996916225,
+              -1.7450796612602053
             ],
-            "nodes": 14661
+            "nodes": 35721
           },
           {
-            "vm": 4.67445468832617,
+            "vm": 2.681140096683885,
             "at": [
-              -6.813956461184485,
-              -0.019657159859439305,
-              -1.8406118737726134
+              -6.811633435714876,
+              -0.0003148561039635392,
+              -1.920026215620625
             ],
-            "nodes": 26315
+            "nodes": 41732
           }
         ],
-        "note": "+38.1 % between densities; not a stress"
+        "note": "+7.9 % between densities"
       }
     ],
     "midplate2_latched_517_mu030": [
@@ -1331,16 +1652,16 @@
   "quoted": {
     "armspacer_hand_peak_e40_body": {
       "study": "armspacer_hand_peak_e40_body",
-      "key": "b1ef0131fe187b3f",
-      "vm_MPa": 2.87,
+      "key": "b643d51c3a687421",
+      "vm_MPa": 2.25,
       "at_B": [
-        -4.22,
-        -2.999,
-        -3.121
+        -12.224,
+        2.062,
+        -2.944
       ],
-      "u": 0.0104,
+      "u": 0.0081,
       "converged": true,
-      "change_pct": 1.02,
+      "change_pct": 0.29,
       "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)"
     },
     "midplate2_latched_517_mu030": {
@@ -1370,6 +1691,91 @@
       "converged": true,
       "change_pct": 0.34,
       "allowable_name": "7075-T6 Sy 460 MPa (CAD Plate (SS), Gabriel 12-14)"
+    }
+  },
+  "armspacer_oldbar_same_mesh_rule": {
+    "armspacer_hand_peak_e40_body_oldbar": {
+      "name": "armspacer_hand_peak_e40_body_oldbar",
+      "key": "a1dd08a6ab8be477",
+      "where": "winder",
+      "n_nodes": 42636,
+      "h": 1.0,
+      "h_at_peak": 0.1651,
+      "peak_vm_MPa": 2.31,
+      "peak_at_B": [
+        -4.223,
+        2.986,
+        -3.134
+      ],
+      "allowable_MPa": 276.0,
+      "u": 0.0084,
+      "converged": true,
+      "change_pct": 2.26,
+      "convergence": "+2.3 % from local h 0.24 to 0.12 mm -> converged",
+      "peaks_by_pass": [
+        {
+          "vm": 2.2228524659194795,
+          "at": [
+            -4.182057722413773,
+            2.9863377704001657,
+            -2.938632300275049
+          ],
+          "nodes": 35423
+        },
+        {
+          "vm": 2.2585687686466955,
+          "at": [
+            -4.207543572470235,
+            2.9865686729110568,
+            -3.0613220395086707
+          ],
+          "nodes": 36685
+        },
+        {
+          "vm": 2.310873379935223,
+          "at": [
+            -4.222603923277477,
+            2.98645738544238,
+            -3.1338230747581863
+          ],
+          "nodes": 42636
+        }
+      ],
+      "applied_N": [
+        -4.953,
+        0.0,
+        -105.303
+      ],
+      "eq_err_pct": 0.0,
+      "eq_residual_N": [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "linear": true,
+      "warnings": [
+        "peak_in blind spot on body 0: unmasked interior peak 2.6 MPa at (-4.20, 3.49, -3.03) mm (dist clamp 1.01 mm, contact n/a) EXCEEDS peak_in 2.3 MPa \u2014 check peak_in selector bounds"
+      ],
+      "spots": {
+        "mid_span": {
+          "vm_MPa": 2.62,
+          "at_B": [
+            -4.201,
+            3.492,
+            -3.03
+          ],
+          "n_nodes": 21381
+        },
+        "holes": {
+          "vm_MPa": 1.27,
+          "at_B": [
+            -7.195,
+            -3.203,
+            -6.516
+          ],
+          "n_nodes": 2001
+        }
+      }
     }
   }
 }

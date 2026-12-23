@@ -48,8 +48,8 @@ export const ASSUME = {
   release_replay: {
     label: "release replay not coupled",
     where: "the break chip",
-    note: () => `The nut and sear opening is TRIG-STOPS' release model, replayed on the shot's clock; the shot sim releases the
-      string instantly. The two are not coupled (the release model estimates its own cost at about -0.010 of efficiency,
+    note: () => `The nut and sear opening is TRIG-STOPS' release model, driven by the shot's own string; the shot sim releases the
+      string instantly and does not feel them (the release model estimates its own cost at about -0.010 of efficiency,
       assumed, not in the shot's numbers).`,
   },
   dry_settle: {
@@ -211,9 +211,9 @@ export function cardModels(ctx) {
         valid: { lo: 0, hi: tc.overtravel_deg, x: st.phi, unit: "deg trigger" } });
     }
   } else {
-    const rr = tm.release_replay || {};
+    const rr = packs.shot?.release || {};
     out.push({ key: "release_replay", kind: "replay", name: "Nut and sear opening after the break",
-      source: `toy pack part=trigger release_replay (TRIG-STOPS release model, ${rr.model || ""}, bolt ${rr.bolt_gr} gr, step ${fmtN((rr.dt_s ?? NaN) * 1e6, 2)} µs)`, audit: audit(["latch_contact"]).map((a) => ({ ...a, sim: "TRIG-STOPS release model", audited: false, reason: "a separate model, no audit record in the build" })),
+      source: `toy pack part=shot release (TRIG-STOPS release model, driven by this shot's string, step ${fmtN((rr.dt_s ?? NaN) * 1e6, 2)} µs)`, audit: audit(["latch_contact"]).map((a) => ({ ...a, sim: "TRIG-STOPS release model", audited: false, reason: "a separate model, no audit record in the build" })),
       bounds: [["T-port", "the stored frames, linear between them"]], valid: { lo: 0, hi: st.replayEnd_ms, x: st.replay_ms, unit: "ms after the break" } });
     if (packs.shot) {
       const m = packs.shot.manifest || {};
