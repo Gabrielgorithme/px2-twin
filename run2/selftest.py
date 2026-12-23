@@ -3763,6 +3763,43 @@ def TPD_the_build_cache_pruner_keeps_or_drops_a_build_key_with_all_its_files():
     assert not os.path.exists(old_ans) and os.path.exists(new_ans)
 
 
+@test
+def T120_the_solidworks_probe_reads_the_revision_with_and_without_the_com_wrappers():
+    """12-23 17:59 and 18:05: pywin32's cache index was empty, RevisionNumber came back as a string, and the run and
+    the watchdog took a healthy SolidWorks for dead."""
+    import contextlib
+    import importlib.util
+    import io
+    import types
+    codes = []
+    for name, path in (("run2_t120", os.path.join(KIT, "run2.py")), ("wd_t120", os.path.join(KIT, "coord", "sw_watchdog.py"))):
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[name] = mod          # a dataclass looks its module up there
+        spec.loader.exec_module(mod)
+        if name == "run2_t120":
+            codes.append(mod.SW_PROBE)
+        else:
+            mod._run = lambda cmd, **_kw: (codes.append(cmd[2]), types.SimpleNamespace(returncode=0, stdout="33"))[1]
+            assert mod.com_probe("py")
+    assert len(codes) == 2
+    old = {k: sys.modules.get(k) for k in ("win32com", "win32com.client")}
+    try:
+        for rev in ("33.5.0", lambda: "33.5.0"):
+            pkg, cl = types.ModuleType("win32com"), types.ModuleType("win32com.client")
+            cl.GetActiveObject = lambda _n, rev=rev: types.SimpleNamespace(RevisionNumber=rev)
+            pkg.client = cl
+            sys.modules.update({"win32com": pkg, "win32com.client": cl})
+            for c in codes:
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    exec(c, {})
+                assert out.getvalue().strip() == "33.5.0", (c, out.getvalue())
+    finally:
+        for k, v in old.items():
+            sys.modules.pop(k, None) if v is None else sys.modules.__setitem__(k, v)
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []

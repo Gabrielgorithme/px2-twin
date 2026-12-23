@@ -245,7 +245,9 @@ def read_mcp_job_age(now: float) -> float | None:
 
 
 def com_probe(sw_py: str) -> bool:
-    code = "import win32com.client; print(win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber())"
+    # with or without pywin32's generated wrappers (run2.py SW_PROBE, 12-23)
+    code = ("import win32com.client; r = win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber; "
+            "print(r() if callable(r) else r)")
     try:
         p = _run([sw_py, "-c", code], capture_output=True, text=True, timeout=COM_PROBE_S)
         return p.returncode == 0 and bool(p.stdout.strip())
