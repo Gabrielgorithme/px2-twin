@@ -1654,16 +1654,94 @@
    "audit": "full"
   },
   {
+   "id": "TWINCODE-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_ws2d.py",
+   "title": "The next bugs he would hit in the twin, found and fixed",
+   "spec": "run2/specs/TWINCODE-2.md",
+   "acceptance": [
+    "Unread twin code and all changes since 12-22 reviewed; each finding fixed with a test that failed before, or written down with why not."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "GH-TESTS-GREEN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 4,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_small_movers.py",
+   "title": "The browser tests that only fail on GitHub pass there too",
+   "spec": "run2/specs/GH-TESTS-GREEN.md",
+   "acceptance": [
+    "Two GitHub runs green for the listed files without a widened limit or dropped check, or each file left named with its reason."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 20
+  },
+  {
+   "id": "RUN-SMOOTH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 3,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "The run's own known snags fixed",
+   "spec": "run2/specs/RUN-SMOOTH.md",
+   "acceptance": [
+    "Each listed snag fixed with a test or named as left; the full selftest passes."
+   ],
+   "est_h": 4,
+   "mem_class": "light",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "SKETCH-SWEEP-DRAFT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "draft",
+   "priority": 5,
+   "deps": [
+    "SKETCH-INTENT"
+   ],
+   "dep_reason": {
+    "SKETCH-INTENT": "its patch finder and fold recipe"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Feature clean-up tried out on copies on Winder, part by part",
+   "spec": "run2/specs/SKETCH-SWEEP-DRAFT.md",
+   "acceptance": [
+    "Every part in the patch table; proven fold scripts for at least the sear, both trigger halves and the outer plate, same shape and 0 rebuild errors on copies."
+   ],
+   "est_h": 5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAD-SKETCH-SWEEP",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
    "priority": 4,
    "deps": [
-    "SKETCH-INTENT"
+    "SKETCH-INTENT",
+    "SKETCH-SWEEP-DRAFT"
    ],
    "dep_reason": {
-    "SKETCH-INTENT": "its check and its way of drawing"
+    "SKETCH-INTENT": "its check and its way of drawing",
+    "SKETCH-SWEEP-DRAFT": "the proven scripts it replays"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "Stacked patch features folded back into the original sketches, part by part",
@@ -1671,7 +1749,7 @@
    "acceptance": [
     "Every part is in the table with features before and after; on parts he machines no patch is left that an earlier sketch could carry, or it is named with a reason; no margin or clearance worse; assemblies rebuild with 0 errors."
    ],
-   "est_h": 6,
+   "est_h": 2.5,
    "mem_class": "light",
    "test_budget_min": 10,
    "audit": "full"

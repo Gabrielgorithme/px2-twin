@@ -6,6 +6,7 @@ Gabriel 12-23 ~21:55, looking at a cam an agent had drawn with raw lines: "None 
 **His correction, 12-23 ~22:10 (this decides the priority):** "I over reacted the agents just defined later on, I thought there was literally no dimensions. Still the CAD is a lot of agglomerated features instead of correcting for earlier on." So the main fault is patch features stacked at the end of the tree instead of the original sketch or feature corrected (his standing rule 12). Odd or unnamed dimensions come second: put right in what is redrawn anyway, no renaming pass for its own sake.
 
 ## Inputs to use, not re-derive
+- **SKETCH-SWEEP-DRAFT's proven scripts, one per part: replay them on his files (step 4); steps 1 to 3 are done there.**
 - SKETCH-INTENT's `sketch_quality`, method and edit test. First count of all parts on copies, 12-23 (sketches made since 11-29 against older ones): `docs/cad/sketch_method/scan_2026-12-23.json`.
 
 ## Lock lines
@@ -23,7 +24,7 @@ Gabriel 12-23 ~21:55, looking at a cam an agent had drawn with raw lines: "None 
 Every part is in the table with its feature count before and after; on parts he machines no patch feature is left that an earlier sketch could carry, or it is named with the reason; assemblies rebuild with 0 errors.
 
 ## Size and budget
-- Size: 6 agent-hours. Test budget: 10 min. Memory class: light. needs_sw: edit. Audit tier hint: full
+- Size: 2.5 agent-hours. Test budget: 10 min. Memory class: light. needs_sw: edit. Audit tier hint: full
 
 ## Out of scope; stop and park if
 A mate breaks and cannot be re-attached to the same face; a rounding would touch a margin.
