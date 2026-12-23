@@ -10,7 +10,7 @@
   "mid_dist_p95_mm": 0.25,
   "mid_dist_max_mm": 1.0
  },
- "total_bytes": 14721488,
+ "total_bytes": 14769704,
  "meshes": {
   "00fc41ee4cd9": {
    "id": "00fc41ee4cd9",
@@ -704,28 +704,6 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, dry_fire_EA300_E40)"
   },
-  "570afddb740d": {
-   "id": "570afddb740d",
-   "pos": "fmesh_570afddb740d.pos.f32",
-   "edge": "fmesh_570afddb740d.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 1993,
-   "n_edges": 5985,
-   "n_faces": 3990,
-   "bytes": 47856,
-   "n_border_edges": 0,
-   "n_nonmanifold_excess": 0,
-   "edges_expected": 5985,
-   "fe_key": "b1ef0131fe187b3f",
-   "body": 0,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": null,
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "FE-HANDLE (docs/fe/handle/fe_handle.py), armspacer_hand_peak_e40_body"
-  },
   "581bc0413f2a": {
    "id": "581bc0413f2a",
    "pos": "fmesh_581bc0413f2a.pos.f32",
@@ -1159,6 +1137,28 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)"
+  },
+  "9a6f2ca8731d": {
+   "id": "9a6f2ca8731d",
+   "pos": "fmesh_9a6f2ca8731d.pos.f32",
+   "edge": "fmesh_9a6f2ca8731d.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 4002,
+   "n_edges": 12012,
+   "n_faces": 8008,
+   "bytes": 96072,
+   "n_border_edges": 0,
+   "n_nonmanifold_excess": 0,
+   "edges_expected": 12012,
+   "fe_key": "b643d51c3a687421",
+   "body": 0,
+   "mirror_y": false,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": null,
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "FE-HANDLE (docs/fe/handle/fe_handle.py), armspacer_hand_peak_e40_body [ARMSPACER-FIELD 12-23: re-solved on the bar 1.4 mm shorter (px2_2026-12-22), docs/fe/handle/armspacer_1223.py; was b1ef0131fe187b3f]"
   },
   "a43febe33982": {
    "id": "a43febe33982",
@@ -1673,7 +1673,7 @@
  },
  "parts": {
   "ArmSpacer#1": {
-   "hand_peak_E40_cock": "570afddb740d"
+   "hand_peak_E40_cock": "9a6f2ca8731d"
   },
   "BottomCylLimbRetainer#1": {
    "dry_fire_EA300_E40": "7f19dbee5044",
@@ -1831,17 +1831,17 @@
  "checks": {
   "ArmSpacer#1": [
    {
-    "mesh": "570afddb740d",
-    "n_edges": 5985,
-    "n_edges_read_back_unique": 5985,
-    "edges_expected": 5985,
+    "mesh": "9a6f2ca8731d",
+    "n_edges": 12012,
+    "n_edges_read_back_unique": 12012,
+    "edges_expected": 12012,
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.8506,
-    "mid_dist_max_mm": 2.0852,
-    "position_ok": false
+    "mid_dist_p95_mm": 0.0227,
+    "mid_dist_max_mm": 0.1495,
+    "position_ok": true
    }
   ],
   "BottomCylLimbRetainer#1": [

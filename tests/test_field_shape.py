@@ -12,7 +12,7 @@ from tools.fe import field_shape as F
 from tools.fe.case import REPO, FEError
 
 # fields still of an older shape -> the task that ends each; the page marks them "older shape"
-OLDER = {"ArmSpacer#1": "ARMSPACER-FIELD"}
+OLDER: dict[str, str] = {}
 
 
 def test_every_field_is_a_solve_of_the_part_shown():

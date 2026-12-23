@@ -365,22 +365,18 @@
   {
    "part": "ArmSpacer#1",
    "load_case": "hand_peak_E40_cock",
-   "fe_key": "b1ef0131fe187b3f",
+   "fe_key": "b643d51c3a687421",
    "source": {
-    "mesh_set": "px2_2026-12-04"
+    "mesh_set": "px2_2026-12-22"
    },
    "shape": {
-    "volume_mm3": 1134.6855,
-    "area_mm2": 1043.8658,
+    "volume_mm3": 1099.8429,
+    "area_mm2": 997.9507,
     "inertia_mm5": [
-     14548.96,
-     48213.569,
-     49714.65
+     13734.324,
+     44668.372,
+     46513.714
     ]
-   },
-   "older": {
-    "note": "solved on the bar before it was shortened by 1.4 mm (px2_2026-12-04); u 0.01 at the hardest pull of cocking",
-    "until": "ARMSPACER-FIELD (proposed, not queued)"
    }
   },
   {
