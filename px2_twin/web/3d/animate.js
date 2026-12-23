@@ -193,6 +193,75 @@ export function rootBend(cad, C0, T0, L = LIMB_REAR_CONTACT_MM) {
   return { x0, y0, nx, ny, L, a: d / L - b * L * L, b };
 }
 
+// PLAY-SMALL-FAULTS (12-23): the CAD mesh follows the CAD's bend, so where that is nearly straight the limb has no
+// vertices (px2_2026-12-14: none from 47.6 to 97.8 mm along the free length) and a bent limb was drawn there as one flat
+// facet, 0.55 mm off its own bend rule. The limb's edges longer than this along the free length are halved, once, when the
+// rig is built: new vertices behind the mesh's own, on its flat facets (same CAD shape). A mesh with no such edge (p2_sized)
+// is left as it is.
+export const LIMB_SPAN_MAX_MM = 20;
+
+// idx: triangles; long(a, b): is this edge to be halved; mid(a, b): its midpoint's vertex (the same for both triangles
+// on the edge, so the surface stays closed). -> the new triangles
+export function halveEdges(idx, long, mid) {
+  const out = [];
+  const tri = (a, b, c) => {
+    const ab = long(a, b), bc = long(b, c), ca = long(c, a), w = Math.max(ab, bc, ca);
+    if (!(w > 0)) { out.push(a, b, c); return; }
+    if (w === bc) [a, b, c] = [b, c, a];
+    else if (w === ca) [a, b, c] = [c, a, b];
+    const m = mid(a, b);
+    tri(a, m, c);
+    tri(m, b, c);
+  };
+  for (let f = 0; f + 2 < idx.length; f += 3) tri(idx[f], idx[f + 1], idx[f + 2]);
+  return out;
+}
+
+// Halve the long edges of limb part p (st: its vertices' stations, s0 to sT the free length). The new vertices' parents go
+// to geometry.userData.limbSplit { n0, pairs }: the FE view gives a new vertex the mean of its two parents' values.
+function splitLimb(p, st, s0, sT) {
+  const g = p.mesh.geometry, n0 = st.length, S = Array.from(st), pairs = [], made = new Map();
+  const long = (a, b) => {
+    const span = Math.min(sT, Math.max(S[a], S[b])) - Math.max(s0, Math.min(S[a], S[b]));
+    return span > LIMB_SPAN_MAX_MM ? span : 0;
+  };
+  const mid = (a, b) => {
+    const key = a < b ? `${a},${b}` : `${b},${a}`;
+    let m = made.get(key);
+    if (m === undefined) {
+      made.set(key, (m = S.length));
+      S.push((S[a] + S[b]) / 2);
+      pairs.push(a, b);
+    }
+    return m;
+  };
+  const old = g.index ? Array.from(g.index.array) : Array.from({ length: n0 }, (_, v) => v);
+  const idx = halveEdges(old, long, mid);
+  if (!pairs.length) return;
+  for (const [name, at] of Object.entries(g.attributes)) {
+    const w = at.itemSize, A = new at.array.constructor(w * S.length);
+    for (let v = 0; v < n0; v++) for (let c = 0; c < w; c++) A[w * v + c] = at.array[at.isInterleavedBufferAttribute ? v * at.data.stride + at.offset + c : w * v + c];
+    for (let j = 0; j < pairs.length; j += 2) for (let c = 0; c < w; c++) A[w * (n0 + j / 2) + c] = (A[w * pairs[j] + c] + A[w * pairs[j + 1] + c]) / 2;
+    g.setAttribute(name, new THREE.BufferAttribute(A, w, at.normalized));
+  }
+  g.setIndex(idx);
+  g.userData.limbSplit = { n0, pairs };
+  const eg = p.edges?.geometry; // the outline draws the limb's own vertices: its long lines are halved with them
+  if (eg) {
+    const E = [], line = (a, b) => {
+      if (!long(a, b)) { E.push(a, b); return; }
+      const m = mid(a, b);
+      line(a, m);
+      line(m, b);
+    };
+    const nP = pairs.length, src = eg.index.array;
+    for (let k = 0; k < src.length; k += 2) line(src[k], src[k + 1]);
+    if (pairs.length !== nP) throw new Error("limb outline edge not in the limb's mesh");
+    eg.setAttribute("position", g.attributes.position);
+    eg.setIndex(E);
+  }
+}
+
 // Mesh section by the plane z = zc: segments chained into loops, the longest returned (2D).
 function sectionLoop(geom, zc) {
   const pos = geom.attributes.position.array;
@@ -729,7 +798,8 @@ export class Animator {
       }
       const g = p.mesh.geometry;
       // the rig is built on the CAD positions, kept once (a second payload must not see a bent limb)
-      if (!p.P0) p.P0 = Float32Array.from(g.attributes.position.array);
+      const first = !p.P0;
+      if (first) p.P0 = Float32Array.from(g.attributes.position.array);
       else {
         g.attributes.position.array.set(p.P0);
         g.attributes.position.needsUpdate = true;
@@ -743,16 +813,21 @@ export class Animator {
       const LC = cumLen(C);
       const pr = project2(C, LC, root[0], root[1]);
       const pt = project2(C, LC, tipStart[0], tipStart[1]);
-      const pos = g.attributes.position.array;
-      const P0 = p.P0;
-      const nV = pos.length / 3;
-      const st = new Float64Array(nV);
-      const off = new Float64Array(nV);
-      for (let v = 0; v < nV; v++) {
-        const q = project2(C, LC, P0[3 * v], P0[3 * v + 1]);
-        st[v] = q.s;
-        off[v] = q.n;
+      const stations = (P) => {
+        const st = new Float64Array(P.length / 3), off = new Float64Array(P.length / 3);
+        for (let v = 0; v < st.length; v++) {
+          const q = project2(C, LC, P[3 * v], P[3 * v + 1]);
+          st[v] = q.s;
+          off[v] = q.n;
+        }
+        return { st, off };
+      };
+      if (first) {
+        splitLimb(p, stations(p.P0).st, pr.s, pt.s);
+        p.P0 = Float32Array.from(g.attributes.position.array);
       }
+      const P0 = p.P0;
+      const { st, off } = stations(P0);
       const tip = this.rigid[`limb_tip_${side}`];
       this.limbs[sid] = {
         sid, node, part: p, side, zc, P0, st, off, s0: pr.s, sT: pt.s, Lcad: pt.s - pr.s,

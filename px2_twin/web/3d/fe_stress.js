@@ -554,6 +554,16 @@ export function shownPeak(entry) {
   return { u, text: fmtU(u) };
 }
 
+// PLAY-SMALL-FAULTS: a limb whose long facets were halved (animate.js splitLimb) has vertices the field's file does not
+// know: each takes the mean of its two parents' values (the colour the flat facet had there)
+function splitField(u, split) {
+  if (!split || u.length !== split.n0) return u;
+  const { n0, pairs } = split, out = new Float32Array(n0 + pairs.length / 2);
+  out.set(u);
+  for (let j = 0; j < pairs.length; j += 2) out[n0 + j / 2] = (out[pairs[j]] + out[pairs[j + 1]]) / 2;
+  return out;
+}
+
 export class FEStressView {
   constructor({ onReady = () => {} } = {}) {
     this.onReady = onReady;
@@ -859,6 +869,10 @@ export class FEStressView {
       for (const vi of nc.vertices || []) {
         if (vi >= 0 && vi < flags.length) flags[vi] = 1;
       }
+    }
+    if (extra?.split) { // a new vertex is flagged where both its parents are
+      const { n0, pairs } = extra.split;
+      for (let j = 0; j < pairs.length; j += 2) if (flags[pairs[j]] === flags[pairs[j + 1]]) flags[n0 + j / 2] = flags[pairs[j]];
     }
     for (let v = 0; v < u.length; v++) {
       if (!Number.isFinite(u[v])) {
@@ -1166,10 +1180,11 @@ export class FEStressView {
       .then(async ([meta, buf]) => {
         if (!meta || !buf) return null;
         await slices.turn();
-        const u = decodeFloat16(buf);
+        const split = this.twinGeoms.get(summary.part)?.userData.limbSplit || null;
+        const u = splitField(decodeFloat16(buf), split);
         await slices.turn();
         const flags = new Uint8Array(u.length);
-        const rec = this._buildRecord(meta, u, flags, null, { isDmesh: false });
+        const rec = this._buildRecord(meta, u, flags, null, { isDmesh: false, split });
         await this._compiled(summary, rec, 1);
         this.data.set(summary.id, rec);
         this._attachBasis(summary, rec, summary.urls?.basis, u.length, "twin");
@@ -1425,6 +1440,41 @@ export class FEStressView {
     return m;
   }
 
+  // PLAY-SMALL-FAULTS (12-23): every shader program the catalogue's fields can need, built when the colours come on. Before,
+  // a field loaded ahead while its part showed another one was not compiled (_compiled looks at the shown field), so the
+  // risers' two-load field built px2-fe-2 at its first draw, which could be in a shot. One material per kind of field
+  // stays in this.mats, so its program is never freed. Again when a switch of the page changes the programs.
+  _warm(look) {
+    const V = typeof window !== "undefined" ? window.PX2V : null, R = V?.S?.looks?.renderer, scene = V?.S?.looks?.scene, cam = V?.camera;
+    if (!R?.compile || !R.properties || !scene || !cam) return;
+    const sig = [look, this.legendTrue, this.edgeAA, R.shadowMap?.enabled, scene.environment?.uuid].join("|");
+    if (this._warmFor?.parts === this.feParts && this._warmFor.sig === sig) return;
+    const now = (this._warmFor = { parts: this.feParts, sig });
+    const kinds = new Set(); // "mode|flat"
+    for (const p of this.feParts) {
+      for (const f of this.byPart[p.node] || []) {
+        const flat = f.display_mesh ? 1 : 0, mode = f.scaling?.mode;
+        if (f.stale || (flat && this.isDeformedPart(p))) continue;
+        kinds.add(`1|${flat}`);
+        if (mode === "superposition") kinds.add(`2|${flat}`);
+        if (mode === "moving" && !flat) kinds.add(`3|${flat}`); // on a display mesh the program is mode 1's (1m)
+      }
+    }
+    (async () => {
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(9), 3));
+      geom.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(9), 3));
+      for (const k of kinds) {
+        await slices.turn(LIVE_RANK);
+        if (this._warmFor !== now) return;
+        const [mode, flat] = k.split("|").map(Number);
+        const mesh = new THREE.Mesh(geom, this._partMat("warm", look, mode, flat));
+        mesh.receiveShadow = true;
+        feCompile(R, mesh, cam, scene);
+      }
+    })().catch((e) => console.warn(`FE programs not built ahead: ${e?.message || e}`));
+  }
+
   // PLAY-FIRST-PULL-SMOOTH: a field that a part waits for lands when its shader is built: the graphics driver builds it
   // beside the page, while drawing with an unfinished one stopped the page (up to 300 ms, measured 12-22). The material is
   // the one paint() then uses. Resolves in a slice of its own.
@@ -1464,6 +1514,7 @@ export class FEStressView {
       this.feParts = parts.filter((p) => this.byPart[p.node]?.length);
       this._fePartsSrc = parts;
     }
+    this._warm(look);
     const level = this.detailLevel();
     const bands = feBands();
     for (const p of this.feParts) {

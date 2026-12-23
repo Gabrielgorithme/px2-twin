@@ -254,3 +254,37 @@ def test_cycle_plays_without_error_or_unreported_jump(page_run):
     assert a["blend_ok"] is True, a["blend_checks"]
     assert a["play_steps"] >= 200
     assert res["pass"] is True
+
+
+# ------------------------------------------------------------------ PLAY-SMALL-FAULTS (12-23): the self-test on both builds
+@pytest.mark.slow
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
+@pytest.mark.parametrize("build", ["p2_sized", "p2_pick"])
+def test_anim_selftest_passes(twin_server, build):
+    """The page's own animation self-test (viewer.js selftestAnim, its own limits) on the builds the twin shows. No test ran it
+    on them before, so it stayed red unseen. Its main rows are held again here, so a loosened verdict shows."""
+    from browser_life import Headless
+    from render_checks import QUIET_FLAGS
+
+    hb = Headless(BROWSER, 1400, 900, gpu_flags("--no-proxy-server"), QUIET_FLAGS, tag="px2anim_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        c.goto(f"{twin_server}/web/3d/index.html?build={build}&selftest=anim&shadows=0")
+        c.wait("document.getElementById('selftest') && document.getElementById('selftest').textContent.length > 2", 900)
+        res = json.loads(c.js("document.getElementById('selftest').textContent"))
+    finally:
+        hb.close()
+    a = res["anim"]
+    assert len(a["rigid_parts"]) >= 10, a["rigid_parts"]
+    assert len(a["limb"]) == 4
+    for sid, lb in a["limb"].items():
+        assert lb["full_draw_midsurface_max_mm"] <= 0.5 and lb["root_ok"], (sid, lb)
+    for sid, t in a["tubes"].items():
+        assert t["points_vs_shape_mm"] < 1e-9, (sid, t)
+        assert (t["eye_start_mm"] is not None) is sid.startswith("cable_"), (sid, t)  # the knob eyes were drawn when checked
+        assert (t["eye_start_mm"] or 0) < 1e-9, (sid, t)
+    assert a["console_errors"] == [] and a["unexplained_jumps"] == []
+    assert a["pass"] is True and res["pass"] is True, {k: v for k, v in a.items() if v is False}
