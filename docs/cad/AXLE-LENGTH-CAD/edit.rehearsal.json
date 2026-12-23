@@ -1,0 +1,398 @@
+{
+ "task": "AXLE-LENGTH-CAD",
+ "made": "2026-12-23T21:24:22",
+ "script": "edit.py",
+ "script_sha256": "cb67e1b915c48796d3a1625ce1554c0fcb129d712963da0cb62ec8b6518f4da2",
+ "sw_half_sha256": "b843d33d97a325fc0be606e0483f47ff1dca7a61d1c791e6963810e6bad8c3d8",
+ "edits": [
+  "Bearings/6X25.SLDPRT",
+  "Bearings/Mirror6X25.SLDPRT"
+ ],
+ "start": {
+  "Bearings/6X25.SLDPRT": "5c72e71f64ab9cfe7ead387027767de0f88914dae2f4fa5452b16a01761bfff1",
+  "Bearings/Mirror6X25.SLDPRT": "02ae5afa452aef9eec0f0586e3f8a5fe83b7d197711c1cd524c8173a57243f97"
+ },
+ "job_dir": "scratch/AXLE-LENGTH-CAD/r_20261223_212410",
+ "where": "this PC, scratch copy",
+ "ok": true,
+ "why": [],
+ "saved": [
+  "Bearings/6X25.SLDPRT",
+  "Bearings/Mirror6X25.SLDPRT"
+ ],
+ "revision": "33.5.0",
+ "files": {
+  "Bearings/6X25.SLDPRT": {
+   "changes": {
+    "dims": {
+     "D1@Boss-Extrude1@6X25.Part": [
+      25.0,
+      26.1
+     ],
+     "D1@Fillet1@6X25.Part": [
+      0.5,
+      1.0
+     ]
+    },
+    "volume_mm3": [
+     704.911,
+     730.472
+    ],
+    "mass_g": [
+     5.4278,
+     5.6246
+    ],
+    "box_mm": [
+     [
+      -3.0,
+      -3.0,
+      -12.5,
+      3.0,
+      3.0,
+      12.5
+     ],
+     [
+      -3.0,
+      -3.0,
+      -13.05,
+      3.0,
+      3.0,
+      13.05
+     ]
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "Alloy Steel": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "Sketch1": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Extrude1": [
+      "Extrusion",
+      false
+     ],
+     "Fillet1": [
+      "Fillet",
+      false
+     ]
+    },
+    "dims": {
+     "D1@Sketch1@6X25.Part": 6.0,
+     "D1@Boss-Extrude1@6X25.Part": 26.1,
+     "D1@Fillet1@6X25.Part": 1.0
+    },
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 730.472,
+    "mass_g": 5.6246,
+    "com_mm": [
+     -0.0,
+     0.0,
+     -0.0
+    ],
+    "material": "Alloy Steel",
+    "box_mm": [
+     -3.0,
+     -3.0,
+     -13.05,
+     3.0,
+     3.0,
+     13.05
+    ]
+   }
+  },
+  "Bearings/Mirror6X25.SLDPRT": {
+   "changes": {
+    "volume_mm3": [
+     704.911,
+     730.472
+    ],
+    "mass_g": [
+     5.4278,
+     5.6246
+    ],
+    "box_mm": [
+     [
+      -3.0,
+      -3.0,
+      -12.5,
+      3.0,
+      3.0,
+      12.5
+     ],
+     [
+      -3.0,
+      -3.0,
+      -13.05,
+      3.0,
+      3.0,
+      13.05
+     ]
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "Alloy Steel": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "6X25_Mirrored": [
+      "MirrorStock",
+      false
+     ],
+     "Surface Bodies1": [
+      "FeatSurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies1": [
+      "FeatSolidBodyFolder",
+      false
+     ],
+     "Axes1": [
+      "RefAxisFtrFolder",
+      false
+     ],
+     "Axes1___EndTag___": [
+      "FtrFolder",
+      false
+     ],
+     "Planes1": [
+      "RefPlaneFtrFolder",
+      false
+     ],
+     "Planes1___EndTag___": [
+      "FtrFolder",
+      false
+     ],
+     "Sketches1": [
+      "ProfileFtrFolder",
+      false
+     ],
+     "Sketches1___EndTag___": [
+      "FtrFolder",
+      false
+     ],
+     "Folder4": [
+      "RefPointFtrFolder",
+      false
+     ],
+     "Folder4___EndTag___": [
+      "FtrFolder",
+      false
+     ]
+    },
+    "dims": {},
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 730.472,
+    "mass_g": 5.6246,
+    "com_mm": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "material": "Alloy Steel",
+    "box_mm": [
+     -3.0,
+     -3.0,
+     -13.05,
+     3.0,
+     3.0,
+     13.05
+    ]
+   }
+  }
+ },
+ "edit_returned": {
+  "6X25": 730.472,
+  "Mirror6X25": 730.472
+ },
+ "end": {
+  "Bearings/6X25.SLDPRT": "fd053a4c810ed96ac2ece7bc75d5bafdc044abe14230419c7133008fbad7c235",
+  "Bearings/Mirror6X25.SLDPRT": "b0e7b3db6c093a35f0b65eada48c7daa503362483b0d9aa840d79115fd1224c1"
+ }
+}

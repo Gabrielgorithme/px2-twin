@@ -465,6 +465,9 @@ Total: **26.26 €** + shipping (not read).
 - **Limb-clamp M4 x 14 (8, two per clamp, through the black POM spacers):** 1.0 N·m, then re-tighten to 1.0 N·m once
   after the first shooting session (POM settles). Not more: at a full M4 hand torque the spacer sees up to 76 MPa.
   Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.
+- **Cam axle length (P17), before the final grind of each axle:** measure the bore depth of its two clamps and the cam-to-clamp room, and grind
+  the axle to the measured floor-to-floor distance less 0.1 (26.2 nominal, so 26.1). Never under 26.0: the clamps would touch the cam. The 17 mm
+  by the punch's head are not used.
 - **Cam bearings Koyo HK0608 (P30; don't fit the SKF HK 0608, P30S):** press one into each new cam's Ø10 bore, stamped end against a stepped press pin,
   flush with or just under the hub face (the cam has only 0.4 mm to the clamp each side). Then slide the
   axle (P17, cut from the ASP23 punch, 26.0-26.2 long) through by hand: it should turn freely with no play you can feel; if it binds, try another
