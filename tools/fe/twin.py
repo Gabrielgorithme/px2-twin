@@ -32,15 +32,24 @@ def manifest_entries(manifest_path: Path | None = None) -> list[dict]:
     """Every registered FE study: the entries of manifest.json, then those of manifest.d/*.json next to it (sorted by
     file name; each file holds {"entries": [...]} or one entry). New studies go in their own manifest.d/<TASK>.json,
     so FE tasks built in parallel never edit the same file (Run 3, coordinator 12-08). Same (part, load_case) twice
-    is an error: one study, one place."""
+    is an error: one study, one place. A manifest.d file may also retire studies of an older shape without editing the
+    file that lists them: {"supersedes": [{"part", "load_case", "why"}]} takes those out of the list (their fields go to
+    data/fe_fields/_archive). Naming a study that is not registered is an error (TENSIONER-FIELD 12-23)."""
     mp = Path(manifest_path) if manifest_path else MANIFEST
     if not mp.exists():
         raise FEError(f"FE manifest not found: {mp}")
     entries = list(json.loads(mp.read_text(encoding="utf-8")).get("entries", []))
     d = mp.parent / "manifest.d"
+    retired: dict[tuple, str] = {}
     for f in sorted(d.glob("*.json")) if d.is_dir() else []:
         data = json.loads(f.read_text(encoding="utf-8"))
         entries += list(data.get("entries", [data] if "part" in data else []))
+        retired.update({(q["part"], q["load_case"]): f.name for q in data.get("supersedes", [])})
+    known = {(e.get("part"), e.get("load_case")) for e in entries}
+    for k, src in retired.items():
+        if k not in known:
+            raise FEError(f"FE manifest: {src} supersedes {k[0]} / {k[1]}, which is not registered")
+    entries = [e for e in entries if (e.get("part"), e.get("load_case")) not in retired]
     seen: dict[tuple, int] = {}
     for i, e in enumerate(entries):
         k = (e.get("part"), e.get("load_case"))
@@ -1386,6 +1395,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
         nearest_twin = int(np.argmin(np.linalg.norm(X_q - p_fe, axis=1)))
         if nc_vert_mask[nearest_twin] and float(np.linalg.norm(X_q[nearest_twin] - p_fe)) <= h_peak0:
             fe_peak_masked = True
+
+    if result.get("peak_body") is not None and int(result["peak_body"]) != int(body):
+        fe_peak_masked = True   # several bodies: the solve's own peak sits on another part (a steel screw), not on this one
 
     if fe_peak_masked:
         p_fe, fe_peak_vm, h_peak = _unmasked_fe_governing_peak(
