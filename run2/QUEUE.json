@@ -1435,6 +1435,28 @@
    "audit": "full"
   },
   {
+   "id": "OLD-BOW-MARK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "BOW-JUMP"
+   ],
+   "dep_reason": {
+    "BOW-JUMP": "its gate says which version's tables disagree"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py",
+   "title": "Play says quietly that the older bow version is out of date there",
+   "spec": "run2/specs/OLD-BOW-MARK.md",
+   "acceptance": [
+    "In Play p2_pick carries a quiet marker explained on click, driven by the pack's own check; p2_sized has none and nothing else changed."
+   ],
+   "est_h": 1.0,
+   "mem_class": "browser",
+   "test_budget_min": 10,
+   "audit": "light"
+  },
+  {
    "id": "STOP-BLOCK-KEEP",
    "tier": 2,
    "mode": "auto",
