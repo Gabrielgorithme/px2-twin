@@ -25,6 +25,16 @@ def test_data_file_is_the_study_on_its_own_runs():
     assert re.fullmatch(r"[0-9a-f]{40}", DATA["commit"]) and DATA["command"] == study.COMMAND
     want = {("nominal", 0.0)} | {(k, d) for k, b in study.INPUTS.items() for d in b["runs"]}
     assert {(r["input"], r["change"]) for r in RUNS["rows"]} == want  # one run per input and side
+    # a truncated draw curve (the limb root's table, study.py) never feeds a range: whole stroke, smooth, no solver check failed
+    for r in RUNS["rows"]:
+        d = [p[0] for p in r["curve"]]
+        assert min(d) < 5.0 < 135.0 < max(d), (r["input"], r["change"])
+        assert not {"draw_work_energy", "shot_dynamics_energy_conserved"} & set(r["not_pass"]), (r["input"], r["change"])
+    # each output answers in proportion: the two sides of a two-sided band are opposite and alike
+    for k in ("limb_E", "limb_t", "cable_L", "slider_mu", "tip_mass"):
+        for o, v0 in DATA["outputs"].items():
+            a, b = (DATA["slopes"][k][o][d] for d in sorted(DATA["slopes"][k][o], key=float))
+            assert abs(a + b) < 0.25 * abs(a - b) + 1e-3 * v0["value"], (k, o, a, b)
 
 
 def test_every_main_output_has_a_range_a_source_and_a_largest_contributor():
@@ -32,7 +42,7 @@ def test_every_main_output_has_a_range_a_source_and_a_largest_contributor():
     known = {**DATA["inputs"], **DATA["not_in_model"]}
     for k, b in known.items():
         assert b["source"] and b["label"] in ("assumed", "simulated", "measured"), k
-        assert (REPO / re.match(r"[\w./-]+\.(md|json)", b["source"])[0]).exists() if not b["source"].startswith("this study") else True, k
+        assert (REPO / re.match(r"[\w./-]+\.(md|json)", b["source"])[0]).exists(), k
     for k, o in DATA["outputs"].items():
         assert o["low"] < o["likely"] < o["high"], k
         wide = {c["id"]: max(c["low"], c["best"], c["high"]) - min(c["low"], c["best"], c["high"]) for c in o["contributors"]}

@@ -1,8 +1,14 @@
 """TWIN-RANGES: the likely range of each main output of the twin (p2_sized), from the build run once per input and side.
 
 Each run is px2_twin.twin.build's own build with one input moved to one end of its band; nothing the page computes is
-changed. The nominal run must give the cached build's numbers, or the study stops. Two things only are not solved again:
-the nut-to-hook hand-over table (it feeds no output here) and the losses no shot model has (TWIN-HONEST's data file).
+changed. The nominal run must give the cached build's numbers, and every run must pass the checks the nominal passes, or
+the study stops. Not solved again: the nut-to-hook hand-over table (it feeds no output here), the strings' stretch
+(DRAW-STRETCH's solves) and the losses no shot model has (TWIN-HONEST's data file).
+
+The limb root's table (draw_force/root_table.py) has a few grid points whose contact does not converge. With the limb
+softer than about 34 GPa or thicker than 5.04 mm one of them lies on the draw path: the draw then stops 137 mm out and
+its check draw_work_energy fails. Such a run is solved again with that point taken as the mean of two neighbours further
+apart (``fill_root``, in this study's process only; the latched force moves by under 0.001 N), and its row says so.
 Simulated slopes on assumed bands; nothing here is measured but the limb modulus.
 
     python -m docs.twin.RANGES.study          runs what runs.json lacks (3 processes), then writes the data file
@@ -51,9 +57,8 @@ INPUTS: dict[str, dict[str, Any]] = {
     "tip_mass": dict(name="limb tip mass", unit="g per side", nominal=73.08, lo=-2.0, best=0.0, hi=2.0, runs=(-2.0, 2.0),
                      label="assumed", source="docs/reviews/TWIN_ACCURACY_2026-12-22.md section 2; CAD volume x density, not weighed"),
 }
-# Slow drawing, kN per strand (CORD_STIFFNESS section 1); 10 strands in the string, 14 in each cable. Soft end = most stretch.
-STRAND_SLOW = dict(lo=11.0, best=13.0, hi=15.0)
-N_STRING, N_CABLE = 10, 14
+STRETCH_FILE = "docs/strings/DRAW-STRETCH/results.json"  # DRAW-STRETCH: slow cord 170 (145 to 195) kN, lengths true at brace
+BOLT_STRETCH_J = dict(lo=-0.07, best=-0.065, hi=-0.05)  # its 190 gr shots (E 35 and 37, EA 145 to 222.5); same J for every bolt, assumed
 PIN_FRICTION = dict(lo=0.03, best=0.035, hi=0.04)  # share of the hand force (TWIN_ACCURACY section 2, estimate)
 BOLTS = ("154", "190", "250", "400")
 
@@ -94,17 +99,53 @@ def run_case(job: tuple[str, float]) -> dict:
         return s
 
     B.build_design = moved
+    solve_build = lambda: B._run_uncached(BUILD, defn, TwinEngine(), load_snapshot(defn["cad_snapshot"]["value"]))  # noqa: E731
+    filled: list = []
     try:
-        r = B._run_uncached(BUILD, defn, TwinEngine(), load_snapshot(defn["cad_snapshot"]["value"]))
+        r = solve_build()
+        if failing(r):
+            B.CACHE_DIR = B.CACHE_DIR / "filled"  # never beside the unfilled solve of the same design
+            filled = fill_root()
+            r = solve_build()
     finally:
         B.build_design = plain
-    row = {"input": key, "change": d, "outputs": outputs(r)}
+    if failing(r) or min(p["draw_mm"] for p in r.sims["draw_force"]["points"]) > 5.0:
+        raise SystemExit(f"{key} {d:+g}: not a whole solve, {failing(r)}")
+    row = {"input": key, "change": d, "outputs": outputs(r), "not_pass": sorted(c.id for c in r.checks if c.status != "PASS"),
+           "root_points_filled": sorted(set(filled))}
     print(json.dumps(row), flush=True)
     dfc = r.sims["draw_force"]
-    row["curve"] = [[round(p[k], 6) for k in ("string_x_B", "draw_mm", "hook_N", "Tp_N", "Ts_N")] for p in dfc["points"]]
-    row["lengths"] = [dfc["Lp_mm"], dfc["Ls_mm"]]
-    row["hand_curve"] = [[round(p["draw_mm"], 4), round(p["hand_N"], 5)] for p in r.sims["carriage_statics"]["points"]]
+    row["curve"] = [[round(p[k], 6) for k in ("draw_mm", "hook_N")] for p in dfc["points"][::10]]
     return row
+
+
+def failing(r: Any) -> list[str]:
+    """The checks that say a run did not solve (a design limit crossed at a band's end is information, not a bad run)."""
+    return [c.id for c in r.checks if c.status == "FAIL" and c.id in ("draw_work_energy", "shot_dynamics_energy_conserved", "shot_dynamics_vs_energy_balance")]
+
+
+def fill_root() -> list[tuple[float, float, float, float]]:
+    """root_table's own filling of a grid point that does not converge, with neighbours up to one grid step (2000 N mm)
+    away instead of 200. Returns the list the filled points (m, v, p, distance) are added to."""
+    from px2_twin.sims.draw_force import root_table as rt
+
+    done: list[tuple[float, float, float, float]] = []
+    first = rt.RootTable._mean_beside
+
+    def mean_beside(self: Any, m: float, v: float, p: float) -> Any:
+        got = first(self, m, v, p)
+        for dm in (300.0, 400.0, 600.0, 800.0, 1000.0, 1500.0, 2000.0) if got is None else ():
+            try:
+                a, b = (rt.point_values(self.rm, self.rm.solve(m + s * dm, v, p)) for s in (-1, 1))
+            except ValueError:
+                continue
+            done.append((m, v, p, dm))
+            return tuple(0.5 * (x + y) for x, y in zip(a, b))
+        return got
+
+    rt._MEM.clear()
+    rt.RootTable._mean_beside = mean_beside
+    return done
 
 
 def outputs(r: Any) -> dict[str, float]:
@@ -132,41 +173,16 @@ def solve(rows: list[dict]) -> list[dict]:
     return rows
 
 
-def stretch_terms(rows: dict[tuple[str, float], dict]) -> dict[str, dict[str, float]]:
-    """What the draw model leaves out: strings that stretch as they load. At each string position they are longer by
-    T L / EA, so the force drops by the solved length slope times that; energy is the area under the drop."""
-    nom, lp, ls = rows["nominal", 0.0], rows["primary_L", 1.0], (rows["cable_L", -0.5], rows["cable_L", 0.5])
-    c = np.array(nom["curve"])
-    c = c[np.argsort(c[:, 1])]
-    x = -c[:, 0]
-
-    def at(r: dict, xs: np.ndarray) -> np.ndarray:
-        q = np.array(r["curve"])
-        q = q[np.argsort(-q[:, 0])]
-        return np.interp(xs, -q[:, 0], q[:, 2])
-
-    slope_p, slope_s = at(lp, x) - c[:, 2], at(ls[1], x) - at(ls[0], x)  # N per mm
-    o = {k: r["outputs"] for k, r in rows.items()}
-    hp = np.array(nom["hand_curve"])
-    peak = float(hp[np.argmax(hp[:, 1]), 0])
-    x_latch = 183.135
+def stretch_terms() -> dict[str, dict[str, float]]:
+    """What the strings' stretch takes off (the page's draw model has none): DRAW-STRETCH's solves at limb E 35 for the
+    middle cord, and its spread over the soft and stiff cord at E 37."""
+    c = json.loads((REPO / STRETCH_FILE).read_text(encoding="utf-8"))["cases"]
+    get = {"latch_force": lambda x: x["latch"]["F"], "stored_energy": lambda x: x["latch"]["dU"],
+           "hand_force": lambda x: x["hand"]["hand_peak_whole_travel_N"], "limb_strain": lambda x: x["full"]["strain"]}
     res: dict[str, dict[str, float]] = {}
-    for side, ea in STRAND_SLOW.items():
-        d_p = c[:, 3] * nom["lengths"][0] / (N_STRING * ea * 1e3)  # mm per half
-        d_s = c[:, 4] * nom["lengths"][1] / (N_CABLE * ea * 1e3)
-        drop = slope_p * d_p + slope_s * d_s
-        upto = x <= x_latch + 0.25
-        area = float(np.sum(0.5 * (drop[upto][1:] + drop[upto][:-1]) * np.diff(x[upto]))) / 1e3
-
-        def shift(name: str, i: float) -> float:
-            sp = o["primary_L", 1.0][name] - o["nominal", 0.0][name]
-            ss = o["cable_L", 0.5][name] - o["cable_L", -0.5][name]
-            return float(sp * np.interp(i, c[:, 1], d_p) + ss * np.interp(i, c[:, 1], d_s))
-
-        full = float(c[-1, 1])
-        res[side] = {"latch_force": float(np.interp(x_latch, x, drop)), "stored_energy": area, "hand_force": shift("hand_force", peak),
-                     "limb_strain": shift("limb_strain", full), "string_mm": float(np.interp(x_latch, x, d_p)),
-                     "cable_mm": float(np.interp(x_latch, x, d_s))}
+    for side, case in (("lo", "ea145"), ("best", "ea170"), ("hi", "ea195")):
+        res[side] = {k: (g(c["ea170_E35"]) - g(c["rigid_E35"])) * (g(c[case]) - g(c["rigid"])) / (g(c["ea170"]) - g(c["rigid"])) for k, g in get.items()}
+        res[side]["bolt_energy"] = BOLT_STRETCH_J[side]
     return res
 
 
@@ -179,7 +195,7 @@ def span(v0: float, pts: list[tuple[float, float]], b: dict) -> tuple[float, flo
 
 NOT_IN_MODEL = {
     "stretch": dict(name="strings stretching as they load (the draw model has none)", label="assumed",
-                    source="this study's length slopes x tension x length / stiffness; slow cord 13 (11 to 15) kN per strand, docs/strings/CORD_STIFFNESS_2026-12-22.md"),
+                    source=f"{STRETCH_FILE} (solved at 170, 145 and 195 kN); the bolt's share solved for 190 gr only"),
     "pins": dict(name="friction in the lever's pins (not in the model)", label="assumed", source="docs/reviews/TWIN_ACCURACY_2026-12-22.md section 2: +3 to +4 %"),
     "losses": dict(name="losses the shot model leaves out", label="assumed", source="data/twin/bolt_best_estimate.json (TWIN-HONEST)"),
 }
@@ -190,7 +206,7 @@ def post(rows: list[dict], commit: str) -> dict:
 
     by = {(r["input"], r["change"]): r for r in rows}
     nom = by["nominal", 0.0]["outputs"]
-    st = stretch_terms(by)
+    st = stretch_terms()
     loss = table()["ea_kN"]["222.5"]
 
     def terms(name: str) -> list[dict]:
@@ -207,8 +223,7 @@ def post(rows: list[dict], commit: str) -> dict:
         if name == "hand_force":
             extra["pins"] = tuple(PIN_FRICTION[s] * v0 for s in ("lo", "best", "hi"))
         if name.startswith("bolt_energy"):
-            eta = v0 / nom["stored_energy"]
-            extra["stretch"] = tuple(eta * st[s]["stored_energy"] for s in ("lo", "best", "hi"))
+            extra["stretch"] = tuple(st[s]["bolt_energy"] for s in ("lo", "best", "hi"))
             extra["losses"] = tuple(-loss[gr][s] * nom["stored_energy"] for s in ("loss_low", "loss", "loss_simulated"))
         return t + [dict(id=k, name=NOT_IN_MODEL[k]["name"], label="assumed", low=v[0], best=v[1], high=v[2]) for k, v in extra.items()]
 
@@ -243,7 +258,6 @@ def post(rows: list[dict], commit: str) -> dict:
                   "About 2 chances in 3, not a worst case; information only, never a pass or fail",
         "not_covered": "bow as drawn (geometry), left-right differences, creep of the cord",
         "inputs": {k: {s: b[s] for s in keep} for k, b in INPUTS.items()}, "not_in_model": NOT_IN_MODEL,
-        "stretch_when_latched_mm": {s: {k: st[s][k] for k in ("string_mm", "cable_mm")} for s in st},
         "outputs": outs, "slopes": slopes})
 
 
