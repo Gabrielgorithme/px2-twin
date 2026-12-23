@@ -203,7 +203,7 @@ page shows nothing; no simulation reads the file. Reload the page after a change
 
 ```json
 {"points": [
-  {"kind": "draw_force", "draw_mm": 100, "force_N": 300, "way": "pull", "date": "2027-01-10", "tool": "luggage scale"},
+  {"kind": "draw_force", "draw_mm": 100, "force_N": 170, "way": "pull", "date": "2027-01-10", "tool": "luggage scale"},
   {"kind": "hand_force", "force_N": 92, "date": "2027-01-10", "tool": "luggage scale"},
   {"kind": "bolt_speed", "bolt_gr": 190, "speed_mps": 43.2, "date": "2027-01-10", "tool": "chronograph"}]}
 ```

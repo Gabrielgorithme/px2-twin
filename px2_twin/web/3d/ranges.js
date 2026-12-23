@@ -13,7 +13,7 @@ const HUD = { draw_force: "latch_force", hand_force: "hand_force", stored_energy
 const RO = { F: "latch_force", hand: "hand_force", strain: "limb_strain", E: "stored_energy", v: "bolt_speed" };
 const HEAD = ["stored_energy", "bolt_speed"]; // the first two headline numbers
 const HOSTS = "#hud-body tr[data-hud], #ws-readouts .ro[data-k], #ws-headline .hl, #ws-bolt-energy, #ws-bolt-best";
-const DIGITS = { N: 0, J: 1, "%": 2, "m/s": 1 };
+const DIGITS = { N: 0, J: 1, "%": 3, "m/s": 1 };
 
 export function outputOf(el) {
   const h = el?.closest?.(HOSTS);

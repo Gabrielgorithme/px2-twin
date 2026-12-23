@@ -2,7 +2,7 @@
  "task": "TWIN-RANGES",
  "build": "p2_sized",
  "ea_kN": 222.5,
- "commit": "878f11b5961fad30e8dccffd0541e1822ac8222e",
+ "commit": "45e99bb5dbdcbfa223e3741d82663b894ee4c6cb",
  "command": "python -m docs.twin.RANGES.study",
  "label": "assumed",
  "method": "the build solved once per input and side; each output's changes added as root of sum of squares about the likely value. About 2 chances in 3, not a worst case; information only, never a pass or fail",
@@ -83,7 +83,7 @@
   "stretch": {
    "name": "strings stretching as they load (the draw model has none)",
    "label": "assumed",
-   "source": "this study's length slopes x tension x length / stiffness; slow cord 13 (11 to 15) kN per strand, docs/strings/CORD_STIFFNESS_2026-12-22.md"
+   "source": "docs/strings/DRAW-STRETCH/results.json (solved at 170, 145 and 195 kN); the bolt's share solved for 190 gr only"
   },
   "pins": {
    "name": "friction in the lever's pins (not in the model)",
@@ -96,31 +96,17 @@
    "source": "data/twin/bolt_best_estimate.json (TWIN-HONEST)"
   }
  },
- "stretch_when_latched_mm": {
-  "lo": {
-   "string_mm": 0.417833,
-   "cable_mm": 0.622096
-  },
-  "best": {
-   "string_mm": 0.353551,
-   "cable_mm": 0.526389
-  },
-  "hi": {
-   "string_mm": 0.306411,
-   "cable_mm": 0.456204
-  }
- },
  "outputs": {
   "latch_force": {
    "title": "Force on the latch, string latched",
    "unit": "N",
    "value": 368.876,
-   "likely": 352.233,
-   "low": 326.253,
-   "high": 378.226,
+   "likely": 353.896,
+   "low": 327.946,
+   "high": 379.908,
    "largest": "limb_E",
    "largest_name": "limb stiffness (modulus E)",
-   "largest_low": -20.8736,
+   "largest_low": -20.874,
    "largest_high": 20.7898,
    "label": "assumed",
    "contributors": [
@@ -128,8 +114,8 @@
      "id": "limb_E",
      "name": "limb stiffness (modulus E)",
      "label": "measured",
-     "low": -20.8736,
-     "best": -4.10232e-15,
+     "low": -20.874,
+     "best": 0.0,
      "high": 20.7898
     },
     {
@@ -137,8 +123,8 @@
      "name": "limb thickness",
      "label": "assumed",
      "low": -11.6322,
-     "best": 0.0,
-     "high": 11.8167
+     "best": -2.05116e-15,
+     "high": 11.8907
     },
     {
      "id": "cable_L",
@@ -160,9 +146,9 @@
      "id": "stretch",
      "name": "strings stretching as they load (the draw model has none)",
      "label": "assumed",
-     "low": -12.5188,
-     "best": -10.5928,
-     "high": -9.18046
+     "low": -10.3961,
+     "best": -8.92951,
+     "high": -7.82816
     }
    ]
   },
@@ -170,12 +156,12 @@
    "title": "Energy stored for the shot",
    "unit": "J",
    "value": 15.446,
-   "likely": 14.7428,
-   "low": 13.5631,
-   "high": 15.9308,
+   "likely": 14.8364,
+   "low": 13.6577,
+   "high": 16.024,
    "largest": "limb_E",
    "largest_name": "limb stiffness (modulus E)",
-   "largest_low": -0.876292,
+   "largest_low": -0.876277,
    "largest_high": 0.875854,
    "label": "assumed",
    "contributors": [
@@ -183,7 +169,7 @@
      "id": "limb_E",
      "name": "limb stiffness (modulus E)",
      "label": "measured",
-     "low": -0.876292,
+     "low": -0.876277,
      "best": -1.28198e-16,
      "high": 0.875854
     },
@@ -192,8 +178,8 @@
      "name": "limb thickness",
      "label": "assumed",
      "low": -0.516991,
-     "best": -1.28198e-16,
-     "high": 0.528878
+     "best": 0.0,
+     "high": 0.529152
     },
     {
      "id": "cable_L",
@@ -207,7 +193,7 @@
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": -6.40988e-17,
+     "low": -1.92296e-16,
      "best": -0.338043,
      "high": -0.672641
     },
@@ -215,9 +201,9 @@
      "id": "stretch",
      "name": "strings stretching as they load (the draw model has none)",
      "label": "assumed",
-     "low": -0.43146,
-     "best": -0.365081,
-     "high": -0.316404
+     "low": -0.316788,
+     "best": -0.27149,
+     "high": -0.237535
     }
    ]
   },
@@ -225,31 +211,15 @@
    "title": "Highest hand force on the lever",
    "unit": "N",
    "value": 88.3872,
-   "likely": 87.5806,
-   "low": 78.3436,
-   "high": 274.828,
-   "largest": "limb_t",
-   "largest_name": "limb thickness",
-   "largest_low": -2.73453,
-   "largest_high": 143.148,
+   "likely": 88.0292,
+   "low": 77.5216,
+   "high": 100.917,
+   "largest": "slider_mu",
+   "largest_name": "slider friction",
+   "largest_low": -8.25163,
+   "largest_high": 11.0502,
    "label": "assumed",
    "contributors": [
-    {
-     "id": "limb_t",
-     "name": "limb thickness",
-     "label": "assumed",
-     "low": -2.73453,
-     "best": -8.20464e-15,
-     "high": 143.148
-    },
-    {
-     "id": "limb_E",
-     "name": "limb stiffness (modulus E)",
-     "label": "measured",
-     "low": 120.157,
-     "best": 8.20464e-15,
-     "high": 5.03574
-    },
     {
      "id": "slider_mu",
      "name": "slider friction",
@@ -257,6 +227,22 @@
      "low": -8.25163,
      "best": -2.05116e-15,
      "high": 11.0502
+    },
+    {
+     "id": "limb_E",
+     "name": "limb stiffness (modulus E)",
+     "label": "measured",
+     "low": -5.01744,
+     "best": -1.02558e-15,
+     "high": 5.03574
+    },
+    {
+     "id": "limb_t",
+     "name": "limb thickness",
+     "label": "assumed",
+     "low": -2.73453,
+     "best": -5.1279e-16,
+     "high": 2.83829
     },
     {
      "id": "cable_L",
@@ -270,7 +256,7 @@
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": 2.56395e-16,
+     "low": 0.0,
      "best": -1.65083,
      "high": -3.22981
     },
@@ -286,9 +272,9 @@
      "id": "stretch",
      "name": "strings stretching as they load (the draw model has none)",
      "label": "assumed",
-     "low": -2.65831,
-     "best": -2.24934,
-     "high": -1.94943
+     "low": -2.08324,
+     "best": -1.8007,
+     "high": -1.58518
     }
    ]
   },
@@ -296,9 +282,9 @@
    "title": "Limb strain at full draw",
    "unit": "%",
    "value": 0.729627,
-   "likely": 0.706657,
-   "low": 0.689467,
-   "high": 0.723666,
+   "likely": 0.708909,
+   "low": 0.691808,
+   "high": 0.72592,
    "largest": "cable_L",
    "largest_name": "cable length",
    "largest_low": -0.0114648,
@@ -319,13 +305,13 @@
      "label": "assumed",
      "low": -0.00951627,
      "best": -2.00309e-18,
-     "high": 0.00947649
+     "high": 0.00955569
     },
     {
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": -2.00309e-18,
+     "low": 0.0,
      "best": -0.00796759,
      "high": -0.0160796
     },
@@ -333,15 +319,15 @@
      "id": "stretch",
      "name": "strings stretching as they load (the draw model has none)",
      "label": "assumed",
-     "low": -0.0177302,
-     "best": -0.0150025,
-     "high": -0.0130022
+     "low": -0.0148467,
+     "best": -0.01275,
+     "high": -0.0111633
     },
     {
      "id": "limb_E",
      "name": "limb stiffness (modulus E)",
      "label": "measured",
-     "low": 0.000476208,
+     "low": 0.000481058,
      "best": 1.25193e-19,
      "high": -0.000504018
     }
@@ -352,23 +338,15 @@
    "unit": "J",
    "bolt_gr": 154.0,
    "value": 11.9365,
-   "likely": 10.3899,
-   "low": 8.34434,
-   "high": 11.425,
-   "largest": "limb_E",
-   "largest_name": "limb stiffness (modulus E)",
-   "largest_low": -1.46819,
-   "largest_high": 0.556687,
+   "likely": 10.607,
+   "low": 9.15171,
+   "high": 11.693,
+   "largest": "losses",
+   "largest_name": "losses the shot model leaves out",
+   "largest_low": -2.06976,
+   "largest_high": -0.216243,
    "label": "assumed",
    "contributors": [
-    {
-     "id": "limb_E",
-     "name": "limb stiffness (modulus E)",
-     "label": "measured",
-     "low": -1.46819,
-     "best": 0.0,
-     "high": 0.556687
-    },
     {
      "id": "losses",
      "name": "losses the shot model leaves out",
@@ -378,12 +356,28 @@
      "high": -0.216243
     },
     {
+     "id": "limb_E",
+     "name": "limb stiffness (modulus E)",
+     "label": "measured",
+     "low": -0.56746,
+     "best": -1.28198e-16,
+     "high": 0.556687
+    },
+    {
      "id": "cord_EA",
      "name": "cord stiffness",
      "label": "assumed",
      "low": -0.580441,
      "best": -0.131372,
      "high": 0.22931
+    },
+    {
+     "id": "limb_t",
+     "name": "limb thickness",
+     "label": "assumed",
+     "low": -0.326679,
+     "best": -6.40988e-17,
+     "high": 0.330269
     },
     {
      "id": "cable_L",
@@ -397,17 +391,9 @@
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": -6.40988e-17,
+     "low": -3.20494e-17,
      "best": -0.221762,
      "high": -0.442312
-    },
-    {
-     "id": "limb_t",
-     "name": "limb thickness",
-     "label": "assumed",
-     "low": -0.326679,
-     "best": 1.60247e-17,
-     "high": -0.580428
     },
     {
      "id": "tip_mass",
@@ -421,9 +407,9 @@
      "id": "stretch",
      "name": "strings stretching as they load (the draw model has none)",
      "label": "assumed",
-     "low": -0.333428,
-     "best": -0.282131,
-     "high": -0.244514
+     "low": -0.07,
+     "best": -0.065,
+     "high": -0.05
     }
    ]
   },
@@ -432,23 +418,15 @@
    "unit": "m/s",
    "bolt_gr": 154.0,
    "value": 48.9113,
-   "likely": 45.6327,
-   "low": 40.8947,
-   "high": 47.8519,
-   "largest": "limb_E",
-   "largest_name": "limb stiffness (modulus E)",
-   "largest_low": -3.10672,
-   "largest_high": 1.12755,
+   "likely": 46.1071,
+   "low": 42.8274,
+   "high": 48.4099,
+   "largest": "losses",
+   "largest_name": "losses the shot model leaves out",
+   "largest_low": -4.44228,
+   "largest_high": -0.445068,
    "label": "assumed",
    "contributors": [
-    {
-     "id": "limb_E",
-     "name": "limb stiffness (modulus E)",
-     "label": "measured",
-     "low": -3.10672,
-     "best": 0.0,
-     "high": 1.12755
-    },
     {
      "id": "losses",
      "name": "losses the shot model leaves out",
@@ -458,12 +436,28 @@
      "high": -0.445068
     },
     {
+     "id": "limb_E",
+     "name": "limb stiffness (modulus E)",
+     "label": "measured",
+     "low": -1.17678,
+     "best": 0.0,
+     "high": 1.12755
+    },
+    {
      "id": "cord_EA",
      "name": "cord stiffness",
      "label": "assumed",
      "low": -1.20403,
      "best": -0.269901,
      "high": 0.467578
+    },
+    {
+     "id": "limb_t",
+     "name": "limb thickness",
+     "label": "assumed",
+     "low": -0.673948,
+     "best": 0.0,
+     "high": 0.672043
     },
     {
      "id": "cable_L",
@@ -482,14 +476,6 @@
      "high": -0.91477
     },
     {
-     "id": "limb_t",
-     "name": "limb thickness",
-     "label": "assumed",
-     "low": -0.673948,
-     "best": 0.0,
-     "high": -1.20401
-    },
-    {
      "id": "tip_mass",
      "name": "limb tip mass",
      "label": "assumed",
@@ -501,9 +487,9 @@
      "id": "stretch",
      "name": "strings stretching as they load (the draw model has none)",
      "label": "assumed",
-     "low": -0.68797,
-     "best": -0.581491,
-     "high": -0.503555
+     "low": -0.143628,
+     "best": -0.133355,
+     "high": -0.102548
     }
    ]
   },
@@ -512,23 +498,15 @@
    "unit": "J",
    "bolt_gr": 190.0,
    "value": 12.6467,
-   "likely": 11.138,
-   "low": 9.21154,
-   "high": 12.1381,
-   "largest": "limb_E",
-   "largest_name": "limb stiffness (modulus E)",
-   "largest_low": -1.46373,
-   "largest_high": 0.602333,
+   "likely": 11.3719,
+   "low": 10.0222,
+   "high": 12.4337,
+   "largest": "losses",
+   "largest_name": "losses the shot model leaves out",
+   "largest_low": -1.83143,
+   "largest_high": -0.25594,
    "label": "assumed",
    "contributors": [
-    {
-     "id": "limb_E",
-     "name": "limb stiffness (modulus E)",
-     "label": "measured",
-     "low": -1.46373,
-     "best": 0.0,
-     "high": 0.602333
-    },
     {
      "id": "losses",
      "name": "losses the shot model leaves out",
@@ -536,6 +514,14 @@
      "low": -1.83143,
      "best": -0.846748,
      "high": -0.25594
+    },
+    {
+     "id": "limb_E",
+     "name": "limb stiffness (modulus E)",
+     "label": "measured",
+     "low": -0.613441,
+     "best": 0.0,
+     "high": 0.602333
     },
     {
      "id": "cord_EA",
@@ -546,11 +532,19 @@
      "high": 0.213293
     },
     {
+     "id": "limb_t",
+     "name": "limb thickness",
+     "label": "assumed",
+     "low": -0.354352,
+     "best": -6.40988e-17,
+     "high": 0.358476
+    },
+    {
      "id": "cable_L",
      "name": "cable length",
      "label": "assumed",
      "low": 0.337392,
-     "best": 0.0,
+     "best": 6.40988e-17,
      "high": -0.336533
     },
     {
@@ -562,28 +556,20 @@
      "high": -0.479064
     },
     {
-     "id": "limb_t",
-     "name": "limb thickness",
-     "label": "assumed",
-     "low": -0.354352,
-     "best": -8.01234e-18,
-     "high": -0.495997
-    },
-    {
-     "id": "stretch",
-     "name": "strings stretching as they load (the draw model has none)",
-     "label": "assumed",
-     "low": -0.353267,
-     "best": -0.298918,
-     "high": -0.259063
-    },
-    {
      "id": "tip_mass",
      "name": "limb tip mass",
      "label": "assumed",
      "low": 0.046437,
      "best": 8.01234e-18,
      "high": -0.0463026
+    },
+    {
+     "id": "stretch",
+     "name": "strings stretching as they load (the draw model has none)",
+     "label": "assumed",
+     "low": -0.07,
+     "best": -0.065,
+     "high": -0.05
     }
    ]
   },
@@ -592,23 +578,15 @@
    "unit": "m/s",
    "bolt_gr": 190.0,
    "value": 45.3256,
-   "likely": 42.5362,
-   "low": 38.683,
-   "high": 44.4047,
-   "largest": "limb_E",
-   "largest_name": "limb stiffness (modulus E)",
-   "largest_low": -2.70362,
-   "largest_high": 1.06682,
+   "likely": 42.9805,
+   "low": 40.3493,
+   "high": 44.9421,
+   "largest": "losses",
+   "largest_name": "losses the shot model leaves out",
+   "largest_low": -3.41019,
+   "largest_high": -0.460985,
    "label": "assumed",
    "contributors": [
-    {
-     "id": "limb_E",
-     "name": "limb stiffness (modulus E)",
-     "label": "measured",
-     "low": -2.70362,
-     "best": 0.0,
-     "high": 1.06682
-    },
     {
      "id": "losses",
      "name": "losses the shot model leaves out",
@@ -618,12 +596,28 @@
      "high": -0.460985
     },
     {
+     "id": "limb_E",
+     "name": "limb stiffness (modulus E)",
+     "label": "measured",
+     "low": -1.11294,
+     "best": 0.0,
+     "high": 1.06682
+    },
+    {
      "id": "cord_EA",
      "name": "cord stiffness",
      "label": "assumed",
      "low": -0.986438,
      "best": -0.220592,
      "high": 0.38062
+    },
+    {
+     "id": "limb_t",
+     "name": "limb thickness",
+     "label": "assumed",
+     "low": -0.639507,
+     "best": 0.0,
+     "high": 0.637897
     },
     {
      "id": "cable_L",
@@ -642,28 +636,20 @@
      "high": -0.866765
     },
     {
-     "id": "limb_t",
-     "name": "limb thickness",
-     "label": "assumed",
-     "low": -0.639507,
-     "best": 0.0,
-     "high": -0.897711
-    },
-    {
-     "id": "stretch",
-     "name": "strings stretching as they load (the draw model has none)",
-     "label": "assumed",
-     "low": -0.637534,
-     "best": -0.538861,
-     "high": -0.466639
-    },
-    {
      "id": "tip_mass",
      "name": "limb tip mass",
      "label": "assumed",
      "low": 0.0831383,
      "best": 0.0,
      "high": -0.0830499
+    },
+    {
+     "id": "stretch",
+     "name": "strings stretching as they load (the draw model has none)",
+     "label": "assumed",
+     "low": -0.125613,
+     "best": -0.116629,
+     "high": -0.0896882
     }
    ]
   },
@@ -672,12 +658,12 @@
    "unit": "J",
    "bolt_gr": 250.0,
    "value": 13.4263,
-   "likely": 12.0696,
-   "low": 10.3297,
-   "high": 13.029,
+   "likely": 12.3219,
+   "low": 11.1289,
+   "high": 13.3607,
    "largest": "limb_E",
    "largest_name": "limb stiffness (modulus E)",
-   "largest_low": -1.43337,
+   "largest_low": -0.673891,
    "largest_high": 0.670058,
    "label": "assumed",
    "contributors": [
@@ -685,7 +671,7 @@
      "id": "limb_E",
      "name": "limb stiffness (modulus E)",
      "label": "measured",
-     "low": -1.43337,
+     "low": -0.673891,
      "best": 0.0,
      "high": 0.670058
     },
@@ -698,11 +684,19 @@
      "high": -0.255013
     },
     {
+     "id": "limb_t",
+     "name": "limb thickness",
+     "label": "assumed",
+     "low": -0.392816,
+     "best": -6.40988e-17,
+     "high": 0.400221
+    },
+    {
      "id": "cable_L",
      "name": "cable length",
      "label": "assumed",
      "low": 0.37679,
-     "best": 0.0,
+     "best": 6.40988e-17,
      "high": -0.375467
     },
     {
@@ -717,33 +711,25 @@
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": -6.40988e-17,
+     "low": -1.28198e-16,
      "best": -0.263768,
      "high": -0.525942
-    },
-    {
-     "id": "stretch",
-     "name": "strings stretching as they load (the draw model has none)",
-     "label": "assumed",
-     "low": -0.375042,
-     "best": -0.317344,
-     "high": -0.275031
     },
     {
      "id": "tip_mass",
      "name": "limb tip mass",
      "label": "assumed",
      "low": 0.036473,
-     "best": 0.0,
+     "best": 8.01234e-18,
      "high": -0.0364954
     },
     {
-     "id": "limb_t",
-     "name": "limb thickness",
+     "id": "stretch",
+     "name": "strings stretching as they load (the draw model has none)",
      "label": "assumed",
-     "low": -0.392816,
-     "best": -4.00617e-17,
-     "high": -0.372678
+     "low": -0.07,
+     "best": -0.065,
+     "high": -0.05
     }
    ]
   },
@@ -752,12 +738,12 @@
    "unit": "m/s",
    "bolt_gr": 250.0,
    "value": 40.7135,
-   "likely": 38.6017,
-   "low": 35.7113,
-   "high": 40.1066,
+   "likely": 39.0032,
+   "low": 37.067,
+   "high": 40.614,
    "largest": "limb_E",
    "largest_name": "limb stiffness (modulus E)",
-   "largest_low": -2.23459,
+   "largest_low": -1.0349,
    "largest_high": 1.00357,
    "label": "assumed",
    "contributors": [
@@ -765,7 +751,7 @@
      "id": "limb_E",
      "name": "limb stiffness (modulus E)",
      "label": "measured",
-     "low": -2.23459,
+     "low": -1.0349,
      "best": 0.0,
      "high": 1.00357
     },
@@ -776,6 +762,14 @@
      "low": -2.12845,
      "best": -1.03204,
      "high": -0.388501
+    },
+    {
+     "id": "limb_t",
+     "name": "limb thickness",
+     "label": "assumed",
+     "low": -0.600004,
+     "best": 0.0,
+     "high": 0.602355
     },
     {
      "id": "cable_L",
@@ -802,14 +796,6 @@
      "high": -0.805394
     },
     {
-     "id": "stretch",
-     "name": "strings stretching as they load (the draw model has none)",
-     "label": "assumed",
-     "low": -0.572663,
-     "best": -0.48403,
-     "high": -0.419157
-    },
-    {
      "id": "tip_mass",
      "name": "limb tip mass",
      "label": "assumed",
@@ -818,12 +804,12 @@
      "high": -0.0553716
     },
     {
-     "id": "limb_t",
-     "name": "limb thickness",
+     "id": "stretch",
+     "name": "strings stretching as they load (the draw model has none)",
      "label": "assumed",
-     "low": -0.600004,
-     "best": 0.0,
-     "high": -0.569027
+     "low": -0.106272,
+     "best": -0.0986719,
+     "high": -0.0758802
     }
    ]
   },
@@ -832,12 +818,12 @@
    "unit": "J",
    "bolt_gr": 400.0,
    "value": 14.3549,
-   "likely": 13.2358,
-   "low": 11.6548,
-   "high": 14.2177,
+   "likely": 13.5101,
+   "low": 12.3692,
+   "high": 14.5968,
    "largest": "limb_E",
    "largest_name": "limb stiffness (modulus E)",
-   "largest_low": -1.3421,
+   "largest_low": -0.779125,
    "largest_high": 0.776651,
    "label": "assumed",
    "contributors": [
@@ -845,9 +831,17 @@
      "id": "limb_E",
      "name": "limb stiffness (modulus E)",
      "label": "measured",
-     "low": -1.3421,
-     "best": 0.0,
+     "low": -0.779125,
+     "best": -1.28198e-16,
      "high": 0.776651
+    },
+    {
+     "id": "limb_t",
+     "name": "limb thickness",
+     "label": "assumed",
+     "low": -0.457956,
+     "best": -6.40988e-17,
+     "high": 0.467506
     },
     {
      "id": "cable_L",
@@ -882,28 +876,20 @@
      "high": 0.0798437
     },
     {
-     "id": "limb_t",
-     "name": "limb thickness",
+     "id": "tip_mass",
+     "name": "limb tip mass",
      "label": "assumed",
-     "low": -0.457956,
-     "best": -8.01234e-17,
-     "high": -0.162311
+     "low": 0.0198474,
+     "best": 4.00617e-18,
+     "high": -0.0201171
     },
     {
      "id": "stretch",
      "name": "strings stretching as they load (the draw model has none)",
      "label": "assumed",
-     "low": -0.400982,
-     "best": -0.339293,
-     "high": -0.294054
-    },
-    {
-     "id": "tip_mass",
-     "name": "limb tip mass",
-     "label": "assumed",
-     "low": 0.0198474,
-     "best": 0.0,
-     "high": -0.0201171
+     "low": -0.07,
+     "best": -0.065,
+     "high": -0.05
     }
    ]
   },
@@ -912,12 +898,12 @@
    "unit": "m/s",
    "bolt_gr": 400.0,
    "value": 33.2814,
-   "likely": 31.9577,
-   "low": 29.9884,
-   "high": 33.122,
+   "likely": 32.2872,
+   "low": 30.8939,
+   "high": 33.5606,
    "largest": "limb_E",
    "largest_name": "limb stiffness (modulus E)",
-   "largest_low": -1.59398,
+   "largest_low": -0.915788,
    "largest_high": 0.888461,
    "label": "assumed",
    "contributors": [
@@ -925,9 +911,17 @@
      "id": "limb_E",
      "name": "limb stiffness (modulus E)",
      "label": "measured",
-     "low": -1.59398,
+     "low": -0.915788,
      "best": 0.0,
      "high": 0.888461
+    },
+    {
+     "id": "limb_t",
+     "name": "limb thickness",
+     "label": "assumed",
+     "low": -0.535181,
+     "best": 0.0,
+     "high": 0.537607
     },
     {
      "id": "cable_L",
@@ -962,28 +956,20 @@
      "high": 0.0924292
     },
     {
-     "id": "limb_t",
-     "name": "limb thickness",
-     "label": "assumed",
-     "low": -0.535181,
-     "best": 0.0,
-     "high": -0.188692
-    },
-    {
-     "id": "stretch",
-     "name": "strings stretching as they load (the draw model has none)",
-     "label": "assumed",
-     "low": -0.468125,
-     "best": -0.395672,
-     "high": -0.342641
-    },
-    {
      "id": "tip_mass",
      "name": "limb tip mass",
      "label": "assumed",
      "low": 0.0229998,
      "best": 0.0,
      "high": -0.0233286
+    },
+    {
+     "id": "stretch",
+     "name": "strings stretching as they load (the draw model has none)",
+     "label": "assumed",
+     "low": -0.0812455,
+     "best": -0.0754357,
+     "high": -0.0580123
     }
    ]
   }
@@ -991,102 +977,102 @@
  "slopes": {
   "limb_E": {
    "latch_force": {
-    "-2.0": -20.8736,
+    "-2.0": -20.874,
     "2.0": 20.7898
    },
    "stored_energy": {
-    "-2.0": -0.876292,
+    "-2.0": -0.876277,
     "2.0": 0.875854
    },
    "hand_force": {
-    "-2.0": 120.157,
+    "-2.0": -5.01744,
     "2.0": 5.03574
    },
    "limb_strain": {
-    "-2.0": 0.000476208,
+    "-2.0": 0.000481058,
     "2.0": -0.000504018
    },
    "bolt_speed_154": {
-    "-2.0": -3.10672,
+    "-2.0": -1.17678,
     "2.0": 1.12755
    },
    "bolt_energy_154": {
-    "-2.0": -1.46819,
+    "-2.0": -0.56746,
     "2.0": 0.556687
    },
    "bolt_speed_190": {
-    "-2.0": -2.70362,
+    "-2.0": -1.11294,
     "2.0": 1.06682
    },
    "bolt_energy_190": {
-    "-2.0": -1.46373,
+    "-2.0": -0.613441,
     "2.0": 0.602333
    },
    "bolt_speed_250": {
-    "-2.0": -2.23459,
+    "-2.0": -1.0349,
     "2.0": 1.00357
    },
    "bolt_energy_250": {
-    "-2.0": -1.43337,
+    "-2.0": -0.673891,
     "2.0": 0.670058
    },
    "bolt_speed_400": {
-    "-2.0": -1.59398,
+    "-2.0": -0.915788,
     "2.0": 0.888461
    },
    "bolt_energy_400": {
-    "-2.0": -1.3421,
+    "-2.0": -0.779125,
     "2.0": 0.776651
    }
   },
   "limb_t": {
    "latch_force": {
     "-0.05": -11.6322,
-    "0.05": 11.8167
+    "0.05": 11.8907
    },
    "stored_energy": {
     "-0.05": -0.516991,
-    "0.05": 0.528878
+    "0.05": 0.529152
    },
    "hand_force": {
     "-0.05": -2.73453,
-    "0.05": 143.148
+    "0.05": 2.83829
    },
    "limb_strain": {
     "-0.05": -0.00951627,
-    "0.05": 0.00947649
+    "0.05": 0.00955569
    },
    "bolt_speed_154": {
     "-0.05": -0.673948,
-    "0.05": -1.20401
+    "0.05": 0.672043
    },
    "bolt_energy_154": {
     "-0.05": -0.326679,
-    "0.05": -0.580428
+    "0.05": 0.330269
    },
    "bolt_speed_190": {
     "-0.05": -0.639507,
-    "0.05": -0.897711
+    "0.05": 0.637897
    },
    "bolt_energy_190": {
     "-0.05": -0.354352,
-    "0.05": -0.495997
+    "0.05": 0.358476
    },
    "bolt_speed_250": {
     "-0.05": -0.600004,
-    "0.05": -0.569027
+    "0.05": 0.602355
    },
    "bolt_energy_250": {
     "-0.05": -0.392816,
-    "0.05": -0.372678
+    "0.05": 0.400221
    },
    "bolt_speed_400": {
     "-0.05": -0.535181,
-    "0.05": -0.188692
+    "0.05": 0.537607
    },
    "bolt_energy_400": {
     "-0.05": -0.457956,
-    "0.05": -0.162311
+    "0.05": 0.467506
    }
   },
   "primary_L": {
@@ -1196,7 +1182,7 @@
    },
    "stored_energy": {
     "-52.5": 0.0,
-    "27.5": -7.74492e-13
+    "27.5": 0.0
    },
    "hand_force": {
     "-52.5": 0.0,
@@ -1295,7 +1281,7 @@
     "2.0": 0.0
    },
    "stored_energy": {
-    "-2.0": -7.74492e-13,
+    "-2.0": 0.0,
     "2.0": 0.0
    },
    "hand_force": {

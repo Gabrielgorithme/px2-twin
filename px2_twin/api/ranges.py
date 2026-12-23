@@ -6,7 +6,7 @@ Two files, read as they are (neither is read by a simulation, so no nominal valu
 - ``data/twin/measured_points.json``: Gabriel's own readings, empty until there are some. Format::
 
     {"points": [
-      {"kind": "draw_force", "draw_mm": 100, "force_N": 300, "way": "pull", "date": "2027-01-10", "tool": "luggage scale"},
+      {"kind": "draw_force", "draw_mm": 100, "force_N": 170, "way": "pull", "date": "2027-01-10", "tool": "luggage scale"},
       {"kind": "bolt_speed", "bolt_gr": 190, "speed_mps": 43.2, "date": "2027-01-10", "tool": "chronograph"},
       {"kind": "hand_force", "force_N": 92, "date": "2027-01-10", "tool": "luggage scale"}]}
 

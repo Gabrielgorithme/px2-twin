@@ -19,6 +19,8 @@ JS = r"""window.RG = {
   note: () => document.querySelector('.rg-note')?.innerText ?? null,
   click: (sel) => { const e = document.querySelector(sel); e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); const t = RG.note(); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return { text: t, after: RG.note() }; },
   base: () => PX2WS.plots['ws-p-draw'].base.toDataURL(),
+  pix: () => { const b = PX2WS.plots['ws-p-draw'].base; return b.getContext('2d').getImageData(0, 0, b.width, b.height).data; },
+  diff: (a, b) => { let n = 0, most = 0; for (let i = 0; i < a.length; i++) { const d = Math.abs(a[i] - b[i]); if (d) n++; if (d > most) most = d; } return { n, most, size: a.length === b.length }; },
   ask: (o) => PX2V.S.shot.request(o).then(() => true),
 }; true"""
 
@@ -57,8 +59,13 @@ def test_ranges_on_click_and_readings(twin_server):
         hud = c.js("RG.click('#hud-body tr[data-hud=\"best_speed\"] td')")
         if SHOTS:
             _shots(c, Path(SHOTS))
+        # Reading pixels moves the canvas from the GPU to software drawing, which smooths edges differently: read first,
+        # then redraw, so both pictures come from the same renderer. A plain second redraw shows the comparison's own noise.
+        c.js("RG.first = RG.pix(); for (let i = 0; i < 4; i++) RG.pix(); PX2WS.fillPhys(); RG.clean = RG.pix(); PX2WS.fillPhys(); true")
+        noise = c.js("({ renderer: RG.diff(RG.first, RG.clean), redraw: RG.diff(RG.clean, RG.pix()) })")
         # the readings: over the curve, their difference in the note
         c.js(f"Object.assign(RM.rangesData().measured, {json.dumps(example)}); PX2WS.fillPhys(); true")
+        drawn = c.js("RG.diff(RG.clean, RG.pix())")
         over = c.js("""(() => { const p = PX2WS.plots['ws-p-draw'], g = p.base.getContext('2d');
           return { px: p.points.map((q) => [...g.getImageData(Math.round(p.X(q.x) * p.dpr), Math.round(p.Y(q.y) * p.dpr), 1, 1).data].slice(0, 3)), hollow: p.points.map((q) => q.hollow),
                    at: RM.curveAt(PX2V.S.payload, 100) }; })()""")
@@ -68,7 +75,7 @@ def test_ranges_on_click_and_readings(twin_server):
             _save(c, Path(SHOTS) / "readings_example.png")
             c.js("document.body.click(); true")
         c.js("Object.assign(RM.rangesData().measured, { points: [], problems: [] }); PX2WS.fillPhys(); true")
-        back = c.js("RG.base()") == clean
+        back = c.js("RG.diff(RG.clean, RG.pix())")
         # where no range belongs to what is shown, the note says why and gives no number
         c.js("RG.ask({ bolt_gr: 220, dry_fire: false })")
         odd = c.js("RG.click('#ws-headline .hl:nth-child(2)')")["text"]
@@ -79,13 +86,13 @@ def test_ranges_on_click_and_readings(twin_server):
         errors = c.js("(PX2V.consoleErrors || []).slice(0, 5)")
     finally:
         hb.close()
-    print("TWIN-RANGES page:", json.dumps({"rest": rest, "got": got, "read": read, "over": over}, ensure_ascii=False))
+    print("TWIN-RANGES page:", json.dumps({"rest": rest, "got": got, "read": read, "over": over, "noise": noise, "drawn": drawn, "back": back}, ensure_ascii=False))
     assert not errors, errors
     assert rest == {"note": None, "css": False, "pts": rest["file"], "file": rest["file"]}
     if rest["file"] == 0:
-        assert same and back  # clicking moves nothing on the plot, and no reading leaves no trace
+        assert same and drawn["n"] > 0 and back == {"n": 0, "most": 0, "size": True}, (same, noise, drawn, back)  # clicking moves nothing on the plot, and no reading leaves no trace
     want = {"F": "latch_force", "hand": "hand_force", "strain": "limb_strain", "E": "stored_energy", "v": "bolt_speed_190", "head": "bolt_speed_190", "energy": "bolt_energy_190"}
-    digits = {"N": 0, "J": 1, "%": 2, "m/s": 1}
+    digits = {"N": 0, "J": 1, "%": 3, "m/s": 1}
     for k, name in want.items():
         t, r = got[k]["text"], o[name]
         d = digits[r["unit"]]
@@ -94,7 +101,7 @@ def test_ranges_on_click_and_readings(twin_server):
     assert got["Tp"]["text"] is None  # not a main output: a click does nothing
     assert o["bolt_speed_190"]["title"] in hud["text"]
     assert over["hollow"] == [False, False, True] and max(over["px"][1]) < 80 and min(over["px"][2]) > 200, over
-    assert f"300 N at 100 mm, {100 * (300 / over['at'] - 1):+.1f}".replace("-", "−") in read["F"] and "measured" in read["F"], read["F"]
+    assert f"170 N at 100 mm, {100 * (170 / over['at'] - 1):+.1f}".replace("-", "−") in read["F"] and "measured" in read["F"], read["F"]
     assert "92 N" in read["hand"] and "43.2 m/s" in read["v"]
     assert "154, 190, 250 and 400 gr" in odd and "no bolt" in dry and "222.5 kN" in cord and "changed" in old
 
