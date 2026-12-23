@@ -51,6 +51,7 @@ def dist(P, Y):
 
 (A, va), (B, vb) = load(sys.argv[1]), load(sys.argv[2])
 R = {"R1 round on the pad's edge": lambda p: (p[:, 0] < -11) & (p[:, 0] > -19) & (p[:, 1] < 14.5) & (p[:, 1] > 3) & (p[:, 2] < 1.1) & (p[:, 2] > -.7),
+     "window by the string's dead end": lambda p: (p[:, 0] > -10.5) & (p[:, 0] < 7.6) & (p[:, 1] < -12) & (p[:, 1] > -30),      # CAM-DRYPROOF-CAD
      "lobe round": lambda p: (np.abs(np.hypot(p[:, 0] - .8645, p[:, 1] - 11.4675) - 3) < 1.1) & (p[:, 0] < 0.3) & (p[:, 2] > .55) & (p[:, 2] < 2.2)}
 out = dict(a=sys.argv[1], b=sys.argv[2], volume_a_mm3=va, volume_b_mm3=vb)
 for nm, X, Y in (("a_to_b", A, B), ("b_to_a", B, A)):

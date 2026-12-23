@@ -1,0 +1,97 @@
+{
+ "task": "CAM-DRYPROOF-CAD",
+ "date": "2026-12-23",
+ "label": "measured in CAD (read back from disk after save, local SolidWorks 2025)",
+ "approval": "Gabriel 12-23: \"Yes\" to putting CAM-DRYPROOF's shape d12 in his CAD",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-23_CAM-DRYPROOF-CAD_run2.zip",
+  "zip_sha256": "e015e5502931662d75059c22335a899630265dc74eaf98732a2a1ba4f91455f0",
+  "note": "both cams as DRYFIRE-GAINS left them (12-23 11:46); restore from this one"
+ },
+ "read_back_before": {
+  "LeftCam": {
+   "sha256": "21f2ec8e7b1ef6eea253fcf26f1cb84938c0c8785abe75ad7b40bad11eae39b2",
+   "volume_mm3": 6311.718,
+   "mass_g": 17.7359
+  },
+  "MirrorLeftCam": {
+   "sha256": "dc90f8fa0ec4666b3ba1b4ca9f8ceead704f1cd6b27e29fbd103497ee445f89f",
+   "volume_mm3": 6311.709
+  }
+ },
+ "steps": {
+  "1": "docs/cad/CAM-DRYPROOF-CAD/edit.py with loops.json: shape d13, rehearsed on a copy, replayed in four calls, saved once",
+  "2": "MirrorLeftCam rebuilt (LeftCam_Mirrored follows) and saved"
+ },
+ "read_back_after": {
+  "LeftCam": {
+   "sha256": "3b333055bf0cd8f91b73a035c91451c4a8e948d604fa3859e0d8ef45cd61d59d",
+   "volume_mm3": 6957.078,
+   "mass_g": 19.5494,
+   "com_mm": [
+    -5.9468,
+    1.5415,
+    0.8093
+   ],
+   "inertia_origin_gmm2": {
+    "Ixx": 4151.99,
+    "Iyy": 3095.63,
+    "Izz_axle": 7019.5,
+    "Lxy": -382.09,
+    "Lxz": -249.89,
+    "Lyz": -119.29
+   },
+   "bodies": 1,
+   "faces": 233,
+   "rebuild_errors": 0,
+   "sketches_not_fully_defined": 0,
+   "axle_bore_area_mm2": 263.894
+  },
+  "MirrorLeftCam": {
+   "sha256": "ca3efd333d3fa3762f61a8a48bc74a0f6dff602fba4a116449715e0c38ad45af",
+   "volume_mm3": 6957.065,
+   "mass_g": 19.5494,
+   "com_mm": [
+    -5.9468,
+    1.5415,
+    -0.8093
+   ],
+   "inertia_origin_gmm2": {
+    "Ixx": 4151.98,
+    "Iyy": 3095.62,
+    "Izz_axle": 7019.49,
+    "Lxy": -382.08,
+    "Lxz": 249.89,
+    "Lyz": 119.29
+   },
+   "bodies": 1,
+   "faces": 233,
+   "rebuild_errors": 0,
+   "sketches_not_fully_defined": 0,
+   "axle_bore_area_mm2": 263.894
+  }
+ },
+ "export_comparison": {
+  "fe_shape": "cad",
+  "reference": "docs/fe/inputs/LeftCam_2026-12-23_dp4.step",
+  "reference_sha256": "389de778783c570673004e59dd94f66b6f322283a486f7fd442d2576e40e3450",
+  "what": "every face's area and centroid (gmsh/OCC, docs/cad/CAM-DRYPROOF-CAD/same.py), export of the edited file against the STEP the FE solved",
+  "faces": [
+   272,
+   272
+  ],
+  "worst_diff_LeftCam": 0.0,
+  "worst_diff_MirrorLeftCam_z_flipped": 0.0038,
+  "verdict": "same"
+ },
+ "assemblies": {
+  "A. Cam / MirrorA. Cam": "opened, 0 errors, 0 interferences with the cam, nearest clamp 0.4 mm on both sides as before; closed without saving, files unchanged"
+ },
+ "cad_folder_inventory": {
+  "files": 231,
+  "changed": [
+   "Components/LeftCam.SLDPRT",
+   "Components/MirrorLeftCam.SLDPRT"
+  ]
+ }
+}

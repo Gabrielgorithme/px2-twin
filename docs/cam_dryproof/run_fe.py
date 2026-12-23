@@ -34,7 +34,7 @@ MAX_NODES = 112_000                # this PC, under 3 GB (12-23: Winder off limi
 R.step_of = step_of
 DRY = dict(Tp_N=1712.20, Ts_N=3481.11, axle_sim_N=4534.5)
 SHOT = dict(Tp_N=645.85, Ts_N=1415.75, axle_sim_N=1814.0)
-SAME = {"d10": "d9", "d11": "d9", "d12": "d9", "d12core": "d9"}               # d10 is d9 with one corner of the wall pulled back 0.2 mm off the groove cutter: d9's hot places serve
+SAME = {"d10": "d9", "d11": "d9", "d12": "d9", "d12core": "d9", "cad": "d9"}               # d10 is d9 with one corner of the wall pulled back 0.2 mm off the groove cutter: d9's hot places serve
 BOX = (-14.0, 17.5, -15.0, 18.0, -4.3, 4.3)
 
 
@@ -103,9 +103,12 @@ def solve(level, tag, s):
     print(f"  memory estimate {est:.1f} GB", flush=True)
     if len(m.nodes) > MAX_NODES:
         raise SystemExit(f"{c['name']}: {len(m.nodes)} nodes, over the {MAX_NODES} cap: not solved")
+    n_nodes = len(m.nodes)
     del m
     wait_for_memory(3.0)
     r = fe.checkpoint_solve(CKPT, c["name"], c, where="local", timeout_s=7200, quiet=True)
+    # the cache key holds a STEP's path, not its content: a changed export under an old name brought back the old shape's result (12-23)
+    assert r["n_nodes"] == n_nodes, f"cached result of another shape: {r['n_nodes']} nodes, this mesh {n_nodes}; give the export a new name"
     sig = SY if tag != "shot" else FAT
     pk = core_peaks(r) if core else R.peaks(r, 24, 0.8)
     for q in pk:
