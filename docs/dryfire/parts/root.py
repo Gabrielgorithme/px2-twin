@@ -1,0 +1,66 @@
+"""DRYFIRE-PARTS: the Tensioner's rear corner alone, linear, to compare its shapes (small solves, run here).
+
+Same half part, supports and total load as tens.py; the joint is replaced by the old load model of docs/tens_resolve/cases.py (cosine
+bearing on the slot wall plus the couple of the cable's height), which the corner does not notice.
+
+    python -m docs.dryfire.parts.root <name> ...      -> root.json      name: see CASES; ":f" = second density"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from docs.dryfire.parts import geom as G
+from docs.dryfire.parts.tens import D, top
+
+HERE = Path(__file__).resolve().parent
+S = lambda **c: dict(rs=4.05, rn=13.0, drop=2.0, corner=c)  # noqa: E731
+CASES = {"cad": dict(plain=True), "cad_mine": dict(plain=True, corner=dict(R=3.25)), "r325": S(R=3.25), "r6": S(R=6.0, dip=0.5), "r7": S(R=7.0, dip=0.6),
+         "r6c3": S(R=6.0, dip=0.5, rcove=3.0), "r6c3e25": S(R=6.0, dip=0.5, rcove=3.0, r_edge=2.5), "r6c3e35": S(R=6.0, dip=0.5, rcove=3.0, r_edge=3.5), "r6c4e3": S(R=6.0, dip=0.5, rcove=4.0, r_edge=3.0), "r6c3e2": S(R=6.0, dip=0.5, rcove=3.0, r_edge=2.0), "r6c4": S(R=6.0, dip=0.5, rcove=4.0), "r7d4c3": S(R=7.0, dip=0.4, rcove=3.0), "r7d8c3": S(R=7.0, dip=0.8, rcove=3.0), "r6c3d1": S(R=6.0, dip=1.0, rcove=3.0), "r6c4n14d3": dict(rs=4.05, rn=14.0, drop=3.0, corner=dict(R=6.0, dip=0.5, rcove=4.0)), "r8c4": S(R=8.0, dip=0.7, rcove=4.0), "r7c4": S(R=7.0, dip=0.5, rcove=4.0), "r6c5": S(R=6.0, dip=0.5, rcove=5.0), "r6c4l1": S(R=6.0, dip=0.5, rcove=4.0, low=1.0), "r6c4l2": S(R=6.0, dip=0.5, rcove=4.0, low=2.0), "r5c4": S(R=5.0, dip=0.5, rcove=4.0), "r6d8c4": S(R=6.0, dip=0.8, rcove=4.0), "a": S(R=6.0, dip=0.45, rcove=4.0, low=1.0), "b": S(R=6.0, dip=0.55, rcove=4.0, low=1.5), "c": S(R=5.0, dip=0.4, rcove=4.0, low=1.2), "r7c3": S(R=7.0, dip=0.6, rcove=3.0), "r6c3e1": S(R=6.0, dip=0.5, rcove=3.0, r_edge=0.8), "r6e1": S(R=6.0, dip=0.5, r_edge=1.0), "r6e2": S(R=6.0, dip=0.5, r_edge=2.0)}
+
+
+def build(gmsh, **p):
+    G.wing(gmsh, **p)
+
+
+def case(name, p, h=0.35, Ts=5050.0):
+    from tools import fe
+    zb = G.Z_BOT - p.get("drop", 0.0)
+    rs = p.get("rs", 3.05)
+    zm = 0.5 * (zb + 1 + 17.0)
+    K = G.F
+    ct, cb = K + (rs + 1.5) * D, K - (rs + 1.5) * D
+    P = Ts * (20.0 - zm) / (2 * (rs + 1.5))
+    d3 = [D[0], D[1], 0.0]
+    return dict(name=name, geometry={"py": "docs.dryfire.parts.root:build", "args": p, "cache_tag": "r2"}, material="7075-T6", h=2.0, curvature=0, clamp_skip=1.4, converge=False,
+                second_order_linear=1, high_order_optimize=0, peak_in={"box": [[-223.5, 10.3, 14.5], [-215, 18, 23.1]]},
+                refine=[dict(at=[-218.9, 12.5, 18.6], r=3.0, h=h), dict(at=[-216, 13, 17.5], r=7.0, h=1.0), dict(at=[K[0], K[1], 14.0], r=9.0, h=1.2)],
+                fix=[fe.fix(fe.plane("y", G.Y_SYM), "y"), fe.fix({"plane": ["y", 10.5], "box": [[-251, 10.4, 13.0], [-224.5, 10.6, 23.5]]})],
+                loads=[fe.bearing({"box": [[K[0] - rs - 0.4, K[1] - rs - 0.4, zb + 0.5], [K[0] + rs + 0.4, K[1] + rs + 0.4, 17.55]], "normal": [-D[0], -D[1], 0.0]}, [Ts * v for v in d3]),
+                       fe.force({"plane": ["z", 18.0], "ball": [ct[0], ct[1], 18.0, 2.5]}, [0, 0, -P]), fe.force({"plane": ["z", zb], "ball": [cb[0], cb[1], zb, 2.5]}, [0, 0, P])])
+
+
+def main():
+    from tools import fe
+    from tools.fe.memgate import wait_for_memory
+    out = HERE / "root.json"
+    for a in sys.argv[1:]:
+        n, *f = a.split(":")
+        c = case("DPR_" + a.replace(":", "_"), CASES[n], 0.2 if f else 0.35)
+        if not fe.is_cached(c, where="local"):
+            wait_for_memory(1.1, hold_s=5)
+        r = fe.solve(c, where="local", quiet=True, timeout_s=1500)
+        g = r.fields()
+        X = g["nodes"]
+        m = (X[:, 0] > -223.5) & (X[:, 0] < -215) & (X[:, 1] > 10.05) & (X[:, 1] < 18) & (X[:, 2] > 14.5)
+        d = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+        d[a] = dict(key=r["key"], shape=CASES[n], label="simulated, linear", n_nodes=r["n_nodes"], Ts_N=5050.0, equilibrium_ok=r["reaction_audit"]["equilibrium_ok"], corner_MPa=top(X, g["vm"], m, 4, 1.2),
+                    whole_root_MPa=top(X, g["vm"], (X[:, 1] < 21) & (X[:, 0] > -223.5), 2))
+        out.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+        print("DONE", a, r["n_nodes"], round(r["solve_s"]), r.get("mem_GB"), d[a]["corner_MPa"], d[a]["whole_root_MPa"], flush=True)
+
+
+if __name__ == "__main__":
+    main()

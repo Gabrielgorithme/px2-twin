@@ -1,0 +1,74 @@
+"""DRYFIRE-PARTS step 5: room round the new Tensioner nose, the shoulder screw, its nut and the wider knob joint, over the whole twin cycle.
+TENSIONER-SLOT-NOSE's check (docs/tens_resolve/slot_nose/clearance.py: parts at rest, then every moving part and cord of the twin's dry-fire
+cycle) on the metal the new shapes add. The joint is also slid along its whole slot against the parts that do not belong to it.
+
+    python -m docs.dryfire.parts.clear      -> clear.json"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+
+from docs.dryfire.parts import geom as G
+from docs.dryfire.parts import tens as T
+from docs.tens_resolve.slot_nose import clearance as C
+
+HERE = Path(__file__).resolve().parent
+OWN = ("CableKnob#", "M6x20", "M6x16", "M6 Washer#", "M6 Nut#", "Tensioner#")
+
+
+def ring(c, r, z0, z1, n=36):
+    t = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    return np.concatenate([np.c_[c[0] + r * np.cos(t), c[1] + r * np.sin(t), 0 * t + z] for z in np.linspace(z0, z1, max(2, int((z1 - z0) / 1.0) + 1))])
+
+
+def main():
+    import trimesh
+    from tools.fe.twin import part_mesh
+    here = C.Path
+    out = {}
+    kw = T.CASES[T.PICK]
+    zt, zb = kw.get("zt", 22.0), G.Z_BOT - kw["shape"].get("drop", 0.0)
+    names = [p.get("node") or p.get("name") for p in json.loads((G.REPO / "data/meshes/px2_2026-12-21/parts.json").read_text(encoding="utf-8"))["parts"]]
+    M = {n: part_mesh(n) for n in names if not n.startswith(OWN)}
+    centres = [G.F + s * (G.C - G.F) for s in (0, 0.5, 1)] + [G.C + s * (G.L - G.C) for s in (0.5, 1)]
+    pieces = {"screw head": (T.DK, zt, zt + T.K_HEAD), "nut": (5.8, zb - 6.6, zb - 1.6), "washer": (6.0, zb - 1.6, zb), "thread's end": (3.0, zt - T.LS - 11.0, zb - 6.6)}
+    for k, (r, z0, z1) in pieces.items():
+        rows = []
+        for i, c in enumerate(centres):
+            P = ring(c, r, z0, z1)
+            for n, m in M.items():
+                if "Cable" in n and i:                          # the cable goes where its knob goes
+                    continue
+                q, at = C.dist(m, P, 25.0)
+                if np.isfinite(q):
+                    rows.append([n, round(q, 2), at.round(1).tolist(), ["today's place", "", "", "", "slot's far end"][i]])
+        out[k] = sorted(rows, key=lambda t: t[1])[:4]
+        print(k, out[k], flush=True)
+    # the new Tensioner's added metal over the cycle
+    p = HERE / "clear.json"
+    p.write_text(json.dumps(dict(label="simulated (mesh distances, twin mesh set px2_2026-12-21)", joint=out), indent=1) + "\n", encoding="utf-8", newline="\n")
+
+    class Here(type(here())):
+        def with_name(self, name):
+            return HERE / "clear_nose.json"
+    from tools.fe import twin
+    real = twin.part_mesh
+
+    def part(n, *a, **k):                                        # that list is one mesh set older: a renamed part (the knob's own screw) is put far away
+        try:
+            return real(n, *a, **k)
+        except Exception:  # noqa: BLE001
+            print("not in today's mesh set:", n)
+            return trimesh.creation.box(extents=(1, 1, 1), transform=trimesh.transformations.translation_matrix([1e4, 1e4, 1e4]))
+    twin.part_mesh = part
+    C.Path = Here
+    try:
+        C.main(str(G.STEP), str(HERE / "Tensioner_dp.step"))
+    finally:
+        C.Path, twin.part_mesh = here, real
+
+
+if __name__ == "__main__":
+    main()

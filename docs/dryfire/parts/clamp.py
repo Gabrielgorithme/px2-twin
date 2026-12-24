@@ -29,7 +29,7 @@ def build(gmsh, rm=0.0, cap=0.0, slot=0.0, r_end=0.5):
 
     def add_box(x, y, z, dx, dy, dz, *a):
         if (x, y, z, dy) == (0.0, -13.5, -17.0, 6.0):            # the cap
-            t = box(x, y - cap, z, dx, dy + cap, dz, *a)
+            t = box(x, y - cap, z, dx, dy + cap + slot, dz, *a)      # slot: the part above has moved up by this
             if rm:
                 r0 = B.RB
                 q = cyl(B.PX, B.PY, -17.0, 0, 0, rm, r0 + rm)
@@ -74,6 +74,17 @@ def case(shape, mesh):
     return c
 
 
+def mouth(r):
+    """The metal under the axle at the mouth only (part y < -8.6). Above it lies the edge of the model's glued patch under each M3 screw
+    (cap and clamp are one piece there, 0.5 mm apart beside it): a notch the real bolted joint does not have."""
+    f = r.fields()
+    L = (f["nodes"] - BG.T_CLAMP) @ BG.R_CLAMP.T
+    n = np.unique(f["tets"][f["body"] == 0])
+    rr = np.hypot(L[n, 0] - B.PX, L[n, 1] - B.PY)
+    z = P.zone(f, L, 0, n[(rr < B.RB + 0.003) & (L[n, 1] < -7.99)], lambda c: c[:, 1] < -8.6)
+    return {k: z[k] for k in ("worst_in_tension", "deepest_tension_over_0p1pct_mm", "deepest_over_0p1pct_mm", "volume_over_0p1pct_mm3", "volume_over_1pct_mm3", "node_peak_pct")}
+
+
 def main():
     from tools import fe
     out = HERE / "clamp.json"
@@ -82,11 +93,11 @@ def main():
         r = fe.solve(case(shape, mesh), where="winder", timeout_s=7200, quiet=True)
         d = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
         d[a] = dict(key=r["key"], shape=SHAPES[shape], label="simulated, elastic-plastic", n_nodes=r["n_nodes"], axle_N=AXLE_N,
-                    equilibrium_error_pct=r["reaction_audit"]["equilibrium_error_pct"], warnings=r["warnings"], **P.post(r))
+                    equilibrium_error_pct=r["reaction_audit"]["equilibrium_error_pct"], warnings=r["warnings"], mouth=mouth(r), **P.post(r))
         out.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
         c = d[a]["cap_bore"]
         print("DONE", a, r["key"], r["n_nodes"], round(r["solve_s"]), "s | cap, tension", c["worst_in_tension"], "deep", c["deepest_over_0p1pct_mm"], "over 1 %", c["volume_over_1pct_mm3"],
-              "node", c["node_peak_pct"], "| bore end", d[a]["clamp_bore"]["volume_over_1pct_mm3"], "| slot face", d[a]["slot_face_over_bore"], flush=True)
+              "node", c["node_peak_pct"], "| bore end", d[a]["clamp_bore"]["volume_over_1pct_mm3"], "| MOUTH", d[a]["mouth"], "| slot face", d[a]["slot_face_over_bore"], flush=True)
 
 
 if __name__ == "__main__":

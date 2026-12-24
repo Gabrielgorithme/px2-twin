@@ -1,0 +1,50 @@
+"""DRYFIRE-PARTS: the picked shapes as STEP, in his parts' own frames, for DRYFIRE-PARTS-CAD and the clearance check.
+
+    python -m docs.dryfire.parts.export      -> Tensioner_dp.step, CableKnob_dp.step, export.json"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from docs.dryfire.parts import geom as G
+from docs.dryfire.parts.tens import CASES, PICK
+
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    import gmsh
+    out = {}
+    kw = CASES[PICK]
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    occ = gmsh.model.occ
+    w = G.wing(gmsh, **kw["shape"])
+    half = occ.getMass(*w[0])
+    m = occ.copy(w)
+    occ.affineTransform(m, [1, 0, 0, 0, 0, -1, 0, 2 * G.Y_SYM, 0, 0, 1, 0])
+    full, _ = occ.fuse(w, m)
+    occ.synchronize()
+    v = occ.getMass(*full[0])
+    if len(full) != 1 or abs(v - 2 * half) > 20.0:
+        raise RuntimeError(f"halves do not join: {full} {v} {half}")
+    occ.affineTransform(full, [1, 0, 0, 247.4868, 0, 0, 1, -23.0, 0, -1, 0, -0.05])      # back to the part's frame: X, Y = z_B - 23, Z = -y_B - 0.05
+    occ.synchronize()
+    G.tidy(gmsh, full)
+    gmsh.write(str(HERE / "Tensioner_dp.step"))
+    out["Tensioner"] = dict(case=PICK, shape=kw["shape"], volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=21312.323, old_mass_g=round(21312.323 * 2.81e-3, 2))
+    gmsh.clear()
+    zt = kw.get("zt", 22.0)
+    k, _ = occ.cut([(3, occ.addCylinder(0, 0, 0, 0, 0, zt - 18.0, 7.5))], [(3, occ.addCylinder(0, 0, -1, 0, 0, 12, 4.05)), (3, occ.addTorus(0, 0, 2.0, 7.5, 1.5))])
+    occ.synchronize()
+    v = occ.getMass(*k[0])
+    G.tidy(gmsh, k)
+    gmsh.write(str(HERE / "CableKnob_dp.step"))
+    out["CableKnob"] = dict(volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=328.770, old_mass_g=round(0.92384, 2), height=zt - 18.0, bore=8.1)
+    gmsh.finalize()
+    (HERE / "export.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()

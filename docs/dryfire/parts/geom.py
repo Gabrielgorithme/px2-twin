@@ -31,7 +31,26 @@ def tangent(a, ra, b, rb):
     return a + ra * m, b + rb * m
 
 
-def outline(rn=10.0, rc=10.0, rl=10.45):
+def front_blend(rn, rb):
+    """Concave round rb that leaves today's front edge at P0 along its own direction and runs into the line tangent to the nose rn."""
+    p, q = tangent(P0, 0.0, F, 10.0)
+    a0 = math.atan2(*(q - p)[::-1])
+    right = lambda a: np.array([math.sin(a), -math.cos(a)])  # noqa: E731
+    c = P0 + rb * right(a0)
+    dist = lambda m: (F - (c - rb * right(a0 - m))) @ -right(a0 - m)  # noqa: E731
+    ms = np.linspace(0, 1.2, 4001)
+    ok = [m for m in ms if dist(m) >= rn]
+    if not ok:
+        raise RuntimeError(f"no line from a round of {rb} to a nose of {rn}: at most {max(map(dist, ms)):.2f}")
+    lo, hi = ok[0] - ms[1], ok[0]
+    for _ in range(50):
+        m = 0.5 * (lo + hi)
+        lo, hi = (lo, m) if dist(m) >= rn else (m, hi)
+    n = right(a0 - lo)
+    return c, c - rb * n, F + rn * n
+
+
+def outline(rn=10.0, rc=10.0, rl=10.45, blend=0.0):
     """[(kind, points)] counter-clockwise: front edge, nose, top, round about L, rear edge, closing lines inside the old wing."""
     cs = [(P0, 0.0), (F, rn), (C, rc), (L, rl)]
     seg, last = [], None
@@ -41,11 +60,18 @@ def outline(rn=10.0, rc=10.0, rl=10.45):
             seg.append(("arc", (last, a, p)))
         seg.append(("line", (p, q)))
         last = q
+    if blend:
+        c, p, q = front_blend(rn, blend)
+        t = P0 - c                                               # starts 2 mm lower along today's edge, inside the part of the wing that stays
+        p00 = P0 + 2.0 * np.array([t[1], -t[0]]) / np.hypot(*t)
+        if p00[1] > P0[1]:
+            p00 = 2 * P0 - p00
+        seg[:2] = [("line", (p00, P0)), ("arc", (P0, c, p)), ("line", (p, q)), ("arc", (q, F, seg[1][1][2]))]
     e = (REAR[1] - REAR[0]) / np.hypot(*(REAR[1] - REAR[0]))
     n = np.array([-e[1], e[0]])
     r1 = L + rl * n                                              # rear edge parallel to today's, tangent to the round
-    r0 = r1 - e * ((r1[1] - 20.0) / e[1])
-    seg += [("arc", (last, L, r1)), ("line", (r1, r0)), ("line", (r0, np.array([-205.0, 20.0]))), ("line", (np.array([-205.0, 20.0]), P0))]
+    r0 = r1 - e * ((r1[1] - 18.0) / e[1])
+    seg += [("arc", (last, L, r1)), ("line", (r1, r0)), ("line", (r0, np.array([-205.0, 18.0]))), ("line", (np.array([-205.0, 18.0]), seg[0][1][0]))]
     return seg
 
 
@@ -98,9 +124,14 @@ def edges_at(gmsh, z, vol):
     return out
 
 
-def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5):
+RAMP = (-215.99, 5.9, 12.0)      # the block's underside behind x -215.99: a round of R12 about this x, z (Fillet25)
+
+
+def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0):
     """Plate's rear inside corner (between the block's side y 10.5 and the wing's rear edge) with radius R in place of R3.25. dip: the
-    round cuts this deep into the block's side, so that it need not reach under the handle's nose. Edge under it rounded r_edge."""
+    round cuts this deep into the block's side, so that it need not reach under the handle's nose. Edge under it rounded r_edge.
+    ramp: the block's rounded underside carries on under the new corner, so no step is left at the block's side (low: this much lower).
+    rcove: round between the plate's underside and the wing under it (R1.5 today)."""
     occ = gmsh.model.occ
     e = (REAR[1] - REAR[0]) / np.hypot(*(REAR[1] - REAR[0]))
     n = np.array([-e[1], e[0]])                                  # out of the metal
@@ -117,10 +148,17 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5):
     prof = [("line", (t2, q0)), ("line", (q0, q1)), ("line", (q1, q2)), ("line", (q2, up)), ("line", (up, t1)), ("arc", (t1, c, t2))]
     f = wire_face(occ, prof, 13.45)
     pr = [q for q in occ.extrude([(2, f)], 0, 0, 23.0 - 13.45) if q[0] == 3]
-    # below the plate (z 17.9) only the wing behind y 13.9, joined by its R1.5
+    # below the plate (z 17.9) only the wing behind y 13.9, joined by a round of rcove (R1.5 today)
     void = occ.addBox(-230, 0, 5, 30, 13.9, 12.9)
-    cove = occ.addBox(-230, 12.4, 16.4, 30, 1.5, 1.5)
-    cyl = occ.addCylinder(-230, 12.4, 16.4, 30, 0, 0, 1.5)
+    cove = occ.addBox(-230, 13.9 - rcove, 17.9 - rcove, 30, rcove, rcove)
+    cyl = occ.addCylinder(-230, 13.9 - rcove, 17.9 - rcove, 30, 0, 0, rcove)
+    if ramp:
+        void = [(3, void)]
+        tail = occ.addBox(-240, -1, 0, 240 + RAMP[0], 30, 30)
+        rnd = occ.addCylinder(RAMP[0], -1, RAMP[1] - low, 0, 30, 0, RAMP[2])
+        tail, _ = occ.cut([(3, tail)], [(3, rnd)])
+        void, _ = occ.cut(void, tail)
+        void = void[0][1]
     cv, _ = occ.cut([(3, cove)], [(3, cyl)])
     void, _ = occ.cut([(3, void)], cv)
     pr, _ = occ.cut(pr, void)
@@ -132,7 +170,7 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5):
         q = np.array([gmsh.model.getValue(1, t, [lo[0] + s * (hi[0] - lo[0])]) for s in (0.1, 0.5, 0.9)])
         on_arc = np.abs(np.hypot(q[:, 0] - c[0], q[:, 1] - c[1]) - R) < 1e-3
         on_line = np.abs((q[:, :2] - REAR[0]) @ n) < 1e-3
-        low = (np.abs(q[:, 2] - 17.9) < 1e-3) | ((q[:, 2] < 17.95) & (q[:, 1] > 12.39) & (q[:, 1] < 13.95))
+        low = (q[:, 2] < 17.901) & (q[:, 1] < 13.95) & (q[:, 2] > 13.46)
         if (on_arc | on_line).all() and low.all() and t not in chain:
             chain.append(t)
     if r_edge:
@@ -164,7 +202,7 @@ def tidy(gmsh, keep):
     occ.synchronize()
 
 
-def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45, drop=0.0, corner=None, cham=0.5, full=False, plain=False):
+def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45, drop=0.0, corner=None, cham=0.5, blend=0.0, plain=False):
     """dimtags of the half part. plain: his CAD's shape untouched."""
     occ = gmsh.model.occ
     w = occ.importShapes(str(STEP))
@@ -184,13 +222,13 @@ def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45, drop=0.0, corner=None, cham=
             mid = [q for q in occ.extrude(occ.copy(face), 0, 0, -drop) if q[0] == 3]
             occ.translate(low, 0, 0, -drop)
             w, _ = occ.fuse(w, low + mid)
-        body = [e for e in occ.extrude([(2, wire_face(occ, outline(rn, rc, rl), zb))], 0, 0, Z_TOP - zb) if e[0] == 3]
+        body = [e for e in occ.extrude([(2, wire_face(occ, outline(rn, rc, rl, blend), zb))], 0, 0, Z_TOP - zb) if e[0] == 3]
         occ.synchronize()
         ed = edges_at(gmsh, Z_TOP, body[0]) + edges_at(gmsh, zb, body[0])
         inner = []
         for t in ed:                                             # no chamfer on the closing lines inside the wing's root
             b = gmsh.model.getBoundingBox(1, t)
-            if b[4] < 20.01 and not (drop and abs(b[2] - zb) < 1e-4):
+            if b[4] < 18.01 and not (drop and abs(b[2] - zb) < 1e-4):
                 inner.append(t)
         ed = [t for t in ed if t not in inner]
         fc = [t for _, t in gmsh.model.getBoundary(body, oriented=False)]
