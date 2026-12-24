@@ -88,5 +88,39 @@
   "change_pct": 0.4,
   "max_disp_mm": 0.57,
   "warnings": []
+ },
+ "half_tail_corner": {
+  "key": "8308ab087c066034",
+  "peak_vm_MPa": 132.2,
+  "u_knock": 0.287,
+  "u_cocking_fatigue_23.6Nm": 0.167,
+  "peak_at_B": [
+   -314.7,
+   6.1,
+   -21.4
+  ],
+  "converged": true,
+  "change_pct": 1.6,
+  "max_disp_mm": 0.546,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 215.1 MPa at (-297.70, 0.00, -70.39) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 132.2 MPa \u2014 check peak_in selector bounds"
+  ]
+ },
+ "half_unfold_corner": {
+  "key": "e5606c091dd09180",
+  "peak_vm_MPa": 135.5,
+  "u_knock": 0.295,
+  "u_cocking_fatigue_23.6Nm": 0.171,
+  "peak_at_B": [
+   -314.8,
+   6.1,
+   -21.7
+  ],
+  "converged": true,
+  "change_pct": 0.9,
+  "max_disp_mm": 0.562,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 219.0 MPa at (-297.70, 0.00, -70.39) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 135.5 MPa \u2014 check peak_in selector bounds"
+  ]
  }
 }
