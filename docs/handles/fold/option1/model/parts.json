@@ -1,8 +1,8 @@
 {
  "bracket": {
   "group": "fixed",
-  "volume_mm3": 19466.9,
-  "mass_g": 54.7,
+  "volume_mm3": 19651.5,
+  "mass_g": 55.2,
   "bodies": 1,
   "mesh_vs_solid_pct": -0.05
  },

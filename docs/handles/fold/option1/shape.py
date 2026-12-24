@@ -45,9 +45,14 @@ def smooth(q, r):
     return M.biggest(q.buffer(r, 32).buffer(-2 * r, 32).buffer(r, 32))
 
 
+HORN = [(-335.4, -4.0), (-336.6, -1.0), (-336.6, 2.0), (-334.4, 3.4), (-332.3, 5.2), (-331.0, 5.2), (-331.0, -4.0)]     # rib behind the horn of the folded notch
+
+
 def web2():
-    return M.biggest(smooth(unary_union([H.web(), Point(P).buffer(BOSS_P, 64)]), 3.0).difference(I.body(17).intersection(box(-360, -40, -230, 40)).buffer(.02)).difference(
-        unary_union([turned(spin(H.cheek().buffer(.4), a, Q)) for a in (-4, -2, 0, 3, 6, H.OPEN)])))
+    bar = unary_union([turned(spin(H.cheek(), a, Q)) for a in (-4, -2, 0, 3, 6, H.OPEN)])
+    w = smooth(unary_union([H.web(), Point(P).buffer(BOSS_P, 64)]), 3.0).difference(I.body(17).intersection(box(-360, -40, -230, 40)).buffer(.02))
+    w = M.biggest(unary_union([w, Polygon(HORN)]).difference(bar.buffer(.4)))
+    return M.biggest(w.buffer(-.8, 32).buffer(2.0, 32).buffer(-1.2, 32)).difference(bar.buffer(.35)).buffer(0)
 
 
 def lock_pocket():
