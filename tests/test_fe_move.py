@@ -456,6 +456,40 @@ def test_gpu_move_catalog_inv_allow_and_check_only_endpoint():
 
 
 
+def _check_list_problems(field_dir, allowable=None):
+    """Why <field_dir>/_check/moving_5samples.* is not what the field beside it gives ([] = it fits). The maths of the
+    page's shader on the processor (fe_moving.live_u); `allowable` replaces the field's own, to try the check itself."""
+    chk = json.loads((field_dir / "_check" / "moving_5samples.json").read_text(encoding="utf-8"))
+    meta = json.loads((field_dir / (chk["field_id"].split("/")[-1] + ".json")).read_text(encoding="utf-8"))
+    u = np.fromfile(field_dir / "_check" / chk["file"], dtype="<f4")
+    n_full = json.loads((field_dir / meta["display_mesh"]).read_text(encoding="utf-8"))["n_full"]
+    if chk["n_vertices"] != n_full or u.size != chk["n_samples"] * n_full or len(chk["samples"]) != chk["n_samples"]:
+        return [f"{u.size} values for {chk['n_samples']} x {chk['n_vertices']} vertices, the mesh has {n_full}"]
+    names = meta["scaling"]["files"]
+    paths = {k: next(p for p in (field_dir / n, field_dir.parent / n, F.FE_FIELDS_DIR / n) if p.is_file())
+             for k, n in names.items()}
+    enc = MV.load_moving_encoded(paths["coarse"], paths["fine"], paths["row"], meta["scaling"]["axis"])
+    bad = []
+    for k, s in enumerate(chk["samples"]):
+        ref = MV.live_u(enc, [(float(q), float(f)) for q, f in s["pins"]], 1.0 / (allowable or meta["allowable_MPa"]))
+        got = u[k * n_full:(k + 1) * n_full]
+        err = float(np.abs(got - ref).max())
+        if err > 1e-6 or abs(float(got.max()) - s["u_peak_live"]) >= 2e-4:
+            bad.append(f"{s['name']}: off by up to {err:.2e} in u")
+    return bad
+
+
+def test_every_check_list_fits_its_field_without_a_browser():
+    """RUN-SMOOTH 10: a field whose allowable or stations changed while its _check list did not (12-22: 455 against
+    460 MPa) used to show only in the browser self-test, after two runs of 22 minutes. Every list, main and mesh-set."""
+    dirs = sorted(p.parents[1] for p in F.FE_FIELDS_DIR.glob("**/_check/moving_5samples.json")
+                  if "_archive" not in p.parts)
+    assert len(dirs) >= 2, dirs
+    for d in dirs:
+        assert _check_list_problems(d) == [], f"{d}: regenerate it (px2_twin/twin/checks/fe_move_check_data.py, or tools/fe_move_check_variant.py)"
+    assert _check_list_problems(dirs[0], allowable=455.0), "a list made with another allowable was not noticed"
+
+
 def test_fe_check_list_keyed_on_mesh_set():
     """TOY-FE decision 17 (coordinator 12-19): /api/fe_check?mesh_set= answers the list recorded for that mesh set:
     the variant's own list (<part>/<set>/_check/), or the main list only when its field's main export is on that set;

@@ -47,3 +47,7 @@ A changed computed value that is not explained by the edits.
 - AXLE-LENGTH-CAD: the cam axles are 26.1 mm (was 25), harder steel: shape and mass (+0.3 g) follow.
 - CAM-DRYPROOF-CAD: both cams heavier by about 1.9 g: shape, mass, inertia and stress colours follow; bolt energy old against new (about -0.06 J), above 11 J.
 - CUSHION-ONE-OP: the carriage cushions' flanges are longer; export their meshes and check that the cushions still follow their slots (CUSHIONS-BACK).
+
+## Added 12-24 (coordinator, twin review finding 2)
+- **The effort view's typed factors.** `px2_twin/effort/rows.json` holds stress factors typed by hand for the old cams, knob and limb clamps, and `test_effort.py` (about lines 595-601) pins 1.02 and 1.89, so nothing would warn. After the read-in, renew every row of a part that changed since its solve: cam window corners, and the older cam rows that take over when those change (`cam_post_root`, `cam_h1_boss_root` and others), knob lip, limb clamps (CLAMP-BORE gives 1.05 to 1.10 on the slot face, not 0.94: the unsafe side). Values come from the last solve of the saved shape, at the load DRYFIRE-SIGN gives. Print `effort_timeline.design_case()` beside the handoffs.
+- Make it unable to go stale silently: each typed row names the part file and hash it was solved on, and `cad_stale` lists it when they differ. Add `px2_twin/effort/test_effort.py` to the tests you run.
