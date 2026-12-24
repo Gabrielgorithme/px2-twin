@@ -31,6 +31,8 @@ Check first: step 3 in the patch (`merge_train`): red files go first, and a pass
   hang guards made 4 times longer (a wrapper in `scratch/`; the selftest's checks unchanged). With the normal 180 s limit,
   T01, T12, T13, T20, T24, T27, T28, T32 and T41 had failed earlier under that load.
 - T64 (a timed stall) failed in the whole pass, and passed in another run and again alone with the normal limits.
+- T02 failed once at 01:20 in a side run on the final `run2.py`: its run process ended after about 20 s, cause not found. It passed
+  alone at 01:21, in the whole pass, and 4 times out of 4 in the audit.
 - T45 found a real fault in my step 3: the parked card named only the short rerun, not the last whole run. Fixed in the code,
   T45 unchanged; the whole pass ran after that fix.
 - T75 failed on main's code too: started from a worker session, the selftest inherits the live run's `PX2_SLOW_EXTRA`. The
