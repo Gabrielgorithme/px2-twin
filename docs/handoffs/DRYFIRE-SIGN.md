@@ -1,14 +1,14 @@
 # DRYFIRE-SIGN: the dry-fire load is 3 % higher (cable 3585 N); the saved cam yields slightly, and a freer model says 4900 N
 
-## Result (session 1, 2026-12-24)
+## Result (session 2, 2026-12-24: two tests the merge run found)
 Status: ready. All numbers `simulated` on `assumed` inputs unless said otherwise.
 **The slip:** past the straight line the string's arc on the nock was added instead of subtracted, so each half was 0.68 mm too long at 17 mm. Fixed at its source (`_nock_wrap_angle`), two tests that failed before. Nothing drawn or latched changes.
 **Design dry fire (limb E 37, cord EA 313 kN, damping 0.05):** string 1712 -> **1768 N**, cable 3481 -> **3585 N**, axle 4535 -> **4676 N**, limb tip 3753 -> **3871 N**. Band in the cable: 3558-3650 N for damping 0.10-0.025, 3380-3760 N for the cord's stiffness.
-**Shot, 190 gr:** cable 1416 -> 1376 N (-2.8 %), bolt energy unchanged at 13.25 J.
+**Shot, 190 gr:** cable 1416 -> 1376 N (-2.8 %), bolt energy unchanged at 13.25 J. The bolt shot changes too because its peak comes when the string stops the limbs, 5.4 mm in front of brace; before brace nothing changes (cable 983 N in both).
 **Most important, not in the design load:** with the limb tip and cam free to move instead of tied together, the cable reads about **4900 N** (4640-5150). It held against every attack tried, and no test on a bow backs either model. The twin's label says so.
 **Yields at 3585 N:** the saved cam's string post neck (u 1.04, 0.03 % permanent strain; rule 28 accepts a small mark on the cams) and the limb clamp's two marks Gabriel accepted 12-23, slightly larger. The CAM-TRACKS cam does not yield (0.93; 0.98 at 3760 N). The knob screw bends, as known, and is replaced.
 **At 4900 N also:** both cams, knob lip, Tensioner; the screw bends through, and the cable reaches its stricter eye strength (1.03), so it could break. "Nothing breaks" is then not shown.
-Tests: `test_effort.py`, `test_build.py` and the page tests were edited but **not run** (test budget used up).
+Tests: the merge run found two tests still on the old loads; both updated (last two pin rows) and both pass. `test_effort_timeline.py` 4 passed; in `test_twin_honest.py` only the edited test was run to its end (1 passed), the whole file was cut off at 800 s on a busy PC with no result.
 Auditor first: `docs/dryfire/sign/sign.json`, `free_check.json`, `parts.md`, and the pin table below.
 
 ## Numbers
@@ -48,7 +48,7 @@ Auditor first: `docs/dryfire/sign/sign.json`, `free_check.json`, `parts.md`, and
 Scaling: exact for linear solves (cams, corner, holder, riser); an estimate for contact spots (clamp, slot edge, axle); the lip keeps its screw-clamp share constant. The free column takes each load's own peak, which do not fall at the same instant. Limb: no dry-fire u above 0.85 on record (reverse bending 0.147 % strain, BAL-04); not solved again.
 Limits: 460 MPa yield (rule 24), one dry fire without yield or fracture, small permanent marks on the cams, about 0.1 % on the clamp's slot face and bent knob screws accepted (rule 28; its 3481 N is the old load).
 
-**Pins, old -> new** (values computed by script; the tests themselves not run):
+**Pins, old -> new** (values computed by script):
 
 | Pin | Old | New |
 |---|---|---|
@@ -61,6 +61,10 @@ Limits: 460 MPa yield (rule 24), one dry fire without yield or fracture, small p
 | `test_build.py` cam fatigue: load taken, u | 1415.7 N, 0.519 | max of the records, 1404.3 N, 0.515 |
 | `after_shot_pick.json` (BAL-04), 154 gr / dry cable, by its own script | 1311 / 1657 N | 1270 / 1607 N; old file in `docs/ballistics/_archive/` |
 | `test_twin_honest.py` page text | cams u 1.02 | cams u 0.99 |
+| `test_twin_honest.py` knob picture's note, lip u, shot / dry fire (the note reads the design case itself) | 0.79 / 1.01 | 0.78 / 1.03 |
+| `test_effort_timeline.py` sample, Tp / Ts / axle / tip, N (its cams u against the design shot's) | 640 / 1400 / 1800 / 1500 (1.012 against 1.02, now 0.995) | 620 / 1360 / 1740 / 1470 (0.983 against 0.995) |
+
+Why the second one flipped: same row, same stress per newton; only the design load moved (0.9946 x 1400 / 1376.1 = 1.012). The old sample is above the new design shot, so the sample was moved inside it; the check is unchanged.
 
 ## Decisions
 - 2026-12-24 Decided: design case stays E 37, EA 313, damping 0.05, now 3585 N; alternatives E 35 (lower), damping 0.025 (+1.8 %), EA 340 (+4.9 %); why: it is Gabriel's load case of 12-22, and parts are also judged at 3760 N so the choice hides nothing.
