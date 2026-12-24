@@ -86,6 +86,44 @@ mesh, to be checked finer. The loads of the ring rows are 1 to 2 % high; `f21`'s
 A Ø18 knob's groove is 7.5 mm from the axis, not 6: **each cable must then be made about 2.4 mm longer** pin to pin (half of pi x 1.5), its throat tied at about 17 mm
 instead of 14 so the eye still passes over the rim (hand geometry). None is made yet as far as the build sheet says.
 
+### Session 4: cable 1 mm higher at the knob, R8 corner, 10 mm shoulder screw (shape `s5`)
+**The cable's height at the knob rules the rear corner.** The plate behind the wing has its middle at z 18.25. A cable at z 20 pulls 1.75 mm above it, at z 21 2.75 mm.
+That turns the wing the other way at the corner: its lower edge is relieved and the top edge becomes the worst spot. Section forces were checked in each row
+(at y 27.5 the forces agree with the cable's pull within 7 %, the two moments that change with its height within 4 %). `root.json`, 5050 N, post model, linear:
+
+| Corner round / cut into the block | Cable z 20 | Cable z 21 | Into the handle |
+|---|---|---|---|
+| R6 / 0.5 | 502 MPa | 348 | no |
+| **R8 / 1.0** | 435 | **312, finer mesh 312** | **no (0.02 left)** |
+| R10 / 1.5 | 396 | 291 | yes |
+| R12 / 1.5 | 325 | 270 | yes |
+
+So neither the handle's nose nor a knob that gives is needed for the corner. The contact solve `s4` below reads 311.
+The larger corner rounds cut away part of the face the handle clamps on (held face from x -226 back to x -235 at R12 / 1.5), another reason for R8.
+
+**The raised cable runs straighter.** In his CAD it climbs from z 20.0 at the knob to z 21.2 at the cam; from 21.0 it is nearly level. Over the twin's whole cycle
+(`cablepath.json`, 79 of 471 samples, dry fire included) the closest other part stays the limb clamp, 1.0 mm, unchanged; no gap shrinks by more than 0.03 mm.
+
+**Whole part with contact, M6 screw still (`s4`, 5050 N, rope load; the reactions read 5140 N, 1.8 % high; stresses as solved):**
+
+| Spot | `fit` | `s4` | u |
+|---|---|---|---|
+| Rear corner | 521 MPa | **311** | 0.67 |
+| Knob (Ø18 x 7, groove at z 21, R1 at the bore's foot), groove / bore | 586 / - | **386 / 251** | 0.84 / 0.55 |
+| Wing root and front edge | 267 | 317 | 0.69 |
+| Screw, shoulder / thread core | 618 / 566 | 494 / 576 | 0.46 / 0.53 |
+| **Slot edge** | 455 | **490** | **1.07** |
+
+Corner and knob pass on this mesh; the linear model's 312 for the corner agrees. The slot edge does not: back to 0.5 x 45 deg is no cure, and the higher cable loads it more.
+The wing's end alone (`t_a`, held at y 24) gave the same: slot 469, groove 397, bore 307. Good enough to rank knobs and slot edges, not much quicker.
+
+**So the next stock screw, shoulder Ø10 x 16, thread M8, head Ø16 x 7** (`s5`): it presses on a wider strip and bends about 2.4 times less. Slot 10.1 wide, nose R15 (R12 about the
+slot's bend, R5 where the nose meets today's front edge), knob Ø20 x 7. Listed by [TME](https://www.tme.eu/en/katalog/shoulder-screws_113391/params/b532_thread/p1450288_m8/) (ISO 7379-10-M8-16, about 1.7 USD net,
+grade not stated) and [Ahlsell](https://www.ahlsell.se/en/products/mounting/machine-threaded-screw/allen-screw-untreated/249951) (12.9); seen in search results, nothing bought.
+The eye's centre line is then 2.5 mm further from the axis than today: each cable about 3.9 mm longer pin to pin (hand geometry).
+
+@@S5@@
+
 ## 3. Dimensions of `pick`, NOT for the CAD: not strong enough yet
 | Where | Today | Now |
 |---|---|---|

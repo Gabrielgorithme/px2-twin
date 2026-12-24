@@ -12,7 +12,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
 
 from docs.dryfire.parts import geom as G  # noqa: E402
+from docs.dryfire.parts.tens import CASES, M8, PICK, SCREW  # noqa: E402
 
+KW = CASES[PICK]
+RK, ZT = KW["knob_r"], KW["zt"]
+_, _, DK, HK = M8.values() if KW.get("m8") else SCREW
 GREY, NEW, STEEL = np.array([0.72, 0.75, 0.79]), np.array([0.93, 0.50, 0.13]), np.array([0.45, 0.50, 0.58])
 
 
@@ -31,7 +35,7 @@ def main():
     look = np.array([0.35, 0.55, 0.75])
     look /= np.linalg.norm(look)
     sets = [("Today", [(old, np.tile(GREY, (len(old.faces), 1))), (cyl(7.5, 18, 22), None), (cyl(5.5, 22, 22.05), STEEL), (cyl(5, 4, 9), STEEL)]),
-            ("New", [(new, np.where(d[:, None] > 0.05, NEW, GREY)), (cyl(9.0, 18, 24), NEW), (cyl(6.5, 24, 29.5), NEW), (cyl(5, 0, 5), STEEL)])]
+            ("New", [(new, np.where(d[:, None] > 0.05, NEW, GREY)), (cyl(RK, 18, ZT), NEW), (cyl(DK, ZT, ZT + HK), NEW), (cyl(6.5, -1.7, 4.8), STEEL)])]
     for i, (title, parts) in enumerate(sets):
         ax = fig.add_axes([0.0 + 0.5 * i, 0.10, 0.5, 0.74], projection="3d", computed_zorder=True)
         T, C = [], []
