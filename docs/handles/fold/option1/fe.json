@@ -98,19 +98,19 @@
   ]
  },
  "bracket_folded": {
-  "key": "3c5eb8eba697730b",
+  "key": "c9d8a1b777896c50",
   "knock_55.4Nm_MPa": 271.0,
   "u_knock_of_460": 0.589,
   "u_cocking_23.6Nm_of_338": 0.342,
   "u_jammed_33.1Nm_of_460": 0.352,
   "peak_at": [
    -340.2,
-   0.7,
+   0.5,
    -8.1
   ],
   "converged": true,
-  "change_pct": 0.5,
-  "max_disp_mm": 0.101,
+  "change_pct": 1.0,
+  "max_disp_mm": 0.096,
   "warnings": []
  },
  "bracket_stop": {
@@ -130,19 +130,24 @@
   "warnings": []
  },
  "bracket_folded_over": {
-  "key": "b8bb297d80c970fd",
-  "knock_55.4Nm_MPa": 450.8,
-  "u_knock_of_460": 0.98,
-  "u_cocking_23.6Nm_of_338": 0.568,
-  "u_jammed_33.1Nm_of_460": 0.586,
+  "key": "b41cb8ec3ce0a14f",
+  "knock_55.4Nm_MPa": 432.0,
+  "u_knock_of_460": 0.939,
+  "u_cocking_23.6Nm_of_338": 0.545,
+  "u_jammed_33.1Nm_of_460": 0.561,
   "peak_at": [
-   -333.3,
-   4.8,
-   1.2
+   -336.7,
+   -4.8,
+   1.0
   ],
   "converged": false,
-  "change_pct": 25.1,
-  "max_disp_mm": 0.061,
-  "warnings": []
+  "change_pct": 23.8,
+  "max_disp_mm": 0.053,
+  "warnings": [],
+  "MPa_by_mm_from_the_sharp_step": {
+   "0.25": 314.8,
+   "0.5": 273.0,
+   "1.0": 273.0
+  }
  }
 }

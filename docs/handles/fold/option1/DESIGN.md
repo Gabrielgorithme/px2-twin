@@ -49,7 +49,17 @@ Metal parts: 7075, one 400 N knock at the grip's end (55.4 N m, assumed) against
 
 | Part, and the case | Concept | Here | Knock MPa | u knock | u cocking | u jammed lever, 33.1 N m |
 |---|---|---|---|---|---|---|
-@@FE@@
+| Handle half, neck and bar pin, down and folded | side plates 10 mm in all | 2 x 5.9 mm at the neck | 192 (not converged, +6 %) | 0.42 | 0.24 | 0.25 |
+| Handle half, folded, on the stop dowel only | stop 10 mm | 6 mm dowel in both halves | 116 | 0.25 | 0.15 | 0.15 |
+| Disc and rib, down, knocked rearward | hub 15 mm | 9.7 mm disc, 14 mm boss | 281 | 0.61 | 0.35 | 0.36 |
+| Disc and rib, down, knocked forward | hub 15 mm | same | 359 | 0.78 | 0.45 | 0.47 |
+| Disc and rib, folded, cocking side | hub 15 mm | same | 271 | 0.59 | 0.34 | 0.35 |
+| Disc and rib, folded further, on the hook | hub 15 mm | same | 432 at a drawn sharp corner, still rising; **315** 0.25 mm from it | 0.94 | 0.55 | 0.56 |
+| Rib, folded further, on the dowel pad | base 9 to 12 mm | pad 14 mm wide | 68 | 0.15 | 0.09 | 0.09 |
+| Bar cheek | bar 14.4 mm | 2 x 3 mm | 316 | 0.69 | 0.40 | 0.41 |
+| Tooth plate | tooth 14.4 mm | 10 mm | 237 | 0.52 | 0.30 | 0.31 |
+
+- **Not settled: the folded handle knocked further.** The step where the rib stands on the disc is drawn sharp, so its stress has no final value. It needs a round of R0.5 or more, then a new solve. Every other case is at u 0.78 or less.
 
 Hand sums (loads assumed): tooth dowel 4 mm hardened, 1160 MPa bending in the knock, u about 0.8 against 1500 assumed; folding pin 8 mm 305 MPa; bar pin 6 mm 370 MPa; three M6 3560 N each, u 0.31 (concept). Base plate 12 mm across the screws, 9 where the rib starts, as the concept asks.
 
@@ -67,4 +77,4 @@ Hand sums (loads assumed): tooth dowel 4 mm hardened, 1160 MPa bending in the kn
 ## Good, bad, open
 - **Good:** looks like one part of the bow in both positions; thin in the hand; no thin wood and no wood to fit.
 - **Bad:** 53 g heavier than today; bare aluminium is cold; the bracket is the hard part to mill.
-- **Open:** how the lever stays on its pin (a soft pin with a thread, or a shoulder screw; not drawn). The spring is a shape, not yet a sized spring. Comfort of the 28 mm grip and of the scallops needs a printed mock-up in the hand.
+- **Open:** the round at the rib's step (above); how the lever stays on its pin (a soft pin with a thread, or a shoulder screw; not drawn). The spring is a shape, not yet a sized spring. Comfort of the 28 mm grip and of the scallops needs a printed mock-up in the hand.

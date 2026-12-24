@@ -122,6 +122,15 @@ CASES = {"half": half, "half_stop": half_stop, "cheek": cheek, "tooth": tooth,
          "bracket_stop": lambda: bracket("stop", True, None, True)}
 
 
+def off_edge(key):
+    """Highest stress away from the drawn sharp step where the rib stands on the disc: {mm from the step: MPa}."""
+    from shapely.geometry import Point
+    f = np.load(f"C:/PX2work/fe_cache/{key}/fields.npz")
+    x, v, w = f["nodes"], f["vm"], S.web2().exterior
+    r = np.hypot([w.distance(Point(a, b)) for a, b in x[:, [0, 2]]], np.abs(np.abs(x[:, 1]) - H.DISC / 2))
+    return {d: round(float(v[r >= d].max()), 1) for d in (0.25, 0.5, 1.0)}
+
+
 def main(names):
     f = H.HERE / "fe.json"
     for n in names or CASES:
@@ -130,6 +139,8 @@ def main(names):
         row = {"key": r["key"], "knock_55.4Nm_MPa": round(s, 1), "u_knock_of_460": round(s / 460, 3), "u_cocking_23.6Nm_of_338": round(s * 23.6e3 / TK / 338, 3),
                "u_jammed_33.1Nm_of_460": round(s * 33.1e3 / TK / 460, 3), "peak_at": [round(float(v), 1) for v in r.peak_at], "converged": bool(r.converged),
                "change_pct": round(float(r["change_pct"]), 1), "max_disp_mm": round(float(r["max_disp"]), 3), "warnings": [str(w)[:200] for w in (r.warnings or [])]}
+        if n == "bracket_folded_over":
+            row["MPa_by_mm_from_the_sharp_step"] = off_edge(r["key"])
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         out[n] = row
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
