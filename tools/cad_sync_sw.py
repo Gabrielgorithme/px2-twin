@@ -104,7 +104,8 @@ _QUIET = False      # inside no_redraw(): an opened or activated document is fro
 def no_redraw(sw):
     """No viewport and no feature-tree redraw during a read (SolidWorks has crashed while repainting: 12-22 11:22; the
     logic of GG-SolidWorks-MCP sw2025/sw_nodraw.py, which this module's direct COM calls do not go through). The first
-    paint inside OpenDoc6 is not covered. Restoring never raises, so it never hides the error of the read."""
+    paint inside OpenDoc6 is not covered by these flags: files open with no window at all (`_no_window`). Restoring never
+    raises, so it never hides the error of the read."""
     global _QUIET
 
     def command(flag):
@@ -131,6 +132,36 @@ def _opened(sw):
         _set_draw(sw, False)
 
 
+@contextlib.contextmanager
+def _no_window(sw):
+    """Files opened in the block get no window (SW-CRASH-2; the logic of GG-SolidWorks-MCP sw2025/sw_hidden.py): the last
+    crashes were inside OpenDoc6 of an assembly while its window came up. Parts too: PX2 opens a master part in its own
+    window. Only inside no_redraw(); PX2_SW_HIDDEN_OPEN=0 turns it off."""
+    on = _QUIET and os.environ.get("PX2_SW_HIDDEN_OPEN", "1") != "0"
+
+    def visible(flag):
+        for kind in (SW_DOC_PART, SW_DOC_ASM):
+            try:
+                sw.DocumentVisible(flag, kind)
+            except Exception as exc:  # noqa: BLE001 - it then opens in a window, as before
+                print(f"  (DocumentVisible({flag}, {kind}) failed: {str(exc)[:120]})")
+
+    if on:
+        visible(False)
+    try:
+        yield
+    finally:
+        if on:
+            visible(True)
+
+
+def _names(sw) -> set[str]:
+    return {cast(d, "IModelDoc2").GetTitle() for d in sw.GetDocuments() or ()}
+
+
+_BEFORE: dict[str, set[str]] = {}    # assembly title -> what was open before it (close_doc closes the rest)
+
+
 def open_documents(sw) -> list[dict]:
     """The documents open in the session, with their unsaved flag."""
     out = []
@@ -142,13 +173,17 @@ def open_documents(sw) -> list[dict]:
 
 def open_px2(sw, config: str = "Load", path: Path = PX2_ASM):
     """PX2 from disk in `config`, rebuilt (EditRebuild3). Returns (doc, open_errors, open_warnings, rebuild_ok)."""
-    doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_ASM, OPEN_SILENT, config, 0, 0)
+    before = _names(sw)
+    with _no_window(sw):
+        doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_ASM, OPEN_SILENT, config, 0, 0)
     if doc is None:
         raise RuntimeError(f"SolidWorks could not open {path} (error code {err})")
     doc = cast(doc, "IModelDoc2")
+    _BEFORE[doc.GetTitle()] = before
     _opened(sw)
-    sw.ActivateDoc3(doc.GetTitle(), False, 0, 0)
-    _opened(sw)
+    if doc.Visible:                 # activating a document gives it a window; nothing here needs it active
+        sw.ActivateDoc3(doc.GetTitle(), False, 0, 0)
+        _opened(sw)
     cm = cast(doc.ConfigurationManager, "IConfigurationManager")
     if cast(cm.ActiveConfiguration, "IConfiguration").Name != config:
         doc.ShowConfiguration2(config)
@@ -158,7 +193,8 @@ def open_px2(sw, config: str = "Load", path: Path = PX2_ASM):
 
 
 def open_part(sw, path: Path):
-    doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_PART, OPEN_SILENT | OPEN_READONLY, "", 0, 0)
+    with _no_window(sw):
+        doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_PART, OPEN_SILENT | OPEN_READONLY, "", 0, 0)
     if doc is None:
         raise RuntimeError(f"SolidWorks could not open {path} (error code {err})")
     _opened(sw)
@@ -167,7 +203,8 @@ def open_part(sw, path: Path):
 
 def import_step(sw, path: Path):
     """A STEP file opened as a new, unsaved part in memory (to read an older export with the same reader)."""
-    doc, err = sw.LoadFile4(str(Path(path).resolve()), "r", None, 0)
+    with _no_window(sw):
+        doc, err = sw.LoadFile4(str(Path(path).resolve()), "r", None, 0)
     if doc is None:
         raise RuntimeError(f"SolidWorks could not import {path} (error code {err})")
     _opened(sw)
@@ -185,8 +222,14 @@ def read_part_doc(doc, cfg: str = "Default", deep: bool = True) -> dict:
 
 
 def close_doc(sw, doc):
-    """Close one document (and, for an assembly, what it loaded) without saving."""
-    sw.CloseDoc(doc.GetTitle())
+    """Close one document (and, for an assembly, what it loaded) without saving. PX2 leaves the master part
+    SliderBody_SlotMaster open by itself: what was not open before the assembly goes with it."""
+    title = doc.GetTitle()
+    sw.CloseDoc(title)
+    before = _BEFORE.pop(title, None)
+    if before is not None:
+        for t in sorted(_names(sw) - before):
+            sw.CloseDoc(t)
 
 
 def whats_wrong(doc) -> list[dict]:
