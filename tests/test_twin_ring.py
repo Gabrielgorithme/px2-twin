@@ -160,9 +160,10 @@ def test_string_clearance_sees_a_centreline_inside_a_part(tmp_path):
 
 
 @pytest.mark.parametrize("bolt_gr", [250.0, None])
-def test_the_pages_shot_samples_are_the_runs_own(client, bolt_gr, monkeypatch):
+def test_the_pages_shot_and_latch_samples_are_the_sims_own(client, bolt_gr, monkeypatch):
     """PLAY-SHOT-AGREE: the timeline the page plays (smooth, n 241) reads the shot at the run's stored instants, never on a
-    straight line between two of them (up to 200 us apart: 4 N off in a cable where the string snaps taut)."""
+    straight line between two of them (up to 200 us apart: 4 N off in a cable where the string snaps taut). The same while
+    the latch closes, on latch_contact's frames (the nut was 0.17 deg off where it leaves its open stop)."""
     s = svc.SERVICE
     monkeypatch.setattr(s, "_gaps", lambda b: None)  # the cocking and release layer is not under test
     cm = s.cycle_model("p2_pick", bolt_gr, 300.0, ringdown=True, smooth=True)
@@ -174,5 +175,12 @@ def test_the_pages_shot_samples_are_the_runs_own(client, bolt_gr, monkeypatch):
         row = runs.get(x.scalars["time_s"].value)
         assert row is not None, (x.segment, x.scalars["time_s"].value)
         assert [x.scalars[k].value for k in ("Tp_N", "Ts_N", "v_nock_mps")] == [row[k] for k in ("Tp_N", "Ts_N", "v_nock_mps")]
+    close = [x for x in tl.samples if (x.phase, x.segment) == ("latch", "close")]
+    assert len(close) > 20
+    for x in close:
+        assert float(x.coord_value).is_integer(), x.coord_value
+        fr = cm.lc.close.rows[int(x.coord_value)]
+        for part in ("nut", "sear", "trigger"):
+            assert x.poses[part].angle_deg == pytest.approx(-fr[f"{part}_deg"], abs=1e-9)
     us = [x.u for x in tl.samples]
     assert all(b > a for a, b in zip(us, us[1:])) and us[0] == 0.0 and us[-1] == 1.0

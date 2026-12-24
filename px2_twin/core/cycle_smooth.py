@@ -16,7 +16,7 @@ byte for byte. Nothing here is physics. It decides what is DRAWN where two model
 - dense shot: the timeline adds shot_dynamics' own samples inside launch / after-shot / ring-down, thinned so that a
   straight line between two kept samples stays within ``DENSE_TOL_MM`` of every native sample (the ring-down is
   otherwise drawn from about 10 samples 17 ms apart: aliased).
-  The uniform samples there sit on the sim's nearest stored instant, so every shot number is the run's own.
+  The uniform samples there, and while the latch closes, sit on the sim's nearest stored state: the sim's own numbers.
 - hand-over (TWIN-SNAP): from the latch on, the primary string is drawn where the two seats of
   ``px2_twin.core.string_seat`` put it, each carried by its part's pose: the sliders seat at the carriage's string seat
   (frame C ``(hx, zs - zR)``, the point the draw uses), the nut seat at shot_dynamics' latched string point carried by
@@ -34,7 +34,7 @@ from typing import Any
 
 import numpy as np
 
-VERSION = "1.6.0"  # PLAY-SHOT-AGREE: the uniform shot samples sit on shot_dynamics' stored instants. 1.5.0 BOLT-CARRIAGE: the bolt goes on where the carriage clears it (core/bolt_carriage.py). 1.4.0 TIMELINE-GAPS: the service attaches px2_twin/twin/timeline_gaps.py. 1.3.1 TOY-ACC-PER-QUANTITY: closer cushion on a tangent continuous at the path's vertices. 1.3.0 TWIN-COCK: iglidur cushions posed on their pins along the slot. 1.2.0 STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
+VERSION = "1.6.0"  # PLAY-SHOT-AGREE: the uniform samples of the shot and of the latch closing sit on the sims' stored states. 1.5.0 BOLT-CARRIAGE: the bolt goes on where the carriage clears it (core/bolt_carriage.py). 1.4.0 TIMELINE-GAPS: the service attaches px2_twin/twin/timeline_gaps.py. 1.3.1 TOY-ACC-PER-QUANTITY: closer cushion on a tangent continuous at the path's vertices. 1.3.0 TWIN-COCK: iglidur cushions posed on their pins along the slot. 1.2.0 STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
 DENSE_TOL_MM = 1.0  # stated: drawn shot motion within 1 mm of shot_dynamics' native samples (straight-line blend)
 DENSE_ARM_MM = 40.0  # lever arm turning the cam and tip angles into mm for the thinning (assumed part size)
 DRAW_POSES = ("cam_left", "cam_right", "limb_tip_left", "limb_tip_right")
