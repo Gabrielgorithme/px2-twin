@@ -1,4 +1,7 @@
 {
+ "latch_keys": [
+  "dd02a246de39222a81708413786bb2a9c60d5bdb685ea5d6f21c320b05ae532d"
+ ],
  "bands_mm": {
   "slot_end": {
    "band": 0.05,
@@ -92,8 +95,8 @@
     "sear_x": -0.040646942605493286,
     "sear_z": 0.022429383777366585
    },
-   "last_catch_mm": 0.925,
-   "first_miss_mm": 0.95,
+   "last_catch_mm": 0.95,
+   "first_miss_mm": 0.975,
    "nut_at_stop_deg": -15.0,
    "short_mm": -0.006866186890750926
   },
@@ -110,8 +113,8 @@
     "sear_x": 0.020437456918824905,
     "sear_z": 0.0449257676242532
    },
-   "last_catch_mm": 0.95,
-   "first_miss_mm": 0.975,
+   "last_catch_mm": 0.975,
+   "first_miss_mm": 1.0,
    "nut_at_stop_deg": -15.0,
    "short_mm": -0.027954769887523823
   },
@@ -308,8 +311,8 @@
     "sear_x": 0.029893282955238742,
     "sear_z": 0.03837233869507021
    },
-   "last_catch_mm": 0.9,
-   "first_miss_mm": 0.925,
+   "last_catch_mm": 0.925,
+   "first_miss_mm": 0.95,
    "nut_at_stop_deg": -15.0,
    "short_mm": 0.009702512385768438
   },
@@ -351,24 +354,6 @@
   },
   {
    "case": {
-    "slot_end": 0.024563317199637447,
-    "slider": -0.008757959867059751,
-    "pocket": 0.020663509058923803,
-    "closer_x": 0.048045365325098156,
-    "closer_z": 0.02680436771932898,
-    "bushing": -0.09165684213289281,
-    "nut_x": -0.017611864516192222,
-    "nut_z": 8.126626350425382e-05,
-    "sear_x": 0.0202851530694955,
-    "sear_z": -0.04931154695238236
-   },
-   "last_catch_mm": 0.725,
-   "first_miss_mm": 0.75,
-   "nut_at_stop_deg": -14.494712063329494,
-   "short_mm": 0.0364688663915015
-  },
-  {
-   "case": {
     "slot_end": 0.048090863788170526,
     "slider": 0.039857902812587866,
     "pocket": 0.004539121812103142,
@@ -384,24 +369,6 @@
    "first_miss_mm": 0.825,
    "nut_at_stop_deg": -14.830072521869255,
    "short_mm": 0.09248788841286154
-  },
-  {
-   "case": {
-    "slot_end": -0.04155822797880204,
-    "slider": 0.0469498303787389,
-    "pocket": 0.015135398013363844,
-    "closer_x": 0.04013908275889724,
-    "closer_z": 0.011399549975179403,
-    "bushing": -0.060500569994458166,
-    "nut_x": -0.023838960623719707,
-    "nut_z": 0.04399130459991895,
-    "sear_x": 0.0033050616852077553,
-    "sear_z": -0.049864012096936965
-   },
-   "last_catch_mm": 0.725,
-   "first_miss_mm": 0.75,
-   "nut_at_stop_deg": -15.0,
-   "short_mm": 0.020527000413300703
   },
   {
    "case": {
@@ -423,6 +390,24 @@
   },
   {
    "case": {
+    "slot_end": 0.024563317199637447,
+    "slider": -0.008757959867059751,
+    "pocket": 0.020663509058923803,
+    "closer_x": 0.048045365325098156,
+    "closer_z": 0.02680436771932898,
+    "bushing": -0.09165684213289281,
+    "nut_x": -0.017611864516192222,
+    "nut_z": 8.126626350425382e-05,
+    "sear_x": 0.0202851530694955,
+    "sear_z": -0.04931154695238236
+   },
+   "last_catch_mm": 0.725,
+   "first_miss_mm": 0.75,
+   "nut_at_stop_deg": -14.494712063329494,
+   "short_mm": 0.0364688663915015
+  },
+  {
+   "case": {
     "slot_end": -0.004575044647790383,
     "slider": 0.03335298486547585,
     "pocket": 0.03100474036805493,
@@ -438,24 +423,6 @@
    "first_miss_mm": 0.8,
    "nut_at_stop_deg": -15.0,
    "short_mm": 0.0597826805857404
-  },
-  {
-   "case": {
-    "slot_end": 0.012004775930850455,
-    "slider": 0.04942231429292068,
-    "pocket": 0.046809675621987415,
-    "closer_x": 0.023383915366343235,
-    "closer_z": -0.047761075844341416,
-    "bushing": -0.048418553891923094,
-    "nut_x": -0.03753163096560674,
-    "nut_z": 0.005848622442075735,
-    "sear_x": -0.046939434324606066,
-    "sear_z": -0.007605102966845989
-   },
-   "last_catch_mm": 0.8,
-   "first_miss_mm": 0.825,
-   "nut_at_stop_deg": -15.0,
-   "short_mm": 0.10823676584575856
   },
   {
    "case": {
@@ -477,6 +444,42 @@
   },
   {
    "case": {
+    "slot_end": -0.04155822797880204,
+    "slider": 0.0469498303787389,
+    "pocket": 0.015135398013363844,
+    "closer_x": 0.04013908275889724,
+    "closer_z": 0.011399549975179403,
+    "bushing": -0.060500569994458166,
+    "nut_x": -0.023838960623719707,
+    "nut_z": 0.04399130459991895,
+    "sear_x": 0.0033050616852077553,
+    "sear_z": -0.049864012096936965
+   },
+   "last_catch_mm": 0.725,
+   "first_miss_mm": 0.75,
+   "nut_at_stop_deg": -15.0,
+   "short_mm": 0.020527000413300703
+  },
+  {
+   "case": {
+    "slot_end": 0.012004775930850455,
+    "slider": 0.04942231429292068,
+    "pocket": 0.046809675621987415,
+    "closer_x": 0.023383915366343235,
+    "closer_z": -0.047761075844341416,
+    "bushing": -0.048418553891923094,
+    "nut_x": -0.03753163096560674,
+    "nut_z": 0.005848622442075735,
+    "sear_x": -0.046939434324606066,
+    "sear_z": -0.007605102966845989
+   },
+   "last_catch_mm": 0.8,
+   "first_miss_mm": 0.825,
+   "nut_at_stop_deg": -15.0,
+   "short_mm": 0.10823676584575856
+  },
+  {
+   "case": {
     "slot_end": 0.04106098823879522,
     "slider": 0.03439523391126077,
     "pocket": 0.03502638488195808,
@@ -495,6 +498,24 @@
   },
   {
    "case": {
+    "slot_end": 0.0399073234930211,
+    "slider": 0.036948506544724084,
+    "pocket": 0.04593555573829297,
+    "closer_x": -0.041440740560061785,
+    "closer_z": -0.04804029917649371,
+    "bushing": -0.06162671636182844,
+    "nut_x": -0.021784469202955205,
+    "nut_z": 0.048711216235158,
+    "sear_x": 0.0033807911885425316,
+    "sear_z": 0.03270219120061998
+   },
+   "last_catch_mm": 0.85,
+   "first_miss_mm": 0.875,
+   "nut_at_stop_deg": -15.0,
+   "short_mm": 0.12279138577603815
+  },
+  {
+   "case": {
     "slot_end": 0.03527427016021212,
     "slider": 0.02521990022473555,
     "pocket": -0.029939608478857106,
@@ -510,42 +531,6 @@
    "first_miss_mm": 0.775,
    "nut_at_stop_deg": -14.634397003214223,
    "short_mm": 0.03055456190609056
-  },
-  {
-   "case": {
-    "slot_end": 0.0399073234930211,
-    "slider": 0.036948506544724084,
-    "pocket": 0.04593555573829297,
-    "closer_x": -0.041440740560061785,
-    "closer_z": -0.04804029917649371,
-    "bushing": -0.06162671636182844,
-    "nut_x": -0.021784469202955205,
-    "nut_z": 0.048711216235158,
-    "sear_x": 0.0033807911885425316,
-    "sear_z": 0.03270219120061998
-   },
-   "last_catch_mm": 0.825,
-   "first_miss_mm": 0.85,
-   "nut_at_stop_deg": -15.0,
-   "short_mm": 0.12279138577603815
-  },
-  {
-   "case": {
-    "slot_end": -0.040742877691546935,
-    "slider": 0.034142765061291595,
-    "pocket": 0.04251476088029147,
-    "closer_x": -0.014666014253023541,
-    "closer_z": -0.024787743947725017,
-    "bushing": -0.04015350139812246,
-    "nut_x": -0.04981682278704505,
-    "nut_z": 0.045346012945277486,
-    "sear_x": -0.026455733365011315,
-    "sear_z": -0.04997113837498765
-   },
-   "last_catch_mm": 0.75,
-   "first_miss_mm": 0.775,
-   "nut_at_stop_deg": -15.0,
-   "short_mm": 0.03591464825003613
   },
   {
    "case": {
@@ -582,6 +567,24 @@
    "first_miss_mm": 0.8,
    "nut_at_stop_deg": -15.0,
    "short_mm": 0.03847172586482402
+  },
+  {
+   "case": {
+    "slot_end": -0.00600893267894016,
+    "slider": 0.046358626703988416,
+    "pocket": 0.02784049438180526,
+    "closer_x": 0.04544282777422971,
+    "closer_z": -0.009359191456698668,
+    "bushing": -0.061932660622304715,
+    "nut_x": -0.006521495522924848,
+    "nut_z": 0.018674551900529503,
+    "sear_x": 0.045454013820059806,
+    "sear_z": 0.031169280858048556
+   },
+   "last_catch_mm": 0.8,
+   "first_miss_mm": 0.825,
+   "nut_at_stop_deg": -15.0,
+   "short_mm": 0.06819018840685352
   }
  ],
  "pinch": {
@@ -780,8 +783,8 @@
    "case": {
     "sear_z": -0.1
    },
-   "last_catch_mm": 0.85,
-   "first_miss_mm": 0.875,
+   "last_catch_mm": 0.875,
+   "first_miss_mm": 0.9,
    "nut_at_stop_deg": -15.0,
    "short_mm": 0.0
   }
@@ -801,25 +804,25 @@
    "nut_x": 1.0,
    "nut_z": -1.125,
    "sear_x": -0.375,
-   "sear_z": 0.875
+   "sear_z": 0.75
   },
   "share_of_variance": {
-   "slot_end": 0.081,
-   "slider": 0.081,
-   "pocket": 0.081,
-   "closer_x": 0.081,
-   "closer_z": 0.011,
-   "bushing": 0.409,
-   "nut_x": 0.081,
-   "nut_z": 0.102,
-   "sear_x": 0.011,
-   "sear_z": 0.062
+   "slot_end": 0.082,
+   "slider": 0.082,
+   "pocket": 0.082,
+   "closer_x": 0.082,
+   "closer_z": 0.012,
+   "bushing": 0.416,
+   "nut_x": 0.082,
+   "nut_z": 0.104,
+   "sear_x": 0.012,
+   "sear_z": 0.046
   },
   "draws": 1000,
   "missing": 0,
-  "least_margin_drawn_mm": 0.682,
+  "least_margin_drawn_mm": 0.683,
   "margin_1_in_100_mm": 0.715,
-  "all_worst_mm": 0.437,
+  "all_worst_mm": 0.444,
   "share_missing_with_bands": {
    "x1": 0.0,
    "x1.5": 0.0,
@@ -832,46 +835,46 @@
   },
   "check": {
    "n": 30,
-   "worst_linear_error_mm": 0.03200000000000003,
+   "worst_linear_error_mm": 0.039999999999999925,
    "same_verdict": 30,
    "rows": [
     {
-     "linear_mm": 0.997,
+     "linear_mm": 0.998,
      "solved_mm": 1.027,
      "catches": true
     },
     {
-     "linear_mm": 0.981,
+     "linear_mm": 0.982,
      "solved_mm": 0.996,
      "catches": true
     },
     {
-     "linear_mm": 0.932,
-     "solved_mm": 0.944,
+     "linear_mm": 0.929,
+     "solved_mm": 0.969,
      "catches": true
     },
     {
-     "linear_mm": 0.986,
-     "solved_mm": 0.99,
+     "linear_mm": 0.981,
+     "solved_mm": 1.015,
      "catches": true
     },
     {
-     "linear_mm": 1.074,
+     "linear_mm": 1.069,
      "solved_mm": 1.082,
      "catches": true
     },
     {
-     "linear_mm": 0.815,
+     "linear_mm": 0.818,
      "solved_mm": 0.831,
      "catches": true
     },
     {
-     "linear_mm": 0.803,
+     "linear_mm": 0.804,
      "solved_mm": 0.811,
      "catches": true
     },
     {
-     "linear_mm": 0.909,
+     "linear_mm": 0.915,
      "solved_mm": 0.936,
      "catches": true
     },
@@ -881,37 +884,37 @@
      "catches": true
     },
     {
-     "linear_mm": 1.113,
+     "linear_mm": 1.108,
      "solved_mm": 1.128,
      "catches": true
     },
     {
-     "linear_mm": 0.878,
+     "linear_mm": 0.874,
      "solved_mm": 0.902,
      "catches": true
     },
     {
-     "linear_mm": 0.773,
+     "linear_mm": 0.779,
      "solved_mm": 0.801,
      "catches": true
     },
     {
-     "linear_mm": 0.754,
+     "linear_mm": 0.758,
      "solved_mm": 0.767,
      "catches": true
     },
     {
-     "linear_mm": 1.067,
+     "linear_mm": 1.061,
      "solved_mm": 1.085,
      "catches": true
     },
     {
-     "linear_mm": 0.9,
-     "solved_mm": 0.903,
+     "linear_mm": 0.895,
+     "solved_mm": 0.928,
      "catches": true
     },
     {
-     "linear_mm": 0.682,
+     "linear_mm": 0.683,
      "solved_mm": 0.693,
      "catches": true
     },
@@ -921,74 +924,71 @@
      "catches": true
     },
     {
-     "linear_mm": 0.691,
-     "solved_mm": 0.701,
-     "catches": true
-    },
-    {
-     "linear_mm": 0.693,
+     "linear_mm": 0.692,
      "solved_mm": 0.72,
      "catches": true
     },
     {
      "linear_mm": 0.695,
-     "solved_mm": 0.717,
-     "catches": true
-    },
-    {
-     "linear_mm": 0.699,
      "solved_mm": 0.731,
      "catches": true
     },
     {
-     "linear_mm": 0.699,
+     "linear_mm": 0.698,
+     "solved_mm": 0.701,
+     "catches": true
+    },
+    {
+     "linear_mm": 0.698,
      "solved_mm": 0.728,
      "catches": true
     },
     {
-     "linear_mm": 0.7,
-     "solved_mm": 0.704,
-     "catches": true
-    },
-    {
-     "linear_mm": 0.701,
+     "linear_mm": 0.699,
      "solved_mm": 0.703,
      "catches": true
     },
     {
-     "linear_mm": 0.708,
+     "linear_mm": 0.701,
+     "solved_mm": 0.717,
+     "catches": true
+    },
+    {
+     "linear_mm": 0.701,
+     "solved_mm": 0.704,
+     "catches": true
+    },
+    {
+     "linear_mm": 0.707,
      "solved_mm": 0.727,
      "catches": true
     },
     {
      "linear_mm": 0.715,
+     "solved_mm": 0.74,
+     "catches": true
+    },
+    {
+     "linear_mm": 0.718,
      "solved_mm": 0.732,
      "catches": true
     },
     {
-     "linear_mm": 0.72,
-     "solved_mm": 0.715,
-     "catches": true
-    },
-    {
-     "linear_mm": 0.727,
-     "solved_mm": 0.727,
-     "catches": true
-    },
-    {
-     "linear_mm": 0.728,
+     "linear_mm": 0.726,
      "solved_mm": 0.754,
      "catches": true
     },
     {
-     "linear_mm": 0.731,
+     "linear_mm": 0.727,
      "solved_mm": 0.749,
+     "catches": true
+    },
+    {
+     "linear_mm": 0.729,
+     "solved_mm": 0.744,
      "catches": true
     }
    ]
   }
- },
- "latch_keys": [
-  "0efbbf575643f794eec872de9ac2354a5f6b0c931e6c9fa46af302dfb8cef03f"
- ]
+ }
 }
