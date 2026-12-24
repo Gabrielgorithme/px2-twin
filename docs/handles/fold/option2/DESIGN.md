@@ -48,17 +48,21 @@ The Button's ear is what sticks out behind the bow, and its rod needs a 12 mm bo
 - **The mark:** yellow paint behind each pad is covered only when the bolt is home. Yellow seen = not locked.
 
 ## Strength
-**Not finished: the final shape of the lock still has to be solved, and the folded base is not converged.** Knock 55.4 N m at the pin (400 N at the grip end, assumed, once), limit 460 MPa for 7075 and 370 for C45, target u 0.85. CalculiX.
+Knock 55.4 N m at the pin (400 N at the grip end, assumed, once). All parts 7075: limit 460 MPa for the knock, target u 0.85. Cocking is the same load path at 23.6 N m against the fatigue limit 338 MPa. CalculiX, the lock by real contact.
 
-| Part | Knock | Label |
-|---|---|---|
-| Bones and bolt, grip down, ribs started behind the hub | bones u 1.48, bolt u 3.2 | simulated, load on a patch that was too short |
-| Same, ribs beside the hub, contact 1.6 mm tall | bones 400 MPa, u 0.87; bolt 418 MPa, u 1.13 | simulated by contact, one density |
-| Same, contact 2.5 mm tall (**the shape drawn here**), down and folded | not solved yet | - |
-| Base and hub, grip down, R2.5 at the plate | 265 MPa, u 0.58; cocking u 0.33 | simulated, converged |
-| Base and hub, folded | 285 MPa, u 0.62, still rising 20 % | simulated, not converged |
-| Bones at the over-folding stop (corners R5, R15, R5) | 140 MPa, u 0.31 | simulated, converged, on the older groove |
-| Folding pin / three M6x20 | u 0.13 / 0.34 | hand calc., catalogue card |
+| Part | Knock | Cocking | Label |
+|---|---|---|---|
+| Bones at the lock, grip down | 207 MPa, u 0.45 | u 0.26 | simulated, one density |
+| Bolt, grip down | 199 MPa, u 0.43 | u 0.25 | simulated, one density |
+| Bones / bolt, folded | 164 / 173 MPa, u 0.36 / 0.38 | u 0.21 / 0.22 | simulated, one density |
+| Base and hub, grip down | 265 MPa, **u 0.58** (highest) | u 0.33 | simulated, converged |
+| Base and hub, folded, pressed on the bow | 220 MPa, u 0.48 | u 0.28 | simulated, converged |
+| Bones at the over-folding stop | 153 MPa, u 0.33 | - | simulated, converged |
+| Folding pin / three M6x20 | u 0.13 / 0.34 | - | hand calc., catalogue card |
+
+- **Aluminium instead of steel for the bolt helps.** Same shape in steel: bolt 297, bones 303 MPa. The softer bolt spreads the pressure. The grip end gives 0.12 mm under the knock instead of 0.10.
+- Highest contact pressure 670 MPa, a small spot at the ribs' front edge under the knock (before the last round). It may leave a mark there; it is not a wear figure.
+- The older figures (bones u 0.87, bolt u 1.13) came from a fault in the model: the contact stopped 4 mm short of the ribs' front.
 
 ## Clearances (geometry, the finished 3D bodies)
 - Arm's sweep: 22.2 mm to the base and hub, 27.6 mm to the folded grip (rule: 2 mm; the concept's Button had 3.2).
