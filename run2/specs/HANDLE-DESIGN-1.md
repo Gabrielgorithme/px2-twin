@@ -20,6 +20,10 @@ DESIGN_LOCK rule 2 (looks are his); `run2/lock/6_solidworks.md` "Added metal fol
 4. Check what the styling changed: thinnest section of each structural part against the concept, and solve again where it got thinner.
 5. For him: clean 3D stills in the bow's real materials (rear three-quarter down and folded, side, a close-up of the latch, one with the hand), and a short motion of folding and locking, beside today's rear end. Little text. **Same cameras, light, size and names for all four options**: use `docs/handles/fold/render.py` (from HANDLE-CONCEPT), so the coordinator can put them side by side. The coordinator asks him.
 
+## Subagents, CPU and RAM (Gabriel 12-24 ~01:25)
+"Just pile them on and allow them to have subagents too so we go ham on tokens staying good on CPU and RAM and have a real handle mechanism catalogue tomorrow". So for this task the one-subagent rule of `CLAUDE.md` is lifted: up to 3 at a time, for sketches of variants, research, an attack on your own design, pictures. They start none of their own, and you check every number and picture yourself. Tokens are free, this PC is not: every geometry, solid or picture script runs one at a time through `C:/PX2work/scratch/handle_catalogue/kit/slot.py <script> [args]` (two at a time for all handle agents, low priority, waits for memory), under 1.5 GB and about 2 minutes, longer ones in the background in parts that save as they go.
+A lock catalogue grows meanwhile in `C:/PX2work/scratch/handle_catalogue/cards/` (`BRIEF.md` beside it, read only): look at it once before you fix the lock. If a card there suits this design clearly better than the lock named above, draw that one and say so.
+
 ## Output
 `docs/handles/fold/option1/`: `DESIGN.md` (one page), solids (STEP) built from named round dimensions so the later CAD is easy, the pictures and motion.
 
