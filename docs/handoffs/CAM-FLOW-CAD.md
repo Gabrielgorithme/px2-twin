@@ -31,7 +31,7 @@ At z 0.3 three of f4's four are gone; the fourth (0.21 mm at (7.6, 0.1)) is by t
 `sketch_quality` (all fully defined, 0 odd values without a reason, all editable):
 | Sketch | Dimensions | Odd, explained | Agent standard |
 |---|---|---|---|
-| Sketch_StringPlate | 10 | 4 | no: 2 bare points of his |
+| Sketch_StringPlate | 10 | 4 | no: 2 fixed relations of his, there before |
 | Sketch_HubArm / HubCircles / CablePost | 6 / 2 / 0 | 2 / 0 / 0 | yes |
 | Sketch_NeckPlate / StringPost / Windows / PostHole | 2 / 3 / 15 / 1 | 0 / 2 / 1 / 0 | yes |
 | Sketch_PostFoot / PostFootCurve | 1 / 7 | 0 / 0 | yes |
@@ -53,6 +53,7 @@ RoundHub_R 12.5 -> 12.6 (+11.3), Rim_W 4 -> 4.5 (+55.0), Dish_R 8 -> 7.5 (-0.03)
 - 12-24 Decided: grooves are solid sweeps of his cutter without the shank; SolidWorks refused every sweep with it. The shank is checked on the export.
 - 12-24 Decided: solve again rather than copy t5's 0.1 mm sliver step at the hole; the clean round is what he would mill.
 - 12-24 Decided: repair and save `PX2.SLDASM`, beyond "both cams": left alone, his next rebuild would have shown two broken mates.
+- 12-24 Decided: `Fillet_Windows_R1` stays though `patch_audit` says "yes": his own R1 window rounds, remade because the window edges were redrawn.
 - 12-24 Decided: no link of the nut-stop bumps to SlotMaster (order of features, no link in MidPlate2); names instead.
 - 12-24 Pin: `test_bolt190_cad_cam_fatigue_factor` reads this cam's record and solves, as its docstring asks. u 0.515 -> 0.504 at 1404.3 N. Threshold (factor >= 1.0) unchanged.
 - 12-24 One bad solve thrown away: `shot fine`, run after `neck` in one process, got the neck's dry-fire loads (u 1.47). Solved again with its own loads: 0.505. `run_fe.py` now takes one load per process.
