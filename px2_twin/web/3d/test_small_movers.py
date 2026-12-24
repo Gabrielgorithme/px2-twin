@@ -1,6 +1,6 @@
 """SMALL-MOVERS: the bolt-hold arm, the trigger plunger and the springs as the page draws them, timeline and Play.
 
-The page (headless, no picture) gives the matrices and spring vertices it draws at every timeline sample and midpoint,
+The page (headless, no picture: setU and a scripted Play frame place the parts before any drawing, so no pose is rendered) gives the matrices and spring vertices it draws at every timeline sample and midpoint,
 and in Play over the lever's whole range, the trigger pull and the loaded bolt. checks/small_movers.py then
 measures how deep each of these parts goes into any neighbour, on sections of the CAD mesh: at most 0.1 mm (spec).
 Also: the same rule in both modes, the "display rule" mark, and the rule file of every served mesh set up to date.
@@ -25,6 +25,7 @@ from browser_life import Headless  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
 USES_TOY_PACKS = True
+PAGE_BUILDS = ("p2_sized",)  # conftest: the page's answer is solved before the browser's clock starts
 LIMIT_MM = 0.1
 INDEX = json.loads((V3D / "meshes" / "index.json").read_text(encoding="utf-8"))
 SERVED = sorted(set(INDEX["builds"].values()))
@@ -48,7 +49,7 @@ JS = r"""(async () => {
   };
   const out = { mesh: S.partmap.mesh.id };
   if (%PLAY%) {
-    const t = PX2V.toy; t.pause(true); t.reset('rest'); t.frame(0);
+    const t = PX2V.toy; t.pause(true); t.queueDraw(true); t.reset('rest'); t.frame(0); // queueDraw: placed at once, one picture at the end (mode.js)
     const L = S.payload.samples.map((s) => (s.poses?.lever ? -s.poses.lever.angle_deg : null)).filter((x) => x !== null);
     const a = Math.min(...L), b = Math.max(...L);
     for (const [way, n] of [['pull', 1], ['return', -1]]) for (let k = 0; k <= Math.ceil((b - a) / 0.5); k++) {
@@ -59,7 +60,7 @@ JS = r"""(async () => {
   } else {
     const s = S.payload.samples;
     for (let i = 0; i < s.length; i++) for (const w of i + 1 < s.length ? [0, 0.5] : [0]) {
-      PX2V.setU(s[i].u + (w ? w * (s[i + 1].u - s[i].u) : 0)); PX2V.draw(); grab(`${s[i].phase}.${s[i].segment} #${i}+${w}`);
+      PX2V.setU(s[i].u + (w ? w * (s[i + 1].u - s[i].u) : 0)); grab(`${s[i].phase}.${s[i].segment} #${i}+${w}`);
     }
     out.marks = Object.values(A.movers).flatMap((d) => d.nodes.map((q) => {
       PX2V.select(q.node);
@@ -95,7 +96,8 @@ def dump(base: str, build: str = "p2_sized", modes=("timeline", "Play")) -> dict
             c.goto(f"{base}/web/3d/ws_v/a/index.html?build={build}&nodense=1&shadows=0{q}")
             c.wait("document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready" + (" && PX2V.toy && PX2V.toy.on" if q else ""), 900)
             js = JS.replace("%PLAY%", "true" if q else "false").replace("%PARTS%", json.dumps(PARTS)).replace("%AFTER%", AFTER)
-            out[mode] = c.js(js)
+            c.js_drained("PX2V.toy?.pause(true)")  # the page's own first pictures are out of the way before the long script
+            out[mode] = c.js_drained(js)
     finally:
         hb.close()
     return out
