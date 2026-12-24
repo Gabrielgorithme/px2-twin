@@ -60,33 +60,33 @@
   "warnings": []
  },
  "block_down": {
-  "key": "8e04c13ed61d1818",
-  "peak_vm_MPa": 450.1,
-  "u_knock": 0.979,
-  "u_cocking": 0.568,
+  "key": "56c051d675f54ce0",
+  "peak_vm_MPa": 264.9,
+  "u_knock": 0.576,
+  "u_cocking": 0.334,
   "peak_at_B": [
-   -322.6,
-   -3.8,
-   10.8
+   -323.7,
+   -6.3,
+   9.9
   ],
-  "converged": false,
-  "change_pct": 25.9,
-  "max_disp_mm": 0.331,
+  "converged": true,
+  "change_pct": -2.0,
+  "max_disp_mm": 0.326,
   "warnings": []
  },
  "block_folded": {
-  "key": "33ee3c8454299985",
-  "peak_vm_MPa": 1430.6,
-  "u_knock": 3.11,
-  "u_cocking": 1.804,
+  "key": "d8047994ef65d63e",
+  "peak_vm_MPa": 284.8,
+  "u_knock": 0.619,
+  "u_cocking": 0.359,
   "peak_at_B": [
-   -318.8,
-   6.0,
-   -7.0
+   -319.1,
+   2.9,
+   -7.6
   ],
   "converged": false,
-  "change_pct": 38.5,
-  "max_disp_mm": 0.121,
+  "change_pct": 20.5,
+  "max_disp_mm": 0.12,
   "warnings": []
  },
  "lock_down": {
