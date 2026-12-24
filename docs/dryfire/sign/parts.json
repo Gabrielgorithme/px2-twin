@@ -1,0 +1,297 @@
+{
+ "note": "DRYFIRE-SIGN: every loaded part in one dry fire, on the shapes in his CAD (12-23), old load against new.\n\nColumns: old (cable 3481 N) | corrected (3585) | stiff end of the cord's spread (EA 340 kN, 3760) | limb tip and cam free\n(about 4900 N in the cable). No solve here except the elastic-plastic ones of cam_ep.json and clamp_ep.json, quoted apart:\nu = recorded stress x load ratio / limit. That is exact for a linear solve at fixed cord directions; for contact spots it is an\nestimate. The knob lip is split into its screw-clamp part (constant) and its cable part, both from the linear solve.\n  python -m docs.dryfire.sign.parts   -> parts.json, parts.md\n",
+ "loads_N": {
+  "old": {
+   "Tp": 1712.2,
+   "Ts": 3481.1,
+   "pin": 4534.5,
+   "clamp": 3752.9
+  },
+  "new": {
+   "Tp": 1767.7431356612342,
+   "Ts": 3584.8416539131854,
+   "pin": 4675.921842057533,
+   "clamp": 3870.805320560689
+  },
+  "top": {
+   "Tp": 1850.2985055818765,
+   "Ts": 3759.72262530586,
+   "pin": 4901.012992486367,
+   "clamp": 4058.675964241642
+  },
+  "free": {
+   "Tp": 2227.0,
+   "Ts": 4899.0,
+   "pin": 4716.0,
+   "clamp": 4120.0
+  }
+ },
+ "own_cam_loads_N": {
+  "d13": {
+   "old": [
+    1705.6,
+    3434.2
+   ],
+   "new": [
+    1762.0,
+    3541.0
+   ],
+   "free": [
+    2268.0,
+    4865.0
+   ],
+   "top": [
+    1844.2871597494625,
+    3713.742223920962
+   ]
+  },
+  "t5": {
+   "old": [
+    1705.0,
+    3420.7
+   ],
+   "new": [
+    1762.0,
+    3525.0
+   ],
+   "free": [
+    2268.0,
+    4863.0
+   ],
+   "top": [
+    1844.2871597494625,
+    3696.961688596834
+   ]
+  }
+ },
+ "rows": [
+  {
+   "part": "Cam, saved (d13)",
+   "spot": "string post neck",
+   "limit": 460.0,
+   "how": "linear solve, scaled",
+   "u": {
+    "old": 1.01,
+    "new": 1.04,
+    "top": 1.09,
+    "free": 1.34
+   }
+  },
+  {
+   "part": "Cam, saved (d13)",
+   "spot": "round by the cable groove",
+   "limit": 460.0,
+   "how": "linear solve, scaled",
+   "u": {
+    "old": 0.9,
+    "new": 0.93,
+    "top": 0.97,
+    "free": 1.28
+   }
+  },
+  {
+   "part": "Cam, CAM-TRACKS (t5)",
+   "spot": "hub foot",
+   "limit": 460.0,
+   "how": "linear solve, scaled",
+   "u": {
+    "old": 0.9,
+    "new": 0.93,
+    "top": 0.98,
+    "free": 1.29
+   }
+  },
+  {
+   "part": "Cam, CAM-TRACKS (t5)",
+   "spot": "string post neck",
+   "limit": 460.0,
+   "how": "linear solve, scaled",
+   "u": {
+    "old": 0.9,
+    "new": 0.93,
+    "top": 0.97,
+    "free": 1.2
+   }
+  },
+  {
+   "part": "Cam, CAM-TRACKS (t5)",
+   "spot": "foot by the cable boss",
+   "limit": 460.0,
+   "how": "linear solve, scaled",
+   "u": {
+    "old": 0.87,
+    "new": 0.9,
+    "top": 0.94,
+    "free": 1.24
+   }
+  },
+  {
+   "part": "Cable knob",
+   "spot": "lip, rope wrap",
+   "limit": 460.0,
+   "how": "linear solve, clamp part constant",
+   "u": {
+    "old": 0.77,
+    "new": 0.79,
+    "top": 0.82,
+    "free": 1.04
+   }
+  },
+  {
+   "part": "Cable knob",
+   "spot": "lip, cos law (upper band)",
+   "limit": 460.0,
+   "how": "linear solve, clamp part constant; not converged",
+   "u": {
+    "old": 0.95,
+    "new": 0.97,
+    "top": 1.02,
+    "free": 1.29
+   }
+  },
+  {
+   "part": "Limb clamp",
+   "spot": "wall by the limb slot",
+   "limit": 460.0,
+   "how": "contact solve, scaled: estimate",
+   "u": {
+    "old": 0.95,
+    "new": 0.98,
+    "top": 1.03,
+    "free": 0.99
+   }
+  },
+  {
+   "part": "Limb clamp",
+   "spot": "slot face over the bore",
+   "limit": 460.0,
+   "how": "contact solve, scaled: estimate; see clamp_ep.json",
+   "u": {
+    "old": 1.1,
+    "new": 1.13,
+    "top": 1.18,
+    "free": 1.14
+   }
+  },
+  {
+   "part": "Tensioner",
+   "spot": "knob slot edge",
+   "limit": 460.0,
+   "how": "contact solve, scaled: estimate",
+   "u": {
+    "old": 0.88,
+    "new": 0.91,
+    "top": 0.96,
+    "free": 1.25
+   }
+  },
+  {
+   "part": "Tensioner",
+   "spot": "rear corner",
+   "limit": 460.0,
+   "how": "linear solve, scaled",
+   "u": {
+    "old": 0.8,
+    "new": 0.82,
+    "top": 0.86,
+    "free": 1.12
+   }
+  },
+  {
+   "part": "Rear limb holder",
+   "spot": "inner corner",
+   "limit": 276.0,
+   "how": "linear solve, scaled",
+   "u": {
+    "old": 0.79,
+    "new": 0.81,
+    "top": 0.85,
+    "free": 0.87
+   }
+  },
+  {
+   "part": "Riser",
+   "spot": "window end",
+   "limit": 460.0,
+   "how": "linear solve, scaled",
+   "u": {
+    "old": 0.75,
+    "new": 0.77,
+    "top": 0.81,
+    "free": 0.82
+   }
+  },
+  {
+   "part": "Cam axle",
+   "spot": "bending, ASP23",
+   "limit": 3150.0,
+   "how": "contact solve, scaled: estimate",
+   "u": {
+    "old": 0.54,
+    "new": 0.56,
+    "top": 0.58,
+    "free": 0.56
+   }
+  },
+  {
+   "part": "Knob screw, 12.9",
+   "spot": "bends through (1 / factor)",
+   "limit": 1.0,
+   "how": "hand, assumed",
+   "u": {
+    "old": 0.76,
+    "new": 0.78,
+    "top": 0.82,
+    "free": 1.07
+   }
+  },
+  {
+   "part": "Tensioner screws, M4",
+   "spot": "shear",
+   "limit": 1.0,
+   "how": "hand, assumed",
+   "u": {
+    "old": 0.47,
+    "new": 0.49,
+    "top": 0.51,
+    "free": 0.66
+   }
+  },
+  {
+   "part": "Cable",
+   "spot": "at the knob eye, on 4777 N",
+   "limit": 4777.0,
+   "how": "assumed strength (STR-SIZE)",
+   "u": {
+    "old": 0.73,
+    "new": 0.75,
+    "top": 0.79,
+    "free": 1.03
+   }
+  },
+  {
+   "part": "Cable",
+   "spot": "on 7200 N",
+   "limit": 7200.0,
+   "how": "assumed strength",
+   "u": {
+    "old": 0.48,
+    "new": 0.5,
+    "top": 0.52,
+    "free": 0.68
+   }
+  },
+  {
+   "part": "String",
+   "spot": "at the cam post, on 3091 N",
+   "limit": 3091.0,
+   "how": "assumed strength (STR-SIZE)",
+   "u": {
+    "old": 0.55,
+    "new": 0.57,
+    "top": 0.6,
+    "free": 0.72
+   }
+  }
+ ]
+}

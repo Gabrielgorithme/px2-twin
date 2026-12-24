@@ -31,6 +31,12 @@ A lock catalogue grows meanwhile in `C:/PX2work/scratch/handle_catalogue/cards/`
 - Cocking load at the pin: add the bow's own weight, about 2.1 N m (1.99 kg at 106 mm): 17.9 pulled square, 23.6 at 120 N on the lever; a jammed lever gives 33.1. Check the lock and the neck at these.
 - Solve the NECK at the bow's corner and the foot of the folded notch, not only the lock: hand sums missed them on six catalogue cards. R4 at the neck's corner and R2 at the notch helped without width.
 - The base plate of the concept was too weak in a rearward knock: use the strengthened one from HANDLE-CONCEPT.
+- **Lock, coordinator 12-24 04:40:** the catalogue in `C:/PX2work/scratch/handle_catalogue/cards/` has checked and repaired versions now, better than the concept's first drawings. For this option, Pull and turn: the checked version (`fix_pull_turn2`) works, but neither its designer nor its checker would build it (most play, many parts, two hands). So this option may carry a better one: **Squeeze bar** (`self_squeeze-bar`, one hand, hidden) or **Thumb ledge** (`knife_thumb-ledge`, safest release) are the strongest candidates. Say in one line why. Gabriel has chosen none yet; copy the model, not only the idea, and keep its notes' open points.
+
+- **Half-locked is the dangerous case (12-24 05:50, `C:/PX2work/scratch/handle_catalogue/check/halflock/REPORT.md` and `kit/FINDINGS.md`):** if he pulls before the lock has dropped in, almost every lock can hold and then slip in mid-pull. Measure this slip zone (mm short of home at the grip end, friction 0.08 to 0.3, both positions) with their engine, make it as small as you can (45 degree lead-in, corner of 0.2 mm at most on the loaded side; no 23 degree nose), and give the lock a mark that only the home position covers. Say the zone in DESIGN.md.
+- Also from the catalogue's 3D sweep: a pin on a tilting lever walks sideways in its slot (Button 2 could stay locked): size the slot from the real tilt. No wood under 3 mm over a moving part: open a window as part of the shape.
+- If you use the button layout (lock pin in one ear): its neck (u 0.82) is the tightest spot, then the left ear's folded corner (0.84 recorded, about 0.76 with the folding pin's force included): put added metal there first.
+- Before you fix the lock, read its card again in `cards/`: the versions still improve tonight (Thumb bolt's nose, Button 2's slot, Hook 3's window).
 
 ## Output
 `docs/handles/fold/option3/`: `DESIGN.md` (one page), solids (STEP) built from named round dimensions so the later CAD is easy, the pictures and motion.
