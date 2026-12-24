@@ -182,6 +182,7 @@ centre/cheek layer steps a bull-nose cutter ≥ R0.25.
 
 ## 6. Handling (from SEAR-CAD Part D item 7, Gabriel 12-18, and NUT-CATCH-REAL)
 - **Letting the string down:** only on the cocking lever: no bolt, hold the lever, Fire, pull the trigger, ease the lever forward. Never by knocking the nut or pushing it dry.
+- **Under review 12-24: with a bolt on, the carriage meets the bolt before it reaches the string. Do not follow this order with a bolt on.**
 - **The bow hangs** (trigger pulled, string still back): treat it as loaded. Keep it pointed downrange, hands and face out of the string's path, and don't touch
   the nut or knock anything. Take the string back on the cocking lever until the carriage holds it, take the bolt off, then let down on the lever. Clean,
   grease, and pass test 11 again before the next shot.

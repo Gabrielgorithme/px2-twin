@@ -274,6 +274,10 @@ export class ShotMode {
     if (bl) {
       const pa = P[bl.a.idx].poses?.bolt;
       const pb = P[bl.b.idx].poses?.bolt;
+      if (pb && !pa) { // BOLT-CARRIAGE: it goes on at the first sample that has it, not half a step before
+        this.boltVisible = this.bolt.group.visible = false;
+        return;
+      }
       if (pa && pb) o = [0, 1, 2].map((k) => pa.origin_B[k] + (pb.origin_B[k] - pa.origin_B[k]) * bl.t);
     }
     this.placeBolt(o, pose);
