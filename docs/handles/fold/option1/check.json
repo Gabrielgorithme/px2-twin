@@ -17,7 +17,7 @@
    "folding pin / half right": 0.52
   }
  },
- "disc_missing_from_the_solid_mm2": 0.03,
+ "disc_missing_from_the_solid_mm2": 0.1,
  "handle_to_bow_mm_by_fold": {
   "0": 0.2,
   "5": 1.44,
@@ -233,7 +233,7 @@
   }
  },
  "mass_g": {
-  "new_parts": 393,
+  "new_parts": 394,
   "goes_away": 343
  }
 }

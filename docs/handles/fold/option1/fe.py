@@ -93,7 +93,8 @@ def bracket(name, folded, right, stop=False, contact=False):
         face = fe.box([-321.5, -24.2, 5.0], [-300, 24.2, 24], normal=[-N[0], 0, -N[1]], centroid=True)
         return dict(base, name=f"hd1_{name}", geometry=step("bracket"), fix=[fe.fix(face, "xyz")], loads=F, clamp_skip=1.0,
                     converge=name in ("down", "down_fwd", "folded_over"),
-                    refine=[{"at": [-320.5, y, -10.0], "r": 4.0, "h": 0.5} for y in (-7, 7)])
+                    refine=[{"at": [-320.5, y, -10.0], "r": 4.0, "h": 0.5} for y in (-7, 7)]
+                    + [{"at": [-336.7, y, 1.0], "r": 2.0, "h": 0.4} for y in (-4.9, 4.9) if name == "folded_over"])
     # held as on the bow: under the three screw heads, and pressed on the bow's face with one-way contact, so an edge can lift
     N = M.N
     seats = fe.box([-318.2, -21, 13], [-313, 21, 24.5], normal=[N[0], 0, N[1]], centroid=True, body=0)
@@ -154,14 +155,13 @@ def lever():
     n = np.array([-v[1], v[0]])
     n = n if n[1] < 0 else -n                                # away from the tail pin
     k, F = H.TAIL + n * 1.52, 105.0 * unit(I.AX)
-    f = n * abs(cross(H.PAD - H.PIV, F) / cross(H.TAIL - H.PIV, n))
     y0, y1 = S.LEV_Y0 + .1, S.LEV_Y0 + .1 + S.LEV_T
-    assert cross(H.PAD - H.PIV, F) * cross(H.TAIL - H.PIV, f) < 0
-    return dict(base, name="hd1_lever", geometry=step("pad lever"), h=0.7,
+    at = lambda c, r, a, b: [[c[0] - r, a, c[1] - r], [c[0] + r, b, c[1] + r]]
+    return dict(base, name="hd1_lever", geometry=step("pad lever"), h=0.6, curvature=20,
                 fix=[fe.fix(fe.cyl([H.PIV[0], (y0 + y1) / 2, H.PIV[1]], [0, 1, 0], 2.0, tol=.15), "x", cyl=[[H.PIV[0], 0, H.PIV[1]], [0, 1, 0]]),
-                     fe.fix(fe.plane("y", y0, tol=.01), "y"), fe.stabilize([float(H.PAD[0]), y0, float(H.PAD[1])], "x")],
-                loads=[fe.force(fe.box([H.PAD[0] - 8, S.HALF + .1, H.PAD[1] - 8], [H.PAD[0] + 8, S.HALF + 3, H.PAD[1] + 8], centroid=True), R3(F)),
-                       fe.force(fe.box([k[0] - 1.6, y0 - .1, k[1] - 1.6], [k[0] + 1.6, y1 + .1, k[1] + 1.6], normal=R3(-n), centroid=True), R3(f))])
+                     fe.fix(fe.box(*at(k, 0.9, y0 - .1, y1 + .1), normal=R3(-n), centroid=True), "x", rect=[R3(n), [0, 1, 0]]),        # rests on the tail pin
+                     fe.fix(fe.box(*at(H.PAD, 4.5, y0 - .01, y0 + .01), centroid=True), "y")],                                       # pad pressed on the recess floor
+                loads=[fe.force(fe.box(*at(H.PAD, 8, S.HALF + .1, S.HALF + 3), centroid=True), R3(F))])
 
 
 CASES = {"lever": lever, "half": half, "half_stop": half_stop, "cheek": cheek, "tooth": tooth,

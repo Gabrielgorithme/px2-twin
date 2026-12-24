@@ -41,6 +41,7 @@ POCKET_CLR, POCKET_R = 1.0, 2.5             # lock pocket: room round everything
 SHIELD = [(23.0, 26.0), (23.0, 13.0), (H.WEB, -4.0)]     # half width at the height z on the bow's face: full, start of the taper, end
 BOSS_P, BOSS_FOOT = 8.0, 1.0                                 # boss round the folding pin, 14 wide: the disc joins it on a longer line than on the rib alone
 FRONT_R = 5.0                               # inside round between the rib's front edge and the disc's front lobe
+HORN_R = 1.5                                # inside round between the rib's rear edge and the disc's rim
 RIB_FOOT = 0.6                              # round where the rib stands on the disc, drawn as four flats
 SHIELD_R, SHIELD_EDGE = 5.0, 2.0      # its corners; round of its outer edge (the rib's edges are only broken)
 
@@ -64,7 +65,9 @@ def disc2():
     d = H.disc_outline()
     u = unary_union([d, web2()])
     fill = u.buffer(FRONT_R, 32).buffer(-FRONT_R, 32).intersection(box(-327, -24, -314, -14.05)).difference(I.body(17).buffer(.4))
-    return M.biggest(unary_union([d, fill.intersection(Point(P).buffer(H.RIM, 128)).buffer(-.1).buffer(.105)]))
+    d = M.biggest(unary_union([d, fill.intersection(Point(P).buffer(H.RIM, 128)).buffer(-.1).buffer(.105)]))
+    u = unary_union([d, web2()]).buffer(HORN_R, 48).buffer(-HORN_R, 48)                # the rib's rear edge stood on the rim at 80 deg, sharp
+    return M.biggest(unary_union([d, u.intersection(box(-339.5, 0.0, -336.3, 2.1))]))
 
 
 def lock_pocket():

@@ -182,16 +182,15 @@
   ]
  },
  "bracket_folded": {
-  "STALE_solve_again": "shape of 09:51: flat-face cut had taken the disc's front lobe off",
-  "key": "dd6d8270209f6e48",
-  "knock_55.4Nm_MPa": 263.0,
-  "u_knock_of_460": 0.572,
-  "u_cocking_23.6Nm_of_338": 0.332,
-  "u_jammed_33.1Nm_of_460": 0.342,
+  "key": "57023de2279faeac",
+  "knock_55.4Nm_MPa": 253.7,
+  "u_knock_of_460": 0.552,
+  "u_cocking_23.6Nm_of_338": 0.32,
+  "u_jammed_33.1Nm_of_460": 0.33,
   "peak_at": [
-   -340.5,
-   -1.2,
-   -8.2
+   -341.5,
+   -1.8,
+   -8.1
   ],
   "converged": null,
   "change_pct": null,
@@ -199,15 +198,23 @@
   "warnings": [],
   "places": {
    "bow's lower corner (z -17 to -5, front of the rib)": {
-    "MPa": 76.9,
+    "MPa": 86.1,
     "at": [
-     -317.9,
-     6.7,
-     -5.0
+     -322.1,
+     1.6,
+     -14.9
+    ]
+   },
+   "rib's front end on the disc's front lobe (R5)": {
+    "MPa": 86.1,
+    "at": [
+     -322.1,
+     1.6,
+     -14.9
     ]
    },
    "rib on the disc, horn of the folded notch": {
-    "MPa": 195.1,
+    "MPa": 193.2,
     "at": [
      -335.3,
      5.1,
@@ -215,7 +222,7 @@
     ]
    },
    "rib on the base plate, upper end": {
-    "MPa": 178.1,
+    "MPa": 180.6,
     "at": [
      -323.4,
      7.0,
@@ -223,67 +230,57 @@
     ]
    },
    "clamp line, not counted": {
-    "MPa": 239.6,
+    "MPa": 228.8,
     "at": [
      -314.0,
-     6.6,
-     4.2
+     -4.3,
+     4.3
     ]
    }
   }
  },
  "bracket_stop": {
-  "STALE_solve_again": "first session: 1 mm ledge still there, held on a face that does not touch the bow, corner hidden (the audit read 273 MPa there)",
-  "key": "4a0c1a8ac0361fdb",
-  "knock_55.4Nm_MPa": 67.6,
-  "u_knock_of_460": 0.147,
-  "u_cocking_23.6Nm_of_338": 0.085,
-  "u_jammed_33.1Nm_of_460": 0.088,
+  "key": "b880e8e4bd6e693a",
+  "knock_55.4Nm_MPa": 189.7,
+  "u_knock_of_460": 0.412,
+  "u_cocking_23.6Nm_of_338": 0.239,
+  "u_jammed_33.1Nm_of_460": 0.247,
   "peak_at": [
-   -334.4,
-   -5.5,
-   -12.0
+   -323.4,
+   7.0,
+   14.2
   ],
-  "converged": true,
-  "change_pct": 2.0,
-  "max_disp_mm": 0.044,
-  "warnings": []
- },
- "bracket_folded_over": {
-  "STALE_solve_again": "shape of 09:51: flat-face cut had taken the disc's front lobe off",
-  "key": "2c0676ed59c4fb63",
-  "knock_55.4Nm_MPa": 297.3,
-  "u_knock_of_460": 0.646,
-  "u_cocking_23.6Nm_of_338": 0.375,
-  "u_jammed_33.1Nm_of_460": 0.386,
-  "peak_at": [
-   -336.6,
-   -4.9,
-   1.0
-  ],
-  "converged": true,
-  "change_pct": 4.4,
-  "max_disp_mm": 0.143,
+  "converged": null,
+  "change_pct": null,
+  "max_disp_mm": 0.133,
   "warnings": [],
   "places": {
    "bow's lower corner (z -17 to -5, front of the rib)": {
-    "MPa": 65.5,
+    "MPa": 49.5,
     "at": [
-     -317.9,
-     6.7,
-     -5.0
+     -318.0,
+     -6.7,
+     -5.1
+    ]
+   },
+   "rib's front end on the disc's front lobe (R5)": {
+    "MPa": 29.7,
+    "at": [
+     -322.1,
+     1.6,
+     -14.9
     ]
    },
    "rib on the disc, horn of the folded notch": {
-    "MPa": 297.3,
+    "MPa": 93.0,
     "at": [
-     -336.6,
-     -4.9,
-     1.0
+     -331.9,
+     6.2,
+     5.7
     ]
    },
    "rib on the base plate, upper end": {
-    "MPa": 179.2,
+    "MPa": 189.7,
     "at": [
      -323.4,
      7.0,
@@ -291,11 +288,69 @@
     ]
    },
    "clamp line, not counted": {
-    "MPa": 217.3,
+    "MPa": 234.0,
     "at": [
-     -314.1,
-     -2.8,
-     3.9
+     -314.0,
+     -4.3,
+     4.3
+    ]
+   }
+  }
+ },
+ "bracket_folded_over": {
+  "key": "a8765fea131ca5c2",
+  "knock_55.4Nm_MPa": 485.4,
+  "u_knock_of_460": 1.055,
+  "u_cocking_23.6Nm_of_338": 0.612,
+  "u_jammed_33.1Nm_of_460": 0.631,
+  "peak_at": [
+   -336.6,
+   -4.5,
+   1.0
+  ],
+  "converged": false,
+  "change_pct": 24.2,
+  "max_disp_mm": 0.143,
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 65.6,
+    "at": [
+     -317.9,
+     -6.7,
+     -5.1
+    ]
+   },
+   "rib's front end on the disc's front lobe (R5)": {
+    "MPa": 45.3,
+    "at": [
+     -321.8,
+     2.2,
+     -14.2
+    ]
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 460.0,
+    "at": [
+     -336.6,
+     -4.7,
+     1.0
+    ]
+   },
+   "rib on the base plate, upper end": {
+    "MPa": 175.8,
+    "at": [
+     -323.4,
+     -7.0,
+     14.2
+    ]
+   },
+   "clamp line, not counted": {
+    "MPa": 226.5,
+    "at": [
+     -314.0,
+     6.6,
+     4.2
     ]
    }
   }
@@ -350,5 +405,19 @@
     ]
    }
   }
+ },
+ "lever": {
+  "key": "e31e06e3a9da076a",
+  "thumb_105N_MPa": 197.7,
+  "u_of_460": 0.43,
+  "peak_at": [
+   -277.3,
+   12.4,
+   -39.5
+  ],
+  "converged": true,
+  "change_pct": 2.3,
+  "max_disp_mm": 0.048,
+  "warnings": []
  }
 }

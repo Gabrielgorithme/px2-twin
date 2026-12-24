@@ -1,25 +1,26 @@
 # HANDLE-DESIGN-1: option 1, a slim all-aluminium folding handle close to today's look, drawn as solids
 
-## Result (session 2, 2026-12-24)
-Status: continue.
-- The audit was right: the bracket read 499 MPa (u 1.08, simulated, one mesh) at the bow's lower corner. Redrawn: base plate and rib share one flat face, on past the corner to the disc, R5 into the disc's front lobe; R0.6 where the rib stands on the disc (was sharp, 432 MPa and rising).
-- **Final shape, solved: only the forward knock:** 300 MPa, u 0.65, converged on two meshes (78420b090552118b); the R5 round 234 MPa, the rib's upper end 213 MPa (simulated; knock 55.4 N m assumed).
-- **Not solved on the final shape:** `bracket_down`, `bracket_folded_over`, `bracket_folded`, `bracket_stop`, `bracket_down_contact`. Their rows in `fe.json` are marked `STALE_solve_again`.
-- My own mistake on the way: the flat-face cut also took the disc's front lobe off, unseen until a solve read 874 MPa. Fixed; `check.py` now fails if disc is missing.
-- On that wrong shape: rearward 278 MPa, folded further 297, folded 263, lower corner 105 at most; real contact on the bow gave 281 against 278 (simulated).
-- Final shape, checked (simulated): no 3D overlap locked, opening or swinging every 5 deg; arm sweep 23.9 and 30.1 mm; slip zone 1.2 to 1.9 mm. Pictures and STEP are of the final shape. New parts 396 g against 343 g.
+## Result (session 3, 2026-12-24)
+Status: ready.
+- **All bracket cases now solved on the final shape** (simulated, 55.4 N m knock assumed, 460 MPa): forward 300 MPa u 0.65, @OVERS@, rearward 279 u 0.61, folded 254 u 0.55, dowel pad 190 u 0.41. All under the 0.85 target. The bow's lower corner, u 1.08 in the first drawing, reads 234 MPa at most (u 0.51).
+- **No custom steel (Gabriel 12-24, through the coordinator):** the thumb lever and its pad were the only steel parts to mill. They are now one 7075 part, @LEVERS@ under a hard 105 N push. Bar cheeks and tooth plate were already 7075, and solved as 7075. All dowels redrawn at stock lengths, none to shorten.
+- 7075 slides on 7075 at the tooth, the bar and the lever: it needs molybdenum grease and smooth flanks, never dry (DESIGN.md).
+- Shape checked again with these parts (simulated): no collision locked, opening or swinging every 5 deg; the 0.5 to 1 mm3 listed at the folding pin is mesh facets in its own hole. Arm sweep 23.9 and 30.1 mm; slip zone 1.2 to 1.9 mm. Pictures, motion and STEP redone. New parts 393 g against 343 g.
 - Grip 28 x 35.5 to 40.3 mm, girth 108 to 118 mm (simulated); today 47.1 mm wide, 148 to 168 mm.
+- @CONTACTS@
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
 | Handle half, neck and bar pin, down and folded, 55.4 N m knock | 192 MPa (not converged, +6 %) | 460 MPa, target u 0.85 | 0.42 | simulated, two meshes | `option1/fe.json` 8ea0f71df933c40c |
 | Handle half, folded, on the stop dowel only, 55.4 N m knock | 116 MPa | 460 MPa, target u 0.85 | 0.25 | simulated, two meshes | `option1/fe.json` a6fe841844a93cfb |
-| Disc and rib, down, knocked rearward, 55.4 N m knock | 278 MPa, wrong earlier shape | 460 MPa, target u 0.85 | (0.60) | simulated, two meshes, solve again | `option1/fe.json` e9ce63346200500d |
+| Disc and rib, down, knocked rearward, 55.4 N m knock | 279 MPa | 460 MPa, target u 0.85 | 0.61 | simulated, two meshes | `option1/fe.json` 39ee8d3d645fea4c |
 | Disc and rib, down, knocked forward, 55.4 N m knock | 300 MPa | 460 MPa, target u 0.85 | 0.65 | simulated, two meshes | `option1/fe.json` 78420b090552118b |
-| Disc and rib, folded, cocking side, 55.4 N m knock | 263 MPa, wrong earlier shape | 460 MPa, target u 0.85 | (0.57) | simulated, one density, solve again | `option1/fe.json` dd6d8270209f6e48 |
-| Disc and rib, folded further, on the hook, 55.4 N m knock | 297 MPa, wrong earlier shape | 460 MPa, target u 0.85 | (0.65) | simulated, two meshes, solve again | `option1/fe.json` 2c0676ed59c4fb63 |
-| Rib, folded further, on the dowel pad, 55.4 N m knock | not solved on this shape (first shape: 273 at the corner, the audit) | 460 MPa, target u 0.85 | - | - | bacc743536fded79 |
+| Disc and rib, folded, cocking side, 55.4 N m knock | 254 MPa | 460 MPa, target u 0.85 | 0.55 | simulated, one density | `option1/fe.json` 57023de2279faeac |
+| Disc and rib, folded further, on the hook, 55.4 N m knock | @OVERT@ |
+| Rib, folded further, on the dowel pad, 55.4 N m knock | 190 MPa | 460 MPa, target u 0.85 | 0.41 | simulated, one density | `option1/fe.json` b880e8e4bd6e693a |
+| Thumb lever, 7075, 105 N on the pad, hook stuck | @LEVERT@ |
+| Tooth on the notch, mean pressure | 125 MPa knock, 53 cocking | - | - | hand calc. | DESIGN.md |
 | Bar cheek, 55.4 N m knock | 316 MPa | 460 MPa, target u 0.85 | 0.69 | simulated, two meshes | `option1/fe.json` 8df9437a3a851896 |
 | Tooth plate, 55.4 N m knock | 237 MPa | 460 MPa, target u 0.85 | 0.52 | simulated, two meshes | `option1/fe.json` dd57316809a07028 |
 | Tooth dowel 4 mm, bending in the knock | 1160 MPa | 1500 (assumed) | 0.77 | hand calc. | this file |
@@ -40,15 +41,12 @@ Tooth dowel: 3650 N, half on each 3 mm cheek (6.5 mm from the middle), taken by 
 - 2026-12-24 Decided: rib front flush with the base plate, straight on below z -10; alternatives a round in the ledge, the concept's R4 relief; why: no inside corner left, one flat to mill, the space was free.
 - 2026-12-24 Decided: R5 between the rib's front and the disc's front lobe; why: without it 470 MPa and rising in the forward knock.
 - 2026-12-24 Decided: bracket held only on its real contact face from z 5 up, nothing counted on below; one case repeated with contact.
+- 2026-12-24 Decided: thumb lever and pad one 7075 part, bare like the rest; alternative a bought steel lever; why: his "no custom steel parts", and it saves a joint.
+- 2026-12-24 Decided: dowels at stock lengths (8 x 28 flush with both sides, 6 x 24, 4 x 16, 4 x 12, 3 x 20, 3 x 16); why: nothing to shorten.
 - 2026-12-24 Decided: fold 150 deg, as the comfort study says 130 to 165 feels the same.
 
 ## Next steps
-Stopped at the 180 min ceiling with `bracket_down` (39ee8d3d645fea4c) and `bracket_down_contact` (237153bb6acc6553) waiting in Winder's queue; I stopped them and took out their two requests, so nothing runs.
-1. Do not rebuild the shapes: `scratch/h1/bracket.step` and `bracket_on_bow.step` are final, and a rebuild changes the cache keys.
-2. In the background, with `PYTHONPATH=C:/PX2work/wt2/w1`: `python docs/handles/fold/option1/fe.py bracket_down bracket_folded_over bracket_stop bracket_folded bracket_down_contact` (5 to 25 min each, by queue; the contact case can be last or left out). `bracket_down_fwd` is cached. Each new row replaces its stale one.
-3. Read `places` in each row (lower corner, R5, rib foot, upper end, clamp line). Its lower-corner zone reaches z -17 and so overlaps the R5 round. If u is over 0.85 anywhere, larger round first.
-4. Put the numbers in DESIGN.md (strength table, its * note, the bullets under it, "Open") and in the table above; then `check.py quick` is not needed again unless the shape changes.
-5. Run `tests/test_line_endings.py`, commit, answer ready.
+None for this task: the coordinator shows the four options side by side. A CAD task follows only after Gabriel's choice.
 
 ## Open points for the CAD task
 - Real R0.6 fillet at the rib's foot on the disc, and a round where the rib's upper end meets the base plate (drawn sharp).

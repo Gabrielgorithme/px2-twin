@@ -28,7 +28,7 @@ Motion: `pictures/motion.gif`. The lock at work, left half cut away, hook in red
 | Depth | | 35.5 to 40.3 mm | |
 | Girth | 148 to 168 mm | **108 to 118 mm** | 95 to 117, up to 125 |
 | Length for the hand | 97.7 mm | 99 mm | 96 (95th percentile) |
-| New parts against those that go | 343 g | 396 g (+53 g) | |
+| New parts against those that go | 343 g | 393 g (+50 g) | |
 
 - **Cheeks:** in the pictures their lower edge is slimmed by one R26 round from z -5 down, 47 mm wide to about 30, so the bow flows into the thin grip. They hold the plate stack with four M4x30 bolts. Behind the round 20.7 mm of half width is left at z -16.8, the bolt heads reach 18.4. This is a proposal, not needed for the handle; without it there is a 9.5 mm step on each side.
 - **Scallops:** 0.7 mm deep, pitch 20. Folded, the palm lies on them. The cost is small bumps in the palm; leaving them out loses nothing but the look.
@@ -51,21 +51,21 @@ Metal parts: 7075, one 400 N knock at the grip's end (55.4 N m, assumed) against
 |---|---|---|---|---|---|---|
 | Handle half, neck and bar pin, down and folded | side plates 10 mm in all | 2 x 5.9 mm at the neck | 192 (not converged, +6 %) | 0.42 | 0.24 | 0.25 |
 | Handle half, folded, on the stop dowel only | stop 10 mm | 6 mm dowel in both halves | 116 | 0.25 | 0.15 | 0.15 |
-| Disc and rib, down, knocked rearward | hub 15 mm | 9.7 mm disc, 14 mm boss | 278, earlier shape* | 0.60* | 0.35* | 0.36* |
+| Disc and rib, down, knocked rearward | hub 15 mm | 9.7 mm disc, 14 mm boss | 279 | 0.61 | 0.35 | 0.36 |
 | Disc and rib, down, knocked forward | hub 15 mm | same | 300 | 0.65 | 0.38 | 0.39 |
-| Disc and rib, folded, cocking side | hub 15 mm | same | 263, earlier shape*, one mesh | 0.57* | 0.33* | 0.34* |
-| Disc and rib, folded further, on the hook | hub 15 mm | same, R0.6 where the rib stands on the disc | 297, earlier shape* | 0.65* | 0.38* | 0.39* |
-| Rib, folded further, on the dowel pad | base 9 to 12 mm | pad 14 mm wide | not solved on this shape | - | - | - |
+| Disc and rib, folded, cocking side | hub 15 mm | same | 254, one mesh | 0.55 | 0.32 | 0.33 |
+| Disc and rib, folded further, on the hook | hub 15 mm | same, R0.6 where the rib stands on the disc | @OVER@ |
+| Rib, folded further, on the dowel pad | base 9 to 12 mm | pad 14 mm wide | 190, one mesh | 0.41 | 0.24 | 0.25 |
 | Bar cheek | bar 14.4 mm | 2 x 3 mm | 316 | 0.69 | 0.40 | 0.41 |
 | Tooth plate | tooth 14.4 mm | 10 mm | 237 | 0.52 | 0.30 | 0.31 |
 
-\* Solved on a bracket whose disc had lost its front lobe by a drawing mistake, since corrected. To be solved again; so is the dowel pad.
+Thumb lever, 7075, a hard 105 N push (assumed) on its pad while the hook is stuck: @LEVER@.
 
-- **Not settled: four of the five bracket cases on the final shape** (above). The forward knock is solved on it: 300 MPa, converged.
-- **At the bow's lower corner** the rib used to stand 1 mm off the bow and left a near-sharp step: 499 MPa, u 1.08, rearward knock (one mesh, found by the audit). Now base plate and rib share one flat face that runs on past the bow's corner to the disc, with R5 into the disc's front lobe. In the forward knock that round reads 234 MPa.
+- **All bracket cases are solved on the final shape.** Hold checked once with real contact on the bow instead of a rigid face: @CONTACT@.
+- **At the bow's lower corner** the rib used to stand 1 mm off the bow and left a near-sharp step: 499 MPa, u 1.08, rearward knock (one mesh, found by the audit). Now base plate and rib share one flat face that runs on past the bow's corner to the disc, with R5 into the disc's front lobe. Worst reading there: 234 MPa, u 0.51, forward knock.
 - **Where the rib stands on the disc** there is now a round of R0.6 (drawn as four flats). Before it, 432 MPa and rising.
-- **Still drawn sharp:** the rib's upper end on the base plate, 213 MPa in the forward knock on this mesh.
-- **Left out of the table:** the line at z 5 where the solve stops holding the plate, 263 MPa in the forward knock. It comes from the rigid hold.
+- **Still drawn sharp:** the rib's upper end on the base plate, 214 MPa at most on this mesh, u 0.47.
+- **Left out of the table:** the line at z 5 where the solve stops holding the plate, up to 293 MPa. It comes from the rigid hold. @CLAMP@
 
 Hand sums (loads assumed): tooth dowel 4 mm hardened, 1160 MPa bending in the knock, u about 0.8 against 1500 assumed; folding pin 8 mm 305 MPa; bar pin 6 mm 370 MPa; three M6 3560 N each, u 0.31 (concept). Base plate 12 mm across the screws, 9 where the rib starts, as the concept asks.
 
@@ -77,10 +77,18 @@ Hand sums (loads assumed): tooth dowel 4 mm hardened, 1160 MPa bending in the kn
 |---|---|---|
 | Two halves | 7075, 15 mm | 2 each: inside, then outside with a ball end mill |
 | Bracket | 7075 block | 3: left side, right side, screw face. The disc's notches need a 4 mm cutter reaching past the shield, about 28 mm |
-| Two bar cheeks, tooth plate, thumb lever | 7075 and steel plate | 1 each |
-| Pins 3, 4, 6, 8 mm, screws, spring | bought | |
+| Two bar cheeks (3 mm), tooth plate (10 mm), thumb lever with its pad (6 mm) | 7075 plate | 1 each |
+| Dowels, screws, spring | bought, steel | none |
+
+**Custom steel parts: none** (Gabriel 12-24: "no custom steel parts"). Steel is only bought and used as sold. No pin has to be shortened: hardened dowels 8 x 28 (folding pin), 6 x 24 (two: bar pin, stop), 4 x 16 (two: tooth, toe), 4 x 12 (lever), 3 x 20 and 3 x 16 (tail). Screws three M6x20, three M4x18. The spring must be picked from stock; its room can follow the one he finds.
+
+**7075 rubbing on 7075** (bare, no anodizing) tears when dry. Three places slide: the tooth on the disc's notches (mean pressure 125 MPa in the knock, 53 in cocking, hand calc.), the bar's cheeks on the disc and the halves, the thumb lever in its recess. They need:
+- molybdenum grease on the tooth, the notches and the disc's rim at assembly, and again when it looks dry or feels rough;
+- smooth flanks: a light finishing cut, then fine paper along the slide, edges broken 0.2 mm.
+
+Never run it dry: friction may then pass 0.3 (assumed), and the slip zone above is only computed up to 0.3. If the tooth wears, it sinks deeper (2.2 mm to spare), and only the small tooth plate is remade. The pins turn steel in aluminium, with a drop of the same grease.
 
 ## Good, bad, open
 - **Good:** looks like one part of the bow in both positions; thin in the hand; no thin wood and no wood to fit.
-- **Bad:** 53 g heavier than today; bare aluminium is cold; the bracket is the hard part to mill.
-- **Open:** the four bracket solves (above); how the lever stays on its pin (a soft pin with a thread, or a shoulder screw; not drawn). The spring is a shape, not yet a sized spring. Comfort of the 28 mm grip and of the scallops needs a printed mock-up in the hand.
+- **Bad:** 50 g heavier than today; the lock needs grease; bare aluminium is cold; the bracket is the hard part to mill.
+- **Open:** how the lever stays on its pin (a soft pin with a thread, or a shoulder screw; not drawn). The spring is a shape, not yet a sized spring. Comfort of the 28 mm grip and of the scallops needs a printed mock-up in the hand.
