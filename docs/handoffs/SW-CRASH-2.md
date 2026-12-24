@@ -1,7 +1,7 @@
 # SW-CRASH-2: hidden opens crashed Winder's SolidWorks once while editing an assembly; fixed offline, live check still open
 
-## Result (session 3, 2026-12-24)
-Status: continue. **Blocked: Winder's SolidWorks is not running** (every ping failed, 04:36 to 04:47 and 04:49 to 05:22). The tunnel and the MCP answer. Nothing on Winder restarts it, and the task and the server's hint say to report, so I did not start it. Session 3 changed no code and ran no live check; the findings below are from sessions 1 and 2.
+## Result (session 4, 2026-12-24)
+Status: continue. **Blocked: Winder's SolidWorks is not running** (ping failed 04:36 to 05:22, and once at 05:23). Read at 05:23: no `SLDWORKS.exe` process there and a desktop session is open, so one start makes no second copy. No `WINDER_SW_DOWN` in the watchdog log: its `winder` mode seems off, so nobody was warned. I did not start it: the brief says to report. Sessions 3 and 4 changed no code and ran no live check.
 - **Where it crashed (corrects session 1):** the 04:30 crash was NOT in the pass with windows. It came in the pass WITHOUT windows, most likely inside `ReplaceComponents2` on a hidden assembly (inferred from the files, `docs/cad/SW-CRASH-2/crash_0430.txt`). The same step had passed with a window 4 min earlier. One crash: hidden mode is a suspect, not proven guilty.
 - **Fix, tested offline only** (MCP branch `hidden-open`, commit bf12e96, local, not pushed or installed): mates and component changes (43 `IAssemblyDoc` calls) give the assembly a window until the script ends; if that loses the selection, the call stops with a message. Not covered: assembly edits through other interfaces (patterns, deleting a mate): `activate(d)` first.
 - **Second fix:** a file loaded by such a call counted as "maybe Gabriel's", so the watchdog would have waited for ever after this very crash. It is now the script's own.
@@ -35,10 +35,10 @@ Status: continue. **Blocked: Winder's SolidWorks is not running** (every ping fa
 - 2026-12-24 Decided: watchdog as a patch; why: a branch that touches `run2/` is sent back.
 - 2026-12-24 Decided: visible and hidden opens in the same SolidWorks process, in alternating blocks; the spec's "one process each" is not met.
 - 2026-12-24 Decided: assembly edits get a window until the script ends, not only for the call; why: a series of mates would otherwise show and hide the window each time.
-- 2026-12-24 Decided: Winder's SolidWorks not started remotely; why: the task says to hand over when it fails, and the server's hint leaves the start to the orchestrator or a person. The lock's "start it yourself, once" (`6_solidworks.md`, 12-04) was written for this PC.
+- 2026-12-24 Decided: Winder's SolidWorks not started remotely; why: the task says to hand over when it fails (kept in session 4), and the server's hint leaves the start to the orchestrator or a person. The lock's "start it yourself, once" (`6_solidworks.md`, 12-04) was written for this PC.
 
 ## Next steps
-1. **Coordinator or Gabriel: start SolidWorks on Winder in its desktop session**, then `winder_sw.py sw_ping`. Hold the task until the ping answers: sessions 2 and 3 were both lost to this. Or decide that a worker may start it there once when no SLDWORKS process exists. Offline work is finished (skills and README are on the MCP branch).
+1. **Coordinator or Gabriel: start SolidWorks on Winder in its desktop session**, then `winder_sw.py sw_ping`. Hold the task until the ping answers: sessions 3 and 4 were lost to this, and an automatic requeue will lose the next one. Or decide that a worker may start it there once when no SLDWORKS process exists. For later: run `sw_watchdog.py winder` (read-only pings, logs WINDER_SW_DOWN). Offline work is finished (skills and README are on the MCP branch).
 2. Live check on copies (still in `sw_jobs/SW-CRASH-2`; its `mcp` folder already holds bf12e96's code and tests): `mcp/tests/hidden_live_check.py <job folder> <Components/Sear.SLDPRT> <Assemblies/A. Slider.SLDASM> out.json`, 10 to 15 min, as a subprocess of a `--slow` script. All steps must pass. Watch "mate and move" and "replace a component" in the hidden pass; compare the two `patch_audit` tables. If it dies, `progress.txt` names the step. If it dies again in an assembly edit, open assemblies visibly and hide parts only.
 3. Opens: `run_blocks.py 5 10 <log>` in `docs/cad/SW-CRASH-2` (100 + 100, about 1 h). It waits when Winder's free commit is under 3.5 GB.
 4. One hidden `cad_sync_sw` read on copies (`PX2_ONEDRIVE` = the job folder).
