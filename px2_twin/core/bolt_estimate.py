@@ -75,8 +75,9 @@ def shares(bolt_gr: float | None, ea_kN: float, eta_upper: float) -> dict[str, f
     terms = [(-d["loss_low"], -d["loss"], -d["loss_simulated"])]
     terms += [tuple(flat[f"{k}/{i}"] for i in range(3)) for k in sorted({k.split("/")[0] for k in flat})]
     eta = float(eta_upper) + sum(t[1] for t in terms)
+    # the range's top is never under the simulated losses alone (the root of squares alone reads 0.002 low at 154 gr)
     return {"eta": eta, "eta_low": eta - math.sqrt(sum((t[1] - min(t)) ** 2 for t in terms)),
-            "eta_high": eta + math.sqrt(sum((max(t) - t[1]) ** 2 for t in terms))}
+            "eta_high": max(eta + math.sqrt(sum((max(t) - t[1]) ** 2 for t in terms)), float(eta_upper) - d["loss_simulated"])}
 
 
 def best_estimate(bolt_gr: float | None, e_shot_J: float, ea_kN: float, eta_upper: float) -> dict[str, Any] | None:
