@@ -55,7 +55,8 @@ SCREWS = ((54.0, 20.0), (103.0, 19.5))       # two M5 through screws, (u, v)
 NECK_LOW = 10.0                              # lower edge of the neck, under the bolt's axis
 PAD = (65.0, 75.0, 5.5)                      # thumb pad: from r, to r, half height
 PAD_Y = (12.4, 14.0)                         # 1 mm under the rim
-RELIEF = Point(-308.0, CUT + 4.0).buffer(4.0, 64)          # R4 where the bow's corner enters the neck
+ROOT_FREE = 15.0
+RELIEF = Point(-308.0, CUT + 5.0).buffer(5.0, 64)          # R5 where the bow's corner enters the neck
 
 
 _SRC = hashlib.sha256(Path(__file__).read_bytes() + (HERE.parent / "interface.py").read_bytes()).hexdigest()[:12]
@@ -186,6 +187,11 @@ def plate(y=None):
     """Side view of a plate: neck and grip in one, grip as wide as the oval is at height y (None: the full outline)."""
     q = unary_union([neck(), grip_outline(y or 0.0)])
     q = biggest(q.buffer(5, 48).buffer(-5, 48).difference(I.body(17).buffer(.001)).difference(RELIEF))      # inside corners R5
+    n = np.array(affinity.rotate(Point(*M.N), I.FOLD, origin=(0, 0)).coords[0])        # root of the folded stop: R5 towards the base, up to R15 on its free side
+    a = np.array([n[1], -n[0]]) * (-1 if n[1] > 0 else 1)
+    free = unary_union([Polygon([P, P + a * 32, P + a * 32 + n * 22, P + n * 22]), Point(P).buffer(24)]).intersection(box(-360, -45, -312, P[1] - 2)).difference(
+        Polygon([P, P + a * 32, P + a * 32 - n * 22, P - n * 22]))
+    q = biggest(unary_union([q, q.buffer(ROOT_FREE, 64).buffer(-ROOT_FREE, 64).intersection(free)]).buffer(.01).buffer(-.01))
     low = M.base().intersection(box(-400, -60, -200, 0)).buffer(.5, 16)          # lower edge of the base plate, folded
     q = biggest(I.clear_of_bow(q).difference(affinity.rotate(low, I.FOLD, origin=tuple(P))))
     return biggest(q.buffer(-1.2, 48).buffer(1.2, 48))

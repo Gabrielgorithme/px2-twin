@@ -26,6 +26,7 @@ from tools import fe  # noqa: E402
 NAMES = [a for a in sys.argv[1:] if a not in ("one", "steps")]
 W = I.ROOT / "scratch" / "opt4"
 SHARE = 0.5
+CURVED = {"high_order_optimize": 0, "second_order_linear": 1, "curvature": 18}   # curved edges made gmsh stop on the 1 mm radius of the groove: straight ones, more per round
 TWO, H = "one" not in sys.argv, 2.4            # 'one': one mesh, for the choice of shapes only
 N_ = np.array([-S.D[1], S.D[0]])                 # square to the bolt, up
 END = np.array(I.g(S.U_END - 6, 20))             # where the knock lands
@@ -98,7 +99,7 @@ def plate_case(name, step, kind):
     for q in S.SCREWS:                                                # wood on both sides of the plate at the screws
         x, z = I.g(*q)
         fix.append(fe.fix([fe.plane("y", S.PLATE_IN, **fe.box([x - 6, S.PLATE_IN - .1, z - 6], [x + 6, S.PLATE_IN + .1, z + 6]))], "y"))
-    return dict(name=name, geometry=str(step), material="7075-T6", fix=fix, loads=loads, h=H, converge=TWO)
+    return dict(name=name, geometry=str(step), material="7075-T6", fix=fix, loads=loads, h=H, converge=TWO, **CURVED)
 
 
 def turned_back(v):
@@ -125,7 +126,7 @@ def hub_case(name, step, folded):
     fix = [fe.fix(fe.cyl([M.face_pt(I.M6_Z, 4)[0], yy, M.face_pt(I.M6_Z, 4)[1]], [M.N[0], 0, M.N[1]], 3.3, tol=.05), "xyz") for yy in I.M6_Y]
     face = -np.asarray(M.N)
     fix.append(fe.fix([{**fe.box([-330, -24, -8], [-300, 24, 24], centroid=True), "normal": [face[0], 0, face[1]]}], "xyz"))
-    return dict(name=name, geometry=str(step), material="7075-T6", fix=fix, loads=loads, h=H, converge=TWO)
+    return dict(name=name, geometry=str(step), material="7075-T6", fix=fix, loads=loads, h=H, converge=TWO, **CURVED)
 
 
 def cases():

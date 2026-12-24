@@ -1,8 +1,8 @@
 {
  "mass": {
-  "all_g": 368.0,
-  "moving_g": 260.0,
-  "metal_plates_g": 168.3
+  "all_g": 380.0,
+  "moving_g": 272.0,
+  "metal_plates_g": 170.2
  },
  "parts": {
   "mount": {
@@ -17,25 +17,25 @@
   "plate left": {
    "group": "moving",
    "material": "al7075",
-   "mm3": 29334.0,
-   "g": 82.4,
+   "mm3": 29678.0,
+   "g": 83.4,
    "bodies": 1,
-   "mesh_vs_solid_pct": -0.08,
+   "mesh_vs_solid_pct": -0.22,
    "closed": true
   },
   "plate right": {
    "group": "moving",
    "material": "al7075",
-   "mm3": 30565.9,
-   "g": 85.9,
+   "mm3": 30889.8,
+   "g": 86.8,
    "bodies": 1,
-   "mesh_vs_solid_pct": -0.04,
+   "mesh_vs_solid_pct": -0.17,
    "closed": true
   },
   "wood left": {
    "group": "moving",
    "material": "wood",
-   "mm3": 14158.6,
+   "mm3": 14148.2,
    "g": 9.1,
    "bodies": 1,
    "mesh_vs_solid_pct": -0.2,
@@ -44,7 +44,7 @@
   "wood right": {
    "group": "moving",
    "material": "wood",
-   "mm3": 14156.2,
+   "mm3": 14145.9,
    "g": 9.1,
    "bodies": 1,
    "mesh_vs_solid_pct": -0.18,
@@ -53,8 +53,8 @@
   "wood core": {
    "group": "moving",
    "material": "wood",
-   "mm3": 48523.4,
-   "g": 31.1,
+   "mm3": 66691.1,
+   "g": 42.7,
    "bodies": 1,
    "mesh_vs_solid_pct": -0.03,
    "closed": true
@@ -71,19 +71,19 @@
   "spring dowel": {
    "group": "moving",
    "material": "dowel",
-   "mm3": 477.1,
-   "g": 3.7,
+   "mm3": 496.8,
+   "g": 3.9,
    "bodies": 1,
-   "mesh_vs_solid_pct": -0.3,
+   "mesh_vs_solid_pct": -0.31,
    "closed": true
   },
   "bolt": {
    "group": "latch",
    "material": "al7075",
-   "mm3": 7648.6,
-   "g": 21.5,
+   "mm3": 7160.7,
+   "g": 20.1,
    "bodies": 1,
-   "mesh_vs_solid_pct": 0.02,
+   "mesh_vs_solid_pct": 0.03,
    "closed": true
   },
   "stud": {
@@ -110,7 +110,7 @@
    "mm3": 4.0,
    "g": 0.0,
    "bodies": 1,
-   "mesh_vs_solid_pct": 0.0,
+   "mesh_vs_solid_pct": -0.0,
    "closed": true
   },
   "M5 1 left": {

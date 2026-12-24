@@ -5,6 +5,7 @@ Run: python docs/handles/fold/option4/directions.py -> scratch/opt4/<name>/desig
 import json
 import math
 
+import manifold3d
 import numpy as np
 import trimesh
 from scipy.interpolate import PchipInterpolator
@@ -39,7 +40,15 @@ def loft(us, back, front, width, n, m=72):
 
 
 def prism(q, a, b):
-    return M.prism(S.biggest(q.buffer(0)), a, b)
+    """Always closed: extruded by manifold itself, x z in the outline, y from a to b."""
+    q = S.biggest(q.buffer(.05).buffer(-.05).simplify(.02))
+    rings = [np.asarray(r.coords)[:-1] for r in (q.exterior, *q.interiors)]
+    m = manifold3d.Manifold.extrude(manifold3d.CrossSection(rings, manifold3d.FillRule.EvenOdd), b - a).to_mesh()
+    v = np.asarray(m.vert_properties)[:, :3]
+    g = trimesh.Trimesh(np.c_[v[:, 0], a + v[:, 2], v[:, 1]], np.asarray(m.tri_verts)[:, ::-1], process=False)
+    if g.volume < 0:
+        g.invert()
+    return g
 
 
 both = lambda a, b: trimesh.boolean.intersection([a, b], engine="manifold")
@@ -61,7 +70,6 @@ def skeleton():
     neck = prism(S.biggest(q.difference(S.box(-292, -200, -200, 0))).difference(win), 6.2, 12.2)
     neck2 = neck.copy()
     neck2.apply_transform(np.diag([1, -1, 1, 1]))
-    neck2.invert()
     gap = prism(S.unary_union([S.Point(S.P).buffer(24), S.strip(0, 40, 8)]), -6.2, 6.2)
     return common() + [("frame", "moving", "al7075", minus(join(grip, neck, neck2), gap))]
 

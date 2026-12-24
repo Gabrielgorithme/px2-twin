@@ -106,6 +106,11 @@ def round_edges(b, y, r, longer=0.0):
             q = occ.fillet([b[0][1]], es, [r], removeVolume=False)
         except Exception:                                    # noqa: BLE001
             return None
+        try:
+            occ.synchronize()
+        except Exception:                                    # noqa: BLE001  (a broken face: throw this try away)
+            occ.remove(q, recursive=True)
+            return None
         if len(q) == 1 and 0.8 * v0 < vol(q) < vol(b) - 1e-6:
             occ.remove(b, recursive=True)
             return q
@@ -133,7 +138,7 @@ def plate(side, body, plain=False):
     n2 = S.biggest(full.difference(S.Polygon([I.g(27, -30), I.g(27, 80), I.g(150, 80), I.g(150, -30)])))
     n2 = S.biggest(n2.difference(S.Polygon([I.g(-40, 24), I.g(-40, 80), I.g(60, 80), I.g(60, 24)])))
     n2 = S.biggest(n2.buffer(-2, 48).buffer(4, 48).buffer(-2, 48)) if not plain else n2
-    a = prism(n2, S.PLATE_IN, S.PLATE_OUT, .02)
+    a = prism(n2, S.PLATE_IN, S.PLATE_OUT, .03)
     if not plain:
         a = round_edges(a, S.PLATE_OUT, 1.5, longer=3.0)
     g_up = common(common(occ.copy(body), prism(above.intersection(S.box(-420, -300, -150, 60)), S.PLATE_IN, 20)), prism(full.buffer(.0), S.PLATE_IN - 1, 21, .01))
@@ -292,7 +297,18 @@ def main():
     gmsh.option.setNumber("Mesh.MeshSizeMin", 0.2)
     gmsh.option.setNumber("Mesh.Algorithm", 6)
     log("step written")
-    gmsh.model.mesh.generate(2)
+    for alg, curv, small in ((6, 40, .2), (5, 40, .2), (6, 32, .15), (1, 36, .2), (5, 24, .3), (1, 24, .1)):
+        try:                                             # a closed face now and then refuses one setting
+            gmsh.option.setNumber("Mesh.Algorithm", alg)
+            gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", curv)
+            gmsh.option.setNumber("Mesh.MeshSizeMin", small)
+            gmsh.model.mesh.generate(2)
+            break
+        except Exception as e:                           # noqa: BLE001
+            log("meshing again:", e)
+            gmsh.model.mesh.clear()
+    else:
+        raise SystemExit("not meshed")
     log("meshed")
     nt, nc, _ = gmsh.model.mesh.getNodes()
     lut = np.zeros(int(nt.max()) + 1, int)

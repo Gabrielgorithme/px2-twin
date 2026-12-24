@@ -1,28 +1,8 @@
 {
  "labels": "geometry on the drawn solids; CAD export px2_2026-12-22; arm sweep simulated",
  "locked_down_mm3": {},
- "locked_folded_mm3": {
-  "mount / plate left": 3.0,
-  "mount / plate right": 3.0
- },
- "bolt_opening_mm3": {
-  "150.0 deg, 1.5 mm": {
-   "mount / plate left": 3.0,
-   "mount / plate right": 3.0
-  },
-  "150.0 deg, 3 mm": {
-   "mount / plate left": 3.0,
-   "mount / plate right": 3.0
-  },
-  "150.0 deg, 4.5 mm": {
-   "mount / plate left": 3.0,
-   "mount / plate right": 3.0
-  },
-  "150.0 deg, 6 mm": {
-   "mount / plate left": 3.0,
-   "mount / plate right": 3.0
-  }
- },
+ "locked_folded_mm3": {},
+ "bolt_opening_mm3": {},
  "swinging_mm3": {},
  "bow_overlap_mm2": {},
  "bow_smallest_gap_from_4_deg_mm": [
@@ -35,22 +15,21 @@
   "rule": 2.0
  },
  "trigger": {
-  "grip_front_x": -237.7,
-  "trigger_back_x": -226.5,
-  "room_mm": 11.2
+  "grip_to_trigger_mm": 16.9,
+  "guideline": "about 20 (assumed)"
  },
  "hand": {
   "room_along_grip_mm": 99.5,
   "hand_95_mm": 96.0,
   "width_mm": 30.0,
   "girth_mm": {
-   "33": 121.2,
-   "45": 119.9,
+   "36": 119.4,
+   "45": 119.4,
    "62": 117.6,
    "80": 115.9,
    "98": 111.7
   },
-  "shelf_stands_out_mm": 10.0,
+  "shelf_stands_out_mm": 8.1,
   "reach_to_trigger_mm": 81.2
  },
  "hand_folded_mm": {
@@ -70,8 +49,8 @@
    "bolt_can_sink_mm": 1.8
   }
  },
- "wood_beside_bolt_thinnest_mm": 0.0,
- "wood_in_front_of_bolt_mm": 2.1,
+ "wood_beside_bolt_thinnest_mm": 3.7,
+ "wood_in_front_of_bolt_mm": 5.8,
  "slide_105N": {
   "push_on_the_pad_in_its_opening_direction_N": -35.2,
   "note": "negative = pushes it shut"
