@@ -51,7 +51,7 @@ Metal parts: 7075, one 400 N knock at the grip's end (55.4 N m, assumed) against
 |---|---|---|---|---|---|---|
 | Handle half, neck and bar pin, down and folded | side plates 10 mm in all | 2 x 5.9 mm at the neck | 192 (not converged, +6 %) | 0.42 | 0.24 | 0.25 |
 | Handle half, folded, on the stop dowel only | stop 10 mm | 6 mm dowel in both halves | 116 | 0.25 | 0.15 | 0.15 |
-| Disc and rib, down, knocked rearward | hub 15 mm | 9.7 mm disc, 14 mm boss | 279 | 0.61 | 0.35 | 0.36 |
+| Disc and rib, down, knocked rearward | hub 15 mm | 9.7 mm disc, 14 mm boss | 279, before the R1.5 round | 0.61 | 0.35 | 0.36 |
 | Disc and rib, down, knocked forward | hub 15 mm | same | 302 | 0.66 | 0.38 | 0.39 |
 | Disc and rib, folded, cocking side | hub 15 mm | same | 264, one mesh | 0.57 | 0.33 | 0.34 |
 | Disc and rib, folded further, on the hook | hub 15 mm | same, R0.6 and R1.5 where the rib stands on the disc | 315 (+7 % between meshes) | 0.68 | 0.40 | 0.41 |

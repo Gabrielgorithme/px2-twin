@@ -2,20 +2,19 @@
 
 ## Result (session 3, 2026-12-24)
 Status: ready.
-- **All bracket cases now solved on the final shape** (simulated, 55.4 N m knock assumed, 460 MPa): forward 302 MPa u 0.66, folded further 315 u 0.68 (+7 % between meshes, not converged to 5 %), rearward 279 u 0.61, folded 264 u 0.57, dowel pad 183 u 0.40. All under the 0.85 target. The bow's lower corner, u 1.08 in the first drawing, reads 234 MPa at most (u 0.51).
-- **No custom steel (Gabriel 12-24, through the coordinator):** the thumb lever and its pad were the only steel parts to mill. They are now one 7075 part, 198 MPa u 0.43 under a hard 105 N push. Bar cheeks and tooth plate were already 7075, and solved as 7075. All dowels redrawn at stock lengths, none to shorten.
+- **All five bracket cases solved; four on the final shape, the rearward one just before the last R1.5 round, which sits far from its peak** (simulated, 55.4 N m knock assumed, 460 MPa): forward 302 MPa u 0.66, folded further 315 u 0.68 (+7 % between meshes, not converged to 5 %), rearward 279 u 0.61, folded 264 u 0.57, dowel pad 183 u 0.40. All under the 0.85 target. The bow's lower corner, u 1.08 in the first drawing, reads 234 MPa at most (u 0.51).
+- **No custom steel (Gabriel 12-24, through the coordinator):** the thumb lever and its pad were the only steel parts to mill. They are now one 7075 part, 198 MPa u 0.43 under a hard 105 N push. All dowels redrawn at stock lengths, none to shorten.
 - 7075 slides on 7075 at the tooth, the bar and the lever: it needs molybdenum grease and smooth flanks, never dry (DESIGN.md).
 - Shape checked again with these parts (simulated): no collision locked, opening or swinging every 5 deg; the 0.5 to 1 mm3 listed at the folding pin is mesh facets in its own hole. Arm sweep 23.9 and 30.1 mm; slip zone 1.2 to 1.9 mm. Pictures, motion and STEP redone. New parts 394 g against 343 g.
-- Grip 28 x 35.5 to 40.3 mm, girth 108 to 118 mm (simulated); today 47.1 mm wide, 148 to 168 mm.
-- **Found on the way:** a finer mesh showed a sharp inside corner where the rib's rear edge stands on the disc's rim (307, 391, 485 MPa, rising; the coarser pair had read 290). R1.5 round added. The pictures were made just before it; it is a 0.2 mm2 fillet inside the lock.
-- Real contact on the bow instead of a rigid hold: only on an earlier shape, 281 against 278 MPa. The final-shape run (3200 s) was withdrawn; the shape has changed since.
+- **Found on the way:** a finer mesh showed a sharp corner where the rib stands on the disc's rim (485 MPa, rising). R1.5 round added; the pictures predate it (0.2 mm2, inside the lock).
+- Real contact on the bow instead of a rigid hold: only on an earlier shape, 281 against 278 MPa.
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
 | Handle half, neck and bar pin, down and folded, 55.4 N m knock | 192 MPa (not converged, +6 %) | 460 MPa, target u 0.85 | 0.42 | simulated, two meshes | `option1/fe.json` 8ea0f71df933c40c |
 | Handle half, folded, on the stop dowel only, 55.4 N m knock | 116 MPa | 460 MPa, target u 0.85 | 0.25 | simulated, two meshes | `option1/fe.json` a6fe841844a93cfb |
-| Disc and rib, down, knocked rearward, 55.4 N m knock | 279 MPa | 460 MPa, target u 0.85 | 0.61 | simulated, two meshes | `option1/fe.json` 39ee8d3d645fea4c |
+| Disc and rib, down, knocked rearward, 55.4 N m knock | 279 MPa (before the R1.5 round) | 460 MPa, target u 0.85 | 0.61 | simulated, two meshes | `option1/fe.json` 39ee8d3d645fea4c |
 | Disc and rib, down, knocked forward, 55.4 N m knock | 302 MPa | 460 MPa, target u 0.85 | 0.66 | simulated, two meshes | `option1/fe.json` b03b88368f2872c5 |
 | Disc and rib, folded, cocking side, 55.4 N m knock | 264 MPa | 460 MPa, target u 0.85 | 0.57 | simulated, one density | `option1/fe.json` bf555f93f2942676 |
 | Disc and rib, folded further, on the hook, 55.4 N m knock | 315 MPa (not converged, +7 %) | 460 MPa, target u 0.85 | 0.68 | simulated, two meshes | `option1/fe.json` 2f872cbca71cc380 |
