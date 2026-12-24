@@ -108,11 +108,15 @@ def slot_seg(r):
             ("line", (L - r * nv, inner)), ("line", (inner, F - r * nu))]
 
 
-def slot_tools(occ, r, cham):
-    """The slot, r half wide, with a cham x 45 deg edge at the top."""
+def slot_tools(occ, r, cham, low=0.0, zb=0.0):
+    """The slot, r half wide, with a cham x 45 deg edge at the top, and low x 45 deg at the underside zb, under the washer."""
     out = [e for e in occ.extrude([(2, wire_face(occ, slot_seg(r), 5.0))], 0, 0, 14.0) if e[0] == 3]
     w = [occ.addWire(wire_curves(occ, slot_seg(rr), z)) for z, rr in ((Z_TOP - cham, r), (Z_TOP + 0.5, r + cham + 0.5))]
-    return out + [e for e in occ.addThruSections(w, makeSolid=True, makeRuled=True) if e[0] == 3]
+    out += [e for e in occ.addThruSections(w, makeSolid=True, makeRuled=True) if e[0] == 3]
+    if low:
+        w = [occ.addWire(wire_curves(occ, slot_seg(rr), z)) for z, rr in ((zb - 0.5, r + low + 0.5), (zb + low, r))]
+        out += [e for e in occ.addThruSections(w, makeSolid=True, makeRuled=True) if e[0] == 3]
+    return out
 
 
 def slot_round(gmsh, body, r, R):
@@ -292,9 +296,9 @@ def tidy(gmsh, keep):
     occ.synchronize()
 
 
-def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, top_r=0.0, plain=False, rtop=0.0):
+def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, top_r=0.0, plain=False, rtop=0.0, chamb=0.0):
     """dimtags of the half part. relief: pocket this deep in the underside over the SafetyBolt's end. top_r: see root_round.
-    rtop: round on the slot's top edge, in place of the cham x 45 deg one. plain: his CAD's shape untouched."""
+    rtop: round on the slot's top edge, in place of the cham x 45 deg one. plain: his CAD's shape untouched. chamb: 45 deg edge at the slot's lower end."""
     occ = gmsh.model.occ
     w = occ.importShapes(str(STEP))
     occ.affineTransform(w, AFFINE)
@@ -333,7 +337,7 @@ def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, ch
         if top_r:
             w, _ = occ.fuse(w, root_round(occ, top_r))
         if not rtop:
-            w, _ = occ.cut(w, slot_tools(occ, rs, cham))
+            w, _ = occ.cut(w, slot_tools(occ, rs, cham, chamb, zb))
         if relief:                                               # SafetyBolt: x -211.5 to -207.5, y up to 17.5, top z 6.5; round-ended pocket
             t = [(3, occ.addBox(-213.0, 0, zb - 5, 7.0, 15.0, 5.0 + relief)), (3, occ.addCylinder(-209.5, 15.0, zb - 5, 0, 0, 5.0 + relief, 3.5))]
             w, _ = occ.cut(w, t)
