@@ -48,6 +48,8 @@ gets a pocket too tight for the safety bolt, and Safe stops the trigger closer t
     nominal build, 0.18 on the worst; grease is 0.08–0.15: NUT-CATCH-REAL, computed + handbook]
 12. Opening it again (to swap the release block): push the trigger pivot pin out with a Ø2.5 pin punch, clean the old compound off the pin and the holes, and repeat steps 9–10 and test 3.
 
+- **Closer bushings on the carriage (CLOSER-CLEAR-CAD 12-24; not tried yet):** measure the round flange of both with calipers: **Ø5.1 ±0.1 mm**, slot body 5.0 mm long. On the assembled carriage pull the lever slowly back: the latch must catch **before** the rear stop (0.45 mm before on the drawn parts, `simulated`). If it only catches against the stop or not at all, don't shoot: a larger flange catches earlier but starts to press the nut on the midarm.
+
 ## 3. Setting the rest stop (the engagement)
 - **Set point: rest −1.00°. Never lighter than −0.90°, never past −1.10°** (TRIG-TOL-REAL 12-22; replaces −0.80° and "never past −1.0°").
   **Only with the trimmed trigger halves** (in his CAD since 12-22, §2 step 2). With untrimmed halves −1.00° leaves too little
