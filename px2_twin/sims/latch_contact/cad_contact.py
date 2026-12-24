@@ -5,7 +5,8 @@ sim's sear still carried TRIG-FIX's Ø6 tail roller at its old axle, while the C
 (SearRoller.SLDPRT, R3.5) with its axle 0.57 mm away; and the CAD release block (TriggerReleaseBlock, face R6,
 release arc R1.5, 0.1 breaks) stands up to 0.28 mm proud of the generated trigger outline at its top corner.
 
-This module cuts, from the CAD mesh export (data/meshes/<set>/px2.glb, frame B, the assembly's Load pose):
+This module cuts, from the CAD mesh export (data/latch_export/<set>/px2.glb, frame B, the assembly's Load pose; the parts the
+latch reads and no other, LATCH_NODES, built by docs/cad/TWIN-TRUTH-FIX/build_latch_export.py):
 
 - the trigger outline: the projection along y of TriggerLeft + TriggerRight + TriggerReleaseBlock, with the block's
   true arcs (R6 face, R1.5 release arc; radii read back in SolidWorks) fitted to the export's vertices and drawn
@@ -21,7 +22,7 @@ This module cuts, from the CAD mesh export (data/meshes/<set>/px2.glb, frame B, 
 
 The nut and the sear's nut-side rings (sear_vs_nut) are not touched. Geometry only: labels "measured (CAD export)".
 
-    python -m px2_twin.sims.latch_contact.cad_contact --mesh px2_2026-12-22 --write data/twin/builds/p2_pick_latch_spec.json
+    python -m px2_twin.sims.latch_contact.cad_contact --mesh latch_2026-12-24 --write data/twin/builds/p2_pick_latch_spec.json
 """
 
 from __future__ import annotations
@@ -36,7 +37,8 @@ from typing import Any
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-MESH_SET = "px2_2026-12-22"
+MESH_SET = "latch_2026-12-24"
+MESH_ROOTS = ("data/latch_export", "data/meshes")
 TRIGGER_NODES = ("TriggerLeft#1", "TriggerRight#1", "TriggerReleaseBlock#1")
 BLOCK_NODE = "TriggerReleaseBlock#1"
 SEAR_NODES = ("Sear#1",)
@@ -57,6 +59,11 @@ SEAR_CLOSE_DEG = 5.31
 SLEEVE_NODE, SLEEVE_R_MM = "NutStopSleeve#1", 3.25
 STOP_BLOCK_NODE = "StopBlock98A#1"
 RELEASE_R_MM = 1.5
+# every CAD part latch_contact takes an outline or a position from (latch_margin and mesh_clearance too): the latch export
+# holds these and no other, so a part read without being here fails (test_latch_reads_only_the_parts_of_its_export)
+LATCH_NODES = TRIGGER_NODES + SEAR_NODES + (
+    ROLLER_NODE, NOSE_NODE, SLEEVE_NODE, STOP_BLOCK_NODE, "NutV2#1", "TriggerPivotPin#2", "TriggerPivotPin#3",
+    "3x7.5 Dowel#1", "2x1 Oblong Slider Trimmed#1", "PlateMidarmV2#1", "5x33 Dowel#1", "3x33 Dowel#1")
 ARC_SAG_MM = 2e-4              # sampling of the exact arcs
 SIMPLIFY_MM = 2e-3             # chord tolerance of the written outlines
 TOL_MM = 0.05                  # acceptance: sim outline vs CAD export
@@ -66,13 +73,23 @@ def _cross(u, v) -> float:
     return float(u[0] * v[1] - u[1] * v[0])
 
 
+def glb_path(mesh_set: str) -> Path:
+    """The export's file: a latch-only set (data/latch_export) or a whole mesh set of the twin (data/meshes)."""
+    p = next((REPO / r / mesh_set / "px2.glb" for r in MESH_ROOTS if (REPO / r / mesh_set / "px2.glb").is_file()), None)
+    if p is None:
+        raise FileNotFoundError(f"no CAD export {mesh_set} in {', '.join(MESH_ROOTS)}")
+    return p
+
+
 def _scene(mesh_set: str):
     import trimesh
 
-    return trimesh.load(REPO / "data" / "meshes" / mesh_set / "px2.glb", force="scene")
+    return trimesh.load(glb_path(mesh_set), force="scene")
 
 
 def _mesh(sc, node: str):
+    if node not in sc.graph.nodes_geometry:
+        raise KeyError(f"{node} is not in this CAD export: add it to LATCH_NODES and build the export again")
     T, g = sc.graph[node]
     m = sc.geometry[g].copy()
     m.apply_transform(T)
@@ -284,7 +301,7 @@ def extract(mesh_set: str = MESH_SET, pivots_B: dict[str, Any] | None = None) ->
     from shapely.ops import unary_union
 
     sc = _scene(mesh_set)
-    glb = REPO / "data" / "meshes" / mesh_set / "px2.glb"
+    glb = glb_path(mesh_set)
     spec = json.loads((REPO / "data/twin/builds/p2_pick_latch_spec.json").read_text(encoding="utf-8"))
     piv = pivots_B or spec["pivots_B"]
     T = np.asarray(piv["trigger"], float)

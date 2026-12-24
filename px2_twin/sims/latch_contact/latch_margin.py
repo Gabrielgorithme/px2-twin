@@ -166,7 +166,7 @@ def latch_key(design, cad, mesh_set: str | None = None) -> str:
     keep = {k: cfg[k] for k in ("nut", "slider", "bushings", "parts")}
     lv = design.lever
     keep["lever"] = [lv.pivot_B, lv.crank_radius_mm, lv.midarm_length_mm, design.carriage.rear_stop_x_B]
-    glb = CC.REPO / "data" / "meshes" / (mesh_set or CC.MESH_SET) / "px2.glb"
+    glb = CC.glb_path(mesh_set or CC.MESH_SET)
     keep["glb"] = hashlib.sha256(glb.read_bytes()).hexdigest()
     return hashlib.sha256(json.dumps(keep, sort_keys=True, default=str).encode()).hexdigest()
 
