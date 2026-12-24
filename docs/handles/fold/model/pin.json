@@ -14,6 +14,18 @@
   },
   {
    "mesh": "pin.glb",
+   "node": "base edge left",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "base edge right",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "pin.glb",
    "node": "ear left",
    "group": "fixed",
    "material": "al7075"
@@ -44,16 +56,49 @@
    "release": {
     "shift": [
      0.0,
-     -9.3,
+     -3.6,
      0.0
     ]
    }
   },
   {
    "mesh": "pin.glb",
-   "node": "spring cap",
-   "group": "moving",
-   "material": "al7075"
+   "node": "yoke",
+   "group": "latch",
+   "material": "steel",
+   "release": {
+    "shift": [
+     0.0,
+     -3.6,
+     0.0
+    ]
+   }
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "push rod",
+   "group": "latch",
+   "material": "steel",
+   "release": {
+    "shift": [
+     0.0,
+     -3.6,
+     0.0
+    ]
+   }
+  },
+  {
+   "mesh": "pin.glb",
+   "node": "button",
+   "group": "latch",
+   "material": "steel",
+   "release": {
+    "shift": [
+     0.0,
+     -3.6,
+     0.0
+    ]
+   }
   },
   {
    "mesh": "pin.glb",

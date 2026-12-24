@@ -7,7 +7,8 @@ A design is one JSON file (paths relative to it), frame B, mm, everything drawn 
    "parts": [{"mesh": "x.glb", "node": "bone",       .glb node, or a whole .stl / .step
               "material": "al7075",                  a key of REAL_MATERIALS in px2_twin/web/3d/looks.js, or "wood"
               "group": "fixed" | "moving" | "latch",
-              "release": {"shift": [dx, dy, dz]} or {"turn": [x, z], "deg": 9}}]}      latch only
+              "release": {"shift": [dx, dy, dz]} or {"turn": [x, z], "deg": 9}       latch only
+                         or {"tilt": [x, y, z], "axis": [ax, ay, az], "deg": 8}}]}   a see-saw
 
   python docs/handles/fold/render.py design.json out_dir [--only rear34_down,latch_down] [--no-gif] [--today]
   python docs/handles/fold/render.py --mechanisms        draws the three block models of mechanisms.py
@@ -91,6 +92,9 @@ const T = (v)=>new THREE.Matrix4().makeTranslation(...v), rad = THREE.MathUtils.
 function about(x, z, deg) {
   return T([x,0,z]).multiply(new THREE.Matrix4().makeRotationY(rad(deg))).multiply(T([-x,0,-z]));
 }
+function tilt(q, s) {
+  return T(q.tilt).multiply(new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...q.axis).normalize(), rad(q.deg*s))).multiply(T(q.tilt.map(v=>-v)));
+}
 window.shot = (st) => {
   const f = st.fold || 0, s = st.release || 0, p = st.pull || 0, P = S.pivot;
   const M = about(P[0], P[1], S.fold_deg*f);
@@ -103,7 +107,7 @@ window.shot = (st) => {
     if (o.group === 'hand_down') vis = !!st.hand && f < 0.5;
     if (o.group === 'hand_folded') vis = !!st.hand && f > 0.5;
     if (o.group === 'moving' || o.group === 'latch') X = M.clone();
-    if (o.group === 'latch' && o.release) X.multiply(o.release.shift ? T(o.release.shift.map(v=>v*s)) : about(...o.release.turn, -o.release.deg*s));
+    if (o.group === 'latch' && o.release) X.multiply(o.release.tilt ? tilt(o.release, s) : o.release.shift ? T(o.release.shift.map(v=>v*s)) : about(...o.release.turn, -o.release.deg*s));
     if (o.group === 'arm') X = about(S.arm.pivot[0], S.arm.pivot[1], S.arm.cad_deg - (st.arm ?? S.arm.cad_deg));
     m.visible = vis; m.matrix.copy(X); m.matrixWorldNeedsUpdate = true;
   }
@@ -284,13 +288,15 @@ def render(design_file, out, only=None, gif=True, today=False):
 
 def mechanisms(only, gif):
     import mechanisms as M
-    look = {"7075": "al7075", "steel": "steel", "maple": "wood"}
+    look = {"7075": "al7075", "steel": "steel", "spring": "steel", "maple": "wood"}
     for i, (name, fn) in enumerate(M.BUILD.items()):
         ps = []
         for p in fn()[0]:
             q = {"mesh": f"{name}.glb", "node": p.name, "group": p.group, "material": look[p.mat]}
             if p.release:
-                q["release"] = {"shift": list(p.release[1])} if p.release[0] == "shift" else {"turn": [float(v) for v in p.release[1]], "deg": p.release[2]}
+                k = p.release
+                q["release"] = ({"shift": list(k[1])} if k[0] == "shift" else {"turn": [float(v) for v in k[1]], "deg": k[2]} if k[0] == "turn"
+                                else {"tilt": [float(v) for v in k[1]], "axis": [float(v) for v in k[2]], "deg": k[3]})
             ps.append(q)
         d = {"title": name, "pivot": I.PIVOT, "fold_deg": I.FOLD, "parts": ps}
         if name == "key":

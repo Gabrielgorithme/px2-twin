@@ -14,6 +14,18 @@
   },
   {
    "mesh": "key.glb",
+   "node": "base edge left",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "base edge right",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "key.glb",
    "node": "base foot left",
    "group": "fixed",
    "material": "al7075"
@@ -68,15 +80,83 @@
   },
   {
    "mesh": "key.glb",
-   "node": "catch",
+   "node": "spring post",
+   "group": "moving",
+   "material": "steel"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "spring left",
+   "group": "moving",
+   "material": "steel"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "spring right",
+   "group": "moving",
+   "material": "steel"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "catch pin",
    "group": "latch",
    "material": "steel",
    "release": {
-    "shift": [
+    "tilt": [
+     -297.8608896476279,
+     17.0,
+     -33.03514970633918
+    ],
+    "axis": [
+     -0.31832491758230863,
      0.0,
-     5.5,
-     0.0
-    ]
+     -0.9479816701003329
+    ],
+    "deg": 8.082242626583342
+   }
+  },
+  {
+   "mesh": "key.glb",
+   "node": "catch strip",
+   "group": "latch",
+   "material": "steel",
+   "release": {
+    "tilt": [
+     -297.8608896476279,
+     17.0,
+     -33.03514970633918
+    ],
+    "axis": [
+     -0.31832491758230863,
+     0.0,
+     -0.9479816701003329
+    ],
+    "deg": 8.082242626583342
+   }
+  },
+  {
+   "mesh": "key.glb",
+   "node": "catch post",
+   "group": "moving",
+   "material": "steel"
+  },
+  {
+   "mesh": "key.glb",
+   "node": "thumb pad",
+   "group": "latch",
+   "material": "steel",
+   "release": {
+    "tilt": [
+     -297.8608896476279,
+     17.0,
+     -33.03514970633918
+    ],
+    "axis": [
+     -0.31832491758230863,
+     0.0,
+     -0.9479816701003329
+    ],
+    "deg": 8.082242626583342
    }
   },
   {

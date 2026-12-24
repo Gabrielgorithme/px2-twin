@@ -35,6 +35,10 @@ FACE_N = (-0.9205, 0.3907)   # outward normal of today's inclined rear face (Han
 FACE_D = 290.65              # n . (x, z) on that face
 FACE_Z = (-10.0, 23.0)       # the face runs over these heights, |y| <= 23.5
 M6_Y = (-15.0, 0.0, 15.0)    # the three M6 holes of today's TopHandle
+M6_Z = 15.67                 # height where their axes meet the face (fitted to the holes in HandleLeft and HandleMiddle)
+PLATE_Y = 20.5               # up to |y| 20.5 a base plate may use the face to its top; further out the riser is in the way
+PLATE_TOP_Z = 22.2           # its top edge there: 7 mm above the screws. This edge takes the push when a lowered grip is
+#                              knocked rearward, so a shorter plate overloads the screws (found 12-24)
 CHEEK_CUT_Z = -24.0          # HandleLeft, HandleRight and the tip of HandleMiddle are cut flat here: the down stop
 NECK = (-303.0, -31.5)       # middle of the neck (beavertail) between pivot and grip; 7.5 mm radius: 15 mm deep
 NECK_R, HUB_R = 7.5, 11.0
@@ -98,6 +102,20 @@ def side(m, ymax=None):
     return shapely.union_all(p[shapely.area(p) > 1e-6], grid_size=1e-3).buffer(0.01).simplify(0.01)
 
 
+def cut(m, ymax):
+    """Solid outline of what lies inside |y| <= ymax: union of 13 true sections. side(m, ymax) alone is WRONG for a part
+    wider than the cut: its flat faces lie outside and the metal between them vanishes (found 12-24)."""
+    out = [side(m, ymax)]
+    for y in np.linspace(-ymax + 0.05, ymax - 0.05, 13):
+        s = m.section(plane_origin=[0, y, 0], plane_normal=[0, 1, 0])
+        if s is None:
+            continue
+        p, T = s.to_2D()
+        xz = lambda c: [(T @ np.array([a, b, 0, 1]))[[0, 2]] for a, b in c]
+        out += [Polygon(xz(q.exterior.coords), [xz(h.coords) for h in q.interiors]).buffer(0) for q in p.polygons_full]
+    return unary_union(out)
+
+
 def _cached(name, fn):
     f = CACHE / f"{name}.wkt"
     if f.exists():
@@ -129,12 +147,12 @@ def body(ymax):
         for n, m in bow().items():
             if n in REPLACED or n in ARM or n.startswith(("PlateMidarm", "Trigger")) or m.bounds[0][0] > -240:
                 continue
-            s = side(m, ymax)
+            s = cut(m, ymax)
             if n in ("HandleLeft#1", "HandleRight#1", "HandleMiddle#1"):
                 s = s.intersection(box(-400, CHEEK_CUT_Z, -150, 60))
             out.append(s)
         return unary_union(out)
-    return _cached(f"body24_{ymax:.0f}", make)
+    return _cached(f"solid24_{ymax:g}", make)      # new name: every body24_* file may hold the old bug
 
 
 def hand_zone():

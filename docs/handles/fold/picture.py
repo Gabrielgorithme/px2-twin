@@ -13,16 +13,16 @@ import mechanisms as M
 
 C = {"fixed": "#8b97a3", "moving": "#3f7fc4", "latch": "#d9482b", "wood": "#d9a066", "bow": "#e6e8ea", "arm": "#f5a623", "hand": "#b8705a"}
 TITLE = {"pin": "1  Button", "rocker": "2  Hook", "key": "3  Pull and turn"}
-HOW = {"pin": "Press the button, swing, it clicks", "rocker": "Lift the thumb tab, swing, it clicks",
-       "key": "Pull 8 mm, swing, let go"}
+HOW = {"pin": "Press the button 4 mm, swing, it locks", "rocker": "Lift the thumb tab, swing, it clicks",
+       "key": "Press the pad, pull 8 mm, swing, let go"}
 NOTE = {   # (text, point down or folded, text position)
-    "pin": [[("8 mm steel pin\nlocks the grip", (-308, -31), (-366, -72)), ("Folding pin\n8 mm steel", (-334, -16), (-376, 30)),
+    "pin": [[("8 mm steel pin\nlocks the grip", (-308, -31), (-366, -72)), ("Thumb button,\nmoves the pin", (-274, -41), (-253, 8)), ("Folding pin\n8 mm steel", (-334, -16), (-376, 30)),
              ("Bone inside the wood\n12 mm aluminium", (-279, -60), (-256, -112))],
             [("Same red pin, second hole:\ntakes the cocking pull", (-364, -16), (-352, -62)), ("Shoulder stops it\ngoing too far", (-325, 5), (-330, 62))]],
     "rocker": [[("14 mm wide hook\nlocks the grip", (-330, -36), (-366, -72)), ("Folding pin\n8 mm steel", (-334, -16), (-376, 30)),
-                ("Two side plates\n5 mm aluminium", (-279, -60), (-256, -112))],
+                ("Two side plates\n5 mm aluminium", (-279, -60), (-256, -112)), ("Thumb tab", (-277, -38), (-253, 8))],
                [("Same hook, second notch:\ntakes the cocking pull", (-343, 3), (-352, -62)), ("Shoulder stops it\ngoing too far", (-325, 5), (-330, 62))]],
-    "key": [[("14 mm wide key\nlocks the grip", (-330, -33), (-366, -72)), ("Small catch\nkeeps it in", (-335, -7), (-376, 30)),
+    "key": [[("14 mm wide key\nlocks the grip", (-330, -33), (-366, -72)), ("Folding pin\n8 mm steel", (-334, -16), (-376, 30)), ("Thumb pad frees\na small catch", (-274, -41), (-253, 8)),
              ("Two side plates\n5 mm aluminium", (-279, -60), (-256, -112))],
             [("Same key, second slot:\ntakes the cocking pull", (-345, -5), (-352, -62)), ("Your push drives\nthe key deeper", (-352, 0), (-330, 62))]],
 }
@@ -53,7 +53,7 @@ def main():
             if r:
                 draw(ax, I.sweep(), C["arm"], 0.13, z=0, lw=0)
             for p, g, y0, y1 in M.shapes(name, parts, deg):
-                if name == "pin" and p.name in ("ear right", "spring cap"):
+                if p.name in ("ear right", "spring right", "spring left", "spring post", "catch post"):
                     continue
                 if p.name in ("plate right", "grip right", "spacer", "base foot left"):
                     continue

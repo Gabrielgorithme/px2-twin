@@ -1,30 +1,72 @@
 {
- "hc_bone_pin": {
-  "key": "8b06f7f76488c164",
-  "peak_vm_MPa": 340.5,
-  "u_yield_460": 0.74,
+ "hc2_bone_pin": {
+  "key": "510323574e36cfa7",
+  "peak_vm_MPa": 378.3,
+  "u_yield_460": 0.822,
   "peak_at_B": [
-   -308.7,
-   -3.1,
-   -23.9
+   -306.8,
+   5.3,
+   -25.3
   ],
   "converged": true,
-  "change_pct": 2.812976868638251,
-  "max_disp_mm": 0.68,
+  "change_pct": 2.5,
+  "max_disp_mm": 0.277,
   "warnings": []
  },
- "hc_plate_rocker": {
-  "key": "f8c9b3bfada976ec",
-  "peak_vm_MPa": 258.3,
-  "u_yield_460": 0.562,
+ "hc2_plate_rocker": {
+  "key": "bc35478a575e1301",
+  "peak_vm_MPa": 277.8,
+  "u_yield_460": 0.604,
   "peak_at_B": [
-   -308.7,
-   -10.2,
-   -23.9
+   -307.9,
+   -10.0,
+   -25.0
   ],
   "converged": true,
-  "change_pct": 2.6632364365960974,
-  "max_disp_mm": 0.441,
+  "change_pct": -0.4,
+  "max_disp_mm": 0.219,
+  "warnings": []
+ },
+ "hc2_plate_key": {
+  "key": "e21e6713184b08b7",
+  "peak_vm_MPa": 479.7,
+  "u_yield_460": 1.043,
+  "peak_at_B": [
+   -309.0,
+   -11.6,
+   -25.0
+  ],
+  "converged": true,
+  "change_pct": 0.5,
+  "max_disp_mm": 0.541,
+  "warnings": []
+ },
+ "hc2_hub_folded": {
+  "key": "4b69014bc7d17b58",
+  "peak_vm_MPa": 226.0,
+  "u_yield_460": 0.491,
+  "peak_at_B": [
+   -339.7,
+   -1.1,
+   -7.9
+  ],
+  "converged": true,
+  "change_pct": 0.7,
+  "max_disp_mm": 0.067,
+  "warnings": []
+ },
+ "hc2_hub_down": {
+  "key": "a2e818414b1085d7",
+  "peak_vm_MPa": 380.1,
+  "u_yield_460": 0.826,
+  "peak_at_B": [
+   -320.1,
+   2.9,
+   -14.0
+  ],
+  "converged": false,
+  "change_pct": 18.1,
+  "max_disp_mm": 0.094,
   "warnings": []
  }
 }
