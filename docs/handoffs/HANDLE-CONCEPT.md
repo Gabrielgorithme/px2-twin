@@ -1,6 +1,6 @@
 # HANDLE-CONCEPT: three folding handles that seat, release and stay under u 0.85; the button stays the favourite
 
-## Result (session 1, second rework, 2026-12-24)
+## Result (session 1, third rework, wording only, 2026-12-24)
 Status: ready.
 - Three complete mechanisms on one interface: 1 Button, 2 Hook, 3 Pull and turn. All in `docs/handles/fold/CONCEPT.md`. **The designs use Hook 3** of the handle catalogue instead of the hook drawn here (named there with its leftovers).
 - **Key:** the catch pin is loose in its strip and stays square; it lifts 3.1 mm, 0.6 mm clear of the hub. Side plates 6.5 mm at the neck: u 0.80 (was 1.04).
@@ -8,7 +8,7 @@ Status: ready.
 - **Corner on the bow (x -320, z -14):** R4 in hub and ears. Ear lowered u 0.73, hook's hub lowered u 0.52, both converged.
 - **Checks:** `clashes()` moves 3D bodies, wood and tilting parts included. No overlap above 0.5 mm³ in the poses tried (locked; opening and pulling in ten steps; swinging every 5°). It does report the two faults of the audit when they are put back.
 - **Files:** every STEP solid, both positions, is within 0.04 % of its drawn volume; `solids()` stops above 0.5 %. STEP, GLB, masses and renders made again.
-- **Tightest spot, new:** the button's left ear when folded, u 0.84, × 1.18, at an R1.5 corner above the folding pin. On target with nothing to spare.
+- **Tightest spot:** the button's left ear, folded, is u 0.84 as solved (R1.5 corner above the folding pin). That is conservative: about 0.76 with the folding pin's force (estimate from audit 2, not solved). The button's neck, u 0.82, is then the tightest.
 - Not proven: right ear not solved; the necks folded not solved on their own; springs under button, hook and pad not drawn; nothing stops the key's swing while the grip is pulled; in all three the metal stands out of the oval wood near the top. The 400 N knock is assumed and sets most thicknesses. Comfort and thumb reach need a mock-up.
 - Audit first: `Part.section`, `clashes`, `occ_part` in `mechanisms.py`; `held` and `ear_case` in `fe_check.py`.
 
