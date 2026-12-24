@@ -5367,7 +5367,7 @@
   "frames": "relative to the spec pivots_B, B axes; trigger angle 0 = CAD body as exported (twin reference 0); sear angle 0 = CAD body turned by -sear_ref_deg (from the CAD nose dowel)",
   "stops_deg": {
    "sear_close": 5.31,
-   "nut_open": 51.6
+   "nut_open": 42.841
   },
   "pivots_B": {
    "trigger": [
@@ -5448,6 +5448,25 @@
     "fit_residual_mm": 6.7988086214221255e-06,
     "nose_radius_cad_mm": 6.499920886721502,
     "nose_radius_sim_mm": 6.500000000000006
+   },
+   "open_stops": {
+    "nut_open_deg": 42.841,
+    "nut_contact_B": [
+     -193.0721524094211,
+     19.330492840981435
+    ],
+    "nut_contact_arm_mm": 7.787377598996145,
+    "sleeve": {
+     "c_B": [
+      -192.0000307784105,
+      22.399998710940594
+     ],
+     "r": 3.25,
+     "fit_residual_mm": 5.541768734573793e-06
+    },
+    "sear_block_open_deg": 30.61,
+    "sear_block_turn_from_cad_pose_deg": 33.4,
+    "block_cut_y_B": -1.4500000476837158
    },
    "roller": {
     "c_B": [

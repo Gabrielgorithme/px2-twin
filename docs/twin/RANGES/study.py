@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 RUNS = HERE / "runs.json"
 OUT = REPO / "data" / "twin" / "output_ranges.json"
+BOLT_INPUTS = REPO / "data" / "twin" / "bolt_build_inputs.json"  # TWIN-TRUTH-FIX: read by px2_twin/core/bolt_estimate.py
 BUILD = "p2_sized"
 COMMAND = "python -m docs.twin.RANGES.study"
 
@@ -262,6 +263,17 @@ def post(rows: list[dict], commit: str) -> dict:
         "outputs": outs, "slopes": slopes})
 
 
+def bolt_inputs(res: dict) -> dict:
+    """What the build's own unknowns (every contributor but the shot losses) do to each bolt's energy, as shares of the shot
+    energy, so that the page's best estimate, the 11 J check and this study's likely value are one number (TWIN-TRUTH-FIX)."""
+    e = res["outputs"]["stored_energy"]["value"]
+    return _round({
+        "task": "TWIN-TRUTH-FIX", "build": res["build"], "ea_kN": res["ea_kN"], "command": COMMAND, "label": "assumed",
+        "method": "docs/twin/RANGES/study.py: change of the bolt's energy at the low, best and high end of each input, over the shot energy",
+        "bolts": {str(gr): {c["id"]: [c[s] / e for s in ("low", "best", "high")]
+                            for c in res["outputs"][f"bolt_energy_{gr}"]["contributors"] if c["id"] != "losses"} for gr in BOLTS}})
+
+
 def _round(x: Any) -> Any:
     if isinstance(x, float):
         return float(f"{x:.6g}")
@@ -280,6 +292,7 @@ def main() -> None:
         write(RUNS, old)
     res = post(old["rows"], old["commit"])
     write(OUT, res)
+    write(BOLT_INPUTS, bolt_inputs(res))
     for k, v in res["outputs"].items():
         print(f"{k:18s} shown {v['value']:.4g}  likely {v['likely']:.4g} ({v['low']:.4g} to {v['high']:.4g}) {v['unit']}  most: {v['largest_name']}")
 
