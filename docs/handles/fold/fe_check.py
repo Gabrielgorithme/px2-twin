@@ -188,8 +188,8 @@ def key_hub(folded):
 
 
 def ear_case(folded):
-    """The lock pin presses the outer 3 mm of the ear's tapered hole. The folding pin gives the left ear less than a tenth
-    of it, the right ear the rest: left out here.
+    """The lock pin presses the outer 3 mm of the ear's tapered hole. The folding pin's force, mostly on this ear
+    too (yaw balance) and against the lock's, is left out here: the result is on the high side.
     The force is spread over the 120 deg of wall that faces it (a cone's pressure alone would also push sideways)."""
     p = whole("pin", "ear left")
     x, z, d0, d1 = p.cones[1 if folded else 0]
