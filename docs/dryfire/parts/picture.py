@@ -31,7 +31,7 @@ def main():
     look = np.array([0.35, 0.55, 0.75])
     look /= np.linalg.norm(look)
     sets = [("Today", [(old, np.tile(GREY, (len(old.faces), 1))), (cyl(7.5, 18, 22), None), (cyl(5.5, 22, 22.05), STEEL), (cyl(5, 4, 9), STEEL)]),
-            ("New", [(new, np.where(d[:, None] > 0.05, NEW, GREY)), (cyl(7.5, 18, 22), NEW), (cyl(6.5, 22, 27.5), NEW), (cyl(5, 0, 5), STEEL)])]
+            ("New", [(new, np.where(d[:, None] > 0.05, NEW, GREY)), (cyl(7.5, 18, 23), NEW), (cyl(6.5, 23, 28.5), NEW), (cyl(5, 0, 5), STEEL)])]
     for i, (title, parts) in enumerate(sets):
         ax = fig.add_axes([0.0 + 0.5 * i, 0.10, 0.5, 0.74], projection="3d", computed_zorder=True)
         T, C = [], []

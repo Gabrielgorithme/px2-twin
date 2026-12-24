@@ -1,10 +1,10 @@
 {
  "label": "simulated (mesh distances, twin mesh set px2_2026-12-21 and the twin's dry-fire cycle)",
  "added_metal": {
-  "points": 5588,
+  "points": 5613,
   "box_B": [
    [
-    -221.65,
+    -221.2,
     -52.48,
     6.4
    ],
@@ -30,18 +30,9 @@
    "M6 Nut#2",
    0.01,
    [
-    -192.36,
-    -34.87,
-    8.89
-   ]
-  ],
-  [
-   "M6 Washer#2",
-   0.01,
-   [
-    -192.36,
-    -34.87,
-    8.89
+    -193.61,
+    -33.96,
+    6.4
    ]
   ],
   [
@@ -54,39 +45,30 @@
    ]
   ],
   [
-   "HandleLeft#1",
-   0.23,
+   "M6 Washer#2",
+   0.04,
    [
-    -221.48,
-    10.58,
-    20.22
+    -189.39,
+    -34.47,
+    8.86
+   ]
+  ],
+  [
+   "HandleLeft#1",
+   0.34,
+   [
+    -221.18,
+    10.73,
+    18.48
    ]
   ],
   [
    "HandleRight#1",
-   0.28,
+   0.34,
    [
-    -221.65,
-    -10.44,
-    16.4
-   ]
-  ],
-  [
-   "SliderBody_MidPlate2#1",
-   0.37,
-   [
-    -221.65,
-    10.34,
-    16.4
-   ]
-  ],
-  [
-   "SliderBody_MidPlate2#2",
-   0.37,
-   [
-    -221.65,
-    -10.44,
-    16.4
+    -221.18,
+    -10.83,
+    18.48
    ]
   ],
   [
@@ -108,6 +90,15 @@
    ]
   ],
   [
+   "SliderBody_MidPlate2#1",
+   0.53,
+   [
+    -218.96,
+    10.87,
+    17.47
+   ]
+  ],
+  [
    "SafetyBolt#1",
    0.53,
    [
@@ -117,12 +108,21 @@
    ]
   ],
   [
-   "BoltHoldBracket#1",
-   0.93,
+   "SliderBody_OutPlateV2#1",
+   0.58,
    [
-    -220.92,
-    10.88,
-    23.0
+    -214.95,
+    12.82,
+    17.56
+   ]
+  ],
+  [
+   "SliderBody_MidPlate2#2",
+   0.6,
+   [
+    -218.96,
+    -10.97,
+    17.47
    ]
   ]
  ],
@@ -196,20 +196,6 @@
     "return.rest"
    ],
    [
-    "TriggerLeft#1",
-    6.43,
-    "trigger",
-    116,
-    "latch.close"
-   ],
-   [
-    "TriggerRight#1",
-    6.51,
-    "trigger",
-    116,
-    "latch.close"
-   ],
-   [
     "2x2 Oblong Slider_RearPin_D5#1",
     7.74,
     "cushion_rear",
@@ -222,6 +208,20 @@
     "cushion_rear",
     120,
     "latch.pull_away"
+   ],
+   [
+    "TriggerLeft#1",
+    7.93,
+    "trigger",
+    116,
+    "latch.close"
+   ],
+   [
+    "TriggerRight#1",
+    8.02,
+    "trigger",
+    116,
+    "latch.close"
    ],
    [
     "Sear#1",

@@ -3,7 +3,7 @@
 Per side, `simulated` on `assumed` loads unless said otherwise. Settled dry fire: cable 5050 N (band to 5350), axle 4750 N. 7075 yield 460 MPa, target u 0.85 = 391 MPa.
 
 ## 1. Knob joint: shoulder screw instead of the M6x20 countersunk
-ISO 7379 screw, shoulder Ø8 x 12, thread M6 x 11, 12.9, head Ø13 x 5.5. The knob becomes a plain ring (Ø15 x 4, bore 8.1 with 0.5 x 45° at both ends, same cable groove): the thin lip is gone. Slot 8.1 wide, M6 washer and nut kept.
+ISO 7379 screw, shoulder Ø8 x 16, thread M6 x 11, 12.9, head Ø13 x 5.5. The knob becomes a plain ring (Ø15 x 5, bore 8.1 with 0.5 x 45° at both ends, same cable groove): the thin lip is gone. Slot 8.1 wide, M6 washer and nut kept.
 
 | Way | Verdict |
 |---|---|
@@ -12,7 +12,7 @@ ISO 7379 screw, shoulder Ø8 x 12, thread M6 x 11, 12.9, head Ø13 x 5.5. The kn
 | Knob with its own spigot in the slot + M6 | an integral spigot to turn, and a wider slot too |
 | Shoulder screw Ø6.5 / M5 | about 0.85 by hand, no margin |
 
-The part exists as a stock size ([Fabory 8x12, M6, 12.9](https://www.fabory.com/en/hexagon-socket-head-shoulder-screw-h8-nf-e27-191-steel-12-9-%28m6%298x12/p/07121060012), [McMaster ISO 7379](https://www.mcmaster.com/products/shoulder-screws/specifications-met~iso-7379/)); no Amazon.fr listing or price found. The standard's undercuts under the head and at the thread are not in the model. Stack: knob 4.0 + wing 11.6 = 15.6 > 12, so the nut clamps the wing and the shoulder never bottoms (it ends 3.6 mm above the wing's underside).
+The part exists as a stock size ([Fabory 8x12, M6, 12.9](https://www.fabory.com/en/hexagon-socket-head-shoulder-screw-h8-nf-e27-191-steel-12-9-%28m6%298x12/p/07121060012), [McMaster ISO 7379](https://www.mcmaster.com/products/shoulder-screws/specifications-met~iso-7379/)); no Amazon.fr listing or price found. The standard's undercuts under the head and at the thread are not in the model. Those links are for shoulder 12; the 16 long one is `assumed` stock, not looked up. Stack: knob 5.0 + wing 11.6 = 16.6 > 16, so the nut clamps the wing and the shoulder never bottoms (it ends 0.6 mm above the wing's underside).
 
 **The normal shot, 1520 N (SHOT-CORD's set), does not govern.** By hand, all the pull on the screw: shoulder 1520 x 3.5 / 50.3 = 106 MPa, so ±53 MPa. On the rolled-thread limit used so far (±256 MPa, `assumed`) u 0.21, or 0.41 with a notch factor of 2 `assumed` at the undercut; today's M6x20 reads 0.97 the same way. Thread below the shoulder, if the whole bending moment of the contact solve there (2.96 N m at 5050 N, clamp included) swung with the pull: ±42 MPa, u 0.16. Aluminium, dry-fire peaks scaled to 1520 N and taken as the full maximum against 338 MPa: slot edge 0.36, rear corner 0.46, knob 0.64 (sharp bore edge, before its chamfer). The scaling leaves out the clamp's own standing stress. Clamp cap mouth 0.70 at 2020 N, unchanged part (SHOT-CORD).
 
@@ -23,33 +23,34 @@ The part exists as a stock size ([Fabory 8x12, M6, 12.9](https://www.fabory.com/
 | nose 12, same thickness (`n12_k5`) | 558 MPa, 1.21 | 500, 1.09 | 732 / 422 | 490 / 590 |
 | nose 13, 2 mm thicker (`n13_d2`) | 437, 0.95 | 491, 1.07 | 716 / 474 | 507 / 572 |
 | nose 14, 3 mm thicker (`n14_d3`) | **408, 0.89** | 517, 1.12 | 717 / 480 | 502 / 528 |
-| **draft pick**: nose 14, 4 mm thicker | **not solved, does not fit** | linear model 345, 0.75 | not solved | not solved |
+| `pick_a`: nose 14, 4 mm thicker, fits; knob 4 high, shoulder 12 | 399, 0.87 | 543, 1.18 | 566 / 522 | 539 / 534 |
+| **`pick`: same wing, corner metal reshaped; knob 5 high, shoulder 16** | **411, 0.89** | **674, 1.47**, next spot 395 | **474 / 474, 1.03** | 529 / 577 |
 
-**The drafted pick does not fit** (`overlap.py`, mesh distances, twin mesh set 12-21): 4 mm deeper cuts 0.1 mm into the SafetyBolt at (-209.5, 17.2, 6.5), and the metal under the rear corner cuts 0.53 mm into OutPlateV2 at (-213.8, 12.5, 17.6) and 0.3 mm into MidPlate2 at (-219.6, 10.5, 16.9). At 3 mm deeper with today's R1.5 under the corner nothing touches: SafetyBolt 0.9, both plates as today (0.3), handle 0.08 mm.
+**The shape now fits, but it is not strong enough yet.** `pick` against its neighbours (`overlap.py`, mesh set 12-21): SafetyBolt 0.5 mm, OutPlateV2 0.27, MidPlate2 0.3, handle 0.08.
 
+- **Slot edge**: the peak (-186.3, 40.0, 17.5) sits on the lower rim of the slot's 0.5 x 45 deg edge, where the shoulder's contact ends. The longer shoulder did not help (399 to 411). Not tried: a round R1 there instead of the chamfer.
+- **Rear corner**: 674 MPa is one spot, (-219.7, 10.5, 17.5), where the model's R1 on the lower edge stops dead at the block's side, y 10.5. The kernel would not carry that round on into the block. So it may come mostly from the model, but **that is not shown**: a corner with the round running on has not been solved. The next spot, 395 MPa, is already over 391.
+- **Knob**: still over yield at the bore's upper back edge and in the groove's bottom (wall 1.95 mm). The load is the cosine law; the wrapped-rope case `pick_wrap` is not solved. 5 mm high took 566 to 474.
+- **New weak spot, cured**: the inside round where the wing meets the plate's top (R1.5 today). The linear model with a fine mesh there reads **477 MPa in his CAD, u 1.04** at (-215.5, 20.7, 18.0) and 467 in the last draft; the earlier contact meshes were too coarse to see it. With R4 that round no longer shows among the highest spots; the root's highest is 364-376 MPa, elsewhere.
+- Rear corner alone (`root.py`, linear): the shape of `pick` (`z2`) reads 380 MPa on the finer mesh. The contact solve reads much higher there (674), so **this linear model does not rank the corner's shapes reliably**. Use it for the root, not to accept a corner. Rows q1 and s3 to s7 in `root.json` are shapes `geom.py` no longer builds, and s5 to s7 did not clear MidPlate2 as built.
+- Mass 86.3 g against 59.9 g (both cable sides are on this one part); knob 1.3 g against 0.9.
 
-- `n14_d3` also reads 592 MPa where its front edge kinks into today's edge (y 21.6). The pick has a round of R8 there; not solved.
-- The knob's 717 MPa sits on the sharp lower edge of its bore, where it bears on the wing and the shoulder. The pick has 0.5 x 45° there; not solved. If it stays over yield, a taller knob (5 mm) is the next step.
-- Rear corner alone (`root.py`, linear, one density, joint replaced by a simple load): CAD 483, R6 with today's R1.5 under the plate 591, R6 with R4 under it 446, pick 345 MPa. What helped was metal under the corner, not only the radius. This model reads the CAD corner 9 % below DRYFIRE-SETTLE's 531 MPa, so expect about 0.82 in the contact solve.
-- Sizes of the pick: 86.0 g against 59.9 g (both cable sides are on this one part).
-
-## 3. Dimensions of the draft pick, NOT for the CAD: it does not fit
-Where each change goes, for whoever finishes it. No STEP is kept; `export.py` writes them from the final shape.
-
-| Where | Today | Draft |
+## 3. Dimensions of `pick`, NOT for the CAD: not strong enough yet
+| Where | Today | Now |
 |---|---|---|
 | Slot half width (Sketch7 D1) | 3.05 | 4.05 |
-| 45° edge at the slot's top | none | 0.5 |
+| 45 deg edge at the slot's top | none | 0.5 |
 | Nose radius about the slot's front centre (Sketch10 D2) | 10 | 14 |
 | Round where the nose meets today's front edge | none | R8 |
 | Wing underside, down by | 0 | 4.0 (thickness 7.6 to 11.6) |
+| Pocket in that underside over the SafetyBolt | none | 0.6 deep, 7 wide, round end at y 18.5 |
+| Inside round, wing to plate top | R1.5 | R4 |
 | Rear inside corner (Sketch6 D12) | R3.25 | R6, cut 0.5 into the block's side |
-| Round between plate and wing under that corner | R1.5 | R4 |
-| Metal under that corner, lower than the block's underside by | 0 | 1.0 |
-| Round on that corner's lower edge | R1.5 | R1.2 |
-| Knob | countersunk, 4 high | plain, 4 high, bore 8.1, 0.5 x 45° both ends |
+| Metal under that corner | R1.5 round | from the block's underside at y 10.6 down at slope 0.5 into R4 on the wing's face, climbing 0.35 per mm forward until it runs out |
+| Round on that corner's lower edge | R1.5 | R1, must run on into the block |
+| Knob | countersunk, 4 high | plain, 5 high, bore 8.1, 0.5 x 45 deg both ends |
 
-Tools: every inside corner is R4 or more except the two slot ends, R4.05 (Ø6 or Ø8 end mill). The nut stays reachable from below, the hex socket from above.
+Tools: slot ends R4.05 (Ø6 or Ø8 end mill), R4 ball end mill for the round and the metal under the corner. That metal is a 3D pass from below, a bit more work than today's fillet.
 
 ## 4. Clamp cap, mouth of the axle bore, 4750 N (elastic-plastic, one density unless noted; `clamp.json`)
 | Cap | Worst strain in tension at the mouth | Metal over 1 % | Slot face, element / node | Crushed at the bore's blind end |
@@ -93,5 +94,8 @@ If the knob could move along the cable once the pull passes a set force, by crus
 
 Bolt energy and speed cost: none, a normal shot (1520 N) never reaches it. Price: one small part to replace after a dry fire. At 4000 N the 14-strand eye drops from u 1.06 to 0.84. Not designed. Limb and string stops are not proposed: Gabriel refused them on 12-13.
 
-## 7. Room
-Screw head to cable 0.59 mm (was 1.55), nut 13.8, washer 12.2 mm at today's place; everything else 15 mm or more along the slot. The take-up slot keeps its length. The added metal keeps 1.8 mm to the moving cables and 3.1 mm to the closest carriage part (5x33 dowel) over the cycle. Against the parts at rest it overlaps three neighbours: section 2. Screw head stands 5.5 mm above the knob: **this and the deeper wing show at arm's length, so Gabriel sees them before they go in his CAD.**
+## 7. Room (`clear.json`, `clear_nose.json`, shape `pick`)
+Screw head to cable 1.56 mm (today 1.55), nut 13.8, washer 12.2 at today's place; everything else 15 mm or more along the slot. The take-up slot keeps its length. The added metal keeps 1.8 mm to the moving cables and 3.1 mm to the closest carriage part (5x33 dowel) over the cycle.
+**Safety button:** the bolt's end (top z 6.5) had 3.9 mm of air under the wing, now 0.5. It moves freely, but a finger pushing it has less room above: to try on the CAD or a printed part.
+Bolt energy, old and new: 14.4 J, unchanged, because the cable and limbs are not touched (`strands.json`). 11 J is now a target, not a limit (coordinator's message of 12-24, relaying Gabriel).
+The screw head stands 5.5 mm above the knob: **this and the deeper wing show at arm's length, so Gabriel sees them before they go in his CAD.**
