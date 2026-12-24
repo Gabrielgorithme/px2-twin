@@ -331,7 +331,32 @@ def string_groove():
     solid_sweep("StringGroove")
 
 
-ORDER = [strip, string_plate, arm, cable_post, windows, plate, post_foot, fillets, cable_groove, post_groove, string_groove]
+def names():
+    """Every dimension says what it is, his own ones too; a value that must stay odd says why."""
+    for old, new in (("Boss-Extrude1", "Boss_StringPlate"), ("Boss-Extrude2", "Boss_HubArm"), ("Boss-Extrude8", "Boss_CablePost"), ("Boss-Extrude3", "Boss_StringPost"),
+                     ("Cut-Extrude3", "Cut_Windows"), ("Cut-Extrude2", "Cut_PostHole"), ("Sketch1", "Sketch_StringPlate"), ("Sketch2", "Sketch_HubArm"), ("Sketch10", "Sketch_CablePost"),
+                     ("Sketch5", "Sketch_StringPost"), ("Sketch15", "Sketch_Windows"), ("Sketch12", "Sketch_PostHole")):
+        feature(d, old).Name = new
+    his = "his window drawing, kept"
+    for old, new, why in (
+            ("D1@Sketch_StringPlate", "Bore_D", None), ("D2@Sketch_StringPlate", "Track_A", None), ("D3@Sketch_StringPlate", "Hub_D", None), ("D4@Sketch_StringPlate", "DeadEnd_R", None),
+            ("D1@Sketch_HubArm", "Hub_R", None), ("D2@Sketch_HubArm", "ArmEnd_R", None), ("D4@Sketch_HubArm", "StringPost_Y", FRAME), ("D5@Sketch_HubArm", "StringPost_X", FRAME),
+            ("D1@Sketch_StringPost", "StringPost_D", None), ("D2@Sketch_StringPost", "StringPost_Y", FRAME), ("D3@Sketch_StringPost", "StringPost_X", FRAME),
+            ("D1@Sketch_Windows", "Window1_R", None), ("D2@Sketch_Windows", "OuterCorners_D", None), ("D4@Sketch_Windows", "Rib12_W", None), ("D5@Sketch_Windows", "Window2_R", None),
+            ("D6@Sketch_Windows", "InnerCorners_D", None), ("D7@Sketch_Windows", "Rib23_W", None), ("D8@Sketch_Windows", "Window4_DeadEnd_R", None), ("D9@Sketch_Windows", "Window3_R", his),
+            ("D10@Sketch_Windows", "Rib34_W", None), ("D11@Sketch_Windows", "Window1_A", None), ("D12@Sketch_Windows", "Window2_A", None), ("D13@Sketch_Windows", "Window3_L", None), ("D14@Sketch_Windows", "Window4_R", None),
+            ("D1@Cut_Windows", "Depth", None), ("D1@Boss_StringPlate", "StringLayer_T", None), ("D1@Boss_HubArm", "CableLayer_T", None), ("D2@Boss_HubArm", "IntoPlate_T", None), ("D1@Boss_CablePost", "CableLayer_T", None),
+            ("D1@Boss_StringPost", "StringLayer_T", None), ("D1@Sketch14", "Hub_D", None), ("D2@Sketch14", "Bore_D", None)):
+        if m.Parameter(old) is not None:
+            dim_rename(d, old, new, why=why)
+        else:
+            print("not there:", old)
+    for n in ("StringPost_X", "StringPost_Y", "CablePost_X", "CablePost_Y"):
+        dim_rename(d, n + "@Sketch_StringPlate", why=FRAME)
+    feature(d, "Sketch14").Name = "Sketch_HubCircles"                   # his two circles, used by nothing in the part
+
+
+ORDER = [strip, string_plate, arm, cable_post, windows, plate, post_foot, fillets, cable_groove, post_groove, string_groove, names]
 for f in ORDER:
     if "STEPS" not in globals() or f.__name__ in STEPS:
         t = time.time()
