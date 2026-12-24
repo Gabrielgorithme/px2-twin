@@ -78,14 +78,19 @@ def rope(K, R, zg, Ts):
     return fe.pressure([{"ball": [q[0], q[1], zg, 1.62], "box": box, "body": 1, "centroid": True} for q in at], Ts / area)
 
 
-def ring_build(gmsh, **p):
-    """The knob and a bare shoulder alone."""
+def ring_build(gmsh, foot=False, **p):
+    """The knob and a bare shoulder alone. foot: a plate with the slot's width of hole and its R1 edge under it, in place of the loose block."""
     occ = gmsh.model.occ
     k, s = joint(gmsh, zb=6.4, delta=0.0, ls=16.0, **p)
     occ.synchronize()
     s, _ = occ.intersect(s, [(3, occ.addBox(-260, 0, 16.0, 90, 60, p["zt"] - 16.0))])
     box = occ.addBox(-200, 30, 0, 1, 1, 1)                       # body 0 of the full model: a loose block, held
-    old = [(3, box)] + k + s
+    b = [(3, box)]
+    if foot:
+        occ.remove(b, recursive=True)
+        x, y = G.F
+        b, _ = occ.cut([(3, occ.addCylinder(x, y, 14.0, 0, 0, 4.0, 12.0))], [(3, occ.addCylinder(x, y, 13.0, 0, 0, 6.0, 5.05))])
+    old = b + k + s
     new = [occ.copy([q])[0] for q in old]
     occ.remove(old, recursive=True)
     occ.synchronize()
@@ -93,14 +98,14 @@ def ring_build(gmsh, **p):
         raise RuntimeError(f"body order {new}")
 
 
-def ring(name, wrap, knob_r=7.5, bore=4.05, kc=0.5, zt=23.0, zg=20.0, h=0.6, Ts=5050.0, tag="r1"):
+def ring(name, wrap, knob_r=7.5, bore=4.05, kc=0.5, zt=23.0, zg=20.0, h=0.6, Ts=5050.0, tag="r1", foot=False):
     """Quick comparison of knobs: the knob pressed on a held steel shoulder, its foot free to slide. Contact at the bore only."""
     from tools import fe
     S = G.F + GAP * D
     K = S + (bore - RS) * D
     m = {"name": "7075-T6", "E": 71700.0, "nu": 0.33, "Sy": 460.0}
     c = dict(name=name, h=1.4, curvature=0, converge=False, first_inc=1.0, second_order_linear=1, high_order_optimize=0, refine=[dict(at=[K[0], K[1], 20.0], r=knob_r + 0.2, h=h)],
-             geometry={"py": "docs.dryfire.parts.tens:ring_build", "cache_tag": tag, "args": dict(zt=zt, zg=zg, bore=bore, kc=kc, knob_r=knob_r)},
+             geometry={"py": "docs.dryfire.parts.tens:ring_build", "cache_tag": tag, "args": dict(zt=zt, zg=zg, bore=bore, kc=kc, knob_r=knob_r, **(dict(foot=True) if foot else {}))},
              material=[m, dict(m), {"name": "steel", "E": 210000.0, "nu": 0.30, "Sy": 1080.0}])
     c["fix"] = [fe.fix(fe.plane("z", 0.0, body=0)), fe.fix(fe.plane("z", 16.0, body=2)), fe.fix(fe.plane("z", 18.0, body=1), "z"),
                 fe.stabilize([K[0] + knob_r * T[0], K[1] + knob_r * T[1], 18.0], "x", body=1)]
@@ -110,6 +115,11 @@ def ring(name, wrap, knob_r=7.5, bore=4.05, kc=0.5, zt=23.0, zg=20.0, h=0.6, Ts=
     r9 = [S[0] - 10 * D[0], S[1] - 10 * D[1], 20.0, 9.6]
     c["contacts"] = [fe.contact(fe.cyl([K[0], K[1], 0], [0, 0, 1], bore, body=1, tol=0.05, centroid=True, box=[[-260, 0, 17.9], [-170, 60, zt + 0.1]], ball=r9),
                                 fe.cyl([S[0], S[1], 0], [0, 0, 1], RS, body=2, tol=0.05, centroid=True, box=[[-260, 0, 16.5], [-170, 60, zt + 0.1]], ball=r9), mu=0.0, k=sc.KC)]
+    if foot:                                                     # the knob may lift off: only its front top edge, under the head, is held in z
+        q = K + 6.0 * D
+        c["fix"] = [fe.fix(fe.plane("z", 14.0, body=0)), fe.fix(fe.plane("z", 16.0, body=2)), fe.stabilize([K[0] + knob_r * T[0], K[1] + knob_r * T[1], 18.0], "x", body=1),
+                    fe.fix(fe.plane("z", zt, body=1, ball=[q[0], q[1], zt, 1.5]), "z")]
+        c["contacts"].append(fe.contact(fe.plane("z", 18.0, body=1), fe.plane("z", 18.0, body=0), mu=0.0, k=sc.KC))
     return c
 
 
@@ -239,7 +249,8 @@ TIP_ = lambda **k: dict(NEW, tip=True, root=False, shape={a: b for a, b in NEW["
 FIT = dict(NEW, wrap=True, knob_r=9.0, bore=4.025, zt=24.0, tag="v8")
 CASES |= {"fit": FIT, "fit_fine": dict(FIT, h=0.3, hc=0.26, hk=0.65), "fit_5350": dict(FIT, Ts=5350.0)}
 PICK = "fit"
-RINGS = {"d15_cos": dict(wrap=False), "d15_rope": dict(wrap=True), "d16_rope": dict(wrap=True, knob_r=8.0), "d16_cos": dict(wrap=False, knob_r=8.0),
+F_ = lambda zg, zt, **k: dict(wrap=True, knob_r=9.0, bore=4.025, zt=zt, zg=zg, foot=True, **k)  # noqa: E731
+RINGS = {"f20": F_(20.0, 24.0), "f205": F_(20.5, 24.0), "f21": F_(21.0, 25.0), "d15_cos": dict(wrap=False), "d15_rope": dict(wrap=True), "d16_rope": dict(wrap=True, knob_r=8.0), "d16_cos": dict(wrap=False, knob_r=8.0),
          "d17_rope": dict(wrap=True, knob_r=8.5),
          "d16_b805": dict(wrap=True, knob_r=8.0, bore=4.025), "d17_b805": dict(wrap=True, knob_r=8.5, bore=4.025), "d18_b805": dict(wrap=True, knob_r=9.0, bore=4.025),
          "d17_b805_cos": dict(wrap=False, knob_r=8.5, bore=4.025), "d17_b805_z6": dict(wrap=True, knob_r=8.5, bore=4.025, zt=24.0, zg=20.5), "d18": dict(wrap=True, knob_r=9.0, bore=4.025, zt=24.0), "d18_f": dict(wrap=True, knob_r=9.0, bore=4.025, zt=24.0, h=0.42), "d18_cos": dict(wrap=False, knob_r=9.0, bore=4.025, zt=24.0), "d18_b805_z6": dict(wrap=True, knob_r=9.0, bore=4.025, zt=24.0, zg=20.5),

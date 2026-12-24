@@ -25,8 +25,23 @@ P6 = lambda R=6.0, dip=0.5, r_edge=1.2, last=False, **u: dict(rs=4.05, rn=14.0, 
 CASES |= {"v3": P6(r_edge=1.0), "z2": P6(r_edge=1.0, zt=17.88, slope=0.5), "z4": P6(r_edge=1.0, zt=17.88, slope=0.5, dip=0.7), "e0": P6(r_edge=0, zt=17.88, slope=0.5)}
 
 
-def build(gmsh, **p):
-    G.wing(gmsh, **p)
+Q6 = lambda R=6.0, dip=0.5, r_edge=0, **u: dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, relief=0.6, top_r=4.0, rtop=1.0, post=True,  # noqa: E731
+                                        corner=dict(R=R, dip=dip, r_edge=r_edge, under=dict(dict(slope=0.5, Rc=4.0, rise=0.35, zt=17.88), **u)))
+CASES |= {"w6": Q6(), "w8d1": Q6(8.0, 1.0), "w8d15": Q6(8.0, 1.5), "w10d15": Q6(10.0, 1.5), "w10d2": Q6(10.0, 2.0), "w10d1": Q6(10.0, 1.0), "w12d1": Q6(12.0, 1.0), "w12d15": Q6(12.0, 1.5),
+          "w12d15s": Q6(12.0, 1.5, slope=0.7), "w12d15r": Q6(12.0, 1.5, rise=0.25), "w14d15": Q6(14.0, 1.5), "w8a": Q6(8.0, 1.0, rise=0.5), "w8b": Q6(8.0, 1.0, rise=0.7), "w8c": Q6(8.0, 1.0, rise=0.5, slope=0.8), "w8e": Q6(8.0, 1.0, rise=0.6, slope=0.8, zt=17.7), "w8f": Q6(8.0, 1.2, rise=0.6, slope=0.6, Rc=5.0), "w14d2": Q6(14.0, 2.0), "w16d25": Q6(16.0, 2.5), "w14d25": Q6(14.0, 2.5), "w14d32": Q6(14.0, 3.2), "w18d35": Q6(18.0, 3.7), "m1": Q6(8.0, 1.0, slope=0.8, zt=17.6, meet=1.2, up=0.03), "m2": Q6(8.0, 1.0, slope=0.8, zt=17.6, rise=0.45, meet=1.2, up=0.03),
+          "m3": Q6(8.0, 1.0, slope=0.8, zt=17.6, meet=0.8, up=0.05), "m4": Q6(8.0, 1.0, slope=0.8, zt=17.6, meet=1.2, up=-0.03)}
+
+
+def build(gmsh, post=False, **p):
+    """post: a solid post fills the slot under the cable and takes its pull at the cable's own height (z 20), so the load on the root is
+    exact. The older rows' couple of forces, on patches cut by the slot, tilts the wing too far and hides the corner's lower edge."""
+    w = G.wing(gmsh, **p)
+    if post:
+        occ = gmsh.model.occ
+        w, _ = occ.fuse(w, [(3, occ.addCylinder(G.F[0], G.F[1], G.Z_BOT - p["drop"] + 1.0, 0, 0, 21.8 - G.Z_BOT + p["drop"] - 1.0, 5.6))])
+        occ.synchronize()
+        if len(w) != 1:
+            raise RuntimeError(f"post {w}")
 
 
 def case(name, p, h=0.35, Ts=5050.0, h_root=0.0, tip=False):
@@ -38,12 +53,15 @@ def case(name, p, h=0.35, Ts=5050.0, h_root=0.0, tip=False):
     ct, cb = K + (rs + 1.5) * D, K - (rs + 1.5) * D
     P = Ts * (20.0 - zm) / (2 * (rs + 1.5))
     d3 = [D[0], D[1], 0.0]
-    return dict(name=name, geometry={"py": "docs.dryfire.parts.root:build", "args": p, "cache_tag": "r6" if (p.get("corner") or {}).get("r_edge", 1.5) else "r9"}, material="7075-T6", h=2.0, curvature=0, clamp_skip=1.4, converge=False,
+    c = dict(name=name, geometry={"py": "docs.dryfire.parts.root:build", "args": p, "cache_tag": "r6" if (p.get("corner") or {}).get("r_edge", 1.5) else "r9"}, material="7075-T6", h=2.0, curvature=0, clamp_skip=1.4, converge=False,
                 second_order_linear=1, high_order_optimize=0, peak_in={"box": [[-223.5, 10.3, 14.5], [-215, 18, 23.1]]},
                 refine=[dict(at=[-220.0, 10.6, 17.5], r=1.0, h=h)] * tip + [dict(at=[-215.8, 20.2, 18.2], r=1.2, h=h_root)] * bool(h_root) + [dict(at=[-218.9, 12.5, 18.6], r=3.0, h=h), dict(at=[-216, 13, 17.5], r=7.0, h=1.0), dict(at=[K[0], K[1], 14.0], r=9.0, h=1.2)],
                 fix=[fe.fix(fe.plane("y", G.Y_SYM), "y"), fe.fix({"plane": ["y", 10.5], "box": [[-251, 10.4, 13.0], [-224.5, 10.6, 23.5]]})],
                 loads=[fe.bearing({"box": [[K[0] - rs - 0.4, K[1] - rs - 0.4, zb + 0.5], [K[0] + rs + 0.4, K[1] + rs + 0.4, 17.55]], "normal": [-D[0], -D[1], 0.0]}, [Ts * v for v in d3]),
                        fe.force({"plane": ["z", 18.0], "ball": [ct[0], ct[1], 18.0, 2.5]}, [0, 0, -P]), fe.force({"plane": ["z", zb], "ball": [cb[0], cb[1], zb, 2.5]}, [0, 0, P])])
+    if p.get("post"):
+        c["loads"] = [fe.bearing({"box": [[K[0] - 6, K[1] - 6, 18.21], [K[0] + 6, K[1] + 6, 21.79]], "normal": [-D[0], -D[1], 0.0], "centroid": True}, [Ts * v for v in d3])]
+    return c
 
 
 def main():

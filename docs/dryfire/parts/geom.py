@@ -143,11 +143,12 @@ def edges_at(gmsh, z, vol):
 RAMP = (-215.99, 5.9, 12.0)      # the block's underside behind x -215.99: a round of R12 about this x, z (Fillet25)
 
 
-def under_void(occ, slope, Rc, rise, zt=17.85, Ra=0.0):
+def under_void(occ, slope, Rc, rise, zt=17.85, Ra=0.0, meet=0.0, up=0.0):
     """What stays free under the new corner: today's flat underside with its R1.5 along the wing, less the metal added, whose section
     goes down along `slope` from (y 10.6, z zt at x -218) into a round Rc tangent to the wing's face y 13.9. The section is swept along
     a line that climbs `rise` per mm of x: about as the block's own underside (MidPlate2) and OutPlateV2's edge (0.49) do, so the metal
-    runs out into today's underside by itself. Ra: the slope starts level at the block's side, y 10.5, with a round Ra."""
+    runs out into today's underside by itself. Ra: the slope starts level at the block's side, y 10.5, with a round Ra.
+    meet: from the block's own rounded underside the metal goes down along this slope first, so no step is left at the block's side."""
     th = math.atan(slope)
     y0 = 10.5 + Ra * math.tan(th / 2) if Ra else 10.6            # where level and slope would meet
     yt = 13.9 - Rc + Rc * math.sin(th)
@@ -167,6 +168,13 @@ def under_void(occ, slope, Rc, rise, zt=17.85, Ra=0.0):
     q = [occ.addPoint(-229.0, y, h) for y, h in ((9.5, 17.9), (12.4, 17.9), (13.9, 16.4), (13.9, 5.0), (9.5, 5.0))]
     c = [occ.addLine(q[0], q[1]), occ.addCircleArc(q[1], occ.addPoint(-229.0, 12.4, 16.4), q[2])] + [occ.addLine(q[i], q[(i + 1) % 5]) for i in (2, 3, 4)]
     old = [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(c)]))], 28.0, 0, 0) if e[0] == 3]
+    if meet:
+        x1, (xc, zc_, R) = -226.0, RAMP
+        zc_ += up                                                # up: a hair off the block's own surface, for the kernel
+        a, b, m = occ.addPoint(x1, 10.5, zc_ + math.sqrt(R * R - (x1 - xc) ** 2)), occ.addPoint(xc, 10.5, zc_ + R), occ.addPoint(xc, 10.5, zc_)
+        lo = [occ.addPoint(xc, 10.5, 0.0), occ.addPoint(x1, 10.5, 0.0)]
+        f = occ.addPlaneSurface([occ.addCurveLoop([occ.addCircleArc(a, m, b), occ.addLine(b, lo[0]), occ.addLine(lo[0], lo[1]), occ.addLine(lo[1], a)])])
+        new, _ = occ.fuse(new, [e for e in occ.extrude([(2, f)], 0, 5.0, -5.0 * meet) if e[0] == 3])
     v, _ = occ.intersect(old, new)
     if len(v) != 1:
         raise RuntimeError(f"void {v}")
@@ -190,7 +198,7 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     x2 = c[0] + math.sqrt(R * R - (cy - 10.5) ** 2) if dip else c[0]
     t2 = np.array([x2, 10.5])
     o = 0.3                                                      # the new piece overlaps the rest by this much, inside the metal
-    up, inn = REAR[0] + e * ((16.1 + o - REAR[0][1]) / e[1]), -210.0 if under and not r_edge else -212.0
+    up, inn = REAR[0] + e * ((16.1 + o - REAR[0][1]) / e[1]), -210.0 if under and (last or not r_edge) else -212.0
     # keep y >= 10.5 for the refill; the dip is cut afterwards
     q0, q1, q2 = np.array([t2[0], 10.5 - o]), np.array([inn + o, 10.5 - o]), np.array([inn + o, 16.1 + o])
     prof = [("line", (t2, q0)), ("line", (q0, q1)), ("line", (q1, q2)), ("line", (q2, up)), ("line", (up, t1)), ("arc", (t1, c, t2))]
@@ -212,7 +220,7 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     else:
         cv, _ = occ.cut([(3, cove)], [(3, cyl)])
         void, _ = occ.cut([(3, void)], cv)
-    late = under and not r_edge                                  # sharp lower edge: the space under it is cut once the corner is in place
+    late = under and (last or not r_edge)                                  # sharp lower edge: the space under it is cut once the corner is in place
     if not late:
         pr, _ = occ.cut(pr, void)
     else:                                                        # the 0.3 mm of overlap must not show under the block's rounded underside

@@ -12,7 +12,7 @@ ISO 7379 screw, shoulder Ø8 x 16, thread M6 x 11, 12.9, head Ø13 x 5.5. The kn
 | Knob with its own spigot in the slot + M6 | an integral spigot to turn, and a wider slot too |
 | Shoulder screw Ø6.5 / M5 | about 0.85 by hand, no margin |
 
-The part exists as a stock size ([Fabory 8x12, M6, 12.9](https://www.fabory.com/en/hexagon-socket-head-shoulder-screw-h8-nf-e27-191-steel-12-9-%28m6%298x12/p/07121060012), [McMaster ISO 7379](https://www.mcmaster.com/products/shoulder-screws/specifications-met~iso-7379/)); no Amazon.fr listing or price found. The standard's undercuts under the head and at the thread are not in the model. Those links are for shoulder 12; the 16 long one is `assumed` stock, not looked up. Stack: knob 5.0 + wing 11.6 = 16.6 > 16, so the nut clamps the wing and the shoulder never bottoms (it ends 0.6 mm above the wing's underside).
+The part exists as a stock size ([Fabory 8x12, M6, 12.9](https://www.fabory.com/en/hexagon-socket-head-shoulder-screw-h8-nf-e27-191-steel-12-9-%28m6%298x12/p/07121060012), [McMaster ISO 7379](https://www.mcmaster.com/products/shoulder-screws/specifications-met~iso-7379/)); no Amazon.fr listing or price found. The standard's undercuts under the head and at the thread are not in the model. Those links are for shoulder 12; the 8 x 16, M6, 12.9 is listed by [eHorst](https://www.ehorst.de/en/Fitting-shoulder-screw-ISO-7379-12-9-8-M6x16-mm-h8-1150415.html) (h8 shoulder; seen in a search result, price not read). Stack: knob 5.0 + wing 11.6 = 16.6 > 16, so the nut clamps the wing and the shoulder never bottoms (it ends 0.6 mm above the wing's underside).
 
 **The normal shot, 1520 N (SHOT-CORD's set), does not govern.** By hand, all the pull on the screw: shoulder 1520 x 3.5 / 50.3 = 106 MPa, so ±53 MPa. On the rolled-thread limit used so far (±256 MPa, `assumed`) u 0.21, or 0.41 with a notch factor of 2 `assumed` at the undercut; today's M6x20 reads 0.97 the same way. Thread below the shoulder, if the whole bending moment of the contact solve there (2.96 N m at 5050 N, clamp included) swung with the pull: ±42 MPa, u 0.16. Aluminium, dry-fire peaks scaled to 1520 N and taken as the full maximum against 338 MPa: slot edge 0.36, rear corner 0.46, knob 0.64 (sharp bore edge, before its chamfer). The scaling leaves out the clamp's own standing stress. Clamp cap mouth 0.70 at 2020 N, unchanged part (SHOT-CORD).
 
@@ -29,11 +29,62 @@ The part exists as a stock size ([Fabory 8x12, M6, 12.9](https://www.fabory.com/
 **The shape now fits, but it is not strong enough yet.** `pick` against its neighbours (`overlap.py`, mesh set 12-21): SafetyBolt 0.5 mm, OutPlateV2 0.27, MidPlate2 0.3, handle 0.08.
 
 - **Slot edge**: the peak (-186.3, 40.0, 17.5) sits on the lower rim of the slot's 0.5 x 45 deg edge, where the shoulder's contact ends. The longer shoulder did not help (399 to 411). Not tried: a round R1 there instead of the chamfer.
-- **Rear corner**: 674 MPa is one spot, (-219.7, 10.5, 17.5), where the model's R1 on the lower edge stops dead at the block's side, y 10.5. The kernel would not carry that round on into the block. So it may come mostly from the model, but **that is not shown**: a corner with the round running on has not been solved. The next spot, 395 MPa, is already over 391.
+- **Rear corner** (session 3 settles it below: the weak spot is real): 674 MPa is one spot, (-219.7, 10.5, 17.5), where the model's R1 on the lower edge stops dead at the block's side, y 10.5. The kernel would not carry that round on into the block. So it may come mostly from the model, but **that is not shown**: a corner with the round running on has not been solved. The next spot, 395 MPa, is already over 391.
 - **Knob**: still over yield at the bore's upper back edge and in the groove's bottom (wall 1.95 mm). The load is the cosine law; the wrapped-rope case `pick_wrap` is not solved. 5 mm high took 566 to 474.
 - **New weak spot, cured**: the inside round where the wing meets the plate's top (R1.5 today). The linear model with a fine mesh there reads **477 MPa in his CAD, u 1.04** at (-215.5, 20.7, 18.0) and 467 in the last draft; the earlier contact meshes were too coarse to see it. With R4 that round no longer shows among the highest spots; the root's highest is 364-376 MPa, elsewhere.
 - Rear corner alone (`root.py`, linear): the shape of `pick` (`z2`) reads 380 MPa on the finer mesh. The contact solve reads much higher there (674), so **this linear model does not rank the corner's shapes reliably**. Use it for the root, not to accept a corner. Rows q1 and s3 to s7 in `root.json` are shapes `geom.py` no longer builds, and s5 to s7 did not clear MidPlate2 as built.
 - Mass 86.3 g against 59.9 g (both cable sides are on this one part); knob 1.3 g against 0.9.
+
+### Session 3: real rope load, shape `fit` (5050 N, one density, `tens.json`)
+`fit` = `pick` with three changes: R1 at the slot's top, a sharp lower edge at the rear corner, knob Ø18 x 6 with a Ø8.05 bore. Its joins are clean:
+no sharp inside corner by `tools/inside_corners.py`, clearances to the neighbours as `pick`. **It does not pass either.**
+
+| Spot | `pick`, cosine load | `fit`, rope load | u |
+|---|---|---|---|
+| Slot edge, (-186.6, 40.7, 16.9) | 411 MPa | 455 | 0.99 |
+| Rear corner, lower edge, (-219.6, 12.0, 16.6) | 674 | 521 | 1.13 |
+| Knob, lower side of the groove | 474 | 586 | 1.27 |
+| Wing root | 295 | 267 | 0.58 |
+| Screw, shoulder / thread core | 529 / 577 | 618 / 566 | 0.57 / 0.52 |
+
+- **Rope load.** The eye presses evenly round the back half of the groove, about 120 MPa. `new_wrap` and the first `fit_wrap` of this session pressed on the
+  bore as well and carried 2083 N, not 5050: thrown away. The load of `fit` reads 5161 N in the reactions, 2 % high.
+- **Slot edge: the R1 did not help.** Likely because the shoulder's contact ends 0.5 lower, but the knob and the load law changed in the same solve, so its own share is not known. Go back to 0.5 x 45 deg.
+- **Rear corner: real, not a fault of the model.** The nodes round it agree and so does a second, separate model (502). The spot is the lower edge of the round.
+- **The old linear model was wrong for the corner.** Its couple of forces tilts the wing too far and hides the lower edge (344 against 521). The rows
+  named `w..` and `m..` in `root.json` take the cable's pull on a post at the cable's own height: section forces are exact, 502 against 521, 25 s a case on this PC.
+  Older rows must not be used for the corner. The wing root's 477 MPa in his CAD (section 2) comes from the old model too: **not confirmed**.
+
+**What cures the corner is a larger round in plan, and the handle's nose is in the way** (`post` model; times 1.04 for the contact solve):
+
+| Round / cut into the block's side | Corner | Runs into the handle's nose |
+|---|---|---|
+| R6 / 0.5 (`w6`) | 502 MPa | no |
+| R8 / 1.0 (`w8d1`), best that fits | 435, u 0.98 | no, about 0.02 left |
+| R10 / 1.0 | 370 | 0.49 |
+| **R12 / 1.5 (`w12d15`)** | **325, u 0.73** | 0.65 |
+| R12 / 1.0 | 301 | 1.00 |
+| R14 / 2.5 | 331 | 0.52 |
+| R14 / 3.2 | 422 | 0.09 |
+
+Metal lower under the corner (`w8a` to `w8f`, `m1` to `m4`) leaves a crease at the block's side and reads 458 to 748 MPa: a dead end.
+
+**Knob alone** (`ring.json`, 80 to 460 s a case here; rope load unless said):
+
+| Knob | Groove |
+|---|---|
+| Ø15 x 5 rope / cosine | 571 / 513 MPa |
+| Ø16 x 5, bore 8.1 / 8.05 | 511 / 503 |
+| Ø17 x 5 / Ø18 x 5 | 456 / 404 |
+| Ø18 x 6, foot held flat | 371 |
+| **Ø18 x 6, foot free to lift (`f20`)** | **564**, as the full model's 586 |
+| **Ø18 x 7, groove 1 mm higher (z 21), foot free (`f21`)** | **398**, u 0.85 at 5050 N; bore's lower edge 462, u 0.98 |
+
+The rows "foot held flat" are too kind: the thin 0.5 mm lip under the groove opens downwards once the foot lifts. Compare further knobs with the foot free.
+More metal under the groove cures the groove. The bore's lower edge, where the shoulder's contact ends, is then the worst spot: one node group on one
+mesh, to be checked finer. The loads of the ring rows are 1 to 2 % high; `f21`'s 1328 MPa is at the single held node, not a stress of the part.
+A Ø18 knob's groove is 7.5 mm from the axis, not 6: **each cable must then be made about 2.4 mm longer** pin to pin (half of pi x 1.5), its throat tied at about 17 mm
+instead of 14 so the eye still passes over the rim (hand geometry). None is made yet as far as the build sheet says.
 
 ## 3. Dimensions of `pick`, NOT for the CAD: not strong enough yet
 | Where | Today | Now |
