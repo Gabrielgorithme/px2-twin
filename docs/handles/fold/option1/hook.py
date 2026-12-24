@@ -139,7 +139,7 @@ def web():
 
 
 def lever(part="all"):
-    """Pad lever, flat 2.5 mm steel, sunk in the left half: pushing the pad down the grip lifts the bar's tail pin."""
+    """Pad lever, 2.4 mm of 7075 with the pad in one piece, sunk in the left half: pushing the pad down the grip lifts the bar's tail pin."""
     v = (TAIL - PIV) / np.linalg.norm(TAIL - PIV)
     n = np.array([-v[1], v[0]])
     n = n if n[1] < 0 else -n

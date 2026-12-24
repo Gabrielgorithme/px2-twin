@@ -2,7 +2,8 @@
 piece each), one bracket on the bow (base plate, rib and disc in one piece), the lock of hook.py.
 
   python docs/handles/fold/option1/shape.py          -> model/option1_down.step, option1_folded.step, option1.glb, design.json, cutaway.json, parts.json
-Every number below is a named dimension of the later CAD. Aluminium 7075; pins are bought dowels.
+Every number below is a named dimension of the later CAD. Every part he makes is 7075 (Gabriel 12-24: "no custom steel parts"); steel is
+only bought dowels at their stock length, screws and the spring.
 """
 from __future__ import annotations
 
@@ -32,7 +33,8 @@ TOE_DOWEL = np.array(I.g(112.5, 22.0))      # 4 mm
 CB_D, CB_T = 7.5, 4.4                       # counterbore of the M4 heads
 LEV_Y0 = 11.4                               # floor of the lever's recess: 3.25 mm of half left under it
 LEV_T = 2.4                                 # lever, flush with the outside
-PIN_Y = 13.4                                # folding pin, pressed in the bracket: ends 0.6 under the surface
+PIN_Y = 14.0                                # folding pin, pressed in the bracket: stock 8 x 28, flush with both sides
+PIN6_Y = 12.0                               # stop dowel and the bar's pin: stock 6 x 24
 BLIND = 12.5                                # holes of the stop dowel and the bar's pin: 1.5 mm of metal keeps them in
 POCKET_CLR, POCKET_R = 1.0, 2.5             # lock pocket: room round everything that moves; corner radius (5 mm cutter)
 # ---- bracket
@@ -309,10 +311,12 @@ def m4(s):
     return cut(b, cyl(s, 3.4, -HALF + CB_T - 5, -HALF + CB_T - 2))
 
 
-def pad_solid():
-    """Thumb pad: 1.6 mm proud, with a 1.2 mm ledge on the side the thumb pushes from."""
-    a, _ = occ.fuse(plate(H.pad(), LEV_Y0 + LEV_T + .1 - .01, HALF + 1.6), plate(H.pad(0.5), HALF + 1.5, HALF + 2.8))
-    return a
+def lever_solid():
+    """Thumb lever in one piece, milled from 6 mm 7075: the flat lever and its pad, 1.6 mm proud, with a 1.2 mm ledge on the side
+    the thumb pushes from."""
+    a, _ = occ.fuse(plate(H.lever(), LEV_Y0 + .1, LEV_Y0 + .1 + LEV_T), plate(H.pad(), LEV_Y0 + .1, HALF + 1.6))
+    a, _ = occ.fuse(a, plate(H.pad(0.5), HALF + 1.5, HALF + 2.8))
+    return cut(a, cyl(H.PIV, 4, 0, 20))
 
 
 OPEN_T = {"turn": [float(Q[0]), float(Q[1])], "deg": H.OPEN}
@@ -328,21 +332,20 @@ def spec():
         "folding pin": ("fixed", "dowel", st, lambda: cyl(P, 8, -PIN_Y, PIN_Y), None),
         "half left": ("moving", "al7075", al, lambda: half(True), None),
         "half right": ("moving", "al7075", al, lambda: half(False), None),
-        "stop dowel": ("moving", "dowel", st, lambda: cyl(H.DOWEL, 6, .1 - BLIND, BLIND - .1), None),
-        "bar pin": ("moving", "dowel", st, lambda: cyl(Q, 6, .1 - BLIND, BLIND - .1), None),
+        "stop dowel": ("moving", "dowel", st, lambda: cyl(H.DOWEL, 6, -PIN6_Y, PIN6_Y), None),
+        "bar pin": ("moving", "dowel", st, lambda: cyl(Q, 6, -PIN6_Y, PIN6_Y), None),
         "bar cheek left": ("latch", "al7075", al, lambda: cut(plate(H.cheek(), H.YC0, y1), cyl(Q, 6, 0, 20), cyl(H.TD, 4, 0, 20), cyl(H.NOSE, 3, 0, 20), cyl(H.TAIL, 3, 0, 20)), OPEN_T),
         "bar cheek right": ("latch", "al7075", al, lambda: cut(plate(H.cheek(), -y1, -H.YC0), cyl(Q, 6, -20, 0), cyl(H.TD, 4, -20, 0), cyl(H.NOSE, 3, -20, 0), cyl(H.TAIL, 3, -20, 0)), OPEN_T),
         "tooth plate": ("latch", "al7075", al, lambda: cut(plate(H.tooth_plate(), -H.YC0, H.YC0), cyl(H.TD, 4, -20, 20), cyl(H.NOSE, 3, -20, 20)), OPEN_T),
         "tooth dowel": ("latch", "dowel", st, lambda: cyl(H.TD, 4, -y1, y1), OPEN_T),
         "tail dowel": ("latch", "dowel", st, lambda: cyl(H.NOSE, 3, -y1, y1), OPEN_T),
-        "tail pin": ("latch", "dowel", st, lambda: cyl(H.TAIL, 3, -y1, LEV_Y0 + LEV_T - .2), OPEN_T),
+        "tail pin": ("latch", "dowel", st, lambda: cyl(H.TAIL, 3, LEV_Y0 + LEV_T - 20.0, LEV_Y0 + LEV_T), OPEN_T),
         "spring": ("moving", "spring", st * .5, lambda: plate(M.biggest(H.SPRING), -3.8, 3.8), None),
         "spring leg": ("latch", "spring", st * .3, lambda: plate(H.LEG, -3.8, -2.3), OPEN_T),
-        "pad lever": ("latch", "screw", st, lambda: cut(plate(H.lever(), LEV_Y0 + .1, LEV_Y0 + .1 + LEV_T), cyl(H.PIV, 4, 0, 20)), LEV_R),
-        "pad": ("latch", "screw", st, pad_solid, LEV_R),
-        "lever pin": ("moving", "dowel", st, lambda: cyl(H.PIV, 4, 1.6, HALF), None),
+        "pad lever": ("latch", "al7075", al, lever_solid, LEV_R),
+        "lever pin": ("moving", "dowel", st, lambda: cyl(H.PIV, 4, 1.6, 13.6), None),
         "lock mark": ("moving", "mark", 0.0, lambda: plate(mark(), LEV_Y0 - .02, LEV_Y0 + .04), None),
-        "toe dowel": ("moving", "dowel", st, lambda: cyl(TOE_DOWEL, 4, -8.5, 8.5), None),
+        "toe dowel": ("moving", "dowel", st, lambda: cyl(TOE_DOWEL, 4, -8.0, 8.0), None),
     }
     s |= {f"M6x20 {i + 1}": ("fixed", "screw", st, lambda y=y: m6(y), None) for i, y in enumerate(I.M6_Y)}
     s |= {f"M4x18 {i + 1}": ("moving", "screw", st, lambda c=c: m4(c), None) for i, c in enumerate(SCREWS)}

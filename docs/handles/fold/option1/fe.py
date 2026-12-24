@@ -8,6 +8,7 @@ a jammed lever 33.1 N m. The parts are linear, so one solve gives all three.
   half_stop     folded, knocked further: the stop dowel alone holds it (hook not in)
   bracket_*     bow bracket: down (hook's far flank), down_fwd (near flank), folded (near flank: cocking), folded_over (far flank), stop (dowel)
   bracket_down_contact   the check on the hold: down again, held under the screw heads and pressed on the bow with one-way contact
+  lever         the thumb lever: 105 N on its pad the opening way, the bar jammed
   cheek, tooth  the bar: one flat cheek between its two pins; the tooth plate on its dowel
 """
 import json
@@ -147,7 +148,23 @@ def tooth():
                 loads=[fe.force(sel, R3(d * F))])
 
 
-CASES = {"half": half, "half_stop": half_stop, "cheek": cheek, "tooth": tooth,
+def lever():
+    """105 N (assumed, a hard hand) down the grip on the pad while the bar will not lift: the arm presses on the tail pin."""
+    v = unit(H.TAIL - H.PIV)
+    n = np.array([-v[1], v[0]])
+    n = n if n[1] < 0 else -n                                # away from the tail pin
+    k, F = H.TAIL + n * 1.52, 105.0 * unit(I.AX)
+    f = n * abs(cross(H.PAD - H.PIV, F) / cross(H.TAIL - H.PIV, n))
+    y0, y1 = S.LEV_Y0 + .1, S.LEV_Y0 + .1 + S.LEV_T
+    assert cross(H.PAD - H.PIV, F) * cross(H.TAIL - H.PIV, f) < 0
+    return dict(base, name="hd1_lever", geometry=step("pad lever"), h=0.7,
+                fix=[fe.fix(fe.cyl([H.PIV[0], (y0 + y1) / 2, H.PIV[1]], [0, 1, 0], 2.0, tol=.15), "x", cyl=[[H.PIV[0], 0, H.PIV[1]], [0, 1, 0]]),
+                     fe.fix(fe.plane("y", y0, tol=.01), "y"), fe.stabilize([float(H.PAD[0]), y0, float(H.PAD[1])], "x")],
+                loads=[fe.force(fe.box([H.PAD[0] - 8, S.HALF + .1, H.PAD[1] - 8], [H.PAD[0] + 8, S.HALF + 3, H.PAD[1] + 8], centroid=True), R3(F)),
+                       fe.force(fe.box([k[0] - 1.6, y0 - .1, k[1] - 1.6], [k[0] + 1.6, y1 + .1, k[1] + 1.6], normal=R3(-n), centroid=True), R3(f))])
+
+
+CASES = {"lever": lever, "half": half, "half_stop": half_stop, "cheek": cheek, "tooth": tooth,
          **{f"bracket_{n}{t}": lambda n=n, a=a, k=k: bracket(n, *a, **k)
             for n, a in {"down": (False, False), "down_fwd": (False, True), "folded": (True, True), "folded_over": (True, False), "stop": (True, None, True)}.items()
             for t, k in {"": {}, "_contact": {"contact": True}}.items()}}
@@ -184,7 +201,12 @@ def main(names):
     for n in names or CASES:
         r = fe.solve(CASES[n]())
         s = float(r.peak_vm)
-        row = {"key": r["key"], "knock_55.4Nm_MPa": round(s, 1), "u_knock_of_460": round(s / 460, 3), "u_cocking_23.6Nm_of_338": round(s * 23.6e3 / TK / 338, 3),
+        if n == "lever":
+            row = {"key": r["key"], "thumb_105N_MPa": round(s, 1), "u_of_460": round(s / 460, 3), "peak_at": [round(float(v), 1) for v in r.peak_at],
+                   "converged": r.converged if r.converged is None else bool(r.converged), "change_pct": None if r["change_pct"] is None else round(float(r["change_pct"]), 1),
+                   "max_disp_mm": round(float(r["max_disp"]), 3), "warnings": [str(w)[:200] for w in (r.warnings or [])]}
+        else:
+            row = {"key": r["key"], "knock_55.4Nm_MPa": round(s, 1), "u_knock_of_460": round(s / 460, 3), "u_cocking_23.6Nm_of_338": round(s * 23.6e3 / TK / 338, 3),
                "u_jammed_33.1Nm_of_460": round(s * 33.1e3 / TK / 460, 3), "peak_at": [round(float(v), 1) for v in r.peak_at], "converged": r.converged if r.converged is None else bool(r.converged),
                "change_pct": None if r["change_pct"] is None else round(float(r["change_pct"]), 1), "max_disp_mm": round(float(r["max_disp"]), 3), "warnings": [str(w)[:200] for w in (r.warnings or [])]}
         if n.startswith("bracket"):

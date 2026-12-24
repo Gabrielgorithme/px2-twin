@@ -1,39 +1,46 @@
 {
  "bracket_down": {
-  "STALE_solve_again": "shape of 09:51: flat-face cut had taken the disc's front lobe off",
-  "key": "e9ce63346200500d",
-  "knock_55.4Nm_MPa": 277.9,
-  "u_knock_of_460": 0.604,
-  "u_cocking_23.6Nm_of_338": 0.35,
-  "u_jammed_33.1Nm_of_460": 0.361,
+  "key": "39ee8d3d645fea4c",
+  "knock_55.4Nm_MPa": 279.4,
+  "u_knock_of_460": 0.607,
+  "u_cocking_23.6Nm_of_338": 0.352,
+  "u_jammed_33.1Nm_of_460": 0.363,
   "peak_at": [
-   -336.2,
-   3.3,
-   -26.5
+   -336.1,
+   -0.8,
+   -26.4
   ],
   "converged": true,
-  "change_pct": 0.5,
-  "max_disp_mm": 0.243,
+  "change_pct": -3.0,
+  "max_disp_mm": 0.241,
   "warnings": [],
   "places": {
    "bow's lower corner (z -17 to -5, front of the rib)": {
-    "MPa": 104.8,
+    "MPa": 136.6,
     "at": [
-     -323.3,
-     0.5,
-     -17.0
+     -322.4,
+     -4.9,
+     -16.4
+    ]
+   },
+   "rib's front end on the disc's front lobe (R5)": {
+    "MPa": 136.6,
+    "at": [
+     -322.4,
+     -4.9,
+     -16.4
     ]
    },
    "rib on the disc, horn of the folded notch": {
-    "MPa": 148.3,
+    "MPa": 150.0,
     "at": [
-     -332.1,
-     -6.2,
-     5.5
+     -331.9,
+     6.2,
+     5.7
     ]
    },
    "rib on the base plate, upper end": {
-    "MPa": 212.5,
+    "MPa": 214.3,
     "at": [
      -323.4,
      7.0,
@@ -41,11 +48,11 @@
     ]
    },
    "clamp line, not counted": {
-    "MPa": 254.7,
+    "MPa": 293.4,
     "at": [
-     -314.2,
-     6.7,
-     3.7
+     -314.0,
+     -4.3,
+     4.3
     ]
    }
   }

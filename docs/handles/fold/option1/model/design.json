@@ -142,20 +142,7 @@
   {
    "mesh": "option1.glb",
    "node": "pad lever",
-   "material": "screw",
-   "group": "latch",
-   "release": {
-    "turn": [
-     -272.5,
-     -39.6
-    ],
-    "deg": -19.369976043701172
-   }
-  },
-  {
-   "mesh": "option1.glb",
-   "node": "pad",
-   "material": "screw",
+   "material": "al7075",
    "group": "latch",
    "release": {
     "turn": [

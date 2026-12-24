@@ -8,10 +8,10 @@
  },
  "folding pin": {
   "group": "fixed",
-  "volume_mm3": 1347.1,
-  "mass_g": 10.6,
+  "volume_mm3": 1407.4,
+  "mass_g": 11.0,
   "bodies": 1,
-  "mesh_vs_solid_pct": -0.63
+  "mesh_vs_solid_pct": -0.6
  },
  "half left": {
   "group": "moving",
@@ -29,17 +29,17 @@
  },
  "stop dowel": {
   "group": "moving",
-  "volume_mm3": 701.2,
-  "mass_g": 5.5,
+  "volume_mm3": 678.6,
+  "mass_g": 5.3,
   "bodies": 1,
-  "mesh_vs_solid_pct": -0.63
+  "mesh_vs_solid_pct": -0.61
  },
  "bar pin": {
   "group": "moving",
-  "volume_mm3": 701.2,
-  "mass_g": 5.5,
+  "volume_mm3": 678.6,
+  "mass_g": 5.3,
   "bodies": 1,
-  "mesh_vs_solid_pct": -0.63
+  "mesh_vs_solid_pct": -0.61
  },
  "bar cheek left": {
   "group": "latch",
@@ -78,10 +78,10 @@
  },
  "tail pin": {
   "group": "latch",
-  "volume_mm3": 152.7,
-  "mass_g": 1.2,
+  "volume_mm3": 141.4,
+  "mass_g": 1.1,
   "bodies": 1,
-  "mesh_vs_solid_pct": -0.6
+  "mesh_vs_solid_pct": -0.61
  },
  "spring": {
   "group": "moving",
@@ -99,24 +99,17 @@
  },
  "pad lever": {
   "group": "latch",
-  "volume_mm3": 359.5,
-  "mass_g": 2.8,
+  "volume_mm3": 533.6,
+  "mass_g": 1.5,
   "bodies": 1,
-  "mesh_vs_solid_pct": -0.01
- },
- "pad": {
-  "group": "latch",
-  "volume_mm3": 174.8,
-  "mass_g": 1.4,
-  "bodies": 1,
-  "mesh_vs_solid_pct": -0.13
+  "mesh_vs_solid_pct": -0.04
  },
  "lever pin": {
   "group": "moving",
-  "volume_mm3": 155.8,
+  "volume_mm3": 150.8,
   "mass_g": 1.2,
   "bodies": 1,
-  "mesh_vs_solid_pct": -0.61
+  "mesh_vs_solid_pct": -0.62
  },
  "lock mark": {
   "group": "moving",
@@ -127,10 +120,10 @@
  },
  "toe dowel": {
   "group": "moving",
-  "volume_mm3": 213.6,
-  "mass_g": 1.7,
+  "volume_mm3": 201.1,
+  "mass_g": 1.6,
   "bodies": 1,
-  "mesh_vs_solid_pct": -0.64
+  "mesh_vs_solid_pct": -0.61
  },
  "M6x20 1": {
   "group": "fixed",

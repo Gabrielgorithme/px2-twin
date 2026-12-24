@@ -2,11 +2,20 @@
  "labels": "geometry simulated on the drawn solids against CAD export px2_2026-12-22; friction and forces assumed; hand sums where named",
  "overlap_mm3_over_0.5": {
   "locked down, all pairs": {
-   "bracket / folding pin": 0.75
+   "bracket / folding pin": 1.04
   },
-  "locked folded": {},
-  "opening in ten steps, down and folded": {},
-  "swinging every 5 deg, released": {}
+  "locked folded": {
+   "folding pin / half left": 0.5,
+   "folding pin / half right": 0.51
+  },
+  "opening in ten steps, down and folded": {
+   "folding pin / half left": 0.5,
+   "folding pin / half right": 0.51
+  },
+  "swinging every 5 deg, released": {
+   "folding pin / half left": 0.53,
+   "folding pin / half right": 0.52
+  }
  },
  "disc_missing_from_the_solid_mm2": 0.03,
  "handle_to_bow_mm_by_fold": {
@@ -224,7 +233,7 @@
   }
  },
  "mass_g": {
-  "new_parts": 396,
+  "new_parts": 393,
   "goes_away": 343
  }
 }
