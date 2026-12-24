@@ -1,32 +1,29 @@
-# HANDLE-DESIGN-2: wood grip on two metal bones is drawn, checked for clearance and pictured; its lock is not proven strong yet
+# HANDLE-DESIGN-2: wood grip on two metal bones; the lock is redrawn and much stronger, its last solves are still to run
 
-## Result (session 1, 2026-12-24)
+## Result (session 2, 2026-12-24)
 Status: continue.
-- One finished shape, down and folded: `docs/handles/fold/option2/` (`DESIGN.md`, STEP, GLB, stills, `motion.gif`, `lock.gif`). Lock: the catalogue's Thumb bolt, not the Button.
-- Grip 28.4 to 29.5 mm wide (47.1 today), 111 to 119 mm around, 98.5 mm free for the hand. 366 g in for 343 g out.
-- 22.2 mm to the arm's sweep (rule 2). No overlap over 0.5 mm³ in any pose tried, except the 8 mm pin in its 8 mm hole.
-- Slip zone 2.45 to 3.55 mm short at the grip end, both positions, friction 0.08 to 0.3 (simulated, catalogue engine). 105 N along the grip pushes the bolt shut.
-- **Not closed: strength.** Groove floor of the bones u 1.48 (down) and 1.36 (folded), bolt u 3.2 at the knock, both right at a load patch I made too short (3.4 mm, the bolt really touches along about 9). Needs a contact solve, then maybe a shape change. The stop side is fine: u 0.31.
-- Base and hub: not solved on the final shape (the first try had flat elements, the fixed shape was still in Winder's queue). Run `fe.py block_down block_folded` first.
-- Coordinator's stop finding: covered. R5 on the base side, R15 on the other, R5 at the bow's corner; solved 140 MPa, u 0.31.
+- One finished shape, down and folded: `docs/handles/fold/option2/` (`DESIGN.md`, STEP, GLB, stills, `motion.gif`, `lock.gif`). Lock: the catalogue's Thumb bolt.
+- **Cause of the weak groove found:** the hub pushed on a nose that overhung the groove. The bolt's ribs now run on beside the hub and carry the push directly.
+- First contact solve of that idea, grip down, one density, contact 1.6 mm tall: bones u 0.87 (1.48 before), bolt u 1.13 (3.2 before). The contact is now 2.5 mm tall. **That final shape is not solved.**
+- **Base and hub: not solved on the final shape.** A sharp corner showed at the top of the hub; it is rounded R2.5 now.
+- Clearances checked on the bodies: 22.2 mm to the arm's sweep, no overlap over 0.5 mm3 except pins in their own holes (0.52 to 0.94). Slip zone unchanged, 2.45 to 3.55 mm.
+- `fe.json` holds rows of earlier shapes; don't quote them.
 
-Audit first: `fe.py` (`bone_case`: load patches), `check.py`, the wood under the bolt in `core_side`.
+Audit first: `fe.py` (`pair_case`), `solids.py` (`bolt`, `root_rounds`).
 
 ## Numbers
-| Quantity | Value | Limit / target | Margin or u | Label | Source file (`docs/handles/fold/option2/`) |
+| Quantity | Value | Limit / target | Margin or u | Label | Source |
 |---|---|---|---|---|---|
-| Bones at the over-folding stop, knock 55.4 N·m | 140 MPa | 460 | u 0.31 | simulated, converged | `fe.json` bone_stop, `1e1077c6031df1f4` |
-| Bones, grip down, groove floor r 21 to 25 | 680 MPa | 460 | **u 1.48**, cocking 0.86 | simulated, converged, patch too short | bone_down, `b48275c6c4dba844` |
-| Bolt at its rib | 1170 MPa | 370 (C45) | **u 3.2** | simulated, at the load patch | bolt, `177ef989b68c28a4` |
-| Bones, folded, lower groove floor | 624 MPa | 460 | **u 1.36**, cocking 0.79 | simulated, not converged (+16 %), patch too short | bone_folded, `b416bb262152c26c` |
-| Base and hub, grip down | not solved on this shape | 460 | card u 0.67 | hand calc., card | - |
-| Base and hub, folded | not solved on this shape | 460 | card u 0.67 | hand calc., card | - |
+| Bones, grip down, earlier rib (9.1 out) | 400 MPa | 460 | u 0.87, cocking 0.51 | simulated, one density | `6426010e6e0d6dda` |
+| Bolt, same solve | 418 MPa | 370 (C45) | **u 1.13**, cocking 0.59 | simulated, one density | same |
+| Lock, folded | not solved with the new ribs | - | - | - | - |
+| Base and hub, grip down, before the last round | 450 MPa, rising 26 % | 460 | sharp corner, no value | simulated, not converged | `8e04c13ed61d1818` |
+| Bones at the over-folding stop, older groove | 140 MPa | 460 | u 0.31 | simulated, converged | `1e1077c6031df1f4` |
 | Base and hub / folded grip to the arm's sweep | 22.2 / 27.6 mm | 2 mm | + 20 mm | geometry | `numbers.json` checks |
-| Large hand, folded, to bow / limb holders | 25.3 / 13.2 mm | - | - | geometry | same |
 | Slip zone, corners 0.2 / 0.1 mm | 2.45 to 3.55 / 2.5 to 3.3 mm | as small as possible | - | simulated | `numbers.json` lock |
-| 105 N towards the hinge | 28 N closing | must not open | - | hand calc. | same |
-| Wedge out against greasy friction, 23.6 N·m | 97 against 327 N | holds | × 3.4 | hand calc. | same |
-| Metal over / under the front groove | 3.19 / 5.43 mm | card 3.0 | - | geometry | `dims.json` |
+| Wedge out against greasy friction, 23.6 N m | 97 against 223 N | holds | x 2.3 | hand calc. | same |
+| Metal over / under the front groove | 3.89 / 6.13 mm | card 3.0 | - | geometry | `dims.json` |
+| Mass in / out | 370 / 343 g | - | - | geometry | `numbers.json` |
 
 ## Decisions
 - 2026-12-24 Decided: Thumb bolt instead of the Button; alternatives Button 2; why: its two side plates are this option's bones, only two pads show, no ear behind.
@@ -38,9 +35,14 @@ Audit first: `fe.py` (`bone_case`: load patches), `check.py`, the wood under the
 - 2026-12-24 Decided: stop screws 0.5 mm proud and the base's lower edge R3; why: the tail's R5 round cut 10 mm³ into the base.
 - 2026-12-24 Decided: R0.8 along the front groove's floor, 0.9 mm off the bolt's ribs, R2.5 between hub and base foot; why: sharp inside corners gave false peaks and would crack.
 - 2026-12-24 Decided: FE solves run outside the shared slot, only the STEP building inside it; why: a solve just waits for Winder and blocked one of two places.
+- 2026-12-24 Decided: the bolt's front ribs run on beside the hub, 6.6 mm wide and 3.4 mm high; alternatives a larger floor round, a thicker neck; why: the hub pushed on an overhanging nose, which put 1.5 times the force on the edge of the groove. Narrower than the nose, so a cutter from the side reaches everything.
+- 2026-12-24 Decided: R2.5 where the hub runs into the plate, three edges; alternative leave it sharp; why: a sharp inside corner, 450 MPa and rising with a finer mesh.
+- 2026-12-24 Decided: lock solved without friction and with the loaded wall only; alternative friction 0.1 on both walls; why: far fewer steps, and the other wall never touched in the first contact solve.
+
 
 ## Next steps
-1. In `fe.py` replace the 3.4 mm wall patches by contact (`fe.contact`, mu 0.1): one bone and half the bolt, load on the nose. Down and folded. `bone_folded` failed once on an inside-out element at h 1.6; it is set to 1.7.
-2. If u stays above 0.85: longer contact (ribs tight further along) and a larger round on the groove floor (R0.8 now, deeper groove only inside r 46, where the bone is 12.2 mm out). Turning the bolt won't help: the lower side has 5.4 mm of metal and is at the same stress. Then rebuild everything (`solids.py` without arguments) and run `check.py`, `lock.py`, `render.py`, `lock_motion.py`.
-3. Fill the strength table in `DESIGN.md`, then status ready.
-- Scripts: `solids.py`, `check.py`, `lock.py`, `lock_motion.py` through `kit/slot.py` with `PX2_SLOT=here`; one part at a time with `solids.py "bone left,bolt"`.
+1. `fe.py lock_down lock_folded block_down block_folded bone_stop` (final shape; Winder's queue was slow on 12-24, one lock solve took 16 min).
+2. Where u is 0.6 or more, solve the lock again with `pair_case(..., size=0.45)` for the second density. Target 0.85. If the bolt stays above it: longer or taller contact first.
+3. If the shape changes: `shape.py`, `solids.py`, `check.py`, `lock.py`, `render.py`, `lock_motion.py`. The last three were last run before the hub's final round (stills) or are unaffected by it.
+4. Fill the strength table in `DESIGN.md`, then status ready.
+- History and stopped solves: `docs/handoffs/_log/HANDLE-DESIGN-2.md`. Scripts run through `kit/slot.py` with `PX2_SLOT=here`; `fe.py` runs outside it with `PYTHONPATH` set to the worktree.

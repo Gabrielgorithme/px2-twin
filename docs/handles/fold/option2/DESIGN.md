@@ -37,7 +37,7 @@ Motion: `pictures/motion.gif` (whole bow), `pictures/lock.gif` (the lock at work
 ## The lock: Thumb bolt, not the Button
 The Button's ear is what sticks out behind the bow, and its rod needs a 12 mm bone in the middle of the grip. The catalogue's Thumb bolt (`pins_thumb-bolt`) leaves only two pads to see, and its two side plates are exactly the bones of this design. Nose, notches and springs are copied from it.
 
-**One change to the card: the bolt's front ribs run on beside the hub.** On the card they start behind the hub, so the hub pushes on an overhanging nose and the grooves take 1.5 times the force right at their edge. Here the ribs reach past the nose on both sides of the hub, 3 mm deep instead of 2, so the hub presses between them. They are 6.6 mm wide, a little narrower than the nose, so a normal cutter reaches everything from the two sides.
+**One change to the card: the bolt's front ribs run on beside the hub.** On the card they start behind the hub, so the hub pushes on an overhanging nose and the grooves take 1.5 times the force right at their edge. Here the ribs reach past the nose on both sides of the hub, 3.5 mm deep instead of 2, so the hub presses between them. They are 6.6 mm wide, a little narrower than the nose, so a normal cutter reaches everything from the two sides.
 
 1. Push either pad 6 mm forward (about 30 N): the bolt leaves its notch. 2. Swing. 3. The bolt drops into the second notch: click.
 
@@ -48,21 +48,16 @@ The Button's ear is what sticks out behind the bow, and its rod needs a 12 mm bo
 - **The mark:** yellow paint behind each pad is covered only when the bolt is home. Yellow seen = not locked.
 
 ## Strength
-**Not finished: the groove that guides the bolt fails its first solve, in both positions.** Knock 55.4 N m at the pin (400 N at the grip end, assumed, once), limit 460 MPa for 7075 and 370 for C45, target u 0.85. CalculiX, two meshes.
+**Not finished: the final shape of the lock, the base and the hub still has to be solved.** Knock 55.4 N m at the pin (400 N at the grip end, assumed, once), limit 460 MPa for 7075 and 370 for C45, target u 0.85. CalculiX.
 
-| Part | Thinnest here / concept or card | Knock | Label |
-|---|---|---|---|
-| Bones, neck and stop, over-folding knock (corners R5, R15, R5) | 2 x 6 / 2 x 6.5 mm | 140 MPa, **u 0.31** | simulated, converged |
-| Bones, grip down: groove floor by the bolt's front end | 3.2 / 3.0 mm of metal over the groove | 680 MPa, **u 1.48**; cocking u 0.86 | simulated, converged, load on a patch 3.4 mm long |
-| Bones, folded, unfolding knock: lower groove floor | 5.4 / 5.4 mm under the groove | 624 MPa, **u 1.36** | simulated, not converged (+16 %), same short patch |
-| Same, away from the groove floor | same | 402 MPa, u 0.87 | same solve |
-| Bolt, where its ribs start | 12 x 8 / same | 1170 MPa, **u 3.2** | simulated; sits right at the same load patch |
-| Base and hub, grip down | hub 12, notch to pin 7.5 / same | not solved on this shape; card 307 MPa, u 0.67 | hand calc., card |
-| Base and hub, folded | hub 12, notch to pin 7.5 / same | not solved on this shape; card 307 MPa, u 0.67 | hand calc., card |
-| Folding pin | 8 / 8 mm | u 0.13 | hand calc., catalogue card |
-| Three M6x20 | same / same | u 0.34 | hand calc., catalogue card |
-
-The bad numbers all sit beside the spot where I press the bolt on the groove. I put the whole force on 3.4 x 1.2 mm; the real bolt touches along about 9 mm. So they are probably too high; only a contact solve can tell, and by how much. The catalogue's hand value for that metal is 333 MPa (u 0.72). The lock is not proven until this is solved again. More metal beside the groove is not the cure: the lower side has 5.4 mm and shows nearly the same stress as the upper one with 3.2. If it is still too high, the cure is a longer contact and a larger round along the groove floor.
+| Part | Knock | Label |
+|---|---|---|
+| Bones and bolt, grip down, ribs started behind the hub | bones u 1.48, bolt u 3.2 | simulated, load on a patch that was too short |
+| Same, ribs beside the hub, contact 1.6 mm tall | bones 400 MPa, u 0.87; bolt 418 MPa, u 1.13 | simulated by contact, one density |
+| Same, contact 2.5 mm tall (**the shape drawn here**), down and folded | not solved yet | - |
+| Base and hub, both positions, with R2.5 at the plate | not solved yet; card 307 MPa, u 0.67 | hand calc., card |
+| Bones at the over-folding stop (corners R5, R15, R5) | 140 MPa, u 0.31 | simulated, converged, on the older groove |
+| Folding pin / three M6x20 | u 0.13 / 0.34 | hand calc., catalogue card |
 
 ## Clearances (geometry, the finished 3D bodies)
 - Arm's sweep: 22.2 mm to the base and hub, 27.6 mm to the folded grip (rule: 2 mm; the concept's Button had 3.2).
@@ -77,7 +72,7 @@ The bad numbers all sit beside the spot where I press the bolt on the groove. I 
 | Two pads | steel or aluminium | 1 each |
 | Core and two outer woods | maple | 2 each |
 
-11 set-ups in metal, 6 in wood. Inside corners of the outline are R5 to R15, R1.9 in the notches, R1.1 in the bolt, R1.9 at the ends of the front grooves and R1.2 along their floor, R2.5 at the foot of the hub, R2.5 where it runs into the base plate. Bought: 8, 6 and 5 mm dowels, two springs of 7 N, M6x20 (3), M5x20 (3), M5 set screws (2). Mass 369 g in for 343 g out; a 7075 bolt would save 34 g but can gall in its 7075 grooves.
+11 set-ups in metal, 6 in wood. Inside corners of the outline are R5 to R15, R1.9 in the notches, R1.1 in the bolt, R1.9 at the ends of the front grooves and R0.8 along their floor, R2.5 at the foot of the hub, R2.5 where it runs into the base plate. Bought: 8, 6 and 5 mm dowels, two springs of 7 N, M6x20 (3), M5x20 (3), M5 set screws (2). Mass 370 g in for 343 g out; a 7075 bolt would save 34 g but can gall in its 7075 grooves.
 
 ## Still open
 - Set both stop screws with the bolt at its drawn depth so that they touch together within 0.1 mm, and mill the two bones' stop faces in one clamping. Then dowel the base: 0.3 mm of slip would eat the wedge's reserve.
