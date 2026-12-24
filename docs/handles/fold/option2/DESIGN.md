@@ -11,7 +11,7 @@ Motion: `pictures/motion.gif` (whole bow), `pictures/lock.gif` (the lock at work
 **Good and bad**
 - **Good:** as slim as a hand wants (28 to 30 mm wide, 47 today), no play in either position, nothing sticks out sideways, and pushing along the grip can't open it.
 - **Good:** the metal carries every load, so the wood can be reshaped or replaced freely.
-- **Bad:** folded, the hand that holds the grip can't reach the pad: the other hand opens it. Two bones, a hub and a sliding bolt are more machining than one solid bone. If it is pulled before the click, it can slip (last 2.4 to 3.6 mm, see below).
+- **Bad:** folded, the hand that holds the grip can't reach the pad: the other hand opens it. Two bones, a hub and a sliding bolt are more machining than one solid bone, and the bolt needs grease (bare 7075 on 7075). If it is pulled before the click, it can slip (last 2.4 to 3.6 mm, see below).
 
 ## The bow's own design language, in five lines
 1. **Curves:** long calm arcs (limbs, risers) meet short straight cuts; no wave without a reason. Here: one long curve down the back of the grip, straight neck.
@@ -37,7 +37,7 @@ Motion: `pictures/motion.gif` (whole bow), `pictures/lock.gif` (the lock at work
 ## The lock: Thumb bolt, not the Button
 The Button's ear is what sticks out behind the bow, and its rod needs a 12 mm bone in the middle of the grip. The catalogue's Thumb bolt (`pins_thumb-bolt`) leaves only two pads to see, and its two side plates are exactly the bones of this design. Nose, notches and springs are copied from it.
 
-**One change to the card: the bolt's front ribs run on beside the hub.** On the card they start behind the hub, so the hub pushes on an overhanging nose and the grooves take 1.5 times the force right at their edge. Here the ribs reach past the nose on both sides of the hub, 3.5 mm deep instead of 2, so the hub presses between them. They are 6.6 mm wide, a little narrower than the nose, so a normal cutter reaches everything from the two sides.
+**One change to the card: the bolt's front ribs run on beside the hub.** On the card they start behind the hub, so the hub pushes on an overhanging nose and the grooves take 1.5 times the force right at their edge. Here the ribs reach past the nose on both sides of the hub, 3.5 mm deep instead of 2, so the hub presses between them. They start 3.2 mm in front of the nose, which spreads the load, and are 6.6 mm wide, a little narrower than the nose, so a normal cutter reaches everything from the two sides.
 
 1. Push either pad 6 mm forward (about 30 N): the bolt leaves its notch. 2. Swing. 3. The bolt drops into the second notch: click.
 
@@ -69,11 +69,15 @@ The Button's ear is what sticks out behind the bow, and its rod needs a 12 mm bo
 |---|---|---|
 | Base plate and hub, one piece | 7075 | 3 |
 | Two bones, left and right | 7075 | 2 each: groove side, then the outside with a ball end mill |
-| Bolt | C45 flat bar | 2 |
-| Two pads | steel or aluminium | 1 each |
+| Bolt | 7075 | 2, plus the round between ribs and nose from the front end |
+| Two pads | 7075 | 1 each |
 | Core and two outer woods | maple | 2 each |
 
-11 set-ups in metal, 6 in wood. Inside corners of the outline are R5 to R15, R1.9 in the notches, R1.1 in the bolt, R1.9 at the ends of the front grooves and R0.8 along their floor, R2.5 at the foot of the hub, R2.5 where it runs into the base plate. Bought: 8, 6 and 5 mm dowels, two springs of 7 N, M6x20 (3), M5x20 (3), M5 set screws (2). Mass 370 g in for 343 g out; a 7075 bolt would save 34 g but can gall in its 7075 grooves.
+**Custom steel parts: none** (Gabriel 12-24). Every steel piece is bought as sold and none has to be shortened.
+
+12 set-ups in metal, 6 in wood. Inside corners of the outline are R5 to R15, R1.9 in the notches, R1.1 in the bolt, also between its ribs and nose, R1.9 at the ends of the front grooves and R0.8 along their floor, R2.5 at the foot of the hub, R2.5 where it runs into the base plate. Bought: dowels 8x24 (folding pin), 6x26 (stud) and 5x20 (springs), two springs of 7 N, M6x20 (3), M5x20 (3), M5x8 set screws (2). Mass 332 g in for 343 g out.
+
+**Grease is part of the design.** The bolt slides in 7075 grooves and its nose in the 7075 hub, both bare. Dry, aluminium tears on aluminium. Put paste grease (MoS2 or similar) on the ribs, grooves, nose and notches, break the edges, and look for scoring at each cleaning. The bolt slides under its springs only (15 N); the big forces come when it is home and still. Wear is not simulated.
 
 ## Still open
 - Set both stop screws with the bolt at its drawn depth so that they touch together within 0.1 mm, and mill the two bones' stop faces in one clamping. Then dowel the base: 0.3 mm of slip would eat the wedge's reserve.

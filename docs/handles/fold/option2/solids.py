@@ -15,7 +15,7 @@ import trimesh
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-from shape import D_, DIM, DV, HERE, I, M, P, at, base_side, below, bolt_room, bolt_side, bone_side, bone_windows, core_side, folded, foot_web, front_rib, girth, grip_at, groove_side, groove_strips, hub_side, near_bow, neck_segments, pad_side, screw_at, stop_point, stud_slot, window_side  # noqa: F401
+from shape import D_, DIM, DV, HERE, I, M, P, at, base_side, below, bolt_room, bolt_side, bone_side, bone_windows, core_side, folded, foot_web, front_rib, girth, grip_at, groove_side, groove_strips, hub_side, near_bow, neck_segments, pad_side, screw_at, stop_point, strip, stud_slot, window_side  # noqa: F401
 
 RHO = {"al7075": 2.81e-3, "steel": 7.85e-3, "screw": 7.85e-3, "dowel": 7.85e-3, "wood": 0.706e-3, "iglidur": 0.0}
 SHIFT = [float(DV[0] * D_["travel"]), 0.0, float(DV[1] * D_["travel"])]
@@ -28,7 +28,7 @@ PARTS = {
     "wood left": ("wood", "moving"), "wood right": ("wood", "moving"), "spring dowel": ("dowel", "moving"),
     "clamp screw 1": ("screw", "moving"), "clamp screw 2": ("screw", "moving"), "clamp screw 3": ("screw", "moving"),
     "mark left": ("iglidur", "moving"), "mark right": ("iglidur", "moving"),
-    "bolt": ("steel", "latch"), "stud": ("dowel", "latch"), "pad left": ("screw", "latch"), "pad right": ("screw", "latch"),
+    "bolt": ("al7075", "latch"), "stud": ("dowel", "latch"), "pad left": ("al7075", "latch"), "pad right": ("al7075", "latch"),
 }
 
 
@@ -252,6 +252,14 @@ def fixed_block():
     return cut(b, cyl(P, D_["pivot_d"], -h - 1, h + 1))
 
 
+def rib_root(s):
+    """Round between a front rib's inner side and the front of the nose; it lies in the free depth of the hub's notch."""
+    k, h, r1, y1 = D_["rib_root_r"], D_["rib_front_half"], D_["nose_tip_r"], D_["bone_in"]
+    b = plate(strip(r1 - k, r1 + 0.5, h), *sorted((s * (y1 - k), s * (y1 + 0.5))))
+    c, d = at(r1 - k, -h - 1), at(0, 1) - at(0, 0)
+    return cut(b, [(3, occ.addCylinder(c[0], s * (y1 - k), c[1], d[0] * (2 * h + 2), 0, d[1] * (2 * h + 2), k))])
+
+
 def bolt():
     q = bolt_side()
     h, e = D_["bone_in"], D_["rib_out"]                   # as thick as the room between the bones, so the ribs never rub on the hub
@@ -261,6 +269,7 @@ def bolt():
         k = plate(front_rib(), *sorted((s * h, y)))
         k = [n for n in occ.fillet([k[0][1]], edges_at_y(k, y, lambda x, z: True), [D_["rib_front_round"]], removeVolume=True) if n[0] == 3]
         a, _ = occ.fuse(a, k)
+        a, _ = occ.fuse(a, rib_root(s))
     rib = M.biggest(q.difference(Point(P).buffer(D_["bolt_wide_from_r"] - 1.5, 128)))
     c = D_["rib_chamfer"]
     a, _ = occ.fuse(a, plate(rib, -e + c, e - c))
@@ -316,14 +325,14 @@ def make(name):
     k = name.rsplit(" ", 1)[0] if name.endswith(("left", "right", "middle")) else name
     if k == "stop screw":
         o = stop_point()
-        return [(3, occ.addCylinder(o[0], s * D_["stop_screw_y"], o[1], -M.N[0] * 8.5, 0, -M.N[1] * 8.5, 2.5))]
+        return [(3, occ.addCylinder(o[0], s * D_["stop_screw_y"], o[1], -M.N[0] * 8.0, 0, -M.N[1] * 8.0, 2.5))]
     if k == "M6":
         return m6({"left": 15.0, "middle": 0.0, "right": -15.0}[name.split()[-1]])
     if name.startswith("clamp"):
         return clamp_screw(int(name[-1]) - 1)
     yn, y1 = D_["bone_neck_out"], D_["pad_out"]
-    return {"base and hub": fixed_block, "folding pin": lambda: cyl(P, D_["pivot_d"], -yn, yn), "bone": lambda: bone(s), "core": core,
-            "wood": lambda: outer_wood(s), "spring dowel": lambda: cyl(at(D_["dowel_r"]), D_["dowel_d"], -D_["bone_grip_out"], D_["bone_grip_out"]), "mark": lambda: mark(s),
+    return {"base and hub": fixed_block, "folding pin": lambda: cyl(P, D_["pivot_d"], -D_["pin_len"] / 2, D_["pin_len"] / 2), "bone": lambda: bone(s), "core": core,
+            "wood": lambda: outer_wood(s), "spring dowel": lambda: cyl(at(D_["dowel_r"]), D_["dowel_d"], -D_["dowel_len"] / 2, D_["dowel_len"] / 2), "mark": lambda: mark(s),
             "bolt": bolt, "stud": lambda: cyl(at(D_["stud_r"]), D_["stud_d"], -y1 + 1, y1 - 1), "pad": lambda: pad(s)}[k]()
 
 

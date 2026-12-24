@@ -25,7 +25,7 @@ import interface as I  # noqa: E402
 import mechanisms as M  # noqa: E402
 
 DIM = {
-    "pivot_d": 8.0,
+    "pivot_d": 8.0, "pin_len": 24.0, "dowel_len": 20.0,       # bought dowels in a stock length, nothing to shorten
     # layers, |y|
     "hub_half": 6.0, "bone_in": 6.2, "bone_neck_out": 12.2, "bone_grip_out": 10.2, "core_half": 6.15,
     "step_r": 55.0,                 # from the folding pin: the bone gets thinner and the outer wood starts
@@ -46,7 +46,7 @@ DIM = {
     "groove_half": (3.35, 6.0), "groove_out": 8.2, "groove_floor_r": 0.8, "rib_chamfer": 0.9,
     # front ribs: beside the hub, so the hub presses the bolt between them and not in front of them; a little narrower than the nose,
     # so a cutter coming from the side reaches the nose and the ribs
-    "rib_from_r": 11.5, "rib_to_r": 39.5, "rib_front_half": 3.3, "rib_front_out": 9.6, "rib_front_round": 0.9, "rib_tip_r": 1.4,
+    "rib_from_r": 10.3, "rib_to_r": 39.5, "rib_front_half": 3.3, "rib_front_out": 9.6, "rib_front_round": 0.9, "rib_tip_r": 1.4, "rib_root_r": 1.1,
     "groove_from_r": 8.0, "groove_front_out": 9.7, "groove_front_floor_r": 0.8, "groove_end_r": 1.9,
     # thumb pad
     "pad_r": 4.3, "pad_len": 2.0, "pad_in": 10.5, "pad_out": 14.0, "window_r": 5.0, "scoop_r": 15.0, "scoop_at_r": 58.0, "scoop_bottom": 11.0,

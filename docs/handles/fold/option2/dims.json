@@ -1,6 +1,8 @@
 {
  "dims": {
   "pivot_d": 8.0,
+  "pin_len": 24.0,
+  "dowel_len": 20.0,
   "hub_half": 6.0,
   "bone_in": 6.2,
   "bone_neck_out": 12.2,
@@ -101,12 +103,13 @@
   "groove_out": 8.2,
   "groove_floor_r": 0.8,
   "rib_chamfer": 0.9,
-  "rib_from_r": 11.5,
+  "rib_from_r": 10.3,
   "rib_to_r": 39.5,
   "rib_front_half": 3.3,
   "rib_front_out": 9.6,
   "rib_front_round": 0.9,
   "rib_tip_r": 1.4,
+  "rib_root_r": 1.1,
   "groove_from_r": 8.0,
   "groove_front_out": 9.7,
   "groove_front_floor_r": 0.8,

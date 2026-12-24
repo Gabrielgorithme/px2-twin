@@ -117,7 +117,7 @@
   {
    "mesh": "option2.glb",
    "node": "bolt",
-   "material": "steel",
+   "material": "al7075",
    "group": "latch",
    "release": {
     "shift": [
@@ -143,7 +143,7 @@
   {
    "mesh": "option2.glb",
    "node": "pad left",
-   "material": "screw",
+   "material": "al7075",
    "group": "latch",
    "release": {
     "shift": [
@@ -156,7 +156,7 @@
   {
    "mesh": "option2.glb",
    "node": "pad right",
-   "material": "screw",
+   "material": "al7075",
    "group": "latch",
    "release": {
     "shift": [
