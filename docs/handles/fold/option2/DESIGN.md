@@ -60,7 +60,7 @@ The Button's ear is what sticks out behind the bow, and its rod needs a 12 mm bo
 | Folding pin | 8 / 8 mm | u 0.13 | hand calc., catalogue card |
 | Three M6x20 | same / same | u 0.34 | hand calc., catalogue card |
 
-The bad numbers all sit beside the spot where I press the bolt on the groove. I put the whole force on 3.4 x 1.2 mm; the real bolt touches along about 9 mm. So they are too high, by an amount only a contact solve can tell. The catalogue's hand value for that metal is 333 MPa (u 0.72). The lock is not proven until this is solved again. More metal beside the groove is not the cure: the lower side has 5.4 mm and shows nearly the same stress as the upper one with 3.2. If it is still too high, the cure is a longer contact and a larger round along the groove floor.
+The bad numbers all sit beside the spot where I press the bolt on the groove. I put the whole force on 3.4 x 1.2 mm; the real bolt touches along about 9 mm. So they are probably too high; only a contact solve can tell, and by how much. The catalogue's hand value for that metal is 333 MPa (u 0.72). The lock is not proven until this is solved again. More metal beside the groove is not the cure: the lower side has 5.4 mm and shows nearly the same stress as the upper one with 3.2. If it is still too high, the cure is a longer contact and a larger round along the groove floor.
 
 ## Clearances (geometry, the finished 3D bodies)
 - Arm's sweep: 22.2 mm to the base and hub, 27.6 mm to the folded grip (rule: 2 mm; the concept's Button had 3.2).
