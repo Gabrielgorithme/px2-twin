@@ -133,6 +133,8 @@ def line_ending_fails(wt):
     rc, out = git(wt, "diff", "--name-only", "--diff-filter=AMR", "main...HEAD")
     bad = []
     for f in out.splitlines() if rc == 0 else []:
+        if f.lower().endswith((".step", ".stp")):     # SolidWorks writes CR; the test leaves them out and their hash is recorded
+            continue
         b = blob(f"HEAD:{f}")
         if b"\r\n" in b and b"\0" not in b and b"\r\n" not in blob(f"main:{f}"):
             bad.append(f)
