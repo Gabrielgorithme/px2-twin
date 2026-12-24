@@ -1,0 +1,797 @@
+{
+ "task": "CAD-SKETCH-SWEEP",
+ "date": "2026-12-24",
+ "label": "measured in CAD (read back from files opened from disk, SolidWorks 2025)",
+ "backup": "PX2_backup_2026-12-23_CAM-FLOW_run2.zip",
+ "files_changed_of": 122,
+ "sha256_old_new": {
+  "Components/MirrorSliderBody_OutPlateV2.SLDPRT": [
+   "6c4ec3a2e184cb1477fc31800b4b06e3d963eb9a6103455d697e1baf3130a44c",
+   "fec2d20a07da441a57e658d6238df4754337e5539489b53ca0168c2664d59b12"
+  ],
+  "Components/Sear.SLDPRT": [
+   "9fd1d52d12097b29d84c416ca7ac856c4700e2959d3578c3a5e096e12a9f9f92",
+   "574bb050cfd1936dde4bbe764b18f1b644363b3ed228566885d33b67ca36202a"
+  ],
+  "Components/SliderBody_MidPlate2.SLDPRT": [
+   "075964e105999b384c1d8dd4f23d8cbcac406187519f638c86aa2bf372c03e17",
+   "5b9f6fe0292fc2f19a8c0db14b1d5961b0f42857e6674825816e3de3aef689fc"
+  ],
+  "Components/SliderBody_OutPlateV2.SLDPRT": [
+   "251704561b55c373d37b77767e6fb2d4ef9cca70f41d2b6c02a7d9b6785e47b5",
+   "b3dc88cb90b434d3bed7424d6feebb9861a0c84fad9aaadc14f683578e44250c"
+  ],
+  "Components/TriggerLeft.SLDPRT": [
+   "ee2a74637ab0bedf414ad2e42cc5a8c89e7f8ab548d7bd1f00ff7a427f859f80",
+   "ec12b727fa8ce5b05bbe4303b1ffaa27885245f1558091181e254331603a571d"
+  ],
+  "Components/TriggerRight.SLDPRT": [
+   "c3b385812257cd412598b4e558badcce7a56bfccb5fa501ed2618d63288614b8",
+   "06c4212171a6f0cee640ab5772e8366505b8c10966e5feadec475b7b4f1a1869"
+  ]
+ },
+ "parts_against_shape_before": {
+  "Sear": {
+   "volume_mm3": 959.171,
+   "errors": [],
+   "dirty_on_open": false,
+   "ok": true,
+   "max_gap_mm": 0.00014,
+   "volume_change_mm3": -0.0004,
+   "box_change_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "features": [
+    31,
+    17
+   ],
+   "features_now": 46
+  },
+  "SliderBody_OutPlateV2": {
+   "volume_mm3": 7867.484,
+   "errors": [],
+   "dirty_on_open": false,
+   "ok": true,
+   "max_gap_mm": 0.0,
+   "volume_change_mm3": -0.0,
+   "box_change_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "features": [
+    20,
+    16
+   ],
+   "features_now": 56
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "volume_mm3": 7867.484,
+   "errors": [],
+   "dirty_on_open": false,
+   "ok": true,
+   "max_gap_mm": 0.0,
+   "volume_change_mm3": -0.0,
+   "box_change_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "features": [
+    1,
+    1
+   ],
+   "features_now": 18
+  },
+  "TriggerLeft": {
+   "volume_mm3": 3395.035,
+   "errors": [],
+   "dirty_on_open": false,
+   "ok": true,
+   "max_gap_mm": 5e-05,
+   "volume_change_mm3": -0.0001,
+   "box_change_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "features": [
+    12,
+    11
+   ],
+   "features_now": 39
+  },
+  "TriggerRight": {
+   "volume_mm3": 3284.298,
+   "errors": [],
+   "dirty_on_open": false,
+   "ok": true,
+   "max_gap_mm": 7e-05,
+   "volume_change_mm3": -0.0001,
+   "box_change_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "features": [
+    6,
+    6
+   ],
+   "features_now": 32
+  }
+ },
+ "SliderBody_MidPlate2": {
+  "replay": {
+   "features": [
+    15,
+    12
+   ],
+   "max_gap_mm": 0.0,
+   "volume_change_mm3": 0.0,
+   "faces_kept": 31
+  },
+  "volume_mm3_in_assemblies": 8125.048
+ },
+ "assemblies": {
+  "A. Slider": {
+   "components": 84,
+   "same_components_as_before": true,
+   "mates": 156,
+   "same_mates_as_before": true,
+   "as_saved": {
+    "errors": {},
+    "mate_errors": {
+     "A. Slider": []
+    },
+    "largest_shift_against_before_mm": [
+     0.0,
+     "TriggerSpring-1"
+    ],
+    "largest_turn": [
+     0.0,
+     "TriggerSpring-1"
+    ]
+   },
+   "rebuilt_in_memory": {
+    "ok": true,
+    "seconds": 5.0,
+    "errors": {},
+    "mate_errors": {
+     "A. Slider": []
+    },
+    "moved_over_0.001_mm": {}
+   },
+   "part_volumes_mm3": {
+    "SliderBody_MidPlate2": 8125.048,
+    "SliderBody_OutPlateV2": 7867.484,
+    "MirrorSliderBody_OutPlateV2": 7867.484,
+    "TriggerRight": 3284.298,
+    "TriggerLeft": 3395.035,
+    "Sear": 959.171
+   },
+   "outside": [],
+   "interference_midplate2": {
+    "a": "SliderBody_MidPlate2-1",
+    "checked": [
+     "SliderBody_MidPlateV2-1",
+     "SliderBody_OutPlateV2-1",
+     "IgliCoating-1",
+     "IgliCoating-5",
+     "TriggerPivotPin-1",
+     "TriggerPivotPin-2",
+     "EccentricBush-1",
+     "StopDowel3x24-2",
+     "StopPin2x24-3",
+     "TriggerPivotPin-3",
+     "StopDowel3x24-4",
+     "SafetyStopBolt-1",
+     "SafetyDetentWire-1",
+     "SafetyBolt-1",
+     "BackerFlatHSS2x4-1"
+    ],
+    "hits": [
+     {
+      "a": "SliderBody_MidPlateV2-1",
+      "b": "BackerFlatHSS2x4-1",
+      "volume_mm3": 0.0007
+     },
+     {
+      "a": "SliderBody_MidPlateV2-1",
+      "b": "BackerFlatHSS2x4-1",
+      "volume_mm3": 0.0
+     },
+     {
+      "a": "SafetyBolt-1",
+      "b": "SafetyDetentWire-1",
+      "volume_mm3": 0.0
+     },
+     {
+      "a": "SafetyBolt-1",
+      "b": "SafetyDetentWire-1",
+      "volume_mm3": 0.0
+     }
+    ],
+    "marked_dirty": false
+   },
+   "interference_sear": {
+    "a": "Sear-1",
+    "checked": [
+     "SliderBody_MidPlateV2-1",
+     "TriggerLeft-1",
+     "TriggerRight-1",
+     "NutV2-1",
+     "TriggerPivotPin-1",
+     "TriggerPivotPin-2",
+     "TriggerBlockDowel-1",
+     "SearRollerAxle-1",
+     "StopDowel3x24-2",
+     "SearRoller-1",
+     "SearNeedle-1",
+     "TriggerReleaseBlock-1",
+     "SearSpring-1",
+     "M2 Washer-1",
+     "3x10 Dowel-1",
+     "M2 Washer-2",
+     "NutStopSleeve-1",
+     "BackerFlatHSS2x4-1",
+     "StopBlock98A-1",
+     "MirrorSliderBody_MidPlateV2-2",
+     "SearNeedle-3",
+     "SearNeedle-5",
+     "SearNeedle-9",
+     "SearNeedle-8",
+     "SearNeedle-7",
+     "SearNeedle-2",
+     "SearNeedle-4",
+     "SearNeedle-6"
+    ],
+    "hits": [
+     {
+      "a": "Sear-1",
+      "b": "SearSpring-1",
+      "volume_mm3": 0.4108
+     },
+     {
+      "a": "Sear-1",
+      "b": "3x10 Dowel-1",
+      "volume_mm3": 0.001
+     },
+     {
+      "a": "Sear-1",
+      "b": "3x10 Dowel-1",
+      "volume_mm3": 0.001
+     },
+     {
+      "a": "SliderBody_MidPlateV2-1",
+      "b": "BackerFlatHSS2x4-1",
+      "volume_mm3": 0.0007
+     },
+     {
+      "a": "MirrorSliderBody_MidPlateV2-2",
+      "b": "BackerFlatHSS2x4-1",
+      "volume_mm3": 0.0007
+     },
+     {
+      "a": "BackerFlatHSS2x4-1",
+      "b": "StopBlock98A-1",
+      "volume_mm3": 0.0001
+     },
+     {
+      "a": "MirrorSliderBody_MidPlateV2-2",
+      "b": "BackerFlatHSS2x4-1",
+      "volume_mm3": 0.0
+     },
+     {
+      "a": "SliderBody_MidPlateV2-1",
+      "b": "BackerFlatHSS2x4-1",
+      "volume_mm3": 0.0
+     },
+     {
+      "a": "BackerFlatHSS2x4-1",
+      "b": "StopBlock98A-1",
+      "volume_mm3": 0.0
+     }
+    ],
+    "marked_dirty": false
+   }
+  },
+  "PX2": {
+   "components": 263,
+   "same_components_as_before": true,
+   "mates": 32,
+   "same_mates_as_before": true,
+   "as_saved": {
+    "errors": {},
+    "mate_errors": {
+     "PX2": [],
+     "A. Arm": [],
+     "A. Slider": [],
+     "A. Handles": [],
+     "A. Riser": [],
+     "A. Cam": [],
+     "MirrorA. Cam": [],
+     "A. Strings": []
+    },
+    "largest_shift_against_before_mm": [
+     0.0,
+     "MirrorA. Cam-3/MirrorM4 Washer-4"
+    ],
+    "largest_turn": [
+     0.0,
+     "MirrorA. Cam-3/MirrorM4 Washer-4"
+    ]
+   },
+   "rebuilt_in_memory": {
+    "ok": true,
+    "seconds": 10.0,
+    "errors": {},
+    "mate_errors": {
+     "PX2": [],
+     "A. Arm": [],
+     "A. Slider": [],
+     "A. Handles": [],
+     "A. Riser": [],
+     "A. Cam": [],
+     "MirrorA. Cam": [],
+     "A. Strings": []
+    },
+    "moved_over_0.001_mm": {
+     "A. Handles-1/M6x20 Countersunk-2": 0.4,
+     "A. Handles-1/M6x20 Countersunk-1": 0.4,
+     "A. Cam-1/M4x14-2": 0.0982,
+     "A. Cam-1/M4x14-1": 0.0982,
+     "A. Cam-1/M4x14-4": 0.0982,
+     "A. Cam-1/M4x14-3": 0.0982,
+     "A. Cam-1": 0.0982,
+     "A. Cam-1/6X25-1": 0.0982,
+     "A. Cam-1/LeftCam-1": 0.0982,
+     "A. Cam-1/M3x8 Countersunk-1": 0.0982,
+     "A. Cam-1/M3x8 Countersunk-2": 0.0982,
+     "A. Cam-1/M3x8 Countersunk-4": 0.0982,
+     "A. Cam-1/M3x8 Countersunk-3": 0.0982,
+     "A. Cam-1/3x10 Dowel-2": 0.0982,
+     "A. Cam-1/HK0608-1": 0.0982,
+     "A. Cam-1/3x10 Dowel-1": 0.0982,
+     "A. Cam-1/ExtLimbClamp-1": 0.0982,
+     "MirrorA. Cam-3": 0.0982,
+     "MirrorA. Cam-3/MirrorM4 Washer-3": 0.0982,
+     "MirrorA. Cam-3/MirrorM4 Nut-4": 0.0982,
+     "MirrorA. Cam-3/M4x14-28": 0.0982,
+     "MirrorA. Cam-3/MirrorLimbClamp1-3": 0.0982,
+     "MirrorA. Cam-3/M4x14-27": 0.0982,
+     "MirrorA. Cam-3/3x10 Dowel-1": 0.0982,
+     "MirrorA. Cam-3/3x10 Dowel-2": 0.0982,
+     "MirrorA. Cam-3/MirrorExtLimbClamp-2": 0.0982,
+     "MirrorA. Cam-3/MirrorM4 Nut-3": 0.0982,
+     "MirrorA. Cam-3/MirrorM4 Washer-4": 0.0982,
+     "MirrorA. Cam-3/HK0608-1": 0.0982,
+     "MirrorA. Cam-3/MirrorM4 Washer-2": 0.0982,
+     "MirrorA. Cam-3/MirrorExtLimbClamp-1": 0.0982,
+     "MirrorA. Cam-3/MirrorLimbClamp-1": 0.0982,
+     "MirrorA. Cam-3/MirrorM4 Nut-2": 0.0982,
+     "MirrorA. Cam-3/MirrorM3x8 Countersunk-3": 0.0982,
+     "MirrorA. Cam-3/MirrorLeftCam-1": 0.0982,
+     "MirrorA. Cam-3/MirrorLimbClampSpacer-1": 0.0982,
+     "MirrorA. Cam-3/Mirror6X25-1": 0.0982,
+     "MirrorA. Cam-3/M4x14-25": 0.0982,
+     "MirrorA. Cam-3/MirrorM4 Nut-1": 0.0982,
+     "MirrorA. Cam-3/MirrorM4 Washer-1": 0.0982,
+     "MirrorA. Cam-3/M4x14-26": 0.0982,
+     "MirrorA. Cam-3/MirrorM3x8 Countersunk-2": 0.0982,
+     "MirrorA. Cam-3/MirrorM3x8 Countersunk-4": 0.0982,
+     "MirrorA. Cam-3/MirrorM3x8 Countersunk-1": 0.0982,
+     "MirrorA. Cam-3/MirrorLimbClampSpacer-2": 0.0982,
+     "A. Cam-1/ExtLimbClamp-2": 0.0982,
+     "A. Slider-1/SearNeedle-7": 0.0028,
+     "A. Slider-1/SearNeedle-5": 0.0028,
+     "A. Slider-1/SearNeedle-9": 0.0027,
+     "A. Slider-1/SearNeedle-3": 0.0027,
+     "A. Slider-1/SearNeedle-2": 0.0026,
+     "A. Slider-1/SearNeedle-1": 0.0025,
+     "A. Slider-1/SearNeedle-4": 0.0023,
+     "A. Slider-1/SearNeedle-8": 0.0023,
+     "A. Slider-1/SliderSpacer-1": 0.0021,
+     "A. Slider-1/SearNeedle-6": 0.002,
+     "A. Slider-1/PlateSliderV3_M-2": 0.0015,
+     "A. Slider-1/M2.5x16-1": 0.0012,
+     "A. Slider-1/3x33 Dowel-1": 0.001,
+     "A. Slider-1/M3 4mm Thick Spacer-1": 0.001,
+     "A. Slider-1/2x2 Oblong Slider-3": 0.001,
+     "A. Slider-1/2x2 Oblong Slider-1": 0.001,
+     "A. Slider-1/2x1 Oblong Slider-4": 0.001,
+     "A. Slider-1/2x1 Oblong Slider-5": 0.001
+    }
+   },
+   "part_volumes_mm3": {
+    "SliderBody_MidPlate2": 8125.048,
+    "SliderBody_OutPlateV2": 7867.484,
+    "MirrorSliderBody_OutPlateV2": 7867.484,
+    "TriggerRight": 3284.298,
+    "TriggerLeft": 3395.035,
+    "Sear": 959.171
+   },
+   "outside": []
+  }
+ },
+ "inherited_from_SliderBody_SlotMaster": {
+  "SliderBody_OutPlateV2": {
+   "FrontBlock-SliderBody_SlotMaster": "current (8 dims)",
+   "MidPocket-SliderBody_SlotMaster": "current (11 dims)",
+   "Slots-SliderBody_SlotMaster": "current (10 dims)",
+   "Slots-SliderBody_SlotMaster<2>": "current (10 dims)",
+   "SlotsMidOnly-SliderBody_SlotMaster": "current (44 dims)",
+   "FrontOutline-SliderBody_SlotMaster": "current (9 dims)",
+   "FrontOutline-SliderBody_SlotMaster<2>": "current (9 dims)",
+   "PinPaths-SliderBody_SlotMaster": "current (6 dims)",
+   "FrontBolts-SliderBody_SlotMaster": "current (4 dims)",
+   "FrontBolts-SliderBody_SlotMaster<2>": "current (4 dims)",
+   "MidRearRelief-SliderBody_SlotMaster": "current (1 dims)",
+   "volume stored / rebuilt with master open": [
+    7867.484,
+    7867.484
+   ],
+   "errors": []
+  },
+  "FrontSpacer": {
+   "FrontBlock-SliderBody_SlotMaster": "current (8 dims)",
+   "FrontBlock-SliderBody_SlotMaster<2>": "current (8 dims)",
+   "MidPocket-SliderBody_SlotMaster": "current (11 dims)",
+   "Slots-SliderBody_SlotMaster": "current (10 dims)",
+   "SlotsMidOnly-SliderBody_SlotMaster": "current (44 dims)",
+   "FrontOutline-SliderBody_SlotMaster": "current (9 dims)",
+   "PinPaths-SliderBody_SlotMaster": "current (6 dims)",
+   "FrontBolts-SliderBody_SlotMaster": "current (4 dims)",
+   "FrontBolts-SliderBody_SlotMaster<2>": "current (4 dims)",
+   "MidRearRelief-SliderBody_SlotMaster": "current (1 dims)",
+   "volume stored / rebuilt with master open": [
+    455.03,
+    455.03
+   ],
+   "errors": []
+  },
+  "FrontLock": {
+   "FrontBlock-SliderBody_SlotMaster": "current (8 dims)",
+   "FrontBlock-SliderBody_SlotMaster<2>": "current (8 dims)",
+   "MidPocket-SliderBody_SlotMaster": {
+    "D3": [
+     6.0,
+     1.1
+    ],
+    "D5": [
+     0.6,
+     3.1
+    ],
+    "D6": [
+     0.5,
+     122.0
+    ],
+    "D13": [
+     9.526717,
+     225.0
+    ],
+    "D14": [
+     3.236761,
+     50.583878
+    ],
+    "D15": [
+     1.886762,
+     14.174034
+    ],
+    "D16": [
+     0.254016,
+     null
+    ]
+   },
+   "Slots-SliderBody_SlotMaster": "current (10 dims)",
+   "SlotsMidOnly-SliderBody_SlotMaster": "current (44 dims)",
+   "FrontOutline-SliderBody_SlotMaster": "current (9 dims)",
+   "PinPaths-SliderBody_SlotMaster": "current (6 dims)",
+   "FrontBolts-SliderBody_SlotMaster": "current (4 dims)",
+   "FrontBolts-SliderBody_SlotMaster<2>": "current (4 dims)",
+   "MidRearRelief-SliderBody_SlotMaster": "current (1 dims)",
+   "volume stored / rebuilt with master open": [
+    1302.514,
+    1302.514
+   ],
+   "errors": []
+  },
+  "IgliCoating": {
+   "FrontBlock-SliderBody_SlotMaster": "current (8 dims)",
+   "MidPocket-SliderBody_SlotMaster": "current (11 dims)",
+   "MidPocket-SliderBody_SlotMaster<2>": "current (11 dims)",
+   "Slots-SliderBody_SlotMaster": "current (10 dims)",
+   "Slots-SliderBody_SlotMaster<2>": "current (10 dims)",
+   "SlotsMidOnly-SliderBody_SlotMaster": "current (44 dims)",
+   "SlotsMidOnly-SliderBody_SlotMaster<2>": "current (44 dims)",
+   "FrontOutline-SliderBody_SlotMaster": "current (9 dims)",
+   "FrontOutline-SliderBody_SlotMaster<2>": "current (9 dims)",
+   "PinPaths-SliderBody_SlotMaster": "current (6 dims)",
+   "FrontBolts-SliderBody_SlotMaster": "current (4 dims)",
+   "MidRearRelief-SliderBody_SlotMaster": "current (1 dims)",
+   "volume stored / rebuilt with master open": [
+    1195.086,
+    1195.086
+   ],
+   "errors": []
+  },
+  "SliderBody_MidPlateV2": {
+   "FrontBlock-SliderBody_SlotMaster": "current (8 dims)",
+   "MidPocket-SliderBody_SlotMaster": "current (11 dims)",
+   "MidPocket-SliderBody_SlotMaster<2>": "current (11 dims)",
+   "Slots-SliderBody_SlotMaster": "current (10 dims)",
+   "Slots-SliderBody_SlotMaster<2>": "current (10 dims)",
+   "SlotsMidOnly-SliderBody_SlotMaster": "current (44 dims)",
+   "SlotsMidOnly-SliderBody_SlotMaster<2>": "current (44 dims)",
+   "FrontOutline-SliderBody_SlotMaster": "current (9 dims)",
+   "FrontOutline-SliderBody_SlotMaster<2>": "current (9 dims)",
+   "PinPaths-SliderBody_SlotMaster": "current (6 dims)",
+   "FrontBolts-SliderBody_SlotMaster": "current (4 dims)",
+   "FrontBolts-SliderBody_SlotMaster<2>": "current (4 dims)",
+   "MidRearRelief-SliderBody_SlotMaster": "current (1 dims)",
+   "MidRearRelief-SliderBody_SlotMaster<2>": "current (1 dims)",
+   "volume stored / rebuilt with master open": [
+    12688.291,
+    12688.291
+   ],
+   "errors": []
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "volume stored / rebuilt with master open": [
+    7867.484,
+    7867.484
+   ],
+   "errors": []
+  },
+  "PX2 moved > 0.001 mm on rebuild": [
+   [
+    0.4,
+    "A. Handles-1/M6x20 Countersunk-2"
+   ],
+   [
+    0.4,
+    "A. Handles-1/M6x20 Countersunk-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM4 Washer-4"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM4 Washer-3"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM4 Washer-2"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM4 Washer-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM4 Nut-4"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM4 Nut-3"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM4 Nut-2"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM4 Nut-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-4"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-3"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-2"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorLimbClampSpacer-2"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorLimbClampSpacer-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorLimbClamp1-3"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorLimbClamp-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorLeftCam-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorExtLimbClamp-2"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/MirrorExtLimbClamp-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/Mirror6X25-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/M4x14-28"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/M4x14-27"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/M4x14-26"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/M4x14-25"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/HK0608-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/3x10 Dowel-2"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3/3x10 Dowel-1"
+   ],
+   [
+    0.0982,
+    "MirrorA. Cam-3"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/M4x14-4"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/M4x14-3"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/M4x14-2"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/M4x14-1"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/M3x8 Countersunk-4"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/M3x8 Countersunk-3"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/M3x8 Countersunk-2"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/M3x8 Countersunk-1"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/LeftCam-1"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/HK0608-1"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/ExtLimbClamp-2"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/ExtLimbClamp-1"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/6X25-1"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/3x10 Dowel-2"
+   ],
+   [
+    0.0982,
+    "A. Cam-1/3x10 Dowel-1"
+   ],
+   [
+    0.0982,
+    "A. Cam-1"
+   ],
+   [
+    0.0034,
+    "A. Slider-1/SearNeedle-7"
+   ],
+   [
+    0.0034,
+    "A. Slider-1/SearNeedle-5"
+   ],
+   [
+    0.0033,
+    "A. Slider-1/SearNeedle-9"
+   ],
+   [
+    0.0033,
+    "A. Slider-1/SearNeedle-3"
+   ],
+   [
+    0.0031,
+    "A. Slider-1/SearNeedle-2"
+   ],
+   [
+    0.003,
+    "A. Slider-1/SearNeedle-1"
+   ],
+   [
+    0.0028,
+    "A. Slider-1/SearNeedle-4"
+   ],
+   [
+    0.0027,
+    "A. Slider-1/SearNeedle-8"
+   ],
+   [
+    0.0025,
+    "A. Slider-1/SearNeedle-6"
+   ],
+   [
+    0.0021,
+    "A. Slider-1/SliderSpacer-1"
+   ],
+   [
+    0.0015,
+    "A. Slider-1/PlateSliderV3_M-2"
+   ],
+   [
+    0.0012,
+    "A. Slider-1/M2.5x16-1"
+   ]
+  ]
+ }
+}
