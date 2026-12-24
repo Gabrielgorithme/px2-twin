@@ -58,7 +58,7 @@ Why: a bar across the bow turns the forearm palm-down when the bow is upright. T
 **Grip shape:** the same oval works in both positions, because the load tips the nose down in both. Flat-sided, about 1 : 1.5, 95 to 117 mm round (28 × 42 mm fits). Folded, palm and fingers swap sides: round the front and the back equally, no finger grooves.
 
 ## The lock
-**The angle does not change its cocking load.** The bow is in balance, so the turning load at the pin is the lever hand's force times its distance to the pin: 15.8 N·m pulled square, 21.5 at 120 N, at any fold. Closing the hands lowers it to 8 to 11 N·m (upright and on its side). The 55 N·m knock is the same too. The concept's sizes hold. Grip to the arm's sweep: 30.1 mm from 120 to 200°.
+**The angle does not change its cocking load.** The turning load at the pin is the lever hand's force times its distance to the pin: 15.8 N·m pulled square, 21.5 for the same stroke scaled to a 120 N peak, at any fold. The bow's own weight is left out (it adds a little when the bow is level), and so is a jammed lever (higher, in the concept's `interface.json`). Closing the hands lowers it to 8 to 11 N·m (upright and on its side). The 55 N·m knock is the same too. The concept's sizes hold. Grip to the arm's sweep: 30.1 mm from 120 to 200°.
 
 ## Down position
 18° of rake stays. Aiming level with the forearm rising 0 to 10°, the wrist is 2° to the thumb side up to 8° to the little-finger side (green: 10° each way); 14 to 22° also works. The weight puts 2.6 N·m on the wrist, about a third of a median man's maximum: fine for a shot, tiring to hold one-handed. Reach (76 mm) is assumed. A rake of 22° would want 4° less fold.
