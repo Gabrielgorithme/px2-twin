@@ -232,7 +232,7 @@ def rib_foot(side):
     f = [occ.addPlaneSurface([occ.addCurveLoop(lv[0])]), occ.addPlaneSurface([occ.addCurveLoop(lv[-1])])]
     f += [occ.addPlaneSurface([occ.addCurveLoop([lv[k][i], up[k][(i + 1) % m], -lv[k + 1][i], -up[k][i]])]) for k in range(len(up)) for i in range(m)]
     b = [(3, occ.addVolume([occ.addSurfaceLoop(f, sewing=True)]))]
-    b = cut(b, cyl(P, 2 * BOSS_P + .6, -20, 20))                     # before the next line: the other order fails in OpenCASCADE
+    b = cut(b, cyl(P, 2 * BOSS_P + .1, -20, 20))                     # ends buried in the R1 foot of the boss; before the next line: the other order fails in OpenCASCADE
     b, _ = occ.intersect(b, plate(disc2(), *sorted((side * (g - 1), side * (g + 1)))))
     assert len(b) == 1
     return b

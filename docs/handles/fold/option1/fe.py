@@ -1,4 +1,4 @@
-"""HANDLE-DESIGN-1: CalculiX solves of the finished shapes (STEP of shape.py), on Winder, two meshes where u is near or over 0.6 (the bracket: always).
+"""HANDLE-DESIGN-1: CalculiX solves of the finished shapes (STEP of shape.py), on Winder, two meshes where u is near or over 0.6.
 Writes fe.json ("converged": null = one mesh).
 
 Load: the 400 N knock at the grip end (assumed), once, no yield; cocking is the same case scaled to 23.6 N m (21.5 + the bow's weight),
@@ -68,15 +68,16 @@ def half_stop():
 
 
 # where each bracket case peaks, x z and the half widths y: both meshes are refined there and all along the rib's round on the base plate
-HOT = {"down": [(-336.1, -26.4, (0, 3, 4.85))], "down_fwd": [(-331.6, -26.4, (0, 3, 4.85))], "folded": [(-340.6, -8.2, (0, 3, 4.85)), (-335.2, -7.8, (5.2,))],
+HOT = {"down": [(-336.1, -26.4, (0, 3, 4.85))], "down_fwd": [(-331.6, -26.4, (0, 3, 4.85))], "folded": [(-340.6, -8.2, (0, 3, 4.85))],
        "folded_over": [(-337.0, 1.1, (0, 4.85))], "stop": []}
 MESH = {False: 0.5, True: 0.3}                               # element size at those places, coarse and fine mesh
 
 
 def spots(name, dense):
-    at = [((-323.0, 13.9), 7.6, 3.0), ((-324.8, 9.5), 7.6, 2.5), ((-322.4, -16.5), 4.8, 2.0), ((-327.3, -20.9), 5.2, 1.0)]
+    at = [((-323.0, 13.9), 7.6, 2.5), ((-324.8, 9.5), 7.6, 2.5), ((-322.4, -16.5), 4.8, 2.0)]
     at += [((x, z), y, 1.4 if name == "folded" else 2.0) for x, z, ys in HOT[name.replace("_contact", "")] for y in ys]
-    return [{"at": [p[0], k * y, p[1]], "r": r, "h": MESH[dense]} for p, y, r in at for k in ((1, -1) if y else (1,))]
+    return [{"at": [p[0], k * y, p[1]], "r": r, "h": MESH[dense]} for p, y, r in at for k in ((1, -1) if y else (1,))] + \
+           [{"at": [x, k * 5.2, z], "r": 0.8, "h": MESH[dense] / 2} for x, z in ((-327.4, -20.9), (-335.5, -7.9)) for k in (1, -1)]
 
 
 def bracket(name, folded, right, stop=False, contact=False, dense=False):
@@ -214,7 +215,8 @@ def main(names):
     f = H.HERE / "fe.json"
     for n in names or CASES:
         r = fe.solve(CASES[n]())
-        if n.startswith("bracket"):                          # the same case on two meshes, compared place by place
+        two = n in ("bracket_down", "bracket_down_fwd", "bracket_folded_over")  # u 0.6 or more; the contact case only checks the hold and the clamp line
+        if two:                                              # the same case on two meshes, compared place by place
             coarse, r = r, fe.solve(FINE[n]())
             r["change_pct"] = 100 * (float(r.peak_vm) / float(coarse.peak_vm) - 1)
             r["converged"] = abs(r["change_pct"]) <= 5
@@ -227,7 +229,9 @@ def main(names):
             row = {"key": r["key"], "knock_55.4Nm_MPa": round(s, 1), "u_knock_of_460": round(s / 460, 3), "u_cocking_23.6Nm_of_338": round(s * 23.6e3 / TK / 338, 3),
                "u_jammed_33.1Nm_of_460": round(s * 33.1e3 / TK / 460, 3), "peak_at": [round(float(v), 1) for v in r.peak_at], "converged": r.converged if r.converged is None else bool(r.converged),
                "change_pct": None if r["change_pct"] is None else round(float(r["change_pct"]), 1), "max_disp_mm": round(float(r["max_disp"]), 3), "warnings": [str(w)[:200] for w in (r.warnings or [])]}
-        if n.startswith("bracket"):
+        if n.startswith("bracket") and not two:
+            row["places"] = places(r["key"])
+        if two:
             a, row["places"] = places(coarse["key"]), places(r["key"])
             row["coarse_key"], row["coarse_MPa"] = coarse["key"], round(float(coarse.peak_vm), 1)
             for p, q in row["places"].items():
