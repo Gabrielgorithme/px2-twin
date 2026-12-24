@@ -1,9 +1,13 @@
 """tools/inside_corners.py: finds the inside corners a cutter cannot make, and nothing else (Gabriel 12-23)."""
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 
+from px2_twin.sims.carriage_statics.plate_notch_round import _restore_process_env
 from tools.inside_corners import inside_corners
 
 gmsh = pytest.importorskip("gmsh")
@@ -12,6 +16,7 @@ REPO = Path(__file__).resolve().parents[1]
 
 def _plate(tmp_path, r):
     """An L-shaped plate, its inside corner at (10, 10) sharp (r = 0) or rounded, with a 1 mm hole at (5, 5)."""
+    env0 = dict(os.environ)
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     try:
@@ -29,6 +34,7 @@ def _plate(tmp_path, r):
         return f
     finally:
         gmsh.finalize()
+        _restore_process_env(env0)
 
 
 @pytest.mark.parametrize("r, sharp, small", [(0, 1, 0), (0.5, 0, 1), (2.0, 0, 0)])
@@ -63,6 +69,17 @@ def test_leaning_notches_are_seen_on_f4_and_gone_on_the_new_cam():
         assert any(_off(a, *e) < 0.35 or _off(b, *e) < 0.35 for e in ends), (a, b, res["leaning"])
     new = inside_corners(REPO / "docs/cam_tracks/geom/t5.step")
     assert not new["sharp"] and not new["leaning"] and not new["small"] and not new["named"], new
+
+
+def test_reading_a_step_leaves_the_process_path_alone(tmp_path):
+    """gmsh.initialize cuts the Windows PATH short; a later subprocess.run(["git", ...]) then failed in another test file."""
+    from tools.fe.field_shape import step_volume
+    f = _plate(tmp_path, 0)
+    for read in (lambda: None, lambda: inside_corners(f), lambda: step_volume(f)):
+        read()
+        seen = subprocess.run([sys.executable, "-c", "import os; print(os.environ['PATH'])"], capture_output=True, text=True, check=True).stdout
+        assert seen.strip() == os.environ["PATH"].strip()
+        subprocess.run(["git", "--version"], capture_output=True, check=True)
 
 
 def _off(p, a, b):

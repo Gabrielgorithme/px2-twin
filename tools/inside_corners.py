@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -149,9 +150,11 @@ def _on_axis(model, f, o, R, a, lo, hi):
 def inside_corners(step, axis: str = "z", r_min: float = 1.1, tol_deg: float = 3.0, allow=(), near: float = 0.3) -> dict:
     """See the module text. `step`: path of a STEP (or BREP) file with one or more solids, mm."""
     import gmsh
-    mine = not gmsh.isInitialized()
+
+    from px2_twin.sims.carriage_statics.plate_notch_round import _restore_process_env
+    mine, env0 = not gmsh.isInitialized(), dict(os.environ)
     if mine:
-        gmsh.initialize()
+        gmsh.initialize()               # cuts the Windows PATH short behind os.environ's back: git is then not found
     gmsh.option.setNumber("General.Terminal", 0)
     gmsh.model.add("inside_corners")
     try:
@@ -163,6 +166,7 @@ def inside_corners(step, axis: str = "z", r_min: float = 1.1, tol_deg: float = 3
         gmsh.model.remove()
         if mine:
             gmsh.finalize()
+            _restore_process_env(env0)
     named, out = [], dict(sharp=[], leaning=[], small=[])
     for k, rows in (("sharp", sharp), ("leaning", leaning), ("small", small)):
         for r in rows:

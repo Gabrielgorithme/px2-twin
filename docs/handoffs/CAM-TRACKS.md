@@ -13,6 +13,8 @@ Status: ready. Design only, no SolidWorks. `docs/cam_tracks/geom/t5.step` and th
 - **Three leaning notches gone;** `tools/inside_corners.py` now reads leaning edges: finds them on f4, nothing on t5.
 - **To judge:** cords clear other metal by 0.20 mm or more, except where the string's eye rests on its own groove's lower wall. My wider foot
   makes that wall 0.5 mm wider, and the foot just under its edge is 0.05 mm from the eye (f4, same measure: 0.02).
+- **Rework 12-24 (merge tests, cam unchanged):** `gmsh.initialize` cuts the process PATH to about 260 characters, so later tests in the same
+  process could not start git. `tools/inside_corners.py`, `tools/fe/field_shape.py` and the test's plate maker now put it back, with a test.
 
 Auditor first: `shape.py` (`paths`), `tracks.json`, `fe.json` rows `t5*`, and the point above.
 
