@@ -129,3 +129,43 @@ def test_exact_features_are_cads_and_kept(spec):
         ex = S._resolve_st_exact(build_design(load_definition(build)))
         assert ex is not None and len(ex["chain"]) == 3, f"{build}: the exact sear-trigger contact was dropped"
         assert ex["r"] == pytest.approx(3.5)
+
+
+def test_open_stops_are_where_the_drawn_parts_meet(spec, fresh):
+    """TWIN-TRUTH-FIX: the nut's open stop was 51.6 deg, a pin the bow no longer has, and the sear went 2.8 deg into its soft
+    block. Both are read from the CAD export: the nut on its drawn sleeve (the raw nut mesh against the raw sleeve mesh says
+    the same), the sear lug on the drawn 98A block."""
+    from shapely import affinity
+    from shapely.geometry import Polygon
+
+    rb = spec["cad_contact"]["readback"]["open_stops"]
+    now = fresh["readback"]["open_stops"]
+    for k in ("nut_open_deg", "sear_block_open_deg"):
+        assert rb[k] == pytest.approx(now[k], abs=0.01), k
+    assert spec["cad_contact"]["stops_deg"]["nut_open"] == rb["nut_open_deg"]
+    sc, N, S = CC._scene(spec["cad_contact"]["mesh_set"]), np.array(spec["pivots_B"]["nut"]), np.array(spec["pivots_B"]["sear"])
+    nut, sleeve = CC._silhouette(CC._mesh(sc, "NutV2#1")), CC._silhouette(CC._mesh(sc, CC.SLEEVE_NODE))
+    turn = CC._first_touch(nut, sleeve, N, -1.0, 10.0, 70.0)
+    sim = affinity.translate(Polygon(spec["profiles_rel_B"]["nut"]), *N)
+    drawn = min(np.arange(-6.0, 6.0, 0.05), key=lambda a: affinity.rotate(sim, a, origin=tuple(N)).symmetric_difference(nut).area)
+    assert turn - drawn == pytest.approx(rb["nut_open_deg"], abs=0.15)      # the outline's pose is fitted on a 0.05 deg grid
+    # the sear, put where the sim puts it at its stop, just meets the block; at the old 33.4 deg it was 1.4 mm2 inside
+    blk = CC._mesh(sc, CC.STOP_BLOCK_NODE)
+    y = float(blk.bounds[:, 1].mean())
+    lug, block = CC._cut_y(CC._mesh(sc, CC.SEAR_NODES[0]), y), CC._cut_y(blk, y)
+    inside = lambda open_deg: affinity.rotate(lug, open_deg - spec["cad_contact"]["sear_ref_deg"], origin=tuple(S)).intersection(block).area  # noqa: E731
+    assert inside(rb["sear_block_open_deg"]) < 0.01 and inside(33.4) > 1.0
+
+
+def test_play_stops_the_nut_and_the_sear_at_the_drawn_stops(spec):
+    """The release in Play and on the timeline uses those same stops, the nut on its printed sleeve's own law."""
+    from px2_twin.toy import toy_trigger as T
+
+    M = T._release_module()
+    kw = T.sear_stop_setup(M)["kw"]
+    rb = spec["cad_contact"]["readback"]["open_stops"]
+    assert kw["sear_stop"][0] == rb["sear_block_open_deg"]
+    law = json.loads(T.SLEEVE_LAW_FILE.read_text(encoding="utf-8"))["laws"]["nut"]
+    d = 0.5
+    F = law["C"] * d ** 1.5
+    assert kw["curve_nut"]((d + F / law["k_bend_N_per_mm"]) * 1e-3) == pytest.approx(F, rel=1e-3)
