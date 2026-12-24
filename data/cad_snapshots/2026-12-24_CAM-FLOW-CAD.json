@@ -1,0 +1,134 @@
+{
+ "task": "CAM-FLOW-CAD",
+ "date": "2026-12-24",
+ "label": "measured in CAD (read back from disk after save, local SolidWorks 2025)",
+ "approval": "Gabriel 12-23 ~23:15: yes to the look of the smooth cams (shape t5, confirmed by CAM-FEET 12-24)",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-24_CAM-FLOW-CAD_run2.zip",
+  "zip_sha256": "5f0314ae31e2ea65ceffd0578ef849b47b9202b22675730e881570ca1f9bec54",
+  "note": "taken before this task; the 122 parts and assemblies in it had the same hashes as his files when the edit started"
+ },
+ "read_back_before": {
+  "LeftCam": {
+   "sha256": "3b333055bf0cd8f91b73a035c91451c4a8e948d604fa3859e0d8ef45cd61d59d",
+   "volume_mm3": 6957.078,
+   "mass_g": 19.5494
+  },
+  "MirrorLeftCam": {
+   "sha256": "ca3efd333d3fa3762f61a8a48bc74a0f6dff602fba4a116449715e0c38ad45af",
+   "volume_mm3": 6957.065,
+   "mass_g": 19.5494
+  },
+  "SliderBody_MidPlate2": {
+   "sha256": "5b9f6fe0292fc2f19a8c0db14b1d5961b0f42857e6674825816e3de3aef689fc",
+   "volume_mm3": 8125.048,
+   "mass_g": 22.8314
+  },
+  "SliderBody_OutPlateV2": {
+   "sha256": "b3dc88cb90b434d3bed7424d6feebb9861a0c84fad9aaadc14f683578e44250c",
+   "volume_mm3": 7867.484,
+   "mass_g": 22.1076
+  },
+  "SliderBody_MidPlateV2": {
+   "sha256": "b04fe3b26e5cc24953a456efbc80e9f9598d279968282fa30968bfef0e21868c",
+   "volume_mm3": 12688.291,
+   "mass_g": 35.6541
+  },
+  "PX2.SLDASM": {
+   "sha256": "236b357ac48ee01d2015521676b78299806b3ca08bd54d2c43bac7f5994b085a"
+  }
+ },
+ "steps": {
+  "1": "docs/cad/CAM-FLOW-CAD/plates.py: unused Sketch_NutStopBoss deleted in MidPlate2 and OutPlateV2; the three sketches that draw the nut-stop bump name each other",
+  "2": "docs/cad/CAM-FLOW-CAD/edit.py: LeftCam redrawn as t5 in his own sketches, 12-13..12-23 patches gone",
+  "3": "MirrorLeftCam rebuilt (LeftCam_Mirrored follows) and saved",
+  "4": "docs/cad/CAM-FLOW-CAD/px2_mates.py: the four cam angle mates of PX2.SLDASM point at the redrawn rim flat; cams stand where they stood"
+ },
+ "read_back_after": {
+  "LeftCam": {
+   "sha256": "89c32f105fef6ae77f5fc99fe037812a2dc303e8e5024712d2929b30183dcfa6",
+   "volume_mm3": 6899.473,
+   "mass_g": 19.3875,
+   "bodies": 1,
+   "rebuild_errors": 0,
+   "sketches_not_fully_defined": 0
+  },
+  "MirrorLeftCam": {
+   "sha256": "c2f70fc09fcb3ff01ab818e00a60f7c439024e5c5032764ec17f5fc001ae200a",
+   "volume_mm3": 6899.546,
+   "mass_g": 19.3877,
+   "bodies": 1,
+   "rebuild_errors": 0,
+   "sketches_not_fully_defined": 0
+  },
+  "SliderBody_MidPlate2": {
+   "sha256": "e33c2fd1f93aad0795c7613970f8cb57f6fe1e8b4b474a2629b95e98743bdc9d",
+   "volume_mm3": 8125.048,
+   "mass_g": 22.8314,
+   "bodies": 1,
+   "rebuild_errors": 0,
+   "sketches_not_fully_defined": 0
+  },
+  "SliderBody_OutPlateV2": {
+   "sha256": "68751e4c650e94e72ca90d0b29b72fce403fc9030651eaca8023fc3e0ec5e9dc",
+   "volume_mm3": 7867.484,
+   "mass_g": 22.1076,
+   "bodies": 1,
+   "rebuild_errors": 0,
+   "sketches_not_fully_defined": 0
+  },
+  "SliderBody_MidPlateV2": {
+   "sha256": "54200f03acb52af9c7117396a7b932260ab2a1bbf389b5b6cfc1c89eb62ab4c5",
+   "volume_mm3": 12688.291,
+   "mass_g": 35.6541,
+   "bodies": 1,
+   "rebuild_errors": 0,
+   "sketches_not_fully_defined": 0
+  },
+  "PX2.SLDASM": {
+   "sha256": "fd28aed92b678f8ae7ec129adbcc6ad7f14e5998f958348e53dc84d6d5b06d33",
+   "mate_errors": 0
+  }
+ },
+ "export_comparison": {
+  "fe_shape": "cf1",
+  "reference": "docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step",
+  "reference_sha256": "dc1ff8a518afddb3999c50da3d9db82a8d5980f29c091e7f48a3bc9a7f682129",
+  "export": "docs/cad/CAM-FLOW-CAD/LeftCam_saved.step",
+  "export_sha256": "8aa907b9162bf754954b9446a4a2036e92754d9ed6215970753ffc3956fcce5b",
+  "what": "every face's area and centroid (gmsh/OCC, docs/cad/CAM-DRYPROOF-CAD/same.py), export of the saved file against the STEP the FE solved",
+  "faces": [
+   177,
+   177
+  ],
+  "worst_diff_LeftCam": 0.0,
+  "mirror": "150 faces against 150 in SolidWorks, area and box, z flipped: largest difference 0.057 mm2 (one 69.8 mm2 face), 0.01 mm. The STEP reader (OCC) reads the mirror 2.8 mm3 apart; SolidWorks reads 0.07 mm3",
+  "verdict": "same"
+ },
+ "against_t5": {
+  "reference": "docs/cam_tracks/geom/t5.step",
+  "volume_mm3": [
+   6899.473,
+   6898.83
+  ],
+  "largest_distance_mm": 0.097,
+  "where": "edge round of the cable post's hole near (-4.1, 20.6, 4.2); 0.021 elsewhere",
+  "follow_up": "over 0.02 mm: dry fire and shot solved again on the export (docs/cad/CAM-FLOW-CAD/fe.json)"
+ },
+ "assemblies": {
+  "A. Cam / MirrorA. Cam": "opened, 0 errors, nothing moved, nearest clamp 0.4 mm on both sides as before; not saved",
+  "A. Slider": "opened and rebuilt, 0 mate errors, nothing moved; not saved. An equation flag on five parts on opening, gone after a rebuild, was there before",
+  "PX2": "saved. Angle1 42.751 -> 317.249 and AngleRightCam 317.249 -> 42.751 deg (same angle counted the other way round); AnglePreloadCam 124.7881 and AnglePreloadRightCam 235.2119 kept. Load: cams turned 2e-6. Preload: left cam 0, right cam 0.017 mm and 0.08 deg of tilt in its free play. Saving also stored the 0.1 mm that the cam assemblies moved on any rebuild before this task"
+ },
+ "cad_folder_inventory": {
+  "files": 122,
+  "changed": [
+   "Components/LeftCam.SLDPRT",
+   "Components/MirrorLeftCam.SLDPRT",
+   "Components/SliderBody_MidPlate2.SLDPRT",
+   "Components/SliderBody_MidPlateV2.SLDPRT",
+   "Components/SliderBody_OutPlateV2.SLDPRT",
+   "Assemblies/PX2.SLDASM"
+  ]
+ }
+}
