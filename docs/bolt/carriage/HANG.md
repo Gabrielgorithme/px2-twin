@@ -21,25 +21,31 @@ State: trigger pulled, string still back on the nut, bolt on, lever home. Frame 
   - *Upwards:* the hold arm is over the tail, and the fingers are in the string's path. No.
   - *Forwards:* the only free way out. It touches neither nut nor string. But the hand is in front of a loaded bolt, and once the
     nock has left the string a release is a dry fire that whips the string 100 past the front.
+- **A dry fire can break the bow.** It pulls about 5050 N in each cable (simulated on assumed inputs, band 4620-5350; DRYFIRE-SETTLE,
+  `docs/established/DRYFIRE-SETTLE.md`): the cams, the Tensioner and the cable knob would bend for good, and the cable may break.
 - **If it goes while the bolt is still seated**, it is a normal shot. That is the harmless outcome, if it points at the backstop.
 
 ## The orders
 **A. Leave the bolt on and let it be a shot (recommended).**
 1. Keep it pointed at the backstop, normal grip, finger off the trigger. Do not touch the lever or the bolt. Wait 30 seconds.
 2. Pull the trigger again, fully, and hold it. It may do nothing: the nut is held by friction, not by the trigger.
-3. Still hanging: rest the bow on a padded support, still pointed at the backstop. Stand behind it, nobody beside or in front. Hold the trigger
-   back with a cord and tap the rear of the body with a soft mallet.
+3. Still hanging: rest the bow on a padded support, still pointed at the backstop, nobody beside or in front. From behind, look that the bolt's
+   nock is still on the string; if it is not, stop. Pull the trigger back with a cord and hold it, keep head and hands behind the body,
+   and tap the rear of the body with a soft mallet.
 4. It goes as a normal shot. Then clean, grease, and test 11 before the next one.
 
 What can go wrong: it goes when not expected (harmless while it points at the backstop); the tap shifts the bow (so support it
-first); the bolt has slid forward off the string (then it is a dry fire: look from behind before tapping, never reach in); it never goes
+first); the bolt has slid forward off the string (then it is a dry fire, which can break the bow and throw pieces: look from behind before tapping,
+never reach in); it never goes
 (then stop and think, B is the last resort). Step 3 goes against today's "don't knock anything"; that rule is right with
 hands near the string, and is the part to decide.
 
 **B. Bolt out forwards with a long tool, then today's order.** Long pliers on the front end, pull straight forward 200, then lever
 back, string on the carriage, let down. What can go wrong: a release at the start shoots the bolt past the hand; later it is
-a dry fire with the string reaching 100 past the front, where the tool is. The bow is designed to survive one dry fire (simulated);
-a hand is not. Only with the arm out to the side beyond the limbs' reach.
+a dry fire with the string reaching 100 past the front, where the tool is. That dry fire would bend the cams, the Tensioner and the
+cable knob, and the cable may break (simulated, about 5050 N in the cable), with a hand and a face close by. In A the bolt stays on the
+string, so a release is a normal shot; in B every release after the first few mm is a dry fire. Only as a last resort, with the arm out to
+the side beyond the limbs' reach.
 
 **C. Today's order (lever first, then the bolt).** Not possible with a bolt on. **With no bolt on it stays right**: the lever goes all
 the way back and nothing is in its way.
