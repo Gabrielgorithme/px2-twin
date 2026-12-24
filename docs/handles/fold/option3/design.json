@@ -1,0 +1,109 @@
+{
+ "title": "Option 3",
+ "pivot": [
+  -334.0,
+  -16.0
+ ],
+ "fold_deg": 150.0,
+ "parts": [
+  {
+   "mesh": "model/option3.glb",
+   "node": "half_left",
+   "group": "moving",
+   "material": "al7075"
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "half_right",
+   "group": "moving",
+   "material": "al7075"
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "wood_left",
+   "group": "moving",
+   "material": "wood"
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "wood_right",
+   "group": "moving",
+   "material": "wood"
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "bar",
+   "group": "latch",
+   "material": "steel",
+   "release": {
+    "shift": [
+     5.1221,
+     0,
+     -4.0018
+    ]
+   }
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "arm",
+   "group": "latch",
+   "material": "steel",
+   "release": {
+    "shift": [
+     5.1221,
+     0,
+     -4.0018
+    ]
+   }
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "ledge",
+   "group": "latch",
+   "material": "screw",
+   "release": {
+    "shift": [
+     5.1221,
+     0,
+     -4.0018
+    ]
+   }
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "mark",
+   "group": "moving",
+   "material": "red"
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "cover",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "folding_pin",
+   "group": "fixed",
+   "material": "steel"
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "pin_caps",
+   "group": "moving",
+   "material": "screw"
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "screws",
+   "group": "moving",
+   "material": "screw"
+  },
+  {
+   "mesh": "model/option3.glb",
+   "node": "m6",
+   "group": "fixed",
+   "material": "screw"
+  }
+ ]
+}
