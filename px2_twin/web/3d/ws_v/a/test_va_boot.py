@@ -27,7 +27,7 @@ BROWSERS = [
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
 ]
-PAGE_BUILDS = ("p2_pick",)  # conftest: the page's answer is solved before the browser's clock starts
+PAGE_BUILDS = ("p2_sized",)  # conftest: the page's answer is solved before the browser's clock starts (no ?build=: the default)
 BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
 
 
@@ -42,6 +42,37 @@ def _visit(tmp_path, base: str, q: str, size: str = "1600,1000", budget: int = 1
     m = re.search(r'<pre id="va-boot-check"[^>]*>(.*?)</pre>', out, re.S)
     assert m and m.group(1).strip(), "boot check did not run (page failed to load?)"
     return json.loads(html.unescape(m.group(1)))
+
+
+def test_a_profile_stays_with_one_browser(tmp_path, monkeypatch):
+    """GH-TESTS-GREEN: Edge prints nothing on visit 1 (Chrome takes it) and would print on visit 2: visit 2 still runs on
+    the profile visit 1 saved in. A profile Edge printed for stays Edge's."""
+    import headless_dump as hd
+
+    ran, edge_prints = [], [False]
+
+    def once(args, profile, timeout):
+        name = Path(args[0]).name
+        ran.append((name, Path(profile).name))
+        assert f"--user-data-dir={profile}" in args
+        if name == "msedge.exe" and not edge_prints[0]:
+            return ""
+        Path(profile).mkdir(exist_ok=True)
+        return "<html>"
+
+    monkeypatch.setattr(hd, "_dump_once", once)
+    monkeypatch.setattr(hd, "CHROME", str(tmp_path / "chrome.exe"))
+    (tmp_path / "chrome.exe").write_bytes(b"")
+
+    def visit(name):
+        assert hd.dump_dom(["msedge.exe", f"--user-data-dir={tmp_path / name}"], tmp_path / name, 1) == "<html>"
+
+    visit("p")
+    edge_prints[0] = True
+    visit("p")
+    visit("q")
+    visit("q")
+    assert ran == [("msedge.exe", "p"), ("chrome.exe", "p_chrome"), ("chrome.exe", "p_chrome"), ("msedge.exe", "q"), ("msedge.exe", "q")]
 
 
 def test_probe_is_lf_and_local():
