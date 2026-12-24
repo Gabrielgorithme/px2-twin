@@ -1,9 +1,9 @@
-"""Read-only, on his files freshly opened from disk (nothing rebuilt, nothing saved): the five parts, then the two assemblies.
+"""Read-only, on his files freshly opened from disk (nothing rebuilt, nothing saved): the six parts, then the two assemblies.
 Run through sw_run_script with TAG = "before" or "after" put in front. The first run keeps copies of the bodies in memory
 (state), the second measures the distance to them."""
 import hashlib
 CAD = "C:/Users/gabri/OneDrive/PX2/"
-PARTS = ["Sear", "SliderBody_OutPlateV2", "MirrorSliderBody_OutPlateV2", "TriggerLeft", "TriggerRight"]
+PARTS = ["Sear", "SliderBody_OutPlateV2", "SliderBody_MidPlate2", "MirrorSliderBody_OutPlateV2", "TriggerLeft", "TriggerRight"]
 assert not docs(), [d.GetPathName() for d in docs()]
 
 

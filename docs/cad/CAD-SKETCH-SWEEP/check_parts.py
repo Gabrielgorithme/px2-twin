@@ -4,6 +4,8 @@ PARTS = {
     "Sear": (["Sketch1"], [("Lug_Tip_R@Sketch1", 9.9), ("Lug_Foot_R@Sketch1", 1.8), ("Lug_TipRound_R@Sketch1", 0.8), ("Lug_Front_A@Sketch1", 10)]),
     "SliderBody_OutPlateV2": (["Sketch1", "Sketch4", "Sketch6"],
                               [("NutStop_R@Sketch1", 3.2), ("NutStop_Round_R@Sketch1", 1.5), ("Corner_R@Sketch4", 5), ("Wall_X@Sketch4", 17.8)]),
+    "SliderBody_MidPlate2": (["Sketch1", "Sketch7"],
+                             [("NutStop_R@Sketch1", 3.2), ("NutStop_Round_R@Sketch1", 1.5), ("Corner_R@Sketch7", 5), ("Wall_X@Sketch7", 17.8)]),
     "TriggerLeft": (["Sketch1"], [("StopSlot_End_R@Sketch1", 2.3), ("StopSlot_Up_Y@Sketch1", 1.9), ("D1@Boss-Extrude1", None)])}
 assert not docs()
 rep = {}
