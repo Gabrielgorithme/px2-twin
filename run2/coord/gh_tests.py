@@ -50,6 +50,7 @@ NOT_THERE = {
     "px2_twin/web/3d/checks/test_browser_lock.py": "file locking of the machine's temp folder",
     **{f"tests/test_fe_{n}.py": _FE for n in ("dmesh", "export", "handle", "limb", "bow", "cock", "move", "superposition")},
     "px2_twin/web/3d/test_fe_tex.py": _FE,
+    "px2_twin/web/3d/test_string_wrap.py": "its only test is nightly, so nothing would run",
     **{f: _OLD for f in ("tests/test_cycle_contract.py", "px2_twin/twin/test_twinchk.py", "px2_twin/sims/slider_beam/test_per_slider.py",
                          "px2_twin/sims/latch_contact/test_trig03_rework4.py", "px2_twin/twin/test_build.py")},
     **{f"px2_twin/web/3d/test_{n}.py": _CARD for n in ("toy_lever", "toy_latch", "toy_2d", "toy_polish", "toy_accuracy",
