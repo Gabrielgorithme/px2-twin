@@ -1773,16 +1773,36 @@
    "audit": "full"
   },
   {
+   "id": "HANDLE-ERGO",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 6,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle: the best angle for the hand, and is it comfortable at all",
+   "spec": "run2/specs/HANDLE-ERGO.md",
+   "acceptance": [
+    "A folded angle with its band and a plain yes, no or yes-if on comfort for his likely postures, with read sources, compared with today's loop; clearances and the lock's load rechecked at that angle."
+   ],
+   "est_h": 2.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "HANDLE-DESIGN-1",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
    "priority": 5,
    "deps": [
-    "HANDLE-CONCEPT"
+    "HANDLE-CONCEPT",
+    "HANDLE-ERGO"
    ],
    "dep_reason": {
-    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around",
+    "HANDLE-ERGO": "the folded angle and the grip's lean the design is drawn at"
    },
    "tests": "tests/test_line_endings.py",
    "title": "Folding rear handle, option 1: stays closest to today",
@@ -1802,10 +1822,12 @@
    "needs_sw": "none",
    "priority": 5,
    "deps": [
-    "HANDLE-CONCEPT"
+    "HANDLE-CONCEPT",
+    "HANDLE-ERGO"
    ],
    "dep_reason": {
-    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around",
+    "HANDLE-ERGO": "the folded angle and the grip's lean the design is drawn at"
    },
    "tests": "tests/test_line_endings.py",
    "title": "Folding rear handle, option 2: wood grip, metal bones",
@@ -1825,10 +1847,12 @@
    "needs_sw": "none",
    "priority": 5,
    "deps": [
-    "HANDLE-CONCEPT"
+    "HANDLE-CONCEPT",
+    "HANDLE-ERGO"
    ],
    "dep_reason": {
-    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around",
+    "HANDLE-ERGO": "the folded angle and the grip's lean the design is drawn at"
    },
    "tests": "tests/test_line_endings.py",
    "title": "Folding rear handle, option 3: the boldest improvement",
@@ -1848,10 +1872,12 @@
    "needs_sw": "none",
    "priority": 5,
    "deps": [
-    "HANDLE-CONCEPT"
+    "HANDLE-CONCEPT",
+    "HANDLE-ERGO"
    ],
    "dep_reason": {
-    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around",
+    "HANDLE-ERGO": "the folded angle and the grip's lean the design is drawn at"
    },
    "tests": "tests/test_line_endings.py",
    "title": "Folding rear handle, option 4: free of his style, to compare",
