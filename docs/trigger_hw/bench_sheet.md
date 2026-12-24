@@ -182,6 +182,8 @@ centre/cheek layer steps a bull-nose cutter ≥ R0.25.
 
 ## 6. Handling (from SEAR-CAD Part D item 7, Gabriel 12-18, and NUT-CATCH-REAL)
 - **Letting the string down:** only on the cocking lever: no bolt, hold the lever, Fire, pull the trigger, ease the lever forward. Never by knocking the nut or pushing it dry.
+- **Cocked with a bolt on, and you don't want to shoot** (coordinator 12-24, the safest order we know; **not tried yet**): shoot it into the backstop anyway. Don't take the
+  bolt off by hand, and don't pull the lever: the carriage would hit the bolt (it meets it from about 10.4° of lever, `docs/bolt/carriage/HANG.md`).
 - **The bow hangs** (trigger pulled, string still back): treat it as loaded. Keep it pointed at the backstop, hands and face out of the string's path. Don't touch
   the nut, and don't knock anything whenever hands are near the string. Then one of the two orders below. After either: clean, grease, and pass test 11 again
   before the next shot.
@@ -197,7 +199,8 @@ centre/cheek layer steps a bull-nose cutter ≥ R0.25.
 ## 7. Card: is it really latched? (to keep with the bow)
 1. **Before:** bolt off, nut rolled fully open, finger off the trigger. Cock.
 2. **Lever still held back:** push the safety to Safe. It must go in all the way. If it refuses, the trigger is not home: let down on the lever.
-3. **Ease the lever forward a little:** the string must stay on the nut and the lever go slack. If the string follows the lever, take it back and let down. Only then a bolt.
+3. **Ease the lever forward a little:** the string must stay on the nut and the lever go slack. If the string follows the lever, take it back and let down.
+4. **Lever all the way home, only then a bolt.** It only fits with the lever home (10.4° or less; home is 7.0°, CAD geometry). With a bolt on, leave the lever alone.
 
 [1: NUT-CATCH-REAL. 2: SAFE-NEW F8, Safe cannot go in with the trigger pulled 0.5° or more past the frame zero (about 1.5° from rest). 3: hand reasoning, SAFE-REAL: line 2 checks
 the trigger only, line 3 checks that the nut carries the string. The review's third line, pulling the trigger on Safe, stays on the bench (7b).]
