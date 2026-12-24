@@ -1,19 +1,20 @@
 # TWINCODE-2: nine places where the twin showed a stale or wrong number or word, fixed
 
-## Result (session 1, 2026-12-23)
+## Result (session 2, 2026-12-24)
 Status: ready. The unread twin code and the changes since 12-22 in `web/3d/` and `twin/` were read. Nine findings fixed, six of
 them seen failing in a test on the old code (rows 1, 3 to 7). Five more are written down, not fixed.
 - Worst: after choosing another bolt, the strip and shot plots kept the old bolt's curves until the dense answer came, and for
   good if it failed. The nut's stress read "unloaded" while its own arrow showed 138-355 N (simulated).
 - Default view, colours and layout unchanged (opens on `p2_sized`).
-- **Not run after the fixes:** `test_ws2d.py`, `test_line_endings.py`, the browser half of `test_nut_share.py`, and
-  `test_toy_2d.py`, `test_toy_loads.py`, `test_toy_fe.py`, which cover files changed here. The session's test cap was reached
-  (22 of 20 min; about 10 were a timeout on a cold build).
-- Last full run of `test_twincode2.py`: 5 passed, 1 failed on my own wrong baseline. With that corrected, its five Play checks
-  passed from a script on my own server, not in the test runner.
-- That server ran the old `fe_fields.py`, whose Play packs were baked. These checks do not use the changed rule.
+- **The merge failure (5 of `test_validation.py`, "git not found") was not from the twin changes.** `gmsh.initialize` cuts the
+  process PATH (909 to 315 characters here), so git is lost for every later test in the same shard. Two test files on main
+  do it: `test_field_shape.py` and `test_inside_corners.py`; each was run before a git test and broke it.
+  `test_line_endings.py` failed with the same error in the merge run of 12-23 19:42.
+- Fix: `tools/process_env.py` puts the environment back, called in `field_shape.step_volume` and after each test in
+  `conftest.py`. `tests/test_process_env.py`: 2 of 3 failed before, 3 pass now. No check or threshold changed.
+- Session 2 touched no twin code. The browser tests were not run again here; the merge run's other four shards passed.
 - `fe_fields.py` is in the build cache key: the first Play test on this code bakes the packs again (over 17 min here).
-- Auditor first: `_off_the_nut` (`fe_fields.py`) with `offTheNut` (`toy/fe_live.js`), then `onPayload` (`ws/workstation.js`).
+- Auditor first: `conftest.py`, then `_off_the_nut` (`fe_fields.py`) with `offTheNut` (`toy/fe_live.js`).
 
 ## Findings fixed
 | # | How to reach it | Before | Now | Test |
@@ -55,6 +56,7 @@ Nothing found in: `twin/` `timeline_gaps`, `handover_bow`, `fe_light`, `ring`, `
 - 2026-12-23 Decided: a sample loads the nut when the holder is "carriage" and the nut's force is above 0; alternative a new holder word; why: no change to the timeline's contract.
 - 2026-12-23 Decided: Play's windows say no slider pressure is calculated; alternative compute one; why: that is a new feature.
 - 2026-12-23 Decided: the nut-share tests are a file of their own; alternative one file; why: they need no Play packs.
+- 2026-12-24 Decided: restore the environment after every test in `conftest.py`; alternative fix each gmsh caller; why: one of the two is not on this branch, and the next one would break a shard again.
 
 ## Next steps
 None.

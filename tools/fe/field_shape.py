@@ -77,6 +77,8 @@ def check(mesh_set: str | None = None, got: dict | None = None) -> list[str]:
 
 def step_volume(path) -> float:
     import gmsh
+
+    from tools import process_env
     gmsh.initialize()
     try:
         gmsh.option.setNumber("General.Terminal", 0)
@@ -85,6 +87,7 @@ def step_volume(path) -> float:
         return float(sum(gmsh.model.occ.getMass(3, t) for _, t in gmsh.model.getEntities(3)))
     finally:
         gmsh.finalize()
+        process_env.restore()     # gmsh cut this process's PATH: git would not be found after it
 
 
 def make_row(entry: dict, part: str, step: str | None = None, mesh_set: str | None = None, note: str = "",
