@@ -1,0 +1,510 @@
+{
+ "task": "CLOSER-CLEAR-CAD",
+ "made": "2026-12-24T16:09:56",
+ "script": "edit.py",
+ "script_sha256": "988a5ebc0de862d6a01c001fea39641f84738798eb0c5507e29371f8ba6d8673",
+ "backup": "PX2_backup_2026-12-24_CAD-SKETCH-SWEEP_run2.zip",
+ "state": "saved",
+ "ok": true,
+ "why": [],
+ "saved": [
+  "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+  "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT"
+ ],
+ "revision": "33.5.0",
+ "files": {
+  "Bearings/2x1 Oblong Slider Trimmed.SLDPRT": {
+   "changes": {
+    "features": {
+     "Boss-Extrude1": [
+      [
+       "Extrusion",
+       false
+      ],
+      null
+     ],
+     "Boss-Extrude2": [
+      [
+       "ICE",
+       false
+      ],
+      null
+     ],
+     "Boss_Collar": [
+      null,
+      [
+       "Extrusion",
+       false
+      ]
+     ],
+     "Boss_SlotBody": [
+      null,
+      [
+       "ICE",
+       false
+      ]
+     ],
+     "Cut-Extrude1": [
+      [
+       "ICE",
+       false
+      ],
+      null
+     ],
+     "Fillet2": [
+      [
+       "Fillet",
+       false
+      ],
+      null
+     ],
+     "Sketch1": [
+      [
+       "ProfileFeature",
+       false
+      ],
+      null
+     ],
+     "Sketch2": [
+      [
+       "ProfileFeature",
+       false
+      ],
+      null
+     ],
+     "Sketch_Outline": [
+      null,
+      [
+       "ProfileFeature",
+       false
+      ]
+     ]
+    },
+    "dims": {
+     "Body_L@Boss_SlotBody@2x1 Oblong Slider Trimmed.Part": [
+      null,
+      4.0
+     ],
+     "Bore_D@Sketch_Outline@2x1 Oblong Slider Trimmed.Part": [
+      null,
+      3.0
+     ],
+     "Collar_D@Sketch_Outline@2x1 Oblong Slider Trimmed.Part": [
+      null,
+      5.1
+     ],
+     "Collar_T@Boss_Collar@2x1 Oblong Slider Trimmed.Part": [
+      null,
+      1.0
+     ],
+     "D1@Boss-Extrude1@2x1 Oblong Slider Trimmed.Part": [
+      1.0,
+      null
+     ],
+     "D1@Boss-Extrude2@2x1 Oblong Slider Trimmed.Part": [
+      4.0,
+      null
+     ],
+     "D1@Cut-Extrude1@2x1 Oblong Slider Trimmed.Part": [
+      10.0,
+      null
+     ],
+     "D1@Fillet2@2x1 Oblong Slider Trimmed.Part": [
+      0.5,
+      null
+     ],
+     "D1@Sketch1@2x1 Oblong Slider Trimmed.Part": [
+      2.05,
+      null
+     ],
+     "D2@Sketch1@2x1 Oblong Slider Trimmed.Part": [
+      1.8,
+      null
+     ],
+     "D3@Sketch1@2x1 Oblong Slider Trimmed.Part": [
+      3.0,
+      null
+     ],
+     "D4@Sketch1@2x1 Oblong Slider Trimmed.Part": [
+      6.0,
+      null
+     ],
+     "Nose_Centres@Sketch_Outline@2x1 Oblong Slider Trimmed.Part": [
+      null,
+      0.9
+     ],
+     "Nose_R@Sketch_Outline@2x1 Oblong Slider Trimmed.Part": [
+      null,
+      2.05
+     ]
+    },
+    "volume_mm3": [
+     72.844,
+     52.655
+    ],
+    "mass_g": [
+     0.0903,
+     0.0653
+    ],
+    "box_mm": [
+     [
+      -2.05,
+      -3.0,
+      -1.0,
+      3.0,
+      3.0,
+      4.0
+     ],
+     [
+      -2.55,
+      -2.55,
+      -1.0,
+      2.55,
+      2.55,
+      4.0
+     ]
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "iglidur W300": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "Sketch_Outline": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss_Collar": [
+      "Extrusion",
+      false
+     ],
+     "Boss_SlotBody": [
+      "ICE",
+      false
+     ],
+     "Sketch1<3>": [
+      "ProfileFeature",
+      false
+     ],
+     "Point1": [
+      "RefPoint",
+      false
+     ]
+    },
+    "dims": {
+     "Nose_R@Sketch_Outline@2x1 Oblong Slider Trimmed.Part": 2.05,
+     "Nose_Centres@Sketch_Outline@2x1 Oblong Slider Trimmed.Part": 0.9,
+     "Bore_D@Sketch_Outline@2x1 Oblong Slider Trimmed.Part": 3.0,
+     "Collar_D@Sketch_Outline@2x1 Oblong Slider Trimmed.Part": 5.1,
+     "Collar_T@Boss_Collar@2x1 Oblong Slider Trimmed.Part": 1.0,
+     "Body_L@Boss_SlotBody@2x1 Oblong Slider Trimmed.Part": 4.0
+    },
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 52.655,
+    "mass_g": 0.0653,
+    "com_mm": [
+     -0.0,
+     0.0,
+     1.3657
+    ],
+    "material": "iglidur W300",
+    "box_mm": [
+     -2.55,
+     -2.55,
+     -1.0,
+     2.55,
+     2.55,
+     4.0
+    ]
+   }
+  },
+  "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT": {
+   "changes": {
+    "volume_mm3": [
+     72.844,
+     52.655
+    ],
+    "mass_g": [
+     0.0903,
+     0.0653
+    ],
+    "box_mm": [
+     [
+      -2.05,
+      -3.0,
+      -4.0,
+      3.0,
+      3.0,
+      1.0
+     ],
+     [
+      -2.55,
+      -2.55,
+      -4.0,
+      2.55,
+      2.55,
+      1.0
+     ]
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "iglidur W300": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "2x1 Oblong Slider Trimmed_Mirrored": [
+      "MirrorStock",
+      false
+     ],
+     "Surface Bodies1": [
+      "FeatSurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies1": [
+      "FeatSolidBodyFolder",
+      false
+     ],
+     "Axes1": [
+      "RefAxisFtrFolder",
+      false
+     ],
+     "Axes1___EndTag___": [
+      "FtrFolder",
+      false
+     ],
+     "Planes1": [
+      "RefPlaneFtrFolder",
+      false
+     ],
+     "Planes1___EndTag___": [
+      "FtrFolder",
+      false
+     ],
+     "Sketches1": [
+      "ProfileFtrFolder",
+      false
+     ],
+     "Sketches1___EndTag___": [
+      "FtrFolder",
+      false
+     ],
+     "Folder4": [
+      "RefPointFtrFolder",
+      false
+     ],
+     "Folder4___EndTag___": [
+      "FtrFolder",
+      false
+     ]
+    },
+    "dims": {},
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 52.655,
+    "mass_g": 0.0653,
+    "com_mm": [
+     -0.0,
+     0.0,
+     -1.3657
+    ],
+    "material": "iglidur W300",
+    "box_mm": [
+     -2.55,
+     -2.55,
+     -4.0,
+     2.55,
+     2.55,
+     1.0
+    ]
+   }
+  }
+ },
+ "edit_returned": null,
+ "end": {
+  "Bearings/2x1 Oblong Slider Trimmed.SLDPRT": "e29fe7cec1435dada872a48d471229fb75a6a5c88c66524ed28babc665394479",
+  "Bearings/Mirror2x1 Oblong Slider Trimmed.SLDPRT": "66b5295a3b2987ce3ad4dad7c889323d40e161fd3af83e08bbf6d8e7ea1b60ed"
+ }
+}
