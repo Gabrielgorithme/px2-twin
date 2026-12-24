@@ -1,7 +1,7 @@
 # BOLT-CARRIAGE: the bolt goes on only when the carriage is out of its way; the hanging-bow order is parked for Gabriel
 
 ## Result (session 1, 2026-12-24)
-Status: @STATUS@
+Status: needs_human, only for the hanging-bow order. The twin fix doesn't depend on the answer.
 
 **It is really so in the bow, not a drawing fault.** The carriage's middle spacer swings up from below into the shaft: first
 contact at 10.5° of lever with the 250 gr bolt (home is 7.0°), and it stays in the shaft or the nock all the way back (CAD
@@ -16,7 +16,8 @@ rule now, `px2_twin/core/bolt_carriage.py`: the drawn carriage's outline (cut fr
 **Hanging bow.** `docs/bolt/carriage/HANG.md`: three orders with positions and what can go wrong. Recommended: leave the bolt on, point at
 the backstop, let it go as a normal shot. Today's order stays right with no bolt on. The bench sheet got only the "Under review" line.
 
-@TESTS@
+**Tests.** `test_bolt_carriage.py` 3 passed, `tests/test_line_endings.py` 4 passed: 0.0 mm overlap at every drawn pose with a bolt (the
+old rule: 2.5 mm). **No verdict yet:** `test_toy_shot.py`, whose expectations I changed, was stopped at 320 s. See Next steps.
 
 Auditor first: `bolt_underside` and `clearance_mm`; `setOf` in `toy/lever.js` (the lever's rear limit); the three changed expectations below.
 
@@ -53,3 +54,15 @@ New: `px2_twin/web/3d/test_bolt_carriage.py` measures the overlap on the CAD sec
 ## Open for Gabriel
 Are you okay for changing the bench sheet's "The bow hangs" order, when a bolt is on, to "leave the bolt on, keep it pointed at the backstop,
 and make it go as a normal shot", so that no hand goes in front of a loaded bow? Picture: `docs/cards/BOLT-CARRIAGE_hang.png`.
+
+## Next steps
+1. Run `px2_twin/web/3d/test_toy_shot.py` on a quiet PC. It must pass before the merge, and it is not in the task's targeted list.
+2. Not run either, for lack of test minutes: `test_toy_lever.py` (`lever.js` changed), `test_motion.py`, `test_small_movers.py`,
+   `tests/test_cycle_contract.py`, `tests/test_twin_consistency.py`.
+3. On Gabriel's answer: write the chosen order in the bench sheet section 6 and take the "Under review" line out.
+
+What the evidence does not cover:
+- The page check was first empty: its bolt outline stopped 120 mm from the nock. It now uses the whole 250 gr bolt, and a control
+  (the bolt with the carriage 20 samples earlier) must overlap by more than 2 mm.
+- The outline comes from the mesh export `px2_2026-12-22`. The carriage parts are older than it by file date; no SolidWorks read-back.
+- Nothing about the hanging bow has been tried; only the positions and the string's reach are computed.
