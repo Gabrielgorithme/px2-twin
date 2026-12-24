@@ -1,0 +1,30 @@
+# HANDLE-DESIGN-4: the folding handle, option 4: free of his style
+
+## Why
+Gabriel 12-23 ~22:57: "incorporating the folding handle ... to avoid having the handleSwivel thing and the rear cocking handle which is too small. The idea I chose is having the handle fold back and up". Then: "First , a concept with the structural parts and mechanical needs laid out; what needs to be what thickness to be strong enough, how it snaps shut and stays snug etc. Then a design that keeps the current aesthetic and maybe improves on it. Then I validate. Then cad and so on". And: "Until I validate, develop in parallel several options so i can pick and select" (Gabriel 12-23 ~23:05). This is the second step, one of four options drawn at the same time. **It ends with his validation: no CAD, no twin work follows by itself.**
+
+## Inputs to use, not re-derive
+- HANDLE-CONCEPT: `docs/handles/fold/CONCEPT.md` (parts, thicknesses, latch, stops): the structure stays; what he said on it, if anything, in `docs/handoffs/HANDLE-CONCEPT.md` or the lock.
+- Today's look: HandleLeft/Right, HandleMiddle, TopHandle, Tensioner, risers, plates and limbs in the newest export; the twin's materials and colours.
+
+## Lock lines
+DESIGN_LOCK rule 2 (looks are his): this option is free by his own request, to compare; "His shop"; internal corners R1.1 or more.
+
+## Steps
+1. **This task's direction: forget his style, do your best.** Gabriel 12-24 ~01:20: "I did make the handles way wider for the lever to go through it, it's terrible ergonomically. The folding handle eliminates that constraint so we can, keeping my style, make it thinner. Another agent's task will be to not keep my style and just do their best so I can compare and see if it gives me ideas". This is the comparison piece: the best folding rear handle you can design for this bow, as a good product designer and a good engineer would, with your own outline, proportions, surfaces, material mix and details. Do not read the other options' folders, and do not imitate today's handle. Three quick, clearly different directions first (rough 3D or outline, half an hour in all), pick the strongest, say in one line why, and keep the other two as small pictures: they may give him ideas.
+2. Start from the hand, not from the bow. Down: rake, reach to the trigger, palm swell, web of the hand, thumb rest, room for four fingers. Folded: what the holding hand pulls against. `docs/handles/HANDLE_SKETCHES.md` has the hand data (25 to 40 mm wide, 100 to 125 mm around; today 47.1 mm wide and 148 to 168 mm around, only because the lever had to pass through it).
+3. Free: every outline, the lock (any of the concept's three, or a better one you size to the same loads), the cheeks below the plate stack, the rear cover, wood or metal. Not free: it folds back and up as he chose, the concept's loads and thicknesses (or your own sizing to u 0.85 or less), 2 mm to the arm's sweep, hand room, HandleMiddle's and the plate stack's jobs, the trigger, the Tensioner, what sits on frozen parts. Machinable in his shop (wood and 7075, 3-axis; no 3D printing unless you make the case), set-ups counted, bought parts from stock. One finished design, on the concept's shared interface where you keep it, so he can take parts of it.
+4. Check what the styling changed: thinnest section of each structural part against the concept, and solve again where it got thinner.
+5. For him: clean 3D stills in the bow's real materials (rear three-quarter down and folded, side, a close-up of the latch, one with the hand), a short motion of folding and locking with the lock in a cutaway, and the two directions not taken, small, beside today's rear end. Little text. **Same cameras, light, size and names for all four options**: use `docs/handles/fold/render.py` (from HANDLE-CONCEPT), so the coordinator can put them side by side. The coordinator asks him.
+
+## Output
+`docs/handles/fold/option4/`: `DESIGN.md` (one page), solids (STEP) built from named round dimensions so the later CAD is easy, the pictures and motion.
+
+## Done when
+The option is shown with real shapes, checked against the concept and the arm's sweep, with its good and bad points in three lines. The coordinator asks it; CAD tasks are written only after his answer.
+
+## Size and budget
+- Size: 3.5 agent-hours. Test budget: 5 min. Memory class: light. needs_sw: none. Audit tier hint: full
+
+## Out of scope; stop and park if
+His CAD, the twin, buying.

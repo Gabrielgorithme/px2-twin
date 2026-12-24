@@ -1842,6 +1842,29 @@
    "audit": "full"
   },
   {
+   "id": "HANDLE-DESIGN-4",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 4: free of his style, to compare",
+   "spec": "run2/specs/HANDLE-DESIGN-4.md",
+   "acceptance": [
+    "One finished option as real 3D shapes, the designer's own style, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CAD-SKETCH-SWEEP",
    "tier": 2,
    "mode": "auto",
