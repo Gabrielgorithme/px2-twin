@@ -128,38 +128,43 @@ def edges_at(gmsh, z, vol):
 RAMP = (-215.99, 5.9, 12.0)      # the block's underside behind x -215.99: a round of R12 about this x, z (Fillet25)
 
 
-def clear_plates(occ, x_end, low, tilt):
-    """What the added metal must leave free: today's underside for y < 11.1 (MidPlate2), a plane 0.35 above OutPlateV2's sloping edge
-    (z 17.23 at x -215, 0.49 per mm; mesh set 12-21) for y < 12.9, and today's R1.5 round for x > x_end, run out at 45 deg."""
-    def slab(pts, y0, y1):
-        q = [occ.addPoint(x, y0, z) for x, z in pts]
-        f = occ.addPlaneSurface([occ.addCurveLoop([occ.addLine(a, b) for a, b in zip(q, q[1:] + q[:1])])])
-        return [e for e in occ.extrude([(2, f)], 0, y1 - y0, 0) if e[0] == 3]
-    zl = lambda x: 17.58 + 0.49 * (x + 215.0)  # noqa: E731
-    x1 = -215.0 + (17.9 - 17.58) / 0.49
-    plate = slab([(-230.0, 0.0), (-230.0, zl(-230.0)), (x1, 17.9), (-195.0, 17.9), (-195.0, 0.0)], 9.0, 12.9)
-    ramp = slab([(-240.0, 0.0), (-240.0, 17.9), (-195.0, 17.9), (-195.0, 0.0)], 9.0, 11.1)
-    tail = occ.addBox(-240, -1, 0, 240 + RAMP[0], 30, 30)
-    k = math.hypot(1.0, tilt)                                    # the same round about an axis that tilts, its top at z 17.9 for y 10.6
-    rnd = occ.addCylinder(RAMP[0], -19.4, RAMP[1] + RAMP[2] * (1 - k) + 30 * tilt, 0, 50.0, -50.0 * tilt, RAMP[2])
-    if tilt:
-        occ.remove(ramp, recursive=True)
-        ramp = slab([(-240.0, 0.0), (-240.0, 17.9), (RAMP[0] - 0.05, 17.9), (RAMP[0] - 0.05, 0.0)], 9.0, 12.8)
-    tail, _ = occ.cut([(3, tail)], [(3, rnd)])
-    ramp, _ = occ.cut(ramp, tail)
-    old = slab([(x_end, 17.9), (-195.0, 17.9), (-195.0, 9.9), (x_end - 8.0, 9.9)], 9.0, 13.9)
-    cove, _ = occ.cut([(3, occ.addBox(-240, 12.4, 16.4, 60, 1.5, 1.5))], [(3, occ.addCylinder(-240, 12.4, 16.4, 60, 0, 0, 1.5))])
-    old, _ = occ.cut(old, cove)
-    return plate + (ramp if low else []) + old
+def under_void(occ, slope, Rc, rise, zt=17.85, Ra=0.0):
+    """What stays free under the new corner: today's flat underside with its R1.5 along the wing, less the metal added, whose section
+    goes down along `slope` from (y 10.6, z zt at x -218) into a round Rc tangent to the wing's face y 13.9. The section is swept along
+    a line that climbs `rise` per mm of x: about as the block's own underside (MidPlate2) and OutPlateV2's edge (0.49) do, so the metal
+    runs out into today's underside by itself. Ra: the slope starts level at the block's side, y 10.5, with a round Ra."""
+    th = math.atan(slope)
+    y0 = 10.5 + Ra * math.tan(th / 2) if Ra else 10.6            # where level and slope would meet
+    yt = 13.9 - Rc + Rc * math.sin(th)
+    x = -230.0
+    z0 = zt + rise * (x + 218.0)
+    z = z0 - slope * (yt - y0)
+    zc = z - Rc * math.cos(th)
+    ya = 9.0                                                     # the sloping line is drawn on past y 10.6
+    q = [occ.addPoint(x, y, h) for y, h in ((ya, z0 if Ra else z0 + slope * (y0 - ya)), (yt, z), (13.9, zc), (13.9, 0.0), (ya, 0.0))]
+    if Ra:
+        a, b = occ.addPoint(x, 10.5, z0), occ.addPoint(x, 10.5 + Ra * math.sin(th), z0 - Ra * (1 - math.cos(th)))
+        first = [occ.addLine(q[0], a), occ.addCircleArc(a, occ.addPoint(x, 10.5, z0 - Ra), b), occ.addLine(b, q[1])]
+    else:
+        first = [occ.addLine(q[0], q[1])]
+    c = first + [occ.addCircleArc(q[1], occ.addPoint(x, 13.9 - Rc, zc), q[2])] + [occ.addLine(q[i], q[(i + 1) % 5]) for i in (2, 3, 4)]
+    new = [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(c)]))], 30.0, 0, 30.0 * rise) if e[0] == 3]
+    q = [occ.addPoint(-229.0, y, h) for y, h in ((9.5, 17.9), (12.4, 17.9), (13.9, 16.4), (13.9, 5.0), (9.5, 5.0))]
+    c = [occ.addLine(q[0], q[1]), occ.addCircleArc(q[1], occ.addPoint(-229.0, 12.4, 16.4), q[2])] + [occ.addLine(q[i], q[(i + 1) % 5]) for i in (2, 3, 4)]
+    old = [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(c)]))], 28.0, 0, 0) if e[0] == 3]
+    v, _ = occ.intersect(old, new)
+    if len(v) != 1:
+        raise RuntimeError(f"void {v}")
+    return v
 
 
-def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, fit=None, tilt=0.0):
+def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, under=None, last=False):
     """Plate's rear inside corner (between the block's side y 10.5 and the wing's rear edge) with radius R in place of R3.25. dip: the
     round cuts this deep into the block's side, so that it need not reach under the handle's nose. Edge under it rounded r_edge.
     ramp: the block's rounded underside carries on under the new corner, so no step is left at the block's side (low: this much lower).
     rcove: round between the plate's underside and the wing under it (R1.5 today).
-    tilt: the step this leaves beside MidPlate2 (y 10.6) slopes down by this per mm of y instead of standing upright.
-    fit: x where the larger round ends; from there on, and next to MidPlate2 and OutPlateV2, the added metal is trimmed to clear them."""
+    last: the lower edge is rounded once the corner is in place, so its round runs on where the corner dips into the block.
+    under: arguments of under_void, in place of ramp, rcove and low."""
     occ = gmsh.model.occ
     e = (REAR[1] - REAR[0]) / np.hypot(*(REAR[1] - REAR[0]))
     n = np.array([-e[1], e[0]])                                  # out of the metal
@@ -180,32 +185,34 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     void = occ.addBox(-230, 0, 5, 30, 13.9, 12.9)
     cove = occ.addBox(-230, 13.9 - rcove, 17.9 - rcove, 30, rcove, rcove)
     cyl = occ.addCylinder(-230, 13.9 - rcove, 17.9 - rcove, 30, 0, 0, rcove)
-    if ramp:
+    if ramp and not under:
         void = [(3, void)]
         tail = occ.addBox(-240, -1, 0, 240 + RAMP[0], 30, 30)
         rnd = occ.addCylinder(RAMP[0], -1, RAMP[1] - low, 0, 30, 0, RAMP[2])
         tail, _ = occ.cut([(3, tail)], [(3, rnd)])
         void, _ = occ.cut(void, tail)
         void = void[0][1]
-    cv, _ = occ.cut([(3, cove)], [(3, cyl)])
-    void, _ = occ.cut([(3, void)], cv)
+    if under:
+        void = under_void(occ, **under)
+    else:
+        cv, _ = occ.cut([(3, cove)], [(3, cyl)])
+        void, _ = occ.cut([(3, void)], cv)
     pr, _ = occ.cut(pr, void)
     occ.synchronize()
-    # the chain of edges under and behind the round: on the rear profile, facing down or in
-    chain = []
-    for d, t in gmsh.model.getBoundary(gmsh.model.getBoundary(pr, oriented=False), combined=False, oriented=False):
-        lo, hi = gmsh.model.getParametrizationBounds(1, t)
-        q = np.array([gmsh.model.getValue(1, t, [lo[0] + s * (hi[0] - lo[0])]) for s in (0.1, 0.5, 0.9)])
-        on_arc = np.abs(np.hypot(q[:, 0] - c[0], q[:, 1] - c[1]) - R) < 1e-3
-        on_line = np.abs((q[:, :2] - REAR[0]) @ n) < 1e-3
-        under = (q[:, 2] < 17.901) & (q[:, 1] < 13.95) & (q[:, 2] > 13.46)
-        if (on_arc | on_line).all() and under.all() and t not in chain:
-            chain.append(t)
-    if r_edge:
-        pr = occ.fillet([pr[0][1]], chain, [r_edge], removeVolume=True)
-    if fit is not None:
-        pr, _ = occ.cut(pr, clear_plates(occ, fit, low, tilt))
-        occ.synchronize()
+    def round_edge(v):
+        """The chain of edges under and behind the round: on the rear profile, facing down or in."""
+        chain = []
+        for d, t in gmsh.model.getBoundary(gmsh.model.getBoundary(v, oriented=False), combined=False, oriented=False):
+            lo, hi = gmsh.model.getParametrizationBounds(1, t)
+            q = np.array([gmsh.model.getValue(1, t, [lo[0] + s * (hi[0] - lo[0])]) for s in (0.1, 0.5, 0.9)])
+            on_arc = np.abs(np.hypot(q[:, 0] - c[0], q[:, 1] - c[1]) - R) < 1e-3
+            on_line = np.abs((q[:, :2] - REAR[0]) @ n) < 1e-3
+            under = (q[:, 2] < 17.901) & (q[:, 1] < 13.95) & (q[:, 2] > 13.46)
+            if (on_arc | on_line).all() and under.all() and t not in chain and np.ptp(q[:, :2], axis=0).max() > 1e-3:
+                chain.append(t)
+        return occ.fillet([v[0][1]], chain, [r_edge], removeVolume=True)
+    if r_edge and not last:
+        pr = round_edge(pr)
     # take the old corner out and put the new one in
     box = [("line", (np.array([-225.5, 10.5]), np.array([inn, 10.5]))), ("line", (np.array([inn, 10.5]), np.array([inn, 16.1]))),
            ("line", (np.array([inn, 16.1]), np.array([-225.5, 16.1]))), ("line", (np.array([-225.5, 16.1]), np.array([-225.5, 10.5])))]
@@ -216,6 +223,9 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     if dip:
         w, _ = occ.cut(w, [(3, occ.addCylinder(c[0], c[1], 5.0, 0, 0, 25.0, R))])
     occ.synchronize()
+    if r_edge and last:
+        w = round_edge(w)
+        occ.synchronize()
     return w
 
 

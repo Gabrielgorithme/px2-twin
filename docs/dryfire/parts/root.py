@@ -20,16 +20,16 @@ S = lambda **c: dict(rs=4.05, rn=13.0, drop=2.0, corner=c)  # noqa: E731
 CASES = {"cad": dict(plain=True), "cad_mine": dict(plain=True, corner=dict(R=3.25)), "r325": S(R=3.25), "r6": S(R=6.0, dip=0.5), "r7": S(R=7.0, dip=0.6),
          "r6c3": S(R=6.0, dip=0.5, rcove=3.0), "r6c3e25": S(R=6.0, dip=0.5, rcove=3.0, r_edge=2.5), "r6c3e35": S(R=6.0, dip=0.5, rcove=3.0, r_edge=3.5), "r6c4e3": S(R=6.0, dip=0.5, rcove=4.0, r_edge=3.0), "r6c3e2": S(R=6.0, dip=0.5, rcove=3.0, r_edge=2.0), "r6c4": S(R=6.0, dip=0.5, rcove=4.0), "r7d4c3": S(R=7.0, dip=0.4, rcove=3.0), "r7d8c3": S(R=7.0, dip=0.8, rcove=3.0), "r6c3d1": S(R=6.0, dip=1.0, rcove=3.0), "r6c4n14d3": dict(rs=4.05, rn=14.0, drop=3.0, corner=dict(R=6.0, dip=0.5, rcove=4.0)), "r8c4": S(R=8.0, dip=0.7, rcove=4.0), "r7c4": S(R=7.0, dip=0.5, rcove=4.0), "r6c5": S(R=6.0, dip=0.5, rcove=5.0), "r6c4l1": S(R=6.0, dip=0.5, rcove=4.0, low=1.0), "r6c4l2": S(R=6.0, dip=0.5, rcove=4.0, low=2.0), "r5c4": S(R=5.0, dip=0.5, rcove=4.0), "r6d8c4": S(R=6.0, dip=0.8, rcove=4.0), "a": S(R=6.0, dip=0.45, rcove=4.0, low=1.0), "b": S(R=6.0, dip=0.55, rcove=4.0, low=1.5), "c": S(R=5.0, dip=0.4, rcove=4.0, low=1.2), "p": dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, corner=dict(R=6.0, dip=0.5, rcove=4.0)), "p1": dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, corner=dict(R=6.0, dip=0.5, rcove=4.0, low=0.5)), "p2": dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, corner=dict(R=6.0, dip=0.5, rcove=4.0, r_edge=2.0)), "p3": dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, corner=dict(R=6.0, dip=0.5, rcove=3.5, low=0.7)), "p4": dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, corner=dict(R=6.0, dip=0.5, rcove=4.0, r_edge=1.2, low=1.0)), "r7c3": S(R=7.0, dip=0.6, rcove=3.0), "r6c3e1": S(R=6.0, dip=0.5, rcove=3.0, r_edge=0.8), "r6e1": S(R=6.0, dip=0.5, r_edge=1.0), "r6e2": S(R=6.0, dip=0.5, r_edge=2.0)}
 
-P5 = lambda drop=4.0, top_r=0.0, **c: dict(top_r=top_r, rs=4.05, rn=14.0, drop=drop, blend=8.0, relief=0.6 if drop > 3.5 else 0.0, corner=dict(dict(R=6.0, dip=0.5, rcove=4.0, r_edge=1.2, low=1.0, fit=-216.5), **c))  # noqa: E731
-CASES |= {"q1": P5(), "q2": P5(low=2.0), "q3": P5(fit=-215.5), "q4": P5(tilt=0.6), "q5": P5(tilt=0.8, fit=-215.5), "q6": P5(tilt=0.5, low=0.8), "q7": P5(tilt=0.6, r_edge=1.5),
-          "s3": P5(top_r=4.0), "s4": P5(top_r=4.0, tilt=0.6), "s5": P5(top_r=4.0, tilt=0.8, fit=-215.5), "s6": P5(top_r=4.0, tilt=0.5, low=0.8, fit=-216.3), "s7": P5(top_r=4.0, tilt=0.6, r_edge=1.5, fit=-216.3)}
+P6 = lambda R=6.0, dip=0.5, r_edge=1.2, last=False, **u: dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, relief=0.6, top_r=4.0,  # noqa: E731
+                                                  corner=dict(R=R, dip=dip, r_edge=r_edge, **(dict(last=True) if last else {}), under=dict(dict(slope=0.6, Rc=4.0, rise=0.35), **u)))
+CASES |= {"v3": P6(r_edge=1.0), "z2": P6(r_edge=1.0, zt=17.88, slope=0.5), "z4": P6(r_edge=1.0, zt=17.88, slope=0.5, dip=0.7)}
 
 
 def build(gmsh, **p):
     G.wing(gmsh, **p)
 
 
-def case(name, p, h=0.35, Ts=5050.0, h_root=0.0):
+def case(name, p, h=0.35, Ts=5050.0, h_root=0.0, tip=False):
     from tools import fe
     zb = G.Z_BOT - p.get("drop", 0.0)
     rs = p.get("rs", 3.05)
@@ -38,9 +38,9 @@ def case(name, p, h=0.35, Ts=5050.0, h_root=0.0):
     ct, cb = K + (rs + 1.5) * D, K - (rs + 1.5) * D
     P = Ts * (20.0 - zm) / (2 * (rs + 1.5))
     d3 = [D[0], D[1], 0.0]
-    return dict(name=name, geometry={"py": "docs.dryfire.parts.root:build", "args": p, "cache_tag": "r5"}, material="7075-T6", h=2.0, curvature=0, clamp_skip=1.4, converge=False,
+    return dict(name=name, geometry={"py": "docs.dryfire.parts.root:build", "args": p, "cache_tag": "r6"}, material="7075-T6", h=2.0, curvature=0, clamp_skip=1.4, converge=False,
                 second_order_linear=1, high_order_optimize=0, peak_in={"box": [[-223.5, 10.3, 14.5], [-215, 18, 23.1]]},
-                refine=[dict(at=[-215.8, 20.2, 18.2], r=1.2, h=h_root)] * bool(h_root) + [dict(at=[-218.9, 12.5, 18.6], r=3.0, h=h), dict(at=[-216, 13, 17.5], r=7.0, h=1.0), dict(at=[K[0], K[1], 14.0], r=9.0, h=1.2)],
+                refine=[dict(at=[-220.0, 10.6, 17.5], r=1.0, h=h)] * tip + [dict(at=[-215.8, 20.2, 18.2], r=1.2, h=h_root)] * bool(h_root) + [dict(at=[-218.9, 12.5, 18.6], r=3.0, h=h), dict(at=[-216, 13, 17.5], r=7.0, h=1.0), dict(at=[K[0], K[1], 14.0], r=9.0, h=1.2)],
                 fix=[fe.fix(fe.plane("y", G.Y_SYM), "y"), fe.fix({"plane": ["y", 10.5], "box": [[-251, 10.4, 13.0], [-224.5, 10.6, 23.5]]})],
                 loads=[fe.bearing({"box": [[K[0] - rs - 0.4, K[1] - rs - 0.4, zb + 0.5], [K[0] + rs + 0.4, K[1] + rs + 0.4, 17.55]], "normal": [-D[0], -D[1], 0.0]}, [Ts * v for v in d3]),
                        fe.force({"plane": ["z", 18.0], "ball": [ct[0], ct[1], 18.0, 2.5]}, [0, 0, -P]), fe.force({"plane": ["z", zb], "ball": [cb[0], cb[1], zb, 2.5]}, [0, 0, P])])
@@ -52,7 +52,7 @@ def main():
     out = HERE / "root.json"
     for a in sys.argv[1:]:
         n, *f = a.split(":")
-        c = case("DPR_" + a.replace(":", "_"), CASES[n], 0.2 if f == ["f"] else 0.35, h_root=0.35 if f == ["t"] else 0.0)
+        c = case("DPR_" + a.replace(":", "_"), CASES[n], 0.2 if f == ["f"] else 0.35, h_root=0.35 if f == ["t"] else 0.0, tip=f == ["f"])
         if not fe.is_cached(c, where="local"):
             wait_for_memory(1.1, hold_s=5)
         r = fe.solve(c, where="local", quiet=False, timeout_s=1500)

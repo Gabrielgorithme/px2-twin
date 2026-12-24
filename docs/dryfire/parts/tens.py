@@ -22,11 +22,11 @@ from docs.tens_resolve.slot_contact import cases as sc
 HERE = Path(__file__).resolve().parent
 D = sc.D
 GAP = 0.05
-RS, RC, LS, DK, K_HEAD = 4.0, 2.387, 12.0, 6.5, 5.5
+RS, RC, DK, K_HEAD = 4.0, 2.387, 6.5, 5.5                       # ls: shoulder's length, 12 or 16
 T = np.array([-D[1], D[0]])
 
 
-def joint(gmsh, zt, zb, delta, knob_r=7.5, bore=4.05, kc=0.0):
+def joint(gmsh, zt, zb, delta, knob_r=7.5, bore=4.05, kc=0.0, ls=12.0):
     """Knob and screw. zt: knob's top face, zb: wing's underside."""
     occ = gmsh.model.occ
     s = G.F + GAP * D
@@ -37,20 +37,20 @@ def joint(gmsh, zt, zb, delta, knob_r=7.5, bore=4.05, kc=0.0):
         o = 0.2
         knob, _ = occ.cut(knob, [(3, occ.addCone(k[0], k[1], 18.0 - o, 0, 0, kc + o, bore + kc + o, bore)), (3, occ.addCone(k[0], k[1], zt - kc, 0, 0, kc + o, bore, bore + kc + o))])
     x, y = s
-    ze = zt - LS
+    ze = zt - ls
     if ze < zb + 0.05:
         raise RuntimeError(f"the shoulder (ends z {ze}) would bottom on the washer (z {zb})")
-    parts = [(3, occ.addCylinder(x, y, ze, 0, 0, LS, RS)), (3, occ.addCylinder(x, y, zt, 0, 0, K_HEAD, DK)),
+    parts = [(3, occ.addCylinder(x, y, ze, 0, 0, ls, RS)), (3, occ.addCylinder(x, y, zt, 0, 0, K_HEAD, DK)),
              (3, occ.addCylinder(x, y, zb - 6.5, 0, 0, ze - zb + 6.5, RC)), (3, occ.addCylinder(x, y, zb - 6.5, 0, 0, 5.0, 5.0))]
     ring, _ = occ.cut([(3, occ.addCylinder(x, y, zb - 1.5, 0, 0, 1.5 + delta, 6.0))], [(3, occ.addCylinder(x, y, zb - 1.5, 0, 0, 2.0, 3.2))])
     steel, _ = occ.fuse(parts[:1], parts[1:] + ring)
     return knob, steel
 
 
-def build(gmsh, zt=22.0, delta=0.03, bore=4.05, kc=0.0, **p):
+def build(gmsh, zt=22.0, delta=0.03, bore=4.05, kc=0.0, ls=12.0, **p):
     occ = gmsh.model.occ
     w = G.wing(gmsh, **p)
-    knob, steel = joint(gmsh, zt, G.Z_BOT - p.get("drop", 0.0), delta, bore=bore, kc=kc)
+    knob, steel = joint(gmsh, zt, G.Z_BOT - p.get("drop", 0.0), delta, bore=bore, kc=kc, ls=ls)
     occ.synchronize()
     if len(knob) != 1 or len(steel) != 1:
         raise RuntimeError(f"joint bodies {knob} {steel}")
@@ -63,7 +63,7 @@ def build(gmsh, zt=22.0, delta=0.03, bore=4.05, kc=0.0, **p):
         raise RuntimeError(f"body order {new}")
 
 
-def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep=False, inc=1.0, wrap=False, hk=0.9, bore=4.05, kc=0.0, tag="v1", root=False):
+def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep=False, inc=1.0, wrap=False, hk=0.9, bore=4.05, kc=0.0, tag="v1", root=False, ls=12.0):
     """h: slot edge; hc: rear corner; hk: knob. wrap: the cord presses the same all round the back half of the groove, else cos law."""
     from tools import fe
     zb = G.Z_BOT - shape.get("drop", 0.0)
@@ -82,7 +82,7 @@ def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep
         wing["plastic"] = sc.PLASTIC
     c = dict(name=name, h=2.5, curvature=0, clamp_skip=1.4, converge=False, second_order_linear=1, high_order_optimize=0, fields=fields, refine=balls,
              peak_in={"box": [[-230, 21, 9], [-170, 53, 19]], "body": 0}, first_inc=inc,
-             geometry={"py": "docs.dryfire.parts.tens:build", "cache_tag": tag, "args": dict(zt=zt, delta=delta, bore=bore, **(dict(kc=kc) if kc else {}), **shape)})
+             geometry={"py": "docs.dryfire.parts.tens:build", "cache_tag": tag, "args": dict(zt=zt, delta=delta, bore=bore, **(dict(kc=kc) if kc else {}), **(dict(ls=ls) if ls != 12.0 else {}), **shape)})
     c["material"] = [wing, dict(wing), {"name": "steel", "E": 210000.0, "nu": 0.30, "Sy": 1080.0}]
     c["fix"] = [fe.fix(fe.plane("y", G.Y_SYM, body=0), "y", label="mirror plane"),
                 fe.fix({"plane": ["y", 10.5], "box": [[-251, 10.4, 13.0], [-224.5, 10.6, 23.5]], "body": 0}, label="handle clamp")]
@@ -116,7 +116,7 @@ def top(X, v, m, n=3, apart=1.5):
     return out
 
 
-def post(f, zt=22.0, zb=10.4):
+def post(f, zt=22.0, zb=10.4, ls=12.0):
     X, tets, body, vm = f["nodes"], f["tets"], f["body"], f["vm"]
     nb = {b: np.isin(np.arange(len(X)), np.unique(tets[body == b])) for b in (0, 1, 2)}
     S = G.F + GAP * D
@@ -131,7 +131,7 @@ def post(f, zt=22.0, zb=10.4):
          "wing's root, y 18 to 24": top(X, vm, nb[0] & (y > 18) & (y < 24)),
          "root front": top(X, vm, nb[0] & (X[:, 0] > -214) & (y > 7) & (y < 21)),
          "knob": top(X, vm, nb[1] & edge), "knob, over the groove": top(X, vm, nb[1] & (z > 20.4)),
-         "screw, shoulder": top(X, vm, nb[2] & (z > zt - LS + 0.4) & (z < zt - 0.05)), "screw, thread core": top(X, vm, nb[2] & (z < zt - LS - 0.3) & (z > zb - 1.4) & (rk < 2.45))}
+         "screw, shoulder": top(X, vm, nb[2] & (z > zt - ls + 0.4) & (z < zt - 0.05)), "screw, thread core": top(X, vm, nb[2] & (z < zt - ls - 0.3) & (z > zb - 1.4) & (rk < 2.45))}
     s = dict(n_nodes=len(X), spots_MPa=o)
     P = X[tets[:, :4]]
     vol = np.abs(np.linalg.det(P[:, 1:] - P[:, :1])) / 6
@@ -143,7 +143,7 @@ def post(f, zt=22.0, zb=10.4):
         d = q[m][:, :2] - S
         return dict(z=[z0, z1], tension_N=round(float(v @ sig[m, 2] * A)), shear_N=round(float(np.hypot(v @ sig[m, 4], v @ sig[m, 5]) * A)),
                     moment_Nmm=round(float(np.hypot(*[(v * sig[m, 2]) @ d[:, i] * A for i in (0, 1)]) * 1.0)))
-    s["screw_sections"] = [cut(a, a + 1.0, RS) for a in np.arange(zt - LS + 0.5, zt - 1, 1.0)] + [cut(zb - 1.4, zb - 0.1, RC)]
+    s["screw_sections"] = [cut(a, a + 1.0, RS) for a in np.arange(zt - ls + 0.5, zt - 1, 1.0)] + [cut(zb - 1.4, zb - 0.1, RC)]
     if "cpress" in f:
         cp = np.nan_to_num(f["cpress"])
         s["pressure_MPa"] = {"shoulder": top(X, cp, nb[2] & (z < zt - 0.05) & (z > zb + 0.05), 2)}
@@ -163,8 +163,8 @@ CASES = {
     "n14_d3": dict(shape=W(14.0, 3.0, R=7.0, dip=0.4)),
 }
 PICKED = dict(shape=dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, relief=0.6, top_r=4.0,
-                         corner=dict(R=6.0, dip=0.5, rcove=4.0, r_edge=1.2, low=1.0, tilt=0.6, fit=-216.5)), kc=0.5, tag="v4", root=True)
-CASES |= {"pick": dict(PICKED, hk=0.75), "pick_fine": dict(PICKED, h=0.28, hc=0.25, hk=0.55), "pick_5350": dict(PICKED, hk=0.75, Ts=5350.0), "pick_wrap": dict(PICKED, hk=0.75, wrap=True)}
+                         corner=dict(R=6.0, dip=0.5, r_edge=1.0, under=dict(slope=0.5, Rc=4.0, rise=0.35, zt=17.88))), zt=23.0, ls=16.0, kc=0.5, tag="v5", root=True)
+CASES |= {"pick": dict(PICKED, hk=0.75), "pick_fine": dict(PICKED, h=0.3, hc=0.26, hk=0.65), "pick_5350": dict(PICKED, hk=0.75, Ts=5350.0), "pick_wrap": dict(PICKED, hk=0.75, wrap=True)}
 PICK = "pick"
 
 
@@ -174,12 +174,12 @@ def main():
     for n in sys.argv[1:]:
         kw = CASES[n]
         c = case("DP_" + n, **kw)
-        r = fe.solve(c, timeout_s=3600, quiet=True)
+        r = fe.solve(c, timeout_s=6000 if "fine" in n else 3600, quiet=True)
         t, g = sc.increments(r)[-1]
         ra = r["reaction_audit"]
         d = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
         d[n] = dict(case=kw, key=r["key"], label="simulated", equilibrium_error_pct=ra.get("equilibrium_error_pct"), reactions=r["reactions"], load_fraction=t, warnings=r["warnings"],
-                    solve_s=r["solve_s"], **post(g, kw.get("zt", 22.0), G.Z_BOT - kw["shape"].get("drop", 0.0)))
+                    solve_s=r["solve_s"], **post(g, kw.get("zt", 22.0), G.Z_BOT - kw["shape"].get("drop", 0.0), kw.get("ls", 12.0)))
         out.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
         print("DONE", n, r["key"], round(r["solve_s"]), "s", r["n_nodes"], ra.get("equilibrium_error_pct"), r["reactions"], r["warnings"])
         for k, v in d[n]["spots_MPa"].items():

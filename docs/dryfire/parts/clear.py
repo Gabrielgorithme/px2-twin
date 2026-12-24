@@ -33,7 +33,7 @@ def main():
     names = [p.get("node") or p.get("name") for p in json.loads((G.REPO / "data/meshes/px2_2026-12-21/parts.json").read_text(encoding="utf-8"))["parts"]]
     M = {n: part_mesh(n) for n in names if not n.startswith(OWN)}
     centres = [G.F + s * (G.C - G.F) for s in (0, 0.5, 1)] + [G.C + s * (G.L - G.C) for s in (0.5, 1)]
-    pieces = {"screw head": (T.DK, zt, zt + T.K_HEAD), "nut": (5.8, zb - 6.6, zb - 1.6), "washer": (6.0, zb - 1.6, zb), "thread's end": (3.0, zt - T.LS - 11.0, zb - 6.6)}
+    pieces = {"screw head": (T.DK, zt, zt + T.K_HEAD), "nut": (5.8, zb - 6.6, zb - 1.6), "washer": (6.0, zb - 1.6, zb), "thread's end": (3.0, zt - kw.get("ls", 12.0) - 11.0, zb - 6.6)}
     for k, (r, z0, z1) in pieces.items():
         rows = []
         for i, c in enumerate(centres):
