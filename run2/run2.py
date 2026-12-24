@@ -2758,7 +2758,9 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     def one(i: int) -> None:
         ts = time.time()
         rc_i, o, e, fl = run_proc([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "junit_family=xunit1", *mk,
-                                   f"--junitxml={os.path.join(xdir, f'shard{i}.xml')}", *shards[i]], cwd,
+                                   f"--junitxml={os.path.join(xdir, f'shard{i}.xml')}",
+                                   # its own temp folder: another pytest session on this PC removed a shard's mid-test (12-24)
+                                   f"--basetemp={os.path.join(xdir, f't{i}')}", *shards[i]], cwd,
                                   max(deadline - time.time(), 1), env, extend=progress_watch(
                                       settings, f"suite shard {i + 1}/{len(shards)} in {os.path.basename(os.path.normpath(cwd))}",
                                       cwd, shards[i]), low_priority=low_priority, abort=abort)
@@ -2871,6 +2873,8 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = 
         except OSError:
             pass
     try:
+        for i in range(n):            # the shards' own temp folders, made by run_suite_sharded in this fresh folder
+            shutil.rmtree(os.path.join(xdir, f"t{i}"), ignore_errors=True)
         os.rmdir(xdir)
     except OSError:
         pass
