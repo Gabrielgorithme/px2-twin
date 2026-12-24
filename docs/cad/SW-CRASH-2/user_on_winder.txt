@@ -1,0 +1,13 @@
+alone open 2 True brought in 127 with a window []
+alone Tensioner export True
+alone came after the open [] windows before the close {}
+alone close_doc left [] open now {}
+alone after closing the check's own []
+user open 2 True brought in 127 with a window []
+user Tensioner export True
+user came after the open [] windows before the close {}
+user his ['NotOurs', 'Sear'] part of PX2: [False, True] {'Sear': {'window': True, 'unsaved': True}, 'NotOurs': {'window': True, 'unsaved': True}}
+  (left open, in use in a window: ['Sear']; nothing was saved)
+user close_doc left ['Sear'] open now {'Sear': {'window': True, 'unsaved': True}, 'NotOurs': {'window': True, 'unsaved': True}}
+user after closing the check's own []
+CAD copies untouched: True

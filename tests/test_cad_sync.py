@@ -454,3 +454,105 @@ def test_no_redraw_restores_after_an_error_and_never_hides_it(fake_sw):
     with pytest.raises(ValueError, match="real cause"):
         with S.no_redraw(Dead()):
             raise ValueError("real cause")
+
+
+# ------------------------------------------------------------------------------- opened without a window (SW-CRASH-2)
+class _HidingSW(_SW):
+    """OpenDoc6 honours DocumentVisible; an assembly brings its master part, which stays when the assembly closes."""
+
+    def __init__(self):
+        super().__init__()
+        self.docs, self.vis, self.activated = [], {1: True, 2: True}, []
+
+    def DocumentVisible(self, on, kind):
+        self.vis[kind] = on
+
+    def _add(self, title, kind):
+        d = _Doc(self.vis[kind])
+        d.GetTitle = lambda: title
+        d.ConfigurationManager = d.ActiveConfiguration = d
+        d.Name, d.EditRebuild3 = "Load", lambda: True
+        d.dirty = False
+        d.GetSaveFlag = lambda: d.dirty
+        self.docs.append(d)
+        return d
+
+    def OpenDoc6(self, path, kind, *a):
+        if kind == 2:
+            self._add("master", 1)
+        return self._add(Path(path).stem, kind), 0, 0
+
+    def ActivateDoc3(self, title, *a):
+        self.activated.append(title)
+
+    def CloseDoc(self, title):
+        self.docs = [d for d in self.docs if d.GetTitle() != title]
+
+
+def test_cad_sync_opens_without_a_window_and_leaves_nothing_open(monkeypatch):
+    from tools import cad_sync_sw as S
+    monkeypatch.setattr(S, "cast", lambda obj, iface: obj)
+    monkeypatch.delenv("PX2_SW_HIDDEN_OPEN", raising=False)
+    sw = _HidingSW()
+    his = sw._add("his", 1)
+    with S.no_redraw(sw):
+        asm, *_ = S.open_px2(sw)
+        assert [d.Visible for d in sw.docs] == [True, False, False] and sw.activated == []
+        assert sw.vis == {1: True, 2: True}
+        S.close_doc(sw, asm)
+    assert sw.docs == [his]
+    assert S.open_part(sw, Path("y.SLDPRT")).Visible           # outside the read: as usual
+    monkeypatch.setenv("PX2_SW_HIDDEN_OPEN", "0")
+    with S.no_redraw(sw):
+        assert S.open_px2(sw)[0].Visible and sw.activated == ["PX2"]
+
+
+@pytest.mark.parametrize("hidden", ["1", "0"])
+def test_close_doc_leaves_what_the_user_opened_during_the_read(monkeypatch, hidden):
+    from tools import cad_sync_sw as S
+    monkeypatch.setattr(S, "cast", lambda obj, iface: obj)
+    monkeypatch.setenv("PX2_SW_HIDDEN_OPEN", hidden)
+    sw = _HidingSW()
+    with S.no_redraw(sw):
+        asm, *_ = S.open_px2(sw)
+        his, clean = sw._add("his", 1), sw._add("just looking", 1)      # opened while the read runs
+        his.dirty = True
+        assert S.close_doc(sw, asm) == []
+    assert sw.docs == [his, clean]                                      # the master part is closed, his are not
+
+
+def test_close_doc_leaves_a_document_the_user_took_over(monkeypatch):
+    from tools import cad_sync_sw as S
+    monkeypatch.setattr(S, "cast", lambda obj, iface: obj)
+    monkeypatch.delenv("PX2_SW_HIDDEN_OPEN", raising=False)
+    with S.no_redraw(sw := _HidingSW()):                                # hidden: the master part got a window
+        asm, *_ = S.open_px2(sw)
+        S._docs(sw)["master"].Visible = True
+        assert S.close_doc(sw, asm) == ["master"] and list(S._docs(sw)) == ["master"]
+    with S.no_redraw(sw := _HidingSW()):                                # hidden: PX2 itself got a window
+        asm, *_ = S.open_px2(sw)
+        asm.Visible = True
+        assert S.close_doc(sw, asm) == ["PX2"] and set(S._docs(sw)) == {"master", "PX2"}
+    monkeypatch.setenv("PX2_SW_HIDDEN_OPEN", "0")
+    with S.no_redraw(sw := _HidingSW()):                                # with windows: edited, by him or not
+        asm, *_ = S.open_px2(sw)
+        S._docs(sw)["master"].dirty = True
+        assert S.close_doc(sw, asm) == ["master"] and list(S._docs(sw)) == ["master"]
+
+
+def test_an_internal_fault_in_the_read_is_recorded_for_the_restart(fake_sw, monkeypatch):
+    import types
+    S, sw = fake_sw
+    rows, fault = [], type("com_error", (Exception,), {})(-2147417851, "The server threw an exception.")
+    monkeypatch.setitem(sys.modules, "sw_fault", types.SimpleNamespace(
+        is_fault=lambda e: e is fault, enabled=lambda: True, record=lambda pid, why, **k: rows.append(pid)))
+    sw.GetProcessID = lambda: 42
+    with pytest.raises(ValueError), S.no_redraw(sw):
+        raise ValueError("any other error")
+    assert rows == []
+    with pytest.raises(RuntimeError), S.no_redraw(sw):
+        try:
+            raise fault
+        finally:
+            raise RuntimeError("closing failed too")
+    assert rows == [42]

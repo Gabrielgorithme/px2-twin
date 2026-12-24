@@ -1,0 +1,20 @@
+04:19 SW_WATCHDOG_START pid 27064, acting
+04:19 SW_FAULT_WAIT internal fault in SolidWorks (pid 3004): (-2147417851, 'The server threw an exception.', None, None); not restarted while a document is open: NotOurs
+04:20 SW_HUNG_NOT_TOUCHED not responding for 0 s and no task holds the lane (maybe Gabriel's own session): not touched
+04:21 SW_RESTARTING task none: internal fault in SolidWorks (pid 3004): (-2147417851, 'The server threw an exception.', None, None); no document is open; killing pids [3004]
+04:21 SW_RESTARTED task none: SolidWorks back in 27 s (internal fault in SolidWorks (pid 3004): (-2147417851, 'The server threw an exception.', None, None); no document is open). Tell none to re-open its working copy and save nothing from before; unblock it.
+time,pid,private_mb,handles,gdi,user,commit_free_gb
+2026-12-24T04:19:07,3004,15318,33928,1251,1790,4.72
+2026-12-24T04:20:10,3004,15318,33922,1247,1788,2.63
+2026-12-24T04:21:12,3004,14901,33862,1133,1705,6.38
+2026-12-24T04:22:11,27196,339,2103,1749,1600,4.8
+{"t": "2026-12-24T04:21:12", "kind": "crash_detected", "verdict": "fault", "why": "internal fault in SolidWorks (pid 3004): (-2147417851, 'The server threw an exception.', None, None); no document is open", "holder": "none", "kill_pids": [3004], "titles": ["SOLIDWORKS Student Edition - Academic Use Only"], "journals": ["2026-12-24_042112_swxJRNL.swj", "2026-12-24_042112_swxJRNL.BAK"], "stack": ["swccu:su_CPtrList::Find", "SLDMFCU:suObList::addUnique", "slduiu:uiTreeCtrlView_c::repositionTransparentTree", "slduiu:uiModelDoc_c::browserMgr", "slduiu:uiTreeCtrlView_c::createDropSource", "slduiu:uiTreeCtrlView_c::OnInitialBkMdComptUpdate"], "lines_after_stack": 2591}
+{"t": "2026-12-24T04:21:41", "kind": "restarted", "holder": "none", "seconds": 27, "sldworks_processes": 1}
+
+27196 12/24/2026 4:21:21 AM       True
+
+
+
+Thursday, December 24, 2026 4:23:14 AM
+
+

@@ -1,0 +1,26 @@
+Winder's SolidWorks (pid 21196, started 05:27), private memory, 2026-12-24. No document was open at 06:42.
+05:39:20   3.0 GB   after the pass with windows of the first full live check
+05:44:54   3.2 GB   after its hidden pass (Sear, A. Slider, the new part and assembly)
+06:43:45   9.8 GB   next reading; commit free 6.2 of 30.5 GB; SolidWorks shows "running critically low on memory" (several modal dialogs)
+
+What ran between 05:45 and 06:43 (nothing was measured in between, so no single step can be blamed):
+05:46-05:59, 06:02-06:12  two more full live checks (the 05:31 one had cost at most 0.2 GB for its hidden pass)
+06:00                     cad_sync_sw: PX2 opened twice, 120 parts read, a STEP of 18 MB written twice
+06:13-06:16               short live check
+06:17-06:21               12 opens of A. Slider, probe of ClosestDistance
+06:22-06:27, 06:29-06:35  two "fresh" passes, the file opened again before every step (36 open_doc calls logged each)
+06:35-06:42               a live check stopped by me after 1 min, then 13 opens of A. Slider
+Suspects by count, not proven: the PX2 read with its STEP export, and the about 80 opens after 06:16.
+Against "each open leaks": in the older process, at 14 GB, 5 hidden opens on 12-24 03:57 added 0 to 44 MB each (opens.jsonl).
+
+That process ended by itself at about 06:46, when its low-memory warnings were answered with No (coordinator). Nobody forced it.
+
+New process (pid 28612, started 06:46:51), last full live check, measured before every step (helpers_live.txt, bottom):
+pass with windows   0.36 -> 2.67 GB   1.7 GB of it at the very first open (libraries, first document)
+hidden pass         2.67 -> 3.14 GB   +0.5 GB
+fresh pass          3.14 -> 4.17 GB   +1.0 GB, 0.9 of it in its assembly half (the file opened again before each step)
+So it grows with the assembly opens, with or without windows; closing gives little back.
+07:12: 0.53 GB commit free on Winder, from two CalculiX solves of another task (9.5 GB together). SolidWorks survived it.
+
+Proposed rule, not built: between jobs, with no document open, restart SolidWorks when it holds more than 6 GB or when free
+commit is under 4 GB. The size alone does not kill it (an older process ran at 14 to 15 GB after 6 h): low free commit does more.

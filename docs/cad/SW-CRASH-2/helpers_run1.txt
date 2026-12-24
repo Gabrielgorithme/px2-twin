@@ -1,0 +1,48 @@
+PASS      open_doc, active_doc  6.5 -> 0.4 s
+PASS      next script: active_doc  0.5 -> 0.2 s
+PASS      features, feature, ftype  1.1 -> 0.4 s
+PASS      tree  1.5 -> 1.0 s
+PASS      mass, bodies, body_list  0.8 -> 0.8 s
+PASS      find_edges, find_faces, edge_info, face_info  42.8 -> 26.4 s
+PASS      part_check  2.4 -> 2.3 s
+PASS      inventory, inventory_diff  12.9 -> 12.1 s
+PASS      flat_mill_check  15.6 -> 14.2 s
+PASS      whats_wrong, external_refs  0.6 -> 0.8 s
+PASS      sketch_audit, sketch_describe, sketch_snapshot, sketch_compare  22.4 -> 20.8 s
+FAIL      sketch_quality, patch_audit  28.1 -> 30.1 s
+PASS      dim, set_dim, back  2.2 -> 2.2 s
+PASS      selection: SelectByID2, Select2, clear  1.2 -> 1.2 s
+PASS      fillet_record, fillet_reapply  158.6 -> 116.6 s
+PASS      rename  2.2 -> 1.9 s
+PASS      rebuild, configurations  1.3 -> 1.2 s
+PASS      SaveBMP in a script  1.0 -> 1.5 s
+PASS      save_verified, export_step  1.6 -> 2.0 s
+PASS      reload  6.4 -> 1.0 s
+PASS      opened, nested  2.8 -> 0.5 s
+PASS      activate gives a window  0.8 -> 2.2 s
+PASS      close_doc  0.8 -> 0.6 s
+FAIL      new part: sketch_from_intent, extrude_named, fillet_named, globals_set  11.3 -> 9.5 s
+FAIL      close_own  1.0 -> 0.6 s
+FAIL      sketch_edit, edit_test on a file opened again  3.1 -> 2.5 s
+FAIL      sketch on a file opened again: sketch_from_intent, extrude_named cut  3.6 -> 2.7 s
+FAIL      mirror feature (raw API)  2.2 -> 1.1 s
+FAIL      sketch_define  2.5 -> 3.1 s
+FAIL      new assembly: two parts, a mate  4.1 -> 6.8 s
+FAIL      close_own again  0.9 -> 1.1 s
+FAIL      mate and move in an assembly opened again (raw API)  1.9 -> 1.9 s
+FAIL      replace a component, save  2.5 -> 2.0 s
+FAIL      close_own last  1.0 -> 0.9 s
+FAIL      open_doc of the assembly  19.5 -> 17.3 s
+FAIL      components, comps, comp, find_components  8.6 -> 9.5 s
+FAIL      mates, whats_wrong, tree  18.2 -> 20.0 s
+FAIL      constraint status  6.1 -> 6.1 s
+FAIL      asm_check, every configuration  19.8 -> 30.3 s
+FAIL      snapshot_all, nothing_moved, snapshot_positions, compare_positions  41.2 -> 61.3 s
+FAIL      cylinders, coaxial, world_point  8.6 -> 16.3 s
+FAIL      mass of a component, of the assembly  8.3 -> 8.9 s
+FAIL      clearance, clearances  9.3 -> 9.9 s
+FAIL      sweep  10.0 -> 8.4 s
+FAIL      interference  10.5 -> 7.0 s
+FAIL      selection of components  6.1 -> 5.5 s
+FAIL      SaveBMP of the assembly  5.5 -> 8.5 s
+FAIL      close_own of the assembly  7.0 -> 6.9 s
