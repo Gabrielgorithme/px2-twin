@@ -3,9 +3,9 @@
 Their models unchanged (docs/cam_tracks/run.py, docs/dryfire/clamp_bore/bore.py); only the loads move:
   cam   cable  Tp 150 / Ts 5050 N   the instant the cable peaks: the string is nearly slack then
         string Tp 2500 / Ts 2000 N  the instant the string peaks
-  clamp axle 4750 N, elastic-plastic, two meshes (t, a)
+  clamp axle 4750 N, elastic-plastic, two meshes (t 0.40 mm, s 0.28 mm)
 Simulated on assumed loads.
-    python -m docs.dryfire.settle.parts_fe cam:mid:cable cam:fine:cable cam:ep:cable clamp:t clamp:a tensioner     -> parts_fe.json"""
+    python -m docs.dryfire.settle.parts_fe cam:mid:cable cam:fine:cable cam:ep:cable clamp:t clamp:s tensioner     -> parts_fe.json"""
 
 from __future__ import annotations
 
@@ -48,6 +48,7 @@ def clamp(mesh: str) -> None:
     from docs.dryfire.clamp_bore import bore as B, post as P
     from tools import fe
 
+    B.MESH.update(s=0.28, u=0.31)  # its own next mesh "a" (0.22) fails in the mesher on this shape
     c = B.case("s31", mesh, F=AXLE_N, part=True)
     c["name"] += f"_F{AXLE_N:.0f}"
     r = fe.solve(c, where="winder", timeout_s=7200, quiet=True)
