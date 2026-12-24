@@ -37,7 +37,7 @@ them seen failing in a test on the old code (rows 1, 3 to 7). Five more are writ
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
 | Bolt speed peak on the strip, test answer with halved speeds | 40.7 before, 20.4 m/s now | 20.4 (the answer's) | - | test data | `test_twincode2.py` |
-| Nut u through the hand-over (samples 134-138) | 0 before; 0.106, 0.191, 0.234, 0.258, 0.271 now | latched 0.282 | cycle peak unchanged, 0.459 | simulated, approximate | `fe_fields.py` |
+| Nut u through the hand-over (samples 134-138) | 0 before; 0.106, 0.191, 0.234, 0.258, 0.271 now | latched 0.282 | cycle peak unchanged, 0.282 (0.459 is the field at its 600 N reference load) | simulated, approximate | `fe_fields.py` |
 | Mid plate u, same samples | 0 before; 0.053 to 0.135 now | latched 0.141 | cycle peak unchanged, 0.141 | simulated | `fe_fields.py` |
 | Nut's share while letting down, first shared frame | 7.03 of 387 N, was not drawn | - | - | simulated | toy pack decock |
 
