@@ -21,7 +21,8 @@ for n in PARTS:
         T, g = sc.graph[n]
         m = sc.geometry[g].copy()
         m.apply_transform(T)
-        m.merge_vertices()
+        m.merge_vertices(merge_tex=True, merge_norm=True, digits_vertex=5)      # the GLB keeps 7 digits
+        m.update_faces(m.nondegenerate_faces())
         assert m.is_volume, n
         B[n] = m
 

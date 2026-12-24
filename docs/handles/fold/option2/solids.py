@@ -373,7 +373,8 @@ def parts_run(only=None):
         if src:
             m = trimesh.load(W / f"{src}.stl")
             m.apply_transform(np.diag([1.0, -1.0, 1.0, 1.0]))
-            m.merge_vertices()
+            m.merge_vertices(digits_vertex=5)
+            m.update_faces(m.nondegenerate_faces())
             m.fix_normals()
         else:
             m = mesh_of(b)

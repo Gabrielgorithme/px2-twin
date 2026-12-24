@@ -35,7 +35,7 @@ DIM = {
     # windows in the bones under the wood, u from-to, v from-to, web between them
     "window_uv": (64.0, 91.0, 6.0, 30.0), "window_web": 6.0, "window_corner_r": 5.0,
     # hub on the bow
-    "hub_r": 19.0, "root_r": 4.0, "foot_web_r": 2.5, "root_top_z": 10.0,
+    "hub_r": 19.0, "root_r": 4.0, "foot_web_r": 2.5, "foot_web_len": 2.2, "root_top_z": 10.0,
     # base plate
     "base_t": 9.0, "base_t_screws": 12.0, "base_z": (-7.0, 22.2), "base_half": 20.5, "base_out": 23.3, "base_low_half": 14.5, "base_corner_r": 5.0,
     "m6_head_d": 11.0, "stop_screw_y": 8.7, "stop_screw_s": 19.6, "stop_screw_proud": 0.5, "base_edge_r": 3.0,
@@ -271,10 +271,8 @@ def groove_side():
 
 def foot_web():
     """Side view of the round that joins the hub's sides to the bottom of the base plate, clear of the turning bones."""
-    z, k = D_["base_z"][0], D_["foot_web_r"]
-    q = Polygon([M.face_pt(z), M.face_pt(z, 8.0), M.face_pt(z, 8.0) - M.S * k, M.face_pt(z) - M.S * k])
-    bones = unary_union([folded_at(bone_side(), a) for a in (120, 130, 140, 145, 148, I.FOLD)]).buffer(0.5)
-    return big(q.difference(bones).difference(Point(P).buffer(D_["bone_round_r"] + 0.8, 128)).difference(I.body(17).buffer(0.02)).buffer(-0.3).buffer(0.3))
+    z, k, n = D_["base_z"][0], D_["foot_web_r"], D_["foot_web_len"]
+    return Polygon([M.face_pt(z, 0.03), M.face_pt(z, n), M.face_pt(z, n) - M.S * k, M.face_pt(z, 0.03) - M.S * k])
 
 
 def stud_slot(d=0.3):

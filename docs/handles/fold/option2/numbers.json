@@ -1,15 +1,15 @@
 {
  "mass_g": {
-  "base and hub": 65.4,
+  "base and hub": 64.9,
   "folding pin": 9.6,
   "stop screw left": 1.3,
   "stop screw right": 1.3,
   "M6 left": 3.1,
   "M6 middle": 3.1,
   "M6 right": 3.1,
-  "bone left": 70.3,
-  "bone right": 70.3,
-  "core": 40.2,
+  "bone left": 70.5,
+  "bone right": 70.6,
+  "core": 41.8,
   "wood left": 10.1,
   "wood right": 10.9,
   "spring dowel": 3.1,
@@ -18,14 +18,243 @@
   "clamp screw 3": 4.6,
   "mark left": 0.0,
   "mark right": 0.0,
-  "bolt": 52.6,
+  "bolt": 50.2,
   "stud": 5.8,
   "pad left": 1.4,
   "pad right": 1.4,
-  "total": 367.0,
-  "moving": 280.0
+  "total": 366.0,
+  "moving": 280.0,
+  "goes_away_today": 343
  },
  "rounded_edges_mm": {
   "bone at the neck, outer edge": 3.0
+ },
+ "checks": {
+  "overlaps_over_mm3": 0.5,
+  "locked_down": {
+   "folding pin / bone left": 0.86,
+   "folding pin / bone right": 0.86
+  },
+  "locked_folded": {
+   "folding pin / bone left": 0.86,
+   "folding pin / bone right": 0.86
+  },
+  "parts_that_stay_together": {
+   "base and hub / folding pin": 1.66,
+   "bolt / stud": 1.27
+  },
+  "bolt_opening_tenths_both_positions": {
+   "folding pin / bone left": [
+    0.86,
+    0.0,
+    0.0
+   ],
+   "folding pin / bone right": [
+    0.86,
+    0.0,
+    0.0
+   ]
+  },
+  "swinging_every_5_deg": {
+   "folding pin / bone left": [
+    0.87,
+    30.0,
+    1.0
+   ],
+   "folding pin / bone right": [
+    0.87,
+    30.0,
+    1.0
+   ]
+  },
+  "against_the_bow_worst_mm2": {
+   "bones": 0.07,
+   "wood": 0.0
+  },
+  "to_the_arm_sweep_mm": {
+   "base_and_hub": 22.2,
+   "folded_handle": 27.6
+  },
+  "large_hand_folded_mm": {
+   "to_bow": 25.3,
+   "to_arm_sweep": 63.0,
+   "to_limb_holders_sideways": 13.2
+  },
+  "side": {
+   "bone_to_arm_sweep_folded_mm": 27.6,
+   "hub_and_base_to_arm_sweep_mm": 22.2,
+   "bone_on_bow_worst_overlap_mm2_y17": 0.07,
+   "bone_on_bow_worst_overlap_mm2_y24": 0.07,
+   "bone_to_bow_from_3deg_mm": 0.58,
+   "hub_wall_notch_to_pin_mm": 7.5,
+   "bone_above_groove_mm": 3.19,
+   "bone_below_groove_mm": 5.43,
+   "groove_leaves_the_bone_mm2": 0.0,
+   "grip_for_the_hand_mm": 98.5,
+   "pad_travel_edge_to_grip_front_mm": 0.0,
+   "screws_to_bolt_room_mm": [
+    13.6,
+    27.2,
+    69.0
+   ],
+   "girth_width_depth_mm": {
+    "15": [
+     119,
+     29.3,
+     40.0
+    ],
+    "30": [
+     116,
+     28.4,
+     39.2
+    ],
+    "45": [
+     111,
+     28.8,
+     38.6
+    ],
+    "60": [
+     112,
+     29.5,
+     38.9
+    ],
+    "75": [
+     114,
+     29.5,
+     39.9
+    ],
+    "90": [
+     116,
+     29.0,
+     41.6
+    ],
+    "105": [
+     119,
+     28.4,
+     43.7
+    ]
+   }
+  }
+ },
+ "lock": {
+  "slip_zone_edges_0.2_mm": {
+   "folded": {
+    "slips_mm_short_of_home": [
+     2.45,
+     3.55
+    ],
+    "lets_go_from_Nm": 0.75,
+    "holds_the_full_pull_to_mm": 2.4,
+    "bolt_still_out_mm": [
+     4.56,
+     5.04
+    ],
+    "spring_closes_with_Nm": {
+     "0.08": 0.48,
+     "0.15": 0.41,
+     "0.3": 0.3
+    }
+   },
+   "down": {
+    "slips_mm_short_of_home": [
+     2.45,
+     3.55
+    ],
+    "lets_go_from_Nm": 0.75,
+    "holds_the_full_pull_to_mm": 2.4,
+    "bolt_still_out_mm": [
+     4.56,
+     5.04
+    ],
+    "spring_closes_with_Nm": {
+     "0.08": 0.48,
+     "0.15": 0.41,
+     "0.3": 0.3
+    }
+   }
+  },
+  "slip_zone_edges_0.1_mm": {
+   "folded": {
+    "slips_mm_short_of_home": [
+     2.5,
+     3.3
+    ],
+    "lets_go_from_Nm": 0.73,
+    "holds_the_full_pull_to_mm": 2.45,
+    "bolt_still_out_mm": [
+     4.69,
+     5.12
+    ],
+    "spring_closes_with_Nm": {
+     "0.08": 0.47,
+     "0.15": 0.4,
+     "0.3": 0.3
+    }
+   },
+   "down": {
+    "slips_mm_short_of_home": [
+     2.5,
+     3.3
+    ],
+    "lets_go_from_Nm": 0.73,
+    "holds_the_full_pull_to_mm": 2.45,
+    "bolt_still_out_mm": [
+     4.69,
+     5.12
+    ],
+    "spring_closes_with_Nm": {
+     "0.08": 0.47,
+     "0.15": 0.4,
+     "0.3": 0.3
+    }
+   }
+  },
+  "hand_105N_to_the_hinge_on_the_pad_N": -28.2,
+  "skin_drag_on_the_pad_opening_way_N": 3.1,
+  "spring_holds_the_pad_with_N": 15.0,
+  "cocking_23.6Nm": {
+   "force_on_the_bolt_N": 1392,
+   "slope_pushes_it_out_with_N": 97,
+   "greasy_friction_holds_with_N": 327
+  },
+  "jammed_lever_35.2Nm": {
+   "force_on_the_bolt_N": 2077,
+   "slope_pushes_it_out_with_N": 145,
+   "greasy_friction_holds_with_N": 488
+  },
+  "knock_55.4Nm": {
+   "force_on_the_bolt_N": 3268,
+   "slope_pushes_it_out_with_N": 229,
+   "greasy_friction_holds_with_N": 767
+  },
+  "wear_down": {
+   "0.5": [
+    0.036,
+    0.035
+   ],
+   "1.0": [
+    0.073,
+    0.07
+   ],
+   "1.5": [
+    0.111,
+    0.105
+   ]
+  },
+  "wear_folded": {
+   "0.5": [
+    0.036,
+    0.035
+   ],
+   "1.0": [
+    0.073,
+    0.07
+   ],
+   "1.5": [
+    0.111,
+    0.105
+   ]
+  },
+  "grip_end_mm_from_pin": 138.4
  }
 }

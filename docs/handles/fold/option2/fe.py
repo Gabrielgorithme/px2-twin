@@ -92,7 +92,7 @@ def bone_case(name, way):
     # the couple at the grip is exact, so its turning effect is the knock's; what is left over sits on the folding pin
     fix = [fe.fix(fe.cyl(v3(P, ym), [0, 1, 0], 4.0, tol=0.05), "x", cyl=[v3(P, ym), [0, 1, 0]]), fe.stabilize(v3(I.g(110, 18), yi), "x"),
            flat_side(yi, P + (-9.2, 0))]
-    return dict(name=name, geometry=step("bone", lambda: S.bone(1, plain=True)), material="7075-T6", fix=fix, loads=loads, h=1.6, converge=True)
+    return dict(name=name, geometry=step("bone", lambda: S.bone(1, plain=True)), material="7075-T6", fix=fix, loads=loads, h=1.6 if way > 0 else 1.7, converge=True)
 
 
 def bone_stop():
