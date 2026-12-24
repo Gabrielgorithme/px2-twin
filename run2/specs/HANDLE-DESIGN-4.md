@@ -28,6 +28,7 @@ A lock catalogue grows meanwhile in `C:/PX2work/scratch/handle_catalogue/cards/`
 - Cocking load at the pin: add the bow's own weight, about 2.1 N m (1.99 kg at 106 mm): 17.9 pulled square, 23.6 at 120 N on the lever; a jammed lever gives 33.1. Check the lock and the neck at these.
 - Solve the NECK at the bow's corner and the foot of the folded notch, not only the lock: hand sums missed them on six catalogue cards. R4 at the neck's corner and R2 at the notch helped without width.
 - The base plate of the concept was too weak in a rearward knock: use the strengthened one from HANDLE-CONCEPT.
+- **Lock, coordinator 12-24 04:40:** the catalogue in `C:/PX2work/scratch/handle_catalogue/cards/` has checked and repaired versions now, better than the concept's first drawings. For this option, free choice, as before; the checked cards with state ok are listed in `page/checks.json` and `check/*/verdicts.json`. Gabriel has chosen none yet; copy the model, not only the idea, and keep its notes' open points.
 
 ## Output
 `docs/handles/fold/option4/`: `DESIGN.md` (one page), solids (STEP) built from named round dimensions so the later CAD is easy, the pictures and motion.
