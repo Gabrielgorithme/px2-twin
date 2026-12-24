@@ -2529,6 +2529,24 @@
    "mem_class": "light",
    "test_budget_min": 25,
    "audit": "full"
+  },
+  {
+   "id": "PLAY-SHOT-AGREE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_accuracy.py px2_twin/web/3d/test_toy_shot.py",
+   "title": "Play and the timeline show the same string and cable forces after the shot again",
+   "spec": "run2/specs/PLAY-SHOT-AGREE.md",
+   "acceptance": [
+    "test_play_accuracy passes with its tolerances unchanged; the four values old and new beside the solver's own run."
+   ],
+   "est_h": 1.5,
+   "mem_class": "light",
+   "test_budget_min": 25,
+   "audit": "full"
   }
  ]
 }
