@@ -1,0 +1,170 @@
+{
+ "title": "Option 2",
+ "pivot": [
+  -334.0,
+  -16.0
+ ],
+ "fold_deg": 150.0,
+ "parts": [
+  {
+   "mesh": "option2.glb",
+   "node": "base and hub",
+   "material": "al7075",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "folding pin",
+   "material": "dowel",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "stop screw left",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "stop screw right",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "M6 left",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "M6 middle",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "M6 right",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "bone left",
+   "material": "al7075",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "bone right",
+   "material": "al7075",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "core",
+   "material": "wood",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "wood left",
+   "material": "wood",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "wood right",
+   "material": "wood",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "spring dowel",
+   "material": "dowel",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "clamp screw 1",
+   "material": "screw",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "clamp screw 2",
+   "material": "screw",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "clamp screw 3",
+   "material": "screw",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "mark left",
+   "material": "iglidur",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "mark right",
+   "material": "iglidur",
+   "group": "moving"
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "bolt",
+   "material": "steel",
+   "group": "latch",
+   "release": {
+    "shift": [
+     4.999551834629335,
+     0.0,
+     -3.317300325996194
+    ]
+   }
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "stud",
+   "material": "dowel",
+   "group": "latch",
+   "release": {
+    "shift": [
+     4.999551834629335,
+     0.0,
+     -3.317300325996194
+    ]
+   }
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "pad left",
+   "material": "screw",
+   "group": "latch",
+   "release": {
+    "shift": [
+     4.999551834629335,
+     0.0,
+     -3.317300325996194
+    ]
+   }
+  },
+  {
+   "mesh": "option2.glb",
+   "node": "pad right",
+   "material": "screw",
+   "group": "latch",
+   "release": {
+    "shift": [
+     4.999551834629335,
+     0.0,
+     -3.317300325996194
+    ]
+   }
+  }
+ ]
+}

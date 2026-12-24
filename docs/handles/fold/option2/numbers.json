@@ -1,0 +1,31 @@
+{
+ "mass_g": {
+  "base and hub": 65.4,
+  "folding pin": 9.6,
+  "stop screw left": 1.3,
+  "stop screw right": 1.3,
+  "M6 left": 3.1,
+  "M6 middle": 3.1,
+  "M6 right": 3.1,
+  "bone left": 70.3,
+  "bone right": 70.3,
+  "core": 40.2,
+  "wood left": 10.1,
+  "wood right": 10.9,
+  "spring dowel": 3.1,
+  "clamp screw 1": 4.6,
+  "clamp screw 2": 4.6,
+  "clamp screw 3": 4.6,
+  "mark left": 0.0,
+  "mark right": 0.0,
+  "bolt": 52.6,
+  "stud": 5.8,
+  "pad left": 1.4,
+  "pad right": 1.4,
+  "total": 367.0,
+  "moving": 280.0
+ },
+ "rounded_edges_mm": {
+  "bone at the neck, outer edge": 3.0
+ }
+}
