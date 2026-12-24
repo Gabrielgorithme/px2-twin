@@ -1,5 +1,6 @@
 """CAM-FLOW-CAD step 3: the SolidWorks export of the cam solved as CAM-FEET solved t5 (same model, loads, mesh settings; the balls of the first mesh sit on t5's peaks).
-  python docs/cad/CAM-FLOW-CAD/run_fe.py mid|fine cable|neck|shot      -> fe.json, on Winder"""
+  python docs/cad/CAM-FLOW-CAD/run_fe.py mid|fine cable|neck|shot      -> fe.json, on Winder
+One load per process: CAM-FEET's "neck" leaves its loads set, and a shot solved after it in the same process got the dry-fire loads (caught on 12-24, solved again)."""
 import json
 import sys
 from pathlib import Path
@@ -16,6 +17,7 @@ OUT = HERE / "fe.json"
 
 if __name__ == "__main__":
     level = sys.argv[1]
+    assert len(sys.argv) == 3, "one load per process"
     if level == "mid":                                                  # t5's own peaks place the refinement
         d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
         s = json.loads((REPO / "docs/dryfire/settle/parts_fe.json").read_text(encoding="utf-8"))

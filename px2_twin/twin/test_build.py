@@ -307,7 +307,7 @@ def test_bolt190_cam_h1_root_factor_recorded():
 
 
 def test_bolt190_cad_cam_fatigue_factor():
-    """ALLOWABLE-7075, CAM-DRYPROOF-CAD (12-23): the cam in Gabriel's CAD (the dry-fire shape, "d13") keeps a 190 gr fatigue
+    """ALLOWABLE-7075, CAM-FLOW-CAD (12-24): the cam in Gabriel's CAD (the smooth shape, "t5" as drawn, "cf1") keeps a 190 gr fatigue
     factor >= 1.0 at the higher of the recorded shot loads at the design limb E 37 (BOLT-190's 1404.3 N, from before DRYFIRE-SIGN and
     the old limb root), from the highest FE peak on the final SolidWorks export at two mesh densities.
 
@@ -319,10 +319,10 @@ def test_bolt190_cad_cam_fatigue_factor():
     from tools.fe.twin import mesh_set_info
 
     load = lambda *q: json.loads(REPO.joinpath(*q).read_text(encoding="utf-8"))
-    edit = load("data", "cad_snapshots", "2026-12-23_CAM-DRYPROOF-CAD.json")
-    fe = load("docs", "cam_dryproof", "fe.json")
+    edit = load("data", "cad_snapshots", "2026-12-24_CAM-FLOW-CAD.json")
+    fe = load("docs", "cad", "CAM-FLOW-CAD", "fe.json")
     assert edit["export_comparison"]["verdict"].startswith("same")
-    assert edit["export_comparison"]["fe_shape"] == "cad"
+    assert edit["export_comparison"]["fe_shape"] == "cf1"
     solved = edit["read_back_after"]["LeftCam"]["sha256"]
     before = load("data", "cad_snapshots", "2026-12-23_CAM-STRONGER-CAD.json")["read_back_before"]["LeftCam"]["sha256"]  # 12-20, what the twin reads
     current = {r["derived"]: s["sha256"] for r in load("data", "cad_sync", "derived.json")["rows"]
@@ -335,11 +335,11 @@ def test_bolt190_cad_cam_fatigue_factor():
                 if r["limb_E_GPa"] == 37.0 and r["EA_kN"] == 222.5)
     ts = max(shot["Ts"], _bolt190_run()["shots"]["190"]["Ts_peak_N"])  # the higher of the recorded 190 gr loads
     # two densities, balls of h 0.10 / 0.05 mm on the hot spots
-    runs = [fe[f"cad_shot_{q}"] for q in ("mid", "fine")]
+    runs = [fe[f"cf1_shot_{q}"] for q in ("mid", "fine")]
     peak = max(p["vm_MPa"] * ts / v["Ts_N"] for v in runs for p in v["peaks"])  # linear
     factor = FATIGUE_7075_25K_MPA / peak
     assert factor >= 1.0, factor
-    assert abs(1.0 / factor - 0.515) < 1e-3  # u; CAM-DRYPROOF-CAD recorded 0.519 at 1415.7 N, the shot load of before DRYFIRE-SIGN
+    assert abs(1.0 / factor - 0.504) < 1e-3  # u; 0.515 on the cam of before 12-24 (d13)
 
 
 def test_cached_build_names_this_checkouts_latch_spec(tmp_path, monkeypatch):
