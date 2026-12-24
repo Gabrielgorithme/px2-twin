@@ -157,3 +157,30 @@ def test_string_clearance_sees_a_centreline_inside_a_part(tmp_path):
     g = next(g for g in json.loads(out.read_text(encoding="utf-8"))["groups"] if g["node"] == "BoltGuide#1")
     assert g["centre_inside"] and g["mesh_closed"]
     assert g["depth_mm"] == pytest.approx(1.34, abs=0.05) and g["depth_mm"] > g["r_mm"]
+
+
+@pytest.mark.parametrize("bolt_gr", [250.0, None])
+def test_the_pages_shot_and_latch_samples_are_the_sims_own(client, bolt_gr, monkeypatch):
+    """PLAY-SHOT-AGREE: the timeline the page plays (smooth, n 241) reads the shot at the run's stored instants, never on a
+    straight line between two of them (up to 200 us apart: 4 N off in a cable where the string snaps taut). The same while
+    the latch closes, on latch_contact's frames (the nut was 0.17 deg off where it leaves its open stop)."""
+    s = svc.SERVICE
+    monkeypatch.setattr(s, "_gaps", lambda b: None)  # the cocking and release layer is not under test
+    cm = s.cycle_model("p2_pick", bolt_gr, 300.0, ringdown=True, smooth=True)
+    runs = dict(zip(cm.shot.track.keys, cm.shot.track.rows))
+    tl = cm.timeline(241)
+    shot = [x for x in tl.samples if x.coord_name == "time_s" and x.simulated]
+    assert {x.segment for x in shot} == ({"launch", "after_shot", "ring_down"} if bolt_gr else {"launch", "ring_down"})
+    for x in shot:
+        row = runs.get(x.scalars["time_s"].value)
+        assert row is not None, (x.segment, x.scalars["time_s"].value)
+        assert [x.scalars[k].value for k in ("Tp_N", "Ts_N", "v_nock_mps")] == [row[k] for k in ("Tp_N", "Ts_N", "v_nock_mps")]
+    close = [x for x in tl.samples if (x.phase, x.segment) == ("latch", "close")]
+    assert len(close) > 20
+    for x in close:
+        assert float(x.coord_value).is_integer(), x.coord_value
+        fr = cm.lc.close.rows[int(x.coord_value)]
+        for part in ("nut", "sear", "trigger"):
+            assert x.poses[part].angle_deg == pytest.approx(-fr[f"{part}_deg"], abs=1e-9)
+    us = [x.u for x in tl.samples]
+    assert all(b > a for a, b in zip(us, us[1:])) and us[0] == 0.0 and us[-1] == 1.0

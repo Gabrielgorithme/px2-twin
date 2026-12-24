@@ -50,25 +50,18 @@ T-state is 0.1 % of the quantity's scale over the timeline:
 | # | cause |
 |---|---|
 | E1 | The string's load on the hooks at the rear stop: Play reads its hooks table, the timeline's channel the hand-over table's first pose. Two solves of the same state, 0.17 % apart. (Until TIMELINE-GAPS, 2026-12-23, this row was the hooks curve against the timeline's nut-seat curve, up to 5 %: the timeline now cocks on Play's hooks table.) |
-| E2 | The sear and trigger between latch_contact's frames while the sear lifts over the nut: the timeline interpolates between its frames, Play evaluates the latch table at its own travel. |
 | E3 | Display convention: the timeline clamps the latch travel at its 40 mm window; Play reports the travel itself (up to 143 mm). The same quantity, not clamped in Play. |
 | E4 | The timeline's return loop sweeps the trigger from its last pose after the shot (resting on the open sear's roller, by the outlines) back to its start over the rest samples; Play's rest state shows latch_contact's open pose. |
 | E6 | Different trigger pull models: the timeline shows the largest-pull model, Play's finger uses the trigger pack's statics_flat model (play_model). |
 | E7 | The shot samples before the string moves the nut (t = 0 and 0.09 ms): Play's trigger is live, and the finger has pulled it a little further by the end of the frame in which it breaks. Nut and sear agree there (the same table, driven by the shot's string). |
-| E9 | Where the nock speed changes fastest, the replay sits between the shot pack's records (10 µs apart); the timeline draws the sims' finer records (shot sim 0.5 µs, ring-down 5 µs): around the stop peak at 8.4 to 8.5 ms, once late in the power stroke (6.57 ms, string load rising 1.7 N per record), and in the ring-down at about 18.76 ms, where the nock speed falls 2.3 m/s per 10 µs record. The pack itself replays its own 10 µs records within 0.0100 m/s (its manifest's replay_error, bound 0.01). |
 
 | # | quantity | largest difference (Play minus timeline), segment by segment |
 |---|---|---|
 | E1 | `scalar.string_on_carriage_N` | `latch/ease_off` -0.702 N |
-| E2 | `pose.sear.angle_deg` | `latch/close` -0.0626/+0.0937 deg |
-| E2 | `pose.trigger.angle_deg` | `latch/close` +2.39 deg |
 | E3 | `scalar.latch_t_mm` | `draw/draw` +104 mm; `stow/return_cocked` +103 mm |
 | E4 | `pose.trigger.angle_deg` | `return/rest` -0.0813 deg |
 | E6 | `force.trigger_finger` | `trigger_pull/trigger_pull` -0.548 N |
 | E7 | `pose.trigger.angle_deg` | `launch/launch` -0.0581 deg |
-| E9 | `scalar.Tp_N` | `after_shot/after_shot` +1.18 N |
-| E9 | `scalar.Ts_N` | `launch/launch` +1.73 N; `after_shot/after_shot` +2.54 N |
-| E9 | `scalar.v_nock_mps` | `after_shot/after_shot` +0.102 m/s; `after_shot/ring_down` +0.184 m/s |
 
 These samples are not compared:
 - the 2 release samples: the instant of the break, before the shot's clock runs;
@@ -93,6 +86,13 @@ both sides; the replay ends at the open rest. Sizes simulated, from the walk; th
 Later the same day each shot got its own release, driven by its own string (TIMELINE-GAPS.md, Decisions). No size moved:
 E4 -0.0813°, E6 -0.548 N, E7 -0.0581° as before. E7 now shows at two samples instead of one, because the nut stands still
 until the string is taut at about 0.28 ms. The timeline has 4 more shot samples (nut and sear move faster), so 265 are compared.
+
+## E2 and E9 removed (PLAY-SHOT-AGREE, 12-24)
+
+E9 (string, cable and nock speed in the shot, up to 2.54 N and 0.184 m/s) blamed Play's replay; E2 (sear up to 0.0937°,
+trigger 2.39° while the latch closes) was the same thing. Both were the timeline: its evenly spaced samples were read on a
+straight line between the sims' stored states (50 µs apart in the shot, 200 µs in the ring-down, 0.05 to 0.15 mm of travel
+at the latch). They now sit on those states (`cycle_adapters._on_stored_states`), and neither needs an exception.
 
 ## Marker table
 
