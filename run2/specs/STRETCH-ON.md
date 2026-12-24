@@ -14,7 +14,7 @@ DESIGN_LOCK rule 1, "Design target and limits", "Frozen and protected" (frozen p
 
 ## Files
 - Change: `px2_twin/sims/draw_force/`, `px2_twin/sims/shot_energy/`, `px2_twin/sims/shot_dynamics/`, `string_handover`, the presets that are not frozen, the page's results and pinned values, `docs/handoffs/STRETCH-ON.md`
-- Must not change: limits, frozen presets and their results, the strength loads (1416 N shot, 3481 N dry fire), the look
+- Must not change: limits, frozen presets and their results, the strength loads (1416 N shot; dry fire as DRYFIRE-SIGN leaves it), the look
 
 ## Numeric rules
 - Trigger pull 10 N hard minimum, 15 N target; hand 120 N; nut 600 N; limb strain 0.77 % at full draw; more than 11 J at the bolt.

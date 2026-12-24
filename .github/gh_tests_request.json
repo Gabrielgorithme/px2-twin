@@ -1,25 +1,11 @@
 {
- "sha": "f2ebdb670ec1b0bdee83342f9c8d7dbc0c27106b",
+ "sha": "ccf3df0c9713a04b42e414e7f6dba55640786109",
  "jobs": 14,
  "nightly": false,
  "files": [
-  "px2_twin/web/3d/test_ws2d.py",
-  "px2_twin/web/3d/test_small_movers.py",
-  "px2_twin/web/3d/test_toy_decock.py",
-  "px2_twin/web/3d/test_twin_honest.py",
-  "px2_twin/web/3d/test_motion.py",
-  "px2_twin/web/3d/ws_v/a/test_va_look.py",
-  "px2_twin/web/3d/ws_v/a/test_va_boot.py",
-  "tests/test_twin_ranges.py"
+  "px2_twin/web/3d/ws_v/a/test_va_boot.py"
  ],
  "seconds": {
-  "px2_twin/web/3d/test_ws2d.py": 60,
-  "px2_twin/web/3d/test_small_movers.py": 60,
-  "px2_twin/web/3d/test_toy_decock.py": 60,
-  "px2_twin/web/3d/test_twin_honest.py": 60,
-  "px2_twin/web/3d/test_motion.py": 60,
-  "px2_twin/web/3d/ws_v/a/test_va_look.py": 60,
-  "px2_twin/web/3d/ws_v/a/test_va_boot.py": 60,
-  "tests/test_twin_ranges.py": 60
+  "px2_twin/web/3d/ws_v/a/test_va_boot.py": 60
  }
 }

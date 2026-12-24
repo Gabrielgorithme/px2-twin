@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 import zipfile
 from contextlib import nullcontext
 from pathlib import Path
@@ -156,6 +157,8 @@ def px2(tmp_path, monkeypatch):
         monkeypatch.setenv(v, "")
         monkeypatch.delenv(v)
     monkeypatch.setattr(ws, "LOCAL_CAD", str(cad))
+    monkeypatch.setattr(cr, "AWAY", tmp_path / "winder_away.json")
+    monkeypatch.setattr(cr, "LOCAL_JOBS", tmp_path / "jobs_here")
 
     def job_copy(task, rels, sub=""):
         root = jobs / task / sub
@@ -257,6 +260,49 @@ def test_a_file_loaded_from_elsewhere_stops_the_save(px2, tmp_path):
     px2.winder = FakeSW(on_edit=lambda s: s.open_doc(str(stray)))
     rec = px2.rehearsed()
     assert "outside the listed files" in " ".join(rec["why"]) and px2.winder.saves == 0
+
+
+# ---------------------------------------------------------------- Winder away: copies on this PC
+def away(px2, when="2026-12-01T00:00:00"):
+    cr.AWAY.write_text(json.dumps({"from": when}))
+
+
+def test_winder_away_rehearses_on_copies_here_then_replays(px2):
+    away(px2)
+    before = sha(px2.cad / PART)
+    rec = cr.rehearse("T-1", px2.script)
+    assert rec["ok"], rec["why"]
+    assert px2.winder.runs == 0 and px2.msi.saves == 1 and px2.msi.open == {}
+    assert rec["start"][PART] == before == sha(px2.cad / PART) and "this PC" in rec["where"]
+    assert json.loads(next(cr.LOCAL_JOBS.glob(f"T-1/r_*/{PART}")).read_text()) == {"dims": {"D1@Sketch1": 12.0}}
+    assert cr.replay("T-1", px2.script)["state"] == "saved"
+
+
+def test_an_away_window_that_has_not_begun_or_a_bad_file_still_means_winder(px2):
+    for text in ('{"from": "2099-01-01T00:00:00"}', "{", "{}"):
+        cr.AWAY.write_text(text)
+        assert not cr.winder_away()
+    assert px2.rehearsed()["where"] == "Winder" and px2.msi.runs == 0
+
+
+@pytest.mark.parametrize("var", [ws.ENV_READ_ONLY, ws.ENV_DRAFT])
+def test_the_winder_lanes_never_rehearse_here(px2, monkeypatch, var):
+    away(px2)
+    monkeypatch.setenv(var, "T-1")
+    with pytest.raises(cr.Refused, match="Winder is away"):
+        cr.rehearse("T-1", px2.script)
+    assert px2.msi.runs == px2.winder.runs == 0 and not cr.LOCAL_JOBS.exists()
+
+
+def test_a_rehearsal_here_that_reaches_his_files_does_not_pass(px2):
+    away(px2)
+    px2.msi = FakeSW(on_edit=lambda s: s.open_doc(str(px2.cad / OTHER)))
+    rec = cr.rehearse("T-1", px2.script)
+    assert not rec["ok"] and "outside the listed files" in " ".join(rec["why"]) and px2.msi.saves == 0
+    px2.msi = FakeSW(on_edit=lambda s: (px2.cad / OTHER).write_text('{"dims": {}}'))
+    time.sleep(1.1)         # a fresh r_<time> folder
+    rec = cr.rehearse("T-1", px2.script)
+    assert not rec["ok"] and "his own CAD files changed" in " ".join(rec["why"])
 
 
 # ---------------------------------------------------------------- replay
