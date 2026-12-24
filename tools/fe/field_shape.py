@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 
 import numpy as np
 
@@ -77,7 +78,10 @@ def check(mesh_set: str | None = None, got: dict | None = None) -> list[str]:
 
 def step_volume(path) -> float:
     import gmsh
-    gmsh.initialize()
+
+    from px2_twin.sims.carriage_statics.plate_notch_round import _restore_process_env
+    env0 = dict(os.environ)
+    gmsh.initialize()               # cuts the Windows PATH short behind os.environ's back: git is then not found
     try:
         gmsh.option.setNumber("General.Terminal", 0)
         gmsh.model.occ.importShapes(str(path))
@@ -85,6 +89,7 @@ def step_volume(path) -> float:
         return float(sum(gmsh.model.occ.getMass(3, t) for _, t in gmsh.model.getEntities(3)))
     finally:
         gmsh.finalize()
+        _restore_process_env(env0)
 
 
 def make_row(entry: dict, part: str, step: str | None = None, mesh_set: str | None = None, note: str = "",

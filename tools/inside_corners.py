@@ -1,31 +1,34 @@
 """Inside corners a cutter cannot make, read from a STEP export of a plate part (Gabriel 12-23: no sharp vertical inside corner on a
 milled part, checked by script and not by eye).
 
-The cutter stands along `axis` (z by default). Two lists come back, part mm:
+The cutter stands along `axis` (z by default). Three lists come back, part mm:
   sharp   straight edges along the axis where the two walls meet at an inside angle (more than `tol_deg` off tangent)
+  leaning any other edge that climbs along the axis (more than `rise_deg` out of the plane, straight or curved) and is a sharp inside corner in
+          the plane square to the axis: a notch no standing mill leaves. Read at five points of the edge, face by face
   small   concave rounds standing along the axis with a radius under `r_min` (default 1.1; the lock's strict minimum is 0.6)
 Closed holes (a full turn of the same radius on one axis) are drilled, not profiled: they go to `holes`, never to `small`.
 A corner made by a named tool is passed in `allow` as (x, y, reason): it moves to `named` with its reason, it is not dropped.
 
-  python -m tools.inside_corners part.step [--axis z] [--r-min 1.1]      exit code 1 when anything is left in sharp or small
+  python -m tools.inside_corners part.step [--axis z] [--r-min 1.1]      exit code 1 when anything is left in sharp, leaning or small
 """
 from __future__ import annotations
 
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 
 
-def _read(gmsh, axis, tol_deg, r_min):
+def _read(gmsh, axis, tol_deg, r_min, rise_deg=5.0):
     k = "xyz".index(axis)
     a = np.eye(3)[k]
     ij = [i for i in range(3) if i != k]
     model, cos = gmsh.model, math.cos(math.radians(tol_deg))
-    sharp, small, holes = [], [], []
+    sharp, small, holes, leaning = [], [], [], []
 
     side: dict[tuple, float] = {}
 
@@ -60,6 +63,22 @@ def _read(gmsh, axis, tol_deg, r_min):
                 return t if on[0] else -t
         return None
 
+    def notch(vol, e, fs, u):
+        """Opening angle (deg) of the inside corner edge e makes in the plane square to the axis at parameter u; None when there is none."""
+        p, d = np.array(model.getValue(1, e, [u])), np.array(model.getDerivative(1, e, [u]))
+        if abs(d @ a) < math.sin(math.radians(rise_deg)) * np.linalg.norm(d):
+            return None
+        t = []
+        for f in fs:
+            q = along_wall(f, p)
+            if q is None or np.linalg.norm(q) < math.sin(math.radians(rise_deg)):       # a floor, not a wall
+                return None
+            t.append(q / np.linalg.norm(q))
+        c, w = float(np.clip(t[0] @ t[1], -1, 1)), t[0] + t[1]
+        if c < -cos or c > 0.9999 or model.isInside(3, vol, list(p + 3e-3 * w / np.linalg.norm(w))):
+            return None
+        return p, math.degrees(math.acos(c))
+
     for _, vol in model.getEntities(3):
         faces = [t for _, t in model.getBoundary([(3, vol)], oriented=False)]
         by_edge: dict[int, list[int]] = {}
@@ -71,6 +90,13 @@ def _read(gmsh, axis, tol_deg, r_min):
             P = np.array(model.getValue(1, e, [lo[0], (lo[0] + hi[0]) / 2, hi[0]])).reshape(3, 3)
             d = P[2] - P[0]
             L = float(np.linalg.norm(d))
+            straight = abs(d @ a) >= 0.9999 * L and np.linalg.norm(P[1] - (P[0] + P[2]) / 2) <= 1e-3 * L + 1e-6
+            if not straight and len(set(fs)) == 2 and model.occ.getMass(1, e) > 0.1:
+                hit = [q for w in (0.1, 0.3, 0.5, 0.7, 0.9) if (q := notch(vol, e, fs, lo[0] + w * (hi[0] - lo[0])))]
+                if hit:
+                    X = np.array([q[0] for q in hit])
+                    leaning.append(dict(at=[round(float(v), 3) for v in X[len(X) // 2][ij]], ends=np.round(P[[0, 2]], 2).tolist(),
+                                        opening_deg=round(min(q[1] for q in hit), 1)))
             if L < 0.02 or len(set(fs)) != 2 or abs(d @ a) < 0.9999 * L or np.linalg.norm(P[1] - (P[0] + P[2]) / 2) > 1e-3 * L + 1e-6:
                 continue
             p = P[1]
@@ -112,7 +138,7 @@ def _read(gmsh, axis, tol_deg, r_min):
             turn = q["area"] / (R * max(q["z"][1] - q["z"][0], 1e-6))
             row = dict(at=[round(float(q["p"][i]), 3) for i in ij], centre=[float(x), float(y)], r=float(R), along=[round(float(v), 3) for v in q["z"]])
             (holes if turn > 2 * math.pi * 0.98 else small).append(row)
-    return sharp, small, holes
+    return sharp, small, holes, leaning
 
 
 def _on_axis(model, f, o, R, a, lo, hi):
@@ -124,22 +150,25 @@ def _on_axis(model, f, o, R, a, lo, hi):
 def inside_corners(step, axis: str = "z", r_min: float = 1.1, tol_deg: float = 3.0, allow=(), near: float = 0.3) -> dict:
     """See the module text. `step`: path of a STEP (or BREP) file with one or more solids, mm."""
     import gmsh
-    mine = not gmsh.isInitialized()
+
+    from px2_twin.sims.carriage_statics.plate_notch_round import _restore_process_env
+    mine, env0 = not gmsh.isInitialized(), dict(os.environ)
     if mine:
-        gmsh.initialize()
+        gmsh.initialize()               # cuts the Windows PATH short behind os.environ's back: git is then not found
     gmsh.option.setNumber("General.Terminal", 0)
     gmsh.model.add("inside_corners")
     try:
         gmsh.model.occ.importShapes(str(step))
         gmsh.model.occ.synchronize()
         assert gmsh.model.getEntities(3), f"no solid in {step}"
-        sharp, small, holes = _read(gmsh, axis, tol_deg, r_min)
+        sharp, small, holes, leaning = _read(gmsh, axis, tol_deg, r_min)
     finally:
         gmsh.model.remove()
         if mine:
             gmsh.finalize()
-    named, out = [], dict(sharp=[], small=[])
-    for k, rows in (("sharp", sharp), ("small", small)):
+            _restore_process_env(env0)
+    named, out = [], dict(sharp=[], leaning=[], small=[])
+    for k, rows in (("sharp", sharp), ("leaning", leaning), ("small", small)):
         for r in rows:
             why = next((w for x, y, w in allow if math.hypot(r["at"][0] - x, r["at"][1] - y) < near), None)
             (named if why else out[k]).append(dict(r, kind=k, tool=why) if why else r)
@@ -157,4 +186,4 @@ if __name__ == "__main__":
         print(k, len(v))
         for r in v:
             print("  ", json.dumps(r))
-    sys.exit(1 if res["sharp"] or res["small"] else 0)
+    sys.exit(1 if res["sharp"] or res["leaning"] or res["small"] else 0)
