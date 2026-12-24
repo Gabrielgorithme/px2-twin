@@ -31,7 +31,7 @@ def main():
     look = np.array([0.35, 0.55, 0.75])
     look /= np.linalg.norm(look)
     sets = [("Today", [(old, np.tile(GREY, (len(old.faces), 1))), (cyl(7.5, 18, 22), None), (cyl(5.5, 22, 22.05), STEEL), (cyl(5, 4, 9), STEEL)]),
-            ("New", [(new, np.where(d[:, None] > 0.05, NEW, GREY)), (cyl(7.5, 18, 23), NEW), (cyl(6.5, 23, 28.5), NEW), (cyl(5, 0, 5), STEEL)])]
+            ("New", [(new, np.where(d[:, None] > 0.05, NEW, GREY)), (cyl(9.0, 18, 24), NEW), (cyl(6.5, 24, 29.5), NEW), (cyl(5, 0, 5), STEEL)])]
     for i, (title, parts) in enumerate(sets):
         ax = fig.add_axes([0.0 + 0.5 * i, 0.10, 0.5, 0.74], projection="3d", computed_zorder=True)
         T, C = [], []
@@ -47,7 +47,7 @@ def main():
         ax.set_axis_off()
         fig.text(0.25 + 0.5 * i, 0.85, title, ha="center", fontsize=22, weight="bold", color="#222")
     fig.text(0.5, 0.94, "A stronger cable mount for a dry fire (proposal)", ha="center", fontsize=24, weight="bold", color="#111")
-    fig.text(0.5, 0.05, "Orange = changed: thicker arm (+4 mm), rounder corner, and a thicker screw whose head stands 5.5 mm up", ha="center", fontsize=15, color="#333")
+    fig.text(0.5, 0.05, "Orange = changed: thicker arm (+4 mm), wider cable knob, thicker screw whose head stands up", ha="center", fontsize=15, color="#333")
     fig.savefig(G.REPO / "docs/cards/DRYFIRE-PARTS_new.png", dpi=100)
 
 

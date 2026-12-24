@@ -7,6 +7,7 @@ Bodies: 0 wing 7075, 1 knob 7075, 2 screw + washer + nut, steel.
 Elastic unless ep: then the wing and knob follow slot_contact's curve (460 MPa, 530 at 8 %).
 
     python -m docs.dryfire.parts.tens <case> ...      -> tens.json
+    python -m docs.dryfire.parts.tens ring <knob> ... -> ring.json   (the knob alone, quick)
 """
 from __future__ import annotations
 
@@ -66,6 +67,71 @@ def build(gmsh, zt=22.0, delta=0.03, bore=4.05, kc=0.0, ls=12.0, knob_r=7.5, zg=
         raise RuntimeError(f"body order {new}")
 
 
+def rope(K, R, zg, Ts):
+    """The eye round the back half of the groove: a rope pulled at both ends without friction presses the same all round, so
+    pressure = Ts / (projected area). Selected by balls strung along the groove's centre line: a half space takes in the bore too."""
+    from tools import fe
+    a0 = np.arctan2(-D[1], -D[0])
+    at = [K + R * np.array([np.cos(a0 + t), np.sin(a0 + t)]) for t in np.radians(np.arange(-84, 85, 4))]
+    area = 2 * (R * 2.948 - (1.5**2 * np.arcsin(1.474 / 1.5) + 1.474 * np.sqrt(1.5**2 - 1.474**2)))
+    box = [[-260, 0, zg - 1.49], [-170, 60, zg + 1.49]]
+    return fe.pressure([{"ball": [q[0], q[1], zg, 1.62], "box": box, "body": 1, "centroid": True} for q in at], Ts / area)
+
+
+def ring_build(gmsh, **p):
+    """The knob and a bare shoulder alone."""
+    occ = gmsh.model.occ
+    k, s = joint(gmsh, zb=6.4, delta=0.0, ls=16.0, **p)
+    occ.synchronize()
+    s, _ = occ.intersect(s, [(3, occ.addBox(-260, 0, 16.0, 90, 60, p["zt"] - 16.0))])
+    box = occ.addBox(-200, 30, 0, 1, 1, 1)                       # body 0 of the full model: a loose block, held
+    old = [(3, box)] + k + s
+    new = [occ.copy([q])[0] for q in old]
+    occ.remove(old, recursive=True)
+    occ.synchronize()
+    if [t for _, t in new] != sorted(t for _, t in new):
+        raise RuntimeError(f"body order {new}")
+
+
+def ring(name, wrap, knob_r=7.5, bore=4.05, kc=0.5, zt=23.0, zg=20.0, h=0.6, Ts=5050.0, tag="r1"):
+    """Quick comparison of knobs: the knob pressed on a held steel shoulder, its foot free to slide. Contact at the bore only."""
+    from tools import fe
+    S = G.F + GAP * D
+    K = S + (bore - RS) * D
+    m = {"name": "7075-T6", "E": 71700.0, "nu": 0.33, "Sy": 460.0}
+    c = dict(name=name, h=1.4, curvature=0, converge=False, first_inc=1.0, second_order_linear=1, high_order_optimize=0, refine=[dict(at=[K[0], K[1], 20.0], r=knob_r + 0.2, h=h)],
+             geometry={"py": "docs.dryfire.parts.tens:ring_build", "cache_tag": tag, "args": dict(zt=zt, zg=zg, bore=bore, kc=kc, knob_r=knob_r)},
+             material=[m, dict(m), {"name": "steel", "E": 210000.0, "nu": 0.30, "Sy": 1080.0}])
+    c["fix"] = [fe.fix(fe.plane("z", 0.0, body=0)), fe.fix(fe.plane("z", 16.0, body=2)), fe.fix(fe.plane("z", 18.0, body=1), "z"),
+                fe.stabilize([K[0] + knob_r * T[0], K[1] + knob_r * T[1], 18.0], "x", body=1)]
+    g = K - (knob_r - 1.0) * D
+    groove = {"box": [[-260, 0, zg - 1.49], [-170, 60, zg + 1.49]], "body": 1, "centroid": True}
+    c["loads"] = [rope(K, knob_r, zg, Ts) if wrap else fe.bearing({**groove, "ball": [g[0], g[1], zg, 7.0]}, [Ts * D[0], Ts * D[1], 0.0])]
+    r9 = [S[0] - 10 * D[0], S[1] - 10 * D[1], 20.0, 9.6]
+    c["contacts"] = [fe.contact(fe.cyl([K[0], K[1], 0], [0, 0, 1], bore, body=1, tol=0.05, centroid=True, box=[[-260, 0, 17.9], [-170, 60, zt + 0.1]], ball=r9),
+                                fe.cyl([S[0], S[1], 0], [0, 0, 1], RS, body=2, tol=0.05, centroid=True, box=[[-260, 0, 16.5], [-170, 60, zt + 0.1]], ball=r9), mu=0.0, k=sc.KC)]
+    return c
+
+
+def rings(names):
+    """-> ring.json"""
+    from tools import fe
+    out = HERE / "ring.json"
+    for n in names:
+        kw = RINGS[n]
+        r = fe.solve(ring("DPK_" + n, **kw), where="local", quiet=True, timeout_s=1200)
+        g = r.fields()
+        X, vm, nb = g["nodes"], g["vm"], np.unique(g["tets"][g["body"] == 1])
+        m = np.isin(np.arange(len(X)), nb)
+        z, zg = X[:, 2], kw.get("zg", 20.0)
+        R = np.hypot(*(X[:, :2] - G.F - (GAP + kw.get("bore", 4.05) - RS) * D).T)
+        o = {"knob": top(X, vm, m), "groove": top(X, vm, m & (abs(z - zg) < 1.45) & (R > 5)), "bore": top(X, vm, m & (R < 4.7))}
+        d = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+        d[n] = dict(case=kw, key=r["key"], label="simulated, one density, knob alone", n_nodes=len(X), applied_N=r["reaction_audit"]["applied_mag_N"], solve_s=r["solve_s"], spots_MPa=o)
+        out.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+        print("DONE", n, r["key"], len(X), round(r["solve_s"]), r.get("mem_GB"), d[n]["applied_N"], o, r["warnings"], flush=True)
+
+
 def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep=False, inc=1.0, wrap=False, hk=0.9, bore=4.05, kc=0.0, tag="v1", root=False, ls=12.0, knob_r=7.5, zg=20.0, tip=False):
     """h: slot edge; hc: rear corner; hk: knob. wrap: the cord presses the same all round the back half of the groove, else cos law."""
     from tools import fe
@@ -92,10 +158,8 @@ def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep
     if tip:
         c["fix"] = [fe.fix(fe.plane("y", TIP, body=0), label="cut face")]
     groove = {"box": [[-260, 0, zg - 1.49], [-170, 60, zg + 1.49]], "body": 1, "centroid": True}
-    if wrap:                                                     # half space behind the knob's axis: a very large ball
-        g = K - 2000.0 * D
-        area = 2 * (knob_r * 2.948 - (1.5**2 * np.arcsin(1.474 / 1.5) - 1.474 * np.sqrt(1.5**2 - 1.474**2)))
-        c["loads"] = [fe.pressure({**groove, "ball": [g[0], g[1], zg, 2000.0]}, Ts / area)]
+    if wrap:
+        c["loads"] = [rope(K, knob_r, zg, Ts)]
     else:
         g = K - (knob_r - 1.0) * D
         c["loads"] = [fe.bearing({**groove, "ball": [g[0], g[1], zg, 7.0]}, [Ts * D[0], Ts * D[1], 0.0])]
@@ -172,13 +236,20 @@ PICKED = dict(shape=dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, relief=0.6, top_
 CASES |= {"pick": dict(PICKED, hk=0.75), "pick_fine": dict(PICKED, h=0.3, hc=0.26, hk=0.65), "pick_5350": dict(PICKED, hk=0.75, Ts=5350.0), "pick_wrap": dict(PICKED, hk=0.75, wrap=True)}
 NEW = dict(PICKED, shape=dict(PICKED["shape"], rtop=1.0, corner=dict(PICKED["shape"]["corner"], r_edge=0)), hk=0.75, tag="v7")
 TIP_ = lambda **k: dict(NEW, tip=True, root=False, shape={a: b for a, b in NEW["shape"].items() if a != "corner"}, **k)  # noqa: E731
-CASES |= {"fit_wrap": dict(NEW, wrap=True, knob_r=8.0), "fit_cos": dict(NEW, knob_r=8.0), "fit_fine": dict(NEW, wrap=True, knob_r=8.0, h=0.3, hc=0.26, hk=0.65),
-          "fit_5350": dict(NEW, wrap=True, knob_r=8.0, Ts=5350.0), "tip15_wrap": TIP_(wrap=True), "tip16_wrap": TIP_(wrap=True, knob_r=8.0)}
-PICK = "fit_wrap"
+FIT = dict(NEW, wrap=True, knob_r=9.0, bore=4.025, zt=24.0, tag="v8")
+CASES |= {"fit": FIT, "fit_fine": dict(FIT, h=0.3, hc=0.26, hk=0.65), "fit_5350": dict(FIT, Ts=5350.0)}
+PICK = "fit"
+RINGS = {"d15_cos": dict(wrap=False), "d15_rope": dict(wrap=True), "d16_rope": dict(wrap=True, knob_r=8.0), "d16_cos": dict(wrap=False, knob_r=8.0),
+         "d17_rope": dict(wrap=True, knob_r=8.5),
+         "d16_b805": dict(wrap=True, knob_r=8.0, bore=4.025), "d17_b805": dict(wrap=True, knob_r=8.5, bore=4.025), "d18_b805": dict(wrap=True, knob_r=9.0, bore=4.025),
+         "d17_b805_cos": dict(wrap=False, knob_r=8.5, bore=4.025), "d17_b805_z6": dict(wrap=True, knob_r=8.5, bore=4.025, zt=24.0, zg=20.5), "d18": dict(wrap=True, knob_r=9.0, bore=4.025, zt=24.0), "d18_f": dict(wrap=True, knob_r=9.0, bore=4.025, zt=24.0, h=0.42), "d18_cos": dict(wrap=False, knob_r=9.0, bore=4.025, zt=24.0), "d18_b805_z6": dict(wrap=True, knob_r=9.0, bore=4.025, zt=24.0, zg=20.5),
+         "d17_b805_f": dict(wrap=True, knob_r=8.5, bore=4.025, h=0.4)}
 
 
 def main():
     from tools import fe
+    if sys.argv[1] == "ring":
+        return rings(sys.argv[2:])
     out = HERE / "tens.json"
     for n in sys.argv[1:]:
         kw = CASES[n]
