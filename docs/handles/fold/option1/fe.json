@@ -1,5 +1,6 @@
 {
  "bracket_down": {
+  "STALE_solve_again": "shape of 09:51: flat-face cut had taken the disc's front lobe off",
   "key": "e9ce63346200500d",
   "knock_55.4Nm_MPa": 277.9,
   "u_knock_of_460": 0.604,
@@ -174,6 +175,7 @@
   ]
  },
  "bracket_folded": {
+  "STALE_solve_again": "shape of 09:51: flat-face cut had taken the disc's front lobe off",
   "key": "dd6d8270209f6e48",
   "knock_55.4Nm_MPa": 263.0,
   "u_knock_of_460": 0.572,
@@ -224,6 +226,7 @@
   }
  },
  "bracket_stop": {
+  "STALE_solve_again": "first session: 1 mm ledge still there, held on a face that does not touch the bow, corner hidden (the audit read 273 MPa there)",
   "key": "4a0c1a8ac0361fdb",
   "knock_55.4Nm_MPa": 67.6,
   "u_knock_of_460": 0.147,
@@ -240,6 +243,7 @@
   "warnings": []
  },
  "bracket_folded_over": {
+  "STALE_solve_again": "shape of 09:51: flat-face cut had taken the disc's front lobe off",
   "key": "2c0676ed59c4fb63",
   "knock_55.4Nm_MPa": 297.3,
   "u_knock_of_460": 0.646,
@@ -290,6 +294,7 @@
   }
  },
  "bracket_down_contact": {
+  "STALE_solve_again": "shape of 09:51: flat-face cut had taken the disc's front lobe off",
   "key": "e3a7542dbd40fb77",
   "knock_55.4Nm_MPa": 281.3,
   "u_knock_of_460": 0.612,
