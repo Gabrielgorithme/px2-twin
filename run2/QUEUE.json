@@ -1661,13 +1661,15 @@
     "CAM-FLOW",
     "CAM-TRACKS",
     "SKETCH-INTENT",
-    "DRYFIRE-SIGN"
+    "DRYFIRE-SIGN",
+    "CAM-FEET"
    ],
    "dep_reason": {
     "CAM-FLOW": "the shape Gabriel says yes to",
     "SKETCH-INTENT": "the way to draw it so he can edit it",
     "CAM-TRACKS": "the final shape, with groove only where it is needed",
-    "DRYFIRE-SIGN": "the cam is judged at the corrected dry-fire load before it is drawn"
+    "DRYFIRE-SIGN": "the cam is judged at the corrected dry-fire load before it is drawn",
+    "CAM-FEET": "the final shape of the cam"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "The smooth cams drawn in his CAD with few, named dimensions",
@@ -2307,6 +2309,31 @@
    "est_h": 3,
    "mem_class": "light",
    "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "CAM-FEET",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 7,
+   "deps": [
+    "CAM-TRACKS",
+    "DRYFIRE-SIGN"
+   ],
+   "dep_reason": {
+    "CAM-TRACKS": "its shape t5 is the start",
+    "DRYFIRE-SIGN": "the corrected dry-fire load"
+   },
+   "tests": "tests/test_line_endings.py tests/test_inside_corners.py",
+   "title": "The new cam's last three hot spots brought under the target",
+   "spec": "run2/specs/CAM-FEET.md",
+   "acceptance": [
+    "Hub foot, post neck and cable post foot at u 0.85 or less at the corrected load, two densities, or t5 confirmed with the reason; machinable, cords clear, one picture."
+   ],
+   "est_h": 2,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
    "audit": "full"
   }
  ]
