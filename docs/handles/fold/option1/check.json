@@ -8,6 +8,7 @@
   "opening in ten steps, down and folded": {},
   "swinging every 5 deg, released": {}
  },
+ "disc_missing_from_the_solid_mm2": 0.02,
  "handle_to_bow_mm_by_fold": {
   "0": 0.2,
   "5": 1.44,
@@ -223,7 +224,7 @@
   }
  },
  "mass_g": {
-  "new_parts": 394,
+  "new_parts": 396,
   "goes_away": 343
  }
 }

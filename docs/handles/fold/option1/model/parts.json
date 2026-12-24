@@ -1,10 +1,10 @@
 {
  "bracket": {
   "group": "fixed",
-  "volume_mm3": 19033.1,
-  "mass_g": 53.5,
+  "volume_mm3": 19698.4,
+  "mass_g": 55.4,
   "bodies": 1,
-  "mesh_vs_solid_pct": -0.01
+  "mesh_vs_solid_pct": -0.05
  },
  "folding pin": {
   "group": "fixed",

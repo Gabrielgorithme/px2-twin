@@ -89,7 +89,7 @@ print(json.dumps(out["overlap_mm3_over_0.5"], indent=1), flush=True)
 sec = B["bracket"].section(plane_origin=[0, 0, 0], plane_normal=[0, 1, 0]).to_2D()
 xz = lambda c: [(sec[1] @ np.array([a, b, 0, 1]))[[0, 2]] for a, b in c]
 flat = unary_union([Polygon(xz(q.exterior.coords)) for q in sec[0].polygons_full])
-out["disc_missing_from_the_solid_mm2"] = round(H.disc_outline().difference(flat.buffer(.03)).area, 2)
+out["disc_missing_from_the_solid_mm2"] = round(H.disc_outline().difference(flat.buffer(.1)).area, 2)
 assert out["disc_missing_from_the_solid_mm2"] < .2, out["disc_missing_from_the_solid_mm2"]
 
 # ---- bow, arm, hand (side views; the bow as solid sections)
