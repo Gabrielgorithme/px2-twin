@@ -14,7 +14,7 @@ Auditor first: `docs/dryfire/sign/sign.json`, `free_check.json`, `parts.md`, and
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-| String half length, nock 17 mm in front | 238.005 -> 237.324 mm; drawn string 237.325 | - | - | hand + code | `sign.json` hand |
+| String half length, nock 17 mm in front | 238.005 -> 237.324 mm; drawn string 237.325 | - | - | hand + code | `sign_study.py hand`, rerun in the audit; `sign.json`'s hand record was written before the fix, so its L_new (238.005) and on_cam_mm are stale |
 | Cable, E 37, EA 313, damping 0.025 / 0.05 / 0.10 | 3547 / 3481 / 3463 -> 3650 / **3585** / 3558 N | - | - | simulated | `sign.json` |
 | Cable, E 37, EA 222.5, same dampings | 3092 / 3003 / 2849 -> 2996 / 2942 / 2928 N | - | - | simulated | same |
 | Cable, E 35, EA 313, same | 3466 / 3401 / 3381 -> 3564 / 3501 / 3474 N | - | - | simulated | same |
@@ -22,7 +22,7 @@ Auditor first: `docs/dryfire/sign/sign.json`, `free_check.json`, `parts.md`, and
 | Second method (rigid tip, own geometry), string / cable | 1768 / 3585 N | - | same | simulated | same |
 | String as a chain, tip and cam free, 1 / 8 / 16 / 24 pieces | 4838 / 4890 / 4882 / 4899 N cable | - | +37 % | simulated | same |
 | The same, damping 0.025 / 0.10 | 5147 / 4643 N | - | - | simulated | same |
-| The same, a 190 gr shot | 1290 N cable (1376 in the simple model) | - | - | simulated | same |
+| The same, a 190 gr shot | 1290 N cable (1376 in the simple model) | - | - | simulated | `docs/handoffs/SHOT-FREE-TIP.md` (one-piece cords: 1323 N, `free_check.json`) |
 | String past brace after a 190 gr shot | 4.75 -> 8.8 mm, about 8 mm short of the BoltGuide's cradle | - | clear | simulated | same |
 | Saved cam, permanent strain at its own 3541 / 3605 N | 0.030 / 0.053 % (0 at 3434 N), post neck | 0 | yields | simulated, one density | `cam_ep.json` |
 | Saved cam at the free model's cable peak (4865 N) | 0.22 %, by the cable groove | 0 | yields | simulated, one density | same |
