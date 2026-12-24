@@ -471,7 +471,8 @@ $sw=[Diagnostics.Stopwatch]::StartNew()
 $p=Start-Process -FilePath '{ccx}' -ArgumentList '{job}' -WorkingDirectory $d -NoNewWindow -PassThru -RedirectStandardOutput "$d\{job}.log" -RedirectStandardError "$d\{job}.err"
 $null=$p.Handle
 $pk=0
-while(-not $p.HasExited){{ try{{ $p.Refresh(); if($p.PeakWorkingSet64 -gt $pk){{$pk=$p.PeakWorkingSet64}} }}catch{{}}
+while(-not $p.HasExited){{ try{{ $p.Refresh(); if($p.PeakPagedMemorySize64 -gt $pk){{$pk=$p.PeakPagedMemorySize64}} }}catch{{}}
+  if($pk -gt {mem_cap}){{ $p.Kill(); Write-Output ("CCX_MEMORY {{0}}" -f $pk); exit 4 }}
   if($sw.Elapsed.TotalSeconds -gt {timeout}){{ $p.Kill(); Write-Output 'CCX_TIMEOUT'; exit 3 }}
   Start-Sleep -Milliseconds 150 }}
 $p.WaitForExit()
@@ -636,7 +637,7 @@ def _run_winder_direct(inp: Path, timeout_s: float, threads: int | None = None) 
         host = s["ssh_host"]
         _scp(inp.name, f"{host}:{rd.replace(chr(92), '/')}/", 600, d)
         r = _ssh(_ps(_PS.format(threads=int(threads or s["threads_winder"]), dir=rd, ccx=s["ccx_winder"], job=job,
-                                timeout=int(timeout_s))), timeout_s + 60)
+                                timeout=int(timeout_s), mem_cap=int(WINDER_MAX_GB * 2**30))), timeout_s + 60)
         out = r.stdout
         # one quoted command: "cmd /c cd X && tar" would run tar in the outer shell (the home folder)
         r2 = _ssh([f'tar -czf "{rd}\\out.tgz" -C "{rd}" --exclude=*.inp --exclude=out.tgz .'], 600)
@@ -658,6 +659,10 @@ def _run_winder_direct(inp: Path, timeout_s: float, threads: int | None = None) 
     return out, r
 
 
+# A running solve is stopped when the memory it asked for passes this (12-24: a 125 000-node contact solve grew to 16.6 GB
+# on Winder's 16; at the crash of 12-23 06:48 Windows had 53 GB promised). Counted as committed memory: the working set
+# never shows more than the RAM there is.
+WINDER_MAX_GB = 12.0
 WINDER_MAX_NODES = 250_000     # about 10 GB committed (447 000 nodes held 19.3 GB on 12-23)
 
 
@@ -698,6 +703,9 @@ def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0, hint: d
     text = log.read_text(errors="replace") if log.exists() else ""
     if "CCX_TIMEOUT" in out:
         raise FEError(f"the solve ran past {timeout_s:.0f} s and was stopped (coarsen the mesh or raise timeout_s); log: {log}")
+    if "CCX_MEMORY" in out:
+        raise FEError(f"the solve grew past {WINDER_MAX_GB:.0f} GB on Winder and was stopped so Windows does not run out: "
+                      f"fewer nodes, less contact, or a smaller cut-out; log: {log}")
     m = re.search(r"CCX_DONE (-?\d+) (\d+) (\d+)", out)
     if not m:
         msg = ((r.stderr if r is not None else "") or out or "").strip()
