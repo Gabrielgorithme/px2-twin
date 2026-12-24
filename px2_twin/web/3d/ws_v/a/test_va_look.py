@@ -28,7 +28,6 @@ BROWSERS = [
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
 ]
-PAGE_BUILDS = ("p2_pick",)  # conftest: the page's answer is solved before the browser's clock starts
 BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
 OWN = [HERE / "va_look.js", HERE / "ui4b_shots.py", HERE / "test_va_look.py", HERE / "a.css", V3D / "looks.js", V3D / "effort.js", V3D / "colour_scale.js"]
 
