@@ -1,6 +1,6 @@
 {
  "Tensioner": {
-  "case": "s5",
+  "case": "s6",
   "shape": {
    "rs": 5.05,
    "rn": 15.0,
@@ -19,10 +19,11 @@
      "zt": 17.88
     }
    },
-   "rc": 12.0
+   "rc": 12.0,
+   "chamb": 0.5
   },
-  "volume_mm3": 31017.9,
-  "mass_g": 87.16,
+  "volume_mm3": 31003.8,
+  "mass_g": 87.12,
   "old_volume_mm3": 21312.323,
   "old_mass_g": 59.89
  },

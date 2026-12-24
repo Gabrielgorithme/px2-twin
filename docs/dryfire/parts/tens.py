@@ -270,7 +270,7 @@ M10 = dict(rn=15.0, blend=5.0, rc=12.0, rs=5.05, m8=True, bore=5.025, knob_r=10.
 CASES |= {"s5": S4(**M10), "s5_5350": S4(**M10, Ts=5350.0), "s5_fine": S4(**M10, h=0.3, hc=0.7, hk=0.9), "s5_knob": S4(**M10, h=0.6, hc=0.7, hk=0.58)}
 # s6 = s5 with a 0.5 x 45 deg edge at the slot's lower end; not solved yet
 CASES |= {"s6": S4(**M10, chamb=0.5), "s6_5350": S4(**M10, chamb=0.5, Ts=5350.0), "s6_fine": S4(**M10, chamb=0.5, h=0.3, hc=0.7, hk=0.9), "s6_knob": S4(**M10, chamb=0.5, h=0.6, hc=0.7, hk=0.58)}
-PICK = "s5"
+PICK = "s6"
 F_ = lambda zg, zt, **k: dict(wrap=True, knob_r=9.0, bore=4.025, zt=zt, zg=zg, foot=True, **k)  # noqa: E731
 RINGS = {"f20": F_(20.0, 24.0), "f205": F_(20.5, 24.0), "f21": F_(21.0, 25.0), "f21r": F_(21.0, 25.0, kr=1.0), "f21r_f": F_(21.0, 25.0, kr=1.0, h=0.45), "d15_cos": dict(wrap=False), "d15_rope": dict(wrap=True), "d16_rope": dict(wrap=True, knob_r=8.0), "d16_cos": dict(wrap=False, knob_r=8.0),
          "d17_rope": dict(wrap=True, knob_r=8.5),

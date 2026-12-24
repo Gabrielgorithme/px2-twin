@@ -1,6 +1,48 @@
 {
  "label": "simulated (mesh distances, twin mesh set px2_2026-12-21)",
  "joint": {
+  "cable's eye": [
+   [
+    "SliderBody_OutPlateV2#1",
+    13.82,
+    [
+     -201.4,
+     26.2,
+     19.5
+    ],
+    "slot's far end"
+   ],
+   [
+    "SliderBody_OutPlateV2#1",
+    14.38,
+    [
+     -190.0,
+     26.9,
+     19.5
+    ],
+    "today's place"
+   ],
+   [
+    "SliderBody_OutPlateV2#1",
+    14.89,
+    [
+     -199.2,
+     27.3,
+     19.5
+    ],
+    ""
+   ],
+   [
+    "StopDowel3x24#1",
+    14.9,
+    [
+     -190.0,
+     26.9,
+     22.5
+    ],
+    "today's place"
+   ]
+  ],
   "knob": [
    [
     "LoadCableP_ext#1",
