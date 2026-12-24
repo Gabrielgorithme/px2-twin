@@ -1,0 +1,92 @@
+{
+ "knock_Nm": 56.9,
+ "nose_force_N": {
+  "knock": 3359,
+  "cocking": 1392,
+  "stuck": 1953
+ },
+ "rows": [
+  {
+   "part": "bolt where it enters the grooves",
+   "load": "3359 N on the nose",
+   "knock_MPa": 276,
+   "cocking_MPa": 114,
+   "stuck_MPa": 160,
+   "u": 0.6,
+   "label": "hand calc."
+  },
+  {
+   "part": "groove walls, bearing",
+   "load": "4838 N on both plates, front 9 mm",
+   "knock_MPa": 207,
+   "cocking_MPa": 86,
+   "stuck_MPa": 120,
+   "u": 0.83,
+   "label": "hand calc."
+  },
+  {
+   "part": "slope of the notch, bearing",
+   "load": "3359 N",
+   "knock_MPa": 74,
+   "cocking_MPa": 31,
+   "stuck_MPa": 43,
+   "u": 0.29,
+   "label": "hand calc."
+  },
+  {
+   "part": "pivot screw 8 mm (12.9), bending",
+   "load": "3759 N",
+   "knock_MPa": 115,
+   "cocking_MPa": 48,
+   "stuck_MPa": 67,
+   "u": 0.12,
+   "label": "hand calc."
+  },
+  {
+   "part": "two M5 stop screws, folded and knocked further",
+   "load": "2267 N on both",
+   "knock_MPa": 80,
+   "cocking_MPa": 33,
+   "stuck_MPa": 46,
+   "u": 0.12,
+   "label": "hand calc."
+  },
+  {
+   "part": "flat stop, grip down and knocked forward",
+   "load": "1779 N, 32 mm from the pin",
+   "knock_MPa": 16,
+   "cocking_MPa": 7,
+   "stuck_MPa": 9,
+   "u": 0.06,
+   "label": "hand calc."
+  },
+  {
+   "part": "three M6 8.8, folded and knocked further",
+   "load": "plate tips on its lower edge, 24 mm",
+   "knock_MPa": 39,
+   "cocking_MPa": 16,
+   "stuck_MPa": 23,
+   "u": 0.06,
+   "label": "hand calc."
+  },
+  {
+   "part": "three M6 8.8, lowered and knocked rearward",
+   "u": 0.32,
+   "label": "hand calc., HANDLE-CONCEPT sizing.json scaled"
+  }
+ ],
+ "wedge": {
+  "friction 0.08": {
+   "cocking pushes the bolt out with N": 97,
+   "friction holds N": 223
+  },
+  "friction 0.15": {
+   "cocking pushes the bolt out with N": 97,
+   "friction holds N": 418
+  }
+ },
+ "thumb_N": {
+  "friction 0.08": 29,
+  "friction 0.3": 35
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "labels": "geometry simulated on the drawn outlines; torques hand calc.; friction and 15/27 N springs assumed",
+ "unit": "mm short of home at the grip end, 142.3 mm from the folding pin",
+ "folded, edges 0.2": {
+  "bad_band_mm": [
+   2.5,
+   3.65
+  ],
+  "lets_go_from_Nm": 0.75,
+  "closes_with_Nm": {
+   "0.08": 0.48,
+   "0.15": 0.41,
+   "0.3": 0.3
+  },
+  "bolt_still_out_mm": [
+   4.53
+  ]
+ },
+ "down, edges 0.2": {
+  "bad_band_mm": [
+   2.5,
+   3.65
+  ],
+  "lets_go_from_Nm": 0.75,
+  "closes_with_Nm": {
+   "0.08": 0.48,
+   "0.15": 0.41,
+   "0.3": 0.3
+  },
+  "bolt_still_out_mm": [
+   4.53
+  ]
+ },
+ "folded, edges 0.1": {
+  "bad_band_mm": [
+   2.55,
+   3.4
+  ],
+  "lets_go_from_Nm": 0.72,
+  "closes_with_Nm": {
+   "0.08": 0.46,
+   "0.15": 0.4,
+   "0.3": 0.3
+  },
+  "bolt_still_out_mm": [
+   4.66
+  ]
+ },
+ "down, edges 0.1": {
+  "bad_band_mm": [
+   2.55,
+   3.4
+  ],
+  "lets_go_from_Nm": 0.72,
+  "closes_with_Nm": {
+   "0.08": 0.46,
+   "0.15": 0.4,
+   "0.3": 0.3
+  },
+  "bolt_still_out_mm": [
+   4.66
+  ]
+ }
+}
