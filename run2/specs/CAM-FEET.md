@@ -6,6 +6,7 @@ CAM-TRACKS' shape t5 holds one dry fire (u 0.90 at cable 3421 N) but sits over t
 ## Inputs to use, not re-derive
 - `docs/handoffs/CAM-TRACKS.md`, `docs/cam_tracks/` (`shape.py`, `geom/t5.step`, `fe.json`, `tracks.json`); its audit's note: a larger hub-foot round on the cable side near (-1.2, 12.0, -0.7) if there is room.
 - `docs/handoffs/DRYFIRE-SIGN.md`: the corrected load and its band. Use its design case.
+- `docs/handoffs/DRYFIRE-SETTLE.md`: settles 3585 N against about 4900 N in the cable. **Its load is the one to use.** If it is far above 3585 N, u 0.85 may need more than three small changes: then show what the cam needs, with picture, mass and energy, and stop before the look changes.
 
 ## Steps
 1. t5 at the corrected load: the three places and the next three.
