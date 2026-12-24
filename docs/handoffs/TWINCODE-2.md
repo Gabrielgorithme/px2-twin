@@ -1,6 +1,6 @@
 # TWINCODE-2: nine places where the twin showed a stale or wrong number or word, fixed
 
-## Result (session 2, 2026-12-24)
+## Result (session 3, 2026-12-24)
 Status: ready. The unread twin code and the changes since 12-22 in `web/3d/` and `twin/` were read. Nine findings fixed, six of
 them seen failing in a test on the old code (rows 1, 3 to 7). Five more are written down, not fixed.
 - Worst: after choosing another bolt, the strip and shot plots kept the old bolt's curves until the dense answer came, and for
@@ -10,8 +10,10 @@ them seen failing in a test on the old code (rows 1, 3 to 7). Five more are writ
   process PATH (909 to 315 characters here), so git is lost for every later test in the same shard. Two test files on main
   do it: `test_field_shape.py` and `test_inside_corners.py`; each was run before a git test and broke it.
   `test_line_endings.py` failed with the same error in the merge run of 12-23 19:42.
-- Fix: `tools/process_env.py` puts the environment back, called in `field_shape.step_volume` and after each test in
-  `conftest.py`. `tests/test_process_env.py`: 2 of 3 failed before, 3 pass now. No check or threshold changed.
+- Fix: main (CAM-TRACKS) has since put the PATH back in both callers, `field_shape.step_volume` and `test_inside_corners.py`; the merge
+  keeps main's lines there. This branch adds the net for any other caller: `conftest.py` restores the PATH after each test
+  (`tools/process_env.py`, `tests/test_process_env.py`). No check or threshold changed.
+- Session 3 only merged main (one conflict, `tools/fe/field_shape.py`, now identical to main's).
 - Session 2 touched no twin code. The browser tests were not run again here; the merge run's other four shards passed.
 - `fe_fields.py` is in the build cache key: the first Play test on this code bakes the packs again (over 17 min here).
 - Auditor first: `conftest.py`, then `_off_the_nut` (`fe_fields.py`) with `offTheNut` (`toy/fe_live.js`).
@@ -56,7 +58,8 @@ Nothing found in: `twin/` `timeline_gaps`, `handover_bow`, `fe_light`, `ring`, `
 - 2026-12-23 Decided: a sample loads the nut when the holder is "carriage" and the nut's force is above 0; alternative a new holder word; why: no change to the timeline's contract.
 - 2026-12-23 Decided: Play's windows say no slider pressure is calculated; alternative compute one; why: that is a new feature.
 - 2026-12-23 Decided: the nut-share tests are a file of their own; alternative one file; why: they need no Play packs.
-- 2026-12-24 Decided: restore the environment after every test in `conftest.py`; alternative fix each gmsh caller; why: one of the two is not on this branch, and the next one would break a shard again.
+- 2026-12-24 Decided: restore the environment after every test in `conftest.py`; alternative fix each gmsh caller only; why: the next caller would break a shard again.
+- 2026-12-24 Decided: `field_shape.py` keeps main's `_restore_process_env`; alternative this branch's `process_env.restore`; why: same effect, already merged and used by the other gmsh callers.
 
 ## Next steps
 None.

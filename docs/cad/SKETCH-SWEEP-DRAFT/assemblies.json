@@ -1,0 +1,146 @@
+{
+ "A. Slider": {
+  "components": 84,
+  "same_components": true,
+  "mates": 156,
+  "same_mates": true,
+  "mate_errors": [],
+  "errors_old": [],
+  "errors_new": [],
+  "largest_shift_mm": [
+   1.214306433183765e-14,
+   "EccentricBush-1"
+  ],
+  "largest_turn": [
+   0.0,
+   "TriggerSpring-1"
+  ],
+  "outside": [],
+  "parts_old": [
+   [
+    "SliderBody_OutPlateV2.SLDPRT",
+    7867.484,
+    []
+   ],
+   [
+    "MirrorSliderBody_OutPlateV2.SLDPRT",
+    7867.484,
+    []
+   ],
+   [
+    "TriggerRight.SLDPRT",
+    3284.298,
+    []
+   ],
+   [
+    "TriggerLeft.SLDPRT",
+    3395.035,
+    []
+   ],
+   [
+    "Sear.SLDPRT",
+    959.171,
+    []
+   ]
+  ],
+  "parts_new": [
+   [
+    "SliderBody_OutPlateV2.SLDPRT",
+    7867.484,
+    []
+   ],
+   [
+    "MirrorSliderBody_OutPlateV2.SLDPRT",
+    7867.484,
+    []
+   ],
+   [
+    "TriggerRight.SLDPRT",
+    3284.298,
+    []
+   ],
+   [
+    "TriggerLeft.SLDPRT",
+    3395.035,
+    []
+   ],
+   [
+    "Sear.SLDPRT",
+    959.171,
+    []
+   ]
+  ]
+ },
+ "PX2": {
+  "components": 263,
+  "same_components": true,
+  "mates": 32,
+  "same_mates": true,
+  "mate_errors": [],
+  "errors_old": [],
+  "errors_new": [],
+  "largest_shift_mm": [
+   3.060846867630751e-05,
+   "A. Slider-1/SearNeedle-7"
+  ],
+  "largest_turn": [
+   1.1723341758473893e-07,
+   "A. Cam-1/M3x8 Countersunk-2"
+  ],
+  "outside": [],
+  "parts_old": [
+   [
+    "SliderBody_OutPlateV2.SLDPRT",
+    7867.484,
+    []
+   ],
+   [
+    "MirrorSliderBody_OutPlateV2.SLDPRT",
+    7867.484,
+    []
+   ],
+   [
+    "TriggerRight.SLDPRT",
+    3284.298,
+    []
+   ],
+   [
+    "TriggerLeft.SLDPRT",
+    3395.035,
+    []
+   ],
+   [
+    "Sear.SLDPRT",
+    959.171,
+    []
+   ]
+  ],
+  "parts_new": [
+   [
+    "SliderBody_OutPlateV2.SLDPRT",
+    7867.484,
+    []
+   ],
+   [
+    "MirrorSliderBody_OutPlateV2.SLDPRT",
+    7867.484,
+    []
+   ],
+   [
+    "TriggerRight.SLDPRT",
+    3284.298,
+    []
+   ],
+   [
+    "TriggerLeft.SLDPRT",
+    3395.035,
+    []
+   ],
+   [
+    "Sear.SLDPRT",
+    959.171,
+    []
+   ]
+  ]
+ }
+}

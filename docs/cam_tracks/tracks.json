@@ -1,0 +1,473 @@
+{
+ "t5": {
+  "label": "geometry; cord poses simulated",
+  "kept_floor_ends_deg": {
+   "string, on the cable post's flange": 60.0,
+   "string, on the dead end": 3.1,
+   "cable, on the hub": 308.5
+  },
+  "cords": {
+   "string leaves the cable post's flange at": {
+    "least_deg": [
+     73.6,
+     "shot, draw"
+    ],
+    "most_deg": [
+     118.5,
+     "dry, launch"
+    ]
+   },
+   "cable leaves the hub at": {
+    "least_deg": [
+     213.9,
+     "dry, launch"
+    ],
+    "most_deg": [
+     300.3,
+     "dry, latch"
+    ]
+   }
+  },
+  "cutter": {
+   "string": {
+    "metal_inside_head": {
+     "mm": -0.0,
+     "at": [
+      10.42,
+      -21.97,
+      3.6
+     ]
+    },
+    "metal_inside_shank": {
+     "mm": -0.153,
+     "at": [
+      0.44,
+      -32.51,
+      4.2
+     ]
+    },
+    "largest_step_between_elements_mm": 1e-05,
+    "turns_deg": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.0,
+     0.1,
+     0.0,
+     90.0
+    ]
+   },
+   "string post": {
+    "metal_inside_head": {
+     "mm": 0.0,
+     "at": [
+      10.1,
+      12.29,
+      0.6
+     ]
+    },
+    "metal_inside_shank": {
+     "mm": -0.15,
+     "at": [
+      10.27,
+      11.82,
+      3.73
+     ]
+    },
+    "largest_step_between_elements_mm": 0.0,
+    "turns_deg": [
+     90.0,
+     0.1,
+     0.1
+    ]
+   },
+   "cable": {
+    "metal_inside_head": {
+     "mm": 0.0,
+     "at": [
+      -0.06,
+      22.42,
+      -0.6
+     ]
+    },
+    "metal_inside_shank": {
+     "mm": -0.15,
+     "at": [
+      -0.12,
+      21.58,
+      -4.07
+     ]
+    },
+    "largest_step_between_elements_mm": 0.0,
+    "turns_deg": [
+     90.0,
+     0.1,
+     0.1,
+     0.0,
+     0.0,
+     98.5
+    ]
+   }
+  },
+  "grooves": {
+   "f4_groove_edge_lengths_mm": {
+    "string groove, cable post's flange past the string's last contact": 5.9,
+    "string groove, neck edge": 18.6,
+    "string groove, round the string post and hub": 6.5,
+    "string groove, waist and dead end": 22.4,
+    "string post, between the legs of the eye": 8.2,
+    "cable post, between the legs of the eye": 12.0,
+    "hub, by the arm": 1.2
+   },
+   "lumps": [
+    {
+     "what": "filled",
+     "mm3": 146.58,
+     "box": [
+      -4.86,
+      -22.05,
+      0.6,
+      11.52,
+      29.82,
+      3.6
+     ]
+    },
+    {
+     "what": "newly_cut",
+     "mm3": 22.98,
+     "box": [
+      -18.1,
+      3.02,
+      -0.6,
+      -8.78,
+      24.31,
+      1.11
+     ]
+    },
+    {
+     "what": "filled",
+     "mm3": 20.18,
+     "box": [
+      -15.57,
+      11.54,
+      -3.6,
+      -2.32,
+      17.12,
+      -0.6
+     ]
+    },
+    {
+     "what": "filled",
+     "mm3": 16.8,
+     "box": [
+      5.91,
+      -10.21,
+      -3.6,
+      12.59,
+      -0.08,
+      -0.6
+     ]
+    },
+    {
+     "what": "filled",
+     "mm3": 13.85,
+     "box": [
+      5.94,
+      1.92,
+      0.1,
+      17.06,
+      14.44,
+      3.6
+     ]
+    },
+    {
+     "what": "newly_cut",
+     "mm3": 5.13,
+     "box": [
+      -8.99,
+      6.37,
+      -3.6,
+      -0.78,
+      13.47,
+      -0.6
+     ]
+    },
+    {
+     "what": "filled",
+     "mm3": 0.89,
+     "box": [
+      -12.77,
+      1.04,
+      -0.86,
+      -9.47,
+      6.37,
+      0.0
+     ]
+    }
+   ]
+  },
+  "swept": {
+   "new_z_mm": [
+    -4.2,
+    4.2
+   ],
+   "old_z_mm": [
+    -4.2,
+    4.2
+   ],
+   "least_margin_mm": 0.0,
+   "into_holes_mm_negative_is_clear": {
+    "axle bore, R 5.0": 0.004,
+    "cable post's hole, R 3.5": 0.004
+   },
+   "layers": [
+    {
+     "z": [
+      -4.2,
+      -3.9
+     ],
+     "new_r_max_mm": 30.63,
+     "old_r_max_mm": 30.82
+    },
+    {
+     "z": [
+      -3.9,
+      -3.6
+     ],
+     "new_r_max_mm": 30.82,
+     "old_r_max_mm": 30.82
+    },
+    {
+     "z": [
+      -3.6,
+      -3.3
+     ],
+     "new_r_max_mm": 30.73,
+     "old_r_max_mm": 30.82
+    },
+    {
+     "z": [
+      -3.3,
+      -3.0
+     ],
+     "new_r_max_mm": 29.87,
+     "old_r_max_mm": 29.95
+    },
+    {
+     "z": [
+      -3.0,
+      -2.7
+     ],
+     "new_r_max_mm": 29.37,
+     "old_r_max_mm": 29.63
+    },
+    {
+     "z": [
+      -2.7,
+      -2.4
+     ],
+     "new_r_max_mm": 29.4,
+     "old_r_max_mm": 29.45
+    },
+    {
+     "z": [
+      -2.4,
+      -2.1
+     ],
+     "new_r_max_mm": 28.41,
+     "old_r_max_mm": 29.36
+    },
+    {
+     "z": [
+      -2.1,
+      -1.8
+     ],
+     "new_r_max_mm": 29.24,
+     "old_r_max_mm": 29.35
+    },
+    {
+     "z": [
+      -1.8,
+      -1.5
+     ],
+     "new_r_max_mm": 29.42,
+     "old_r_max_mm": 29.45
+    },
+    {
+     "z": [
+      -1.5,
+      -1.2
+     ],
+     "new_r_max_mm": 29.55,
+     "old_r_max_mm": 29.63
+    },
+    {
+     "z": [
+      -1.2,
+      -0.9
+     ],
+     "new_r_max_mm": 29.62,
+     "old_r_max_mm": 29.94
+    },
+    {
+     "z": [
+      -0.9,
+      -0.6
+     ],
+     "new_r_max_mm": 30.6,
+     "old_r_max_mm": 30.82
+    },
+    {
+     "z": [
+      -0.6,
+      -0.3
+     ],
+     "new_r_max_mm": 30.66,
+     "old_r_max_mm": 30.82
+    },
+    {
+     "z": [
+      -0.3,
+      -0.0
+     ],
+     "new_r_max_mm": 30.8,
+     "old_r_max_mm": 33.56
+    },
+    {
+     "z": [
+      -0.0,
+      0.3
+     ],
+     "new_r_max_mm": 32.9,
+     "old_r_max_mm": 33.56
+    },
+    {
+     "z": [
+      0.3,
+      0.6
+     ],
+     "new_r_max_mm": 32.99,
+     "old_r_max_mm": 33.56
+    },
+    {
+     "z": [
+      0.6,
+      0.9
+     ],
+     "new_r_max_mm": 33.22,
+     "old_r_max_mm": 33.56
+    },
+    {
+     "z": [
+      0.9,
+      1.2
+     ],
+     "new_r_max_mm": 32.51,
+     "old_r_max_mm": 32.69
+    },
+    {
+     "z": [
+      1.2,
+      1.5
+     ],
+     "new_r_max_mm": 32.14,
+     "old_r_max_mm": 32.38
+    },
+    {
+     "z": [
+      1.5,
+      1.8
+     ],
+     "new_r_max_mm": 31.64,
+     "old_r_max_mm": 32.2
+    },
+    {
+     "z": [
+      1.8,
+      2.1
+     ],
+     "new_r_max_mm": 31.67,
+     "old_r_max_mm": 32.1
+    },
+    {
+     "z": [
+      2.1,
+      2.4
+     ],
+     "new_r_max_mm": 31.71,
+     "old_r_max_mm": 32.1
+    },
+    {
+     "z": [
+      2.4,
+      2.7
+     ],
+     "new_r_max_mm": 31.69,
+     "old_r_max_mm": 32.19
+    },
+    {
+     "z": [
+      2.7,
+      3.0
+     ],
+     "new_r_max_mm": 32.22,
+     "old_r_max_mm": 32.38
+    },
+    {
+     "z": [
+      3.0,
+      3.3
+     ],
+     "new_r_max_mm": 32.47,
+     "old_r_max_mm": 32.69
+    },
+    {
+     "z": [
+      3.3,
+      3.6
+     ],
+     "new_r_max_mm": 33.31,
+     "old_r_max_mm": 33.56
+    },
+    {
+     "z": [
+      3.6,
+      3.9
+     ],
+     "new_r_max_mm": 32.95,
+     "old_r_max_mm": 33.56
+    },
+    {
+     "z": [
+      3.9,
+      4.2
+     ],
+     "new_r_max_mm": 33.52,
+     "old_r_max_mm": 33.56
+    },
+    {
+     "z": [
+      4.2,
+      4.5
+     ],
+     "new_r_max_mm": 33.51,
+     "old_r_max_mm": 33.56
+    }
+   ]
+  },
+  "mirror": {
+   "volume_mm3": [
+    6898.82,
+    6896.24
+   ],
+   "corners": {
+    "sharp": 0,
+    "leaning": 0,
+    "small": 0,
+    "named": 0,
+    "holes": 0
+   }
+  }
+ }
+}
