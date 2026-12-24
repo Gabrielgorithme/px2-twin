@@ -264,7 +264,8 @@ def bracket():
     b, _ = occ.fuse(b, boss)
     for k in (1, -1):
         b, _ = occ.fuse(b, rib_foot(k))
-    b = cut(b, plate(H.BOW_SIDE, -30, 30))      # one flat face against the bow
+    # one flat face against the bow; only above z -18.5: further down the disc's front lobe stands beyond that plane and must stay whole
+    b = cut(b, plate(H.BOW_SIDE.intersection(box(-400, -18.5, -200, 80)), -30, 30))
     occ.remove([sec], True)
     b = cut(b, cyl(P, 8, -20, 20))
     for y in I.M6_Y:

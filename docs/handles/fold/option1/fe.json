@@ -166,20 +166,54 @@
   ]
  },
  "bracket_folded": {
-  "key": "c9d8a1b777896c50",
-  "knock_55.4Nm_MPa": 271.0,
-  "u_knock_of_460": 0.589,
-  "u_cocking_23.6Nm_of_338": 0.342,
-  "u_jammed_33.1Nm_of_460": 0.352,
+  "key": "dd6d8270209f6e48",
+  "knock_55.4Nm_MPa": 263.0,
+  "u_knock_of_460": 0.572,
+  "u_cocking_23.6Nm_of_338": 0.332,
+  "u_jammed_33.1Nm_of_460": 0.342,
   "peak_at": [
-   -340.2,
-   0.5,
-   -8.1
+   -340.5,
+   -1.2,
+   -8.2
   ],
-  "converged": true,
-  "change_pct": 1.0,
-  "max_disp_mm": 0.096,
-  "warnings": []
+  "converged": null,
+  "change_pct": null,
+  "max_disp_mm": 0.182,
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 76.9,
+    "at": [
+     -317.9,
+     6.7,
+     -5.0
+    ]
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 195.1,
+    "at": [
+     -335.3,
+     5.1,
+     -7.8
+    ]
+   },
+   "rib on the base plate, upper end": {
+    "MPa": 178.1,
+    "at": [
+     -323.4,
+     7.0,
+     14.2
+    ]
+   },
+   "clamp line, not counted": {
+    "MPa": 239.6,
+    "at": [
+     -314.0,
+     6.6,
+     4.2
+    ]
+   }
+  }
  },
  "bracket_stop": {
   "key": "4a0c1a8ac0361fdb",

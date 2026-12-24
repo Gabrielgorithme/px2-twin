@@ -12,7 +12,7 @@ import sys
 import manifold3d
 import numpy as np
 import trimesh
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
 import hook as H
@@ -84,6 +84,13 @@ out["overlap_mm3_over_0.5"] = {
     "opening in ten steps, down and folded": worst([clash(f, s, True) for f in (0, I.FOLD) for s in np.linspace(.1, 1, 10)]),
     "swinging every 5 deg, released": worst([clash(f, 1, True) for f in np.arange(5, I.FOLD, 5)])}
 print(json.dumps(out["overlap_mm3_over_0.5"], indent=1), flush=True)
+
+# ---- the solid bracket still has the whole drawn disc (a cut that took its front lobe off went unseen once, 12-24)
+sec = B["bracket"].section(plane_origin=[0, 0, 0], plane_normal=[0, 1, 0]).to_2D()
+xz = lambda c: [(sec[1] @ np.array([a, b, 0, 1]))[[0, 2]] for a, b in c]
+flat = unary_union([Polygon(xz(q.exterior.coords)) for q in sec[0].polygons_full])
+out["disc_missing_from_the_solid_mm2"] = round(H.disc_outline().difference(flat.buffer(.03)).area, 2)
+assert out["disc_missing_from_the_solid_mm2"] < .2, out["disc_missing_from_the_solid_mm2"]
 
 # ---- bow, arm, hand (side views; the bow as solid sections)
 S2 = O.polygon()
