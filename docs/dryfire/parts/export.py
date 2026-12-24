@@ -10,7 +10,7 @@ import numpy as np
 import trimesh
 
 from docs.dryfire.parts import geom as G
-from docs.dryfire.parts.tens import CASES, PICK
+from docs.dryfire.parts.tens import CASES, D, GAP, PICK, SCREW, joint
 
 HERE = Path(__file__).resolve().parent
 
@@ -56,17 +56,16 @@ def main():
     gmsh.write(str(HERE / "Tensioner_dp.step"))
     out["Tensioner"] = dict(case=PICK, shape=kw["shape"], volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=21312.323, old_mass_g=round(21312.323 * 2.81e-3, 2))
     gmsh.clear()
-    zt, rk = kw.get("zt", 22.0), kw.get("knob_r", 7.5)
-    rb = kw.get("bore", 4.05)
-    k, _ = occ.cut([(3, occ.addCylinder(0, 0, 0, 0, 0, zt - 18.0, rk))], [(3, occ.addCylinder(0, 0, -1, 0, 0, 12, rb)), (3, occ.addTorus(0, 0, 2.0, rk, 1.5))])
-    c = kw.get("kc", 0.0)
-    if c:
-        k, _ = occ.cut(k, [(3, occ.addCone(0, 0, -0.2, 0, 0, c + 0.2, rb + 0.2 + c, rb)), (3, occ.addCone(0, 0, zt - 18.0 - c, 0, 0, c + 0.2, rb, rb + 0.2 + c))])
+    zt, rk, rb, c = kw.get("zt", 22.0), kw.get("knob_r", 7.5), kw.get("bore", 4.05), kw.get("kc", 0.0)
+    k, steel = joint(gmsh, zt, G.Z_BOT - kw["shape"].get("drop", 0.0), 0.0, **{a: kw[a] for a in ("knob_r", "bore", "kc", "ls", "zg", "m8", "kr") if a in kw})
+    occ.remove(steel, recursive=True)                            # the solved knob itself, put on its own axis, foot on z 0
+    at = G.F + (GAP + rb - SCREW[0]) * D
+    occ.translate(k, -at[0], -at[1], -18.0)
     occ.synchronize()
     v = occ.getMass(*k[0])
     G.tidy(gmsh, k)
     gmsh.write(str(HERE / "CableKnob_dp.step"))
-    out["CableKnob"] = dict(volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=328.770, old_mass_g=round(0.92384, 2), diameter=2 * rk, height=zt - 18.0, bore=2 * rb, bore_chamfer=c)
+    out["CableKnob"] = dict(volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=328.770, old_mass_g=round(0.92384, 2), diameter=2 * rk, height=zt - 18.0, bore=2 * rb, groove_height=kw.get("zg", 20.0) - 18.0, bore_edge_top_45=c, bore_round_foot=kw.get("kr", 0.0))
     gmsh.finalize()
     (HERE / "export.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))

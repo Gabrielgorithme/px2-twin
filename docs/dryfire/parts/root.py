@@ -32,13 +32,17 @@ CASES |= {"w6": Q6(), "w8d1": Q6(8.0, 1.0), "w8d15": Q6(8.0, 1.5), "w10d15": Q6(
           "m3": Q6(8.0, 1.0, slope=0.8, zt=17.6, meet=0.8, up=0.05), "m4": Q6(8.0, 1.0, slope=0.8, zt=17.6, meet=1.2, up=-0.03)}
 
 
-def build(gmsh, post=False, **p):
+X4 = lambda R, dip, **u: dict(Q6(R, dip, **u), rtop=0.0, zc=21.0)  # noqa: E731    session 4: 45 deg edge at the slot, cable 1 mm higher
+CASES |= {"x6d05": X4(6.0, 0.5), "x8d1": X4(8.0, 1.0), "x7d07": X4(7.0, 0.7), "x12d15": X4(12.0, 1.5), "x10d15": X4(10.0, 1.5), "x10d1": X4(10.0, 1.0), "x12d2": X4(12.0, 2.0), "x14d2": X4(14.0, 2.0), "x14d25": X4(14.0, 2.5)}
+
+
+def build(gmsh, post=False, zc=20.0, **p):
     """post: a solid post fills the slot under the cable and takes its pull at the cable's own height (z 20), so the load on the root is
     exact. The older rows' couple of forces, on patches cut by the slot, tilts the wing too far and hides the corner's lower edge."""
     w = G.wing(gmsh, **p)
     if post:
         occ = gmsh.model.occ
-        w, _ = occ.fuse(w, [(3, occ.addCylinder(G.F[0], G.F[1], G.Z_BOT - p["drop"] + 1.0, 0, 0, 21.8 - G.Z_BOT + p["drop"] - 1.0, 5.6))])
+        w, _ = occ.fuse(w, [(3, occ.addCylinder(G.F[0], G.F[1], G.Z_BOT - p["drop"] + 1.0, 0, 0, zc + 1.8 - G.Z_BOT + p["drop"] - 1.0, 5.6))])
         occ.synchronize()
         if len(w) != 1:
             raise RuntimeError(f"post {w}")
@@ -60,7 +64,7 @@ def case(name, p, h=0.35, Ts=5050.0, h_root=0.0, tip=False):
                 loads=[fe.bearing({"box": [[K[0] - rs - 0.4, K[1] - rs - 0.4, zb + 0.5], [K[0] + rs + 0.4, K[1] + rs + 0.4, 17.55]], "normal": [-D[0], -D[1], 0.0]}, [Ts * v for v in d3]),
                        fe.force({"plane": ["z", 18.0], "ball": [ct[0], ct[1], 18.0, 2.5]}, [0, 0, -P]), fe.force({"plane": ["z", zb], "ball": [cb[0], cb[1], zb, 2.5]}, [0, 0, P])])
     if p.get("post"):
-        c["loads"] = [fe.bearing({"box": [[K[0] - 6, K[1] - 6, 18.21], [K[0] + 6, K[1] + 6, 21.79]], "normal": [-D[0], -D[1], 0.0], "centroid": True}, [Ts * v for v in d3])]
+        c["loads"] = [fe.bearing({"box": [[K[0] - 6, K[1] - 6, p.get("zc", 20.0) - 1.79], [K[0] + 6, K[1] + 6, p.get("zc", 20.0) + 1.79]], "normal": [-D[0], -D[1], 0.0], "centroid": True}, [Ts * v for v in d3])]
     return c
 
 
