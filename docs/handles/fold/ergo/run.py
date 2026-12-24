@@ -1,4 +1,4 @@
-"""HANDLE-ERGO: every case of the arm model -> cases.json. Up to 4 processes, about 0.2 GB each.
+"""HANDLE-ERGO: every case of the arm model -> cases.json. --more and --third: cases2.json, cases3.json. Up to 4 processes, about 0.2 GB each.
 Here:      python docs/handles/fold/ergo/run.py [--only main]
 On Winder: python -m tools.fe.pyjob docs/handles/fold/ergo/run.py --peak-gb 1 --code docs/handles --out docs/handles/fold/ergo/cases.json
 """
@@ -41,7 +41,7 @@ def cases():
                 for v in vs:
                     add("change", fold=f, posture=post, **{k: v})
     for post in ALL:
-        for hold in ("today", "bar", "nose"):
+        for hold in ("today", "bar"):           # the front of the bow is in more()
             add("other", hold=hold, posture=post)
     for post in THREE:
         for off in (0, 15, 30, 40, 50):
@@ -81,7 +81,19 @@ def more():
     return c
 
 
+def third():
+    """Third batch, after the review: the bow rolled part way, and the wrist held to the green (all day) limits."""
+    c = []
+    for k in (*[dict(fold=f) for f in (130, 150, 165)], dict(hold="today")):
+        for roll in ((-15, 15), (15, 45), (45, 75)):
+            c.append(dict(group="roll", posture="level", roll=roll, **k))
+        for post in ("level", "nose down", "on its side"):
+            c.append(dict(group="green wrist", posture=post, green=1, **k))
+    return c
+
+
 def one(c):
+    A.ANG.update(A.GREEN if "green" in c else dict(rad=15.0, uln=25.0, flex=45.0, ext=50.0))
     A.ANG["pron"] = A.ANG["sup"] = float(c.get("turn", 60))
     A.NEUTRAL, A.MAX["rad"], A.MAX["uln"], A.SHARE_OK = c.get("neutral", 70.0), c.get("wrist", 8.0), 7.5, c.get("ok", 0.5)
     A.COM_DOWN = np.array([-228.1 + c.get("comx", 0), 0.0, 2.3])
@@ -115,6 +127,8 @@ def one(c):
     if "pitch" in c:
         b = list(A.POST["level"]["b"])
         b[4] = (c["pitch"] - 2, c["pitch"] + 2)
+    if "roll" in c:
+        b = [*A.POST["level"]["b"][:5], tuple(c["roll"])]
     if "wide" in c:
         b = [(-40, 400), (-340, -40), (-600, -250), *A.POST[c["posture"]]["b"][3:]]
     best = min((A.search(G, h, c.get("size", "median"), c["posture"], seed=s, bounds=b, **kw) for h in gs for s in c.get("seeds", (0, 1))),
@@ -124,8 +138,9 @@ def one(c):
 
 
 if __name__ == "__main__":
-    second = "--more" in sys.argv
-    cs = more() if second else cases()
+    batch = {"--more": (more, "cases2.json"), "--third": (third, "cases3.json")}
+    make, name = next((v for k, v in batch.items() if k in sys.argv), (cases, "cases.json"))
+    cs = make()
     if "--only" in sys.argv:
         g = sys.argv[sys.argv.index("--only") + 1].split(",")
         cs = [c for c in cs if c["group"] in g]
@@ -138,5 +153,5 @@ if __name__ == "__main__":
             out.append(r)
             if i % 20 == 0:
                 print(f"{i}/{len(cs)} {time.time() - t:.0f} s", flush=True)
-    (A.HERE / ("cases2.json" if second else "cases.json")).write_text("[\n" + ",\n".join(json.dumps(r) for r in out) + "\n]\n", encoding="utf-8", newline="\n")
+    (A.HERE / name).write_text("[\n" + ",\n".join(json.dumps(r) for r in out) + "\n]\n", encoding="utf-8", newline="\n")
     print(f"done {len(out)} in {time.time() - t:.0f} s")
