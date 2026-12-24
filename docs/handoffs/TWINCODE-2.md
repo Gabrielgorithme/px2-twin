@@ -1,6 +1,6 @@
 # TWINCODE-2: nine places where the twin showed a stale or wrong number or word, fixed
 
-## Result (session 3, 2026-12-24)
+## Result (session 4, 2026-12-24)
 Status: ready. The unread twin code and the changes since 12-22 in `web/3d/` and `twin/` were read. Nine findings fixed, six of
 them seen failing in a test on the old code (rows 1, 3 to 7). Five more are written down, not fixed.
 - Worst: after choosing another bolt, the strip and shot plots kept the old bolt's curves until the dense answer came, and for
@@ -13,9 +13,11 @@ them seen failing in a test on the old code (rows 1, 3 to 7). Five more are writ
 - Fix: main (CAM-TRACKS) has since put the PATH back in both callers, `field_shape.step_volume` and `test_inside_corners.py`; the merge
   keeps main's lines there. This branch adds the net for any other caller: `conftest.py` restores the PATH after each test
   (`tools/process_env.py`, `tests/test_process_env.py`). No check or threshold changed.
-- Session 3 only merged main (one conflict, `tools/fe/field_shape.py`, now identical to main's).
-- Session 2 touched no twin code. The browser tests were not run again here; the merge run's other four shards passed.
-- `fe_fields.py` is in the build cache key: the first Play test on this code bakes the packs again (over 17 min here).
+- The merge run of 12-24 05:56 failed on memory only: Windows logged one python process at 24.9 GB (05:54:51); whose it was is
+  not established here, the coordinator says its cause is capped. The 9 tests that errored pass alone on this commit.
+- Sessions 3 and 4 only merged main (session 3: one conflict, `tools/fe/field_shape.py`, now identical to main's).
+- On this commit `test_twincode2.py` (6) and `test_nut_share.py` (2) pass, browser included.
+- `fe_fields.py` is in the build cache key: a first Play test without the cache bakes the packs again (over 17 min).
 - Auditor first: `conftest.py`, then `_off_the_nut` (`fe_fields.py`) with `offTheNut` (`toy/fe_live.js`).
 
 ## Findings fixed
