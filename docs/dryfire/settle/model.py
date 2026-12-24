@@ -465,6 +465,9 @@ class Opt:
     tie_x: float = 0.0
     tie_th: float = 0.0
     k_post: float = 0.0  # N/m, stiffness of what holds the cable's fixed end; 0: rigid
+    dl_string: float = 0.0  # string half made longer, m
+    dl_cable: float = 0.0
+    nock_add_kg: float = 0.0  # weight tied on the string's middle
     prony_lo_s: float = 2e-7
     prony_hi_s: float = 2e-1
 
@@ -489,7 +492,7 @@ def maxwell(eta: float, lo: float, hi: float) -> tuple[np.ndarray, float]:
     tau = np.geomspace(lo, hi, NBR)
     a = OMEGA_STOP * tau
     los, sto = (a / (1 + a * a)).sum(), (a * a / (1 + a * a)).sum()
-    if eta * sto >= 0.5 * los:
+    if eta * sto >= 0.35 * los:
         raise ValueError(f"loss factor {eta} too high for branches over {lo:g} to {hi:g} s")
     g = eta / (los - eta * sto)
     return np.vstack([np.full(NBR, g), tau]), 1.0 + g * sto
@@ -531,8 +534,8 @@ class Bow:
         self.com, self.aoff = com, aoff
         # cords: pieces, masses
         lat = ft["latched"]
-        self.L0s = fam.Lp * 1e-3 / (1.0 + lat["Tp"] / eas)
-        self.L0c = fam.Ls * 1e-3 / (1.0 + lat["Ts"] / eac)
+        self.L0s = fam.Lp * 1e-3 / (1.0 + lat["Tp"] / eas) + o.dl_string
+        self.L0c = fam.Ls * 1e-3 / (1.0 + lat["Ts"] / eac) + o.dl_cable
         ky, r = (a * 1e-3 for a in ft["nut_kink"])
         ux, uy = -pr["u_primary"][0], -pr["u_primary"][1]
         al = math.atan2(ux, uy)
@@ -558,7 +561,7 @@ class Bow:
         nps = 2 * (ns - 1) + 2 * (nc - 1) + 1 + 3 * (nl - 1) + 6
         self.nps, self.nq = nps, 3 + o.nside * nps
         m = np.zeros(self.nq)
-        m[0] = m[1] = ms[0] / 2 * o.nside
+        m[0] = m[1] = ms[0] / 2 * o.nside + o.nock_add_kg / (2.0 if o.nside == 1 else 1.0)
         m[2] = o.bolt_kg / (2.0 if o.nside == 1 else 1.0)
         side = np.r_[np.repeat((ms[1:] + ms[:-1]) / 2, 2), np.repeat((mc[1:] + mc[:-1]) / 2, 2),
                      rho * hl * (0.5 * (hl**2 / 39.0 + t2) + 0.0) + rho * sj**3 / 3.0,

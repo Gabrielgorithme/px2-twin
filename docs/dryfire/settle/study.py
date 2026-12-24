@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import pickle
+import re
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -38,6 +39,14 @@ CAM = dict(cam=(0.017535, 3e-7, 0.0, 0.0), tip_add_kg=0.013, dt=0.02e-6)  # the 
 # (docs/tens_resolve/slot_contact/results.json, tight_shot and tight_3245): 2.0e7 N/m. Axle, needles, bores: 5e7 N/m, assumed.
 REAL = dict(k_post=2.0e7, k_pin=5e7)
 FL = dict(damping="prony", tau_w=1e-7)
+BEST = REAL | FL | dict(eta=0.05)
+HI = dict(eta=0.1, prony_lo_s=1e-5, prony_hi_s=3e-3)  # rubbing strands: more loss near the stop's speed only
+S, C = 170.2 / 222.5, 238.3 / 222.5
+OPTIONS = {"as is": {}, "cable 12 strands": dict(split=(S, C * 12 / 14)), "cable 10 strands": dict(split=(S, C * 10 / 14)),
+           "cable 18 strands": dict(split=(S, C * 18 / 14)), "cable of a stretchy fibre (a quarter as stiff)": dict(split=(S, C / 4)),
+           "knob on a 3e6 N/m seat": dict(k_post=3e6), "2 g on the string's middle": dict(nock_add_kg=0.002), "4 g on the string's middle": dict(nock_add_kg=0.004),
+           "string 2 mm shorter per half": dict(dl_string=-0.002), "string 2 mm longer per half": dict(dl_string=0.002),
+           "cam inertia x 1.5": dict(cam=(0.02145, 1.09e-5, -0.0054, 0.0014))}
 GROUPS: dict[str, dict[str, dict]] = {
     "mesh": {"base": {}, "pieces 5 mm": dict(h_cord=5e-3), "pieces 1.7 mm": dict(h_cord=1.7e-3, dt=0.035e-6),
              "limb 12": dict(n_limb=12), "limb 36": dict(n_limb=36, dt=0.02e-6), "half step": dict(dt=0.025e-6),
@@ -56,19 +65,19 @@ GROUPS: dict[str, dict[str, dict]] = {
              "limb mass on the tip": LIMB, "cam follows": CAM, "cam follows, limb mass on the tip": LIMB | CAM | dict(tip_add_kg=0.0248 + 0.013),
              "cam follows, limb mass on the tip, tip path held": LIMB | CAM | dict(tip_add_kg=0.0248 + 0.013, tie_x=TX, tie_th=TT),
              "cam CoM on axle, inertia x 0.5": dict(cam=(0.017535, 3.28e-6, 0.0, 0.0)), "cam CoM on axle, inertia x 2": dict(cam=(0.017535, 1.31e-5, 0.0, 0.0))},
-    "real": {"real supports": REAL,
-             **{f"real, flat loss {e:g}": REAL | FL | dict(eta=e) for e in (0.02, 0.05, 0.1)},
-             "real, kv 0.025": REAL | dict(zeta=0.025), "real, kv 0.10": REAL | dict(zeta=0.10),
-             **{f"real, cam {c}, flat loss 0.05": REAL | FL | dict(eta=0.05, case=c) for c in ("t5", "d13")},
-             **{f"real, flat loss {e:g}, EA {a:g}": REAL | FL | dict(eta=e, ea=a * 1e3) for e, a in ((0.05, 272.0), (0.02, 340.0), (0.05, 222.5))},
-             "real, cam t5, flat loss 0.1": REAL | FL | dict(eta=0.1, case="t5"), "real, cam d13, flat loss 0.1": REAL | FL | dict(eta=0.1, case="d13"),
-             **{f"real, flat loss 0.1, EA {e:g}": REAL | FL | dict(eta=0.1, ea=e * 1e3) for e in (222.5, 272.0, 340.0)},
-             "real, flat loss 0.1, knob 1.4e7": REAL | FL | dict(eta=0.1, k_post=1.4e7), "real, flat loss 0.1, knob 3e7": REAL | FL | dict(eta=0.1, k_post=3e7),
-             "real, flat loss 0.1, pieces 1.7 mm": REAL | FL | dict(eta=0.1, h_cord=1.7e-3, dt=0.035e-6),
-             "real, flat loss 0.1, half step": REAL | FL | dict(eta=0.1, dt=0.025e-6),
-             "real, flat loss 0.1, two sides": REAL | FL | dict(eta=0.1, nside=2, ei2=0.95)},
+    "real": {"real supports": REAL, "real, kv 0.025": REAL | dict(zeta=0.025), "real, kv 0.10": REAL | dict(zeta=0.10),
+             **{f"real, flat loss {e:g}": REAL | FL | dict(eta=e) for e in (0.02, 0.05)}, "real, loss 0.1": REAL | FL | HI,
+             **{f"real, cam {c}, flat loss 0.05": BEST | dict(case=c) for c in ("t5", "d13")},
+             **{f"real, flat loss {e:g}, EA {a:g}": BEST | dict(eta=e, ea=a * 1e3) for e, a in ((0.05, 222.5), (0.05, 272.0), (0.05, 340.0), (0.02, 340.0))},
+             "real, loss 0.1, EA 272": REAL | FL | HI | dict(ea=272e3),
+             "real, flat loss 0.05, knob 1.4e7": BEST | dict(k_post=1.4e7), "real, flat loss 0.05, knob 3e7": BEST | dict(k_post=3e7),
+             "real, flat loss 0.05, pieces 1.7 mm": BEST | dict(h_cord=1.7e-3, dt=0.035e-6), "real, flat loss 0.05, half step": BEST | dict(dt=0.025e-6),
+             "real, flat loss 0.05, limb 36": BEST | dict(n_limb=36, dt=0.02e-6),
+             "real, flat loss 0.05, two sides, one limb 5 % softer": BEST | dict(nside=2, ei2=0.95)},
+    "options": {f"{tag} | {n}": BEST | dict(case="t5") | k | (dict(ea=EA_SHOT, bolt_kg=190 * GRAIN) if tag == "shot" else {})
+                for tag in ("dry", "shot") for n, k in OPTIONS.items()},
     "shot": {"shot 190 gr": dict(ea=EA_SHOT, bolt_kg=190 * GRAIN), "shot 190 gr EA 312.8": dict(bolt_kg=190 * GRAIN),
-             "real, shot 190 gr": REAL | FL | dict(eta=0.1, ea=EA_SHOT, bolt_kg=190 * GRAIN), "shot 400 gr": dict(ea=EA_SHOT, bolt_kg=400 * GRAIN)},
+             "real, shot 190 gr": BEST | dict(ea=EA_SHOT, bolt_kg=190 * GRAIN), "shot 400 gr": dict(ea=EA_SHOT, bolt_kg=400 * GRAIN)},
 }
 
 
@@ -118,7 +127,7 @@ def one(name: str, kw: dict) -> tuple[str, dict]:
         j = 4000 + int(ts[4000:-200].argmax())
         rec["cable_from_cam_N"], rec["cable_from_cam_ms"], rec["string_then_N"] = float(ts[j]), float(h[j, 0] * 1e3), float(h[j, 18])
         print(name, rec["cable_from_cam_N"], rec["cable_from_cam_ms"], rec["string_then_N"], flush=True)
-    np.savez_compressed(SCR / f"h_{name.replace(' ', '_').replace('%', 'pc').replace(',', '')}.npz", h=h.astype(np.float32))
+    np.savez_compressed(SCR / ("h_" + re.sub(r"[^A-Za-z0-9.]+", "_", name) + ".npz"), h=h.astype(np.float32))
     return name, json.loads(json.dumps(rec, default=float))
 
 
