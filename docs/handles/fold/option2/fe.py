@@ -18,7 +18,7 @@ import gmsh
 import numpy as np
 
 import solids as S
-from shape import D_, HERE, I, KW, M, NV, P, DV, at, screw_at, stop_point  # noqa: F401
+from shape import D_, HERE, I, KW, M, NV, P, DV, at, screw_at, strip, stop_point  # noqa: F401
 from tools import fe
 
 W = I.CACHE / "opt2"
@@ -79,13 +79,13 @@ def pair(way):
     """Left bone and the left half of the bolt, the bolt already touching the groove wall it is pressed on."""
     occ = S.occ
     b = S.bone(1)
-    k = S.both(S.bolt(), [(3, occ.addBox(-420, 0, -200, 220, 40, 300))])
+    k = S.both(S.bolt(), S.plate(strip(5, D_["rib_to_r"] - 0.2, 9), 0, 40))      # its tail carries nothing
     o = NV * way * (D_["groove_half"][0] - D_["rib_front_half"] + 1e-4)
     occ.translate(k, o[0], 0, o[1])
     return b + k
 
 
-def pair_case(name, way, size=0.9):
+def pair_case(name, way, size=0.7):
     """The lock under the knock, by contact. way +1: knock folds the lowered handle, the hub presses the bolt up against the upper
     groove wall; -1: it unfolds the folded one (drawn in the lowered pose), bolt on the lower wall."""
     f = knock() * way / 2
@@ -109,11 +109,11 @@ def pair_case(name, way, size=0.9):
         return {**s, "cyl": [c.tolist(), *s["cyl"][1:]], "body": body}
     con = [fe.contact(face(q * way * D_["rib_front_half"], q * way, 1, yo, sh), face(q * way * h, q * way, 0, yo, (0, 0)), mu=0.1) for q in (1, -1)]
     end = fe.plane("y", 0.0, body=1)
-    tail = {**fe.box(v3(at(76, 0) - 7, -0.1), v3(at(76, 0) + 7, 8.3), centroid=True), "normal": v3(DV), "body": 1}
+    tail = {**fe.box(v3(at(D_["rib_to_r"], 0) - 6, -0.1), v3(at(D_["rib_to_r"], 0) + 6, 12), centroid=True), "normal": v3(DV), "body": 1}
     fix = [fe.fix(fe.cyl(v3(P, ym), [0, 1, 0], 4.0, tol=0.05, body=0), "x", cyl=[v3(P, ym), [0, 1, 0]]), fe.stabilize(v3(I.g(110, 18), yi), "x", body=0),
            flat_side(yi, P + (-9.2, 0)), fe.fix(end, "y"), fe.fix(tail, "x", rect=[v3(DV), [0.0, 1.0, 0.0]])]
-    return dict(name=name, geometry=step(f"pair{way}", lambda: pair(way), 2), material=["7075-T6", C45], fix=fix, loads=loads, contacts=con, h=1.8, curvature=8,
-                refine=[{"at": v3(at(r, 0), 7.7), "r": 5.5, "h": size} for r in (13, 20, 27, 34)], converge=False)
+    return dict(name=name, geometry=step(f"pair{way}", lambda: pair(way), 2), material=["7075-T6", C45], fix=fix, loads=loads, contacts=con, h=2.4, curvature=6,
+                refine=[{"at": v3(at(r, way * h), 7.7), "r": 3.5, "h": size} for r in (12.5, 15.5, 18.5, 21.5)] + [{"at": v3(at(r, 0), 7.7), "r": 5.0, "h": 1.2} for r in (27, 34)], converge=False)
 
 
 def bone_stop():

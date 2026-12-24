@@ -35,7 +35,7 @@ DIM = {
     # windows in the bones under the wood, u from-to, v from-to, web between them
     "window_uv": (64.0, 91.0, 6.0, 30.0), "window_web": 6.0, "window_corner_r": 5.0,
     # hub on the bow
-    "hub_r": 19.0, "root_r": 4.0, "foot_web_r": 2.5, "foot_web_len": 2.2, "root_top_z": 10.0,
+    "hub_r": 19.0, "root_r": 4.0, "foot_web_r": 2.5, "foot_web_len": 2.2, "root_top_z": 10.0, "root_side_r": 2.0,
     # base plate
     "base_t": 9.0, "base_t_screws": 12.0, "base_z": (-7.0, 22.2), "base_half": 20.5, "base_out": 23.3, "base_low_half": 14.5, "base_corner_r": 5.0,
     "m6_head_d": 11.0, "stop_screw_y": 8.7, "stop_screw_s": 19.6, "stop_screw_proud": 0.5, "base_edge_r": 3.0,
@@ -46,8 +46,8 @@ DIM = {
     "groove_half": (3.35, 6.0), "groove_out": 8.2, "groove_floor_r": 0.8, "rib_chamfer": 0.9,
     # front ribs: beside the hub, so the hub presses the bolt between them and not in front of them; a little narrower than the nose,
     # so a cutter coming from the side reaches the nose and the ribs
-    "rib_from_r": 11.5, "rib_to_r": 39.5, "rib_front_half": 3.3, "rib_front_out": 9.1, "rib_front_round": 1.3, "rib_tip_r": 1.4,
-    "groove_from_r": 8.0, "groove_front_out": 9.2, "groove_front_floor_r": 1.2, "groove_end_r": 1.9,
+    "rib_from_r": 11.5, "rib_to_r": 39.5, "rib_front_half": 3.3, "rib_front_out": 9.6, "rib_front_round": 0.9, "rib_tip_r": 1.4,
+    "groove_from_r": 8.0, "groove_front_out": 9.7, "groove_front_floor_r": 0.8, "groove_end_r": 1.9,
     # thumb pad
     "pad_r": 4.3, "pad_len": 2.0, "pad_in": 10.5, "pad_out": 14.0, "window_r": 5.0, "scoop_r": 15.0, "scoop_at_r": 58.0, "scoop_bottom": 11.0,
     # screws that clamp bone, core, bone: M5x20, head on the left bone
@@ -246,12 +246,19 @@ def screw_room():
     return Polygon([c + M.S * r + M.N * o, c - M.S * r + M.N * o, c - M.S * r + M.N * 60, c + M.S * r + M.N * 60])
 
 
-def base_side(y=None):
+@lru_cache(2)
+def bow_line(wide=False):
+    """The bow's outline plus 0.02 mm: plate, hub and foot are all cut with this one line, so they stay flush with each other."""
+    q = unary_union([near_bow(7.4), near_bow(17), near_bow(20.5)]).buffer(0.02).simplify(0.002)
+    return q.union(near_bow(24).intersection(box(-360, 17, -230, 40)).buffer(0.02)) if wide else q        # outside |y| 20.5 the bow stands out more above z 17.7
+
+
+def base_side(wide=False):
     z0, z1 = D_["base_z"]
     t, ts, k = D_["base_t"] - D_["stop_screw_proud"], D_["base_t_screws"], D_["base_edge_r"]
     q = Polygon([M.face_pt(z0), M.face_pt(z1), M.face_pt(z1, ts), M.face_pt(9.0, ts), M.face_pt(4.0, t), M.face_pt(z0, t)])
     q = q.difference(Point(*M.face_pt(z0, t)).buffer(k * 1.2).difference(q.buffer(-k, 64).buffer(k, 64)))        # its lower edge rounded, for the round at the foot of the tail
-    return big(q.difference(I.body(y or D_["base_half"]).buffer(0.02)))
+    return big(q.difference(bow_line(wide)))
 
 
 @lru_cache(1)
@@ -259,7 +266,7 @@ def hub_side():
     r = D_["hub_r"]
     q = unary_union([Point(P).buffer(r, 128), Polygon([M.face_pt(-9.5), M.face_pt(D_["root_top_z"]), M.face_pt(D_["root_top_z"] - 1.0, D_["base_t"]), M.polar(r - 1, 92), P, M.polar(r - 1, -40)])])
     k = D_["root_r"]
-    q = q.buffer(k, 64).buffer(-k, 64).difference(near_bow(7.4).union(near_bow(17)).buffer(0.02)).difference(M.round_relief(17))
+    q = q.buffer(k, 64).buffer(-k, 64).difference(bow_line()).difference(M.round_relief(17))
     q = q.difference(notch(D_["notch_free"], 0)).difference(folded(notch(0, D_["notch_free"])))
     return big(big(q.buffer(0)).difference(screw_room()))
 
@@ -283,8 +290,8 @@ def groove_side():
 def foot_web():
     """Side view of the round that joins the hub's sides to the bottom of the base plate, clear of the turning bones."""
     z, k, n = D_["base_z"][0], D_["foot_web_r"], D_["foot_web_len"]
-    q = Polygon([M.face_pt(z, -1), M.face_pt(z, n), M.face_pt(z, n) - M.S * k, M.face_pt(z, -1) - M.S * k])
-    return big(q.difference(near_bow(17).buffer(0.02)))              # flush with the hub and the plate against the bow
+    q = Polygon([M.face_pt(z, -1) + M.S, M.face_pt(z, n) + M.S, M.face_pt(z, n) - M.S * k, M.face_pt(z, -1) - M.S * k])
+    return big(q.difference(bow_line()))              # flush with the hub and the plate against the bow
 
 
 def stud_slot(d=0.3):

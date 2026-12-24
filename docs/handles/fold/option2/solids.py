@@ -219,13 +219,30 @@ def shield():
     return [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(ln)]))], M.N[0] * 40, 0, M.N[1] * 40) if e[0] == 3]
 
 
+def root_rounds(b):
+    """Round between the hub's sides and the front of the plate, above the reach of the turning bones (r 25.7)."""
+    occ.synchronize()
+    h, e = D_["hub_half"], []
+    for _, t in gmsh.model.getEntities(1):
+        x = gmsh.model.getBoundingBox(1, t)
+        m = np.array([(x[0] + x[3]) / 2, (x[2] + x[5]) / 2])
+        out = float((m - M.face_pt(0.0)) @ M.N)
+        ends = [gmsh.model.getValue(0, v[1], []) for v in gmsh.model.getBoundary([(1, t)], oriented=False)]
+        if abs(abs(x[1]) - h) < 1e-3 and x[4] - x[1] < 1e-3 and 8 < out < 12.01 and min(np.hypot(p[0] - P[0], p[2] - P[1]) for p in ends) > 26 and m[1] < 18 and len(gmsh.model.getAdjacencies(1, t)[0]) == 2:
+            f = [np.abs(gmsh.model.getNormal(int(s), gmsh.model.getParametrization(2, int(s), ends[0]))[1]) for s in gmsh.model.getAdjacencies(1, t)[0]]
+            if min(f) < 0.01 and max(f) > 0.99:
+                e.append(t)
+    return [n for n in occ.fillet([b[0][1]], e, [D_["root_side_r"]], removeVolume=True) if n[0] == 3]
+
+
 def fixed_block():
     w, o = D_["base_half"], D_["base_out"]
-    b, _ = occ.fuse(plate(base_side(), -w, w), plate(base_side(24), w, o) + plate(base_side(24), -o, -w))
+    b, _ = occ.fuse(plate(base_side(), -w, w), plate(base_side(True), w, o) + plate(base_side(True), -o, -w))
     b = both(b, shield())
     ts, h = D_["base_t_screws"], D_["hub_half"]
     hb = plate(M.biggest(hub_side()), -h, h)
     b, _ = occ.fuse(b, hb)
+    b = root_rounds(b)
     k, o = D_["foot_web_r"], M.face_pt(D_["base_z"][0], -4.0) - M.S * D_["foot_web_r"]
     for s in (1, -1):                                             # round between the hub's sides and the bottom of the base
         w = plate(foot_web(), *sorted((s * (h - 1), s * (h + k))))

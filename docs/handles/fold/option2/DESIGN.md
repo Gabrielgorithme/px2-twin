@@ -35,12 +35,14 @@ Motion: `pictures/motion.gif` (whole bow), `pictures/lock.gif` (the lock at work
 - Fold angle 150 degrees: 130 to 165 feels the same, and another angle would buy nothing here.
 
 ## The lock: Thumb bolt, not the Button
-The Button's ear is what sticks out behind the bow, and its rod needs a 12 mm bone in the middle of the grip. The catalogue's Thumb bolt (`pins_thumb-bolt`) leaves only two pads to see, and its two side plates are exactly the bones of this design. Nose, notches, grooves and springs are copied from it.
+The Button's ear is what sticks out behind the bow, and its rod needs a 12 mm bone in the middle of the grip. The catalogue's Thumb bolt (`pins_thumb-bolt`) leaves only two pads to see, and its two side plates are exactly the bones of this design. Nose, notches and springs are copied from it.
+
+**One change to the card: the bolt's front ribs run on beside the hub.** On the card they start behind the hub, so the hub pushes on an overhanging nose and the grooves take 1.5 times the force right at their edge. Here the ribs reach past the nose on both sides of the hub, 3 mm deep instead of 2, so the hub presses between them. They are 6.6 mm wide, a little narrower than the nose, so a normal cutter reaches everything from the two sides.
 
 1. Push either pad 6 mm forward (about 30 N): the bolt leaves its notch. 2. Swing. 3. The bolt drops into the second notch: click.
 
 - **Snug:** the nose is a 4 degree wedge. Down, it lifts the grip against the bow's cut face; folded, it presses the tail of the bones on two stop screws. It takes up 0.1 mm of wear.
-- **It stays shut under load:** the wedge pushes the bolt out with 97 N at the cocking load of 23.6 N m, greasy friction holds 327 N. Jammed lever (35.2 N m): 145 against 488 N. Knock (55.4 N m): 229 against 767 N (hand calc.).
+- **It stays shut under load:** the wedge pushes the bolt out with 97 N at the cocking load of 23.6 N m, greasy friction holds 223 N. Jammed lever (35.2 N m): 145 against 332 N. Knock (55.4 N m): 229 against 523 N (hand calc., friction 0.08).
 - **Hand sliding to the hinge with 105 N:** 28 N of it acts on the pad, in the closing direction. Skin drag the opening way is at most 3 N against a 15 N spring (hand calc.).
 - **Slip zone, pulled before the click:** from 2.45 to 3.55 mm short at the grip end it holds at first and then lets go, from 0.75 N m up. Same down and folded; friction 0.08 to 0.3, corners broken 0.2 mm (0.1 mm: 2.5 to 3.3). Closer to home it holds the full pull. In the zone the bolt is still 4.6 to 5 mm out. The springs close it with 0.30 to 0.48 N m. All simulated with the catalogue's engine.
 - **The mark:** yellow paint behind each pad is covered only when the bolt is home. Yellow seen = not locked.
@@ -75,7 +77,7 @@ The bad numbers all sit beside the spot where I press the bolt on the groove. I 
 | Two pads | steel or aluminium | 1 each |
 | Core and two outer woods | maple | 2 each |
 
-11 set-ups in metal, 6 in wood. Inside corners of the outline are R5 to R15, R1.9 in the notches, R1.1 in the bolt, R0.8 along the floor of the front grooves, R2.5 at the foot of the hub. Bought: 8, 6 and 5 mm dowels, two springs of 7 N, M6x20 (3), M5x20 (3), M5 set screws (2). Mass 366 g in for 343 g out; a 7075 bolt would save 34 g but can gall in its 7075 grooves.
+11 set-ups in metal, 6 in wood. Inside corners of the outline are R5 to R15, R1.9 in the notches, R1.1 in the bolt, R1.9 at the ends of the front grooves and R1.2 along their floor, R2.5 at the foot of the hub, R2 where its sides meet the base plate. Bought: 8, 6 and 5 mm dowels, two springs of 7 N, M6x20 (3), M5x20 (3), M5 set screws (2). Mass 369 g in for 343 g out; a 7075 bolt would save 34 g but can gall in its 7075 grooves.
 
 ## Still open
 - Set both stop screws with the bolt at its drawn depth so that they touch together within 0.1 mm, and mill the two bones' stop faces in one clamping. Then dowel the base: 0.3 mm of slip would eat the wedge's reserve.
