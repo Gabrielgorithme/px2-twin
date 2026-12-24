@@ -6,7 +6,9 @@
 Margin = carriage travel short of the rear stop at which latch_contact's sear still gets in front of the nut
 (px2_twin/sims/latch_contact/latch_margin.py, steps of 0.025 mm). Each tolerance is moved alone, +- its probe, which gives its
 slope; 1000 draws add the slopes; 30 of the draws are solved whole to check that adding them is right. A draw misses when the
-margin left is under 0. Simulated on assumed bands; rigid outlines (at the stop the sliders give about 0.06 mm, which helps, not
+margin left is under 0. The closer (pin and bushing) is the drawn one, read from the CAD export: latch_contact's own is 0.49 mm
+off it, and its margin is kept beside for the record. ``pinch`` is the other side of the same closer: where it squeezes the nut
+against the midarm before the stop. Simulated on assumed bands; rigid outlines (at the stop the sliders give about 0.06 mm, which helps, not
 counted; nothing here says how the bands really come out: a calliper does)."""
 
 from __future__ import annotations
@@ -38,11 +40,15 @@ BANDS = {
 SHORT = ("slot_end", "slider", "pocket")      # cost their own length by definition
 
 
-def edit(d: dict[str, float]):
-    """The tolerances of one build put into the sim's cfg (its frame has x turned round: forward = -x)."""
+def edit(d: dict[str, float], closer: dict | None):
+    """The drawn closer (None = the sim's own) and the tolerances of one build put into the sim's cfg (forward = -x there)."""
     def f(cfg):
         from shapely.geometry import Polygon
 
+        from px2_twin.sims.latch_contact.latch_margin import put_drawn_closer
+
+        if closer is not None:
+            put_drawn_closer(cfg, closer)
         p = cfg["slider"]["pins"][2]
         assert p["name"] == "closer rod" and cfg["bushings"][0]["name"] == "closer bushing"
         p["p"] = [p["p"][0] - d.get("closer_x", 0.0), p["p"][1] + d.get("closer_z", 0.0)]
@@ -54,17 +60,32 @@ def edit(d: dict[str, float]):
     return f
 
 
-def solve(d: dict[str, float]) -> dict:
+def solve(d: dict[str, float], drawn: bool = True) -> dict:
     sys.path.insert(0, str(REPO))
     from px2_twin.core.cad_import import load_snapshot
-    from px2_twin.sims.latch_contact.latch_margin import turn_back_margin
+    from px2_twin.sims.latch_contact.latch_margin import drawn_closer, turn_back_margin
     from px2_twin.twin.build import build_design, load_definition
 
-    m = turn_back_margin(build_design(load_definition("p2_sized")), load_snapshot(), edit(d))
+    ds = build_design(load_definition("p2_sized"))
+    m = turn_back_margin(ds, load_snapshot(), edit(d, drawn_closer(ds) if drawn else None))
     short = sum(d.get(k, 0.0) for k in SHORT)
     r = {"case": d, **m, "short_mm": short}
     print(json.dumps(r), flush=True)
     return r
+
+
+def pinched() -> dict:
+    """The pinch as drawn, and with the closer pin's hole moved forward or the bushing's face taken down (mm)."""
+    from px2_twin.sims.latch_contact.latch_margin import drawn_closer, pinch
+    from px2_twin.twin.build import build_design, load_definition
+
+    ds = build_design(load_definition("p2_sized"))
+    c = drawn_closer(ds)
+    out = {"pin_C": [round(float(v), 3) for v in c["pin_C"]], "as_drawn": pinch(ds, c)}
+    for k in (0.2, 0.3, 0.4, 0.5):
+        out[f"pin_forward_{k:g}"] = pinch(ds, {**c, "pin_C": (c["pin_C"][0] + k, c["pin_C"][1])})
+        out[f"bushing_down_{k:g}"] = pinch(ds, {**c, "bush_C": c["bush_C"].buffer(-k)})
+    return out
 
 
 def mid(r: dict) -> float:
@@ -75,6 +96,15 @@ def mid(r: dict) -> float:
 def draws() -> np.ndarray:
     rng = np.random.default_rng(SEED)
     return rng.uniform(-1.0, 1.0, (N_DRAWS, len(BANDS))) * np.array([b for b, _ in BANDS.values()])
+
+
+def keys() -> list[str]:
+    """The latches these figures are for (latch_margin.latch_key): the builds that share today's trigger and carriage."""
+    from px2_twin.core.cad_import import load_snapshot
+    from px2_twin.sims.latch_contact.latch_margin import latch_key
+    from px2_twin.twin.build import build_design, load_definition
+
+    return sorted({latch_key(build_design(load_definition(b)), load_snapshot()) for b in ("p2_sized", "p2_pick")})
 
 
 def post(d: dict) -> dict:
@@ -105,14 +135,14 @@ def post(d: dict) -> dict:
 
 
 def main() -> None:
-    if "--post" in sys.argv:
-        d = json.loads(OUT.read_text(encoding="utf-8"))
+    if "--post" in sys.argv:        # only after a change that leaves the solved cases right: the keys are written again
+        d = {**json.loads(OUT.read_text(encoding="utf-8")), "latch_keys": keys()}
     else:
         single = [{}] + [{k: v} for k in BANDS if k not in SHORT for v in (PROBE, -PROBE)]
         X = draws()
         # half of the whole solves at random, half where adding the slopes matters: found after the single ones
         with ProcessPoolExecutor(3) as ex:
-            d = {"bands_mm": {k: {"band": b, "what": w} for k, (b, w) in BANDS.items()}, "seed": SEED, "check": [], "single": list(ex.map(solve, single))}
+            d = {"latch_keys": keys(), "bands_mm": {k: {"band": b, "what": w} for k, (b, w) in BANDS.items()}, "seed": SEED, "check": [], "pinch": pinched(), "sims_own_closer": ex.submit(solve, {}, False).result(), "single": list(ex.map(solve, single))}
             s = post(d)["result"]["slopes_mm_per_mm"]
             M = X @ np.array([s[k] for k in BANDS])
             pick = list(range(N_CHECK // 2)) + [int(i) for i in np.argsort(M)[:N_CHECK // 2]]

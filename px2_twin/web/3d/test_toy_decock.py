@@ -35,7 +35,7 @@ window.DK = (() => {
   const start = (name) => { t.pause(true); t.reset(name); t.tloop.setSlow(1); t.loop.setSlow(1); t.grab('lever'); t.frame(DT); };
   const settle = (n = 600) => { for (let k = 0; k < n; k++) t.frame(DT); };
   const end = () => { t.flushChips(); return { lever: t.state().parts.lever.x, latch: t.latch(), fired: t.fired(), d: t.decock(), kinds: t.happened().map((h) => h.kind), broken: t.trig().broken,
-    replay: t.replayCheck(), treplay: t.trigReplayCheck(), chipH: document.getElementById('toy-chip-holder').textContent, chipL: document.getElementById('toy-chip-latch').textContent,
+    say: t.say(), replay: t.replayCheck(), treplay: t.trigReplayCheck(), chipH: document.getElementById('toy-chip-holder').textContent, chipL: document.getElementById('toy-chip-latch').textContent,
     asleep: !!t.loop.model().asleep(t.state().parts.lever), marks: t.latchView().marks }; };
   return { t, L, lever, trig, trigGo, start, settle, end, row };
 })(); true
@@ -157,6 +157,7 @@ def run_checks(c) -> dict:
     assert all(y >= x - 1e-9 for x, y in zip(nuts, nuts[1:]))  # the nut only opens
     assert f"{dm['hang']['same_everywhere']['mu']:.2f}" in a["note"]["text"] and not a["note"]["hidden"]
     assert "letting down" not in a["e"]["chipL"] and "brace" in a["e"]["chipH"]
+    assert "roll the nut fully open" in a["e"]["say"] and a["stop"]["say"] is None  # TWIN-TRUTH-FIX: the hand's step before the next cocking
 
     # 2. the trigger pulled while nut and hooks share the string: it falls onto the hooks, still no shot
     b = c.js_drained("""((th) => { const K = window.DK, t = K.t; K.start('cocked'); K.lever(th); const h = t.latch().holder; K.trig(8);
@@ -168,6 +169,7 @@ def run_checks(c) -> dict:
     # 3. pulled at the rear stop and let go again before going forward: the nut keeps the string, the bow stays cocked
     k = c.js_drained(r"""(() => { const K = window.DK, t = K.t; K.start('cocked'); K.lever(K.L.hi + 3); K.trig(8); K.trigGo(); K.lever(K.L.lo - 3); t.release('lever'); K.settle(60); return K.end(); })()""")
     out["kept"] = k
+    assert k["say"] is None  # a cocked bow is not told to open its nut
     assert k["latch"]["cocked"] and k["latch"]["holder"] == "nut" and "decock_start" not in k["kinds"] and _bal(k["d"]) < 0.01
 
     # 4. half way down, trigger let go, pulled back in: it catches again and goes home cocked

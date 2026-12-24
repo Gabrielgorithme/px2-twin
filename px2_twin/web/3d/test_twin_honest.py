@@ -93,6 +93,34 @@ def test_best_estimate_follows_the_cord_on_the_page_and_in_play(answers):
     assert head["best_estimate"]["v_bolt_mps"] < head["row"]["v_bolt_mps"]
 
 
+def test_the_page_has_one_likely_bolt_energy(answers):
+    """TWIN-TRUTH-FIX: the read-out, the 11 J check and the ranges table gave 11.8 and 11.4 J for one bolt. They are one number
+    now: TWIN-RANGES' (losses, string length, softer cord, stretch). The 11 J goal is untouched."""
+    from px2_twin.core.bolt_estimate import best_estimate
+
+    out = json.loads((REPO / "data/twin/output_ranges.json").read_text(encoding="utf-8"))["outputs"]
+    b, c = answers["190"]["shot"]["best_estimate"], answers["checks"]["bolt_energy_floor_target"]
+    r = out["bolt_energy_190"]
+    assert b["KE_bolt_J"] == pytest.approx(r["likely"], abs=0.05) and c.value == pytest.approx(r["likely"], abs=0.05) and c.limit == 11.0
+    assert b["v_bolt_mps"] == pytest.approx(out["bolt_speed_190"]["likely"], abs=0.1)
+    for gr in (154, 250, 400):      # the ranges table's own upper value, taken down by the page's rule
+        r, e = out[f"bolt_energy_{gr}"], 15.445962
+        assert best_estimate(gr, e, 222.5, r["value"] / e)["KE_bolt_J"] == pytest.approx(r["likely"], abs=0.05), gr
+
+
+def test_nut_step_and_latch_margin_are_said(answers):
+    """TWIN-TRUTH-FIX: the timeline names the hand's step before cocking (the nut has no spring); the check list says by how
+    much the latch catches, and that the drawn closer pinches the nut."""
+    (ev,) = [e for e in answers["190"]["events"] if "roll the nut fully open" in e["msg"]]
+    assert ev["u"] == answers["190"]["segments"][0]["u0"]
+    need = json.loads((REPO / "docs/trigger_hw/nut_start.json").read_text(encoding="utf-8"))["harmless_from_deg"]
+    assert f"{need:.0f} deg" in ev["msg"]
+    m = json.loads((REPO / "docs/latch_margin/margin.json").read_text(encoding="utf-8"))
+    c = answers["checks"]
+    assert c["latch_turn_back_margin"].value == m["result"]["last_catch_mm"] and c["latch_turn_back_margin"].sim == "latch_contact"
+    assert c["latch_nut_pinch"].value == m["pinch"]["as_drawn"]["short_mm"]
+
+
 def test_floor_check_and_hand_force_read_what_the_page_shows(answers):
     b, c = answers["190"]["shot"]["best_estimate"], answers["checks"]
     floor, hand = c["bolt_energy_floor_target"], c["hand_force_target"]
