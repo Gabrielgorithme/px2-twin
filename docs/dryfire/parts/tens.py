@@ -63,7 +63,7 @@ def build(gmsh, zt=22.0, delta=0.03, bore=4.05, kc=0.0, **p):
         raise RuntimeError(f"body order {new}")
 
 
-def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep=False, inc=1.0, wrap=False, hk=0.9, bore=4.05, kc=0.0, tag="v1"):
+def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep=False, inc=1.0, wrap=False, hk=0.9, bore=4.05, kc=0.0, tag="v1", root=False):
     """h: slot edge; hc: rear corner; hk: knob. wrap: the cord presses the same all round the back half of the groove, else cos law."""
     from tools import fe
     zb = G.Z_BOT - shape.get("drop", 0.0)
@@ -75,6 +75,8 @@ def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep
     balls = [dict(at=[K[0], K[1], 14.2], r=9.0, h=1.4), dict(at=[K[0], K[1], 20.0], r=7.6, h=hk),
              dict(at=[G.F[0] + 4.05 * D[0], G.F[1] + 4.05 * D[1], 14.0], r=0.3, h=h), dict(at=[-218.9, 12.5, 18.6], r=2.5, h=hc),
              dict(at=[-216.0, 13.0, 17.5], r=6.0, h=1.0)]
+    if root:                                                     # wing's root: the top round's rear and front ends, the front edge's round
+        balls += [dict(at=[-215.8, 20.8, 18.4], r=2.5, h=0.8), dict(at=[-192.5, 21.0, 18.0], r=3.0, h=0.9), dict(at=[-190.5, 24.0, 12.5], r=5.0, h=1.2)]
     wing = {"name": "7075-T6", "E": 71700.0, "nu": 0.33, "Sy": 460.0}
     if ep:
         wing["plastic"] = sc.PLASTIC
@@ -126,6 +128,7 @@ def post(f, zt=22.0, zb=10.4):
          "wing beyond 4.8 mm of F": top(X, vm, nb[0] & (r > 4.8) & (y > 21) & (z < 17.95) & (z > zb + 0.05)),
          "clamped faces": top(X, vm, nb[0] & (r < 9) & ((z >= 17.95) | (z <= zb + 0.05))),
          "rear corner": top(X, vm, nb[0] & (X[:, 0] > -223.5) & (X[:, 0] < -215) & (y > 10.3) & (y < 18) & (z > 14.5)),
+         "wing's root, y 18 to 24": top(X, vm, nb[0] & (y > 18) & (y < 24)),
          "root front": top(X, vm, nb[0] & (X[:, 0] > -214) & (y > 7) & (y < 21)),
          "knob": top(X, vm, nb[1] & edge), "knob, over the groove": top(X, vm, nb[1] & (z > 20.4)),
          "screw, shoulder": top(X, vm, nb[2] & (z > zt - LS + 0.4) & (z < zt - 0.05)), "screw, thread core": top(X, vm, nb[2] & (z < zt - LS - 0.3) & (z > zb - 1.4) & (rk < 2.45))}
@@ -159,7 +162,8 @@ CASES = {
     "n13_d2": dict(shape=W(13.0, 2.0, R=6.0, dip=0.3)),
     "n14_d3": dict(shape=W(14.0, 3.0, R=7.0, dip=0.4)),
 }
-PICKED = dict(shape=dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, corner=dict(R=6.0, dip=0.5, rcove=4.0, r_edge=1.2, low=1.0)), kc=0.5, tag="v3")
+PICKED = dict(shape=dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, relief=0.6, top_r=4.0,
+                         corner=dict(R=6.0, dip=0.5, rcove=4.0, r_edge=1.2, low=1.0, tilt=0.6, fit=-216.5)), kc=0.5, tag="v4", root=True)
 CASES |= {"pick": dict(PICKED, hk=0.75), "pick_fine": dict(PICKED, h=0.28, hc=0.25, hk=0.55), "pick_5350": dict(PICKED, hk=0.75, Ts=5350.0), "pick_wrap": dict(PICKED, hk=0.75, wrap=True)}
 PICK = "pick"
 
