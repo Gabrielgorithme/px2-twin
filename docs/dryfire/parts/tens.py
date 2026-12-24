@@ -224,6 +224,7 @@ def post(f, zt=22.0, zb=10.4, ls=12.0, RS=4.0, RC=2.387, zg=20.0, bore=4.05):
          "rear corner": top(X, vm, nb[0] & (X[:, 0] > -223.5) & (X[:, 0] < -215) & (y > 10.3) & (y < 18) & (z > 14.5)),
          "wing's root, y 18 to 24": top(X, vm, nb[0] & (y > 18) & (y < 24)),
          "root front": top(X, vm, nb[0] & (X[:, 0] > -214) & (y > 7) & (y < 21)),
+         "plate's middle, y under 7": top(X, vm, nb[0] & (y < 7) & (X[:, 0] > -214)),
          "knob": top(X, vm, nb[1], 5), "knob, groove": top(X, vm, nb[1] & (abs(z - zg) < 1.45) & (np.hypot(*(X[:, :2] - S - (bore - RS) * D).T) > bore + 1.0)),
          "knob, bore": top(X, vm, nb[1] & (np.hypot(*(X[:, :2] - S - (bore - RS) * D).T) < bore + 0.7)),
          "screw, shoulder": top(X, vm, nb[2] & (z > zt - ls + 0.4) & (z < zt - 0.05)), "screw, thread core": top(X, vm, nb[2] & (z < zt - ls - 0.3) & (z > zb - 1.4) & (rk < RC + 0.06))}

@@ -148,7 +148,7 @@ Second meshes then showed that two spots were **not** what they read. Linear pos
 |---|---|---|---|
 | Wing's front edge at the root: the end of the 1 x 45 deg edge round the wing's top makes a small step against the new R4 round | 252 / 302 / 422, still climbing (`y5`) | **264 / 269 / 270** (`y5n`) | no 45 deg edge round the wing's top (break it by hand, 0.2 to 0.3); the R4 round follows the new outline |
 | Plate's middle, floor corner of the 1 mm deep pocket under it, sharp in his CAD, (-202.6, 3.8, 18.9) | 338 / 381 / 418, still climbing (`y5n`) | **- / 346 / 347** (`y5m`) | R0.75 in that corner |
-| M2 hole's edge in the plate's middle, (-204.7, 0, 19.4) | - / 372 / 374 | - / 374 / 375 | none, it holds |
+| Edge of the 1.6 mm hole through the plate's middle, (-204.7, 0, 19.4) | - / 372 / 374 | - / 374 / 375 | none |
 | Wing's rear edge at the root | 288 with the 45 deg edge | - / 271 / 272 | same as the front edge |
 
 The pocket corner is a notch of today's part, not of this change; no earlier session listed it. Its round touches no screw or seat of the mount.
@@ -156,7 +156,24 @@ The pocket corner is a notch of today's part, not of this change; no earlier ses
 **Safety bolt.** Pushed to Safe its far end stands at y 17.5, and over-pushed (2.55 more, SAFE-NEW) at 20.05. The pocket over it ended at 18.5 with the wing's underside 0.1 below the
 bolt's top beyond that, so an over-push would have jammed. It now ends at y 21.0: 0.5 mm of air at Safe, Fire and over-push (mesh distance).
 
-@@RES@@
+**`s8`, whole part with contact, 5050 N, rope load (126 500 nodes, 10.0 GB, 21 min; the reactions read 5159 N, 2.2 % high; stresses as solved, `tens.json`), beside the other mesh:**
+
+| Spot | `s8` | Other mesh, same place | u of the higher one |
+|---|---|---|---|
+| Edge of the 1.6 mm hole in the plate's middle | 396 MPa | linear 374 / 375 (sizes 0.4 / 0.25) | **0.86 as solved, 0.84 at exactly 5050 N** |
+| Slot edge | 359 | `s7_fine` 364, `s6` 364 | 0.79 |
+| Slot's lower rim, under the washer | 341 | 346, 336 | 0.75 |
+| Wing's front edge at the root | 363 | linear 264 / 269 / 270 | 0.79 |
+| Rear corner | 315 | 337 (`s7_fine`), 327 (`s6`); linear 320 / 321 | 0.73 |
+| Middle pocket's corner, R0.75 | 337 | linear 346 / 347 | 0.75 |
+| Knob, groove / bore | 357 / 205 | 342 / 213, `s6` 348 / 215 | 0.78 / 0.47 |
+| Screw, shoulder / thread core | 343 / 379 | 313 / 399 | 0.32 / 0.37 of 1080 |
+
+- `s6`, `s7_fine` and `s8` differ in shape only at the root's edge, the pocket over the safety bolt and the middle pocket, 9 mm or more from the slot; they compare for the slot, its rim and the knob. The three spots that changed shape have
+  their mesh pair in the linear model, which reads the wing's front edge about a quarter low against contact; that spot has one contact density at 0.45 mm.
+- **The hole in the plate's middle is now the highest spot, with no margin beyond the target.** It is in today's part too, and nothing sits in it in the CAD. Leaving it out drops the plate's middle to 335 MPa in the linear model (`y5h`, one density). Its purpose is not written anywhere found, so it stays in the shape.
+- `inside_corners`: no sharp corner along y; along x one 0.1 mm high step under the rear corner (R3.25 today), 195 MPa at most; today's sharp corner in the middle pocket is gone.
+@@5350@@
 ## 3. Dimensions of `s8`, for DRYFIRE-PARTS-CAD
 | Where | Today | New |
 |---|---|---|

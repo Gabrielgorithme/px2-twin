@@ -1,35 +1,38 @@
-# DRYFIRE-PARTS: one shape now holds every spot but one on the first mesh; second mesh still to solve
+# DRYFIRE-PARTS: one shape holds every spot at the settled dry-fire load; ready for the CAD once Gabriel says yes to its look
 
-## Result (session 4, 2026-12-24)
-Status: continue. **The acceptance is not met yet:** one spot reads u 0.87, and the second mesh is not solved.
-Shape `s5` at 5050 N, whole part with contact, real rope load (`simulated` on `assumed` loads, one density, load 2.3 % high):
-- **Slot edge 0.79, rear corner 0.71, wing root 0.77, knob 0.75, screw 0.36.**
-- **Left: 0.87 where the washer presses on the slot's sharp lower rim** (402 MPa at one node; about 0.85 at the exact load). `s6` puts a 0.5 x 45 deg edge there; it is not solved.
-- **What cured the rear corner:** the cable sits 1 mm higher at the knob, so it needs only R8 / 1.0. **The handle stays as it is.** Two meshes of the linear model agree (312 MPa); two contact solves read 311 and 327.
-- **What cured the slot edge:** the next stock screw, 10 mm shoulder with M8 thread. With M6 it read 1.07.
-- The raised cable runs straighter to the cam, and no gap over the cycle shrinks by more than 0.03 mm.
-- Each cable must be about 3.9 mm longer (hand geometry); none is made yet as far as the build sheet says.
-- Clamp cap, cable option, break test, a knob that gives: done in session 1, README 4 to 6.
+## Result (session 5, 2026-12-25)
+Status: ready. Shape `s8`, 5050 N in the cable, whole part with contact and real rope load (`simulated` on `assumed` loads):
+- **Tensioner's worst spot u 0.84** (0.86 as solved, that load is 2.2 % high): the edge of a 1.6 mm hole in the plate's middle, already there today. **No spare margin there.** Next: slot edge 0.79, wing root 0.79.
+- **Knob 0.78, screw 0.37.** The slot's lower rim, 0.87 last session, is 0.75.
+- **At 5350 N: @@W@@.**
+- Second meshes: slot, rim and knob with contact, within 4 %. Rear corner, root edge, middle pocket and hole in the linear model, within 1 %.
+- The finer meshes found **two notches that would have failed**, both cured: the end of the 45 deg edge round the arm (430 MPa and climbing) and a sharp corner in the pocket under the plate's middle, which is in today's part (418 and climbing).
+- The pocket over the safety bolt was 2.5 mm too short for an over-push; fixed. **Finger room above the button: 3.9 mm today, 0.5 mm after.**
+- Clamp cap: the easy ways do not reach 0.1 % (0.289 % now, 0.149 % at best, and the slot face gets worse); left as it is. Cable option and break test: README 5.
 
-Check first: README 2 "Session 4" and `tens.json` rows `s4`, `s5`. Winder ran 2 to 7 times slower tonight (browser tests beside it), so the second mesh is missing.
+Check first: README 2 "Session 5"; `tens.json` rows `s6`, `s7_fine`, `s8`, `s8_5350`; `root.json` rows `y5..`.
 
 ## Numbers
 | Quantity | Value | Limit / target | u | Label | Source file |
 |---|---|---|---|---|---|
-| Slot edge | 362 MPa at 5050 N | 391 (0.85), 460 yield | 0.79 | simulated, one density | `docs/dryfire/parts/tens.json` s5 |
-| Slot's lower rim, under the washer | 402 MPa | 391 | **0.87** | simulated, one density | same |
-| Rear corner | 327 MPa; linear 312 / 312 | 391 | 0.71 | simulated, contact one density, linear two | same, `root.json` x8d1, x8d1:f |
-| Wing's front edge at the root | 354 MPa | 391 | 0.77 | simulated, one density | `tens.json` s5 |
-| Knob Ø20 x 7, groove / bore | 347 / 215 MPa | 391 | 0.75 / 0.47 | simulated, one density | same |
-| Screw 12.9, shoulder / thread core | 331 / 387 MPa | 1080 | 0.31 / 0.36 | simulated, one density | same |
-| Same with M6 screw, slot edge | 490 MPa | 391 | 1.07 | simulated, one density | `tens.json` s4 |
-| At 5350 N, worst / slot edge | - | 1.0 | 0.93 / 0.83 | scaled from s5, not solved | - |
-| Mass, Tensioner / knob | 87.2 / 4.0 g | today 59.9 / 0.9 | - | simulated | `export.json` |
+| Hole's edge, plate's middle | 396 MPa as solved, 388 at 5050 N | 391 (0.85), 460 yield | **0.84** | simulated, contact one density, linear two (374 / 375) | `docs/dryfire/parts/tens.json` s8, `root.json` y5m |
+| Slot edge | 359 / 364 MPa | 391 | 0.79 | simulated, two densities | `tens.json` s8, s7_fine |
+| Slot's lower rim, under the washer | 341 / 346 | 391 | 0.75 | simulated, two densities | same |
+| Wing's front edge at the root | 363; linear 269 / 270 | 391 | 0.79 | simulated, contact one density, linear three | s8, y5n |
+| Rear corner | 315 / 337; linear 320 / 321 | 391 | 0.73 | simulated, two densities | s8, s7_fine, y5n |
+| Middle pocket's corner, R0.75 | 337; linear 346 / 347 | 391 | 0.75 | simulated, contact one density, linear two | s8, y5m |
+| Knob Ø20 x 7, groove / bore | 357 / 205; 342 / 213 | 391 | 0.78 / 0.46 | simulated, two densities | s8, s7_fine |
+| Screw 12.9, shoulder / thread core | 343 / 379; 313 / 399 | 1080 | 0.32 / 0.37 | simulated, two densities | same |
+| Worst spot at 5350 N | @@V@@ | 460 | @@U@@ | simulated, one density | `tens.json` s8_5350 |
+| Mass, Tensioner / knob | 87.3 / 4.0 g | today 59.9 / 0.9 | - | simulated | `export.json` |
+| Safety button to the wing above it | 0.5 mm | today 3.9 | - | simulated (mesh distance) | README 7 |
 | Clamp cap mouth, now / R1 / R2 | 0.289 / 0.203 / 0.149 % | 0.1 % | not reached | simulated, one density (now: two) | `clamp.json` |
 | Cable eye, 14 / 18 / 20 strands | u 1.06 / 0.91 / 0.85 | 0.85 | speed cost up to 0.25 m/s | simulated load, assumed strength | `strands.json` |
 | Knob that gives at 4000 N | cable peak 4030 N | - | eye 0.84 | simulated | `slip.json` |
 
-CAD: the hashes of Tensioner b1686a72, CableKnob 46afc14e and LimbClamp d8b72cd8 matched `docs/cad/DRYFIRE-GAINS/readback.json` in session 1.
+Clearances over the twin's cycle: 1.21 mm to the sear (at the new round in the middle pocket), 1.79 to the cables, 2.33 to the carriage; no overlap (`clear_nose.json`, `overlap.py`). Bolt energy unchanged, 14.4 J.
+CAD: the hashes of Tensioner b1686a72, CableKnob 46afc14e and LimbClamp d8b72cd8 matched `docs/cad/DRYFIRE-GAINS/readback.json` in session 1; nothing in the CAD was edited.
+Shapes: `Tensioner_dp.step`, `CableKnob_dp.step`; named dimensions in README 3.
 
 ## Decisions
 - 2026-12-24 Decided: shoulder screw Ø8 / M6 and a plain knob; alternatives M8 countersunk, knob with a spigot, Ø6.5 / M5; why: stock part, nearly five times the bending section, the thin lip disappears.
@@ -44,13 +47,16 @@ CAD: the hashes of Tensioner b1686a72, CableKnob 46afc14e and LimbClamp d8b72cd8
 - 2026-12-24 Decided (session 4): the cable sits 1 mm higher at the knob (z 21); alternatives R12 at the corner with 1 mm off the handle's nose, a knob that gives at 4000 N; why: the knob needs the metal under the groove anyway, it cures the corner, and the cable runs straighter.
 - 2026-12-24 Decided (session 4): rear corner R8 / 1.0 mm; alternative R12 / 1.5; why: it passes and the handle stays as it is.
 - 2026-12-24 Decided (session 4): shoulder screw Ø10 / M8 in place of Ø8 / M6; alternative a thicker nose alone; why: the slot edge's worst spot is the shoulder pressing on the rim, and a wider shoulder spreads it.
+- 2026-12-25 Decided (session 5): no 45 deg edge round the wing's top, broken by hand; alternatives a finer look at the old edge, a run-out; why: its end at the root is a step whose stress climbs with every finer mesh (430 MPa with contact), without it 270 and settled.
+- 2026-12-25 Decided (session 5): R0.75 in the floor corner of the pocket under the plate's middle; alternative left sharp as in his CAD; why: the sharp corner climbs past 418 MPa, the round settles at 347. The mount's screws and seat are untouched.
+- 2026-12-25 Decided (session 5): pocket over the safety bolt to y 21.0; alternative 18.5; why: an over-pushed bolt would have run into the wing.
+- 2026-12-25 Decided (session 5): the 1.6 mm hole in the plate's middle stays; alternative left out; why: it holds the target, and nobody wrote down what it is for.
 
-## Next steps
-1. `python -m docs.dryfire.parts.tens s6` (111 000 nodes, 6.7 GB, 35 min tonight on Winder). If the lower rim is not under 391: a larger or thicker M8 washer, or a wider edge.
-2. Set `PICK` to the shape that passes. Second mesh in two solves, to stay under Winder's 12 GB: `s6_fine` (slot and lower rim, 119 000 nodes) and `s6_knob` (knob, 110 000 read on `s5`). The corner has its second mesh already (linear). Then `s6_5350`. One at a time.
-3. Redo `export` (the STEP files and masses are `s5`'s now), `clear`, `tools.inside_corners --axis y`, and the picture: `python -m docs.dryfire.parts.geom <out.stl> '<shape as json>'` for old (`{"plain":true}`) and new, then `python -m docs.dryfire.parts.picture old.stl new.stl`.
-4. Then the question below. SolidWorks is not needed.
+## Limits of this
+- Only today's place in the take-up slot is solved. The screw's own undercuts and the hand-broken edges are not in the model.
+- The cable itself stays over its assumed eye strength (u 1.06) whatever this part does: the break test in README 5 settles it.
+- For the CAD task: ask what the 1.6 mm hole in the plate's middle is for. Left out, that spot drops from 374 to 335 MPa (simulated, linear, one density).
 
 ## Open for Gabriel
-Not to ask before step 2 passes. Picture ready: `docs/cards/DRYFIRE-PARTS_new.png` (shape `s5`).
-"Are you okay for changing the cable mount (thicker arm, wider cable knob, a thicker screw whose head stands up, two screws to buy, cables 3.9 mm longer, less finger room at the safety button), for the purpose of it not bending in a dry fire?"
+Picture: `docs/cards/DRYFIRE-PARTS_new.png`.
+"Are you okay for changing the cable mount, for the purpose of it not bending in a dry fire? The arm gets 4 mm thicker and loses its bevelled top edge, the cable knob gets wider, a thicker screw stands up 7 mm above it (two to buy), and each cable is made 3.9 mm longer. The gap above the safety button goes from 3.9 mm to 0.5 mm, so your fingertip has to press it from a little lower."
