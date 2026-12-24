@@ -46,7 +46,7 @@ def half():
     f = -n * abs(TK / cross(m - P, n))                       # the disc pushes the hook forward, the hook pushes its pin
     toe = fe.box([-330, -14.1, -160], [-300, 0.1, -128], normal=[-0.95, 0, 0.3])
     grip = fe.force(toe, R3(KNOCK / 2))
-    return dict(base, name="hd1_half", geometry=step("half right"), h=2.2,
+    return dict(base, name="hd1_half", geometry=step("half right"), h=2.6, curvature=10,
                 fix=[fe.fix(fe.cyl([P[0], -11, P[1]], [0, 1, 0], 4.0, tol=.15), "x", cyl=[[P[0], -11, P[1]], [0, 1, 0]]), fe.fix(fe.plane("y", 0.0, tol=.01), "y"),
                      fe.stabilize([-326.0, -8.0, -140.0], "x")],              # the loads balance: this one carries nothing
                 loads=[grip, fe.bearing(fe.cyl([Q[0], -11, Q[1]], [0, 1, 0], 3.0, tol=.15), R3(f / 2))])

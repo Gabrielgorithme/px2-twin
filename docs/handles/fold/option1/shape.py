@@ -25,14 +25,15 @@ W = I.ROOT / "scratch" / "h1"
 HALF = O.HALF
 # ---- handle halves
 EDGE = {"head": 4.0, "heel": 4.0, "neck": 4.0, "toe": 4.0, "top": 1.5, "horn": 4.0, "grip": 11.0}      # rounds of the outside edge
-CAV = [(4.5, 7.0), (7.8, 11.0)]             # hollow, two steps: (inset from the outline, depth from the middle): walls 2.4 mm at the thinnest
+CAV = [(4.5, 7.0), (9.0, 10.6)]             # hollow, two steps: (inset from the outline, depth from the middle): walls 2 mm or more
 CAV_R, CAV_WALL, BOSS_R = 4.0, 3.0, 5.0     # its corners; wall to the lock pocket; metal round the screws
 SCREWS = [np.array([-259.5, -30.8]), np.array(I.g(66, 17.5)), np.array(I.g(112.5, 10.0))]     # M4x18 from the right, thread in the left half
 TOE_DOWEL = np.array(I.g(112.5, 22.0))      # 4 mm
 CB_D, CB_T = 7.5, 4.4                       # counterbore of the M4 heads
 LEV_Y0 = 11.4                               # floor of the lever's recess: 3.25 mm of half left under it
 LEV_T = 2.4                                 # lever, flush with the outside
-PIN_Y = 13.4                                # through pins end 0.6 under the surface
+PIN_Y = 13.4                                # folding pin, pressed in the bracket: ends 0.6 under the surface
+BLIND = 12.5                                # holes of the stop dowel and the bar's pin: 1.5 mm of metal keeps them in
 POCKET_CLR, POCKET_R = 1.0, 2.5             # lock pocket: room round everything that moves; corner radius (5 mm cutter)
 # ---- bracket
 SHIELD = [(23.0, 26.0), (23.0, 13.0), (7.6, -4.0)]     # half width at the height z on the bow's face: full, start of the taper, end
@@ -55,7 +56,8 @@ def lock_pocket():
     rib = [turned(web2(), -a) for a in np.arange(0, I.FOLD + .1, 3)]
     need = unary_union([*bar, *rib, Point(P).buffer(H.RIM + .4, 64)]).buffer(.3)
     # open to the bow side over the bar and under the hook: no knife edges, and the hook can be seen and cleaned from below
-    openings = [box(-335, -30, -289, -10), box(-339, -60, -322.5, -36)]
+    # and at the heel, where a skin under 1 mm would stand between pocket and stop dowel
+    openings = [box(-335, -30, -289, -10), box(-339, -60, -322.5, -36), box(-360, -60, -338, -20)]
     k = M.biggest(unary_union([need.buffer(POCKET_CLR), *openings]).buffer(-POCKET_R, 32).buffer(POCKET_R, 32))
     assert need.difference(k).area < .02, need.difference(k).area
     return k
@@ -75,6 +77,8 @@ def cavity(step, left):
         s = s.difference(lever_room().buffer(3.0))
     c = SCREWS[1]
     s = s.difference(LineString([c - I.NRM * 30, c + I.NRM * 30]).buffer(1.6))          # rib through the middle screw
+    if step:                                                       # a 0.8 mm ledge all round between the two steps
+        s = s.intersection(unary_union([q.buffer(-0.8, 32) for q in cavity(0, left)]))
     s = s.buffer(-CAV_R, 32).buffer(CAV_R, 32)
     return [q for q in getattr(s, "geoms", [s]) if q.area > 60]
 
@@ -159,7 +163,7 @@ def half(left):
     b = outer_half()
     yp = H.YP0
     b = cut(b, plate(lock_pocket(), -1, yp, .01), plate(M.biggest(spring_pocket()), -1, 4.6), *[plate(q, -1, CAV[k][1], .01) for k in (0, 1) for q in cavity(k, left)],
-            cyl(P, 8, -1, 20), cyl(Q, 6, -1, 13.5), cyl(H.DOWEL, 6, -1, 13.5), cyl(TOE_DOWEL, 4, -1, 9))
+            cyl(P, 8, -1, 20), cyl(Q, 6, -1, BLIND), cyl(H.DOWEL, 6, -1, BLIND), cyl(TOE_DOWEL, 4, -1, 9))
     if left:
         b = cut(b, plate(lever_room(), LEV_Y0, 20), plate(tail_slot(), 0, 20), cyl(H.PIV, 4, 1.5, 20), *[cyl(s, 3.3, -1, 10.5) for s in SCREWS])
     else:
@@ -266,8 +270,8 @@ def spec():
         "folding pin": ("fixed", "dowel", st, lambda: cyl(P, 8, -PIN_Y, PIN_Y), None),
         "half left": ("moving", "al7075", al, lambda: half(True), None),
         "half right": ("moving", "al7075", al, lambda: half(False), None),
-        "stop dowel": ("moving", "dowel", st, lambda: cyl(H.DOWEL, 6, -PIN_Y, PIN_Y), None),
-        "bar pin": ("moving", "dowel", st, lambda: cyl(Q, 6, -PIN_Y, PIN_Y), None),
+        "stop dowel": ("moving", "dowel", st, lambda: cyl(H.DOWEL, 6, .1 - BLIND, BLIND - .1), None),
+        "bar pin": ("moving", "dowel", st, lambda: cyl(Q, 6, .1 - BLIND, BLIND - .1), None),
         "bar cheek left": ("latch", "al7075", al, lambda: cut(plate(H.cheek(), H.YC0, y1), cyl(Q, 6, 0, 20), cyl(H.TD, 4, 0, 20), cyl(H.NOSE, 3, 0, 20), cyl(H.TAIL, 3, 0, 20)), OPEN_T),
         "bar cheek right": ("latch", "al7075", al, lambda: cut(plate(H.cheek(), -y1, -H.YC0), cyl(Q, 6, -20, 0), cyl(H.TD, 4, -20, 0), cyl(H.NOSE, 3, -20, 0), cyl(H.TAIL, 3, -20, 0)), OPEN_T),
         "tooth plate": ("latch", "al7075", al, lambda: cut(plate(H.tooth_plate(), -H.YC0, H.YC0), cyl(H.TD, 4, -20, 20), cyl(H.NOSE, 3, -20, 20)), OPEN_T),

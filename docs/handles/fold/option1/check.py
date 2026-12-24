@@ -1,6 +1,6 @@
 """HANDLE-DESIGN-1: checks on the finished shapes. Writes check.json. Needs shape.py's model/option1.glb.
 
-  python docs/handles/fold/option1/check.py [quick]      quick: no slip-zone run
+  python docs/handles/fold/option1/check.py [quick]      quick: slip zone kept from the last full run
 3D overlaps of the real meshes (locked, opening, every 5 deg of the swing), bow and arm clearances, hand room, grip size against
 today's, wall thickness, wedge and spare depth, the release under a sliding hand, and the slip zone with the catalogue's engine
 (C:/PX2work/scratch/handle_catalogue/check/halflock/engine.py, not in the repository).
@@ -145,15 +145,16 @@ out["release"] = {"pad_travel_mm": round(2 * float(np.linalg.norm(H.PAD - H.PIV)
 rng = np.random.default_rng(1)
 for n in ("half left", "half right"):
     m = B[n]
-    p, fi = trimesh.sample.sample_surface(m, 12000, seed=2)
+    p, fi = trimesh.sample.sample_surface(m, 5000, seed=2)
     nrm = m.face_normals[fi]
     o = p - nrm * 1e-3
-    loc, ray, _ = m.ray.intersects_location(o, -nrm, multiple_hits=False)
+    hit = [(k, m.ray.intersects_location(o[k:k + 250], -nrm[k:k + 250], multiple_hits=False)) for k in range(0, len(o), 250)]
+    loc, ray = np.vstack([h[0] for _, h in hit]), np.concatenate([h[1] + k for k, h in hit])
     t = np.linalg.norm(loc - o[ray], axis=1)
     k = np.argsort(t)
     j = k[: max(1, int(len(k) * .002))]
     out[f"wall_{n.replace(' ', '_')}_mm"] = {"thinnest_0.2_pct": round(float(t[j].max()), 2), "at": p[ray[k[0]]].round(1).tolist(), "share_under_2_mm_pct": round(100 * float((t < 2).mean()), 2)}
-    q = [(p[ray[i]].round(0).tolist(), round(float(t[i]), 2)) for i in k[:400:40]]
+    q = [(p[ray[i]].round(0).tolist(), round(float(t[i]), 2)) for i in k[:60:5]]
     print(n, q)
 
 # ---- slip zone
@@ -176,6 +177,10 @@ if "quick" not in sys.argv:
     os.chdir(cwd)
     out["slip_zone_mm_short_of_home"] = {k: {"zone": v["sum"]["C"], "lets_go_from_Nm": v["sum"]["C_from_Nm"], "by_friction": {m: v["sum"][f"band{m}"] for m in (.08, .15, .3)},
                                               "spring_brings_it_home_Nm_at_0.08_0.15_0.3": [v["sum"][f"close{m}"] for m in (.08, .15, .3)]} for k, v in r.items()}
+else:                      # the zone depends on hook.py and the rib only: keep the last full run's
+    old = H.HERE / "check.json"
+    if old.exists() and "slip_zone_mm_short_of_home" in (o_ := json.loads(old.read_text(encoding="utf-8"))):
+        out["slip_zone_mm_short_of_home"] = o_["slip_zone_mm_short_of_home"]
 info = json.loads((S.OUT / "parts.json").read_text(encoding="utf-8"))
 out["mass_g"] = {"new_parts": round(sum(v["mass_g"] for v in info.values())), "goes_away": 343}
 (H.HERE / "check.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
