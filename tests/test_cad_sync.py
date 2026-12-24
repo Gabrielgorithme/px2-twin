@@ -472,6 +472,8 @@ class _HidingSW(_SW):
         d.GetTitle = lambda: title
         d.ConfigurationManager = d.ActiveConfiguration = d
         d.Name, d.EditRebuild3 = "Load", lambda: True
+        d.dirty = False
+        d.GetSaveFlag = lambda: d.dirty
         self.docs.append(d)
         return d
 
@@ -503,3 +505,36 @@ def test_cad_sync_opens_without_a_window_and_leaves_nothing_open(monkeypatch):
     monkeypatch.setenv("PX2_SW_HIDDEN_OPEN", "0")
     with S.no_redraw(sw):
         assert S.open_px2(sw)[0].Visible and sw.activated == ["PX2"]
+
+
+@pytest.mark.parametrize("hidden", ["1", "0"])
+def test_close_doc_leaves_what_the_user_opened_during_the_read(monkeypatch, hidden):
+    from tools import cad_sync_sw as S
+    monkeypatch.setattr(S, "cast", lambda obj, iface: obj)
+    monkeypatch.setenv("PX2_SW_HIDDEN_OPEN", hidden)
+    sw = _HidingSW()
+    with S.no_redraw(sw):
+        asm, *_ = S.open_px2(sw)
+        his, clean = sw._add("his", 1), sw._add("just looking", 1)      # opened while the read runs
+        his.dirty = True
+        assert S.close_doc(sw, asm) == []
+    assert sw.docs == [his, clean]                                      # the master part is closed, his are not
+
+
+def test_close_doc_leaves_a_document_the_user_took_over(monkeypatch):
+    from tools import cad_sync_sw as S
+    monkeypatch.setattr(S, "cast", lambda obj, iface: obj)
+    monkeypatch.delenv("PX2_SW_HIDDEN_OPEN", raising=False)
+    with S.no_redraw(sw := _HidingSW()):                                # hidden: the master part got a window
+        asm, *_ = S.open_px2(sw)
+        S._docs(sw)["master"].Visible = True
+        assert S.close_doc(sw, asm) == ["master"] and list(S._docs(sw)) == ["master"]
+    with S.no_redraw(sw := _HidingSW()):                                # hidden: PX2 itself got a window
+        asm, *_ = S.open_px2(sw)
+        asm.Visible = True
+        assert S.close_doc(sw, asm) == ["PX2"] and set(S._docs(sw)) == {"master", "PX2"}
+    monkeypatch.setenv("PX2_SW_HIDDEN_OPEN", "0")
+    with S.no_redraw(sw := _HidingSW()):                                # with windows: edited, by him or not
+        asm, *_ = S.open_px2(sw)
+        S._docs(sw)["master"].dirty = True
+        assert S.close_doc(sw, asm) == ["master"] and list(S._docs(sw)) == ["master"]

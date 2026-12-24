@@ -155,11 +155,13 @@ def _no_window(sw):
             visible(True)
 
 
-def _names(sw) -> set[str]:
-    return {cast(d, "IModelDoc2").GetTitle() for d in sw.GetDocuments() or ()}
+def _docs(sw) -> dict:
+    """title -> document, for everything in the session, windows or not."""
+    return {d.GetTitle(): d for d in (cast(x, "IModelDoc2") for x in sw.GetDocuments() or ())}
 
 
-_BEFORE: dict[str, set[str]] = {}    # assembly title -> what was open before it (close_doc closes the rest)
+# assembly title -> {title: had a window} of what its own OpenDoc6 brought in, itself included: all close_doc may close
+_BROUGHT: dict[str, dict[str, bool]] = {}
 
 
 def open_documents(sw) -> list[dict]:
@@ -173,13 +175,13 @@ def open_documents(sw) -> list[dict]:
 
 def open_px2(sw, config: str = "Load", path: Path = PX2_ASM):
     """PX2 from disk in `config`, rebuilt (EditRebuild3). Returns (doc, open_errors, open_warnings, rebuild_ok)."""
-    before = _names(sw)
+    before = set(_docs(sw))
     with _no_window(sw):
         doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_ASM, OPEN_SILENT, config, 0, 0)
     if doc is None:
         raise RuntimeError(f"SolidWorks could not open {path} (error code {err})")
     doc = cast(doc, "IModelDoc2")
-    _BEFORE[doc.GetTitle()] = before
+    _BROUGHT[doc.GetTitle()] = {t: bool(d.Visible) for t, d in _docs(sw).items() if t not in before}
     _opened(sw)
     if doc.Visible:                 # activating a document gives it a window; nothing here needs it active
         sw.ActivateDoc3(doc.GetTitle(), False, 0, 0)
@@ -221,15 +223,29 @@ def read_part_doc(doc, cfg: str = "Default", deep: bool = True) -> dict:
     return rec
 
 
-def close_doc(sw, doc):
-    """Close one document (and, for an assembly, what it loaded) without saving. PX2 leaves the master part
-    SliderBody_SlotMaster open by itself: what was not open before the assembly goes with it."""
+def close_doc(sw, doc) -> list[str]:
+    """Close one document without saving and, for the assembly of open_px2, the documents its own OpenDoc6 brought in
+    (PX2 leaves the master part SliderBody_SlotMaster open by itself). A document that came later is not the run's: it
+    stays. So does one that got a window since (Gabriel opened it, his edits would be lost), and a brought-in one that has
+    a window and unsaved changes, whoever made them. Returns the titles left open for that reason, and prints them."""
     title = doc.GetTitle()
-    sw.CloseDoc(title)
-    before = _BEFORE.pop(title, None)
-    if before is not None:
-        for t in sorted(_names(sw) - before):
-            sw.CloseDoc(t)
+    brought = _BROUGHT.pop(title, {})
+    if title in brought and doc.Visible and not brought[title]:
+        left = [title]                  # his now, and it needs what it loaded
+    else:
+        sw.CloseDoc(title)
+        left = []
+        for t in sorted(set(brought) - {title}):
+            d = _docs(sw).get(t)        # fresh each time: closing one can unload others
+            if d is None:
+                continue
+            if d.Visible and (not brought[t] or d.GetSaveFlag()):
+                left.append(t)
+            else:
+                sw.CloseDoc(t)
+    if left:
+        print(f"  (left open, in use in a window: {left}; nothing was saved)")
+    return left
 
 
 def whats_wrong(doc) -> list[dict]:
