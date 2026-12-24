@@ -26,7 +26,10 @@ for name, run in (("low 4620", "real, loss 0.1, EA 272"), ("**settled 5050**", "
 def main() -> None:
     fe = json.loads((HERE / "parts_fe.json").read_text(encoding="utf-8"))
     cam = fe.get("cam_t5_cable_fine") or fe["cam_t5_cable_mid"]
-    out = [dict(part="Cam, CAM-TRACKS (t5)", spot="round by the cable groove", limit=460.0, how="solved at 150 / 5050 N, scaled",
+    neck = fe["cam_t5_string_fine"]["peaks"][0]["vm_MPa"] / 460.0 / 2500.0  # moves with the string only: 0.93 at 1768 / 3585 N too
+    out = [dict(part="Cam, CAM-TRACKS (t5)", spot="string post neck", limit=460.0, how="solved at 2500 / 2000 N, scaled with the string",
+                u={c: round(neck * v["Tp"], 2) for c, v in COL.items()}),
+           dict(part="Cam, CAM-TRACKS (t5)", spot="round by the cable groove", limit=460.0, how="solved at 150 / 5050 N, scaled",
                 u={c: round(cam["peaks"][0]["vm_MPa"] / 460.0 * v["Ts"] / 5050.0, 2) for c, v in COL.items() if not c.startswith("3585")} | {"3585 N (12-24)": 0.93})]
     for part, spot, s, drv, lim, how in ROWS:
         if part.startswith("Cam, "):

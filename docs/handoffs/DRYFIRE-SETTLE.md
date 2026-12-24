@@ -5,10 +5,10 @@ Status: ready. All loads per side, `simulated` on `assumed` inputs; no dry fire 
 - **One design load: cable 5050 N, band 4620-5350 N** (limb E 37, cord EA 313 kN). It replaces 3585 N and 4900 N. With it: string 2630 N, axle 4750 N, limb end 3920 N, each at its own instant.
 - **Independent model** (`model.py`, no shared code with `free_check.py`): on the older inputs it gives 4903 N, the free model's 4838-4899 N. Energy kept within 0.07 %; half time step and finer meshes move the peak under 0.5 %.
 - **Why the older two differ:** only the cam's turning. The string stops the cam first; a free cam swings back about 7 deg, the string goes nearly slack, and the cable alone stops the limb. The 3585 N model forced cam and limb to move together, which nothing in the bow does.
-- **At 5050 N rule 28 is not met:** over yield are the new cam (u 1.30), Tensioner (1.28), knob lip (1.07-1.33) and limb clamp (small mark, accepted); the knob screw bends through (1.10); the cable is over its assumed eye strength (1.06), so it could break.
+- **At 5050 N rule 28 is not met:** over yield are the new cam (u 1.38 at the string post, 0.40 % permanent strain; 1.30 by the cable groove; a mark of the accepted kind), Tensioner (1.28, 0.29 %), knob lip (1.07-1.33) and limb clamp (small mark, accepted); the knob screw bends through (1.10); the cable is over its assumed eye strength (1.06), so it could break.
 - **How sure:** that the load is far above 3585 N, high (two separate models, every tie tried). The value itself, about -8 / +6 %: cord stiffness and damping are not measured on his cord.
-- Nothing changed in the twin, the CAD, a limit or a test.
-Auditor first: `why.png`, README sections 1-4, `parts.md`, and the choice of loss 0.05.
+Nothing changed in the twin, the CAD, a limit or a test. Auditor first: `why.png`, README sections 1-4, `parts.md`, and the choice of loss 0.05.
+Tests: `tests/test_line_endings.py` 4 passed.
 
 ## For Gabriel, in plain words
 If the bow is ever fired without a bolt, the cable gets pulled about 40 % harder than we told you: roughly 500 kg instead of 365. The old calculation assumed the cam and the limb always move together. In reality the string stops the cam first, the cam bounces back, the string goes loose, and the cable has to stop the limb alone. Normal shots are fine: there the new calculation gives slightly less load than before.
@@ -27,13 +27,17 @@ What we propose: make those parts a bit thicker or rounder where they are stress
 | 190 gr shot, cable / bolt energy | 1240-1260 N / 14.4 J | sizing load 1376 N stays | > 11 J | simulated | same |
 | Damping: fibre measured 0.01-0.03; used 0.05 | older 0.025 / 0.05 / 0.10 = 0.09 / 0.18 / 0.37 | - | only 0.025 defensible | measured (fibre) / assumed | README 4 |
 | Published string force, normal shot | about 2x static; ours 2.1-2.9x | - | no dry fire published | measured, others' bows | README 5 |
-@@FE@@
+| New cam, permanent strain: string post neck / by the cable groove | 0.40 % / 0.26 % | small mark accepted on the cams | yields | simulated, one density (linear u on two: neck 1.275 / 1.315, groove 1.302 / 1.299) | `parts_fe.json` |
+| Tensioner in contact, elastic-plastic, at 5050 N | 0.29 % at the knob slot, 12 mm3 yielded, also at its root; none at 2525 N, 0.14 % at 4420 N | no yield | yields | simulated, one density | same |
+| Clamp at axle 4750 N, mesh 0.40 / 0.28 mm: slot face over the bore | 0.14 / 0.22 % at a node (0.06 / 0.10 % in the element) | about 0.1 %, told up to 0.20 % (12-23) | mark; not converged | simulated | same |
+| The spot 0.15 mm under the dent's rim, same meshes | 0.58 -> under 0.10 % in tension | - | a mesh artefact, not a crack starter | simulated | same |
 
 **Parts in one dry fire, u** (over 1 yields; cords: breaks). Full table: `docs/dryfire/settle/parts.md`.
 
 | Part, spot | 3585 | 4620 | **5050** | 5350 | Verdict | Smallest change to try |
 |---|---|---|---|---|---|---|
-| New cam (CAM-TRACKS t5), round by the cable groove | 0.93 | 1.19 | **1.30** | 1.38 | **yields** | larger foot round and thicker post foot (CAM-FEET, at 5050 N) |
+| New cam (CAM-TRACKS t5), string post neck | 0.93 | 1.17 | **1.38** | 1.37 | **yields** | thicker neck, larger round (CAM-FEET, at these loads) |
+| Same, round by the cable groove | 0.93 | 1.19 | **1.30** | 1.38 | **yields** | larger foot round (same) |
 | Tensioner, knob slot edge / rear corner | 0.91 / 0.82 | 1.18 / 1.06 | **1.28 / 1.15** | 1.36 / 1.22 | **yields** | about 1.2x thicker at the slot, larger rear fillet |
 | Knob lip, rope wrap / cos law (upper) | 0.79 / 0.97 | 0.99 / 1.23 | **1.07 / 1.33** | 1.12 / 1.40 | **yields** | lip 1.15-1.25x thicker |
 | Knob screw M6 12.9, bending through | 0.78 | 1.01 | **1.10** | 1.17 | **bends through** | M8, about 0.5 (room not checked) |
@@ -43,7 +47,8 @@ What we propose: make those parts a bit thicker or rounder where they are stress
 | Rear limb holder / riser | 0.81 / 0.77 | 0.75 / 0.71 | **0.83 / 0.78** | 0.87 / 0.83 | holds | - |
 | Cam axle / Tensioner M4 screws | 0.56 / 0.49 | 0.51 / 0.63 | **0.56 / 0.68** | 0.57 / 0.72 | holds | - |
 
-The cam row is solved at the loads of one instant (string 150, cable 5050 N). Tensioner, clamp and axle rows are scaled contact solves: estimates. The 4620 and 5350 columns use each run's own loads. The changes are hand estimates (bending goes with 1 / thickness squared), not solved.
+The cam rows are solved at the loads of one instant: groove at string 150 / cable 5050 N, neck at 2630 / 2170 N. The string's peak at the post is a short wave: 2420-2630 N over the meshes and cams run. Tensioner, clamp and axle rows are scaled contact solves: estimates (the strains above are solved). The saved 12-20 cam is not judged again: it was already worse than the new one at 4900 N. The limb has no dry-fire u above 0.85 on record and is not solved here. The 4620 and 5350 columns use each run's own loads. The changes are hand estimates (bending goes with 1 / thickness squared), not solved.
+**The rule broken**, ledger row 28 (real limit, Gabriel 12-03, 12-13, 12-22, 12-23): "One accidental dry fire: no yield, no fracture, at his real cord's stiffest: EA 313 kN [...] Accepted: the cams keep a small permanent mark, the knob screws may bend and are replaced after a dry fire; the limb clamps' slot face may keep about 0.1 % strain if no easy fix is found". Beyond what he accepted: Tensioner, knob lip, screw bending right through, cable. The cam's 0.40 % is a mark of the kind he accepted (1.22 % computed on the 12-13 cam, DRYFIRE-REJUDGE), but far over the 0.85 target.
 **Does the cable eye deserve better data? Yes:** 4777 N is a retailer's strand figure times two assumed factors, and it alone decides between u 1.06 and 0.70.
 **Cheaper ways to lower the load** (README 6): none works alone. 2 g on the string gives 3970 N but 12.7 J, and the string would reach the BoltGuide's cradle in every shot.
 

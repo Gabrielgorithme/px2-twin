@@ -3,9 +3,10 @@
 Their models unchanged (docs/cam_tracks/run.py, docs/dryfire/clamp_bore/bore.py); only the loads move:
   cam   cable  Tp 150 / Ts 5050 N   the instant the cable peaks: the string is nearly slack then
         string Tp 2500 / Ts 2000 N  the instant the string peaks
+        neck   Tp 2630 / Ts 2170 N  the string's peak at its own post, elastic-plastic
   clamp axle 4750 N, elastic-plastic, two meshes (t 0.40 mm, s 0.28 mm)
 Simulated on assumed loads.
-    python -m docs.dryfire.settle.parts_fe cam:mid:cable cam:fine:cable cam:ep:cable clamp:t clamp:s tensioner     -> parts_fe.json"""
+    python -m docs.dryfire.settle.parts_fe cam:mid:cable cam:fine:cable cam:ep:cable cam:mid:string cam:fine:string cam:ep:neck clamp:t clamp:s tensioner     -> parts_fe.json"""
 
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 OUT = HERE / "parts_fe.json"
-LOADS = {"cable": (150.0, 5050.0, 4750.0), "string": (2500.0, 2000.0, 4000.0)}
+LOADS = {"cable": (150.0, 5050.0, 4750.0), "string": (2500.0, 2000.0, 4000.0), "neck": (2630.0, 2170.0, 3600.0)}
 AXLE_N = 4750.0
 
 

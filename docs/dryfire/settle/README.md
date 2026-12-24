@@ -83,3 +83,6 @@ No measured dry fire and no measured compound cable force found. Normal shots of
 | String 2 mm shorter per half | 5123 | 15.1 | 8.0 | no help |
 
 No cheap change brings the metal parts to the 0.85 target and keeps the bow as it is.
+
+## 7. Part solves (`parts_fe.json`, table in `parts.md`)
+Models unchanged from `docs/cam_tracks/run.py`, `docs/dryfire/clamp_bore/bore.py` and `docs/tens_resolve/slot_nose/cases.py`; only the loads move. The shapes are the ones those tasks read from his CAD; no new CAD read-back was made. The clamp's own next mesh (0.22 mm) failed in the mesher, so 0.28 mm is the second one. The spot of 0.5 % strain 0.15 mm under the dent's rim seen by DRYFIRE-SIGN disappears on it.

@@ -35,6 +35,19 @@
  "rows": [
   {
    "part": "Cam, CAM-TRACKS (t5)",
+   "spot": "string post neck",
+   "limit": 460.0,
+   "how": "solved at 2500 / 2000 N, scaled with the string",
+   "u": {
+    "3585 N (12-24)": 0.93,
+    "low 4620": 1.17,
+    "**settled 5050**": 1.38,
+    "high 5350": 1.37,
+    "2 g on the string": 0.77
+   }
+  },
+  {
+   "part": "Cam, CAM-TRACKS (t5)",
    "spot": "round by the cable groove",
    "limit": 460.0,
    "how": "solved at 150 / 5050 N, scaled",

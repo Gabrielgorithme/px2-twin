@@ -2,6 +2,7 @@ Written by `parts.py`. u in one dry fire; over 1 = yields (cords: breaks). Simul
 
 | Part | Spot | 3585 N (12-24) | low 4620 | **settled 5050** | high 5350 | 2 g on the string | How |
 |---|---|---|---|---|---|---|---|
+| Cam, CAM-TRACKS (t5) | string post neck | 0.93 | 1.17 | 1.38 | 1.37 | 0.77 | solved at 2500 / 2000 N, scaled with the string |
 | Cam, CAM-TRACKS (t5) | round by the cable groove | 0.93 | 1.19 | 1.30 | 1.38 | 1.02 | solved at 150 / 5050 N, scaled |
 | Cable knob | lip, rope wrap | 0.79 | 0.99 | 1.07 | 1.12 | 0.86 | linear solve, clamp part constant |
 | Cable knob | lip, cos law (upper band) | 0.97 | 1.23 | 1.33 | 1.40 | 1.07 | linear solve, clamp part constant; not converged |
