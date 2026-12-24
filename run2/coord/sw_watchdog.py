@@ -25,7 +25,16 @@ Unsaved documents: the main window title ends in " *" (read without touching COM
 With an unsaved document it acts only when SolidWorks is truly dead: the crash reporter is up, or it has not responded
 for HANG_DIRTY_S (30 min) with flat CPU and a silent COM probe. A spinning one with unsaved work is reported, not killed.
 
-It never acts: on a responding SolidWorks (dialog or not); when a dialog (#32770 window) is open (it reports SW_DIALOG
+After an internal fault (SW-CRASH-2): SolidWorks can crash inside a call, catch it and go on; five of six such processes
+crashed later. The MCP writes `restart_needed.json` (its data folder) when a call answers "The server threw an exception";
+this tool writes the same file when Windows logs an application error (event 1000) for the running SLDWORKS. From then on
+the MCP refuses every script but close_own(). The verdict "fault" restarts it, responding or not a holder, ONLY when a COM
+reading says that no document is open at all, no dialog is open and no MCP job runs. An open document, saved or not, the
+run's or Gabriel's, is never closed here: SW_FAULT_WAIT names it once and waits.
+
+Once a minute: private memory, handles, GDI and USER objects, free commit -> run2_state/sw_process.csv.
+
+Otherwise it never acts: on a responding SolidWorks (dialog or not); when a dialog (#32770 window) is open (it reports SW_DIALOG
 once: a worker or Gabriel has to look); when no task holds the lane (it may be Gabriel's own session: it reports
 SW_HUNG_NOT_TOUCHED; ensure_solidworks restarts a dead one at the next dispatch); with two SLDWORKS processes (SW_MULTI);
 under STOP_NOW; while another restart holds the lock file.
@@ -100,16 +109,18 @@ class Facts:
     mcp_job_age_s: float | None = None              # age of the MCP's running job (None: none or unknown)
     stop_now: bool = False
     locked: bool = False                            # a restart is in progress
+    fault: str | None = None                        # internal fault recorded for this SLDWORKS process (None: none)
+    docs: list | None = None                        # open documents, titles (None: not read, or COM did not answer)
 
 
 @dataclass
 class Verdict:
-    kind: str       # ok | idle | gone | crash | suspect | busy | dialog | hung_not_touched | multi | skip
+    kind: str       # ok | idle | gone | crash | fault | fault_wait | suspect | busy | dialog | hung_not_touched | multi | skip
     why: str
 
     @property
     def acts(self) -> bool:
-        return self.kind in ("crash", "gone")
+        return self.kind in ("crash", "gone", "fault")
 
 
 def dialog_of(proc: dict) -> str:
@@ -144,7 +155,18 @@ def classify(f: Facts) -> Verdict:
                                 "the coordinator decides which one is stale")
     p = f.procs[0]
     if p.get("responding", True):
-        return Verdict("ok", "responding")
+        if not f.fault:
+            return Verdict("ok", "responding")
+        why = f"internal fault in SolidWorks (pid {p['pid']}): {f.fault}"
+        if dialog_of(p):
+            return Verdict("fault_wait", f"{why}; a dialog is open: {dialog_of(p)!r}")
+        if f.mcp_job_age_s is not None and f.mcp_job_age_s < MCP_HANG_S:      # an older row is a dead server's
+            return Verdict("fault_wait", f"{why}; an MCP job is running")
+        if f.docs is None:
+            return Verdict("fault_wait", f"{why}; its open documents could not be read")
+        if f.docs:
+            return Verdict("fault_wait", f"{why}; not restarted while a document is open: {', '.join(f.docs[:6])}")
+        return Verdict("fault", f"{why}; no document is open")
     dlg = dialog_of(p)
     if dlg:
         return Verdict("dialog", f"not responding for {f.nr_s:.0f} s with a dialog open: {dlg!r}")
@@ -255,6 +277,117 @@ def com_probe(sw_py: str) -> bool:
         return False
 
 
+def restart_needed_path() -> str:
+    return os.path.join(os.path.dirname(mcp_jobs_path()), "restart_needed.json")
+
+
+def read_fault(pid: int) -> str | None:
+    """The internal fault recorded (by the MCP or by watch_event_1000) for this SLDWORKS process."""
+    try:
+        with open(restart_needed_path(), encoding="utf-8") as fh:
+            r = json.load(fh)
+        return (r.get("reason") or "no reason given") if r.get("sw_pid") == pid else None
+    except Exception:
+        return None
+
+
+def event_1000(rows: list[dict], pid: int) -> str | None:
+    """The newest application error of SLDWORKS.exe that names this pid (pure). rows: {app, pid, module, offset, at}."""
+    hits = [r for r in rows if str(r.get("app", "")).lower() == "sldworks.exe" and int(str(r.get("pid") or "0"), 0) == pid]
+    return f"Windows event 1000 at {hits[-1].get('at')}: {hits[-1].get('module')} +{hits[-1].get('offset')}" if hits else None
+
+
+def read_events_1000(minutes: int = 5) -> list[dict]:
+    ps = ("Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000;ProviderName='Application Error';"
+          f"StartTime=(Get-Date).AddMinutes(-{minutes})}} -ErrorAction SilentlyContinue | Sort-Object TimeCreated | ForEach-Object {{ "
+          "$q=$_.Properties; @{at=$_.TimeCreated.ToString('s'); app=[string]$q[0].Value; module=[string]$q[3].Value; "
+          "offset=[string]$q[7].Value; pid=[string]$q[8].Value} } | ConvertTo-Json -Compress")
+    try:
+        out = _run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=30).stdout.strip()
+        data = json.loads(out) if out else []
+        return data if isinstance(data, list) else [data]
+    except Exception:
+        return []
+
+
+def watch_event_1000(pid: int) -> None:
+    """An event 1000 of a SLDWORKS that is still running is an internal fault it survived: record it once for the MCP."""
+    if read_fault(pid):
+        return
+    why = event_1000(read_events_1000(), pid)
+    if why:
+        path = restart_needed_path()
+        with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"t": time.time(), "at": time.strftime("%Y-%m-%d %H:%M:%S"), "sw_pid": pid, "server_pid": None,
+                       "reason": why, "docs": None}, fh)
+        os.replace(path + ".tmp", path)
+        event("internal_fault", pid=pid, why=why)
+        log_line("SW_FAULT", f"pid {pid}: {why}")
+
+
+def read_docs(sw_py: str) -> list[str] | None:
+    """Titles of every open document, "*" after an unsaved one; None when COM does not answer. Read-only."""
+    code = ("import json, win32com.client\n"
+            "g = lambda o, n: (lambda v: v() if callable(v) and not hasattr(v, '_oleobj_') else v)(getattr(o, n))\n"
+            "sw = win32com.client.GetActiveObject('SldWorks.Application')\n"
+            "ds = [win32com.client.dynamic.Dispatch(getattr(d, '_oleobj_', d)) for d in (g(sw, 'GetDocuments') or ())]\n"
+            "print(json.dumps([g(d, 'GetTitle') + ('*' if g(d, 'GetSaveFlag') else '') for d in ds]))")
+    try:
+        p = _run([sw_py, "-c", code], capture_output=True, text=True, timeout=COM_PROBE_S)
+        return json.loads(p.stdout.strip().splitlines()[-1]) if p.returncode == 0 else None
+    except Exception:
+        return None
+
+
+PROCESS_CSV = "sw_process.csv"
+PROCESS_COLS = ("time", "pid", "private_mb", "handles", "gdi", "user", "commit_free_gb")
+
+
+def process_usage(pid: int) -> dict:
+    """Private memory, handles, GDI and USER objects of a process, and the PC's free commit (Windows API, read-only)."""
+    import ctypes
+    from ctypes import wintypes as w
+
+    class Pmc(ctypes.Structure):
+        _fields_ = [("cb", w.DWORD), ("faults", w.DWORD)] + [(n, ctypes.c_size_t) for n in (
+            "peak_ws", "ws", "ppq", "pq", "pnq", "nq", "pagefile", "peak_pagefile", "private")]
+
+    class Mem(ctypes.Structure):
+        _fields_ = [("cb", w.DWORD), ("load", w.DWORD)] + [(n, ctypes.c_uint64) for n in (
+            "phys", "phys_free", "commit", "commit_free", "virt", "virt_free", "ext")]
+    k, u = ctypes.WinDLL("kernel32"), ctypes.WinDLL("user32")
+    k.OpenProcess.restype = w.HANDLE
+    k.OpenProcess.argtypes = [w.DWORD, w.BOOL, w.DWORD]
+    k.CloseHandle.argtypes = [w.HANDLE]
+    k.K32GetProcessMemoryInfo.argtypes = [w.HANDLE, ctypes.c_void_p, w.DWORD]
+    k.GetProcessHandleCount.argtypes = [w.HANDLE, ctypes.c_void_p]
+    u.GetGuiResources.argtypes = [w.HANDLE, w.DWORD]
+    pmc, mem, n = Pmc(), Mem(), w.DWORD()
+    pmc.cb, mem.cb = ctypes.sizeof(pmc), ctypes.sizeof(mem)
+    h = k.OpenProcess(0x0400 | 0x0010, False, pid)      # query information, read
+    if not h:
+        raise OSError(f"no access to process {pid}")
+    try:
+        k.K32GetProcessMemoryInfo(h, ctypes.byref(pmc), pmc.cb)
+        k.GetProcessHandleCount(h, ctypes.byref(n))
+        gdi, user = u.GetGuiResources(h, 0), u.GetGuiResources(h, 1)
+    finally:
+        k.CloseHandle(h)
+    k.GlobalMemoryStatusEx(ctypes.byref(mem))
+    return {"pid": pid, "private_mb": round(pmc.private / 2**20), "handles": n.value, "gdi": gdi, "user": user,
+            "commit_free_gb": round(mem.commit_free / 2**30, 2)}
+
+
+def log_usage(pid: int) -> None:
+    path = os.path.join(STATE, PROCESS_CSV)
+    row = {"time": dt.datetime.now().isoformat(timespec="seconds"), **process_usage(pid)}
+    new = not os.path.exists(path)
+    with open(path, "a", encoding="utf-8", newline="\n") as fh:
+        if new:
+            fh.write(",".join(PROCESS_COLS) + "\n")
+        fh.write(",".join(str(row[c]) for c in PROCESS_COLS) + "\n")
+
+
 class Tracker:
     """Per-pid history: when it stopped responding, and CPU samples for the rate."""
 
@@ -293,7 +426,7 @@ def gather(tr: Tracker, now: float) -> Facts | None:
     nr_s, rate = tr.update(sw[0] if len(sw) == 1 else None, now)
     return Facts(procs=sw, crash_pids=crash, holder=read_holder(now), nr_s=nr_s, cpu_per_30s=rate,
                  mcp_job_age_s=read_mcp_job_age(now), stop_now=os.path.exists(os.path.join(STATE, "STOP_NOW")),
-                 locked=_lock_held(now))
+                 locked=_lock_held(now), fault=read_fault(int(sw[0]["pid"])) if len(sw) == 1 else None)
 
 
 # ------------------------------------------------------------------------------------------------ output
@@ -527,7 +660,9 @@ def restart(f: Facts, v: Verdict, settings: dict) -> bool:
             pass
 
 
-REPORT_ONCE = {"dialog": "SW_DIALOG", "hung_not_touched": "SW_HUNG_NOT_TOUCHED", "multi": "SW_MULTI"}
+REPORT_ONCE = {"dialog": "SW_DIALOG", "hung_not_touched": "SW_HUNG_NOT_TOUCHED", "multi": "SW_MULTI",
+               "fault_wait": "SW_FAULT_WAIT"}
+MINUTE_S = 55                # two 30 s passes
 
 
 def step(tr: Tracker, settings: dict, last: dict, act: bool) -> Verdict | None:
@@ -535,6 +670,18 @@ def step(tr: Tracker, settings: dict, last: dict, act: bool) -> Verdict | None:
     f = gather(tr, now)
     if f is None:
         return None
+    if len(f.procs) == 1 and now - last.get("minute", 0) >= MINUTE_S:
+        last["minute"], pid = now, int(f.procs[0]["pid"])
+        for job in (log_usage, watch_event_1000):
+            try:
+                job(pid)
+            except Exception as exc:              # noqa: BLE001 - a missing row never stops the watch
+                if last.get("usage_error") != repr(exc):
+                    last["usage_error"] = repr(exc)
+                    log_line("SW_WATCHDOG_ERROR", f"{job.__name__}: {exc!r}"[:300])
+        f.fault = read_fault(pid)
+    if f.fault and f.procs and f.procs[0].get("responding", True):
+        f.docs = read_docs(settings["sw_python"])
     v = classify(f)
     if v.kind == "suspect":
         f.com_ok = com_probe(settings["sw_python"])

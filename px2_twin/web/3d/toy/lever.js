@@ -245,7 +245,16 @@ export const DEG = Math.PI / 180;
 // hand-over's tables); the part's `set` says which one the step reads. A preset may name its set. `follower`: a
 // sub-model moved by the lever's angle (the latch), stepped right after the lever in the same substep, only when the
 // angle differs from the one it last ran at (it has no advance() of its own in the core).
+// BOLT-CARRIAGE: a `bolt` input { value: rad | null } sets p.bolt, the angle where the carriage meets the bolt on the rail:
+// the step's rear limit while it is there (its arrival is the event `bolt_stop`), and the hand pulls no further than it.
 export function leverDynModel(P, { lo, hi, presets = {}, sets = null, follower = null }) {
+  const cut = { P: null, th: null, Q: null }; // the table set with its rear limit at the bolt, made once per set and angle
+  const setOf = (p) => {
+    const S = model.sets[p.set], th = p.bolt ?? null;
+    if (th === null) return S;
+    if (cut.P !== S || cut.th !== th) Object.assign(cut, { P: S, th, Q: { ...S, th_rear: Math.min(th, S.th_rear) } });
+    return cut.Q;
+  };
   const model = {
     name: "lever",
     P,
@@ -276,6 +285,8 @@ export function leverDynModel(P, { lo, hi, presets = {}, sets = null, follower =
         p.ramp = null;
       } else if (e.kind === "ramp") {
         p.ramp = { s0: step, from: e.from, to: e.to, n: Math.max(1, e.n | 0) };
+      } else if (e.kind === "bolt") {
+        p.bolt = e.value ?? null;
       } else if (e.kind === "release") {
         p.held = false;
         p.ramp = null;
@@ -290,10 +301,14 @@ export function leverDynModel(P, { lo, hi, presets = {}, sets = null, follower =
         if (k >= r.n) p.ramp = null;
       }
       const n0 = model.ev.length;
-      leverStep(model.sets[p.set], p, h, p.held ? p.target : null, null, model.ev);
+      const bolt = p.bolt ?? null;
+      leverStep(setOf(p), p, h, p.held ? (bolt === null ? p.target : Math.min(p.target, bolt)) : null, null, model.ev);
       // a lever resting against a stop logs a 0 J "arrival" every step in the reference: kept out of the model's list
       if (model.ev.length > n0 && (model.ev[n0][0] === "stow_stop" || model.ev[n0][0] === "rear_stop") && model.ev[n0][2] === 0) model.ev.splice(n0, 1);
-      for (let i = n0; i < model.ev.length; i++) model.ev[i].push(step);
+      for (let i = n0; i < model.ev.length; i++) {
+        if (bolt !== null && model.ev[i][0] === "rear_stop") model.ev[i][0] = "bolt_stop";
+        model.ev[i].push(step);
+      }
       p.x = p.th / DEG;
       p.v = p.w / DEG;
       if (follower) {
@@ -301,7 +316,7 @@ export function leverDynModel(P, { lo, hi, presets = {}, sets = null, follower =
         if (fp.th !== p.th) follower.follow(core, fp, h, step);
       }
     },
-    asleep: (p) => !p.held && asleep(model.sets[p.set], p),
+    asleep: (p) => !p.held && asleep(setOf(p), p),
     holdTarget: (th, set = "free") => th - lookup(model.sets[set], th).Qc / P.K,
   };
   return model;

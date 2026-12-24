@@ -229,3 +229,81 @@ def test_a_failed_copy_never_stops_the_restart(monkeypatch, tmp_path, how):
     ok, did, ev, _logs = _fake_restart(monkeypatch, tmp_path)
     assert ok and did[-1] == "start"
     assert ev["stack"] == [] and ev["journal_error"]
+
+
+# SW-CRASH-2: SolidWorks caught an internal fault and went on
+FAULT_CASES = [
+    ("internal fault, nothing open", F(procs=[proc()], fault="threw", docs=[]), "fault"),
+    ("internal fault, nothing open, no holder", F(procs=[proc()], fault="threw", docs=[], holder=None), "fault"),
+    ("internal fault, nothing open, a dead server's old job", F(procs=[proc()], fault="threw", docs=[], mcp_job_age_s=9000), "fault"),
+    ("internal fault, a saved document open", F(procs=[proc()], fault="threw", docs=["Gabriel.SLDPRT"]), "fault_wait"),
+    ("internal fault, an unsaved document open", F(procs=[proc()], fault="threw", docs=["x.SLDPRT*"]), "fault_wait"),
+    ("internal fault, documents unknown", F(procs=[proc()], fault="threw", docs=None), "fault_wait"),
+    ("internal fault, a dialog", F(procs=[proc(dialog="Save?")], fault="threw", docs=[]), "fault_wait"),
+    ("internal fault, a script still running", F(procs=[proc()], fault="threw", docs=[], mcp_job_age_s=5), "fault_wait"),
+    ("internal fault, then a short hang", F(fault="threw", docs=None, nr_s=60), "busy"),
+    ("internal fault under STOP_NOW", F(procs=[proc()], fault="threw", docs=[], stop_now=True), "skip"),
+]
+
+
+@pytest.mark.parametrize("name, facts, want", FAULT_CASES, ids=[c[0] for c in FAULT_CASES])
+def test_internal_fault(name, facts, want):
+    v = wd.classify(facts)
+    assert v.kind == want, v.why
+    assert v.acts == (want == "fault")
+
+
+def _step(monkeypatch, tmp_path, docs, sw_pid=100, rows=()):
+    """One real pass of step() on a SLDWORKS that responds; returns (verdict, restarts, log)."""
+    monkeypatch.setattr(wd, "STATE", str(tmp_path))
+    monkeypatch.setenv("SWMCP_DATA_DIR", str(tmp_path))
+    if sw_pid:
+        (tmp_path / "restart_needed.json").write_text(json.dumps({"sw_pid": sw_pid, "reason": "threw"}), encoding="utf-8")
+    done = []
+    monkeypatch.setattr(wd, "read_procs", lambda: [dict(proc(), name="SLDWORKS")])
+    monkeypatch.setattr(wd, "read_docs", lambda py: docs)
+    monkeypatch.setattr(wd, "read_events_1000", lambda *a: list(rows))
+    monkeypatch.setattr(wd, "process_usage", lambda pid: dict(pid=pid, private_mb=1, handles=2, gdi=3, user=4, commit_free_gb=5))
+    monkeypatch.setattr(wd, "restart", lambda f, v, s: done.append(v.kind))
+    last = {}
+    for _ in range(2):
+        v = wd.step(wd.Tracker(), {"sw_python": "x", "sw_exe": "y"}, last, True)
+    log = tmp_path / "sw_watchdog.log"
+    return v.kind, done, log.read_text(encoding="utf-8") if log.exists() else ""
+
+
+def test_restarts_after_a_recorded_fault_when_nothing_is_open(monkeypatch, tmp_path):
+    assert _step(monkeypatch, tmp_path, [])[:2] == ("fault", ["fault", "fault"])
+
+
+def test_an_open_document_is_never_closed_and_is_reported_once(monkeypatch, tmp_path):
+    kind, done, log = _step(monkeypatch, tmp_path, ["Gabriel.SLDPRT"])
+    assert (kind, done, log.count("SW_FAULT_WAIT")) == ("fault_wait", [], 1)
+    assert "Gabriel.SLDPRT" in log
+
+
+def test_a_fault_of_an_earlier_solidworks_does_not_count(monkeypatch, tmp_path):
+    assert _step(monkeypatch, tmp_path, [], sw_pid=99)[:2] == ("ok", [])
+
+
+def test_windows_event_1000_is_recorded_for_the_mcp(monkeypatch, tmp_path):
+    row = {"app": "SLDWORKS.exe", "pid": "0x64", "module": "slduiu.dll", "offset": "205972", "at": "2026-12-24T01:00:00"}
+    assert _step(monkeypatch, tmp_path, [], sw_pid=None, rows=[dict(row, pid="0x65")])[0] == "ok"
+    kind, done, log = _step(monkeypatch, tmp_path, [], sw_pid=None, rows=[row])
+    assert kind == "fault" and log.count("SW_FAULT ") == 1
+    rec = json.loads((tmp_path / "restart_needed.json").read_text(encoding="utf-8"))
+    assert rec["sw_pid"] == 100 and "slduiu.dll" in rec["reason"]
+
+
+def test_usage_row_once_a_minute_with_a_header(monkeypatch, tmp_path):
+    _step(monkeypatch, tmp_path, [], sw_pid=None)
+    rows = (tmp_path / "sw_process.csv").read_text(encoding="utf-8").splitlines()
+    assert rows[0] == "time,pid,private_mb,handles,gdi,user,commit_free_gb" and len(rows) == 2
+    assert rows[1].endswith(",100,1,2,3,4,5")
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows API")
+def test_usage_reads_a_real_process():
+    import os
+    u = wd.process_usage(os.getpid())
+    assert u["private_mb"] > 5 and u["handles"] > 10 and u["commit_free_gb"] > 0

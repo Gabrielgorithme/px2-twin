@@ -1,0 +1,106 @@
+{
+ "mesh": "px2_2026-12-22",
+ "label": "CAD geometry (drawn parts), nominal",
+ "bolts": {
+  "154 and 190 gr as drawn": {
+   "length_mm": 183.0,
+   "tip_x": 1.4,
+   "first_touch_lever_deg": 11.5,
+   "nock (tang)": {
+    "lever_from_deg": 115.0,
+    "lever_to_deg": 139.69,
+    "deepest_mm": 0.32,
+    "at_lever_deg": 116.0,
+    "part": "SliderSpacer#1"
+   },
+   "shaft": {
+    "lever_from_deg": 13.8,
+    "lever_to_deg": 119.5,
+    "deepest_mm": 2.5,
+    "at_lever_deg": 15.2,
+    "part": "SliderSpacer#1"
+   },
+   "point": {
+    "lever_from_deg": 11.5,
+    "lever_to_deg": 16.8,
+    "deepest_mm": 1.94,
+    "at_lever_deg": 14.1,
+    "part": "SliderSpacer#1"
+   },
+   "straight_stroke_shaft_mm": 1.07
+  },
+  "250 gr": {
+   "length_mm": 193.3,
+   "tip_x": 11.7,
+   "first_touch_lever_deg": 10.5,
+   "nock (tang)": {
+    "lever_from_deg": 115.0,
+    "lever_to_deg": 139.69,
+    "deepest_mm": 0.32,
+    "at_lever_deg": 116.0,
+    "part": "SliderSpacer#1"
+   },
+   "shaft": {
+    "lever_from_deg": 10.5,
+    "lever_to_deg": 119.5,
+    "deepest_mm": 2.5,
+    "at_lever_deg": 12.5,
+    "part": "SliderSpacer#1"
+   },
+   "straight_stroke_shaft_mm": 1.07
+  },
+  "400 gr": {
+   "length_mm": 179.0,
+   "tip_x": -2.6,
+   "first_touch_lever_deg": 12.0,
+   "nock (tang)": {
+    "lever_from_deg": 115.0,
+    "lever_to_deg": 139.69,
+    "deepest_mm": 0.32,
+    "at_lever_deg": 116.0,
+    "part": "SliderSpacer#1"
+   },
+   "shaft": {
+    "lever_from_deg": 15.9,
+    "lever_to_deg": 119.5,
+    "deepest_mm": 2.5,
+    "at_lever_deg": 17.7,
+    "part": "SliderSpacer#1"
+   },
+   "point": {
+    "lever_from_deg": 12.0,
+    "lever_to_deg": 19.1,
+    "deepest_mm": 1.94,
+    "at_lever_deg": 14.8,
+    "part": "SliderSpacer#1"
+   },
+   "straight_stroke_shaft_mm": 1.07
+  },
+  "B190 (longest it could be, not drawn)": {
+   "length_mm": 225.2,
+   "tip_x": 43.6,
+   "first_touch_lever_deg": 10.5,
+   "nock (tang)": {
+    "lever_from_deg": 115.0,
+    "lever_to_deg": 139.69,
+    "deepest_mm": 0.32,
+    "at_lever_deg": 116.0,
+    "part": "SliderSpacer#1"
+   },
+   "shaft": {
+    "lever_from_deg": 10.5,
+    "lever_to_deg": 119.5,
+    "deepest_mm": 2.5,
+    "at_lever_deg": 12.5,
+    "part": "SliderSpacer#1"
+   },
+   "straight_stroke_shaft_mm": 1.07
+  }
+ },
+ "meet_pose": {
+  "lever_deg": 10.41,
+  "rear_pin_x": -20.489,
+  "tilt_deg": -41.666,
+  "touch_x": -1.6
+ }
+}
