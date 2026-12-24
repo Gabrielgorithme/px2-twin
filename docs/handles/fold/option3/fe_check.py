@@ -4,6 +4,7 @@ the parts are linear, so those are the same picture times 0.43 and 0.64.
   half_rear     lowered, knocked rearward: the bar presses the far wall of its slot (left half, half the load)
   half_unfold   folded, pulled open (cocking's direction): the bar presses the near wall
   half_tail     folded, knocked further: the tail lands on the cover
+  *_corner      the same case, refined at the neck under the bow's lower corner instead of at the highest peak
   cover_down / cover_folded   the bar presses the wheel's lower / second notch; back face held
   cover_plate   cover_down again, held only by the three screw seats and the strip along the top edge that it tips about
 Two meshes each. Run: python docs/handles/fold/option3/fe_check.py [names] -> fe_check.json (solves on Winder, cached)
@@ -22,7 +23,7 @@ from tools import fe
 
 P, D, Q = B.P, B.D, B.Q
 KNOCK = 400.0
-TWO = "--two" in sys.argv                                          # second mesh for half_rear and half_unfold too
+CORNER = [[-318, 0, -29], [-304, 13, -17]]                          # the neck under the bow's lower corner
 SY, FAT = 460.0, 338.0
 cross = lambda r, q: float(r[0] * q[1] - r[1] * q[0])
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
@@ -62,7 +63,7 @@ def half(name, sign, tail=False):
     print(name, "force on this half", round(F), "N")
     fix = [fe.fix(fe.cyl([P[0], 0, P[1]], [0, 1, 0], 4.0, tol=0.15), "x", cyl=[[P[0], 0, P[1]], [0, 1, 0]]),
            fe.fix(fe.plane("y", 0.0), "y"), fe.stabilize([float(END[0]), 0, float(END[1])], "x")]
-    return dict(name=f"hd3_{name}", geometry=str(B.OUT / "half_left.step"), material="7075-T6", fix=fix, loads=loads, h=2.4, curvature=20, second_order_linear=1, high_order_optimize=0, converge=tail or TWO)
+    return dict(name=f"hd3_{name}", geometry=str(B.OUT / "half_left.step"), material="7075-T6", fix=fix, loads=loads, h=2.4, curvature=20, second_order_linear=1, high_order_optimize=0, converge=True)
 
 
 def rot(v, a):
@@ -97,10 +98,13 @@ def cover(name, folded, plate=False):
 CASES = {"half_rear": lambda: half("half_rear", 1), "half_unfold": lambda: half("half_unfold", -1), "half_tail": lambda: half("half_tail", 1, True),
          "cover_down": lambda: cover("cover_down", False), "cover_folded": lambda: cover("cover_folded", True), "cover_plate": lambda: cover("cover_plate", False, True)}
 
+for _n in ("half_rear", "half_unfold", "half_tail"):
+    CASES[_n + "_corner"] = lambda f=CASES[_n], n=_n: {**f(), "name": f"hd3_{n}_corner", "peak_in": {"box": CORNER}}
+
 
 def main():
     f = B.HERE / "fe_check.json"
-    for n in [a for a in sys.argv[1:] if a in CASES] or CASES:
+    for n in sys.argv[1:] or CASES:
         c = CASES[n]()
         for left in (2, 1, 0):
             try:

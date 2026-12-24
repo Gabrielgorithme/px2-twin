@@ -75,17 +75,17 @@
   "warnings": []
  },
  "half_rear": {
-  "key": "efaf02695cf0a540",
-  "peak_vm_MPa": 283.7,
-  "u_knock": 0.617,
-  "u_cocking_fatigue_23.6Nm": 0.358,
+  "key": "b381d03a5928ab4e",
+  "peak_vm_MPa": 233.3,
+  "u_knock": 0.507,
+  "u_cocking_fatigue_23.6Nm": 0.294,
   "peak_at_B": [
-   -313.0,
-   6.2,
-   -22.6
+   -297.4,
+   0.0,
+   -69.9
   ],
-  "converged": false,
-  "change_pct": null,
+  "converged": true,
+  "change_pct": 0.4,
   "max_disp_mm": 0.57,
   "warnings": []
  }

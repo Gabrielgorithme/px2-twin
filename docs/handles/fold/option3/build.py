@@ -33,7 +33,8 @@ TMP = I.ROOT / "scratch" / "o3"
 P = np.array(I.PIVOT)
 
 # ---- named dimensions ------------------------------------------------------------------------------------------------
-HUB_T, HUB_R, HUB_EDGE = 12.0, 21.0, 0.8     # hub thickness, radius, round of its free edges
+HUB_T, HUB_R, HUB_EDGE = 12.0, 21.0, 2.0     # hub thickness, radius, round of its free edges
+ROOM_R = 3.0                         # floor round of the round pocket the wheel turns in (6 mm ball end mill); the wheel's edge (2.0) clears it
 GAP = 0.2                            # each side of the hub (0.2 mm bronze or PTFE washer)
 NECK_Y = 12.8                        # half width of the neck: each wall 12.8 - 6.2 = 6.6 mm beside the hub
 NECK_ROUND, NECK_UNDER = 3.0, 7.0    # outer edges of the neck; its underside where the web of the hand lies
@@ -292,8 +293,9 @@ def make(o):
     scale_r = o.common(o.copy(skin), o.prism(wz, -40, -TANG_Y))
     metal = o.cut(skin, o.prism(wz, TANG_Y, 40), o.prism(wz, -40, -TANG_Y))
     metal = o.fuse(metal, neck)
-    inner = unary_union([Point(P).buffer(HUB_R + 1.2, 96), Polygon([(-400, -60), (-338, -60), (-338, 20), (-400, 20)])])
-    metal = o.cut(metal, o.prism(inner, -Y0, Y0), o.rod(P, PIN_D + 0.02, -50, 50), *[o.rod(s, 4.3, -50, 50) for s in (*GRIP_SCREWS, SCREW3)],
+    behind = Polygon([(-400, -60), (-338, -60), (-338, 20), (-400, 20)])
+    room = o.fillet(o.rod(P, 2 * (HUB_R + 1.2), -Y0, Y0), lambda lo, hi: hi[1] - lo[1] < 1e-3 and hi[0] - lo[0] > 30, ROOM_R)
+    metal = o.cut(metal, o.prism(behind, -Y0, Y0), room, o.rod(P, PIN_D + 0.02, -50, 50), *[o.rod(s, 4.3, -50, 50) for s in (*GRIP_SCREWS, SCREW3)],
                   *[o.prism(h, -TANG_Y - 1, TANG_Y + 1) for h in hollow()],
                   o.prism(SLOT, -SLOT_Y, SLOT_Y), o.prism(SPRING, -7.6, 7.6), o.prism(slide(ARM, -0.35, 1.08, 0.3), -ARM_T / 2 - 0.1, ARM_T / 2 + 0.1),
                   o.prism(BELLY, -BELLY_Y, BELLY_Y), o.rod(SCREW3, 7.4, 15.0, 50), o.rod(SCREW3, 7.4, -50, -15.0))
@@ -387,7 +389,7 @@ def cover(o):
     hub = M.biggest(unary_union([Point(P).buffer(HUB_R, 96), hub]).difference(bow.buffer(0.05)).difference(r).buffer(0))
     c = o.fuse(slab, hub_foot(o, hub), o.prism(hub.simplify(0.005), -HUB_T / 2, HUB_T / 2))
     ring = o.cut(o.rod(P, 2 * HUB_R + 12, -20, 20), o.fillet(o.rod(P, 2 * HUB_R, -HUB_T / 2, HUB_T / 2), lambda lo, hi: hi[1] - lo[1] < 1e-3 and hi[0] - lo[0] > 30, HUB_EDGE))
-    wedge = Polygon([tuple(P), tuple(M.polar(60, 118)), tuple(M.polar(80, 180)), tuple(M.polar(80, 250)), tuple(M.polar(60, 322))])
+    wedge = Polygon([tuple(P), tuple(M.polar(60, 104)), tuple(M.polar(80, 180)), tuple(M.polar(80, 250)), tuple(M.polar(60, 346))])
     c = o.cut(c, o.common(ring, o.prism(wedge, -20, 20)))          # broken edge of the wheel where it is free
     top = I.body(20.5).intersection(Polygon([(-330, 0), (-290, 0), (-290, 40), (-330, 40)]))
     c = o.cut(c, o.prism(M.biggest(top.buffer(0.05).simplify(0.01)), -50, 50), o.prism(notch(-1), -20, 20), o.prism(turn_pts(notch(+1)), -20, 20), o.rod(P, PIN_D + 0.02, -20, 20))

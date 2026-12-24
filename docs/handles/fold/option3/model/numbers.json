@@ -1,15 +1,15 @@
 {
  "half_left": {
-  "volume_mm3": 35754.7,
+  "volume_mm3": 35780.7,
   "solids": 1,
-  "mesh_volume_mm3": 35719.7,
+  "mesh_volume_mm3": 35745.9,
   "closed": true,
   "mass_g": 100.5
  },
  "half_right": {
-  "volume_mm3": 36645.4,
+  "volume_mm3": 36671.4,
   "solids": 1,
-  "mesh_volume_mm3": 36605.9,
+  "mesh_volume_mm3": 36631.5,
   "closed": true,
   "mass_g": 103.0
  },
@@ -56,11 +56,11 @@
   "mass_g": 0.0
  },
  "cover": {
-  "volume_mm3": 25189.8,
+  "volume_mm3": 25080.1,
   "solids": 1,
-  "mesh_volume_mm3": 25196.7,
+  "mesh_volume_mm3": 25086.5,
   "closed": true,
-  "mass_g": 70.8
+  "mass_g": 70.5
  },
  "folding_pin": {
   "volume_mm3": 1286.8,
@@ -90,5 +90,5 @@
   "closed": true,
   "mass_g": 9.6
  },
- "total_g": 340.4
+ "total_g": 340.1
 }
