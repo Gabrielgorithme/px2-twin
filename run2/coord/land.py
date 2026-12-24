@@ -150,7 +150,8 @@ def land(a, br, ready):
         return 0
     while True:
         ready()
-        rc, out = git(a.worktree, "rebase", "main")
+        # main already inside the branch: nothing to rebase (a rebase would flatten its merge commits and replay their conflicts)
+        rc, out = (0, "") if git(a.worktree, "merge-base", "--is-ancestor", "main", "HEAD")[0] == 0 else git(a.worktree, "rebase", "main")
         if rc:
             git(a.worktree, "rebase", "--abort")
             print("LAND_FAIL rebase:", out[-300:]); return 1
