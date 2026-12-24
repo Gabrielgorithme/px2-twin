@@ -1,4 +1,4 @@
-"""HANDLE-DESIGN-1: CalculiX solves of the finished shapes (STEP of shape.py), on Winder, two meshes where u is near or over 0.6.
+"""HANDLE-DESIGN-1: CalculiX solves of the finished shapes (STEP of shape.py), on Winder, two meshes where u is near or over 0.6 (the bracket: always).
 Writes fe.json ("converged": null = one mesh).
 
 Load: the 400 N knock at the grip end (assumed), once, no yield; cocking is the same case scaled to 23.6 N m (21.5 + the bow's weight),
@@ -67,7 +67,19 @@ def half_stop():
     return c
 
 
-def bracket(name, folded, right, stop=False, contact=False):
+# where each bracket case peaks, x z and the half widths y: both meshes are refined there and all along the rib's round on the base plate
+HOT = {"down": [(-336.1, -26.4, (0, 3, 4.85))], "down_fwd": [(-331.6, -26.4, (0, 3, 4.85))], "folded": [(-340.6, -8.2, (0, 3, 4.85)), (-335.2, -7.8, (5.2,))],
+       "folded_over": [(-337.0, 1.1, (0, 4.85))], "stop": []}
+MESH = {False: 0.5, True: 0.3}                               # element size at those places, coarse and fine mesh
+
+
+def spots(name, dense):
+    at = [((-323.0, 13.9), 7.6, 3.0), ((-324.8, 9.5), 7.6, 2.5), ((-322.4, -16.5), 4.8, 2.0), ((-327.3, -20.9), 5.2, 1.0)]
+    at += [((x, z), y, 2.0) for x, z, ys in HOT[name.replace("_contact", "")] for y in ys]
+    return [{"at": [p[0], k * y, p[1]], "r": r, "h": MESH[dense]} for p, y, r in at for k in ((1, -1) if y else (1,))]
+
+
+def bracket(name, folded, right, stop=False, contact=False, dense=False):
     """The bracket carries the lock's push on one flank (or the dowel's on its pad) and the folding pin's. Held only on the face
     that touches the bow, from z 5 up (round the screws); nothing is counted on below, where a knock may lift the plate.
     contact: held under the screw heads and pressed on the bow with one-way contact instead."""
@@ -92,9 +104,7 @@ def bracket(name, folded, right, stop=False, contact=False):
         N = M.N
         face = fe.box([-321.5, -24.2, 5.0], [-300, 24.2, 24], normal=[-N[0], 0, -N[1]], centroid=True)
         return dict(base, name=f"hd1_{name}", geometry=step("bracket"), fix=[fe.fix(face, "xyz")], loads=F, clamp_skip=1.0,
-                    converge=name in ("down", "down_fwd", "folded_over"),
-                    refine=[{"at": [-320.5, y, -10.0], "r": 4.0, "h": 0.5} for y in (-7, 7)]
-                    + [{"at": [-336.7, y, 1.0], "r": 2.0, "h": 0.4} for y in (-4.9, 4.9) if name == "folded_over"])
+                    converge=False, refine=spots(name, dense))
     # held as on the bow: under the three screw heads, and pressed on the bow's face with one-way contact, so an edge can lift
     N = M.N
     seats = fe.box([-318.2, -21, 13], [-313, 21, 24.5], normal=[N[0], 0, N[1]], centroid=True, body=0)
@@ -102,7 +112,7 @@ def bracket(name, folded, right, stop=False, contact=False):
     bows = fe.box([-321.0, -24.6, -10.1], [-300, 24.6, 24], normal=[N[0], 0, N[1]], centroid=True, body=1)
     return dict(base, name=f"hd1_{name}", geometry=on_bow(), h=2.4, converge=False, fix=[fe.fix(seats, "xyz"), fe.fix(fe.plane("x", -285.0, tol=.01, body=1), "xyz")],
                 contacts=[fe.contact(mine, bows)], loads=[dict(k, on=dict(k["on"], body=0)) for k in F],
-                peak_in={"box": [[-360, -24.5, -40], [-300, 24.5, 12.5]]}, refine=[{"at": [-320.0, y, -8.5], "r": 4.0, "h": 0.8} for y in (-7, 7)])
+                peak_in={"box": [[-360, -24.5, -40], [-300, 24.5, 12.5]]}, refine=spots(name, dense))
 
 
 def on_bow():
@@ -165,9 +175,10 @@ def lever():
 
 
 CASES = {"lever": lever, "half": half, "half_stop": half_stop, "cheek": cheek, "tooth": tooth,
-         **{f"bracket_{n}{t}": lambda n=n, a=a, k=k: bracket(n, *a, **k)
+         **{f"bracket_{n}{t}": lambda n=n, a=a, k=k, **q: bracket(n + ("_contact" if k else ""), *a, **k, **q)
             for n, a in {"down": (False, False), "down_fwd": (False, True), "folded": (True, True), "folded_over": (True, False), "stop": (True, None, True)}.items()
             for t, k in {"": {}, "_contact": {"contact": True}}.items()}}
+FINE = {n: (lambda f=f: f(dense=True)) for n, f in CASES.items() if n.startswith("bracket")}
 
 
 def places(key):
@@ -187,7 +198,10 @@ def places(key):
     zone = {"bow's lower corner (z -17 to -5, front of the rib)": (z < -5) & (z > -17) & (out < 2.5) & (y < 8.5),
             "rib's front end on the disc's front lobe (R5)": (z < -14) & (z > -24) & (x[:, 0] > -326.5),
             "rib on the disc, horn of the folded notch": foot & (y > 4.7) & (y < 7.1),
-            "rib on the base plate, upper end": (y < 8.5) & (z > 10) & (out > 8) & (x[:, 0] > -326),
+            "rib's R3 round on the base plate, upper end": (y < 10.5) & (z > 12) & (out > 11) & (x[:, 0] > -326) & (z < 17),
+            "rib's R3 round on the base plate, sides": (y > 6.9) & (y < 10.5) & (z > 2) & (z <= 12) & (out > 7) & (x[:, 0] > -329),
+            "rib's foot at the boss, lower front": (y > 4.8) & (y < 6.2) & (np.hypot(x[:, 0] + 327.3, z + 20.9) < 1.2),
+            "counterbore seats and the notch beside the riser": (z > 14) & (y > 9) & (out > 3),
             "clamp line, not counted": (out < 1.0) & (z > -5) & (z < 7) & (y < 21)}
     r = {}
     for n, q in zone.items():
@@ -200,6 +214,10 @@ def main(names):
     f = H.HERE / "fe.json"
     for n in names or CASES:
         r = fe.solve(CASES[n]())
+        if n.startswith("bracket"):                          # the same case on two meshes, compared place by place
+            coarse, r = r, fe.solve(FINE[n]())
+            r["change_pct"] = 100 * (float(r.peak_vm) / float(coarse.peak_vm) - 1)
+            r["converged"] = abs(r["change_pct"]) <= 5
         s = float(r.peak_vm)
         if n == "lever":
             row = {"key": r["key"], "thumb_105N_MPa": round(s, 1), "u_of_460": round(s / 460, 3), "peak_at": [round(float(v), 1) for v in r.peak_at],
@@ -210,7 +228,10 @@ def main(names):
                "u_jammed_33.1Nm_of_460": round(s * 33.1e3 / TK / 460, 3), "peak_at": [round(float(v), 1) for v in r.peak_at], "converged": r.converged if r.converged is None else bool(r.converged),
                "change_pct": None if r["change_pct"] is None else round(float(r["change_pct"]), 1), "max_disp_mm": round(float(r["max_disp"]), 3), "warnings": [str(w)[:200] for w in (r.warnings or [])]}
         if n.startswith("bracket"):
-            row["places"] = places(r["key"])
+            a, row["places"] = places(coarse["key"]), places(r["key"])
+            row["coarse_key"], row["coarse_MPa"] = coarse["key"], round(float(coarse.peak_vm), 1)
+            for p, q in row["places"].items():
+                q["coarse_MPa"], q["u"] = a[p]["MPa"], round(q["MPa"] / 460, 2)
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         out[n] = row
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")

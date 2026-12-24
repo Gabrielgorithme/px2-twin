@@ -43,7 +43,9 @@ BOSS_P, BOSS_FOOT = 8.0, 1.0                                 # boss round the fo
 FRONT_R = 5.0                               # inside round between the rib's front edge and the disc's front lobe
 HORN_R = 1.5                                # inside round between the rib's rear edge and the disc's rim
 RIB_FOOT = 0.6                              # round where the rib stands on the disc, drawn as four flats
+PLATE_R = 3.0                               # round all along the rib's foot on the base plate, both sides and over its upper end (ball end mill)
 SHIELD_R, SHIELD_EDGE = 5.0, 2.0      # its corners; round of its outer edge (the rib's edges are only broken)
+EDGE_END = 0.3                              # that round runs down to this along the first arc of the taper; below, the edge is only broken
 
 
 def smooth(q, r):
@@ -238,9 +240,14 @@ def rib_foot(side):
 
 def bracket():
     """Base plate, rib and disc in one piece: a shield under the three M6, drawn in to the rib by one curve each side."""
-    base = plate(base_side(I.PLATE_Y, 1.0), -I.PLATE_Y, I.PLATE_Y)
+    def ribs():
+        p = [occ.addPoint(x, -H.WEB, z_) for x, z_ in rib_ring()]
+        f = occ.addPlaneSurface([occ.addCurveLoop([occ.addLine(p[i - 1], p[i]) for i in range(len(p))])])
+        return [e for e in occ.extrude([(2, f)], 0, 2 * H.WEB, 0) if e[0] == 3]
+    base = plate(base_side(I.PLATE_Y), -I.PLATE_Y, I.PLATE_Y)
     for a, b in ((I.PLATE_Y, 24.0), (-24.0, -I.PLATE_Y)):              # beside the riser the plate loses its inner top corner
-        base, _ = occ.fuse(base, plate(base_side(24.0, 1.0), a, b))
+        base, _ = occ.fuse(base, plate(base_side(24.0), a, b))
+    base = rib_round(occ.fuse(base, ribs())[0])
     z = lambda q: M.face_pt(q)
     s = lambda q: float((z(q) - z(0)) @ M.S)
     (w0, zt), (w1, z1), (w2, z2) = SHIELD
@@ -258,13 +265,15 @@ def bracket():
         m.append([occ.addCircleArc(p0, p1, p2, center=False), occ.addLine(p2, q[0]), occ.addCircleArc(*q[:3], center=False), occ.addCircleArc(*q[2:], center=False), occ.addLine(q[-1], e)])
         b.append((p0, e))
     ln = [*m[0], occ.addLine(b[0][1], b[1][1]), *m[1][::-1], occ.addLine(b[1][0], b[0][0])]
-    sol = [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(ln)]))], M.N[0] * (M.SCREW_T + 5), 0, M.N[1] * (M.SCREW_T + 5)) if e[0] == 3]
-    sol = ease(sol, lambda q, d: (abs(d - M.SCREW_T) < .01).all() and (q[:, 2] > -15).any(), SHIELD_EDGE)
-    base, _ = occ.intersect(base, sol)
-    p = [occ.addPoint(x, -H.WEB, z_) for x, z_ in rib_ring()]
-    f = occ.addPlaneSurface([occ.addCurveLoop([occ.addLine(p[i - 1], p[i]) for i in range(len(p))])])
-    rib = [e for e in occ.extrude([(2, f)], 0, 2 * H.WEB, 0) if e[0] == 3]
-    b, _ = occ.fuse(base, rib)
+    up = lambda t: [e for e in occ.extrude(occ.copy([(2, face)]), M.N[0] * (t + 5), 0, M.N[1] * (t + 5)) if e[0] == 3]
+    face = occ.addPlaneSurface([occ.addCurveLoop(ln)])
+    tall = up(40.0)                                                    # near the rib the outline alone trims the plate: its round stands higher than 12 mm
+    v = s(I.M6_Z) - 3.5
+    tall, _ = occ.intersect(tall, plate(Polygon([z(0) + M.S * a + M.N * b for a, b in ((-60, -10), (v, -10), (v, 60), (-60, 60))]), -H.WEB - PLATE_R - .5, H.WEB + PLATE_R + .5))
+    sol = shield_edge(up(M.SCREW_T), s(z1), s(z1) - R * math.sin(2 * h))
+    base, _ = occ.intersect(base, occ.fuse(sol, tall)[0])
+    occ.remove([(2, face)], True)
+    b, _ = occ.fuse(base, ribs())
     b, _ = occ.fuse(b, plate(disc2(), -H.DISC / 2, H.DISC / 2))
     g, r, e = H.DISC / 2, BOSS_P, np.array([.5, 3 ** .5 / 2])          # the boss with its R1 foot on the disc (the cutter's corner); seam inside the rib
     at = lambda u, y: occ.addPoint(P[0] + u * e[0], y, P[1] + u * e[1])
@@ -289,16 +298,33 @@ def bracket():
     return b
 
 
-def ease(b, which, r):
-    """Rounds the edges that which(points, height over the bow's face) picks: those one sees from behind."""
+def rib_round(b):
+    """Rounds the whole inside corner between the rib and the outer face of the base plate."""
     occ.synchronize()
+    f = M.face_pt
+    line = LineString([f(I.PLATE_TOP_Z, M.SCREW_T), f(6, M.SCREW_T), f(-1, M.BASE_T), f(-7, 6.0)])
     pick = []
     for _, t in occ.getEntities(1):
         lo, hi = gmsh.model.getParametrizationBounds(1, t)
         q = np.array(gmsh.model.getValue(1, t, list(np.linspace(lo[0], hi[0], 5)))).reshape(-1, 3)
-        if which(q, q[:, [0, 2]] @ M.N - I.FACE_D):
+        if (abs(q[:, 1]) < H.WEB + .01).all() and all(line.distance(Point(p[0], p[2])) < .04 for p in q):
             pick.append(t)
-    return occ.fillet([b[0][1]], pick, [r], True)
+    assert len(pick) == 7, pick
+    return occ.fillet([b[0][1]], pick, [PLATE_R], True)
+
+
+def shield_edge(b, v1, v2):
+    """Round of the shield's outer edge: full down to the taper (v1), running out along its first arc (to v2)."""
+    occ.synchronize()
+    pick, rad = [], []
+    for _, t in occ.getEntities(1):
+        lo, hi = gmsh.model.getParametrizationBounds(1, t)
+        q = np.array(gmsh.model.getValue(1, t, list(np.linspace(lo[0], hi[0], 5)))).reshape(-1, 3)[:, [0, 2]]
+        if (abs(q @ M.N - I.FACE_D - M.SCREW_T) < .01).all() and (q[:, 1] > -15).any():
+            v = (q - M.face_pt(0)) @ M.S
+            pick.append(t)
+            rad += [EDGE_END + (SHIELD_EDGE - EDGE_END) * min(1.0, max(0.0, (float(k) - v2) / (v1 - v2))) for k in (v[0], v[-1])]
+    return occ.fillet([b[0][1]], pick, rad, True)
 
 
 def m6(y):
