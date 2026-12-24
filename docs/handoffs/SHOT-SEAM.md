@@ -9,7 +9,7 @@ Status: ready. All loads per side, `simulated` on `assumed` inputs (cord EA, mas
 - **Design case unchanged:** 190 gr cable 1376.1 -> 1376.4 N, dry fire 3584.9 -> 3585.1 N. No pin and no design u moves.
 - DRYFIRE-SETTLE's 5050 N: **no**, it has its own model and does not use this path.
 - The five temporary marks are out; no tolerance changed. `test_twin_honest`'s 1429 against 1407 N was another matter: 50 us samples stepped over a very short peak. The peak instants are now samples.
-Tests: see the closing table; my pytest time ran out before `test_twin_honest.py`, `web/3d/test_effort.py` and `test_ringdown.py` could finish.
+Tests: see the last numbers table; my 25 min of test time were used up (30 by the hook's count) before `test_twin_honest.py`, `web/3d/test_effort.py` and `test_ringdown.py` could finish.
 Auditor first: `docs/ballistics/seam/seam.json` and `seam.png`, `k_through_brace`, the rewritten checks in `tests/test_twin_consistency.py`.
 
 ## Numbers
@@ -59,7 +59,7 @@ Changed loads for SHOT-CORD, old -> new, N. String and speed move under 1 % ever
 | `test_twin_consistency.py -k test_bc` (7) | passed |
 | `test_past_brace.py` (9) | 8 passed; the new spike test failed on the frozen bow, which has no spike; moved to BAL-04's bow, it and the soft-cord test then passed |
 | `test_losses.py` (8) | 6 passed, 2 failed; after the guard fix those 2 passed |
-| `test_twin_honest.py`, dry-fire test | cut off at 300 s, no result; its numbers by script: @@HONEST@@ |
+| `test_twin_honest.py`, dry-fire test | cut off at 300 s, no result; its numbers by script: best sample against true peak, string 1429.1 / 1429.2, cable 2874.7 / 2874.8, axle 3757.7 / 3758.5, limb tip 3105.2 / 3106.0 N (limit 1 %); true peak over the crossing value 2.00-2.13 (limit 1.9; from `docs/dryfire/sign/sign.json`, before this change, which moves both under 0.1 %) |
 | `web/3d/test_effort.py` | cut off at 590 s, no result |
 | `test_ringdown.py`, `test_free_tip.py`, `tests/test_twin_ring.py` | not run |
 
