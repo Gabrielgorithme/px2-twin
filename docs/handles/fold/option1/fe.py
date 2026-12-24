@@ -64,8 +64,10 @@ def half_stop():
     return c
 
 
-def bracket(name, folded, right, stop=False):
-    """The bracket carries the lock's push on one flank (or the dowel's on its pad) and the folding pin's; held on the bow's face."""
+def bracket(name, folded, right, stop=False, hold=5.0, contact=False):
+    """The bracket carries the lock's push on one flank (or the dowel's on its pad) and the folding pin's. Held only on faces that touch
+    the bow, above the height `hold`: 5 = round the screws and up, nothing counted on below (the lower edge may lift); -10 = the whole
+    face, down to the bow's lower corner. contact: held under the screw heads and pressed on the bow with one-way contact instead."""
     a = -math.radians(I.FOLD if folded else 0)
     R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
     rot = lambda p: P + R @ (np.asarray(p) - P)
@@ -82,10 +84,36 @@ def bracket(name, folded, right, stop=False):
         sel = fe.box([k[0] - 2.3, -5, k[1] - 2.3], [k[0] + 2.3, 5, k[1] + 2.3], normal=[-n[0], 0, -n[1]], centroid=True)
     ext = R @ KNOCK * (1 if cross(k - P, f) * cross(R @ (END - P), R @ KNOCK) > 0 else -1)
     pin = ext - f
+    F = [fe.force(sel, R3(f)), fe.bearing(fe.cyl([P[0], 0, P[1]], [0, 1, 0], 4.0, tol=.15), R3(pin))]
+    if not contact:
+        N = M.N
+        face = fe.box([-321.5, -24.2, hold], [-300, 24.2, 24], normal=[-N[0], 0, -N[1]], centroid=True)
+        return dict(base, name=f"hd1_{name}", geometry=step("bracket"), fix=[fe.fix(face, "xyz")], loads=F, clamp_skip=1.0, converge=hold > 0 and name in ("down", "down_fwd", "folded_over"),
+                    refine=[{"at": [-320.5, y, -10.0], "r": 4.0, "h": 0.5} for y in (-7, 7)])
+    # held as on the bow: under the three screw heads, and pressed on the bow's face with one-way contact, so an edge can lift
     N = M.N
-    face = fe.box([-330, -24.2, -8], [-300, 24.2, 24], normal=[-N[0], 0, -N[1]], centroid=True)
-    return dict(base, name=f"hd1_bracket_{name}", geometry=step("bracket"), fix=[fe.fix(face, "xyz")],
-                loads=[fe.force(sel, R3(f)), fe.bearing(fe.cyl([P[0], 0, P[1]], [0, 1, 0], 4.0, tol=.15), R3(pin))])
+    seats = fe.box([-318.2, -21, 13], [-313, 21, 24.5], normal=[N[0], 0, N[1]], centroid=True, body=0)
+    mine = fe.box([-321.5, -24.2, -10.6], [-300, 24.2, 24], normal=[-N[0], 0, -N[1]], centroid=True, body=0)
+    bows = fe.box([-321.0, -24.6, -10.1], [-300, 24.6, 24], normal=[N[0], 0, N[1]], centroid=True, body=1)
+    return dict(base, name=f"hd1_{name}", geometry=on_bow(), h=2.4, converge=False, fix=[fe.fix(seats, "xyz"), fe.fix(fe.plane("x", -285.0, tol=.01, body=1), "xyz")],
+                contacts=[fe.contact(mine, bows)], loads=[dict(k, on=dict(k["on"], body=0)) for k in F],
+                peak_in={"box": [[-360, -24.5, -40], [-300, 24.5, 12.5]]}, refine=[{"at": [-320.0, y, -8.5], "r": 4.0, "h": 0.8} for y in (-7, 7)])
+
+
+def on_bow():
+    """STEP with two solids: 0 the bracket, 1 a block with the bow's inclined face and its lower corner (z -10, then upright to -14)."""
+    f = S.W / "bracket_on_bow.step"
+    if not f.exists() or f.stat().st_mtime < max((S.W / "bracket.step").stat().st_mtime, H.HERE.joinpath("fe.py").stat().st_mtime):
+        c = [M.face_pt(z, H.FACE_CLR) for z in (23.0, -10.0)]
+        q = S.Polygon([*c, (c[1][0], -14.0), (-285.0, -14.0), (-285.0, 23.0)])
+        S.start()
+        S.occ.importShapes(step("bracket"))
+        S.plate(q, -24.5, 24.5)
+        S.occ.synchronize()
+        assert len(S.occ.getEntities(3)) == 2
+        S.gmsh.write(str(f))
+        S.gmsh.finalize()
+    return str(f)
 
 
 def cheek():
@@ -117,18 +145,34 @@ def tooth():
 
 
 CASES = {"half": half, "half_stop": half_stop, "cheek": cheek, "tooth": tooth,
-         "bracket_down": lambda: bracket("down", False, False), "bracket_down_fwd": lambda: bracket("down_fwd", False, True),
-         "bracket_folded": lambda: bracket("folded", True, True), "bracket_folded_over": lambda: bracket("folded_over", True, False),
-         "bracket_stop": lambda: bracket("stop", True, None, True)}
+         **{f"bracket_{n}{t}": lambda n=n, a=a, k=k: bracket(n, *a, **k)
+            for n, a in {"down": (False, False), "down_fwd": (False, True), "folded": (True, True), "folded_over": (True, False), "stop": (True, None, True)}.items()
+            for t, k in {"": {}, "_whole_face": {"hold": -10.0}, "_contact": {"contact": True}}.items()}}
 
 
-def off_edge(key):
-    """Highest stress away from the drawn sharp step where the rib stands on the disc: {mm from the step: MPa}."""
+def places(key):
+    """MPa at the places the governing peak could hide, bracket only. Clamp line: within 1 mm of the held face, where a rigid hold ends;
+    that value comes from the hold, not from the part, and is left out of the peak."""
     from shapely.geometry import Point
     f = np.load(f"C:/PX2work/fe_cache/{key}/fields.npz")
-    x, v, w = f["nodes"], f["vm"], S.web2().exterior
-    r = np.hypot([w.distance(Point(a, b)) for a, b in x[:, [0, 2]]], np.abs(np.abs(x[:, 1]) - H.DISC / 2))
-    return {d: round(float(v[r >= d].max()), 1) for d in (0.25, 0.5, 1.0)}
+    k = f["body"] == 0
+    own = np.zeros(len(f["nodes"]), bool)
+    own[np.unique(f["tets"][k])] = True
+    x, v = f["nodes"][own], f["vm"][own]
+    out, y, z = x[:, [0, 2]] @ M.N - I.FACE_D, np.abs(x[:, 1]), x[:, 2]
+    w = S.web2().exterior
+    near = (z < 8) & (z > -11) & (x[:, 0] < -330)
+    foot = np.zeros(len(x), bool)
+    foot[near] = [w.distance(Point(p)) < 1.0 for p in x[near][:, [0, 2]]]
+    zone = {"bow's lower corner (z -17 to -5, front of the rib)": (z < -5) & (z > -17) & (out < 2.5) & (y < 8.5),
+            "rib on the disc, horn of the folded notch": foot & (y > 4.7) & (y < 7.1),
+            "rib on the base plate, upper end": (y < 8.5) & (z > 10) & (out > 8) & (x[:, 0] > -326),
+            "clamp line, not counted": (out < 1.0) & (z > -5) & (z < 7) & (y < 21)}
+    r = {}
+    for n, q in zone.items():
+        i = np.flatnonzero(q)[int(np.argmax(v[q]))]
+        r[n] = {"MPa": round(float(v[i]), 1), "at": x[i].round(1).tolist()}
+    return r
 
 
 def main(names):
@@ -137,10 +181,10 @@ def main(names):
         r = fe.solve(CASES[n]())
         s = float(r.peak_vm)
         row = {"key": r["key"], "knock_55.4Nm_MPa": round(s, 1), "u_knock_of_460": round(s / 460, 3), "u_cocking_23.6Nm_of_338": round(s * 23.6e3 / TK / 338, 3),
-               "u_jammed_33.1Nm_of_460": round(s * 33.1e3 / TK / 460, 3), "peak_at": [round(float(v), 1) for v in r.peak_at], "converged": bool(r.converged),
-               "change_pct": round(float(r["change_pct"]), 1), "max_disp_mm": round(float(r["max_disp"]), 3), "warnings": [str(w)[:200] for w in (r.warnings or [])]}
-        if n == "bracket_folded_over":
-            row["MPa_by_mm_from_the_sharp_step"] = off_edge(r["key"])
+               "u_jammed_33.1Nm_of_460": round(s * 33.1e3 / TK / 460, 3), "peak_at": [round(float(v), 1) for v in r.peak_at], "converged": r.converged if r.converged is None else bool(r.converged),
+               "change_pct": None if r["change_pct"] is None else round(float(r["change_pct"]), 1), "max_disp_mm": round(float(r["max_disp"]), 3), "warnings": [str(w)[:200] for w in (r.warnings or [])]}
+        if n.startswith("bracket"):
+            row["places"] = places(r["key"])
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         out[n] = row
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")

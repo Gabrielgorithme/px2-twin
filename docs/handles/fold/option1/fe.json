@@ -1,18 +1,18 @@
 {
  "bracket_down": {
-  "key": "34d22b54090be04b",
-  "knock_55.4Nm_MPa": 280.9,
-  "u_knock_of_460": 0.611,
-  "u_cocking_23.6Nm_of_338": 0.354,
-  "u_jammed_33.1Nm_of_460": 0.365,
+  "key": "eb89e959ea3d423f",
+  "knock_55.4Nm_MPa": 279.1,
+  "u_knock_of_460": 0.607,
+  "u_cocking_23.6Nm_of_338": 0.352,
+  "u_jammed_33.1Nm_of_460": 0.363,
   "peak_at": [
-   -336.5,
-   -2.9,
-   -26.8
+   -336.1,
+   1.8,
+   -26.4
   ],
   "converged": true,
-  "change_pct": -0.8,
-  "max_disp_mm": 0.146,
+  "change_pct": -1.2,
+  "max_disp_mm": 0.243,
   "warnings": []
  },
  "half": {
@@ -130,24 +130,53 @@
   "warnings": []
  },
  "bracket_folded_over": {
-  "key": "b41cb8ec3ce0a14f",
-  "knock_55.4Nm_MPa": 432.0,
-  "u_knock_of_460": 0.939,
-  "u_cocking_23.6Nm_of_338": 0.545,
-  "u_jammed_33.1Nm_of_460": 0.561,
+  "key": "2c0676ed59c4fb63",
+  "knock_55.4Nm_MPa": 297.3,
+  "u_knock_of_460": 0.646,
+  "u_cocking_23.6Nm_of_338": 0.375,
+  "u_jammed_33.1Nm_of_460": 0.386,
   "peak_at": [
-   -336.7,
-   -4.8,
+   -336.6,
+   -4.9,
    1.0
   ],
-  "converged": false,
-  "change_pct": 23.8,
-  "max_disp_mm": 0.053,
+  "converged": true,
+  "change_pct": 4.4,
+  "max_disp_mm": 0.143,
   "warnings": [],
-  "MPa_by_mm_from_the_sharp_step": {
-   "0.25": 314.8,
-   "0.5": 273.0,
-   "1.0": 273.0
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 65.5,
+    "at": [
+     -317.9,
+     6.7,
+     -5.0
+    ]
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 297.3,
+    "at": [
+     -336.6,
+     -4.9,
+     1.0
+    ]
+   },
+   "rib on the base plate, upper end": {
+    "MPa": 179.2,
+    "at": [
+     -323.4,
+     7.0,
+     14.2
+    ]
+   },
+   "clamp line, not counted": {
+    "MPa": 217.3,
+    "at": [
+     -314.1,
+     -2.8,
+     3.9
+    ]
+   }
   }
  }
 }

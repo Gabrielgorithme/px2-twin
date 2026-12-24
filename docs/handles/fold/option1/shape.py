@@ -36,8 +36,9 @@ PIN_Y = 13.4                                # folding pin, pressed in the bracke
 BLIND = 12.5                                # holes of the stop dowel and the bar's pin: 1.5 mm of metal keeps them in
 POCKET_CLR, POCKET_R = 1.0, 2.5             # lock pocket: room round everything that moves; corner radius (5 mm cutter)
 # ---- bracket
-SHIELD = [(23.0, 26.0), (23.0, 13.0), (7.6, -4.0)]     # half width at the height z on the bow's face: full, start of the taper, end
+SHIELD = [(23.0, 26.0), (23.0, 13.0), (H.WEB, -4.0)]     # half width at the height z on the bow's face: full, start of the taper, end
 BOSS_P, BOSS_FOOT = 8.0, 1.0                                 # boss round the folding pin, 14 wide: the disc joins it on a longer line than on the rib alone
+RIB_FOOT = 0.6                              # round where the rib stands on the disc, drawn as four flats
 SHIELD_R, SHIELD_EDGE = 5.0, 2.0      # its corners; round of its outer edge (the rib's edges are only broken)
 
 
@@ -50,7 +51,7 @@ HORN = [(-335.4, -4.0), (-336.6, -1.0), (-336.6, 2.0), (-334.4, 3.4), (-332.3, 5
 
 def web2():
     bar = unary_union([turned(spin(H.cheek(), a, Q)) for a in (-4, -2, 0, 3, 6, H.OPEN)])
-    w = smooth(unary_union([H.web(), Point(P).buffer(BOSS_P, 64)]), 3.0).difference(I.body(17).intersection(box(-360, -40, -230, 40)).buffer(.02))
+    w = smooth(unary_union([H.web(), Point(P).buffer(BOSS_P, 64)]), 3.0).difference(H.BOW_SIDE)
     w = M.biggest(unary_union([w, Polygon(HORN)]).difference(bar.buffer(.4)))
     return M.biggest(w.buffer(-.8, 32).buffer(2.0, 32).buffer(-1.2, 32)).difference(bar.buffer(.35)).buffer(0)
 
@@ -184,6 +185,43 @@ def base_side(y, over=0.0):
     return M.biggest(q.difference(I.body(y).buffer(.02)).simplify(.03))
 
 
+def rib_ring():
+    """Outline of the rib as corner points at least 0.3 mm apart, clockwise: rib and foot are drawn from the same points."""
+    q = [np.array(p) for p in web2().simplify(.03).exterior.coords[:-1]]
+    while True:
+        k = [float(np.linalg.norm(q[i] - q[i - 1])) for i in range(len(q))]
+        i = int(np.argmin(k))
+        if k[i] >= .3:
+            break
+        q[i] = (q[i] + q[i - 1]) / 2
+        del q[i - 1]
+    q = np.array(q)
+    return q[::-1] if Polygon(q).exterior.is_ccw else q
+
+
+def rib_foot(side):
+    """The round at the foot of the rib on one side of the disc: four flats 22.5 deg apart, each touching the true R0.6 at its middle.
+    It ends at the disc's edge and inside the R1 foot of the boss."""
+    q = rib_ring()
+    d = np.roll(q, -1, 0) - q
+    n = np.c_[-d[:, 1], d[:, 0]] / np.linalg.norm(d, axis=1)[:, None]                # outward, clockwise ring
+    n0 = np.roll(n, 1, 0)
+    mitre = (n + n0) / (1 + (n * n0).sum(1))[:, None]
+    g, R, a = H.DISC / 2, RIB_FOOT, np.radians([0, 22.5, 45, 67.5, 90])
+    prof = [(R, 0.0), *[(R * (1 - (math.sin(u) + math.sin(v)) / (1 + math.cos(v - u))), R * (1 - (math.cos(u) + math.cos(v)) / (1 + math.cos(v - u)))) for u, v in zip(a, a[1:])], (0.0, R)]
+    ring = [[occ.addPoint(*(p := q + mitre * o)[i][:1], side * (g + h), p[i][1]) for i in range(len(q))] for o, h in prof]
+    m = len(q)
+    lv = [[occ.addLine(c[i], c[(i + 1) % m]) for i in range(m)] for c in ring]
+    up = [[occ.addLine(c[i], e[i]) for i in range(m)] for c, e in zip(ring, ring[1:])]
+    f = [occ.addPlaneSurface([occ.addCurveLoop(lv[0])]), occ.addPlaneSurface([occ.addCurveLoop(lv[-1])])]
+    f += [occ.addPlaneSurface([occ.addCurveLoop([lv[k][i], up[k][(i + 1) % m], -lv[k + 1][i], -up[k][i]])]) for k in range(len(up)) for i in range(m)]
+    b = [(3, occ.addVolume([occ.addSurfaceLoop(f, sewing=True)]))]
+    b = cut(b, cyl(P, 2 * BOSS_P + .6, -20, 20))                     # before the next line: the other order fails in OpenCASCADE
+    b, _ = occ.intersect(b, plate(H.disc_outline(), *sorted((side * (g - 1), side * (g + 1)))))
+    assert len(b) == 1
+    return b
+
+
 def bracket():
     """Base plate, rib and disc in one piece: a shield under the three M6, drawn in to the rib by one curve each side."""
     base = plate(base_side(I.PLATE_Y, 1.0), -I.PLATE_Y, I.PLATE_Y)
@@ -209,7 +247,9 @@ def bracket():
     sol = [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(ln)]))], M.N[0] * (M.SCREW_T + 5), 0, M.N[1] * (M.SCREW_T + 5)) if e[0] == 3]
     sol = ease(sol, lambda q, d: (abs(d - M.SCREW_T) < .01).all() and (q[:, 2] > -15).any(), SHIELD_EDGE)
     base, _ = occ.intersect(base, sol)
-    rib = plate(web2(), -H.WEB, H.WEB)
+    p = [occ.addPoint(x, -H.WEB, z_) for x, z_ in rib_ring()]
+    f = occ.addPlaneSurface([occ.addCurveLoop([occ.addLine(p[i - 1], p[i]) for i in range(len(p))])])
+    rib = [e for e in occ.extrude([(2, f)], 0, 2 * H.WEB, 0) if e[0] == 3]
     b, _ = occ.fuse(base, rib)
     b, _ = occ.fuse(b, plate(H.disc_outline(), -H.DISC / 2, H.DISC / 2))
     g, r, e = H.DISC / 2, BOSS_P, np.array([.5, 3 ** .5 / 2])          # the boss with its R1 foot on the disc (the cutter's corner); seam inside the rib
@@ -222,6 +262,9 @@ def bracket():
     sec = (2, occ.addPlaneSurface([occ.addCurveLoop(ln)]))
     boss = [e for e in occ.revolve([sec], P[0], 0, P[1], 0, 1, 0, 2 * math.pi) if e[0] == 3]
     b, _ = occ.fuse(b, boss)
+    for k in (1, -1):
+        b, _ = occ.fuse(b, rib_foot(k))
+    b = cut(b, plate(H.BOW_SIDE, -30, 30))      # one flat face against the bow
     occ.remove([sec], True)
     b = cut(b, cyl(P, 8, -20, 20))
     for y in I.M6_Y:

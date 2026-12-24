@@ -124,12 +124,18 @@ def dowel_stop():
     return Polygon([a + n * 2.4, a + n * 3 + t * .6, a + n * 3 + t * 11, a - n * 3 + t * 11, a - n * 3 + t * .6, a - n * 2.4])
 
 
+FACE_CLR = 0.03                      # base plate and rib end on one flat face, this far off the bow in the drawing (they touch it)
+BOW_SIDE = Polygon([M.face_pt(-60, FACE_CLR), M.face_pt(60, FACE_CLR), M.face_pt(60, -60), M.face_pt(-60, -60)])
+
+
 def web():
-    w = Polygon([M.face_pt(-7, 1), M.face_pt(11.5, 1), M.face_pt(11.5, 9), (-331.5, 12.6), (-331.5, 4.0), pol(9, 120), P, pol(9, -30)])
+    """Rib. Its front edge is the bow's inclined face, carried on straight below the bow's lower corner (z -10) down to the disc:
+    no step where the base plate stops."""
+    w = Polygon([M.face_pt(-13, -1), M.face_pt(11.5, -1), M.face_pt(11.5, 9), (-331.5, 12.6), (-331.5, 4.0), pol(9, 120), P, pol(9, -30)])
     w = unary_union([w, dowel_stop().intersection(box(-400, -50, -320.9, 50))])
     ck = cheek().buffer(.4)
     w = w.difference(unary_union([turned(spin(ck, a, Q)) for a in (0, 3, 6, OPEN)]))
-    return big(w.difference(I.body(17).intersection(box(-360, -40, -230, 40)).buffer(.02)).buffer(0))
+    return big(w.difference(BOW_SIDE).buffer(0))
 
 
 def lever(part="all"):
