@@ -1,0 +1,26 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "cdp_cad_signedhi_ep": {
+   "slot": "cdp_cad_signedhi_ep",
+   "key": "1558f9845d391479",
+   "name": "cdp_cad_signedhi_ep",
+   "where": "local",
+   "peak_vm": 474.6843785296216,
+   "peak_at": [
+    -78.81024266424548,
+    75.15571555757461,
+    25.427207
+   ],
+   "u": 1.0319225620209165,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014955134863452261,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-24T03:55:16"
+  }
+ }
+}

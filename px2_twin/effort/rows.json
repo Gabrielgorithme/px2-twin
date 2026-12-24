@@ -2519,10 +2519,10 @@
    "source_file": "docs/cam_stronger/fe_balanced.json",
    "source_key": "today_shot_mid.spots.part_max.vm_MPa at the solve's Ts 1404.0 N (FE-1212's 154 gr shot, limb E 35)",
    "tag": "simulated (3D FE of today's cam at Ts 1404 N; two densities 343 / 342 MPa)",
-   "valid_for": "bolt shots, 25 000 cycles: linear in Ts, solved at 1404 N, 1 % from the design case (1415.7 N)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in Ts, solved at 1404 N, 2 % over the design case (1376.1 N)",
    "active": true,
    "bolt_only": true,
-   "note": "TWIN-HONEST: u 1.02 in the design case (CAM-STRONGER's table). A dry fire is one event and is judged on yield, so this row does not answer there.",
+   "note": "TWIN-HONEST: u 0.99 in the design case (1.02 at the 1415.7 N of before DRYFIRE-SIGN, CAM-STRONGER's table). A dry fire is one event and is judged on yield, so this row does not answer there.",
    "derive": {
     "kind": "json_point",
     "stress": [
@@ -2563,7 +2563,7 @@
    "source_file": "docs/tens_resolve/slot_nose/results.json",
    "source_key": "r100:low_3005.slot_edge_MPa / Ts_N",
    "tag": "simulated (contact FE of the CAD part saved 12-22, one density above 3245 N)",
-   "valid_for": "shots 154 / 250 / 400 gr and dry fire, taken linear from the 3005 N solve: 1.6 % over the solve at 3245 N and 1.7 % over the design table at 3481 N; below 3005 N contact makes it read up to 4 % low (1349 N), where the fatigue row governs",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire, taken linear from the 3005 N solve: 1.6 % over the solve at 3245 N and 1.7 % over the design table at 3585 N; below 3005 N contact makes it read up to 4 % low (1349 N), where the fatigue row governs",
    "active": true,
    "note": "TWIN-HONEST: replaces the grey 'no model' of the Tensioner (AS-SIZE's hand rows stay as references).",
    "derive": {
@@ -2606,7 +2606,7 @@
    "valid_for": "bolt shots, 25 000 cycles: linear in Ts from the 190 gr shot solve (1348.7 N)",
    "active": true,
    "bolt_only": true,
-   "note": "TWIN-HONEST: u 0.53 in the design case (rejudge.py shot()).",
+   "note": "TWIN-HONEST: u 0.51 in the design case (rejudge.py shot()).",
    "derive": {
     "kind": "json_point",
     "stress": [
@@ -2768,7 +2768,7 @@
    "valid_for": "bolt shots, 25 000 cycles: a constant (the screw's clamp) plus k Ts, exact from 1334 to 2134 N; below 1334 N extrapolated",
    "active": true,
    "bolt_only": true,
-   "note": "TWIN-HONEST: upper bound, the steady clamp part is counted as if it cycled too. u 0.79 in the design case.",
+   "note": "TWIN-HONEST: upper bound, the steady clamp part is counted as if it cycled too. u 0.78 in the design case.",
    "derive": {
     "kind": "rejudge_line",
     "fn": "lip",
@@ -2799,9 +2799,9 @@
    "source_file": "docs/dryfire/rejudge/rejudge.py",
    "source_key": "lip(Ts, 5833 N): AS-SIZE-FE's lip_MPa (docs/as_size_fe/report.json) between two solved clamp / cable ratios",
    "tag": "simulated (3D FE of the knob, converged; screw clamp 5833 N assumed, the worst of the band)",
-   "valid_for": "the shot and the dry fire only: a constant (the screw's clamp) plus k Ts, exact from 2134 to 3557 N; 1 % low at a normal shot, where the fatigue row governs; not valid once the screw head lifts",
+   "valid_for": "the shot and the dry fire only: a constant (the screw's clamp) plus k Ts, exact from 2134 to 3557 N, 0.1 % low at 3585 N; 1 % low at a normal shot, where the fatigue row governs; not valid once the screw head lifts",
    "active": true,
-   "note": "TWIN-HONEST: the spot the page's knob rows left out (0.91 at EA 222.5, 1.01 at EA 313 in the dry-fire design table).",
+   "note": "TWIN-HONEST: the spot the page's knob rows left out (0.90 at EA 222.5, 1.03 at EA 313 in the dry-fire design table).",
    "derive": {
     "kind": "rejudge_line",
     "fn": "lip",
@@ -2833,9 +2833,9 @@
    "source_file": "docs/dryfire/rejudge/rejudge.py",
    "source_key": "screw(Ts, 5833 N): BOW-PAPER's hand model, the dry-fire design table's 'Knob screw' row",
    "tag": "assumed (hand, upper bound: no help from friction)",
-   "valid_for": "the shot and the dry fire only: a constant (the screw's clamp) plus k Ts, chord of the hand formula from 1300 to 3550 N (up to 1 % high inside); not valid once the head lifts",
+   "valid_for": "the shot and the dry fire only: a constant (the screw's clamp) plus k Ts, chord of the hand formula from 1300 to 3550 N (up to 1 % high inside, within 0.1 % at 3585 N); not valid once the head lifts",
    "active": true,
-   "note": "TWIN-HONEST: the M6x20 has been in the CAD since 12-22; the design table's own row (1.25 at EA 222.5, 1.40 at EA 313).",
+   "note": "TWIN-HONEST: the M6x20 has been in the CAD since 12-22; the design table's own row (1.23 at EA 222.5, 1.44 at EA 313).",
    "derive": {
     "kind": "rejudge_line",
     "fn": "screw",
@@ -2867,7 +2867,7 @@
    "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
    "active": true,
    "bolt_only": true,
-   "note": "TWIN-HONEST: the stress is the amplitude (half the swing), against the thread's amplitude limit. Checked independently: docs/reviews/LOADPATH_CHECK_2026-12-22.md finding 4, a pass on an upper bound (about 34 000 shots at the worst value). u 0.91 in the design case.",
+   "note": "TWIN-HONEST: the stress is the amplitude (half the swing), against the thread's amplitude limit. Checked independently: docs/reviews/LOADPATH_CHECK_2026-12-22.md finding 4, a pass on an upper bound (about 34 000 shots at the worst value). u 0.88 in the design case.",
    "derive": {
     "kind": "free_tip_part",
     "part": "Knob screw M6x20 12.9",
@@ -3000,21 +3000,21 @@
   "shot": {
    "label": "190 gr bolt, limb E 37 GPa, cord EA 222.5 kN",
    "loads": {
-    "Tp_N": 645.9,
-    "Ts_N": 1415.7,
-    "axle_N": 1814.5,
-    "clamp_N": 1529.9
+    "Tp_N": 626.7,
+    "Ts_N": 1376.1,
+    "axle_N": 1763.5,
+    "clamp_N": 1488.3
    },
    "source_file": "docs/dryfire/rejudge/shot_load.json",
    "source_key": "rows[2] (Tp, Ts, pin, clamp)"
   },
   "dry_fire": {
-   "label": "dry fire, limb E 37 GPa, cord EA 313 kN",
+   "label": "dry fire, limb E 37 GPa, cord EA 313 kN (3380 to 3760 N for the cord's own spread; about 4900 N with limb tip and cam free to move)",
    "loads": {
-    "Tp_N": 1712.2,
-    "Ts_N": 3481.1,
-    "axle_N": 4534.5,
-    "clamp_N": 3752.9
+    "Tp_N": 1767.7,
+    "Ts_N": 3584.8,
+    "axle_N": 4675.9,
+    "clamp_N": 3870.8
    },
    "source_file": "docs/dryfire/rejudge/results.json",
    "source_key": "loads_N['313']"
