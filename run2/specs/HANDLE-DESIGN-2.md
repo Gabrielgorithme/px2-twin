@@ -25,6 +25,13 @@ DESIGN_LOCK rule 2 (looks are his); `run2/lock/6_solidworks.md` "Added metal fol
 "Just pile them on and allow them to have subagents too so we go ham on tokens staying good on CPU and RAM and have a real handle mechanism catalogue tomorrow". So for this task the one-subagent rule of `CLAUDE.md` is lifted: up to 3 at a time, for sketches of variants, research, an attack on your own design, pictures. They start none of their own, and you check every number and picture yourself. Tokens are free, this PC is not: every geometry, solid or picture script runs one at a time through `C:/PX2work/scratch/handle_catalogue/kit/slot.py <script> [args]` (two at a time for all handle agents, low priority, waits for memory), under 1.5 GB and about 2 minutes, longer ones in the background in parts that save as they go.
 A lock catalogue grows meanwhile in `C:/PX2work/scratch/handle_catalogue/cards/` (`BRIEF.md` beside it, read only): look at it once before you fix the lock. If a card there suits this design clearly better than the lock named above, draw that one and say so.
 
+## Added 12-24 04:15 (from HANDLE-ERGO and the catalogue's independent checks)
+- **The comfortable pull presses 57 to 73 N (89 nose up) along the folded grip, towards the hinge.** So the grip needs a small shelf or flare that stops the hand there, looking like part of the shape; and **no release may open when a hand slides or presses that way** (the repaired Hook had that fault: 34 to 49 N opened it at the lever's stop). Test the release with 105 N in that direction.
+- Fold angle 150 degrees; 130 to 165 feels the same, so take another angle in that band only if it buys the design something. Grip: the same flat-sided oval works in both positions, about 1 : 1.5, 95 to 117 mm around, no finger grooves on the palm side when folded (palm and fingers swap sides). Where his style asks for scallops, keep them shallow and say what they cost.
+- Cocking load at the pin: add the bow's own weight, about 2.1 N m (1.99 kg at 106 mm): 17.9 pulled square, 23.6 at 120 N on the lever; a jammed lever gives 33.1. Check the lock and the neck at these.
+- Solve the NECK at the bow's corner and the foot of the folded notch, not only the lock: hand sums missed them on six catalogue cards. R4 at the neck's corner and R2 at the notch helped without width.
+- The base plate of the concept was too weak in a rearward knock: use the strengthened one from HANDLE-CONCEPT.
+
 ## Output
 `docs/handles/fold/option2/`: `DESIGN.md` (one page), solids (STEP) built from named round dimensions so the later CAD is easy, the pictures and motion.
 

@@ -2335,6 +2335,29 @@
    "mem_class": "heavy",
    "test_budget_min": 10,
    "audit": "full"
+  },
+  {
+   "id": "SW-CRASH-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "draft",
+   "priority": 5,
+   "deps": [
+    "SKETCH-SWEEP-DRAFT"
+   ],
+   "dep_reason": {
+    "SKETCH-SWEEP-DRAFT": "Winder's SolidWorks is free after it"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "SolidWorks opens files without a window and is restarted after an internal fault",
+   "spec": "run2/specs/SW-CRASH-2.md",
+   "acceptance": [
+    "Hidden opens work for every documented helper, tried on Winder first; restart after a simulated internal fault without touching an unknown document; the MCP repository's tests pass on both PCs."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 15,
+   "audit": "full"
   }
  ]
 }
