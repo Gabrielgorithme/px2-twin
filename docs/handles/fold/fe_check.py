@@ -146,7 +146,7 @@ def whole(name, part):
 
 
 def held(name, part, loads):
-    box = fe.box([-335, part.y0 - 1, -5], [-300, part.y1 + 1, 30], centroid=True)
+    box = fe.box([-327, part.y0 - 1, -5], [-300, part.y1 + 1, 30], centroid=True)
     return dict(name=name, geometry=step(name, part), material="7075-T6", fix=[fe.fix(box, "xyz")], loads=loads, h=1.6, converge=True)
 
 
@@ -189,7 +189,8 @@ def key_hub(folded):
 
 def ear_case(folded):
     """The lock pin presses the outer 3 mm of the ear's tapered hole. The folding pin gives the left ear less than a tenth
-    of it, the right ear the rest: left out here."""
+    of it, the right ear the rest: left out here.
+    The force is spread over the 120 deg of wall that faces it (a cone's pressure alone would also push sideways)."""
     p = whole("pin", "ear left")
     x, z, d0, d1 = p.cones[1 if folded else 0]
     v = np.array([x, z]) - M.P
@@ -197,8 +198,8 @@ def ear_case(folded):
     f = on_hub(folded, r) * np.array([v[1], -v[0]]) / r
     y1 = p.y0 + M.ENGAGED
     dm = d0 + (d1 - d0) * M.ENGAGED / 2 / (p.y1 - p.y0)
-    sel = {**fe.cyl([x, 0, z], [0, 1, 0], dm / 2, tol=0.2, centroid=True), **fe.box([x - 6, p.y0 - 0.1, z - 6], [x + 6, y1, z + 6])}
-    return held("hc3_ear_folded" if folded else "hc3_ear_down", p, [fe.bearing(sel, [f[0], 0, f[1]])])
+    sel = {**fe.cyl([x, 0, z], [0, 1, 0], dm / 2, tol=0.45, centroid=True, normal=[-f[0] / np.linalg.norm(f), 0.0, -f[1] / np.linalg.norm(f)]), **fe.box([x - 6, p.y0 - 0.1, z - 6], [x + 6, y1, z + 6])}
+    return held("hc3_ear_folded" if folded else "hc3_ear_down", p, [fe.force(sel, [f[0], 0, f[1]])])
 
 
 def cases():
@@ -239,6 +240,8 @@ def main():
                           "warnings": [str(w)[:200] for w in (r.warnings or [])]}
         print(out[c["name"]], flush=True)
         print(str(r)[:1500], flush=True)
+        if len(sys.argv) > 1:                             # two runs side by side: keep what the other one wrote
+            out = {**json.loads(f.read_text(encoding="utf-8")), c["name"]: out[c["name"]]}
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 

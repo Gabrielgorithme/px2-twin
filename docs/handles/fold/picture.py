@@ -20,10 +20,10 @@ NOTE = {   # (text, point down or folded, text position)
              ("Bone inside the wood\n12 mm aluminium", (-279, -60), (-256, -112))],
             [("Same red pin, second hole:\ntakes the cocking pull", (-364, -16), (-352, -62)), ("Shoulder stops it\ngoing too far", (-325, 5), (-330, 62))]],
     "rocker": [[("14 mm wide hook\nlocks the grip", (-330, -36), (-366, -72)), ("Folding pin\n8 mm steel", (-334, -16), (-376, 30)),
-                ("Two side plates\n5 mm aluminium", (-279, -60), (-256, -112)), ("Thumb tab: the design gets\na pad that a sliding\nhand cannot open", (-277, -38), (-256, 8))],
+                ("Two side plates\n5 mm aluminium", (-279, -60), (-256, -112)), ("Thumb tab (a safer\npad comes later)", (-277, -38), (-258, 8))],
                [("Same hook, second notch:\ntakes the cocking pull", (-343, 3), (-352, -62)), ("Shoulder stops it\ngoing too far", (-325, 5), (-330, 62))]],
     "key": [[("14 mm wide key\nlocks the grip", (-330, -33), (-366, -72)), ("Folding pin\n8 mm steel", (-334, -16), (-376, 30)), ("Thumb pad frees\na small catch", (-274, -41), (-253, 8)),
-             ("Two side plates, 6.5 mm\naluminium at the neck", (-303, -37), (-256, -112))],
+             ("Two side plates\n6.5 mm aluminium", (-303, -37), (-256, -112))],
             [("Same key, second slot:\ntakes the cocking pull", (-345, -5), (-352, -62)), ("Your push drives\nthe key deeper", (-352, 0), (-330, 62))]],
 }
 

@@ -389,7 +389,7 @@ def _key():
     b_out = base(y=24)                                # full plate in the middle and outside; cut back beside the hub
     b_in = base(8.0, 24)
     foot = biggest(b_out.difference(b_in))
-    step = biggest(pl.difference(Point(P).buffer(KSTEP_R, 128)))      # thinner inside the wood
+    step = box(-360, -170, -200, 30).difference(Point(P).buffer(KSTEP_R, 128))      # thinner inside the wood
     k1, k2 = np.array([-302.0, -32.0]), np.array([-315.0, -34.5])     # dowels that tie the key to the plates
     post = P + d * 24.0                                           # hook for the two pull springs
     holes = [(*k1, 5.0), (*k2, 5.0), (*post, 3.0), *GRIP_HOLES]

@@ -1,39 +1,39 @@
-# HANDLE-CONCEPT: three folding handles whose locks now really seat; the button stays the favourite
+# HANDLE-CONCEPT: three folding handles that seat, release and stay under u 0.85; the button stays the favourite
 
-## Result (session 1 with rework, 2026-12-24)
+## Result (session 1, second rework, 2026-12-24)
 Status: ready.
-- Three complete mechanisms on one interface, each with parts, thicknesses, lock, stops and block model: 1 Button, 2 Hook, 3 Pull and turn. All in `docs/handles/fold/CONCEPT.md`.
-- **The audit was right on all four points; each is fixed in the geometry, not only in the text.** Button: separate push button, 3.6 mm travel, stays 0.8 mm proud. Hook and key: the wedge touches first in both positions, at 4.0°. Key: a see-saw pad frees the catch. Button's neck solved with the pin held on one side.
-- Play left, checked on the drawn shapes: none in 1 and 2, 0.15 to 0.4 mm at the grip end in 3 (hand calc.).
-- **The shared base plate was wrong and is fixed.** It ended 1 to 2 mm above its screws, and a rearward knock would have put over 10 kN on each. Now 7 mm: 3560 N per M6 8.8, u 0.31 (hand calc.). All four designs reuse this plate: keep its top edge.
-- Favourite: 1, the button. Runner-up: 2, the hook, because a hand sliding on the folded grip can open its tab as drawn.
-- Worst parts in a 400 N knock (load assumed, stress simulated): button's neck u 0.82, × 1.22 (converged), hook's necks u 0.60, × 1.66 (converged).
-- **Not solved yet:** the key's side plates fail, u 1.04, × 0.96 at 5 mm; they need 6.2 mm. The hook's hub, lowered, has a sharp inside corner on the bow (x -320, z -14): u 0.83, × 1.21 and not converged. The button's ears share that corner and are not solved there.
-- Not proven: the folded position is not solved on its own. Hand values use a stress factor of 1.5, which may be low at shoulders. Comfort, wrist and thumb reach need a mock-up.
-- Audit first: `seat_check` in `mechanisms.py`, `plate_tips` in `sizing.py`, the one-sided load in `fe_check.py`.
+- Three complete mechanisms on one interface: 1 Button, 2 Hook, 3 Pull and turn. All in `docs/handles/fold/CONCEPT.md`. **The designs use Hook 3** of the handle catalogue instead of the hook drawn here (named there with its leftovers).
+- **Key:** the catch pin is loose in its strip and stays square; it lifts 3.1 mm, 0.6 mm clear of the hub. Side plates 6.5 mm at the neck: u 0.80 (was 1.04).
+- **Button:** the wood has room for the yoke's and rod's full travel; the yoke's pocket is open on the right, because only 1.5 mm of wood would be left.
+- **Corner on the bow (x -320, z -14):** R4 in hub and ears. Ear lowered u 0.73, hook's hub lowered u 0.52, both converged.
+- **Checks:** `clashes()` moves 3D bodies, wood and tilting parts included. No overlap above 0.5 mm³ in the poses tried (locked; opening and pulling in ten steps; swinging every 5°). It does report the two faults of the audit when they are put back.
+- **Files:** every STEP solid, both positions, is within 0.04 % of its drawn volume; `solids()` stops above 0.5 %. STEP, GLB, masses and renders made again.
+- **Tightest spot, new:** the button's left ear when folded, u 0.84, × 1.18, at an R1.5 corner above the folding pin. On target with nothing to spare.
+- Not proven: right ear not solved; the necks folded not solved on their own; springs under button, hook and pad not drawn; nothing stops the key's swing while the grip is pulled; in all three the metal stands out of the oval wood near the top. The 400 N knock is assumed and sets most thicknesses. Comfort and thumb reach need a mock-up.
+- Audit first: `Part.section`, `clashes`, `occ_part` in `mechanisms.py`; `held` and `ear_case` in `fe_check.py`.
 
 Picture for Gabriel: `docs/cards/HANDLE-CONCEPT_three.png`.
 
 ## Numbers
-| Quantity | Value | Limit / target | Margin or u | Label | Source file |
-|---|---|---|---|---|---|
-| Cocking torque on the lock, peak | 15.8 N·m; 21.5 at his 120 N | - | - | simulated; scaled | `docs/handles/fold/interface.json` |
-| Knock at the grip end | 400 N = 55.4 N·m | no yield | - | assumed | same |
-| Button: neck at the pin hole, 12 mm | 378 MPa | u 0.85 | u 0.82, × 1.22 | simulated, converged | `fe_check.json` |
-| Hook: neck, two 5 mm plates | 278 MPa | u 0.85 | u 0.60, × 1.66 | simulated, converged | same |
-| Key: neck, two 5 mm plates | 480 MPa | u 0.85 | u 1.04, × 0.96 | simulated, converged | same |
-| Hook: hub, folded notch / lowered, corner on the bow | 226 / 380 MPa | u 0.85 | u 0.49, × 2.04 / u 0.83, × 1.21 | simulated, converged / not converged (+18 %) | same |
-| Base plate: pull per M6×20 8.8 | 3560 N | 11.7 kN proof | u 0.31 | hand calc. | `sizing.json` |
-| Hook: bar | 9 × 14.4 mm | u 0.85 | u 0.56, × 1.8 | hand calc. | `sizing.json` |
-| Wood at the M5 sleeves | Ø10, needs 8.0 | u 0.85 | u 0.68, × 1.5 | hand calc. | same |
-| Button's lock pin | Ø8, needs 5.7 | u 0.85 | u 0.31, × 3.2 | hand calc. | same |
-| Fixed parts to the arm's sweep | 3.2 / 24.6 / 21.1 mm (button / hook / key) | 2 mm | + 1.2 mm at least | geometry | `model/mechanisms.json` |
-| Folded grip to the arm's sweep | 30.1 mm | 2 mm | + 28.1 mm | geometry | `interface.json` |
-| Force at the grip end before it moves | 11.5 / 5.7 / 11.0 N | - | - | hand calc. | `sizing.json` |
-| Release force | about 30 / 34 / 62 N | - | - | hand calc. | same |
-| Mass in, for 343 g out | 324 / 302 / 320 g | - | - | block models | `model/mechanisms.json` |
+All stresses: 400 N knock at the grip end (assumed), limit 460 MPa, target u 0.85.
 
-FE keys: `510323574e36cfa7` (button), `bc35478a575e1301` (hook plate), `e21e6713184b08b7` (key), `4b69014bc7d17b58`, `a2e818414b1085d7` (hook's hub). Geometry: CAD export `px2_2026-12-22`.
+| Quantity | Value | Margin or u | Label | Source file |
+|---|---|---|---|---|
+| Cocking torque on the lock, peak | 15.8 N·m; 21.5 at his 120 N | - | simulated; scaled | `docs/handles/fold/interface.json` |
+| Button: neck, 12 mm | 376 MPa | u 0.82, × 1.22 | simulated, converged | `fe_check.json` |
+| Button: left ear, lowered / folded | 334 / 388 MPa | u 0.73, × 1.38 / u 0.84, × 1.18 | simulated, converged | same |
+| Hook: neck, two 5 mm plates | 278 MPa | u 0.60, × 1.66 | simulated, converged | same |
+| Hook: hub, lowered / folded | 241 / 233 MPa | u 0.52, × 1.91 / u 0.51, × 1.97 | simulated, converged | same |
+| Key: neck, two 6.5 mm plates | 368 MPa | u 0.80, × 1.25 | simulated, converged | same |
+| Key: hub, lowered / folded | 193 / 192 MPa | u 0.42, × 2.4 | simulated, converged | same |
+| Key: catch pin 5 mm, 400 N straight pull | needs 3.3 mm | u 0.24, × 4.2 | hand calc. | `sizing.json` |
+| Base plate: pull per M6×20 8.8 | 3560 N | u 0.31 | hand calc. | same |
+| Fixed parts to the arm's sweep (limit 2 mm) | 3.2 / 24.6 / 21.1 mm | + 1.2 mm at least | geometry | `model/mechanisms.json` |
+| Play at the grip end | none / none / 0.15 to 0.4 mm | - | geometry; hand calc. | same, `sizing.json` |
+| Release force | about 30 / 34 / 62 N | - | hand calc. | `sizing.json` |
+| Mass in, for 343 g out | 314 / 286 / 312 g | - | block models | `model/mechanisms.json` |
+
+FE keys: `04a4e8efee2d6f1b` (button's neck), `25b28b1dc0fe1ee4`, `3d991c39735874fb` (ear), `8970436a9e25b9b9` (hook's plate), `985e7f835ec36bd4`, `58eea577aeeec6db` (its hub), `459708d0905c19fa` (key's plate), `f9a8fb2063334d9c`, `10e5130f9b3b619f` (its hub). Geometry: CAD export `px2_2026-12-22`.
 
 ## Decisions
 - 2026-12-24 Decided: the locking part takes the cocking load, not a stop; alternatives a plain stop, a stop beyond 150°; why: cocking pulls towards unfolding over the whole stroke. This differs from the spec's wording.
@@ -48,12 +48,15 @@ FE keys: `510323574e36cfa7` (button), `bc35478a575e1301` (hook plate), `e21e6713
 - 2026-12-24 Decided: over-centre toggle, ball plunger and toothed clamp are compared but not developed; why: slow, opens at a set force, needs two hands.
 - 2026-12-24 Decided: SAFE-NEW's "slider guide" is not a job to keep; why: it belongs to an option that was never built.
 
-`interface.py` had lost the middle of wide bow parts. Fixed (coordinator's `cut()`), checks repeated: no new clash.
+- 2026-12-24 Decided: free the key's catch with a loose joint, not the catalogue's thumb hook; why: smaller change, and that hook is at u 0.88.
+- 2026-12-24 Decided: key's plates 6.5 mm at the neck, milled to 5 mm inside the wood; alternative 6.5 mm all along; why: the grip is only 32 mm wide.
+- 2026-12-24 Decided: the yoke's pocket is open on the right; alternative 1.5 mm of wood over it; why: it would break.
+- 2026-12-24 Decided: GLB bodies come straight from the drawn sections, no longer from a mesh of the STEP; why: same shape, volume checked, minutes faster.
 
 ## Next steps
-1. Design 3: key side plates from 5 to 6.2 mm each (they fail at u 1.04), then repeat the clash check and the solve.
-2. Designs 1 and 2: R2 or more in the inside corner at x -320, z -14 of the ears and the hub, then solve it on two meshes.
-3. Design 2: sink the thumb tab so a sliding hand cannot open it.
-4. `tests/test_handle_fold_interface.py` passed before the last plate constants were added; not re-run since (session time limit).
+1. Design 1: R4 or more at the ear's corner (x -337, z -2), check the room, solve the folded ear again; solve the right ear.
+2. Design 2: draw Hook 3 with the leftovers listed in `CONCEPT.md`, section 4.
+3. Design 3: round the top of the strip's post, choose the spring under the pad.
+4. All: trim the metal at the top of the grip, or let it show.
 
-For HANDLE-DESIGN-1, -2, -3: start from "For the design tasks" in `CONCEPT.md`. Keep the 5 mm inside corner of the neck and the 3 mm radius at the shoulder, run `mechanisms.py` after any change to a lock, and bring the metal core to the grip's top front corner or trim that corner.
+For HANDLE-DESIGN-1, -2, -3: start from "For the design tasks" in `CONCEPT.md`; run `mechanisms.py` after any change to a lock.
