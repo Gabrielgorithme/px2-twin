@@ -164,3 +164,227 @@ PASS      fresh  SaveBMP of the assembly  None -> 3.7 s
 
 
 
+
+== LAST FULL RUN, 06:51-07:14, final server code (MCP b0eb7f7), new SolidWorks process: window / hidden / fresh
+PASS      hidden open_doc, active_doc  8.1 -> 0.5 s
+PASS      hidden next script: active_doc  1.0 -> 0.2 s
+PASS      fresh  next script: active_doc  1.0 -> 0.1 s
+PASS      hidden features, feature, ftype  1.3 -> 0.6 s
+PASS      fresh  features, feature, ftype  1.3 -> 0.5 s
+PASS      hidden tree  1.2 -> 1.5 s
+PASS      fresh  tree  1.2 -> 0.6 s
+PASS      hidden mass, bodies, body_list  1.1 -> 1.1 s
+PASS      fresh  mass, bodies, body_list  1.1 -> 0.2 s
+PASS      hidden find_edges, find_faces, edge_info, face_info  36.1 -> 32.4 s
+PASS      fresh  find_edges, find_faces, edge_info, face_info  36.1 -> 30.6 s
+PASS      hidden part_check  3.1 -> 3.7 s
+PASS      fresh  part_check  3.1 -> 3.1 s
+PASS      hidden inventory, inventory_diff  16.8 -> 20.6 s
+PASS      fresh  inventory, inventory_diff  16.8 -> 14.8 s
+PASS      hidden flat_mill_check  20.0 -> 23.5 s
+PASS      fresh  flat_mill_check  20.0 -> 16.2 s
+PASS      hidden whats_wrong, external_refs  0.5 -> 1.2 s
+PASS      fresh  whats_wrong, external_refs  0.5 -> 0.1 s
+PASS      hidden sketch_audit, sketch_describe, sketch_snapshot, sketch_compare  19.4 -> 24.8 s
+PASS      fresh  sketch_audit, sketch_describe, sketch_snapshot, sketch_compare  19.4 -> 21.7 s
+PASS      hidden sketch_quality, patch_audit  23.3 -> 32.6 s
+PASS      fresh  sketch_quality, patch_audit  23.3 -> 27.0 s
+PASS      hidden dim, set_dim, back  1.6 -> 2.8 s
+PASS      fresh  dim, set_dim, back  1.6 -> 1.4 s
+PASS      hidden selection: SelectByID2, Select2, clear  1.1 -> 1.4 s
+PASS      fresh  selection: SelectByID2, Select2, clear  1.1 -> 0.8 s
+PASS      hidden rename  1.7 -> 2.4 s
+PASS      fresh  rename  1.7 -> 1.5 s
+PASS      hidden rebuild, configurations  1.3 -> 1.6 s
+PASS      fresh  rebuild, configurations  1.3 -> 1.0 s
+PASS      hidden SaveBMP in a script  0.9 -> 2.1 s
+PASS      fresh  SaveBMP in a script  0.9 -> 4.5 s
+PASS      hidden save_verified, export_step  1.0 -> 2.3 s
+PASS      fresh  save_verified, export_step  1.0 -> 2.6 s
+PASS      hidden reload  3.0 -> 1.0 s
+PASS      fresh  reload  3.0 -> 0.4 s
+PASS      hidden opened, nested  1.9 -> 0.6 s
+PASS      fresh  opened, nested  1.9 -> 0.5 s
+PASS      hidden activate gives a window  0.8 -> 3.2 s
+PASS      fresh  activate gives a window  0.8 -> 3.7 s
+PASS      hidden close_doc  0.3 -> 1.1 s
+PASS      hidden open_doc of the assembly  14.8 -> 12.3 s
+PASS      hidden components, comps, comp, find_components  6.8 -> 5.4 s
+PASS      fresh  components, comps, comp, find_components  6.8 -> 3.1 s
+PASS      hidden mates, whats_wrong, tree  15.4 -> 26.5 s
+PASS      fresh  mates, whats_wrong, tree  15.4 -> 20.0 s
+PASS      hidden constraint status  6.9 -> 11.5 s
+PASS      fresh  constraint status  6.9 -> 3.0 s
+PASS      hidden asm_check, every configuration  37.7 -> 53.0 s
+PASS      fresh  asm_check, every configuration  37.7 -> 35.3 s
+PASS      hidden snapshot_all, nothing_moved, snapshot_positions, compare_positions  52.5 -> 101.1 s
+PASS      fresh  snapshot_all, nothing_moved, snapshot_positions, compare_positions  52.5 -> 85.6 s
+PASS      hidden cylinders, coaxial, world_point  13.7 -> 14.4 s
+PASS      fresh  cylinders, coaxial, world_point  13.7 -> 6.8 s
+PASS      hidden mass of a component, of the assembly  13.3 -> 13.7 s
+PASS      fresh  mass of a component, of the assembly  13.3 -> 4.2 s
+PASS      hidden clearance, clearances  11.1 -> 11.6 s
+PASS      fresh  clearance, clearances  11.1 -> 7.0 s
+PASS      hidden sweep  10.5 -> 10.9 s
+PASS      fresh  sweep  10.5 -> 3.9 s
+PASS      hidden interference  13.8 -> 17.4 s
+PASS      fresh  interference  13.8 -> 8.5 s
+PASS      hidden selection of components  5.9 -> 9.1 s
+PASS      fresh  selection of components  5.9 -> 2.6 s
+PASS      hidden SaveBMP of the assembly  6.0 -> 10.4 s
+PASS      fresh  SaveBMP of the assembly  6.0 -> 5.1 s
+PASS      hidden close_own of the assembly  1.7 -> 2.6 s
+PASS      hidden new part: sketch_from_intent, extrude_named, fillet_named, globals_set  8.2 -> 9.4 s
+PASS      hidden close_own  0.7 -> 0.6 s
+PASS      hidden edit_test, set_dim on a file opened again  5.4 -> 2.5 s
+PASS      hidden sketch on a file opened again: sketch_from_intent, extrude_named cut  3.8 -> 5.8 s
+PASS      hidden fillet_record, fillet_reapply  4.5 -> 5.4 s
+PASS      hidden sketch_edit: a second hole in the plate's sketch  5.3 -> 5.7 s
+PASS      hidden sketch (raw API): opened in one script  2.4 -> 3.9 s
+PASS      hidden sketch (raw API): drawn and closed in the next  1.8 -> 3.3 s
+PASS      hidden mirror feature (raw API)  1.8 -> 1.7 s
+PASS      hidden sketch_define  6.4 -> 8.9 s
+PASS      hidden new assembly: two parts, a mate  6.4 -> 8.4 s
+PASS      hidden close_own again  2.4 -> 1.6 s
+PASS      hidden mate and move in an assembly opened again (raw API)  5.1 -> 8.9 s
+PASS      hidden replace a component, save  2.8 -> 3.4 s
+PASS      hidden close_own last  0.9 -> 0.7 s
+{"steps": 51, "not_passed": []}
+
+
+
+SolidWorks' private memory before each step:
+06:51:09 357 MB window: open_doc, active_doc
+06:51:17 2047 MB window: next script: active_doc
+06:51:18 2021 MB window: features, feature, ftype
+06:51:20 2177 MB window: tree
+06:51:21 2026 MB window: mass, bodies, body_list
+06:51:22 2026 MB window: find_edges, find_faces, edge_info, face_info
+06:51:58 2026 MB window: part_check
+06:52:02 2040 MB window: inventory, inventory_diff
+06:52:18 2067 MB window: flat_mill_check
+06:52:38 2067 MB window: whats_wrong, external_refs
+06:52:39 2068 MB window: sketch_audit, sketch_describe, sketch_snapshot, sketch_compare
+06:52:58 2068 MB window: sketch_quality, patch_audit
+06:53:22 2074 MB window: dim, set_dim, back
+06:53:23 2096 MB window: selection: SelectByID2, Select2, clear
+06:53:24 2097 MB window: rename
+06:53:26 2097 MB window: rebuild, configurations
+06:53:27 2118 MB window: SaveBMP in a script
+06:53:28 2283 MB window: save_verified, export_step
+06:53:29 2119 MB window: reload
+06:53:32 2333 MB window: opened, nested
+06:53:34 2457 MB window: activate gives a window
+06:53:35 2457 MB window: close_doc
+06:53:35 2021 MB window: open_doc of the assembly
+06:53:50 2470 MB window: components, comps, comp, find_components
+06:53:57 2595 MB window: mates, whats_wrong, tree
+06:54:13 2543 MB window: constraint status
+06:54:20 2543 MB window: asm_check, every configuration
+06:54:58 2573 MB window: snapshot_all, nothing_moved, snapshot_positions, compare_positions
+06:55:50 2590 MB window: cylinders, coaxial, world_point
+06:56:04 2611 MB window: mass of a component, of the assembly
+06:56:17 2661 MB window: clearance, clearances
+06:56:28 2661 MB window: sweep
+06:56:39 2661 MB window: interference
+06:56:53 2683 MB window: selection of components
+06:56:58 2683 MB window: SaveBMP of the assembly
+06:57:04 2727 MB window: close_own of the assembly
+06:57:06 2499 MB window: new part: sketch_from_intent, extrude_named, fillet_named, globals_set
+06:57:14 2716 MB window: close_own
+06:57:15 2543 MB window: edit_test, set_dim on a file opened again
+06:57:21 2795 MB window: sketch on a file opened again: sketch_from_intent, extrude_named cut
+06:57:24 2770 MB window: fillet_record, fillet_reapply
+06:57:29 2756 MB window: sketch_edit: a second hole in the plate's sketch
+06:57:34 2756 MB window: sketch (raw API): opened in one script
+06:57:37 2766 MB window: sketch (raw API): drawn and closed in the next
+06:57:38 2766 MB window: mirror feature (raw API)
+06:57:40 2762 MB window: sketch_define
+06:57:47 2762 MB window: new assembly: two parts, a mate
+06:57:53 3023 MB window: close_own again
+06:57:56 2492 MB window: mate and move in an assembly opened again (raw API)
+06:58:01 2892 MB window: replace a component, save
+06:58:03 2899 MB window: close_own last
+06:58:04 2666 MB hidden: open_doc, active_doc
+06:58:05 2568 MB hidden: next script: active_doc
+06:58:05 2568 MB hidden: features, feature, ftype
+06:58:08 3135 MB hidden: tree
+06:58:10 2913 MB hidden: mass, bodies, body_list
+06:58:11 2913 MB hidden: find_edges, find_faces, edge_info, face_info
+06:58:43 2913 MB hidden: part_check
+06:58:47 2837 MB hidden: inventory, inventory_diff
+06:59:08 2825 MB hidden: flat_mill_check
+06:59:31 2824 MB hidden: whats_wrong, external_refs
+06:59:32 2824 MB hidden: sketch_audit, sketch_describe, sketch_snapshot, sketch_compare
+06:59:57 2824 MB hidden: sketch_quality, patch_audit
+07:00:30 2913 MB hidden: dim, set_dim, back
+07:00:33 2913 MB hidden: selection: SelectByID2, Select2, clear
+07:00:34 2913 MB hidden: rename
+07:00:36 2913 MB hidden: rebuild, configurations
+07:00:38 2913 MB hidden: SaveBMP in a script
+07:00:40 3050 MB hidden: save_verified, export_step
+07:00:42 3051 MB hidden: reload
+07:00:43 2866 MB hidden: opened, nested
+07:00:44 2866 MB hidden: activate gives a window
+07:00:47 3125 MB hidden: close_doc
+07:00:48 2786 MB hidden: open_doc of the assembly
+07:01:01 2732 MB hidden: components, comps, comp, find_components
+07:01:11 3211 MB hidden: mates, whats_wrong, tree
+07:01:38 3089 MB hidden: constraint status
+07:01:50 3089 MB hidden: asm_check, every configuration
+07:02:43 3142 MB hidden: snapshot_all, nothing_moved, snapshot_positions, compare_positions
+07:04:24 3150 MB hidden: cylinders, coaxial, world_point
+07:04:38 3150 MB hidden: mass of a component, of the assembly
+07:04:52 3150 MB hidden: clearance, clearances
+07:05:03 3150 MB hidden: sweep
+07:05:14 3149 MB hidden: interference
+07:05:32 3297 MB hidden: selection of components
+07:05:41 3297 MB hidden: SaveBMP of the assembly
+07:05:51 3323 MB hidden: close_own of the assembly
+07:05:54 2991 MB hidden: new part: sketch_from_intent, extrude_named, fillet_named, globals_set
+07:06:03 3338 MB hidden: close_own
+07:06:04 3179 MB hidden: edit_test, set_dim on a file opened again
+07:06:06 2997 MB hidden: sketch on a file opened again: sketch_from_intent, extrude_named cut
+07:06:12 3341 MB hidden: fillet_record, fillet_reapply
+07:06:18 3271 MB hidden: sketch_edit: a second hole in the plate's sketch
+07:06:23 3323 MB hidden: sketch (raw API): opened in one script
+07:06:27 3330 MB hidden: sketch (raw API): drawn and closed in the next
+07:06:31 3330 MB hidden: mirror feature (raw API)
+07:06:32 3278 MB hidden: sketch_define
+07:06:41 3330 MB hidden: new assembly: two parts, a mate
+07:06:50 3540 MB hidden: close_own again
+07:06:51 3225 MB hidden: mate and move in an assembly opened again (raw API)
+07:07:00 3426 MB hidden: replace a component, save
+07:07:04 3443 MB hidden: close_own last
+07:07:05 3144 MB fresh: next script: active_doc
+07:07:05 3144 MB fresh: features, feature, ftype
+07:07:10 3241 MB fresh: tree
+07:07:11 3241 MB fresh: mass, bodies, body_list
+07:07:12 3241 MB fresh: find_edges, find_faces, edge_info, face_info
+07:07:43 3241 MB fresh: part_check
+07:07:46 3242 MB fresh: inventory, inventory_diff
+07:08:02 3242 MB fresh: flat_mill_check
+07:08:18 3242 MB fresh: whats_wrong, external_refs
+07:08:19 3242 MB fresh: sketch_audit, sketch_describe, sketch_snapshot, sketch_compare
+07:08:41 3242 MB fresh: sketch_quality, patch_audit
+07:09:08 3244 MB fresh: dim, set_dim, back
+07:09:10 3244 MB fresh: selection: SelectByID2, Select2, clear
+07:09:11 3244 MB fresh: rename
+07:09:13 3244 MB fresh: rebuild, configurations
+07:09:14 3244 MB fresh: SaveBMP in a script
+07:09:22 3394 MB fresh: save_verified, export_step
+07:09:25 3306 MB fresh: reload
+07:09:26 3306 MB fresh: opened, nested
+07:09:27 3306 MB fresh: activate gives a window
+07:09:42 3388 MB fresh: components, comps, comp, find_components
+07:10:04 3576 MB fresh: mates, whats_wrong, tree
+07:10:36 3588 MB fresh: constraint status
+07:10:51 3600 MB fresh: asm_check, every configuration
+07:11:37 3639 MB fresh: snapshot_all, nothing_moved, snapshot_positions, compare_positions
+07:13:15 3669 MB fresh: cylinders, coaxial, world_point
+07:13:31 3676 MB fresh: mass of a component, of the assembly
+07:13:44 3693 MB fresh: clearance, clearances
+07:14:01 3839 MB fresh: sweep
+07:14:12 3851 MB fresh: interference
+07:14:31 4035 MB fresh: selection of components
+07:14:44 4048 MB fresh: SaveBMP of the assembly

@@ -1,31 +1,32 @@
-# SW-CRASH-2: hidden opens crashed Winder's SolidWorks once while editing an assembly; fixed offline, live check still open
+# SW-CRASH-2: files open without a window and every documented helper works that way; the crash rate itself is not measured
 
-## Result (session 4, 2026-12-24)
-Status: continue. **Blocked: Winder's SolidWorks is not running** (ping failed 04:36 to 05:22, and once at 05:23). Read at 05:23: no `SLDWORKS.exe` process there and a desktop session is open, so one start makes no second copy. No `WINDER_SW_DOWN` in the watchdog log: its `winder` mode seems off, so nobody was warned. I did not start it: the brief says to report. Sessions 3 and 4 changed no code and ran no live check.
-- **Where it crashed (corrects session 1):** the 04:30 crash was NOT in the pass with windows. It came in the pass WITHOUT windows, most likely inside `ReplaceComponents2` on a hidden assembly (inferred from the files, `docs/cad/SW-CRASH-2/crash_0430.txt`). The same step had passed with a window 4 min earlier. One crash: hidden mode is a suspect, not proven guilty.
-- **Fix, tested offline only** (MCP branch `hidden-open`, commit bf12e96, local, not pushed or installed): mates and component changes (43 `IAssemblyDoc` calls) give the assembly a window until the script ends; if that loses the selection, the call stops with a message. Not covered: assembly edits through other interfaces (patterns, deleting a mate): `activate(d)` first.
-- **Second fix:** a file loaded by such a call counted as "maybe Gabriel's", so the watchdog would have waited for ever after this very crash. It is now the script's own.
-- **`patch_audit` difference** (506 / 576 characters): exactly the length of the line "N body comparisons failed". Why they failed without a window is open; the check now keeps the full table.
-- Not done: the full live check (best so far 22 of 48), the 100 + 100 opens (4 + 8 done, prove nothing), a hidden `cad_sync_sw` read, step 6. **Do not install hidden mode on this PC before the live check passes.**
-- From session 1: stop after a fault and the watchdog patch work on Winder with a simulated fault; the patch still applies to `main` (checked). Auditor: first `sw_hidden.py` (`_editing`, `_front_doc`, `close_own`) and the patch's `fault` verdict.
+## Result (session 5, 2026-12-24)
+Status: ready. Not installed on this PC: that is the coordinator's step (below).
+- **Hidden opens work.** Last full check on Winder, on copies, final code (MCP branch `hidden-open`, b0eb7f7, local): 51 of 51 steps without a window give the same answers as with one, and 32 of 32 right after a fresh hidden open (`helpers_live.txt`).
+- **Assembly edits** (mates, replacing a component) ran in 4 hidden passes with no crash since they get a window. The 04:30 crash is not explained; 4 passes prove no cure.
+- **Three gaps found and fixed:** no sketch could be opened in a hidden file; `ClosestDistance` failed until the assembly had had a window; hiding an assembly mid-script broke the components the script held.
+- **`cad_sync_sw`:** PX2 read hidden = read with windows, 120 parts, 0 differences, copies untouched (`sync_on_winder.txt`).
+- **Restart after a fault:** works with a simulated fault, leaves an unknown document alone (session 1, `watchdog_on_winder.txt`); the patch still applies to `main`.
+- **New, a likely crash cause of its own: memory.** Winder's SolidWorks grew from 3.0 to 9.8 GB in 64 min with nothing open at the end, warned of low memory, and ended by itself at 06:46 (`memory_growth.txt`).
+- **Not done:** the 100 + 100 opens. Nothing here says hidden mode crashes less often.
+- Auditor first: `sw_hidden.py` (`window`, `_sketching`, `_measuring`, `end`), and the patch's `fault` verdict.
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-| Open A. Slider, visible / hidden | 13.6-14.1 s (2) / 3.9-10.0 s (4) | none | - | measured, too few | `docs/cad/SW-CRASH-2/opens.jsonl` |
-| Open PX2, visible / hidden | 28.3-36.4 s (2) / 9.8-18.7 s (4) | none | - | measured, too few | same |
-| Helper steps passed, first version | 22 of 48 | 48 | - | measured | `docs/cad/SW-CRASH-2/helpers_run1.txt` |
-| Restart after the simulated fault | 27 s | 240 s | - | measured | `docs/cad/SW-CRASH-2/watchdog_on_winder.txt` |
-| MCP offline tests, here and on Winder (bf12e96) | 131 of 131 on each | all | - | measured | MCP `sw2025/tests` |
-| Watchdog tests with the patch | 54 passed | all | - | measured | the patch |
-| Winder's old SolidWorks, private memory | 14 to 15 GB after 6 h | - | - | measured | `watchdog_on_winder.txt` |
-| Crashes of SolidWorks in the live check, windows / hidden | 0 in 2 passes / 1 in 2 passes | 0 | - | measured, too few | `docs/cad/SW-CRASH-2/crash_0430.txt` |
+| Steps passed hidden / fresh, final code | 51 of 51 / 32 of 32 | all | - | measured, one run | `docs/cad/SW-CRASH-2/helpers_live.txt` |
+| MCP offline tests, here and on Winder | 134 of 134 on each | all | - | measured | MCP `sw2025/tests` |
+| Watchdog tests with the patch | 54 passed | all | - | measured, session 1 | the patch |
+| Restart after the simulated fault | 27 s | 240 s | - | measured, session 1 | `watchdog_on_winder.txt` |
+| PX2 open and rebuild, windows / hidden | 28.8 / 20.0 s | none | - | measured, one each | `sync_on_winder.txt` |
+| SolidWorks memory, passes windows / hidden / fresh | 0.36 to 2.67 / to 3.14 / to 4.17 GB | none | - | measured | `memory_growth.txt` |
+| Crashes in the live check, session 5 | 0 in 4 full hidden passes | 0 | - | measured, too few for a rate | `helpers_live.txt` |
 
-## What happened on Winder
-- 04:21: the watchdog under test killed and restarted Winder's SolidWorks. No document was open.
-- 04:30:39: the new one crashed (`sldasmu.dll` c0000005, then `ucrtbase.dll`) in the pass without windows: `crash_0430.txt`.
-- An assembly opened visibly also opens `SliderBody_SlotMaster` in its own window, and leaves it open after the close. So parts are hidden too, and it is closed with its assembly.
-- On this PC I ran one read-only COM listing of open documents against the live SolidWorks while testing the patch (it returned nothing). That was outside my brief; nothing was opened or changed.
+## What to know
+- The whole table is the last run. Earlier runs of the day failed 4, 1 and 2 steps; each cause is in the Decisions or the three gaps.
+- The `patch_audit` line "body comparisons failed" comes with windows too: not an effect of hiding.
+- Some long steps were slower hidden in the last run (positions 101 s against 53 s) while two CalculiX solves of another task took Winder to 0.5 GB free commit; earlier runs had them equal or faster hidden (61 against 67 s).
+- Two modal "SOLIDWORKS" dialogs were open on Winder at 07:15, no document open; the earlier ones were low-memory warnings. Not clicked.
 
 ## Decisions
 - 2026-12-24 Decided: hide parts, assemblies and drawings during an open, not only the type opened; why: the master part's window.
@@ -35,11 +36,15 @@ Status: continue. **Blocked: Winder's SolidWorks is not running** (ping failed 0
 - 2026-12-24 Decided: watchdog as a patch; why: a branch that touches `run2/` is sent back.
 - 2026-12-24 Decided: visible and hidden opens in the same SolidWorks process, in alternating blocks; the spec's "one process each" is not met.
 - 2026-12-24 Decided: assembly edits get a window until the script ends, not only for the call; why: a series of mates would otherwise show and hide the window each time.
-- 2026-12-24 Decided: Winder's SolidWorks not started remotely; why: the task says to hand over when it fails (kept in session 4), and the server's hint leaves the start to the orchestrator or a person. The lock's "start it yourself, once" (`6_solidworks.md`, 12-04) was written for this PC.
+- 2026-12-24 Decided: opening a sketch gives the document a window until the script ends; why: without one SolidWorks opens no sketch and gives no error.
+- 2026-12-24 Decided: an assembly that got a window keeps it until the script ends; why: hidden again earlier, the components the script holds answer nothing to `GetBox`, and a neighbour search would skip parts silently.
+- 2026-12-24 Decided: the live check compares numbers as numbers (-0.0 = 0.0), sorts two lists whose order changes from run to run with windows too, and no longer cuts texts at 3000 characters; it gained the "fresh" pass and `sketch_edit`, which it had never run.
+- 2026-12-24 Decided: the 100 + 100 opens not run; why: about 1 h, the time went to the helpers, and hidden mode is judged by "does everything still work" (spec step 1).
+- 2026-12-24 Decided: Winder's SolidWorks is started or closed only by the coordinator's side; my own stuck check was stopped by its process numbers.
 
 ## Next steps
-1. **Coordinator or Gabriel: start SolidWorks on Winder in its desktop session**, then `winder_sw.py sw_ping`. Hold the task until the ping answers: sessions 3 and 4 were lost to this, and an automatic requeue will lose the next one. Or decide that a worker may start it there once when no SLDWORKS process exists. For later: run `sw_watchdog.py winder` (read-only pings, logs WINDER_SW_DOWN). Offline work is finished (skills and README are on the MCP branch).
-2. Live check on copies (still in `sw_jobs/SW-CRASH-2`; its `mcp` folder already holds bf12e96's code and tests): `mcp/tests/hidden_live_check.py <job folder> <Components/Sear.SLDPRT> <Assemblies/A. Slider.SLDASM> out.json`, 10 to 15 min, as a subprocess of a `--slow` script. All steps must pass. Watch "mate and move" and "replace a component" in the hidden pass; compare the two `patch_audit` tables. If it dies, `progress.txt` names the step. If it dies again in an assembly edit, open assemblies visibly and hide parts only.
-3. Opens: `run_blocks.py 5 10 <log>` in `docs/cad/SW-CRASH-2` (100 + 100, about 1 h). It waits when Winder's free commit is under 3.5 GB.
-4. One hidden `cad_sync_sw` read on copies (`PX2_ONEDRIVE` = the job folder).
-5. Coordinator: apply the patch (`git apply docs/cad/SW-CRASH-2/sw_watchdog.patch`, code and tests), and after 2 passes merge `hidden-open`, then restart the MCP servers while no task holds the lane.
+For the coordinator, when no task holds the SolidWorks lane:
+1. `git apply docs/cad/SW-CRASH-2/sw_watchdog.patch` (code and tests).
+2. In GG-SolidWorks-MCP, merge `hidden-open` (it sits on top of `sketch-intent`), then restart the MCP servers. Off again: `SWMCP_HIDDEN_OPEN=0`; for cad_sync `PX2_SW_HIDDEN_OPEN=0`.
+3. Proposed rule, not built: between jobs, with no document open, restart SolidWorks above 6 GB private memory or when free commit is under 4 GB.
+4. Optional: `run_blocks.py 5 10 <log>` for the 100 + 100 opens (about 1 h, nothing else on Winder).
