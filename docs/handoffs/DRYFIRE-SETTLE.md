@@ -9,6 +9,7 @@ Status: ready. All loads per side, `simulated` on `assumed` inputs; no dry fire 
 - **How sure:** that the load is far above 3585 N, high (two separate models, checked against each other's assumptions). The value itself, about -8 / +6 %: cord stiffness and damping are not measured on his cord.
 Nothing changed in the twin, the CAD, a limit or a test. Auditor first: README section 3 and `why.png` (reworked), `parts.md`, and the choice of loss 0.05.
 Tests: `tests/test_line_endings.py` 4 passed.
+Merge run of 09:35, 9 failures: main's own, not this branch's (docs only). 8 of them fail on a clean main (3c9c7e19) too, the ninth is in the run's red-main note: DRYFIRE-SIGN moved the shot loads (154 gr string 679.0 -> 656.5 N), the references are older. SHOT-SEAM repairs them.
 
 ## For Gabriel, in plain words
 If the bow is ever fired without a bolt, the cable gets pulled about 40 % harder than we told you: roughly 500 kg instead of 365. The old calculation took two shortcuts: the cam and the limb always move together, and all the stretch is in the string, none in the cable. Without those shortcuts the string stops the cam first, the cam bounces back, the string goes loose, and the cable has to stop the limb almost alone. In a normal shot the new calculation gives slightly less load than before (checked at the cord's everyday stiffness, EA 222.5 kN; normal shots get their own task).
