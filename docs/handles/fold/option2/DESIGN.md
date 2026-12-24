@@ -54,8 +54,8 @@ Knock 55.4 N m at the pin (400 N at the grip end, assumed, once). All parts 7075
 |---|---|---|---|
 | Bones at the lock, grip down | 207 MPa, u 0.45 | u 0.26 | simulated, one density |
 | Bolt, grip down | 199 MPa, u 0.43 | u 0.25 | simulated, one density |
-| Bones / bolt, folded | 164 / 173 MPa, u 0.36 / 0.38 | u 0.21 / 0.22 | simulated, one density |
-| Base and hub, grip down | 265 MPa, **u 0.58** (highest) | u 0.33 | simulated, converged |
+| Bones / bolt, folded | 164 / 179 MPa, u 0.36 / 0.39 | u 0.21 / 0.23 | simulated, one density |
+| Base and hub, grip down | 272 MPa, **u 0.59** (highest) | u 0.34 | simulated, converged |
 | Base and hub, folded, pressed on the bow | 220 MPa, u 0.48 | u 0.28 | simulated, converged |
 | Bones at the over-folding stop | 153 MPa, u 0.33 | - | simulated, converged |
 | Folding pin / three M6x20 | u 0.13 / 0.34 | - | hand calc., catalogue card |
@@ -66,7 +66,7 @@ Knock 55.4 N m at the pin (400 N at the grip end, assumed, once). All parts 7075
 
 ## Clearances (geometry, the finished 3D bodies)
 - Arm's sweep: 22.2 mm to the base and hub, 27.6 mm to the folded grip (rule: 2 mm; the concept's Button had 3.2).
-- No overlap above 0.5 mm3 locked, opening in tenths, or swinging every 5 degrees, except the 8 mm pin drawn in its 8 mm hole. The bones clear the bow by 0.58 mm from 3 degrees on.
+- No overlap above 0.5 mm3 locked, opening in tenths, or swinging every 5 degrees, except the 8 mm pin and the 6 mm stud drawn in holes of their own size. The bones clear the bow by 0.58 mm from 3 degrees on.
 
 ## Making it
 | Part | Material | Set-ups |
@@ -79,7 +79,19 @@ Knock 55.4 N m at the pin (400 N at the grip end, assumed, once). All parts 7075
 
 **Custom steel parts: none** (Gabriel 12-24). Every steel piece is bought as sold and none has to be shortened.
 
-12 set-ups in metal, 6 in wood. Inside corners of the outline are R5 to R15, R1.9 in the notches, R1.1 in the bolt, also between its ribs and nose, R1.9 at the ends of the front grooves and R0.8 along their floor, R2.5 at the foot of the hub, R2.5 where it runs into the base plate. Bought: dowels 8x24 (folding pin), 6x26 (stud) and 5x20 (springs), two springs of 7 N, M6x20 (3), M5x20 (3), M5x8 set screws (2). Mass 332 g in for 343 g out.
+12 set-ups in metal, 6 in wood. Bought: dowels 8x24 (folding pin), 6x26 (stud) and 5x20 (springs), two springs of 7 N, M6x20 (3), M5x20 (3), M5x8 set screws (2). Mass 336 g in for 343 g out.
+
+**Inside corners** (read from the export by `corners.py`: no sharp upright corner in any milled part, metal or wood):
+
+| Part | Radius in the corners the cutter goes round |
+|---|---|
+| Bones | groove R1.9 in front, R3 at the back; R0.8 along the groove's floor; windows R5; outline R4 to R15 |
+| Bolt | R1.1 in the spring slot and between ribs and nose, R2 where the back ribs start, R3 in its waist |
+| Base and hub | notches R1.9, corner under the thicker top R8, R4 beside the hub's foot, R1.2 where the back is cut free of the bow |
+| Core | bolt room R3 (12.3 mm deep, a 5 mm cutter from both sides), windows R5 |
+
+- **Where the hub runs into the base plate: R2.5 at the top and at the back of the plate's bottom, shrinking to R0.8 between.** The turning bones pass there 0.2 mm beside the hub and 0.5 mm off the plate, so more would touch them. Ball end mill.
+- Left as the cutter's own corner (floor against wall): the seats of the M6 heads, the foot of the bolt's ribs (the bones slide right on it), the step in the bones where the outer wood starts, the 0.1 mm step on the back of the base.
 
 **Grease is part of the design.** The bolt slides in 7075 grooves and its nose in the 7075 hub, both bare. Dry, aluminium tears on aluminium. Put paste grease (MoS2 or similar) on the ribs, grooves, nose and notches, break the edges, and look for scoring at each cleaning. The bolt slides under its springs only (15 N); the big forces come when it is home and still. Wear is not simulated.
 

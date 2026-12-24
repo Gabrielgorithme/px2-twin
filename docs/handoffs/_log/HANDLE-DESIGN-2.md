@@ -13,3 +13,8 @@
 - 7075 bolt, sharp corner between ribs and nose: 216 / 213 at 0.65 mm (`4c385b73052f2793`), 216 / 250 at 0.45 mm (`442e72b4a5de3b96`): the bones are converged, the bolt's corner was not, so it got R1.1.
 - First contact model of the folded base (whole face, 168 000 contact elements) ran out of time at 900 s; only the lower 13 mm touches, pressure is zero above z -4.
 - `fe.py --short` declares 280 s and 4 GB to Winder's queue; real times 140 to 410 s, 1.5 GB.
+
+## 2026-12-24, session 4 (rework)
+- First try of the hub's lower rounds as one variable fillet left a 0.05 mm edge at the plate's lower corner (GEOS simplifies a buffered outline by 1 % of the radius); gmsh's second-order optimiser crashed on it. `base_side` is now drawn with `round_corners`, exact arcs.
+- `corners.py` reads the GLB for sharp edges and the STEP for radii. The STEP has no part names: bodies are taken in the order of `PARTS`.
+- The outer wood's seam meshed with 15 mm facets that reached into the bone (a false 10 mm3 overlap); it is meshed with another algorithm now.

@@ -30,20 +30,21 @@ DIM = {
     "hub_half": 6.0, "bone_in": 6.2, "bone_neck_out": 12.2, "bone_grip_out": 10.2, "core_half": 6.15,
     "step_r": 55.0,                 # from the folding pin: the bone gets thinner and the outer wood starts
     # neck and tail of the bones
-    "bone_round_r": 13.5, "bone_round": 3.0, "arch_r": 15.0, "web_r": 11.0, "tail_len": 25.5, "tail_t": 9.0, "tail_r": 4.4, "tail_foot_r": 5.0,
+    "bone_round_r": 13.5, "bone_round": 3.0, "arch_r": 15.0, "web_r": 11.0, "neck_run_in": (30.0, 60.0, 6.5), "neck_to_r": 68.0, "tail_len": 25.5, "tail_t": 9.0, "tail_r": 4.4, "tail_foot_r": 5.0,
     "neck_under": ((-329.3, -32.9), (-306.6, -45.35)), "bow_edge": ((-320.75, -14.55), (-312.4, -20.45), (-310.0, -24.0)), "bow_corner_r": 5.0, "bow_edge_r": 4.0,
     # windows in the bones under the wood, u from-to, v from-to, web between them
     "window_uv": (64.0, 91.0, 6.0, 30.0), "window_web": 6.0, "window_corner_r": 5.0,
     # hub on the bow
-    "hub_r": 19.0, "root_r": 4.0, "foot_web_r": 2.5, "foot_web_len": 2.2, "root_top_z": 10.0, "root_side_r": 2.5,
+    "hub_r": 19.0, "root_r": 4.0, "root_top_z": 10.0,
+    "root_side_r": 2.5, "root_low_r": 0.8,      # where the hub runs into the plate: 2.5, shrinking to 0.8 where the tail of the bones swings past 0.5 mm off the plate
     # base plate
     "base_t": 9.0, "base_t_screws": 12.0, "base_z": (-7.0, 22.2), "base_half": 20.5, "base_out": 23.3, "base_low_half": 14.5, "base_corner_r": 5.0,
-    "m6_head_d": 11.0, "stop_screw_y": 8.7, "stop_screw_s": 19.6, "stop_screw_proud": 0.5, "base_edge_r": 3.0,
+    "m6_head_d": 11.0, "stop_screw_y": 8.7, "stop_screw_s": 19.6, "stop_screw_proud": 0.5, "base_edge_r": 4.5, "base_ramp_r": 8.0, "bow_corner_free_r": 1.1,
     # bolt (pins_thumb-bolt)
-    "bolt_deg_under_neck": 7.0, "nose_tip_r": 13.5, "nose_half": 3.4, "wedge_deg": 4.0, "slope_end_r": 21.0, "bolt_half": 4.0,
-    "bolt_wide_from_r": 39.5, "bolt_wide_half": 5.5, "bolt_end_r": 76.0, "rib_out": 8.1, "travel": 6.0, "deeper": 2.0, "notch_pocket": 0.8,
+    "bolt_deg_under_neck": 7.0, "nose_tip_r": 13.5, "nose_half": 3.4, "wedge_deg": 4.0, "slope_end_r": 22.08, "bolt_half": 4.0,
+    "bolt_wide_from_r": 39.5, "bolt_wide_half": 5.5, "bolt_end_r": 76.0, "bolt_corner_r": 3.0, "rib_wide_from_r": 41.0, "rib_step_r": 2.0, "rib_out": 8.1, "travel": 6.0, "deeper": 2.0, "notch_pocket": 0.8,
     "notch_r": 1.9, "notch_free": 0.5, "stud_r": 70.0, "stud_d": 6.0, "spring_window": (40.0, 64.5), "spring_window_half": 3.1, "dowel_r": 59.0, "dowel_d": 5.0,
-    "groove_half": (3.35, 6.0), "groove_out": 8.2, "groove_floor_r": 0.8, "rib_chamfer": 0.9,
+    "groove_half": (3.35, 6.0), "groove_out": 8.2, "groove_floor_r": 0.8, "groove_rear_r": 3.0, "room_r": 3.0, "rib_edge_r": 0.9,
     # front ribs: beside the hub, so the hub presses the bolt between them and not in front of them; a little narrower than the nose,
     # so a cutter coming from the side reaches the nose and the ribs
     "rib_from_r": 10.3, "rib_to_r": 39.5, "rib_front_half": 3.3, "rib_front_out": 9.6, "rib_front_round": 0.9, "rib_tip_r": 1.4, "rib_root_r": 1.1,
@@ -192,9 +193,10 @@ def neck_segments():
     tip1, tip2 = np.array(o) + s * D_["tail_len"], np.array(o) + s * D_["tail_len"] + n * D_["tail_t"]
     n1, n2 = (np.array(q) for q in D_["neck_under"])
     arch = meet(tip2, s, n1, n2 - n1)
-    g1, g2 = np.array(I.g(20, grip_at(20)[0])), np.array(I.g(34, grip_at(34)[0]))
+    u1, u2, sink = D_["neck_run_in"]                                 # past the web the neck sinks slowly into the grip's oval, so no step is left
+    g1, g2 = np.array(I.g(u1, grip_at(u1)[0])), np.array(I.g(u2, grip_at(u1)[0] + sink))
     web = meet(n1, n2 - n1, g1, g2 - g1)
-    return round_corners([(x0, z1, R), (*top, R), (*c3, D_["bow_edge_r"]), (*e2, 1.5), (*e3, D_["bow_corner_r"]), (-250.0, D_["top_z"], 0), (*I.g(60, 30), 0), (*I.g(60, grip_at(34)[0]), 0),
+    return round_corners([(x0, z1, R), (*top, R), (*c3, D_["bow_edge_r"]), (*e2, 1.5), (*e3, D_["bow_corner_r"]), (-250.0, D_["top_z"], 0), (*I.g(60, 30), 0), (*g2, 0),
                           (*web, D_["web_r"]), (*arch, D_["arch_r"]), (*tip2, D_["tail_r"]), (*tip1, D_["tail_r"]), (*foot, D_["tail_foot_r"])])
 
 
@@ -204,13 +206,23 @@ def bone_windows():
     w, r = D_["window_web"] / 2, D_["window_corner_r"]
     web = LineString([I.g(u0 - 5, v0 - 5), I.g(u1 + 5, v1 + 5)]).buffer(w)
     q = Polygon([I.g(u0, v0), I.g(u0, v1), I.g(u1, v1), I.g(u1, v0)]).difference(web)
-    return [g.buffer(-r / 2, 64).buffer(r / 2, 64) for g in q.geoms]
+    return [g.buffer(-r, 64).buffer(r, 64) for g in q.geoms]
 
 
 def stop_point():
     """Middle of the folded stop on the base plate's outer face (bow frame)."""
     o = P - M.N * (float(M.N @ P) - (I.FACE_D / math.hypot(*I.FACE_N) + D_["base_t"]))
     return o + M.S * D_["stop_screw_s"]
+
+
+def grip_back(u0, v1):
+    return Polygon([I.g(u0, -40), I.g(u0, v1), I.g(90, v1), I.g(90, -40)])
+
+
+def neck_reach(u0=15, v1=20):
+    """How far the neck's own outline is used: to the step, and at the back of the grip on to where it has sunk into the oval."""
+    R = Point(P)
+    return R.buffer(D_["step_r"], 128).union(R.buffer(D_["neck_to_r"], 128).intersection(grip_back(u0, v1)))
 
 
 @lru_cache(1)
@@ -226,11 +238,28 @@ def bolt_nose(tip=None, up=0.0, lo=0.0, end=22.0):
     return Polygon([at(tip, h(tip) + up), at(end, h(end) + up), at(end, -h(end) - lo), at(tip, -h(tip) - lo)])
 
 
+def rounded_both(q, k_in, k_out):
+    """Hollow corners rounded k_in, outer corners k_out."""
+    return q.buffer(k_in, 64).buffer(-k_in - k_out, 64).buffer(k_out, 64)
+
+
+def spring_room():
+    return strip(*D_["spring_window"], D_["spring_window_half"]).buffer(-1.1, 32).buffer(1.1, 32)
+
+
 @lru_cache(1)
 def bolt_side():
-    h, w, a, e, s = D_["bolt_half"], D_["bolt_wide_half"], D_["bolt_wide_from_r"], D_["bolt_end_r"], D_["slope_end_r"]
-    body = Polygon([at(s, h), at(a - 1.5, h), at(a, w), at(e, w), at(e, -w), at(a, -w), at(a - 1.5, -h), at(s, -h)])
-    return big(unary_union([bolt_nose(end=s + 0.01), body]).difference(strip(*D_["spring_window"], D_["spring_window_half"]).buffer(-1.1).buffer(1.1)))
+    h, w, a, e, s, k = D_["bolt_half"], D_["bolt_wide_half"], D_["bolt_wide_from_r"], D_["bolt_end_r"], D_["slope_end_r"], D_["bolt_corner_r"]
+    body = Polygon([at(s - 9, h), at(a - 1.5, h), at(a, w), at(e, w), at(e, -w), at(a, -w), at(a - 1.5, -h), at(s - 9, -h)])
+    body = rounded_both(body, k, k).intersection(strip(s, e + 1, 20))
+    return big(unary_union([bolt_nose(end=s + 0.01), body]).difference(spring_room()))
+
+
+def rear_rib():
+    """Side view of the two long shallow ribs; in front they run into the sides of the deep ones."""
+    h, w, a, e, k = D_["rib_front_half"], D_["bolt_wide_half"], D_["rib_wide_from_r"], D_["bolt_end_r"], D_["bolt_corner_r"]
+    q = Polygon([at(24, h - 0.1), at(a - w + h, h), at(a, w), at(e, w), at(e, -w), at(a, -w), at(a - w + h, -h), at(24, 0.1 - h)])      # 0.1 inside the deep rib at the front, or the two sides leave a hair step
+    return big(rounded_both(q, D_["rib_step_r"], k).intersection(strip(33, e + 1, 20)).difference(spring_room()))
 
 
 def notch(up, lo):
@@ -250,14 +279,16 @@ def screw_room():
 def bow_line(wide=False):
     """The bow's outline plus 0.02 mm: plate, hub and foot are all cut with this one line, so they stay flush with each other."""
     q = unary_union([near_bow(7.4), near_bow(17), near_bow(20.5)]).buffer(0.02).simplify(0.002)
-    return q.union(near_bow(24).intersection(box(-360, 17, -230, 40)).buffer(0.02)) if wide else q        # outside |y| 20.5 the bow stands out more above z 17.7
+    if not wide:
+        return q
+    k = D_["bow_corner_free_r"]                               # outside |y| 20.5 the bow stands out more above z 17.7: cut 0.1 mm free of it, corners round
+    return big(q.union(near_bow(24).intersection(box(-360, 17, -230, 40)).buffer(0.02))).buffer(-k, 64).buffer(k + 0.1, 64)
 
 
 def base_side(wide=False):
     z0, z1 = D_["base_z"]
     t, ts, k = D_["base_t"] - D_["stop_screw_proud"], D_["base_t_screws"], D_["base_edge_r"]
-    q = Polygon([M.face_pt(z0), M.face_pt(z1), M.face_pt(z1, ts), M.face_pt(9.0, ts), M.face_pt(4.0, t), M.face_pt(z0, t)])
-    q = q.difference(Point(*M.face_pt(z0, t)).buffer(k * 1.2).difference(q.buffer(-k, 64).buffer(k, 64)))        # its lower edge rounded, for the round at the foot of the tail
+    q = as_polygon(round_corners([(*M.face_pt(*c), r) for c, r in (((z0, -2.0), 0), ((z1, -2.0), 0), ((z1, ts), 0), ((9.0, ts), 0), ((4.0, t), D_["base_ramp_r"]), ((z0, t), k))]))
     return big(q.difference(bow_line(wide)))
 
 
@@ -273,8 +304,8 @@ def hub_side():
 
 def groove_strips():
     t, e = D_["travel"], D_["bolt_end_r"]
-    k = D_["groove_end_r"]
-    return [strip(D_["groove_from_r"], D_["rib_to_r"] + t + 0.5, D_["groove_half"][0]).buffer(-k, 64).buffer(k, 64), strip(D_["bolt_wide_from_r"] - 1.6 - D_["deeper"], e + t + 0.5, D_["groove_half"][1])]
+    k, j = D_["groove_end_r"], D_["groove_rear_r"]
+    return [strip(D_["groove_from_r"], D_["rib_to_r"] + t + 0.5, D_["groove_half"][0]).buffer(-k, 64).buffer(k, 64), strip(D_["bolt_wide_from_r"] - 1.6 - D_["deeper"], e + t + 0.5, D_["groove_half"][1]).buffer(-j, 64).buffer(j, 64)]
 
 
 def front_rib():
@@ -285,13 +316,6 @@ def front_rib():
 
 def groove_side():
     return unary_union(groove_strips())
-
-
-def foot_web():
-    """Side view of the round that joins the hub's sides to the bottom of the base plate, clear of the turning bones."""
-    z, k, n = D_["base_z"][0], D_["foot_web_r"], D_["foot_web_len"]
-    q = Polygon([M.face_pt(z, -1) + M.S, M.face_pt(z, n) + M.S, M.face_pt(z, n) - M.S * k, M.face_pt(z, -1) - M.S * k])
-    return big(q.difference(bow_line()))              # flush with the hub and the plate against the bow
 
 
 def stud_slot(d=0.3):
@@ -313,13 +337,16 @@ def window_side():
 def bolt_room():
     """What the core leaves free for the bolt over its whole way."""
     a, e = D_["bolt_wide_from_r"], D_["bolt_end_r"]
-    return unary_union([strip(10, a - 1.0 - D_["deeper"], 4.4), strip(a - 2.0 - D_["deeper"], e + D_["travel"] + 0.6, 5.9)])
+    k = D_["room_r"]
+    return unary_union([strip(10, a - 1.0 - D_["deeper"], 4.4), strip(a - 2.0 - D_["deeper"], e + D_["travel"] + 0.6, 5.9).buffer(-k, 64).buffer(k, 64)])
 
 
-def core_side():
-    """Wood between the bones: the piece in the grip and the one that fills the neck under the bolt."""
-    q = bone_side().difference(bolt_room()).difference(Point(P).buffer(D_["hub_r"] + 0.6, 128)).intersection(below(D_["wood_top_z"]))
+def core_side(whole=True):
+    """Wood between the bones: the piece in the grip and the one that fills the neck under the bolt. whole=False: only what
+    follows the neck's outline, with the bolt's room a hair small, because the solid is cut with the room itself."""
+    q = (bone_side() if whole else unary_union([as_polygon(neck_segments()).intersection(neck_reach()), bone_side().difference(grip_back(27, 6))])).difference(bolt_room() if whole else bolt_room().buffer(-0.05)).difference(Point(P).buffer(D_["hub_r"] + 0.6, 128)).intersection(below(D_["wood_top_z"]))
     q = q.difference(near_bow(17).buffer(0.5)).buffer(-0.6, 32).buffer(0.6, 32)
+    q = q if whole else q.intersection(neck_reach(26, 7))
     return unary_union([g for g in getattr(q, "geoms", [q]) if g.area > 60])
 
 

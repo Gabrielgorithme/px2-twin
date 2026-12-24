@@ -1,22 +1,22 @@
 {
  "lock_down": {
-  "key": "4ffa825a2fa653a7",
-  "peak_vm_MPa": 207.4,
-  "u_knock": 0.451,
-  "u_cocking": 0.262,
+  "key": "87b48c1feadf743e",
+  "peak_vm_MPa": 206.9,
+  "u_knock": 0.45,
+  "u_cocking": 0.261,
   "peak_at_B": [
    -324.9,
    6.9,
    -18.4
   ],
-  "converged": null,
+  "converged": false,
   "change_pct": null,
-  "max_disp_mm": 0.14,
+  "max_disp_mm": 0.136,
   "warnings": [],
   "parts": {
    "bone": {
-    "u_knock": 0.451,
-    "u_cocking": 0.262,
+    "u_knock": 0.45,
+    "u_cocking": 0.261,
     "highest_MPa_at_r_off_y": [
      [
       207.0,
@@ -25,15 +25,15 @@
       6.9
      ],
      [
-      191.0,
+      193.0,
       12.0,
       3.7,
       8.6
      ],
      [
-      167.0,
+      166.0,
       11.4,
-      5.1,
+      4.8,
       6.2
      ],
      [
@@ -43,7 +43,7 @@
       10.2
      ],
      [
-      156.0,
+      155.0,
       13.6,
       2.9,
       9.6
@@ -51,70 +51,62 @@
     ]
    },
    "bolt": {
-    "u_knock": 0.434,
-    "u_cocking": 0.251,
+    "u_knock": 0.401,
+    "u_cocking": 0.232,
     "highest_MPa_at_r_off_y": [
      [
-      199.0,
-      14.0,
-      3.4,
-      6.7
-     ],
-     [
-      185.0,
-      11.6,
-      3.4,
-      8.7
+      184.0,
+      13.3,
+      1.8,
+      5.7
      ],
      [
       183.0,
-      13.2,
-      1.5,
-      5.9
+      11.7,
+      2.9,
+      8.7
      ],
      [
-      155.0,
-      13.2,
-      -0.9,
-      5.8
+      157.0,
+      13.4,
+      -0.4,
+      5.6
      ],
      [
-      134.0,
-      11.8,
-      3.0,
-      6.2
+      148.0,
+      11.6,
+      3.4,
+      6.5
+     ],
+     [
+      127.0,
+      13.3,
+      -2.4,
+      5.7
      ]
     ]
    }
-  },
-  "shape": "final",
-  "note": "one density; bolt and bones 7075"
+  }
  },
  "lock_folded": {
-  "key": "9fa8b90b73a6273f",
-  "peak_vm_MPa": 172.6,
-  "u_knock": 0.375,
-  "u_cocking": 0.218,
+  "key": "1e645544959ada1d",
+  "peak_vm_MPa": 179.4,
+  "u_knock": 0.39,
+  "u_cocking": 0.226,
   "peak_at_B": [
-   -324.4,
-   5.9,
-   -25.3
+   -324.1,
+   5.7,
+   -25.1
   ],
-  "converged": null,
+  "converged": false,
   "change_pct": null,
-  "max_disp_mm": 0.136,
+  "max_disp_mm": 0.131,
   "warnings": [],
   "parts": {
    "bone": {
-    "u_knock": 0.357,
+    "u_knock": 0.358,
     "u_cocking": 0.207,
     "highest_MPa_at_r_off_y": [
-     [
-      164.0,
-      24.9,
-      7.3,
-      9.8
-     ],
      [
       164.0,
       11.7,
@@ -122,7 +114,13 @@
       8.6
      ],
      [
-      155.0,
+      163.0,
+      24.1,
+      7.2,
+      9.8
+     ],
+     [
+      154.0,
       8.9,
       -3.1,
       6.5
@@ -134,7 +132,7 @@
       6.2
      ],
      [
-      140.0,
+      139.0,
       25.0,
       7.4,
       7.8
@@ -142,60 +140,57 @@
     ]
    },
    "bolt": {
-    "u_knock": 0.375,
-    "u_cocking": 0.218,
+    "u_knock": 0.39,
+    "u_cocking": 0.226,
     "highest_MPa_at_r_off_y": [
      [
-      173.0,
-      13.1,
-      -2.5,
-      5.9
-     ],
-     [
-      157.0,
+      179.0,
       13.3,
-      -0.4,
+      -2.1,
       5.7
      ],
      [
-      143.0,
+      156.0,
       11.9,
-      -3.4,
-      8.5
+      -3.0,
+      8.4
      ],
      [
-      126.0,
+      153.0,
+      13.3,
+      -0.0,
+      5.7
+     ],
+     [
+      122.0,
       13.4,
-      1.8,
+      2.0,
       5.5
      ],
      [
-      109.0,
-      16.1,
+      116.0,
+      11.7,
       -3.4,
-      6.5
+      6.2
      ]
     ]
    }
-  },
-  "shape": "final",
-  "note": "one density; bolt and bones 7075"
+  }
  },
  "block_down": {
-  "key": "56c051d675f54ce0",
-  "peak_vm_MPa": 264.9,
-  "u_knock": 0.576,
-  "u_cocking": 0.334,
+  "key": "7fd5372fdd7fd4d6",
+  "peak_vm_MPa": 272.2,
+  "u_knock": 0.592,
+  "u_cocking": 0.343,
   "peak_at_B": [
-   -323.7,
+   -323.6,
    -6.3,
-   9.9
+   10.0
   ],
   "converged": true,
-  "change_pct": -2.0,
-  "max_disp_mm": 0.326,
-  "warnings": [],
-  "shape": "final"
+  "change_pct": -0.6,
+  "max_disp_mm": 0.327,
+  "warnings": []
  },
  "block_folded": {
   "key": "d6c439437b167123",

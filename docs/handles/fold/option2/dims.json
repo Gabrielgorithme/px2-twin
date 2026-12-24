@@ -13,6 +13,12 @@
   "bone_round": 3.0,
   "arch_r": 15.0,
   "web_r": 11.0,
+  "neck_run_in": [
+   30.0,
+   60.0,
+   6.5
+  ],
+  "neck_to_r": 68.0,
   "tail_len": 25.5,
   "tail_t": 9.0,
   "tail_r": 4.4,
@@ -53,10 +59,9 @@
   "window_corner_r": 5.0,
   "hub_r": 19.0,
   "root_r": 4.0,
-  "foot_web_r": 2.5,
-  "foot_web_len": 2.2,
   "root_top_z": 10.0,
   "root_side_r": 2.5,
+  "root_low_r": 0.8,
   "base_t": 9.0,
   "base_t_screws": 12.0,
   "base_z": [
@@ -71,16 +76,21 @@
   "stop_screw_y": 8.7,
   "stop_screw_s": 19.6,
   "stop_screw_proud": 0.5,
-  "base_edge_r": 3.0,
+  "base_edge_r": 4.5,
+  "base_ramp_r": 8.0,
+  "bow_corner_free_r": 1.1,
   "bolt_deg_under_neck": 7.0,
   "nose_tip_r": 13.5,
   "nose_half": 3.4,
   "wedge_deg": 4.0,
-  "slope_end_r": 21.0,
+  "slope_end_r": 22.08,
   "bolt_half": 4.0,
   "bolt_wide_from_r": 39.5,
   "bolt_wide_half": 5.5,
   "bolt_end_r": 76.0,
+  "bolt_corner_r": 3.0,
+  "rib_wide_from_r": 41.0,
+  "rib_step_r": 2.0,
   "rib_out": 8.1,
   "travel": 6.0,
   "deeper": 2.0,
@@ -102,7 +112,9 @@
   ],
   "groove_out": 8.2,
   "groove_floor_r": 0.8,
-  "rib_chamfer": 0.9,
+  "groove_rear_r": 3.0,
+  "room_r": 3.0,
+  "rib_edge_r": 0.9,
   "rib_from_r": 10.3,
   "rib_to_r": 39.5,
   "rib_front_half": 3.3,
@@ -232,7 +244,7 @@
   "screws_to_bolt_room_mm": [
    13.6,
    27.2,
-   69.0
+   69.3
   ],
   "girth_width_depth_mm": {
    "15": [

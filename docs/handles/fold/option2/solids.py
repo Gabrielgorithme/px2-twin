@@ -15,7 +15,7 @@ import trimesh
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-from shape import D_, DIM, DV, HERE, I, M, P, at, base_side, below, bolt_room, bolt_side, bone_side, bone_windows, core_side, folded, foot_web, front_rib, girth, grip_at, groove_side, groove_strips, hub_side, near_bow, neck_segments, pad_side, screw_at, stop_point, strip, stud_slot, window_side  # noqa: F401
+from shape import D_, DIM, DV, HERE, I, M, P, at, base_side, below, bolt_room, bolt_side, bone_side, bone_windows, core_side, folded, front_rib, girth, grip_at, groove_side, groove_strips, hub_side, near_bow, neck_reach, neck_segments, pad_side, rear_rib, screw_at, spring_room, stop_point, strip, stud_slot, window_side  # noqa: F401
 
 RHO = {"al7075": 2.81e-3, "steel": 7.85e-3, "screw": 7.85e-3, "dowel": 7.85e-3, "wood": 0.706e-3, "iglidur": 0.0}
 SHIFT = [float(DV[0] * D_["travel"]), 0.0, float(DV[1] * D_["travel"])]
@@ -136,9 +136,10 @@ def one_mesh(n):
 def bone(s, plain=False):
     """s 1 left, -1 right. plain: without the rounded edges (for the stress solve the sharp edge is the safe side)."""
     yi, yn, yg = D_["bone_in"], D_["bone_neck_out"], D_["bone_grip_out"]
-    a = both(exact_plate(neck_segments(), yi, yn), cyl(P, 2 * D_["step_r"], yi - 1, yn + 1))
+    a = both(exact_plate(neck_segments(), yi, yn), plate(neck_reach(), yi - 1, yn + 1))
     if not plain:
-        a, ROUND["bone at the neck, outer edge"] = rounded(a, yn, lambda x, z: True, D_["bone_round"])
+        a, ROUND["bone at the neck, outer edge"] = rounded(a, yn, lambda x, z: abs(math.hypot(x - P[0], z - P[1]) - D_["step_r"]) > 0.3, D_["bone_round"])      # not along the seam: there the outer wood is flush
+    a = cut(a, cut(cyl(P, 4 * D_["step_r"], yg, yn + 1), cyl(P, 2 * D_["step_r"], yg - 1, yn + 2)))        # outside the step only as thick as in the grip
     g = grip_block(D_["top_z"], yi, yg)
     a, _ = occ.fuse(a, both(g, grip_loft()))
     a = cut(a, *[groove_cutter(q, yi - 1, *k) for q, k in zip(groove_strips(), ((D_["groove_front_out"], D_["groove_front_floor_r"]), (D_["groove_out"], D_["groove_floor_r"])))], plate(stud_slot(), yi - 1, yn + 1), cyl(P, D_["pivot_d"], yi - 1, yn + 1),
@@ -196,12 +197,11 @@ def outer_wood(s):
 
 def core():
     """Wood between the bones, one piece: it goes round the front end of the bolt's room."""
-    h, R = D_["core_half"], Point(P).buffer(D_["step_r"], 128)
-    q = core_side()
-    a = [e for g in polys(q.intersection(R)) if g.area > 5 for e in plate(M.biggest(g), -h, h, 0.02)]      # it fills the neck under the bolt too
-    b = cut(both(grip_block(D_["wood_top_z"], -h, h), grip_loft()), *[plate(k, -h - 1, h + 1) for k in polys(bolt_room())])
+    h = D_["core_half"]
+    a = [e for g in polys(core_side(False)) if g.area > 5 for e in plate(M.biggest(g), -h, h, 0.02)]      # it fills the neck under the bolt too
+    b = both(grip_block(D_["wood_top_z"], -h, h), grip_loft())
     w, _ = occ.fuse(a, b)
-    return cut(w, *[plate(k, -h - 1, h + 1) for k in bone_windows()], *[cyl(c, D_["screw_d"] + 0.2, -h - 1, h + 1) for c in screw_at()], cyl(at(D_["dowel_r"]), D_["dowel_d"] + 0.2, -h - 1, h + 1))
+    return cut(w, *[plate(k, -h - 1, h + 1) for k in polys(bolt_room()) + bone_windows()], *[cyl(c, D_["screw_d"] + 0.2, -h - 1, h + 1) for c in screw_at()], cyl(at(D_["dowel_r"]), D_["dowel_d"] + 0.2, -h - 1, h + 1))
 
 
 def shield():
@@ -220,16 +220,23 @@ def shield():
 
 
 def root_rounds(b):
-    """Round where the hub runs into the front of the plate: its two sides and its top edge, above the reach of the turning bones (r 25.7)."""
+    """Round where the hub runs into the plate, one chain on each side and the edge on top. R2.5 where there is room; it shrinks to R0.8
+    round the plate's lower edge and up its front to z 5, where the tail of the folded bones comes to 0.2 mm of the hub and 0.5 mm of the plate."""
     occ.synchronize()
-    h, e = D_["hub_half"], []
+    h, big_, low = D_["hub_half"], D_["root_side_r"], D_["root_low_r"]
+    n = lambda p: float((np.array([p[0], p[2]]) - M.face_pt(0.0)) @ M.N)
+    tags, radii = [], []
     for _, t in gmsh.model.getEntities(1):
         x = gmsh.model.getBoundingBox(1, t)
-        m = np.array([(x[0] + x[3]) / 2, (x[2] + x[5]) / 2])
-        if x[1] > -h - 0.01 and x[4] < h + 0.01 and 8.4 < float((m - M.face_pt(0.0)) @ M.N) < 12.0 and 6 < m[1] < 13:
-            e.append(t)
-    assert len(e) == 3, e
-    return [n for n in occ.fillet([b[0][1]], e, [D_["root_side_r"]], removeVolume=True) if n[0] == 3]
+        lo, hi = gmsh.model.getParametrizationBounds(1, t)
+        a, m, c = (gmsh.model.getValue(1, t, [v]) for v in (lo[0], (lo[0] + hi[0]) / 2, hi[0]))
+        side = x[4] - x[1] < 0.01 and abs(abs(m[1]) - h) < 0.01
+        if x[1] < -h - 0.01 or x[4] > h + 0.01 or not 0.1 < n(m) < 12.0 or m[2] > 13 or m[2] < -8 or (not side and m[2] < 6) or float(np.linalg.norm(m[[0, 2]] - P)) < 14.5:
+            continue
+        r = lambda p: big_ if p[2] > 9.0 else low + (big_ - low) * max(0.0, 1.0 - n(p) / 4.0) if p[2] < 0 else low
+        tags.append(t), radii.extend((r(a), r(c)) if side else (big_, big_))
+        print("root", t, np.round(a, 2).tolist(), np.round(c, 2).tolist(), radii[-2:], flush=True)
+    return [e for e in occ.fillet([b[0][1]], tags, radii, removeVolume=True) if e[0] == 3]
 
 
 def fixed_block():
@@ -240,10 +247,6 @@ def fixed_block():
     hb = plate(M.biggest(hub_side()), -h, h)
     b, _ = occ.fuse(b, hb)
     b = root_rounds(b)
-    k, o = D_["foot_web_r"], M.face_pt(D_["base_z"][0], -4.0) - M.S * D_["foot_web_r"]
-    for s in (1, -1):                                             # round between the hub's sides and the bottom of the base
-        w = plate(foot_web(), *sorted((s * (h - 1), s * (h + k))))
-        b, _ = occ.fuse(b, cut(w, along_face(o, s * (h + k), 20, k)))
     for y in I.M6_Y:
         b = cut(b, along_face(M.face_pt(I.M6_Z, -2), y, 30, 3.3), along_face(M.face_pt(I.M6_Z, ts - 4.0), y, 30, D_["m6_head_d"] / 2))
     s = stop_point()
@@ -255,7 +258,8 @@ def fixed_block():
 def rib_root(s):
     """Round between a front rib's inner side and the front of the nose; it lies in the free depth of the hub's notch."""
     k, h, r1, y1 = D_["rib_root_r"], D_["rib_front_half"], D_["nose_tip_r"], D_["bone_in"]
-    b = plate(strip(r1 - k, r1 + 0.5, h), *sorted((s * (y1 - k), s * (y1 + 0.5))))
+    n = D_["nose_half"]                                        # as wide as the nose where it leaves it, as wide as the rib in front
+    b = plate(Polygon([at(r1 - k, h), at(r1, n), at(r1 + 0.5, n), at(r1 + 0.5, -n), at(r1, -n), at(r1 - k, -h)]), *sorted((s * (y1 - k), s * y1)))
     c, d = at(r1 - k, -h - 1), at(0, 1) - at(0, 0)
     return cut(b, [(3, occ.addCylinder(c[0], s * (y1 - k), c[1], d[0] * (2 * h + 2), 0, d[1] * (2 * h + 2), k))])
 
@@ -270,11 +274,11 @@ def bolt():
         k = [n for n in occ.fillet([k[0][1]], edges_at_y(k, y, lambda x, z: True), [D_["rib_front_round"]], removeVolume=True) if n[0] == 3]
         a, _ = occ.fuse(a, k)
         a, _ = occ.fuse(a, rib_root(s))
-    rib = M.biggest(q.difference(Point(P).buffer(D_["bolt_wide_from_r"] - 1.5, 128)))
-    c = D_["rib_chamfer"]
-    a, _ = occ.fuse(a, plate(rib, -e + c, e - c))
-    k = rib.buffer(-c, join_style=2)                              # the ribs' edges are broken, clear of the round in the groove
-    a, _ = occ.fuse(a, plate(k, -e, e))
+    for s in (1, -1):                                     # rear ribs, their edges rounded clear of the round in the groove
+        k = plate(rear_rib(), *sorted((s * h, s * e)))
+        outer = lambda x, z: spring_room().distance(Point(x, z)) > 0.1
+        k = [n for n in occ.fillet([k[0][1]], edges_at_y(k, s * e, outer), [D_["rib_edge_r"]], removeVolume=True) if n[0] == 3]
+        a, _ = occ.fuse(a, k)
     return cut(a, cyl(at(D_["stud_r"]), D_["stud_d"], -e - 1, e + 1))
 
 
@@ -343,10 +347,10 @@ def begin(name="o"):
     gmsh.model.add(name)
 
 
-def mesh_of(body, size=5.0, curv=28):
+def mesh_of(body, size=5.0, curv=28, skip=0):
     """Triangles of one body, fine enough to look smooth."""
     occ.synchronize()
-    for algo, c, lo in ((6, curv, 0.15), (5, curv, 0.15), (1, curv, 0.1), (6, 24, 0.1), (1, 20, 0.3)):      # the mesher refuses some round faces
+    for algo, c, lo in ((6, curv, 0.15), (5, curv, 0.15), (1, curv, 0.1), (6, 24, 0.1), (1, 20, 0.3))[skip:]:      # the mesher refuses some round faces
         gmsh.option.setNumber("Mesh.Algorithm", algo)
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", c)
         gmsh.option.setNumber("Mesh.MeshSizeMax", size)
@@ -405,7 +409,7 @@ def parts_run(only=None):
             m.update_faces(m.nondegenerate_faces())
             m.fix_normals()
         else:
-            m = mesh_of(b)
+            m = mesh_of(b, *((2.0, 60, 1) if n == "wood left" else ()))      # finer: long facets on its seam reached into the bone 0.3 mm away
         gmsh.finalize()
         ok = m.is_volume and abs(m.volume / v[0] - 1) < 0.01
         m.export(W / f"{n}.stl")
