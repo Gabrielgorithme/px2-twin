@@ -57,7 +57,32 @@ def cases():
     return c
 
 
+def more():
+    """Second batch: the holding hand alone, the lever arm alone, the forearm-turn limit, a lighter stroke, search noise."""
+    c = []
+    add = lambda group, **k: c.append(dict(group=group, **k))
+    for post in ALL:
+        add("nose", hold="nose", posture=post)
+    for post in FREE:
+        for lim in (80, 100):
+            for k in (dict(hold="today"), dict(hold="bar"), dict(fold=130), dict(fold=150), dict(fold=170)):
+                add("turn", posture=post, turn=lim, **k)
+    for post in ("level", "nose down", "on its side"):
+        for f in range(110, 191, 10):
+            add("again", fold=f, posture=post, seeds=[2, 3, 4, 5])
+        for k in (*[dict(fold=f) for f in range(110, 201, 10)], dict(hold="today"), dict(hold="bar")):
+            add("holding hand alone", posture=post, nolever=1, **k)
+        for k in (dict(fold=150), dict(hold="today")):
+            add("lever arm alone", posture=post, nohold=1, **k)
+            for sc in (0.7, 0.85):
+                add("lighter", posture=post, scale=sc, **k)
+    for k in (dict(fold=150), dict(hold="today")):
+        add("hip wide", posture=ALL[-1], wide=1, **k)
+    return c
+
+
 def one(c):
+    A.ANG["pron"] = A.ANG["sup"] = float(c.get("turn", 60))
     A.NEUTRAL, A.MAX["rad"], A.MAX["uln"], A.SHARE_OK = c.get("neutral", 70.0), c.get("wrist", 8.0), 7.5, c.get("ok", 0.5)
     A.COM_DOWN = np.array([-228.1 + c.get("comx", 0), 0.0, 2.3])
     kw = {}
@@ -67,6 +92,10 @@ def one(c):
         kw["scale"] = 119.0 / 88.4
     if "limit" in c:
         kw["limit"] = float(c["limit"])
+    if "scale" in c:
+        kw["scale"] = c["scale"]
+    if "nohold" in c:
+        kw["hold_free"] = True
     if "nolever" in c:
         kw["lever_free"] = True
     y = np.array([0.0, 1.0, 0.0])
@@ -86,14 +115,17 @@ def one(c):
     if "pitch" in c:
         b = list(A.POST["level"]["b"])
         b[4] = (c["pitch"] - 2, c["pitch"] + 2)
-    best = min((A.search(G, h, c.get("size", "median"), c["posture"], seed=s, bounds=b, **kw) for h in gs for s in (0, 1)),
+    if "wide" in c:
+        b = [(-40, 400), (-340, -40), (-600, -250), *A.POST[c["posture"]]["b"][3:]]
+    best = min((A.search(G, h, c.get("size", "median"), c["posture"], seed=s, bounds=b, **kw) for h in gs for s in c.get("seeds", (0, 1))),
                key=lambda r: r["cost"])
     best["hand_B"] = np.round(G, 1).tolist()
     return {**c, "r": best}
 
 
 if __name__ == "__main__":
-    cs = cases()
+    second = "--more" in sys.argv
+    cs = more() if second else cases()
     if "--only" in sys.argv:
         g = sys.argv[sys.argv.index("--only") + 1].split(",")
         cs = [c for c in cs if c["group"] in g]
@@ -106,5 +138,5 @@ if __name__ == "__main__":
             out.append(r)
             if i % 20 == 0:
                 print(f"{i}/{len(cs)} {time.time() - t:.0f} s", flush=True)
-    (A.HERE / "cases.json").write_text("[\n" + ",\n".join(json.dumps(r) for r in out) + "\n]\n", encoding="utf-8", newline="\n")
+    (A.HERE / ("cases2.json" if second else "cases.json")).write_text("[\n" + ",\n".join(json.dumps(r) for r in out) + "\n]\n", encoding="utf-8", newline="\n")
     print(f"done {len(out)} in {time.time() - t:.0f} s")

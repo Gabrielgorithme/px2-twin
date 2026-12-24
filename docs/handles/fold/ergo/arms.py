@@ -203,7 +203,7 @@ def rot(yaw, pitch, roll):
     return mk((cy, -sy, z), (sy, cy, z), (z, z, o)) @ mk((cp, z, sp), (z, o, z), (-sp, z, cp)) @ mk((o, z, z), (z, cr, -sr), (z, sr, cr))
 
 
-def evaluate(X, G, g, sz, post, thumb_lever, detail=False, rfrac=RFRAC, off=None, alpha=ALPHA, limit=HAND_CAP, scale=1.0, lever_free=False):
+def evaluate(X, G, g, sz, post, thumb_lever, detail=False, rfrac=RFRAC, off=None, alpha=ALPHA, limit=HAND_CAP, scale=1.0, lever_free=False, hold_free=False):
     """X (N, 8): hand x, y, z, yaw, pitch, roll, elbow swing, hand round the grip. Worst share for each row."""
     N, brace = len(X), post.get("brace")
     R = rot(X[:, 3] * RAD, X[:, 4] * RAD, X[:, 5] * RAD)
@@ -212,7 +212,8 @@ def evaluate(X, G, g, sz, post, thumb_lever, detail=False, rfrac=RFRAC, off=None
     ys = sz["biac"] / 2 - 35
     SR, SL = np.array([0, -ys, -30.0]), np.array([0, ys, -30.0])
     gw, fx = R @ g, R[:, :, 0]
-    H = arm(-1, SR, G0, gw, X[:, 6], sz, psi=X[:, 7], ref=fx)
+    # "round the grip" is counted from the bow's forward direction, or from its up direction when the grip itself points forward
+    H = arm(-1, SR, G0, gw, X[:, 6], sz, psi=X[:, 7], ref=R[:, :, 2] if abs(g[0]) > 0.98 else fx)
     pB, tB, nB = lever(alpha)
     h = stroke(alpha) * scale
     A = len(alpha)
@@ -254,11 +255,12 @@ def evaluate(X, G, g, sz, post, thumb_lever, detail=False, rfrac=RFRAC, off=None
     kbest = lev.argmin(-1)
     levb = np.take_along_axis(lev, kbest[..., None], -1)[..., 0]
     levb = levb * 0 if lever_free else levb          # lever_free: judge the holding arm alone
+    hold = hold * 0 if hold_free else hold            # hold_free: judge the lever arm alone
     tot = np.maximum(hold, levb)
     pick = (tot + 0.05 * (hold + levb) + 0.1 * np.abs(fr) * rmax[:, None] / limit).argmin(-1)
     J = np.take_along_axis(tot, pick[..., None], -1)[..., 0]
     ah = angles(H)
-    J1 = np.maximum(J.max(1), np.max(np.stack(list(ah.values())), 0))
+    J1 = J.max(1) if hold_free else np.maximum(J.max(1), np.max(np.stack(list(ah.values())), 0))
     # the bow and arms stay out of the body
     hh = np.max(np.stack([in_boxes(toB(H["w"] + t * (H["e"] - H["w"]))) for t in (0.1, 0.4, 0.7, 1.0)]), 0)
     pen = hh + front(H["w"], 30) + front(G0, 60) + (0 if brace else front(bw, 40)) + front(H["e"], -40) + H["over"]
@@ -298,7 +300,7 @@ def evaluate(X, G, g, sz, post, thumb_lever, detail=False, rfrac=RFRAC, off=None
 def search(G, g, size="median", posture="level", seed=0, start=None, gens=70, n=40, bounds=None, **kw):
     """Differential evolution over the posture; both ways of taking the lever's bar are tried."""
     sz, post = SIZE[size], POST[posture]
-    b = np.array((bounds or post["b"]) + [(-0.6, 2.0), (-1.6, 1.6)], float)
+    b = np.array((bounds or post["b"]) + [(-0.6, 2.0), (-3.1, 3.1) if abs(g[0]) > 0.98 else (-1.6, 1.6)], float)
     best = None
     for thumb in (1, -1):
         rng = np.random.default_rng(seed)
