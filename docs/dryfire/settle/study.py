@@ -47,7 +47,23 @@ OPTIONS = {"as is": {}, "cable 12 strands": dict(split=(S, C * 12 / 14)), "cable
            "knob on a 3e6 N/m seat": dict(k_post=3e6), "2 g on the string's middle": dict(nock_add_kg=0.002), "4 g on the string's middle": dict(nock_add_kg=0.004),
            "string 2 mm shorter per half": dict(dl_string=-0.002), "string 2 mm longer per half": dict(dl_string=0.002),
            "cam inertia x 1.5": dict(cam=(0.02145, 1.09e-5, -0.0054, 0.0014))}
+REAL_CORDS = (170.2 / 222.5, 238.3 / 222.5)  # string, cable: share of EA
+
+
+def moved(f: float) -> tuple[float, float]:
+    """A share f of the cable's stretch lent to the string, the total stiffness seen by the limb (cam in balance) kept."""
+    a, b = 230.07 / REAL_CORDS[0], R2**2 * 166.85 / REAL_CORDS[1]
+    return 230.07 / (a + f * b), REAL_CORDS[1] / (1 - f)
+
+
+# the older model's two changes, one at a time and together: the cam tied, and the cable's stretch lent to the string
+SEPARATE = {"soft string, cam free": dict(split=OLD["split"]),
+            "cam tied, real cords": dict(tie_phi=TP), "cam tied 10x softer, real cords": dict(tie_phi=TP / 10),
+            "older model's ties, real cords": {k: v for k, v in OLD.items() if k != "split"},
+            "cam tied, soft string": dict(tie_phi=TP, split=OLD["split"]),
+            **{f"cam free, {f:.0%} of the cable's stretch in the string": dict(split=moved(f), dt=0.02e-6 * (1 - f) ** 0.5) for f in (0.5, 0.8, 0.95)}}
 GROUPS: dict[str, dict[str, dict]] = {
+    "separate": SEPARATE,
     "mesh": {"base": {}, "pieces 5 mm": dict(h_cord=5e-3), "pieces 1.7 mm": dict(h_cord=1.7e-3, dt=0.035e-6),
              "limb 12": dict(n_limb=12), "limb 36": dict(n_limb=36, dt=0.02e-6), "half step": dict(dt=0.025e-6),
              "groove x 0.3": dict(hc=1.5e10), "groove x 2": dict(hc=1e11)},

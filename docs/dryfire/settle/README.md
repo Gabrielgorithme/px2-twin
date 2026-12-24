@@ -31,17 +31,23 @@ The one review by a second reader found no error above 5 %. It found the knob sp
 | Cable end on a 1e7 / 3e6 N/m spring | 4531 / 3894 |
 | Bearing friction 0.15 / limb loss 0.05 / tip +5 g | 4816 / 4896 / 4904 |
 
-## 3. Why the older two differ: one motion at a time (`why.png`)
-| Tied or freed | Cable, N |
-|---|---|
-| Nothing tied | 4903 |
-| Tip held on its slow path, cam free | 4897 |
-| Limb's mass put on the tip | 4639 |
-| Cam without its own turning inertia | 4531 |
-| Tip free, cam forced to turn with the limb | 3751 |
-| Everything tied, as in the older model | 3789 (its own answer: 3585) |
+## 3. Why the older two differ (`why.png`, `why.json`)
+The older 3585 N model makes **two** changes to the bow, and they belong together (`px2_twin/sims/shot_dynamics/model.py`: "the primary half in series with its cable"): it **ties the cam to the limb**, as if the cable could not stretch, and it **lends the cable's stretch to the string**, whose stiffness drops to 21 % of its real value (0.160 against 0.765 of EA). Same inputs as section 2, one change at a time:
 
-Only the cam's turning matters. The string stops the cam first. A free cam then swings back about 7 deg, the string goes nearly slack, and the cable alone stops the limb. The older model forced the cam to keep turning with the limb, so string and cable shared the stop. Nothing in the bow forces that. The tied rows are read from the cam's moment balance (0.12 ms mean) and land 6 % from 3585 N: the mechanism is reproduced, not the older code's exact number.
+| Cam | Cords | Cable, N | String then, N | Cam's own inertia adds to the cable, N | Limb's give against the real bow (hand) |
+|---|---|---|---|---|---|
+| free | real (this model) | **4903** | 560 | +2920 | 1 |
+| free | string softened | **3811** | 990 | +990 | 1.80 |
+| tied | real | **7511** (8151 with a 10x softer tie, 7662 with the tip's path tied too) | 3400 | -1460 | 0.21 |
+| tied | string softened (older model) | **3751** (3789 with the tip's path tied too; its own answer 3585) | 1670 | -790 | 1.01 |
+
+- **Neither change alone is "the" reason.** Softening the string alone gives nearly all of the drop; tying the cam alone raises the load. Each alone also gives the limb the wrong total stiffness (last column), which explains most of 3811 and 7511: force goes about with 1 / sqrt(give), so 3660 and 10700 N expected from it. Only the pair keeps the bow's total stiffness, and only the pair is the older model.
+- **At the right total stiffness**, cam free, the cable's stretch moved step by step into the string: 0 / 50 / 80 / 95 % gives 4903 / 5101 / 4672 / 4425 N. Tying the cam as well gives 3751 N. So of the 1150 N gap about 480 N comes with the misplaced stretch and about 670 N with the last step to a fully tied cam. This split depends on the order of the steps; the total does not.
+- **What happens in the bow** (first and last rows): with its real stiffness the string stops the cam at 6.4 ms, before the limb has stopped. The cable can stretch, so the cam swings back 7 deg, the string goes nearly slack, and the cable must hold the limb and turn the cam round again. In the older model cam and limb stop together: the string still pulls 1670 N at the peak and the cam's inertia takes load off the cable.
+- **Which one to believe:** the real cable stretches itself and nothing ties the cam to the limb, so both older changes are simplifications the bow does not have. The free model needs neither.
+
+The tied rows' cable is read from the cam's moment balance (0.12 ms mean). They land 5-6 % from 3585 N: the assumptions are reproduced, not the older code's exact number.
+Other single changes to the free model: tip held on its slow path 4897 N; limb's mass put on the tip 4639 N; cam without its own turning inertia 4531 N.
 
 ![why](why.png)
 
@@ -85,4 +91,4 @@ No measured dry fire and no measured compound cable force found. Normal shots of
 No cheap change brings the metal parts to the 0.85 target and keeps the bow as it is.
 
 ## 7. Part solves (`parts_fe.json`, table in `parts.md`)
-Models unchanged from `docs/cam_tracks/run.py`, `docs/dryfire/clamp_bore/bore.py` and `docs/tens_resolve/slot_nose/cases.py`; only the loads move. The shapes are the ones those tasks read from his CAD; no new CAD read-back was made. The clamp's own next mesh (0.22 mm) failed in the mesher, so 0.28 mm is the second one. The spot of 0.5 % strain 0.15 mm under the dent's rim seen by DRYFIRE-SIGN disappears on it.
+Models unchanged from `docs/cam_tracks/run.py`, `docs/dryfire/clamp_bore/bore.py` and `docs/tens_resolve/slot_nose/cases.py`; only the loads move. The shapes are the ones those tasks read from his CAD; no new CAD read-back was made. The clamp's own next mesh (0.22 mm) failed in the mesher, so 0.28 mm is the second one. The spot of 0.5 % strain 0.15 mm under the dent's rim seen by DRYFIRE-SIGN disappears on it. The mouth of the cap's bore yields on both: 0.289 / 0.278 % permanent strain, over 0.1 % down to 2.4 mm deep.
