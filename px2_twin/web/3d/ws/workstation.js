@@ -537,19 +537,19 @@ async function onPayload(P) {
   W.held = holdRangeGaps(P);
   W.chs = readChannels(P);
   W.lastIdx = null;
+  const req = P.twin_request || {};
+  const key = JSON.stringify([req.build, req.bolt_gr, req.dry_fire, req.ea_kN, !!req.smooth]);
+  if (key !== W.denseKey) W.dch = null; // TWINCODE-2: another run's dense curves never stand under this one's numbers
   stripLanes();
   physPlots();
   fillStrip();
   fillPhys();
   renderStatic();
   if (W.live) onLive(W.live); // TOY-2D: a new answer during Play: the windows show Play's state again at once
-  const req = P.twin_request || {};
-  const key = JSON.stringify([req.build, req.bolt_gr, req.dry_fire, req.ea_kN]);
   if (key !== W.denseKey && !params.has("nodense")) {
     W.denseKey = key;
-    W.dch = null;
     try {
-      const D = await getJSON("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ build: req.build, bolt_gr: req.bolt_gr, dry_fire: req.dry_fire, ea_kN: req.ea_kN, n: null, include_shapes: false, ringdown: !!req.ringdown }) });
+      const D = await getJSON("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ build: req.build, bolt_gr: req.bolt_gr, dry_fire: req.dry_fire, ea_kN: req.ea_kN, n: null, include_shapes: false, ringdown: !!req.ringdown, smooth: !!req.smooth }) });
       if (W.denseKey !== key) return;
       W.D = D;
       W.dch = readChannels(D);
@@ -560,6 +560,7 @@ async function onPayload(P) {
       document.body.dataset.wsDense = "1";
     } catch (err) {
       console.warn(`TWIN-UI dense traces: ${err}`);
+      if (W.denseKey === key) W.denseKey = null; // asked again with the next answer; until then the answer's own samples
     }
   }
 }

@@ -63,7 +63,7 @@ const RO_LIVE = [
   ["strain", "limb strain"], ["E", "stored"], ["pF", "iglidur front"], ["Nns", "nut on sear"], ["Nst", "sear on trigger"],
   ["t", "since release"], ["v", "bolt speed"],
 ];
-const HOLDER = { brace: "string at brace", hooks: "string on the hooks", "hooks+nut": "hooks + nut", nut: "nut holds the string", free: "string free (shot)" };
+const HOLDER = { brace: "string at brace", carriage: "string on the hooks", hooks: "string on the hooks", "hooks+nut": "hooks + nut", nut: "nut holds the string", free: "string free (shot)" };
 
 // OLD-BOW-MARK: gap = { build, off_by, seat_mm } of a build whose two cocking calculations do not meet
 const CURRENT_BUILD = "p2_sized";
@@ -192,6 +192,7 @@ export class Play2D {
       this.gen = payload.resetGen ?? 0;
       for (const t of Object.values(this.tr)) t.clear();
       this.shotTr = null;
+      this.shotKey = null; // TWINCODE-2: the same bolt shot again draws its curves again
     }
     if (toy && !this.latchSet) this.setLatchPlot(toy);
     // sections: the live sample, the live effort (Play's block, never the timeline's), no timeline index

@@ -1252,6 +1252,20 @@ function renderForceFamilies() {
 const shownFrame = () => S.toyFrame || S.cur?.frame || null;
 const shownExtra = () => (S.toyFrame ? S.toyExtraForces : S.extraForces);
 
+// TWINCODE-2: the panels that say which arrows there are followed the timeline's cursor only: through Play, and after it,
+// they spoke of another state. Written again only when what they say changes
+function syncForcePanels() {
+  const f = overlays.state.forces, fr = shownFrame();
+  const fams = new Set([...(fr?.forces || []), ...(fr?.valueOnly || [])].map((x) => familyOf(x.key)));
+  for (const x of shownExtra() || []) fams.add(x.family);
+  const sig = `${f.ok}|${overlays.groups.forces.visible}|${[...fams].sort()}`;
+  if (sig === S._forcePanels) return;
+  S._forcePanels = sig;
+  buildOverlayToggles();
+  renderForceFamilies();
+  renderLegend();
+}
+
 function setForceFamily(key, on) {
   if (on) S.forceFamiliesOff.delete(key);
   else S.forceFamiliesOff.add(key);
@@ -1639,7 +1653,14 @@ function setU(u) {
     });
     if (S.effortOn || S.feStressOn) perf.time("setU.refreshEffort", () => refreshEffort({ hooks: !!S._legacyDoubleHook }));
   }
-  perf.time("setU.renderLegend", () => renderLegend());
+  perf.time("setU.renderLegend", () => {
+    renderLegend();
+    if (S._forcePanels) { // Play has written them: the timeline's again
+      S._forcePanels = null;
+      buildOverlayToggles();
+      renderForceFamilies();
+    }
+  });
   perf.time("setU.hooks", () => runHooks("frame", S));
   shadowDirty();
   draw();
@@ -1666,6 +1687,7 @@ function applyLive(payload, opts = null) {
     S.toyExtraForces = computeExtraForces(frame, payload.samples[0]); // the hand arrow, placed from the live sample
     S.toyFrame = frame;
     overlays.update(overlayCtx());
+    syncForcePanels();
   });
   shadowDirty();
   if (fast && opts.now) drawNow();
