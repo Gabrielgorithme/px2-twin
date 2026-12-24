@@ -42,16 +42,17 @@ Between 30 and 90 mm down: 27.3 to 28.1 wide, 111 to 114 around. Room for the ha
 
 | Part, case | Peak | u | Label |
 |---|---|---|---|
-| Handle half, folded, knocked further | 229 MPa | **0.50** | simulated, two meshes, +2.9 % |
-| Handle half, folded, pulled open (cocking's way) | 220 MPa | **0.48** | simulated, one density |
-| Handle half, lowered, knocked rearward | 284 MPa | **0.62** | simulated, one density |
-| Cover, down / folded, back face held | 186 / 182 MPa | **0.40 / 0.40** | simulated, not converged (+16 / +18 %) |
-| Cover held only by its screws (worst case, screws loose) | 394 MPa in one sharp spot, 285 at 1 mm | **0.86**, 0.62 | simulated, not converged (+28 %) |
+| Handle half, folded, knocked further | 229 MPa | **0.50** | simulated, +2.9 % between meshes, before the pocket's floor round (215 after it, one mesh) |
+| Handle half, folded, pulled open (cocking's way) | 219 MPa | **0.48** | simulated, one density |
+| Handle half, lowered, knocked rearward | 233 MPa | **0.51** | simulated, +0.4 % between meshes |
+| Neck under the bow's lower corner: lowered / folded, knocked further / folded, pulled open | 210 / 132 / 136 MPa | **0.46** / 0.29 / 0.30 | simulated, +2.0 / +1.6 / +0.9 % between meshes |
+| Cover, down / folded, back face held | 186 / 182 MPa | **0.40 / 0.40** | simulated, not converged (+16 / +18 %), wheel edge then R0.8, now R2 |
+| Cover held only by its screws (worst case, screws loose) | 394 MPa in one sharp spot, 285 at 1 mm | **0.86**, 0.62 | simulated, not converged (+28 %), wheel edge then R0.8 |
 | Steel lock bar, bending | 281 MPa of 370 | **0.76** | hand calc. |
 
 - **Cover:** tightened screws keep it closed up to 172 N m (concept, hand calc.), so the held case is the normal one. The sharp spot is where the R3 foot beside the middle screw stops square: **blend it in the CAD and solve again.** Without the foot it was 497 MPa.
-- **Bow's lower corner** (the catalogue's weak spot, 575 MPa on two 4 mm plates): 182 MPa here folded, 284 lowered (u 0.62, the halves' worst place). The walls are 6.6 mm and the corner has R5. Tail root 20 MPa.
-- Both tails must touch the cover together within 0.1 mm: finish them in one clamping. One half alone would see 458 MPa folded, just under yield, and 567 lowered, over it (scaled): the bar has to bear on both halves.
+- **Bow's lower corner** (the catalogue's weak spot, 575 MPa on two 4 mm plates): 210 MPa here at worst. The walls are 6.6 mm, the corner has R5 and the pocket for the wheel has an R3 floor round (6 mm ball end mill). **Keep that round:** with a sharp floor the same spot passed yield (469 MPa, still rising). The halves' highest stress is now inside, at the window under the wood; the tails see about 107 MPa (one density).
+- Both tails must touch the cover together within 0.1 mm: finish them in one clamping. One half alone would see twice the stress: 458 MPa folded and 467 lowered (scaled), at yield (460). So the bar has to bear on both halves too.
 - Thinnest metal: neck walls 6.6 mm (concept 6.5), cover 12 mm across the screws (concept 12); lightly loaded skins 1.3 to 1.5 mm. Wood 3.5 mm or more (geometry).
 
 ## Clearances (geometry, 58 poses against 71 bow parts)
@@ -61,7 +62,7 @@ Arm's sweep to the folded handle 28.6 mm, to the cover 20.2 mm (limit 2). Folded
 3-axis only, about 16 to 18 set-ups (estimate): halves 2 + 2, cover 4, bar 2, arm 2, ledge 1 to 2, wood 2 + 2. Nine made parts. Bar from 6 x 6 key steel, garage work.
 
 ## Good and bad
-- **Good:** the slimmest grip that still covers the metal; nothing sticks out at the side; strong in both positions.
+- **Good:** the slimmest grip that still covers the metal; nothing sticks out at the side; the halves stay at u 0.51 or less in both positions when they share the load.
 - **Good:** one-thumb release that a sliding or pressing hand shuts, never opens.
 - **Bad:** right thumb only, and folded the ledge sits at the little finger's end: turn the hand round, or use the other one, to lower the grip; the wedge must be fitted by hand and can stick after a hard slam; the halves have curved outsides, the longest milling of this kind.
 
