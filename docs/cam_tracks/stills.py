@@ -58,7 +58,11 @@ def shot(m, back, col=None, size=(700, 780)):
 
 def card(tag, out):
     F = lambda n: ImageFont.truetype("arial.ttf", n)  # noqa: E731
+    import gmsh
+    put = gmsh.option.setNumber                                         # 36 facets a turn are enough at this size, and mesh in a fraction of the time
+    gmsh.option.setNumber = lambda k, v: put(k, 36 if k == "Mesh.MeshSizeFromCurvature" else v)
     a, b = stills.mesh("f4"), stills.mesh(tag)
+    print("meshed", len(a[1]), len(b[1]), flush=True)
     c = colours(a, tag)
     im = Image.fromarray(np.vstack([np.hstack([shot(a, k, c), shot(b, k)]) for k in (False, True)]))
     g = Image.new("RGB", (1400, 1560 + 230), "white")
