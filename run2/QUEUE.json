@@ -1629,18 +1629,43 @@
    "audit": "full"
   },
   {
+   "id": "CAM-TRACKS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 7,
+   "deps": [
+    "CAM-FLOW"
+   ],
+   "dep_reason": {
+    "CAM-FLOW": "the shape and cutter paths it checks"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The smooth cam: groove only where the string or cable needs it",
+   "spec": "run2/specs/CAM-TRACKS.md",
+   "acceptance": [
+    "Every stretch of groove has a named reason, the unnecessary ones are filled, cords clear by 0.2 mm in every pose, dry fire and shot at least as strong as f4 on two densities, one picture for him."
+   ],
+   "est_h": 2.5,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
    "id": "CAM-FLOW-CAD",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
-   "priority": 5,
+   "priority": 6,
    "deps": [
     "CAM-FLOW",
+    "CAM-TRACKS",
     "SKETCH-INTENT"
    ],
    "dep_reason": {
     "CAM-FLOW": "the shape Gabriel says yes to",
-    "SKETCH-INTENT": "the way to draw it so he can edit it"
+    "SKETCH-INTENT": "the way to draw it so he can edit it",
+    "CAM-TRACKS": "the final shape, with groove only where it is needed"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "The smooth cams drawn in his CAD with few, named dimensions",
@@ -1727,6 +1752,116 @@
    "est_h": 5,
    "mem_class": "light",
    "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-CONCEPT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 6,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, the mechanics: several ways, with thicknesses, how it snaps shut and stays snug",
+   "spec": "run2/specs/HANDLE-CONCEPT.md",
+   "acceptance": [
+    "Every job of the parts it replaces is kept; each structural part has its load, needed and chosen thickness and margin; at least three complete mechanisms on one shared interface, latch and stops without play in both positions, compared; one picture for him."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-1",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 1: stays closest to today",
+   "spec": "run2/specs/HANDLE-DESIGN-1.md",
+   "acceptance": [
+    "One finished option as real 3D shapes in the bow's look, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 2: wood grip, metal bones",
+   "spec": "run2/specs/HANDLE-DESIGN-2.md",
+   "acceptance": [
+    "One finished option as real 3D shapes in the bow's look, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-3",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 3: the boldest improvement",
+   "spec": "run2/specs/HANDLE-DESIGN-3.md",
+   "acceptance": [
+    "One finished option as real 3D shapes in the bow's look, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-4",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 4: free of his style, to compare",
+   "spec": "run2/specs/HANDLE-DESIGN-4.md",
+   "acceptance": [
+    "One finished option as real 3D shapes, the designer's own style, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
    "audit": "full"
   },
   {

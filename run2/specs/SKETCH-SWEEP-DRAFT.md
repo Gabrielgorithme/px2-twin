@@ -5,6 +5,7 @@ Gabriel 12-23 ~22:10: "the CAD is a lot of agglomerated features instead of corr
 
 ## Inputs to use, not re-derive
 - SKETCH-INTENT: `patch_audit`, the fold recipe, `sketch_quality`, the edit test. `run2/specs/CAD-SKETCH-SWEEP.md` steps 1 to 3 (same rules). `docs/cad/sketch_method/scan_2026-12-23.json`; sketches added since 11-29 on older ones: Sear 12 on 3, SliderBody_OutPlateV2 7 on 8, TriggerRight 6 on 6, TriggerLeft 6 on 4, MidPlateV2 4 on 12, PlateSliderV3 4 on 5, HandleLeft 4 on 4, BoltGuide 4 on 1, HandleRight 3 on 10.
+- **A "yes" row in `patch_audit` is a suspect, not a safe fold** (SKETCH-INTENT audit): `Boss_HubNotch_z42` folded into `Sketch_NeckWall` moved the shape 2.73 mm; its home was `Sketch1`. One fold at a time, in the home sketch the audit names, `shape_compare` after each, never in a batch. In an old sketch you fold into, name and round what you add; clean the rest only where it changes no geometry.
 
 ## Lock lines
 `run2/lock/6_solidworks.md` "Correct the original, don't stack features" and "Sketches a person can edit" (12-23).

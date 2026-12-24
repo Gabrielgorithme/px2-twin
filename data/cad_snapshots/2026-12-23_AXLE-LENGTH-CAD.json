@@ -1,0 +1,58 @@
+{
+ "task": "AXLE-LENGTH-CAD",
+ "date": "2026-12-23",
+ "label": "measured in CAD (read back from disk after save, local SolidWorks 2025)",
+ "approval": "Gabriel 12-21: geometry that adds margin is done without asking and shown after (run2/DESIGN_LOCK.md); shared file and local rehearsal decided by the coordinator 12-23",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-23_AXLE-LENGTH-CAD_run2.zip",
+  "zip_sha256": "eb34c2d982937144153c5dbed188d205510b1b35f53b5b06c3699fbc2c2ffc45"
+ },
+ "dims_changed": {
+  "6X25 D1@Boss-Extrude1": [
+   25.0,
+   26.1
+  ],
+  "6X25 D1@Fillet1": [
+   0.5,
+   1.0
+  ]
+ },
+ "volume_mm3": [
+  704.911,
+  730.472
+ ],
+ "mass_g": [
+  5.4278,
+  5.6246
+ ],
+ "sha256_before": {
+  "Bearings/6X25.SLDPRT": "5c72e71f64ab9cfe7ead387027767de0f88914dae2f4fa5452b16a01761bfff1",
+  "Bearings/Mirror6X25.SLDPRT": "02ae5afa452aef9eec0f0586e3f8a5fe83b7d197711c1cd524c8173a57243f97"
+ },
+ "sha256": {
+  "Bearings/6X25.SLDPRT": "215a80ed8f3bd4dbf6512bfc4cca96f8137f73c4a91711cb1e986be3ed5ca81c",
+  "Bearings/Mirror6X25.SLDPRT": "d1c10e610ae6053b9c2d715cd09ddd392a3b7131cb055143f8c6b17dff1af45c"
+ },
+ "axle_ends_from_middle_mm": [
+  -13.05,
+  13.05
+ ],
+ "clamp_bore_floors_from_middle_mm": [
+  -13.1,
+  13.1
+ ],
+ "gap_end_to_floor_mm": 0.05,
+ "cap_end_faces_from_middle_mm": [
+  4.6,
+  12.6
+ ],
+ "gap_radial_to_clamps_and_caps_mm": 0.025,
+ "nearest_limb_mm_PX2_Preload": 2.25,
+ "rebuild_errors": {
+  "A. Cam": 0,
+  "MirrorA. Cam": 0,
+  "PX2 (Preload)": 0
+ },
+ "new_overlaps": 0,
+ "details": "docs/cad/AXLE-LENGTH-CAD/readback_after.json"
+}

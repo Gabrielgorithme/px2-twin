@@ -123,7 +123,7 @@
      "name": "limb thickness",
      "label": "assumed",
      "low": -11.6322,
-     "best": 0.0,
+     "best": -2.05116e-15,
      "high": 11.8907
     },
     {
@@ -131,14 +131,14 @@
      "name": "cable length",
      "label": "assumed",
      "low": 8.0752,
-     "best": 0.0,
+     "best": 2.05116e-15,
      "high": -7.98424
     },
     {
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": 0.0,
+     "low": -1.53837e-15,
      "best": -6.05022,
      "high": -12.0891
     },
@@ -170,7 +170,7 @@
      "name": "limb stiffness (modulus E)",
      "label": "measured",
      "low": -0.876277,
-     "best": 0.0,
+     "best": -1.28198e-16,
      "high": 0.875854
     },
     {
@@ -186,14 +186,14 @@
      "name": "cable length",
      "label": "assumed",
      "low": 0.49768,
-     "best": 0.0,
+     "best": 1.28198e-16,
      "high": -0.490123
     },
     {
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": 0.0,
+     "low": -1.92296e-16,
      "best": -0.338043,
      "high": -0.672641
     },
@@ -225,7 +225,7 @@
      "name": "slider friction",
      "label": "assumed",
      "low": -8.25163,
-     "best": 0.0,
+     "best": -2.05116e-15,
      "high": 11.0502
     },
     {
@@ -233,7 +233,7 @@
      "name": "limb stiffness (modulus E)",
      "label": "measured",
      "low": -5.01744,
-     "best": 0.0,
+     "best": -1.02558e-15,
      "high": 5.03574
     },
     {
@@ -241,7 +241,7 @@
      "name": "limb thickness",
      "label": "assumed",
      "low": -2.73453,
-     "best": 0.0,
+     "best": -5.1279e-16,
      "high": 2.83829
     },
     {
@@ -249,7 +249,7 @@
      "name": "cable length",
      "label": "assumed",
      "low": 2.75619,
-     "best": 0.0,
+     "best": 5.1279e-16,
      "high": -2.62671
     },
     {
@@ -296,7 +296,7 @@
      "name": "cable length",
      "label": "assumed",
      "low": 0.0114806,
-     "best": 0.0,
+     "best": 2.00309e-18,
      "high": -0.0114648
     },
     {
@@ -304,7 +304,7 @@
      "name": "limb thickness",
      "label": "assumed",
      "low": -0.00951627,
-     "best": 0.0,
+     "best": -2.00309e-18,
      "high": 0.00955569
     },
     {
@@ -328,7 +328,7 @@
      "name": "limb stiffness (modulus E)",
      "label": "measured",
      "low": 0.000481058,
-     "best": 0.0,
+     "best": 1.25193e-19,
      "high": -0.000504018
     }
    ]
@@ -360,7 +360,7 @@
      "name": "limb stiffness (modulus E)",
      "label": "measured",
      "low": -0.56746,
-     "best": 0.0,
+     "best": -1.28198e-16,
      "high": 0.556687
     },
     {
@@ -376,7 +376,7 @@
      "name": "limb thickness",
      "label": "assumed",
      "low": -0.326679,
-     "best": 0.0,
+     "best": -6.40988e-17,
      "high": 0.330269
     },
     {
@@ -384,14 +384,14 @@
      "name": "cable length",
      "label": "assumed",
      "low": 0.308191,
-     "best": 0.0,
+     "best": 6.40988e-17,
      "high": -0.306894
     },
     {
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": 0.0,
+     "low": -3.20494e-17,
      "best": -0.221762,
      "high": -0.442312
     },
@@ -400,7 +400,7 @@
      "name": "limb tip mass",
      "label": "assumed",
      "low": 0.0527197,
-     "best": 0.0,
+     "best": 8.01234e-18,
      "high": -0.0522694
     },
     {
@@ -536,7 +536,7 @@
      "name": "limb thickness",
      "label": "assumed",
      "low": -0.354352,
-     "best": 0.0,
+     "best": -6.40988e-17,
      "high": 0.358476
     },
     {
@@ -544,14 +544,14 @@
      "name": "cable length",
      "label": "assumed",
      "low": 0.337392,
-     "best": 0.0,
+     "best": 6.40988e-17,
      "high": -0.336533
     },
     {
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": 0.0,
+     "low": -6.40988e-17,
      "best": -0.240243,
      "high": -0.479064
     },
@@ -560,7 +560,7 @@
      "name": "limb tip mass",
      "label": "assumed",
      "low": 0.046437,
-     "best": 0.0,
+     "best": 8.01234e-18,
      "high": -0.0463026
     },
     {
@@ -688,7 +688,7 @@
      "name": "limb thickness",
      "label": "assumed",
      "low": -0.392816,
-     "best": 0.0,
+     "best": -6.40988e-17,
      "high": 0.400221
     },
     {
@@ -696,7 +696,7 @@
      "name": "cable length",
      "label": "assumed",
      "low": 0.37679,
-     "best": 0.0,
+     "best": 6.40988e-17,
      "high": -0.375467
     },
     {
@@ -711,7 +711,7 @@
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": 0.0,
+     "low": -1.28198e-16,
      "best": -0.263768,
      "high": -0.525942
     },
@@ -720,7 +720,7 @@
      "name": "limb tip mass",
      "label": "assumed",
      "low": 0.036473,
-     "best": 0.0,
+     "best": 8.01234e-18,
      "high": -0.0364954
     },
     {
@@ -832,7 +832,7 @@
      "name": "limb stiffness (modulus E)",
      "label": "measured",
      "low": -0.779125,
-     "best": 0.0,
+     "best": -1.28198e-16,
      "high": 0.776651
     },
     {
@@ -840,7 +840,7 @@
      "name": "limb thickness",
      "label": "assumed",
      "low": -0.457956,
-     "best": 0.0,
+     "best": -6.40988e-17,
      "high": 0.467506
     },
     {
@@ -863,7 +863,7 @@
      "id": "primary_L",
      "name": "string length",
      "label": "assumed",
-     "low": 0.0,
+     "low": -1.60247e-16,
      "best": -0.302165,
      "high": -0.601905
     },
@@ -880,7 +880,7 @@
      "name": "limb tip mass",
      "label": "assumed",
      "low": 0.0198474,
-     "best": 0.0,
+     "best": 4.00617e-18,
      "high": -0.0201171
     },
     {

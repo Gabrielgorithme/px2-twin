@@ -19,8 +19,6 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_toy_latch import BROWSER, BUILD, GPU, PAGE, QUIET_FLAGS, READY, Headless, _theta_of_t  # noqa: E402
 
-PAGE_BUILDS = (BUILD,)  # conftest: the page's answer is solved before the browser's clock starts
-
 LIB = r"""
 window.DK = (() => {
   const t = PX2V.toy, L = t.linkage, DT = 1 / 60;
@@ -70,7 +68,6 @@ def test_play_decock(twin_server):
         c.keep_visible()
         c.goto(f"{twin_server}{PAGE}")
         c.wait(READY, 600)
-        c.js_drained("PX2V.toy.pause(true); PX2V.toy.queueDraw(true)")  # scripted frames queue the drawing, as test_toy_shot (mode.js queueDraw)
         run_checks(c)
         no_jump_checks(c)
     finally:
@@ -112,7 +109,7 @@ def no_jump_checks(c) -> dict:
     a, b = 0.5 * (touch + land) - w / 2, teeth - w / 2
     ts = [a - w, a, a + w, a + 2 * w, b - w, b, b + w, b + 2 * w]  # steps 1 and 5 cross
     th = [_theta_of_t(lv, rs, t) for t in ts]
-    got = c.js_drained(PARK_JS % json.dumps([["forward", True, False, -1, th], ["back", False, False, 1, th[::-1]],
+    got = c.js(PARK_JS % json.dumps([["forward", True, False, -1, th], ["back", False, False, 1, th[::-1]],
                                      ["let down", True, True, -1, th]]))
     for name, S in got.items():
         for i in (1, 5):
@@ -135,7 +132,7 @@ def run_checks(c) -> dict:
     out: dict = {}
 
     # 1. cocked, lever back to the rear stop, trigger past its break, eased forward to the stow stop
-    a = c.js_drained(r"""(() => { const K = window.DK, t = K.t, rec = []; K.start('cocked');
+    a = c.js(r"""(() => { const K = window.DK, t = K.t, rec = []; K.start('cocked');
         K.lever(K.L.hi + 3); const stop = K.end(); K.trig(8); K.lever(K.L.lo - 3, 25, rec); t.release('lever'); K.trigGo(); K.settle();
         const e = K.end(); document.getElementById('toy-latch-mark').click(); return { stop, rec, e, lo: K.L.lo, note: t.note() }; })()""")
     out["ease"] = a
@@ -159,19 +156,19 @@ def run_checks(c) -> dict:
     assert "letting down" not in a["e"]["chipL"] and "brace" in a["e"]["chipH"]
 
     # 2. the trigger pulled while nut and hooks share the string: it falls onto the hooks, still no shot
-    b = c.js_drained("""((th) => { const K = window.DK, t = K.t; K.start('cocked'); K.lever(th); const h = t.latch().holder; K.trig(8);
+    b = c.js("""((th) => { const K = window.DK, t = K.t; K.start('cocked'); K.lever(th); const h = t.latch().holder; K.trig(8);
         const d = t.decock(); K.lever(K.L.lo - 3, 25); t.release('lever'); K.trigGo(); K.settle(); return { h, d, e: K.end(), lo: K.L.lo }; })(%s)""" % json.dumps(at(6.0)))
     out["shared"] = b
     assert b["h"] == "hooks+nut" and b["d"]["dec"] and b["d"]["ledger"]["drop_J"] > 0.05
     _at_rest_no_shot(b["e"], b["lo"])
 
     # 3. pulled at the rear stop and let go again before going forward: the nut keeps the string, the bow stays cocked
-    k = c.js_drained(r"""(() => { const K = window.DK, t = K.t; K.start('cocked'); K.lever(K.L.hi + 3); K.trig(8); K.trigGo(); K.lever(K.L.lo - 3); t.release('lever'); K.settle(60); return K.end(); })()""")
+    k = c.js(r"""(() => { const K = window.DK, t = K.t; K.start('cocked'); K.lever(K.L.hi + 3); K.trig(8); K.trigGo(); K.lever(K.L.lo - 3); t.release('lever'); K.settle(60); return K.end(); })()""")
     out["kept"] = k
     assert k["latch"]["cocked"] and k["latch"]["holder"] == "nut" and "decock_start" not in k["kinds"] and _bal(k["d"]) < 0.01
 
     # 4. half way down, trigger let go, pulled back in: it catches again and goes home cocked
-    r = c.js_drained("""((th) => { const K = window.DK, t = K.t; K.start('cocked'); K.lever(K.L.hi + 3); K.trig(8); K.lever(th, 25); const half = K.end(); K.trigGo(); K.lever(K.L.hi + 3, 25);
+    r = c.js("""((th) => { const K = window.DK, t = K.t; K.start('cocked'); K.lever(K.L.hi + 3); K.trig(8); K.lever(th, 25); const half = K.end(); K.trigGo(); K.lever(K.L.hi + 3, 25);
         const stop = K.end(); K.lever(K.L.lo - 3); t.release('lever'); K.settle(60); return { half, stop, e: K.end() }; })(%s)""" % json.dumps(at(30.0)))
     out["recatch"] = r
     assert r["half"]["latch"]["dec"] and _bal(r["half"]["d"]) < 0.01
@@ -179,14 +176,14 @@ def run_checks(c) -> dict:
     assert r["e"]["latch"]["cocked"] and r["e"]["fired"] is None and r["e"]["replay"] is None and _bal(r["e"]["d"]) < 0.01
 
     # 5. from rest: cocked by hand, let down again, the lever let go at the rear stop (it flies home; nothing is shot)
-    f = c.js_drained(r"""(() => { const K = window.DK, t = K.t; K.start('rest'); K.lever(K.L.hi + 3); K.lever(K.L.lo - 3); const ck = K.end(); K.lever(K.L.hi + 3); K.trig(8); t.release('lever'); K.settle(300); K.trigGo();
+    f = c.js(r"""(() => { const K = window.DK, t = K.t; K.start('rest'); K.lever(K.L.hi + 3); K.lever(K.L.lo - 3); const ck = K.end(); K.lever(K.L.hi + 3); K.trig(8); t.release('lever'); K.settle(300); K.trigGo();
         return { ck, e: K.end(), lo: K.L.lo }; })()""")
     out["free"] = f
     assert f["ck"]["latch"]["cocked"] and _bal(f["ck"]["d"]) < 0.01
     _at_rest_no_shot(f["e"], f["lo"])
 
     # 6. the shot path: cocked, lever home, the trigger past its break fires as before
-    s = c.js_drained(r"""(() => { const K = window.DK, t = K.t; t.pause(true); t.reset('cocked'); K.trig(8); const e = K.end(); t.reset('rest'); return e; })()""")
+    s = c.js(r"""(() => { const K = window.DK, t = K.t; t.pause(true); t.reset('cocked'); K.trig(8); const e = K.end(); t.reset('rest'); return e; })()""")
     out["shot"] = s
     assert s["fired"] and s["fired"]["record"]["blocked"] is None and not s["latch"]["dec"] and "decock_start" not in s["kinds"]
     assert math.isfinite(s["fired"]["record"]["F_string_N"])

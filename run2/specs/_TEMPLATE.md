@@ -37,6 +37,8 @@ its load case. Don't list guidelines among Gabriel's limits (12-21).>
   campaign).>
 - needs_sw: <none | read (measure, read back, no save; may run on Winder) | edit (saves his CAD; this PC only, the
   orchestrator makes the backup)>
+- CAD tasks: <name the existing sketch each change belongs in; acceptance includes the `sketch_quality` table, the
+  `edit_test` and no new stacked patch (`docs/cad/sketch_method/EDITABLE.md`)>
 - Audit tier hint: <automatic (twin UI, tools or docs only, records no number) | light | full (any number, margin,
   allowable, CAD or frozen file)>. The orchestrator decides from the diff; the higher tier wins.
 

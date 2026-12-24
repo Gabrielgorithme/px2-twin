@@ -1,0 +1,32 @@
+--- a/run2/prompts/builder.md
++++ b/run2/prompts/builder.md
+@@ -30,6 +30,7 @@
+ - No nested subagents: at most one read-only subagent for a broad search (rules in `CLAUDE.md`), counted in `"subagents"`.
+ - Long jobs: commit before anything over about 15 minutes. Run what ends within 10 minutes in the foreground with a timeout; run longer jobs in the background with a log that prints one line per case, and read the log instead of sleeping blind. Never relaunch a solve: `tools/fe` caches by input hash. Winder's queue runs a short solve beside a long one; batch your cases. In-house Python FE that peaks above about 3 GB runs through `python -m tools.fe.pyjob` (on Winder, or here behind `tools/fe/memgate.py`), never by hand on this PC.
+ - SolidWorks: use the MCP's helpers before writing API code and read `error.hint` before a retry (`run2/lock/6_solidworks.md`). A helper you had to write twice belongs in `cad_tools.py`: say so in `"ideas"`.
++- A task that draws or edits CAD follows `docs/cad/sketch_method/EDITABLE.md` (Gabriel 12-23): correct the sketch that made the wall instead of stacking a feature; draw with `sketch_from_intent` (named round dimensions, relations first); round a computed outline before the final solve. The handoff carries the `sketch_quality` table for the sketches you made or edited, the `edit_test` rows for three named dimensions, and the `patch_audit` rows of your features. Without them the audit fails.
+ - Before your closing block, stop every background command, server and browser you started; a session with a command still running never ends.
+ 
+ ## Handoff
+--- a/run2/prompts/auditor.md
++++ b/run2/prompts/auditor.md
+@@ -14,6 +14,8 @@
+ 
+ ## Judgment calls
+ **Geometry.** A margin computed on geometry that doesn't match his current CAD is a wrong number, however clean the analysis. Check that the geometry inputs come from a read-back or a CAD export with a matching hash; a sim outline of a CAD part that is drawn by hand instead of generated with `px2_twin/cad_outline.py` and tested within 0.05 mm is a blocker when a governing check uses it.
++
++**CAD a person can edit** (Gabriel 12-23). A task that made or edited sketches on a machined part, a demo or a test part is a REWORK when its handoff lacks the `sketch_quality` table, the `edit_test` on three named dimensions or the `patch_audit` rows; when a sketch it made or edited is not "editable yes, agent standard yes"; when `why` texts excuse values that could have been round; or when a feature it added has a "yes" row in `patch_audit` with no reason in `## Decisions`. Bought and reference parts are exempt. Old sketches the task didn't touch are not its fault.
+ 
+ **Precision.** Ask for two-mesh convergence only where u ≥ 0.6 or the spot decides something; below that, one mesh labelled "simulated, one density" is correct. Results are given to 3 significant figures, lengths to 0.05 mm machined and 0.1 mm printed; a difference below that is never a finding.
+ 
+--- a/run2/specs/_TEMPLATE.md
++++ b/run2/specs/_TEMPLATE.md
+@@ -37,6 +37,8 @@
+   campaign).>
+ - needs_sw: <none | read (measure, read back, no save; may run on Winder) | edit (saves his CAD; this PC only, the
+   orchestrator makes the backup)>
++- CAD tasks: <name the existing sketch each change belongs in; acceptance includes the `sketch_quality` table, the
++  `edit_test` and no new stacked patch (`docs/cad/sketch_method/EDITABLE.md`)>
+ - Audit tier hint: <automatic (twin UI, tools or docs only, records no number) | light | full (any number, margin,
+   allowable, CAD or frozen file)>. The orchestrator decides from the diff; the higher tier wins.
+ 
