@@ -49,7 +49,7 @@ Hand calc.: bolt 0.60, groove walls in bearing 0.83 (against the 250 MPa guideli
 - Nothing touches: locked in both positions, bolt opening, and every 5° of the swing. Smallest gap to the bow while swinging 0.29 mm. The arm's path stays 28 mm from the handle and 22 from the hub (rule: 2).
 - Wood over or beside the bolt: 3.7 mm or more.
 - 380 g, of which 272 g moves; today's parts weigh 343 g.
-- About 11 set-ups on the 3-axis: mount 3, plates 4 (wood contoured with them), bolt 2, pad 1, core 1. Inside corners R1.5 or more in side view (one of 1.0 where the plate clears the bow); the groove's floor R1.
+- About 11 set-ups on the 3-axis: mount 3, plates 4 (wood contoured with them), bolt 2, pad 1, core 1. Inside corners R1.5 or more in side view, except two small kinks on the plate's upper edge at the bow's lower corner (near x -320, z -14 and x -309, z -24): drawn sharper than the shop rule of R1.1, to be opened to R1.5 in the CAD; the groove's floor R1.
 - Bought from stock: shoulder screw 8 × 25 (M6) and thin nut, dowels Ø5 and Ø6, two springs, three M6×20, two M5 through screws, two M5 grub screws, maple.
 - The two folded-stop screws are set together, within 0.1 mm, then glued: one screw alone would take its plate to u 0.94.
 
