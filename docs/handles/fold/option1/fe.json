@@ -1,0 +1,116 @@
+{
+ "bracket_down": {
+  "key": "06eacedcbcd2496a",
+  "knock_55.4Nm_MPa": 319.3,
+  "u_knock_of_460": 0.694,
+  "u_cocking_23.6Nm_of_338": 0.403,
+  "u_jammed_33.1Nm_of_460": 0.415,
+  "peak_at": [
+   -336.3,
+   -3.5,
+   -26.3
+  ],
+  "converged": true,
+  "change_pct": 2.8,
+  "max_disp_mm": 0.146,
+  "warnings": []
+ },
+ "half": {
+  "key": "7c5a344ecf372da5",
+  "knock_55.4Nm_MPa": 186.2,
+  "u_knock_of_460": 0.405,
+  "u_cocking_23.6Nm_of_338": 0.235,
+  "u_jammed_33.1Nm_of_460": 0.242,
+  "peak_at": [
+   -300.7,
+   -9.2,
+   -28.0
+  ],
+  "converged": true,
+  "change_pct": 1.0,
+  "max_disp_mm": 0.093,
+  "warnings": []
+ },
+ "bracket_down_fwd": {
+  "key": "875f9ed26ca43e6d",
+  "knock_55.4Nm_MPa": 358.8,
+  "u_knock_of_460": 0.78,
+  "u_cocking_23.6Nm_of_338": 0.452,
+  "u_jammed_33.1Nm_of_460": 0.466,
+  "peak_at": [
+   -331.7,
+   1.9,
+   -26.3
+  ],
+  "converged": true,
+  "change_pct": -0.7,
+  "max_disp_mm": 0.166,
+  "warnings": []
+ },
+ "tooth": {
+  "key": "dd57316809a07028",
+  "knock_55.4Nm_MPa": 236.9,
+  "u_knock_of_460": 0.515,
+  "u_cocking_23.6Nm_of_338": 0.299,
+  "u_jammed_33.1Nm_of_460": 0.308,
+  "peak_at": [
+   -329.4,
+   0.2,
+   -35.8
+  ],
+  "converged": true,
+  "change_pct": 2.4,
+  "max_disp_mm": 0.051,
+  "warnings": []
+ },
+ "cheek": {
+  "key": "8df9437a3a851896",
+  "knock_55.4Nm_MPa": 316.2,
+  "u_knock_of_460": 0.687,
+  "u_cocking_23.6Nm_of_338": 0.399,
+  "u_jammed_33.1Nm_of_460": 0.411,
+  "peak_at": [
+   -334.6,
+   6.5,
+   -30.3
+  ],
+  "converged": true,
+  "change_pct": -1.5,
+  "max_disp_mm": 0.048,
+  "warnings": []
+ },
+ "half_stop": {
+  "key": "a6fe841844a93cfb",
+  "knock_55.4Nm_MPa": 115.9,
+  "u_knock_of_460": 0.252,
+  "u_cocking_23.6Nm_of_338": 0.146,
+  "u_jammed_33.1Nm_of_460": 0.151,
+  "peak_at": [
+   -342.0,
+   -8.2,
+   -38.3
+  ],
+  "converged": true,
+  "change_pct": -0.2,
+  "max_disp_mm": 0.086,
+  "warnings": [
+   "stabilizer reaction leakage on FIX2 (1 nodes): carries 25.13 N (2.5% > 2% of 1005.2 N load, vector (-25.13, -4.34e-12, 1.47e-08) N) \u2014 primary load path is shorted to ground"
+  ]
+ },
+ "bracket_folded": {
+  "key": "3c5eb8eba697730b",
+  "knock_55.4Nm_MPa": 271.0,
+  "u_knock_of_460": 0.589,
+  "u_cocking_23.6Nm_of_338": 0.342,
+  "u_jammed_33.1Nm_of_460": 0.352,
+  "peak_at": [
+   -340.2,
+   0.7,
+   -8.1
+  ],
+  "converged": true,
+  "change_pct": 0.5,
+  "max_disp_mm": 0.101,
+  "warnings": []
+ }
+}

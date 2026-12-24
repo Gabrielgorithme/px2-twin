@@ -1,0 +1,223 @@
+{
+ "title": "Option 1",
+ "pivot": [
+  -334.0,
+  -16.0
+ ],
+ "fold_deg": 150.0,
+ "parts": [
+  {
+   "mesh": "option1.glb",
+   "node": "bracket",
+   "material": "al7075",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "folding pin",
+   "material": "dowel",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "half left",
+   "material": "al7075",
+   "group": "moving"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "half right",
+   "material": "al7075",
+   "group": "moving"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "stop dowel",
+   "material": "dowel",
+   "group": "moving"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "bar pin",
+   "material": "dowel",
+   "group": "moving"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "bar cheek left",
+   "material": "al7075",
+   "group": "latch",
+   "release": {
+    "turn": [
+     -301.0,
+     -31.0
+    ],
+    "deg": 8.8
+   }
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "bar cheek right",
+   "material": "al7075",
+   "group": "latch",
+   "release": {
+    "turn": [
+     -301.0,
+     -31.0
+    ],
+    "deg": 8.8
+   }
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "tooth plate",
+   "material": "al7075",
+   "group": "latch",
+   "release": {
+    "turn": [
+     -301.0,
+     -31.0
+    ],
+    "deg": 8.8
+   }
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "tooth dowel",
+   "material": "dowel",
+   "group": "latch",
+   "release": {
+    "turn": [
+     -301.0,
+     -31.0
+    ],
+    "deg": 8.8
+   }
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "tail dowel",
+   "material": "dowel",
+   "group": "latch",
+   "release": {
+    "turn": [
+     -301.0,
+     -31.0
+    ],
+    "deg": 8.8
+   }
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "tail pin",
+   "material": "dowel",
+   "group": "latch",
+   "release": {
+    "turn": [
+     -301.0,
+     -31.0
+    ],
+    "deg": 8.8
+   }
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "spring",
+   "material": "spring",
+   "group": "moving"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "spring leg",
+   "material": "spring",
+   "group": "latch",
+   "release": {
+    "turn": [
+     -301.0,
+     -31.0
+    ],
+    "deg": 8.8
+   }
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "pad lever",
+   "material": "screw",
+   "group": "latch",
+   "release": {
+    "turn": [
+     -272.5,
+     -39.6
+    ],
+    "deg": -19.369976043701172
+   }
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "pad",
+   "material": "screw",
+   "group": "latch",
+   "release": {
+    "turn": [
+     -272.5,
+     -39.6
+    ],
+    "deg": -19.369976043701172
+   }
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "lever pin",
+   "material": "dowel",
+   "group": "moving"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "lock mark",
+   "material": "mark",
+   "group": "moving"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "toe dowel",
+   "material": "dowel",
+   "group": "moving"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "M6x20 1",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "M6x20 2",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "M6x20 3",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "M4x18 1",
+   "material": "screw",
+   "group": "moving"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "M4x18 2",
+   "material": "screw",
+   "group": "moving"
+  },
+  {
+   "mesh": "option1.glb",
+   "node": "M4x18 3",
+   "material": "screw",
+   "group": "moving"
+  }
+ ]
+}

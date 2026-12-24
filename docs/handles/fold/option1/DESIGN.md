@@ -28,7 +28,7 @@ Motion: `pictures/motion.gif`. The lock at work, left half cut away, hook in red
 | Depth | | 35.5 to 40.3 mm | |
 | Girth | 148 to 168 mm | **108 to 118 mm** | 95 to 117, up to 125 |
 | Length for the hand | 97.7 mm | 99 mm | 96 (95th percentile) |
-| New parts against those that go | 343 g | 387 g (+44 g) | |
+| New parts against those that go | 343 g | 396 g (+53 g) | |
 
 - **Cheeks:** in the pictures their lower edge is slimmed by one R26 round from z -5 down, 47 mm wide to about 30, so the bow flows into the thin grip. They hold the plate stack with four M4x30 bolts. Behind the round 20.7 mm of half width is left at z -16.8, the bolt heads reach 18.4. This is a proposal, not needed for the handle; without it there is a 9.5 mm step on each side.
 - **Scallops:** 0.7 mm deep, pitch 20. Folded, the palm lies on them. The cost is small bumps in the palm; leaving them out loses nothing but the look.
@@ -66,5 +66,5 @@ Hand sums (loads assumed): tooth dowel 4 mm hardened, 1160 MPa bending in the kn
 
 ## Good, bad, open
 - **Good:** looks like one part of the bow in both positions; thin in the hand; no thin wood and no wood to fit.
-- **Bad:** 44 g heavier than today; bare aluminium is cold; the bracket is the hard part to mill.
+- **Bad:** 53 g heavier than today; bare aluminium is cold; the bracket is the hard part to mill.
 - **Open:** how the lever stays on its pin (a soft pin with a thread, or a shoulder screw; not drawn). The spring is a shape, not yet a sized spring. Comfort of the 28 mm grip and of the scallops needs a printed mock-up in the hand.
