@@ -1,35 +1,35 @@
 {
  "plate_down": {
-  "key": "c2cdb33395ebbcf5",
-  "peak_vm_MPa": 308.3,
-  "u_knock_460": 0.67,
-  "u_cocking_23.6Nm_338": 0.393,
-  "u_jammed_33.1Nm_460": 0.405,
+  "key": "ab4e55c37563498f",
+  "peak_vm_MPa": 328.1,
+  "u_knock_460": 0.713,
+  "u_cocking_23.6Nm_338": 0.418,
+  "u_jammed_33.1Nm_460": 0.431,
   "peak_at_B": [
-   -312.7,
-   8.0,
-   -27.3
+   -312.3,
+   8.1,
+   -27.7
   ],
-  "converged": true,
-  "change_pct": 4.5,
-  "max_disp_mm": 0.148,
+  "converged": false,
+  "change_pct": 10.0,
+  "max_disp_mm": 0.147,
   "meshes": 2,
   "warnings": []
  },
  "plate_folded": {
-  "key": "a8d02125b21a945a",
-  "peak_vm_MPa": 301.3,
-  "u_knock_460": 0.655,
-  "u_cocking_23.6Nm_338": 0.384,
+  "key": "66daf55afda7b88d",
+  "peak_vm_MPa": 300.7,
+  "u_knock_460": 0.654,
+  "u_cocking_23.6Nm_338": 0.383,
   "u_jammed_33.1Nm_460": 0.395,
   "peak_at_B": [
-   -319.7,
+   -317.5,
    8.0,
-   -32.1
+   -33.7
   ],
-  "converged": false,
-  "change_pct": 8.3,
-  "max_disp_mm": 0.155,
+  "converged": true,
+  "change_pct": 0.1,
+  "max_disp_mm": 0.156,
   "meshes": 2,
   "warnings": []
  },

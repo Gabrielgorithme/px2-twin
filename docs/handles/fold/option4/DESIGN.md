@@ -11,7 +11,7 @@
 ## How it locks
 ![lock](pictures/cutaway.gif)
 
-A flat bolt (yellow) slides between the plates into a notch in the fixed hub: one notch down, one folded. Push the pad on the left side 6 mm away from the hinge with the thumb, swing the handle, let go: two springs shut it. Taken from the catalogue's *Thumb bolt*, with four changes: bolt turned 4° further down, 5 mm longer fit in its grooves, grooves with a 1 mm corner radius, plates 7 mm instead of 6. Its own plates would have yielded (u 1.39, simulated).
+A flat bolt (yellow) slides between the plates into a notch in the fixed hub: one notch down, one folded. Push the pad on the left side 6 mm away from the hinge with the thumb, swing the handle, let go: two springs shut it. Taken from the catalogue's *Thumb bolt*, with four changes: bolt turned 4° further down, 5 mm longer fit in its grooves, grooves with a 1 mm corner radius, plates 7 mm instead of 6. As on its card, with 6 mm plates, the wall would yield (u 1.39, simulated).
 
 - **Snug:** the 4° slopes take up the play. On the loaded side 0.05 mm is left at the end of the grip, and the bolt can sink 1.8 mm further as it wears (geometry).
 - **Slip zone:** if you pull when the grip is still **2.5 to 3.65 mm short of home**, the bolt can hold on its edge and then let go (corners 0.2 mm; 2.55 to 3.4 with 0.1 mm). It can let go from 0.75 N·m, at the very start of the pull (simulated outline, friction assumed). Below 2.5 mm it slides home.
@@ -33,7 +33,15 @@ Geometry, on the drawn shapes. Nothing measured.
 ## Strength
 400 N knock at the end of the grip (assumed). Yield 460 MPa, target u 0.85 or less.
 
-@@FE@@
+| Part and load | Knock, MPa | u | u cocking 23.6 N·m | u lever stuck 33.1 | Label |
+|---|---|---|---|---|---|
+| Plate, grip down, knocked rearward, worst at the front of the bolt's groove | 328 | **0.71** | 0.42 | 0.43 | simulated, two meshes (+10.0 % between them) |
+| Plate, folded, knocked open (cocking pulls this way), worst in the bolt's groove | 301 | **0.65** | 0.38 | 0.40 | simulated, two meshes (+0.1 % between them) |
+| Plate, folded, knocked further (stop and neck at the bow's corner), worst at the stop's root | 216 | **0.47** | 0.28 | 0.28 | simulated, one density |
+| Hub, down, worst foot of the notch | 199 | **0.43** | 0.25 | 0.26 | simulated, one density |
+| Hub, folded, worst foot of the folded notch | 204 | **0.44** | 0.26 | 0.27 | simulated, one density |
+
+The two plates share the load. If only one stop screw touches, that plate takes it all: 433 MPa, u 0.94 (hand calc. from the solve).
 
 Hand calc.: bolt 0.60, groove walls in bearing 0.83 (against the 250 MPa guideline), all screws 0.32 or less, thumb force 29 to 35 N (`sums.json`).
 
@@ -41,9 +49,9 @@ Hand calc.: bolt 0.60, groove walls in bearing 0.83 (against the 250 MPa guideli
 - Nothing touches: locked in both positions, bolt opening, and every 5° of the swing. Smallest gap to the bow while swinging 0.29 mm. The arm's path stays 28 mm from the handle and 22 from the hub (rule: 2).
 - Wood over or beside the bolt: 3.7 mm or more.
 - 380 g, of which 272 g moves; today's parts weigh 343 g.
-- About 11 set-ups on the 3-axis: mount 3, plates 4 (wood contoured with them), bolt 2, pad 1, core 1. Every inside corner R1.1 or more; the groove's floor R1.
+- About 11 set-ups on the 3-axis: mount 3, plates 4 (wood contoured with them), bolt 2, pad 1, core 1. Inside corners R1.5 or more in side view (one of 1.0 where the plate clears the bow); the groove's floor R1.
 - Bought from stock: shoulder screw 8 × 25 (M6) and thin nut, dowels Ø5 and Ø6, two springs, three M6×20, two M5 through screws, two M5 grub screws, maple.
-- The two folded-stop screws are set together, within 0.1 mm, then glued.
+- The two folded-stop screws are set together, within 0.1 mm, then glued: one screw alone would take its plate to u 0.94.
 
 ## Good and bad
 1. **Good:** few parts, metal at the hinge and wood in the hand, one thumb push, and a sliding hand shuts the lock.

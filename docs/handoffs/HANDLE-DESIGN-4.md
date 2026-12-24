@@ -3,7 +3,7 @@
 ## Result (session 1, 2026-12-24)
 Status: ready.
 - One finished option as real solids: `docs/handles/fold/option4/DESIGN.md` (one page), `model/bolster_down.step`, `bolster_folded.step`, stills and motion from the shared `render.py`, a cutaway motion of the lock, two directions not taken in `pictures/directions.png`. No CAD, no twin change.
-- Fold 150°, 18° rake. Lock: the catalogue's Thumb bolt, corrected: as on its card the 6 mm plate wall over the groove reached 639 MPa, u 1.39 (simulated, two meshes). Now @@U@@
+- Fold 150°, 18° rake. Lock: the catalogue's Thumb bolt, corrected: as on its card the 6 mm plate wall over the groove reached 639 MPa, u 1.39 (simulated, two meshes). Now u 0.71 down, 0.65 folded, 0.47 at the stop and neck, 0.44 at the hub (400 N knock assumed; stresses simulated). The down case moved 10 % between its two meshes, not the 5 % asked; the near-identical shape before gave 0.67 at +4.5 %.
 - 3D check on the drawn solids: no overlap locked, opening or swinging (every 5°); 28 mm to the arm's sweep (rule 2 mm).
 - Slip zone 2.5 to 3.65 mm short of home at the grip's end; below that it slides home; the yellow mark is covered only at home.
 - Weak points: pad for a right hand only; folded, the other hand opens it; grip to trigger 16.9 mm against about 20 (assumed); needs a wooden mock-up.
@@ -12,7 +12,13 @@ Status: ready.
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
-@@ROWS@@
+| Plate over the bolt's groove, grip down, 400 N knock | 328 MPa | 460 yield, u 0.85 | **0.71** | simulated, two meshes, +10.0 % | `fe_check.json` |
+| Same, folded, knocked open | 301 MPa | 460 yield, u 0.85 | **0.65** | simulated, two meshes, +0.1 % | `fe_check.json` |
+| Stop root and neck, folded, knocked further | 216 MPa | 460 yield, u 0.85 | **0.47** | simulated, one density | `fe_check.json` |
+| Hub notch, down | 199 MPa | 460 yield, u 0.85 | **0.43** | simulated, one density | `fe_check.json` |
+| Hub notch, folded | 204 MPa | 460 yield, u 0.85 | **0.44** | simulated, one density | `fe_check.json` |
+| Same as row 3, only one stop screw touching | 433 MPa | 460 yield | 0.94 | hand calc. (twice row 3) | `fe_check.json` |
+| Worst part in cocking, 23.6 N·m, 25 000 times | 136 MPa | 338 fatigue | 0.42 | simulated, scaled from row 1 | `fe_check.json` |
 | Groove walls, bearing in the knock | 207 MPa | 250 (guideline) | 0.83 | hand calc. | `sums.json` |
 | Bolt, bending in the knock | 276 MPa | 460 | 0.60 | hand calc. | `sums.json` |
 | Base's three M6 | - | 640 MPa | 0.32 | hand calc. | `sums.json` |
