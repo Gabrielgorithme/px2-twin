@@ -19,7 +19,7 @@ CAM-TRACKS' shape t5 holds one dry fire (u 0.90 at cable 3421 N) but sits over t
 A final STEP with named round dimensions replaces t5 for CAM-FLOW-CAD, or t5 is confirmed with the reason.
 
 ## Size and budget
-- Size: 2 agent-hours. Test budget: 10 min. Memory class: heavy (solves on Winder, at most 250,000 nodes). needs_sw: none. Audit tier hint: full
+- Size: 2 agent-hours. Test budget: 10 min. Memory class: light: every solve runs on Winder (at most 250,000 nodes), none on this PC; DRYFIRE-PARTS shares that lane. needs_sw: none. Audit tier hint: full
 
 ## Out of scope; stop and park if
 His CAD; the string and cable tracks; a new look.

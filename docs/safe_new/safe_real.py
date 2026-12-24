@@ -5,7 +5,8 @@ at its place in PX2, against the safety bolt at its CAD place. Break: safe_real_
 angles are turns from the trigger's pose in the CAD (bench rest -0.80), so the rest setting drops out of the margin: turning
 the bushes moves neither of them in the frame. The trigger pivot's error moves both and is taken once, in both.
 
-    python docs/safe_new/safe_real.py    -> docs/safe_new/safe_real.json (needs audit_out/safe_real/rows.jsonl)
+    python docs/safe_new/safe_real.py    -> docs/safe_new/safe_real.json (needs audit_out/safe_real/rows.jsonl;
+    the 76 finished rows are kept in docs/safe_new/safe_real_rows.jsonl: copy them there)
 Frame B (mm, deg; + = pull). Stop angles computed from CAD, break simulated (2D), bands assumed. SAFE-NEW's own result
 stays in safe_new.json.
 """

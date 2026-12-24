@@ -7,7 +7,7 @@ History behind `run2/DESIGN_LOCK.md` (the standing rules, which come first). Mov
 - **Limb strain 0.77 % at full draw** (10⁵ cycles, factor 10 on life). Never relaxed. If no build reaches the energy floor at 0.77 %, stop with the best numbers; Gabriel decides.
   - **Gabriel 12-05: the brief peak while cocking is accepted.** With the string on the carriage the limbs go above 0.77 % on every cocking (STR-SEAT: 0.81 % at the rear stop today, 0.781 % with CAR-W's carriage; WARN in TWIN-CHK, FAIL above 1.5 %). His words: 'probably in the tens of thousands of shots, I don't care'. The 0.77 % rule stays on the latched/full-draw state on the nut; the cocking peak is reported, not a failure, and not escalated again unless it rises above today's 0.81 %.
 - **The cam is no longer frozen for the build pick** (Gabriel, 12-02 08:30). The build is picked on STR-14's optimised cam; the frozen cam stays as the comparison row. Frozen-cam reference at 0.77 %: 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`).
-- **Energy:** more than 11 J at the bolt is the floor. Efficiency first.
+- **Energy:** about 11 J at the bolt is the target, not a floor (Gabriel 12-24: "Don't worry about 11J, that number was made by a previous agent and I gave it my ok. As long as it's the real deal power wise I don't mind, like if I shoot at a wooden target it goes in the wood like my previous crossbow"). Efficiency first.
 - **Design life: 5 000 shots (Gabriel 12-14).** He said first: "this crossbow will never fire more than 500 times if
   it's a huge success for me", then, asked for a target for something "real, not disposable": "5000 is good". Fatigue of
   metal parts is judged at 5 000 shots with a scatter factor of 5 on life, so 25 000 cycles (was 20 000 shots / 10⁵

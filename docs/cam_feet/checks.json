@@ -1,0 +1,104 @@
+{
+ "c1": {
+  "label": "geometry",
+  "cutters": {
+   "groove cutter D6: in from the left, round the post, back out": {
+    "metal_inside_head": {
+     "mm": 0.0,
+     "at": [
+      -0.07,
+      22.45,
+      -0.6
+     ]
+    },
+    "metal_inside_shank": {
+     "mm": -0.15,
+     "at": [
+      -0.24,
+      22.77,
+      -4.0
+     ]
+    }
+   },
+   "groove cutter D6: in from the left, round the hub, out as t5": {
+    "metal_inside_head": {
+     "mm": 0.043,
+     "at": [
+      -8.04,
+      11.52,
+      -0.66
+     ]
+    },
+    "metal_inside_shank": {
+     "mm": -0.15,
+     "at": [
+      -5.31,
+      -9.63,
+      -3.81
+     ]
+    }
+   },
+   "ball mill R2.5 in 16 parallel passes on the hub's R5 hollow": {
+    "mm": -0.0,
+    "at": [
+     -7.94,
+     10.65,
+     -0.6
+    ]
+   },
+   "ball mill R3 along the right leg": {
+    "mm": 0.0,
+    "at": [
+     -5.39,
+     13.37,
+     -0.6
+    ]
+   },
+   "ball mill R3 along the left leg": {
+    "mm": 0.0,
+    "at": [
+     -12.7,
+     14.29,
+     -0.6
+    ]
+   },
+   "ball mill R1.5 along the right leg": {
+    "mm": 0.007,
+    "at": [
+     -3.65,
+     14.87,
+     -0.61
+    ]
+   },
+   "ball mill R1.5 along the left leg": {
+    "mm": 0.006,
+    "at": [
+     -14.02,
+     16.16,
+     -0.61
+    ]
+   },
+   "ball mill R4 across the post's tip": {
+    "mm": 0.0,
+    "at": [
+     -8.33,
+     13.88,
+     -1.93
+    ]
+   }
+  },
+  "mirror": {
+   "volume_mm3": [
+    6823.92,
+    6818.04
+   ],
+   "corners": {
+    "sharp": 0,
+    "leaning": 0,
+    "small": 0,
+    "named": 0,
+    "holes": 0
+   }
+  }
+ }
+}

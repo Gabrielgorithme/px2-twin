@@ -1,0 +1,724 @@
+{
+ "mass_g": {
+  "base and hub": 64.9,
+  "folding pin": 9.5,
+  "stop screw left": 1.2,
+  "stop screw right": 1.2,
+  "M6 left": 3.1,
+  "M6 middle": 3.1,
+  "M6 right": 3.1,
+  "bone left": 71.0,
+  "bone right": 71.0,
+  "core": 42.8,
+  "wood left": 10.1,
+  "wood right": 10.9,
+  "spring dowel": 3.1,
+  "clamp screw 1": 4.6,
+  "clamp screw 2": 4.6,
+  "clamp screw 3": 4.6,
+  "mark left": 0.0,
+  "mark right": 0.0,
+  "bolt": 20.6,
+  "stud": 5.8,
+  "pad left": 0.5,
+  "pad right": 0.5,
+  "total": 336.0,
+  "moving": 250.0,
+  "goes_away_today": 343
+ },
+ "rounded_edges_mm": {
+  "bone at the neck, outer edge": 3.0
+ },
+ "checks": {
+  "overlaps_over_mm3": 0.5,
+  "locked_down": {},
+  "locked_folded": {},
+  "parts_that_stay_together": {
+   "base and hub / folding pin": 0.93,
+   "bolt / stud": 0.69
+  },
+  "bolt_opening_tenths_both_positions": {},
+  "swinging_every_5_deg": {},
+  "against_the_bow_worst_mm2": {
+   "bones": 0.07,
+   "wood": 0.0
+  },
+  "to_the_arm_sweep_mm": {
+   "base_and_hub": 22.2,
+   "folded_handle": 27.6
+  },
+  "large_hand_folded_mm": {
+   "to_bow": 25.3,
+   "to_arm_sweep": 63.0,
+   "to_limb_holders_sideways": 13.2
+  },
+  "side": {
+   "bone_to_arm_sweep_folded_mm": 27.6,
+   "hub_and_base_to_arm_sweep_mm": 22.2,
+   "bone_on_bow_worst_overlap_mm2_y17": 0.07,
+   "bone_on_bow_worst_overlap_mm2_y24": 0.07,
+   "bone_to_bow_from_3deg_mm": 0.58,
+   "hub_wall_notch_to_pin_mm": 7.5,
+   "bone_above_groove_mm": 3.89,
+   "bone_below_groove_mm": 6.13,
+   "groove_leaves_the_bone_mm2": 0.0,
+   "grip_for_the_hand_mm": 98.5,
+   "pad_travel_edge_to_grip_front_mm": 0.0,
+   "screws_to_bolt_room_mm": [
+    13.6,
+    27.2,
+    69.3
+   ],
+   "girth_width_depth_mm": {
+    "15": [
+     119,
+     29.3,
+     40.0
+    ],
+    "30": [
+     116,
+     28.4,
+     39.2
+    ],
+    "45": [
+     111,
+     28.8,
+     38.6
+    ],
+    "60": [
+     112,
+     29.5,
+     38.9
+    ],
+    "75": [
+     114,
+     29.5,
+     39.9
+    ],
+    "90": [
+     116,
+     29.0,
+     41.6
+    ],
+    "105": [
+     119,
+     28.4,
+     43.7
+    ]
+   }
+  }
+ },
+ "lock": {
+  "slip_zone_edges_0.2_mm": {
+   "folded": {
+    "slips_mm_short_of_home": [
+     2.45,
+     3.55
+    ],
+    "lets_go_from_Nm": 0.75,
+    "holds_the_full_pull_to_mm": 2.4,
+    "bolt_still_out_mm": [
+     4.56,
+     5.04
+    ],
+    "spring_closes_with_Nm": {
+     "0.08": 0.48,
+     "0.15": 0.41,
+     "0.3": 0.3
+    }
+   },
+   "down": {
+    "slips_mm_short_of_home": [
+     2.45,
+     3.55
+    ],
+    "lets_go_from_Nm": 0.75,
+    "holds_the_full_pull_to_mm": 2.4,
+    "bolt_still_out_mm": [
+     4.56,
+     5.04
+    ],
+    "spring_closes_with_Nm": {
+     "0.08": 0.48,
+     "0.15": 0.41,
+     "0.3": 0.3
+    }
+   }
+  },
+  "slip_zone_edges_0.1_mm": {
+   "folded": {
+    "slips_mm_short_of_home": [
+     2.5,
+     3.3
+    ],
+    "lets_go_from_Nm": 0.73,
+    "holds_the_full_pull_to_mm": 2.45,
+    "bolt_still_out_mm": [
+     4.69,
+     5.12
+    ],
+    "spring_closes_with_Nm": {
+     "0.08": 0.47,
+     "0.15": 0.4,
+     "0.3": 0.3
+    }
+   },
+   "down": {
+    "slips_mm_short_of_home": [
+     2.5,
+     3.3
+    ],
+    "lets_go_from_Nm": 0.73,
+    "holds_the_full_pull_to_mm": 2.45,
+    "bolt_still_out_mm": [
+     4.69,
+     5.12
+    ],
+    "spring_closes_with_Nm": {
+     "0.08": 0.47,
+     "0.15": 0.4,
+     "0.3": 0.3
+    }
+   }
+  },
+  "hand_105N_to_the_hinge_on_the_pad_N": -28.2,
+  "skin_drag_on_the_pad_opening_way_N": 3.1,
+  "spring_holds_the_pad_with_N": 15.0,
+  "cocking_23.6Nm": {
+   "force_on_the_bolt_N": 1392,
+   "slope_pushes_it_out_with_N": 97,
+   "greasy_friction_holds_with_N": 223
+  },
+  "jammed_lever_35.2Nm": {
+   "force_on_the_bolt_N": 2077,
+   "slope_pushes_it_out_with_N": 145,
+   "greasy_friction_holds_with_N": 332
+  },
+  "knock_55.4Nm": {
+   "force_on_the_bolt_N": 3268,
+   "slope_pushes_it_out_with_N": 229,
+   "greasy_friction_holds_with_N": 523
+  },
+  "wear_down": {
+   "0.5": [
+    0.036,
+    0.035
+   ],
+   "1.0": [
+    0.073,
+    0.07
+   ],
+   "1.5": [
+    0.111,
+    0.105
+   ]
+  },
+  "wear_folded": {
+   "0.5": [
+    0.036,
+    0.035
+   ],
+   "1.0": [
+    0.073,
+    0.07
+   ],
+   "1.5": [
+    0.111,
+    0.105
+   ]
+  },
+  "grip_end_mm_from_pin": 138.4
+ },
+ "inside_corners": {
+  "base and hub": {
+   "upright_sharp": [],
+   "floor_sharp": [
+    {
+     "length": 34.5,
+     "angle": 88,
+     "r": [
+      -5.6,
+      -3.6
+     ],
+     "off": [
+      33.3,
+      44.1
+     ],
+     "y": [
+      9.5,
+      20.5
+     ],
+     "x": [
+      -318.6,
+      -314.3
+     ],
+     "z": [
+      13.7,
+      23.9
+     ]
+    },
+    {
+     "length": 34.5,
+     "angle": 88,
+     "r": [
+      -5.6,
+      -3.6
+     ],
+     "off": [
+      33.3,
+      44.1
+     ],
+     "y": [
+      -5.5,
+      5.5
+     ],
+     "x": [
+      -318.6,
+      -314.3
+     ],
+     "z": [
+      13.7,
+      23.9
+     ]
+    },
+    {
+     "length": 34.5,
+     "angle": 88,
+     "r": [
+      -5.6,
+      -3.6
+     ],
+     "off": [
+      33.3,
+      44.1
+     ],
+     "y": [
+      -20.5,
+      -9.5
+     ],
+     "x": [
+      -318.6,
+      -314.3
+     ],
+     "z": [
+      13.7,
+      23.9
+     ]
+    },
+    {
+     "length": 26.9,
+     "angle": 91,
+     "r": [
+      -4.8,
+      5.9
+     ],
+     "off": [
+      25.4,
+      45.9
+     ],
+     "y": [
+      -20.5,
+      -20.5
+     ],
+     "x": [
+      -315.1,
+      -308.4
+     ],
+     "z": [
+      1.9,
+      24.9
+     ]
+    },
+    {
+     "length": 26.9,
+     "angle": 91,
+     "r": [
+      -4.8,
+      5.9
+     ],
+     "off": [
+      25.4,
+      45.9
+     ],
+     "y": [
+      20.5,
+      20.5
+     ],
+     "x": [
+      -315.1,
+      -308.4
+     ],
+     "z": [
+      1.9,
+      24.9
+     ]
+    }
+   ],
+   "hollow_upright_radii_mm": [
+    1.2,
+    1.9,
+    2.5,
+    4.0,
+    4.8,
+    7.1,
+    8.0,
+    8.5
+   ]
+  },
+  "bone left": {
+   "upright_sharp": [],
+   "floor_sharp": [
+    {
+     "length": 41.1,
+     "angle": 92,
+     "r": [
+      49.5,
+      55.0
+     ],
+     "off": [
+      -15.5,
+      23.3
+     ],
+     "y": [
+      9.2,
+      10.2
+     ],
+     "x": [
+      -298.6,
+      -279.6
+     ],
+     "z": [
+      -58.1,
+      -24.0
+     ]
+    },
+    {
+     "length": 9.6,
+     "angle": 36,
+     "r": [
+      55.0,
+      59.5
+     ],
+     "off": [
+      -28.3,
+      -20.1
+     ],
+     "y": [
+      7.9,
+      10.2
+     ],
+     "x": [
+      -300.1,
+      -299.3
+     ],
+     "z": [
+      -72.5,
+      -63.2
+     ]
+    }
+   ],
+   "hollow_upright_radii_mm": [
+    1.9,
+    2.5,
+    3.0,
+    3.2,
+    4.0,
+    5.0,
+    11.0,
+    15.0
+   ]
+  },
+  "bone right": {
+   "upright_sharp": [],
+   "floor_sharp": [
+    {
+     "length": 41.1,
+     "angle": 92,
+     "r": [
+      49.5,
+      55.0
+     ],
+     "off": [
+      -15.5,
+      23.3
+     ],
+     "y": [
+      -10.2,
+      -9.2
+     ],
+     "x": [
+      -298.6,
+      -279.6
+     ],
+     "z": [
+      -58.1,
+      -24.0
+     ]
+    },
+    {
+     "length": 9.6,
+     "angle": 36,
+     "r": [
+      55.0,
+      59.5
+     ],
+     "off": [
+      -28.3,
+      -20.1
+     ],
+     "y": [
+      -10.2,
+      -7.9
+     ],
+     "x": [
+      -300.1,
+      -299.3
+     ],
+     "z": [
+      -72.5,
+      -63.2
+     ]
+    }
+   ]
+  },
+  "core": {
+   "upright_sharp": [],
+   "floor_sharp": [],
+   "hollow_upright_radii_mm": [
+    2.6,
+    3.0,
+    5.0,
+    11.0,
+    20.6
+   ]
+  },
+  "wood left": {
+   "upright_sharp": [],
+   "floor_sharp": [],
+   "hollow_upright_radii_mm": [
+    4.5,
+    5.0,
+    55.3
+   ]
+  },
+  "wood right": {
+   "upright_sharp": [],
+   "floor_sharp": []
+  },
+  "bolt": {
+   "upright_sharp": [],
+   "floor_sharp": [
+    {
+     "length": 61.3,
+     "angle": 93,
+     "r": [
+      12.4,
+      73.0
+     ],
+     "off": [
+      -5.5,
+      -3.3
+     ],
+     "y": [
+      6.2,
+      6.2
+     ],
+     "x": [
+      -325.5,
+      -276.2
+     ],
+     "z": [
+      -60.9,
+      -25.6
+     ]
+    },
+    {
+     "length": 61.3,
+     "angle": 92,
+     "r": [
+      12.4,
+      73.0
+     ],
+     "off": [
+      -5.5,
+      -3.3
+     ],
+     "y": [
+      -6.2,
+      -6.2
+     ],
+     "x": [
+      -325.5,
+      -276.2
+     ],
+     "z": [
+      -60.9,
+      -25.6
+     ]
+    },
+    {
+     "length": 30.5,
+     "angle": 93,
+     "r": [
+      12.4,
+      42.2
+     ],
+     "off": [
+      3.3,
+      5.5
+     ],
+     "y": [
+      -6.2,
+      -6.2
+     ],
+     "x": [
+      -321.8,
+      -295.8
+     ],
+     "z": [
+      -34.8,
+      -20.1
+     ]
+    },
+    {
+     "length": 30.5,
+     "angle": 93,
+     "r": [
+      12.4,
+      42.2
+     ],
+     "off": [
+      3.3,
+      5.5
+     ],
+     "y": [
+      6.2,
+      6.2
+     ],
+     "x": [
+      -321.8,
+      -295.8
+     ],
+     "z": [
+      -34.8,
+      -20.1
+     ]
+    },
+    {
+     "length": 8.2,
+     "angle": 92,
+     "r": [
+      38.3,
+      39.5
+     ],
+     "off": [
+      -3.3,
+      3.3
+     ],
+     "y": [
+      -8.1,
+      -7.5
+     ],
+     "x": [
+      -303.9,
+      -299.8
+     ],
+     "z": [
+      -40.0,
+      -34.4
+     ]
+    },
+    {
+     "length": 8.2,
+     "angle": 92,
+     "r": [
+      38.3,
+      39.5
+     ],
+     "off": [
+      -3.3,
+      3.3
+     ],
+     "y": [
+      7.5,
+      8.1
+     ],
+     "x": [
+      -303.9,
+      -299.8
+     ],
+     "z": [
+      -40.0,
+      -34.4
+     ]
+    }
+   ],
+   "hollow_upright_radii_mm": [
+    1.1,
+    2.0,
+    3.0
+   ]
+  },
+  "pad left": {
+   "upright_sharp": [],
+   "floor_sharp": [
+    {
+     "length": 18.8,
+     "angle": 88,
+     "r": [
+      67.0,
+      73.0
+     ],
+     "off": [
+      -3.0,
+      3.0
+     ],
+     "y": [
+      13.0,
+      13.0
+     ],
+     "x": [
+      -278.7,
+      -272.7
+     ],
+     "z": [
+      -57.7,
+      -51.7
+     ]
+    }
+   ],
+   "hollow_upright_radii_mm": [
+    3.0
+   ]
+  },
+  "pad right": {
+   "upright_sharp": [],
+   "floor_sharp": [
+    {
+     "length": 18.8,
+     "angle": 88,
+     "r": [
+      67.0,
+      73.0
+     ],
+     "off": [
+      -3.0,
+      3.0
+     ],
+     "y": [
+      -13.0,
+      -13.0
+     ],
+     "x": [
+      -278.7,
+      -272.7
+     ],
+     "z": [
+      -57.7,
+      -51.7
+     ]
+    }
+   ]
+  }
+ }
+}

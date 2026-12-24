@@ -13,7 +13,7 @@ DRYFIRE-SETTLE finds about 5050 N in the cable in a dry fire (band 4620 to 5350)
    Limb clamp cap, bore mouth: 0.289 / 0.278 % permanent strain at axle 4750 N on two meshes, over 0.1 % down to 2.4 mm deep; not among the marks Gabriel accepted (those are at the slot face, about 0.1 to 0.2 %). His words of 12-23 on the clamp: "if there's an easy for apply it, otherwise it's fine". Try the easy ways first (round at the bore mouth, a wider seat, 0.10 mm more at the slot); if none is easy, give the numbers for telling him.
 3. Cable: strands against eye strength (16 now, 18 as the first try): does it fit the grooves, knob and serving, what does it cost in speed and in the settled stiffness? Report it as an option; do not change the cable. Write the break test he could do on one finished cable: what to hang it on, what reading means "holds", in five lines.
 4. Look for one cheap way that lowers the load itself and that SETTLE did not try (for example a soft stop for the limb or the cam near rest): one page, energy and speed cost, no design.
-5. Check clearances over the whole cycle, take-up range, mass, bolt energy (over 11 J is his real limit), tool access with his cutters.
+5. Check clearances over the whole cycle, take-up range, mass, bolt energy (about 11 J is a target, not a limit: Gabriel 12-24), tool access with his cutters.
 6. One picture: old beside new, changed places coloured. If the look changes at arm's length, say so plainly: Gabriel sees it before it goes in his CAD.
 
 ## Done when
