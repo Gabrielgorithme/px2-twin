@@ -10,7 +10,7 @@ Every number the run judges PX2 against, with where it comes from and what kind 
 |---|---|---|---|
 | 21 | Peak string force at the nut ≤ 600 N, design case E37 | real limit (strength) | 11-29 brief, held by him (lock 2) |
 | 29 | Limb strain 0.77 % at full draw; cocking peak reported | real limit | Gabriel 12-09, 12-14; bench 12-09 |
-| 31 | More than 11 J at the bolt | real limit (goal) | Gabriel, NORTH_STAR |
+| 31 | More than 11 J at the bolt | target since 12-24 (an agent's number he had approved; not a limit) | Gabriel 12-24 |
 | 22 | Hand force ≤ 120 N at the ArmSpacer grip; crank 140°; over-travel 1.8 mm | real limit | held as his (lock 2) |
 | 25 | Metal fatigue at 25 000 cycles: 5 000 shots his, scatter 5 a guideline | real limit + guideline | Gabriel 12-14 |
 | 28 | One accidental dry fire: no yield, no fracture, at his real cord's stiffest: EA 313 kN (top of its band 272 x 1.15 for shot speed), cable 5050 N true peak, band 4620 to 5350 (DRYFIRE-SETTLE 12-24, two separate models; it replaces 3585 and 3481 N), string 2630, axle 4750, limb end 3920 N. Accepted: the cams keep a small permanent mark, the knob screws may bend and are replaced after a dry fire; the limb clamps' slot face may keep about 0.1 % strain if no easy fix is found (12-23) | real limit; load simulated on a sourced, not measured, cord stiffness | Gabriel 12-03, 12-13, 12-22, 12-23; DRYFIRE-REJUDGE, DRYFIRE-GAINS, DRYFIRE-SIGN, DRYFIRE-SETTLE |

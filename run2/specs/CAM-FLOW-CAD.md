@@ -19,10 +19,10 @@ CAM-FLOW finds the shape; this task draws it. Gabriel 12-23: "keep it coherent a
 4. His files: backup, both cams, 0 rebuild errors, assemblies rebuilt, read-back, clearances, corner script clean, pins by the test's own path.
 
 ## Done when
-Both cams saved, "editable" by `sketch_quality`, no sharp inside corner, strength as CAM-FLOW solved it.
+Both cams saved, "editable" by `sketch_quality`, no sharp inside corner, strength as CAM-FEET states it for t5.
 
 ## Size and budget
-- Size: 3 agent-hours. Test budget: 10 min. Memory class: heavy. needs_sw: edit. Audit tier hint: full
+- Size: 3 agent-hours. Test budget: 10 min. Memory class: medium (any solve over 1 GB goes to Winder; DRYFIRE-PARTS solves beside it). needs_sw: edit. Audit tier hint: full
 
 ## Out of scope; stop and park if
 A track would change; no yes from Gabriel.
@@ -33,3 +33,8 @@ A track would change; no yes from Gabriel.
 2. The nut-stop bump is drawn three times without a link (Sketch1 of the outer plate and of MidPlate2, Boss-NutStopBoss of
    MidPlateV2). If it is easy, drive all three from SliderBody_SlotMaster (one X, one Y, one radius); else write in the sketch
    names that the three belong together. Shape and masses must not change. If either costs more than 30 minutes, leave it and say so.
+
+## Added 12-24 18:25: CAM-FEET is in
+t5 is the shape, confirmed (`docs/handoffs/CAM-FEET.md`, `docs/cam_tracks/geom/t5.step`). At the settled dry fire (cable 5050 N) it reads u 1.39 at the
+string post neck and 1.30 at the two cable-side feet (linear), 0.40 % strain left: the small permanent mark that ledger rule 28 accepts. Don't add
+metal for it. Gabriel was told on 12-24 with the picture; the look he approved on 12-23 has not changed, so no new question before drawing.

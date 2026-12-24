@@ -540,6 +540,7 @@ def test_table_has_no_threshold_of_its_own():
                1100.0,  # TWIN-HONEST: 12.9 screw yield, the dry-fire design table's own limit (docs/dryfire/rejudge/rejudge.py GRADES)
                256.0,   # TWIN-HONEST: rolled 12.9 thread, amplitude at 25 000 cycles (docs/ballistics/free_tip/parts.py FAT_THREAD)
                951.6,   # HSS-FATIGUE: sourced HSS backer fatigue allowable, R 0 25k (docs/hss_fatigue/allowable.json)
+               1950.0,  # TWIN-TRUTH-FIX: N, static rating C0 of the Koyo HK0608 (docs/reviews/CAM_BEARING_2026-12-14.md, his choice, ledger #27)
                3150.0,  # AXLE-BEND: ASP23 bend yield at 62 HRC, cam axle steel approved by Gabriel 12-23 (docs/axle_bend/SOURCES.md)
                None}
     for r in ROWS:
@@ -614,6 +615,23 @@ def test_knob_screw_fatigue_is_the_parts_table():
     assert {x["id"] for x in ROWS if x.get("bolt_only") and not x["material"].startswith("7075")} == {r["id"]}
     dc = design_case()
     assert dc["shot"]["parts"]["knob_screw"]["row"] == r["id"] and dc["dry_fire"]["parts"]["knob_screw"]["row"] == "knob_screw_bending"
+
+
+def test_the_cam_turns_on_its_needle_bearing_and_the_knob_on_its_m6x20():
+    """TWIN-TRUTH-FIX: the page judges the bearing the CAD holds, in a shot and a dry fire, on the maker's rating; the bronze
+    sleeve and the M6x16 10.9 screw the bow doesn't have only stay as reference rows."""
+    from px2_twin.twin.effort_timeline import design_case
+    r = BY_ID["cam_needle_bearing"]
+    line = next(x for x in (REPO / r["source_file"]).read_text(encoding="utf-8").splitlines() if x.startswith("| **Koyo (JTEKT) HK0608**"))
+    assert float(re.search(r"\*\*([\d.]+) / ", line).group(1)) * 1000 == r["allowable"]
+    nodes = _json("px2_twin/web/3d/twin/partmap_px2_2026-12-22.json")
+    assert '"HK0608#1"' in json.dumps(nodes) and any(re.search(p, "HK0608") for p in r["cad_products"])
+    dc = design_case()
+    got = {c: dc[c]["parts"]["cam_bearing"] for c in ("shot", "dry_fire")}
+    assert {v["row"] for v in got.values()} == {r["id"]}
+    assert got["shot"]["u"] == pytest.approx(1763.5 / 1950, abs=1e-3) and got["dry_fire"]["u"] == pytest.approx(4675.9 / 1950, abs=1e-3)
+    assert not any(BY_ID[i]["active"] for i in ("cam_sleeve_bearing", "m6_screw_shear", "m6_screw_no_preload"))
+    assert not any(x["active"] and re.search(r"bronze|M6 ?x ?16\b", x["material"] + x["check"]) for x in ROWS)
 
 
 def test_design_case_loads_are_the_design_tables():

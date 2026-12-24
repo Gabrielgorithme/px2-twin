@@ -36,7 +36,7 @@ import numpy as np
 
 from px2_twin.twin import toy_pack as TP
 
-TRIGGER_PART_VERSION = "1.3.0"   # 1.3.0 TOY-SAFE: the `safety` block; 1.2.2 CAD-RESYNC-NEXT: lattice breaks solved on the lattice, two inner steps in the baseline scheme, inertia of the 12-22 CAD; 1.2.1 TRIG-INSERT: rerun at the build's unrounded latched force, roll floor scanned up from the break; 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
+TRIGGER_PART_VERSION = "1.4.0"   # 1.4.0 TWIN-TRUTH-FIX: nut and sear open stops where the drawn parts meet, the nut on its sleeve law; 1.3.0 TOY-SAFE: the `safety` block; 1.2.2 CAD-RESYNC-NEXT: lattice breaks solved on the lattice, two inner steps in the baseline scheme, inertia of the 12-22 CAD; 1.2.1 TRIG-INSERT: rerun at the build's unrounded latched force, roll floor scanned up from the break; 1.1.0 TWIN-SEAR-1219: release replay on the approved sear stop; 1.2.0 roll_limit
 H_DEG = 2.0 ** -6            # pose and force table spacing: the sim's hold-scan lattice (nested in the break lattice)
 PHI_MAX_DEG = 5.0            # tables run to here (or to the last pose the sim can solve): every break below lies inside
 CHECK_FORCES_N = (331.0, 517.0, 600.0)
@@ -507,11 +507,49 @@ def sear_stop_inputs() -> dict[str, Any]:
     return json.loads(SEAR_STOP_FILE.read_text(encoding="utf-8"))
 
 
+LATCH_SPEC_FILE = REPO / "data" / "twin" / "builds" / "p2_pick_latch_spec.json"
+SLEEVE_LAW_FILE = REPO / "docs" / "trig_stops" / "stops_recommended.json"
+
+
+def open_stops() -> dict[str, Any]:
+    """The nut's and the sear's open stops as drawn (cad_contact.open_stops), in latch_contact's angles."""
+    import json
+
+    return json.loads(LATCH_SPEC_FILE.read_text(encoding="utf-8"))["cad_contact"]["readback"]["open_stops"]
+
+
+def nut_sleeve_curve():
+    """Force (N) of the nut's printed TPU 95A sleeve on its dowel against how far the nut has pushed in (m): TRIG-STOPS' law
+    of the drawn sleeve (docs/trig_stops/stops_recommended.py sleeve_law, 60 MPa assumed; bench test 0b accepts 54.3-143.5),
+    elastic. F = C d^1.5 in the sleeve's wall, in series with the dowel's bending; past 98 % of the wall the dowel alone,
+    as there. A table with a plain look-up: it is read at every 1e-7 s step."""
+    import json
+
+    law = json.loads(SLEEVE_LAW_FILE.read_text(encoding="utf-8"))["laws"]["nut"]
+    C, kb, t = float(law["C"]), float(law["k_bend_N_per_mm"]), float(law["wall_mm"])
+    dl = np.linspace(0.0, 0.98 * t, 4000)
+    F = C * dl ** 1.5
+    pen = dl + F / kb
+    end, n = float(pen[-1]), 8000
+    tab, last = np.interp(np.linspace(0.0, end, n + 1), pen, F).tolist(), float(F[-1])
+
+    def curve(pen_m: float) -> float:
+        p = pen_m * 1e3
+        if p >= end:
+            return last + 50.0 * kb * (p - end)
+        q = p / end * n
+        i = int(q)
+        return tab[i] + (q - i) * (tab[i + 1] - tab[i])
+
+    return curve
+
+
 def sear_stop_setup(M) -> dict[str, Any]:
     """The release model ``M`` (a fresh module from ``_release_module``) put on the approved sear stop: its sear spring
     table replaced by the new spring's closing curve, and the keyword arguments of ``M.run`` for the sear (inertia from
-    CAD, the 98A block law at Play's modulus, first contact 33.4 deg open). The nut side is unchanged (NutStopSleeve
-    kept). Returns {"kw": run's keywords, "meta": what the pack records}."""
+    CAD, the 98A block law at Play's modulus) and the nut (its printed sleeve's law). First contact with the block is read
+    from the drawn parts in latch_contact's angles (30.6 deg): SEAR-ASM's 33.4 deg is a turn from the CAD's drawn, nearly
+    closed pose, 2.79 deg away, and used as an angle here it let the sear that much too deep (TWIN-TRUTH-FIX). Returns {"kw": run's keywords, "meta": what the pack records}."""
     S = sear_stop_inputs()
     cv = np.array(S["spring"]["closing_curve"]["opening_deg_Nmm"], dtype=float)
     M.TSEAR = np.interp(M._PH / M.D2R, cv[:, 0], cv[:, 1]) * 1e-3          # N m closing, held past both ends
@@ -523,8 +561,8 @@ def sear_stop_setup(M) -> dict[str, Any]:
     def block(pen_m: float) -> float:
         return k_M * math.sin(pen_m / (a_mm * 1e-3)) / a_mm                 # N at the arm a_mm
 
-    kw = {"I_sear": float(S["sear"]["I_total_kg_m2"]), "curve_sear": block,
-          "sear_stop": (float(st["first_contact_open_deg"]), a_mm)}
+    kw = {"I_sear": float(S["sear"]["I_total_kg_m2"]), "curve_sear": block, "curve_nut": nut_sleeve_curve(),
+          "sear_stop": (float(open_stops()["sear_block_open_deg"]), a_mm)}
     meta = {"I_sear_kg_m2": kw["I_sear"], "sear_stop_open_deg": kw["sear_stop"][0], "block_arm_mm": a_mm,
             "block_E_c_MPa": E, "block_E_c_name": st["E_c_play"], "block_M_per_sin_Nmm": k_M,
             "spring_latch_closing_Nmm": S["spring"]["latch_closing_Nmm"],
@@ -601,14 +639,14 @@ def release_from_latched(M, latched: list[list[float]]) -> dict[str, Any]:
     M.TG, M.TDG = g - g[0], np.where(th < 0.0, M.DG(0.0), M.DG(clear))
     M.TP, M.TDP = p - ph0, dp
     M.TH_CLEAR = M.TH_CLEAR - th0
-    ns = M.INPUTS["nut_stop"]
+    ns = open_stops()                                                  # the drawn sleeve, not TRIG-HW's old bare pin
     return {"start": {"nut_deg": th0 / M.D2R, "sear_open_deg": ph0 / M.D2R},
-            "nut_stop": (float(ns["theta_deg"]) - th0 / M.D2R, float(ns["arm_mm"]))}
+            "nut_stop": (float(ns["nut_open_deg"]) - th0 / M.D2R, float(ns["nut_contact_arm_mm"]))}
 
 
 def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100,
                    latched: list[list[float]] | None = None, rest: dict[str, float] | None = None) -> dict[str, Any]:
-    """docs/trig_stops/release_model.run (model "bow", TRIG-HW's hard nut stop K_HARD, the sear on the approved stop:
+    """docs/trig_stops/release_model.run (model "bow", the nut on its printed sleeve, the sear on the approved stop:
     TWIN-SEAR-1219's ``sear_stop_setup``, undamped contacts, 1e-7 s) at F0, with its state recorded every ``every``
     steps. ``latched``: the build's latched pose (nut_on_open_sear), the pose the recorded opening angles are counted
     from and Play adds them to (release_from_latched); None: latch_contact's zero. ``rest``: latch_contact's open pose
@@ -616,7 +654,7 @@ def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100,
     them where they come to rest, SETTLE_MS later (drawn, not simulated). The stepping below is run()'s loop unchanged plus the recorder; its summary must equal run()'s own (checked
     here, bit for bit)."""
     M = _release_module()
-    k_stop = M.K_HARD
+    k_stop = M.K_HARD                    # run()'s argument; both stops have their own law (curve_nut, curve_sear)
     ss = sear_stop_setup(M)
     latched = [[0.0, 0.0]] if latched is None else latched
     at = release_from_latched(M, latched)
@@ -624,7 +662,7 @@ def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100,
     ss["kw"]["nut_stop"] = at["nut_stop"]
     ref = M.run(F0, bolt_gr, k_stop, **ss["kw"])
     I_n, I_s = M.INPUTS["I_nut_kg_m2"]["value"], ss["kw"]["I_sear"]
-    cs = ss["kw"]["curve_sear"]
+    cs, cn = ss["kw"]["curve_sear"], ss["kw"]["curve_nut"]
     ks = M.INPUTS["k_str_N_per_mm"]["value"] * 1e3
     m = M.INPUTS["m_str_g"]["value"] * 1e-3 + bolt_gr * M.GRAIN_G * 1e-3
     th_ns, a_ns = ss["kw"]["nut_stop"][0] * M.D2R, ss["kw"]["nut_stop"][1] * 1e-3
@@ -672,7 +710,7 @@ def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100,
             Ts += C
             Tn -= C * dp
         if th > th_ns:
-            Tn -= k_stop * ((th - th_ns) * a_ns) * a_ns
+            Tn -= cn((th - th_ns) * a_ns) * a_ns * 1.0
         if ph > ph_ss:
             Ts -= cs((ph - ph_ss) * a_ss) * a_ss * 1.0      # run(): stop_force(pen, kss, cs) * a_ss * e2 (e2 = 1.0)
         return fx / m, Tn / I_n, Ts / I_s
@@ -727,7 +765,7 @@ def release_replay(F0: float, bolt_gr: float = 154.0, every: int = 100,
                       "(energies are upper bounds), the trigger not modelled after the break; nut and sear angles "
                       "are opening angles from the latched pose at the build's break, `start` in latch_contact's frame "
                       "(nut + = opening, sear + = opening = - twin sear angle), string x forward from the latched seat; bolt %.0f gr assumed; sear on the approved "
-                      "stop (TWIN-SEAR-1219: 98A block law, sear inertia from CAD, stock 1.4 mm spring); the last row is "
+                      "stop (TWIN-SEAR-1219: 98A block law, sear inertia from CAD, stock 1.4 mm spring), nut on its TPU sleeve (TRIG-STOPS law, 60 MPa assumed), both where the CAD parts meet; the last row is "
                       "latch_contact's open rest pose, drawn %.1f ms after the run's end (assumed)" % (bolt_gr, SETTLE_MS)),
             "sear_stop": _sear_stop_result(ref, ss),
             "reproduces_run": True}
@@ -804,7 +842,7 @@ def release_from_string(t_s: list[float], x_mm: list[float], v_mm_s: list[float]
     ss = sear_stop_setup(M)
     at = release_from_latched(M, latched)
     I_n, I_s = M.INPUTS["I_nut_kg_m2"]["value"], ss["kw"]["I_sear"]
-    cs = ss["kw"]["curve_sear"]
+    cs, cn = ss["kw"]["curve_sear"], ss["kw"]["curve_nut"]
     th_ns, a_ns = at["nut_stop"][0] * M.D2R, at["nut_stop"][1] * 1e-3
     ph_ss, a_ss = (ss["kw"]["sear_stop"][0] - at["start"]["sear_open_deg"]) * M.D2R, ss["kw"]["sear_stop"][1] * 1e-3
     Kns, Ks, clear = M.K_NS_CONTACT * (5e-3) ** 2, M.K_STRING_CONTACT, float(M.TH_CLEAR)
@@ -844,7 +882,7 @@ def release_from_string(t_s: list[float], x_mm: list[float], v_mm_s: list[float]
             Tn -= Kns * pen * _lk(TDP, th)
         if th > th_ns:
             events.setdefault("nut_stop_ms", t)
-            Tn -= M.K_HARD * ((th - th_ns) * a_ns) * a_ns
+            Tn -= cn((th - th_ns) * a_ns) * a_ns
         elif "nut_stop_ms" in events:
             nut_done = True
         if ph > ph_ss:

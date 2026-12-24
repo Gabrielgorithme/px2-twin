@@ -545,6 +545,12 @@ class _State:
     missing: list[Missing] = field(default_factory=list)
 
 
+# TWIN-TRUTH-FIX (docs/trigger_hw/nut_start.py): the nut has no spring. latch_contact cocks right from a nut 28 deg open or
+# more; at 27 deg and under the string, coming back with the carriage, closes the nut ahead of itself and is squeezed 2.4 mm
+NUT_OPEN_STEP = ("before cocking, by hand: roll the nut fully open (it has no spring). Under about 28 deg open, the string "
+                 "closes it on the way back and is crushed (simulated, latch_contact)")
+
+
 @dataclass
 class _Seg:
     meta: Segment
@@ -2111,6 +2117,28 @@ class CycleModel:
                     extra.append(s)
         return sorted(samples + extra, key=lambda s: s.u)
 
+    def _on_stored_states(self, samples: list[CycleSample]) -> list[CycleSample]:
+        """PLAY-SHOT-AGREE: in the timed shot segments and while the latch closes, a uniform sample moves to the sim's
+        nearest stored state (one sample per state), by at most half a stored step: 25 us in the shot, 100 us in the
+        ring-down, half a latch_contact frame. It then carries the sim's own numbers. Between two stored states it carried
+        their straight line, which cuts across a fast change: a cable 4.4 N off at 18.31 ms, the nut 0.17 deg off where it
+        leaves its open stop. Segment ends are stored states already; every other segment is as it was."""
+        out: list[CycleSample] = []
+        have: set[float] = set()
+        for s in samples:
+            seg = self._seg_at(s.u)
+            m = seg.meta
+            if m.simulated and (m.coord_name == "time_s" or (m.phase, m.name) == ("latch", "close")) and m.u0 < s.u < m.u1:
+                keys = [k for k in seg.keys if m.u0 < self._u_of(seg, k) < m.u1]
+                if keys:
+                    k = min(keys, key=lambda c: abs(c - s.coord_value))
+                    if k != s.coord_value:
+                        s = self.sample_segment(seg, k)
+            if round(s.u, 9) not in have:
+                have.add(round(s.u, 9))
+                out.append(s)
+        return out
+
     def native_samples(self) -> list[CycleSample]:
         out: list[CycleSample] = []
         for seg in self.segs:
@@ -2128,6 +2156,7 @@ class CycleModel:
             samples = [self.sample(i / (n - 1)) for i in range(n)]
             if self.smooth:
                 samples = self._snap_curve_entry(samples)
+                samples = self._on_stored_states(samples)
                 samples = self._dense_shot(samples)
         events: list[CycleEvent] = []
         prev = None
@@ -2140,6 +2169,8 @@ class CycleModel:
         for seg in self.segs:
             events.append(CycleEvent(u=seg.meta.u0, phase=seg.meta.phase, source="cycle",
                                      msg=f"segment {seg.meta.phase}.{seg.meta.name} starts"))
+        if any(g.meta.phase == "catch" for g in self.segs):  # TWIN-TRUTH-FIX: a step of the hand, on the bench card, not of a sim
+            events.append(CycleEvent(u=self.segs[0].meta.u0, phase=self.segs[0].meta.phase, source="bench card", msg=NUT_OPEN_STEP))
         if self.shot is not None:
             lau = next(g for g in self.segs if g.meta.phase == "launch")
             r = self.shot.row

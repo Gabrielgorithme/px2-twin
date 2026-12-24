@@ -67,17 +67,15 @@ def post(rows: list[dict]) -> dict:
     for ea in EAS:
         for gr in BOLTS:
             s, need, up = missing_scale(gr), eta[gr, ea, "needle"], eta[gr, ea, UPPER]
-            high = eta[gr, EA_STIFF, "needle"] if ea == EA_NOM else need
             by_ea.setdefault(f"{ea:g}", {})[f"{gr:g}"] = {
                 "eta_upper": round(up, 5), "loss_simulated": round(up - need, 5), "loss_missing_assumed": round(MISSING_BEST * s, 5),
-                "loss": round(up - need + MISSING_BEST * s, 5), "loss_low": round(up - need + MISSING_WORST * s, 5),
-                "loss_high": round(up - high, 5)}
+                "loss": round(up - need + MISSING_BEST * s, 5), "loss_low": round(up - need + MISSING_WORST * s, 5)}
     return {
         "task": "TWIN-HONEST", "build": "p2_sized", "label": "assumed",
         "method": ("best = the upper estimate at this cord EA, less SHOT-FLEX's four simulated losses solved at the same EA (limb "
                    "modes, string mass, axle friction, hysteresis) and the losses no model has (0.045 at 154 gr, assumed, smaller "
-                   "for heavier bolts); low = those at their worst (0.120); high = none of those; at the build's own EA 222.5 kN "
-                   "the high end also takes the stiffest cord of its band (270.2 kN)"),
+                   "for heavier bolts); low = those at their worst (0.120), high = none of those. The build's own unknowns are in "
+                   "bolt_build_inputs.json (TWIN-TRUTH-FIX)"),
         "axle": "HK0608 needle bearing, friction 0.0025 (assumed, shot_dynamics/free_tip.py); SHOT-FLEX had a plain pin, 0.15",
         "source": "docs/ballistics/best_speed/runs.json; docs/handoffs/SHOT-FLEX.md section 3",
         "ea_kN": by_ea,

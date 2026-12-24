@@ -1678,7 +1678,7 @@
     "With his yes to the look: both cams saved with editable sketches, no sharp inside corner, the solved shape within 0.02 mm or solved again."
    ],
    "est_h": 3,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
   },
@@ -1942,7 +1942,8 @@
     "DRYFIRE-SIGN",
     "DRYFIRE-SETTLE",
     "DRYFIRE-PARTS-CAD",
-    "SHOT-CORD"
+    "SHOT-CORD",
+    "CLOSER-CLEAR-CAD"
    ],
    "dep_reason": {
     "CAM-FLOW-CAD": "it saves his cams again; one resync after the last edit",
@@ -1962,7 +1963,8 @@
     "DRYFIRE-SIGN": "the effort rows are renewed at the corrected load",
     "DRYFIRE-SETTLE": "the settled dry-fire load for the effort rows",
     "DRYFIRE-PARTS-CAD": "it saves his CAD; one resync after the last edit",
-    "SHOT-CORD": "the shot loads the effort rows use"
+    "SHOT-CORD": "the shot loads the effort rows use",
+    "CLOSER-CLEAR-CAD": "the closer shape goes into the same export"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/effort/test_effort.py",
    "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
@@ -2365,7 +2367,7 @@
     "Hub foot, post neck and cable post foot at u 0.85 or less at the corrected load, two densities, or t5 confirmed with the reason; machinable, cords clear, one picture."
    ],
    "est_h": 2,
-   "mem_class": "heavy",
+   "mem_class": "light",
    "test_budget_min": 10,
    "audit": "full"
   },
@@ -2439,6 +2441,53 @@
    "audit": "full"
   },
   {
+   "id": "CLOSER-CLEAR-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [
+    "TWIN-TRUTH-FIX"
+   ],
+   "dep_reason": {
+    "TWIN-TRUTH-FIX": "found the pinch and holds the latch-margin study"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The carriage's closer no longer squeezes the nut at the end of the stroke",
+   "spec": "run2/specs/CLOSER-CLEAR-CAD.md",
+   "acceptance": [
+    "Pinch confirmed in SolidWorks, then gone with the carriage at its rear stop; the latch still catches at least 0.3 mm before the stop; nut and midarm untouched."
+   ],
+   "est_h": 1.5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CLOSER-IN-SIM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CLOSER-CLEAR-CAD",
+    "CAD-RESYNC-LAST"
+   ],
+   "dep_reason": {
+    "CLOSER-CLEAR-CAD": "the final closer shape",
+    "CAD-RESYNC-LAST": "the export that carries it"
+   },
+   "tests": "px2_twin/sims/latch_contact/test_sim.py px2_twin/sims/latch_contact/test_cad_contact.py",
+   "title": "The latch simulation uses the closer as drawn",
+   "spec": "run2/specs/CLOSER-IN-SIM.md",
+   "acceptance": [
+    "latch_contact, the animation, Play and the check list use one closer, read from the CAD, with the midarm as a contact; one latch margin everywhere."
+   ],
+   "est_h": 2.5,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
    "id": "SHOT-CORD",
    "tier": 2,
    "mode": "auto",
@@ -2477,6 +2526,24 @@
     "test_build.py passes with its tolerances unchanged, the spike's cause shown, changed loads old against new."
    ],
    "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-SHOT-AGREE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_accuracy.py px2_twin/web/3d/test_toy_shot.py",
+   "title": "Play and the timeline show the same string and cable forces after the shot again",
+   "spec": "run2/specs/PLAY-SHOT-AGREE.md",
+   "acceptance": [
+    "test_play_accuracy passes with its tolerances unchanged; the four values old and new beside the solver's own run."
+   ],
+   "est_h": 1.5,
    "mem_class": "light",
    "test_budget_min": 25,
    "audit": "full"

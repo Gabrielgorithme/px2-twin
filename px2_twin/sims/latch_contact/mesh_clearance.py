@@ -72,8 +72,7 @@ class Meshes:
     def __init__(self, mesh_set: str = CC.MESH_SET, pivots_B: dict[str, Any] | None = None):
         spec = json.loads((CC.REPO / "data/twin/builds/p2_pick_latch_spec.json").read_text(encoding="utf-8"))
         piv = pivots_B or spec["pivots_B"]
-        pm = json.loads((CC.REPO / "px2_twin/web/3d/twin" / f"partmap_{mesh_set}.json").read_text(encoding="utf-8"))
-        self.sear_ref = float(pm["parts"]["sear"]["cad_pose"]["angle_deg"])
+        self.sear_ref = float(CC.sear_ref_from_nose(CC._scene(mesh_set), np.asarray(piv["sear"], float), spec["parameters"])["sear_ref_deg"])
         self.trig_ref = CC.TRIGGER_REF_DEG
         self.S = tuple(piv["sear"])
         self.T = tuple(piv["trigger"])

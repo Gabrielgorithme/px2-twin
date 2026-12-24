@@ -353,6 +353,7 @@ def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
         "sims": {n: s.version for n, s in sorted(engine.sims.items())},
         "string_spec": (hashlib.sha256((REPO / "data" / "string_spec.json").read_bytes()).hexdigest()
                         if defn.get("string_model") else None),
+        "latch_margin": hashlib.sha256((REPO / "docs/latch_margin/margin.json").read_bytes()).hexdigest(),  # read by margin_checks
         "bolt_best_estimate": bolt_estimate.data_sha(),  # TWIN-HONEST: read by the floor check and the shot answer
         **({"sear_stop_inputs": hashlib.sha256(_repo_path(ss["inputs_file"]).read_bytes()).hexdigest()}
            if (ss := (defn.get("latch") or {}).get("sear_spring") or {}).get("inputs_file") else {}),
@@ -494,6 +495,10 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         timings_ms[sim_name] = round((time.perf_counter() - t0) * 1000.0, 2)
         outputs[sim_name] = out
         all_checks.extend(checks)
+    if "latch_contact" in outputs and design.latch.profile_spec_file:  # TWIN-TRUTH-FIX: the latch always catches at the stop; by how much
+        from px2_twin.sims.latch_contact.latch_margin import margin_checks
+
+        all_checks.extend(margin_checks(design, cad))
     tc = target_checks(design, outputs)
     all_checks = one_floor_check(all_checks, tc)  # TWIN-REVIEW-FIX: one energy-floor check
     all_checks.extend(tc)

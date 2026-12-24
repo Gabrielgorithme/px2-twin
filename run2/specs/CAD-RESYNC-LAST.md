@@ -26,6 +26,7 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 3. If the cam changed: re-derive what `cad_stale` lists behind it (cam outline, tracks, mass and inertia), bolt energy and string clearance old -> new. Energy stays over 11 J.
 
 4. `px2_twin/twin/test_build.py::test_bolt190_cad_cam_fatigue_factor` temporarily accepts the twin's rows on the 12-20 cam beside the new one (`{before}`, CAM-STRONGER-CAD). Once the twin reads the new cam, remove `{before}` so the test accepts today's cam only. If DRYFIRE-GAINS rounded the groove's end corner, the new cam is that one, not 94c8d939.
+5. Typed loads: SHOT-CORD's table of places that move to the new shot set (docs/handoffs/SHOT-CORD.md) misses two; do them too: `px2_twin/web/3d/test_twin_honest.py:152` (knob lip note "u 0.78" / "u 1.03" for 1376 / 3585 N) and `px2_twin/effort/test_effort.py:599` (design_case Ts_N scaled against 1415.7 N).
 
 ## Done when
 `cad_stale` shows no live row behind the CAD except the reference row waiting on accepts.
@@ -51,3 +52,8 @@ A changed computed value that is not explained by the edits.
 ## Added 12-24 (coordinator, twin review finding 2)
 - **The effort view's typed factors.** `px2_twin/effort/rows.json` holds stress factors typed by hand for the old cams, knob and limb clamps, and `test_effort.py` (about lines 595-601) pins 1.02 and 1.89, so nothing would warn. After the read-in, renew every row of a part that changed since its solve: cam window corners, and the older cam rows that take over when those change (`cam_post_root`, `cam_h1_boss_root` and others), knob lip, limb clamps (CLAMP-BORE gives 1.05 to 1.10 on the slot face, not 0.94: the unsafe side). Values come from the last solve of the saved shape, at the load DRYFIRE-SIGN gives. Print `effort_timeline.design_case()` beside the handoffs.
 - Make it unable to go stale silently: each typed row names the part file and hash it was solved on, and `cad_stale` lists it when they differ. Add `px2_twin/effort/test_effort.py` to the tests you run.
+
+## Added 12-24 (coordinator, CLOSER-CLEAR-CAD and TWIN-TRUTH-FIX)
+- **The new closer bushing.** Take both bushing files into the latch export (`data/latch_export/`) and the mesh set, run `docs/latch_margin/study.py` again (expected: catches 0.45 mm before the stop, no pinch at nominal) and update the pinch expectation in `tests/test_latch_margin.py`, old against new. Until then the twin judges the old bushing (0.925 mm, 0.30 mm pinch).
+- **End the one-time merge exception** in `docs/handoffs/TWIN-TRUTH-FIX.md` ("Merge exception"): answer the three open cad_sync refusals it lists (its notes say what was checked and what was not: the cams' four 3x10 dowels are still open). The coordinator accepts them before this task merges.
+- 11 J at the bolt is a target since 12-24, not a limit: report old against new, no stop on it.

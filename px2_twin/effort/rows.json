@@ -700,8 +700,38 @@
    "as_size_table2_match": "1.0 wall behind"
   },
   {
+   "id": "cam_needle_bearing",
+   "part": "cam_bearing",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^HK0608$"
+   ],
+   "check": "cam's needle bearing HK0608 (Koyo): load on it against its static rating C0; past it the needles dent the races, it does not break",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 1.0,
+   "n": 1.0,
+   "stress_unit": "N",
+   "allowable": 1950.0,
+   "allowable_basis": "static rating C0 1.95 kN, JTEKT catalogue (Koyo HK0608, 6 x 10 x 8)",
+   "material": "bearing steel needles in a drawn cup, Koyo (JTEKT) HK0608",
+   "source_file": "docs/reviews/CAM_BEARING_2026-12-14.md",
+   "source_key": "table, row 'Koyo (JTEKT) HK0608' 6x10x8: C0 1.95 kN / Cr 2.34 kN",
+   "tag": "hand (load simulated, rating from the maker's catalogue)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "TWIN-TRUTH-FIX: the bearing Gabriel chose on 12-20 (ledger #27, closed), shown and not reopened. The rating is about quiet running, not breakage (Schaeffler, same review). After a dry fire, turn the cam by hand and feel for notches.",
+   "derive": {
+    "kind": "identity"
+   },
+   "k_rel_uncertainty": 0.0
+  },
+  {
    "id": "cam_sleeve_bearing",
-   "part": "cam_sleeve",
+   "part": "cam_bearing",
    "contract_parts": [
     "cam_left",
     "cam_right"
@@ -720,8 +750,8 @@
    "source_key": "rows[part='Bore sleeve 6/10 x 8.4, CuSn8 bronze (Rp0.2 ~200, assumed)', check='pin bearing on the sleeve bore 6 x 8.4, cos peak']",
    "tag": "hand",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "Purchased sleeve (AS-SIZE 3.3: CuSn8, not sintered bronze); not a node of the CAD export, so it colours no mesh.",
+   "active": false,
+   "note": "Superseded (TWIN-TRUTH-FIX 12-24): the bow has no bronze sleeve, the cam turns on an HK0608 needle bearing (cam_needle_bearing). Kept as a reference row for AS-SIZE's table.",
    "derive": {
     "kind": "hand_rows",
     "part": "Bore sleeve 6/10 x 8.4, CuSn8 bronze (Rp0.2 ~200, assumed)",
@@ -958,8 +988,8 @@
    "source_key": "rows[part='M6x16 countersunk (ISO 10642, 10.9)', check='shear at the ear face, minor dia 4.773, 4/3 peak (clamped)']",
    "tag": "hand",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "Needs preload >= Ts x 2.0 / 7.5 (AS-SIZE). CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
+   "active": false,
+   "note": "Superseded (TWIN-TRUTH-FIX 12-24): the bow has an M6x20 12.9 screw since 12-22, judged by knob_screw_bending and knob_screw_fatigue. Kept as a reference row for AS-SIZE's table. Needs preload >= Ts x 2.0 / 7.5 (AS-SIZE).",
    "derive": {
     "kind": "hand_rows",
     "part": "M6x16 countersunk (ISO 10642, 10.9)",
@@ -990,8 +1020,8 @@
    "source_key": "rows[part='M6x16 countersunk (ISO 10642, 10.9)', check='UPPER BOUND, no preload: cantilever arm 2.5 from the ear face, von Mises']",
    "tag": "hand (upper bound)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "Upper bound if the screw loses its preload; the only AS-SIZE row under 1 at EA 1200. CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
+   "active": false,
+   "note": "Superseded (TWIN-TRUTH-FIX 12-24): the bow has an M6x20 12.9 screw since 12-22, judged by knob_screw_bending and knob_screw_fatigue. Kept as a reference row for AS-SIZE's table. Upper bound if the screw loses its preload; the only AS-SIZE row under 1 at EA 1200.",
    "derive": {
     "kind": "hand_rows",
     "part": "M6x16 countersunk (ISO 10642, 10.9)",
