@@ -2,7 +2,7 @@
 Compares rebuild errors, every mate's error and suppression, and every component's position."""
 import shutil
 BASE = "C:/PX2work/sw_jobs/SKETCH-SWEEP-DRAFT/"
-RUNS = {"r_20261224_003023": ["Sear"], "r_20261224_003345": ["SliderBody_OutPlateV2"],
+RUNS = {"r_20261224_005520": ["Sear"], "r_20261224_005400": ["SliderBody_OutPlateV2"],
         "r_20261224_003958": ["TriggerLeft", "TriggerRight"]}
 NAMES = ["A. Slider", "PX2"]
 
