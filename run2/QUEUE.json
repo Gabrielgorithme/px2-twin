@@ -1660,12 +1660,14 @@
    "deps": [
     "CAM-FLOW",
     "CAM-TRACKS",
-    "SKETCH-INTENT"
+    "SKETCH-INTENT",
+    "DRYFIRE-SIGN"
    ],
    "dep_reason": {
     "CAM-FLOW": "the shape Gabriel says yes to",
     "SKETCH-INTENT": "the way to draw it so he can edit it",
-    "CAM-TRACKS": "the final shape, with groove only where it is needed"
+    "CAM-TRACKS": "the final shape, with groove only where it is needed",
+    "DRYFIRE-SIGN": "the cam is judged at the corrected dry-fire load before it is drawn"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "The smooth cams drawn in his CAD with few, named dimensions",
@@ -1934,7 +1936,8 @@
     "CAM-DRYPROOF-CAD",
     "AXLE-LENGTH-CAD",
     "CAM-FLOW-CAD",
-    "CAD-SKETCH-SWEEP"
+    "CAD-SKETCH-SWEEP",
+    "DRYFIRE-SIGN"
    ],
    "dep_reason": {
     "CAM-FLOW-CAD": "it saves his cams again; one resync after the last edit",
@@ -1950,9 +1953,10 @@
     "ROLLER-TILT": "it may ask for one more shape change of the release block before the last resync",
     "CLAMP-BORE": "it may save the limb clamps once more; one resync after the last edit",
     "STOP-BLOCK-KEEP": "it saves his CAD; one resync after the last edit",
-    "CUSHION-ONE-OP": "it saves his cushions; one resync after the last edit"
+    "CUSHION-ONE-OP": "it saves his cushions; one resync after the last edit",
+    "DRYFIRE-SIGN": "the effort rows are renewed at the corrected load"
    },
-   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/effort/test_effort.py",
    "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
    "spec": "run2/specs/CAD-RESYNC-LAST.md",
    "acceptance": [
@@ -2101,13 +2105,15 @@
     "DRAW-STRETCH",
     "PULL-CHECK-ALIGN",
     "SAFE-REAL",
-    "TWIN-HONEST"
+    "TWIN-HONEST",
+    "DRYFIRE-SIGN"
    ],
    "dep_reason": {
     "DRAW-STRETCH": "the option",
     "PULL-CHECK-ALIGN": "today's trigger pull and its check",
     "SAFE-REAL": "today's break angle",
-    "TWIN-HONEST": "same labels and references"
+    "TWIN-HONEST": "same labels and references",
+    "DRYFIRE-SIGN": "same dry-fire load"
    },
    "tests": "tests/test_line_endings.py",
    "title": "The twin's draw, shot and hand-over count the strings' stretch by default (latched force 2.5 % lower)",
@@ -2236,6 +2242,71 @@
    "est_h": 4.0,
    "mem_class": "medium",
    "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-SIGN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 7,
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "The dry-fire load corrected (about 3 % higher), and which parts still hold",
+   "spec": "run2/specs/DRYFIRE-SIGN.md",
+   "acceptance": [
+    "Slip proven and fixed at its source with a test; loads with their band; every part above 0.85 judged again, what yields is named."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "BOLT-CARRIAGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 6,
+   "deps": [
+    "TWINCODE-2"
+   ],
+   "dep_reason": {
+    "TWINCODE-2": "it changes Play's code too"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "A bolt only goes on when the carriage is out of its way; a safe order when the bow hangs",
+   "spec": "run2/specs/BOLT-CARRIAGE.md",
+   "acceptance": [
+    "Bolt and carriage cannot pass through each other in Play or the timeline; the hanging-bow order is parked for Gabriel with a picture and a recommendation."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "TWIN-TRUTH-FIX",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 6,
+   "deps": [
+    "BOLT-CARRIAGE"
+   ],
+   "dep_reason": {
+    "BOLT-CARRIAGE": "both change Play's rules"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_cad_contact.py",
+   "title": "Five places where the twin still says something untrue",
+   "spec": "run2/specs/TWIN-TRUTH-FIX.md",
+   "acceptance": [
+    "Each of the six points fixed with a test that failed before, or refused with a reason."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 25,
    "audit": "full"
   }
  ]
