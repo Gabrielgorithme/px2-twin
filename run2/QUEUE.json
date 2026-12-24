@@ -1678,7 +1678,7 @@
     "With his yes to the look: both cams saved with editable sketches, no sharp inside corner, the solved shape within 0.02 mm or solved again."
    ],
    "est_h": 3,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 10,
    "audit": "full"
   },
