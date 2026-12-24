@@ -20,7 +20,7 @@
 // pack part=shot, replay.js = toy_shot_pack.replay ported; shot_play.js the controller, shot_live.js the sample), in slow
 // motion to the end of the ring-down, then a marked display blend to rest; the state becomes `rest, uncocked` and the
 // lever can cock again. No bolt: the dry fire's run to its settle test, then the same marked display blend. Lever above
-// CLEAR_DEG (no bolt: CLEAR_DRY_DEG) at the break: no model, nothing fired, the page says so (PLAY-SHOT-START; also when the pack is not there).
+// its shot's own limit (clearDeg) at the break: no model, nothing fired, the page says so (PLAY-SHOT-START; also when the pack is not there).
 // "Load bolt" follows the timeline's rule (toy pack part=bolt_rail).
 // TOY-LOADS: with the effort colours on, every drawn frame builds the load vector the models give in the state you hold
 // (loads.js PLAY_LOADS: the model's own load, a marked quasi-static stand-in, or nothing), picks the rows by the contact
@@ -74,16 +74,21 @@ export const TRIG_H_S = 10e-6; // the trigger's fixed substep (TOY_PLAN section 
 export const TRIG_MAX_SUBSTEPS = 5000; // 50 ms of trigger time per frame (a held trigger at 30 Hz needs 3334)
 export const TRIG_RETURN_WALL_S = 0.5; // the trigger's default free-flight factor makes its return from 2 deg last this
 // PLAY-SHOT-START: up to this lever angle (stow stop: 7.0) the carriage is out of the shot's way, so a shot runs. Friction
-// holds a lever let go at rest anywhere, so one left a hair above the stop looked home and refused every shot. The limit is
-// the largest angle, to 0.1, that keeps 1 mm to bolt and string (drawn CAD meshes; test_toy_shot.py measures it). After
-// the bolt has left, the string swings forward past its rest: at 154, 190 and 250 gr only over the carriage's low rear edge
-// (13 mm under it), but at 100 gr, which the slider offers, over its highest point: 1.03 mm there, 0.7 at 7.5, touching
-// from about 8.2. The bolt itself is 4.1 mm clear (the carriage meets it at 10.4, BOLT-CARRIAGE: with a bolt on, the
-// lever stops there; toy pack part=bolt_rail)
-export const CLEAR_DEG = 7.2;
+// holds a lever let go at rest anywhere, so one left a hair above the stop looked home and refused every shot. Each limit
+// is where bolt and string keep 1 mm to the carriage (drawn CAD meshes; test_toy_shot.py measures it). At 9.0 the carriage
+// is 1.5 mm under the bolt, which it meets at 10.4 (BOLT-CARRIAGE: with a bolt on, the lever stops there; toy pack
+// part=bolt_rail). After the bolt has left, the string swings forward past its rest:
+export const CLEAR_DEG = 9.0;
+// as long as it stays behind this x (its farthest forward point, over the whole run) it passes only over the carriage's low
+// rear part, 1.5 mm or more clear (250 gr: x -24, over 13 mm). Some runs, 100 gr for one, go over the carriage's hump:
+export const CLEAR_FRONT_X = -8.5;
+// there the string is 1.03 mm clear at this angle, and touches from about 8.2
+export const CLEAR_OVER_DEG = 7.2;
 // DRYFIRE-RING: a dry fire's string swings forward over the carriage on its rebounds, so it is 1.2 mm
 // under the string at the stow stop, touched just above 8 (measured on the drawn CAD meshes, same test). No bolt loaded:
 export const CLEAR_DRY_DEG = 7.1;
+// the highest lever angle a shot may start at, from its own run P (preparePack; not here yet: judged when it arrives)
+export const clearDeg = (P) => (!P ? CLEAR_DEG : P.dry ? CLEAR_DRY_DEG : P.xFront > CLEAR_FRONT_X ? CLEAR_OVER_DEG : CLEAR_DEG);
 export const REPLAY_SLOW = 1 / 400; // the release replay after the break (TOY_PLAN D2: 1/400 for the shot)
 
 function el(tag, attrs = {}, html = "") {
@@ -616,7 +621,7 @@ export async function enterPlay(api) {
   });
   $("toy-seam-mark").addEventListener("click", () => toggleNote("seam", NOTE_SEAM(shot.seam(shot.pack() || lastPack)), $("toy-seam-mark")));
   $("toy-end-mark").addEventListener("click", () => toggleNote("end", endMark ? NOTE_END(endMark.dry, endMark.P) : "", $("toy-end-mark")));
-  const outOfWay = () => core.state.parts.latch.cocked || core.state.parts.lever.x <= (shot.loaded ? CLEAR_DEG : CLEAR_DRY_DEG);
+  const outOfWay = () => core.state.parts.latch.cocked || core.state.parts.lever.x <= clearDeg(shot.loaded ? shot.packs.get(shot.loaded.key) : { dry: true });
   const off = () => !!fired && shot.released(); // the string is off the nut (not while a break waits for its pack)
   let lastFired = null; // the last break (its marker keeps explaining it after the run)
   let lastPack = null;
@@ -1411,9 +1416,10 @@ export async function enterPlay(api) {
     }
   }
   // PLAY-SHOT-START: the wait for the shot's pack ended without a shot (kind failed | late), or the lever was grabbed
-  // during it (kind null). Nothing was fired: the string is still on the nut, the lever answers again
+  // during it (kind null), or the pack came and its string would meet the carriage (blocked).
+  // Nothing was fired: the string is still on the nut, the lever answers again
   function endWait(kind) {
-    const brk = fired, why = { failed: `the shot could not be loaded (${shot.run.why})`, late: "the server was still computing it" }[kind] || "the lever was taken before the shot had loaded";
+    const brk = fired, why = { failed: `the shot could not be loaded (${shot.run.why})`, late: "the server was still computing it", blocked: "no model: the carriage is in the string's path" }[kind] || "the lever was taken before the shot had loaded";
     Object.assign(brk.record.shot, { started: false, why });
     fired = null;
     if (kind) refused = { ...brk, kind };
@@ -1468,6 +1474,11 @@ export async function enterPlay(api) {
     if (tr.n > 0) checkBreak();
     if (slide && (fired || (slide.t += Math.min(MAX_FRAME_S, Math.max(0, dt))) >= SLIDE_S)) slide = null;
     let done = false;
+    if (fired && shot.run.phase === "wait" && shot.packs.has(shot.run.key) && !outOfWay()) { // now its string's reach is known
+      fired.record.blocked = BLOCKED;
+      shot.start(true);
+      endWait("blocked");
+    }
     if (fired) {
       const waited = shot.run.phase === "wait", ph = shot.frame(Math.max(0, dt)); // the frame's whole time (shot_play.js FRAME_MAX_S)
       done = ph === "done";

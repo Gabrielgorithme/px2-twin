@@ -598,9 +598,11 @@ STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock
   const grab = () => { const g = t.grab('lever'); t.step(1); const held = t.state().parts.lever.held; t.release('lever'); t.step(1); return g !== null && held; };
   await cock(250); o.latched = see();
   pull(1); o.stowed = see();
-  await cock(250); letGo(7.1); pull(1); o.near_stop = see();                         // let go a hair above the stop
-  await cock(250); letGo(7.3); pull(2); o.just_above = see();                        // looks home, is not: the page says so
-  letGo(5); pull(1); o.just_above_then = see();                                      // pushed home, shot again, no Reset
+  await cock(250); letGo(8.5); pull(1); o.near_stop = see();                         // let go a little above the stop
+  await cock(100); letGo(7.3); pull(2); o.light_above = see();                       // a light bolt: its string swings over the carriage
+  letGo(5); pull(1); o.light_then = see();                                           // pushed home, shot again, no Reset
+  t.reset('cocked'); forget(100); await cock(100, false); letGo(8.5); pull(0); o.light_wait = see();   // its run not here yet:
+  await settle(refused); run(1); o.light_late = see(); letGo(5); pull(1); o.light_late_then = see();  // judged when it comes
   await cock(250); letGo(12); pull(0); o.above_break = see(); run(2); o.above = see();   // the carriage in the way
   o.above_grab = grab(); letGo(5); pull(1); o.above_then = see();                    // pushed home, shot again, no Reset
   t.reset('cocked'); forget(250); S.mode = 'down'; await cock(250, false); S.calls = 0; pull(1); o.down_wait = see();
@@ -620,18 +622,17 @@ STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock
   letGo(5); pull(1); o.dry_home = see();
   t.reset('rest'); t.frame(0); return o; })()"""
 
-# the drawn CAD meshes, every mesh edge sampled at 0.2 mm. At CLEAR_DEG: the carriage under the drawn bolt's own outline
-# (its lowest point at each y, swept forward) and under the string of the bolts' runs; at CLEAR_DRY_DEG under the dry
-# fire's. The string's gap: from its surface to the carriage, wherever it passes (x up to its farthest forward point) in the
-# whole height band the drawn string moves in (a lower bound). That band is the same for every run (z 25.0 to 25.5); what
-# differs is how far forward the string swings. Dry (x +114) it passes over the carriage's highest point; at 154, 190 and 250 gr
-# (x -23 to -24) only over its low rear edge, 13 mm under it. 100 gr, the slider's lightest, swings to x +33, over the highest
-# point too: the worst of Play's weights (scanned 100 to 600 gr, 2026-12-24)
+# the drawn CAD meshes, every mesh edge sampled at 0.2 mm, each loaded run at its own limit (mode.js clearDeg). The bolt: the
+# carriage under the drawn bolt's own outline (its lowest point at each y, swept forward), at the highest limit. The string:
+# from its surface to the carriage, wherever it passes (x up to its farthest forward point) in the whole height band the
+# drawn string moves in (a lower bound). That band is the same for every run (z 25.0 to 25.5); what differs is how far
+# forward the string swings. Dry (x +114) and at 100 gr (x +33) it passes over the carriage's hump; at 250 gr (x -24) only
+# over its low rear edge. edge_mm: a string that reaches just as far as CLEAR_FRONT_X, with the lever at CLEAR_DEG
 CLEAR_JS = r"""(async () => { const { t, cock } = PSS, A = PX2V.anim, M = await import('/web/3d/toy/mode.js'), ctl = t.shotCtl;
   await cock(null); await cock(100); await cock(250);
   const V = A.rigid.carriage.nodes[0].mesh.position.constructor, live = { sample: { shapes: {}, poses: {}, scalars: {}, notes: [], forces: [] }, payload: { bowSerial: 0 }, bowOn: null };
-  const swept = () => ({ x: -1e9, z0: 1e9, z1: -1e9 }), bolts = swept(), dry = swept();
-  for (const [key, P] of ctl.packs) { const s = key.startsWith('dry') ? dry : bolts; ctl.run = { key, phase: 'run', t: 0, w: 0 };
+  const swept = {};
+  for (const [key, P] of ctl.packs) { const s = swept[key] = { x: -1e9, z0: 1e9, z1: -1e9 }; ctl.run = { key, phase: 'run', t: 0, w: 0 };
     for (let i = 0; i < 4000; i++) { ctl.run.t = P.tEnd_s * i / 4000; s.x = Math.max(s.x, ctl.write(live).g.nock_x); for (const p of live.sample.shapes.string_primary_left.points_B) { s.z0 = Math.min(s.z0, p[2]); s.z1 = Math.max(s.z1, p[2]); } } } ctl.end();
   const edges = (m, f) => { m.updateWorldMatrix(true, false); const P = m.geometry.attributes.position, ix = m.geometry.index, W = [], n = ix ? ix.count : P.count;
     for (let i = 0; i < P.count; i++) W.push(new V().fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld));
@@ -641,9 +642,10 @@ CLEAR_JS = r"""(async () => { const { t, cock } = PSS, A = PX2V.anim, M = await 
   const carriage = (f) => { for (const n of A.rigid.carriage.nodes) edges(n.mesh, f); };
   // beside the string's path the gap in height, in front of it the distance to its farthest forward point
   const under = (s) => { let g = 1e9; carriage((x, y, z) => { const h = Math.max(s.z0 - z, z - s.z1) - %R%, ahead = x - s.x - %R%; g = Math.min(g, ahead <= 0 ? h : Math.hypot(ahead, Math.max(0, h))); }); return g; };
-  t.pose(M.CLEAR_DEG); let bolt = 1e9; carriage((x, y, z) => { const m = low.get(Math.round(y / 0.25)); if (m !== undefined) bolt = Math.min(bolt, m - z); }); const string = under(bolts);
-  t.pose(M.CLEAR_DRY_DEG); const dryGap = under(dry);
-  t.reset('rest'); t.frame(0); return { deg: M.CLEAR_DEG, stop: t.linkage.lo, bolt_mm: bolt, string_mm: string, string_front_x: bolts.x, dry_deg: M.CLEAR_DRY_DEG, dry_string_mm: dryGap, dry_front_x: dry.x, packs: [...ctl.packs.keys()] }; })()"""
+  const runs = {}; for (const [key, s] of Object.entries(swept)) { const P = ctl.packs.get(key), deg = M.clearDeg(P); t.pose(deg); runs[key.split('@')[0]] = { deg, front_x: s.x, page_front_x: P.xFront, string_mm: under(s) }; }
+  t.pose(M.CLEAR_DEG); let bolt = 1e9; carriage((x, y, z) => { const m = low.get(Math.round(y / 0.25)); if (m !== undefined) bolt = Math.min(bolt, m - z); });
+  const edge = under({ ...Object.values(swept)[0], x: M.CLEAR_FRONT_X });
+  t.reset('rest'); t.frame(0); return { stop: t.linkage.lo, deg: M.CLEAR_DEG, over_deg: M.CLEAR_OVER_DEG, dry_deg: M.CLEAR_DRY_DEG, bolt_mm: bolt, edge_mm: edge, runs }; })()"""
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
@@ -683,9 +685,11 @@ def test_every_break_shoots_or_says_why(twin_server):
         return (q["holder"] == "nut" and q["F"] == latch0["F"] and abs(q["string_moved_mm"] - held) < 1e-9 and abs(q["nut"] - latch0["nut"]) < 1
                 and not q["replay_ms"] and q["lever_free"] is True and words in (q["say"] or ""))
 
-    for k in ("stowed", "near_stop", "just_above_then", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second", "dry_home"):
+    for k in ("stowed", "near_stop", "light_then", "light_late_then", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second", "dry_home"):
         check(k, shoots(s[k]))
-    check("just_above", nothing_fired(s["just_above"], "Push the lever fully home, then shoot"))
+    for k in ("light_above", "light_late"):
+        check(k, nothing_fired(s[k], "Push the lever fully home, then shoot"))
+    check("light_wait", nothing_fired(s["light_wait"], "Loading this shot"))
     check("above", nothing_fired(s["above"], "Push the lever fully home, then shoot"))
     check("dry_above", nothing_fired(s["dry_above"], "Push the lever fully home, then shoot"))
     check("above_break", nothing_fired(s["above_break"], "not fully home"))
@@ -701,8 +705,11 @@ def test_every_break_shoots_or_says_why(twin_server):
     # one frame a second: the shot keeps its 1/400 (10 ms in 4 s), so the bolt has left and the lever is free
     check("slow_frames", s["slow_frames"]["t_ms"] == pytest.approx(10.0, abs=0.3))
     assert not bad, json.dumps(bad, indent=1)
-    assert clear and {k.split("@")[0] for k in clear["packs"]} >= {"100gr", "250gr", "dry"}, clear
-    # the two let-go states stand on either side of the limit
-    assert clear["stop"] < s["near_stop"]["lever"] <= clear["deg"] < s["just_above"]["lever"], clear
-    assert clear["bolt_mm"] >= 1.0 and clear["string_mm"] >= 1.0, clear
-    assert clear["stop"] < clear["dry_deg"] and clear["dry_string_mm"] >= 1.0 and clear["dry_front_x"] > 0, clear
+    assert clear and clear["bolt_mm"] >= 1.0 and clear["edge_mm"] >= 1.0, clear
+    q = clear["runs"]
+    assert (q["250gr"]["deg"], q["100gr"]["deg"], q["dry"]["deg"]) == (clear["deg"], clear["over_deg"], clear["dry_deg"]), clear
+    for r in q.values():
+        assert clear["stop"] < r["deg"] and r["string_mm"] >= 1.0 and abs(r["front_x"] - r["page_front_x"]) < 0.1, clear
+    assert q["dry"]["front_x"] > 0, clear
+    # the levers let go above the stop stand where they were put: under 250 gr's limit, over 100 gr's
+    assert clear["over_deg"] < s["light_above"]["lever"] < s["near_stop"]["lever"] <= clear["deg"], clear

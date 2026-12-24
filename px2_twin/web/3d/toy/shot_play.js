@@ -73,10 +73,11 @@ export function preparePack(pack, C) {
   // the tip assembly's offset from the axle in the tip's frame, at brace (where the limb's last point is the tip)
   const tipOffset = [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
   const G = { ...C, xBrace: C.xLatched + s0, tipOffset };
+  const xFront = G.xBrace - pack.series.columns.s_mm.values.reduce((m, v) => Math.min(m, v), Infinity); // the string's farthest forward x
   const dry = pack.manifest.mode !== "bolt";
   const row = pack.headline.row;
   return {
-    pack, R, ev, G, dry, row, bolt: dry ? null : pack.manifest.bolt_gr, ea: pack.manifest.ea_kN,
+    pack, R, ev, G, xFront, dry, row, bolt: dry ? null : pack.manifest.bolt_gr, ea: pack.manifest.ea_kN,
     tTaut_s: (ev.taut?.t_ms ?? row.t_first_taut_ms ?? 0) * 1e-3, endBal03_ms: ev.end_bal03?.t_ms ?? row.t_end_ms, tEnd_s: R.t1,
     src: `toy pack part=shot ${dry ? "dry fire" : `${pack.manifest.bolt_gr} gr`}, EA ${pack.manifest.ea_kN} kN (shot_dynamics ${pack.manifest.sim_versions?.shot_dynamics || ""} + ringdown)`,
   };
