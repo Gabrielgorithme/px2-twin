@@ -38,6 +38,7 @@ from px2_twin.core.cycle import (
 )
 from px2_twin.core.schema import CadSnapshot, DesignSpec
 from px2_twin.core.string_seat import Seat, seat, seat_for
+from px2_twin.core import bolt_carriage
 from px2_twin.core import cycle_smooth as cs_mod
 from px2_twin.core import string_handover as SH
 
@@ -1578,8 +1579,9 @@ class CycleModel:
         elif (ph, nm) == ("return", "rest"):
             self._sm_loop(c, s)
         elif ph == "trigger_pull" or (ph, nm) == ("stow", "tilt"):
-            clr = s.scalars.get("carriage_to_string_clearance_mm")
-            if ph == "trigger_pull" or (clr is not None and float(clr.value) >= cs_mod.BOLT_SHAFT_R_MM):
+            car = s.poses.get("carriage")  # BOLT-CARRIAGE: on the rail only where the carriage is under the bolt
+            if ph == "trigger_pull" or (car is not None and bolt_carriage.clearance_mm(
+                    car.origin_B[0], car.origin_B[2], car.angle_deg) >= 0.0):
                 if drawn is not None:
                     self._sm_bolt_rail(s, (drawn[0], 0.0, drawn[1]), "the drawn string point of this sample (TWIN-SNAP)")
                 else:
