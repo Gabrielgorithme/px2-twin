@@ -1,0 +1,26 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "cdp_t4_own_scr": {
+   "slot": "cdp_t4_own_scr",
+   "key": "0c83218f120ed231",
+   "name": "cdp_t4_own_scr",
+   "where": "winder",
+   "peak_vm": 512.8056337473568,
+   "peak_at": [
+    -78.21475734278745,
+    75.13160533429537,
+    25.417206999999998
+   ],
+   "u": 1.1147948559725147,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013045281058858904,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-24T01:39:05"
+  }
+ }
+}

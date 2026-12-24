@@ -30,7 +30,7 @@ STRING_PULL, STRING_LIE = 266.1, 70.9                                   # string
 CABLE_PULL, CABLE_LIE = 262.9, 50.5                                     # cable eye (cord R 1.261, throat 12.2)
 
 SHAPES = {
-    "t1": dict(string_end=65.0, dead_end=1.1, spare=5.0, hub_end=305.5, exit_deg=-60.0, slab_r=25.0, blend_r=0.2),
+    "t4": dict(string_end=60.0, dead_end=3.1, spare=12.0, spare_cable=8.0, hub_end=308.5, exit_deg=-60.0, slab_r=25.0, blend_r=0.3),
 }
 
 
@@ -40,12 +40,13 @@ def step_of(tag):
 
 def paths(s):
     """The three centre lines of the cutter, elements as docs/cam_flow/shape.cable_path: ("arc", centre, axis radius, from, to deg), ("line", from, to)."""
-    a, b = STRING_PULL + STRING_LIE - s["spare"], STRING_PULL - STRING_LIE + s["spare"]        # 332, 200.2: the legs' normals
-    post = [("line", tuple(np.add(U(a, 2.5 + HEAD, POST), U(a - 90, 16.0))), U(a, 2.5 + HEAD, POST)), ("arc", POST, 2.5 + HEAD, a - 360, b),      # over the far side: -28 .. 200 deg
+    a, b = STRING_PULL + STRING_LIE - s["spare"], STRING_PULL - STRING_LIE + s["spare"]        # 325, 207.2: the legs' normals
+    lead = tuple(np.add(U(a, 2.5 + HEAD, POST), U(a - 90, 4.5)))        # 4.5 along the leg the head is clear of the post's R4
+    post = [("line", tuple(np.add(lead, U(a, 14.0))), lead), ("line", lead, U(a, 2.5 + HEAD, POST)), ("arc", POST, 2.5 + HEAD, a - 360, b),      # over the far side: -35 .. 207 deg
             ("line", U(b, 2.5 + HEAD, POST), tuple(np.add(U(b, 2.5 + HEAD, POST), U(b + 90, 16.0))))]
     rp, rh, D, th = 6.5 + HEAD, 9.5 + HEAD, math.hypot(*H1), deg(O, H1)
     t = th + math.degrees(math.acos((rp + rh) / D))                     # the straight line touching both passes: its normal seen from the axle
-    left = CABLE_PULL - CABLE_LIE + s["spare"]                          # 217.4
+    left = CABLE_PULL - CABLE_LIE + s["spare_cable"]                          # 220.4
     e = math.sqrt(11.0 ** 2 - 9.5 ** 2)                                 # along the tangent until the floor line is out of the hub's R11
     p, q = U(left, rp, H1), tuple(np.add(U(s["hub_end"], rh), U(s["hub_end"] + 90, e)))
     lead = tuple(np.add(p, U(left + 90, 4.7)))                          # the leg leaves the R8 flange 4.7 along it
@@ -53,8 +54,9 @@ def paths(s):
              ("arc", O, rh, t, s["hub_end"]), ("line", U(s["hub_end"], rh), q), ("line", q, tuple(np.add(q, U(s["exit_deg"], 14.0))))]
     j = HEAD - G_POST
     a0, a1 = U(s["string_end"], 8.0 + j, H1), U(s["dead_end"], 10.0 + HEAD - G_DEAD, DEAD)
+    a2 = tuple(np.add(a1, U(s["dead_end"] + 90, 13.0)))                 # there the floor line has left the waist's edge: turn away, short of the string post
     string = [("line", tuple(np.add(a0, U(s["string_end"] - 90, 20.0))), a0), ("arc", H1, 8.0 + j, s["string_end"], TH_RIM)] + F_RIM(j) + [
-        ("arc", DEAD, 10.0 + HEAD - G_DEAD, 270.0 - 360, s["dead_end"]), ("line", a1, tuple(np.add(a1, U(s["dead_end"] + 90, 24.0))))]
+        ("arc", DEAD, 10.0 + HEAD - G_DEAD, 270.0 - 360, s["dead_end"]), ("line", a1, a2), ("line", a2, tuple(np.add(a2, U(s["dead_end"], 14.0))))]
     return {"string": string, "string post": post, "cable": cable}
 
 
@@ -127,7 +129,7 @@ def _slab(occ, R, gmsh):
     a, b, far, mid = U(h, 11.0), U(p, 8.0, H1), U(132.0, 8.0, H1), U((p + 132.0) / 2, 8.0, H1)
     a1, b1 = U(h, 12.0), U(p, 9.0, H1)
     add = _poly(occ, [a, a1, (*b1, *c), U(p, 7.0, H1), (-9.0, 12.0), (-8.5, 8.0), U(h, 9.8)], -0.6, 0.0)
-    off = _poly(occ, [a, (*b, *c), (*mid, *H1), (*far, *H1), U(132.0, 14.0, H1), (-30.0, 20.0), (-30.0, 0.3), (-13.0, 0.3), U(h, 11.7)], -0.7, 0.0)
+    off = _poly(occ, [a, (*b, *c), (*mid, *H1), (*far, *H1), U(132.0, 14.0, H1), (-34.0, 20.0), (-34.0, 0.3), (-13.0, 0.3), U(h, 11.7)], -0.7, 0.0)
     occ.synchronize()
     E = []
     for _, k in gmsh.model.getBoundary(gmsh.model.getBoundary(off, oriented=False), combined=False, oriented=False):
@@ -192,13 +194,16 @@ def build(tag):
         step("f4: neck foot", [d for d in occ.intersect(feet, floor)[0] if d[0] == 3])
         step("f4: cable groove round the hub filled", F._hub_round(occ))
         step("f4: hub", F._hub(occ, fs, plate, gmsh))
+        ring = occ.cut([(3, occ.addCylinder(*POST, 0.1, 0, 0, 0.5, 7.0))], [(3, occ.addCylinder(*POST, 0.1, 0, 0, 0.5, 4.0))])[0]
+        step("old post foot off", [d for d in ring if d[0] == 3], "cut")
         step("post foot", _blend(occ, cam, r=s["blend_r"]))
         # 2. his grooves filled where no cord lies
         step("fill: string groove, cable post", _sector(occ, H1, 6.0, 8.0, TH_N, s["string_end"], 0.6, 3.6))
+        step("fill: string groove, hub", _sector(occ, O, 5.7, 7.5, F.TH_W, F.TH_H, 0.6, 3.6))
         step("fill: string groove, dead end", _sector(occ, DEAD, 8.0, 10.0, s["dead_end"], TH_D % 360, 0.6, 3.6))
         a, b = STRING_PULL + STRING_LIE - s["spare"], STRING_PULL - STRING_LIE + s["spare"]
         step("fill: string post between the legs", _sector(occ, POST, 2.0, 4.0, b, a, 0.6, 3.6))
-        step("fill: cable post between the legs", _sector(occ, H1, 6.0, 8.0, CABLE_PULL - CABLE_LIE + s["spare"], P["cable"][2][4] % 360, -3.6, -0.6))
+        step("fill: cable post between the legs", _sector(occ, H1, 6.0, 8.0, CABLE_PULL - CABLE_LIE + s["spare_cable"], P["cable"][2][4] % 360, -3.6, -0.6))
         # 3. the thin step and the window beside it
         add, off = _slab(occ, s["slab_r"], gmsh)
         step("window filled", _window1(occ, 4.4, -0.6, 4.2))
@@ -221,10 +226,12 @@ def build(tag):
         step("cut: string run-out, cable post", _groove(occ, [(p, tuple(np.add(p, U(n - 90, 16.0))), n, G_POST, G_POST)]), "cut")
         n = s["dead_end"]
         p = U(n, 10.0, DEAD)
-        step("cut: string run-out, dead end", _groove(occ, [(p, tuple(np.add(p, U(n + 90, 18.0))), n, G_DEAD, G_DEAD)]), "cut")
-        for i in (0, 2):
-            step(f"cut: string post, leg {1 + i // 2}", _sweep(occ, P["string post"][i], 1), "cut")
-        step("cut: string post, far side", _sweep(occ, P["string post"][1], 1, outer=True), "cut")
+        step("cut: string run-out, dead end", _groove(occ, [(p, tuple(np.add(p, U(n + 90, 13.0))), n, G_DEAD, G_DEAD)]), "cut")
+        c = P["string post"]
+        step("cut: string post, right leg", _sweep(occ, c[1], 1), "cut")
+        step("cut: string post, right leg's end", _end(occ, c[1][1], 1), "cut")
+        step("cut: string post, far side", _sweep(occ, c[2], 1, outer=True), "cut")
+        step("cut: string post, left leg and out", _sweep(occ, c[3], 1), "cut")
         c = P["cable"]
         step("cut: cable post, left leg", _sweep(occ, c[1], -1), "cut")
         step("cut: cable post, left leg's end", _end(occ, c[1][1], -1), "cut")

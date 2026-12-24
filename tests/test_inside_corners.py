@@ -1,6 +1,7 @@
 """tools/inside_corners.py: finds the inside corners a cutter cannot make, and nothing else (Gabriel 12-23)."""
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from tools.inside_corners import inside_corners
@@ -52,3 +53,19 @@ def test_saved_dry_fire_cam_has_the_six_corners_gabriel_saw():
 def test_redrawn_cam_has_no_corner_a_cutter_cannot_make():
     res = inside_corners(REPO / "docs/cam_flow/geom/f4.step")
     assert not res["sharp"] and not res["small"] and not res["named"], res
+
+
+def test_leaning_notches_are_seen_on_f4_and_gone_on_the_new_cam():
+    """CAM-FLOW's audit found three by horizontal sections; the straight-edge reading cannot see them."""
+    res = inside_corners(REPO / "docs/cam_flow/geom/f4.step")
+    for a, b in (((-9.6, 5.4), (-10.4, 4.35)), ((-12.3, 3.8),) * 2, ((-16.8, 24.0), (-15.7, 24.0))):
+        ends = [(np.array(e)[:2], np.array(f)[:2]) for e, f in (q["ends"] for q in res["leaning"])]
+        assert any(_off(a, *e) < 0.35 or _off(b, *e) < 0.35 for e in ends), (a, b, res["leaning"])
+    new = inside_corners(REPO / "docs/cam_tracks/geom/t4.step")
+    assert not new["sharp"] and not new["leaning"] and not new["small"] and not new["named"], new
+
+
+def _off(p, a, b):
+    """Distance from p to the segment a-b."""
+    t = np.clip((p - a) @ (b - a) / max((b - a) @ (b - a), 1e-12), 0, 1)
+    return float(np.linalg.norm(p - a - t * (b - a)))

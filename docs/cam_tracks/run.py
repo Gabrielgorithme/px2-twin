@@ -22,7 +22,7 @@ FOOT = {}                                                               # tag: p
 
 def step_of(tag):
     tag = tag.split("@")[0]
-    return mine(tag) if tag in SHAPES else theirs(tag)
+    return mine(tag) if tag in SHAPES or tag[:1] == "t" and tag[1:].isdigit() else theirs(tag)
 
 
 def foot_balls(tag, make):
