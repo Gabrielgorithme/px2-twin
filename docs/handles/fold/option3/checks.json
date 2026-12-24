@@ -3,33 +3,15 @@
  "bow_parts_not_closed": [],
  "overlap": {
   "poses": 58,
-  "above_0.5_mm3": [
+  "above_0.5_mm3": [],
+  "largest_below": [
    [
-    "locked, down",
+    0.216,
     "bar",
     "cover",
-    2.84
-   ],
-   [
-    "locked, folded",
-    "bar",
-    "cover",
-    2.84
-   ],
-   [
-    "opening 10 %, down",
-    "bar",
-    "cover",
-    0.85
-   ],
-   [
-    "opening 10 %, folded",
-    "bar",
-    "cover",
-    0.85
+    "locked, folded"
    ]
   ],
-  "largest_below": [],
   "parts_that_stay": [
    [
     "cover",
@@ -253,27 +235,27 @@
  "lock": {
   "down": {
    "folding_way_deg": {
-    "bar_on_wheel": 0.0,
+    "bar_on_wheel": 0.04,
     "stop": null
    },
    "unfolding_way_deg": {
-    "bar_on_wheel": 0.0,
+    "bar_on_wheel": 1.36,
     "stop": 0.04
    },
-   "bar_can_sink_mm": 0.0,
-   "takes_up_mm_at_the_lock": 0.0
+   "bar_can_sink_mm": 2.2,
+   "takes_up_mm_at_the_lock": 0.23
   },
   "folded": {
    "folding_way_deg": {
-    "bar_on_wheel": 0.0,
+    "bar_on_wheel": 1.36,
     "stop": 0.0
    },
    "unfolding_way_deg": {
-    "bar_on_wheel": 0.0,
+    "bar_on_wheel": 0.04,
     "stop": 0.0
    },
-   "bar_can_sink_mm": 0.0,
-   "takes_up_mm_at_the_lock": 0.0
+   "bar_can_sink_mm": 2.2,
+   "takes_up_mm_at_the_lock": 0.23
   },
   "ledge": {
    "travel_mm": 6.5,
