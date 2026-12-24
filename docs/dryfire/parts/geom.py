@@ -115,6 +115,21 @@ def slot_tools(occ, r, cham):
     return out + [e for e in occ.addThruSections(w, makeSolid=True, makeRuled=True) if e[0] == 3]
 
 
+def slot_round(gmsh, body, r, R):
+    """Cut the slot, r half wide, and round its top edge with R."""
+    occ = gmsh.model.occ
+    body, _ = occ.cut(body, [e for e in occ.extrude([(2, wire_face(occ, slot_seg(r), 0.0))], 0, 0, 30.0) if e[0] == 3])
+    occ.synchronize()
+    ed = []
+    for t in edges_at(gmsh, Z_TOP, body[0]):
+        a, b = gmsh.model.getParametrizationBounds(1, t)
+        q = np.array([gmsh.model.getValue(1, t, [a[0] + s * (b[0] - a[0])])[:2] for s in (0.05, 0.5, 0.95)])
+        d = [min(np.hypot(*(u - (P + np.clip((u - P) @ (Q - P) / ((Q - P) @ (Q - P)), 0, 1) * (Q - P)))) for P, Q in ((F, C), (C, L))) for u in q]
+        if max(d) < r + 1e-3:
+            ed.append(t)
+    return occ.fillet([body[0][1]], ed, [R], removeVolume=True)
+
+
 def edges_at(gmsh, z, vol):
     """Edges of `vol` lying in the plane z."""
     out = []
@@ -197,7 +212,9 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     else:
         cv, _ = occ.cut([(3, cove)], [(3, cyl)])
         void, _ = occ.cut([(3, void)], cv)
-    pr, _ = occ.cut(pr, void)
+    late = under and not r_edge                                  # sharp lower edge: the space under it is cut once the corner is in place
+    if not late:
+        pr, _ = occ.cut(pr, void)
     occ.synchronize()
     def round_edge(v):
         """The chain of edges under and behind the round: on the rear profile, facing down or in."""
@@ -220,6 +237,8 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     w, _ = occ.cut(w, b)
     w = sorted(w, key=lambda q: -occ.getMass(*q))[:1]            # the old corner itself can come back as a loose piece
     w, _ = occ.fuse(w, pr)
+    if late:
+        w, _ = occ.cut(w, void)
     if dip:
         w, _ = occ.cut(w, [(3, occ.addCylinder(c[0], c[1], 5.0, 0, 0, 25.0, R))])
     occ.synchronize()
@@ -259,8 +278,9 @@ def tidy(gmsh, keep):
     occ.synchronize()
 
 
-def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, top_r=0.0, plain=False):
-    """dimtags of the half part. relief: pocket this deep in the underside over the SafetyBolt's end. top_r: see root_round. plain: his CAD's shape untouched."""
+def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, top_r=0.0, plain=False, rtop=0.0):
+    """dimtags of the half part. relief: pocket this deep in the underside over the SafetyBolt's end. top_r: see root_round.
+    rtop: round on the slot's top edge, in place of the cham x 45 deg one. plain: his CAD's shape untouched."""
     occ = gmsh.model.occ
     w = occ.importShapes(str(STEP))
     occ.affineTransform(w, AFFINE)
@@ -293,10 +313,13 @@ def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45, drop=0.0, corner=None, cham=
         surf = [flat[min(flat, key=lambda z: abs(z - gmsh.model.getBoundingBox(1, t)[2]))] for t in ed]
         body = occ.chamfer([body[0][1]], ed, surf, [1.0], removeVolume=True)
         body, _ = occ.cut(body, [(3, occ.addBox(-225, 0, 0, 60, SEAM, 40))])                   # they meet on one plane
+        if rtop:
+            body = slot_round(gmsh, body, rs, rtop)
         w, _ = occ.fuse(w, body)
         if top_r:
             w, _ = occ.fuse(w, root_round(occ, top_r))
-        w, _ = occ.cut(w, slot_tools(occ, rs, cham))
+        if not rtop:
+            w, _ = occ.cut(w, slot_tools(occ, rs, cham))
         if relief:                                               # SafetyBolt: x -211.5 to -207.5, y up to 17.5, top z 6.5; round-ended pocket
             t = [(3, occ.addBox(-213.0, 0, zb - 5, 7.0, 15.0, 5.0 + relief)), (3, occ.addCylinder(-209.5, 15.0, zb - 5, 0, 0, 5.0 + relief, 3.5))]
             w, _ = occ.cut(w, t)
