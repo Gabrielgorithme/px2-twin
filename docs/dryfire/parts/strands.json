@@ -1,0 +1,110 @@
+{
+ "label": "simulated on assumed inputs",
+ "note": "DRYFIRE-PARTS step 3: the cable with more strands, in DRYFIRE-SETTLE's bow model unchanged (cam t5): dry fire at EA 313 kN, and the 190 gr shot.\nStrength at the knob's eye: STR-SIZE's 4777 N for today's 14 strands, by strand count (`assumed`: a shop's strand figure times two\nassumed factors). Needs numba on PYTHONPATH (settle/README.md).\n\n    python -m docs.dryfire.parts.strands     -> strands.json",
+ "strands": {
+  "14": {
+   "dry": {
+    "Ts_knob": 5048,
+    "Ts_cam": 5049,
+    "Tp_nock": 2493,
+    "Tp_cam": 2631,
+    "axle": 4746,
+    "limb_end": 3923,
+    "Ts_mean": 5021,
+    "Tp_mean": 2111
+   },
+   "shot": {
+    "Ts_knob": 1258,
+    "Ts_cam": 1260,
+    "Tp_nock": 588,
+    "Tp_cam": 575,
+    "axle": 1515,
+    "limb_end": 1365,
+    "Ts_mean": 1243,
+    "Tp_mean": 534
+   },
+   "bolt_mps": 48.31,
+   "bolt_J": 14.37,
+   "eye_strength_N": 4777,
+   "u_eye": 1.057
+  },
+  "16": {
+   "dry": {
+    "Ts_knob": 5334,
+    "Ts_cam": 5345,
+    "Tp_nock": 2400,
+    "Tp_cam": 2403,
+    "axle": 4857,
+    "limb_end": 4026,
+    "Ts_mean": 5311,
+    "Tp_mean": 2180
+   },
+   "shot": {
+    "Ts_knob": 1323,
+    "Ts_cam": 1327,
+    "Tp_nock": 620,
+    "Tp_cam": 643,
+    "axle": 1608,
+    "limb_end": 1404,
+    "Ts_mean": 1308,
+    "Tp_mean": 560
+   },
+   "bolt_mps": 48.18,
+   "bolt_J": 14.29,
+   "eye_strength_N": 5459,
+   "u_eye": 0.977
+  },
+  "18": {
+   "dry": {
+    "Ts_knob": 5593,
+    "Ts_cam": 5615,
+    "Tp_nock": 2413,
+    "Tp_cam": 2363,
+    "axle": 4960,
+    "limb_end": 4243,
+    "Ts_mean": 5568,
+    "Tp_mean": 2243
+   },
+   "shot": {
+    "Ts_knob": 1370,
+    "Ts_cam": 1381,
+    "Tp_nock": 632,
+    "Tp_cam": 652,
+    "axle": 1734,
+    "limb_end": 1503,
+    "Ts_mean": 1361,
+    "Tp_mean": 570
+   },
+   "bolt_mps": 48.06,
+   "bolt_J": 14.22,
+   "eye_strength_N": 6142,
+   "u_eye": 0.911
+  },
+  "20": {
+   "dry": {
+    "Ts_knob": 5797,
+    "Ts_cam": 5849,
+    "Tp_nock": 2572,
+    "Tp_cam": 2529,
+    "axle": 5211,
+    "limb_end": 4442,
+    "Ts_mean": 5787,
+    "Tp_mean": 2296
+   },
+   "shot": {
+    "Ts_knob": 1398,
+    "Ts_cam": 1407,
+    "Tp_nock": 766,
+    "Tp_cam": 750,
+    "axle": 1766,
+    "limb_end": 1554,
+    "Ts_mean": 1394,
+    "Tp_mean": 661
+   },
+   "bolt_mps": 48.07,
+   "bolt_J": 14.22,
+   "eye_strength_N": 6824,
+   "u_eye": 0.85
+  }
+ }
+}

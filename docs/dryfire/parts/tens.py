@@ -1,0 +1,181 @@
+"""DRYFIRE-PARTS: Tensioner, knob and shoulder screw in one contact solve (CalculiX, `simulated`), at the settled dry-fire load.
+
+TENSIONER-SLOT-CONTACT's model (docs/tens_resolve/slot_contact/cases.py: half part, handle clamp, washer drawn too high for the
+preload, friction 0.2 `assumed`) with the new joint: ISO 7379 screw, shoulder d 8 x 12, thread M6, head d 13 x 5.5; the knob is a plain ring
+with an 8.1 bore, LOOSE on the shoulder (contact at its bore and under the head). The thread is a bar of its core diameter, 4.77.
+Bodies: 0 wing 7075, 1 knob 7075, 2 screw + washer + nut, steel.
+Elastic unless ep: then the wing and knob follow slot_contact's curve (460 MPa, 530 at 8 %).
+
+    python -m docs.dryfire.parts.tens <case> ...      -> tens.json
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from docs.dryfire.parts import geom as G
+from docs.tens_resolve.slot_contact import cases as sc
+
+HERE = Path(__file__).resolve().parent
+D = sc.D
+GAP = 0.05
+RS, RC, LS, DK, K_HEAD = 4.0, 2.387, 12.0, 6.5, 5.5
+T = np.array([-D[1], D[0]])
+
+
+def joint(gmsh, zt, zb, delta, knob_r=7.5, bore=4.05):
+    """Knob and screw. zt: knob's top face, zb: wing's underside."""
+    occ = gmsh.model.occ
+    s = G.F + GAP * D
+    k = s + (bore - RS) * D
+    knob, _ = occ.cut([(3, occ.addCylinder(k[0], k[1], 18.0, 0, 0, zt - 18.0, knob_r))],
+                      [(3, occ.addCylinder(k[0], k[1], 17.0, 0, 0, 12.0, bore)), (3, occ.addTorus(k[0], k[1], 20.0, 7.5, 1.5))])
+    x, y = s
+    ze = zt - LS
+    if ze < zb + 0.05:
+        raise RuntimeError(f"the shoulder (ends z {ze}) would bottom on the washer (z {zb})")
+    parts = [(3, occ.addCylinder(x, y, ze, 0, 0, LS, RS)), (3, occ.addCylinder(x, y, zt, 0, 0, K_HEAD, DK)),
+             (3, occ.addCylinder(x, y, zb - 6.5, 0, 0, ze - zb + 6.5, RC)), (3, occ.addCylinder(x, y, zb - 6.5, 0, 0, 5.0, 5.0))]
+    ring, _ = occ.cut([(3, occ.addCylinder(x, y, zb - 1.5, 0, 0, 1.5 + delta, 6.0))], [(3, occ.addCylinder(x, y, zb - 1.5, 0, 0, 2.0, 3.2))])
+    steel, _ = occ.fuse(parts[:1], parts[1:] + ring)
+    return knob, steel
+
+
+def build(gmsh, zt=22.0, delta=0.03, bore=4.05, **p):
+    occ = gmsh.model.occ
+    w = G.wing(gmsh, **p)
+    knob, steel = joint(gmsh, zt, G.Z_BOT - p.get("drop", 0.0), delta, bore=bore)
+    occ.synchronize()
+    if len(knob) != 1 or len(steel) != 1:
+        raise RuntimeError(f"joint bodies {knob} {steel}")
+    # bodies are numbered by tag: copies, in order
+    old = w + knob + steel
+    new = [occ.copy([q])[0] for q in old]
+    occ.remove(old, recursive=True)
+    occ.synchronize()
+    if [t for _, t in new] != sorted(t for _, t in new):
+        raise RuntimeError(f"body order {new}")
+
+
+def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep=False, inc=1.0, wrap=False, hk=0.9, bore=4.05, tag="v1"):
+    """h: slot edge; hc: rear corner; hk: knob. wrap: the cord presses the same all round the back half of the groove, else cos law."""
+    from tools import fe
+    zb = G.Z_BOT - shape.get("drop", 0.0)
+    S = G.F + GAP * D
+    K = S + (bore - RS) * D
+    r = f"Sqrt((x-({G.F[0]}))^2+(y-({G.F[1]}))^2)"
+    back = f"Max(0, -((x-({G.F[0]}))*{D[0]:.5f}+(y-({G.F[1]}))*{D[1]:.5f})-0.8)"
+    fields = [f"{h} + 0.45*Max(0, {r}-4.3) + (0.35+1.0*Max(0, 3.9-{r}))*Step(4.02-{r}) + 0.6*{back} + 1.0*Max(0, {zb}-z) + 1.0*Max(0, z-18)"]
+    balls = [dict(at=[K[0], K[1], 14.2], r=9.0, h=1.4), dict(at=[K[0], K[1], 20.0], r=7.6, h=hk),
+             dict(at=[G.F[0] + 4.05 * D[0], G.F[1] + 4.05 * D[1], 14.0], r=0.3, h=h), dict(at=[-218.9, 12.5, 18.6], r=2.5, h=hc),
+             dict(at=[-216.0, 13.0, 17.5], r=6.0, h=1.0)]
+    wing = {"name": "7075-T6", "E": 71700.0, "nu": 0.33, "Sy": 460.0}
+    if ep:
+        wing["plastic"] = sc.PLASTIC
+    c = dict(name=name, h=2.5, curvature=0, clamp_skip=1.4, converge=False, second_order_linear=1, high_order_optimize=0, fields=fields, refine=balls,
+             peak_in={"box": [[-230, 21, 9], [-170, 53, 19]], "body": 0}, first_inc=inc,
+             geometry={"py": "docs.dryfire.parts.tens:build", "cache_tag": tag, "args": dict(zt=zt, delta=delta, bore=bore, **shape)})
+    c["material"] = [wing, dict(wing), {"name": "steel", "E": 210000.0, "nu": 0.30, "Sy": 1080.0}]
+    c["fix"] = [fe.fix(fe.plane("y", G.Y_SYM, body=0), "y", label="mirror plane"),
+                fe.fix({"plane": ["y", 10.5], "box": [[-251, 10.4, 13.0], [-224.5, 10.6, 23.5]], "body": 0}, label="handle clamp")]
+    groove = {"box": [[-260, 0, 18.51], [-170, 60, 21.49]], "body": 1, "centroid": True}
+    if wrap:                                                     # half space behind the knob's axis: a very large ball
+        g = K - 2000.0 * D
+        area = 2 * (7.5 * 2.948 - (1.5**2 * np.arcsin(1.474 / 1.5) - 1.474 * np.sqrt(1.5**2 - 1.474**2)) + 0.0)
+        c["loads"] = [fe.pressure({**groove, "ball": [g[0], g[1], 20.0, float(np.hypot(2000.0, 1.5))], "cyl_out": 0} if False else {**groove, "ball": [g[0], g[1], 20.0, 2000.0]}, Ts / area)]
+    else:
+        g = K - 6.5 * D
+        c["loads"] = [fe.bearing({**groove, "ball": [g[0], g[1], 20.0, 7.0]}, [Ts * D[0], Ts * D[1], 0.0])]
+    fr = [S[0] + 10 * D[0], S[1] + 10 * D[1], 14.2]
+    rear = [S[0] - 10 * D[0], S[1] - 10 * D[1], 20.0]
+    c["contacts"] = [
+        fe.contact(fe.plane("z", 18.0, body=0, ball=[K[0], K[1], 18.0, 9.0]), fe.plane("z", 18.0, body=1), mu=mu, k=sc.KC),
+        fe.contact(fe.cyl([S[0], S[1], 0], [0, 0, 1], RS, body=2, tol=0.05, centroid=True, box=[[-260, 0, zb - 0.1], [-170, 60, 17.4]], ball=[*fr, 9.6]),
+                   {"cyl": [[G.F[0], G.F[1], 0], [0, 0, 1], 4.05], "tol": 0.05, "box": [[-260, 0, zb], [-170, 60, 17.6]], "ball": [*fr, 9.6], "body": 0, "centroid": True}, mu=mu, k=sc.KC),
+        fe.contact(fe.plane("z", zb, body=0, ball=[K[0], K[1], zb, 7.5]), fe.plane("z", zb + delta, body=2), mu=mu, k=sc.KC),
+        fe.contact(fe.plane("z", zt, body=1), fe.plane("z", zt, body=2), mu=mu, k=sc.KC),
+        fe.contact(fe.cyl([K[0], K[1], 0], [0, 0, 1], bore, body=1, tol=0.05, centroid=True, box=[[-260, 0, 17.9], [-170, 60, zt + 0.1]], ball=[*rear, 9.6]),
+                   fe.cyl([S[0], S[1], 0], [0, 0, 1], RS, body=2, tol=0.05, centroid=True, box=[[-260, 0, 17.5], [-170, 60, zt + 0.1]], ball=[*rear, 9.6]), mu=mu, k=sc.KC)]
+    return c
+
+
+def top(X, v, m, n=3, apart=1.5):
+    out, i = [], np.flatnonzero(m)
+    i = i[np.argsort(-v[i])]
+    while len(i) and len(out) < n:
+        out.append([round(float(v[i[0]]), 1), X[i[0]].round(2).tolist()])
+        i = i[np.linalg.norm(X[i] - X[i[0]], axis=1) > apart]
+    return out
+
+
+def post(f, zt=22.0, zb=10.4):
+    X, tets, body, vm = f["nodes"], f["tets"], f["body"], f["vm"]
+    nb = {b: np.isin(np.arange(len(X)), np.unique(tets[body == b])) for b in (0, 1, 2)}
+    S = G.F + GAP * D
+    r = np.hypot(*(X[:, :2] - G.F).T)
+    rk = np.hypot(*(X[:, :2] - S).T)
+    y, z = X[:, 1], X[:, 2]
+    edge = z > zt - 1e9
+    o = {"slot wall and rims (not the clamped faces)": top(X, vm, nb[0] & (r < 4.75) & (z < 17.95) & (z > zb + 0.05)),
+         "wing beyond 4.8 mm of F": top(X, vm, nb[0] & (r > 4.8) & (y > 21) & (z < 17.95) & (z > zb + 0.05)),
+         "clamped faces": top(X, vm, nb[0] & (r < 9) & ((z >= 17.95) | (z <= zb + 0.05))),
+         "rear corner": top(X, vm, nb[0] & (X[:, 0] > -223.5) & (X[:, 0] < -215) & (y > 10.3) & (y < 18) & (z > 14.5)),
+         "root front": top(X, vm, nb[0] & (X[:, 0] > -214) & (y > 7) & (y < 21)),
+         "knob": top(X, vm, nb[1] & edge), "knob, over the groove": top(X, vm, nb[1] & (z > 20.4)),
+         "screw, shoulder": top(X, vm, nb[2] & (z > zt - LS + 0.4) & (z < zt - 0.05)), "screw, thread core": top(X, vm, nb[2] & (z < zt - LS - 0.3) & (z > zb - 1.4) & (rk < 2.45))}
+    s = dict(n_nodes=len(X), spots_MPa=o)
+    P = X[tets[:, :4]]
+    vol = np.abs(np.linalg.det(P[:, 1:] - P[:, :1])) / 6
+    q, sig = P.mean(1), f["stress"][tets[:, :4]].mean(1)
+
+    def cut(z0, z1, rr):
+        m = (body == 2) & (q[:, 2] > z0) & (q[:, 2] < z1) & (np.hypot(*(q[:, :2] - S).T) < rr)
+        v, A, I = vol[m] / vol[m].sum(), np.pi * rr**2, np.pi * rr**4 / 4
+        d = q[m][:, :2] - S
+        return dict(z=[z0, z1], tension_N=round(float(v @ sig[m, 2] * A)), shear_N=round(float(np.hypot(v @ sig[m, 4], v @ sig[m, 5]) * A)),
+                    moment_Nmm=round(float(np.hypot(*[(v * sig[m, 2]) @ d[:, i] * A for i in (0, 1)]) * 1.0)))
+    s["screw_sections"] = [cut(a, a + 1.0, RS) for a in np.arange(zt - LS + 0.5, zt - 1, 1.0)] + [cut(zb - 1.4, zb - 0.1, RC)]
+    if "cpress" in f:
+        cp = np.nan_to_num(f["cpress"])
+        s["pressure_MPa"] = {"shoulder": top(X, cp, nb[2] & (z < zt - 0.05) & (z > zb + 0.05), 2)}
+    if "peeq" in f:
+        pe = np.nan_to_num(f["peeq"])
+        s["max_plastic_strain"] = {b: [round(float(pe[nb[b]].max()), 6), X[np.flatnonzero(nb[b])[np.argmax(pe[nb[b]])]].round(2).tolist()] for b in (0, 1)}
+    s["knob_shift_mm"] = f["disp"][nb[1]].mean(0).round(4).tolist()
+    return s
+
+
+W = lambda rn, drop=0.0, R=4.25, dip=0.0, **k: dict(rs=4.05, rn=rn, drop=drop, corner=dict(R=R, dip=dip), **k)  # noqa: E731
+CASES = {
+    "n12_d1": dict(shape=W(12.0, 1.0)),
+    "n12_d1_clamp": dict(shape=W(12.0, 1.0), Ts=1.0, h=0.7),
+    "n12_k5": dict(shape=W(12.0), zt=23.0),
+    "n13_d2": dict(shape=W(13.0, 2.0, R=6.0, dip=0.3)),
+    "n14_d3": dict(shape=W(14.0, 3.0, R=7.0, dip=0.4)),
+}
+
+
+def main():
+    from tools import fe
+    out = HERE / "tens.json"
+    for n in sys.argv[1:]:
+        kw = CASES[n]
+        c = case("DP_" + n, **kw)
+        r = fe.solve(c, timeout_s=3600, quiet=True)
+        t, g = sc.increments(r)[-1]
+        ra = r["reaction_audit"]
+        d = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+        d[n] = dict(case=kw, key=r["key"], label="simulated", equilibrium_error_pct=ra.get("equilibrium_error_pct"), reactions=r["reactions"], load_fraction=t, warnings=r["warnings"],
+                    solve_s=r["solve_s"], **post(g, kw.get("zt", 22.0), G.Z_BOT - kw["shape"].get("drop", 0.0)))
+        out.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+        print("DONE", n, r["key"], round(r["solve_s"]), "s", r["n_nodes"], ra.get("equilibrium_error_pct"), r["reactions"], r["warnings"])
+        for k, v in d[n]["spots_MPa"].items():
+            print("   ", k, v)
+        print("   ", d[n]["screw_sections"], d[n].get("pressure_MPa"), d[n].get("max_plastic_strain"), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,227 @@
+"""DRYFIRE-PARTS: the +y half of the Tensioner with a wider knob slot, larger nose, deeper wing and larger rear corner, built on
+his CAD's STEP of 12-23 (docs/cad/DRYFIRE-GAINS/Tensioner_c325.step), and the knob joint with an ISO 7379 shoulder screw.
+Frame B, mm. Numbers of today's sketch read off that STEP: slot centres F, C, L; radii 3.05 (slot), 10 (F, C), 10.45 (L).
+
+p (all optional): rs slot half width; rn nose radius about F; rc, rl about C, L; drop: wing's underside lower by this;
+corner: None (today's R3.25) or dict(R=..., dip=...): see rear_corner."""
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[3]
+STEP = REPO / "docs/cad/DRYFIRE-GAINS/Tensioner_c325.step"
+AFFINE = [1, 0, 0, -247.4868, 0, 0, -1, -0.05, 0, 1, 0, 23.0]       # docs/tens_resolve/geom.py's, its top face put on z 23 exactly
+F, C, L = np.array([-189.98, 38.38]), np.array([-196.955, 39.99]), np.array([-201.39, 37.69])
+P0 = np.array([-191.4624, 21.6])                                 # on today's front edge, where the new one starts
+REAR = np.array([[-217.90101, 15.778256], [-211.50504, 40.322226]])            # rear edge
+Y_SYM, Z_TOP, Z_BOT, SEAM = -0.05, 18.0, 10.4, 21.6
+
+
+def tangent(a, ra, b, rb):
+    """Outer tangent of two circles on the right of a -> b: the two contact points."""
+    d = b - a
+    L_ = np.hypot(*d)
+    u = d / L_
+    n = np.array([u[1], -u[0]])
+    s = (ra - rb) / L_
+    m = s * u + math.sqrt(1 - s * s) * n
+    return a + ra * m, b + rb * m
+
+
+def outline(rn=10.0, rc=10.0, rl=10.45):
+    """[(kind, points)] counter-clockwise: front edge, nose, top, round about L, rear edge, closing lines inside the old wing."""
+    cs = [(P0, 0.0), (F, rn), (C, rc), (L, rl)]
+    seg, last = [], None
+    for (a, ra), (b, rb) in zip(cs, cs[1:]):
+        p, q = tangent(a, ra, b, rb)
+        if last is not None:
+            seg.append(("arc", (last, a, p)))
+        seg.append(("line", (p, q)))
+        last = q
+    e = (REAR[1] - REAR[0]) / np.hypot(*(REAR[1] - REAR[0]))
+    n = np.array([-e[1], e[0]])
+    r1 = L + rl * n                                              # rear edge parallel to today's, tangent to the round
+    r0 = r1 - e * ((r1[1] - 20.0) / e[1])
+    seg += [("arc", (last, L, r1)), ("line", (r1, r0)), ("line", (r0, np.array([-205.0, 20.0]))), ("line", (np.array([-205.0, 20.0]), P0))]
+    return seg
+
+
+def wire_curves(occ, seg, z):
+    pts, ids = [], {}
+
+    def pt(p):
+        k = (round(float(p[0]), 6), round(float(p[1]), 6))
+        if k not in ids:
+            ids[k] = occ.addPoint(p[0], p[1], z)
+        return ids[k]
+    for kind, q in seg:
+        pts.append(occ.addLine(pt(q[0]), pt(q[1])) if kind == "line" else occ.addCircleArc(pt(q[0]), occ.addPoint(q[1][0], q[1][1], z), pt(q[2])))
+    return pts
+
+
+def wire_face(occ, seg, z):
+    return occ.addPlaneSurface([occ.addCurveLoop(wire_curves(occ, seg, z))])
+
+
+def slot_seg(r):
+    """Outline of the whole slot F - C - L, r half wide: round about C on the far side, a point on the near side."""
+    un = lambda a, b: (b - a) / np.hypot(*(b - a))  # noqa: E731
+    u, v = un(F, C), un(C, L)
+    nu, nv = np.array([u[1], -u[0]]), np.array([v[1], -v[0]])       # to the right of F -> C -> L
+    if u[0] * v[1] - u[1] * v[0] < 0:
+        raise RuntimeError("the slot turns the other way")
+    # it turns left: the right side opens (arc about C), the left side closes (a point)
+    t = np.linalg.solve(np.c_[u, -v], (C - r * nv) - (F - r * nu))[0]
+    inner = F - r * nu + t * u
+    return [("arc", (F - r * nu, F, F - r * u)), ("arc", (F - r * u, F, F + r * nu)), ("line", (F + r * nu, C + r * nu)), ("arc", (C + r * nu, C, C + r * nv)),
+            ("line", (C + r * nv, L + r * nv)), ("arc", (L + r * nv, L, L + r * v)), ("arc", (L + r * v, L, L - r * nv)),
+            ("line", (L - r * nv, inner)), ("line", (inner, F - r * nu))]
+
+
+def slot_tools(occ, r, cham):
+    """The slot, r half wide, with a cham x 45 deg edge at the top."""
+    out = [e for e in occ.extrude([(2, wire_face(occ, slot_seg(r), 5.0))], 0, 0, 14.0) if e[0] == 3]
+    w = [occ.addWire(wire_curves(occ, slot_seg(rr), z)) for z, rr in ((Z_TOP - cham, r), (Z_TOP + 0.5, r + cham + 0.5))]
+    return out + [e for e in occ.addThruSections(w, makeSolid=True, makeRuled=True) if e[0] == 3]
+
+
+def edges_at(gmsh, z, vol):
+    """Edges of `vol` lying in the plane z."""
+    out = []
+    for d, t in gmsh.model.getBoundary(gmsh.model.getBoundary([vol], oriented=False), combined=False, oriented=False):
+        b = gmsh.model.getBoundingBox(1, t)
+        if abs(b[2] - z) < 1e-4 and abs(b[5] - z) < 1e-4 and t not in out:
+            out.append(t)
+    return out
+
+
+def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5):
+    """Plate's rear inside corner (between the block's side y 10.5 and the wing's rear edge) with radius R in place of R3.25. dip: the
+    round cuts this deep into the block's side, so that it need not reach under the handle's nose. Edge under it rounded r_edge."""
+    occ = gmsh.model.occ
+    e = (REAR[1] - REAR[0]) / np.hypot(*(REAR[1] - REAR[0]))
+    n = np.array([-e[1], e[0]])                                  # out of the metal
+    cy = 10.5 - dip + R
+    a0 = REAR[0] + R * n
+    c = a0 + e * ((cy - a0[1]) / e[1])                           # centre of the round
+    t1 = c - R * n                                               # on the rear edge
+    x2 = c[0] + math.sqrt(R * R - (cy - 10.5) ** 2) if dip else c[0]
+    t2 = np.array([x2, 10.5])
+    o = 0.3                                                      # the new piece overlaps the rest by this much, inside the metal
+    up, inn = REAR[0] + e * ((16.1 + o - REAR[0][1]) / e[1]), -212.0
+    # keep y >= 10.5 for the refill; the dip is cut afterwards
+    q0, q1, q2 = np.array([t2[0], 10.5 - o]), np.array([inn + o, 10.5 - o]), np.array([inn + o, 16.1 + o])
+    prof = [("line", (t2, q0)), ("line", (q0, q1)), ("line", (q1, q2)), ("line", (q2, up)), ("line", (up, t1)), ("arc", (t1, c, t2))]
+    f = wire_face(occ, prof, 13.45)
+    pr = [q for q in occ.extrude([(2, f)], 0, 0, 23.0 - 13.45) if q[0] == 3]
+    # below the plate (z 17.9) only the wing behind y 13.9, joined by its R1.5
+    void = occ.addBox(-230, 0, 5, 30, 13.9, 12.9)
+    cove = occ.addBox(-230, 12.4, 16.4, 30, 1.5, 1.5)
+    cyl = occ.addCylinder(-230, 12.4, 16.4, 30, 0, 0, 1.5)
+    cv, _ = occ.cut([(3, cove)], [(3, cyl)])
+    void, _ = occ.cut([(3, void)], cv)
+    pr, _ = occ.cut(pr, void)
+    occ.synchronize()
+    # the chain of edges under and behind the round: on the rear profile, facing down or in
+    chain = []
+    for d, t in gmsh.model.getBoundary(gmsh.model.getBoundary(pr, oriented=False), combined=False, oriented=False):
+        lo, hi = gmsh.model.getParametrizationBounds(1, t)
+        q = np.array([gmsh.model.getValue(1, t, [lo[0] + s * (hi[0] - lo[0])]) for s in (0.1, 0.5, 0.9)])
+        on_arc = np.abs(np.hypot(q[:, 0] - c[0], q[:, 1] - c[1]) - R) < 1e-3
+        on_line = np.abs((q[:, :2] - REAR[0]) @ n) < 1e-3
+        low = (np.abs(q[:, 2] - 17.9) < 1e-3) | ((q[:, 2] < 17.95) & (q[:, 1] > 12.39) & (q[:, 1] < 13.95))
+        if (on_arc | on_line).all() and low.all() and t not in chain:
+            chain.append(t)
+    if r_edge:
+        pr = occ.fillet([pr[0][1]], chain, [r_edge], removeVolume=True)
+    # take the old corner out and put the new one in
+    box = [("line", (np.array([-225.5, 10.5]), np.array([inn, 10.5]))), ("line", (np.array([inn, 10.5]), np.array([inn, 16.1]))),
+           ("line", (np.array([inn, 16.1]), np.array([-225.5, 16.1]))), ("line", (np.array([-225.5, 16.1]), np.array([-225.5, 10.5])))]
+    b = [q for q in occ.extrude([(2, wire_face(occ, box, 13.6))], 0, 0, 9.4) if q[0] == 3]
+    w, _ = occ.cut(w, b)
+    w = sorted(w, key=lambda q: -occ.getMass(*q))[:1]            # the old corner itself can come back as a loose piece
+    w, _ = occ.fuse(w, pr)
+    if dip:
+        w, _ = occ.cut(w, [(3, occ.addCylinder(c[0], c[1], 5.0, 0, 0, 25.0, R))])
+    occ.synchronize()
+    return w
+
+
+def tidy(gmsh, keep):
+    """Drop construction leftovers: only `keep` and what bounds it stays."""
+    occ = gmsh.model.occ
+    for d in (3, 2, 1, 0):
+        occ.synchronize()
+        use = set(keep)
+        for q in keep:
+            f = gmsh.model.getBoundary([q], oriented=False)
+            e = gmsh.model.getBoundary(f, combined=False, oriented=False)
+            use |= set(f) | set(e) | set(gmsh.model.getBoundary(e, combined=False, oriented=False))
+        occ.remove([q for q in gmsh.model.getEntities(d) if q not in use], recursive=False)
+    occ.synchronize()
+
+
+def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45, drop=0.0, corner=None, cham=0.5, full=False, plain=False):
+    """dimtags of the half part. plain: his CAD's shape untouched."""
+    occ = gmsh.model.occ
+    w = occ.importShapes(str(STEP))
+    occ.affineTransform(w, AFFINE)
+    w, _ = occ.intersect(w, [(3, occ.addBox(-260, Y_SYM, 0, 90, 60, 40))])
+    if not plain:
+        w, _ = occ.cut(w, [(3, occ.addBox(-225, SEAM, 0, 60, 40, 40))])                       # today's wing off, the new one on
+        zb = Z_BOT - drop
+        if drop:                                                 # the root's underside, with its R3, goes down as a whole
+            zc = 13.45
+            low, _ = occ.intersect(w, [(3, occ.addBox(-225, 12.0, 0, 60, 20, zc))], removeObject=False)
+            w, _ = occ.cut(w, [(3, occ.addBox(-225, 12.0, 0, 60, 20, zc))])
+            occ.synchronize()
+            face = [q for q in gmsh.model.getBoundary(low, oriented=False) if abs(gmsh.model.getBoundingBox(*q)[2] - zc) < 1e-4]
+            if len(low) != 1 or len(face) != 1:
+                raise RuntimeError(f"root slab {low} {face}")
+            mid = [q for q in occ.extrude(occ.copy(face), 0, 0, -drop) if q[0] == 3]
+            occ.translate(low, 0, 0, -drop)
+            w, _ = occ.fuse(w, low + mid)
+        body = [e for e in occ.extrude([(2, wire_face(occ, outline(rn, rc, rl), zb))], 0, 0, Z_TOP - zb) if e[0] == 3]
+        occ.synchronize()
+        ed = edges_at(gmsh, Z_TOP, body[0]) + edges_at(gmsh, zb, body[0])
+        inner = []
+        for t in ed:                                             # no chamfer on the closing lines inside the wing's root
+            b = gmsh.model.getBoundingBox(1, t)
+            if b[4] < 20.01 and not (drop and abs(b[2] - zb) < 1e-4):
+                inner.append(t)
+        ed = [t for t in ed if t not in inner]
+        fc = [t for _, t in gmsh.model.getBoundary(body, oriented=False)]
+        flat = {round(gmsh.model.getBoundingBox(2, t)[2], 3): t for t in fc if abs(gmsh.model.getBoundingBox(2, t)[2] - gmsh.model.getBoundingBox(2, t)[5]) < 1e-4}
+        surf = [flat[min(flat, key=lambda z: abs(z - gmsh.model.getBoundingBox(1, t)[2]))] for t in ed]
+        body = occ.chamfer([body[0][1]], ed, surf, [1.0], removeVolume=True)
+        body, _ = occ.cut(body, [(3, occ.addBox(-225, 0, 0, 60, SEAM, 40))])                   # they meet on one plane
+        w, _ = occ.fuse(w, body)
+        w, _ = occ.cut(w, slot_tools(occ, rs, cham))
+        occ.synchronize()
+    if corner:
+        w = rear_corner(gmsh, w, **corner)
+    occ.synchronize()
+    tidy(gmsh, w)
+    if len(w) != 1:
+        raise RuntimeError(f"the part came out in {len(w)} pieces")
+    return w
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+
+    import gmsh
+    for a in sys.argv[2:]:
+        gmsh.initialize()
+        gmsh.option.setNumber("General.Terminal", 0)
+        p = json.loads(a)
+        v = wing(gmsh, **p)
+        print(a, "volume of the half", round(gmsh.model.occ.getMass(3, v[0][1]), 1), len(gmsh.model.getEntities(2)), "faces", flush=True)
+        gmsh.option.setNumber("Mesh.MeshSizeMax", 0.8)
+        gmsh.model.mesh.generate(2)
+        gmsh.write(sys.argv[1])
+        gmsh.finalize()
