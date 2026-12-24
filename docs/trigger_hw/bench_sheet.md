@@ -182,9 +182,16 @@ centre/cheek layer steps a bull-nose cutter ≥ R0.25.
 
 ## 6. Handling (from SEAR-CAD Part D item 7, Gabriel 12-18, and NUT-CATCH-REAL)
 - **Letting the string down:** only on the cocking lever: no bolt, hold the lever, Fire, pull the trigger, ease the lever forward. Never by knocking the nut or pushing it dry.
-- **The bow hangs** (trigger pulled, string still back): treat it as loaded. Keep it pointed downrange, hands and face out of the string's path, and don't touch
-  the nut or knock anything. Take the string back on the cocking lever until the carriage holds it, take the bolt off, then let down on the lever. Clean,
-  grease, and pass test 11 again before the next shot.
+- **The bow hangs** (trigger pulled, string still back): treat it as loaded. Keep it pointed at the backstop, hands and face out of the string's path. Don't touch
+  the nut, and don't knock anything whenever hands are near the string. Then one of the two orders below. After either: clean, grease, and pass test 11 again
+  before the next shot.
+- **It hangs with no bolt on:** take the string back on the cocking lever until the carriage holds it, then let down on the lever.
+- **It hangs with a bolt on** (Gabriel 12-24; **not tried yet**): leave the bolt on and stay off the lever, because the carriage would hit the bolt. It is to go as a normal shot.
+  1. Keep it pointed at the backstop and wait 30 s. Pull the trigger again, fully.
+  2. Still stuck: rest the bow on a padded support, still pointed at the backstop, nobody beside or in front. Stand behind it. Look, never reach in: is the
+     bolt still against the string?
+  3. **If the bolt has slid forward, don't tap.** A release would be a dry fire, which can break the bow (`docs/bolt/carriage/HANG.md`). Leave it pointed at the backstop, stay behind it, and stop there.
+  4. Bolt against the string: hold the trigger back with a cord, head and hands behind the body, and tap the rear of the body with a soft mallet.
 - **Every session:** grease on the sear's nose dowel and pivot.
 
 ## 7. Card: is it really latched? (to keep with the bow)

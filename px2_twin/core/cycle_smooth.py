@@ -33,10 +33,9 @@ from typing import Any
 
 import numpy as np
 
-VERSION = "1.4.0"  # TIMELINE-GAPS: the service attaches px2_twin/twin/timeline_gaps.py. 1.3.1 TOY-ACC-PER-QUANTITY: closer cushion on a tangent continuous at the path's vertices. 1.3.0 TWIN-COCK: iglidur cushions posed on their pins along the slot. 1.2.0 STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
+VERSION = "1.5.0"  # BOLT-CARRIAGE: the bolt goes on where the carriage clears it (core/bolt_carriage.py). 1.4.0 TIMELINE-GAPS: the service attaches px2_twin/twin/timeline_gaps.py. 1.3.1 TOY-ACC-PER-QUANTITY: closer cushion on a tangent continuous at the path's vertices. 1.3.0 TWIN-COCK: iglidur cushions posed on their pins along the slot. 1.2.0 STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
 DENSE_TOL_MM = 1.0  # stated: drawn shot motion within 1 mm of shot_dynamics' native samples (straight-line blend)
 DENSE_ARM_MM = 40.0  # lever arm turning the cam and tip angles into mm for the thinning (assumed part size)
-BOLT_SHAFT_R_MM = 2.5  # BAL-08 Ø5 shaft (px2_twin/sims/bolt/bolts_v1.json shaft.od_mm), assumed design value
 DRAW_POSES = ("cam_left", "cam_right", "limb_tip_left", "limb_tip_right")
 TRIGGER_POSES = ("nut", "sear", "trigger")
 DRAW_SHAPE_PREFIX = ("limb_", "string_primary_", "cable_secondary_")

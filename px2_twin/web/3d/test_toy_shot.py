@@ -14,7 +14,7 @@ Model against model, every reference computed here (no number pinned):
 4. the dry fire (warning chip, run to its settle test, display-only settle with its "not modelled" marker), the
    state after a shot (`rest, uncocked`, trigger live), cocking again without a reset; the blocked break (no model);
 5. "Load bolt" follows the timeline's rule along the returning lever at 10 positions, against the rule computed here
-   from the build's stow_kinematics samples and cycle_smooth.BOLT_SHAFT_R_MM; its quiet marker.
+   from the build's stow_kinematics samples and core/bolt_carriage.py; its quiet marker.
 """
 
 from __future__ import annotations
@@ -75,8 +75,8 @@ def test_default_page_requests_no_shot_file():
 
 
 def test_bolt_rail_part_is_the_sims_samples():
-    """part=bolt_rail: stow_kinematics' own samples and cycle_smooth.BOLT_SHAFT_R_MM; equal to the timeline's stow track."""
-    from px2_twin.core import cycle_smooth
+    """part=bolt_rail: the timeline's own rule (core/bolt_carriage.py) at stow_kinematics' own samples, and between them."""
+    from px2_twin.core.bolt_carriage import DATA_SHA256, clearance_mm
     from px2_twin.toy.toy_bolt_rail import bolt_rail_from
     from px2_twin.twin.build import run_build
 
@@ -85,10 +85,10 @@ def test_bolt_rail_part_is_the_sims_samples():
     tab = p["tables"]["clearance"]
     smp = sorted(sk["samples"], key=lambda s: s["rear_pin_x_B"])
     assert tab["x"]["values"] == [s["rear_pin_x_B"] for s in smp]
-    assert tab["columns"]["clearance_mm"]["values"] == [s["plate_to_string_clr_mm"] for s in smp]
-    assert p["manifest"]["bolt_shaft_r_mm"]["value"] == cycle_smooth.BOLT_SHAFT_R_MM
+    assert tab["columns"]["clearance_mm"]["values"] == [clearance_mm(s["rear_pin_x_B"], s["rear_pin_z_B"], s["tilt_deg"]) for s in smp]
+    assert p["manifest"]["carriage_outline_sha256"] == DATA_SHA256
     e = tab["error"]["clearance_mm"]
-    assert e["measured"] <= 1e-9 and e["n_check"] == len(smp) - 1, e
+    assert e["measured"] <= e["bound"] == 0.02 and e["n_check"] == len(smp) - 1, e
 
 
 # ---------------------------------------------------------------------------------------------- helpers
@@ -276,7 +276,7 @@ FIRE_JS = r"""(async (gr) => {
 # ---------------------------------------------------------------------------------------------- the browser test
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
 def test_play_shot(twin_server):
-    from px2_twin.core import cycle_smooth
+    from px2_twin.core.bolt_carriage import clearance_mm
     from px2_twin.twin.build import run_build
 
     base = twin_server
@@ -525,7 +525,7 @@ def test_play_shot(twin_server):
             const s = t.shot(); document.getElementById('toy-shot-mark').click(); const n = t.note(); document.getElementById('toy-shot-mark').click();
             const r = { rule, loaded, rec: t.fired().record, run: s.run, chips: s.chips, note: n, holder: t.sample().string_holder, F: t.sample().scalars.string_force_N?.value ?? null };
             t.reset('rest'); t.frame(0); return r; })()""")
-        assert blocked["rule"]["ok"] and blocked["loaded"]
+        assert blocked["rule"]["ok"] is False and blocked["loaded"] is False  # BOLT-CARRIAGE: no bolt goes on with the carriage there
         assert blocked["rec"]["blocked"] == "carriage in the string path, no model" and blocked["rec"]["shot"]["started"] is False
         assert blocked["run"]["phase"] == "blocked" and "no shot: no model" in blocked["chips"]["shot"]
         assert "No model exists" in blocked["note"]["text"] and blocked["holder"] == "nut" and blocked["F"] is not None
@@ -535,7 +535,7 @@ def test_play_shot(twin_server):
         sk = run_build(BUILD).sims["stow_kinematics"]["samples"]
         smp = sorted(sk, key=lambda s: s["rear_pin_x_B"])
         xs = np.array([s["rear_pin_x_B"] for s in smp])
-        clr = np.array([s["plate_to_string_clr_mm"] for s in smp])
+        clr = np.array([clearance_mm(s["rear_pin_x_B"], s["rear_pin_z_B"], s["tilt_deg"]) for s in smp])
         steps = c.js(r"""(() => {
             const t = PX2V.toy; const goto = (deg, n = 20, settle = 2000) => { const st = t.state().parts.lever.x; for (let j = 1; j <= n; j++) { t.target('lever', st + (deg - st) * j / n); t.step(50); } t.step(settle); };
             t.reset('cocked'); t.frame(0); t.grab('lever'); t.step(1); goto(31.5);
@@ -547,14 +547,14 @@ def test_play_shot(twin_server):
         rule_rows = []
         for r in steps:
             c_py = float(np.interp(r["xR"], xs, clr)) if xs[0] <= r["xR"] <= xs[-1] else None
-            ok_py = bool(r["latched"] and c_py is not None and c_py >= cycle_smooth.BOLT_SHAFT_R_MM)
+            ok_py = bool(r["latched"] and c_py is not None and c_py >= 0)
             assert r["disabled"] == (not ok_py) and r["ok"] == ok_py, (r, c_py)
             assert r["mark"] == (not ok_py)
             if not ok_py:
                 assert "bolt's place" in r["note"]["text"] or "not cocked" in r["note"]["text"], r["note"]
             rule_rows.append({"lever_deg": r["theta"], "xR": r["xR"], "clearance_mm": c_py, "page_clearance_mm": r["page_clr"], "enabled": not r["disabled"], "rule": ok_py})
         assert any(r["rule"] for r in rule_rows) and any(not r["rule"] for r in rule_rows)
-        report["load_rule"] = {"R_mm": cycle_smooth.BOLT_SHAFT_R_MM, "rows": rule_rows}
+        report["load_rule"] = {"rows": rule_rows}
     finally:
         hb.close()
         out = REPO / "audit_out"
