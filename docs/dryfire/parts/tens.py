@@ -106,14 +106,14 @@ def ring_build(gmsh, foot=False, **p):
         raise RuntimeError(f"body order {new}")
 
 
-def ring(name, wrap, knob_r=7.5, bore=4.05, kc=0.5, zt=23.0, zg=20.0, h=0.6, Ts=5050.0, tag="r1", foot=False):
+def ring(name, wrap, knob_r=7.5, bore=4.05, kc=0.5, zt=23.0, zg=20.0, h=0.6, Ts=5050.0, tag="r1", foot=False, kr=0.0):
     """Quick comparison of knobs: the knob pressed on a held steel shoulder, its foot free to slide. Contact at the bore only."""
     from tools import fe
     S = G.F + GAP * D
     K = S + (bore - RS) * D
     m = {"name": "7075-T6", "E": 71700.0, "nu": 0.33, "Sy": 460.0}
     c = dict(name=name, h=1.4, curvature=0, converge=False, first_inc=1.0, second_order_linear=1, high_order_optimize=0, refine=[dict(at=[K[0], K[1], 20.0], r=knob_r + 0.2, h=h)],
-             geometry={"py": "docs.dryfire.parts.tens:ring_build", "cache_tag": tag, "args": dict(zt=zt, zg=zg, bore=bore, kc=kc, knob_r=knob_r, **(dict(foot=True) if foot else {}))},
+             geometry={"py": "docs.dryfire.parts.tens:ring_build", "cache_tag": tag, "args": dict(zt=zt, zg=zg, bore=bore, kc=kc, knob_r=knob_r, **(dict(foot=True) if foot else {}), **(dict(kr=kr) if kr else {}))},
              material=[m, dict(m), {"name": "steel", "E": 210000.0, "nu": 0.30, "Sy": 1080.0}])
     c["fix"] = [fe.fix(fe.plane("z", 0.0, body=0)), fe.fix(fe.plane("z", 16.0, body=2)), fe.fix(fe.plane("z", 18.0, body=1), "z"),
                 fe.stabilize([K[0] + knob_r * T[0], K[1] + knob_r * T[1], 18.0], "x", body=1)]
@@ -266,9 +266,11 @@ S4 = lambda rn=14.0, rs=4.05, blend=8.0, rc=10.0, **k: dict(dict(PICKED, wrap=Tr
 TP = lambda **k: (lambda c: dict(c, tip=True, root=False, shape={a: b for a, b in c["shape"].items() if a != "corner"}))(S4(**k))  # noqa: E731
 CASES |= {"t_a": TP(), "t_b": TP(rn=15.0, blend=5.0, rc=12.0), "t_c": TP(rn=15.0, blend=5.0, rc=12.0, rs=5.05, m8=True, bore=5.025, knob_r=10.0)}
 CASES |= {"s4": S4(lean=True), "s4_fine": S4(lean=True, h=0.3, hc=0.26, hk=0.6), "s4_5350": S4(lean=True, Ts=5350.0)}
-PICK = "s4"
+M10 = dict(rn=15.0, blend=5.0, rc=12.0, rs=5.05, m8=True, bore=5.025, knob_r=10.0, lean=True)      # shoulder d 10, thread M8
+CASES |= {"s5": S4(**M10), "s5_5350": S4(**M10, Ts=5350.0), "s5_fine": S4(**M10, h=0.3, hc=0.7, hk=0.9), "s5_knob": S4(**M10, h=0.6, hc=0.7, hk=0.58)}
+PICK = "s5"
 F_ = lambda zg, zt, **k: dict(wrap=True, knob_r=9.0, bore=4.025, zt=zt, zg=zg, foot=True, **k)  # noqa: E731
-RINGS = {"f20": F_(20.0, 24.0), "f205": F_(20.5, 24.0), "f21": F_(21.0, 25.0), "d15_cos": dict(wrap=False), "d15_rope": dict(wrap=True), "d16_rope": dict(wrap=True, knob_r=8.0), "d16_cos": dict(wrap=False, knob_r=8.0),
+RINGS = {"f20": F_(20.0, 24.0), "f205": F_(20.5, 24.0), "f21": F_(21.0, 25.0), "f21r": F_(21.0, 25.0, kr=1.0), "f21r_f": F_(21.0, 25.0, kr=1.0, h=0.45), "d15_cos": dict(wrap=False), "d15_rope": dict(wrap=True), "d16_rope": dict(wrap=True, knob_r=8.0), "d16_cos": dict(wrap=False, knob_r=8.0),
          "d17_rope": dict(wrap=True, knob_r=8.5),
          "d16_b805": dict(wrap=True, knob_r=8.0, bore=4.025), "d17_b805": dict(wrap=True, knob_r=8.5, bore=4.025), "d18_b805": dict(wrap=True, knob_r=9.0, bore=4.025),
          "d17_b805_cos": dict(wrap=False, knob_r=8.5, bore=4.025), "d17_b805_z6": dict(wrap=True, knob_r=8.5, bore=4.025, zt=24.0, zg=20.5), "d18": dict(wrap=True, knob_r=9.0, bore=4.025, zt=24.0), "d18_f": dict(wrap=True, knob_r=9.0, bore=4.025, zt=24.0, h=0.42), "d18_cos": dict(wrap=False, knob_r=9.0, bore=4.025, zt=24.0), "d18_b805_z6": dict(wrap=True, knob_r=9.0, bore=4.025, zt=24.0, zg=20.5),
@@ -283,7 +285,7 @@ def main():
     for n in sys.argv[1:]:
         kw = CASES[n]
         c = case("DP_" + n, **kw)
-        r = fe.solve(c, timeout_s=6000 if "fine" in n else 3600, quiet=True)
+        r = fe.solve(c, timeout_s=7200, quiet=True)
         t, g = sc.increments(r)[-1]
         ra = r["reaction_audit"]
         d = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}

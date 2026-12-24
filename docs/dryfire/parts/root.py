@@ -1,4 +1,4 @@
-"""DRYFIRE-PARTS: the Tensioner's rear corner alone, linear, to compare its shapes (small solves, run here).
+"""DRYFIRE-PARTS: the Tensioner's rear corner alone, linear, to compare its shapes (small linear solves, Winder's short lane).
 
 Same half part, supports and total load as tens.py; the joint is replaced by the old load model of docs/tens_resolve/cases.py (cosine
 bearing on the slot wall plus the couple of the cable's height), which the corner does not notice.
@@ -59,7 +59,7 @@ def case(name, p, h=0.35, Ts=5050.0, h_root=0.0, tip=False):
     d3 = [D[0], D[1], 0.0]
     c = dict(name=name, geometry={"py": "docs.dryfire.parts.root:build", "args": p, "cache_tag": "r6" if (p.get("corner") or {}).get("r_edge", 1.5) else "r9"}, material="7075-T6", h=2.0, curvature=0, clamp_skip=1.4, converge=False,
                 second_order_linear=1, high_order_optimize=0, peak_in={"box": [[-223.5, 10.3, 14.5], [-215, 18, 23.1]]},
-                refine=[dict(at=[-220.0, 10.6, 17.5], r=1.0, h=h)] * tip + [dict(at=[-215.8, 20.2, 18.2], r=1.2, h=h_root)] * bool(h_root) + [dict(at=[-218.9, 12.5, 18.6], r=3.0, h=h), dict(at=[-216, 13, 17.5], r=7.0, h=1.0), dict(at=[K[0], K[1], 14.0], r=9.0, h=1.2)],
+                refine=[dict(at=[-220.0, 10.6, 17.5], r=1.0, h=h), dict(at=[-219.7, 12.2, 22.2], r=1.8, h=h)][: 2 if p.get("zc") else 1] * tip + [dict(at=[-215.8, 20.2, 18.2], r=1.2, h=h_root)] * bool(h_root) + [dict(at=[-218.9, 12.5, 18.6], r=3.0, h=h), dict(at=[-216, 13, 17.5], r=7.0, h=1.0), dict(at=[K[0], K[1], 14.0], r=9.0, h=1.2)],
                 fix=[fe.fix(fe.plane("y", G.Y_SYM), "y"), fe.fix({"plane": ["y", 10.5], "box": [[-251, 10.4, 13.0], [-224.5, 10.6, 23.5]]})],
                 loads=[fe.bearing({"box": [[K[0] - rs - 0.4, K[1] - rs - 0.4, zb + 0.5], [K[0] + rs + 0.4, K[1] + rs + 0.4, 17.55]], "normal": [-D[0], -D[1], 0.0]}, [Ts * v for v in d3]),
                        fe.force({"plane": ["z", 18.0], "ball": [ct[0], ct[1], 18.0, 2.5]}, [0, 0, -P]), fe.force({"plane": ["z", zb], "ball": [cb[0], cb[1], zb, 2.5]}, [0, 0, P])])
@@ -70,14 +70,11 @@ def case(name, p, h=0.35, Ts=5050.0, h_root=0.0, tip=False):
 
 def main():
     from tools import fe
-    from tools.fe.memgate import wait_for_memory
     out = HERE / "root.json"
     for a in sys.argv[1:]:
         n, *f = a.split(":")
-        c = case("DPR_" + a.replace(":", "_"), CASES[n], 0.2 if f == ["f"] else 0.35, h_root=0.35 if f == ["t"] else 0.0, tip=f == ["f"])
-        if not fe.is_cached(c, where="local"):
-            wait_for_memory(1.1, hold_s=5)
-        r = fe.solve(c, where="local", quiet=False, timeout_s=1500)
+        c = case(("DPR4_" if n[0] == "x" and f else "DPR_") + a.replace(":", "_"), CASES[n], 0.2 if f == ["f"] else 0.35, h_root=0.35 if f == ["t"] else 0.0, tip=f == ["f"])
+        r = fe.solve(c, where="winder", quiet=False, timeout_s=1500)
         g = r.fields()
         X = g["nodes"]
         m = (X[:, 0] > -223.5) & (X[:, 0] < -215) & (X[:, 1] > 10.05) & (X[:, 1] < 18) & (X[:, 2] > 14.5)

@@ -1,11 +1,11 @@
 {
  "Tensioner": {
-  "case": "s4",
+  "case": "s5",
   "shape": {
-   "rs": 4.05,
-   "rn": 14.0,
+   "rs": 5.05,
+   "rn": 15.0,
    "drop": 4.0,
-   "blend": 8.0,
+   "blend": 5.0,
    "relief": 0.6,
    "top_r": 4.0,
    "corner": {
@@ -19,21 +19,21 @@
      "zt": 17.88
     }
    },
-   "rc": 10.0
+   "rc": 12.0
   },
-  "volume_mm3": 30650.3,
-  "mass_g": 86.13,
+  "volume_mm3": 31017.9,
+  "mass_g": 87.16,
   "old_volume_mm3": 21312.323,
   "old_mass_g": 59.89
  },
  "CableKnob": {
-  "volume_mm3": 1230.3,
-  "mass_g": 3.46,
+  "volume_mm3": 1424.7,
+  "mass_g": 4.0,
   "old_volume_mm3": 328.77,
   "old_mass_g": 0.92,
-  "diameter": 18.0,
+  "diameter": 20.0,
   "height": 7.0,
-  "bore": 8.05,
+  "bore": 10.05,
   "groove_height": 3.0,
   "bore_edge_top_45": 0.5,
   "bore_round_foot": 1.0

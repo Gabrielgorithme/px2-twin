@@ -33,13 +33,18 @@ def main():
     names = [p.get("node") or p.get("name") for p in json.loads((G.REPO / "data/meshes/px2_2026-12-21/parts.json").read_text(encoding="utf-8"))["parts"]]
     M = {n: part_mesh(n) for n in names if not n.startswith(OWN)}
     centres = [G.F + s * (G.C - G.F) for s in (0, 0.5, 1)] + [G.C + s * (G.L - G.C) for s in (0.5, 1)]
-    pieces = {"knob": (kw.get("knob_r", 7.5), 18.0, zt), "screw head": (T.DK, zt, zt + T.K_HEAD), "nut": (5.8, zb - 6.6, zb - 1.6), "washer": (6.0, zb - 1.6, zb), "thread's end": (3.0, zt - kw.get("ls", 12.0) - 11.0, zb - 6.6)}
+    m8 = kw.get("m8")                                            # shoulder d 10: M8 nut 13 across flats, 8 high; washer d 16
+    _, _, dk, hk = T.M8.values() if m8 else T.SCREW
+    rn, hn, rw, rt = (7.5, 6.5, 8.0, 4.0) if m8 else (5.8, 5.0, 6.0, 3.0)
+    lt = 13.0 if m8 else 11.0                                    # thread length, ISO 7379
+    pieces = {"cable's eye": (kw.get("knob_r", 7.5) + 1.5, kw.get("zg", 20.0) - 1.5, kw.get("zg", 20.0) + 1.5), "knob": (kw.get("knob_r", 7.5), 18.0, zt), "screw head": (dk, zt, zt + hk), "nut": (rn, zb - 1.6 - hn, zb - 1.6), "washer": (rw, zb - 1.6, zb),
+              "thread's end": (rt, zt - kw.get("ls", 12.0) - lt, zb - 1.6 - hn)}
     for k, (r, z0, z1) in pieces.items():
         rows = []
         for i, c in enumerate(centres):
             P = ring(c, r, z0, z1)
             for n, m in M.items():
-                if "Cable" in n and i:                          # the cable goes where its knob goes
+                if "Cable" in n and (i or "eye" in k):                          # the cable goes where its knob goes
                     continue
                 q, at = C.dist(m, P, 25.0)
                 if np.isfinite(q):
