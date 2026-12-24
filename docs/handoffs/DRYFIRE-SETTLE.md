@@ -13,7 +13,7 @@ Auditor first: `why.png`, README sections 1-4, `parts.md`, and the choice of los
 ## For Gabriel, in plain words
 If the bow is ever fired without a bolt, the cable gets pulled about 40 % harder than we told you: roughly 500 kg instead of 365. The old calculation assumed the cam and the limb always move together. In reality the string stops the cam first, the cam bounces back, the string goes loose, and the cable has to stop the limb alone. Normal shots are fine: there the new calculation gives slightly less load than before.
 What holds a dry fire: the riser, the rear limb holders, the axles, the Tensioner's screws and the string. What does not, by calculation: the new cam, the Tensioner by the knob and the cable knob's lip bend a little for good, the knob screws bend badly, and the cable itself might snap, because we only guess its strength. So "nothing breaks" is no longer something we can say: please treat a dry fire as something that can break the bow.
-What we propose: make those parts a bit thicker or rounder where they are stressed, before you cut them; and pull one finished cable until it breaks, to know its real strength. Adding weight to the string would halve the problem on paper, but it costs speed and the string would then hit the bolt guide, so we don't propose it.
+What we propose: make those parts a bit thicker or rounder where they are stressed, before you cut them; and pull one finished cable until it breaks, to know its real strength. A 2 g weight on the string would lower the pull by a fifth on paper, but it costs speed and the string would then hit the bolt guide, so we don't propose it.
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
