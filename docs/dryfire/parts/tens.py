@@ -157,12 +157,11 @@ CASES = {
     "n12_d1_clamp": dict(shape=W(12.0, 1.0), Ts=1.0, h=0.7),
     "n12_k5": dict(shape=W(12.0), zt=23.0),
     "n13_d2": dict(shape=W(13.0, 2.0, R=6.0, dip=0.3)),
-    "n14_d4": dict(shape=dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, corner=dict(R=6.0, dip=0.5, rcove=4.0)), kc=0.5, hk=0.75, tag="v2"),
     "n14_d3": dict(shape=W(14.0, 3.0, R=7.0, dip=0.4)),
 }
-
-
-PICK = "n13_d2"
+PICKED = dict(shape=dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, corner=dict(R=6.0, dip=0.5, rcove=4.0, r_edge=1.2, low=1.0)), kc=0.5, tag="v3")
+CASES |= {"pick": dict(PICKED, hk=0.75), "pick_fine": dict(PICKED, h=0.28, hc=0.25, hk=0.55), "pick_5350": dict(PICKED, hk=0.75, Ts=5350.0), "pick_wrap": dict(PICKED, hk=0.75, wrap=True)}
+PICK = "pick"
 
 
 def main():

@@ -6,10 +6,31 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
+import trimesh
+
 from docs.dryfire.parts import geom as G
 from docs.dryfire.parts.tens import CASES, PICK
 
 HERE = Path(__file__).resolve().parent
+
+
+def mesh_volume(gmsh):
+    """Volume inside a fine surface mesh: OpenCASCADE's own volume of these trimmed faces is off by up to 30 mm3."""
+    gmsh.option.setNumber("Mesh.MeshSizeMax", 0.6)
+    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 24)
+    gmsh.model.mesh.generate(2)
+    tag, x, _ = gmsh.model.mesh.getNodes()
+    at = np.zeros((int(tag.max()) + 1, 3))
+    at[tag.astype(int)] = x.reshape(-1, 3)
+    tri = np.concatenate([gmsh.model.mesh.getElementsByType(2, t)[1] for _, t in gmsh.model.getBoundary(gmsh.model.getEntities(3), oriented=False)])
+    m = trimesh.Trimesh(at, tri.astype(int).reshape(-1, 3), process=False)
+    trimesh.repair.fix_normals(m)
+    if not m.is_watertight:
+        raise RuntimeError("the surface mesh is not closed")
+    v = m.volume
+    gmsh.model.mesh.clear()
+    return abs(v)
 
 
 def main():
@@ -20,13 +41,14 @@ def main():
     gmsh.option.setNumber("General.Terminal", 0)
     occ = gmsh.model.occ
     w = G.wing(gmsh, **kw["shape"])
-    half = occ.getMass(*w[0])
+    half = mesh_volume(gmsh)
     m = occ.copy(w)
     occ.affineTransform(m, [1, 0, 0, 0, 0, -1, 0, 2 * G.Y_SYM, 0, 0, 1, 0])
     full, _ = occ.fuse(w, m)
     occ.synchronize()
-    v = occ.getMass(*full[0])
-    if len(full) != 1 or abs(v - 2 * half) > 20.0:
+    G.tidy(gmsh, full)
+    v = mesh_volume(gmsh)
+    if len(full) != 1 or abs(v - 2 * half) > 5.0:
         raise RuntimeError(f"halves do not join: {full} {v} {half}")
     occ.affineTransform(full, [1, 0, 0, 247.4868, 0, 0, 1, -23.0, 0, -1, 0, -0.05])      # back to the part's frame: X, Y = z_B - 23, Z = -y_B - 0.05
     occ.synchronize()
@@ -36,11 +58,14 @@ def main():
     gmsh.clear()
     zt = kw.get("zt", 22.0)
     k, _ = occ.cut([(3, occ.addCylinder(0, 0, 0, 0, 0, zt - 18.0, 7.5))], [(3, occ.addCylinder(0, 0, -1, 0, 0, 12, 4.05)), (3, occ.addTorus(0, 0, 2.0, 7.5, 1.5))])
+    c = kw.get("kc", 0.0)
+    if c:
+        k, _ = occ.cut(k, [(3, occ.addCone(0, 0, -0.2, 0, 0, c + 0.2, 4.25 + c, 4.05)), (3, occ.addCone(0, 0, zt - 18.0 - c, 0, 0, c + 0.2, 4.05, 4.25 + c))])
     occ.synchronize()
     v = occ.getMass(*k[0])
     G.tidy(gmsh, k)
     gmsh.write(str(HERE / "CableKnob_dp.step"))
-    out["CableKnob"] = dict(volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=328.770, old_mass_g=round(0.92384, 2), height=zt - 18.0, bore=8.1)
+    out["CableKnob"] = dict(volume_mm3=round(v, 1), mass_g=round(v * 2.81e-3, 2), old_volume_mm3=328.770, old_mass_g=round(0.92384, 2), height=zt - 18.0, bore=8.1, bore_chamfer=c)
     gmsh.finalize()
     (HERE / "export.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))
