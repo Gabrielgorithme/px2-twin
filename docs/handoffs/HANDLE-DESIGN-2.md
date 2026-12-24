@@ -7,7 +7,7 @@ Status: ready.
 - Named by the audit: bones' back groove R3 (bolt's back corners R3 to match), bolt's waist R3, bolt room in the wood R3, windows really R5.
 - Found by the script and fixed too: a 2 mm notch where the neck met the grip at the back (the neck now sinks slowly into the oval), the back ribs' front ends, hair steps on the bolt's nose, the corner under the base's thicker top (R8).
 - **Hub into base plate:** no sharp edge left. R2.5 at the top and at the back of the bottom, shrinking to R0.8 between, because the bones turn past at 0.2 mm (side) and 0.5 mm (front).
-- **Strength solved again on this shape,** knock 55.4 N m (assumed), limit 460 MPa: SOLVED
+- **Strength solved again on this shape,** knock 55.4 N m (assumed), limit 460 MPa: base and hub u 0.59 (highest, converged; 0.58 before), bones u 0.45, bolt u 0.40 (one density), folded 0.48 at most. Cocking u 0.34 at most. The lock solves have the neck's edge also rounded along the seam to the wood, 40 mm from the lock: the only difference from the final bone (the mesher stopped on that edge).
 - Clearances and overlaps checked again on the final bodies: unchanged, 22.2 mm to the arm's sweep. Slip zone unchanged. Mass 336 g (343 g goes away).
 - Open: bare 7075 on 7075 needs grease; its wear is not simulated.
 
@@ -17,11 +17,11 @@ Audit first: `corners.py`, `solids.py` (`root_rounds`, `bone`, `bolt`), `shape.p
 | Quantity | Value | Limit / target | Margin or u | Label | Source |
 |---|---|---|---|---|---|
 | Sharp upright inside corners (over 25 deg, milled parts) | 0 (46 before) | 0 | - | geometry | `numbers.json` inside_corners |
-| Bones, lock down / folded | BONE MPa | 460 | UBONE | simulated, one density | `KLD`, `KLF` |
-| Bolt (7075), lock down / folded | BOLT MPa | 460 | UBOLT | simulated, one density | same |
-| Base and hub, grip down | 272 MPa | 460 | u 0.59, cocking 0.34 | simulated, converged | `KBD` |
-| Base and hub, folded, on the bow | BF MPa | 460 | UBF | simulated, CBF | `KBF` |
-| Bones at the over-folding stop | BS MPa | 460 | UBS | simulated, CBS | `KBS` |
+| Bones, lock down / folded | 207 / 164 MPa | 460 | u 0.45 / 0.36 | simulated, one density | `87b48c1feadf743e`, `1e645544959ada1d` |
+| Bolt (7075), lock down / folded | 184 / 179 MPa | 460 | u 0.40 / 0.39 | simulated, one density | same |
+| Base and hub, grip down | 272 MPa | 460 | u 0.59, cocking 0.34 | simulated, converged | `7fd5372fdd7fd4d6` |
+| Base and hub, folded, on the bow | 219 MPa | 460 | u 0.48, cocking 0.28 | simulated, converged | `f777a70c57866746` |
+| Bones at the over-folding stop | 152 MPa | 460 | u 0.33 | simulated, converged | `cc7068fa06d080fc` |
 | Give at the grip end under the knock, 7075 / steel bolt | 0.12 / 0.10 mm | - | - | simulated, session 3 shape | `4c385b73052f2793`, `569e45cd9a382ccd` |
 | Base and hub / folded grip to the arm's sweep | 22.2 / 27.6 mm | 2 mm | + 20 mm | geometry | `numbers.json` checks |
 | Slip zone, corners 0.2 / 0.1 mm | 2.45 to 3.55 / 2.5 to 3.3 mm | as small as possible | - | simulated | `numbers.json` lock |

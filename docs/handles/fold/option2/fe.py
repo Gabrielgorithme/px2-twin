@@ -81,7 +81,7 @@ def flat_side(yi, near_pin):
 def pair(way):
     """Left bone and the left half of the bolt, the bolt already touching the groove wall it is pressed on."""
     occ = S.occ
-    b = S.bone(1)
+    b = S.bone(1, seam=True)                               # R3 along the seam to the outer wood too, 40 mm from the lock: without it the mesher stops there
     k = S.both(S.bolt(), S.plate(strip(5, D_["rib_to_r"] - 0.2, 9), 0, 40))      # its tail carries nothing
     o = NV * way * (D_["groove_half"][0] - D_["rib_front_half"] + OVER)
     occ.translate(k, o[0], 0, o[1])

@@ -133,12 +133,12 @@ def one_mesh(n):
     return m
 
 
-def bone(s, plain=False):
+def bone(s, plain=False, seam=False):
     """s 1 left, -1 right. plain: without the rounded edges (for the stress solve the sharp edge is the safe side)."""
     yi, yn, yg = D_["bone_in"], D_["bone_neck_out"], D_["bone_grip_out"]
     a = both(exact_plate(neck_segments(), yi, yn), plate(neck_reach(), yi - 1, yn + 1))
     if not plain:
-        a, ROUND["bone at the neck, outer edge"] = rounded(a, yn, lambda x, z: abs(math.hypot(x - P[0], z - P[1]) - D_["step_r"]) > 0.3, D_["bone_round"])      # not along the seam: there the outer wood is flush
+        a, ROUND["bone at the neck, outer edge"] = rounded(a, yn, lambda x, z: seam or abs(math.hypot(x - P[0], z - P[1]) - D_["step_r"]) > 0.3, D_["bone_round"])      # not along the seam: there the outer wood is flush
     a = cut(a, cut(cyl(P, 4 * D_["step_r"], yg, yn + 1), cyl(P, 2 * D_["step_r"], yg - 1, yn + 2)))        # outside the step only as thick as in the grip
     g = grip_block(D_["top_z"], yi, yg)
     a, _ = occ.fuse(a, both(g, grip_loft()))

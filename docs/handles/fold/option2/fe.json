@@ -193,36 +193,34 @@
   "warnings": []
  },
  "block_folded": {
-  "key": "d6c439437b167123",
-  "peak_vm_MPa": 219.9,
-  "u_knock": 0.478,
+  "key": "f777a70c57866746",
+  "peak_vm_MPa": 219.4,
+  "u_knock": 0.477,
   "u_cocking": 0.277,
   "peak_at_B": [
-   -346.1,
-   0.4,
-   -18.7
+   -346.2,
+   -0.6,
+   -18.8
   ],
   "converged": true,
-  "change_pct": 1.5,
+  "change_pct": 1.8,
   "max_disp_mm": 0.122,
-  "warnings": [],
-  "shape": "final"
+  "warnings": []
  },
  "bone_stop": {
-  "key": "360ad9f0de472843",
-  "peak_vm_MPa": 152.9,
-  "u_knock": 0.332,
+  "key": "cc7068fa06d080fc",
+  "peak_vm_MPa": 152.4,
+  "u_knock": 0.331,
   "u_cocking": null,
   "peak_at_B": [
-   -309.6,
-   11.5,
+   -309.5,
+   10.9,
    -23.5
   ],
   "converged": true,
-  "change_pct": -0.2,
-  "max_disp_mm": 0.14,
-  "warnings": [],
-  "shape": "final"
+  "change_pct": 0.7,
+  "max_disp_mm": 0.138,
+  "warnings": []
  },
  "lock_down_fine": {
   "key": "442e72b4a5de3b96",
@@ -313,6 +311,6 @@
    }
   },
   "shape": "bolt still with a sharp corner between ribs and nose (now R1.1)",
-  "note": "second density for the bones: 216 against 216 MPa at 0.65 mm"
+  "note": "shape of session 3, before the rework"
  }
 }

@@ -53,11 +53,11 @@ Knock 55.4 N m at the pin (400 N at the grip end, assumed, once). All parts 7075
 | Part | Knock | Cocking | Label |
 |---|---|---|---|
 | Bones at the lock, grip down | 207 MPa, u 0.45 | u 0.26 | simulated, one density |
-| Bolt, grip down | 199 MPa, u 0.43 | u 0.25 | simulated, one density |
+| Bolt, grip down | 184 MPa, u 0.40 | u 0.23 | simulated, one density |
 | Bones / bolt, folded | 164 / 179 MPa, u 0.36 / 0.39 | u 0.21 / 0.23 | simulated, one density |
 | Base and hub, grip down | 272 MPa, **u 0.59** (highest) | u 0.34 | simulated, converged |
-| Base and hub, folded, pressed on the bow | 220 MPa, u 0.48 | u 0.28 | simulated, converged |
-| Bones at the over-folding stop | 153 MPa, u 0.33 | - | simulated, converged |
+| Base and hub, folded, pressed on the bow | 219 MPa, u 0.48 | u 0.28 | simulated, converged |
+| Bones at the over-folding stop | 152 MPa, u 0.33 | - | simulated, converged |
 | Folding pin / three M6x20 | u 0.13 / 0.34 | - | hand calc., catalogue card |
 
 - **Aluminium instead of steel for the bolt helps.** Same shape in steel: bolt 297, bones 303 MPa. The softer bolt spreads the pressure. The grip end gives 0.12 mm under the knock instead of 0.10.
@@ -88,7 +88,7 @@ Knock 55.4 N m at the pin (400 N at the grip end, assumed, once). All parts 7075
 | Bones | groove R1.9 in front, R3 at the back; R0.8 along the groove's floor; windows R5; outline R4 to R15 |
 | Bolt | R1.1 in the spring slot and between ribs and nose, R2 where the back ribs start, R3 in its waist |
 | Base and hub | notches R1.9, corner under the thicker top R8, R4 beside the hub's foot, R1.2 where the back is cut free of the bow |
-| Core | bolt room R3 (12.3 mm deep, a 5 mm cutter from both sides), windows R5 |
+| Core | bolt room R3 (12.3 mm deep, a 5 mm cutter from both sides), windows R5, R2.6 where it fills the neck |
 
 - **Where the hub runs into the base plate: R2.5 at the top and at the back of the plate's bottom, shrinking to R0.8 between.** The turning bones pass there 0.2 mm beside the hub and 0.5 mm off the plate, so more would touch them. Ball end mill.
 - Left as the cutter's own corner (floor against wall): the seats of the M6 heads, the foot of the bolt's ribs (the bones slide right on it), the step in the bones where the outer wood starts, the 0.1 mm step on the back of the base.
