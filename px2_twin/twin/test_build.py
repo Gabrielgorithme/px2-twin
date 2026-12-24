@@ -128,7 +128,6 @@ def test_engine_output_byte_identical(preset):
     assert hashlib.sha256(raw.encode()).hexdigest() == ref["sha256"][preset]
 
 
-@pytest.mark.xfail(strict=False, reason="main red 2026-12-24: DRYFIRE-SIGN corrected the shot loads, this reference is older; temporary, SHOT-SEAM repairs it and takes this mark out")
 def test_shot_timeline_holds_the_bal04_peaks(res):
     """TWIN-5: on the pick, the shot timeline's samples (launch + after_shot, 250 gr) hold BAL-04's run maxima
     within one 50 us timeline step; the peaks themselves are in the contract's shot point result."""

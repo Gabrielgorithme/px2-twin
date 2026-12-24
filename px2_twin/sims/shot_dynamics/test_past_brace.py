@@ -152,3 +152,44 @@ def test_stretch_table_and_dry_fire_with_the_signed_arc(ctx):
     r = simulate(f, 0.0, E, X_L, dry_fire_past_brace=True)
     assert r.stop_peaks_s_mm["Ts"] < 0.0
     assert r.energy_residual_max_J <= 1e-4 * E
+
+
+def test_no_force_spike_where_the_bow_passes_brace(ctx):
+    """SHOT-SEAM: the bow passes beta 0 with the nock still about 20 mm behind brace, so no load has a reason to jump there.
+    The string stiffness k of the static family has a slope without bound at brace; unsmoothed (k_seam_mm=0) it pushed the
+    clamp up by a fifth for about 3 us. Every load in the last 0.05 mm before brace stays within 3 % of its value 0.3 mm
+    before, and the smoothed k keeps the family's own values from K_SEAM_MM on and at brace."""
+    from px2_twin.sims.shot_dynamics.model import K_SEAM_MM
+
+    s = ctx["s"]
+    rise = {}
+    for seam in (0.0, K_SEAM_MM):
+        f = s.fields(300e3, k_seam_mm=seam)
+        r = simulate(f, 250 * 0.06479891, E, X_L, record_every_us=0.5)
+        b, t = np.array(r.history["beta_mm"]), np.array(r.history["t_s"])
+        first = t <= t[int(np.argmax(b <= 0.0))]
+        c = np.array(r.history["clamp_N"])
+        rise[seam] = c[first & (b < 0.05)].max() / c[int(np.argmax(b < 0.3))] - 1.0
+        assert r.energy_residual_max_J <= 1e-3 * E
+    assert rise[0.0] > 0.10 and rise[K_SEAM_MM] < 0.03, rise
+    a, b = s.fields(300e3, k_seam_mm=0.0), s.fields(300e3)
+    ka, kb, xu = np.asarray(a.tab.cols[a.ix["k"]]), np.asarray(b.tab.cols[b.ix["k"]]), np.asarray(b.tab.xu)
+    out = (xu <= 0.0) | (xu >= K_SEAM_MM + 0.01)
+    np.testing.assert_array_equal(ka[out], kb[out])
+    assert np.abs(np.asarray(b.tab.cols[b.ix["dk"]])[xu < K_SEAM_MM]).max() < 0.2 * np.abs(np.asarray(a.tab.cols[a.ix["dk"]])).max()
+
+
+def test_a_soft_cord_stays_in_the_computed_stretch_table(ctx):
+    """SHOT-SEAM: at EA 75 kN the nock runs far behind the bow's static draw. With the old table (computed to 15 mm behind)
+    it crossed into filled cells and the clamp load jumped 318 N in one 0.5 us step."""
+    from px2_twin.sims.shot_dynamics.model import WRAP_BAND_MM
+
+    s = ctx["s"]
+    f = s.fields(75e3)
+    r = simulate(f, 154 * 0.06479891, E, X_L, record_every_us=0.5)
+    b, sn = np.array(r.history["beta_mm"]), np.array(r.history["s_mm"])
+    st = np.interp(np.clip(b, 0.0, None), f.beta, f.s)
+    lag = (sn - st)[st > 12.0].max()
+    assert 15.0 < lag < WRAP_BAND_MM[1] - 5.0, lag
+    jump = np.abs(np.diff(np.array(r.history["clamp_N"])))[(b[1:] < 5.0) & (b[1:] > 0.05)]
+    assert jump.max() < 30.0, jump.max()
