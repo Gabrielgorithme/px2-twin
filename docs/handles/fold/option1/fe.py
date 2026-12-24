@@ -1,4 +1,5 @@
-"""HANDLE-DESIGN-1: CalculiX solves of the finished shapes (STEP of shape.py), on Winder, two meshes each. Writes fe.json.
+"""HANDLE-DESIGN-1: CalculiX solves of the finished shapes (STEP of shape.py), on Winder, two meshes where u is near or over 0.6.
+Writes fe.json ("converged": null = one mesh).
 
 Load: the 400 N knock at the grip end (assumed), once, no yield; cocking is the same case scaled to 23.6 N m (21.5 + the bow's weight),
 a jammed lever 33.1 N m. The parts are linear, so one solve gives all three.
@@ -6,6 +7,7 @@ a jammed lever 33.1 N m. The parts are linear, so one solve gives all three.
                 handle pulled open (cocking): same holes, load reversed, same stresses.
   half_stop     folded, knocked further: the stop dowel alone holds it (hook not in)
   bracket_*     bow bracket: down (hook's far flank), down_fwd (near flank), folded (near flank: cocking), folded_over (far flank), stop (dowel)
+  bracket_down_contact   the check on the hold: down again, held under the screw heads and pressed on the bow with one-way contact
   cheek, tooth  the bar: one flat cheek between its two pins; the tooth plate on its dowel
 """
 import json
@@ -64,10 +66,10 @@ def half_stop():
     return c
 
 
-def bracket(name, folded, right, stop=False, hold=5.0, contact=False):
-    """The bracket carries the lock's push on one flank (or the dowel's on its pad) and the folding pin's. Held only on faces that touch
-    the bow, above the height `hold`: 5 = round the screws and up, nothing counted on below (the lower edge may lift); -10 = the whole
-    face, down to the bow's lower corner. contact: held under the screw heads and pressed on the bow with one-way contact instead."""
+def bracket(name, folded, right, stop=False, contact=False):
+    """The bracket carries the lock's push on one flank (or the dowel's on its pad) and the folding pin's. Held only on the face
+    that touches the bow, from z 5 up (round the screws); nothing is counted on below, where a knock may lift the plate.
+    contact: held under the screw heads and pressed on the bow with one-way contact instead."""
     a = -math.radians(I.FOLD if folded else 0)
     R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
     rot = lambda p: P + R @ (np.asarray(p) - P)
@@ -87,8 +89,9 @@ def bracket(name, folded, right, stop=False, hold=5.0, contact=False):
     F = [fe.force(sel, R3(f)), fe.bearing(fe.cyl([P[0], 0, P[1]], [0, 1, 0], 4.0, tol=.15), R3(pin))]
     if not contact:
         N = M.N
-        face = fe.box([-321.5, -24.2, hold], [-300, 24.2, 24], normal=[-N[0], 0, -N[1]], centroid=True)
-        return dict(base, name=f"hd1_{name}", geometry=step("bracket"), fix=[fe.fix(face, "xyz")], loads=F, clamp_skip=1.0, converge=hold > 0 and name in ("down", "down_fwd", "folded_over"),
+        face = fe.box([-321.5, -24.2, 5.0], [-300, 24.2, 24], normal=[-N[0], 0, -N[1]], centroid=True)
+        return dict(base, name=f"hd1_{name}", geometry=step("bracket"), fix=[fe.fix(face, "xyz")], loads=F, clamp_skip=1.0,
+                    converge=name in ("down", "down_fwd", "folded_over"),
                     refine=[{"at": [-320.5, y, -10.0], "r": 4.0, "h": 0.5} for y in (-7, 7)])
     # held as on the bow: under the three screw heads, and pressed on the bow's face with one-way contact, so an edge can lift
     N = M.N
@@ -103,7 +106,7 @@ def bracket(name, folded, right, stop=False, hold=5.0, contact=False):
 def on_bow():
     """STEP with two solids: 0 the bracket, 1 a block with the bow's inclined face and its lower corner (z -10, then upright to -14)."""
     f = S.W / "bracket_on_bow.step"
-    if not f.exists() or f.stat().st_mtime < max((S.W / "bracket.step").stat().st_mtime, H.HERE.joinpath("fe.py").stat().st_mtime):
+    if not f.exists() or f.stat().st_mtime < (S.W / "bracket.step").stat().st_mtime:
         c = [M.face_pt(z, H.FACE_CLR) for z in (23.0, -10.0)]
         q = S.Polygon([*c, (c[1][0], -14.0), (-285.0, -14.0), (-285.0, 23.0)])
         S.start()
@@ -147,7 +150,7 @@ def tooth():
 CASES = {"half": half, "half_stop": half_stop, "cheek": cheek, "tooth": tooth,
          **{f"bracket_{n}{t}": lambda n=n, a=a, k=k: bracket(n, *a, **k)
             for n, a in {"down": (False, False), "down_fwd": (False, True), "folded": (True, True), "folded_over": (True, False), "stop": (True, None, True)}.items()
-            for t, k in {"": {}, "_whole_face": {"hold": -10.0}, "_contact": {"contact": True}}.items()}}
+            for t, k in {"": {}, "_contact": {"contact": True}}.items()}}
 
 
 def places(key):

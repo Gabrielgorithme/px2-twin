@@ -1,19 +1,53 @@
 {
  "bracket_down": {
-  "key": "eb89e959ea3d423f",
-  "knock_55.4Nm_MPa": 279.1,
-  "u_knock_of_460": 0.607,
-  "u_cocking_23.6Nm_of_338": 0.352,
-  "u_jammed_33.1Nm_of_460": 0.363,
+  "key": "e9ce63346200500d",
+  "knock_55.4Nm_MPa": 277.9,
+  "u_knock_of_460": 0.604,
+  "u_cocking_23.6Nm_of_338": 0.35,
+  "u_jammed_33.1Nm_of_460": 0.361,
   "peak_at": [
-   -336.1,
-   1.8,
-   -26.4
+   -336.2,
+   3.3,
+   -26.5
   ],
   "converged": true,
-  "change_pct": -1.2,
+  "change_pct": 0.5,
   "max_disp_mm": 0.243,
-  "warnings": []
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 104.8,
+    "at": [
+     -323.3,
+     0.5,
+     -17.0
+    ]
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 148.3,
+    "at": [
+     -332.1,
+     -6.2,
+     5.5
+    ]
+   },
+   "rib on the base plate, upper end": {
+    "MPa": 212.5,
+    "at": [
+     -323.4,
+     7.0,
+     14.2
+    ]
+   },
+   "clamp line, not counted": {
+    "MPa": 254.7,
+    "at": [
+     -314.2,
+     6.7,
+     3.7
+    ]
+   }
+  }
  },
  "half": {
   "key": "8ea0f71df933c40c",
@@ -32,20 +66,54 @@
   "warnings": []
  },
  "bracket_down_fwd": {
-  "key": "875f9ed26ca43e6d",
-  "knock_55.4Nm_MPa": 358.8,
-  "u_knock_of_460": 0.78,
-  "u_cocking_23.6Nm_of_338": 0.452,
-  "u_jammed_33.1Nm_of_460": 0.466,
+  "key": "0a6440ca3b9391ca",
+  "knock_55.4Nm_MPa": 873.6,
+  "u_knock_of_460": 1.899,
+  "u_cocking_23.6Nm_of_338": 1.102,
+  "u_jammed_33.1Nm_of_460": 1.135,
   "peak_at": [
-   -331.7,
-   1.9,
-   -26.3
+   -330.8,
+   0.1,
+   -27.7
   ],
   "converged": true,
-  "change_pct": -0.7,
-  "max_disp_mm": 0.166,
-  "warnings": []
+  "change_pct": 0.0,
+  "max_disp_mm": 0.401,
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 126.4,
+    "at": [
+     -323.3,
+     -1.3,
+     -17.0
+    ]
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 149.6,
+    "at": [
+     -332.1,
+     -6.2,
+     5.5
+    ]
+   },
+   "rib on the base plate, upper end": {
+    "MPa": 207.1,
+    "at": [
+     -323.4,
+     7.0,
+     14.2
+    ]
+   },
+   "clamp line, not counted": {
+    "MPa": 258.3,
+    "at": [
+     -314.0,
+     0.3,
+     4.1
+    ]
+   }
+  }
  },
  "tooth": {
   "key": "dd57316809a07028",
@@ -175,6 +243,56 @@
      -314.1,
      -2.8,
      3.9
+    ]
+   }
+  }
+ },
+ "bracket_down_contact": {
+  "key": "e3a7542dbd40fb77",
+  "knock_55.4Nm_MPa": 281.3,
+  "u_knock_of_460": 0.612,
+  "u_cocking_23.6Nm_of_338": 0.355,
+  "u_jammed_33.1Nm_of_460": 0.366,
+  "peak_at": [
+   -336.4,
+   -1.7,
+   -26.6
+  ],
+  "converged": null,
+  "change_pct": null,
+  "max_disp_mm": 0.424,
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 104.9,
+    "at": [
+     -323.3,
+     2.7,
+     -16.9
+    ]
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 161.0,
+    "at": [
+     -331.9,
+     5.8,
+     5.7
+    ]
+   },
+   "rib on the base plate, upper end": {
+    "MPa": 229.9,
+    "at": [
+     -322.7,
+     5.8,
+     14.3
+    ]
+   },
+   "clamp line, not counted": {
+    "MPa": 124.9,
+    "at": [
+     -316.3,
+     7.5,
+     -1.2
     ]
    }
   }
