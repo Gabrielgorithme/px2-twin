@@ -4,5 +4,9 @@ differences 0 []
 whats_wrong 0 step True True
 CAD copies untouched: True
 
-
-
+Again after the close_doc rework (session 6, solves of other tasks running beside it):
+window open 77.5 s, all 221.0 s, windows ['SliderBody_SlotMaster', 'PX2'] outside [] left open 0 step bytes 18005815 parts 120
+hidden open 31.4 s, all 102.6 s, windows [] outside [] left open 0 step bytes 18005895 parts 120
+differences 0 []
+whats_wrong 0 step True True
+CAD copies untouched: True

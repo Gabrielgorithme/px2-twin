@@ -14,6 +14,7 @@ from __future__ import annotations
 import contextlib
 import math
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -97,6 +98,19 @@ def _set_draw(sw, on: bool) -> list[str]:
     return errs
 
 
+def _record_fault(sw, exc) -> None:
+    """An internal fault (-2147417851) behind the read's error: restart_needed.json for the MCP and the watchdog. Never raises."""
+    try:
+        sys.path.append(os.environ.get("GG_SW_MCP", "C:/Users/gabri/Documents/GitHub/GG-SolidWorks-MCP/sw2025"))
+        import sw_fault
+        while exc is not None and not sw_fault.is_fault(exc):
+            exc = exc.__context__       # an error while closing hides the fault that came first
+        if exc is not None and sw_fault.enabled():
+            sw_fault.record(sw.GetProcessID(), str(exc)[:200], tool="cad_sync")
+    except Exception as err:  # noqa: BLE001 - an MCP without sw_fault: as before
+        print(f"  (internal faults not recorded: {str(err)[:120]})")
+
+
 _QUIET = False      # inside no_redraw(): an opened or activated document is frozen too
 
 
@@ -119,6 +133,9 @@ def no_redraw(sw):
     try:
         _set_draw(sw, False)
         yield
+    except Exception as exc:
+        _record_fault(sw, exc)
+        raise
     finally:
         _QUIET = False
         errs = _set_draw(sw, True)

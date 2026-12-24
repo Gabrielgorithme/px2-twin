@@ -538,3 +538,21 @@ def test_close_doc_leaves_a_document_the_user_took_over(monkeypatch):
         asm, *_ = S.open_px2(sw)
         S._docs(sw)["master"].dirty = True
         assert S.close_doc(sw, asm) == ["master"] and list(S._docs(sw)) == ["master"]
+
+
+def test_an_internal_fault_in_the_read_is_recorded_for_the_restart(fake_sw, monkeypatch):
+    import types
+    S, sw = fake_sw
+    rows, fault = [], type("com_error", (Exception,), {})(-2147417851, "The server threw an exception.")
+    monkeypatch.setitem(sys.modules, "sw_fault", types.SimpleNamespace(
+        is_fault=lambda e: e is fault, enabled=lambda: True, record=lambda pid, why, **k: rows.append(pid)))
+    sw.GetProcessID = lambda: 42
+    with pytest.raises(ValueError), S.no_redraw(sw):
+        raise ValueError("any other error")
+    assert rows == []
+    with pytest.raises(RuntimeError), S.no_redraw(sw):
+        try:
+            raise fault
+        finally:
+            raise RuntimeError("closing failed too")
+    assert rows == [42]
