@@ -1,4 +1,6 @@
-# The bow hangs with a bolt on: what can be done (for Gabriel's decision, 12-24)
+# The bow hangs with a bolt on: what can be done
+
+**Chosen: order A (approved by Gabriel 12-24, the coordinator's recommendation).** It is in `docs/trigger_hw/bench_sheet.md` section 6. Not tried yet.
 
 State: trigger pulled, string still back on the nut, bolt on, lever home. Frame B, mm. Nothing here has been tried.
 
@@ -26,7 +28,7 @@ State: trigger pulled, string still back on the nut, bolt on, lever home. Frame 
 - **If it goes while the bolt is still seated**, it is a normal shot. That is the harmless outcome, if it points at the backstop.
 
 ## The orders
-**A. Leave the bolt on and let it be a shot (recommended).**
+**A. Leave the bolt on and let it be a shot (chosen).**
 1. Keep it pointed at the backstop, normal grip, finger off the trigger. Do not touch the lever or the bolt. Wait 30 seconds.
 2. Pull the trigger again, fully, and hold it. It may do nothing: the nut is held by friction, not by the trigger.
 3. Still hanging: rest the bow on a padded support, still pointed at the backstop, nobody beside or in front. From behind, look that the bolt's
@@ -37,8 +39,8 @@ State: trigger pulled, string still back on the nut, bolt on, lever home. Frame 
 What can go wrong: it goes when not expected (harmless while it points at the backstop); the tap shifts the bow (so support it
 first); the bolt has slid forward off the string (then it is a dry fire, which can break the bow and throw pieces: look from behind before tapping,
 never reach in); it never goes
-(then stop and think, B is the last resort). Step 3 goes against today's "don't knock anything"; that rule is right with
-hands near the string, and is the part to decide.
+(then stop and think, B is the last resort). Step 3 is the one exception to "don't knock anything"; that rule
+keeps applying whenever hands are near the string.
 
 **B. Bolt out forwards with a long tool, then today's order.** Long pliers on the front end, pull straight forward 200, then lever
 back, string on the carriage, let down. What can go wrong: a release at the start shoots the bolt past the hand; later it is
@@ -47,7 +49,7 @@ cable knob, and the cable may break (simulated, about 5050 N in the cable), with
 string, so a release is a normal shot; in B every release after the first few mm is a dry fire. Only as a last resort, with the arm out to
 the side beyond the limbs' reach.
 
-**C. Today's order (lever first, then the bolt).** Not possible with a bolt on. **With no bolt on it stays right**: the lever goes all
+**C. The order before 12-24 (lever first, then the bolt).** Not possible with a bolt on. **With no bolt on it stays right**: the lever goes all
 the way back and nothing is in its way.
 
 ## The other orders, checked the same way
