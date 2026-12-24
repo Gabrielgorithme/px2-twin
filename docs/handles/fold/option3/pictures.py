@@ -29,7 +29,15 @@ def mix(a, b, k):
 
 def cutaway():
     """cut_down.png, cut_folded.png and lock_motion.gif: what the lock does inside."""
-    R.scene(json.loads((HERE / "cutaway.json").read_text(encoding="utf-8")), HERE)
+    d = json.loads((HERE / "cutaway.json").read_text(encoding="utf-8"))
+    for p in d["parts"]:                                       # lock in red, wheel and pin darker: a drawing colour, not the material
+        p["material"] = {"bar": "red", "arm": "red", "ledge": "red", "cover": "toolsteel"}.get(p["node"], p["material"])
+    whole = R.I.bow()
+    R.I.bow = lambda: {n: m for n, m in whole.items() if m.bounds.mean(axis=0)[1] < 26}      # the left limbs would hide it
+    try:
+        R.scene(d, HERE)
+    finally:
+        R.I.bow = lambda: whole
     port = R.free_port()
 
     class Quiet(http.server.SimpleHTTPRequestHandler):

@@ -1,17 +1,17 @@
 {
  "half_left": {
-  "volume_mm3": 35462.0,
+  "volume_mm3": 35754.7,
   "solids": 1,
-  "mesh_volume_mm3": 35427.4,
+  "mesh_volume_mm3": 35719.7,
   "closed": true,
-  "mass_g": 99.6
+  "mass_g": 100.5
  },
  "half_right": {
-  "volume_mm3": 36352.8,
+  "volume_mm3": 36645.4,
   "solids": 1,
-  "mesh_volume_mm3": 36312.4,
+  "mesh_volume_mm3": 36605.9,
   "closed": true,
-  "mass_g": 102.2
+  "mass_g": 103.0
  },
  "wood_left": {
   "volume_mm3": 17359.4,
@@ -28,18 +28,18 @@
   "mass_g": 12.3
  },
  "bar": {
-  "volume_mm3": 687.1,
+  "volume_mm3": 644.8,
   "solids": 1,
-  "mesh_volume_mm3": 687.1,
+  "mesh_volume_mm3": 644.8,
   "closed": true,
-  "mass_g": 5.4
+  "mass_g": 5.1
  },
  "arm": {
-  "volume_mm3": 1743.4,
+  "volume_mm3": 1721.5,
   "solids": 1,
-  "mesh_volume_mm3": 1743.1,
+  "mesh_volume_mm3": 1721.2,
   "closed": true,
-  "mass_g": 4.9
+  "mass_g": 4.8
  },
  "ledge": {
   "volume_mm3": 904.6,
@@ -56,11 +56,11 @@
   "mass_g": 0.0
  },
  "cover": {
-  "volume_mm3": 25035.4,
+  "volume_mm3": 25189.8,
   "solids": 1,
-  "mesh_volume_mm3": 25042.4,
+  "mesh_volume_mm3": 25196.7,
   "closed": true,
-  "mass_g": 70.3
+  "mass_g": 70.8
  },
  "folding_pin": {
   "volume_mm3": 1286.8,
@@ -90,5 +90,5 @@
   "closed": true,
   "mass_g": 9.6
  },
- "total_g": 338.6
+ "total_g": 340.4
 }

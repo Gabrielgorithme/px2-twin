@@ -1,0 +1,77 @@
+{
+ "cover_folded": {
+  "key": "9c40e4e8175dcdb1",
+  "peak_vm_MPa": 181.5,
+  "u_knock": 0.395,
+  "u_cocking_fatigue_23.6Nm": 0.229,
+  "peak_at_B": [
+   -333.3,
+   4.6,
+   5.0
+  ],
+  "converged": false,
+  "change_pct": 17.8,
+  "max_disp_mm": 0.126,
+  "warnings": []
+ },
+ "cover_down": {
+  "key": "d0a1469b627878ca",
+  "peak_vm_MPa": 186.0,
+  "u_knock": 0.404,
+  "u_cocking_fatigue_23.6Nm": 0.234,
+  "peak_at_B": [
+   -333.3,
+   4.7,
+   5.0
+  ],
+  "converged": false,
+  "change_pct": 15.9,
+  "max_disp_mm": 0.141,
+  "warnings": []
+ },
+ "cover_plate": {
+  "key": "99226d5dbaeb0ef9",
+  "peak_vm_MPa": 497.3,
+  "u_knock": 1.081,
+  "u_cocking_fatigue_23.6Nm": 0.627,
+  "peak_at_B": [
+   -321.8,
+   6.0,
+   15.9
+  ],
+  "converged": false,
+  "change_pct": 21.1,
+  "max_disp_mm": 0.332,
+  "warnings": []
+ },
+ "half_tail": {
+  "key": "bb08d9bcac0692cb",
+  "peak_vm_MPa": 228.8,
+  "u_knock": 0.497,
+  "u_cocking_fatigue_23.6Nm": 0.288,
+  "peak_at_B": [
+   -297.4,
+   0.0,
+   -69.9
+  ],
+  "converged": true,
+  "change_pct": 2.9,
+  "max_disp_mm": 0.535,
+  "warnings": []
+ },
+ "half_unfold": {
+  "key": "c7ed10c94e6bfe82",
+  "peak_vm_MPa": 220.1,
+  "u_knock": 0.478,
+  "u_cocking_fatigue_23.6Nm": 0.277,
+  "peak_at_B": [
+   -297.7,
+   0.0,
+   -70.4
+  ],
+  "converged": false,
+  "change_pct": null,
+  "max_disp_mm": 0.565,
+  "warnings": []
+ }
+}

@@ -43,7 +43,7 @@ TANG_Y = 7.5                         # half thickness of the metal between the w
 KNUCKLE_R = 12.4
 _t = lambda z, out: tuple(affinity.rotate(Point(M.face_pt(z, out)), I.FOLD, origin=tuple(P)).coords[0])     # a place on the cover, as the lowered handle sees it
 NECK = [(-349.8, P[1] + KNUCKLE_R, KNUCKLE_R - 0.05), (-323.6, P[1] + KNUCKLE_R, KNUCKLE_R - 0.05), (-321.5, -15.4, 4.0), (-310.5, -24.0, 5.0),
-        (-280.0, -24.0, 0.0), (-280.0, -50.0, 0.0), (-294.6, -47.0, 14.0), (-333.0, -32.8, 30.0), (*_t(8.0, 18.0), 5.0), (*_t(6.0, 9.0), 3.4),
+        (-280.0, -24.0, 0.0), (-280.0, -51.0, 0.0), (-294.6, -48.2, 14.0), (-333.0, -32.8, 30.0), (*_t(8.0, 18.0), 5.0), (*_t(6.0, 9.0), 3.4),
         (*_t(-8.2, 9.0), 2.5)]
 # body: sections from the back point to the front point, half width, squareness (2 = ellipse, 4 = rounded rectangle), and how
 # much narrower the back is than the middle: at the top the sides run into the neck's sides, so the two meet almost flush
@@ -60,7 +60,7 @@ TOE = [I.g(121.5, -6), I.g(121.5, 26), I.g(108.5, 52)]      # the two facets of 
 TOE_ROUND = 2.0
 WOOD = [(*I.g(47, -12), 0), (*I.g(19.5, 14), 24.0), (*I.g(30, 62), 0), (*I.g(150, 80), 0), (*I.g(150, -40), 0)]     # below this swept joint: wood
 GRIP_SCREWS = [I.g(42, 19), I.g(92, 19)]                 # M4 through scales and halves
-SCREW3 = (-288.0, -28.7)                                  # M4 that ties the halves at the top
+SCREW3 = (-288.0, -29.2)                                  # M4 that ties the halves at the top
 TANG_RIM = 4.6                       # rim left round the hollow of the halves, under the wood
 BELLY = [(-289.0, -32.6, 4.0), (-263.0, -32.6, 5.0), (-258.4, -45.0, 6.0), (-262.6, -57.5, 4.0), (-291.0, -53.0, 4.0)]      # pocket round the arm, from the split plane
 BELLY_Y = 9.6
@@ -146,13 +146,16 @@ def bar_pts(taper=True):
     h0 = h1 - K * 6 if taper else h1
     hi = h0 + (h1 - h0) * 1.5 / 6
     a, b = RC - 3, RC + 3
-    return [(*st(a, hi - 1.5), 0), (*st(a, -(hi - 1.5)), 0), (*st(a + 1.5, -hi), 0), (*st(b, -h1), 0), (*st(b, h1), 0), (*st(a + 1.5, hi), 0)]
+    e = 1.4                                         # the outer edges are broken too: they clear the slot's R2 end
+    hb = h1 - (h1 - h0) * e / 6                     # on the flank: the wedge keeps its 6 deg
+    outer = [(*st(b - e, -hb), 0), (*st(b, e - h1), 0), (*st(b, h1 - e), 0), (*st(b - e, hb), 0)]
+    return [(*st(a, hi - 1.5), 0), (*st(a, -(hi - 1.5)), 0), (*st(a + 1.5, -hi), 0), *outer, (*st(a + 1.5, hi), 0)]
 
 
 SLOT = quad(RC - 5.2, RC + 3 + TRAVEL + 0.6, 3.03, 3.03, 3.03, 3.03, 2.0)
 SPRING = quad(RC + 3 + TRAVEL - 3, SPR_S, 2.6, 2.6, 2.6, 2.6, 2.0)
-ARM = [(*st(RC + 3, 2.5), 0), (*st(RC + 3, -2.5), 0), (*st(31.0, -2.5), 6.0), (-279.0, -41.4, 8.0), (-267.5, -44.6, 4.0), (-263.5, -38.6, 4.0),
-       (-267.5, -33.0, 4.0), (-279.0, -35.6, 8.0), (*st(27.5, 2.5), 6.0)]
+ARM = [(*st(RC + 3, 2.5), 0), (*st(RC + 3, -2.5), 0), (*st(29.0, -2.5), 6.0), (-279.0, -41.4, 8.0), (-267.5, -44.6, 4.0), (-263.5, -38.6, 4.0),
+       (-267.5, -33.0, 4.0), (-279.0, -35.6, 8.0), (*st(26.0, 2.5), 6.0)]
 
 
 def slide(pts, a, b, grow):
@@ -290,7 +293,7 @@ def make(o):
     metal = o.cut(skin, o.prism(wz, TANG_Y, 40), o.prism(wz, -40, -TANG_Y))
     metal = o.fuse(metal, neck)
     inner = unary_union([Point(P).buffer(HUB_R + 1.2, 96), Polygon([(-400, -60), (-338, -60), (-338, 20), (-400, 20)])])
-    metal = o.cut(metal, o.prism(inner, -Y0, Y0), o.rod(P, PIN_D, -50, 50), *[o.rod(s, 4.3, -50, 50) for s in (*GRIP_SCREWS, SCREW3)],
+    metal = o.cut(metal, o.prism(inner, -Y0, Y0), o.rod(P, PIN_D + 0.02, -50, 50), *[o.rod(s, 4.3, -50, 50) for s in (*GRIP_SCREWS, SCREW3)],
                   *[o.prism(h, -TANG_Y - 1, TANG_Y + 1) for h in hollow()],
                   o.prism(SLOT, -SLOT_Y, SLOT_Y), o.prism(SPRING, -7.6, 7.6), o.prism(slide(ARM, -0.35, 1.08, 0.3), -ARM_T / 2 - 0.1, ARM_T / 2 + 0.1),
                   o.prism(BELLY, -BELLY_Y, BELLY_Y), o.rod(SCREW3, 7.4, 15.0, 50), o.rod(SCREW3, 7.4, -50, -15.0))
@@ -349,10 +352,25 @@ def slanted(o, pts, a, b):
     return v
 
 
+FOOT_R = 3.0                         # concave foot where the wheel's ridge runs out on the plate, beside the middle screw
+FOOT_CLEAR = 30.5                    # the halves reach 29.9 from the folding pin there
+
+
+def hub_foot(o, hub):
+    """Two R3 fillets between the sides of the ridge and the plate's outer face (solved 497 MPa beside the screw without them)."""
+    w = HUB_T / 2 + FOOT_R
+    bar = slanted(o, [(-w, -12.0, 0), (w, -12.0, 0), (w, 6.0, 0), (-w, 6.0, 0)], 7.5, 12.0 + FOOT_R)
+    tools = []
+    for y in (-w, w):
+        q = ROW + SN * (12.0 + FOOT_R) - SS * 15.0
+        tools.append([(3, o.o.addCylinder(q[0], y, q[1], SS[0] * 25, 0, SS[1] * 25, FOOT_R))])
+    return o.cut(o.common(bar, o.prism(hub.simplify(0.005), -w, w)), *tools, o.rod(P, 2 * FOOT_CLEAR, -20, 20))
+
+
 def cover(o):
     lift = lambda z, out: tuple(M.face_pt(z, out))
     pts = COVER + [(-y, s, r) for y, s, r in COVER[::-1]]
-    slab = slanted(o, pts, 0.0, 12.0)
+    slab = slanted(o, pts, 0.01, 12.0)
     side = [(*lift(-9, 0), 0), (*lift(24, 0), 0), (*lift(24, 12), 0), (*lift(11.5, 12), 5.0), (*lift(8.0, 9), 5.0), (*lift(-9, 9), 0)]
     slab = o.common(slab, o.prism(side, -40, 40))
     bow = I.body(24).intersection(Polygon([(-360, -40), (-230, -40), (-230, 40), (-360, 40)]))
@@ -366,15 +384,15 @@ def cover(o):
     except Exception as e:
         print("cover round failed:", str(e)[:100])
     hub = Polygon([M.face_pt(-9.5), M.face_pt(22), M.face_pt(17, I_BASE), M.polar(HUB_R, 88), P, M.polar(HUB_R, -40)])
-    hub = M.biggest(unary_union([Point(P).buffer(HUB_R, 96), hub]).difference(bow.buffer(0.02)).difference(r).buffer(0))
-    c = o.fuse(slab, o.prism(hub.simplify(0.005), -HUB_T / 2, HUB_T / 2))
+    hub = M.biggest(unary_union([Point(P).buffer(HUB_R, 96), hub]).difference(bow.buffer(0.05)).difference(r).buffer(0))
+    c = o.fuse(slab, hub_foot(o, hub), o.prism(hub.simplify(0.005), -HUB_T / 2, HUB_T / 2))
     ring = o.cut(o.rod(P, 2 * HUB_R + 12, -20, 20), o.fillet(o.rod(P, 2 * HUB_R, -HUB_T / 2, HUB_T / 2), lambda lo, hi: hi[1] - lo[1] < 1e-3 and hi[0] - lo[0] > 30, HUB_EDGE))
     wedge = Polygon([tuple(P), tuple(M.polar(60, 118)), tuple(M.polar(80, 180)), tuple(M.polar(80, 250)), tuple(M.polar(60, 322))])
     c = o.cut(c, o.common(ring, o.prism(wedge, -20, 20)))          # broken edge of the wheel where it is free
     top = I.body(20.5).intersection(Polygon([(-330, 0), (-290, 0), (-290, 40), (-330, 40)]))
-    c = o.cut(c, o.prism(M.biggest(top.buffer(0.05).simplify(0.01)), -50, 50), o.prism(notch(-1), -20, 20), o.prism(turn_pts(notch(+1)), -20, 20), o.rod(P, PIN_D, -20, 20))
+    c = o.cut(c, o.prism(M.biggest(top.buffer(0.05).simplify(0.01)), -50, 50), o.prism(notch(-1), -20, 20), o.prism(turn_pts(notch(+1)), -20, 20), o.rod(P, PIN_D + 0.02, -20, 20))
     for y in I.M6_Y:
-        for d, a, b in ((6.6, -1.0, 20.0), (11.6, 8.0, 20.0)):
+        for d, a, b in ((6.6, -1.0, 20.0), (11.0, 8.0, 20.0)):
             q = ROW + SN * a
             c = o.cut(c, [(3, o.o.addCylinder(q[0], y, q[1], SN[0] * (b - a), 0, SN[1] * (b - a), d / 2))])
     return c
