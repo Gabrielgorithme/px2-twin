@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-from docs.cam_dryproof.shapes import POST, RHO, _blend, _poly
+from docs.cam_dryproof.shapes import POST, RHO, _poly
 from docs.cam_flow import shape as F
 from docs.cam_flow.shape import C_WAIST, DEAD, G_DEAD, G_POST, H1, O, R_POST, R_WAIST, REPO, TH_D, TH_N, U, _foot, _groove, deg, meet
 
@@ -30,7 +30,7 @@ STRING_PULL, STRING_LIE = 266.1, 70.9                                   # string
 CABLE_PULL, CABLE_LIE = 262.9, 50.5                                     # cable eye (cord R 1.261, throat 12.2)
 
 SHAPES = {
-    "t4": dict(string_end=60.0, dead_end=3.1, spare=12.0, spare_cable=8.0, hub_end=308.5, exit_deg=-60.0, slab_r=25.0, blend_r=0.3),
+    "t5": dict(string_end=60.0, dead_end=3.1, spare=12.0, spare_cable=8.0, hub_end=308.5, exit_deg=-60.0, slab_r=25.0, foot_r=1.5, foot_top=1.7),
 }
 
 
@@ -121,6 +121,29 @@ def _window1(occ, r, z0, z1):
     return _poly(occ, seg, z0, z1)
 
 
+def _post_foot(occ, cam, r, z1, R=8.0):
+    """The string post's foot on the arm (z 0.1): R8, then r, upright on the R4 at height z1 (f4: r 0.2, z1 0.6)."""
+    z0, rc = 0.1, 4.0 + r
+    ZC = z0 + R
+    RC = rc + math.sqrt((R - r) ** 2 - (ZC - z1) ** 2)
+    T = (RC + R * (rc - RC) / (R - r), ZC + R * (z1 - ZC) / (R - r))
+    q = lambda rr, zz: occ.addPoint(POST[0] + rr, POST[1], zz)  # noqa: E731
+    A, B, C, D, E, G = q(RC, z0), q(*T), q(4.0, z1), q(3.6, z1), q(3.6, 0.0), q(RC, 0.0)
+    cu = [occ.addCircleArc(A, q(RC, ZC), B), occ.addCircleArc(B, q(rc, z1), C), occ.addLine(C, D), occ.addLine(D, E), occ.addLine(E, G), occ.addLine(G, A)]
+    ring = [d for d in occ.revolve([(2, occ.addPlaneSurface([occ.addCurveLoop(cu)]))], *POST, 0, 0, 0, 1, 2 * math.pi) if d[0] == 3]
+    sec, _ = occ.intersect([(2, occ.addRectangle(4.5, -4.0, 0.05, 14.0, 18.0))], [cam], removeObject=True, removeTool=False)       # only over the arm
+    pr = [d for d in occ.extrude([d for d in sec if d[0] == 2], 0, 0, z1) if d[0] == 3]
+    return [d for d in occ.intersect(ring, pr)[0] if d[0] == 3]
+
+
+def _cable_fill(occ, a0, a1, r=1.5):
+    """The cable post's groove filled to its R8 from a0 to a1, standing on the neck plate with an R1.5 foot (ball mill d 3 from the cable side)."""
+    q = lambda d, z: occ.addPoint(*U(a0, d, H1), z)  # noqa: E731
+    P = [q(6.0, -3.6), q(6.0, -0.6), q(8.0 + r, -0.6), q(8.0, -0.6 - r), q(8.0, -3.6)]
+    cu = [occ.addLine(P[0], P[1]), occ.addLine(P[1], P[2]), occ.addCircleArc(P[2], q(8.0 + r, -0.6 - r), P[3]), occ.addLine(P[3], P[4]), occ.addLine(P[4], P[0])]
+    return [d for d in occ.revolve([(2, occ.addPlaneSurface([occ.addCurveLoop(cu)]))], *H1, 0, 0, 0, 1, math.radians(a1 - a0)) if d[0] == 3]
+
+
 def _slab(occ, R, gmsh):
     """The thin step's new edge: one hollow arc touching the hub (R11) and the cable post (R8), R0.5 foot. Returns metal to add (1 mm past the
     edge) and the tool that then cuts the edge and its foot in one."""
@@ -196,14 +219,18 @@ def build(tag):
         step("f4: hub", F._hub(occ, fs, plate, gmsh))
         ring = occ.cut([(3, occ.addCylinder(*POST, 0.1, 0, 0, 0.5, 7.0))], [(3, occ.addCylinder(*POST, 0.1, 0, 0, 0.5, 4.0))])[0]
         step("old post foot off", [d for d in ring if d[0] == 3], "cut")
-        step("post foot", _blend(occ, cam, r=s["blend_r"]))
+        foot = _post_foot(occ, cam, s["foot_r"], s["foot_top"])
+        low = [(3, occ.addCylinder(*POST, 0.0, 0, 0, 0.6, 9.0))]
+        step("post foot, all round under the string", [d for d in occ.intersect(foot, low, removeObject=False)[0] if d[0] == 3])
         # 2. his grooves filled where no cord lies
         step("fill: string groove, cable post", _sector(occ, H1, 6.0, 8.0, TH_N, s["string_end"], 0.6, 3.6))
         step("fill: string groove, hub", _sector(occ, O, 5.7, 7.5, F.TH_W, F.TH_H, 0.6, 3.6))
         step("fill: string groove, dead end", _sector(occ, DEAD, 8.0, 10.0, s["dead_end"], TH_D % 360, 0.6, 3.6))
         a, b = STRING_PULL + STRING_LIE - s["spare"], STRING_PULL - STRING_LIE + s["spare"]
         step("fill: string post between the legs", _sector(occ, POST, 2.0, 4.0, b, a, 0.6, 3.6))
-        step("fill: cable post between the legs", _sector(occ, H1, 6.0, 8.0, CABLE_PULL - CABLE_LIE + s["spare_cable"], P["cable"][2][4] % 360, -3.6, -0.6))
+        high = _sector(occ, POST, 3.0, 9.0, b, a, 0.6, 3.6)
+        step("post foot, between the legs", [d for d in occ.intersect(foot, high)[0] if d[0] == 3])
+        step("fill: cable post between the legs, R1.5 foot", _cable_fill(occ, CABLE_PULL - CABLE_LIE + s["spare_cable"], P["cable"][2][4] % 360))
         # 3. the thin step and the window beside it
         add, off = _slab(occ, s["slab_r"], gmsh)
         step("window filled", _window1(occ, 4.4, -0.6, 4.2))

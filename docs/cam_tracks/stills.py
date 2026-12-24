@@ -1,5 +1,5 @@
 """CAM-TRACKS: the picture for Gabriel. Left f4 with its grooves coloured (green stays, orange filled), right the new cam; both faces.
-  python -m docs.cam_tracks.stills t4 out.png"""
+  python -m docs.cam_tracks.stills t5 out.png"""
 import sys
 
 import numpy as np
@@ -19,7 +19,7 @@ def on_tool(C, P, side):
     """Triangle centres lying on the head's own surface along path P."""
     rho = cKDTree(P).query(C[:, :2])[0]
     d = 1.5 - np.hypot(np.maximum(rho - 1.5, 0), C[:, 2] - side * 2.1)
-    return (np.abs(d) < 0.03) & (np.abs(np.abs(C[:, 2]) - 2.1) < 1.51)
+    return (np.abs(d) < 0.03) & (np.abs(np.abs(C[:, 2]) - 2.1) < 1.48)
 
 
 def colours(m, tag):

@@ -6,7 +6,7 @@
   grooves   f4's groove volume, stretch by stretch: kept, or filled
   swept     docs/cam_flow/checks.swept: nothing reaches further out than the old cam at any height (limbs, clamps, frame), bore and holes free
   mirror    the other cam is the same solid mirrored: volume and corners of the mirrored export
-  python -m docs.cam_tracks.tracks t4     -> tracks.json"""
+  python -m docs.cam_tracks.tracks t5     -> tracks.json"""
 import json
 import math
 import sys

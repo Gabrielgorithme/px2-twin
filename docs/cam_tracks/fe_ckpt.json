@@ -21,6 +21,106 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-24T01:39:05"
+  },
+  "cdp_t5_own_scr": {
+   "slot": "cdp_t5_own_scr",
+   "key": "ba799ebe0e2eab5a",
+   "name": "cdp_t5_own_scr",
+   "where": "winder",
+   "peak_vm": 531.1538322518586,
+   "peak_at": [
+    -78.21475734278745,
+    75.13160533429537,
+    25.417206999999998
+   ],
+   "u": 1.1546822440257796,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.012940557455240238,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-24T01:51:09"
+  },
+  "cdp_t5_own_mid": {
+   "slot": "cdp_t5_own_mid",
+   "key": "f0e0225ed8a77008",
+   "name": "cdp_t5_own_mid",
+   "where": "winder",
+   "peak_vm": 416.1932198441368,
+   "peak_at": [
+    -64.8346526917456,
+    72.98396357816156,
+    22.624478242417286
+   ],
+   "u": 0.9047678692263844,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014652209643474454,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-24T01:53:38"
+  },
+  "cdp_t5_own_fine2": {
+   "slot": "cdp_t5_own_fine2",
+   "key": "37d3f8b4d4610210",
+   "name": "cdp_t5_own_fine2",
+   "where": "winder",
+   "peak_vm": 415.82365849109976,
+   "peak_at": [
+    -65.02436904310083,
+    72.95544201447312,
+    22.633277040954663
+   ],
+   "u": 0.9039644749806517,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.015915678893119452,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-24T01:58:00"
+  },
+  "cdp_t5_foot35_own_fine2": {
+   "slot": "cdp_t5_foot35_own_fine2",
+   "key": "edc230a58a45f0c1",
+   "name": "cdp_t5_foot35_own_fine2",
+   "where": "winder",
+   "peak_vm": 396.7733743613223,
+   "peak_at": [
+    -58.52463120486281,
+    71.7424258921813,
+    22.54014802344367
+   ],
+   "u": 0.8625508138289615,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.01548437116453369,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-24T02:02:11"
+  },
+  "cdp_t5_foot22_own_fine2": {
+   "slot": "cdp_t5_foot22_own_fine2",
+   "key": "d921a5ec3988ab85",
+   "name": "cdp_t5_foot22_own_fine2",
+   "where": "winder",
+   "peak_vm": 402.99955086364554,
+   "peak_at": [
+    -79.19847770071489,
+    75.24925570199153,
+    25.417206999999998
+   ],
+   "u": 0.8760859801383599,
+   "allowable": 460.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.015586808921222979,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-24T02:18:29"
   }
  }
 }

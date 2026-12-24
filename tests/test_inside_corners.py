@@ -61,7 +61,7 @@ def test_leaning_notches_are_seen_on_f4_and_gone_on_the_new_cam():
     for a, b in (((-9.6, 5.4), (-10.4, 4.35)), ((-12.3, 3.8),) * 2, ((-16.8, 24.0), (-15.7, 24.0))):
         ends = [(np.array(e)[:2], np.array(f)[:2]) for e, f in (q["ends"] for q in res["leaning"])]
         assert any(_off(a, *e) < 0.35 or _off(b, *e) < 0.35 for e in ends), (a, b, res["leaning"])
-    new = inside_corners(REPO / "docs/cam_tracks/geom/t4.step")
+    new = inside_corners(REPO / "docs/cam_tracks/geom/t5.step")
     assert not new["sharp"] and not new["leaning"] and not new["small"] and not new["named"], new
 
 
