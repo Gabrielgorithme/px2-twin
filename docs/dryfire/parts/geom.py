@@ -296,8 +296,8 @@ def tidy(gmsh, keep):
     occ.synchronize()
 
 
-def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, top_r=0.0, plain=False, rtop=0.0, chamb=0.0):
-    """dimtags of the half part. relief: pocket this deep in the underside over the SafetyBolt's end. top_r: see root_round.
+def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, relief_y=18.5, top_r=0.0, plain=False, rtop=0.0, chamb=0.0):
+    """dimtags of the half part. relief: pocket this deep in the underside over the SafetyBolt's end, up to y relief_y. top_r: see root_round.
     rtop: round on the slot's top edge, in place of the cham x 45 deg one. plain: his CAD's shape untouched. chamb: 45 deg edge at the slot's lower end."""
     occ = gmsh.model.occ
     w = occ.importShapes(str(STEP))
@@ -339,7 +339,7 @@ def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, ch
         if not rtop:
             w, _ = occ.cut(w, slot_tools(occ, rs, cham, chamb, zb))
         if relief:                                               # SafetyBolt: x -211.5 to -207.5, y up to 17.5, top z 6.5; round-ended pocket
-            t = [(3, occ.addBox(-213.0, 0, zb - 5, 7.0, 15.0, 5.0 + relief)), (3, occ.addCylinder(-209.5, 15.0, zb - 5, 0, 0, 5.0 + relief, 3.5))]
+            t = [(3, occ.addBox(-213.0, 0, zb - 5, 7.0, relief_y - 3.5, 5.0 + relief)), (3, occ.addCylinder(-209.5, relief_y - 3.5, zb - 5, 0, 0, 5.0 + relief, 3.5))]
             w, _ = occ.cut(w, t)
         occ.synchronize()
     if corner:

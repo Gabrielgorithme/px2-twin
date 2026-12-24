@@ -30,7 +30,7 @@ def main():
     out = {}
     kw = T.CASES[T.PICK]
     zt, zb = kw.get("zt", 22.0), G.Z_BOT - kw["shape"].get("drop", 0.0)
-    names = [p.get("node") or p.get("name") for p in json.loads((G.REPO / "data/meshes/px2_2026-12-21/parts.json").read_text(encoding="utf-8"))["parts"]]
+    names = [p.get("node") or p.get("name") for p in json.loads((G.REPO / "data/meshes/px2_2026-12-22/parts.json").read_text(encoding="utf-8"))["parts"]]
     M = {n: part_mesh(n) for n in names if not n.startswith(OWN)}
     centres = [G.F + s * (G.C - G.F) for s in (0, 0.5, 1)] + [G.C + s * (G.L - G.C) for s in (0.5, 1)]
     m8 = kw.get("m8")                                            # shoulder d 10: M8 nut 13 across flats, 8 high; washer d 16
@@ -53,7 +53,7 @@ def main():
         print(k, out[k], flush=True)
     # the new Tensioner's added metal over the cycle
     p = HERE / "clear.json"
-    p.write_text(json.dumps(dict(label="simulated (mesh distances, twin mesh set px2_2026-12-21)", joint=out), indent=1) + "\n", encoding="utf-8", newline="\n")
+    p.write_text(json.dumps(dict(label="simulated (mesh distances, twin mesh set px2_2026-12-22)", joint=out), indent=1) + "\n", encoding="utf-8", newline="\n")
 
     class Here(type(here())):
         def with_name(self, name):

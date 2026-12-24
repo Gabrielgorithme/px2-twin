@@ -261,16 +261,19 @@ TIP_ = lambda **k: dict(NEW, tip=True, root=False, shape={a: b for a, b in NEW["
 FIT = dict(NEW, wrap=True, knob_r=9.0, bore=4.025, zt=24.0, tag="v8")
 CASES |= {"fit": FIT, "fit_fine": dict(FIT, h=0.3, hc=0.26, hk=0.65), "fit_5350": dict(FIT, Ts=5350.0)}
 # session 4: groove 1.5 mm above the knob's foot, R1 at the bore's lower end, 45 deg edge at the slot's top again, R8 / 1.0 at the rear corner
-S4 = lambda rn=14.0, rs=4.05, blend=8.0, rc=10.0, chamb=0.0, **k: dict(dict(PICKED, wrap=True, knob_r=9.0, bore=4.025, zt=25.0, zg=21.0, kr=1.0, hk=0.75, tag="v9"), **k,  # noqa: E731
-                                        shape=dict(PICKED["shape"], rn=rn, rs=rs, rc=rc, blend=blend, **(dict(chamb=chamb) if chamb else {}), corner=dict(R=8.0, dip=1.0, r_edge=0, under=dict(slope=0.5, Rc=4.0, rise=0.35, zt=17.88))))
+S4 = lambda rn=14.0, rs=4.05, blend=8.0, rc=10.0, chamb=0.0, relief_y=0.0, **k: dict(dict(PICKED, wrap=True, knob_r=9.0, bore=4.025, zt=25.0, zg=21.0, kr=1.0, hk=0.75, tag="v9"), **k,  # noqa: E731
+                                        shape=dict(PICKED["shape"], rn=rn, rs=rs, rc=rc, blend=blend, **(dict(chamb=chamb) if chamb else {}), **(dict(relief_y=relief_y) if relief_y else {}), corner=dict(R=8.0, dip=1.0, r_edge=0, under=dict(slope=0.5, Rc=4.0, rise=0.35, zt=17.88))))
 TP = lambda **k: (lambda c: dict(c, tip=True, root=False, shape={a: b for a, b in c["shape"].items() if a != "corner"}))(S4(**k))  # noqa: E731
 CASES |= {"t_a": TP(), "t_b": TP(rn=15.0, blend=5.0, rc=12.0), "t_c": TP(rn=15.0, blend=5.0, rc=12.0, rs=5.05, m8=True, bore=5.025, knob_r=10.0)}
 CASES |= {"s4": S4(lean=True), "s4_fine": S4(lean=True, h=0.3, hc=0.26, hk=0.6), "s4_5350": S4(lean=True, Ts=5350.0)}
 M10 = dict(rn=15.0, blend=5.0, rc=12.0, rs=5.05, m8=True, bore=5.025, knob_r=10.0, lean=True)      # shoulder d 10, thread M8
 CASES |= {"s5": S4(**M10), "s5_5350": S4(**M10, Ts=5350.0), "s5_fine": S4(**M10, h=0.3, hc=0.7, hk=0.9), "s5_knob": S4(**M10, h=0.6, hc=0.7, hk=0.58)}
-# s6 = s5 with a 0.5 x 45 deg edge at the slot's lower end; not solved yet
+# s6 = s5 with a 0.5 x 45 deg edge at the slot's lower end
 CASES |= {"s6": S4(**M10, chamb=0.5), "s6_5350": S4(**M10, chamb=0.5, Ts=5350.0), "s6_fine": S4(**M10, chamb=0.5, h=0.3, hc=0.7, hk=0.9), "s6_knob": S4(**M10, chamb=0.5, h=0.6, hc=0.7, hk=0.58)}
-PICK = "s6"
+# s7 = s6 with the pocket over the SafetyBolt 2.5 longer: pushed past Safe, the bolt's far end reaches y 20.05 (SAFE-NEW: 2.55 past)
+S7 = dict(M10, chamb=0.5, relief_y=21.0)
+CASES |= {"s7_fine": S4(**S7, h=0.3, hc=0.7, hk=0.9), "s7_knob": S4(**S7, h=0.6, hc=0.7, hk=0.58), "s7_5350": S4(**S7, Ts=5350.0)}
+PICK = "s7_fine"
 F_ = lambda zg, zt, **k: dict(wrap=True, knob_r=9.0, bore=4.025, zt=zt, zg=zg, foot=True, **k)  # noqa: E731
 RINGS = {"f20": F_(20.0, 24.0), "f205": F_(20.5, 24.0), "f21": F_(21.0, 25.0), "f21r": F_(21.0, 25.0, kr=1.0), "f21r_f": F_(21.0, 25.0, kr=1.0, h=0.45), "d15_cos": dict(wrap=False), "d15_rope": dict(wrap=True), "d16_rope": dict(wrap=True, knob_r=8.0), "d16_cos": dict(wrap=False, knob_r=8.0),
          "d17_rope": dict(wrap=True, knob_r=8.5),
