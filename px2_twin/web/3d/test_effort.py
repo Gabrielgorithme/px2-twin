@@ -97,14 +97,25 @@ def test_sample_rows_are_the_effort_rows_on_the_sample_loads(answer154):
     assert n > 1000
 
 
+AS_SIZE_TP_154 = 679.0  # N, the string at the 154 gr stop peak AS-SIZE sized with (docs/as_size/hand_checks.json)
+
+
+def tp_154() -> float:
+    """The same load in BAL-04's present record (N). The post root's stress is linear in it."""
+    runs = json.loads((REPO / "docs/ballistics/after_shot_pick.json").read_text(encoding="utf-8"))["runs"]
+    return next(r["peaks"]["Tp"] for r in runs if r["kind"] == "bal03" and r["gr"] == 154.0 and r.get("ea") is None)
+
+
 def test_as_size_post_root_at_the_154_gr_stop_peak(answer154):
-    """The figure the panel shows at the 154 gr stop peak: AS-SIZE's R0.25 post root, u 0.822 (378 MPa / 460, the build's one
-    7075-T6 yield since ALLOWABLE-7075; 0.751 on 503)."""
+    """The figure the panel shows at the 154 gr stop peak is AS-SIZE's R0.25 post root at BAL-04's present load: at AS-SIZE's
+    own 679.0 N it is u 0.822 (378 MPa / 460, the build's one 7075-T6 yield since ALLOWABLE-7075; 0.751 on 503)."""
     pk = answer154["effort"]["peaks"]["cams"]
     assert pk["at"]["kind"] == "point_result"
     pt = next(p for p in answer154["effort"]["points"] if p["sim"] == "shot_dynamics")
     r = next(x for x in pt["rows"] if x["id"] == "cam_post_root_r025")
-    assert round(r["u"], 2) == 0.82 and round(r["stress"]) == 378
+    assert abs(r["load_value"] - tp_154()) <= 0.05
+    scale = AS_SIZE_TP_154 / r["load_value"]
+    assert round(r["u"] * scale, 2) == 0.82 and round(r["stress"] * scale) == 378
 
 
 def _check(res: dict) -> None:
@@ -125,9 +136,9 @@ def _check(res: dict) -> None:
 def test_effort_selftest_p2_pick_strbal(tmp_path, twin_server):
     res = run_effort_selftest(tmp_path, twin_server, "p2_pick_strbal")
     _check(res)
-    # acceptance: at the 154 gr stop peak the cam shows AS-SIZE's post-root utilisation: 378 MPa / 460 since ALLOWABLE-7075
-    # (0.75 was on 503), as test_as_size_post_root_at_the_154_gr_stop_peak
-    assert res["stop154"]["r025_text"] == "0.82"
+    # acceptance: at the 154 gr stop peak the cam shows AS-SIZE's post-root utilisation, 378 MPa / 460 at 679.0 N since
+    # ALLOWABLE-7075 (0.75 was on 503), at BAL-04's present load, as test_as_size_post_root_at_the_154_gr_stop_peak
+    assert res["stop154"]["r025_text"] == f"{378 / 460 * tp_154() / AS_SIZE_TP_154:.2f}"
     assert res["dry1200"]["peak"]["u"] > 1
 
 

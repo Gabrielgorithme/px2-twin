@@ -104,7 +104,6 @@ def test_floor_check_and_hand_force_read_what_the_page_shows(answers):
     assert hand.value > c["carriage_hand_force"].value
 
 
-@pytest.mark.xfail(strict=False, reason="main red 2026-12-24: DRYFIRE-SIGN corrected the shot loads, this reference is older; temporary, SHOT-SEAM repairs it and takes this mark out")
 def test_dry_fire_peak_is_not_under_the_timeline(answers):
     p = answers["dry"]
     top = p["shot"]["ringdown"]["first_stop_peaks_N"]
