@@ -1,0 +1,8 @@
+window open 28.8 s, all 71.8 s, windows ['SliderBody_SlotMaster', 'PX2'] outside [] left open 0 step bytes 18005918 parts 120
+hidden open 20.0 s, all 59.4 s, windows [] outside [] left open 0 step bytes 18005367 parts 120
+differences 0 []
+whats_wrong 0 step True True
+CAD copies untouched: True
+
+
+

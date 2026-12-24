@@ -1,0 +1,166 @@
+hidden_live_check.py on Winder, 2026-12-24, copies of Sear and A. Slider (times: pass with windows -> pass without).
+
+== full run on the code of 05:52 (sketch fix in, window left at the end not yet fixed)
+PASS      open_doc, active_doc  2.5 -> 0.4 s
+PASS      next script: active_doc  0.9 -> 0.2 s
+PASS      features, feature, ftype  1.4 -> 0.4 s
+PASS      tree  1.7 -> 1.0 s
+PASS      mass, bodies, body_list  1.0 -> 0.7 s
+PASS      find_edges, find_faces, edge_info, face_info  41.8 -> 20.4 s
+PASS      part_check  3.0 -> 2.3 s
+PASS      inventory, inventory_diff  17.2 -> 11.9 s
+PASS      flat_mill_check  18.0 -> 15.9 s
+PASS      whats_wrong, external_refs  0.6 -> 0.7 s
+PASS      sketch_audit, sketch_describe, sketch_snapshot, sketch_compare  36.4 -> 20.0 s
+PASS      sketch_quality, patch_audit  43.3 -> 20.4 s
+PASS      dim, set_dim, back  4.0 -> 1.9 s
+PASS      selection: SelectByID2, Select2, clear  1.9 -> 1.0 s
+PASS      rename  2.8 -> 1.5 s
+PASS      rebuild, configurations  1.6 -> 0.9 s
+PASS      SaveBMP in a script  1.0 -> 1.2 s
+PASS      save_verified, export_step  2.2 -> 1.4 s
+PASS      reload  3.9 -> 1.0 s
+PASS      opened, nested  3.2 -> 0.4 s
+PASS      activate gives a window  0.9 -> 1.9 s
+PASS      close_doc  0.6 -> 0.5 s
+PASS      open_doc of the assembly  22.3 -> 8.4 s
+PASS      components, comps, comp, find_components  10.5 -> 2.9 s
+PASS      mates, whats_wrong, tree  21.9 -> 12.9 s
+PASS      constraint status  6.2 -> 5.0 s
+PASS      asm_check, every configuration  37.1 -> 24.3 s
+PASS      snapshot_all, nothing_moved, snapshot_positions, compare_positions  74.6 -> 49.3 s
+PASS      cylinders, coaxial, world_point  10.0 -> 7.5 s
+PASS      mass of a component, of the assembly  8.8 -> 8.4 s
+PASS      clearance, clearances  8.1 -> 7.3 s
+PASS      sweep  8.2 -> 6.5 s
+PASS      interference  9.9 -> 8.9 s
+PASS      selection of components  6.6 -> 4.8 s
+PASS      SaveBMP of the assembly  6.4 -> 5.1 s
+PASS      close_own of the assembly  2.1 -> 1.3 s
+PASS      new part: sketch_from_intent, extrude_named, fillet_named, globals_set  7.7 -> 4.6 s
+PASS      close_own  0.6 -> 0.6 s
+PASS      edit_test, set_dim on a file opened again  4.9 -> 1.6 s
+PASS      sketch on a file opened again: sketch_from_intent, extrude_named cut  3.3 -> 4.0 s
+PASS      fillet_record, fillet_reapply  3.7 -> 3.1 s
+PASS      sketch_edit: a second hole in the plate's sketch  3.9 -> 3.0 s
+PASS      sketch (raw API): opened in one script  1.8 -> 2.2 s
+PASS      sketch (raw API): drawn and closed in the next  1.3 -> 1.9 s
+PASS      mirror feature (raw API)  1.5 -> 0.8 s
+PASS      sketch_define  4.3 -> 6.0 s
+FAIL      new assembly: two parts, a mate  3.5 -> 4.0 s
+    window: [0, 2]
+    hidden: [0, 2] windows_after ['probe_a']
+PASS      close_own again  1.6 -> 1.2 s
+PASS      mate and move in an assembly opened again (raw API)  3.9 -> 3.2 s
+PASS      replace a component, save  1.6 -> 2.2 s
+PASS      close_own last  0.5 -> 0.4 s
+{"steps": 51, "not_passed": ["new assembly: two parts, a mate"]}
+
+
+
+== full run 05:59-06:12, next version
+PASS      open_doc, active_doc  2.6 -> 0.3 s
+PASS      next script: active_doc  0.8 -> 0.2 s
+PASS      features, feature, ftype  1.0 -> 0.3 s
+PASS      tree  1.1 -> 0.8 s
+PASS      mass, bodies, body_list  0.6 -> 0.6 s
+PASS      find_edges, find_faces, edge_info, face_info  30.9 -> 17.7 s
+PASS      part_check  2.4 -> 2.3 s
+PASS      inventory, inventory_diff  14.3 -> 11.1 s
+FAIL      flat_mill_check  16.3 -> 11.8 s
+    window: {'title': 'probe', 'tool_axis': (0.0, 0.0, 1.0), 'items': [{'level': 'WARN', 'what': 'internal corner R1.05 < R1.1 (needs a mill of �2.1 or less)', 'feature': 'Cheek-Extrude', 'at_mm': (1.82, -3.574, 0.5), 'radius_mm': 1.05}, {'level': 'WARN', 'what': 'internal corner R1.0 < R1.1 (needs a mill of �2
+    hidden: {'title': 'probe', 'tool_axis': (0.0, 0.0, 1.0), 'items': [{'level': 'WARN', 'what': 'internal corner R1.0 < R1.1 (needs a mill of �2 or less)', 'feature': 'Boss-Extrude1', 'at_mm': (0.377, -9.83, 7.875), 'radius_mm': 1.0}, {'level': 'WARN', 'what': 'internal corner R1.05 < R1.1 (needs a mill of �2. windows_after []
+PASS      whats_wrong, external_refs  0.5 -> 0.6 s
+PASS      sketch_audit, sketch_describe, sketch_snapshot, sketch_compare  20.1 -> 13.7 s
+PASS      sketch_quality, patch_audit  24.6 -> 18.2 s
+PASS      dim, set_dim, back  2.4 -> 1.9 s
+PASS      selection: SelectByID2, Select2, clear  1.2 -> 0.8 s
+PASS      rename  2.0 -> 1.4 s
+PASS      rebuild, configurations  0.9 -> 0.8 s
+PASS      SaveBMP in a script  0.5 -> 1.4 s
+PASS      save_verified, export_step  1.5 -> 1.8 s
+PASS      reload  2.4 -> 1.0 s
+PASS      opened, nested  1.8 -> 0.5 s
+PASS      activate gives a window  1.2 -> 2.0 s
+PASS      close_doc  0.6 -> 0.5 s
+PASS      open_doc of the assembly  13.7 -> 8.5 s
+PASS      components, comps, comp, find_components  5.6 -> 3.4 s
+PASS      mates, whats_wrong, tree  12.0 -> 16.5 s
+PASS      constraint status  5.3 -> 6.0 s
+PASS      asm_check, every configuration  25.3 -> 23.7 s
+PASS      snapshot_all, nothing_moved, snapshot_positions, compare_positions  28.1 -> 42.2 s
+PASS      cylinders, coaxial, world_point  7.0 -> 8.4 s
+PASS      mass of a component, of the assembly  5.5 -> 6.6 s
+FAIL      clearance, clearances  5.8 -> 6.8 s
+    window: [8.6775, [{'b': 'SliderBody_MidPlateV2-1', 'distance_mm': 0.0, 'interferes': True}, {'b': 'IgliCoating-5', 'distance_mm': 0.0, 'interferes': True}, {'b': '3x7.5 Dowel-1', 'distance_mm': 0.0, 'interferes': True}, {'b': 'PlateSliderV3-4', 'distance_mm': 0.6, 'interferes': False}, {'b': 'IgliCoating-1'
+    hidden: [8.6775, [{'b': 'SliderBody_MidPlateV2-1', 'distance_mm': 0.0, 'interferes': True}, {'b': '3x7.5 Dowel-1', 'distance_mm': 0.0, 'interferes': True}, {'b': 'IgliCoating-5', 'distance_mm': 0.0, 'interferes': True}, {'b': 'PlateSliderV3-4', 'distance_mm': 0.6, 'interferes': False}, {'b': 'IgliCoating-1' windows_after []
+PASS      sweep  5.9 -> 6.1 s
+PASS      interference  7.6 -> 8.2 s
+PASS      selection of components  5.3 -> 4.6 s
+PASS      SaveBMP of the assembly  5.0 -> 4.8 s
+PASS      close_own of the assembly  1.6 -> 1.3 s
+PASS      new part: sketch_from_intent, extrude_named, fillet_named, globals_set  6.7 -> 5.3 s
+PASS      close_own  0.5 -> 0.7 s
+PASS      edit_test, set_dim on a file opened again  3.9 -> 1.6 s
+PASS      sketch on a file opened again: sketch_from_intent, extrude_named cut  3.1 -> 4.8 s
+PASS      fillet_record, fillet_reapply  3.1 -> 3.3 s
+PASS      sketch_edit: a second hole in the plate's sketch  3.4 -> 3.5 s
+PASS      sketch (raw API): opened in one script  1.4 -> 2.1 s
+PASS      sketch (raw API): drawn and closed in the next  1.2 -> 1.9 s
+PASS      mirror feature (raw API)  1.1 -> 0.8 s
+PASS      sketch_define  3.4 -> 4.8 s
+PASS      new assembly: two parts, a mate  3.0 -> 4.4 s
+PASS      close_own again  1.3 -> 1.0 s
+PASS      mate and move in an assembly opened again (raw API)  3.2 -> 3.2 s
+PASS      replace a component, save  1.5 -> 2.2 s
+PASS      close_own last  0.5 -> 0.5 s
+{"steps": 51, "not_passed": ["flat_mill_check", "clearance, clearances"]}
+
+
+
+== fresh pass only, 06:23 (each step right after a hidden open)
+PASS      fresh  next script: active_doc  None -> 0.2 s
+PASS      fresh  features, feature, ftype  None -> 0.6 s
+PASS      fresh  tree  None -> 0.6 s
+PASS      fresh  mass, bodies, body_list  None -> 0.3 s
+PASS      fresh  find_edges, find_faces, edge_info, face_info  None -> 28.7 s
+PASS      fresh  part_check  None -> 1.6 s
+PASS      fresh  inventory, inventory_diff  None -> 9.9 s
+PASS      fresh  flat_mill_check  None -> 13.5 s
+PASS      fresh  whats_wrong, external_refs  None -> 0.1 s
+PASS      fresh  sketch_audit, sketch_describe, sketch_snapshot, sketch_compare  None -> 17.6 s
+PASS      fresh  sketch_quality, patch_audit  None -> 22.2 s
+PASS      fresh  dim, set_dim, back  None -> 1.1 s
+PASS      fresh  selection: SelectByID2, Select2, clear  None -> 0.7 s
+PASS      fresh  rename  None -> 1.3 s
+PASS      fresh  rebuild, configurations  None -> 0.4 s
+PASS      fresh  SaveBMP in a script  None -> 2.1 s
+PASS      fresh  save_verified, export_step  None -> 0.7 s
+PASS      fresh  reload  None -> 0.2 s
+PASS      fresh  opened, nested  None -> 0.4 s
+PASS      fresh  activate gives a window  None -> 1.8 s
+PASS      fresh  components, comps, comp, find_components  None -> 3.2 s
+PASS      fresh  mates, whats_wrong, tree  None -> 10.0 s
+PASS      fresh  constraint status  None -> 1.5 s
+PASS      fresh  asm_check, every configuration  None -> 18.9 s
+PASS      fresh  snapshot_all, nothing_moved, snapshot_positions, compare_positions  None -> 38.3 s
+PASS      fresh  cylinders, coaxial, world_point  None -> 4.4 s
+PASS      fresh  mass of a component, of the assembly  None -> 3.5 s
+FAIL      fresh  clearance, clearances  None -> 6.1 s
+    window: None
+    fresh: none_result: 'NoneType' object is not subscriptable | st(others, asm)
+cad_tools.py:1512 in _neighbours
+    if b is not None and _box_overlap(ba, b, pad_mm * 1e-3):
+cad_tools.py:1496 in _box_overlap
+    return all(b1[i] - pad <= b2[i + 3] and b2[i] - pad <= b1[i + 3] for i in range(3))
+cad_tools.py:1496 in <genexpr>
+    return all(b1[i] - pad <= b2[i + 3] and b2[i] - pad <= b1[i + 3] for i in range(3))
+TypeError: 'NoneType' object is not subscriptable windows_after []
+PASS      fresh  sweep  None -> 3.9 s
+PASS      fresh  interference  None -> 8.9 s
+PASS      fresh  selection of components  None -> 1.9 s
+PASS      fresh  SaveBMP of the assembly  None -> 3.7 s
+{"steps": 32, "not_passed": ["fresh: clearance, clearances"]}
+
+
+
