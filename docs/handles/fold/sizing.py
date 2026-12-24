@@ -136,6 +136,8 @@ def pin():
     row("pin", "left ear beside the folding pin", "bent by the lock pin, alone and 2 mm off its middle", f"{TK/1e3:.0f} N m",
         KT * (TK / z + f * off / z2), KT * (TC / z + fc * off / z2), SY, FAT, 7.0)
     q = SM / 19.4
+    row("pin", "left ear, lowered: inside corner on the bow, R4", "bent by the lock pin, which it carries alone", f"{f:.0f} N", KT * f * 30 * 6 / (7 * 24 ** 2), KT * fc * 30 * 6 / (7 * 24 ** 2), SY, FAT, 7.0)
+    row("pin", "left ear, folded", "same load at the second hole", f"{f:.0f} N", KT * f * 30 * 6 / (7 * 24 ** 2), KT * fc * 30 * 6 / (7 * 24 ** 2), SY, FAT, 7.0)
     row("pin", "ears, sideways", "150 N sideways on the grip", f"{q:.0f} N per ear", KT * q * 20 / (25 * 49 / 6), 0, SY, FAT, 7.0, 2)
     row("pin", "yoke", "carries the thumb's push 36 mm across to the pin", "35 N", 35 * 36 * 6 / (10 * 9), 35 * 36 * 6 / (10 * 9), 235.0, 160.0, 3.0, 2)
     wood("pin", 20)
@@ -150,7 +152,7 @@ def rocker():
     row("rocker", "hub at the tooth", "bearing on 4.2 mm of flank", f"{f:.0f} N", f / (14.4 * 4.2), fc / (14.4 * 4.2), BEAR, BEAR, 15.0)
     row("rocker", "hub at the foot of the folded notch", "pulled between the notch and the folding pin's hole", f"{f:.0f} N",
         KT * f / (5.5 * 15) * 2.5, KT * fc / (5.5 * 15) * 2.5, SY, FAT, 15.0)      # placeholder by hand, the solve replaces it
-    row("rocker", "hub, lowered: inside corner on the bow (sharp as drawn)", "bent by the rearward knock", f"{f:.0f} N", KT * f / (5.5 * 15) * 2.5, KT * fc / (5.5 * 15) * 2.5, SY, FAT, 15.0)
+    row("rocker", "hub, lowered: inside corner on the bow, R4", "bent by the rearward knock", f"{f:.0f} N", KT * f / (5.5 * 15) * 2.5, KT * fc / (5.5 * 15) * 2.5, SY, FAT, 15.0)
     off = M._rocker()[1]["bar_off_load_line_mm"]
     sb = lambda q: KT * (q * off * 6 / (14.4 * 9.0 ** 2) + q / (14.4 * 9.0))
     row("rocker", "bar of the rocker", f"pulled or pushed along, {off:.1f} mm off its line", f"{f:.0f} N", sb(f), sb(fc), SY, FAT, 14.4)
@@ -162,16 +164,25 @@ def rocker():
 
 
 def key():
-    t, r = 2 * M.PLATE, 16.7
-    common("key", t, r, M.PLATE, M.HUB)
+    t, r = 2 * M.KPLATE, 16.7
+    common("key", t, r, M.KPLATE, M.HUB)
     f, fc = TK / r, TC / r
-    row("key", "key (tooth between the plates)", "bearing on 6 mm of flank", f"{f:.0f} N, {fc:.0f} N cocking", f / (14.4 * 6), fc / (14.4 * 6), BEAR, BEAR, 14.4)
+    row("key", "key (tooth between the plates)", "bearing on 5 mm of flank", f"{f:.0f} N, {fc:.0f} N cocking", f / (14.4 * 5), fc / (14.4 * 5), BEAR, BEAR, 14.4)
     b = lambda q: math.hypot(KT * q * 4 * 6 / (14.4 * 100), 3 ** .5 * q / (14.4 * 10))
     row("key", "key root", "shear and bending, 10 mm wide", f"{f:.0f} N", b(f), b(fc), SY, FAT, 14.4)
-    row("key", "two 5 mm dowels, key to plates", "lock force, half each", f"{f/2:.0f} N", pin_bend(f / 2, 5, 14.4, 5), pin_bend(fc / 2, 5, 14.4, 5), PIN_SY, PIN_FAT, 5.0, 3, "mm diameter")
+    row("key", "two 5 mm dowels, key to plates", "lock force, half each", f"{f/2:.0f} N", pin_bend(f / 2, M.KPLATE, 14.4, 5), pin_bend(fc / 2, M.KPLATE, 14.4, 5), PIN_SY, PIN_FAT, 5.0, 3, "mm diameter")
     row("key", "side plates at the pivot slot", "bearing on the folding pin", f"{f+400:.0f} N", 1.27 * (f + 400) / (t * 8), 1.27 * (fc + 120) / (t * 8), BEAR, BEAR, t)
-    row("key", "catch pin (C45), plate to hub", "keeps the key in when the handle is pulled straight down", "400 N",
-        400 * (1.5 + 0.2 + 1.25) * 32 / math.pi / 5 ** 3, 120 * 2.95 * 32 / math.pi / 5 ** 3, C45_SY, C45_FAT, 5.0, 3, "mm diameter")
+    # catch pin: 2.5 mm in the hub, 0.2 mm of air, then the plate, taken to carry over its first 2.5 mm
+    lever = M.CATCH_IN / 2 + 0.2 + 1.25
+    row("key", "catch pin (C45), plate to hub", f"keeps the key in when the handle is pulled straight down, {lever:.1f} mm lever", "400 N",
+        400 * lever * 32 / math.pi / 5 ** 3, 120 * lever * 32 / math.pi / 5 ** 3, C45_SY, C45_FAT, 5.0, 3, "mm diameter")
+    row("key", "catch pin's hole in the hub", "bearing, pin 2.5 mm deep in a 7.2 mm hole", "400 N", 1.27 * 400 / (5 * M.CATCH_IN), 1.27 * 120 / (5 * M.CATCH_IN),
+        BEAR, BEAR, M.CATCH_IN, unit="mm of pin in the hub")
+    wall = M.key_hole_wall()
+    row("key", "hub's rim outside that hole", f"torn out by the catch pin, {wall:.1f} mm of metal in the pull's direction", "400 N",
+        3 ** 0.5 * 400 / (2 * wall * M.CATCH_IN), 3 ** 0.5 * 120 / (2 * wall * M.CATCH_IN), SY, FAT, M.CATCH_IN, unit="mm of pin in the hub")
+    for pos in ("lowered", "folded"):
+        row("key", f"hub, {pos}", "the key presses one side of its slot", f"{f:.0f} N", KT * f / (5.5 * 15) * 2.5, KT * fc / (5.5 * 15) * 2.5, SY, FAT, 15.0)
     row("key", "catch strip (see-saw)", "thumb's push, 25 mm each side of its middle", "25 N", 25 * 25 * 6 / (8 * 4), 25 * 25 * 6 / (8 * 4), 235.0, 160.0, 2.0, 2)
     q = SM / 20.4
     row("key", "side plates, sideways", "150 N sideways on the grip", f"{q:.0f} N per plate", q / (5 * 13.3) + KT * 150 * 40 / 2 / (13.3 * 25 / 6), 0, SY, FAT, 5.0, 2)
@@ -217,7 +228,7 @@ def snug():
 def flex():
     """Movement of the grip end for 100 N at mid-grip, neck bending only (15 mm deep, 35 mm long)."""
     r = {}
-    for n, t in (("pin", 12.0), ("rocker", 10.0), ("key", 10.0)):
+    for n, t in (("pin", 12.0), ("rocker", 10.0), ("key", 13.0)):
         i = t * 14.0 ** 3 / 12
         r[n] = round(L["loads"]["aim_torque_Nm"] * 1e3 * 35 / (71700 * i) * L["loads"]["pivot_to_grip_end_mm"], 2)
     return r
@@ -228,9 +239,11 @@ if __name__ == "__main__":
     fe = I.HERE / "fe_check.json"
     if fe.exists():                                # the solved value replaces the hand estimate of the same section
         for k, m, p in (("hc2_bone_pin", "pin", "neck at the lock-pin hole"), ("hc2_plate_rocker", "rocker", "neck of the bone"),
-                        ("hc2_plate_key", "key", "neck of the bone"),
-                        ("hc2_hub_folded", "rocker", "hub at the foot of the folded notch"),
-                        ("hc2_hub_down", "rocker", "hub, lowered: inside corner on the bow (sharp as drawn)")):
+                        ("hc3_plate_key", "key", "neck of the bone"),
+                        ("hc3_hub_folded", "rocker", "hub at the foot of the folded notch"),
+                        ("hc3_hub_down", "rocker", "hub, lowered: inside corner on the bow, R4"),
+                        ("hc3_ear_down", "pin", "left ear, lowered: inside corner on the bow, R4"), ("hc3_ear_folded", "pin", "left ear, folded"),
+                        ("hc3_keyhub_down", "key", "hub, lowered"), ("hc3_keyhub_folded", "key", "hub, folded")):
             v = json.loads(fe.read_text(encoding="utf-8")).get(k)
             for q in ROWS:
                 if v and q["mech"] == m and q["part"] == p:

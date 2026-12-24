@@ -3,7 +3,9 @@
   pin     12 mm bone; the lock pin is held by the left ear only, so it presses its hole unevenly (one-sided)
   rocker  one 5 mm side plate at the hook's pin
   key     one 5 mm side plate at the two dowels that carry the key
-  hub     the hook's fixed hub at the foot of each notch
+  hub     the hook's and the key's fixed hub, lowered and folded
+  ear     the button's left ear, lowered and folded: it carries the lock pin alone
+Hub and ears: with the round relief at the bow's lower corner, one piece with the base plate, held above z -5.
 The part is linear, so the folded handle (same holes, load the other way) sees the same stresses at the same load.
 Two meshes each. Runs on Winder; writes fe_check.json.
 """
@@ -24,75 +26,27 @@ STEP = I.ROOT / "scratch" / "handle_fold"
 W = STEP
 
 
-def as_arcs(ring, tol=0.004):
-    """The outline as lines and true arcs: the shapes are drawn as fine polygons, whose kinks would read as stress peaks.
-    Returns [(i, mid or None, j)] over the ring's points."""
-    p = np.asarray(ring.simplify(0.0005).coords)[:-1]
-    k = int(np.argmax(np.linalg.norm(p - np.roll(p, 1, 0), axis=1)))       # start after the longest straight
-    p = np.roll(p, -k, 0)
-    p = np.vstack([p, p[:1]])
-
-    def circle(a, b, c):
-        d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]))
-        if abs(d) < 1e-9:
-            return None
-        s = [q @ q for q in (a, b, c)]
-        o = np.array([s[0] * (b[1] - c[1]) + s[1] * (c[1] - a[1]) + s[2] * (a[1] - b[1]),
-                      s[0] * (c[0] - b[0]) + s[1] * (a[0] - c[0]) + s[2] * (b[0] - a[0])]) / d
-        return o, np.linalg.norm(a - o)
-
-    out, i = [], 0
-    while i < len(p) - 1:
-        best = (i, None, i + 1)
-        for j in range(i + 3, len(p)):
-            q = p[i:j + 1]
-            m = (i + j) // 2
-            c = circle(p[i], p[m], p[j])
-            if c is None or c[1] > 80:
-                break
-            mids = (q[1:] + q[:-1]) / 2
-            turn = np.degrees(np.linalg.norm(np.diff(q, axis=0), axis=1).sum() / c[1])
-            if turn > 170 or np.abs(np.linalg.norm(q - c[0], axis=1) - c[1]).max() > tol or np.abs(np.linalg.norm(mids - c[0], axis=1) - c[1]).max() > 4 * tol:
-                break
-            best = (i, m, j)
-        out.append(best)
-        i = best[2]
-    return p, out
-
-
 def step(name, part):
     """STEP of the part; not written again when the shape is the same (its date would change the solve's cache key)."""
     f, tag = W / f"{name}.step", W / f"{name}.sha"
-    h = hashlib.sha256(repr((part.poly.wkt, part.y0, part.y1, [tuple(map(float, q)) for q in part.holes])).encode()).hexdigest()
+    shape = (part.poly.wkt, part.y0, part.y1, [tuple(map(float, q)) for q in part.holes])
+    if part.cuts or part.cones:
+        shape += (*((q.wkt, a, b) for q, a, b in part.cuts), repr(part.cones), repr(part.ramp))
+    h = hashlib.sha256(repr(shape).encode()).hexdigest()
     if f.exists() and tag.exists() and tag.read_text() == h:
         return str(f)
-    tag.write_text(h)
     gmsh.initialize(interruptible=False)
     gmsh.option.setNumber("General.Verbosity", 0)
     occ = gmsh.model.occ
-    n = 0
-
-    def plate(ring):
-        nonlocal n
-        p, segs = as_arcs(ring)
-        n += len(segs)
-        P = {i: occ.addPoint(p[i][0], part.y0, p[i][1]) for i, *_ in segs}
-        P[len(p) - 1] = P[0]
-        ln = [occ.addLine(P[i], P[j]) if m is None else
-              occ.addCircleArc(P[i], occ.addPoint(p[m][0], part.y0, p[m][1]), P[j], center=False) for i, m, j in segs]
-        s = occ.addPlaneSurface([occ.addCurveLoop(ln)])
-        return [e for e in occ.extrude([(2, s)], 0, part.y1 - part.y0, 0) if e[0] == 3]
-
-    b = plate(part.poly.exterior)
-    for r in part.poly.interiors:                         # the key's slot
-        b, _ = occ.cut(b, plate(r))
-    b, _ = occ.cut(b, [(3, occ.addCylinder(x, part.y0 - 1, z, 0, 40, 0, d / 2)) for x, z, d in part.holes])
+    b = M.occ_part(occ, part)
     occ.remove([e for e in occ.getEntities(0)], False)
     occ.synchronize()
-    print(name, n, "edges, area", round(occ.getMass(3, b[0][1]) / (part.y1 - part.y0), 2), "drawn", round(part.area().area, 2), flush=True)
-    gmsh.write(str(W / f"{name}.step"))
+    v, want = sum(occ.getMass(3, e[1]) for e in b), part.volume()
+    assert len(b) == 1 and abs(v - want) < 0.005 * want, (name, len(b), v, want)
+    gmsh.write(str(f))
     gmsh.finalize()
-    return str(W / f"{name}.step")
+    tag.write_text(h)
+    return str(f)
 
 
 cross = lambda r, q: r[0] * q[1] - r[1] * q[0]
@@ -166,7 +120,7 @@ def key_dowels(k1, k2, d):
 def hub_case(folded):
     """The hook's hub: the tooth presses one wall of a notch, the folding pin its hole, together the 400 N knock.
     Held where it joins the base plate."""
-    hb = next(q for q in M._rocker()[0] if q.name == "hub")
+    hb = whole("rocker", "hub")
     q, t, e, up, fl = M.hook_geometry()
     f = fl["near" if folded else "far"]
     end = np.array(I.g(I.U_END, 21))
@@ -182,9 +136,69 @@ def hub_case(folded):
     wall = {**fe.cyl([c[0], 0, c[1]], [0, 1, 0], f["rho"], tol=0.05), **fe.box([k[0] - 3, -8, k[1] - 3], [k[0] + 3, 8, k[1] + 3], centroid=True)}
     loads = [fe.force(wall, [tooth[0], 0, tooth[1]]),
              fe.bearing(fe.cyl([M.P[0], 0, M.P[1]], [0, 1, 0], 4.0, tol=0.05), [pin[0], 0, pin[1]])]
-    held = fe.box([-327, -8, -8], [-300, 8, 30], centroid=True)
-    name = "hc2_hub_folded" if folded else "hc2_hub_down"
-    return dict(name=name, geometry=step(name, hb), material="7075-T6", fix=[fe.fix(held, "xyz")], loads=loads, h=1.6, converge=True)
+    return held("hc3_hub_folded" if folded else "hc3_hub_down", hb, loads)
+
+
+def whole(name, part):
+    p = next(q for q in M.BUILD[name]()[0] if q.name == part)
+    p.poly, p.whole = p.whole, None
+    return p
+
+
+def held(name, part, loads):
+    box = fe.box([-335, part.y0 - 1, -5], [-300, part.y1 + 1, 30], centroid=True)
+    return dict(name=name, geometry=step(name, part), material="7075-T6", fix=[fe.fix(box, "xyz")], loads=loads, h=1.6, converge=True)
+
+
+def flat(k, n, y0, y1, half=3.0):
+    """The flat (or nearly) wall through k with normal n, as a cylinder of 600 mm radius."""
+    c = np.asarray(k) - n * 600.0
+    return {**fe.cyl([c[0], 0, c[1]], [0, 1, 0], 600.0, tol=0.03),
+            **fe.box([k[0] - half, y0, k[1] - half], [k[0] + half, y1, k[1] + half], centroid=True)}
+
+
+def on_hub(folded, r):
+    """Knock at the grip end as the fixed part feels it: force (bow frame) and place of the lock at r mm, square to it."""
+    v = np.array(I.g(I.U_END, 21)) - M.P
+    return (-1 if folded else 1) * 400.0 * np.linalg.norm(v) / r
+
+
+def turned(p, folded):
+    a = -math.radians(I.FOLD if folded else 0.0)
+    return np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]) @ np.asarray(p, float)
+
+
+def key_hub(folded):
+    """The key presses one flank of its slot (the folding way when down, the unfolding way when folded)."""
+    hb = whole("key", "hub")
+    d = np.array([math.cos(math.radians(M.KEY_DIR)), math.sin(math.radians(M.KEY_DIR))])
+    side = -1.0 if folded else 1.0                # folding moves a point below the pin rearward
+    px = np.array([d[1], -d[0]]) * side
+    w = math.radians(M.WEDGE)
+    n = px * math.cos(w) - d * math.sin(w)        # into the hub, square to the flank
+    r = 16.7
+    k = M.P + d * r + px * (5.0 + 3.5 * M.TAPER)
+    f = abs(on_hub(folded, r)) * n
+    kn, nn = M.P + turned(k - M.P, folded), turned(n, folded)
+    f, ext = turned(f, folded), turned(px * 400.0, folded)
+    pin = ext - f
+    loads = [fe.force(flat(kn, nn, -8, 8, 4.5), [f[0], 0, f[1]]),
+             fe.bearing(fe.cyl([M.P[0], 0, M.P[1]], [0, 1, 0], 4.0, tol=0.05), [pin[0], 0, pin[1]])]
+    return held("hc3_keyhub_folded" if folded else "hc3_keyhub_down", hb, loads)
+
+
+def ear_case(folded):
+    """The lock pin presses the outer 3 mm of the ear's tapered hole. The folding pin gives the left ear less than a tenth
+    of it, the right ear the rest: left out here."""
+    p = whole("pin", "ear left")
+    x, z, d0, d1 = p.cones[1 if folded else 0]
+    v = np.array([x, z]) - M.P
+    r = np.linalg.norm(v)
+    f = on_hub(folded, r) * np.array([v[1], -v[0]]) / r
+    y1 = p.y0 + M.ENGAGED
+    dm = d0 + (d1 - d0) * M.ENGAGED / 2 / (p.y1 - p.y0)
+    sel = {**fe.cyl([x, 0, z], [0, 1, 0], dm / 2, tol=0.2, centroid=True), **fe.box([x - 6, p.y0 - 0.1, z - 6], [x + 6, y1, z + 6])}
+    return held("hc3_ear_folded" if folded else "hc3_ear_down", p, [fe.bearing(sel, [f[0], 0, f[1]])])
 
 
 def cases():
@@ -201,7 +215,8 @@ def cases():
     far = fl["far"]
     return [case("hc2_bone_pin", bone, 1.0, at_hole(c1, 8.0), e=M.EAR0 + M.ENGAGED / 2),
             case("hc2_plate_rocker", pr, 0.5, at_hole(qx, 6.0, far["k"] - far["c"])),
-            case("hc2_plate_key", pk, 0.5, key_dowels(k1, k2, d), slot=d), hub_case(True), hub_case(False)]
+            case("hc3_plate_key", pk, 0.5, key_dowels(k1, k2, d), slot=d), hub_case(True), hub_case(False),
+            key_hub(False), key_hub(True), ear_case(False), ear_case(True)]
 
 
 def main():

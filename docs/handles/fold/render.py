@@ -296,6 +296,7 @@ def mechanisms(only, gif):
             if p.release:
                 k = p.release
                 q["release"] = ({"shift": list(k[1])} if k[0] == "shift" else {"turn": [float(v) for v in k[1]], "deg": k[2]} if k[0] == "turn"
+                                else {"shift": [0.0, float(k[1]), 0.0]} if k[0] == "lift"
                                 else {"tilt": [float(v) for v in k[1]], "axis": [float(v) for v in k[2]], "deg": k[3]})
             ps.append(q)
         d = {"title": name, "pivot": I.PIVOT, "fold_deg": I.FOLD, "parts": ps}

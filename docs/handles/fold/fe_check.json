@@ -1,20 +1,20 @@
 {
  "hc2_bone_pin": {
-  "key": "510323574e36cfa7",
-  "peak_vm_MPa": 378.3,
-  "u_yield_460": 0.822,
+  "key": "04a4e8efee2d6f1b",
+  "peak_vm_MPa": 375.8,
+  "u_yield_460": 0.817,
   "peak_at_B": [
-   -306.8,
+   -306.7,
    5.3,
    -25.3
   ],
   "converged": true,
-  "change_pct": 2.5,
-  "max_disp_mm": 0.277,
+  "change_pct": 2.6,
+  "max_disp_mm": 0.278,
   "warnings": []
  },
  "hc2_plate_rocker": {
-  "key": "bc35478a575e1301",
+  "key": "8970436a9e25b9b9",
   "peak_vm_MPa": 277.8,
   "u_yield_460": 0.604,
   "peak_at_B": [
@@ -25,48 +25,6 @@
   "converged": true,
   "change_pct": -0.4,
   "max_disp_mm": 0.219,
-  "warnings": []
- },
- "hc2_plate_key": {
-  "key": "e21e6713184b08b7",
-  "peak_vm_MPa": 479.7,
-  "u_yield_460": 1.043,
-  "peak_at_B": [
-   -309.0,
-   -11.6,
-   -25.0
-  ],
-  "converged": true,
-  "change_pct": 0.5,
-  "max_disp_mm": 0.541,
-  "warnings": []
- },
- "hc2_hub_folded": {
-  "key": "4b69014bc7d17b58",
-  "peak_vm_MPa": 226.0,
-  "u_yield_460": 0.491,
-  "peak_at_B": [
-   -339.7,
-   -1.1,
-   -7.9
-  ],
-  "converged": true,
-  "change_pct": 0.7,
-  "max_disp_mm": 0.067,
-  "warnings": []
- },
- "hc2_hub_down": {
-  "key": "a2e818414b1085d7",
-  "peak_vm_MPa": 380.1,
-  "u_yield_460": 0.826,
-  "peak_at_B": [
-   -320.1,
-   2.9,
-   -14.0
-  ],
-  "converged": false,
-  "change_pct": 18.1,
-  "max_disp_mm": 0.094,
   "warnings": []
  }
 }
