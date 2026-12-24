@@ -2468,7 +2468,7 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "priority": 2,
+   "priority": 1,
    "deps": [],
    "tests": "tests/test_line_endings.py px2_twin/twin/test_build.py px2_twin/sims/shot_dynamics/test_past_brace.py",
    "title": "A one-step force spike in the simulated shot: its cause, and cured if it is not real",

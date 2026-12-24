@@ -9,8 +9,11 @@
 3. If it is numerical: cure the seam (`draw_force/sim.py`, `shot_dynamics/past_brace.py`), not the test. If it is a real, short knock: say so, and make the timeline show its true highest value; propose the test change to the coordinator with old against new, don't make it.
 4. Rerun the BAL-04 reference by its own path; every load and u that changes, old against new. Does DRYFIRE-SETTLE's 5050 N use this path? (It has its own model: say yes or no.)
 
+5. **Take out the coordinator's temporary marks of 12-24** (`xfail` ... "SHOT-SEAM repairs it") in `px2_twin/twin/test_build.py`, `px2_twin/web/3d/test_twin_honest.py` and `tests/test_twin_consistency.py`. The last file holds the page to AS-SIZE's printed table and loads (679.0 N in the cable at 154 gr; now 656.5). AS-SIZE is history and is not rewritten: check the rows at AS-SIZE's own loads by scaling (the rows are linear in the load; show where one is not), and the loads against BAL-04's present record, so the check stays as sharp as before. `test_twin_honest.py`: the page's dry-fire peak Tp 1429.1 N against 1407.0 N on the timeline: find out why the two differ by more than 1 %, same seam or not; the tolerance stays.
+6. The same look at `px2_twin/sims/shot_dynamics/test_losses.py` and `px2_twin/web/3d/test_effort.py`, which failed on Winder on 12-24 at 671d45e4.
+
 ## Done when
-test_build.py passes on its own evidence, the cause is shown, and the table of changed loads is in the handoff for SHOT-CORD.
+The three files pass with no temporary mark and unchanged tolerances, the cause is shown, and the table of changed loads is in the handoff for SHOT-CORD.
 
 ## Size and budget
 - Size: 2 agent-hours. Test budget: 25 min (test_build.py takes about 5; run it in the background). Memory class: light. needs_sw: none. Audit tier hint: full
