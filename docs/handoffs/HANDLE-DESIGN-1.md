@@ -1,24 +1,25 @@
 # HANDLE-DESIGN-1: option 1, a slim all-aluminium folding handle close to today's look, drawn as solids
 
-## Result (session 3, 2026-12-24)
+## Result (session 4, 2026-12-24)
 Status: ready.
-- **All five bracket cases solved; four on the final shape, the rearward one just before the last R1.5 round, which sits far from its peak** (simulated, 55.4 N m knock assumed, 460 MPa): forward 302 MPa u 0.66, folded further 315 u 0.68 (+7 % between meshes, not converged to 5 %), rearward 279 u 0.61, folded 264 u 0.57, dowel pad 183 u 0.40. All under the 0.85 target. The bow's lower corner, u 1.08 in the first drawing, reads 234 MPa at most (u 0.51).
-- **No custom steel (Gabriel 12-24, through the coordinator):** the thumb lever and its pad were the only steel parts to mill. They are now one 7075 part, 198 MPa u 0.43 under a hard 105 N push. All dowels redrawn at stock lengths, none to shorten.
-- 7075 slides on 7075 at the tooth, the bar and the lever: it needs molybdenum grease and smooth flanks, never dry (DESIGN.md).
-- Shape checked again with these parts (simulated): no collision locked, opening or swinging every 5 deg; the 0.5 to 1 mm3 listed at the folding pin is mesh facets in its own hole. Arm sweep 23.9 and 30.1 mm; slip zone 1.2 to 1.9 mm. Pictures, motion and STEP redone. New parts 394 g against 343 g.
-- **Found on the way:** a finer mesh showed a sharp corner where the rib stands on the disc's rim (485 MPa, rising). R1.5 round added; the pictures predate it (0.2 mm2, inside the lock).
-- Real contact on the bow instead of a rigid hold: only on an earlier shape, 281 against 278 MPa.
+- **The rib's upper end on the base plate has a real R3 round**, all along both sides and over the top, ball end mill, same set-ups as the rib. It was sharp: 214 MPa on my mesh, 392 then 508 (u 1.10) on the auditor's. Now 155 MPa, 246 with real contact on the bow (u 0.53, one mesh).
+- **All six bracket solves are on this one final shape** (simulated, 55.4 N m knock assumed, 460 MPa, target u 0.85): rearward 281 MPa u 0.61, forward 300 MPa u 0.65, folded 263 MPa u 0.57, folded further 316 MPa u 0.69 (three meshes, still creeping up 5 % each time at a kink of the drawn flats; the limit is 391), dowel pad 149 MPa u 0.32, rearward with contact 281 MPa u 0.61. Two meshes or more where u is 0.6 or more, except the contact case. Worst u 0.69.
+- **Clamp line:** the rigid hold reads up to 268 MPa where it ends; with contact 121, so it comes from the hold.
+- **Every inside corner of the bracket listed from the solid by script.** One more found and fixed: a 0.2 mm notch between the rib's foot and the boss's foot, 162 MPa and rising. Still square: screw-head seats and the step beside the riser, 145 MPa at most.
+- The shield's outer R2 edge now fades to R0.3 along the taper, to leave room for the R3.
+- Checked again (simulated): clearances unchanged, no new overlap; 394 g against 343 g. STEP, pictures and motion redone, the round shows from behind. Lock, slip zone and other parts unchanged.
 
 ## Numbers
 | Quantity | Value | Limit / target | Margin or u | Label | Source file |
 |---|---|---|---|---|---|
 | Handle half, neck and bar pin, down and folded, 55.4 N m knock | 192 MPa (not converged, +6 %) | 460 MPa, target u 0.85 | 0.42 | simulated, two meshes | `option1/fe.json` 8ea0f71df933c40c |
 | Handle half, folded, on the stop dowel only, 55.4 N m knock | 116 MPa | 460 MPa, target u 0.85 | 0.25 | simulated, two meshes | `option1/fe.json` a6fe841844a93cfb |
-| Disc and rib, down, knocked rearward, 55.4 N m knock | 279 MPa (before the R1.5 round) | 460 MPa, target u 0.85 | 0.61 | simulated, two meshes | `option1/fe.json` 39ee8d3d645fea4c |
-| Disc and rib, down, knocked forward, 55.4 N m knock | 302 MPa | 460 MPa, target u 0.85 | 0.66 | simulated, two meshes | `option1/fe.json` b03b88368f2872c5 |
-| Disc and rib, folded, cocking side, 55.4 N m knock | 264 MPa | 460 MPa, target u 0.85 | 0.57 | simulated, one density | `option1/fe.json` bf555f93f2942676 |
-| Disc and rib, folded further, on the hook, 55.4 N m knock | 315 MPa (not converged, +7 %) | 460 MPa, target u 0.85 | 0.68 | simulated, two meshes | `option1/fe.json` 2f872cbca71cc380 |
-| Rib, folded further, on the dowel pad, 55.4 N m knock | 183 MPa | 460 MPa, target u 0.85 | 0.40 | simulated, one density | `option1/fe.json` 99ee0fd6026c0452 |
+| Disc and rib, down, knocked rearward, 55.4 N m knock | 281 MPa | 460 MPa, target u 0.85 | 0.61 | simulated, two meshes | `option1/fe.json` 4232105a23306829 |
+| Same, rearward, with real contact on the bow | 281 MPa; rib's round 246, clamp line 121 | 460 MPa, target u 0.85 | 0.61 | simulated, one density | `option1/fe.json` 364040086d220e2c |
+| Disc and rib, down, knocked forward, 55.4 N m knock | 300 MPa | 460 MPa, target u 0.85 | 0.65 | simulated, two meshes | `option1/fe.json` ee1f0419abaddb81 |
+| Disc and rib, folded, cocking side, 55.4 N m knock | 263 MPa | 460 MPa, target u 0.85 | 0.57 | simulated, one density | `option1/fe.json` 3049cd08a8171a6c |
+| Disc and rib, folded further, on the hook, 55.4 N m knock | 316 MPa (still +5 % on the last refinement) | 460 MPa, target u 0.85 | 0.69 | simulated, three meshes | `option1/fe.json` 17ef8edceb496095 |
+| Rib, folded further, on the dowel pad, 55.4 N m knock | 149 MPa | 460 MPa, target u 0.85 | 0.32 | simulated, one density | `option1/fe.json` 6ce4a2a7031b7366 |
 | Thumb lever, 7075, 105 N on the pad, hook stuck | 198 MPa | 460 MPa, target u 0.85 | 0.43 | simulated, two meshes | `option1/fe.json` e31e06e3a9da076a |
 | Tooth on the notch, mean pressure | 125 MPa knock, 53 cocking | - | - | hand calc. | DESIGN.md |
 | Bar cheek, 55.4 N m knock | 316 MPa | 460 MPa, target u 0.85 | 0.69 | simulated, two meshes | `option1/fe.json` 8df9437a3a851896 |
@@ -42,6 +43,9 @@ Tooth dowel: 3650 N, half on each 3 mm cheek (6.5 mm from the middle), taken by 
 - 2026-12-24 Decided: R5 between the rib's front and the disc's front lobe; why: without it 470 MPa and rising in the forward knock.
 - 2026-12-24 Decided: bracket held only on its real contact face from z 5 up, nothing counted on below; one case repeated with contact.
 - 2026-12-24 Decided: R1.5 between the rib's rear edge and the disc's rim; why: sharp corner, stress rising with every finer mesh.
+- 2026-12-24 Decided: R3 round along the rib's whole foot on the base plate, not only its upper end; alternatives R1.1 or the upper end alone; why: the sides were sharp too, R3 clears the screw heads and one ball end mill cuts it all.
+- 2026-12-24 Decided: the shield's edge round fades from R2 to R0.3 along its taper; why: R2 and R3 do not both fit on the narrowing ledge.
+- 2026-12-24 Decided: the rib's R0.6 foot runs on into the boss's R1 foot; why: it ended in a 0.2 mm notch.
 - 2026-12-24 Decided: thumb lever and pad one 7075 part, bare like the rest; alternative a bought steel lever; why: his "no custom steel parts", and it saves a joint.
 - 2026-12-24 Decided: dowels at stock lengths (8 x 28 flush with both sides, 6 x 24, 4 x 16, 4 x 12, 3 x 20, 3 x 16); why: nothing to shorten.
 - 2026-12-24 Decided: fold 150 deg, as the comfort study says 130 to 165 feels the same.
@@ -50,7 +54,7 @@ Tooth dowel: 3650 N, half on each 3 mm cheek (6.5 mm from the middle), taken by 
 None for this task: the coordinator shows the four options side by side. A CAD task follows only after Gabriel's choice.
 
 ## Open points for the CAD task
-- Real R0.6 fillet at the rib's foot on the disc, and a round where the rib's upper end meets the base plate (drawn sharp).
+- Real R0.6 fillet at the rib's foot on the disc (drawn as four flats), running into the boss's R1. The R3 round on the base plate is drawn as a true round: copy it.
 - `half`: +5.7 % between meshes at u 0.42, left as it is.
 - Keeping the lever on its pin (soft threaded pin or shoulder screw) is not drawn. The spring is a shape, not sized.
 - The tooth is loaded square to its flank or along the bar; play and edge contact are not solved.

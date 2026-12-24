@@ -117,6 +117,14 @@ def bracket(name, folded, right, stop=False, contact=False, dense=False):
                 peak_in={"box": [[-360, -24.5, -40], [-300, 24.5, 12.5]]}, refine=spots(name, dense))
 
 
+def kink():
+    """Third mesh of bracket_folded_over, 0.08 mm at its peak: the row's "third_mesh" in fe.json (python -c "import fe; fe.fe.solve(fe.kink())")."""
+    c = bracket("folded_over", True, False)
+    c["name"] = "hd1_folded_over_kink"
+    c["refine"] = [{"at": [-337.03, k * 4.85, 1.07], "r": .45, "h": .075} for k in (1, -1)] + [{"at": [-337.0, k * 4.85, 1.1], "r": 1.2, "h": .25} for k in (1, -1)]
+    return c
+
+
 def on_bow():
     """STEP with two solids: 0 the bracket, 1 a block with the bow's inclined face and its lower corner (z -10, then upright to -14)."""
     f = S.W / "bracket_on_bow.step"
