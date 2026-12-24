@@ -14,6 +14,12 @@ Gabriel 12-23 ~21:55, looking at a cam an agent had drawn with raw lines: "None 
 `run2/lock/6_solidworks.md` "Sketches a person can edit" (12-23); `OneDrive/PX2/CLAUDE.md` 11-17 (rule 14: his own experimental parts stay as they are).
 
 ## Steps
+**What is left after the draft (its audit passed, 12-24): steps 1 to 3 are done, do step 4, 6 and this:**
+- Replay `docs/cad/SKETCH-SWEEP-DRAFT/fold_sear.py`, `fold_outplate.py`, `fold_triggers.py` on his files, one at a time, backup first (the scripts refuse any source file whose SHA-256 changed: then rehearse again on a copy, never edit the hash).
+- **After `fold_outplate.py`, rebuild and save `MirrorSliderBody_OutPlateV2`**, then check A. Slider and PX2 for mate errors, in files freshly opened from disk. That mirror is not in the script's EDITS or NEEDS, and the draft's clean assemblies came only after `check_assemblies.py` had rebuilt it and TriggerRight in memory, so this step is the unproven one.
+- Shape same within 0.001 mm on all five parts, 0 rebuild and mate errors, tree shorter (sear 31 to 17, outer plate 20 to 16, TriggerLeft 12 to 11). MidPlateV2, PlateSliderV3 and HandleLeft stay as they are.
+- His own 48 unnamed dimensions in TriggerLeft Sketch1 stay: listed for him, not renamed.
+
 1. `patch_audit` and `sketch_quality` on every part of his CAD (Components, SDSliderTest, Bearings, handles; bought screws only listed). Table: part, who made or changed the sketch (dates, change logs in `docs/cad/`), editable or not, why. Every part appears, also the good ones.
 2. Rank what agents made or changed: parts he machines first, then printed parts, then the rest. The cams are left to CAM-FLOW-CAD. Frozen parts (nut) and his own old sketches are not changed: his own under-defined ones go in a short list for him.
 3. Per part, on a copy first: **the patches folded into the sketch or feature they correct, same final shape (volume and largest distance), tree shorter: features before and after.** In the sketches touched by that: named dimensions, relations instead of coordinates, round values, patch features folded into the sketch they correct. **A name or relation changes no geometry: do it. Rounding does:** only where no fit, contact, clearance, track or solved strength depends on it, at most 0.05 mm, old and new value listed; the others keep their value with a name and a reason. No strength or clearance gets worse; if one would, keep the value.
