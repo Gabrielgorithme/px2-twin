@@ -1,0 +1,157 @@
+{
+ "title": "Option 4, Bolster",
+ "pivot": [
+  -334.0,
+  -16.0
+ ],
+ "fold_deg": 150.0,
+ "parts": [
+  {
+   "mesh": "model/bolster.glb",
+   "node": "mount",
+   "material": "al7075",
+   "group": "fixed"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "plate left",
+   "material": "al7075",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "plate right",
+   "material": "al7075",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "wood left",
+   "material": "wood",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "wood right",
+   "material": "wood",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "wood core",
+   "material": "wood",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "folding pin",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "spring dowel",
+   "material": "dowel",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "bolt",
+   "material": "al7075",
+   "group": "latch",
+   "release": {
+    "shift": [
+     4.75597000454502,
+     0.0,
+     -3.6579706554137132
+    ]
+   }
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "stud",
+   "material": "dowel",
+   "group": "latch",
+   "release": {
+    "shift": [
+     4.75597000454502,
+     0.0,
+     -3.6579706554137132
+    ]
+   }
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "thumb pad",
+   "material": "steel",
+   "group": "latch",
+   "release": {
+    "shift": [
+     4.75597000454502,
+     0.0,
+     -3.6579706554137132
+    ]
+   }
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "yellow mark",
+   "material": "iglidur",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "M5 1 left",
+   "material": "screw",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "M5 1 right",
+   "material": "screw",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "M5 2 left",
+   "material": "screw",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "M5 2 right",
+   "material": "screw",
+   "group": "moving"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "M6 -15",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "M6 +0",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "M6 +15",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "stop screw left",
+   "material": "screw",
+   "group": "fixed"
+  },
+  {
+   "mesh": "model/bolster.glb",
+   "node": "stop screw right",
+   "material": "screw",
+   "group": "fixed"
+  }
+ ]
+}

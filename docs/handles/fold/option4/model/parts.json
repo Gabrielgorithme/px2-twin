@@ -1,0 +1,198 @@
+{
+ "mass": {
+  "all_g": 368.0,
+  "moving_g": 260.0,
+  "metal_plates_g": 168.3
+ },
+ "parts": {
+  "mount": {
+   "group": "fixed",
+   "material": "al7075",
+   "mm3": 23183.2,
+   "g": 65.1,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.03,
+   "closed": true
+  },
+  "plate left": {
+   "group": "moving",
+   "material": "al7075",
+   "mm3": 29334.0,
+   "g": 82.4,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.08,
+   "closed": true
+  },
+  "plate right": {
+   "group": "moving",
+   "material": "al7075",
+   "mm3": 30565.9,
+   "g": 85.9,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.04,
+   "closed": true
+  },
+  "wood left": {
+   "group": "moving",
+   "material": "wood",
+   "mm3": 14158.6,
+   "g": 9.1,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.2,
+   "closed": true
+  },
+  "wood right": {
+   "group": "moving",
+   "material": "wood",
+   "mm3": 14156.2,
+   "g": 9.1,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.18,
+   "closed": true
+  },
+  "wood core": {
+   "group": "moving",
+   "material": "wood",
+   "mm3": 48523.4,
+   "g": 31.1,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.03,
+   "closed": true
+  },
+  "folding pin": {
+   "group": "fixed",
+   "material": "screw",
+   "mm3": 2255.0,
+   "g": 17.7,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.27,
+   "closed": true
+  },
+  "spring dowel": {
+   "group": "moving",
+   "material": "dowel",
+   "mm3": 477.1,
+   "g": 3.7,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.3,
+   "closed": true
+  },
+  "bolt": {
+   "group": "latch",
+   "material": "al7075",
+   "mm3": 7648.6,
+   "g": 21.5,
+   "bodies": 1,
+   "mesh_vs_solid_pct": 0.02,
+   "closed": true
+  },
+  "stud": {
+   "group": "latch",
+   "material": "dowel",
+   "mm3": 435.4,
+   "g": 3.4,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.3,
+   "closed": true
+  },
+  "thumb pad": {
+   "group": "latch",
+   "material": "steel",
+   "mm3": 333.5,
+   "g": 2.6,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.15,
+   "closed": true
+  },
+  "yellow mark": {
+   "group": "moving",
+   "material": "iglidur",
+   "mm3": 4.0,
+   "g": 0.0,
+   "bodies": 1,
+   "mesh_vs_solid_pct": 0.0,
+   "closed": true
+  },
+  "M5 1 left": {
+   "group": "moving",
+   "material": "screw",
+   "mm3": 603.2,
+   "g": 4.7,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.29,
+   "closed": true
+  },
+  "M5 1 right": {
+   "group": "moving",
+   "material": "screw",
+   "mm3": 124.2,
+   "g": 1.0,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.34,
+   "closed": true
+  },
+  "M5 2 left": {
+   "group": "moving",
+   "material": "screw",
+   "mm3": 603.2,
+   "g": 4.7,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.29,
+   "closed": true
+  },
+  "M5 2 right": {
+   "group": "moving",
+   "material": "screw",
+   "mm3": 124.2,
+   "g": 1.0,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.34,
+   "closed": true
+  },
+  "M6 -15": {
+   "group": "fixed",
+   "material": "screw",
+   "mm3": 968.0,
+   "g": 7.6,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.3,
+   "closed": true
+  },
+  "M6 +0": {
+   "group": "fixed",
+   "material": "screw",
+   "mm3": 968.0,
+   "g": 7.6,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.3,
+   "closed": true
+  },
+  "M6 +15": {
+   "group": "fixed",
+   "material": "screw",
+   "mm3": 968.0,
+   "g": 7.6,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.3,
+   "closed": true
+  },
+  "stop screw left": {
+   "group": "fixed",
+   "material": "screw",
+   "mm3": 157.1,
+   "g": 1.2,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.32,
+   "closed": true
+  },
+  "stop screw right": {
+   "group": "fixed",
+   "material": "screw",
+   "mm3": 157.1,
+   "g": 1.2,
+   "bodies": 1,
+   "mesh_vs_solid_pct": -0.32,
+   "closed": true
+  }
+ }
+}
