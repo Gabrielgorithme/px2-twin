@@ -48,6 +48,13 @@ closer they miss from 0.225 mm. Bands (assumed): bushing ±0.10, everything else
 - 2026-12-24 Decided: the check list reads the study's file by a key of the latch's geometry; another latch shows "not solved", never an old number.
 - 2026-12-24 Decided: `docs/established/TOY-LATCH-TAB.md` (0.325 / 0.35 mm) is not edited, workers may not; the correction is in the closing block.
 
+## Checked, and not
+- Passed: `test_effort.py` 285, `test_cad_contact.py` 6, `test_latch_margin.py` 5, `test_line_endings.py` 4, the likely-value test 3 of 3 builds.
+- Not run to the end: `test_twin_honest.py` and `test_toy_decock.py` (590, 181 and 421 s, stopped by my time limit: a loaded PC, cold tables, the queue for the one
+  browser). The new checks in both, on the floor value, the event, the margin rows and Play's line, were read by script from the same answer and page: right after a
+  let-down, silent on a cocked bow, gone when the lever is taken. Play's line after a **shot** was not seen: that shot's table was still loading.
+- `test_losses.py` and `twin/test_build.py` were red on main before this task (SHOT-SEAM).
+
 ## Next steps
 For the coordinator: the closer pinch needs a CAD task (bushing face or pin hole, then the drawn closer and the midarm into `latch_contact`), after a
 SolidWorks interference check with the carriage at x -183.52 and the nut closed. On the bench: does the lever reach its stop, and does the nut mark the midarm?
