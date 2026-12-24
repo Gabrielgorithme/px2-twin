@@ -15,7 +15,7 @@ import trimesh
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-from shape import D_, DIM, DV, HERE, I, M, P, at, base_side, below, bolt_room, bolt_side, bone_side, bone_windows, core_side, folded, girth, grip_at, groove_side, hub_side, near_bow, neck_segments, pad_side, screw_at, stop_point, stud_slot, window_side  # noqa: F401
+from shape import D_, DIM, DV, HERE, I, M, P, at, base_side, below, bolt_room, bolt_side, bone_side, bone_windows, core_side, folded, foot_web, girth, grip_at, groove_side, groove_strips, hub_side, near_bow, neck_segments, pad_side, screw_at, stop_point, stud_slot, window_side  # noqa: F401
 
 RHO = {"al7075": 2.81e-3, "steel": 7.85e-3, "screw": 7.85e-3, "dowel": 7.85e-3, "wood": 0.706e-3, "iglidur": 0.0}
 SHIFT = [float(DV[0] * D_["travel"]), 0.0, float(DV[1] * D_["travel"])]
@@ -141,9 +141,15 @@ def bone(s, plain=False):
         a, ROUND["bone at the neck, outer edge"] = rounded(a, yn, lambda x, z: True, D_["bone_round"])
     g = grip_block(D_["top_z"], yi, yg)
     a, _ = occ.fuse(a, both(g, grip_loft()))
-    a = cut(a, *[plate(q, yi - 1, D_["groove_out"]) for q in polys(groove_side())], plate(stud_slot(), yi - 1, yn + 1), cyl(P, D_["pivot_d"], yi - 1, yn + 1),
+    a = cut(a, *[groove_cutter(q, yi - 1) for q in groove_strips()], plate(stud_slot(), yi - 1, yn + 1), cyl(P, D_["pivot_d"], yi - 1, yn + 1),
             cyl(at(D_["dowel_r"]), D_["dowel_d"], yi - 1, yg + 1), *[cyl(c, D_["screw_d"], yi - 1, yn + 5) for c in screw_at()], *[plate(q, yi - 1, yn + 1) for q in bone_windows()])
     return mirror(a, s)
+
+
+def groove_cutter(q, y0):
+    """A groove with the cutter's corner radius along its floor."""
+    b, y = plate(q, y0, D_["groove_out"]), D_["groove_out"]
+    return [n for n in occ.fillet([b[0][1]], edges_at_y(b, y, lambda x, z: True), [D_["groove_floor_r"]], removeVolume=True) if n[0] == 3]
 
 
 ROUND = {}
@@ -192,7 +198,7 @@ def core():
     """Wood between the bones, one piece: it goes round the front end of the bolt's room."""
     h, R = D_["core_half"], Point(P).buffer(D_["step_r"], 128)
     q = core_side()
-    a = plate(M.biggest(q.intersection(R)), -h, h, 0.02)            # it fills the neck under the bolt too
+    a = [e for g in polys(q.intersection(R)) if g.area > 5 for e in plate(M.biggest(g), -h, h, 0.02)]      # it fills the neck under the bolt too
     b = cut(both(grip_block(D_["wood_top_z"], -h, h), grip_loft()), *[plate(k, -h - 1, h + 1) for k in polys(bolt_room())])
     w, _ = occ.fuse(a, b)
     return cut(w, *[plate(k, -h - 1, h + 1) for k in bone_windows()], *[cyl(c, D_["screw_d"] + 0.2, -h - 1, h + 1) for c in screw_at()], cyl(at(D_["dowel_r"]), D_["dowel_d"] + 0.2, -h - 1, h + 1))
@@ -220,6 +226,10 @@ def fixed_block():
     ts, h = D_["base_t_screws"], D_["hub_half"]
     hb = plate(M.biggest(hub_side()), -h, h)
     b, _ = occ.fuse(b, hb)
+    k, o = D_["foot_web_r"], M.face_pt(D_["base_z"][0], -4.0) - M.S * D_["foot_web_r"]
+    for s in (1, -1):                                             # round between the hub's sides and the bottom of the base
+        w = plate(foot_web(), *sorted((s * (h - 1), s * (h + k))))
+        b, _ = occ.fuse(b, cut(w, along_face(o, s * (h + k), 20, k)))
     for y in I.M6_Y:
         b = cut(b, along_face(M.face_pt(I.M6_Z, -2), y, 30, 3.3), along_face(M.face_pt(I.M6_Z, ts - 4.0), y, 30, D_["m6_head_d"] / 2))
     s = stop_point()
@@ -233,7 +243,10 @@ def bolt():
     h, e = D_["hub_half"], D_["rib_out"]
     a = plate(q, -h, h)
     rib = M.biggest(q.difference(Point(P).buffer(D_["slope_end_r"], 128)))
-    a, _ = occ.fuse(a, plate(rib, -e, e))
+    c = D_["rib_chamfer"]
+    a, _ = occ.fuse(a, plate(rib, -e + c, e - c))
+    k = rib.buffer(-c, join_style=2)                              # the ribs' edges are broken, clear of the round in the groove
+    a, _ = occ.fuse(a, plate(k, -e, e))
     return cut(a, cyl(at(D_["stud_r"]), D_["stud_d"], -e - 1, e + 1))
 
 

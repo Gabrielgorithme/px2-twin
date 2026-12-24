@@ -30,20 +30,20 @@ DIM = {
     "hub_half": 6.0, "bone_in": 6.2, "bone_neck_out": 12.2, "bone_grip_out": 10.2, "core_half": 6.15,
     "step_r": 55.0,                 # from the folding pin: the bone gets thinner and the outer wood starts
     # neck and tail of the bones
-    "bone_round_r": 13.5, "bone_round": 3.0, "arch_r": 11.0, "web_r": 11.0, "tail_len": 25.5, "tail_t": 9.0, "tail_r": 4.4, "tail_foot_r": 4.0,
-    "neck_under": ((-329.3, -32.9), (-306.6, -45.35)), "bow_edge": ((-320.75, -14.55), (-312.4, -20.45), (-310.0, -24.0)), "bow_corner_r": 4.0,
+    "bone_round_r": 13.5, "bone_round": 3.0, "arch_r": 15.0, "web_r": 11.0, "tail_len": 25.5, "tail_t": 9.0, "tail_r": 4.4, "tail_foot_r": 5.0,
+    "neck_under": ((-329.3, -32.9), (-306.6, -45.35)), "bow_edge": ((-320.75, -14.55), (-312.4, -20.45), (-310.0, -24.0)), "bow_corner_r": 5.0, "bow_edge_r": 4.0,
     # windows in the bones under the wood, u from-to, v from-to, web between them
     "window_uv": (64.0, 91.0, 6.0, 30.0), "window_web": 6.0, "window_corner_r": 5.0,
     # hub on the bow
-    "hub_r": 19.0, "root_r": 4.0, "root_top_z": 10.0,
+    "hub_r": 19.0, "root_r": 4.0, "foot_web_r": 2.5, "root_top_z": 10.0,
     # base plate
     "base_t": 9.0, "base_t_screws": 12.0, "base_z": (-7.0, 22.2), "base_half": 20.5, "base_out": 23.3, "base_low_half": 14.5, "base_corner_r": 5.0,
-    "m6_head_d": 11.0, "stop_screw_y": 8.4, "stop_screw_s": 19.0,
+    "m6_head_d": 11.0, "stop_screw_y": 8.7, "stop_screw_s": 19.6, "stop_screw_proud": 0.5, "base_edge_r": 3.0,
     # bolt (pins_thumb-bolt)
     "bolt_deg_under_neck": 7.0, "nose_tip_r": 13.5, "nose_half": 3.4, "wedge_deg": 4.0, "slope_end_r": 21.0, "bolt_half": 4.0,
     "bolt_wide_from_r": 39.5, "bolt_wide_half": 5.5, "bolt_end_r": 76.0, "rib_out": 8.1, "travel": 6.0, "deeper": 2.0, "notch_pocket": 0.8,
     "notch_r": 1.9, "notch_free": 0.5, "stud_r": 70.0, "stud_d": 6.0, "spring_window": (40.0, 64.5), "spring_window_half": 3.1, "dowel_r": 59.0, "dowel_d": 5.0,
-    "groove_half": (4.05, 6.0), "groove_out": 8.2,
+    "groove_half": (4.05, 6.0), "groove_out": 8.2, "groove_floor_r": 0.8, "rib_chamfer": 0.9,
     # thumb pad
     "pad_r": 4.3, "pad_len": 2.0, "pad_in": 10.5, "pad_out": 14.0, "window_r": 5.0, "scoop_r": 15.0, "scoop_at_r": 58.0, "scoop_bottom": 11.0,
     # screws that clamp bone, core, bone: M5x20, head on the left bone
@@ -190,7 +190,7 @@ def neck_segments():
     arch = meet(tip2, s, n1, n2 - n1)
     g1, g2 = np.array(I.g(20, grip_at(20)[0])), np.array(I.g(34, grip_at(34)[0]))
     web = meet(n1, n2 - n1, g1, g2 - g1)
-    return round_corners([(x0, z1, R), (*top, R), (*c3, D_["bow_corner_r"]), (*e2, 1.5), (*e3, D_["bow_corner_r"]), (-250.0, D_["top_z"], 0), (*I.g(60, 30), 0), (*I.g(60, grip_at(34)[0]), 0),
+    return round_corners([(x0, z1, R), (*top, R), (*c3, D_["bow_edge_r"]), (*e2, 1.5), (*e3, D_["bow_corner_r"]), (-250.0, D_["top_z"], 0), (*I.g(60, 30), 0), (*I.g(60, grip_at(34)[0]), 0),
                           (*web, D_["web_r"]), (*arch, D_["arch_r"]), (*tip2, D_["tail_r"]), (*tip1, D_["tail_r"]), (*foot, D_["tail_foot_r"])])
 
 
@@ -244,8 +244,9 @@ def screw_room():
 
 def base_side(y=None):
     z0, z1 = D_["base_z"]
-    t, ts = D_["base_t"], D_["base_t_screws"]
+    t, ts, k = D_["base_t"] - D_["stop_screw_proud"], D_["base_t_screws"], D_["base_edge_r"]
     q = Polygon([M.face_pt(z0), M.face_pt(z1), M.face_pt(z1, ts), M.face_pt(9.0, ts), M.face_pt(4.0, t), M.face_pt(z0, t)])
+    q = q.difference(Point(*M.face_pt(z0, t)).buffer(k * 1.2).difference(q.buffer(-k, 64).buffer(k, 64)))        # its lower edge rounded, for the round at the foot of the tail
     return big(q.difference(I.body(y or D_["base_half"]).buffer(0.02)))
 
 
@@ -259,9 +260,21 @@ def hub_side():
     return big(big(q.buffer(0)).difference(screw_room()))
 
 
-def groove_side():
+def groove_strips():
     t, e = D_["travel"], D_["bolt_end_r"]
-    return unary_union([strip(12, D_["spring_window"][0] + t, D_["groove_half"][0]), strip(D_["bolt_wide_from_r"] - 1.6 - D_["deeper"], e + t + 0.5, D_["groove_half"][1])])
+    return [strip(12, D_["spring_window"][0] + t, D_["groove_half"][0]), strip(D_["bolt_wide_from_r"] - 1.6 - D_["deeper"], e + t + 0.5, D_["groove_half"][1])]
+
+
+def groove_side():
+    return unary_union(groove_strips())
+
+
+def foot_web():
+    """Side view of the round that joins the hub's sides to the bottom of the base plate, clear of the turning bones."""
+    z, k = D_["base_z"][0], D_["foot_web_r"]
+    q = Polygon([M.face_pt(z), M.face_pt(z, 8.0), M.face_pt(z, 8.0) - M.S * k, M.face_pt(z) - M.S * k])
+    bones = unary_union([folded_at(bone_side(), a) for a in (120, 130, 140, 145, 148, I.FOLD)]).buffer(0.5)
+    return big(q.difference(bones).difference(Point(P).buffer(D_["bone_round_r"] + 0.8, 128)).difference(I.body(17).buffer(0.02)).buffer(-0.3).buffer(0.3))
 
 
 def stud_slot(d=0.3):
@@ -287,10 +300,10 @@ def bolt_room():
 
 
 def core_side():
-    """Wood between the bones."""
+    """Wood between the bones: the piece in the grip and the one that fills the neck under the bolt."""
     q = bone_side().difference(bolt_room()).difference(Point(P).buffer(D_["hub_r"] + 0.6, 128)).intersection(below(D_["wood_top_z"]))
-    q = q.difference(near_bow(17).buffer(0.5))
-    return big(big(q).buffer(-0.6, 32).buffer(0.6, 32))
+    q = q.difference(near_bow(17).buffer(0.5)).buffer(-0.6, 32).buffer(0.6, 32)
+    return unary_union([g for g in getattr(q, "geoms", [q]) if g.area > 60])
 
 
 def screw_at():

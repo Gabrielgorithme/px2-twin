@@ -71,6 +71,12 @@ def wall(r0, r1, off, y0, y1, side, turn=False):
     return {**fe.cyl(v3(c), [0, 1, 0], 600.0, tol=0.05), **fe.box([lo[0], y0, lo[1]], [hi[0], y1, hi[1]], centroid=True)}
 
 
+def flat_side(yi, near_pin):
+    """Sideways hold on the bone's inner face, clear of the pin's bore (its nodes are turned to cylindrical directions)."""
+    sel = [fe.plane("y", yi, **fe.box([c[0] - k, yi - 0.1, c[1] - k], [c[0] + k, yi + 0.1, c[1] + k])) for c, k in ((near_pin, 3.6), *((q, 7) for q in screw_at()))]
+    return fe.fix(sel, "y")
+
+
 def bone_case(name, way):
     """way +1: knock folds the lowered handle; -1: knock unfolds the folded one (drawn in the lowered pose)."""
     f = knock() * way / 2
@@ -85,7 +91,7 @@ def bone_case(name, way):
     loads += [fe.force(wall(RA - 1.7, RA + 1.7, h * way, yi, yg, way), v3(NV * r1 * way)), fe.force(wall(RB - 1.7, RB + 1.7, -h * way, yi, yg, -way), v3(-NV * r2 * way))]
     # the couple at the grip is exact, so its turning effect is the knock's; what is left over sits on the folding pin
     fix = [fe.fix(fe.cyl(v3(P, ym), [0, 1, 0], 4.0, tol=0.05), "x", cyl=[v3(P, ym), [0, 1, 0]]), fe.stabilize(v3(I.g(110, 18), yi), "x"),
-           fe.fix([fe.plane("y", yi, **fe.box([c[0] - 7, yi - 0.1, c[1] - 7], [c[0] + 7, yi + 0.1, c[1] + 7])) for c in (P + (-6, 0), *screw_at())], "y")]
+           flat_side(yi, P + (-9.2, 0))]
     return dict(name=name, geometry=step("bone", lambda: S.bone(1, plain=True)), material="7075-T6", fix=fix, loads=loads, h=1.6, converge=True)
 
 
@@ -102,7 +108,7 @@ def bone_stop():
     face = {**fe.cyl(v3(c), [0, 1, 0], 600.0, tol=0.05), **fe.box([lo[0], ym - 2.6, lo[1]], [hi[0], ym + 2.6, hi[1]], centroid=True)}
     loads = [fe.force(fe.cyl(v3(q, ym), [0, 1, 0], 2.5, tol=0.05), v3(g)) for q, g in ((h2, f * k), (h1, f * (1 - k)))] + [fe.force(face, v3(n * F))]
     fix = [fe.fix(fe.cyl(v3(P, ym), [0, 1, 0], 4.0, tol=0.05), "x", cyl=[v3(P, ym), [0, 1, 0]]), fe.stabilize(v3(I.g(110, 18), yi), "x"),
-           fe.fix([fe.plane("y", yi, **fe.box([c[0] - 7, yi - 0.1, c[1] - 7], [c[0] + 7, yi + 0.1, c[1] + 7])) for c in (P + (0, 7), *screw_at())], "y")]
+           flat_side(yi, P + (0, 9.2))]
     return dict(name="o2_bone_stop", geometry=step("bone", lambda: S.bone(1, plain=True)), material="7075-T6", fix=fix, loads=loads, h=1.6, converge=True)
 
 
@@ -169,6 +175,8 @@ CASES = {"bone_down": lambda: bone_case("o2_bone_down", 1), "bone_folded": lambd
 def main():
     W.mkdir(parents=True, exist_ok=True)
     f = HERE / "fe.json"
+    if sys.argv[1:] == ["steps"]:
+        return [print(step(n, m)) for n, m in (("bone", lambda: S.bone(1, plain=True)), ("block", S.fixed_block), ("bolt", S.bolt))]
     for n in sys.argv[1:] or CASES:
         try:
             r = fe.solve(CASES[n]())
