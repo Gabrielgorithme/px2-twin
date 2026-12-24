@@ -266,9 +266,10 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     return w
 
 
-def root_round(occ, R):
+def root_round(occ, R, seg=None):
     """Metal that makes the R1.5 inside round between the wing's top (z 18) and the plate's rounded edge (R3 about y 16.5, z 20) an R
-    one, tangent to both, between today's rear and front edges, side faces flush with them (the 1 x 45 deg edges are filled there)."""
+    one, tangent to both, between today's rear and front edges, side faces flush with them (the 1 x 45 deg edges are filled there).
+    seg: the new wing's outline, which its side faces follow from SEAM on: no step where the wing's front edge turns away."""
     yc = 16.5 + math.sqrt((R + 3) ** 2 - (R - 2) ** 2)
     t = np.array([16.5, 20.0]) + 3 * np.array([yc - 16.5, R - 2]) / (R + 3)
     p = [occ.addPoint(-222.0, y, z) for y, z in ((15.6, 21.0), t, (yc, 18.0 + R), (yc, 18.0), (yc, 16.2), (17.5, 16.2), (17.5, 18.2), (15.6, 18.2))]
@@ -278,8 +279,29 @@ def root_round(occ, R):
     e, f = REAR[1] - REAR[0], FRONT[1] - FRONT[0]
     k = [at(REAR[0], e, 14.0), at(FRONT[0], f, 14.0), at(FRONT[0], f, 26.0), at(REAR[0], e, 26.0)]
     box = occ.extrude([(2, wire_face(occ, [("line", (k[i], k[(i + 1) % 4])) for i in range(4)], 14.0))], 0, 0, 12.0)
-    s, _ = occ.intersect(s, [q for q in box if q[0] == 3])
+    box = [q for q in box if q[0] == 3]
+    if seg:
+        far, _ = occ.intersect([q for q in occ.extrude([(2, wire_face(occ, seg, 14.0))], 0, 0, 12.0) if q[0] == 3], [(3, occ.addBox(-230, SEAM, 10, 60, 40, 20))])
+        near, _ = occ.intersect(box, [(3, occ.addBox(-230, 0, 10, 60, SEAM, 20))])
+        box, _ = occ.fuse(near, far)
+    s, _ = occ.intersect(s, box)
     return s
+
+
+def pocket_round(gmsh, w, r):
+    """Metal in the floor corner of the pocket under the plate's middle (floor z 18.9, R4 about x -205.487, open to the front)."""
+    occ = gmsh.model.occ
+    cx, o, z = -205.4868, 0.2, 18.9 - r
+    bar = lambda q, z0, h: [(3, occ.addCylinder(cx, Y_SYM, z0, 0, 0, h, q)), (3, occ.addBox(cx, Y_SYM - q, z0, 10.0, 2 * q, h))]  # noqa: E731
+    fill, _ = occ.fuse(*[[q] for q in bar(4.0 + o, z, r + o)])
+    tool = bar(4.0 - r, z - 1, 1 + r) + [(3, occ.addTorus(cx, Y_SYM, z, 4.0 - r, r)), (3, occ.addCylinder(cx, Y_SYM + 4.0 - r, z, 10.0, 0, 0, r)), (3, occ.addCylinder(cx, Y_SYM - 4.0 + r, z, 10.0, 0, 0, r))]
+    fill, _ = occ.cut(fill, tool)
+    slab, _ = occ.intersect(w, [(3, occ.addBox(-215.0, Y_SYM, 19.0, 20.0, 5.0, r + o))], removeObject=False)       # the plate's own front edge bounds it
+    occ.translate(slab, 0, 0, z - 19.0)
+    fill, _ = occ.intersect(fill, slab)
+    w, _ = occ.fuse(w, fill)
+    occ.synchronize()
+    return w
 
 
 def tidy(gmsh, keep):
@@ -296,13 +318,17 @@ def tidy(gmsh, keep):
     occ.synchronize()
 
 
-def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, relief_y=18.5, top_r=0.0, plain=False, rtop=0.0, chamb=0.0):
+def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, relief_y=18.5, top_r=0.0, plain=False, rtop=0.0, chamb=0.0, topc=True, mid_r=0.0):
     """dimtags of the half part. relief: pocket this deep in the underside over the SafetyBolt's end, up to y relief_y. top_r: see root_round.
-    rtop: round on the slot's top edge, in place of the cham x 45 deg one. plain: his CAD's shape untouched. chamb: 45 deg edge at the slot's lower end."""
+    rtop: round on the slot's top edge, in place of the cham x 45 deg one. plain: his CAD's shape untouched. chamb: 45 deg edge at the slot's lower end.
+    topc: False leaves out the 1 x 45 deg edge round the wing's top, whose end at the root is a notch.
+    mid_r: round in the floor corner of the 1 mm deep pocket under the plate's middle (sharp in his CAD)."""
     occ = gmsh.model.occ
     w = occ.importShapes(str(STEP))
     occ.affineTransform(w, AFFINE)
     w, _ = occ.intersect(w, [(3, occ.addBox(-260, Y_SYM, 0, 90, 60, 40))])
+    if mid_r:
+        w = pocket_round(gmsh, w, mid_r)
     if not plain:
         w, _ = occ.cut(w, [(3, occ.addBox(-225, SEAM, 0, 60, 40, 40))])                       # today's wing off, the new one on
         zb = Z_BOT - drop
@@ -325,7 +351,7 @@ def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, ch
             b = gmsh.model.getBoundingBox(1, t)
             if b[4] < 18.01 and not (drop and abs(b[2] - zb) < 1e-4):
                 inner.append(t)
-        ed = [t for t in ed if t not in inner]
+        ed = [t for t in ed if t not in inner and (topc or gmsh.model.getBoundingBox(1, t)[2] < 17.0)]
         fc = [t for _, t in gmsh.model.getBoundary(body, oriented=False)]
         flat = {round(gmsh.model.getBoundingBox(2, t)[2], 3): t for t in fc if abs(gmsh.model.getBoundingBox(2, t)[2] - gmsh.model.getBoundingBox(2, t)[5]) < 1e-4}
         surf = [flat[min(flat, key=lambda z: abs(z - gmsh.model.getBoundingBox(1, t)[2]))] for t in ed]
@@ -335,7 +361,7 @@ def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, ch
             body = slot_round(gmsh, body, rs, rtop)
         w, _ = occ.fuse(w, body)
         if top_r:
-            w, _ = occ.fuse(w, root_round(occ, top_r))
+            w, _ = occ.fuse(w, root_round(occ, top_r, None if topc else outline(rn, rc, rl, blend)))
         if not rtop:
             w, _ = occ.cut(w, slot_tools(occ, rs, cham, chamb, zb))
         if relief:                                               # SafetyBolt: x -211.5 to -207.5, y up to 17.5, top z 6.5; round-ended pocket

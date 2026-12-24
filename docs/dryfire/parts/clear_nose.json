@@ -1,7 +1,7 @@
 {
  "label": "simulated (mesh distances, twin mesh set px2_2026-12-21 and the twin's dry-fire cycle)",
  "added_metal": {
-  "points": 5996,
+  "points": 6319,
   "box_B": [
    [
     -221.73,
@@ -21,9 +21,9 @@
    "M6 Washer#2",
    0.0,
    [
-    -194.75,
-    -34.4,
-    8.92
+    -189.56,
+    -33.45,
+    8.9
    ]
   ],
   [
@@ -81,11 +81,20 @@
    ]
   ],
   [
+   "LoadCableP_ext#1",
+   0.52,
+   [
+    -179.79,
+    44.77,
+    18.0
+   ]
+  ],
+  [
    "LoadCableM_ext#1",
    0.52,
    [
-    -179.03,
-    -44.67,
+    -179.79,
+    -44.87,
     18.0
    ]
   ],
@@ -96,15 +105,6 @@
     -209.67,
     16.06,
     7.0
-   ]
-  ],
-  [
-   "LoadCableP_ext#1",
-   0.53,
-   [
-    -179.03,
-    44.57,
-    18.0
    ]
   ],
   [
@@ -144,26 +144,33 @@
   "moving_parts": 13,
   "closest": [
    [
-    "cable_secondary_left",
-    1.79,
-    "shape, radius 1.5 taken off",
-    30,
-    "draw.draw",
-    [
-     -180.26,
-     35.29,
-     18.0
-    ]
+    "Sear#1",
+    1.21,
+    "sear",
+    218,
+    "launch.launch"
    ],
    [
     "cable_secondary_right",
     1.79,
     "shape, radius 1.5 taken off",
-    75,
+    85,
     "draw.draw",
     [
-     -181.94,
-     -32.9,
+     -176.38,
+     -36.84,
+     18.0
+    ]
+   ],
+   [
+    "cable_secondary_left",
+    1.79,
+    "shape, radius 1.5 taken off",
+    388,
+    "after_shot.ring_down",
+    [
+     -177.47,
+     37.87,
      18.0
     ]
    ],
@@ -180,6 +187,13 @@
     "carriage",
     120,
     "latch.pull_away"
+   ],
+   [
+    "3x10 Dowel#5",
+    5.05,
+    "sear",
+    223,
+    "launch.launch"
    ],
    [
     "PlateArm#1",
@@ -224,11 +238,11 @@
     "latch.pull_away"
    ],
    [
-    "Sear#1",
-    9.27,
-    "sear",
-    115,
-    "latch.close"
+    "NutV2#1",
+    8.67,
+    "nut",
+    220,
+    "launch.launch"
    ],
    [
     "PlateSliderV3#1",
@@ -236,20 +250,6 @@
     "carriage",
     120,
     "latch.pull_away"
-   ],
-   [
-    "PlateSliderV3_M#1",
-    10.45,
-    "carriage",
-    120,
-    "latch.pull_away"
-   ],
-   [
-    "3x10 Dowel#5",
-    10.62,
-    "sear",
-    223,
-    "launch.launch"
    ]
   ]
  }

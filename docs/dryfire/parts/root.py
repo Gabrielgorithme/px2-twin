@@ -36,6 +36,12 @@ X4 = lambda R, dip, **u: dict(Q6(R, dip, **u), rtop=0.0, zc=21.0)  # noqa: E731 
 CASES |= {"x6d05": X4(6.0, 0.5), "x8d1": X4(8.0, 1.0), "x7d07": X4(7.0, 0.7), "x12d15": X4(12.0, 1.5), "x10d15": X4(10.0, 1.5), "x10d1": X4(10.0, 1.0), "x12d2": X4(12.0, 2.0), "x14d2": X4(14.0, 2.0), "x14d25": X4(14.0, 2.5)}
 
 
+Y7 = lambda blend=5.0, **k: dict(dict(rs=5.05, rn=15.0, rc=12.0, drop=4.0, blend=blend, relief=0.6, relief_y=21.0, top_r=4.0, chamb=0.5, post=True, zc=21.0,  # noqa: E731    the s7 shape; :a :b :c = three sizes at the wing's front edge
+                                 corner=dict(R=8.0, dip=1.0, r_edge=0, under=dict(slope=0.5, Rc=4.0, rise=0.35, zt=17.88))), **k)
+CASES |= {"y5": Y7(), "y5n": Y7(topc=False), "y5m": Y7(topc=False, mid_r=0.75)}
+FRONT_H = {"a": 0.8, "b": 0.42, "c": 0.25, "m": 0.4, "n": 0.25}       # :m :n = the plate's middle and the root's rear end finer
+
+
 def build(gmsh, post=False, zc=20.0, **p):
     """post: a solid post fills the slot under the cable and takes its pull at the cable's own height (z 20), so the load on the root is
     exact. The older rows' couple of forces, on patches cut by the slot, tilts the wing too far and hides the corner's lower edge."""
@@ -74,15 +80,21 @@ def main():
     for a in sys.argv[1:]:
         n, *f = a.split(":")
         c = case(("DPR4_" if n[0] == "x" and f else "DPR_") + a.replace(":", "_"), CASES[n], 0.2 if f == ["f"] else 0.35, h_root=0.35 if f == ["t"] else 0.0, tip=f == ["f"])
+        if f and f[0] in FRONT_H:
+            c["refine"] = [dict(at=[-190.2, 23.0, 17.55], r=1.8, h=FRONT_H[f[0]]), dict(at=[-218.9, 12.5, 18.6], r=3.0, h=0.7), dict(at=[-190.5, 24.0, 12.5], r=5.0, h=1.2)] + c["refine"][-1:]
+            if f[0] in "mn":
+                c["refine"] += [dict(at=[-202.5, 3.8, 18.9], r=2.0, h=FRONT_H[f[0]]), dict(at=[-215.0, 21.4, 18.4], r=1.8, h=FRONT_H[f[0]])]
         r = fe.solve(c, where="winder", quiet=False, timeout_s=1500)
         g = r.fields()
         X = g["nodes"]
         m = (X[:, 0] > -223.5) & (X[:, 0] < -215) & (X[:, 1] > 10.05) & (X[:, 1] < 18) & (X[:, 2] > 14.5)
         d = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
         d[a] = dict(key=r["key"], shape=CASES[n], label="simulated, linear", n_nodes=r["n_nodes"], Ts_N=5050.0, equilibrium_ok=r["reaction_audit"]["equilibrium_ok"], corner_MPa=top(X, g["vm"], m, 4, 1.2),
+                    front_edge_MPa=top(X, g["vm"], (X[:, 0] > -194) & (X[:, 1] > 19) & (X[:, 1] < 30), 4, 0.8),
+                    root_rear_MPa=top(X, g["vm"], (X[:, 0] < -211) & (X[:, 1] > 19) & (X[:, 1] < 25), 3, 0.8),
                     whole_root_MPa=top(X, g["vm"], (X[:, 1] < 21) & (X[:, 0] > -223.5), 5))
         out.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
-        print("DONE", a, r["n_nodes"], round(r["solve_s"]), r.get("mem_GB"), d[a]["corner_MPa"], d[a]["whole_root_MPa"], flush=True)
+        print("DONE", a, r["n_nodes"], round(r["solve_s"]), r.get("mem_GB"), d[a]["corner_MPa"], d[a]["whole_root_MPa"], d[a]["front_edge_MPa"], d[a]["root_rear_MPa"], flush=True)
 
 
 if __name__ == "__main__":

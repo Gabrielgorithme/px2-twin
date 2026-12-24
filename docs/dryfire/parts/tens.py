@@ -150,8 +150,8 @@ def rings(names):
         print("DONE", n, r["key"], len(X), round(r["solve_s"]), r.get("mem_GB"), d[n]["applied_N"], o, r["warnings"], flush=True)
 
 
-def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep=False, inc=1.0, wrap=False, hk=0.9, bore=4.05, kc=0.0, tag="v1", root=False, ls=12.0, knob_r=7.5, zg=20.0, tip=False, m8=False, kr=0.0, lean=False):
-    """lean: the screw's head and the knob's unloaded front half meshed coarser, to keep the solve under Winder's 12 GB. h: slot edge; hc: rear corner; hk: knob. wrap: the cord presses the same all round the back half of the groove, else cos law."""
+def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep=False, inc=1.0, wrap=False, hk=0.9, bore=4.05, kc=0.0, tag="v1", root=False, ls=12.0, knob_r=7.5, zg=20.0, tip=False, m8=False, kr=0.0, lean=False, hr=0.0, hm=0.0):
+    """hr: size at the front edge where the wing leaves the root (0.9 otherwise). hm: size at the pocket corner and the M2 hole in the plate's middle. lean: the screw's head and the knob's unloaded front half meshed coarser, to keep the solve under Winder's 12 GB. h: slot edge; hc: rear corner; hk: knob. wrap: the cord presses the same all round the back half of the groove, else cos law."""
     from tools import fe
     zb = G.Z_BOT - shape.get("drop", 0.0)
     RS = M8["RS"] if m8 else SCREW[0]
@@ -168,6 +168,10 @@ def case(name, shape, Ts=5050.0, zt=22.0, delta=0.03, h=0.4, hc=0.35, mu=0.2, ep
         fields.append(f"{hk} + 1.5*Max(0, z-{zt}) + 1.5*Max(0, 18-z) + 0.5*Max(0, {r}-{knob_r}) + 0.35*Max(0, (x-({K[0]}))*{D[0]:.5f}+(y-({K[1]}))*{D[1]:.5f}-1.0)")
     if root:                                                     # wing's root: the top round's rear and front ends, the front edge's round
         balls += [dict(at=[-215.8, 20.8, 18.4], r=2.5, h=0.8), dict(at=[-192.5, 21.0, 18.0], r=3.0, h=0.9), dict(at=[-190.5, 24.0, 12.5], r=5.0, h=1.2)]
+    if hr:
+        balls.append(dict(at=[-190.2, 23.0, 17.55], r=1.8, h=hr))
+    if hm:
+        balls += [dict(at=[-202.7, 3.4, 18.85], r=1.0, h=hm), dict(at=[-204.7, G.Y_SYM, 19.3], r=0.7, h=hm)]
     wing = {"name": "7075-T6", "E": 71700.0, "nu": 0.33, "Sy": 460.0}
     if ep:
         wing["plastic"] = sc.PLASTIC
@@ -261,8 +265,8 @@ TIP_ = lambda **k: dict(NEW, tip=True, root=False, shape={a: b for a, b in NEW["
 FIT = dict(NEW, wrap=True, knob_r=9.0, bore=4.025, zt=24.0, tag="v8")
 CASES |= {"fit": FIT, "fit_fine": dict(FIT, h=0.3, hc=0.26, hk=0.65), "fit_5350": dict(FIT, Ts=5350.0)}
 # session 4: groove 1.5 mm above the knob's foot, R1 at the bore's lower end, 45 deg edge at the slot's top again, R8 / 1.0 at the rear corner
-S4 = lambda rn=14.0, rs=4.05, blend=8.0, rc=10.0, chamb=0.0, relief_y=0.0, **k: dict(dict(PICKED, wrap=True, knob_r=9.0, bore=4.025, zt=25.0, zg=21.0, kr=1.0, hk=0.75, tag="v9"), **k,  # noqa: E731
-                                        shape=dict(PICKED["shape"], rn=rn, rs=rs, rc=rc, blend=blend, **(dict(chamb=chamb) if chamb else {}), **(dict(relief_y=relief_y) if relief_y else {}), corner=dict(R=8.0, dip=1.0, r_edge=0, under=dict(slope=0.5, Rc=4.0, rise=0.35, zt=17.88))))
+S4 = lambda rn=14.0, rs=4.05, blend=8.0, rc=10.0, chamb=0.0, relief_y=0.0, topc=True, mid_r=0.0, **k: dict(dict(PICKED, wrap=True, knob_r=9.0, bore=4.025, zt=25.0, zg=21.0, kr=1.0, hk=0.75, tag="v9"), **k,  # noqa: E731
+                                        shape=dict(PICKED["shape"], rn=rn, rs=rs, rc=rc, blend=blend, **(dict(chamb=chamb) if chamb else {}), **(dict(relief_y=relief_y) if relief_y else {}), **({} if topc else dict(topc=False)), **(dict(mid_r=mid_r) if mid_r else {}), corner=dict(R=8.0, dip=1.0, r_edge=0, under=dict(slope=0.5, Rc=4.0, rise=0.35, zt=17.88))))
 TP = lambda **k: (lambda c: dict(c, tip=True, root=False, shape={a: b for a, b in c["shape"].items() if a != "corner"}))(S4(**k))  # noqa: E731
 CASES |= {"t_a": TP(), "t_b": TP(rn=15.0, blend=5.0, rc=12.0), "t_c": TP(rn=15.0, blend=5.0, rc=12.0, rs=5.05, m8=True, bore=5.025, knob_r=10.0)}
 CASES |= {"s4": S4(lean=True), "s4_fine": S4(lean=True, h=0.3, hc=0.26, hk=0.6), "s4_5350": S4(lean=True, Ts=5350.0)}
@@ -272,8 +276,11 @@ CASES |= {"s5": S4(**M10), "s5_5350": S4(**M10, Ts=5350.0), "s5_fine": S4(**M10,
 CASES |= {"s6": S4(**M10, chamb=0.5), "s6_5350": S4(**M10, chamb=0.5, Ts=5350.0), "s6_fine": S4(**M10, chamb=0.5, h=0.3, hc=0.7, hk=0.9), "s6_knob": S4(**M10, chamb=0.5, h=0.6, hc=0.7, hk=0.58)}
 # s7 = s6 with the pocket over the SafetyBolt 2.5 longer: pushed past Safe, the bolt's far end reaches y 20.05 (SAFE-NEW: 2.55 past)
 S7 = dict(M10, chamb=0.5, relief_y=21.0)
-CASES |= {"s7_fine": S4(**S7, h=0.3, hc=0.7, hk=0.9), "s7_knob": S4(**S7, h=0.6, hc=0.7, hk=0.58), "s7_5350": S4(**S7, Ts=5350.0)}
-PICK = "s7_fine"
+CASES |= {"s7_fine": S4(**S7, h=0.3, hc=0.7, hk=0.9, hr=0.42), "s7_knob": S4(**S7, h=0.6, hc=0.7, hk=0.58), "s7_5350": S4(**S7, Ts=5350.0)}
+# s8 = s7 without the 45 deg edge round the wing's top (its end at the root is a notch) and with R0.75 in the plate's middle pocket
+S8 = dict(S7, topc=False, mid_r=0.75, hr=0.45, hm=0.4)
+CASES |= {"s8": S4(**S8, h=0.4, hc=0.7, hk=0.62), "s8_5350": S4(**S8, h=0.4, hc=0.7, Ts=5350.0)}
+PICK = "s8"
 F_ = lambda zg, zt, **k: dict(wrap=True, knob_r=9.0, bore=4.025, zt=zt, zg=zg, foot=True, **k)  # noqa: E731
 RINGS = {"f20": F_(20.0, 24.0), "f205": F_(20.5, 24.0), "f21": F_(21.0, 25.0), "f21r": F_(21.0, 25.0, kr=1.0), "f21r_f": F_(21.0, 25.0, kr=1.0, h=0.45), "d15_cos": dict(wrap=False), "d15_rope": dict(wrap=True), "d16_rope": dict(wrap=True, knob_r=8.0), "d16_cos": dict(wrap=False, knob_r=8.0),
          "d17_rope": dict(wrap=True, knob_r=8.5),

@@ -28,7 +28,7 @@ The part exists as a stock size ([Fabory 8x12, M6, 12.9](https://www.fabory.com/
 | `pick_a`: nose 14, 4 mm thicker, fits; knob 4 high, shoulder 12 | 399, 0.87 | 543, 1.18 | 566 / 522 | 539 / 534 |
 | **`pick`: same wing, corner metal reshaped; knob 5 high, shoulder 16** | **411, 0.89** | **674, 1.47**, next spot 395 | **474 / 474, 1.03** | 529 / 577 |
 
-**The shape now fits, but it is not strong enough yet.** `pick` against its neighbours (`overlap.py`, mesh set 12-21): SafetyBolt 0.5 mm, OutPlateV2 0.27, MidPlate2 0.3, handle 0.08.
+**The shape now fits, but it is not strong enough yet.** `pick` against its neighbours (`overlap.py`, mesh set 12-22): SafetyBolt 0.5 mm, OutPlateV2 0.27, MidPlate2 0.3, handle 0.08.
 
 - **Slot edge**: the peak (-186.3, 40.0, 17.5) sits on the lower rim of the slot's 0.5 x 45 deg edge, where the shoulder's contact ends. The longer shoulder did not help (399 to 411). Not tried: a round R1 there instead of the chamfer.
 - **Rear corner** (session 3 settles it below: the weak spot is real): 674 MPa is one spot, (-219.7, 10.5, 17.5), where the model's R1 on the lower edge stops dead at the block's side, y 10.5. The kernel would not carry that round on into the block. So it may come mostly from the model, but **that is not shown**: a corner with the round running on has not been solved. The next spot, 395 MPa, is already over 391.
@@ -140,7 +140,24 @@ The eye's centre line is then 2.5 mm further from the axis than today: each cabl
 - Not done: second mesh with contact, 5350 N. Scaling `s5` by 5350 / 5050 gives u 0.93 at the lower rim and 0.83 at the slot's upper edge (scaled, not solved).
 - Only today's place in the take-up slot is solved.
 
-## 3. Dimensions of `s5`, for DRYFIRE-PARTS-CAD once the second mesh agrees
+### Session 5: three notches taken out (shape `s8`)
+`s6` (45 deg edge at the slot's lower rim) works: rim under the washer 402 to **336 MPa**, everything else as `s5`; worst spot 372 (u 0.81) at the wing's front edge, (-190.2, 23.0, 17.6).
+Second meshes then showed that two spots were **not** what they read. Linear post model, `root.json`, 5050 N:
+
+| Spot | Coarse / 0.4 / 0.25 mm, before | After | Change in the shape |
+|---|---|---|---|
+| Wing's front edge at the root: the end of the 1 x 45 deg edge round the wing's top makes a small step against the new R4 round | 252 / 302 / 422, still climbing (`y5`) | **264 / 269 / 270** (`y5n`) | no 45 deg edge round the wing's top (break it by hand, 0.2 to 0.3); the R4 round follows the new outline |
+| Plate's middle, floor corner of the 1 mm deep pocket under it, sharp in his CAD, (-202.6, 3.8, 18.9) | 338 / 381 / 418, still climbing (`y5n`) | **- / 346 / 347** (`y5m`) | R0.75 in that corner |
+| M2 hole's edge in the plate's middle, (-204.7, 0, 19.4) | - / 372 / 374 | - / 374 / 375 | none, it holds |
+| Wing's rear edge at the root | 288 with the 45 deg edge | - / 271 / 272 | same as the front edge |
+
+The pocket corner is a notch of today's part, not of this change; no earlier session listed it. Its round touches no screw or seat of the mount.
+
+**Safety bolt.** Pushed to Safe its far end stands at y 17.5, and over-pushed (2.55 more, SAFE-NEW) at 20.05. The pocket over it ended at 18.5 with the wing's underside 0.1 below the
+bolt's top beyond that, so an over-push would have jammed. It now ends at y 21.0: 0.5 mm of air at Safe, Fire and over-push (mesh distance).
+
+@@RES@@
+## 3. Dimensions of `s8`, for DRYFIRE-PARTS-CAD
 | Where | Today | New |
 |---|---|---|
 | Slot half width (Sketch7 D1) | 3.05 | 5.05 |
@@ -149,7 +166,10 @@ The eye's centre line is then 2.5 mm further from the axis than today: each cabl
 | Outline round about the slot's bend | 10 | 12 |
 | Round where the nose meets today's front edge | none | R5 |
 | Wing underside, down by | 0 | 4.0 (thickness 7.6 to 11.6) |
-| Pocket in that underside over the SafetyBolt | none | 0.6 deep, 7 wide, round end at y 18.5 |
+| Pocket in that underside over the SafetyBolt | none | 0.6 deep, 7 wide, round end at y 21.0 |
+| 1 x 45 deg edge round the wing's top | yes | none, broken by hand 0.2 to 0.3 (sharp in the model) |
+| 45 deg edge at the slot's lower rim | none | 0.5 |
+| Floor corner of the 1 mm deep pocket under the plate's middle | sharp | R0.75 (R0.75 corner-radius mill) |
 | Inside round, wing to plate top | R1.5 | R4 |
 | Rear inside corner (Sketch6 D12) | R3.25 | R8, cut 1.0 into the block's side |
 | Metal under that corner | R1.5 round | from the block's underside at y 10.6 down at slope 0.5 into R4 on the wing's face, climbing 0.35 per mm forward until it runs out |
@@ -157,7 +177,7 @@ The eye's centre line is then 2.5 mm further from the axis than today: each cabl
 | Knob | countersunk, Ø15 x 4, groove 2 above the foot | plain, Ø20 x 7, groove 3 above the foot, bore 10.05, R1 at the bore's foot, 0.5 x 45 deg at its top |
 | Screw, washer, nut | M6x20 countersunk, M6 | ISO 7379 Ø10 x 16, M8, 12.9; M8 washer Ø16, M8 nut |
 
-`Tensioner_dp.step` (whole part) and `CableKnob_dp.step` are these shapes, in his parts' frames; `export.json` has volumes and masses: 87.2 g against 59.9, knob 4.0 g against 0.9.
+`Tensioner_dp.step` (whole part) and `CableKnob_dp.step` are these shapes, in his parts' frames; `export.json` has volumes and masses: 87.3 g against 59.9, knob 4.0 g against 0.9.
 Tools: slot Ø8 or Ø10 end mill, R4 ball end mill for the round and the metal under the corner (a 3D pass from below, a bit more work than today's fillet), small ball end mill for the bore's R1.
 
 ## 4. Clamp cap, mouth of the axle bore, 4750 N (elastic-plastic, one density unless noted; `clamp.json`)
@@ -202,9 +222,10 @@ If the knob could move along the cable once the pull passes a set force, by crus
 
 Bolt energy and speed cost: none, a normal shot (1520 N) never reaches it. Price: one small part to replace after a dry fire. At 4000 N the 14-strand eye drops from u 1.06 to 0.84. Not designed. Limb and string stops are not proposed: Gabriel refused them on 12-13.
 
-## 7. Room (`clear.json`, `clear_nose.json`, `cablepath.json`, shape `s5`)
+## 7. Room (`clear.json`, `clear_nose.json`, `cablepath.json`, shape `s8`)
 Screw head to cable 3.5 mm (cable drawn at today's height; today 1.55), nut 13.7, washer 12.1 at today's place; everything else 13 mm or more along the slot. The added metal keeps 1.8 mm to the moving cables,
 2.3 mm to the closest carriage part (5x33 dowel) over the cycle, 0.08 mm to the handles (their seat, as today). `overlap.py`: SafetyBolt 0.5, OutPlateV2 0.27, MidPlate2 0.3, handle 0.02, no overlap. No sharp inside corner (`inside_corners`).
-**Safety button:** the bolt's end (top z 6.5) had 3.9 mm of air under the wing, now 0.5. It moves freely, but a finger pushing it has less room above: to try on the CAD or a printed part.
+**Safety button:** the bolt's end (top z 6.5) had **3.9 mm** of air under the wing, now **0.5 mm** in the pocket. For the finger: from the middle of the button up to the wing **5.9 mm before, 1.9 mm after** (beyond the pocket's end); below the button it stays open.
+The bolt moves freely, but the fingertip must press from a little lower: to try on a printed part.
 Bolt energy 14.4 J, unchanged, because the cable's stiffness and the limbs are not touched (`strands.json`).
 The screw head stands 7 mm above the knob, whose top is 3 mm higher than today: **this, the bigger nose and the deeper wing show at arm's length, so Gabriel sees them before they go in his CAD** (`docs/cards/DRYFIRE-PARTS_new.png`).
