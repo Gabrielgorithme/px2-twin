@@ -7,8 +7,8 @@
   "M6 left": 3.1,
   "M6 middle": 3.1,
   "M6 right": 3.1,
-  "bone left": 70.5,
-  "bone right": 70.6,
+  "bone left": 69.9,
+  "bone right": 69.9,
   "core": 41.8,
   "wood left": 10.1,
   "wood right": 10.9,
@@ -18,12 +18,12 @@
   "clamp screw 3": 4.6,
   "mark left": 0.0,
   "mark right": 0.0,
-  "bolt": 50.2,
+  "bolt": 54.6,
   "stud": 5.8,
   "pad left": 1.4,
   "pad right": 1.4,
-  "total": 366.0,
-  "moving": 280.0,
+  "total": 369.0,
+  "moving": 283.0,
   "goes_away_today": 343
  },
  "rounded_edges_mm": {
@@ -31,39 +31,36 @@
  },
  "checks": {
   "overlaps_over_mm3": 0.5,
-  "locked_down": {
-   "folding pin / bone left": 0.86,
-   "folding pin / bone right": 0.86
-  },
+  "locked_down": {},
   "locked_folded": {
-   "folding pin / bone left": 0.86,
-   "folding pin / bone right": 0.86
+   "folding pin / bone left": 0.52,
+   "folding pin / bone right": 0.53
   },
   "parts_that_stay_together": {
-   "base and hub / folding pin": 1.66,
-   "bolt / stud": 1.27
+   "base and hub / folding pin": 0.92,
+   "bolt / stud": 0.69
   },
   "bolt_opening_tenths_both_positions": {
    "folding pin / bone left": [
-    0.86,
-    0.0,
+    0.52,
+    150.0,
     0.0
    ],
    "folding pin / bone right": [
-    0.86,
-    0.0,
+    0.53,
+    150.0,
     0.0
    ]
   },
   "swinging_every_5_deg": {
    "folding pin / bone left": [
-    0.87,
-    30.0,
+    0.55,
+    5.0,
     1.0
    ],
    "folding pin / bone right": [
-    0.87,
-    30.0,
+    0.56,
+    5.0,
     1.0
    ]
   },
@@ -215,17 +212,17 @@
   "cocking_23.6Nm": {
    "force_on_the_bolt_N": 1392,
    "slope_pushes_it_out_with_N": 97,
-   "greasy_friction_holds_with_N": 327
+   "greasy_friction_holds_with_N": 223
   },
   "jammed_lever_35.2Nm": {
    "force_on_the_bolt_N": 2077,
    "slope_pushes_it_out_with_N": 145,
-   "greasy_friction_holds_with_N": 488
+   "greasy_friction_holds_with_N": 332
   },
   "knock_55.4Nm": {
    "force_on_the_bolt_N": 3268,
    "slope_pushes_it_out_with_N": 229,
-   "greasy_friction_holds_with_N": 767
+   "greasy_friction_holds_with_N": 523
   },
   "wear_down": {
    "0.5": [

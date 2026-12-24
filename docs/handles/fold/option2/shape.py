@@ -43,7 +43,11 @@ DIM = {
     "bolt_deg_under_neck": 7.0, "nose_tip_r": 13.5, "nose_half": 3.4, "wedge_deg": 4.0, "slope_end_r": 21.0, "bolt_half": 4.0,
     "bolt_wide_from_r": 39.5, "bolt_wide_half": 5.5, "bolt_end_r": 76.0, "rib_out": 8.1, "travel": 6.0, "deeper": 2.0, "notch_pocket": 0.8,
     "notch_r": 1.9, "notch_free": 0.5, "stud_r": 70.0, "stud_d": 6.0, "spring_window": (40.0, 64.5), "spring_window_half": 3.1, "dowel_r": 59.0, "dowel_d": 5.0,
-    "groove_half": (4.05, 6.0), "groove_out": 8.2, "groove_floor_r": 0.8, "rib_chamfer": 0.9,
+    "groove_half": (3.35, 6.0), "groove_out": 8.2, "groove_floor_r": 0.8, "rib_chamfer": 0.9,
+    # front ribs: beside the hub, so the hub presses the bolt between them and not in front of them; a little narrower than the nose,
+    # so a cutter coming from the side reaches the nose and the ribs
+    "rib_from_r": 11.5, "rib_to_r": 39.5, "rib_front_half": 3.3, "rib_front_out": 9.1, "rib_front_round": 1.3, "rib_tip_r": 1.4,
+    "groove_from_r": 8.0, "groove_front_out": 9.2, "groove_front_floor_r": 1.2, "groove_end_r": 1.9,
     # thumb pad
     "pad_r": 4.3, "pad_len": 2.0, "pad_in": 10.5, "pad_out": 14.0, "window_r": 5.0, "scoop_r": 15.0, "scoop_at_r": 58.0, "scoop_bottom": 11.0,
     # screws that clamp bone, core, bone: M5x20, head on the left bone
@@ -262,7 +266,14 @@ def hub_side():
 
 def groove_strips():
     t, e = D_["travel"], D_["bolt_end_r"]
-    return [strip(12, D_["spring_window"][0] + t, D_["groove_half"][0]), strip(D_["bolt_wide_from_r"] - 1.6 - D_["deeper"], e + t + 0.5, D_["groove_half"][1])]
+    k = D_["groove_end_r"]
+    return [strip(D_["groove_from_r"], D_["rib_to_r"] + t + 0.5, D_["groove_half"][0]).buffer(-k, 64).buffer(k, 64), strip(D_["bolt_wide_from_r"] - 1.6 - D_["deeper"], e + t + 0.5, D_["groove_half"][1])]
+
+
+def front_rib():
+    """Side view of the two deep ribs of the bolt."""
+    k = D_["rib_tip_r"]
+    return strip(D_["rib_from_r"], D_["rib_to_r"], D_["rib_front_half"]).buffer(-k, 32).buffer(k, 32)
 
 
 def groove_side():
@@ -272,7 +283,8 @@ def groove_side():
 def foot_web():
     """Side view of the round that joins the hub's sides to the bottom of the base plate, clear of the turning bones."""
     z, k, n = D_["base_z"][0], D_["foot_web_r"], D_["foot_web_len"]
-    return Polygon([M.face_pt(z, 0.03), M.face_pt(z, n), M.face_pt(z, n) - M.S * k, M.face_pt(z, 0.03) - M.S * k])
+    q = Polygon([M.face_pt(z, -1), M.face_pt(z, n), M.face_pt(z, n) - M.S * k, M.face_pt(z, -1) - M.S * k])
+    return big(q.difference(near_bow(17).buffer(0.02)))              # flush with the hub and the plate against the bow
 
 
 def stud_slot(d=0.3):

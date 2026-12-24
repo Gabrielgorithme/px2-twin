@@ -58,5 +58,35 @@
   "change_pct": 15.8,
   "max_disp_mm": 0.146,
   "warnings": []
+ },
+ "block_down": {
+  "key": "496f80155180dc8c",
+  "peak_vm_MPa": 1876.4,
+  "u_knock": 4.079,
+  "u_cocking": 2.366,
+  "peak_at_B": [
+   -318.8,
+   6.0,
+   -7.0
+  ],
+  "converged": false,
+  "change_pct": 47.8,
+  "max_disp_mm": 0.333,
+  "warnings": []
+ },
+ "block_folded": {
+  "key": "33ee3c8454299985",
+  "peak_vm_MPa": 1430.6,
+  "u_knock": 3.11,
+  "u_cocking": 1.804,
+  "peak_at_B": [
+   -318.8,
+   6.0,
+   -7.0
+  ],
+  "converged": false,
+  "change_pct": 38.5,
+  "max_disp_mm": 0.121,
+  "warnings": []
  }
 }

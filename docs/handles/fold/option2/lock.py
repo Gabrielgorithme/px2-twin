@@ -54,13 +54,11 @@ OUT["hand_105N_to_the_hinge_on_the_pad_N"] = round(105 * along, 1)
 area = math.pi * D_["pad_r"] ** 2 + 2 * D_["pad_r"] * D_["pad_len"]
 OUT["skin_drag_on_the_pad_opening_way_N"] = round(0.5 * 5 * 100 / 6000 * area, 1)
 OUT["spring_holds_the_pad_with_N"] = F0
-# friction against the slope, both walls, at the nose and in the groove
+# friction against the slope: at the nose, and once at the groove wall (the ribs reach past the nose, so one wall takes the whole force)
 RN = (D_["nose_tip_r"] + 1.4 + D_["hub_r"]) / 2
-RA, RB = D_["slope_end_r"] + 1.7, 35.0
 for tag, T in (("cocking_23.6Nm", 23.6e3), ("jammed_lever_35.2Nm", 35.2e3), ("knock_55.4Nm", 55.4e3)):
     N = T / RN
-    r1 = N * (RB - RN) / (RB - RA)
-    OUT[tag] = {"force_on_the_bolt_N": round(N), "slope_pushes_it_out_with_N": round(N * KW), "greasy_friction_holds_with_N": round(0.08 * (N + 2 * r1 - N))}
+    OUT[tag] = {"force_on_the_bolt_N": round(N), "slope_pushes_it_out_with_N": round(N * KW), "greasy_friction_holds_with_N": round(0.08 * 2 * N)}
 # wear: how deep the bolt can sink before its square corners meet the pocket, and what play that takes up
 b, h = bolt_side(), hub_side()
 for pos, end, sg in (("down", 0, 1), ("folded", I.FOLD, -1)):

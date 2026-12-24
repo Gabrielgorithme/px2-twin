@@ -2,12 +2,11 @@
 
 Load: the 400 N knock at the grip end (assumed, once, no yield) = 55.4 N m at the folding pin. Cocking (21.5 N m, plus 2.1 for
 the bow's weight = 23.6) runs the same way through the same parts as the folded knock, so its stresses are that solve x 23.6 / 55.4.
-  bone_down      left bone, half the knock, folding way; the bolt presses the upper groove wall in front, the lower one behind
-  bone_folded    same, unfolding way: the walls swap
+  lock_down      left bone with half the bolt, contact with friction 0.1, half the knock at the grip end, folding way
+  lock_folded    same, unfolding way: the bolt presses the lower groove wall
   bone_stop      over-folding knock: the tail on its stop screw in the base plate
   block_down     hub and base plate: bolt on the lower slope of the "down" notch, plate held at its screw seats and top edge
   block_folded   the same with the "folded" notch, plate held at its screw seats and bottom edge
-  bolt           the bolt between the hub's slope and the groove walls
 Run: C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/handles/fold/option2/fe.py [case ...]
 """
 import hashlib
@@ -24,7 +23,6 @@ from tools import fe
 
 W = I.CACHE / "opt2"
 RN = (D_["nose_tip_r"] + 1.4 + D_["hub_r"]) / 2           # middle of the slope on the hub
-RA, RB = D_["slope_end_r"] + 1.7, 35.0                    # where the bolt bears in the grooves
 END = np.array(I.g(I.U_END, 21))
 TK = 400.0 * float(np.linalg.norm(END - P))
 TC = 23.6e3
@@ -44,9 +42,9 @@ def turned(p, on):
     return np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]) @ np.asarray(p, float)
 
 
-def step(name, make):
+def step(name, make, n=1):
     """STEP written once per shape: its bytes are part of the solve's cache key."""
-    src = hashlib.sha256((repr(D_) + (HERE / "shape.py").read_text(encoding="utf-8") + name).encode()).hexdigest()
+    src = hashlib.sha256((repr(D_) + (HERE / "shape.py").read_text(encoding="utf-8") + (HERE / "solids.py").read_text(encoding="utf-8") + name).encode()).hexdigest()
     f, tag = W / f"fe_{name}.step", W / f"fe_{name}.sha"
     if f.exists() and tag.exists() and tag.read_text() == src:
         return str(f)
@@ -54,7 +52,7 @@ def step(name, make):
     b = make()
     S.occ.remove([e for e in S.occ.getEntities(3) if e not in b], recursive=True)
     S.occ.synchronize()
-    assert len(b) == 1, name
+    assert len(b) == n, name
     gmsh.write(str(f))
     gmsh.finalize()
     tag.write_text(src)
@@ -77,22 +75,45 @@ def flat_side(yi, near_pin):
     return fe.fix(sel, "y")
 
 
-def bone_case(name, way):
-    """way +1: knock folds the lowered handle; -1: knock unfolds the folded one (drawn in the lowered pose)."""
+def pair(way):
+    """Left bone and the left half of the bolt, the bolt already touching the groove wall it is pressed on."""
+    occ = S.occ
+    b = S.bone(1)
+    k = S.both(S.bolt(), [(3, occ.addBox(-420, 0, -200, 220, 40, 300))])
+    o = NV * way * (D_["groove_half"][0] - D_["rib_front_half"] + 1e-4)
+    occ.translate(k, o[0], 0, o[1])
+    return b + k
+
+
+def pair_case(name, way, size=0.9):
+    """The lock under the knock, by contact. way +1: knock folds the lowered handle, the hub presses the bolt up against the upper
+    groove wall; -1: it unfolds the folded one (drawn in the lowered pose), bolt on the lower wall."""
     f = knock() * way / 2
-    ym, yi, yg = (D_["bone_in"] + D_["bone_neck_out"]) / 2, D_["bone_in"], D_["groove_out"]
+    ym, yi, yo, h = (D_["bone_in"] + D_["bone_neck_out"]) / 2, D_["bone_in"], D_["groove_front_out"], D_["groove_half"][0]
     h1, h2 = screw_at()[1:]
     k = float((END - h1) @ (h2 - h1)) / float((h2 - h1) @ (h2 - h1))
-    N = TK / 2 / RN
-    r1 = N * (RB - RN) / (RB - RA)                        # in front, and behind the other way: together N on the hub
-    r2 = r1 - N
-    h = D_["groove_half"][0]
-    loads = [fe.force(fe.cyl(v3(c, ym), [0, 1, 0], 2.5, tol=0.05), v3(q)) for c, q in ((h2, f * k), (h1, f * (1 - k)))]
-    loads += [fe.force(wall(RA - 1.7, RA + 1.7, h * way, yi, yg, way), v3(NV * r1 * way)), fe.force(wall(RB - 1.7, RB + 1.7, -h * way, yi, yg, -way), v3(-NV * r2 * way))]
-    # the couple at the grip is exact, so its turning effect is the knock's; what is left over sits on the folding pin
-    fix = [fe.fix(fe.cyl(v3(P, ym), [0, 1, 0], 4.0, tol=0.05), "x", cyl=[v3(P, ym), [0, 1, 0]]), fe.stabilize(v3(I.g(110, 18), yi), "x"),
-           flat_side(yi, P + (-9.2, 0))]
-    return dict(name=name, geometry=step("bone", lambda: S.bone(1, plain=True)), material="7075-T6", fix=fix, loads=loads, h=1.6 if way > 0 else 1.7, converge=True)
+    hold = lambda r: D_["nose_half"] + KW * (r - D_["nose_tip_r"])
+    sh = NV * way * (h - D_["rib_front_half"])
+    # the hub's slope on the lower (down) or upper (folded) side of the nose
+    r0, r1 = D_["nose_tip_r"] + 1.4, D_["hub_r"]
+    n = NV * way * math.cos(math.atan(KW)) + DV * math.sin(math.atan(KW))       # what the hub does to the bolt
+    F = n * TK / 2 / abs(cross(at((r0 + r1) / 2) - P, n))
+    a, b = at(D_["nose_tip_r"], -way * hold(D_["nose_tip_r"])) + sh, at(D_["slope_end_r"], -way * hold(D_["slope_end_r"])) + sh
+    c, lo, hi = (a + b) / 2 + n * 600.0, np.minimum(at(r0, -way * hold(r0)), at(r1, -way * hold(r1))) + sh, np.maximum(at(r0, -way * hold(r0)), at(r1, -way * hold(r1))) + sh
+    nose = {**fe.cyl(v3(c), [0, 1, 0], 600.0, tol=0.05), **fe.box([lo[0] - 0.3, -0.1, lo[1] - 0.3], [hi[0] + 0.3, 6.3, hi[1] + 0.3], centroid=True), "body": 1}
+    loads = [fe.force(fe.cyl(v3(c_, ym), [0, 1, 0], 2.5, tol=0.05, body=0), v3(q)) for c_, q in ((h2, f * k), (h1, f * (1 - k)))] + [fe.force(nose, v3(F))]
+
+    def face(off, side, body, y1, move):
+        s = wall(D_["rib_from_r"], 35.5, off, yi - 0.02, y1, side)
+        c = np.array(s["cyl"][0]) + v3(move)
+        return {**s, "cyl": [c.tolist(), *s["cyl"][1:]], "body": body}
+    con = [fe.contact(face(q * way * D_["rib_front_half"], q * way, 1, yo, sh), face(q * way * h, q * way, 0, yo, (0, 0)), mu=0.1) for q in (1, -1)]
+    end = fe.plane("y", 0.0, body=1)
+    tail = {**fe.box(v3(at(76, 0) - 7, -0.1), v3(at(76, 0) + 7, 8.3), centroid=True), "normal": v3(DV), "body": 1}
+    fix = [fe.fix(fe.cyl(v3(P, ym), [0, 1, 0], 4.0, tol=0.05, body=0), "x", cyl=[v3(P, ym), [0, 1, 0]]), fe.stabilize(v3(I.g(110, 18), yi), "x", body=0),
+           flat_side(yi, P + (-9.2, 0)), fe.fix(end, "y"), fe.fix(tail, "x", rect=[v3(DV), [0.0, 1.0, 0.0]])]
+    return dict(name=name, geometry=step(f"pair{way}", lambda: pair(way), 2), material=["7075-T6", C45], fix=fix, loads=loads, contacts=con, h=1.8, curvature=8,
+                refine=[{"at": v3(at(r, 0), 7.7), "r": 5.5, "h": size} for r in (13, 20, 27, 34)], converge=False)
 
 
 def bone_stop():
@@ -148,28 +169,8 @@ def block_case(name, on):
     return dict(name=name, geometry=step("block", S.fixed_block), material="7075-T6", fix=fix, loads=loads, h=1.8, converge=True)
 
 
-def bolt_case():
-    N = TK / RN
-    r1 = N * (RB - RN) / (RB - RA)
-    r2 = r1 - N
-    h, e = D_["hub_half"], D_["rib_out"]
-    hold = lambda r: D_["nose_half"] + KW * (r - D_["nose_tip_r"])
-    r0, r9 = D_["nose_tip_r"] + 1.4, D_["hub_r"]
-    a, b = at(r0, -hold(r0)), at(r9, -hold(r9))
-    n = -NV * math.cos(math.atan(KW)) 
-    c, lo, hi = (a + b) / 2 - n / np.linalg.norm(n) * 600, np.minimum(a, b) - 0.3, np.maximum(a, b) + 0.3
-    nose = {**fe.cyl(v3(c), [0, 1, 0], 600.0, tol=0.2), **fe.box([lo[0], -h - 1, lo[1]], [hi[0], h + 1, hi[1]], centroid=True)}
-    w = D_["bolt_half"]
-    loads = [fe.force(nose, v3(NV * N))]
-    for s in (1, -1):
-        y0, y1 = sorted((s * (h + 0.01), s * (e + 0.05)))
-        loads += [fe.force(wall(RA - 1.7, RA + 1.7, w, y0, y1, 1), v3(-NV * r1 / 2)), fe.force(wall(RB - 1.7, RB + 1.7, -w, y0, y1, -1), v3(NV * r2 / 2))]
-    fix = fe.stabilize_321(v3(at(75.9, 5), e), v3(at(75.9, -5), e), v3(at(75.9, 0), -e))
-    return dict(name="o2_bolt", geometry=step("bolt", S.bolt), material=C45, fix=fix, loads=loads, h=1.4, converge=True)
-
-
-CASES = {"bone_down": lambda: bone_case("o2_bone_down", 1), "bone_folded": lambda: bone_case("o2_bone_folded", -1), "bone_stop": bone_stop,
-         "block_down": lambda: block_case("o2_block_down", False), "block_folded": lambda: block_case("o2_block_folded", True), "bolt": bolt_case}
+CASES = {"lock_down": lambda: pair_case("o2_lock_down", 1), "lock_folded": lambda: pair_case("o2_lock_folded", -1), "bone_stop": bone_stop,
+         "block_down": lambda: block_case("o2_block_down", False), "block_folded": lambda: block_case("o2_block_folded", True)}
 
 
 def main():
@@ -183,13 +184,25 @@ def main():
         except fe.FEError as err:
             print(n, "FAILED", str(err)[:900], flush=True)
             continue
-        sy = 370.0 if n == "bolt" else 460.0
-        fat = 300.0 if n == "bolt" else 338.0
+        sy, fat = 460.0, 338.0
         pk = float(r.peak_vm)
         out = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         out[n] = {"key": r["key"], "peak_vm_MPa": round(pk, 1), "u_knock": round(pk / sy, 3), "u_cocking": round(pk * TC / TK / fat, 3) if n != "bone_stop" else None,
-                  "peak_at_B": [round(float(v), 1) for v in r.peak_at], "converged": bool(r.converged), "change_pct": round(float(r["change_pct"]), 1),
+                  "peak_at_B": [round(float(v), 1) for v in r.peak_at], "converged": bool(r.converged), "change_pct": None if r.get("change_pct") is None else round(float(r["change_pct"]), 1),
                   "max_disp_mm": round(float(r["max_disp"]), 3), "warnings": [str(w)[:300] for w in (r.warnings or [])]}
+        if n.startswith("lock"):                          # two bodies, two limits: the largest of each
+            q = r.fields()
+            X, vm, body = q["nodes"], q["vm"], np.asarray(q["body"])
+            out[n]["parts"] = {}
+            for i, (part, s1, s2) in enumerate((("bone", 460.0, 338.0), ("bolt", 370.0, 300.0))):
+                nd = np.unique(q["tets"][body == i])
+                t = nd[np.argsort(-vm[nd])[:400]]
+                far = [t[0]]
+                for j in t:
+                    if all(np.linalg.norm(X[j] - X[m]) > 2.0 for m in far) and len(far) < 5:
+                        far.append(j)
+                out[n]["parts"][part] = {"u_knock": round(float(vm[t[0]]) / s1, 3), "u_cocking": round(float(vm[t[0]]) * TC / TK / s2, 3),
+                                         "highest_MPa_at_r_off_y": [[round(float(vm[j]), 0), *(round(float(z), 1) for z in ((X[j][[0, 2]] - P) @ DV, (X[j][[0, 2]] - P) @ NV, X[j][1]))] for j in far]}
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(n, out[n], flush=True)
         print(str(r)[:1800], flush=True)
