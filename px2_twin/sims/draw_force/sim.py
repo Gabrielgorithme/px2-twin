@@ -221,7 +221,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.6.0"  # DRAW-STRETCH: stretch argument (strings that stretch, stretch.py), default None bit-identical. 1.5.0 STR-SEAT: seat arc radius per holder (kink_r, points_seat, hook_seat arguments, px2_twin.core.string_seat); defaults bit-identical; kink_r_mm fields added. 1.4.0 STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
+    version = "1.6.1"  # DRYFIRE-SIGN: nock arc signed in front of the straight line (no drawn state changes). 1.6.0 DRAW-STRETCH: stretch argument (strings that stretch, stretch.py), default None bit-identical. 1.5.0 STR-SEAT: seat arc radius per holder (kink_r, points_seat, hook_seat arguments, px2_twin.core.string_seat); defaults bit-identical; kink_r_mm fields added. 1.4.0 STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput

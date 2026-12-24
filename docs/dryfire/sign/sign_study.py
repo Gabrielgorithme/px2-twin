@@ -4,6 +4,7 @@
     python -m docs.dryfire.sign.sign_study hand      one position past the straight line, worked three ways
     python -m docs.dryfire.sign.sign_study lumped    the load table: old / new, E, cord EA, damping; shots; table step
     python -m docs.dryfire.sign.sign_study locked    second method: free_tip's own string-on-cam geometry, one piece
+    python -m docs.dryfire.sign.sign_study cams      the same with the cam saved in his CAD (d13) and CAM-TRACKS' t5
     python -m docs.dryfire.sign.sign_study chain     the string and cable as chains, limb tip and cam free
 
 Results in sign.json beside this file, one record per run; a record already there is not run again. The setup is
@@ -48,7 +49,36 @@ def unsigned():
         sim._nock_wrap_angle = new
 
 
-def cases() -> None:
+def cam_definition(step: Path, name: str) -> dict:
+    """p2_sized with this cam's mass, axle inertia and centre of mass, as docs/cam_dryproof/price.py does it."""
+    from docs.cam_dryproof.price import props
+    from docs.dryfire.ea_load.ea_load_study import definition
+    from px2_twin.twin import build as B
+
+    d = json.loads(json.dumps(definition(False)))
+    c = d["cam_mass_properties"]
+    rec = json.loads(B._repo_path(c["file"]).read_text(encoding="utf-8"))
+    k = rec["components"][c["component"]]
+    m0, I0, c0 = props("docs/fe/inputs/LeftCam_FLOOR_rampdown.step")  # the cam that record was taken from
+    m1, I1, c1 = props(step)
+    m, com = float(k["mass_g"]), np.array(k["part_frame"]["com_mm"], float)
+    k["mass_g"] = m + m1 - m0
+    k["part_frame"]["com_mm"] = ((m * com + m1 * c1 - m0 * c0) / (m + m1 - m0)).tolist()
+    k["part_frame"]["I_axle_gmm2"] = float(k["part_frame"]["I_axle_gmm2"]) + I1 - I0
+    f = SCR / f"cam_{name}.json"
+    f.write_text(json.dumps(rec), encoding="utf-8", newline="\n")
+    d["cam_mass_properties"]["file"] = str(f.relative_to(REPO)).replace("\\", "/")
+    if d.get("tip_assembly_mass"):
+        d["tip_assembly_mass"]["value"] = float(d["tip_assembly_mass"]["value"]) + m1 - m0
+    print(name, round(m1, 3), "g", round(I1, 1), "g mm2", flush=True)
+    return d
+
+
+CAMS = {"d13": "docs/fe/inputs/LeftCam_2026-12-23_dp4.step", "t5": "scratch/sign/t5.step"}  # the saved cam's export; CAM-TRACKS' shape, copied from its branch
+
+
+def build_case(name: str) -> None:
+    """name: 'E37', 'E35' (today's twin build) or a cam of CAMS at limb E 37."""
     from docs.dryfire.ea_load.ea_load_study import definition, setup_case
     from px2_twin.core.cad_import import load_snapshot
     from px2_twin.sims.draw_force.sim import SIM
@@ -57,35 +87,42 @@ def cases() -> None:
     from px2_twin.sims.shot_dynamics.past_brace import past_wrap_table
     from px2_twin.twin.build import _v, build_design, cam_polylines, string_seats
 
-    SCR.mkdir(parents=True, exist_ok=True)
-    d = definition(False)
+    p = SCR / f"case_{name}.pkl"
+    if p.exists():
+        return
+    t0 = time.time()
+    e = float(name[1:]) if name[0] == "E" else 37.0
+    d = definition(False) if name[0] == "E" else cam_definition(CAMS[name], name)
     nut, lky = string_seats(d)["nut"], float(_v(d, "length_kink_y"))
-    for e in (37.0, 35.0):
-        p = SCR / f"case_E{e:g}.pkl"
-        if p.exists():
-            continue
-        t0 = time.time()
-        c = setup_case(d, e)
-        s, ps = c["setup"], c["poses"]
-        fam, b = s.family, family_beta(s.family)
-        c["dry"] = {"new": c.pop("tab"), "fine": past_wrap_table(fam, b, s.cam_polyline, ps, s_min=-80.0, s_step_near=0.5)}
-        c["shot"] = {"new": build_wrap_table(fam, b, s.cam_polyline)}
-        with unsigned():
-            c["dry"]["old"] = past_wrap_table(fam, b, s.cam_polyline, ps, s_min=-80.0)
-            c["shot"]["old"] = build_wrap_table(fam, b, s.cam_polyline)
-        des = build_design(d)
-        des.limbs_strings.E_GPa = e
-        cad = load_snapshot(_v(d, "cad_snapshot"))
-        polys = cam_polylines(d, des)
-        _, pr = SIM.solve_at_string_x(des, cad, [c["x_l"]], kink_y=nut.kink_y_B, length_kink_y=lky, cam_polylines=polys,
-                                      kink_r=nut.kink_r_mm)
-        c["ft"] = make_case(s, des, cad, polys, pr[0], c["x_l"], c["e_shot"], (nut.kink_y_B, nut.kink_r_mm))
-        p.write_bytes(pickle.dumps(c))
-        print(p.name, f"{time.time() - t0:.0f} s", flush=True)
+    c = setup_case(d, e)
+    s, ps = c["setup"], c["poses"]
+    fam, b = s.family, family_beta(s.family)
+    c["dry"] = {"new": c.pop("tab")}
+    c["shot"] = {"new": build_wrap_table(fam, b, s.cam_polyline)}
+    if name[0] == "E":
+        c["dry"]["fine"] = past_wrap_table(fam, b, s.cam_polyline, ps, s_min=-80.0, s_step_near=0.5)
+    with unsigned():
+        c["dry"]["old"] = past_wrap_table(fam, b, s.cam_polyline, ps, s_min=-80.0)
+        c["shot"]["old"] = build_wrap_table(fam, b, s.cam_polyline)
+    des = build_design(d)
+    des.limbs_strings.E_GPa = e
+    cad = load_snapshot(_v(d, "cad_snapshot"))
+    polys = cam_polylines(d, des)
+    _, pr = SIM.solve_at_string_x(des, cad, [c["x_l"]], kink_y=nut.kink_y_B, length_kink_y=lky, cam_polylines=polys,
+                                  kink_r=nut.kink_r_mm)
+    c["ft"] = make_case(s, des, cad, polys, pr[0], c["x_l"], c["e_shot"], (nut.kink_y_B, nut.kink_r_mm))
+    p.write_bytes(pickle.dumps(c))
+    print(p.name, f"{time.time() - t0:.0f} s", flush=True)
 
 
-def load(e: float) -> dict:
-    return pickle.loads((SCR / f"case_E{e:g}.pkl").read_bytes())
+def cases() -> None:
+    SCR.mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(2) as ex:
+        list(ex.map(build_case, ("E37", "E35", *CAMS)))
+
+
+def load(e: float, cam: str | None = None) -> dict:
+    return pickle.loads((SCR / f"case_{cam or f'E{e:g}'}.pkl").read_bytes())
 
 
 def whole(model):
@@ -104,7 +141,7 @@ def one(j: dict) -> dict:
     from px2_twin.sims.shot_dynamics.model import Fields
     from px2_twin.sims.shot_dynamics.past_brace import fields_past_brace
 
-    t0, c = time.time(), load(j["E"])
+    t0, c = time.time(), load(j["E"], j.get("cam"))
     s, ea, z, g = c["setup"], j["ea"] * 1e3, j["zeta"], j.get("gr", 0.0) * GRAIN_G
     if j["kind"] == "shot":
         r = model.simulate(Fields(s.family, ea, s.cam_polyline, wrap_table=c["shot"][j["arc"]]), g, c["e_shot"], c["x_l"],
@@ -143,7 +180,10 @@ def groups() -> dict[str, list[dict]]:
             for gr in (190.0, 250.0, 400.0)]
     lum += [dict(kind="shot", arc="new", E=37.0, ea=222.5, zeta=z, gr=190.0) for z in (0.025, 0.1)]
     b = dict(E=37.0, zeta=0.05)
-    return dict(lumped=lum,
+    cams = [dict(b, kind="dry", arc=a, ea=EA_DESIGN, cam=c, zeta=z) for c in CAMS for a in ("old", "new") for z in (0.05, 0.025)]
+    cams += [dict(b, kind="shot", arc=a, ea=222.5, gr=190.0, cam=c) for c in CAMS for a in ("old", "new")]
+    cams += [dict(b, kind="free", n=16, ea=EA_DESIGN, cam=c, zeta=z) for c in CAMS for z in (0.05, 0.025)]
+    return dict(lumped=lum, cams=cams,
                 locked=[dict(b, kind="locked", n=1, ea=ea, dt=0.5) for ea in (EA_DESIGN, 222.5)],
                 chain=[dict(b, kind="free", n=n, ea=EA_DESIGN) for n in (1, 8, 16, 24)]
                 + [dict(b, kind="free", n=16, ea=EA_DESIGN, zeta=z) for z in (0.025, 0.1)]
