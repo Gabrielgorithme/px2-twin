@@ -5,8 +5,8 @@ State: trigger pulled, string still back on the nut, bolt on, lever home. Frame 
 ## What the positions say
 | Fact | Value | Label |
 |---|---|---|
-| Lever meets the bolt | at 10.4° (home is 7.0°, rear stop 139.7°) | CAD geometry, nominal |
-| What meets it | the carriage's middle spacer, from below, under the front of the shaft | CAD geometry |
+| Lever meets the bolt | at 10.5° (250 gr), 11.5° (154 and 190 as drawn), 12.0° (400); the twin uses 10.4° for all. Home is 7.0°, the rear stop 139.7° | CAD geometry, nominal |
+| What meets it | the carriage's middle spacer, from below, under the front of the shaft or the point | CAD geometry |
 | String now / the bolt's front end | x -183 / -3 to 12 (400 to 250 gr) | twin / drawn bolts |
 | String's farthest forward, a shot with a 250 gr bolt | x -27 | simulated |
 | String's farthest forward, no bolt (dry fire) | x +114, about 100 past the body's front | simulated |

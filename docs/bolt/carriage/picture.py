@@ -31,7 +31,7 @@ def main():
     rows = R["meet_pose"]
     x, tilt = rows["rear_pin_x"], rows["tilt_deg"]
     assert abs(clearance_mm(x, 6.0, tilt)) < 0.05
-    car = unary_union([G.section(n, y) for n in c["nodes"] for y in (-7.0, 0.0, 7.0)])
+    car = unary_union([G.section(n, y) for n in c["nodes"] for y in (-9.5, -5.1, 0.0, 5.1, 9.5)])
     car = affinity.rotate(affinity.translate(car, x - o["origin_B"][0], 6.0 - o["origin_B"][2]), tilt - o["angle_deg"], origin=(x, 6.0))
     body = G.section("SliderBody_MidPlateV2#1", 5.0)
     nut = unary_union([G.section(n, 2.2) for n in G.map["parts"]["nut"]["nodes"]])
@@ -53,8 +53,8 @@ def main():
     ax.annotate("string, still pulled back", (-183.2, 26), (-165, 52), **kw)
     ax.annotate("the bolt", (-95, 28.6), (-95, 43), color="#2f6db3", **kw)
     ax.annotate("the carriage\nhits the bolt here", (rows["touch_x"], 23.5), (-30, 47), color="#b3541a", fontweight="bold", **kw)
-    ax.annotate("", (-150, -22), (-20, -22), arrowprops=dict(arrowstyle="-|>", lw=3, color="#b3541a"))
-    ax.text(-85, -33, "it has to come all the way back here to hold the string", fontsize=15, ha="center", color="#b3541a")
+    ax.annotate("", (-178, -22), (-20, -22), arrowprops=dict(arrowstyle="-|>", lw=3, color="#b3541a"))
+    ax.text(-99, -33, "it has to come all the way back here to hold the string", fontsize=15, ha="center", color="#b3541a")
     ax.set_title("With a bolt on, the lever cannot take the string back", fontsize=21, fontweight="bold", pad=12)
     ax.set_xlim(-222, 28)
     ax.set_ylim(-38, 63)
