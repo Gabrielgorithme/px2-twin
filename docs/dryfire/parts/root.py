@@ -38,7 +38,7 @@ def case(name, p, h=0.35, Ts=5050.0, h_root=0.0, tip=False):
     ct, cb = K + (rs + 1.5) * D, K - (rs + 1.5) * D
     P = Ts * (20.0 - zm) / (2 * (rs + 1.5))
     d3 = [D[0], D[1], 0.0]
-    return dict(name=name, geometry={"py": "docs.dryfire.parts.root:build", "args": p, "cache_tag": "r6" if (p.get("corner") or {}).get("r_edge", 1.5) else "r8"}, material="7075-T6", h=2.0, curvature=0, clamp_skip=1.4, converge=False,
+    return dict(name=name, geometry={"py": "docs.dryfire.parts.root:build", "args": p, "cache_tag": "r6" if (p.get("corner") or {}).get("r_edge", 1.5) else "r9"}, material="7075-T6", h=2.0, curvature=0, clamp_skip=1.4, converge=False,
                 second_order_linear=1, high_order_optimize=0, peak_in={"box": [[-223.5, 10.3, 14.5], [-215, 18, 23.1]]},
                 refine=[dict(at=[-220.0, 10.6, 17.5], r=1.0, h=h)] * tip + [dict(at=[-215.8, 20.2, 18.2], r=1.2, h=h_root)] * bool(h_root) + [dict(at=[-218.9, 12.5, 18.6], r=3.0, h=h), dict(at=[-216, 13, 17.5], r=7.0, h=1.0), dict(at=[K[0], K[1], 14.0], r=9.0, h=1.2)],
                 fix=[fe.fix(fe.plane("y", G.Y_SYM), "y"), fe.fix({"plane": ["y", 10.5], "box": [[-251, 10.4, 13.0], [-224.5, 10.6, 23.5]]})],

@@ -1,10 +1,10 @@
 {
  "label": "simulated (mesh distances, twin mesh set px2_2026-12-21 and the twin's dry-fire cycle)",
  "added_metal": {
-  "points": 5613,
+  "points": 5621,
   "box_B": [
    [
-    -221.2,
+    -221.39,
     -52.48,
     6.4
    ],
@@ -19,64 +19,73 @@
  "at_rest": [
   [
    "M6 Nut#1",
+   0.0,
+   [
+    -194.39,
+    35.24,
+    8.34
+   ]
+  ],
+  [
+   "M6 Washer#1",
    0.01,
    [
-    -193.61,
-    33.86,
-    6.4
+    -187.43,
+    41.53,
+    8.91
    ]
   ],
   [
    "M6 Nut#2",
    0.01,
    [
-    -193.61,
-    -33.96,
-    6.4
-   ]
-  ],
-  [
-   "M6 Washer#1",
-   0.04,
-   [
-    -192.35,
-    34.77,
-    8.86
+    -187.43,
+    -41.63,
+    8.91
    ]
   ],
   [
    "M6 Washer#2",
-   0.04,
+   0.01,
    [
-    -189.39,
-    -34.47,
-    8.86
+    -187.43,
+    -41.63,
+    8.91
    ]
   ],
   [
    "HandleLeft#1",
-   0.34,
+   0.27,
    [
-    -221.18,
-    10.73,
-    18.48
+    -221.39,
+    10.62,
+    20.53
    ]
   ],
   [
    "HandleRight#1",
-   0.34,
+   0.33,
    [
-    -221.18,
-    -10.83,
-    18.48
+    -221.2,
+    -10.82,
+    19.25
+   ]
+  ],
+  [
+   "SliderBody_MidPlate2#1",
+   0.47,
+   [
+    -221.16,
+    10.74,
+    16.7
    ]
   ],
   [
    "LoadCableP_ext#1",
-   0.53,
+   0.52,
    [
-    -182.22,
-    44.98,
+    -180.35,
+    44.77,
     18.0
    ]
   ],
@@ -84,18 +93,18 @@
    "LoadCableM_ext#1",
    0.53,
    [
-    -181.63,
-    -45.13,
+    -178.83,
+    -42.79,
     18.0
    ]
   ],
   [
-   "SliderBody_MidPlate2#1",
+   "SliderBody_MidPlate2#2",
    0.53,
    [
-    -218.96,
-    10.87,
-    17.47
+    -221.16,
+    -10.84,
+    16.7
    ]
   ],
   [
@@ -109,20 +118,11 @@
   ],
   [
    "SliderBody_OutPlateV2#1",
-   0.58,
+   0.55,
    [
-    -214.95,
-    12.82,
-    17.56
-   ]
-  ],
-  [
-   "SliderBody_MidPlate2#2",
-   0.6,
-   [
-    -218.96,
-    -10.97,
-    17.47
+    -214.49,
+    12.99,
+    17.53
    ]
   ]
  ],
@@ -147,11 +147,11 @@
     "cable_secondary_right",
     1.79,
     "shape, radius 1.5 taken off",
-    280,
-    "after_shot.ring_down",
+    70,
+    "draw.draw",
     [
-     -185.48,
-     -29.7,
+     -179.38,
+     -35.27,
      18.0
     ]
    ],
@@ -159,11 +159,11 @@
     "cable_secondary_left",
     1.79,
     "shape, radius 1.5 taken off",
-    326,
-    "after_shot.ring_down",
+    220,
+    "launch.launch",
     [
-     -178.75,
-     35.38,
+     -184.62,
+     29.78,
      18.0
     ]
    ],
@@ -196,6 +196,20 @@
     "return.rest"
    ],
    [
+    "TriggerLeft#1",
+    6.97,
+    "trigger",
+    116,
+    "latch.close"
+   ],
+   [
+    "TriggerRight#1",
+    7.04,
+    "trigger",
+    116,
+    "latch.close"
+   ],
+   [
     "2x2 Oblong Slider_RearPin_D5#1",
     7.74,
     "cushion_rear",
@@ -210,24 +224,10 @@
     "latch.pull_away"
    ],
    [
-    "TriggerLeft#1",
-    7.93,
-    "trigger",
-    116,
-    "latch.close"
-   ],
-   [
-    "TriggerRight#1",
-    8.02,
-    "trigger",
-    116,
-    "latch.close"
-   ],
-   [
     "Sear#1",
-    9.27,
+    9.24,
     "sear",
-    115,
+    116,
     "latch.close"
    ],
    [

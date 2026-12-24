@@ -1,6 +1,6 @@
 """DRYFIRE-PARTS: the +y half of the Tensioner with a wider knob slot, larger nose, deeper wing and larger rear corner, built on
 his CAD's STEP of 12-23 (docs/cad/DRYFIRE-GAINS/Tensioner_c325.step), and the knob joint with an ISO 7379 shoulder screw.
-Frame B, mm. Numbers of today's sketch read off that STEP: slot centres F, C, L; radii 3.05 (slot), 10 (F, C), 10.45 (L).
+Frame B, mm. Numbers of today's sketch read off that STEP: slot centres F, C, L; radii 3.05 (slot), 10 (F, C), 10.452 (L).
 
 p (all optional): rs slot half width; rn nose radius about F; rc, rl about C, L; drop: wing's underside lower by this;
 corner: None (today's R3.25) or dict(R=..., dip=...): see rear_corner."""
@@ -51,7 +51,7 @@ def front_blend(rn, rb):
     return c, c - rb * n, F + rn * n
 
 
-def outline(rn=10.0, rc=10.0, rl=10.45, blend=0.0):
+def outline(rn=10.0, rc=10.0, rl=10.45192, blend=0.0):
     """[(kind, points)] counter-clockwise: front edge, nose, top, round about L, rear edge, closing lines inside the old wing."""
     cs = [(P0, 0.0), (F, rn), (C, rc), (L, rl)]
     seg, last = [], None
@@ -190,7 +190,7 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     x2 = c[0] + math.sqrt(R * R - (cy - 10.5) ** 2) if dip else c[0]
     t2 = np.array([x2, 10.5])
     o = 0.3                                                      # the new piece overlaps the rest by this much, inside the metal
-    up, inn = REAR[0] + e * ((16.1 + o - REAR[0][1]) / e[1]), -212.0
+    up, inn = REAR[0] + e * ((16.1 + o - REAR[0][1]) / e[1]), -210.0 if under and not r_edge else -212.0
     # keep y >= 10.5 for the refill; the dip is cut afterwards
     q0, q1, q2 = np.array([t2[0], 10.5 - o]), np.array([inn + o, 10.5 - o]), np.array([inn + o, 16.1 + o])
     prof = [("line", (t2, q0)), ("line", (q0, q1)), ("line", (q1, q2)), ("line", (q2, up)), ("line", (up, t1)), ("arc", (t1, c, t2))]
@@ -215,6 +215,11 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     late = under and not r_edge                                  # sharp lower edge: the space under it is cut once the corner is in place
     if not late:
         pr, _ = occ.cut(pr, void)
+    else:                                                        # the 0.3 mm of overlap must not show under the block's rounded underside
+        tail = [(3, occ.addBox(-240, -1, 0, 240 + RAMP[0], 30, 30))]
+        tail, _ = occ.cut(tail, [(3, occ.addCylinder(RAMP[0], -1, RAMP[1], 0, 30, 0, RAMP[2]))])
+        strip, _ = occ.cut([(3, occ.addBox(-230, 9.0, 5, 30, 1.5, 12.9))], tail)
+        pr, _ = occ.cut(pr, strip)
     occ.synchronize()
     def round_edge(v):
         """The chain of edges under and behind the round: on the rear profile, facing down or in."""
@@ -237,7 +242,8 @@ def rear_corner(gmsh, w, R, dip=0.0, r_edge=1.5, ramp=True, rcove=1.5, low=0.0, 
     w, _ = occ.cut(w, b)
     w = sorted(w, key=lambda q: -occ.getMass(*q))[:1]            # the old corner itself can come back as a loose piece
     w, _ = occ.fuse(w, pr)
-    if late:
+    if late:                                                     # beside the block only: its own underside (y < 10.5) stays
+        void, _ = occ.intersect(void, [(3, occ.addBox(-240, 10.5, 0, 60, 20, 30))])
         w, _ = occ.cut(w, void)
     if dip:
         w, _ = occ.cut(w, [(3, occ.addCylinder(c[0], c[1], 5.0, 0, 0, 25.0, R))])
@@ -253,8 +259,8 @@ def root_round(occ, R):
     one, tangent to both, between today's rear and front edges, side faces flush with them (the 1 x 45 deg edges are filled there)."""
     yc = 16.5 + math.sqrt((R + 3) ** 2 - (R - 2) ** 2)
     t = np.array([16.5, 20.0]) + 3 * np.array([yc - 16.5, R - 2]) / (R + 3)
-    p = [occ.addPoint(-222.0, y, z) for y, z in ((15.0, 21.0), t, (yc, 18.0 + R), (yc, 18.0), (yc, 16.2), (15.0, 16.2))]
-    c = [occ.addLine(p[0], p[1]), occ.addCircleArc(p[1], p[2], p[3]), occ.addLine(p[3], p[4]), occ.addLine(p[4], p[5]), occ.addLine(p[5], p[0])]
+    p = [occ.addPoint(-222.0, y, z) for y, z in ((15.6, 21.0), t, (yc, 18.0 + R), (yc, 18.0), (yc, 16.2), (17.5, 16.2), (17.5, 18.2), (15.6, 18.2))]
+    c = [occ.addLine(p[0], p[1]), occ.addCircleArc(p[1], p[2], p[3]), *[occ.addLine(p[i], p[(i + 1) % 8]) for i in range(3, 8)]]
     s = [e for e in occ.extrude([(2, occ.addPlaneSurface([occ.addCurveLoop(c)]))], 40.0, 0, 0) if e[0] == 3]
     at = lambda q, d, y: q + d * ((y - q[1]) / d[1])  # noqa: E731
     e, f = REAR[1] - REAR[0], FRONT[1] - FRONT[0]
@@ -278,7 +284,7 @@ def tidy(gmsh, keep):
     occ.synchronize()
 
 
-def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, top_r=0.0, plain=False, rtop=0.0):
+def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, top_r=0.0, plain=False, rtop=0.0):
     """dimtags of the half part. relief: pocket this deep in the underside over the SafetyBolt's end. top_r: see root_round.
     rtop: round on the slot's top edge, in place of the cham x 45 deg one. plain: his CAD's shape untouched."""
     occ = gmsh.model.occ

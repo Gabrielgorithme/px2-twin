@@ -1,6 +1,48 @@
 {
  "label": "simulated (mesh distances, twin mesh set px2_2026-12-21)",
  "joint": {
+  "knob": [
+   [
+    "LoadCableP_ext#1",
+    0.0,
+    [
+     -182.1,
+     39.8,
+     21.0
+    ],
+    "today's place"
+   ],
+   [
+    "SliderBody_OutPlateV2#1",
+    17.19,
+    [
+     -201.4,
+     29.7,
+     18.0
+    ],
+    "slot's far end"
+   ],
+   [
+    "SliderBody_OutPlateV2#1",
+    17.88,
+    [
+     -190.0,
+     30.4,
+     18.0
+    ],
+    "today's place"
+   ],
+   [
+    "SafetyBolt#1",
+    18.04,
+    [
+     -204.1,
+     30.2,
+     18.0
+    ],
+    "slot's far end"
+   ]
+  ],
   "screw head": [
    [
     "LoadCableP_ext#1",

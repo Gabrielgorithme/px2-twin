@@ -170,10 +170,11 @@ CASES = {
 PICKED = dict(shape=dict(rs=4.05, rn=14.0, drop=4.0, blend=8.0, relief=0.6, top_r=4.0,
                          corner=dict(R=6.0, dip=0.5, r_edge=1.0, under=dict(slope=0.5, Rc=4.0, rise=0.35, zt=17.88))), zt=23.0, ls=16.0, kc=0.5, tag="v5", root=True)
 CASES |= {"pick": dict(PICKED, hk=0.75), "pick_fine": dict(PICKED, h=0.3, hc=0.26, hk=0.65), "pick_5350": dict(PICKED, hk=0.75, Ts=5350.0), "pick_wrap": dict(PICKED, hk=0.75, wrap=True)}
-NEW = dict(PICKED, shape=dict(PICKED["shape"], rtop=1.0, corner=dict(PICKED["shape"]["corner"], r_edge=0)), hk=0.75, tag="v6")
+NEW = dict(PICKED, shape=dict(PICKED["shape"], rtop=1.0, corner=dict(PICKED["shape"]["corner"], r_edge=0)), hk=0.75, tag="v7")
 TIP_ = lambda **k: dict(NEW, tip=True, root=False, shape={a: b for a, b in NEW["shape"].items() if a != "corner"}, **k)  # noqa: E731
-CASES |= {"new_wrap": dict(NEW, wrap=True, knob_r=8.0), "new_cos": dict(NEW, knob_r=8.0), "tip15_wrap": TIP_(wrap=True), "tip16_wrap": TIP_(wrap=True, knob_r=8.0)}
-PICK = "pick"
+CASES |= {"fit_wrap": dict(NEW, wrap=True, knob_r=8.0), "fit_cos": dict(NEW, knob_r=8.0), "fit_fine": dict(NEW, wrap=True, knob_r=8.0, h=0.3, hc=0.26, hk=0.65),
+          "fit_5350": dict(NEW, wrap=True, knob_r=8.0, Ts=5350.0), "tip15_wrap": TIP_(wrap=True), "tip16_wrap": TIP_(wrap=True, knob_r=8.0)}
+PICK = "fit_wrap"
 
 
 def main():
