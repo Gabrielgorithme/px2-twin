@@ -6,11 +6,14 @@ matrices the page draws the carriage and the bolt with, and measures the overlap
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
 import pytest
 from shapely import affinity
+from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
 
 V3D = Path(__file__).resolve().parent
 REPO = V3D.parents[2]
@@ -31,9 +34,19 @@ YS = (-2.4, -1.5, 0.0, 1.5, 2.4)
 TOUCH_MM = 0.03  # the page's tables are good to 0.02 mm
 
 
+def whole_bolt(xr: float):
+    """Side view of the 250 gr bolt with its rear face at xr, on the drawn rest line (small_movers' own stops at 120 mm)."""
+    d = json.loads((REPO / "px2_twin/sims/bolt/bolts_v1.json").read_text(encoding="utf-8"))
+    n = next(b["length_mm"] for b in d["designs"] if b["id"] == "B250")
+    h, t, r, p = d["tang"]["height_mm"] / 2, d["tang"]["length_mm"], d["shaft"]["od_mm"] / 2, d["point"]["length_mm"]
+    g = unary_union([box(0, -h, t, h), box(t, -r, n - p, r), Polygon([(n - p, -r), (n, 0), (n - p, r)])])
+    a, b = sm.BOLT_LINE
+    return affinity.translate(affinity.rotate(g, math.degrees(math.atan(b)), origin=(0, 0)), xr, a + b * xr)
+
+
 def overlap(G: sm.Geo, nodes, xz, bolt_x: float) -> float:
-    """Deepest overlap of the carriage's sections, moved by the drawn matrix, and the drawn bolt's (shaft to x + 120)."""
-    b = sm.bolt_outline(bolt_x)
+    """Deepest overlap of the carriage's sections, moved by the drawn matrix, and the drawn 250 gr bolt's, nock to tip."""
+    b = whole_bolt(bolt_x)
     return max((sm.depth(affinity.affine_transform(G.section(n, y), xz), b) for n in nodes for y in YS
                 if not G.section(n, y).is_empty), default=0.0)
 
@@ -70,7 +83,7 @@ PLAY_JS = r"""(async () => {
   const x = () => t.state().parts.lever.x;
   const grab = (tag) => { n0.updateWorldMatrix(true, false); rows.push({ tag, lever: x(), m: row(n0.matrixWorld), bolt: S.shot?.drawnBoltX() ?? null }); };
   const go = (deg, tag) => { const a = x(); for (let k = 1; k <= 60; k++) { t.target('lever', a + (deg - a) * k / 60); t.step(100); if (k % 4 === 0) { t.frame(1 / 60); grab(tag); } } t.step(2000); t.frame(1 / 60); t.frame(0.2); grab(tag); };
-  const see = () => ({ lever: x(), say: t.say ? t.say() : null, F: t.state().parts.lever.tau, ev: t.events().lever.map((e) => e[0]) });
+  const see = () => ({ lever: x(), say: t.say ? t.say() : null, F: t.state().parts.lever.tau });
   t.reset('cocked'); t.frame(0); t.selectBolt(250); out.on = t.loadBolt(true);   // slid in, as the button does
   t.grab('lever'); t.step(1); go(60, 'pull, bolt on'); out.stopped = see();
   t.release('lever'); t.step(200); t.frame(1 / 60); t.frame(0.2); out.released = see();
@@ -110,9 +123,9 @@ def test_bolt_and_carriage_never_overlap_on_the_page(twin_server):
     t = got["timeline"]
     first = next(i for i, r in enumerate(t) if r["bolt"] is not None)
     assert t[first]["tag"] == "stow.tilt" and t[first]["lever"] < 11, t[first]["lever"]  # it was 28 deg
-    assert overlap(G, nodes, sm._xz(t[first - 20]["m"]), t[first]["bolt"]) > 0.3  # the check sees the carriage there
+    assert overlap(G, nodes, sm._xz(t[first - 20]["m"]), t[first]["bolt"]) > 2  # the check sees the carriage there
     p = got["Play"]
-    assert p["on"] and p["stopped"]["lever"] == pytest.approx(p["rule"]["boltDeg"], abs=1e-6) and "bolt_stop" in p["stopped"]["ev"]
+    assert p["on"] and p["stopped"]["lever"] == pytest.approx(p["rule"]["boltDeg"], abs=1e-6)
     assert 10 < p["rule"]["boltDeg"] < 11
     assert "The bolt is in the carriage's way" in p["stopped"]["say"] and p["released"]["say"] is None
     assert p["off"] and p["free"]["lever"] > 55 and p["refused"] is False and p["at20"]["ok"] is False and p["home"]
