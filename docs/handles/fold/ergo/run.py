@@ -1,4 +1,4 @@
-"""HANDLE-ERGO: every case of the arm model -> cases.json. --more and --third: cases2.json, cases3.json. Up to 4 processes, about 0.2 GB each.
+"""HANDLE-ERGO: every case of the arm model -> cases.json. --more, --third, --fourth: cases2, 3, 4.json. Up to 4 processes, about 0.2 GB each.
 Here:      python docs/handles/fold/ergo/run.py [--only main]
 On Winder: python -m tools.fe.pyjob docs/handles/fold/ergo/run.py --peak-gb 1 --code docs/handles --out docs/handles/fold/ergo/cases.json
 """
@@ -92,9 +92,17 @@ def third():
     return c
 
 
+def fourth():
+    """Fourth batch: DGUV's own red limits for the forearm's turn, 40 deg palm down and 55 palm up, instead of 60 both ways."""
+    return [dict(group="turn DGUV", posture=p, dguv=1, **k) for p in FREE
+            for k in (*[dict(fold=f) for f in (130, 150, 165, 180)], dict(hold="today"))]
+
+
 def one(c):
     A.ANG.update(A.GREEN if "green" in c else dict(rad=15.0, uln=25.0, flex=45.0, ext=50.0))
     A.ANG["pron"] = A.ANG["sup"] = float(c.get("turn", 60))
+    if "dguv" in c:
+        A.ANG.update(pron=40.0, sup=55.0)
     A.NEUTRAL, A.MAX["rad"], A.MAX["uln"], A.SHARE_OK = c.get("neutral", 70.0), c.get("wrist", 8.0), 7.5, c.get("ok", 0.5)
     A.COM_DOWN = np.array([-228.1 + c.get("comx", 0), 0.0, 2.3])
     kw = {}
@@ -138,7 +146,7 @@ def one(c):
 
 
 if __name__ == "__main__":
-    batch = {"--more": (more, "cases2.json"), "--third": (third, "cases3.json")}
+    batch = {"--more": (more, "cases2.json"), "--third": (third, "cases3.json"), "--fourth": (fourth, "cases4.json")}
     make, name = next((v for k, v in batch.items() if k in sys.argv), (cases, "cases.json"))
     cs = make()
     if "--only" in sys.argv:

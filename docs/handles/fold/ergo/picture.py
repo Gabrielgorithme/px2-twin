@@ -36,13 +36,13 @@ def place(geom, R, G, at):
 
 def scene(ax, fold, c, title, colour):
     g = c["geom"]
-    R = np.array(g["R9"]).reshape(3, 3)
+    R = np.array(g["R"]).reshape(3, 3)
     G, ax_g = A.handle(fold)
     at = np.array(g["hand"])
-    for shape, col, z in ((I.body(46), BOW, 2), (I.arm_at(-103), ARM, 3), (I.fold(I.unary_union([I.grip_outline(), I.neck_outline()]), fold), WOOD, 5)):
+    for shape, col, z in ((I.body(46), BOW, 2), (I.arm_at(-98), ARM, 3), (I.fold(I.unary_union([I.grip_outline(), I.neck_outline()]), fold), WOOD, 5)):
         for q in place(shape, R, G, at):
             ax.fill(q[:, 0], q[:, 1], fc=col, ec="#6b7178", lw=1, zorder=z)
-    k = c["i103"]
+    k = c["lever_i"]
     for s, e, w, h, z, col in ((g["lever_shoulder"], g["lever_elbow"][k], g["lever_wrist"][k], g["lever_hand"][k], 1, SKIN2),
                                (g["hold_shoulder"], g["hold_elbow"], g["hold_wrist"], g["hand"], 6, SKIN)):
         s, e, w, h = [np.array(q)[[0, 2]] for q in (s, e, w, h)]
@@ -66,24 +66,27 @@ def scene(ax, fold, c, title, colour):
 
 
 def main():
-    fig, axs = plt.subplots(3, 1, figsize=(7.2, 15.2), dpi=100, gridspec_kw=dict(height_ratios=[1, 1, .52], left=.0, right=1, top=.945, bottom=.075, hspace=.03))
-    fig.text(.5, .985, RES["picture"]["headline"], ha="center", va="top", fontsize=22, weight="bold", color=INK)
+    fig, axs = plt.subplots(3, 1, figsize=(7.2, 14.6), dpi=100, gridspec_kw=dict(height_ratios=[1, 1, .52], left=.0, right=1, top=.955, bottom=.06, hspace=.03))
+    fig.text(.5, .985, RES["picture"]["headline"], ha="center", va="top", fontsize=19, weight="bold", color=INK)
     for ax, s in zip(axs, RES["picture"]["scenes"]):
         scene(ax, s["fold"], s, s["title"], {"good": GOOD, "bad": BAD}[s["tone"]])
     ax = axs[2]
-    ax.set_position([.09, .085, .86, .2])
+    ax.set_position([.14, .06, .82, .2])
     x, y = np.array(RES["picture"]["curve"]).T
     lo, hi = RES["band_deg"]
     ax.axvspan(lo, hi, color="#d9efe2", zorder=0)
     ax.plot(x, y, color=INK, lw=3.5)
+    ax.text(112, .72, "hands\nmeet", fontsize=15, color=BAD, ha="left", va="top")
     ax.text((lo + hi) / 2, .97, RES["picture"]["band_words"], transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=17, color=GOOD, weight="bold")
-    ax.set_yticks([min(y) + .04 * np.ptp(y), max(y) - .04 * np.ptp(y)], ["easy", "hard"], fontsize=17)
-    ax.set_ylim(min(y) - .08 * np.ptp(y), max(y) + .35 * np.ptp(y))
+    ax.axhline(1, color=BAD, lw=2, ls=(0, (4, 3)))
+    ax.set_yticks([0, 1], ["easy", "limit"], fontsize=17)
+    ax.set_ylim(0, 1.6)
+    ax.set_xlim(108, 202)
     ax.set_xticks([120, 140, 160, 180], ["120°", "140°", "160°", "180°"], fontsize=17)
     ax.set_xlabel("how far the handle folds", fontsize=17)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-    out = I.ROOT / "docs/cards/HANDLE-ERGO_angle.png" if (HERE.parent / "interface.py").exists() else HERE.parents[2] / "cards/HANDLE-ERGO_angle.png"
+    out = HERE.parents[2] / "cards/HANDLE-ERGO_angle.png"
     fig.savefig(out, facecolor="white")
     print(out)
 
