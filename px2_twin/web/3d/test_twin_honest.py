@@ -149,7 +149,7 @@ def test_stress_pictures_say_what_they_leave_out():
             assert "judged" not in f, f["id"]
     assert {f["id"] for f in fs if "judged" in f and f["allowable_MPa"] == 338.0} == {"Tensioner/shot_190gr_1349N_b", "Tensioner/latched_578N_b"}
     lip = next(f for f in fs if f["part"].startswith("CableKnob"))["judged"]["note"]
-    assert "u 0.79" in lip and "u 1.01" in lip
+    assert "u 0.78" in lip and "u 1.03" in lip  # DRYFIRE-SIGN: 0.79 / 1.01 at the loads before 12-24 (cable 1416 / 3481 N, now 1376 / 3585 N)
 
 
 # ---------------------------------------------------------------------------------------------- the page
@@ -210,5 +210,5 @@ def test_page_readouts(answers, twin_server):
     # 5. the axle distance (256.0 mm at brace) and the design case
     for q in (bolt, dry):
         assert q["rows"]["axles"]["now"]["value"] == pytest.approx(2 * abs(q["y"]), abs=1e-9)
-        assert "limb E 37 GPa" in q["design"] and "EA 313 kN" in q["design"] and "cams u 1.02" in q["design"], q["design"]
+        assert "limb E 37 GPa" in q["design"] and "EA 313 kN" in q["design"] and "cams u 0.99" in q["design"], q["design"]
     assert bolt["rows"]["axles"]["now"]["value"] == pytest.approx(256.0, abs=0.05)

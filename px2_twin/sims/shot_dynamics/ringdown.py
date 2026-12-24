@@ -45,7 +45,7 @@ from px2_twin.sims.shot_dynamics.model import (RAIL_MU_NOMINAL, ZETA_NOMINAL, Fi
                                                family_beta)
 from px2_twin.sims.shot_dynamics.past_brace import fields_past_brace, past_wrap_table, solve_past_brace
 
-VERSION = "1.3.0"  # DRYFIRE-RING: the dry fire on solved past-brace poses, to rest; bolts unchanged. TWIN-RING (1.1.0: extrapolated-geometry marker and the dry fire's open finding, Gabriel 12-05)
+VERSION = "1.4.0"  # DRYFIRE-SIGN: the string's arc on the nock signed in front of its straight line. 1.3.0 DRYFIRE-RING: the dry fire on solved past-brace poses, to rest; bolts unchanged. TWIN-RING (1.1.0: extrapolated-geometry marker and the dry fire's open finding, Gabriel 12-05)
 RING_S_MIN_MM = -150.0  # BAL-11's ring-down table (losses_study.S_MIN_RING): nock up to 150 mm forward of brace
 SETTLE_FRAC = 0.05  # settled: limb tip and nock below 5 % of their first swing ...
 SETTLE_QUIET_MS = 20.0  # ... for 20 ms (longer than the slowest swing seen, the nock's ~10-15 ms bounce)
@@ -211,7 +211,13 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
     t_aud = t_aud_ms * 1e-3
     # seam: this run against BAL-03's timeline samples up to that end (same equations, other stretch table)
     seam = {"Tp_N": 0.0, "beta_mm": 0.0, "nock_x_mm": 0.0, "pin_N": 0.0, "n": 0}
-    idx = {int(round(v * 1e5)): i for i, v in enumerate(t_s)}
+    # the record at each 10 us mark: the nearest one, as the step changes at BAL-03's end and the next record can fall in the
+    # same 10 us (DRYFIRE-SIGN: 3.5 us later there, 0.03 mm for a string still flying forward)
+    idx: dict[int, int] = {}
+    for i, v in enumerate(t_s):
+        q = int(round(v * 1e5))
+        if q not in idx or abs(v * 1e5 - q) < abs(t_s[idx[q]] * 1e5 - q):
+            idx[q] = i
     for smp in tl:
         i = idx.get(int(round(float(smp["time_s"]) * 1e5)))
         if i is None:

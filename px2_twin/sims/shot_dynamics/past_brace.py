@@ -243,6 +243,8 @@ def solve_past_brace(setup: Any, design: Any, cad: Any, polys: tuple, dl_mm: lis
 def _unwound(track_start: np.ndarray, pin_y: float, pin_r: float, axle: np.ndarray, phi_deg: float, pin_x: float) -> dict:
     """The string with no tangent point left on the cam's track: fully unwound, straight from the nock to the start of
     the track (arc length 0, its fixed end). ``_primary_wrap``'s length, continuous with it where the wrap reaches 0."""
+    from px2_twin.sims.draw_force.sim import _nock_wrap_angle
+
     rad = math.radians(phi_deg)
     c, s = math.cos(rad), math.sin(rad)
     t = np.array([axle[0] + track_start[0] * c - track_start[1] * s, axle[1] + track_start[0] * s + track_start[1] * c])
@@ -252,7 +254,7 @@ def _unwound(track_start: np.ndarray, pin_y: float, pin_r: float, axle: np.ndarr
         q = pc + pin_r * np.array([u[1], -u[0]])
         span = float(np.hypot(*(q - t)))
         u = (q - t) / span
-    return {"L": float(pin_y + pin_r * math.acos(float(np.clip(-u[1], -1.0, 1.0))) + span), "t": t}
+    return {"L": float(pin_y + pin_r * _nock_wrap_angle(u) + span), "t": t}
 
 
 def past_wrap_table(fam: Any, beta: np.ndarray, cam_polyline: tuple, poses: list[PastPose],

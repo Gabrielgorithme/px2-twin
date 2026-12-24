@@ -308,7 +308,7 @@ def test_bolt190_cam_h1_root_factor_recorded():
 
 def test_bolt190_cad_cam_fatigue_factor():
     """ALLOWABLE-7075, CAM-DRYPROOF-CAD (12-23): the cam in Gabriel's CAD (the dry-fire shape, "d13") keeps a 190 gr fatigue
-    factor >= 1.0 at the real shot load, DRYFIRE-REJUDGE's Ts at the design limb E 37 (1415.7 N; BOLT-190's 1404.3 N was
+    factor >= 1.0 at the higher of the recorded shot loads at the design limb E 37 (BOLT-190's 1404.3 N, from before DRYFIRE-SIGN and
     the old limb root), from the highest FE peak on the final SolidWorks export at two mesh densities.
 
     The FE cam is tied to the CAD by hash: the saved LeftCam's export is the STEP the FE solved. Every current row of
@@ -333,14 +333,13 @@ def test_bolt190_cad_cam_fatigue_factor():
 
     shot = next(r for r in load("docs", "dryfire", "rejudge", "shot_load.json")["rows"]
                 if r["limb_E_GPa"] == 37.0 and r["EA_kN"] == 222.5)
-    ts = shot["Ts"]
-    assert ts > _bolt190_run()["shots"]["190"]["Ts_peak_N"]  # the higher of the recorded 190 gr loads
+    ts = max(shot["Ts"], _bolt190_run()["shots"]["190"]["Ts_peak_N"])  # the higher of the recorded 190 gr loads
     # two densities, balls of h 0.10 / 0.05 mm on the hot spots
     runs = [fe[f"cad_shot_{q}"] for q in ("mid", "fine")]
     peak = max(p["vm_MPa"] * ts / v["Ts_N"] for v in runs for p in v["peaks"])  # linear
     factor = FATIGUE_7075_25K_MPA / peak
     assert factor >= 1.0, factor
-    assert abs(1.0 / factor - 0.519) < 1e-3  # u, as docs/handoffs/CAM-DRYPROOF-CAD.md records it
+    assert abs(1.0 / factor - 0.515) < 1e-3  # u; CAM-DRYPROOF-CAD recorded 0.519 at 1415.7 N, the shot load of before DRYFIRE-SIGN
 
 
 def test_cached_build_names_this_checkouts_latch_spec(tmp_path, monkeypatch):

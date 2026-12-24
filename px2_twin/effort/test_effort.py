@@ -582,7 +582,8 @@ def test_dry_fire_rows_are_not_below_the_design_table(part, ea):
 
 def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     """One 338 MPa row per shot-loaded 7075 part, driven by a shot load; at 190 gr, limb E 37 the part's u is its worse of
-    yield and fatigue: cam 1.02 (CAM-STRONGER), knob lip 0.79, Tensioner 0.53, limb clamp 0.51, riser 0.41 (simulated)."""
+    yield and fatigue: cam 0.99, knob lip 0.78, Tensioner 0.51, limb clamp 0.50, riser 0.40 (simulated; DRYFIRE-SIGN 12-24:
+    cable 1376 N in the shot, before 1416 N; 3585 N in the dry fire, before 3481 N)."""
     from px2_twin.twin.effort_timeline import design_case
     fat = {r["part"]: r for r in ROWS if r.get("bolt_only") and r["material"].startswith("7075")}
     assert set(fat) == {"cams", "tensioner", "limb_tips", "riser", "cable_anchor"}
@@ -592,18 +593,19 @@ def test_fatigue_row_per_shot_loaded_7075_part_at_the_design_case():
     assert all(r["allowable"] == 338.0 for r in fat.values())
     dc = design_case()
     s = dc["shot"]["parts"]
-    assert {p: round(s[p]["u"], 2) for p in fat} == {"cams": 1.02, "cable_anchor": 0.79, "tensioner": 0.53, "limb_tips": 0.51,
-                                                      "riser": 0.41}
-    assert s["cams"]["u"] == pytest.approx(_json("docs/cam_stronger/fe_balanced.json")["today_shot_mid"]["spots"]["part_max"]["u"], abs=0.001)
+    assert {p: round(s[p]["u"], 2) for p in fat} == {"cams": 0.99, "cable_anchor": 0.78, "tensioner": 0.51, "limb_tips": 0.50,
+                                                      "riser": 0.40}
+    assert s["cams"]["u"] == pytest.approx(_json("docs/cam_stronger/fe_balanced.json")["today_shot_mid"]["spots"]["part_max"]["u"]
+                                           * dc["shot"]["loads"]["Ts_N"] / 1415.7, abs=0.001)  # its u is quoted at 1415.7 N, before DRYFIRE-SIGN; linear
     for p in fat:
         assert s[p]["row"] == fat[p]["id"], p  # fatigue is the worse one for each of them
     d = dc["dry_fire"]["parts"]
-    assert round(d["cams"]["u"], 2) == 1.89 and round(d["cable_anchor"]["u"], 2) == 1.01 and round(d["knob_screw"]["u"], 2) == 1.4
+    assert round(d["cams"]["u"], 2) == 1.94 and round(d["cable_anchor"]["u"], 2) == 1.03 and round(d["knob_screw"]["u"], 2) == 1.44
     assert not any(BY_ID[v["row"]].get("bolt_only") for v in d.values() if v["row"] in BY_ID)
 
 
 def test_knob_screw_fatigue_is_the_parts_table():
-    """The knob screw's fatigue row: the parts table's u (0.91 at today's 1416 N, 0.83 at 1290 N; hand, assumed), under the
+    """The knob screw's fatigue row: the parts table's u (0.91 at 1416 N, 0.83 at 1290 N; hand, assumed), under the
     page's worse-of-both rule for a bolt, silent in a dry fire, no 7075 limit borrowed."""
     from px2_twin.twin.effort_timeline import answers, design_case
     r = BY_ID["knob_screw_fatigue"]
@@ -628,7 +630,7 @@ def test_lip_rows_cover_the_load_range_on_the_safe_side():
     0.1 % under it between a normal shot and the stiffest real cord."""
     R = _rejudge()
     a, b = BY_ID["cableknob_lip_fatigue"], BY_ID["cableknob_lip"]
-    for t in range(1340, 3550, 10):
+    for t in range(1340, 3600, 10):
         true = max(R.lip(t, c) for c in R.CLAMP)
         best = max(row_value(r, {"Ts_N": t})["stress"] for r in (a, b))
         assert best >= true * 0.999, (t, best, true)

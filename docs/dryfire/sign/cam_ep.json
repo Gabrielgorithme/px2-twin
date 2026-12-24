@@ -1,0 +1,77 @@
+{
+ "cad_signedhi_ep": {
+  "key": "1558f9845d391479",
+  "n_nodes": 104029,
+  "Tp_N": 1803.0,
+  "Ts_N": 3605.0,
+  "peeq": {
+   "whole cam": {
+    "peeq_pct": 0.0525,
+    "at_part": [
+     12.626,
+     11.069,
+     1.916
+    ]
+   },
+   "floor flat |z| 2.1 (sliver mesh)": {
+    "peeq_pct": 0.0257,
+    "at_part": [
+     12.624,
+     11.058,
+     2.11
+    ]
+   }
+  },
+  "label": "simulated, elastic-plastic, one density"
+ },
+ "cad_freetip_ep": {
+  "key": "2fa28526a3602afe",
+  "n_nodes": 104029,
+  "Tp_N": 340.0,
+  "Ts_N": 4865.0,
+  "peeq": {
+   "whole cam": {
+    "peeq_pct": 0.2177,
+    "at_part": [
+     -4.713,
+     12.38,
+     -0.671
+    ]
+   },
+   "floor flat |z| 2.1 (sliver mesh)": {
+    "peeq_pct": 0.0,
+    "at_part": [
+     -6.7,
+     6.735,
+     -2.11
+    ]
+   }
+  },
+  "label": "simulated, elastic-plastic, one density"
+ },
+ "cad_signed_ep": {
+  "key": "aed3620ef3eb1605",
+  "n_nodes": 104029,
+  "Tp_N": 1762.0,
+  "Ts_N": 3541.0,
+  "peeq": {
+   "whole cam": {
+    "peeq_pct": 0.0301,
+    "at_part": [
+     12.393,
+     11.067,
+     1.882
+    ]
+   },
+   "floor flat |z| 2.1 (sliver mesh)": {
+    "peeq_pct": 0.0025,
+    "at_part": [
+     12.473,
+     11.057,
+     2.09
+    ]
+   }
+  },
+  "label": "simulated, elastic-plastic, one density"
+ }
+}
