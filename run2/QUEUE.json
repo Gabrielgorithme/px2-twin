@@ -1939,7 +1939,10 @@
     "AXLE-LENGTH-CAD",
     "CAM-FLOW-CAD",
     "CAD-SKETCH-SWEEP",
-    "DRYFIRE-SIGN"
+    "DRYFIRE-SIGN",
+    "DRYFIRE-SETTLE",
+    "DRYFIRE-PARTS-CAD",
+    "SHOT-CORD"
    ],
    "dep_reason": {
     "CAM-FLOW-CAD": "it saves his cams again; one resync after the last edit",
@@ -1956,7 +1959,10 @@
     "CLAMP-BORE": "it may save the limb clamps once more; one resync after the last edit",
     "STOP-BLOCK-KEEP": "it saves his CAD; one resync after the last edit",
     "CUSHION-ONE-OP": "it saves his cushions; one resync after the last edit",
-    "DRYFIRE-SIGN": "the effort rows are renewed at the corrected load"
+    "DRYFIRE-SIGN": "the effort rows are renewed at the corrected load",
+    "DRYFIRE-SETTLE": "the settled dry-fire load for the effort rows",
+    "DRYFIRE-PARTS-CAD": "it saves his CAD; one resync after the last edit",
+    "SHOT-CORD": "the shot loads the effort rows use"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/effort/test_effort.py",
    "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
@@ -2343,12 +2349,14 @@
    "deps": [
     "CAM-TRACKS",
     "DRYFIRE-SIGN",
-    "DRYFIRE-SETTLE"
+    "DRYFIRE-SETTLE",
+    "SHOT-CORD"
    ],
    "dep_reason": {
     "CAM-TRACKS": "its shape t5 is the start",
     "DRYFIRE-SIGN": "the corrected dry-fire load",
-    "DRYFIRE-SETTLE": "the load the cam must hold is 3585 or 4900 N until then"
+    "DRYFIRE-SETTLE": "the load the cam must hold is 3585 or 4900 N until then",
+    "SHOT-CORD": "the shot load for the cam's fatigue margin"
    },
    "tests": "tests/test_line_endings.py tests/test_inside_corners.py",
    "title": "The new cam's last three hot spots brought under the target",
@@ -2382,6 +2390,75 @@
    "est_h": 3,
    "mem_class": "light",
    "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-PARTS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 3,
+   "deps": [
+    "DRYFIRE-SETTLE"
+   ],
+   "dep_reason": {
+    "DRYFIRE-SETTLE": "the load the parts must hold"
+   },
+   "tests": "tests/test_line_endings.py tests/test_inside_corners.py",
+   "title": "Tensioner, cable knob and its screw made strong enough for a dry fire",
+   "spec": "run2/specs/DRYFIRE-PARTS.md",
+   "acceptance": [
+    "Tensioner, knob lip and screw at u 0.85 or less at the settled load on two meshes, or the reason why not; shapes ready for the CAD; the cable option and a break test for him written."
+   ],
+   "est_h": 3,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-PARTS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [
+    "DRYFIRE-PARTS"
+   ],
+   "dep_reason": {
+    "DRYFIRE-PARTS": "the proven shapes"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The stronger Tensioner, knob and screw drawn in his CAD",
+   "spec": "run2/specs/DRYFIRE-PARTS-CAD.md",
+   "acceptance": [
+    "Parts saved with editable named dimensions, backup made, within 0.02 mm of the solved shape, assembly rebuilds clean."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SHOT-CORD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 4,
+   "deps": [
+    "DRYFIRE-SETTLE"
+   ],
+   "dep_reason": {
+    "DRYFIRE-SETTLE": "its model and its note on the shot loads"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Which cord stiffness counts in a normal shot, and do the parts last with it",
+   "spec": "run2/specs/SHOT-CORD.md",
+   "acceptance": [
+    "One shot load set with band and reason, the fatigue table old against new, the typed loads to change listed, a plain paragraph for Gabriel."
+   ],
+   "est_h": 2.5,
+   "mem_class": "light",
+   "test_budget_min": 10,
    "audit": "full"
   }
  ]
