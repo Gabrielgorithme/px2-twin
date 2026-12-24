@@ -33,6 +33,11 @@ All measured on this PC, software drawing, 4 threads, PC shared with other work;
 - `output_ranges.json`, old against new: 30 values, all below 2.1e-15 in size, become 0.0; no other value moves.
 - The `toy_decock` stall is cured, not explained: it came 3 times of 3 without the first read-back (queued drawing in
   all three; also with `--disable-accelerated-2d-canvas`) and 0 of 3 with it. The graphics process was the busy one.
+- Tests run: `test_twin_ranges` 15 passed, before one unused import was removed; `test_va_look` 4 passed (software drawing,
+  4 threads); `test_va_boot` 3 passed (this PC's defaults; the software-drawing run was cut off by my own time limit).
+- **Not run with pytest after the changes:** `test_ws2d`, `test_small_movers`, `test_toy_decock`, `test_twin_honest`,
+  `test_motion`. For `ws2d` the page's own check passed, for `toy_decock` every assertion (called from a script), for
+  `small_movers` only the page's part ran (identical numbers); `judge` was not run.
 - GitHub history (`gh_suite.jsonl`): the files that fail now and then do so in the slow batches.
 
 ## Decisions
