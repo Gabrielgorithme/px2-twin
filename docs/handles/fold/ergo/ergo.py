@@ -11,7 +11,7 @@ import arms as A
 
 HERE = Path(__file__).resolve().parent
 load = lambda n: json.loads((HERE / n).read_text(encoding="utf-8"))
-C1, C2, C3, C4, CLR = load("cases.json"), load("cases2.json"), load("cases3.json"), load("cases4.json"), load("clearance.json")
+C1, C2, C3, C4, C5, CLR = load("cases.json"), load("cases2.json"), load("cases3.json"), load("cases4.json"), load("cases5.json"), load("clearance.json")
 UP, FREE = ("level", "nose down"), ("level", "nose down", "nose up", "on its side")
 
 
@@ -59,7 +59,7 @@ if __name__ == "__main__":
                  "1 = at the limit, not comfortable",
         "fold_deg": 150, "band_deg": [130, 165], "keep_away": "under 125 the hands meet; over 170 the lever hand needs 120 N",
         "pin_xz": [-334.0, -16.0], "rake_deg": 18, "tilt_deg": 0, "lean_deg": 0, "stops": 1,
-        "comfort": "yes if: tolerable for a median man who pulls his hands together, over the limits for a small weak man",
+        "comfort": "yes if: at the edge of the limits for a median man who pulls his hands together (share 0.9 to 1.1), over them for a small weak man; better than today's loop with the bow upright, not on its side",
         "share_by_fold": cur, "room_mm": room,
         "size_by_fold": {s: {p: {f: worst(C1, group="size", posture=p, fold=f, size=s) for f in range(110, 201, 10)} for p in A.POST} for s in ("small", "large")},
         "thumb_at_the_pin_by_fold": {p: {f: worst(C1, group="main", posture=p, fold=f, thumb_free_end=-1) for f in range(110, 201, 10)} for p in A.POST},
@@ -70,7 +70,7 @@ if __name__ == "__main__":
         "options_if_the_forearm_may_turn": {str(t): {p: {"fold 150": worst(C2, group="turn", posture=p, turn=t, fold=150),
                                                          "today's loop": worst(C2, group="turn", posture=p, turn=t, hold="today"),
                                                          "bar across": worst(C2, group="turn", posture=p, turn=t, hold="bar")} for p in FREE} for t in (80, 100)},
-        "forearm_turn_to_DGUV_limits_40_55": {p: {**{str(f): worst(C4, posture=p, fold=f) for f in (130, 150, 165, 180)}, "today": worst(C4, posture=p, hold="today")} for p in FREE},
+        "forearm_turn_to_DGUV_limits_40_55": {p: {**{str(f): worst(C4 + C5, posture=p, fold=f) for f in (130, 135, 140, 145, 150, 155, 160, 165, 170, 180)}, "today": worst(C4, posture=p, hold="today")} for p in FREE},
         "holding_arm_alone": {p: {**{str(f): worst(C2, group="holding hand alone", posture=p, fold=f) for f in range(110, 201, 10)},
                                   "today": worst(C2, group="holding hand alone", posture=p, hold="today")} for p in ("level", "nose down", "on its side")},
         "lever_arm_alone_at_150": {p: worst(C2, group="lever arm alone", posture=p, fold=150) for p in ("level", "nose down", "on its side")},

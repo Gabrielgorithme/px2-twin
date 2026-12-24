@@ -15,7 +15,7 @@
  "tilt_deg": 0,
  "lean_deg": 0,
  "stops": 1,
- "comfort": "yes if: tolerable for a median man who pulls his hands together, over the limits for a small weak man",
+ "comfort": "yes if: at the edge of the limits for a median man who pulls his hands together (share 0.9 to 1.1), over them for a small weak man; better than today's loop with the bow upright, not on its side",
  "share_by_fold": {
   "level": {
    "110": 0.94,
@@ -826,29 +826,53 @@
  "forearm_turn_to_DGUV_limits_40_55": {
   "level": {
    "130": 1.09,
+   "135": 1.11,
+   "140": 1.15,
+   "145": 1.13,
    "150": 1.08,
-   "165": 1.3,
+   "155": 1.3,
+   "160": 1.12,
+   "165": 1.09,
+   "170": 1.27,
    "180": 1.29,
    "today": 1.39
   },
   "nose down": {
-   "130": 1.01,
+   "130": 0.95,
+   "135": 1.06,
+   "140": 1.03,
+   "145": 1.02,
    "150": 1.06,
+   "155": 1.03,
+   "160": 1.07,
    "165": 1.09,
+   "170": 1.06,
    "180": 1.09,
    "today": 1.5
   },
   "nose up": {
    "130": 1.22,
+   "135": null,
+   "140": null,
+   "145": null,
    "150": 1.28,
+   "155": null,
+   "160": null,
    "165": 1.3,
+   "170": null,
    "180": 1.31,
    "today": 1.34
   },
   "on its side": {
    "130": 0.91,
+   "135": null,
+   "140": null,
+   "145": null,
    "150": 0.91,
+   "155": null,
+   "160": null,
    "165": 0.89,
+   "170": null,
    "180": 0.94,
    "today": 0.73
   }
