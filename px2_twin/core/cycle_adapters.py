@@ -2098,9 +2098,14 @@ class CycleModel:
 
     def _dense_shot(self, samples: list[CycleSample]) -> list[CycleSample]:
         """TWIN-SMOOTH: shot_dynamics' own samples added inside the timed shot segments (launch, after-shot, ring-down),
-        thinned to DENSE_TOL_MM (cycle_smooth.thin_keys), merged in u order with the uniform ones."""
+        thinned to DENSE_TOL_MM (cycle_smooth.thin_keys), merged in u order with the uniform ones.
+
+        PLAY-SHOT-AGREE: a uniform sample inside those segments is first moved to the sim's nearest stored instant (by
+        at most half a stored step: 25 us, 100 us in the ring-down), so that it carries the run's own numbers. Between
+        two stored instants it carried their straight line, which cuts across a fast change: 4.4 N off in a cable at 18.31 ms."""
         tr = self.shot.track
         row_of = dict(zip(tr.keys, tr.rows))
+        samples = self._on_stored_instants(samples, row_of)
         have = {round(s.u, 9) for s in samples}
         extra = []
         for seg in self.segs:
@@ -2116,6 +2121,24 @@ class CycleModel:
                     have.add(round(s.u, 9))
                     extra.append(s)
         return sorted(samples + extra, key=lambda s: s.u)
+
+    def _on_stored_instants(self, samples: list[CycleSample], row_of: dict[float, Any]) -> list[CycleSample]:
+        """The samples strictly inside a timed shot segment, each at the segment's stored instant nearest to it (one sample
+        per instant); all others as they are. Segment ends are stored instants already."""
+        out: list[CycleSample] = []
+        have: set[float] = set()
+        for s in samples:
+            seg = self._seg_at(s.u)
+            if seg.meta.coord_name == "time_s" and seg.meta.simulated and seg.meta.u0 < s.u < seg.meta.u1:
+                keys = [k for k in seg.keys if k in row_of and seg.meta.u0 < self._u_of(seg, k) < seg.meta.u1]
+                if keys:
+                    k = min(keys, key=lambda t: abs(t - s.coord_value))
+                    if k != s.coord_value:
+                        s = self.sample_segment(seg, k)
+            if round(s.u, 9) not in have:
+                have.add(round(s.u, 9))
+                out.append(s)
+        return out
 
     def native_samples(self) -> list[CycleSample]:
         out: list[CycleSample] = []
