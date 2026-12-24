@@ -170,7 +170,8 @@ def scale(side, body):
 def mount():
     """Base plate, screw land and hub in one piece; tapers towards the bottom so that a cutter reaches the notches."""
     y = I.PLATE_Y
-    b = fuse(prism(M.base(), -y, y), fuse(prism(M.base(y=24), y - .01, 23.5), prism(M.base(y=24), -23.5, -y + .01)))
+    soft = lambda q: S.biggest(q.buffer(1.5, 32).buffer(-1.5, 32))          # step to the screw land R1.5
+    b = fuse(prism(soft(M.base()), -y, y), fuse(prism(soft(M.base(y=24)), y - .01, 23.5), prism(soft(M.base(y=24)), -23.5, -y + .01)))
     r = lambda yy, z, out: (M.face_pt(z, out)[0], yy, M.face_pt(z, out)[1])
     for s in (1, -1):                                    # shield shape seen from behind
         pts = [(23.6, 9.0), (15.0, -8.0), (30.0, -8.0), (30.0, 9.0)]

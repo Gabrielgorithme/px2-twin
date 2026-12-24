@@ -42,10 +42,10 @@ def steps():
            + repr((S.PLATE_IN, S.PLATE_OUT, S.RIB_Y, S.EYE_Y, S.SCALE_Y, S.SCREWS, S.DOWEL_R, [(S.exponent(u), S.half_width(u), float(S.fb(u)), float(S.ff(u))) for u in range(-30, 126, 6)])),
            "mount": src(B.mount, B.prism, B.rod) + S.hub().wkt + M.base().wkt + repr(B.FOLD_STOP)}
     make = {"plate": lambda: B.plate("left", B.grip_body(), plain=True), "mount": B.mount}
-    f = {k: W / f"fe_{k}.step" for k in make}
+    h = {k: hashlib.sha256(sig[k].encode()).hexdigest() for k in make}
+    f = {k: W / f"fe_{k}_{h[k][:6]}.step" for k in make}               # a solve that is still running keeps its own file
     for k, q in f.items():
-        tag, h = W / f"fe_{k}.sha", hashlib.sha256(sig[k].encode()).hexdigest()
-        if q.exists() and tag.exists() and tag.read_text() == h:
+        if q.exists():
             continue
         gmsh.initialize(interruptible=False)
         gmsh.option.setNumber("General.Terminal", 0)
@@ -55,7 +55,6 @@ def steps():
         gmsh.model.occ.synchronize()
         gmsh.write(str(q))
         gmsh.finalize()
-        tag.write_text(h)
     return f
 
 
@@ -163,6 +162,7 @@ def main():
                   "max_disp_mm": round(float(r["max_disp"]), 3), "meshes": 2 if TWO else 1, "warnings": [str(w)[:200] for w in (r.warnings or [])]}
         print(k, round(time.time() - t), "s", out[k], flush=True)
         print(str(r)[:1200], flush=True)
+        out = {**(json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}), k: out[k]}
         f.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 

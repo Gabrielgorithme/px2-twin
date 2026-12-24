@@ -8,8 +8,8 @@
   "mount": {
    "group": "fixed",
    "material": "al7075",
-   "mm3": 23183.2,
-   "g": 65.1,
+   "mm3": 23199.6,
+   "g": 65.2,
    "bodies": 1,
    "mesh_vs_solid_pct": -0.03,
    "closed": true
@@ -17,7 +17,7 @@
   "plate left": {
    "group": "moving",
    "material": "al7075",
-   "mm3": 29678.0,
+   "mm3": 29677.4,
    "g": 83.4,
    "bodies": 1,
    "mesh_vs_solid_pct": -0.22,
@@ -26,10 +26,10 @@
   "plate right": {
    "group": "moving",
    "material": "al7075",
-   "mm3": 30889.8,
+   "mm3": 30893.1,
    "g": 86.8,
    "bodies": 1,
-   "mesh_vs_solid_pct": -0.17,
+   "mesh_vs_solid_pct": -0.18,
    "closed": true
   },
   "wood left": {
@@ -53,7 +53,7 @@
   "wood core": {
    "group": "moving",
    "material": "wood",
-   "mm3": 66691.1,
+   "mm3": 66702.6,
    "g": 42.7,
    "bodies": 1,
    "mesh_vs_solid_pct": -0.03,
@@ -80,8 +80,8 @@
   "bolt": {
    "group": "latch",
    "material": "al7075",
-   "mm3": 7160.7,
-   "g": 20.1,
+   "mm3": 7125.3,
+   "g": 20.0,
    "bodies": 1,
    "mesh_vs_solid_pct": 0.03,
    "closed": true
@@ -110,7 +110,7 @@
    "mm3": 4.0,
    "g": 0.0,
    "bodies": 1,
-   "mesh_vs_solid_pct": -0.0,
+   "mesh_vs_solid_pct": 0.0,
    "closed": true
   },
   "M5 1 left": {

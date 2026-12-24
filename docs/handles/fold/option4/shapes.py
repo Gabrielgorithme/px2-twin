@@ -99,7 +99,7 @@ def nose(tip=TIP, up=0.0, lo=0.0, end=22.0):
 
 
 def bolt():
-    b = Polygon([at(ROOT, 4), at(TIGHT - 2, 4), at(TIGHT - .5, 5.5), at(TAIL, 5.5), at(TAIL, -5.5), at(TIGHT - .5, -5.5), at(TIGHT - 2, -4), at(ROOT, -4)])
+    b = Polygon([at(ROOT, 4), at(TIGHT - 2, 4), at(TIGHT - .5, 5.5), at(TAIL - 1.5, 5.5), at(TAIL, 4), at(TAIL, -4), at(TAIL - 1.5, -5.5), at(TIGHT - .5, -5.5), at(TIGHT - 2, -4), at(ROOT, -4)])
     return biggest(unary_union([nose(end=ROOT + .01), b]).difference(strip(*WINDOW, 3.1).buffer(-1.1).buffer(1.1)))
 
 
@@ -117,9 +117,14 @@ def hub():
     return biggest(h.difference(notch(FREE, 0)).difference(turned(notch(0, FREE), I.FOLD)))
 
 
+def cutter(q, r=1.5):
+    """A pocket as an end mill leaves it: inside corners r."""
+    return biggest(q.buffer(-r, 32).buffer(r, 32))
+
+
 def groove():
     """2.5 mm deep in the inner face of both plates; tight only up to r 41, so the bolt's solid front carries the load."""
-    return unary_union([strip(15, TIGHT + TRAVEL, 4.05), strip(TIGHT - 2.1 - DEEP, TAIL + TRAVEL + .5, 6.0)])
+    return cutter(unary_union([strip(15, TIGHT + TRAVEL, 4.05), strip(TIGHT - 2.1 - DEEP, TAIL + TRAVEL + .5, 6.0)]))
 
 
 def slot():
@@ -192,7 +197,8 @@ def plate(y=None):
     free = unary_union([Polygon([P, P + a * 32, P + a * 32 + n * 22, P + n * 22]), Point(P).buffer(24)]).intersection(box(-360, -45, -312, P[1] - 2)).difference(
         Polygon([P, P + a * 32, P + a * 32 - n * 22, P - n * 22]))
     q = biggest(unary_union([q, q.buffer(ROOT_FREE, 64).buffer(-ROOT_FREE, 64).intersection(free)]).buffer(.01).buffer(-.01))
-    low = M.base().intersection(box(-400, -60, -200, 0)).buffer(.5, 16)          # lower edge of the base plate, folded
+    low = M.base().intersection(box(-400, -60, -200, 0)).buffer(1.0, 32)
+    low = low.buffer(-1.5, 32).buffer(1.5, 32)          # lower edge of the base plate, folded: 0.8 mm of air, corner R1.5
     q = biggest(I.clear_of_bow(q).difference(affinity.rotate(low, I.FOLD, origin=tuple(P))))
     return biggest(q.buffer(-1.2, 48).buffer(1.2, 48))
 
@@ -207,7 +213,7 @@ def joint(side):
 @kept
 def core():
     """Wood between the plates: everything the bolt and the hub do not need."""
-    way = unary_union([strip(10, TAIL + TRAVEL + .8, 6.4), Point(P).buffer(R_HUB + 2.5, 64)])
+    way = cutter(unary_union([strip(10, TAIL + TRAVEL + .8, 6.4), Point(P).buffer(R_HUB + 2.5, 64)]))
     q = plate().difference(way).difference(M.spur().buffer(1)).difference(box(-400, -60, -318, 0))
     q = q.buffer(-1.5).buffer(1.5)
     return biggest(q)
