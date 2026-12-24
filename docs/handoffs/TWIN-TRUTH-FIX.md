@@ -87,8 +87,9 @@ Notes for CAD-RESYNC-LAST on what each refusal asks (not accepts; the pending fi
 - 2026-12-24 Decided (coordinator): a latch-only export with its own governing row, not a wait for CAD-RESYNC-LAST; merged once by hand past the open refusals.
 
 ## Checked, and not
-- Session 2: `test_latch_margin.py` 5, `test_cad_stale.py` 14, `test_cad_outline.py` 8 passed; `test_cad_contact.py` 7 of 8, the eighth was a mistake in the new test, passed
-  after its fix. The whole file was not run again after that.
+- Session 2: `test_latch_margin.py` 5, `test_cad_stale.py` 14, `test_cad_outline.py` 8 passed; `test_cad_contact.py` 7 of 8, the eighth was a mistake in the new test, since
+  fixed.
+- Session 3 (rework): `placements.json` had Windows line endings; now LF, same data. `test_line_endings.py` 4 and the whole `test_cad_contact.py` 8 passed.
 - Session 1 passed: `test_effort.py` 285, `test_cad_contact.py` 6, `test_latch_margin.py` 5, `test_line_endings.py` 4, the likely-value test 3 of 3 builds.
 - Not run to the end: `test_twin_honest.py` and `test_toy_decock.py` (590, 181 and 421 s, stopped by my time limit: a loaded PC, cold tables, the queue for the one
   browser). The new checks in both, on the floor value, the event, the margin rows and Play's line, were read by script from the same answer and page: right after a
