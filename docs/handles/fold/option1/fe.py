@@ -69,15 +69,16 @@ def half_stop():
 
 # where each bracket case peaks, x z and the half widths y: both meshes are refined there and all along the rib's round on the base plate
 HOT = {"down": [(-336.1, -26.4, (0, 3, 4.85))], "down_fwd": [(-331.6, -26.4, (0, 3, 4.85))], "folded": [(-340.6, -8.2, (0, 3, 4.85))],
-       "folded_over": [(-337.0, 1.1, (0, 4.85))], "stop": []}
+       "folded_over": [(-337.0, 1.1, (0,))], "stop": []}
 MESH = {False: 0.5, True: 0.3}                               # element size at those places, coarse and fine mesh
 
 
 def spots(name, dense):
     at = [((-323.0, 13.9), 7.6, 2.5), ((-324.8, 9.5), 7.6, 2.5), ((-322.4, -16.5), 4.8, 2.0)]
     at += [((x, z), y, 1.4 if name == "folded" else 2.0) for x, z, ys in HOT[name.replace("_contact", "")] for y in ys]
-    return [{"at": [p[0], k * y, p[1]], "r": r, "h": MESH[dense]} for p, y, r in at for k in ((1, -1) if y else (1,))] + \
-           [{"at": [x, k * 5.2, z], "r": 0.8, "h": MESH[dense] / 2} for x, z in ((-327.4, -20.9), (-335.5, -7.9)) for k in (1, -1)]
+    return [{"at": [p[0], k * y, p[1]], "r": r * (0.6 if dense else 1.0), "h": MESH[dense]} for p, y, r in at for k in ((1, -1) if y else (1,))] + \
+           [{"at": [x, k * 5.2, z], "r": 0.8, "h": MESH[dense] / 2} for x, z in ((-327.4, -20.9), (-335.5, -7.9)) for k in (1, -1)] + \
+           [{"at": [-337.0, k * 4.85, 1.1], "r": 1.2, "h": MESH[dense] / 2} for k in (1, -1) if name == "folded_over"]
 
 
 def bracket(name, folded, right, stop=False, contact=False, dense=False):
@@ -104,7 +105,7 @@ def bracket(name, folded, right, stop=False, contact=False, dense=False):
     if not contact:
         N = M.N
         face = fe.box([-321.5, -24.2, 5.0], [-300, 24.2, 24], normal=[-N[0], 0, -N[1]], centroid=True)
-        return dict(base, name="hd1_" + ("down_rear" if name == "down" else name), geometry=step("bracket"), fix=[fe.fix(face, "xyz")], loads=F, clamp_skip=1.0,
+        return dict(base, name=f"hd1_{name}_{'fine' if dense else 'coarse'}", geometry=step("bracket"), fix=[fe.fix(face, "xyz")], loads=F, clamp_skip=1.0,
                     converge=False, refine=spots(name, dense))
     # held as on the bow: under the three screw heads, and pressed on the bow's face with one-way contact, so an edge can lift
     N = M.N
