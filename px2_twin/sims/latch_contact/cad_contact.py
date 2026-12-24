@@ -5,7 +5,8 @@ sim's sear still carried TRIG-FIX's Ø6 tail roller at its old axle, while the C
 (SearRoller.SLDPRT, R3.5) with its axle 0.57 mm away; and the CAD release block (TriggerReleaseBlock, face R6,
 release arc R1.5, 0.1 breaks) stands up to 0.28 mm proud of the generated trigger outline at its top corner.
 
-This module cuts, from the CAD mesh export (data/meshes/<set>/px2.glb, frame B, the assembly's Load pose):
+This module cuts, from the CAD mesh export (data/latch_export/<set>/px2.glb, frame B, the assembly's Load pose; the parts the
+latch reads and no other, LATCH_NODES, built by docs/cad/TWIN-TRUTH-FIX/build_latch_export.py):
 
 - the trigger outline: the projection along y of TriggerLeft + TriggerRight + TriggerReleaseBlock, with the block's
   true arcs (R6 face, R1.5 release arc; radii read back in SolidWorks) fitted to the export's vertices and drawn
@@ -21,7 +22,7 @@ This module cuts, from the CAD mesh export (data/meshes/<set>/px2.glb, frame B, 
 
 The nut and the sear's nut-side rings (sear_vs_nut) are not touched. Geometry only: labels "measured (CAD export)".
 
-    python -m px2_twin.sims.latch_contact.cad_contact --mesh px2_2026-12-22 --write data/twin/builds/p2_pick_latch_spec.json
+    python -m px2_twin.sims.latch_contact.cad_contact --mesh latch_2026-12-24 --write data/twin/builds/p2_pick_latch_spec.json
 """
 
 from __future__ import annotations
@@ -36,7 +37,8 @@ from typing import Any
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-MESH_SET = "px2_2026-12-22"
+MESH_SET = "latch_2026-12-24"
+MESH_ROOTS = ("data/latch_export", "data/meshes")
 TRIGGER_NODES = ("TriggerLeft#1", "TriggerRight#1", "TriggerReleaseBlock#1")
 BLOCK_NODE = "TriggerReleaseBlock#1"
 SEAR_NODES = ("Sear#1",)
@@ -50,10 +52,18 @@ FACE_R_MM = 4.0
 NOSE_NODE = "3x10 Dowel#5"     # the sear's nose cross dowel (D3), the part that meets the nut
 NOSE_R_MM = 1.5
 POCKET_HALF_Y_MM = 3.5         # the block's pocket; the roller (|y| <= 3) turns between the sear arms, inside it
-# SEAR-CAD's stops as drawn in the CAD: the sear closes on the 0.25 pad (latch 2.8 + 2.51 deg, docs/sear_cad/
-# design_point.py A_CLOSE); the nut opens to the pin stop (docs/established/TRIG-HW.md). The sim had 2.0 and 46 (assumed)
-STOPS_DEG = {"sear_close": 5.31, "nut_open": 51.6}
+# The sear closes on the 0.25 pad (latch 2.8 + 2.51 deg, docs/sear_cad/design_point.py A_CLOSE). The two OPEN stops are
+# read from the drawn parts (open_stops): the nut's sleeve and the sear's block (TWIN-TRUTH-FIX 12-24; the nut's was
+# typed 51.6 deg, the old bare pin)
+SEAR_CLOSE_DEG = 5.31
+SLEEVE_NODE, SLEEVE_R_MM = "NutStopSleeve#1", 3.25
+STOP_BLOCK_NODE = "StopBlock98A#1"
 RELEASE_R_MM = 1.5
+# every CAD part latch_contact takes an outline or a position from (latch_margin and mesh_clearance too): the latch export
+# holds these and no other, so a part read without being here fails (test_latch_reads_only_the_parts_of_its_export)
+LATCH_NODES = TRIGGER_NODES + SEAR_NODES + (
+    ROLLER_NODE, NOSE_NODE, SLEEVE_NODE, STOP_BLOCK_NODE, "NutV2#1", "TriggerPivotPin#2", "TriggerPivotPin#3",
+    "3x7.5 Dowel#1", "2x1 Oblong Slider Trimmed#1", "PlateMidarmV2#1", "5x33 Dowel#1", "3x33 Dowel#1")
 ARC_SAG_MM = 2e-4              # sampling of the exact arcs
 SIMPLIFY_MM = 2e-3             # chord tolerance of the written outlines
 TOL_MM = 0.05                  # acceptance: sim outline vs CAD export
@@ -63,13 +73,23 @@ def _cross(u, v) -> float:
     return float(u[0] * v[1] - u[1] * v[0])
 
 
+def glb_path(mesh_set: str) -> Path:
+    """The export's file: a latch-only set (data/latch_export) or a whole mesh set of the twin (data/meshes)."""
+    p = next((REPO / r / mesh_set / "px2.glb" for r in MESH_ROOTS if (REPO / r / mesh_set / "px2.glb").is_file()), None)
+    if p is None:
+        raise FileNotFoundError(f"no CAD export {mesh_set} in {', '.join(MESH_ROOTS)}")
+    return p
+
+
 def _scene(mesh_set: str):
     import trimesh
 
-    return trimesh.load(REPO / "data" / "meshes" / mesh_set / "px2.glb", force="scene")
+    return trimesh.load(glb_path(mesh_set), force="scene")
 
 
 def _mesh(sc, node: str):
+    if node not in sc.graph.nodes_geometry:
+        raise KeyError(f"{node} is not in this CAD export: add it to LATCH_NODES and build the export again")
     T, g = sc.graph[node]
     m = sc.geometry[g].copy()
     m.apply_transform(T)
@@ -233,6 +253,47 @@ def _ring(g, origin, simplify=SIMPLIFY_MM) -> list[list[float]]:
     return [[round(float(x - origin[0]), 5), round(float(z - origin[1]), 5)] for x, z in xy]
 
 
+def _first_touch(poly, other, origin, turn: float, lo: float, hi: float) -> float:
+    """Least angle (deg, to 1e-6) in lo..hi at which ``poly``, turned by turn * angle about ``origin``, meets ``other``."""
+    from shapely import affinity
+
+    gap = lambda a: affinity.rotate(poly, turn * a, origin=tuple(origin)).distance(other)  # noqa: E731
+    if gap(lo) <= 0.0:
+        raise ValueError(f"already in contact at {lo} deg")
+    hi = next((a for a in np.arange(lo + 0.25, hi + 0.25, 0.25) if gap(a) <= 0.0), None)
+    if hi is None:
+        raise ValueError("no contact in the range")
+    lo = hi - 0.25
+    while hi - lo > 1e-6:
+        m = 0.5 * (lo + hi)
+        lo, hi = (m, hi) if gap(m) > 0.0 else (lo, m)
+    return float(hi)
+
+
+def open_stops(sc, nut_rel, N: np.ndarray, S: np.ndarray, sear_ref: float) -> dict[str, Any]:
+    """Where the two parts first meet their soft open stops, in the sim's own angles (nut: 0 = the spec's outline, + =
+    opening; sear: opening = - sim angle, 0 = the spec's outline), and the nut's contact arm. The nut is the sim's own
+    outline on the drawn sleeve (its true circle); the sear is the drawn lug on the drawn 98A block, cut at mid block."""
+    from shapely import affinity
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import nearest_points
+
+    V = np.unique(np.round(_mesh(sc, SLEEVE_NODE).vertices[:, [0, 2]], 6), axis=0)
+    c0 = (V.min(0) + V.max(0)) / 2
+    c, res = _fit_centre(V[np.abs(np.hypot(*(V - c0).T) - SLEEVE_R_MM) < 0.02], SLEEVE_R_MM)
+    nut = affinity.translate(Polygon(nut_rel), *N)
+    nut_open = _first_touch(nut, Point(c).buffer(SLEEVE_R_MM, 512), N, -1.0, 10.0, 70.0)
+    p = np.asarray(nearest_points(affinity.rotate(nut, -(nut_open - 0.01), origin=tuple(N)), Point(c))[0].coords[0])
+    arm = abs(_cross(c - N, (c - p) / np.hypot(*(c - p))))
+    blk = _mesh(sc, STOP_BLOCK_NODE)
+    y = float(blk.bounds[:, 1].mean())
+    turn = _first_touch(_cut_y(_mesh(sc, SEAR_NODES[0]), y), _cut_y(blk, y), S, 1.0, 10.0, 60.0)
+    return {"nut_open_deg": round(nut_open, 3), "nut_contact_B": p.tolist(), "nut_contact_arm_mm": arm,
+            "sleeve": {"c_B": c.tolist(), "r": SLEEVE_R_MM, "fit_residual_mm": res},
+            "sear_block_open_deg": round(turn + sear_ref, 3), "sear_block_turn_from_cad_pose_deg": round(turn, 3),
+            "block_cut_y_B": y}
+
+
 def extract(mesh_set: str = MESH_SET, pivots_B: dict[str, Any] | None = None) -> dict[str, Any]:
     """CAD contact outlines and features in the sim frames (relative to the spec pivots, B axes)."""
     from shapely import affinity
@@ -240,13 +301,14 @@ def extract(mesh_set: str = MESH_SET, pivots_B: dict[str, Any] | None = None) ->
     from shapely.ops import unary_union
 
     sc = _scene(mesh_set)
-    glb = REPO / "data" / "meshes" / mesh_set / "px2.glb"
+    glb = glb_path(mesh_set)
     spec = json.loads((REPO / "data/twin/builds/p2_pick_latch_spec.json").read_text(encoding="utf-8"))
     piv = pivots_B or spec["pivots_B"]
     T = np.asarray(piv["trigger"], float)
     S = np.asarray(piv["sear"], float)
     nose = sear_ref_from_nose(sc, S, spec["parameters"])
     sear_ref = nose["sear_ref_deg"]
+    stops = open_stops(sc, spec["profiles_rel_B"]["nut"], np.asarray(piv["nut"], float), S, sear_ref)
     blk = block_exact(sc)
     rol = roller_exact(sc)
     trig = unary_union([_silhouette(_mesh(sc, n)) for n in TRIGGER_NODES] + [blk["polygon"]])
@@ -280,12 +342,12 @@ def extract(mesh_set: str = MESH_SET, pivots_B: dict[str, Any] | None = None) ->
         "trigger_ref_deg": TRIGGER_REF_DEG, "sear_ref_deg": sear_ref,
         "frames": "relative to the spec pivots_B, B axes; trigger angle 0 = CAD body as exported (twin reference 0); "
                   "sear angle 0 = CAD body turned by -sear_ref_deg (from the CAD nose dowel)",
-        "stops_deg": dict(STOPS_DEG),
+        "stops_deg": {"sear_close": SEAR_CLOSE_DEG, "nut_open": stops["nut_open_deg"]},
         "pivots_B": {"trigger": T.tolist(), "sear": S.tolist()},
         "profiles_rel_B": {"trigger": _ring(trig, T, 5e-4), "sear": _ring(sear, S)},
         "sear_trigger": {"dowel": {"c_rel_sear_B": (roller_c_sim - S).tolist(), "r": ROLLER_R_MM},
                          "blade": {"chain_rel_trigger_B": chain}},
-        "readback": {"nose_dowel": nose, "roller": rol, "block": {k: v for k, v in blk.items() if k != "polygon"},
+        "readback": {"nose_dowel": nose, "open_stops": stops, "roller": rol, "block": {k: v for k, v in blk.items() if k != "polygon"},
                      "trigger_pivot_pin_B": _pin_centre(sc, "TriggerPivotPin#3"),
                      "sear_pivot_pin_B": _pin_centre(sc, "TriggerPivotPin#2")},
     }

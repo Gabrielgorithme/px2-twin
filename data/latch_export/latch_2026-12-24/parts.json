@@ -1,0 +1,359 @@
+{
+ "id": "latch_2026-12-24",
+ "frame": "B",
+ "units": "mm",
+ "pose": "Load, as PX2.SLDASM stores it",
+ "base_set": "px2_2026-12-22",
+ "glb_sha256": "dd52e54fe697c589afaf9454d128879bbc573e46c581c338fccdd8633530e0cf",
+ "tessellation": {
+  "tol_linear_mm": 0.05,
+  "tol_angular_rad": 0.5
+ },
+ "placement_change_since_base_mm": {
+  "A. Slider-1/TriggerLeft-1": 0.0,
+  "A. Slider-1/TriggerRight-1": 0.0,
+  "A. Slider-1/TriggerReleaseBlock-1": 0.0,
+  "A. Slider-1/Sear-1": 1e-05,
+  "A. Slider-1/SearRoller-1": 0.0,
+  "A. Slider-1/3x10 Dowel-1": 0.0,
+  "A. Slider-1/NutStopSleeve-1": 0.0,
+  "A. Slider-1/StopBlock98A-1": 0.00071,
+  "A. Slider-1/NutV2-1": 1e-05,
+  "A. Slider-1/TriggerPivotPin-3": 0.0,
+  "A. Slider-1/TriggerPivotPin-1": 1e-05,
+  "A. Slider-1/TriggerPivotPin-2": 1e-05,
+  "A. Slider-1/3x7.5 Dowel-2": 0.0,
+  "A. Slider-1/3x7.5 Dowel-1": 0.0,
+  "A. Slider-1/2x1 Oblong Slider Trimmed-1": 0.0,
+  "A. Arm-1/PlateMidarmV2-2": 0.0,
+  "A. Slider-1/5x33 Dowel-2": 1e-05,
+  "A. Arm-1/3x33 Dowel-1": 0.0,
+  "A. Slider-1/3x33 Dowel-1": 0.0
+ },
+ "parts": [
+  {
+   "node": "TriggerLeft#1",
+   "cad": "Components/TriggerLeft.SLDPRT",
+   "sha256": "ec12b727fa8ce5b05bbe4303b1ffaa27885245f1558091181e254331603a571d",
+   "how": "STEP of today's file, sha256 8dfd25e74f605595296e68f5c59c09779e30ae0950edce4ae56ed8fd444ec0bd",
+   "volume_mm3": 3396.732,
+   "bbox_B": [
+    [
+     -232.522,
+     0.0,
+     -42.887
+    ],
+    [
+     -193.889,
+     5.25,
+     9.989
+    ]
+   ]
+  },
+  {
+   "node": "TriggerRight#1",
+   "cad": "Components/TriggerRight.SLDPRT",
+   "sha256": "06c4212171a6f0cee640ab5772e8366505b8c10966e5feadec475b7b4f1a1869",
+   "how": "STEP of today's file, sha256 1c9882745c92653e58cfe8774bd1fbfb38ab099497713b2c8f9d10186974e67c",
+   "volume_mm3": 3286.902,
+   "bbox_B": [
+    [
+     -232.522,
+     -5.25,
+     -42.887
+    ],
+    [
+     -193.889,
+     0.0,
+     9.989
+    ]
+   ]
+  },
+  {
+   "node": "TriggerReleaseBlock#1",
+   "cad": "Components/TriggerReleaseBlock.SLDPRT",
+   "sha256": "267a52c5aa853002661426826ac31aaee27bd3747b603edb68feb76238edfbfe",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 38.161,
+   "bbox_B": [
+    [
+     -198.942,
+     -3.5,
+     -1.784
+    ],
+    [
+     -196.426,
+     3.5,
+     1.831
+    ]
+   ]
+  },
+  {
+   "node": "Sear#1",
+   "cad": "Components/Sear.SLDPRT",
+   "sha256": "574bb050cfd1936dde4bbe764b18f1b644363b3ed228566885d33b67ca36202a",
+   "how": "STEP of today's file, sha256 c9e5a80ec1828944015226d061e46d607f84548632743033d11d5300070f0f1f",
+   "volume_mm3": 961.106,
+   "bbox_B": [
+    [
+     -204.465,
+     -5.43,
+     -1.22
+    ],
+    [
+     -188.569,
+     5.43,
+     19.832
+    ]
+   ]
+  },
+  {
+   "node": "SearRoller#1",
+   "cad": "Components/SearRoller.SLDPRT",
+   "sha256": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 153.446,
+   "bbox_B": [
+    [
+     -205.773,
+     -3.0,
+     -2.531
+    ],
+    [
+     -198.773,
+     3.0,
+     4.469
+    ]
+   ]
+  },
+  {
+   "node": "3x10 Dowel#5",
+   "cad": "Fasteners/3mm/3x10 Dowel.SLDPRT",
+   "sha256": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 70.0,
+   "bbox_B": [
+    [
+     -193.363,
+     -5.0,
+     13.527
+    ],
+    [
+     -190.367,
+     5.0,
+     16.52
+    ]
+   ]
+  },
+  {
+   "node": "NutStopSleeve#1",
+   "cad": "Components/NutStopSleeve.SLDPRT",
+   "sha256": "cbb84b17e31451ea67060b178d3f010aa147f85777eefea70568b412065da81f",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 274.127,
+   "bbox_B": [
+    [
+     -195.249,
+     -5.3,
+     19.165
+    ],
+    [
+     -188.751,
+     5.3,
+     25.635
+    ]
+   ]
+  },
+  {
+   "node": "StopBlock98A#1",
+   "cad": "Components/StopBlock98A.SLDPRT",
+   "sha256": "2f701f4e8783a3ffcc9eb1dacf7da7ef7ca2cd86e59f0e4b8826510e3aadaf73",
+   "how": "STEP of today's file, sha256 21dbb41eeaa3cef298430964ad764f4b4c088b44e0a65b45b3f802d8f9762572",
+   "volume_mm3": 166.838,
+   "bbox_B": [
+    [
+     -207.978,
+     -5.5,
+     9.883
+    ],
+    [
+     -199.289,
+     2.6,
+     17.059
+    ]
+   ]
+  },
+  {
+   "node": "NutV2#1",
+   "cad": "Components/NutV2.SLDPRT",
+   "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 744.362,
+   "bbox_B": [
+    [
+     -193.43,
+     -3.312,
+     8.926
+    ],
+    [
+     -179.428,
+     3.312,
+     28.011
+    ]
+   ]
+  },
+  {
+   "node": "TriggerPivotPin#2",
+   "cad": "Components/TriggerPivotPin.SLDPRT",
+   "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 167.215,
+   "bbox_B": [
+    [
+     -196.922,
+     -12.0,
+     8.09
+    ],
+    [
+     -193.944,
+     12.0,
+     11.09
+    ]
+   ]
+  },
+  {
+   "node": "TriggerPivotPin#3",
+   "cad": "Components/TriggerPivotPin.SLDPRT",
+   "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 167.216,
+   "bbox_B": [
+    [
+     -217.376,
+     -12.0,
+     4.5
+    ],
+    [
+     -214.398,
+     12.0,
+     7.5
+    ]
+   ]
+  },
+  {
+   "node": "3x7.5 Dowel#1",
+   "cad": "Fasteners/3mm/3x7.5 Dowel.SLDPRT",
+   "sha256": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 52.5,
+   "bbox_B": [
+    [
+     -8.604,
+     2.5,
+     6.427
+    ],
+    [
+     -5.617,
+     10.0,
+     9.426
+    ]
+   ]
+  },
+  {
+   "node": "2x1 Oblong Slider Trimmed#1",
+   "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+   "sha256": "a1a3f8e4d97cc32847f6c00d77090d82029b2969ebc0412a46de340f77a044d0",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 72.509,
+   "bbox_B": [
+    [
+     -9.16,
+     2.5,
+     4.926
+    ],
+    [
+     -4.11,
+     7.5,
+     10.917
+    ]
+   ]
+  },
+  {
+   "node": "PlateMidarmV2#1",
+   "cad": "Components/PlateMidarmV2.SLDPRT",
+   "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 7762.887,
+   "bbox_B": [
+    [
+     -147.626,
+     -0.0,
+     -34.042
+    ],
+    [
+     -14.445,
+     6.45,
+     10.731
+    ]
+   ]
+  },
+  {
+   "node": "5x33 Dowel#1",
+   "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+   "sha256": "df654515ec9965edf4bd1798dc0cc6626fc3d78fea9b59998d08d2584d704dee",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 777.861,
+   "bbox_B": [
+    [
+     -23.672,
+     -21.7,
+     1.503
+    ],
+    [
+     -14.698,
+     15.5,
+     10.499
+    ]
+   ]
+  },
+  {
+   "node": "3x33 Dowel#1",
+   "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+   "sha256": "dcf5f3ebbd30a404b8e4368a66c8dabf183ae844a2906523388df65e10361ca5",
+   "how": "copied from data/meshes/px2_2026-12-22: same CAD file hash and placement",
+   "volume_mm3": 277.838,
+   "bbox_B": [
+    [
+     -1.578,
+     -21.5,
+     -7.113
+    ],
+    [
+     4.269,
+     15.5,
+     -1.114
+    ]
+   ]
+  }
+ ],
+ "sources": {
+  "Components/TriggerLeft.SLDPRT": "ec12b727fa8ce5b05bbe4303b1ffaa27885245f1558091181e254331603a571d",
+  "Components/TriggerRight.SLDPRT": "06c4212171a6f0cee640ab5772e8366505b8c10966e5feadec475b7b4f1a1869",
+  "Components/TriggerReleaseBlock.SLDPRT": "267a52c5aa853002661426826ac31aaee27bd3747b603edb68feb76238edfbfe",
+  "Components/Sear.SLDPRT": "574bb050cfd1936dde4bbe764b18f1b644363b3ed228566885d33b67ca36202a",
+  "Components/SearRoller.SLDPRT": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
+  "Fasteners/3mm/3x10 Dowel.SLDPRT": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03",
+  "Components/NutStopSleeve.SLDPRT": "cbb84b17e31451ea67060b178d3f010aa147f85777eefea70568b412065da81f",
+  "Components/StopBlock98A.SLDPRT": "2f701f4e8783a3ffcc9eb1dacf7da7ef7ca2cd86e59f0e4b8826510e3aadaf73",
+  "Components/NutV2.SLDPRT": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+  "Components/TriggerPivotPin.SLDPRT": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+  "Fasteners/3mm/3x7.5 Dowel.SLDPRT": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e",
+  "Bearings/2x1 Oblong Slider Trimmed.SLDPRT": "a1a3f8e4d97cc32847f6c00d77090d82029b2969ebc0412a46de340f77a044d0",
+  "Components/PlateMidarmV2.SLDPRT": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd",
+  "Fasteners/5mm/5x33 Dowel.SLDPRT": "df654515ec9965edf4bd1798dc0cc6626fc3d78fea9b59998d08d2584d704dee",
+  "Fasteners/3mm/3x33 Dowel.SLDPRT": "dcf5f3ebbd30a404b8e4368a66c8dabf183ae844a2906523388df65e10361ca5",
+  "Assemblies/PX2.SLDASM": "236b357ac48ee01d2015521676b78299806b3ca08bd54d2c43bac7f5994b085a",
+  "Assemblies/A. Slider.SLDASM": "29f59964b909e3fb55a07ca49b9e961e09ada54a184bccd6a2de827a410c5fa7",
+  "Assemblies/A. Arm.SLDASM": "5552115a8ec59b0c0aa143ac7bd8440862151b96232da0f63c6e5a022ba13098"
+ }
+}

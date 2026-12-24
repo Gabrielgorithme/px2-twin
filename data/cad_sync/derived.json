@@ -2730,11 +2730,7 @@
     }
    ],
    "readers": [
-    "px2_twin/sims/latch_contact (per-build specs)",
     "docs/sear_bush/*"
-   ],
-   "governing": [
-    "px2_twin/sims/latch_contact (latch, sear and trigger contact sims: break angle, travel, release)"
    ]
   },
   {
@@ -5293,8 +5289,7 @@
    "read_on": "2026-12-22T17:52",
    "readers": [
     "px2_twin/web/3d (p2_sized)",
-    "tools/fe display maps",
-    "px2_twin/sims/latch_contact/cad_contact.py (TRIG-INSERT: the trigger and sear contact outlines of data/twin/builds/p2_pick_latch_spec.json)"
+    "tools/fe display maps"
    ],
    "sources": [
     {
@@ -6371,9 +6366,6 @@
      "mtime": "2026-12-22 10:06",
      "basis": "hashed by the CAD-RESYNC-NEXT cad_sync read (record 2026-12-22_resyncnext)"
     }
-   ],
-   "governing": [
-    "px2_twin/sims/latch_contact (the sear-trigger contact outlines are cut from this export, TRIG-INSERT)"
    ]
   },
   {
@@ -6495,6 +6487,153 @@
      "mtime": "2026-12-22 04:04",
      "basis": "hashed by the CAD-RESYNC-NEXT cad_sync read (record 2026-12-22_resyncnext); silhouette re-cut from the 12-22 mesh set"
     }
+   ]
+  },
+  {
+   "derived": "data/latch_export/latch_2026-12-24",
+   "what": "latch-only CAD export: the parts latch_contact takes outlines or positions from (cad_contact.LATCH_NODES), frame B, Load",
+   "task": "TWIN-TRUTH-FIX",
+   "read_on": "2026-12-24T13:45",
+   "readers": [
+    "px2_twin/sims/latch_contact (cad_contact.py, latch_margin.py, mesh_clearance.py)",
+    "docs/latch_margin/study.py"
+   ],
+   "sources": [
+    {
+     "cad": "Components/TriggerLeft.SLDPRT",
+     "sha256": "ec12b727fa8ce5b05bbe4303b1ffaa27885245f1558091181e254331603a571d",
+     "mtime": "2026-12-24 02:33",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Components/TriggerRight.SLDPRT",
+     "sha256": "06c4212171a6f0cee640ab5772e8366505b8c10966e5feadec475b7b4f1a1869",
+     "mtime": "2026-12-24 02:33",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Components/TriggerReleaseBlock.SLDPRT",
+     "sha256": "267a52c5aa853002661426826ac31aaee27bd3747b603edb68feb76238edfbfe",
+     "mtime": "2026-12-21 22:45",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Components/Sear.SLDPRT",
+     "sha256": "574bb050cfd1936dde4bbe764b18f1b644363b3ed228566885d33b67ca36202a",
+     "mtime": "2026-12-24 02:29",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Components/SearRoller.SLDPRT",
+     "sha256": "bc5fef98f9a4cf663fe7ba6e2bfc7214577bbb3f0ef3772287cabe8218b51e19",
+     "mtime": "2026-12-16 09:34",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Fasteners/3mm/3x10 Dowel.SLDPRT",
+     "sha256": "979145ea1fa12390c9c0f09993b6fba9a8b7b21f3dfdc72431626bdedfe7da03",
+     "mtime": "2026-12-04 19:11",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Components/NutStopSleeve.SLDPRT",
+     "sha256": "cbb84b17e31451ea67060b178d3f010aa147f85777eefea70568b412065da81f",
+     "mtime": "2026-12-15 16:32",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Components/StopBlock98A.SLDPRT",
+     "sha256": "2f701f4e8783a3ffcc9eb1dacf7da7ef7ca2cd86e59f0e4b8826510e3aadaf73",
+     "mtime": "2026-12-23 19:20",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Components/NutV2.SLDPRT",
+     "sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+     "mtime": "2026-12-03 20:25",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Components/TriggerPivotPin.SLDPRT",
+     "sha256": "5367524811aaa5f920fc22fbae17b474ba809fa3ad45f52eca63e7a71e84fc9a",
+     "mtime": "2026-12-03 23:37",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Fasteners/3mm/3x7.5 Dowel.SLDPRT",
+     "sha256": "1e76ed489a4c7c12e32b03054eb26f7c096e69f5e8d74c5a5d568efeb9e0ca8e",
+     "mtime": "2026-11-29 21:12",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Bearings/2x1 Oblong Slider Trimmed.SLDPRT",
+     "sha256": "a1a3f8e4d97cc32847f6c00d77090d82029b2969ebc0412a46de340f77a044d0",
+     "mtime": "2026-11-29 23:17",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Components/PlateMidarmV2.SLDPRT",
+     "sha256": "a3d144ef5e169d02755b7fd6f6c4058d368abea0d9e4d68d305aa9354e9df7bd",
+     "mtime": "2026-12-11 10:48",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Fasteners/5mm/5x33 Dowel.SLDPRT",
+     "sha256": "df654515ec9965edf4bd1798dc0cc6626fc3d78fea9b59998d08d2584d704dee",
+     "mtime": "2026-12-03 09:11",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Fasteners/3mm/3x33 Dowel.SLDPRT",
+     "sha256": "dcf5f3ebbd30a404b8e4368a66c8dabf183ae844a2906523388df65e10361ca5",
+     "mtime": "2026-11-29 16:05",
+     "why": "read by build_latch_export.py"
+    },
+    {
+     "cad": "Assemblies/PX2.SLDASM",
+     "sha256": "236b357ac48ee01d2015521676b78299806b3ca08bd54d2c43bac7f5994b085a",
+     "mtime": "2026-12-23 00:37",
+     "why": "read by build_latch_export.py; positions"
+    },
+    {
+     "cad": "Assemblies/A. Slider.SLDASM",
+     "sha256": "29f59964b909e3fb55a07ca49b9e961e09ada54a184bccd6a2de827a410c5fa7",
+     "mtime": "2026-12-23 03:58",
+     "why": "read by build_latch_export.py; positions"
+    },
+    {
+     "cad": "Assemblies/A. Arm.SLDASM",
+     "sha256": "5552115a8ec59b0c0aa143ac7bd8440862151b96232da0f63c6e5a022ba13098",
+     "mtime": "2026-12-17 23:02",
+     "why": "read by build_latch_export.py; positions"
+    },
+    {
+     "cad": "Components/TriggerSpring.SLDPRT",
+     "sha256": "e5570eceabf0367ae7db55902f7517a79358e65497651181e5ba6cb383683051",
+     "mtime": "2026-12-16 21:54",
+     "why": "not read as geometry: the sim's typed spring or stop values belong to it (from the searbush row)"
+    },
+    {
+     "cad": "Components/TriggerPlunger.SLDPRT",
+     "sha256": "0fd284751d48803faa7670c850f5768549f11bca77cc484dc60bf9b3fee95d4d",
+     "mtime": "2026-12-16 21:54",
+     "why": "not read as geometry: the sim's typed spring or stop values belong to it (from the searbush row)"
+    },
+    {
+     "cad": "Components/SafetyStopBolt.SLDPRT",
+     "sha256": "ccb6f47dba0530777eaa8c9eed8130bcb3d6c4bf292d22c43fe13269a79281d2",
+     "mtime": "2026-12-16 21:53",
+     "why": "not read as geometry: the sim's typed spring or stop values belong to it (from the searbush row)"
+    },
+    {
+     "cad": "Components/SearSpring.SLDPRT",
+     "sha256": "dae0a2e01a6d138a84e51cabed7fd8d28d1435256f3cd20850d3ab92eb2fd39a",
+     "mtime": "2026-12-19 21:06",
+     "why": "not read as geometry: the sim's typed spring or stop values belong to it (from the searbush row)"
+    }
+   ],
+   "governing": [
+    "px2_twin/sims/latch_contact (the sear-trigger contact outlines, open stops, closer and midarm are cut from this export)"
    ]
   }
  ]

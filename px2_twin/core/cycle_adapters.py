@@ -545,6 +545,12 @@ class _State:
     missing: list[Missing] = field(default_factory=list)
 
 
+# TWIN-TRUTH-FIX (docs/trigger_hw/nut_start.py): the nut has no spring. latch_contact cocks right from a nut 28 deg open or
+# more; at 27 deg and under the string, coming back with the carriage, closes the nut ahead of itself and is squeezed 2.4 mm
+NUT_OPEN_STEP = ("before cocking, by hand: roll the nut fully open (it has no spring). Under about 28 deg open, the string "
+                 "closes it on the way back and is crushed (simulated, latch_contact)")
+
+
 @dataclass
 class _Seg:
     meta: Segment
@@ -2140,6 +2146,8 @@ class CycleModel:
         for seg in self.segs:
             events.append(CycleEvent(u=seg.meta.u0, phase=seg.meta.phase, source="cycle",
                                      msg=f"segment {seg.meta.phase}.{seg.meta.name} starts"))
+        if any(g.meta.phase == "catch" for g in self.segs):  # TWIN-TRUTH-FIX: a step of the hand, on the bench card, not of a sim
+            events.append(CycleEvent(u=self.segs[0].meta.u0, phase=self.segs[0].meta.phase, source="bench card", msg=NUT_OPEN_STEP))
         if self.shot is not None:
             lau = next(g for g in self.segs if g.meta.phase == "launch")
             r = self.shot.row

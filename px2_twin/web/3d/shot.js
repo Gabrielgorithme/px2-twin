@@ -406,7 +406,7 @@ export class ShotMode {
     }
   }
 
-  // Event marks on the timeline: catch, latched, sear break, string taut, bolt exit, stop peak.
+  // Event marks on the timeline: catch, latched, sear break, string taut, bolt exit, stop peak, and the hand's own step before cocking.
   renderEvents(bar) {
     bar.querySelectorAll(".ev-mark").forEach((e) => e.remove());
     const p = this.payload;
@@ -429,6 +429,8 @@ export class ShotMode {
     const x = ev.find((e) => e.phase === "launch" && e.source === "shot_dynamics");
     if (x && typeof pv.t_exit_ms?.value === "number") add("exit", p.shot.mode === "dry_fire" ? "brace crossing" : "bolt exit", this.uOfTime(pv.t_exit_ms.value / 1e3), x.msg);
     if (typeof pv.Tp_peak_t_ms?.value === "number") add("stop_peak", "stop peak", this.uOfTime(pv.Tp_peak_t_ms.value / 1e3), `Tp peak ${pv.Tp_peak_N.value.toFixed(1)} N at t ${pv.Tp_peak_t_ms.value.toFixed(4)} ms (shot_dynamics point result)`);
+    const nut = byMsg(/roll the nut fully open/); // TWIN-TRUTH-FIX: a step of the hand, before the next cocking
+    add("open_nut", "open the nut", nut?.u, nut?.msg);
     marks.forEach((m, k) => {
       const d = document.createElement("div");
       d.className = `ev-mark ev-${m.key} l${k % 3}`;

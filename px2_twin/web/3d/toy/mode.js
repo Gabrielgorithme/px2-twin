@@ -167,6 +167,7 @@ export const SAY = {
   failed: "Not fired: this shot could not be loaded from the server. Pull the trigger to try again.",
   late: "Not fired: the server is still computing this shot. The page will say when it is ready.",
   ready: "The shot is ready now: pull the trigger again.",
+  nut: "Before you cock again: roll the nut fully open by hand. It has no spring.",
   bolt: "The bolt is in the carriage's way. Unload it before you pull the lever back.",
 };
 const NOTE_SEAM = (s) => `The release seam, as on the timeline (TWIN-SMOOTH): two models of the same latched bow. draw_force's
@@ -1456,6 +1457,7 @@ export async function enterPlay(api) {
     syncTrigger();
     setRollFloor();
     syncBolt();
+    syncNut();
     let r = null, tr = null; // the lever's loop (frozen after the break) and the trigger's, timed as one stage
     prof.time("toy.physics", () => {
       r = fired ? { n: 0, alpha: 1 } : loop.frame(dt);
@@ -1864,8 +1866,18 @@ export async function enterPlay(api) {
     for (const e of core.queue) if (e.kind === "bolt") will = e.value;
     if (will !== want) core.push({ kind: "bolt", part: "lever", value: want });
     const pulls = want !== null && lv.held && lv.target > want + 0.2 * DEG;
-    if (pulls && !sayKind) say("bolt");
+    if (pulls && (!sayKind || sayKind === "nut")) say("bolt");
     else if (!pulls && sayKind === "bolt") say(null);
+  }
+
+  // TWIN-TRUTH-FIX: after a shot or a let-down the real nut stays where it stopped, and the string is crushed if it is less
+  // than about 28 deg open at the next pull (docs/trigger_hw/nut_start.py). The bench card's first line, until the lever is
+  // taken again. Play's own nut is drawn open: the step is the hand's, Play does not wait for it
+  function syncNut() {
+    const lt = core.state.parts.latch;
+    const show = !!(postShot || (lt.dec && lt.decRest)) && !fired && !lt.searIn && !core.state.parts.lever.held;
+    if (show && !sayKind) say("nut");
+    else if (!show && sayKind === "nut") say(null);
   }
 
   let loadShown = null;
