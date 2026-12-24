@@ -119,7 +119,9 @@ def remote() -> int:
     extra = ROOT_W + "/tmp/slow_extra.txt"
     with open(extra, "w", encoding="utf-8", newline="\n") as f:
         f.write(job.get("slow_extra") or "")
-    env = dict(os.environ, PX2_SLOW_EXTRA=extra, PX2_TWIN_CACHE_DIR=ROOT_W + "/twin_cache", PYTHONUTF8="1",
+    # The page is drawn by the processor on Winder: its graphics driver took Windows down during browser tests (stops of
+    # 12-23 06:48 and 12-24 19:15, the last with a driver error logged just before; its driver is the newest there is).
+    env = dict(os.environ, PX2_WEBGL="swiftshader", PX2_SLOW_EXTRA=extra, PX2_TWIN_CACHE_DIR=ROOT_W + "/twin_cache", PYTHONUTF8="1",
                OMP_NUM_THREADS="4", MKL_NUM_THREADS="4", PATH=os.path.dirname(PY_W) + os.pathsep + os.environ["PATH"])
     todo, live, n = list(job["files"]), {}, 0
     shards, min_free, busy_at = int(job.get("shards") or 3), float(job.get("min_free_gb") or 4), time.time()
