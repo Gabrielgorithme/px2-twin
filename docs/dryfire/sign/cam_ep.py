@@ -25,7 +25,7 @@ def load_case(tag, shape):
 
 if __name__ == "__main__":
     src = json.loads((F.HERE / "fe.json").read_text(encoding="utf-8"))
-    F.OUT, F.CKPT, F.load_case = HERE / "cam_ep.json", HERE / "cam_ep_ckpt.json", load_case
+    F.OUT, F.CKPT, F.load_case = HERE / "cam_ep.json", F.REPO / "scratch/sign/cam_ep_ckpt.json", load_case
     old = json.loads(F.OUT.read_text(encoding="utf-8")) if F.OUT.exists() else {}
     # the refinement places come from CAM-DRYPROOF's screening and mid solves, so they are carried along while solving
     places = {k: v for k, v in src.items() if k.startswith(("cad_", "d9_", "d13_")) and "_shot_" not in k and not k.endswith("_ep")}

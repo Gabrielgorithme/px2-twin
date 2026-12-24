@@ -1,0 +1,848 @@
+{
+ "4676": {
+  "key": "e968761b53e99fcf",
+  "label": "simulated, elastic-plastic, one density",
+  "n_nodes": 32134,
+  "axle_N": 4676.0,
+  "yield_MPa": 460,
+  "equilibrium_error_pct": 2.3195536823463287e-05,
+  "clamp_bore": {
+   "by_depth": [
+    {
+     "depth_mm": [
+      0,
+      0.05
+     ],
+     "n": 3,
+     "peeq_pct": 5.77,
+     "at": [
+      12.94,
+      -6.92,
+      -9.22
+     ],
+     "s1_s3_MPa": [
+      -350,
+      -723
+     ],
+     "peeq_tension_pct": 0.0
+    },
+    {
+     "depth_mm": [
+      0.05,
+      0.1
+     ],
+     "n": 10,
+     "peeq_pct": 1.76,
+     "at": [
+      12.92,
+      -6.71,
+      -9.02
+     ],
+     "s1_s3_MPa": [
+      21,
+      -417
+     ],
+     "peeq_tension_pct": 0.0
+    },
+    {
+     "depth_mm": [
+      0.1,
+      0.2
+     ],
+     "n": 250,
+     "peeq_pct": 7.41,
+     "at": [
+      13.03,
+      -6.91,
+      -9.55
+     ],
+     "s1_s3_MPa": [
+      -434,
+      -910
+     ],
+     "peeq_tension_pct": 0.504
+    },
+    {
+     "depth_mm": [
+      0.2,
+      0.3
+     ],
+     "n": 239,
+     "peeq_pct": 4.05,
+     "at": [
+      13.11,
+      -6.84,
+      -9.66
+     ],
+     "s1_s3_MPa": [
+      -325,
+      -807
+     ],
+     "peeq_tension_pct": 0.00494
+    },
+    {
+     "depth_mm": [
+      0.3,
+      0.5
+     ],
+     "n": 297,
+     "peeq_pct": 2.87,
+     "at": [
+      13.01,
+      -6.22,
+      -9.41
+     ],
+     "s1_s3_MPa": [
+      -486,
+      -941
+     ],
+     "peeq_tension_pct": 0.0
+    },
+    {
+     "depth_mm": [
+      0.5,
+      0.8
+     ],
+     "n": 331,
+     "peeq_pct": 1.69,
+     "at": [
+      13.27,
+      -6.39,
+      -9.81
+     ],
+     "s1_s3_MPa": [
+      -297,
+      -831
+     ],
+     "peeq_tension_pct": 0.0065
+    },
+    {
+     "depth_mm": [
+      0.8,
+      1.2
+     ],
+     "n": 376,
+     "peeq_pct": 0.944,
+     "at": [
+      13.49,
+      -6.12,
+      -9.4
+     ],
+     "s1_s3_MPa": [
+      -99,
+      -608
+     ],
+     "peeq_tension_pct": 0.00769
+    },
+    {
+     "depth_mm": [
+      1.2,
+      1.8
+     ],
+     "n": 437,
+     "peeq_pct": 0.388,
+     "at": [
+      13.59,
+      -5.38,
+      -9.66
+     ],
+     "s1_s3_MPa": [
+      7,
+      -501
+     ],
+     "peeq_tension_pct": 0.0233
+    },
+    {
+     "depth_mm": [
+      1.8,
+      2.5
+     ],
+     "n": 446,
+     "peeq_pct": 0.0366,
+     "at": [
+      10.92,
+      -2.7,
+      -10.09
+     ],
+     "s1_s3_MPa": [
+      447,
+      -32
+     ],
+     "peeq_tension_pct": 0.0366
+    }
+   ],
+   "volume_over_0p1pct_mm3": 12.9,
+   "volume_over_1pct_mm3": 2.09,
+   "deepest_over_0p1pct_mm": 1.5,
+   "deepest_tension_over_0p1pct_mm": 0.15,
+   "deepest_over_1pct_mm": 0.75,
+   "deepest_tension_over_1pct_mm": 0.0,
+   "deepest_over_3p5pct_mm": 0.27,
+   "deepest_tension_over_3p5pct_mm": 0.0,
+   "worst_in_tension": {
+    "peeq_pct": 0.504,
+    "depth_mm": 0.15,
+    "at": [
+     13.06,
+     -6.96,
+     -8.97
+    ],
+    "s1_s3_MPa": [
+     147,
+     -251
+    ]
+   },
+   "box_over_0p1pct": [
+    [
+     8.68,
+     -7.16,
+     -10.91
+    ],
+    [
+     14.02,
+     -3.77,
+     -8.55
+    ]
+   ],
+   "node_peak_pct": 13.2,
+   "s1_max_MPa": 447
+  },
+  "cap_bore": {
+   "by_depth": [
+    {
+     "depth_mm": [
+      0.05,
+      0.1
+     ],
+     "n": 25,
+     "peeq_pct": 3.62,
+     "at": [
+      7.74,
+      -9.85,
+      -16.85
+     ],
+     "s1_s3_MPa": [
+      -14,
+      -559
+     ],
+     "peeq_tension_pct": 0.00264
+    },
+    {
+     "depth_mm": [
+      0.1,
+      0.2
+     ],
+     "n": 237,
+     "peeq_pct": 3.71,
+     "at": [
+      7.65,
+      -9.76,
+      -16.93
+     ],
+     "s1_s3_MPa": [
+      -5,
+      -543
+     ],
+     "peeq_tension_pct": 0.22
+    },
+    {
+     "depth_mm": [
+      0.2,
+      0.3
+     ],
+     "n": 301,
+     "peeq_pct": 3.04,
+     "at": [
+      7.23,
+      -9.45,
+      -16.91
+     ],
+     "s1_s3_MPa": [
+      5,
+      -530
+     ],
+     "peeq_tension_pct": 0.2
+    },
+    {
+     "depth_mm": [
+      0.3,
+      0.5
+     ],
+     "n": 360,
+     "peeq_pct": 2.66,
+     "at": [
+      7.27,
+      -9.77,
+      -16.91
+     ],
+     "s1_s3_MPa": [
+      0,
+      -531
+     ],
+     "peeq_tension_pct": 0.154
+    },
+    {
+     "depth_mm": [
+      0.5,
+      0.8
+     ],
+     "n": 392,
+     "peeq_pct": 1.86,
+     "at": [
+      8.27,
+      -10.87,
+      -16.88
+     ],
+     "s1_s3_MPa": [
+      5,
+      -520
+     ],
+     "peeq_tension_pct": 0.155
+    },
+    {
+     "depth_mm": [
+      0.8,
+      1.2
+     ],
+     "n": 402,
+     "peeq_pct": 1.29,
+     "at": [
+      7.07,
+      -10.26,
+      -16.85
+     ],
+     "s1_s3_MPa": [
+      5,
+      -480
+     ],
+     "peeq_tension_pct": 0.23
+    },
+    {
+     "depth_mm": [
+      1.2,
+      1.8
+     ],
+     "n": 471,
+     "peeq_pct": 0.387,
+     "at": [
+      6.9,
+      -10.76,
+      -16.85
+     ],
+     "s1_s3_MPa": [
+      112,
+      -402
+     ],
+     "peeq_tension_pct": 0.205
+    },
+    {
+     "depth_mm": [
+      1.8,
+      2.5
+     ],
+     "n": 427,
+     "peeq_pct": 0.194,
+     "at": [
+      5.02,
+      -7.76,
+      -15.49
+     ],
+     "s1_s3_MPa": [
+      486,
+      171
+     ],
+     "peeq_tension_pct": 0.194
+    }
+   ],
+   "volume_over_0p1pct_mm3": 9.34,
+   "volume_over_1pct_mm3": 2.56,
+   "deepest_over_0p1pct_mm": 2.3,
+   "deepest_tension_over_0p1pct_mm": 2.3,
+   "deepest_over_1pct_mm": 0.91,
+   "deepest_tension_over_1pct_mm": 0.0,
+   "deepest_over_3p5pct_mm": 0.16,
+   "deepest_tension_over_3p5pct_mm": 0.0,
+   "worst_in_tension": {
+    "peeq_pct": 0.23,
+    "depth_mm": 0.96,
+    "at": [
+     6.11,
+     -7.65,
+     -14.43
+    ],
+    "s1_s3_MPa": [
+     476,
+     153
+    ]
+   },
+   "box_over_0p1pct": [
+    [
+     4.71,
+     -11.91,
+     -16.94
+    ],
+    [
+     13.92,
+     -7.65,
+     -14.13
+    ]
+   ],
+   "node_peak_pct": 4.08,
+   "s1_max_MPa": 557
+  },
+  "slot_face_over_bore": {
+   "vm_MPa": 501,
+   "at": [
+    10.57,
+    -2.45,
+    -9.81
+   ],
+   "peeq_pct": 0.123,
+   "peeq_element_pct": 0.0366,
+   "deepest_over_0p02pct_mm": 1.1
+  },
+  "axle_bending_tension_MPa": [
+   2349,
+   [
+    11.73,
+    -5.36,
+    -20.87
+   ]
+  ],
+  "clamp_move_against_axle": {
+   "mm": [
+    -0.0803,
+    -0.1129,
+    -0.2054
+   ],
+   "mrad": [
+    44.0,
+    -20.9,
+    34.18
+   ]
+  }
+ },
+ "4901": {
+  "key": "35e4c906713e3ac6",
+  "label": "simulated, elastic-plastic, one density",
+  "n_nodes": 32025,
+  "axle_N": 4901.0,
+  "yield_MPa": 460,
+  "equilibrium_error_pct": 1.1827930623735433e-05,
+  "clamp_bore": {
+   "by_depth": [
+    {
+     "depth_mm": [
+      0,
+      0.05
+     ],
+     "n": 2,
+     "peeq_pct": 7.19,
+     "at": [
+      12.94,
+      -6.92,
+      -9.22
+     ],
+     "s1_s3_MPa": [
+      -379,
+      -757
+     ],
+     "peeq_tension_pct": 0.0
+    },
+    {
+     "depth_mm": [
+      0.05,
+      0.1
+     ],
+     "n": 7,
+     "peeq_pct": 2.38,
+     "at": [
+      12.92,
+      -6.68,
+      -9.02
+     ],
+     "s1_s3_MPa": [
+      -13,
+      -454
+     ],
+     "peeq_tension_pct": 0.0
+    },
+    {
+     "depth_mm": [
+      0.1,
+      0.2
+     ],
+     "n": 251,
+     "peeq_pct": 8.64,
+     "at": [
+      13.03,
+      -6.91,
+      -9.55
+     ],
+     "s1_s3_MPa": [
+      -436,
+      -912
+     ],
+     "peeq_tension_pct": 0.777
+    },
+    {
+     "depth_mm": [
+      0.2,
+      0.3
+     ],
+     "n": 245,
+     "peeq_pct": 4.68,
+     "at": [
+      13.11,
+      -6.84,
+      -9.66
+     ],
+     "s1_s3_MPa": [
+      -333,
+      -815
+     ],
+     "peeq_tension_pct": 0.00314
+    },
+    {
+     "depth_mm": [
+      0.3,
+      0.5
+     ],
+     "n": 293,
+     "peeq_pct": 3.31,
+     "at": [
+      13.01,
+      -6.22,
+      -9.41
+     ],
+     "s1_s3_MPa": [
+      -499,
+      -962
+     ],
+     "peeq_tension_pct": 0.0128
+    },
+    {
+     "depth_mm": [
+      0.5,
+      0.8
+     ],
+     "n": 312,
+     "peeq_pct": 1.96,
+     "at": [
+      13.27,
+      -6.39,
+      -9.81
+     ],
+     "s1_s3_MPa": [
+      -308,
+      -850
+     ],
+     "peeq_tension_pct": 0.00856
+    },
+    {
+     "depth_mm": [
+      0.8,
+      1.2
+     ],
+     "n": 380,
+     "peeq_pct": 1.13,
+     "at": [
+      13.49,
+      -6.12,
+      -9.4
+     ],
+     "s1_s3_MPa": [
+      -112,
+      -625
+     ],
+     "peeq_tension_pct": 0.0126
+    },
+    {
+     "depth_mm": [
+      1.2,
+      1.8
+     ],
+     "n": 440,
+     "peeq_pct": 0.493,
+     "at": [
+      13.59,
+      -5.38,
+      -9.66
+     ],
+     "s1_s3_MPa": [
+      -8,
+      -520
+     ],
+     "peeq_tension_pct": 0.0712
+    },
+    {
+     "depth_mm": [
+      1.8,
+      2.5
+     ],
+     "n": 464,
+     "peeq_pct": 0.109,
+     "at": [
+      11.05,
+      -2.64,
+      -9.56
+     ],
+     "s1_s3_MPa": [
+      469,
+      -7
+     ],
+     "peeq_tension_pct": 0.109
+    }
+   ],
+   "volume_over_0p1pct_mm3": 15.6,
+   "volume_over_1pct_mm3": 2.68,
+   "deepest_over_0p1pct_mm": 2.2,
+   "deepest_tension_over_0p1pct_mm": 2.2,
+   "deepest_over_1pct_mm": 0.86,
+   "deepest_tension_over_1pct_mm": 0.0,
+   "deepest_over_3p5pct_mm": 0.27,
+   "deepest_tension_over_3p5pct_mm": 0.0,
+   "worst_in_tension": {
+    "peeq_pct": 0.777,
+    "depth_mm": 0.16,
+    "at": [
+     13.07,
+     -6.93,
+     -8.97
+    ],
+    "s1_s3_MPa": [
+     160,
+     -262
+    ]
+   },
+   "box_over_0p1pct": [
+    [
+     8.53,
+     -7.16,
+     -11.04
+    ],
+    [
+     14.02,
+     -2.64,
+     -8.58
+    ]
+   ],
+   "node_peak_pct": 15.5,
+   "s1_max_MPa": 469
+  },
+  "cap_bore": {
+   "by_depth": [
+    {
+     "depth_mm": [
+      0.05,
+      0.1
+     ],
+     "n": 32,
+     "peeq_pct": 3.91,
+     "at": [
+      7.74,
+      -9.85,
+      -16.86
+     ],
+     "s1_s3_MPa": [
+      -15,
+      -561
+     ],
+     "peeq_tension_pct": 0.00474
+    },
+    {
+     "depth_mm": [
+      0.1,
+      0.2
+     ],
+     "n": 252,
+     "peeq_pct": 3.99,
+     "at": [
+      7.9,
+      -10.02,
+      -16.93
+     ],
+     "s1_s3_MPa": [
+      -2,
+      -547
+     ],
+     "peeq_tension_pct": 0.38
+    },
+    {
+     "depth_mm": [
+      0.2,
+      0.3
+     ],
+     "n": 289,
+     "peeq_pct": 3.3,
+     "at": [
+      8.28,
+      -10.49,
+      -16.85
+     ],
+     "s1_s3_MPa": [
+      -13,
+      -563
+     ],
+     "peeq_tension_pct": 0.107
+    },
+    {
+     "depth_mm": [
+      0.3,
+      0.5
+     ],
+     "n": 347,
+     "peeq_pct": 2.97,
+     "at": [
+      7.35,
+      -9.76,
+      -16.8
+     ],
+     "s1_s3_MPa": [
+      -4,
+      -537
+     ],
+     "peeq_tension_pct": 0.171
+    },
+    {
+     "depth_mm": [
+      0.5,
+      0.8
+     ],
+     "n": 376,
+     "peeq_pct": 2.25,
+     "at": [
+      7.05,
+      -9.75,
+      -16.87
+     ],
+     "s1_s3_MPa": [
+      2,
+      -521
+     ],
+     "peeq_tension_pct": 0.175
+    },
+    {
+     "depth_mm": [
+      0.8,
+      1.2
+     ],
+     "n": 386,
+     "peeq_pct": 1.47,
+     "at": [
+      7.07,
+      -10.26,
+      -16.85
+     ],
+     "s1_s3_MPa": [
+      -1,
+      -490
+     ],
+     "peeq_tension_pct": 0.259
+    },
+    {
+     "depth_mm": [
+      1.2,
+      1.8
+     ],
+     "n": 477,
+     "peeq_pct": 0.413,
+     "at": [
+      6.91,
+      -10.93,
+      -16.84
+     ],
+     "s1_s3_MPa": [
+      124,
+      -391
+     ],
+     "peeq_tension_pct": 0.235
+    },
+    {
+     "depth_mm": [
+      1.8,
+      2.5
+     ],
+     "n": 434,
+     "peeq_pct": 0.201,
+     "at": [
+      5.02,
+      -7.76,
+      -15.46
+     ],
+     "s1_s3_MPa": [
+      500,
+      174
+     ],
+     "peeq_tension_pct": 0.201
+    }
+   ],
+   "volume_over_0p1pct_mm3": 10.6,
+   "volume_over_1pct_mm3": 3.15,
+   "deepest_over_0p1pct_mm": 2.3,
+   "deepest_tension_over_0p1pct_mm": 2.3,
+   "deepest_over_1pct_mm": 0.92,
+   "deepest_tension_over_1pct_mm": 0.0,
+   "deepest_over_3p5pct_mm": 0.16,
+   "deepest_tension_over_3p5pct_mm": 0.0,
+   "worst_in_tension": {
+    "peeq_pct": 0.38,
+    "depth_mm": 0.15,
+    "at": [
+     11.46,
+     -10.55,
+     -16.09
+    ],
+    "s1_s3_MPa": [
+     273,
+     -264
+    ]
+   },
+   "box_over_0p1pct": [
+    [
+     4.7,
+     -11.97,
+     -16.94
+    ],
+    [
+     13.92,
+     -7.65,
+     -14.13
+    ]
+   ],
+   "node_peak_pct": 4.37,
+   "s1_max_MPa": 538
+  },
+  "slot_face_over_bore": {
+   "vm_MPa": 505,
+   "at": [
+    10.63,
+    -2.45,
+    -9.1
+   ],
+   "peeq_pct": 0.25,
+   "peeq_element_pct": 0.109,
+   "deepest_over_0p02pct_mm": 1.1
+  },
+  "axle_bending_tension_MPa": [
+   2408,
+   [
+    11.11,
+    -5.01,
+    -20.8
+   ]
+  ],
+  "clamp_move_against_axle": {
+   "mm": [
+    -0.0835,
+    -0.1187,
+    -0.2147
+   ],
+   "mrad": [
+    46.52,
+    -21.93,
+    36.37
+   ]
+  }
+ }
+}

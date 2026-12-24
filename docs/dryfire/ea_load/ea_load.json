@@ -1500,5 +1500,6 @@
    "pin": 3801.224565026136,
    "clamp": 3173.854579205614
   }
- }
+ },
+ "note_DRYFIRE_SIGN": "2026-12-24: the 'today' rows are rerun with the string's arc on the nock signed past the straight line (docs/dryfire/sign). 'repro_dry_loads' and 'sensitivity_E35_EA222.5' keep the old arc."
 }
