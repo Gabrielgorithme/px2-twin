@@ -1,7 +1,7 @@
 # PLAY-SHOT-AGREE: the timeline was off, not Play; its shot and latch samples now show the sims' own numbers
 
-## Result (session 1, 2026-12-24)
-Status: ready, with one other test red (below). All values simulated on assumed inputs (p2_sized, 250 gr, EA 222.5 kN).
+## Result (sessions 1 and 2, 2026-12-24)
+Status: ready; one targeted test is red on main too (below). All values simulated on assumed inputs (p2_sized, 250 gr, EA 222.5 kN).
 - **Cause:** the timeline's evenly spaced samples fell between two stored states of the sims and were read on a straight
   line between them (50 us apart in the shot, 200 us in the ring-down, up to 0.15 mm of travel where the latch closes).
   Where a force or angle turns quickly, the line cuts the corner. Play was within 0.21 N and 0.005 m/s of the solver.
@@ -12,11 +12,11 @@ Status: ready, with one other test red (below). All values simulated on assumed 
 - **Exception table:** nothing added. E2 and E9 had this cause and no difference uses them any more, so they are out
   (the test fails on unused rows; the coordinator agreed).
 - `test_play_accuracy` passes: 259 samples, 16888 values.
-- **Still red: `test_toy_shot.py::test_every_break_shoots_or_says_why`, not from this branch by the evidence below.** With
-  the lever at 9.0 deg (Play's limit for shooting) the string's farthest forward swing overlaps the carriage by 0.50 mm;
-  the test wants 1.0 mm clear. Not confirmed by a run on main: the test budget was used up.
-- **Not run on the fix:** `test_toy_loads.py::test_play_arrows_and_the_bolt_sliding_in` (red on main from sample 261, named
-  by the coordinator; the hook refused more tests). Its two forces are the ring-down rows below.
+- **`test_toy_loads.py`: 9 passed** on 590c581b (run by the coordinator; it was red on main at sample 261).
+- **Still red, on main too with the same number:** `test_toy_shot.py::test_every_break_shoots_or_says_why` (`string_mm`
+  -0.498, wants 1.0; main's run by the coordinator, who is fixing it there). Nothing here touches it or `CLEAR_DEG`.
+- **Nothing collides there:** at 9.0 deg the 250 gr string passes 14.7 mm above the carriage. The check compares only
+  front-to-back positions, and no lever angle can meet it (table below).
 
 ## Numbers
 Old = before the fix. New samples sit at a slightly different instant, so each is beside the solver at its own instant.
@@ -46,9 +46,17 @@ Over the whole shot (158 samples, to 162 ms) Play and timeline now differ by at 
 | `v_nock` at 8.47 ms | -0.07 m/s | -0.16 m/s | -0.16 m/s |
 | Ring-down sample lands at | 16.7 ms | 20.3 ms, past the 20 ms compared | 18.3 ms, where the string snaps taut |
 
-**The red clearance test** reads only Play's shot packs, the CAD meshes and `CLEAR_DEG`. The branch changes none of them: all
-52 packs of its base commit and of this branch are equal (series and bow table). The 250 gr string swings forward 9.09 mm
-before DRYFIRE-SIGN, 15.23 mm after it, 18.46 mm (at 67.6 ms) after SHOT-SEAM.
+**The red clearance test** reads only Play's shot packs, the CAD meshes and `CLEAR_DEG`; the branch changes none of them (all
+52 packs equal to its base commit's). The 250 gr string swings forward 9.09 mm before DRYFIRE-SIGN, 15.23 after it, 18.46
+(at 67.6 ms) after SHOT-SEAM. Session 2 measured it on the page with the test's own script, simulated on the drawn CAD meshes.
+"Behind" is front to back; "above" is the test's dry-fire height formula, string surface to carriage where they overlap:
+
+| Bolt | Behind the carriage's front, lever 7.01 deg | Same, 9.0 deg | Above the carriage, 9.0 deg |
+|---|---|---|---|
+| 154 gr | -0.97 mm | -1.66 mm | 13.9 mm |
+| 190 gr | 0.56 mm | -0.14 mm | 15.0 mm |
+| 250 gr | 0.20 mm | -0.50 mm | 14.7 mm |
+| 400 gr | 6.25 mm | 5.55 mm | no overlap |
 
 | Tests | Result |
 |---|---|
@@ -56,17 +64,18 @@ before DRYFIRE-SIGN, 15.23 mm after it, 18.46 mm (at 67.6 ms) after SHOT-SEAM.
 | `tests/test_twin_ring.py` (two new cases) | 11 passed |
 | `twin/test_timeline_gaps.py`, `web/3d/test_twin_honest.py` | 11 and 12 passed |
 | `tests/test_twin_motion_check.py`, `tests/test_line_endings.py` | 14 and 4 passed |
-| `web/3d/test_toy_shot.py` | 4 passed, 1 failed (above) |
+| `web/3d/test_toy_shot.py` | 4 passed, 1 failed (above; fails on main too) |
+| `web/3d/test_toy_loads.py` (coordinator, on 590c581b) | 9 passed |
 
-About 21 min of tests by their own times, 31 by the hook's count (limit 25).
+Session 1: about 21 min of tests by their own times, 31 by the hook's count (limit 25). Session 2: no pytest, two 1 min page measurements.
 
 ## Decisions
 - 2026-12-24 Decided: move the samples to stored states; alternatives: store the shot every 10 us (larger answers, still a
   line between records), exception rows; why: exact, and the number of samples hardly changes (369 to 367).
 - 2026-12-24 Decided: only the shot and `latch/close`; why: no other segment shows a difference from this cause.
-- 2026-12-24 Decided: the red clearance test is left as it is; alternative: lower `CLEAR_DEG`; why: the test shoots at 8.5 deg,
-  so there is little room, and it changes when Play lets a shot go. It is a separate question.
+- 2026-12-24 Decided: the red clearance test and `CLEAR_DEG` are left as they are; why: the coordinator fixes it on main, and
+  a lower lever limit cannot make it pass.
 
 ## Next steps
-None in this task. To do elsewhere: run `test_play_arrows_and_the_bolt_sliding_in` on this branch, and queue a task for the
-string's room over the carriage at `CLEAR_DEG`.
+None in this task. For the fix on main (proposed): judge a bolt's string by its height over the carriage, as the test does for a
+dry fire since DRYFIRE-RING, same 1.0 mm; and correct `mode.js`'s comment on `CLEAR_DEG` ("stays 8 mm behind it").
