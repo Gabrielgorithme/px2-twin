@@ -48,14 +48,15 @@ The Button's ear is what sticks out behind the bow, and its rod needs a 12 mm bo
 - **The mark:** yellow paint behind each pad is covered only when the bolt is home. Yellow seen = not locked.
 
 ## Strength
-**Not finished: the final shape of the lock, the base and the hub still has to be solved.** Knock 55.4 N m at the pin (400 N at the grip end, assumed, once), limit 460 MPa for 7075 and 370 for C45, target u 0.85. CalculiX.
+**Not finished: the final shape of the lock still has to be solved, and the folded base is not converged.** Knock 55.4 N m at the pin (400 N at the grip end, assumed, once), limit 460 MPa for 7075 and 370 for C45, target u 0.85. CalculiX.
 
 | Part | Knock | Label |
 |---|---|---|
 | Bones and bolt, grip down, ribs started behind the hub | bones u 1.48, bolt u 3.2 | simulated, load on a patch that was too short |
 | Same, ribs beside the hub, contact 1.6 mm tall | bones 400 MPa, u 0.87; bolt 418 MPa, u 1.13 | simulated by contact, one density |
 | Same, contact 2.5 mm tall (**the shape drawn here**), down and folded | not solved yet | - |
-| Base and hub, both positions, with R2.5 at the plate | not solved yet; card 307 MPa, u 0.67 | hand calc., card |
+| Base and hub, grip down, R2.5 at the plate | 265 MPa, u 0.58; cocking u 0.33 | simulated, converged |
+| Base and hub, folded | 285 MPa, u 0.62, still rising 20 % | simulated, not converged |
 | Bones at the over-folding stop (corners R5, R15, R5) | 140 MPa, u 0.31 | simulated, converged, on the older groove |
 | Folding pin / three M6x20 | u 0.13 / 0.34 | hand calc., catalogue card |
 

@@ -6,3 +6,4 @@
 - `fe.json` still holds rows of earlier shapes until those five are solved.
 - First contact solve (ribs 9.1 out, contact 1.6 mm tall, friction 0.1, one density, key `6426010e6e0d6dda`): bone 400 MPa, u 0.87; bolt 418 MPa, u 1.13 (C45, 370). It took 939 s, 28 iterations. The ribs are now 9.6 out, contact 2.5 mm tall: not solved yet.
 - Base and hub, grip down, sides rounded R2 but the top edge sharp (`8e04c13ed61d1818`): 450 MPa at that top edge, rising 26 %, so a sharp corner. All three edges are now R2.5: not solved yet.
+- 11:55: `o2_press_folded.inp` still ran on Winder without a client, request 1798108213682_26332_a85a70d7.
