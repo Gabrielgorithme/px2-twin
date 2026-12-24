@@ -59,6 +59,10 @@ LIMB_LOSS_NOMINAL = 0.0  # assumed: no hysteresis in the nominal (upper estimate
 DT_US_NOMINAL = 0.5
 MU_HOLD_BELOW_MM = 3.5  # mu_source "held" only (first two builds, comparison): below this draw m_bow/(dbeta/ds)^2 is 0/0
 POSE_FIT_BETA_MM = 1.0  # half window (mm of beta) of the local quadratic fits giving the pose derivatives and mu(beta)
+K_SEAM_MM = 1.0  # SHOT-SEAM: the string stiffness k joins its brace value smoothly over this much beta (k_through_brace)
+# SHOT-SEAM: nock positions tabulated around each bow state's static draw (mm behind / ahead of it). It was (40, 15): with a
+# soft cord (EA 75 kN) the nock runs 18.6 mm behind and left the computed cells for filled ones, a one-step 318 N jump
+WRAP_BAND_MM = (40.0, 30.0)
 
 
 def family_beta(fam: "Family") -> np.ndarray:
@@ -157,6 +161,27 @@ def referred_bow_mass_beta(fam: "Family", beta: np.ndarray, mass_model: Any, fre
     terms["string_secondary"] = sides * (span_ke_coeff(mu_s, span_s, np.zeros_like(e_s), g(e_s))
                                          + mu_s * wrap_s * ((g(axle) ** 2).sum(-1) + (r_s * w_cam) ** 2))
     return terms
+
+
+def k_through_brace(xu: np.ndarray, k: np.ndarray, width: float) -> np.ndarray:
+    """SHOT-SEAM. k(beta) of the family with its last ``width`` mm before brace replaced by the cubic that leaves the
+    family's curve with its value and slope at ``width`` and arrives at the brace value with slope 0 (k is held past
+    brace). xu: the uniform beta grid.
+
+    Why. k follows the lever ratio of the STATIC family, whose string turns straight as sqrt(beta) when beta goes to 0,
+    so dk/dbeta grows without bound there and stops dead at brace. The bow feels it as the force -dk/dbeta delta^2. In a
+    shot the nock is still 16 to 23 mm behind brace when the bow passes beta 0: its string does not turn straight there
+    and nothing happens (with the lever ratio taken at the string's real angle, k passes brace smoothly at 252 N/mm). The static table made it a push of 1 to 3 us on the bow: 932 N at the clamp on a smooth 771 N (250 gr). The
+    work of the change of k is kept, spread over ``width``; the energy still closes, as dk is the slope of this k."""
+    i0, i1 = int(np.argmin(np.abs(xu))), int(np.searchsorted(xu, width))
+    if width <= 0.0 or i1 + 1 >= len(xu):
+        return k
+    out = np.array(k, float)
+    w = float(xu[i1] - xu[i0])
+    u = (xu[i0:i1 + 1] - xu[i0]) / w
+    slope = float(k[i1 + 1] - k[i1 - 1]) / float(xu[i1 + 1] - xu[i1 - 1])
+    out[i0:i1 + 1] = k[i0] + (k[i1] - k[i0]) * u * u * (3.0 - 2.0 * u) + w * slope * u * u * (u - 1.0)
+    return out
 
 
 def local_quadratic(x: np.ndarray, y: np.ndarray, half: float, n_min: int = 7) -> tuple[np.ndarray, np.ndarray]:
@@ -356,7 +381,7 @@ def build_family(df_out: Any, vm: Any, secondary_post: tuple[float, float], kink
 
 def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_near: float = 1.0,
                      s_step_far: float = 2.0, beta_neg: float = 6.0, pose_every: int = 3,
-                     band: tuple[float, float] | None = (40.0, 15.0), s_min: float = -25.0,
+                     band: tuple[float, float] | None = WRAP_BAND_MM, s_min: float = -25.0,
                      keep_mask: bool = False) -> dict:
     """delta(beta, s) per primary half on a grid: bow states = the family's points (every one to 12 mm of
     draw, every second beyond) plus poses extrapolated linearly in beta past brace; nock draw s from -25 mm
@@ -435,7 +460,8 @@ class Fields:
     """
 
     def __init__(self, fam: Family, ea_n: float, cam_polyline: tuple | None, wrap_table: dict | None = None,
-                 k_at_brace: bool = False, mu_hold_mm: float = MU_HOLD_BELOW_MM, mu_source: str = "kinematic"):
+                 k_at_brace: bool = False, mu_hold_mm: float = MU_HOLD_BELOW_MM, mu_source: str = "kinematic",
+                 k_seam_mm: float = K_SEAM_MM):
         self.fam, self.ea = fam, float(ea_n)
         s = fam.s
         self.sigma_df = np.r_[0.0, fam.H[1:] / (2.0 * fam.Tp[1:])]
@@ -514,6 +540,8 @@ class Fields:
                 col[past] = c[0] + self.tp_slope_past_brace * xu[past]
             else:
                 col[past] = c[0]
+            if val == "k":
+                col = k_through_brace(xu, col, float(k_seam_mm))
             self.tab.cols[self.names.index(val)] = col.tolist()
         for val in ("tp", "k", "mu"):
             self.names.append("d" + val)

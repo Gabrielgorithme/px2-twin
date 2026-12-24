@@ -106,8 +106,10 @@ class LossOptions:
     # BAL-11 audit 1, F3: a segment cannot push. True clips every segment tension at zero; the clip is not a
     # potential force, so its work is integrated (``seg_clip_J``) and counted in the energy balance.
     seg_no_push: bool = False
-    # past BAL-03's end, stop when the nock or the bow leaves the wrap table (s < -25 mm, beta < -6 mm); the time is
-    # flagged either way
+    # stop when the nock or the bow leaves the wrap table (s < -25 mm, beta < -6 mm); the time is flagged either way. A run
+    # that goes on past BAL-03's end (t_after_ms > 0) stops from the shot's exit on (SHOT-SEAM): since DRYFIRE-SIGN the
+    # string flies further forward and a 250 gr shot leaves the table 1.2 ms before BAL-03's end; flagged there once, it was
+    # not checked again and ran 150 ms on extrapolated geometry (nock at -2606 mm)
     stop_outside_tables: bool = True
     # BAL-11 audit 2 (F1): the string grid's B and mu_add as cubic Hermites through their node values with the
     # centred-difference slopes, and those cubics' derivatives as dB/dbeta, dmu_add/dbeta: force and potential from
@@ -786,6 +788,7 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
     seg_min = math.inf  # lowest segment tension before t_stop (N), and with the mean tension slack
     seg_abs_slack = 0.0
     guard_exit = bool(opts.guard_from_exit)
+    guard_tab = guard_exit or opts.t_after_ms > 0.0  # the two table guards (SHOT-SEAM: every long run, from the exit on)
 
     def exited() -> bool:
         # the bolt has left (and is not back on the string), or the dry-fire nock has crossed brace
@@ -855,24 +858,24 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
         if (y[0] < s_min_tab or y[2] < b_min_tab) and flags["left_tables_t_ms"] is None:
             flags["left_tables_t_ms"] = t * 1e3
             flags["left_tables_by"] = "s" if y[0] < s_min_tab else "beta"
-            if (t_stop is not None or (guard_exit and exited())) and opts.stop_outside_tables:
+            if (t_stop is not None or (guard_tab and exited())) and opts.stop_outside_tables:
                 flags["stop_reason"] = "left_tables"
                 break
-        elif guard_exit and opts.stop_outside_tables and (y[0] < s_min_tab or y[2] < b_min_tab) and exited():
+        elif guard_tab and opts.stop_outside_tables and (y[0] < s_min_tab or y[2] < b_min_tab) and exited():
             flags["left_tables_after_exit_t_ms"] = t * 1e3
             flags["stop_reason"] = "left_tables"
             break
         # audit BAL-11.2 F1: a state in a grid cell whose corners the wrap routine did not compute (skipped by the
         # band or filled by extrapolation along s) is on extrapolated geometry: flagged, and stopped past BAL-03's end
         if w_mask is not None and (step - step0) % rec_n == 0 and (flags["extrapolated_t_ms"] is None
-                                                         or (guard_exit and exited())):
+                                                         or (guard_tab and exited())):
             i_ = min(max(bisect_right(w_beta, y[2]) - 1, 0), len(w_beta) - 2)
             j_ = min(max(bisect_right(w_s, y[0]) - 1, 0), len(w_s) - 2)
             if not (w_mask[i_][j_] and w_mask[i_ + 1][j_] and w_mask[i_][j_ + 1] and w_mask[i_ + 1][j_ + 1]):
                 if flags["extrapolated_t_ms"] is None:
                     flags["extrapolated_t_ms"] = t * 1e3
                     flags["extrapolated_at"] = (float(y[0]), float(y[2]))
-                if (t_stop is not None or (guard_exit and exited())) and opts.stop_outside_tables:
+                if (t_stop is not None or (guard_tab and exited())) and opts.stop_outside_tables:
                     flags["stop_reason"] = "extrapolated"
                     break
         if settle_on and (step - step0) % rec_n == 0:
@@ -984,6 +987,12 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
     if mb > 0.0:
         # the bolt's speed at BAL-03's end (3 ms after the last separation), not after the strain window's rail
         # friction (audit BAL-11.1: a longer window slowed the reported speed by mu g t)
+        if t_stop is None and not contact and flags.get("stop_reason") in ("left_tables", "extrapolated"):
+            # stopped between the exit and BAL-03's end: the free bolt has only rail friction left, carried to that end
+            v_stop, t_ = vbolt, t
+            while t_ - t_last_sep <= 3e-3:
+                v_stop = min(0.0, v_stop + f_fric / mb * dt)
+                t_ += dt
         v_exit = -(v_stop if v_stop is not None else vbolt)
         t_exit = t_last_sep if t_last_sep is not None else t
     else:

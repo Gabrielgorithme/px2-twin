@@ -2405,10 +2405,10 @@
     "DRYFIRE-SETTLE": "the load the parts must hold"
    },
    "tests": "tests/test_line_endings.py tests/test_inside_corners.py",
-   "title": "Tensioner, cable knob and its screw made strong enough for a dry fire",
+   "title": "Tensioner, cable knob, its screw and the limb clamp cap made strong enough for a dry fire",
    "spec": "run2/specs/DRYFIRE-PARTS.md",
    "acceptance": [
-    "Tensioner, knob lip and screw at u 0.85 or less at the settled load on two meshes, or the reason why not; shapes ready for the CAD; the cable option and a break test for him written."
+    "Tensioner, knob lip and screw at u 0.85 or less at the settled load on two meshes, and the clamp cap's bore mouth at 0.1 % or its easy ways shown not to work, or the reason why not; shapes ready for the CAD; the cable option and a break test for him written."
    ],
    "est_h": 3,
    "mem_class": "heavy",
