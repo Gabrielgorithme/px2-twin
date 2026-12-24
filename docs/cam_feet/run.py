@@ -16,7 +16,10 @@ from docs.cam_feet.shape import step_of
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 LOADS = {"cable": (150.0, 5050.0, 4750.0), "neck": (2630.0, 2170.0, 3600.0)}
-SEED = {"x5": "v1", "y2": "v2"}                                                         # its coarse mesh was solved on this earlier, nearly equal shape: only places the balls
+SEED = {"c2": "c1", "n1": "z2"}                                                         # solved before on this nearly equal shape: its peaks only place the balls of the first mesh
+
+
+old = clear.step_of
 
 
 def fe(level, tag, shapes):
@@ -36,7 +39,9 @@ def fe(level, tag, shapes):
         near = "cable" if tag == "shot" else tag
         rows = {k: v for k, v in d.items() if k.startswith(f"{s}_{near}_")}
         if s in SEED:
-            rows.setdefault(f"{s}_{near}_scr", d[f"{SEED[s]}_{near}_scr"])
+            q = dict(d[f"{SEED[s]}_{near}_mid"])
+            q["peaks"] = [v for v in q["peaks"] if v["at_part"] != [-13.667, 15.597, -0.601]]        # c1's own notch, gone on c2
+            rows.setdefault(f"{s}_{near}_{'mid' if level == 'fine' else 'scr'}", q)
         tmp.write_text(json.dumps(rows), encoding="utf-8", newline="\n")
         run_fe.OUT = tmp
         run_fe.solve(level, tag, s)
@@ -55,6 +60,6 @@ if __name__ == "__main__":
         sys.argv = ["price", *sys.argv[2:]]
         price.main()
     elif what == "clear":
-        clear.step_of, clear.__file__ = step_of, str(HERE / "clear.py")
+        clear.step_of, clear.__file__ = lambda t: old(t) if t == "today" else step_of(t), str(HERE / "clear.py")
         for t in sys.argv[2:]:
             clear.main(t)

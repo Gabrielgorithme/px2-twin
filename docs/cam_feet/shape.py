@@ -1,15 +1,13 @@
-"""CAM-FEET: the smooth cam t5 (docs/cam_tracks) strengthened at its three hottest places for the settled dry fire (cable 5050 N, DRYFIRE-SETTLE).
+"""CAM-FEET, studies: what the smooth cam t5 (docs/cam_tracks) gains at the settled dry fire (cable 5050 N, DRYFIRE-SETTLE) from more metal and larger
+rounds at its three hottest places. t5 stays the shape: see docs/handoffs/CAM-FEET.md.
 
 Drawn on docs/cam_tracks/geom/t5.step. Part frame, mm, axle at (0, 0), +z = string side.
-  valley   cable side, between hub and cable post: t5 has a flat floor (z -0.6) with an R1.5 foot on each side. Here the floor hollows up from right
-           under the cable's leg: hub_r on the hub's side, post_r on the post's side (ball mills along the leg, from the cable side). The groove
-           cutter goes round the post to head_end only and backs out the way it came; the hub's pass starts at hub_start, in from the left.
+  hollow   cable side, between hub and cable post: t5 has a flat floor (z -0.6) with an R1.5 foot on each side. Here the hub rises from the floor in a
+           hollow of radius hub_r, the post between its cable's legs in hollows of radius post_r (along each leg) and tip_r (square to the pull).
+           The groove cutter goes round the post to head_end only and backs out; the hub's pass starts at hub_start, in from the left
   rib      string side: between the legs of the string's eye the post reaches out to rib mm (t5: 4.0), 0.2 off each leg, with a foot of radius rib_foot
-  shoulder string side and neck plate: the neck's right edge pushed out to shoulder mm from the string post's axis
-  window   the edge of the window beside the cable post moved away from the neck by window mm
-  hole     the cable post's hole filled (True) - study only
-  seat     radius of the string post's seat (his 2.5) - study only: that is his string's track
-  python -m docs.cam_feet.shape u1 ...     -> docs/cam_feet/geom/<tag>.step, shape.json
+  shoulder, window, hole, seat   docs/cam_feet/neck.py: wider neck, smaller window, cable post's hole filled, larger seat for the string's eye
+  python -m docs.cam_feet.shape c2 n1     -> docs/cam_feet/geom/<tag>.step, shape.json
 """
 from __future__ import annotations
 
@@ -32,11 +30,13 @@ LEFT = T.CABLE_PULL - T.CABLE_LIE
 R_CORD = 6.5 + 1.261                                                      # cable's centre line round its post
 Z_FLOOR = -0.6
 
+# studies only: t5 stays the shape (docs/handoffs/CAM-FEET.md). c2 is the best with t5's outline and tracks, but the cable side looks different.
+C = dict(hub_r=5.0, post_r=3.0, post_t=3.6, tip_r=4.0, tip_at=10.4, head_end=318.0, hub_start=128.0)
 SHAPES = {
-    "v1": dict(hub_r=5.0, post_r=3.0, post_t=3.6, head_end=318.0, hub_start=142.0, rib=5.2, rib_foot=1.5),
-    "x5": dict(hub_r=5.0, post_r=3.0, post_t=3.6, head_end=318.0, hub_start=128.0, rib=5.2, rib_foot=1.5),
-    "v2": dict(hub_r=5.0, post_r=4.0, post_t=4.6, head_end=318.0, hub_start=142.0, rib=5.2, rib_foot=1.5, shoulder=9.1, shoulder_deg=33.0, window=3.0, hole=True, seat=3.0),
-    "y2": dict(hub_r=5.0, post_r=4.0, post_t=4.6, head_end=318.0, hub_start=142.0, rib=5.2, rib_foot=1.5, shoulder=9.1, shoulder_deg=33.0, window=3.0, hole=True, seat=3.0),
+    "c1": dict(C, fill_t=2.0),                                              # c2 with a small notch where the tip's metal starts
+    "c2": dict(C, fill_t=1.3),
+    "z2": dict(C, fill_t=2.0, rib=5.2, rib_foot=1.5),                       # solved with an earlier start of the tip's metal; the string side is this
+    "n1": dict(C, fill_t=2.0, rib=5.2, rib_foot=1.5, shoulder=9.35, shoulder_deg=33.0, window=3.0, hole=True, seat=3.25),     # also changes the look and the string's seat
 }
 
 
@@ -211,6 +211,25 @@ def build(tag):
             step("head on the hub", T._sweep(occ, ("arc", O, 12.5, a, 170.0), -1), "cut")
             step("head's way in", T._sweep(occ, ("line", tuple(np.add(U(a, 12.5), (-8.0, 2.0))), U(a, 12.5)), -1), "cut")
             step("head at the start", T._end(occ, U(a, 12.5), -1), "cut")
+        if s.get("tip_r"):
+            # the post's tip between the legs: metal out to under both legs, then its own hollow square to the pull; the legs' hollows trim the sides
+            d, n = np.array(U(T.CABLE_PULL)), np.array(U(T.CABLE_PULL + 90))
+            c = np.array(H1)
+            apex = tuple(c + 12.0 * d)
+            g = s["fill_t"]
+            step("post's tip filled", _poly(occ, [at("right", g, -1.3), at("right", g, 0.0), apex, at("left", g, 0.0), at("left", g, -1.3), at("left", 3.6, -1.3), tuple(c + 5.0 * d),
+                                                 at("right", 3.6, -1.3)], -4.2, -0.35))
+            for side in ("right", "left"):                                # ball mill d 3 on the cord's own line: joins the groove cutter's floor to the tip
+                step(f"small ball along the {side} leg", _hollow(occ, side, 1.5, 1.2, 9.0, -1), "cut")
+            r, zc = s["tip_r"], Z_FLOOR - s["tip_r"]
+            q = lambda e, z: occ.addPoint(*(c + (s["tip_at"] - e) * d - 9.0 * n), z)  # noqa: E731
+            f = occ.addPlaneSurface([occ.addCurveLoop([occ.addCircleArc(q0 := q(0, Z_FLOOR), q(0, zc), q1 := q(r, zc)), occ.addLine(q1, q2 := q(r, -6.0)), occ.addLine(q2, q3 := q(-4.0, -6.0)),
+                                                       occ.addLine(q3, q4 := q(-4.0, Z_FLOOR)), occ.addLine(q4, q0)])])
+            tool = [k for k in occ.extrude([(2, f)], *(18.0 * n), 0) if k[0] == 3]
+            reach = [(3, occ.addCylinder(*H1, -7.0, 0, 0, 7.0, 12.1))]      # only the tip: not the hub, not what lies beyond the legs
+            keep = _poly(occ, [at("right", 2.2, 0.0), tuple(c + 12.2 * d), at("left", 2.2, 0.0), tuple(c + 5.0 * d)], -7.0, 0.0)
+            tool = [k for k in occ.intersect(tool, reach)[0] if k[0] == 3]
+            step("post's tip hollowed", [k for k in occ.intersect(tool, keep)[0] if k[0] == 3], "cut")
         if s.get("post_r"):
             for side in ("right", "left"):
                 step(f"post's side hollowed, {side} leg", _hollow(occ, side, s["post_r"], s.get("post_t", 3.0), 9.0, -1), "cut")
