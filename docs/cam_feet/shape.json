@@ -1,0 +1,191 @@
+{
+ "c1": {
+  "tag": "c1",
+  "parameters": {
+   "hub_r": 5.0,
+   "post_r": 3.0,
+   "post_t": 3.6,
+   "tip_r": 4.0,
+   "tip_at": 10.4,
+   "head_end": 318.0,
+   "hub_start": 128.0
+  },
+  "change_mm3": {
+   "hub's side filled": 118.51,
+   "hub's side hollowed": -152.56,
+   "head round the cable post": 0.0,
+   "head's end": -0.0,
+   "head on the hub": -0.34,
+   "head's way in": -0.0,
+   "head at the start": -1.54,
+   "post's tip filled": 69.4,
+   "small ball along the right leg": -35.89,
+   "small ball along the left leg": -30.94,
+   "post's tip hollowed": -22.72,
+   "post's side hollowed, right leg": -9.43,
+   "post's side hollowed, left leg": -9.37
+  },
+  "hollow_line": {
+   "left": [
+    -7.731,
+    10.738
+   ],
+   "right": [
+    2.384,
+    14.999
+   ],
+   "angle_deg": 22.84
+  },
+  "volume_mm3": 6823.92,
+  "mass_g": 19.175,
+  "I_axle_gmm2": 6924.5,
+  "com_mm": [
+   -5.9804,
+   1.8642,
+   0.8977
+  ],
+  "faces": 352,
+  "box": [
+   -36.417,
+   -36.363,
+   -4.2,
+   18.044,
+   31.129,
+   4.2
+  ]
+ },
+ "n1": {
+  "tag": "n1",
+  "parameters": {
+   "hub_r": 5.0,
+   "post_r": 3.0,
+   "post_t": 3.6,
+   "tip_r": 4.0,
+   "tip_at": 10.4,
+   "head_end": 318.0,
+   "hub_start": 128.0,
+   "rib": 5.2,
+   "rib_foot": 1.5,
+   "shoulder": 9.35,
+   "shoulder_deg": 33.0,
+   "window": 3.0,
+   "hole": true,
+   "seat": 3.25
+  },
+  "change_mm3": {
+   "cable post's hole filled": 333.28,
+   "window filled": 521.27,
+   "window cut again": -291.63,
+   "neck wider, string side": 86.9,
+   "neck plate wider": 13.36,
+   "larger seat on the string post": 49.52,
+   "hub's side filled": 147.51,
+   "hub's side hollowed": -174.98,
+   "head round the cable post": 0.0,
+   "head's end": -0.0,
+   "head on the hub": -0.34,
+   "head's way in": -0.0,
+   "head at the start": -1.54,
+   "post's tip filled": 69.4,
+   "small ball along the right leg": -35.89,
+   "small ball along the left leg": -30.94,
+   "post's tip hollowed": -22.72,
+   "post's side hollowed, right leg": -9.43,
+   "post's side hollowed, left leg": -9.37,
+   "string post's foot, wider under the cords": 8.28,
+   "string post, longer between the legs": 36.3,
+   "groove cutter, move 1": -1.32,
+   "groove cutter, move 2": -2.75,
+   "head turning, 14.5 deg": -0.98,
+   "head at the end of move 2": 0.0,
+   "groove cutter, move 3": -8.98,
+   "groove cutter, move 4": -20.52,
+   "head turning, -14.5 deg": -1.93,
+   "head at the end of move 4": -3.56
+  },
+  "hollow_line": {
+   "left": [
+    -7.731,
+    10.738
+   ],
+   "right": [
+    4.8,
+    16.017
+   ],
+   "angle_deg": 22.84
+  },
+  "volume_mm3": 7547.76,
+  "mass_g": 21.209,
+  "I_axle_gmm2": 7810.4,
+  "com_mm": [
+   -6.1535,
+   3.1829,
+   0.9139
+  ],
+  "faces": 431,
+  "box": [
+   -36.417,
+   -36.363,
+   -4.2,
+   18.801,
+   31.129,
+   4.2
+  ]
+ },
+ "c2": {
+  "tag": "c2",
+  "parameters": {
+   "hub_r": 5.0,
+   "post_r": 3.0,
+   "post_t": 3.6,
+   "tip_r": 4.0,
+   "tip_at": 10.4,
+   "head_end": 318.0,
+   "hub_start": 128.0,
+   "fill_t": 1.3
+  },
+  "change_mm3": {
+   "hub's side filled": 118.51,
+   "hub's side hollowed": -152.56,
+   "head round the cable post": 0.0,
+   "head's end": -0.0,
+   "head on the hub": -0.34,
+   "head's way in": -0.0,
+   "head at the start": -1.54,
+   "post's tip filled": 73.57,
+   "small ball along the right leg": -37.96,
+   "small ball along the left leg": -33.04,
+   "post's tip hollowed": -22.72,
+   "post's side hollowed, right leg": -9.43,
+   "post's side hollowed, left leg": -9.37
+  },
+  "hollow_line": {
+   "left": [
+    -7.731,
+    10.738
+   ],
+   "right": [
+    2.384,
+    14.999
+   ],
+   "angle_deg": 22.84
+  },
+  "volume_mm3": 6823.92,
+  "mass_g": 19.175,
+  "I_axle_gmm2": 6924.5,
+  "com_mm": [
+   -5.9804,
+   1.8642,
+   0.8977
+  ],
+  "faces": 352,
+  "box": [
+   -36.417,
+   -36.363,
+   -4.2,
+   18.044,
+   31.129,
+   4.2
+  ]
+ }
+}
