@@ -126,6 +126,15 @@ class CDP:
             raise RuntimeError(f"JS error: {r['exceptionDetails']}")
         return r["result"].get("value")
 
+    def js_drained(self, expr: str):
+        """``js(expr)``, then one picture drawn and read back, so nothing is left queued for the next call. Without a
+        graphics card, a scripted Play step started right after the page had opened left the software renderer busy for
+        over 600 s (seen 3 times of 3); with a picture read back first, and after each step, one takes 1 to 4 s
+        (GH-TESTS-GREEN, docs/handoffs/GH-TESTS-GREEN.md)."""
+        out = self.js(expr)
+        self.js("(() => { PX2V.draw(); const g = PX2V.S.looks.renderer.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); return true; })()")
+        return out
+
     def wait(self, expr: str, timeout: float = 120.0):
         t0 = time.time()
         while time.time() - t0 < timeout:

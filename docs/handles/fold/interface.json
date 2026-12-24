@@ -1,0 +1,316 @@
+{
+ "labels": "geometry CAD px2_2026-12-22; arm sweep and hand pull simulated (p2_sized); 120 N his limit; 100/150/300/400 N and the hand thickness assumed; hand breadth sourced (ANSUR II)",
+ "pivot_xz": [
+  -334.0,
+  -16.0
+ ],
+ "fold_deg": 150.0,
+ "loads": {
+  "arm_to_hand_peak_N": 88.4,
+  "cocking_unfold_torque_peak_Nm_simulated": [
+   95.2,
+   85.5,
+   15.8
+  ],
+  "cocking_unfold_torque_same_stroke_at_120N_peak_Nm": 21.5,
+  "lever_stuck_120N_worst_angle_Nm": [
+   44.1,
+   33.1
+  ],
+  "cocking_unfold_torque_min_Nm": 1.4,
+  "wrist_torque_if_the_lever_is_pulled_square_Nm": 19.1,
+  "same_at_todays_loop_Nm": 17.0,
+  "hands_pulled_towards_each_other": {
+   "largest_force_N": 134.0,
+   "unfold_torque_range_Nm": [
+    -0.1,
+    6.4
+   ],
+   "at_the_88_N_peak": [
+    103.1,
+    129.6,
+    6.0
+   ]
+  },
+  "holding_hand_force_x_z_and_along_grip_N": [
+   [
+    32.0,
+    0.3,
+    0.5,
+    19.5
+   ],
+   [
+    54.4,
+    11.0,
+    7.8,
+    24.5
+   ],
+   [
+    74.0,
+    44.3,
+    12.7,
+    22.3
+   ],
+   [
+    96.6,
+    85.9,
+    -10.0,
+    -8.6
+   ],
+   [
+    139.7,
+    36.2,
+    -42.7,
+    -30.2
+   ]
+  ],
+  "aim_torque_Nm": 9.1,
+  "weight_on_down_stop_Nm": 0.91,
+  "knock_torque_Nm": 55.4,
+  "side_moment_at_pivot_Nm": 13.6,
+  "shot_jerk_torque_Nm": 11.9,
+  "yank_hits_grip_at_lever_deg": -90.0,
+  "yank_contact_B": [
+   -246.3,
+   -28.5
+  ],
+  "yank_force_on_grip_N": 1701.0,
+  "yank_torque_Nm": 44.9,
+  "pivot_to_grip_end_mm": 138.4
+ },
+ "checks": {
+  "folded_grip_to_arm_sweep_mm": 30.1,
+  "folded_grip_to_bow_mm": 3.1,
+  "hand_folded_to_bow_mm": 25.3,
+  "hand_overlap_mm2": 0.0,
+  "finger_room_in_front_of_folded_grip_mm": 53.8,
+  "hand_folded_to_arm_sweep_mm": 63.0,
+  "holding_hand_to_pulling_hand_mm": 70.2,
+  "motion_min_gap_to_bow_mm": 0.27,
+  "neck_depth_mm_at_r": {
+   "16": 16.3,
+   "20": 15.3,
+   "24": 13.8,
+   "28": 13.3,
+   "32": 14.9,
+   "36": 16.6
+  },
+  "folded_x_z": [
+   -446.5,
+   -50.6,
+   -323.0,
+   91.6
+  ],
+  "hand_to_limb_holder_sideways_mm": 11.6
+ },
+ "stroke_alpha_deg_hand_N": [
+  [
+   32.0,
+   0.5
+  ],
+  [
+   34.1,
+   0.6
+  ],
+  [
+   36.2,
+   1.3
+  ],
+  [
+   38.1,
+   2.0
+  ],
+  [
+   40.0,
+   2.9
+  ],
+  [
+   41.8,
+   3.7
+  ],
+  [
+   43.5,
+   4.7
+  ],
+  [
+   45.3,
+   5.8
+  ],
+  [
+   46.9,
+   6.9
+  ],
+  [
+   48.6,
+   8.1
+  ],
+  [
+   50.2,
+   9.4
+  ],
+  [
+   51.8,
+   10.9
+  ],
+  [
+   53.4,
+   12.4
+  ],
+  [
+   54.9,
+   14.1
+  ],
+  [
+   56.5,
+   15.8
+  ],
+  [
+   58.0,
+   17.8
+  ],
+  [
+   59.5,
+   19.8
+  ],
+  [
+   61.1,
+   22.0
+  ],
+  [
+   62.6,
+   24.3
+  ],
+  [
+   64.1,
+   26.8
+  ],
+  [
+   65.6,
+   29.4
+  ],
+  [
+   67.1,
+   32.1
+  ],
+  [
+   68.6,
+   35.0
+  ],
+  [
+   70.1,
+   38.0
+  ],
+  [
+   71.7,
+   41.2
+  ],
+  [
+   73.2,
+   44.4
+  ],
+  [
+   74.8,
+   47.9
+  ],
+  [
+   76.3,
+   51.5
+  ],
+  [
+   77.9,
+   55.2
+  ],
+  [
+   79.6,
+   58.9
+  ],
+  [
+   81.2,
+   62.6
+  ],
+  [
+   82.9,
+   66.3
+  ],
+  [
+   84.6,
+   69.8
+  ],
+  [
+   86.4,
+   73.2
+  ],
+  [
+   88.1,
+   76.4
+  ],
+  [
+   90.0,
+   79.4
+  ],
+  [
+   91.9,
+   82.0
+  ],
+  [
+   93.9,
+   84.2
+  ],
+  [
+   95.9,
+   86.0
+  ],
+  [
+   98.1,
+   87.3
+  ],
+  [
+   100.3,
+   88.1
+  ],
+  [
+   102.7,
+   88.4
+  ],
+  [
+   105.2,
+   88.2
+  ],
+  [
+   107.8,
+   87.7
+  ],
+  [
+   110.6,
+   86.9
+  ],
+  [
+   113.7,
+   85.4
+  ],
+  [
+   117.0,
+   83.0
+  ],
+  [
+   120.7,
+   79.8
+  ],
+  [
+   124.8,
+   75.5
+  ],
+  [
+   129.5,
+   69.7
+  ],
+  [
+   134.0,
+   63.7
+  ],
+  [
+   139.7,
+   56.0
+  ]
+ ]
+}

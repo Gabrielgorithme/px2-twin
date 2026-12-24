@@ -27,7 +27,6 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -189,8 +188,10 @@ def stretch_terms() -> dict[str, dict[str, float]]:
 def span(v0: float, pts: list[tuple[float, float]], b: dict) -> tuple[float, float, float]:
     """Change of an output at the low, best and high end of an input's band: the curve through the runs and the nominal."""
     xs, ys = [0.0, *(p[0] for p in pts)], [0.0, *(p[1] - v0 for p in pts)]
-    poly = np.polyfit(xs, ys, 2)
-    return tuple(float(np.polyval(poly, b[s])) for s in ("lo", "best", "hi"))
+    # Lagrange's form in plain arithmetic: 0 at the nominal exactly, and the same digits on every processor. np.polyfit's
+    # solver left a remainder of about 1e-15 there that differs between processors (GH-TESTS-GREEN).
+    at = lambda x: sum(y * math.prod((x - q) / (p - q) for q in xs if q != p) for p, y in zip(xs, ys))  # noqa: E731
+    return tuple(float(at(b[s])) for s in ("lo", "best", "hi"))
 
 
 NOT_IN_MODEL = {

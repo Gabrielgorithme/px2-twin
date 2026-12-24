@@ -13,6 +13,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[3]
 V3D = REPO / "px2_twin" / "web" / "3d"
 sys.path[:0] = [str(REPO), str(V3D / "checks")]
+PAGE_BUILDS = ("p2_sized",)  # conftest: the page's answer is solved before the browser's clock starts
 
 
 def _runs():

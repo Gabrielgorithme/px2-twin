@@ -16,6 +16,7 @@ from browser_life import Headless  # noqa: E402
 from headless_dump import alive, kill_profile  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
+PAGE_BUILDS = ("p2_pick",)  # conftest: the page's answer is solved before the browser's clock starts
 BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
 
 

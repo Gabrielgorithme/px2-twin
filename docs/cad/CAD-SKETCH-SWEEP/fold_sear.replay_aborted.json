@@ -1,0 +1,8 @@
+{
+ "task": "SKETCH-SWEEP-DRAFT",
+ "made": "2026-12-24T02:13:38",
+ "script": "fold_sear.py",
+ "script_sha256": "8d98a0ec8003c0fb8264496d53854869664ee1a918c4a765627419c24b71bba7",
+ "backup": "PX2_backup_2026-12-23_CAM-FLOW_run2.zip",
+ "state": "started"
+}

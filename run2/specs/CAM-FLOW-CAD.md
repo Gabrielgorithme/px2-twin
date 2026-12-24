@@ -26,3 +26,10 @@ Both cams saved, "editable" by `sketch_quality`, no sharp inside corner, strengt
 
 ## Out of scope; stop and park if
 A track would change; no yes from Gabriel.
+
+## Added 12-24 03:45: two leftovers of the CAD clean-up (same edit session, before the cam)
+1. `Sketch_NutStopBoss` in SliderBody_MidPlate2 and SliderBody_OutPlateV2 is unused and still shows the bump's dimensions, so
+   a person could edit it and nothing would change. Check that no feature and no mate uses it, then delete it in both. Backup first.
+2. The nut-stop bump is drawn three times without a link (Sketch1 of the outer plate and of MidPlate2, Boss-NutStopBoss of
+   MidPlateV2). If it is easy, drive all three from SliderBody_SlotMaster (one X, one Y, one radius); else write in the sketch
+   names that the three belong together. Shape and masses must not change. If either costs more than 30 minutes, leave it and say so.

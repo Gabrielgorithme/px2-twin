@@ -2312,6 +2312,29 @@
    "audit": "full"
   },
   {
+   "id": "DRYFIRE-SETTLE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 1,
+   "deps": [
+    "DRYFIRE-SIGN"
+   ],
+   "dep_reason": {
+    "DRYFIRE-SIGN": "its corrected load and its freer model are the two sides to settle"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Is the dry-fire pull in the cable 3585 or 4900 N: settled with an independent model",
+   "spec": "run2/specs/DRYFIRE-SETTLE.md",
+   "acceptance": [
+    "One design load with a band from a model written independently of free_check.py (energy balance within 1 %, two time steps, two meshes), the reason the older two differ shown, every part judged at it, and a plain paragraph for Gabriel."
+   ],
+   "est_h": 5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAM-FEET",
    "tier": 2,
    "mode": "auto",
@@ -2319,11 +2342,13 @@
    "priority": 7,
    "deps": [
     "CAM-TRACKS",
-    "DRYFIRE-SIGN"
+    "DRYFIRE-SIGN",
+    "DRYFIRE-SETTLE"
    ],
    "dep_reason": {
     "CAM-TRACKS": "its shape t5 is the start",
-    "DRYFIRE-SIGN": "the corrected dry-fire load"
+    "DRYFIRE-SIGN": "the corrected dry-fire load",
+    "DRYFIRE-SETTLE": "the load the cam must hold is 3585 or 4900 N until then"
    },
    "tests": "tests/test_line_endings.py tests/test_inside_corners.py",
    "title": "The new cam's last three hot spots brought under the target",
