@@ -12,7 +12,7 @@ Tests: `tests/test_line_endings.py` 4 passed.
 
 ## For Gabriel, in plain words
 If the bow is ever fired without a bolt, the cable gets pulled about 40 % harder than we told you: roughly 500 kg instead of 365. The old calculation took two shortcuts: the cam and the limb always move together, and all the stretch is in the string, none in the cable. Without those shortcuts the string stops the cam first, the cam bounces back, the string goes loose, and the cable has to stop the limb almost alone. In a normal shot the new calculation gives slightly less load than before (checked at the cord's everyday stiffness, EA 222.5 kN; normal shots get their own task).
-What holds a dry fire: the riser, the rear limb holders, the axles, the Tensioner's screws and the string. What does not, by calculation: the new cam, the Tensioner by the knob and the cable knob's lip bend a little for good, the knob screws bend badly, and the cable itself might snap, because we only guess its strength. So "nothing breaks" is no longer something we can say: please treat a dry fire as something that can break the bow.
+What holds a dry fire: the riser, the rear limb holders, the axles, the Tensioner's screws and the string. What does not, by calculation: the new cam, the Tensioner by the knob and the cable knob's lip bend a little for good, the limb clamps get small dents, the knob screws bend badly, and the cable itself might snap, because we only guess its strength. So "nothing breaks" is no longer something we can say: please treat a dry fire as something that can break the bow.
 What we propose: make those parts a bit thicker or rounder where they are stressed, before you cut them; and pull one finished cable until it breaks, to know its real strength. A 2 g weight on the string would lower the pull by a fifth on paper, but it costs speed and the string would then hit the bolt guide, so we don't propose it.
 
 ## Numbers
@@ -31,7 +31,7 @@ What we propose: make those parts a bit thicker or rounder where they are stress
 | New cam, permanent strain: string post neck / by the cable groove | 0.40 % / 0.26 % | small mark accepted on the cams | yields | simulated, one density (linear u on two: neck 1.275 / 1.315, groove 1.302 / 1.299) | `parts_fe.json` |
 | Tensioner in contact, elastic-plastic, at 5050 N | 0.29 % at the knob slot, 12 mm3 yielded, also at its root; none at 2525 N, 0.14 % at 4420 N | no yield | yields | simulated, one density | same |
 | Clamp at axle 4750 N, mesh 0.40 / 0.28 mm: slot face over the bore | 0.14 / 0.22 % at a node (0.06 / 0.10 % in the element) | about 0.1 %, told up to 0.20 % (12-23) | mark; not converged | simulated | same |
-| Clamp cap, mouth of the bore, same axle load and meshes | 0.289 / 0.278 %, over 0.1 % down to 2.4 mm deep | not in the marks he accepted | yields | simulated, two meshes | same |
+| Clamp cap, mouth of the bore, same axle load and meshes | 0.289 / 0.278 %, over 0.1 % down to 2.4 mm deep | not named among the marks he accepted | yields | simulated, two meshes | same |
 | The spot 0.15 mm under the dent's rim, same meshes | 0.58 -> under 0.10 % in tension | - | a mesh artefact, not a crack starter | simulated | same |
 
 **Parts in one dry fire, u** (over 1 yields; cords: breaks). Full table: `docs/dryfire/settle/parts.md`.
