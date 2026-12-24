@@ -1,0 +1,23 @@
+{
+ "note": "Results in sign.json beside this file, one record per run; a record already there is not run again. The setup is\nDRYFIRE-EA-LOAD's (docs/dryfire/ea_load/ea_load_study.py). \"old\" puts the unsigned arc back on top of the corrected\nwrap routine. Loads per side, N: Tp string half, Ts cable, pin cam on its axle, clamp tip assembly on the limb.\nSimulated on assumed inputs (cord EA, damping, masses, limb E).",
+ "runs": {},
+ "hand": {
+  "E": 37.0,
+  "beta_mm": -6.01373524072261,
+  "nock_in_front_of_brace_mm": 17.0,
+  "nock_x": -25.531000783901156,
+  "tangent_xy": [
+   -44.579613985685135,
+   143.56017251540632
+  ],
+  "nock_r_mm": 2.5860000000000003,
+  "angle_deg": 7.549403982479031,
+  "arc_mm": 0.3407364183645177,
+  "span_mm": 145.15816279163926,
+  "on_cam_mm": 93.18796272627614,
+  "L_old": 238.00538909955088,
+  "L_new": 238.00538909955088,
+  "L_drawn": 237.32490307075585,
+  "straight_leg_mm": 144.82731494312543
+ }
+}

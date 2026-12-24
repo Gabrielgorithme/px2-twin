@@ -113,6 +113,15 @@ def _tangent_from_dir_cam(p_cam: np.ndarray, s_cum: np.ndarray, tau_cam: np.ndar
     return i, float(s_wrap), t
 
 
+def _nock_wrap_angle(u: np.ndarray) -> float:
+    """Signed wrap (rad) of the string on the nock or nut arc; u: unit direction from the cam to the nock, the string
+    leaves the centre line along +-y. Positive with the nock drawn behind the straight line (u_x < 0), 0 on it, negative
+    in front of it: there the tangent point sits past the centre line, that much of the free span is the other half's,
+    so the arc comes off the length. Until DRYFIRE-SIGN (12-24) it was added on both sides (acos alone)."""
+    a = math.acos(float(np.clip(-u[1], -1.0, 1.0)))
+    return -a if u[0] > 0.0 else a
+
+
 def _primary_wrap(
     p1: np.ndarray,
     s1: np.ndarray,
@@ -151,8 +160,7 @@ def _primary_wrap(
         _, span, s_wrap, u_cam, t_cam = hit
         u = np.array([u_cam[0] * c - u_cam[1] * s, u_cam[0] * s + u_cam[1] * c], dtype=float)
         t = np.array([axle[0] + t_cam[0] * c - t_cam[1] * s, axle[1] + t_cam[0] * s + t_cam[1] * c], dtype=float)
-    beta = math.acos(float(np.clip(-u[1], -1.0, 1.0)))
-    return dict(L=float(pin_y + pin_r * beta + span + s_wrap), u=u, t=t, span=span)
+    return dict(L=float(pin_y + pin_r * _nock_wrap_angle(u) + span + s_wrap), u=u, t=t, span=span)
 
 
 def _secondary_wrap(
