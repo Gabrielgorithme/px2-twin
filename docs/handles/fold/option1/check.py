@@ -89,14 +89,14 @@ print(json.dumps(out["overlap_mm3_over_0.5"], indent=1), flush=True)
 sec = B["bracket"].section(plane_origin=[0, 0, 0], plane_normal=[0, 1, 0]).to_2D()
 xz = lambda c: [(sec[1] @ np.array([a, b, 0, 1]))[[0, 2]] for a, b in c]
 flat = unary_union([Polygon(xz(q.exterior.coords)) for q in sec[0].polygons_full])
-out["disc_missing_from_the_solid_mm2"] = round(H.disc_outline().difference(flat.buffer(.1)).area, 2)
+out["disc_missing_from_the_solid_mm2"] = round(S.disc2().difference(flat.buffer(.1)).area, 2)
 assert out["disc_missing_from_the_solid_mm2"] < .2, out["disc_missing_from_the_solid_mm2"]
 
 # ---- bow, arm, hand (side views; the bow as solid sections)
 S2 = O.polygon()
 near = I.body(17).intersection(Point(P).buffer(130))
 gaps = {int(a): round(float(H.turned(S2, a).distance(near)), 2) for a in np.arange(0, I.FOLD + .1, 5)}
-br = unary_union([S.base_side(24.0), S.web2(), H.disc_outline()])
+br = unary_union([S.base_side(24.0), S.web2(), S.disc2()])
 sw = I.sweep()
 out["handle_to_bow_mm_by_fold"] = gaps
 out["fixed_bracket_to_arm_sweep_mm"] = round(br.distance(sw), 1)
@@ -121,7 +121,7 @@ out["hand_stop_when_folded"] = {"front_flare_mm": round(max(fr) - min(fr), 1), "
                                 "pad_to_the_hand_mm": round(u0 - max(float((np.array(q) - I.W0) @ I.AX) for q in H.pad().exterior.coords), 1)}
 
 # ---- lock: spare depth, wedge, error
-tp, fx = H.tooth_plate(), unary_union([H.disc_outline(), S.web2()])
+tp, fx = H.tooth_plate(), unary_union([S.disc2(), S.web2()])
 L = float(np.linalg.norm(H.T - Q))
 ch = H.cheek()
 narrow = tp.difference(H.tooth().buffer(.02).difference(H.tooth().buffer(-.25)))        # a tooth worn 0.25 a side: what stops it then?

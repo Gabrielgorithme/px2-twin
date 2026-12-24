@@ -168,6 +168,7 @@ def places(key):
     foot = np.zeros(len(x), bool)
     foot[near] = [w.distance(Point(p)) < 1.0 for p in x[near][:, [0, 2]]]
     zone = {"bow's lower corner (z -17 to -5, front of the rib)": (z < -5) & (z > -17) & (out < 2.5) & (y < 8.5),
+            "rib's front end on the disc's front lobe (R5)": (z < -14) & (z > -24) & (x[:, 0] > -326.5),
             "rib on the disc, horn of the folded notch": foot & (y > 4.7) & (y < 7.1),
             "rib on the base plate, upper end": (y < 8.5) & (z > 10) & (out > 8) & (x[:, 0] > -326),
             "clamp line, not counted": (out < 1.0) & (z > -5) & (z < 7) & (y < 21)}
