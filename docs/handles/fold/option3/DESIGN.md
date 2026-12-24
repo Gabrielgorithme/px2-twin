@@ -27,7 +27,7 @@ Motion: `pictures/motion.gif`; the lock inside: `pictures/lock_motion.gif`; toda
 | Depth | 37.8 mm | 39.2 mm | |
 | Around | 151 mm | **111 mm** | 100 to 125 |
 
-Between 30 and 90 mm down: 27.3 to 28.1 wide, 111 to 114 around. Room for the hand @GRIP@ mm (hand 96). Fold angle 150 degrees. Added parts 340 g, about the same as the 343 g removed (geometry).
+Between 30 and 90 mm down: 27.3 to 28.1 wide, 111 to 114 around. Room for the hand 102.5 mm (hand 96). Fold angle 150 degrees. Folded, the hand has 25.3 mm to the bow and 2.1 mm to the cover. Added parts 340 g, about the same as the 343 g removed (geometry).
 
 ## The lock: Thumb ledge
 **Why this one and not Pull and turn:** one thumb, one move, few parts, and a hand sliding toward the hinge pushes it shut; Pull and turn needs two hands and has the most play. Squeeze bar opens under a palm at about 50 N.
@@ -42,14 +42,20 @@ Between 30 and 90 mm down: 27.3 to 28.1 wide, 111 to 114 around. Room for the ha
 
 | Part, case | Peak | u | Label |
 |---|---|---|---|
-@TABLE@
+| Handle half, folded, knocked further | 229 MPa | **0.50** | simulated, two meshes, +2.9 % |
+| Handle half, folded, pulled open (cocking's way) | 220 MPa | **0.48** | simulated, one density |
+| Handle half, lowered, knocked rearward | 284 MPa | **0.62** | simulated, one density |
+| Cover, down / folded, back face held | 186 / 182 MPa | **0.40 / 0.40** | simulated, not converged (+16 / +18 %) |
+| Cover held only by its screws (worst case, screws loose) | 394 MPa in one sharp spot, 285 at 1 mm | **0.86**, 0.62 | simulated, not converged (+28 %) |
+| Steel lock bar, bending | 281 MPa of 370 | **0.76** | hand calc. |
 
-- **Bow's lower corner** (the catalogue's weak spot, 575 MPa on two 4 mm plates): 182 MPa here, u 0.40. The walls are 6.6 mm and the corner has R5. Tail root 20 MPa.
-- Both tails must touch the cover together within 0.1 mm: finish them in one clamping. One half alone would see 458 MPa, just under yield (scaled).
-- Thinnest metal: neck walls 6.6 mm (concept 6.5), cover 12 mm across the screws (concept 12); lightly loaded skins @THIN@ mm. Wood 3.5 mm or more (geometry).
+- **Cover:** tightened screws keep it closed up to 172 N m (concept, hand calc.), so the held case is the normal one. The sharp spot is where the R3 foot beside the middle screw stops square: **blend it in the CAD and solve again.** Without the foot it was 497 MPa.
+- **Bow's lower corner** (the catalogue's weak spot, 575 MPa on two 4 mm plates): 182 MPa here folded, 284 lowered (u 0.62, the halves' worst place). The walls are 6.6 mm and the corner has R5. Tail root 20 MPa.
+- Both tails must touch the cover together within 0.1 mm: finish them in one clamping. One half alone would see 458 MPa folded, just under yield, and 567 lowered, over it (scaled): the bar has to bear on both halves.
+- Thinnest metal: neck walls 6.6 mm (concept 6.5), cover 12 mm across the screws (concept 12); lightly loaded skins 1.3 to 1.5 mm. Wood 3.5 mm or more (geometry).
 
 ## Clearances (geometry, 58 poses against 71 bow parts)
-Arm's sweep to the folded handle 28.6 mm, to the cover 20.2 mm (limit 2). Folded handle to the bow 1.6 mm in side view. @OVER@
+Arm's sweep to the folded handle 28.6 mm, to the cover 20.2 mm (limit 2). Folded handle to the bow 1.6 mm in side view. No overlap over 0.5 mm³ in any pose.
 
 ## Making it
 3-axis only, about 16 to 18 set-ups (estimate): halves 2 + 2, cover 4, bar 2, arm 2, ledge 1 to 2, wood 2 + 2. Nine made parts. Bar from 6 x 6 key steel, garage work.
@@ -57,7 +63,7 @@ Arm's sweep to the folded handle 28.6 mm, to the cover 20.2 mm (limit 2). Folded
 ## Good and bad
 - **Good:** the slimmest grip that still covers the metal; nothing sticks out at the side; strong in both positions.
 - **Good:** one-thumb release that a sliding or pressing hand shuts, never opens.
-- **Bad:** right thumb only; the wedge must be fitted by hand and can stick after a hard slam; the halves have curved outsides, the longest milling of this kind.
+- **Bad:** right thumb only, and folded the ledge sits at the little finger's end: turn the hand round, or use the other one, to lower the grip; the wedge must be fitted by hand and can stick after a hard slam; the halves have curved outsides, the longest milling of this kind.
 
 ## Still open
 - Thumb reach is assumed: try a wooden mock-up. Sideways play 0.25 to 0.5 mm at the grip's end (hand calc., catalogue).

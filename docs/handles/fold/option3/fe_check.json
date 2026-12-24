@@ -30,18 +30,18 @@
   "warnings": []
  },
  "cover_plate": {
-  "key": "99226d5dbaeb0ef9",
-  "peak_vm_MPa": 497.3,
-  "u_knock": 1.081,
-  "u_cocking_fatigue_23.6Nm": 0.627,
+  "key": "33b0c8d01793e91d",
+  "peak_vm_MPa": 393.7,
+  "u_knock": 0.856,
+  "u_cocking_fatigue_23.6Nm": 0.496,
   "peak_at_B": [
-   -321.8,
+   -324.1,
    6.0,
-   15.9
+   12.8
   ],
   "converged": false,
-  "change_pct": 21.1,
-  "max_disp_mm": 0.332,
+  "change_pct": 27.8,
+  "max_disp_mm": 0.328,
   "warnings": []
  },
  "half_tail": {
@@ -72,6 +72,21 @@
   "converged": false,
   "change_pct": null,
   "max_disp_mm": 0.565,
+  "warnings": []
+ },
+ "half_rear": {
+  "key": "efaf02695cf0a540",
+  "peak_vm_MPa": 283.7,
+  "u_knock": 0.617,
+  "u_cocking_fatigue_23.6Nm": 0.358,
+  "peak_at_B": [
+   -313.0,
+   6.2,
+   -22.6
+  ],
+  "converged": false,
+  "change_pct": null,
+  "max_disp_mm": 0.57,
   "warnings": []
  }
 }
