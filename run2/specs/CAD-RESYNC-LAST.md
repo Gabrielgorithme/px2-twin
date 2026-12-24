@@ -26,6 +26,7 @@ DRYFIRE-GAINS and the stronger cam save his CAD after CAD-RESYNC-NEXT has run. T
 3. If the cam changed: re-derive what `cad_stale` lists behind it (cam outline, tracks, mass and inertia), bolt energy and string clearance old -> new. Energy stays over 11 J.
 
 4. `px2_twin/twin/test_build.py::test_bolt190_cad_cam_fatigue_factor` temporarily accepts the twin's rows on the 12-20 cam beside the new one (`{before}`, CAM-STRONGER-CAD). Once the twin reads the new cam, remove `{before}` so the test accepts today's cam only. If DRYFIRE-GAINS rounded the groove's end corner, the new cam is that one, not 94c8d939.
+5. Typed loads: SHOT-CORD's table of places that move to the new shot set (docs/handoffs/SHOT-CORD.md) misses two; do them too: `px2_twin/web/3d/test_twin_honest.py:152` (knob lip note "u 0.78" / "u 1.03" for 1376 / 3585 N) and `px2_twin/effort/test_effort.py:599` (design_case Ts_N scaled against 1415.7 N).
 
 ## Done when
 `cad_stale` shows no live row behind the CAD except the reference row waiting on accepts.
