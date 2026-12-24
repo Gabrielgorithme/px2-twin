@@ -2367,7 +2367,7 @@
     "Hub foot, post neck and cable post foot at u 0.85 or less at the corrected load, two densities, or t5 confirmed with the reason; machinable, cords clear, one picture."
    ],
    "est_h": 2,
-   "mem_class": "heavy",
+   "mem_class": "light",
    "test_budget_min": 10,
    "audit": "full"
   },
