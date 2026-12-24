@@ -63,7 +63,7 @@ Fatigue, 25 000 cycles unless said (`docs/ballistics/cord/parts.md`, `parts.json
 | Rear limb holder / riser | 0.31 / 0.40 | 0.28 / 0.36 | **0.36 / 0.47** | 0.85 | simulated | `parts.json` |
 | Bearing HK0608 Koyo, static rating | 0.90 | 0.74 | **1.04, over** | guideline #27 | maker's rating | `docs/reviews/CAM_BEARING_2026-12-14.md` |
 | Cable / string, one pull (no fatigue data exists) | 0.29 / 0.20 | 0.26 / 0.21 | **0.32 / 0.28** | 0.85 | assumed strength | `parts.json` |
-| Nut riser / sear corner / sear axle bore / trigger cheek | 0.58 / 0.76 / 0.79 / 0.41 | same | **same** | 0.85 | simulated, at the latched force up to 408 N | `px2_twin/effort/rows.json` nut_riser_fatigue, `docs/established/SEAR-ROUNDS-CAD.md`, `docs/established/TRIG-CHEEK-REJUDGE.md` |
+| Nut riser / sear corner / sear axle bore / trigger cheek | 0.58 / 0.76 / 0.79 / 0.41 | same | **same** | 0.85 | simulated, latched 408 N (cheek: static, against 460 MPa at a 600 N string) | `px2_twin/effort/rows.json` nut_riser_fatigue, `docs/established/SEAR-ROUNDS-CAD.md`, `docs/established/TRIG-CHEEK-REJUDGE.md` |
 
 The nut, sear and trigger feel the latched string force, not the shot's cable peak, so the cord choice does not change them. Shapes checked: SHA-256 of the cam, knob, Tensioner, clamp, holder and riser files match the recorded read-backs. t5 is not in his CAD yet.
 
