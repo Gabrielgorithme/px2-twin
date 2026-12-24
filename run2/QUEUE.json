@@ -2445,10 +2445,12 @@
    "needs_sw": "none",
    "priority": 4,
    "deps": [
-    "DRYFIRE-SETTLE"
+    "DRYFIRE-SETTLE",
+    "SHOT-SEAM"
    ],
    "dep_reason": {
-    "DRYFIRE-SETTLE": "its model and its note on the shot loads"
+    "DRYFIRE-SETTLE": "its model and its note on the shot loads",
+    "SHOT-SEAM": "the shot loads without the false spike"
    },
    "tests": "tests/test_line_endings.py",
    "title": "Which cord stiffness counts in a normal shot, and do the parts last with it",
@@ -2459,6 +2461,24 @@
    "est_h": 2.5,
    "mem_class": "light",
    "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SHOT-SEAM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_build.py px2_twin/sims/shot_dynamics/test_past_brace.py",
+   "title": "A one-step force spike in the simulated shot: its cause, and cured if it is not real",
+   "spec": "run2/specs/SHOT-SEAM.md",
+   "acceptance": [
+    "test_build.py passes with its tolerances unchanged, the spike's cause shown, changed loads old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 25,
    "audit": "full"
   }
  ]
