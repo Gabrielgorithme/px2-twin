@@ -74,12 +74,14 @@ export const TRIG_H_S = 10e-6; // the trigger's fixed substep (TOY_PLAN section 
 export const TRIG_MAX_SUBSTEPS = 5000; // 50 ms of trigger time per frame (a held trigger at 30 Hz needs 3334)
 export const TRIG_RETURN_WALL_S = 0.5; // the trigger's default free-flight factor makes its return from 2 deg last this
 // PLAY-SHOT-START: up to this lever angle (stow stop: 7.0) the carriage is out of the shot's way, so a shot runs. Friction
-// holds a lever let go at rest anywhere, so one left a hair above the stop looked home and refused every shot. From the
-// drawn CAD meshes (test_toy_shot.py measures it): here the carriage is at least 1.5 mm under the bolt, which it meets at
-// 10.4 (BOLT-CARRIAGE: with a bolt on, the lever stops there; toy pack part=bolt_rail);
-// with a bolt the string's farthest forward point stays 8 mm behind it
-export const CLEAR_DEG = 9.0;
-// DRYFIRE-RING: a dry fire's string swings forward over the carriage on its rebounds, so the carriage must be lower: 1.2 mm
+// holds a lever let go at rest anywhere, so one left a hair above the stop looked home and refused every shot. The limit is
+// the largest angle, to 0.1, that keeps 1 mm to bolt and string (drawn CAD meshes; test_toy_shot.py measures it). After
+// the bolt has left, the string swings forward past its rest: at 154, 190 and 250 gr only over the carriage's low rear edge
+// (13 mm under it), but at 100 gr, which the slider offers, over its highest point: 1.03 mm there, 0.7 at 7.5, touching
+// from about 8.2. The bolt itself is 4.1 mm clear (the carriage meets it at 10.4, BOLT-CARRIAGE: with a bolt on, the
+// lever stops there; toy pack part=bolt_rail)
+export const CLEAR_DEG = 7.2;
+// DRYFIRE-RING: a dry fire's string swings forward over the carriage on its rebounds, so it is 1.2 mm
 // under the string at the stow stop, touched just above 8 (measured on the drawn CAD meshes, same test). No bolt loaded:
 export const CLEAR_DRY_DEG = 7.1;
 export const REPLAY_SLOW = 1 / 400; // the release replay after the break (TOY_PLAN D2: 1/400 for the shot)

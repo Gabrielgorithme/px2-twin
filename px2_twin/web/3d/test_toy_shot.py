@@ -598,7 +598,9 @@ STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock
   const grab = () => { const g = t.grab('lever'); t.step(1); const held = t.state().parts.lever.held; t.release('lever'); t.step(1); return g !== null && held; };
   await cock(250); o.latched = see();
   pull(1); o.stowed = see();
-  await cock(250); letGo(8.5); pull(1); o.near_stop = see();                         // let go a little above the stop
+  await cock(250); letGo(7.1); pull(1); o.near_stop = see();                         // let go a hair above the stop
+  await cock(250); letGo(7.3); pull(2); o.just_above = see();                        // looks home, is not: the page says so
+  letGo(5); pull(1); o.just_above_then = see();                                      // pushed home, shot again, no Reset
   await cock(250); letGo(12); pull(0); o.above_break = see(); run(2); o.above = see();   // the carriage in the way
   o.above_grab = grab(); letGo(5); pull(1); o.above_then = see();                    // pushed home, shot again, no Reset
   t.reset('cocked'); forget(250); S.mode = 'down'; await cock(250, false); S.calls = 0; pull(1); o.down_wait = see();
@@ -619,28 +621,36 @@ STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock
   t.reset('rest'); t.frame(0); return o; })()"""
 
 # the drawn CAD meshes, every mesh edge sampled at 0.2 mm. At CLEAR_DEG: the carriage under the drawn bolt's own outline
-# (its lowest point at each y, swept forward) and ahead of the string's farthest forward x of the bolt's run. At
-# CLEAR_DRY_DEG (DRYFIRE-RING: a dry fire's string swings forward over the carriage): the gap between the string's surface
-# and the carriage wherever the string passes, taken against the whole height band the drawn string moves in (a lower bound)
+# (its lowest point at each y, swept forward) and under the string of the bolts' runs; at CLEAR_DRY_DEG under the dry
+# fire's. The string's gap: from its surface to the carriage, wherever it passes (x up to its farthest forward point) in the
+# whole height band the drawn string moves in (a lower bound). That band is the same for every run (z 25.0 to 25.5); what
+# differs is how far forward the string swings. Dry (x +114) it passes over the carriage's highest point; at 154, 190 and 250 gr
+# (x -23 to -24) only over its low rear edge, 13 mm under it. 100 gr, the slider's lightest, swings to x +33, over the highest
+# point too: the worst of Play's weights (scanned 100 to 600 gr, 2026-12-24)
 CLEAR_JS = r"""(async () => { const { t, cock } = PSS, A = PX2V.anim, M = await import('/web/3d/toy/mode.js'), ctl = t.shotCtl;
-  await cock(null); await cock(250);
+  await cock(null); await cock(100); await cock(250);
   const V = A.rigid.carriage.nodes[0].mesh.position.constructor, live = { sample: { shapes: {}, poses: {}, scalars: {}, notes: [], forces: [] }, payload: { bowSerial: 0 }, bowOn: null };
-  let xs = -1e9, xd = -1e9; const zb = [1e9, -1e9]; for (const [key, P] of ctl.packs) { const dry = key.startsWith('dry'); ctl.run = { key, phase: 'run', t: 0, w: 0 }; for (let i = 0; i < 4000; i++) { ctl.run.t = P.tEnd_s * i / 4000; const x = ctl.write(live).g.nock_x; if (dry) { xd = Math.max(xd, x); for (const p of live.sample.shapes.string_primary_left.points_B) { zb[0] = Math.min(zb[0], p[2]); zb[1] = Math.max(zb[1], p[2]); } } else xs = Math.max(xs, x); } } ctl.end();
+  const swept = () => ({ x: -1e9, z0: 1e9, z1: -1e9 }), bolts = swept(), dry = swept();
+  for (const [key, P] of ctl.packs) { const s = key.startsWith('dry') ? dry : bolts; ctl.run = { key, phase: 'run', t: 0, w: 0 };
+    for (let i = 0; i < 4000; i++) { ctl.run.t = P.tEnd_s * i / 4000; s.x = Math.max(s.x, ctl.write(live).g.nock_x); for (const p of live.sample.shapes.string_primary_left.points_B) { s.z0 = Math.min(s.z0, p[2]); s.z1 = Math.max(s.z1, p[2]); } } } ctl.end();
   const edges = (m, f) => { m.updateWorldMatrix(true, false); const P = m.geometry.attributes.position, ix = m.geometry.index, W = [], n = ix ? ix.count : P.count;
     for (let i = 0; i < P.count; i++) W.push(new V().fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld));
     for (let i = 0; i < n; i += 3) for (let k = 0; k < 3; k++) { const a = W[ix ? ix.getX(i + k) : i + k], b = W[ix ? ix.getX(i + (k + 1) % 3) : i + (k + 1) % 3], c = Math.max(1, Math.ceil(a.distanceTo(b) / 0.2));
       for (let j = 0; j < c; j++) f(a.x + (b.x - a.x) * j / c, a.y + (b.y - a.y) * j / c, a.z + (b.z - a.z) * j / c); } };
   const low = new Map(); PX2V.S.shot.bolt.group.traverse((o) => { if (o.isMesh) edges(o, (x, y, z) => { const k = Math.round(y / 0.25); if (!(low.get(k) <= z)) low.set(k, z); }); });
-  t.pose(M.CLEAR_DEG); let bolt = 1e9, xmin = 1e9; for (const n of A.rigid.carriage.nodes) edges(n.mesh, (x, y, z) => { xmin = Math.min(xmin, x); const m = low.get(Math.round(y / 0.25)); if (m !== undefined) bolt = Math.min(bolt, m - z); });
-  t.pose(M.CLEAR_DRY_DEG); let dry = 1e9; for (const n of A.rigid.carriage.nodes) edges(n.mesh, (x, y, z) => { if (x <= xd + %R%) dry = Math.min(dry, Math.max(zb[0] - z, z - zb[1]) - %R%); });
-  t.reset('rest'); t.frame(0); return { deg: M.CLEAR_DEG, stop: t.linkage.lo, bolt_mm: bolt, string_mm: xmin - xs, dry_deg: M.CLEAR_DRY_DEG, dry_string_mm: dry, dry_front_x: xd, packs: ctl.packs.size }; })()"""
+  const carriage = (f) => { for (const n of A.rigid.carriage.nodes) edges(n.mesh, f); };
+  // beside the string's path the gap in height, in front of it the distance to its farthest forward point
+  const under = (s) => { let g = 1e9; carriage((x, y, z) => { const h = Math.max(s.z0 - z, z - s.z1) - %R%, ahead = x - s.x - %R%; g = Math.min(g, ahead <= 0 ? h : Math.hypot(ahead, Math.max(0, h))); }); return g; };
+  t.pose(M.CLEAR_DEG); let bolt = 1e9; carriage((x, y, z) => { const m = low.get(Math.round(y / 0.25)); if (m !== undefined) bolt = Math.min(bolt, m - z); }); const string = under(bolts);
+  t.pose(M.CLEAR_DRY_DEG); const dryGap = under(dry);
+  t.reset('rest'); t.frame(0); return { deg: M.CLEAR_DEG, stop: t.linkage.lo, bolt_mm: bolt, string_mm: string, string_front_x: bolts.x, dry_deg: M.CLEAR_DRY_DEG, dry_string_mm: dryGap, dry_front_x: dry.x, packs: [...ctl.packs.keys()] }; })()"""
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
 def test_every_break_shoots_or_says_why(twin_server):
     base = twin_server
     ea = float(json.loads(_get(base, f"/api/twin/run_info?build={BUILD}")[0])["ea_kN"]["default"])
-    for g in (250, None):
+    for g in (100, 250, None):
         _get(base, f"/api/twin/toy_pack?build={BUILD}&part=shot&bolt_gr={_label(g)}&ea_kN={ea}")
     hb = Headless(BROWSER, 1600, 1000, GPU, QUIET_FLAGS, tag="px2toyss_")
     try:
@@ -673,8 +683,9 @@ def test_every_break_shoots_or_says_why(twin_server):
         return (q["holder"] == "nut" and q["F"] == latch0["F"] and abs(q["string_moved_mm"] - held) < 1e-9 and abs(q["nut"] - latch0["nut"]) < 1
                 and not q["replay_ms"] and q["lever_free"] is True and words in (q["say"] or ""))
 
-    for k in ("stowed", "near_stop", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second", "dry_home"):
+    for k in ("stowed", "near_stop", "just_above_then", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second", "dry_home"):
         check(k, shoots(s[k]))
+    check("just_above", nothing_fired(s["just_above"], "Push the lever fully home, then shoot"))
     check("above", nothing_fired(s["above"], "Push the lever fully home, then shoot"))
     check("dry_above", nothing_fired(s["dry_above"], "Push the lever fully home, then shoot"))
     check("above_break", nothing_fired(s["above_break"], "not fully home"))
@@ -690,6 +701,8 @@ def test_every_break_shoots_or_says_why(twin_server):
     # one frame a second: the shot keeps its 1/400 (10 ms in 4 s), so the bolt has left and the lever is free
     check("slow_frames", s["slow_frames"]["t_ms"] == pytest.approx(10.0, abs=0.3))
     assert not bad, json.dumps(bad, indent=1)
-    assert clear and clear["packs"] >= 2 and clear["stop"] < clear["deg"], clear
+    assert clear and {k.split("@")[0] for k in clear["packs"]} >= {"100gr", "250gr", "dry"}, clear
+    # the two let-go states stand on either side of the limit
+    assert clear["stop"] < s["near_stop"]["lever"] <= clear["deg"] < s["just_above"]["lever"], clear
     assert clear["bolt_mm"] >= 1.0 and clear["string_mm"] >= 1.0, clear
     assert clear["stop"] < clear["dry_deg"] and clear["dry_string_mm"] >= 1.0 and clear["dry_front_x"] > 0, clear
