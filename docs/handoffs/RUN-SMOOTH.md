@@ -1,13 +1,14 @@
 # RUN-SMOOTH: two snags fixed on the branch, eight ready as a patch the coordinator must land
 
-## Result (session 1, 2026-12-23)
+## Result (session 1, 2026-12-23/24)
 Status: ready for the branch part. **The eight `run2/` snags are NOT fixed on main yet.**
 The spec asks for changes in `run2/`, but `run2/` is in `protected_paths`: the edit hook refuses it and a merge
 sends the branch back. I did not work around that. Those steps were built and tested on a copy and are here as
 `docs/handoffs/_log/RUN-SMOOTH_run2.patch`, for the coordinator to review and land.
 - On this branch: step 5 (`tools/cad_rehearse.py`) and step 10 (`tests/test_fe_move.py`).
 - In the patch: steps 1, 2, 3, 4, 6, 7, 8, 9, with selftests T121 to T129.
-- Full selftest of the patched copy: SELFTEST_RESULT
+- Selftest of the patched copy: **each of the 147 tests passed at least once, but not in one clean run**. The PC was at
+  about 100 % CPU all session. See "Selftest" below; run it whole before landing.
 - After landing, all of it counts from the run's **next restart**; the live run was not touched.
 Check first: step 3 in the patch (`merge_train`): red files go first, and a pass there still runs the whole set.
 
@@ -25,6 +26,15 @@ Check first: step 3 in the patch (`merge_train`): red files go first, and a pass
 | 9 | Lint errors: a key written twice, a folder in `tests` | patch | T129 | fails |
 | 10 | Every `_check` list compared with its field, main and mesh-set, about 3 s, no browser | branch | `test_every_check_list_fits_its_field_without_a_browser` | new test; a 455 MPa list is caught |
 
+## Selftest
+- First attempts with the normal 180 s limit: T01, T12, T13, T20, T24, T27, T28, T32 and T41 failed. All passed later with only the
+  hang guards made 4 times longer (a wrapper in `scratch/`; the selftest's checks unchanged). T01 also passed unwrapped (101 s).
+- T45 found a real fault in my step 3: the parked card named only the short rerun, not the last whole run. Fixed in the code,
+  T45 unchanged. The train tests T02, T43, T47, T67, T86, T88 and T123 passed again after that fix; most others ran before it.
+- T75 failed on main's code too: started from a worker session, the selftest inherits the live run's `PX2_SLOW_EXTRA`. The
+  patched selftest drops inherited `PX2_*` variables first; T75 passes.
+- `tests/test_coord_tools.py` against the patched tools: 16 passed. The new lint finds no error in the current `QUEUE.json`.
+
 ## Decisions
 - 2026-12-23 Decided: a patch file instead of editing `run2/` through the shell; the guard is the coordinator's to open.
 - 2026-12-23 Decided: a local rehearsal is refused in the draft and read lanes, which never hold this PC's SolidWorks.
@@ -40,5 +50,6 @@ Check first: step 3 in the patch (`merge_train`): red files go first, and a pass
 - Step 10 checks the lists against the field files. That the pins still match the timeline stays with the browser test.
 
 ## Next steps
-1. Coordinator: from a coord worktree on main, `git apply docs/handoffs/_log/RUN-SMOOTH_run2.patch`, read it, land with `land.py`.
+1. Coordinator: from a coord worktree on main, `git apply docs/handoffs/_log/RUN-SMOOTH_run2.patch` (checked against main at
+   01:21), read it, run `run2/selftest.py` whole on a quieter PC, land with `land.py`.
 2. Restart the run at a gap; the log then says "restart: w<i> let go of ..." when a slot was still on a branch.

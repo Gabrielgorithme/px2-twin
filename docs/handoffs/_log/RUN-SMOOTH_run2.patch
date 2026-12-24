@@ -184,7 +184,7 @@ index e1f8bb5..a851ada 100644
                                              creationflags=NOWIN | BELOW), time.time(), x, log)
                  time.sleep(1)
 diff --git a/run2/run2.py b/run2/run2.py
-index 395b6c9..fc323cb 100644
+index 395b6c9..83c29ea 100644
 --- a/run2/run2.py
 +++ b/run2/run2.py
 @@ -90,6 +90,7 @@ MERGE_LOCK = threading.Lock()
@@ -420,17 +420,22 @@ index 395b6c9..fc323cb 100644
          # Quick runs leave slow tests out, so main can turn red unseen and the next full run would blame whoever is
          # in that train. The failing files are run on main alone first: those red there are not this train's fault.
          MERGE_NOW["phase"] = "checking whether main is already red"
-@@ -4720,6 +4817,9 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
+@@ -4720,6 +4817,14 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
          if s_res != "pass":
              res, what, tail = s_res, "browser smoke tests", f"{tail}\n{s_tail}"
              failed_files[:] = s_files
 +    if res == "fail":
++        # the whole run's own summary line is kept, and said again when only its red files ran: they are not all it tested
++        whole = [st["tasks"][k].get("merge_red_run") or "" for k in ids] if first_red else (TEST_SUMMARY_RX.findall(tail) or [""])[-1:]
++        whole = next((x for x in whole if x), "")
++        if first_red and whole:
++            tail += f"\nThe last whole run, before this one of its red files:\n{whole}"
 +        for k in ids:
-+            update_task(st, k, merge_red=list(failed_files)[:40])
++            update_task(st, k, merge_red=list(failed_files)[:40], merge_red_run=whole[:300])
      if res == "fail" and len(cars) == 1:
          merge_failed(st, ids[0], what, tail)
          return settled + ids
-@@ -4769,7 +4869,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
+@@ -4769,7 +4874,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
                  except OSError:
                      pass
          for k in ids:
@@ -439,7 +444,7 @@ index 395b6c9..fc323cb 100644
          save_state_unlocked(st)
      git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
      if post_files and bg_full and settings.get("post_merge_slow"):
-@@ -5986,9 +6086,15 @@ def queue_mtime() -> float:
+@@ -5986,9 +6091,15 @@ def queue_mtime() -> float:
  
  def adopt_queue(st: dict, Q: dict, active: dict) -> None:
      """Work from the newest valid QUEUE.json. A running task keeps the definition its session started with; its new
@@ -457,7 +462,7 @@ index 395b6c9..fc323cb 100644
      ids = {t["id"] for t in tasks}
      tasks += [cur[k] for k in active if k not in ids and k in cur]
      with STATE_LOCK:
-@@ -6029,6 +6135,9 @@ def reload_queue(st: dict, Q: dict, active: dict) -> str:
+@@ -6029,6 +6140,9 @@ def reload_queue(st: dict, Q: dict, active: dict) -> str:
      adopt_queue(st, Q, active)
      msg = (f"QUEUE.json reloaded ({len(new)} tasks): added {', '.join(added) or 'none'}; "
             f"changed {', '.join(changed) or 'none'}; removed {', '.join(removed) or 'none'}")
@@ -467,7 +472,7 @@ index 395b6c9..fc323cb 100644
      later = [k for k in changed + removed if k in active]
      if later:
          msg += f"; running now, so updated when their session ends: {', '.join(later)}"
-@@ -6170,6 +6279,9 @@ def run_loop(args: argparse.Namespace) -> int:
+@@ -6170,6 +6284,9 @@ def run_loop(args: argparse.Namespace) -> int:
          save_state_unlocked(st)
      for what in apply_inbox(st, {t["id"] for t in tasks}, q_read):
          say(what)
@@ -477,7 +482,7 @@ index 395b6c9..fc323cb 100644
      start_workers = args.workers or settings["max_workers"]
      workers = live_workers(settings.get("workers_live"), start_workers)
      wts = [os.path.join(WT_DIR, f"w{i + 1}") for i in range(workers)]
-@@ -6711,6 +6823,10 @@ def main() -> int:
+@@ -6711,6 +6828,10 @@ def main() -> int:
          return 0
      if args.cmd in TASK_CMDS:
          tmap = {t["id"]: t for t in tasks}
@@ -489,7 +494,7 @@ index 395b6c9..fc323cb 100644
              print("Unknown task:", args.task_id)
              return 1
 diff --git a/run2/selftest.py b/run2/selftest.py
-index 0bb6da1..d782e2e 100644
+index 0bb6da1..d614349 100644
 --- a/run2/selftest.py
 +++ b/run2/selftest.py
 @@ -150,6 +150,9 @@ class Ctx:
@@ -537,7 +542,7 @@ index 0bb6da1..d782e2e 100644
  W = lambda *names: {"write": list(names)}
  TESTS = []
  
-@@ -3800,7 +3831,205 @@ def T120_the_solidworks_probe_reads_the_revision_with_and_without_the_com_wrappe
+@@ -3800,7 +3831,209 @@ def T120_the_solidworks_probe_reads_the_revision_with_and_without_the_com_wrappe
              sys.modules.pop(k, None) if v is None else sys.modules.__setitem__(k, v)
  
  
@@ -616,6 +621,8 @@ index 0bb6da1..d782e2e 100644
 +    c.run("run", "--workers", "1", "--skip-preflight")
 +    assert c.state()["A"]["status"] == "needs_human" and c.state()["A"]["merge_red"] == ["tests/test_full_only.py"], c.state()["A"]
 +    assert suite_runs(c) == 1, f"the second merge failed on the red file alone, without the whole set: {suite_runs(c)}"
++    card = c.state()["A"]["decision_card"]["recommendation"]
++    assert "affected suite" in card and "full suite" in card, f"the card must also name the last whole run: {card}"
 +    assert "bad.txt" not in c.on_main()
 +    c.run("reopen", "A", "--note", "fix it")
 +    rc, out = c.run("run", "--workers", "1", "--skip-preflight")
@@ -740,6 +747,8 @@ index 0bb6da1..d782e2e 100644
 +
  def main() -> int:
 +    job = contain()         # noqa: F841 - held open until this process ends
++    for k in [k for k in os.environ if k.startswith("PX2_")]:       # started from a worker session, it would inherit
++        del os.environ[k]                                           # the live run's settings (T75 failed on one)
      want =[a.upper() for a in sys.argv[1:]]
      failed = []
      for fn in TESTS:
