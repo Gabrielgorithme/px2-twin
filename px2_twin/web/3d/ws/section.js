@@ -13,6 +13,8 @@ import { fmt } from "./series.js";
 import { Section2D, K, SANS, SANS_S, MONO, loadFill, placeUV, NO_SIM_STYLE } from "./sec2d.js";
 
 export const ARROW = { nut_sear: "#b8860b", sear_trigger: "#0072bd" }; // the latch plot's series colours
+// TWINCODE-2: the timeline's finger force, else Play's (toy/live_sample.js)
+const fingerN = (s) => s.scalars?.trigger_finger_force_N?.value ?? s.scalars?.trigger_finger_N?.value;
 const FORCE_MM_PER_N = 0.02; // one scale for every arrow in this window, shown in its footer
 
 const place = (pose, rel) => {
@@ -111,7 +113,7 @@ export class TriggerSection extends Section2D {
       }
     }
     const holder = s.string_holder && typeof s.string_holder === "object" ? s.string_holder.value : s.string_holder;
-    const fing = s.scalars?.trigger_finger_force_N?.value;
+    const fing = fingerN(s);
     return `${this.baseSig()}|${!!this.bush}|${this.layers?.length ?? 0}|${poseKey("nut")}|${poseKey("sear")}|${poseKey("trigger")}|${u("nut")}|${u("sear")}|${u("trigger")}${layerU}|${car}|${str}${cts}|${holder ?? ""}|${typeof fing === "number" ? fing : ""}`;
   }
 
@@ -175,7 +177,7 @@ export class TriggerSection extends Section2D {
     this.unclip();
     const ang = (k) => (poses[k] ? `${fmt(poses[k].angle_deg, 2)}°` : "—");
     const holder = s.string_holder && typeof s.string_holder === "object" ? s.string_holder.value : s.string_holder;
-    const fing = s.scalars?.trigger_finger_force_N?.value;
+    const fing = fingerN(s);
     this.footer([
       `nut ${ang("nut")}  sear ${ang("sear")}  trigger ${ang("trigger")}  string held by ${holder ?? "—"}${car ? `  carriage x ${fmt(car.x, 1)} mm${car.p !== null ? `, rear slider ${fmt(car.p, 1)} MPa${car.held ? " held" : ""}` : ""}` : ""}`,
       `finger ${typeof fing === "number" ? `${fmt(fing, 1)} N (value only)` : "—"}  arrows ${FORCE_MM_PER_N} mm/N  grid 5 mm  string Ø${fmt(this.stringDia, 1)}${this.str?.placeholder ? " placeholder" : ""}${car ? "  carriage dashed: behind the cut (|y| 3.2-10)" : ""}`,

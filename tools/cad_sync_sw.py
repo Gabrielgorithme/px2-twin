@@ -14,6 +14,7 @@ from __future__ import annotations
 import contextlib
 import math
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -97,6 +98,19 @@ def _set_draw(sw, on: bool) -> list[str]:
     return errs
 
 
+def _record_fault(sw, exc) -> None:
+    """An internal fault (-2147417851) behind the read's error: restart_needed.json for the MCP and the watchdog. Never raises."""
+    try:
+        sys.path.append(os.environ.get("GG_SW_MCP", "C:/Users/gabri/Documents/GitHub/GG-SolidWorks-MCP/sw2025"))
+        import sw_fault
+        while exc is not None and not sw_fault.is_fault(exc):
+            exc = exc.__context__       # an error while closing hides the fault that came first
+        if exc is not None and sw_fault.enabled():
+            sw_fault.record(sw.GetProcessID(), str(exc)[:200], tool="cad_sync")
+    except Exception as err:  # noqa: BLE001 - an MCP without sw_fault: as before
+        print(f"  (internal faults not recorded: {str(err)[:120]})")
+
+
 _QUIET = False      # inside no_redraw(): an opened or activated document is frozen too
 
 
@@ -104,7 +118,8 @@ _QUIET = False      # inside no_redraw(): an opened or activated document is fro
 def no_redraw(sw):
     """No viewport and no feature-tree redraw during a read (SolidWorks has crashed while repainting: 12-22 11:22; the
     logic of GG-SolidWorks-MCP sw2025/sw_nodraw.py, which this module's direct COM calls do not go through). The first
-    paint inside OpenDoc6 is not covered. Restoring never raises, so it never hides the error of the read."""
+    paint inside OpenDoc6 is not covered by these flags: files open with no window at all (`_no_window`). Restoring never
+    raises, so it never hides the error of the read."""
     global _QUIET
 
     def command(flag):
@@ -118,6 +133,9 @@ def no_redraw(sw):
     try:
         _set_draw(sw, False)
         yield
+    except Exception as exc:
+        _record_fault(sw, exc)
+        raise
     finally:
         _QUIET = False
         errs = _set_draw(sw, True)
@@ -131,6 +149,38 @@ def _opened(sw):
         _set_draw(sw, False)
 
 
+@contextlib.contextmanager
+def _no_window(sw):
+    """Files opened in the block get no window (SW-CRASH-2; the logic of GG-SolidWorks-MCP sw2025/sw_hidden.py): the last
+    crashes were inside OpenDoc6 of an assembly while its window came up. Parts too: PX2 opens a master part in its own
+    window. Only inside no_redraw(); PX2_SW_HIDDEN_OPEN=0 turns it off."""
+    on = _QUIET and os.environ.get("PX2_SW_HIDDEN_OPEN", "1") != "0"
+
+    def visible(flag):
+        for kind in (SW_DOC_PART, SW_DOC_ASM):
+            try:
+                sw.DocumentVisible(flag, kind)
+            except Exception as exc:  # noqa: BLE001 - it then opens in a window, as before
+                print(f"  (DocumentVisible({flag}, {kind}) failed: {str(exc)[:120]})")
+
+    if on:
+        visible(False)
+    try:
+        yield
+    finally:
+        if on:
+            visible(True)
+
+
+def _docs(sw) -> dict:
+    """title -> document, for everything in the session, windows or not."""
+    return {d.GetTitle(): d for d in (cast(x, "IModelDoc2") for x in sw.GetDocuments() or ())}
+
+
+# assembly title -> {title: had a window} of what its own OpenDoc6 brought in, itself included: all close_doc may close
+_BROUGHT: dict[str, dict[str, bool]] = {}
+
+
 def open_documents(sw) -> list[dict]:
     """The documents open in the session, with their unsaved flag."""
     out = []
@@ -142,13 +192,17 @@ def open_documents(sw) -> list[dict]:
 
 def open_px2(sw, config: str = "Load", path: Path = PX2_ASM):
     """PX2 from disk in `config`, rebuilt (EditRebuild3). Returns (doc, open_errors, open_warnings, rebuild_ok)."""
-    doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_ASM, OPEN_SILENT, config, 0, 0)
+    before = set(_docs(sw))
+    with _no_window(sw):
+        doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_ASM, OPEN_SILENT, config, 0, 0)
     if doc is None:
         raise RuntimeError(f"SolidWorks could not open {path} (error code {err})")
     doc = cast(doc, "IModelDoc2")
+    _BROUGHT[doc.GetTitle()] = {t: bool(d.Visible) for t, d in _docs(sw).items() if t not in before}
     _opened(sw)
-    sw.ActivateDoc3(doc.GetTitle(), False, 0, 0)
-    _opened(sw)
+    if doc.Visible:                 # activating a document gives it a window; nothing here needs it active
+        sw.ActivateDoc3(doc.GetTitle(), False, 0, 0)
+        _opened(sw)
     cm = cast(doc.ConfigurationManager, "IConfigurationManager")
     if cast(cm.ActiveConfiguration, "IConfiguration").Name != config:
         doc.ShowConfiguration2(config)
@@ -158,7 +212,8 @@ def open_px2(sw, config: str = "Load", path: Path = PX2_ASM):
 
 
 def open_part(sw, path: Path):
-    doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_PART, OPEN_SILENT | OPEN_READONLY, "", 0, 0)
+    with _no_window(sw):
+        doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_PART, OPEN_SILENT | OPEN_READONLY, "", 0, 0)
     if doc is None:
         raise RuntimeError(f"SolidWorks could not open {path} (error code {err})")
     _opened(sw)
@@ -167,7 +222,8 @@ def open_part(sw, path: Path):
 
 def import_step(sw, path: Path):
     """A STEP file opened as a new, unsaved part in memory (to read an older export with the same reader)."""
-    doc, err = sw.LoadFile4(str(Path(path).resolve()), "r", None, 0)
+    with _no_window(sw):
+        doc, err = sw.LoadFile4(str(Path(path).resolve()), "r", None, 0)
     if doc is None:
         raise RuntimeError(f"SolidWorks could not import {path} (error code {err})")
     _opened(sw)
@@ -184,9 +240,29 @@ def read_part_doc(doc, cfg: str = "Default", deep: bool = True) -> dict:
     return rec
 
 
-def close_doc(sw, doc):
-    """Close one document (and, for an assembly, what it loaded) without saving."""
-    sw.CloseDoc(doc.GetTitle())
+def close_doc(sw, doc) -> list[str]:
+    """Close one document without saving and, for the assembly of open_px2, the documents its own OpenDoc6 brought in
+    (PX2 leaves the master part SliderBody_SlotMaster open by itself). A document that came later is not the run's: it
+    stays. So does one that got a window since (Gabriel opened it, his edits would be lost), and a brought-in one that has
+    a window and unsaved changes, whoever made them. Returns the titles left open for that reason, and prints them."""
+    title = doc.GetTitle()
+    brought = _BROUGHT.pop(title, {})
+    if title in brought and doc.Visible and not brought[title]:
+        left = [title]                  # his now, and it needs what it loaded
+    else:
+        sw.CloseDoc(title)
+        left = []
+        for t in sorted(set(brought) - {title}):
+            d = _docs(sw).get(t)        # fresh each time: closing one can unload others
+            if d is None:
+                continue
+            if d.Visible and (not brought[t] or d.GetSaveFlag()):
+                left.append(t)
+            else:
+                sw.CloseDoc(t)
+    if left:
+        print(f"  (left open, in use in a window: {left}; nothing was saved)")
+    return left
 
 
 def whats_wrong(doc) -> list[dict]:

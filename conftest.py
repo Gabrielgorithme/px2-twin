@@ -21,7 +21,9 @@ is in a set, and how to move it back, is in TEST_SETS.md at the repo root.
 - `smoke_browser` (tests/smoke_browser_tests.txt): the browser smoke set the merge runs for UI, twin and toy branches.
 - `load_sensitive` (tests/load_sensitive_tests.txt): timing tests that fail more often on a busy PC; a failure is
   rerun once alone before it counts.
-Fourth job: PX2_TEST_TERSE=1 (set by run2 for worker sessions) trims the output for agents (tools/pytest_terse.py).
+Fourth job: after each test the Windows PATH that gmsh cuts is put back (tools/process_env.py), so a test that uses gmsh
+cannot make a later one in the same shard fail to find git.
+Fifth job: PX2_TEST_TERSE=1 (set by run2 for worker sessions) trims the output for agents (tools/pytest_terse.py).
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ import os
 import pytest
 
 from px2_twin.core import node_cache
+from tools import process_env
 
 pytest_plugins = ["tools.pytest_terse"]  # inert unless PX2_TEST_TERSE=1
 
@@ -42,6 +45,7 @@ def pytest_runtest_protocol(item, nextitem):
         yield
     finally:
         node_cache.set_enabled(True)
+        process_env.restore()
 
 
 SLOW_LIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tests", "slow_tests.txt")

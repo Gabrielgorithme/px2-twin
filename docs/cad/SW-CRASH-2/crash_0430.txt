@@ -1,0 +1,15 @@
+Winder, 2026-12-24, SolidWorks pid 27196, hidden_live_check.py second run (folder hidden_oihipura). Read back from the files.
+04:25:27-04:28  pass WITH windows: every step ran to its end, ReplaceComponents2 included (journal line 397, window\probe_b.SLDPRT).
+04:30:36        pass WITHOUT windows: probe_asm saved (save_verified)
+04:30:38        close_own; open_doc(hidden\probe_asm.SLDASM)                          last lines of toolbox.jsonl
+                (next in the check: AddMate5 and EditRebuild3; then copy probe_a to probe_b, ReplaceComponents2, save_verified)
+04:30:39        Windows event 1000: SLDWORKS.exe, sldasmu.dll, c0000005, offset 580f8f
+04:30:55        restart_needed.json: -2147417851, open documents (all visible: false):
+                probe_a (ours), probe_b (NOT ours: loaded by the call, not by an open), probe_asm (ours, unsaved)
+04:31:03        Windows event 1000: SLDWORKS.exe, ucrtbase.dll, c0000409
+Reading: probe_b is only made and loaded by the "replace a component" step, and save_verified after it was never logged,
+so the fault came in ReplaceComponents2 on an assembly without a window (inferred; the check wrote no step names then).
+
+patch_audit table, first run (out/live1.json holds lengths only): 506 characters with windows, 576 without. The line
+"N body comparisons failed in SolidWorks: read the rows as a minimum." with its two line feeds is exactly 70. So body
+comparisons most likely failed in the hidden pass; whether windows matter for that is not known (one run each).
