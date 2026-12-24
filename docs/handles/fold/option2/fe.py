@@ -2,7 +2,7 @@
 
 Load: the 400 N knock at the grip end (assumed, once, no yield) = 55.4 N m at the folding pin. Cocking (21.5 N m, plus 2.1 for
 the bow's weight = 23.6) runs the same way through the same parts as the folded knock, so its stresses are that solve x 23.6 / 55.4.
-  lock_down      left bone with half the bolt, contact with friction 0.1, half the knock at the grip end, folding way
+  lock_down      left bone with half the bolt, contact without friction, half the knock at the grip end, folding way
   lock_folded    same, unfolding way: the bolt presses the lower groove wall
   bone_stop      over-folding knock: the tail on its stop screw in the base plate
   block_down     hub and base plate: bolt on the lower slope of the "down" notch, plate held at its screw seats and top edge
@@ -107,12 +107,12 @@ def pair_case(name, way, size=0.7):
         s = wall(D_["rib_from_r"], 35.5, off, yi - 0.02, y1, side)
         c = np.array(s["cyl"][0]) + v3(move)
         return {**s, "cyl": [c.tolist(), *s["cyl"][1:]], "body": body}
-    con = [fe.contact(face(q * way * D_["rib_front_half"], q * way, 1, yo, sh), face(q * way * h, q * way, 0, yo, (0, 0)), mu=0.1) for q in (1, -1)]
+    con = [fe.contact(face(way * D_["rib_front_half"], way, 1, yo, sh), face(way * h, way, 0, yo, (0, 0)), mu=0.0)]
     end = fe.plane("y", 0.0, body=1)
     tail = {**fe.box(v3(at(D_["rib_to_r"], 0) - 6, -0.1), v3(at(D_["rib_to_r"], 0) + 6, 12), centroid=True), "normal": v3(DV), "body": 1}
     fix = [fe.fix(fe.cyl(v3(P, ym), [0, 1, 0], 4.0, tol=0.05, body=0), "x", cyl=[v3(P, ym), [0, 1, 0]]), fe.stabilize(v3(I.g(110, 18), yi), "x", body=0),
            flat_side(yi, P + (-9.2, 0)), fe.fix(end, "y"), fe.fix(tail, "x", rect=[v3(DV), [0.0, 1.0, 0.0]])]
-    return dict(name=name, geometry=step(f"pair{way}", lambda: pair(way), 2), material=["7075-T6", C45], fix=fix, loads=loads, contacts=con, h=2.4, curvature=6,
+    return dict(name=name, geometry=step(f"pair{way}", lambda: pair(way), 2), material=["7075-T6", C45], fix=fix, loads=loads, contacts=con, first_inc=1.0, h=2.4, curvature=6,
                 refine=[{"at": v3(at(r, way * h), 7.7), "r": 3.5, "h": size} for r in (12.5, 15.5, 18.5, 21.5)] + [{"at": v3(at(r, 0), 7.7), "r": 5.0, "h": 1.2} for r in (27, 34)], converge=False)
 
 
@@ -169,7 +169,7 @@ def block_case(name, on):
     return dict(name=name, geometry=step("block", S.fixed_block), material="7075-T6", fix=fix, loads=loads, h=1.8, converge=True)
 
 
-CASES = {"lock_down": lambda: pair_case("o2_lock_down", 1), "lock_folded": lambda: pair_case("o2_lock_folded", -1), "bone_stop": bone_stop,
+CASES = {"lock_down": lambda: pair_case("o2_press_down", 1), "lock_folded": lambda: pair_case("o2_press_folded", -1), "bone_stop": bone_stop,
          "block_down": lambda: block_case("o2_block_down", False), "block_folded": lambda: block_case("o2_block_folded", True)}
 
 

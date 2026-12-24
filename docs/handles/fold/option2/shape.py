@@ -35,7 +35,7 @@ DIM = {
     # windows in the bones under the wood, u from-to, v from-to, web between them
     "window_uv": (64.0, 91.0, 6.0, 30.0), "window_web": 6.0, "window_corner_r": 5.0,
     # hub on the bow
-    "hub_r": 19.0, "root_r": 4.0, "foot_web_r": 2.5, "foot_web_len": 2.2, "root_top_z": 10.0, "root_side_r": 2.0,
+    "hub_r": 19.0, "root_r": 4.0, "foot_web_r": 2.5, "foot_web_len": 2.2, "root_top_z": 10.0, "root_side_r": 2.5,
     # base plate
     "base_t": 9.0, "base_t_screws": 12.0, "base_z": (-7.0, 22.2), "base_half": 20.5, "base_out": 23.3, "base_low_half": 14.5, "base_corner_r": 5.0,
     "m6_head_d": 11.0, "stop_screw_y": 8.7, "stop_screw_s": 19.6, "stop_screw_proud": 0.5, "base_edge_r": 3.0,

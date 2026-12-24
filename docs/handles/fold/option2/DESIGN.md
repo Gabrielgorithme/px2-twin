@@ -77,7 +77,7 @@ The bad numbers all sit beside the spot where I press the bolt on the groove. I 
 | Two pads | steel or aluminium | 1 each |
 | Core and two outer woods | maple | 2 each |
 
-11 set-ups in metal, 6 in wood. Inside corners of the outline are R5 to R15, R1.9 in the notches, R1.1 in the bolt, R1.9 at the ends of the front grooves and R1.2 along their floor, R2.5 at the foot of the hub, R2 where its sides meet the base plate. Bought: 8, 6 and 5 mm dowels, two springs of 7 N, M6x20 (3), M5x20 (3), M5 set screws (2). Mass 369 g in for 343 g out; a 7075 bolt would save 34 g but can gall in its 7075 grooves.
+11 set-ups in metal, 6 in wood. Inside corners of the outline are R5 to R15, R1.9 in the notches, R1.1 in the bolt, R1.9 at the ends of the front grooves and R1.2 along their floor, R2.5 at the foot of the hub, R2.5 where it runs into the base plate. Bought: 8, 6 and 5 mm dowels, two springs of 7 N, M6x20 (3), M5x20 (3), M5 set screws (2). Mass 369 g in for 343 g out; a 7075 bolt would save 34 g but can gall in its 7075 grooves.
 
 ## Still open
 - Set both stop screws with the bolt at its drawn depth so that they touch together within 0.1 mm, and mill the two bones' stop faces in one clamping. Then dowel the base: 0.3 mm of slip would eat the wedge's reserve.

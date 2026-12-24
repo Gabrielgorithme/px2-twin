@@ -60,18 +60,18 @@
   "warnings": []
  },
  "block_down": {
-  "key": "efb1ecf9ad64cef9",
-  "peak_vm_MPa": 514.4,
-  "u_knock": 1.118,
-  "u_cocking": 0.649,
+  "key": "8e04c13ed61d1818",
+  "peak_vm_MPa": 450.1,
+  "u_knock": 0.979,
+  "u_cocking": 0.568,
   "peak_at_B": [
-   -322.7,
-   6.0,
-   10.7
+   -322.6,
+   -3.8,
+   10.8
   ],
   "converged": false,
-  "change_pct": 20.5,
-  "max_disp_mm": 0.333,
+  "change_pct": 25.9,
+  "max_disp_mm": 0.331,
   "warnings": []
  },
  "block_folded": {
