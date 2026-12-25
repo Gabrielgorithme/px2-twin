@@ -9,6 +9,7 @@ Two ways a dry fire can end at any knob place:
     python -m docs.dryfire.parts.takeup sub <case|place/+9> -> takeup.json "sub"         the three far spots, meshed finer"""
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import sys
@@ -27,6 +28,8 @@ FRONT = np.array([57.35 - 247.4868, 38.9 - 0.05])                # Sketch_KnobSl
 REAR, KNOB = FRONT - 3.5 * E, FRONT - 0.5 * E
 DR.STEP = STEP
 DR.ENDS |= {"front": FRONT, "rear_c": REAR - T.GAP * T.D, "mid_c": FRONT - 1.75 * E - T.GAP * T.D}      # held in the middle of the slot's width
+HOLE = G.REPO / "docs/cad/MOUNT-TAKEUP/Tensioner_hole.step"      # proposal: a plain hole at today's knob place, the knob's size takes up the cable's length
+DR.ENDS["hole"] = np.array([57.0 - 247.4868, 38.55 - 0.05])
 SHA = hashlib.sha256(STEP.read_bytes()).hexdigest()[:16]
 CASES = {"front": DR.BASE, "front_fine": dict(DR.BASE, **DR.FINE),
          "rear_holds": dict(DR.BASE, end="rear_c", delta=0.06, mu=0.35), "rear_holds_fine": dict(DR.BASE, **DR.FINE, end="rear_c", delta=0.06, mu=0.35)}
@@ -43,6 +46,8 @@ DR.ENDS["cad_s"] = FRONT - 1.0 * E
 TIPS |= {"tip_spacer1_hi": dict(TIP, end="cad_s", spacer=1.0), "tip_front_hi": dict(TIP, end="front")}      # the shortest piece; no piece
 TIPS |= {"tip_flush_hi": dict(TIP, end="rear_s", spacer=True, low=0.0), "tip_flush_lo": dict(TIP, end="rear_s", spacer=True, low=0.0, delta=0.03, mu=0.1),
          "tip_low02_lo": dict(TIP, end="rear_s", spacer=True, low=0.02, delta=0.03, mu=0.1)}      # the piece as high as the arm, or 0.02 lower at top and bottom: it carries the foot too
+HOLES = {"hole_big": dict(DR.BASE, end="hole", delta=0.06, knob_r=10.0, foot_r=9.0), "hole_small": dict(DR.BASE, end="hole", delta=0.06)}      # groove floors D17 and D15, 9.2 kN of clamp
+CASES |= HOLES
 TIPS |= {k + "_c": dict(v, h=0.9, hk=1.6, coarse=True) for k, v in TIPS.items()}      # coarser, for this PC: the first density
 CASES |= TIPS
 
@@ -74,6 +79,26 @@ def rim_round(gmsh, knob, s, zt, zs, r_top, r_foot, bore, R):
     return occ.cut(knob, top + ring)[0]
 
 
+@contextlib.contextmanager
+def part(step):
+    old = DR.STEP
+    DR.STEP = step
+    try:
+        yield
+    finally:
+        DR.STEP = old
+
+
+def hole_build(gmsh, **p):
+    with part(HOLE):
+        DR.build(gmsh, **p)
+
+
+def hole_sub(gmsh, box, sha=""):
+    with part(HOLE):
+        DS.build(gmsh, box)
+
+
 def build(gmsh, rim=0.0, spacer_on=False, spacer_t=3.5, spacer_low=0.05, **p):
     old = DR.edges03
     if rim:
@@ -97,6 +122,11 @@ def sub_build(gmsh, box, sha=""):
 def case(name):
     from tools import fe
     kw = dict(CASES[name])
+    if name in HOLES:
+        with part(HOLE):
+            c = DR.case("MTU_" + name, **kw)
+        c["geometry"] = dict(c["geometry"], py="docs.dryfire.parts.takeup:hole_build", cache_tag="t1")
+        return c
     rim, sp = kw.pop("rim", 0.0), kw.pop("spacer", False)
     coarse, low = kw.pop("coarse", False), kw.pop("low", None)
     c = DR.case("MTU_" + name, **kw)
@@ -227,7 +257,8 @@ def sub(names):
             row = {}
             for h in (0.25, 0.12):
                 c = dict(name=f"MTU_sub_{n.replace('/', '_').replace(' ', '_').replace('+', 'u')}_{s}_{int(h * 100)}", material=T.case("x", **DR.BASE)["material"][0], fix=fix, loads=[], h=1.2, refine=[dict(at=at, r=1.5, h=h)], curvature=0,
-                         peak_in={"ball": [*at, 2.5]}, converge=False, second_order_linear=1, high_order_optimize=0, geometry={"py": "docs.dryfire.parts.takeup:sub_build", "cache_tag": "t1", "args": {"box": box, "sha": SHA}})
+                         peak_in={"ball": [*at, 2.5]}, converge=False, second_order_linear=1, high_order_optimize=0, geometry={"py": "docs.dryfire.parts.takeup:" + ("hole_sub" if n in HOLES else "sub_build"), "cache_tag": "t1",
+                                   "args": {"box": box, "sha": hashlib.sha256(HOLE.read_bytes()).hexdigest()[:16] if n in HOLES else SHA}})
                 r = fe.solve(c, timeout_s=1800, quiet=True)
                 f = np.load(DS.CACHE / r["key"] / "fields.npz")
                 row[f"h {h}"] = [*T.top(f["nodes"], f["vm"], np.linalg.norm(f["nodes"] - at, axis=1) < 2.5, 1)[0], r["key"], r["n_nodes"]]
