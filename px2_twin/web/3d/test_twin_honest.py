@@ -32,7 +32,7 @@ def _offered(build):
 def test_best_estimate_is_the_study_and_stays_under_the_upper_estimate_at_every_ea(build):
     from px2_twin.core.bolt_estimate import best_estimate, losses
 
-    runs, e = _runs(), 15.445962
+    runs, e = _runs(), 15.510161
     for ea in _offered(build):
         for gr in (154, 190, 250, 400):
             need, up = runs[gr, ea, "needle"], runs[gr, ea, "upper "]
@@ -104,7 +104,7 @@ def test_the_page_has_one_likely_bolt_energy(answers):
     assert b["KE_bolt_J"] == pytest.approx(r["likely"], abs=0.05) and c.value == pytest.approx(r["likely"], abs=0.05) and c.limit == 11.0
     assert b["v_bolt_mps"] == pytest.approx(out["bolt_speed_190"]["likely"], abs=0.1)
     for gr in (154, 250, 400):      # the ranges table's own upper value, taken down by the page's rule
-        r, e = out[f"bolt_energy_{gr}"], 15.445962
+        r, e = out[f"bolt_energy_{gr}"], 15.510161
         assert best_estimate(gr, e, 222.5, r["value"] / e)["KE_bolt_J"] == pytest.approx(r["likely"], abs=0.05), gr
 
 
@@ -147,11 +147,11 @@ def test_dry_fire_peak_is_not_under_the_timeline(answers):
 
 def test_page_effort_shows_the_worse_of_yield_and_fatigue(answers):
     pk = answers["190"]["effort"]["peaks"]
-    want = {"cams": "cam_window_corner_fatigue", "cable_anchor": "cableknob_lip_fatigue", "limb_tips": "limbclamp_bore_end_fatigue",
+    want = {"cams": "cam_post_neck_fatigue", "cable_anchor": "cableknob_lip_dg_fatigue", "limb_tips": "limbclamp_cap_mouth_fatigue",
             "tensioner": "tensioner_slot_edge_fatigue", "riser": "riser_window_end_fatigue"}
     assert {p: pk[p]["row"] for p in want} == want
     d = answers["dry"]["effort"]
-    assert d["peaks"]["cable_anchor"]["row"] == "cableknob_lip" and d["peaks"]["cams"]["row"] == "cam_window_corner"
+    assert d["peaks"]["cable_anchor"]["row"] == "cableknob_lip_dg" and d["peaks"]["cams"]["row"] == "cam_cable_foot"
     for case, parts in ((answers["190"]["effort"], "shot"), (d, "dry_fire")):
         for p in want:  # this bow's own loads are under the design case's, which the page names
             assert case["design_case"][parts]["parts"][p]["u"] > case["peaks"][p]["u"], (parts, p)
@@ -177,7 +177,7 @@ def test_stress_pictures_say_what_they_leave_out():
             assert "judged" not in f, f["id"]
     assert {f["id"] for f in fs if "judged" in f and f["allowable_MPa"] == 338.0} == {"Tensioner/shot_190gr_1349N_b", "Tensioner/latched_578N_b"}
     lip = next(f for f in fs if f["part"].startswith("CableKnob"))["judged"]["note"]
-    assert "u 0.78" in lip and "u 1.03" in lip  # DRYFIRE-SIGN: 0.79 / 1.01 at the loads before 12-24 (cable 1416 / 3481 N, now 1376 / 3585 N)
+    assert "u 0.78" in lip and "u 1.33" in lip  # CAD-RESYNC-LAST: today's lip at cable 1520 / 5050 N; 0.78 / 1.03 before (old lip, 1376 / 3585 N)
 
 
 # ---------------------------------------------------------------------------------------------- the page

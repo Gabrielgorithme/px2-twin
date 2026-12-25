@@ -45,8 +45,10 @@ def test_the_drawn_closer_is_the_cads(design):
 
 
 def test_the_pinch_is_solved_again(design):
+    """The nut has room for the closer at the stop since CLOSER-CLEAR-CAD trimmed its bushing: 0 mm of pinch (0.30 mm before,
+    with the latch catching 0.925 mm early; now 0.45 mm). A pinch that comes back turns this red."""
     p = L.pinch(design, L.drawn_closer(design))
-    assert p["short_mm"] == pytest.approx(DATA["pinch"]["as_drawn"]["short_mm"], abs=0.02) and p["short_mm"] > 0.0
+    assert p["short_mm"] == pytest.approx(DATA["pinch"]["as_drawn"]["short_mm"], abs=0.02) and p["short_mm"] == 0.0
     assert DATA["result"]["last_catch_mm"] > p["short_mm"]    # the latch has caught by then
 
 
