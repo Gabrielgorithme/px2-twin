@@ -2419,16 +2419,39 @@
    "audit": "full"
   },
   {
+   "id": "DRYFIRE-PARTS-SLIM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "DRYFIRE-PARTS"
+   ],
+   "dep_reason": {
+    "DRYFIRE-PARTS": "the shape and scripts it starts from"
+   },
+   "tests": "tests/test_line_endings.py tests/test_inside_corners.py",
+   "title": "The dry-fire-proof cable mount made slimmer, inside 15 mm stock",
+   "spec": "run2/specs/DRYFIRE-PARTS-SLIM.md",
+   "acceptance": [
+    "A mount at most 14.5 mm tall with no yield at 5050 and 5350 N (target u 0.85) on two meshes, more finger room than 0.5 mm at the safety button, clearances over the cycle checked, STEP files, named dimensions and a picture on the bow; or the best that fits, with what it lacks said plainly."
+   ],
+   "est_h": 3,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "DRYFIRE-PARTS-CAD",
    "tier": 2,
    "mode": "auto",
    "needs_sw": "edit",
    "priority": 6,
    "deps": [
-    "DRYFIRE-PARTS"
+    "DRYFIRE-PARTS", "DRYFIRE-PARTS-SLIM"
    ],
    "dep_reason": {
-    "DRYFIRE-PARTS": "the proven shapes"
+    "DRYFIRE-PARTS": "the proven shapes", "DRYFIRE-PARTS-SLIM": "the slimmer shape Gabriel asked for"
    },
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
    "title": "The stronger Tensioner, knob and screw drawn in his CAD",
