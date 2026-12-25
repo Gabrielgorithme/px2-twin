@@ -14,7 +14,8 @@ pinned number changed. Seconds are serial, from `run2_state/test_durations.json`
 ## `nightly` (7,991 s of the 21,419 s suite)
 
 - `test_perf` harness and `test_toy_perf::test_play_frame_counters`: Gabriel 2026-12-21, answer 8, "idle PC or
-  nightly only". The 1.15 limit and every other limit in `docs/handoffs/perf_baseline.json` are unchanged. Their
+  nightly only". The 1.15 limit and every other limit in `docs/handoffs/perf_baseline.json` are unchanged. Since 2026-12-25 (Gabriel, "Okay"), on a
+  graphics card the stress colours' cost is judged as 6 ms per frame (`fe_extra_ms_on_gpu_max`), not 1.15x. Their
   fast static tests stay in every run.
 - Phone-size duplicates of desktop self-tests (audit a02 F6): `test_twin11` viewer, shot and effort `_at_390`, and
   `test_toy_polish::test_play_selftest[390x844]`. `test_twin11::test_polish_selftest[390x844]` stays in every run:
