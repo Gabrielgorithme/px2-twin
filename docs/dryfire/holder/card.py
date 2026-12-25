@@ -38,9 +38,9 @@ def main():
         a.set(xlim=(-65.5, -46), ylim=(-4, 14.5), aspect="equal")
         a.axis("off")
         a.set_title(t, fontsize=20)
-    ax[0].annotate("thin edge: stays bent\nafter a dry fire", (-58.4, 6.9), (-65.3, 11.8), fontsize=15, color="#b3261e", arrowprops=dict(arrowstyle="->", color="#b3261e", lw=2))
+    ax[0].annotate("thin edge: bends a\nlittle for good", (-58.4, 6.9), (-65.3, 11.8), fontsize=15, color="#b3261e", arrowprops=dict(arrowstyle="->", color="#b3261e", lw=2))
     ax[1].annotate("1 mm thicker,\nfuller end", (-59.3, 8.45), (-65.3, 12.2), fontsize=15, color="#1b6e3c", arrowprops=dict(arrowstyle="->", color="#1b6e3c", lw=2))
-    fig.suptitle("Rear limb holder: 1 mm more metal so a dry fire doesn't bend it", fontsize=21)
+    fig.suptitle("Rear limb holder: 1 mm more metal so the thin edge stops bending", fontsize=21)
     fig.savefig(M.ROOT / "docs/cards/HOLDER-SLIP_edge.png", facecolor="white")
 
 

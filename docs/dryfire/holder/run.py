@@ -2,7 +2,7 @@
 
     python -m docs.dryfire.holder.run <load>:<gap>:<mu>:<mesh>[:<variant>] ...     -> results.json
     python -m docs.dryfire.holder.run <case>@<folder in fe_cache>     reads a solve that finished after its session ended
-load dry | shot; gap all | front | rear | centred (model.GAPS); mesh c (coarse: forces and movement only) | s, s2 and s3 (three sizes at the judged corners) | a | b (stresses)
+load dry | shot; gap all | front | rear | centred (model.GAPS); mesh c (coarse: forces and movement only) | s, s2, s3 (three sizes at the judged corners) | a | b (stresses)
 """
 from __future__ import annotations
 
