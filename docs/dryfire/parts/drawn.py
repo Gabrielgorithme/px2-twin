@@ -82,7 +82,7 @@ CASES = {"drawn": BASE, "drawn_fine": dict(BASE, **FINE), "drawn_5350": dict(BAS
          "drawn_down": dict(BASE, slope=-1.0), "drawn_rear": dict(BASE, end="rear"), "drawn_rear_fine": dict(BASE, **FINE, end="rear"), "drawn_cad": dict(BASE, end="cad")}
 # the arm's end alone, held at y 24, coarse enough for this PC: only to compare the slot's edge at the two places
 TIP = dict(BASE, tip=True, root=False, hr=0.0, hm=0.0, h=0.55, hk=1.3)
-CASES |= {"tip_front": TIP, "tip_cad": dict(TIP, end="cad"), "tip_cad_tight": dict(TIP, end="cad", delta=0.06), "tip_front_tight": dict(TIP, delta=0.06)}
+CASES |= {"tip_front": TIP, "tip_cad": dict(TIP, end="cad"), "tip_cad_tight": dict(TIP, end="cad", delta=0.06), "tip_cad_tight_ep": dict(TIP, end="cad", delta=0.06, ep=True)}
 
 
 def case(name, slope=0.0, end="front", **kw):

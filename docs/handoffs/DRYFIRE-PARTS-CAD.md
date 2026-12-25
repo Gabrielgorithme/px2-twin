@@ -1,18 +1,16 @@
 # DRYFIRE-PARTS-CAD: the slim cable mount, its knob and M8 screw are in his CAD
 
-## Result (session 1, 2026-12-25)
+## Result (session 2, 2026-12-25; the CAD is as session 1 saved it)
 Status: ready.
-- **Saved in his CAD:** `Tensioner`, `CableKnob`, new `Fasteners/M8` (shoulder screw, washer, nut), `A. Handles`, `PX2`. 0 rebuild errors and 0 warnings after a rebuild in Load and Preload, read back from disk. No other file changed.
-- **Backup:** `C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-25_CAD-RESYNC-LAST_run2.zip`.
-- **Shape = what was solved:** the drawn arm's own export was solved again, because its edge ends differ from `Tensioner_slim.step` by up to 1.1 mm (edge breaks only). The saved file against that export: 0.000 mm.
-- **5050 N dry fire (simulated on assumed loads): worst spot u 0.81**, the middle pocket's corner, 372 MPa on the finest mesh; slot edge 0.79, rear corner 0.75, arm's front edge 0.70. Target 0.85.
-- These are on the high side: that mesh's uneven groove also pulls the arm down by 30 N, where the real cable climbs 0.10 deg (9 N up). The fine whole mesh pulls 20 N up and gives 307 at the rear corner; both come to 322 to 323 at 0 N. A cable pulling 1 deg *down* (88 N more) would put that corner at 422 MPa (u 0.92), so the groove's height matters.
-- Lower right clamp back in place: 7.85 mm at all four corners, Load and Preload.
-- **Open point, for the coordinator: only with the knob at the front end of its take-up slot, as drawn.** Moved back to take up a long cable, the same dry fire loads the plate's
-  middle and rear corner harder: pocket 418 MPa 1 mm back, 462 (yield 460) 2 mm back, 814 at the rear end; target passed from about 0.4 mm. The arm alone, linear, scaled (12 % off the
-  contact solve at the front). A real shortfall of ledger #28 for a used slot, not solved before. Meanwhile set the cable's length by twisting (0.49 mm a turn, `BUILD-STRINGS`), knob at the front.
+- **Saved in his CAD:** `Tensioner`, `CableKnob`, new `Fasteners/M8`, `A. Handles`, `PX2`: 0 errors, 0 warnings, read back from disk. Backup: `C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-25_CAD-RESYNC-LAST_run2.zip`.
+- **Shape = what was solved:** saved file against the solved export 0.000 mm.
+- **His CAD has the knob 0.53 mm back from the slot's front end; the whole contact solves have it at the front end.** Both, at 5050 N (simulated on assumed loads):
+  - **CAD place:** pocket corner **368 to 377 MPa, u 0.82** (target 0.85) with the cable's real pull, 9 N up. With the 30 N down of the coarse solve it is 396, u 0.86: a miss. The target is passed from 19 N (0.2 deg) down, or from 0.87 mm back.
+  - **Front end:** slot edge 362, u 0.79; pocket 344 to 353, u 0.77.
+- **Miss at the CAD place: "no yield" (ledger 28).** If the screw holds there (9.6 kN clamp), its shoulder presses a line mark into the slot's outer side wall: 1.2 % strain at worst, 1 mm3 of metal, about 0.4 mm deep (one density). Nothing there is in tension over 277 MPa. At 5.3 kN clamp the screw slides 0.5 mm to the front end instead. At the front end there is no such mark.
+- **`docs/strings/BUILD_STRINGS.md` sections 4 and 6 still tell him to slide the knob back for a long cable (2 mm of cable = 2.6 mm of slot). By this branch's numbers that puts the pocket over yield in a dry fire: 482 to 494 MPa against 460.** Not changed here. Twist is no way out: that sheet gives 3 turns and calls "far over 4" too much.
 
-Check first: `docs/cad/DRYFIRE-PARTS-CAD/CHANGE_LOG.md` (sketch, edit and patch tables), `drawn_sub.json` (second meshes), the 1.6 mm hole's reason.
+Check first: `real_pull()` in `drawn_sub.py`; `tip_*` rows of `drawn.json`.
 
 ## Numbers
 | Quantity | Value | Limit / target | u | Label | Source file |
@@ -20,14 +18,20 @@ Check first: `docs/cad/DRYFIRE-PARTS-CAD/CHANGE_LOG.md` (sketch, edit and patch 
 | Saved Tensioner against the solved export | 0.000 mm | 0.02 | - | measured in CAD | `compare.py` |
 | Saved CableKnob against its export; export against the solved knob | 0.000; 0.011 mm | 0.02 | - | measured in CAD | same |
 | Height; mass, mount / knob | 14.0 mm; 74.7 / 1.80 g | 14.5 | - | measured in CAD | `data/cad_snapshots/2026-12-25_DRYFIRE-PARTS-CAD.json` |
-| Slot edge, 5050 N | 362 / 360 MPa | 391 (0.85), 460 yield | 0.79 | simulated, two densities | `docs/dryfire/parts/drawn.json` |
-| Middle pocket's corner | 341 / 363 / 372 MPa | 391 | 0.81 | simulated, last two 2.5 % apart | `drawn_sub.json` |
-| Rear corner, top edge | 347 / 347 / 347; whole fine mesh 307 | 391 | 0.75 | simulated, converged; the 307 is the 50 N of vertical pull between the meshes | same |
-| Arm's front edge at the root | 322 / 322 / 323 | 391 | 0.70 | simulated, converged | same |
+| Slot edge, 5050 N, knob at the front end | 362 / 360 MPa | 391 (0.85), 460 yield | 0.79 | simulated, two densities | `docs/dryfire/parts/drawn.json` |
+| Slot edge, CAD place, tension side: screw slides / holds | 334 / 277 (same model at the front end: 364) | 391 | 0.73 / 0.60 | simulated, arm's end alone in contact, one density | same, `tip_cad`, `tip_cad_tight`, `tip_front` |
+| Slot side wall under the shoulder, CAD place, screw holds | 1.2 % plastic strain, 1.0 mm3 over 0.02 % | no yield (ledger 28) | over | simulated, elastic-plastic (curve assumed), one density | same, `tip_cad_tight_ep` |
+| Middle pocket's corner, front end, as solved (30 N down / 20 N up) | 372 / 339 | 391 | 0.81 / 0.74 | simulated, submodels, last two meshes within 3 % | `drawn_sub.json` |
+| **Same, CAD place, 9 N up** | **377 / 368** (from either solve) | 391 | **0.82** | simulated, arm alone, scaled to the contact solves | same, `real pull` |
+| Same, CAD place, 0 / 30 / 88 N down | 381 / 396 / 426 | 391; 460 yield | 0.83 / 0.86 / 0.93 | same | same |
+| Same, 1 / 2 / 3.13 mm back, 9 N up | 397 / 439 / 494 | 391; 460 | 0.86 / 0.96 / 1.07 | same | same |
+| Rear corner, top edge, front end (30 N down / 20 N up) | 347 / 307 | 391 | 0.75 / 0.67 | simulated, submodels, converged | same |
+| Same, CAD place, 9 N up / 30 N down | 335 / 361 | 391 | 0.73 / 0.78 | simulated, arm alone, scaled | same |
+| Arm's front edge at the root, front end (lower at the CAD place) | 323 / 318 | 391 | 0.70 | simulated, converged | same |
 | Knob, groove; screw, thread core | 267 / 268; 399 / 425 MPa | 391; 1080 | 0.58; 0.39 | simulated, two densities | `drawn.json` |
-| Pocket at 5350 N (worst case), scaled | 394, on the high side as above | 460 | 0.86 | hand scaling of the 5050 N solve | - |
-| Slot edge at 5350 N | 386 | 460 | 0.84 | simulated on `w13`, one density | `tens.json` w13_5350 |
-| Pocket / rear corner, knob 0, 1, 2, 7.2 (bend), 12 mm (rear end) back | 372, 418, 462, 683, 814 / 347, 364, 387, 513, 608 MPa | 391; 460 yield | 0.81 to 1.77 | simulated, arm alone, linear, one density, scaled | `drawn_sub.json` |
+| Pocket at 5350 N, 9 N up: front end / CAD place | 373 / 400 | 460 (391 target) | 0.81 / 0.87 | hand scaling from 5050 N | - |
+| Slot edge at 5350 N, front end | 386 | 460 | 0.84 | simulated on `w13`, one density | `tens.json` w13_5350 |
+| Pocket / rear corner, knob at the bend / the rear end, 30 N down | 683, 814 / 513, 608 MPa | 460 yield | 1.48, 1.77 | simulated, arm alone, scaled | `drawn_sub.json` |
 | Climb of the cable from knob to cam | 0.10 deg, 9 N | - | - | measured in CAD | `drawn_sub.json` |
 | Safety button to the arm | 2.50 mm | aim 2 | - | measured in CAD | change log |
 | Axle to clamp origin, four corners | 7.85 mm | 7.85 | - | measured in CAD | snapshot |
@@ -43,9 +47,14 @@ Old against new: `docs/cad/DRYFIRE-PARTS-CAD/old_new.png`; the table is in the c
 - 2026-12-25 Decided: M8 parts as new files made from his M6 ones; the M6 files stay.
 - 2026-12-25 Decided: clamp group corrected in PX2 (rigid, then flexible), not in `MirrorA. Cam`; why: it was right there already.
 - 2026-12-25 Decided: the drawn cables are left to CAD-RESYNC-MOUNT or a string task; why: outside this task's parts; CAD-RESYNC-MOUNT takes the cable's new end point into the twin.
-- 2026-12-25 Decided: save the approved shape although a used take-up slot is not covered; why: it is stronger than the part it replaces at today's place and he approved it; a new shape needs its own proof and his look.
+- 2026-12-25 Decided: keep the approved shape saved, although it is proved only near the slot's front: pocket u 0.82 at his CAD's knob place, 0.77 at the front end, target passed from 0.87 mm back, yield from about 2.4 mm; why: he approved it; a stronger plate needs its own proof and his look.
+- 2026-12-25 Decided: judge the CAD place on the cable's real pull (9 N up, measured in CAD) and show the 30 N down beside it; why: the 30 N comes from the coarse mesh's groove, not from the cable. The solve that pulls 20 N up gives the same answer within 3 %.
+- 2026-12-25 Decided: the knob is not moved in the CAD; why: at the front end the mark goes and the pocket gains, but the slot can then give nothing back to a short cable (0.4 mm today). For the coordinator, with the string sheet.
+- 2026-12-25 Decided: arm's end solved here instead of the whole arm on Winder; why: Winder's long lane was taken; at the front end it reads 364 against the whole model's 362.
 
 ## Limits of this
-- Not finished: the contact solve with the knob at the slot's rear end (`drawn_rear`: solving on Winder since 16:06, cache key `c3c6ae27e3ff50aa`; `python -m docs.dryfire.parts.drawn drawn_rear` reads it once done) and at 5350 N; the arm-alone solve and scaling stand in.
+- The whole arm in contact is not solved at the CAD place, nor the drawn part at 5350 N. `drawn_rear` (rear end) is still on Winder, but the process waiting for it has ended: `tools/fe` would solve it again, not read it.
+- **No tightening torque is set for the M8 screw.** The sheet's 5.4-6.0 N m is the old M6's. The clamp decides whether the screw slides or marks the wall.
+- If the screw slides 0.5 mm in a dry fire, the cable is about 0.4 mm slack afterwards: look at the knob's place then.
 - `MirrorA. Cam` sits rolled by 0.14 deg in Preload, as before: the left side has the mate `ClampRollPreload`, the right side none. Not touched.
 - The cable's 1 mm higher end and 2.4 mm longer path are not in the twin yet: CAD-RESYNC-MOUNT.
