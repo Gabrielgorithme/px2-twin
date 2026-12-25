@@ -46,6 +46,6 @@ Old against new: `docs/cad/DRYFIRE-PARTS-CAD/old_new.png`; the table is in the c
 - 2026-12-25 Decided: save the approved shape although a used take-up slot is not covered; why: it is stronger than the part it replaces at today's place and he approved it; a new shape needs its own proof and his look.
 
 ## Limits of this
-- Not run: the contact solve with the knob at the slot's rear end (`drawn_rear`, stopped in Winder's queue for time) and at 5350 N; the arm-alone solve and scaling stand in.
+- Not finished: the contact solve with the knob at the slot's rear end (`drawn_rear`: solving on Winder since 16:06, cache key `c3c6ae27e3ff50aa`; `python -m docs.dryfire.parts.drawn drawn_rear` reads it once done) and at 5350 N; the arm-alone solve and scaling stand in.
 - `MirrorA. Cam` sits rolled by 0.14 deg in Preload, as before: the left side has the mate `ClampRollPreload`, the right side none. Not touched.
 - The cable's 1 mm higher end and 2.4 mm longer path are not in the twin yet: CAD-RESYNC-MOUNT.
