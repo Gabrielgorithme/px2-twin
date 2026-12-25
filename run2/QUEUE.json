@@ -2562,7 +2562,7 @@
    "dep_reason": {
     "DRYFIRE-COUNT": "its model and results"
    },
-   "tests": "tests/test_line_endings.py",
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
    "title": "The string's real peak in a dry fire, with the bolt guide in its way",
    "spec": "run2/specs/STRING-SWING.md",
    "acceptance": [
