@@ -1,0 +1,92 @@
+{
+ "label": "Simulated on assumed inputs. Margin: least wall left beside the lifted bolt over the 1.35 mm guideline, less 0.05 mm machining.",
+ "E_limbs_only_J": 15.690613232477311,
+ "E_with_strings_J": 16.08627898366587,
+ "wall_top_mm": 1.9788048861609013,
+ "rows": [
+  {
+   "case": "design",
+   "bolt": "B190",
+   "limbs_only": {
+    "v_mps": 45.66831630499754,
+    "nose_lift_mm": 0.17606393959509248,
+    "margin_after_0.05_mm": 0.42007263678807255
+   },
+   "with_strings": {
+    "v_mps": 46.04822038602589,
+    "nose_lift_mm": 0.1785328184106767,
+    "margin_after_0.05_mm": 0.4178494810781664
+   }
+  },
+  {
+   "case": "design",
+   "bolt": "B190-short",
+   "limbs_only": {
+    "v_mps": 45.66313911918166,
+    "nose_lift_mm": 0.33971368232775845,
+    "margin_after_0.05_mm": 0.2727742074858191
+   },
+   "with_strings": {
+    "v_mps": 46.04301415775889,
+    "nose_lift_mm": 0.34116312078796085,
+    "margin_after_0.05_mm": 0.27152781248119445
+   }
+  },
+  {
+   "case": "design",
+   "bolt": "B250",
+   "limbs_only": {
+    "v_mps": 41.05569348060415,
+    "nose_lift_mm": 0.2719562677819418,
+    "margin_after_0.05_mm": 0.33354344018974863
+   },
+   "with_strings": {
+    "v_mps": 41.39834035304318,
+    "nose_lift_mm": 0.2756542671366695,
+    "margin_after_0.05_mm": 0.3302253355511254
+   }
+  },
+  {
+   "case": "design",
+   "bolt": "B400",
+   "limbs_only": {
+    "v_mps": 33.595609474273665,
+    "nose_lift_mm": 0.31663378632766026,
+    "margin_after_0.05_mm": 0.2930126189856835
+   },
+   "with_strings": {
+    "v_mps": 33.911652770474156,
+    "nose_lift_mm": 0.3225164650523844,
+    "margin_after_0.05_mm": 0.287596368061051
+   }
+  },
+  {
+   "case": "regression",
+   "bolt": "B154",
+   "limbs_only": {
+    "v_mps": 49.26079916921514,
+    "nose_lift_mm": 0.35161232138134224,
+    "margin_after_0.05_mm": 0.26223558531993724
+   },
+   "with_strings": {
+    "v_mps": 49.661925805372334,
+    "nose_lift_mm": 0.35140412892881656,
+    "margin_after_0.05_mm": 0.2625276877934957
+   }
+  },
+  {
+   "case": "string 24.93 at latch",
+   "bolt": "B190-short",
+   "limbs_only": {
+    "v_mps": 45.66450590212475,
+    "nose_lift_mm": 0.3816218851077835,
+    "margin_after_0.05_mm": 0.23482943653369964
+   },
+   "with_strings": {
+    "v_mps": 46.044375810802244,
+    "nose_lift_mm": 0.38245514222800736,
+    "margin_after_0.05_mm": 0.23415450977467095
+   }
+  }
+ ]
+}
