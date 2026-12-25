@@ -99,7 +99,8 @@ Measure on the same pins under a **light load: string 3 kg, cable 8 kg** (their 
 
 All (5) [S]. Wider than when new: the cords have grown. Correct the cables first, on the Tensioner.
 - **Knob screw (M8, 12.9): 10 N·m, on the nut, the head held with its key** (11) [A]. Thread dry or with a drop of the blue threadlocker, no grease. The hole holds the knob, the nut only keeps the joint quiet.
-- **A dry fire may break a cable:** it pulls about 5050 N [S], 1.06 times the 4777 N assumed for the knob eye (1) [A]; the other estimate, 7200 N [A], would hold (8). Only a break test can tell. After a dry fire, look for broken strands and measure both lengths again.
+- **Replace the string and both cables every 500 shots or once a year, and after every dry fire** [A]. That one set lasts 5000 shots has not been shown (STRING-SWING).
+- **A dry fire may break a cable:** it pulls about 5050 N [S], 1.06 times the 4777 N assumed for the knob eye (1) [A]; the other estimate, 7200 N [A], would hold (8). Only a break test can tell. After a dry fire, look for broken strands, then fit a new set all the same.
 - Don't leave it cocked: the cord creeps under a held load (1).
 
 ## 7. If you skip a step
