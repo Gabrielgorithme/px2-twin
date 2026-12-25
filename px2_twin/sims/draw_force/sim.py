@@ -113,6 +113,15 @@ def _tangent_from_dir_cam(p_cam: np.ndarray, s_cum: np.ndarray, tau_cam: np.ndar
     return i, float(s_wrap), t
 
 
+def _nock_wrap_angle(u: np.ndarray) -> float:
+    """Signed wrap (rad) of the string on the nock or nut arc; u: unit direction from the cam to the nock, the string
+    leaves the centre line along +-y. Positive with the nock drawn behind the straight line (u_x < 0), 0 on it, negative
+    in front of it: there the tangent point sits past the centre line, that much of the free span is the other half's,
+    so the arc comes off the length. Until DRYFIRE-SIGN (12-24) it was added on both sides (acos alone)."""
+    a = math.acos(float(np.clip(-u[1], -1.0, 1.0)))
+    return -a if u[0] > 0.0 else a
+
+
 def _primary_wrap(
     p1: np.ndarray,
     s1: np.ndarray,
@@ -151,8 +160,7 @@ def _primary_wrap(
         _, span, s_wrap, u_cam, t_cam = hit
         u = np.array([u_cam[0] * c - u_cam[1] * s, u_cam[0] * s + u_cam[1] * c], dtype=float)
         t = np.array([axle[0] + t_cam[0] * c - t_cam[1] * s, axle[1] + t_cam[0] * s + t_cam[1] * c], dtype=float)
-    beta = math.acos(float(np.clip(-u[1], -1.0, 1.0)))
-    return dict(L=float(pin_y + pin_r * beta + span + s_wrap), u=u, t=t, span=span)
+    return dict(L=float(pin_y + pin_r * _nock_wrap_angle(u) + span + s_wrap), u=u, t=t, span=span)
 
 
 def _secondary_wrap(
@@ -213,7 +221,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.6.0"  # DRAW-STRETCH: stretch argument (strings that stretch, stretch.py), default None bit-identical. 1.5.0 STR-SEAT: seat arc radius per holder (kink_r, points_seat, hook_seat arguments, px2_twin.core.string_seat); defaults bit-identical; kink_r_mm fields added. 1.4.0 STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
+    version = "1.6.1"  # DRYFIRE-SIGN: nock arc signed in front of the straight line (no drawn state changes). 1.6.0 DRAW-STRETCH: stretch argument (strings that stretch, stretch.py), default None bit-identical. 1.5.0 STR-SEAT: seat arc radius per holder (kink_r, points_seat, hook_seat arguments, px2_twin.core.string_seat); defaults bit-identical; kink_r_mm fields added. 1.4.0 STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
@@ -1114,7 +1122,7 @@ def twin_root_option() -> RootOption:
 def limb_frame_cad(design: DesignSpec, cad: CadSnapshot) -> CadSnapshot:
     """LIMB-TWIN: the snapshot in the limb frame draw_force solves for this design, for the mass models placed on
     draw_force's poses (shot_energy, bolt, shot_dynamics). With limbs_strings.root_model 'crown_tpu' draw_force runs on
-    the CAD tip grip (TipGrip: free 212, axle (10, 7.76)), so its free-length end, from which the tip-rest CoM and the
+    the CAD tip grip (TipGrip: free 212, axle (10, 7.86)), so its free-length end, from which the tip-rest CoM and the
     rigid limb tip are measured, is 30 mm further along the limb than the snapshot's (free 182, axle (40, 7.76)): the
     same parts, the same axle, measured from the end draw_force really has. 'rigid': the snapshot unchanged."""
     if getattr(design.limbs_strings, "root_model", "rigid") != "crown_tpu":

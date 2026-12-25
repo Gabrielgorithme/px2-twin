@@ -1,0 +1,112 @@
+{
+ "c1": {
+  "label": "geometry; cord poses simulated",
+  "new_metal_points": 14735,
+  "gaps": {
+   "string eye": {
+    "gap_mm": 0.0,
+    "cord": [
+     9.23,
+     5.93,
+     2.02
+    ],
+    "metal": [
+     9.22,
+     5.93,
+     0.6
+    ]
+   },
+   "string from its eye to the dead end": {
+    "gap_mm": 0.231,
+    "cord": [
+     10.73,
+     -18.59,
+     2.02
+    ],
+    "metal": [
+     9.78,
+     -18.51,
+     0.67
+    ]
+   },
+   "cable eye": {
+    "gap_mm": 0.207,
+    "cord": [
+     -3.44,
+     15.07,
+     -2.1
+    ],
+    "metal": [
+     -4.43,
+     16.14,
+     -1.91
+    ]
+   },
+   "cable from its eye to the hub": {
+    "gap_mm": 0.239,
+    "cord": [
+     -10.25,
+     4.5,
+     -2.1
+    ],
+    "metal": [
+     -10.28,
+     4.48,
+     -0.6
+    ]
+   },
+   "free string, shot": {
+    "gap_mm": 0.368,
+    "cord": [
+     -2.63,
+     27.89,
+     2.23
+    ],
+    "metal": [
+     -2.98,
+     26.42,
+     3.19
+    ]
+   },
+   "free cable, shot": {
+    "gap_mm": 0.205,
+    "cord": [
+     8.11,
+     -7.57,
+     -1.99
+    ],
+    "metal": [
+     7.33,
+     -6.33,
+     -1.88
+    ]
+   },
+   "free string, dry": {
+    "gap_mm": 0.368,
+    "cord": [
+     -2.63,
+     27.89,
+     2.23
+    ],
+    "metal": [
+     -2.98,
+     26.42,
+     3.19
+    ]
+   },
+   "free cable, dry": {
+    "gap_mm": 0.205,
+    "cord": [
+     8.11,
+     -7.57,
+     -1.99
+    ],
+    "metal": [
+     7.33,
+     -6.33,
+     -1.88
+    ]
+   }
+  }
+ }
+}

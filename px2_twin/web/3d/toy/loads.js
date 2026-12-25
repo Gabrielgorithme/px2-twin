@@ -2,11 +2,11 @@
 //
 // Three pieces, each tested against the server (px2_twin/web/3d/test_toy_loads.py):
 //   1. the row formula, a port of px2_twin/effort/model.py row_value and px2_twin/twin/effort_timeline.py
-//      (sample_loads, _evaluate, _row_values): stress = k * |load|^n, u = stress / allowable, on the rows table the
-//      answer already ships (payload.effort.rows: k, n, load, allowable, display_allowable). Nothing here sets a k, an n
+//      (sample_loads, _evaluate, _row_values): stress = offset + k * |load|^n (offset absent = 0), u = stress / allowable, on the rows table the
+//      answer already ships (payload.effort.rows: k, n, offset, load, allowable, display_allowable). Nothing here sets a k, an n
 //      or an allowable. Fed a timeline sample's loads it gives the server's effort block at that sample (1e-9);
 //   2. which rows apply, from the CONTACT STATE (who holds the string, the latch, the trigger, the shot clock), not from
-//      a phase name: each row's validity (its `phases` as the server placed it) is one of five contact conditions
+//      a phase name: each row's validity (its `phases` as the server placed it) is one of six contact conditions
 //      (ROW_GROUPS), and applies(state) says which hold. stateOfSample() reads the contact state of any contract sample
 //      (a timeline sample or Play's live one); Play's own models give it directly (playState). Tested to pick the
 //      server's rows at every timeline sample;
@@ -80,7 +80,7 @@ export function rowValue(row, loads) {
       out.reason = `load '${row.load}' absent here`;
       return out;
     }
-    stress = Number(row.k) * Math.abs(val) ** Number(row.n);
+    stress = Number(row.offset ?? 0) + Number(row.k) * Math.abs(val) ** Number(row.n);
   }
   out.stress = stress;
   if (row.allowable === null || row.allowable === undefined) {
@@ -144,6 +144,8 @@ export function evaluate(E, loads, isOn) {
 export const ROW_GROUPS = [
   { group: "always", phases: ["return", "catch", "draw", "latch", "stow", "trigger_pull", "release", "launch", "after_shot"],
     when: "every state (the bow's loads: Tp, Ts, axle, clamp, limb strain)" },
+  { group: "shot", phases: ["launch", "after_shot"],
+    when: "the shot clock runs; a fatigue row (bolt_only) only when a bolt is shot, a dry fire is one event judged on yield" },
   { group: "cocking", phases: ["draw", "latch"],
     when: "the cocking stroke: the string on the carriage hooks (alone or shared with the nut), or the carriage inside the latch's travel window (closing, hand-over, pull-away); not after the string is released" },
   { group: "latched", phases: ["latch", "stow", "trigger_pull", "release"],
@@ -166,6 +168,7 @@ export function applies(st) {
   const onCarriage = st.holder === "hooks" || st.holder === "hooks+nut";
   return {
     always: true,
+    shot: !!st.shot,
     cocking: st.holder !== "free" && (onCarriage || st.inWindow),
     latched: !st.shot && (st.inWindow || st.nutHolds),
     trigger: !st.shot && st.nutHolds && st.pulled,
@@ -212,7 +215,7 @@ export function latchWindow(latchedSample) {
 // The rows that apply in a state: a predicate on a row.
 export function rowsOn(st) {
   const a = applies(st);
-  return (r) => a[rowGroup(r)];
+  return (r) => a[rowGroup(r)] && !(st.dry && r.bolt_only);
 }
 
 // ---------------------------------------------------------------------------------------------- 3. Play's loads

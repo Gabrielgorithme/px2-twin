@@ -286,6 +286,14 @@ def twin_run_info(build: str = DEFAULT_BUILD):
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
+@app.get("/api/twin/ranges")
+def twin_ranges(build: str = DEFAULT_BUILD):
+    """TWIN-RANGES: the likely range of each main output and the readings taken on the real bow (px2_twin/api/ranges.py)."""
+    from px2_twin.api.ranges import ranges
+
+    return ranges(build)
+
+
 @app.get("/api/twin/latch_geometry")
 def twin_latch_geometry(build: str = DEFAULT_BUILD):
     """TWIN-UI: the latch sim's 2D outlines of the build (nut, sear with the rings the nut meets, trigger); 202 while
@@ -316,6 +324,7 @@ def twin_toy_pack(build: str = DEFAULT_BUILD, part: str = "cocking", bolt_gr: st
     import px2_twin.toy.toy_trigger  # noqa: F401  (TOY-TRIG-REF: registers part=trigger)
     import px2_twin.toy.toy_trigger_loads  # noqa: F401  (TOY-TRIG: registers part=trigger_loads)
     import px2_twin.toy.toy_bolt_rail  # noqa: F401  (TOY-SHOT: registers part=bolt_rail)
+    import px2_twin.decock.decock  # noqa: F401  (PLAY-DECOCK: registers part=decock)
     from px2_twin.twin.toy_pack import ToyPackRefused, get_pack
 
     try:

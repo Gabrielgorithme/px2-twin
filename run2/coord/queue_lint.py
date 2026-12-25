@@ -8,6 +8,9 @@ Checks (open tasks only unless --all; "open" = not done in run2_state/state.json
   * error tests_missing: a path in `tests` (the part before "::"; options like --deselect skipped) that does not exist
     in the repository `--root` (default: the one this file is in) and is not listed in the task's `tests_new` (test
     files the task or one of its deps will create). run2.py parks such a task at dispatch too;
+  * error duplicate_key: a key written twice in one object (JSON keeps the last one silently: a second workers_live
+    was ignored in Run 3), wherever it is in the file;
+  * error tests_folder: a folder in an open task's `tests`, where a test file is expected (it would run every test in it);
   * dep_reason: a dependency between two tasks that do not use SolidWorks and share no path in `spec` or `tests`
     needs a `dep_reason` entry ({"DEP-ID": "why"}): 35 such pairs waited in Run 3 and then started right after their
     dependency merged (a01 F6). Paths that a quarter of the tasks share (DESIGN_LOCK.md, test_line_endings.py ...)
@@ -109,6 +112,32 @@ def lint(tasks: list[dict], done: set[str], all_tasks: bool = False) -> list[str
     return out
 
 
+def read_queue(path: str) -> tuple[dict, list[str]]:
+    """(the file's data as json.load gives it, an error line per key written twice in one object)."""
+    dup: list[str] = []
+
+    def pairs(rows: list) -> dict:
+        out: dict = {}
+        for k, v in rows:
+            if k in out:
+                near = next((f" (task {x[1]})" for x in rows if x[0] == "id"), "")
+                dup.append(f"duplicate_key: \"{k}\" is written twice in one object{near}: only the last one counts")
+            out[k] = v
+        return out
+    with open(path, encoding="utf-8") as f:
+        return json.load(f, object_pairs_hook=pairs), dup
+
+
+def folder_errors(tasks: list[dict], done: set[str], root: str, all_tasks: bool = False) -> list[str]:
+    out = []
+    for t in tasks:
+        for tok in str(t.get("tests") or "").split() if all_tasks or t["id"] not in done else ():
+            p = tok.split("::", 1)[0].replace("\\", "/")
+            if not tok.startswith("-") and p and (p.endswith("/") or os.path.isdir(os.path.join(root, *p.split("/")))):
+                out.append(f"tests_folder: {t['id']}: {p} is a folder: name the test files")
+    return out
+
+
 def lint_errors(tasks: list[dict], done: set[str], root: str, all_tasks: bool = False) -> list[str]:
     """Error lines beyond validate_queue's (pure but for the file checks under `root`)."""
     r2 = load_run2()
@@ -124,8 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--all", action="store_true", help="lint done tasks too")
     a = ap.parse_args(argv)
     try:
-        with open(a.queue, encoding="utf-8") as f:
-            data = json.load(f)
+        data, dup = read_queue(a.queue)
     except (OSError, ValueError) as exc:
         print(f"cannot read {a.queue}: {exc}")
         return 2
@@ -137,7 +165,8 @@ def main(argv: list[str] | None = None) -> int:
         pass        # no state: every task is open
     _settings, tasks, errs = load_run2().validate_queue(data)
     if not errs:
-        errs = lint_errors(tasks, done, a.root, a.all)
+        errs = lint_errors(tasks, done, a.root, a.all) + folder_errors(tasks, done, a.root, a.all)
+    errs = dup + errs
     for e in errs:
         print(f"error: {e}")
     if errs:

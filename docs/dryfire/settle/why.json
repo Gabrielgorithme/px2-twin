@@ -1,0 +1,61 @@
+{
+ "note": "DRYFIRE-SETTLE: why the older two models differ. The same dry fire (EA 313, damping 0.05, rigid supports) four ways: the two\nchanges the older model makes (cam tied to the limb; the cable's stretch lent to the string), alone and together. At the\ncable's peak the cam's moment balance is split into the string's share and the cam's own inertia. Reads the traces study.py\nleaves in scratch/settle; writes why.png and why.json.\n\n    python -m docs.dryfire.settle.why        (numba on PYTHONPATH, see README)",
+ "runs": {
+  "base": {
+   "cable_N": 4902,
+   "t_ms": 6.73,
+   "string_then_N": 560,
+   "cam_inertia_on_cable_N": 2924,
+   "cam_max_deg": 274.1,
+   "cam_swings_back_deg": 7.0
+  },
+  "soft string, cam free": {
+   "cable_N": 3811,
+   "t_ms": 6.89,
+   "string_then_N": 988,
+   "cam_inertia_on_cable_N": 985,
+   "cam_max_deg": 275.5,
+   "cam_swings_back_deg": 2.6
+  },
+  "cam tied, real cords": {
+   "cable_N": 7511,
+   "t_ms": 6.51,
+   "string_then_N": 3403,
+   "cam_inertia_on_cable_N": -1456,
+   "cam_max_deg": 276.2,
+   "cam_swings_back_deg": 0.0
+  },
+  "cam tied, soft string": {
+   "cable_N": 3751,
+   "t_ms": 6.65,
+   "string_then_N": 1665,
+   "cam_inertia_on_cable_N": -794,
+   "cam_max_deg": 279.7,
+   "cam_swings_back_deg": 0.0
+  },
+  "cam free, 50% of the cable's stretch in the string": {
+   "cable_N": 5101,
+   "t_ms": 6.78,
+   "string_then_N": 1217,
+   "cam_inertia_on_cable_N": 1530,
+   "cam_max_deg": 275.5,
+   "cam_swings_back_deg": 2.7
+  },
+  "cam free, 80% of the cable's stretch in the string": {
+   "cable_N": 4671,
+   "t_ms": 6.74,
+   "string_then_N": 1594,
+   "cam_inertia_on_cable_N": 159,
+   "cam_max_deg": 277.1,
+   "cam_swings_back_deg": 0.0
+  },
+  "cam free, 95% of the cable's stretch in the string": {
+   "cable_N": 4424,
+   "t_ms": 6.71,
+   "string_then_N": 1645,
+   "cam_inertia_on_cable_N": -376,
+   "cam_max_deg": 278.6,
+   "cam_swings_back_deg": 0.0
+  }
+ }
+}

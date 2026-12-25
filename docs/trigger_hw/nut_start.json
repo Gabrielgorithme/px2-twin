@@ -1,0 +1,97 @@
+{
+ "label": "simulated (latch_contact, rigid outlines)",
+ "harmless_from_deg": 28.0,
+ "rows": [
+  {
+   "start_deg": 33.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 0.0,
+   "squeezed": ""
+  },
+  {
+   "start_deg": 30.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 0.0,
+   "squeezed": ""
+  },
+  {
+   "start_deg": 28.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 0.0,
+   "squeezed": ""
+  },
+  {
+   "start_deg": 27.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 2.333,
+   "squeezed": "string squeezed between nut and slider"
+  },
+  {
+   "start_deg": 26.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 2.333,
+   "squeezed": "string squeezed between nut and slider"
+  },
+  {
+   "start_deg": 25.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 2.333,
+   "squeezed": "string squeezed between nut and slider"
+  },
+  {
+   "start_deg": 24.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 2.333,
+   "squeezed": "string squeezed between nut and slider"
+  },
+  {
+   "start_deg": 22.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 2.333,
+   "squeezed": "string squeezed between nut and slider"
+  },
+  {
+   "start_deg": 20.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 2.333,
+   "squeezed": "string squeezed between nut and slider"
+  },
+  {
+   "start_deg": 10.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 2.333,
+   "squeezed": "string squeezed between nut and slider"
+  },
+  {
+   "start_deg": 6.0,
+   "closer": "drawn",
+   "sim_latched": true,
+   "squeeze_mm": 2.333,
+   "squeezed": "string squeezed between nut and slider"
+  },
+  {
+   "start_deg": 28.0,
+   "closer": "sim",
+   "sim_latched": true,
+   "squeeze_mm": 0.0,
+   "squeezed": ""
+  },
+  {
+   "start_deg": 27.0,
+   "closer": "sim",
+   "sim_latched": true,
+   "squeeze_mm": 2.359,
+   "squeezed": "string squeezed between nut and slider"
+  }
+ ]
+}

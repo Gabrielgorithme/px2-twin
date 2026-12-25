@@ -1,0 +1,235 @@
+{
+ "labels": "stop angles computed from CAD; break simulated (2D, mu 0.05); bands assumed",
+ "step": "TriggerLeft.step",
+ "free_from_drawn_pose_deg": {
+  "old": [
+   -1.4980765759945038,
+   1.8737267032265423
+  ],
+  "new": [
+   -1.8091341957450027,
+   1.2907238334417122
+  ]
+ },
+ "wall_pocket_to_nearest_edge_mm_x_y": {
+  "old": {
+   "z -4.0": [
+    1.693,
+    9.916,
+    2.916
+   ],
+   "z -2.625": [
+    1.693,
+    9.919,
+    2.907
+   ],
+   "z -1.0": [
+    1.693,
+    9.917,
+    2.914
+   ]
+  },
+  "new": {
+   "z -4.0": [
+    1.622,
+    9.937,
+    2.844
+   ],
+   "z -2.625": [
+    1.622,
+    9.936,
+    2.849
+   ],
+   "z -1.0": [
+    1.622,
+    9.937,
+    2.843
+   ]
+  }
+ },
+ "mesh_volume_mm3": [
+  3396.966847718451,
+  3395.0433855107963
+ ],
+ "changed_section": {
+  "area_added_mm2": 0.0326,
+  "area_removed_mm2": 0.3989,
+  "farthest_change_from_bolt_mm": 2.207
+ },
+ "band_0.05": {
+  "position_band_mm": 0.05,
+  "stop_abs_deg": 0.49,
+  "stop_abs_SAFE-NEW_stack_deg": 1.36,
+  "stop_abs_own_features_worst_deg": 2.11,
+  "331N": {
+   "break_abs_nominal_deg": 2.81,
+   "break_abs_corner_deg": 2.33,
+   "nominal": 2.32,
+   "SAFE-NEW_stack_nominal_break": 1.45,
+   "own_features_worst": 0.7,
+   "everything_worst": -0.31
+  },
+  "408N": {
+   "break_abs_nominal_deg": 2.62,
+   "break_abs_corner_deg": 2.15,
+   "nominal": 2.13,
+   "SAFE-NEW_stack_nominal_break": 1.26,
+   "own_features_worst": 0.5,
+   "everything_worst": -0.49,
+   "worst_of_28_draws_own_features_worst": [
+    0.02,
+    "sh10"
+   ],
+   "random_builds": {
+    "n": 100000,
+    "median": 2.15,
+    "p1": 1.04,
+    "p0.1": 0.75,
+    "least": 0.3,
+    "share_below_0": 0.0,
+    "share_below_0.85": 0.00244,
+    "share_safe_too_narrow": 0.0,
+    "share_safe_refuses_by_angle": 0.00241
+   }
+  },
+  "517N": {
+   "break_abs_nominal_deg": 2.45,
+   "break_abs_corner_deg": 1.99,
+   "nominal": 1.96,
+   "SAFE-NEW_stack_nominal_break": 1.09,
+   "own_features_worst": 0.34,
+   "everything_worst": -0.64,
+   "worst_of_28_draws_own_features_worst": [
+    -0.15,
+    "sh10"
+   ],
+   "random_builds": {
+    "n": 100000,
+    "median": 1.98,
+    "p1": 0.88,
+    "p0.1": 0.59,
+    "least": 0.13,
+    "share_below_0": 0.0,
+    "share_below_0.85": 0.00838,
+    "share_safe_too_narrow": 0.0,
+    "share_safe_refuses_by_angle": 0.00241
+   }
+  },
+  "600N": {
+   "break_abs_nominal_deg": 2.37,
+   "break_abs_corner_deg": 1.92,
+   "nominal": 1.88,
+   "SAFE-NEW_stack_nominal_break": 1.01,
+   "own_features_worst": 0.26,
+   "everything_worst": -0.72
+  },
+  "safe_engages": {
+   "window_abs_deg": [
+    -2.61,
+    0.49
+   ],
+   "all_worst": {
+    "across_mm": -0.028,
+    "stop_side_deg": -0.43,
+    "closed_side_deg": -0.26
+   }
+  },
+  "travel_at_groove_from_set_rest_mm": {
+   "nominal": 0.76,
+   "own_features_worst": 1.58
+  }
+ },
+ "largest_margin_difference_from_SAFE-REAL_deg_0.05": [
+  0.010000000000000009,
+  "600N",
+  "own_features_worst"
+ ],
+ "band_0.1": {
+  "position_band_mm": 0.1,
+  "stop_abs_deg": 0.49,
+  "stop_abs_SAFE-NEW_stack_deg": 2.21,
+  "stop_abs_own_features_worst_deg": 2.83,
+  "331N": {
+   "break_abs_nominal_deg": 2.81,
+   "break_abs_corner_deg": 2.33,
+   "nominal": 2.32,
+   "SAFE-NEW_stack_nominal_break": 0.6,
+   "own_features_worst": -0.02,
+   "everything_worst": -1.23
+  },
+  "408N": {
+   "break_abs_nominal_deg": 2.62,
+   "break_abs_corner_deg": 2.15,
+   "nominal": 2.13,
+   "SAFE-NEW_stack_nominal_break": 0.41,
+   "own_features_worst": -0.21,
+   "everything_worst": -1.41,
+   "worst_of_28_draws_own_features_worst": [
+    -0.66,
+    "sh13"
+   ],
+   "random_builds": {
+    "n": 100000,
+    "median": 2.39,
+    "p1": 0.51,
+    "p0.1": 0.07,
+    "least": -0.51,
+    "share_below_0": 0.0005217483895011446,
+    "share_below_0.85": 0.03449928126497365,
+    "share_safe_too_narrow": 0.06085,
+    "share_safe_refuses_by_angle": 0.12640153330138956
+   }
+  },
+  "517N": {
+   "break_abs_nominal_deg": 2.45,
+   "break_abs_corner_deg": 1.99,
+   "nominal": 1.96,
+   "SAFE-NEW_stack_nominal_break": 0.24,
+   "own_features_worst": -0.38,
+   "everything_worst": -1.56,
+   "worst_of_28_draws_own_features_worst": [
+    -0.82,
+    "sh13"
+   ],
+   "random_builds": {
+    "n": 100000,
+    "median": 2.23,
+    "p1": 0.34,
+    "p0.1": -0.09,
+    "least": -0.67,
+    "share_below_0": 0.0017143161369323325,
+    "share_below_0.85": 0.05459191822392589,
+    "share_safe_too_narrow": 0.06085,
+    "share_safe_refuses_by_angle": 0.12640153330138956
+   }
+  },
+  "600N": {
+   "break_abs_nominal_deg": 2.37,
+   "break_abs_corner_deg": 1.92,
+   "nominal": 1.88,
+   "SAFE-NEW_stack_nominal_break": 0.16,
+   "own_features_worst": -0.46,
+   "everything_worst": -1.64
+  },
+  "safe_engages": {
+   "window_abs_deg": [
+    -2.61,
+    0.49
+   ],
+   "all_worst": {
+    "across_mm": -0.128,
+    "stop_side_deg": -1.3,
+    "closed_side_deg": -1.13
+   }
+  },
+  "travel_at_groove_from_set_rest_mm": {
+   "nominal": 0.76,
+   "own_features_worst": 1.94
+  }
+ },
+ "largest_margin_difference_from_SAFE-REAL_deg_0.1": [
+  0.010000000000000009,
+  "517N",
+  "everything_worst"
+ ]
+}

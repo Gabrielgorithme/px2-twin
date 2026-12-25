@@ -1,0 +1,653 @@
+{
+ "task": "BOLT-GUIDE-WALL-CAD",
+ "made": "2026-12-23T06:02:21",
+ "script": "edit.py",
+ "script_sha256": "3317b691f6e3f55a95634a71d66a1a2677167db6b6ec38edb3179313842a0a0c",
+ "sw_half_sha256": "b843d33d97a325fc0be606e0483f47ff1dca7a61d1c791e6963810e6bad8c3d8",
+ "edits": [
+  "Components/BoltGuide.SLDPRT"
+ ],
+ "start": {
+  "Components/BoltGuide.SLDPRT": "4c4dbd6bd02827dba8e491ed621ad82f08a5a22c2f0255dfb94fd7ebb3c96bf0"
+ },
+ "job_dir": "C:/PX2work/sw_jobs/BOLT-GUIDE-WALL-CAD/r_20261223_060147",
+ "ok": true,
+ "why": [],
+ "saved": [
+  "Components/BoltGuide.SLDPRT"
+ ],
+ "revision": "33.5.0",
+ "files": {
+  "Components/BoltGuide.SLDPRT": {
+   "changes": {
+    "dims": {
+     "D4@Sketch1@BoltGuide.Part": [
+      1.78,
+      1.98
+     ]
+    },
+    "volume_mm3": [
+     3139.071,
+     3139.865
+    ],
+    "mass_g": [
+     8.4755,
+     8.4776
+    ],
+    "box_mm": [
+     [
+      0.96,
+      -3.9,
+      -2.68,
+      161.430754,
+      3.9,
+      1.78
+     ],
+     [
+      0.96,
+      -3.9,
+      -2.68,
+      161.430754,
+      3.9,
+      1.98
+     ]
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "6061-T6 (SS)": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "Sketch1": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Extrude1": [
+      "Extrusion",
+      false
+     ],
+     "Sketch_Lugs": [
+      "ProfileFeature",
+      false
+     ],
+     "Boss-Lugs": [
+      "ICE",
+      false
+     ],
+     "Sketch_ZoneA": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-ZoneA": [
+      "ICE",
+      false
+     ],
+     "Sketch_LugReliefs": [
+      "ProfileFeature",
+      false
+     ],
+     "Cut-LugReliefs": [
+      "ICE",
+      false
+     ],
+     "Sketch_RearArc": [
+      "ProfileFeature",
+      false
+     ],
+     "Fillet1": [
+      "Fillet",
+      false
+     ],
+     "Fillet2": [
+      "Fillet",
+      false
+     ],
+     "Fillet3": [
+      "Fillet",
+      false
+     ]
+    },
+    "dims": {
+     "D1@Sketch1@BoltGuide.Part": 3.0,
+     "D2@Sketch1@BoltGuide.Part": 6.8,
+     "D3@Sketch1@BoltGuide.Part": 2.68,
+     "D4@Sketch1@BoltGuide.Part": 1.98,
+     "D1@Boss-Extrude1@BoltGuide.Part": 160.5,
+     "D19@Boss-Extrude1@BoltGuide.Part": 0.96,
+     "D1@Sketch_Lugs@BoltGuide.Part": 3.05,
+     "D2@Sketch_Lugs@BoltGuide.Part": 2.6,
+     "D3@Sketch_Lugs@BoltGuide.Part": 3.05,
+     "D4@Sketch_Lugs@BoltGuide.Part": 2.18,
+     "D5@Sketch_Lugs@BoltGuide.Part": 2.68,
+     "D6@Sketch_Lugs@BoltGuide.Part": 6.0,
+     "D7@Sketch_Lugs@BoltGuide.Part": 131.4276,
+     "D1@Boss-Lugs@BoltGuide.Part": 7.8,
+     "D1@Sketch_ZoneA@BoltGuide.Part": 0.96,
+     "D3@Sketch_ZoneA@BoltGuide.Part": 2.2,
+     "D4@Sketch_ZoneA@BoltGuide.Part": 0.3,
+     "D5@Sketch_ZoneA@BoltGuide.Part": 0.15,
+     "D2@Sketch_ZoneA@BoltGuide.Part": 147.6,
+     "D6@Sketch_ZoneA@BoltGuide.Part": 20.0,
+     "D7@Sketch_ZoneA@BoltGuide.Part": 160.0,
+     "D8@Sketch_ZoneA@BoltGuide.Part": 5.0,
+     "D9@Sketch_ZoneA@BoltGuide.Part": 156.46,
+     "D10@Sketch_ZoneA@BoltGuide.Part": 3.22,
+     "D11@Sketch_ZoneA@BoltGuide.Part": 0.2,
+     "D12@Sketch_ZoneA@BoltGuide.Part": 162.46,
+     "D1@Sketch_LugReliefs@BoltGuide.Part": 3.55,
+     "D2@Sketch_LugReliefs@BoltGuide.Part": 3.4,
+     "D3@Sketch_LugReliefs@BoltGuide.Part": 4.475,
+     "D4@Sketch_LugReliefs@BoltGuide.Part": 3.55,
+     "D5@Sketch_LugReliefs@BoltGuide.Part": 3.4,
+     "D6@Sketch_LugReliefs@BoltGuide.Part": 4.475,
+     "D7@Sketch_LugReliefs@BoltGuide.Part": 3.55,
+     "D8@Sketch_LugReliefs@BoltGuide.Part": 3.4,
+     "D9@Sketch_LugReliefs@BoltGuide.Part": 7.525,
+     "D10@Sketch_LugReliefs@BoltGuide.Part": 3.55,
+     "D11@Sketch_LugReliefs@BoltGuide.Part": 3.4,
+     "D12@Sketch_LugReliefs@BoltGuide.Part": 7.525,
+     "D13@Sketch_LugReliefs@BoltGuide.Part": 3.55,
+     "D14@Sketch_LugReliefs@BoltGuide.Part": 3.4,
+     "D15@Sketch_LugReliefs@BoltGuide.Part": 135.9026,
+     "D16@Sketch_LugReliefs@BoltGuide.Part": 3.55,
+     "D17@Sketch_LugReliefs@BoltGuide.Part": 3.4,
+     "D18@Sketch_LugReliefs@BoltGuide.Part": 135.9026,
+     "D19@Sketch_LugReliefs@BoltGuide.Part": 3.55,
+     "D20@Sketch_LugReliefs@BoltGuide.Part": 3.4,
+     "D21@Sketch_LugReliefs@BoltGuide.Part": 138.9526,
+     "D22@Sketch_LugReliefs@BoltGuide.Part": 3.55,
+     "D23@Sketch_LugReliefs@BoltGuide.Part": 3.4,
+     "D24@Sketch_LugReliefs@BoltGuide.Part": 138.9526,
+     "D25@Sketch_LugReliefs@BoltGuide.Part": 0.6,
+     "D26@Sketch_LugReliefs@BoltGuide.Part": 1.2,
+     "D27@Sketch_LugReliefs@BoltGuide.Part": 1.2,
+     "D28@Sketch_LugReliefs@BoltGuide.Part": 1.2,
+     "D29@Sketch_LugReliefs@BoltGuide.Part": 1.2,
+     "D30@Sketch_LugReliefs@BoltGuide.Part": 1.2,
+     "D31@Sketch_LugReliefs@BoltGuide.Part": 1.2,
+     "D32@Sketch_LugReliefs@BoltGuide.Part": 1.2,
+     "D1@Sketch_RearArc@BoltGuide.Part": 4.68,
+     "D2@Sketch_RearArc@BoltGuide.Part": 2.25596,
+     "D3@Sketch_RearArc@BoltGuide.Part": 0.96,
+     "D4@Sketch_RearArc@BoltGuide.Part": 4.2,
+     "D5@Sketch_RearArc@BoltGuide.Part": 4.2,
+     "D6@Sketch_RearArc@BoltGuide.Part": 1.0,
+     "D1@Fillet1@BoltGuide.Part": 5.0,
+     "D1@Fillet2@BoltGuide.Part": 2.0,
+     "D1@Fillet3@BoltGuide.Part": 1.0
+    },
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 3139.865,
+    "mass_g": 8.4776,
+    "com_mm": [
+     81.4034,
+     0.0,
+     -1.2331
+    ],
+    "material": "6061-T6 (SS)",
+    "box_mm": [
+     0.96,
+     -3.9,
+     -2.68,
+     161.430754,
+     3.9,
+     1.98
+    ]
+   }
+  }
+ },
+ "edit_returned": {
+  "dims_changed": {
+   "D4@Sketch1@BoltGuide.Part": [
+    0.00178,
+    0.00198
+   ]
+  },
+  "n_dims": 67,
+  "volume_mm3": [
+   3139.071,
+   3139.865
+  ],
+  "before": {
+   "planes_angle_x0_x1_z0_z1_width": [
+    [
+     0.0,
+     0.96,
+     161.431,
+     -2.68,
+     -2.68,
+     7.8
+    ],
+    [
+     0.0,
+     4.475,
+     7.525,
+     -0.08,
+     -0.08,
+     0.5
+    ],
+    [
+     0.0,
+     4.475,
+     7.525,
+     -0.08,
+     -0.08,
+     0.5
+    ],
+    [
+     0.0,
+     135.903,
+     138.953,
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     0.0,
+     135.903,
+     138.953,
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     0.0,
+     152.96,
+     154.885,
+     1.78,
+     1.78,
+     0.659
+    ],
+    [
+     0.0,
+     152.96,
+     154.885,
+     1.78,
+     1.78,
+     0.659
+    ],
+    [
+     0.059,
+     1.961,
+     147.246,
+     0.15,
+     0.299,
+     2.462
+    ],
+    [
+     0.059,
+     1.961,
+     147.246,
+     0.15,
+     0.299,
+     2.462
+    ],
+    [
+     20.0,
+     147.932,
+     151.25,
+     0.271,
+     1.478,
+     2.154
+    ],
+    [
+     20.0,
+     147.932,
+     151.25,
+     0.271,
+     1.478,
+     2.154
+    ],
+    [
+     20.0,
+     156.595,
+     160.107,
+     0.2,
+     1.478,
+     2.323
+    ],
+    [
+     20.0,
+     156.595,
+     160.107,
+     0.2,
+     1.478,
+     2.323
+    ]
+   ],
+   "rounds_R_x_z_x0_x1": [
+    [
+     1.0,
+     1.96,
+     -0.701,
+     0.96,
+     2.016
+    ],
+    [
+     1.0,
+     1.96,
+     -0.701,
+     0.96,
+     2.016
+    ],
+    [
+     2.0,
+     147.248,
+     2.15,
+     147.246,
+     147.932
+    ],
+    [
+     2.0,
+     147.248,
+     2.15,
+     147.246,
+     147.932
+    ],
+    [
+     5.0,
+     152.96,
+     -3.22,
+     151.25,
+     152.96
+    ],
+    [
+     5.0,
+     152.96,
+     -3.22,
+     151.25,
+     152.96
+    ],
+    [
+     5.0,
+     154.885,
+     -3.22,
+     154.885,
+     156.595
+    ],
+    [
+     5.0,
+     154.885,
+     -3.22,
+     154.885,
+     156.595
+    ],
+    [
+     5.0,
+     156.46,
+     -3.22,
+     159.977,
+     161.431
+    ]
+   ]
+  },
+  "after": {
+   "planes_angle_x0_x1_z0_z1_width": [
+    [
+     0.0,
+     0.96,
+     161.431,
+     -2.68,
+     -2.68,
+     7.8
+    ],
+    [
+     0.0,
+     4.475,
+     7.525,
+     -0.08,
+     -0.08,
+     0.5
+    ],
+    [
+     0.0,
+     4.475,
+     7.525,
+     -0.08,
+     -0.08,
+     0.5
+    ],
+    [
+     0.0,
+     135.903,
+     138.953,
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     0.0,
+     135.903,
+     138.953,
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     0.0,
+     153.51,
+     154.335,
+     1.98,
+     1.98,
+     0.579
+    ],
+    [
+     0.0,
+     153.51,
+     154.335,
+     1.98,
+     1.98,
+     0.579
+    ],
+    [
+     0.059,
+     1.961,
+     147.246,
+     0.15,
+     0.299,
+     2.462
+    ],
+    [
+     0.059,
+     1.961,
+     147.246,
+     0.15,
+     0.299,
+     2.462
+    ],
+    [
+     20.0,
+     147.932,
+     151.799,
+     0.271,
+     1.678,
+     2.154
+    ],
+    [
+     20.0,
+     147.932,
+     151.799,
+     0.271,
+     1.678,
+     2.154
+    ],
+    [
+     20.0,
+     156.045,
+     160.107,
+     0.2,
+     1.678,
+     2.323
+    ],
+    [
+     20.0,
+     156.045,
+     160.107,
+     0.2,
+     1.678,
+     2.323
+    ]
+   ],
+   "rounds_R_x_z_x0_x1": [
+    [
+     1.0,
+     1.96,
+     -0.701,
+     0.96,
+     2.016
+    ],
+    [
+     1.0,
+     1.96,
+     -0.701,
+     0.96,
+     2.016
+    ],
+    [
+     2.0,
+     147.248,
+     2.15,
+     147.246,
+     147.932
+    ],
+    [
+     2.0,
+     147.248,
+     2.15,
+     147.246,
+     147.932
+    ],
+    [
+     5.0,
+     153.51,
+     -3.02,
+     151.799,
+     153.51
+    ],
+    [
+     5.0,
+     153.51,
+     -3.02,
+     151.799,
+     153.51
+    ],
+    [
+     5.0,
+     154.335,
+     -3.02,
+     154.335,
+     156.045
+    ],
+    [
+     5.0,
+     154.335,
+     -3.02,
+     154.335,
+     156.045
+    ],
+    [
+     5.0,
+     156.46,
+     -3.22,
+     160.107,
+     161.431
+    ]
+   ]
+  }
+ },
+ "end": {
+  "Components/BoltGuide.SLDPRT": "0fefb69ad94f0851d678e2850c386be4334d20f1197b0d3e602aecf7f8373ba9"
+ }
+}

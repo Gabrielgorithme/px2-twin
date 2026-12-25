@@ -1,0 +1,214 @@
+{
+ "note": "CAD-RESYNC-LAST: the numbers behind the renewed Effort rows, each read from the last solve of the saved shape. No new solve.\n\n    python -m docs.cad.CAD-RESYNC-LAST.effort_src      (or run the file from the repo root with PYTHONPATH=.)\n\nWrites effort_src.json: \"cam\" (largest von Mises stress of each region of the saved cam at the shot, at the string's and at the cable's\ndry-fire peak; the denser mesh where there are two, the larger of both), \"sear\" (stop case, rounded sear), \"clamp\" (elastic stress that\nleaves the solved permanent strain, Neuber by hand), and \"table\": the design table (u per part at the new shot and dry-fire loads) that\ntest_effort.py holds the page's rows against. All simulated on assumed inputs unless a row says hand.",
+ "cam": {
+  "shot": {
+   "Tp_N": 645.85,
+   "Ts_N": 1415.75,
+   "fe_keys": [
+    "5de6127e199d5c46",
+    "0f9f7402c2ac80a7"
+   ],
+   "MPa": {
+    "post_neck": 131.7,
+    "post_foot": 127.0,
+    "post_lug": 114.4,
+    "cable_foot": 171.8,
+    "h1_groove": 165.3,
+    "h1_hole_wall": 126.4,
+    "h1_lobe": 78.8
+   },
+   "both_meshes": {
+    "post_neck": [
+     131.7,
+     120.5
+    ],
+    "post_foot": [
+     127.0,
+     124.1
+    ],
+    "post_lug": [
+     114.4,
+     112.5
+    ],
+    "cable_foot": [
+     171.8,
+     170.8
+    ],
+    "h1_groove": [
+     165.3,
+     164.4
+    ],
+    "h1_hole_wall": [
+     126.4,
+     123.1
+    ],
+    "h1_lobe": [
+     77.5,
+     78.8
+    ]
+   }
+  },
+  "neck": {
+   "Tp_N": 2630.0,
+   "Ts_N": 2170.0,
+   "fe_keys": [
+    "3379eb0bb069370a",
+    "e183d7f00d15886e"
+   ],
+   "MPa": {
+    "post_neck": 642.1,
+    "post_foot": 513.7,
+    "post_lug": 466.2,
+    "cable_foot": 367.1,
+    "h1_groove": 246.0,
+    "h1_hole_wall": 226.5,
+    "h1_lobe": 226.5
+   },
+   "both_meshes": {
+    "post_neck": [
+     642.1,
+     641.7
+    ],
+    "post_foot": [
+     505.7,
+     513.7
+    ],
+    "post_lug": [
+     466.2,
+     434.0
+    ],
+    "cable_foot": [
+     330.6,
+     367.1
+    ],
+    "h1_groove": [
+     244.8,
+     246.0
+    ],
+    "h1_hole_wall": [
+     226.5,
+     224.1
+    ],
+    "h1_lobe": [
+     226.5,
+     224.1
+    ]
+   }
+  },
+  "cable": {
+   "Tp_N": 150.0,
+   "Ts_N": 5050.0,
+   "fe_keys": [
+    "e9b926f5dcf230c7",
+    "fab6fd4091825c74"
+   ],
+   "MPa": {
+    "post_neck": 40.8,
+    "post_foot": 43.1,
+    "post_lug": 39.8,
+    "cable_foot": 600.8,
+    "h1_groove": 593.6,
+    "h1_hole_wall": 449.6,
+    "h1_lobe": 268.2
+   },
+   "both_meshes": {
+    "post_neck": [
+     40.8,
+     39.6
+    ],
+    "post_foot": [
+     43.1,
+     41.7
+    ],
+    "post_lug": [
+     39.8,
+     39.7
+    ],
+    "cable_foot": [
+     600.8,
+     598.0
+    ],
+    "h1_groove": [
+     593.6,
+     591.8
+    ],
+    "h1_hole_wall": [
+     449.6,
+     438.3
+    ],
+    "h1_lobe": [
+     266.4,
+     268.2
+    ]
+   }
+  }
+ },
+ "sear": {
+  "stiff_secant_408": 265.6,
+  "stiff_secant_600": 350.8,
+  "stiff_gent_408": 197.9,
+  "stiff_gent_600": 261.3,
+  "spot": "roller-axle bore"
+ },
+ "clamp": {
+  "axle_N": 4750.0,
+  "slot_face_MPa": 533.1,
+  "cap_mouth_MPa": 554.0,
+  "strain_pct": {
+   "slot_face": 0.22,
+   "cap_mouth": 0.289
+  },
+  "from": "docs/dryfire/settle/parts_fe.json clamp_t, clamp_s; Neuber as docs/ballistics/cord/parts.py"
+ },
+ "loads_N": {
+  "shot": {
+   "Ts": 1520.0,
+   "Tp": 880.0,
+   "pin": 2020.0,
+   "clamp": 1720.0
+  },
+  "dry_fire": {
+   "Ts": 5050.0,
+   "Tp": 2630.0,
+   "pin": 4750.0,
+   "clamp": 3920.0
+  }
+ },
+ "table": {
+  "cams": {
+   "shot": 0.636,
+   "dry_fire": 1.396,
+   "from": "this file, cam (the saved cam's own solves)"
+  },
+  "tensioner": {
+   "shot": 0.5645,
+   "dry_fire": 1.2835,
+   "from": "cord/parts.json, settle/parts.json"
+  },
+  "cable_anchor": {
+   "shot": 0.783,
+   "dry_fire": 1.3303,
+   "from": "cord/parts.json, settle/parts.json (cos law, upper band)"
+  },
+  "knob_screw": {
+   "shot": 0.7947,
+   "dry_fire": 1.925,
+   "from": "cord/parts.json; rejudge.py screw() at 5050 N and the new torque's 6250 N clamp"
+  },
+  "limb_tips": {
+   "shot": 0.697,
+   "dry_fire": 1.204,
+   "from": "cord/parts.json; this file, clamp"
+  },
+  "riser": {
+   "shot": 0.4664,
+   "dry_fire": 0.7811,
+   "from": "cord/parts.json, settle/parts.json"
+  },
+  "axle_pin": {
+   "dry_fire": 0.5641,
+   "from": "settle/parts.json"
+  }
+ },
+ "lip_rope_wrap_u": 1.067
+}

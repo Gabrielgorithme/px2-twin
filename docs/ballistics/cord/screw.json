@@ -1,0 +1,124 @@
+{
+ "note": "SHOT-CORD: how much the knob's M6 screw really bends in a shot, read from TENSIONER-SLOT-CONTACT's stored contact solves.\n\n    python -m docs.ballistics.cord.screw        writes screw.json (no new solve; reads the fe_cache)\n\nThe hand bound of docs/ballistics/free_tip/parts.py puts the whole cable pull on the screw at a 3.5 mm arm. In the contact model\n(knob and nut clamped on the wing, friction 0.2 `assumed`) most of it goes through the clamped faces. Here: the bending moment\nover 1 mm slices of the shank (volume means), as a vector, with the cable's pull minus the moment the tightening alone leaves. Half of that\nchange over the M6 thread's core section is the stress swing. Simulated, one density; the thread stands as a smooth 6.0 shank.",
+ "z_mid_mm": [
+  11.1,
+  12.1,
+  13.1,
+  14.1,
+  15.1,
+  16.1,
+  17.1,
+  18.1
+ ],
+ "limit_MPa": 256.0,
+ "cases": {
+  "low_shot": {
+   "Ts_N": 1348.7,
+   "change_of_moment_Nmm": [
+    563.4,
+    693.1,
+    186.1,
+    236.5,
+    108.7,
+    377.4,
+    1114.2,
+    1549.1
+   ],
+   "worst_at_z_mm": 18.1,
+   "swing_MPa": 75.2,
+   "u": 0.294,
+   "hand_bound_MPa": 221.1,
+   "clamp_N": 4191
+  },
+  "high_shot": {
+   "Ts_N": 1348.7,
+   "change_of_moment_Nmm": [
+    579.4,
+    368.3,
+    129.2,
+    673.3,
+    605.6,
+    287.1,
+    1200.7,
+    1039.9
+   ],
+   "worst_at_z_mm": 17.1,
+   "swing_MPa": 59.7,
+   "u": 0.233,
+   "hand_bound_MPa": 221.1,
+   "clamp_N": 5767
+  },
+  "low_2700": {
+   "Ts_N": 2700.0,
+   "change_of_moment_Nmm": [
+    2125.1,
+    2226.3,
+    1845.5,
+    1483.1,
+    1125.3,
+    694.0,
+    1133.9,
+    3135.2
+   ],
+   "worst_at_z_mm": 18.1,
+   "swing_MPa": 154.9,
+   "u": 0.605,
+   "hand_bound_MPa": 442.6,
+   "clamp_N": 4243
+  },
+  "low_3005": {
+   "Ts_N": 3005.0,
+   "change_of_moment_Nmm": [
+    2424.4,
+    2665.3,
+    2439.5,
+    1758.4,
+    1518.2,
+    808.8,
+    769.7,
+    3351.0
+   ],
+   "worst_at_z_mm": 18.1,
+   "swing_MPa": 164.1,
+   "u": 0.641,
+   "hand_bound_MPa": 492.6,
+   "clamp_N": 4253
+  },
+  "high_3005": {
+   "Ts_N": 3005.0,
+   "change_of_moment_Nmm": [
+    2422.9,
+    2186.5,
+    1982.4,
+    1596.2,
+    814.7,
+    514.4,
+    500.3,
+    4053.5
+   ],
+   "worst_at_z_mm": 18.1,
+   "swing_MPa": 194.5,
+   "u": 0.76,
+   "hand_bound_MPa": 492.6,
+   "clamp_N": 5859
+  },
+  "loose_h40": {
+   "Ts_N": 1348.7,
+   "change_of_moment_Nmm": [
+    2657.7,
+    2646.0,
+    2673.5,
+    2359.2,
+    2074.1,
+    1388.3,
+    514.4,
+    995.5
+   ],
+   "worst_at_z_mm": 13.1,
+   "swing_MPa": 148.5,
+   "u": 0.58,
+   "hand_bound_MPa": 221.1,
+   "clamp_N": 825
+  }
+ }
+}

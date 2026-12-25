@@ -1,0 +1,170 @@
+{
+ "bracket": {
+  "group": "fixed",
+  "volume_mm3": 19827.7,
+  "mass_g": 55.7,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.03
+ },
+ "folding pin": {
+  "group": "fixed",
+  "volume_mm3": 1407.4,
+  "mass_g": 11.0,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.6
+ },
+ "half left": {
+  "group": "moving",
+  "volume_mm3": 46802.6,
+  "mass_g": 131.5,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.2
+ },
+ "half right": {
+  "group": "moving",
+  "volume_mm3": 46442.8,
+  "mass_g": 130.5,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.1
+ },
+ "stop dowel": {
+  "group": "moving",
+  "volume_mm3": 678.6,
+  "mass_g": 5.3,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ },
+ "bar pin": {
+  "group": "moving",
+  "volume_mm3": 678.6,
+  "mass_g": 5.3,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ },
+ "bar cheek left": {
+  "group": "latch",
+  "volume_mm3": 1593.0,
+  "mass_g": 4.5,
+  "bodies": 1,
+  "mesh_vs_solid_pct": 0.02
+ },
+ "bar cheek right": {
+  "group": "latch",
+  "volume_mm3": 1593.0,
+  "mass_g": 4.5,
+  "bodies": 1,
+  "mesh_vs_solid_pct": 0.02
+ },
+ "tooth plate": {
+  "group": "latch",
+  "volume_mm3": 1377.2,
+  "mass_g": 3.9,
+  "bodies": 1,
+  "mesh_vs_solid_pct": 0.2
+ },
+ "tooth dowel": {
+  "group": "latch",
+  "volume_mm3": 201.1,
+  "mass_g": 1.6,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ },
+ "tail dowel": {
+  "group": "latch",
+  "volume_mm3": 113.1,
+  "mass_g": 0.9,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ },
+ "tail pin": {
+  "group": "latch",
+  "volume_mm3": 141.4,
+  "mass_g": 1.1,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ },
+ "spring": {
+  "group": "moving",
+  "volume_mm3": 635.4,
+  "mass_g": 2.5,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.25
+ },
+ "spring leg": {
+  "group": "latch",
+  "volume_mm3": 49.6,
+  "mass_g": 0.1,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.09
+ },
+ "pad lever": {
+  "group": "latch",
+  "volume_mm3": 533.6,
+  "mass_g": 1.5,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.04
+ },
+ "lever pin": {
+  "group": "moving",
+  "volume_mm3": 150.8,
+  "mass_g": 1.2,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.62
+ },
+ "lock mark": {
+  "group": "moving",
+  "volume_mm3": 0.6,
+  "mass_g": 0.0,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.02
+ },
+ "toe dowel": {
+  "group": "moving",
+  "volume_mm3": 201.1,
+  "mass_g": 1.6,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ },
+ "M6x20 1": {
+  "group": "fixed",
+  "volume_mm3": 957.5,
+  "mass_g": 7.5,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ },
+ "M6x20 2": {
+  "group": "fixed",
+  "volume_mm3": 957.5,
+  "mass_g": 7.5,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ },
+ "M6x20 3": {
+  "group": "fixed",
+  "volume_mm3": 957.5,
+  "mass_g": 7.5,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ },
+ "M4x18 1": {
+  "group": "moving",
+  "volume_mm3": 362.0,
+  "mass_g": 2.8,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ },
+ "M4x18 2": {
+  "group": "moving",
+  "volume_mm3": 362.0,
+  "mass_g": 2.8,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.6
+ },
+ "M4x18 3": {
+  "group": "moving",
+  "volume_mm3": 362.0,
+  "mass_g": 2.8,
+  "bodies": 1,
+  "mesh_vs_solid_pct": -0.61
+ }
+}

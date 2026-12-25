@@ -17,6 +17,7 @@ import { LimbRootView } from "./fe_limb_root.js"; // LIMB-ROOT-TWIN
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH, v1Frame, kinematicOnly } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
+import { SLIDE_MM, placeSafetyBolt, stowStep } from "./safety_bolt.js"; // TOY-SAFE
 import { answerJSON, withRetry, pageNotice } from "./retry.js";
 import { Animator } from "./animate.js";
 import { limbCrownOffset } from "./animate.js"; // MAINRED-ANIM: the limb check follows CAD-TOUCH's drawn offset
@@ -26,6 +27,7 @@ import { ViewCube } from "./viewcube.js"; // TWIN-CLEAN-UI
 import { CameraRig, MOVE_MS, CAM_PRESETS, cutawayNodes, stageLights, LoadCard, plainError, wirePanels, measureFrameTime, isSmallScreen, isSoftwareRenderer, PIXEL_RATIO_CAP } from "./polish.js";
 import { perf } from "./perf.js";
 import { outlineGroups } from "./outline_merge.js"; // TOY-OUTLINE
+import { loadRanges, wireRanges } from "./ranges.js"; // TWIN-RANGES: a number's likely range, on click
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -486,6 +488,14 @@ async function useDisplayDrivers(id) {
   } catch (_) {
     S.swivelRule = null;
   }
+  // SMALL-MOVERS: the bolt-hold arm, the trigger plunger and the springs, on their contact rule (checks/small_movers.py)
+  S.anim.boltX = () => S.shot?.drawnBoltX() ?? null;
+  try {
+    const r = await fetch(`/web/3d/twin/movers_rule_${id}.json`);
+    if (r.ok) S.anim.addMovers(await r.json());
+  } catch (_) {
+    /* no rule file for this mesh set: these parts stay where the part map puts them */
+  }
 }
 
 // TWIN-UI4-C: the swivel's state now, and the CAD clash it cannot avoid (rule file, measured on the CAD export).
@@ -590,6 +600,8 @@ function renderAnimStatus() {
     parts.push(`HandleSwivel by display rule (not a sim): ${sw.swivel_deg === null ? "at its CAD pose" : `${sw.swivel_deg.toFixed(1)}° at lever ${sw.lever_deg.toFixed(1)}°`} ${provChip("assumed")}`);
     if (sw.clash) parts.push(`<span class="held">CAD clash: the arm plates cut the HandleSwivel boss at its pivot from lever ${sw.onset_deg}° (${sw.rear ? `${sw.rear.arm_interference_mm3} mm³ at ${sw.rear.lever_deg}°, ` : ""}whatever the swivel angle)</span>`);
   }
+  const mv = Object.keys(S.anim.movers);
+  if (mv.length) parts.push(`placed by display rule (not a sim), on what they touch: ${mv.map((k) => k.replaceAll("_", " ")).join(", ")} ${provChip("assumed")}`);
   if (st.notSim.length) parts.push(`drawn by assumption: ${st.notSim.join(", ")} ${provChip("assumed")}`);
   if (st.held.length) parts.push(`<span class="held">held (no pose in the contract here, last one shown): ${st.held.join(", ")}</span> ${provChip("assumed")}`);
   if (st.cadPose.length) parts.push(`at CAD pose (none yet): ${st.cadPose.join(", ")}`);
@@ -1229,11 +1241,29 @@ function computeExtraForces(frLive = null, sampleLive = null) {
 function renderForceFamilies() {
   const el = $("force-families");
   if (!el) return;
-  const fr = S.cur?.frame;
-  const present = new Set([...(fr?.forces || []).map((f) => familyOf(f.key)), ...S.extraForces.map((x) => x.family), ...(fr?.valueOnly || []).map((f) => familyOf(f.key))]);
+  const fr = shownFrame();
+  const present = new Set([...(fr?.forces || []).map((f) => familyOf(f.key)), ...shownExtra().map((x) => x.family), ...(fr?.valueOnly || []).map((f) => familyOf(f.key))]);
   const fams = [...FORCE_FAMILIES, OTHER_FAMILY].filter((f) => f !== OTHER_FAMILY || present.has("other"));
   el.innerHTML = fams.map((f) => `<label class="ff ${present.has(f.key) ? "" : "absent"}" title="${present.has(f.key) ? "" : "none at this sample"}"><input type="checkbox" data-family="${f.key}" ${S.forceFamiliesOff.has(f.key) ? "" : "checked"}> ${f.label}</label>`).join("");
   el.querySelectorAll("input[data-family]").forEach((cb) => cb.addEventListener("change", () => setForceFamily(cb.dataset.family, cb.checked)));
+}
+
+// PLAY-LOAD-FORCES: the frame and the placed arrows on screen: Play's while it is on, else the timeline's
+const shownFrame = () => S.toyFrame || S.cur?.frame || null;
+const shownExtra = () => (S.toyFrame ? S.toyExtraForces : S.extraForces);
+
+// TWINCODE-2: the panels that say which arrows there are followed the timeline's cursor only: through Play, and after it,
+// they spoke of another state. Written again only when what they say changes
+function syncForcePanels() {
+  const f = overlays.state.forces, fr = shownFrame();
+  const fams = new Set([...(fr?.forces || []), ...(fr?.valueOnly || [])].map((x) => familyOf(x.key)));
+  for (const x of shownExtra() || []) fams.add(x.family);
+  const sig = `${f.ok}|${overlays.groups.forces.visible}|${[...fams].sort()}`;
+  if (sig === S._forcePanels) return;
+  S._forcePanels = sig;
+  buildOverlayToggles();
+  renderForceFamilies();
+  renderLegend();
 }
 
 function setForceFamily(key, on) {
@@ -1272,8 +1302,8 @@ renderer.domElement.addEventListener("pointermove", (e) => {
     return;
   }
   const fk = pickForceAt(e.clientX, e.clientY);
-  const f = fk && S.cur?.frame?.forces?.find((x) => x.key === fk);
-  const x = fk && !f && S.extraForces.find((q) => q.key === fk);
+  const f = fk && shownFrame()?.forces?.find((x) => x.key === fk);
+  const x = fk && !f && shownExtra().find((q) => q.key === fk);
   if (!f && !x) {
     tip.hidden = true;
     return;
@@ -1372,8 +1402,8 @@ function buildOverlayToggles() {
 function overlayCtx() {
   return {
     contract: S.contract,
-    frame: S.cur?.frame || null,
-    drawFrame: S.drawFrame || S.cur?.frame || null,
+    frame: shownFrame(),
+    drawFrame: S.toyFrame || S.drawFrame || S.cur?.frame || null,
     groundZ: bbox.min.z - 2,
     look: S.look,
     forceScale: S.forceScale,
@@ -1386,7 +1416,7 @@ function overlayCtx() {
     onFeStress: onFeStressOverlay,
     onFeMesh: onFeMeshOverlay,
     forceFamiliesOff: S.forceFamiliesOff,
-    extraForces: S.extraForces,
+    extraForces: shownExtra(),
   };
 }
 
@@ -1588,15 +1618,19 @@ function setU(u) {
   const { band, frame } = S.cur;
   const bl = S.cur.blend;
   S.drawFrame = frame && bl ? blendFrame(frame, bl.a, bl.b, bl.t) : frame;
+  perf.time("setU.bolt", () => {
+    if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none); before the parts: the bolt-hold arm rests on it
+  });
   perf.time("setU.anim", () => {
     if (S.anim) {
       if (S.contract.kind === "v1" && frame) S.anim.update(S.cur, S.drawFrame);
       else S.anim.reset();
       renderAnimStatus();
     }
+    // TOY-SAFE: the safety's slide, an option (?safety=1, or More > Timeline), off by default; else the bolt at its CAD pose
+    placeSafetyBolt(S, S.safetyStep && S.contract.kind === "v1" ? SLIDE_MM * stowStep(S.payload, S.u) : 0);
   });
   perf.time("setU.boltCam", () => {
-    if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none)
     if (rig.follow) rig.onBolt(boltPoint()); // TWIN-11: the camera rides with the bolt (holds where there is none)
   });
   $("tl-cursor").style.left = `${S.u * 100}%`;
@@ -1619,7 +1653,14 @@ function setU(u) {
     });
     if (S.effortOn || S.feStressOn) perf.time("setU.refreshEffort", () => refreshEffort({ hooks: !!S._legacyDoubleHook }));
   }
-  perf.time("setU.renderLegend", () => renderLegend());
+  perf.time("setU.renderLegend", () => {
+    renderLegend();
+    if (S._forcePanels) { // Play has written them: the timeline's again
+      S._forcePanels = null;
+      buildOverlayToggles();
+      renderForceFamilies();
+    }
+  });
   perf.time("setU.hooks", () => runHooks("frame", S));
   shadowDirty();
   draw();
@@ -1639,8 +1680,14 @@ function applyLive(payload, opts = null) {
     return f;
   });
   perf.time("toy.overlays", () => {
+    if (payload.arrows) { // PLAY-LOAD-FORCES: string, cable, nut and latch forces (toy/arrows.js)
+      frame.forces.push(...payload.arrows.forces);
+      frame.contacts.push(...payload.arrows.contacts);
+    }
     S.toyExtraForces = computeExtraForces(frame, payload.samples[0]); // the hand arrow, placed from the live sample
-    overlays.update({ ...overlayCtx(), frame, drawFrame: frame, extraForces: S.toyExtraForces });
+    S.toyFrame = frame;
+    overlays.update(overlayCtx());
+    syncForcePanels();
   });
   shadowDirty();
   if (fast && opts.now) drawNow();
@@ -1720,7 +1767,7 @@ function warmPlaySoon() {
     // 5 s, for at most 15 min; any answer other than 202 ends that part
     (async () => {
       const t0 = performance.now();
-      for (const part of ["cocking", "lever", "latch", "trigger", "trigger_loads", "bolt_rail"]) {
+      for (const part of ["cocking", "lever", "latch", "trigger", "trigger_loads", "bolt_rail", "decock"]) {
         for (;;) {
           if (window.PX2V.toy?.on || performance.now() - t0 > 900e3) return; // Play is up (it asks for itself)
           const r = await fetch(`/api/twin/toy_pack?build=${b}&part=${part}`, { priority: "low" }).catch(() => null);
@@ -1764,7 +1811,7 @@ async function enterPlayOnce() {
   };
   const { enterPlay: enter } = await loadToy();
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, liveWindows, build: BUILD,
-    useLive, endLive: () => { S._windowsDue = null; S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
+    useLive, endLive: () => { S._windowsDue = null; S.toyFrame = null; S.toyExtraForces = []; S.anim.endLive(); if (S.hooks.live.length) runHooks("live", null); }, setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
     liveEffort, effortOn: () => !!(S.effortOn && S.payload?.effort),
     liveFe, feOn: () => !!(S.feStressOn && S.feStress?.hasFields()), feView: () => S.feStress, // TOY-FE
     progress: (text) => playMessage(text), afterLeave: () => wasPlaying && playback.play() });
@@ -2812,18 +2859,32 @@ async function selftestAnim(res) {
   }
 
   // 4. strings: CAD bodies hidden, tubes on the contract shapes, assumed shapes marked
+  // (the string wraps come after the page is ready: the cables are checked as they stay drawn, with their knob eyes)
+  for (let k = 0; k < 300 && S._wrapBuild && !A.wrapGeo && !S.wrapError; k++) await new Promise((ok) => setTimeout(ok, 100));
   setSample(named.full_draw);
   a.cad_string_hidden = S.partmap.string.nodes.every((nd) => S.byNode[nd] && S.byNode[nd].mesh.visible === false);
   a.tubes = {};
   for (const tb of Object.values(A.tubes)) {
     const sh = P.samples[named.full_draw].shapes[tb.sid];
     let dmax = 0;
-    if (sh && tb.points && tb.points.length === sh.points_B.length) for (let k = 0; k < sh.points_B.length; k++) dmax = Math.max(dmax, Math.hypot(...[0, 1, 2].map((j) => tb.points[k][j] - sh.points_B[k][j])));
+    // TWIN-FIX4 (Gabriel 12-11): with the knob eye drawn, a cable leg starts at the eye's throat instead of the contract's
+    // cable post (tb.simPost keeps the post). The post is then held to the contract, and the drawn start to the throat's
+    // definition, worked out here: on the line knob centre -> cam tangent point, throat_mm from the centre, at the eye's z.
+    let start = null;
+    const drawn = tb.points ? tb.points.map((p) => p) : null;
+    if (drawn && tb.simPost) {
+      const E = A.wrapGeo.knob, K = A.knobCentre(tb.sid.endsWith("_left") ? "left" : "right"), F = drawn[0], T = drawn[drawn.length - 1];
+      const L = Math.hypot(T[0] - K[0], T[1] - K[1]), t = E.throat_mm / L;
+      start = Math.hypot(F[0] - (K[0] + t * (T[0] - K[0])), F[1] - (K[1] + t * (T[1] - K[1])), F[2] - (typeof E.z_mm === "number" ? E.z_mm : tb.simPost[2] + (E.dz_mm || 0)));
+      drawn[0] = tb.simPost;
+    }
+    if (sh && drawn && drawn.length === sh.points_B.length) for (let k = 0; k < sh.points_B.length; k++) dmax = Math.max(dmax, Math.hypot(...[0, 1, 2].map((j) => drawn[k][j] - sh.points_B[k][j])));
     else dmax = Infinity;
-    a.tubes[tb.sid] = { basis: tb.basis, shape_basis: sh?.basis ?? null, visible: tb.mesh.visible, dashed: tb.line.visible, translucent: tb.mesh.material.transparent === true, diameter_mm: tb.diameter, cad_diameter_mm: tb.cadDiameter, placeholder: tb.placeholder, points_vs_shape_mm: dmax };
+    a.tubes[tb.sid] = { basis: tb.basis, shape_basis: sh?.basis ?? null, visible: tb.mesh.visible, dashed: tb.line.visible, translucent: tb.mesh.material.transparent === true, diameter_mm: tb.diameter, cad_diameter_mm: tb.cadDiameter, placeholder: tb.placeholder, points_vs_shape_mm: dmax,
+      eye_start_mm: start, start_moved_mm: start === null ? 0 : Math.hypot(...[0, 1, 2].map((j) => tb.points[0][j] - sh.points_B[0][j])) };
   }
   const simB = (b) => b === "sim" || b === "derived";
-  a.tubes_ok = Object.keys(a.tubes).length === 4 && Object.values(a.tubes).every((t) => t.visible && t.points_vs_shape_mm < 1e-9 && t.dashed === !simB(t.shape_basis) && t.translucent === !simB(t.shape_basis)) &&
+  a.tubes_ok = Object.keys(a.tubes).length === 4 && Object.values(a.tubes).every((t) => t.visible && t.points_vs_shape_mm < 1e-9 && (t.eye_start_mm ?? 0) < 1e-9 && t.dashed === !simB(t.shape_basis) && t.translucent === !simB(t.shape_basis)) &&
     Object.values(a.tubes).some((t) => t.dashed);
   a.status_text = $("anim-status").innerText;
   a.status_marks_mirrored = /mirrored/.test(a.status_text);
@@ -3003,7 +3064,8 @@ async function selftestMotion() {
     const lastOf = (ph) => P.samples.reduce((j, x, i) => (x.phase === ph ? i : j), -1);
     let rear = 0;
     P.samples.forEach((x, i) => { if ((x.poses?.lever?.angle_deg ?? 0) < (P.samples[rear].poses?.lever?.angle_deg ?? 0)) rear = i; });
-    const named = { safe: firstOf("trigger_pull") - 1, fire: firstOf("release"), release: lastOf("release"), rear_stop: rear };
+    // TIMELINE-GAPS (12-23): the release segment is the instant of the break; nut, sear and trigger swing during the launch
+    const named = { safe: firstOf("trigger_pull") - 1, fire: firstOf("release"), release: lastOf("launch"), rear_stop: rear };
     res.named = named;
     res.trigger_kind = A.rigid.trigger.animated ? "rigid" : A.rigid.trigger.display ? "sim_angle" : "static";
     res.trigger_mark = document.querySelector(`#tree li[data-node="${A.rigid.trigger.nodes[0]?.node}"] .amark`)?.textContent ?? null;
@@ -3166,6 +3228,11 @@ async function selftestShot() {
       if (spec.from === "scalar") return typeof smp.scalars[spec.name]?.value === "number" ? smp.scalars[spec.name].value : null;
       if (spec.from === "force") return smp.forces.find((f) => f.id === spec.name)?.value_N ?? null;
       if (spec.from === "point") return pr[spec.name]?.value ?? null;
+      if (spec.from === "best") return A.shot.best_estimate?.[spec.name] ?? null;
+      if (spec.from === "axles") {
+        const l = smp.poses.cam_left?.origin_B, r = smp.poses.cam_right?.origin_B;
+        return l && r ? Math.hypot(l[0] - r[0], l[1] - r[1], l[2] - r[2]) : null;
+      }
       return A.shot.row[spec.name] ?? null;
     };
     res.readouts = [];
@@ -3665,12 +3732,29 @@ async function boot() {
       S.shot.wire(playback, setU);
       renderBands();
     }
+    if (BUILD) {
+      loadRanges(BUILD);
+      wireRanges(() => { // the answer on the page; in Play, with the bolt and cord chosen there
+        const sel = window.PX2V.toy?.on ? window.PX2V.toy.shotSel() : null;
+        return sel ? { ...S.payload, shot: { ...S.payload.shot, mode: sel.gr === null ? "dry_fire" : "bolt", bolt_gr: sel.gr, ea_kN: sel.ea } } : S.payload;
+      });
+    }
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
     document.querySelectorAll("[data-cam]").forEach((b) => b.addEventListener("click", () => camPreset(b.dataset.cam)));
     $("follow-bolt").addEventListener("change", (e) => {
       rig.setFollow(e.target.checked);
       if (e.target.checked) rig.onBolt(boltPoint());
     });
+    // TOY-SAFE: the timeline's safety step
+    S.safetyStep = params.get("safety") === "1";
+    const sfOpt = $("safety-step");
+    if (sfOpt) {
+      sfOpt.checked = S.safetyStep;
+      sfOpt.addEventListener("change", () => {
+        S.safetyStep = sfOpt.checked;
+        if (!window.PX2V.toy?.on) setU(S.u); // Play has its own switch; leaving it sets the timeline again
+      });
+    }
     wirePanels({ onResize: resize });
     document.addEventListener("click", (e) => {
       if (e.target.closest(".drawer-btn, #btn-left, #btn-right, #scrim")) flushDrawers();

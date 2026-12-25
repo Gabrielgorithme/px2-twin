@@ -14,7 +14,7 @@ Model against model, every reference computed here (no number pinned):
 4. the dry fire (warning chip, run to its settle test, display-only settle with its "not modelled" marker), the
    state after a shot (`rest, uncocked`, trigger live), cocking again without a reset; the blocked break (no model);
 5. "Load bolt" follows the timeline's rule along the returning lever at 10 positions, against the rule computed here
-   from the build's stow_kinematics samples and cycle_smooth.BOLT_SHAFT_R_MM; its quiet marker.
+   from the build's stow_kinematics samples and core/bolt_carriage.py; its quiet marker.
 """
 
 from __future__ import annotations
@@ -75,8 +75,8 @@ def test_default_page_requests_no_shot_file():
 
 
 def test_bolt_rail_part_is_the_sims_samples():
-    """part=bolt_rail: stow_kinematics' own samples and cycle_smooth.BOLT_SHAFT_R_MM; equal to the timeline's stow track."""
-    from px2_twin.core import cycle_smooth
+    """part=bolt_rail: the timeline's own rule (core/bolt_carriage.py) at stow_kinematics' own samples, and between them."""
+    from px2_twin.core.bolt_carriage import DATA_SHA256, clearance_mm
     from px2_twin.toy.toy_bolt_rail import bolt_rail_from
     from px2_twin.twin.build import run_build
 
@@ -85,10 +85,10 @@ def test_bolt_rail_part_is_the_sims_samples():
     tab = p["tables"]["clearance"]
     smp = sorted(sk["samples"], key=lambda s: s["rear_pin_x_B"])
     assert tab["x"]["values"] == [s["rear_pin_x_B"] for s in smp]
-    assert tab["columns"]["clearance_mm"]["values"] == [s["plate_to_string_clr_mm"] for s in smp]
-    assert p["manifest"]["bolt_shaft_r_mm"]["value"] == cycle_smooth.BOLT_SHAFT_R_MM
+    assert tab["columns"]["clearance_mm"]["values"] == [clearance_mm(s["rear_pin_x_B"], s["rear_pin_z_B"], s["tilt_deg"]) for s in smp]
+    assert p["manifest"]["carriage_outline_sha256"] == DATA_SHA256
     e = tab["error"]["clearance_mm"]
-    assert e["measured"] <= 1e-9 and e["n_check"] == len(smp) - 1, e
+    assert e["measured"] <= e["bound"] == 0.02 and e["n_check"] == len(smp) - 1, e
 
 
 # ---------------------------------------------------------------------------------------------- helpers
@@ -276,7 +276,7 @@ FIRE_JS = r"""(async (gr) => {
 # ---------------------------------------------------------------------------------------------- the browser test
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
 def test_play_shot(twin_server):
-    from px2_twin.core import cycle_smooth
+    from px2_twin.core.bolt_carriage import clearance_mm
     from px2_twin.twin.build import run_build
 
     base = twin_server
@@ -333,7 +333,9 @@ def test_play_shot(twin_server):
         for key, rw in hud["rows"].items():
             for part in ("now", "peak"):
                 o = rw.get(part)
-                if o and not o.get("absent"):
+                if o and not o.get("absent") and key in ("best_speed", "best_energy"):  # TWIN-HONEST: says it is assumed
+                    assert o["provenance"] == "assumed" and o["basis"] == "derived" and o["range"][0] < o["value"] < o["range"][1], (key, o)
+                elif o and not o.get("absent"):
                     assert o["provenance"] == "simulated" and o["basis"] == "shot_dynamics, replayed", (key, part, o)
         for key in ("bolt_speed", "time", "Tp", "Ts", "axle", "tip"):
             assert hud["rows"][key]["now"] and not hud["rows"][key]["now"].get("absent"), key
@@ -523,7 +525,7 @@ def test_play_shot(twin_server):
             const s = t.shot(); document.getElementById('toy-shot-mark').click(); const n = t.note(); document.getElementById('toy-shot-mark').click();
             const r = { rule, loaded, rec: t.fired().record, run: s.run, chips: s.chips, note: n, holder: t.sample().string_holder, F: t.sample().scalars.string_force_N?.value ?? null };
             t.reset('rest'); t.frame(0); return r; })()""")
-        assert blocked["rule"]["ok"] and blocked["loaded"]
+        assert blocked["rule"]["ok"] is False and blocked["loaded"] is False  # BOLT-CARRIAGE: no bolt goes on with the carriage there
         assert blocked["rec"]["blocked"] == "carriage in the string path, no model" and blocked["rec"]["shot"]["started"] is False
         assert blocked["run"]["phase"] == "blocked" and "no shot: no model" in blocked["chips"]["shot"]
         assert "No model exists" in blocked["note"]["text"] and blocked["holder"] == "nut" and blocked["F"] is not None
@@ -533,7 +535,7 @@ def test_play_shot(twin_server):
         sk = run_build(BUILD).sims["stow_kinematics"]["samples"]
         smp = sorted(sk, key=lambda s: s["rear_pin_x_B"])
         xs = np.array([s["rear_pin_x_B"] for s in smp])
-        clr = np.array([s["plate_to_string_clr_mm"] for s in smp])
+        clr = np.array([clearance_mm(s["rear_pin_x_B"], s["rear_pin_z_B"], s["tilt_deg"]) for s in smp])
         steps = c.js(r"""(() => {
             const t = PX2V.toy; const goto = (deg, n = 20, settle = 2000) => { const st = t.state().parts.lever.x; for (let j = 1; j <= n; j++) { t.target('lever', st + (deg - st) * j / n); t.step(50); } t.step(settle); };
             t.reset('cocked'); t.frame(0); t.grab('lever'); t.step(1); goto(31.5);
@@ -545,14 +547,14 @@ def test_play_shot(twin_server):
         rule_rows = []
         for r in steps:
             c_py = float(np.interp(r["xR"], xs, clr)) if xs[0] <= r["xR"] <= xs[-1] else None
-            ok_py = bool(r["latched"] and c_py is not None and c_py >= cycle_smooth.BOLT_SHAFT_R_MM)
+            ok_py = bool(r["latched"] and c_py is not None and c_py >= 0)
             assert r["disabled"] == (not ok_py) and r["ok"] == ok_py, (r, c_py)
             assert r["mark"] == (not ok_py)
             if not ok_py:
                 assert "bolt's place" in r["note"]["text"] or "not cocked" in r["note"]["text"], r["note"]
             rule_rows.append({"lever_deg": r["theta"], "xR": r["xR"], "clearance_mm": c_py, "page_clearance_mm": r["page_clr"], "enabled": not r["disabled"], "rule": ok_py})
         assert any(r["rule"] for r in rule_rows) and any(not r["rule"] for r in rule_rows)
-        report["load_rule"] = {"R_mm": cycle_smooth.BOLT_SHAFT_R_MM, "rows": rule_rows}
+        report["load_rule"] = {"rows": rule_rows}
     finally:
         hb.close()
         out = REPO / "audit_out"
@@ -597,6 +599,10 @@ STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock
   await cock(250); o.latched = see();
   pull(1); o.stowed = see();
   await cock(250); letGo(8.5); pull(1); o.near_stop = see();                         // let go a little above the stop
+  await cock(100); letGo(7.3); pull(2); o.light_above = see();                       // a light bolt: its string swings over the carriage
+  letGo(5); pull(1); o.light_then = see();                                           // pushed home, shot again, no Reset
+  t.reset('cocked'); forget(100); await cock(100, false); letGo(8.5); pull(0); o.light_wait = see();   // its run not here yet:
+  await settle(refused); run(1); o.light_late = see(); letGo(5); pull(1); o.light_late_then = see();  // judged when it comes
   await cock(250); letGo(12); pull(0); o.above_break = see(); run(2); o.above = see();   // the carriage in the way
   o.above_grab = grab(); letGo(5); pull(1); o.above_then = see();                    // pushed home, shot again, no Reset
   t.reset('cocked'); forget(250); S.mode = 'down'; await cock(250, false); S.calls = 0; pull(1); o.down_wait = see();
@@ -616,29 +622,37 @@ STATES_JS = r"""(async () => { const { t, S, run, pull, lever, see, settle, cock
   letGo(5); pull(1); o.dry_home = see();
   t.reset('rest'); t.frame(0); return o; })()"""
 
-# the drawn CAD meshes, every mesh edge sampled at 0.2 mm. At CLEAR_DEG: the carriage under the drawn bolt's own outline
-# (its lowest point at each y, swept forward) and ahead of the string's farthest forward x of the bolt's run. At
-# CLEAR_DRY_DEG (DRYFIRE-RING: a dry fire's string swings forward over the carriage): the gap between the string's surface
-# and the carriage wherever the string passes, taken against the whole height band the drawn string moves in (a lower bound)
+# the drawn CAD meshes, every mesh edge sampled at 0.2 mm, each loaded run at its own limit (mode.js clearDeg). The bolt: the
+# carriage under the drawn bolt's own outline (its lowest point at each y, swept forward), at the highest limit. The string:
+# from its surface to the carriage, wherever it passes (x up to its farthest forward point) in the whole height band the
+# drawn string moves in (a lower bound). That band is the same for every run (z 25.0 to 25.5); what differs is how far
+# forward the string swings. Dry (x +114) and at 100 gr (x +33) it passes over the carriage's hump; at 250 gr (x -24) only
+# over its low rear edge. edge_mm: a string that reaches just as far as CLEAR_FRONT_X, with the lever at CLEAR_DEG
 CLEAR_JS = r"""(async () => { const { t, cock } = PSS, A = PX2V.anim, M = await import('/web/3d/toy/mode.js'), ctl = t.shotCtl;
-  await cock(null); await cock(250);
+  await cock(null); await cock(100); await cock(250);
   const V = A.rigid.carriage.nodes[0].mesh.position.constructor, live = { sample: { shapes: {}, poses: {}, scalars: {}, notes: [], forces: [] }, payload: { bowSerial: 0 }, bowOn: null };
-  let xs = -1e9, xd = -1e9; const zb = [1e9, -1e9]; for (const [key, P] of ctl.packs) { const dry = key.startsWith('dry'); ctl.run = { key, phase: 'run', t: 0, w: 0 }; for (let i = 0; i < 4000; i++) { ctl.run.t = P.tEnd_s * i / 4000; const x = ctl.write(live).g.nock_x; if (dry) { xd = Math.max(xd, x); for (const p of live.sample.shapes.string_primary_left.points_B) { zb[0] = Math.min(zb[0], p[2]); zb[1] = Math.max(zb[1], p[2]); } } else xs = Math.max(xs, x); } } ctl.end();
+  const swept = {};
+  for (const [key, P] of ctl.packs) { const s = swept[key] = { x: -1e9, z0: 1e9, z1: -1e9 }; ctl.run = { key, phase: 'run', t: 0, w: 0 };
+    for (let i = 0; i < 4000; i++) { ctl.run.t = P.tEnd_s * i / 4000; s.x = Math.max(s.x, ctl.write(live).g.nock_x); for (const p of live.sample.shapes.string_primary_left.points_B) { s.z0 = Math.min(s.z0, p[2]); s.z1 = Math.max(s.z1, p[2]); } } } ctl.end();
   const edges = (m, f) => { m.updateWorldMatrix(true, false); const P = m.geometry.attributes.position, ix = m.geometry.index, W = [], n = ix ? ix.count : P.count;
     for (let i = 0; i < P.count; i++) W.push(new V().fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld));
     for (let i = 0; i < n; i += 3) for (let k = 0; k < 3; k++) { const a = W[ix ? ix.getX(i + k) : i + k], b = W[ix ? ix.getX(i + (k + 1) % 3) : i + (k + 1) % 3], c = Math.max(1, Math.ceil(a.distanceTo(b) / 0.2));
       for (let j = 0; j < c; j++) f(a.x + (b.x - a.x) * j / c, a.y + (b.y - a.y) * j / c, a.z + (b.z - a.z) * j / c); } };
   const low = new Map(); PX2V.S.shot.bolt.group.traverse((o) => { if (o.isMesh) edges(o, (x, y, z) => { const k = Math.round(y / 0.25); if (!(low.get(k) <= z)) low.set(k, z); }); });
-  t.pose(M.CLEAR_DEG); let bolt = 1e9, xmin = 1e9; for (const n of A.rigid.carriage.nodes) edges(n.mesh, (x, y, z) => { xmin = Math.min(xmin, x); const m = low.get(Math.round(y / 0.25)); if (m !== undefined) bolt = Math.min(bolt, m - z); });
-  t.pose(M.CLEAR_DRY_DEG); let dry = 1e9; for (const n of A.rigid.carriage.nodes) edges(n.mesh, (x, y, z) => { if (x <= xd + %R%) dry = Math.min(dry, Math.max(zb[0] - z, z - zb[1]) - %R%); });
-  t.reset('rest'); t.frame(0); return { deg: M.CLEAR_DEG, stop: t.linkage.lo, bolt_mm: bolt, string_mm: xmin - xs, dry_deg: M.CLEAR_DRY_DEG, dry_string_mm: dry, dry_front_x: xd, packs: ctl.packs.size }; })()"""
+  const carriage = (f) => { for (const n of A.rigid.carriage.nodes) edges(n.mesh, f); };
+  // beside the string's path the gap in height, in front of it the distance to its farthest forward point
+  const under = (s) => { let g = 1e9; carriage((x, y, z) => { const h = Math.max(s.z0 - z, z - s.z1) - %R%, ahead = x - s.x - %R%; g = Math.min(g, ahead <= 0 ? h : Math.hypot(ahead, Math.max(0, h))); }); return g; };
+  const runs = {}; for (const [key, s] of Object.entries(swept)) { const P = ctl.packs.get(key), deg = M.clearDeg(P); t.pose(deg); runs[key.split('@')[0]] = { deg, front_x: s.x, page_front_x: P.xFront, string_mm: under(s) }; }
+  t.pose(M.CLEAR_DEG); let bolt = 1e9; carriage((x, y, z) => { const m = low.get(Math.round(y / 0.25)); if (m !== undefined) bolt = Math.min(bolt, m - z); });
+  const edge = under({ ...Object.values(swept)[0], x: M.CLEAR_FRONT_X });
+  t.reset('rest'); t.frame(0); return { stop: t.linkage.lo, deg: M.CLEAR_DEG, over_deg: M.CLEAR_OVER_DEG, dry_deg: M.CLEAR_DRY_DEG, bolt_mm: bolt, edge_mm: edge, runs }; })()"""
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
 def test_every_break_shoots_or_says_why(twin_server):
     base = twin_server
     ea = float(json.loads(_get(base, f"/api/twin/run_info?build={BUILD}")[0])["ea_kN"]["default"])
-    for g in (250, None):
+    for g in (100, 250, None):
         _get(base, f"/api/twin/toy_pack?build={BUILD}&part=shot&bolt_gr={_label(g)}&ea_kN={ea}")
     hb = Headless(BROWSER, 1600, 1000, GPU, QUIET_FLAGS, tag="px2toyss_")
     try:
@@ -671,8 +685,11 @@ def test_every_break_shoots_or_says_why(twin_server):
         return (q["holder"] == "nut" and q["F"] == latch0["F"] and abs(q["string_moved_mm"] - held) < 1e-9 and abs(q["nut"] - latch0["nut"]) < 1
                 and not q["replay_ms"] and q["lever_free"] is True and words in (q["say"] or ""))
 
-    for k in ("stowed", "near_stop", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second", "dry_home"):
+    for k in ("stowed", "near_stop", "light_then", "light_late_then", "above_then", "down_then", "one_error", "wait_then", "no_constants", "second", "dry_home"):
         check(k, shoots(s[k]))
+    for k in ("light_above", "light_late"):
+        check(k, nothing_fired(s[k], "Push the lever fully home, then shoot"))
+    check("light_wait", nothing_fired(s["light_wait"], "Loading this shot"))
     check("above", nothing_fired(s["above"], "Push the lever fully home, then shoot"))
     check("dry_above", nothing_fired(s["dry_above"], "Push the lever fully home, then shoot"))
     check("above_break", nothing_fired(s["above_break"], "not fully home"))
@@ -688,6 +705,11 @@ def test_every_break_shoots_or_says_why(twin_server):
     # one frame a second: the shot keeps its 1/400 (10 ms in 4 s), so the bolt has left and the lever is free
     check("slow_frames", s["slow_frames"]["t_ms"] == pytest.approx(10.0, abs=0.3))
     assert not bad, json.dumps(bad, indent=1)
-    assert clear and clear["packs"] >= 2 and clear["stop"] < clear["deg"], clear
-    assert clear["bolt_mm"] >= 1.0 and clear["string_mm"] >= 1.0, clear
-    assert clear["stop"] < clear["dry_deg"] and clear["dry_string_mm"] >= 1.0 and clear["dry_front_x"] > 0, clear
+    assert clear and clear["bolt_mm"] >= 1.0 and clear["edge_mm"] >= 1.0, clear
+    q = clear["runs"]
+    assert (q["250gr"]["deg"], q["100gr"]["deg"], q["dry"]["deg"]) == (clear["deg"], clear["over_deg"], clear["dry_deg"]), clear
+    for r in q.values():
+        assert clear["stop"] < r["deg"] and r["string_mm"] >= 1.0 and abs(r["front_x"] - r["page_front_x"]) < 0.1, clear
+    assert q["dry"]["front_x"] > 0, clear
+    # the levers let go above the stop stand where they were put: under 250 gr's limit, over 100 gr's
+    assert clear["over_deg"] < s["light_above"]["lever"] < s["near_stop"]["lever"] <= clear["deg"], clear

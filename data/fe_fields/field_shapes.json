@@ -1,0 +1,1785 @@
+{
+ "format": "px2.field_shapes",
+ "about": "shape each registered FE field was solved on (tools/fe/field_shape.py)",
+ "rows": [
+  {
+   "part": "25mm Limb#1",
+   "load_case": "brace_E35",
+   "fe_key": "79907078ce6dde2a",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6232,
+    "area_mm2": 19145.5894,
+    "inertia_mm5": [
+     4380234.73,
+     280500783.309,
+     281910450.25
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#1",
+   "load_case": "dry_fire_EA300_E35",
+   "fe_key": "8b8dda7f22e4d84b",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6232,
+    "area_mm2": 19145.5894,
+    "inertia_mm5": [
+     4380234.73,
+     280500783.309,
+     281910450.25
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#1",
+   "load_case": "latched_E35",
+   "fe_key": "ec2369d4c2ef4d0b",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6232,
+    "area_mm2": 19145.5894,
+    "inertia_mm5": [
+     4380234.73,
+     280500783.309,
+     281910450.25
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#1",
+   "load_case": "latched_E40",
+   "fe_key": "949a805066ebe338",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6232,
+    "area_mm2": 19145.5894,
+    "inertia_mm5": [
+     4380234.73,
+     280500783.309,
+     281910450.25
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#1",
+   "load_case": "shot_peak_154gr_E35",
+   "fe_key": "6a1dfa2950e8fee4",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6232,
+    "area_mm2": 19145.5894,
+    "inertia_mm5": [
+     4380234.73,
+     280500783.309,
+     281910450.25
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#2",
+   "load_case": "brace_E35",
+   "fe_key": "79907078ce6dde2a",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6227,
+    "area_mm2": 19145.5894,
+    "inertia_mm5": [
+     4380234.735,
+     280500782.549,
+     281910449.44
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#2",
+   "load_case": "dry_fire_EA300_E35",
+   "fe_key": "8b8dda7f22e4d84b",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6227,
+    "area_mm2": 19145.5894,
+    "inertia_mm5": [
+     4380234.735,
+     280500782.549,
+     281910449.44
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#2",
+   "load_case": "latched_E35",
+   "fe_key": "ec2369d4c2ef4d0b",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6227,
+    "area_mm2": 19145.5894,
+    "inertia_mm5": [
+     4380234.735,
+     280500782.549,
+     281910449.44
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#2",
+   "load_case": "latched_E40",
+   "fe_key": "949a805066ebe338",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6227,
+    "area_mm2": 19145.5894,
+    "inertia_mm5": [
+     4380234.735,
+     280500782.549,
+     281910449.44
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#2",
+   "load_case": "shot_peak_154gr_E35",
+   "fe_key": "6a1dfa2950e8fee4",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6227,
+    "area_mm2": 19145.5894,
+    "inertia_mm5": [
+     4380234.735,
+     280500782.549,
+     281910449.44
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#3",
+   "load_case": "brace_E35",
+   "fe_key": "79907078ce6dde2a",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6169,
+    "area_mm2": 19145.589,
+    "inertia_mm5": [
+     4380233.745,
+     280500758.743,
+     281910425.82
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#3",
+   "load_case": "dry_fire_EA300_E35",
+   "fe_key": "8b8dda7f22e4d84b",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6169,
+    "area_mm2": 19145.589,
+    "inertia_mm5": [
+     4380233.745,
+     280500758.743,
+     281910425.82
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#3",
+   "load_case": "latched_E35",
+   "fe_key": "ec2369d4c2ef4d0b",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6169,
+    "area_mm2": 19145.589,
+    "inertia_mm5": [
+     4380233.745,
+     280500758.743,
+     281910425.82
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#3",
+   "load_case": "latched_E40",
+   "fe_key": "949a805066ebe338",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6169,
+    "area_mm2": 19145.589,
+    "inertia_mm5": [
+     4380233.745,
+     280500758.743,
+     281910425.82
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#3",
+   "load_case": "shot_peak_154gr_E35",
+   "fe_key": "6a1dfa2950e8fee4",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.6169,
+    "area_mm2": 19145.589,
+    "inertia_mm5": [
+     4380233.745,
+     280500758.743,
+     281910425.82
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#4",
+   "load_case": "brace_E35",
+   "fe_key": "79907078ce6dde2a",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.617,
+    "area_mm2": 19145.589,
+    "inertia_mm5": [
+     4380233.732,
+     280500755.198,
+     281910422.283
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#4",
+   "load_case": "dry_fire_EA300_E35",
+   "fe_key": "8b8dda7f22e4d84b",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.617,
+    "area_mm2": 19145.589,
+    "inertia_mm5": [
+     4380233.732,
+     280500755.198,
+     281910422.283
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#4",
+   "load_case": "latched_E35",
+   "fe_key": "ec2369d4c2ef4d0b",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.617,
+    "area_mm2": 19145.589,
+    "inertia_mm5": [
+     4380233.732,
+     280500755.198,
+     281910422.283
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#4",
+   "load_case": "latched_E40",
+   "fe_key": "949a805066ebe338",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.617,
+    "area_mm2": 19145.589,
+    "inertia_mm5": [
+     4380233.732,
+     280500755.198,
+     281910422.283
+    ]
+   }
+  },
+  {
+   "part": "25mm Limb#4",
+   "load_case": "shot_peak_154gr_E35",
+   "fe_key": "6a1dfa2950e8fee4",
+   "source": {
+    "mesh_set": "px2_2026-12-22",
+    "note": "beam model, no solid: this row only catches a later change of the limb"
+   },
+   "shape": {
+    "volume_mm3": 41391.617,
+    "area_mm2": 19145.589,
+    "inertia_mm5": [
+     4380233.732,
+     280500755.198,
+     281910422.283
+    ]
+   }
+  },
+  {
+   "part": "ArmSpacer#1",
+   "load_case": "hand_peak_E40_cock",
+   "fe_key": "b643d51c3a687421",
+   "source": {
+    "mesh_set": "px2_2026-12-22"
+   },
+   "shape": {
+    "volume_mm3": 1099.8429,
+    "area_mm2": 997.9507,
+    "inertia_mm5": [
+     13734.324,
+     44668.372,
+     46513.714
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "dry_fire_EA300_E40",
+   "fe_key": "4a348e0d7ca0d47e",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/BottomCylLimbRetainer_1.step",
+    "sha256": "483cbbed15da2ae7",
+    "volume_mm3": 4697.583,
+    "cad_mm3": 4697.7076
+   },
+   "shape": {
+    "volume_mm3": 4702.6907,
+    "area_mm2": 3597.1052,
+    "inertia_mm5": [
+     223991.507,
+     639378.655,
+     675411.174
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "latched_E40",
+   "fe_key": "4a348e0d7ca0d47e",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/BottomCylLimbRetainer_1.step",
+    "sha256": "483cbbed15da2ae7",
+    "volume_mm3": 4697.583,
+    "cad_mm3": 4697.7076
+   },
+   "shape": {
+    "volume_mm3": 4702.6907,
+    "area_mm2": 3597.1052,
+    "inertia_mm5": [
+     223991.507,
+     639378.655,
+     675411.174
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "load_case": "shot_154gr_E40",
+   "fe_key": "4a348e0d7ca0d47e",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/BottomCylLimbRetainer_1.step",
+    "sha256": "483cbbed15da2ae7",
+    "volume_mm3": 4697.583,
+    "cad_mm3": 4697.7076
+   },
+   "shape": {
+    "volume_mm3": 4702.6907,
+    "area_mm2": 3597.1052,
+    "inertia_mm5": [
+     223991.507,
+     639378.655,
+     675411.174
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "dry_fire_EA300_E40",
+   "fe_key": "67522287e4536be1",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/BottomCylLimbRetainer_1.step",
+    "sha256": "483cbbed15da2ae7",
+    "volume_mm3": 4697.583,
+    "cad_mm3": 4697.7076
+   },
+   "shape": {
+    "volume_mm3": 4702.6919,
+    "area_mm2": 3597.1054,
+    "inertia_mm5": [
+     223991.589,
+     639378.857,
+     675411.419
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "latched_E40",
+   "fe_key": "67522287e4536be1",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/BottomCylLimbRetainer_1.step",
+    "sha256": "483cbbed15da2ae7",
+    "volume_mm3": 4697.583,
+    "cad_mm3": 4697.7076
+   },
+   "shape": {
+    "volume_mm3": 4702.6919,
+    "area_mm2": 3597.1054,
+    "inertia_mm5": [
+     223991.589,
+     639378.857,
+     675411.419
+    ]
+   }
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "load_case": "shot_154gr_E40",
+   "fe_key": "67522287e4536be1",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/BottomCylLimbRetainer_1.step",
+    "sha256": "483cbbed15da2ae7",
+    "volume_mm3": 4697.583,
+    "cad_mm3": 4697.7076
+   },
+   "shape": {
+    "volume_mm3": 4702.6919,
+    "area_mm2": 3597.1054,
+    "inertia_mm5": [
+     223991.589,
+     639378.857,
+     675411.419
+    ]
+   }
+  },
+  {
+   "part": "CableKnob#1",
+   "load_case": "dry_fire_brace_knob",
+   "fe_key": "d7a9a4bce2706b61",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+   },
+   "shape": {
+    "volume_mm3": 296.6875,
+    "area_mm2": 571.3055,
+    "inertia_mm5": [
+     5074.849,
+     5090.859,
+     9326.416
+    ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
+   }
+  },
+  {
+   "part": "CableKnob#1",
+   "load_case": "latched_rear_knob",
+   "fe_key": "d7695d63feaf01a9",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+   },
+   "shape": {
+    "volume_mm3": 296.6875,
+    "area_mm2": 571.3055,
+    "inertia_mm5": [
+     5074.849,
+     5090.859,
+     9326.416
+    ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
+   }
+  },
+  {
+   "part": "CableKnob#1",
+   "load_case": "shot_peak_brace_knob",
+   "fe_key": "d7a9a4bce2706b61",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+   },
+   "shape": {
+    "volume_mm3": 296.6875,
+    "area_mm2": 571.3055,
+    "inertia_mm5": [
+     5074.849,
+     5090.859,
+     9326.416
+    ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
+   }
+  },
+  {
+   "part": "CableKnob#2",
+   "load_case": "dry_fire_brace_knob",
+   "fe_key": "bbf9eb973a720f21",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+   },
+   "shape": {
+    "volume_mm3": 296.6876,
+    "area_mm2": 571.3055,
+    "inertia_mm5": [
+     5074.849,
+     5090.858,
+     9326.416
+    ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
+   }
+  },
+  {
+   "part": "CableKnob#2",
+   "load_case": "latched_rear_knob",
+   "fe_key": "24fd3697b08f0590",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+   },
+   "shape": {
+    "volume_mm3": 296.6876,
+    "area_mm2": 571.3055,
+    "inertia_mm5": [
+     5074.849,
+     5090.858,
+     9326.416
+    ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
+   }
+  },
+  {
+   "part": "CableKnob#2",
+   "load_case": "shot_peak_brace_knob",
+   "fe_key": "bbf9eb973a720f21",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved on a simplified revolved model measured on this set, 1 % more metal than the CAD, groove lip up to 0.19 mm off"
+   },
+   "shape": {
+    "volume_mm3": 296.6876,
+    "area_mm2": 571.3055,
+    "inertia_mm5": [
+     5074.849,
+     5090.858,
+     9326.416
+    ]
+   },
+   "older": {
+    "note": "thicker lip since 12-23 (DRYFIRE-GAINS); renewed values in the Effort rows",
+    "until": "CAD-RESYNC-MOUNT"
+   }
+  },
+  {
+   "part": "EccentricBush#1",
+   "load_case": "trigger_overtravel_45N_bush",
+   "fe_key": "18938a2e48474e7b",
+   "source": {
+    "mesh_set": "px2_2026-12-17"
+   },
+   "shape": {
+    "volume_mm3": 101.3824,
+    "area_mm2": 245.342,
+    "inertia_mm5": [
+     646.163,
+     689.917,
+     694.255
+    ]
+   }
+  },
+  {
+   "part": "EccentricBush#2",
+   "load_case": "trigger_overtravel_45N_bush",
+   "fe_key": "18938a2e48474e7b",
+   "source": {
+    "mesh_set": "px2_2026-12-17"
+   },
+   "shape": {
+    "volume_mm3": 101.3824,
+    "area_mm2": 245.342,
+    "inertia_mm5": [
+     646.164,
+     689.918,
+     694.256
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "load_case": "dry_fire_EA300_E40",
+   "fe_key": "95285fe44378060e",
+   "source": {
+    "step": "docs/fe/inputs/riser/FrontLimbHolder_1.step",
+    "sha256": "a257829f4d665c59",
+    "volume_mm3": 2340.043,
+    "cad_mm3": 2340.0432
+   },
+   "shape": {
+    "volume_mm3": 2339.4036,
+    "area_mm2": 2132.6443,
+    "inertia_mm5": [
+     57209.201,
+     471402.267,
+     524561.795
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "load_case": "latched_E40",
+   "fe_key": "95285fe44378060e",
+   "source": {
+    "step": "docs/fe/inputs/riser/FrontLimbHolder_1.step",
+    "sha256": "a257829f4d665c59",
+    "volume_mm3": 2340.043,
+    "cad_mm3": 2340.0432
+   },
+   "shape": {
+    "volume_mm3": 2339.4036,
+    "area_mm2": 2132.6443,
+    "inertia_mm5": [
+     57209.201,
+     471402.267,
+     524561.795
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "load_case": "shot_154gr_E40",
+   "fe_key": "95285fe44378060e",
+   "source": {
+    "step": "docs/fe/inputs/riser/FrontLimbHolder_1.step",
+    "sha256": "a257829f4d665c59",
+    "volume_mm3": 2340.043,
+    "cad_mm3": 2340.0432
+   },
+   "shape": {
+    "volume_mm3": 2339.4036,
+    "area_mm2": 2132.6443,
+    "inertia_mm5": [
+     57209.201,
+     471402.267,
+     524561.795
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "load_case": "dry_fire_EA300_E40",
+   "fe_key": "23b801480a072535",
+   "source": {
+    "step": "docs/fe/inputs/riser/FrontLimbHolder_1.step",
+    "sha256": "a257829f4d665c59",
+    "volume_mm3": 2340.043,
+    "cad_mm3": 2340.0432
+   },
+   "shape": {
+    "volume_mm3": 2339.404,
+    "area_mm2": 2132.6447,
+    "inertia_mm5": [
+     57209.222,
+     471402.327,
+     524561.872
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "load_case": "latched_E40",
+   "fe_key": "23b801480a072535",
+   "source": {
+    "step": "docs/fe/inputs/riser/FrontLimbHolder_1.step",
+    "sha256": "a257829f4d665c59",
+    "volume_mm3": 2340.043,
+    "cad_mm3": 2340.0432
+   },
+   "shape": {
+    "volume_mm3": 2339.404,
+    "area_mm2": 2132.6447,
+    "inertia_mm5": [
+     57209.222,
+     471402.327,
+     524561.872
+    ]
+   }
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "load_case": "shot_154gr_E40",
+   "fe_key": "23b801480a072535",
+   "source": {
+    "step": "docs/fe/inputs/riser/FrontLimbHolder_1.step",
+    "sha256": "a257829f4d665c59",
+    "volume_mm3": 2340.043,
+    "cad_mm3": 2340.0432
+   },
+   "shape": {
+    "volume_mm3": 2339.404,
+    "area_mm2": 2132.6447,
+    "inertia_mm5": [
+     57209.222,
+     471402.327,
+     524561.872
+    ]
+   }
+  },
+  {
+   "part": "LeftCam#1",
+   "load_case": "dry_fire_5050N_cf1",
+   "fe_key": "fab6fd4091825c74",
+   "source": {
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+   },
+   "shape": {
+    "volume_mm3": 6916.5729,
+    "area_mm2": 5404.8639,
+    "inertia_mm5": [
+     837178.243,
+     1442036.932,
+     2218456.507
+    ]
+   }
+  },
+  {
+   "part": "LeftCam#1",
+   "load_case": "latched_E35_cf1",
+   "fe_key": "13207ee8caf13bc7",
+   "source": {
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+   },
+   "shape": {
+    "volume_mm3": 6916.5729,
+    "area_mm2": 5404.8639,
+    "inertia_mm5": [
+     837178.243,
+     1442036.932,
+     2218456.507
+    ]
+   }
+  },
+  {
+   "part": "LeftCam#1",
+   "load_case": "shot_190gr_E37_cf1",
+   "fe_key": "0f9f7402c2ac80a7",
+   "source": {
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+   },
+   "shape": {
+    "volume_mm3": 6916.5729,
+    "area_mm2": 5404.8639,
+    "inertia_mm5": [
+     837178.243,
+     1442036.932,
+     2218456.507
+    ]
+   }
+  },
+  {
+   "part": "LimbClamp#1",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
+   "source": {
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
+   },
+   "shape": {
+    "volume_mm3": 4579.7002,
+    "area_mm2": 4003.4697,
+    "inertia_mm5": [
+     225901.786,
+     646487.208,
+     749356.532
+    ]
+   }
+  },
+  {
+   "part": "LimbClamp_Lower#1",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
+   "source": {
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
+   },
+   "shape": {
+    "volume_mm3": 4579.7028,
+    "area_mm2": 4003.467,
+    "inertia_mm5": [
+     225901.226,
+     646487.16,
+     749358.87
+    ]
+   }
+  },
+  {
+   "part": "MirrorLeftCam#1",
+   "load_case": "dry_fire_5050N_cf1",
+   "fe_key": "fab6fd4091825c74",
+   "source": {
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+   },
+   "shape": {
+    "volume_mm3": 6916.8679,
+    "area_mm2": 5405.4666,
+    "inertia_mm5": [
+     837302.608,
+     1442175.148,
+     2218717.769
+    ]
+   }
+  },
+  {
+   "part": "MirrorLeftCam#1",
+   "load_case": "latched_E35_cf1",
+   "fe_key": "13207ee8caf13bc7",
+   "source": {
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+   },
+   "shape": {
+    "volume_mm3": 6916.8679,
+    "area_mm2": 5405.4666,
+    "inertia_mm5": [
+     837302.608,
+     1442175.148,
+     2218717.769
+    ]
+   }
+  },
+  {
+   "part": "MirrorLeftCam#1",
+   "load_case": "shot_190gr_E37_cf1",
+   "fe_key": "0f9f7402c2ac80a7",
+   "source": {
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on docs/cad/CAM-FLOW-CAD/LeftCam_cf1.step, the saved part's shape"
+   },
+   "shape": {
+    "volume_mm3": 6916.8679,
+    "area_mm2": 5405.4666,
+    "inertia_mm5": [
+     837302.608,
+     1442175.148,
+     2218717.769
+    ]
+   }
+  },
+  {
+   "part": "MirrorLimbClamp#1",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
+   "source": {
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
+   },
+   "shape": {
+    "volume_mm3": 4579.6965,
+    "area_mm2": 4003.4711,
+    "inertia_mm5": [
+     225901.383,
+     646486.444,
+     749355.717
+    ]
+   }
+  },
+  {
+   "part": "MirrorLimbClamp1_Lower#1",
+   "load_case": "shot_190gr_E37_axle2020",
+   "fe_key": "fd45c2e34c25c8b8",
+   "source": {
+    "mesh_set": "px2_2026-12-25",
+    "note": "solved on DRYFIRE-GAINS' clamp (s31), the saved part's shape (clamp_fields.py)"
+   },
+   "shape": {
+    "volume_mm3": 4579.7011,
+    "area_mm2": 4003.4695,
+    "inertia_mm5": [
+     225901.081,
+     646486.871,
+     749358.698
+    ]
+   }
+  },
+  {
+   "part": "MirrorSliderBody_MidPlateV2#1",
+   "load_case": "L1_cocking_MID_BR_pick_7075",
+   "fe_key": "f0ecc4a2415d80c9",
+   "source": {
+    "mesh_set": "px2_2026-12-21"
+   },
+   "shape": {
+    "volume_mm3": 12690.6037,
+    "area_mm2": 13080.227,
+    "inertia_mm5": [
+     755888.92,
+     71889044.292,
+     72613324.017
+    ]
+   }
+  },
+  {
+   "part": "MirrorSliderBody_OutPlateV2#1",
+   "load_case": "latched_rear_stop_E40_cock",
+   "fe_key": "24b75513765727be",
+   "source": {
+    "mesh_set": "px2_2026-12-20"
+   },
+   "shape": {
+    "volume_mm3": 7870.0132,
+    "area_mm2": 10836.6725,
+    "inertia_mm5": [
+     434625.732,
+     53117250.144,
+     53546630.53
+    ]
+   }
+  },
+  {
+   "part": "MirrorSliderBody_OutPlateV2#1",
+   "load_case": "moving_cocking_outplate_E40",
+   "fe_key": "9f3bf5e19c4024a4",
+   "source": {
+    "step": "docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1220.step",
+    "sha256": "fce2902b29ab2bef",
+    "volume_mm3": 7867.484,
+    "cad_mm3": 7867.4841,
+    "note": "mirror of SliderBody_OutPlateV2#1"
+   },
+   "shape": {
+    "volume_mm3": 7870.0132,
+    "area_mm2": 10836.6725,
+    "inertia_mm5": [
+     434625.732,
+     53117250.188,
+     53546630.573
+    ]
+   }
+  },
+  {
+   "part": "NutV2#1",
+   "load_case": "L2_latched_600N_mu030_D2",
+   "fe_key": "719b569211589c03",
+   "source": {
+    "step": "docs/fe/inputs/PX2_TriggerNut_D2-steel.step",
+    "sha256": "26183262b974b765",
+    "volume_mm3": 745.034,
+    "cad_mm3": 745.0369
+   },
+   "shape": {
+    "volume_mm3": 744.362,
+    "area_mm2": 658.8778,
+    "inertia_mm5": [
+     6748.0,
+     20340.424,
+     21432.716
+    ]
+   }
+  },
+  {
+   "part": "PlateArm#1",
+   "load_case": "latched_rear_stop_E40_cock",
+   "fe_key": "f23f79a14a8851f9",
+   "source": {
+    "step": "docs/fe/inputs/PlateArm.step",
+    "sha256": "aa11c721590c87e0",
+    "volume_mm3": 15420.484,
+    "cad_mm3": 15420.0317
+   },
+   "shape": {
+    "volume_mm3": 15411.1405,
+    "area_mm2": 8033.184,
+    "inertia_mm5": [
+     288949.281,
+     65669237.553,
+     65814736.583
+    ]
+   }
+  },
+  {
+   "part": "PlateArm_ M#1",
+   "load_case": "latched_hand_peak_E40_cock",
+   "fe_key": "b5d27170fc9dd727",
+   "source": {
+    "step": "docs/fe/inputs/PlateArm_M.step",
+    "sha256": "5485728357e3b35e",
+    "volume_mm3": 15200.974,
+    "cad_mm3": 15199.725
+   },
+   "shape": {
+    "volume_mm3": 15193.0604,
+    "area_mm2": 8124.1271,
+    "inertia_mm5": [
+     286248.511,
+     63389971.044,
+     63536826.109
+    ]
+   }
+  },
+  {
+   "part": "PlateMidarmV2#1",
+   "load_case": "latched_rear_stop_E40_cock",
+   "fe_key": "49d8925cc60e15fe",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/PlateMidarmV2_1.step",
+    "sha256": "a4659db375aa224f",
+    "volume_mm3": 7775.221,
+    "cad_mm3": 7775.0041
+   },
+   "shape": {
+    "volume_mm3": 7762.8867,
+    "area_mm2": 6166.0873,
+    "inertia_mm5": [
+     645339.708,
+     8624395.667,
+     9210635.271
+    ]
+   }
+  },
+  {
+   "part": "PlateMidarmV2_M#1",
+   "load_case": "latched_rear_stop_E40_cock",
+   "fe_key": "3c7524d702edc8a7",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/PlateMidarmV2_M_1.step",
+    "sha256": "ff635b11633072a7",
+    "volume_mm3": 7576.336,
+    "cad_mm3": 7575.7061
+   },
+   "shape": {
+    "volume_mm3": 7566.4308,
+    "area_mm2": 6194.0482,
+    "inertia_mm5": [
+     636571.019,
+     8465800.903,
+     9044633.162
+    ]
+   }
+  },
+  {
+   "part": "PlateSliderV3#1",
+   "load_case": "latched_rear_stop_E40_cock",
+   "fe_key": "4beeebf5725af8e5",
+   "source": {
+    "step": "docs/fe/inputs/PlateSliderV3_CARW.step",
+    "sha256": "27a8228dc16f4f8b",
+    "volume_mm3": 959.955,
+    "cad_mm3": 959.9656
+   },
+   "shape": {
+    "volume_mm3": 959.7886,
+    "area_mm2": 1290.2435,
+    "inertia_mm5": [
+     43568.644,
+     62580.197,
+     102328.363
+    ]
+   }
+  },
+  {
+   "part": "PlateSliderV3_M#1",
+   "load_case": "latched_rear_stop_E40_rounds_1222",
+   "fe_key": "4187590c626daff2",
+   "source": {
+    "step": "docs/cad/PLATE-ROUNDS-CAD/PlateSliderV3_M_saved.step",
+    "sha256": "f24b696c9d92d898",
+    "volume_mm3": 915.357,
+    "cad_mm3": 915.3819
+   },
+   "shape": {
+    "volume_mm3": 915.7135,
+    "area_mm2": 1310.3257,
+    "inertia_mm5": [
+     43335.573,
+     59674.027,
+     99460.974
+    ]
+   }
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "load_case": "dry_fire_EA300_E40",
+   "fe_key": "e825e65fa939299e",
+   "source": {
+    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
+    "sha256": "4e426af7cb80b2aa",
+    "volume_mm3": 10087.893,
+    "cad_mm3": 10087.7708
+   },
+   "shape": {
+    "volume_mm3": 10070.8976,
+    "area_mm2": 5781.3894,
+    "inertia_mm5": [
+     903922.09,
+     4145376.249,
+     4993338.49
+    ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
+   }
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "load_case": "latched_E40",
+   "fe_key": "5a0d54475f27b57c",
+   "source": {
+    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
+    "sha256": "4e426af7cb80b2aa",
+    "volume_mm3": 10087.893,
+    "cad_mm3": 10087.7708
+   },
+   "shape": {
+    "volume_mm3": 10070.8976,
+    "area_mm2": 5781.3894,
+    "inertia_mm5": [
+     903922.09,
+     4145376.249,
+     4993338.49
+    ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
+   }
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "load_case": "shot_154gr_E40",
+   "fe_key": "f34ecab44a558d5a",
+   "source": {
+    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
+    "sha256": "4e426af7cb80b2aa",
+    "volume_mm3": 10087.893,
+    "cad_mm3": 10087.7708
+   },
+   "shape": {
+    "volume_mm3": 10070.8976,
+    "area_mm2": 5781.3894,
+    "inertia_mm5": [
+     903922.09,
+     4145376.249,
+     4993338.49
+    ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
+   }
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "load_case": "dry_fire_EA300_E40",
+   "fe_key": "383dfe5f209feed5",
+   "source": {
+    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
+    "sha256": "4e426af7cb80b2aa",
+    "volume_mm3": 10087.893,
+    "cad_mm3": 10087.7708
+   },
+   "shape": {
+    "volume_mm3": 10070.8953,
+    "area_mm2": 5781.3893,
+    "inertia_mm5": [
+     903921.823,
+     4145375.097,
+     4993337.094
+    ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
+   }
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "load_case": "latched_E40",
+   "fe_key": "715d8e1c232e7365",
+   "source": {
+    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
+    "sha256": "4e426af7cb80b2aa",
+    "volume_mm3": 10087.893,
+    "cad_mm3": 10087.7708
+   },
+   "shape": {
+    "volume_mm3": 10070.8953,
+    "area_mm2": 5781.3893,
+    "inertia_mm5": [
+     903921.823,
+     4145375.097,
+     4993337.094
+    ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
+   }
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "load_case": "shot_154gr_E40",
+   "fe_key": "151f6cc7c83f2429",
+   "source": {
+    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
+    "sha256": "4e426af7cb80b2aa",
+    "volume_mm3": 10087.893,
+    "cad_mm3": 10087.7708
+   },
+   "shape": {
+    "volume_mm3": 10070.8953,
+    "area_mm2": 5781.3893,
+    "inertia_mm5": [
+     903921.823,
+     4145375.097,
+     4993337.094
+    ]
+   },
+   "older": {
+    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
+    "until": "next holder solve"
+   }
+  },
+  {
+   "part": "RiserLeft#1",
+   "load_case": "dry_fire_EA300_E40",
+   "fe_key": "508ec309ab445a78",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved from a STEP of the same part, joined to its limb holders and to retainers of an earlier shape"
+   },
+   "shape": {
+    "volume_mm3": 34583.1351,
+    "area_mm2": 17372.26,
+    "inertia_mm5": [
+     17715698.155,
+     23254413.872,
+     40212977.118
+    ]
+   }
+  },
+  {
+   "part": "RiserLeft#1",
+   "load_case": "latched_E40",
+   "fe_key": "9abccd86303280ac",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved from a STEP of the same part, joined to its limb holders and to retainers of an earlier shape"
+   },
+   "shape": {
+    "volume_mm3": 34583.1351,
+    "area_mm2": 17372.26,
+    "inertia_mm5": [
+     17715698.155,
+     23254413.872,
+     40212977.118
+    ]
+   }
+  },
+  {
+   "part": "RiserLeft#1",
+   "load_case": "shot_154gr_E40",
+   "fe_key": "187d6b9e4ad2e1cc",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved from a STEP of the same part, joined to its limb holders and to retainers of an earlier shape"
+   },
+   "shape": {
+    "volume_mm3": 34583.1351,
+    "area_mm2": 17372.26,
+    "inertia_mm5": [
+     17715698.155,
+     23254413.872,
+     40212977.118
+    ]
+   }
+  },
+  {
+   "part": "RiserRight#1",
+   "load_case": "dry_fire_EA300_E40",
+   "fe_key": "a5dae517d31dbcd2",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved from a STEP of the same part, joined to its limb holders and to retainers of an earlier shape"
+   },
+   "shape": {
+    "volume_mm3": 34583.0674,
+    "area_mm2": 17372.3367,
+    "inertia_mm5": [
+     17715651.67,
+     23254291.708,
+     40212805.434
+    ]
+   }
+  },
+  {
+   "part": "RiserRight#1",
+   "load_case": "latched_E40",
+   "fe_key": "7c3070cfe0b150e9",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved from a STEP of the same part, joined to its limb holders and to retainers of an earlier shape"
+   },
+   "shape": {
+    "volume_mm3": 34583.0674,
+    "area_mm2": 17372.3367,
+    "inertia_mm5": [
+     17715651.67,
+     23254291.708,
+     40212805.434
+    ]
+   }
+  },
+  {
+   "part": "RiserRight#1",
+   "load_case": "shot_154gr_E40",
+   "fe_key": "4154930fc8d03446",
+   "source": {
+    "mesh_set": "px2_2026-12-04",
+    "note": "solved from a STEP of the same part, joined to its limb holders and to retainers of an earlier shape"
+   },
+   "shape": {
+    "volume_mm3": 34583.0674,
+    "area_mm2": 17372.3367,
+    "inertia_mm5": [
+     17715651.67,
+     23254291.708,
+     40212805.434
+    ]
+   }
+  },
+  {
+   "part": "Sear#1",
+   "load_case": "L2_latched_600N_mu030_4140",
+   "fe_key": "79b21b56fb5a4a75",
+   "source": {
+    "step": "docs/fe/inputs/Sear_2026-12-21.step",
+    "sha256": "2c8d34051c30e743",
+    "volume_mm3": 952.415,
+    "cad_mm3": 952.4203,
+    "note": "two solids in the STEP, one part"
+   },
+   "shape": {
+    "volume_mm3": 954.4661,
+    "area_mm2": 1230.448,
+    "inertia_mm5": [
+     14842.214,
+     29162.988,
+     35247.365
+    ]
+   },
+   "older": {
+    "note": "nose corner R1.5 and axle lugs R2.2 since 12-24 (SEAR-ROUNDS-CAD); renewed values in the Effort rows",
+    "until": "next latched sear solve"
+   }
+  },
+  {
+   "part": "SliderBody_MidPlate2#1",
+   "load_case": "latched_517_mu030",
+   "fe_key": "55f96d3ee3620c4a",
+   "source": {
+    "mesh_set": "px2_2026-12-20"
+   },
+   "shape": {
+    "volume_mm3": 8129.0614,
+    "area_mm2": 6859.7795,
+    "inertia_mm5": [
+     462387.738,
+     11513856.541,
+     11964050.687
+    ]
+   }
+  },
+  {
+   "part": "SliderBody_MidPlate2#2",
+   "load_case": "latched_517_mu030",
+   "fe_key": "55f96d3ee3620c4a",
+   "source": {
+    "mesh_set": "px2_2026-12-20"
+   },
+   "shape": {
+    "volume_mm3": 8129.0614,
+    "area_mm2": 6859.7795,
+    "inertia_mm5": [
+     462387.738,
+     11513856.541,
+     11964050.687
+    ]
+   }
+  },
+  {
+   "part": "SliderBody_MidPlateV2#1",
+   "load_case": "L1_cocking_MID_BR_pick_7075",
+   "fe_key": "f0ecc4a2415d80c9",
+   "source": {
+    "mesh_set": "px2_2026-12-21"
+   },
+   "shape": {
+    "volume_mm3": 12690.6031,
+    "area_mm2": 13080.2267,
+    "inertia_mm5": [
+     755888.879,
+     71889041.722,
+     72613321.412
+    ]
+   }
+  },
+  {
+   "part": "SliderBody_OutPlateV2#1",
+   "load_case": "latched_rear_stop_E40_cock",
+   "fe_key": "24b75513765727be",
+   "source": {
+    "mesh_set": "px2_2026-12-20"
+   },
+   "shape": {
+    "volume_mm3": 7870.0132,
+    "area_mm2": 10836.6725,
+    "inertia_mm5": [
+     434625.732,
+     53117250.188,
+     53546630.573
+    ]
+   }
+  },
+  {
+   "part": "SliderBody_OutPlateV2#1",
+   "load_case": "moving_cocking_outplate_E40",
+   "fe_key": "9f3bf5e19c4024a4",
+   "source": {
+    "step": "docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1220.step",
+    "sha256": "fce2902b29ab2bef",
+    "volume_mm3": 7867.484,
+    "cad_mm3": 7867.4841
+   },
+   "shape": {
+    "volume_mm3": 7870.0132,
+    "area_mm2": 10836.6725,
+    "inertia_mm5": [
+     434625.732,
+     53117250.188,
+     53546630.573
+    ]
+   }
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "dry_fire_3245N_b",
+   "fe_key": "852fec2692c7640f",
+   "source": {
+    "step": "docs/fe/inputs/Tensioner_2026-12-22_nose.step",
+    "sha256": "560faa9b935e4cf1",
+    "volume_mm3": 21310.248,
+    "cad_mm3": 21310.3713
+   },
+   "shape": {
+    "volume_mm3": 21310.4248,
+    "area_mm2": 9490.0152,
+    "inertia_mm5": [
+     6779082.557,
+     14286721.306,
+     20675126.633
+    ]
+   },
+   "older": {
+    "note": "0.009 % volume change on 12-23, away from the slot",
+    "until": "CAD-RESYNC-MOUNT"
+   }
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "latched_578N_b",
+   "fe_key": "6939fee2a2bbd973",
+   "source": {
+    "step": "docs/fe/inputs/Tensioner_2026-12-22_nose.step",
+    "sha256": "560faa9b935e4cf1",
+    "volume_mm3": 21310.248,
+    "cad_mm3": 21310.3713
+   },
+   "shape": {
+    "volume_mm3": 21310.4248,
+    "area_mm2": 9490.0152,
+    "inertia_mm5": [
+     6779082.557,
+     14286721.306,
+     20675126.633
+    ]
+   },
+   "older": {
+    "note": "0.009 % volume change on 12-23, away from the slot",
+    "until": "CAD-RESYNC-MOUNT"
+   }
+  },
+  {
+   "part": "Tensioner#1",
+   "load_case": "shot_190gr_1349N_b",
+   "fe_key": "2847deae36bfb8b2",
+   "source": {
+    "step": "docs/fe/inputs/Tensioner_2026-12-22_nose.step",
+    "sha256": "560faa9b935e4cf1",
+    "volume_mm3": 21310.248,
+    "cad_mm3": 21310.3713
+   },
+   "shape": {
+    "volume_mm3": 21310.4248,
+    "area_mm2": 9490.0152,
+    "inertia_mm5": [
+     6779082.557,
+     14286721.306,
+     20675126.633
+    ]
+   },
+   "older": {
+    "note": "0.009 % volume change on 12-23, away from the slot",
+    "until": "CAD-RESYNC-MOUNT"
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "dry_fire_EA300_E40",
+   "fe_key": "dd8db87c049ed2a5",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/TopCylLimbRetainer_1.step",
+    "sha256": "23e379a4eb102afe",
+    "volume_mm3": 4259.769,
+    "cad_mm3": 4259.861
+   },
+   "shape": {
+    "volume_mm3": 4267.4874,
+    "area_mm2": 3742.1071,
+    "inertia_mm5": [
+     219118.112,
+     525181.724,
+     562152.046
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "latched_E40",
+   "fe_key": "dd8db87c049ed2a5",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/TopCylLimbRetainer_1.step",
+    "sha256": "23e379a4eb102afe",
+    "volume_mm3": 4259.769,
+    "cad_mm3": 4259.861
+   },
+   "shape": {
+    "volume_mm3": 4267.4874,
+    "area_mm2": 3742.1071,
+    "inertia_mm5": [
+     219118.112,
+     525181.724,
+     562152.046
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "load_case": "shot_154gr_E40",
+   "fe_key": "dd8db87c049ed2a5",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/TopCylLimbRetainer_1.step",
+    "sha256": "23e379a4eb102afe",
+    "volume_mm3": 4259.769,
+    "cad_mm3": 4259.861
+   },
+   "shape": {
+    "volume_mm3": 4267.4874,
+    "area_mm2": 3742.1071,
+    "inertia_mm5": [
+     219118.112,
+     525181.724,
+     562152.046
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#2",
+   "load_case": "dry_fire_EA300_E40",
+   "fe_key": "8ddaf6886a01bb44",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/TopCylLimbRetainer_1.step",
+    "sha256": "23e379a4eb102afe",
+    "volume_mm3": 4259.769,
+    "cad_mm3": 4259.861
+   },
+   "shape": {
+    "volume_mm3": 4267.486,
+    "area_mm2": 3742.1074,
+    "inertia_mm5": [
+     219118.045,
+     525181.583,
+     562151.868
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#2",
+   "load_case": "latched_E40",
+   "fe_key": "8ddaf6886a01bb44",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/TopCylLimbRetainer_1.step",
+    "sha256": "23e379a4eb102afe",
+    "volume_mm3": 4259.769,
+    "cad_mm3": 4259.861
+   },
+   "shape": {
+    "volume_mm3": 4267.486,
+    "area_mm2": 3742.1074,
+    "inertia_mm5": [
+     219118.045,
+     525181.583,
+     562151.868
+    ]
+   }
+  },
+  {
+   "part": "TopCylLimbRetainer#2",
+   "load_case": "shot_154gr_E40",
+   "fe_key": "8ddaf6886a01bb44",
+   "source": {
+    "step": "docs/fe/inputs/fe1212/TopCylLimbRetainer_1.step",
+    "sha256": "23e379a4eb102afe",
+    "volume_mm3": 4259.769,
+    "cad_mm3": 4259.861
+   },
+   "shape": {
+    "volume_mm3": 4267.486,
+    "area_mm2": 3742.1074,
+    "inertia_mm5": [
+     219118.045,
+     525181.583,
+     562151.868
+    ]
+   }
+  },
+  {
+   "part": "TriggerLeft#1",
+   "load_case": "latched_600N_mu030_saved_1222",
+   "fe_key": "754bc439d6efb00c",
+   "source": {
+    "step": "docs/cad/TRIG-STOP-TRIM/TriggerLeft_saved.step",
+    "sha256": "4a6ffb157cf80f78",
+    "volume_mm3": 3397.026,
+    "cad_mm3": 3396.9581
+   },
+   "shape": {
+    "volume_mm3": 3398.584,
+    "area_mm2": 2760.2019,
+    "inertia_mm5": [
+     171200.939,
+     592487.183,
+     750227.095
+    ]
+   },
+   "older": {
+    "note": "safety pocket deepened 12-24 (SAFE-POCKET-CAD), away from the cheek",
+    "until": "next trigger solve"
+   }
+  },
+  {
+   "part": "TriggerReleaseBlock#1",
+   "load_case": "latched_600N_mu030_saved_1222",
+   "fe_key": "754bc439d6efb00c",
+   "source": {
+    "step": "docs/cad/TRIG-SELFHOLD/TriggerReleaseBlock_saved.step",
+    "sha256": "509831f26ef688da",
+    "volume_mm3": 38.307,
+    "cad_mm3": 38.3071
+   },
+   "shape": {
+    "volume_mm3": 38.1609,
+    "area_mm2": 104.7944,
+    "inertia_mm5": [
+     51.177,
+     167.521,
+     195.303
+    ]
+   }
+  },
+  {
+   "part": "TriggerRight#1",
+   "load_case": "latched_600N_mu030_saved_1222",
+   "fe_key": "754bc439d6efb00c",
+   "source": {
+    "step": "docs/cad/TRIG-STOP-TRIM/TriggerRight_saved.step",
+    "sha256": "f8fadf90d0d50014",
+    "volume_mm3": 3284.296,
+    "cad_mm3": 3284.2978
+   },
+   "shape": {
+    "volume_mm3": 3286.9025,
+    "area_mm2": 2815.8616,
+    "inertia_mm5": [
+     169277.568,
+     562118.087,
+     718270.137
+    ]
+   }
+  }
+ ]
+}

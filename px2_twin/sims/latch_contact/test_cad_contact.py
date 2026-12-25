@@ -1,6 +1,6 @@
 """TRIG-INSERT: the latch sim's trigger and sear outlines, and its exact sear-trigger contact features, are the CAD's.
 
-Checked against the CAD export (data/meshes/<set>/px2.glb, the mesh set the twin draws) within 0.05 mm:
+Checked against the CAD export (data/latch_export/<set>/px2.glb, the latch parts as saved today) within 0.05 mm:
 - the committed outlines (p2_pick_latch_spec.json, used by p2_pick, p2_pick_strbal and p2_sized) equal a fresh
   extraction from the export;
 - every vertex of the export's TriggerReleaseBlock and SearRoller (placed in the sim frames the twin draws them in)
@@ -35,7 +35,7 @@ def fresh(spec):
 def test_spec_outlines_equal_cad_export(spec, fresh):
     import hashlib
 
-    glb = CC.REPO / "data" / "meshes" / spec["cad_contact"]["mesh_set"] / "px2.glb"
+    glb = CC.glb_path(spec["cad_contact"]["mesh_set"])
     assert hashlib.sha256(glb.read_bytes()).hexdigest() == spec["cad_contact"]["glb_sha256"]
     for part in ("trigger", "sear"):
         d = CC.outline_deviation(spec["profiles_rel_B"][part], fresh["profiles_rel_B"][part])
@@ -129,3 +129,84 @@ def test_exact_features_are_cads_and_kept(spec):
         ex = S._resolve_st_exact(build_design(load_definition(build)))
         assert ex is not None and len(ex["chain"]) == 3, f"{build}: the exact sear-trigger contact was dropped"
         assert ex["r"] == pytest.approx(3.5)
+
+
+def test_open_stops_are_where_the_drawn_parts_meet(spec, fresh):
+    """TWIN-TRUTH-FIX: the nut's open stop was 51.6 deg, a pin the bow no longer has, and the sear went 2.8 deg into its soft
+    block. Both are read from the CAD export: the nut on its drawn sleeve (the raw nut mesh against the raw sleeve mesh says
+    the same), the sear lug on the drawn 98A block."""
+    from shapely import affinity
+    from shapely.geometry import Polygon
+
+    rb = spec["cad_contact"]["readback"]["open_stops"]
+    now = fresh["readback"]["open_stops"]
+    for k in ("nut_open_deg", "sear_block_open_deg"):
+        assert rb[k] == pytest.approx(now[k], abs=0.01), k
+    assert spec["cad_contact"]["stops_deg"]["nut_open"] == rb["nut_open_deg"]
+    sc, N, S = CC._scene(spec["cad_contact"]["mesh_set"]), np.array(spec["pivots_B"]["nut"]), np.array(spec["pivots_B"]["sear"])
+    nut, sleeve = CC._silhouette(CC._mesh(sc, "NutV2#1")), CC._silhouette(CC._mesh(sc, CC.SLEEVE_NODE))
+    turn = CC._first_touch(nut, sleeve, N, -1.0, 10.0, 70.0)
+    sim = affinity.translate(Polygon(spec["profiles_rel_B"]["nut"]), *N)
+    drawn = min(np.arange(-6.0, 6.0, 0.05), key=lambda a: affinity.rotate(sim, a, origin=tuple(N)).symmetric_difference(nut).area)
+    assert turn - drawn == pytest.approx(rb["nut_open_deg"], abs=0.15)      # the outline's pose is fitted on a 0.05 deg grid
+    # the sear, put where the sim puts it at its stop, just meets the block; at the old 33.4 deg it was 1.4 mm2 inside
+    blk = CC._mesh(sc, CC.STOP_BLOCK_NODE)
+    y = float(blk.bounds[:, 1].mean())
+    lug, block = CC._cut_y(CC._mesh(sc, CC.SEAR_NODES[0]), y), CC._cut_y(blk, y)
+    inside = lambda open_deg: affinity.rotate(lug, open_deg - spec["cad_contact"]["sear_ref_deg"], origin=tuple(S)).intersection(block).area  # noqa: E731
+    assert inside(rb["sear_block_open_deg"]) < 0.01 and inside(33.4) > 1.0
+
+
+def test_play_stops_the_nut_and_the_sear_at_the_drawn_stops(spec):
+    """The release in Play and on the timeline uses those same stops, the nut on its printed sleeve's own law."""
+    from px2_twin.toy import toy_trigger as T
+
+    M = T._release_module()
+    kw = T.sear_stop_setup(M)["kw"]
+    rb = spec["cad_contact"]["readback"]["open_stops"]
+    assert kw["sear_stop"][0] == rb["sear_block_open_deg"]
+    law = json.loads(T.SLEEVE_LAW_FILE.read_text(encoding="utf-8"))["laws"]["nut"]
+    d = 0.5
+    F = law["C"] * d ** 1.5
+    assert kw["curve_nut"]((d + F / law["k_bend_N_per_mm"]) * 1e-3) == pytest.approx(F, rel=1e-3)
+
+
+def test_latch_reads_only_the_parts_of_its_export(monkeypatch):
+    """Coordinator 12-24: the latch export (data/latch_export) holds every CAD part latch_contact reads, each with the hash of
+    the file it was read from, and latch_contact's governing row is that export. A part read without being in it fails."""
+    import re
+
+    from px2_twin import cad_stale as CS
+    from px2_twin.sims.latch_contact import latch_margin as LM
+    from px2_twin.sims.latch_contact import mesh_clearance as MC
+    from px2_twin.twin.build import build_design, load_definition
+
+    seen, real = set(), CC._mesh
+    monkeypatch.setattr(CC, "_mesh", lambda sc, node: (seen.add(node), real(sc, node))[1])
+    CC.extract()
+    design = build_design(load_definition("p2_sized"))
+    LM.pinch(design, LM.drawn_closer(design))
+    MC.Meshes()
+    # and what the code only names: any "<part>#<n>" in a module of the package, tests included
+    here = CC.Path(CC.__file__).parent
+    named = {n for f in here.glob("*.py") for n in re.findall(r'"([^"#\n]+#\d+)"', f.read_text(encoding="utf-8"))}
+    assert seen <= named <= set(CC.LATCH_NODES)
+    assert set(CC._scene(CC.MESH_SET).graph.nodes_geometry) == set(CC.LATCH_NODES)
+    with pytest.raises(KeyError, match="LATCH_NODES"):
+        real(CC._scene(CC.MESH_SET), "LeftCam" + "#1")
+    parts = json.loads((CC.glb_path(CC.MESH_SET).parent / "parts.json").read_text(encoding="utf-8"))
+    rows = [r for r in CS.load_manifest()["rows"] if any("latch_contact" in g for g in r.get("governing") or [])]
+    assert [r["derived"] for r in rows] == [f"data/latch_export/{CC.MESH_SET}"]
+    src = {s["cad"]: s["sha256"] for s in rows[0]["sources"]}
+    assert {p["node"] for p in parts["parts"]} == set(CC.LATCH_NODES)
+    assert all(src[p["cad"]] == p["sha256"] for p in parts["parts"])
+    assert {"Assemblies/PX2.SLDASM", "Assemblies/A. Slider.SLDASM", "Assemblies/A. Arm.SLDASM"} <= set(src)      # the positions
+
+
+def test_spec_pivots_are_the_drawn_pins(spec, fresh):
+    """The pivots the sim turns its parts about are the drawn pins' (was held by the searbush read-back alone)."""
+    rb = fresh["readback"]
+    for part in ("trigger", "sear"):
+        assert math.dist(rb[f"{part}_pivot_pin_B"], spec["pivots_B"][part]) <= CC.TOL_MM, part
+    n = rb["nose_dowel"]
+    assert n["nose_radius_cad_mm"] == pytest.approx(n["nose_radius_sim_mm"], abs=CC.TOL_MM)

@@ -34,6 +34,8 @@ The cocking part (string on the carriage hooks, TOY-TAB spec):
   carriage pose is stow_kinematics' equations solved at each node (``stow_pose``, checked against every
   stow_kinematics sample to 1e-9), carriage statics with F = 0.
 The two tables share the catch node: stowed to rear stop without a gap.
+- ``handover_bow`` (beside ``tables``; BOW-JUMP): the bow's pose while teeth and nut share the string, solved on the hooks
+  table's seat (px2_twin.twin.handover_bow); its ``table`` is null on a build whose two force tables do not meet.
 """
 
 from __future__ import annotations
@@ -350,7 +352,8 @@ def make_table(x_name: str, xs: np.ndarray, cols: dict[str, dict[str, Any]], row
 def refusals(pack: dict[str, Any]) -> list[str]:
     """Plain reasons a pack is not served: every column whose measured T-grid error is over its bound."""
     out = []
-    for tname, tab in pack["tables"].items():
+    hb = (pack.get("handover_bow") or {}).get("table")
+    for tname, tab in {**pack["tables"], **({"handover_bow": hb} if hb else {})}.items():
         for cname, e in tab["error"].items():
             if e["measured"] is None or not math.isfinite(e["measured"]):
                 out.append(f"column {tname}.{cname}: T-grid error not measured (bound {e['bound']:.6g} {e['unit']})")
@@ -562,6 +565,9 @@ def _bake_cocking(name: str) -> dict[str, Any]:
     t0 = time.perf_counter()
     raw = solve_cocking(name)
     pack = build_cocking(raw)
+    from px2_twin.twin.handover_bow import handover_bow
+
+    pack["handover_bow"] = handover_bow(name, pack)
     pack["manifest"]["bake_s"] = round(time.perf_counter() - t0, 2)
     pack["manifest"]["bake_draw_force_s"] = round(raw["t_draw_force_s"], 2)
     return pack

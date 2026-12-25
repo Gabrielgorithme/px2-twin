@@ -1,0 +1,635 @@
+{
+ "bracket_down": {
+  "key": "4232105a23306829",
+  "knock_55.4Nm_MPa": 281.0,
+  "u_knock_of_460": 0.611,
+  "u_cocking_23.6Nm_of_338": 0.354,
+  "u_jammed_33.1Nm_of_460": 0.365,
+  "peak_at": [
+   -336.1,
+   -3.1,
+   -26.4
+  ],
+  "converged": true,
+  "change_pct": 0.1,
+  "max_disp_mm": 0.236,
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 136.6,
+    "at": [
+     -322.2,
+     0.6,
+     -15.2
+    ],
+    "coarse_MPa": 135.9,
+    "u": 0.3
+   },
+   "rib's front end on the disc's front lobe (R5)": {
+    "MPa": 136.6,
+    "at": [
+     -322.2,
+     0.6,
+     -15.2
+    ],
+    "coarse_MPa": 135.9,
+    "u": 0.3
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 146.3,
+    "at": [
+     -332.1,
+     6.2,
+     5.5
+    ],
+    "coarse_MPa": 154.0,
+    "u": 0.32
+   },
+   "rib's R3 round on the base plate, upper end": {
+    "MPa": 154.8,
+    "at": [
+     -323.1,
+     -6.0,
+     14.5
+    ],
+    "coarse_MPa": 154.0,
+    "u": 0.34
+   },
+   "rib's R3 round on the base plate, sides": {
+    "MPa": 104.7,
+    "at": [
+     -326.1,
+     -7.2,
+     9.3
+    ],
+    "coarse_MPa": 104.4,
+    "u": 0.23
+   },
+   "rib's foot at the boss, lower front": {
+    "MPa": 108.6,
+    "at": [
+     -327.2,
+     -5.0,
+     -20.9
+    ],
+    "coarse_MPa": 105.3,
+    "u": 0.24
+   },
+   "counterbore seats and the notch beside the riser": {
+    "MPa": 60.0,
+    "at": [
+     -322.5,
+     9.0,
+     15.1
+    ],
+    "coarse_MPa": 58.1,
+    "u": 0.13
+   },
+   "clamp line, not counted": {
+    "MPa": 267.6,
+    "at": [
+     -314.0,
+     0.3,
+     4.1
+    ],
+    "coarse_MPa": 258.5,
+    "u": 0.58
+   }
+  },
+  "coarse_key": "9fe830bd982269c2",
+  "coarse_MPa": 280.7
+ },
+ "half": {
+  "key": "8ea0f71df933c40c",
+  "knock_55.4Nm_MPa": 192.4,
+  "u_knock_of_460": 0.418,
+  "u_cocking_23.6Nm_of_338": 0.243,
+  "u_jammed_33.1Nm_of_460": 0.25,
+  "peak_at": [
+   -300.6,
+   -8.6,
+   -28.0
+  ],
+  "converged": false,
+  "change_pct": 5.7,
+  "max_disp_mm": 0.091,
+  "warnings": []
+ },
+ "bracket_down_fwd": {
+  "key": "ee1f0419abaddb81",
+  "knock_55.4Nm_MPa": 300.4,
+  "u_knock_of_460": 0.653,
+  "u_cocking_23.6Nm_of_338": 0.379,
+  "u_jammed_33.1Nm_of_460": 0.39,
+  "peak_at": [
+   -331.5,
+   2.3,
+   -26.5
+  ],
+  "converged": true,
+  "change_pct": -0.3,
+  "max_disp_mm": 0.239,
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 248.4,
+    "at": [
+     -322.4,
+     4.8,
+     -16.8
+    ],
+    "coarse_MPa": 243.4,
+    "u": 0.54
+   },
+   "rib's front end on the disc's front lobe (R5)": {
+    "MPa": 248.4,
+    "at": [
+     -322.4,
+     4.8,
+     -16.8
+    ],
+    "coarse_MPa": 243.4,
+    "u": 0.54
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 147.0,
+    "at": [
+     -332.1,
+     -6.2,
+     5.5
+    ],
+    "coarse_MPa": 154.3,
+    "u": 0.32
+   },
+   "rib's R3 round on the base plate, upper end": {
+    "MPa": 154.6,
+    "at": [
+     -323.1,
+     -6.0,
+     14.5
+    ],
+    "coarse_MPa": 154.0,
+    "u": 0.34
+   },
+   "rib's R3 round on the base plate, sides": {
+    "MPa": 104.6,
+    "at": [
+     -325.9,
+     -7.4,
+     9.7
+    ],
+    "coarse_MPa": 104.2,
+    "u": 0.23
+   },
+   "rib's foot at the boss, lower front": {
+    "MPa": 65.0,
+    "at": [
+     -326.2,
+     -4.9,
+     -20.6
+    ],
+    "coarse_MPa": 65.6,
+    "u": 0.14
+   },
+   "counterbore seats and the notch beside the riser": {
+    "MPa": 60.0,
+    "at": [
+     -322.5,
+     9.0,
+     15.1
+    ],
+    "coarse_MPa": 58.1,
+    "u": 0.13
+   },
+   "clamp line, not counted": {
+    "MPa": 249.4,
+    "at": [
+     -314.1,
+     -2.8,
+     3.9
+    ],
+    "coarse_MPa": 273.0,
+    "u": 0.54
+   }
+  },
+  "coarse_key": "d26f29020dd6af6c",
+  "coarse_MPa": 301.3
+ },
+ "tooth": {
+  "key": "dd57316809a07028",
+  "knock_55.4Nm_MPa": 236.9,
+  "u_knock_of_460": 0.515,
+  "u_cocking_23.6Nm_of_338": 0.299,
+  "u_jammed_33.1Nm_of_460": 0.308,
+  "peak_at": [
+   -329.4,
+   0.2,
+   -35.8
+  ],
+  "converged": true,
+  "change_pct": 2.4,
+  "max_disp_mm": 0.051,
+  "warnings": []
+ },
+ "cheek": {
+  "key": "8df9437a3a851896",
+  "knock_55.4Nm_MPa": 316.2,
+  "u_knock_of_460": 0.687,
+  "u_cocking_23.6Nm_of_338": 0.399,
+  "u_jammed_33.1Nm_of_460": 0.411,
+  "peak_at": [
+   -334.6,
+   6.5,
+   -30.3
+  ],
+  "converged": true,
+  "change_pct": -1.5,
+  "max_disp_mm": 0.048,
+  "warnings": []
+ },
+ "half_stop": {
+  "key": "a6fe841844a93cfb",
+  "knock_55.4Nm_MPa": 115.9,
+  "u_knock_of_460": 0.252,
+  "u_cocking_23.6Nm_of_338": 0.146,
+  "u_jammed_33.1Nm_of_460": 0.151,
+  "peak_at": [
+   -342.0,
+   -8.2,
+   -38.3
+  ],
+  "converged": true,
+  "change_pct": -0.2,
+  "max_disp_mm": 0.086,
+  "warnings": [
+   "stabilizer reaction leakage on FIX2 (1 nodes): carries 25.13 N (2.5% > 2% of 1005.2 N load, vector (-25.13, -4.34e-12, 1.47e-08) N) \u2014 primary load path is shorted to ground"
+  ]
+ },
+ "bracket_folded": {
+  "key": "3049cd08a8171a6c",
+  "knock_55.4Nm_MPa": 263.1,
+  "u_knock_of_460": 0.572,
+  "u_cocking_23.6Nm_of_338": 0.332,
+  "u_jammed_33.1Nm_of_460": 0.342,
+  "peak_at": [
+   -340.5,
+   -0.2,
+   -8.2
+  ],
+  "converged": null,
+  "change_pct": null,
+  "max_disp_mm": 0.177,
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 85.1,
+    "at": [
+     -322.1,
+     -0.3,
+     -15.0
+    ]
+   },
+   "rib's front end on the disc's front lobe (R5)": {
+    "MPa": 85.1,
+    "at": [
+     -322.1,
+     -0.3,
+     -15.0
+    ]
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 154.0,
+    "at": [
+     -335.3,
+     -5.1,
+     -7.7
+    ]
+   },
+   "rib's R3 round on the base plate, upper end": {
+    "MPa": 128.7,
+    "at": [
+     -323.1,
+     6.1,
+     14.5
+    ]
+   },
+   "rib's R3 round on the base plate, sides": {
+    "MPa": 88.6,
+    "at": [
+     -326.0,
+     -7.3,
+     9.4
+    ]
+   },
+   "rib's foot at the boss, lower front": {
+    "MPa": 39.2,
+    "at": [
+     -327.3,
+     -5.1,
+     -20.9
+    ]
+   },
+   "counterbore seats and the notch beside the riser": {
+    "MPa": 48.3,
+    "at": [
+     -322.4,
+     9.0,
+     15.2
+    ]
+   },
+   "clamp line, not counted": {
+    "MPa": 211.5,
+    "at": [
+     -314.0,
+     0.3,
+     4.1
+    ]
+   }
+  }
+ },
+ "bracket_stop": {
+  "key": "6ce4a2a7031b7366",
+  "knock_55.4Nm_MPa": 149.1,
+  "u_knock_of_460": 0.324,
+  "u_cocking_23.6Nm_of_338": 0.188,
+  "u_jammed_33.1Nm_of_460": 0.194,
+  "peak_at": [
+   -314.8,
+   -3.8,
+   4.2
+  ],
+  "converged": null,
+  "change_pct": null,
+  "max_disp_mm": 0.128,
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 49.8,
+    "at": [
+     -317.9,
+     -7.0,
+     -5.1
+    ]
+   },
+   "rib's front end on the disc's front lobe (R5)": {
+    "MPa": 29.7,
+    "at": [
+     -322.2,
+     0.6,
+     -15.2
+    ]
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 95.6,
+    "at": [
+     -331.9,
+     -6.2,
+     5.7
+    ]
+   },
+   "rib's R3 round on the base plate, upper end": {
+    "MPa": 133.6,
+    "at": [
+     -323.1,
+     6.1,
+     14.5
+    ]
+   },
+   "rib's R3 round on the base plate, sides": {
+    "MPa": 89.9,
+    "at": [
+     -325.4,
+     -7.4,
+     12.0
+    ]
+   },
+   "rib's foot at the boss, lower front": {
+    "MPa": 18.2,
+    "at": [
+     -327.1,
+     -5.0,
+     -21.0
+    ]
+   },
+   "counterbore seats and the notch beside the riser": {
+    "MPa": 49.0,
+    "at": [
+     -322.4,
+     9.0,
+     15.2
+    ]
+   },
+   "clamp line, not counted": {
+    "MPa": 197.8,
+    "at": [
+     -314.1,
+     -2.8,
+     3.9
+    ]
+   }
+  }
+ },
+ "bracket_folded_over": {
+  "key": "5aff4122a34c4912",
+  "knock_55.4Nm_MPa": 301.8,
+  "u_knock_of_460": 0.656,
+  "u_cocking_23.6Nm_of_338": 0.381,
+  "u_jammed_33.1Nm_of_460": 0.392,
+  "peak_at": [
+   -337.0,
+   -4.8,
+   1.0
+  ],
+  "converged": true,
+  "change_pct": 4.8,
+  "max_disp_mm": 0.138,
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 63.9,
+    "at": [
+     -318.0,
+     6.5,
+     -5.2
+    ],
+    "coarse_MPa": 65.4,
+    "u": 0.14
+   },
+   "rib's front end on the disc's front lobe (R5)": {
+    "MPa": 43.5,
+    "at": [
+     -322.1,
+     -1.8,
+     -15.0
+    ],
+    "coarse_MPa": 43.5,
+    "u": 0.09
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 301.8,
+    "at": [
+     -337.0,
+     -4.8,
+     1.0
+    ],
+    "coarse_MPa": 287.9,
+    "u": 0.66
+   },
+   "rib's R3 round on the base plate, upper end": {
+    "MPa": 129.1,
+    "at": [
+     -323.1,
+     6.0,
+     14.5
+    ],
+    "coarse_MPa": 128.2,
+    "u": 0.28
+   },
+   "rib's R3 round on the base plate, sides": {
+    "MPa": 90.1,
+    "at": [
+     -326.1,
+     -7.2,
+     9.3
+    ],
+    "coarse_MPa": 89.6,
+    "u": 0.2
+   },
+   "rib's foot at the boss, lower front": {
+    "MPa": 23.3,
+    "at": [
+     -327.2,
+     5.1,
+     -20.9
+    ],
+    "coarse_MPa": 22.6,
+    "u": 0.05
+   },
+   "counterbore seats and the notch beside the riser": {
+    "MPa": 50.0,
+    "at": [
+     -322.5,
+     9.0,
+     15.1
+    ],
+    "coarse_MPa": 48.1,
+    "u": 0.11
+   },
+   "clamp line, not counted": {
+    "MPa": 204.5,
+    "at": [
+     -313.9,
+     -3.0,
+     4.5
+    ],
+    "coarse_MPa": 212.6,
+    "u": 0.44
+   }
+  },
+  "coarse_key": "666a5b6d722715aa",
+  "coarse_MPa": 287.9,
+  "third_mesh": {
+   "key": "17ef8edceb496095",
+   "element_mm": 0.079,
+   "MPa": 316.4,
+   "u": 0.69,
+   "note": "288, 302, 316 MPa at 0.20, 0.15, 0.08 mm: rises slowly at a kink between the flats by which the R0.6 round is drawn; read as 316, a real round has no kink"
+  }
+ },
+ "bracket_down_contact": {
+  "key": "364040086d220e2c",
+  "knock_55.4Nm_MPa": 281.0,
+  "u_knock_of_460": 0.611,
+  "u_cocking_23.6Nm_of_338": 0.354,
+  "u_jammed_33.1Nm_of_460": 0.365,
+  "peak_at": [
+   -336.1,
+   0.9,
+   -26.4
+  ],
+  "converged": null,
+  "change_pct": null,
+  "max_disp_mm": 0.413,
+  "warnings": [],
+  "places": {
+   "bow's lower corner (z -17 to -5, front of the rib)": {
+    "MPa": 134.4,
+    "at": [
+     -322.2,
+     -2.8,
+     -15.2
+    ]
+   },
+   "rib's front end on the disc's front lobe (R5)": {
+    "MPa": 134.4,
+    "at": [
+     -322.2,
+     -2.8,
+     -15.2
+    ]
+   },
+   "rib on the disc, horn of the folded notch": {
+    "MPa": 153.9,
+    "at": [
+     -331.9,
+     5.9,
+     5.7
+    ]
+   },
+   "rib's R3 round on the base plate, upper end": {
+    "MPa": 245.9,
+    "at": [
+     -322.5,
+     -6.0,
+     15.1
+    ]
+   },
+   "rib's R3 round on the base plate, sides": {
+    "MPa": 123.7,
+    "at": [
+     -324.8,
+     -7.7,
+     12.0
+    ]
+   },
+   "rib's foot at the boss, lower front": {
+    "MPa": 103.2,
+    "at": [
+     -327.5,
+     5.3,
+     -21.0
+    ]
+   },
+   "counterbore seats and the notch beside the riser": {
+    "MPa": 145.2,
+    "at": [
+     -316.8,
+     9.9,
+     17.0
+    ]
+   },
+   "clamp line, not counted": {
+    "MPa": 120.7,
+    "at": [
+     -316.1,
+     -7.7,
+     -0.7
+    ]
+   }
+  }
+ },
+ "lever": {
+  "key": "e31e06e3a9da076a",
+  "thumb_105N_MPa": 197.7,
+  "u_of_460": 0.43,
+  "peak_at": [
+   -277.3,
+   12.4,
+   -39.5
+  ],
+  "converged": true,
+  "change_pct": 2.3,
+  "max_disp_mm": 0.048,
+  "warnings": []
+ }
+}

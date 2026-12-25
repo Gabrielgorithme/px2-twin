@@ -119,11 +119,15 @@ function findPairsForSection(W, key, sec, N) {
   for (const idxs of bySig.values()) {
     if (idxs.length >= 2) { samePair = [idxs[0], idxs[1]]; break; }
   }
+  // No two samples alike (the top view since TIMELINE-GAPS: the bow moves a little at every one): the same sample shown
+  // twice must not draw again either. The frame hook has to run for it, so the skip is the section's own.
+  const repeated = samePair === null;
+  if (repeated) samePair = [0, 0];
   let diffPair = null;
   for (let i = 0; i < N - 1; i++) {
     if (sigs[i] !== sigs[i + 1]) { diffPair = [i, i + 1]; break; }
   }
-  return { samePair, diffPair, uniqueSigs: bySig.size };
+  return { samePair, repeated, diffPair, uniqueSigs: bySig.size };
 }
 
 export async function runW2dCheck() {
@@ -299,17 +303,19 @@ export async function runW2dCheck() {
       if (key === "pins" && W.sec.pins?.show) W.sec.pins.show("pins");
       else if (W.sec.pins?.show) W.sec.pins.show("top");
 
-      const { samePair, diffPair, uniqueSigs } = findPairsForSection(W, key, sec, N);
+      const { samePair, repeated, diffPair, uniqueSigs } = findPairsForSection(W, key, sec, N);
       let count = 0;
       const origDraw = sec.draw.bind(sec);
       sec.draw = function (...a) { count++; return origDraw(...a); };
-      let sameCalls = null, diffCalls = null;
+      let sameCalls = null, diffCalls = null, sameHooks = null;
       try {
         if (samePair) {
           V.setSample(samePair[0]);
           count = 0;
+          hookCalls = 0;
           V.setSample(samePair[1]);
           sameCalls = count;
+          sameHooks = hookCalls;
         }
         if (diffPair) {
           V.setSample(diffPair[0]);
@@ -320,7 +326,7 @@ export async function runW2dCheck() {
       } finally {
         sec.draw = origDraw;
       }
-      drawCounts[key] = { samePair, sameCalls, diffPair, diffCalls, uniqueSigs, ok: sameCalls === 0 && diffCalls === 1 };
+      drawCounts[key] = { samePair, repeated, sameCalls, sameHooks, diffPair, diffCalls, uniqueSigs, ok: sameCalls === 0 && sameHooks === 1 && diffCalls === 1 };
     }
     if (W.sec.pins?.show) W.sec.pins.show("top");
     res.draw_counts = {

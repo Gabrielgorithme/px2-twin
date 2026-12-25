@@ -27,9 +27,9 @@ from __future__ import annotations
 import math
 from typing import Any, Iterable
 
-from px2_twin.effort import all_rows, parts_without_model, row_value, utilisation
+from px2_twin.effort import all_rows, load_table, parts_without_model, row_value, utilisation
 
-EFFORT_TIMELINE_VERSION = "1.2.0"  # TWIN-8; 1.2.0 TWIN-GAB4: display-only allowable (limbs 0.78 %): u_display beside the judged u, the page colours on it; 1.1.0 TWIN-10: sample_rows (every row's value per sample)
+EFFORT_TIMELINE_VERSION = "1.3.0"  # TWIN-8; 1.3.0 TWIN-HONEST: fatigue rows (bolt shots only), design_case; 1.2.0 TWIN-GAB4: display-only allowable (limbs 0.78 %): u_display beside the judged u, the page colours on it; 1.1.0 TWIN-10: sample_rows (every row's value per sample)
 
 # (load name, kind, id, field, note). kind: scalar (sample.scalars[id].value), force (sample.forces[id=..].value_N),
 # contact (sample.contacts[id=..].normal_force_N, only where the sim evaluated it).
@@ -64,6 +64,7 @@ POINT_MAP: tuple[tuple[str, str, str, str], ...] = (
 
 ALL_PHASES = ("return", "catch", "draw", "latch", "stow", "trigger_pull", "release", "launch", "after_shot")
 LATCHED = ("latch", "stow", "trigger_pull", "release")  # the nut holds (or is about to hold) the string
+SHOT = ("launch", "after_shot")  # the shot clock runs: a fatigue row (bolt_only) answers here for a bolt, not for a dry fire
 COCKING = ("draw", "latch")  # carriage_statics: the hooks hold the string, up to the rear stop
 
 # (start of the row's valid_for, phases, point-result sim or None, why). First match wins; a row whose valid_for
@@ -71,6 +72,10 @@ COCKING = ("draw", "latch")  # carriage_statics: the hooks hold the string, up t
 PHASE_MAP: tuple[tuple[str, tuple[str, ...], str | None, str], ...] = (
     ("shots 154 / 250 / 400 gr and dry fire", ALL_PHASES, "shot_dynamics",
      "the shot's loads and, by the same linear scaling, every static string state (brace to full draw, latched)"),
+    ("bolt shots, 25 000 cycles", SHOT, "shot_dynamics",
+     "fatigue over the shots (TWIN-HONEST): a shot with a bolt; a dry fire is one event, judged on yield"),
+    ("the shot and the dry fire only", SHOT, "shot_dynamics",
+     "a line solved at the shot's and the dry fire's loads, not at the small static ones (TWIN-HONEST)"),
     ("static draw with the string on the hooks", COCKING, None, "string on the carriage hooks (draw, latch close)"),
     ("the named STR-08 states only", (), None, "cases row: only at a named STR-08 state; no sample is one"),
     ("every sample with a limb strain", ALL_PHASES, None, "every sample that carries a limb strain"),
@@ -94,6 +99,24 @@ def placement(row: dict) -> tuple[tuple[str, ...], str | None, str]:
         if row["valid_for"].startswith(start):
             return phases, point, why
     raise KeyError(f"effort row {row['id']!r}: valid_for not placed in PHASE_MAP: {row['valid_for']!r}")
+
+
+def answers(row: dict, dry: bool) -> bool:
+    """False for a fatigue row (``bolt_only``) in a dry fire: one event, judged on yield (TWIN-HONEST)."""
+    return not (dry and row.get("bolt_only"))
+
+
+def design_case(rows: list[dict] | None = None) -> dict:
+    """TWIN-HONEST: each shot-loaded part at the loads the design tables judge at (rows.json ``design_case``): the 190 gr
+    bolt at limb E 37 and the dry fire at limb E 37 with the stiff cord. {case: {label, loads, parts: {part: {u, row}}}}."""
+    rows = list(all_rows() if rows is None else rows)
+    out = {}
+    for case in ("shot", "dry_fire"):
+        dc = load_table()["design_case"][case]
+        use = [r for r in rows if placement(r)[1] == "shot_dynamics" and answers(r, case == "dry_fire")]
+        out[case] = {**dc, "parts": {p: {"u": v["u"], "row": v["governing_row"]}
+                                     for p, v in utilisation(dc["loads"], rows=use).items() if v["u"] is not None}}
+    return out
 
 
 def _num(x: Any) -> float | None:
@@ -197,7 +220,8 @@ def rows_table(rows: Iterable[dict]) -> list[dict]:
 def effort_block(payload: dict, rows: list[dict] | None = None) -> dict:
     """The ``effort`` block of one twin answer (a /api/twin/timeline payload as a dict)."""
     rows = list(all_rows() if rows is None else rows)
-    placed = [(r, *placement(r)) for r in rows]
+    dry = (payload.get("shot") or {}).get("mode") == "dry_fire"
+    placed = [(r, *placement(r)) for r in rows if answers(r, dry)]
     parts = sorted({r["part"] for r in rows if r.get("active", True)})
     by_phase = {ph: [r for r, phases, _p, _w in placed if ph in phases] for ph in ALL_PHASES}
 
@@ -253,6 +277,7 @@ def effort_block(payload: dict, rows: list[dict] | None = None) -> dict:
         "point_map": [{"sim": a, "key": b, "load": c, "note": d} for a, b, c, d in POINT_MAP],
         "phase_map": [{"valid_for_starts": a, "phases": list(b), "point_result": c, "note": d} for a, b, c, d in PHASE_MAP],
         "parts": parts,
+        "design_case": design_case(),
         "rows": rows_table(rows),
         "rows_without_load": sorted(r["id"] for r in rows if r.get("active", True) and r["load"] not in fed),
         "no_model": parts_without_model(include_hand_rows=True),

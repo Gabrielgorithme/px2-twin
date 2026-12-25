@@ -3,6 +3,7 @@
  "settings": {
   "gh_suite": true,
   "winder_suite": true,
+  "winder_suite_shards": 1,
   "claude_exe": "claude",
   "model": "claude-opus-5-6",
   "claude_args": [
@@ -61,7 +62,7 @@
   "suite_shard_commit_gb": 1.2,
   "suite_commit_reserve_gb": 4.0,
   "suite_browser_one_shard": true,
-  "merge_train_max": 4,
+  "merge_train_max": 6,
   "suite_twin_cache": true,
   "suite_persist_builds": true,
   "light_merge_paths": [
@@ -393,7 +394,9 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": "none",
-   "deps": [],
+   "deps": [
+    "CAD-RESYNC-LAST"
+   ],
    "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_sim.py px2_twin/sims/latch_contact/test_cad_contact.py",
    "title": "The twin's trigger-pull check: fail under 10 N, warn under 15 N, judged at 331 N, mu 0.05, r 38 mm with the rest setting named (Gabriel 12-21)",
    "spec": "run2/specs/PULL-CHECK-ALIGN.md",
@@ -403,7 +406,10 @@
    "est_h": 0.5,
    "mem_class": "light",
    "test_budget_min": 15,
-   "audit": "full"
+   "audit": "full",
+   "dep_reason": {
+    "CAD-RESYNC-LAST": "its check needs the trigger, sear and string height of today's CAD (the merge refused it 12-23: nine parts changed since the 12-22 read)"
+   }
   },
   {
    "id": "TRIG-TOL-REAL",
@@ -1391,6 +1397,530 @@
    "audit": "full"
   },
   {
+   "id": "CLAMP-BORE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [
+    "DRYFIRE-GAINS"
+   ],
+   "dep_reason": {
+    "DRYFIRE-GAINS": "today's clamp and its solve route"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The limb clamp's axle bore in a dry fire: how big the pressed mark really is, and a cheap shape against it",
+   "spec": "run2/specs/CLAMP-BORE.md",
+   "acceptance": [
+    "Permanent strain in the bore wall on two densities with the real axle end, tension apart from compression; the mark is gone, reduced in his CAD with a backup, or put to Gabriel in plain words with one simple picture."
+   ],
+   "est_h": 1.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "AXLE-BEND",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "What the cam axle really carries in bending, and the cheapest way to give it margin",
+   "spec": "run2/specs/AXLE-BEND.md",
+   "acceptance": [
+    "Axle bending at rest, full draw, 190 gr shot and dry fire with the limbs' real twist, against a sourced strength; limb strain, bearing and cam room checked with it; it holds with its margin or Gabriel gets one clear choice with one simple picture."
+   ],
+   "est_h": 3.0,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CUSHION-ONE-OP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Every iglidur cushion of the carriage can be milled in one set-up",
+   "spec": "run2/specs/CUSHION-ONE-OP.md",
+   "acceptance": [
+    "No carriage cushion has a face undercut from its machining side, in his CAD with a backup; body, bore and flange thickness unchanged; room checked through the travel; one old-against-new picture."
+   ],
+   "est_h": 1.0,
+   "mem_class": "sw",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "OLD-BOW-MARK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "BOW-JUMP"
+   ],
+   "dep_reason": {
+    "BOW-JUMP": "its gate says which version's tables disagree"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py",
+   "title": "Play says quietly that the older bow version is out of date there",
+   "spec": "run2/specs/OLD-BOW-MARK.md",
+   "acceptance": [
+    "In Play p2_pick carries a quiet marker explained on click, driven by the pack's own check; p2_sized has none and nothing else changed."
+   ],
+   "est_h": 1.0,
+   "mem_class": "browser",
+   "test_budget_min": 10,
+   "audit": "light"
+  },
+  {
+   "id": "STOP-BLOCK-KEEP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The sear's printed stop block holds itself on its bar, not only by glue",
+   "spec": "run2/specs/STOP-BLOCK-KEEP.md",
+   "acceptance": [
+    "The block holds itself on the bar in his CAD with a backup and one old-against-new picture, landing face unchanged, or the measured reason it cannot."
+   ],
+   "est_h": 1.0,
+   "mem_class": "sw",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "BOW-JUMP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_timeline_gaps.py px2_twin/web/3d/test_toy_accuracy.py px2_twin/web/3d/test_toy_decock.py",
+   "title": "The drawn bow no longer jumps when the carriage hooks let the string go",
+   "spec": "run2/specs/BOW-JUMP.md",
+   "acceptance": [
+    "Step across the hand-over within the spec's rule in Play and on the timeline, both ways, with a test; no other number or picture moved."
+   ],
+   "est_h": 2.5,
+   "mem_class": "browser",
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-SMALL-FAULTS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_animate.py px2_twin/web/3d/test_toy_fe.py",
+   "title": "The page's animation self-test green on both builds, and no stress program first built during a shot",
+   "spec": "run2/specs/PLAY-SMALL-FAULTS.md",
+   "acceptance": [
+    "selftest=anim passes on both builds with its limits unchanged, zero programs first built after the break, both covered by tests the run executes."
+   ],
+   "est_h": 2.0,
+   "mem_class": "browser",
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "BUILD-STRINGS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "One page: how to twist, serve and bed the home-made strings so they match the twin",
+   "spec": "run2/specs/BUILD-STRINGS.md",
+   "acceptance": [
+    "One page he can work from, every number labelled and sourced, pointers from the shopping list and the bench sheet."
+   ],
+   "est_h": 1.0,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "CAM-DRYPROOF-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 5,
+   "deps": [
+    "CAM-DRYPROOF"
+   ],
+   "dep_reason": {
+    "CAM-DRYPROOF": "the shape d12 and its model"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Cams: the shape that just survives a dry fire, in his CAD, both cams",
+   "spec": "run2/specs/CAM-DRYPROOF-CAD.md",
+   "acceptance": [
+    "Real SolidWorks export solved at two densities, dry fire about u 1.00 and shot margin >= 1.3, cutter re-checked with his D6 R1.5 shank 2.7, both cams in his CAD with backups noted, one simple old-against-new picture."
+   ],
+   "est_h": 2.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "AXLE-LENGTH-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 4,
+   "deps": [
+    "AXLE-BEND"
+   ],
+   "dep_reason": {
+    "AXLE-BEND": "the length, the end rounds and P17"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The cam axle 1.1 mm longer in his CAD, so the limb clamps can't press on the cam",
+   "spec": "run2/specs/AXLE-LENGTH-CAD.md",
+   "acceptance": [
+    "Both axles 26.1 mm with R1 ends in his CAD with a backup, gaps to the four bore floors read back, 0 interferences, the fit-at-assembly note in the build sheet."
+   ],
+   "est_h": 0.7,
+   "mem_class": "sw",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "CAM-FLOW",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "CAM-DRYPROOF-CAD"
+   ],
+   "dep_reason": {
+    "CAM-DRYPROOF-CAD": "the saved cam, its loads and its solves"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The dry-fire cams redrawn as one smooth shape, with every inside corner millable",
+   "spec": "run2/specs/CAM-FLOW.md",
+   "acceptance": [
+    "No sharp vertical inside corner on the export (script with a test), outline one coherent flow, dry fire and shot as strong as the saved cam on two densities, 3D stills shown to Gabriel and his yes before his CAD is changed."
+   ],
+   "est_h": 3.5,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SKETCH-INTENT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Agents correct the original sketch instead of stacking features, checked by a tool",
+   "spec": "run2/specs/SKETCH-INTENT.md",
+   "acceptance": [
+    "patch_audit finds stacked patches and the fold recipe works on a copy of LeftCam, sketch_quality tells an editable sketch from a merely fully defined one, the draw-from-intent method and edit test work on a demo cam built from an empty part, a second agent succeeds with the skill alone, and the prompts and audit require it."
+   ],
+   "est_h": 4,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAM-TRACKS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 7,
+   "deps": [
+    "CAM-FLOW"
+   ],
+   "dep_reason": {
+    "CAM-FLOW": "the shape and cutter paths it checks"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The smooth cam: groove only where the string or cable needs it",
+   "spec": "run2/specs/CAM-TRACKS.md",
+   "acceptance": [
+    "Every stretch of groove has a named reason, the unnecessary ones are filled, cords clear by 0.2 mm in every pose, dry fire and shot at least as strong as f4 on two densities, one picture for him."
+   ],
+   "est_h": 2.5,
+   "mem_class": "heavy",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "CAM-FLOW-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [
+    "CAM-FLOW",
+    "CAM-TRACKS",
+    "SKETCH-INTENT",
+    "DRYFIRE-SIGN",
+    "CAM-FEET"
+   ],
+   "dep_reason": {
+    "CAM-FLOW": "the shape Gabriel says yes to",
+    "SKETCH-INTENT": "the way to draw it so he can edit it",
+    "CAM-TRACKS": "the final shape, with groove only where it is needed",
+    "DRYFIRE-SIGN": "the cam is judged at the corrected dry-fire load before it is drawn",
+    "CAM-FEET": "the final shape of the cam"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The smooth cams drawn in his CAD with few, named dimensions",
+   "spec": "run2/specs/CAM-FLOW-CAD.md",
+   "acceptance": [
+    "With his yes to the look: both cams saved with editable sketches, no sharp inside corner, the solved shape within 0.02 mm or solved again."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "TWINCODE-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_ws2d.py",
+   "title": "The next bugs he would hit in the twin, found and fixed",
+   "spec": "run2/specs/TWINCODE-2.md",
+   "acceptance": [
+    "Unread twin code and all changes since 12-22 reviewed; each finding fixed with a test that failed before, or written down with why not."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "GH-TESTS-GREEN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 4,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_small_movers.py",
+   "title": "The browser tests that only fail on GitHub pass there too",
+   "spec": "run2/specs/GH-TESTS-GREEN.md",
+   "acceptance": [
+    "Two GitHub runs green for the listed files without a widened limit or dropped check, or each file left named with its reason."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 20
+  },
+  {
+   "id": "RUN-SMOOTH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 3,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "The run's own known snags fixed",
+   "spec": "run2/specs/RUN-SMOOTH.md",
+   "acceptance": [
+    "Each listed snag fixed with a test or named as left; the full selftest passes."
+   ],
+   "est_h": 4,
+   "mem_class": "light",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "SKETCH-SWEEP-DRAFT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "draft",
+   "priority": 5,
+   "deps": [
+    "SKETCH-INTENT"
+   ],
+   "dep_reason": {
+    "SKETCH-INTENT": "its patch finder and fold recipe"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Feature clean-up tried out on copies on Winder, part by part",
+   "spec": "run2/specs/SKETCH-SWEEP-DRAFT.md",
+   "acceptance": [
+    "Every part in the patch table; proven fold scripts for at least the sear, both trigger halves and the outer plate, same shape and 0 rebuild errors on copies."
+   ],
+   "est_h": 5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-CONCEPT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 6,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, the mechanics: several ways, with thicknesses, how it snaps shut and stays snug",
+   "spec": "run2/specs/HANDLE-CONCEPT.md",
+   "acceptance": [
+    "Every job of the parts it replaces is kept; each structural part has its load, needed and chosen thickness and margin; at least three complete mechanisms on one shared interface, latch and stops without play in both positions, compared; one picture for him."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-ERGO",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 6,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle: the best angle for the hand, and is it comfortable at all",
+   "spec": "run2/specs/HANDLE-ERGO.md",
+   "acceptance": [
+    "A folded angle with its band and a plain yes, no or yes-if on comfort for his likely postures, with read sources, compared with today's loop; clearances and the lock's load rechecked at that angle."
+   ],
+   "est_h": 2.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-1",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT",
+    "HANDLE-ERGO"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around",
+    "HANDLE-ERGO": "the folded angle and the grip's lean the design is drawn at"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 1: stays closest to today",
+   "spec": "run2/specs/HANDLE-DESIGN-1.md",
+   "acceptance": [
+    "One finished option as real 3D shapes in the bow's look, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT",
+    "HANDLE-ERGO"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around",
+    "HANDLE-ERGO": "the folded angle and the grip's lean the design is drawn at"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 2: wood grip, metal bones",
+   "spec": "run2/specs/HANDLE-DESIGN-2.md",
+   "acceptance": [
+    "One finished option as real 3D shapes in the bow's look, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-3",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT",
+    "HANDLE-ERGO"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around",
+    "HANDLE-ERGO": "the folded angle and the grip's lean the design is drawn at"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 3: the boldest improvement",
+   "spec": "run2/specs/HANDLE-DESIGN-3.md",
+   "acceptance": [
+    "One finished option as real 3D shapes in the bow's look, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "HANDLE-DESIGN-4",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 5,
+   "deps": [
+    "HANDLE-CONCEPT",
+    "HANDLE-ERGO"
+   ],
+   "dep_reason": {
+    "HANDLE-CONCEPT": "the structure, thicknesses and latch the design is drawn around",
+    "HANDLE-ERGO": "the folded angle and the grip's lean the design is drawn at"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Folding rear handle, option 4: free of his style, to compare",
+   "spec": "run2/specs/HANDLE-DESIGN-4.md",
+   "acceptance": [
+    "One finished option as real 3D shapes, the designer's own style, checked against the concept's thicknesses and the arm's sweep; the same stills and motion as the other options; no CAD."
+   ],
+   "est_h": 3.5,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "CAD-SKETCH-SWEEP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 4,
+   "deps": [
+    "SKETCH-INTENT",
+    "SKETCH-SWEEP-DRAFT"
+   ],
+   "dep_reason": {
+    "SKETCH-INTENT": "its check and its way of drawing",
+    "SKETCH-SWEEP-DRAFT": "the proven scripts it replays"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Stacked patch features folded back into the original sketches, part by part",
+   "spec": "run2/specs/CAD-SKETCH-SWEEP.md",
+   "acceptance": [
+    "Every part is in the table with features before and after; on parts he machines no patch is left that an earlier sketch could carry, or it is named with a reason; no margin or clearance worse; assemblies rebuild with 0 errors."
+   ],
+   "est_h": 2.5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-LAST",
    "tier": 2,
    "mode": "auto",
@@ -1400,23 +1930,49 @@
     "SEAR-ROUNDS-CAD",
     "DRYFIRE-GAINS",
     "CAM-STRONGER",
-    "SAFE-POCKET-CAD"
+    "SAFE-POCKET-CAD",
+    "BOLT-GUIDE-WALL-CAD",
+    "ROLLER-TILT",
+    "CLAMP-BORE",
+    "STOP-BLOCK-KEEP",
+    "CUSHION-ONE-OP",
+    "CAM-DRYPROOF-CAD",
+    "AXLE-LENGTH-CAD",
+    "CAM-FLOW-CAD",
+    "CAD-SKETCH-SWEEP",
+    "DRYFIRE-SIGN",
+    "DRYFIRE-SETTLE",
+    "SHOT-CORD",
+    "CLOSER-CLEAR-CAD"
    ],
    "dep_reason": {
+    "CAM-FLOW-CAD": "it saves his cams again; one resync after the last edit",
+    "CAD-SKETCH-SWEEP": "it saves his parts again",
+    "AXLE-LENGTH-CAD": "it saves both cam axles; one resync after the last edit",
+    "CAM-DRYPROOF-CAD": "it saves his cams again; one resync after the last edit",
     "CAM-STRONGER-CAD": "it saves his cams; one resync after the last edit",
     "SEAR-ROUNDS-CAD": "it saves his CAD; one resync after the last edit",
     "DRYFIRE-GAINS": "it saves his CAD; one resync after the last edit",
     "CAM-STRONGER": "decides the cam's new shape; its CAD edit is added here once the shape is proven",
-    "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit"
+    "SAFE-POCKET-CAD": "it saves his CAD; one resync after the last edit",
+    "BOLT-GUIDE-WALL-CAD": "it saves his CAD; one resync after the last edit",
+    "ROLLER-TILT": "it may ask for one more shape change of the release block before the last resync",
+    "CLAMP-BORE": "it may save the limb clamps once more; one resync after the last edit",
+    "STOP-BLOCK-KEEP": "it saves his CAD; one resync after the last edit",
+    "CUSHION-ONE-OP": "it saves his cushions; one resync after the last edit",
+    "DRYFIRE-SIGN": "the effort rows are renewed at the corrected load",
+    "DRYFIRE-SETTLE": "the settled dry-fire load for the effort rows",
+    "SHOT-CORD": "the shot loads the effort rows use",
+    "CLOSER-CLEAR-CAD": "the closer shape goes into the same export"
    },
-   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py",
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/effort/test_effort.py",
    "title": "Last CAD resync: the dry-fire gains and the stronger cam reach the twin",
    "spec": "run2/specs/CAD-RESYNC-LAST.md",
    "acceptance": [
     "cad_stale has no live row behind his CAD except the reference row; nothing written in OneDrive\\PX2\\STEP; accept commands written."
    ],
    "est_h": 1.5,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 30,
    "audit": "full"
   },
@@ -1430,13 +1986,13 @@
     "SEAR-STOP-RESOLVE",
     "NUT-CATCH-REAL",
     "CAD-RESYNC-NEXT",
-    "CAD-RESYNC-LAST",
+    "CAD-RESYNC-LAST", "CAD-RESYNC-MOUNT",
     "BUILD-DOCS-FIX",
     "DRYFIRE-REJUDGE",
     "PLATE-CORNER-FILLET",
     "ALLOWABLE-7075"
    ],
-   "dep_reason": {
+   "dep_reason": { "CAD-RESYNC-MOUNT": "the cable mount as he will cut it",
     "STRING-PATH-REAL": "slider plates and cams are cut only if the string does not rub on them",
     "SEAR-STOP-RESOLVE": "the sear is only ready to cut with this number",
     "NUT-CATCH-REAL": "a possible hang at the shot is settled before he cuts",
@@ -1558,13 +2114,15 @@
     "DRAW-STRETCH",
     "PULL-CHECK-ALIGN",
     "SAFE-REAL",
-    "TWIN-HONEST"
+    "TWIN-HONEST",
+    "DRYFIRE-SIGN"
    ],
    "dep_reason": {
     "DRAW-STRETCH": "the option",
     "PULL-CHECK-ALIGN": "today's trigger pull and its check",
     "SAFE-REAL": "today's break angle",
-    "TWIN-HONEST": "same labels and references"
+    "TWIN-HONEST": "same labels and references",
+    "DRYFIRE-SIGN": "same dry-fire load"
    },
    "tests": "tests/test_line_endings.py",
    "title": "The twin's draw, shot and hand-over count the strings' stretch by default (latched force 2.5 % lower)",
@@ -1600,6 +2158,463 @@
    "est_h": 0.75,
    "mem_class": "light",
    "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "BOLT-GUIDE-WALL-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 14,
+   "deps": [
+    "BOLT-GUIDE-REAL",
+    "SLIDER-STOP-MATE"
+   ],
+   "dep_reason": {
+    "BOLT-GUIDE-REAL": "the shape and the model",
+    "SLIDER-STOP-MATE": "a rebuild of PX2 must not move parts before the next CAD edit"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "Bolt guide: wall 0.2 mm higher in his CAD, once the dry-fire string is shown to pass over it",
+   "spec": "run2/specs/BOLT-GUIDE-WALL-CAD.md",
+   "acceptance": [
+    "The dry-fire string passes the higher wall both ways, or no edit is made and the reason is given; else his BoltGuide has the 1.98 mm wall, nothing else changed; margins recomputed from its export; backup path noted; one simple old-against-new picture."
+   ],
+   "est_h": 0.75,
+   "mem_class": "light",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "ROLLER-TILT",
+   "tier": 2,
+   "mode": "auto",
+   "priority": 11,
+   "deps": [
+    "TRIGGER-FIELD"
+   ],
+   "dep_reason": {
+    "TRIGGER-FIELD": "the aligned contact on today's block"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The sear's roller on today's rounder release block with a slightly tilted axle: does the aluminium stand it",
+   "spec": "run2/specs/ROLLER-TILT.md",
+   "acceptance": [
+    "Pressure before and after run-in at 0, 0.69, 1.3 and 2.0 mrad on the R4 block, TRIG-NOBLOCK's case reproduced first, latch rules with the dent, a verdict by its Decision D4."
+   ],
+   "est_h": 0.75,
+   "mem_class": "light",
+   "test_budget_min": 3,
+   "audit": "light"
+  },
+  {
+   "id": "ARMSPACER-FIELD",
+   "tier": 2,
+   "mode": "auto",
+   "deps": [
+    "TRIGGER-FIELD"
+   ],
+   "dep_reason": {
+    "TRIGGER-FIELD": "the shape test and its exception"
+   },
+   "tests": "tests/test_line_endings.py tests/test_field_shape.py",
+   "title": "Hand bar stress colours solved on today's bar, and the test's exception removed",
+   "spec": "run2/specs/ARMSPACER-FIELD.md",
+   "acceptance": [
+    "The field is solved on today's ArmSpacer, the old one archived, tests/test_field_shape.py has no exception left."
+   ],
+   "est_h": 0.5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "light",
+   "tests_new": [
+    "tests/test_field_shape.py"
+   ]
+  },
+  {
+   "id": "CAM-DRYPROOF",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CAM-STRONGER-CAD"
+   ],
+   "dep_reason": {
+    "CAM-STRONGER-CAD": "today's cam and the solve route that fits this PC"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Study: a cam that survives a dry fire without bending, and what it costs in bolt energy",
+   "spec": "run2/specs/CAM-DRYPROOF.md",
+   "acceptance": [
+    "Curve of dry-fire u (3481 N, own load per candidate) against bolt energy with today's cam and the 11 J line; best candidate on two densities or the reason none exists; one simple picture; his CAD unchanged."
+   ],
+   "est_h": 4.0,
+   "mem_class": "medium",
+   "test_budget_min": 5,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-SIGN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 7,
+   "deps": [],
+   "dep_reason": {},
+   "tests": "tests/test_line_endings.py",
+   "title": "The dry-fire load corrected (about 3 % higher), and which parts still hold",
+   "spec": "run2/specs/DRYFIRE-SIGN.md",
+   "acceptance": [
+    "Slip proven and fixed at its source with a test; loads with their band; every part above 0.85 judged again, what yields is named."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "BOLT-CARRIAGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 6,
+   "deps": [
+    "TWINCODE-2"
+   ],
+   "dep_reason": {
+    "TWINCODE-2": "it changes Play's code too"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "A bolt only goes on when the carriage is out of its way; a safe order when the bow hangs",
+   "spec": "run2/specs/BOLT-CARRIAGE.md",
+   "acceptance": [
+    "Bolt and carriage cannot pass through each other in Play or the timeline; the hanging-bow order is parked for Gabriel with a picture and a recommendation."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "TWIN-TRUTH-FIX",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 6,
+   "deps": [
+    "BOLT-CARRIAGE"
+   ],
+   "dep_reason": {
+    "BOLT-CARRIAGE": "both change Play's rules"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/sims/latch_contact/test_cad_contact.py",
+   "title": "Five places where the twin still says something untrue",
+   "spec": "run2/specs/TWIN-TRUTH-FIX.md",
+   "acceptance": [
+    "Each of the six points fixed with a test that failed before, or refused with a reason."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-SETTLE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 1,
+   "deps": [
+    "DRYFIRE-SIGN"
+   ],
+   "dep_reason": {
+    "DRYFIRE-SIGN": "its corrected load and its freer model are the two sides to settle"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Is the dry-fire pull in the cable 3585 or 4900 N: settled with an independent model",
+   "spec": "run2/specs/DRYFIRE-SETTLE.md",
+   "acceptance": [
+    "One design load with a band from a model written independently of free_check.py (energy balance within 1 %, two time steps, two meshes), the reason the older two differ shown, every part judged at it, and a plain paragraph for Gabriel."
+   ],
+   "est_h": 5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CAM-FEET",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 7,
+   "deps": [
+    "CAM-TRACKS",
+    "DRYFIRE-SIGN",
+    "DRYFIRE-SETTLE",
+    "SHOT-CORD"
+   ],
+   "dep_reason": {
+    "CAM-TRACKS": "its shape t5 is the start",
+    "DRYFIRE-SIGN": "the corrected dry-fire load",
+    "DRYFIRE-SETTLE": "the load the cam must hold is 3585 or 4900 N until then",
+    "SHOT-CORD": "the shot load for the cam's fatigue margin"
+   },
+   "tests": "tests/test_line_endings.py tests/test_inside_corners.py",
+   "title": "The new cam's last three hot spots brought under the target",
+   "spec": "run2/specs/CAM-FEET.md",
+   "acceptance": [
+    "Hub foot, post neck and cable post foot at u 0.85 or less at the corrected load, two densities, or t5 confirmed with the reason; machinable, cords clear, one picture."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SW-CRASH-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "draft",
+   "priority": 5,
+   "deps": [
+    "SKETCH-SWEEP-DRAFT"
+   ],
+   "dep_reason": {
+    "SKETCH-SWEEP-DRAFT": "Winder's SolidWorks is free after it"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "SolidWorks opens files without a window and is restarted after an internal fault",
+   "spec": "run2/specs/SW-CRASH-2.md",
+   "acceptance": [
+    "Hidden opens work for every documented helper, tried on Winder first; restart after a simulated internal fault without touching an unknown document; the MCP repository's tests pass on both PCs."
+   ],
+   "est_h": 3,
+   "mem_class": "light",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-PARTS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 3,
+   "deps": [
+    "DRYFIRE-SETTLE"
+   ],
+   "dep_reason": {
+    "DRYFIRE-SETTLE": "the load the parts must hold"
+   },
+   "tests": "tests/test_line_endings.py tests/test_inside_corners.py",
+   "title": "Tensioner, cable knob, its screw and the limb clamp cap made strong enough for a dry fire",
+   "spec": "run2/specs/DRYFIRE-PARTS.md",
+   "acceptance": [
+    "Tensioner, knob lip and screw at u 0.85 or less at the settled load on two meshes, and the clamp cap's bore mouth at 0.1 % or its easy ways shown not to work, or the reason why not; shapes ready for the CAD; the cable option and a break test for him written."
+   ],
+   "est_h": 3,
+   "mem_class": "heavy",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-PARTS-SLIM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [
+    "DRYFIRE-PARTS"
+   ],
+   "dep_reason": {
+    "DRYFIRE-PARTS": "the shape and scripts it starts from"
+   },
+   "tests": "tests/test_line_endings.py tests/test_inside_corners.py",
+   "title": "The dry-fire-proof cable mount made slimmer, inside 15 mm stock",
+   "spec": "run2/specs/DRYFIRE-PARTS-SLIM.md",
+   "acceptance": [
+    "A mount at most 14.5 mm tall with no yield at 5050 and 5350 N (target u 0.85) on two meshes, more finger room than 0.5 mm at the safety button, clearances over the cycle checked, STEP files, named dimensions and a picture on the bow; or the best that fits, with what it lacks said plainly."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "EFFORT-EYE-AXLE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CAD-RESYNC-LAST"
+   ],
+   "dep_reason": {
+    "CAD-RESYNC-LAST": "it rewrote these rows and tests"
+   },
+   "tests": "tests/test_line_endings.py px2_twin/effort/test_effort.py",
+   "title": "The Effort view stops flattering the cable eye and the cam axle",
+   "spec": "run2/specs/EFFORT-EYE-AXLE.md",
+   "acceptance": [
+    "Cable eye judged on 4777 N as in DRYFIRE-SETTLE; the cam axle has a fatigue row; no skip left in the design-table test."
+   ],
+   "est_h": 0.5,
+   "mem_class": "medium",
+   "test_budget_min": 15
+  },
+  {
+   "id": "CAD-RESYNC-MOUNT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "read",
+   "deps": [
+    "DRYFIRE-PARTS-CAD",
+    "CAD-RESYNC-LAST",
+    "EFFORT-EYE-AXLE"
+   ],
+   "dep_reason": {
+    "EFFORT-EYE-AXLE": "it edits the same Effort rows",
+    "DRYFIRE-PARTS-CAD": "the parts it reads",
+    "CAD-RESYNC-LAST": "its scripts and the same data files"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_cad_stale.py px2_twin/effort/test_effort.py",
+   "title": "The new cable mount reaches the twin",
+   "spec": "run2/specs/CAD-RESYNC-MOUNT.md",
+   "acceptance": [
+    "cad_stale lists none of the mount's parts; draw force, latched force, bolt energy and clearances old against new in the handoff."
+   ],
+   "est_h": 1,
+   "mem_class": "heavy",
+   "test_budget_min": 20,
+   "audit": "full"
+  },
+  {
+   "id": "DRYFIRE-PARTS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [
+    "DRYFIRE-PARTS", "DRYFIRE-PARTS-SLIM", "CAD-RESYNC-LAST"
+   ],
+   "dep_reason": {
+    "DRYFIRE-PARTS": "the proven shapes", "DRYFIRE-PARTS-SLIM": "the slimmer shape Gabriel asked for", "CAD-RESYNC-LAST": "it merges only while his CAD is as it read it"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The stronger Tensioner, knob and screw drawn in his CAD",
+   "spec": "run2/specs/DRYFIRE-PARTS-CAD.md",
+   "acceptance": [
+    "Parts saved with editable named dimensions, backup made, within 0.02 mm of the solved shape, assembly rebuilds clean."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CLOSER-CLEAR-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "edit",
+   "priority": 6,
+   "deps": [
+    "TWIN-TRUTH-FIX"
+   ],
+   "dep_reason": {
+    "TWIN-TRUTH-FIX": "found the pinch and holds the latch-margin study"
+   },
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py",
+   "title": "The carriage's closer no longer squeezes the nut at the end of the stroke",
+   "spec": "run2/specs/CLOSER-CLEAR-CAD.md",
+   "acceptance": [
+    "Pinch confirmed in SolidWorks, then gone with the carriage at its rear stop; the latch still catches at least 0.3 mm before the stop; nut and midarm untouched."
+   ],
+   "est_h": 1.5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "CLOSER-IN-SIM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "CLOSER-CLEAR-CAD",
+    "CAD-RESYNC-LAST"
+   ],
+   "dep_reason": {
+    "CLOSER-CLEAR-CAD": "the final closer shape",
+    "CAD-RESYNC-LAST": "the export that carries it"
+   },
+   "tests": "px2_twin/sims/latch_contact/test_sim.py px2_twin/sims/latch_contact/test_cad_contact.py",
+   "title": "The latch simulation uses the closer as drawn",
+   "spec": "run2/specs/CLOSER-IN-SIM.md",
+   "acceptance": [
+    "latch_contact, the animation, Play and the check list use one closer, read from the CAD, with the midarm as a contact; one latch margin everywhere."
+   ],
+   "est_h": 2.5,
+   "mem_class": "medium",
+   "test_budget_min": 15,
+   "audit": "full"
+  },
+  {
+   "id": "SHOT-CORD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 4,
+   "deps": [
+    "DRYFIRE-SETTLE",
+    "SHOT-SEAM"
+   ],
+   "dep_reason": {
+    "DRYFIRE-SETTLE": "its model and its note on the shot loads",
+    "SHOT-SEAM": "the shot loads without the false spike"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "Which cord stiffness counts in a normal shot, and do the parts last with it",
+   "spec": "run2/specs/SHOT-CORD.md",
+   "acceptance": [
+    "One shot load set with band and reason, the fatigue table old against new, the typed loads to change listed, a plain paragraph for Gabriel."
+   ],
+   "est_h": 2.5,
+   "mem_class": "light",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
+   "id": "SHOT-SEAM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 1,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_build.py px2_twin/sims/shot_dynamics/test_past_brace.py",
+   "title": "A one-step force spike in the simulated shot: its cause, and cured if it is not real",
+   "spec": "run2/specs/SHOT-SEAM.md",
+   "acceptance": [
+    "test_build.py passes with its tolerances unchanged, the spike's cause shown, changed loads old against new."
+   ],
+   "est_h": 2,
+   "mem_class": "light",
+   "test_budget_min": 25,
+   "audit": "full"
+  },
+  {
+   "id": "PLAY-SHOT-AGREE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 2,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_accuracy.py px2_twin/web/3d/test_toy_shot.py",
+   "title": "Play and the timeline show the same string and cable forces after the shot again",
+   "spec": "run2/specs/PLAY-SHOT-AGREE.md",
+   "acceptance": [
+    "test_play_accuracy passes with its tolerances unchanged; the four values old and new beside the solver's own run."
+   ],
+   "est_h": 1.5,
+   "mem_class": "light",
+   "test_budget_min": 25,
    "audit": "full"
   }
  ]

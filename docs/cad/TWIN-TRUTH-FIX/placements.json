@@ -1,0 +1,452 @@
+{
+ "asm_sha": {
+  "A. Arm.SLDASM": "5552115a8ec59b0c0aa143ac7bd8440862151b96232da0f63c6e5a022ba13098",
+  "A. Cam.SLDASM": "bd202978865bf92f15317b4c93b8a15fec73d0476081a87f44a941b5184d8e0f",
+  "A. Handles.SLDASM": "9f8b0e846064c67128bcb806a8e34e7d50b0a889a5a00f458c560fa2129c5eb1",
+  "A. Riser.SLDASM": "f8f758b03305c5a5796bec9d18f649d187a1f520b7d9b4eeddb05ed2e7252b11",
+  "A. Slider.SLDASM": "29f59964b909e3fb55a07ca49b9e961e09ada54a184bccd6a2de827a410c5fa7",
+  "A. Strings.SLDASM": "7aca89b32fae8e9bd7f573120546b75efde30b3360601807ae78a4615fc4af44",
+  "MirrorA. Cam.SLDASM": "24d2af4814132a2fc2dbc0f2487b1089ff747242a3fde1ddf7d5eb8351c4c7b4",
+  "PX2.SLDASM": "236b357ac48ee01d2015521676b78299806b3ca08bd54d2c43bac7f5994b085a"
+ },
+ "config": "Load",
+ "placements": {
+  "MirrorA. Cam-3/3x10 Dowel-2": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x10 Dowel.SLDPRT",
+   "T": [
+    -0.9949339829,
+    -0.1005304419,
+    -1.7283e-06,
+    1.7371e-06,
+    -0.0,
+    -1.0,
+    0.1005304419,
+    -0.9949339829,
+    1.746e-07,
+    -66.01518,
+    -78.903757,
+    1.80028
+   ]
+  },
+  "MirrorA. Cam-3/3x10 Dowel-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x10 Dowel.SLDPRT",
+   "T": [
+    -0.9949339829,
+    -0.1005304419,
+    -1.7283e-06,
+    1.7371e-06,
+    -0.0,
+    -1.0,
+    0.1005304419,
+    -0.9949339829,
+    1.746e-07,
+    -66.025308,
+    -78.804263,
+    45.00028
+   ]
+  },
+  "A. Arm-1/PlateMidarmV2-2": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateMidarmV2.SLDPRT",
+   "T": [
+    -0.9935993957,
+    -0.0,
+    -0.1129612364,
+    0.1129612364,
+    -0.0,
+    -0.9935993957,
+    -0.0,
+    -1.0,
+    0.0,
+    -74.1326,
+    5.5,
+    3.230136
+   ]
+  },
+  "A. Arm-1/3x33 Dowel-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+   "T": [
+    0.4593039099,
+    -0.0,
+    0.8882791894,
+    0.8882791894,
+    0.0,
+    -0.4593039099,
+    0.0,
+    1.0,
+    0.0,
+    -229.886735,
+    17.9,
+    6.0
+   ]
+  },
+  "A. Cam-1/3x10 Dowel-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x10 Dowel.SLDPRT",
+   "T": [
+    -0.9949339829,
+    0.1005304419,
+    -1.7283e-06,
+    -1.7371e-06,
+    0.0,
+    1.0,
+    0.1005304419,
+    0.9949339829,
+    1.746e-07,
+    -66.025308,
+    78.704263,
+    45.000277
+   ]
+  },
+  "A. Cam-1/3x10 Dowel-2": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x10 Dowel.SLDPRT",
+   "T": [
+    -0.9949339829,
+    0.1005304419,
+    -1.7283e-06,
+    -1.7371e-06,
+    0.0,
+    1.0,
+    0.1005304419,
+    0.9949339829,
+    1.746e-07,
+    -66.025233,
+    78.704263,
+    1.800277
+   ]
+  },
+  "A. Slider-1/TriggerRight-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerRight.SLDPRT",
+   "T": [
+    0.999169978,
+    0.0,
+    0.0407351826,
+    0.0407351826,
+    -0.0,
+    -0.999169978,
+    -0.0,
+    1.0,
+    -0.0,
+    -215.886735,
+    5.25,
+    6.0
+   ]
+  },
+  "A. Slider-1/3x7.5 Dowel-2": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x7.5 Dowel.SLDPRT",
+   "T": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    -1.0,
+    -0.0,
+    1.0,
+    -0.0,
+    -7.110492,
+    -10.0,
+    7.926399
+   ]
+  },
+  "A. Slider-1/Sear-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Sear.SLDPRT",
+   "T": [
+    -0.9988139683,
+    -0.0,
+    0.0486893906,
+    -0.0486893906,
+    -0.0,
+    -0.9988139683,
+    0.0,
+    -1.0,
+    0.0,
+    -195.432735,
+    5.25,
+    9.5901
+   ]
+  },
+  "A. Slider-1/NutV2-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\NutV2.SLDPRT",
+   "T": [
+    0.9990639153,
+    0.0,
+    0.0432584452,
+    -0.0432584452,
+    0.0,
+    0.9990639153,
+    0.0,
+    -1.0,
+    0.0,
+    -185.986735,
+    -0.0,
+    16.0
+   ]
+  },
+  "A. Slider-1/TriggerLeft-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerLeft.SLDPRT",
+   "T": [
+    0.999169978,
+    0.0,
+    0.0407351826,
+    0.0407351826,
+    -0.0,
+    -0.999169978,
+    -0.0,
+    1.0,
+    -0.0,
+    -215.886735,
+    5.25,
+    6.0
+   ]
+  },
+  "A. Slider-1/3x7.5 Dowel-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x7.5 Dowel.SLDPRT",
+   "T": [
+    0.8371691043,
+    0.0,
+    0.5469441386,
+    -0.5469441386,
+    0.0,
+    0.8371691043,
+    0.0,
+    -1.0,
+    0.0,
+    -7.110492,
+    10.0,
+    7.926399
+   ]
+  },
+  "A. Slider-1/TriggerPivotPin-3": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerPivotPin.SLDPRT",
+   "T": [
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    -215.886735,
+    0.0,
+    6.0
+   ]
+  },
+  "A. Slider-1/SearRoller-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearRoller.SLDPRT",
+   "T": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    -202.272817,
+    -0.0,
+    0.968714
+   ]
+  },
+  "A. Slider-1/TriggerPivotPin-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerPivotPin.SLDPRT",
+   "T": [
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    -185.986735,
+    -0.0,
+    16.0
+   ]
+  },
+  "A. Slider-1/TriggerPivotPin-2": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerPivotPin.SLDPRT",
+   "T": [
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    -195.432735,
+    -0.0,
+    9.5901
+   ]
+  },
+  "A. Slider-1/TriggerReleaseBlock-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerReleaseBlock.SLDPRT",
+   "T": [
+    0.999169978,
+    -0.0,
+    0.0407351826,
+    0.0407351826,
+    0.0,
+    -0.999169978,
+    0.0,
+    1.0,
+    0.0,
+    -215.886735,
+    -0.0,
+    6.0
+   ]
+  },
+  "A. Slider-1/NutStopSleeve-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\NutStopSleeve.SLDPRT",
+   "T": [
+    -0.0,
+    1.0,
+    0.0,
+    0.8371691043,
+    0.0,
+    0.5469441386,
+    0.5469441386,
+    0.0,
+    -0.8371691043,
+    -192.000035,
+    -5.3,
+    22.4
+   ]
+  },
+  "A. Slider-1/StopBlock98A-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\StopBlock98A.SLDPRT",
+   "T": [
+    -0.0,
+    -1.0,
+    0.0,
+    -0.6427876097,
+    0.0,
+    0.7660444431,
+    -0.7660444431,
+    0.0,
+    -0.6427876097,
+    -195.432735,
+    2.6,
+    9.5901
+   ]
+  },
+  "A. Slider-1/3x10 Dowel-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x10 Dowel.SLDPRT",
+   "T": [
+    0.9988139683,
+    -0.0,
+    -0.0486893906,
+    0.0486893906,
+    0.0,
+    0.9988139683,
+    -0.0,
+    -1.0,
+    0.0,
+    -191.864959,
+    -0.0,
+    15.023421
+   ]
+  },
+  "A. Slider-1/2x1 Oblong Slider Trimmed-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\2x1 Oblong Slider Trimmed.SLDPRT",
+   "T": [
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    -7.110492,
+    3.5,
+    7.926399
+   ]
+  },
+  "A. Slider-1/3x33 Dowel-1": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+   "T": [
+    -0.4843399631,
+    0.0,
+    0.8748798776,
+    0.8748798776,
+    0.0,
+    0.4843399631,
+    -0.0,
+    1.0,
+    -0.0,
+    1.285293,
+    15.5,
+    -4.112672
+   ]
+  },
+  "A. Slider-1/5x33 Dowel-2": {
+   "cfg": "Default",
+   "supp": 2,
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\5mm\\5x33 Dowel.SLDPRT",
+   "T": [
+    -0.9081425566,
+    0.0,
+    0.4186610764,
+    0.4186610764,
+    0.0,
+    0.9081425566,
+    0.0,
+    1.0,
+    -0.0,
+    -19.177695,
+    15.5,
+    6.0
+   ]
+  }
+ }
+}

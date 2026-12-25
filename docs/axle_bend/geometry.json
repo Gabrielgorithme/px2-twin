@@ -1,0 +1,11 @@
+{
+ "label": "his CAD, saved parts (measured on exports)",
+ "bore_mouth_from_cam_middle_mm": 4.6,
+ "bore_depth_mm": 8.5,
+ "bore_floor_from_cam_middle_mm": 13.1,
+ "bore_floor_corner_radius_mm": 0.5,
+ "axle_length_mm": 25.0,
+ "gap_axle_end_to_floor_mm": 0.6,
+ "cam_flat_face_mm": 4.2,
+ "gap_clamp_to_cam_mm": 0.4
+}

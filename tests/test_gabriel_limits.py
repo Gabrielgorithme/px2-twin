@@ -70,7 +70,9 @@ def test_preset_file_is_what_the_generator_writes():
 def test_rows_under_gabriels_limits(runs):
     r, b = runs[NAME], runs[BASE]
     hf = _row(r, "hand_force_target")
-    assert hf.limit == 120.0 and math.isclose(hf.value, 114.04, abs_tol=0.01) and hf.status == "PASS"
+    # TWIN-HONEST: judged with the string on the hooks (was 114.04 N on the nut seat, PASS): this 12-01 preset is over
+    # its target by that rule; today's build is under it (px2_twin/web/3d/test_twin_honest.py)
+    assert hf.limit == 120.0 and math.isclose(hf.value, 127.07, abs_tol=0.01) and hf.status == "WARN"
     assert _row(b, "hand_force_target").status == "WARN"
     st = _row(r, "limb_strain_target")
     assert st.limit == 0.77 and st.status == "WARN"

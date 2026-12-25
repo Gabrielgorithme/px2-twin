@@ -1,0 +1,309 @@
+{
+ "_labels": "geometry measured (SolidWorks STEP, twin mesh set px2_2026-12-22); distances simulated (rigid parts, in-plane).",
+ "new_step": "Sear_rounds_2026-12-23.step",
+ "states_reachable": 396,
+ "twin_pose_check_mm": [
+  0.0022,
+  0.0375
+ ],
+ "added_area_mm2_by_y": {
+  "corner": {
+   "3.45": 0.002,
+   "-3.45": 0.002,
+   "3.6": 0.043,
+   "-3.6": 0.043,
+   "4.0": 0.043,
+   "-4.0": 0.043,
+   "4.6": 0.043,
+   "-4.6": 0.043,
+   "5.15": 0.043,
+   "-5.15": 0.043
+  },
+  "lugs and flanks": {
+   "0.4": 0.066,
+   "-0.4": 0.066,
+   "1.5": 0.066,
+   "-1.5": 0.066,
+   "2.6": 0.066,
+   "-2.6": 0.066,
+   "2.9": 0.069,
+   "-2.9": 0.069,
+   "3.2": 0.092,
+   "-3.2": 0.092,
+   "3.45": 0.152,
+   "-3.45": 0.152,
+   "3.6": 1.7,
+   "-3.6": 1.7,
+   "4.0": 1.7,
+   "-4.0": 1.7,
+   "4.6": 1.7,
+   "-4.6": 1.7,
+   "5.15": 1.7,
+   "-5.15": 1.7
+  }
+ },
+ "removed_area_mm2_by_y": {},
+ "parts": {
+  "BackerFlatHSS2x4#1": {
+   "corner": [
+    4.997,
+    -5.15,
+    48.5
+   ],
+   "lugs and flanks": [
+    8.308,
+    5.15,
+    -3.5
+   ],
+   "today, whole sear": [
+    0.904,
+    3.6,
+    8.5
+   ]
+  },
+  "M3x6#1": {
+   "corner": [
+    32.536,
+    -5.15,
+    48.5,
+    8.0
+   ],
+   "lugs and flanks": [
+    15.706,
+    -5.15,
+    -3.5,
+    0.0
+   ]
+  },
+  "MirrorSliderBody_MidPlateV2#1": {
+   "corner": [
+    3.651,
+    -3.6,
+    -3.5
+   ],
+   "lugs and flanks": [
+    3.404,
+    -4.6,
+    48.5
+   ],
+   "today, whole sear": [
+    0.24,
+    -5.15,
+    -3.5
+   ]
+  },
+  "NutStopSleeve#1": {
+   "corner": [
+    0.695,
+    -5.15,
+    -1.5
+   ],
+   "lugs and flanks": [
+    9.481,
+    -0.4,
+    48.5
+   ],
+   "today, whole sear": [
+    0.004,
+    -4.0,
+    -3.5
+   ]
+  },
+  "NutV2#1": {
+   "corner": [
+    99.0
+   ],
+   "lugs and flanks": [
+    0.978,
+    -0.4,
+    48.5
+   ],
+   "today, whole sear": [
+    0.0,
+    -3.2,
+    -3.5
+   ]
+  },
+  "SafetyBolt#1": {
+   "corner": [
+    14.287,
+    -5.15,
+    48.5
+   ],
+   "lugs and flanks": [
+    4.025,
+    -5.15,
+    -3.5
+   ],
+   "today, whole sear": [
+    4.144,
+    -4.6,
+    -3.5
+   ]
+  },
+  "SearSpring#1": {
+   "corner": [
+    7.52,
+    4.6,
+    48.5
+   ],
+   "lugs and flanks": [
+    5.76,
+    4.6,
+    0.5
+   ],
+   "today, whole sear": [
+    0.0,
+    4.0,
+    0.5
+   ]
+  },
+  "SliderBody_MidPlateV2#1": {
+   "corner": [
+    3.651,
+    3.6,
+    -3.5
+   ],
+   "lugs and flanks": [
+    3.404,
+    3.6,
+    48.5
+   ],
+   "today, whole sear": [
+    0.24,
+    3.6,
+    -3.5
+   ]
+  },
+  "StopBlock98A#1": {
+   "corner": [
+    0.916,
+    -5.15,
+    48.5
+   ],
+   "lugs and flanks": [
+    8.24,
+    -0.4,
+    48.5
+   ],
+   "today, whole sear": [
+    0.0,
+    -5.15,
+    33.5
+   ]
+  },
+  "StopDowel3x24#1": {
+   "corner": [
+    2.423,
+    -5.15,
+    -1.5
+   ],
+   "lugs and flanks": [
+    11.208,
+    -0.4,
+    48.5
+   ],
+   "today, whole sear": [
+    1.749,
+    -5.15,
+    -3.5
+   ]
+  },
+  "Tensioner#1": {
+   "corner": [
+    1.761,
+    5.15,
+    48.5
+   ],
+   "lugs and flanks": [
+    12.92,
+    5.15,
+    48.5
+   ],
+   "today, whole sear": [
+    0.545,
+    5.15,
+    44.5
+   ]
+  },
+  "TriggerBlockDowel#1": {
+   "corner": [
+    19.122,
+    4.0,
+    -3.5,
+    0.0
+   ],
+   "lugs and flanks": [
+    1.469,
+    3.6,
+    0.3,
+    0.0
+   ]
+  },
+  "TriggerLeft#1": {
+   "corner": [
+    11.518,
+    5.15,
+    48.5,
+    8.0
+   ],
+   "lugs and flanks": [
+    0.552,
+    4.0,
+    0.3,
+    0.0
+   ]
+  },
+  "TriggerPivotPin#1": {
+   "corner": [
+    4.539,
+    -3.6,
+    -3.5
+   ],
+   "lugs and flanks": [
+    7.48,
+    -0.4,
+    48.5
+   ],
+   "today, whole sear": [
+    0.891,
+    -4.0,
+    -3.5
+   ]
+  },
+  "TriggerReleaseBlock#1": {
+   "corner": [
+    17.126,
+    3.45,
+    -3.5,
+    0.0
+   ],
+   "lugs and flanks": [
+    0.4,
+    -3.45,
+    0.3,
+    0.0
+   ]
+  },
+  "TriggerRight#1": {
+   "corner": [
+    11.518,
+    -5.15,
+    48.5,
+    8.0
+   ],
+   "lugs and flanks": [
+    0.552,
+    -4.6,
+    0.3,
+    0.0
+   ]
+  }
+ },
+ "cheek_lug_beside_release_block_in_plane_mm": [
+  0.4,
+  4.0,
+  0.3,
+  0.0
+ ]
+}

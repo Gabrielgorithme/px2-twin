@@ -7,7 +7,7 @@
 //   the blade at the finger radius, scaled by the value), plus the trigger's scalars.
 
 export const POSE_SRC = "toy pack part=trigger (TOY-TRIG-REF: latch_contact _pull_pose on the trigger angle, pure geometry)";
-export const REPLAY_SRC = "toy pack part=trigger release_replay (docs/trig_stops/release_model.py, TRIG-STOPS): a SEPARATE model replayed after the break, not coupled to the shot; frictionless, bolt 154 gr assumed";
+export const REPLAY_SRC = "toy pack part=shot release (docs/trig_stops/release_model.py, TRIG-STOPS, driven by this shot's string): a SEPARATE model replayed after the break, the shot does not feel it; frictionless";
 export const ROLL_SRC = "toy pack part=trigger roll_limit: latch_contact outlines, smallest trigger angle clear of the sear; kinematic, the release replay does not see the trigger";
 export const LIVE_SRC = "toy trigger model (THE_SCHEME, TOY-TRIG-REF reduced model, live)";
 

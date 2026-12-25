@@ -1,5 +1,5 @@
 """TWIN-FE-PICK: the builds drawn on px2_2026-12-14 (p2_pick, p2_pick_strbal) show FE fields exported on that mesh set,
-the design build p2_sized keeps the main export (px2_2026-12-22 since CAD-RESYNC-NEXT; 12-21 since CAD-RESYNC-1220; 12-20 since TWIN-MESH-1220), and a field is never shown on a mesh it was not
+the design build p2_sized keeps the main export (px2_2026-12-25 since CAD-RESYNC-LAST; 12-22 since CAD-RESYNC-NEXT; 12-21 since CAD-RESYNC-1220; 12-20 since TWIN-MESH-1220), and a field is never shown on a mesh it was not
 mapped onto (each variant carries its set's current px2.glb hash, checked at discovery)."""
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ def _glb_sha(ms: str) -> str:
 
 def test_no_field_stale_on_p2_pick_that_is_fresh_on_p2_sized():
     pick, sized = discover_fe_fields(build="p2_pick"), discover_fe_fields(build="p2_sized")
-    assert pick["mesh_set"] == "px2_2026-12-14" and sized["mesh_set"] == "px2_2026-12-22"
+    assert pick["mesh_set"] == "px2_2026-12-14" and sized["mesh_set"] == "px2_2026-12-25"
     fresh_sized = {f["id"] for f in sized["fields"] if not f["stale"]}
     stale_pick = {f["id"] for f in pick["fields"] if f["stale"]}
     assert len(fresh_sized) >= 91 and not (stale_pick & fresh_sized), sorted(stale_pick & fresh_sized)
@@ -42,7 +42,8 @@ def test_variant_needs_the_active_mesh_hash_and_keeps_its_own_accuracy(tmp_path)
     # 12-14 sear = the sear FE-TRIG solved: no "made on the earlier sear" tag there (that tag is p2_sized's)
     assert f["stale"] is False and "accuracy" not in f and f["fe_key"].startswith("5a451636")
     # FE-SEAR-1219 re-solved the sear on the 12-20 CAD and removed p2_sized's TEMPORARY "made on the earlier sear" tag
-    assert "accuracy" not in discover_fe_fields(build="p2_sized", base_dir=FE_FIELDS_DIR)["parts"]["Sear#1"][0]
+    # CAD-RESYNC-LAST: SEAR-ROUNDS-CAD changed the sear after that solve, so p2_sized's picture says so again (tools/fe/field_shape.py)
+    assert discover_fe_fields(build="p2_sized", base_dir=FE_FIELDS_DIR)["parts"]["Sear#1"][0]["accuracy"]["level"] == "older shape"
     vj = dst / "px2_2026-12-14" / "L2_latched_600N_mu030_4140.json"
     meta = json.loads(vj.read_text(encoding="utf-8"))
     meta["glb_sha256"] = "0" * 64

@@ -53,7 +53,15 @@ def test_fe_tex_files_lf_and_no_external_urls():
     assert not re.search(r'label:\s*["\']simulated["\']', chk_src)
 
 
+# The 7075 fields judged on fatigue, 338 MPa at 25 000 cycles (ledger #24: yield for one-off loads, fatigue for loads
+# repeated every shot), as task TENSIONER-FIELD was specified (12-23). Every other 7075 field is judged on yield, 460 MPa.
+FATIGUE_7075_FIELDS = {"Tensioner/shot_190gr_1349N_b", "Tensioner/latched_578N_b",
+                       "PlateSliderV3_M/latched_rear_stop_E40_rounds_1222"}
+NOT_MERGED_YET: set[str] = set()  # ids a waiting task brings (TRIGGER-FIELD merged 12-23)
+
+
 def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
+    from px2_twin.core.allowables import FATIGUE_7075_25K_MPA, SY_7075_MPA
     from px2_twin.api.server import app
     from px2_twin.twin.fe_fields import discover_fe_fields
 
@@ -64,6 +72,7 @@ def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
     ids = {f["id"] for f in cat["fields"]}
     assert "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075" in ids
     assert "MirrorSliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075" in ids
+    assert (SY_7075_MPA, FATIGUE_7075_25K_MPA) == (460.0, 338.0) and FATIGUE_7075_FIELDS - NOT_MERGED_YET <= ids
     for f in cat["fields"]:
         assert f["stale"] is False
         rm = client.get(f["urls"]["meta"])
@@ -72,8 +81,12 @@ def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
         assert rm.status_code == 200 and ru.status_code == 200 and rvm.status_code == 200
         meta = rm.json()
         assert meta["version"] == "1.1" and meta["allowable_MPa"] > 0
-        if "MidPlateV2" in f["part"] or "Tensioner" in f["part"] or "LimbClamp" in f["part"]:
-            assert meta["allowable_MPa"] == 460.0  # the build's one 7075-T6 yield (ALLOWABLE-7075; was 455 and 503)
+        if (is_7075 := "7075" in (meta["allowable_name"] or "")) or any(p in f["part"] for p in ("MidPlateV2", "Tensioner", "LimbClamp")):
+            # the build's one 7075-T6 yield (ALLOWABLE-7075; was 455 and 503), or its fatigue value on the named fields,
+            # and the name the page shows says which
+            fatigue = f["id"] in FATIGUE_7075_FIELDS
+            assert is_7075 and meta["allowable_MPa"] == (338.0 if fatigue else 460.0), f["id"]
+            assert ("fatigue 338 MPa" in meta["allowable_name"]) is fatigue, (f["id"], meta["allowable_name"])
         assert len(ru.content) == len(rvm.content) == meta["n_vertices"] * 2
 
     # Auto-discovery of a future study (e.g. FE-CAM) + _archive skip + stale glb_sha256 detection
@@ -422,6 +435,9 @@ def test_fe_tex_browser_selftest(twin_server):
     print("va-fe-check false flags:", _false(res), "error:", res.get("error"))
     assert res["pass"] is True, res
     assert res["vertex_probe_ok"] is True
+    landed = res["fe_landed"]
+    assert landed["all"] is True and landed["parts"] >= 43 and landed["not_landed"] == [], landed
+    assert landed["no_data"] == ["EccentricBush#1", "EccentricBush#2"], landed  # their overtravel load is not in the sims from the release on
     assert res["ramp_probe_ok"] is True
     assert res["no_upload_ok"] is True
     assert res["programs_ok"] is True and res["new_fe_programs"] <= res.get("max_fe_programs", 2) and res["new_fe_programs"] <= 4

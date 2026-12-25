@@ -231,7 +231,8 @@ physics is added; every drawn item it writes has basis `held` or `adapter` (prov
   the drawing (poses, shapes) is blended to shot_dynamics' t = 0 state. Those samples carry the scalar
   **`blend_window`** (weight 0..1) and a note; the values shown stay the sample's own (held).
 - **the bolt**: a pose `bolt` (nock end at the string point, along +X) from the first stow.tilt sample whose
-  `carriage_to_string_clearance_mm` is at least the shaft radius (2.5 mm, BAL-08 Ø5) through trigger_pull and release
+  carriage is clear of the bolt (`px2_twin/core/bolt_carriage.py`, lever at 10.4° or less; Play follows the same rule)
+  through trigger_pull and release
   (basis adapter / held); in `after_shot.ring_down` the ring-down run's own `bolt_x_B` (basis sim) instead of
   `missing: bolt`.
 - **loop back**: return.rest is blended from the last shot sample (u 1) to the rest state over its dwell

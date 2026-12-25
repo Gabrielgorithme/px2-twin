@@ -23,6 +23,11 @@ import { Section2D, K, SANS_S, loadFill, placeUV, NO_SIM_STYLE } from "./sec2d.j
 
 const C = { string: "#d95319", cable: "#7e2f8e", force: "#1d2228", friction: "#7a828c" };
 const sc = (s, k) => s?.scalars?.[k]?.value;
+// TWINCODE-2: the timeline's name for a value, else Play's (toy/live_sample.js)
+const leverDeg = (s) => sc(s, "carriage_lever_angle_deg") ?? sc(s, "lever_angle_deg");
+const handN = (s) => sc(s, "carriage_hand_N") ?? sc(s, "hand_force_N");
+// a sample without slider pressures: off the hooks there is no load; on them this state has no number (Play)
+const onHooks = (s) => s?.string_holder === "carriage";
 const force = (s, id) => (s?.forces || []).find((f) => f.id === id);
 const u = (eff, part) => eff?.[part]?.u;
 
@@ -146,7 +151,7 @@ export class CarriageSection extends Section2D {
       }
     }
     const ax = ["cushion_rear", "cushion_front", "cushion_closer"].map((k) => s.poses?.[k]?.angle_deg ?? "").join(",");
-    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[2]},${pose.angle_deg}|${ax}|${SL.mode}|${p1 ?? ""},${p2 ?? ""}|${h1 ?? ""},${h2 ?? ""}|${onCar ? 1 : 0}:${sx ?? ""},${sz ?? ""}|${sc(s, "draw_mm") ?? ""}${fs}`;
+    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[2]},${pose.angle_deg}|${ax}|${SL.mode}|${p1 ?? ""},${p2 ?? ""}|${h1 ?? ""},${h2 ?? ""}|${onCar ? 1 : 0}:${sx ?? ""},${sz ?? ""}|${sc(s, "draw_mm") ?? ""}|${u(this.eff, "carriage") ?? ""}${fs}`;
   }
 
   update(sample, eff) {
@@ -239,7 +244,7 @@ export class CarriageSection extends Section2D {
     // verdict now: the worst flank at this sample against the W300 target and static limit (a comparison, no model)
     const worst = [[p1, "front pin"], [p2, "rear pin"]].filter(([v]) => typeof v === "number").sort((a, b) => b[0] - a[0])[0];
     let vt, vc;
-    if (!worst) { vt = "No carriage load in this phase: the string is not on the hooks"; vc = K.ink2; }
+    if (!worst) { vt = onHooks(s) ? "String on the hooks: no slider pressure is calculated in this state" : "No carriage load in this phase: the string is not on the hooks"; vc = K.ink2; }
     else if (worst[0] > lim.w300_static_limit_MPa) { vt = `NO-GO now: ${worst[1]} flank ${fmt(worst[0], 1)} MPa, over the ${fmt(lim.w300_static_limit_MPa, 0)} MPa static limit`; vc = "#c62828"; }
     else if (worst[0] > lim.flank_pressure_target_MPa) { vt = `Over target now: ${worst[1]} flank ${fmt(worst[0], 1)} MPa (target ${fmt(lim.flank_pressure_target_MPa, 0)})`; vc = "#a86500"; }
     else { vt = `GO now: worst flank ${fmt(worst[0], 2)} MPa (${worst[1]}), target ${fmt(lim.flank_pressure_target_MPa, 0)}, limit ${fmt(lim.w300_static_limit_MPa, 0)}`; vc = "#2e7d32"; }
@@ -279,7 +284,7 @@ export class PinSection extends Section2D {
       const fN = (s?.forces || []).find((x) => x.id === id);
       if (fN && fN.direction_B && fN.value_N > 0.5) fs += `|${id}:${fN.direction_B[2] > 0 ? 1 : 0}:${fN.value_N}`;
     }
-    return `${this.baseSig()}|${SL.mode}|${slKey}${fs}`;
+    return `${this.baseSig()}|${SL.mode}|${onHooks(s)}|${slKey}${fs}`;
   }
 
   update(sample) {
@@ -363,6 +368,7 @@ export class PinSection extends Section2D {
     this.footer([
       SL.mode === "per-slider" ? "fill: each slider's pressure now (payload); grey: slider_beam peak at full draw"
         : SL.mode === "per-pin" ? "fill: per-pin estimate now (uniform x1.1); grey: slider_beam peak per slider at full draw"
+          : onHooks(this.s) ? "no slider pressure calculated in this state; grey: slider_beam peak per slider at full draw"
           : "no carriage load now; grey: slider_beam peak per slider at full draw",
       `full draw = ${fmt(d, 1)} mm · fill / iglidur W300 ${fmt(lim.w300_static_limit_MPa, 0)} MPa (assumed) · seen from the front`,
     ]);
@@ -385,7 +391,7 @@ export class CamSection extends Section2D {
     const tip = s.poses?.limb_tip_left?.origin_B;
     const fa = force(s, "pin_load_left");
     const faKey = fa && fa.direction_B && fa.value_N > 0.5 ? `${fa.direction_B[0]},${fa.direction_B[1]}:${fa.value_N}` : "";
-    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[1]},${pose.angle_deg}|${held ?? ""}|${u(eff, "limbs") ?? ""}|${pts2(s.shapes?.limb_left_upper?.points_B)}|${tail2(s.shapes?.string_primary_left?.points_B)}|${tail2(s.shapes?.cable_secondary_left?.points_B)}|${tip ? `${tip[0]},${tip[1]}` : ""}|${faKey}|${sc(s, "Tp_N") ?? ""},${sc(s, "Ts_N") ?? ""},${sc(s, "limb_tip_deg") ?? ""}`;
+    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[1]},${pose.angle_deg}|${held ?? ""}|${u(eff, "limbs") ?? ""},${u(eff, "cams") ?? ""}|${pts2(s.shapes?.limb_left_upper?.points_B)}|${tail2(s.shapes?.string_primary_left?.points_B)}|${tail2(s.shapes?.cable_secondary_left?.points_B)}|${tip ? `${tip[0]},${tip[1]}` : ""}|${faKey}|${sc(s, "Tp_N") ?? ""},${sc(s, "Ts_N") ?? ""},${sc(s, "limb_tip_deg") ?? ""}`;
   }
 
   update(sample, eff, i) {
@@ -484,7 +490,7 @@ export class LinkageSection extends Section2D {
     const fC = force(s, "midarm_on_carriage");
     const fKey = fC && fC.point_B && fC.direction_B && fC.value_N > 0.5 && Q
       ? `${fC.point_B[0]},${fC.point_B[2]}:${fC.direction_B[0]},${fC.direction_B[2]}:${fC.value_N}` : "";
-    return `${this.baseSig()}|${J ? `${J[0]},${J[2]}` : ""}|${Q ? `${Q[0]},${Q[2]},${s.poses.carriage.angle_deg}` : ""}|${u(eff, "carriage") ?? ""},${u(eff, "lever") ?? ""},${u(eff, "midarm") ?? ""}|${fKey}|${sc(s, "carriage_lever_angle_deg") ?? ""},${sc(s, "carriage_hand_N") ?? ""}`;
+    return `${this.baseSig()}|${J ? `${J[0]},${J[2]}` : ""}|${Q ? `${Q[0]},${Q[2]},${s.poses.carriage.angle_deg}` : ""}|${u(eff, "carriage") ?? ""},${u(eff, "lever") ?? ""},${u(eff, "midarm") ?? ""}|${fKey}|${leverDeg(s) ?? ""},${handN(s) ?? ""},${onHooks(s)}`;
   }
 
   update(sample, eff) {
@@ -534,14 +540,14 @@ export class LinkageSection extends Section2D {
       const t = this.arrowTo(fC.point_B[0], fC.point_B[2], fC.direction_B[0], fC.direction_B[2], fC.value_N * 0.06);
       this.tag(`midarm ${fmt(fC.value_N, 0)} N`, t.x, t.y, { align: "left" });
     }
-    const ang = sc(s, "carriage_lever_angle_deg"), hand = sc(s, "carriage_hand_N");
+    const ang = leverDeg(s), hand = handN(s);
     this.tag(`lever pivot`, this.X(P[0]), this.Y(P[1]) + 14, { align: "center" });
     if (J) this.text("crank", (this.X(P[0]) + this.X(J[0])) / 2 + 6, (this.Y(P[1]) + this.Y(J[2])) / 2, { col: K.ink, font: SANS_S });
     if (J && Q) this.text("midarm", (this.X(J[0]) + this.X(Q[0])) / 2 + 6, (this.Y(J[2]) + this.Y(Q[2])) / 2 + 10, { col: K.ink, font: SANS_S });
     this.scaleBar(20);
     this.unclip();
     this.footer([
-      `lever ${typeof ang === "number" ? `${fmt(ang, 1)}°` : "—"}  hand ${typeof hand === "number" ? `${fmt(hand, 1)} N at the grip (value only)` : "— (hand off the lever)"}`,
+      `lever ${typeof ang === "number" ? `${fmt(ang, 1)}°` : "—"}  hand ${typeof hand === "number" ? `${fmt(hand, 1)} N at the grip (value only)` : onHooks(s) ? "—" : "— (hand off the lever)"}`,
       `crank R ${fmt(lv.crank_radius_mm, 1)}, midarm ${fmt(lv.midarm_length_mm, 1)}, grip R ${fmt(lv.grip_radius_mm, 1)} mm; fill = effort u`,
     ]);
   }
@@ -598,7 +604,7 @@ export class TopSection extends Section2D {
     const car = cur?.poses?.carriage;
     const carKey = car && this.M.plates_sliders ? `${car.origin_B[0]}` : "";
     const SL = slidersOf(cur);
-    let pinKey = `${SL.mode}`;
+    let pinKey = `${SL.mode}${onHooks(cur)}`;
     if (SL.mode === "per-slider") {
       const mx = (pin) => Math.max(...SL.sliders.filter((c) => c.on_pin === pin).map((c) => c.p_peak_MPa));
       pinKey += `:${mx("front_pin")},${mx("rear_pin")}`;
@@ -606,7 +612,7 @@ export class TopSection extends Section2D {
       pinKey += `:${SL.pins.front ?? ""},${SL.pins.rear ?? ""}`;
     }
     const fa = force(s, "pin_load_left");
-    return `${this.baseSig()}|${held ?? ""}|${u(eff, "limbs") ?? ""}${sides}|${carKey}|${pinKey}|${sc(s, "limb_tip_deg") ?? ""},${sc(s, "Tp_N") ?? ""},${sc(s, "Ts_N") ?? ""},${fa?.value_N ?? ""}`;
+    return `${this.baseSig()}|${held ?? ""}|${u(eff, "limbs") ?? ""},${u(eff, "cams") ?? ""}${sides}|${carKey}|${pinKey}|${sc(s, "limb_tip_deg") ?? ""},${sc(s, "Tp_N") ?? ""},${sc(s, "Ts_N") ?? ""},${fa?.value_N ?? ""}`;
   }
 
   update(sample, eff, i) {
@@ -661,7 +667,7 @@ export class TopSection extends Section2D {
     const SL = slidersOf(this.cur);
     const pins = SL.mode === "per-slider"
       ? (() => { const mx = (pin) => Math.max(...SL.sliders.filter((c) => c.on_pin === pin).map((c) => c.p_peak_MPa)); return `pins front ${fmt(mx("front_pin"), 1)} · rear ${fmt(mx("rear_pin"), 1)} MPa`; })()
-      : SL.mode === "per-pin" ? `pins front ${fmt(SL.pins.front, 1)} · rear ${fmt(SL.pins.rear, 1)} MPa` : "pins unloaded";
+      : SL.mode === "per-pin" ? `pins front ${fmt(SL.pins.front, 1)} · rear ${fmt(SL.pins.rear, 1)} MPa` : onHooks(this.cur) ? "pin pressure not calculated here" : "pins unloaded";
     const tipd = sc(s, "limb_tip_deg"), Tp = sc(s, "Tp_N"), Ts = sc(s, "Ts_N"), fa = force(s, "pin_load_left");
     const v = (x, d, unit) => (typeof x === "number" ? `${fmt(x, d)} ${unit}` : "—");
     this.footer([

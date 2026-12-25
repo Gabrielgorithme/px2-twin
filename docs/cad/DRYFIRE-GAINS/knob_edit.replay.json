@@ -1,0 +1,197 @@
+{
+ "task": "DRYFIRE-GAINS-DRAFT",
+ "made": "2026-12-23T11:21:21",
+ "script": "knob_edit.py",
+ "script_sha256": "172284e6f35e365f73f9057eb6bd946daef90d056b9c7b3058f608944f80ed72",
+ "backup": "PX2_backup_2026-12-23_DRYFIRE-GAINS_run2.zip",
+ "state": "saved",
+ "ok": true,
+ "why": [],
+ "saved": [
+  "Components/CableKnob.SLDPRT"
+ ],
+ "revision": "33.5.0",
+ "files": {
+  "Components/CableKnob.SLDPRT": {
+   "changes": {
+    "dims": {
+     "Near C'Sink Dia.@Sketch3@CableKnob.Part": [
+      12.6,
+      11.8
+     ]
+    },
+    "volume_mm3": [
+     294.862,
+     328.77
+    ],
+    "mass_g": [
+     0.8286,
+     0.9238
+    ]
+   },
+   "state": {
+    "config": "Default",
+    "features": {
+     "Comments": [
+      "CommentsFolder",
+      false
+     ],
+     "Favorites": [
+      "FavoriteFolder",
+      false
+     ],
+     "History": [
+      "HistoryFolder",
+      false
+     ],
+     "Selection Sets": [
+      "SelectionSetFolder",
+      false
+     ],
+     "Sensors": [
+      "SensorFolder",
+      false
+     ],
+     "Design Binder": [
+      "DocsFolder",
+      false
+     ],
+     "Annotations": [
+      "DetailCabinet",
+      false
+     ],
+     "Notes": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Notes1___EndTag___": [
+      "NotesAreaFtrFolder",
+      false
+     ],
+     "Surface Bodies": [
+      "SurfaceBodyFolder",
+      false
+     ],
+     "Solid Bodies": [
+      "SolidBodyFolder",
+      false
+     ],
+     "Lights and Cameras": [
+      "EnvFolder",
+      false
+     ],
+     "Ambient": [
+      "AmbientLight",
+      false
+     ],
+     "Directional1": [
+      "DirectionLight",
+      false
+     ],
+     "Directional2": [
+      "DirectionLight",
+      false
+     ],
+     "Directional3": [
+      "DirectionLight",
+      false
+     ],
+     "Markups": [
+      "InkMarkupFolder",
+      false
+     ],
+     "Equations": [
+      "EqnFolder",
+      false
+     ],
+     "7075-T6 (SN)": [
+      "MaterialFolder",
+      false
+     ],
+     "Front Plane": [
+      "RefPlane",
+      false
+     ],
+     "Top Plane": [
+      "RefPlane",
+      false
+     ],
+     "Right Plane": [
+      "RefPlane",
+      false
+     ],
+     "Origin": [
+      "OriginProfileFeature",
+      false
+     ],
+     "Sketch1": [
+      "ProfileFeature",
+      false
+     ],
+     "Revolve1": [
+      "Revolution",
+      false
+     ],
+     "Chamfer1": [
+      "Chamfer",
+      false
+     ],
+     "CSK for M6 Countersunk Flat Head Screw1": [
+      "HoleWzd",
+      false
+     ],
+     "Sketch2": [
+      "ProfileFeature",
+      false
+     ],
+     "Sketch3": [
+      "ProfileFeature",
+      false
+     ]
+    },
+    "dims": {
+     "D1@Sketch1@CableKnob.Part": 1.5,
+     "D2@Sketch1@CableKnob.Part": 7.5,
+     "D3@Sketch1@CableKnob.Part": 0.5,
+     "D4@Sketch1@CableKnob.Part": 0.5,
+     "D1@Revolve1@CableKnob.Part": 360.0,
+     "D1@Chamfer1@CableKnob.Part": 0.25,
+     "D2@Chamfer1@CableKnob.Part": 45.0,
+     "Thru Hole Dia.@Sketch3@CableKnob.Part": 6.4,
+     "Thru Hole Depth@Sketch3@CableKnob.Part": 4.0,
+     "Near C'Sink Dia.@Sketch3@CableKnob.Part": 11.8,
+     "Near C'Sink Angle@Sketch3@CableKnob.Part": 90.0
+    },
+    "mates": [],
+    "positions": {},
+    "errors": [],
+    "volume_mm3": 328.77,
+    "mass_g": 0.9238,
+    "com_mm": [
+     -0.0,
+     0.0,
+     1.6717
+    ],
+    "material": "7075-T6 (SN)",
+    "box_mm": [
+     -7.5,
+     -7.5,
+     0.0,
+     7.5,
+     7.5,
+     4.0
+    ]
+   }
+  }
+ },
+ "edit_returned": {
+  "volume_mm3": [
+   294.862,
+   328.77
+  ],
+  "groove_faces": 1
+ },
+ "end": {
+  "Components/CableKnob.SLDPRT": "46afc14e1a9803d4f1f11911dbdc55e6eb41b4f40ab5ad86ba45aab86b3f5f6a"
+ }
+}

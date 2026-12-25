@@ -1,0 +1,118 @@
+{
+ "label": "simulated on assumed inputs",
+ "note": "DRYFIRE-PARTS step 4: what if the cable's knob gave way at a set force (slipped or crushed something) in a dry fire?\n\nDRYFIRE-SETTLE's bow model (docs/dryfire/settle/model.py, \"real, cam t5, flat loss 0.05\"), one line added at run time: while the cable\npulls the knob harder than Fs, the knob moves along the cable and that work is lost, up to a travel of s_max; then it is rigid again.\nSimulated on assumed inputs, one side. Needs numba on PYTHONPATH and scratch/settle/case_t5.pkl (settle/README.md).\n\n    python -m docs.dryfire.parts.slip      -> slip.json",
+ "runs": {
+  "as is": {
+   "peak": {
+    "Ts_knob": 5048,
+    "Ts_cam": 5049,
+    "Tp_nock": 2493,
+    "Tp_cam": 2631,
+    "axle": 4746,
+    "limb_end": 3923,
+    "Ts_mean": 5021,
+    "Tp_mean": 2111
+   },
+   "moved_mm": 0.0,
+   "err_J": 0.003,
+   "E0_J": 17.29,
+   "done": true
+  },
+  "gives at 4000 N, up to 3 mm": {
+   "peak": {
+    "Ts_knob": 4027,
+    "Ts_cam": 4208,
+    "Tp_nock": 2493,
+    "Tp_cam": 2469,
+    "axle": 4468,
+    "limb_end": 3648,
+    "Ts_mean": 4113,
+    "Tp_mean": 2111
+   },
+   "moved_mm": 0.63,
+   "err_J": 0.263,
+   "E0_J": 17.29,
+   "done": true
+  },
+  "gives at 3500 N, up to 3 mm": {
+   "peak": {
+    "Ts_knob": 3530,
+    "Ts_cam": 3724,
+    "Tp_nock": 2493,
+    "Tp_cam": 2469,
+    "axle": 4169,
+    "limb_end": 3530,
+    "Ts_mean": 3622,
+    "Tp_mean": 2111
+   },
+   "moved_mm": 1.02,
+   "err_J": 0.332,
+   "E0_J": 17.29,
+   "done": true
+  },
+  "gives at 3000 N, up to 3 mm": {
+   "peak": {
+    "Ts_knob": 3037,
+    "Ts_cam": 3295,
+    "Tp_nock": 2493,
+    "Tp_cam": 2469,
+    "axle": 4169,
+    "limb_end": 3395,
+    "Ts_mean": 3155,
+    "Tp_mean": 2111
+   },
+   "moved_mm": 1.51,
+   "err_J": 0.37,
+   "E0_J": 17.29,
+   "done": true
+  },
+  "gives at 2500 N, up to 3 mm": {
+   "peak": {
+    "Ts_knob": 2532,
+    "Ts_cam": 2730,
+    "Tp_nock": 2493,
+    "Tp_cam": 2469,
+    "axle": 4168,
+    "limb_end": 3359,
+    "Ts_mean": 2634,
+    "Tp_mean": 2111
+   },
+   "moved_mm": 2.13,
+   "err_J": 0.374,
+   "E0_J": 17.29,
+   "done": true
+  },
+  "gives at 3000 N, up to 6 mm": {
+   "peak": {
+    "Ts_knob": 3037,
+    "Ts_cam": 3295,
+    "Tp_nock": 2493,
+    "Tp_cam": 2469,
+    "axle": 4169,
+    "limb_end": 3395,
+    "Ts_mean": 3155,
+    "Tp_mean": 2111
+   },
+   "moved_mm": 1.51,
+   "err_J": 0.37,
+   "E0_J": 17.29,
+   "done": true
+  },
+  "gives at 3000 N, up to 1.5 mm": {
+   "peak": {
+    "Ts_knob": 3037,
+    "Ts_cam": 3295,
+    "Tp_nock": 2493,
+    "Tp_cam": 2469,
+    "axle": 4169,
+    "limb_end": 3395,
+    "Ts_mean": 3155,
+    "Tp_mean": 2111
+   },
+   "moved_mm": 1.5,
+   "err_J": 0.368,
+   "E0_J": 17.29,
+   "done": true
+  }
+ }
+}

@@ -2,7 +2,7 @@
  "format": "px2_effort_rows",
  "version": 1,
  "task": "TWIN-4",
- "note": "stress = k * |load|**n (mode scaled) or the source's value at a named state (mode cases); u = stress / allowable; margin = allowable / stress. k, n and every allowable come from the row's source_file and are re-derived by test_effort.py (derive), except the 7075-T6 allowables: px2_twin/core/allowables.py (Gabriel 12-21), with the source's own value kept in source_allowable. Rows with active false are superseded handoff rows kept for the consistency test. Frame B, N, MPa. Nothing here is measured or validated.",
+ "note": "stress = offset + k * |load|**n (mode scaled; offset, absent = 0, is a steady part such as a screw's clamp) or the source's value at a named state (mode cases); u = stress / allowable; margin = allowable / stress. k, n and every allowable come from the row's source_file and are re-derived by test_effort.py (derive), except the 7075-T6 allowables: px2_twin/core/allowables.py (Gabriel 12-21), with the source's own value kept in source_allowable. Rows with active false are superseded handoff rows kept for the consistency test. Frame B, N, MPa. Nothing here is measured or validated.",
  "loads": {
   "Tp_N": {
    "unit": "N",
@@ -82,6 +82,431 @@
  },
  "rows": [
   {
+   "id": "cam_post_neck",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "string post, neck of the groove, yield",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 0.2441445,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "cam.neck.MPa.post_neck / Tp_N",
+   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 642 / 642 MPa)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the string's load, from the solve at the string's dry-fire peak, string 2630 / cable 2170 N",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: u 1.40 in a dry fire (string 2630 N); elastic: over 460 MPa it says the spot yields, not how high the stress goes. The solved mark is 0.40 % strain (docs/dryfire/settle/parts_fe.json), of the kind Gabriel accepts on the cams. At the shot the same spot reads 17 % less per newton",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "neck",
+      "MPa",
+      "post_neck"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "neck",
+      "Tp_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cam_post_neck_fatigue",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "string post, neck of the groove, fatigue over 25 000 shots",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 0.2441445,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "cam.neck.MPa.post_neck / Tp_N",
+   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 642 / 642 MPa)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the string's load, from the solve at the string's dry-fire peak, string 2630 / cable 2170 N",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-LAST: the cam's worst spot over the shots: u 0.64 at the design case, margin 1.57 against the cams' 1.3. Taken from the string-peak solve, 20 % more per newton than the shot's own",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "neck",
+      "MPa",
+      "post_neck"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "neck",
+      "Tp_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cam_post_foot_cf",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "string post, foot (z 0 to 0.6), yield",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 0.1966401,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "cam.shot.MPa.post_foot / Tp_N",
+   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 127 / 124 MPa)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the string's load, from the solve at the 190 gr shot, string 646 / cable 1416 N",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: below the neck",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "shot",
+      "MPa",
+      "post_foot"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "shot",
+      "Tp_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cam_post_lug_cf",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "string post, lug under the post (z under 0.28), yield",
+   "load": "Tp_N",
+   "mode": "scaled",
+   "k": 0.1772624,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "cam.neck.MPa.post_lug / Tp_N",
+   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 466 / 434 MPa)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the string's load, from the solve at the string's dry-fire peak, string 2630 / cable 2170 N",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: below the neck",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "neck",
+      "MPa",
+      "post_lug"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "neck",
+      "Tp_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cam_cable_foot",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "round by the cable groove's foot, yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.1189703,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "cam.cable.MPa.cable_foot / Ts_N",
+   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 601 / 598 MPa)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable's load, from the solve at the cable's dry-fire peak, cable 5050 N",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: u 1.31 at cable 5050 N; elastic: over 460 MPa it says the spot yields, not how high the stress goes. Solved mark 0.26 % strain. Doesn't fall at the same instant as the string post's peak",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "cable",
+      "MPa",
+      "cable_foot"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "cable",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cam_cable_foot_fatigue",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "round by the cable groove's foot, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.1213491,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "cam.shot.MPa.cable_foot / Ts_N",
+   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 172 / 171 MPa)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the cable's load, from the solve at the 190 gr shot, string 646 / cable 1416 N",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-LAST: u 0.55 at the design case",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "shot",
+      "MPa",
+      "cable_foot"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "shot",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cam_h1_groove_cf",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "cable boss, groove and its foot (z -3.6 to -0.6), yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.1175446,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "cam.cable.MPa.h1_groove / Ts_N",
+   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 594 / 592 MPa)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable's load, from the solve at the cable's dry-fire peak, cable 5050 N",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: beside the governing round",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "cable",
+      "MPa",
+      "h1_groove"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "cable",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cam_h1_hole_wall_cf",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "cable boss, wall of the hole, yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.0892813,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "cam.shot.MPa.h1_hole_wall / Ts_N",
+   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 126 / 123 MPa)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable's load, from the solve at the 190 gr shot, string 646 / cable 1416 N",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: beside the governing round",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "shot",
+      "MPa",
+      "h1_hole_wall"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "shot",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cam_h1_lobe_cf",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "cable boss, lobe on the string's side (z over 0), yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.05565954,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "cam.shot.MPa.h1_lobe / Ts_N",
+   "tag": "simulated (3D FE of the cam saved 12-24; two meshes 78 / 79 MPa)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the cable's load, from the solve at the 190 gr shot, string 646 / cable 1416 N",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: beside the governing round",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "shot",
+      "MPa",
+      "h1_lobe"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "cam",
+      "shot",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
    "id": "cam_post_root",
    "part": "cams",
    "contract_parts": [
@@ -107,8 +532,8 @@
    "source_key": "cases[*].vm_MPa['post root R0.5 (FE-1212 spot post_root_R05)'] / cases[*].Tp_N",
    "tag": "simulated (3D C3D10 CalculiX FE on the 12-13 cam STEP, assumed model)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (E 35), linear scaling of the 154 gr shot case's load direction; the latched case reads 1.9 % higher per newton (cam_effort_trial13.json latched_for_reference). Dry fire is linear-elastic only and on the nominal dry-fire load (AS-SIZE hand-check EA 300, Tp 858.4 N: 430 MPa, margin 1.17); at DRY-PAST (b) EA 300 (Tp 1757 N) this cam yields: FE-1212's plastic dry-fire solve (35d7c685, the twin's dry-fire cam field) peaks 559.8 MPa at the post root, PEEQ 1.2 %",
-   "active": true,
-   "note": "TWIN-REVIEW-FIX: re-derived from the solve the twin's cam FE field shows (FE-1212 trial 13 = Gabriel's 12-13 LeftCam, key 7d722f28235479d0), so Effort and FE stress agree on the cam. Was k 0.6031104 (AS-SIZE/CAD-A R0.2 root on the pre-edit cam). Converged worst spot of this cam: 352.9 MPa at the floor-end R0.2 step corner at Ts 1404 N (submodel, margin 1.43), not a row: the field and this row read the global pass 1.",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the cam before CAM-FLOW-CAD (12-24); replaced by cam_post_neck. TWIN-REVIEW-FIX: re-derived from the solve the twin's cam FE field shows (FE-1212 trial 13 = Gabriel's 12-13 LeftCam, key 7d722f28235479d0), so Effort and FE stress agree on the cam. Was k 0.6031104 (AS-SIZE/CAD-A R0.2 root on the pre-edit cam). Converged worst spot of this cam: 352.9 MPa at the floor-end R0.2 step corner at Ts 1404 N (submodel, margin 1.43), not a row: the field and this row read the global pass 1.",
    "derive": {
     "kind": "fe_cases",
     "region": "post root R0.5 (FE-1212 spot post_root_R05)",
@@ -179,8 +604,8 @@
    "source_key": "cases[*].vm_MPa['groove (post, z 0.6..3.6)'] / cases[*].Tp_N",
    "tag": "simulated (3D TET10 FE, assumed model)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the cam before CAM-FLOW-CAD (12-24); replaced by cam_post_neck. As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
    "derive": {
     "kind": "fe_cases",
     "region": "groove (post, z 0.6..3.6)",
@@ -251,8 +676,8 @@
    "source_key": "cases[*].vm_MPa['lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore'] / cases[*].Tp_N",
    "tag": "simulated (3D TET10 FE, assumed model)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the cam before CAM-FLOW-CAD (12-24); replaced by cam_post_lug_cf. As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
    "derive": {
     "kind": "fe_cases",
     "region": "lug and pillar (z < 0.28), outside 0.3 mm of the fixed bore",
@@ -323,8 +748,8 @@
    "source_key": "cases[*].vm_MPa['H1 root R0.5 (FE-1212 spot h1_root_R05)'] / cases[*].Ts_N",
    "tag": "simulated (3D C3D10 CalculiX FE on the 12-13 cam STEP, assumed model)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (E 35), linear scaling of the 154 gr shot case's load direction; the latched case reads 2.5 % lower per newton (cam_effort_trial13.json latched_for_reference)",
-   "active": true,
-   "note": "TWIN-REVIEW-FIX: re-derived from the solve the twin's cam FE field shows (FE-1212 trial 13 = Gabriel's 12-13 LeftCam, key 7d722f28235479d0), so Effort and FE stress agree on the cam. Was k 0.2959587 (AS-SIZE/CAD-A R0.2 root on the pre-edit cam). Converged worst spot of this cam: 352.9 MPa at the floor-end R0.2 step corner at Ts 1404 N (submodel, margin 1.43), not a row: the field and this row read the global pass 1.",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the cam before CAM-FLOW-CAD (12-24); replaced by cam_cable_foot. TWIN-REVIEW-FIX: re-derived from the solve the twin's cam FE field shows (FE-1212 trial 13 = Gabriel's 12-13 LeftCam, key 7d722f28235479d0), so Effort and FE stress agree on the cam. Was k 0.2959587 (AS-SIZE/CAD-A R0.2 root on the pre-edit cam). Converged worst spot of this cam: 352.9 MPa at the floor-end R0.2 step corner at Ts 1404 N (submodel, margin 1.43), not a row: the field and this row read the global pass 1.",
    "derive": {
     "kind": "fe_cases",
     "region": "H1 root R0.5 (FE-1212 spot h1_root_R05)",
@@ -395,8 +820,8 @@
    "source_key": "cases[*].vm_MPa['cable groove (z -3.6..-0.6)'] / cases[*].Ts_N",
    "tag": "simulated (3D TET10 FE, assumed model)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the cam before CAM-FLOW-CAD (12-24); replaced by cam_h1_groove_cf. As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
    "derive": {
     "kind": "fe_cases",
     "region": "cable groove (z -3.6..-0.6)",
@@ -467,8 +892,8 @@
    "source_key": "cases[*].vm_MPa['hole wall (r < 3.6)'] / cases[*].Ts_N",
    "tag": "simulated (3D TET10 FE, assumed model)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the cam before CAM-FLOW-CAD (12-24); replaced by cam_h1_hole_wall_cf. As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
    "derive": {
     "kind": "fe_cases",
     "region": "hole wall (r < 3.6)",
@@ -539,8 +964,8 @@
    "source_key": "cases[*].vm_MPa['lobe (z > 0), 1 mm inside the held cut'] / cases[*].Ts_N",
    "tag": "simulated (3D TET10 FE, assumed model)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the cam before CAM-FLOW-CAD (12-24); replaced by cam_h1_lobe_cf. As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
    "derive": {
     "kind": "fe_cases",
     "region": "lobe (z > 0), 1 mm inside the held cut",
@@ -700,8 +1125,38 @@
    "as_size_table2_match": "1.0 wall behind"
   },
   {
+   "id": "cam_needle_bearing",
+   "part": "cam_bearing",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^HK0608$"
+   ],
+   "check": "cam's needle bearing HK0608 (Koyo): load on it against its static rating C0; past it the needles dent the races, it does not break",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 1.0,
+   "n": 1.0,
+   "stress_unit": "N",
+   "allowable": 1950.0,
+   "allowable_basis": "static rating C0 1.95 kN, JTEKT catalogue (Koyo HK0608, 6 x 10 x 8)",
+   "material": "bearing steel needles in a drawn cup, Koyo (JTEKT) HK0608",
+   "source_file": "docs/reviews/CAM_BEARING_2026-12-14.md",
+   "source_key": "table, row 'Koyo (JTEKT) HK0608' 6x10x8: C0 1.95 kN / Cr 2.34 kN",
+   "tag": "hand (load simulated, rating from the maker's catalogue)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "TWIN-TRUTH-FIX: the bearing Gabriel chose on 12-20 (ledger #27, closed), shown and not reopened. The rating is about quiet running, not breakage (Schaeffler, same review). After a dry fire, turn the cam by hand and feel for notches.",
+   "derive": {
+    "kind": "identity"
+   },
+   "k_rel_uncertainty": 0.0
+  },
+  {
    "id": "cam_sleeve_bearing",
-   "part": "cam_sleeve",
+   "part": "cam_bearing",
    "contract_parts": [
     "cam_left",
     "cam_right"
@@ -720,8 +1175,8 @@
    "source_key": "rows[part='Bore sleeve 6/10 x 8.4, CuSn8 bronze (Rp0.2 ~200, assumed)', check='pin bearing on the sleeve bore 6 x 8.4, cos peak']",
    "tag": "hand",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "Purchased sleeve (AS-SIZE 3.3: CuSn8, not sintered bronze); not a node of the CAD export, so it colours no mesh.",
+   "active": false,
+   "note": "Superseded (TWIN-TRUTH-FIX 12-24): the bow has no bronze sleeve, the cam turns on an HK0608 needle bearing (cam_needle_bearing). Kept as a reference row for AS-SIZE's table.",
    "derive": {
     "kind": "hand_rows",
     "part": "Bore sleeve 6/10 x 8.4, CuSn8 bronze (Rp0.2 ~200, assumed)",
@@ -755,8 +1210,8 @@
    "source_key": "rows[part='6x25 axle pin (alloy steel (CAD library))', check='bending, simply supported at the bore centres (span 17.2), cam load over 8.4']",
    "tag": "hand",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "Both pin rows are active: the CAD's library steel governs until the BOM's hardened dowel (AS-SIZE 3.3, recommended) is confirmed.",
+   "active": false,
+   "note": "Superseded 12-23 (AXLE-BEND): the axle bends between the two limbs' centres (43.2 mm), not between the bore centres (17.2 mm). Kept as a reference row.",
    "derive": {
     "kind": "hand_rows",
     "part": "6x25 axle pin (alloy steel (CAD library))",
@@ -790,8 +1245,8 @@
    "source_key": "rows[part='6x25 axle pin (dowel ISO 8734 (hardened))', check='bending, simply supported at the bore centres (span 17.2), cam load over 8.4']",
    "tag": "hand",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "",
+   "active": false,
+   "note": "Superseded 12-23 (AXLE-BEND): the axle bends between the two limbs' centres (43.2 mm), not between the bore centres (17.2 mm). Kept as a reference row.",
    "derive": {
     "kind": "hand_rows",
     "part": "6x25 axle pin (dowel ISO 8734 (hardened))",
@@ -801,6 +1256,37 @@
    "k_rel_uncertainty": 6.8e-05,
    "as_size_table2_row": 14,
    "as_size_table2_match": "hardened dowel"
+  },
+  {
+   "id": "axle_pin_limbs",
+   "part": "axle_pin",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?6X25$"
+   ],
+   "check": "6 x 26.1 axle: bending between the two limbs, yield",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.3740655,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 3150.0,
+   "allowable_basis": "bend yield at 62 HRC, the low end of the punch's 64 +-2 (catalogue: read off Uddeholm's Vanadis 23 plot, +-100 MPa, docs/axle_bend/SOURCES.md)",
+   "material": "ASP23 powder high-speed steel, 64 +-2 HRC, cut from a DIN 9861 punch",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "ROWS 'Axle pin' / 'bending between the limbs': 1696.2 MPa at axle 4534.5 N (docs/axle_bend/results.json)",
+   "tag": "simulated (beam and rod model in time, limbs' twist included; on assumed limb shear stiffness and damping)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "active": true,
+   "note": "AXLE-BEND 12-23: replaces the 17.2 mm span rows. Set at the dry fire: at the 190 gr shot the model reads 526 MPa and at full draw 204 MPa, where this line gives 679 and 308 (safe side). Steel changed 12-23 (Gabriel): was the ISO 3096 needle roller on 1300 MPa (assumed), u 1.30 in a dry fire; now 0.54. With the fallback roller a dry fire is u 0.84 to 1.21 on sourced yields (2030 to 1400 MPa).",
+   "derive": {
+    "kind": "rejudge_row",
+    "part": "Axle pin",
+    "spot": "bending between the limbs"
+   }
   },
   {
    "id": "limbclamp_half_bore",
@@ -927,8 +1413,8 @@
    "source_key": "rows[part='M6x16 countersunk (ISO 10642, 10.9)', check='shear at the ear face, minor dia 4.773, 4/3 peak (clamped)']",
    "tag": "hand",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "Needs preload >= Ts x 2.0 / 7.5 (AS-SIZE). CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
+   "active": false,
+   "note": "Superseded (TWIN-TRUTH-FIX 12-24): the bow has an M6x20 12.9 screw since 12-22, judged by knob_screw_bending and knob_screw_fatigue. Kept as a reference row for AS-SIZE's table. Needs preload >= Ts x 2.0 / 7.5 (AS-SIZE).",
    "derive": {
     "kind": "hand_rows",
     "part": "M6x16 countersunk (ISO 10642, 10.9)",
@@ -959,8 +1445,8 @@
    "source_key": "rows[part='M6x16 countersunk (ISO 10642, 10.9)', check='UPPER BOUND, no preload: cantilever arm 2.5 from the ear face, von Mises']",
    "tag": "hand (upper bound)",
    "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
-   "active": true,
-   "note": "Upper bound if the screw loses its preload; the only AS-SIZE row under 1 at EA 1200. CableKnob, its M6 screw and the Tensioner: AS-SIZE rows on today's anchor. TENS-OPT moved the anchor (loads come from the sim) and TENS-ROOT owns the Tensioner root: rows carry their source so they can be replaced when it lands.",
+   "active": false,
+   "note": "Superseded (TWIN-TRUTH-FIX 12-24): the bow has an M6x20 12.9 screw since 12-22, judged by knob_screw_bending and knob_screw_fatigue. Kept as a reference row for AS-SIZE's table. Upper bound if the screw loses its preload; the only AS-SIZE row under 1 at EA 1200.",
    "derive": {
     "kind": "hand_rows",
     "part": "M6x16 countersunk (ISO 10642, 10.9)",
@@ -2015,8 +2501,8 @@
    "mode": "cases",
    "n": 1.0,
    "cases": {
-    "shot408_98A_stiff_gent": 227.2,
-    "shot408_98A_stiff_secant": 305.0
+    "shot408_98A_stiff_gent": 197.9,
+    "shot408_98A_stiff_secant": 265.6
    },
    "stress_unit": "MPa",
    "allowable": 338.0,
@@ -2024,21 +2510,21 @@
    "source_allowable": 369.8,
    "source_allowable_basis": "7075-T6 at 25 000 cycles, 369.8 MPa (SEAR-7075D's 408 N limit, docs/sear_cad/flatface_fe_s19.json limits_MPa), assumed",
    "material": "7075-T6 (Sear, two halves)",
-   "source_file": "docs/fe/sear_stop/stop.json",
-   "source_key": "governing_vm_MPa_scaled_by_block_force[stiff_gent_408, stiff_secant_408]",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "sear.stiff_*",
    "tag": "simulated (CalculiX C3D10 on the CAD STEP, Winder) on simulated stop loads (law estimate)",
    "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
    "active": true,
-   "note": "SEAR-STOP-RESOLVE: today's Sear (R0.75 layer-step rounds, SHA-256 adea466f), docs/fe/sear_stop/stop.py. Governing spot the nose-arm corner (R0.75) of the -Y cheek: 305.0 MPa at the 408 N shot, secant 200 MPa, +2.1 % from h 0.1 to 0.05 mm; the other cases are that value times the block force ratio (linear). Replaces SEAR-CAD s20 (218.1 / 292.4 and 287.0 / 375.6 MPa), whose model had its holes 2.79 deg off its outline.",
+   "note": "CAD-RESYNC-LAST: the sear saved 12-24 (nose corner R1.5, axle lugs R2.2; docs/fe/sear_stop/rounds.json). Governing spot now the roller-axle bore, 265.6 MPa at 408 N (was the nose corner, 305.0), 350.8 at 600 N (was 401.8). The gent cases are scaled by the block's force.",
    "derive": {
     "kind": "cases_json",
     "cases": {
      "shot408_98A_stiff_gent": [
-      "governing_vm_MPa_scaled_by_block_force",
+      "sear",
       "stiff_gent_408"
      ],
      "shot408_98A_stiff_secant": [
-      "governing_vm_MPa_scaled_by_block_force",
+      "sear",
       "stiff_secant_408"
      ]
     }
@@ -2058,28 +2544,28 @@
    "mode": "cases",
    "n": 1.0,
    "cases": {
-    "shot600_98A_stiff_gent": 299.3,
-    "shot600_98A_stiff_secant": 401.8
+    "shot600_98A_stiff_gent": 261.3,
+    "shot600_98A_stiff_secant": 350.8
    },
    "stress_unit": "MPa",
    "allowable": 460.0,
    "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
    "material": "7075-T6 (Sear, two halves)",
-   "source_file": "docs/fe/sear_stop/stop.json",
-   "source_key": "governing_vm_MPa_scaled_by_block_force[stiff_gent_600, stiff_secant_600]",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "sear.stiff_*",
    "tag": "simulated (CalculiX C3D10 on the CAD STEP, Winder) on simulated stop loads (law estimate)",
    "valid_for": "the sear stop's named shot cases only (98A modulus x 408 N real / 600 N proof shot; the stop is hit after the release, which no timeline sample holds)",
    "active": true,
-   "note": "SEAR-STOP-RESOLVE: today's Sear (R0.75 layer-step rounds, SHA-256 adea466f), docs/fe/sear_stop/stop.py. Governing spot the nose-arm corner (R0.75) of the -Y cheek: 305.0 MPa at the 408 N shot, secant 200 MPa, +2.1 % from h 0.1 to 0.05 mm; the other cases are that value times the block force ratio (linear). Replaces SEAR-CAD s20 (218.1 / 292.4 and 287.0 / 375.6 MPa), whose model had its holes 2.79 deg off its outline.",
+   "note": "CAD-RESYNC-LAST: the sear saved 12-24 (nose corner R1.5, axle lugs R2.2; docs/fe/sear_stop/rounds.json). Governing spot now the roller-axle bore, 265.6 MPa at 408 N (was the nose corner, 305.0), 350.8 at 600 N (was 401.8). The gent cases are scaled by the block's force.",
    "derive": {
     "kind": "cases_json",
     "cases": {
      "shot600_98A_stiff_gent": [
-      "governing_vm_MPa_scaled_by_block_force",
+      "sear",
       "stiff_gent_600"
      ],
      "shot600_98A_stiff_secant": [
-      "governing_vm_MPa_scaled_by_block_force",
+      "sear",
       "stiff_secant_600"
      ]
     }
@@ -2432,6 +2918,793 @@
      ]
     }
    }
+  },
+  {
+   "id": "cam_window_corner",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "window corner R4.5, top edge (von Mises), yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.249388,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "ROWS 'Cam' / 'window corner R4.5, top edge': 685.61 MPa at Ts 2749.17 N (docs/cam_floor/factors.md)",
+   "tag": "simulated (3D FE of the CAD cam saved 12-20, converged; linear)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire, linear in Ts",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the cam before CAM-FLOW-CAD (12-24); replaced by cam_cable_foot. TWIN-HONEST: the worst spot of the cam, left out of the page until 12-23. The dry-fire design table (docs/dryfire/rejudge/table.md) reads the same row.",
+   "derive": {
+    "kind": "rejudge_row",
+    "part": "Cam",
+    "spot": "window corner R4.5, top edge"
+   }
+  },
+  {
+   "id": "cam_window_corner_fatigue",
+   "part": "cams",
+   "contract_parts": [
+    "cam_left",
+    "cam_right"
+   ],
+   "cad_products": [
+    "^LeftCam$",
+    "^MirrorLeftCam$"
+   ],
+   "check": "window corner R4.5, top edge (von Mises), fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.2443023,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cam_stronger/fe_balanced.json",
+   "source_key": "today_shot_mid.spots.part_max.vm_MPa at the solve's Ts 1404.0 N (FE-1212's 154 gr shot, limb E 35)",
+   "tag": "simulated (3D FE of today's cam at Ts 1404 N; two densities 343 / 342 MPa)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in Ts, solved at 1404 N, 2 % over the design case (1376.1 N)",
+   "active": false,
+   "bolt_only": true,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the cam before CAM-FLOW-CAD (12-24); replaced by cam_post_neck_fatigue. TWIN-HONEST: u 0.99 in the design case (1.02 at the 1415.7 N of before DRYFIRE-SIGN, CAM-STRONGER's table). A dry fire is one event and is judged on yield, so this row does not answer there.",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cam_stronger/fe_balanced.json",
+     [
+      "today_shot_mid",
+      "spots",
+      "part_max",
+      "vm_MPa"
+     ]
+    ],
+    "load": [
+     "docs/twin_review/cam_effort_trial13.json",
+     [
+      "cases",
+      "shot_154gr_E35_p2_sized",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tensioner_slot_edge",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "knob slot edge (von Mises), yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.120599,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/tens_resolve/slot_nose/results.json",
+   "source_key": "r100:low_3005.slot_edge_MPa / Ts_N",
+   "tag": "simulated (contact FE of the CAD part saved 12-22, one density above 3245 N)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire, taken linear from the 3005 N solve: 1.6 % over the solve at 3245 N and 1.7 % over the design table at 3585 N; below 3005 N contact makes it read up to 4 % low (1349 N), where the fatigue row governs",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: its line read 3.5 % over the design table at 5050 N; replaced by tensioner_slot_edge_3481. TWIN-HONEST: replaces the grey 'no model' of the Tensioner (AS-SIZE's hand rows stay as references).",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/tens_resolve/slot_nose/results.json",
+     [
+      "r100:low_3005",
+      "slot_edge_MPa"
+     ]
+    ],
+    "load": [
+     "docs/tens_resolve/slot_nose/results.json",
+     [
+      "r100:low_3005",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tensioner_slot_edge_fatigue",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "knob slot edge (von Mises), fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.1255283,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/tens_resolve/slot_nose/results.json",
+   "source_key": "r100:low_shot.slot_edge_MPa / Ts_N",
+   "tag": "simulated (contact FE of the CAD part saved 12-22, one density)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in Ts from the 190 gr shot solve (1348.7 N)",
+   "active": true,
+   "bolt_only": true,
+   "note": "TWIN-HONEST; u 0.56 at the design case of CAD-RESYNC-LAST (0.51 before).",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/tens_resolve/slot_nose/results.json",
+     [
+      "r100:low_shot",
+      "slot_edge_MPa"
+     ]
+    ],
+    "load": [
+     "docs/tens_resolve/slot_nose/results.json",
+     [
+      "r100:low_shot",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "limbclamp_bore_end",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?(Ext)?LimbClamp1?(_Lower)?$"
+   ],
+   "check": "axle bore end, R0.5, tension, yield",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.0954156,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "ROWS 'Limb clamp' / 'axle bore end, R0.5, tension': 189.4 MPa at 1985 N",
+   "tag": "simulated (contact FE, converged at the shot)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire, linear in the axle load; the contact patch widens with load, so scaling up reads high",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the clamp before DRYFIRE-GAINS (12-23), with the axle's inner end held (CLAMP-BORE); replaced by limbclamp_slot_face. TWIN-HONEST. The pin end also presses a mark into the bore (700 MPa, compression, local) at every normal shot: not a row, as in the design table.",
+   "derive": {
+    "kind": "rejudge_row",
+    "part": "Limb clamp",
+    "spot": "axle bore end, R0.5, tension"
+   }
+  },
+  {
+   "id": "limbclamp_bore_end_fatigue",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?(Ext)?LimbClamp1?(_Lower)?$"
+   ],
+   "check": "axle bore end, R0.5, tension, fatigue over 25 000 shots",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.0954156,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "ROWS 'Limb clamp' / 'axle bore end, R0.5, tension': 189.4 MPa at 1985 N",
+   "tag": "simulated (contact FE, converged at the shot)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the axle load",
+   "active": false,
+   "bolt_only": true,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the clamp before DRYFIRE-GAINS (12-23), with the axle's inner end held (CLAMP-BORE); replaced by limbclamp_slot_face_fatigue. TWIN-HONEST: the same solve on the fatigue limit.",
+   "derive": {
+    "kind": "rejudge_row",
+    "part": "Limb clamp",
+    "spot": "axle bore end, R0.5, tension"
+   }
+  },
+  {
+   "id": "riser_window_end",
+   "part": "riser",
+   "contract_parts": [],
+   "cad_products": [
+    "^Riser(Left|Right)$"
+   ],
+   "check": "window end nearest the body, yield",
+   "load": "clamp_N",
+   "mode": "scaled",
+   "k": 0.0916601,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "ROWS 'Riser' / 'window end nearest the body': 347.3 MPa at 3789 N",
+   "tag": "simulated (3D FE, converged; +4.1 % if the 7075 stiffness is counted)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire, linear in the limb-tip load",
+   "active": true,
+   "note": "TWIN-HONEST: FE-RISER2's governing spot; the riser was grey on the page.",
+   "derive": {
+    "kind": "rejudge_row",
+    "part": "Riser",
+    "spot": "window end nearest the body"
+   }
+  },
+  {
+   "id": "riser_window_end_fatigue",
+   "part": "riser",
+   "contract_parts": [],
+   "cad_products": [
+    "^Riser(Left|Right)$"
+   ],
+   "check": "window end nearest the body, fatigue over 25 000 shots",
+   "load": "clamp_N",
+   "mode": "scaled",
+   "k": 0.0916601,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "ROWS 'Riser' / 'window end nearest the body': 347.3 MPa at 3789 N",
+   "tag": "simulated (3D FE, converged; +4.1 % if the 7075 stiffness is counted)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the limb-tip load",
+   "active": true,
+   "bolt_only": true,
+   "note": "TWIN-HONEST: the same solve on the fatigue limit.",
+   "derive": {
+    "kind": "rejudge_row",
+    "part": "Riser",
+    "spot": "window end nearest the body"
+   }
+  },
+  {
+   "id": "cableknob_lip_fatigue",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^CableKnob$"
+   ],
+   "check": "thin lip between the cable groove and the countersink, screw clamped, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.0927533,
+   "n": 1.0,
+   "offset": 136.9588,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "lip(Ts, 5833 N): AS-SIZE-FE's lip_MPa (docs/as_size_fe/report.json) between two solved clamp / cable ratios",
+   "tag": "simulated (3D FE of the knob, converged; screw clamp 5833 N assumed, the worst of the band)",
+   "valid_for": "bolt shots, 25 000 cycles: a constant (the screw's clamp) plus k Ts, exact from 1334 to 2134 N; below 1334 N extrapolated",
+   "active": false,
+   "bolt_only": true,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the lip before DRYFIRE-GAINS (12-23); replaced by cableknob_lip_dg_fatigue. TWIN-HONEST: upper bound, the steady clamp part is counted as if it cycled too. u 0.78 in the design case.",
+   "derive": {
+    "kind": "rejudge_line",
+    "fn": "lip",
+    "at": [
+     1340.0,
+     1700.0,
+     2130.0
+    ]
+   }
+  },
+  {
+   "id": "cableknob_lip",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^CableKnob$"
+   ],
+   "check": "thin lip between the cable groove and the countersink, screw clamped, yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.0954449,
+   "n": 1.0,
+   "offset": 131.2133,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "lip(Ts, 5833 N): AS-SIZE-FE's lip_MPa (docs/as_size_fe/report.json) between two solved clamp / cable ratios",
+   "tag": "simulated (3D FE of the knob, converged; screw clamp 5833 N assumed, the worst of the band)",
+   "valid_for": "the shot and the dry fire only: a constant (the screw's clamp) plus k Ts, exact from 2134 to 3557 N, 0.1 % low at 3585 N; 1 % low at a normal shot, where the fatigue row governs; not valid once the screw head lifts",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: solved on the lip before DRYFIRE-GAINS (12-23); replaced by cableknob_lip_dg. TWIN-HONEST: the spot the page's knob rows left out (0.90 at EA 222.5, 1.03 at EA 313 in the dry-fire design table).",
+   "derive": {
+    "kind": "rejudge_line",
+    "fn": "lip",
+    "at": [
+     2200.0,
+     3004.74,
+     3481.1,
+     3550.0
+    ]
+   }
+  },
+  {
+   "id": "knob_screw_bending",
+   "part": "knob_screw",
+   "contract_parts": [],
+   "cad_products": [
+    "^M6x(16|20) Countersunk$"
+   ],
+   "check": "M6x20 12.9 knob screw: bending at the wing with its clamp and torsion, head seated",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.3523374,
+   "n": 1.0,
+   "offset": 316.0003,
+   "stress_unit": "MPa",
+   "allowable": 1100.0,
+   "allowable_basis": "12.9 yield 1100 MPa (Rp0.2, docs/dryfire/rejudge/rejudge.py GRADES; assumed)",
+   "material": "12.9 steel",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "screw(Ts, 5833 N): BOW-PAPER's hand model, the dry-fire design table's 'Knob screw' row",
+   "tag": "assumed (hand, upper bound: no help from friction)",
+   "valid_for": "the shot and the dry fire only: a constant (the screw's clamp) plus k Ts, chord of the hand formula from 1300 to 3550 N (up to 1 % high inside, within 0.1 % at 3585 N); not valid once the head lifts",
+   "active": false,
+   "note": "Reference only since CAD-RESYNC-LAST: drawn to 3550 N at the old torque's clamp; replaced by knob_screw_bending_t6. TWIN-HONEST: the M6x20 has been in the CAD since 12-22; the design table's own row (1.23 at EA 222.5, 1.44 at EA 313).",
+   "derive": {
+    "kind": "rejudge_line",
+    "fn": "screw",
+    "at": [
+     1300.0,
+     3550.0
+    ]
+   }
+  },
+  {
+   "id": "knob_screw_fatigue",
+   "part": "knob_screw",
+   "contract_parts": [],
+   "cad_products": [
+    "^M6x(16|20) Countersunk$"
+   ],
+   "check": "M6x20 12.9 knob screw: bending at the wing, half its swing from 0 to full, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.163932,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 256.0,
+   "allowable_basis": "rolled 12.9 thread, +-256 MPa at 25 000 cycles (docs/ballistics/free_tip/parts.py FAT_THREAD, from docs/reviews/LOADPATH_2026-12-22.md item 4; assumed)",
+   "material": "12.9 steel",
+   "source_file": "docs/ballistics/free_tip/parts.py",
+   "source_key": "rows: 'Knob screw M6x20 12.9', 'fatigue, bending' (docs/ballistics/free_tip/parts.md: u 0.91 at 1416 N, 0.83 at 1290 N)",
+   "tag": "assumed (hand, upper bound: no help from friction)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
+   "active": false,
+   "bolt_only": true,
+   "note": "Reference only since CAD-RESYNC-LAST: drawn to 3550 N at the old torque's clamp; replaced by knob_screw_fatigue_contact. TWIN-HONEST: the stress is the amplitude (half the swing), against the thread's amplitude limit. Checked independently: docs/reviews/LOADPATH_CHECK_2026-12-22.md finding 4, a pass on an upper bound (about 34 000 shots at the worst value). u 0.88 in the design case.",
+   "derive": {
+    "kind": "free_tip_part",
+    "part": "Knob screw M6x20 12.9",
+    "spot": "fatigue, bending",
+    "at": 1415.7
+   }
+  },
+  {
+   "id": "cableknob_lip_dg",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^CableKnob$"
+   ],
+   "check": "thin lip between the cable groove and the countersink, screw clamped, yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.1120922334,
+   "offset": 45.8657,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/dryfire/sign/parts.py",
+   "source_key": "knob('eye_cos', Ts): DRYFIRE-GAINS' solves of today's lip at two clamps (docs/dryfire/gains/knob.json)",
+   "tag": "simulated (3D FE of today's knob; upper band: rope pressed as a cosine, not converged; screw clamp 5833 N assumed)",
+   "valid_for": "the shot and the dry fire only: a constant (the screw's clamp) plus k Ts; not valid once the screw head lifts",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: u 1.33 at 5050 N on this upper band; with the rope's own wrap pressure, converged, u 1.07. The lip bends a little for good in either. CAD-RESYNC-MOUNT renews it with the new mount",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.dryfire.sign.parts",
+    "fn": "knob",
+    "pre": [
+     "eye_cos"
+    ],
+    "post": [],
+    "at": [
+     1300.0,
+     5350.0
+    ]
+   }
+  },
+  {
+   "id": "cableknob_lip_dg_fatigue",
+   "part": "cable_anchor",
+   "contract_parts": [],
+   "cad_products": [
+    "^CableKnob$"
+   ],
+   "check": "thin lip between the cable groove and the countersink, screw clamped, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.03194269233,
+   "offset": 216.0864,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/ballistics/cord/parts.py",
+   "source_key": "knob_lip(Ts): the cos law at the new torque's highest clamp, 6250 N (docs/dryfire/gains/knob.json)",
+   "tag": "simulated (3D FE of today's knob; screw clamp 6250 N assumed, the highest of the band)",
+   "valid_for": "bolt shots, 25 000 cycles: a constant (the screw's clamp) plus k Ts",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-LAST: upper bound, the steady clamp part is counted as if it cycled too. u 0.78 at the design case",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.ballistics.cord.parts",
+    "fn": "knob_lip",
+    "pre": [],
+    "post": [],
+    "at": [
+     1000.0,
+     1600.0
+    ]
+   }
+  },
+  {
+   "id": "knob_screw_bending_t6",
+   "part": "knob_screw",
+   "contract_parts": [],
+   "cad_products": [
+    "^M6x(16|20) Countersunk$"
+   ],
+   "check": "M6x20 12.9 knob screw: bending at the wing with its clamp and torsion, head seated",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.3523411361,
+   "offset": 338.588,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 1100.0,
+   "allowable_basis": "12.9 yield 1100 MPa (Rp0.2, docs/dryfire/rejudge/rejudge.py GRADES; assumed)",
+   "material": "12.9 steel",
+   "source_file": "docs/dryfire/rejudge/rejudge.py",
+   "source_key": "screw(Ts, 6250 N): BOW-PAPER's hand model at the highest clamp of 5.4-6.0 N m",
+   "tag": "assumed (hand, upper bound: no help from friction)",
+   "valid_for": "the shot and the dry fire only: a constant (the screw's clamp) plus k Ts, chord of the hand formula from 1300 to 5350 N (up to 0.1 % high inside)",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: elastic stress at the skin, u 1.93 at 5050 N; the screw bends right through at u 1.10 (docs/dryfire/settle/parts.md). It is replaced after a dry fire. CAD-RESYNC-MOUNT renews it",
+   "derive": {
+    "kind": "py_line",
+    "module": "docs.dryfire.rejudge.rejudge",
+    "fn": "screw",
+    "pre": [],
+    "post": [
+     6250.0
+    ],
+    "at": [
+     1300.0,
+     5350.0
+    ]
+   }
+  },
+  {
+   "id": "knob_screw_fatigue_contact",
+   "part": "knob_screw",
+   "contract_parts": [],
+   "cad_products": [
+    "^M6x(16|20) Countersunk$"
+   ],
+   "check": "M6x20 12.9 knob screw: bending at the wing, half its swing from 0 to full, fatigue over 25 000 shots",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.110106,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 256.0,
+   "allowable_basis": "rolled 12.9 thread, +-256 MPa at 25 000 cycles (docs/ballistics/free_tip/parts.py FAT_THREAD, from docs/reviews/LOADPATH_2026-12-22.md item 4; assumed)",
+   "material": "12.9 steel",
+   "source_file": "docs/ballistics/cord/screw.json",
+   "source_key": "cases.loose_h40.swing_MPa / Ts_N",
+   "tag": "simulated (read from the Tensioner's contact solves, one density; screw only finger tight, no friction)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the cable load",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-LAST: u 0.65 at the design case with the screw loose, 0.34 tightened. The hand upper bound it replaces (all the pull on the screw) reads 0.97 there: row knob_screw_fatigue, kept as a reference",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/ballistics/cord/screw.json",
+     [
+      "cases",
+      "loose_h40",
+      "swing_MPa"
+     ]
+    ],
+    "load": [
+     "docs/ballistics/cord/screw.json",
+     [
+      "cases",
+      "loose_h40",
+      "Ts_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tensioner_slot_edge_3481",
+   "part": "tensioner",
+   "contract_parts": [],
+   "cad_products": [
+    "^Tensioner$"
+   ],
+   "check": "knob slot edge (von Mises), yield",
+   "load": "Ts_N",
+   "mode": "scaled",
+   "k": 0.1169171,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/dryfire/gains/results.json",
+   "source_key": "slot:old.spots_MPa['slot wall'] at 3481.1 N",
+   "tag": "simulated (contact FE of the CAD part, one density above 3245 N)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire, linear from the 3481 N solve; contact makes it read up to 3 % low at 3005 N and 7 % at 1349 N, where the fatigue row governs",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: u 1.28 at 5050 N, over yield: 0.29 % permanent strain at the slot (docs/dryfire/settle/parts_fe.json). Replaces the 3005 N solve's line, which read 3.5 % over the design table there",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/dryfire/gains/results.json",
+     [
+      "slot:old",
+      "spots_MPa",
+      "slot wall",
+      0
+     ]
+    ],
+    "load": [
+     "docs/dryfire/sign/parts.json",
+     [
+      "loads_N",
+      "old",
+      "Ts"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "limbclamp_slot_face",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^LimbClamp$",
+    "^MirrorLimbClamp1?$",
+    "^LimbClamp_Lower$",
+    "^MirrorLimbClamp1_Lower$"
+   ],
+   "check": "limb slot's face over the axle bore, yield",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.1122316,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "clamp.slot_face_MPa / clamp.axle_N",
+   "tag": "simulated, estimate (elastic-plastic contact solve at axle 4750 N, two meshes, strain turned into elastic stress by hand)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the axle load",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: u 1.16 at axle 4750 N as an elastic stress; the contact solve itself reads 503 / 493 MPa there (u 1.09 / 1.07) and leaves 0.14 / 0.22 % strain at a node, the mark Gabriel accepted 12-23. CLAMP-BORE's correction is in it (axle not held at its inner end)",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "clamp",
+      "slot_face_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "clamp",
+      "axle_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "limbclamp_slot_face_fatigue",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^LimbClamp$",
+    "^MirrorLimbClamp1?$",
+    "^LimbClamp_Lower$",
+    "^MirrorLimbClamp1_Lower$"
+   ],
+   "check": "limb slot's face over the axle bore, fatigue over 25 000 shots",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.1122316,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "clamp.slot_face_MPa / clamp.axle_N",
+   "tag": "simulated, estimate (elastic-plastic contact solve at axle 4750 N, two meshes, strain turned into elastic stress by hand)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the axle load",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-LAST: u 0.67 at the design case",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "clamp",
+      "slot_face_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "clamp",
+      "axle_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "limbclamp_cap_mouth",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?ExtLimbClamp$"
+   ],
+   "check": "clamp cap, mouth of the axle bore, yield",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.1166316,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 460.0,
+   "allowable_basis": "7075-T6 yield 460 MPa, standard minimum (Gabriel 12-21, one value for the build: docs/audit_next_run/material_7075.md; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "clamp.cap_mouth_MPa / clamp.axle_N",
+   "tag": "simulated, estimate (elastic-plastic contact solve at axle 4750 N, two meshes, strain turned into elastic stress by hand)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire: linear in the axle load",
+   "active": true,
+   "note": "CAD-RESYNC-LAST: u 1.20 at axle 4750 N as an elastic stress; 0.289 / 0.278 % permanent strain on two meshes, not among the marks Gabriel accepted",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "clamp",
+      "cap_mouth_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "clamp",
+      "axle_N"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "limbclamp_cap_mouth_fatigue",
+   "part": "limb_tips",
+   "contract_parts": [
+    "limb_tip_left",
+    "limb_tip_right"
+   ],
+   "cad_products": [
+    "^(Mirror)?ExtLimbClamp$"
+   ],
+   "check": "clamp cap, mouth of the axle bore, fatigue over 25 000 shots",
+   "load": "axle_N",
+   "mode": "scaled",
+   "k": 0.1166316,
+   "n": 1.0,
+   "stress_unit": "MPa",
+   "allowable": 338.0,
+   "allowable_basis": "7075-T6 fatigue 338 MPa at 25 000 cycles, 0 to max (5 000 shots x 5; ledger #24, px2_twin/core/allowables.py; assumed)",
+   "material": "7075-T6",
+   "source_file": "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+   "source_key": "clamp.cap_mouth_MPa / clamp.axle_N",
+   "tag": "simulated, estimate (elastic-plastic contact solve at axle 4750 N, two meshes, strain turned into elastic stress by hand)",
+   "valid_for": "bolt shots, 25 000 cycles: linear in the axle load",
+   "active": true,
+   "bolt_only": true,
+   "note": "CAD-RESYNC-LAST: u 0.70 at the design case",
+   "derive": {
+    "kind": "json_point",
+    "stress": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "clamp",
+      "cap_mouth_MPa"
+     ]
+    ],
+    "load": [
+     "docs/cad/CAD-RESYNC-LAST/effort_src.json",
+     [
+      "clamp",
+      "axle_N"
+     ]
+    ]
+   }
   }
  ],
  "no_model": [
@@ -2469,20 +3742,12 @@
   {
    "part": "Riser and limb pocket, limb retainers and their screws",
    "cad_products": [
-    "^Riser(Left|Right|Clamp)$",
+    "^RiserClamp$",
     "^(Top|Bottom)CylLimbRetainer$",
     "^(Front|Rear)LimbHolder$"
    ],
-   "reason": "root reactions exist (STR-08) and the crown pressure is shown (limb_root row, 43.5 MPa at the rear stop, E 35) but no handoff gives a retainer, pocket or screw stress with an allowable",
-   "follow_up": "TWIN-12"
-  },
-  {
-   "part": "Tensioner",
-   "cad_products": [
-    "^Tensioner$"
-   ],
-   "reason": "AS-SIZE's hand rows (kept as reference rows) miss the S-shaped root that governs: TENS-OPT section 10 3D FE is about 4x the hand value and not converged",
-   "follow_up": "TENS-ROOT"
+   "reason": "the riser halves have rows since TWIN-HONEST; the crown pressure is shown (limb_root row, 43.5 MPa at the rear stop, E 35); the rear limb holder and the riser clamp (6061) are judged in docs/dryfire/rejudge/table.md only (0.86 and 0.15 in the design dry fire), the retainers and pocket screws by no handoff",
+   "follow_up": null
   },
   {
    "part": "Trigger plates and pivot pins",
@@ -2560,5 +3825,30 @@
    "reason": "not simulated as a body (contract part 'bolt' is not_simulated; BAL-03 / BAL-05)",
    "follow_up": null
   }
- ]
+ ],
+ "design_case": {
+  "note": "TWIN-HONEST: the loads the design tables judge at, beside the loads the page's own shot gives. Peaks per side, not at one instant, simulated on assumed inputs.",
+  "shot": {
+   "label": "190 gr bolt, limb E 37 GPa, cord EA 313 kN, cam free, highest of 12 runs (likely cord 209 kN: cable about 1250 N)",
+   "loads": {
+    "Tp_N": 880.0,
+    "Ts_N": 1520.0,
+    "axle_N": 2020.0,
+    "clamp_N": 1720.0
+   },
+   "source_file": "docs/ballistics/cord/loads.json",
+   "source_key": "set (Tp, Ts, pin, clamp)"
+  },
+  "dry_fire": {
+   "label": "dry fire, limb E 37 GPa, cord EA 313 kN (cable 5050 N, 4620 to 5350)",
+   "loads": {
+    "Tp_N": 2630.0,
+    "Ts_N": 5050.0,
+    "axle_N": 4750.0,
+    "clamp_N": 3920.0
+   },
+   "source_file": "docs/dryfire/settle/runs.json",
+   "source_key": "'real, cam t5, flat loss 0.05' (rounded: docs/dryfire/settle/README.md)"
+  }
+ }
 }

@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "ArmSpacer#1",
- "mesh_set": "px2_2026-12-22",
- "glb_sha256": "29dff5330ca78ba62b8d6fe0c6b233029310a94ffdd8c38b15d881003982330d",
+ "mesh_set": "px2_2026-12-25",
+ "glb_sha256": "09cc22dace49c99666a6691bc1e2c4c407fefeccc57cc2dc39481a81479b122e",
  "n_vertices": 552,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "9c4419d662604a31dd26dc77f30e21cc99bb938acdf068a39a11468b195d3211",
+ "vertices_sha256": "8348894b28da1284d37f57424dc16264ea65a0e1aafb3e5f1536c646061e212c",
  "load_case": "hand_peak_E40_cock",
  "case_group": "latched",
  "load_applied": "hand force 105.4 N on the top face (fingers pulling the lever), both end faces clamped to the lever plates; carriage_statics p2_pick hand peak, E35 x 40/35",
@@ -34,149 +34,251 @@
  },
  "not_converged": [
   {
-   "where": "ArmSpacer clamped end-face edge (fixed support at y -4.5, a support singularity)",
-   "source_study": "armspacer_hand_peak_e40",
+   "where": "ArmSpacer round pocket, sharp floor corner, rear end (a sharp corner of the model: singular)",
+   "source_study": "armspacer_hand_peak_e40_body",
    "at_B": [
-    -4.191,
-    -3.496,
-    -2.981
+    -12.449,
+    -1.778,
+    -4.54
    ],
-   "radius_mm": 1.5,
+   "radius_mm": 1.1,
    "values_MPa": [
     {
-     "vm": 3.4623255395284542,
-     "at": [
-      -4.127886928221965,
-      3.481799663732795,
-      -2.6570069635159923
-     ],
-     "nodes": 12676
+     "vm": 2.42,
+     "nodes": 33755
     },
     {
-     "vm": 3.3079472739072173,
-     "at": [
-      -4.098117122738369,
-      -3.4775232006066226,
-      -2.4076441517212612
-     ],
-     "nodes": 14463
+     "vm": 2.38,
+     "nodes": 35080
     },
     {
-     "vm": 3.0552942590431185,
-     "at": [
-      -4.190879255113483,
-      -3.4961364367066774,
-      -2.981099455350142
-     ],
-     "nodes": 28425
+     "vm": 2.29,
+     "nodes": 51450
     }
    ],
-   "note": "-8.3 % between densities; not a stress",
+   "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes",
    "vertices": [
-    151,
-    152,
-    153,
-    154,
-    405,
-    406,
-    407,
-    408
+    458,
+    459,
+    460,
+    472,
+    473,
+    474
    ]
   },
   {
-   "where": "ArmSpacer clamped end-face edge, other end (y +4.5), same support singularity",
-   "source_study": "armspacer_hand_peak_e40",
+   "where": "ArmSpacer round pocket, sharp floor corner, rear end (a sharp corner of the model: singular)",
+   "source_study": "armspacer_hand_peak_e40_body",
    "at_B": [
-    -4.191,
-    3.496,
-    -2.981
+    -13.01,
+    0.0,
+    -4.54
    ],
-   "radius_mm": 1.5,
+   "radius_mm": 1.1,
    "values_MPa": [
     {
-     "vm": 3.4623255395284542,
-     "at": [
-      -4.127886928221965,
-      3.481799663732795,
-      -2.6570069635159923
-     ],
-     "nodes": 12676
+     "vm": 2.53,
+     "nodes": 33755
     },
     {
-     "vm": 3.3079472739072173,
-     "at": [
-      -4.098117122738369,
-      -3.4775232006066226,
-      -2.4076441517212612
-     ],
-     "nodes": 14463
+     "vm": 2.55,
+     "nodes": 35080
     },
     {
-     "vm": 3.0552942590431185,
-     "at": [
-      -4.190879255113483,
-      -3.4961364367066774,
-      -2.981099455350142
-     ],
-     "nodes": 28425
+     "vm": 2.99,
+     "nodes": 51450
     }
    ],
-   "note": "mirror of the y -4.5 region",
+   "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes",
    "vertices": [
-    250,
-    251,
-    252,
-    253,
-    395,
-    396,
-    397,
-    398
+    56,
+    83,
+    456,
+    457,
+    470,
+    471,
+    495
    ]
   },
   {
-   "where": "ArmSpacer top face, edge of the hand-load patch (uniform traction ends at the face edge: singular)",
+   "where": "ArmSpacer round pocket, sharp floor corner, rear end (a sharp corner of the model: singular)",
+   "source_study": "armspacer_hand_peak_e40_body",
+   "at_B": [
+    -12.449,
+    1.778,
+    -4.54
+   ],
+   "radius_mm": 1.1,
+   "values_MPa": [
+    {
+     "vm": 2.39,
+     "nodes": 33755
+    },
+    {
+     "vm": 2.39,
+     "nodes": 35080
+    },
+    {
+     "vm": 3.09,
+     "nodes": 51450
+    }
+   ],
+   "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes",
+   "vertices": [
+    80,
+    81,
+    82,
+    492,
+    493,
+    494
+   ]
+  },
+  {
+   "where": "ArmSpacer round pocket, sharp floor corner, front end (a sharp corner of the model: singular)",
+   "source_study": "armspacer_hand_peak_e40_body",
+   "at_B": [
+    -7.371,
+    -1.778,
+    -4.54
+   ],
+   "radius_mm": 1.1,
+   "values_MPa": [
+    {
+     "vm": 1.82,
+     "nodes": 33755
+    },
+    {
+     "vm": 1.82,
+     "nodes": 35080
+    },
+    {
+     "vm": 1.85,
+     "nodes": 51450
+    }
+   ],
+   "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes",
+   "vertices": [
+    465,
+    466,
+    467,
+    479,
+    480,
+    481
+   ]
+  },
+  {
+   "where": "ArmSpacer round pocket, sharp floor corner, front end (a sharp corner of the model: singular)",
+   "source_study": "armspacer_hand_peak_e40_body",
+   "at_B": [
+    -6.81,
+    0.0,
+    -4.54
+   ],
+   "radius_mm": 1.1,
+   "values_MPa": [
+    {
+     "vm": 1.85,
+     "nodes": 33755
+    },
+    {
+     "vm": 1.48,
+     "nodes": 35080
+    },
+    {
+     "vm": 1.73,
+     "nodes": 51450
+    }
+   ],
+   "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes",
+   "vertices": [
+    71,
+    72,
+    468,
+    469,
+    482,
+    483,
+    484
+   ]
+  },
+  {
+   "where": "ArmSpacer round pocket, sharp floor corner, front end (a sharp corner of the model: singular)",
+   "source_study": "armspacer_hand_peak_e40_body",
+   "at_B": [
+    -7.371,
+    1.778,
+    -4.54
+   ],
+   "radius_mm": 1.1,
+   "values_MPa": [
+    {
+     "vm": 1.85,
+     "nodes": 33755
+    },
+    {
+     "vm": 1.74,
+     "nodes": 35080
+    },
+    {
+     "vm": 1.82,
+     "nodes": 51450
+    }
+   ],
+   "note": "sharp internal corner in the model, where a cutter leaves a radius; highest values there in the three meshes",
+   "vertices": [
+    73,
+    74,
+    75,
+    485,
+    486,
+    487
+   ]
+  },
+  {
+   "where": "ArmSpacer top face, rim of the round pocket (edge of the hand-load patch: singular)",
    "source_study": "armspacer_hand_peak_e40_mid",
    "at_B": [
-    -6.814,
-    -0.02,
-    -1.841
+    -6.812,
+    -0.0,
+    -1.92
    ],
    "radius_mm": 1.5,
    "values_MPa": [
     {
-     "vm": 2.926667122562756,
+     "vm": 2.5694274877682926,
      "at": [
-      -4.176789591836378,
-      -2.979111073447103,
-      -2.8750860248902677
+      -6.901626110076904,
+      0.7418785095214844,
+      -1.7450605630874634
      ],
-     "nodes": 12738
+     "nodes": 33764
     },
     {
-     "vm": 2.8912151650957214,
+     "vm": 2.4701458555320466,
      "at": [
-      -6.811547756195068,
-      5.551115123125783e-14,
-      -1.7450807094573975
+      -6.81623445051827,
+      0.03859925996916225,
+      -1.7450796612602053
      ],
-     "nodes": 14661
+     "nodes": 35721
     },
     {
-     "vm": 4.67445468832617,
+     "vm": 2.681140096683885,
      "at": [
-      -6.813956461184485,
-      -0.019657159859439305,
-      -1.8406118737726134
+      -6.811633435714876,
+      -0.0003148561039635392,
+      -1.920026215620625
      ],
-     "nodes": 26315
+     "nodes": 41732
     }
    ],
-   "note": "+38.1 % between densities; not a stress",
+   "note": "+7.9 % between densities",
    "vertices": [
     58,
     59,
+    60,
     416,
     417,
+    418,
     440,
     441,
     453,
@@ -195,53 +297,53 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 2.57,
+  "fe_vm_MPa": 2.25,
   "fe_at_B": [
-   -4.571,
-   -2.955,
-   -4.455
+   -12.224,
+   2.062,
+   -2.944
   ],
-  "twin_vm_MPa": 2.57,
-  "twin_u": 0.0093,
+  "twin_vm_MPa": 2.25,
+  "twin_u": 0.0081,
   "twin_at_B": [
-   -4.566,
-   -2.955,
-   -4.457
+   -12.224,
+   2.063,
+   -2.944
   ],
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
-  "nearest_vertex_vm_MPa": 3.49,
-  "nearest_vertex_dist_mm": 1.545
+  "nearest_vertex_vm_MPa": 2.02,
+  "nearest_vertex_dist_mm": 1.2
  },
  "part_max": {
-  "vm_MPa": 4.88,
+  "vm_MPa": 6.19,
   "at_B": [
-   -5.97,
-   -4.5,
-   -1.8
+   -6.437,
+   4.5,
+   -1.745
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "FE-HANDLE (docs/fe/handle/fe_handle.py), armspacer_hand_peak_e40_body",
+ "source_study": "FE-HANDLE (docs/fe/handle/fe_handle.py), armspacer_hand_peak_e40_body [ARMSPACER-FIELD 12-23: re-solved on the bar 1.4 mm shorter (px2_2026-12-22), docs/fe/handle/armspacer_1223.py; was b1ef0131fe187b3f]",
  "fe_case": "armspacer_hand_peak_e40_body",
- "fe_key": "b1ef0131fe187b3f",
+ "fe_key": "b643d51c3a687421",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 1.545,
-  "peak_gap_mm": 0.005,
-  "peak_surface_dist_mm": 0.0048,
-  "element_size_at_peak_mm": 0.391,
+  "nearest_vertex_to_fe_peak_mm": 1.2,
+  "peak_gap_mm": 0.001,
+  "peak_surface_dist_mm": 0.0007,
+  "element_size_at_peak_mm": 0.14,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": 0.02,
+  "peak_value_diff_pct": -0.06,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 50,
-  "n_surface_points": 527,
+  "n_matching_points": 56,
+  "n_surface_points": 490,
   "max_rel_diff_pct": 0.03,
-  "p95_rel_diff_pct": 0.0,
+  "p95_rel_diff_pct": 0.02,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.126
+  "max_vertex_to_fe_mm": 0.125
  },
  "bc_regions": [
   {
@@ -250,12 +352,12 @@
    "fix": "FIX0",
    "dofs": "xyz",
    "at_B": [
-    -13.257,
-    -0.506,
-    -6.735
+    -11.411,
+    -0.09,
+    -4.339
    ],
-   "radius_mm": 15.166,
-   "n_fe_nodes": 2073,
+   "radius_mm": 17.428,
+   "n_fe_nodes": 4653,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
     0,
@@ -322,17 +424,13 @@
     89,
     90,
     91,
-    92,
     93,
     94,
-    95,
-    96,
     97,
     98,
     99,
-    100,
     101,
-    104,
+    102,
     105,
     106,
     107,
@@ -352,12 +450,8 @@
     121,
     122,
     123,
-    124,
-    125,
     126,
     127,
-    128,
-    129,
     130,
     131,
     132,
@@ -449,10 +543,10 @@
     218,
     219,
     220,
-    223,
-    224,
+    221,
+    222,
     225,
-    228,
+    226,
     229,
     230,
     231,
@@ -484,6 +578,7 @@
     257,
     258,
     259,
+    260,
     261,
     262,
     263,
@@ -539,6 +634,7 @@
     313,
     314,
     315,
+    316,
     317,
     318,
     319,
@@ -566,16 +662,14 @@
     341,
     342,
     343,
-    344,
-    345,
     346,
     347,
     348,
     349,
-    350,
     351,
     352,
-    355,
+    353,
+    354,
     356,
     357,
     358,
@@ -696,12 +790,12 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 4.88,
+  "vm_MPa": 6.19,
   "at_B": [
-   -5.97,
-   -4.5,
-   -1.8
+   -6.437,
+   4.5,
+   -1.745
   ],
-  "n_masked_vertices": 25
+  "n_masked_vertices": 49
  }
 }

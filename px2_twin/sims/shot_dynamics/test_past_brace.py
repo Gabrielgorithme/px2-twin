@@ -108,3 +108,97 @@ def test_poses_on_the_builds_limb_root():
     f = fields_past_brace(s, 222.5e3, tab, poses, free)
     mu = np.asarray(f.tab.cols[f.ix["mu"]])
     assert mu.min() > 0.0 and mu.max() < 3.0 * float(mu[np.asarray(f.tab.xu) >= 0.0][0])
+
+
+def test_string_length_is_smooth_through_the_straight_line(ctx):
+    """DRYFIRE-SIGN: at a fixed pose past brace the nock is swept from 20 mm behind the string's straight line to 40 mm in
+    front of it. The length has no kink on the line, its rate is the string's own direction at the nock (so the tension's
+    work is the stretch's, no energy made), and it is the length of a string drawn from the centre line over the cam.
+    Before, the arc on the nock was added on both sides of the line: a kink of 2 r / leg and 0.7 mm too long at 17 mm."""
+    from px2_twin.sims.draw_force.sim import _primary_wrap
+
+    fam, (p1, s1, tau1) = ctx["s"].family, ctx["s"].cam_polyline
+    q = ctx["poses"][12]
+    axle, r, ky = np.array(q.axle_xy), fam.pin_r, fam.kink_y
+    x_line = _primary_wrap(p1, s1, tau1, ky, r, axle, q.phi_deg, None)["brace_x"]
+    h = 0.5
+    x = x_line + np.arange(-20.0, 40.0 + h / 2, h)
+    w = [_primary_wrap(p1, s1, tau1, ky, r, axle, q.phi_deg, float(v) + r) for v in x]
+    L, ux = np.array([a["L"] for a in w]), np.array([a["u"][0] for a in w])
+    assert ux[0] < 0.0 < ux[-1]
+    slope = np.diff(L) / h
+    np.testing.assert_allclose(slope, 0.5 * (ux[1:] + ux[:-1]), atol=2e-4)  # was off by up to 2 r / leg = 0.036 per mm x mm
+    bend = np.diff(slope)
+    assert bend.max() < 1.3 * np.median(bend), "kink on the straight line"
+    c, s = math.cos(math.radians(q.phi_deg)), math.sin(math.radians(q.phi_deg))
+    P = np.c_[axle[0] + p1[:, 0] * c - p1[:, 1] * s, axle[1] + p1[:, 0] * s + p1[:, 1] * c]
+    for v, a in zip(x, w):
+        if v > x_line:  # nothing but the string in front of the line: straight from the centre line to the cam
+            i = int(np.argmin(np.hypot(*(P - a["t"]).T)))
+            drawn = ky + math.hypot(P[i, 0] - v, P[i, 1] - ky) + s1[i]
+            assert abs(a["L"] - drawn) < 0.03, (v - x_line, a["L"], drawn)
+
+
+def test_stretch_table_and_dry_fire_with_the_signed_arc(ctx):
+    """DRYFIRE-SIGN: the same in the table the dry fire runs on (no kink along the nock at any past-brace pose), and the
+    run on it closes its energy to 0.01 % while the peak falls in front of the straight line."""
+    s = ctx["s"]
+    fam = s.family
+    tab = past_wrap_table(fam, family_beta(fam), s.cam_polyline, ctx["poses"], s_min=-60.0)
+    near = (tab["s"] >= -40.0) & (tab["s"] <= 15.0)
+    bend = np.diff(tab["delta"][tab["beta"] < -1.0][:, near], 2, axis=1)
+    assert (bend.max(axis=1) < 1.3 * np.median(bend, axis=1)).all()
+    f = fields_past_brace(s, 300e3, tab, ctx["poses"], ctx["cad"].limb.free_length_mm)
+    r = simulate(f, 0.0, E, X_L, dry_fire_past_brace=True)
+    assert r.stop_peaks_s_mm["Ts"] < 0.0
+    assert r.energy_residual_max_J <= 1e-4 * E
+
+
+@pytest.fixture(scope="module")
+def pick():
+    """BAL-04's own bow (the STR-03 pick, cam D), where the spike was found: the frozen bow's k barely changes at brace."""
+    from px2_twin.sims.shot_dynamics import after_shot_pick as A
+
+    A._init()
+    return A._CTX
+
+
+def test_no_force_spike_where_the_bow_passes_brace(pick):
+    """SHOT-SEAM: the bow passes beta 0 with the nock still about 20 mm behind brace, so no load has a reason to jump there.
+    The string stiffness k of the static family has a slope without bound at brace; unsmoothed (k_seam_mm=0) it pushed the
+    clamp up by a fifth for about 3 us. Every load in the last 0.05 mm before brace stays within 3 % of its value 0.3 mm
+    before, and the smoothed k keeps the family's own values from K_SEAM_MM on and at brace."""
+    from px2_twin.sims.shot_dynamics.model import K_SEAM_MM
+
+    s, e = pick["s"], pick["e"]
+    rise = {}
+    for seam in (0.0, K_SEAM_MM):
+        f = s.fields(300e3, k_seam_mm=seam)
+        r = simulate(f, 250 * 0.06479891, e, X_L, record_every_us=0.5)
+        b, t = np.array(r.history["beta_mm"]), np.array(r.history["t_s"])
+        first = t <= t[int(np.argmax(b <= 0.0))]
+        c = np.array(r.history["clamp_N"])
+        rise[seam] = c[first & (b < 0.05)].max() / c[int(np.argmax(b < 0.3))] - 1.0
+        assert r.energy_residual_max_J <= 1e-3 * E
+    assert rise[0.0] > 0.10 and rise[K_SEAM_MM] < 0.03, rise
+    a, b = s.fields(300e3, k_seam_mm=0.0), s.fields(300e3)
+    ka, kb, xu = np.asarray(a.tab.cols[a.ix["k"]]), np.asarray(b.tab.cols[b.ix["k"]]), np.asarray(b.tab.xu)
+    out = (xu <= 0.0) | (xu >= K_SEAM_MM + 0.01)
+    np.testing.assert_array_equal(ka[out], kb[out])
+    assert np.abs(np.asarray(b.tab.cols[b.ix["dk"]])[xu < K_SEAM_MM]).max() < 0.2 * np.abs(np.asarray(a.tab.cols[a.ix["dk"]])).max()
+
+
+def test_a_soft_cord_stays_in_the_computed_stretch_table(pick):
+    """SHOT-SEAM: at EA 75 kN the nock runs far behind the bow's static draw. With the old table (computed to 15 mm behind)
+    it crossed into filled cells and the clamp load jumped 318 N in one 0.5 us step."""
+    from px2_twin.sims.shot_dynamics.model import WRAP_BAND_MM
+
+    s = pick["s"]
+    f = s.fields(75e3)
+    r = simulate(f, 154 * 0.06479891, pick["e"], X_L, record_every_us=0.5)
+    b, sn = np.array(r.history["beta_mm"]), np.array(r.history["s_mm"])
+    st = np.interp(np.clip(b, 0.0, None), f.beta, f.s)
+    lag = (sn - st)[st > 12.0].max()
+    assert 15.0 < lag < WRAP_BAND_MM[1] - 5.0, lag
+    jump = np.abs(np.diff(np.array(r.history["clamp_N"])))[(b[1:] < 5.0) & (b[1:] > 0.05)]
+    assert jump.max() < 30.0, jump.max()

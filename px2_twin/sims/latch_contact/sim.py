@@ -2675,7 +2675,7 @@ def _resolve_ns_exact(design: DesignSpec) -> dict[str, Any] | None:
 
 
 def _spec_stops(design: DesignSpec) -> dict[str, float]:
-    """The CAD's sear close stop and nut open stop (deg) when the profile spec carries them (cad_contact.py STOPS_DEG);
+    """The CAD's sear close stop and nut open stop (deg) when the profile spec carries them (cad_contact.py open_stops);
     empty for every other spec, which keeps the sim's own 2.0 deg and the design's nut_th_max_deg."""
     if not design.latch.profile_spec_file:
         return {}

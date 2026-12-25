@@ -1,0 +1,754 @@
+diff --git a/run2/README.md b/run2/README.md
+index d67e41e..6a6aec1 100644
+--- a/run2/README.md
++++ b/run2/README.md
+@@ -222,7 +222,8 @@ No restart is needed to change the queue or to take a task by hand:
+ 
+ - **Queue hot reload.** The live run re-reads `QUEUE.json` when the file changes (it waits until the file has been still for 2 s). It checks it like at startup (fields, duplicate ids, unknown deps, **dependency cycles**, seeds of new tasks); an invalid file is reported in `STATUS.md` ("The last change was refused") and in `live.json`, and the run keeps the queue it had. A valid file is adopted: new tasks appear, and the title/spec/acceptance/deps/mode/tier/model of every task that is **not running** change. A running task keeps the definition its session started with and takes the new one when the session ends. `settings` changes still need a restart, except `workers_live`.
+ - **Live worker count (`workers_live`, coord/liveworkers 12-15; absent = the `--workers` / `max_workers` count of the start, fixed as before).** When set in `settings`, it is the number of builder slots, re-read at every reload and clamped to 1..6 (a value that is not a whole number is a refused change). Raising starts the next tasks at once in new worktrees `wt2\w<i>`, made like the others at their first task; lowering never stops a session: nothing is dispatched until fewer sessions run than the new count, and then only to `w1`..`wN`. Merges from the merge pool (`merge_frees_worker`) hold no slot. The log says `workers now N (was M)`; `live.json` `workers` is the current count. Selftest T79.
+-- **Hold / release.** `run2.py hold <ID> --note "why"` keeps a task from being dispatched (its status does not change; a running session is not touched); `run2.py release <ID>` lets it go. Held tasks are listed in `STATUS.md` and are not counted as asks in `NEEDS_GABRIEL.md`.
++- **Small snags (RUN-SMOOTH 12-23; all count from the next restart).** `merge_gather_s` (default 120, 0 = off): a train leaves once its oldest task has waited this long, so tasks that become ready together share one test run; never when one is urgent, the train is full or its first task is docs only. `sw_start_again_s` (default 240, 0 = off): a second wait for a SolidWorks that did not answer within `sw_start_timeout_s`, before the task is parked. The test files that failed a task's last merge run go first, alone; the whole set still has to pass. At a start, slots `w<i>` still on a `run2/` branch commit what is uncommitted there and let go of it. `needs_sw` changed to `none` on a running task frees the SolidWorks lane at the reload. Selftests T121 to T126.
++- **Hold / release.** A hold or release for a task that is not in QUEUE.json yet is kept until it arrives (7 days at most). `run2.py hold <ID> --note "why"` keeps a task from being dispatched (its status does not change; a running session is not touched); `run2.py release <ID>` lets it go. Held tasks are listed in `STATUS.md` and are not counted as asks in `NEEDS_GABRIEL.md`.
+ - **Built outside the run (`hand`).** `run2.py hand <ID> --note "coordinator agent: <what>"` prepares `wt2\hand_<ID>` (branch `run2/<ID>`) and gives the task the status `hand`: visible in `STATUS.md` and the dashboard, never dispatched (any mode, `auto` included), and a `needs_sw` task in `hand` reserves SolidWorks only while it can really be built: its deps are done and its branch is checked out (so a hand task never blocks what it waits for: no deadlock). `run2.py submit <ID>` then sends the branch to audit and merge as before; it checks everything first (not running, not done, commits ahead of `main`, nothing uncommitted) and frees the worktree last, so a refused submit changes nothing. `hand` refuses a task that is running or done. At startup, a `todo`/`rework` task whose branch is checked out in its `wt2\hand_<ID>` is marked `hand` automatically (built by hand before this version); a `done` or `needs_human` task is never switched.
+ - **The run waits for hand-built tasks.** It no longer stops when nothing is ready while a task is in `hand` (its `submit` is coming); `run --stay` keeps it alive in every idle case until `run2.py stop`. When it goes idle it notifies once ("nothing more can run without you"), and again only if the picture changes.
+ - **Inbox commands wait instead of being dropped:** an order for a task the live run does not know yet (added to `QUEUE.json` after it started) is applied after the reload that brings the task; an order for a running task (`done`, `unblock`, ...) is applied when its session ends (`hold`/`release` apply at once). Waiting orders are listed in `STATUS.md`. A waiting order is dropped after 24 h, or when its task is still not in the queue read after the order was given: moved to `inbox\dropped\` and logged in `inbox_dropped.log`.
+diff --git a/run2/coord/README.md b/run2/coord/README.md
+index 1abfed8..4625a95 100644
+--- a/run2/coord/README.md
++++ b/run2/coord/README.md
+@@ -133,6 +133,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
+ the GG-SolidWorks-MCP venv's Python; how to write the edit script: skill `solidworks-rehearse-replay` in that repo.
+ - **Edit script:** `EDITS = [...]`, optional `NEEDS = [...]`, `def edit(root)`: only the final change, no path of its own, no
+   save. `cad_rehearse.py check edit.py` says what is wrong with it. Keep it in `docs/cad/<TASK-ID>/`.
++- **Winder away (`winder_away.json`, its `from` passed):** `rehearse` works on copies in this PC's `C:/PX2work/sw_jobs/` and SolidWorks; only for a task that holds the SolidWorks lane here (refused in the draft and read lanes).
+ - **`X-DRAFT` task (`needs_sw: draft`):** `cad_rehearse.py rehearse X-DRAFT edit.py`. Fresh copies in
+   `sw_jobs/X-DRAFT/r_<time>/`, always in the draft lane (`WINDER_SW_DRAFT`); writes `edit.rehearsal.json` beside the script. Commit both.
+ - **`X-CAD` task (`needs_sw: edit`):** the run's own zip in `OneDrive/PX2/_backups` is the backup (a dated zip in
+diff --git a/run2/coord/queue_lint.py b/run2/coord/queue_lint.py
+index 1b29cc8..bc3289e 100644
+--- a/run2/coord/queue_lint.py
++++ b/run2/coord/queue_lint.py
+@@ -8,6 +8,9 @@ Checks (open tasks only unless --all; "open" = not done in run2_state/state.json
+   * error tests_missing: a path in `tests` (the part before "::"; options like --deselect skipped) that does not exist
+     in the repository `--root` (default: the one this file is in) and is not listed in the task's `tests_new` (test
+     files the task or one of its deps will create). run2.py parks such a task at dispatch too;
++  * error duplicate_key: a key written twice in one object (JSON keeps the last one silently: a second workers_live
++    was ignored in Run 3), wherever it is in the file;
++  * error tests_folder: a folder in an open task's `tests`, where a test file is expected (it would run every test in it);
+   * dep_reason: a dependency between two tasks that do not use SolidWorks and share no path in `spec` or `tests`
+     needs a `dep_reason` entry ({"DEP-ID": "why"}): 35 such pairs waited in Run 3 and then started right after their
+     dependency merged (a01 F6). Paths that a quarter of the tasks share (DESIGN_LOCK.md, test_line_endings.py ...)
+@@ -109,6 +112,32 @@ def lint(tasks: list[dict], done: set[str], all_tasks: bool = False) -> list[str
+     return out
+ 
+ 
++def read_queue(path: str) -> tuple[dict, list[str]]:
++    """(the file's data as json.load gives it, an error line per key written twice in one object)."""
++    dup: list[str] = []
++
++    def pairs(rows: list) -> dict:
++        out: dict = {}
++        for k, v in rows:
++            if k in out:
++                near = next((f" (task {x[1]})" for x in rows if x[0] == "id"), "")
++                dup.append(f"duplicate_key: \"{k}\" is written twice in one object{near}: only the last one counts")
++            out[k] = v
++        return out
++    with open(path, encoding="utf-8") as f:
++        return json.load(f, object_pairs_hook=pairs), dup
++
++
++def folder_errors(tasks: list[dict], done: set[str], root: str, all_tasks: bool = False) -> list[str]:
++    out = []
++    for t in tasks:
++        for tok in str(t.get("tests") or "").split() if all_tasks or t["id"] not in done else ():
++            p = tok.split("::", 1)[0].replace("\\", "/")
++            if not tok.startswith("-") and p and (p.endswith("/") or os.path.isdir(os.path.join(root, *p.split("/")))):
++                out.append(f"tests_folder: {t['id']}: {p} is a folder: name the test files")
++    return out
++
++
+ def lint_errors(tasks: list[dict], done: set[str], root: str, all_tasks: bool = False) -> list[str]:
+     """Error lines beyond validate_queue's (pure but for the file checks under `root`)."""
+     r2 = load_run2()
+@@ -124,8 +153,7 @@ def main(argv: list[str] | None = None) -> int:
+     ap.add_argument("--all", action="store_true", help="lint done tasks too")
+     a = ap.parse_args(argv)
+     try:
+-        with open(a.queue, encoding="utf-8") as f:
+-            data = json.load(f)
++        data, dup = read_queue(a.queue)
+     except (OSError, ValueError) as exc:
+         print(f"cannot read {a.queue}: {exc}")
+         return 2
+@@ -137,7 +165,8 @@ def main(argv: list[str] | None = None) -> int:
+         pass        # no state: every task is open
+     _settings, tasks, errs = load_run2().validate_queue(data)
+     if not errs:
+-        errs = lint_errors(tasks, done, a.root, a.all)
++        errs = lint_errors(tasks, done, a.root, a.all) + folder_errors(tasks, done, a.root, a.all)
++    errs = dup + errs
+     for e in errs:
+         print(f"error: {e}")
+     if errs:
+diff --git a/run2/coord/winder_suite.py b/run2/coord/winder_suite.py
+index e1f8bb5..a851ada 100644
+--- a/run2/coord/winder_suite.py
++++ b/run2/coord/winder_suite.py
+@@ -28,6 +28,8 @@ import xml.etree.ElementTree as ET
+ 
+ ROOT_W = "C:/PX2work/winder_suite"
+ REPO_W = ROOT_W + "/repo"
++REPO_CLEAN = ROOT_W + "/repo_clean"
++LOW_MEM_WAIT_S = 600        # nothing running and memory still low after this: the batch ends, its files stay waiting
+ PY_W = "C:/PX2work/winder_py/suite_python/python.exe"
+ NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+ BELOW = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
+@@ -64,6 +66,29 @@ def verdict(rc: int, j: dict | None) -> str:
+     return "skip" if j["skipped"] else ("pass" if j["run"] else "error")
+ 
+ 
++def check_out(git, sha: str) -> tuple[str, str]:
++    """(the folder with commit `sha` checked out, "") or ("", why not). When the clone refuses (a stale lock, a file
++    held open), once more in REPO_CLEAN, a second working copy of the same clone. Nothing is deleted."""
++    if git(REPO_W, "cat-file", "-e", sha + "^{commit}").returncode:
++        git(REPO_W, "fetch", "--quiet", "origin")
++    r = git(REPO_W, "checkout", "-q", "-f", "--detach", sha)
++    if not r.returncode:
++        return REPO_W, ""
++    why = r.stderr.strip()[-200:]
++    if git(REPO_W, "cat-file", "-e", sha + "^{commit}").returncode:     # the fetch failed: a clean copy lacks it too
++        git(REPO_W, "fetch", "--quiet", "origin")
++    if os.path.isdir(REPO_CLEAN):
++        r = git(REPO_CLEAN, "checkout", "-q", "-f", "--detach", sha)
++    else:
++        r = git(REPO_W, "worktree", "add", "-q", "-f", "--detach", REPO_CLEAN, sha)
++    return (REPO_CLEAN, "") if not r.returncode else ("", f"{why}; in a clean copy: {r.stderr.strip()[-200:]}")
++
++
++def may_start(live: int, shards: int, free_gb: float, min_free_gb: float) -> bool:
++    """One more test file may start: a place is free and so is the memory, for the first file as for the others."""
++    return live < shards and free_gb > min_free_gb
++
++
+ def remote() -> int:
+     import psutil
+     job = json.loads(sys.stdin.readline())
+@@ -85,13 +110,11 @@ def remote() -> int:
+         return 3
+     sha = job["sha"]
+ 
+-    def git(*a: str) -> subprocess.CompletedProcess:
+-        return subprocess.run(["git", "-C", REPO_W, *a], capture_output=True, text=True, creationflags=NOWIN, timeout=600)
+-    if git("cat-file", "-e", sha + "^{commit}").returncode:
+-        git("fetch", "--quiet", "origin")
+-    r = git("checkout", "-q", "-f", "--detach", sha)
+-    if r.returncode:
+-        _emit(error=f"cannot check out {sha[:10]}: {r.stderr.strip()[-200:]}")
++    def git(where: str, *a: str) -> subprocess.CompletedProcess:
++        return subprocess.run(["git", "-C", where, *a], capture_output=True, text=True, creationflags=NOWIN, timeout=600)
++    repo, why = check_out(git, sha)
++    if not repo:
++        _emit(error=f"cannot check out {sha[:10]}: {why}")
+         return 2
+     extra = ROOT_W + "/tmp/slow_extra.txt"
+     with open(extra, "w", encoding="utf-8", newline="\n") as f:
+@@ -99,6 +122,7 @@ def remote() -> int:
+     env = dict(os.environ, PX2_SLOW_EXTRA=extra, PX2_TWIN_CACHE_DIR=ROOT_W + "/twin_cache", PYTHONUTF8="1",
+                OMP_NUM_THREADS="4", MKL_NUM_THREADS="4", PATH=os.path.dirname(PY_W) + os.pathsep + os.environ["PATH"])
+     todo, live, n = list(job["files"]), {}, 0
++    shards, min_free, busy_at = int(job.get("shards") or 3), float(job.get("min_free_gb") or 4), time.time()
+ 
+     def kill(p: subprocess.Popen) -> None:
+         try:
+@@ -113,14 +137,19 @@ def remote() -> int:
+     try:
+         while (todo or live) and not gone.is_set():
+             free = psutil.virtual_memory().available / 2 ** 30
+-            if todo and len(live) < int(job.get("shards") or 3) and (not live or free > float(job.get("min_free_gb") or 4)):
++            if live:
++                busy_at = time.time()
++            elif todo and free <= min_free and time.time() - busy_at > LOW_MEM_WAIT_S:
++                _emit(error=f"Winder's memory is low ({free:.1f} GB free, {min_free:.0f} needed): {len(todo)} file(s) not started")
++                return 4
++            if todo and may_start(len(live), shards, free, min_free):
+                 f, n = todo.pop(0), n + 1
+                 x, log = f"{ROOT_W}/tmp/r{n}.xml", open(f"{ROOT_W}/tmp/r{n}.log", "w", encoding="utf-8")
+                 if os.path.exists(x):
+                     os.remove(x)
+                 mk = ["-m", job["marker"]] if job.get("marker") else []
+                 live[f] = (subprocess.Popen([PY_W, "-m", "pytest", "-q", "-p", "no:cacheprovider", *mk,
+-                                             f"--junitxml={x}", f], cwd=REPO_W, env=env, stdout=log,
++                                             f"--junitxml={x}", f], cwd=repo, env=env, stdout=log,
+                                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                             creationflags=NOWIN | BELOW), time.time(), x, log)
+                 time.sleep(1)
+diff --git a/run2/run2.py b/run2/run2.py
+index 395b6c9..83c29ea 100644
+--- a/run2/run2.py
++++ b/run2/run2.py
+@@ -90,6 +90,7 @@ MERGE_LOCK = threading.Lock()
+ MERGE_WAIT: dict[str, dict] = {}    # audited tasks whose thread waits for the merge worktree, oldest first (merge train)
+ MERGE_WAIT_LOCK = threading.Lock()
+ MERGE_NOW: dict = {}                # the train in the merge worktree right now, for live.json
++MERGE_ARRIVED: dict = {}            # {task id: when it began to wait for the merge worktree}, for gather_left
+ MERGE_FRONT: list[str] = []         # tasks put off by a train ("waits for the next train"): first in the next one
+ TARGETED_SKIPPED: set[str] = set()  # tasks of the train in progress whose targeted run at merge was skipped (same base)
+ PREWARM: dict = {}                  # post-merge twin pre-warm: {"running": sha, "next": main's newest sha after it}
+@@ -114,6 +115,9 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
+             "targeted_timeout_s": 900, "suite_timeout_s": 2400, "suite_shards": 4, "suite_shard_threads": 0,
+             "suite_shards_max": 0, "suite_shard_commit_gb": 2.0, "suite_commit_reserve_gb": 6.0,
+             "suite_shard_ram_gb": 1.0, "suite_ram_reserve_gb": 1.0, "merge_train_max": 4,
++            # before a train leaves, wait until the oldest waiting task has waited this long, so tasks that become ready
++            # within a couple of minutes share one test run; never when one is urgent (RANK) or the train is full; 0 = off
++            "merge_gather_s": 120,
+             "suite_twin_cache": True, "suite_fresh_builds": True, "targeted_shared_builds": False,
+             "full_suite_every": 1, "max_pre_audit_fails": 3,
+             "max_audit_rounds": 2, "infra_retries": 6, "infra_retry_wait_s": 120, "rate_limit_max_wait_s": 18000,
+@@ -236,6 +240,9 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
+             "sw_exe": r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe",
+             "sw_python": r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe",
+             "sw_start_timeout_s": 240,
++            # SolidWorks not answering within sw_start_timeout_s gets one more wait of this length before the task is
++            # parked (12-23 18:05: it answered just after the limit); 0 = park at once
++            "sw_start_again_s": 240,
+             "sw_max_mem_gb": 6.0,
+             # Run 3 time limits (coordinator 12-08). Run 2 killed 30 % of worker hours at a hard 90 min, mostly while
+             # the agent waited on a solve it would have used. Now: task_timeout_s / audit_timeout_s are the budgets
+@@ -1292,6 +1299,7 @@ def pending_inbox() -> list[str]:
+ 
+ 
+ INBOX_MAX_AGE_S = 24 * 3600
++EARLY_HOLD_MAX_AGE_S = 7 * 24 * 3600     # a hold for a task that never came (a typing error) is not kept for ever
+ 
+ 
+ def drop_order(path: str, name: str, why: str) -> str:
+@@ -1323,6 +1331,11 @@ def apply_inbox(st: dict, known: set | None = None, loaded_ts: float = 0.0) -> l
+             seen.append(drop_order(path, name, "not an order"))
+             continue
+         cur = st["tasks"].get(c.get("task"))
++        early = c.get("cmd") in IMMEDIATE and c.get("task") not in (known if known is not None else st["tasks"])
++        if early:       # a hold (or its release) given before the task is in the queue: kept until it arrives
++            if time.time() - given > EARLY_HOLD_MAX_AGE_S:
++                seen.append(drop_order(path, name, "its task did not arrive within 7 days"))
++            continue
+         if known is not None and c.get("task") not in known and given < loaded_ts:
+             seen.append(drop_order(path, name, f"task {c.get('task')} is not in QUEUE.json"))
+             continue
+@@ -2931,6 +2944,25 @@ def prepare_worktree(wt: str, branch: str, seed: str = "") -> tuple[bool, str]:
+     return rc == 0, out
+ 
+ 
++def free_old_slots(sweep: bool) -> list[str]:
++    """At the start of a run: every worker slot still on a task's branch (the last run was killed) lets go of it, its
++    uncommitted files committed there first. Otherwise git refuses that branch to any other slot and the task parks as
++    "Worktree error" (12-23, w1, w3 and w4). What the dead run left running in the slot is stopped first."""
++    out = []
++    for wt in sorted(glob.glob(os.path.join(WT_DIR, "w*"))):
++        if not re.fullmatch(r"w\d+", os.path.basename(wt)) or not os.path.isdir(wt):
++            continue
++        branch = git_out(wt, "rev-parse", "--abbrev-ref", "HEAD")[1].strip()
++        if not branch.startswith("run2/"):
++            continue
++        if sweep:
++            sweep_slot(wt)
++        release_worktree(wt, "a restart")
++        still = git_out(wt, "rev-parse", "--abbrev-ref", "HEAD")[1].strip() == branch
++        out.append(f"{os.path.basename(wt)} {'could not let go of' if still else 'let go of'} {branch}")
++    return out
++
++
+ def release_worktree(wt: str, label: str) -> None:
+     if os.path.isdir(wt):
+         save_interrupted(wt, f"after {label}")
+@@ -3008,6 +3040,15 @@ SW_PROBE = ("import win32com.client; r = win32com.client.GetActiveObject('SldWor
+             "print(r() if callable(r) else r)")
+ 
+ 
++def sw_gone() -> bool:
++    """No SLDWORKS.exe on this PC. False when that cannot be told: a second SolidWorks is never started on a doubt."""
++    try:
++        p = subprocess.run(["tasklist", "/FI", "IMAGENAME eq SLDWORKS.exe", "/NH"], capture_output=True, text=True, timeout=15)
++    except Exception:
++        return False
++    return p.returncode == 0 and bool((p.stdout or "").strip()) and "sldworks" not in p.stdout.lower()
++
++
+ def ensure_solidworks(settings: dict) -> tuple[bool, str]:
+     """Ensure SolidWorks is open, answering COM, and within sw_max_mem_gb before a needs_sw build or audit.
+ 
+@@ -3089,19 +3130,27 @@ def ensure_solidworks(settings: dict) -> tuple[bool, str]:
+     time.sleep(3)
+     flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+     subprocess.Popen([sw_exe], creationflags=flags)
+-    deadline = time.time() + float(settings.get("sw_start_timeout_s", 240))
+-    while time.time() < deadline:
+-        if os.path.exists(STOP_NOW):
+-            return False, "Interrupted by STOP_NOW while waiting for SolidWorks"
+-        try:
+-            p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
+-            if p.returncode == 0 and p.stdout.strip():
+-                say(f"SolidWorks COM ready (rev {p.stdout.strip()})")
+-                return True, p.stdout.strip()
+-        except Exception:
+-            pass
+-        time.sleep(5)
+-    return False, "SolidWorks did not register COM within timeout"
++    first, again = float(settings.get("sw_start_timeout_s", 240)), float(settings.get("sw_start_again_s") or 0)
++    for wait_s in (first, again):
++        deadline = time.time() + wait_s
++        while time.time() < deadline:
++            if os.path.exists(STOP_NOW):
++                return False, "Interrupted by STOP_NOW while waiting for SolidWorks"
++            try:
++                p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
++                if p.returncode == 0 and p.stdout.strip():
++                    say(f"SolidWorks COM ready (rev {p.stdout.strip()})")
++                    return True, p.stdout.strip()
++            except Exception:
++                pass
++            time.sleep(5)
++        if wait_s is first and again > 0:       # never a kill here: it may be seconds from ready
++            gone = sw_gone()
++            say(f"SolidWorks did not answer within {first:.0f} s: " + ("it is gone, started once more" if gone else "it still runs")
++                + f", waiting up to {again:.0f} s more before the task is parked")
++            if gone:
++                subprocess.Popen([sw_exe], creationflags=flags)
++    return False, f"SolidWorks did not register COM within {first + again:.0f} s"
+ 
+ 
+ def drop_stray_facts(settings: dict, wt: str, tid: str, branch: str) -> list[str]:
+@@ -3336,6 +3385,18 @@ def pick_train(waiting: list[dict], front: list[str], n: int, docs_only) -> list
+     return [order[0]] + [t for t in order[1:] if not docs_only(t)][:max(n, 1) - 1]
+ 
+ 
++def gather_left(waiting: list[dict], arrived: dict[str, float], settings: dict, now: float, docs_only) -> float:
++    """Seconds a train should still wait for others to join (pure; 0 = go). Only when pick_train would group what
++    comes: an urgent task or a docs-only one at the front goes alone, so it never waits."""
++    gather, n = float(settings.get("merge_gather_s") or 0), int(settings.get("merge_train_max") or 1)
++    if gather <= 0 or n <= 1 or not waiting or len(waiting) >= n:
++        return 0.0
++    left = gather - (now - min(arrived.get(t["id"], 0.0) for t in waiting))
++    if left <= 0 or any(RANK.get(t["id"], (0, 0)) > (0, 0) for t in waiting) or docs_only(waiting[0]):
++        return 0.0
++    return left
++
++
+ def light_merge_decision(patterns: list[str], changes: dict[str, list[tuple[str, str]]]) -> tuple[bool, str]:
+     """(light, why) for a train: {task id: its (status, path) changes}. Light only when the setting is on and every
+     file of every task matches it; `why` names the first file that does not, for the log."""
+@@ -3606,7 +3667,9 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
+     tid = task["id"]
+     with MERGE_WAIT_LOCK:
+         MERGE_WAIT[tid] = task
++        MERGE_ARRIVED[tid] = time.time()
+     t_wait = time.time()
++    gathering = False
+     try:
+         while not MERGE_LOCK.acquire(timeout=1):
+             # Settled by a train of the thread that holds the lock, or held: leave now. Until 12-22 the thread stayed
+@@ -3623,6 +3686,14 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
+                     if tid not in MERGE_WAIT:       # settled by the thread that drove its train, or held meanwhile
+                         return
+                     waiting, front = list(MERGE_WAIT.values()), list(MERGE_FRONT)
++                left = 0.0 if front else gather_left(waiting, MERGE_ARRIVED, settings, time.time(), lambda t: task_docs_only(st, t))
++                if left > 0 and not (os.path.exists(STOP) or os.path.exists(STOP_NOW)):
++                    if not gathering:
++                        say(f"{tid}: waiting up to {left:.0f} s for others to share its merge")
++                    gathering = True
++                    time.sleep(min(left, 1.0))
++                    continue        # a hold, an urgent task or a full train ends the wait within a second
++                gathering = False
+                 train = pick_train(waiting, front, int(settings.get("merge_train_max") or 1),
+                                    lambda t: task_docs_only(st, t))
+                 try:
+@@ -3641,10 +3712,17 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
+     finally:
+         with MERGE_WAIT_LOCK:
+             MERGE_WAIT.pop(tid, None)
++            MERGE_ARRIVED.pop(tid, None)
+             if tid in MERGE_FRONT:
+                 MERGE_FRONT.remove(tid)
+ 
+ 
++def last_red(st: dict, ids: list[str]) -> list[str]:
++    """The test files that failed the last merge run of these tasks and are in the merge worktree, sorted."""
++    return sorted({f for k in ids for f in st["tasks"][k].get("merge_red") or []
++                   if os.path.isfile(os.path.join(MERGE_WT, *f.split("/")))})
++
++
+ def merge_failed(st: dict, tid: str, what: str, tail: str, train_note: str = "") -> None:
+     """Tests fail with the branch merged: back to its builder, or to Gabriel the second time."""
+     ts = st["tasks"][tid]
+@@ -4647,7 +4725,26 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
+     res, suite_s, tail, failed_files = "pass", 0.0, "", []
+     light, affected_ran, browser_skipped, complete_full = False, False, False, False
+     smoke_on, post_files = False, []      # post_files: the affected files whose slow tests run right after the merge
+-    if need_full or affected_on:
++    # The files that failed these tasks' last merge run go first, alone: still red, the whole set is not run to learn it
++    # again. A pass (or a file red on main too) only lets the whole set start: a merge still has to pass all of it.
++    first, first_red = last_red(st, ids) if need_full or affected_on else [], False
++    if first:
++        say(f"{', '.join(ids)}: the {len(first)} test file(s) that failed last time run first: {' '.join(first[:8])}")
++        MERGE_NOW["phase"] = "the tests that failed last time"
++        res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"], failed_files,
++                                       only_files=first, marker=quick)
++        if res == "fail" and failed_files and settings.get("merge_quick_marker"):
++            on_main = red_on_main(settings, failed_files)
++            git_out(MERGE_WT, "checkout", "-f", "--detach", sha)
++            if on_main:
++                note_main_red(st, on_main, ids)
++                failed_files[:] = [f for f in failed_files if f not in on_main]
++                res = "fail" if failed_files else "pass"
++        first_red = res == "fail"
++        if res == "pass":
++            failed_files.clear()
++            tail = ""
++    if res == "pass" and (need_full or affected_on):
+         # Light merge: the train only adds docs and CAD paperwork, so the tests that read those replace the full suite.
+         # Same verdicts as the full suite: a failure goes to rework (or, in a train, to the search for the culprit,
+         # which with no failing file list falls back to the first task alone), a timeout is not judged.
+@@ -4702,9 +4799,9 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
+                 MERGE_NOW["phase"] = "full suite"
+                 res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"],
+                                                failed_files, exclude_pats=exclude_pats, marker=quick)
+-    what = "light merge tests" if light else ("affected tests" if affected_ran else "full suite")
++    what = "the tests that failed last time" if first_red else "light merge tests" if light else ("affected tests" if affected_ran else "full suite")
+     red: list[str] = []
+-    if res == "fail" and failed_files and settings.get("merge_quick_marker"):
++    if res == "fail" and failed_files and settings.get("merge_quick_marker") and not first_red:
+         # Quick runs leave slow tests out, so main can turn red unseen and the next full run would blame whoever is
+         # in that train. The failing files are run on main alone first: those red there are not this train's fault.
+         MERGE_NOW["phase"] = "checking whether main is already red"
+@@ -4720,6 +4817,14 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
+         if s_res != "pass":
+             res, what, tail = s_res, "browser smoke tests", f"{tail}\n{s_tail}"
+             failed_files[:] = s_files
++    if res == "fail":
++        # the whole run's own summary line is kept, and said again when only its red files ran: they are not all it tested
++        whole = [st["tasks"][k].get("merge_red_run") or "" for k in ids] if first_red else (TEST_SUMMARY_RX.findall(tail) or [""])[-1:]
++        whole = next((x for x in whole if x), "")
++        if first_red and whole:
++            tail += f"\nThe last whole run, before this one of its red files:\n{whole}"
++        for k in ids:
++            update_task(st, k, merge_red=list(failed_files)[:40], merge_red_run=whole[:300])
+     if res == "fail" and len(cars) == 1:
+         merge_failed(st, ids[0], what, tail)
+         return settled + ids
+@@ -4769,7 +4874,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
+                 except OSError:
+                     pass
+         for k in ids:
+-            st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())
++            st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", merge_red=[], updated=now_iso())
+         save_state_unlocked(st)
+     git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
+     if post_files and bg_full and settings.get("post_merge_slow"):
+@@ -5986,9 +6091,15 @@ def queue_mtime() -> float:
+ 
+ def adopt_queue(st: dict, Q: dict, active: dict) -> None:
+     """Work from the newest valid QUEUE.json. A running task keeps the definition its session started with; its new
+-    definition is taken when the session ends. A task taken out of the file while it runs stays until it ends."""
++    definition is taken when the session ends. A task taken out of the file while it runs stays until it ends.
++    One field counts at once: needs_sw changed to "none" lets go of the SolidWorks lane (12-23: CAM-FLOW kept it 20
++    minutes). The session keeps its own definition, so the CAD checks after it still run."""
+     cur = Q["tmap"]
+-    tasks = [cur[t["id"]] if t["id"] in active and t["id"] in cur else t for t in Q["latest"]]
++
++    def running(t: dict) -> dict:
++        old = cur[t["id"]]
++        return dict(old, needs_sw=False) if old.get("needs_sw") and not t.get("needs_sw") else old
++    tasks = [running(t) if t["id"] in active and t["id"] in cur else t for t in Q["latest"]]
+     ids = {t["id"] for t in tasks}
+     tasks += [cur[k] for k in active if k not in ids and k in cur]
+     with STATE_LOCK:
+@@ -6029,6 +6140,9 @@ def reload_queue(st: dict, Q: dict, active: dict) -> str:
+     adopt_queue(st, Q, active)
+     msg = (f"QUEUE.json reloaded ({len(new)} tasks): added {', '.join(added) or 'none'}; "
+            f"changed {', '.join(changed) or 'none'}; removed {', '.join(removed) or 'none'}")
++    freed = [t["id"] for t in new if t["id"] in active and old.get(t["id"], {}).get("needs_sw") and not t.get("needs_sw")]
++    if freed:
++        msg += f"; SolidWorks lane let go at once by {', '.join(freed)}"
+     later = [k for k in changed + removed if k in active]
+     if later:
+         msg += f"; running now, so updated when their session ends: {', '.join(later)}"
+@@ -6170,6 +6284,9 @@ def run_loop(args: argparse.Namespace) -> int:
+         save_state_unlocked(st)
+     for what in apply_inbox(st, {t["id"] for t in tasks}, q_read):
+         say(what)
++    if not args.dry_run:
++        for what in free_old_slots(bool(settings.get("sweep_slots"))):
++            say("restart: " + what)
+     start_workers = args.workers or settings["max_workers"]
+     workers = live_workers(settings.get("workers_live"), start_workers)
+     wts = [os.path.join(WT_DIR, f"w{i + 1}") for i in range(workers)]
+@@ -6711,6 +6828,10 @@ def main() -> int:
+         return 0
+     if args.cmd in TASK_CMDS:
+         tmap = {t["id"]: t for t in tasks}
++        if args.task_id not in tmap and args.cmd in IMMEDIATE and re.fullmatch(r"[A-Z0-9][A-Z0-9_.-]{0,63}", args.task_id):
++            post_cmd(args.cmd, args.task_id, args.note)
++            print(f"{args.task_id} is not in QUEUE.json yet: the {args.cmd} is kept and applies when it arrives (7 days at most).")
++            return 0
+         if args.task_id not in tmap:
+             print("Unknown task:", args.task_id)
+             return 1
+diff --git a/run2/selftest.py b/run2/selftest.py
+index 0bb6da1..d614349 100644
+--- a/run2/selftest.py
++++ b/run2/selftest.py
+@@ -150,6 +150,9 @@ class Ctx:
+                   "max_workers": 2, "omp_threads": 1, "task_timeout_s": 60, "audit_timeout_s": 60,
+                   "infra_retry_wait_s": 1, "rate_limit_max_wait_s": 30, "merge_retry_wait_s": 1,
+                   "full_suite_every": 1, "max_cost_usd": 0.0, "cad_dir": "", "push": False,
++                  # never the default, Gabriel's own folder: T62 left empty 22-byte zips there (12-23)
++                  "cad_backup_dir": os.path.join(self.root, "cad_backups"),
++                  "merge_gather_s": 0,      # off here: the tests below count trains and suite runs; T122 turns it on
+                   # off here: the tests below count and judge targeted runs at merge; T97/T98 turn it on
+                   "merge_skip_same_base_targeted": False}, **settings)
+         self.settings = s
+@@ -240,6 +243,34 @@ def alive(pid: int) -> bool:
+         return False
+ 
+ 
++def contain() -> object:
++    """Windows: put this process in a job that ends with it, so nothing a test started (a run, its sessions, their
++    children) outlives the selftest, also when it is killed (12-23: a T40 child would have blocked start_run). Returns
++    the handle, which must stay open; None elsewhere or when Windows refuses."""
++    if os.name != "nt":
++        return None
++    import ctypes
++    from ctypes import wintypes as wt
++
++    class Basic(ctypes.Structure):
++        _fields_ = [("a", ctypes.c_int64), ("b", ctypes.c_int64), ("LimitFlags", wt.DWORD), ("c", ctypes.c_size_t),
++                    ("d", ctypes.c_size_t), ("e", wt.DWORD), ("f", ctypes.c_size_t), ("g", wt.DWORD), ("h", wt.DWORD)]
++
++    class Extended(ctypes.Structure):
++        _fields_ = [("Basic", Basic), ("io", ctypes.c_uint64 * 6), ("m", ctypes.c_size_t * 4)]
++    k = ctypes.WinDLL("kernel32", use_last_error=True)
++    k.CreateJobObjectW.restype = k.GetCurrentProcess.restype = wt.HANDLE
++    k.SetInformationJobObject.argtypes = [wt.HANDLE, ctypes.c_int, ctypes.c_void_p, wt.DWORD]
++    k.AssignProcessToJobObject.argtypes = [wt.HANDLE, wt.HANDLE]
++    job, info = k.CreateJobObjectW(None, None), Extended()
++    info.Basic.LimitFlags = 0x2000          # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
++    ok = (job and k.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info))
++          and k.AssignProcessToJobObject(job, k.GetCurrentProcess()))
++    if not ok:
++        print(f"selftest: not contained (Windows error {ctypes.get_last_error()}); look for leftovers", flush=True)
++    return job if ok else None
++
++
+ W = lambda *names: {"write": list(names)}
+ TESTS = []
+ 
+@@ -3800,7 +3831,209 @@ def T120_the_solidworks_probe_reads_the_revision_with_and_without_the_com_wrappe
+             sys.modules.pop(k, None) if v is None else sys.modules.__setitem__(k, v)
+ 
+ 
++@test
++def T121_solidworks_that_answers_just_after_the_limit_does_not_park_the_task():
++    # 12-23 18:05: it came up after the 240 s limit and the task was parked.
++    from types import SimpleNamespace
++    r2, _ = fast_unit("t121")
++    clock, started, killed = [0.0], [], []
++
++    class Clock:
++        time = staticmethod(lambda: clock[0])
++        sleep = staticmethod(lambda s: clock.__setitem__(0, clock[0] + s))
++    answers_at, alive_ = [250.0], [True]
++
++    def run(cmd, **_kw):
++        joined = " ".join(str(x) for x in cmd)
++        if "taskkill" in joined:
++            killed.append(cmd)
++        if "RevisionNumber" in joined:
++            up = clock[0] >= answers_at[0]
++            return SimpleNamespace(returncode=0 if up else 1, stdout="33.5.0" if up else "", stderr="")
++        return SimpleNamespace(returncode=0, stdout="SLDWORKS.exe 1" if alive_[0] else "INFO: No tasks", stderr="")
++    real = r2.subprocess, r2.time, r2.os.path.isfile
++    r2.time, r2.say = Clock, lambda *_a: None
++    r2.subprocess = SimpleNamespace(run=run, Popen=lambda cmd, **_kw: started.append(cmd))
++    r2.os.path.isfile = lambda p: str(p).endswith("sw.exe")
++    try:
++        cfg = {"sw_exe": "sw.exe", "sw_python": "py", "sw_start_timeout_s": 240, "sw_start_again_s": 240, "cad_dir": ""}
++        assert r2.ensure_solidworks(cfg) == (True, "33.5.0") and len(started) == 1 and len(killed) == 1, (started, killed)
++        clock[0], alive_[0] = 0.0, False            # it died meanwhile: started once more, no second kill
++        assert r2.ensure_solidworks(cfg)[0] and len(started) == 3 and len(killed) == 2, (started, killed)
++        clock[0], answers_at[0] = 0.0, 1e9          # never: still parked, and in bounded time
++        assert not r2.ensure_solidworks(cfg)[0] and clock[0] < 500, clock
++    finally:
++        r2.subprocess, r2.time, r2.os.path.isfile = real
++
++
++@test
++def T122_a_train_waits_a_little_for_tasks_that_become_ready_and_never_when_one_is_urgent():
++    # 12-23 11:38: six released tasks, the first one's merge left alone after 0 s.
++    import contextlib, io, threading
++    r2, _ = fast_unit("t122")
++    now, T = 1000.0, [{"id": k} for k in "ABC"]
++    cfg, arr, no = {"merge_gather_s": 120, "merge_train_max": 3}, {"A": 940.0, "B": 990.0}, lambda t: False
++    assert r2.gather_left(T[:2], arr, cfg, now, no) == 60.0, "counted from the oldest, so nobody waits longer than that"
++    assert r2.gather_left(T[:1], {"A": 800.0}, cfg, now, no) == 0.0
++    assert r2.gather_left(T, arr, cfg, now, no) == 0.0, "a full train goes"
++    assert r2.gather_left(T[:1], arr, dict(cfg, merge_train_max=1), now, no) == 0.0
++    assert r2.gather_left(T[:1], arr, dict(cfg, merge_gather_s=0), now, no) == 0.0
++    assert r2.gather_left(T[:1], arr, cfg, now, lambda t: True) == 0.0, "a docs-only task goes alone anyway"
++    r2.RANK["B"] = (1.0, 0)
++    assert r2.gather_left(T[:2], arr, cfg, now, no) == 0.0, "an urgent task waits for nobody"
++    r2.RANK.clear()
++    st = {"tasks": {k: {"status": "merge_queue", "held": False} for k in "AB"}}
++    trains = []
++    r2.merge_train = lambda s, st_, tasks: (trains.append(sorted(t["id"] for t in tasks)), [t["id"] for t in tasks])[1]
++    r2.task_docs_only = lambda s, t: False
++    with contextlib.redirect_stdout(io.StringIO()):
++        ths = [threading.Thread(target=r2.merge_task, args=(dict(cfg, merge_gather_s=4), st, {"id": k})) for k in "AB"]
++        ths[0].start()
++        time.sleep(1.5)
++        ths[1].start()
++        for th in ths:
++            th.join(20)
++    assert trains == [["A", "B"]] and not r2.MERGE_ARRIVED and not r2.MERGE_LOCK.locked(), trains
++
++
++@test
++def T123_after_a_failed_merge_run_its_red_files_run_first_and_a_pass_still_needs_the_whole_set():
++    c = Ctx("t123", [task("A", tests="")], {"A.builder": [W("bad.txt"), W("more.txt"), W("fixed.txt")]}, merge_quick_marker="not slow")
++    with open(os.path.join(c.main, "tests", "test_full_only.py"), "w", newline="\n") as f:
++        f.write("import os\ndef test_no_bad():\n    assert os.path.exists('fixed.txt') or not os.path.exists('bad.txt')\n")
++    slow_suite(c, 1)
++    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "suite")
++    c.run("run", "--workers", "1", "--skip-preflight")
++    assert c.state()["A"]["status"] == "needs_human" and c.state()["A"]["merge_red"] == ["tests/test_full_only.py"], c.state()["A"]
++    assert suite_runs(c) == 1, f"the second merge failed on the red file alone, without the whole set: {suite_runs(c)}"
++    card = c.state()["A"]["decision_card"]["recommendation"]
++    assert "affected suite" in card and "full suite" in card, f"the card must also name the last whole run: {card}"
++    assert "bad.txt" not in c.on_main()
++    c.run("reopen", "A", "--note", "fix it")
++    rc, out = c.run("run", "--workers", "1", "--skip-preflight")
++    assert c.st() == {"A": "done"} and c.state()["A"]["merge_red"] == [], (c.st(), out[-900:])
++    assert "failed last time run first: tests/test_full_only.py" in out, out[-900:]
++    assert suite_runs(c) == 2, f"a pass of the red file must not replace the whole set: {suite_runs(c)}"
++
++
++@test
++def T124_a_restart_frees_the_branches_the_killed_run_left_in_its_slots():
++    # 12-23: tasks sent to another slot than before the crash parked as "Worktree error" (w1, w3, w4).
++    c = Ctx("t124", [task("A"), task("B")], {"A.builder": [W("a.txt")], "B.builder": [W("b.txt")]})
++    for i, k in ((1, "B"), (2, "A")):       # the other way round than the dispatch gives them out
++        wt = os.path.join(c.root, "wt2", f"w{i}")
++        git(c.main, "worktree", "add", "-q", "-b", f"run2/{k}", wt, "main")
++        open(os.path.join(wt, f"left_{k}.txt"), "w").write("not committed when the run died\n")
++    rc, out = c.run("run", "--workers", "2")
++    assert c.st() == {"A": "done", "B": "done"}, (c.st(), out[-900:])
++    assert "restart: w1 let go of run2/B" in out and "restart: w2 let go of run2/A" in out, out[-900:]
++    assert {"left_A.txt", "left_B.txt"} <= c.on_main(), "uncommitted work of the killed session was lost"
++
++
++@test
++def T125_needs_sw_none_frees_the_lane_at_the_reload_and_nothing_else_changes():
++    # 12-23: CAM-FLOW was changed to needs_sw none while it ran and held SolidWorks 20 minutes more.
++    r2, _ = fast_unit("t125")
++    r2.QUEUE_PATH = os.path.join(r2.MAIN, "QUEUE.json")
++    a = task("A", needs_sw=True)
++    st = r2.with_tasks({}, [a])
++    st["tasks"]["A"]["status"] = "doing"
++    active = {"A": (None, "w1")}
++    Q = dict(r2.index_queue([a]), latest=None)
++    assert r2.sw_users(Q["tasks"], st, active) == ["A"]
++    Q["latest"] = [dict(a, needs_sw=False, title="new title")]
++    r2.adopt_queue(st, Q, active)
++    assert r2.sw_users(Q["tasks"], st, active) == [] and Q["tmap"]["A"]["title"] == "task A", Q["tmap"]["A"]
++    assert a["needs_sw"] is True, "the running session keeps its own definition: the CAD checks after it still run"
++    Q = dict(r2.index_queue([dict(a, needs_sw=False)]), latest=[a])
++    r2.adopt_queue(st, Q, active)
++    assert r2.sw_users(Q["tasks"], st, active) == [], "a lane is never taken in the middle of a session"
++
++
++@test
++def T126_a_hold_for_a_task_not_in_the_queue_yet_is_kept_until_it_arrives():
++    c = Ctx("t126", [task("A")], {"A.builder": [W("a.txt")], "NEW.builder": [W("new.txt")]})
++    rc, out = c.run("hold", "NEW", "--note", "wait for me")
++    assert rc == 0 and "not in QUEUE.json yet" in out, out
++    rc, out = c.run("done", "NEW")
++    assert rc == 1 and "Unknown task" in out, "only a hold or a release may come early"
++    c.run("run", "--workers", "1")                      # a whole run without it: still kept
++    c.set_queue([task("A"), task("NEW")])
++    rc, out = c.run("run", "--workers", "1")
++    assert c.st() == {"A": "done", "NEW": "todo"} and c.state()["NEW"]["held"], (c.st(), out[-600:])
++    c.run("release", "NEW")
++    c.run("run", "--workers", "1")
++    assert c.st()["NEW"] == "done", c.st()
++
++
++@test
++def T127_winder_starts_nothing_on_low_memory_and_tries_a_clean_copy_once():
++    import importlib.util
++    from types import SimpleNamespace
++    spec = importlib.util.spec_from_file_location("ws_t127", os.path.join(KIT, "coord", "winder_suite.py"))
++    ws = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(ws)
++    assert not ws.may_start(0, 3, 2.0, 4.0), "the first file started whatever the memory"
++    assert ws.may_start(0, 3, 6.0, 4.0) and ws.may_start(2, 3, 6.0, 4.0) and not ws.may_start(3, 3, 60.0, 4.0)
++    root = os.path.join(BASE, "t127")
++    ws.REPO_W, ws.REPO_CLEAN = os.path.join(root, "repo"), os.path.join(root, "repo_clean")
++    os.makedirs(ws.REPO_W)
++    g = lambda where, *a: sh(["git", "-C", where, *a], root)
++    git(ws.REPO_W, "init", "-q", "-b", "main", ".")
++    git(ws.REPO_W, "-c", "user.name=s", "-c", "user.email=s@example.invalid", "commit", "-q", "--allow-empty", "-m", "one")
++    sha = git(ws.REPO_W, "rev-parse", "HEAD")
++    assert ws.check_out(g, sha) == (ws.REPO_W, "")
++    open(os.path.join(ws.REPO_W, ".git", "index.lock"), "w").close()        # what a killed git leaves behind
++    for _ in range(2):              # made the first time, reused the second
++        assert ws.check_out(g, sha) == (ws.REPO_CLEAN, ""), ws.check_out(g, sha)
++    assert git(ws.REPO_CLEAN, "rev-parse", "HEAD") == sha
++    where, why = ws.check_out(g, "0" * 40)
++    assert where == "" and "clean copy" in why, why
++
++
++@test
++def T128_the_selftest_leaves_no_process_and_no_zip_in_the_real_backup_folder():
++    c = Ctx("t128", [], {})
++    assert os.path.normcase(c.settings["cad_backup_dir"]).startswith(os.path.normcase(BASE))
++    if os.name != "nt":
++        return
++    code = ("import importlib.util, subprocess, sys\n"
++            f"s = importlib.util.spec_from_file_location('st', {os.path.abspath(__file__)!r}); m = importlib.util.module_from_spec(s)\n"
++            "s.loader.exec_module(m); job = m.contain(); assert job\n"
++            "p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(120)'], creationflags=subprocess.CREATE_NEW_PROCESS_GROUP,\n"
++            "                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
++            "print(p.pid, flush=True); sys.exit(7)\n")
++    p = sh([PY, "-c", code], BASE, timeout=60)
++    assert p.returncode == 7, (p.returncode, p.stderr[-400:])
++    assert wait_for(lambda: not alive(int(p.stdout.split()[-1])), 10), "a child outlived the selftest"
++
++
++@test
++def T129_the_queue_lint_finds_a_key_written_twice_and_a_folder_given_as_a_test():
++    root = os.path.join(BASE, "t129")
++    os.makedirs(os.path.join(root, "tests"))
++    open(os.path.join(root, "tests", "test_ok.py"), "w").write("")
++    q = os.path.join(root, "QUEUE.json")
++
++    def lint(text: str) -> tuple[int, str]:
++        open(q, "w").write(text)
++        p = sh([PY, os.path.join(KIT, "coord", "queue_lint.py"), "--queue", q, "--root", root, "--state", "none"], root)
++        return p.returncode, p.stdout + p.stderr
++    one = lambda t: json.dumps({"settings": {}, "tasks": [task("A", tests=t)]})
++    assert lint(one("tests/test_ok.py"))[0] == 0, lint(one("tests/test_ok.py"))
++    rc, out = lint(one("tests/test_ok.py").replace('"settings": {}', '"settings": {"workers_live": 3, "workers_live": 4}'))
++    assert rc == 1 and 'duplicate_key: "workers_live"' in out, out
++    rc, out = lint(one("tests/test_ok.py").replace('"tier": 2', '"tier": 2, "tier": 3'))
++    assert rc == 1 and 'duplicate_key: "tier"' in out and "(task A)" in out, out
++    for folder in ("tests", "tests/"):
++        rc, out = lint(one("tests/test_ok.py " + folder))
++        assert rc == 1 and "tests_folder: A" in out, out
++
++
+ def main() -> int:
++    job = contain()         # noqa: F841 - held open until this process ends
++    for k in [k for k in os.environ if k.startswith("PX2_")]:       # started from a worker session, it would inherit
++        del os.environ[k]                                           # the live run's settings (T75 failed on one)
+     want =[a.upper() for a in sys.argv[1:]]
+     failed = []
+     for fn in TESTS:

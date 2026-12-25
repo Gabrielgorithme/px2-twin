@@ -126,6 +126,15 @@ class CDP:
             raise RuntimeError(f"JS error: {r['exceptionDetails']}")
         return r["result"].get("value")
 
+    def js_drained(self, expr: str):
+        """``js(expr)``, then one picture drawn and read back, so nothing is left queued for the next call. Without a
+        graphics card, a scripted Play step started right after the page had opened left the software renderer busy for
+        over 600 s (seen 3 times of 3); with a picture read back first, and after each step, one takes 1 to 4 s
+        (GH-TESTS-GREEN, docs/handoffs/GH-TESTS-GREEN.md)."""
+        out = self.js(expr)
+        self.js("(() => { PX2V.draw(); const g = PX2V.S.looks.renderer.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); return true; })()")
+        return out
+
     def wait(self, expr: str, timeout: float = 120.0):
         t0 = time.time()
         while time.time() - t0 < timeout:
@@ -656,7 +665,7 @@ def main(argv=None) -> int:
             c.js("(()=>{const S=PX2V.S;const u=S.payload.effort.peaks.cams.at.u;let b=0;S.payload.samples.forEach((x,i)=>{if(Math.abs(x.u-u)<Math.abs(S.payload.samples[b].u-u))b=i});PX2V.setSample(b);PX2V.select(S.parts.find(p=>p.product==='LeftCam').node);return true})()")
             c.js("PX2V.fitSelected('iso', 70)")
             st = snap16("16c_stop_peak_154gr_cam.png", "stop_peak_154gr")
-            ok16 = ok16 and st["bolt_gr"] == 154 and st["mode"] == "peak" and abs(st["cam"]["u"] - st["peak_cams"]["u"]) < 1e-12 and "cam_post_root" in st["peak_cams"]["row"]
+            ok16 = ok16 and st["bolt_gr"] == 154 and st["mode"] == "peak" and abs(st["cam"]["u"] - st["peak_cams"]["u"]) < 1e-12 and st["peak_cams"]["row"] in ("cam_post_neck_fatigue", "cam_cable_foot_fatigue")
             # d: dry fire at EA 1200 (the EA select and the dry-fire switch), peak of this shot: the cam over 1
             c.js("(()=>{const e=document.getElementById('ea-kn');e.value='1200';e.dispatchEvent(new Event('change',{bubbles:true}));return true})()")
             c.wait("!PX2V.shot.pending && PX2V.S.payload.shot.ea_kN===1200", timeout=300)

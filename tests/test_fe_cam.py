@@ -13,8 +13,10 @@ from tools.fe import twin
 
 REPO = Path(__file__).resolve().parents[1]
 RESULTS_PATH = REPO / "docs" / "fe" / "cam" / "results.json"
-CAM_TWIN_FIELDS_PATH = REPO / "docs" / "fe" / "fe1212" / "cam_twin_fields.json"
-MANIFEST_D_PATH = REPO / "data" / "fe_fields" / "manifest.d" / "FE-CAM.json"
+# CAD-RESYNC-LAST: the twin's cam fields are the solves of the cam saved 12-24 (were FE-1212's on the cam of 12-13, FE-CAM.json)
+CAM_FLOW_FE_PATH = REPO / "docs" / "cad" / "CAM-FLOW-CAD" / "fe.json"
+CAM_LATCHED_PATH = REPO / "docs" / "cad" / "CAD-RESYNC-LAST" / "cam_latched.json"
+MANIFEST_D_PATH = REPO / "data" / "fe_fields" / "manifest.d" / "CAD-RESYNC-LAST.json"
 FE_FIELDS_DIR = REPO / "data" / "fe_fields"
 
 REQUIRED_CASES = (
@@ -45,9 +47,9 @@ PLASTIC_CASES = (
 )
 
 CAM_FIELD_CASES = (
-    ("latched_E35_p2_sized", "latched", "linear"),
-    ("shot_154gr_E35_p2_sized", "shot_peak", "linear"),
-    ("dry_fire_EA300_b_plastic", "dry_fire", "none"),
+    ("latched_E35_cf1", "latched", "linear"),
+    ("shot_190gr_E37_cf1", "shot_peak", "linear"),
+    ("dry_fire_5050N_cf1", "dry_fire", "none"),
 )
 
 
@@ -127,7 +129,7 @@ def test_sharp_corner_flagged_not_converged(cam_results: dict):
 
 def test_comparisons_against_sizing_rows(cam_results: dict):
     rows_raw = json.loads((REPO / "px2_twin" / "effort" / "rows.json").read_text(encoding="utf-8"))
-    active_rows = {r["id"]: r for r in rows_raw["rows"] if r.get("active")}
+    active_rows = {r["id"]: r for r in rows_raw["rows"]}  # CAD-RESYNC-LAST: the older cam's rows are references now
     expected_row_ids = {
         "cam_post_root",
         "cam_post_groove",
@@ -204,12 +206,14 @@ def test_fe_fields_manifest_and_mirror_files():
     cam_entries = {e["load_case"]: e for e in man["entries"] if e["part"] == "LeftCam#1"}
     # registered once, in manifest.d (Run 3), and seen by the exporter
     assert {e["load_case"] for e in twin.manifest_entries() if e["part"] == "LeftCam#1"} == set(cam_entries)
-    # TWIN-REVIEW-FIX: the twin's cam fields are FE-1212's solves of FE-CAM's three cases on Gabriel's edited LeftCam
-    # (12-13, trial 13 STEP); FE-CAM's own results.json keeps the pre-edit cam's solves as history
-    res = json.loads(CAM_TWIN_FIELDS_PATH.read_text(encoding="utf-8"))
+    # CAD-RESYNC-LAST: the twin's cam fields are CAM-FLOW-CAD's solves of the saved cam (cf1) and one latched solve of it;
+    # FE-CAM's own results.json keeps the first cam's solves as history, FE-CAM.json the fields of the 12-13 cam
+    flow = json.loads(CAM_FLOW_FE_PATH.read_text(encoding="utf-8"))
+    want = {"latched_E35_cf1": json.loads(CAM_LATCHED_PATH.read_text(encoding="utf-8"))["cf1_latched_mid"]["key"],
+            "shot_190gr_E37_cf1": flow["cf1_shot_fine"]["key"], "dry_fire_5050N_cf1": flow["cf1_cable_fine"]["key"]}
     for e in cam_entries.values():
-        assert e["fe_key"] == res["cases"][e["load_case"]]["fe_key"]
-        assert "accuracy" not in e and "trial 13" in e["source"]
+        assert e["fe_key"] == want[e["load_case"]]
+        assert "accuracy" not in e and "LeftCam_cf1.step" in e["source"]
     assert set(cam_entries) == {c for c, _, _ in CAM_FIELD_CASES}
 
     for load_case, case_group, scaling_mode in CAM_FIELD_CASES:
@@ -237,11 +241,9 @@ def test_fe_fields_manifest_and_mirror_files():
             assert meta["case_group"] == case_group
             assert meta["label"] == "simulated"
             assert meta["scaling"]["mode"] == scaling_mode
-            assert len(meta["not_converged"]) >= 1
-            nc = meta["not_converged"][0]
-            assert "edge 211" in nc["where"]   # TWIN-REVIEW-FIX: the edited cam's sharp edge (its hub step is R0.5 now)
-            assert len(nc["vertices"]) > 0
-            assert nc["values_MPa"][0] < nc["values_MPa"][1] < nc["values_MPa"][2]
+            # the 12-13 cam's sharp inside edge 211 was masked here; the saved cam has none (CAM-FLOW-CAD: every inside
+            # edge is round), so nothing may be masked
+            assert not meta.get("not_converged")
 
             vm_bytes = (FE_FIELDS_DIR / part_dir / meta["files"]["vm"]).read_bytes()
             u_bytes = (FE_FIELDS_DIR / part_dir / meta["files"]["u"]).read_bytes()
@@ -255,12 +257,7 @@ def test_fe_fields_manifest_and_mirror_files():
             right_meta["governing_peak"]["twin_vm_MPa"],
             abs_tol=0.5,
         )
-        # FE-EXPORT Decision 4: each side carries the cam group's rigid shift (translate_B, 0.05 mm in -y on both),
-        # so the mirror relation is checked with each side's recorded shift taken off
-        sh_l = (left_meta.get("translate_B") or [0.0, 0.0, 0.0])[1]
-        sh_r = (right_meta.get("translate_B") or [0.0, 0.0, 0.0])[1]
-        assert math.isclose(
-            left_meta["not_converged"][0]["at_B"][1] - sh_l,
-            -(right_meta["not_converged"][0]["at_B"][1] - sh_r),
-            abs_tol=0.01,
-        )
+        # each side's placement (rotate_B, translate_B) puts the solve on the twin's own part: the two sides' peaks mirror each other about the cams' common mid-plane (y = -0.05, the CAD's own offset)
+        l, r = (m["governing_peak"]["twin_at_B"] for m in (left_meta, right_meta))
+        # (0.2 mm: the two sides' meshes put their vertices at slightly different places along the same round)
+        assert math.dist(l, (r[0], -0.1 - r[1], r[2])) < 0.2, (l, r)

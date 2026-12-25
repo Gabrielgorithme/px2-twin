@@ -3,13 +3,14 @@
 The sims keep their own checks unchanged (fail limits 150 N, strain warn 1.2 % / fail 1.5 %, lever
 angle at full draw). This module adds rows beside them:
 
-- `hand_force_target`   carriage_statics worst hand force against limits.hand_force_target (100 N).
+- `hand_force_target`   carriage_statics worst hand force with the string on the hooks (TWIN-HONEST; on the nut seat
+  where a preset has no hooks curve) against limits.hand_force_target (120 N on the builds; default 100 N).
 - `limb_strain_target`  draw_force peak strain against limits.limb_strain_target (1.0 %).
 - `bolt_energy_floor_target` (TWIN-CHK; basis TWIN-REVIEW-FIX)  the 11 J floor's one check: the least energetic of
   Gabriel's bolts, 190 / 250 / 400 gr (BOLT-190, Gabriel 12-17) when the build runs all three, else the 154 / 250 / 400 gr
-  set of the BAL-04 comparison builds, at SHOT-FLEX's audited best-estimate efficiency (0.74, band 0.66-0.80, audited
-  at 154 gr; heavier bolts take a larger share, so at 190 gr it is a lower bound) times shot_dynamics' energy for the
-  shot. shot_dynamics' own (idealised, upper) bolt energy and shot_energy's North Star 65 % (`shot_energy_bolt_floor`,
+  set of the BAL-04 comparison builds, at the best-estimate efficiency times shot_dynamics' energy for the shot. At
+  190 gr that is the bolt's own (TWIN-HONEST, px2_twin/core/bolt_estimate.py: the number the page shows beside the upper
+  estimate); the 154 gr comparison builds keep SHOT-FLEX's audited 0.74 (band 0.66-0.80, plain-pin axle). shot_dynamics' own (idealised, upper) bolt energy and shot_energy's North Star 65 % (`shot_energy_bolt_floor`,
   BAL-02, still computed, no longer listed: engine.py) are named in its note.
 - `lever_rear_stop_angle`  lever (crank) opening angle with the rear pin at carriage.rear_stop_x_B,
   against lever.max_cad_angle_deg (135 deg, not edited). The rear stop is the pose of largest
@@ -49,6 +50,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from px2_twin.core.bolt_estimate import shares
 from px2_twin.core.schema import CheckResult, DesignSpec, DesignTarget
 
 SIM_NAME = "core_targets"
@@ -72,6 +74,9 @@ ETA_BEST_154 = 0.74
 ETA_BAND_154 = (0.66, 0.80)
 ETA_SOURCE = ("SHOT-FLEX (audited 12-12, docs/established/SHOT-FLEX.md): best-estimate 154 gr efficiency 0.74, band "
               "0.66-0.80, on p2_sized = BAL-11's four losses on the shot (0.7835) less 0.045 assumed for unmodelled terms")
+ETA_190_SOURCE = ("data/twin/bolt_best_estimate.json and bolt_build_inputs.json (TWIN-HONEST, TWIN-RANGES, assumed): the 190 gr "
+                  "shot less SHOT-FLEX's four simulated losses and needle bearings in the cams, an assumed share for unmodelled "
+                  "losses, and the string's length, softer cord and stretch; the same number as the page's likely value")
 GABRIEL_BOLTS_GR = (190.0, 250.0, 400.0)  # DESIGN_LOCK section 2 (Gabriel 12-17, BOLT-190): 190, 250, about 400 gr
 LEGACY_BOLTS_GR = (154.0, 250.0, 400.0)   # the set before 12-17: BAL-04's comparison builds run only these
 
@@ -137,13 +142,16 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
 
     cs: Any = outputs.get("carriage_statics")
     if cs is not None:
+        hooks = getattr(cs, "hand_peak_whole_travel_N", None)  # TWIN-HONEST: the lock's "hook-held value"
         rows.append(
             _target_row(
                 "hand_force_target",
                 "Max lever hand force vs design target",
-                float(cs.worst_hand_N),
+                float(cs.worst_hand_N if hooks is None else hooks),
                 lim.hand_force_target,
-                f"Fail limit {lim.hand_force_limit_N} N unchanged (carriage_hand_force). "
+                ("" if hooks is None else f"String on the carriage hooks, whole travel; on the nut seat "
+                                          f"{float(cs.worst_hand_N):.1f} N. ")
+                + f"Fail limit {lim.hand_force_limit_N} N unchanged (carriage_hand_force). "
                 f"Grip radius {design.lever.grip_radius_mm} mm.",
                 "#30",
             )
@@ -231,12 +239,16 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
     if rows_sd:
         # TWIN-REVIEW-FIX: one floor check, on the honest basis. The least bolt energy of the three bolts is the lightest
         # one (190 gr since BOLT-190; 154 gr on the BAL-04 comparison builds); shot_dynamics gives its upper estimate
-        # (no limb modes, hysteresis or rail friction). The check judges the audited best-estimate efficiency (154 gr,
-        # a lower bound at 190 gr) on this build's energy for the shot; the other two bases are named.
+        # (no limb modes or hysteresis). The check judges the best-estimate efficiency on this build's
+        # energy for the shot (TWIN-HONEST: the 190 gr bolt's own; SHOT-FLEX's 0.74 where the lightest is 154 gr); the
+        # other two bases are named.
         low = min(rows_sd, key=lambda r: float(r.KE_bolt_J))
         ke_sd, e_shot = float(low.KE_bolt_J), float(sd.E_shot_J)
-        ke = ETA_BEST_154 * e_shot
-        lo, hi = ETA_BAND_154[0] * e_shot, ETA_BAND_154[1] * e_shot
+        s = shares(float(low.bolt_gr), float(sd.ea_N) / 1e3, float(low.efficiency)) if bolts == GABRIEL_BOLTS_GR else None
+        eta, eta_lo, eta_hi, eta_src = ((s["eta"], s["eta_low"], s["eta_high"], ETA_190_SOURCE) if s else
+                                        (ETA_BEST_154, *ETA_BAND_154, ETA_SOURCE))
+        ke, lo, hi = eta * e_shot, eta_lo * e_shot, eta_hi * e_shot
+        limb_E = f"limb E {design.limbs_strings.E_GPa:g} GPa {design.limbs_strings.E_provenance}"
         se: Any = outputs.get("shot_energy")
         se_row = next((r for r in (getattr(se, "rows", None) or []) if abs(float(r.bolt_gr) - float(low.bolt_gr)) < 0.5),
                       None)
@@ -251,12 +263,12 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
             margin=round(ke - BOLT_FLOOR_J, 4),
             status="PASS" if ke > BOLT_FLOOR_J else "WARN",
             validation_level="assumed",
-            note=(f"{ke:.2f} J = efficiency {ETA_BEST_154:.2f} x shot_dynamics' energy for the shot {e_shot:.2f} J "
-                  f"(simulated, E assumed); band {ETA_BAND_154[0]:.2f}-{ETA_BAND_154[1]:.2f} gives {lo:.2f} to {hi:.2f} J. "
-                  f"Efficiency: {ETA_SOURCE}. The floor needs {BOLT_FLOOR_J / e_shot * 100:.1f} % "
+            note=(f"{ke:.2f} J = efficiency {eta:.2f} x shot_dynamics' energy for the shot {e_shot:.2f} J "
+                  f"(simulated, {limb_E}); band {eta_lo:.2f}-{eta_hi:.2f} gives {lo:.2f} to {hi:.2f} J. "
+                  f"Efficiency: {eta_src}. The floor needs {BOLT_FLOOR_J / e_shot * 100:.1f} % "
                   f"({math.sqrt(2.0 * BOLT_FLOOR_J / (float(low.bolt_gr) * 6.479891e-5)):.1f} m/s on a chronograph). "
-                  f"What differs between the three numbers is the efficiency only: shot_dynamics' own shot gives "
-                  f"{ke_sd:.2f} J ({float(low.efficiency) * 100:.1f} %, no limb modes, hysteresis or rail friction: an "
+                  f"What differs between these numbers is the share of that energy only: shot_dynamics' own shot gives "
+                  f"{ke_sd:.2f} J ({float(low.efficiency) * 100:.1f} %, no limb modes or hysteresis; rail friction is in it: an "
                   f"upper estimate, the bolt speed shown); "
                   + (f"shot_energy (BAL-02, elastic) {float(se_row.KE_bolt_J):.2f} J; " if se_row is not None else "")
                   + f"the North Star's assumed 65 % (shot_energy_bolt_floor, BAL-02, no longer listed) gives "

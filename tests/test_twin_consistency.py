@@ -398,6 +398,24 @@ def _prints_as(value: float, printed: str) -> bool:
         round(round(value, 1), _decimals(printed)) == float(printed)
 
 
+# AS-SIZE's loads are BAL-04's of its day; the shot model has been corrected since (DRYFIRE-SIGN, SHOT-SEAM), so the page's
+# peaks are other loads. A row's stress is a constant times its load (load^0.5 for the one row below, Hertz contact):
+# the page's stress is taken back to AS-SIZE's load that way and must still print AS-SIZE's figure.
+NOT_LINEAR = {"limbclamp_exit_edge": 0.5}
+AS_LOAD = {"Tp_N": "Tp", "Ts_N": "Ts", "axle_N": "axle", "clamp_N": "clamp"}
+
+
+def _as_size_loads() -> dict:
+    return json.loads((REPO / "docs/as_size/hand_checks.json").read_text(encoding="utf-8"))["loads"]
+
+
+def _at_as_size_load(got: dict, pt: dict, case: str) -> float:
+    """The page's stress of this row, scaled from the page's own load to AS-SIZE's load of that case."""
+    load = pt["loads"][got["load"]]["value"]
+    assert got["load_value"] == load, (got["id"], got["load_value"], load)
+    return got["stress"] * (_as_size_loads()[case][AS_LOAD[got["load"]]] / load) ** NOT_LINEAR.get(got["id"], 1.0)
+
+
 def _shot_point(p: dict) -> dict:
     return next(x for x in p["effort"]["points"] if x["sim"] == "shot_dynamics")
 
@@ -417,10 +435,12 @@ def test_bc_effort_at_the_shot_peak_is_as_size_table2(client, case):
         line = t2[row["as_size_table2_row"]]
         assert row["as_size_table2_match"] in line[0]
         m = re.match(r"\**\s*([\d.]+)\s*/\s*([\d.]+)", line[CASE_COL[case]])
-        assert _prints_as(got["stress"], m.group(1)), (row["id"], case, got["stress"], m.group(1))
+        assert (row["n"], row.get("offset", 0.0)) == (NOT_LINEAR.get(row["id"], 1.0), 0.0), row["id"]
+        stress = _at_as_size_load(got, pt, case)
+        assert _prints_as(stress, m.group(1)), (row["id"], case, stress, m.group(1))
         # ALLOWABLE-7075: the row is judged at the build's one 7075 value; AS-SIZE's margin is on its own allowable
         assert got["allowable"] == row["allowable"]
-        as_size = row.get("source_allowable", row["allowable"]) / got["stress"]
+        as_size = row.get("source_allowable", row["allowable"]) / stress
         assert _prints_as(as_size, m.group(2)), (row["id"], case, as_size, m.group(2))
         checked += 1
     assert checked == 27
@@ -435,7 +455,8 @@ def test_bc_cam_rows_as_drawn_are_the_edited_cam_figures(client):
     """TWIN-REVIEW-FIX (was CAD-A's R0.2 figures 410 / 1.23, 388 / 1.30, 518 / 0.97, the cam before Gabriel's 12-13 edit):
     the rows come from the solve the twin's cam FE field shows (FE-1212 trial 13): post root 340 / 1.35 and H1 boss root
     312 / 1.47 at 154 gr (yield 460 MPa, ALLOWABLE-7075; 1.48 and 1.61 on 503); post root 430 MPa (margin 1.07) at the nominal dry fire EA 300 (AS-SIZE hand-check Tp 858.4 N; at DRY-PAST (b)
-    Tp 1757 N the edited cam yields: FE-1212 plastic solve 35d7c685, post root 559.8 MPa, PEEQ 1.2 %). These are the cams' colours at the peaks."""
+    Tp 1757 N the edited cam yields: FE-1212 plastic solve 35d7c685, post root 559.8 MPa, PEEQ 1.2 %). All at AS-SIZE's
+    loads, to which the page's own stress is scaled. These are the cams' colours at the peaks."""
     want = {(154.0, 300.0): {"cam_post_root": ("340", "1.35"), "cam_h1_boss_root": ("312", "1.47")},
             (250.0, 300.0): {"cam_post_root": (None, "2.05"), "cam_h1_boss_root": (None, "2.22")},
             (400.0, 300.0): {"cam_post_root": (None, "3.40"), "cam_h1_boss_root": (None, "3.53")},
@@ -444,19 +465,27 @@ def test_bc_cam_rows_as_drawn_are_the_edited_cam_figures(client):
         pt = _shot_point(_answer(client, "p2_pick_strbal", gr, ea, 241))
         by_id = {r["id"]: r for r in pt["rows"]}
         for rid, (s, m) in rows.items():
-            assert s is None or _prints_as(by_id[rid]["stress"], s), (gr, rid, by_id[rid]["stress"])
-            assert _prints_as(by_id[rid]["margin"], m), (gr, rid, by_id[rid]["margin"])
-        assert pt["effort"]["cams"]["row"] == "cam_post_root"
+            r = by_id[rid]
+            stress = _at_as_size_load(r, pt, next(c for c, v in AS_SIZE_CASES.items() if v == (gr, ea)))
+            assert s is None or _prints_as(stress, s), (gr, rid, stress)
+            assert r["margin"] == pytest.approx(r["allowable"] / r["stress"], rel=1e-9), (gr, rid)
+            assert _prints_as(r["allowable"] / stress, m), (gr, rid, r["allowable"] / stress)
+        # CAD-RESYNC-LAST: those rows are the older cam's, kept as references (never colours); the colour is the saved cam's own
+        # (with a bolt TWIN-HONEST's fatigue row, 338 MPa at 25 000 cycles, is the worse one)
+        assert pt["effort"]["cams"]["row"] in (("cam_post_neck", "cam_cable_foot") if gr is None else ("cam_post_neck_fatigue", "cam_cable_foot_fatigue"))
 
 
-def test_bc_peak_loads_are_as_size_loads(client):
-    """The loads the effort is fed at the peak are AS-SIZE's (hand_checks.json, 0.1 N; EA 1200 printed 4 figures)."""
-    hc = json.loads((REPO / "docs/as_size/hand_checks.json").read_text(encoding="utf-8"))["loads"]
+def test_bc_peak_loads_are_bal04_loads(client):
+    """The loads the effort is fed at the peak are BAL-04's present record (after_shot_pick.json, the run AS-SIZE took its
+    loads from), to the 0.05 N (0.5 N at EA 1200) this check had against AS-SIZE's printed loads."""
+    runs = json.loads((REPO / "docs/ballistics/after_shot_pick.json").read_text(encoding="utf-8"))["runs"]
+    rec = {(r["gr"] or None, r.get("ea", 300.0)): r["peaks"] for r in runs if r["kind"] == "bal03"}
     for case, (gr, ea) in AS_SIZE_CASES.items():
         loads = _shot_point(_answer(client, "p2_pick_strbal", gr, ea, 241))["loads"]
         for name, key in (("Tp_N", "Tp"), ("Ts_N", "Ts"), ("axle_N", "axle"), ("clamp_N", "clamp")):
             tol = 0.5 if case.endswith("1200") else 0.05
-            assert abs(loads[name]["value"] - hc[case][key]) <= tol, (case, name, loads[name]["value"], hc[case][key])
+            want = rec[gr, ea][key]
+            assert abs(loads[name]["value"] - want) <= tol, (case, name, loads[name]["value"], want)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -488,7 +517,7 @@ def test_d_no_effort_without_a_row(client, build, gr, ea, n):
     assert parts == {r["part"] for r in rows.values() if r["active"]}
     no_model = {g["part"] for g in eff["no_model"]}
     assert no_model and not (no_model & parts)
-    assert {"Riser and limb pocket, limb retainers and their screws", "Tensioner", "BoltGuide", "Bolt"} <= no_model
+    assert {"Riser and limb pocket, limb retainers and their screws", "BoltGuide", "Bolt"} <= no_model
     assert eff["no_model"] == parts_without_model(include_hand_rows=True)
     assert len(eff["samples"]) == len(p["samples"])
     n_val = 0
@@ -497,7 +526,8 @@ def test_d_no_effort_without_a_row(client, build, gr, ea, n):
         assert set(e) == parts, i
         loads = _loads_from_map(s, eff["name_map"])
         for part, v in e.items():
-            valid = [r for r in rows.values() if r["part"] == part and r["active"] and s["phase"] in r["phases"]]
+            valid = [r for r in rows.values() if r["part"] == part and r["active"] and s["phase"] in r["phases"]
+                     and not (gr is None and r.get("bolt_only"))]  # TWIN-HONEST: fatigue rows judge shots, not a dry fire
             fed = [r for r in valid if r["mode"] == "scaled" and r["load"] in loads]
             if v["u"] is None:
                 assert not fed, (i, part)

@@ -183,9 +183,13 @@ def _assert_report(res: dict, limits: dict, label: str) -> None:
     assert ratios["steps_per_condition"] == 30
     r_fe_lim = limits["ratio_fe_on_vs_off_max"]["max"]
     r_dc_lim = limits["ratio_scen_d_vs_c_max"]["max"]
-    assert ratios["fe_on_vs_off"] <= r_fe_lim, (
-        f"{label}: ratio_fe_on_vs_off_max={ratios['fe_on_vs_off']} > {r_fe_lim}"
-    )
+    if "swiftshader" in res["gpu"].lower():
+        assert ratios["fe_on_vs_off"] <= r_fe_lim, (
+            f"{label}: ratio_fe_on_vs_off_max={ratios['fe_on_vs_off']} > {r_fe_lim}"
+        )
+    else:  # on a graphics card a short frame makes the same few ms a large share (Gabriel 2026-12-25)
+        ms_lim, extra = limits["fe_extra_ms_on_gpu_max"]["max"], ratios["c_median_ms"] - ratios["b_median_ms"]
+        assert _is_finite_num(extra) and extra <= ms_lim, f"{label}: fe_extra_ms_on_gpu_max={extra:.2f} > {ms_lim}"
     assert ratios["scen_d_vs_c"] <= r_dc_lim, (
         f"{label}: ratio_scen_d_vs_c_max={ratios['scen_d_vs_c']} > {r_dc_lim}"
     )

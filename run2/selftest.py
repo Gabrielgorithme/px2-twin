@@ -4,6 +4,8 @@
     python selftest.py            # all tests
     python selftest.py T03 T09    # some tests
 
+Not under a shell `timeout`: when it runs out, Git Bash kills the run2.py under test and the test fails for that.
+
 Needs git and pytest for the Python that runs it. Touches nothing outside a new folder under the temp directory
 (printed at the end, left in place). No network, no real `claude`, no SolidWorks.
 Each test is one defect found by the audit of the first kit (RUN2_KIT_AUDIT.md). All must pass before a real run.
@@ -124,6 +126,10 @@ def task(tid: str, tier: int = 2, mode: str = "auto", deps: tuple = (), tests: s
                  "title": f"task {tid}", "acceptance": ["line one", "line two"]}, **extra)
 
 
+# exit codes of a program stopped from outside: 128 + signal (Git Bash's kill and `timeout`), and Ctrl+C on Windows
+KILLED_RC = (130, 137, 143, 0xC000013A)
+
+
 class Ctx:
     def __init__(self, name: str, tasks: list[dict], plan: dict, **settings):
         self.root = os.path.join(BASE, name)
@@ -150,6 +156,9 @@ class Ctx:
                   "max_workers": 2, "omp_threads": 1, "task_timeout_s": 60, "audit_timeout_s": 60,
                   "infra_retry_wait_s": 1, "rate_limit_max_wait_s": 30, "merge_retry_wait_s": 1,
                   "full_suite_every": 1, "max_cost_usd": 0.0, "cad_dir": "", "push": False,
+                  # never the default, Gabriel's own folder: T62 left empty 22-byte zips there (12-23)
+                  "cad_backup_dir": os.path.join(self.root, "cad_backups"),
+                  "merge_gather_s": 0,      # off here: the tests below count trains and suite runs; T122 turns it on
                   # off here: the tests below count and judge targeted runs at merge; T97/T98 turn it on
                   "merge_skip_same_base_targeted": False}, **settings)
         self.settings = s
@@ -167,6 +176,11 @@ class Ctx:
     def run(self, *args: str, timeout: int = 180) -> tuple[int, str]:
         try:
             p = sh([PY, "-B", os.path.join(self.main, "run2", "run2.py"), *args], self.main, env=self.env(), timeout=timeout)
+            if p.returncode in KILLED_RC:
+                # said by name, not left to the asserts: on 12-24 a shell's `timeout 590` around the selftest ended
+                # during T02, which then failed as if the run had given up ("A rework, B todo")
+                raise RuntimeError(f"run2.py {args[0] if args else ''} was killed from outside (exit code {p.returncode}: a kill, a "
+                                   "`timeout` around the selftest, Ctrl+C): this says nothing about the test")
             return p.returncode, p.stdout + p.stderr
         except subprocess.TimeoutExpired:
             return 999, "selftest: run2.py did not return in %d s" % timeout
@@ -238,6 +252,34 @@ def alive(pid: int) -> bool:
         return True
     except OSError:
         return False
+
+
+def contain() -> object:
+    """Windows: put this process in a job that ends with it, so nothing a test started (a run, its sessions, their
+    children) outlives the selftest, also when it is killed (12-23: a T40 child would have blocked start_run). Returns
+    the handle, which must stay open; None elsewhere or when Windows refuses."""
+    if os.name != "nt":
+        return None
+    import ctypes
+    from ctypes import wintypes as wt
+
+    class Basic(ctypes.Structure):
+        _fields_ = [("a", ctypes.c_int64), ("b", ctypes.c_int64), ("LimitFlags", wt.DWORD), ("c", ctypes.c_size_t),
+                    ("d", ctypes.c_size_t), ("e", wt.DWORD), ("f", ctypes.c_size_t), ("g", wt.DWORD), ("h", wt.DWORD)]
+
+    class Extended(ctypes.Structure):
+        _fields_ = [("Basic", Basic), ("io", ctypes.c_uint64 * 6), ("m", ctypes.c_size_t * 4)]
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.CreateJobObjectW.restype = k.GetCurrentProcess.restype = wt.HANDLE
+    k.SetInformationJobObject.argtypes = [wt.HANDLE, ctypes.c_int, ctypes.c_void_p, wt.DWORD]
+    k.AssignProcessToJobObject.argtypes = [wt.HANDLE, wt.HANDLE]
+    job, info = k.CreateJobObjectW(None, None), Extended()
+    info.Basic.LimitFlags = 0x2000          # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    ok = (job and k.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info))
+          and k.AssignProcessToJobObject(job, k.GetCurrentProcess()))
+    if not ok:
+        print(f"selftest: not contained (Windows error {ctypes.get_last_error()}); look for leftovers", flush=True)
+    return job if ok else None
 
 
 W = lambda *names: {"write": list(names)}
@@ -869,6 +911,8 @@ def T43_a_train_that_fails_sends_back_only_the_task_that_broke_it():
         assert len(c.calls("GOOD", "builder")) == 1 and len(c.calls("GOOD", "auditor")) == 1, "GOOD was sent back with BAD"
         assert {"a.txt", "good.txt"} <= c.on_main() and "bad.txt" not in c.on_main(), c.on_main()
         assert suite_runs(c) == 3, f"A, the train GOOD+BAD, then GOOD without BAD: 3 suite runs expected, got {suite_runs(c)}"
+        assert s["BAD"]["merge_red"] == ["tests/test_full_only.py"] and not s["GOOD"].get("merge_red"), \
+            "the innocent car must not carry (and run once more) the red files of the one that broke the train"
     finally:
         c.run("stop", "--now")
         p.wait(timeout=120)
@@ -1760,6 +1804,35 @@ def T71_red_files_are_re_checked_alone_as_soon_as_main_moves():
     assert not st.get("main_red") and not st.get("main_red_at"), st
     assert not os.path.exists(os.path.join(r2.STATE, "MAIN_RED.md"))
     assert "green again on main sha2" in out.getvalue() and "MAIN_RED.md removed" in out.getvalue(), out.getvalue()
+
+
+@test
+def T71B_a_red_re_check_gives_way_to_a_merge():
+    st = {"main_red": ["tests/test_broken.py"], "main_red_at": {"tests/test_broken.py": "sha0"}, "main_red_sha": "sha0",
+          "full_bg": {"sha0": "sha0", "n": 2, "todo": ["tests/test_c.py"], "red": [], "flaky": [],
+                      "last_sha": "", "chunks": 1, "t0": time.time()}}
+    r2, runs, head = bg_unit("t71b", {"tests/test_broken.py": False, "tests/test_c.py": True}, st)
+    r2.STOP_NOW = os.path.join(r2.STATE, "STOP_NOW")
+    plain, waited = r2.run_tests, []
+
+    def slow_tests(*a, abort=None, **kw):       # a merge arrives while the red file runs
+        runs.append(list(kw["only_files"]))
+        with r2.MERGE_WAIT_LOCK:
+            r2.MERGE_WAIT["X"] = {}
+        waited.append(abort is not None and abort.wait(10))
+        return "stopped", 1.0, ""
+    r2.run_tests = slow_tests
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        r = r2.bg_full_step(BG_S, st)
+    assert waited == [True] and r == "busy", (waited, r)
+    assert st["main_red"] == ["tests/test_broken.py"] and st["main_red_at"] == {"tests/test_broken.py": "sha0"}, st
+    assert not r2.TEST_LOCK.locked(), "the merge can take the test lock"
+    r2.MERGE_WAIT.clear()
+    r2.run_tests = plain                        # the merge is over: the file is still due and is judged
+    with contextlib.redirect_stdout(io.StringIO()):
+        r2.bg_full_step(BG_S, st)
+    assert runs[1:] == [["tests/test_broken.py"]] and st["main_red_at"] == {"tests/test_broken.py": head[0]}, (runs, st)
 
 
 @test
@@ -3341,6 +3414,38 @@ def B09_nightly_tests_wait_for_an_idle_pc_and_run_with_px2_run_nightly():
 
 
 @test
+def B11_a_red_nightly_test_is_not_cleared_by_a_run_that_skips_it():
+    # 12-25: test_perf (nightly-only) failed at 04:13 and the first day chunk, which skips it, took it off the red list.
+    import contextlib, io
+    P = "tests/test_perf.py"
+    st = {"main_red": [P], "main_red_at": {P: "sha1" + "0" * 36}, "main_red_sha": "sha1" + "0" * 36,
+          "full_bg": {"sha0": "sha1" + "0" * 36, "n": 1, "todo": [P], "red": [], "flaky": [], "last_sha": "", "chunks": 0,
+                      "t0": time.time()}}
+    r2, _, head = bg_unit("b11", {P: True}, st)
+    open(os.path.join(r2.FULL_WT, "tests", "nightly_tests.txt"), "w").write(f"# why\n{P}::test_ratio  # 90 s\n")
+    envs = []
+
+    def fake(settings, cwd, tests, timeout_s, failed_files=None, only_files=None, marker="", **kw):
+        envs.append((marker, r2.compute_env(dict(settings, omp_threads=1)).get("PX2_RUN_NIGHTLY")))
+        return "pass", 1.0, ""
+    r2.run_tests = fake
+    s = dict(BG_S, nightly_marker="nightly", python=PY)
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert r2.bg_full_step(s, st) == "ran" and st["main_red"] == [P], ("cleared by a day chunk", st, envs)
+        assert r2.bg_full_step(s, st) == "ran" and not st.get("main_red"), ("the nightly run clears it", st, envs)
+        assert envs == [("not nightly", None), ("nightly", "1")], envs
+        # main moves: re-checked with its nightly-only test, and only on an idle PC
+        st.update(main_red=[P], main_red_at={P: head[0]}, main_red_sha=head[0], tasks={"W": {"status": "doing"}})
+        st["full_bg"].update(todo=["tests/test_z.py"], night_todo=False)
+        head[0] = "sha2" + "0" * 36
+        r2.bg_full_step(s, st)
+        assert st["main_red"] == [P], ("judged beside a working session", st, envs)
+        st["tasks"]["W"]["status"] = "done"
+        st["full_bg"].update(todo=["tests/test_z.py"], night_todo=False)
+        assert r2.bg_full_step(s, st) == "ran" and not st.get("main_red") and envs[-1] == ("", "1"), (st, envs)
+
+
+@test
 def B10_queue_errors_and_heavy_tasks():
     """A missing test path is the queue's error (no second run); the background suite pauses while a heavy task
     runs; only the merge train's runs ask for browser-lock priority, only the nightly run for the nightly tests."""
@@ -3625,6 +3730,8 @@ def T119_slow_tests_go_to_github_from_pushed_commits_only_and_only_passes_count(
     cfg = dict(off, gh_suite=True)
     real = r2.coord_module("gh_tests")
     assert real and real.NOT_THERE and all(real.FILE_RE.fullmatch(f) for f in real.NOT_THERE), "gh_tests.py changed"
+    rows, err = real.run_batch(".", sha, ["px2_twin/effort"], "b")       # a folder in a task's tests: no request, no lost batch (12-23)
+    assert [(r["file"], r["v"]) for r in rows] == [("px2_twin/effort", "none")] and not err, (rows, err)
     sent, on_winder, during, answer = [], [], [], [None]
 
     def winder(c, sha_, files, marker, extra, limits, shards, stop, note):
@@ -3732,7 +3839,336 @@ def TPD_the_build_cache_pruner_keeps_or_drops_a_build_key_with_all_its_files():
     assert not os.path.exists(old_ans) and os.path.exists(new_ans)
 
 
+@test
+def T120_the_solidworks_probe_reads_the_revision_with_and_without_the_com_wrappers():
+    """12-23 17:59 and 18:05: pywin32's cache index was empty, RevisionNumber came back as a string, and the run and
+    the watchdog took a healthy SolidWorks for dead."""
+    import contextlib
+    import importlib.util
+    import io
+    import types
+    codes = []
+    for name, path in (("run2_t120", os.path.join(KIT, "run2.py")), ("wd_t120", os.path.join(KIT, "coord", "sw_watchdog.py"))):
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[name] = mod          # a dataclass looks its module up there
+        spec.loader.exec_module(mod)
+        if name == "run2_t120":
+            codes.append(mod.SW_PROBE)
+        else:
+            mod._run = lambda cmd, **_kw: (codes.append(cmd[2]), types.SimpleNamespace(returncode=0, stdout="33"))[1]
+            assert mod.com_probe("py")
+    assert len(codes) == 2
+    old = {k: sys.modules.get(k) for k in ("win32com", "win32com.client")}
+    try:
+        for rev in ("33.5.0", lambda: "33.5.0"):
+            pkg, cl = types.ModuleType("win32com"), types.ModuleType("win32com.client")
+            cl.GetActiveObject = lambda _n, rev=rev: types.SimpleNamespace(RevisionNumber=rev)
+            pkg.client = cl
+            sys.modules.update({"win32com": pkg, "win32com.client": cl})
+            for c in codes:
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    exec(c, {})
+                assert out.getvalue().strip() == "33.5.0", (c, out.getvalue())
+    finally:
+        for k, v in old.items():
+            sys.modules.pop(k, None) if v is None else sys.modules.__setitem__(k, v)
+
+
+@test
+def T121_solidworks_that_answers_just_after_the_limit_does_not_park_the_task():
+    # 12-23 18:05: it came up after the 240 s limit and the task was parked.
+    from types import SimpleNamespace
+    r2, _ = fast_unit("t121")
+    clock, started, killed = [0.0], [], []
+
+    class Clock:
+        time = staticmethod(lambda: clock[0])
+        sleep = staticmethod(lambda s: clock.__setitem__(0, clock[0] + s))
+    answers_at, alive_ = [250.0], [True]
+
+    def run(cmd, **_kw):
+        joined = " ".join(str(x) for x in cmd)
+        if "taskkill" in joined:
+            killed.append(cmd)
+        if "RevisionNumber" in joined:
+            up = clock[0] >= answers_at[0]
+            return SimpleNamespace(returncode=0 if up else 1, stdout="33.5.0" if up else "", stderr="")
+        return SimpleNamespace(returncode=0, stdout="SLDWORKS.exe 1" if alive_[0] else "INFO: No tasks", stderr="")
+    real = r2.subprocess, r2.time, r2.os.path.isfile
+    r2.time, r2.say = Clock, lambda *_a: None
+    r2.subprocess = SimpleNamespace(run=run, Popen=lambda cmd, **_kw: started.append(cmd))
+    r2.os.path.isfile = lambda p: str(p).endswith("sw.exe")
+    try:
+        cfg = {"sw_exe": "sw.exe", "sw_python": "py", "sw_start_timeout_s": 240, "sw_start_again_s": 240, "cad_dir": ""}
+        assert r2.ensure_solidworks(cfg) == (True, "33.5.0") and len(started) == 1 and len(killed) == 1, (started, killed)
+        clock[0], alive_[0] = 0.0, False            # it died meanwhile: started once more, no second kill
+        assert r2.ensure_solidworks(cfg)[0] and len(started) == 3 and len(killed) == 2, (started, killed)
+        clock[0], answers_at[0] = 0.0, 1e9          # never: still parked, and in bounded time
+        assert not r2.ensure_solidworks(cfg)[0] and clock[0] < 500, clock
+    finally:
+        r2.subprocess, r2.time, r2.os.path.isfile = real
+
+
+@test
+def T122_a_train_waits_a_little_for_tasks_that_become_ready_and_never_when_one_is_urgent():
+    # 12-23 11:38: six released tasks, the first one's merge left alone after 0 s.
+    import contextlib, io, threading
+    r2, _ = fast_unit("t122")
+    now, T = 1000.0, [{"id": k} for k in "ABC"]
+    cfg, arr, no = {"merge_gather_s": 120, "merge_train_max": 3}, {"A": 940.0, "B": 990.0}, lambda t: False
+    assert r2.gather_left(T[:2], arr, cfg, now, no) == 60.0, "counted from the oldest, so nobody waits longer than that"
+    assert r2.gather_left(T[:1], {"A": 800.0}, cfg, now, no) == 0.0
+    assert r2.gather_left(T, arr, cfg, now, no) == 0.0, "a full train goes"
+    assert r2.gather_left(T[:1], arr, dict(cfg, merge_train_max=1), now, no) == 0.0
+    assert r2.gather_left(T[:1], arr, dict(cfg, merge_gather_s=0), now, no) == 0.0
+    assert r2.gather_left(T[:1], arr, cfg, now, lambda t: True) == 0.0, "a docs-only task goes alone anyway"
+    r2.RANK["B"] = (1.0, 0)
+    assert r2.gather_left(T[:2], arr, cfg, now, no) == 0.0, "an urgent task waits for nobody"
+    r2.RANK.clear()
+    soon = lambda **ts: r2.may_join({"tasks": {"A": {"status": "merge_queue"}, "B": ts}}, T[:1], now, 120)
+    assert soon(status="auditing") == soon(status="testing") == soon(status="merge_queue") == ["B"]
+    assert soon(status="merge_retry", retry_after=now + 60) == ["B"] and not soon(status="merge_retry", retry_after=now + 600)
+    assert not (soon(status="doing") or soon(status="done") or soon(status="auditing", held=True)), "nobody can come: no wait"
+    st = {"tasks": {k: {"status": "merge_queue", "held": False} for k in "AB"}}
+    trains = []
+    r2.merge_train = lambda s, st_, tasks: (trains.append(sorted(t["id"] for t in tasks)), [t["id"] for t in tasks])[1]
+    r2.task_docs_only = lambda s, t: False
+    with contextlib.redirect_stdout(io.StringIO()):
+        ths = [threading.Thread(target=r2.merge_task, args=(dict(cfg, merge_gather_s=4), st, {"id": k})) for k in "AB"]
+        ths[0].start()
+        time.sleep(1.5)
+        ths[1].start()
+        for th in ths:
+            th.join(20)
+    assert trains == [["A", "B"]] and not r2.MERGE_ARRIVED and not r2.MERGE_LOCK.locked(), trains
+    st["tasks"]["B"]["status"], t0 = "doing", time.time()
+    with contextlib.redirect_stdout(io.StringIO()):
+        r2.merge_task(dict(cfg, merge_gather_s=30), st, {"id": "A"})
+    assert trains[1:] == [["A"]] and time.time() - t0 < 10, "a lone merge waited although nobody could join it"
+
+
+@test
+def T123_after_a_failed_merge_run_its_red_files_run_first_and_a_pass_still_needs_the_whole_set():
+    c = Ctx("t123", [task("A", tests="")], {"A.builder": [W("bad.txt"), W("more.txt"), W("fixed.txt")]}, merge_quick_marker="not slow")
+    with open(os.path.join(c.main, "tests", "test_full_only.py"), "w", newline="\n") as f:
+        f.write("import os\ndef test_no_bad():\n    assert os.path.exists('fixed.txt') or not os.path.exists('bad.txt')\n")
+    slow_suite(c, 1)
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "suite")
+    c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.state()["A"]["status"] == "needs_human" and c.state()["A"]["merge_red"] == ["tests/test_full_only.py"], c.state()["A"]
+    assert suite_runs(c) == 1, f"the second merge failed on the red file alone, without the whole set: {suite_runs(c)}"
+    card = c.state()["A"]["decision_card"]["recommendation"]
+    assert "affected suite" in card and "full suite" in card, f"the card must also name the last whole run: {card}"
+    assert "bad.txt" not in c.on_main()
+    c.run("reopen", "A", "--note", "fix it")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.st() == {"A": "done"} and c.state()["A"]["merge_red"] == [], (c.st(), out[-900:])
+    assert "failed last time run first: tests/test_full_only.py" in out, out[-900:]
+    assert suite_runs(c) == 2, f"a pass of the red file must not replace the whole set: {suite_runs(c)}"
+
+
+@test
+def T124_a_restart_frees_the_branches_the_killed_run_left_in_its_slots():
+    # 12-23: tasks sent to another slot than before the crash parked as "Worktree error" (w1, w3, w4).
+    c = Ctx("t124", [task("A"), task("B")], {"A.builder": [W("a.txt")], "B.builder": [W("b.txt")]})
+    for i, k in ((1, "B"), (2, "A")):       # the other way round than the dispatch gives them out
+        wt = os.path.join(c.root, "wt2", f"w{i}")
+        git(c.main, "worktree", "add", "-q", "-b", f"run2/{k}", wt, "main")
+        open(os.path.join(wt, f"left_{k}.txt"), "w").write("not committed when the run died\n")
+    rc, out = c.run("run", "--workers", "2")
+    assert c.st() == {"A": "done", "B": "done"}, (c.st(), out[-900:])
+    assert "restart: w1 let go of run2/B" in out and "restart: w2 let go of run2/A" in out, out[-900:]
+    assert {"left_A.txt", "left_B.txt"} <= c.on_main(), "uncommitted work of the killed session was lost"
+
+
+@test
+def T125_needs_sw_none_frees_the_lane_at_the_reload_and_nothing_else_changes():
+    # 12-23: CAM-FLOW was changed to needs_sw none while it ran and held SolidWorks 20 minutes more.
+    r2, _ = fast_unit("t125")
+    r2.QUEUE_PATH = os.path.join(r2.MAIN, "QUEUE.json")
+    a = task("A", needs_sw=True)
+    st = r2.with_tasks({}, [a])
+    st["tasks"]["A"]["status"] = "doing"
+    active = {"A": (None, "w1")}
+    Q = dict(r2.index_queue([a]), latest=None)
+    assert r2.sw_users(Q["tasks"], st, active) == ["A"]
+    Q["latest"] = [dict(a, needs_sw=False, title="new title")]
+    r2.adopt_queue(st, Q, active)
+    assert r2.sw_users(Q["tasks"], st, active) == [] and Q["tmap"]["A"]["title"] == "task A", Q["tmap"]["A"]
+    assert a["needs_sw"] is True, "the running session keeps its own definition: the CAD checks after it still run"
+    Q = dict(r2.index_queue([dict(a, needs_sw=False)]), latest=[a])
+    r2.adopt_queue(st, Q, active)
+    assert r2.sw_users(Q["tasks"], st, active) == [], "a lane is never taken in the middle of a session"
+
+
+@test
+def T126_a_hold_for_a_task_not_in_the_queue_yet_is_kept_until_it_arrives():
+    c = Ctx("t126", [task("A")], {"A.builder": [W("a.txt")], "NEW.builder": [W("new.txt")]})
+    rc, out = c.run("hold", "NEW", "--note", "wait for me")
+    assert rc == 0 and "not in QUEUE.json yet" in out, out
+    rc, out = c.run("done", "NEW")
+    assert rc == 1 and "Unknown task" in out, "only a hold or a release may come early"
+    c.run("run", "--workers", "1")                      # a whole run without it: still kept
+    c.set_queue([task("A"), task("NEW")])
+    rc, out = c.run("run", "--workers", "1")
+    assert c.st() == {"A": "done", "NEW": "todo"} and c.state()["NEW"]["held"], (c.st(), out[-600:])
+    c.run("release", "NEW")
+    c.run("run", "--workers", "1")
+    assert c.st()["NEW"] == "done", c.st()
+
+
+@test
+def T127_winder_starts_nothing_on_low_memory_and_tries_a_clean_copy_once():
+    import importlib.util
+    from types import SimpleNamespace
+    spec = importlib.util.spec_from_file_location("ws_t127", os.path.join(KIT, "coord", "winder_suite.py"))
+    ws = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ws)
+    assert not ws.may_start(0, 3, 2.0, 4.0), "the first file started whatever the memory"
+    assert ws.may_start(0, 3, 6.0, 4.0) and ws.may_start(2, 3, 6.0, 4.0) and not ws.may_start(3, 3, 60.0, 4.0)
+    root = os.path.join(BASE, "t127")
+    ws.REPO_W, ws.REPO_CLEAN = os.path.join(root, "repo"), os.path.join(root, "repo_clean")
+    os.makedirs(ws.REPO_W)
+    g = lambda where, *a: sh(["git", "-C", where, *a], root)
+    git(ws.REPO_W, "init", "-q", "-b", "main", ".")
+    git(ws.REPO_W, "-c", "user.name=s", "-c", "user.email=s@example.invalid", "commit", "-q", "--allow-empty", "-m", "one")
+    sha = git(ws.REPO_W, "rev-parse", "HEAD")
+    assert ws.check_out(g, sha) == (ws.REPO_W, "")
+    open(os.path.join(ws.REPO_W, ".git", "index.lock"), "w").close()        # what a killed git leaves behind
+    for _ in range(2):              # made the first time, reused the second
+        assert ws.check_out(g, sha) == (ws.REPO_CLEAN, ""), ws.check_out(g, sha)
+    assert git(ws.REPO_CLEAN, "rev-parse", "HEAD") == sha
+    where, why = ws.check_out(g, "0" * 40)
+    assert where == "" and "clean copy" in why, why
+
+
+@test
+def T128_the_selftest_leaves_no_process_and_no_zip_in_the_real_backup_folder():
+    c = Ctx("t128", [], {})
+    assert os.path.normcase(c.settings["cad_backup_dir"]).startswith(os.path.normcase(BASE))
+    if os.name != "nt":
+        return
+    code = ("import importlib.util, subprocess, sys\n"
+            f"s = importlib.util.spec_from_file_location('st', {os.path.abspath(__file__)!r}); m = importlib.util.module_from_spec(s)\n"
+            "s.loader.exec_module(m); job = m.contain(); assert job\n"
+            "p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(120)'], creationflags=subprocess.CREATE_NEW_PROCESS_GROUP,\n"
+            "                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
+            "print(p.pid, flush=True); sys.exit(7)\n")
+    p = sh([PY, "-c", code], BASE, timeout=60)
+    assert p.returncode == 7, (p.returncode, p.stderr[-400:])
+    assert wait_for(lambda: not alive(int(p.stdout.split()[-1])), 10), "a child outlived the selftest"
+
+
+@test
+def T129_the_queue_lint_finds_a_key_written_twice_and_a_folder_given_as_a_test():
+    root = os.path.join(BASE, "t129")
+    os.makedirs(os.path.join(root, "tests"))
+    open(os.path.join(root, "tests", "test_ok.py"), "w").write("")
+    q = os.path.join(root, "QUEUE.json")
+
+    def lint(text: str) -> tuple[int, str]:
+        open(q, "w").write(text)
+        p = sh([PY, os.path.join(KIT, "coord", "queue_lint.py"), "--queue", q, "--root", root, "--state", "none"], root)
+        return p.returncode, p.stdout + p.stderr
+    one = lambda t: json.dumps({"settings": {}, "tasks": [task("A", tests=t)]})
+    assert lint(one("tests/test_ok.py"))[0] == 0, lint(one("tests/test_ok.py"))
+    rc, out = lint(one("tests/test_ok.py").replace('"settings": {}', '"settings": {"workers_live": 3, "workers_live": 4}'))
+    assert rc == 1 and 'duplicate_key: "workers_live"' in out, out
+    rc, out = lint(one("tests/test_ok.py").replace('"tier": 2', '"tier": 2, "tier": 3'))
+    assert rc == 1 and 'duplicate_key: "tier"' in out and "(task A)" in out, out
+    for folder in ("tests", "tests/"):
+        rc, out = lint(one("tests/test_ok.py " + folder))
+        assert rc == 1 and "tests_folder: A" in out, out
+
+
+@test
+def T130_a_restart_leaves_a_slot_whose_session_is_alive_or_whose_files_cannot_be_committed():
+    # freeing the branch of a session that outlived run2.py would let a second one build the same task beside it
+    r2, d = fast_unit("t130")
+    r2.WT_DIR = os.path.join(d, "wt2")
+    git(r2.MAIN, "init", "-q", "-b", "main", ".")
+    git(r2.MAIN, "config", "user.name", "s"); git(r2.MAIN, "config", "user.email", "s@example.invalid")
+    git(r2.MAIN, "commit", "-q", "--allow-empty", "-m", "one")
+    wt = {i: os.path.join(r2.WT_DIR, f"w{i}") for i in (1, 2, 3)}
+    for i, p in wt.items():
+        git(r2.MAIN, "worktree", "add", "-q", "-b", f"run2/T{i}", p, "main")
+        open(os.path.join(p, "left.txt"), "w").write("not committed\n")
+    lock = os.path.join(r2.MAIN, ".git", "worktrees", "w2", "index.lock")
+    open(lock, "w").close()                                 # what a killed git leaves behind
+    fake = os.path.join(d, "fake_claude.py")
+    open(fake, "w").write("import time; time.sleep(120)\n")
+    p = subprocess.Popen([PY, fake], cwd=wt[1], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        assert wait_for(lambda: r2.slot_sessions().get("w1"), 30), "the live session was not seen"
+        out = r2.free_old_slots(True)
+        assert p.poll() is None, "a live session was killed"
+    finally:
+        subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True) if os.name == "nt" else p.kill()
+        p.wait(30)
+    on = {i: git(w, "rev-parse", "--abbrev-ref", "HEAD") for i, w in wt.items()}
+    assert on == {1: "run2/T1", 2: "run2/T2", 3: "HEAD"}, (on, out)
+    assert "still alive" in out[0] and "could not be committed" in out[1] and out[2] == "w3 let go of run2/T3", out
+    assert all(os.path.isfile(os.path.join(wt[i], "left.txt")) for i in (1, 2)), "uncommitted work was touched"
+    assert "left.txt" in git(r2.MAIN, "ls-tree", "--name-only", "run2/T3"), "uncommitted work was lost"
+
+
+@test
+def T131_a_run_killed_from_outside_is_named_and_not_blamed_on_the_test():
+    c = Ctx("t131", [task("A")], {})
+    open(os.path.join(c.main, "run2", "run2.py"), "w").write("import os; os._exit(143)\n")
+    try:
+        c.run("run")
+    except RuntimeError as exc:
+        assert "killed from outside" in str(exc), exc
+        return
+    raise AssertionError("a run2.py that was killed passed for one that ended")
+
+
+@test
+def T132_the_number_of_the_shell_that_started_a_run_is_not_given_out_again():
+    # Git Bash kills a tree by parent number alone; the run's own parent ends at once, so its number must stay taken
+    if os.name != "nt":
+        return
+    import ctypes
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.OpenProcess.restype = ctypes.c_void_p
+    k.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+    k.CloseHandle.argtypes = [ctypes.c_void_p]
+
+    def taken(pid: int) -> bool:        # the ended process still exists for Windows: somebody holds a handle on it
+        h = k.OpenProcess(0x1000, 0, pid)
+        if h:
+            k.CloseHandle(h)
+        return bool(h)
+    root = os.path.join(BASE, "t132")
+    os.makedirs(root)
+    hold = os.path.join(KIT, "coord", "hold_parent.ps1")
+    for n, line in enumerate((f". '{hold}'; Hold-Parent", "'nothing held'")):
+        said = os.path.join(root, f"said{n}.txt")
+        child = os.path.join(root, f"child{n}.ps1")
+        open(child, "w").write(f"{line} | Out-File -Encoding ascii '{said}.tmp'\nMove-Item '{said}.tmp' '{said}'\nStart-Sleep 60\n")
+        # the starting shell: starts the child detached, waits until it has had its say, and ends
+        code = ("import os, subprocess, sys, time\n"
+                f"p = subprocess.Popen(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', {child!r}], creationflags=0x08000000,\n"
+                "                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
+                f"while not os.path.exists({said!r}): time.sleep(0.2)\n"
+                "print(os.getpid(), p.pid, flush=True)\n")
+        out = sh([getattr(sys, "_base_executable", PY), "-c", code], root, timeout=120).stdout.split()
+        parent, pid = int(out[0]), int(out[1])
+        try:
+            time.sleep(1)
+            assert taken(parent) == (n == 0), (n, open(said).read())
+            assert n or f"parent {parent} held" in open(said).read(), open(said).read()
+        finally:
+            subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
+
+
 def main() -> int:
+    job = contain()         # noqa: F841 - held open until this process ends
+    for k in [k for k in os.environ if k.startswith("PX2_")]:       # started from a worker session, it would inherit
+        del os.environ[k]                                           # the live run's settings (T75 failed on one)
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
     for fn in TESTS:

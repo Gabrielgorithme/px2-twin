@@ -90,6 +90,7 @@ MERGE_LOCK = threading.Lock()
 MERGE_WAIT: dict[str, dict] = {}    # audited tasks whose thread waits for the merge worktree, oldest first (merge train)
 MERGE_WAIT_LOCK = threading.Lock()
 MERGE_NOW: dict = {}                # the train in the merge worktree right now, for live.json
+MERGE_ARRIVED: dict = {}            # {task id: when it began to wait for the merge worktree}, for gather_left
 MERGE_FRONT: list[str] = []         # tasks put off by a train ("waits for the next train"): first in the next one
 TARGETED_SKIPPED: set[str] = set()  # tasks of the train in progress whose targeted run at merge was skipped (same base)
 PREWARM: dict = {}                  # post-merge twin pre-warm: {"running": sha, "next": main's newest sha after it}
@@ -114,6 +115,9 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "targeted_timeout_s": 900, "suite_timeout_s": 2400, "suite_shards": 4, "suite_shard_threads": 0,
             "suite_shards_max": 0, "suite_shard_commit_gb": 2.0, "suite_commit_reserve_gb": 6.0,
             "suite_shard_ram_gb": 1.0, "suite_ram_reserve_gb": 1.0, "merge_train_max": 4,
+            # before a train leaves, wait until the oldest waiting task has waited this long, so tasks that become ready
+            # within a couple of minutes share one test run; never when one is urgent (RANK) or the train is full; 0 = off
+            "merge_gather_s": 120,
             "suite_twin_cache": True, "suite_fresh_builds": True, "targeted_shared_builds": False,
             "full_suite_every": 1, "max_pre_audit_fails": 3,
             "max_audit_rounds": 2, "infra_retries": 6, "infra_retry_wait_s": 120, "rate_limit_max_wait_s": 18000,
@@ -236,6 +240,9 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "sw_exe": r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe",
             "sw_python": r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe",
             "sw_start_timeout_s": 240,
+            # SolidWorks not answering within sw_start_timeout_s gets one more wait of this length before the task is
+            # parked (12-23 18:05: it answered just after the limit); 0 = park at once
+            "sw_start_again_s": 240,
             "sw_max_mem_gb": 6.0,
             # Run 3 time limits (coordinator 12-08). Run 2 killed 30 % of worker hours at a hard 90 min, mostly while
             # the agent waited on a solve it would have used. Now: task_timeout_s / audit_timeout_s are the budgets
@@ -1292,6 +1299,7 @@ def pending_inbox() -> list[str]:
 
 
 INBOX_MAX_AGE_S = 24 * 3600
+EARLY_HOLD_MAX_AGE_S = 7 * 24 * 3600     # a hold for a task that never came (a typing error) is not kept for ever
 
 
 def drop_order(path: str, name: str, why: str) -> str:
@@ -1323,6 +1331,11 @@ def apply_inbox(st: dict, known: set | None = None, loaded_ts: float = 0.0) -> l
             seen.append(drop_order(path, name, "not an order"))
             continue
         cur = st["tasks"].get(c.get("task"))
+        early = c.get("cmd") in IMMEDIATE and c.get("task") not in (known if known is not None else st["tasks"])
+        if early:       # a hold (or its release) given before the task is in the queue: kept until it arrives
+            if time.time() - given > EARLY_HOLD_MAX_AGE_S:
+                seen.append(drop_order(path, name, "its task did not arrive within 7 days"))
+            continue
         if known is not None and c.get("task") not in known and given < loaded_ts:
             seen.append(drop_order(path, name, f"task {c.get('task')} is not in QUEUE.json"))
             continue
@@ -2745,7 +2758,9 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     def one(i: int) -> None:
         ts = time.time()
         rc_i, o, e, fl = run_proc([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "junit_family=xunit1", *mk,
-                                   f"--junitxml={os.path.join(xdir, f'shard{i}.xml')}", *shards[i]], cwd,
+                                   f"--junitxml={os.path.join(xdir, f'shard{i}.xml')}",
+                                   # its own temp folder: another pytest session on this PC removed a shard's mid-test (12-24)
+                                   f"--basetemp={os.path.join(xdir, f't{i}')}", *shards[i]], cwd,
                                   max(deadline - time.time(), 1), env, extend=progress_watch(
                                       settings, f"suite shard {i + 1}/{len(shards)} in {os.path.basename(os.path.normpath(cwd))}",
                                       cwd, shards[i]), low_priority=low_priority, abort=abort)
@@ -2858,6 +2873,8 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = 
         except OSError:
             pass
     try:
+        for i in range(n):            # the shards' own temp folders, made by run_suite_sharded in this fresh folder
+            shutil.rmtree(os.path.join(xdir, f"t{i}"), ignore_errors=True)
         os.rmdir(xdir)
     except OSError:
         pass
@@ -2931,6 +2948,57 @@ def prepare_worktree(wt: str, branch: str, seed: str = "") -> tuple[bool, str]:
     return rc == 0, out
 
 
+def free_old_slots(sweep: bool) -> list[str]:
+    """At the start of a run: every worker slot still on a task's branch (the last run was killed) lets go of it, its
+    uncommitted files committed there first. Otherwise git refuses that branch to any other slot and the task parks as
+    "Worktree error" (12-23, w1, w3 and w4). What the dead run left running in the slot is stopped first. Two slots
+    are left as they are, and said: one whose agent session outlived the run (freeing its branch would let a second
+    session build the same task next to it), and one whose files could not be committed."""
+    out = []
+    alive = slot_sessions()
+    for wt in sorted(glob.glob(os.path.join(WT_DIR, "w*"))):
+        if not re.fullmatch(r"w\d+", os.path.basename(wt)) or not os.path.isdir(wt):
+            continue
+        branch = git_out(wt, "rev-parse", "--abbrev-ref", "HEAD")[1].strip()
+        if not branch.startswith("run2/"):
+            continue
+        name = os.path.basename(wt)
+        if alive.get(name):
+            out.append(f"{name} keeps {branch}: a session of the last run is still alive in it (pid "
+                       f"{', '.join(map(str, alive[name]))}); look at it before that task is built again")
+            continue
+        if sweep:
+            sweep_slot(wt)
+        save_interrupted(wt, "after a restart")
+        if [ln for ln in dirty(wt).splitlines() if not ln.startswith(("warning:", "hint:"))]:
+            out.append(f"{name} keeps {branch}: its uncommitted files could not be committed (a git lock, an open file?)")
+            continue
+        rc, why = git_out(wt, "checkout", "--detach")
+        out.append(f"{name} let go of {branch}" if rc == 0 else f"{name} could not let go of {branch}: {why[-200:]}")
+    return out
+
+
+def slot_sessions() -> dict[str, list[int]]:
+    """{"w3": [pids]} of the live agent sessions (claude) whose working folder is a worker slot or under it, from one
+    process scan; {} when psutil is missing."""
+    out: dict[str, list[int]] = {}
+    try:
+        import psutil
+        base = os.path.normcase(os.path.abspath(WT_DIR)) + os.sep
+        for pr in psutil.process_iter():
+            try:
+                here = os.path.normcase(os.path.abspath(pr.cwd() or os.sep))
+                slot = here[len(base):].split(os.sep)[0] if here.startswith(base) else ""
+                # the program itself, not a shell that only names a path under .claude (every shell of a session does)
+                if re.fullmatch(r"w\d+", slot) and any("claude" in os.path.basename(a).lower() for a in pr.cmdline()[:2]):
+                    out.setdefault(slot, []).append(pr.pid)
+            except Exception:
+                continue        # gone, or not ours to read
+    except Exception:
+        return {}
+    return out
+
+
 def release_worktree(wt: str, label: str) -> None:
     if os.path.isdir(wt):
         save_interrupted(wt, f"after {label}")
@@ -3002,6 +3070,21 @@ def cad_lock_files(cad_dir: str) -> list[str]:
     return locks
 
 
+# RevisionNumber is a method with pywin32's generated wrappers and a plain string without them (its cache index in
+# %TEMP%\gen_py was emptied 12-23 16:34): the call then failed and a healthy SolidWorks was killed twice.
+SW_PROBE = ("import win32com.client; r = win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber; "
+            "print(r() if callable(r) else r)")
+
+
+def sw_gone() -> bool:
+    """No SLDWORKS.exe on this PC. False when that cannot be told: a second SolidWorks is never started on a doubt."""
+    try:
+        p = subprocess.run(["tasklist", "/FI", "IMAGENAME eq SLDWORKS.exe", "/NH"], capture_output=True, text=True, timeout=15)
+    except Exception:
+        return False
+    return p.returncode == 0 and bool((p.stdout or "").strip()) and "sldworks" not in p.stdout.lower()
+
+
 def ensure_solidworks(settings: dict) -> tuple[bool, str]:
     """Ensure SolidWorks is open, answering COM, and within sw_max_mem_gb before a needs_sw build or audit.
 
@@ -3010,7 +3093,7 @@ def ensure_solidworks(settings: dict) -> tuple[bool, str]:
     sw_py = settings.get("sw_python") or r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe"
     sw_exe = settings.get("sw_exe") or r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe"
     max_gb = float(settings.get("sw_max_mem_gb") or 0)
-    probe = [sw_py, "-c", "import win32com.client; print(win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber())"]
+    probe = [sw_py, "-c", SW_PROBE]
     com_rev = ""
     try:
         p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
@@ -3083,19 +3166,27 @@ def ensure_solidworks(settings: dict) -> tuple[bool, str]:
     time.sleep(3)
     flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
     subprocess.Popen([sw_exe], creationflags=flags)
-    deadline = time.time() + float(settings.get("sw_start_timeout_s", 240))
-    while time.time() < deadline:
-        if os.path.exists(STOP_NOW):
-            return False, "Interrupted by STOP_NOW while waiting for SolidWorks"
-        try:
-            p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
-            if p.returncode == 0 and p.stdout.strip():
-                say(f"SolidWorks COM ready (rev {p.stdout.strip()})")
-                return True, p.stdout.strip()
-        except Exception:
-            pass
-        time.sleep(5)
-    return False, "SolidWorks did not register COM within timeout"
+    first, again = float(settings.get("sw_start_timeout_s", 240)), float(settings.get("sw_start_again_s") or 0)
+    for n, wait_s in enumerate((first, again)):
+        deadline = time.time() + wait_s
+        while time.time() < deadline:
+            if os.path.exists(STOP_NOW):
+                return False, "Interrupted by STOP_NOW while waiting for SolidWorks"
+            try:
+                p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
+                if p.returncode == 0 and p.stdout.strip():
+                    say(f"SolidWorks COM ready (rev {p.stdout.strip()})")
+                    return True, p.stdout.strip()
+            except Exception:
+                pass
+            time.sleep(5)
+        if n == 0 and again > 0:       # never a kill here: it may be seconds from ready
+            gone = sw_gone()
+            say(f"SolidWorks did not answer within {first:.0f} s: " + ("it is gone, started once more" if gone else "it still runs")
+                + f", waiting up to {again:.0f} s more before the task is parked")
+            if gone:
+                subprocess.Popen([sw_exe], creationflags=flags)
+    return False, f"SolidWorks did not register COM within {first + again:.0f} s"
 
 
 def drop_stray_facts(settings: dict, wt: str, tid: str, branch: str) -> list[str]:
@@ -3328,6 +3419,27 @@ def pick_train(waiting: list[dict], front: list[str], n: int, docs_only) -> list
     if docs_only(order[0]):
         return [order[0]]
     return [order[0]] + [t for t in order[1:] if not docs_only(t)][:max(n, 1) - 1]
+
+
+def gather_left(waiting: list[dict], arrived: dict[str, float], settings: dict, now: float, docs_only) -> float:
+    """Seconds a train should still wait for others to join (pure; 0 = go). Only when pick_train would group what
+    comes: an urgent task or a docs-only one at the front goes alone, so it never waits."""
+    gather, n = float(settings.get("merge_gather_s") or 0), int(settings.get("merge_train_max") or 1)
+    if gather <= 0 or n <= 1 or not waiting or len(waiting) >= n:
+        return 0.0
+    left = gather - (now - min(arrived.get(t["id"], 0.0) for t in waiting))
+    if left <= 0 or any(RANK.get(t["id"], (0, 0)) > (0, 0) for t in waiting) or docs_only(waiting[0]):
+        return 0.0
+    return left
+
+
+def may_join(st: dict, waiting: list[dict], now: float, gather: float) -> list[str]:
+    """The tasks that could still join a train within the gathering time: being tested or audited now, or already in
+    the merge queue. None of them: a train that waits would only lose the time (pure)."""
+    here = {t["id"] for t in waiting}
+    return [k for k, ts in list(st["tasks"].items()) if k not in here and not ts.get("held")
+            and (ts.get("status") in ("testing", "auditing", "merge_queue")
+                 or ts.get("status") == "merge_retry" and float(ts.get("retry_after") or 0) <= now + gather)]
 
 
 def light_merge_decision(patterns: list[str], changes: dict[str, list[tuple[str, str]]]) -> tuple[bool, str]:
@@ -3600,7 +3712,9 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
     tid = task["id"]
     with MERGE_WAIT_LOCK:
         MERGE_WAIT[tid] = task
+        MERGE_ARRIVED[tid] = time.time()
     t_wait = time.time()
+    gathering = False
     try:
         while not MERGE_LOCK.acquire(timeout=1):
             # Settled by a train of the thread that holds the lock, or held: leave now. Until 12-22 the thread stayed
@@ -3617,6 +3731,16 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
                     if tid not in MERGE_WAIT:       # settled by the thread that drove its train, or held meanwhile
                         return
                     waiting, front = list(MERGE_WAIT.values()), list(MERGE_FRONT)
+                left, now = 0.0, time.time()
+                if not front and may_join(st, waiting, now, float(settings.get("merge_gather_s") or 0)):
+                    left = gather_left(waiting, MERGE_ARRIVED, settings, now, lambda t: task_docs_only(st, t))
+                if left > 0 and not (os.path.exists(STOP) or os.path.exists(STOP_NOW)):
+                    if not gathering:
+                        say(f"{tid}: waiting up to {left:.0f} s for others to share its merge")
+                    gathering = True
+                    time.sleep(min(left, 1.0))
+                    continue        # a hold, an urgent task or a full train ends the wait within a second
+                gathering = False
                 train = pick_train(waiting, front, int(settings.get("merge_train_max") or 1),
                                    lambda t: task_docs_only(st, t))
                 try:
@@ -3635,8 +3759,15 @@ def merge_task(settings: dict, st: dict, task: dict) -> None:
     finally:
         with MERGE_WAIT_LOCK:
             MERGE_WAIT.pop(tid, None)
+            MERGE_ARRIVED.pop(tid, None)
             if tid in MERGE_FRONT:
                 MERGE_FRONT.remove(tid)
+
+
+def last_red(st: dict, ids: list[str]) -> list[str]:
+    """The test files that failed the last merge run of these tasks and are in the merge worktree, sorted."""
+    return sorted({f for k in ids for f in st["tasks"][k].get("merge_red") or []
+                   if os.path.isfile(os.path.join(MERGE_WT, *f.split("/")))})
 
 
 def merge_failed(st: dict, tid: str, what: str, tail: str, train_note: str = "") -> None:
@@ -3851,19 +3982,32 @@ def clear_main_red(st: dict, files: list[str], sha: str) -> None:
     write_main_red(st)
 
 
-def bg_red_recheck(settings: dict, st: dict, sha: str, due: list[str]) -> str:
+def nightly_files(settings: dict) -> set[str]:
+    """Test files with a nightly-only test (tests/nightly_tests.txt), when the run leaves those out by day: a pass
+    without them does not clear such a file (12-25: test_perf went green 2 min after its red, its test skipped)."""
+    if not settings.get("nightly_marker"):
+        return set()
+    try:
+        with open(os.path.join(FULL_WT, "tests", "nightly_tests.txt"), encoding="utf-8") as fh:
+            return {ln.split("::")[0].split("#")[0].strip() for ln in fh if ln.strip() and not ln.startswith("#")}
+    except OSError:
+        return set()
+
+
+def bg_red_recheck(settings: dict, st: dict, sha: str, due: list[str], abort: threading.Event | None = None) -> str:
     """Main moved since these red files were judged: they alone run on it (FULL_WT, TEST_LOCK held) before the cycle
     goes on. A file that passes is off the red list; one that fails (or a run that ends otherwise) stays red, judged
-    at `sha`, and is not run again until main moves again."""
+    at `sha`, and is not run again until main moves again. `abort` (a merge or a test run waits): the re-check stops and
+    judges nothing, so the files stay due (12-23: a slow red file held every merge up for 28 min)."""
     here = [f for f in due if os.path.isfile(os.path.join(FULL_WT, *f.split("/")))]
     cyc = st.get("full_bg") or {}
     BG_FULL.update(sha=sha[:10], files=len(here), left=len(cyc.get("todo") or []), of=cyc.get("n", 0), since=now_iso(),
                    recheck=True)
     failed: list[str] = []
     res, _, _ = ("pass", 0.0, "") if not here else run_tests(
-        settings, FULL_WT, None, settings["suite_timeout_s"], failed, only_files=here, lock_held=True)
+        dict(settings, _run_nightly=bool(nightly_files(settings) & set(here))), FULL_WT, None, settings["suite_timeout_s"], failed, only_files=here, lock_held=True, abort=abort)
     if res == "stopped":
-        return "stopped"
+        return "busy" if abort is not None and abort.is_set() and not os.path.exists(STOP_NOW) else "stopped"
     still = [] if res == "pass" else [f for f in (failed or here) if f in here] if res == "fail" else here
     if still:
         with STATE_LOCK:
@@ -4422,8 +4566,10 @@ def bg_full_step(settings: dict, st: dict) -> str:
         times = load_suite_times()
         at = st.get("main_red_at") or {}
         due = [f for f in (st.get("main_red") or []) if at.get(f) != sha]
+        if due and not pc_idle(st):     # a file with nightly-only tests is judged with them, on an idle PC
+            due = [f for f in due if f not in nightly_files(settings)]
         if cyc.get("todo") and due:     # main moved since they were judged: the red files first (a new cycle starts with them)
-            return bg_red_recheck(settings, st, sha, due)
+            return bg_red_recheck(settings, st, sha, due, abort)
         if settle:
             r = settle_step(settings, st, settle, sha, abort, low)
             return "busy" if r == "yield" else r
@@ -4497,7 +4643,9 @@ def bg_full_step(settings: dict, st: dict) -> str:
             say(f"background full suite: {what} ended '{res}' twice; left out of this cycle: {', '.join(chunk) or what}")
             cyc["red"] = sorted(set(cyc["red"]) | ({f"{f} ({res})" for f in chunk} or {f"{what} ({res})"}))
         cyc.pop("tries", None)
-        back = [f for f in (st.get("main_red") or []) if f in (here or []) and f not in still and res in ("pass", "fail")]
+        nf = nightly_files(settings)        # judged by the run that runs their nightly-only tests, not by a day's chunk
+        judged = (nf if not any(f.startswith("(") for f in still) else set()) if here is None else set(here) - nf
+        back = [f for f in (st.get("main_red") or []) if f in judged and f not in still and res in ("pass", "fail")]
         if back:
             clear_main_red(st, back, sha)
         cyc["todo"] = [f for f in cyc["todo"] if f not in chunk]
@@ -4640,7 +4788,26 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
     res, suite_s, tail, failed_files = "pass", 0.0, "", []
     light, affected_ran, browser_skipped, complete_full = False, False, False, False
     smoke_on, post_files = False, []      # post_files: the affected files whose slow tests run right after the merge
-    if need_full or affected_on:
+    # The files that failed these tasks' last merge run go first, alone: still red, the whole set is not run to learn it
+    # again. A pass (or a file red on main too) only lets the whole set start: a merge still has to pass all of it.
+    first, first_red = last_red(st, ids) if need_full or affected_on else [], False
+    if first:
+        say(f"{', '.join(ids)}: the {len(first)} test file(s) that failed last time run first: {' '.join(first[:8])}")
+        MERGE_NOW["phase"] = "the tests that failed last time"
+        res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"], failed_files, only_files=first,
+                                       marker=merge_quick_expr(settings, False)[0] if quick else "")    # as the whole set
+        if res == "fail" and failed_files and settings.get("merge_quick_marker"):
+            on_main = red_on_main(settings, failed_files)
+            git_out(MERGE_WT, "checkout", "-f", "--detach", sha)
+            if on_main:
+                note_main_red(st, on_main, ids)
+                failed_files[:] = [f for f in failed_files if f not in on_main]
+                res = "fail" if failed_files else "pass"
+        first_red = res == "fail"
+        if res == "pass":
+            failed_files.clear()
+            tail = ""
+    if res == "pass" and (need_full or affected_on):
         # Light merge: the train only adds docs and CAD paperwork, so the tests that read those replace the full suite.
         # Same verdicts as the full suite: a failure goes to rework (or, in a train, to the search for the culprit,
         # which with no failing file list falls back to the first task alone), a timeout is not judged.
@@ -4695,9 +4862,9 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
                 MERGE_NOW["phase"] = "full suite"
                 res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"],
                                                failed_files, exclude_pats=exclude_pats, marker=quick)
-    what = "light merge tests" if light else ("affected tests" if affected_ran else "full suite")
+    what = "the tests that failed last time" if first_red else "light merge tests" if light else ("affected tests" if affected_ran else "full suite")
     red: list[str] = []
-    if res == "fail" and failed_files and settings.get("merge_quick_marker"):
+    if res == "fail" and failed_files and settings.get("merge_quick_marker") and not first_red:
         # Quick runs leave slow tests out, so main can turn red unseen and the next full run would blame whoever is
         # in that train. The failing files are run on main alone first: those red there are not this train's fault.
         MERGE_NOW["phase"] = "checking whether main is already red"
@@ -4713,7 +4880,16 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         if s_res != "pass":
             res, what, tail = s_res, "browser smoke tests", f"{tail}\n{s_tail}"
             failed_files[:] = s_files
+    if res == "fail":
+        # the whole run's own summary line is kept, and said again when only its red files ran: they are not all it tested
+        whole = [st["tasks"][k].get("merge_red_run") or "" for k in ids] if first_red else (TEST_SUMMARY_RX.findall(tail) or [""])[-1:]
+        whole = next((x for x in whole if x), "")
+        if first_red and whole:
+            tail += f"\nThe last whole run, before this one of its red files:\n{whole}"
+        # only on the task that is sent back: an innocent car would run the culprit's red files once more for nothing
+        red_note = dict(merge_red=list(failed_files)[:40], merge_red_run=whole[:300])
     if res == "fail" and len(cars) == 1:
+        update_task(st, ids[0], **red_note)
         merge_failed(st, ids[0], what, tail)
         return settled + ids
     if res == "fail":
@@ -4726,6 +4902,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         rest = [t for t, _ in cars if t["id"] != bad["id"]]
         say(f"merge train: the suite fails because of {bad['id']}; it goes back to rework, the others are tested again without it"
             + (f" ({', '.join(t['id'] for t in rest)}, no new arrival)" if rest else ""))
+        update_task(st, bad["id"], **red_note)
         merge_failed(st, bad["id"], what, tail,
                      (f"(Merge train: the failing test files pass on main with {', '.join(ahead)} and fail once your branch "
                       f"is added. {', '.join(ahead)} went ahead of you and may be on main by now: run `git merge main` on "
@@ -4762,7 +4939,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
                 except OSError:
                     pass
         for k in ids:
-            st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())
+            st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", merge_red=[], updated=now_iso())
         save_state_unlocked(st)
     git_out(MERGE_WT, "checkout", "-f", "--detach", "main")
     if post_files and bg_full and settings.get("post_merge_slow"):
@@ -5979,9 +6156,15 @@ def queue_mtime() -> float:
 
 def adopt_queue(st: dict, Q: dict, active: dict) -> None:
     """Work from the newest valid QUEUE.json. A running task keeps the definition its session started with; its new
-    definition is taken when the session ends. A task taken out of the file while it runs stays until it ends."""
+    definition is taken when the session ends. A task taken out of the file while it runs stays until it ends.
+    One field counts at once: needs_sw changed to "none" lets go of the SolidWorks lane (12-23: CAM-FLOW kept it 20
+    minutes). The session keeps its own definition, so the CAD checks after it still run."""
     cur = Q["tmap"]
-    tasks = [cur[t["id"]] if t["id"] in active and t["id"] in cur else t for t in Q["latest"]]
+
+    def running(t: dict) -> dict:
+        old = cur[t["id"]]
+        return dict(old, needs_sw=False) if old.get("needs_sw") and not t.get("needs_sw") else old
+    tasks = [running(t) if t["id"] in active and t["id"] in cur else t for t in Q["latest"]]
     ids = {t["id"] for t in tasks}
     tasks += [cur[k] for k in active if k not in ids and k in cur]
     with STATE_LOCK:
@@ -6022,6 +6205,9 @@ def reload_queue(st: dict, Q: dict, active: dict) -> str:
     adopt_queue(st, Q, active)
     msg = (f"QUEUE.json reloaded ({len(new)} tasks): added {', '.join(added) or 'none'}; "
            f"changed {', '.join(changed) or 'none'}; removed {', '.join(removed) or 'none'}")
+    freed = [t["id"] for t in new if t["id"] in active and old.get(t["id"], {}).get("needs_sw") and not t.get("needs_sw")]
+    if freed:
+        msg += f"; SolidWorks lane let go at once by {', '.join(freed)}"
     later = [k for k in changed + removed if k in active]
     if later:
         msg += f"; running now, so updated when their session ends: {', '.join(later)}"
@@ -6163,6 +6349,9 @@ def run_loop(args: argparse.Namespace) -> int:
         save_state_unlocked(st)
     for what in apply_inbox(st, {t["id"] for t in tasks}, q_read):
         say(what)
+    if not args.dry_run:
+        for what in free_old_slots(bool(settings.get("sweep_slots"))):
+            say("restart: " + what)
     start_workers = args.workers or settings["max_workers"]
     workers = live_workers(settings.get("workers_live"), start_workers)
     wts = [os.path.join(WT_DIR, f"w{i + 1}") for i in range(workers)]
@@ -6704,6 +6893,10 @@ def main() -> int:
         return 0
     if args.cmd in TASK_CMDS:
         tmap = {t["id"]: t for t in tasks}
+        if args.task_id not in tmap and args.cmd in IMMEDIATE and re.fullmatch(r"[A-Z0-9][A-Z0-9_.-]{0,63}", args.task_id):
+            post_cmd(args.cmd, args.task_id, args.note)
+            print(f"{args.task_id} is not in QUEUE.json yet: the {args.cmd} is kept and applies when it arrives (7 days at most).")
+            return 0
         if args.task_id not in tmap:
             print("Unknown task:", args.task_id)
             return 1

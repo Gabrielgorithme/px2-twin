@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -1951,6 +1952,14 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
     return True
 
 
+def _first_open(p: Path) -> None:
+    try:
+        with open(p, "rb"):
+            pass
+    except OSError:
+        pass   # the check itself says what is wrong with it
+
+
 def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, out_root: Path | None = None,
                force: bool = False, quiet: bool = False) -> dict:
     """Map every registered study in data/fe_fields/manifest.json from the FE cache onto the active twin mesh set.
@@ -1962,6 +1971,10 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
     loaded: dict[str, dict] = {}
     moving_cache: dict = {}
     exported, skipped = [], []
+    # On Windows the first open of a freshly written file waits (about 20 ms on a busy PC, probably the virus scanner):
+    # ~125 of them in a row were 2.5 to 3.3 s of a 0.2 s check (measured 12-23). Opened side by side here first.
+    with ThreadPoolExecutor(16) as pool:
+        list(pool.map(_first_open, [] if force else root.glob("*/*.json")))
     for entry in entries:
         # "twin_part" (TWIN-MESH, 12-14): the twin node the field goes on when the CAD renumbered the occurrence after
         # the solve (a suppressed instance shifts the #n of the ones after it). "part" stays the solve's name, and so

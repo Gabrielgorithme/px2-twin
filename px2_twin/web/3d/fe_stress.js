@@ -265,10 +265,20 @@ export function* feClosedSteps(geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) {
 }
 // The FE materials stay DoubleSide, so their shader programs (keyed on side) are the same with or without the cull and
 // whether or not a part is closed. A culled part's material turns to FrontSide only around its own draw call, once its
-// program exists: three.js reads side for the face-culling state after it has picked the program, and a front face
+// program is picked: three.js reads side for the face-culling state after it has picked the program, and a front face
 // shades the same in the DOUBLE_SIDED program (face direction +1).
+// PLAY-PROGRAMS (12-23): "picked" is __version === version, not "has a program". three picks the program again at a
+// material's first draw, even after renderer.compile (which does not note the version it compiled), and with FrontSide
+// set it built a second program of that mode there: up to 3 more, by whether the closed check had ended before the draw.
 function feCullBefore(renderer, scene, camera, geometry, object) {
-  if (this.userData.feCull && renderer.properties.get(this).currentProgram) { this.side = THREE.FrontSide; object.onAfterRender = feCullAfter; }
+  const p = renderer.properties.get(this);
+  if (this.userData.feCull && p.currentProgram && p.__version === this.version) { this.side = THREE.FrontSide; object.onAfterRender = feCullAfter; }
+}
+// renderer.compile for an FE mesh, noting the version as three's own draw does: the first draw takes this program and
+// skips the back faces already (the rim pixels of a double-sided first picture differ: fe_check.js 10c)
+function feCompile(R, mesh, cam, scene) {
+  R.compile(mesh, cam, scene);
+  R.properties.get(mesh.material).__version = mesh.material.version;
 }
 // TWIN-FE-TIME: dispose the FE materials whose switch changed (three.js keeps every program a material compiled until
 // dispose), then compile their new program at once, mesh by mesh with the scene's lights, so the next frame already has
@@ -280,7 +290,7 @@ function feRecompile(mats) {
   const drawn = new Set(ok ? [...mats].filter((m) => R.properties.get(m).currentProgram !== undefined) : []); // compiled before: re-made now
   for (const m of mats) m.dispose();
   if (!drawn.size) return;
-  scene.traverseVisible((o) => { if (o.isMesh && drawn.has(o.material) && R.properties.get(o.material).currentProgram === undefined) R.compile(o, cam, scene); });
+  scene.traverseVisible((o) => { if (o.isMesh && drawn.has(o.material) && R.properties.get(o.material).currentProgram === undefined) feCompile(R, o, cam, scene); });
 }
 function feCullAfter(renderer, scene, camera, geometry, material) {
   if (material && material.userData?.feStress) material.side = THREE.DoubleSide;
@@ -542,6 +552,16 @@ export function shownPeak(entry) {
   if (entry?.scaleInfo?.peak_pending) return { u: null, text: PEAK_PENDING };
   const u = typeof entry?.uLive === "number" ? entry.uLive : entry?.summary?.governing_peak?.twin_u;
   return { u, text: fmtU(u) };
+}
+
+// PLAY-SMALL-FAULTS: a limb whose long facets were halved (animate.js splitLimb) has vertices the field's file does not
+// know: each takes the mean of its two parents' values (the colour the flat facet had there)
+function splitField(u, split) {
+  if (!split || u.length !== split.n0) return u;
+  const { n0, pairs } = split, out = new Float32Array(n0 + pairs.length / 2);
+  out.set(u);
+  for (let j = 0; j < pairs.length; j += 2) out[n0 + j / 2] = (out[pairs[j]] + out[pairs[j + 1]]) / 2;
+  return out;
 }
 
 export class FEStressView {
@@ -850,6 +870,10 @@ export class FEStressView {
         if (vi >= 0 && vi < flags.length) flags[vi] = 1;
       }
     }
+    if (extra?.split) { // a new vertex is flagged where both its parents are
+      const { n0, pairs } = extra.split;
+      for (let j = 0; j < pairs.length; j += 2) if (flags[pairs[j]] === flags[pairs[j + 1]]) flags[n0 + j / 2] = flags[pairs[j]];
+    }
     for (let v = 0; v < u.length; v++) {
       if (!Number.isFinite(u[v])) {
         flags[v] = 3;
@@ -1156,10 +1180,11 @@ export class FEStressView {
       .then(async ([meta, buf]) => {
         if (!meta || !buf) return null;
         await slices.turn();
-        const u = decodeFloat16(buf);
+        const split = this.twinGeoms.get(summary.part)?.userData.limbSplit || null;
+        const u = splitField(decodeFloat16(buf), split);
         await slices.turn();
         const flags = new Uint8Array(u.length);
-        const rec = this._buildRecord(meta, u, flags, null, { isDmesh: false });
+        const rec = this._buildRecord(meta, u, flags, null, { isDmesh: false, split });
         await this._compiled(summary, rec, 1);
         this.data.set(summary.id, rec);
         this._attachBasis(summary, rec, summary.urls?.basis, u.length, "twin");
@@ -1415,6 +1440,41 @@ export class FEStressView {
     return m;
   }
 
+  // PLAY-SMALL-FAULTS (12-23): every shader program the catalogue's fields can need, built when the colours come on. Before,
+  // a field loaded ahead while its part showed another one was not compiled (_compiled looks at the shown field), so the
+  // risers' two-load field built px2-fe-2 at its first draw, which could be in a shot. One material per kind of field
+  // stays in this.mats, so its program is never freed. Again when a switch of the page changes the programs.
+  _warm(look) {
+    const V = typeof window !== "undefined" ? window.PX2V : null, R = V?.S?.looks?.renderer, scene = V?.S?.looks?.scene, cam = V?.camera;
+    if (!R?.compile || !R.properties || !scene || !cam) return;
+    const sig = [look, this.legendTrue, this.edgeAA, R.shadowMap?.enabled, scene.environment?.uuid].join("|");
+    if (this._warmFor?.parts === this.feParts && this._warmFor.sig === sig) return;
+    const now = (this._warmFor = { parts: this.feParts, sig });
+    const kinds = new Set(); // "mode|flat"
+    for (const p of this.feParts) {
+      for (const f of this.byPart[p.node] || []) {
+        const flat = f.display_mesh ? 1 : 0, mode = f.scaling?.mode;
+        if (f.stale || (flat && this.isDeformedPart(p))) continue;
+        kinds.add(`1|${flat}`);
+        if (mode === "superposition") kinds.add(`2|${flat}`);
+        if (mode === "moving" && !flat) kinds.add(`3|${flat}`); // on a display mesh the program is mode 1's (1m)
+      }
+    }
+    (async () => {
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(9), 3));
+      geom.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(9), 3));
+      for (const k of kinds) {
+        await slices.turn(LIVE_RANK);
+        if (this._warmFor !== now) return;
+        const [mode, flat] = k.split("|").map(Number);
+        const mesh = new THREE.Mesh(geom, this._partMat("warm", look, mode, flat));
+        mesh.receiveShadow = true;
+        feCompile(R, mesh, cam, scene);
+      }
+    })().catch((e) => console.warn(`FE programs not built ahead: ${e?.message || e}`));
+  }
+
   // PLAY-FIRST-PULL-SMOOTH: a field that a part waits for lands when its shader is built: the graphics driver builds it
   // beside the page, while drawing with an unfinished one stopped the page (up to 300 ms, measured 12-22). The material is
   // the one paint() then uses. Resolves in a slice of its own.
@@ -1427,7 +1487,7 @@ export class FEStressView {
         await slices.turn(rank);
         const mesh = new THREE.Mesh(rec.dmeshGeom || this.twinGeoms.get(p.node) || p.mesh.geometry, m);
         mesh.receiveShadow = p.mesh.receiveShadow;
-        R.compile(mesh, cam, scene);
+        feCompile(R, mesh, cam, scene);
         const t0 = performance.now();
         while (R.properties.get(m).currentProgram?.isReady?.() === false && performance.now() - t0 < 10000) await new Promise((ok) => setTimeout(ok, 10));
       }
@@ -1454,6 +1514,7 @@ export class FEStressView {
       this.feParts = parts.filter((p) => this.byPart[p.node]?.length);
       this._fePartsSrc = parts;
     }
+    this._warm(look);
     const level = this.detailLevel();
     const bands = feBands();
     for (const p of this.feParts) {

@@ -15,6 +15,7 @@ import { stringRun } from "../animate.js";
 import { kinematicOnly } from "../cycle.js";
 import { decorateLegend } from "../fe_accuracy.js"; // VIEW-BLACK
 import { shownPeak } from "../fe_stress.js"; // PLAY-CONTACT-FREEZE
+import { loadRanges, drawPoints } from "../ranges.js"; // TWIN-RANGES: measured points on the draw curve
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -56,6 +57,7 @@ function shownSample(i) {
   return { ...s, scalars: { ...s.scalars, ...hs } };
 }
 window.PX2WS = W;
+W.fillPhys = () => fillPhys(); // TWIN-RANGES: tests redraw the curves with example readings
 
 const rec = params.has("record");
 const present = rec ? (params.get("record") === "45" ? "45" : "") : params.get("present");
@@ -164,7 +166,7 @@ function fillPhys() {
   const pd = (k) => pairs(ch, "draw", k, drawPhases);
   if (W.plots["ws-p-draw"]) {
     const p = pd("F");
-    W.plots["ws-p-draw"].setData({ series: [{ x: p.x, y: p.y, basis: p.basis, color: COL.F, fill: "rgba(0,114,189,0.10)" }], note: "shaded: work stored in the limbs" });
+    W.plots["ws-p-draw"].setData({ series: [{ x: p.x, y: p.y, basis: p.basis, color: COL.F, fill: "rgba(0,114,189,0.10)" }], points: drawPoints(), note: "shaded: work stored in the limbs" });
   }
   if (W.plots["ws-p-hand"]) {
     const p = pd("hand");
@@ -444,7 +446,7 @@ function renderReadouts(i) {
     let unit = CHANNELS[k][2];
     if (k === "t" && r) { val = r.value * 1000; unit = "ms"; } // display: s -> ms
     const held = r && r.basis !== "sim";
-    return `<div class="ro${held ? " held" : ""}${r ? "" : " none"}" title="${r ? `${CHANNELS[k][3]} · ${r.source} · ${r.provenance} · basis ${r.basis}` : "not in this sample"}"><span class="k">${lab}</span><span class="v" style="--c:${COL[k] || "transparent"}">${r ? fmt(val, k === "strain" ? 3 : null) : "—"}</span><span class="u">${unit}${held ? ` · ${r.basis}` : ""}</span></div>`;
+    return `<div class="ro${held ? " held" : ""}${r ? "" : " none"}" data-k="${k}" title="${r ? `${CHANNELS[k][3]} · ${r.source} · ${r.provenance} · basis ${r.basis}` : "not in this sample"}"><span class="k">${lab}</span><span class="v" style="--c:${COL[k] || "transparent"}">${r ? fmt(val, k === "strain" ? 3 : null) : "—"}</span><span class="u">${unit}${held ? ` · ${r.basis}` : ""}</span></div>`;
   }).join("");
 }
 
@@ -470,7 +472,7 @@ function renderHead() {
    <div class="hl"><span class="k">simulations</span><span class="v">${nSims}</span><span class="u">coupled</span></div>
    <div class="hl" title="${ms.tip}"><span class="k">measured</span><span class="v">${ms.n}</span><span class="u">${ms.n ? ms.names.join(", ") : "nothing measured yet"}</span></div>`;
   // TWIN-REVIEW-FIX: the bolt speed is the shot model's upper estimate: the quiet "≈", its note on click (not in dry fire)
-  markShotEstimate(el.children[1]?.querySelector(".u"), W.P.shot?.mode === "dry_fire" ? null : row, ch);
+  markShotEstimate(el.children[1]?.querySelector(".u"), W.P.shot?.mode === "dry_fire" ? null : row, ch, W.P.shot?.best_estimate);
 }
 
 function renderStatic() {
@@ -535,19 +537,19 @@ async function onPayload(P) {
   W.held = holdRangeGaps(P);
   W.chs = readChannels(P);
   W.lastIdx = null;
+  const req = P.twin_request || {};
+  const key = JSON.stringify([req.build, req.bolt_gr, req.dry_fire, req.ea_kN, !!req.smooth]);
+  if (key !== W.denseKey) W.dch = null; // TWINCODE-2: another run's dense curves never stand under this one's numbers
   stripLanes();
   physPlots();
   fillStrip();
   fillPhys();
   renderStatic();
   if (W.live) onLive(W.live); // TOY-2D: a new answer during Play: the windows show Play's state again at once
-  const req = P.twin_request || {};
-  const key = JSON.stringify([req.build, req.bolt_gr, req.dry_fire, req.ea_kN]);
   if (key !== W.denseKey && !params.has("nodense")) {
     W.denseKey = key;
-    W.dch = null;
     try {
-      const D = await getJSON("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ build: req.build, bolt_gr: req.bolt_gr, dry_fire: req.dry_fire, ea_kN: req.ea_kN, n: null, include_shapes: false, ringdown: !!req.ringdown }) });
+      const D = await getJSON("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ build: req.build, bolt_gr: req.bolt_gr, dry_fire: req.dry_fire, ea_kN: req.ea_kN, n: null, include_shapes: false, ringdown: !!req.ringdown, smooth: !!req.smooth }) });
       if (W.denseKey !== key) return;
       W.D = D;
       W.dch = readChannels(D);
@@ -558,6 +560,7 @@ async function onPayload(P) {
       document.body.dataset.wsDense = "1";
     } catch (err) {
       console.warn(`TWIN-UI dense traces: ${err}`);
+      if (W.denseKey === key) W.denseKey = null; // asked again with the next answer; until then the answer's own samples
     }
   }
 }
@@ -586,6 +589,7 @@ async function boot() {
       throw err;
     });
   Object.assign(W.extra, { map, audits, checks: info.checks, geo, mech });
+  loadRanges(build).then(() => { if (W.P && drawPoints().length) fillPhys(); }); // TWIN-RANGES: readings taken on the real bow
   // TWIN-CLEAN-UI: wait for the run and the viewer as long as they take (was 30 s each: on a slow start the panels
   // then booted without a payload and failed); stop only if the viewer reports an error
   const viewerFailed = () => !!(window.PX2V && window.PX2V.error);

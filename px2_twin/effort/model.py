@@ -1,13 +1,14 @@
 """Effort model: utilisation (stress / allowable) per part, from the handoffs' own numbers (TWIN-4).
 
 One table (``rows.json``) and two functions. A row turns one named sim load into a stress with the
-handoff's own factor and exponent, ``stress = k * |load| ** n``, and compares it with the handoff's own
+handoff's own factor and exponent, ``stress = k * |load| ** n`` (plus a steady ``offset`` on some rows), and compares it with the handoff's own
 allowable. Nothing here computes physics (TWIN-PLAN section 3.2 rule 1): ``k`` and ``n`` come from the
 source file each row names, and ``test_effort.py`` re-derives every ``k`` from that file.
 
 Two row modes:
 
-- ``scaled``: ``stress = k * |load| ** n``. ``n`` is the source's own exponent (1 for linear-elastic hand
+- ``scaled``: ``stress = offset + k * |load| ** n``. ``offset`` (absent = 0; TWIN-HONEST) is a steady part that does not
+  come from the load, such as a screw's clamp. ``n`` is the source's own exponent (1 for linear-elastic hand
   formulas and linear FE, 0.5 for a Hertz line contact). Pass-through rows (a sim stress shown against its
   own limit) and the string and limb rows are ``k = 1, n = 1``.
 - ``cases``: the source solved one shape at a few named states and its result does not scale (a contact
@@ -23,7 +24,8 @@ coverage off it (the list that matches ``utilisation``'s default).
 Rules kept from TWIN-PLAN section 3.2: a row whose load is missing (absent, None, NaN) gives no value, never
 zero (rule 3); every value carries its source, tag and basis (rule 4); a part with no row is listed by
 ``parts_without_model`` with the reason. Rows marked ``"active": false`` are superseded handoff rows kept for
-the consistency test; they are returned under ``reference_rows`` and never set a part's utilisation.
+the consistency test; they are returned under ``reference_rows`` and never set a part's utilisation. Rows marked
+``"bolt_only": true`` (TWIN-HONEST: fatigue over the 25 000 shots) do not answer in a dry fire, one event judged on yield.
 """
 
 from __future__ import annotations
@@ -129,7 +131,7 @@ def row_value(row: dict, loads: dict) -> dict:
         if val is None:
             out["reason"] = f"load '{row['load']}' absent at this sample"
             return out
-        stress = float(row["k"]) * abs(val) ** float(row["n"])
+        stress = float(row.get("offset", 0.0)) + float(row["k"]) * abs(val) ** float(row["n"])
     out["stress"] = stress
     allow = row["allowable"]
     if allow is None:

@@ -82,7 +82,11 @@
     },
     "ratio_fe_on_vs_off_max": {
       "max": 1.15,
-      "reason": "GPU-1 / FE-DMESH: FE-on step median stays within 1.15x of effort-only FE-off in the same interleaved 30-step run."
+      "reason": "GPU-1 / FE-DMESH: FE-on step median stays within 1.15x of effort-only FE-off in the same interleaved 30-step run. Where the page is drawn in software (SwiftShader), the drawing this limit was set on; on a graphics card see fe_extra_ms_on_gpu_max."
+    },
+    "fe_extra_ms_on_gpu_max": {
+      "max": 6.0,
+      "reason": "Gabriel 2026-12-25 ('Okay' to: from 15 % to a fixed 6 ms per frame): on the graphics card a frame takes about 18 ms, so the stress colours' unchanged 2 to 5 ms read 11 to 23 %. Same interleaved run, FE-on median minus effort-only median. 5 paired runs: 21 Dec median 1.23x, 25 Dec 1.21x, no slowdown."
     },
     "ratio_scen_d_vs_c_max": {
       "max": 1.3,

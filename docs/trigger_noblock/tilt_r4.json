@@ -1,0 +1,602 @@
+{
+ "labels": "N_st and latch simulated; Hertz / tilt model, tolerances, limits assumed; one-line hand model, no FE",
+ "limits_MPa": {
+  "shakedown_2.31Sy": 1062.6,
+  "first_yield_1.67Sy": 768.2,
+  "Sy": 460.0
+ },
+ "tilt": {
+  "terms_mrad": {
+   "sear_pivot_pin_0.005_over_18": 0.28,
+   "trigger_pivot_pin_0.005_over_18": 0.28,
+   "bond_residual": 0.1,
+   "axle_hole_0.005_over_8.75": 0.57,
+   "block_face_to_back_taper_0.005_over_7": 0.71
+  },
+  "pins_only_worst_mrad": 0.66,
+  "with_axle_worst_mrad": 1.23,
+  "all_worst_mrad": 1.94,
+  "all_typical_rss_mrad": 1.0,
+  "axle_holes_not_reamed_together_0.02_mrad": 2.29
+ },
+ "repro_noblock_old_vs_now_MPa": {
+  "600": {
+   "0.0": [
+    906.0,
+    906
+   ],
+   "1.3": [
+    1184.0,
+    1184
+   ],
+   "2.0": [
+    1309.0,
+    1309
+   ]
+  },
+  "517": {
+   "0.0": [
+    841.0,
+    841
+   ],
+   "1.3": [
+    1130.0,
+    1130
+   ],
+   "2.0": [
+    1255.0,
+    1255
+   ]
+  },
+  "375": {
+   "0.0": [
+    716.0,
+    716
+   ],
+   "1.3": [
+    1031.0,
+    1031
+   ],
+   "2.0": [
+    1149.0,
+    1149
+   ]
+  }
+ },
+ "contact": [
+  {
+   "F_N": 600,
+   "N_st_N": 420.4,
+   "tilt_mrad": 0.0,
+   "before_MPa": 890,
+   "before_u": 0.838,
+   "dent_when_even_um": {
+    "middle": 0.0,
+    "high_end": 0.0
+   },
+   "even_MPa": 890,
+   "even_u": 0.838,
+   "dent_when_growth_stops_um": 0.0,
+   "end_when_growth_stops_MPa": 890,
+   "axle_bends_before_MPa": 890
+  },
+  {
+   "F_N": 600,
+   "N_st_N": 420.4,
+   "tilt_mrad": 0.69,
+   "before_MPa": 1094,
+   "before_u": 1.029,
+   "dent_when_even_um": {
+    "middle": 1.9,
+    "high_end": 3.7
+   },
+   "even_MPa": 890,
+   "even_u": 0.838,
+   "dent_when_growth_stops_um": 0.3,
+   "end_when_growth_stops_MPa": 1063,
+   "axle_bends_before_MPa": 1045
+  },
+  {
+   "F_N": 600,
+   "N_st_N": 420.4,
+   "tilt_mrad": 1.3,
+   "before_MPa": 1246,
+   "before_u": 1.173,
+   "dent_when_even_um": {
+    "middle": 3.5,
+    "high_end": 7.0
+   },
+   "even_MPa": 890,
+   "even_u": 0.838,
+   "dent_when_growth_stops_um": 2.3,
+   "end_when_growth_stops_MPa": 1063,
+   "axle_bends_before_MPa": 1166
+  },
+  {
+   "F_N": 600,
+   "N_st_N": 420.4,
+   "tilt_mrad": 2.0,
+   "before_MPa": 1388,
+   "before_u": 1.306,
+   "dent_when_even_um": {
+    "middle": 5.4,
+    "high_end": 10.8
+   },
+   "even_MPa": 890,
+   "even_u": 0.838,
+   "dent_when_growth_stops_um": 5.0,
+   "end_when_growth_stops_MPa": 1063,
+   "axle_bends_before_MPa": 1289
+  },
+  {
+   "F_N": 408,
+   "N_st_N": 285.7,
+   "tilt_mrad": 0.0,
+   "before_MPa": 734,
+   "before_u": 0.69,
+   "dent_when_even_um": {
+    "middle": 0.0,
+    "high_end": 0.0
+   },
+   "even_MPa": 734,
+   "even_u": 0.69,
+   "dent_when_growth_stops_um": 0.0,
+   "end_when_growth_stops_MPa": 734,
+   "axle_bends_before_MPa": 734
+  },
+  {
+   "F_N": 408,
+   "N_st_N": 285.7,
+   "tilt_mrad": 0.69,
+   "before_MPa": 962,
+   "before_u": 0.905,
+   "dent_when_even_um": {
+    "middle": 1.9,
+    "high_end": 3.7
+   },
+   "even_MPa": 734,
+   "even_u": 0.69,
+   "dent_when_growth_stops_um": 0.0,
+   "end_when_growth_stops_MPa": 962,
+   "axle_bends_before_MPa": 911
+  },
+  {
+   "F_N": 408,
+   "N_st_N": 285.7,
+   "tilt_mrad": 1.3,
+   "before_MPa": 1119,
+   "before_u": 1.053,
+   "dent_when_even_um": {
+    "middle": 3.5,
+    "high_end": 7.0
+   },
+   "even_MPa": 734,
+   "even_u": 0.69,
+   "dent_when_growth_stops_um": 0.6,
+   "end_when_growth_stops_MPa": 1063,
+   "axle_bends_before_MPa": 1043
+  },
+  {
+   "F_N": 408,
+   "N_st_N": 285.7,
+   "tilt_mrad": 2.0,
+   "before_MPa": 1246,
+   "before_u": 1.173,
+   "dent_when_even_um": {
+    "middle": 5.4,
+    "high_end": 10.8
+   },
+   "even_MPa": 734,
+   "even_u": 0.69,
+   "dent_when_growth_stops_um": 2.4,
+   "end_when_growth_stops_MPa": 1063,
+   "axle_bends_before_MPa": 1161
+  },
+  {
+   "F_N": 331,
+   "N_st_N": 235.5,
+   "tilt_mrad": 0.0,
+   "before_MPa": 666,
+   "before_u": 0.627,
+   "dent_when_even_um": {
+    "middle": 0.0,
+    "high_end": 0.0
+   },
+   "even_MPa": 666,
+   "even_u": 0.627,
+   "dent_when_growth_stops_um": 0.0,
+   "end_when_growth_stops_MPa": 666,
+   "axle_bends_before_MPa": 666
+  },
+  {
+   "F_N": 331,
+   "N_st_N": 235.5,
+   "tilt_mrad": 0.69,
+   "before_MPa": 907,
+   "before_u": 0.854,
+   "dent_when_even_um": {
+    "middle": 1.9,
+    "high_end": 3.7
+   },
+   "even_MPa": 666,
+   "even_u": 0.627,
+   "dent_when_growth_stops_um": 0.0,
+   "end_when_growth_stops_MPa": 907,
+   "axle_bends_before_MPa": 855
+  },
+  {
+   "F_N": 331,
+   "N_st_N": 235.5,
+   "tilt_mrad": 1.3,
+   "before_MPa": 1061,
+   "before_u": 0.998,
+   "dent_when_even_um": {
+    "middle": 3.5,
+    "high_end": 7.0
+   },
+   "even_MPa": 666,
+   "even_u": 0.627,
+   "dent_when_growth_stops_um": 0.0,
+   "end_when_growth_stops_MPa": 1061,
+   "axle_bends_before_MPa": 990
+  },
+  {
+   "F_N": 331,
+   "N_st_N": 235.5,
+   "tilt_mrad": 2.0,
+   "before_MPa": 1182,
+   "before_u": 1.112,
+   "dent_when_even_um": {
+    "middle": 5.4,
+    "high_end": 10.8
+   },
+   "even_MPa": 666,
+   "even_u": 0.627,
+   "dent_when_growth_stops_um": 1.5,
+   "end_when_growth_stops_MPa": 1063,
+   "axle_bends_before_MPa": 1102
+  }
+ ],
+ "at_600N": {
+  "tilt_that_reaches_limit_before_run_in_mrad": 0.58,
+  "share_of_tilt_left_when_axle_bends": 0.75,
+  "face_sinks_at_most_um": {
+   "middle_sinks_when_even_at_2.0_mrad": 5.4,
+   "aligned_dent_iso76_scaled": 0.7,
+   "extra_elastic_vs_steel": 1.9
+  },
+  "sum_um": 8.0,
+  "latch_checked_with_um": 10.0,
+  "varied": {
+   "bush_5.9_L_5.3": {
+    "even_MPa": 898,
+    "even_u": 0.845,
+    "before_1.3_MPa": 1247
+   },
+   "bush_5.9_breaks_0.4_L_5.1": {
+    "even_MPa": 916,
+    "even_u": 0.862,
+    "before_1.3_MPa": 1250
+   },
+   "N_st_+5pct": {
+    "even_MPa": 912,
+    "even_u": 0.858,
+    "before_1.3_MPa": 1264
+   }
+  }
+ },
+ "latch_nominal_vs_sunk_0.010mm": {
+  "331_mu030_r-1.00": {
+   "pull_r38_N": [
+    16.64,
+    16.71
+   ],
+   "R6_deg": [
+    -1.452,
+    -1.468
+   ],
+   "hold_latch_deg": [
+    -6.642,
+    -6.683
+   ],
+   "break_deg": [
+    4.246,
+    4.264
+   ],
+   "N_st_latch_N": [
+    236.5,
+    232.2
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "331_mu005_r-1.00": {
+   "pull_r38_N": [
+    14.47,
+    14.52
+   ],
+   "R6_deg": [
+    -1.975,
+    -1.993
+   ],
+   "hold_latch_deg": [
+    -6.642,
+    -6.683
+   ],
+   "break_deg": [
+    3.81,
+    3.826
+   ],
+   "N_st_latch_N": [
+    207.9,
+    203.9
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "408_mu030_r-1.00": {
+   "pull_r38_N": [
+    19.7,
+    19.79
+   ],
+   "R6_deg": [
+    -1.782,
+    -1.798
+   ],
+   "hold_latch_deg": [
+    -6.665,
+    -6.706
+   ],
+   "break_deg": [
+    3.989,
+    4.007
+   ],
+   "N_st_latch_N": [
+    286.9,
+    286.6
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "408_mu005_r-1.00": {
+   "pull_r38_N": [
+    17.05,
+    17.12
+   ],
+   "R6_deg": [
+    -2.228,
+    -2.246
+   ],
+   "hold_latch_deg": [
+    -6.665,
+    -6.706
+   ],
+   "break_deg": [
+    3.617,
+    3.634
+   ],
+   "N_st_latch_N": [
+    251.9,
+    251.5
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "600_mu030_r-1.00": {
+   "pull_r38_N": [
+    27.34,
+    27.46
+   ],
+   "R6_deg": [
+    -2.236,
+    -2.253
+   ],
+   "hold_latch_deg": [
+    -6.722,
+    -6.764
+   ],
+   "break_deg": [
+    3.656,
+    3.674
+   ],
+   "N_st_latch_N": [
+    421.9,
+    421.4
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "600_mu005_r-1.00": {
+   "pull_r38_N": [
+    23.47,
+    23.57
+   ],
+   "R6_deg": [
+    -2.582,
+    -2.601
+   ],
+   "hold_latch_deg": [
+    -6.722,
+    -6.764
+   ],
+   "break_deg": [
+    3.369,
+    3.385
+   ],
+   "N_st_latch_N": [
+    369.0,
+    368.4
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "331_mu030_r-0.80": {
+   "pull_r38_N": [
+    15.67,
+    15.73
+   ],
+   "R6_deg": [
+    -1.214,
+    -1.229
+   ],
+   "hold_latch_deg": [
+    -6.141,
+    -6.182
+   ],
+   "break_deg": [
+    4.046,
+    4.065
+   ],
+   "N_st_latch_N": [
+    235.5,
+    235.3
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "331_mu005_r-0.80": {
+   "pull_r38_N": [
+    13.62,
+    13.67
+   ],
+   "R6_deg": [
+    -1.735,
+    -1.753
+   ],
+   "hold_latch_deg": [
+    -6.141,
+    -6.182
+   ],
+   "break_deg": [
+    3.61,
+    3.626
+   ],
+   "N_st_latch_N": [
+    207.1,
+    206.7
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "408_mu030_r-0.80": {
+   "pull_r38_N": [
+    18.5,
+    18.58
+   ],
+   "R6_deg": [
+    -1.542,
+    -1.558
+   ],
+   "hold_latch_deg": [
+    -6.164,
+    -6.205
+   ],
+   "break_deg": [
+    3.789,
+    3.807
+   ],
+   "N_st_latch_N": [
+    285.7,
+    285.4
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "408_mu005_r-0.80": {
+   "pull_r38_N": [
+    16.0,
+    16.07
+   ],
+   "R6_deg": [
+    -1.987,
+    -2.006
+   ],
+   "hold_latch_deg": [
+    -6.164,
+    -6.205
+   ],
+   "break_deg": [
+    3.417,
+    3.434
+   ],
+   "N_st_latch_N": [
+    250.9,
+    250.5
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "600_mu030_r-0.80": {
+   "pull_r38_N": [
+    25.57,
+    25.69
+   ],
+   "R6_deg": [
+    -1.996,
+    -2.013
+   ],
+   "hold_latch_deg": [
+    -6.221,
+    -6.263
+   ],
+   "break_deg": [
+    3.457,
+    3.474
+   ],
+   "N_st_latch_N": [
+    420.1,
+    419.6
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  },
+  "600_mu005_r-0.80": {
+   "pull_r38_N": [
+    21.94,
+    22.03
+   ],
+   "R6_deg": [
+    -2.341,
+    -2.36
+   ],
+   "hold_latch_deg": [
+    -6.221,
+    -6.263
+   ],
+   "break_deg": [
+    3.169,
+    3.185
+   ],
+   "N_st_latch_N": [
+    367.6,
+    367.0
+   ],
+   "captured_released": [
+    true,
+    true
+   ]
+  }
+ }
+}

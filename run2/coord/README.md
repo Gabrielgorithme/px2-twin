@@ -99,7 +99,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
 - **Signing off a CAD resync (12-22, both skipped once and each cost a merge):** after its audit passes and BEFORE its merge, on its branch:
   the handoff's `cad_sync accept` commands, `pending --close`, then copy the accepted read from `data/cad_sync/pending/<date>_<tag>.json` to
   `data/cad_sync/records/` (`test_cad_sync` wants the reference to hold the newest record). Check `px2_twin.cad_stale.merge_problems` is empty and
-  run the task's own tests with main merged in, then `submit`.
+  run the task's own tests with main merged in, then `release` (`submit` would send it to a second audit).
 
 ## SolidWorks on Winder (Gabriel 12-20)
 - Route: this PC `127.0.0.1:8793` -> SSH tunnel -> Winder `127.0.0.1:8792/mcp`, the MCP in Gabriel's desktop session
@@ -133,6 +133,7 @@ From `C:\PX2work\main`: `python run2\run2.py <command>` with `status`, `stop` (t
 the GG-SolidWorks-MCP venv's Python; how to write the edit script: skill `solidworks-rehearse-replay` in that repo.
 - **Edit script:** `EDITS = [...]`, optional `NEEDS = [...]`, `def edit(root)`: only the final change, no path of its own, no
   save. `cad_rehearse.py check edit.py` says what is wrong with it. Keep it in `docs/cad/<TASK-ID>/`.
+- **Winder away (`winder_away.json`, its `from` passed):** `rehearse` works on copies in this PC's `C:/PX2work/sw_jobs/` and SolidWorks; only for a task that holds the SolidWorks lane here (refused in the draft and read lanes).
 - **`X-DRAFT` task (`needs_sw: draft`):** `cad_rehearse.py rehearse X-DRAFT edit.py`. Fresh copies in
   `sw_jobs/X-DRAFT/r_<time>/`, always in the draft lane (`WINDER_SW_DRAFT`); writes `edit.rehearsal.json` beside the script. Commit both.
 - **`X-CAD` task (`needs_sw: edit`):** the run's own zip in `OneDrive/PX2/_backups` is the backup (a dated zip in

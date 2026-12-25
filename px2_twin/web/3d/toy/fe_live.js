@@ -140,12 +140,19 @@ export function sampleScalar(sample, loads, name) {
   return null;
 }
 
+// off_the_nut: the string puts no load on the nut. While hooks and nut share it (holder "carriage", hand-over and letting
+// down) the nut's share is its load (TWINCODE-2)
+function offTheNut(sample, loads) {
+  const h = sample?.string_holder;
+  return h !== null && h !== undefined && h !== "nut" && !(h === "carriage" && Number(loads.nut_string_N?.value ?? 0) > 0);
+}
+
 // _moving_pins_for_sample: [[q, force], ...] (unrounded)
 export function movingPins(scaling, sample, loads) {
   const pins = [];
   for (const ld of scaling.loads || []) {
     const f = ld.force || {};
-    if (f.scalar === "nut_string_N" && sample && sample.string_holder !== null && sample.string_holder !== undefined && sample.string_holder !== "nut") continue;
+    if (f.scalar === "nut_string_N" && offTheNut(sample, loads)) continue;
     const val = sampleScalar(sample, loads, f.scalar);
     if (val === null || val === 0.0) continue;
     const sign = f.sign ?? "positive";
@@ -250,7 +257,7 @@ const LATCH_CHANNELS = ["N_ns_N", "N_st_N", "nut_string_N"];
 export function latchUnloaded(ch, loads, sample) {
   if (!LATCH_CHANNELS.includes(ch)) return null;
   if (!(ch in loads)) return `latch unloaded: no ${ch} in this phase (sear not holding the nut) - rest colour`;
-  if (ch === "nut_string_N" && sample && sample.string_holder !== null && sample.string_holder !== undefined && sample.string_holder !== "nut") {
+  if (ch === "nut_string_N" && offTheNut(sample, loads)) {
     return `latch unloaded: the string is off the nut (string holder '${sample.string_holder}') - rest colour`;
   }
   return null;
@@ -579,12 +586,11 @@ export function peakInstants(rows, even = 48) {
   for (let k = 0; k < even && n; k++) keep.add(Math.round(((n - 1) * k) / Math.max(1, even - 1)));
   return [...keep].sort((a, b) => a - b);
 }
-// the rear-stop reading of a timeline sample in contact terms: the string on the hooks, no solved string force on them
-// (draw_force's range ends at full draw) and the over-travel strain present
+// the rear-stop reading of a timeline sample: the string on the hooks, drawn past full draw (the over-travel strain
+// present; since TIMELINE-GAPS the string force on the hooks is there too)
 export function rearStopOfSample(s) {
   const onHooks = s.string_holder === "carriage";
-  const hookForce = (s.forces || []).some((f) => f.id === "string_on_hooks");
-  return onHooks && !hookForce && s.scalars?.limb_strain_overtravel_pct != null;
+  return onHooks && s.scalars?.limb_strain_overtravel_pct != null;
 }
 // the string holder in the timeline's words, from Play's holder (loads.js playState's)
 export const timelineHolder = (h) => (h === "hooks" || h === "hooks+nut" ? "carriage" : h);

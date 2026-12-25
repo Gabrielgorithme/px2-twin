@@ -1,0 +1,77 @@
+{
+ "t5": {
+  "mass_g": 19.386,
+  "I_axle_gmm2": 6968.7,
+  "label": "simulated on assumed inputs",
+  "shot_190gr": {
+   "E35": {
+    "KE_bolt_J": 12.571,
+    "Tp": 606.8,
+    "Ts": 1317.1,
+    "pin": 1679.8
+   },
+   "E37": {
+    "KE_bolt_J": 13.17,
+    "Tp": 637.7,
+    "Ts": 1384.6,
+    "pin": 1765.9
+   }
+  },
+  "dry_fire_EA313": {
+   "Tp": 1761.7,
+   "Ts": 3525.1,
+   "pin": 4572.9,
+   "clamp": 3799.5
+  }
+ },
+ "c2": {
+  "mass_g": 19.175,
+  "I_axle_gmm2": 6924.5,
+  "label": "simulated on assumed inputs",
+  "shot_190gr": {
+   "E35": {
+    "KE_bolt_J": 12.583,
+    "Tp": 605.1,
+    "Ts": 1316.2,
+    "pin": 1679.0
+   },
+   "E37": {
+    "KE_bolt_J": 13.183,
+    "Tp": 636.0,
+    "Ts": 1383.8,
+    "pin": 1765.3
+   }
+  },
+  "dry_fire_EA313": {
+   "Tp": 1762.7,
+   "Ts": 3536.3,
+   "pin": 4588.3,
+   "clamp": 3809.8
+  }
+ },
+ "n1": {
+  "mass_g": 21.209,
+  "I_axle_gmm2": 7810.4,
+  "label": "simulated on assumed inputs",
+  "shot_190gr": {
+   "E35": {
+    "KE_bolt_J": 12.435,
+    "Tp": 626.3,
+    "Ts": 1313.6,
+    "pin": 1678.8
+   },
+   "E37": {
+    "KE_bolt_J": 13.024,
+    "Tp": 657.5,
+    "Ts": 1379.4,
+    "pin": 1763.0
+   }
+  },
+  "dry_fire_EA313": {
+   "Tp": 1750.5,
+   "Ts": 3363.5,
+   "pin": 4376.2,
+   "clamp": 3653.0
+  }
+ }
+}

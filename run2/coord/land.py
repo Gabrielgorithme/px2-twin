@@ -133,6 +133,8 @@ def line_ending_fails(wt):
     rc, out = git(wt, "diff", "--name-only", "--diff-filter=AMR", "main...HEAD")
     bad = []
     for f in out.splitlines() if rc == 0 else []:
+        if f.lower().endswith((".step", ".stp")):     # SolidWorks writes CR; the test leaves them out and their hash is recorded
+            continue
         b = blob(f"HEAD:{f}")
         if b"\r\n" in b and b"\0" not in b and b"\r\n" not in blob(f"main:{f}"):
             bad.append(f)
@@ -150,7 +152,8 @@ def land(a, br, ready):
         return 0
     while True:
         ready()
-        rc, out = git(a.worktree, "rebase", "main")
+        # main already inside the branch: nothing to rebase (a rebase would flatten its merge commits and replay their conflicts)
+        rc, out = (0, "") if git(a.worktree, "merge-base", "--is-ancestor", "main", "HEAD")[0] == 0 else git(a.worktree, "rebase", "main")
         if rc:
             git(a.worktree, "rebase", "--abort")
             print("LAND_FAIL rebase:", out[-300:]); return 1

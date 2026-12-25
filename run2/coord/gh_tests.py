@@ -50,6 +50,7 @@ NOT_THERE = {
     "px2_twin/web/3d/checks/test_browser_lock.py": "file locking of the machine's temp folder",
     **{f"tests/test_fe_{n}.py": _FE for n in ("dmesh", "export", "handle", "limb", "bow", "cock", "move", "superposition")},
     "px2_twin/web/3d/test_fe_tex.py": _FE,
+    "px2_twin/web/3d/test_string_wrap.py": "its only test is nightly, so nothing would run",
     **{f: _OLD for f in ("tests/test_cycle_contract.py", "px2_twin/twin/test_twinchk.py", "px2_twin/sims/slider_beam/test_per_slider.py",
                          "px2_twin/sims/latch_contact/test_trig03_rework4.py", "px2_twin/twin/test_build.py")},
     **{f"px2_twin/web/3d/test_{n}.py": _CARD for n in ("toy_lever", "toy_latch", "toy_2d", "toy_polish", "toy_accuracy",
@@ -177,8 +178,12 @@ def run_batch(repo: str, sha: str, files: list[str], branch: str, tool: str = "o
               jobs: int = 14, nightly: bool = False, stop=lambda: False, api=_api, wait=time.sleep) -> tuple[list[dict], str]:
     """Run `files` at commit `sha` on GitHub. Returns (rows as winder_suite's, an error text or "")."""
     files, seconds = [f for f in files if f not in NOT_THERE], seconds or {}
+    # a folder in a task's `tests` is no test file: the plan job refuses the whole request for one such name (12-23:
+    # `px2_twin/effort` cost 110 files). It goes to this PC as a file without a result.
+    odd = [{"file": f, "v": "none", "s": 0.0, "n": 0} for f in files if not FILE_RE.fullmatch(f)]
+    files = [f for f in files if FILE_RE.fullmatch(f)]
     if not files:
-        return [], ""
+        return odd, ""
     req = {"sha": sha, "jobs": jobs, "nightly": nightly, "files": files, "seconds": {f: round(float(seconds.get(f, 60))) for f in files}}
     try:
         url = subprocess.run(["git", "-C", repo, "remote", "get-url", "origin"], capture_output=True, text=True, creationflags=NOWIN).stdout
@@ -207,7 +212,7 @@ def run_batch(repo: str, sha: str, files: list[str], branch: str, tool: str = "o
                 col = next((j for j in js if j["name"] == "collect"), None)
                 notes = api(slug, f"/check-runs/{col['id']}/annotations?per_page=50") if col else []
                 rows = read_rows(notes, files)
-                return rows, "" if len(rows) == len(files) else f"{len(files) - len(rows)} file(s) without an answer"
+                return rows + odd, "" if len(rows) == len(files) else f"{len(files) - len(rows)} file(s) without an answer"
         except (OSError, ValueError, KeyError, TypeError) as e:     # URLError and HTTPError are OSErrors
             misses += 1
             if getattr(e, "code", 0) in (403, 429) or misses > 5:

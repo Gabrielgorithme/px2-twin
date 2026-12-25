@@ -10,8 +10,8 @@
 // tables at the build's latched string force (latch_contact's pull statics, model statics_flat). Friction is the
 // step's limit on the speed change (no separate stick test), so the "stays where you leave it" band is not
 // programmed: it is where T_ret <= 0 <= T_pull. The finger is an implicit position spring to the pointer's target,
-// 0..45 N at the finger radius, pushes only (assumed). Stops (rest 0, overtravel 20.51 deg) are clamps with the
-// arriving energy recorded. Past the break (or with nothing latched) the trigger is its spring alone (the sim's
+// 0..45 N at the finger radius, pushes only (assumed). Stops (rest 0, overtravel 20.51 deg, or the
+// safety's angle while it is on) are clamps with the arriving energy recorded. Past the break (or with nothing latched) the trigger is its spring alone (the sim's
 // constant torque), as the reference's `broken` tables.
 //
 // Beside the step: the latch poses and contact loads at an angle (pack tables `pose`, `seg*`, and part trigger_loads'
@@ -67,7 +67,7 @@ export function triggerTables(pack, loadsPack = null, F = null) {
   const px = pose.x.values;
   return {
     segs, F, I: m.inertia.I_kg_m2, x_break: br.sim_break_deg * DEG, breakDeg: br.sim_break_deg,
-    x_over: m.stops.overtravel_deg * DEG, tau_spring: m.springs.trigger_Nmm * 1e-3, tau_max: m.finger.max_N * k,
+    x_over: m.stops.overtravel_deg * DEG, x_safe: m.safety?.available ? m.safety.stop_deg * DEG : null, tau_spring: m.springs.trigger_Nmm * 1e-3, tau_max: m.finger.max_N * k,
     K: c.K_finger_Nm_per_rad ?? 500.0, scheme: c.scheme || "baseline", h: c.dt_s ?? 10e-6, r_m: k, springN,
     pose: { x0: px[0], inv: (px.length - 1) / (px[px.length - 1] - px[0]), n: px.length, cols: pose.columns, error: pose.error },
     roll: m.roll_limit ? { so: m.roll_limit.sear_open_deg, lim: m.roll_limit.trigger_min_deg, brk: m.roll_limit.sear_break_deg, sg: m.roll_limit.open_sign ?? -1.0, src: m.roll_limit.basis } : null,
@@ -111,7 +111,7 @@ export function trigLook(T, x, spring) {
 
 // trigger_model.State
 export function newTrigState(phi = 0.0) {
-  return { phi, w: 0.0, broken: false, t: 0.0, W_hand: 0.0, E_fric: 0.0, E_stop: 0.0, E_stored: 0.0, tau: 0.0, latched: true };
+  return { phi, w: 0.0, broken: false, safe: false, t: 0.0, W_hand: 0.0, E_fric: 0.0, E_stop: 0.0, E_stored: 0.0, tau: 0.0, latched: true };
 }
 
 export function created(T, s) {
@@ -138,8 +138,15 @@ export function rollFloorDeg(T, searDeg) {
   return R.lim[i] * (1.0 - f) + R.lim[i + 1] * f;
 }
 
+// trigger_model.set_safety: the cross-bolt to Safe or Fire (TOY-SAFE); true when it went
+export function setSafety(T, s, on) {
+  if (on && (T.x_safe === null || s.phi > T.x_safe)) return false;
+  s.safe = on;
+  return true;
+}
+
 // trigger_model.step: one fixed substep. target: the finger's target (rad) or null (released, K = 0). Events go to
-// ev (or nowhere): ["rest", t, v, E_J], ["overtravel", t, v, E_J], ["break", t, x, v], the reference's fields in order.
+// ev (or nowhere): ["rest", t, v, E_J], ["overtravel", t, v, E_J], ["safe_stop", t, v, E_J] (the safety on), ["break", t, x, v], the reference's fields in order.
 // s.latched = false: the spring alone and no break (nothing latched: Play only, the reference has no such case).
 // "baseline" (first order) takes two inner steps per substep, "halfstep" (the packs' choice) one: trigger_model.SUBSTEPS.
 export const TRIG_SUBSTEPS = { baseline: 2, halfstep: 1 };
@@ -180,6 +187,7 @@ function trigInnerStep(T, s, h, target, scheme, ev) {
   if (den !== 1.0) tau = T.K * (target - x - h * vNew) - c * vNew;
   let xNew = x + h * (scheme === "halfstep" ? 0.5 * (v + vNew) : vNew);
   const tNew = s.t + h;
+  const hi = s.safe ? T.x_safe : T.x_over; // TOY-SAFE: the safety, or the overtravel stop
   if (xNew <= 0.0) {
     if (x > 0.0) {
       const f = x / (x - xNew);
@@ -190,14 +198,14 @@ function trigInnerStep(T, s, h, target, scheme, ev) {
     }
     xNew = 0.0;
     vNew = 0.0;
-  } else if (xNew >= T.x_over) {
-    if (x < T.x_over) {
-      const dxc = T.x_over - x;
+  } else if (xNew >= hi) {
+    if (x < hi) {
+      const dxc = hi - x;
       const eArr = 0.5 * I * v * v + (Q + tau) * dxc - Qf * Math.abs(dxc);
-      if (ev) ev.push(["overtravel", tNew, vNew, eArr]);
+      if (ev) ev.push([s.safe ? "safe_stop" : "overtravel", tNew, vNew, eArr]);
       s.E_stop += eArr;
-    }
-    xNew = T.x_over;
+    } else if (s.safe && target !== null) tau = Math.min(Math.max(T.K * (target - x), 0.0), T.tau_max); // standing on the safety: the finger spring's static force
+    xNew = hi;
     vNew = 0.0;
   }
   const dx = xNew - x;
@@ -227,11 +235,12 @@ export function trigAsleep(T, s) {
 // trigger_model.simulate_trigger: events [[t_s, target_deg | null], ...] sorted by time; between two targets the
 // target ramps linearly; null releases. Returns the final state, the events and the record every `recordEvery` steps
 // as [t, phi_deg, w, finger_N] (or none).
-export function simulateTrigger(T, events, dt, tEnd = null, x0Deg = 0.0, scheme = null, recordEvery = 0) {
+export function simulateTrigger(T, events, dt, tEnd = null, x0Deg = 0.0, scheme = null, recordEvery = 0, safe = false) {
   if (scheme === null) scheme = T.scheme;
   const evs = [...events].sort((a, b) => a[0] - b[0]);
   if (tEnd === null) tEnd = evs.length ? evs[evs.length - 1][0] : 0.0;
   const s = newTrigState(x0Deg * DEG);
+  if (safe && !setSafety(T, s, true)) throw new Error("the safety cannot go in here");
   const n = Math.round(tEnd / dt);
   const rM = T.tau_max ? T.tau_max / 45.0 : 1.0;
   const out = [];
@@ -298,10 +307,10 @@ export function trigLoadsStill(T, phiDeg, F) {
   return { N_ns: ns === "return" ? r.N_ns : p.N_ns, N_st: st === "return" ? r.N_st : p.N_st, sense_ns: ns, sense_st: st };
 }
 
-// The release replay (TRIG-STOPS release model, the pack's manifest.release_replay) at replay time tMs: nut and sear
-// opening angles (deg, + = opening) and the string's x from its latched seat (mm). Linear between the recorded rows.
-export function replayTables(pack) {
-  const rr = pack.manifest.release_replay;
+// The release replay (TRIG-STOPS release model driven by the running shot's string: the shot pack's `release`, the
+// timeline's own table) at replay time tMs: nut and sear opening angles (deg, + = opening) and the string's x from its
+// latched seat (mm). Linear between the recorded rows.
+export function replayTables(rr) {
   const rows = rr.rows;
   const n = rows.length;
   const t = new Float64Array(n), nut = new Float64Array(n), sear = new Float64Array(n), sx = new Float64Array(n);
@@ -356,6 +365,8 @@ export function triggerModel(T, { presets = {} } = {}) {
         p.held = false;
         p.ramp = null;
         p.target = null;
+      } else if (e.kind === "safe") {
+        setSafety(T, p, !!e.on);
       } else if (e.kind === "floor") {
         p.floor = e.value === null || e.value === undefined ? null : e.value; // rad: the sear roller's floor (page, after the break)
       } else if (e.kind === "load") {

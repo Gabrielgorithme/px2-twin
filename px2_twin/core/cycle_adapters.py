@@ -38,6 +38,7 @@ from px2_twin.core.cycle import (
 )
 from px2_twin.core.schema import CadSnapshot, DesignSpec
 from px2_twin.core.string_seat import Seat, seat, seat_for
+from px2_twin.core import bolt_carriage
 from px2_twin.core import cycle_smooth as cs_mod
 from px2_twin.core import string_handover as SH
 
@@ -544,6 +545,12 @@ class _State:
     missing: list[Missing] = field(default_factory=list)
 
 
+# TWIN-TRUTH-FIX (docs/trigger_hw/nut_start.py): the nut has no spring. latch_contact cocks right from a nut 28 deg open or
+# more; at 27 deg and under the string, coming back with the carriage, closes the nut ahead of itself and is squeezed 2.4 mm
+NUT_OPEN_STEP = ("before cocking, by hand: roll the nut fully open (it has no spring). Under about 28 deg open, the string "
+                 "closes it on the way back and is crushed (simulated, latch_contact)")
+
+
 @dataclass
 class _Seg:
     meta: Segment
@@ -582,6 +589,7 @@ class CycleModel:
         input_provenance: dict[str, str] | None = None,
         shot: str | None = None,
         smooth: bool = False,
+        gaps: Any = None,
     ) -> None:
         # Provenance in force of the design inputs the adapter itself reads and names in a note
         # (today plates_sliders.mu). Empty = uncalibrated run: the preset's inputs, 'assumed'.
@@ -593,7 +601,7 @@ class CycleModel:
         self.cad = cad
         from px2_twin.sims.draw_force.sim import limb_frame_cad  # noqa: PLC0415
 
-        # LIMB-TWIN: the limb frame draw_force solves (TipGrip on root_model 'crown_tpu': axle (10, 7.76) from the
+        # LIMB-TWIN: the limb frame draw_force solves (TipGrip on root_model 'crown_tpu': axle (10, 7.86) from the
         # s 212 end); the snapshot's limb otherwise
         self.limb_frame = limb_frame_cad(design, cad).limb
         self.preset_name = preset_name or design.name
@@ -618,7 +626,16 @@ class CycleModel:
         if shot is not None and "shot_dynamics" not in sims:
             raise ValueError("shot mode needs the shot_dynamics sim in the run")
         self.shot = adapt_shot_dynamics(sims["shot_dynamics"], shot) if shot is not None else None
-        self.segs = self._build_segments(self._ring_spans(spans or DEFAULT_SPANS))
+        # TIMELINE-GAPS (px2_twin/twin/timeline_gaps.py, set by the twin service for the smooth answer): the cocking
+        # stroke's bow and lever loads to the rear stop and back, the nut and sear on the shot's clock. None = as before.
+        self.gaps = gaps if smooth and self.shot is not None else None
+        spans = list(spans or DEFAULT_SPANS)
+        if self.gaps is not None:
+            self.gaps.prepare(self)
+            spans = self.gaps.spans(spans)
+        self.segs = self._build_segments(self._ring_spans(spans))
+        if self.gaps is not None:
+            self.gaps.describe(self.segs)
         # TWIN-SMOOTH (opt-in, display only, px2_twin/core/cycle_smooth.py): no jumps between stages, the bolt on the
         # rail before the shot and in flight after it. Needs a shot; off = every sample as before, byte for byte.
         self.smooth = bool(smooth) and self.shot is not None
@@ -626,7 +643,7 @@ class CycleModel:
 
     @classmethod
     def from_result(cls, res: Any, cad: CadSnapshot | None = None, engine: Any = None,
-                    shot: str | None = None, smooth: bool = False) -> "CycleModel":
+                    shot: str | None = None, smooth: bool = False, gaps: Any = None) -> "CycleModel":
         """shot: None (default, launch and after_shot not simulated), "timeline" (shot_dynamics' timeline bolt)
         or "dry_fire" (its dry-fire timeline, no bolt)."""
         from px2_twin.core.cad_import import load_snapshot
@@ -640,7 +657,7 @@ class CycleModel:
         cal_items = (res.summary.get("calibration") or {}).get("items", {})
         inputs = {k: row["provenance"] for k, row in cal_items.items()}
         return cls(res.sims, res.design, cad, preset_name=res.preset_name, sim_versions=versions,
-                   input_provenance=inputs, shot=shot, smooth=smooth)
+                   input_provenance=inputs, shot=shot, smooth=smooth, gaps=gaps)
 
     # ---- segments -------------------------------------------------------
 
@@ -942,6 +959,8 @@ class CycleModel:
                 f"{rg['run_end_ms']:.2f} ms: limbs, cams, string and cables ringing down, simulated, not audited. "
                 f"Ended by {rg['stop_reason_text']}; {settled}. {rg['model']}."
                 + (f" {rg['open_finding'][0].upper()}{rg['open_finding'][1:]}." if rg.get("open_finding") else ""))
+        if self.gaps is not None:
+            self.gaps.add_segments(table)
         total = sum(w for _, _, w in spans)
         u = 0.0
         segs: list[_Seg] = []
@@ -990,8 +1009,11 @@ class CycleModel:
     def sample_segment(self, seg: _Seg, c: float, u: float | None = None) -> CycleSample:
         if u is None:
             u = self._u_of(seg, c)
-        st = seg.state(c)
+        # TIMELINE-GAPS: the release segment is the instant of the break, everything at its first frame
+        st = seg.state(seg.meta.coord_start if self.gaps is not None and seg.meta.phase == "release" else c)
         s = self._assemble(seg, c, u, st)
+        if self.gaps is not None:
+            self.gaps.apply(self, s)
         if self.smooth:
             self._smooth(seg, c, s)
         return s
@@ -1287,15 +1309,18 @@ class CycleModel:
                 pv_MPa_mps=pm * pt.speed_mps, wall="upper" if net >= 0.0 else "lower", net_N=net, source=pt.source))
 
     def _draw_state(self, s: CycleSample, sx: float, sz: float, holder: str | None, basis: str = "sim",
-                    hooks_from_draw_force: bool = True, seat: Seat | None = None) -> dict[str, Any] | None:
+                    hooks_from_draw_force: bool = True, seat: Seat | None = None, row: dict[str, Any] | None = None,
+                    row_src: str = "") -> dict[str, Any] | None:
         """Cams, limb tips, limbs, string legs and draw forces from draw_force at string position sx.
 
         STR-SEAT: the string is drawn on the seat's kink arc (`seat`, px2_twin.core.string_seat). The values stay those
-        of draw_force `points` at this string x, as before (see the shape's note)."""
+        of draw_force `points` at this string x, as before (see the shape's note).
+
+        TIMELINE-GAPS: `row` (with its source text) replaces the `points` row at this string x."""
         df, cad, dsg = self.df, self.cad, self.design
         tr = df.by_string
         S, P, Sh = s.scalars, s.poses, s.shapes
-        if not tr.in_range(-sx, tol=1e-6):
+        if row is None and not tr.in_range(-sx, tol=1e-6):
             ot = df.overtravel
             if ot is not None and ot.in_range(-sx, tol=1e-6):
                 # TWIN-GAB5: the limb strain of draw_force's solved over-travel state at this string x (the FE limb colours
@@ -1324,9 +1349,9 @@ class CycleModel:
                 owner="draw_force (STR)",
             ))
             return None
-        r = tr.at(-sx)
+        r = tr.at(-sx) if row is None else row
         held = basis != "sim"
-        src = "draw_force" if not held else "draw_force (static state at this string x, held)"
+        src = row_src or ("draw_force" if not held else "draw_force (static state at this string x, held)")
         mir = "draw_force (mirrored: left/right symmetry assumed)"
         pv = _pv(basis)                      # left side and scalars
         dpv = _pv("derived", pv["provenance"]) if not held else pv   # polyline built here from sim points
@@ -1514,6 +1539,8 @@ class CycleModel:
             elif key == "end":
                 last = self.segs[-1]
                 v = self._raw(last, last.meta.coord_end)
+            elif key == "c_free" and self.gaps is not None:
+                v = float(rel.meta.coord_start)  # TIMELINE-GAPS: nothing moves in the segment, all of it is the blend
             elif key == "c_free":
                 rows = self.lc.release.rows
                 k = next((i for i, r in enumerate(rows) if r.get("holder") == "free"), len(rows) - 1)
@@ -1558,8 +1585,9 @@ class CycleModel:
         elif (ph, nm) == ("return", "rest"):
             self._sm_loop(c, s)
         elif ph == "trigger_pull" or (ph, nm) == ("stow", "tilt"):
-            clr = s.scalars.get("carriage_to_string_clearance_mm")
-            if ph == "trigger_pull" or (clr is not None and float(clr.value) >= cs_mod.BOLT_SHAFT_R_MM):
+            car = s.poses.get("carriage")  # BOLT-CARRIAGE: on the rail only where the carriage is under the bolt
+            if ph == "trigger_pull" or (car is not None and bolt_carriage.clearance_mm(
+                    car.origin_B[0], car.origin_B[2], car.angle_deg) >= 0.0):
                 if drawn is not None:
                     self._sm_bolt_rail(s, (drawn[0], 0.0, drawn[1]), "the drawn string point of this sample (TWIN-SNAP)")
                 else:
@@ -1630,7 +1658,7 @@ class CycleModel:
                            _pv("derived"))
         self._sm_handover_channel(s, xc, dh["set"])
         want = "nut" if on_nut else "carriage"
-        if s.string_holder != want:
+        if s.string_holder != want and self.gaps is None:  # TIMELINE-GAPS names the holder from the same model
             s.notes.append(f"STR-HAND: latch_contact names '{s.string_holder}' as holder here; the hand-over model "
                            f"puts the centre run on the {held_by.name} seat (teeth seat x {xc:.3f}, nut seat x "
                            f"{'-' if xn is None else f'{xn:.3f}'}; contact {'+'.join(dh['set'])})")
@@ -1647,7 +1675,7 @@ class CycleModel:
         if not self.ho:
             return
         seg = str(getattr(s, "segment", "") or "")
-        if "pull_away" in seg:
+        if "pull_away" in seg or seg == "ease_off":  # ease_off: TIMELINE-GAPS, the carriage still on the rear stop
             r = SH.at(self.ho, xc)
         elif s.phase in ("stow", "trigger_pull"):
             r = self.ho["poses"][-1]
@@ -1710,7 +1738,7 @@ class CycleModel:
         if sim_x is not None and r0.scalars.get("string_x_B") is not None and sim_x.value != r0.scalars["string_x_B"].value:
             s.notes.append(f"latch_contact's quasi-static string x in this frame: {float(sim_x.value):.3f} mm (holder "
                            f"{s.string_holder}); not drawn, see the TWIN-SMOOTH note")
-        s.notes.append(cs_mod.RELEASE_WHY)
+        s.notes.append(cs_mod.RELEASE_WHY if self.gaps is None else self.gaps.RELEASE_NOTE)
         # values of the drawn state: the latched state's, held (one sample's numbers, never blended)
         for k in cs_mod.DRAW_SCALARS:
             if k in r0.scalars:
@@ -1720,7 +1748,8 @@ class CycleModel:
         s.forces = [f for f in s.forces if not f.id.startswith(cs_mod.DRAW_FORCES)] + [
             f.model_copy(update={"source": f"{f.source} (latched state, held: TWIN-SMOOTH)", **_pv("held")})
             for f in r0.forces if f.id.startswith(cs_mod.DRAW_FORCES)]
-        what = (f"from latch_contact's frame {c_free:g} (the nut lets the string go) to the end of release: draw_force's "
+        what = ((f"from latch_contact's frame {c_free:g} (the nut lets the string go) to the end of release: "
+                 if self.gaps is None else "at the instant the sear breaks: ") + "draw_force's "
                 f"static latched state (string x {float(r0.scalars['string_x_B'].value):.3f}, z "
                 f"{float(r0.scalars['string_z_B'].value):.3f}) -> shot_dynamics at t = 0 (latched x "
                 f"{float(t0.scalars['string_x_B'].value):.3f}, z {float(t0.scalars['string_z_B'].value):.3f}): two models "
@@ -2078,12 +2107,37 @@ class CycleModel:
             if seg.meta.coord_name != "time_s" or not seg.meta.simulated:
                 continue
             keys = [k for k in seg.keys if k in row_of]
-            for c in cs_mod.thin_keys(keys, [row_of[k] for k in keys]):
+            take = cs_mod.thin_keys(keys, [row_of[k] for k in keys])
+            if self.gaps is not None:  # TIMELINE-GAPS: and the ones the opening nut and sear need
+                take = sorted(set(take) | set(self.gaps.extra_keys(self, keys)))
+            for c in take:
                 s = self.sample_segment(seg, c)
                 if round(s.u, 9) not in have and seg.meta.u0 <= s.u < seg.meta.u1:
                     have.add(round(s.u, 9))
                     extra.append(s)
         return sorted(samples + extra, key=lambda s: s.u)
+
+    def _on_stored_states(self, samples: list[CycleSample]) -> list[CycleSample]:
+        """PLAY-SHOT-AGREE: in the timed shot segments and while the latch closes, a uniform sample moves to the sim's
+        nearest stored state (one sample per state), by at most half a stored step: 25 us in the shot, 100 us in the
+        ring-down, half a latch_contact frame. It then carries the sim's own numbers. Between two stored states it carried
+        their straight line, which cuts across a fast change: a cable 4.4 N off at 18.31 ms, the nut 0.17 deg off where it
+        leaves its open stop. Segment ends are stored states already; every other segment is as it was."""
+        out: list[CycleSample] = []
+        have: set[float] = set()
+        for s in samples:
+            seg = self._seg_at(s.u)
+            m = seg.meta
+            if m.simulated and (m.coord_name == "time_s" or (m.phase, m.name) == ("latch", "close")) and m.u0 < s.u < m.u1:
+                keys = [k for k in seg.keys if m.u0 < self._u_of(seg, k) < m.u1]
+                if keys:
+                    k = min(keys, key=lambda c: abs(c - s.coord_value))
+                    if k != s.coord_value:
+                        s = self.sample_segment(seg, k)
+            if round(s.u, 9) not in have:
+                have.add(round(s.u, 9))
+                out.append(s)
+        return out
 
     def native_samples(self) -> list[CycleSample]:
         out: list[CycleSample] = []
@@ -2102,6 +2156,7 @@ class CycleModel:
             samples = [self.sample(i / (n - 1)) for i in range(n)]
             if self.smooth:
                 samples = self._snap_curve_entry(samples)
+                samples = self._on_stored_states(samples)
                 samples = self._dense_shot(samples)
         events: list[CycleEvent] = []
         prev = None
@@ -2114,6 +2169,8 @@ class CycleModel:
         for seg in self.segs:
             events.append(CycleEvent(u=seg.meta.u0, phase=seg.meta.phase, source="cycle",
                                      msg=f"segment {seg.meta.phase}.{seg.meta.name} starts"))
+        if any(g.meta.phase == "catch" for g in self.segs):  # TWIN-TRUTH-FIX: a step of the hand, on the bench card, not of a sim
+            events.append(CycleEvent(u=self.segs[0].meta.u0, phase=self.segs[0].meta.phase, source="bench card", msg=NUT_OPEN_STEP))
         if self.shot is not None:
             lau = next(g for g in self.segs if g.meta.phase == "launch")
             r = self.shot.row

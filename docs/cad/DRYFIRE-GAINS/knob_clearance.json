@@ -1,0 +1,84 @@
+{
+ "label": "simulated geometry (CAD tessellation)",
+ "read_after_edit": {
+  "1": {
+   "head_top_z": 22.9,
+   "rim_r": 6.09,
+   "tip_z": 2.9,
+   "tip_past_nut": 1.0,
+   "thread_in_nut": 5.0
+  },
+  "2": {
+   "head_top_z": 22.9,
+   "rim_r": 6.09,
+   "tip_z": 2.9,
+   "tip_past_nut": 1.0,
+   "thread_in_nut": 5.0
+  }
+ },
+ "columns": [
+  "side",
+  "part",
+  "configuration",
+  "head gap before, mm",
+  "head gap now, mm"
+ ],
+ "rows": [
+  [
+   1,
+   "A. Strings-1/PreloadCableM_ext-1",
+   "Preload",
+   1.27,
+   1.55
+  ],
+  [
+   1,
+   "A. Strings-1/LoadCableM_ext-1",
+   "Load",
+   1.26,
+   1.55
+  ],
+  [
+   2,
+   "A. Strings-1/PreloadCableP_ext-1",
+   "Preload",
+   1.27,
+   1.55
+  ],
+  [
+   2,
+   "A. Strings-1/LoadCableP_ext-1",
+   "Load",
+   1.26,
+   1.55
+  ],
+  [
+   1,
+   "A. Handles-1/Tensioner-1",
+   "Preload",
+   1.74,
+   2.05
+  ],
+  [
+   1,
+   "A. Handles-1/Tensioner-1",
+   "Load",
+   1.74,
+   2.05
+  ],
+  [
+   2,
+   "A. Handles-1/Tensioner-1",
+   "Preload",
+   1.74,
+   2.06
+  ],
+  [
+   2,
+   "A. Handles-1/Tensioner-1",
+   "Load",
+   1.74,
+   2.06
+  ]
+ ]
+}

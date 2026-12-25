@@ -12,7 +12,7 @@ SEAR-STOP-RESOLVE: when the sear hits its stop (408 N, stiffest block) the nose-
 
 ## Files
 - Read: above
-- Change: `Components/Sear.SLDPRT` (-Y cheek corner R0.75 -> R1.5, axle lugs R2.0 -> R2.2, nothing else), `docs/cad/SEAR-ROUNDS-CAD/`, `docs/cards/SEAR-ROUNDS-CAD_done.png`, `docs/handoffs/SEAR-ROUNDS-CAD.md`
+- Change: `Components/Sear.SLDPRT` (exactly what SEAR-ROUNDS-DRAFT's rehearsed `edit.py` does, coordinator 12-23: corner R0.75 -> R1.5 on both cheeks, axle lugs R2.0 -> R2.2 with their trigger-dowel-side flank moved by up to 0.2 mm in the cheeks and the centre layer, one tangency per sketch replaced by the 2.0 mm `SpringFlank` dimension; nothing else), `docs/cad/SEAR-ROUNDS-CAD/`, `docs/cards/SEAR-ROUNDS-CAD_done.png`, `docs/handoffs/SEAR-ROUNDS-CAD.md`
 - Must not change: the sear's nose and working face, its holes and pins, the nut, both triggers, the release block; self-hold, pull and creep; `cad_sync` accepts
 
 ## Numeric rules

@@ -1,0 +1,287 @@
+{
+ "dims": {
+  "pivot_d": 8.0,
+  "pin_len": 24.0,
+  "dowel_len": 20.0,
+  "hub_half": 6.0,
+  "bone_in": 6.2,
+  "bone_neck_out": 12.2,
+  "bone_grip_out": 10.2,
+  "core_half": 6.15,
+  "step_r": 55.0,
+  "bone_round_r": 13.5,
+  "bone_round": 3.0,
+  "arch_r": 15.0,
+  "web_r": 11.0,
+  "neck_run_in": [
+   30.0,
+   60.0,
+   6.5
+  ],
+  "neck_to_r": 68.0,
+  "tail_len": 25.5,
+  "tail_t": 9.0,
+  "tail_r": 4.4,
+  "tail_foot_r": 5.0,
+  "neck_under": [
+   [
+    -329.3,
+    -32.9
+   ],
+   [
+    -306.6,
+    -45.35
+   ]
+  ],
+  "bow_edge": [
+   [
+    -320.75,
+    -14.55
+   ],
+   [
+    -312.4,
+    -20.45
+   ],
+   [
+    -310.0,
+    -24.0
+   ]
+  ],
+  "bow_corner_r": 5.0,
+  "bow_edge_r": 4.0,
+  "window_uv": [
+   64.0,
+   91.0,
+   6.0,
+   30.0
+  ],
+  "window_web": 6.0,
+  "window_corner_r": 5.0,
+  "hub_r": 19.0,
+  "root_r": 4.0,
+  "root_top_z": 10.0,
+  "root_side_r": 2.5,
+  "root_low_r": 0.8,
+  "base_t": 9.0,
+  "base_t_screws": 12.0,
+  "base_z": [
+   -7.0,
+   22.2
+  ],
+  "base_half": 20.5,
+  "base_out": 23.3,
+  "base_low_half": 14.5,
+  "base_corner_r": 5.0,
+  "m6_head_d": 11.0,
+  "stop_screw_y": 8.7,
+  "stop_screw_s": 19.6,
+  "stop_screw_proud": 0.5,
+  "base_edge_r": 4.5,
+  "base_ramp_r": 8.0,
+  "bow_corner_free_r": 1.1,
+  "bolt_deg_under_neck": 7.0,
+  "nose_tip_r": 13.5,
+  "nose_half": 3.4,
+  "wedge_deg": 4.0,
+  "slope_end_r": 22.08,
+  "bolt_half": 4.0,
+  "bolt_wide_from_r": 39.5,
+  "bolt_wide_half": 5.5,
+  "bolt_end_r": 76.0,
+  "bolt_corner_r": 3.0,
+  "rib_wide_from_r": 41.0,
+  "rib_step_r": 2.0,
+  "rib_out": 8.1,
+  "travel": 6.0,
+  "deeper": 2.0,
+  "notch_pocket": 0.8,
+  "notch_r": 1.9,
+  "notch_free": 0.5,
+  "stud_r": 70.0,
+  "stud_d": 6.0,
+  "spring_window": [
+   40.0,
+   64.5
+  ],
+  "spring_window_half": 3.1,
+  "dowel_r": 59.0,
+  "dowel_d": 5.0,
+  "groove_half": [
+   3.35,
+   6.0
+  ],
+  "groove_out": 8.2,
+  "groove_floor_r": 0.8,
+  "groove_rear_r": 3.0,
+  "room_r": 3.0,
+  "rib_edge_r": 0.9,
+  "rib_from_r": 10.3,
+  "rib_to_r": 39.5,
+  "rib_front_half": 3.3,
+  "rib_front_out": 9.6,
+  "rib_front_round": 0.9,
+  "rib_tip_r": 1.4,
+  "rib_root_r": 1.1,
+  "groove_from_r": 8.0,
+  "groove_front_out": 9.7,
+  "groove_front_floor_r": 0.8,
+  "groove_end_r": 1.9,
+  "pad_r": 4.3,
+  "pad_len": 2.0,
+  "pad_in": 10.5,
+  "pad_out": 14.0,
+  "window_r": 5.0,
+  "scoop_r": 15.0,
+  "scoop_at_r": 58.0,
+  "scoop_bottom": 11.0,
+  "screws_uv": [
+   [
+    -2.0,
+    25.0
+   ],
+   [
+    56.0,
+    18.0
+   ],
+   [
+    99.0,
+    17.5
+   ]
+  ],
+  "screw_d": 5.0,
+  "screw_head_d": 8.5,
+  "screw_head_h": 3.5,
+  "top_z": -24.0,
+  "wood_top_z": -24.5,
+  "butt_u": 121.0,
+  "grip": [
+   [
+    -26,
+    3.0,
+    41.0,
+    23.5,
+    2.2
+   ],
+   [
+    -13,
+    1.5,
+    41.0,
+    21.5,
+    2.25
+   ],
+   [
+    0,
+    0.0,
+    40.6,
+    17.4,
+    2.8
+   ],
+   [
+    12,
+    -0.5,
+    39.6,
+    14.9,
+    3.4
+   ],
+   [
+    25,
+    -0.9,
+    38.6,
+    14.2,
+    3.4
+   ],
+   [
+    45,
+    -1.3,
+    37.3,
+    14.4,
+    2.6
+   ],
+   [
+    65,
+    -1.9,
+    37.2,
+    14.8,
+    2.5
+   ],
+   [
+    85,
+    -2.6,
+    38.4,
+    14.6,
+    2.5
+   ],
+   [
+    105,
+    -3.1,
+    40.6,
+    14.2,
+    2.5
+   ],
+   [
+    121,
+    -3.2,
+    42.6,
+    14.2,
+    2.5
+   ]
+  ],
+  "butt_round": 5.0
+ },
+ "bolt_direction_deg": -33.57,
+ "side_checks": {
+  "bone_to_arm_sweep_folded_mm": 27.6,
+  "hub_and_base_to_arm_sweep_mm": 22.2,
+  "bone_on_bow_worst_overlap_mm2_y17": 0.07,
+  "bone_on_bow_worst_overlap_mm2_y24": 0.07,
+  "bone_to_bow_from_3deg_mm": 0.58,
+  "hub_wall_notch_to_pin_mm": 7.5,
+  "bone_above_groove_mm": 3.89,
+  "bone_below_groove_mm": 6.13,
+  "groove_leaves_the_bone_mm2": 0.0,
+  "grip_for_the_hand_mm": 98.5,
+  "pad_travel_edge_to_grip_front_mm": 0.0,
+  "screws_to_bolt_room_mm": [
+   13.6,
+   27.2,
+   69.3
+  ],
+  "girth_width_depth_mm": {
+   "15": [
+    119,
+    29.3,
+    40.0
+   ],
+   "30": [
+    116,
+    28.4,
+    39.2
+   ],
+   "45": [
+    111,
+    28.8,
+    38.6
+   ],
+   "60": [
+    112,
+    29.5,
+    38.9
+   ],
+   "75": [
+    114,
+    29.5,
+    39.9
+   ],
+   "90": [
+    116,
+    29.0,
+    41.6
+   ],
+   "105": [
+    119,
+    28.4,
+    43.7
+   ]
+  }
+ }
+}

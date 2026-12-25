@@ -4,6 +4,8 @@
 # Then, separately: the dashboard, the twin server, and the coordinator's run watch (README.md).
 param([int]$Workers = 3, [string]$Log = 'run3.log')
 $ErrorActionPreference = 'Continue'
+. (Join-Path $PSScriptRoot 'hold_parent.ps1')
+$held = Hold-Parent       # first of all: the shell that started this one may end any moment
 Remove-Item Env:GIT_CONFIG_PARAMETERS -ErrorAction SilentlyContinue
 $py = 'C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe'
 $swExe = 'C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe'
@@ -38,6 +40,7 @@ if (-not $fresh) {
 }
 
 Set-Location 'C:\PX2work\main'
+Write-Log $held
 Write-Log "starting the run: --cad --workers $Workers --skip-preflight --stay"
 & $py 'run2\run2.py' run --cad --workers $Workers --skip-preflight --stay *>> $log
 Write-Log ('run exited with code ' + $LASTEXITCODE)

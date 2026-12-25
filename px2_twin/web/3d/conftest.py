@@ -31,7 +31,7 @@ from px2_twin.twin.defaults import DEFAULT_BUILD
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
-from headless_dump import WARM_TIMEOUT_S, kill_tree, server_env, wait_build, wait_toy_pack  # noqa: E402
+from headless_dump import WARM_TIMEOUT_S, kill_tree, server_env, wait_build, wait_toy_pack, warm_page  # noqa: E402
 
 
 @pytest.fixture(scope="session")
@@ -74,6 +74,26 @@ def _get_pack(base: str, part: str) -> float:
 def uses_toy_packs(request) -> bool:
     """A test uses the toy packs (Play) when its file is a test_toy_* file or its module sets USES_TOY_PACKS = True."""
     return request.path.name.startswith("test_toy_") or bool(getattr(request.module, "USES_TOY_PACKS", False))
+
+
+_pages_warm: set[tuple[str, str]] = set()
+
+
+@pytest.fixture(autouse=True)
+def _page_answers_warm(request):
+    """GH-TESTS-GREEN (12-23): before a browser test of a module that names PAGE_BUILDS, the answer each of those pages
+    opens with, solved once by the session server (headless_dump.warm_page). As with the toy packs: no wait, budget or
+    assertion changed, the page's limits time the page."""
+    builds = getattr(request.module, "PAGE_BUILDS", ())
+    if builds and "twin_server" in request.fixturenames:
+        base = request.getfixturevalue("twin_server")
+        for b in builds:
+            if (base, b) not in _pages_warm:
+                t0 = time.time()
+                status = warm_page(base, b)
+                _pages_warm.add((base, b))
+                print(f"page answer warm: {b} {status}, {time.time() - t0:.0f} s")
+    yield
 
 
 @pytest.fixture(autouse=True)

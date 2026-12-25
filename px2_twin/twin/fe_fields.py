@@ -21,6 +21,7 @@ from typing import Any
 
 import numpy as np
 
+from px2_twin.core.allowables import FATIGUE_7075_25K_MPA
 from px2_twin.core.paths import DATA_DIR, WEB_DIR
 from px2_twin.twin.defaults import DEFAULT_BUILD
 from px2_twin.twin.effort_timeline import point_loads, sample_loads
@@ -137,6 +138,18 @@ def mesh_set_variant(part_dir: Path, stem: str, mesh_set: str | None, glb_sha256
     return jp, meta
 
 
+def mesh_set_own(part_dir: Path, mesh_set: str | None, glb_sha256: str | None) -> list[Path]:
+    """TENSIONER-FIELD's gap (12-23): the main names of a part's fields that exist on ``mesh_set`` only
+    (``<part_dir>/<mesh_set>/<stem>.json`` with no main ``<stem>.json``), as main paths. When a part is redrawn, its
+    new studies replace the main fields under new names; the builds drawn on an older set keep the old shape and its own
+    fields. Nothing here when the set's hash or format does not match (``mesh_set_variant``)."""
+    if not mesh_set or not (part_dir / mesh_set).is_dir():
+        return []
+    stems = (p.stem for p in sorted((part_dir / mesh_set).glob("*.json")) if not p.name.startswith(("_", ".")))
+    return [part_dir / f"{s}.json" for s in stems
+            if not (part_dir / f"{s}.json").exists() and mesh_set_variant(part_dir, s, mesh_set, glb_sha256)]
+
+
 def _accuracy_region(reg: Any) -> dict[str, Any] | None:
     """FE-MOVE3: the optional place an approximate field is approximate, ``{"center_B_mm": [x, y, z], "radius_mm": r}``
     in the study frame of the entry's part (frame B; a mirror part carries the same corner mirrored). Kept only when
@@ -185,7 +198,63 @@ def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dic
                     part = part.get("part")
                 if isinstance(part, str) and part and e.get("load_case"):
                     out[(part, e["load_case"])] = tag
+    # TRIGGER-FIELD: a field solved on an older shape of its part (tools/fe/field_shape.py) says so in the same quiet mark
+    try:
+        shapes = json.loads((base / "field_shapes.json").read_text(encoding="utf-8")).get("rows", [])
+    except (ValueError, OSError):
+        shapes = []
+    for r in shapes:
+        if r.get("older"):
+            k = (r["part"], r["load_case"])
+            was = out.get(k)
+            note = str(r["older"].get("note", ""))
+            out[k] = {**(was or {}), "level": "older shape", "note": f"{note}. {was['note']}" if was and was["note"] else note}
     return out
+
+
+def judged_notes() -> dict[str, dict[str, str]]:
+    """TWIN-HONEST: {CAD product: {"level", "note"}}: what a shot-loaded 7075 part's stress picture does not say. Its colours
+    compare with yield (``judged_note`` corrects the ones on fatigue); the part is judged on fatigue and at the design case's loads (the effort table's rows). The knob's
+    picture also leaves out its worst spot. Every number is ``effort_timeline.design_case``'s."""
+    from px2_twin.twin.effort_timeline import design_case
+
+    dc = design_case()
+    shot, dry = dc["shot"], dc["dry_fire"]
+    out: dict[str, dict[str, str]] = {}
+    for part, products in JUDGED_PRODUCTS.items():
+        s, d = shot["parts"][part], dry["parts"][part]
+        there = (f"u {s['u']:.2f} in the shot ({shot['label']}, 338 MPa over 25 000 shots), u {d['u']:.2f} in a dry fire "
+                 f"({dry['label'].removeprefix('dry fire, ')}, yield). Simulated; rows {s['row']} and {d['row']} of the Effort colours.")
+        if part == "cable_anchor":
+            a = {"level": "lip left out", "note": "this solve glues the screw head to the knob, so the thin lip beside it, the "
+                 f"knob's worst spot, never bends here. The lip's own numbers: {there}"}
+        else:
+            a = {"level": "judged on yield", "note": "the colours compare this bow's own loads with yield, 460 MPa. Judged at "
+                 f"the design loads, the part's worst spot is at {there}"}
+        out.update({p: a for p in products})
+    return out
+
+
+JUDGED_PRODUCTS = {
+    "cams": ("LeftCam", "MirrorLeftCam"),
+    "tensioner": ("Tensioner",),
+    "limb_tips": ("LimbClamp", "LimbClamp_Lower", "MirrorLimbClamp", "MirrorLimbClamp1_Lower"),
+    "riser": ("RiserLeft", "RiserRight"),
+    "cable_anchor": ("CableKnob",),
+}
+
+
+def judged_note(meta: dict[str, Any], notes: dict[str, dict[str, str]]) -> dict[str, str] | None:
+    """The note of one field: its part's (``judged_notes``), said for
+    the allowable its own colours use, or a limb case named E35 but solved at the design limb E 37."""
+    if "_E35" in str(meta.get("load_case")) and "E37" in str(meta.get("load_applied")):
+        return {"level": "limb E 37", "note": f"the case is named {meta['load_case']}, but it was solved at the design limb, "
+                "E 37 GPa, and is judged at that limb's stress for 0.77 % strain."}
+    a = notes.get(str(meta["part"]).split("#")[0])
+    if a and a["level"] == "judged on yield" and meta.get("allowable_MPa") == FATIGUE_7075_25K_MPA:
+        # TENSIONER-FIELD's shot and latched pictures are coloured on fatigue already: only the loads differ
+        return {"level": "judged at the design loads", "note": a["note"].replace("yield, 460 MPa", "fatigue, 338 MPa", 1)}
+    return a
 
 
 def discover_fe_fields(
@@ -200,16 +269,18 @@ def discover_fe_fields(
     fields: list[dict[str, Any]] = []
     by_part: dict[str, list[dict[str, Any]]] = {}
     accuracy = registry_accuracy(base)
+    judged = judged_notes()
 
     if base.is_dir():
         for part_dir in sorted(base.iterdir()):
             if not part_dir.is_dir() or part_dir.name.startswith("_") or part_dir.name.startswith("."):
                 continue
-            for jp in sorted(part_dir.glob("*.json")):
+            own = mesh_set_own(part_dir, ms_info["mesh_set"], active_sha)
+            for jp in sorted([*part_dir.glob("*.json"), *own]):
                 if jp.name.startswith("_") or jp.name.startswith("."):
                     continue
                 try:
-                    meta = json.loads(jp.read_text(encoding="utf-8"))
+                    meta = json.loads((part_dir / ms_info["mesh_set"] / jp.name if jp in own else jp).read_text(encoding="utf-8"))
                 except (ValueError, OSError):
                     continue
                 if meta.get("format") != "px2.fe_field":
@@ -218,11 +289,13 @@ def discover_fe_fields(
                 stale = bool(active_sha and meta.get("glb_sha256") and meta.get("glb_sha256") != active_sha)
                 # TWIN-FE-PICK: a field stale on the active set is served from that set's own export when there is one
                 fdir, frel, variant = part_dir, part_dir.name, None
-                if stale:
+                if stale or jp in own:
                     variant = mesh_set_variant(part_dir, stem, ms_info["mesh_set"], active_sha)
                     if variant:
                         jp, meta = variant
                         fdir, frel, stale = jp.parent, f"{part_dir.name}/{jp.parent.name}", False
+                    elif own:  # solved on another shape of a part this set has its own fields for
+                        continue
 
                 def _url(fn: str, _r: str = frel) -> str:
                     return _url_with_k_rel(base, f"{_r}/{fn}")
@@ -278,6 +351,9 @@ def discover_fe_fields(
                 acc = meta.get("accuracy") or (None if variant else accuracy.get((meta["part"], meta.get("load_case", stem))))
                 if acc:  # VIEW-BLACK: only a field that carries it gets the key (others unchanged)
                     summary["accuracy"] = acc
+                jn = judged_note(meta, judged)
+                if jn:  # TWIN-HONEST: shown by the same quiet mark where the field has no accuracy tag
+                    summary["judged"] = jn
                 dfac = display_factor(meta)
                 if dfac:  # TWIN-GAB4: display-only allowable (limbs 0.78 %); allowable_MPa still the judged one
                     summary["u_display_factor"], summary["display_note"] = round(dfac[0], 6), dfac[1]
@@ -415,6 +491,15 @@ def _sample_scalar(sample: dict[str, Any] | None, loads: dict[str, Any], name: s
     return None
 
 
+def _off_the_nut(sample: dict[str, Any] | None, loads: dict[str, dict[str, Any]]) -> bool:
+    """True when the string puts no load on the nut at this sample. While hooks and nut share it (holder ``carriage`` with
+    a force on the nut: the hand-over on the way back from the rear stop) the nut's share is its load (TWINCODE-2)."""
+    holder = (sample or {}).get("string_holder")
+    if holder in (None, "nut"):
+        return False
+    return not (holder == "carriage" and float((loads.get("nut_string_N") or {}).get("value") or 0.0) > 0.0)
+
+
 def _moving_pins_for_sample(
     scaling: dict[str, Any],
     sample: dict[str, Any] | None,
@@ -423,7 +508,7 @@ def _moving_pins_for_sample(
     pins: list[tuple[float, float]] = []
     for ld in scaling.get("loads") or []:
         f_spec = ld.get("force") or {}
-        if f_spec.get("scalar") == "nut_string_N" and sample is not None                 and sample.get("string_holder") not in (None, "nut"):
+        if f_spec.get("scalar") == "nut_string_N" and _off_the_nut(sample, loads):
             continue  # TWIN-FE-TIME: a latch-chain pin is off once the string leaves the nut (as the latch fields)
         val = _sample_scalar(sample, loads, f_spec.get("scalar"))
         if val is None or val == 0.0:
@@ -774,7 +859,7 @@ def _latch_unloaded(ch: str, loads: dict, sample: dict | None) -> str | None:
         return None
     if ch not in loads:
         return f"latch unloaded: no {ch} in this phase (sear not holding the nut) - rest colour"
-    if ch == "nut_string_N" and sample is not None and sample.get("string_holder") not in (None, "nut"):
+    if ch == "nut_string_N" and _off_the_nut(sample, loads):
         return f"latch unloaded: the string is off the nut (string holder '{sample.get('string_holder')}') - rest colour"
     return None
 

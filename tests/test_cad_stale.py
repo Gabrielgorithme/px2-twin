@@ -276,3 +276,36 @@ def test_real_manifest_governing_rows_name_existing_readers():
     for r in gov:
         for g in r["governing"]:
             assert (REPO / S._reader_path(g)).exists(), g
+
+
+def test_a_typed_effort_row_is_listed_when_its_part_changes(tmp_path):
+    """CAD-RESYNC-LAST: an Effort row typed from a study names the part file it was solved on; a later save of that part, or a
+    row that names no part, is listed and fails the check."""
+    cad = _cad(tmp_path)
+    m, eff = _manifest(tmp_path, cad), tmp_path / "effort"
+    eff.mkdir()
+    rel = "Components/Sear.SLDPRT"
+    src = dict(cad=rel, sha256=hashlib.sha256((cad / rel).read_bytes()).hexdigest())
+    row = lambda i, **k: dict(id=i, derive={"kind": "json"}, cad_products=["Sear"], **k)  # noqa: E731
+    (eff / "rows.json").write_text(json.dumps({"rows": [row("a"), row("old", active=False)]}), encoding="utf-8")
+    (eff / "rows_hand.json").write_text(json.dumps({"rows": []}), encoding="utf-8")
+    geom = {"rows": {"a": {"basis": "solved on it", "parts": [src]}, "old": {"basis": "x", "parts": [dict(src, sha256="0" * 64)]}}}
+    (eff / "geometry.json").write_text(json.dumps(geom), encoding="utf-8")
+    rep = lambda: S.stale_report(cad, m, tmp_path / "none", effort=eff)  # noqa: E731
+    r = rep()
+    assert r["effort_stale"] == [] and r["ok"]
+    (cad / rel).write_bytes(b"sear v2")
+    (e,) = rep()["effort_stale"]
+    assert e["row"] == "a" and e["behind"][0]["cad"] == rel
+    assert not S.for_parts(rep(), ["Sear"])["ok"]
+    (cad / rel).write_bytes(b"sear v1")
+    (eff / "geometry.json").write_text(json.dumps({"rows": {}}), encoding="utf-8")
+    r = rep()
+    assert [x["row"] for x in r["effort_stale"]] == ["a"] and not r["ok"]
+
+
+def test_the_real_effort_rows_all_name_a_part_file():
+    geom = json.loads((S.EFFORT / "geometry.json").read_text(encoding="utf-8"))["rows"]
+    for f in ("rows.json", "rows_hand.json"):
+        for r in json.loads((S.EFFORT / f).read_text(encoding="utf-8"))["rows"]:
+            assert not r.get("active", True) or r["derive"]["kind"] == "identity" or r["id"] in geom, r["id"]

@@ -1,0 +1,102 @@
+{
+ "title": "rocker",
+ "pivot": [
+  -334.0,
+  -16.0
+ ],
+ "fold_deg": 150.0,
+ "parts": [
+  {
+   "mesh": "rocker.glb",
+   "node": "base",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "base edge left",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "base edge right",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "hub",
+   "group": "fixed",
+   "material": "al7075"
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "folding pin",
+   "group": "fixed",
+   "material": "steel"
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "plate left",
+   "group": "moving",
+   "material": "al7075"
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "plate right",
+   "group": "moving",
+   "material": "al7075"
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "spacer",
+   "group": "moving",
+   "material": "wood"
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "rocker",
+   "group": "latch",
+   "material": "al7075",
+   "release": {
+    "turn": [
+     -296.0,
+     -36.0
+    ],
+    "deg": 10.0
+   }
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "thumb tab",
+   "group": "latch",
+   "material": "steel",
+   "release": {
+    "turn": [
+     -296.0,
+     -36.0
+    ],
+    "deg": 10.0
+   }
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "rocker pin",
+   "group": "moving",
+   "material": "steel"
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "grip left",
+   "group": "moving",
+   "material": "wood"
+  },
+  {
+   "mesh": "rocker.glb",
+   "node": "grip right",
+   "group": "moving",
+   "material": "wood"
+  }
+ ]
+}

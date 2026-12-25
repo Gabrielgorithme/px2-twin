@@ -28,6 +28,8 @@ import xml.etree.ElementTree as ET
 
 ROOT_W = "C:/PX2work/winder_suite"
 REPO_W = ROOT_W + "/repo"
+REPO_CLEAN = ROOT_W + "/repo_clean"
+LOW_MEM_WAIT_S = 600        # nothing running and memory still low after this: the batch ends, its files stay waiting
 PY_W = "C:/PX2work/winder_py/suite_python/python.exe"
 NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 BELOW = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
@@ -64,6 +66,29 @@ def verdict(rc: int, j: dict | None) -> str:
     return "skip" if j["skipped"] else ("pass" if j["run"] else "error")
 
 
+def check_out(git, sha: str) -> tuple[str, str]:
+    """(the folder with commit `sha` checked out, "") or ("", why not). When the clone refuses (a stale lock, a file
+    held open), once more in REPO_CLEAN, a second working copy of the same clone. Nothing is deleted."""
+    if git(REPO_W, "cat-file", "-e", sha + "^{commit}").returncode:
+        git(REPO_W, "fetch", "--quiet", "origin")
+    r = git(REPO_W, "checkout", "-q", "-f", "--detach", sha)
+    if not r.returncode:
+        return REPO_W, ""
+    why = r.stderr.strip()[-200:]
+    if git(REPO_W, "cat-file", "-e", sha + "^{commit}").returncode:     # the fetch failed: a clean copy lacks it too
+        git(REPO_W, "fetch", "--quiet", "origin")
+    if os.path.isdir(REPO_CLEAN):
+        r = git(REPO_CLEAN, "checkout", "-q", "-f", "--detach", sha)
+    else:
+        r = git(REPO_W, "worktree", "add", "-q", "-f", "--detach", REPO_CLEAN, sha)
+    return (REPO_CLEAN, "") if not r.returncode else ("", f"{why}; in a clean copy: {r.stderr.strip()[-200:]}")
+
+
+def may_start(live: int, shards: int, free_gb: float, min_free_gb: float) -> bool:
+    """One more test file may start: a place is free and so is the memory, for the first file as for the others."""
+    return live < shards and free_gb > min_free_gb
+
+
 def remote() -> int:
     import psutil
     job = json.loads(sys.stdin.readline())
@@ -85,20 +110,21 @@ def remote() -> int:
         return 3
     sha = job["sha"]
 
-    def git(*a: str) -> subprocess.CompletedProcess:
-        return subprocess.run(["git", "-C", REPO_W, *a], capture_output=True, text=True, creationflags=NOWIN, timeout=600)
-    if git("cat-file", "-e", sha + "^{commit}").returncode:
-        git("fetch", "--quiet", "origin")
-    r = git("checkout", "-q", "-f", "--detach", sha)
-    if r.returncode:
-        _emit(error=f"cannot check out {sha[:10]}: {r.stderr.strip()[-200:]}")
+    def git(where: str, *a: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", where, *a], capture_output=True, text=True, creationflags=NOWIN, timeout=600)
+    repo, why = check_out(git, sha)
+    if not repo:
+        _emit(error=f"cannot check out {sha[:10]}: {why}")
         return 2
     extra = ROOT_W + "/tmp/slow_extra.txt"
     with open(extra, "w", encoding="utf-8", newline="\n") as f:
         f.write(job.get("slow_extra") or "")
-    env = dict(os.environ, PX2_SLOW_EXTRA=extra, PX2_TWIN_CACHE_DIR=ROOT_W + "/twin_cache", PYTHONUTF8="1",
+    # The page is drawn by the processor on Winder: its graphics driver took Windows down during browser tests (stops of
+    # 12-23 06:48 and 12-24 19:15, the last with a driver error logged just before; its driver is the newest there is).
+    env = dict(os.environ, PX2_WEBGL="swiftshader", PX2_SLOW_EXTRA=extra, PX2_TWIN_CACHE_DIR=ROOT_W + "/twin_cache", PYTHONUTF8="1",
                OMP_NUM_THREADS="4", MKL_NUM_THREADS="4", PATH=os.path.dirname(PY_W) + os.pathsep + os.environ["PATH"])
     todo, live, n = list(job["files"]), {}, 0
+    shards, min_free, busy_at = int(job.get("shards") or 3), float(job.get("min_free_gb") or 4), time.time()
 
     def kill(p: subprocess.Popen) -> None:
         try:
@@ -113,14 +139,19 @@ def remote() -> int:
     try:
         while (todo or live) and not gone.is_set():
             free = psutil.virtual_memory().available / 2 ** 30
-            if todo and len(live) < int(job.get("shards") or 3) and (not live or free > float(job.get("min_free_gb") or 4)):
+            if live:
+                busy_at = time.time()
+            elif todo and free <= min_free and time.time() - busy_at > LOW_MEM_WAIT_S:
+                _emit(error=f"Winder's memory is low ({free:.1f} GB free, {min_free:.0f} needed): {len(todo)} file(s) not started")
+                return 4
+            if todo and may_start(len(live), shards, free, min_free):
                 f, n = todo.pop(0), n + 1
                 x, log = f"{ROOT_W}/tmp/r{n}.xml", open(f"{ROOT_W}/tmp/r{n}.log", "w", encoding="utf-8")
                 if os.path.exists(x):
                     os.remove(x)
                 mk = ["-m", job["marker"]] if job.get("marker") else []
                 live[f] = (subprocess.Popen([PY_W, "-m", "pytest", "-q", "-p", "no:cacheprovider", *mk,
-                                             f"--junitxml={x}", f], cwd=REPO_W, env=env, stdout=log,
+                                             f"--junitxml={x}", f], cwd=repo, env=env, stdout=log,
                                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                                             creationflags=NOWIN | BELOW), time.time(), x, log)
                 time.sleep(1)

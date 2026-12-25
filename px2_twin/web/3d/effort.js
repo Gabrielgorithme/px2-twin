@@ -76,10 +76,10 @@ export const LIVE_MODES = { now: "now (live)", peak: "peak since reset" };
 
 // FE rows' limits, TWIN-PLAN section 5: shown in every modelled part's panel.
 export const SCALING_NOTE =
-  "Scaling: stress = k · load^n of one row (k and n from the row's source; n = 1 for linear FE and hand formulas). " +
+  "Scaling: stress = k · load^n of one row (k and n from the row's source; n = 1 for linear FE and hand formulas), plus a steady part where a screw's clamp adds one. " +
   "FE rows were solved for one load direction (the source's case); during the shot the row uses the load's " +
   "magnitude with that direction (assumed). Dry-fire values depend on the string EA (assumed, 75 to 1200 kN, AS-SIZE). " +
-  "Limits are the sources' own (yield for metals, 0.77 % strain for limbs, break load for cords).";
+  "Limits are the sources' own (yield for metals, 338 MPa for 7075 over the 25 000 shots, 0.77 % strain for limbs, break load for cords).";
 
 // Banded scale (TWIN-UI workstation, contour-plot style): with n bands (the workstation sets EFFORT_BANDS = 12), band k
 // shows stop k exactly, the FE scale's banding (colour_scale.js scaleBandX), so a part's colour is exactly one swatch
@@ -190,6 +190,20 @@ export class EffortView {
     if (!text) return "";
     const open = this.openMarks.has(key);
     return ` <span class="ef-mk toy-mark" role="button" tabindex="0" data-key="${esc(key)}" title="click: why ≈">≈</span>${open ? ` <span class="ef-mk-note muted">${esc(text)}</span>` : ""}`;
+  }
+
+  // TWIN-HONEST: the design case, where parts are judged, beside the loads this answer has: a quiet ≈ explained on click.
+  // Every number is the answer's effort.design_case (px2_twin/twin/effort_timeline.py). parts: only these (part panel).
+  designText(parts) {
+    const D = this.E?.design_case;
+    if (!D) return null;
+    const one = (c) => {
+      const all = Object.entries(c.parts).filter(([p]) => !parts || parts.includes(p)).sort((a, b) => b[1].u - a[1].u);
+      if (!all.length) return null;
+      return `${c.label}, cable ${c.loads.Ts_N.toFixed(0)} N: ${all.slice(0, parts ? 1 : 3).map(([p, v]) => `${p} u ${fmtU(v.u)} (${v.row})`).join(", ")}`;
+    };
+    const t = [one(D.shot), one(D.dry_fire)].filter(Boolean);
+    return t.length ? `Parts are judged in the design case, at higher loads than this bow's own shown here. ${t.join(". ")}. Simulated on assumed inputs.` : null;
   }
 
   // A new answer: rows and the grey list of this answer, mapped onto the CAD parts.
@@ -340,6 +354,7 @@ export class EffortView {
         : `<div class="muted">Colour of a part = its largest row's u ${this.mode === "now" ? "at the sample under the cursor" : "over this answer (loading and this shot; the shot at its run maxima)"}. ` +
           `Payload field <span class="mono">effort.${this.mode === "now" ? "samples[i]" : "peaks"}</span>; nothing computed in the page.` +
           (gov ? ` Governing over the answer: <b>${esc(gov.part)}</b> u ${fmtU(gov.u)} (${esc(gov.row)}).` : "") + `</div>`) +
+      `<div class="muted">where parts are judged${this.markHtml("design", this.designText(null))}</div>` +
       `<ul class="ef-list">${list}</ul>`;
   }
 
@@ -388,7 +403,7 @@ export class EffortView {
     const head = st.kind === "value"
       ? `<span class="ef-tag" style="background:${st.colour};color:${tagText(st.colour)}" data-u="${st.u}">u ${fmtU(st.u)}</span> governing <b>${esc(st.part)}</b> · ${esc(st.row)}${st.over ? ' <span class="badge fail">over the allowable</span>' : ""}`
       : `<span class="ef-tag nv">no value here</span> ${esc(st.why)}`;
-    return `<div class="ef-panel" data-state="${st.kind}"><div class="ef-head">${head}${st.mark ? this.markHtml(`head|${node}`, st.mark) : ""} <span class="muted">(${(this.live ? LIVE_MODES : MODES)[this.mode]})</span></div>` +
+    return `<div class="ef-panel" data-state="${st.kind}"><div class="ef-head">${head}${st.mark ? this.markHtml(`head|${node}`, st.mark) : ""} <span class="muted">(${(this.live ? LIVE_MODES : MODES)[this.mode]})</span>${this.markHtml(`design|${node}`, this.designText(m.parts))}</div>` +
       this.partsTable(m.parts, i, false) + (m.refParts.length ? this.partsTable(m.refParts, i, true) : "") +
       `<p class="muted">${esc(SCALING_NOTE)}</p></div>`;
   }

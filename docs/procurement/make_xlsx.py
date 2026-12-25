@@ -23,6 +23,7 @@ SHIPPING = {  # order letter -> (shop, shipping EUR, note)
     "C": ("Schraubenluchs.de (Germany)", 20.00, "ASSUMED 20.00: the France rate is not published (only Austria 20.00)"),
     "F": ("filament2print.com (Spain)", 0.0, "NOT READ: free from 99 EUR to the EU; the France rate under 99 was not read "
           "(HW-LIST5), so 0.00 here understates order F"),
+    "G": ("Scholz Mechanik (Germany)", 0.0, "NOT READ: the page shows no shipping cost, so 0.00 here understates order G"),
 }
 HEAD_FILL = PatternFill("solid", fgColor="DDE6F0")
 

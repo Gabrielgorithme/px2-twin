@@ -92,11 +92,18 @@ def dump_dom(args: list[str], profile: str | Path, timeout: float) -> str:
 
     12-21: Edge 159.0.4402.72 exits with code 0 after about 1 s and prints nothing for ``--dump-dom``, whatever the
     page. When Edge prints nothing at all, the same command runs once in Chrome (same flags, its own profile); an
-    empty page that Edge or Chrome did render still prints its markup, so no failure of the page is hidden."""
-    out = _dump_once(args, profile, timeout)
-    if not out.strip() and Path(args[0]).name.lower() == "msedge.exe" and Path(CHROME).exists():
-        prof = f"{profile}_chrome"
-        print("dump_dom: Edge printed nothing; the page runs in Chrome", file=sys.stderr)
+    empty page that Edge or Chrome did render still prints its markup, so no failure of the page is hidden.
+
+    A profile stays with one browser (GH-TESTS-GREEN, 12-24): once a visit went to Chrome, later visits with the same
+    ``profile`` go straight to Chrome's. Otherwise a second visit that Edge does print reads Edge's empty profile, not
+    the settings the first one saved in Chrome's (test_va_boot on GitHub: "light" where the first visit chose dark)."""
+    edge = Path(args[0]).name.lower() == "msedge.exe"
+    prof = f"{profile}_chrome"
+    moved = edge and Path(prof).is_dir()  # an earlier visit of this profile ran in Chrome
+    out = "" if moved else _dump_once(args, profile, timeout)
+    if not out.strip() and edge and Path(CHROME).exists():
+        print("dump_dom: " + ("this profile's earlier visit ran in Chrome" if moved else "Edge printed nothing") +
+              "; the page runs in Chrome", file=sys.stderr)
         out = _dump_once([CHROME, *(f"--user-data-dir={prof}" if a == f"--user-data-dir={profile}" else a
                                     for a in args[1:])], prof, timeout)
     return out
@@ -113,7 +120,9 @@ def _dump_once(args: list[str], profile: str | Path, timeout: float) -> str:
         except subprocess.TimeoutExpired:
             pass
         finally:
-            kill_profile(profile)
+            # a browser that printed its page is closing by itself and still writing its profile (the saved settings a
+            # second visit reads, test_va_look / _boot): 3 s cut that off on a loaded machine
+            kill_profile(profile, 30.0 if out else 3.0)
             if proc.poll() is None:
                 proc.kill()
             if not out:
@@ -202,6 +211,29 @@ def wait_toy_pack(base: str, build: str, part: str = "lever", timeout: float = T
         if time.time() - t0 > timeout:
             raise TimeoutError(f"toy pack {part} of {build} not baked in {timeout:.0f} s")
         time.sleep(5.0)
+
+
+PAGE_BOLT_GR = 250  # the bolt and the answer's options the page opens with (shot.js ShotControl.req, cycle.js loadTwinTimeline)
+
+
+def warm_page(base: str, build: str, timeout: float = 1800.0) -> str:
+    """GH-TESTS-GREEN (12-23): ask the server once for the answer the page of ``build`` opens with, before its browser
+    starts, as warm_run does for a run and wait_toy_pack for Play. A cold answer is a shot solve of minutes on a machine
+    with few cores (246 s measured on 4 threads), and a page wait then timed the solve instead of the page. The page's
+    other slow request, the mechanism geometry, is asked too (kept in the server's memory): 12 s alone, 115 s beside a
+    browser drawing on the same 4 threads. Returns the answer's cache status ("computed", "hit (memory)", "hit (disk)")."""
+    with urllib.request.urlopen(f"{base}/api/twin/run_info?build={build}", timeout=60) as r:
+        ea = json.loads(r.read())["ea_kN"]["default"]
+    body = json.dumps({"build": build, "bolt_gr": PAGE_BOLT_GR, "dry_fire": False, "ea_kN": ea, "ringdown": True, "n": 241,
+                       "include_shapes": True, "effort": True, "smooth": True, "fe": True}).encode()
+    req = urllib.request.Request(f"{base}/api/twin/timeline", data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        if r.status != 200:
+            raise RuntimeError(f"/api/twin/timeline answered {r.status}")
+        status = json.loads(r.read())["cache"]["status"]
+    with urllib.request.urlopen(f"{base}/api/twin/mechanism_geometry?build={build}", timeout=timeout) as r:
+        r.read()
+    return status
 
 
 def warm_run(base: str, overrides_q: str, preset: str = "cad_baseline", timeout: float = 900.0) -> None:

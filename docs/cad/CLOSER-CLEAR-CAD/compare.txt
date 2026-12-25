@@ -1,0 +1,46 @@
+# shapes: Rx.yy = flange radius, down = whole flange smaller, fwd = pin hole forward, rear/sym = flats x mm from the pin (compare.py)
+down.50 {'short_mm': 0.0, 'nut_deg': -7.000000000000526, 'at_stop_ask_deg': -7.000000000000526, 'at_stop_let_deg': -8.500000000000407} {'last_catch_mm': 0.4, 'first_miss_mm': 0.425, 'nut_at_stop_deg': -7.2629796851185775}
+down.45 {'short_mm': 0.0, 'nut_deg': -7.800000000000537, 'at_stop_ask_deg': -7.800000000000537, 'at_stop_let_deg': -8.500000000000407} {'last_catch_mm': 0.45, 'first_miss_mm': 0.475, 'nut_at_stop_deg': -8.020664450399446}
+drawn {'short_mm': 0.3, 'nut_deg': -10.6, 'at_stop_ask_deg': -18.9, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.925, 'first_miss_mm': 0.95, 'nut_at_stop_deg': -15.0}
+down.40 {'short_mm': 0.01, 'nut_deg': -8.4, 'at_stop_ask_deg': -8.6, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.5, 'first_miss_mm': 0.525, 'nut_at_stop_deg': -8.7288070555235}
+fwd.50 {'short_mm': 0.0, 'nut_deg': -7.600000000000534, 'at_stop_ask_deg': -7.600000000000534, 'at_stop_let_deg': -8.500000000000407} {'last_catch_mm': 0.425, 'first_miss_mm': 0.45, 'nut_at_stop_deg': -7.698655754456795}
+fwd.45 {'short_mm': 0.0, 'nut_deg': -8.300000000000544, 'at_stop_ask_deg': -8.300000000000544, 'at_stop_let_deg': -8.500000000000407} {'last_catch_mm': 0.475, 'first_miss_mm': 0.5, 'nut_at_stop_deg': -8.503262101163688}
+rear2.4 {'short_mm': 0.16, 'nut_deg': -9.5, 'at_stop_ask_deg': -11.8, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.775, 'first_miss_mm': 0.8, 'nut_at_stop_deg': -12.163364450491192}
+disc {'short_mm': 0.31, 'nut_deg': -10.7, 'at_stop_ask_deg': -19.2, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.95, 'first_miss_mm': 0.975, 'nut_at_stop_deg': -15.0}
+rear2.5 {'short_mm': 0.21, 'nut_deg': -9.9, 'at_stop_ask_deg': -12.8, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.825, 'first_miss_mm': 0.85, 'nut_at_stop_deg': -13.195064975371052}
+sym2.4 {'short_mm': 0.16, 'nut_deg': -9.6, 'at_stop_ask_deg': -12.0, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.775, 'first_miss_mm': 0.8, 'nut_at_stop_deg': -12.330299148101007}
+sym2.5 {'short_mm': 0.21, 'nut_deg': -9.9, 'at_stop_ask_deg': -12.9, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.825, 'first_miss_mm': 0.85, 'nut_at_stop_deg': -13.210360304880085}
+rear2.55 {'short_mm': 0.23, 'nut_deg': -10.0, 'at_stop_ask_deg': -13.3, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.875, 'first_miss_mm': 0.9, 'nut_at_stop_deg': -13.534195412635935}
+rear2.6 {'short_mm': 0.24, 'nut_deg': -10.1, 'at_stop_ask_deg': -13.6, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.875, 'first_miss_mm': 0.9, 'nut_at_stop_deg': -13.900466774774959}
+sym2.55 {'short_mm': 0.23, 'nut_deg': -10.1, 'at_stop_ask_deg': -13.3, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.875, 'first_miss_mm': 0.9, 'nut_at_stop_deg': -13.604564948259833}
+sym2.6 {'short_mm': 0.24, 'nut_deg': -10.2, 'at_stop_ask_deg': -13.7, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.875, 'first_miss_mm': 0.9, 'nut_at_stop_deg': -14.012198690673468}
+rear2.65 {'short_mm': 0.26, 'nut_deg': -10.2, 'at_stop_ask_deg': -14.0, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.9, 'first_miss_mm': 0.925, 'nut_at_stop_deg': -14.203821477612827}
+sym2.65 {'short_mm': 0.26, 'nut_deg': -10.3, 'at_stop_ask_deg': -14.1, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.9, 'first_miss_mm': 0.925, 'nut_at_stop_deg': -14.444349942266228}
+rear2.7 {'short_mm': 0.27, 'nut_deg': -10.3, 'at_stop_ask_deg': -14.2, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.9, 'first_miss_mm': 0.925, 'nut_at_stop_deg': -14.517769846915964}
+rear2.75 {'short_mm': 0.28, 'nut_deg': -10.4, 'at_stop_ask_deg': -14.9, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.925, 'first_miss_mm': 0.95, 'nut_at_stop_deg': -15.0}
+sym2.7 {'short_mm': 0.28, 'nut_deg': -10.4, 'at_stop_ask_deg': -14.4, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.925, 'first_miss_mm': 0.95, 'nut_at_stop_deg': -14.731763370273091}
+rear2.8 {'short_mm': 0.29, 'nut_deg': -10.5, 'at_stop_ask_deg': -15.7, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.925, 'first_miss_mm': 0.95, 'nut_at_stop_deg': -15.0}
+sym2.75 {'short_mm': 0.29, 'nut_deg': -10.5, 'at_stop_ask_deg': -15.0, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.925, 'first_miss_mm': 0.95, 'nut_at_stop_deg': -15.0}
+sym2.8 {'short_mm': 0.29, 'nut_deg': -10.6, 'at_stop_ask_deg': -15.8, 'at_stop_let_deg': -8.5} {'last_catch_mm': 0.95, 'first_miss_mm': 0.975, 'nut_at_stop_deg': -15.0}
+# (radius, flat distance, corner round): pinch mm, nut angle asked at the stop, margin
+(3, 2.2, 0) 0.07 -9.9 None
+(3, 1.9, 0) 0.0 -6.6 {'last_catch_mm': 0.4, 'first_miss_mm': 0.425, 'nut_at_stop_deg': -6.8333076687901615}
+(3, 2.1, 0) 0.02 -8.8 {'last_catch_mm': 0.55, 'first_miss_mm': 0.575, 'nut_at_stop_deg': -9.113065716569587}
+(3, 2.0, 0) 0.0 -7.7 {'last_catch_mm': 0.475, 'first_miss_mm': 0.5, 'nut_at_stop_deg': -8.067861951392077}
+(3.3, 1.7, 0) 0.0 -5.0 {'last_catch_mm': 0.275, 'first_miss_mm': 0.3, 'nut_at_stop_deg': -5.210167027889355}
+(3.3, 1.8, 0) 0.0 -6.2 {'last_catch_mm': 0.375, 'first_miss_mm': 0.4, 'nut_at_stop_deg': -6.400826756835922}
+(3.3, 2.0, 0) 0.01 -8.6 {'last_catch_mm': 0.55, 'first_miss_mm': 0.575, 'nut_at_stop_deg': -8.828536988799387}
+(3.3, 1.9, 0) 0.0 -7.4 {'last_catch_mm': 0.45, 'first_miss_mm': 0.475, 'nut_at_stop_deg': -7.582432155552035}
+(3, 2.0, 0.3) 0.0 -7.6 {'last_catch_mm': 0.45, 'first_miss_mm': 0.475, 'nut_at_stop_deg': -7.719353421764532}
+(3, 2.1, 0.3) 0.01 -8.7 {'last_catch_mm': 0.525, 'first_miss_mm': 0.55, 'nut_at_stop_deg': -8.88822977538856}
+(2.7, 2.2, 0) 0.0 -8.3 {'last_catch_mm': 0.525, 'first_miss_mm': 0.55, 'nut_at_stop_deg': -8.566252922913025}
+(2.7, 2.1, 0) 0.0 -7.4 {'last_catch_mm': 0.45, 'first_miss_mm': 0.475, 'nut_at_stop_deg': -7.758637740430415}
+(2.7, 2.3, 0) 0.04 -9.0 {'last_catch_mm': 0.55, 'first_miss_mm': 0.575, 'nut_at_stop_deg': -9.292916683325355}
+(3.6, 1.7, 0) 0.0 -5.4 {'last_catch_mm': 0.325, 'first_miss_mm': 0.35, 'nut_at_stop_deg': -5.625458420540935}
+(2.8, 2.2, 0) 0.02 -8.9 {'last_catch_mm': 0.55, 'first_miss_mm': 0.575, 'nut_at_stop_deg': -9.19655842130816}
+# exact circles, and flats 2.7/2.2
+{"n": "flat2.7/2.2", "case": {}, "last_catch_mm": 0.525, "first_miss_mm": 0.55, "nut_at_stop_deg": -8.566252922913025, "short_mm": 0.0, "pinch": {"short_mm": 0.0, "nut_deg": -8.300000000000544, "at_stop_ask_deg": -8.300000000000544, "at_stop_let_deg": -8.500000000000407}}
+{"n": "round2.575", "case": {}, "last_catch_mm": 0.5, "first_miss_mm": 0.525, "nut_at_stop_deg": -8.555900149879006, "short_mm": 0.0, "pinch": {"short_mm": 0.0, "nut_deg": -8.400000000000546, "at_stop_ask_deg": -8.400000000000546, "at_stop_let_deg": -8.500000000000407}}
+{"n": "round2.55", "case": {}, "last_catch_mm": 0.45, "first_miss_mm": 0.475, "nut_at_stop_deg": -8.1553095351362, "short_mm": 0.0, "pinch": {"short_mm": 0.0, "nut_deg": -8.00000000000054, "at_stop_ask_deg": -8.00000000000054, "at_stop_let_deg": -8.500000000000407}}
+{"n": "round2.6", "case": {}, "last_catch_mm": 0.525, "first_miss_mm": 0.55, "nut_at_stop_deg": -8.937631658679026, "short_mm": 0.0, "pinch": {"short_mm": 0.02, "nut_deg": -8.5, "at_stop_ask_deg": -8.8, "at_stop_let_deg": -8.5}}
+{"n": "flat2.7/2.175", "case": {}, "last_catch_mm": 0.5, "first_miss_mm": 0.525, "nut_at_stop_deg": -8.314536394579653, "short_mm": 0.0, "pinch": {"short_mm": 0.0, "nut_deg": -8.00000000000054, "at_stop_ask_deg": -8.00000000000054, "at_stop_let_deg": -8.500000000000407}}

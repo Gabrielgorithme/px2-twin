@@ -38,11 +38,14 @@ from typing import Any
 
 import numpy as np
 
-TOY_SHOT_VERSION = "1.0.0"
+from px2_twin.core.bolt_estimate import best_estimate
+
+TOY_SHOT_VERSION = "1.1.0"   # 1.1.0: the nut and sear driven by this shot's string (``release``)
 GRAIN_G = 0.06479891
 GRID_GR = tuple(float(g) for g in range(100, 601, 10))
 REFERENCE_GR = (154.0, 250.0, 400.0)  # shot_dynamics.sim.BOLTS_GR
 REC_US = 10.0                          # simulate's record_every_us default: the full-rate history
+RELEASE_KEEP_MS, TIMELINE_US = 2.5, 50.0   # the release (longest measured 2.44 ms), and shot_dynamics.sim.TIMELINE_STEP_US
 K_CANDIDATES = (5, 10, 20, 50)    # measured on 154 gr: k 1 / 2 / 4 / 10 / 20 gave 14245 / 8004 / 5249 / 3946 / 3666 samples
 QUANT = 20.0                           # a column is stored at a decimal step <= its tolerance / QUANT (t: full float64)
 FD_RATE_LOADS = False                  # measured: Hermite on a central-difference rate made the 154 gr series 1.5x larger
@@ -98,7 +101,7 @@ PEAK_COL = {"Tp": "Tp_N", "Ts": "Ts_N", "cam": "cam_N", "pin": "pin_N", "clamp":
 
 NOT_MODELLED = ("BAL-03 is lumped, an upper estimate (SHOT-FLEX, 154 gr, efficiency): limb modes -0.0017, distributed "
                 "string -0.0085, axle friction -0.0177, hysteresis -0.0036, and an assumed unmodelled -0.045. Instant "
-                "release: the nut and sear opening (TRIG-STOPS release model) is not coupled to the shot. Past brace "
+                "release: the nut and sear opening (TRIG-STOPS release model, driven by this shot's string) does not act back on the shot. Past brace "
                 "the cam and tip poses are BAL-03's linear extrapolation in beta (audited to beta -1.6 mm) and the "
                 "limb shape, tangent points and limb stress are held at their brace values.")
 DRY_AFTER = ("Dry fire: the baked run goes past the string's first stop, through the slack string's rebounds, to where "
@@ -458,6 +461,10 @@ def _forced(full: dict[str, np.ndarray], ring: dict[str, Any], peak_times_ms: li
         j = int(np.argmin(np.abs(full["t_s"] - t_ms * 1e-3)))
         if abs(full["t_s"][j] - t_ms * 1e-3) < 1e-10:
             m[j] = True
+    # while the nut and sear open the timeline stops at its own 50 us samples (timeline_gaps.extra_keys): those records
+    # are kept, so that both show one number there (the string's 14.6 N dip at 1.45 ms was replayed 1.2 % high)
+    t = np.round(full["t_s"] * 1e6 / REC_US, 6)
+    m[(full["t_s"] <= RELEASE_KEEP_MS * 1e-3) & (t % (TIMELINE_US / REC_US) == 0)] = True
     return m
 
 
@@ -800,6 +807,7 @@ def build_pack(raw: dict[str, Any], k: int | None = None, use_load_rates: bool =
             "bake_s": None, "bake_sim_s": round(raw["t_sim_s"], 3), "bake_ring_s": round(raw["t_ring_s"], 3),
         },
         "headline": {"row": row, "ring_summary": ring["summary"], "E_shot_J": raw["e_shot"],
+                     "best_estimate": best_estimate(raw["bolt_gr"], raw["e_shot"], raw["ea_kN"], row["efficiency"]),
                      "basis": "the sim's own numbers (ShotRow of _row(simulate(...)), ringdown's summary), copied"},
         "events": _events(raw, full),
         "series": ser,
@@ -867,10 +875,23 @@ def _fit_bow(pack: dict[str, Any], raw: dict[str, Any], samples: list[dict[str, 
     return pack
 
 
+def release(service: Any, name: str, raw: dict[str, Any]) -> dict[str, Any]:
+    """Nut and sear after the break, driven by this shot's string: the timeline's own table (timeline_gaps), from the
+    same samples."""
+    from px2_twin.sims.latch_contact.sim import _build_latch_cfg, _LatchSim
+    from px2_twin.toy import toy_trigger as TT
+
+    b = service.warm(name)
+    if b.release_poses is None:
+        b.release_poses = TT.release_poses(_LatchSim(_build_latch_cfg(b.res.design, b.cad)), b.res.sims["latch_contact"])
+    return TT.release_from_shot(raw["out"]["dry_fire_timeline" if raw["bolt_gr"] is None else "timeline"], b.release_poses)
+
+
 def bake(service: Any, name: str, bolt_gr: float | None, ea_kN: float) -> dict[str, Any]:
     t0 = time.perf_counter()
     raw = run_setting(service, name, bolt_gr, ea_kN)
     pack = attach_bow(build_pack(raw), raw)
+    pack["release"] = _jsonable(release(service, name, raw))
     pack["manifest"]["bake_s"] = round(time.perf_counter() - t0, 3)
     return pack
 
@@ -909,9 +930,12 @@ class ShotPacks:
 
     def path(self, name: str, key: str, ea_kN: float, bolt_gr: float | None) -> Path:
         # a dry pack's name carries the ring-down's version: one baked before DRYFIRE-RING (6.8 ms long) is not served;
-        # the bolts' packs did not change and keep their names
+        # the bolts' packs did not change and keep their names. The folder carries the release's code and data
+        # (timeline_gaps.inputs_fingerprint), which the build key leaves out
         label = _label(bolt_gr) if bolt_gr is not None else f"dry_ring{_sim_versions()['ringdown']}"
-        return self.cache_dir() / f"{name}_{key[:24]}_ea{ea_kN:g}_{TOY_SHOT_VERSION}" / f"{label}.json"
+        from px2_twin.twin.timeline_gaps import inputs_fingerprint
+
+        return self.cache_dir() / f"{name}_{key[:24]}_ea{ea_kN:g}_{TOY_SHOT_VERSION}_r{inputs_fingerprint()}" / f"{label}.json"
 
     def get(self, name: str, bolt_gr: float | None, ea_kN: float, start_grid: bool = True) -> tuple[str, str]:
         """(pack JSON, 'hit' | 'baked'). Blocks while it bakes (one setting: seconds). Raises NotReady while the

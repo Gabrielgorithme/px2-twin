@@ -1,0 +1,40 @@
+{
+ "status": "closed",
+ "date": "2026-12-23",
+ "tag": "safepocket",
+ "task": "SAFE-POCKET-CAD",
+ "record": "data/cad_sync/pending/2026-12-23_safepocket.json",
+ "refused": [
+  "M4x14",
+  "SearNeedle",
+  "TriggerLeft"
+ ],
+ "registry_entries": [
+  "3x10 Dowel",
+  "Sear",
+  "TriggerLeft"
+ ],
+ "findings": [
+  "M4x14: placement of A. Cam-1/M4x14-1 in Load  -> moved 0.0000 mm, rotation 5.12e-05. No automatic re-validation: needs a task (re-check TIP-PIN's pin and CAD-GAB2B's screw engagement with the new hardware).",
+  "M4x14: placement of A. Cam-1/M4x14-2 in Load  -> moved 0.0000 mm, rotation 5.12e-05. No automatic re-validation: needs a task (re-check TIP-PIN's pin and CAD-GAB2B's screw engagement with the new hardware).",
+  "M4x14: placement of A. Cam-1/M4x14-3 in Load  -> moved 0.0000 mm, rotation 5.12e-05. No automatic re-validation: needs a task (re-check TIP-PIN's pin and CAD-GAB2B's screw engagement with the new hardware).",
+  "M4x14: placement of A. Cam-1/M4x14-4 in Load  -> moved 0.0000 mm, rotation 5.12e-05. No automatic re-validation: needs a task (re-check TIP-PIN's pin and CAD-GAB2B's screw engagement with the new hardware).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-1 in Load  -> moved 0.0215 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-2 in Load  -> moved 0.0215 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-3 in Load  -> moved 0.0215 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-4 in Load  -> moved 0.0215 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-5 in Load  -> moved 0.0215 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-6 in Load  -> moved 0.0215 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-7 in Load  -> moved 0.0215 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-8 in Load  -> moved 0.0215 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "SearNeedle: placement of A. Slider-1/SearNeedle-9 in Load  -> moved 0.0215 mm, rotation 0.00e+00. Drift reads from this part: sear_pivot, sear_material, pack_sear_material. No automatic re-validation: needs a task (re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear).",
+  "TriggerLeft: 1 bore / slot end / pivot moved or gone, e.g. r 2.08 at (6.2984, 1.8472, 0.0) part frame 6 cylinders -> 5 still in place. Drift reads from this part: trigger_pivot, trigger_blade_R_range. No automatic re-validation: needs a task (re-run TRIG-CHK1's trigger pull and SAFE-NEW's safety checks on the new trigger)."
+ ],
+ "todo": [],
+ "clear_by": [
+  "re-validate each part (python -m tools.cad_sync sim <part>, or the task its registry recipe names), then: python -m tools.cad_sync accept <parts> --by <task> --record data/cad_sync/pending/2026-12-23_safepocket.json",
+  "python -m tools.cad_sync pending --close data/cad_sync/pending/2026-12-23_safepocket.pending.json --by <task> (closes only when the guard on this record passes against the reference)"
+ ],
+ "closed_by": "CAD-RESYNC-LAST",
+ "closed": "2026-12-25"
+}

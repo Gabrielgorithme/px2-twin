@@ -1,0 +1,148 @@
+{
+ "cover_folded": {
+  "key": "9c40e4e8175dcdb1",
+  "peak_vm_MPa": 181.5,
+  "u_knock": 0.395,
+  "u_cocking_fatigue_23.6Nm": 0.229,
+  "peak_at_B": [
+   -333.3,
+   4.6,
+   5.0
+  ],
+  "converged": false,
+  "change_pct": 17.8,
+  "max_disp_mm": 0.126,
+  "warnings": [],
+  "note": "solved on the shape before 12-24 09:15 (sharp floor in the wheel's pocket, wheel edge R0.8), and before the R3 foot"
+ },
+ "cover_down": {
+  "key": "d0a1469b627878ca",
+  "peak_vm_MPa": 186.0,
+  "u_knock": 0.404,
+  "u_cocking_fatigue_23.6Nm": 0.234,
+  "peak_at_B": [
+   -333.3,
+   4.7,
+   5.0
+  ],
+  "converged": false,
+  "change_pct": 15.9,
+  "max_disp_mm": 0.141,
+  "warnings": [],
+  "note": "solved on the shape before 12-24 09:15 (sharp floor in the wheel's pocket, wheel edge R0.8), and before the R3 foot"
+ },
+ "cover_plate": {
+  "key": "33b0c8d01793e91d",
+  "peak_vm_MPa": 393.7,
+  "u_knock": 0.856,
+  "u_cocking_fatigue_23.6Nm": 0.496,
+  "peak_at_B": [
+   -324.1,
+   6.0,
+   12.8
+  ],
+  "converged": false,
+  "change_pct": 27.8,
+  "max_disp_mm": 0.328,
+  "warnings": [],
+  "note": "solved on the shape before 12-24 09:15 (sharp floor in the wheel's pocket, wheel edge R0.8)"
+ },
+ "half_tail": {
+  "key": "bb08d9bcac0692cb",
+  "peak_vm_MPa": 228.8,
+  "u_knock": 0.497,
+  "u_cocking_fatigue_23.6Nm": 0.288,
+  "peak_at_B": [
+   -297.4,
+   0.0,
+   -69.9
+  ],
+  "converged": true,
+  "change_pct": 2.9,
+  "max_disp_mm": 0.535,
+  "warnings": [],
+  "note": "solved on the shape before 12-24 09:15 (sharp floor in the wheel's pocket, wheel edge R0.8): only the spot under the wood (-297, 0, -70) counts; for the neck see half_tail_corner"
+ },
+ "half_unfold": {
+  "key": "c7ed10c94e6bfe82",
+  "peak_vm_MPa": 220.1,
+  "u_knock": 0.478,
+  "u_cocking_fatigue_23.6Nm": 0.277,
+  "peak_at_B": [
+   -297.7,
+   0.0,
+   -70.4
+  ],
+  "converged": false,
+  "change_pct": null,
+  "max_disp_mm": 0.565,
+  "warnings": [],
+  "note": "solved on the shape before 12-24 09:15 (sharp floor in the wheel's pocket, wheel edge R0.8): only the spot under the wood (-297, 0, -70) counts; for the neck see half_unfold_corner"
+ },
+ "half_rear": {
+  "key": "b381d03a5928ab4e",
+  "peak_vm_MPa": 233.3,
+  "u_knock": 0.507,
+  "u_cocking_fatigue_23.6Nm": 0.294,
+  "peak_at_B": [
+   -297.4,
+   0.0,
+   -69.9
+  ],
+  "converged": true,
+  "change_pct": 0.4,
+  "max_disp_mm": 0.57,
+  "warnings": [],
+  "note": "final shape"
+ },
+ "half_tail_corner": {
+  "key": "8308ab087c066034",
+  "peak_vm_MPa": 132.2,
+  "u_knock": 0.287,
+  "u_cocking_fatigue_23.6Nm": 0.167,
+  "peak_at_B": [
+   -314.7,
+   6.1,
+   -21.4
+  ],
+  "converged": true,
+  "change_pct": 1.6,
+  "max_disp_mm": 0.546,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 215.1 MPa at (-297.70, 0.00, -70.39) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 132.2 MPa \u2014 check peak_in selector bounds"
+  ],
+  "note": "final shape; peak read at the neck under the bow's lower corner"
+ },
+ "half_unfold_corner": {
+  "key": "e5606c091dd09180",
+  "peak_vm_MPa": 135.5,
+  "u_knock": 0.295,
+  "u_cocking_fatigue_23.6Nm": 0.171,
+  "peak_at_B": [
+   -314.8,
+   6.1,
+   -21.7
+  ],
+  "converged": true,
+  "change_pct": 0.9,
+  "max_disp_mm": 0.562,
+  "warnings": [
+   "peak_in blind spot on body 0: unmasked interior peak 219.0 MPa at (-297.70, 0.00, -70.39) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 135.5 MPa \u2014 check peak_in selector bounds"
+  ],
+  "note": "final shape; peak read at the neck under the bow's lower corner"
+ },
+ "half_rear_corner": {
+  "key": "b582d061a5239181",
+  "peak_vm_MPa": 209.9,
+  "u_knock": 0.456,
+  "u_cocking_fatigue_23.6Nm": 0.265,
+  "peak_at_B": [
+   -314.2,
+   5.9,
+   -21.1
+  ],
+  "converged": true,
+  "change_pct": 2.0,
+  "note": "final shape; written by hand from two meshes: 206 MPa on the global mesh (half_rear's field), 210 with about 0.23 mm between nodes; the third mesh was stopped when the PC was lent out"
+ }
+}

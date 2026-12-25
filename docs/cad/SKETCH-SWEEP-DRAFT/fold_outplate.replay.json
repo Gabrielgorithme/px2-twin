@@ -1,0 +1,13 @@
+{
+ "task": "SKETCH-SWEEP-DRAFT",
+ "made": "2026-12-24T02:20:57",
+ "script": "fold_outplate.py",
+ "script_sha256": "50284a26f27c9e1a452129ff30b52483c5d37550ef96909b269befabaa5372fc",
+ "backup": "PX2_backup_2026-12-23_CAM-FLOW_run2.zip",
+ "state": "check_by_hand",
+ "ok": false,
+ "why": [
+  "no result from SolidWorks: {\"ok\": true, \"state\": \"done\", \"job_id\": 1, \"elapsed_s\": 94.1, \"stdout\": \"\", \"output_file\": \"~\\\\AppData\\\\Local\\\\GG-SolidWorks-MCP\\\\outputs\\\\20261224_022512_job1_data.txt\", \"data\": {\"truncated\": true, \"chars\": 21054, \"file\": \"~\\\\AppData\\\\Local\\\\GG-SolidWorks-MCP\\\\outputs\\\\20261224_022512_job1_data.txt\"}, \"sw\": {\"active_doc\": null, \"active_dirty\": null, \"dialogs\": []}}",
+  "his files may be changed: compare with PX2_backup_2026-12-23_CAM-FLOW_run2.zip before anything else"
+ ]
+}
