@@ -2552,6 +2552,28 @@
    "audit": "full"
   },
   {
+   "id": "STRING-SWING",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "deps": [
+    "DRYFIRE-COUNT"
+   ],
+   "dep_reason": {
+    "DRYFIRE-COUNT": "its model and results"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "The string's real peak in a dry fire, with the bolt guide in its way",
+   "spec": "run2/specs/STRING-SWING.md",
+   "acceptance": [
+    "String peak over 60 ms with and without the guide contact, with a band; loads and verdicts that change, old against new; proposed text for rule 28."
+   ],
+   "est_h": 2,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
