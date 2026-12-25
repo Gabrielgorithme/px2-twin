@@ -1162,146 +1162,122 @@
   },
   {
    "part": "RearLimbHolder#1",
-   "load_case": "dry_fire_EA300_E40",
-   "fe_key": "e825e65fa939299e",
+   "load_case": "dry_fire_5050N_r5",
+   "fe_key": "81457a82818568f5",
    "source": {
-    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
-    "sha256": "4e426af7cb80b2aa",
-    "volume_mm3": 10087.893,
-    "cad_mm3": 10087.7708
+    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
+    "sha256": "e6960a328eb43a71",
+    "volume_mm3": 10246.187,
+    "cad_mm3": 10246.0134
    },
    "shape": {
-    "volume_mm3": 10070.8976,
-    "area_mm2": 5781.3894,
+    "volume_mm3": 10229.943,
+    "area_mm2": 5818.1597,
     "inertia_mm5": [
-     903922.09,
-     4145376.249,
-     4993338.49
+     931706.131,
+     4209043.548,
+     5083029.569
     ]
-   },
-   "older": {
-    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
-    "until": "next holder solve"
    }
   },
   {
    "part": "RearLimbHolder#1",
-   "load_case": "latched_E40",
-   "fe_key": "5a0d54475f27b57c",
+   "load_case": "latched_E40_r5",
+   "fe_key": "95acf391671d593c",
    "source": {
-    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
-    "sha256": "4e426af7cb80b2aa",
-    "volume_mm3": 10087.893,
-    "cad_mm3": 10087.7708
+    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
+    "sha256": "e6960a328eb43a71",
+    "volume_mm3": 10246.187,
+    "cad_mm3": 10246.0134
    },
    "shape": {
-    "volume_mm3": 10070.8976,
-    "area_mm2": 5781.3894,
+    "volume_mm3": 10229.943,
+    "area_mm2": 5818.1597,
     "inertia_mm5": [
-     903922.09,
-     4145376.249,
-     4993338.49
+     931706.131,
+     4209043.548,
+     5083029.569
     ]
-   },
-   "older": {
-    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
-    "until": "next holder solve"
    }
   },
   {
    "part": "RearLimbHolder#1",
-   "load_case": "shot_154gr_E40",
-   "fe_key": "f34ecab44a558d5a",
+   "load_case": "shot_154gr_E40_r5",
+   "fe_key": "26eb7fe678955c73",
    "source": {
-    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
-    "sha256": "4e426af7cb80b2aa",
-    "volume_mm3": 10087.893,
-    "cad_mm3": 10087.7708
+    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
+    "sha256": "e6960a328eb43a71",
+    "volume_mm3": 10246.187,
+    "cad_mm3": 10246.0134
    },
    "shape": {
-    "volume_mm3": 10070.8976,
-    "area_mm2": 5781.3894,
+    "volume_mm3": 10229.943,
+    "area_mm2": 5818.1597,
     "inertia_mm5": [
-     903922.09,
-     4145376.249,
-     4993338.49
+     931706.131,
+     4209043.548,
+     5083029.569
     ]
-   },
-   "older": {
-    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
-    "until": "next holder solve"
    }
   },
   {
    "part": "RearLimbHolder#2",
-   "load_case": "dry_fire_EA300_E40",
-   "fe_key": "383dfe5f209feed5",
+   "load_case": "dry_fire_5050N_r5",
+   "fe_key": "03c73e102c7a39f9",
    "source": {
-    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
-    "sha256": "4e426af7cb80b2aa",
-    "volume_mm3": 10087.893,
-    "cad_mm3": 10087.7708
+    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
+    "sha256": "e6960a328eb43a71",
+    "volume_mm3": 10246.187,
+    "cad_mm3": 10246.0134
    },
    "shape": {
-    "volume_mm3": 10070.8953,
-    "area_mm2": 5781.3893,
+    "volume_mm3": 10229.9416,
+    "area_mm2": 5818.1598,
     "inertia_mm5": [
-     903921.823,
-     4145375.097,
-     4993337.094
+     931705.94,
+     4209042.865,
+     5083028.708
     ]
-   },
-   "older": {
-    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
-    "until": "next holder solve"
    }
   },
   {
    "part": "RearLimbHolder#2",
-   "load_case": "latched_E40",
-   "fe_key": "715d8e1c232e7365",
+   "load_case": "latched_E40_r5",
+   "fe_key": "35d349aae7348d04",
    "source": {
-    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
-    "sha256": "4e426af7cb80b2aa",
-    "volume_mm3": 10087.893,
-    "cad_mm3": 10087.7708
+    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
+    "sha256": "e6960a328eb43a71",
+    "volume_mm3": 10246.187,
+    "cad_mm3": 10246.0134
    },
    "shape": {
-    "volume_mm3": 10070.8953,
-    "area_mm2": 5781.3893,
+    "volume_mm3": 10229.9416,
+    "area_mm2": 5818.1598,
     "inertia_mm5": [
-     903921.823,
-     4145375.097,
-     4993337.094
+     931705.94,
+     4209042.865,
+     5083028.708
     ]
-   },
-   "older": {
-    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
-    "until": "next holder solve"
    }
   },
   {
    "part": "RearLimbHolder#2",
-   "load_case": "shot_154gr_E40",
-   "fe_key": "151f6cc7c83f2429",
+   "load_case": "shot_154gr_E40_r5",
+   "fe_key": "5d76a861618cdd0f",
    "source": {
-    "step": "docs/fe/inputs/riser/RearLimbHolder_1.step",
-    "sha256": "4e426af7cb80b2aa",
-    "volume_mm3": 10087.893,
-    "cad_mm3": 10087.7708
+    "step": "docs/cad/DRYFIRE-GAINS/RearLimbHolder_o5.step",
+    "sha256": "e6960a328eb43a71",
+    "volume_mm3": 10246.187,
+    "cad_mm3": 10246.0134
    },
    "shape": {
-    "volume_mm3": 10070.8953,
-    "area_mm2": 5781.3893,
+    "volume_mm3": 10229.9416,
+    "area_mm2": 5818.1598,
     "inertia_mm5": [
-     903921.823,
-     4145375.097,
-     4993337.094
+     931705.94,
+     4209042.865,
+     5083028.708
     ]
-   },
-   "older": {
-    "note": "inner corner enlarged 12-23 (DRYFIRE-GAINS); u 0.83 in a dry fire on the new shape (docs/dryfire/settle/parts.md)",
-    "until": "next holder solve"
    }
   },
   {
@@ -1414,27 +1390,23 @@
   },
   {
    "part": "Sear#1",
-   "load_case": "L2_latched_600N_mu030_4140",
-   "fe_key": "79b21b56fb5a4a75",
+   "load_case": "latched_600N_mu030_saved_1224",
+   "fe_key": "74f5455de9f03d36",
    "source": {
-    "step": "docs/fe/inputs/Sear_2026-12-21.step",
-    "sha256": "2c8d34051c30e743",
-    "volume_mm3": 952.415,
-    "cad_mm3": 952.4203,
+    "step": "docs/cad/SEAR-ROUNDS-CAD/Sear_saved.step",
+    "sha256": "86bac2e77f2f09a6",
+    "volume_mm3": 959.166,
+    "cad_mm3": 959.1709,
     "note": "two solids in the STEP, one part"
    },
    "shape": {
-    "volume_mm3": 954.4661,
-    "area_mm2": 1230.448,
+    "volume_mm3": 961.1056,
+    "area_mm2": 1241.3438,
     "inertia_mm5": [
-     14842.214,
-     29162.988,
-     35247.365
+     14982.14,
+     30020.562,
+     36208.951
     ]
-   },
-   "older": {
-    "note": "nose corner R1.5 and axle lugs R2.2 since 12-24 (SEAR-ROUNDS-CAD); renewed values in the Effort rows",
-    "until": "next latched sear solve"
    }
   },
   {
@@ -1719,26 +1691,22 @@
   },
   {
    "part": "TriggerLeft#1",
-   "load_case": "latched_600N_mu030_saved_1222",
-   "fe_key": "754bc439d6efb00c",
+   "load_case": "latched_600N_mu030_saved_1224",
+   "fe_key": "dfd9344138555c99",
    "source": {
-    "step": "docs/cad/TRIG-STOP-TRIM/TriggerLeft_saved.step",
-    "sha256": "4a6ffb157cf80f78",
-    "volume_mm3": 3397.026,
-    "cad_mm3": 3396.9581
+    "step": "docs/cad/SAFE-POCKET-CAD/TriggerLeft_saved.step",
+    "sha256": "c922a5c704d5ad08",
+    "volume_mm3": 3395.103,
+    "cad_mm3": 3395.0347
    },
    "shape": {
-    "volume_mm3": 3398.584,
-    "area_mm2": 2760.2019,
+    "volume_mm3": 3396.7327,
+    "area_mm2": 2760.5124,
     "inertia_mm5": [
-     171200.939,
-     592487.183,
-     750227.095
+     171172.562,
+     592045.032,
+     749765.197
     ]
-   },
-   "older": {
-    "note": "safety pocket deepened 12-24 (SAFE-POCKET-CAD), away from the cheek",
-    "until": "next trigger solve"
    }
   },
   {
