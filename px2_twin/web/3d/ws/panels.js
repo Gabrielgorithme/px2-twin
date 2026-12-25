@@ -14,7 +14,8 @@ export function shotEstimateNote(row, checks, best) {
     level: "upper estimate",
     note: `the shot model has no limb vibration or hysteresis; its friction on the rail is counted${eff ? ` (${eff})` : ""}. ` +
       (best ? `Best estimate for this ${fmt(best.bolt_gr, 0)} gr bolt: ${rng(best, "v_bolt_mps", 1)} m/s, ${rng(best, "KE_bolt_J", 1)} J, ` +
-        `${fmt(100 * best.eta, 0)} % efficiency (assumed; needle bearings in the cams; ${best.source})`
+        `${fmt(100 * best.eta, 0)} % efficiency (assumed; needle bearings in the cams; ${best.source})` +
+        (fl && best.KE_bolt_J < fl.limit ? `. That is under the ${fmt(fl.limit, 0)} J target at this cord stiffness (EA ${fmt(best.ea_kN, 0)} kN)` : "")
         : "No best estimate for this bolt and cord (solved from 154 to 400 gr, at the cord stiffnesses offered)") +
       (fl ? `; the 11 J floor check on it: ${fmt(fl.value, 2)} J, ${fl.status}` : "") + ". Only a chronograph settles it.",
   };

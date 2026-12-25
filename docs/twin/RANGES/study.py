@@ -161,7 +161,8 @@ def outputs(r: Any) -> dict[str, float]:
     return out
 
 
-def solve(rows: list[dict]) -> list[dict]:
+def solve(rows: list[dict], save: Any = lambda rows: None) -> list[dict]:
+    """``save(rows)`` after every run, so that a stopped study goes on where it was."""
     from px2_twin.twin import build as B
 
     nominal = B.run_build(BUILD)
@@ -169,7 +170,9 @@ def solve(rows: list[dict]) -> list[dict]:
     jobs = [("nominal", 0.0)] + [(k, d) for k, v in INPUTS.items() for d in v["runs"]]
     jobs = [j for j in jobs if j not in have]
     with ProcessPoolExecutor(2, max_tasks_per_child=1) as ex:  # two at once (memory, 12-25); a fresh process per run: no run sees another's changes
-        rows = rows + list(ex.map(run_case, jobs))
+        for got_row in ex.map(run_case, jobs):
+            rows = [*rows, got_row]
+            save(rows)
     want, got = outputs(nominal), next(r for r in rows if r["input"] == "nominal")["outputs"]
     bad = {k: (v, got[k]) for k, v in want.items() if abs(got[k] - v) > 1e-9 * abs(v)}
     if bad:
@@ -273,7 +276,8 @@ def main() -> None:
     old = json.loads(RUNS.read_text(encoding="utf-8")) if RUNS.exists() else {"rows": []}
     if "--post" not in sys.argv:
         commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
-        old = {"note": f"simulated; {BUILD}, one input moved per run; change from the build's value", "commit": commit, "rows": solve(old["rows"])}
+        doc = lambda rows: {"note": f"simulated; {BUILD}, one input moved per run; change from the build's value", "commit": commit, "rows": rows}  # noqa: E731
+        old = doc(solve(old["rows"], lambda rows: write(RUNS, doc(rows))))
         write(RUNS, old)
     res = post(old["rows"], old["commit"])
     write(OUT, res)
