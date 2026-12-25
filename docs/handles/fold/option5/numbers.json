@@ -1,6 +1,6 @@
 {
  "mass_g": {
-  "bow piece": 74.3,
+  "bow piece": 77.4,
   "M6 left": 3.1,
   "M6 middle": 3.1,
   "M6 right": 3.1,
@@ -8,11 +8,11 @@
   "pin B0": 11.0,
   "pin A": 7.1,
   "pin B": 11.0,
-  "short link": 6.7,
-  "long link left": 18.2,
+  "short link": 6.5,
+  "long link left": 18.1,
   "long link right": 18.2,
-  "bone left": 73.8,
-  "bone right": 74.6,
+  "bone left": 74.6,
+  "bone right": 75.5,
   "core": 28.8,
   "wood left": 9.4,
   "wood right": 15.2,
@@ -24,8 +24,8 @@
   "clamp screw 1": 4.5,
   "clamp screw 2": 4.5,
   "clamp screw 3": 4.5,
-  "total": 396,
-  "without_wood": 343,
+  "total": 401,
+  "without_wood": 347,
   "goes_away_today": 343,
   "option_2": 336
  },
@@ -151,8 +151,8 @@
    ],
    "pin A0 / short link": [
     0.76,
-    0.15,
-    6.55
+    1,
+    0
    ],
    "pin A / short link": [
     0.88,
@@ -163,12 +163,12 @@
   "cutter_r1_1_misses_mm2": {
    "outlines": {
     "bone": 0.0,
-    "ear": 0.0,
+    "ear": 0.04,
     "long_link": 0.0,
     "short_link": 0.0,
     "key_end": 0.0,
     "key_mid": 0.0,
-    "rod": 0.19,
+    "rod": 0.0,
     "lever": 0.0,
     "core": 0.72
    },
@@ -198,7 +198,7 @@
     [
      0.25,
      44.0,
-     22.3,
+     22.2,
      14.9
     ],
     [
@@ -210,31 +210,31 @@
     [
      0.5,
      90.0,
-     24.7,
+     24.5,
      18.7
     ],
     [
      0.625,
      112.0,
-     25.4,
+     25.1,
      19.5
     ],
     [
      0.75,
      133.0,
-     25.3,
+     24.9,
      19.7
     ],
     [
      0.875,
      151.0,
-     23.3,
+     23.0,
      19.2
     ],
     [
      1.0,
      159.0,
-     17.7,
+     17.4,
      16.7
     ]
    ],

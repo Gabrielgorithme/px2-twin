@@ -34,7 +34,7 @@ P8 = D["pin_d"]
 
 def step(name, make, n):
     """STEP written once per shape (outlines and the functions that build it): its bytes are part of the solve's cache key."""
-    gs = [L.bone(), L.long_link(), L.key_mid(), L.key_end(), L.key_slot(0.0), L.crank_window(), *L.bone_windows()] if name.startswith("grip") else [L.ear(), L.fin(), L.pocket(), L.ear_window()]
+    gs = [L.bone(), L.long_link(), L.key_mid(), L.key_end(), L.key_slot(0.0), L.crank_window(), *L.bone_windows()] if name.startswith("grip") else [L.ear_full(), L.fin(), L.pocket(), L.ear_window()]
     fs = [S.bone, S.long_link, grip_bodies] if name.startswith("grip") else [S.bow_piece, S.foot_bead, bow_bodies]
     src = hashlib.sha256((name + "".join(g.wkb_hex for g in gs) + "".join(inspect.getsource(q) for q in fs) + repr([D[k] for k in ("A", "B", "A0", "B0", "pin_d", "pin_short_len", "screws_uv", "screw_d", "lever_pin_d", "plate_in", "plate_out", "long_in", "long_out")])).encode()).hexdigest()
     f, tag = W / f"fe_{name}.step", W / f"fe_{name}.sha"
@@ -64,7 +64,7 @@ def grip_bodies(folded):
         b = S.cut(b, S.plate(L.O2.below(-104), 0, 20))            # the grip below the second screw carries nothing new
         k = S.long_link(True)
         if folded:
-            S.occ.rotate(k, B[0], 0, B[1], 0, 1, 0, math.radians(L.REL))
+            S.occ.rotate(k, B[0], 0, B[1], 0, 1, 0, -math.radians(L.REL))     # ccw in the side view, as links.lift
         e = S.fuse(S.plate(L.key_mid(), 0, D["long_in"]), S.plate(L.key_end(), D["long_in"], yo))
         return b + k + e + S.cyl(B, P8, 0, yo)
     return make
@@ -88,7 +88,7 @@ def grip_case(name, s, deg, size=0.6):
     pair = n * m / np.linalg.norm(a)                              # +pair at h2, -pair at h1: moment cr(a, pair) = m
     hole = lambda c, d, body, y: fe.cyl(v3(c, y), [0, 1, 0], d / 2, tol=0.05, body=body)
     lds = [fe.force(hole(h2, D["screw_d"], 0, ym), v3(F + pair)), fe.force(hole(h1, D["screw_d"], 0, ym), v3(-pair)), fe.bearing(hole(A, P8, 0, ym), v3(FA))]
-    turn = math.radians(-L.REL) if s else 0.0
+    turn = math.radians(L.REL) if s else 0.0
     b0 = B + L.R(turn) @ (B0 - B)
     near = lambda c, k, y0, y1, body: {**fe.box([c[0] - k, y0, c[1] - k], [c[0] + k, y1, c[1] + k], centroid=True), "body": body}
     kc = np.array(loc((D["key_tip"] + D["cam_out"]) / 2, 0))
@@ -109,7 +109,7 @@ def grip_case(name, s, deg, size=0.6):
     fix = fix[:-2] + [fe.stabilize(v3(B + (4, 0), 0.0), "z", body=3)]                # the pin may not spin
     return dict(name=name, geometry=step("grip_folded" if s else "grip_down", grip_bodies(bool(s)), 4), material=["7075-T6", "7075-T6", "7075-T6", STEEL], fix=fix, loads=lds, contacts=con,
                 first_inc=1.0, h=2.6, curvature=8, refine=[{"at": v3(loc(D["key_tip"] + 1, t), 11), "r": 5.0, "h": size} for t in (-4, 4)] + [{"at": v3(loc(D["key_tip"] + D["key_len"] / 2, t), 7), "r": 5.0, "h": size * 1.5} for t in (-4, 4)]
-                + [{"at": v3(c, ym), "r": 6.5, "h": size * 1.7} for c in (A, B)], converge=False)
+                + [{"at": v3(c, ym), "r": 6.5, "h": size * 1.7} for c in (A, B)] + [{"at": v3(loc(11.6, 3.0), ym), "r": 4.0, "h": size}], converge=False)
 
 
 def bow_bodies():
@@ -168,7 +168,7 @@ def bow_case(name, key, top_tension, size=0.8):
     top = M.face_pt(D["root_z"][1] + 1.5, 12.0)
     f = size / 0.8
     return dict(name=name, geometry=step("bow_half", bow_half, 1), material="7075-T6", fix=fix, loads=lds, h=2.6 * f, curvature=int(10 / f),
-                refine=[{"at": v3(top, y), "r": 5.0, "h": 0.7 * f} for y in (2, 8)] + [{"at": v3(c, ym), "r": 6.5, "h": size} for c in (A0, B0)], converge=False)
+                refine=[{"at": v3(top, y), "r": 5.0, "h": 0.7 * f} for y in (2, 8)] + [{"at": v3(A0 + L.FN * 6.7, 3.7), "r": 4.0, "h": 0.5 * f}, {"at": v3(A0 + L.R(math.radians(70)) @ L.FN * 6.7, 3.7), "r": 4.0, "h": 0.6 * f}] + [{"at": v3(c, ym), "r": 6.5, "h": size} for c in (A0, B0)], converge=False)
 
 
 CASES = {"lock_down": lambda z: grip_case("o5_lock_down", 0, 195, 0.6 * z), "lock_folded": lambda z: grip_case("o5_lock_folded", 1, 185, 0.6 * z), "arm_folded": lambda z: grip_case("o5_arm_folded", 1, 35, 0.6 * z),

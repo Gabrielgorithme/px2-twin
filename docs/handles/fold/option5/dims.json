@@ -44,12 +44,14 @@
   "wedge_deg": 4.0,
   "key_tip": 13.0,
   "key_corner_r": 0.5,
+  "slot_r": 3.0,
+  "cam_edge": 0.5,
   "horn_foot_r": 3.0,
   "horn_foot_at": 12.6,
   "horn_tip_r": 0.6,
   "travel": 7.0,
   "bone_gap_bow": 0.4,
-  "bone_corner_r": 1.5,
+  "bone_corner_r": 3.5,
   "neck": {
    "flat_end": [
     -309.8,
@@ -57,8 +59,8 @@
    ],
    "flat_r": 3.0,
    "top_front": [
-    -316.5,
-    -26.2
+    -318.0,
+    -24.6
    ],
    "dip_r": 8.0,
    "top_rear": [
@@ -72,12 +74,12 @@
    ],
    "low_rear": [
     -338.5,
-    -43.75
+    -44.4
    ],
    "low_r": 14.0,
    "low_front": [
     -312.0,
-    -43.4
+    -44.2
    ],
    "web_r": 11.0
   },
@@ -92,19 +94,20 @@
   ],
   "seat_front_x": -311.5,
   "ear_foot_r": 3.0,
+  "pocket_edge_r": 1.5,
   "root_z": [
    -7.0,
-   7.6
+   5.0
   ],
   "root_top_r": 3.0,
   "ear_window": [
    [
     -345.0,
-    8.8
+    8.4
    ],
    [
-    -323.0,
-    5.0
+    -324.0,
+    3.4
    ],
    [
     -333.0,
@@ -190,7 +193,7 @@
   "bone_to_bow_mm2": 0.0,
   "bone_to_base_mm2": 0.0,
   "bone_least_gap_mm": {
-   "ear": 0.27,
+   "ear": 0.34,
    "bow_from_2_percent_on": 2.24
   },
   "long_link_to_base_least_mm": 8.94,
@@ -209,11 +212,10 @@
    0.041
   ],
   "to_arm_sweep_folded_mm": {
-   "bone": 22.5,
+   "bone": 22.2,
    "bow_piece": 17.1,
    "long_link": 22.0
   },
-  "everything_to_arm_sweep_from_a_third_of_the_way_mm": 0.0,
   "large_hand_folded_mm": {
    "to_links_and_bow_piece": 1.8,
    "to_bow": 29.4,
@@ -224,12 +226,12 @@
   },
   "rearmost_folded_x": -436.2,
   "areas_mm2": {
-   "bone": 6457,
-   "ear": 1141,
-   "middle": 990,
+   "bone": 6521,
+   "ear": 1214,
+   "middle": 952,
    "long_link": 1399,
    "short_link": 400,
-   "core": 5324,
+   "core": 5339,
    "lever": 347
   }
  }

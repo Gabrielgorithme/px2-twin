@@ -77,9 +77,12 @@ def bow_piece(rounds=True):
     b = fuse(plate(O2.base_side(), -w, w), plate(O2.base_side(True), w, o) + plate(O2.base_side(True), -o, -w))
     b = both(b, S2.shield())
     yi, yo = D["plate_in"], D["plate_out"]
-    b = fuse(b, plate(L.ear(), -yo, yo, 0.01))
+    b = fuse(b, plate(L.ear_full(), -yo, yo, 0.01))
     b = fuse(b, plate(L.fin(), -yi, yi, 0.01))
-    b = cut(b, plate(L.pocket(), -yi, yi, 0.005))
+    r = D["pocket_edge_r"]                                         # the pocket's end wall runs into the ears with a round
+    room = plate(L.pocket(), -yi, yi, 0.005)
+    room = soften(room, lambda k, m: k[4] - k[1] < 0.01 and abs(abs(m[1]) - yi) < 0.01 and np.hypot(m[0] - A0[0], m[2] - A0[1]) < 30, r, "pocket")
+    b = cut(b, room)
     b = cut(b, plate(L.ear_window(), -yo - 1, yo + 1))
     if rounds:
         for sg in (1, -1):
@@ -93,7 +96,7 @@ def bow_piece(rounds=True):
 def foot_bead(sg):
     """Round between an ear's outside and the plate, drawn as a solid: along the plate's thin part, up to the ramp."""
     r, yo, t = D["ear_foot_r"], D["plate_out"], O2.D_["base_t"] - O2.D_["stop_screw_proud"]
-    a, c = M.face_pt(D["root_z"][0] + 0.9), M.face_pt(8.0)                 # from the plate's lower edge to its thicker top
+    a, c = M.face_pt(D["root_z"][0] + 0.9), M.face_pt(5.5)                 # from the plate's lower edge to its thicker top
     n, e = M.N, 0.4
     q = lambda p, o: tuple(np.asarray(p) + n * o)
     y0, y1 = sorted((sg * (yo - e), sg * (yo + r)))
@@ -107,7 +110,9 @@ def foot_bead(sg):
 
 def long_link(plain=False):
     yi, yo = D["long_in"], D["long_out"]
-    a = plate(L.long_link(), yi, yo)
+    e, q = D["cam_edge"], L.long_link()                            # the cam's inner edge set back near the key, so that the key is not pressed on its step beside the bones
+    ring = L.circ(B, 21, 128).difference(L.circ(B, 10.5, 128))
+    a = cut(plate(q, yi, yo), *[plate(g, yi - 1, yi + e) for g in L.parts(ring.difference(q.buffer(-e, 32).simplify(0.03)))])
     if not plain:                                                  # nothing sharp near the hand
         a = soften(a, lambda k, m: k[4] - k[1] < 0.01 and abs(m[1] - yo) < 0.01, 0.8, "long link edge")
     return cut(a, cyl(B0, P8, yi - 1, yo + 1), cyl(B, P8, yi - 1, yo + 1))
@@ -115,7 +120,8 @@ def long_link(plain=False):
 
 def short_link():
     h = D["short_half"]
-    return cut(plate(L.short_link(), -h, h), cyl(A0, P8, -h - 1, h + 1), cyl(A, P8, -h - 1, h + 1))
+    a = soften(plate(L.short_link(), -h, h), lambda k, m: k[4] - k[1] < 0.01 and abs(abs(m[1]) - h) < 0.01, D["pocket_edge_r"], "short link edge")
+    return cut(a, cyl(A0, P8, -h - 1, h + 1), cyl(A, P8, -h - 1, h + 1))
 
 
 def bone(s, plain=False, slot=0.01):

@@ -33,14 +33,14 @@ DIM = {
     # links
     "short_r": 7.0, "short_top_r": 6.7, "pocket_top_deg": 186.0, "long_top_r": 7.5, "long_low_r": 12.0,
     # key and cam, seen from pin B: direction of the key, radii
-    "key_deg": -4.0, "cam_in": 9.6, "cam_out": 18.5, "horn_back": 1.0, "key_h": 8.0, "key_len": 7.0, "wedge_deg": 4.0, "key_tip": 13.0, "key_corner_r": 0.5, "horn_foot_r": 3.0, "horn_foot_at": 12.6, "horn_tip_r": 0.6,
+    "key_deg": -4.0, "cam_in": 9.6, "cam_out": 18.5, "horn_back": 1.0, "key_h": 8.0, "key_len": 7.0, "wedge_deg": 4.0, "key_tip": 13.0, "key_corner_r": 0.5, "slot_r": 3.0, "cam_edge": 0.5, "horn_foot_r": 3.0, "horn_foot_at": 12.6, "horn_tip_r": 0.6,
     "travel": 7.0,
     # bones round the pins
-    "bone_gap_bow": 0.4, "bone_corner_r": 1.5,
-    "neck": {"flat_end": (-309.8, -24.0), "flat_r": 3.0, "top_front": (-316.5, -26.2), "dip_r": 8.0, "top_rear": (-346.0, -20.2), "tip_r": 8.9, "low_left": (-353.2, -35.65), "low_rear": (-338.5, -43.75), "low_r": 14.0, "low_front": (-312.0, -43.4), "web_r": 11.0}, "neck_edge_r": 1.5,
+    "bone_gap_bow": 0.4, "bone_corner_r": 3.5,
+    "neck": {"flat_end": (-309.8, -24.0), "flat_r": 3.0, "top_front": (-318.0, -24.6), "dip_r": 8.0, "top_rear": (-346.0, -20.2), "tip_r": 8.9, "low_left": (-353.2, -35.65), "low_rear": (-338.5, -44.4), "low_r": 14.0, "low_front": (-312.0, -44.2), "web_r": 11.0}, "neck_edge_r": 1.5,
     # bow piece
-    "ear_r": 7.5, "ear_low_r": 6.9, "ear_gap": 0.35, "slot_gap": 0.5, "seat": (1.2, 8.0), "seat_front_x": -311.5, "ear_foot_r": 3.0, "root_z": (-7.0, 7.6), "root_top_r": 3.0,
-    "ear_window": ((-345.0, 8.8), (-323.0, 5.0), (-333.0, -8.6)), "ear_window_r": 2.5,
+    "ear_r": 7.5, "ear_low_r": 6.9, "ear_gap": 0.35, "slot_gap": 0.5, "seat": (1.2, 8.0), "seat_front_x": -311.5, "ear_foot_r": 3.0, "pocket_edge_r": 1.5, "root_z": (-7.0, 5.0), "root_top_r": 3.0,
+    "ear_window": ((-345.0, 8.4), (-324.0, 3.4), (-333.0, -8.6)), "ear_window_r": 2.5,
     # windows in the bones, hidden by the wood: u from-to, v from-to down the grip
     "bone_windows_uv": ((66.0, 89.5, 6.0, 31.5), (108.5, 115.0, 5.0, 33.0)), "bone_window_r": 3.0,
     # rod and thumb lever (left side)
@@ -55,6 +55,7 @@ R = lambda t: np.array([[math.cos(t), -math.sin(t)], [math.sin(t), math.cos(t)]]
 cr = lambda a, b: a[0] * b[1] - a[1] * b[0]
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
 circ = lambda c, r, n=64: Point(*c).buffer(r, n)
+parts = lambda g: [q for q in getattr(g, "geoms", [g]) if q.area > 0.01]
 
 
 # ---- the motion: the handle's turn (rad, negative) and the place of pin A
@@ -226,7 +227,8 @@ def ear():
     q = unary_union([hull(a, b), hull(b, Polygon([f(z1, 0.5), f(z1, 9), f(0, 9), f(0, 0.5)])), hull(circ(A0, 4.5), Polygon([f(z0 + 0.4, 0.5), f(z0 + 0.4, 5), f(4, 5), f(4, 0.5)])), Polygon([tuple(A0), tuple(B0), f(0, 5)])])
     q = big(q.buffer(4, 64).buffer(-4, 64).difference(O2.bow_line()))
     r, pl = D["root_top_r"], O2.base_side(True)                    # round where the top of the ears runs into the plate, just under the middle screw's head
-    c = big(unary_union([q, pl]).buffer(r, 64).buffer(-r, 64)).difference(pl).intersection(box(-332, 3, -300, 30))
+    c = unary_union([q, pl]).buffer(r, 64).buffer(-r, 64)
+    c = big(c.difference(unary_union([q, pl])).intersection(box(-332, 3, -300, 30)).buffer(-0.02).buffer(0.4)).intersection(c)      # runs 0.4 mm into both
     return big(unary_union([q, c]).buffer(0.01).buffer(-0.01))
 
 
@@ -266,8 +268,8 @@ def neck_zone():
 
 # ---- key slot, rod, thumb lever
 def key_slot(gap=0.01):
-    k, w = 1.5, D["key_h"] / 2 + gap
-    return rect(D["key_tip"] - 2.6, D["key_tip"] + D["key_len"] + D["travel"] + 0.8, -w, w).buffer(-k, 32).buffer(k, 32)
+    k, w = D["slot_r"], D["key_h"] / 2 + gap
+    return rect(D["key_tip"] - 2.6, D["key_tip"] + D["key_len"] + D["travel"] + 1.6, -w, w).buffer(-k, 32).buffer(k, 32)
 
 
 def key_mid():
@@ -386,9 +388,20 @@ def fin():
 
 
 @lru_cache(1)
+def ear_full():
+    """The ear, widened over the block with the seat as far as the turning bones leave room, so that the ears do not end in a notch beside it."""
+    q = fin().intersection(box(-340, -60, -300, D["root_z"][0] + 4))
+    for s in STEPS:
+        q = q.difference(on_bow(bone(), s).buffer(D["ear_gap"] + 0.15, 16))
+    q = big(q.buffer(-1.5, 32).buffer(1.5, 32))
+    r = 3.0
+    return big(unary_union([ear(), q]).buffer(r, 64).buffer(-r, 64).difference(O2.bow_line()).buffer(0.01).buffer(-0.01))
+
+
+@lru_cache(1)
 def seat_block():
     """Middle layer of the bow piece: solid between the ears but for the pocket, and the block with the seat."""
-    return big(ear().union(fin()).difference(pocket()).difference(ear_window()))
+    return big(ear_full().union(fin()).difference(pocket()).difference(ear_window()))
 
 
 def lift(s):
@@ -410,7 +423,7 @@ def side_checks():
     sw, o = I.sweep(), {}
     bow24 = I.body(24).intersection(box(-370, -45, -225, 45))
     ov = lambda f: round(max(f(s) for s in STEPS), 2)
-    bn, er, ll, sl, sb, kb = bone(), ear(), long_link(), short_link(), seat_block(), key_mid()
+    bn, er, ll, sl, sb, kb = bone(), ear_full(), long_link(), short_link(), seat_block(), key_mid()
     o["path"] = {"short_link_turns": round(math.degrees(pose(1)[2]), 1), "long_link_turns": round(math.degrees(pose(1)[3]), 1), "long_link_seen_from_handle": round(REL, 1), "A_folded": pose(1)[0].round(2).tolist(), "B_folded": pt_on_bow(B, 1).round(2).tolist()}
     o["bone_on_ear_mm2"] = ov(lambda s: on_bow(bn, s).intersection(er).area)
     o["bone_to_bow_mm2"] = ov(lambda s: on_bow(bn, s).intersection(bow17()).area)
@@ -426,7 +439,6 @@ def side_checks():
     o["key_lift_max_mm"], o["key_lift_ends_mm"] = round(max(L), 2), [round(L[0], 3), round(L[1], 2), round(L[-2], 2), round(L[-1], 3)]
     f = on_bow(bn, 1)
     o["to_arm_sweep_folded_mm"] = {"bone": round(f.distance(sw), 1), "bow_piece": round(unary_union([er, sb, base()]).distance(sw), 1), "long_link": round(long_at(ll, 1).distance(sw), 1)}
-    o["everything_to_arm_sweep_from_a_third_of_the_way_mm"] = round(min(unary_union([on_bow(bn, s), long_at(ll, s)]).distance(sw) for s in STEPS[STEPS > 0.35]), 1)      # before that the grip leaves the place where the resting arm is
     hz = on_bow(I.hand_zone(), 1)
     o["large_hand_folded_mm"] = {"to_links_and_bow_piece": round(hz.distance(unary_union([long_at(ll, 1), short_at(sl, 1), er])), 1), "to_bow": round(hz.distance(I.body(46)), 1), "to_arm_sweep": round(hz.distance(sw), 1)}
     o["large_hand_down_overlap_mm2"] = {"long_link": round(I.hand_zone().intersection(ll).area, 1)}

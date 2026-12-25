@@ -58,7 +58,7 @@ def corners(r=1.1):
     miss = lambda g: round(g.buffer(r, 64).buffer(-r, 64).difference(g.buffer(0.01)).area, 2)                    # outside walls
     hole = lambda g: round(g.difference(g.buffer(-r, 64).buffer(r, 64).buffer(0.01)).area, 2)                     # openings
     pc = L.pocket().intersection(box(-366, -30, -300, 0))
-    return {"outlines": {k: miss(g) for k, g in dict(bone=L.bone(), ear=L.ear(), long_link=L.long_link(), short_link=L.short_link(), key_end=L.key_end(), key_mid=L.key_mid(), rod=L.rod(), lever=L.lever(), core=L.core()).items()},
+    return {"outlines": {k: miss(g) for k, g in dict(bone=L.bone(), ear=L.ear_full(), long_link=L.long_link(), short_link=L.short_link(), key_end=L.key_end(), key_mid=L.key_mid(), rod=L.rod(), lever=L.lever(), core=L.core()).items()},
             "openings": {**{k: hole(g) for k, g in dict(key_slot=L.key_slot(), crank_window=L.crank_window(), crank_slot=L.crank_slot(), ear_window=L.ear_window(), short_link_room=pc).items()}, "bone_windows": sum(hole(w) for w in L.bone_windows())}}
 
 
@@ -66,7 +66,7 @@ def hand():
     """A 25 mm finger and the hand's room near what moves."""
     o = {}
     moving = lambda s: unary_union([L.on_bow(L.bone(), s)])
-    still = unary_union([L.bow17(), L.base(), L.ear()])
+    still = unary_union([L.bow17(), L.base(), L.ear_full()])
     # where can skin be caught: gap between the handle's top edge / links and bow parts, by turn
     rows = []
     for s in np.linspace(0, 1, 9):
