@@ -2,7 +2,7 @@
 
 Per side, limb E 37 GPa, cord EA 313 kN, cam t5 as in his CAD, cable mount `w13` (approved, going into the CAD). `simulated` on `assumed` inputs; no dry fire has ever been measured. Rule 28 (one accidental dry fire) is neither changed nor judged again here. Answer table: `answer.md`.
 
-    python -m docs.dryfire.count.ring | cam_cycle | life spots MESH RUN | life | point | others | answer
+    python -m docs.dryfire.count.ring | cam_cycle | life spots MESH RUN | life | second_density | point | others | answer
 
 `life`, `others` and `answer` need only the JSON files in this folder.
 
@@ -15,6 +15,8 @@ CalculiX, SETTLE's mesh and supports; one dry fire is cable peak, string peak, n
 - **The solver's kinematic hardening is wrong without NLGEOM** (2.22): a cube pulled 2 % reads 252 MPa instead of 650, with no warning. With NLGEOM it follows the hand answer within 0.7 MPa where loaded, 2 MPa unloaded (`check`). All runs here use it.
 - Material: 453 MPa + 18 000 MPa x plastic strain, the measured cyclic curve of 7075-T6 (K' 787, n' 0.07, cyclic yield 494) at 0.05 and 0.5 %.
 - That rule cannot creep on by itself under repeated loads, so `point.py` asks the question with one that can (Chaboche, Agius's constants), the metal around the spot as a spring taken from the FE.
+
+- Solved on the mid mesh, 2 dry fires. The fine cycle was not solved; `second_density.py` puts the fine linear solves on the mid mesh's residual stress: neck 757 / 756 MPa, 570 / 470 dry fires. The plastic strain itself is on one density.
 
 ## 3. Cycles to a crack (`life.json`)
 Stress at any instant = what stays after the first fire + string x a + cable x b (`life_in.json`), through every turning point of the ringing, rainflow, Miner. Two readings: `plane` (the direction really pulled open) and `signed` (von Mises, taken as tension even in compression: pessimistic). Five curves; the formulas and constants are at the top of `life.py`.

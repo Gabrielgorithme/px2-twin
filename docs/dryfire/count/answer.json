@@ -141,7 +141,7 @@
    38000
   ],
   "label": "estimate, VDI 2230",
-  "plain": "Cable mount screws"
+  "plain": null
  },
  {
   "part": "Cable mount screws M4",
@@ -157,7 +157,7 @@
    13000
   ],
   "label": "estimate, VDI 2230, stress assumed",
-  "plain": null
+  "plain": "Cable mount screws"
  },
  {
   "part": "Limbs",
@@ -173,7 +173,7 @@
    100000
   ],
   "label": "assumed: 0.147 % reversed strain (BAL-04, older load) of 0.78 %, 10 % less strength per tenfold cycles; not solved here",
-  "plain": "Limbs"
+  "plain": "Limbs (a guess)"
  },
  {
   "part": "Cable",
@@ -284,6 +284,6 @@
    null
   ],
   "label": "assumed; 2.44 x its static rating, dent about 2.17 um; no data on cracking",
-  "plain": "Cam bearings (a guess)"
+  "plain": "Cam bearings, rough running (a guess)"
  }
 ]

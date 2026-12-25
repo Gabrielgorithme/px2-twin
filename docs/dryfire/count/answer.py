@@ -48,8 +48,8 @@ def rows() -> list[dict]:
         "estimate, a sister steel's curve", "Cam axles")
     s = O["screws"]
     m8, m4 = (v["dry_fires"] for v in s.values())
-    add("Shoulder screw M8 12.9 (w13)", "none expected", (m8 / 25, m8 / 5, m8), (m8 / 5, m8, 5 * m8), "estimate, VDI 2230", "Cable mount screws")
-    add("Cable mount screws M4", "none expected", (m4 / 25, m4 / 5, m4), (m4 / 5, m4, 5 * m4), "estimate, VDI 2230, stress assumed", None)
+    add("Shoulder screw M8 12.9 (w13)", "none expected", (m8 / 25, m8 / 5, m8), (m8 / 5, m8, 5 * m8), "estimate, VDI 2230", None)
+    add("Cable mount screws M4", "none expected", (m4 / 25, m4 / 5, m4), (m4 / 5, m4, 5 * m4), "estimate, VDI 2230, stress assumed", "Cable mount screws")
     add("Limbs", "none expected", (1e3, 1e4, CAP), (1e4, CAP, CAP), "assumed: 0.147 % reversed strain (BAL-04, older load) of 0.78 %, 10 % less strength per tenfold cycles; not solved here", "Limbs (a guess)")
     c = O["cable"]
     k = "dry fires to a break, by real strength N"

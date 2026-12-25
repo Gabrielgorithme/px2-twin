@@ -8,7 +8,7 @@ Materials (kinematic, straight hardening line; sources in README):
   cyc   453 MPa + 18000 MPa x strain: the measured cyclic curve K' 787, n' 0.07 (Meggiolaro & Castro 2004, 7075-T6) at 0.05 and 0.5 % plastic
   soft  376 MPa + 5000 MPa x strain: Agius 2018's cyclic yield, hardening set far below theirs: a pessimistic bound for the growth
     python -m docs.dryfire.count.cam_cycle check                    one cube pulled and pushed: is the solver's kinematic rule right
-    python -m docs.dryfire.count.cam_cycle mid:cyc:2 fine:cyc:1 mid:soft:2      -> cam_cycle.json
+    python -m docs.dryfire.count.cam_cycle mid:cyc:2      -> cam_cycle.json (fine:cyc:1 and mid:soft:2 were not solved)
 """
 from __future__ import annotations
 

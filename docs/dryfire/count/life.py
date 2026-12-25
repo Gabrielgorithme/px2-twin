@@ -1,6 +1,6 @@
 """DRYFIRE-COUNT step 2: dry fires to a crack, by strain-life with the mean stress in it. Reads ring.json, cam_cycle.json, life_in.json; writes life.json.
 
-    python -m docs.dryfire.count.life spots fine fine:cyc:1     once: stress per newton of string and cable at the cam's spots (linear solves in the FE cache) -> life_in.json
+    python -m docs.dryfire.count.life spots mid mid:cyc:2     once: stress per newton of string and cable at the cam's spots (linear solves in the FE cache) -> life_in.json
     python -m docs.dryfire.count.life            needs only the JSON files in this folder
 
 Method. After the first dry fire the cam answers elastically (cam_cycle.json), so its stress is: what stays at no load + string x a + cable x b.
