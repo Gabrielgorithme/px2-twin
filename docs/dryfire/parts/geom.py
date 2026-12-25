@@ -318,15 +318,20 @@ def tidy(gmsh, keep):
     occ.synchronize()
 
 
-def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, relief_y=18.5, top_r=0.0, plain=False, rtop=0.0, chamb=0.0, topc=True, mid_r=0.0):
+def wing(gmsh, rs=3.05, rn=10.0, rc=10.0, rl=10.45192, drop=0.0, corner=None, cham=0.5, blend=0.0, relief=0.0, relief_y=18.5, top_r=0.0, plain=False, rtop=0.0, chamb=0.0, topc=True, mid_r=0.0, nohole=False):
     """dimtags of the half part. relief: pocket this deep in the underside over the SafetyBolt's end, up to y relief_y. top_r: see root_round.
     rtop: round on the slot's top edge, in place of the cham x 45 deg one. plain: his CAD's shape untouched. chamb: 45 deg edge at the slot's lower end.
     topc: False leaves out the 1 x 45 deg edge round the wing's top, whose end at the root is a notch.
-    mid_r: round in the floor corner of the 1 mm deep pocket under the plate's middle (sharp in his CAD)."""
+    mid_r: round in the floor corner of the 1 mm deep pocket under the plate's middle (sharp in his CAD).
+    nohole: the 1.6 mm hole through the plate's middle, empty in the CAD, left out."""
     occ = gmsh.model.occ
     w = occ.importShapes(str(STEP))
     occ.affineTransform(w, AFFINE)
     w, _ = occ.intersect(w, [(3, occ.addBox(-260, Y_SYM, 0, 90, 60, 40))])
+    if nohole:
+        plug, _ = occ.intersect([(3, occ.addCylinder(-205.4868, Y_SYM, 18.9, 0, 0, 4.1, 0.9))], [(3, occ.addBox(-210, Y_SYM, 18, 10, 5, 6))])
+        w, _ = occ.fuse(w, plug)
+        occ.synchronize()
     if mid_r:
         w = pocket_round(gmsh, w, mid_r)
     if not plain:

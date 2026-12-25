@@ -1,7 +1,7 @@
 {
  "label": "simulated (mesh distances, twin mesh set px2_2026-12-21 and the twin's dry-fire cycle)",
  "added_metal": {
-  "points": 6319,
+  "points": 6315,
   "box_B": [
    [
     -221.73,
@@ -18,6 +18,15 @@
  },
  "at_rest": [
   [
+   "M6 Washer#1",
+   0.0,
+   [
+    -191.68,
+    33.59,
+    8.9
+   ]
+  ],
+  [
    "M6 Washer#2",
    0.0,
    [
@@ -27,12 +36,12 @@
    ]
   ],
   [
-   "M6 Washer#1",
-   0.01,
+   "BoltHoldBracket#1",
+   0.0,
    [
-    -191.7,
-    33.6,
-    8.91
+    -205.85,
+    -0.61,
+    23.0
    ]
   ],
   [
@@ -100,10 +109,10 @@
   ],
   [
    "SafetyBolt#1",
-   0.52,
+   0.53,
    [
-    -209.67,
-    16.06,
+    -209.8,
+    15.6,
     7.0
    ]
   ],
@@ -114,15 +123,6 @@
     -214.48,
     13.04,
     17.46
-   ]
-  ],
-  [
-   "SliderBody_MidPlate2#2",
-   0.57,
-   [
-    -221.41,
-    -10.86,
-    16.61
    ]
   ]
  ],
@@ -151,18 +151,6 @@
     "launch.launch"
    ],
    [
-    "cable_secondary_right",
-    1.79,
-    "shape, radius 1.5 taken off",
-    85,
-    "draw.draw",
-    [
-     -176.38,
-     -36.84,
-     18.0
-    ]
-   ],
-   [
     "cable_secondary_left",
     1.79,
     "shape, radius 1.5 taken off",
@@ -171,6 +159,18 @@
     [
      -177.47,
      37.87,
+     18.0
+    ]
+   ],
+   [
+    "cable_secondary_right",
+    1.79,
+    "shape, radius 1.5 taken off",
+    398,
+    "after_shot.ring_down",
+    [
+     -177.8,
+     -37.47,
      18.0
     ]
    ],

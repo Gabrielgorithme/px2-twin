@@ -42,16 +42,12 @@ CASES |= {"y5": Y7(), "y5n": Y7(topc=False), "y5m": Y7(topc=False, mid_r=0.75), 
 FRONT_H = {"a": 0.8, "b": 0.42, "c": 0.25, "m": 0.4, "n": 0.25}       # :m :n = the plate's middle and the root's rear end finer
 
 
-def build(gmsh, post=False, zc=20.0, nohole=False, **p):
+def build(gmsh, post=False, zc=20.0, **p):
     """post: a solid post fills the slot under the cable and takes its pull at the cable's own height (z 20), so the load on the root is
     exact. The older rows' couple of forces, on patches cut by the slot, tilts the wing too far and hides the corner's lower edge."""
     w = G.wing(gmsh, **p)
-    occ = gmsh.model.occ
-    if nohole:
-        plug, _ = occ.intersect([(3, occ.addCylinder(-205.4868, G.Y_SYM, 18.9, 0, 0, 4.1, 0.9))], [(3, occ.addBox(-210, G.Y_SYM, 18, 10, 5, 6))])
-        w, _ = occ.fuse(w, plug)
-        occ.synchronize()
     if post:
+        occ = gmsh.model.occ
         w, _ = occ.fuse(w, [(3, occ.addCylinder(G.F[0], G.F[1], G.Z_BOT - p["drop"] + 1.0, 0, 0, zc + 1.8 - G.Z_BOT + p["drop"] - 1.0, 5.6))])
         occ.synchronize()
         if len(w) != 1:
