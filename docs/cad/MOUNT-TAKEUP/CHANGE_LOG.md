@@ -2,7 +2,7 @@
 
 Old against new: `old_new.png`. Edit script `tensioner_edit.py`, run by `apply.py` (stages part, assemblies).
 Backup of the state before (hashes checked against it before any save): `C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-25_DRYFIRE-PARTS-CAD_run2.zip`.
-**STATUS_LINE**
+**Not saved in his CAD yet.** Everything below was done and measured on a copy (`scratch/mt/cad`), with PX2 opened on that copy in memory and closed unsaved. Fresh backup, equal to the 12-25 zip and to the disk: `PX2_backup_2026-12-25_MOUNT-TAKEUP_run2.zip`.
 
 | Part | Before -> after | How |
 |---|---|---|

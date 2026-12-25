@@ -346,3 +346,23 @@ The washer reads 453 MPa where the nut's edge starts (`w13`; the model's nut is 
 - Over the cycle: sear 1.27 mm (`s9` 1.21), 5x33 dowel 3.9 (2.33), moving cables 0.79 with the cable drawn at today's height; it is 1 mm higher at the knob, so the real gap is larger. Under the cable at the knob 0.5 mm, as today.
 - At rest: OutPlateV2 0.27, MidPlate2 0.3, handle 0.02 (its seat). Screw head to cable 2.5 (today 1.55), washer to SafetyBolt 9.4 at the slot's far end. The washer overhangs the nose by up to 2.5 mm if the slot is ever used to its far end.
 - `inside_corners`: along the cutter's axis the same list as `s9`, nothing sharp, nothing small. Bolt energy unchanged, 14.4 J.
+
+## 9. One straight slot along the cable's pull (MOUNT-TAKEUP, 12-25)
+Question: the old slot let the knob go 12 mm back, and from about 2.4 mm the pocket yielded in a dry fire. Tools: `takeup.py` (`takeup.json`), geometry `docs/cad/MOUNT-TAKEUP/Tensioner_drawn.step`.
+
+**Why it works.** The cable pulls at 41 to 42 deg at the dry-fire peak (40.5 to 42 in a shot, 25 cocked; simulated). A slot along 42 deg keeps the knob on one pull line, so its lever on the arm's root is the same at every place. No slot wall stands across the load either:
+the old one was 38 deg off, took about 3100 N on a line, and kept a mark. If friction gives way the knob runs into the slot's round front end, which fits the shoulder.
+
+**How much slot (one number, 2.7 mm of cable).** Cable window 2.0 (string sheet) + bedding left 0.1 (string sheet's own stop rule) + growth in use 0.4 (creep 0.02 % a day at 300 MPa, 165 mm, about 10 days cocked, `assumed`) + limbs and parts 0.2 (`assumed`). 1.0 of slot is 1.0 of cable uncocked, 0.96 cocked, so 2.8 mm of slot: **3.0 back and 0.5 forward** for a short cable.
+
+**Results at 5050 N, simulated (target 391 MPa, yield 460).**
+
+| Spot | Front end | CAD place, 0.5 back | Middle, 1.75 | Rear end, 3.5 |
+|---|---|---|---|---|
+| Pocket corner, arm alone, real pull (9 N up) | 346 | 343 | 349 | 337 |
+| Same, 30 N down | 366 | 364 | 368 | 355 |
+| Rear corner, arm alone, real pull | 328 | 330 | 333 | 325 (finer cut-out 325) |
+
+Whole contact at the front end (30 N down): pocket 359, finer cut-outs 382 then 391; rear corner 358, 358, 358; arm's front edge 272; slot edge under the shoulder **225 (old slot 362)**; faces under the knob 226; screw core 387 of 1080.
+The finer cut-outs read the pocket 1.07 times the arm-alone value for the same pull. With that factor the real pull gives 370 at the front, 367 at the CAD place, 373 in the middle, 360 at the rear: **u 0.78 to 0.81** (scaled).
+**Not in yet:** the whole contact with the knob held at the rear end (`rear_holds`): the slot edge and the faces under the knob there.
