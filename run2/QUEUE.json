@@ -121,7 +121,7 @@
   "merge_frees_worker": true,
   "merge_skip_rerun_targeted": true,
   "merge_skip_same_base_targeted": true,
-  "workers_live": 3,
+  "workers_live": 6,
   "sw_mcp_env": {
    "MCP_TIMEOUT": "120000"
   },
@@ -2547,7 +2547,7 @@
     "Every knob place the slot allows has no yield at 5050 N (target u 0.85); BUILD_STRINGS.md's cable length and slot limits match the CAD."
    ],
    "est_h": 3,
-   "mem_class": "heavy",
+   "mem_class": "medium",
    "test_budget_min": 15,
    "audit": "full"
   },
