@@ -121,7 +121,7 @@
   "merge_frees_worker": true,
   "merge_skip_rerun_targeted": true,
   "merge_skip_same_base_targeted": true,
-  "workers_live": 6,
+  "workers_live": 3,
   "sw_mcp_env": {
    "MCP_TIMEOUT": "120000"
   },
@@ -2502,7 +2502,7 @@
     "Per part a number of dry fires to a mark, to replacement and to a crack, with a range and label; the bow's weakest part named; cable given as a function of its unknown strength."
    ],
    "est_h": 3,
-   "mem_class": "medium",
+   "mem_class": "heavy",
    "test_budget_min": 10,
    "audit": "full"
   },
