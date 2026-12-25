@@ -2482,6 +2482,31 @@
    "test_budget_min": 15
   },
   {
+   "id": "DRYFIRE-COUNT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": "none",
+   "priority": 1,
+   "deps": [
+    "DRYFIRE-PARTS-SLIM",
+    "CAD-RESYNC-LAST"
+   ],
+   "dep_reason": {
+    "DRYFIRE-PARTS-SLIM": "the approved mount's shape",
+    "CAD-RESYNC-LAST": "the cam as in his CAD"
+   },
+   "tests": "tests/test_line_endings.py",
+   "title": "How many dry fires the bow survives",
+   "spec": "run2/specs/DRYFIRE-COUNT.md",
+   "acceptance": [
+    "Per part a number of dry fires to a mark, to replacement and to a crack, with a range and label; the bow's weakest part named; cable given as a function of its unknown strength."
+   ],
+   "est_h": 3,
+   "mem_class": "medium",
+   "test_budget_min": 10,
+   "audit": "full"
+  },
+  {
    "id": "CAD-RESYNC-MOUNT",
    "tier": 2,
    "mode": "auto",
