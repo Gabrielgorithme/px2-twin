@@ -20,7 +20,9 @@ from docs.dryfire.parts import tens as T
 HERE = Path(__file__).resolve().parent
 CAD = G.REPO / "docs/cad/DRYFIRE-PARTS-CAD"
 STEP = CAD / "Tensioner_drawn.step"
-ENDS = {"front": G.F.copy(), "rear": G.L.copy()}                 # the two ends of the take-up slot
+CAD_PLACE = np.array([-190.496, 38.499])       # the knob's axis in his CAD (snapshot 2026-12-25), 0.53 mm back from the slot's front end
+# the two ends of the take-up slot; "cad": the shoulder against the slot's outer side wall at his CAD's place, where the cable pulls it
+ENDS = {"front": G.F.copy(), "rear": G.L.copy(), "cad": CAD_PLACE + T.GAP * (T.sc.WALL_N - T.D)}
 
 
 @contextlib.contextmanager
@@ -77,7 +79,10 @@ def build(gmsh, end="front", sha="", **p):
 BASE = dict(T.CASES["w13"])
 FINE = dict(h=0.32, hk=0.68, hr=0.25, hc=0.45, hm=0.2)
 CASES = {"drawn": BASE, "drawn_fine": dict(BASE, **FINE), "drawn_5350": dict(BASE, **FINE, Ts=5350.0),
-         "drawn_down": dict(BASE, slope=-1.0), "drawn_rear": dict(BASE, end="rear"), "drawn_rear_fine": dict(BASE, **FINE, end="rear")}
+         "drawn_down": dict(BASE, slope=-1.0), "drawn_rear": dict(BASE, end="rear"), "drawn_rear_fine": dict(BASE, **FINE, end="rear"), "drawn_cad": dict(BASE, end="cad")}
+# the arm's end alone, held at y 24, coarse enough for this PC: only to compare the slot's edge at the two places
+TIP = dict(BASE, tip=True, root=False, hr=0.0, hm=0.0, h=0.55, hk=1.3)
+CASES |= {"tip_front": TIP, "tip_cad": dict(TIP, end="cad"), "tip_cad_tight": dict(TIP, end="cad", delta=0.06), "tip_front_tight": dict(TIP, delta=0.06)}
 
 
 def case(name, slope=0.0, end="front", **kw):
@@ -95,6 +100,9 @@ def case(name, slope=0.0, end="front", **kw):
         fr = [S[0] + 10 * T.D[0], S[1] + 10 * T.D[1], 14.2]
         q = c["contacts"][1]
         c["contacts"][1] = fe.contact(q["slave"] if "slave" in q else q["a"], {"box": [[-260, 0, zb + 0.55], [-170, 60, zs - 0.55]], "ball": [*fr, 9.4], "body": 0, "centroid": True}, mu=0.2, k=T.sc.KC)
+    if end == "cad":                                             # the wall ahead is no cylinder round the shoulder: all of the slot's wall near it
+        q = c["contacts"][1]
+        c["contacts"][1] = fe.contact(q["slave"], {"box": [[-260, 0, zb + 0.55], [-170, 60, zs - 0.55]], "ball": [S[0], S[1], 14.0, 7.4], "body": 0, "centroid": True}, mu=0.2, k=T.sc.KC)
     if slope:
         K = S + (kw["bore"] - T.M8["RS"]) * T.D
         g = K - 8.0 * T.D
@@ -108,7 +116,7 @@ def solve(names):
     for n in names:
         kw = CASES[n]
         end = kw.get("end", "front")
-        r = fe.solve(case("DPC_" + n, **kw), timeout_s=7200, quiet=True)
+        r = fe.solve(case("DPC_" + n, **kw), where="local" if kw.get("tip") else "winder", timeout_s=7200, quiet=True)
         t, g = T.sc.increments(r)[-1]
         with at(end):
             p = T.post(g, kw["zt"], G.Z_BOT - 1.4, kw["ls"], *list(T.M8.values())[:2], kw["zg"], kw["bore"], G.Z_TOP + 1.0)

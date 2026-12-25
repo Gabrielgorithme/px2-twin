@@ -119,9 +119,8 @@ def slope(name="drawn"):
     p.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
 
 
-CAD_PLACE = np.array([-190.496, 38.499])        # the knob's axis in his CAD (snapshot 2026-12-25), 0.53 mm back from the slot's front end
 ALL = {"front": G.F, "1 mm back": G.F + (G.C - G.F) / np.linalg.norm(G.C - G.F), "2 mm back": G.F + 2 * (G.C - G.F) / np.linalg.norm(G.C - G.F), "bend": G.C, "rear": G.L,
-       "0.53 mm back, his CAD": CAD_PLACE}
+       "0.53 mm back, his CAD": DR.CAD_PLACE, "3.13 mm back": DR.CAD_PLACE + 2.6 * (G.C - G.F) / np.linalg.norm(G.C - G.F)}      # 2.6 more: BUILD_STRINGS' 2 mm of cable
 
 
 def arm_alone(name, S, rng, up=0.0):
@@ -188,9 +187,9 @@ def real_pull():
     out = {}
     for g, up0 in UP.items():
         ref = arm_alone("front", G.F, np.random.default_rng(0), up0)
-        for n, S in (("front", G.F), ("0.53 mm back, his CAD", CAD_PLACE), ("1 mm back", ALL["1 mm back"])):
-            for up in (9.0, 0.0, -29.9, -88.0):
-                a = arm_alone(n, S, np.random.default_rng(0), up)
+        for n in ("front", "0.53 mm back, his CAD", "1 mm back", "2 mm back", "3.13 mm back"):
+            for up in (9.0, 0.0, -29.9, -88.0) if ALL[n][0] > -191.0 or n == "1 mm back" else (9.0, -29.9):
+                a = arm_alone(n, ALL[n], np.random.default_rng(0), up)
                 out.setdefault(n, {}).setdefault(f"{up:+g} N", {})[g] = {s: round(res[g][s]["h 0.12"][0] * a[s][0] / ref[s][0], 1) for s in SPOTS}
     out["note"] = real_pull.__doc__
     print(json.dumps(out, indent=1))
