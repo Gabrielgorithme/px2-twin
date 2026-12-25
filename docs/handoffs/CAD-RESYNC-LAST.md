@@ -5,6 +5,7 @@ Status: ready.
 - **`cad_stale`: 0 live rows behind his CAD, 0 open refusals, `merge_problems` empty.** The coordinator ran the accepts after the audit passed (7e27ca15).
   Nothing was written in his CAD folder: all 179 files hashed as read in session 2, newest file in `STEP` is 12-22.
 - `test_build.py::test_bolt190_cad_cam_fatigue_factor` was red until the accepts and now passes, on today's cam only.
+  On 7e27ca15 the coordinator also ran `test_cad_sync`, `test_cad_stale` and `test_line_endings`: all pass.
 - **Bow, 190 gr:** heavier cam 12.64 -> 12.60 J (page), likely 11.37 -> 11.32 J (9.97 to 12.4). Latch pull and creep unchanged. Safety stop 1.87 -> 1.29 deg.
 - **Design shot:** cams u 0.99 -> 0.64, knob screw 0.88 -> 0.80, limb clamp 0.50 -> 0.70, bearing 0.90 -> 1.04 (guideline, closed 12-20).
 - **Dry fire at 5050 N is still over yield** (cams 1.40, clamp 1.20, lip 1.33, Tensioner 1.28, knob screw 1.93 elastic). That is DRYFIRE-SETTLE's verdict on
