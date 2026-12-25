@@ -5,7 +5,7 @@ between sear roller and trigger halves: TRIG-TOL-REAL's ledge.py (CAD geometry).
 
     python docs/strings/STRETCH-TIDY/rest_band.py run band     all-worst build, 322.6 N, mu 0.05 / 0.30, over the rests
     python docs/strings/STRETCH-TIDY/rest_band.py run strip    the lightest build when the rest is set with the strip, misread
-    python docs/strings/STRETCH-TIDY/rest_band.py run table    nominal, 28 draws, all-worst at the set point, 322.6 / 408 / 517 N
+    python docs/strings/STRETCH-TIDY/rest_band.py run table    nominal, the two end draws, all-worst at the set point, 322.6 / 408 / 517 N
     python docs/strings/STRETCH-TIDY/rest_band.py report       -> docs/strings/STRETCH-TIDY/rest_band.json
 Rows go to scratch/stretchtidy/rows.jsonl; a row already there is not solved again.
 Simulated (2D latch_contact); bands, springs, friction assumed. Pull at r 38 mm.
@@ -77,7 +77,8 @@ def sets(which):
     if which == "strip":                        # widest strip the sheet allows, misread by READ_MM: the lightest setting
         r = strip_rest(strip_worst(), STRIP[0] + READ_MM)
         return [L.case("stripworst", F, c, r, strip_worst()) for c in ("mu005", "mu030")]
-    B = {"nom": None, **T.draws(), "worst": worst()}
+    D = T.draws()                               # sh14 and sh06 were the ends of all 28 draws in every column (tol_real.json)
+    B = {"nom": None, "sh14": D["sh14"], "sh06": D["sh06"], "worst": worst()}
     return [L.case(t, f, c, SET, tol) for t, tol in B.items() for f in (F, 408.0, 517.0) for c in ("mu005", "mu030")]
 
 
@@ -113,5 +114,37 @@ def run(which):
             H.line(r)
 
 
+def report():
+    import ledge
+    R0, D = rows(), T.draws()
+    pick = lambda r: {k: (round(r[k], 3) if isinstance(r[k], float) else r[k]) for k in KEEP if k in r}
+    room = lambda tol, r: round(ledge.gap(tol, r, ledge.EXTRA["halves_offset"], ledge.EXTRA["roller_radius"])[0], 3)
+    band = {}
+    for r in RESTS:
+        q = {c: R0[f"worst_{F:.0f}_{c}_r{r:+.2f}"] for c in ("mu005", "mu030")}
+        band[f"{r:+.2f}"] = {
+            **{c: pick(v) for c, v in q.items()}, "strip_mm": round(strip_gap(T.vec({}), r), 3),
+            "roller_to_halves_mm": {"nominal": round(ledge.gap(None, r)[0], 3), "worst_of_28_draws": min(room(t, r) for t in D.values()),
+                                    "this_all_worst_build": room(worst(), r), "all_worst_for_the_room": round(ledge.worst(r)[0], 3)}}
+    lo, hi = (R0[f"worst_{F:.0f}_mu005_r{r:+.2f}"]["pull_r38_N"] for r in (-0.90, -0.95))
+    r10 = -0.90 - 0.05 * (10.0 - lo) / (hi - lo)
+    per_mm = 0.1 / (strip_gap(T.vec({}), -1.00) - strip_gap(T.vec({}), -1.10))
+    strip = {}
+    for w in (STRIP[0] + READ_MM, *STRIP, STRIP[-1] - READ_MM):
+        at = {k: strip_rest(t, w) for k, t in D.items()}
+        strip[f"{w:.2f}"] = {"nominal_rest_deg": round(strip_rest(T.vec({}), w), 3), "draws_rest_deg": [round(f(at.values()), 2) for f in (max, min)],
+                             "draws_least_room_mm": min(room(D[k], a) for k, a in at.items()),
+                             "all_worst_build_rest_deg": round(strip_rest(worst(), w), 2),
+                             "draws_touching_halves": {k: ledge.share(D[k], a) for k, a in at.items() if room(D[k], a) < 0}}
+    out = {"label": "simulated (2D latch_contact), room and strip computed from CAD; bands, springs, friction assumed; pull at r 38 mm",
+           "F_low_N": round(F, 1), "band_all_worst": band,
+           "light_end": {"rest_at_10_N_deg": round(r10, 3), "strip_reading_mm": READ_MM, "strip_reading_deg": round(READ_MM * per_mm, 3),
+                         "lightest_reading_deg": round(r10 - READ_MM * per_mm, 3)},
+           "strip_set": strip, "strip_set_lightest_build": {n: pick(v) for n, v in R0.items() if n.startswith("stripworst")},
+           "set_point": {o["name"]: pick(R0[o["name"]]) for o in sets("table")}}
+    (Path(__file__).parent / "rest_band.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps({k: out[k] for k in ("light_end", "strip_set", "strip_set_lightest_build")}, indent=0))
+
+
 if __name__ == "__main__":
-    run(sys.argv[2])
+    report() if sys.argv[1] == "report" else run(sys.argv[2])
