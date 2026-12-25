@@ -1,0 +1,256 @@
+{
+ "label": "simulated (mesh distances, twin mesh set px2_2026-12-21 and the twin's dry-fire cycle)",
+ "added_metal": {
+  "points": 6315,
+  "box_B": [
+   [
+    -221.73,
+    -53.48,
+    6.4
+   ],
+   [
+    -174.98,
+    53.38,
+    23.0
+   ]
+  ],
+  "furthest_out_mm": 6.41
+ },
+ "at_rest": [
+  [
+   "M6 Washer#1",
+   0.0,
+   [
+    -191.68,
+    33.59,
+    8.9
+   ]
+  ],
+  [
+   "M6 Washer#2",
+   0.0,
+   [
+    -189.56,
+    -33.45,
+    8.9
+   ]
+  ],
+  [
+   "BoltHoldBracket#1",
+   0.0,
+   [
+    -205.85,
+    -0.61,
+    23.0
+   ]
+  ],
+  [
+   "M6 Nut#1",
+   0.01,
+   [
+    -188.66,
+    33.51,
+    7.35
+   ]
+  ],
+  [
+   "M6 Nut#2",
+   0.01,
+   [
+    -184.94,
+    -38.25,
+    8.36
+   ]
+  ],
+  [
+   "HandleLeft#1",
+   0.08,
+   [
+    -221.67,
+    10.6,
+    16.93
+   ]
+  ],
+  [
+   "HandleRight#1",
+   0.11,
+   [
+    -221.58,
+    -10.76,
+    19.21
+   ]
+  ],
+  [
+   "SliderBody_MidPlate2#1",
+   0.49,
+   [
+    -219.35,
+    10.91,
+    17.25
+   ]
+  ],
+  [
+   "LoadCableP_ext#1",
+   0.52,
+   [
+    -179.79,
+    44.77,
+    18.0
+   ]
+  ],
+  [
+   "LoadCableM_ext#1",
+   0.52,
+   [
+    -179.79,
+    -44.87,
+    18.0
+   ]
+  ],
+  [
+   "SafetyBolt#1",
+   0.53,
+   [
+    -209.8,
+    15.6,
+    7.0
+   ]
+  ],
+  [
+   "SliderBody_OutPlateV2#1",
+   0.57,
+   [
+    -214.48,
+    13.04,
+    17.46
+   ]
+  ]
+ ],
+ "cycle": {
+  "samples": 471,
+  "stages": [
+   "return.rest",
+   "catch.unstow",
+   "draw.draw",
+   "latch.close",
+   "latch.pull_away",
+   "stow.return_cocked",
+   "stow.tilt",
+   "trigger_pull.trigger_pull",
+   "release.release",
+   "launch.launch",
+   "after_shot.ring_down"
+  ],
+  "moving_parts": 13,
+  "closest": [
+   [
+    "Sear#1",
+    1.21,
+    "sear",
+    218,
+    "launch.launch"
+   ],
+   [
+    "cable_secondary_left",
+    1.79,
+    "shape, radius 1.5 taken off",
+    388,
+    "after_shot.ring_down",
+    [
+     -177.47,
+     37.87,
+     18.0
+    ]
+   ],
+   [
+    "cable_secondary_right",
+    1.79,
+    "shape, radius 1.5 taken off",
+    398,
+    "after_shot.ring_down",
+    [
+     -177.8,
+     -37.47,
+     18.0
+    ]
+   ],
+   [
+    "5x33 Dowel#1",
+    2.33,
+    "carriage",
+    120,
+    "latch.pull_away"
+   ],
+   [
+    "M5 4mm Thick Spacer#1",
+    5.0,
+    "carriage",
+    120,
+    "latch.pull_away"
+   ],
+   [
+    "3x10 Dowel#5",
+    5.05,
+    "sear",
+    223,
+    "launch.launch"
+   ],
+   [
+    "PlateArm#1",
+    5.99,
+    "lever",
+    0,
+    "return.rest"
+   ],
+   [
+    "PlateArm_ M#1",
+    5.99,
+    "lever",
+    0,
+    "return.rest"
+   ],
+   [
+    "TriggerLeft#1",
+    6.9,
+    "trigger",
+    116,
+    "latch.close"
+   ],
+   [
+    "TriggerRight#1",
+    6.98,
+    "trigger",
+    116,
+    "latch.close"
+   ],
+   [
+    "2x2 Oblong Slider_RearPin_D5#1",
+    7.74,
+    "cushion_rear",
+    120,
+    "latch.pull_away"
+   ],
+   [
+    "2x2 Oblong Slider_RearPin_D5#2",
+    7.8,
+    "cushion_rear",
+    120,
+    "latch.pull_away"
+   ],
+   [
+    "NutV2#1",
+    8.67,
+    "nut",
+    220,
+    "launch.launch"
+   ],
+   [
+    "PlateSliderV3#1",
+    10.37,
+    "carriage",
+    120,
+    "latch.pull_away"
+   ]
+  ]
+ }
+}
