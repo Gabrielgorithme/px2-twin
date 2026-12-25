@@ -85,7 +85,7 @@ class ShotEnergySim(SimModule):
     name = "shot_energy"
     label = "Shot energy balance (0D)"
     plane = "0D"
-    version = "2.1.0"
+    version = "2.2.0"  # STRETCH-ON: energies count the strings' stretch where the draw does; fixed lengths unchanged
     # latch_contact gives the latched string position of the preset in hand (audit BAL-02.1 finding 3)
     requires = ["draw_force", "latch_contact"]
     design_sections = ("limbs_strings", "solver")

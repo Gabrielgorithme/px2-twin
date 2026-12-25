@@ -1,5 +1,8 @@
 """DRAW-STRETCH: strings that stretch, an option of the draw model (off by default; off is bit-identical).
 
+STRETCH-ON: a design with ``limbs_strings.string_ea_draw_N`` (the twin's build p2_sized) has the option on in every
+draw_force solve; the frozen presets and the comparison builds do not carry the value and keep fixed lengths.
+
 Without the option draw_force keeps each string's length fixed at every draw. With it, each string is a linear spring:
 
     L(T) = L0 (1 + (T - T0) / EA)
@@ -24,6 +27,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -78,6 +82,26 @@ class StretchState(BaseModel):
     def energy_J(self, tp: float, ts: float) -> float:
         """Strain energy of the whole bow's strings (two halves, two cables) from slack, J."""
         return (self.Lp0_mm * tp**2 / self.ea_primary_N + self.Ls0_mm * ts**2 / self.ea_cable_N) / 1000.0
+
+
+def design_stretch(design: Any) -> StringStretch | None:
+    """The stretch the design asks for (``limbs_strings.string_ea_draw_N``), None for fixed lengths."""
+    ea = getattr(design.limbs_strings, "string_ea_draw_N", None)
+    return None if ea is None else StringStretch(float(ea))
+
+
+def state_of(df_out: Any) -> StretchState | None:
+    """The stretch a draw_force output (model or dump) was solved with; None for fixed lengths."""
+    st = df_out.get("string_stretch") if isinstance(df_out, dict) else getattr(df_out, "string_stretch", None)
+    return StretchState.model_validate(st) if isinstance(st, dict) else st
+
+
+def stored_J(df_out: Any, point: Any) -> float:
+    """Elastic energy of the bow at a solved point of ``df_out`` (its brace, points or probes): the limbs' U_J, plus the
+    strings' when they stretch. Its difference between two points is the work of the hook force between them."""
+    d = point if isinstance(point, dict) else {k: getattr(point, k) for k in ("U_J", "Tp_N", "Ts_N")}
+    st = state_of(df_out)
+    return float(d["U_J"]) + (0.0 if st is None else st.energy_J(float(d["Tp_N"]), float(d["Ts_N"])))
 
 
 class StretchedDrawForceOutput(DrawForceOutput):

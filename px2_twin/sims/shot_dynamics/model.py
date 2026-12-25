@@ -16,6 +16,11 @@ What is modelled (frame B, plan view, both sides symmetric; each force below is 
   nock. Stretch per half delta = L(s, beta) - L(s_st(beta), beta) (zero on the static family). Tension per
   primary half T = Tp(beta) + k(beta) delta + c delta_dot, never negative; k = EA / (Lp + (Ts/Tp)^2 Ls) is
   the primary half in series with its cable through the cam ratio of the state (not held at brace).
+  STRETCH-ON: with a family whose strings stretch (Family.stretch), delta is measured from the string's length on the
+  draw curve at that bow state, L_static(beta) = Lp + Lp (Tp(beta) - Tp0) / EA_draw, so the shot starts exactly on the
+  draw curve (tension, pose, energy). EA_draw (slow) shapes that curve, EA (this module's) the string's motion about it.
+  Simplification: the string gives back all the energy the slow draw put in it; one that stays at EA in the shot would
+  give back about 0.1 J less (docs/strings/STRETCH-ON).
 - Internal loads (audit BAL-03.1 F2): the cam and the tip are slaved to beta, so their accelerations are
   x'(beta) beta_dd + x''(beta) beta_dot^2. Newton-Euler on the cam (BAL-01 mass, inertia about the axle, CoM)
   gives the cable tension, I_A alpha + m_c r_c x a_A = Tp dp + Ts ds, and the load of the cam on its axle pin,
@@ -50,6 +55,8 @@ from typing import Any, Callable
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator, RectBivariateSpline
+
+from px2_twin.sims.draw_force.stretch import state_of, stored_J
 
 G_ACC = 9.80665
 EA_NOMINAL_N = 300e3  # assumed, as BAL-02 (Dyneema-class cord, material not chosen)
@@ -319,6 +326,20 @@ class Family:
     # bow mass referred to beta per term (g, both sides) on the family points (referred_bow_mass_beta, audit
     # BAL-03.2 F2). Empty: Fields falls back to BAL-01's m_bow / (dbeta/ds)^2 held below MU_HOLD_BELOW_MM.
     mu_beta_terms: dict = field(default_factory=dict)
+    # STRETCH-ON: the stretch the family was solved with (draw_force.stretch.StretchState), None = strings of fixed length.
+    # U is then limbs + strings, and the stretch delta of the shot is measured from the string's length AT THAT DRAW, so the
+    # shot starts on the draw curve and runs back along it; the shot's own EA acts on what the string moves away from it.
+    stretch: Any = None
+
+    def static_stretch_mm(self, tp: Any) -> Any:
+        """Growth of one primary half from its brace length on the static family at tension tp (0 for fixed lengths)."""
+        st = self.stretch
+        return 0.0 if st is None else st.Lp0_mm * (np.asarray(tp, float) - st.Tp0_N) / st.ea_primary_N
+
+    def tp_past_brace_slope(self, beta: np.ndarray) -> float:
+        """dTp/dbeta the static tension is continued with past brace: the family's over its first 3 mm of draw."""
+        j = int(np.searchsorted(self.s, 3.0))
+        return float((self.Tp[j] - self.Tp[0]) / (beta[j] - beta[0]))
 
 
 def rigid_bodies(mass_model: Any, axle_offset_local: tuple[float, float]) -> dict:
@@ -368,14 +389,15 @@ def build_family(df_out: Any, vm: Any, secondary_post: tuple[float, float], kink
              for k, t in v["terms_g"].items()}
     m_str = terms["string_primary"]
     m_bow = sum(t for k, t in terms.items() if k != "string_primary")
+    u_b = stored_J(d, b)
     return Family(
         kink_y=float(kink_y), pin_r=float(pin_r), x_brace=float(b["x_B"]),
         s=np.r_[0.0, s], pts=[brace_row] + pts,
-        U=np.r_[b["U_J"], [p["U_J"] for p in pts]], H=np.r_[0.0, [p["hook_N"] for p in pts]],
+        U=np.r_[u_b, [stored_J(d, p) for p in pts]], H=np.r_[0.0, [p["hook_N"] for p in pts]],
         Tp=np.r_[b["Tp_N"], [p["Tp_N"] for p in pts]], Ts=np.r_[b["Ts_N"], [p["Ts_N"] for p in pts]],
-        Lp=float(d["Lp_mm"]), Ls=float(d["Ls_mm"]), U_brace=float(b["U_J"]),
+        Lp=float(d["Lp_mm"]), Ls=float(d["Ls_mm"]), U_brace=u_b,
         m_str=m_str, m_bow=m_bow, terms=terms, secondary_post=tuple(secondary_post), source=source,
-        bodies=dict(bodies or {}),
+        bodies=dict(bodies or {}), stretch=state_of(d),
     )
 
 
@@ -406,7 +428,10 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
     s_grid = np.r_[np.arange(float(s_min), 20.0, s_step_near), np.arange(20.0, float(s[-1]), s_step_far), float(s[-1])]
     dl = np.full((len(poses), len(s_grid)), np.nan)
     n_skip = 0
+    tp_neg = fam.tp_past_brace_slope(beta) if fam.stretch is not None else 0.0
     for a, (_b, axle, phi) in enumerate(poses):
+        tp_ = float(np.interp(_b, beta, fam.Tp)) if _b >= 0.0 else float(fam.Tp[0]) + tp_neg * _b
+        lp_ = fam.Lp + float(fam.static_stretch_mm(tp_))  # the string's length on the draw curve at this bow state
         s_pose = float(np.interp(max(_b, 0.0), beta, s))  # static draw of this bow state
         for j, sn in enumerate(s_grid):
             if band is not None and s_pose > 12.0 and not (s_pose - band[0] <= sn <= s_pose + band[1]):
@@ -414,7 +439,7 @@ def build_wrap_table(fam: Family, beta: np.ndarray, cam_polyline: tuple, s_step_
                 continue
             try:
                 dl[a, j] = _primary_wrap(p1, s1, tau1, fam.kink_y, fam.pin_r, np.asarray(axle, float), float(phi),
-                                         fam.x_brace - float(sn) + fam.pin_r)["L"] - fam.Lp
+                                         fam.x_brace - float(sn) + fam.pin_r)["L"] - lp_
             except Exception:  # noqa: BLE001 - no tangent: filled below
                 pass
     n_fill = int(np.isnan(dl).sum()) - n_skip
@@ -530,8 +555,7 @@ class Fields:
         # k and mu are held at their brace values. (A cubic spline through the one 6 mm interval past brace next
         # to 0.02 mm intervals at brace overshoots by an order of magnitude: k 7400 N/mm, Tp -244 N at beta -4;
         # that was the first build of this model and voided its numbers.)
-        j3 = int(np.searchsorted(s, 3.0))
-        self.tp_slope_past_brace = float((fam.Tp[j3] - fam.Tp[0]) / (beta[j3] - beta[0]))
+        self.tp_slope_past_brace = fam.tp_past_brace_slope(beta)
         past = xu < 0.0
         for val in ("tp", "k", "mu"):
             c = np.asarray(cols[val][1:], float)  # on the family, brace first
@@ -609,7 +633,7 @@ class Fields:
         return float(np.interp(target, uc[lo:], self.tab.xu[lo:]))
 
     def energy_above_brace_at_x(self, x_B: float) -> float:
-        """draw_force's U - U_brace on this family at string x (static, rigid string)."""
+        """draw_force's U - U_brace on this family at string x (static; limbs + strings where the strings stretch)."""
         sx = self.fam.x_brace - x_B
         return float(np.interp(sx, self.fam.s, self.fam.U)) - self.fam.U_brace
 

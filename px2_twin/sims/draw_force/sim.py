@@ -15,7 +15,7 @@ from px2_twin.core.schema import CadSnapshot, CamGeometry, CheckResult, DesignSp
 from px2_twin.core.sections import limb_second_moment
 from px2_twin.sims.draw_force.root import RootModel, RootOption, TipGrip
 from px2_twin.sims.draw_force.schema import BraceState, DrawForceOutput, DrawPoint
-from px2_twin.sims.draw_force.stretch import StretchedDrawForceOutput, StretchState, StringStretch
+from px2_twin.sims.draw_force.stretch import StretchedDrawForceOutput, StretchState, StringStretch, design_stretch
 
 # STR-12 rework 3: process-wide memo of DrawForceSim._solve without root / tip (deterministic solve; deep copies out)
 _SOLVE_MEMO: OrderedDict = OrderedDict()
@@ -221,7 +221,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.6.1"  # DRYFIRE-SIGN: nock arc signed in front of the straight line (no drawn state changes). 1.6.0 DRAW-STRETCH: stretch argument (strings that stretch, stretch.py), default None bit-identical. 1.5.0 STR-SEAT: seat arc radius per holder (kink_r, points_seat, hook_seat arguments, px2_twin.core.string_seat); defaults bit-identical; kink_r_mm fields added. 1.4.0 STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
+    version = "1.7.0"  # STRETCH-ON: a design with limbs_strings.string_ea_draw_N stretches its strings in every solve; None (default) bit-identical. 1.6.1 DRYFIRE-SIGN: nock arc signed in front of the straight line (no drawn state changes). 1.6.0 DRAW-STRETCH: stretch argument (strings that stretch, stretch.py), default None bit-identical. 1.5.0 STR-SEAT: seat arc radius per holder (kink_r, points_seat, hook_seat arguments, px2_twin.core.string_seat); defaults bit-identical; kink_r_mm fields added. 1.4.0 STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
@@ -332,7 +332,12 @@ class DrawForceSim(SimModule):
         back. Only without the root / tip options, whose extras are keyed by object id, and without cam_polylines
         (STR-14: caller-built tracks, not in the key), and only while every
         module-level name of this module and every attribute of DrawForceSim is the object it was at import:
-        string_opt.mesh_track swaps _build_cam_polylines, which no content key sees, so then no memo at all."""
+        string_opt.mesh_track swaps _build_cam_polylines, which no content key sees, so then no memo at all.
+
+        STRETCH-ON: stretch None takes the design's own (limbs_strings.string_ea_draw_N; None there too = fixed
+        lengths), so that every caller of one design solves the same strings."""
+        if stretch is None:
+            stretch = design_stretch(design)
         if root is not None or tip is not None or cam_polylines is not None or not _module_pristine():
             return self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, root, tip, cam_polylines,
                                    kink_r, points_seat, hook_seat, stretch)
@@ -1051,7 +1056,7 @@ class DrawForceSim(SimModule):
                 validation_level="simulated",
                 fix_id="#32",
                 note=("Geometry-only strain; independent of E." if stretch is None else
-                      "Strings stretch (DRAW-STRETCH option): the strain depends a little on E and on the strings' EA."),
+                      f"Strings stretch, EA {stretch.ea_primary_N / 1000.0:g} kN assumed: the strain depends a little on E and on it."),
             ),
             CheckResult(
                 id="draw_brace_tension",

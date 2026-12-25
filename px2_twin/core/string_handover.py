@@ -45,7 +45,7 @@ from typing import Any, Callable
 
 from px2_twin.core.string_seat import Seat, seat
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"  # STRETCH-ON: with strings that stretch, the string shortened by the detour keeps the whole string's brace tension as its reference
 
 # CAR-W teeth as built (mesh px2_2026-12-07_final, read by STR-HAND, docs/handoffs/STR-HAND.md section 2)
 TEETH_EDGE_Y_B = 6.0
@@ -352,6 +352,7 @@ class HandoverModel:
         self._solver = solver
         self._cache: dict[tuple, Any] = {}
         self.n_solves = 0
+        self._stretch: Any = None  # STRETCH-ON: (solved, StringStretch or None) of the detour solves
 
     # draw_force at one string x on one kink, with the string shortened by dL
     def _df(self, kink: tuple[float, float], x: float, dL: float):
@@ -368,11 +369,28 @@ class HandoverModel:
                 d = d.model_copy(deep=True)
                 d.limbs_strings.delta_Lp_mm = float(d.limbs_strings.delta_Lp_mm) - float(dL)
             _, _, probes, _ = DF._solve(d, self.cad, probe_string_xs=[x], length_kink_y=self.lky,
-                                        cam_polylines=self.polys, kink_y=kink[0], kink_r=kink[1])
+                                        cam_polylines=self.polys, kink_y=kink[0], kink_r=kink[1],
+                                        stretch=self._detour_stretch(kink) if abs(dL) > 0 else None)
             p = probes[0] if probes else None
             self.n_solves += 1
         self._cache[key] = p
         return p
+
+    def _detour_stretch(self, kink: tuple[float, float]) -> Any:
+        """STRETCH-ON. The detour takes dL out of the SAME string, so its length stays true at the whole string's brace
+        tensions, not at those of a bow braced with a string dL shorter. None: strings of fixed length."""
+        if self._stretch is None:
+            from px2_twin.sims.draw_force.sim import SIM as DF
+            from px2_twin.sims.draw_force.stretch import StringStretch, design_stretch
+
+            st = design_stretch(self.design)
+            if st is not None:
+                out, _, _, _ = DF._solve(self.design, self.cad, length_kink_y=self.lky, cam_polylines=self.polys,
+                                         kink_y=kink[0], kink_r=kink[1])
+                s = out.string_stretch
+                st = StringStretch(s.ea_primary_N, s.ea_cable_N, (s.Tp0_N, s.Ts0_N))
+            self._stretch = (st,)
+        return self._stretch[0]
 
     def _batch(self, kink: tuple[float, float], xs: list[float]) -> None:
         """Fill the cache for several xs at dL 0 in one draw_force solve."""

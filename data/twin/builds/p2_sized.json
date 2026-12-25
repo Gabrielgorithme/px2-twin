@@ -113,6 +113,16 @@
   "source": "DESIGN_LOCK 2 (Gabriel 12-17, BOLT-190): the lightest bolt is 190 gr, not 154 gr; 190, 250 and about 400 gr side by side. 154 gr stays as a regression row (the comparison with the runs before 12-17 and the tests pinned on it), not a design case; BAL-04 BOLTS",
   "provenance": "assumed"
  },
+ "string_stretch": {
+  "value": 170.0,
+  "unit": "kN",
+  "band": [
+   145.0,
+   195.0
+  ],
+  "provenance": "assumed",
+  "source": "STRETCH-ON (Gabriel 12-22, 'what's needed for the twin to be accurate'): EA of one string of the 10-strand primary and of one cable while the bow is drawn slowly, docs/strings/CORD_STIFFNESS_2026-12-22.md (170 kN, 145 to 195). Every draw_force solve of the build (draw, latch, hand-over, hooks, the shot's static path) lets the strings stretch, their lengths true at brace (px2_twin/sims/draw_force/stretch.py); the shot's own stiffness stays ea_kN. Not measured: the hang test of the finished string settles it. p2_pick and p2_pick_strbal keep strings of fixed length as the comparison rows"
+ },
  "ea_kN": {
   "value": 222.5,
   "band": [

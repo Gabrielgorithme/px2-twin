@@ -50,6 +50,7 @@ from px2_twin.core.engine import TwinEngine, _build_summary, load_preset
 from px2_twin.core.paths import PRESETS_DIR
 from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec, TwinResult
 from px2_twin.core.targets import one_floor_check, target_checks
+from px2_twin.sims.draw_force.stretch import stored_J
 
 REPO = Path(__file__).resolve().parents[2]
 BUILDS_DIR = REPO / "data" / "twin" / "builds"
@@ -92,7 +93,7 @@ CACHE_DIR = _default_cache_dir()
 # (or PX2_TWIN_STAGED_CACHE=0). Re-run the comparison after a change to stage_cache.py or the stage call sites.
 STAGED_CACHE_DEFAULT = True
 STAGED_CACHE = os.environ.get("PX2_TWIN_STAGED_CACHE", "1" if STAGED_CACHE_DEFAULT else "0") == "1"
-BUILD_VERSION = "1.7.1"  # LIMB-TWIN 1.7.1: shot masses in draw_force's limb frame (limb_frame_cad). 1.7.0 LIMB-TWIN: limb_root (draw_force on the crown + TPU root and the CAD tip grip); 1.6.0 STR-HAND: latch_contact frames carry the hand-over model (string_handover); 1.5.0 STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
+BUILD_VERSION = "1.8.0"  # STRETCH-ON 1.8.0: string_stretch (strings that stretch in the draw, the hand-over and the shot). LIMB-TWIN 1.7.1: shot masses in draw_force's limb frame (limb_frame_cad). 1.7.0 LIMB-TWIN: limb_root (draw_force on the crown + TPU root and the CAD tip grip); 1.6.0 STR-HAND: latch_contact frames carry the hand-over model (string_handover); 1.5.0 STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile", "_sear_stop")  # data files next to the definitions, not builds (TWIN-SEAR-1219: p2_sized_sear_stop.json is the sear inputs file)
 
 
@@ -166,6 +167,9 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
     lr = defn.get("limb_root")
     if lr is not None:  # LIMB-TWIN: every draw_force call of the build (hand-over, shot, hooks too) on this limb root
         out.limbs_strings.root_model = lr["value"]
+    st = defn.get("string_stretch")
+    if st is not None:  # STRETCH-ON: every draw_force call of the build (hand-over, shot, hooks too) on strings that stretch
+        out.limbs_strings.string_ea_draw_N = float(st["value"]) * 1e3
     return out
 
 
@@ -520,7 +524,7 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         "sim_versions": {n: engine.sims[n].version for n in order},
         "inputs": {k: defn[k] for k in ("preset", "cad_snapshot", "cam", "length_kink_y", "nock_kink_y", "nut_kink_y",
                                          "latched_x_B", "hook_kink_y", "bolts_gr", "ea_kN", "rear_pin", "lever",
-                                         "cam_mass_properties", "string_seat", "string_model", "limb_root")
+                                         "cam_mass_properties", "string_seat", "string_model", "limb_root", "string_stretch")
                    if k in defn},
         "latch": {k: v for k, v in (defn.get("latch") or {}).items()},
         "stored_energy_J": float(df.stored_energy_J),
@@ -547,7 +551,7 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
 def _probe_dict(x: float, p: Any, out: Any) -> dict[str, Any] | None:
     return None if p is None else {
         "string_x_B": x, "hook_N": float(p.hook_N), "Tp_N": float(p.Tp_N), "Ts_N": float(p.Ts_N),
-        "dU_J": float(p.U_J) - float(out.brace.U_J), "strain_total_pct": p.strain_total_pct}
+        "dU_J": stored_J(out, p) - stored_J(out, out.brace), "strain_total_pct": p.strain_total_pct}
 
 
 def _seat_summary(seats: dict[str, Any], df: Any, latched: dict[str, Any] | None, outputs: dict[str, Any]) -> dict:
