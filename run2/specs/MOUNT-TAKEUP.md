@@ -24,6 +24,8 @@ Rule 28; `run2/lock/2_build.md` "Tensioner in 15 mm stock" (approved `w13`: 14.0
 4. If it looks the same as the approved picture at arm's length: draw it (copies first, backup, his sketch corrected, nothing stacked), rebuild clean, solve the drawn part. If the look changes: park with one picture.
 5. The string sheet: new pin-to-pin length for the new mount (path 2.4 mm longer per cable by hand; measure it in his CAD; a cable made to the old length would strain the limbs about 0.79 %, over 0.77), slot limits, what to do past them (make the cable again, never extra twist).
 
+6. **Before saving in his CAD, ask the session COORDINATOR (SendMessage) and wait for its go:** each save of `PX2.SLDASM` stops merges that read it (CLOSER-IN-SIM, STRETCH-ON). Compare the places of all parts you did not touch before and after the save (limit 0.001 mm) and put that in your branch as JSON.
+
 ## Done when
 The slot's whole travel in the CAD meets rule 28, and the sheet matches the CAD's cable path within 0.1 mm.
 
