@@ -119,5 +119,52 @@ def slope(name="drawn"):
     p.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
 
 
+def places():
+    """The screw clamped at the slot's two ends and its bend, the arm alone, linear: 5050 N in shear shared by the two clamped faces and the
+    couple of the cable's height over the arm's middle (z 21 over 14) as two opposed pushes. Only the three far spots are read, as a ratio to
+    today's place, times the finest submodel."""
+    from tools import fe
+    c = T.case("x", **DR.CASES["drawn"])
+    sha = hashlib.sha256(DR.STEP.read_bytes()).hexdigest()[:16]
+    rng, D = np.random.default_rng(0), np.asarray(T.D, float)
+    legs = [(G.L, G.C), (G.C, G.F)]
+
+    def solid(p):
+        """Not over the slot."""
+        ok = np.ones(len(p), bool)
+        for a, b in legs:
+            s = np.clip((p - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+            ok &= np.linalg.norm(p - a - s[:, None] * (b - a), axis=1) > 5.55
+        return ok
+    out = {}
+    leg = (G.C - G.F) / np.linalg.norm(G.C - G.F)
+    for name, S in (("front", G.F), ("1 mm back", G.F + leg), ("2 mm back", G.F + 2 * leg), ("bend", G.C), ("rear", G.L)):
+        loads, arm_ = [], {}
+        for z, r0, r in ((19.0, 5.5, 5.0), (9.0, 7.5, 5.5)):
+            for s in (1, -1):
+                q = S + s * r0 * D
+                p = q + rng.uniform(-r, r, (200000, 2))
+                p = p[(np.linalg.norm(p - q, axis=1) < r) & solid(p)]
+                arm_[z, s] = (p.mean(0) - S) @ D
+                loads.append([z, s, q, r])
+        lever = {z: arm_[z, 1] - arm_[z, -1] for z in (19.0, 9.0)}
+        push = 5050.0 * (21 - 14) / sum(lever.values())             # tilts the arm the way the knob does: down ahead (towards the cam), up behind
+        ls = [fe.force(fe.plane("z", z, body=0, ball=[float(q[0]), float(q[1]), z, r], centroid=True), [*(5050.0 / 4 * D), -s * push]) for z, s, q, r in loads]
+        r = fe.solve(dict(name="DPC_place_" + name.replace(" ", "_"), material=c["material"][0], fix=c["fix"], loads=ls, h=2.0, refine=[dict(at=at, r=2.0, h=0.4) for at, _ in SPOTS.values()] + [dict(at=[*map(float, S), 14.0], r=12.0, h=1.2)],
+                          curvature=0, converge=False, second_order_linear=1, high_order_optimize=0, peak_in={"box": [[-230, 0, 9], [-185, 25, 24]]},
+                          geometry={"py": "docs.dryfire.parts.drawn_sub:wing_only", "cache_tag": "u1", "args": {"sha": sha}}), timeout_s=1800, quiet=True)
+        u = np.load(CACHE / r["key"] / "fields.npz")
+        out[name] = {"key": r["key"], "push_N": round(float(push)), "reactions": r["reactions"], **{s: T.top(u["nodes"], u["vm"], np.linalg.norm(u["nodes"] - at, axis=1) < 2.5, 1)[0] for s, (at, _) in SPOTS.items()},
+                     "arm below y 26": T.top(u["nodes"], u["vm"], (u["nodes"][:, 1] < 26) & (u["nodes"][:, 0] > -224), 3)}
+        print(name, out[name], flush=True)
+    p = DR.HERE / "drawn_sub.json"
+    res = json.loads(p.read_text(encoding="utf-8"))
+    fine = {s: res["drawn"][s]["h 0.12"][0] for s in SPOTS}
+    out["scaled_MPa"] = {n: {s: round(fine[s] * out[n][s][0] / out["front"][s][0]) for s in SPOTS} for n in ("front", "1 mm back", "2 mm back", "bend", "rear")}
+    print(out["scaled_MPa"])
+    res["places in the take-up slot"] = out
+    p.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
-    slope() if sys.argv[1:] == ["slope"] else main(*sys.argv[1:])
+    {"slope": slope, "places": places}[sys.argv[1]]() if sys.argv[1:] in (["slope"], ["places"]) else main(*sys.argv[1:])
