@@ -25,7 +25,7 @@ from px2_twin import cad_outline
 
 from .design import GuideClearance, _section_segments
 
-MESH_SET = "px2_2026-12-22"
+MESH_SET = "px2_2026-12-25"
 NODE = "BoltGuide#1"
 WALL_NEED = 1.35  # mm, BOLT-G's rule rounded up (guideline; need_wall gives 1.342)
 WALL_Y = 3.1  # |y| on the wall's flat top (trough edge 2.74, side face 3.40)

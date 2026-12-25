@@ -13,8 +13,8 @@ table on a pose the simulations give. No force or angle is invented; none of it 
   sear_spring      leg S1 lies against the underside of the sear's lobe (table on the sear's turn from its CAD pose), leg
                    S2 against pin C (fixed turn: the CAD draws both legs a little inside what they rest on).
 
-    python px2_twin/web/3d/checks/small_movers.py --mesh px2_2026-12-22          # writes twin/movers_rule_<mesh>.json
-    python px2_twin/web/3d/checks/small_movers.py --mesh px2_2026-12-22 --check  # exit 1 if the committed file is stale
+    python px2_twin/web/3d/checks/small_movers.py --mesh px2_2026-12-25          # writes twin/movers_rule_<mesh>.json
+    python px2_twin/web/3d/checks/small_movers.py --mesh px2_2026-12-25 --check  # exit 1 if the committed file is stale
 
 Angles are positive about axis_B = -Y (the cycle contract's, seen as counter-clockwise with x right and z up).
 Overlap = the deepest point of either outline inside the other, on x-z sections of the drawn meshes (mm).

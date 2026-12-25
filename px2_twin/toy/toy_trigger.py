@@ -47,7 +47,7 @@ SENSES = ("pull", "return")
 OVERTRAVEL_STOP_DEG = 20.51  # hardware (TRIG-STOPS, not in the sim), assumed
 FINGER_MAX_N = 45.0          # the finger pushes only, 0..45 N (R8 cap), assumed
 REPO = Path(__file__).resolve().parents[2]
-MESH_SET = "px2_2026-12-22"   # the inertia's CAD export: p2_sized's own set (was 12-12 until CAD-RESYNC-NEXT)
+MESH_SET = "px2_2026-12-25"   # the inertia's CAD export: p2_sized's own set (was 12-12 until CAD-RESYNC-NEXT)
 TRIGGER_BODIES = (("TriggerLeft#1", 2.81e-6), ("TriggerRight#1", 2.81e-6), ("TriggerReleaseBlock#1", 2.81e-6),
                   ("TriggerBlockDowel#1", 7.85e-6), ("TriggerPlunger#1", 7.85e-6))  # node, density kg/mm^3
 

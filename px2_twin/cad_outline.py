@@ -18,7 +18,7 @@ The pattern for a sim (copy it):
     from px2_twin import cad_outline as co
 
     def cam_outline_B():                                         # what the sim uses, built at load (or cached)
-        return co.silhouette("px2_2026-12-22", ["LeftCam#1"])     # frame B (x, z), mm
+        return co.silhouette("px2_2026-12-25", ["LeftCam#1"])     # frame B (x, z), mm
 
     def test_cam_outline_matches_cad():                          # when the sim keeps its own generator
         co.assert_outline_matches(sim_cam_outline_B(), cam_outline_B(), tol=0.05, region=((x0, z0), (x1, z1)))
