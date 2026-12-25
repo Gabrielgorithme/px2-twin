@@ -9,6 +9,8 @@ first-use hint, session replay, the haptic tick, the how-to.
   the settings only, leaving and re-entering Play restoring the timeline as it was.
 - The haptic tick with a navigator.vibrate stub: off by default, once at the catch and once at the break with
   ?haptic=1, never without vibrate or with the option off.
+- PLAY-CSS-WAIT: with toy.css a second late, Play places its hint and strip only once it is loaded; with toy.css missing
+  or never answered, Play still starts.
 - Static: the default page imports none of it, no new colour or font in toy.css, the how-to and the handoff.
 Every reference is computed in the test from the page's own state: no number pinned.
 """
@@ -20,6 +22,7 @@ import math
 import os
 import re
 import sys
+import threading
 import time
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
@@ -394,6 +397,68 @@ def _play_selftest(base: str, size: tuple[int, int]) -> dict:
 def test_play_selftest(twin_server, size):
     out = _play_selftest(twin_server, size)
     print("TOY-POLISH self-test", json.dumps(out)[:4000])
+
+
+# what Play has placed at the moment its strip enters the page (the observer runs before the browser draws a frame)
+FIRST_PLACED_JS = """(() => { window.__first = null; new MutationObserver((_, o) => { const s = document.getElementById('toy-strip'); if (!s) return; o.disconnect();
+  const h = document.getElementById('toy-hint'), r = h.getBoundingClientRect();
+  window.__first = { sheet: !!document.getElementById('toy-css').sheet, hint: [r.left, r.right, r.width], hintPos: getComputedStyle(h).position, strip: getComputedStyle(s).display, W: innerWidth };
+}).observe(document.body, { childList: true, subtree: true }); return true; })()"""
+
+
+def _answer_css(f, how: str, asked: list) -> None:
+    """On its own connection ``f`` to the page: every request for toy.css answered as ``how`` says: "late" (let through
+    after 1 s), "missing" (fails), "never" (left waiting). Ends with the connection."""
+    f.call("Fetch.enable", patterns=[{"urlPattern": "*/toy/toy.css*"}])
+
+    def run():
+        try:
+            while True:
+                m = json.loads(f.ws.recv())
+                if m.get("method") != "Fetch.requestPaused":
+                    continue
+                asked.append(how)
+                rid = m["params"]["requestId"]
+                if how == "late":
+                    time.sleep(1.0)
+                    f.ws.send(json.dumps({"id": 10_000 + len(asked), "method": "Fetch.continueRequest", "params": {"requestId": rid}}))
+                elif how == "missing":
+                    f.ws.send(json.dumps({"id": 10_000 + len(asked), "method": "Fetch.failRequest", "params": {"requestId": rid, "errorReason": "Failed"}}))
+        except Exception:  # noqa: BLE001  (the connection closed with the browser)
+            return
+
+    threading.Thread(target=run, daemon=True).start()
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless test")
+@pytest.mark.parametrize("how", ["late", "missing", "never"])
+def test_play_waits_for_its_style_sheet(twin_server, how):
+    hb = _browser(DESKTOP, "px2toycs_")
+    asked: list = []
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        _emulate(c, DESKTOP)
+        c.goto(f"{twin_server}{PAGE}")
+        c.wait(READY, 600)
+        _answer_css(hb.page(), how, asked)
+        c.js(FIRST_PLACED_JS)
+        c.js("document.getElementById('va-play-link').click()")
+        c.wait(PLAY_ON, 120)
+        first = c.js("window.__first")
+        errors = c.js("PX2V.S.consoleErrors.slice()")
+    finally:
+        hb.close()
+    print("PLAY-CSS-WAIT", how, json.dumps(first))
+    assert asked == [how], "toy.css was asked for once, and answered by this test"
+    assert errors == [], errors
+    if how == "late":
+        assert first["sheet"] and first["hintPos"] == "absolute" and first["strip"] == "flex", first
+        assert first["hint"][2] < 0.5 * first["W"] and first["hint"][1] <= first["W"] + 0.5, first
+    else:
+        assert first["hintPos"] != "absolute", ("this test did not keep toy.css away", first)
 
 
 HAPTIC_JS = """(() => {
