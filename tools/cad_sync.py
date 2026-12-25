@@ -407,8 +407,8 @@ def recipe_tensioner_fe(rec: dict, ref: dict, args) -> list[dict]:
 
 
 def recipe_cam_mass(rec: dict, ref: dict, args) -> list[dict]:
-    # the cam record the shot builds read (TWIN-MESH: p2_pick's cam_mass_properties; TWIN-1C's 12-04 file before)
-    pick = read_json(REPO / "data" / "twin" / "builds" / "p2_pick.json").get("cam_mass_properties") or {}
+    # the cam record the design build's shot reads (p2_sized since CAD-RESYNC-LAST; p2_pick keeps the 12-13 cam to compare)
+    pick = read_json(REPO / "data" / "twin" / "builds" / "p2_sized.json").get("cam_mass_properties") or {}
     cm = read_json(REPO / pick["file"]) if pick.get("file") else read_json(
         EXPORTS_DIR / "2026-12-04_TWIN-1C_cam" / "cam_mass_properties.json")
     rows = []
