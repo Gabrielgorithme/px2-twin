@@ -11,6 +11,9 @@ from __future__ import annotations
 import copy
 from typing import Any, Callable
 
+from px2_twin.sims.latch_contact.cad_contact import (  # noqa: F401  (names docs/cad/CLOSER-CLEAR-CAD reads from here)
+    BUSH_TURN_DEG, CLOSER_BUSH, CLOSER_BUSH_M, CLOSER_DOWEL, MIDARM, REAR_DOWEL, Y_BUSH, Y_MIDARM, section_centre as _centre)
+
 NEAR_MM = 2.0      # states kept from this travel to the stop
 AWAY_MM = 3.0      # the sear holds the nut, or not, well before this travel on the way out
 START_MM = 8.0     # the closer meets the open nut at 4.8 mm: nothing touches the nut before
@@ -53,24 +56,8 @@ def turn_back_margin(design, cad, edit: Callable[[dict[str, Any]], None] | None 
 
 
 # ---- the closer as drawn (CAD export), and what it does beside the midarm ----------------------------------------------
-# latch_contact's own closer pin and bushing come from the 2026-11-29 STEP, whose carriage stood 2.28 deg tilted, and they are
-# used on a level carriage: the pin is 0.49 mm from the drawn one (0.43 mm forward, 0.22 mm low) and the bushing is an old one.
-CLOSER_DOWEL, CLOSER_BUSH, MIDARM = "3x7.5 Dowel#1", "2x1 Oblong Slider Trimmed#1", "PlateMidarmV2#1"
-CLOSER_BUSH_M = "Mirror2x1 Oblong Slider Trimmed#1"      # its mirror on the other plate, a file of its own
-REAR_DOWEL, FRONT_DOWEL = "5x33 Dowel#1", "3x33 Dowel#1"
-Y_BUSH = 3.0                 # the bushing's collar, the only part of it as wide as the nut reaches (nut |y| <= 3.31)
-Y_MIDARM = (0.6, 1.5, 2.4)   # the midarm's thin eye, inside the nut's width
-BUSH_TURN_DEG = 90.0         # stowed drawing to straight slot: long side along the slot, no half turn on the way
-
-
-def _centre(sc, node: str, y: float):
-    import numpy as np
-
-    from px2_twin.sims.latch_contact import cad_contact as CC
-
-    s = CC._mesh(sc, node).section(plane_origin=[0.0, y, 0.0], plane_normal=[0.0, 1.0, 0.0])
-    q = np.vstack([np.asarray(e) for e in s.discrete])[:, [0, 2]]
-    return (q.max(0) + q.min(0)) / 2
+# Since CLOSER-IN-SIM latch_contact runs on this same closer (cad_contact.closer_parts, in the latch spec). What follows reads
+# it straight from the export, for a closer of another export or shape and for the pinch, which does not go through the sim.
 
 
 def _place(g, src, dst, deg: float):
@@ -81,24 +68,17 @@ def _place(g, src, dst, deg: float):
 
 def drawn_closer(design, mesh_set: str | None = None) -> dict[str, Any]:
     """{"pin_C": the closer pin in the level carriage frame, "bush_C": its bushing about that pin} from the CAD export."""
-    import math
+    from shapely.geometry import Polygon
 
     from px2_twin.sims.latch_contact import cad_contact as CC
+    from px2_twin.sims.latch_contact.sim import closer_pin_C
 
-    sc = CC._scene(mesh_set or CC.MESH_SET)
-    r, f, c = (_centre(sc, n, 5.0) for n in (REAR_DOWEL, FRONT_DOWEL, CLOSER_DOWEL))
-    cg = design.carriage
-    a = math.atan2(cg.zF - cg.zR, cg.dx) - math.atan2(f[1] - r[1], f[0] - r[0])
-    dx, dz = c - r
-    pin = (dx * math.cos(a) - dz * math.sin(a), dx * math.sin(a) + dz * math.cos(a))
-    cut, other = CC._cut_y(CC._mesh(sc, CLOSER_BUSH), Y_BUSH), CC._cut_y(CC._mesh(sc, CLOSER_BUSH_M), -Y_BUSH)
-    if cut.hausdorff_distance(other) > CC.TOL_MM:
-        raise RuntimeError("the two closer bushings do not have the same outline: solve each side")
-    return {"pin_C": pin, "bush_C": _place(cut, c, (0.0, 0.0), BUSH_TURN_DEG)}
+    c = CC.closer_parts(CC._scene(mesh_set or CC.MESH_SET))
+    return {"pin_C": closer_pin_C(design, c), "bush_C": Polygon(c["bush_rel_pin"])}
 
 
 def put_drawn_closer(cfg: dict[str, Any], closer: dict[str, Any]) -> None:
-    """The drawn closer in place of the sim's own (its frame has x turned round: forward = -x)."""
+    """Another closer (a shape study's) in place of the sim's own (its frame has x turned round: forward = -x)."""
     p, b = cfg["slider"]["pins"][2], cfg["bushings"][0]
     assert p["name"] == "closer rod" and b["name"] == "closer bushing"
     p["p"] = [-closer["pin_C"][0], closer["pin_C"][1]]
@@ -123,11 +103,8 @@ def pinch(design, closer: dict[str, Any], mesh_set: str | None = None) -> dict[s
     n = spec["pivots_B"]["nut"]
     nut0 = affinity.translate(Polygon(spec["profiles_rel_B"]["nut"]), *n)
     nut = lambda a: affinity.rotate(nut0, -a, origin=tuple(n))  # noqa: E731
-    cuts = [CC._cut_y(CC._mesh(sc, MIDARM), y) for y in Y_MIDARM]
-    e0 = _centre(sc, REAR_DOWEL, 5.0)
-    far = np.vstack([np.asarray(e) for e in CC._mesh(sc, MIDARM).section(plane_origin=[0, 1.5, 0], plane_normal=[0, 1, 0]).discrete
-                     if abs(np.ptp(np.asarray(e)[:, 0]) - 3.1) < 0.05])[:, [0, 2]]      # the lever joint's 3.1 mm hole
-    j0 = (far.max(0) + far.min(0)) / 2
+    cuts = [CC._cut_y(CC._mesh(sc, CC.MIDARM), y) for y in CC.Y_MIDARM]
+    e0, j0 = CC.section_centre(sc, CC.REAR_DOWEL, 5.0), CC.midarm_joint(sc)
     lv, cg = design.lever, design.carriage
     (px, pz), r, L = lv.pivot_B, lv.crank_radius_mm, lv.midarm_length_mm
     assert abs(math.dist(e0, j0) - L) < 0.02, "not the lever joint's hole"
@@ -167,7 +144,7 @@ def latch_key(design, cad, mesh_set: str | None = None) -> str:
     from px2_twin.sims.latch_contact.sim import _build_latch_cfg
 
     cfg = _build_latch_cfg(design, cad)
-    keep = {k: cfg[k] for k in ("nut", "slider", "bushings", "parts")}
+    keep = {k: cfg[k] for k in ("nut", "slider", "bushings", "parts", "midarm")}
     lv = design.lever
     keep["lever"] = [lv.pivot_B, lv.crank_radius_mm, lv.midarm_length_mm, design.carriage.rear_stop_x_B]
     glb = CC.glb_path(mesh_set or CC.MESH_SET)
@@ -189,18 +166,19 @@ def margin_checks(design, cad) -> list:
     if latch_key(design, cad) not in d["latch_keys"]:
         return [CheckResult(id=i, sim="latch_contact", name=n, value="not solved for this latch", status="WARN",
                             note="Run python -m docs.latch_margin.study.") for i, n in names.items()]
-    r, p, own = d["result"], d["pinch"]["as_drawn"], d["sims_own_closer"]
+    r, p = d["result"], d["pinch"]["as_drawn"]
     need = round(r["margin_mm"] - r["margin_1_in_100_mm"], 2)
     out = [CheckResult(
         id="latch_turn_back_margin", sim="latch_contact", name=names["latch_turn_back_margin"], value=r["last_catch_mm"], limit=need,
         unit="mm", margin=round(r["last_catch_mm"] - need, 3), status="PASS" if r["last_catch_mm"] >= need else "WARN",
-        note=f"Latches {r['last_catch_mm']:g} mm short, misses at {r['first_miss_mm']:g} mm, with the closer pin and bushing as drawn. "
+        note=f"Latches {r['last_catch_mm']:g} mm short, misses at {r['first_miss_mm']:g} mm, with the closer, its bushing and the midarm as drawn; "
+             f"the animation and Play run the same latch. "
              f"{need:g} mm is what 99 of 100 bows need with garage tolerances (assumed, a guide and not a rule); {r['missing']} of "
-             f"{r['draws']} drawn bows miss. The animation's own closer sits 0.49 mm off the drawing and would give {own['last_catch_mm']:g} mm.")]
+             f"{r['draws']} drawn bows miss.")]
     s = p["short_mm"]
     out.append(CheckResult(
         id="latch_nut_pinch", sim="latch_contact", name=names["latch_nut_pinch"], value=s, limit=0.0, unit="mm", margin=round(-s, 2),
         status="WARN" if s > 0.0 else "PASS",
         note=f"On the drawn parts the closer pushes the nut onto the midarm {s:g} mm before the stop (rigid outlines, CAD export); the latch has "
-             "caught before that. The animation does not show it: its closer is not the drawn one." if s > 0.0 else "Clear up to the stop."))
+             "caught before that." if s > 0.0 else "Clear up to the stop."))
     return out

@@ -131,6 +131,107 @@ def test_exact_features_are_cads_and_kept(spec):
         assert ex["r"] == pytest.approx(3.5)
 
 
+def _level(sc, build):
+    """The export (stowed) to the sim's level carriage and to the lever with the carriage at the stop, frame B: point -> point.
+    From the drawn pins alone, nothing of closer_parts."""
+    cg, lv = build.carriage, build.lever
+    r, f = (np.array(CC._pin_centre(sc, n)) for n in (CC.REAR_DOWEL, CC.FRONT_DOWEL))
+    turn = math.degrees(math.atan2(cg.zF - cg.zR, cg.dx) - math.atan2(*(f - r)[::-1]))
+    return lambda P, x_rear: _place(P, r, turn) + (x_rear, cg.zR)
+
+
+def _closer_mesh_points(sc):
+    """The collar of the drawn bushing, the only part of it that reaches the nut: its free face's corners (B x, z)."""
+    V = CC._mesh(sc, CC.CLOSER_BUSH).vertices
+    return V[V[:, 1] < CC.Y_BUSH][:, [0, 2]]
+
+
+@pytest.mark.parametrize("build", ["p2_sized", "p2_pick"])
+def test_the_sims_closer_is_the_cads(spec, fresh, build):
+    """CLOSER-IN-SIM: the closer pin, its bushing and the midarm the sim runs on are the export's within 0.05 mm (the pin was
+    0.49 mm away until then, with an older bushing). Red when either side moves."""
+    from shapely import affinity
+    from shapely.geometry import Point, Polygon
+
+    from px2_twin.core.cad_import import load_snapshot
+    from px2_twin.core.frames import DEFAULT_NUT_ORIGIN_B, n_pts_to_b
+    from px2_twin.sims.latch_contact import sim as S
+    from px2_twin.twin.build import build_design, load_definition
+
+    kept, now = spec["cad_contact"]["closer"], fresh["closer"]
+    assert math.dist(kept["pin_rel_pins"], now["pin_rel_pins"]) <= CC.TOL_MM
+    assert abs(kept["midarm_joint_mm"] - now["midarm_joint_mm"]) <= CC.TOL_MM
+    for k in ("bush_rel_pin", "midarm_rel_eye"):
+        assert CC.outline_deviation(kept[k], now[k]) <= CC.TOL_MM, k
+
+    # and where the sim puts them, against the raw mesh
+    design = build_design(load_definition(build))
+    sim = S._LatchSim(S._build_latch_cfg(design, load_snapshot()))
+    sim.t = 0.0
+    sim.set_pose()
+    sc, at = CC._scene(spec["cad_contact"]["mesh_set"]), design.carriage.rear_stop_x_B
+    to_b = lambda q: n_pts_to_b(np.array([S._to_world(sim.pose, p) for p in q]), nut_origin_b=DEFAULT_NUT_ORIGIN_B)  # noqa: E731
+    level = _level(sc, design)
+    pin = level([CC._pin_centre(sc, CC.CLOSER_DOWEL)], at)[0]
+    assert math.dist(to_b([sim.cfg["slider"]["pins"][2]["p"]])[0], pin) <= CC.TOL_MM
+    assert math.dist(design.carriage.closer_rod_C, pin - (at, design.carriage.zR)) <= CC.TOL_MM     # the twin's drawn closer pin
+
+    def world(b):
+        q = b.g.poly
+        return Polygon(n_pts_to_b(np.c_[b.px + q[:, 0] * b.c - q[:, 1] * b.s, b.py + q[:, 0] * b.s + q[:, 1] * b.c],
+                                  nut_origin_b=DEFAULT_NUT_ORIGIN_B))
+
+    bush = world(sim.bush[0])
+    V = level(_closer_mesh_points(sc), at)
+    V = V[np.hypot(*(V - pin).T) > 2.0]        # its rim, not its bore; the collar is round, so how it is turned does not matter
+    off = lambda dx: max(bush.exterior.distance(Point(v + (dx, 0.0))) for v in V)  # noqa: E731
+    assert len(V) >= 12 and off(0.0) <= CC.TOL_MM < off(0.08)
+    arm = world(sim.midarm)
+    e0, j0 = np.array(CC._pin_centre(sc, CC.REAR_DOWEL)), CC.midarm_joint(sc)
+    from px2_twin.core.cycle_adapters import lever_joint
+
+    lv, eye = design.lever, (at, design.carriage.zR)
+    j = np.array(lever_joint(lv.pivot_B, lv.crank_radius_mm, lv.midarm_length_mm, eye))
+    turn = math.degrees(math.atan2(*(j - eye)[::-1]) - math.atan2(*(j0 - e0)[::-1]))
+    cad = affinity.translate(affinity.rotate(CC._cut_y(CC._mesh(sc, CC.MIDARM), 1.5), turn, origin=tuple(e0)), *(np.array(eye) - e0))
+    near = Point(eye).buffer(20.0)      # the end of the arm the nut can meet
+    assert arm.intersection(near).hausdorff_distance(Polygon(cad.exterior).intersection(near)) <= CC.TOL_MM
+
+
+def test_closer_nut_and_midarm_never_clash(spec):
+    """In every frame of the sim's cycle (what the animation plays): the nut is never more than 0.01 mm inside the closer's
+    bushing, its pin, or the drawn midarm. The solve leaves up to 0.004 mm at a contact."""
+    from shapely import affinity
+    from shapely.geometry import Point, Polygon
+
+    from px2_twin.core.cad_import import load_snapshot
+    from px2_twin.core.cycle_adapters import lever_joint
+    from px2_twin.sims.latch_contact import sim as S
+    from px2_twin.twin.build import build_design, load_definition
+
+    design = build_design(load_definition("p2_sized"))
+    sim = S._LatchSim(S._build_latch_cfg(design, load_snapshot()))
+    res, frames, _ = sim.auto_test(travel_step=0.05, f_string=369.0, lt_spec=design.latch, trigger_step_deg=0.25)
+    assert res["ok"] and res["maxInterf"] == 0.0 and 0.0 < res["minMidarmGap"] < 0.05
+    sc, N = CC._scene(spec["cad_contact"]["mesh_set"]), tuple(design.latch.nut_pivot_B)
+    core = affinity.translate(Polygon(spec["profiles_rel_B"]["nut"]).buffer(-0.01), *N)
+    cuts = [CC._cut_y(CC._mesh(sc, CC.MIDARM), y) for y in CC.Y_MIDARM]
+    e0, j0 = np.array(CC._pin_centre(sc, CC.REAR_DOWEL)), CC.midarm_joint(sc)
+    lv, met, closed = design.lever, 0, 0
+    for f in frames:
+        nut, eye = affinity.rotate(core, -f.nut_deg, origin=N), np.array(f.rear_pin_B)
+        j = np.array(lever_joint(lv.pivot_B, lv.crank_radius_mm, lv.midarm_length_mm, tuple(eye)))
+        turn = math.degrees(math.atan2(*(j - eye)[::-1]) - math.atan2(*(j0 - e0)[::-1]))
+        bush = Polygon(f.bushings_B[0])
+        pin = Point(eye + design.carriage.closer_rod_C).buffer(1.5)
+        assert not nut.intersects(bush) and not nut.intersects(pin), (f.phase, f.t_mm)
+        for c in cuts:
+            assert not nut.intersects(affinity.translate(affinity.rotate(c, turn, origin=tuple(e0)), *(eye - e0))), (f.phase, f.t_mm)
+        met += nut.distance(bush) < 0.02
+        closed = min(closed, f.nut_deg)
+    assert len(frames) > 150 and met > 50 and closed < -7.0      # it did see the closer push the nut home
+
+
 def test_open_stops_are_where_the_drawn_parts_meet(spec, fresh):
     """TWIN-TRUTH-FIX: the nut's open stop was 51.6 deg, a pin the bow no longer has, and the sear went 2.8 deg into its soft
     block. Both are read from the CAD export: the nut on its drawn sleeve (the raw nut mesh against the raw sleeve mesh says
